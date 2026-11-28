@@ -1,0 +1,66 @@
+{{- /* Process > By sport: one sport's page from data/library.json "bysport" (scripts/library_build.py, text in
+       research/bysport.json). The text window with each section's glossary links, the sport sheet (describe and predict,
+       every term tagged with the sport by tab, its studies; GFX button = gfx.js buildSheet), and its tests from ARKLOG.
+       Nothing is typed here. {{< procsport tab="hockey" >}} */ -}}
+{{- $tab := .Get "tab" -}}
+{{- $btns := `<span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>` | safeHTML -}}
+{{- range where site.Data.library.bysport "tab" $tab }}
+{{- $sp := .sport }}
+<div class="desk libgrid proc" data-tab="{{ $tab }}">
+<div class="win proc__wide phil__text">
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-process"/></svg>{{ $tab }}.txt<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
+  <div class="libstudy__body phil__body">
+  {{- range .blocks }}
+    {{- with .h }}<h3 class="phil__h">{{ . }}</h3>{{ end }}
+    {{- with .p }}<p class="phil__p">{{ . }}</p>{{ end }}
+    {{- if or .links .ext }}<p class="procsheet__grp">{{ range .links }}<a class="procsheet__term" href="#{{ .id }}">{{ .t }}</a>{{ end }}{{ range .ext }}<a class="procsheet__term" href="{{ .href | relURL }}">{{ .t }}</a>{{ end }}</p>{{ end }}
+  {{- end }}
+  </div>
+</div>
+{{- with .sheet }}
+<div class="win procsheet" id="sheet-{{ .sport | lower }}">
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-process"/></svg>{{ .sport | lower }}.sheet<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
+  <div class="libterm__body">
+    {{- with .lead }}
+    <div class="proc__tiles">
+      <div class="proc__tile" title="{{ .dfull }}"><i>describe</i><b>{{ .describe }}</b>{{ with .dn }}<span>R² {{ . }}</span>{{ end }}</div>
+      <div class="proc__tile" title="{{ .pfull }}"><i>predict</i><b>{{ .predict }}</b>{{ with .pn }}<span>R² {{ . }}</span>{{ end }}</div>
+    </div>
+    {{- end }}
+    {{- range .groups }}
+    <p class="procsheet__grp"><a class="procsheet__tab" href="#{{ .tab | urlize }}">{{ .tab }}</a>{{ range .terms }}<a class="procsheet__term" href="#{{ .id }}">{{ .t }}</a>{{ end }}</p>
+    {{- end }}
+    {{- with .studies }}
+    <p class="procsheet__grp"><a class="procsheet__tab" href="#all-studies">research</a>{{ range . }}<a class="procsheet__term" href="#rq-{{ .id }}">{{ .q }}</a>{{ end }}</p>
+    {{- end }}
+  </div>
+  {{- $g := slice }}{{ range .groups }}{{ $g = $g | append (dict "tab" .tab "n" (len .terms) "top" (apply (first 4 .terms) "index" "." "t")) }}{{ end }}
+  {{- $card := dict "sport" .sport "lead" .lead "log" .log "groups" $g "n" .nterms "studies" (len .studies) }}
+  <p class="rq__bar libstudy__bar">
+    <button type="button" class="cfb__btn" data-gfx data-gfx-mode="sheet" data-gfx-sheet="{{ jsonify $card }}" title="sport sheet PNG, 16:9 for X">GFX card</button>
+    <a class="cfb__btn rq__link" href="#log:{{ .sport }}" title="this sport's rows in ARKLOG">ARKLOG</a>
+    <a class="cfb__btn rq__link" href="#{{ $tab | urlize }}" title="link to this page">link</a>
+  </p>
+  <div class="win__status"><span>{{ .nterms }} terms · {{ len .studies }} {{ cond (eq (len .studies) 1) "study" "studies" }}</span><span></span></div>
+</div>
+{{- end }}
+{{- if .n }}
+<div class="win">
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-process"/></svg>tests.log<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
+  <div class="libterm__body">
+    <div class="libfv__wrap"><table class="libfv">
+      <thead><tr><th>area</th><th title="shipped">S</th><th title="part shipped">M</th><th title="failed">F</th></tr></thead>
+      <tbody>{{ range .tally }}<tr><th>{{ .a }}</th><td>{{ .s }}</td><td>{{ .m }}</td><td>{{ .f }}</td></tr>{{ end }}</tbody>
+    </table></div>
+    <div class="libfv__wrap"><table class="libfv procsport__tests">
+      <thead><tr><th>test</th><th>verdict</th><th title="the held-out number that decided it, before to after, and its t">held out</th></tr></thead>
+      <tbody>{{ range .latest }}<tr><td title="{{ .d }}"><a href="{{ if .study }}#rq-{{ .n }}{{ else }}#log-{{ .n }}{{ end }}">{{ .t }}</a></td><td>{{ .v }}</td><td>{{ .x }}</td></tr>{{ end }}</tbody>
+    </table></div>
+  </div>
+  <p class="rq__bar libstudy__bar"><a class="cfb__btn rq__link" href="#log:{{ $sp }}" title="every {{ $sp }} row in ARKLOG">all {{ .n }}</a></p>
+  <div class="win__status"><span>{{ .shipped }} shipped · {{ .part }} part · {{ .failed }} failed</span><span></span></div>
+</div>
+{{- end }}
+</div>
+{{- end }}
+{{- partial "js.html" "gfx" -}}

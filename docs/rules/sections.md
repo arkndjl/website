@@ -5,6 +5,12 @@
 - Top menu: about/contact, tip/donate, process, ARKBOARD, 1NT, LAURSEN_111, ST. CLAIRE, ARKLIBRARY, eephus.io;
   "Show more" holds the rest. Social icons are purple pixel tiles.
 
+## Process
+
+- By sport (Noah, Nov 28): Process has one page a sport (cfb, nfl, cbb, nba, hockey, soccer, tennis, cs2) that describes how
+  its models, FV, metrics and OVR are built and links the Metrics, Models and Research entries instead of repeating them, then
+  the sport sheet and its tests from ARKLOG. Text in Noah's voice in `research/bysport.json`, no fit numbers typed in.
+
 ## 1NT and LAURSEN_111
 
 - Headline rank = ARK Ranking (world rank) across pages and GFX; standings rank is supplementary; no power rank.

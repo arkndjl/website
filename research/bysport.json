@@ -1,0 +1,170 @@
+{
+ "_": "Process > By sport, in Noah's voice. One page a sport: the text here, each section's links (glossary terms exactly as in data/library.json, or [label, href] in ext), then the sport sheet and its tests from ARKLOG, both read by scripts/library_build.py. No fit or test number is typed here (definitions only, such as the 75 and 97 of OVR): every fitted number on the page comes from the sheet, the log or the linked glossary windows.",
+ "sports": [
+  {
+   "sport": "CFB",
+   "tab": "cfb",
+   "blocks": [
+    {"h": "Player value"},
+    {"p": "College WAR is wins over a replacement starter in a 12-game season, which is a player's snap share times the line for his position plus the weight on his quality, where the line is the margin a team loses when an average starter sits and quality comes from Stat+, badges, and FV. XV takes quality from the parts of the stat line that track winning instead, and it is the most descriptive CFB metric held out, while SV and SVAR, points over replacement from opponent-adjusted EPA, are shown next to WAR and the models keep WAR."},
+    {"links": ["College WAR", "XV", "WAA", "Stat+", "Season AV (college)", "SV (CFB QBs, skill players)", "SVAR"]},
+    {"h": "FV"},
+    {"p": "The CFB model grades every FBS and FCS player on his NFL outcome. A composite of production over three seasons, On3 talent, age, frame, combine testing, badges, and the XV parts is ranked within his class, and that rank is mapped to FV through the NFL outcomes measured at each position, then the scouting consensus is blended in and the outcome step gives the mean headline and the stretched top. Every driver is refit leaving one draft class out, and it stays only if the within-position correlation with NFL value improves."},
+    {"links": ["CFB FV model", "FV (future value)", "Outcome ladder", "Stretched top", "FV range and tier odds", "Driver gate (FV)", "Comps"]},
+    {"h": "Recruits"},
+    {"p": "Recruits get xFV from a hurdle, the chance he makes the board times his FV if he does, with the rest at the floor, and ARK stars are cut on what past recruits with the same profile became instead of the industry stars, graded back through the past classes so that every college player carries his high school grade. A class score is the plain sum of its commits' FV points over the floor, since the top end and the depth of a class were worth the same point for point."},
+    {"links": ["Recruit FV / xFV", "ARK stars", "5-star+", "Age for the class", "Class score", "ARK lean (recruit commitment)"]},
+    {"h": "Market and rosters"},
+    {"p": "xNIL is what a player is worth on the NIL market now, yNIL is his estimated pay, and zNIL is the gap between the two. Ret%, Transfer%, and Draft% are what he will do, DECT is what is worth most to him in dollars, and the team builder puts all of it together into next season's roster and strength."},
+    {"links": ["xNIL / yNIL / zNIL", "Ret%", "Transfer% (Xfer%)", "Draft%", "DECT", "team builder", "NIL agencies"]},
+    {"h": "Teams and games"},
+    {"p": "The CFB rating is points against an average FBS team on a neutral field, from Elo with a preseason prior and opponent-adjusted EPA a play, plus home, rest, travel, altitude, special teams, and the other terms that passed, and the CFP odds come from a committee model and the bracket."},
+    {"links": ["CFB rating", "ARK Ranking", "Game control", "Talent / TvE", "CFP odds", "Season odds"]},
+    {"h": "Drafts"},
+    {"p": "The NFL mock drafts are built from the CFB board, a predictive mock of the real draft from the consensus boards and the model, a conviction mock from the model board and team fit, and a blended one between the two, with trades on Massey-Thaler pick values."},
+    {"links": ["Three mocks", "xPick", "Team needs and pick rule", "Trades", "Mock sims"]}
+   ]
+  },
+  {
+   "sport": "NFL",
+   "tab": "nfl",
+   "blocks": [
+    {"h": "Player value"},
+    {"p": "NFL WAR blends an AV WAR, with defensive AV rebuilt from pressures, stops, and plays on the ball, and XV, which takes quality from the parts of the stat line that track winning and is fit to team margin for each side of the ball, offense on points scored and defense on points allowed. Two-way players earn WAR on each side, kickers, punters, and returners included. XV is the most descriptive NFL metric held out, and SV and SVAR, points over replacement from opponent-adjusted EPA, are shown next to WAR, since every SV test in the game model failed and the models keep WAR."},
+    {"links": ["NFL WAR", "XV", "WAA", "SV (NFL QBs)", "SV (NFL skill players, defenders)", "SVAR", "Yds+ / YOE (returners)"]},
+    {"h": "Projection and OVR"},
+    {"p": "The predictive metric is pXP/60 read within position. NFL OVR is position-scaled, so the same line runs within each position with the median qualified starter at 75 and the top three at 97, and kickers, punters, and long snappers stay on the one scale. The position scale lost held out against the one scale and shipped on my call, so it is registered for a retest, and team OVR stays on the raw rate."},
+    {"links": ["OVR (overall)", "P20 / P50 / P80 projections", "Next up (breakout odds)", "Backup watch / xGap", "Standouts (NFL)"]},
+    {"h": "Teams and games"},
+    {"p": "The NFL rating is the expected margin against an average team on a neutral field with this week's quarterback and injuries, from Elo, the starting quarterback, rest, home, injuries charged at WAR a game times the chance he misses, a market rating from earlier closes, and the return game. The season odds are simulated from the same model with full NFL tiebreakers."},
+    {"links": ["NFL rating", "ARK Ranking", "Season odds", "Game projection", "Futures"]},
+    {"h": "Contracts and drafts"},
+    {"p": "Payrolls come from OverTheCap through nflverse, and Surplus failed held out in the NFL, so it does not show here. The draft side reads the CFB board, so the NFL mocks, xPick, and pick values are on the CFB page too."},
+    {"links": ["Payroll", "Surplus / Eff+", "Pro team builder", "Three mocks", "Trades"]}
+   ]
+  },
+  {
+   "sport": "CBB",
+   "tab": "cbb",
+   "blocks": [
+    {"h": "Player value"},
+    {"p": "CBB XPM (rXPM) is Barttorvik BPM's split of credit inside a team put on team totals that track wins, so the gaps between teammates are BPM's and the team totals are GBPM's, and the split was tested on who sat out. VORX is the same value over replacement as NBA VORX on the college scale, season only, with replacement set by position."},
+    {"links": ["rXPM (CBB)", "CBB VORX / WAA", "Stat+ (CBB)", "Game Score", "Standouts (CBB)"]},
+    {"h": "Projection"},
+    {"p": "pXPM projects next season on offense and defense from three seasons of box lines plus team and recruit ratings, fit on next-season minutes and tested walk-forward against BPM on next season's team efficiency, and xXPM is the board's projection for every player, freshmen and transfers included."},
+    {"links": ["pXPM (CBB)", "xXPM", "Returning / talent (CBB)"], "ext": [["introducing CBB XPM", "/posts/introducing-cbb-xpm/"]]},
+    {"h": "FV"},
+    {"p": "The CBB model grades every D-I player and listed international on his NBA outcome, with one ridge logistic for each rung of the outcome ladder. Newcomers are graded on recruit rank and class, returners add three seasons of BPM, conference power, age, size, and rates, the board stage adds the June draft board and guard combine testing, and in season the grade moves from the preseason one toward the current one by minutes. A driver stays only if dropping it raises out-of-sample deviance with whole players held out."},
+    {"links": ["CBB FV model", "Peak XPM (CBB scale)", "Recruit FV / xFV", "ARK stars", "Class score", "Driver gate (FV)"]},
+    {"h": "Market and rosters"},
+    {"p": "xNIL, yNIL, and zNIL are the NIL market value, the estimated pay, and the gap, Ret%, Dec%, and Transfer% are what a player will do, DECT is what is worth most to him in dollars, and the team builder puts the roster chain together for the next three seasons."},
+    {"links": ["xNIL / yNIL / zNIL", "Ret%", "Dec%", "Transfer% (Xfer%)", "DECT", "team builder"]},
+    {"h": "Teams and games"},
+    {"p": "The CBB rating is the expected margin against an average D-I team on a neutral floor, from adjusted efficiency, Elo, home, game control, injuries, BPI, and form, with a preseason prior from returning minutes, transfers, and top FV and half of three-point luck taken out, and the NCAA tournament odds come from committee and bracket sims."},
+    {"links": ["CBB rating", "ARK Ranking", "NCAA tournament odds", "Game control", "Season odds"]},
+    {"h": "Drafts"},
+    {"p": "The NBA mock reads a consensus of the draft boards and, for conviction, the slot and the college line, with a Trade% for each pick."},
+    {"links": ["CBB mock inputs", "Three mocks", "Trades"]}
+   ]
+  },
+  {
+   "sport": "NBA",
+   "tab": "nba",
+   "blocks": [
+    {"h": "Player value"},
+    {"p": "XPM is an even blend of Basketball-Reference BPM and databallr DPM, in points per 100 possessions over an average player, with BPM's team adjustment so that a team's players add up to its offensive and defensive ratings, and it is the descriptive metric for the NBA. VORX is the cumulative version, wins over replacement, with the replacement level and the wins a point both fit to team wins."},
+    {"links": ["XPM", "VORX", "MD / PAOE (matchups)"], "ext": [["introducing XPM", "/posts/introducing-xpm/"]]},
+    {"h": "Projection"},
+    {"p": "pXPM is XPM over three seasons weighted by minutes, shrunk toward a role mean set by how many minutes he plays, and aged forward on a curve fit only on earlier seasons, and every setting was chosen on next-season player XPM holding out one season at a time. 1Y and 3Y XPM add the chance he is still in the league."},
+    {"links": ["pXPM (predictive XPM)", "XPM (proj)", "1Y / 3Y XPM", "Exit hurdle (NHL / NBA 3Y)", "Next up (breakout odds)", "G League NBA% / 500% / xVORX"]},
+    {"h": "OVR"},
+    {"p": "OVR reads pXPM on the same straight line as every other sport, through the median starter at 75 and the best players of a typical season at 97, and in the NBA it also takes the inputs that passed the OVR gate, minutes a game, age times rate, teammates' rate, a top-end term, games share, and age by position. Team OVR weights the player rates by minutes."},
+    {"links": ["OVR (overall)"]},
+    {"h": "Teams and games"},
+    {"p": "The NBA rating is the expected margin against an average team on a neutral floor with today's roster and injury report, from Elo, net rating, a market rating, home, rest, playoff Elo, and lineup value, which is XPM times minutes times the chance to play, with a quarter of three-point luck taken out."},
+    {"links": ["NBA rating", "ARK Ranking", "Season odds", "Futures", "Award odds"]},
+    {"h": "Contracts"},
+    {"p": "Payrolls come from Basketball-Reference, Surplus prices a roster's VORX at the league's price of a win, and the pro team builder gives every player a verdict against the replacement his money buys at his position."},
+    {"links": ["Payroll", "Surplus / Eff+", "Contract value (surplus)", "xAAV", "Pro team builder"]}
+   ]
+  },
+  {
+   "sport": "NHL",
+   "tab": "hockey",
+   "blocks": [
+    {"h": "Player value"},
+    {"p": "WAR is the descriptive metric for the NHL, and it is built at goal value from 5 on 5 on-ice expected goals against teammates, power play and penalty kill expected goals at reduced weights, finishing (goals minus individual expected goals), penalties, and a share of the team's leftover expected goals, with goalies getting GSAx at full credit, so that a team's players add up to its goal differential. Replacement is the level of the players outside each team's top 13 forwards, 7 defensemen, and 2 goalies."},
+    {"links": ["NHL WAR", "GSAx", "Exit hurdle (NHL / NBA 3Y)"]},
+    {"h": "Projection"},
+    {"p": "pWAR is the predictive counterpart, and it starts from HPM, which is Marcel-weighted shrunk rates over the last three seasons with each component weighted by how well it carries over to the next season. pWAR is HPM over replacement times time on ice over goals a win, and it is put on the scale of next season's WAR so that it covers the same minutes WAR does. The exit hurdle on top of that gives each skater's chance of still playing over the next three seasons, times his WAR if he does."},
+    {"links": ["pWAR / HPM", "P20 / P50 / P80 projections", "Next up (breakout odds)", "Backup watch / xGap"]},
+    {"h": "OVR"},
+    {"p": "OVR is the pro counterpart of FV, a 0-99 grade read off pWAR a 60 put on a full season at a starter's time on ice for his position (forward, defenseman, or goalie), on one straight line through the median starter at 75 and the best players of a typical season at 97. Forwards also take minutes a game and their teammates' rate, and defensemen a top-end term, since those passed the OVR gate, and team OVR weights the player rates by minutes."},
+    {"links": ["OVR (overall)"]},
+    {"h": "FV and prospects"},
+    {"p": "Hockey FV is an OLS on outcome FV, where the outcome is a player's peak NHL pWAR, his best three of his first seven seasons, graded by how rare it is within his draft class. The draft model keeps log slot, defense, goalie, draft-year NHLe, and class strength, and after the draft the stage models add his latest NHLe, pro games, a World Juniors spot, NHL games, and WAR so far, with comps feeding the later stages since they passed held out. A driver stays only at t of 2 or more across held-out classes while winning two thirds of them."},
+    {"links": ["Hockey FV model", "FV (future value)", "Outcome ladder", "Tier chances (NBA%, NHL%, Top%, Reg%, Star%)", "Provisional grade", "Comps", "Driver gate (FV)"]},
+    {"p": "NHLe is refit from every pick's career using league pairs, with a year of age development taken out and each factor shrunk toward the published one by how many links it has, and draft-eligibles in the OHL, WHL, QMJHL, AHL, and Liiga who are not on the source board get a provisional grade from NHLe, age, weight, and position."},
+    {"links": ["NHLe", "xSlot (hockey)", "Three mocks", "Draft class strength"]},
+    {"h": "Teams and games"},
+    {"p": "The NHL game model is a logistic on Elo, an opponent-adjusted expected goals rating, back-to-backs, home ice, and lineup value, which follows trades, and totals use expected goals, goals, the market total, and the starting goalie. The moneylines and totals did not beat the close, so the NHL has no picks and the game projections still show. The preseason points line as the season sim's prior held only in the later seasons, so it failed the gate and is registered for another look."},
+    {"links": ["NHL rating", "ARK Ranking", "Season odds", "Not picked"]},
+    {"h": "Contracts"},
+    {"p": "xAAV and xTerm are what a player would sign for as a free agent now, fit on CapWages signings and held out a signing year at a time, and Surplus, which passed in the NHL, prices a roster's WAR at the league's price of a win."},
+    {"links": ["xAAV", "xTerm", "Payroll", "Surplus / Eff+", "Pro team builder"]}
+   ]
+  },
+  {
+   "sport": "Soccer",
+   "tab": "soccer",
+   "blocks": [
+    {"h": "Player value"},
+    {"p": "GAR is goals above replacement on one scale across leagues, from shrunk rates a 90 (on-pitch expected goals for and against, on-off, npxG, xGBuildup, and keeper saves) plus an expected goals plus-minus, weighted to next season's team goal difference. Replacement for each position is the regulars on the bottom three sides of each finished league season, less the sides that collapsed. SV and SVAR are the same weights on this season alone, and SVAR is the descriptive metric."},
+    {"links": ["GAR (soccer, senior)", "SV / SVAR (soccer)", "GAR / SVAR on FotMob (soccer)"]},
+    {"p": "When Understat's match files fall behind a league, that league's GAR and SVAR move to a FotMob stand-in fit to the Understat values, and they move back when Understat is in step."},
+    {"h": "Projection"},
+    {"p": "p/90 is the predictive rate, SV a 90 over this season and the two before, shrunk toward the position mean of regulars and aged past 29, and it is the most predictive soccer metric on players."},
+    {"links": ["p/90 (soccer)", "OVR (overall)", "Next up (breakout odds)", "Backup watch / xGap"]},
+    {"h": "FV"},
+    {"p": "Soccer FV is the mean of an OLS grade and a gradient-boosted grade for every under-22 in the leagues the site follows plus academy and feeder leagues, from age, market value, GAR this season and last, minutes share, club strength, scoring rate, height, position, and PL2 minutes, and the outcome is a player's peak at 22 to 26 graded by how rare it is in his birth year and position group. Age is the only upside signal that passed held out, which is the + on a young player's grade."},
+    {"links": ["Soccer FV model", "tGAR (soccer prospects)", "+ (young for the grade)", "Outcome ladder", "Tier chances (NBA%, NHL%, Top%, Reg%, Star%)", "Provisional grade"]},
+    {"h": "Market"},
+    {"p": "xMV is an estimated market value with no market input, a ridge on log Transfermarkt value from GAR, minutes, age, position, league, club, national-team squads, and European minutes."},
+    {"links": ["xMV", "Payroll"]},
+    {"h": "Teams and games"},
+    {"p": "The soccer rating is goals a match against an average big-five club on neutral ground, an online Poisson attack and defence rating within each league with league strength from cross-league matches only, blended walk-forward with market-implied goals from earlier closes, expected goals, and squad value. None of the soccer markets beat the close, so soccer has no picks."},
+    {"links": ["Soccer rating", "ARK Ranking", "Managers (soccer)", "Shots rating (national teams)", "Altitude gap (internationals)", "Not picked"]}
+   ]
+  },
+  {
+   "sport": "Tennis",
+   "tab": "tennis",
+   "blocks": [
+    {"h": "Player value"},
+    {"p": "Tennis Elo runs on every pro match at every level, Elo+ compares a player to players his own age, SPW+ and RPW+ are serve and return points won over an average top-100 player, opponent-adjusted, and SV is season WAR at every level, with points added the descriptive metric."},
+    {"links": ["Elo / Elo+ (tennis)", "SPW+ / RPW+ / xHold / xBreak"]},
+    {"h": "Rating and matches"},
+    {"p": "ARK is the win chance against the average top-50 player in a best of three over the tour's surface mix, from surface Elo blended with a games-won rating and opponent-adjusted serve and return ratings through a Markov chain, plus the points added term, and the set-score chances come from the same match chance with one draw a match, so that a player who is better on the day stays better across sets."},
+    {"links": ["Tennis ARK", "Set-score chances (tennis)", "ARK Ranking"]},
+    {"h": "FV"},
+    {"p": "Tennis FV is a hurdle model for every ATP and WTA player under 22, a logistic for any peak value and then an OLS on outcome FV given value, from age, rank, Elo, win rate, and volume at each level, and the outcome is peak ranking points above No. 200 at 22 to 28 graded by how rare it is in a birth year on each tour. Height is never an input, since the archive fills in height for the players who made it, which leaks the outcome."},
+    {"links": ["Tennis FV model", "+ (young for the grade)", "Outcome ladder", "Stretched top", "OVR (overall)"]}
+   ]
+  },
+  {
+   "sport": "CS2",
+   "tab": "cs2",
+   "blocks": [
+    {"h": "Player value"},
+    {"p": "RWA is the round win percentage a player adds a round, opponent-adjusted, with 0 as an average tier-1 starter. The box part is the team's round share on its five players' per-round stat lines, the plus-minus part is half of the round share the box misses, and on top of that there is a tier lift for players whose rounds come from S and A-tier events and an offset for each map."},
+    {"links": ["RWA (CS2)", "OVR (overall)"]},
+    {"h": "Rating and matches"},
+    {"p": "CS2 ARK is a series win chance against the average top-20 team, from a player Elo that follows players between rosters, the bo3.gg team map rating with veto, region offsets, Valve VRS points, and the five players' mean RWA, and its settings are retuned every month walk-forward, since the monthly retune passed. There are no CS2 picks, since there is no free closing odds history."},
+    {"links": ["CS2 ARK", "ARK Ranking", "Major Pick'Em (CS2)", "Not picked"]},
+    {"h": "FV and market"},
+    {"p": "CS2 prospect FV is projected RWA over the next year against tier-1 starters on the 20-80 scale, for players under 20 with maps at S-tier events, from rating, age, and the share of last year's rounds at S and A-tier events. xMV is the prize money a player adds over replacement for two seasons, and xTV prices it on reported buyouts."},
+    {"links": ["CS2 prospect FV", "xMV / xTV / team value (CS2)"]}
+   ]
+  }
+ ]
+}

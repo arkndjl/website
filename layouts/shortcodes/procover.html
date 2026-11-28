@@ -23,13 +23,13 @@
     <thead><tr><th>sport</th><th title="the metric that best explains a season's results, held out">describe</th><th title="the metric that best predicts the next season, held out">predict</th></tr></thead>
     <tbody>
     {{- range $o.sheets }}{{ $sp := .sport }}{{ with .lead }}
-    <tr><th>{{ $sp }}</th>
+    <tr><th>{{ with index (where site.Data.library.bysport "sport" $sp) 0 }}<a href="#{{ .tab | urlize }}">{{ $sp }}</a>{{ else }}{{ $sp }}{{ end }}</th>
       <td title="{{ .dfull }}"><div class="proc__cell"><span class="proc__m">{{ .describe }}</span>{{ with .dn }}<span class="proc__r"><i style="width:{{ mul (float .) 100 | math.Round }}%"></i></span><span class="proc__n">{{ . }}</span>{{ end }}</div></td>
       <td title="{{ .pfull }}"><div class="proc__cell"><span class="proc__m">{{ .predict }}</span>{{ with .pn }}<span class="proc__r"><i style="width:{{ mul (float .) 100 | math.Round }}%"></i></span><span class="proc__n">{{ . }}</span>{{ end }}</div></td></tr>
     {{- end }}{{ end }}
     </tbody>
   </table></div>
-  <p class="rq__bar libstudy__bar"><a class="cfb__btn rq__link" href="#g-most-predictive-and-most-descriptive-metric-by-sport">test</a><a class="cfb__btn rq__link" href="#sports">sports</a></p>
+  <p class="rq__bar libstudy__bar"><a class="cfb__btn rq__link" href="#g-most-predictive-and-most-descriptive-metric-by-sport">test</a></p>
   <div class="win__status"><span>held-out R²</span><span></span></div>
 </div>
 <div class="win">
