@@ -10,9 +10,16 @@ draft = false
 
 {{< glossfind tabs="fv=FV|value=player value|players=player odds|teams=team ratings|games=game models|drafts=drafts and mocks|method=testing|data=data and names|abbr=abbreviations" >}}
 
-{{< wintabs groups="Overview:overview,sports|Philosophy:predict and describe,count and rate,projection,one framework,shipping,friction,human,skin in the game|ARKLOG:log,updates,calendar,retests,milestones,scoreboard,traffic,build,data|Metrics:FV,FV scales,player value,player odds|Models:team ratings,game models,drafts and mocks,testing|Research:all studies,football,basketball,hockey,baseball,soccer,tennis,esports|Data:data sources,data and names,abbreviations" side="true" class="libtabs" label="Process views" >}}
+{{< wintabs groups="Overview:overview|By sport:cfb,nfl,cbb,nba,hockey,soccer,tennis,cs2|Philosophy:predict and describe,count and rate,projection,one framework,shipping,friction,human,skin in the game|ARKLOG:log,updates,calendar,retests,milestones,scoreboard,traffic,build,data|Metrics:FV,FV scales,player value,player odds|Models:team ratings,game models,drafts and mocks,testing|Research:all studies,football studies,basketball studies,hockey studies,baseball studies,soccer studies,tennis studies,esports studies|Data:data sources,data and names,abbreviations" side="true" class="libtabs" label="Process views" >}}
 {{< procover tab="overview" >}}
-{{< lazytab tab="sports" >}}{{< procsports tab="sports" >}}{{< /lazytab >}}
+{{< lazytab tab="cfb" >}}{{< procsport tab="cfb" >}}{{< /lazytab >}}
+{{< lazytab tab="nfl" >}}{{< procsport tab="nfl" >}}{{< /lazytab >}}
+{{< lazytab tab="cbb" >}}{{< procsport tab="cbb" >}}{{< /lazytab >}}
+{{< lazytab tab="nba" >}}{{< procsport tab="nba" >}}{{< /lazytab >}}
+{{< lazytab tab="hockey" >}}{{< procsport tab="hockey" >}}{{< /lazytab >}}
+{{< lazytab tab="soccer" >}}{{< procsport tab="soccer" >}}{{< /lazytab >}}
+{{< lazytab tab="tennis" >}}{{< procsport tab="tennis" >}}{{< /lazytab >}}
+{{< lazytab tab="cs2" >}}{{< procsport tab="cs2" >}}{{< /lazytab >}}
 {{< lazytab tab="predict and describe" >}}{{< procphil tab="predict and describe" >}}{{< /lazytab >}}
 {{< lazytab tab="count and rate" >}}{{< procphil tab="count and rate" >}}{{< /lazytab >}}
 {{< lazytab tab="projection" >}}{{< procphil tab="projection" >}}{{< /lazytab >}}
@@ -48,13 +55,13 @@ draft = false
 {{< lazytab tab="drafts and mocks" >}}{{< libglossary tab="drafts and mocks" section="drafts" >}}{{< /lazytab >}}
 {{< lazytab tab="testing" >}}{{< libglossary tab="testing" section="method" >}}{{< /lazytab >}}
 {{< lazytab tab="all studies" >}}{{< libresearch tab="all studies" group="all" >}}{{< /lazytab >}}
-{{< lazytab tab="football" >}}{{< libresearch tab="football" group="football" >}}{{< /lazytab >}}
-{{< lazytab tab="basketball" >}}{{< libresearch tab="basketball" group="basketball" >}}{{< /lazytab >}}
-{{< lazytab tab="hockey" >}}{{< libresearch tab="hockey" group="hockey" >}}{{< /lazytab >}}
-{{< lazytab tab="baseball" >}}{{< libresearch tab="baseball" group="baseball" >}}{{< /lazytab >}}
-{{< lazytab tab="soccer" >}}{{< libresearch tab="soccer" group="soccer" >}}{{< /lazytab >}}
-{{< lazytab tab="tennis" >}}{{< libresearch tab="tennis" group="tennis" >}}{{< /lazytab >}}
-{{< lazytab tab="esports" >}}{{< libresearch tab="esports" group="esports" >}}{{< /lazytab >}}
+{{< lazytab tab="football studies" >}}{{< libresearch tab="football studies" group="football" >}}{{< /lazytab >}}
+{{< lazytab tab="basketball studies" >}}{{< libresearch tab="basketball studies" group="basketball" >}}{{< /lazytab >}}
+{{< lazytab tab="hockey studies" >}}{{< libresearch tab="hockey studies" group="hockey" >}}{{< /lazytab >}}
+{{< lazytab tab="baseball studies" >}}{{< libresearch tab="baseball studies" group="baseball" >}}{{< /lazytab >}}
+{{< lazytab tab="soccer studies" >}}{{< libresearch tab="soccer studies" group="soccer" >}}{{< /lazytab >}}
+{{< lazytab tab="tennis studies" >}}{{< libresearch tab="tennis studies" group="tennis" >}}{{< /lazytab >}}
+{{< lazytab tab="esports studies" >}}{{< libresearch tab="esports studies" group="esports" >}}{{< /lazytab >}}
 {{< lazytab tab="data sources" >}}{{< datasources tab="data sources" >}}{{< /lazytab >}}
 {{< lazytab tab="data and names" >}}{{< libglossary tab="data and names" section="data" >}}{{< /lazytab >}}
 {{< lazytab tab="abbreviations" >}}{{< libglossary tab="abbreviations" section="abbr" >}}{{< /lazytab >}}

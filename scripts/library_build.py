@@ -11,8 +11,9 @@ site theme sets the palette) and writes data/library.json for layouts/shortcodes
 Also here, all read from files other scripts write (nothing typed in):
   the "testing" section    the gate and test entries, gathered from the sections they were written in (METHOD)
   entry charts             a term's held-out test, parts and distribution as pixel SVGs (data/glossary_gfx.json)
-  overview / sports        the chain of tabs with counts, each sport's describe and predict pick, and a per-sport index
-                           of terms, studies and log counts (data/arklog.json, scripts/arklog.py)
+  overview                 the chain of tabs with counts and each sport's describe and predict pick
+  by sport                 one page a sport (research/bysport.json text, the sport sheet with its index of terms,
+                           studies and log counts, its ARKLOG tests; data/arklog.json, static/data/arklog.json)
 """
 import json
 import math
@@ -187,6 +188,12 @@ METHOD = ['Held out / LOSO / LOCO', 'Walk-forward test', 'Ship gate, placebo-cal
 SPORTS = ['CFB', 'NFL', 'CBB', 'NBA', 'NHL', 'Soccer', 'Tennis', 'CS2', 'MLB']
 SPORT_ALSO = {'NHL': ['Hockey']}           # glossary tags that belong to the same sheet
 SPORT_STUDY = {'Soccer': 'soccer', 'Tennis': 'tennis'}
+# Process > By sport (Noah, Nov 28 2026): one page a sport, the text from research/bysport.json, then the sport sheet and
+# its tests from ARKLOG. Tab names are the URL hash (/process/#hockey); sheet links (#sheet-nhl) open the page they sit on.
+BYSPORT_TEXT = ROOT / 'research/bysport.json'
+AREA = {'games': 'game models', 'fv': 'FV', 'players': 'player odds', 'value': 'player value', 'teams': 'team ratings',
+        'drafts': 'drafts and mocks', 'research': 'research', 'site': 'site', 'data': 'data'}
+VERDICT = {'s': 'shipped', 'm': 'part shipped', 'f': 'failed', 'w': 'watch'}
 
 
 def gid(term):
@@ -209,13 +216,14 @@ def regroup(sections):
     return out
 
 
-def write_page(studies, sections, fv_tables):
+def write_page(studies, sections, fv_tables, bysport):
     """content/arkboard-process.md (the Process page, /process/; was Reference, before that Library): hero, glossary search,
-    then the side strip: Overview (overview, sports), Philosophy, ARKLOG, Metrics, Models, Research, Data."""
+    then the side strip: Overview, By sport (one tab a sport), Philosophy, ARKLOG, Metrics, Models, Research, Data."""
     page = ROOT / 'content/arkboard-process.md'
     head = page.read_text().split('{{< glossfind', 1)[0].split('{{< wintabs', 1)[0]
     groups = [g for g in GROUP_ORDER if any(s['group'] == g for s in studies)]
-    rtabs = ['all studies'] + groups
+    rtabs = ['all studies'] + [g + ' studies' for g in groups]
+    sports = [b['tab'] for b in bysport]
     tab = {x['id']: x.get('tab') or GLOSS_TAB.get(x['id'], x['title']) for x in sections}
     tab.update({'fv-scales': 'FV scales', 'data-sources': 'data sources'})
     have = set(tab) if fv_tables else set(tab) - {'fv-scales'}
@@ -224,14 +232,14 @@ def write_page(studies, sections, fv_tables):
     side[0][1].extend(x['id'] for x in sections if x['id'] not in placed)   # a section added later lands under Metrics
     phil = [t['tab'] for t in json.loads((ROOT / 'data/philosophy.json').read_text())['tabs']] \
         if (ROOT / 'data/philosophy.json').exists() else []        # scripts/philosophy_build.py
-    strip = (['Overview:overview,sports'] + (['Philosophy:' + ','.join(phil)] if phil else []) + ['ARKLOG:' + ','.join(ARKLOG)] + [f'{lab}:' + ','.join(tab[i] for i in ids) for lab, ids in side[:2]]
+    strip = (['Overview:overview'] + (['By sport:' + ','.join(sports)] if sports else []) + (['Philosophy:' + ','.join(phil)] if phil else []) + ['ARKLOG:' + ','.join(ARKLOG)] + [f'{lab}:' + ','.join(tab[i] for i in ids) for lab, ids in side[:2]]
              + ['Research:' + ','.join(rtabs)] + [f'{lab}:' + ','.join(tab[i] for i in ids) for lab, ids in side[2:]])
     gidx = '|'.join(f'{x["id"]}={tab[x["id"]]}' for x in sections)
     lines = ['{{< glossfind tabs="' + gidx + '" >}}', '',   # glossary search (layouts/shortcodes/glossfind.html)
              '{{< wintabs groups="' + '|'.join(strip) + '" side="true" class="libtabs" label="Process views" >}}',
              '{{< procover tab="overview" >}}']
     lazy = lambda t, sc: f'{{{{< lazytab tab="{t}" >}}}}{sc}{{{{< /lazytab >}}}}'   # later tabs load on first open
-    lines += [lazy('sports', '{{< procsports tab="sports" >}}')]
+    lines += [lazy(t, f'{{{{< procsport tab="{t}" >}}}}') for t in sports]
     lines += [lazy(t, f'{{{{< procphil tab="{t}" >}}}}') for t in phil]
     lines += [ARKLOG[t] for t in ARKLOG]
 
@@ -244,7 +252,7 @@ def write_page(studies, sections, fv_tables):
     for _, ids in side[:2]:
         lines += [gloss(i) for i in ids]
     lines.append(lazy('all studies', '{{< libresearch tab="all studies" group="all" >}}'))
-    lines += [lazy(g, f'{{{{< libresearch tab="{g}" group="{g}" >}}}}') for g in groups]
+    lines += [lazy(g + ' studies', f'{{{{< libresearch tab="{g} studies" group="{g}" >}}}}') for g in groups]
     lines += [gloss(i) for i in side[2][1]]
     lines.append('{{< /wintabs >}}')
     # #g-<term> links open the lazy glossary tab the term is in (layouts/shortcodes/libgidx.html, gfx.js rqFromHash)
@@ -409,6 +417,47 @@ def overview(studies, sections, fv_tables):
             'terms': sum(len(x['entries']) for x in sections if x['id'] != 'abbr'), 'studies': len(studies), 'tables': len(fv_tables)}
 
 
+def bysport(sections, sheets):
+    """data/library.json 'bysport': each sport's page. Text and links from research/bysport.json (a link names a glossary
+    term exactly; a missing term is dropped with a warning, so a renamed term never breaks the refresh), the sport sheet
+    (lead tiles, term index, studies) and its tests from the ARKLOG rows (static/data/arklog.json): a tally by area and
+    the latest twelve, each with its held-out number as the log reads it."""
+    if not BYSPORT_TEXT.exists():
+        return []
+    terms = {e['term'] for x in sections for e in x['entries']}
+    sheet = {s['sport']: s for s in sheets}
+    try:
+        rows = json.loads((ROOT / 'static/data/arklog.json').read_text()).get('rows', [])
+    except (OSError, ValueError):
+        rows = []
+    out = []
+    for sp in json.loads(BYSPORT_TEXT.read_text())['sports']:
+        blocks = []
+        for b in sp['blocks']:
+            if 'links' in b or 'ext' in b:
+                miss = [t for t in b.get('links', []) if t not in terms]
+                if miss:
+                    print(f'bysport {sp["sport"]}: no glossary term {miss}')
+                blocks.append({'links': [{'t': t, 'id': gid(t)} for t in b.get('links', []) if t in terms],
+                               'ext': [{'t': a, 'href': h} for a, h in b.get('ext', [])]})
+            else:
+                blocks.append(b)
+        tests = [r for r in rows if sp['sport'] in (r.get('sp') or []) and r.get('v') in ('s', 'm', 'f')]
+        tests.sort(key=lambda r: r.get('d', ''), reverse=True)
+        tally = {}
+        for r in tests:
+            a = AREA.get(r.get('ar'), r.get('ar') or 'site')
+            tally.setdefault(a, {'a': a, 's': 0, 'm': 0, 'f': 0})[r['v']] += 1
+        tally = sorted(tally.values(), key=lambda t: -(t['s'] + t['m'] + t['f']))
+        latest = [{'n': r.get('n') or r.get('id'), 'study': r.get('k') == 'study', 'd': r.get('d', '')[:10], 't': r.get('t', ''),
+                   'v': VERDICT[r['v']], 'x': r.get('x') or '', 'a': AREA.get(r.get('ar'), r.get('ar') or '')}
+                  for r in tests[:12]]
+        out.append({'sport': sp['sport'], 'tab': sp['tab'], 'blocks': blocks, 'sheet': sheet.get(sp['sport']), 'tally': tally,
+                    'latest': latest, 'n': len(tests), 'shipped': sum(t['s'] for t in tally), 'part': sum(t['m'] for t in tally),
+                    'failed': sum(t['f'] for t in tally)})
+    return out
+
+
 def rq_card(s):
     """data-gfx-rq for the study's X card (assets/js/gfx.js buildRQ, same card as layouts/shortcodes/rq.html):
     question, answer, sample note, and up to 8 bars from the first chart series (evenly thinned)."""
@@ -474,9 +523,10 @@ def main():
                 e.pop('charts', None)
     out = {'studies': studies, 'sections': sections, 'fv_tables': glossary.get('fv_tables', [])}
     out['overview'] = overview(studies, sections, out['fv_tables'])
+    out['bysport'] = bysport(sections, out['overview']['sheets'])
     txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     (ROOT / 'data/library.json').write_text(txt)
-    write_page(studies, out['sections'], out['fv_tables'])
+    write_page(studies, out['sections'], out['fv_tables'], out['bysport'])
     print(f'library: {len(studies)} studies, {len(out["sections"])} glossary sections, {len(out["fv_tables"])} FV tables, {len(txt) // 1024} KB')
 
 
