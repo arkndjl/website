@@ -109,6 +109,7 @@ def feats(ship, c, r):
         elif nm == 'conv': x.append(r['P'] * abs(r['P']))                                 # top end off the straight line (round 3)
         elif nm == 'avail': x += [r['av'], 1.0] if r.get('av') is not None else [1.0, 0.0]  # share of team games, earlier seasons (round 3)
         elif nm == 'posAge': x += [a * (1.0 if r.get('pos') == p else 0.0) for p in c['pos'][1:]]
+        elif nm == 'trend': x += [r.get('tr') or 0.0, r.get('hp') or 0.0]                  # this season's rate less last season's (round 2)
         elif nm in CTX: x += [r[nm] - c['ctx'][nm], 0.0] if r.get(nm) is not None else [0.0, 1.0]   # context (round 4)
     return x
 
@@ -280,12 +281,14 @@ def nhl_rows(season, F):
         if s >= season: break
         for p in jload(F[s], {}).get('players', []):
             if p.get('toi'): car[p['id']] = car.get(p['id'], 0) + p['toi']
+    prv = {(p['id'], p.get('grp')): p['pwar'] / p['toi'] * 60 for p in jload(F.get(season - 1), {}).get('players', []) if p.get('toi') and p.get('pwar') is not None} if F.get(season - 1) else {}
     out = []
     for p in jload(F[season], {}).get('players', []):
         if not p.get('toi') or p.get('pwar') is None or p.get('grp') not in ('F', 'D', 'G'): continue
         g = p['grp']
         out.append({'p': p, 'id': p['id'], 'grp': g, 'P': p['pwar'] / p['toi'] * 60, 'D': p['war'] / p['toi'] * 60 if p.get('war') is not None else None,
                     'n': p['toi'], 'car': car.get(p['id'], 0), 'age': p.get('age'), 'pos': p.get('pos') if g == 'F' else g, 'gp': p.get('gp') or p.get('g'), 'tm': p.get('tm')})
+        q = prv.get((p['id'], g)); out[-1]['tr'], out[-1]['hp'] = ((out[-1]['P'] - q), 1.0) if q is not None else (0.0, 0.0)
     cx = nhl_ctx(season if season >= max(F) else None)
     cx = cx if season >= max(F) else cx.get(str(season), {})
     for r in out: r.update(zip(CTX, cx.get(str(r['id'])) or [None] * 4))
@@ -364,12 +367,12 @@ def nhl_build(pars, K):
                     'g': 0 if r.get('out') else p.get('gp'), 'ph': p.get('ph'), 'z': r2(z * f, 3), 'zr': r2(z, 5),
                     'xc': {'r60': r2(z, 3), 'tpg': r2(p['toi'] / p['gp'], 1) if p.get('gp') else None, 'pw': r2(p.get('pwar'), 1),
                            'hpm': r2(p.get('hpm'), 2), 'p3': r2(p.get('p3'), 1), 'il': p.get('il'),
-                           'dz': r2(r['dz'] * 100, 0) if r.get('dz') is not None and g == 'F' else None,
+                           'tr': r2(r['tr'], 3) if r.get('hp') and g == 'F' else None,
                            'sys': r2(r['sys'] * 100, 1) if r.get('sys') is not None and g != 'G' else None}})
     return out, {'season': cur, 'label': f'{cur - 1}-{str(cur)[2:]}', 'metric': 'pWAR/82', 'desc': 'WAR', 'sample': 'TOI', 'xcols': [
         ['r60', 'pWAR/60', 'projected WAR a 60 minutes, shrunk by career TOI (the rate OVR reads)', '%.3f'], ['tpg', 'TOI/GP', 'minutes a game this season (the role input, forwards)', '%.1f'],
         ['pw', 'pWAR', 'projected WAR over his minutes this season', '%.1f'],
-        ['dz', 'DZS%', 'defensive-zone share of his offensive and defensive zone starts (deployment input, forwards)', '%.0f'],
+        ['tr', 'TREND', "this season's pWAR a 60 less last season's (the trend input, forwards)", '%+.3f'],
         ['sys', 'OFF xG%', "his team's 5-on-5 expected-goal share with him off the ice (team and system input, skaters)", '%.1f'], ['hpm', 'HPM', 'projected goals a 60 over an average player', '%+.2f'],
         ['p3', '3Y', 'projected WAR over the next three seasons', '%.1f'], ['il', 'IN 3Y', 'chance he plays in the NHL three seasons from now, %', '%.0f']]}
 

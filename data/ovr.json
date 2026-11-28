@@ -863,7 +863,7 @@
   },
   "replOVR": 76,
   "sport": "nba",
-  "asof": "2026-11-28T22:07:56Z",
+  "asof": "2026-11-28T22:11:10Z",
   "n": 501,
   "anchors": {
    "r": -1.4,
@@ -1176,10 +1176,10 @@
     "%.1f"
    ],
    [
-    "dz",
-    "DZS%",
-    "defensive-zone share of his offensive and defensive zone starts (deployment input, forwards)",
-    "%.0f"
+    "tr",
+    "TREND",
+    "this season's pWAR a 60 less last season's (the trend input, forwards)",
+    "%+.3f"
    ],
    [
     "sys",
@@ -1210,8 +1210,8 @@
    {
     "tm": "TBL",
     "n": "TBL",
-    "ovr": 94,
-    "v": 29.736,
+    "ovr": 90,
+    "v": 28.658,
     "np": 26,
     "logo": null,
     "tier": null,
@@ -1227,18 +1227,45 @@
       "L"
      ],
      [
-      "Anthony Cirelli",
-      85,
+      "Jake Guentzel",
+      84,
       "C"
      ]
     ],
     "rk": 1
    },
    {
+    "tm": "CAR",
+    "n": "CAR",
+    "ovr": 89,
+    "v": 28.235,
+    "np": 28,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Jackson Blake",
+      86,
+      "R"
+     ],
+     [
+      "Logan Stankoven",
+      85,
+      "C"
+     ],
+     [
+      "Nikolaj Ehlers",
+      85,
+      "L"
+     ]
+    ],
+    "rk": 2
+   },
+   {
     "tm": "EDM",
     "n": "EDM",
-    "ovr": 94,
-    "v": 29.657,
+    "ovr": 88,
+    "v": 27.94,
     "np": 28,
     "logo": null,
     "tier": null,
@@ -1250,76 +1277,22 @@
      ],
      [
       "Leon Draisaitl",
-      94,
+      93,
       "C"
      ],
      [
       "Evan Bouchard",
-      92,
+      91,
       "D"
-     ]
-    ],
-    "rk": 2
-   },
-   {
-    "tm": "CAR",
-    "n": "CAR",
-    "ovr": 94,
-    "v": 29.635,
-    "np": 28,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Jackson Blake",
-      86,
-      "R"
-     ],
-     [
-      "Nikolaj Ehlers",
-      86,
-      "L"
-     ],
-     [
-      "Sebastian Aho",
-      85,
-      "C"
      ]
     ],
     "rk": 3
    },
    {
-    "tm": "NJD",
-    "n": "NJD",
-    "ovr": 90,
-    "v": 28.346,
-    "np": 26,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Jack Hughes",
-      92,
-      "C"
-     ],
-     [
-      "Jesper Bratt",
-      87,
-      "L"
-     ],
-     [
-      "Luke Evangelista",
-      85,
-      "R"
-     ]
-    ],
-    "rk": 4
-   },
-   {
     "tm": "COL",
     "n": "COL",
-    "ovr": 89,
-    "v": 27.764,
+    "ovr": 87,
+    "v": 27.506,
     "np": 27,
     "logo": null,
     "tier": null,
@@ -1331,7 +1304,7 @@
      ],
      [
       "Cale Makar",
-      89,
+      88,
       "D"
      ],
      [
@@ -1340,47 +1313,47 @@
       "C"
      ]
     ],
-    "rk": 5
+    "rk": 4
    },
    {
-    "tm": "BUF",
-    "n": "BUF",
-    "ovr": 88,
-    "v": 27.676,
-    "np": 28,
+    "tm": "NJD",
+    "n": "NJD",
+    "ovr": 85,
+    "v": 26.864,
+    "np": 26,
     "logo": null,
     "tier": null,
     "top": [
      [
-      "Rasmus Dahlin",
-      88,
-      "D"
+      "Jack Hughes",
+      90,
+      "C"
      ],
      [
-      "Zach Benson",
+      "Jesper Bratt",
       86,
       "L"
      ],
      [
-      "Tage Thompson",
-      85,
+      "Nico Hischier",
+      84,
       "C"
      ]
     ],
-    "rk": 6
+    "rk": 5
    },
    {
     "tm": "MIN",
     "n": "MIN",
-    "ovr": 85,
-    "v": 26.604,
+    "ovr": 82,
+    "v": 25.787,
     "np": 26,
     "logo": null,
     "tier": null,
     "top": [
      [
       "Quinn Hughes",
-      93,
+      92,
       "D"
      ],
      [
@@ -1394,20 +1367,74 @@
       "L"
      ]
     ],
+    "rk": 6
+   },
+   {
+    "tm": "VGK",
+    "n": "VGK",
+    "ovr": 82,
+    "v": 25.599,
+    "np": 25,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Jack Eichel",
+      87,
+      "C"
+     ],
+     [
+      "Mitch Marner",
+      86,
+      "R"
+     ],
+     [
+      "Trevor Connelly",
+      84,
+      "L"
+     ]
+    ],
     "rk": 7
+   },
+   {
+    "tm": "BUF",
+    "n": "BUF",
+    "ovr": 81,
+    "v": 25.362,
+    "np": 28,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Rasmus Dahlin",
+      87,
+      "D"
+     ],
+     [
+      "Tage Thompson",
+      85,
+      "C"
+     ],
+     [
+      "Zach Benson",
+      84,
+      "L"
+     ]
+    ],
+    "rk": 8
    },
    {
     "tm": "OTT",
     "n": "OTT",
-    "ovr": 85,
-    "v": 26.602,
+    "ovr": 81,
+    "v": 25.307,
     "np": 30,
     "logo": null,
     "tier": null,
     "top": [
      [
       "Tim St\u00fctzle",
-      87,
+      86,
       "C"
      ],
      [
@@ -1417,213 +1444,132 @@
      ],
      [
       "Drake Batherson",
-      83,
+      82,
       "R"
-     ]
-    ],
-    "rk": 8
-   },
-   {
-    "tm": "VGK",
-    "n": "VGK",
-    "ovr": 85,
-    "v": 26.331,
-    "np": 25,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Mitch Marner",
-      87,
-      "R"
-     ],
-     [
-      "Jack Eichel",
-      86,
-      "C"
-     ],
-     [
-      "Trevor Connelly",
-      85,
-      "L"
      ]
     ],
     "rk": 9
    },
    {
-    "tm": "MTL",
-    "n": "MTL",
-    "ovr": 82,
-    "v": 25.48,
-    "np": 26,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Lane Hutson",
-      94,
-      "D"
-     ],
-     [
-      "Nick Suzuki",
-      87,
-      "C"
-     ],
-     [
-      "Cole Caufield",
-      86,
-      "R"
-     ]
-    ],
-    "rk": 10
-   },
-   {
     "tm": "WSH",
     "n": "WSH",
-    "ovr": 82,
-    "v": 25.348,
+    "ovr": 79,
+    "v": 24.456,
     "np": 28,
     "logo": null,
     "tier": null,
     "top": [
      [
       "Jordan Kyrou",
-      85,
+      84,
       "R"
-     ],
-     [
-      "Pierre-Luc Dubois",
-      81,
-      "C"
      ],
      [
       "Cole Hutson",
       80,
       "D"
+     ],
+     [
+      "Alex Tuch",
+      80,
+      "R"
+     ]
+    ],
+    "rk": 10
+   },
+   {
+    "tm": "MTL",
+    "n": "MTL",
+    "ovr": 77,
+    "v": 23.889,
+    "np": 26,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Lane Hutson",
+      93,
+      "D"
+     ],
+     [
+      "Nick Suzuki",
+      86,
+      "C"
+     ],
+     [
+      "Cole Caufield",
+      85,
+      "R"
      ]
     ],
     "rk": 11
    },
    {
-    "tm": "NYR",
-    "n": "NYR",
-    "ovr": 79,
-    "v": 24.543,
-    "np": 31,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Adam Fox",
-      94,
-      "D"
-     ],
-     [
-      "Alexis Lafreni\u00e8re",
-      83,
-      "L"
-     ],
-     [
-      "Pavel Dorofeyev",
-      83,
-      "R"
-     ]
-    ],
-    "rk": 12
-   },
-   {
     "tm": "DAL",
     "n": "DAL",
-    "ovr": 79,
-    "v": 24.209,
+    "ovr": 75,
+    "v": 23.12,
     "np": 28,
     "logo": null,
     "tier": null,
     "top": [
+     [
+      "Jason Robertson",
+      88,
+      "L"
+     ],
      [
       "Jake Oettinger",
       87,
       "G"
      ],
      [
-      "Jason Robertson",
-      87,
+      "Mikko Rantanen",
+      84,
+      "R"
+     ]
+    ],
+    "rk": 12
+   },
+   {
+    "tm": "NYR",
+    "n": "NYR",
+    "ovr": 75,
+    "v": 22.894,
+    "np": 31,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Adam Fox",
+      92,
+      "D"
+     ],
+     [
+      "Alexis Lafreni\u00e8re",
+      82,
       "L"
      ],
      [
-      "Mikko Rantanen",
-      85,
+      "Pavel Dorofeyev",
+      82,
       "R"
      ]
     ],
     "rk": 13
    },
    {
-    "tm": "STL",
-    "n": "STL",
-    "ovr": 78,
-    "v": 24.155,
-    "np": 29,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Robert Thomas",
-      87,
-      "C"
-     ],
-     [
-      "Dylan Holloway",
-      85,
-      "L"
-     ],
-     [
-      "Joel Hofer",
-      84,
-      "G"
-     ]
-    ],
-    "rk": 14
-   },
-   {
-    "tm": "BOS",
-    "n": "BOS",
-    "ovr": 78,
-    "v": 23.84,
-    "np": 24,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "David Pastrnak",
-      88,
-      "R"
-     ],
-     [
-      "Jeremy Swayman",
-      87,
-      "G"
-     ],
-     [
-      "Morgan Geekie",
-      83,
-      "C"
-     ]
-    ],
-    "rk": 15
-   },
-   {
     "tm": "UTA",
     "n": "UTA",
     "ovr": 75,
-    "v": 23.012,
+    "v": 22.536,
     "np": 27,
     "logo": null,
     "tier": null,
     "top": [
      [
       "Logan Cooley",
-      86,
+      85,
       "C"
      ],
      [
@@ -1633,17 +1579,44 @@
      ],
      [
       "Dylan Guenther",
-      82,
+      81,
       "R"
      ]
     ],
-    "rk": 16
+    "rk": 14
+   },
+   {
+    "tm": "STL",
+    "n": "STL",
+    "ovr": 75,
+    "v": 22.508,
+    "np": 29,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Dylan Holloway",
+      85,
+      "L"
+     ],
+     [
+      "Joel Hofer",
+      84,
+      "G"
+     ],
+     [
+      "Robert Thomas",
+      84,
+      "C"
+     ]
+    ],
+    "rk": 15
    },
    {
     "tm": "WPG",
     "n": "WPG",
-    "ovr": 75,
-    "v": 22.456,
+    "ovr": 74,
+    "v": 22.163,
     "np": 27,
     "logo": null,
     "tier": null,
@@ -1664,20 +1637,74 @@
       "D"
      ]
     ],
+    "rk": 16
+   },
+   {
+    "tm": "BOS",
+    "n": "BOS",
+    "ovr": 74,
+    "v": 21.83,
+    "np": 24,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Jeremy Swayman",
+      87,
+      "G"
+     ],
+     [
+      "David Pastrnak",
+      86,
+      "R"
+     ],
+     [
+      "Morgan Geekie",
+      82,
+      "C"
+     ]
+    ],
     "rk": 17
+   },
+   {
+    "tm": "FLA",
+    "n": "FLA",
+    "ovr": 74,
+    "v": 21.035,
+    "np": 26,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Matthew Tkachuk",
+      87,
+      "L"
+     ],
+     [
+      "Brady Tkachuk",
+      86,
+      "L"
+     ],
+     [
+      "Sam Reinhart",
+      81,
+      "C"
+     ]
+    ],
+    "rk": 18
    },
    {
     "tm": "ANA",
     "n": "ANA",
-    "ovr": 75,
-    "v": 22.314,
+    "ovr": 74,
+    "v": 20.852,
     "np": 30,
     "logo": null,
     "tier": null,
     "top": [
      [
       "Leo Carlsson",
-      87,
+      86,
       "C"
      ],
      [
@@ -1687,78 +1714,24 @@
      ],
      [
       "Beckett Sennecke",
-      84,
+      82,
       "R"
-     ]
-    ],
-    "rk": 18
-   },
-   {
-    "tm": "FLA",
-    "n": "FLA",
-    "ovr": 74,
-    "v": 21.673,
-    "np": 26,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Matthew Tkachuk",
-      86,
-      "L"
-     ],
-     [
-      "Brady Tkachuk",
-      85,
-      "L"
-     ],
-     [
-      "Sam Reinhart",
-      80,
-      "C"
      ]
     ],
     "rk": 19
    },
    {
-    "tm": "PIT",
-    "n": "PIT",
-    "ovr": 74,
-    "v": 21.364,
-    "np": 28,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Tommy Novak",
-      82,
-      "C"
-     ],
-     [
-      "Ben Kindel",
-      80,
-      "C"
-     ],
-     [
-      "Evgeni Malkin",
-      80,
-      "C"
-     ]
-    ],
-    "rk": 20
-   },
-   {
     "tm": "CBJ",
     "n": "CBJ",
-    "ovr": 74,
-    "v": 21.287,
+    "ovr": 73,
+    "v": 20.172,
     "np": 29,
     "logo": null,
     "tier": null,
     "top": [
      [
       "Zach Werenski",
-      87,
+      86,
       "D"
      ],
      [
@@ -1767,90 +1740,117 @@
       "G"
      ],
      [
-      "Kent Johnson",
-      81,
+      "Matthew Knies",
+      80,
+      "L"
+     ]
+    ],
+    "rk": 20
+   },
+   {
+    "tm": "PIT",
+    "n": "PIT",
+    "ovr": 73,
+    "v": 19.598,
+    "np": 28,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Tommy Novak",
+      79,
+      "C"
+     ],
+     [
+      "Ben Kindel",
+      79,
+      "C"
+     ],
+     [
+      "Evgeni Malkin",
+      79,
       "C"
      ]
     ],
     "rk": 21
    },
    {
-    "tm": "PHI",
-    "n": "PHI",
-    "ovr": 73,
-    "v": 20.173,
-    "np": 31,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Matvei Michkov",
-      83,
-      "R"
-     ],
-     [
-      "Porter Martone",
-      83,
-      "R"
-     ],
-     [
-      "Denver Barkey",
-      83,
-      "C"
-     ]
-    ],
-    "rk": 22
-   },
-   {
     "tm": "SJS",
     "n": "SJS",
-    "ovr": 73,
-    "v": 19.723,
+    "ovr": 72,
+    "v": 18.424,
     "np": 26,
     "logo": null,
     "tier": null,
     "top": [
      [
       "Macklin Celebrini",
-      90,
+      89,
       "C"
      ],
      [
       "Ivar Stenberg",
-      85,
+      81,
       "L"
      ],
      [
       "Will Smith",
-      82,
+      80,
       "C"
      ]
     ],
-    "rk": 23
+    "rk": 22
    },
    {
     "tm": "NSH",
     "n": "NSH",
-    "ovr": 73,
-    "v": 19.676,
+    "ovr": 72,
+    "v": 18.199,
     "np": 27,
     "logo": null,
     "tier": null,
     "top": [
      [
       "Filip Forsberg",
-      82,
+      81,
       "L"
      ],
      [
       "Shane Wright",
-      81,
+      79,
       "C"
      ],
      [
-      "Steven Stamkos",
-      80,
+      "Ryan O'Reilly",
+      78,
       "C"
+     ]
+    ],
+    "rk": 23
+   },
+   {
+    "tm": "PHI",
+    "n": "PHI",
+    "ovr": 72,
+    "v": 18.121,
+    "np": 31,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Matvei Michkov",
+      81,
+      "R"
+     ],
+     [
+      "Tyson Foerster",
+      79,
+      "R"
+     ],
+     [
+      "Porter Martone",
+      79,
+      "R"
      ]
     ],
     "rk": 24
@@ -1859,7 +1859,7 @@
     "tm": "TOR",
     "n": "TOR",
     "ovr": 72,
-    "v": 19.052,
+    "v": 18.013,
     "np": 30,
     "logo": null,
     "tier": null,
@@ -1871,12 +1871,12 @@
      ],
      [
       "William Nylander",
-      84,
+      83,
       "R"
      ],
      [
       "Kirill Marchenko",
-      84,
+      83,
       "R"
      ]
     ],
@@ -1886,20 +1886,20 @@
     "tm": "DET",
     "n": "DET",
     "ovr": 72,
-    "v": 18.059,
+    "v": 17.697,
     "np": 29,
     "logo": null,
     "tier": null,
     "top": [
      [
-      "Lucas Raymond",
-      86,
-      "L"
-     ],
-     [
       "Alex DeBrincat",
       85,
       "R"
+     ],
+     [
+      "Lucas Raymond",
+      85,
+      "L"
      ],
      [
       "Moritz Seider",
@@ -1912,17 +1912,12 @@
    {
     "tm": "SEA",
     "n": "SEA",
-    "ovr": 72,
-    "v": 17.907,
+    "ovr": 71,
+    "v": 16.463,
     "np": 26,
     "logo": null,
     "tier": null,
     "top": [
-     [
-      "Berkly Catton",
-      82,
-      "C"
-     ],
      [
       "Mackie Samoskevich",
       82,
@@ -1930,7 +1925,12 @@
      ],
      [
       "Matty Beniers",
-      81,
+      80,
+      "C"
+     ],
+     [
+      "Berkly Catton",
+      80,
       "C"
      ]
     ],
@@ -1939,15 +1939,15 @@
    {
     "tm": "LAK",
     "n": "LAK",
-    "ovr": 71,
-    "v": 17.203,
+    "ovr": 70,
+    "v": 16.025,
     "np": 27,
     "logo": null,
     "tier": null,
     "top": [
      [
       "Artemi Panarin",
-      86,
+      84,
       "L"
      ],
      [
@@ -1966,8 +1966,8 @@
    {
     "tm": "NYI",
     "n": "NYI",
-    "ovr": 71,
-    "v": 16.967,
+    "ovr": 70,
+    "v": 15.632,
     "np": 26,
     "logo": null,
     "tier": null,
@@ -1979,13 +1979,13 @@
      ],
      [
       "Mathew Barzal",
-      84,
+      82,
       "C"
      ],
      [
-      "Simon Holmstrom",
-      80,
-      "R"
+      "Bo Horvat",
+      79,
+      "C"
      ]
     ],
     "rk": 29
@@ -1993,8 +1993,8 @@
    {
     "tm": "CHI",
     "n": "CHI",
-    "ovr": 71,
-    "v": 16.079,
+    "ovr": 70,
+    "v": 14.968,
     "np": 29,
     "logo": null,
     "tier": null,
@@ -2006,13 +2006,13 @@
      ],
      [
       "Connor Bedard",
-      81,
+      80,
       "C"
      ],
      [
-      "Roman Kantserov",
+      "Frank Nazar",
       79,
-      "R"
+      "C"
      ]
     ],
     "rk": 30
@@ -2020,8 +2020,8 @@
    {
     "tm": "CGY",
     "n": "CGY",
-    "ovr": 70,
-    "v": 15.661,
+    "ovr": 69,
+    "v": 13.174,
     "np": 29,
     "logo": null,
     "tier": null,
@@ -2033,7 +2033,7 @@
      ],
      [
       "Matvei Gridin",
-      82,
+      79,
       "R"
      ],
      [
@@ -2048,18 +2048,18 @@
     "tm": "VAN",
     "n": "VAN",
     "ovr": 68,
-    "v": 12.133,
+    "v": 11.762,
     "np": 28,
     "logo": null,
     "tier": null,
     "top": [
      [
-      "Marco Rossi",
+      "Elias Pettersson",
       80,
       "C"
      ],
      [
-      "Elias Pettersson",
+      "Marco Rossi",
       79,
       "C"
      ],
@@ -2074,19 +2074,19 @@
   ],
   "teamAnchors": {
    "r": 0.0,
-   "s": 22.947,
-   "t": 30.76,
+   "s": 22.956,
+   "t": 31.394,
    "unit": "team pWAR, 82 games"
   },
-  "replOVR": 70,
+  "replOVR": 71,
   "sport": "nhl",
-  "asof": "2026-11-28T22:07:57Z",
+  "asof": "2026-11-28T22:11:10Z",
   "n": 885,
   "anchors": {
    "r": 0.0,
-   "s": 1.516,
-   "a": 2.406,
-   "t": 3.994,
+   "s": 1.493,
+   "a": 2.461,
+   "t": 4.302,
    "toi": {
     "F": 1129.0,
     "D": 1440.0,
@@ -2099,8 +2099,8 @@
    "unit": "WAR a full season",
    "G": {
     "r": 0.0,
-    "s": 2.706,
-    "t": 3.442
+    "s": 2.705,
+    "t": 3.445
    }
   },
   "top": [
@@ -2109,7 +2109,7 @@
     "tm": "EDM",
     "pos": "C",
     "ovr": 95,
-    "lo": 90,
+    "lo": 91,
     "hi": 97,
     "age": 29
    },
@@ -2117,41 +2117,23 @@
     "n": "Lane Hutson",
     "tm": "MTL",
     "pos": "D",
-    "ovr": 94,
-    "lo": 89,
-    "hi": 96,
+    "ovr": 93,
+    "lo": 88,
+    "hi": 95,
     "age": 22
    },
    {
     "n": "Leon Draisaitl",
     "tm": "EDM",
     "pos": "C",
-    "ovr": 94,
+    "ovr": 93,
     "lo": 88,
     "hi": 96,
     "age": 30
    },
    {
-    "n": "Adam Fox",
-    "tm": "NYR",
-    "pos": "D",
-    "ovr": 94,
-    "lo": 89,
-    "hi": 96,
-    "age": 28
-   },
-   {
     "n": "Quinn Hughes",
     "tm": "MIN",
-    "pos": "D",
-    "ovr": 93,
-    "lo": 88,
-    "hi": 96,
-    "age": 26
-   },
-   {
-    "n": "Evan Bouchard",
-    "tm": "EDM",
     "pos": "D",
     "ovr": 92,
     "lo": 87,
@@ -2159,13 +2141,13 @@
     "age": 26
    },
    {
-    "n": "Jack Hughes",
-    "tm": "NJD",
-    "pos": "C",
+    "n": "Adam Fox",
+    "tm": "NYR",
+    "pos": "D",
     "ovr": 92,
-    "lo": 85,
+    "lo": 87,
     "hi": 95,
-    "age": 25
+    "age": 28
    },
    {
     "n": "Jesper Wallstedt",
@@ -2175,6 +2157,15 @@
     "lo": null,
     "hi": null,
     "age": 23
+   },
+   {
+    "n": "Evan Bouchard",
+    "tm": "EDM",
+    "pos": "D",
+    "ovr": 91,
+    "lo": 87,
+    "hi": 95,
+    "age": 26
    },
    {
     "n": "Nikita Kucherov",
@@ -2190,36 +2181,36 @@
     "tm": "COL",
     "pos": "C",
     "ovr": 91,
-    "lo": 84,
+    "lo": 85,
     "hi": 95,
     "age": 31
    },
    {
-    "n": "Macklin Celebrini",
-    "tm": "SJS",
+    "n": "Jack Hughes",
+    "tm": "NJD",
     "pos": "C",
     "ovr": 90,
-    "lo": 83,
+    "lo": 84,
     "hi": 95,
-    "age": 20
+    "age": 25
    },
    {
     "n": "Brandon Hagel",
     "tm": "TBL",
     "pos": "L",
     "ovr": 90,
-    "lo": 83,
+    "lo": 84,
     "hi": 95,
     "age": 28
    },
    {
-    "n": "Cale Makar",
-    "tm": "COL",
-    "pos": "D",
+    "n": "Macklin Celebrini",
+    "tm": "SJS",
+    "pos": "C",
     "ovr": 89,
-    "lo": 84,
+    "lo": 83,
     "hi": 94,
-    "age": 27
+    "age": 20
    },
    {
     "n": "Spencer Knight",
@@ -2235,27 +2226,27 @@
     "tm": "MIN",
     "pos": "L",
     "ovr": 88,
-    "lo": 81,
-    "hi": 94,
+    "lo": 82,
+    "hi": 93,
     "age": 29
    },
    {
-    "n": "Rasmus Dahlin",
-    "tm": "BUF",
-    "pos": "D",
+    "n": "Jason Robertson",
+    "tm": "DAL",
+    "pos": "L",
     "ovr": 88,
     "lo": 82,
     "hi": 93,
-    "age": 26
+    "age": 27
    },
    {
-    "n": "David Pastrnak",
-    "tm": "BOS",
-    "pos": "R",
+    "n": "Cale Makar",
+    "tm": "COL",
+    "pos": "D",
     "ovr": 88,
-    "lo": 82,
-    "hi": 94,
-    "age": 30
+    "lo": 83,
+    "hi": 93,
+    "age": 27
    },
    {
     "n": "Jake Oettinger",
@@ -2276,76 +2267,40 @@
     "age": 27
    },
    {
-    "n": "Zach Werenski",
-    "tm": "CBJ",
+    "n": "Rasmus Dahlin",
+    "tm": "BUF",
     "pos": "D",
     "ovr": 87,
     "lo": 82,
+    "hi": 91,
+    "age": 26
+   },
+   {
+    "n": "Jack Eichel",
+    "tm": "VGK",
+    "pos": "C",
+    "ovr": 87,
+    "lo": 81,
     "hi": 92,
     "age": 29
    },
    {
-    "n": "Tim St\u00fctzle",
-    "tm": "OTT",
-    "pos": "C",
-    "ovr": 87,
-    "lo": 80,
-    "hi": 93,
-    "age": 24
-   },
-   {
-    "n": "Robert Thomas",
-    "tm": "STL",
-    "pos": "C",
-    "ovr": 87,
-    "lo": 80,
-    "hi": 93,
-    "age": 27
-   },
-   {
-    "n": "Mitch Marner",
-    "tm": "VGK",
-    "pos": "R",
-    "ovr": 87,
-    "lo": 81,
-    "hi": 93,
-    "age": 29
-   },
-   {
-    "n": "Jason Robertson",
-    "tm": "DAL",
+    "n": "Matthew Tkachuk",
+    "tm": "FLA",
     "pos": "L",
     "ovr": 87,
     "lo": 81,
-    "hi": 93,
-    "age": 27
-   },
-   {
-    "n": "Leo Carlsson",
-    "tm": "ANA",
-    "pos": "C",
-    "ovr": 87,
-    "lo": 80,
-    "hi": 93,
-    "age": 21
-   },
-   {
-    "n": "Jesper Bratt",
-    "tm": "NJD",
-    "pos": "L",
-    "ovr": 87,
-    "lo": 80,
-    "hi": 93,
+    "hi": 92,
     "age": 28
    },
    {
-    "n": "Nick Suzuki",
-    "tm": "MTL",
-    "pos": "C",
-    "ovr": 87,
-    "lo": 81,
-    "hi": 93,
-    "age": 27
+    "n": "Zach Werenski",
+    "tm": "CBJ",
+    "pos": "D",
+    "ovr": 86,
+    "lo": 82,
+    "hi": 91,
+    "age": 29
    },
    {
     "n": "Matt Boldy",
@@ -2353,26 +2308,71 @@
     "pos": "L",
     "ovr": 86,
     "lo": 80,
-    "hi": 93,
+    "hi": 92,
     "age": 25
    },
    {
-    "n": "Jack Eichel",
-    "tm": "VGK",
+    "n": "Tim St\u00fctzle",
+    "tm": "OTT",
     "pos": "C",
+    "ovr": 86,
+    "lo": 80,
+    "hi": 92,
+    "age": 24
+   },
+   {
+    "n": "Mitch Marner",
+    "tm": "VGK",
+    "pos": "R",
     "ovr": 86,
     "lo": 79,
     "hi": 92,
     "age": 29
    },
    {
-    "n": "Zach Benson",
-    "tm": "BUF",
+    "n": "David Pastrnak",
+    "tm": "BOS",
+    "pos": "R",
+    "ovr": 86,
+    "lo": 80,
+    "hi": 92,
+    "age": 30
+   },
+   {
+    "n": "Leo Carlsson",
+    "tm": "ANA",
+    "pos": "C",
+    "ovr": 86,
+    "lo": 79,
+    "hi": 92,
+    "age": 21
+   },
+   {
+    "n": "Martin Necas",
+    "tm": "COL",
+    "pos": "C",
+    "ovr": 86,
+    "lo": 80,
+    "hi": 92,
+    "age": 27
+   },
+   {
+    "n": "Jesper Bratt",
+    "tm": "NJD",
     "pos": "L",
     "ovr": 86,
     "lo": 80,
-    "hi": 93,
-    "age": 21
+    "hi": 92,
+    "age": 28
+   },
+   {
+    "n": "Jackson Blake",
+    "tm": "CAR",
+    "pos": "R",
+    "ovr": 86,
+    "lo": 79,
+    "hi": 92,
+    "age": 23
    }
   ]
  },
@@ -3270,7 +3270,7 @@
   },
   "replOVR": 75,
   "sport": "nfl",
-  "asof": "2026-11-28T22:07:57Z",
+  "asof": "2026-11-28T22:11:10Z",
   "n": 1793,
   "anchors": {
    "r": -0.187,
@@ -3582,15 +3582,15 @@
     "%.1f"
    ]
   ],
-  "replOVR": 73,
+  "replOVR": 74,
   "sport": "soccer",
-  "asof": "2026-11-28T22:07:57Z",
+  "asof": "2026-11-28T22:11:10Z",
   "n": 300,
   "anchors": {
    "r": 0.0,
-   "s": 3.554,
-   "a": 6.789,
-   "t": 18.066,
+   "s": 3.565,
+   "a": 6.873,
+   "t": 18.218,
    "from": [
     2015,
     2022
@@ -3603,7 +3603,7 @@
     "tm": "Bayern Munich",
     "pos": "F",
     "ovr": 97,
-    "lo": 95,
+    "lo": 96,
     "hi": 98,
     "age": 25.0
    },
@@ -3612,7 +3612,7 @@
     "tm": "Barcelona",
     "pos": "F",
     "ovr": 96,
-    "lo": 94,
+    "lo": 95,
     "hi": 97,
     "age": 19.4
    },
@@ -3621,7 +3621,7 @@
     "tm": "Bayern Munich",
     "pos": "F",
     "ovr": 96,
-    "lo": 94,
+    "lo": 95,
     "hi": 97,
     "age": 33.3
    },
@@ -3629,8 +3629,8 @@
     "n": "Raphinha",
     "tm": "Barcelona",
     "pos": "F",
-    "ovr": 94,
-    "lo": 92,
+    "ovr": 95,
+    "lo": 93,
     "hi": 96,
     "age": 29.9
    },
@@ -3638,37 +3638,55 @@
     "n": "Kylian Mbappe-Lottin",
     "tm": "Real Madrid",
     "pos": "F",
-    "ovr": 93,
-    "lo": 90,
-    "hi": 95,
+    "ovr": 94,
+    "lo": 92,
+    "hi": 96,
     "age": 27.9
    },
    {
     "n": "Ferm\u00edn L\u00f3pez",
     "tm": "Barcelona",
     "pos": "M",
-    "ovr": 93,
-    "lo": 89,
-    "hi": 95,
+    "ovr": 94,
+    "lo": 91,
+    "hi": 96,
     "age": 23.6
+   },
+   {
+    "n": "Ousmane Demb\u00e9l\u00e9",
+    "tm": "Paris Saint Germain",
+    "pos": "F",
+    "ovr": 94,
+    "lo": 91,
+    "hi": 96,
+    "age": 29.5
+   },
+   {
+    "n": "Mathis Cherki",
+    "tm": "Manchester City",
+    "pos": "M",
+    "ovr": 93,
+    "lo": 90,
+    "hi": 95,
+    "age": 23.3
    },
    {
     "n": "Luis D\u00edaz",
     "tm": "Bayern Munich",
     "pos": "F",
     "ovr": 93,
-    "lo": 89,
-    "hi": 95,
+    "lo": 90,
+    "hi": 96,
     "age": 29.9
    },
    {
-    "n": "Ousmane Demb\u00e9l\u00e9",
-    "tm": "Paris Saint Germain",
-    "pos": "F",
-    "ovr": 93,
-    "lo": 89,
-    "hi": 95,
-    "age": 29.5
+    "n": "Bruno Fernandes",
+    "tm": "Manchester United",
+    "pos": "M",
+    "ovr": 92,
+    "lo": 88,
+    "hi": 94,
+    "age": 32.2
    },
    {
     "n": "Arda G\u00fcler",
@@ -3676,7 +3694,7 @@
     "pos": "F",
     "ovr": 92,
     "lo": 88,
-    "hi": 94,
+    "hi": 95,
     "age": 21.8
    },
    {
@@ -3684,115 +3702,88 @@
     "tm": "Bayern Munich",
     "pos": "M",
     "ovr": 92,
-    "lo": 88,
-    "hi": 94,
+    "lo": 89,
+    "hi": 95,
     "age": 31.8
-   },
-   {
-    "n": "Mathis Cherki",
-    "tm": "Manchester City",
-    "pos": "M",
-    "ovr": 92,
-    "lo": 88,
-    "hi": 94,
-    "age": 23.3
-   },
-   {
-    "n": "Bruno Fernandes",
-    "tm": "Manchester United",
-    "pos": "M",
-    "ovr": 91,
-    "lo": 87,
-    "hi": 94,
-    "age": 32.2
    },
    {
     "n": "Dani Olmo",
     "tm": "Barcelona",
     "pos": "M",
-    "ovr": 91,
-    "lo": 87,
-    "hi": 94,
+    "ovr": 92,
+    "lo": 88,
+    "hi": 95,
     "age": 28.6
    },
    {
     "n": "Erling Haaland",
     "tm": "Manchester City",
     "pos": "F",
-    "ovr": 90,
-    "lo": 86,
-    "hi": 93,
+    "ovr": 91,
+    "lo": 87,
+    "hi": 94,
     "age": 26.4
+   },
+   {
+    "n": "Federico Dimarco",
+    "tm": "Inter",
+    "pos": "M",
+    "ovr": 91,
+    "lo": 87,
+    "hi": 94,
+    "age": 29.1
    },
    {
     "n": "J\u00e9remy Doku",
     "tm": "Manchester City",
     "pos": "F",
-    "ovr": 90,
-    "lo": 85,
-    "hi": 93,
+    "ovr": 91,
+    "lo": 86,
+    "hi": 94,
     "age": 24.5
    },
    {
     "n": "Nuno Mendes",
     "tm": "Paris Saint Germain",
     "pos": "D",
-    "ovr": 90,
-    "lo": 85,
-    "hi": 93,
+    "ovr": 91,
+    "lo": 87,
+    "hi": 94,
     "age": 24.4
    },
    {
     "n": "\u00c1lex Baena",
     "tm": "Atletico Madrid",
     "pos": "M",
-    "ovr": 89,
-    "lo": 85,
-    "hi": 93,
+    "ovr": 90,
+    "lo": 86,
+    "hi": 94,
     "age": 25.4
-   },
-   {
-    "n": "Federico Dimarco",
-    "tm": "Inter",
-    "pos": "M",
-    "ovr": 89,
-    "lo": 85,
-    "hi": 93,
-    "age": 29.1
    },
    {
     "n": "Bukayo Saka",
     "tm": "Arsenal",
     "pos": "F",
-    "ovr": 89,
-    "lo": 85,
-    "hi": 93,
+    "ovr": 90,
+    "lo": 86,
+    "hi": 94,
     "age": 25.2
    },
    {
     "n": "Konrad Laimer",
     "tm": "Bayern Munich",
     "pos": "D",
-    "ovr": 89,
-    "lo": 84,
+    "ovr": 90,
+    "lo": 86,
     "hi": 93,
     "age": 29.5
-   },
-   {
-    "n": "Karim Adeyemi",
-    "tm": "Barcelona",
-    "pos": "F",
-    "ovr": 89,
-    "lo": 84,
-    "hi": 93,
-    "age": 24.9
    },
    {
     "n": "Ismael Saibari",
     "tm": "Bayern Munich",
     "pos": "M",
-    "ovr": 89,
-    "lo": 84,
+    "ovr": 90,
+    "lo": 86,
     "hi": 93,
     "age": 25.8
    },
@@ -3800,8 +3791,8 @@
     "n": "Lautaro Mart\u00ednez",
     "tm": "Inter",
     "pos": "F",
-    "ovr": 89,
-    "lo": 85,
+    "ovr": 90,
+    "lo": 86,
     "hi": 93,
     "age": 29.3
    },
@@ -3809,10 +3800,64 @@
     "n": "Pedri",
     "tm": "Barcelona",
     "pos": "M",
-    "ovr": 88,
-    "lo": 83,
+    "ovr": 89,
+    "lo": 85,
     "hi": 92,
     "age": 24.0
+   },
+   {
+    "n": "Martin Odegaard",
+    "tm": "Arsenal",
+    "pos": "M",
+    "ovr": 89,
+    "lo": 85,
+    "hi": 92,
+    "age": 27.9
+   },
+   {
+    "n": "Enzo Fern\u00e1ndez",
+    "tm": "Manchester City",
+    "pos": "M",
+    "ovr": 89,
+    "lo": 85,
+    "hi": 93,
+    "age": 25.9
+   },
+   {
+    "n": "Achraf Hakimi",
+    "tm": "Paris Saint Germain",
+    "pos": "D",
+    "ovr": 89,
+    "lo": 85,
+    "hi": 93,
+    "age": 28.1
+   },
+   {
+    "n": "Karim Adeyemi",
+    "tm": "Barcelona",
+    "pos": "F",
+    "ovr": 89,
+    "lo": 85,
+    "hi": 93,
+    "age": 24.9
+   },
+   {
+    "n": "Khvicha Kvaratskhelia",
+    "tm": "Paris Saint Germain",
+    "pos": "F",
+    "ovr": 89,
+    "lo": 84,
+    "hi": 93,
+    "age": 25.8
+   },
+   {
+    "n": "Jude Bellingham",
+    "tm": "Real Madrid",
+    "pos": "M",
+    "ovr": 88,
+    "lo": 84,
+    "hi": 92,
+    "age": 23.4
    },
    {
     "n": "Bryan Mbeumo",
@@ -3822,51 +3867,6 @@
     "lo": 84,
     "hi": 92,
     "age": 27.3
-   },
-   {
-    "n": "Donyell Malen",
-    "tm": "Roma",
-    "pos": "F",
-    "ovr": 88,
-    "lo": 84,
-    "hi": 92,
-    "age": 27.9
-   },
-   {
-    "n": "Vin\u00edcius J\u00fanior",
-    "tm": "Real Madrid",
-    "pos": "F",
-    "ovr": 88,
-    "lo": 83,
-    "hi": 92,
-    "age": 26.4
-   },
-   {
-    "n": "Achraf Hakimi",
-    "tm": "Paris Saint Germain",
-    "pos": "D",
-    "ovr": 88,
-    "lo": 83,
-    "hi": 92,
-    "age": 28.1
-   },
-   {
-    "n": "Rodrigo Mora",
-    "tm": "Roma",
-    "pos": "M",
-    "ovr": 88,
-    "lo": 83,
-    "hi": 92,
-    "age": 19.6
-   },
-   {
-    "n": "Phil Foden",
-    "tm": "Manchester City",
-    "pos": "F",
-    "ovr": 88,
-    "lo": 83,
-    "hi": 92,
-    "age": 26.5
    }
   ]
  },
@@ -3903,7 +3903,7 @@
   ],
   "replOVR": 81,
   "sport": "atp",
-  "asof": "2026-11-28T22:07:57Z",
+  "asof": "2026-11-28T22:11:10Z",
   "n": 200,
   "anchors": {
    "r": -1.0512,
@@ -4218,7 +4218,7 @@
   ],
   "replOVR": 81,
   "sport": "wta",
-  "asof": "2026-11-28T22:07:57Z",
+  "asof": "2026-11-28T22:11:10Z",
   "n": 200,
   "anchors": {
    "r": -1.1786,
@@ -5366,7 +5366,7 @@
   },
   "replOVR": 71,
   "sport": "cs2",
-  "asof": "2026-11-28T22:07:57Z",
+  "asof": "2026-11-28T22:11:10Z",
   "n": 400,
   "anchors": {
    "r": -2.92,
@@ -5925,8 +5925,8 @@
    {
     "tm": "TBL",
     "n": "TBL",
-    "ovr": 94,
-    "v": 29.736,
+    "ovr": 90,
+    "v": 28.658,
     "np": 26,
     "logo": null,
     "tier": null,
@@ -5942,18 +5942,45 @@
       "L"
      ],
      [
-      "Anthony Cirelli",
-      85,
+      "Jake Guentzel",
+      84,
       "C"
      ]
     ],
     "rk": 1
    },
    {
+    "tm": "CAR",
+    "n": "CAR",
+    "ovr": 89,
+    "v": 28.235,
+    "np": 28,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Jackson Blake",
+      86,
+      "R"
+     ],
+     [
+      "Logan Stankoven",
+      85,
+      "C"
+     ],
+     [
+      "Nikolaj Ehlers",
+      85,
+      "L"
+     ]
+    ],
+    "rk": 2
+   },
+   {
     "tm": "EDM",
     "n": "EDM",
-    "ovr": 94,
-    "v": 29.657,
+    "ovr": 88,
+    "v": 27.94,
     "np": 28,
     "logo": null,
     "tier": null,
@@ -5965,76 +5992,22 @@
      ],
      [
       "Leon Draisaitl",
-      94,
+      93,
       "C"
      ],
      [
       "Evan Bouchard",
-      92,
+      91,
       "D"
-     ]
-    ],
-    "rk": 2
-   },
-   {
-    "tm": "CAR",
-    "n": "CAR",
-    "ovr": 94,
-    "v": 29.635,
-    "np": 28,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Jackson Blake",
-      86,
-      "R"
-     ],
-     [
-      "Nikolaj Ehlers",
-      86,
-      "L"
-     ],
-     [
-      "Sebastian Aho",
-      85,
-      "C"
      ]
     ],
     "rk": 3
    },
    {
-    "tm": "NJD",
-    "n": "NJD",
-    "ovr": 90,
-    "v": 28.346,
-    "np": 26,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Jack Hughes",
-      92,
-      "C"
-     ],
-     [
-      "Jesper Bratt",
-      87,
-      "L"
-     ],
-     [
-      "Luke Evangelista",
-      85,
-      "R"
-     ]
-    ],
-    "rk": 4
-   },
-   {
     "tm": "COL",
     "n": "COL",
-    "ovr": 89,
-    "v": 27.764,
+    "ovr": 87,
+    "v": 27.506,
     "np": 27,
     "logo": null,
     "tier": null,
@@ -6046,7 +6019,7 @@
      ],
      [
       "Cale Makar",
-      89,
+      88,
       "D"
      ],
      [
@@ -6055,47 +6028,47 @@
       "C"
      ]
     ],
-    "rk": 5
+    "rk": 4
    },
    {
-    "tm": "BUF",
-    "n": "BUF",
-    "ovr": 88,
-    "v": 27.676,
-    "np": 28,
+    "tm": "NJD",
+    "n": "NJD",
+    "ovr": 85,
+    "v": 26.864,
+    "np": 26,
     "logo": null,
     "tier": null,
     "top": [
      [
-      "Rasmus Dahlin",
-      88,
-      "D"
+      "Jack Hughes",
+      90,
+      "C"
      ],
      [
-      "Zach Benson",
+      "Jesper Bratt",
       86,
       "L"
      ],
      [
-      "Tage Thompson",
-      85,
+      "Nico Hischier",
+      84,
       "C"
      ]
     ],
-    "rk": 6
+    "rk": 5
    },
    {
     "tm": "MIN",
     "n": "MIN",
-    "ovr": 85,
-    "v": 26.604,
+    "ovr": 82,
+    "v": 25.787,
     "np": 26,
     "logo": null,
     "tier": null,
     "top": [
      [
       "Quinn Hughes",
-      93,
+      92,
       "D"
      ],
      [
@@ -6109,20 +6082,74 @@
       "L"
      ]
     ],
+    "rk": 6
+   },
+   {
+    "tm": "VGK",
+    "n": "VGK",
+    "ovr": 82,
+    "v": 25.599,
+    "np": 25,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Jack Eichel",
+      87,
+      "C"
+     ],
+     [
+      "Mitch Marner",
+      86,
+      "R"
+     ],
+     [
+      "Trevor Connelly",
+      84,
+      "L"
+     ]
+    ],
     "rk": 7
+   },
+   {
+    "tm": "BUF",
+    "n": "BUF",
+    "ovr": 81,
+    "v": 25.362,
+    "np": 28,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Rasmus Dahlin",
+      87,
+      "D"
+     ],
+     [
+      "Tage Thompson",
+      85,
+      "C"
+     ],
+     [
+      "Zach Benson",
+      84,
+      "L"
+     ]
+    ],
+    "rk": 8
    },
    {
     "tm": "OTT",
     "n": "OTT",
-    "ovr": 85,
-    "v": 26.602,
+    "ovr": 81,
+    "v": 25.307,
     "np": 30,
     "logo": null,
     "tier": null,
     "top": [
      [
       "Tim St\u00fctzle",
-      87,
+      86,
       "C"
      ],
      [
@@ -6132,61 +6159,34 @@
      ],
      [
       "Drake Batherson",
-      83,
+      82,
       "R"
-     ]
-    ],
-    "rk": 8
-   },
-   {
-    "tm": "VGK",
-    "n": "VGK",
-    "ovr": 85,
-    "v": 26.331,
-    "np": 25,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Mitch Marner",
-      87,
-      "R"
-     ],
-     [
-      "Jack Eichel",
-      86,
-      "C"
-     ],
-     [
-      "Trevor Connelly",
-      85,
-      "L"
      ]
     ],
     "rk": 9
    },
    {
-    "tm": "MTL",
-    "n": "MTL",
-    "ovr": 82,
-    "v": 25.48,
-    "np": 26,
+    "tm": "WSH",
+    "n": "WSH",
+    "ovr": 79,
+    "v": 24.456,
+    "np": 28,
     "logo": null,
     "tier": null,
     "top": [
      [
-      "Lane Hutson",
-      94,
+      "Jordan Kyrou",
+      84,
+      "R"
+     ],
+     [
+      "Cole Hutson",
+      80,
       "D"
      ],
      [
-      "Nick Suzuki",
-      87,
-      "C"
-     ],
-     [
-      "Cole Caufield",
-      86,
+      "Alex Tuch",
+      80,
       "R"
      ]
     ],
