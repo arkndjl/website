@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-11-28T20:53:57Z",
+ "asof": "2026-11-28T21:46:10Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-11-28T19:02:12Z",
-  "ageH": 1.9,
+  "ageH": 2.7,
   "stale": false
  },
  "picks": [],
@@ -212,7 +212,7 @@
    "mk": "total",
    "side": "under",
    "line": 48.5,
-   "price": -119.0,
+   "price": -121.0,
    "edge": 1.6,
    "x": null,
    "why": "total market off",
@@ -225,13 +225,13 @@
    "kick": "2026-12-01T01:15:00Z",
    "home": "TB",
    "away": "CAR",
-   "mk": "total",
-   "side": "over",
-   "line": 43.5,
-   "price": -116.0,
-   "edge": 0.5,
+   "mk": "spread",
+   "side": "home",
+   "line": 2.5,
+   "price": -137.0,
+   "edge": 1.4,
    "x": null,
-   "why": "total market off",
+   "why": "spread market off",
    "m": 3.9,
    "tm": 44.0
   }
@@ -301,7 +301,7 @@
    "mk": "total",
    "side": "under",
    "line": 48.5,
-   "price": -119.0,
+   "price": -121.0,
    "edge": 1.6,
    "ev": null,
    "units": 0.0,
@@ -358,11 +358,11 @@
    "state": "off"
   },
   "2026_12_CAR_TB": {
-   "mk": "total",
-   "side": "over",
-   "line": 43.5,
-   "price": -116.0,
-   "edge": 0.5,
+   "mk": "spread",
+   "side": "home",
+   "line": 2.5,
+   "price": -137.0,
+   "edge": 1.4,
    "ev": null,
    "units": 0.0,
    "home": "TB",
@@ -422,24 +422,24 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 7153,
+  "snapshots": 7160,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 2795,
+    "clvN": 2797,
     "clvRet": -0.0355,
-    "clvT": -23.79,
+    "clvT": -23.8,
     "clv": 0.25,
     "beat": 0.299,
     "still": 0.569
    },
    {
     "when": "6-24h",
-    "clvN": 408,
+    "clvN": 409,
     "clvRet": -0.0386,
     "clvT": -10.62,
     "clv": 0.2,
-    "beat": 0.243,
+    "beat": 0.242,
     "still": 0.694
    },
    {
@@ -2838,7 +2838,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-28T20:53:57Z",
+ "checked": "2026-11-28T21:46:10Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
