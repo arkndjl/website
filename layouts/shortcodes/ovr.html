@@ -25,7 +25,7 @@
 {{- $smp := index (dict "nba" "minutes this season" "nhl" "time on ice this season, minutes" "nfl" "snaps this season" "soccer" "minutes this season" "atp" "tour-level matches on file" "wta" "tour-level matches on file" "cs2" "maps on file") $sp -}}
 {{- $fl := "Pos,Team" }}{{ if $ten }}{{ $fl = "Nat" }}{{ else if $cs }}{{ $fl = "Team,Tier" }}{{ else if $soc }}{{ $fl = "Pos,Lg" }}{{ end -}}
 {{- $xl := slice }}{{ range first 3 ($D.xcols | default slice) }}{{ $xl = $xl | append (index . 1) }}{{ end -}}
-{{- $ctx := "Pos,Team!,Age" }}{{ if $ten }}{{ $ctx = "Nat,Age" }}{{ else if $cs }}{{ $ctx = "Team!,Age" }}{{ else if $soc }}{{ $ctx = "Pos,Team,Age" }}{{ end -}}
+{{- $ctx := "Pos,Team!,Age" }}{{ if $ten }}{{ $ctx = "Nat,Age" }}{{ else if $cs }}{{ $ctx = "Team!,Age" }}{{ else if $soc }}{{ $ctx = "Pos,Team!,Age" }}{{ end -}}
 {{- $gc := printf "RK,Player,OVR,%s%s,%s" $D.metric (cond (gt (len $xl) 0) (printf ",%s" (delimit $xl ",")) "") $ctx -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "OVR") "icon" $icon "filter" $fl "rerank" true "tab" ($.Get "tab") "gfxCols" $gc "gfxDate" $date "gfxMax" "30" "class" "ovr") -}}
 <table class="cfb__table tstick2 ovr__table"{{ with $logo }} data-gfx-logo="{{ . }}"{{ end }}>
@@ -57,7 +57,7 @@
     {{- if $ten }}<td>{{ upper (.nat | default "") }}</td>{{ end }}
     {{- if not $ten }}
     {{- if not $cs }}<td>{{ .pos }}</td>{{ end }}
-    <td class="cfb__team">{{ if $logo }}{{ with .tm }}<img class="cfb__logo" src="{{ replace $logo "{}" (lower (index (split . "/") 0)) }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}{{ else if and $cs .logo }}<img class="cfb__logo" src="/img/cs2/{{ .tk }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}<span>{{ .tm }}</span></td>
+    <td class="cfb__team">{{ if $logo }}{{ with .tm }}<img class="cfb__logo" src="{{ replace $logo "{}" (lower (index (split . "/") 0)) }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}{{ else if and $cs .logo }}<img class="cfb__logo" src="/img/cs2/{{ .tk }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ else if $soc }}{{ $e := index site.Data.soccer_logos.espn (.tm | default "") }}{{ $t := index site.Data.soccer_logos.tm (.tm | default "") }}{{ if $e }}<img class="cfb__logo" src="/img/soccer/{{ $e }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ else if $t }}<img class="cfb__logo" src="/img/soccer/tm/{{ $t }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}{{ end }}<span>{{ .tm }}</span></td>
     {{- end }}
     {{- if $soc }}<td>{{ .lg }}</td>{{ end }}
     {{- if $cs }}<td class="cs__tier" data-v="{{ .tier }}" data-filter="Tier {{ .tier }}"><span class="cs__t cs__t--{{ .tier }}">T{{ .tier }}</span></td>{{ end }}

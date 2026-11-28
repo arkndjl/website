@@ -280,12 +280,12 @@ def ovr():
     fit = J('data/ovr_fit.json')['scale']
     lab = {'nba': 'NBA', 'nfl': 'NFL', 'nhl': 'NHL', 'soccer': 'Soccer'}     # Noah, Nov 28: these four leagues, team logos, the best player in each
     rows, nba = [], J('data/ovr/nba.json')
-    crest = J('data/soccer_logos.json')['tm']
+    crest, esp = J('data/soccer_logos.json')['tm'], J('data/soccer_logos.json')['espn']
     for sp in lab:
         d = J(f'data/ovr/{sp}.json')
         q = sorted((p for p in d['rows'] if p.get('ovr') is not None and not p.get('out')), key=lambda p: (-p['ovr'], -(p.get('z') or 0)))
         p, tm = q[0], str(q[0].get('tm') or '')
-        logo = (f"/img/soccer/tm/{crest[tm]}.png" if tm in crest else None) if sp == 'soccer' else (f"/img/{sp}/{tm.split('/')[0].lower()}.png" if tm else None)
+        logo = (f"/img/soccer/{esp[tm]}.png" if tm in esp else f"/img/soccer/tm/{crest[tm]}.png" if tm in crest else None) if sp == 'soccer' else (f"/img/{sp}/{tm.split('/')[0].lower()}.png" if tm else None)
         rows.append([p['n'], lab[sp], tm, p['ovr'], None, logo, [q[k - 1]['ovr'] for k in (10, 50, 100)] + [d['replOVR']]])
     return {
         'stands': 'overall · 0-99 · pro players',
