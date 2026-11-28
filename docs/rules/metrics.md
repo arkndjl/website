@@ -56,9 +56,9 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
 ## OVR
 
 - Noah, Nov 28: a 0-99 overall grade for pro players, the pro counterpart of FV, predictive first. It reads each sport's most
-  predictive rate and takes descriptive inputs only at the weight they earn held out. Scale: one straight line, median starter 75,
-  the best in a typical season 97, cap 99, replacement where the line puts it (about 70; Noah Nov 28). Inputs pass the OVR gate (next-season rate, next-season value, team results). See CLAUDE.md. Round 3 inputs (Nov 28): teammates' rate (NBA, NHL forwards, soccer), a top-end term (NBA, NHL defensemen), earlier games share and age by position (NBA).
-- NFL OVR is graded within each position (median qualified starter 75, top three 97; Noah Nov 28, shipped though it lost held out, r .395 to .324). An OVR column sits on every pro board after the lead metrics; the card tile shows only in a predictive context.
+  predictive rate and takes descriptive inputs only at the weight they earn held out. Scale: median starter 80, slope 22 to the season best, soft cap above 90 (Noah Nov 28, shipped though NBA value r fell .802 to .792),
+  replacement where the line puts it (about 76; median starter moved from 75 to 80, Noah Nov 28). Inputs pass the OVR gate (next-season rate, next-season value, team results). See CLAUDE.md. Round 3 inputs (Nov 28): teammates' rate (NBA, NHL forwards, soccer), a top-end term (NBA, NHL defensemen), earlier games share and age by position (NBA).
+- NFL OVR is graded within each position (median qualified starter 80, top three 97; Noah Nov 28, shipped though it lost held out, r .395 to .324). An OVR column sits on every pro board after the lead metrics; the card tile shows only in a predictive context.
 - Team OVR: the roster's player rates weighted by minutes (NFL snaps, CS2 the five with the most maps), on the same points
   (replacement roster 60, median team 75, best team in a typical season 97). Minutes beat last season's minutes, depth slots and
   equal weights held out (NBA R2 .699, NHL .522). `scripts/research/ovr_nov28/team.py`.
