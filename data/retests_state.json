@@ -1,9 +1,9 @@
 {
 "asof":"2026-11-28",
-"n":105,
+"n":106,
 "count":{
 "watching":1,
-"waiting":101,
+"waiting":102,
 "shipped":3
 },
 "next":[
@@ -1274,6 +1274,24 @@
 "trigger":"the 2023-24 international classes mature (summer 2027)",
 "gate":"class folds t >= 2 and top-30 not worse",
 "due":"2027-07-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"builder_ovr_input",
+"t":"Pro team builder verdicts: his OVR rate at season end beside (or in place of) this season's value in the priced projection, against the replacement line",
+"sp":[
+"NBA",
+"NHL",
+"NFL"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: failed; right calls NBA 0.679 to 0.672 beside (t -1.09, 1 of 6 seasons), 0.663 in place (t -1.85); NHL 0.622 to 0.618 (t -0.58), 0.611 in place (t -1.49); NFL not run (no pXP/60 before 2023)",
+"trigger":"one more full season in each payroll panel; NFL once pXP/60 files reach a verdict season (s + 3 seen)",
+"gate":"ovr_input.py: right-call t >= 2 against the live verdict and most seasons won",
+"due":"2027-07-20",
 "est":1,
 "state":"waiting"
 },
