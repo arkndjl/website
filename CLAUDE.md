@@ -43,7 +43,7 @@
   third-season OVR below the pre-draft rank, t -3.94; `fv_anchor.py`): retests `ovr_team_input`, `ovr_fv_anchor`, `ovr_nhl_shrink_pwar`.
 - Scale (Noah, Nov 28): one scale for every league, set by rank and teams (`PER_TEAM`, `TEAMS`, `ASTAR`, `ASTEP` in ovr.py): the 4th-best
   player on an average team (rank 4 x teams; tennis 128, a Slam draw) is 80, rank 0.8 x teams (NBA 24) is 86, soft cap above 90 (`KNEE`);
-  NFL positions take the same share of their qualified list; NHL goalies keep median starter 80 to season best (`PSLOPE`). `shared.py`:
+  NHL goalies keep median starter 80 to season best (`PSLOPE`). `shared.py`:
   NBA value r .792 to .794 (t 14.0), NHL .557 to .558 (t 3.1), team R2 flat; the k22 middle spread before it cost .802 to .792 (`spread.py`).
   The explainer shows NBA / NFL / NHL / soccer, each league's best player with its logo and OVR at ranks 10, 50, 100 and replacement (`cols` in buildExplain / buildWide); the overall GFX shows team logos (`Team!` in ovr.html gfxCols, logo r[5] on explainer rows).
 - Round 2 (`round2.py`, Nov 28): minutes a game (`role`) shipped NBA + NHL F, age x rate (`ageP`) NBA; `research_par` in ovr.py reads
@@ -51,9 +51,14 @@
   `teammates()` in ovr.py) NBA + NHL F + soccer, top-end P x |P| (`conv`) NBA + NHL D, earlier-season games share (`avail`) and age by
   position (`posAge`) NBA; peak and spread failed everywhere (retest `ovr_round3_ideas`). NFL stays one scale across positions (`scripts/research/nfl_poscredit_nov28/`, per-group slopes
   t -.25; RB slope -1.68 vs 2.09 pooled, retest `nfl_rb_credit`).
-- NFL OVR is position-scaled (Noah, Nov 28): the same scale within each position (80 at the same share of the position as rank 128 overall; K / P / LS on
-  the one scale; `o1` keeps the one-scale grade). It lost held out (next-season value r .395 to .324, t -5.65, `posscale.py`) and shipped
-  on his call (retest `nfl_ovr_posscale`); team OVR stays on the raw rate.
+- NFL OVR is a half blend (Noah, Nov 28): half the pooled pXP/60 z, half the z within his position (`NFL_W` in ovr.py; K / P / LS pooled),
+  on the shared scale by rank. Within position alone lost held out (next-season value r .395 to .324, t -5.65, `posscale.py`); the half
+  blend gives most of it back (r .387, t -1.46 against one scale, `blend.py`) with linemen and defenders near the top (retest
+  `nfl_ovr_posscale`). Team OVR reads the raw rate.
+- Ties (Noah, Nov 28): equal OVR is ordered by this season's minutes / TOI (NHL against the group median), then the unrounded grade
+  (`tiebreak()` in ovr.py, `sk` = the board's sort key). Minutes passed among tied pairs on next-season value (NBA t 3.61, NHL F 6.88, D
+  4.17, soccer 6.75); the current descriptive rate lost (NBA XPM t -6.70); NFL snaps t 1.88, so NFL ties go by the unrounded grade
+  (retest `ovr_tiebreak_nfl`).
 - Placement (Noah, Nov 28): an OVR column on every pro player board after the lead metrics (`ovrjs.html` for JS boards, `ovrmap.html`
   for Hugo ones) and team OVR on each ARK Ranking (`ovrteammap.html`); on player cards the OVR tile shows only in a predictive context
   (projection / OVR tab or a predictive sort, `pcPredCtx` in gfx.js). Explainer card: `ovr()` in `scripts/glossary_gfx.py`.

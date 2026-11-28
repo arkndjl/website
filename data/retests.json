@@ -1766,7 +1766,7 @@
   },
   {
    "key": "nfl_ovr_posscale",
-   "t": "NFL OVR: position-scaled grade (shipped on Noah's call) against one scale on next season's value",
+   "t": "NFL OVR: the half blend (within-position weight .5) against one scale on next season's value",
    "sp": [
     "NFL"
    ],
@@ -1778,8 +1778,26 @@
    "lag": 14,
    "est": 1,
    "trigger": "2026 season finished: one more target season",
-   "gate": "position-scaled no worse than one scale on next-season value r, |t| < 1; else bring the one scale (o1 in data/ovr/nfl.json) back to Noah",
-   "run_hint": "python3 scripts/research/nfl_poscredit_nov28/prep.py 2026 && python3 scripts/research/nfl_poscredit_nov28/posscale.py"
+   "gate": "half blend no worse than one scale on next-season value r, |t| < 1; else bring the weights back to Noah",
+   "run_hint": "python3 scripts/research/nfl_poscredit_nov28/prep.py 2026 && python3 scripts/research/nfl_poscredit_nov28/posscale.py && python3 scripts/research/nfl_poscredit_nov28/blend.py",
+   "result": "Nov 28: Noah chose the half blend (weight .5 on the within-position z): r .387 against .395 on one scale, t -1.46; top 30 22 skill players"
+  },
+  {
+   "sp": [
+    "NFL"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "after": "nfl:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "key": "ovr_tiebreak_nfl",
+   "t": "NFL OVR ties: this season's snaps against the unrounded grade on next season's value among tied pairs",
+   "was": "Nov 28: snaps ordered .541 of tied pairs right against .517 for the unrounded grade, t 1.88 (9 seasons); minutes passed in the NBA, NHL and soccer",
+   "trigger": "2026 season finished: one more target season",
+   "gate": "snaps beat the unrounded grade at t >= 2",
+   "run_hint": "python3 scripts/research/nfl_poscredit_nov28/prep.py 2026 && python3 scripts/research/ovr_nov28/tiebreak.py nfl"
   },
   {
    "key": "ovr_round2_ideas",

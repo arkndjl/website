@@ -31,7 +31,7 @@
 <table class="cfb__table tstick2 ovr__table"{{ with $logo }} data-gfx-logo="{{ . }}"{{ end }}>
   <thead><tr>
     <th title="rank by OVR">RK</th><th>Player</th>
-    <th class="cfb__g ovr__k" data-term="OVR" title="0-99 on {{ $D.metric }}, one line: {{ if eq $sp "nfl" }}within his position, 80 at the same share of his position as the 4th-best player on an average team, soft cap above 90 (K, P and LS on one scale){{ else }}the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90{{ with $D.replOVR }}, replacement {{ . }}{{ end }}{{ end }}">OVR</th>
+    <th class="cfb__g ovr__k" data-term="OVR" title="0-99 on {{ $D.metric }}, one line: {{ if false }}{{ else }}the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90{{ with $D.replOVR }}, replacement {{ . }}{{ end }}{{ end }}">OVR</th>
     <th class="cfb__g" data-term="{{ $D.metric }}" title="{{ $mt }}">{{ $D.metric }}</th>
     {{- range $D.xcols }}<th data-term="{{ index . 1 }}" title="{{ index . 2 }}">{{ index . 1 }}</th>{{ end }}
     {{- if $ten }}<th title="nationality">Nat</th>{{ end }}
@@ -51,7 +51,7 @@
   <tr>
     <td class="cfb__rk">{{ .rk }}</td>
     <td class="cfb__name"><b>{{ .n }}</b>{{ if .rook }} <span class="nflwar__rook" data-term="R" title="rookie">R</span>{{ end }}{{ if .out }} <span class="nflwar__rook ovr__out" title="has not played this season and is on the injury list: OVR from last season's projection">OUT</span>{{ end }}</td>
-    <td class="cfb__num is-key ovr__k cfb__g" data-v="{{ .z }}"><b>{{ .ovr }}</b></td>
+    <td class="cfb__num is-key ovr__k cfb__g" data-v="{{ .sk | default .z }}"><b>{{ .ovr }}</b></td>
     <td class="cfb__num cfb__g" data-v="{{ .m }}">{{ with .m }}{{ printf $mf (float .) }}{{ else }}{{ if eq .m 0.0 }}{{ printf $mf 0.0 }}{{ end }}{{ end }}</td>
     {{- $r := . }}{{ range $D.xcols }}{{ $v := index ($r.xc | default dict) (index . 0) }}<td class="cfb__num" data-v="{{ if ne $v nil }}{{ $v }}{{ else }}-1e9{{ end }}">{{ if ne $v nil }}{{ printf (index . 3) (float $v) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}
     {{- if $ten }}<td>{{ upper (.nat | default "") }}</td>{{ end }}

@@ -108,7 +108,16 @@ def _ovr():
         sl = PC['slopes']
         ps = PC.get('posScale')
         if ps:
-            out.append('NFL OVR is graded within each position: the median qualified starter at a position is 80 and its top three average 97, and kickers, punters and long snappers stay on one scale. This lost held out. Graded within the position, the rate followed next season\'s value at r %.3f against %.3f on one scale (t = %.2f, %d of %d seasons), and it ships because the one scale put only skill players at the top. Team OVR still reads the raw rate.' % (ps['byPos'], ps['pooled'], ps['t'], ps['wins'], ps['of']))
+            bl = PC.get('blend')
+            if bl:
+                out.append('NFL OVR is half the pooled grade and half the grade within his position, then put on the shared scale by rank. Graded within each position alone, the rate followed next season\'s value at r %s against %s on one scale (t = %.2f, %d of %d seasons), but one scale put only quarterbacks, receivers, backs and tight ends in the top 30. The half blend came out at r %s (t = %.2f against one scale) with %d of them in its top 30, and the best weight held out was .2 at r %s, which is the one scale for practical purposes. Next season\'s value itself rates skill players higher, so any weight that brings the linemen and defenders up pays for it.' % (
+                    ('%.3f' % ps['byPos'])[1:], ('%.3f' % ps['pooled'])[1:], ps['t'], ps['wins'], ps['of'], ('%.3f' % bl['r']['0.5'])[1:], bl['t_vs_pooled']['0.5'], bl['mix']['0.5']['skill30'], ('%.3f' % bl['r']['0.2'])[1:]))
+    TB = R.get('tiebreak') or {}
+    if TB.get('nba') and TB.get('nhlF') and TB.get('soccer') and TB.get('nfl'):
+        a, f, so, nf = TB['nba'], TB['nhlF'], TB['soccer'], TB['nfl']
+        out.append('Players on the same OVR are ordered by this season\'s minutes. Among players one point or less apart, minutes picked the one with more value next season %.1f%% of the time in the NBA against %.1f%% for the unrounded grade (t = %.2f), %.1f%% against %.1f%% for NHL forwards (t = %.2f) and %.1f%% against %.1f%% in soccer (t = %.2f), while the current XPM did worse than the grade (%.1f%%, t = %.2f). NFL snaps came out at t = %.2f, short of the gate, so NFL ties go by the unrounded grade.' % (
+            a['sample'] * 100, a['ovr'] * 100, a['t_sample'], f['sample'] * 100, f['ovr'] * 100, f['t_sample'], so['sample'] * 100, so['ovr'] * 100, so['t_sample'], a['now'] * 100, a['t_now'], nf['t_sample']))
+    if PC:
         out.append('On team margin, one slope held. A slope for each position group on next season\'s team margin did not beat one slope for all of them (t = %.2f, %d of %d seasons). The running back slope came out at %.2f (standard error %.2f) against %.2f for all groups together, which says the board may give backs credit that belongs to the line, but a running back slope of its own did not pass either (t = %.2f, %d of %d seasons).' % (
             PC['tSplit'], PC['wins'], PC['of'], sl['RB']['b'], sl['RB']['se'], PC['pooledSlope'], PC['tRB'], PC['winsRB'], PC['of']))
     return out

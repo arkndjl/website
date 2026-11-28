@@ -36,6 +36,7 @@ SPORTS = ('nba', 'nhl', 'nfl', 'soccer', 'atp', 'wta', 'cs2')
 LO, MID, HI, CAP, FLOOR = 60.0, 75.0, 97.0, 99, 20
 PER_TEAM = 4        # shared scale (Noah, Nov 28 2026): OVR 80 is the 4th-best player on an average team in every league, so the same rank reads
                     # about the same OVR across sports; the league's rank 4 x teams (NBA 120, NHL 128, big five 384, CS2 120, tennis 128 = a Slam draw)
+NFL_W = 0.5        # NFL: weight on the within-position z (Noah, Nov 28: half blend)
 TEAMS = {'nba': 30, 'nhl': 32, 'soccer': 96, 'nfl': 32, 'cs2': 30, 'tennis': 32}   # tennis 4 x 32 = 128, a Slam draw
 PMID, PSLOPE, KNEE = 80.0, 22.0, 90.0   # players: 80 at the shared rank, soft cap above 90 (Noah, Nov 28 2026: spread the middle;
                                         # spread.py value r .802 to .792, t -8.8, team R2 t 2.88). PSLOPE (22 to the season's best)
@@ -64,6 +65,22 @@ def grade(z, K, line=None):
 def gi(z, K, line=None):
     g = grade(z, K, line)
     return None if g is None else int(math.floor(g + 0.5))
+
+
+def tiebreak(sp, rows):
+    """order within one OVR (Noah, Nov 28 2026): this season's minutes / TOI first where it passed held out against the unrounded
+    grade among tied pairs (scripts/research/ovr_nov28/tiebreak.py: share of tied pairs ordered right on next-season value, NBA
+    .556 to .586 t 3.61, NHL F .520 to .576 t 6.88, NHL D t 4.17, soccer t 6.75); the current descriptive rate lost everywhere (NBA
+    XPM t -6.70). NHL TOI is read against his group's median so goalies and skaters compare. NFL snaps failed (t 1.88): the
+    unrounded grade. Then the unrounded grade (z, NFL ou)"""
+    if sp in ('nba', 'soccer', 'nhl'):
+        med = {}
+        if sp == 'nhl':
+            for g in {r.get('pg') for r in rows}:
+                v = sorted(r['smp'] or 0 for r in rows if r.get('pg') == g); med[g] = v[len(v) // 2] or 1
+        return lambda r: (-((r.get('smp') or 0) / med.get(r.get('pg'), 1)), -(r.get('z') or 0))
+    if sp == 'nfl': return lambda r: (-(r.get('ou') or 0),)
+    return lambda r: (-(r.get('z') or 0),)
 
 
 def jload(fn, d=None):
@@ -340,27 +357,31 @@ def nfl_build(K=None):
         top = sorted((p['pxp'] for p in q), reverse=True)[:3]
         K = {'r': round(sum(p['pxp'] * p['sn'] for p in bk) / sum(p['sn'] for p in bk), 3), 's': round(sorted((p['pxp'] for p in q), reverse=True)[PER_TEAM * TEAMS['nfl'] - 1], 3), 'a': round(sorted((p['pxp'] for p in q), reverse=True)[round(ASTAR * TEAMS['nfl']) - 1], 3),
              't': round(st.mean(top), 3), 'from': [d.get('season'), d.get('season')], 'unit': 'pXP/60'}
-    # position-scaled (Noah, Nov 28 2026): the same line drawn within each position, the median qualified starter there 80 and its
-    # top three 97; a position with under six qualified (K, P, LS) keeps the one scale. It lost held out on next-season value
-    # (r .395 to .324, scripts/research/nfl_poscredit_nov28) and ships on Noah's call; o1 keeps the one-scale grade, team OVR
-    # stays on the raw rate (z)
-    KP = {}
+    # half blend (Noah, Nov 28 2026): half the pooled z and half the z within his position (qualified players), read back in pXP/60
+    # units and put on the shared scale by rank. Within position alone lost held out (next-season value r .395 to .324,
+    # scripts/research/nfl_poscredit_nov28/posscale.py); the half blend gives most of that back (r .387, t -1.46 against one scale,
+    # blend.py) and keeps linemen and defenders near the top. Positions with under six qualified (K, P, LS) stay pooled. Team OVR
+    # reads the raw rate (z, K)
+    m0, s0 = st.mean(p['pxp'] for p in q), st.pstdev([p['pxp'] for p in q]) or 1.0
+    PS = {}
     for pos in {p.get('pos') for p in q}:
-        v = sorted((p['pxp'] for p in q if p.get('pos') == pos), reverse=True)
-        if len(v) >= 6:   # the same share of the position's qualified players as 4 x 32 of all of them (shared scale)
-            k = max(1, round(PER_TEAM * TEAMS['nfl'] * len(v) / len(q)))
-            ka = max(1, round(ASTAR * TEAMS['nfl'] * len(v) / len(q)))
-            KP[pos] = {'r': None, 's': v[k - 1], 'a': v[ka - 1] if ka < k else None, 't': st.mean(v[:3])}
+        v = [p['pxp'] for p in q if p.get('pos') == pos]
+        if len(v) >= 6: PS[pos] = (st.mean(v), st.pstdev(v) or 1.0)
+    def xb(p):
+        zp = (p['pxp'] - m0) / s0
+        if p.get('pos') in PS: zp = (1 - NFL_W) * zp + NFL_W * (p['pxp'] - PS[p['pos']][0]) / PS[p['pos']][1]
+        return m0 + s0 * zp
+    vb = sorted((xb(p) for p in q), reverse=True)
+    KB = {'r': None, 's': vb[PER_TEAM * TEAMS['nfl'] - 1], 'a': vb[round(ASTAR * TEAMS['nfl']) - 1], 't': st.mean(vb[:3])}
     out = []
     for p in P:
         if p.get('pxp') is None: continue
         out.append({'n': p['n'], 'id': p.get('id'), 'tm': p.get('tm') or p.get('t'), 'pos': p.get('pos'), 'pg': p.get('pos'), 'age': p.get('age'),
-                    'ovr': gi(p['pxp'], KP[p.get('pos')], True) if p.get('pos') in KP else gi(p['pxp'], K), 'o1': gi(p['pxp'], K),
+                    'ovr': gi(xb(p), KB), 'ou': r2(grade(xb(p), KB), 3),
                     'm': r2(p['pxp'], 2), 'x': r2(p.get('xp'), 2), 'smp': p.get('sn'), 'g': p.get('g'),
                     'q': 1 if p.get('q') else 0, 'z': r2(p['pxp'], 3), 'rook': 1 if p.get('rook') else None,
-                    'xc': {'o1': gi(p['pxp'], K), 'p1': r2(p.get('p1'), 2), 'p3': r2(p.get('p3'), 2)}})
+                    'xc': {'p1': r2(p.get('p1'), 2), 'p3': r2(p.get('p3'), 2)}})
     return out, {'season': d.get('season'), 'label': str(d.get('season')), 'metric': 'pXP/60', 'desc': 'XP/60', 'sample': 'Snaps', 'xcols': [
-        ['o1', 'All OVR', 'OVR on one scale across every position (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90)', '%.0f'],
         ['p1', '1Y', 'projected WAR next season', '%.2f'], ['p3', '3Y', 'projected WAR over the next three seasons', '%.2f']]}, K
 
 
@@ -521,8 +542,8 @@ def build(sports):
         elif sp == 'cs2': rows, meta, _ = cs2_build(K['cs2'])
         else: continue
         rows = [r for r in rows if r.get('ovr') is not None]
-        rows.sort(key=lambda r: (-r['ovr'], -(r.get('z') or 0)))
-        for i, r in enumerate(rows): r['rk'] = i + 1
+        rows.sort(key=lambda r: (-r['ovr'],) + tiebreak(sp, rows)(r))
+        for i, r in enumerate(rows): r['rk'] = i + 1; r['sk'] = len(rows) - i      # sk: the board's OVR sort key (ties broken)
         posrank(rows)
         if sp in K.get('team', {}):
             meta['teams'] = team_rows(sp, rows, K['team'][sp]); meta['teamAnchors'] = K['team'][sp]
