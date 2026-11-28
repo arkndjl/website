@@ -261,8 +261,22 @@ def statplus():
     }
 
 
+def ovr_ranges(nba, fit):
+    """the OVR ranges, read from the board: the line's two points (median starter, season best), the top-five and all-star
+    (top 24) cuts on the NBA board and the replacement the line puts out"""
+    o = sorted((p['ovr'] for p in nba['rows'] if p.get('ovr') is not None), reverse=True)
+    st_, best, rp = int(fit['starter']), int(fit['top']), int(nba['replOVR'])
+    t5, a24 = min(o[4], best - 1), min(o[23], o[4] - 1)
+    return [[f"{best}-{fit['cap']}", 'best in the league'], [f"{t5}-{best - 1}", 'top five'], [f"{a24}-{t5 - 1}", 'all-star (top 24)'],
+            [f"{st_}-{a24 - 1}", 'starter'], [f"{rp}-{st_ - 1}", 'rotation'], [f"{fit['floor']}-{rp - 1}", 'below replacement']]
+
+
+ranges = ovr_ranges
+
+
 def ovr():
     R = J('research/ovr_research.json')['topend']
+    SP = J('research/ovr_research.json')['spread']['nba']
     fit = J('data/ovr_fit.json')['scale']
     lab = {'nba': 'NBA', 'nhl': 'NHL', 'nfl': 'NFL', 'soccer': 'soccer', 'atp': 'ATP', 'wta': 'WTA', 'cs2': 'CS2'}
     rows, nba = [], J('data/ovr/nba.json')
@@ -279,13 +293,12 @@ def ovr():
         'stands': 'overall · 0-99 · pro players',
         'what': "A grade of a pro player's skill from his sport's most predictive rate, on one line for every pro sport.",
         'use': 'The OVR boards, team OVR, and the OVR tile on pro player and team cards.',
-        'f': ['OVR = 75 + 22 × (x − s) / (t − s)', 'x his rate · s median starter · t season best', f"cap {fit['cap']} · floor {fit['floor']} · NFL within position"],
+        'f': ['OVR = 80 + 22 × (x − s) / (t − s)', 'x his rate · s median starter · t season best', f"soft cap above 90 · floor {fit['floor']} · NFL within position"],
         'test': {'t': 'next-season value · r (NBA held out)', 'lo': False, 'unit': '',
-                 'rows': [['one line', R['nba']['topline']['val'], 1], ['percentile', R['nba']['pct']['val'], 0],
-                          ['two slopes', R['nba']['piece']['val'], 0]],
-                 'n': f"one season left out at a time · {R['nba']['topline']['of']} seasons"},
-        'viz': {'kind': 'dist', 't': f"NBA {nba['label']} · 200+ minutes", 'unit': '', 'bins': hist(q, 60, 105, 5),
-                'mark': 75, 'marks': [[75, 'median starter'], [97, 'season best']]},
+                 'rows': [['plain line', SP['live']['val'], 0], ['soft cap (live)', SP['k22_knee90']['val'], 1],
+                          ['steeper', SP['k27_knee90']['val'], 0], ['steepest', SP['k32_knee90']['val'], 0]],
+                 'n': f"one season left out at a time · {SP['k22_knee90']['of']} seasons · team R² t = {SP['k22_knee90']['tTeam']}"},
+        'viz': {'kind': 'bars', 'txt': 1, 't': f"OVR ranges · NBA {nba['label']}", 'rows': ranges(nba, fit)},
         'top': {'t': f"best in each sport · {nba['asof'][:10]}", 'rows': rows, 'dec': 0},
         'foot': f"NBA replacement lands at {nba['replOVR']} · team OVR weights players by minutes",
     }

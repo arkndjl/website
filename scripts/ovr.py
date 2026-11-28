@@ -12,8 +12,8 @@ past t = 1 on the others):
     NFL     pXP/60 (already within sub-position, three seasons)       not tested here (history files hold 2023-25 only)
     tennis  ARK (log-odds of the win chance against the average top-50 player), per tour
     CS2     RWA rating
-The rate z then maps onto the grade piecewise linearly: replacement 60, the median starter 75, the mean of each
-season's best 97 (above it the upper slope goes on, capped at 99; below replacement the lower slope, floor 20).
+The rate z then maps onto a line (players, LINE): the median starter 80 (PMID), slope 22 to the mean of each
+season's best, soft cap above 90 (the best land near 97), floor 20; teams keep two slopes, replacement 60, the median team 75, the best 97.
 Starters: NBA the top 150 in minutes a season, NHL the top 12 F / 6 D / 1 G a team in TOI, soccer 1,800+ minutes,
 NFL regulars (40% of his side's snaps), tennis #25 on ARK, CS2 the median tier-1 player. NHL goalies on their own range
 (the pooled scale put every starter at 86-89; held out the goalie order ranks next season's WAR a 60 at Spearman .17). NHL and soccer rates are put on
@@ -34,20 +34,24 @@ OUTD = os.path.join(ROOT, 'data', 'ovr')
 SUM = os.path.join(ROOT, 'data', 'ovr.json')
 SPORTS = ('nba', 'nhl', 'nfl', 'soccer', 'atp', 'wta', 'cs2')
 LO, MID, HI, CAP, FLOOR = 60.0, 75.0, 97.0, 99, 20
+PMID, PSLOPE, KNEE = 80.0, 22.0, 90.0   # players' line: median starter 80, slope 22 to the season's best, soft cap above 90 (Noah, Nov 28 2026:
+                                        # spread the middle; spread.py: value r .802 to .792, t -8.8, team R2 t 2.88)
+# players' median starter (Noah, Nov 28 2026: good starters read higher; any line scores the same held out)
 Z80 = 1.2816
 
 
-LINE = True   # players: one straight line through the median starter 75 and the season's best 97 (Nov 28 round 2, topend.py:
+LINE = True   # players: one straight line through the median starter 80 and the season's best 97 (Nov 28 round 2, topend.py:
               # a line beat the two slopes on next-season value, NBA r .69 -> .79, t 34.5; NHL t 10.9). Teams keep two slopes.
 
 
 def grade(z, K, line=None):
-    """z -> OVR (float). line: one slope through starter s = 75 and top t = 97 (replacement lands where the line puts it);
+    """z -> OVR (float). line: one slope through starter s = 80 and top t = 97 (replacement lands where the line puts it);
     else two slopes, replacement r 60, starter s 75, top t 97"""
     if z is None: return None
     r, s, t = K['r'], K['s'], K['t']
     if LINE if line is None else line:
-        g = MID + (HI - MID) * (z - s) / (t - s)
+        g = PMID + PSLOPE * (z - s) / (t - s)
+        if g > KNEE: g = KNEE + (CAP - KNEE) * (1 - math.exp(-(g - KNEE) / (CAP - KNEE)))
     else:
         g = LO + (MID - LO) * (z - r) / (s - r) if z <= s else MID + (HI - MID) * (z - s) / (t - s)
     return max(FLOOR, min(CAP, g))
@@ -331,7 +335,7 @@ def nfl_build(K=None):
         top = sorted((p['pxp'] for p in q), reverse=True)[:3]
         K = {'r': round(sum(p['pxp'] * p['sn'] for p in bk) / sum(p['sn'] for p in bk), 3), 's': round(st.median(p['pxp'] for p in q), 3),
              't': round(st.mean(top), 3), 'from': [d.get('season'), d.get('season')], 'unit': 'pXP/60'}
-    # position-scaled (Noah, Nov 28 2026): the same line drawn within each position, the median qualified starter there 75 and its
+    # position-scaled (Noah, Nov 28 2026): the same line drawn within each position, the median qualified starter there 80 and its
     # top three 97; a position with under six qualified (K, P, LS) keeps the one scale. It lost held out on next-season value
     # (r .395 to .324, scripts/research/nfl_poscredit_nov28) and ships on Noah's call; o1 keeps the one-scale grade, team OVR
     # stays on the raw rate (z)
@@ -348,7 +352,7 @@ def nfl_build(K=None):
                     'q': 1 if p.get('q') else 0, 'z': r2(p['pxp'], 3), 'rook': 1 if p.get('rook') else None,
                     'xc': {'o1': gi(p['pxp'], K), 'p1': r2(p.get('p1'), 2), 'p3': r2(p.get('p3'), 2)}})
     return out, {'season': d.get('season'), 'label': str(d.get('season')), 'metric': 'pXP/60', 'desc': 'XP/60', 'sample': 'Snaps', 'xcols': [
-        ['o1', 'All OVR', 'OVR on one scale across every position (median starter 75, the best in a typical season 97)', '%.0f'],
+        ['o1', 'All OVR', 'OVR on one scale across every position (median starter 80, soft cap above 90, the best near 97)', '%.0f'],
         ['p1', '1Y', 'projected WAR next season', '%.2f'], ['p3', '3Y', 'projected WAR over the next three seasons', '%.2f']]}, K
 
 
@@ -480,7 +484,7 @@ def fit():
     _, _, K['cs2'] = cs2_build()
     K['team'] = team_fit(par, K)
     import datetime as dt
-    out = {'asof': dt.date.today().isoformat(), 'scale': {'repl': LO, 'starter': MID, 'top': HI, 'cap': CAP, 'floor': FLOOR},
+    out = {'asof': dt.date.today().isoformat(), 'scale': {'repl': LO, 'starter': PMID, 'teamStarter': MID, 'top': HI, 'cap': CAP, 'floor': FLOOR},
            'par': par, 'anchors': K}
     json.dump(out, open(FIT, 'w'), indent=1)
     print(json.dumps(K, indent=1))
@@ -533,7 +537,7 @@ def _test():
     assert gi(-1.0, K, False) == 60 and gi(1.0, K, False) == 75 and gi(9.0, K, False) == 97
     assert gi(100, K) == CAP and gi(-100, K) == FLOOR
     assert gi(0.0, K, False) == 68 and gi(5.0, K, False) == 86
-    assert gi(1.0, K) == 75 and gi(9.0, K) == 97 and gi(-1.0, K) == 70 and gi(5.0, K) == 86
+    assert gi(1.0, K) == 80 and gi(9.0, K) == 97 and gi(-1.0, K) == 75 and gi(5.0, K) == 91
     par = {'beta': [0.0, 1.0, 0.5, 0.1, 0.0], 'ship': ['holisticN', 'age'], 'consts': {'medn': 100.0, 'age0': 27.0}}
     r = {'P': 2.0, 'D': 4.0, 'n': 100.0, 'car': 0, 'age': 28}
     assert abs(zof(par, r) - (2.0 + 0.5 * 2.0 + 0.1 * 1.0)) < 1e-9

@@ -1528,6 +1528,24 @@
    "run_hint": "python3 scripts/research/pro_builder_nov28/future.py"
   },
   {
+   "key": "builder_ovr_input",
+   "t": "Pro team builder verdicts: his OVR rate at season end beside (or in place of) this season's value in the priced projection, against the replacement line",
+   "sp": [
+    "NBA",
+    "NHL",
+    "NFL"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Nov 28: failed; right calls NBA 0.679 to 0.672 beside (t -1.09, 1 of 6 seasons), 0.663 in place (t -1.85); NHL 0.622 to 0.618 (t -0.58), 0.611 in place (t -1.49); NFL not run (no pXP/60 before 2023)",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "trigger": "one more full season in each payroll panel; NFL once pXP/60 files reach a verdict season (s + 3 seen)",
+   "gate": "ovr_input.py: right-call t >= 2 against the live verdict and most seasons won",
+   "run_hint": "python3 scripts/research/pro_builder_nov28/ovr_input.py"
+  },
+  {
    "key": "builder_dev_projection",
    "t": "Pro team builder: the board's projection (NHL pWAR, NBA pXPM, NFL projected WAR) as a development input to the verdict read, beside last season and the price",
    "sp": [

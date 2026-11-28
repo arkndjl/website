@@ -1955,7 +1955,7 @@
     // a predictive card on a table without the column borrows it from the sport's OVR board, after the lead tiles
     if (predCtx && !heads.some(function (h) { return /^ovr$/i.test(h); }) && !(rc && rc.c)) {
       var ov = await pcOvr(name, team);
-      if (ov) tiles.splice(Math.min(tiles.length, 2), 0, { i: -1, h: 'OVR', t: String(ov.ovr), pct: ov.pct, good: ov.pct, tip: 'overall 0-99 on one straight line: median starter 75, the best in a typical season 97' });
+      if (ov) tiles.splice(Math.min(tiles.length, 2), 0, { i: -1, h: 'OVR', t: String(ov.ovr), pct: ov.pct, good: ov.pct, tip: 'overall 0-99 on one line: median starter 80, soft cap above 90, the best near 97' });
     }
     // the headline: the board's FV, else the sorted column (or the first graded number), in a plaque at the top right
     var hasFv = !!(fvT && !pcDash(fvT));   // any dash (soccer's seniors carry "–"): the sorted stat takes the plaque
