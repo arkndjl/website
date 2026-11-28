@@ -42,7 +42,9 @@
 - OVR as a team-model input failed (NBA identical to pXPM, NHL t .92; `team.py --input`) and as an FV anchor (draft FV ranks
   third-season OVR below the pre-draft rank, t -3.94; `fv_anchor.py`): retests `ovr_team_input`, `ovr_fv_anchor`, `ovr_nhl_shrink_pwar`.
 - Round 2 (`round2.py`, Nov 28): minutes a game (`role`) shipped NBA + NHL F, age x rate (`ageP`) NBA; `research_par` in ovr.py reads
-  round2's beta when it shipped. NFL stays one scale across positions (`scripts/research/nfl_poscredit_nov28/`, per-group slopes
+  round2's beta when it shipped. Round 3 (`round3.py`, Nov 28; read first when it shipped): teammates' minutes-weighted P (`tmq`,
+  `teammates()` in ovr.py) NBA + NHL F + soccer, top-end P x |P| (`conv`) NBA + NHL D, earlier-season games share (`avail`) and age by
+  position (`posAge`) NBA; peak and spread failed everywhere (retest `ovr_round3_ideas`). NFL stays one scale across positions (`scripts/research/nfl_poscredit_nov28/`, per-group slopes
   t -.25; RB slope -1.68 vs 2.09 pooled, retest `nfl_rb_credit`).
 - NFL OVR is position-scaled (Noah, Nov 28): the same line within each position (median qualified starter 75, top three 97; K / P / LS on
   the one scale; `o1` keeps the one-scale grade). It lost held out (next-season value r .395 to .324, t -5.65, `posscale.py`) and shipped
