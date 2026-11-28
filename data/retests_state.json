@@ -1,9 +1,9 @@
 {
 "asof":"2026-11-28",
-"n":103,
+"n":104,
 "count":{
 "watching":1,
-"waiting":99,
+"waiting":100,
 "shipped":3
 },
 "next":[
@@ -432,6 +432,22 @@
 "how":"hand",
 "trigger":"the 2026 NFL season from week 11 is over",
 "gate":"every shipped model scored once, hash recorded first; batch b at .05 / (1 + earlier batches)",
+"due":"2027-02-28",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nfl_ovr_posscale",
+"t":"NFL OVR: position-scaled grade (shipped on Noah's call) against one scale on next season's value",
+"sp":[
+"NFL"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: grading within each position group lost on next-season value, r .395 to .324, t -5.65, 0 of 9 seasons; shipped anyway (Noah, Nov 28)",
+"trigger":"2026 season finished: one more target season",
+"gate":"position-scaled no worse than one scale on next-season value r, |t| < 1; else bring the one scale (o1 in data/ovr/nfl.json) back to Noah",
 "due":"2027-02-28",
 "est":1,
 "state":"waiting"
