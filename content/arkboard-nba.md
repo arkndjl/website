@@ -12,16 +12,14 @@ cover = "/og/nba.png"
 {{< winpane title="nba.exe :: 2026-27" icon="basketball" sprite="px/hero-basketball" status="databallr DPM · Basketball-Reference BPM · LUMA ARC (CC BY 4.0) · ESPN · NBA injury report" class="winpane--art" />}}
 
 {{< wintabs groups="players:leaders,projections,rookies,awards,all-time players,ARKLIST|rosters:depth chart,lineups,transactions|games:games,game table|teams:ARK Ranking,units,team builder,all-time|market:payrolls,free agents,contract value" side="true" label="NBA views" >}}
-{{< wintabs tab="leaders" tabs="VORX/XPM leaders,matchups" sub="true" label="leaders views" >}}
+{{< wintabs tab="leaders" tabs="VORX/XPM leaders,matchups,overall" sub="true" label="leaders views" >}}
 {{< nbaxpm title="NBA XPM" tab="VORX/XPM leaders" >}}
 {{< lazytab tab="matchups" >}}
 {{< nbamatchups title="matchups" tab="matchups" >}}
 {{< /lazytab >}}
+{{< lazytab tab="overall" >}}{{< ovr sport="nba" title="NBA :: overall" tab="overall" >}}{{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="projections" tabs="projections,OVR" sub="true" label="projections views" >}}
 {{< pctl sport="nba" icon="basketball" title="projections" tab="projections" >}}
-{{< lazytab tab="OVR" >}}{{< ovr sport="nba" title="NBA :: OVR" tab="OVR" >}}{{< /lazytab >}}
-{{< /wintabs >}}
 {{< wintabs tab="payrolls" tabs="payrolls,cap space,contracts" sub="true" label="payrolls views" >}}
 {{< lazytab tab="payrolls" >}}{{< payrolls lg="nba" view="teams" tab="payrolls" >}}{{< /lazytab >}}
 {{< lazytab tab="cap space" >}}{{< payrolls lg="nba" view="space" tab="cap space" >}}{{< /lazytab >}}

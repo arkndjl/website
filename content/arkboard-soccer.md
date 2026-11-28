@@ -30,11 +30,11 @@ cover = "/og/soccer.png"
 {{< lazytab tab="transactions" >}}
 {{< transactions sport="soccer" title="transactions" tab="transactions" >}}
 {{< /lazytab >}}
-{{< wintabs tab="leaders" tabs="SVAR leaders,OVR,player stats,top speed" sub="true" label="leaders views" >}}
-{{< lazytab tab="OVR" >}}{{< ovr sport="soccer" title="big five :: OVR" tab="OVR" >}}{{< /lazytab >}}
+{{< wintabs tab="leaders" tabs="SVAR leaders,player stats,top speed,overall" sub="true" label="leaders views" >}}
 {{< soccerplayers view="value" title="SVAR leaders" tab="SVAR leaders" >}}
 {{< soccerplayers view="stats" title="player stats" tab="player stats" >}}
 {{< lazytab tab="top speed" >}}{{< soccerextra k="speed" tab="top speed" >}}{{< /lazytab >}}
+{{< lazytab tab="overall" >}}{{< ovr sport="soccer" title="big five :: overall" tab="overall" >}}{{< /lazytab >}}
 {{< /wintabs >}}
 {{< wintabs tab="depth chart" tabs="depth chart,backup watch" sub="true" label="depth chart views" >}}
 {{< depthchart sport="soccer" title="depth chart" tab="depth chart" >}}

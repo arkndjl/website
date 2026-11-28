@@ -24,12 +24,16 @@
      "atp" "official ATP rank" "wta" "official WTA rank" "cs2" "RWA change over the last 90 days") $sp -}}
 {{- $smp := index (dict "nba" "minutes this season" "nhl" "time on ice this season, minutes" "nfl" "snaps this season" "soccer" "minutes this season" "atp" "tour-level matches on file" "wta" "tour-level matches on file" "cs2" "maps on file") $sp -}}
 {{- $fl := "Pos,Team" }}{{ if $ten }}{{ $fl = "Nat" }}{{ else if $cs }}{{ $fl = "Team,Tier" }}{{ else if $soc }}{{ $fl = "Pos,Lg" }}{{ end -}}
-{{- $gc := printf "RK,Player,OVR,Pos,Team,Age,%s" $D.metric }}{{ if $ten }}{{ $gc = printf "RK,Player,OVR,Nat,Age,%s,Rank" $D.metric }}{{ else if $cs }}{{ $gc = "RK,Player,OVR,Team,Age,RWA" }}{{ else if $nba }}{{ $gc = "RK,Player,OVR,Pos,Team,Age,O,D,pXPM" }}{{ end -}}
+{{- $xl := slice }}{{ range first 3 ($D.xcols | default slice) }}{{ $xl = $xl | append (index . 1) }}{{ end -}}
+{{- $ctx := "Pos,Team,Age" }}{{ if $ten }}{{ $ctx = "Nat,Age" }}{{ else if $cs }}{{ $ctx = "Team,Age" }}{{ end -}}
+{{- $gc := printf "RK,Player,OVR,%s%s,%s" $D.metric (cond (gt (len $xl) 0) (printf ",%s" (delimit $xl ",")) "") $ctx -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "OVR") "icon" $icon "filter" $fl "rerank" true "tab" ($.Get "tab") "gfxCols" $gc "gfxDate" $date "gfxMax" "30" "class" "ovr") -}}
 <table class="cfb__table tstick2 ovr__table"{{ with $logo }} data-gfx-logo="{{ . }}"{{ end }}>
   <thead><tr>
     <th title="rank by OVR">RK</th><th>Player</th>
     <th class="cfb__g ovr__k" data-term="OVR" title="0-99 on {{ $D.metric }}, one straight line: {{ if eq $sp "nfl" }}within his position, the median qualified starter at it 75 and its top three 97 (K, P and LS on one scale){{ else }}median starter 75, the best in a typical season 97{{ with $D.replOVR }}, replacement {{ . }}{{ end }}{{ end }}">OVR</th>
+    <th class="cfb__g" data-term="{{ $D.metric }}" title="{{ $mt }}">{{ $D.metric }}</th>
+    {{- range $D.xcols }}<th data-term="{{ index . 1 }}" title="{{ index . 2 }}">{{ index . 1 }}</th>{{ end }}
     {{- if $ten }}<th title="nationality">Nat</th>{{ end }}
     {{- if not $ten }}{{ if not $cs }}<th>Pos</th>{{ end }}<th>Team</th>{{ end }}
     {{- if $soc }}<th title="league">Lg</th>{{ end }}
@@ -39,7 +43,6 @@
     {{- if not (or $ten $cs (eq $sp "nfl")) }}<th class="cfb__g" title="80% band on true talent, in OVR">Band</th>{{ end }}
     {{- if $nba }}<th data-term="O-OVR" title="OVR with his defense at the median starter's: offense alone">O</th><th data-term="D-OVR" title="OVR with his offense at the median starter's: defense alone">D</th>{{ end }}
     {{- if not $ten }}<th title="rank at his position{{ if eq $sp "nhl" }} group (F / D / G){{ end }}">Pos Rk</th>{{ end }}
-    <th class="cfb__g" data-term="{{ $D.metric }}" title="{{ $mt }}">{{ $D.metric }}</th>
     <th title="{{ $xt }}">{{ $D.desc }}</th>
     {{- if $ten }}<th data-term="Elo" title="overall Elo">Elo</th>{{ end }}
   </tr></thead>
@@ -47,8 +50,10 @@
   {{- range $D.rows }}
   <tr>
     <td class="cfb__rk">{{ .rk }}</td>
-    <td class="cfb__name"><b>{{ .n }}</b></td>
+    <td class="cfb__name"><b>{{ .n }}</b>{{ if .rook }} <span class="nflwar__rook" data-term="R" title="rookie">R</span>{{ end }}{{ if .out }} <span class="nflwar__rook ovr__out" title="has not played this season and is on the injury list: OVR from last season's projection">OUT</span>{{ end }}</td>
     <td class="cfb__num is-key ovr__k cfb__g" data-v="{{ .z }}"><b>{{ .ovr }}</b></td>
+    <td class="cfb__num cfb__g" data-v="{{ .m }}">{{ with .m }}{{ printf $mf (float .) }}{{ else }}{{ if eq .m 0.0 }}{{ printf $mf 0.0 }}{{ end }}{{ end }}</td>
+    {{- $r := . }}{{ range $D.xcols }}{{ $v := index ($r.xc | default dict) (index . 0) }}<td class="cfb__num" data-v="{{ if ne $v nil }}{{ $v }}{{ else }}-1e9{{ end }}">{{ if ne $v nil }}{{ printf (index . 3) (float $v) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}
     {{- if $ten }}<td>{{ upper (.nat | default "") }}</td>{{ end }}
     {{- if not $ten }}
     {{- if not $cs }}<td>{{ .pos }}</td>{{ end }}
@@ -61,7 +66,6 @@
     {{- if not (or $ten $cs (eq $sp "nfl")) }}<td class="cfb__num cfb__g" data-v="{{ .hi }}">{{ if and .lo .hi }}{{ .lo }}-{{ .hi }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}
     {{- if $nba }}<td class="cfb__num">{{ .o }}</td><td class="cfb__num">{{ .d }}</td>{{ end }}
     {{- if not $ten }}<td class="cfb__num">{{ .prk }}</td>{{ end }}
-    <td class="cfb__num cfb__g" data-v="{{ .m }}">{{ with .m }}{{ printf $mf (float .) }}{{ else }}{{ if eq .m 0.0 }}{{ printf $mf 0.0 }}{{ end }}{{ end }}</td>
     <td class="cfb__num" data-v="{{ .x }}">{{ if ne .x nil }}{{ printf $xf (float .x) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     {{- if $ten }}<td class="cfb__num">{{ .elo }}</td>{{ end }}
   </tr>
