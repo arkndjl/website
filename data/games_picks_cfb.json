@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-11-28T17:05:34Z",
+ "asof": "2026-11-28T17:40:23Z",
  "recenter": {
-  "week": 0.68
+  "week": 0.75
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-11-28",
-  "ageH": -6.9,
+  "ageH": -6.3,
   "stale": false
  },
  "picks": [],
@@ -285,10 +285,10 @@
    "mk": "total",
    "side": "over",
    "line": 44.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 13.2,
    "x": 7.5,
-   "why": "no edge at -121",
+   "why": "no edge at -116",
    "m": 2.6,
    "tm": 57.7
   },
@@ -629,20 +629,20 @@
    "tm": 54.7
   },
   {
-   "id": "401858537",
+   "id": "401871103",
    "sport": "cfb",
-   "kick": "2026-11-28T17:30:00.000Z",
-   "home": "Northwestern",
-   "away": "Illinois",
+   "kick": "2026-11-28T18:00:00.000Z",
+   "home": "Old Dominion",
+   "away": "Southern Miss",
    "mk": "spread",
-   "side": "away",
-   "line": 4.5,
-   "price": -109.0,
-   "edge": 3.3,
+   "side": "home",
+   "line": 3.5,
+   "price": -121.0,
+   "edge": 3.4,
    "x": null,
    "why": "spread market off",
-   "m": 1.2,
-   "tm": 48.4
+   "m": 6.9,
+   "tm": 48.9
   },
   {
    "id": "401871063",
@@ -669,7 +669,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -116.0,
+   "price": -119.0,
    "edge": 2.7,
    "x": null,
    "why": "spread market off",
@@ -682,7 +682,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -116.0,
+   "price": -119.0,
    "edge": 2.7,
    "ev": null,
    "units": 0.0,
@@ -786,18 +786,6 @@
    "away": "Baylor",
    "state": "off"
   },
-  "401858537": {
-   "mk": "spread",
-   "side": "away",
-   "line": 4.5,
-   "price": -109.0,
-   "edge": 3.3,
-   "ev": null,
-   "units": 0.0,
-   "home": "Northwestern",
-   "away": "Illinois",
-   "state": "off"
-  },
   "401856873": {
    "mk": "total",
    "side": "under",
@@ -811,11 +799,11 @@
    "state": "off"
   },
   "401856876": {
-   "mk": "total",
-   "side": "under",
-   "line": 54.5,
-   "price": -116.0,
-   "edge": 1.8,
+   "mk": "spread",
+   "side": "home",
+   "line": 17.5,
+   "price": -105.0,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "BYU",
@@ -835,11 +823,11 @@
    "state": "off"
   },
   "401856758": {
-   "mk": "spread",
-   "side": "away",
-   "line": -14.5,
-   "price": -109.0,
-   "edge": 0.5,
+   "mk": "total",
+   "side": "under",
+   "line": 51.5,
+   "price": -121.0,
+   "edge": 1.0,
    "ev": null,
    "units": 0.0,
    "home": "Arkansas",
@@ -898,7 +886,7 @@
    "mk": "total",
    "side": "over",
    "line": 44.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 13.2,
    "ev": null,
    "units": 0.0,
@@ -958,7 +946,7 @@
    "mk": "total",
    "side": "under",
    "line": 45.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -1113,9 +1101,9 @@
   "401871103": {
    "mk": "spread",
    "side": "home",
-   "line": 5.5,
-   "price": -107.0,
-   "edge": 1.4,
+   "line": 3.5,
+   "price": -121.0,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "Old Dominion",
@@ -1149,9 +1137,9 @@
   "401871102": {
    "mk": "total",
    "side": "under",
-   "line": 51.5,
+   "line": 50.5,
    "price": -116.0,
-   "edge": 1.3,
+   "edge": 0.3,
    "ev": null,
    "units": 0.0,
    "home": "UL Monroe",
@@ -1259,7 +1247,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 32050,
+  "snapshots": 32064,
   "buckets": [
    {
     "when": "24h+",
@@ -1281,12 +1269,12 @@
    },
    {
     "when": "1-6h",
-    "clvN": 394,
-    "clvRet": -0.0599,
-    "clvT": -20.37,
+    "clvN": 396,
+    "clvRet": -0.0598,
+    "clvT": -20.41,
     "clv": 0.06,
-    "beat": 0.18,
-    "still": 0.693
+    "beat": 0.179,
+    "still": 0.694
    },
    {
     "when": "<1h",
@@ -6042,7 +6030,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-28T17:05:34Z",
+ "checked": "2026-11-28T17:40:23Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
