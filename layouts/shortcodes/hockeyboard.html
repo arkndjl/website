@@ -10,7 +10,7 @@
 {{- $date := lower ((time .asof).Format "Jan 2") -}}
 {{- if eq $view "board" -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (printf "%v NHL draft :: draft board" .year)) "icon" "hockey" "filter" "Pos,League" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,FV,±,Pos,Club,League,Age,NHLe" "gfxDate" $date "gfxMax" "32") -}}
-{{- /* Δ Rk: ARK order (FV) and consensus order (Tankathon rank), both among the rows Tankathon ranks */ -}}
+{{- /* Δ IND: ARK order (FV) and consensus order (Tankathon rank), both among the rows Tankathon ranks */ -}}
 {{- $ark := dict }}{{ $n := 0 }}{{ range .board }}{{ if .rk }}{{ $n = add $n 1 }}{{ $ark = merge $ark (dict .name $n) }}{{ end }}{{ end -}}
 {{- $drk := dict }}{{ range $j, $r := sort (where .board "rk" "!=" nil) "rk" }}{{ $drk = merge $drk (dict $r.name (sub (add $j 1) (index $ark $r.name))) }}{{ end -}}
 <table class="cfb__table hk" {{ with .rungs }}data-pd-b="{{ index .p30 1 }},{{ index .p60 1 }}" {{ end }}data-pd-kind="hk-board" data-pd-src="{{ (resources.FromString "data/hockey-board-detail.json" (jsonify .board)).RelPermalink }}">
@@ -24,7 +24,7 @@
     <th title="chance of a 60+ outcome: a star (top 5 of a draft class, peak 2.3+ pWAR a season); logistic on the out-of-class grades of the 2008-19 picks">Star%</th>
     <th title="NHL points over 82 games at this season's scoring rate and the league's fitted translation factor; ~ = under 20 games, pulled toward his draft slot's typical NHLe as the grade reads it (no games yet: last season's line where Tankathon gives it)">NHLe</th>
     <th class="hk__x" title="Tankathon's big board rank">Cons</th>
-    <th title="consensus rank minus ARK rank by FV, both counted among the players on Tankathon's board; + = ARK ranks him higher. — = not on the board">Δ Rk</th>
+    <th title="consensus rank minus ARK rank by FV, both counted among the players on Tankathon's board; + = ARK ranks him higher. — = not on the board">Δ IND</th>
     <th class="hk__x" title="the draft slot his board rank points to: an October board regresses toward the middle by June (Central Scouting's January ranks against the June slot)">xSlot</th>
   </tr></thead>
   <tbody>

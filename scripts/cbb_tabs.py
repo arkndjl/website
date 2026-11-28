@@ -607,7 +607,7 @@ def main():
                   ['out', 'Out', 'what he became: NBA career on the FV scale']],
         'cols': [col('slot', 'Mock', 'predictive mock pick (consensus + model, Tankathon order)', 'i', 1, 1),
                  col('cons', 'Cons', f"consensus rank: median on {M['boards']} 2027 boards; past drafts, ESPN and NBADraft.net final boards", 'i', 1, 1),
-                 col('drk', 'Δ Rk', 'consensus rank minus ARK rank by FV, both counted among the players in the season with a consensus rank (FV ties in consensus order); + = ARK ranks him higher', 'd', 1),
+                 col('drk', 'Δ IND', 'consensus rank minus ARK rank by FV, both counted among the players in the season with a consensus rank (FV ties in consensus order); + = ARK ranks him higher', 'd', 1),
                  col('rng', '80%', '80% range of his pick across 2,000 simulated drafts', 's', 0), col('conv', 'Conv', 'conviction mock pick', 'i', 1, 1),
                  col('ret', 'Ret%', 'chance he returns to school instead of entering the 2027 draft (1 - declare model; seniors and internationals 0)', 'p'), col('dect', 'DECT', "DECT = declare, even, college or transfer: the one worth most to him. college = what his school would pay next season (xNIL x the school's pay per market dollar) + the same draft value a year older, transfer = the same on xNIL (the open market), declare = rookie deal + later earnings over the pick spread, each as the sure amount he would trade the gamble for, $ at this season's cap. Even = the top two are inside the model's error. college players with a year left. hover: the edges", 'dect'),
                  col('fv', 'FV', 'FV now', 'i'),
@@ -729,7 +729,7 @@ def clean(x):
 
 
 def drk(rows):
-    """Δ Rk: consensus order minus ARK order by FV (ties in consensus order), both among the rows with a consensus rank"""
+    """Δ IND: consensus order minus ARK order by FV (ties in consensus order), both among the rows with a consensus rank"""
     cr = [r for r in rows if r.get('cons') is not None]
     by_c = sorted(cr, key=lambda r: r['cons'])
     ark = sorted(by_c, key=lambda r: -(r.get('fv') or 0))
