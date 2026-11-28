@@ -216,6 +216,10 @@
   `data/team_years_fit.json`, NIL-era origins, passed 1-3 seasons out both sports): P(back) next season, then stay rates by class,
   scaled with strength now. Rerun the test after each season ends. Roster by season files: `static/data/<sport>-builder-ros.json`
   (full depth and roster tabs, `layouts/partials/tbyears.html`).
+- GFX plan cards (4:5; `buildBuilder` CFB, `buildCbbPlan` CBB in gfx.js, Nov 28): the plan season in the title, tab and head plaque; a
+  strength band (now, next season, roster chain seasons 2-3, value: WAR, wins over replacement, NIL $ a win); the NIL bar; CFB the
+  field with backups, CBB the rotation with P(on roster) for three seasons; boxed portal / transfer targets, leaving (why, DECT) and
+  recruits (class, targets with P). Shared pieces `tbHead`, `tbBand`, `tbCol`, `tbBudget`.
 - CBB development curve (`dev.py` -> `data/team_years_dev.json`, class, age, level, minutes) shows pXPM by season; it is not in the
   team chain (failed there next season) and CFB has none yet: both in data/retests.json.
 
@@ -330,7 +334,9 @@
 
 - `scripts/pro_builder.py` -> `static/data/builder/<lg>.json` and `data/pro_fa/<lg>.json` (free agent status and xYrs for the
   payrolls free agents view); runs after payrolls in nba-xpm.yml, nfl.yml, nhl.yml; `--test`. Page `probuilder.html`, GFX
-  `buildProBuilder` (plan), `buildProWindow`, `buildProDepth` (4:5; badges a fixed right column, centred on the row).
+  `buildProBuilder` (plan), `buildProWindow`, `buildProDepth` (4:5; badges a fixed right column, centred on the row). Each title names the
+  season; OVR (`pbOvr`, static/data/ovr) beside every verdict row and depth node, team OVR in the head line and the window's plan cells,
+  and the depth card ends in a band of OVR by unit, next season's needs and the verdict counts.
 - Verdict = his next three seasons against the replacement his money buys at his position (`research/pro_builder_replace.json`,
   `scripts/research/pro_builder_nov28/replace.py`): the line on deals that came with a new team (the market) where it passes (NFL,
   NHL by position), else every new deal (NBA; the market line failed, t 1.38). Core = team top two, league top 15% in projected
