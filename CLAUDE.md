@@ -110,7 +110,9 @@
   term's window are drawn from its GFX card data (`entry_charts`). Nothing on the page is typed in.
 - By sport (Noah, Nov 28): one page a sport (`procsport.html`, `bysport` in library_build.py -> data/library.json "bysport"): how
   that sport's value metrics, projection, OVR, FV, market and game models are built, in Noah's voice (`research/bysport.json`, each
-  section linking its glossary terms, no fit numbers typed), then the sport sheet (`#sheet-<sport>`) and its ARKLOG tests (tally by
+  section linking its glossary terms, no fit numbers typed), headed by its most descriptive and most predictive metric (held out),
+  then its Philosophy figures, the chart windows of its linked terms, its FV outcome tables, its studies (BYSPORT_FV / BYSPORT_FIG,
+  shared partials libterm / libfvtable / libstudy), the sport sheet (`#sheet-<sport>`) and its ARKLOG tests (tally by
   area, latest twelve). New model or metric for a sport: add its term to that sport's links. `/process/#hockey` is the NHL page.
 - Glossary numbers are read from the live fit files in `scripts/library_glossary.py` (never typed in), and
   `.github/workflows/process-refresh.yml` reruns the scripts after every board/refit workflow (Noah, Nov 19: always auto-refresh).

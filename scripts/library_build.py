@@ -194,6 +194,11 @@ BYSPORT_TEXT = ROOT / 'research/bysport.json'
 AREA = {'games': 'game models', 'fv': 'FV', 'players': 'player odds', 'value': 'player value', 'teams': 'team ratings',
         'drafts': 'drafts and mocks', 'research': 'research', 'site': 'site', 'data': 'data'}
 VERDICT = {'s': 'shipped', 'm': 'part shipped', 'f': 'failed', 'w': 'watch'}
+# what else each page carries (Noah, Nov 28): its FV outcome tables (fv_tables by board), its studies, the windows of its
+# linked terms that have charts, and the Philosophy figures about its metrics (data/philosophy.json, by figure id)
+BYSPORT_FV = {'CFB': ['CFB / NFL'], 'NFL': ['CFB / NFL'], 'CBB': ['CBB / NBA'], 'NBA': ['CBB / NBA'], 'NHL': ['Hockey'],
+              'Soccer': ['Soccer'], 'Tennis': ['Tennis']}
+BYSPORT_FIG = {'NBA': ['ctx-nba', 'cr-scatter', 'cr-top', 'cr-stab'], 'NHL': ['ctx-nhl'], 'Soccer': ['ctx-soccer']}
 
 
 def gid(term):
@@ -417,7 +422,7 @@ def overview(studies, sections, fv_tables):
             'terms': sum(len(x['entries']) for x in sections if x['id'] != 'abbr'), 'studies': len(studies), 'tables': len(fv_tables)}
 
 
-def bysport(sections, sheets):
+def bysport(sections, sheets, studies, fv_tables):
     """data/library.json 'bysport': each sport's page. Text and links from research/bysport.json (a link names a glossary
     term exactly; a missing term is dropped with a warning, so a renamed term never breaks the refresh), the sport sheet
     (lead tiles, term index, studies) and its tests from the ARKLOG rows (static/data/arklog.json): a tally by area and
@@ -452,7 +457,14 @@ def bysport(sections, sheets):
         latest = [{'n': r.get('n') or r.get('id'), 'study': r.get('k') == 'study', 'd': r.get('d', '')[:10], 't': r.get('t', ''),
                    'v': VERDICT[r['v']], 'x': r.get('x') or '', 'a': AREA.get(r.get('ar'), r.get('ar') or '')}
                   for r in tests[:12]]
-        out.append({'sport': sp['sport'], 'tab': sp['tab'], 'blocks': blocks, 'sheet': sheet.get(sp['sport']), 'tally': tally,
+        S = sp['sport']
+        charted = {e['term'] for x in sections for e in x['entries'] if e.get('charts') and x['id'] != 'games'}
+        linked = [t for b in blocks for t in [l['t'] for l in b.get('links', [])]]
+        extra = {'fv': [t['board'] for t in fv_tables if any(t['board'].startswith(k) for k in BYSPORT_FV.get(S, []))],
+                 'studies': [x['id'] for x in studies if x['sport'] == SPORT_STUDY.get(S, S)],
+                 'charts': list(dict.fromkeys(t for t in linked if t in charted)),
+                 'figs': BYSPORT_FIG.get(S, [])}
+        out.append({'sport': sp['sport'], 'tab': sp['tab'], 'blocks': blocks, **extra, 'sheet': sheet.get(sp['sport']), 'tally': tally,
                     'latest': latest, 'n': len(tests), 'shipped': sum(t['s'] for t in tally), 'part': sum(t['m'] for t in tally),
                     'failed': sum(t['f'] for t in tally)})
     return out
@@ -523,7 +535,7 @@ def main():
                 e.pop('charts', None)
     out = {'studies': studies, 'sections': sections, 'fv_tables': glossary.get('fv_tables', [])}
     out['overview'] = overview(studies, sections, out['fv_tables'])
-    out['bysport'] = bysport(sections, out['overview']['sheets'])
+    out['bysport'] = bysport(sections, out['overview']['sheets'], studies, out['fv_tables'])
     txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     (ROOT / 'data/library.json').write_text(txt)
     write_page(studies, out['sections'], out['fv_tables'], out['bysport'])

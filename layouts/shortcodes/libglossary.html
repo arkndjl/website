@@ -5,39 +5,12 @@
 <div class="desk libgrid{{ if eq (.Get "fv") "true" }} libgrid--one{{ end }}" data-tab="{{ .Get "tab" }}">
 {{- if eq (.Get "fv") "true" }}
 {{- range site.Data.library.fv_tables }}
-<div class="win libterm">
-  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-library"/></svg>FV scale :: {{ .board }}<span class="win__cursor" aria-hidden="true">_</span></span><span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
-  <div class="libterm__body">
-    {{- with .note }}<p class="libterm__short">{{ . }}</p>{{ end }}
-    <div class="libfv__wrap"><table class="libfv">
-      <thead><tr>{{ range .cols }}<th>{{ . }}</th>{{ end }}</tr></thead>
-      <tbody>{{ range .rows }}<tr>{{ range $i, $c := . }}{{ if eq $i 0 }}<th>{{ $c }}</th>{{ else }}<td>{{ $c }}</td>{{ end }}{{ end }}</tr>{{ end }}</tbody>
-    </table></div>
-  </div>
-</div>
+{{ partial "libfvtable.html" . }}
 {{- end }}
 {{- else }}
 {{- range site.Data.library.sections }}{{ if eq .id $sec }}
 {{- range .entries }}
-<div class="win libterm" id="{{ partial "glossid.html" .term }}">
-  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-library"/></svg>{{ .term }}<span class="win__cursor" aria-hidden="true">_</span></span><span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
-  <div class="libterm__body">
-    <p class="libterm__short">{{ .short }}</p>
-    {{- with .charts }}<div class="libterm__figs">{{ range . }}<figure class="libstudy__chart libterm__fig">
-      {{- with .svg }}{{ . | safeHTML }}{{ end }}
-      {{- with .tiles }}<div class="proc__tiles">{{ range . }}<div class="proc__tile"><i>{{ index . 0 }}</i><b>{{ index . 1 }}</b>{{ with index . 2 }}<span>{{ . }}</span>{{ end }}</div>{{ end }}</div>{{ end }}
-      {{- with .note }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}</div>{{ end }}
-    {{- with .body }}<ul class="libterm__lines">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
-  </div>
-  {{- $gid := partial "glossid.html" .term }}
-  {{- $card := merge (dict "t" .term "s" .short "sp" (.sports | default slice) "id" $gid) (index site.Data.glossary_gfx .term | default dict) }}
-  <p class="rq__bar libstudy__bar">
-    <button type="button" class="cfb__btn" data-gfx data-gfx-mode="term" data-gfx-term="{{ jsonify $card }}" title="glossary card PNG{{ if $card.x }}, 3:4{{ else }}, 16:9 for X{{ end }}">GFX card</button>
-    {{- if $card.x }}<button type="button" class="cfb__btn" data-gfx data-gfx-mode="term" data-gfx-wide="1" data-gfx-term="{{ jsonify $card }}" title="glossary card PNG, 16:9 for X">GFX 16:9</button>{{ end }}
-    <a class="cfb__btn rq__link" href="#{{ $gid }}" title="link to this term">link</a>
-  </p>
-  <div class="win__status"><span>{{ with .sports }}{{ delimit . " · " }}{{ end }}</span><span>{{ .where }}</span></div>
-</div>
+{{ partial "libterm.html" (dict "e" . "id" true) }}
 {{- end }}
 {{- end }}{{ end }}
 {{- end }}
