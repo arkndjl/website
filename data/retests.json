@@ -1818,6 +1818,24 @@
    "trigger": "2026-27 finished: one more season pair",
    "gate": "the OVR gate against the live form",
    "run_hint": "python3 scripts/research/ovr_nov28/round3.py"
+  },
+  {
+   "key": "hockey_star_drivers",
+   "t": "Star% drivers, hockey prospects (age, NHLe, goal share, size, league, goalie, NHLe growth, pro games, World Juniors)",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "none passed: best goalie t 1.09 draft, 1.24 stages 1-2 (forward better); age t -2.12, NHLe t -4.32 (the grade already holds them); 61 stars in 2008-19",
+   "after": "nhl:draft:2027",
+   "lag": 10,
+   "due": "2027-07-05",
+   "est": 1,
+   "trigger": "the hockey 2020 class matures after 2026-27 (more 60+ outcomes)",
+   "gate": "class-out log loss t >= 2, 2/3 of classes, forward and top-64 better",
+   "run_hint": "python3 scripts/research/hockey_star_nov28/test.py"
   }
  ]
 }
