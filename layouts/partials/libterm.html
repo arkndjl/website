@@ -1,0 +1,24 @@
+{{- /* one glossary term window (Process glossary tabs and the By sport pages). (dict "e" entry "id" true "brief" false): the #g- id
+       only where the term lives, so a #g- link finds one window; brief = the short line and charts, no body lines (the link opens
+       the full entry). */ -}}
+{{- $id := .id }}{{ $brief := .brief }}{{ with .e }}
+<div class="win libterm"{{ if $id }} id="{{ partial "glossid.html" .term }}"{{ end }}>
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-library"/></svg>{{ .term }}<span class="win__cursor" aria-hidden="true">_</span></span><span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+  <div class="libterm__body">
+    <p class="libterm__short">{{ .short }}</p>
+    {{- with .charts }}<div class="libterm__figs">{{ range . }}<figure class="libstudy__chart libterm__fig">
+      {{- with .svg }}{{ . | safeHTML }}{{ end }}
+      {{- with .tiles }}<div class="proc__tiles">{{ range . }}<div class="proc__tile"><i>{{ index . 0 }}</i><b>{{ index . 1 }}</b>{{ with index . 2 }}<span>{{ . }}</span>{{ end }}</div>{{ end }}</div>{{ end }}
+      {{- with .note }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}</div>{{ end }}
+    {{- if not $brief }}{{ with .body }}<ul class="libterm__lines">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}{{ end }}
+  </div>
+  {{- $gid := partial "glossid.html" .term }}
+  {{- $card := merge (dict "t" .term "s" .short "sp" (.sports | default slice) "id" $gid) (index site.Data.glossary_gfx .term | default dict) }}
+  <p class="rq__bar libstudy__bar">
+    <button type="button" class="cfb__btn" data-gfx data-gfx-mode="term" data-gfx-term="{{ jsonify $card }}" title="glossary card PNG{{ if $card.x }}, 3:4{{ else }}, 16:9 for X{{ end }}">GFX card</button>
+    {{- if $card.x }}<button type="button" class="cfb__btn" data-gfx data-gfx-mode="term" data-gfx-wide="1" data-gfx-term="{{ jsonify $card }}" title="glossary card PNG, 16:9 for X">GFX 16:9</button>{{ end }}
+    <a class="cfb__btn rq__link" href="#{{ $gid }}" title="link to this term">link</a>
+  </p>
+  <div class="win__status"><span>{{ with .sports }}{{ delimit . " · " }}{{ end }}</span><span>{{ .where }}</span></div>
+</div>
+{{- end }}

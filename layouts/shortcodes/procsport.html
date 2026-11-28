@@ -7,6 +7,20 @@
 {{- range where site.Data.library.bysport "tab" $tab }}
 {{- $sp := .sport }}
 <div class="desk libgrid proc" data-tab="{{ $tab }}">
+{{- with .sheet }}{{ with .lead }}
+<div class="win proc__wide">
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-process"/></svg>describe / predict<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
+  <div class="libterm__body">
+    <div class="proc__tiles">
+      <div class="proc__tile" title="the metric that best explains a season's results, held out"><i>most descriptive</i><b>{{ .describe }}</b>{{ with .dn }}<span>R² {{ . }}</span>{{ end }}</div>
+      <div class="proc__tile" title="the metric that best predicts the next season, held out"><i>most predictive</i><b>{{ .predict }}</b>{{ with .pn }}<span>R² {{ . }}</span>{{ end }}</div>
+    </div>
+    <p class="libterm__short">describe: {{ .dfull }} · predict: {{ .pfull }}</p>
+  </div>
+  <p class="rq__bar libstudy__bar"><a class="cfb__btn rq__link" href="#g-most-predictive-and-most-descriptive-metric-by-sport" title="the held-out test, every sport and the public metrics scored">test</a></p>
+  <div class="win__status"><span>held out</span><span></span></div>
+</div>
+{{- end }}{{ end }}
 <div class="win proc__wide phil__text">
   <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-process"/></svg>{{ $tab }}.txt<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
   <div class="libstudy__body phil__body">
@@ -17,16 +31,31 @@
   {{- end }}
   </div>
 </div>
+{{- /* the sport's metric windows with their charts, the Philosophy figures on its metrics, its FV outcome tables, its studies */ -}}
+{{- $lib := site.Data.library }}
+{{- range $f := .figs }}{{ range site.Data.philosophy.tabs }}{{ range .blocks }}{{ if eq .fig $f }}
+<div class="win phil__fig">
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-process"/></svg>{{ .fig }}.gfx<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
+  <div class="libstudy__body">
+    {{- with .svg }}<div class="libstudy__chart">{{ . | safeHTML }}</div>{{ end }}
+    {{- $k := .keys }}{{ with .legend }}<p class="libstudy__legend">{{ range $i, $l := . }}<span class="lc-key lc-k{{ index $k $i }}">{{ $l }}</span>{{ end }}</p>{{ end }}
+    {{- with .table }}
+    <div class="libfv__wrap"><table class="libfv phil__tbl">
+      <thead><tr>{{ range .head }}<th>{{ . }}</th>{{ end }}</tr></thead>
+      <tbody>{{ range .rows }}<tr>{{ range . }}<td>{{ . }}</td>{{ end }}</tr>{{ end }}</tbody>
+    </table></div>{{ end }}
+    {{- with .cap }}<p class="phil__cap">{{ . }}</p>{{ end }}
+  </div>
+  {{- with .note }}<div class="win__status"><span>{{ . }}</span><span></span></div>{{ end }}
+</div>
+{{- end }}{{ end }}{{ end }}{{ end }}
+{{- range .charts }}{{ $t := . }}{{ range $lib.sections }}{{ range .entries }}{{ if eq .term $t }}{{ partial "libterm.html" (dict "e" . "brief" true) }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{- range $b := .fv }}{{ range $lib.fv_tables }}{{ if eq .board $b }}<div class="proc__wide">{{ partial "libfvtable.html" . }}</div>{{ end }}{{ end }}{{ end }}
+{{- range $id := .studies }}{{ range $lib.studies }}{{ if eq .id $id }}{{ partial "libstudy.html" (dict "s" .) }}{{ end }}{{ end }}{{ end }}
 {{- with .sheet }}
 <div class="win procsheet" id="sheet-{{ .sport | lower }}">
   <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-process"/></svg>{{ .sport | lower }}.sheet<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
   <div class="libterm__body">
-    {{- with .lead }}
-    <div class="proc__tiles">
-      <div class="proc__tile" title="{{ .dfull }}"><i>describe</i><b>{{ .describe }}</b>{{ with .dn }}<span>R² {{ . }}</span>{{ end }}</div>
-      <div class="proc__tile" title="{{ .pfull }}"><i>predict</i><b>{{ .predict }}</b>{{ with .pn }}<span>R² {{ . }}</span>{{ end }}</div>
-    </div>
-    {{- end }}
     {{- range .groups }}
     <p class="procsheet__grp"><a class="procsheet__tab" href="#{{ .tab | urlize }}">{{ .tab }}</a>{{ range .terms }}<a class="procsheet__term" href="#{{ .id }}">{{ .t }}</a>{{ end }}</p>
     {{- end }}

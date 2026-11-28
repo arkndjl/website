@@ -1,0 +1,13 @@
+{{- /* one FV conversion table window (Process > FV scales and the By sport pages); the context is the table. */ -}}
+{{- with . }}
+<div class="win libterm">
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-library"/></svg>FV scale :: {{ .board }}<span class="win__cursor" aria-hidden="true">_</span></span><span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+  <div class="libterm__body">
+    {{- with .note }}<p class="libterm__short">{{ . }}</p>{{ end }}
+    <div class="libfv__wrap"><table class="libfv">
+      <thead><tr>{{ range .cols }}<th>{{ . }}</th>{{ end }}</tr></thead>
+      <tbody>{{ range .rows }}<tr>{{ range $i, $c := . }}{{ if eq $i 0 }}<th>{{ $c }}</th>{{ else }}<td>{{ $c }}</td>{{ end }}{{ end }}</tr>{{ end }}</tbody>
+    </table></div>
+  </div>
+</div>
+{{- end }}
