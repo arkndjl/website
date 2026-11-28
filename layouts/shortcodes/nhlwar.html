@@ -44,6 +44,7 @@
         <th data-sort="n">Player</th>
         <th data-sort="wk" data-num title="± = rank change in the ranked column (WAR, pWAR, HPM ...) since the last Saturday post, within the filters; hover for the rank and the value then. current season">±</th>
         <th data-sort="war" data-num class="c-vorx" title="WAR: wins over replacement this season, at goal value: on-ice xG relative to teammates, finishing, power play and penalty kill, penalties, a share of the team's xG; goalies GSAx at 1. Adds up to team goal differential. Replacement = the players outside each team's top 13 forwards / 7 defencemen / 2 goalies">WAR</th>
+        <th data-sort="w84" data-num class="c-vorx" title="WAR/84: WAR at his pace over an 84-game season, WAR x 84 / his team's games played">WAR/84</th>
         <th data-sort="pos" class="cfb__g" title="position, rank at position within the filters by the ranked column">Pos</th>
         <th data-sort="tm" class="nbaxpm__team">Team</th>
         <th data-sort="age" data-num class="nbaxpm__ph" title="age on Sep 15 of the season">Age</th>
@@ -128,6 +129,8 @@
         gp = Math.min(data.games, ({ 2013: 48, 2020: 70, 2021: 56 })[data.season] || (data.season >= 2027 ? 84 : 82)), qual = Math.round(400 * gp / 82), mp = e.mp.value === '' ? qual : +e.mp.value,
         ag = e.age.value.split('-'), amin = ag[0] ? +ag[0] : -Infinity, amax = ag.length > 1 && ag[1] ? +ag[1] : Infinity;
     data.players.forEach(function (p) { if (p.g60 === undefined) p.g60 = p.toi && p.gar != null ? p.gar / p.toi * 60 : null; });
+    if (!data.tg) { data.tg = {}; data.players.forEach(function (p) { var t = String(p.tm || '').split('/').pop(); data.tg[t] = Math.max(data.tg[t] || 0, p.gp || 0); }); }
+    data.players.forEach(function (p) { if (p.w84 === undefined) { var g = data.tg[String(p.tm || '').split('/').pop()] || gp; p.w84 = p.war != null && g ? p.war * 84 / g : null; } });
     var list = data.players.filter(function (p) {
       if (p.toi < mp) return false;
       if (pos && p.pos !== pos) return false;
@@ -156,7 +159,7 @@
     table.dataset.key = CSS[key];
     function sg2(x) { return sg(x, 2); }
     // one fixed column order (no stat toggles, Nov 28 2026): WAR right after ±, then Pos, Team, Age, GP, TOI, then the rest
-    var ord = ['rk', 'n', 'wk', 'war', 'pos', 'tm', 'age', 'gp', 'toi', 'g60', 'pwar', 'p3', 'il', 'ovr', 'hpm', 'o', 'd', 'pts'];
+    var ord = ['rk', 'n', 'wk', 'war', 'w84', 'pos', 'tm', 'age', 'gp', 'toi', 'g60', 'pwar', 'p3', 'il', 'ovr', 'hpm', 'o', 'd', 'pts'];
     // the GFX follows the ranked column: its key after the player (pWAR view: pWAR leads; 3Y view: 3Y), the others after TOI
     var GL = { war: 'WAR', pwar: 'pWAR', p3: '3Y', hpm: 'HPM', o: 'Off', d: 'Def' };
     win.dataset.gfxCols = ['RK', 'Player', GL[key], 'Pos', 'TOI'].concat(['war', 'pwar', 'p3', 'hpm', 'o', 'd'].filter(function (c) { return c !== key; }).map(function (c) { return GL[c]; })).join(',');
@@ -166,6 +169,7 @@
         n: '<td>' + face(p) + '<b>' + esc(p.n) + '</b>' + medals(p, 'n') + (p.rook ? ' <span class="nflwar__rook" data-term="R" title="Calder rule: under 25 games in any earlier season, not 6+ in two, under 26 on Sep 15">R</span>' : '') + ' <span class="cfb__dim nbaxpm__tm">' + tl(p.tm) + esc(p.tm) + ' · ' + p.toi + ' min' + medals(p, 't') + '</span></td>',
         wk: p[key] == null && wkf ? __wk.none : __wk.rk(p, wkf, WL[key] || key, null, p[key]),
         war: '<td class="cfb__num c-vorx nbaxpm__v' + k('war') + '">' + p.war.toFixed(1) + '</td>',
+        w84: '<td class="cfb__num c-vorx">' + (p.w84 == null ? '' : p.w84.toFixed(1)) + '</td>',
         g60: '<td class="cfb__num">' + (p.g60 == null ? '' : sg2(p.g60)) + '</td>',
         pwar: '<td class="cfb__num c-vorx nbaxpm__v' + k('pwar') + '">' + (p.pwar == null ? '' : p.pwar.toFixed(1)) + '</td>',
         p3: '<td class="cfb__num c-pxpm nbaxpm__v' + k('p3') + '">' + (p.p3 == null ? '' : p.p3.toFixed(1)) + '</td>',
