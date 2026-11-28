@@ -278,18 +278,18 @@ def ovr():
     SH = J('research/ovr_research.json')
     sp_, sh = SH['spread']['nba'], SH['shared']['nba']
     fit = J('data/ovr_fit.json')['scale']
-    lab = {'nba': 'NBA', 'nfl': 'NFL', 'nhl': 'NHL'}     # Noah, Nov 28: the card shows the three leagues with team logos
+    lab = {'nba': 'NBA', 'nfl': 'NFL', 'nhl': 'NHL', 'soccer': 'Soccer'}     # Noah, Nov 28: these four leagues, team logos, the best player in each
     rows, nba = [], J('data/ovr/nba.json')
+    crest = J('data/soccer_logos.json')['tm']
     for sp in lab:
         d = J(f'data/ovr/{sp}.json')
-        top = sorted((p for p in d['rows'] if p.get('ovr') is not None and not p.get('out')), key=lambda p: (-p['ovr'], -(p.get('z') or 0)))[:3]
-        rows += [[p['n'], lab[sp], p.get('tm') or '', p['ovr'], None,
-                  f"/img/{sp}/{str(p['tm']).split('/')[0].lower()}.png" if p.get('tm') else None, i] for i, p in enumerate(top)]
-    rows.sort(key=lambda r: (r[6], -r[3]))     # each league's best first, then the second best of each, so every league shows
-    rows = [r[:6] for r in rows]
+        q = sorted((p for p in d['rows'] if p.get('ovr') is not None and not p.get('out')), key=lambda p: (-p['ovr'], -(p.get('z') or 0)))
+        p, tm = q[0], str(q[0].get('tm') or '')
+        logo = (f"/img/soccer/tm/{crest[tm]}.png" if tm in crest else None) if sp == 'soccer' else (f"/img/{sp}/{tm.split('/')[0].lower()}.png" if tm else None)
+        rows.append([p['n'], lab[sp], tm, p['ovr'], None, logo, [q[k - 1]['ovr'] for k in (10, 50, 100)] + [d['replOVR']]])
     return {
         'stands': 'overall · 0-99 · pro players',
-        'sp': ['NBA', 'NFL', 'NHL'],
+        'sp': ['NBA', 'NFL', 'NHL', 'Soccer'],
         'what': "A grade of a pro player's skill from his sport's most predictive rate, on one scale for every pro sport.",
         'use': 'The OVR boards, team OVR, and the OVR tile on pro player and team cards.',
         'f': ['OVR = 80 + 6 × (x − s) / (a − s)', 's 4th best on an average team · a rank 0.8 × teams',
@@ -299,8 +299,8 @@ def ovr():
                           ['plain line', sp_['live']['val'], 0], ['steeper', sp_['k27_knee90']['val'], 0]],
                  'n': f"one season left out at a time · {sh['shared']['of']} seasons · team R² t = {sh['shared']['tTeam']}"},
         'viz': {'kind': 'bars', 'txt': 1, 't': f"OVR ranges · NBA {nba['label']}", 'rows': ranges(nba, fit)},
-        'top': {'t': f"best in each league · {nba['asof'][:10]}", 'rows': rows, 'dec': 0},
-        'foot': f"80 = the 4th-best player on an average team in every league · NBA replacement lands at {nba['replOVR']}",
+        'top': {'t': f"best in each league · OVR at rank · {nba['asof'][:10]}", 'rows': rows, 'dec': 0, 'cols': ['10th', '50th', '100th', 'repl']},
+        'foot': "80 = the 4th-best player on an average team in every league · repl = replacement level",
     }
 
 

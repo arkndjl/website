@@ -4206,7 +4206,31 @@
     // top 10
     var TP = d.top;
     var left = y + h - cy - (d.foot ? 52 : 0);
-    if (TP && TP.rows && TP.rows.length && left > 200) {
+    if (TP && TP.cols && TP.rows && TP.rows.length && left > 200) {   // one row a league: its best player, then OVR at set ranks in a boxed group
+      well(g, x, cy, w, left);
+      cap(TP.t, x + pad, cy + pad + 10, C.teal);
+      var KR = TP.rows, KC = TP.cols, kh0 = cy + pad + 96, krh = Math.min(104, (left - (kh0 - cy) - pad) / KR.length), kfz = krh >= 88 ? 48 : 40, KLS = Math.round(krh * 0.7);
+      var KLG = await Promise.all(KR.map(function (r) { return r[5] ? loadImg(r[5]) : null; }));
+      var kcw = 132, kgx = x + w - pad - KC.length * kcw, kVal = kgx - 40, kLg = x + pad; g.font = kfz + 'px ' + FONT; var kLogo = kLg + Math.max.apply(null, KR.map(function (r) { return g.measureText(String(r[1]).toUpperCase()).width; })) + 32, kNm = kLogo + KLS + 24;
+      g.fillStyle = 'rgba(200,199,255,0.08)'; g.fillRect(kgx - 8, kh0 - 56, KC.length * kcw + 8, krh * KR.length + 56);
+      g.fillStyle = C.lilac; g.fillRect(kgx - 8, kh0 - 56, 4, krh * KR.length + 56);
+      g.font = '32px ' + FONT; g.textAlign = 'right';
+      g.fillStyle = C.teal; g.fillText('OVR', kVal, kh0 - 22);
+      KC.forEach(function (c, j) { g.fillStyle = C.lilac; g.fillText(String(c).toUpperCase(), kgx + (j + 1) * kcw - 20, kh0 - 22); });
+      g.textAlign = 'left';
+      KR.forEach(function (r, i) {
+        var mid = kh0 + i * krh + krh / 2;
+        if (i % 2 === 0) { g.fillStyle = 'rgba(200,199,255,0.06)'; g.fillRect(x + 8, Math.round(mid - krh / 2), kgx - 16 - x - 8, Math.round(krh)); }
+        g.font = kfz + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText(String(r[1]).toUpperCase(), kLg, mid);
+        if (KLG[i]) drawLogo(g, KLG[i], kLogo, Math.round(mid - KLS / 2), KLS, KLS);
+        g.fillStyle = C.white; g.fillText(fit(g, r[0], kVal - 96 - kNm), kNm, mid);
+        g.textAlign = 'right'; g.font = (kfz + 16) + 'px ' + FONT; g.fillStyle = C.teal; g.fillText(num(r[3], 0), kVal, mid);
+        g.font = kfz + 'px ' + FONT;
+        (r[6] || []).forEach(function (v, j) { g.fillStyle = j === KC.length - 1 ? C.lilac : C.white; g.fillText(num(v, 0), kgx + (j + 1) * kcw - 20, mid); });
+        g.textAlign = 'left';
+      });
+      cy += left;
+    } else if (TP && TP.rows && TP.rows.length && left > 200) {
       well(g, x, cy, w, left);
       cap(TP.t, x + pad, cy + pad + 10, C.teal);
       var TR = TP.rows, t0 = cy + pad + 48, trh = Math.min(64, (left - (t0 - cy) - pad) / TR.length), tfz = trh >= 60 ? 40 : 32;
@@ -4572,7 +4596,30 @@
       if (T.n) { g.font = '28px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, T.n, rw - 2 * pad), rx + pad, y + th - pad - 4); }
     }
     // right bottom: the top five
-    if (TP && TP.rows && TP.rows.length) {
+    if (TP && TP.cols && TP.rows && TP.rows.length) {   // one row a league: its best player, then OVR at set ranks in a boxed group
+      var qy = y + (T ? th + gap : 0), qh = y + h - qy, QR = TP.rows, QC = TP.cols;
+      well(g, rx, qy, rw, qh); cap(fit(g, TP.t || '', rw - 2 * pad), rx + pad, qy + pad + 10, C.teal);
+      var q0 = qy + pad + 100, qrh = Math.min(100, (qh - (q0 - qy) - pad) / QR.length), qf = qrh >= 84 ? 44 : 36, QLS = Math.round(qrh * 0.7);
+      var QLG = await Promise.all(QR.map(function (r) { return r[5] ? loadImg(r[5]) : null; }));
+      var qcw = 104, qgx = rx + rw - pad - QC.length * qcw, qVal = qgx - 32, qLogo = rx + pad, qNm = qLogo + QLS + 20;
+      g.fillStyle = 'rgba(200,199,255,0.08)'; g.fillRect(qgx - 8, q0 - 56, QC.length * qcw + 8, qrh * QR.length + 56);
+      g.fillStyle = C.lilac; g.fillRect(qgx - 8, q0 - 56, 4, qrh * QR.length + 56);
+      g.font = '28px ' + FONT; g.textAlign = 'right';
+      g.fillStyle = C.teal; g.fillText('OVR', qVal, q0 - 22);
+      QC.forEach(function (c, j) { g.fillStyle = C.lilac; g.fillText(String(c).toUpperCase(), qgx + (j + 1) * qcw - 16, q0 - 22); });
+      g.textAlign = 'left';
+      QR.forEach(function (r, i) {
+        var mid = q0 + i * qrh + qrh / 2;
+        if (i % 2 === 0) { g.fillStyle = 'rgba(200,199,255,0.06)'; g.fillRect(rx + 8, Math.round(mid - qrh / 2), qgx - 16 - rx - 8, Math.round(qrh)); }
+        if (QLG[i]) drawLogo(g, QLG[i], qLogo, Math.round(mid - QLS / 2), QLS, QLS);
+        g.font = qf + 'px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, r[0], qVal - 88 - qNm), qNm, Math.round(mid - qrh * 0.16));
+        g.font = '28px ' + FONT; g.fillStyle = C.lilac; g.fillText(String(r[1]).toUpperCase() + (r[2] ? ' · ' + r[2] : ''), qNm, Math.round(mid + qrh * 0.26));
+        g.textAlign = 'right'; g.font = (qf + 12) + 'px ' + FONT; g.fillStyle = C.teal; g.fillText(num(r[3], 0), qVal, mid);
+        g.font = qf + 'px ' + FONT;
+        (r[6] || []).forEach(function (v, j) { g.fillStyle = j === QC.length - 1 ? C.lilac : C.white; g.fillText(num(v, 0), qgx + (j + 1) * qcw - 16, mid); });
+        g.textAlign = 'left';
+      });
+    } else if (TP && TP.rows && TP.rows.length) {
       var py = y + (T ? th + gap : 0), ph = y + h - py, TR = TP.rows.slice(0, T ? 5 : 10);
       well(g, rx, py, rw, ph); cap(fit(g, TP.t || '', rw - 2 * pad), rx + pad, py + pad + 10, C.teal);
       var p0 = py + pad + 48, prh = Math.min(84, (ph - (p0 - py) - pad) / TR.length), pf = prh >= 72 ? 44 : 36;
