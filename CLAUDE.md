@@ -25,7 +25,7 @@
 
 - The pro counterpart of FV: `scripts/ovr.py` reads each sport's most predictive rate (NBA pXPM, NHL pWAR a 60 on a full season by
   F / D / G starter TOI, NFL pXP/60, soccer p/90 on a full season, tennis ARK log-odds by tour, CS2 RWA) and maps it on one
-  straight line through the median starter 75 and the mean of each season's best 97, cap 99, floor 20; replacement lands near 70
+  line through the median starter 80, slope 22 to the mean of each season's best, soft cap above 90, floor 20; replacement lands near 76 (scale below)
   (Noah, Nov 28: the line beat two slopes on next-season value, `topend.py`, NBA r .69 to .79; team OVR keeps two slopes). Anchors and weights in
   `data/ovr_fit.json` (`--fit`, from past seasons and `research/ovr_research.json`); rows in `data/ovr/<sport>.json`, board
   `layouts/shortcodes/ovr.html`, the "overall" board (Noah, Nov 28: leaders > overall on NBA / NFL / NHL / soccer / CS2, tennis ATP /
@@ -41,12 +41,14 @@
   OVR in the team card's line, with OVR beside each key player (`teamOvr`; ESPN short keys in its AL map).
 - OVR as a team-model input failed (NBA identical to pXPM, NHL t .92; `team.py --input`) and as an FV anchor (draft FV ranks
   third-season OVR below the pre-draft rank, t -3.94; `fv_anchor.py`): retests `ovr_team_input`, `ovr_fv_anchor`, `ovr_nhl_shrink_pwar`.
+- Scale (Noah, Nov 28): median starter 80, slope 22 to the season's best, soft cap above 90 (`PMID`, `PSLOPE`, `KNEE` in ovr.py;
+  `spread.py`: NBA value r .802 to .792, t -8.8, team R2 t 2.88; shipped on his call to spread ranks 10-30).
 - Round 2 (`round2.py`, Nov 28): minutes a game (`role`) shipped NBA + NHL F, age x rate (`ageP`) NBA; `research_par` in ovr.py reads
   round2's beta when it shipped. Round 3 (`round3.py`, Nov 28; read first when it shipped): teammates' minutes-weighted P (`tmq`,
   `teammates()` in ovr.py) NBA + NHL F + soccer, top-end P x |P| (`conv`) NBA + NHL D, earlier-season games share (`avail`) and age by
   position (`posAge`) NBA; peak and spread failed everywhere (retest `ovr_round3_ideas`). NFL stays one scale across positions (`scripts/research/nfl_poscredit_nov28/`, per-group slopes
   t -.25; RB slope -1.68 vs 2.09 pooled, retest `nfl_rb_credit`).
-- NFL OVR is position-scaled (Noah, Nov 28): the same line within each position (median qualified starter 75, top three 97; K / P / LS on
+- NFL OVR is position-scaled (Noah, Nov 28): the same line within each position (median qualified starter 80, top three 97; K / P / LS on
   the one scale; `o1` keeps the one-scale grade). It lost held out (next-season value r .395 to .324, t -5.65, `posscale.py`) and shipped
   on his call (retest `nfl_ovr_posscale`); team OVR stays on the raw rate.
 - Placement (Noah, Nov 28): an OVR column on every pro player board after the lead metrics (`ovrjs.html` for JS boards, `ovrmap.html`
@@ -345,7 +347,8 @@
   value, 31 or under; untouchable (Noah): never Trade or Let walk, the read's lean shown beside it (the override failed held out).
 - Future score failed against last season's record in all three leagues (`future.py`); the page shows value under contract by
   season, the top-ten window and Now / Window / Rebuild instead. xYrs: `term.py` (NFL OTC, NBA B-Ref signings; NHL xTerm).
-  Retests: builder_verdict_nba_market, builder_future_score, builder_dev_projection.
+  Retests: builder_verdict_nba_market, builder_future_score, builder_dev_projection, builder_ovr_input (OVR as a verdict input failed
+  Nov 28, `ovr_input.py`: NBA right calls .679 to .672, NHL .622 to .618).
 
 ## Season rollovers (calendar, phases, post days)
 

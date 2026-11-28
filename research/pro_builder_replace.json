@@ -301,5 +301,57 @@
    }
   }
  },
- "note": "Pro team builder verdicts against the replacement a team could buy, tested point in time, and the core tag.\n\n    python3 scripts/research/pro_builder_nov28/replace.py [nba nhl nfl]   -> research/pro_builder_replace.json\n\nRows are the verdict rows of verdicts.py (a player paid at least twice the minimum at the end of season s and paid again in\ns + 1; s + 3 <= the last full season). cost = his pay above the minimum as a cap share, summed over s + 1 .. s + 3.\n\n  replacement line   what that money bought on the market at his position: the three seasons' value of new deals\n                     (pay in s + 1 moved more than 10% from s) at the position, on their cost, R(c, pos) = a + b c,\n                     fit on the deals whose three seasons were seen by the end of season s (walk-forward); a position\n                     with fewer than 60 deals uses every position's line\n  truth              sum_k v(s+k) >= R(cost, pos) on the line fit on every season (he beat what his money buys)\n  agedp              the priced projection of verdicts.py (three seasons' value = c0 + c1 v + c2 cost by age group,\n                     walk-forward) >= R(cost, pos)\n  carry              3 v(s) >= R(cost, pos)\n  pooled             agedp against one line for every position (does the position matter)\n\nShips when agedp beats carry with paired t >= 2 on the right-call indicator and wins most seasons. Two lines are tried:\n'moved' fits only the new deals that came with a new team (free agents and trades, the market a team can buy; Nov 28, the\nKnicks read made the full set look too rich), 'new' every new deal including extensions with his own team. The live line\nis 'moved' where it passes, else 'new'. Positions: NBA\nG / F / C (the XPM files), NHL F / D / G, NFL QB, RB, WR, TE, OL, DL, ED, LB, DB, ST (OverTheCap's position, nflverse).\n\nCore: a player whose projected value over the next three seasons is among his team's top two and in the league's top 15%,\nage 31 or under. Test: among rows whose agedp read says trade or let walk, did core players beat their replacement more\noften than not (then the read should not move them: a core player is kept)."
+ "note": "Pro team builder verdicts against the replacement a team could buy, tested point in time, and the core tag.\n\n    python3 scripts/research/pro_builder_nov28/replace.py [nba nhl nfl]   -> research/pro_builder_replace.json\n\nRows are the verdict rows of verdicts.py (a player paid at least twice the minimum at the end of season s and paid again in\ns + 1; s + 3 <= the last full season). cost = his pay above the minimum as a cap share, summed over s + 1 .. s + 3.\n\n  replacement line   what that money bought on the market at his position: the three seasons' value of new deals\n                     (pay in s + 1 moved more than 10% from s) at the position, on their cost, R(c, pos) = a + b c,\n                     fit on the deals whose three seasons were seen by the end of season s (walk-forward); a position\n                     with fewer than 60 deals uses every position's line\n  truth              sum_k v(s+k) >= R(cost, pos) on the line fit on every season (he beat what his money buys)\n  agedp              the priced projection of verdicts.py (three seasons' value = c0 + c1 v + c2 cost by age group,\n                     walk-forward) >= R(cost, pos)\n  carry              3 v(s) >= R(cost, pos)\n  pooled             agedp against one line for every position (does the position matter)\n\nShips when agedp beats carry with paired t >= 2 on the right-call indicator and wins most seasons. Two lines are tried:\n'moved' fits only the new deals that came with a new team (free agents and trades, the market a team can buy; Nov 28, the\nKnicks read made the full set look too rich), 'new' every new deal including extensions with his own team. The live line\nis 'moved' where it passes, else 'new'. Positions: NBA\nG / F / C (the XPM files), NHL F / D / G, NFL QB, RB, WR, TE, OL, DL, ED, LB, DB, ST (OverTheCap's position, nflverse).\n\nCore: a player whose projected value over the next three seasons is among his team's top two and in the league's top 15%,\nage 31 or under. Test: among rows whose agedp read says trade or let walk, did core players beat their replacement more\noften than not (then the read should not move them: a core player is kept).",
+ "ovrInput": {
+  "nba": {
+   "line": "new",
+   "n": 1807,
+   "years": "2018-2023",
+   "acc": {
+    "base": 0.679,
+    "ovr": 0.6718,
+    "swap": 0.663
+   },
+   "ovr": {
+    "t": -1.09,
+    "won": 1,
+    "lost": 5,
+    "of": 6,
+    "pass": false
+   },
+   "swap": {
+    "t": -1.85,
+    "won": 1,
+    "lost": 4,
+    "of": 6,
+    "pass": false
+   },
+   "pass": false
+  },
+  "nhl": {
+   "line": "moved",
+   "n": 3249,
+   "years": "2016-2023",
+   "acc": {
+    "base": 0.6223,
+    "ovr": 0.618,
+    "swap": 0.6106
+   },
+   "ovr": {
+    "t": -0.58,
+    "won": 2,
+    "lost": 5,
+    "of": 8,
+    "pass": false
+   },
+   "swap": {
+    "t": -1.49,
+    "won": 2,
+    "lost": 6,
+    "of": 8,
+    "pass": false
+   },
+   "pass": false
+  }
+ }
 }

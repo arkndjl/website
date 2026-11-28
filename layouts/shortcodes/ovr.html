@@ -1,5 +1,5 @@
 {{- /* OVR board: {{< ovr sport="nba|nhl|nfl|soccer|atp|wta|cs2" tab="..." title="..." >}}. Rows from data/ovr/<sport>.json
-       (scripts/ovr.py): a 0-99 grade on each sport's most predictive rate, one straight line through the median starter 75 and the
+       (scripts/ovr.py): a 0-99 grade on each sport's most predictive rate, a line through the median starter 80 (slope 22, soft cap above 90) toward the
        mean of each season's best 97. One table, every stat a sortable column; filters only pick rows. */ -}}
 {{- $sp := .Get "sport" -}}
 {{- with index (site.Data.ovr | default dict) $sp -}}
@@ -31,7 +31,7 @@
 <table class="cfb__table tstick2 ovr__table"{{ with $logo }} data-gfx-logo="{{ . }}"{{ end }}>
   <thead><tr>
     <th title="rank by OVR">RK</th><th>Player</th>
-    <th class="cfb__g ovr__k" data-term="OVR" title="0-99 on {{ $D.metric }}, one straight line: {{ if eq $sp "nfl" }}within his position, the median qualified starter at it 75 and its top three 97 (K, P and LS on one scale){{ else }}median starter 75, the best in a typical season 97{{ with $D.replOVR }}, replacement {{ . }}{{ end }}{{ end }}">OVR</th>
+    <th class="cfb__g ovr__k" data-term="OVR" title="0-99 on {{ $D.metric }}, one line: {{ if eq $sp "nfl" }}within his position, the median qualified starter at it 80, soft cap above 90, its top three near 97 (K, P and LS on one scale){{ else }}median starter 80, soft cap above 90, the best near 97{{ with $D.replOVR }}, replacement {{ . }}{{ end }}{{ end }}">OVR</th>
     <th class="cfb__g" data-term="{{ $D.metric }}" title="{{ $mt }}">{{ $D.metric }}</th>
     {{- range $D.xcols }}<th data-term="{{ index . 1 }}" title="{{ index . 2 }}">{{ index . 1 }}</th>{{ end }}
     {{- if $ten }}<th title="nationality">Nat</th>{{ end }}
@@ -72,5 +72,5 @@
   {{- end }}
   </tbody>
 </table>
-{{- partial "wintable-close.html" (dict "rows" (len $D.rows) "note" (printf "%s · updated %s" $D.label $date) "about" (printf "OVR 0-99 on %s, one straight line: median starter %.2f = 75, the mean of each season's best %.2f = 97 (%s); replacement %.2f lands at %v. Inputs and weights from held-out tests (research/ovr_research.json)." $D.metric (float $K.s) (float $K.t) $K.unit (float $K.r) $D.replOVR)) -}}
+{{- partial "wintable-close.html" (dict "rows" (len $D.rows) "note" (printf "%s · updated %s" $D.label $date) "about" (printf "OVR 0-99 on %s, one line: median starter %.2f = 75, the mean of each season's best %.2f = 97 (%s); replacement %.2f lands at %v. Inputs and weights from held-out tests (research/ovr_research.json)." $D.metric (float $K.s) (float $K.t) $K.unit (float $K.r) $D.replOVR)) -}}
 {{- end -}}

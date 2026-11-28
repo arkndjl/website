@@ -2247,9 +2247,9 @@
   "what": "A grade of a pro player's skill from his sport's most predictive rate, on one line for every pro sport.",
   "use": "The OVR boards, team OVR, and the OVR tile on pro player and team cards.",
   "f": [
-   "OVR = 75 + 22 × (x − s) / (t − s)",
+   "OVR = 80 + 22 × (x − s) / (t − s)",
    "x his rate · s median starter · t season best",
-   "cap 99 · floor 20 · NFL within position"
+   "soft cap above 90 · floor 20 · NFL within position"
   ],
   "test": {
    "t": "next-season value · r (NBA held out)",
@@ -2257,74 +2257,56 @@
    "unit": "",
    "rows": [
     [
-     "one line",
-     0.7946,
+     "plain line",
+     0.8016,
+     0
+    ],
+    [
+     "soft cap (live)",
+     0.7922,
      1
     ],
     [
-     "percentile",
-     0.6898,
+     "steeper",
+     0.7846,
      0
     ],
     [
-     "two slopes",
-     0.6894,
+     "steepest",
+     0.7763,
      0
     ]
    ],
-   "n": "one season left out at a time · 15 seasons"
+   "n": "one season left out at a time · 15 seasons · team R² t = 2.88"
   },
   "viz": {
-   "kind": "dist",
-   "t": "NBA 2026-27 · 200+ minutes",
-   "unit": "",
-   "bins": [
+   "kind": "bars",
+   "txt": 1,
+   "t": "OVR ranges · NBA 2026-27",
+   "rows": [
     [
-     60,
-     0
+     "97-99",
+     "best in the league"
     ],
     [
-     65,
-     12
+     "93-96",
+     "top five"
     ],
     [
-     70,
-     151
+     "86-92",
+     "all-star (top 24)"
     ],
     [
-     75,
-     103
+     "80-85",
+     "starter"
     ],
     [
-     80,
-     15
+     "76-79",
+     "rotation"
     ],
     [
-     85,
-     4
-    ],
-    [
-     90,
-     1
-    ],
-    [
-     95,
-     2
-    ],
-    [
-     100,
-     0
-    ]
-   ],
-   "mark": 75,
-   "marks": [
-    [
-     75,
-     "median starter"
-    ],
-    [
-     97,
-     "season best"
+     "20-75",
+     "below replacement"
     ]
    ]
   },
@@ -2332,51 +2314,51 @@
    "t": "best in each sport · 2026-11-28",
    "rows": [
     [
-     "Connor McDavid",
-     "NHL",
-     "EDM",
-     99
-    ],
-    [
      "Jahmyr Gibbs",
      "NFL",
      "DET",
-     99
+     98
     ],
     [
      "Jannik Sinner",
      "ATP",
      "",
-     99
+     98
     ],
     [
      "Victor Wembanyama",
      "NBA",
      "SAS",
-     98
+     97
+    ],
+    [
+     "Connor McDavid",
+     "NHL",
+     "EDM",
+     97
     ],
     [
      "Mirra Andreeva",
      "WTA",
      "",
-     98
+     97
     ],
     [
      "donk",
      "CS2",
      "Spirit",
-     98
+     97
     ],
     [
      "Michael Olise",
      "soccer",
      "Bayern Munich",
-     93
+     95
     ]
    ],
    "dec": 0
   },
-  "foot": "NBA replacement lands at 71 · team OVR weights players by minutes",
+  "foot": "NBA replacement lands at 76 · team OVR weights players by minutes",
   "x": 1,
   "ab": "OVR"
  }
