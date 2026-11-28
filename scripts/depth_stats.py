@@ -63,7 +63,7 @@ SPORTS = {
              ['GAR/60', 's2', g60, 'goals above replacement a 60 this season, 100+ minutes']]),
     'soccer': (lambda: load(latest('soccer-war'))['players'], 'n', 'team', 'club',
                [['GAR', 's1', 'gar', 'goals above replacement this season'],
-                ['p/90', 's2', 'pg90', 'predictive value a 90: SV over three seasons, age over 29']]),
+                ['p/90', 's2', 'pg90', 'predictive value a 90: SV and GAR offense and defense over three seasons, age by position']]),
     'cbb': (rows_cbb, 'name', 'team', 'club',
             [['FV', 'i', 'fv', 'FV now'],
              ['VORX', 's2', 'war', 'wins over a replacement player this season, on XPM'],

@@ -624,12 +624,29 @@ PROJ = os.path.join(ROOT, 'data', 'nhl_proj_fit.json')
 PCAL = os.path.join(ROOT, 'data', 'nhl_pwar_cal.json')
 
 
+_MC = {}
+
+
+def mc_index(S):
+    """{skater id: (Marcel components, shrink share)} over S, S-1, S-2 at the HPM's shrink and weights, the same numbers
+    rate() reads (MoneyPuck files, cached)"""
+    if S not in _MC:
+        fitd = json.load(open(FIT))
+        wts = fitd.get('wts', [1])
+        six = {S - j: {r['id']: r for r in skaters(S - j)} for j in range(len(wts))}
+        _MC[S] = {i: marcel(history(i, six, S + 1, wts), fitd['K'], COMPS) for i in six[S]}
+    return _MC[S]
+
+
 def calibrate(S, rows):
     """pWAR on WAR's scale (Nov 28 2026, scripts/research/nhl_pwar_nov28/test.py -> data/nhl_pwar_cal.json): the raw
     (HPM - replacement) rate was fit to team goal differential, so it sat off WAR's scale (goalies at a quarter of their
     next-season WAR, defencemen high). pWAR a 60 = c . [1, pw, pm, A, A^2] (F, D) or c . [1, pw] (G), pw = the raw rate,
     pm = WAR a 60 over S, S-1, S-2 (1/.7/.5) with 1,600 minutes at the group mean, A = age - 27; x TOI / 60, so it sits on
-    the same minutes as WAR. The raw value stays as pw0 for the models fit on it (3Y, xAAV, badges, prospects, awards)."""
+    the same minutes as WAR. The raw value stays as pw0 for the models fit on it (3Y, xAAV, badges, prospects, awards).
+    Round 2 (Nov 28 2026, scripts/research/pwar_nov28/nhl.py): a group with 'cols' reads those terms instead: forwards
+    every HPM component's Marcel rate as its own term (c_evf ... c_pen, sh = the shrink share) in place of pw (t -5.30,
+    time split -3.13, 14/16 seasons), defencemen the Marcel WAR at 3,200 minutes ('K', t -2.14, split -2.13)."""
     try:
         cf = json.load(open(PCAL))
     except (OSError, ValueError):
@@ -641,20 +658,31 @@ def calibrate(S, rows):
         except (OSError, ValueError):
             past.append({})
     mw = cf['mw']
+    mc = None
     for r in rows:
         r['pw0'] = r['pwar']
         g = cf['groups'].get(r['grp'])
         if not g or not r['toi']:
             continue
+        K = g.get('K', cf['K'])
         pw = r['pwar'] / r['toi'] * 60
         num, den = mw[0] * r['war'], mw[0] * r['toi']
         for w, ix in zip(mw[1:], past):
             q = ix.get(r['id'])
             if q:
                 num += w * q['war']; den += w * q['toi']
-        pm = (num + cf['K'] * cf['mu'][r['grp']]) / (den + cf['K']) * 60
+        pm = (num + K * cf['mu'][r['grp']]) / (den + K) * 60
         A = (r['age'] if r['age'] is not None else cf['A0']) - cf['A0']
-        x = [1.0, pw] if g['form'] == 'cal' else [1.0, pw, pm] if g['form'] == 'both' else [1.0, pw, pm, A, A * A]
+        if g.get('cols'):
+            v = {'pw': pw, 'pm': pm, 'A': A, 'A2': A * A}
+            if any(c.startswith('c_') or c == 'sh' for c in g['cols']):
+                if mc is None:
+                    mc = mc_index(S)
+                m, sh = mc.get(r['id'], ({}, 1.0))
+                v.update({'c_' + c: m.get(c, 0.0) for c in COMPS}); v['sh'] = sh
+            x = [1.0] + [v[c] for c in g['cols']]
+        else:
+            x = [1.0, pw] if g['form'] == 'cal' else [1.0, pw, pm] if g['form'] == 'both' else [1.0, pw, pm, A, A * A]
         r['pwar'] = round(sum(a * b for a, b in zip(g['c'], x)) * r['toi'] / 60, 2)
 PM_K, PM_W = 1600.0, (1.0, 0.7, 0.5)             # the percentile tab's Marcel WAR a minute (scripts/player_pctl.py)
 

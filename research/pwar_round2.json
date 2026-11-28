@@ -1,0 +1,1107 @@
+{
+ "nhl": {
+  "updated": "2026-11-28",
+  "groups": {
+   "F": {
+    "n": 6462,
+    "base": [
+     "pw",
+     "pm",
+     "A",
+     "A2"
+    ],
+    "cands": {
+     "role": {
+      "t": -3.75,
+      "split_t": -3.81,
+      "won": 15,
+      "seasons": 16,
+      "slope": 0.997,
+      "wmse": 0.004255,
+      "base_wmse": 0.004293,
+      "pass": true,
+      "cols": [
+       "pw",
+       "pm",
+       "A",
+       "A2",
+       "role"
+      ]
+     },
+     "agepw": {
+      "t": -0.43,
+      "split_t": 0.27,
+      "won": 9,
+      "seasons": 16,
+      "slope": 0.996,
+      "wmse": 0.004292,
+      "base_wmse": 0.004293,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm",
+       "A",
+       "A2",
+       "Apw"
+      ]
+     },
+     "k800": {
+      "t": 0.33,
+      "split_t": 1.72,
+      "won": 8,
+      "seasons": 16,
+      "slope": 0.997,
+      "wmse": 0.004294,
+      "base_wmse": 0.004293,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm800",
+       "A",
+       "A2"
+      ]
+     },
+     "k3200": {
+      "t": 1.91,
+      "split_t": -0.05,
+      "won": 5,
+      "seasons": 16,
+      "slope": 0.997,
+      "wmse": 0.004298,
+      "base_wmse": 0.004293,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm3200",
+       "A",
+       "A2"
+      ]
+     },
+     "k6400": {
+      "t": 2.68,
+      "split_t": 0.57,
+      "won": 4,
+      "seasons": 16,
+      "slope": 0.996,
+      "wmse": 0.004306,
+      "base_wmse": 0.004293,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm6400",
+       "A",
+       "A2"
+      ]
+     },
+     "wts": {
+      "t": 3.27,
+      "split_t": 3.22,
+      "won": 2,
+      "seasons": 16,
+      "slope": 0.997,
+      "wmse": 0.004311,
+      "base_wmse": 0.004293,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pmw",
+       "A",
+       "A2"
+      ]
+     },
+     "od": {
+      "t": -2.77,
+      "split_t": -3.65,
+      "won": 12,
+      "seasons": 16,
+      "slope": 0.997,
+      "wmse": 0.004268,
+      "base_wmse": 0.004293,
+      "pass": true,
+      "cols": [
+       "pw",
+       "pm",
+       "A",
+       "A2",
+       "go",
+       "gd"
+      ]
+     },
+     "evst": {
+      "t": 6.47,
+      "split_t": 6.85,
+      "won": 2,
+      "seasons": 16,
+      "slope": 0.996,
+      "wmse": 0.004428,
+      "base_wmse": 0.004293,
+      "pass": false,
+      "cols": [
+       "ev",
+       "st",
+       "pm",
+       "A",
+       "A2"
+      ]
+     },
+     "evst_pw": {
+      "t": -0.1,
+      "split_t": 2.94,
+      "won": 9,
+      "seasons": 16,
+      "slope": 0.996,
+      "wmse": 0.004293,
+      "base_wmse": 0.004293,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm",
+       "A",
+       "A2",
+       "ev",
+       "st"
+      ]
+     },
+     "comps": {
+      "t": -5.3,
+      "split_t": -3.13,
+      "won": 14,
+      "seasons": 16,
+      "slope": 0.993,
+      "wmse": 0.004201,
+      "base_wmse": 0.004293,
+      "pass": true,
+      "cols": [
+       "c_evf",
+       "c_eva",
+       "c_a1",
+       "c_a2",
+       "c_g",
+       "c_ixg",
+       "c_pp",
+       "c_pk",
+       "c_pen",
+       "sh",
+       "pm",
+       "A",
+       "A2"
+      ]
+     },
+     "posage": {
+      "t": -1.63,
+      "split_t": -0.83,
+      "won": 11,
+      "seasons": 16,
+      "slope": 0.996,
+      "wmse": 0.004283,
+      "base_wmse": 0.004293,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm",
+       "A",
+       "A2",
+       "C",
+       "CA"
+      ]
+     }
+    },
+    "steps": [
+     {
+      "t": -5.2,
+      "split_t": -3.13,
+      "won": 14,
+      "seasons": 16,
+      "slope": 0.992,
+      "wmse": 0.004202,
+      "base_wmse": 0.004293,
+      "pass": true,
+      "add": "comps",
+      "cols": [
+       "pw",
+       "pm",
+       "A",
+       "A2",
+       "c_evf",
+       "c_eva",
+       "c_a1",
+       "c_a2",
+       "c_g",
+       "c_ixg",
+       "c_pp",
+       "c_pk",
+       "c_pen",
+       "sh"
+      ]
+     },
+     {
+      "t": -1.51,
+      "split_t": -0.73,
+      "won": 11,
+      "seasons": 16,
+      "slope": 0.992,
+      "wmse": 0.004195,
+      "base_wmse": 0.004202,
+      "pass": false,
+      "add": "role",
+      "cols": [
+       "pw",
+       "pm",
+       "A",
+       "A2",
+       "c_evf",
+       "c_eva",
+       "c_a1",
+       "c_a2",
+       "c_g",
+       "c_ixg",
+       "c_pp",
+       "c_pk",
+       "c_pen",
+       "sh",
+       "role"
+      ]
+     },
+     {
+      "t": -0.85,
+      "split_t": 1.99,
+      "won": 9,
+      "seasons": 16,
+      "slope": 0.991,
+      "wmse": 0.004198,
+      "base_wmse": 0.004202,
+      "pass": false,
+      "add": "od",
+      "cols": [
+       "pw",
+       "pm",
+       "A",
+       "A2",
+       "c_evf",
+       "c_eva",
+       "c_a1",
+       "c_a2",
+       "c_g",
+       "c_ixg",
+       "c_pp",
+       "c_pk",
+       "c_pen",
+       "sh",
+       "go",
+       "gd"
+      ]
+     }
+    ],
+    "stack": [
+     "pw",
+     "pm",
+     "A",
+     "A2",
+     "c_evf",
+     "c_eva",
+     "c_a1",
+     "c_a2",
+     "c_g",
+     "c_ixg",
+     "c_pp",
+     "c_pk",
+     "c_pen",
+     "sh"
+    ],
+    "final": {
+     "t": -5.2,
+     "split_t": -3.13,
+     "won": 14,
+     "seasons": 16,
+     "slope": 0.992,
+     "wmse": 0.004202,
+     "base_wmse": 0.004293,
+     "pass": true
+    },
+    "coef": [
+     0.007607,
+     -0.110352,
+     0.69812,
+     -0.002692,
+     8.5e-05,
+     0.019811,
+     0.004977,
+     0.04748,
+     0.03529,
+     -0.011002,
+     0.048862,
+     0.006577,
+     -0.001781,
+     0.015826,
+     -0.041523
+    ]
+   },
+   "D": {
+    "n": 3561,
+    "base": [
+     "pw",
+     "pm",
+     "A",
+     "A2"
+    ],
+    "cands": {
+     "role": {
+      "t": -0.75,
+      "split_t": -0.57,
+      "won": 11,
+      "seasons": 16,
+      "slope": 0.995,
+      "wmse": 0.002742,
+      "base_wmse": 0.002745,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm",
+       "A",
+       "A2",
+       "role"
+      ]
+     },
+     "agepw": {
+      "t": -0.07,
+      "split_t": 0.68,
+      "won": 9,
+      "seasons": 16,
+      "slope": 0.995,
+      "wmse": 0.002745,
+      "base_wmse": 0.002745,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm",
+       "A",
+       "A2",
+       "Apw"
+      ]
+     },
+     "k800": {
+      "t": 3.28,
+      "split_t": 3.06,
+      "won": 4,
+      "seasons": 16,
+      "slope": 0.996,
+      "wmse": 0.002753,
+      "base_wmse": 0.002745,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm800",
+       "A",
+       "A2"
+      ]
+     },
+     "k3200": {
+      "t": -2.14,
+      "split_t": -2.13,
+      "won": 11,
+      "seasons": 16,
+      "slope": 0.996,
+      "wmse": 0.002741,
+      "base_wmse": 0.002745,
+      "pass": true,
+      "cols": [
+       "pw",
+       "pm3200",
+       "A",
+       "A2"
+      ]
+     },
+     "k6400": {
+      "t": -1.7,
+      "split_t": -1.77,
+      "won": 11,
+      "seasons": 16,
+      "slope": 0.996,
+      "wmse": 0.002739,
+      "base_wmse": 0.002745,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm6400",
+       "A",
+       "A2"
+      ]
+     },
+     "wts": {
+      "t": 1.92,
+      "split_t": 1.59,
+      "won": 7,
+      "seasons": 16,
+      "slope": 0.996,
+      "wmse": 0.002753,
+      "base_wmse": 0.002745,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pmw",
+       "A",
+       "A2"
+      ]
+     },
+     "od": {
+      "t": 0.71,
+      "split_t": 1.19,
+      "won": 7,
+      "seasons": 16,
+      "slope": 0.993,
+      "wmse": 0.002747,
+      "base_wmse": 0.002745,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm",
+       "A",
+       "A2",
+       "go",
+       "gd"
+      ]
+     },
+     "evst": {
+      "t": 3.93,
+      "split_t": 2.82,
+      "won": 2,
+      "seasons": 16,
+      "slope": 0.994,
+      "wmse": 0.002808,
+      "base_wmse": 0.002745,
+      "pass": false,
+      "cols": [
+       "ev",
+       "st",
+       "pm",
+       "A",
+       "A2"
+      ]
+     },
+     "evst_pw": {
+      "t": -0.29,
+      "split_t": 0.14,
+      "won": 9,
+      "seasons": 16,
+      "slope": 0.993,
+      "wmse": 0.002744,
+      "base_wmse": 0.002745,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm",
+       "A",
+       "A2",
+       "ev",
+       "st"
+      ]
+     },
+     "comps": {
+      "t": -2.34,
+      "split_t": 0.77,
+      "won": 11,
+      "seasons": 16,
+      "slope": 0.982,
+      "wmse": 0.002712,
+      "base_wmse": 0.002745,
+      "pass": false,
+      "cols": [
+       "c_evf",
+       "c_eva",
+       "c_a1",
+       "c_a2",
+       "c_g",
+       "c_ixg",
+       "c_pp",
+       "c_pk",
+       "c_pen",
+       "sh",
+       "pm",
+       "A",
+       "A2"
+      ]
+     }
+    },
+    "steps": [
+     {
+      "t": -2.14,
+      "split_t": -2.13,
+      "won": 11,
+      "seasons": 16,
+      "slope": 0.996,
+      "wmse": 0.002741,
+      "base_wmse": 0.002745,
+      "pass": true,
+      "add": "k3200",
+      "cols": [
+       "pw",
+       "A",
+       "A2",
+       "pm3200"
+      ]
+     }
+    ],
+    "stack": [
+     "pw",
+     "A",
+     "A2",
+     "pm3200"
+    ],
+    "final": {
+     "t": -2.14,
+     "split_t": -2.13,
+     "won": 11,
+     "seasons": 16,
+     "slope": 0.996,
+     "wmse": 0.002741,
+     "base_wmse": 0.002745,
+     "pass": true
+    },
+    "coef": [
+     -0.013903,
+     0.396014,
+     -0.001401,
+     5.2e-05,
+     0.860105
+    ]
+   },
+   "G": {
+    "n": 1076,
+    "base": [
+     "pw"
+    ],
+    "cands": {
+     "gk4000": {
+      "t": -1.97,
+      "split_t": -2.11,
+      "won": 14,
+      "seasons": 16,
+      "slope": 0.959,
+      "wmse": 0.00299,
+      "base_wmse": 0.003044,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm4000"
+      ]
+     },
+     "gk8000": {
+      "t": -1.98,
+      "split_t": -2.09,
+      "won": 14,
+      "seasons": 16,
+      "slope": 0.961,
+      "wmse": 0.00299,
+      "base_wmse": 0.003044,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm8000"
+      ]
+     },
+     "gk16000": {
+      "t": -1.96,
+      "split_t": -2.06,
+      "won": 13,
+      "seasons": 16,
+      "slope": 0.961,
+      "wmse": 0.00299,
+      "base_wmse": 0.003044,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm16000"
+      ]
+     },
+     "load": {
+      "t": -0.07,
+      "split_t": -1.07,
+      "won": 11,
+      "seasons": 16,
+      "slope": 0.908,
+      "wmse": 0.003043,
+      "base_wmse": 0.003044,
+      "pass": false,
+      "cols": [
+       "pw",
+       "load"
+      ]
+     },
+     "gage": {
+      "t": -2.47,
+      "split_t": -0.26,
+      "won": 12,
+      "seasons": 16,
+      "slope": 0.947,
+      "wmse": 0.002973,
+      "base_wmse": 0.003044,
+      "pass": false,
+      "cols": [
+       "pw",
+       "A",
+       "A2"
+      ]
+     },
+     "gboth": {
+      "t": -1.9,
+      "split_t": -2.03,
+      "won": 13,
+      "seasons": 16,
+      "slope": 0.954,
+      "wmse": 0.002994,
+      "base_wmse": 0.003044,
+      "pass": false,
+      "cols": [
+       "pw",
+       "pm"
+      ]
+     }
+    },
+    "steps": [],
+    "stack": [
+     "pw"
+    ],
+    "final": null,
+    "coef": [
+     0.033855,
+     1.136324
+    ]
+   }
+  },
+  "pace": {
+   "F": {
+    "now": {
+     "wmse": 1.5586,
+     "r": 0.656,
+     "t_vs_now": 0.0
+    },
+    "war82": {
+     "wmse": 1.8767,
+     "r": 0.5632,
+     "t_vs_now": 14.16
+    },
+    "teamgames": {
+     "wmse": 1.6155,
+     "r": 0.6471,
+     "t_vs_now": 6.19
+    },
+    "mtoi0": {
+     "wmse": 1.5595,
+     "r": 0.6549,
+     "t_vs_now": 0.34
+    },
+    "mtoi10": {
+     "wmse": 1.5598,
+     "r": 0.6538,
+     "t_vs_now": 0.47
+    },
+    "mtoi20": {
+     "wmse": 1.5605,
+     "r": 0.6528,
+     "t_vs_now": 0.72
+    },
+    "mtoi40": {
+     "wmse": 1.5623,
+     "r": 0.6513,
+     "t_vs_now": 1.25
+    },
+    "mtoi80": {
+     "wmse": 1.5661,
+     "r": 0.6489,
+     "t_vs_now": 2.14
+    }
+   },
+   "D": {
+    "now": {
+     "wmse": 1.3998,
+     "r": 0.4908,
+     "t_vs_now": 0.0
+    },
+    "war82": {
+     "wmse": 1.5501,
+     "r": 0.3984,
+     "t_vs_now": 7.99
+    },
+    "teamgames": {
+     "wmse": 1.4018,
+     "r": 0.4951,
+     "t_vs_now": 0.33
+    },
+    "mtoi0": {
+     "wmse": 1.3998,
+     "r": 0.4899,
+     "t_vs_now": 0.05
+    },
+    "mtoi10": {
+     "wmse": 1.401,
+     "r": 0.4885,
+     "t_vs_now": 0.68
+    },
+    "mtoi20": {
+     "wmse": 1.402,
+     "r": 0.4874,
+     "t_vs_now": 1.16
+    },
+    "mtoi40": {
+     "wmse": 1.4037,
+     "r": 0.4856,
+     "t_vs_now": 1.81
+    },
+    "mtoi80": {
+     "wmse": 1.4064,
+     "r": 0.4831,
+     "t_vs_now": 2.49
+    }
+   },
+   "G": {
+    "now": {
+     "wmse": 5.6595,
+     "r": 0.3736,
+     "t_vs_now": 0.0
+    },
+    "war82": {
+     "wmse": 5.7114,
+     "r": 0.3514,
+     "t_vs_now": 0.51
+    },
+    "teamgames": {
+     "wmse": 5.7392,
+     "r": 0.36,
+     "t_vs_now": 1.38
+    },
+    "mtoi0": {
+     "wmse": 5.6426,
+     "r": 0.3741,
+     "t_vs_now": -1.21
+    },
+    "mtoi10": {
+     "wmse": 5.6439,
+     "r": 0.3749,
+     "t_vs_now": -1.09
+    },
+    "mtoi20": {
+     "wmse": 5.6464,
+     "r": 0.3745,
+     "t_vs_now": -0.9
+    },
+    "mtoi40": {
+     "wmse": 5.6509,
+     "r": 0.3736,
+     "t_vs_now": -0.57
+    },
+    "mtoi80": {
+     "wmse": 5.6576,
+     "r": 0.372,
+     "t_vs_now": -0.11
+    }
+   }
+  }
+ },
+ "nfl_ol": {
+  "base_r": 0.3868,
+  "OL": {
+   "0": {
+    "r": 0.3893,
+    "t": 3.74
+   },
+   "0.25": {
+    "r": 0.3901,
+    "t": 10.65
+   },
+   "0.5": {
+    "r": 0.3868,
+    "t": 0.0
+   },
+   "0.6": {
+    "r": 0.3845,
+    "t": -16.63
+   },
+   "0.7": {
+    "r": 0.3816,
+    "t": -17.48
+   },
+   "0.75": {
+    "r": 0.38,
+    "t": -17.81
+   },
+   "0.8": {
+    "r": 0.3782,
+    "t": -18.09
+   },
+   "0.9": {
+    "r": 0.3744,
+    "t": -18.54
+   },
+   "1.0": {
+    "r": 0.3703,
+    "t": -18.88
+   }
+  },
+  "each_w1": {
+   "QB": {
+    "r": 0.3746,
+    "t": -3.18
+   },
+   "RB": {
+    "r": 0.3829,
+    "t": -2.38
+   },
+   "WR": {
+    "r": 0.3837,
+    "t": -3.59
+   },
+   "TE": {
+    "r": 0.3816,
+    "t": -3.49
+   },
+   "OL": {
+    "r": 0.3703,
+    "t": -18.88
+   },
+   "DL": {
+    "r": 0.3813,
+    "t": -5.91
+   },
+   "LB": {
+    "r": 0.3835,
+    "t": -3.6
+   },
+   "DB": {
+    "r": 0.3739,
+    "t": -5.67
+   }
+  },
+  "mix": {
+   "0.5": {
+    "OL_top100": 12,
+    "OL_top30": 1,
+    "bestOLrank": 30
+   },
+   "0.75": {
+    "OL_top100": 20,
+    "OL_top30": 1,
+    "bestOLrank": 15
+   },
+   "1.0": {
+    "OL_top100": 27,
+    "OL_top30": 5,
+    "bestOLrank": 8
+   }
+  }
+ },
+ "nfl_rate": {
+  "M": {
+   "wmse": 0.2157,
+   "t": 0.0,
+   "won": 0,
+   "pass": false
+  },
+  "MA": {
+   "wmse": 0.2147,
+   "t": -1.06,
+   "won": 5,
+   "pass": false
+  },
+  "MP": {
+   "wmse": 0.2218,
+   "t": 3.25,
+   "won": 2,
+   "pass": false
+  },
+  "MAs": {
+   "wmse": 0.2148,
+   "t": -0.99,
+   "won": 6,
+   "pass": false
+  }
+ },
+ "nba": {
+  "side": {
+   "rmse": 1.185,
+   "base": 1.185,
+   "t": 0.0,
+   "won": 0,
+   "of": 15,
+   "pass": false,
+   "picks": {
+    "2011": [
+     200,
+     200
+    ],
+    "2012": [
+     200,
+     200
+    ],
+    "2013": [
+     200,
+     200
+    ],
+    "2014": [
+     200,
+     200
+    ],
+    "2015": [
+     200,
+     200
+    ],
+    "2016": [
+     200,
+     200
+    ],
+    "2017": [
+     200,
+     200
+    ],
+    "2018": [
+     200,
+     200
+    ],
+    "2019": [
+     200,
+     200
+    ],
+    "2020": [
+     200,
+     200
+    ],
+    "2021": [
+     200,
+     200
+    ],
+    "2022": [
+     200,
+     200
+    ],
+    "2023": [
+     200,
+     200
+    ],
+    "2024": [
+     200,
+     200
+    ],
+    "2025": [
+     200,
+     200
+    ]
+   },
+   "full": [
+    200,
+    200
+   ],
+   "note": "every fold picked ko = kd = 200, the shipped value"
+  },
+  "posage": {
+   "rmse": 1.1836,
+   "base": 1.185,
+   "t": -1.3,
+   "won": 8,
+   "of": 15,
+   "pass": false,
+   "c": [
+    -0.0391,
+    0.0075,
+    -0.0155,
+    -0.0126,
+    -0.018,
+    0.0328
+   ]
+  }
+ },
+ "soccer": {
+  "n": 13704,
+  "cands": {
+   "posage": {
+    "t": -7.19,
+    "split_t": -5.69,
+    "won": 10,
+    "seasons": 10,
+    "slope": 0.999,
+    "wmse": 0.003353,
+    "base_wmse": 0.003427,
+    "pass": true
+   },
+   "role": {
+    "t": -3.31,
+    "split_t": -1.28,
+    "won": 8,
+    "seasons": 10,
+    "slope": 1.0,
+    "wmse": 0.003414,
+    "base_wmse": 0.003427,
+    "pass": false
+   },
+   "comp": {
+    "t": -7.69,
+    "split_t": -6.48,
+    "won": 10,
+    "seasons": 10,
+    "slope": 0.999,
+    "wmse": 0.003349,
+    "base_wmse": 0.003427,
+    "pass": true
+   }
+  },
+  "steps": [
+   {
+    "t": -7.69,
+    "split_t": -6.48,
+    "won": 10,
+    "seasons": 10,
+    "slope": 0.999,
+    "wmse": 0.003349,
+    "base_wmse": 0.003427,
+    "pass": true,
+    "add": "comp"
+   },
+   {
+    "t": -5.95,
+    "split_t": -3.46,
+    "won": 10,
+    "seasons": 10,
+    "slope": 0.998,
+    "wmse": 0.003307,
+    "base_wmse": 0.003349,
+    "pass": true,
+    "add": "posage"
+   }
+  ],
+  "stack": [
+   "pg",
+   "off",
+   "def",
+   "oF",
+   "oM",
+   "oD",
+   "oGK",
+   "uF",
+   "uM",
+   "uD",
+   "uGK"
+  ],
+  "final": {
+   "t": -9.56,
+   "split_t": -6.81,
+   "won": 10,
+   "seasons": 10,
+   "slope": 0.998,
+   "wmse": 0.003307,
+   "base_wmse": 0.003427,
+   "pass": true
+  },
+  "coef": [
+   0.016649,
+   0.664971,
+   0.224374,
+   0.213922,
+   0.001147,
+   0.000747,
+   0.003852,
+   0.00657,
+   0.002226,
+   0.000748,
+   0.001498,
+   0.002645
+  ]
+ }
+}

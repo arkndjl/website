@@ -19,6 +19,7 @@ CACHE = os.path.join(HERE, '.cache', 'nfl')
 REL = 'https://github.com/nflverse/nflverse-data/releases/download'
 PLAYERS = f'{REL}/players/players.csv'
 CONTRACTS = f'{REL}/contracts/historical_contracts.csv.gz'
+CONTRACTS_PQ = f'{REL}/contracts/historical_contracts.parquet'   # nflverse dropped the .csv.gz (404 by Nov 2026)
 ROOKIE_DEAL = 3        # seasons since the draft (or the first season, undrafted) still read by draft slot
 UNDRAFTED = 300
 CAP_FLOOR = 0.002
@@ -44,8 +45,13 @@ def contracts(players_path, contracts_path):
         if p['otc_id'] and p['gsis_id']:
             otc[p['otc_id']] = p['gsis_id']
     out = defaultdict(list)
-    raw = gzip.open(contracts_path).read().decode('utf-8')
-    for c in csv.DictReader(io.StringIO(raw)):
+    if contracts_path.endswith('.parquet'):    # pip install pyarrow (the nfl workflow does, before the board)
+        import pyarrow.parquet as pq
+        t = pq.read_table(contracts_path, columns=['otc_id', 'year_signed', 'apy_cap_pct', 'team', 'draft_year']).to_pylist()
+        rows = ({k: '' if v is None else str(v) for k, v in c.items()} for c in t)
+    else:
+        rows = csv.DictReader(io.StringIO(gzip.open(contracts_path).read().decode('utf-8')))
+    for c in rows:
         g = otc.get(c['otc_id'])
         try:
             ys, cap = int(c['year_signed']), float(c['apy_cap_pct'])
@@ -79,7 +85,11 @@ def load(fresh=False):
     if _OK[0] is None or (fresh and not _OK[1]):
         _OK[1] = _OK[1] or fresh
         try:
-            pp, cp = _get('players.csv', PLAYERS, fresh), _get('historical_contracts.csv.gz', CONTRACTS, fresh)
+            pp = _get('players.csv', PLAYERS, fresh)
+            try:
+                cp = _get('historical_contracts.csv.gz', CONTRACTS, fresh)
+            except Exception:
+                cp = _get('historical_contracts.parquet', CONTRACTS_PQ, fresh)
             _P.clear(); _C.clear()
             for p in csv.DictReader(open(pp, newline='', encoding='utf-8')):
                 if p['pfr_id']:

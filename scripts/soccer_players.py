@@ -1252,14 +1252,18 @@ RATE_AGE, RATE_AGE0 = .008, 29
 _RATE_PRIOR = {}
 
 
+PG_CAL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'soccer_pg90_cal.json')
+
+
 def _season_rate(S):
-    """{player: [SVAR, 90s]} from a written season file (both clubs pooled)"""
+    """{player: [SVAR, 90s, GAR offense, GAR defense]} from a written season file (both clubs pooled)"""
     if S not in _RATE_PRIOR:
         acc = {}
         try:
             for o in json.load(open(os.path.join(SDIR, f'{S}.json')))['players']:
                 if o.get('min') and o.get('svar') is not None:
-                    a = acc.setdefault(o['p'], [0.0, 0.0]); a[0] += o['svar']; a[1] += o['min'] / 90
+                    a = acc.setdefault(o['p'], [0.0, 0.0, 0.0, 0.0]); a[0] += o['svar']; a[1] += o['min'] / 90
+                    a[2] += o.get('off') or 0.0; a[3] += o.get('def') or 0.0
         except OSError:
             pass
         _RATE_PRIOR[S] = acc
@@ -1267,22 +1271,41 @@ def _season_rate(S):
 
 
 def rate_attach(S, out):
-    """pg90 on a season's players: this season (as written in out, SV attached) plus the S-1 and S-2 files"""
+    """pg90 on a season's players: this season (as written in out, SV attached) plus the S-1 and S-2 files.
+    Round 2 (Nov 28 2026, scripts/research/pwar_nov28/soccer.py -> data/soccer_pg90_cal.json): the Marcel SV rate (kept as
+    pg0) is put on next season's SV a 90 with the Marcel GAR offense and defense a 90 (1 / .5 / .25, 5 90s at 0) as their
+    own terms and age hinges at 29 by position: next-season SV a 90 error t -9.56 against pg0 alone, time split -6.81,
+    10 of 10 seasons (positional aging alone t -7.19, the components alone -7.68; minutes share failed the split, -1.28)"""
+    try:
+        cal = json.load(open(PG_CAL))
+    except (OSError, ValueError):
+        cal = None
     cur = {}
     for o in out:
         if o.get('min') and o.get('svar') is not None:
-            a = cur.setdefault(o['p'], [0.0, 0.0]); a[0] += o['svar']; a[1] += o['min'] / 90
+            a = cur.setdefault(o['p'], [0.0, 0.0, 0.0, 0.0]); a[0] += o['svar']; a[1] += o['min'] / 90
+            a[2] += o.get('off') or 0.0; a[3] += o.get('def') or 0.0
     prev = [_season_rate(S - 1), _season_rate(S - 2)]
     for o in out:
         pos = o.get('pos') or 'M'
         K = RATE_K.get(pos, 2.5)
         num, den = K * RATE_MU.get(pos, .063), K
+        on = od = n90 = 0.0
         for w, src in zip(RATE_W, [cur] + prev):
             h = src.get(o['p'])
             if h:
-                num += w * h[0]; den += w * h[1]
+                num += w * h[0]; den += w * h[1]; on += w * h[2]; od += w * h[3]; n90 += w * h[1]
         age = o.get('age')
-        o['pg90'] = round(num / den - (RATE_AGE * max(age - RATE_AGE0, 0) if age is not None else 0.0), 3)
+        pg0 = num / den - (RATE_AGE * max(age - RATE_AGE0, 0) if age is not None else 0.0)
+        if not cal:
+            o['pg90'] = round(pg0, 3); continue
+        a0 = cal.get('age0', 29)
+        v = {'pg': pg0, 'off': on / (n90 + cal['mk']), 'def': od / (n90 + cal['mk'])}
+        for ps in ('F', 'M', 'D', 'GK'):
+            v['o' + ps] = max(0, age - a0) * (pos == ps) if age else 0.0
+            v['u' + ps] = max(0, a0 - age) * (pos == ps) if age else 0.0
+        o['pg0'] = round(pg0, 3)
+        o['pg90'] = round(cal['c'][0] + sum(c * v[k] for c, k in zip(cal['c'][1:], cal['cols'])), 3)
 
 
 def inject_rate():
