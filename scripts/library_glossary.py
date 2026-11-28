@@ -88,6 +88,11 @@ def _ovr():
         out.append('A third round tried six more inputs against that grade. His teammates\' rate this season passed in soccer on next season\'s rate (t = %.2f, %d of %d seasons), for NHL forwards on team results (t = %.2f) and in the NBA. A term that lets the top end carry forward more than a straight line passed in the NBA on value (t = %.2f) and for defensemen (t = %.2f). The share of his team\'s games he played in earlier seasons and age by position passed in the NBA, where the four together moved value r from %.3f to %.3f (t = %.2f) and team R\u00b2 from %.3f to %.3f (t = %.2f). His best earlier season and the spread of his earlier seasons did not pass anywhere, and nothing passed for goalies.' % (
             s['tmq']['t'], s['tmq']['wins'], s['tmq']['of'], f['tmq']['tTeam'], a['tests']['conv']['tR'], d['conv']['tR'],
             c.get('rBase', 0), c.get('r', 0), c.get('tR', 0), c.get('teamBase', 0), c.get('team', 0), c.get('tTeam', 0)))
+    R4 = R.get('round4') or {}
+    if R4.get('nhlF') and R4.get('nhlD'):
+        f, d = R4['nhlF'], R4['nhlD']; cf, cd = f.get('combo') or {}, d.get('combo') or {}
+        out.append('A fourth round added context for NHL skaters from MoneyPuck: where he starts his shifts, his power play and penalty kill share of ice time, and how his team does with him on the bench. For forwards the defensive-zone start share and the off-ice share passed together, next season\'s rate error t = %.2f and team R\u00b2 from %.3f to %.3f (t = %.2f, %d of %d seasons). For defencemen the off-ice share passed on team R\u00b2, %.3f to %.3f (t = %.2f). Power play time helped forwards on next season\'s rate and value but cost team R\u00b2 (t = %.2f), and penalty kill time cost team R\u00b2 for both. Quality of competition is not in any source the site reads.' % (
+            cf.get('t', 0), cf.get('teamBase', 0), cf.get('team', 0), cf.get('tTeam', 0), cf.get('wins', 0), cf.get('of', 0), cd.get('teamBase', 0), cd.get('team', 0), cd.get('tTeam', 0), f['tests']['pp']['tTeam']))
     TE = R.get('topend') or {}
     if TE.get('nba') and TE.get('nhl'):
         a, b = TE['nba'], TE['nhl']
@@ -125,6 +130,10 @@ def _ovr():
     if PC:
         out.append('On team margin, one slope held. A slope for each position group on next season\'s team margin did not beat one slope for all of them (t = %.2f, %d of %d seasons). The running back slope came out at %.2f (standard error %.2f) against %.2f for all groups together, which says the board may give backs credit that belongs to the line, but a running back slope of its own did not pass either (t = %.2f, %d of %d seasons).' % (
             PC['tSplit'], PC['wins'], PC['of'], sl['RB']['b'], sl['RB']['se'], PC['pooledSlope'], PC['tRB'], PC['winsRB'], PC['of']))
+    OL = (PC or {}).get('ol')
+    if OL:
+        out.append('Offensive linemen sit lower on the NFL scale because their rates are close together: the spread of XP/60 is %.3f for linemen against %.3f for receivers and %.3f for quarterbacks. Given a slope of their own on next season\'s team margin, the line came out at %.2f times everyone else (90%% range %.2f to %.2f) and the extra slope did worse held out (t = %.2f, better in %d of %d seasons), so the credit the line gets is about right on team results.' % (
+            OL['rateSd']['OL'], OL['rateSd']['WR'], OL['rateSd']['QB'], OL['olMult'], OL['olMult90'][0], OL['olMult90'][1], OL['t']['ol'], OL['wins']['ol'], OL['of']))
     return out
 _PE = ld('research/payroll_efficiency.json')                 # payroll efficiency held out (scripts/research/payrolls_nov28/test.py)
 def _paytest():

@@ -108,6 +108,7 @@ def feats(ship, c, r):
         elif nm == 'conv': x.append(r['P'] * abs(r['P']))                                 # top end off the straight line (round 3)
         elif nm == 'avail': x += [r['av'], 1.0] if r.get('av') is not None else [1.0, 0.0]  # share of team games, earlier seasons (round 3)
         elif nm == 'posAge': x += [a * (1.0 if r.get('pos') == p else 0.0) for p in c['pos'][1:]]
+        elif nm in CTX: x += [r[nm] - c['ctx'][nm], 0.0] if r.get(nm) is not None else [0.0, 1.0]   # context (round 4)
     return x
 
 
@@ -226,6 +227,52 @@ def nhl_files():
     return {int(os.path.basename(f)[:4]): f for f in glob.glob(os.path.join(ROOT, 'static', 'data', 'nhl-war', '20*.json'))}
 
 
+CTX = ('dz', 'pp', 'pk', 'sys')
+CTXF = os.path.join(ROOT, 'scripts', 'data', 'nhl_ctx.json.gz')
+_CTX = {}
+
+
+def nhl_ctx(season=None):
+    """NHL skater context by season (round 4, scripts/research/ovr_nov28/round4.py), from MoneyPuck's season summaries: dz =
+    defensive-zone share of his offensive and defensive zone starts (50+), pp / pk = power play and penalty kill share of his
+    ice time, sys = his team's 5-on-5 expected-goal share with him off the ice. Past seasons from the pack
+    (scripts/data/nhl_ctx.json.gz); the current season is read fresh when MoneyPuck answers (nhl_players.mp_file, 6 h cache)
+    and written back. {str(season): {str(id): [dz, pp, pk, sys]}}"""
+    import gzip
+    if not _CTX:
+        try: _CTX.update(json.load(gzip.open(CTXF)))
+        except (OSError, ValueError): pass
+    if season is not None and str(season) not in _CTX.get('_fresh', []):
+        try:
+            sys.path.insert(0, os.path.join(ROOT, 'scripts')); import nhl_players as NP
+            rows = NP.mp_file('skaters', season)
+        except Exception:
+            rows = []
+        if rows:
+            _CTX[str(season)] = ctx_rows(rows); _CTX.setdefault('_fresh', []).append(str(season))
+            out = {k: v for k, v in _CTX.items() if k != '_fresh'}
+            os.makedirs(os.path.dirname(CTXF), exist_ok=True)
+            with gzip.open(CTXF, 'wt') as f: json.dump(out, f, separators=(',', ':'))
+    return _CTX.get(str(season), {}) if season is not None else _CTX
+
+
+def ctx_rows(rows):
+    def f(r, k):
+        try: return float(r.get(k) or 0)
+        except ValueError: return 0.0
+    by = {}
+    for r in rows: by.setdefault(r['playerId'], {})[r['situation']] = r
+    out = {}
+    for pid, s in by.items():
+        a, e = s.get('all'), s.get('5on5')
+        if not a or f(a, 'icetime') <= 0: continue
+        oz, dz, it = f(a, 'I_F_oZoneShiftStarts'), f(a, 'I_F_dZoneShiftStarts'), f(a, 'icetime')
+        sy = f(e, 'offIce_xGoalsPercentage') if e else 0.0
+        out[pid] = [round(dz / (oz + dz), 4) if oz + dz >= 50 else None, round(f(s.get('5on4') or {}, 'icetime') / it, 4),
+                    round(f(s.get('4on5') or {}, 'icetime') / it, 4), round(sy, 4) if sy > 0 else None]
+    return out
+
+
 def nhl_rows(season, F):
     car = {}
     for s in sorted(F):
@@ -238,6 +285,9 @@ def nhl_rows(season, F):
         g = p['grp']
         out.append({'p': p, 'id': p['id'], 'grp': g, 'P': p['pwar'] / p['toi'] * 60, 'D': p['war'] / p['toi'] * 60 if p.get('war') is not None else None,
                     'n': p['toi'], 'car': car.get(p['id'], 0), 'age': p.get('age'), 'pos': p.get('pos') if g == 'F' else g, 'gp': p.get('gp') or p.get('g'), 'tm': p.get('tm')})
+    cx = nhl_ctx(season if season >= max(F) else None)
+    cx = cx if season >= max(F) else cx.get(str(season), {})
+    for r in out: r.update(zip(CTX, cx.get(str(r['id'])) or [None] * 4))
     return teammates(out, 'grp')
 
 
@@ -312,10 +362,14 @@ def nhl_build(pars, K):
                     'm': r2(z * f, 2), 'x': None if r.get('out') else r2(p.get('war'), 2), 'smp': 0 if r.get('out') else p['toi'],
                     'g': 0 if r.get('out') else p.get('gp'), 'ph': p.get('ph'), 'z': r2(z * f, 3), 'zr': r2(z, 5),
                     'xc': {'r60': r2(z, 3), 'tpg': r2(p['toi'] / p['gp'], 1) if p.get('gp') else None, 'pw': r2(p.get('pwar'), 1),
-                           'hpm': r2(p.get('hpm'), 2), 'p3': r2(p.get('p3'), 1), 'il': p.get('il')}})
+                           'hpm': r2(p.get('hpm'), 2), 'p3': r2(p.get('p3'), 1), 'il': p.get('il'),
+                           'dz': r2(r['dz'] * 100, 0) if r.get('dz') is not None and g == 'F' else None,
+                           'sys': r2(r['sys'] * 100, 1) if r.get('sys') is not None and g != 'G' else None}})
     return out, {'season': cur, 'label': f'{cur - 1}-{str(cur)[2:]}', 'metric': 'pWAR/82', 'desc': 'WAR', 'sample': 'TOI', 'xcols': [
         ['r60', 'pWAR/60', 'projected WAR a 60 minutes, shrunk by career TOI (the rate OVR reads)', '%.3f'], ['tpg', 'TOI/GP', 'minutes a game this season (the role input, forwards)', '%.1f'],
-        ['pw', 'pWAR', 'projected WAR over his minutes this season', '%.1f'], ['hpm', 'HPM', 'projected goals a 60 over an average player', '%+.2f'],
+        ['pw', 'pWAR', 'projected WAR over his minutes this season', '%.1f'],
+        ['dz', 'DZS%', 'defensive-zone share of his offensive and defensive zone starts (deployment input, forwards)', '%.0f'],
+        ['sys', 'OFF xG%', "his team's 5-on-5 expected-goal share with him off the ice (team and system input, skaters)", '%.1f'], ['hpm', 'HPM', 'projected goals a 60 over an average player', '%+.2f'],
         ['p3', '3Y', 'projected WAR over the next three seasons', '%.1f'], ['il', 'IN 3Y', 'chance he plays in the NHL three seasons from now, %', '%.0f']]}
 
 
@@ -504,6 +558,10 @@ def team_rows(sp, rows, K):
 def research_par(R, key):
     x = R.get(key) or {}
     if not x.get('beta'): return None
+    r4 = (R.get('round4') or {}).get(key) or {}
+    if r4.get('ship') and r4.get('beta'):        # round 4 context that passed against the round 3 form (round4.py)
+        return {'beta': r4['beta'], 'ship': r4['feats'], 'consts': r4['consts'],
+                'bands': {k: x['bands'][k] for k in ('t0', 't1', 'c0')} if x.get('bands') else None}
     r3 = (R.get('round3') or {}).get(key) or {}
     if r3.get('ship') and r3.get('beta'):        # round 3 ideas that passed against the round 2 form (round3.py)
         return {'beta': r3['beta'], 'ship': r3['feats'], 'consts': r3['consts'],
