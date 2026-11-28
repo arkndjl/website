@@ -2244,11 +2244,16 @@
  },
  "OVR (overall)": {
   "stands": "overall · 0-99 · pro players",
-  "what": "A grade of a pro player's skill from his sport's most predictive rate, on one line for every pro sport.",
+  "sp": [
+   "NBA",
+   "NFL",
+   "NHL"
+  ],
+  "what": "A grade of a pro player's skill from his sport's most predictive rate, on one scale for every pro sport.",
   "use": "The OVR boards, team OVR, and the OVR tile on pro player and team cards.",
   "f": [
-   "OVR = 80 + 22 × (x − s) / (t − s)",
-   "x his rate · s median starter · t season best",
+   "OVR = 80 + 6 × (x − s) / (a − s)",
+   "s 4th best on an average team · a rank 0.8 × teams",
    "soft cap above 90 · floor 20 · NFL within position"
   ],
   "test": {
@@ -2257,27 +2262,27 @@
    "unit": "",
    "rows": [
     [
+     "shared (live)",
+     0.7939,
+     1
+    ],
+    [
+     "league line",
+     0.7921,
+     0
+    ],
+    [
      "plain line",
      0.8016,
      0
     ],
     [
-     "soft cap (live)",
-     0.7922,
-     1
-    ],
-    [
      "steeper",
      0.7846,
      0
-    ],
-    [
-     "steepest",
-     0.7763,
-     0
     ]
    ],
-   "n": "one season left out at a time · 15 seasons · team R² t = 2.88"
+   "n": "one season left out at a time · 15 seasons · team R² t = -1.41"
   },
   "viz": {
    "kind": "bars",
@@ -2289,16 +2294,16 @@
      "best in the league"
     ],
     [
-     "93-96",
+     "92-96",
      "top five"
     ],
     [
-     "86-92",
+     "85-91",
      "all-star (top 24)"
     ],
     [
-     "80-85",
-     "starter"
+     "80-84",
+     "starter (top four on a team)"
     ],
     [
      "76-79",
@@ -2311,54 +2316,84 @@
    ]
   },
   "top": {
-   "t": "best in each sport · 2026-11-28",
+   "t": "best in each league · 2026-11-28",
    "rows": [
-    [
-     "Jahmyr Gibbs",
-     "NFL",
-     "DET",
-     98
-    ],
-    [
-     "Jannik Sinner",
-     "ATP",
-     "",
-     98
-    ],
     [
      "Victor Wembanyama",
      "NBA",
      "SAS",
-     97
+     97,
+     null,
+     "/img/nba/sas.png"
+    ],
+    [
+     "Nikola Jokić",
+     "NBA",
+     "DEN",
+     96,
+     null,
+     "/img/nba/den.png"
+    ],
+    [
+     "Shai Gilgeous-Alexander",
+     "NBA",
+     "OKC",
+     95,
+     null,
+     "/img/nba/okc.png"
     ],
     [
      "Connor McDavid",
      "NHL",
      "EDM",
-     97
+     95,
+     null,
+     "/img/nhl/edm.png"
     ],
     [
-     "Mirra Andreeva",
-     "WTA",
-     "",
-     97
+     "Leon Draisaitl",
+     "NHL",
+     "EDM",
+     95,
+     null,
+     "/img/nhl/edm.png"
     ],
     [
-     "donk",
-     "CS2",
-     "Spirit",
-     97
+     "Xavier McKinney",
+     "NFL",
+     "GB",
+     94,
+     null,
+     "/img/nfl/gb.png"
     ],
     [
-     "Michael Olise",
-     "soccer",
-     "Bayern Munich",
-     95
+     "Adam Fox",
+     "NHL",
+     "NYR",
+     94,
+     null,
+     "/img/nhl/nyr.png"
+    ],
+    [
+     "Penei Sewell",
+     "NFL",
+     "DET",
+     92,
+     null,
+     "/img/nfl/det.png"
+    ],
+    [
+     "Blake Cashman",
+     "NFL",
+     "MIN",
+     91,
+     null,
+     "/img/nfl/min.png"
     ]
    ],
    "dec": 0
   },
-  "foot": "NBA replacement lands at 76 · team OVR weights players by minutes",
+  "foot": "80 = the 4th-best player on an average team in every league · NBA replacement lands at 76",
   "x": 1,
   "ab": "OVR"
  }

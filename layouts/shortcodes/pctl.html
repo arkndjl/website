@@ -81,7 +81,7 @@
         CTX = [{ k: 'pos', l: 'Pos', cls: 'cfb__g', t: 'position group the model projects' },
              { k: 'age', l: 'Age', num: 1, cls: '', t: 'age this season' },
              { k: 'g', l: 'G', num: 1, cls: '', t: 'games played' }];
-    var OC = [{ k: 'ovr', l: 'OVR', num: 1, cls: 'cfb__g', t: 'OVR: overall 0-99 on the sport\'s most predictive rate (median starter 80, soft cap above 90, the best near 97)' }];
+    var OC = [{ k: 'ovr', l: 'OVR', num: 1, cls: 'cfb__g', t: 'OVR: overall 0-99 on the sport\'s most predictive rate (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90)' }];
     var XC = [{ k: 'x1', l: '1Y XPM', num: 1, cls: '', x: 1, t: '1Y: projected XPM next season when he plays, minutes-weighted. Time off the board is not counted' },
               { k: 'x3', l: '3Y XPM', num: 1, cls: '', x: 1, t: '3Y: projected XPM over the next three seasons when he plays, minutes-weighted. Time off the board is not counted' }];
     function sx(x) { return x == null ? '<span class="cfb__dim">–</span>' : x < 0 ? '<span class="cfb__down">' + x.toFixed(1) + '</span>' : '+' + x.toFixed(1); }

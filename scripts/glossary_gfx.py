@@ -268,39 +268,38 @@ def ovr_ranges(nba, fit):
     st_, best, rp = int(fit['starter']), int(fit['top']), int(nba['replOVR'])
     t5, a24 = min(o[4], best - 1), min(o[23], o[4] - 1)
     return [[f"{best}-{fit['cap']}", 'best in the league'], [f"{t5}-{best - 1}", 'top five'], [f"{a24}-{t5 - 1}", 'all-star (top 24)'],
-            [f"{st_}-{a24 - 1}", 'starter'], [f"{rp}-{st_ - 1}", 'rotation'], [f"{fit['floor']}-{rp - 1}", 'below replacement']]
+            [f"{st_}-{a24 - 1}", 'starter (top four on a team)'], [f"{rp}-{st_ - 1}", 'rotation'], [f"{fit['floor']}-{rp - 1}", 'below replacement']]
 
 
 ranges = ovr_ranges
 
 
 def ovr():
-    R = J('research/ovr_research.json')['topend']
-    SP = J('research/ovr_research.json')['spread']['nba']
+    SH = J('research/ovr_research.json')
+    sp_, sh = SH['spread']['nba'], SH['shared']['nba']
     fit = J('data/ovr_fit.json')['scale']
-    lab = {'nba': 'NBA', 'nhl': 'NHL', 'nfl': 'NFL', 'soccer': 'soccer', 'atp': 'ATP', 'wta': 'WTA', 'cs2': 'CS2'}
+    lab = {'nba': 'NBA', 'nfl': 'NFL', 'nhl': 'NHL'}     # Noah, Nov 28: the card shows the three leagues with team logos
     rows, nba = [], J('data/ovr/nba.json')
     for sp in lab:
-        try:
-            d = J(f'data/ovr/{sp}.json')
-        except FileNotFoundError:
-            continue
-        top = sorted((p for p in d['rows'] if p.get('ovr') is not None), key=lambda p: (-p['ovr'], -(p.get('z') or 0)))[:1]
-        rows += [[p['n'], lab[sp], p.get('tm') or '', p['ovr']] for p in top]   # the best in each sport
+        d = J(f'data/ovr/{sp}.json')
+        top = sorted((p for p in d['rows'] if p.get('ovr') is not None and not p.get('out')), key=lambda p: (-p['ovr'], -(p.get('z') or 0)))[:3]
+        rows += [[p['n'], lab[sp], p.get('tm') or '', p['ovr'], None,
+                  f"/img/{sp}/{str(p['tm']).split('/')[0].lower()}.png" if p.get('tm') else None] for p in top]
     rows.sort(key=lambda r: -r[3])
-    q = [p['ovr'] for p in nba['rows'] if p.get('ovr') is not None and (p.get('smp') or 0) >= 200]
     return {
         'stands': 'overall · 0-99 · pro players',
-        'what': "A grade of a pro player's skill from his sport's most predictive rate, on one line for every pro sport.",
+        'sp': ['NBA', 'NFL', 'NHL'],
+        'what': "A grade of a pro player's skill from his sport's most predictive rate, on one scale for every pro sport.",
         'use': 'The OVR boards, team OVR, and the OVR tile on pro player and team cards.',
-        'f': ['OVR = 80 + 22 × (x − s) / (t − s)', 'x his rate · s median starter · t season best', f"soft cap above 90 · floor {fit['floor']} · NFL within position"],
+        'f': ['OVR = 80 + 6 × (x − s) / (a − s)', 's 4th best on an average team · a rank 0.8 × teams',
+              f"soft cap above 90 · floor {fit['floor']} · NFL within position"],
         'test': {'t': 'next-season value · r (NBA held out)', 'lo': False, 'unit': '',
-                 'rows': [['plain line', SP['live']['val'], 0], ['soft cap (live)', SP['k22_knee90']['val'], 1],
-                          ['steeper', SP['k27_knee90']['val'], 0], ['steepest', SP['k32_knee90']['val'], 0]],
-                 'n': f"one season left out at a time · {SP['k22_knee90']['of']} seasons · team R² t = {SP['k22_knee90']['tTeam']}"},
+                 'rows': [['shared (live)', sh['shared']['val'], 1], ['league line', sh['piece']['val'], 0],
+                          ['plain line', sp_['live']['val'], 0], ['steeper', sp_['k27_knee90']['val'], 0]],
+                 'n': f"one season left out at a time · {sh['shared']['of']} seasons · team R² t = {sh['shared']['tTeam']}"},
         'viz': {'kind': 'bars', 'txt': 1, 't': f"OVR ranges · NBA {nba['label']}", 'rows': ranges(nba, fit)},
-        'top': {'t': f"best in each sport · {nba['asof'][:10]}", 'rows': rows, 'dec': 0},
-        'foot': f"NBA replacement lands at {nba['replOVR']} · team OVR weights players by minutes",
+        'top': {'t': f"best in each league · {nba['asof'][:10]}", 'rows': rows, 'dec': 0},
+        'foot': f"80 = the 4th-best player on an average team in every league · NBA replacement lands at {nba['replOVR']}",
     }
 
 
