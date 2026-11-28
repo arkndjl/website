@@ -240,9 +240,15 @@ def rec_lab(sp, year, name, fallback):
     return v[0] if v else fallback
 
 
+def _msd(v):
+    """mean and population SD in plain Python (the board runners' system Python has no numpy)"""
+    v = [float(x) for x in v]; m = sum(v) / len(v) if v else 0.0
+    return m, (sum((x - m) ** 2 for x in v) / len(v)) ** 0.5 if v else 0.0
+
+
 def season_proj(T, now, tal, fit, key):
     """{id(team): {k: z}} for k = 1, 2, 3 (k = 1: the roster chain's own next season, beside the plan)"""
-    zs = lambda d: (lambda v: {i: (x - v.mean()) / (v.std() or 1) for i, x in d.items()})(__import__('numpy').array(list(d.values()), float))
+    zs = lambda d: (lambda m, sd: {i: (x - m) / (sd or 1) for i, x in d.items()})(*_msd(list(d.values())))
     zn, out = zs({id(t): now(t) for t in T}), {}
     for k in (1, 2, 3):
         zt = zs({id(t): tal[k].get(key(t), 0.0) for t in T})
@@ -251,8 +257,7 @@ def season_proj(T, now, tal, fit, key):
 
 
 def put_years(T, Z, now_of, conf, pw, games, unit, rnd):
-    import numpy as np
-    v = np.array([now_of(t) for t in T], float); m, sd = float(v.mean()), float(v.std())
+    m, sd = _msd([now_of(t) for t in T])
     for k in (1, 2, 3):
         S = {id(t): m + sd * Z[id(t)][k] for t in T}
         xw = sched(T, lambda o: S[id(o)], conf, pw, games); rk = rank(T, lambda o: S[id(o)])
