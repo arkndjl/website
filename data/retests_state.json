@@ -1,9 +1,9 @@
 {
 "asof":"2026-11-28",
-"n":104,
+"n":105,
 "count":{
 "watching":1,
-"waiting":100,
+"waiting":101,
 "shipped":3
 },
 "next":[
@@ -227,7 +227,7 @@
 },
 {
 "key":"ovr_tennis_cs2_ideas",
-"t":"Tennis and CS2 OVR: this season's descriptive rate (PA, season RWA), sample shrink and age beside ARK / RWA, and a talent band",
+"t":"Tennis and CS2 OVR: this season's descriptive rate (PA, season RWA), sample shrink, age, a talent band and (CS2) teammates' rating, the round 3 input that passed in NBA, NHL F and soccer",
 "sp":[
 "Tennis",
 "CS2"
@@ -235,7 +235,7 @@
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 28: not run; OVR reads ARK and the RWA rating as tested, anchors from the current board",
+"was":"Nov 28: not run; OVR reads ARK and the RWA rating as tested, anchors from the current board; Nov 28 round 3: still no dated rating history to test on, teammates' rating added to the list",
 "trigger":"a season-by-season player file for each (tennis_ratings history by year, cs2 player ratings by month)",
 "gate":"the OVR gate on next-season (tennis) or next-six-months (CS2) results",
 "due":"2027-01-15",
@@ -454,14 +454,14 @@
 },
 {
 "key":"ovr_nfl_ideas",
-"t":"NFL OVR: this season's XP/60, career-snap shrink, age and sub-position offsets beside pXP/60, and the talent band",
+"t":"NFL OVR: this season's XP/60, career-snap shrink, age and sub-position offsets beside pXP/60, and the talent band, plus round 3's teammates' rate and games share",
 "sp":[
 "NFL"
 ],
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 28: not run; the repo holds three seasons of rate history (scripts/data/nfl_rate_hist.json.gz, 2023-25), one usable pair outside the lockbox",
+"was":"Nov 28: not run; the repo holds three seasons of rate history (scripts/data/nfl_rate_hist.json.gz, 2023-25), one usable pair outside the lockbox; Nov 28 round 3: still one pair, not run",
 "trigger":"2026 season finished and a past-season pxp file per season (2016-25 from scripts/nfl_rate_research.py's pull)",
 "gate":"the OVR gate in scripts/research/ovr_nov28/suite.py",
 "due":"2027-02-28",
@@ -1026,6 +1026,24 @@
 "kind":"retest",
 "how":"hand",
 "was":"Nov 28: NBA trend team t 3.24 but value r t -1.02, split worse on rate (t 3.68); NHL F split rate t -3.53 but team t -2.21; D, G and soccer nothing passed",
+"trigger":"2026-27 finished: one more season pair",
+"gate":"the OVR gate against the live form",
+"due":"2027-07-04",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"ovr_round3_ideas",
+"t":"OVR round 3 ideas that failed: best earlier season (peak), spread of earlier seasons, games share in earlier seasons (NHL, soccer), teammates' rate (NHL D, G), the top-end term (NBA passed, NHL F, G, soccer failed) and age by position (NHL F, soccer)",
+"sp":[
+"NBA",
+"NHL",
+"Soccer"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: peak passed nowhere (NBA team t 2.77 but value r t -1.73); spread NBA rate t 3.16 worse; NHL F top end rate t 3.13 worse; NHL D games share rate t -2.02 but team t -2.49; NHL F age by position team t -2.75; goalies nothing",
 "trigger":"2026-27 finished: one more season pair",
 "gate":"the OVR gate against the live form",
 "due":"2027-07-04",
