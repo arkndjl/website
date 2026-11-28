@@ -83,6 +83,10 @@
       g.fillStyle = C.title; g.fillRect(x + 3, y + 3, w, h);        // pixel drop shadow
       g.fillStyle = t.real || t.kind === 'lilac' ? C.lilac : C.teal; g.fillRect(x, y, w, h);
       g.fillStyle = C.dark; g.fillText(t.t, x + 8, cy);
+    } else if (t.kind === 'injl') {                                  // out long (injury tag, OUT chip): purple, lilac ink, as on the site
+      g.fillStyle = C.dark; g.fillRect(x + 3, y + 3, w, h);
+      g.fillStyle = '#57068c'; g.fillRect(x, y, w, h);
+      g.fillStyle = C.lilac; g.fillText(t.t, x + 8, cy);
     } else if (t.kind === 'reach') {                                 // pink outline on dark, as on the site
       g.fillStyle = C.title; g.fillRect(x + 3, y + 3, w, h);
       g.fillStyle = C.dark; g.fillRect(x, y, w, h);
@@ -291,6 +295,10 @@
         var tags = c ? [].slice.call(c.querySelectorAll('.cfbm__trade[data-g], .nbagl__ct[data-g]')) : [];
         // G League contract tags: two-way teal, NBA contract lilac (solid, no legend)
         if (tags.length) cell.tags = tags.map(function (e) { var g = e.getAttribute('data-g'); return e.classList.contains('nbagl__ct') ? { t: g, kind: g === 'TW' ? 'value' : 'lilac' } : { t: g, real: e.classList.contains('is-real') }; });
+        // OVR boards: the injury tag after the name (teal may play, lilac out, purple out long) and the OUT chip, as on the board
+        if (c && table.classList.contains('ovr__table')) [].slice.call(c.querySelectorAll('.injtag, .ovr__out')).forEach(function (e) {
+          var t = txt(e); if (!t) return; (cell.tags = cell.tags || []).push({ t: t, kind: e.classList.contains('injtag--mid') ? 'value' : e.classList.contains('injtag--long') || e.classList.contains('ovr__out') ? 'injl' : 'lilac' });
+        });
         if (img) cell.t = cell.t.replace(/ State$/, ' St.').replace(/^Mississippi /, 'Miss. ');
         if (iconOnly[i] && img) cell.t = '';
         if (chip) { var cs = getComputedStyle(chip); cell.chip = cs.backgroundColor; cell.ink = cs.color; }
