@@ -2241,5 +2241,143 @@
    ]
   ],
   "bl": "next-season team R²"
+ },
+ "OVR (overall)": {
+  "stands": "overall · 0-99 · pro players",
+  "what": "A grade of a pro player's skill from his sport's most predictive rate, on one line for every pro sport.",
+  "use": "The OVR boards, team OVR, and the OVR tile on pro player and team cards.",
+  "f": [
+   "OVR = 75 + 22 × (x − s) / (t − s)",
+   "x his rate · s median starter · t season best",
+   "cap 99 · floor 20 · NFL within position"
+  ],
+  "test": {
+   "t": "next-season value · r (NBA held out)",
+   "lo": false,
+   "unit": "",
+   "rows": [
+    [
+     "one line",
+     0.7946,
+     1
+    ],
+    [
+     "percentile",
+     0.6898,
+     0
+    ],
+    [
+     "two slopes",
+     0.6894,
+     0
+    ]
+   ],
+   "n": "one season left out at a time · 15 seasons"
+  },
+  "viz": {
+   "kind": "dist",
+   "t": "NBA 2026-27 · 200+ minutes",
+   "unit": "",
+   "bins": [
+    [
+     60,
+     0
+    ],
+    [
+     65,
+     27
+    ],
+    [
+     70,
+     137
+    ],
+    [
+     75,
+     95
+    ],
+    [
+     80,
+     22
+    ],
+    [
+     85,
+     3
+    ],
+    [
+     90,
+     2
+    ],
+    [
+     95,
+     2
+    ],
+    [
+     100,
+     0
+    ]
+   ],
+   "mark": 75,
+   "marks": [
+    [
+     75,
+     "median starter"
+    ],
+    [
+     97,
+     "season best"
+    ]
+   ]
+  },
+  "top": {
+   "t": "best in each sport · 2026-11-28",
+   "rows": [
+    [
+     "Connor McDavid",
+     "NHL",
+     "EDM",
+     99
+    ],
+    [
+     "Jahmyr Gibbs",
+     "NFL",
+     "DET",
+     99
+    ],
+    [
+     "Jannik Sinner",
+     "ATP",
+     "",
+     99
+    ],
+    [
+     "Victor Wembanyama",
+     "NBA",
+     "SAS",
+     98
+    ],
+    [
+     "Mirra Andreeva",
+     "WTA",
+     "",
+     98
+    ],
+    [
+     "donk",
+     "CS2",
+     "Spirit",
+     98
+    ],
+    [
+     "Michael Olise",
+     "soccer",
+     "Bayern Munich",
+     92
+    ]
+   ],
+   "dec": 0
+  },
+  "foot": "NBA replacement lands at 70 · team OVR weights players by minutes",
+  "x": 1,
+  "ab": "OVR"
  }
 }

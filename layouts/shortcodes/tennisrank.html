@@ -19,6 +19,7 @@
     <th title="plays right- or left-handed">Plays</th>
     <th title="won-lost, last 52 weeks, every level (tour level in brackets)">W-L</th>
     <th title="projected ARK in 12 months if still active: from ARK, age, matches in the last 52 weeks, career matches and official rank, fit on {{ $tl }} top-300 boards each quarter end 2006-25 (cell: 24 and 36 months, projected Elo)">1Y</th>
+    <th title="OVR: overall 0-99 on ARK as log-odds (median top-100 player 75, the best in a typical season 97)">OVR</th>
     <th title="win chance against the average top-50 player on hard courts (best of three)">Hard</th>
     <th title="win chance against the average top-50 player on clay">Clay</th>
     <th title="win chance against the average top-50 player on grass">Grass</th>
@@ -33,6 +34,7 @@
     <th title="official {{ $tl }} singles ranking and points">Rank</th>
   </tr></thead>
   <tbody>
+  {{- $om := partialCached "ovrmap.html" $tour $tour }}
   {{- range $t.players }}{{ $r := . }}
   <tr>
     <td class="cfb__rk">{{ .rk }}</td>
@@ -44,6 +46,7 @@
     <td>{{ cond (eq .hand "L") "left" (cond (eq .hand "R") "right" "—") }}</td>
     <td class="cfb__num" data-v="{{ .w }}">{{ .w }}-{{ .l }} <span class="cfb__dim">({{ .tw }}-{{ .tl }})</span></td>
     <td class="cfb__num" data-v="{{ .pj12 | default 0 }}"{{ with .pj24 }} title="24 mo {{ partial "num.html" (slice "%.1f" (mul . 100)) }} · 36 mo {{ partial "num.html" (slice "%.1f" (mul ($r.pj36 | default 0) 100)) }}{{ with $r.pe12 }} · Elo {{ . }} (12 mo){{ end }}"{{ end }}>{{ with .pj12 }}{{ partial "num.html" (slice "%.1f" (mul . 100)) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
+    {{- $o := index $om (lower .n) }}<td class="cfb__num" data-v="{{ $o | default 0 }}">{{ with $o }}{{ . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     <td class="cfb__num" data-v="{{ .pH }}">{{ partial "num.html" (slice "%.0f" (mul .pH 100)) }}% <span class="cfb__dim">#{{ .rkH }}</span></td>
     <td class="cfb__num" data-v="{{ .pC }}">{{ partial "num.html" (slice "%.0f" (mul .pC 100)) }}% <span class="cfb__dim">#{{ .rkC }}</span></td>
     <td class="cfb__num" data-v="{{ .pG }}">{{ partial "num.html" (slice "%.0f" (mul .pG 100)) }}% <span class="cfb__dim">#{{ .rkG }}</span></td>

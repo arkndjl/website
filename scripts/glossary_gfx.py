@@ -261,14 +261,44 @@ def statplus():
     }
 
 
+def ovr():
+    R = J('research/ovr_research.json')['topend']
+    fit = J('data/ovr_fit.json')['scale']
+    lab = {'nba': 'NBA', 'nhl': 'NHL', 'nfl': 'NFL', 'soccer': 'soccer', 'atp': 'ATP', 'wta': 'WTA', 'cs2': 'CS2'}
+    rows, nba = [], J('data/ovr/nba.json')
+    for sp in lab:
+        try:
+            d = J(f'data/ovr/{sp}.json')
+        except FileNotFoundError:
+            continue
+        top = sorted((p for p in d['rows'] if p.get('ovr') is not None), key=lambda p: (-p['ovr'], -(p.get('z') or 0)))[:1]
+        rows += [[p['n'], lab[sp], p.get('tm') or '', p['ovr']] for p in top]   # the best in each sport
+    rows.sort(key=lambda r: -r[3])
+    q = [p['ovr'] for p in nba['rows'] if p.get('ovr') is not None and (p.get('smp') or 0) >= 200]
+    return {
+        'stands': 'overall · 0-99 · pro players',
+        'what': "A grade of a pro player's skill from his sport's most predictive rate, on one line for every pro sport.",
+        'use': 'The OVR boards, team OVR, and the OVR tile on pro player and team cards.',
+        'f': ['OVR = 75 + 22 × (x − s) / (t − s)', 'x his rate · s median starter · t season best', f"cap {fit['cap']} · floor {fit['floor']} · NFL within position"],
+        'test': {'t': 'next-season value · r (NBA held out)', 'lo': False, 'unit': '',
+                 'rows': [['one line', R['nba']['topline']['val'], 1], ['percentile', R['nba']['pct']['val'], 0],
+                          ['two slopes', R['nba']['piece']['val'], 0]],
+                 'n': f"one season left out at a time · {R['nba']['topline']['of']} seasons"},
+        'viz': {'kind': 'dist', 't': f"NBA {nba['label']} · 200+ minutes", 'unit': '', 'bins': hist(q, 60, 105, 5),
+                'mark': 75, 'marks': [[75, 'median starter'], [97, 'season best']]},
+        'top': {'t': f"best in each sport · {nba['asof'][:10]}", 'rows': rows, 'dec': 0},
+        'foot': f"NBA replacement lands at {nba['replOVR']} · team OVR weights players by minutes",
+    }
+
+
 def main():
     out = J('research/glossary_gfx_base.json')
     xpm, vorx, pxpm = nba()
     war, pwar = nhl()
     full = {'XPM': xpm, 'VORX': vorx, 'pXPM (predictive XPM)': pxpm, 'NHL WAR': war, 'pWAR / HPM': pwar,
             'GAR (soccer, senior)': soccer(), 'NFL WAR': nfl(), 'FV (future value)': fv(), 'RWA (CS2)': cs2(),
-            'G League NBA% / 500% / xVORX': gleague(), 'Next up (breakout odds)': nextup(), 'Stat+': statplus()}
-    ab = {'G League NBA% / 500% / xVORX': 'NBA%', 'Next up (breakout odds)': 'BO%', 'pWAR / HPM': 'pWAR'}
+            'G League NBA% / 500% / xVORX': gleague(), 'Next up (breakout odds)': nextup(), 'Stat+': statplus(), 'OVR (overall)': ovr()}
+    ab = {'G League NBA% / 500% / xVORX': 'NBA%', 'Next up (breakout odds)': 'BO%', 'pWAR / HPM': 'pWAR', 'OVR (overall)': 'OVR'}
     terms = {e['term'] for s in J('data/library.json')['sections'] for e in s['entries']}
     for k, v in full.items():
         assert k in terms, k

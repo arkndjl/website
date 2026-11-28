@@ -1329,6 +1329,12 @@
   var OVRD = {};
   function ovrSports() { var m = location.pathname.match(/\/arkboard\/(nba|nhl|nfl|soccer|tennis|counter-strike)\//); if (!m) return []; return m[1] === 'tennis' ? ['atp', 'wta'] : [m[1] === 'counter-strike' ? 'cs2' : m[1]]; }
   function ovrData(sp) { return OVRD[sp] || (OVRD[sp] = fetch('/data/ovr/' + sp + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })); }
+  // a predictive card: the tab is a projection or OVR view, or the sorted header is a predictive number
+  var PRED_TAB = /(projection|ovr|prospect|next up|mock)/i, PRED_HEAD = /^(p[A-Z0-9]|x[A-Z]|Proj|3Y|1Y|OVR|Pos OVR|FV|Y1 FV|ARK|Elo|Rating|RWA|BO%|EDGE|P\d\d)/;
+  function pcPredCtx(win, head) {
+    var tab = win.getAttribute('data-tab') || (win.closest('[data-tab]') || { getAttribute: function () { return ''; } }).getAttribute('data-tab') || '';
+    return PRED_TAB.test(tab) || PRED_HEAD.test(String(head || '').trim());
+  }
   async function pcOvr(name, team) {
     var nm = pdNorm(name), tmU = String(team || '').split('/').pop().trim().toUpperCase(), sps = ovrSports();
     for (var k = 0; k < sps.length; k++) {
@@ -1926,10 +1932,14 @@
         tiles.unshift({ i: -1, h: 'VORX', t: xp.vorx.toFixed(1), pct: vp, good: vp, tip: 'wins over replacement on XPM, ' + xd.label });
       }
     }
-    // every pro card carries OVR; a table without the column borrows it from the sport's OVR board
-    if (!heads.some(function (h) { return /^ovr$/i.test(h); }) && !(rc && rc.c)) {
+    // OVR shows only in a predictive context (Noah, Nov 28 2026): a projections or OVR tab, or the card sorted by a predictive
+    // number (pXPM, Proj, 3Y, xFoo, FV, OVR, a rating); on a descriptive sort (XPM, WAR, SVAR) its tile comes off
+    var predCtx = pcPredCtx(win, sortI >= 0 ? heads[sortI] : '');
+    if (!predCtx) tiles = tiles.filter(function (t) { return !/^(pos )?ovr$/i.test(t.h); });
+    // a predictive card on a table without the column borrows it from the sport's OVR board, after the lead tiles
+    if (predCtx && !heads.some(function (h) { return /^ovr$/i.test(h); }) && !(rc && rc.c)) {
       var ov = await pcOvr(name, team);
-      if (ov) tiles.unshift({ i: -1, h: 'OVR', t: String(ov.ovr), pct: ov.pct, good: ov.pct, tip: 'overall 0-99 on one straight line: median starter 75, the best in a typical season 97' });
+      if (ov) tiles.splice(Math.min(tiles.length, 2), 0, { i: -1, h: 'OVR', t: String(ov.ovr), pct: ov.pct, good: ov.pct, tip: 'overall 0-99 on one straight line: median starter 75, the best in a typical season 97' });
     }
     // the headline: the board's FV, else the sorted column (or the first graded number), in a plaque at the top right
     var hasFv = !!(fvT && !pcDash(fvT));   // any dash (soccer's seniors carry "–"): the sorted stat takes the plaque

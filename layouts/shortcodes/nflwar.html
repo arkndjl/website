@@ -72,6 +72,7 @@
         <th data-sort="stw" data-num data-sparse title="ST = special teams wins: kicking (FG + XP), punting, kick and punt returns, in points over an average specialist (EPA over the expectation from the kick spot, or the catch spot for returns), shrunk to the part that carries to the next season, over 35.5 points a win. In WAR. kickers and punters: WAR = ST">ST</th>
         <th data-sort="pxp" data-num title="pXP/60 = predictive rate: this season and the two before at snap weights 1 / .7 / .5, shrunk to a prior (K snaps by group: QB 900, RB 450, WR 900, TE 300, OL 2600, DL 900, LB 1300, DB 3600). prior = sub-position mean moved by draft slot on a rookie deal, by the cap share of his contract after it. next-season rXP/60 held out 2016-24: MSE .244 vs .832 raw, .310 position mean, .249 without the market prior (t -4.9, 9/9 seasons); calibration slope 1.00">pXP/60</th>
         <th data-sort="pct" data-num title="pXP/60 percentile at the position, qualified players (40%+ of team snaps) within the filters">Pct</th>
+        <th data-sort="ovr" data-num title="OVR: overall 0-99 on pXP/60 (median starter 75, the best in a typical season 97), one scale for every position">OVR</th>
         <th data-sort="xp" data-num title="rXP/60 = points of team margin over an average regular at the sub-position per 60 snaps, this season: (WAA - ST) x 35.5 / snaps x 60">rXP/60</th>
         <th data-sort="av" data-num title="AV = Approximate Value, season to date, rebuilt from nflverse play stats + snaps on PFR's method. offense: fit to PFR AV. defense: pool split by EPA credit for pressures, stops, plays on the ball">AV</th>
         <th data-sort="line">Season line</th>
@@ -89,6 +90,7 @@
     </span>
     <span {{ partial "fresh-attrs.html" "nfl_war" | safeHTMLAttr }}>{{ with $d }}{{ .season }} · games through {{ lower ((time .last).Format "Jan 2") }} · updated {{ lower ((time .asof).Format "Jan 2, 2006") }}{{ end }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
+{{- partial "ovrjs.html" . -}}
 <script>
 (function () {
   // board state in the hash as #<tab>:<state> (wintabs.html opens <tab>); a board reads only its own tab's state and
@@ -106,7 +108,7 @@
       pager = win.querySelector('[data-nw-pager]'), pageEl = win.querySelector('[data-nw-page]'), pagesEl = win.querySelector('[data-nw-pages]');
   // one fixed column order (no stat toggles, Nov 28 2026): XV right after the player, then position, team, age, sample
   // (G, snaps), its companions, the other value metrics and rates, the season line
-  var CTX = ['pos', 't', 'age', 'g', 'sn'], COLS = ['rk', 'n', 'wk', 'xv'].concat(CTX, ['waa', 'war', 'pace', 'xvP', 'p1', 'p3', 'stw', 'pxp', 'pct', 'xp', 'av', 'line']),
+  var CTX = ['pos', 't', 'age', 'g', 'sn'], COLS = ['rk', 'n', 'wk', 'xv'].concat(CTX, ['waa', 'war', 'pace', 'xvP', 'p1', 'p3', 'stw', 'pxp', 'pct', 'ovr', 'xp', 'av', 'line']),
     G = { xv: 1, pos: 1, waa: 1 }, RANKED = { xv: 'XV', xvP: 'XV/17', pxp: 'pXP/60' },
     GFX = { xv: 'RK,Player,XV,Pos,Team,Age,WAA,WAR,WAR/17,AV', xvP: 'RK,Player,XV/17,Pos,Team,Age,XV,WAR/17,WAR,AV', pxp: 'RK,Player,pXP/60,Pos,Team,Age,Pct,XV,WAR,AV' };
   var PER = 50, OFF = { QB: 1, RB: 1, WR: 1, TE: 1, OL: 1 }, ST = { K: 1, P: 1 }, PACE_MIN = 100;
@@ -184,6 +186,7 @@
         war: '<td class="cfb__num nflwar__war">' + f2(p.war) + '</td>',
         pxp: '<td class="cfb__num' + (rate ? ' nflwar__war is-key' : '') + '">' + (p.pxp == null ? '' : waa(p.pxp)) + '</td>',
         pct: '<td class="cfb__num">' + (p.pct == null ? '' : p.pct) + '</td>',
+        ovr: '<td class="cfb__num">' + (p.ovr == null ? '' : p.ovr) + '</td>',
         pace: '<td class="cfb__num nflwar__war">' + f2(p.pace) + '</td>',
         xvP: '<td class="cfb__num' + (key === 'xvP' ? ' nflwar__war is-key' : '') + '">' + f2(p.xvP) + '</td>',
         xp: '<td class="cfb__num">' + (p.xp == null || p.sn < PACE_MIN ? '' : waa(p.xp)) + '</td>',
@@ -231,8 +234,10 @@
   });
   win.querySelectorAll('[data-nw-step]').forEach(function (b) { b.addEventListener('click', function () { page += +b.dataset.nwStep; if (page < 0) page = 0; render(); }); });
   window.addEventListener('hashchange', function () { readHash(); page = 0; render(); });
-  window.__arkJson(win.dataset.src).then(structuredClone).then(function (d) {
+  Promise.all([window.__arkJson(win.dataset.src).then(structuredClone), window.__arkOvr ? window.__arkOvr('nfl') : null]).then(function (a) {
+    var d = a[0];
     all = d.players.filter(function (p) { return p.pos !== 'QB'; }); FROM = d.wkFrom;
+    if (a[1]) all.forEach(function (p) { var o = a[1](p.n, p.tm); if (o) p.ovr = o[0]; });
     // per 17 games: XV x 17 / team games, team games read off WAR / WAR/17 (the largest |WAR| on the team, for precision)
     var T17 = {};
     d.players.forEach(function (p) { if (p.war && p.pace != null && Math.abs(p.war) > 0.1) { var t = p.tm.split('/').pop(), a = T17[t]; if (!a || Math.abs(p.war) > a[1]) T17[t] = [p.pace / p.war, Math.abs(p.war)]; } });

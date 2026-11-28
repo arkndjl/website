@@ -263,11 +263,20 @@ def nfl_build(K=None):
         top = sorted((p['pxp'] for p in q), reverse=True)[:3]
         K = {'r': round(sum(p['pxp'] * p['sn'] for p in bk) / sum(p['sn'] for p in bk), 3), 's': round(st.median(p['pxp'] for p in q), 3),
              't': round(st.mean(top), 3), 'from': [d.get('season'), d.get('season')], 'unit': 'pXP/60'}
+    # position-scaled (Noah, Nov 28 2026): the same line drawn within each position, the median qualified starter there 75 and its
+    # top three 97; a position with under six qualified (K, P, LS) keeps the one scale. It lost held out on next-season value
+    # (r .395 to .324, scripts/research/nfl_poscredit_nov28) and ships on Noah's call; o1 keeps the one-scale grade, team OVR
+    # stays on the raw rate (z)
+    KP = {}
+    for pos in {p.get('pos') for p in q}:
+        v = sorted((p['pxp'] for p in q if p.get('pos') == pos), reverse=True)
+        if len(v) >= 6: KP[pos] = {'r': None, 's': st.median(v), 't': st.mean(v[:3])}
     out = []
     for p in P:
         if p.get('pxp') is None or p.get('sn', 0) < 50: continue
         out.append({'n': p['n'], 'id': p.get('id'), 'tm': p.get('tm') or p.get('t'), 'pos': p.get('pos'), 'pg': p.get('pos'), 'age': p.get('age'),
-                    'ovr': gi(p['pxp'], K), 'm': r2(p['pxp'], 2), 'x': r2(p.get('xp'), 2), 'smp': p.get('sn'), 'g': p.get('g'),
+                    'ovr': gi(p['pxp'], KP[p.get('pos')], True) if p.get('pos') in KP else gi(p['pxp'], K), 'o1': gi(p['pxp'], K),
+                    'm': r2(p['pxp'], 2), 'x': r2(p.get('xp'), 2), 'smp': p.get('sn'), 'g': p.get('g'),
                     'q': 1 if p.get('q') else 0, 'z': r2(p['pxp'], 3)})
     return out, {'season': d.get('season'), 'label': str(d.get('season')), 'metric': 'pXP/60', 'desc': 'XP/60', 'sample': 'Snaps'}, K
 

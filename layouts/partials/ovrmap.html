@@ -1,0 +1,5 @@
+{{- /* name (lower case) -> OVR for one sport, from data/ovr/<sport>.json (scripts/ovr.py); call with partialCached
+       "ovrmap.html" "nfl" "nfl". A Hugo-rendered pro board puts OVR in its own column with index $om (lower .n). */ -}}
+{{- $s := newScratch }}{{ $s.Set "m" dict -}}
+{{- with index (site.Data.ovr | default dict) . }}{{ range .rows }}{{ if ne .ovr nil }}{{ $s.SetInMap "m" (lower .n) .ovr }}{{ end }}{{ end }}{{ end -}}
+{{- return ($s.Get "m") -}}
