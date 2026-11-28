@@ -94,6 +94,20 @@ def tau(par, r):
 
 
 # ---------------------------------------------------------------- NBA
+def nkey(n):
+    try:
+        sys.path.insert(0, os.path.join(ROOT, 'scripts')); import names
+        return names.key(n)
+    except Exception:
+        return str(n).lower()
+
+
+def injured(sp):
+    """names on today's injury list (static/data/injuries.json), by the shared name key: a player out all season shows on the
+    OVR board (Noah, Nov 28 2026) only while a league list still carries him, so retired and unsigned players stay off"""
+    return {nkey(k) for k in ((jload(os.path.join(ROOT, 'static', 'data', 'injuries.json'), {}) or {}).get(sp) or {})}
+
+
 def nba_files():
     return {int(os.path.basename(f)[:4]): f for f in glob.glob(os.path.join(ROOT, 'static', 'data', 'nba-xpm', '20*.json'))}
 
@@ -134,16 +148,31 @@ def nba_fit(par):
 
 def nba_build(par, K):
     F = nba_files(); cur = max(F); rows = nba_rows(cur, F); out = []
+    have = {r['id'] for r in rows}
+    if cur - 1 in F:   # out all season (injured, unsigned): last season's pXPM is his projection for this one
+        inj = injured('nba')
+        rows += [dict(r, out=1, age=(r['age'] + 1) if r.get('age') is not None else None) for r in nba_rows(cur - 1, F)
+                 if r['id'] not in have and r['n'] >= 500 and nkey(r['p']['n']) in inj]
+    rk = set((jload(os.path.join(ROOT, 'static', 'data', 'rookies', 'nba-ids.json'), {}) or {}).get(str(cur), []))
     oMed = K['s'] - K['dMed']
+    pj = jload(os.path.join(ROOT, 'static', 'data', 'nba-proj.json'), {}) or {}
+    pj = {x['id']: x for x in pj.get('players', [])} if pj.get('season') == cur else {}
     for r in rows:
         p = r['p']; z = zof(par, r); t = tau(par, r)
         o = zof(par, dict(r, P=r['Po'] + K['dMed'])) if r.get('Po') is not None else None
         d = zof(par, dict(r, P=r['Pd'] + oMed)) if r.get('Pd') is not None else None
-        out.append({'n': p['n'], 'id': p['id'], 'tm': p.get('tm'), 'pos': p.get('pos'), 'pg': r['pos'], 'age': p.get('age'),
-                    'ovr': gi(z, K), 'o': gi(o, K), 'd': gi(d, K),
+        out.append({'n': p['n'], 'id': p['id'], 'tm': p.get('tm'), 'pos': p.get('pos'), 'pg': r['pos'], 'age': r.get('age'),
+                    'out': r.get('out'), 'rook': 1 if p['id'] in rk else None, 'ovr': gi(z, K), 'o': gi(o, K), 'd': gi(d, K),
                     'lo': gi(z - Z80 * t, K) if t else None, 'hi': gi(z + Z80 * t, K) if t else None,
-                    'm': r2(p['sxpm'], 1), 'x': r2(r['D'], 1), 'smp': p['mp'], 'g': p.get('g'), 'ph': p.get('ph'), 'z': r2(z, 3)})
-    return out, {'season': cur, 'label': f'{cur - 1}-{str(cur)[2:]}', 'metric': 'pXPM', 'desc': 'XPM', 'sample': 'MP'}
+                    'm': r2(p['sxpm'], 1), 'x': None if r.get('out') else r2(r['D'], 1), 'smp': 0 if r.get('out') else p['mp'],
+                    'g': 0 if r.get('out') else p.get('g'), 'ph': p.get('ph'), 'z': r2(z, 3),
+                    'xc': {'mpg': r2(p['mp'] / p['g'], 1) if p.get('g') else None, 'po': r2(p.get('soxpm'), 1), 'pd': r2(p.get('sdxpm'), 1),
+                           'pr': r2((pj.get(p['id']) or {}).get('pxpm'), 1), 'p1': r2((pj.get(p['id']) or {}).get('p1'), 1),
+                           'p3': r2((pj.get(p['id']) or {}).get('p3'), 1)}})
+    return out, {'season': cur, 'label': f'{cur - 1}-{str(cur)[2:]}', 'metric': 'pXPM', 'desc': 'XPM', 'sample': 'MP', 'xcols': [
+        ['mpg', 'MPG', 'minutes a game this season (the role input)', '%.1f'], ['po', 'pO-XPM', 'projected offensive XPM next season', '%+.1f'],
+        ['pd', 'pD-XPM', 'projected defensive XPM next season', '%+.1f'], ['pr', 'Proj', 'XPM to date blended with his preseason prior', '%+.1f'],
+        ['p1', '1Y', 'projected XPM next season when he plays', '%+.1f'], ['p3', '3Y', 'projected XPM over the next three seasons x the chance he plays', '%+.1f']]}
 
 
 # ---------------------------------------------------------------- NHL
@@ -209,13 +238,25 @@ def nhl_fit(pars):
 
 def nhl_build(pars, K):
     F = nhl_files(); cur = max(F); rows = nhl_rows(cur, F); out = []
+    have = {r['id'] for r in rows}
+    if cur - 1 in F:   # out all season: last season's projected rate
+        inj = injured('nhl')
+        rows += [dict(r, out=1) for r in nhl_rows(cur - 1, F) if r['id'] not in have and r['p'].get('toi', 0) >= 500 and nkey(r['p']['n']) in inj]
+    rk = set(str(x) for x in (jload(os.path.join(ROOT, 'static', 'data', 'rookies', 'nhl-ids.json'), {}) or {}).get(str(cur), []))
     for r in rows:
         p = r['p']; g = r['grp']; f = K['toi'][g] / 60; KK = K['G'] if g == 'G' and K.get('G') else K
         z = zof(pars[g], r); t = tau(pars[g], r)
-        out.append({'n': p['n'], 'id': p['id'], 'tm': p.get('tm'), 'pos': p.get('pos'), 'pg': g, 'age': p.get('age'),
-                    'ovr': gi(z * f, KK), 'lo': gi((z - Z80 * t) * f, KK) if t else None, 'hi': gi((z + Z80 * t) * f, KK) if t else None,
-                    'm': r2(z * f, 2), 'x': r2(p.get('war'), 2), 'smp': p['toi'], 'g': p.get('gp'), 'ph': p.get('ph'), 'z': r2(z * f, 3), 'zr': r2(z, 5)})
-    return out, {'season': cur, 'label': f'{cur - 1}-{str(cur)[2:]}', 'metric': 'pWAR/82', 'desc': 'WAR', 'sample': 'TOI'}
+        out.append({'n': p['n'], 'id': p['id'], 'tm': p.get('tm'), 'pos': p.get('pos'), 'pg': g,
+                    'age': (p['age'] + 1 if r.get('out') else p['age']) if p.get('age') is not None else None,
+                    'out': r.get('out'), 'rook': 1 if str(p['id']) in rk else None, 'ovr': gi(z * f, KK), 'lo': gi((z - Z80 * t) * f, KK) if t else None, 'hi': gi((z + Z80 * t) * f, KK) if t else None,
+                    'm': r2(z * f, 2), 'x': None if r.get('out') else r2(p.get('war'), 2), 'smp': 0 if r.get('out') else p['toi'],
+                    'g': 0 if r.get('out') else p.get('gp'), 'ph': p.get('ph'), 'z': r2(z * f, 3), 'zr': r2(z, 5),
+                    'xc': {'r60': r2(z, 3), 'tpg': r2(p['toi'] / p['gp'], 1) if p.get('gp') else None, 'pw': r2(p.get('pwar'), 1),
+                           'hpm': r2(p.get('hpm'), 2), 'p3': r2(p.get('p3'), 1), 'il': p.get('il')}})
+    return out, {'season': cur, 'label': f'{cur - 1}-{str(cur)[2:]}', 'metric': 'pWAR/82', 'desc': 'WAR', 'sample': 'TOI', 'xcols': [
+        ['r60', 'pWAR/60', 'projected WAR a 60 minutes, shrunk by career TOI (the rate OVR reads)', '%.3f'], ['tpg', 'TOI/GP', 'minutes a game this season (the role input, forwards)', '%.1f'],
+        ['pw', 'pWAR', 'projected WAR over his minutes this season', '%.1f'], ['hpm', 'HPM', 'projected goals a 60 over an average player', '%+.2f'],
+        ['p3', '3Y', 'projected WAR over the next three seasons', '%.1f'], ['il', 'IN 3Y', 'chance he plays in the NHL three seasons from now, %', '%.0f']]}
 
 
 # ---------------------------------------------------------------- soccer
@@ -244,14 +285,20 @@ def soccer_fit(par):
 
 def soccer_build(par, K):
     d = jload(os.path.join(ROOT, 'data', 'soccer_war.json'), {}); rows = soccer_rows(d.get('players', [])); out = []
+    cur = d.get('season')
+    rk = set(str(x) for x in (jload(os.path.join(ROOT, 'static', 'data', 'rookies', 'soccer-ids.json'), {}) or {}).get(str(cur), []))
     for r in rows:
         p = r['p']; z = zof(par, r); t = tau(par, r)
         out.append({'n': p['n'], 'id': p.get('p'), 'tm': p.get('team'), 'lg': p.get('lg'), 'pos': p.get('pos'), 'pg': p.get('pos'),
-                    'age': r2(p.get('age'), 1), 'ovr': gi(z * SOC_FULL, K),
+                    'age': r2(p['age'] + (1 if r.get('out') else 0), 1) if p.get('age') is not None else None, 'out': r.get('out'),
+                    'rook': 1 if str(p.get('p')) in rk else None, 'ovr': gi(z * SOC_FULL, K),
                     'lo': gi((z - Z80 * t) * SOC_FULL, K) if t else None, 'hi': gi((z + Z80 * t) * SOC_FULL, K) if t else None,
-                    'm': r2(p['pg90'], 3), 'x': r2(r['D'], 3), 'smp': p['min'], 'g': p.get('mp'), 'z': r2(z * SOC_FULL, 3)})
-    cur = d.get('season')
-    return out, {'season': cur, 'label': f'{cur - 1}-{str(cur)[2:]}' if cur else '', 'metric': 'p/90', 'desc': 'SV', 'sample': 'Min'}
+                    'm': r2(p['pg90'], 3), 'x': None if r.get('out') else r2(r['D'], 3), 'smp': 0 if r.get('out') else p['min'],
+                    'g': 0 if r.get('out') else p.get('mp'), 'z': r2(z * SOC_FULL, 3),
+                    'xc': {'pj': r2(p.get('pj'), 1), 'p3': r2(p.get('p3'), 1), 'xmv': r2(p.get('xmv'), 1)}})
+    return out, {'season': cur, 'label': f'{cur - 1}-{str(cur)[2:]}' if cur else '', 'metric': 'p/90', 'desc': 'SV', 'sample': 'Min', 'xcols': [
+        ['pj', '1Y', 'projected GAR next season if he plays in the big five', '%.1f'], ['p3', '3Y', 'projected GAR over the next three seasons', '%.1f'],
+        ['xmv', 'xMV', 'estimated market value, EUR millions', '%.1f']]}
 
 
 # ---------------------------------------------------------------- NFL
@@ -273,12 +320,15 @@ def nfl_build(K=None):
         if len(v) >= 6: KP[pos] = {'r': None, 's': st.median(v), 't': st.mean(v[:3])}
     out = []
     for p in P:
-        if p.get('pxp') is None or p.get('sn', 0) < 50: continue
+        if p.get('pxp') is None: continue
         out.append({'n': p['n'], 'id': p.get('id'), 'tm': p.get('tm') or p.get('t'), 'pos': p.get('pos'), 'pg': p.get('pos'), 'age': p.get('age'),
                     'ovr': gi(p['pxp'], KP[p.get('pos')], True) if p.get('pos') in KP else gi(p['pxp'], K), 'o1': gi(p['pxp'], K),
                     'm': r2(p['pxp'], 2), 'x': r2(p.get('xp'), 2), 'smp': p.get('sn'), 'g': p.get('g'),
-                    'q': 1 if p.get('q') else 0, 'z': r2(p['pxp'], 3)})
-    return out, {'season': d.get('season'), 'label': str(d.get('season')), 'metric': 'pXP/60', 'desc': 'XP/60', 'sample': 'Snaps'}, K
+                    'q': 1 if p.get('q') else 0, 'z': r2(p['pxp'], 3), 'rook': 1 if p.get('rook') else None,
+                    'xc': {'o1': gi(p['pxp'], K), 'p1': r2(p.get('p1'), 2), 'p3': r2(p.get('p3'), 2)}})
+    return out, {'season': d.get('season'), 'label': str(d.get('season')), 'metric': 'pXP/60', 'desc': 'XP/60', 'sample': 'Snaps', 'xcols': [
+        ['o1', 'All OVR', 'OVR on one scale across every position (median starter 75, the best in a typical season 97)', '%.0f'],
+        ['p1', '1Y', 'projected WAR next season', '%.2f'], ['p3', '3Y', 'projected WAR over the next three seasons', '%.2f']]}, K
 
 
 # ---------------------------------------------------------------- tennis
@@ -295,8 +345,11 @@ def tennis_build(tour, K=None):
     for p in P:
         z = logit(p['ark']); u = p.get('unc')
         out.append({'n': p['n'], 'id': p.get('id'), 'nat': p.get('nat'), 'age': p.get('age'), 'ovr': gi(z, K),
-                    'm': r2(p['ark'] * 100, 1), 'x': p.get('rank'), 'smp': p.get('nm'), 'elo': p.get('elo'), 'z': r2(z, 4)})
-    return out, {'label': tour.upper(), 'metric': 'ARK', 'desc': 'Rank', 'sample': 'Matches'}, K
+                    'm': r2(p['ark'] * 100, 1), 'x': p.get('rank'), 'smp': p.get('nm'), 'elo': p.get('elo'), 'z': r2(z, 4),
+                    'xc': {k: r2(p[k] * 100, 1) if p.get(k) is not None else None for k in ('pj12', 'pH', 'pC', 'pG')}})
+    return out, {'label': tour.upper(), 'metric': 'ARK', 'desc': 'Rank', 'sample': 'Matches', 'xcols': [
+        ['pj12', '1Y', 'projected ARK in 12 months if still active', '%.1f'], ['pH', 'Hard', 'win chance against the average top-50 player on hard courts, %', '%.0f'],
+        ['pC', 'Clay', 'the same on clay, %', '%.0f'], ['pG', 'Grass', 'the same on grass, %', '%.0f']]}, K
 
 
 # ---------------------------------------------------------------- CS2
@@ -310,8 +363,10 @@ def cs2_build(K=None):
     for p in P:
         out.append({'n': p['n'], 'id': p.get('id'), 'tm': p.get('tm'), 'tk': p.get('tk'), 'logo': p.get('logo'), 'nat': p.get('nat'),
                     'tier': p.get('tier'), 'age': r2(p.get('age'), 1), 'ovr': gi(p['rwa'], K), 'm': r2(p['rwa'], 2),
-                    'x': r2(p.get('d90'), 2), 'smp': p.get('maps'), 'z': r2(p['rwa'], 3)})
-    return out, {'label': '', 'metric': 'RWA', 'desc': 'Δ90', 'sample': 'Maps'}, K
+                    'x': r2(p.get('d90'), 2), 'smp': p.get('maps'), 'z': r2(p['rwa'], 3),
+                    'xc': {'p6': r2(p.get('p6'), 2), 'rar': r2(p.get('rar'), 0), 'xtv': p.get('xtv')}})
+    return out, {'label': '', 'metric': 'RWA', 'desc': 'Δ90', 'sample': 'Maps', 'xcols': [
+        ['p6', '6M', 'projected RWA in six months if still active', '%+.2f'], ['rar', 'RAR', 'rounds above replacement over the last year', '%.0f']]}, K
 
 
 

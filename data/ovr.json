@@ -5,6 +5,44 @@
   "metric": "pXPM",
   "desc": "XPM",
   "sample": "MP",
+  "xcols": [
+   [
+    "mpg",
+    "MPG",
+    "minutes a game this season (the role input)",
+    "%.1f"
+   ],
+   [
+    "po",
+    "pO-XPM",
+    "projected offensive XPM next season",
+    "%+.1f"
+   ],
+   [
+    "pd",
+    "pD-XPM",
+    "projected defensive XPM next season",
+    "%+.1f"
+   ],
+   [
+    "pr",
+    "Proj",
+    "XPM to date blended with his preseason prior",
+    "%+.1f"
+   ],
+   [
+    "p1",
+    "1Y",
+    "projected XPM next season when he plays",
+    "%+.1f"
+   ],
+   [
+    "p3",
+    "3Y",
+    "projected XPM over the next three seasons x the chance he plays",
+    "%+.1f"
+   ]
+  ],
   "teams": [
    {
     "tm": "SAS",
@@ -200,7 +238,7 @@
     "n": "MIN",
     "ovr": 86,
     "v": 4.084,
-    "np": 16,
+    "np": 17,
     "logo": null,
     "tier": null,
     "top": [
@@ -227,7 +265,7 @@
     "n": "POR",
     "ovr": 84,
     "v": 3.447,
-    "np": 16,
+    "np": 17,
     "logo": null,
     "tier": null,
     "top": [
@@ -254,7 +292,7 @@
     "n": "CLE",
     "ovr": 83,
     "v": 3.268,
-    "np": 15,
+    "np": 16,
     "logo": null,
     "tier": null,
     "top": [
@@ -281,7 +319,7 @@
     "n": "DET",
     "ovr": 83,
     "v": 3.184,
-    "np": 17,
+    "np": 18,
     "logo": null,
     "tier": null,
     "top": [
@@ -416,7 +454,7 @@
     "n": "ATL",
     "ovr": 77,
     "v": 1.324,
-    "np": 14,
+    "np": 15,
     "logo": null,
     "tier": null,
     "top": [
@@ -443,7 +481,7 @@
     "n": "ORL",
     "ovr": 75,
     "v": 0.362,
-    "np": 14,
+    "np": 16,
     "logo": null,
     "tier": null,
     "top": [
@@ -470,7 +508,7 @@
     "n": "PHO",
     "ovr": 74,
     "v": -0.091,
-    "np": 15,
+    "np": 16,
     "logo": null,
     "tier": null,
     "top": [
@@ -497,7 +535,7 @@
     "n": "GSW",
     "ovr": 73,
     "v": -0.567,
-    "np": 15,
+    "np": 18,
     "logo": null,
     "tier": null,
     "top": [
@@ -507,13 +545,13 @@
       "PG"
      ],
      [
-      "Brandin Podziemski",
-      76,
-      "SG"
+      "Jimmy Butler",
+      81,
+      "SF"
      ],
      [
-      "Charles Bassey",
-      75,
+      "Kristaps Porzi\u0146\u0123is",
+      79,
       "C"
      ]
     ],
@@ -659,7 +697,7 @@
     "n": "IND",
     "ovr": 69,
     "v": -2.635,
-    "np": 16,
+    "np": 17,
     "logo": null,
     "tier": null,
     "top": [
@@ -686,7 +724,7 @@
     "n": "LAC",
     "ovr": 68,
     "v": -2.942,
-    "np": 17,
+    "np": 18,
     "logo": null,
     "tier": null,
     "top": [
@@ -740,7 +778,7 @@
     "n": "MIL",
     "ovr": 67,
     "v": -3.209,
-    "np": 16,
+    "np": 17,
     "logo": null,
     "tier": null,
     "top": [
@@ -750,14 +788,14 @@
       "SG"
      ],
      [
+      "Kevin Porter Jr.",
+      76,
+      "PG"
+     ],
+     [
       "Kel'el Ware",
       75,
       "C"
-     ],
-     [
-      "Brayden Burries",
-      75,
-      "SG"
      ]
     ],
     "rk": 28
@@ -767,7 +805,7 @@
     "n": "WAS",
     "ovr": 67,
     "v": -3.324,
-    "np": 16,
+    "np": 18,
     "logo": null,
     "tier": null,
     "top": [
@@ -777,14 +815,14 @@
       "PF"
      ],
      [
+      "Tristan Vukcevic",
+      75,
+      "C"
+     ],
+     [
       "Trae Young",
       74,
       "PG"
-     ],
-     [
-      "Alex Sarr",
-      74,
-      "C"
      ]
     ],
     "rk": 29
@@ -794,7 +832,7 @@
     "n": "SAC",
     "ovr": 64,
     "v": -5.164,
-    "np": 15,
+    "np": 16,
     "logo": null,
     "tier": null,
     "top": [
@@ -825,8 +863,8 @@
   },
   "replOVR": 70,
   "sport": "nba",
-  "asof": "2026-11-28T19:19:22Z",
-  "n": 484,
+  "asof": "2026-11-28T19:40:09Z",
+  "n": 501,
   "anchors": {
    "r": -1.4,
    "s": 0.381,
@@ -1074,6 +1112,15 @@
     "age": 30
    },
    {
+    "n": "Jimmy Butler",
+    "tm": "GSW",
+    "pos": "SF",
+    "ovr": 81,
+    "lo": 77,
+    "hi": 84,
+    "age": 37
+   },
+   {
     "n": "Dylan Harper",
     "tm": "SAS",
     "pos": "SG",
@@ -1099,15 +1146,6 @@
     "lo": 76,
     "hi": 84,
     "age": 29
-   },
-   {
-    "n": "Isaiah Hartenstein",
-    "tm": "OKC",
-    "pos": "C",
-    "ovr": 80,
-    "lo": 76,
-    "hi": 84,
-    "age": 28
    }
   ]
  },
@@ -1117,13 +1155,51 @@
   "metric": "pWAR/82",
   "desc": "WAR",
   "sample": "TOI",
+  "xcols": [
+   [
+    "r60",
+    "pWAR/60",
+    "projected WAR a 60 minutes, shrunk by career TOI (the rate OVR reads)",
+    "%.3f"
+   ],
+   [
+    "tpg",
+    "TOI/GP",
+    "minutes a game this season (the role input, forwards)",
+    "%.1f"
+   ],
+   [
+    "pw",
+    "pWAR",
+    "projected WAR over his minutes this season",
+    "%.1f"
+   ],
+   [
+    "hpm",
+    "HPM",
+    "projected goals a 60 over an average player",
+    "%+.2f"
+   ],
+   [
+    "p3",
+    "3Y",
+    "projected WAR over the next three seasons",
+    "%.1f"
+   ],
+   [
+    "il",
+    "IN 3Y",
+    "chance he plays in the NHL three seasons from now, %",
+    "%.0f"
+   ]
+  ],
   "teams": [
    {
     "tm": "EDM",
     "n": "EDM",
     "ovr": 99,
     "v": 29.711,
-    "np": 26,
+    "np": 28,
     "logo": null,
     "tier": null,
     "top": [
@@ -1204,7 +1280,7 @@
     "n": "NJD",
     "ovr": 87,
     "v": 26.355,
-    "np": 25,
+    "np": 26,
     "logo": null,
     "tier": null,
     "top": [
@@ -1258,7 +1334,7 @@
     "n": "CAR",
     "ovr": 87,
     "v": 26.281,
-    "np": 27,
+    "np": 28,
     "logo": null,
     "tier": null,
     "top": [
@@ -1366,7 +1442,7 @@
     "n": "DAL",
     "ovr": 81,
     "v": 24.497,
-    "np": 27,
+    "np": 28,
     "logo": null,
     "tier": null,
     "top": [
@@ -1393,7 +1469,7 @@
     "n": "WSH",
     "ovr": 80,
     "v": 24.28,
-    "np": 27,
+    "np": 28,
     "logo": null,
     "tier": null,
     "top": [
@@ -1420,7 +1496,7 @@
     "n": "STL",
     "ovr": 79,
     "v": 24.064,
-    "np": 28,
+    "np": 29,
     "logo": null,
     "tier": null,
     "top": [
@@ -1582,7 +1658,7 @@
     "n": "PHI",
     "ovr": 74,
     "v": 21.801,
-    "np": 30,
+    "np": 31,
     "logo": null,
     "tier": null,
     "top": [
@@ -1636,7 +1712,7 @@
     "n": "CBJ",
     "ovr": 74,
     "v": 21.364,
-    "np": 28,
+    "np": 29,
     "logo": null,
     "tier": null,
     "top": [
@@ -1771,7 +1847,7 @@
     "n": "TOR",
     "ovr": 73,
     "v": 19.813,
-    "np": 29,
+    "np": 30,
     "logo": null,
     "tier": null,
     "top": [
@@ -1852,7 +1928,7 @@
     "n": "DET",
     "ovr": 72,
     "v": 18.071,
-    "np": 28,
+    "np": 29,
     "logo": null,
     "tier": null,
     "top": [
@@ -1933,7 +2009,7 @@
     "n": "CGY",
     "ovr": 71,
     "v": 16.438,
-    "np": 28,
+    "np": 29,
     "logo": null,
     "tier": null,
     "top": [
@@ -1960,7 +2036,7 @@
     "n": "VAN",
     "ovr": 70,
     "v": 14.973,
-    "np": 27,
+    "np": 28,
     "logo": null,
     "tier": null,
     "top": [
@@ -1991,8 +2067,8 @@
   },
   "replOVR": 69,
   "sport": "nhl",
-  "asof": "2026-11-28T19:19:22Z",
-  "n": 872,
+  "asof": "2026-11-28T19:40:09Z",
+  "n": 885,
   "anchors": {
    "r": 0.0,
    "s": 0.894,
@@ -2292,13 +2368,33 @@
   "metric": "pXP/60",
   "desc": "XP/60",
   "sample": "Snaps",
+  "xcols": [
+   [
+    "o1",
+    "All OVR",
+    "OVR on one scale across every position (median starter 75, the best in a typical season 97)",
+    "%.0f"
+   ],
+   [
+    "p1",
+    "1Y",
+    "projected WAR next season",
+    "%.2f"
+   ],
+   [
+    "p3",
+    "3Y",
+    "projected WAR over the next three seasons",
+    "%.2f"
+   ]
+  ],
   "teams": [
    {
     "tm": "BUF",
     "n": "BUF",
     "ovr": 99,
-    "v": 2.022,
-    "np": 44,
+    "v": 1.959,
+    "np": 61,
     "logo": null,
     "tier": null,
     "top": [
@@ -2324,8 +2420,8 @@
     "tm": "DET",
     "n": "DET",
     "ovr": 98,
-    "v": 1.592,
-    "np": 46,
+    "v": 1.538,
+    "np": 63,
     "logo": null,
     "tier": null,
     "top": [
@@ -2351,8 +2447,8 @@
     "tm": "SF",
     "n": "SF",
     "ovr": 94,
-    "v": 0.962,
-    "np": 45,
+    "v": 0.908,
+    "np": 60,
     "logo": null,
     "tier": null,
     "top": [
@@ -2377,9 +2473,9 @@
    {
     "tm": "JAX",
     "n": "JAX",
-    "ovr": 93,
-    "v": 0.76,
-    "np": 45,
+    "ovr": 92,
+    "v": 0.71,
+    "np": 58,
     "logo": null,
     "tier": null,
     "top": [
@@ -2402,38 +2498,11 @@
     "rk": 4
    },
    {
-    "tm": "KC",
-    "n": "KC",
-    "ovr": 92,
-    "v": 0.683,
-    "np": 42,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Nick Bolton",
-      94,
-      "LB"
-     ],
-     [
-      "George Karlaftis III",
-      92,
-      "EDGE"
-     ],
-     [
-      "Nohl Williams",
-      92,
-      "CB"
-     ]
-    ],
-    "rk": 5
-   },
-   {
     "tm": "LA",
     "n": "LA",
     "ovr": 92,
-    "v": 0.661,
-    "np": 46,
+    "v": 0.646,
+    "np": 56,
     "logo": null,
     "tier": null,
     "top": [
@@ -2453,14 +2522,41 @@
       "S"
      ]
     ],
+    "rk": 5
+   },
+   {
+    "tm": "KC",
+    "n": "KC",
+    "ovr": 92,
+    "v": 0.639,
+    "np": 55,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Nick Bolton",
+      94,
+      "LB"
+     ],
+     [
+      "George Karlaftis III",
+      92,
+      "EDGE"
+     ],
+     [
+      "Nohl Williams",
+      92,
+      "CB"
+     ]
+    ],
     "rk": 6
    },
    {
     "tm": "CIN",
     "n": "CIN",
     "ovr": 90,
-    "v": 0.372,
-    "np": 42,
+    "v": 0.352,
+    "np": 51,
     "logo": null,
     "tier": null,
     "top": [
@@ -2483,38 +2579,11 @@
     "rk": 7
    },
    {
-    "tm": "HOU",
-    "n": "HOU",
-    "ovr": 88,
-    "v": 0.048,
-    "np": 46,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Will Anderson",
-      99,
-      "EDGE"
-     ],
-     [
-      "Kamari Lassiter",
-      98,
-      "CB"
-     ],
-     [
-      "Derek Stingley Jr.",
-      93,
-      "CB"
-     ]
-    ],
-    "rk": 8
-   },
-   {
     "tm": "SEA",
     "n": "SEA",
     "ovr": 88,
-    "v": 0.044,
-    "np": 43,
+    "v": 0.011,
+    "np": 54,
     "logo": null,
     "tier": null,
     "top": [
@@ -2534,14 +2603,41 @@
       "EDGE"
      ]
     ],
+    "rk": 8
+   },
+   {
+    "tm": "HOU",
+    "n": "HOU",
+    "ovr": 87,
+    "v": -0.038,
+    "np": 57,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Will Anderson",
+      99,
+      "EDGE"
+     ],
+     [
+      "Kamari Lassiter",
+      98,
+      "CB"
+     ],
+     [
+      "Derek Stingley Jr.",
+      93,
+      "CB"
+     ]
+    ],
     "rk": 9
    },
    {
     "tm": "DEN",
     "n": "DEN",
     "ovr": 85,
-    "v": -0.465,
-    "np": 45,
+    "v": -0.475,
+    "np": 49,
     "logo": null,
     "tier": null,
     "top": [
@@ -2566,9 +2662,9 @@
    {
     "tm": "DAL",
     "n": "DAL",
-    "ovr": 85,
-    "v": -0.475,
-    "np": 50,
+    "ovr": 84,
+    "v": -0.514,
+    "np": 59,
     "logo": null,
     "tier": null,
     "top": [
@@ -2594,8 +2690,8 @@
     "tm": "GB",
     "n": "GB",
     "ovr": 84,
-    "v": -0.559,
-    "np": 49,
+    "v": -0.57,
+    "np": 61,
     "logo": null,
     "tier": null,
     "top": [
@@ -2610,9 +2706,9 @@
       "S"
      ],
      [
-      "Christian Watson",
-      87,
-      "WR"
+      "Micah Parsons",
+      88,
+      "EDGE"
      ]
     ],
     "rk": 12
@@ -2621,8 +2717,8 @@
     "tm": "CHI",
     "n": "CHI",
     "ovr": 82,
-    "v": -0.836,
-    "np": 45,
+    "v": -0.863,
+    "np": 56,
     "logo": null,
     "tier": null,
     "top": [
@@ -2648,8 +2744,8 @@
     "tm": "MIN",
     "n": "MIN",
     "ovr": 81,
-    "v": -1.024,
-    "np": 43,
+    "v": -1.082,
+    "np": 56,
     "logo": null,
     "tier": null,
     "top": [
@@ -2674,9 +2770,9 @@
    {
     "tm": "NE",
     "n": "NE",
-    "ovr": 81,
-    "v": -1.092,
-    "np": 47,
+    "ovr": 80,
+    "v": -1.15,
+    "np": 61,
     "logo": null,
     "tier": null,
     "top": [
@@ -2702,8 +2798,8 @@
     "tm": "PIT",
     "n": "PIT",
     "ovr": 78,
-    "v": -1.436,
-    "np": 41,
+    "v": -1.524,
+    "np": 51,
     "logo": null,
     "tier": null,
     "top": [
@@ -2729,8 +2825,8 @@
     "tm": "TB",
     "n": "TB",
     "ovr": 77,
-    "v": -1.594,
-    "np": 39,
+    "v": -1.657,
+    "np": 51,
     "logo": null,
     "tier": null,
     "top": [
@@ -2756,8 +2852,8 @@
     "tm": "BAL",
     "n": "BAL",
     "ovr": 77,
-    "v": -1.641,
-    "np": 50,
+    "v": -1.675,
+    "np": 56,
     "logo": null,
     "tier": null,
     "top": [
@@ -2782,9 +2878,9 @@
    {
     "tm": "PHI",
     "n": "PHI",
-    "ovr": 77,
-    "v": -1.724,
-    "np": 48,
+    "ovr": 76,
+    "v": -1.757,
+    "np": 62,
     "logo": null,
     "tier": null,
     "top": [
@@ -2809,9 +2905,9 @@
    {
     "tm": "WAS",
     "n": "WAS",
-    "ovr": 75,
-    "v": -2.08,
-    "np": 47,
+    "ovr": 74,
+    "v": -2.176,
+    "np": 60,
     "logo": null,
     "tier": null,
     "top": [
@@ -2837,8 +2933,8 @@
     "tm": "CAR",
     "n": "CAR",
     "ovr": 74,
-    "v": -2.13,
-    "np": 44,
+    "v": -2.252,
+    "np": 62,
     "logo": null,
     "tier": null,
     "top": [
@@ -2864,8 +2960,8 @@
     "tm": "NO",
     "n": "NO",
     "ovr": 73,
-    "v": -2.4,
-    "np": 43,
+    "v": -2.457,
+    "np": 54,
     "logo": null,
     "tier": null,
     "top": [
@@ -2891,8 +2987,8 @@
     "tm": "ATL",
     "n": "ATL",
     "ovr": 72,
-    "v": -2.607,
-    "np": 45,
+    "v": -2.652,
+    "np": 55,
     "logo": null,
     "tier": null,
     "top": [
@@ -2918,8 +3014,8 @@
     "tm": "NYG",
     "n": "NYG",
     "ovr": 71,
-    "v": -2.877,
-    "np": 44,
+    "v": -2.951,
+    "np": 58,
     "logo": null,
     "tier": null,
     "top": [
@@ -2945,11 +3041,16 @@
     "tm": "IND",
     "n": "IND",
     "ovr": 71,
-    "v": -2.91,
-    "np": 42,
+    "v": -3.016,
+    "np": 54,
     "logo": null,
     "tier": null,
     "top": [
+     [
+      "Alec Pierce",
+      80,
+      "WR"
+     ],
      [
       "Tyler Warren",
       79,
@@ -2959,48 +3060,16 @@
       "Jonathan Taylor",
       78,
       "RB"
-     ],
-     [
-      "Adetomiwa Adebawore",
-      78,
-      "DL"
      ]
     ],
     "rk": 25
    },
    {
-    "tm": "ARI",
-    "n": "ARI",
-    "ovr": 70,
-    "v": -3.241,
-    "np": 48,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Trey McBride",
-      93,
-      "TE"
-     ],
-     [
-      "Dadrion Taylor-Demerson",
-      79,
-      "S"
-     ],
-     [
-      "Andrew Wingard",
-      77,
-      "S"
-     ]
-    ],
-    "rk": 26
-   },
-   {
     "tm": "LV",
     "n": "LV",
     "ovr": 70,
-    "v": -3.277,
-    "np": 42,
+    "v": -3.293,
+    "np": 47,
     "logo": null,
     "tier": null,
     "top": [
@@ -3020,14 +3089,41 @@
       "LB"
      ]
     ],
+    "rk": 26
+   },
+   {
+    "tm": "ARI",
+    "n": "ARI",
+    "ovr": 70,
+    "v": -3.303,
+    "np": 54,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Trey McBride",
+      93,
+      "TE"
+     ],
+     [
+      "Dadrion Taylor-Demerson",
+      79,
+      "S"
+     ],
+     [
+      "Andrew Wingard",
+      77,
+      "S"
+     ]
+    ],
     "rk": 27
    },
    {
     "tm": "LAC",
     "n": "LAC",
-    "ovr": 70,
-    "v": -3.336,
-    "np": 48,
+    "ovr": 69,
+    "v": -3.353,
+    "np": 58,
     "logo": null,
     "tier": null,
     "top": [
@@ -3053,8 +3149,8 @@
     "tm": "CLE",
     "n": "CLE",
     "ovr": 69,
-    "v": -3.381,
-    "np": 40,
+    "v": -3.408,
+    "np": 50,
     "logo": null,
     "tier": null,
     "top": [
@@ -3080,8 +3176,8 @@
     "tm": "MIA",
     "n": "MIA",
     "ovr": 69,
-    "v": -3.481,
-    "np": 40,
+    "v": -3.58,
+    "np": 57,
     "logo": null,
     "tier": null,
     "top": [
@@ -3107,8 +3203,8 @@
     "tm": "NYJ",
     "n": "NYJ",
     "ovr": 66,
-    "v": -4.168,
-    "np": 38,
+    "v": -4.29,
+    "np": 52,
     "logo": null,
     "tier": null,
     "top": [
@@ -3134,8 +3230,8 @@
     "tm": "TEN",
     "n": "TEN",
     "ovr": 64,
-    "v": -4.701,
-    "np": 44,
+    "v": -4.79,
+    "np": 55,
     "logo": null,
     "tier": null,
     "top": [
@@ -3166,8 +3262,8 @@
   },
   "replOVR": 72,
   "sport": "nfl",
-  "asof": "2026-11-28T19:19:22Z",
-  "n": 1421,
+  "asof": "2026-11-28T19:40:09Z",
+  "n": 1793,
   "anchors": {
    "r": -0.242,
    "s": -0.04,
@@ -3457,9 +3553,29 @@
   "metric": "p/90",
   "desc": "SV",
   "sample": "Min",
+  "xcols": [
+   [
+    "pj",
+    "1Y",
+    "projected GAR next season if he plays in the big five",
+    "%.1f"
+   ],
+   [
+    "p3",
+    "3Y",
+    "projected GAR over the next three seasons",
+    "%.1f"
+   ],
+   [
+    "xmv",
+    "xMV",
+    "estimated market value, EUR millions",
+    "%.1f"
+   ]
+  ],
   "replOVR": 73,
   "sport": "soccer",
-  "asof": "2026-11-28T19:19:22Z",
+  "asof": "2026-11-28T19:40:09Z",
   "n": 300,
   "anchors": {
    "r": 0.0,
@@ -3749,9 +3865,35 @@
   "metric": "ARK",
   "desc": "Rank",
   "sample": "Matches",
+  "xcols": [
+   [
+    "pj12",
+    "1Y",
+    "projected ARK in 12 months if still active",
+    "%.1f"
+   ],
+   [
+    "pH",
+    "Hard",
+    "win chance against the average top-50 player on hard courts, %",
+    "%.0f"
+   ],
+   [
+    "pC",
+    "Clay",
+    "the same on clay, %",
+    "%.0f"
+   ],
+   [
+    "pG",
+    "Grass",
+    "the same on grass, %",
+    "%.0f"
+   ]
+  ],
   "replOVR": 64,
   "sport": "atp",
-  "asof": "2026-11-28T19:19:22Z",
+  "asof": "2026-11-28T19:40:09Z",
   "n": 200,
   "anchors": {
    "r": -1.0512,
@@ -4037,9 +4179,35 @@
   "metric": "ARK",
   "desc": "Rank",
   "sample": "Matches",
+  "xcols": [
+   [
+    "pj12",
+    "1Y",
+    "projected ARK in 12 months if still active",
+    "%.1f"
+   ],
+   [
+    "pH",
+    "Hard",
+    "win chance against the average top-50 player on hard courts, %",
+    "%.0f"
+   ],
+   [
+    "pC",
+    "Clay",
+    "the same on clay, %",
+    "%.0f"
+   ],
+   [
+    "pG",
+    "Grass",
+    "the same on grass, %",
+    "%.0f"
+   ]
+  ],
   "replOVR": 59,
   "sport": "wta",
-  "asof": "2026-11-28T19:19:22Z",
+  "asof": "2026-11-28T19:40:09Z",
   "n": 200,
   "anchors": {
    "r": -1.1786,
@@ -4325,6 +4493,20 @@
   "metric": "RWA",
   "desc": "\u039490",
   "sample": "Maps",
+  "xcols": [
+   [
+    "p6",
+    "6M",
+    "projected RWA in six months if still active",
+    "%+.2f"
+   ],
+   [
+    "rar",
+    "RAR",
+    "rounds above replacement over the last year",
+    "%.0f"
+   ]
+  ],
   "teams": [
    {
     "tm": "vitality",
@@ -5172,7 +5354,7 @@
   },
   "replOVR": 56,
   "sport": "cs2",
-  "asof": "2026-11-28T19:19:22Z",
+  "asof": "2026-11-28T19:40:09Z",
   "n": 400,
   "anchors": {
    "r": -2.91,
@@ -5649,7 +5831,7 @@
     "n": "MIN",
     "ovr": 86,
     "v": 4.084,
-    "np": 16,
+    "np": 17,
     "logo": null,
     "tier": null,
     "top": [
@@ -5676,7 +5858,7 @@
     "n": "POR",
     "ovr": 84,
     "v": 3.447,
-    "np": 16,
+    "np": 17,
     "logo": null,
     "tier": null,
     "top": [
@@ -5703,7 +5885,7 @@
     "n": "CLE",
     "ovr": 83,
     "v": 3.268,
-    "np": 15,
+    "np": 16,
     "logo": null,
     "tier": null,
     "top": [
@@ -5732,7 +5914,7 @@
     "n": "EDM",
     "ovr": 99,
     "v": 29.711,
-    "np": 26,
+    "np": 28,
     "logo": null,
     "tier": null,
     "top": [
@@ -5813,7 +5995,7 @@
     "n": "NJD",
     "ovr": 87,
     "v": 26.355,
-    "np": 25,
+    "np": 26,
     "logo": null,
     "tier": null,
     "top": [
@@ -5867,7 +6049,7 @@
     "n": "CAR",
     "ovr": 87,
     "v": 26.281,
-    "np": 27,
+    "np": 28,
     "logo": null,
     "tier": null,
     "top": [
@@ -5975,7 +6157,7 @@
     "n": "DAL",
     "ovr": 81,
     "v": 24.497,
-    "np": 27,
+    "np": 28,
     "logo": null,
     "tier": null,
     "top": [
@@ -6003,8 +6185,8 @@
     "tm": "BUF",
     "n": "BUF",
     "ovr": 99,
-    "v": 2.022,
-    "np": 44,
+    "v": 1.959,
+    "np": 61,
     "logo": null,
     "tier": null,
     "top": [
@@ -6030,8 +6212,8 @@
     "tm": "DET",
     "n": "DET",
     "ovr": 98,
-    "v": 1.592,
-    "np": 46,
+    "v": 1.538,
+    "np": 63,
     "logo": null,
     "tier": null,
     "top": [
@@ -6057,8 +6239,8 @@
     "tm": "SF",
     "n": "SF",
     "ovr": 94,
-    "v": 0.962,
-    "np": 45,
+    "v": 0.908,
+    "np": 60,
     "logo": null,
     "tier": null,
     "top": [
@@ -6083,9 +6265,9 @@
    {
     "tm": "JAX",
     "n": "JAX",
-    "ovr": 93,
-    "v": 0.76,
-    "np": 45,
+    "ovr": 92,
+    "v": 0.71,
+    "np": 58,
     "logo": null,
     "tier": null,
     "top": [
@@ -6108,38 +6290,11 @@
     "rk": 4
    },
    {
-    "tm": "KC",
-    "n": "KC",
-    "ovr": 92,
-    "v": 0.683,
-    "np": 42,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Nick Bolton",
-      94,
-      "LB"
-     ],
-     [
-      "George Karlaftis III",
-      92,
-      "EDGE"
-     ],
-     [
-      "Nohl Williams",
-      92,
-      "CB"
-     ]
-    ],
-    "rk": 5
-   },
-   {
     "tm": "LA",
     "n": "LA",
     "ovr": 92,
-    "v": 0.661,
-    "np": 46,
+    "v": 0.646,
+    "np": 56,
     "logo": null,
     "tier": null,
     "top": [
@@ -6159,14 +6314,41 @@
       "S"
      ]
     ],
+    "rk": 5
+   },
+   {
+    "tm": "KC",
+    "n": "KC",
+    "ovr": 92,
+    "v": 0.639,
+    "np": 55,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Nick Bolton",
+      94,
+      "LB"
+     ],
+     [
+      "George Karlaftis III",
+      92,
+      "EDGE"
+     ],
+     [
+      "Nohl Williams",
+      92,
+      "CB"
+     ]
+    ],
     "rk": 6
    },
    {
     "tm": "CIN",
     "n": "CIN",
     "ovr": 90,
-    "v": 0.372,
-    "np": 42,
+    "v": 0.352,
+    "np": 51,
     "logo": null,
     "tier": null,
     "top": [
@@ -6189,38 +6371,11 @@
     "rk": 7
    },
    {
-    "tm": "HOU",
-    "n": "HOU",
-    "ovr": 88,
-    "v": 0.048,
-    "np": 46,
-    "logo": null,
-    "tier": null,
-    "top": [
-     [
-      "Will Anderson",
-      99,
-      "EDGE"
-     ],
-     [
-      "Kamari Lassiter",
-      98,
-      "CB"
-     ],
-     [
-      "Derek Stingley Jr.",
-      93,
-      "CB"
-     ]
-    ],
-    "rk": 8
-   },
-   {
     "tm": "SEA",
     "n": "SEA",
     "ovr": 88,
-    "v": 0.044,
-    "np": 43,
+    "v": 0.011,
+    "np": 54,
     "logo": null,
     "tier": null,
     "top": [
@@ -6240,14 +6395,41 @@
       "EDGE"
      ]
     ],
+    "rk": 8
+   },
+   {
+    "tm": "HOU",
+    "n": "HOU",
+    "ovr": 87,
+    "v": -0.038,
+    "np": 57,
+    "logo": null,
+    "tier": null,
+    "top": [
+     [
+      "Will Anderson",
+      99,
+      "EDGE"
+     ],
+     [
+      "Kamari Lassiter",
+      98,
+      "CB"
+     ],
+     [
+      "Derek Stingley Jr.",
+      93,
+      "CB"
+     ]
+    ],
     "rk": 9
    },
    {
     "tm": "DEN",
     "n": "DEN",
     "ovr": 85,
-    "v": -0.465,
-    "np": 45,
+    "v": -0.475,
+    "np": 49,
     "logo": null,
     "tier": null,
     "top": [

@@ -28,8 +28,10 @@
   straight line through the median starter 75 and the mean of each season's best 97, cap 99, floor 20; replacement lands near 70
   (Noah, Nov 28: the line beat two slopes on next-season value, `topend.py`, NBA r .69 to .79; team OVR keeps two slopes). Anchors and weights in
   `data/ovr_fit.json` (`--fit`, from past seasons and `research/ovr_research.json`); rows in `data/ovr/<sport>.json`, board
-  `layouts/shortcodes/ovr.html` (projections > OVR on NBA / NFL / NHL, soccer leaders > OVR, tennis ATP / WTA OVR, CS2 RWA
-  leaders > OVR); process-refresh.yml reruns it. An input ships only through the OVR gate (`scripts/research/ovr_nov28/`):
+  `layouts/shortcodes/ovr.html`, the "overall" board (Noah, Nov 28: leaders > overall on NBA / NFL / NHL / soccer / CS2, tennis ATP /
+  WTA overall; old OVR hashes ALIASed): OVR leftmost and leading its GFX, then the rate and every OVR input and projection (`xcols` /
+  `xc` per sport in ovr.py), R chip for rookies, OUT chip for a player out all season who is on today's injury list (NBA / NHL, from
+  last season's file); process-refresh.yml reruns it. An input ships only through the OVR gate (`scripts/research/ovr_nov28/`):
   better on next-season rate, next-season value r or team R2 at t >= 2, worse on none past 1. Rookie draft-FV prior failed
   (retest `ovr_rookie_fv_prior`); NFL, tennis and CS2 ideas untested (`ovr_nfl_ideas`, `ovr_tennis_cs2_ideas`).
 - Team OVR (`ovrteams.html`, ARK Ranking > team OVR on NBA / NHL / NFL / CS2): player rates weighted by minutes (NFL snaps, CS2 top five

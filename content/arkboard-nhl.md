@@ -14,10 +14,7 @@ cover = "/og/nhl.png"
 {{< wintabs groups="players:leaders,projections,rookies,awards,all-time players,ARKLIST|rosters:depth chart,lines,transactions|games:games,game table|teams:ARK Ranking,units,team builder,all-time|market:payrolls,free agents,contract value" side="true" label="NHL views" >}}
 {{< nhlgames title="games" tab="games" >}}
 {{< nhlgametable title="game table" tab="game table" >}}
-{{< wintabs tab="projections" tabs="projections,OVR" sub="true" label="projections views" >}}
 {{< pctl sport="nhl" icon="hockey" title="projections" tab="projections" >}}
-{{< lazytab tab="OVR" >}}{{< ovr sport="nhl" title="NHL :: OVR" tab="OVR" >}}{{< /lazytab >}}
-{{< /wintabs >}}
 {{< wintabs tab="payrolls" tabs="payrolls,cap space,contracts" sub="true" label="payrolls views" >}}
 {{< lazytab tab="payrolls" >}}{{< payrolls lg="nhl" view="teams" tab="payrolls" >}}{{< /lazytab >}}
 {{< lazytab tab="cap space" >}}{{< payrolls lg="nhl" view="space" tab="cap space" >}}{{< /lazytab >}}
@@ -40,9 +37,10 @@ cover = "/og/nhl.png"
 {{< lazytab tab="transactions" >}}
 {{< transactions sport="nhl" title="transactions" tab="transactions" >}}
 {{< /lazytab >}}
-{{< wintabs tab="leaders" tabs="WAR leaders,goalies" sub="true" label="leaders views" >}}
+{{< wintabs tab="leaders" tabs="WAR leaders,goalies,overall" sub="true" label="leaders views" >}}
 {{< nhlwar title="NHL WAR" tab="WAR leaders" >}}
 {{< nhlgoalies title="goalies" tab="goalies" >}}
+{{< lazytab tab="overall" >}}{{< ovr sport="nhl" title="NHL :: overall" tab="overall" >}}{{< /lazytab >}}
 {{< /wintabs >}}
 {{< wintabs tab="depth chart" tabs="depth chart,backup watch" sub="true" label="depth chart views" >}}
 {{< depthchart sport="nhl" title="depth chart" tab="depth chart" >}}

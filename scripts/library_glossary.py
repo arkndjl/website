@@ -327,7 +327,7 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
       'Every prospect board: CFB, CBB, hockey prospects, soccer prospects, tennis prospects; recruit tabs; MLB boards',
       ['CFB', 'CBB', 'Hockey', 'Soccer', 'Tennis', 'MLB']),
     E('OVR (overall)', 'OVR is a 0-99 grade of a pro player\'s overall skill, read from his sport\'s most predictive rate. It is the pro counterpart of FV.',
-      _ovr(), 'NBA, NFL, NHL projections > OVR; soccer leaders > OVR; tennis ATP / WTA OVR; Counter-Strike RWA leaders > OVR',
+      _ovr(), 'leaders > overall on NBA, NFL, NHL, soccer and Counter-Strike; tennis ATP / WTA overall',
       ['NBA', 'NFL', 'NHL', 'Soccer', 'Tennis', 'CS2']),
     E('Outcome ladder', 'The outcome ladder is the realized result each FV tier stands for, set by how rare it is on each board.',
       ['CFB: the NFL career (All-Pro, Pro Bowl, seasons as a starter), from the 2012-18 drafts.',

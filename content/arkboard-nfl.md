@@ -12,10 +12,7 @@ cover = "/og/nfl.png"
 {{< winpane title="nfl.exe :: 2026" icon="football" sprite="px/hero-football" status="nflverse · PFR AV" class="winpane--art" />}}
 
 {{< wintabs groups="players:leaders,projections,standouts,awards,all-time players,ARKLIST|rosters:depth chart,personnel,transactions|games:games,game table|teams:ARK Ranking,units,team builder,all-time|market:payrolls,free agents,contract value" side="true" label="NFL views" >}}
-{{< wintabs tab="projections" tabs="projections,OVR" sub="true" label="projections views" >}}
 {{< pctl sport="nfl" icon="football" title="projections" tab="projections" >}}
-{{< lazytab tab="OVR" >}}{{< ovr sport="nfl" title="NFL :: OVR" tab="OVR" >}}{{< /lazytab >}}
-{{< /wintabs >}}
 {{< wintabs tab="payrolls" tabs="payrolls,cap space,contracts" sub="true" label="payrolls views" >}}
 {{< lazytab tab="payrolls" >}}{{< payrolls lg="nfl" view="teams" tab="payrolls" >}}{{< /lazytab >}}
 {{< lazytab tab="cap space" >}}{{< payrolls lg="nfl" view="space" tab="cap space" >}}{{< /lazytab >}}
@@ -41,12 +38,13 @@ cover = "/og/nfl.png"
 {{< lazytab tab="transactions" >}}
 {{< transactions sport="nfl" title="transactions" tab="transactions" >}}
 {{< /lazytab >}}
-{{< wintabs tab="leaders" tabs="WAR leaders,QBs,skill players,defenders,specialists" sub="true" label="leaders views" >}}
+{{< wintabs tab="leaders" tabs="WAR leaders,QBs,skill players,defenders,specialists,overall" sub="true" label="leaders views" >}}
 {{< nflwar title="WAR leaders" tab="WAR leaders" >}}
 {{< nflqb title="QBs" tab="QBs" >}}
 {{< nflseason group="skill" title="skill players" tab="skill players" >}}
 {{< nflseason group="defense" title="defenders" tab="defenders" >}}
 {{< streturners sport="nfl" title="specialists" tab="specialists" >}}
+{{< lazytab tab="overall" >}}{{< ovr sport="nfl" title="NFL :: overall" tab="overall" >}}{{< /lazytab >}}
 {{< /wintabs >}}
 {{< wintabs tab="depth chart" tabs="depth chart,backup watch" sub="true" label="depth chart views" >}}
 {{< depthchart sport="nfl" title="depth chart" tab="depth chart" >}}
