@@ -290,9 +290,22 @@ def nhl_build(pars, K):
         inj = injured('nhl')
         rows += [dict(r, out=1) for r in nhl_rows(cur - 1, F) if r['id'] not in have and r['p'].get('toi', 0) >= 500 and nkey(r['p']['n']) in inj]
     rk = set(str(x) for x in (jload(os.path.join(ROOT, 'static', 'data', 'rookies', 'nhl-ids.json'), {}) or {}).get(str(cur), []))
+    # first-year forwards (Noah, Nov 28 2026: "ship it now, it passed"): draft-year FV on top of the OVR inputs, fit on first-year
+    # skaters only (scripts/research/ovr_nov28/firstyear.py: next-season value r .448 to .455, t 2.45), centred so the first-year
+    # average is unchanged: b x (FV - median FV) + flag x (has an FV - the share that do). Defence failed (t -.15); retest
+    # ovr_firstyear_fv_nhl
+    FY = ((jload(os.path.join(ROOT, 'research', 'ovr_research.json'), {}) or {}).get('firstyear') or {}).get('nhlF', {}).get('fv')
+    dfv = {}
+    for se in ((jload(os.path.join(ROOT, 'static', 'data', 'rookies', 'nhl.json'), {}) or {}).get('seasons') or []):
+        if se.get('s') == cur: dfv = {str(x.get('id')): x.get('pfv') for x in se['rows'] if x.get('id') is not None}
+    def fyadj(r):
+        if not FY or r['grp'] != 'F' or r.get('car', 0) >= FY['car'] or str(r['p']['id']) not in dfv: return 0.0
+        v = dfv[str(r['p']['id'])]
+        return (FY['b'] * (v - FY['fvm']) if v is not None else 0.0) + FY['flag'] * ((1.0 if v is not None else 0.0) - FY['share'])
     for r in rows:
         p = r['p']; g = r['grp']; f = K['toi'][g] / 60; KK = K['G'] if g == 'G' and K.get('G') else K
         z = zof(pars[g], r); t = tau(pars[g], r)
+        if z is not None: z += fyadj(r)
         out.append({'n': p['n'], 'id': p['id'], 'tm': p.get('tm'), 'pos': p.get('pos'), 'pg': g,
                     'age': (p['age'] + 1 if r.get('out') else p['age']) if p.get('age') is not None else None,
                     'out': r.get('out'), 'rook': 1 if str(p['id']) in rk else None, 'ovr': gi(z * f, KK), 'lo': gi((z - Z80 * t) * f, KK) if t else None, 'hi': gi((z + Z80 * t) * f, KK) if t else None,
