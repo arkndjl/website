@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-11-28T15:37:32Z",
+ "asof": "2026-11-28T16:36:35Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-11-28T11:40:20Z",
-  "ageH": 4.0,
+  "ageH": 4.9,
   "stale": false
  },
  "picks": [],
@@ -100,7 +100,7 @@
    "mk": "total",
    "side": "under",
    "line": 47.5,
-   "price": -119.0,
+   "price": -121.0,
    "edge": 4.0,
    "x": null,
    "why": "total market off",
@@ -140,6 +140,22 @@
    "tm": 42.7
   },
   {
+   "id": "2026_12_LV_CLE",
+   "sport": "nfl",
+   "kick": "2026-11-30T01:20:00Z",
+   "home": "CLE",
+   "away": "LV",
+   "mk": "total",
+   "side": "over",
+   "line": 38.5,
+   "price": -121.0,
+   "edge": 3.0,
+   "x": null,
+   "why": "total market off",
+   "m": 6.9,
+   "tm": 41.5
+  },
+  {
    "id": "2026_12_SEA_SF",
    "sport": "nfl",
    "kick": "2026-11-29T21:25:00Z",
@@ -170,22 +186,6 @@
    "why": "spread market off",
    "m": 9.3,
    "tm": 41.8
-  },
-  {
-   "id": "2026_12_LV_CLE",
-   "sport": "nfl",
-   "kick": "2026-11-30T01:20:00Z",
-   "home": "CLE",
-   "away": "LV",
-   "mk": "spread",
-   "side": "home",
-   "line": 4.5,
-   "price": -112.0,
-   "edge": 2.4,
-   "x": null,
-   "why": "spread market off",
-   "m": 6.9,
-   "tm": 41.5
   },
   {
    "id": "2026_12_NO_CIN",
@@ -253,7 +253,7 @@
    "mk": "total",
    "side": "under",
    "line": 47.5,
-   "price": -119.0,
+   "price": -121.0,
    "edge": 4.0,
    "ev": null,
    "units": 0.0,
@@ -346,11 +346,11 @@
    "state": "off"
   },
   "2026_12_LV_CLE": {
-   "mk": "spread",
-   "side": "home",
-   "line": 4.5,
-   "price": -112.0,
-   "edge": 2.4,
+   "mk": "total",
+   "side": "over",
+   "line": 38.5,
+   "price": -121.0,
+   "edge": 3.0,
    "ev": null,
    "units": 0.0,
    "home": "CLE",
@@ -422,16 +422,16 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 7109,
+  "snapshots": 7114,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 2781,
+    "clvN": 2783,
     "clvRet": -0.0354,
-    "clvT": -23.59,
+    "clvT": -23.63,
     "clv": 0.25,
     "beat": 0.3,
-    "still": 0.566
+    "still": 0.567
    },
    {
     "when": "6-24h",
@@ -2838,7 +2838,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-28T15:37:32Z",
+ "checked": "2026-11-28T16:36:35Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
