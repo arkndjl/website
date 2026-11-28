@@ -35,7 +35,11 @@ def go(key):
     ofv = E.score(lambda tr: suite.feats(B, live + ['fv']), 'ovr+fv')
     c1 = Engine.compare(ovr, base); c1['pass'] = passes(c1)
     c2 = Engine.compare(ofv, ovr); c2['pass'] = passes(c2)
-    return {'n': len(R), 'seasons': len(E.seasons), 'ovr_vs_pwar': c1, 'fv_on_ovr': c2}
+    X = [[1.0] + suite.feats(B, live + ['fv'])(r) for r in R]
+    beta = suite.wls(X, [r['Y'] for r in R], [E.w(r) for r in R])
+    return {'n': len(R), 'seasons': len(E.seasons), 'ovr_vs_pwar': c1, 'fv_on_ovr': c2,
+            'fv': {'b': round(beta[-2], 6), 'flag': round(beta[-1], 6), 'fvm': fvm, 'car': 300,
+                   'share': round(sum(E.w(r) for r in R if r.get('fv') is not None) / sum(E.w(r) for r in R), 4)}}
 
 
 if __name__ == '__main__':

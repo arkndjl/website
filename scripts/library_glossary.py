@@ -112,6 +112,11 @@ def _ovr():
             if bl:
                 out.append('NFL OVR is half the pooled grade and half the grade within his position, then put on the shared scale by rank. Graded within each position alone, the rate followed next season\'s value at r %s against %s on one scale (t = %.2f, %d of %d seasons), but one scale put only quarterbacks, receivers, backs and tight ends in the top 30. The half blend came out at r %s (t = %.2f against one scale) with %d of them in its top 30, and the best weight held out was .2 at r %s, which is the one scale for practical purposes. Next season\'s value itself rates skill players higher, so any weight that brings the linemen and defenders up pays for it.' % (
                     ('%.3f' % ps['byPos'])[1:], ('%.3f' % ps['pooled'])[1:], ps['t'], ps['wins'], ps['of'], ('%.3f' % bl['r']['0.5'])[1:], bl['t_vs_pooled']['0.5'], bl['mix']['0.5']['skill30'], ('%.3f' % bl['r']['0.2'])[1:]))
+    FYR = (R.get('firstyear') or {})
+    if FYR.get('nhlF') and FYR.get('nhlD'):
+        a, d = FYR['nhlF']['fv_on_ovr'], FYR['nhlD']['fv_on_ovr']
+        out.append('First-year NHL forwards also carry their draft-year FV. Fit on first-year skaters alone, FV on top of the OVR inputs took next-season value r from %s to %s for forwards (t = %.2f) and did nothing for defencemen (t = %.2f), so it is on for forwards only, centred so the first-year average stays where it was.' % (
+            ('%.3f' % a['rBase'])[1:], ('%.3f' % a['r'])[1:], a['tR'], d['tR']))
     TB = R.get('tiebreak') or {}
     if TB.get('nba') and TB.get('nhlF') and TB.get('soccer') and TB.get('nfl'):
         a, f, so, nf = TB['nba'], TB['nhlF'], TB['soccer'], TB['nfl']
