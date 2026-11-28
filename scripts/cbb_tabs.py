@@ -596,6 +596,8 @@ def main():
                       'sub': (s.get('cls') or '') + ' · stays', 'slot': None, 'cons': s.get('cons'), 'ret': r1((1 - (s.get('declare') or 0)) * 100, 0), 'fv': r.get('fv'), **dect_of(s, age(r) + 0.7 if r and age(r) is not None else None),      # board age is at the season's start
                       
                       'nbaP': r1(r['nbaP'] * 100, 0) if r.get('nbaP') is not None else None, 'xbpm': r.get('xbpm'), 'rng': '', 'conv': None})
+    seasons = [{'s': SEASON, 'l': '2027 draft', 'rows': drows}] + past_drafts(esp)
+    for se in seasons: drk(se['rows'])
     write('draft', {
         'title': 'draft board', 'key': 'slot',
         'def': 'past drafts: the board in draft week. FV = draft-day grade (scripts/cbb_draftday.py: season just played + the June boards; '
@@ -605,6 +607,7 @@ def main():
                   ['out', 'Out', 'what he became: NBA career on the FV scale']],
         'cols': [col('slot', 'Mock', 'predictive mock pick (consensus + model, Tankathon order)', 'i', 1, 1),
                  col('cons', 'Cons', f"consensus rank: median on {M['boards']} 2027 boards; past drafts, ESPN and NBADraft.net final boards", 'i', 1, 1),
+                 col('drk', 'Δ Rk', 'consensus rank minus ARK rank by FV, both counted among the players in the season with a consensus rank (FV ties in consensus order); + = ARK ranks him higher', 'd', 1),
                  col('rng', '80%', '80% range of his pick across 2,000 simulated drafts', 's', 0), col('conv', 'Conv', 'conviction mock pick', 'i', 1, 1),
                  col('ret', 'Ret%', 'chance he returns to school instead of entering the 2027 draft (1 - declare model; seniors and internationals 0)', 'p'), col('dect', 'DECT', "DECT = declare, even, college or transfer: the one worth most to him. college = what his school would pay next season (xNIL x the school's pay per market dollar) + the same draft value a year older, transfer = the same on xNIL (the open market), declare = rookie deal + later earnings over the pick spread, each as the sure amount he would trade the gamble for, $ at this season's cap. Even = the top two are inside the model's error. college players with a year left. hover: the edges", 'dect'),
                  col('fv', 'FV', 'FV now', 'i'),
@@ -613,7 +616,7 @@ def main():
                  col('role', 'Career', 'NBA career: peak XPM and role', 's', 0)],
         'pre': {'l': 'Pick', 't': 'actual NBA pick (UDFA: undrafted)'},
         'pos': ['G', 'F', 'C'],
-        'seasons': [{'s': SEASON, 'l': '2027 draft', 'rows': drows}] + past_drafts(esp)})
+        'seasons': seasons})
 
     # ---- portal: D-I transfers into this season, last season's production against their new grade
     last_by = {l['pid']: l for l in F['lines']}
@@ -723,6 +726,16 @@ def clean(x):
     if isinstance(x, dict): return {k: clean(v) for k, v in x.items()}
     if isinstance(x, list): return [clean(v) for v in x]
     return x
+
+
+def drk(rows):
+    """Δ Rk: consensus order minus ARK order by FV (ties in consensus order), both among the rows with a consensus rank"""
+    cr = [r for r in rows if r.get('cons') is not None]
+    by_c = sorted(cr, key=lambda r: r['cons'])
+    ark = sorted(by_c, key=lambda r: -(r.get('fv') or 0))
+    pos = {id(r): i for i, r in enumerate(ark)}
+    for i, r in enumerate(by_c): r['drk'] = i - pos[id(r)]
+    for r in rows: r.setdefault('drk', None)
 
 
 def past_drafts(esp):

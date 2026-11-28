@@ -198,6 +198,7 @@
       delta: td('cfb__delta cfb__now', delta),
       stat: td('cfb__num cfb__now', statOf(r) == null ? dim : '<span title="' + esc(statLabel(r)) + ' ' + f1(rawStat(r)) + ' → ' + statOf(r) + ' (100 = average ' + r.pos + ', 25 = one SD)' + (r.snaps ? ' · ' + r.snaps + ' snaps' : '') + '">' + statOf(r) + '</span>'),
       cons: td('cfb__num cfb__now', r.cons == null ? dim : '<span title="#' + r.consRk + ' on the consensus board · ' + r.consN + ' of 10 boards">' + f1(r.cons) + '</span>'),
+      drk: td('cfb__num cfb__now', r.dRk == null ? dim : r.dRk > 0 ? '<span class="cfb__up">+' + r.dRk + '</span>' : r.dRk < 0 ? '<span class="cfb__down">−' + (-r.dRk) + '</span>' : '<span class="cfb__dim">0</span>'),
       draft: td('cfb__num cfb__now', r.draftP == null ? dim : r.draftP < 0.005 ? '<span class="cfb__dim">&lt;1%</span>' : Math.min(99, Math.round(r.draftP * 100)) + '%'),
       ret: td('cfb__num cfb__now', r.retP == null ? dim : r.retP < 0.005 ? '<span class="cfb__dim">&lt;1%</span>' : Math.min(99, Math.round(r.retP * 100)) + '%'),
       dect: td('cfb__num cfb__now', r.dect == null ? dim : (function (o) { var L = { D: 'Declare', E: 'Even', C: 'College', T: 'Transfer' }, m = function (v) { return '$' + Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0) + 'M'; }, l = o.dectL || 'E', s = o.dectT != null && o.dectT > 0 ? 'transfer' : 'college', t = []; if (l === 'E' && o.dectP) t.push('even: ' + o.dectP.split('').map(function (k) { return L[k].toLowerCase(); }).join(' / ')); t.push('risk-adjusted: ' + (o.dect > 0 ? s + ' +' : 'declare +') + m(o.dect) + (o.dect > 0 ? ' over declaring' : ' over ' + s)); if (o.dectM != null) t.push('on average: ' + (o.dectM > 0 ? s : 'declare') + ' +' + m(o.dectM)); if (o.dectT != null) t.push('transfer ' + (o.dectT >= 0 ? '+' : '-') + m(o.dectT) + ' on college'); if (o.dectD != null) t.push('declaring is worth ' + m(o.dectD) + ' for sure'); if (o.snapShare != null && o.snapShare < 0.5) t.push('plays ' + Math.round(o.snapShare * 100) + '% of snaps'); else if (o.dectS != null && o.dectS < 50) t.push('plays ' + o.dectS + '% of minutes'); return '<span class="cfb__dect cfb__dect--' + l.toLowerCase() + '" title="' + t.join(' · ') + '">' + L[l] + '</span>'; })(r)),
@@ -295,7 +296,7 @@
     delta: function (r) { return typeof r.delta === 'number' ? r.delta : null; }, pos: function (r) { return r.pos + String(r.ovr || 999999).padStart(6, '0'); },   // position, then FV order in it (the rank shown counts FBS and FCS together)
     team: function (r) { return r.team; }, cls: function (r) { return r.elig; },
     age: function (r) { return r.age != null ? r.age : r.ageEst; }, ht: function (r) { return inches(r.ht) || null; }, mht: function (r) { return r.mz ? r.mz[0] : null; },
-    cons: function (r) { return r.cons; }, stat: statOf, xnil: function (r) { return r.xnil; }, ynil: function (r) { return r.ynil; }, znil: function (r) { return r.znil; },
+    cons: function (r) { return r.cons; }, drk: function (r) { return r.dRk; }, stat: statOf, xnil: function (r) { return r.xnil; }, ynil: function (r) { return r.ynil; }, znil: function (r) { return r.znil; },
     up: function (r) { return r.up; }, draft: function (r) { return r.draftP; }, ret: function (r) { return r.retP; }, dect: function (r) { return r.dect; }, xfer: function (r) { return r.transferP; },
     snaps: function (r) { return r.snapShare != null ? r.snapShare : null; }, war: function (r) { return r.war; }, waa: function (r) { return r.waa; }, waafs: waaFs, xv: function (r) { return r.xv; },
   };
@@ -319,6 +320,10 @@
     var byWar = function (a, b) { return wa(b) - wa(a) || (b.waa == null ? -99 : b.waa) - (a.waa == null ? -99 : a.waa) || a.ovr - b.ovr; };
     // the NIL board (Nov 5 2026, as CBB's NIL tab): ranks by xNIL, FV breaks ties
     var byNil = function (a, b) { return (b.xnil || 0) - (a.xnil || 0) || a.ovr - b.ovr; };
+    // Δ Rk (draft board): consensus order minus FV order, both among the players here with a consensus rank
+    if (opt.draft) { var cr = recs.filter(function (r) { return r.cons != null; });
+      cr.slice().sort(function (a, b) { return a.ovr - b.ovr; }).forEach(function (r, i) { r.arkC = i + 1; });
+      cr.slice().sort(function (a, b) { return a.cons - b.cons || (a.consRk || 0) - (b.consRk || 0) || a.ovr - b.ovr; }).forEach(function (r, i) { r.dRk = i + 1 - r.arkC; }); }
     if (opt.rankBy === 'war') recs.sort(byWar);
     if (opt.rankBy === 'nil') recs.sort(byNil);
     // archetype list for the "type" filter, from the players on this board
