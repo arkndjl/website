@@ -141,6 +141,8 @@
   `month = "YYYY-MM"`, listed by ARKLOG > updates. It covers every section of the site that month: models and metrics,
   features, bug fixes, 1NT, ST. CLAIRE, videos and articles released, social data, site data, with site screenshots and
   charts. Start from `python3 scripts/arklog.py --month YYYY-MM`.
+- Keep outlining the month's PROCESS article after everything that is done, added or tested (Noah, Nov 28), in his voice:
+  academic blended with personal, a casual essay, run-ons and Oxford commas allowed (docs/rules/copy-voice.md).
 - GFX: log row card (`buildLog`), scoreboard (`buildBoard`), sport sheet (`buildSheet`) in `assets/js/gfx.js`.
 
 ## Voice (ARKLOG, articles, Process)

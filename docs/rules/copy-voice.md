@@ -38,6 +38,9 @@
   `month = "YYYY-MM"`, tags always include `process` and `arklog`.
 - Covers every section that month (models and metrics, features, bug fixes, 1NT, ST. CLAIRE, videos and articles,
   social data, site data) with site screenshots and charts. Leaves out copy cleanups.
+- Keep outlining the month's PROCESS article as the work happens (Noah, Nov 28): after anything is done, added or tested,
+  add it to the running outline with its numbers and PR, in Noah's voice. Style: academic blended with personal, a casual
+  essay; run-on sentences and Oxford commas allowed; nothing invented; no LLM phrasing or formatting, marketing, taglines or blurbs.
 - The same batch refreshes the résumé on `/about/` (eephus.io and arkndjl.net panes, jobs, numbers from
   `data/arklog.json`) and these rule files.
 
