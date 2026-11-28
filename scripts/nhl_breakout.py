@@ -89,7 +89,7 @@ def season(S, fresh=False):
     raw = pull(S, fresh)
     wf = war_file(S) or {}
     W = {str(p['id']): p for p in wf.get('players', []) if p.get('grp') != 'G'}
-    gmax = min(82, wf.get('games') or 82)
+    gmax = min(D.season_len(S), wf.get('games') or D.season_len(S))   # 84 from 2026-27
     P = {}
     for pid, r in raw.items():
         gp, sec = r.get('gamesPlayed') or 0, r.get('timeOnIce') or 0

@@ -71,6 +71,14 @@ def current_season(today=None):
     return d.year + 1 if d.month >= 8 else d.year
 
 
+SHORT = {2013: 48, 2020: 70, 2021: 56}      # lockout and pandemic seasons (games a team, as played)
+
+
+def season_len(S):
+    """regular-season games a team: 84 from 2026-27 (the 2025 CBA), 82 before, the short seasons as played"""
+    return SHORT.get(S) or (84 if S >= 2027 else 82)
+
+
 def sid(S):
     return f'{S - 1}{S}'
 

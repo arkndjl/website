@@ -125,7 +125,7 @@
   function render() {
     if (!data) return;
     var e = bar.elements, q = e.q.value.trim().toLowerCase(), team = e.team.value, key = KEY[side],
-        gp = Math.min(data.games, ({ 2013: 48, 2020: 70, 2021: 56 })[data.season] || 82), qual = Math.round(400 * gp / 82), mp = e.mp.value === '' ? qual : +e.mp.value,
+        gp = Math.min(data.games, ({ 2013: 48, 2020: 70, 2021: 56 })[data.season] || (data.season >= 2027 ? 84 : 82)), qual = Math.round(400 * gp / 82), mp = e.mp.value === '' ? qual : +e.mp.value,
         ag = e.age.value.split('-'), amin = ag[0] ? +ag[0] : -Infinity, amax = ag.length > 1 && ag[1] ? +ag[1] : Infinity;
     data.players.forEach(function (p) { if (p.g60 === undefined) p.g60 = p.toi && p.gar != null ? p.gar / p.toi * 60 : null; });
     var list = data.players.filter(function (p) {
@@ -191,7 +191,7 @@
     count.textContent = (q ? list.length + ' of ' : '') + shown + ' players' + (e.mp.value === '' ? ' · ' + qual + '+ min' : '');
     pager.hidden = pages < 2; pageEl.textContent = page + 1; pagesEl.textContent = pages;
     var t = new Date(data.asof);
-    var gpn = Math.min(data.games, ({ 2013: 48, 2020: 70, 2021: 56 })[data.season] || 82); asof.textContent = data.label + ' · ' + gpn + (gpn === 1 ? ' game' : ' games') + ' · updated ' + MON[t.getUTCMonth()] + ' ' + t.getUTCDate() + ', ' + t.getUTCFullYear(); if (window.__arkFreshSet) window.__arkFreshSet(asof, data.asof, 'nhl', bar.elements.season.value === win.dataset.cur);
+    var gpn = Math.min(data.games, ({ 2013: 48, 2020: 70, 2021: 56 })[data.season] || (data.season >= 2027 ? 84 : 82)); asof.textContent = data.label + ' · ' + gpn + (gpn === 1 ? ' game' : ' games') + ' · updated ' + MON[t.getUTCMonth()] + ' ' + t.getUTCDate() + ', ' + t.getUTCFullYear(); if (window.__arkFreshSet) window.__arkFreshSet(asof, data.asof, 'nhl', bar.elements.season.value === win.dataset.cur);
     ths.forEach(function (th) { th.removeAttribute('aria-sort'); th.classList.toggle('is-key', th.dataset.sort === key); if (th.dataset.sort === sortKey || sortKey === 'rk' && th.dataset.sort === key) th.setAttribute('aria-sort', (dir > 0) === (th.dataset.sort === 'rk') ? 'ascending' : 'descending'); });
   }
   // the season's teams, keeping the pick when the team still exists
