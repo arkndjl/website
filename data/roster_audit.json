@@ -1,5 +1,5 @@
 {
- "asof": "2026-11-28T16:35Z",
+ "asof": "2026-11-28T16:49Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -4465,7 +4465,7 @@
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
-     "flags": 1,
+     "flags": 2,
      "rows": 640
     },
     "static/data/lines/nhl.json": {
@@ -4486,6 +4486,24 @@
     }
    },
    "flags": [
+    {
+     "d": "2026-11-28",
+     "field": "depth",
+     "file": "static/data/depth/nhl.json",
+     "flag": "minors",
+     "head": "Returned to AHL",
+     "kind": "down",
+     "move": {
+      "d": "2026-11-28",
+      "head": "Returned to AHL",
+      "kind": "down"
+     },
+     "pid": "6960",
+     "player": "Nico Myatovic",
+     "pos": "LW",
+     "rotowire": "ANA",
+     "site": "ANA"
+    },
     {
      "d": "2026-11-28",
      "field": "depth",
