@@ -284,8 +284,9 @@ def ovr():
         d = J(f'data/ovr/{sp}.json')
         top = sorted((p for p in d['rows'] if p.get('ovr') is not None and not p.get('out')), key=lambda p: (-p['ovr'], -(p.get('z') or 0)))[:3]
         rows += [[p['n'], lab[sp], p.get('tm') or '', p['ovr'], None,
-                  f"/img/{sp}/{str(p['tm']).split('/')[0].lower()}.png" if p.get('tm') else None] for p in top]
-    rows.sort(key=lambda r: -r[3])
+                  f"/img/{sp}/{str(p['tm']).split('/')[0].lower()}.png" if p.get('tm') else None, i] for i, p in enumerate(top)]
+    rows.sort(key=lambda r: (r[6], -r[3]))     # each league's best first, then the second best of each, so every league shows
+    rows = [r[:6] for r in rows]
     return {
         'stands': 'overall · 0-99 · pro players',
         'sp': ['NBA', 'NFL', 'NHL'],
