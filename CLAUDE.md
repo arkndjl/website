@@ -102,12 +102,16 @@
   words from the interview (`card` in research/philosophy.json), no taglines. The head window is `procview.html`: the animated pixel
   monitor and the Philosophy tab sprites are drawn by `scripts/process_art.py`, and `assets/js/lowpoly.js` renders a low-poly model
   for the open group (ARKLOG = 3D bars of every test by sport and verdict).
-- Side strip (Nov 28): Overview | Philosophy | ARKLOG (`ARKLOG` in library_build.py) | Metrics (FV, FV scales, player value, player odds) | Models (team ratings,
-  game models, drafts and mocks, testing) | Research | Data (data sources, data and names, abbreviations). The page is written by
+- Side strip (Nov 28): Overview | By sport (cfb, nfl, cbb, nba, hockey, soccer, tennis, cs2) | Philosophy | ARKLOG (`ARKLOG` in library_build.py) | Metrics (FV, FV scales, player value, player odds) | Models (team ratings,
+  game models, drafts and mocks, testing) | Research (all studies, <group> studies) | Data (data sources, data and names, abbreviations). The page is written by
   `scripts/library_build.py` from `data/library.json`; rerun it rather than hand-editing. A new glossary section goes in SIDE
   and GLOSS_TAB there; the gate terms (held out, walk-forward, ship gate, ledger) are moved into "testing" by METHOD.
-  Overview (`procover.html`) and the sport sheets (`procsports.html`) read `data/library.json` "overview"; the charts in a
+  Overview (`procover.html`) reads `data/library.json` "overview"; the charts in a
   term's window are drawn from its GFX card data (`entry_charts`). Nothing on the page is typed in.
+- By sport (Noah, Nov 28): one page a sport (`procsport.html`, `bysport` in library_build.py -> data/library.json "bysport"): how
+  that sport's value metrics, projection, OVR, FV, market and game models are built, in Noah's voice (`research/bysport.json`, each
+  section linking its glossary terms, no fit numbers typed), then the sport sheet (`#sheet-<sport>`) and its ARKLOG tests (tally by
+  area, latest twelve). New model or metric for a sport: add its term to that sport's links. `/process/#hockey` is the NHL page.
 - Glossary numbers are read from the live fit files in `scripts/library_glossary.py` (never typed in), and
   `.github/workflows/process-refresh.yml` reruns the scripts after every board/refit workflow (Noah, Nov 19: always auto-refresh).
 - Glossary GFX cards: every term window has a GFX card button (`assets/js/gfx.js` buildTerm, link `arkndjl.net/process#g-<term>`).
