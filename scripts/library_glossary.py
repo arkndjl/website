@@ -372,7 +372,7 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
       'Player dropdowns (outlook), fvd column', ['CFB', 'CBB', 'Hockey', 'Soccer', 'Tennis']),
     E('Tier chances (NBA%, NHL%, Top%, Reg%, Star%)', 'The chance a player reaches a set outcome tier.',
       ['CBB NBA% is the chance he plays in the NBA, the first rung of the FV model.',
-       'Hockey NHL% is the chance of 40+ (top 45 of a class), and Reg% is 50+ (an NHL regular, top 20 of a class).',
+       'Hockey NHL% is the chance of 40+ (top 45 of a class), Reg% is 50+ (an NHL regular, top 20 of a class) and Star% is 60+ (top 5 of a class, a peak of 2.3 pWAR a season or more).',
        'Soccer Top% is 40+ (a top-flight regular, top 250 of a birth year at the position), Reg% is 50+ (top 90) and Star% is 60+ (top 20).'],
       'Board columns: CBB, hockey prospects, soccer prospects', ['CBB', 'Hockey', 'Soccer']),
     E('+ (young for the grade)', 'A + marks a player whose odds of becoming a star beat those of a player 2.5 FV higher, because of his age.',
