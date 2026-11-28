@@ -1,0 +1,25 @@
+{{- /* OVR for a board's own rows (Noah, Nov 28 2026: an OVR column on every pro player board, after the lead metrics):
+       window.__arkOvr(sp) -> Promise of get(name, team) -> [ovr, pct] or null, from static/data/ovr/<sp>.json (scripts/ovr.py).
+       Names through the shared matcher (namekey.html); a name on two teams needs the team. Once per page. */ -}}
+{{ partial "namekey.html" . }}
+{{- if not (.Page.Store.Get "ovrjs") }}{{ .Page.Store.Set "ovrjs" true -}}
+<script>
+window.__arkOvr = window.__arkOvr || (function () {
+  var C = {}, ROOT = {{ "data/ovr/" | relURL }};
+  return function (sp) {
+    if (C[sp]) return C[sp];
+    return (C[sp] = fetch(ROOT + sp + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) {
+      var by = {}, all = d && d.p ? d.p.map(function (p) { return p[2]; }).sort(function (a, b) { return a - b; }) : [];
+      var K = function (n) { return window.arkName ? window.arkName.key(n) : String(n || '').toLowerCase(); };
+      (d && d.p || []).forEach(function (p) { var k = K(p[0]); (by[k] = by[k] || []).push(p); });
+      function pct(v) { var lo = 0; while (lo < all.length && all[lo] < v) lo++; return all.length ? Math.round(100 * lo / all.length) : null; }
+      return function (name, team) {
+        var h = by[K(name)]; if (!h) return null;
+        var tm = String(team || '').split('/').pop().trim().toUpperCase(), x = h.length > 1 ? h.filter(function (p) { return String(p[1] || '').toUpperCase() === tm; })[0] : h[0];
+        return x ? [x[2], pct(x[2])] : null;
+      };
+    }));
+  };
+})();
+</script>
+{{- end }}

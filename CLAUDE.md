@@ -35,13 +35,19 @@
 - Team OVR (`ovrteams.html`, ARK Ranking > team OVR on NBA / NHL / NFL / CS2): player rates weighted by minutes (NFL snaps, CS2 top five
   by maps) on the same points (replacement roster 60, median team 75, best team 97); minutes beat prior minutes, depth slots and equal
   weights held out (`scripts/research/ovr_nov28/team.py`, NBA R2 .699, NHL .522).
-- Cards: `static/data/ovr/<sport>.json` (written by ovr.py) puts an OVR tile on every pro player card (`pcOvr` in gfx.js) and team
+- Cards: `static/data/ovr/<sport>.json` (written by ovr.py) puts an OVR tile on pro player cards in a predictive context (`pcOvr` in gfx.js) and team
   OVR in the team card's line, with OVR beside each key player (`teamOvr`; ESPN short keys in its AL map).
 - OVR as a team-model input failed (NBA identical to pXPM, NHL t .92; `team.py --input`) and as an FV anchor (draft FV ranks
   third-season OVR below the pre-draft rank, t -3.94; `fv_anchor.py`): retests `ovr_team_input`, `ovr_fv_anchor`, `ovr_nhl_shrink_pwar`.
 - Round 2 (`round2.py`, Nov 28): minutes a game (`role`) shipped NBA + NHL F, age x rate (`ageP`) NBA; `research_par` in ovr.py reads
   round2's beta when it shipped. NFL stays one scale across positions (`scripts/research/nfl_poscredit_nov28/`, per-group slopes
   t -.25; RB slope -1.68 vs 2.09 pooled, retest `nfl_rb_credit`).
+- NFL OVR is position-scaled (Noah, Nov 28): the same line within each position (median qualified starter 75, top three 97; K / P / LS on
+  the one scale; `o1` keeps the one-scale grade). It lost held out (next-season value r .395 to .324, t -5.65, `posscale.py`) and shipped
+  on his call (retest `nfl_ovr_posscale`); team OVR stays on the raw rate.
+- Placement (Noah, Nov 28): an OVR column on every pro player board after the lead metrics (`ovrjs.html` for JS boards, `ovrmap.html`
+  for Hugo ones) and team OVR on each ARK Ranking (`ovrteammap.html`); on player cards the OVR tile shows only in a predictive context
+  (projection / OVR tab or a predictive sort, `pcPredCtx` in gfx.js). Explainer card: `ovr()` in `scripts/glossary_gfx.py`.
 
 ## ARKLIBRARY (content/arklibrary.md)
 

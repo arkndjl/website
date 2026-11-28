@@ -2,6 +2,7 @@
        average team on neutral ice (the game model's Elo, xG rating and lineup value, at the margin weights in
        data/nhl_games_fit.json mcoef), its win chance against an average team, the xG attack and defence it's built on, the
        goalie it starts most, and the season-odds headline numbers. */ -}}
+{{- $tom := partialCached "ovrteammap.html" "nhl" "nhl" }}
 {{- with site.Data.nhl_games -}}
 {{- $mvFrom := .mvFrom -}}
 {{- $proj := partial "projsum.html" (dict "sport" "nhl" "k" "war") -}}
@@ -20,6 +21,7 @@
     <th title="Elo (1505 average)">Elo</th>
     <th title="display only, not part of the rating: the team's players' rest-of-season WAR, median projection (projections tab), summed">Proj</th>
     <th title="display only, not part of the rating: WAR a full season of the players on the team's injury list now, summed (replacement level and below count 0)">Out</th>
+    <th title="team OVR: the players' OVR weighted by ice time, replacement roster 60, median team 75, best team 97 (ARK Ranking > team OVR)">OVR</th>
     <th title="xPts = points so far + mean simulated points, games left">xPts</th>
     <th title="P(playoffs)">Playoff</th>
     <th title="P(Stanley Cup)">Cup</th>
@@ -40,6 +42,7 @@
     <td class="cfb__num">{{ .elo }}</td>
     <td class="cfb__num cfb__dim">{{ with index $proj .t }}{{ partial "num.html" (slice "%.1f" (float .)) }}{{ else }}—{{ end }}</td>
     <td class="cfb__num cfb__dim">{{ if ne .warOut nil }}{{ partial "num.html" (slice "%.1f" (float .warOut)) }}{{ else }}—{{ end }}</td>
+    <td class="cfb__num" data-v="{{ with index $tom .t }}{{ index . 0 }}{{ else }}0{{ end }}">{{ with index $tom .t }}{{ index . 0 }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     <td class="cfb__num">{{ partial "num.html" (slice "%.1f" (float .xpts)) }}</td>
     <td class="cfb__num" data-v="{{ .playoff }}">{{ partial "num.html" (slice "%.0f" (float (mul .playoff 100))) }}%</td>
     <td class="cfb__num" data-v="{{ .cup }}">{{ if lt .cup 0.005 }}<span class="cfb__dim">&lt;1%</span>{{ else }}{{ partial "num.html" (slice "%.0f" (float (mul .cup 100))) }}%{{ end }}</td>

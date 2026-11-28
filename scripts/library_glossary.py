@@ -89,7 +89,10 @@ def _ovr():
     PC = ld('research/nfl_poscredit.json')
     if PC:
         sl = PC['slopes']
-        out.append('NFL OVR is on one scale for every position. A slope for each position group on next season\'s team margin did not beat one slope for all of them (t = %.2f, %d of %d seasons). The running back slope came out at %.2f (standard error %.2f) against %.2f for all groups together, which says the board may give backs credit that belongs to the line, but a running back slope of its own did not pass either (t = %.2f, %d of %d seasons).' % (
+        ps = PC.get('posScale')
+        if ps:
+            out.append('NFL OVR is graded within each position: the median qualified starter at a position is 75 and its top three average 97, and kickers, punters and long snappers stay on one scale. This lost held out. Graded within the position, the rate followed next season\'s value at r %.3f against %.3f on one scale (t = %.2f, %d of %d seasons), and it ships because the one scale put only skill players at the top. Team OVR still reads the raw rate.' % (ps['byPos'], ps['pooled'], ps['t'], ps['wins'], ps['of']))
+        out.append('On team margin, one slope held. A slope for each position group on next season\'s team margin did not beat one slope for all of them (t = %.2f, %d of %d seasons). The running back slope came out at %.2f (standard error %.2f) against %.2f for all groups together, which says the board may give backs credit that belongs to the line, but a running back slope of its own did not pass either (t = %.2f, %d of %d seasons).' % (
             PC['tSplit'], PC['wins'], PC['of'], sl['RB']['b'], sl['RB']['se'], PC['pooledSlope'], PC['tRB'], PC['winsRB'], PC['of']))
     return out
 _PE = ld('research/payroll_efficiency.json')                 # payroll efficiency held out (scripts/research/payrolls_nov28/test.py)

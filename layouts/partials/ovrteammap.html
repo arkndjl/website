@@ -1,0 +1,6 @@
+{{- /* team code (and lower-case name) -> [team OVR, rank] for one sport, from data/ovr.json (scripts/ovr.py team_rows), with the
+       ESPN short codes the NBA power board uses (SA, NY, GS ...); partialCached "ovrteammap.html" "nba" "nba". */ -}}
+{{- $s := newScratch }}{{ $s.Set "m" dict -}}
+{{- $al := dict "SAS" "SA" "NYK" "NY" "GSW" "GS" "NOP" "NO" "PHO" "PHX" "BRK" "BKN" "CHO" "CHA" "UTA" "UTAH" "WAS" "WSH" -}}
+{{- with index (site.Data.ovr | default dict) . }}{{ range .teams }}{{ $v := slice .ovr .rk }}{{ $s.SetInMap "m" .tm $v }}{{ $s.SetInMap "m" (lower .n) $v }}{{ with index $al .tm }}{{ $s.SetInMap "m" . $v }}{{ end }}{{ end }}{{ end -}}
+{{- return ($s.Get "m") -}}
