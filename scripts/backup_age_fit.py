@@ -144,9 +144,9 @@ def soccer_fit(S, sage):
                 gs, s = min(((g(x['p']), x) for x in L[:n]), key=lambda t: t[0])
                 for b in L[n:3 * n]:
                     gb = g(b['p'])
-                    if use(b) < 270 or gb <= gs or b.get('pg90') is None or s.get('pg90') is None:
+                    if use(b) < 270 or gb <= gs or b.get('pg0', b.get('pg90')) is None or s.get('pg0', s.get('pg90')) is None:
                         continue
-                    rows.append((y, gb - gs, sage(s, y) - sage(b, y), f(b['p']) - f(s['p']), b['pg90'] - s['pg90']))
+                    rows.append((y, gb - gs, sage(s, y) - sage(b, y), f(b['p']) - f(s['p']), b.get('pg0', b['pg90']) - s.get('pg0', s['pg90'])))   # the raw Marcel rate the fit was built on
     P = np.array(rows, float)
     ys = sorted(set(P[:, 0].astype(int)))
     e0, e1 = [], []

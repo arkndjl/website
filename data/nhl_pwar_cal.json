@@ -14,24 +14,55 @@
  },
  "groups": {
   "F": {
-   "form": "bage",
+   "form": "cols",
+   "cols": [
+    "c_evf",
+    "c_eva",
+    "c_a1",
+    "c_a2",
+    "c_g",
+    "c_ixg",
+    "c_pp",
+    "c_pk",
+    "c_pen",
+    "sh",
+    "pm",
+    "A",
+    "A2"
+   ],
    "c": [
-    -0.02069,
-    0.45933,
-    0.78872,
-    -0.00294,
-    0.00011
+    0.001089,
+    0.014955,
+    -0.002544,
+    0.034479,
+    0.035292,
+    -0.011041,
+    0.048936,
+    0.006568,
+    -0.007199,
+    0.015827,
+    -0.029944,
+    0.698516,
+    -0.002694,
+    8.5e-05
    ]
   },
   "D": {
-   "form": "bage",
+   "form": "cols",
+   "cols": [
+    "pw",
+    "pm",
+    "A",
+    "A2"
+   ],
    "c": [
-    -0.00868,
-    0.40015,
-    0.62061,
-    -0.00139,
-    5e-05
-   ]
+    -0.013903,
+    0.396014,
+    0.860105,
+    -0.001401,
+    5.2e-05
+   ],
+   "K": 3200.0
   },
   "G": {
    "form": "cal",
@@ -41,5 +72,5 @@
    ]
   }
  },
- "note": "scripts/research/nhl_pwar_nov28/test.py; pWAR a 60 = c . X(form), x TOI / 60"
+ "note": "scripts/research/nhl_pwar_nov28/test.py, round 2 scripts/research/pwar_nov28/nhl.py; pWAR a 60 = c . X(form or cols), x TOI / 60"
 }
