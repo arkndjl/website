@@ -1538,7 +1538,7 @@
    "ar": "players",
    "kind": "retest",
    "how": "hand",
-   "was": "Nov 28: failed; right calls NBA 0.679 to 0.672 beside (t -1.09, 1 of 6 seasons), 0.663 in place (t -1.85); NHL 0.622 to 0.618 (t -0.58), 0.611 in place (t -1.49); NFL not run (no pXP/60 before 2023)",
+   "was": "Nov 28: failed; right calls NBA 0.679 to 0.672 beside (t -1.09, 1 of 6 seasons), 0.663 in place (t -1.85); NHL 0.622 to 0.618 (t -0.58), 0.611 in place (t -1.49); NFL not run (no pXP/60 before 2023); Nov 28 rerun on the round 3 OVR: unchanged (NBA t -1.09, NHL t -0.58)",
    "after": "nba:champ:2027",
    "lag": 30,
    "trigger": "one more full season in each payroll panel; NFL once pXP/60 files reach a verdict season (s + 3 seen)",
@@ -1724,7 +1724,7 @@
    "ar": "teams",
    "kind": "retest",
    "how": "hand",
-   "was": "Nov 28: NBA R2 0.6991 to 0.6992 (t 0.25; OVR is a straight line in pXPM there, so nothing to add), NHL 0.5172 to 0.5216 (t 0.92, 6 of 13 seasons)",
+   "was": "Nov 28: NBA R2 0.6991 to 0.6992 (t 0.25; OVR is a straight line in pXPM there, so nothing to add), NHL 0.5172 to 0.5216 (t 0.92, 6 of 13 seasons); Nov 28 rerun on the round 3 OVR: NBA 0.6991 to 0.7022 (t 1.17), NHL 0.5172 to 0.5233 (t 1.18), still short",
    "after": "nhl:champ:2027",
    "lag": 14,
    "est": 1,
@@ -1742,7 +1742,7 @@
    "ar": "players",
    "kind": "retest",
    "how": "hand",
-   "was": "Nov 28: FV on file for 2011-2024 rookies ranks third-season OVR at Spearman 0.23, the pre-draft rank at 0.42 on the same rows (t -3.94, FV ahead in 2 of 14 classes); not used as an anchor",
+   "was": "Nov 28: FV on file for 2011-2024 rookies ranks third-season OVR at Spearman 0.23, the pre-draft rank at 0.42 on the same rows (t -3.94, FV ahead in 2 of 14 classes); not used as an anchor; Nov 28 rerun on the round 3 OVR: unchanged, t -3.94",
    "after": "nba:champ:2027",
    "lag": 14,
    "est": 1,
@@ -1872,6 +1872,24 @@
    "trigger": "the hockey 2020 class matures after 2026-27 (more 60+ outcomes)",
    "gate": "class-out log loss t >= 2, 2/3 of classes, forward and top-64 better",
    "run_hint": "python3 scripts/research/hockey_star_nov28/test.py"
+  },
+  {
+   "key": "payroll_ovr_value",
+   "t": "Payroll Surplus with each player's value read from his OVR rate (OVR z above replacement x minutes) in place of this season's descriptive value, on next season's win%",
+   "sp": [
+    "NBA",
+    "NHL"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Nov 28: OVR surplus against the live surplus NBA MAE .0827 to .0810 (t -1.27, 5 of 9 seasons), NHL .0662 to .0652 (t -1.36, 6 of 11); failed. The OVR roster value without pay beat the descriptive roster value in the NHL (.0648 to .0615, t -3.03, 11 of 11) and fell short in the NBA (t -1.35), so a value-only payroll read is the lead for NHL",
+   "after": "nhl:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished: one more team-season pair in each payroll panel",
+   "gate": "walk-forward MAE t <= -2 against the live surplus form and wins most seasons",
+   "run_hint": "python3 scripts/research/payrolls_nov28/ovr_value.py"
   }
  ]
 }

@@ -205,5 +205,79 @@
    "2026": 3.096
   },
   "meanPayCap": 1.01
+ },
+ "ovr": {
+  "nba": {
+   "n": 270,
+   "years": "2018-2026",
+   "mae": {
+    "base": 0.0926,
+    "surplus": 0.0827,
+    "value": 0.0823,
+    "surplusO": 0.081,
+    "valueO": 0.0805
+   },
+   "surplusO_vs_base": {
+    "t": -4.07,
+    "won": "9/9",
+    "pass": true
+   },
+   "valueO_vs_base": {
+    "t": -4.12,
+    "won": "9/9",
+    "pass": true
+   },
+   "surplusO_vs_surplus": {
+    "t": -1.27,
+    "won": "5/9",
+    "pass": false
+   },
+   "valueO_vs_value": {
+    "t": -1.35,
+    "won": "5/9",
+    "pass": false
+   },
+   "valueO_vs_surplus": {
+    "t": -1.68,
+    "won": "6/9",
+    "pass": false
+   }
+  },
+  "nhl": {
+   "n": 342,
+   "years": "2016-2026",
+   "mae": {
+    "base": 0.0686,
+    "surplus": 0.0662,
+    "value": 0.0648,
+    "surplusO": 0.0652,
+    "valueO": 0.0615
+   },
+   "surplusO_vs_base": {
+    "t": -3.3,
+    "won": "9/11",
+    "pass": true
+   },
+   "valueO_vs_base": {
+    "t": -4.72,
+    "won": "11/11",
+    "pass": true
+   },
+   "surplusO_vs_surplus": {
+    "t": -1.36,
+    "won": "6/11",
+    "pass": false
+   },
+   "valueO_vs_value": {
+    "t": -3.03,
+    "won": "11/11",
+    "pass": true
+   },
+   "valueO_vs_surplus": {
+    "t": -4.23,
+    "won": "11/11",
+    "pass": true
+   }
+  }
  }
 }
