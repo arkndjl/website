@@ -1955,7 +1955,7 @@
     // a predictive card on a table without the column borrows it from the sport's OVR board, after the lead tiles
     if (predCtx && !heads.some(function (h) { return /^ovr$/i.test(h); }) && !(rc && rc.c)) {
       var ov = await pcOvr(name, team);
-      if (ov) tiles.splice(Math.min(tiles.length, 2), 0, { i: -1, h: 'OVR', t: String(ov.ovr), pct: ov.pct, good: ov.pct, tip: 'overall 0-99 on one line: median starter 80, soft cap above 90, the best near 97' });
+      if (ov) tiles.splice(Math.min(tiles.length, 2), 0, { i: -1, h: 'OVR', t: String(ov.ovr), pct: ov.pct, good: ov.pct, tip: 'overall 0-99 on one line: the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90' });
     }
     // the headline: the board's FV, else the sorted column (or the first graded number), in a plaque at the top right
     var hasFv = !!(fvT && !pcDash(fvT));   // any dash (soccer's seniors carry "–"): the sorted stat takes the plaque
@@ -4210,6 +4210,7 @@
       well(g, x, cy, w, left);
       cap(TP.t, x + pad, cy + pad + 10, C.teal);
       var TR = TP.rows, t0 = cy + pad + 48, trh = Math.min(64, (left - (t0 - cy) - pad) / TR.length), tfz = trh >= 60 ? 40 : 32;
+      var TLG = await Promise.all(TR.map(function (r) { return r[5] ? loadImg(r[5]) : null; }));   // a team logo in place of its code (r[5])
       var tv = TR.map(function (r) { return num(r[3], TP.dec, TP.sign, TP.unit); }), tmax = Math.max.apply(null, TR.map(function (r) { return Math.abs(+r[3]) || 0; })) || 1;
       g.font = tfz + 'px ' + FONT;
       var valCol = Math.max.apply(null, tv.map(function (t) { return g.measureText(t).width; })) + 24;
@@ -4222,7 +4223,8 @@
         g.fillStyle = C.lilac; g.fillText(String(i + 1), cRk, mid);
         g.fillStyle = C.white; g.fillText(fit(g, r[0], cSe - cNm - 16), cNm, mid);
         g.fillStyle = C.lilac; g.fillText(fit(g, r[1], cTm - cSe - 12), cSe, mid);
-        g.fillText(fit(g, String(r[2]) + (r[4] ? '' : ''), cBar - cTm - 12), cTm, mid);
+        if (TLG[i]) drawLogo(g, TLG[i], cTm, Math.round(mid - trh * 0.4), Math.round(trh * 0.8), Math.round(trh * 0.8));
+        else g.fillText(fit(g, String(r[2]) + (r[4] ? '' : ''), cBar - cTm - 12), cTm, mid);
         var bmax = cVal - valCol - subCol - cBar, len = Math.max(8, Math.round(bmax * Math.abs(+r[3]) / tmax / 8) * 8);
         if (r[4]) { g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText(r[4], cVal - valCol - subCol + 16, mid); g.font = tfz + 'px ' + FONT; }
         g.fillStyle = i === 0 ? C.teal : '#5fd9b4'; g.fillRect(cBar, Math.round(mid - trh * 0.2), len, Math.round(trh * 0.4));
@@ -4574,15 +4576,17 @@
       var py = y + (T ? th + gap : 0), ph = y + h - py, TR = TP.rows.slice(0, T ? 5 : 10);
       well(g, rx, py, rw, ph); cap(fit(g, TP.t || '', rw - 2 * pad), rx + pad, py + pad + 10, C.teal);
       var p0 = py + pad + 48, prh = Math.min(84, (ph - (p0 - py) - pad) / TR.length), pf = prh >= 72 ? 44 : 36;
+      var WLG = await Promise.all(TR.map(function (r) { return r[5] ? loadImg(r[5]) : null; })), LGS = Math.round(prh * 0.7);
       g.font = pf + 'px ' + FONT;
       var tv = TR.map(function (r) { return num(r[3], TP.dec, TP.sign) + (TP.unit === '%' ? '%' : ''); }), vcol = Math.max.apply(null, tv.map(function (t) { return g.measureText(t).width; })) + 24;
       TR.forEach(function (r, i) {
         var mid = p0 + i * prh + prh / 2;
         if (i % 2 === 0) { g.fillStyle = 'rgba(200,199,255,0.06)'; g.fillRect(rx + 8, Math.round(mid - prh / 2), rw - 16, Math.round(prh)); }
         g.font = pf + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText(String(i + 1), rx + pad, mid);
-        var sub = [r[1], r[2]].filter(Boolean).join(' · '), sw2 = g.measureText(sub).width + 24, room = rw - 2 * pad - 72 - vcol - sw2;
+        var sub = (WLG[i] ? [r[1]] : [r[1], r[2]]).filter(Boolean).join(' · '), lgw = WLG[i] ? LGS + 16 : 0, sw2 = g.measureText(sub).width + 24 + lgw, room = rw - 2 * pad - 72 - vcol - sw2;
         g.fillStyle = C.white; g.fillText(fit(g, r[0], room), rx + pad + 72, mid);
-        g.fillStyle = C.lilac; g.textAlign = 'right'; g.fillText(sub, rx + rw - pad - vcol, mid);
+        if (WLG[i]) drawLogo(g, WLG[i], rx + rw - pad - vcol - LGS, Math.round(mid - LGS / 2), LGS, LGS);
+        g.fillStyle = C.lilac; g.textAlign = 'right'; g.fillText(sub, rx + rw - pad - vcol - lgw, mid);
         g.fillStyle = C.teal; g.fillText(tv[i], rx + rw - pad, mid); g.textAlign = 'left';
       });
     }
