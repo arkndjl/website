@@ -24,7 +24,7 @@
 - Class tabs show uncommitted recruits with FV and the ARK lean in every sport.
 - Class score = plain sum (top-end vs depth reweighting failed held out). A school's top three commits are ordered
   by ARK stars then xFV, so a 5-star+ never drops out.
-- Recruit boards: one team filter entry per team; Δ★ and Δ Rk (ARK vs industry) columns.
+- Recruit boards: one team filter entry per team; Δ★ and Δ IND (ARK vs industry) columns.
 
 ## Tab names and groups
 

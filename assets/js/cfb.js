@@ -320,7 +320,7 @@
     var byWar = function (a, b) { return wa(b) - wa(a) || (b.waa == null ? -99 : b.waa) - (a.waa == null ? -99 : a.waa) || a.ovr - b.ovr; };
     // the NIL board (Nov 5 2026, as CBB's NIL tab): ranks by xNIL, FV breaks ties
     var byNil = function (a, b) { return (b.xnil || 0) - (a.xnil || 0) || a.ovr - b.ovr; };
-    // Δ Rk (draft board): consensus order minus FV order, both among the players here with a consensus rank
+    // Δ IND (draft board): consensus order minus FV order, both among the players here with a consensus rank
     if (opt.draft) { var cr = recs.filter(function (r) { return r.cons != null; });
       cr.slice().sort(function (a, b) { return a.ovr - b.ovr; }).forEach(function (r, i) { r.arkC = i + 1; });
       cr.slice().sort(function (a, b) { return a.cons - b.cons || (a.consRk || 0) - (b.consRk || 0) || a.ovr - b.ovr; }).forEach(function (r, i) { r.dRk = i + 1 - r.arkC; }); }
