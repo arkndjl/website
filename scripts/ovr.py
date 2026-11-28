@@ -12,8 +12,8 @@ past t = 1 on the others):
     NFL     pXP/60 (already within sub-position, three seasons)       not tested here (history files hold 2023-25 only)
     tennis  ARK (log-odds of the win chance against the average top-50 player), per tour
     CS2     RWA rating
-The rate z then maps onto a line (players, LINE): the median starter 80 (PMID), slope 22 to the mean of each
-season's best, soft cap above 90 (the best land near 97), floor 20; teams keep two slopes, replacement 60, the median team 75, the best 97.
+The rate z then maps onto one scale shared by every league (players, LINE): the 4th-best player on an average team (rank
+4 x teams) is 80, rank 0.8 x teams is 86, soft cap above 90, floor 20; teams keep two slopes, replacement 60, the median team 75, the best 97.
 Starters: NBA the top 150 in minutes a season, NHL the top 12 F / 6 D / 1 G a team in TOI, soccer 1,800+ minutes,
 NFL regulars (40% of his side's snaps), tennis #25 on ARK, CS2 the median tier-1 player. NHL goalies on their own range
 (the pooled scale put every starter at 86-89; held out the goalie order ranks next season's WAR a 60 at Spearman .17). NHL and soccer rates are put on
@@ -34,9 +34,13 @@ OUTD = os.path.join(ROOT, 'data', 'ovr')
 SUM = os.path.join(ROOT, 'data', 'ovr.json')
 SPORTS = ('nba', 'nhl', 'nfl', 'soccer', 'atp', 'wta', 'cs2')
 LO, MID, HI, CAP, FLOOR = 60.0, 75.0, 97.0, 99, 20
-PMID, PSLOPE, KNEE = 80.0, 22.0, 90.0   # players' line: median starter 80, slope 22 to the season's best, soft cap above 90 (Noah, Nov 28 2026:
-                                        # spread the middle; spread.py: value r .802 to .792, t -8.8, team R2 t 2.88)
-# players' median starter (Noah, Nov 28 2026: good starters read higher; any line scores the same held out)
+PER_TEAM = 4        # shared scale (Noah, Nov 28 2026): OVR 80 is the 4th-best player on an average team in every league, so the same rank reads
+                    # about the same OVR across sports; the league's rank 4 x teams (NBA 120, NHL 128, big five 384, CS2 120, tennis 128 = a Slam draw)
+TEAMS = {'nba': 30, 'nhl': 32, 'soccer': 96, 'nfl': 32, 'cs2': 30, 'tennis': 32}   # tennis 4 x 32 = 128, a Slam draw
+PMID, PSLOPE, KNEE = 80.0, 22.0, 90.0   # players: 80 at the shared rank, soft cap above 90 (Noah, Nov 28 2026: spread the middle;
+                                        # spread.py value r .802 to .792, t -8.8, team R2 t 2.88). PSLOPE (22 to the season's best)
+                                        # only where a league has no 'a' anchor (NHL goalies)
+ASTAR, ASTEP = 0.8, 6.0   # the second point: rank 0.8 x teams (NBA 24, the all-stars) is 86 (shared.py)
 Z80 = 1.2816
 
 
@@ -50,7 +54,7 @@ def grade(z, K, line=None):
     if z is None: return None
     r, s, t = K['r'], K['s'], K['t']
     if LINE if line is None else line:
-        g = PMID + PSLOPE * (z - s) / (t - s)
+        g = PMID + (ASTEP * (z - s) / (K['a'] - s) if K.get('a') is not None else PSLOPE * (z - s) / (t - s))
         if g > KNEE: g = KNEE + (CAP - KNEE) * (1 - math.exp(-(g - KNEE) / (CAP - KNEE)))
     else:
         g = LO + (MID - LO) * (z - r) / (s - r) if z <= s else MID + (HI - MID) * (z - s) / (t - s)
@@ -158,16 +162,16 @@ def nba_rows(season, F):
 
 
 def nba_fit(par):
-    F = nba_files(); S, T, D = [], [], []
+    F = nba_files(); S, T, D, A = [], [], [], []
     for s in sorted(F):
         if s < 2016 or s >= max(F): continue
         rows = nba_rows(s, F)
         for r in rows: r['z'] = zof(par, r)
         top = sorted(rows, key=lambda r: -r['n'])[:150]
-        S.append(st.median(r['z'] for r in top)); D.append(st.median(r['Pd'] for r in top if r.get('Pd') is not None))
+        zz = sorted((r['z'] for r in rows), reverse=True); S.append(zz[PER_TEAM * TEAMS['nba'] - 1]); A.append(zz[round(ASTAR * TEAMS['nba']) - 1]); D.append(st.median(r['Pd'] for r in top if r.get('Pd') is not None))
         T.append(max(r['z'] for r in rows if r['n'] >= 1000))
     rep = (jload(os.path.join(ROOT, 'data', 'repl_levels.json'), {}).get('nba') or {}).get('level', -1.4)
-    return {'r': round(rep, 3), 's': round(st.mean(S), 3), 't': round(st.mean(T), 3), 'dMed': round(st.mean(D), 3),
+    return {'r': round(rep, 3), 's': round(st.mean(S), 3), 'a': round(st.mean(A), 3), 't': round(st.mean(T), 3), 'dMed': round(st.mean(D), 3),
             'from': [2016, max(F) - 1], 'unit': 'pXPM'}
 
 
@@ -237,7 +241,7 @@ def nhl_fit(pars):
             st_ = [x for v in by.values() for x in sorted(v, key=lambda r: -r['n'])[:NHL_SLOTS[g]]]
             if st_: full[g].append(st.median(r['n'] for r in st_))
     T = {g: round(st.mean(v), 0) for g, v in full.items()}
-    S, TT, GS, GT = [], [], [], []
+    S, TT, GS, GT, A = [], [], [], [], []
     for s, rows in per[-11:]:
         ws, top = [], []
         for g in full:
@@ -248,7 +252,8 @@ def nhl_fit(pars):
                 for r in sorted(v, key=lambda r: -r['n'])[:NHL_SLOTS[g]]:
                     ws.append(zof(pars[g], r) * T[g] / 60)
             top += [zof(pars[g], r) * T[g] / 60 for r in rows if r['grp'] == g and r['n'] >= T[g] / 2]
-        S.append(st.median(ws)); TT.append(max(top))
+        sk = sorted((zof(pars[r['grp']], r) * T[r['grp']] / 60 for r in rows if r['grp'] in 'FD'), reverse=True)
+        S.append(sk[PER_TEAM * TEAMS['nhl'] - 1]); A.append(sk[round(ASTAR * TEAMS['nhl']) - 1]); TT.append(max(top))
         # goalies on their own range (replacement 0, the median starter, the season's best): pooled, every starter sat at 86-89
         gs = []
         by = {}
@@ -257,7 +262,7 @@ def nhl_fit(pars):
         for v in by.values():
             gs += [zof(pars['G'], r) * T['G'] / 60 for r in sorted(v, key=lambda r: -r['n'])[:1]]
         GS.append(st.median(gs)); GT.append(max(zof(pars['G'], r) * T['G'] / 60 for r in rows if r['grp'] == 'G' and r['n'] >= T['G'] / 2))
-    return {'r': 0.0, 's': round(st.mean(S), 3), 't': round(st.mean(TT), 3), 'toi': T, 'from': [per[-11][0], per[-1][0]], 'unit': 'WAR a full season',
+    return {'r': 0.0, 's': round(st.mean(S), 3), 'a': round(st.mean(A), 3), 't': round(st.mean(TT), 3), 'toi': T, 'from': [per[-11][0], per[-1][0]], 'unit': 'WAR a full season',
             'G': {'r': 0.0, 's': round(st.mean(GS), 3), 't': round(st.mean(GT), 3)}}
 
 
@@ -298,14 +303,14 @@ SOC_FULL = 34 * 90 / 90          # a full big-five season in 90s (34 matches)
 
 
 def soccer_fit(par):
-    S, T = [], []
+    S, T, A = [], [], []
     for s in range(2015, 2023):
         d = jload(os.path.join(ROOT, 'static', 'data', 'soccer-war', f'{s}.json'))
         if not d: continue
         rows = soccer_rows(d['players'])
         for r in rows: r['z'] = zof(par, r) * SOC_FULL
-        S.append(st.median(r['z'] for r in rows if r['n'] >= 1800)); T.append(max(r['z'] for r in rows if r['n'] >= 1500))
-    return {'r': 0.0, 's': round(st.mean(S), 3), 't': round(st.mean(T), 3), 'from': [2015, 2022], 'unit': 'GAR a full season'}
+        zz = sorted((r['z'] for r in rows), reverse=True); S.append(zz[PER_TEAM * TEAMS['soccer'] - 1]); A.append(zz[round(ASTAR * TEAMS['soccer']) - 1]); T.append(max(r['z'] for r in rows if r['n'] >= 1500))
+    return {'r': 0.0, 's': round(st.mean(S), 3), 'a': round(st.mean(A), 3), 't': round(st.mean(T), 3), 'from': [2015, 2022], 'unit': 'GAR a full season'}
 
 
 def soccer_build(par, K):
@@ -333,7 +338,7 @@ def nfl_build(K=None):
     bk = [p for p in P if p.get('pxp') is not None and not p.get('q') and p.get('sn', 0) >= 50]
     if K is None:
         top = sorted((p['pxp'] for p in q), reverse=True)[:3]
-        K = {'r': round(sum(p['pxp'] * p['sn'] for p in bk) / sum(p['sn'] for p in bk), 3), 's': round(st.median(p['pxp'] for p in q), 3),
+        K = {'r': round(sum(p['pxp'] * p['sn'] for p in bk) / sum(p['sn'] for p in bk), 3), 's': round(sorted((p['pxp'] for p in q), reverse=True)[PER_TEAM * TEAMS['nfl'] - 1], 3), 'a': round(sorted((p['pxp'] for p in q), reverse=True)[round(ASTAR * TEAMS['nfl']) - 1], 3),
              't': round(st.mean(top), 3), 'from': [d.get('season'), d.get('season')], 'unit': 'pXP/60'}
     # position-scaled (Noah, Nov 28 2026): the same line drawn within each position, the median qualified starter there 80 and its
     # top three 97; a position with under six qualified (K, P, LS) keeps the one scale. It lost held out on next-season value
@@ -342,7 +347,10 @@ def nfl_build(K=None):
     KP = {}
     for pos in {p.get('pos') for p in q}:
         v = sorted((p['pxp'] for p in q if p.get('pos') == pos), reverse=True)
-        if len(v) >= 6: KP[pos] = {'r': None, 's': st.median(v), 't': st.mean(v[:3])}
+        if len(v) >= 6:   # the same share of the position's qualified players as 4 x 32 of all of them (shared scale)
+            k = max(1, round(PER_TEAM * TEAMS['nfl'] * len(v) / len(q)))
+            ka = max(1, round(ASTAR * TEAMS['nfl'] * len(v) / len(q)))
+            KP[pos] = {'r': None, 's': v[k - 1], 'a': v[ka - 1] if ka < k else None, 't': st.mean(v[:3])}
     out = []
     for p in P:
         if p.get('pxp') is None: continue
@@ -352,7 +360,7 @@ def nfl_build(K=None):
                     'q': 1 if p.get('q') else 0, 'z': r2(p['pxp'], 3), 'rook': 1 if p.get('rook') else None,
                     'xc': {'o1': gi(p['pxp'], K), 'p1': r2(p.get('p1'), 2), 'p3': r2(p.get('p3'), 2)}})
     return out, {'season': d.get('season'), 'label': str(d.get('season')), 'metric': 'pXP/60', 'desc': 'XP/60', 'sample': 'Snaps', 'xcols': [
-        ['o1', 'All OVR', 'OVR on one scale across every position (median starter 80, soft cap above 90, the best near 97)', '%.0f'],
+        ['o1', 'All OVR', 'OVR on one scale across every position (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90)', '%.0f'],
         ['p1', '1Y', 'projected WAR next season', '%.2f'], ['p3', '3Y', 'projected WAR over the next three seasons', '%.2f']]}, K
 
 
@@ -365,7 +373,7 @@ def tennis_build(tour, K=None):
     P = [p for p in d.get('players', []) if p.get('ark') is not None]
     zs = sorted((logit(p['ark']) for p in P), reverse=True)
     if K is None:
-        K = {'r': round(zs[min(99, len(zs) - 1)], 4), 's': round(zs[24], 4), 't': round(st.mean(zs[:3]), 4), 'unit': 'ARK log-odds'}
+        K = {'r': round(zs[min(99, len(zs) - 1)], 4), 's': round(zs[min(PER_TEAM * TEAMS['tennis'], len(zs)) - 1], 4), 'a': round(zs[round(ASTAR * TEAMS['tennis']) - 1], 4), 't': round(st.mean(zs[:3]), 4), 'unit': 'ARK log-odds'}
     out = []
     for p in P:
         z = logit(p['ark']); u = p.get('unc')
@@ -383,7 +391,7 @@ def cs2_build(K=None):
     if K is None:
         t1 = [p['rwa'] for p in P if p.get('tier') == 1]
         top = sorted((p['rwa'] for p in P), reverse=True)[:3]
-        K = {'r': d.get('repl', -2.91), 's': round(st.median(t1), 3), 't': round(st.mean(top), 3), 'unit': 'RWA'}
+        K = {'r': d.get('repl', -2.91), 's': round(sorted((p['rwa'] for p in P), reverse=True)[PER_TEAM * TEAMS['cs2'] - 1], 3), 'a': round(sorted((p['rwa'] for p in P), reverse=True)[round(ASTAR * TEAMS['cs2']) - 1], 3), 't': round(st.mean(top), 3), 'unit': 'RWA'}
     out = []
     for p in P:
         out.append({'n': p['n'], 'id': p.get('id'), 'tm': p.get('tm'), 'tk': p.get('tk'), 'logo': p.get('logo'), 'nat': p.get('nat'),
