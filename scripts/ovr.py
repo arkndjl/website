@@ -37,6 +37,7 @@ LO, MID, HI, CAP, FLOOR = 60.0, 75.0, 97.0, 99, 20
 PER_TEAM = 4        # shared scale (Noah, Nov 28 2026): OVR 80 is the 4th-best player on an average team in every league, so the same rank reads
                     # about the same OVR across sports; the league's rank 4 x teams (NBA 120, NHL 128, big five 384, CS2 120, tennis 128 = a Slam draw)
 NFL_W = 0.5        # NFL: weight on the within-position z (Noah, Nov 28: half blend)
+NFL_WPOS = {'OL': 0.7}   # offensive line within-position weight (Noah, Nov 28: lift the line; r .387 to .382, nfl_ol_credit)
 TEAMS = {'nba': 30, 'nhl': 32, 'soccer': 96, 'nfl': 32, 'cs2': 30, 'tennis': 32}   # tennis 4 x 32 = 128, a Slam draw
 PMID, PSLOPE, KNEE = 80.0, 22.0, 90.0   # players: 80 at the shared rank, soft cap above 90 (Noah, Nov 28 2026: spread the middle;
                                         # spread.py value r .802 to .792, t -8.8, team R2 t 2.88). PSLOPE (22 to the season's best)
@@ -436,7 +437,8 @@ def nfl_build(K=None):
         if len(v) >= 6: PS[pos] = (st.mean(v), st.pstdev(v) or 1.0)
     def xb(p):
         zp = (p['pxp'] - m0) / s0
-        if p.get('pos') in PS: zp = (1 - NFL_W) * zp + NFL_W * (p['pxp'] - PS[p['pos']][0]) / PS[p['pos']][1]
+        if p.get('pos') in PS:
+            w = NFL_WPOS.get(p.get('pos'), NFL_W); zp = (1 - w) * zp + w * (p['pxp'] - PS[p['pos']][0]) / PS[p['pos']][1]
         return m0 + s0 * zp
     vb = sorted((xb(p) for p in q), reverse=True)
     KB = {'r': None, 's': vb[PER_TEAM * TEAMS['nfl'] - 1], 'a': vb[round(ASTAR * TEAMS['nfl']) - 1], 't': st.mean(vb[:3])}
