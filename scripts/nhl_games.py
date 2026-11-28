@@ -1434,6 +1434,7 @@ def injuries():
         return {}
     W = os.path.join(ROOT, 'static', 'data', 'nhl-war')
     seasons = sorted(int(f[:4]) for f in os.listdir(W) if f[:4].isdigit())[::-1][:3]
+    FULL = D.season_len(D.current_season())       # a full season: 84 games from 2026-27
     acc = {}
     for y, w in zip(seasons, (1.0, 0.5, 0.25)):
         for p in json.load(open(os.path.join(W, f'{y}.json')))['players']:
@@ -1453,7 +1454,7 @@ def injuries():
             tm = tm or (p['tm'] if p else None)
             if tm not in TEAMS:
                 continue
-            war = round(82 * p['num'] / p['gp'], 1) if p and p['gp'] >= 5 else None
+            war = round(FULL * p['num'] / p['gp'], 1) if p and p['gp'] >= 5 else None
             ts = 0.0
             try:
                 ts = dt.datetime.fromisoformat((i.get('date') or '').replace('Z', '+00:00')).timestamp()
@@ -1480,7 +1481,7 @@ def injuries():
             if cur:
                 lst.remove(cur)
             if st != 'Active':
-                war = round(82 * p['num'] / p['gp'], 1) if p and p['gp'] >= 5 else None
+                war = round(FULL * p['num'] / p['gp'], 1) if p and p['gp'] >= 5 else None
                 lst.append({'name': it['player'], 'status': st, 'war': war, 'ts': it['ts'], 'p': p})
         # out for weeks or the season by his RotoWire injury card (scripts/rotowire_history.py), when no one lists him
         for v in RW.long_term('hockey'):
@@ -1488,7 +1489,7 @@ def injuries():
             if tm not in TEAMS or any(NM.same(r['name'], v['player']) for r in out.get(tm, [])):
                 continue
             p, _ = M.find(v['player'], team=tm)
-            war = round(82 * p['num'] / p['gp'], 1) if p and p['gp'] >= 5 else None
+            war = round(FULL * p['num'] / p['gp'], 1) if p and p['gp'] >= 5 else None
             c = (v['status'] or '').upper()
             st = 'Out (season)' if v['season'] else 'LTIR' if 'LTIR' in c else 'Injured Reserve' if c.startswith('IR') else 'Out'
             out.setdefault(tm, []).append({'name': v['player'], 'status': st, 'war': war, 'ts': 0, 'p': p})
