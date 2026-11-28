@@ -132,7 +132,7 @@ def _ovr():
             PC['tSplit'], PC['wins'], PC['of'], sl['RB']['b'], sl['RB']['se'], PC['pooledSlope'], PC['tRB'], PC['winsRB'], PC['of']))
     OL = (PC or {}).get('ol')
     if OL:
-        out.append('Offensive linemen sit lower on the NFL scale because their rates are close together: the spread of XP/60 is %.3f for linemen against %.3f for receivers and %.3f for quarterbacks. Given a slope of their own on next season\'s team margin, the line came out at %.2f times everyone else (90%% range %.2f to %.2f) and the extra slope did worse held out (t = %.2f, better in %d of %d seasons), so the credit the line gets is about right on team results.' % (
+        out.append('Offensive linemen sit lower on the NFL scale because their rates are close together: the spread of XP/60 is %.3f for linemen against %.3f for receivers and %.3f for quarterbacks. Given a slope of their own on next season\'s team margin, the line came out at %.2f times everyone else (90%% range %.2f to %.2f) and the extra slope did worse held out (t = %.2f, better in %d of %d seasons), so the credit the line gets is about right on team results. Linemen are still graded at .7 within their position, which costs a little held out (r .387 to .382), because the half blend left only a dozen of them in the top 100.' % (
             OL['rateSd']['OL'], OL['rateSd']['WR'], OL['rateSd']['QB'], OL['olMult'], OL['olMult90'][0], OL['olMult90'][1], OL['t']['ol'], OL['wins']['ol'], OL['of']))
     return out
 _PE = ld('research/payroll_efficiency.json')                 # payroll efficiency held out (scripts/research/payrolls_nov28/test.py)

@@ -1940,8 +1940,9 @@
    "lag": 14,
    "est": 1,
    "trigger": "2026 season finished: one more target season",
-   "gate": "OL slope beats pooled at t <= -2 on team margin; or Noah's call on the weight",
-   "run_hint": "python3 scripts/research/nfl_poscredit_nov28/ol.py"
+   "gate": "OL slope beats pooled at t <= -2 on team margin; else bring the .7 weight back to Noah if r falls further",
+   "run_hint": "python3 scripts/research/nfl_poscredit_nov28/ol.py",
+   "result": "Nov 28: OL within-position weight .7 shipped on Noah's call (NFL_WPOS in ovr.py); held out it costs value r .387 to .382"
   },
   {
    "key": "ovr_game_rv_nhl",
