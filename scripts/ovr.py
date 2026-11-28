@@ -79,7 +79,24 @@ def feats(ship, c, r):
         elif nm == 'pos': x += [1.0 if r.get('pos') == p else 0.0 for p in c['pos'][1:]]
         elif nm == 'role': x.append(math.log((r['n'] / r['gp'] if r.get('gp') else c['mpg']) / c['mpg']))   # minutes a game (round 2)
         elif nm == 'ageP': x.append(a * r['P'])
+        elif nm == 'tmq': x.append(r['tq'] if r.get('tq') is not None else c['tqm'])      # teammates' P this season (round 3)
+        elif nm == 'conv': x.append(r['P'] * abs(r['P']))                                 # top end off the straight line (round 3)
+        elif nm == 'avail': x += [r['av'], 1.0] if r.get('av') is not None else [1.0, 0.0]  # share of team games, earlier seasons (round 3)
+        elif nm == 'posAge': x += [a * (1.0 if r.get('pos') == p else 0.0) for p in c['pos'][1:]]
     return x
+
+
+def teammates(rows, grp=None):
+    """tq = his teammates' minutes-weighted P this season (same group in the NHL), as scripts/research/ovr_nov28/round3.py;
+    players out all season keep last season's (his rows are copied from that season)"""
+    T = {}
+    for r in rows:
+        if r.get('out') or not r.get('tm') or r.get('P') is None: continue
+        a = T.setdefault((r.get(grp) if grp else None, r['tm']), [0.0, 0.0]); a[0] += r['P'] * r['n']; a[1] += r['n']
+    for r in rows:
+        a = None if r.get('out') else T.get((r.get(grp) if grp else None, r.get('tm')))
+        r['tq'] = (a[0] - r['P'] * r['n']) / (a[1] - r['n']) if a and a[1] - r['n'] > 0 else None
+    return rows
 
 
 def zof(par, r):
@@ -119,17 +136,21 @@ def nba_pos(p):
 
 def nba_rows(season, F):
     """research-shaped rows for one season file: P sxpm, D txpm, n mp, car = minutes before this season"""
-    car = {}
+    car, cg, cp = {}, {}, {}
     for s in sorted(F):
         if s >= season: break
-        for p in jload(F[s], {}).get('players', []):
-            if p.get('xpm') is not None and not p.get('pr'): car[p['id']] = car.get(p['id'], 0) + p['mp']
+        ps = [p for p in jload(F[s], {}).get('players', []) if p.get('xpm') is not None and not p.get('pr')]
+        tg = max((p.get('g') or 0 for p in ps), default=0)
+        for p in ps:
+            car[p['id']] = car.get(p['id'], 0) + p['mp']
+            if p.get('g') and tg: cg[p['id']] = cg.get(p['id'], 0) + p['g']; cp[p['id']] = cp.get(p['id'], 0) + tg
     out = []
     for p in jload(F[season], {}).get('players', []):
         if p.get('xpm') is None or p.get('pr') or p.get('sxpm') is None: continue
         out.append({'p': p, 'id': p['id'], 'P': p['sxpm'], 'D': p.get('txpm', p.get('xpm')), 'n': p['mp'], 'car': car.get(p['id'], 0),
-                    'age': p.get('age'), 'pos': nba_pos(p.get('pos')), 'Po': p.get('soxpm'), 'Pd': p.get('sdxpm'), 'gp': p.get('g')})
-    return out
+                    'age': p.get('age'), 'pos': nba_pos(p.get('pos')), 'Po': p.get('soxpm'), 'Pd': p.get('sdxpm'), 'gp': p.get('g'),
+                    'tm': p.get('tm'), 'av': cg[p['id']] / cp[p['id']] if cp.get(p['id']) else None})
+    return teammates(out)
 
 
 def nba_fit(par):
@@ -191,8 +212,8 @@ def nhl_rows(season, F):
         if not p.get('toi') or p.get('pwar') is None or p.get('grp') not in ('F', 'D', 'G'): continue
         g = p['grp']
         out.append({'p': p, 'id': p['id'], 'grp': g, 'P': p['pwar'] / p['toi'] * 60, 'D': p['war'] / p['toi'] * 60 if p.get('war') is not None else None,
-                    'n': p['toi'], 'car': car.get(p['id'], 0), 'age': p.get('age'), 'pos': p.get('pos') if g == 'F' else g, 'gp': p.get('gp') or p.get('g')})
-    return out
+                    'n': p['toi'], 'car': car.get(p['id'], 0), 'age': p.get('age'), 'pos': p.get('pos') if g == 'F' else g, 'gp': p.get('gp') or p.get('g'), 'tm': p.get('tm')})
+    return teammates(out, 'grp')
 
 
 NHL_SLOTS = {'F': 12, 'D': 6, 'G': 1}
@@ -265,8 +286,8 @@ def soccer_rows(players):
     for p in players:
         if p.get('pg90') is None or not p.get('min'): continue
         out.append({'p': p, 'id': p.get('p'), 'P': p['pg90'], 'D': p.get('sv') if p.get('sv') is not None else p.get('gar90'),
-                    'n': p['min'], 'car': 0, 'age': p.get('age'), 'pos': p.get('pos')})
-    return out
+                    'n': p['min'], 'car': 0, 'age': p.get('age'), 'pos': p.get('pos'), 'tm': p.get('team')})
+    return teammates(out)
 
 
 SOC_FULL = 34 * 90 / 90          # a full big-five season in 90s (34 matches)
@@ -437,6 +458,10 @@ def team_rows(sp, rows, K):
 def research_par(R, key):
     x = R.get(key) or {}
     if not x.get('beta'): return None
+    r3 = (R.get('round3') or {}).get(key) or {}
+    if r3.get('ship') and r3.get('beta'):        # round 3 ideas that passed against the round 2 form (round3.py)
+        return {'beta': r3['beta'], 'ship': r3['feats'], 'consts': r3['consts'],
+                'bands': {k: x['bands'][k] for k in ('t0', 't1', 'c0')} if x.get('bands') else None}
     r2_ = (R.get('round2') or {}).get(key) or {}
     if r2_.get('ship') and r2_.get('beta'):      # round 2 ideas that passed against the live form (scripts/research/ovr_nov28/round2.py)
         return {'beta': r2_['beta'], 'ship': r2_['feats'], 'consts': r2_['consts'],

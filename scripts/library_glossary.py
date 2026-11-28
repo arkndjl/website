@@ -81,6 +81,13 @@ def _ovr():
         a, b = R2['nba']['tests'], R2['nhlF']['tests']
         out.append('A second round tried five more inputs against the live grade. Minutes a game (what his coaches think of him) passed in the NBA on team results (t = %.2f) and for NHL forwards on next season\'s rate (t = %.2f) and value (t = %.2f). Age times the rate passed in the NBA (t = %.2f), because a veteran\'s good rate carries forward less than a young player\'s. Last season\'s trend, a separate weight on defense and HPM beside pWAR did not pass, and nothing passed for defensemen, goalies or soccer.' % (
             a['role']['tTeam'], b['role']['t'], b['role']['tR'], a['ageP']['t']))
+    R3 = R.get('round3') or {}
+    if R3.get('nba') and R3.get('nhlF') and R3.get('nhlD') and R3.get('soccer'):
+        a, f, d, s = R3['nba'], R3['nhlF']['tests'], R3['nhlD']['tests'], R3['soccer']['tests']
+        c = a.get('combo') or {}
+        out.append('A third round tried six more inputs against that grade. His teammates\' rate this season passed in soccer on next season\'s rate (t = %.2f, %d of %d seasons), for NHL forwards on team results (t = %.2f) and in the NBA. A term that lets the top end carry forward more than a straight line passed in the NBA on value (t = %.2f) and for defensemen (t = %.2f). The share of his team\'s games he played in earlier seasons and age by position passed in the NBA, where the four together moved value r from %.3f to %.3f (t = %.2f) and team R\u00b2 from %.3f to %.3f (t = %.2f). His best earlier season and the spread of his earlier seasons did not pass anywhere, and nothing passed for goalies.' % (
+            s['tmq']['t'], s['tmq']['wins'], s['tmq']['of'], f['tmq']['tTeam'], a['tests']['conv']['tR'], d['conv']['tR'],
+            c.get('rBase', 0), c.get('r', 0), c.get('tR', 0), c.get('teamBase', 0), c.get('team', 0), c.get('tTeam', 0)))
     TE = R.get('topend') or {}
     if TE.get('nba') and TE.get('nhl'):
         a, b = TE['nba'], TE['nhl']
