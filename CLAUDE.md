@@ -349,7 +349,7 @@
   efficiency). The board workflows rerun it with `--stale`; `--test` after a change. Tables: `layouts/shortcodes/payrolls.html`,
   `soccerwages.html`; team card `buildPayroll` in gfx.js (4:5).
 - Surplus / Eff+ (value at the league's $ a win minus pay above the minimum) shows only where it passed held out
-  (`research/payroll_efficiency.json`: NBA, NHL; NFL, MLS and wins over payroll failed, in data/retests.json). Deal and Risk use the
+  (`research/payroll_efficiency.json`: NBA, NHL; NFL, MLS and wins over payroll failed, in data/retests.json). Surplus on OVR value failed (NBA t -1.27, NHL -1.36; `ovr_value.py`, retest `payroll_ovr_value`). Deal and Risk use the
   age curve in `research/payroll_aging.json` and show only where Surplus passed. Research in `scripts/research/payrolls_nov28/`.
 
 ## Pro team builder (NBA, NFL, NHL teams > team builder; Nov 28)
