@@ -46,6 +46,9 @@ def go(sport):
     rows, kw, key = round2.load(sport)
     R0 = json.load(open(OUT)); live = list(R0[key]['ship']) + list((R0.get('round2', {}).get(key) or {}).get('ship') or [])
     G = round2.games(sport)
+    prev = {(r['s'], r['id']): r['P'] for r in rows}
+    for r in rows:      # last season's trend (round 2, when it shipped)
+        pp = prev.get((r['s'] - 1, r['id'])); r['_tr'] = (r['P'] - pp) if pp is not None else 0.0; r['_hp'] = 1.0 if pp is not None else 0.0
     for r in rows:
         gp = G.get((r['s'], r['id'])) or r.get('games')
         r['_pg'] = r['n'] / gp if gp else None
@@ -55,7 +58,7 @@ def go(sport):
     B, consts = suite.builders(R, 27.0)
     pgs = sorted(r['_pg'] for r in R if r['_pg']); mpg = pgs[len(pgs) // 2] if pgs else 1.0
     ag = lambda r: (r['age'] or 27.0) - 27.0
-    B.update({'role': lambda r: [math.log((r['_pg'] or mpg) / mpg)], 'ageP': lambda r: [ag(r) * r['P']]})
+    B.update({'trend': lambda r: [r['_tr'], r['_hp']], 'role': lambda r: [math.log((r['_pg'] or mpg) / mpg)], 'ageP': lambda r: [ag(r) * r['P']]})
     vmed = st.median([r['_vo'] for r in R if r['_vo'] is not None] or [0.0])
     tqm = st.median([r['_tq'] for r in R if r['_tq'] is not None] or [0.0])
     P = consts['pos']

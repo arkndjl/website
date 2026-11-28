@@ -50,9 +50,10 @@
   round2's beta when it shipped. Round 3 (`round3.py`, Nov 28; read first when it shipped): teammates' minutes-weighted P (`tmq`,
   `teammates()` in ovr.py) NBA + NHL F + soccer, top-end P x |P| (`conv`) NBA + NHL D, earlier-season games share (`avail`) and age by
   position (`posAge`) NBA; peak and spread failed everywhere (retest `ovr_round3_ideas`). Round 4 context (`round4.py`, Nov 28; read first when it shipped):
-  MoneyPuck defensive-zone start share (`dz`) NHL F and off-ice 5v5 xG share (`sys`) NHL F + D, packed in `scripts/data/nhl_ctx.json.gz`
+  off-ice 5v5 xG share (`sys`) NHL F + D (MoneyPuck; zone starts `dz` passed for F on the old pWAR only), packed in `scripts/data/nhl_ctx.json.gz`
   (`nhl_ctx()` in ovr.py refreshes the current season); PP / PK share failed (retest `ovr_round4_ideas`); OVR beats pWAR as NHL team input
-  after it (t 2.19). NFL OL: its own team-margin slope failed (t 2.50, `ol.py`, retest `nfl_ol_credit`); the line's within-position weight is .7
+  after it (t 2.19). Refit on pWAR round 2 (Nov 28): NHL F now this season's WAR by minutes (`holisticN`) + `role` + last season's
+  `trend` + `sys` (career shrink and `tmq` no longer pass, pWAR shrinks by parts); D `shrink` + `conv` + `sys`; soccer unchanged. NFL OL: its own team-margin slope failed (t 2.50, `ol.py`, retest `nfl_ol_credit`); the line's within-position weight is .7
   (`NFL_WPOS` in ovr.py, Noah's call: r .387 to .382, Sewell 85 to 88, 18 linemen in the top 100). Injury tags draw on the OVR GFX. NFL stays one scale across positions (`scripts/research/nfl_poscredit_nov28/`, per-group slopes
   t -.25; RB slope -1.68 vs 2.09 pooled, retest `nfl_rb_credit`).
 - NFL OVR is a half blend (Noah, Nov 28): half the pooled pXP/60 z, half the z within his position (`NFL_W` in ovr.py; K / P / LS pooled),
