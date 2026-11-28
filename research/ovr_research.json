@@ -3321,5 +3321,75 @@
    "t_now": -1.65,
    "t_sample": 1.88
   }
+ },
+ "firstyear": {
+  "nhlF": {
+   "n": 2538,
+   "seasons": 18,
+   "ovr_vs_pwar": {
+    "vs": "pwar",
+    "mse": 0.007533,
+    "base": 0.007608,
+    "t": -1.86,
+    "wins": 10,
+    "of": 18,
+    "r": 0.448,
+    "rBase": 0.445,
+    "tR": 0.65,
+    "team": 0.108,
+    "teamBase": 0.113,
+    "tTeam": -0.42,
+    "pass": false
+   },
+   "fv_on_ovr": {
+    "vs": "ovr",
+    "mse": 0.007528,
+    "base": 0.007533,
+    "t": -0.31,
+    "wins": 9,
+    "of": 18,
+    "r": 0.455,
+    "rBase": 0.448,
+    "tR": 2.45,
+    "team": 0.106,
+    "teamBase": 0.108,
+    "tTeam": -0.52,
+    "pass": true
+   }
+  },
+  "nhlD": {
+   "n": 1174,
+   "seasons": 18,
+   "ovr_vs_pwar": {
+    "vs": "pwar",
+    "mse": 0.005194,
+    "base": 0.005208,
+    "t": -0.56,
+    "wins": 10,
+    "of": 18,
+    "r": 0.29,
+    "rBase": 0.26,
+    "tR": 2.07,
+    "team": 0.031,
+    "teamBase": 0.036,
+    "tTeam": -0.89,
+    "pass": true
+   },
+   "fv_on_ovr": {
+    "vs": "ovr",
+    "mse": 0.005185,
+    "base": 0.005194,
+    "t": -0.32,
+    "wins": 10,
+    "of": 18,
+    "r": 0.287,
+    "rBase": 0.29,
+    "tR": -0.15,
+    "team": 0.04,
+    "teamBase": 0.031,
+    "tTeam": 1.03,
+    "pass": false
+   }
+  }
  }
 }

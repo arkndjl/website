@@ -730,7 +730,7 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
     E('NHLe', 'NHL points over a full season, at a league\'s translation factor.',
       ['The factors are fit on every pick\'s career since 2008 from league pairs, with a year of age development taken out.',
        'They are shrunk toward the published factor by link count. CHL leagues sit around .10-.12, and the NCAA around .21.'],
-      'Hockey prospects board, first-year tab', ['Hockey']),
+      'Hockey prospects board; NHL rookies > first-year tab', ['Hockey']),
     E('GAR (soccer, senior)', 'Goals above replacement, on one scale across leagues.',
       ['Shrunk per-90 rates (on-ice, npxG, xA, xGBuildup, keeper saves), weighted to next-season team goal difference.',
        'Replacement for each position is the regulars (900+ minutes) on the bottom three sides by goal difference of each finished league-season, pooled, less sides that collapsed: GK -.14, D -.09, M -.05, F .00 a match. League strength counts. Held out R² is .61.',

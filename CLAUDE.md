@@ -55,6 +55,10 @@
   on the shared scale by rank. Within position alone lost held out (next-season value r .395 to .324, t -5.65, `posscale.py`); the half
   blend gives most of it back (r .387, t -1.46 against one scale, `blend.py`) with linemen and defenders near the top (retest
   `nfl_ovr_posscale`). Team OVR reads the raw rate.
+- First-year (Noah, Nov 28): the CHL / AHL first-year tab moved from hockey prospects to NHL > rookies (`MOVED` in wintabs.html sends
+  the old hash there); NHL rookies and first-year show OVR (`scripts/rookies.py`). Among first-year NHL skaters OVR beat pWAR for D
+  (value r .260 to .290, t 2.07) and tied for F (`firstyear.py`); draft FV on top passed for F (t 2.45) but is held for a season
+  (retest `ovr_firstyear_fv_nhl`, the fading FV prior failed the same day).
 - Ties (Noah, Nov 28): equal OVR is ordered by this season's minutes / TOI (NHL against the group median), then the unrounded grade
   (`tiebreak()` in ovr.py, `sk` = the board's sort key). Minutes passed among tied pairs on next-season value (NBA t 3.61, NHL F 6.88, D
   4.17, soccer 6.75); the current descriptive rate lost (NBA XPM t -6.70); NFL snaps t 1.88, so NFL ties go by the unrounded grade

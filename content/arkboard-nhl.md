@@ -22,8 +22,11 @@ cover = "/og/nhl.png"
 {{< /wintabs >}}
 {{< lazytab tab="free agents" >}}{{< payrolls lg="nhl" view="fa" tab="free agents" >}}{{< /lazytab >}}
 {{< xaav sport="nhl" title="contract value" tab="contract value" >}}
-{{< wintabs tab="rookies" tabs="rookies,next up" sub="true" label="rookies views" >}}
+{{< wintabs tab="rookies" tabs="rookies,first-year,next up" sub="true" label="rookies views" >}}
 {{< rookies sport="nhl" icon="hockey" title="rookies" tab="rookies" >}}
+{{< lazytab tab="first-year" >}}
+{{< rookies sport="hockey" icon="hockey" title="first-year" tab="first-year" >}}
+{{< /lazytab >}}
 {{< lazytab tab="next up" >}}
 {{< rookies sport="nhl" src="data/next-up/nhl-tab.json" icon="hockey" title="next up" tab="next up" >}}
 {{< /lazytab >}}

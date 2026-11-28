@@ -332,7 +332,7 @@ def nhl():
                     fv = q['fv0'] if q else (past.get((r['year'], r['pick'])) or {}).get('fv')
                     if fv is not None and q is None and not NM.same(past[(r['year'], r['pick'])]['name'], p['n']):
                         fv = None
-                rows.append({'n': p['n'], 'tm': p['tm'], 'pos': p['pos'], 'age': p.get('ax', p.get('age')), 'war': p['war'], 'pwar': p.get('pwar'),
+                rows.append({'n': p['n'], 'id': p['id'], 'tm': p['tm'], 'pos': p['pos'], 'age': p.get('ax', p.get('age')), 'war': p['war'], 'pwar': p.get('pwar'),
                              'hpm': p.get('hpm'), 'toi': p['toi'], 'gp': p['gp'], 'pts': p.get('pts'), 'gsax': p.get('gsax'),
                              'pre': r['pick'] if r else None, 'preL': f"{r['year']} #{r['pick']}" if r else 'undrafted',
                              'pfv': fv, 'sub': '', **(hw(r.get('ht'), r.get('wt')) if r else {}), 'ph': ESPN_FACE.format('nhl', p['ph']) if p.get('ph') else None,
@@ -340,6 +340,13 @@ def nhl():
             seasons.append({'s': S, 'l': d['label'], 'rows': rows, 'games': d.get('games')})
         for p in d['players']:
             gp.setdefault(p['id'], []).append(p['gp'])
+    ov = J('data', 'ovr', 'nhl.json') or {}      # OVR (Noah, Nov 28): this season's grade by NHL id, scripts/ovr.py
+    oid = {str(r.get('id')): r for r in ov.get('rows', [])}
+    for se in seasons:
+        if se['s'] != ov.get('season'): continue
+        for r in se['rows']:
+            o = oid.get(str(r.get('id')))
+            if o: r['ovr'], r['ovs'] = o['ovr'], o.get('sk')
     seasons.reverse()
     write_ids('nhl', ids)
     write('nhl', {
@@ -348,6 +355,7 @@ def nhl():
         'views': [['war', 'WAR', 'WAR: wins over replacement this season, what happened'], ['pwar', 'pWAR', 'projected WAR: what this play is worth going forward'],
                   ['hpm', 'HPM', 'HPM: projected goals a 60 over an average player']],
         'cols': [col('war', 'WAR', 'wins over replacement this season', '1'), col('pwar', 'pWAR', 'projected WAR', '1'),
+                 col('ovr', 'OVR', 'OVR, 0-99 on the shared scale (this season; the 4th-best player on an average team 80)', 'i'),
                  col('hpm', 'HPM', 'projected goals a 60 over average', 's2', 1), col('gp', 'GP', 'games', 'i', 1),
                  col('toi', 'TOI', 'minutes on ice', 'i', 1), col('pts', 'Pts', 'points', 'i', 1)],
         'pre': {'l': 'Pick', 't': 'draft class and overall pick'}, 'pfv': {'l': 'Pre FV', 't': 'FV at the draft on the hockey prospects board, mean outcome'},
@@ -599,11 +607,16 @@ def hockey():
                          'lo': hockey_logo(p.get('logo'))})
     if not rows:
         raise SystemExit('hockey: no HockeyTech rows (feed down?), keeping the last file')
+    ov = NM.Matcher([dict(r, name=r['n']) for r in (J('data', 'ovr', 'nhl.json') or {}).get('rows', [])], team=None, pos=None)
+    for r in rows:      # OVR (Noah, Nov 28): his NHL grade when he has played in the NHL this season
+        o, _ = ov.find(r['n'])
+        if o and o.get('smp'): r['ovr'] = o['ovr']
     write('hockey', {
         'title': 'first-year: CHL and AHL rookies', 'key': 'nhle',
         'def': 'first-year: rookies in the OHL, WHL, QMJHL or AHL (HockeyTech\'s rookie flag). FV from the prospect board (coming class) or the pipeline (drafted). NHLe = points a game x the fitted league factor x 82.',
         'views': [['nhle', 'NHLe', 'NHL-equivalent points a season'], ['fv', 'FV', 'FV where graded, mean outcome'], ['pts', 'Pts', 'points']],
         'cols': [col('nhle', 'NHLe', 'NHL-equivalent points per 82', '1'), col('fv', 'FV', 'FV, mean outcome (board or pipeline)', 'i'),
+                 col('ovr', 'OVR', 'NHL OVR, 0-99, for a first-year with NHL games this season', 'i'),
                  col('ppg', 'P/GP', 'points a game', '2', 1), col('gp', 'GP', 'games', 'i', 1), col('g', 'G', 'goals', 'i', 1),
                  col('pts', 'Pts', 'points', 'i', 1)],
         'pre': {'l': 'Draft', 't': 'drafted: class and pick; coming class: x = expected slot; else draft class'},

@@ -1664,6 +1664,23 @@
    "run_hint": "python3 scripts/research/ovr_nov28/run.py nba nhlF nhlD nhlG soccer"
   },
   {
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "after": "nba:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "key": "ovr_firstyear_fv_nhl",
+   "sp": [
+    "NHL"
+   ],
+   "t": "NHL first-year OVR: draft-year FV on top of the OVR inputs, fit on first-year skaters only",
+   "was": "Nov 28 (firstyear.py): forwards next-season value r .448 to .455, t 2.45, rate t -.31, team t -.52 (passes the gate); defence r .290 to .287, t -.15. Held, not shipped: the fading FV prior on all rows failed the same day (ovr_rookie_fv_prior, NHL F t .54), so the forward pass waits for one more season",
+   "trigger": "2026-27 finished: one more season of first-year pairs",
+   "gate": "forwards pass the OVR gate again with 2026-27 added (t >= 2 on one target, worse on none past 1)",
+   "run_hint": "python3 scripts/research/ovr_nov28/firstyear.py"
+  },
+  {
    "key": "ovr_nfl_ideas",
    "t": "NFL OVR: this season's XP/60, career-snap shrink, age and sub-position offsets beside pXP/60, and the talent band, plus round 3's teammates' rate and games share",
    "sp": [
