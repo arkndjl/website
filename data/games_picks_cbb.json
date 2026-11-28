@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-11-28T21:46:14Z",
+ "asof": "2026-11-28T21:52:03Z",
  "recenter": {
-  "2026-11-28": 1.08
+  "2026-11-28": 1.07
  },
  "monitor": {
   "clocks": {
@@ -1660,19 +1660,19 @@
     }
    },
    "total | side: under": {
-    "n": 24,
-    "window": 24,
-    "mean": 0.042,
-    "t": 1.87,
-    "p": 0.9547,
-    "days": 11,
+    "n": 25,
+    "window": 25,
+    "mean": 0.0511,
+    "t": 2.19,
+    "p": 0.9745,
+    "days": 12,
     "sd": 0.1355,
     "cusum": 0.0,
     "cusumMax": 2.65,
     "h": 10.0,
     "rho": 0.306,
     "edge": {
-     "cusum": 0.54,
+     "cusum": 0.01,
      "cusumMax": 1.55,
      "h": 4.595
     },
@@ -1680,17 +1680,17 @@
     "why": "",
     "drift": {
      "mu1": 0.04,
-     "n": 24,
+     "n": 25,
      "sd": 0.1355,
      "rho": 0.306,
      "lo": -2.944,
      "hi": 2.944,
      "state": "watching",
      "at": null,
-     "llr": -0.457,
-     "info": 2.09,
-     "real": 0.551,
-     "realSe": 0.806,
+     "llr": 0.067,
+     "info": 2.18,
+     "real": 0.789,
+     "realSe": 0.781,
      "need": 68
     }
    },
@@ -1807,30 +1807,30 @@
   "since": "2026-11-11T20:00:00Z",
   "why": "owner: paper until live picks beat the close (Nov 11 2026)",
   "pooled": {
-   "n": 424,
-   "days": 18,
-   "llr": -3.064,
+   "n": 425,
+   "days": 19,
+   "llr": -2.381,
    "lo": -2.944,
    "hi": 2.944,
    "state": "paused",
    "at": "2026-11-16",
    "sd": 0.12,
    "rho": 0.05,
-   "real": 0.056,
+   "real": 0.084,
    "realSe": 0.197,
-   "clvRet": -0.0036,
+   "clvRet": -0.003,
    "evDU": 0.0225
   },
   "back": {
-   "n": 305,
-   "clvRet": 0.0098,
-   "t": 1.55,
-   "days": 15
+   "n": 306,
+   "clvRet": 0.0107,
+   "t": 1.63,
+   "days": 16
   }
  },
  "model": {
   "asof": "2026-11-28T16:28:58Z",
-  "ageH": 5.3,
+  "ageH": 5.4,
   "stale": false
  },
  "picks": [],
@@ -2089,6 +2089,22 @@
    "tm": 136.1
   },
   {
+   "id": "401920139",
+   "sport": "cbb",
+   "kick": "2026-11-28T22:00:00Z",
+   "home": "Cal State Bakersfield",
+   "away": "Northern Arizona",
+   "mk": "total",
+   "side": "under",
+   "line": 148.5,
+   "price": -121.0,
+   "edge": 2.4,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: under)",
+   "m": 7.6,
+   "tm": 146.1
+  },
+  {
    "id": "401927367",
    "sport": "cbb",
    "kick": "2026-11-28T23:00:00Z",
@@ -2103,22 +2119,6 @@
    "why": "edge under 7",
    "m": -4.2,
    "tm": 143.2
-  },
-  {
-   "id": "401920139",
-   "sport": "cbb",
-   "kick": "2026-11-28T22:00:00Z",
-   "home": "Cal State Bakersfield",
-   "away": "Northern Arizona",
-   "mk": "total",
-   "side": "under",
-   "line": 147.5,
-   "price": -107.0,
-   "edge": 1.4,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 7.6,
-   "tm": 146.1
   },
   {
    "id": "401917551",
@@ -2333,9 +2333,9 @@
   "401920139": {
    "mk": "total",
    "side": "under",
-   "line": 147.5,
-   "price": -107.0,
-   "edge": 1.4,
+   "line": 148.5,
+   "price": -121.0,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "Cal State Bakersfield",
@@ -2455,7 +2455,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 29802,
+  "snapshots": 29803,
   "buckets": [
    {
     "when": "24h+",
@@ -21333,7 +21333,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-28T21:46:14Z",
+ "checked": "2026-11-28T21:52:03Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
