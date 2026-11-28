@@ -2247,7 +2247,8 @@
   "sp": [
    "NBA",
    "NFL",
-   "NHL"
+   "NHL",
+   "Soccer"
   ],
   "what": "A grade of a pro player's skill from his sport's most predictive rate, on one scale for every pro sport.",
   "use": "The OVR boards, team OVR, and the OVR tile on pro player and team cards.",
@@ -2316,7 +2317,7 @@
    ]
   },
   "top": {
-   "t": "best in each league · 2026-11-28",
+   "t": "best in each league · OVR at rank · 2026-11-28",
    "rows": [
     [
      "Victor Wembanyama",
@@ -2324,15 +2325,13 @@
      "SAS",
      97,
      null,
-     "/img/nba/sas.png"
-    ],
-    [
-     "Connor McDavid",
-     "NHL",
-     "EDM",
-     95,
-     null,
-     "/img/nhl/edm.png"
+     "/img/nba/sas.png",
+     [
+      88,
+      83,
+      81,
+      76
+     ]
     ],
     [
      "Xavier McKinney",
@@ -2340,60 +2339,52 @@
      "GB",
      94,
      null,
-     "/img/nfl/gb.png"
+     "/img/nfl/gb.png",
+     [
+      89,
+      84,
+      81,
+      75
+     ]
     ],
     [
-     "Nikola Jokić",
-     "NBA",
-     "DEN",
-     96,
-     null,
-     "/img/nba/den.png"
-    ],
-    [
-     "Leon Draisaitl",
+     "Connor McDavid",
      "NHL",
      "EDM",
      95,
      null,
-     "/img/nhl/edm.png"
+     "/img/nhl/edm.png",
+     [
+      90,
+      84,
+      81,
+      70
+     ]
     ],
     [
-     "Penei Sewell",
-     "NFL",
-     "DET",
-     92,
+     "Michael Olise",
+     "Soccer",
+     "Bayern Munich",
+     97,
      null,
-     "/img/nfl/det.png"
-    ],
-    [
-     "Shai Gilgeous-Alexander",
-     "NBA",
-     "OKC",
-     95,
-     null,
-     "/img/nba/okc.png"
-    ],
-    [
-     "Adam Fox",
-     "NHL",
-     "NYR",
-     94,
-     null,
-     "/img/nhl/nyr.png"
-    ],
-    [
-     "Blake Cashman",
-     "NFL",
-     "MIN",
-     91,
-     null,
-     "/img/nfl/min.png"
+     "/img/soccer/tm/27.png",
+     [
+      92,
+      86,
+      84,
+      73
+     ]
     ]
    ],
-   "dec": 0
+   "dec": 0,
+   "cols": [
+    "10th",
+    "50th",
+    "100th",
+    "repl"
+   ]
   },
-  "foot": "80 = the 4th-best player on an average team in every league · NBA replacement lands at 76",
+  "foot": "80 = the 4th-best player on an average team in every league · repl = replacement level",
   "x": 1,
   "ab": "OVR"
  }
