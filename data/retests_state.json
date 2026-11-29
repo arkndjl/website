@@ -1,9 +1,9 @@
 {
-"asof":"2026-11-28",
-"n":107,
+"asof":"2026-11-29",
+"n":122,
 "count":{
 "watching":1,
-"waiting":103,
+"waiting":118,
 "shipped":3
 },
 "next":[
@@ -211,6 +211,22 @@
 "state":"waiting"
 },
 {
+"key":"outfits_weights",
+"t":"CATALOGUE outfits: colour weights and line refit on the check / X votes",
+"sp":[
+"Site"
+],
+"ar":"site",
+"kind":"deferred",
+"how":"watch",
+"was":"Nov 29: no votes yet, hand weights and 82 ship",
+"trigger":"40 of Noah's votes with 10 checks and 10 Xs (or 200 votes pooled)",
+"gate":"out-of-fold log loss on Noah's votes, paired t <= -2 against the hand weights; the line ships when its out-of-fold accuracy is at least 82's",
+"due":"2027-01-15",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"cs2_repl_role",
 "t":"CS2 replacement level by role (AWP / rifle)",
 "sp":[
@@ -223,6 +239,24 @@
 "gate":"scripts/cs2_value.py fee test: replacement by role against one line, leave one fee out, t >= 2",
 "due":"2027-01-15",
 "est":1,
+"state":"waiting"
+},
+{
+"key":"ovr_context_cross_sport",
+"t":"OVR context in other sports (cross-sport rule): NBA usage and on/off team context, soccer minutes by game state and league context, NFL alignment and snap share",
+"sp":[
+"NBA",
+"Soccer",
+"NFL"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: not run; the season files carry no usage, on/off or alignment fields (teammates' rate, the nearest analogue, already shipped in the NBA and soccer)",
+"trigger":"a season-by-season source for usage and on/off (NBA), game state minutes (soccer), alignment (NFL)",
+"gate":"the OVR gate against the live form",
+"due":"2027-01-15",
+"est":0,
 "state":"waiting"
 },
 {
@@ -337,6 +371,22 @@
 "state":"waiting"
 },
 {
+"key":"outfits_types",
+"t":"CATALOGUE outfits: piece-type pairs on top of colour",
+"sp":[
+"Site"
+],
+"ar":"site",
+"kind":"deferred",
+"how":"watch",
+"was":"Nov 29: no votes yet, colour only ships",
+"trigger":"60 of Noah's votes with 10 checks and 10 Xs",
+"gate":"out-of-fold log loss on Noah's votes, colour plus type pairs against colour alone, paired t <= -2",
+"due":"2027-02-15",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"coach_watch_cfb",
 "t":"Coaching watch, CFB (Leave% and likeliest jobs)",
 "sp":[
@@ -437,17 +487,33 @@
 "state":"waiting"
 },
 {
-"key":"nfl_ovr_posscale",
-"t":"NFL OVR: position-scaled grade (shipped on Noah's call) against one scale on next season's value",
+"key":"ovr_tiebreak_nfl",
+"t":"NFL OVR ties: this season's snaps against the unrounded grade on next season's value among tied pairs",
 "sp":[
 "NFL"
 ],
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 28: grading within each position group lost on next-season value, r .395 to .324, t -5.65, 0 of 9 seasons; shipped anyway (Noah, Nov 28)",
+"was":"Nov 28: snaps ordered .541 of tied pairs right against .517 for the unrounded grade, t 1.88 (9 seasons); minutes passed in the NBA, NHL and soccer",
 "trigger":"2026 season finished: one more target season",
-"gate":"position-scaled no worse than one scale on next-season value r, |t| < 1; else bring the one scale (o1 in data/ovr/nfl.json) back to Noah",
+"gate":"snaps beat the unrounded grade at t >= 2",
+"due":"2027-02-28",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nfl_ovr_posscale",
+"t":"NFL OVR: the half blend (within-position weight .5) against one scale on next season's value",
+"sp":[
+"NFL"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: grading within each position group lost on next-season value, r .395 to .324, t -5.65, 0 of 9 seasons; shipped anyway (Noah, Nov 28); Nov 28: Noah chose the half blend (weight .5 on the within-position z): r .387 against .395 on one scale, t -1.46; top 30 22 skill players",
+"trigger":"2026 season finished: one more target season",
+"gate":"half blend no worse than one scale on next-season value r, |t| < 1; else bring the weights back to Noah",
 "due":"2027-02-28",
 "est":1,
 "state":"waiting"
@@ -480,6 +546,38 @@
 "was":"Nov 28: per-group slopes did not beat one slope (t -.25); RB slope -1.68 (SE 1.14) against 2.09 pooled; RB slope of its own t -1.33, 6 of 9 seasons (a second look, not pre-registered)",
 "trigger":"2026 season finished: one more target season, the RB split scored forward as registered here",
 "gate":"RB slope of its own beats one slope on held-out team margin error, t <= -2",
+"due":"2027-02-28",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nfl_ol_credit",
+"t":"NFL offensive line credit: the line on its own slope on next season's team margin, and a heavier within-position weight for linemen in OVR",
+"sp":[
+"NFL"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: OL slope worse held out (MSE 30.139 to 30.317, t 2.50, better in 1 of 9 seasons), full-sample multiplier 0.83 (90% -1.17 to 3.77); OL within-position weight .7 costs value r .387 to .382 (t -17.5, 0 of 9), 1.0 to .370; Nov 28: OL within-position weight .7 shipped on Noah's call (NFL_WPOS in ovr.py); held out it costs value r .387 to .382",
+"trigger":"2026 season finished: one more target season",
+"gate":"OL slope beats pooled at t <= -2 on team margin; else bring the .7 weight back to Noah if r falls further",
+"due":"2027-02-28",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"pwar_nfl_age_role",
+"t":"NFL pXP/60: age by group or sub-position, snap-share prior, on top of the market prior",
+"sp":[
+"NFL"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: age by group t -1.06 (5/9), by sub-position -.99 (6/9), snap share +3.25",
+"trigger":"2026 season finished",
+"gate":"paired t <= -2 against marcelM, 7+ of 9 seasons",
 "due":"2027-02-28",
 "est":1,
 "state":"waiting"
@@ -882,6 +980,22 @@
 "state":"waiting"
 },
 {
+"key":"pwar_soccer_role",
+"t":"Soccer p/90: share of the season's minutes as a term",
+"sp":[
+"Soccer"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: t -3.31 but time split -1.28",
+"trigger":"2026-27 finished",
+"gate":"paired t <= -2, time split t <= -2",
+"due":"2027-06-29",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"soccer_youth_index",
 "t":"Youth international index in prospect FV",
 "sp":[
@@ -998,6 +1112,38 @@
 "state":"waiting"
 },
 {
+"key":"pwar_nba_side_posage",
+"t":"NBA pXPM: separate shrink for offense and defense, age by position (G / F / C)",
+"sp":[
+"NBA"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: every fold picked ko = kd = 200 (no change); position aging t -1.3, 8/15",
+"trigger":"2026-27 finished",
+"gate":"per-season paired t <= -2 on next-season XPM RMSE",
+"due":"2027-07-04",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"ovr_firstyear_fv_nhl",
+"t":"NHL first-year OVR: draft-year FV on top of the OVR inputs, fit on first-year skaters only",
+"sp":[
+"NHL"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28 (firstyear.py): forwards next-season value r .448 to .455, t 2.45, rate t -.31, team t -.52 (passes the gate); defence r .290 to .287, t -.15. Held, not shipped: the fading FV prior on all rows failed the same day (ovr_rookie_fv_prior, NHL F t .54), so the forward pass waits for one more season; Nov 28: shipped for forwards on Noah's call (\"ship it now, it passed\"); this retest checks it holds with 2026-27 added",
+"trigger":"2026-27 finished: one more season of first-year pairs",
+"gate":"forwards still pass the OVR gate with 2026-27 added; else take the FV term off",
+"due":"2027-07-04",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"ovr_fv_anchor",
 "t":"OVR as the FV outcome anchor (NBA): draft-year FV against OVR after three NBA seasons, beside the pre-draft rank",
 "sp":[
@@ -1007,7 +1153,7 @@
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 28: FV on file for 2011-2024 rookies ranks third-season OVR at Spearman 0.23, the pre-draft rank at 0.42 on the same rows (t -3.94, FV ahead in 2 of 14 classes); not used as an anchor",
+"was":"Nov 28: FV on file for 2011-2024 rookies ranks third-season OVR at Spearman 0.23, the pre-draft rank at 0.42 on the same rows (t -3.94, FV ahead in 2 of 14 classes); not used as an anchor; Nov 28 rerun on the round 3 OVR: unchanged, t -3.94",
 "trigger":"2026-27 finished and point-in-time draft-year FV restated on today's CBB FV model for past classes",
 "gate":"FV ranks third-season OVR at least as well as the pre-draft rank (t > -1) before OVR outcomes are used to set FV tiers",
 "due":"2027-07-04",
@@ -1043,7 +1189,7 @@
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 28: peak passed nowhere (NBA team t 2.77 but value r t -1.73); spread NBA rate t 3.16 worse; NHL F top end rate t 3.13 worse; NHL D games share rate t -2.02 but team t -2.49; NHL F age by position team t -2.75; goalies nothing",
+"was":"Nov 28: peak passed nowhere (NBA team t 2.77 but value r t -1.73); spread NBA rate t 3.16 worse; NHL F top end rate t 3.13 worse; NHL D games share rate t -2.02 but team t -2.49; NHL F age by position team t -2.75; goalies nothing; Nov 28 refit on pWAR round 2: NHL F teammates' rate no longer passes (team t 1.80), round 2 trend now passes for F (value t 3.68, team t 2.53)",
 "trigger":"2026-27 finished: one more season pair",
 "gate":"the OVR gate against the live form",
 "due":"2027-07-04",
@@ -1179,6 +1325,38 @@
 "state":"waiting"
 },
 {
+"key":"pwar_nhl_d_comps",
+"t":"NHL defencemen pWAR: every HPM component as its own term (shipped for forwards)",
+"sp":[
+"NHL"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: t -2.34 but time split .77",
+"trigger":"2026-27 finished",
+"gate":"paired t <= -2 and time split t <= -2 against shipped D pWAR",
+"due":"2027-07-07",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"ovr_game_rv_nhl",
+"t":"NHL game model: each returning skater's projected HPM in the lineup value (rv) replaced by a line in his OVR rate (or plain pWAR a 60), fit on last season's skaters",
+"sp":[
+"NHL"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: OVR held-out log loss worse, lined t -1.98 / all t -2.29 (round 3 form), -2.20 / -2.69 after round 4; plain pWAR -1.75 / -1.94; HPM stays",
+"trigger":"2026-27 finished; or point-in-time OVR coefficients (fit only on seasons before each game season)",
+"gate":"nhl_games gate: tune t >= 1.5, held > -1, lined and all games",
+"due":"2027-07-07",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"nhl_pwar_goalie_form",
 "t":"NHL goalie pWAR with the last three seasons' WAR a 60 (and age) beside HPM",
 "sp":[
@@ -1190,6 +1368,22 @@
 "was":"Nov 28: both vs cal t -1.90, bage t -1.89 (leave one season out, 1,076 goalie-seasons); time split t -7.97 vs live but not vs cal",
 "trigger":"2026-27 finished, a 17th season of goalie pairs",
 "gate":"scripts/research/nhl_pwar_nov28/test.py: G both beats cal at t <= -2 leave one season out and on the time split, most seasons, slope .8-1.2",
+"due":"2027-07-07",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"pwar_nhl_goalie",
+"t":"NHL goalie pWAR: Marcel WAR a 60 at 4,000-16,000 minutes, age, workload share",
+"sp":[
+"NHL"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: Marcel at 8,000 min t -1.98 (split -2.09, 14/16), just short; age t -2.47 but split -.26; workload -.07",
+"trigger":"2026-27 finished",
+"gate":"paired t <= -2 against goalies' pWAR, time split t <= -2, most seasons won",
 "due":"2027-07-07",
 "est":1,
 "state":"waiting"
@@ -1211,6 +1405,22 @@
 "state":"waiting"
 },
 {
+"key":"pwar_nhl_round2_fail",
+"t":"NHL pWAR: TOI a game (role), centre aging, age x rate, Marcel weights, EV / ST split, offense / defense WAR terms on forwards' components",
+"sp":[
+"NHL"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: on top of the components form role t -1.51, off / def t -.85, EV / ST t 1.58; centre aging t -1.63 alone; age x pWAR -.43; weights 1/.5/.25 +3.27",
+"trigger":"2026-27 finished (one more season of pairs)",
+"gate":"paired t <= -2 against shipped pWAR, time split t <= -2, most seasons won, slope .8-1.2",
+"due":"2027-07-07",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"ovr_team_input",
 "t":"OVR as a team strength input: the roster's OVR rate (with its held-out extra terms) against the plain projection rate it is read from, minutes-weighted, on next season's team result",
 "sp":[
@@ -1220,9 +1430,25 @@
 "ar":"teams",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 28: NBA R2 0.6991 to 0.6992 (t 0.25; OVR is a straight line in pXPM there, so nothing to add), NHL 0.5172 to 0.5216 (t 0.92, 6 of 13 seasons)",
+"was":"Nov 28: NBA R2 0.6991 to 0.6992 (t 0.25; OVR is a straight line in pXPM there, so nothing to add), NHL 0.5172 to 0.5216 (t 0.92, 6 of 13 seasons); Nov 28 rerun on the round 3 OVR: NBA 0.6991 to 0.7022 (t 1.17), NHL 0.5172 to 0.5233 (t 1.18), still short; Nov 28 after the round 4 context: NHL 0.5172 to 0.5343 (t 2.19, 9 of 13 seasons) and on last season's minutes 0.4433 to 0.4687 (t 3.44), so NHL passes (team OVR already reads OVR); NBA unchanged (t 1.17); Nov 28: NHL passed after round 4 (t 2.19); NBA still short",
 "trigger":"2026-27 NHL finished: one more team-season pair",
 "gate":"paired t >= 2 on per-season R2 over the plain rate",
+"due":"2027-07-07",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"ovr_round4_ideas",
+"t":"OVR round 4 context that failed: power play and penalty kill share of ice time (NHL F and D), defensive-zone starts for defencemen; quality of competition untested (no source)",
+"sp":[
+"NHL"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: PP share NHL F rate t -2.39 and value t 2.31 but team R2 t -1.48; PK share F team t -3.08, D team t -2.21; D zone starts rate t -2.09 but value t -1.17. Shipped: F zone starts + off-ice xG share (team t 3.92), D off-ice xG share (team t 3.42); Nov 28 refit on pWAR round 2: F zone starts no longer pass (rate t -.19), F off-ice share still passes (team t 8.17)",
+"trigger":"2026-27 finished: one more season pair; a quality-of-competition source",
+"gate":"the OVR gate against the live form (round 4)",
 "due":"2027-07-07",
 "est":1,
 "state":"waiting"
@@ -1304,7 +1530,7 @@
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 28: failed; right calls NBA 0.679 to 0.672 beside (t -1.09, 1 of 6 seasons), 0.663 in place (t -1.85); NHL 0.622 to 0.618 (t -0.58), 0.611 in place (t -1.49); NFL not run (no pXP/60 before 2023)",
+"was":"Nov 28: failed; right calls NBA 0.679 to 0.672 beside (t -1.09, 1 of 6 seasons), 0.663 in place (t -1.85); NHL 0.622 to 0.618 (t -0.58), 0.611 in place (t -1.49); NFL not run (no pXP/60 before 2023); Nov 28 rerun on the round 3 OVR: unchanged (NBA t -1.09, NHL t -0.58)",
 "trigger":"one more full season in each payroll panel; NFL once pXP/60 files reach a verdict season (s + 3 seen)",
 "gate":"ovr_input.py: right-call t >= 2 against the live verdict and most seasons won",
 "due":"2027-07-20",
@@ -1400,6 +1626,23 @@
 "trigger":"one more college season has three NBA seasons to show (realized FV through 2019-20)",
 "gate":"scripts/research/cbb_live_nov28/prereg.md test 2: held-out realized rung deviance, t <= -2 and better in 6+ of the seasons",
 "due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"payroll_ovr_value",
+"t":"Payroll Surplus with each player's value read from his OVR rate (OVR z above replacement x minutes) in place of this season's descriptive value, on next season's win%",
+"sp":[
+"NBA",
+"NHL"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: OVR surplus against the live surplus NBA MAE .0827 to .0810 (t -1.27, 5 of 9 seasons), NHL .0662 to .0652 (t -1.36, 6 of 11); failed. The OVR roster value without pay beat the descriptive roster value in the NHL (.0648 to .0615, t -3.03, 11 of 11) and fell short in the NBA (t -1.35), so a value-only payroll read is the lead for NHL",
+"trigger":"2026-27 finished: one more team-season pair in each payroll panel",
+"gate":"walk-forward MAE t <= -2 against the live surplus form and wins most seasons",
+"due":"2027-07-23",
 "est":1,
 "state":"waiting"
 },

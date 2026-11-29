@@ -271,6 +271,7 @@ def _test():
     cal = calendar()
     for t in real['tests']:
         assert t['how'] in ('hand', 'watch', 'auto') and t.get('t') and t.get('sp'), t
+        assert t.get('result') is None or (isinstance(t['result'], dict) and t['result'].get('v') in VNAME), ('result must be {d, v, e}', t['key'])
         assert t['how'] != 'watch' or t.get('watch'), t
         assert t['how'] != 'auto' or (t.get('run') and t.get('verdict')), t
         resolve(t, cal)                                            # every date resolves
