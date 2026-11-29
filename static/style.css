@@ -2769,6 +2769,15 @@ table.trophycase__hist td.trophycase__post {
 .winpane__text p { margin: 0 0 10px; }
 .winpane__text ul { margin: 0 0 10px; padding-left: 18px; }
 
+/* 404 (layouts/404.html): the code in a sunken well, lilac and iris copies stepped off behind the teal one */
+.err404 { max-width: 520px; }
+.err404__well { margin: 10px 12px 0; padding: 28px 12px; text-align: center; background: var(--win-well); border: 2px solid; border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); overflow: hidden; }
+.err404__code { display: inline-block; font-size: 96px; line-height: 1; letter-spacing: 0.08em; color: #7fffd4; text-shadow: 4px 4px 0 var(--iris), 8px 8px 0 var(--win-dark); }
+.err404__bar { display: flex; gap: 8px; margin: 10px 12px 0; }
+.err404__bar a.cfb__btn { text-decoration: none; padding: 3px 12px; }
+@keyframes err404-skip { 0%, 86%, 100% { transform: none; text-shadow: 4px 4px 0 var(--iris), 8px 8px 0 var(--win-dark); } 88% { transform: translateX(-4px); text-shadow: 8px 4px 0 var(--iris), 12px 8px 0 var(--win-dark); } 92% { transform: translateX(4px); text-shadow: 0 4px 0 var(--iris), -4px 8px 0 var(--win-dark); } }
+@media (prefers-reduced-motion: no-preference) { .err404__code { animation: err404-skip 3.2s steps(1) infinite; } }
+
 .winpane__sprite {
   flex: none;
   padding: 6px;
@@ -2906,6 +2915,9 @@ table.trophycase__hist td.trophycase__post {
   background: var(--win-title);
   border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark);
 }
+/* a pressed button sits one pixel down and right, like the title-bar buttons */
+.cfb__chip:active,
+.cfb__btn:active { translate: 1px 1px; }
 
 .cfb__check {
   display: inline-flex;
@@ -3401,6 +3413,13 @@ table.trophycase__hist td.trophycase__post {
   background: rgba(36, 26, 58, 0.8);
 }
 .gfx__win { margin: 0; width: min(1100px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
+/* the dialog opens in three hard steps (backdrop, then the window growing from 80%); still under reduced motion */
+@keyframes gfx-dim { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gfx-open { from { transform: scale(0.8); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .gfx { animation: gfx-dim 0.12s steps(3, jump-none) backwards; }
+  .gfx__win { animation: gfx-open 0.16s steps(3, jump-none) 0.04s backwards; }
+}
 .gfx__body { margin: 10px 12px 0; padding: 2px; overflow: auto; background: var(--win-well); border: 2px solid; border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); }
 .gfx__body img, .gfx__body canvas { display: block; width: 100%; height: auto; max-height: calc(100vh - 160px); object-fit: contain; margin: 0; image-rendering: pixelated; }
 .gfx__bar { display: flex; gap: 8px; justify-content: flex-end; padding: 10px 12px 12px; }
@@ -3704,6 +3723,12 @@ table.trophycase__hist td.trophycase__post {
 .menu-sub__list a { display: flex; align-items: center; gap: 6px; padding: 4px 8px; white-space: nowrap; text-decoration: none; }
 .menu-sub__list a:hover, .menu-sub__list a:focus-visible { color: var(--win-dark); background: var(--accent); }
 .menu-sub:hover > .menu-sub__list, .menu-sub:focus-within > .menu-sub__list, .menu-sub.is-open > .menu-sub__list { display: block; }
+/* menus and the search list unroll from their top edge in four hard steps (no fill: the clip is gone once open) */
+@keyframes win-unroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .menu-sub:hover > .menu-sub__list, .menu-sub:focus-within > .menu-sub__list, .menu-sub.is-open > .menu-sub__list,
+  .menu--mobile.open .menu__dropdown, .srch-bar__drop:not([hidden]) { animation: win-unroll 0.16s steps(4, jump-none); }
+}
 .menu--mobile .menu-child a { padding-left: 22px !important; }
 
 /* ---- ARKBOARD sport switcher ---- */
@@ -4950,6 +4975,8 @@ code, pre, kbd, samp, pre code, .highlight, .highlight pre, .highlight code {
 /* header bar: end of the menu row; a sunken well with the pixel magnifier, "/" key cap, dropdown window */
 .navigation-menu { align-items: flex-start; gap: 16px; }
 .srch-bar { position: relative; flex: 0 1 300px; min-width: 200px; margin: -4px 0 0; z-index: 900; }
+/* wide screens: the search box gives up width (300 to 200 px) before the last menu item drops to a row of its own */
+@media (min-width: 1400px) { .navigation-menu__inner { flex: 1 0 auto; max-width: calc(100% - 216px); } .srch-bar { flex: 0 1 300px; } }
 .srch-bar__box { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 6px 0 8px; background: var(--win-well); border: 2px solid; border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); cursor: text; }
 .srch-bar__box:focus-within { outline: 1px dotted var(--accent); outline-offset: 2px; }
 .srch-bar__icon { flex: none; width: 16px; height: 16px; fill: var(--accent); }
@@ -5154,7 +5181,7 @@ a.tick__g--nw:hover .tick__me { color: #fff; }
 /* Tip page buttons (shortcodes/tip.html) */
 .tip { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.5em 0; }
 .tip__btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 2px solid #5fd4c4;
-  background: #3a2d57; color: #c8c7ff; font-family: "MS PGothic", monospace; text-decoration: none;
+  background: #3a2d57; color: #c8c7ff; font-family: inherit; text-decoration: none;
   box-shadow: 3px 3px 0 #2a1f40, 0 0 6px rgba(95, 212, 196, 0.35); image-rendering: pixelated; }
 .tip__btn:hover { border-color: #c8c7ff; color: #fff; }
 .tip__btn img { width: 16px; height: 16px; image-rendering: pixelated; border: 0; margin: 0; padding: 0; }
