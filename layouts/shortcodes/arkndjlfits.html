@@ -502,7 +502,7 @@
     }
     if (hat) put(f.hat, 0, 0);
     var O = f.outer ? put(f.outer, T.x + T.w * 0.12, T.y - 2) : null;
-    if (O) O.x = Math.min(O.x, T.x - O.w * 0.55);
+    if (O) O.x = T.x - O.w * 0.88;   // beside the top, only its edge tucked behind (Noah, Nov 29: the jacket has to show)
     // accessories: beside the top, right first, the left too when there is no jacket
     var xs = (f.x || []).slice(), L = [], R = [];
     xs.forEach(function (r, i) { (!O && i % 2 ? L : R).push(r); });
