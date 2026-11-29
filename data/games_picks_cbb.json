@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-11-29T15:14:41Z",
+ "asof": "2026-11-29T15:26:08Z",
  "recenter": {
   "2026-11-29": 1.14
  },
@@ -1830,29 +1830,13 @@
  },
  "model": {
   "asof": "2026-11-29T02:41:09Z",
-  "ageH": 12.6,
+  "ageH": 12.7,
   "stale": true
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401922254",
-   "sport": "cbb",
-   "kick": "2026-11-29T20:00:00Z",
-   "home": "Florida State",
-   "away": "West Florida",
-   "mk": "spread",
-   "side": "away",
-   "line": 26.5,
-   "price": -116.0,
-   "edge": 5.3,
-   "x": 3.5,
-   "why": "no edge at -116",
-   "m": 21.2,
-   "tm": 156.3
-  },
   {
    "id": "401925898",
    "sport": "cbb",
@@ -2070,12 +2054,28 @@
    "mk": "spread",
    "side": "away",
    "line": -5.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.5,
    "x": 4.0,
    "why": "edge under 4 (venue: neutral)",
    "m": -8.0,
    "tm": 153.7
+  },
+  {
+   "id": "401922254",
+   "sport": "cbb",
+   "kick": "2026-11-29T20:00:00Z",
+   "home": "Florida State",
+   "away": "West Florida",
+   "mk": "total",
+   "side": "over",
+   "line": 152.5,
+   "price": -121.0,
+   "edge": 3.8,
+   "x": 6.5,
+   "why": "edge under 6.5 (tier: mixed)",
+   "m": 21.2,
+   "tm": 156.3
   },
   {
    "id": "401920869",
@@ -2102,7 +2102,7 @@
    "mk": "spread",
    "side": "home",
    "line": 1.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.8,
    "x": 5.0,
    "why": "edge under 5 (line: <4)",
@@ -2279,7 +2279,7 @@
    "mk": "spread",
    "side": "away",
    "line": -5.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.5,
    "ev": null,
    "units": 0.0,
@@ -2336,11 +2336,11 @@
    "state": "under"
   },
   "401922254": {
-   "mk": "spread",
-   "side": "away",
-   "line": 26.5,
-   "price": -116.0,
-   "edge": 5.3,
+   "mk": "total",
+   "side": "over",
+   "line": 152.5,
+   "price": -121.0,
+   "edge": 3.8,
    "ev": null,
    "units": 0.0,
    "home": "Florida State",
@@ -2375,7 +2375,7 @@
    "mk": "spread",
    "side": "away",
    "line": 11.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 0.9,
    "ev": null,
    "units": 0.0,
@@ -2495,7 +2495,7 @@
    "mk": "spread",
    "side": "home",
    "line": 19.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -2531,7 +2531,7 @@
    "mk": "spread",
    "side": "home",
    "line": 1.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.8,
    "ev": null,
    "units": 0.0,
@@ -2627,7 +2627,7 @@
    "mk": "total",
    "side": "over",
    "line": 146.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.2,
    "ev": null,
    "units": 0.0,
@@ -2832,7 +2832,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 30494,
+  "snapshots": 30511,
   "buckets": [
    {
     "when": "24h+",
@@ -2845,21 +2845,21 @@
    },
    {
     "when": "6-24h",
-    "clvN": 6381,
-    "clvRet": -0.009,
-    "clvT": -4.51,
+    "clvN": 6382,
+    "clvRet": -0.0088,
+    "clvT": -4.44,
     "clv": 0.59,
     "beat": 0.389,
-    "still": 0.383
+    "still": 0.382
    },
    {
     "when": "1-6h",
-    "clvN": 2493,
-    "clvRet": -0.0416,
-    "clvT": -35.22,
+    "clvN": 2497,
+    "clvRet": -0.0415,
+    "clvT": -35.12,
     "clv": 0.06,
-    "beat": 0.162,
-    "still": 0.702
+    "beat": 0.163,
+    "still": 0.701
    },
    {
     "when": "<1h",
@@ -21726,7 +21726,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-29T15:14:41Z",
+ "checked": "2026-11-29T15:26:08Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
