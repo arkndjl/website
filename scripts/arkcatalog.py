@@ -4,8 +4,7 @@
 Source: the ARK project's wardrobe/catalog.json (one row an item: id, status keep | xmas, wave, cat, brand, name,
 price, was, size, url, img, cut, bg). Each piece is cut out (cut = the wardrobe cutout, else the photo's own alpha, else rembg) and
 saved as a transparent webp (static/img/arkcatalog/<slug>.webp); data/arkcatalog.json lists them in the
-page's row format (img, name, brand, cat, u, d) plus grp, o (catalog order), the packed grid cell (r, c, w, h) and the
-background (m, s). layouts/shortcodes/arkndjlcatalog.html draws the page. Run by hand after each wave:
+page's row format (img, name, brand, cat, u, d) plus grp, o (catalog order), the packed grid cell (r, c, w, h). layouts/shortcodes/arkndjlcatalog.html draws the page. Run by hand after each wave:
 
   python3 scripts/arkcatalog.py [path/to/catalog.json]      default /mnt/project-files/wardrobe/catalog.json
   python3 scripts/arkcatalog.py --test                      checks data/arkcatalog.json and its images
@@ -25,9 +24,9 @@ TYPE = {'tee': 'top', 'longsleeve': 'top', 'jersey': 'top', 'shirt': 'top', 'hoo
         'pants': 'bottom', 'shorts': 'bottom', 'sweatpants': 'bottom', 'jeans': 'bottom', 'shoes': 'shoes', 'cap': 'cap', 'hat': 'cap'}
 
 
-# ---- tiles: each piece is a transparent cutout (static/img/arkcatalog/<slug>.webp, longest side 900). The page draws its
-# pixel background on a canvas (motif m, seed s) and places it on a 6-column grid (r, c = top-left cell, w x h cells),
-# packed here with no holes. Shapes, motifs and seeds match the wardrobe reference page (wardrobe/arkcatalog_build.py).
+# ---- tiles: each piece is a transparent cutout (static/img/arkcatalog/<slug>.webp, longest side 900), shown on black and
+# placed on a 6-column grid (r, c = top-left cell, w x h cells), packed here with no holes. Shapes match the wardrobe
+# reference page (wardrobe/arkcatalog_build.py).
 def cutout(path):
     im = Image.open(path)
     if im.mode == 'RGBA' and (np.array(im)[:, :, 3] < 10).mean() > .05:
@@ -52,7 +51,6 @@ VAR = {'jacket': [(3, 3), (4, 3), (3, 2), (4, 2)], 'hoodie': [(3, 3), (4, 3), (3
        'sweatpants': [(2, 3), (2, 4), (3, 3)], 'sleeves': [(2, 3), (2, 2), (3, 2)],
        'shoes': [(3, 2), (4, 2), (2, 2)], 'ring': [(2, 2), (3, 2), (2, 3)], 'cap': [(2, 2), (3, 2), (2, 3)]}
 DEF = [(2, 2), (3, 2), (2, 3), (3, 3)]
-MOTIFS = ['arch', 'rose', 'halo', 'beams', 'shards', 'grid']
 COLS = 6
 
 def pack(items, look=4, limit=200000):
@@ -108,8 +106,7 @@ def build(src):
         cutout(os.path.join(base, src_img)).save(os.path.join(IMG, s + '.webp'), 'WEBP', quality=88, method=6)
         r = {'id': i['id'], 'grp': g, 'img': s + '.webp', 'name': i['name'], 'brand': i['brand'],
              'cat': CAT.get(i['cat'], 'clothes'), 'u': i['url'], 'd': i.get('added') or d.get('updated'),
-             'type': TYPE.get(i['cat'], 'acc'), 'shape': i['cat'], 'price': i['price'],
-             's': sum(ord(ch) * (k + 1) for k, ch in enumerate(i['id']))}
+             'type': TYPE.get(i['cat'], 'acc'), 'shape': i['cat'], 'price': i['price']}
         if i.get('was'): r['was'] = i['was']
         rows.append(r)
     order = sorted(groups.values(), key=lambda g: -g['k'])   # newest wave first, wish list last
@@ -117,11 +114,11 @@ def build(src):
     by = {r['id']: r for r in rows}; rows = []
     for n, (it, gr, gc, w, h) in enumerate(placed):
         r = by[it['id']]; r.pop('shape')
-        r.update(o=n, m=MOTIFS[n % len(MOTIFS)], w=w, h=h)
+        r.update(o=n, w=w, h=h)
         if gr is not None: r.update(r=gr + 1, c=gc + 1)
         rows.append(r)
     for g in order: g.pop('k')
-    out = {'about': 'ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, price / was = store price and the price before a sale, grp = shelf (wave-N, wish-list), o = catalog order; r / c = grid row / column (1-based, 6 columns), w x h = span in cells, m = background motif, s = its seed.',
+    out = {'about': 'ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, price / was = store price and the price before a sale, grp = shelf (wave-N, wish-list), o = catalog order; r / c = grid row / column (1-based, 6 columns), w x h = span in cells.',
            'asof': d.get('updated'), 'groups': order, 'items': rows}
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, indent=1)
     open(OUT, 'a').write('\n')
@@ -136,7 +133,7 @@ def test():
     gid = {g['id'] for g in d['groups']}
     assert d['items'], 'no items'
     for r in d['items']:
-        for k in ('id', 'grp', 'name', 'brand', 'cat', 'u', 'img', 'd', 'o', 'm', 's', 'w', 'h'):
+        for k in ('id', 'grp', 'name', 'brand', 'cat', 'u', 'img', 'd', 'o', 'w', 'h'):
             assert k in r, (r.get('id'), k)
         assert r['grp'] in gid, r['id']
         assert r['u'].startswith('https://'), r['id']
