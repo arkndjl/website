@@ -81,24 +81,25 @@ def sparkle(g, x, y, k, c=PL):
 
 def hero():
     frames = []
-    beat = [11, 12, 13, 12, 11, 11, 12, 11]
+    beat = [10, 11, 12, 11, 10, 10, 11, 10]
     for k in range(8):
         g = Grid(64, 40)
-        # display case
-        g.rect(2, 2, 40, 35, L); g.rect(3, 3, 38, 33, M); g.rect(5, 5, 34, 26, K)
-        g.rect(5, 5, 34, 1, D); g.rect(5, 5, 1, 26, D)
-        g.rect(3, 33, 38, 1, D); g.rect(8, 37, 28, 2, M); g.rect(8, 37, 28, 1, L)
-        for i in range(4): g.set(7 + i * 9, 32, T if (i + k) % 4 == 0 else D)       # base lights
+        # display case (x 2-41, y 2-37; the list x 45-61): lilac rim, dim bezel shaded in iris on the far edges
+        g.rect(2, 2, 40, 34, L); g.rect(3, 3, 38, 32, M); g.rect(40, 4, 1, 31, U); g.rect(4, 34, 37, 1, U)
+        g.rect(5, 5, 34, 26, K); g.rect(5, 5, 34, 1, D); g.rect(5, 5, 1, 26, D)
+        g.rect(8, 36, 28, 1, L); g.rect(8, 37, 28, 1, M)
+        for i in range(4): g.rect(6 + i * 10, 32, 2, 1, T if (i + k) % 4 == 0 else D)       # base lights
         # the star and its shadow
         r = beat[k]
-        star(g, 22, 18, r, PL, L, shade=PD)
+        star(g, 22, 17.5, r, PL, L, shade=PD)
         g.rect(22 - r // 2, 30, r, 1, D)
         sparkle(g, 9, 9, (k + 0) % 4 if k % 4 < 3 else 0)
         sparkle(g, 34, 8, (k + 2) % 4 if (k + 2) % 4 < 3 else 0, T)
         sparkle(g, 35, 25, (k + 1) % 3)
         # the list: rows light up one by one, a star bullet each
-        g.rect(45, 4, 17, 30, L); g.rect(46, 5, 15, 28, D); g.rect(46, 5, 15, 3, U); g.rect(57, 6, 2, 1, L)
-        lens = [9, 7, 10, 6, 8, 9]
+        g.rect(45, 4, 17, 30, L); g.rect(46, 5, 15, 28, D); g.rect(46, 5, 15, 3, U); g.rect(46, 8, 15, 1, K)
+        g.rect(47, 6, 4, 1, W); g.rect(58, 6, 2, 1, L)
+        lens = [9, 7, 9, 6, 8, 9]
         for j in range(6):
             y = 10 + j * 4
             on = j <= k
@@ -117,13 +118,15 @@ def teams():   # a pennant on a pole, waving
     out = []
     for k in range(4):
         g = sprite_frame()
-        g.rect(4, 3, 2, 19, L); g.rect(3, 21, 4, 2, M)
+        g.rect(4, 2, 1, 18, L); g.rect(5, 2, 1, 18, M); g.rect(3, 20, 4, 1, L); g.rect(3, 21, 4, 1, M)
         for x in range(6, 21):
             w = (x - 6) / 14
-            top = 4 + round(w * 4) + (1 if (x // 4 + k) % 2 else 0)
-            bot = 14 - round(w * 4) + (1 if (x // 4 + k) % 2 else 0)
-            if bot > top: g.rect(x, top, 1, bot - top, T if x < 9 else P)
-        g.rect(10, 8 + (k % 2), 5, 1, W)
+            top = 3 + round(w * 4) + (1 if (x // 4 + k) % 2 else 0)
+            bot = 13 - round(w * 4) + (1 if (x // 4 + k) % 2 else 0)
+            if bot > top:
+                g.rect(x, top, 1, bot - top, T if x < 9 else P)
+                if x >= 9: g.set(x, bot - 1, U)                              # the fold's shade
+        g.rect(10, 7 + (k % 2), 5, 1, W)
         out.append(g)
     return out
 
@@ -137,10 +140,8 @@ def players():   # a jersey whose number blinks
         g.rect(4, 6, 2, 3, P); g.rect(18, 6, 2, 3, P)
         g.rect(7, 6, 10, 14, P); g.rect(7, 19, 10, 1, U)
         c = W if k % 2 == 0 else PL
-        # 1
-        g.rect(9, 9, 1, 7, c); g.set(8, 10, c)
-        # 1
-        g.rect(14, 9, 1, 7, c); g.set(13, 10, c)
+        g.rect(9, 9, 1, 7, c); g.set(8, 10, c)                              # 11, centred on the chest (x 8-15 of 7-16)
+        g.rect(15, 9, 1, 7, c); g.set(14, 10, c)
         out.append(g)
     return out
 
@@ -176,12 +177,12 @@ def videos():   # a small CRT with a play mark and scanlines that roll
     out = []
     for k in range(4):
         g = sprite_frame()
-        g.rect(2, 4, 20, 15, L); g.rect(3, 5, 18, 13, K)
-        for y in range(5, 18):
+        g.rect(2, 3, 20, 15, L); g.rect(21, 4, 1, 14, M); g.rect(3, 17, 19, 1, M); g.rect(3, 4, 18, 13, K)
+        for y in range(4, 17):
             if (y + k) % 3 == 0: g.rect(3, y, 18, 1, D)
-        for i in range(5): g.rect(10, 8 + i, 1 + (i if i < 3 else 4 - i), 1, T)
-        g.rect(8, 19, 8, 1, M); g.rect(5, 20, 14, 2, L)
-        g.set(19, 16, T if k % 2 else M)
+        for i in range(5): g.rect(11, 8 + i, 1 + (i if i < 3 else 4 - i), 1, T)
+        g.rect(8, 18, 8, 1, M); g.rect(5, 19, 14, 1, L); g.rect(5, 20, 14, 1, M)
+        g.set(19, 15, T if k % 2 else M)
         out.append(g)
     return out
 
@@ -211,7 +212,19 @@ def svg(g):
     return ''.join(rects)
 
 
+def margins(frames):
+    w, h = frames[0].w, frames[0].h
+    pts = [(x, y) for g in frames for y in range(h) for x in range(w) if g.px[y][x] is not None]
+    xs, ys = [x for x, _ in pts], [y for _, y in pts]
+    return min(xs), w - 1 - max(xs), min(ys), h - 1 - max(ys)
+
+
 def main():
+    if '--check' in sys.argv:    # clear pixels around each sprite over its whole loop: left = right and top = bottom
+        for name, frames in [('hero-favorites', hero())] + [(f'fav-{k}', fn()) for k, fn in GROUPS.items()]:
+            le, ri, to, bo = margins(frames)
+            print(f'{name:16s} left {le} right {ri} top {to} bottom {bo}' + ('' if le == ri and to == bo else '  OFF CENTRE'))
+        return
     if '--symbol' in sys.argv:   # only the #icon-favorites body for layouts/partials/icons.html
         print(svg(icon(True))); return
     with open(os.path.join(PX, 'hero-favorites.html'), 'w') as f:
