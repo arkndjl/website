@@ -16,11 +16,11 @@
 <div class="win" data-tab="{{ $tab }}">
   <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-brush"/></svg>taste.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btn }}</div>
   <div class="wv-body wv-taste">
-    {{- with $t.cycle2 }}
-    <table><thead><tr><th>cycle 2</th><th title="kept / rated, {{ .waves }} wave{{ if ne .waves 1 }}s{{ end }}">{{ .kept }} / {{ .rated }}</th></tr></thead><tbody>
+    {{- range $cy := slice "3" "2" }}{{ with index $t (printf "cycle%s" $cy) }}
+    <table><thead><tr><th>cycle {{ $cy }}</th><th title="kept / rated, {{ .waves }} wave{{ if ne .waves 1 }}s{{ end }}">{{ .kept }} / {{ .rated }}</th></tr></thead><tbody>
     {{- range .notes }}<tr><td>{{ .k }}</td><td class="wrap">{{ .v }}</td></tr>{{ end }}
     </tbody></table>
-    {{- end }}
+    {{- end }}{{ end }}
     {{- with $t.lanes }}
     <table><thead><tr><th>lane</th><th title="share of keeps">keeps</th><th>hit rate</th><th>brands</th><th></th></tr></thead><tbody>
     {{- range . }}<tr><td class="wrap">{{ .l }}</td><td>{{ with .s }}<span class="wv-tbar"><i style="width:{{ mul . 2 }}%"></i></span>{{ . }}%{{ end }}</td><td class="wrap">{{ .h }}</td><td class="wrap">{{ .b }}</td><td class="wrap">{{ .v }}</td></tr>{{ end }}
