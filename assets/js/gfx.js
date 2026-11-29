@@ -5655,21 +5655,23 @@
   async function buildOutfit(btn) {
     if (!window.__arkOutfit) return null;
     var D = await window.__arkOutfit(btn.getAttribute('data-gfx-k') || ''); if (!D) return null;
-    var F = await frame(2160, 2700, 'ST. CLAIRE :: CATALOGUE', '', 'arkndjl.net/stclaire/catalogue', D.star ? '*OUTFITS' : 'OUTFIT');
+    // a black frame and backdrop on this card (Noah, Nov 29), the title bar stays purple
+    var cb = C.bg, cf = C.face; C.bg = '#07060b'; C.face = '#000';
+    try { var F = await frame(2160, 2700, 'ST. CLAIRE :: CATALOGUE', '', 'arkndjl.net/stclaire/catalogue', D.star ? '*OUTFITS' : 'OUTFIT'); } finally { C.bg = cb; C.face = cf; }
     F.canvas._name = D.ids.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60);
     var g = F.g, x = F.x, y = F.y, w = F.w, h = F.h, gap = 24, n = D.pieces.length;
     var logo = await loadImg('{{ "img/px/stclaire-logo.png" | relURL }}');
     // the key: numbered entries in two or three columns
-    var kc = n <= 4 ? 2 : 3, kr = Math.ceil(n / kc), eh = 112, keyH = Math.max(kr * eh + 40, 296);
+    var kc = n <= 4 ? 2 : 3, kr = Math.ceil(n / kc), eh = 84, keyH = Math.max(kr * eh + 28, 200);
     // the board: the dark stage over the rest of the card, the outfit on a 4:5 layout as big as fits, centred
-    var sy = y, sh = h - keyH - gap;
+    x -= 18; w += 36; y -= 18; h += 18; var sy = y, sh = h - keyH - 12;
     g.fillStyle = '#000'; g.fillRect(x, sy, w, sh);
     var rg = g.createRadialGradient(x + w / 2, sy + sh * 0.46, 0, x + w / 2, sy + sh * 0.46, Math.max(w, sh) * 0.62);
     rg.addColorStop(0, '#221d30'); rg.addColorStop(0.55, '#121019'); rg.addColorStop(1, '#000'); g.fillStyle = rg; g.fillRect(x, sy, w, sh);
     bevel(g, x, sy, w, sh, false, 4);
     // every piece placed in the page's boxes on a 800 x 1000 board, then the group they make scaled up to fill the stage
     var NUM = {}; D.pieces.forEach(function (p, i) { NUM[p.id] = i + 1; });
-    var tg = 64, P = tg + 40, rects = D.board.map(function (p) {
+    var tg = 96, P = 64, rects = D.board.map(function (p) {
       var c = p.crop, W0 = p.im.naturalWidth, H0 = p.im.naturalHeight, cw = (c[2] - c[0]) * W0, ch = (c[3] - c[1]) * H0;
       var X = 8 * p.box[0], Y = 10 * p.box[1], BW = 8 * p.box[2], BH = 10 * p.box[3], r = Math.min(BW / cw, BH / ch);
       return { p: p, sx: c[0] * W0, sy: c[1] * H0, cw: cw, ch: ch, X: X, Y: Y, BW: BW, BH: BH, dx: X + (BW - cw * r) / 2, dy: Y + (BH - ch * r) / 2, dw: cw * r, dh: ch * r };
@@ -5683,32 +5685,38 @@
       g.drawImage(q.p.im, q.sx, q.sy, q.cw, q.ch, q.dx, q.dy, q.dw, q.dh); q.id = q.p.id;
     });
     g.imageSmoothingEnabled = false;
-    // a number beside each piece: in the box's free side when there is room, else above it, else on its corner
-    rects.forEach(function (q) {
+    // a lilac #n beside each piece (Noah, Nov 29: no box): left of it (middle, then top), else right, else above, else below, wherever it
+    // covers no piece and no other number; on its top-left corner when there is no such place
+    var NF = 'italic 40px ' + FONT; g.font = NF;
+    var placed = [];
+    function hits(bx) { return rects.concat(placed).some(function (q) { var X = q.dx != null ? q.dx : q.X, Y = q.dy != null ? q.dy : q.Y, W = q.dw != null ? q.dw : q.W, H = q.dh != null ? q.dh : q.H; return bx.X < X + W && bx.X + bx.W > X && bx.Y < Y + H && bx.Y + bx.H > Y; }) || bx.X < x + 8 || bx.Y < sy + 8 || bx.X + bx.W > x + w - 8 || bx.Y + bx.H > sy + sh - 8; }
+    rects.slice().sort(function (p0, q0) { return NUM[p0.id] - NUM[q0.id]; }).forEach(function (q) {
       var k = NUM[q.id]; if (!k) return;
-      var tx, ty;
-      if (q.dx - q.X >= tg + 12) { tx = q.dx - tg - 12; ty = q.dy; }
-      else if (q.dy - q.Y >= tg + 12) { tx = q.dx; ty = q.dy - tg - 12; }
-      else { tx = q.X; ty = q.Y; }
-      numTag(g, Math.round(tx), Math.round(ty), tg, k);
+      var t = '#' + k, tw = Math.ceil(g.measureText(t).width) + 6, th = 44, gp = 12;
+      var c = [{ X: q.dx - tw - gp, Y: q.dy + q.dh / 2 - th / 2 }, { X: q.dx - tw - gp, Y: q.dy }, { X: q.dx + q.dw + gp, Y: q.dy + q.dh / 2 - th / 2 },
+        { X: q.dx + q.dw + gp, Y: q.dy }, { X: q.dx, Y: q.dy - th - gp }, { X: q.dx, Y: q.dy + q.dh + gp }].map(function (o) { return { X: o.X, Y: o.Y, W: tw, H: th }; });
+      var at = c.filter(function (o) { return !hits(o); })[0] || { X: q.dx + 10, Y: q.dy + 10, W: tw, H: th };
+      placed.push(at);
+      g.fillStyle = C.teal; g.fillText(t, at.X, at.Y + th / 2);
     });
     // the key
-    var ky = sy + sh + gap; well(g, x, ky, w, keyH);
-    var lz = 256, cw0 = Math.floor((w - 40 - (logo ? lz + 40 : 0)) / kc);
+    var ky = sy + sh + 12; g.fillStyle = '#000'; g.fillRect(x, ky, w, keyH); bevel(g, x, ky, w, keyH, false, 4);
+    var lz = keyH - 24 >= 192 ? 192 : 128, cw0 = Math.floor((w - 40 - (logo ? lz + 40 : 0)) / kc), oy0 = ky + Math.round((keyH - kr * eh) / 2);
     if (logo) g.drawImage(logo, x + w - 20 - lz, ky + Math.round((keyH - lz) / 2), lz, lz);
+    // each entry: the brand, then #n :: short name (Noah, Nov 29: the one place kept minimal)
     D.pieces.forEach(function (p, i) {
-      var col = Math.floor(i / kr), row = i % kr, ex = x + 20 + col * cw0, ey = ky + 20 + row * eh, tw = cw0 - tg - 48;
-      numTag(g, ex, ey + Math.round((eh - tg) / 2), tg, i + 1);
-      g.font = '30px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, String(p.b || '').toUpperCase(), tw), ex + tg + 20, ey + 34);
-      g.font = '40px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, shortName(p.n), tw), ex + tg + 20, ey + 78);
+      var col = Math.floor(i / kr), row = i % kr, ex = x + 24 + col * cw0, ey = oy0 + row * eh, cw1 = cw0 - 24;
+      var nt = '#' + (i + 1); g.font = NF; var nw = g.measureText(nt).width;
+      g.font = '22px ' + FONT; var sp = g.measureText(' :: ').width;
+      g.fillStyle = C.lilac; g.fillText(fit(g, String(p.b || '').toUpperCase(), cw1 - nw - sp), ex + nw + sp, ey + 24);
+      g.font = NF; g.fillStyle = C.teal; g.fillText(nt, ex, ey + 58);
+      g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText('::', ex + nw + 12, ey + 58);
+      var nx = ex + nw + 12 + g.measureText(':: ').width;
+      g.fillStyle = C.white; g.fillText(fit(g, shortName(p.n), ex + cw1 - nx), nx, ey + 58);
     });
     return F.canvas;
   }
-  function numTag(g, x, y, s, k) {   // a teal square with the piece's number, dark ink, a hard shadow
-    g.fillStyle = '#000'; g.fillRect(x + 6, y + 6, s, s);
-    g.fillStyle = C.teal; g.fillRect(x, y, s, s);
-    g.font = Math.round(s * 0.62) + 'px ' + FONT; g.fillStyle = C.dark; g.textAlign = 'center'; g.fillText(String(k), x + s / 2, y + s / 2 + 2); g.textAlign = 'left';
-  }
+
 
   document.addEventListener('click', async function (e) {
     var btn = e.target.closest('[data-gfx]'); if (!btn) return;

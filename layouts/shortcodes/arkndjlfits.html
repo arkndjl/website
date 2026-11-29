@@ -132,7 +132,7 @@
 .of-ch button[aria-pressed="true"]{color:#07060b;background:#c8c7ff;border-color:#c8c7ff}
 .of-b{position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000;background:radial-gradient(ellipse 58% 52% at 50% 46%,#221d30 0%,#121019 52%,#000 86%)}
 .of-p{position:absolute;display:flex;align-items:center;justify-content:center;text-decoration:none}
-.of-p canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;image-rendering:auto;transition:transform .12s steps(2)}
+.of-p canvas{display:block;width:100%;height:100%;image-rendering:auto;transition:transform .12s steps(2)}
 .of-p.is-dk canvas{filter:drop-shadow(0 0 1px rgba(232,230,244,.7)) drop-shadow(0 0 6px rgba(200,199,255,.22))}
 .of-p:hover canvas,.of-p:focus-visible canvas{transform:translate(-2px,-2px)}
 .of-p:focus-visible{outline:1px solid var(--ac-a)}
@@ -455,8 +455,54 @@
   }
 
   /* ---- layout: worn order down the middle, jacket and extras in the side columns (4:5 board, % boxes) ---- */
-  var BOX = { hat: [36, 2, 28, 12], top: [27, 14.5, 46, 31], bottom: [31, 46.5, 38, 36], shoes: [34, 84, 32, 14], outer: [1.5, 14.5, 24, 40] };
-  var SIDE = { l: [[1.5, 57, 23, 18], [1.5, 77, 23, 18]], r: [[75.5, 14.5, 23, 18], [75.5, 36, 23, 18], [75.5, 57, 23, 18]] };
+  /* ---- the outfit laid out at true size (Noah, Nov 29): each piece is scaled by a real measure for its kind (a tee's body length,
+     a pants' inseam plus rise, a shoe's length, a cap's width), so a beanie reads smaller than a jacket and shoes sit to scale with
+     pants. Worn order down the middle: hat, top, pants under the top's hem, shoes over the pants' hem; a jacket sits behind the top,
+     shifted left, collar level with the top; bags and jewelry in a column beside it (jewelry drawn larger than life).
+     Returned in draw order as boxes in % of a 4:5 board, each box the cutout's own shape. ---- */
+  function cm(r) {
+    var n = (r.n || '').toLowerCase(), s = r.s;
+    if (s === 'hat') return ['w', /beanie|knit|skully|flap/.test(n) ? 22 : 26];
+    if (s === 'top') return ['h', /hood|pullover/.test(n) ? 82 : /sweat|sweater|crew|rugby|polo/.test(n) ? 70 : /jersey/.test(n) ? 78 : 73];
+    if (s === 'outer') return ['h', /coat/.test(n) ? 95 : /hood/.test(n) ? 84 : 72];
+    if (s === 'bottom') return ['h', /short/.test(n) ? 52 : 104];
+    if (s === 'shoes') return ['w', /slide|slipper/.test(n) ? 32 : 36];   // the photos show a pair, one shoe ahead of the other
+    if (s === 'acc') return /card|holder/.test(n) ? ['w', 11] : /sunglass|cali|stereo|sl \d/.test(n) ? ['w', 14] : /backpack/.test(n) ? ['h', 36] : /crossbody|squire/.test(n) ? ['w', 24] : ['w', /large/.test(n) ? 40 : 34];
+    // jewelry is drawn larger than life (at true size a ring is a speck): chains 30 cm, bracelets and watches 16, rings and studs 14
+    return /chain|necklace|pendant|dog tag/.test(n) ? ['h', 30] : /bracelet|watch|g[mb]\w*-|full metal/.test(n) ? ['w', 16] : ['w', 14];
+  }
+  function sized(r) {   // the cutout's width and height in cm
+    var bx = r.a.box, W = r.im.naturalWidth * (bx[2] - bx[0]), H = r.im.naturalHeight * (bx[3] - bx[1]), m = cm(r);
+    return m[0] === 'w' ? [m[1], m[1] * H / W] : [m[1] * W / H, m[1]];
+  }
+  function layout(f) {
+    var P = [], top = f.top, y = 0;
+    function put(r, cx, ty) { var d = sized(r), o = { r: r, x: cx - d[0] / 2, y: ty, w: d[0], h: d[1] }; P.push(o); return o; }
+    var hat = f.hat ? sized(f.hat) : null;
+    if (hat) y = hat[1] + 4;
+    var T = put(top, 0, y), B = put(f.bottom, 0, T.y + T.h - Math.min(9, T.h * 0.12));
+    var S = put(f.shoes, 0, B.y + B.h - sized(f.shoes)[1] * 0.15);
+    if (hat) put(f.hat, 0, 0);
+    var O = f.outer ? put(f.outer, T.x + T.w * 0.12, T.y - 2) : null;
+    if (O) O.x = Math.min(O.x, T.x - O.w * 0.55);
+    // accessories: beside the top, right first, the left too when there is no jacket
+    var xs = (f.x || []).slice(), L = [], R = [];
+    xs.forEach(function (r, i) { (!O && i % 2 ? L : R).push(r); });
+    var right = Math.max(T.x + T.w, B.x + B.w) + 6, left = Math.min(T.x, B.x) - 6;
+    [[R, 1], [L, -1]].forEach(function (c) {
+      var yy = T.y + 4;
+      c[0].forEach(function (r) { var d = sized(r), o = put(r, c[1] > 0 ? right + d[0] / 2 : left - d[0] / 2, yy); yy += o.h + 6; });
+    });
+    // draw order: jacket, pants, top, shoes, hat, accessories
+    var rank = { outer: 0, bottom: 1, top: 2, shoes: 3, hat: 4, acc: 5, jew: 5 };
+    P.sort(function (a, b) { return rank[a.r.s] - rank[b.r.s]; });
+    // onto a 4:5 board, centred, 4% margin
+    var x0 = Math.min.apply(null, P.map(function (o) { return o.x; })), x1 = Math.max.apply(null, P.map(function (o) { return o.x + o.w; }));
+    var y0 = Math.min.apply(null, P.map(function (o) { return o.y; })), y1 = Math.max.apply(null, P.map(function (o) { return o.y + o.h; }));
+    // k = % of the board's width a cm takes; the board is 1.25 widths tall, so down the page a cm is k / 1.25 % of its height
+    var k = Math.min(92 / (x1 - x0), 92 * 1.25 / (y1 - y0)), ox = (100 - k * (x1 - x0)) / 2, oy = (100 - k * (y1 - y0) / 1.25) / 2;
+    return P.map(function (o) { return { r: o.r, b: [ox + k * (o.x - x0), oy + k * (o.y - y0) / 1.25, k * o.w, k * o.h / 1.25] }; });
+  }
   var board = root.querySelector('[data-of-b]'), go = root.querySelector('[data-of-go]');
   function piece(r, box, tag, anim) {
     var a = document.createElement('a'); a.className = 'of-p' + (r.a.dk ? ' is-dk' : '') + (anim ? ' is-in' : ''); a.dataset.s = r.s;
@@ -468,7 +514,7 @@
     a.appendChild(c);
     var lk = document.createElement('button'); lk.type = 'button'; lk.className = 'of-lk'; lk.dataset.lk = tag; lk.setAttribute('aria-label', 'keep ' + a.title);
     lk.setAttribute('aria-pressed', lock[tag] ? 'true' : 'false'); a.appendChild(lk);
-    board.appendChild(a);
+    board.appendChild(a); return a;
   }
   function stars(r) {
     var st = +r.st || 2.5, h = '';
@@ -576,7 +622,7 @@
   // *OUTFITS comes in a random order, drawn once a visit (and again from its own dice), so the minute refetch never reorders it
   var svOrd = {};
   function svRank(k) { if (!(k in svOrd)) svOrd[k] = Math.random(); return svOrd[k]; }
-  var svKeep = {};   // outfits unstarred on this draw of *OUTFITS stay on it (dimmed, the star can put them back) until it is drawn again
+  var svKeep = {}, svReading = false;   // outfits unstarred on this draw of *OUTFITS stay on it (dimmed, the star can put them back) until it is drawn again
   function savedList() { saved = Object.keys(starred).concat(Object.keys(svKeep).filter(function (k) { return !starred[k]; })).map(function (k) { return { k: k, t: starred[k], s: score0[k] }; }).sort(function (a, b) { return svRank(a.k) - svRank(b.k); }); }
   svEl.addEventListener('click', function (e) {
     if (e.target.closest('[data-gfx]')) { e.preventDefault(); return; }   // gfx.js draws the card (buildOutfit)
@@ -621,10 +667,7 @@
   window.__arkOutfit = function (k) {
     var f = k ? fitOf(k) : cur; if (!f || !f.top) return Promise.resolve(null);
     return ensure(f).then(function (f) {
-      var dx = f.outer ? 5 : 0, lay = [];
-      ['hat', 'top', 'bottom', 'shoes', 'outer'].forEach(function (s) { if (!f[s]) return; var b = BOX[s].slice(); if (s === 'outer') b = [1.5, 14.5, 29, 44]; else b[0] += dx; lay.push([f[s], b]); });
-      var slots = (f.outer ? [] : SIDE.l).concat(SIDE.r.map(function (b) { return f.outer ? [80, b[1], 18.5, b[3]] : b; }));
-      (f.x || []).forEach(function (r, i) { if (slots[i]) lay.push([r, slots[i]]); });
+      var lay = layout(f).map(function (o) { return [o.r, o.b]; });
       var key = fkey(f), sc = score(list(f)), t = tally[key] || { y: 0, n: 0 }, tot = 0, miss = false;
       var order = [f.hat, f.outer, f.top, f.bottom, f.shoes].concat(f.x || []).filter(Boolean);
       order.forEach(function (r) { if (r.p) tot += r.p; else miss = true; });
@@ -644,17 +687,22 @@
       var ps = x.k.split(',').map(function (id) { return BYID[id]; }).filter(Boolean), f = { x: [] };
       if (!ps.length) return '';
       ps.forEach(function (r) { if (r.s === 'acc' || r.s === 'jew') f.x.push(r); else f[r.s] = r; });
-      var dx = f.outer ? 5 : 0, im = [], tot = 0, miss = false;
-      ['hat', 'top', 'bottom', 'shoes', 'outer'].forEach(function (s) { if (!f[s]) return; var b = BOX[s].slice(); if (s === 'outer') b = [1.5, 14.5, 29, 44]; else b[0] += dx; im.push([f[s], b]); });
-      var slots = (f.outer ? [] : SIDE.l).concat(SIDE.r.map(function (b) { return f.outer ? [80, b[1], 18.5, b[3]] : b; }));
-      f.x.forEach(function (r, i) { if (slots[i]) im.push([r, slots[i]]); });
+      var tot = 0, miss = false, im = f.top && f.bottom && f.shoes && ps.every(function (r) { return r.a; }) ? layout(f) : [];
       ps.forEach(function (r) { if (r.p) tot += r.p; else miss = true; });
       var when = x.t ? new Date(x.t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toLowerCase() : '';
       return '<a class="of-sv-c' + (starred[x.k] ? '' : ' is-off') + '" data-k="' + x.k + '" href="#shuffle:' + encodeURIComponent(x.k) + '" title="' + ps.map(function (r) { return (r.b + ' ' + r.n).trim(); }).join(' / ').replace(/"/g, '&quot;') + '">' +
         '<div class="of-sv-b">' + '<button type="button" class="of-sv-k of-sv-g" data-gfx data-gfx-mode="outfit" data-gfx-k="' + x.k + '" aria-label="outfit graphic">GFX</button>' +
-        (RKEY ? '<button type="button" class="of-sv-k of-sv-s" data-sv-star aria-pressed="' + (starred[x.k] ? 'true' : 'false') + '" aria-label="star" title="starred: in *OUTFITS"></button>' : '') + im.map(function (o) { var b = o[1]; return '<img src="' + o[0].img + '" alt="" loading="lazy" decoding="async" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + b[2] + '%;height:' + b[3] + '%">'; }).join('') + '</div>' +
+        (RKEY ? '<button type="button" class="of-sv-k of-sv-s" data-sv-star aria-pressed="' + (starred[x.k] ? 'true' : 'false') + '" aria-label="star" title="starred: in *OUTFITS"></button>' : '') + im.map(function (o) {
+          // the whole image placed so its cutout box lands on the piece's box (the rest of the image is clear)
+          var b = o.b, c = o.r.a.box, iw = b[2] / (c[2] - c[0]), ih = b[3] / (c[3] - c[1]);
+          return '<img src="' + o.r.img + '" alt="" loading="lazy" decoding="async" style="left:' + (b[0] - c[0] * iw).toFixed(2) + '%;top:' + (b[1] - c[1] * ih).toFixed(2) + '%;width:' + iw.toFixed(2) + '%;height:' + ih.toFixed(2) + '%">';
+        }).join('') + '</div>' +
         '<div class="of-sv-f">' + (x.s != null ? '<b title="colour match when rated">' + Math.round(x.s) + '</b>' : '') + '<span>' + when + '</span>' + tl(x.k) + '<em>' + money(tot) + (miss ? '+' : '') + '</em></div></a>';
     }).join('');
+    // pieces not read yet (SHUFFLE not opened): read them, then draw again
+    var need = [];
+    saved.forEach(function (x) { x.k.split(',').forEach(function (id) { var r = BYID[id]; if (r && !r.a && need.indexOf(r) < 0) need.push(r); }); });
+    if (need.length && !svReading) { svReading = true; ensure({ top: null, x: need }).then(function () { svReading = false; if (ac.classList.contains('is-sv')) savedBoard(); }); }
     svEl.innerHTML = out ? '<div class="of-sv-bar"><button type="button" class="of-go" data-sv-go>SHUFFLE</button></div>' + out : '<p class="of-sv-0">--</p>';
   }
 
@@ -662,11 +710,7 @@
   function show(f, anim) {
     var prev = cur; cur = f;
     board.querySelectorAll('.of-p').forEach(function (n) { n.remove(); });
-    // with a jacket the middle column moves right and the jacket takes the left third
-    var dx = f.outer ? 5 : 0;
-    ['hat', 'top', 'bottom', 'shoes', 'outer'].forEach(function (s) { if (!f[s]) return; var b = BOX[s].slice(); if (s === 'outer') { if (f.outer) b = [1.5, 14.5, 29, 44]; } else b[0] += dx; piece(f[s], b, s, anim && prev[s] !== f[s]); });
-    var slots = (f.outer ? [] : SIDE.l).concat(SIDE.r.map(function (b) { return f.outer ? [80, b[1], 18.5, b[3]] : b; }));
-    (f.x || []).forEach(function (r, i) { if (slots[i]) piece(r, slots[i], 'x', anim && (prev.x || []).indexOf(r) < 0); });
+    layout(f).forEach(function (o, i) { var r = o.r, x = r.s === 'acc' || r.s === 'jew'; var a = piece(r, o.b, x ? 'x' : r.s, anim && (x ? (prev.x || []).indexOf(r) < 0 : prev[r.s] !== r)); a.style.zIndex = i + 1; });
     var sc = score(list(f)), ps = list(f).filter(Boolean);
     root.querySelector('[data-of-sc]').innerHTML = '<b>' + Math.round(sc.v) + '</b><span>' + sc.kind + '</span>';
     root.querySelector('[data-of-sc]').title = 'colour match, 0-100; shuffle shows ' + THRESH + ' and up';
