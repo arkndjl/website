@@ -104,8 +104,8 @@
 - Piece stars (Noah, Nov 29): 1-5 in half steps, every piece starts at 2.5. One logistic of every vote on the colour score and a
   term a piece (adjusted plus-minus: no credit for strong partners), Noah's votes 1, visitors .3, each piece shrunk to 0 (`piece_stars`,
   `PIECE_LAMBDA` 6, a star = .5 log-odds); `pieces` in data/outfits_fit.json, and the page refits the same model live on every vote
-  (`liveStars` in arkndjlfits.html; keep its constants equal to the Python ones). Drawn as ARK stars on the OUTFITS list and on the PIECES
-  tiles (top right, matched by store link), hover gives the votes behind them.
+  (`liveStars` in arkndjlfits.html; keep its constants equal to the Python ones). Drawn as ARK stars on the OUTFITS list and RATINGS (never on the PIECES
+  tiles; Noah, Nov 29), hover gives the votes behind them.
 - RATINGS tab (was STARS; Noah, Nov 29): PIECES | SHUFFLE | *OUTFITS | RATINGS, `#ratings` (old `#stars` too); every wearable piece ranked by its piece stars (ties by the unrounded term),
   columns rank, piece (pinned), slot, stars, term, and Noah's / visitors' N and CHK% (`y` / `yv` in `pieces`), and * = outfits with it Noah starred; every header sorts.
 - Teams (Noah, Nov 29, rule of thumb): an outfit with pieces from two franchises loses 10 points a team past the first (`TEAM_PEN`),

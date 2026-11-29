@@ -466,16 +466,6 @@
     for (var i = 1; i <= 5; i++) h += '<i class="' + (st >= i ? 'f' : st >= i - .5 ? 'h' : '') + '"></i>';
     return '<span class="of-st" title="' + st + ' stars: ' + (r.sn || 0) + ' of Noah\'s votes, ' + (r.sv || 0) + ' others" aria-label="' + st + ' stars">' + h + '</span>';
   }
-  // the same stars on the piece tiles in PIECES (matched by store link)
-  function tileStars() {
-    rows.forEach(function (r) {
-      if (!r.u) return;
-      var t = ac.querySelector('.ac-t[href="' + r.u.replace(/"/g, '\\"') + '"]'); if (!t) return;
-      var o = t.querySelector('.of-st'); if (o) o.remove();
-      t.insertAdjacentHTML('beforeend', stars(r));
-    });
-  }
-  tileStars();
 
   /* ---- live piece stars: the same fit as piece_stars in scripts/outfits_fit.py, run here on every vote on /api/fits, so the stars
      move as soon as anyone rates (the file the build reads is the fallback). Logistic of check / X on the colour score and a term a
@@ -521,7 +511,6 @@
     liveStars(allRows);
     rows.forEach(function (r) { r.sst = 0; });
     Object.keys(starred).forEach(function (k) { k.split(',').forEach(function (id) { if (BYID[id]) BYID[id].sst++; }); });
-    tileStars();
     if (srBuilt) { rankRows(); drawStars(); }
     if (cur.top) show(cur, false);
   }
