@@ -1,75 +1,39 @@
-{{- /* ST. CLAIRE ARKCATALOG (content/arkndjl-catalog.md): products, clothes and things Noah likes, from data/arkcatalog.json
-       (scripts/arkcatalog.py writes it). A row: t (or name), v (or brand), img (site path "/img/...", a URL, or a file in
-       static/img/arkcatalog/), cat, u = store link (optional), grp = shelf id from "groups" (in that order), d = date added.
-       A pixel rail over the title, category chips (a row subset), then a 4:5 card grid, newest first. Styles scoped under .ac. */ -}}
+{{- /* ST. CLAIRE ARKCATALOG (content/arkndjl-catalog.md): an image-only catalog from data/arkcatalog.json, written by
+       scripts/arkcatalog.py (do not hand-edit). Each row is a transparent cutout (static/img/arkcatalog/) placed at its packed
+       cell on a 6-column grid (r, c, w, h) on plain black. Each tile links to the store; a caption carries brand, name and price (no section labels, counts or dates). Phones: 2 columns. */ -}}
 {{- $c := site.Data.arkcatalog | default dict -}}
-{{- $rows := slice -}}
-{{- $gs := $c.groups | default slice -}}
-{{- if $gs }}{{ range $gs }}{{ $rows = $rows | append (where ($c.items | default slice) "grp" .id) }}{{ end }}{{ else }}{{ $rows = sort ($c.items | default slice) "d" "desc" }}{{ end -}}
-{{- $cats := slice }}{{ range $rows }}{{ with .cat }}{{ if not (in $cats .) }}{{ $cats = $cats | append . }}{{ end }}{{ end }}{{ end -}}
-{{- $brands := slice }}{{ range $rows }}{{ with (.v | default .brand) }}{{ if not (in $brands .) }}{{ $brands = $brands | append . }}{{ end }}{{ end }}{{ end -}}
+{{- $rows := sort ($c.items | default slice) "o" -}}
 <style>
 .post:has(.ac)>.post-title{display:none}
-.ac{--ac-k:#0e0b16;--ac-d:#241a3a;--ac-m:#3a2d56;--ac-m2:#4a3b6b;--ac-p:#57068c;--ac-l:#c8c7ff;--ac-a:#7fffd4;--ac-w:#f4f2ff;--ac-g:#8d86a8;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin:0 0 2rem;color:var(--ac-l);min-width:0}
+.ac{--ac-bg:#07060b;--ac-line:#2a2340;--ac-a:#7fffd4;margin:0 0 2rem;background:var(--ac-bg);padding:10px;min-width:0}
 .ac *{box-sizing:border-box}
-.ac img{border:0;margin:0;padding:0;border-radius:0;max-width:none}
-.ac-hero{position:relative;padding:2.25rem 1.5rem 1.25rem;background:var(--ac-k);border:2px solid;border-color:var(--ac-l) var(--ac-d) var(--ac-d) var(--ac-l);overflow:hidden}
-.ac-rail{position:absolute;top:14px;left:0;right:0;height:4px;background:var(--ac-m2);box-shadow:0 4px 0 var(--ac-d)}
-.ac-hooks{position:absolute;top:6px;left:0;right:0;height:20px;background:repeating-linear-gradient(90deg,transparent 0 44px,var(--ac-l) 44px 48px,transparent 48px 96px);-webkit-mask:linear-gradient(#000 0 0);opacity:.55;image-rendering:pixelated}
-.ac-ttl{position:relative;margin:0;font-size:72px;line-height:.9;letter-spacing:.06em;font-weight:normal;color:var(--ac-w);text-shadow:4px 0 0 var(--ac-a),-4px 0 0 var(--ac-p),0 6px 0 var(--ac-d);overflow-wrap:anywhere}
-.ac-ttl::before,.ac-ttl::after{content:none}
-.ac-n{position:relative;display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.9rem;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ac-g)}
-.ac-n b{font-weight:normal;color:var(--ac-a)}
-.ac-bar{display:flex;flex-wrap:wrap;gap:3px}
-.ac-bar button{font:inherit;font-size:.72rem;letter-spacing:.06em;padding:.15rem .55rem;background:var(--ac-d);color:var(--ac-l);border:1px solid var(--ac-m2);cursor:pointer;min-height:28px}
-.ac-bar button[aria-pressed="true"]{background:var(--ac-p);color:var(--ac-w);border-color:var(--ac-a)}
-.ac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr));gap:.75rem .6rem}
-.ac-c{display:grid;grid-template-rows:auto 1fr;min-width:0;text-decoration:none;color:var(--ac-l);background:var(--ac-k);border:2px solid;border-color:var(--ac-m2) var(--ac-k) var(--ac-k) var(--ac-m2)}
-a.ac-c:hover,a.ac-c:focus-visible{border-color:var(--ac-a) var(--ac-k) var(--ac-k) var(--ac-a);outline:0}
-.ac-c__i{display:block;aspect-ratio:4/5;background:var(--ac-d);overflow:hidden}
-.ac-c__i img{display:block;width:100%;height:100%;object-fit:cover}
-.ac-c__b{display:grid;gap:3px;align-content:start;padding:.45rem .5rem .55rem;min-width:0}
-.ac-c__w{color:var(--ac-a);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ac-c__t{font-size:.8rem;line-height:1.25;color:var(--ac-w);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ac-c__s{justify-self:start;font-size:.58rem;line-height:1.5;padding:0 3px;border:1px solid var(--ac-m2);color:var(--ac-g)}
-.ac-c.is-cut{display:none}
-.ac-empty{display:grid;place-items:center;min-height:220px;background:var(--ac-k);border:2px dashed var(--ac-m)}
-.ac-empty svg{width:64px;height:64px;fill:var(--ac-m)}
-@media (max-width:560px){.ac-hero{padding:2rem 1rem 1rem}.ac-ttl{font-size:44px}.ac-grid{gap:.5rem .4rem}}
+.ac h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ac-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:158px;grid-auto-flow:dense;gap:10px}
+.ac-t{position:relative;display:block;overflow:hidden;border:1px solid var(--ac-line);background:#000;box-shadow:5px 5px 0 #000;transition:transform .12s steps(2)}
+.ac-t:hover,.ac-t:focus-visible{transform:translate(-3px,-3px);outline:1px solid var(--ac-a)}
+.ac-t img{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);max-width:80%;max-height:68%;width:auto;height:auto;object-fit:contain;border:0;margin:0;padding:0;border-radius:0;}
+.ac-cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:8px 10px 9px;background:linear-gradient(transparent,rgba(7,6,11,.92) 38%);-webkit-font-smoothing:none;color:#e8e6f4}
+.ac-nm{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:14px;line-height:1.2}
+.ac-nm b{font-weight:normal;font-size:11px;letter-spacing:.08em;color:#9a8cc4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-pr{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:16px;color:#07060b;background:#c8c7ff;padding:2px 6px;box-shadow:3px 3px 0 #000}
+.ac-pr s{font-size:10px;color:#4a3b6b}
+.ac-empty{min-height:220px;border:2px dashed var(--ac-line)}
+@media (max-width:900px){.ac-g{grid-auto-rows:110px;gap:8px}}
+@media (max-width:640px){.ac-nm{font-size:12px}.ac-nm b{font-size:10px}.ac-pr{font-size:13px}.ac{padding:6px}.ac-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}.ac-t{grid-column:auto/span 1!important;grid-row:auto/span 2!important}}
+@media (prefers-reduced-motion:reduce){.ac-t{transition:none}}
 </style>
 <div class="ac">
-  <header class="ac-hero">
-    <span class="ac-hooks" aria-hidden="true"></span><span class="ac-rail" aria-hidden="true"></span>
-    <h1 class="ac-ttl">ARKCATALOG</h1>
-    <div class="ac-n"><span><b data-ac-count>{{ len $rows }}</b> pieces</span><span><b>{{ len $brands }}</b> brands</span></div>
-  </header>
-  {{- if gt (len $cats) 1 }}
-  <div class="ac-bar" role="group" aria-label="category"><button type="button" aria-pressed="true" data-k="">all</button>{{ range $cats }}<button type="button" aria-pressed="false" data-k="{{ . }}">{{ . }}</button>{{ end }}</div>
-  {{- end }}
+  <h1>ARKCATALOG</h1>
   {{- if $rows }}
-  <div class="ac-grid">
+  <div class="ac-g">
   {{- range $rows }}
-  {{- $img := cond (or (hasPrefix .img "http") (hasPrefix .img "/")) .img (printf "/img/arkcatalog/%s" .img) }}
-  {{- $nm := .t | default .name }}{{ $br := .v | default .brand }}
-  {{ if .u }}<a class="ac-c" href="{{ .u }}" target="_blank" rel="noopener"{{ else }}<div class="ac-c"{{ end }} data-cat="{{ .cat }}" title="{{ $nm }}{{ with $br }} · {{ . }}{{ end }}">
-    <span class="ac-c__i"><img src="{{ $img }}" alt="{{ $nm }}" width="360" height="450" loading="lazy" decoding="async"></span>
-    <span class="ac-c__b">{{ with $br }}<span class="ac-c__w">{{ . }}</span>{{ end }}<span class="ac-c__t">{{ $nm }}</span>{{ with .cat }}<span class="ac-c__s">{{ . }}</span>{{ end }}</span>
-  {{ if .u }}</a>{{ else }}</div>{{ end }}
+  {{- $img := cond (hasPrefix .img "http") .img (printf "/img/arkcatalog/%s" .img) }}
+  {{- $nm := printf "%s %s" (.brand | default "") .name | strings.TrimSpace }}
+  {{- $pos := cond (isset . "r") (printf "grid-row:%v/span %v;grid-column:%v/span %v" .r (.h | default 2) .c (.w | default 2)) (printf "grid-row:span %v;grid-column:span %v" (.h | default 2) (.w | default 2)) }}
+    <a class="ac-t" style="{{ $pos | safeCSS }}" href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async"><span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ .name }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ end }}</span></a>
   {{- end }}
   </div>
   {{- else }}
-  <div class="ac-empty" aria-label="no pieces yet"><svg aria-hidden="true"><use href="#icon-kit"/></svg></div>
+  <div class="ac-empty" aria-label="no pieces yet"></div>
   {{- end }}
 </div>
-<script>
-(function () {
-  var bar = document.querySelector('.ac-bar'); if (!bar) return;
-  var count = document.querySelector('[data-ac-count]');
-  bar.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return; var k = b.dataset.k, n = 0;
-    bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    document.querySelectorAll('.ac-c').forEach(function (c) { var cut = !!k && c.dataset.cat !== k; c.classList.toggle('is-cut', cut); if (!cut) n++; });
-    if (count) count.textContent = n;
-  });
-})();
-</script>

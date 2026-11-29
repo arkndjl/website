@@ -5,7 +5,7 @@ aliases = ["/arkcatalog/", "/stclaire/catalog/"]
 description = "ARKCATALOG."
 draft = false
 
-# One row a piece in data/arkcatalog.json (img, name, brand, cat, u optional, d), photos in static/img/arkcatalog/.
+# One row a piece in data/arkcatalog.json, written by scripts/arkcatalog.py from the wardrobe catalog; cutouts in static/img/arkcatalog/.
 # Drawn by layouts/shortcodes/arkndjlcatalog.html.
 +++
 
