@@ -30,8 +30,11 @@
 {{- $rows := slice -}}
 {{- range sort ($c.items | default slice) "o" -}}
   {{- $s := index $slot (.type | default "") -}}
-  {{- /* carried, not worn: bobbleheads, wallets, card cases, pouches, socks and arm sleeves stay out */ -}}
-  {{- if and $s (not (findRE `(?i)bobblehead|wallet|card case|pouch|socks|sleeves` .name)) -}}
+  {{- /* an "acc" row is in only when its name or maker says it is worn or carried on the body (a bag, a belt, glasses): the catalogue
+         files books, mugs and magnets under the same type, and objects are not part of an outfit (Noah, Nov 29: worn or carried on the
+         body, pouches, wallets and card cases included). Jewelry is all in. Socks and arm sleeves stay out. */ -}}
+  {{- $worn := or (ne $s "acc") (findRE `(?i)\bbags?\b|crossbody|cross-body|backpack|fanny|pouch|wallet|card case|card holder|sunglass|\bbelt\b|squire|tote|scarf|gloves?` .name) (findRE `(?i)gentle monster|akila|retrosuperfuture|cote&ciel|côte` (.brand | default "")) -}}
+  {{- if and $s $worn (not (findRE `(?i)bobblehead|socks|sleeves` .name)) -}}
     {{- $t := replaceRE `\s*\((?i)[^)]*\b(pre-?owned|pre-?order|sold out|giveaway|used|resale|in stock|limited)\b[^)]*\)` "" .name | strings.TrimSpace -}}
     {{- $img := cond (hasPrefix .img "http") .img (printf "/img/arkcatalog/%s" .img) -}}
     {{- /* a hoodie, sweatshirt, sweater or zip is already a layer: no jacket goes over it (Noah, Nov 29: one outer layer) */ -}}
@@ -344,7 +347,12 @@
     var cands = [ax, fs(row(0.03)), fs(wy)].filter(function (v) { return v !== null; }).sort(function (a, b) { return a - b; });
     ax = cands[cands.length >> 1];
     var axc = Math.round(ax); while (t < y1 && !on(axc, t)) t++; while (b > y0 && !on(axc, b)) b--;
-    return { p: pf, ax: (ax + .5 - x0) / bw, bw: (body[1] - body[0] + 1) / bw, top: (t - y0) / bh, bot: (b + 1 - y0) / bh, pinch: pin ? (pin[1] - y0) / bh : 0, waist: wc, legs: lg };
+    // the torso's width: the lower quartile of the runs through the axis from mid-body to the hem (a sleeve lying against the body
+    // widens some rows, never all); the waistband's width on pants
+    var tws = []; for (y = Math.round(t + (b - t) * 0.5); y <= Math.round(t + (b - t) * 0.95); y++) { var rr = runs(y), hit = null; rr.forEach(function (q) { if (q[0] <= ax && q[1] >= ax) hit = q; }); if (hit) tws.push(hit[1] - hit[0] + 1); }
+    tws.sort(function (a, b) { return a - b; });
+    var tw = tws.length ? tws[tws.length >> 2] / bw : 1, wwr = mid(row(0.05)) || [x0, x1];
+    return { tw: tw, ww: (wwr[1] - wwr[0] + 1) / bw, p: pf, ax: (ax + .5 - x0) / bw, bw: (body[1] - body[0] + 1) / bw, top: (t - y0) / bh, bot: (b + 1 - y0) / bh, pinch: pin ? (pin[1] - y0) / bh : 0, waist: wc, legs: lg };
   }
 
   /* ---- score ---- */
@@ -494,7 +502,7 @@
     var fresh = pass.filter(function (f) { return seen.indexOf(key(f)) < 0; });
     var f = fresh.length ? pick(fresh) : pass.length ? pick(pass) : best.f;
     // optional layers, each only when the outfit still clears the line with it
-    [['outer', .5], ['hat', .45], ['x', .55]].sort(function () { return Math.random() - .5; }).forEach(function (o) {
+    [['outer', .5], ['hat', .45], ['x', .8]].sort(function () { return Math.random() - .5; }).forEach(function (o) {
       var sl = o[0], on = sl === 'x' ? opt.acc : opt[sl];
       if (!on || Math.random() > o[1]) return;
       var floor = Math.max(THRESH, score(list(f)).v - 2), cand;
@@ -528,16 +536,31 @@
   function cm(r) {
     var n = (r.n || '').toLowerCase(), s = r.s;
     if (s === 'hat') return ['w', /beanie|knit|skully|flap/.test(n) ? 22 : 26];
-    if (s === 'top') return ['h', /hood|pullover/.test(n) ? 82 : /sweat|sweater|crew|rugby|polo/.test(n) ? 70 : /jersey/.test(n) ? 78 : 73];
-    if (s === 'outer') return ['h', /coat/.test(n) ? 95 : /hood/.test(n) ? 84 : 72];
+    // tops and jackets are sized on the cloth, not the photo (Noah, Nov 29: true proportion): the length from the neck to the hem on
+    // the body's axis is the garment's back length, so a hood (a quarter of the photo) no longer shrinks the hoodie under it; held
+    // within a tenth under and a seventh over the plain height for its kind, and 92 cm across at most
+    if (s === 'top' || s === 'outer') {
+      var hd = /hood/.test(n), k = s === 'outer' ? (/coat/.test(n) ? [95, 95] : hd ? [68, 98] : [68, 72]) : hd ? [68, 98] : /sweat|sweater|crew|rugby|polo|pullover/.test(n) ? [66, 70] : /jersey/.test(n) ? [76, 78] : [72, 73];
+      if (/crop/.test(n)) k = [k[0] * 0.72, k[1] * 0.78];
+      var g = r.a && r.a.geo, H = k[1];
+      if (g) {
+        var fr = g.bot - (hd && g.pinch ? g.pinch : g.top); if (fr > 0.2) H = Math.max(k[1] * 0.9, Math.min(k[1] * 1.14, k[0] / fr));
+        var bx = r.a.box, asp = r.im.naturalWidth * (bx[2] - bx[0]) / (r.im.naturalHeight * (bx[3] - bx[1])); if (H * asp > 92) H = 92 / asp;
+      }
+      return ['h', H];
+    }
     if (s === 'bottom') return ['h', /short/.test(n) ? 52 : 104];
     // a photo of one shoe is drawn twice (one under each leg, toes out) at a shoe's length; a photo of a pair is the pair's width,
     // seen from above (slippers) its length
     if (s === 'shoes') return PAIR[r.id] === 'top' ? ['h', 30] : PAIR[r.id] ? ['w', 44] : ['w', 30];
-    if (WORN[r.id] === 'neck') return ['h', 28];   // worn: the drop from the neck (Noah, Nov 29: necklaces and body bags at true size, on the body)
-    if (WORN[r.id] === 'chest') return ['w', 20];
-    if (WORN[r.id] === 'waist') return ['w', 33];
-    if (s === 'acc') return /card|holder/.test(n) ? ['w', 11] : /sunglass|cali|stereo|sl \d/.test(n) ? ['w', 14] : /backpack/.test(n) ? ['h', 36] : /crossbody|squire/.test(n) ? ['w', 24] : ['w', /large/.test(n) ? 40 : 34];
+    if (WORN[r.id] === 'neck') {   // the two strands leave the photo a neck's width apart (15 cm); the drop follows, 17 to 32 cm
+      var ng = r.a && r.a.geo, nb = r.a && r.a.box, sf = ng && ng.p.l[0] !== null ? ng.p.r[0] - ng.p.l[0] : 0;
+      if (!nb || sf < 0.05) return ['h', 32];
+      return ['h', Math.max(17, Math.min(32, 15 / sf * (r.im.naturalHeight * (nb[3] - nb[1])) / (r.im.naturalWidth * (nb[2] - nb[0]))))];
+    }
+    if (WORN[r.id] === 'chest') return /hyco/.test(n) ? ['h', 42] : ['w', 21];
+    if (WORN[r.id] === 'waist') return ['w', 33];   // worn: the drop from the neck (Noah, Nov 29: only necklaces lie on the outfit)
+    if (s === 'acc') return /card|holder/.test(n) ? ['w', 11] : /wallet/.test(n) ? ['w', 12] : /\bbelt\b(?! bag)/.test(n) ? ['w', 55] : /pouch/.test(n) ? ['w', 16] : /sunglass|cali|stereo|sl \d|tta|iconic/.test(n) ? ['w', 14] : /backpack/.test(n) ? ['h', 36] : /crossbody|squire/.test(n) ? ['w', 24] : ['w', /large/.test(n) ? 40 : 34];
     // jewelry is drawn larger than life (at true size a ring is a speck): chains 30 cm, bracelets and watches 16, rings and studs 14
     // (Noah, Nov 29: big enough to see the detail, never bigger than the top)
     return /chain|necklace|pendant|dog tag/.test(n) ? ['h', 38] : /bracelet|watch|g[mb]\w*-|full metal/.test(n) ? ['w', 25] : ['w', 21];
@@ -545,13 +568,16 @@
   // shoe photos that already show a pair (the rest show one shoe in profile); 'top' = seen from above. A new pair photo goes here.
   var PAIR = { 'W6-14': 'top', 'A-04': 'top', 'W7-16': 1, 'C2W3-10': 1, 'C2W7-10': 1, 'C3W1-03a': 1 };
   // where a piece is worn on the body: necklaces photographed hanging (a chain laid flat or a pendant alone stays beside the outfit),
-  // crossbodies on the chest, fanny packs and belt bags at the waist. Rings, bracelets, earrings, watches and other bags go beside.
+  // bags made to be worn (a crossbody or sling on the chest, a fanny pack or belt bag at the waist). Everything else goes beside the
+  // outfit: bags that are carried, belts, wallets, pouches, rings, bracelets, earrings, watches (Noah, Nov 29).
   var WORN = {};
   rows.forEach(function (r) {
     var n = (r.n || '').toLowerCase();
-    if (r.s === 'jew' && /chain|necklace|dog tag/.test(n) && !/wallet|bracelet/.test(n) && r.id !== 'C2W7-15' || r.id === 'W10-07') WORN[r.id] = 'neck';
-    else if (r.s === 'acc' && /crossbody|squire/.test(n)) WORN[r.id] = 'chest';
-    else if (r.s === 'acc' && /fanny|belt bag|body bag/.test(n)) WORN[r.id] = 'waist';
+    // FLAT: a chain photographed laid flat or a pendant with no chain cannot hang, so it stays beside (a new one goes here)
+    var FLAT = { 'C2W7-15': 1, 'W8-15': 1 };
+    if (r.s === 'jew' && /chain|necklace|dog tag|pendant/.test(n) && !/wallet|bracelet/.test(n) && !FLAT[r.id]) WORN[r.id] = 'neck';
+    else if (r.s === 'acc' && /crossbody|cross-body|squire|sling|hyco/.test(n)) WORN[r.id] = 'chest';
+    else if (r.s === 'acc' && /fanny|belt bag|body bag|waist bag/.test(n)) WORN[r.id] = 'waist';
   });
   function sized(r, sc) {   // the cutout's width and height in cm
     var bx = r.a.box, W = r.im.naturalWidth * (bx[2] - bx[0]), H = r.im.naturalHeight * (bx[3] - bx[1]), m = cm(r), v = m[1] * (sc || 1);
@@ -603,10 +629,16 @@
     // the neck: a hood sits above it, a crew or a collar at the top edge
     var nk = T.y + T.h * (hood && tg.pinch ? tg.pinch : tg.top);
     // several necklaces hang layered: each a step longer than the one before, the longest drawn first
-    var nn = 0, xs = (f.x || []).filter(function (r) {
+    // necklaces start where the collar meets the neck: the cloth's top edge a hand's width either side of the axis
+    var ny = nk - 2, lastN = 0;
+    if (!(hood && tg.pinch)) { var ca = pv(T, 't', tg.ax - 7.5 / T.w), cb2 = pv(T, 't', tg.ax + 7.5 / T.w); if (ca !== null && cb2 !== null) ny = T.y + T.h * Math.min(ca, cb2) - 1; }
+    var necks = (f.x || []).filter(function (r) { return WORN[r.id] === 'neck'; }).sort(function (a, b) { return sized(a)[1] - sized(b)[1]; });
+    var nn = 0, xs = necks.concat((f.x || []).filter(function (r) { return WORN[r.id] !== 'neck'; })).filter(function (r) {
       var w = WORN[r.id]; if (!w) return true;
-      var sc = w === 'neck' ? 1 + 0.28 * nn++ : 1, d = sized(r, sc), o = put(r, w === 'chest' ? T.w * tg.bw * 0.2 : 0, w === 'neck' ? nk - 2 : w === 'chest' ? nk + 14 : hem - d[1] - 3, sc);
-      o.on = 1; o.len = sc; return false;
+      if (w !== 'neck') { var d = sized(r), ob = put(r, w === 'chest' ? T.w * tg.bw * 0.2 : 0, w === 'chest' ? nk + 14 : hem - d[1] - 3); ob.on = 1; return false; }
+      // each further necklace hangs at least a sixth lower than the one before
+      var h0 = sized(r)[1], sc = Math.max(1, lastN * 1.17 / h0), o = put(r, 0, ny, sc); lastN = h0 * sc; nn++;
+      o.on = 1; o.len = lastN / 20; return false;
     }), L = [], R = [];
     xs.forEach(function (r, i) { (!O && i % 2 ? L : R).push(r); });
     var G = P.filter(function (o) { return !o.on; });

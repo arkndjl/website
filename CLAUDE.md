@@ -122,9 +122,15 @@
   The body's axis on a top is the median of three reads (hem, neck, widest rows); a hat sits on a hood; pants or shorts shot at a tilt are turned level
   from the waistband's slope before anything reads them (`level()`, 2.5 to 15 degrees); under shorts the shoes stay at the ankles.
   Jewelry stacks (Noah, Nov 29): a shuffle draws 0 to 5 pieces of jewelry and one bag or other accessory at most; several necklaces hang layered, each a
-  step longer; on the card the numbers of worn pieces sit in the gap beside the cloth and side jewelry is numbered on its open side. Worn on the body at true size (`WORN`): necklaces photographed hanging over the neck, crossbodies
-  on the chest, fanny packs and belt bags at the waist. Rings, bracelets, earrings, watches, loose pendants and other bags go beside
-  the outfit, jewelry larger than life so the detail shows.
+  step longer; on the card the numbers of worn pieces sit in the gap beside the cloth and side jewelry is numbered on its open side. Worn on the body at true size (`WORN`; Noah, Nov 29): every necklace, chain and pendant photographed
+  hanging goes over the neck, from where the collar meets it, sized so its two strands leave the photo a neck's width apart (a chain laid flat or a
+  pendant with no chain is in `FLAT` and stays beside); bags made to be worn go on the body (crossbody or sling on the chest, fanny pack or belt bag at
+  the waist). Everything else goes beside the outfit: carried bags, belts, wallets, pouches, rings, bracelets, earrings, watches, jewelry larger
+  than life so the detail shows. Tops and jackets are sized on the cloth, not the photo: neck to hem on the body's axis is the back length (`cm()`),
+  so a hood does not shrink the hoodie under it.
+- Outfit accessories (Noah, Nov 29): only what is worn or carried on the body. The catalogue types books, mugs, magnets and bobbleheads as "acc"
+  too, so an "acc" row enters outfits only when its name or maker says bag, pouch, wallet, card case, belt or glasses (`$worn` in arkndjlfits.html);
+  a new kind of wearable goes in that list. Socks and arm sleeves stay out. All jewelry is in.
 - CREED tab (Noah, Nov 29; `#creed`, `arkndjlcreed.html` before `arkndjlfits` in content/arkndjl-catalog.md, button in arkndjlfits): philosophy in Noah's own words only
   (`data/creed.json`, from his answers, an all-caps dashed list in the third person, academic; never add ideas), keywords (his list, site, inspirations, ARKLIBRARY, catalogue; hyphenated, caps), palette read from the cutouts
   (`scripts/creed_palette.py` -> `data/creed_palette.json`: piece medians in OKLab, lilac by hue, iris the site #5b46c2, iridescent the coffee table's bands),
