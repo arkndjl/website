@@ -239,16 +239,6 @@
     });
     apply();
   });
-  // ARKCATALOG: category chips show one category
-  root.querySelectorAll('[data-wv-cat]').forEach(function (box) {
-    var bar = box.querySelector('.wv-chips'), count = box.querySelector('[data-wv-count]'); if (!bar) return;
-    bar.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return; var k = b.dataset.k, n = 0;
-      bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      box.querySelectorAll('.wv-ac').forEach(function (c) { var cut = !!k && c.dataset.cat !== k; c.classList.toggle('is-cut', cut); if (!cut) n++; });
-      if (count) count.textContent = n + ' pieces';
-    });
-  });
   // a card's second photo on hover (pointer devices only)
   if (window.matchMedia && matchMedia('(hover: hover)').matches) {
     root.addEventListener('mouseover', function (e) {

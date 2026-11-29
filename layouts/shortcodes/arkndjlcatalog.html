@@ -1,0 +1,71 @@
+{{- /* ST. CLAIRE ARKCATALOG (content/arkndjl-catalog.md): products, clothes and things Noah likes, from data/arkcatalog.json
+       (one row a piece: img = file in static/img/arkcatalog/ or a URL, name, brand, cat, u = link (optional), d = date added).
+       A pixel rail over the title, category chips (a row subset), then a 4:5 card grid, newest first. Styles scoped under .ac. */ -}}
+{{- $c := site.Data.arkcatalog | default dict -}}
+{{- $rows := sort ($c.items | default slice) "d" "desc" -}}
+{{- $cats := slice }}{{ range $rows }}{{ with .cat }}{{ if not (in $cats .) }}{{ $cats = $cats | append . }}{{ end }}{{ end }}{{ end -}}
+{{- $brands := slice }}{{ range $rows }}{{ with .brand }}{{ if not (in $brands .) }}{{ $brands = $brands | append . }}{{ end }}{{ end }}{{ end -}}
+<style>
+.post:has(.ac)>.post-title{display:none}
+.ac{--ac-k:#0e0b16;--ac-d:#241a3a;--ac-m:#3a2d56;--ac-m2:#4a3b6b;--ac-p:#57068c;--ac-l:#c8c7ff;--ac-a:#7fffd4;--ac-w:#f4f2ff;--ac-g:#8d86a8;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin:0 0 2rem;color:var(--ac-l);min-width:0}
+.ac *{box-sizing:border-box}
+.ac img{border:0;margin:0;padding:0;border-radius:0;max-width:none}
+.ac-hero{position:relative;padding:2.25rem 1.5rem 1.25rem;background:var(--ac-k);border:2px solid;border-color:var(--ac-l) var(--ac-d) var(--ac-d) var(--ac-l);overflow:hidden}
+.ac-rail{position:absolute;top:14px;left:0;right:0;height:4px;background:var(--ac-m2);box-shadow:0 4px 0 var(--ac-d)}
+.ac-hooks{position:absolute;top:6px;left:0;right:0;height:20px;background:repeating-linear-gradient(90deg,transparent 0 44px,var(--ac-l) 44px 48px,transparent 48px 96px);-webkit-mask:linear-gradient(#000 0 0);opacity:.55;image-rendering:pixelated}
+.ac-ttl{position:relative;margin:0;font-size:72px;line-height:.9;letter-spacing:.06em;font-weight:normal;color:var(--ac-w);text-shadow:4px 0 0 var(--ac-a),-4px 0 0 var(--ac-p),0 6px 0 var(--ac-d);overflow-wrap:anywhere}
+.ac-ttl::before,.ac-ttl::after{content:none}
+.ac-n{position:relative;display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.9rem;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ac-g)}
+.ac-n b{font-weight:normal;color:var(--ac-a)}
+.ac-bar{display:flex;flex-wrap:wrap;gap:3px}
+.ac-bar button{font:inherit;font-size:.72rem;letter-spacing:.06em;padding:.15rem .55rem;background:var(--ac-d);color:var(--ac-l);border:1px solid var(--ac-m2);cursor:pointer;min-height:28px}
+.ac-bar button[aria-pressed="true"]{background:var(--ac-p);color:var(--ac-w);border-color:var(--ac-a)}
+.ac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr));gap:.75rem .6rem}
+.ac-c{display:grid;grid-template-rows:auto 1fr;min-width:0;text-decoration:none;color:var(--ac-l);background:var(--ac-k);border:2px solid;border-color:var(--ac-m2) var(--ac-k) var(--ac-k) var(--ac-m2)}
+a.ac-c:hover,a.ac-c:focus-visible{border-color:var(--ac-a) var(--ac-k) var(--ac-k) var(--ac-a);outline:0}
+.ac-c__i{display:block;aspect-ratio:4/5;background:var(--ac-d);overflow:hidden}
+.ac-c__i img{display:block;width:100%;height:100%;object-fit:cover}
+.ac-c__b{display:grid;gap:3px;align-content:start;padding:.45rem .5rem .55rem;min-width:0}
+.ac-c__w{color:var(--ac-a);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac-c__t{font-size:.8rem;line-height:1.25;color:var(--ac-w);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ac-c__s{justify-self:start;font-size:.58rem;line-height:1.5;padding:0 3px;border:1px solid var(--ac-m2);color:var(--ac-g)}
+.ac-c.is-cut{display:none}
+.ac-empty{display:grid;place-items:center;min-height:220px;background:var(--ac-k);border:2px dashed var(--ac-m)}
+.ac-empty svg{width:64px;height:64px;fill:var(--ac-m)}
+@media (max-width:560px){.ac-hero{padding:2rem 1rem 1rem}.ac-ttl{font-size:44px}.ac-grid{gap:.5rem .4rem}}
+</style>
+<div class="ac">
+  <header class="ac-hero">
+    <span class="ac-hooks" aria-hidden="true"></span><span class="ac-rail" aria-hidden="true"></span>
+    <h1 class="ac-ttl">ARKCATALOG</h1>
+    <div class="ac-n"><span><b data-ac-count>{{ len $rows }}</b> pieces</span><span><b>{{ len $brands }}</b> brands</span></div>
+  </header>
+  {{- if gt (len $cats) 1 }}
+  <div class="ac-bar" role="group" aria-label="category"><button type="button" aria-pressed="true" data-k="">all</button>{{ range $cats }}<button type="button" aria-pressed="false" data-k="{{ . }}">{{ . }}</button>{{ end }}</div>
+  {{- end }}
+  {{- if $rows }}
+  <div class="ac-grid">
+  {{- range $rows }}
+  {{- $img := cond (hasPrefix .img "http") .img (printf "/img/arkcatalog/%s" .img) }}
+  {{ if .u }}<a class="ac-c" href="{{ .u }}" target="_blank" rel="noopener"{{ else }}<div class="ac-c"{{ end }} data-cat="{{ .cat }}" title="{{ .name }}{{ with .brand }} · {{ . }}{{ end }}">
+    <span class="ac-c__i"><img src="{{ $img }}" alt="{{ .name }}" width="360" height="450" loading="lazy" decoding="async"></span>
+    <span class="ac-c__b">{{ with .brand }}<span class="ac-c__w">{{ . }}</span>{{ end }}<span class="ac-c__t">{{ .name }}</span>{{ with .cat }}<span class="ac-c__s">{{ . }}</span>{{ end }}</span>
+  {{ if .u }}</a>{{ else }}</div>{{ end }}
+  {{- end }}
+  </div>
+  {{- else }}
+  <div class="ac-empty" aria-label="no pieces yet"><svg aria-hidden="true"><use href="#icon-kit"/></svg></div>
+  {{- end }}
+</div>
+<script>
+(function () {
+  var bar = document.querySelector('.ac-bar'); if (!bar) return;
+  var count = document.querySelector('[data-ac-count]');
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var k = b.dataset.k, n = 0;
+    bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    document.querySelectorAll('.ac-c').forEach(function (c) { var cut = !!k && c.dataset.cat !== k; c.classList.toggle('is-cut', cut); if (!cut) n++; });
+    if (count) count.textContent = n;
+  });
+})();
+</script>
