@@ -80,6 +80,8 @@
 .of-sv-0{grid-column:1/-1;padding:2rem 0;text-align:center;color:#5d5378}
 @media (max-width:760px){.of-sv{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.of-sv-f{flex-wrap:wrap;gap:4px 6px;font-size:10px}.of-sv-f b{font-size:13px}}
 .ac:not(.is-sr)>.of-sr{display:none}
+/* ratings are private (Noah, Nov 29): the RATINGS tab, vote counts and piece stars show only with his rating key (is-priv) */
+.ac:not(.is-priv) .ac-tb [data-t="stars"],.ac:not(.is-priv) .of-tl,.ac:not(.is-priv) .of-st,.ac:not(.is-priv)>.of-sr{display:none!important}
 /* STARS: every piece ranked by its piece stars (adjusted plus-minus, scripts/outfits_fit.py piece_stars); every column sorts */
 .of-sr{background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000;color:#e8e6f4;-webkit-font-smoothing:none}
 .of-sr-w{overflow-x:auto;max-height:78vh;overflow-y:auto}
@@ -202,6 +204,13 @@
 (function () {
   var root = document.querySelector('[data-of]'), ac = document.querySelector('.ac'); if (!root || !ac) return;
   var FIT = JSON.parse((document.getElementById('of-fit') || {}).textContent || '{}');
+  /* ---- private view: Noah's rating key (?rate= or kept in this browser), checked against the same SHA-256 as /api/fits in
+     worker/site.js. Only then do the RATINGS tab, the vote counts and the piece stars show (Noah, Nov 29). ---- */
+  var PRIV = false, PKEY = '';
+  try { PKEY = new URLSearchParams(location.search).get('rate') || localStorage.getItem('of-rate') || ''; } catch (e) {}
+  var PCHK = !PKEY || !(window.crypto && crypto.subtle) ? Promise.resolve(false) : crypto.subtle.digest('SHA-256', new TextEncoder().encode(PKEY)).then(function (b) {
+    return Array.from(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('') === 'cae24fd5e1fb1d9d23be3e0fee7f400a75bbbfb7f0e4029f4b922a84d58e3795';
+  }).catch(function () { return false; });
   var PARTS = ['harmony', 'palette', 'neutral', 'value', 'match', 'balance', 'echo'];
   var WT = FIT.w || { harmony: .26, palette: .10, neutral: .12, value: .18, match: .16, balance: .12, echo: .06 };
   var THRESH = FIT.thresh || 82, RECENT = 40, TEAM_PEN = 10;
@@ -218,6 +227,7 @@
   var srEl = document.createElement('div'); srEl.className = 'of-sr'; srEl.id = 'ratings'; svEl.after(srEl);
   var BYID = {}; rows.forEach(function (r) { BYID[r.id] = r; });
   function openTab(t, push) {
+    if (t === 'stars' && !PRIV) t = '';
     if (t === 'outfits') svKeep = {};
     ac.classList.toggle('is-of', t === 'shuffle');
     ac.classList.toggle('is-sv', t === 'outfits');
@@ -232,6 +242,11 @@
   function tabOf(h) { return /^#(shuffle|outfits:)/.test(h) ? 'shuffle' : h === '#outfits' ? 'outfits' : h === '#ratings' || h === '#stars' ? 'stars' : h === '#creed' ? 'creed' : null; }
   function tbSel(t) { tb.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false'); }); }
   tb.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) openTab(b.dataset.t, true); });
+  PCHK.then(function (ok) {
+    PRIV = ok; ac.classList.toggle('is-priv', ok);
+    if (tabOf(location.hash) !== 'stars') return;
+    if (ok) openTab('stars', false); else history.replaceState(null, '', location.pathname + location.search);
+  });
 
   /* ---- colour: sRGB -> OKLab ---- */
   function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }

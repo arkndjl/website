@@ -88,7 +88,7 @@
   OPEN list and clear acrylic in CLEAR only after a look. The tiles keep each piece clear of the caption and the small NEW tag.
 - SHUFFLE tab (was OUTFITS; Noah, Nov 29): `layouts/shortcodes/arkndjlfits.html`, after `arkndjlcatalog` in content/arkndjl-catalog.md; `#shuffle`
   opens it (old `#outfits:<ids>` links too). *OUTFITS (`#outfits`) is every outfit Noah starred (a star beside check / X, his key only; `fitstars` in worker/site.js, a star is also his check,
-  replacing an X, and moves on to the next outfit like a check), in a random order drawn once a visit (its own SHUFFLE redraws it), each card opening in SHUFFLE. Check / X counts are public; the page refetches /api/fits each minute. Visitors (no key) get an outfit Noah
+  replacing an X, and moves on to the next outfit like a check), in a random order drawn once a visit (its own SHUFFLE redraws it), each card opening in SHUFFLE. Check / X counts, piece stars and RATINGS are private (Noah, Nov 29): they show only when the page holds his rating key, checked against the worker's SHA-256 (`PRIV` in arkndjlfits.html); visitors still vote; the page refetches /api/fits each minute. Visitors (no key) get an outfit Noah
   checked seven shuffles in ten (`noahPick`) until they have seen or rated them all. The browser reads each wearable cutout's colours (OKLab k-means) and scores outfits on colour rules (hue harmony,
   palette size, neutral anchor, value contrast, near misses such as black on navy, saturation balance, echo); shuffle shows only
   82 and up (`THRESH`). A rule set, not a fitted model (no labels to test on). Never edits data/arkcatalog.json.
@@ -106,7 +106,7 @@
   `PIECE_LAMBDA` 6, a star = .5 log-odds); `pieces` in data/outfits_fit.json, and the page refits the same model live on every vote
   (`liveStars` in arkndjlfits.html; keep its constants equal to the Python ones). Drawn as ARK stars on the OUTFITS list and RATINGS (never on the PIECES
   tiles; Noah, Nov 29), hover gives the votes behind them.
-- RATINGS tab (was STARS; Noah, Nov 29): PIECES | SHUFFLE | *OUTFITS | RATINGS, `#ratings` (old `#stars` too); every wearable piece ranked by its piece stars (ties by the unrounded term),
+- RATINGS tab (was STARS; Noah, Nov 29; private, key only): PIECES | SHUFFLE | *OUTFITS | RATINGS, `#ratings` (old `#stars` too); every wearable piece ranked by its piece stars (ties by the unrounded term),
   columns rank, piece (pinned), slot, stars, term, and Noah's / visitors' N and CHK% (`y` / `yv` in `pieces`), and * = outfits with it Noah starred; every header sorts.
 - Outfit GFX (Noah, Nov 29): a GFX button on SHUFFLE and on every *OUTFITS card draws a 4:5 card (`buildOutfit` in gfx.js from
   `window.__arkOutfit` in arkndjlfits.html), kept minimal (Noah): black frame, the outfit scaled to fill the stage, a teal italic #n
