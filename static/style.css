@@ -2227,7 +2227,8 @@ html.js .wintabs:not(.js-ready) .wintabs__panels > :not(:first-child) {
   .winlist--square .winlist__row {
     grid-template-columns: 16px 3ch 40px minmax(0, 1fr) 9ch;
   }
-  .winlist__kindcount { margin-left: 8px; }
+  .winlist__kindcount { margin-left: 0; }
+  .winlist .win__status > span:first-child { display: flex; flex-wrap: wrap; gap: 0 12px; }   /* the type counts wrap as whole pairs */
 }
 
 /* history.log: one row per season under the shelves (US teams) */
@@ -5251,6 +5252,8 @@ a.tick__g--nw:hover .tick__me { color: #fff; }
   white-space: normal;
 }
 .termtip[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) { .termtip:not([hidden]) { animation: termtip-in .12s steps(3, end); } }
+@keyframes termtip-in { from { opacity: 0; transform: translateY(4px); } }
 .termtip p { margin: 0; padding: 5px 8px 0; }
 .termtip > :last-child { padding-bottom: 6px; }
 .termtip .termtip__h { margin: 2px; padding: 2px 6px; background: var(--win-title); color: #fff; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; }
@@ -5277,6 +5280,7 @@ a.tick__g--nw:hover .tick__me { color: #fff; }
 .proc__node { position: relative; display: grid; gap: 2px; padding: 8px 6px; text-align: center; text-decoration: none; color: var(--foreground);
   background: var(--win-well); border: 2px solid; border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); }
 .proc__node:hover, .proc__node:focus-visible { background: var(--win-title); color: #fff; outline: none; }
+.proc__node:active, .proc__gate:active { border-color: var(--win-light) var(--win-dark) var(--win-dark) var(--win-light); }
 .proc__node b { font-size: 1.6em; font-weight: 400; line-height: 1.1; color: #fff; }
 .proc__node span { overflow-wrap: anywhere; }
 .proc__node i { font-style: normal; font-size: .8em; color: var(--accent); }
@@ -5288,6 +5292,7 @@ a.tick__g--nw:hover .tick__me { color: #fff; }
 .proc__gate span { margin-right: auto; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
 .proc__gate b { font-weight: 400; font-size: 1.2em; color: #fff; }
 .proc__gate i { font-style: normal; margin-right: 8px; }
+.proc__gate em { display: inline-flex; align-items: baseline; gap: 10px; font-style: normal; white-space: nowrap; }   /* a tally never leaves its label */
 .proc__gate b.is-s, .proc__tile.is-s b { color: var(--foreground); }
 .proc__gate b.is-m, .proc__tile.is-m b { color: #cf9bff; }
 .proc__gate b.is-f, .proc__tile.is-f b { color: #ff9ec7; }
@@ -5303,7 +5308,7 @@ a.tick__g--nw:hover .tick__me { color: #fff; }
 .proc__gates dd { margin: 0; color: color-mix(in srgb, #fff 88%, transparent); }
 .proc__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
 .proc__tiles--row { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); margin: 12px 12px 0; }
-.proc__tile { display: grid; gap: 1px; padding: 6px 8px; background: var(--win-well); border: 2px solid; border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); min-width: 0; }
+.proc__tile { display: grid; gap: 1px; align-content: space-between; padding: 6px 8px; background: var(--win-well); border: 2px solid; border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); min-width: 0; }
 .proc__tile i { font-style: normal; font-size: .8em; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .proc__tile b { font-weight: 400; font-size: 1.25em; color: #fff; overflow-wrap: anywhere; }
 .proc__tile span { font-size: .85em; color: var(--foreground); }
@@ -5365,6 +5370,7 @@ a.tick__g--nw:hover .tick__me { color: #fff; }
 @media (max-width: 684px) {
   .proc__chain { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 8px 0; }
   .proc__node:not(:last-child)::after { display: none; }
+  .proc__node:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* the odd tile out fills its row */
   .proc__gate { margin: 8px; }
   .proc__gate span { flex: 0 0 100%; }
   .proc__cell { grid-template-columns: minmax(0, 1fr) 4ch; }
@@ -5486,6 +5492,18 @@ td.tbx__p { color: #7fffd4; font-weight: bold; }
 .proc__node:nth-child(4)::after { animation-delay: .9s; } .proc__node:nth-child(5)::after { animation-delay: 1.2s; }
 .proc__node:nth-child(6)::after { animation-delay: 1.5s; }
 @keyframes proc-flow { 0% { background: var(--foreground); } 15% { background: var(--accent); } }
+/* charts draw in from the axis the first time they are seen (assets/js/process.js adds lc-wait, then lc-draw); a log row's record steps open */
+.libchart.lc-wait { clip-path: inset(0 100% 0 0); }
+.libchart.lc-draw { animation: lc-wipe .48s steps(12, end) both; }
+@keyframes lc-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.plrow.is-open > .plrow__more { animation: plrow-in .16s steps(4, end); }
+.proc__r i { transform-origin: 0 50%; animation: proc-grow .4s steps(8, end) both; }   /* the held-out bars fill when their tab opens */
+@keyframes proc-grow { from { transform: scaleX(0); } }
+@keyframes plrow-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .libchart.lc-draw, .plrow.is-open > .plrow__more, .proc__r i { animation: none; }
+  .libchart.lc-wait { clip-path: none; }
+}
 /* Process > ARKLOG > milestones (layouts/shortcodes/arklogmiles.html) */
 .miles td { white-space: nowrap; }
 .miles td.miles__t { white-space: normal; }

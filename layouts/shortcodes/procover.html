@@ -14,7 +14,7 @@
     <a class="proc__node" href="#{{ .t | urlize }}"><b>{{ .n }}</b><span>{{ .t }}</span><i>{{ .u }}</i></a>
     {{- end }}
   </div>
-  <a class="proc__gate" href="#testing"><span>testing</span><b>{{ $l.tests }}</b><i>tests</i><b class="is-s">{{ $l.shipped }}</b><i>shipped</i><b class="is-m">{{ $l.mixed }}</b><i>part shipped</i><b class="is-f">{{ $l.failed }}</b><i>failed</i></a>
+  <a class="proc__gate" href="#testing"><span>testing</span><em><b>{{ $l.tests }}</b><i>tests</i></em><em><b class="is-s">{{ $l.shipped }}</b><i>shipped</i></em><em><b class="is-m">{{ $l.mixed }}</b><i>part shipped</i></em><em><b class="is-f">{{ $l.failed }}</b><i>failed</i></em></a>
   <div class="win__status"><span>{{ $o.terms }} terms · {{ $o.studies }} studies · {{ lang.FormatNumber 0 $l.changes }} changes logged</span><span>since {{ dateFormat "Jan 2 2006" $l.first }}</span></div>
 </div>
 <div class="win">
