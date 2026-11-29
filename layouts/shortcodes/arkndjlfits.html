@@ -22,6 +22,9 @@
 {{- /* refit weights and line from Noah's ratings (scripts/outfits_fit.py -> data/outfits_fit.json); used only once shipped */ -}}
 {{- $fit := site.Data.outfits_fit | default dict -}}
 {{- $use := dict -}}{{ if $fit.shipped }}{{ $use = dict "w" $fit.w "thresh" $fit.thresh }}{{ else if $fit.thresh }}{{ $use = dict "thresh" $fit.thresh }}{{ end -}}
+{{- with $fit.types }}{{ if .shipped }}{{ $use = merge $use (dict "aff" (dict "b" .beta "s" .s)) }}{{ end }}{{ end -}}
+{{- /* piece types (cat, aes, team, form) from scripts/outfits_fit.py -> data/outfits_tags.json, for the type term once it ships */ -}}
+{{- $tags := site.Data.outfits_tags | default dict -}}
 {{- $slot := dict "top" "top" "bottom" "bottom" "shoes" "shoes" "outer" "outer" "cap" "hat" "acc" "acc" "jewelry" "jew" -}}
 {{- $rows := slice -}}
 {{- range sort ($c.items | default slice) "o" -}}
@@ -32,7 +35,9 @@
     {{- $img := cond (hasPrefix .img "http") .img (printf "/img/arkcatalog/%s" .img) -}}
     {{- /* a hoodie, sweatshirt, sweater or zip is already a layer: no jacket goes over it (Noah, Nov 29: one outer layer) */ -}}
     {{- $mid := and (eq $s "top") (gt (len (findRE `(?i)hood|zip|sweater|sweatshirt|pullover|cardigan|fleece|crewneck|jacket|anorak` .name)) 0) -}}
-    {{- $rows = $rows | append (dict "id" .id "s" $s "mid" $mid "img" $img "b" (.brand | default "") "n" $t "u" (.u | default "") "p" (.price | default 0) "pt" (.pt | default "")) -}}
+    {{- $tg := index $tags .id | default dict -}}
+    {{- $pc := index ($fit.pieces | default dict) .id | default dict -}}
+    {{- $rows = $rows | append (dict "id" .id "s" $s "mid" $mid "st" ($pc.st | default 2.5) "sn" ($pc.n | default 0) "sv" ($pc.nv | default 0) "tg" (dict "cat" ($tg.cat | default "") "aes" ($tg.aes | default "") "team" ($tg.team | default "") "form" ($tg.form | default 2)) "img" $img "b" (.brand | default "") "n" $t "u" (.u | default "") "p" (.price | default 0) "pt" (.pt | default "")) -}}
   {{- end -}}
 {{- end -}}
 {{- if $rows }}
@@ -107,6 +112,14 @@
 .of-ls li.of-tot{border-top:1px solid var(--ac-line);padding-top:8px;justify-content:flex-end}
 .of-ls li.of-tot em{background:var(--ac-a);font-size:15px}
 .of-none{display:none}
+/* piece stars (scripts/outfits_fit.py piece_stars): five ARK stars, platinum when lit, half steps */
+.of-st{display:inline-flex;gap:1px;line-height:0;vertical-align:middle}
+.of-st i{position:relative;display:block;width:9px;height:9px;background:#3a3150;-webkit-mask:var(--ark-star) 0 0/9px 9px no-repeat;mask:var(--ark-star) 0 0/9px 9px no-repeat}
+.of-st i.f,.of-st i.h::after{background:var(--ark-star-on) 0 0/9px 9px no-repeat}
+.of-st i.h::after{content:"";position:absolute;inset:0;clip-path:inset(0 5px 0 0)}
+.of-ls a .of-st{margin-top:3px}
+.ac-t .of-st{position:absolute;top:8px;right:8px;z-index:2;padding:3px 4px;background:#000;border:1px solid var(--ac-line);box-shadow:3px 3px 0 #000}
+.ac.is-of .ac-t .of-st{display:none}
 @media (max-width:760px){.of{grid-template-columns:minmax(0,1fr)}.of-sc b{font-size:22px}.of-rl span{letter-spacing:.02em;font-size:8px;white-space:nowrap;overflow:hidden}}
 @media (prefers-reduced-motion:reduce){.of-p.is-in canvas{animation:none}.of-go,.of-p canvas{transition:none}}
 </style>
@@ -129,7 +142,7 @@
   var FIT = JSON.parse((document.getElementById('of-fit') || {}).textContent || '{}');
   var PARTS = ['harmony', 'palette', 'neutral', 'value', 'match', 'balance', 'echo'];
   var WT = FIT.w || { harmony: .26, palette: .10, neutral: .12, value: .18, match: .16, balance: .12, echo: .06 };
-  var THRESH = FIT.thresh || 82, RECENT = 40;
+  var THRESH = FIT.thresh || 82, RECENT = 40, TEAM_PEN = 10;
   var rows = JSON.parse(document.getElementById('of-data').textContent || '[]');
 
   /* ---- tabs: pieces | outfits, under the hero; #outfits opens it (a hash with ids after a colon restores an outfit) ---- */
@@ -211,6 +224,17 @@
     return Math.min(1, dev / 28);
   }
   function c01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function typeFeat(ps) {
+    var f = {}, cl = [];
+    for (var i = 0; i < ps.length; i++) for (var j = i + 1; j < ps.length; j++) {
+      var a = ps[i].tg, b = ps[j].tg; if (!a || !b || !a.cat || !b.cat) continue;
+      ['cat', 'aes'].forEach(function (d) { f[d + ':' + [a[d], b[d]].sort().join('|')] = 1; });
+      if (a.team && b.team) f[a.team === b.team ? 'team:same' : 'team:two'] = 1;
+    }
+    ps.forEach(function (p) { if (p.tg && p.tg.cat && (p.s === 'top' || p.s === 'outer' || p.s === 'bottom' || p.s === 'shoes')) cl.push(p.tg.form); });
+    if (cl.length) f['form:spread'] = (Math.max.apply(null, cl) - Math.min.apply(null, cl)) / 2;
+    return f;
+  }
   function score(fit) {
     var ps = fit.filter(Boolean), hasOuter = ps.some(function (p) { return p.s === 'outer'; });
     var wt = function (p) { return p.s === 'top' && hasOuter ? .18 : PW[p.s]; }, W = 0;
@@ -261,8 +285,14 @@
     var M = md ? c01(1 - mn / md * 1.5) : 1;
     var pv = { harmony: H, palette: P, neutral: N, value: V, match: M, balance: S, echo: E }, tot = 0;
     PARTS.forEach(function (k) { tot += 100 * (WT[k] || 0) * pv[k]; });
+    // piece types, once the refit ships them: 100 x beta . features / s on the same scale (scripts/outfits_fit.py features())
+    var ty = 0;
+    if (FIT.aff && FIT.aff.s > 0) { var tf = typeFeat(ps); Object.keys(tf).forEach(function (k) { ty += (FIT.aff.b[k] || 0) * tf[k]; }); ty = 100 * ty / FIT.aff.s; }
+    // until then, a rule of thumb (Noah, Nov 29): teams from two franchises in one outfit lose TEAM_PEN a team past the first, a
+    // penalty, not a block, so a mix still shows now and then when the colours carry it
+    else { var tm = {}; ps.forEach(function (p) { if (p.tg && p.tg.team) tm[p.tg.team] = 1; }); ty = -TEAM_PEN * Math.max(0, Object.keys(tm).length - 1); }
     var kind = !fam.length ? (dL < 0.12 ? 'tonal' : 'neutrals') : fam.length === 1 ? (share > .6 ? 'neutral + accent' : 'monochrome') : fam.length === 2 ? (hd(fam[0], fam[1]) >= 145 ? 'complementary' : hd(fam[0], fam[1]) <= 45 ? 'analogous' : Math.abs(hd(fam[0], fam[1]) - 120) <= 15 ? 'triad' : 'split') : 'triad';
-    return { v: tot, kind: kind, parts: pv };
+    return { v: tot + ty, c: tot, ty: ty, kind: kind, parts: pv };
   }
 
   /* ---- data ---- */
@@ -346,6 +376,17 @@
     lk.setAttribute('aria-pressed', lock[tag] ? 'true' : 'false'); a.appendChild(lk);
     board.appendChild(a);
   }
+  function stars(r) {
+    var st = +r.st || 2.5, h = '';
+    for (var i = 1; i <= 5; i++) h += '<i class="' + (st >= i ? 'f' : st >= i - .5 ? 'h' : '') + '"></i>';
+    return '<span class="of-st" title="' + st + ' stars: ' + (r.sn || 0) + ' of Noah\'s votes, ' + (r.sv || 0) + ' others" aria-label="' + st + ' stars">' + h + '</span>';
+  }
+  // the same stars on the piece tiles in PIECES (matched by store link)
+  rows.forEach(function (r) {
+    if (!r.u) return;
+    var t = ac.querySelector('.ac-t[href="' + r.u.replace(/"/g, '\\"') + '"]');
+    if (t && !t.querySelector('.of-st')) t.insertAdjacentHTML('beforeend', stars(r));
+  });
   function money(v) { var r = Math.round(v) === v; return '$' + v.toLocaleString('en-US', { minimumFractionDigits: r ? 0 : 2, maximumFractionDigits: r ? 0 : 2 }); }
   function show(f, anim) {
     var prev = cur; cur = f;
@@ -370,7 +411,7 @@
     root.querySelector('[data-of-ls]').innerHTML = order.map(function (r) {
       if (r.p) tot += r.p; else miss = true;
       var pr = r.p ? money(r.p) : r.pt || '';
-      return '<li><a href="' + r.u + '" target="_blank" rel="noopener"><b>' + r.b + '</b>' + r.n + '</a>' + (pr ? '<em>' + pr + '</em>' : '') + '</li>';
+      return '<li><a href="' + r.u + '" target="_blank" rel="noopener"><b>' + r.b + '</b>' + r.n + stars(r) + '</a>' + (pr ? '<em>' + pr + '</em>' : '') + '</li>';
     }).join('') + '<li class="of-tot"><em>' + money(tot) + (miss ? '+' : '') + '</em></li>';
     if (ac.classList.contains('is-of')) history.replaceState(null, '', '#outfits:' + order.map(function (r) { return r.id; }).join(','));
     if (rate) rate.querySelectorAll('[data-of-v]').forEach(function (b) { b.setAttribute('aria-pressed', mine[fkey(f)] === +b.dataset.ofV ? 'true' : 'false'); });
@@ -398,7 +439,7 @@
   rate.addEventListener('click', function (e) {
     var b = e.target.closest('[data-of-v]'); if (!b || !cur.top) return;
     var f = cur, k = fkey(f), v = +b.dataset.ofV, sc = score(list(f)), back = mine[k] === v;
-    var body = { k: k, v: back ? null : v, p: PARTS.map(function (x) { return sc.parts[x]; }), s: sc.v };
+    var body = { k: k, v: back ? null : v, p: PARTS.map(function (x) { return sc.parts[x]; }), s: sc.c };
     if (RKEY) body.key = RKEY; else body.id = VID;
     b.disabled = true;
     fetch('/api/fits', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })

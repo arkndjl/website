@@ -19,6 +19,23 @@ out-of-fold accuracy is at least the current line's (82).
 
   python3 scripts/outfits_fit.py           # fetch, fit, write
   python3 scripts/outfits_fit.py --test    # synthetic votes: checks the fit finds a planted weight and the gates
+
+Piece types (Noah, Nov 29: which kinds of clothes go together beyond colour). Every wearable piece in data/arkcatalog.json is
+tagged by rules on its type, name and brand (tag() below, written to data/outfits_tags.json, which the page reads): cat (tee,
+jersey, hoodie, ...), aes (street, fan, heritage, band, lux, basic), team, form (1 athletic, 2 casual, 3 dressed up). An
+outfit's type features are its pairs of pieces: cat x cat and aes x aes (one feature a kind of pair), same team / two teams,
+and the formality spread. Kept only when MIN_SUPPORT target votes have it.
+  colour: logit P(check) = a + s * score / 100 (score = the colour score shown when it was rated)
+  types:  the same plus beta . features, ridge AFF_LAMBDA toward 0
+Held out the same way as the weights (5-fold x 4 on the target votes, paired t on log loss). The type term ships when t <= -2
+with MIN_N_AFF of Noah's votes; the page then adds 100 * beta . features / s to the score. Lift = the check rate with the pair
+against the rate without; top and bottom pairs by shrunk beta are written either way once there are enough votes.
+
+Piece stars (Noah, Nov 29; 1-5 in half steps, every piece starts at 2.5): like adjusted plus-minus. One logistic regression of
+every vote on the colour score (the control) and one 0/1 term a piece in the outfit, Noah's votes at 1 and visitors' at VISITOR_W,
+each piece's term shrunk to 0 by PIECE_LAMBDA, so a piece gets no credit for riding with strong pieces and stays near 2.5 until
+the votes say otherwise. Stars = 2.5 + beta / STAR_STEP, rounded to the half, held to 1-5; n = Noah's votes with the piece, nv
+the visitors'. A description, not a model gate: it ships as it stands and moves with each refresh.
 """
 import json
 import math
@@ -35,6 +52,15 @@ PARTS = ["harmony", "palette", "neutral", "value", "match", "balance", "echo"]
 HAND = {"harmony": .26, "palette": .10, "neutral": .12, "value": .18, "match": .16, "balance": .12, "echo": .06}
 HAND_THRESH = 82
 MIN_N, MIN_CLASS, MIN_POOL = 40, 10, 200
+MIN_N_AFF, MIN_SUPPORT, AFF_LAMBDA = 60, 6, 4.0
+PIECE_LAMBDA, STAR_STEP = 6.0, 0.5
+CATALOG = ROOT / "data" / "arkcatalog.json"
+TAGS = ROOT / "data" / "outfits_tags.json"
+SLOT = {"top": "top", "bottom": "bottom", "shoes": "shoes", "outer": "outer", "cap": "hat", "acc": "acc", "jewelry": "jew"}
+LUX = ("SAINT LAURENT", "CHROME HEARTS", "ANN DEMEULEMEESTER", "VIVIENNE WESTWOOD", "ENFANTS RICHES", "BLEUE BURNHAM", "WERKSTATT")
+STREET = ("AWAKE", "HELLSTAR", "SP5DER", "DENIM TEARS", "THUG CLUB", "WHO DECIDES WAR", "KITH", "JORDAN", "SOULLAND", "YVL", "NEW BALANCE")
+BAND = ("THE STROKES", "THE VOIDZ", "GEESE")
+TEAMS = ("black yankees", "mets", "knicks", "yankees", "dodgers", "giants", "white sox", "bulls", "magic", "raptors", "canucks", "rays", "eagles", "cubans")
 VISITOR_W = 0.3
 LAMBDA = 2.0
 
@@ -190,6 +216,144 @@ def run(raw):
     return out
 
 
+def tag(it):
+    """Rules on type, name and brand; anything they miss falls to the slot's plain kind."""
+    t, n, b = it.get("type", ""), it.get("name", "").lower(), it.get("brand", "").upper()
+    has = lambda *w: any(x in n for x in w)
+    if t == "top":
+        cat = "jersey" if has("jersey") else "hoodie" if has("hood") else "knit" if has("sweater", "cardigan") else \
+            "sweatshirt" if has("sweatshirt", "pullover", "half zip") else "longsleeve" if has("long sleeve", "longsleeve", "thermal", "raglan") else "tee"
+    elif t == "bottom":
+        cat = "denim" if has("jean", "denim", "flare", "wash") else "trackpant" if has("track") else "sweats"
+    elif t == "shoes":
+        cat = "boot" if has("boot") else "slide" if has("slipper", "slide") else "sneaker"
+    elif t == "outer":
+        cat = "varsity" if has("varsity") else "bomber" if has("bomber", "flight", "ma-1") else "shell" if has("windbreaker", "coach", "track", "anorak") else "zip"
+    elif t == "cap":
+        cat = "beanie" if has("knit", "beanie") else "fitted" if has("59fifty", "59forty") else "ballcap"
+    elif t == "acc":
+        cat = "glasses" if has("sunglass") else "bag"
+    else:
+        cat = "ring" if has("ring") and not has("earring") else "earring" if has("earring") else "bracelet" if has("bracelet") else "chain"
+    era = "heritage" if ("EBBETS" in b or "M&N" in b or has("cooperstown", "hardwood classics") or any(f"19{d}" in n for d in "0123456789")) else "modern"
+    aes = "lux" if any(x in b for x in LUX) else "band" if any(x in b for x in BAND) else "heritage" if era == "heritage" else \
+        "fan" if (b.startswith("'47") or "NEW ERA" in b or "ALPHA" in b or "NIKE" in b and has("jersey")) else "street" if any(x in b for x in STREET) else "basic"
+    team = next((x for x in TEAMS if x in n or x in b.lower()), "")
+    form = {"jersey": 1, "sweats": 1, "trackpant": 1, "slide": 1, "beanie": 2, "fitted": 1, "ballcap": 1, "shell": 1,
+            "knit": 3, "boot": 3, "varsity": 3, "bomber": 3}.get(cat, 2)
+    if aes == "lux":
+        form = 3
+    return {"cat": cat, "aes": aes, "team": team, "form": form}
+
+
+def tags_all():
+    items = json.loads(CATALOG.read_text()).get("items", [])
+    return {it["id"]: dict(tag(it), s=SLOT[it["type"]]) for it in items if it.get("type") in SLOT}
+
+
+def features(ids, tg):
+    """The type features of one outfit (the page's typeFeat() is the same)."""
+    ps = [tg[i] for i in ids if i in tg]
+    f = {}
+    for i in range(len(ps)):
+        for j in range(i + 1, len(ps)):
+            a, b = ps[i], ps[j]
+            for dim in ("cat", "aes"):
+                k = dim + ":" + "|".join(sorted((a[dim], b[dim])))
+                f[k] = 1.0
+            if a["team"] and b["team"]:
+                f["team:same" if a["team"] == b["team"] else "team:two"] = 1.0
+    cl = [p["form"] for p in ps if p["s"] in ("top", "outer", "bottom", "shoes")]
+    if cl:
+        f["form:spread"] = (max(cl) - min(cl)) / 2
+    return f
+
+
+def affinity(raw, tg):
+    rows = []
+    for r in raw:
+        if r.get("v") not in (0, 1) or not r.get("k"):
+            continue
+        rows.append({"v": r["v"], "c": float(r.get("s") or 0) / 100, "n": int(bool(r.get("n"))), "w": 1.0 if r.get("n") else VISITOR_W,
+                     "f": features(r["k"].split(","), tg)})
+    noah = [r for r in rows if r["n"]]
+    out = {"n": len(noah), "need": MIN_N_AFF, "shipped": False}
+    checks = sum(r["v"] for r in noah)
+    if len(noah) < MIN_N_AFF or not (MIN_CLASS <= checks <= len(noah) - MIN_CLASS):
+        return out
+    cnt = {}
+    for r in noah:
+        for k in r["f"]:
+            cnt[k] = cnt.get(k, 0) + 1
+    keys = sorted(k for k, c in cnt.items() if MIN_SUPPORT <= c <= len(noah) - MIN_SUPPORT)
+    if not keys:
+        return out
+    X = lambda r: [1.0, r["c"]] + [r["f"].get(k, 0.0) for k in keys]
+    lam = [1e-6, 1e-6] + [AFF_LAMBDA] * len(keys)
+    fitc = lambda rs: logit_fit([[1.0, r["c"]] for r in rs], [r["v"] for r in rs], [r["w"] for r in rs])
+    fitt = lambda rs: logit_fit([X(r) for r in rs], [r["v"] for r in rs], [r["w"] for r in rs], None, lam)
+    rnd, idx = random.Random(17), [i for i, r in enumerate(rows) if r["n"]]
+    acc = {i: [[], [], [], []] for i in idx}
+    for _ in range(4):
+        rnd.shuffle(idx)
+        for f in range(5):
+            test = set(idx[f::5])
+            tr = [r for i, r in enumerate(rows) if i not in test]
+            c0, t0 = fitc(tr), fitt(tr)
+            for i in test:
+                r = rows[i]
+                pc = sig(c0[0] + c0[1] * r["c"])
+                pt = sig(sum(a * b for a, b in zip(t0, X(r))))
+                e = acc[i]
+                e[0].append(ll(pc, r["v"])); e[1].append(ll(pt, r["v"]))
+                e[2].append(int((pc >= .5) == bool(r["v"]))); e[3].append(int((pt >= .5) == bool(r["v"])))
+    col = lambda j: [sum(acc[i][j]) / len(acc[i][j]) for i in sorted(acc)]
+    m, t = paired_t(col(1), col(0))
+    mean = lambda a: sum(a) / len(a)
+    out["cv"] = {"ll_colour": round(mean(col(0)), 4), "ll_types": round(mean(col(1)), 4), "t": round(t, 2),
+                 "acc_colour": round(mean(col(2)), 3), "acc_types": round(mean(col(3)), 3)}
+    th = fitt(rows)
+    beta = dict(zip(keys, th[2:]))
+    base = checks / len(noah)
+    def lift(k):
+        w = [r["v"] for r in noah if r["f"].get(k)]
+        wo = [r["v"] for r in noah if not r["f"].get(k)]
+        return round((sum(w) / len(w)) / max(1e-6, sum(wo) / len(wo) if wo else base), 2) if w else None
+    rank = sorted(keys, key=lambda k: beta[k])
+    row = lambda k: {"pair": k, "beta": round(beta[k], 3), "lift": lift(k), "n": cnt[k]}
+    out["top"] = [row(k) for k in rank[::-1][:8]]
+    out["bottom"] = [row(k) for k in rank[:8]]
+    if m < 0 and t <= -2 and th[1] > 0:
+        out["shipped"] = True
+        out["beta"] = {k: round(v, 4) for k, v in beta.items()}
+        out["s"] = round(th[1], 4)
+    return out
+
+
+def piece_stars(raw, tg):
+    rows = [r for r in raw if r.get("v") in (0, 1) and r.get("k")]
+    out = {i: {"st": 2.5, "n": 0, "nv": 0} for i in tg}
+    if not rows:
+        return out
+    ids = sorted({i for r in rows for i in r["k"].split(",") if i in tg})
+    col = {i: j for j, i in enumerate(ids)}
+    X, y, w = [], [], []
+    for r in rows:
+        x = [1.0, float(r.get("s") or 0) / 100] + [0.0] * len(ids)
+        for i in r["k"].split(","):
+            if i in col:
+                x[2 + col[i]] = 1.0
+                out[i]["n" if r.get("n") else "nv"] += 1
+        X.append(x); y.append(r["v"]); w.append(1.0 if r.get("n") else VISITOR_W)
+    lam = [1e-6, 1e-6] + [PIECE_LAMBDA] * len(ids)
+    th = logit_fit(X, y, w, None, lam)
+    for i, j in col.items():
+        b = th[2 + j]
+        out[i]["b"] = round(b, 3)
+        out[i]["st"] = max(1.0, min(5.0, round((2.5 + b / STAR_STEP) * 2) / 2))
+    return out
+
+
 def fetch():
     req = urllib.request.Request(URL, headers={"user-agent": "arkndjl-site-refresh/1.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -211,6 +375,33 @@ def test():
     few = run(raw[:20])
     assert few["target"] is None and not few["shipped"], few
     print("ok", json.dumps({k: o[k] for k in ("cv", "w", "thresh", "thresh_fit")}))
+    # types: a voter who likes hoodies over denim and hates two teams at once
+    tg = tags_all()
+    ids = {s: [i for i, t in tg.items() if t["s"] == s] for s in ("top", "bottom", "shoes", "hat")}
+    raw = []
+    for i in range(500):
+        k = [rnd.choice(ids["top"]), rnd.choice(ids["bottom"]), rnd.choice(ids["shoes"])] + ([rnd.choice(ids["hat"])] if rnd.random() < .6 else [])
+        f = features(k, tg)
+        sc = 60 + 40 * rnd.random()
+        z = (sc - 80) / 8 + 2.0 * f.get("cat:denim|hoodie", 0) - 2.5 * f.get("team:two", 0)
+        raw.append({"k": ",".join(k), "v": int(rnd.random() < sig(z)), "s": sc, "n": 1})
+    a = affinity(raw, tg)
+    assert a["shipped"], a
+    assert a["beta"].get("team:two", 0) < 0 and a["beta"].get("cat:denim|hoodie", 0) > 0, a
+    assert not affinity(raw[:30], tg)["shipped"]
+    # stars: one loved hoodie, one hated pair of slides, everything else noise; the hoodie's usual partners stay near 2.5
+    top, sh = ids["top"][0], ids["shoes"][0]
+    raw = []
+    for i in range(300):
+        k = [rnd.choice(ids["top"]), rnd.choice(ids["bottom"]), rnd.choice(ids["shoes"])]
+        z = 1.5 * (k[0] == top) - 1.5 * (k[2] == sh)
+        raw.append({"k": ",".join(k), "v": int(rnd.random() < sig(z)), "s": 85, "n": 1})
+    st = piece_stars(raw, tg)
+    assert st[top]["st"] >= 3.5 and st[sh]["st"] <= 1.5, (st[top], st[sh])
+    assert all(1.5 <= v["st"] <= 3.5 for i, v in st.items() if i not in (top, sh) and v["n"]), [v for v in st.values() if v["n"]]
+    assert piece_stars([], tg)[top]["st"] == 2.5
+    print("ok stars", st[top], st[sh])
+    print("ok types", json.dumps({k: a[k] for k in ("cv",)}), a["top"][:2], a["bottom"][:2])
 
 
 if __name__ == "__main__":
@@ -222,8 +413,12 @@ if __name__ == "__main__":
     except Exception as e:  # the site down: keep the last file
         print("outfits_fit: fetch failed:", e)
         sys.exit(0)
+    tg = tags_all()
+    TAGS.write_text(json.dumps(tg, indent=0, ensure_ascii=False, sort_keys=True) + "\n")
     out = run(raw)
+    out["types"] = affinity(raw, tg)
+    out["pieces"] = piece_stars(raw, tg)
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     if {k: v for k, v in old.items() if k != "asof"} != {k: v for k, v in out.items() if k != "asof"}:
         OUT.write_text(json.dumps(out, indent=1) + "\n")
-    print("outfits_fit:", json.dumps({k: out.get(k) for k in ("n", "n_visitors", "target", "shipped", "thresh", "cv")}))
+    print("outfits_fit:", json.dumps({k: out.get(k) for k in ("n", "n_visitors", "target", "shipped", "thresh", "cv", "types")}))
