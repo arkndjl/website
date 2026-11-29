@@ -1,10 +1,15 @@
 +++
 title = "wave :: ST. CLAIRE"
 url = "/stclaire/wave/"
-aliases = ["/wave/", "/arkndjl/wave/"]
 description = "collections, sales, picks, merch, NYC shows, Mets and Knicks."
 draft = false
+searchExclude = true
+[build]
+  render = "never"
+  list = "never"
+  publishResources = false
 
+# PRIVATE (Noah, Nov 28): never rendered or listed on the public site; /stclaire/wave/ redirects to the hub.
 # Everything on this page is data/wave.json (scripts/wave.py + wave_catalog.py, .github/workflows/wave.yml every 3 hours)
 # drawn by layouts/shortcodes/arkndjlwave.html (hero, logo strip) and wavepanel.html (each tab; cards = partials/wave/).
 # Logos: scripts/wave_logos.py.
