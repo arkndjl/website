@@ -1,5 +1,5 @@
 // Site worker: static assets (public/) plus /api/plays, the ST. CLAIRE song play counter, /api/posts (article views and
-// favorites, PostStats below) and /api/photo (On3 recruit photos).
+// favorites, PostStats below), /api/fits (outfit ratings, same class) and /api/photo (On3 recruit photos).
 // Only /api/* runs this code (run_worker_first in wrangler.toml); every other path is served straight from assets.
 //   GET  /api/plays          -> {"ambro_sia": 12, "PHOENiX": 9}
 //   POST /api/plays/<slug>   -> {"slug": "...", "plays": 13, "counted": true}
@@ -121,6 +121,7 @@ export default {
     if (url.pathname.startsWith("/api/photo/")) return photo(url, request);
     if (url.pathname.replace(/\/+$/, "") === "/api/feeds" && request.method === "GET") return feeds(env);
     if (url.pathname.replace(/\/+$/, "") === "/api/posts" || url.pathname.startsWith("/api/posts/")) return posts(url, request, env);
+    if (url.pathname.replace(/\/+$/, "") === "/api/fits") return fits(url, request, env);
     if (!url.pathname.startsWith("/api/plays")) return env.ASSETS.fetch(request);
     const stub = env.PLAYS.get(env.PLAYS.idFromName("stclaire"));
     const rest = url.pathname.slice("/api/plays".length).replace(/^\/+|\/+$/g, "");
@@ -194,6 +195,45 @@ async function posts(url, request, env) {
   return json(await stub.fav(slug, id, body.on !== false, await ipDay(request), now));
 }
 
+// /api/fits: ratings of CATALOGUE outfits (layouts/shortcodes/arkndjlfits.html), the labels scripts/outfits_fit.py refits the
+// colour weights on. Anyone can rate; Noah's votes carry the rating key (checked against its SHA-256 here; the key itself is never
+// in the repo, Noah opens /stclaire/catalogue/?rate=<key> once and the page keeps it) and are kept apart as who = "noah". A
+// visitor is the browser's own random id (local storage): one vote an outfit, rating it again replaces it, and per IP a day at
+// most 300 votes.
+//   GET  /api/fits                         -> {"rows": [{"k", "v", "p", "s", "t", "n"}]}: k = the outfit's ids, v = 1 check / 0 X,
+//                                             p = its seven rule scores, s = its score when rated, t = ms, n = 1 for Noah's
+//   POST /api/fits {key | id, k, v, p, s}  -> {"n"}; v null takes a vote back
+const FIT_KEY_SHA = "cae24fd5e1fb1d9d23be3e0fee7f400a75bbbfb7f0e4029f4b922a84d58e3795";
+const FIT_K = /^[A-Za-z0-9_-]{1,24}(,[A-Za-z0-9_-]{1,24}){2,9}$/;
+
+async function fits(url, request, env) {
+  const stub = env.POSTS.get(env.POSTS.idFromName("fits"));
+  if (request.method === "GET") return json({ rows: await stub.fitRows() }, 200, { "cache-control": "public, max-age=30", "access-control-allow-origin": "*" });
+  if (request.method !== "POST") return json({ error: "method" }, 405, { allow: "GET, POST" });
+  const origin = request.headers.get("origin");
+  let originHost = "";
+  try { originHost = origin ? new URL(origin).host : ""; } catch { originHost = ""; }
+  if (!origin || originHost !== url.host) return json({ error: "origin" }, 403);
+  let b = {};
+  try { b = await request.json(); } catch { b = {}; }
+  let who = "";
+  if (b.key) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(b.key)));
+    if ([...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join("") !== FIT_KEY_SHA) return json({ error: "key" }, 403);
+    who = "noah";
+  } else {
+    const id = String(b.id || "");
+    if (!POST_ID.test(id) || looksLikeBot(request.headers.get("user-agent"))) return json({ error: "id" }, 400);
+    who = id;
+  }
+  const k = String(b.k || "");
+  if (!FIT_K.test(k)) return json({ error: "k" }, 400);
+  const v = b.v === null ? null : b.v ? 1 : 0;
+  const p = Array.isArray(b.p) ? b.p.slice(0, 12).map((x) => Math.round(Math.max(0, Math.min(1, +x || 0)) * 1000) / 1000) : [];
+  const sc = Math.round(Math.max(0, Math.min(100, +b.s || 0)) * 10) / 10;
+  return json(await stub.fitVote(who, who === "noah" ? "" : await ipDay(request), k, v, JSON.stringify(p), sc, Date.now()));
+}
+
 export class PostStats extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
@@ -204,7 +244,28 @@ export class PostStats extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS clicks (ip TEXT NOT NULL, slug TEXT NOT NULL, add_ INTEGER NOT NULL, t INTEGER NOT NULL)`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS clicks_ip ON clicks (ip)`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS favs_slug ON favs (slug)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS fits (who TEXT NOT NULL, k TEXT NOT NULL, v INTEGER NOT NULL, p TEXT NOT NULL, s REAL NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (who, k))`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS fitclicks (ip TEXT NOT NULL, t INTEGER NOT NULL)`);
   }
+
+  // outfit ratings (/api/fits), kept in their own instance (idFromName "fits"); visitor ids are never sent back out
+  fitRows() {
+    return this.sql.exec(`SELECT who, k, v, p, s, t FROM fits ORDER BY t`).toArray()
+      .map((r) => ({ k: r.k, v: r.v, p: JSON.parse(r.p), s: r.s, t: r.t, n: r.who === "noah" ? 1 : 0 }));
+  }
+
+  fitVote(who, ip, k, v, p, s, now) {
+    if (ip) {
+      this.sql.exec(`DELETE FROM fitclicks WHERE t < ?`, now - 26 * 3600 * 1000);
+      if (this.sql.exec(`SELECT COUNT(*) AS c FROM fitclicks WHERE ip = ?`, ip).toArray()[0].c >= 300) return { n: this.fitCount(), limited: true };
+      this.sql.exec(`INSERT INTO fitclicks (ip, t) VALUES (?, ?)`, ip, now);
+    }
+    if (v === null) this.sql.exec(`DELETE FROM fits WHERE who = ? AND k = ?`, who, k);
+    else this.sql.exec(`INSERT INTO fits (who, k, v, p, s, t) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(who, k) DO UPDATE SET v = excluded.v, p = excluded.p, s = excluded.s, t = excluded.t`, who, k, v, p, s, now);
+    return { n: this.fitCount() };
+  }
+
+  fitCount() { return this.sql.exec(`SELECT COUNT(*) AS c FROM fits`).toArray()[0].c; }
 
   all() {
     const out = {};
