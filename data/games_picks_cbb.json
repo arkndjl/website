@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-11-29T02:00:15Z",
+ "asof": "2026-11-29T02:07:10Z",
  "recenter": {
   "2026-11-28": 0.98,
-  "2026-11-29": 1.0
+  "2026-11-29": 0.99
  },
  "monitor": {
   "clocks": {
@@ -1831,7 +1831,7 @@
  },
  "model": {
   "asof": "2026-11-28T22:53:51Z",
-  "ageH": 3.1,
+  "ageH": 3.2,
   "stale": false
  },
  "picks": [
@@ -1894,10 +1894,10 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 4.7,
    "x": 4.0,
-   "why": "no edge at -131",
+   "why": "no edge at -126",
    "m": 9.2,
    "tm": 168.2
   },
@@ -1932,6 +1932,22 @@
    "why": "edge under 4 (venue: neutral)",
    "m": -1.4,
    "tm": 148.0
+  },
+  {
+   "id": "401920776",
+   "sport": "cbb",
+   "kick": "2026-11-29T17:00:00Z",
+   "home": "Colgate",
+   "away": "Merrimack",
+   "mk": "spread",
+   "side": "home",
+   "line": 2.5,
+   "price": -112.0,
+   "edge": 3.4,
+   "x": 4.0,
+   "why": "edge under 4 (venue: neutral)",
+   "m": 5.9,
+   "tm": 127.6
   },
   {
    "id": "401924745",
@@ -1974,7 +1990,7 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -103.0,
+   "price": 105.0,
    "edge": 3.1,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2044,22 +2060,6 @@
    "why": "edge under 5 (line: <4)",
    "m": 4.6,
    "tm": 141.9
-  },
-  {
-   "id": "401920776",
-   "sport": "cbb",
-   "kick": "2026-11-29T17:00:00Z",
-   "home": "Colgate",
-   "away": "Merrimack",
-   "mk": "spread",
-   "side": "home",
-   "line": 3.5,
-   "price": 110.0,
-   "edge": 2.4,
-   "x": 4.0,
-   "why": "edge under 4 (venue: neutral)",
-   "m": 5.9,
-   "tm": 127.6
   },
   {
    "id": "401920965",
@@ -2134,7 +2134,7 @@
    "mk": "total",
    "side": "over",
    "line": 154.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.8,
    "x": 7.0,
    "why": "edge under 7",
@@ -2150,7 +2150,7 @@
    "mk": "spread",
    "side": "home",
    "line": -5.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 1.5,
    "x": 4.0,
    "why": "edge under 4 (tier: power)",
@@ -2182,28 +2182,12 @@
    "mk": "total",
    "side": "over",
    "line": 144.5,
-   "price": -116.0,
+   "price": -126.0,
    "edge": 2.6,
    "x": 7.0,
    "why": "edge under 7",
    "m": 12.7,
    "tm": 147.1
-  },
-  {
-   "id": "401923306",
-   "sport": "cbb",
-   "kick": "2026-11-29T17:00:00Z",
-   "home": "Maine",
-   "away": "Niagara",
-   "mk": "total",
-   "side": "over",
-   "line": 136.5,
-   "price": -105.0,
-   "edge": 1.7,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": 2.1,
-   "tm": 138.2
   },
   {
    "id": "401919043",
@@ -2220,22 +2204,6 @@
    "why": "edge under 5 (tier: mixed)",
    "m": 26.0,
    "tm": 171.9
-  },
-  {
-   "id": "401920722",
-   "sport": "cbb",
-   "kick": "2026-11-29T20:00:00Z",
-   "home": "Wyoming",
-   "away": "Eastern Washington",
-   "mk": "spread",
-   "side": "home",
-   "line": 12.5,
-   "price": -126.0,
-   "edge": 1.2,
-   "x": 4.5,
-   "why": "edge under 4.5 (line: 9-15)",
-   "m": 13.7,
-   "tm": 150.3
   },
   {
    "id": "401923263",
@@ -2268,6 +2236,38 @@
    "why": "edge under 6.5 (side: under)",
    "m": 6.4,
    "tm": 168.0
+  },
+  {
+   "id": "401928808",
+   "sport": "cbb",
+   "kick": "2026-11-29T19:00:00Z",
+   "home": "Green Bay",
+   "away": "North Dakota",
+   "mk": "total",
+   "side": "over",
+   "line": 147.5,
+   "price": -121.0,
+   "edge": 1.6,
+   "x": 7.0,
+   "why": "edge under 7",
+   "m": 10.1,
+   "tm": 149.1
+  },
+  {
+   "id": "401921288",
+   "sport": "cbb",
+   "kick": "2026-11-29T19:00:00Z",
+   "home": "Holy Cross",
+   "away": "New Hampshire",
+   "mk": "total",
+   "side": "over",
+   "line": 137.5,
+   "price": -148.0,
+   "edge": 1.5,
+   "x": 7.0,
+   "why": "edge under 7",
+   "m": -3.3,
+   "tm": 139.0
   }
  ],
  "games": {
@@ -2275,7 +2275,7 @@
    "mk": "spread",
    "side": "home",
    "line": -5.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 1.5,
    "ev": null,
    "units": 0.0,
@@ -2311,7 +2311,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 4.7,
    "ev": null,
    "units": 0.0,
@@ -2359,7 +2359,7 @@
    "mk": "total",
    "side": "over",
    "line": 144.5,
-   "price": -116.0,
+   "price": -126.0,
    "edge": 2.6,
    "ev": null,
    "units": 0.0,
@@ -2395,7 +2395,7 @@
    "mk": "total",
    "side": "over",
    "line": 154.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.8,
    "ev": null,
    "units": 0.0,
@@ -2428,11 +2428,11 @@
    "state": "under"
   },
   "401920722": {
-   "mk": "spread",
-   "side": "home",
-   "line": 12.5,
-   "price": -126.0,
-   "edge": 1.2,
+   "mk": "total",
+   "side": "over",
+   "line": 149.5,
+   "price": -121.0,
+   "edge": 0.8,
    "ev": null,
    "units": 0.0,
    "home": "Wyoming",
@@ -2478,9 +2478,9 @@
   "401920776": {
    "mk": "spread",
    "side": "home",
-   "line": 3.5,
-   "price": 110.0,
-   "edge": 2.4,
+   "line": 2.5,
+   "price": -112.0,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "Colgate",
@@ -2491,7 +2491,7 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -103.0,
+   "price": 105.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -2575,7 +2575,7 @@
    "mk": "total",
    "side": "over",
    "line": 147.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.6,
    "ev": null,
    "units": 0.0,
@@ -2610,9 +2610,9 @@
   "401923306": {
    "mk": "total",
    "side": "over",
-   "line": 136.5,
-   "price": -105.0,
-   "edge": 1.7,
+   "line": 137.5,
+   "price": -126.0,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "Maine",
@@ -2672,7 +2672,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 29960,
+  "snapshots": 29972,
   "buckets": [
    {
     "when": "24h+",
@@ -2685,12 +2685,12 @@
    },
    {
     "when": "6-24h",
-    "clvN": 6250,
+    "clvN": 6252,
     "clvRet": -0.0087,
-    "clvT": -4.35,
+    "clvT": -4.36,
     "clv": 0.59,
     "beat": 0.391,
-    "still": 0.381
+    "still": 0.382
    },
    {
     "when": "1-6h",
@@ -21557,7 +21557,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-29T02:00:15Z",
+ "checked": "2026-11-29T02:07:10Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
