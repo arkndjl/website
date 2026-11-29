@@ -1,0 +1,18 @@
+{{ define "main" }}
+  {{- /* 404 as a window: the code as stacked pixel type in a well, the theme's message, and the two ways on */ -}}
+  <div class="post">
+    <h1 class="visually-hidden">404 {{ $.Site.Params.missingContentMessage | default "Page not found..." }}</h1>
+    <div class="win winpane err404">
+      <div class="win__title">
+        <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-search"/></svg>404.exe<span class="win__cursor" aria-hidden="true">_</span></span>
+        <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+      </div>
+      <div class="err404__well" aria-hidden="true"><span class="err404__code">404</span></div>
+      <div class="err404__bar">
+        <a class="cfb__btn" href="{{ "/" | absURL }}">home</a>
+        <a class="cfb__btn" href="{{ "search/" | absURL }}">search</a>
+      </div>
+      <div class="win__status"><span>{{ $.Site.Params.missingContentMessage | default "Page not found..." }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    </div>
+  </div>
+{{ end }}

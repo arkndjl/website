@@ -653,12 +653,18 @@
   // and the three window buttons (48). Everything shares the bar's centre line; the ball's 8 px inset in the tab matches on
   // every side.
   var TBAR = 112;
+  var WBTN = [[[0, 6, 8, 2]], [[0, 0, 8, 2], [0, 2, 1, 6], [7, 2, 1, 6], [1, 7, 6, 1]],
+    [[0, 0, 2, 1], [6, 0, 2, 1], [1, 1, 2, 1], [5, 1, 2, 1], [2, 2, 4, 1], [3, 3, 2, 2], [2, 5, 4, 1], [1, 6, 2, 1], [5, 6, 2, 1], [0, 7, 2, 1], [6, 7, 2, 1]]];   // [x, y, w, h] rects
   function titleBar(g, wx, wy, ww, title, week, logo, word) {
     var cy = wy + 6 + TBAR / 2, k = sportBall();
     g.fillStyle = C.title; g.fillRect(wx + 6, wy + 6, ww - 12, TBAR);
     if (logo) g.drawImage(logo, wx + 22, cy - 32, 64, 64);
     var bx0 = wx + ww - 26 - 3 * 48 - 2 * 12;   // the window buttons, right-aligned 26 px in
-    for (var b = 0; b < 3; b++) { var bx = bx0 + b * 60; g.fillStyle = C.face; g.fillRect(bx, cy - 24, 48, 48); bevel(g, bx, cy - 24, 48, 48, true, 3); }
+    for (var b = 0; b < 3; b++) {
+      var bx = bx0 + b * 60; g.fillStyle = C.face; g.fillRect(bx, cy - 24, 48, 48); bevel(g, bx, cy - 24, 48, 48, true, 3);
+      // the site's own title-bar glyphs (--px-min / --px-max / --px-close in style.css), their 8x8 grid at 4 px, centred
+      g.fillStyle = C.light; WBTN[b].forEach(function (r) { g.fillRect(bx + 8 + r[0] * 4, cy - 16 + r[1] * 4, r[2] * 4, r[3] * 4); });
+    }
     var tabR = bx0 - 20, tw = 0;
     if (k || week) {
       g.font = '48px ' + FONT;
@@ -4705,6 +4711,8 @@
       '<button type="button" class="cfb__btn" data-close>close</button></div>' +
       '</div>';
     box.querySelector('img').src = url;
+    // the window is as wide as the card comes out at the height the screen allows (36 px = the body's margins and bevels)
+    box.querySelector('.gfx__win').style.width = 'min(1100px, 100%, max(300px, calc((100vh - 160px) * ' + (canvas.width / canvas.height).toFixed(4) + ' + 36px)))';
     var a = box.querySelector('a'); a.href = url; a.download = name + '.png';
     // a card with moving parts (5-star+ stars) shows the canvas itself, stepped a few times a second; the saved,
     // copied and shared picture is the still frame
@@ -4965,6 +4973,13 @@
     var bTop = F.y + 40 + 11 * iu + 40, bBot = F.y + hh - 40 - (lg.length ? lgS + 24 : (L.s ? 64 : 0));
     var lines, sz = 104;
     for (;;) { g.font = sz + 'px ' + FONT; lines = wrap(g, L.t, tw); if ((lines.length <= 3 && lines.length * sz * 1.12 <= bBot - bTop) || sz <= 56) break; sz -= 8; }
+    if (lines.length === 2) {   // nearly one line: step down to it (80 px at the least) rather than leave a word alone on the second
+      for (var s1 = sz - 8; s1 >= 80; s1 -= 8) { g.font = s1 + 'px ' + FONT; if (g.measureText(L.t).width <= tw) { sz = s1; lines = [L.t]; break; } }
+      g.font = sz + 'px ' + FONT;
+    }
+    if (lines.length > 1 && lines.length <= 3) {   // even the lines out: the narrowest wrap that keeps the count
+      for (var bw = tw - 40; bw > tw * 0.5; bw -= 40) { var bl = wrap(g, L.t, bw); if (bl.length !== lines.length) break; lines = bl; }
+    }
     lines = lines.slice(0, 3); if (lines.length) lines[lines.length - 1] = fit(g, lines[lines.length - 1], tw);
     var blockH = lines.length * sz * 1.12, ty = bTop + Math.max(0, (bBot - bTop - blockH) / 2) + sz * 0.56;
     g.fillStyle = C.white; lines.forEach(function (ln, k) { g.fillText(ln, tx, ty + k * sz * 1.12); });
@@ -5594,7 +5609,7 @@
     var H2 = [].slice.call(art.querySelectorAll('.post-content h2')).map(function (hh) { return txt(hh).replace(/\s*#$/, ''); });
     // front matter keys: one comma list of key words for each section, in order (Noah, Nov 28: key words, not lines)
     var quotes = (d.k || []).length ? H2.map(function (hh, i) { return [hh, (d.k[i] || '').trim()]; }).filter(function (q) { return q[1]; }) : (d.q || []).map(function (q) { var p = P.filter(function (pp) { return txt(pp).indexOf(q) >= 0; })[0]; return p ? [secOf(p), q] : null; }).filter(Boolean);
-    if (!quotes.length && H2.length) quotes = H2.slice(0, 8).map(function (hh) { return [hh, '']; });
+    if (!quotes.length && H2.length) quotes = H2.slice(0, 8).map(function (hh) { return ['', hh]; });   // no keys: the headings are the lines, at line size
     if (!quotes.length) {
       var seen = {};
       P.forEach(function (p) {
@@ -5607,6 +5622,12 @@
     var F = await frame(2400, 1350, 'ARTICLE' + (d.s ? ' :: ' + String(d.s).toUpperCase() : ''), d.d, d.l);
     var g = F.g, x = F.x, y = F.y, w = F.w, h = F.h, pad = 40, gap = 24;
     var lw = figs.length ? Math.round(w * (quotes.length > 5 ? 0.55 : 0.5)) : w, rx = x + lw + gap, rw = w - lw - gap;
+    // figures that come out narrower than their column (tall charts) give the spare width to the text panel, so both columns end on the frame
+    var lay2 = figs.length ? figRows(figs.map(function (f) { return [f[0], f[1], f[2], f[3]]; }), rw, h, gap) : null;
+    if (lay2) {
+      var figW = Math.max.apply(null, lay2.rows.map(function (r, j) { return r.reduce(function (s0, f) { return s0 + Math.round(Math.round(lay2.hs[j]) * f[2]); }, 0) + (r.length - 1) * gap; }));
+      if (figW < rw - 8) { lw += rw - figW; rx = x + lw + gap; rw = figW; }
+    }
     // left: the series tag (the part of the title before its colon), the title, then each section's heading over its line
     well(g, x, y, lw, h);
     var m = /^(.{2,24}?)\s*:\s+(.+)$/.exec(d.t), kick = m ? m[1] : '', title = m ? m[2] : d.t, cw = lw - 2 * pad, cy = y + pad;
@@ -5622,7 +5643,11 @@
       }
     }
     if (!best) { ts = 56; g.font = ts + 'px ' + FONT; tl = wrap(g, title, cw).slice(0, 3); fs = 28; ls = 24; g.font = fs + 'px ' + FONT; lay = quotes.map(function (q) { return [q[0], wrap(g, q[1], cw - 28)]; }); }
-    else { ts = best[0]; tl = best[1]; fs = best[2]; ls = best[3]; lay = best[4]; }
+    else {
+      ts = best[0]; tl = best[1]; fs = best[2]; ls = best[3]; lay = best[4];
+      // spare height goes between the sections (up to 40 px each), so the list reaches down the panel
+      var spare = h - 2 * pad - kh - tl.length * ts * 1.2 - 24 - 4 - 32 - quoteH(); if (lay.length > 1 && spare > 0) qg += Math.min(40, Math.floor(spare / (lay.length - 1)));
+    }
     if (kick) { tag(g, x + pad, cy, kick.toUpperCase(), C.title, C.white, 40); cy += kh; }
     g.font = ts + 'px ' + FONT; g.fillStyle = C.white; tl.forEach(function (t, i) { g.fillText(fit(g, t, cw), x + pad, cy + ts * 0.6 + i * ts * 1.2); });
     cy += tl.length * ts * 1.2 + 24;
@@ -5639,7 +5664,7 @@
     });
     if (!figs.length) return F.canvas;
     // right: the figures, each in a well
-    var inset = 10, lay2 = figRows(figs.map(function (f) { return [f[0], f[1], f[2], f[3]]; }), rw, h, gap), yy = y;
+    var inset = 10, yy = y;
     var used = lay2.hs.reduce(function (s, v) { return s + v; }, 0) + (lay2.rows.length - 1) * gap; yy += Math.round((h - used) / 2);
     for (var j = 0; j < lay2.rows.length; j++) {
       var r = lay2.rows[j], fh = Math.round(lay2.hs[j]), rwid = r.reduce(function (s, f) { return s + fh * f[2]; }, 0) + (r.length - 1) * gap, xx = rx + Math.round((rw - rwid) / 2);
