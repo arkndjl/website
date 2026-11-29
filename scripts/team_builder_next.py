@@ -264,6 +264,15 @@ def put_years(T, Z, now_of, conf, pw, games, unit, rnd):
         for t in T: t['nx']['y%d' % k] = {unit: rnd(S[id(t)]), 'rk': rk[id(t)], 'xw': round(xw(t, S[id(t)]), 1)}
 
 
+import team_verdict as TV  # noqa: E402
+
+
+def team_verdicts(T, unit, sport):
+    """the team verdict (scripts/team_verdict.py) on the roster chain's next three seasons; none without them"""
+    if not all((t.get('nx') or {}).get('y3') for t in T): return None
+    return TV.apply(T, [lambda t, k=k: t['nx']['y%d' % k][unit] for k in (1, 2, 3)], sport)
+
+
 import start_odds as SO  # noqa: E402
 SOF = SO.load()
 
@@ -587,6 +596,7 @@ def cfb():
     except (OSError, ValueError, KeyError) as e: print('cfb years', repr(e)); yrs = None
     D['nxFit'] = {'years': yrs, 'b': [round(v, 3) for v in b], 'r2': round(r2, 3), 'n': len(fit), 'games': CFB_GAMES, 'replQ': REPL_Q, 'warPerAv': WK,
                   'pot': pot_fit(T, 'cfb')}
+    D['tv'] = team_verdicts(T, 'e', 'cfb')
     json.dump(D, open(p, 'w'), separators=(',', ':'), allow_nan=False)
     return D['nxFit']
 
@@ -676,6 +686,7 @@ def cbb():
     try: yrs = cbb_years(D, T, conf, pw)
     except (OSError, ValueError, KeyError) as e: print('cbb years', repr(e)); yrs = None
     D['nxFit'] = {'years': yrs, 'games': CBB_GAMES, 'poss': CBB_POSS, 'sd': CBB_SD, 'replQ': REPL_Q, 'pot': potfit}
+    D['tv'] = team_verdicts(T, 'r', 'cbb')
     json.dump(D, open(p, 'w'), separators=(',', ':'), allow_nan=False)
     return D['nxFit']
 

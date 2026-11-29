@@ -779,6 +779,9 @@
   // ---- team builder cards, college (cfbbuilder.html, cbbbuilder.html; 4:5) ----
   // shared pieces: the season plaque in the head, the strength band (boxed groups of tiles: now, next season,
   // the seasons after, value), small tags (DECT, why, kind) and the boxed list columns
+  // the team verdict (scripts/team_verdict.py): its plaque colour, and the rank path line under it
+  var TV_COL = { CONTENDER: C.teal, 'LAST CALL': '#ffd34d', ASCENDING: '#c0b0ff', HOLDING: C.lilac, REBUILD: C.down };
+  function tvPath(tv, years) { return tv && tv[1] ? tv[1].map(function (r, i) { return years[i] + ' #' + r; }).join(' · ') : ''; }
   var TB_ROS = {}, TB_DECT = { D: ['DECLARE', '#ff9ad5'], E: ['EVEN', '#c0b0ff'], C: ['COLLEGE', '#7fffd4'], T: ['TRANSFER', '#ffd34d'] };
   var TB_WHY = { draft: '#ffd34d', transfer: C.down, eligibility: C.lilac, 'priced out': C.teal, 'leaves D-I': '#ffd34d' };
   function tbTag(g, t, x, cy, col, size) {
@@ -835,7 +838,7 @@
   function tbBudget(g, x, y, w, title, segs, total) {
     g.font = '38px ' + FONT; g.fillStyle = C.teal; g.fillText(title, x, y);
     g.font = '28px ' + FONT; var kx = x + w;
-    segs.slice().reverse().forEach(function (s) { var t = s[2] + ' ' + money(Math.max(0, s[0])); kx -= g.measureText(t).width; g.fillStyle = C.white; g.fillText(t, kx, y); kx -= 40; g.fillStyle = s[1]; g.fillRect(kx, y - 13, 26, 26); bevel(g, kx, y - 13, 26, 26, true, 2); kx -= 28; });
+    segs.slice().reverse().forEach(function (s) { var t = s[2] + ' ' + money(Math.abs(s[0])); kx -= g.measureText(t).width; g.fillStyle = C.white; g.fillText(t, kx, y); kx -= 40; g.fillStyle = s[1]; g.fillRect(kx, y - 13, 26, 26); bevel(g, kx, y - 13, 26, 26, true, 2); kx -= 28; });
     var by = y + 30, bh = 44, bx = x; g.fillStyle = C.dark; g.fillRect(x, by, w, bh);
     segs.forEach(function (s) { var sw = Math.max(0, s[0]) / (total || 1) * w; if (sw < 1) return; sw = Math.min(sw, x + w - bx);
       g.fillStyle = s[1]; g.fillRect(bx, by, sw, bh); g.fillStyle = 'rgba(0,0,0,0.3)'; for (var q = bx + 14; q < bx + sw; q += 16) g.fillRect(q, by, 2, bh); bx += sw; });
@@ -850,7 +853,8 @@
     well(g, F.x, F.y, F.w, F.h);
     var lg = await loadImg(T.logo);
     var y = tbHead(g, x, F.y + 28, w, lg, T.t, [T.conf, T.coach, 'ARK #' + T.rk + ' now'].filter(Boolean).join(' · '),
-      { col: C.teal, h: SY + ' SEASON', t: N ? '#' + N.ret.rk : tbSg(T.ret), sub: N ? 'roster · of ' + nT + ' · ' + N.ret.xw.toFixed(1) + ' xW' : 'roster rating' });
+      T.tv ? { col: TV_COL[T.tv[0]], h: 'VERDICT · ' + SY + ' ON', t: T.tv[0], sub: tvPath(T.tv, [0, 1, 2].map(function (j) { return tbYr('cbb', D.season + j).slice(2); })) }
+        : { col: C.teal, h: SY + ' SEASON', t: N ? '#' + N.ret.rk : tbSg(T.ret), sub: N ? 'roster · of ' + nT + ' · ' + N.ret.xw.toFixed(1) + ' xW' : 'roster rating' });
     // strength: now, next season (roster, with targets), the two after it (roster chain), value
     if (N) {
       var cell = function (h, r, col) { return { h: h, t: tbSg(r.r), sub: '#' + r.rk + ' · ' + r.xw.toFixed(1) + ' xW', color: col }; };
@@ -951,7 +955,8 @@
     var lg = await loadImg(T.logo);
     var modeCol = { squeeze: C.down, reload: '#ffd34d', retool: C.lilac, reinforce: C.teal }[T.mode] || C.lilac;
     var y = tbHead(g, x, F.y + 28, w, lg, T.full || T.team, [T.conf, T.level, T.hc, T.rec ? T.rec.w + '-' + T.rec.l + ' in ' + D.season : null, T.buyer ? 'buyer: 40%+ open' : null].filter(Boolean).join(' · '),
-      { col: modeCol, h: SY + ' SEASON', t: M[0], sub: N ? '#' + N.ret.rk + ' of ' + nT + ' · ' + N.ret.xw.toFixed(1) + ' xW roster' : '' });
+      T.tv ? { col: TV_COL[T.tv[0]], h: 'VERDICT · PLAN ' + M[0], t: T.tv[0], sub: tvPath(T.tv, [SY, String(D.next + 1), String(D.next + 2)]) }
+        : { col: modeCol, h: SY + ' SEASON', t: M[0], sub: N ? '#' + N.ret.rk + ' of ' + nT + ' · ' + N.ret.xw.toFixed(1) + ' xW roster' : '' });
     // strength (Elo, rank, xW): now, next season three ways, the two seasons after on the roster chain, then value
     if (N) {
       var cell = function (h, r, col) { return { h: h, t: String(r.e), sub: '#' + r.rk + ' · ' + r.xw.toFixed(1) + ' xW', color: col }; };
@@ -5147,11 +5152,12 @@
     g.fillStyle = C.dark; g.fillRect(x + 12, ly + 12, LS - 24, LS - 24);
     if (logo) { var lr = Math.min(196 / logo.width, 196 / logo.height); drawLogo(g, logo, x + (LS - logo.width * lr) / 2, ly + (LS - logo.height * lr) / 2, logo.width * lr, logo.height * lr); }
     else { g.font = '84px ' + FONT; g.fillStyle = C.lilac; g.textAlign = 'center'; g.fillText(String(t.tm).slice(0, 4), x + LS / 2, ly + LS / 2); g.textAlign = 'left'; }
-    var pw = 330, tx = x + LS + 40, tw = w - LS - 40 - pw - 36;
+    var pw = 420, tx = x + LS + 40, tw = w - LS - 40 - pw - 36;
     g.fillStyle = plaque.col; g.fillRect(x + w - pw, ly, pw, LS); bevel(g, x + w - pw, ly, pw, LS, true, 6);
     g.fillStyle = C.dark; g.textAlign = 'center'; g.font = '34px ' + FONT; g.fillText(plaque.h, x + w - pw / 2, ly + 42);
-    g.font = '104px ' + FONT; g.fillText(plaque.t, x + w - pw / 2, ly + 128);
-    g.font = '30px ' + FONT; g.fillText(plaque.sub, x + w - pw / 2, ly + 214); g.textAlign = 'left';
+    var ps = 104; g.font = ps + 'px ' + FONT; while (ps > 48 && g.measureText(plaque.t).width > pw - 28) { ps -= 4; g.font = ps + 'px ' + FONT; }
+    g.fillText(plaque.t, x + w - pw / 2, ly + 128); g.font = '30px ' + FONT; if (g.measureText(plaque.sub).width > pw - 24) g.font = '24px ' + FONT;
+    g.fillText(plaque.sub, x + w - pw / 2, ly + 214); g.textAlign = 'left';
     var tname = t.name || t.tm, nsz = 92; g.font = nsz + 'px ' + FONT; while (nsz > 60 && g.measureText(tname).width > tw) { nsz -= 4; g.font = nsz + 'px ' + FONT; }
     g.fillStyle = C.white; g.fillText(fit(g, tname, tw), tx, ly + 70);
     g.font = '44px ' + FONT; g.fillStyle = C.teal;
@@ -5177,6 +5183,8 @@
   }
   function pbPlaque(D, t, OV) {
     var N = D.teams.length, rk = t.valRk[0];
+    if (t.tv) return { col: TV_COL[t.tv[0]], h: 'VERDICT', t: t.tv[0], sub: t.tv[1].map(function (r, i) { return String(D.years[i]).replace(/^20/, '') + ' #' + r; }).join(' · '),
+      line: [D.label, (function () { var to = OV && OV.t(t.dt || t.tm); return to ? 'team OVR ' + to[0] + ' (#' + to[1] + ')' : null; })(), 'value #' + rk + ' of ' + N, pbM(t.pay) + ' · ' + Math.round(100 * t.pay / D.cap) + '% of the cap', t.coreN + ' core'].filter(Boolean).join(' · ') };
     return { col: rk <= D.window ? C.teal : t.mode === 'window' ? C.lilac : C.down, h: 'VALUE ' + D.years[0], t: '#' + rk, sub: 'of ' + N + ' · ' + t.mode.toUpperCase(),
       line: [D.label, (function () { var to = OV && OV.t(t.dt || t.tm); return to ? 'team OVR ' + to[0] + ' (#' + to[1] + ')' : null; })(), pbM(t.pay) + ' · ' + Math.round(100 * t.pay / D.cap) + '% of the cap', t.coreN + ' core'].filter(Boolean).join(' · ') };
   }
@@ -5203,7 +5211,8 @@
     var cols = [['ENDING ' + D.years[0], withV.filter(function (p) { return p.left <= 1 || p.fa; }), x], ['UNDER CONTRACT', withV.filter(function (p) { return !(p.left <= 1 || p.fa); }), x + half + 60]];
     var npk = Math.min((t.picks || []).length, 14), bottom = F.y + F.h - 30 - 46 - Math.max(1, Math.ceil(npk / 7)) * 112 - 30;
     var y0 = y + 40, nMax = Math.max(cols[0][1].length, cols[1][1].length, 1), RH = Math.max(124, Math.min(200, Math.floor((bottom - y0) / Math.max(nMax, 6))));
-    var rows = Math.floor((bottom - y0) / RH), BW = 190, BH = 50, PH = RH - 20, OW = 84;
+    var rows = Math.floor((bottom - y0) / RH); if (rows < nMax) rows = Math.floor((bottom - y0 - 40) / RH);   // room for the "+N more" line
+    var BW = 190, BH = 50, PH = RH - 20, OW = 84;
     var imgs = await Promise.all(cols.map(function (L) { return Promise.all(L[1].slice(0, rows).map(function (p) { return loadPhoto(pbPh(lg, p)); })); }));
     cols.forEach(function (L, ci) {
       g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText(L[0], L[2], y + 4);
@@ -5307,7 +5316,7 @@
     y = Math.max(y + Math.ceil(G.length / per) * (gh + 12), sy) + 40;
     rule('PLAN');
     var cells = [{ h: 'core share', t: t.coreSh == null ? '—' : Math.round(100 * t.coreSh) + '%', sub: t.coreN + ' core' }, { h: 'value age', t: t.vwAge == null ? '—' : t.vwAge.toFixed(1), sub: 'league ' + D.lgAge },
-                 { h: 'pick capital', t: pbM(t.pv), sub: '#' + t.pvRk + ' of ' + N }, { h: 'mode', t: t.mode.toUpperCase(), color: t.mode === 'now' ? C.teal : t.mode === 'window' ? C.lilac : C.down }];
+                 { h: 'pick capital', t: pbM(t.pv), sub: '#' + t.pvRk + ' of ' + N }, t.tv ? { h: 'verdict', t: t.tv[0], sub: 'mode ' + t.mode, color: TV_COL[t.tv[0]] } : { h: 'mode', t: t.mode.toUpperCase(), color: t.mode === 'now' ? C.teal : t.mode === 'window' ? C.lilac : C.down }];
     if (TO) cells.unshift({ h: 'team OVR', t: String(TO[0]), sub: '#' + TO[1] + ' of ' + TO[2] + ' · ' + (OV.label || D.label), color: C.teal });
     var ch = Math.max(150, Math.min(220, F.y + F.h - 30 - y));
     cellGrid(g, cells, x, y, w, cells.length, ch, 20);
