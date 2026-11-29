@@ -17,6 +17,13 @@
   function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
 
   /* screen: the 16:9 box holding the facade (.ytp__face). o: onstate(state), ontick(t, d, loaded), onend(), onvol(v) */
+  /* a play started here counts once a page view a video: the site's shared view store (worker/site.js /api/views, key
+     video:<id>; one a visitor a day there). Process > ARKLOG > traffic shows it in video.exe. */
+  var counted = {};
+  function count(id) {
+    if (!id || counted[id] || !window.fetch) return; counted[id] = 1;
+    fetch('/api/views/video:' + encodeURIComponent(id) + '/view', { method: 'POST' }).catch(function () {});
+  }
   function Player(screen, id, title, o) {
     this.sc = screen; this.id = id; this.title = title || ''; this.o = o || {}; this.p = null; this.ready = false;
     this.s = -1; this.t = 0; this.d = 0; this.vol = getVol(); this.q = null;
@@ -49,6 +56,7 @@
             },
             onStateChange: function (e) {
               var was = me.s; me.s = e.data; me.tick();
+              if (e.data === 1) count(me.id);
               if (me.o.onstate) me.o.onstate(me.s);
               if (e.data === 0 && was !== 0 && me.o.onend) me.o.onend();
             }

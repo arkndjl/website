@@ -1,0 +1,91 @@
+{{- /* Process > ARKLOG > traffic: the counts the site keeps itself (worker/site.js), sampled into data/count_stats.json by
+       scripts/count_stats.py (site-stats.yml, every 6 hours). {{< countstats part="chart|videos|songs" >}}
+       chart = counts.exe, one bar chart a kind, the rise a UTC day (a rise between two samples is spread over the time between
+       them); videos / songs = one row an item, live counts filled in on load (the same calls as the pages), every header sorts.
+       Articles are articles.exe (articlestats.html), catalogue pieces catalogue.exe. */ -}}
+{{- $d := site.Data.count_stats }}{{ $part := .Get "part" }}{{ $cls := .Get "class" -}}
+{{- $today := now.UTC.Format "2006-01-02" -}}
+{{- $stamp := "" }}{{ with $d.asof }}{{ $stamp = printf `<span class="cfb__asof">updated %s</span>` (lower ((time.In "America/New_York" (time .)).Format "Jan 2 · 3:04 PM ET")) }}{{ end -}}
+
+{{- if and (eq $part "chart") $d.days -}}
+{{- $kinds := slice
+  (dict "k" "articles" "n" "article views" "h" "one a visitor an article a day")
+  (dict "k" "videos" "n" "video plays here" "h" "plays started in a site video player, one a visitor a video a day")
+  (dict "k" "youtube" "n" "YouTube views" "h" "YouTube's own view counts of the ARKNDJL, LAURSEN_111 and YTST videos, from the social pulls")
+  (dict "k" "songs" "n" "song plays" "h" "ST. CLAIRE music, one a visitor a song per 10 minutes")
+  (dict "k" "catalogue_page" "n" "catalogue views" "h" "CATALOGUE page views, one a visitor a day")
+  (dict "k" "catalogue" "n" "pieces opened" "h" "CATALOGUE pieces opened to their store") -}}
+<div class="win sst{{ with $cls }} {{ . }}{{ end }}"><div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-site"/></svg>counts.exe<span class="win__cursor" aria-hidden="true">_</span></span><span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div><div class="sst__body cst">
+{{- $shown := 0 }}
+{{- range $kinds }}{{ $k := .k }}{{ $kn := .n }}{{ $rows := index $d.days $k }}{{ if $rows }}{{ $rows = last 60 $rows }}{{ $n := len $rows -}}
+{{- $v := slice }}{{ $t := slice }}{{ $sum := 0.0 }}{{ $s7 := 0.0 }}{{ $hi := 0.0 }}{{ $hiD := "" -}}
+{{- range $i, $r := $rows }}{{ $x := float (index $r 1) }}{{ $v = $v | append $x }}{{ $sum = add $sum $x }}{{ if ge $i (sub $n 7) }}{{ $s7 = add $s7 $x }}{{ end }}{{ if gt $x $hi }}{{ $hi = $x }}{{ $hiD = index $r 0 }}{{ end -}}
+{{- $t = $t | append (printf "%s · %s %s" ((time (index $r 0)).Format "Mon Jan 2") (lang.FormatNumber 0 $x) $kn) }}{{ end -}}
+{{- if gt $sum 0.0 }}{{ $shown = add $shown 1 }}
+  <div class="cst__k">
+    <p class="cst__h"><span title="{{ .h }}">{{ .n }}</span><span><span class="esea__k" title="last 7 days">7d</span> <b>{{ lang.FormatNumber 0 $s7 }}</b> <span class="esea__k" title="the days shown">{{ $n }}d</span> <b>{{ lang.FormatNumber 0 $sum }}</b> <span class="esea__k" title="best day">high</span> <b>{{ lang.FormatNumber 0 $hi }}</b> <span class="cfb__dim">{{ (time $hiD).Format "Jan 2" }}</span></span></p>
+    {{ partial "sitebars.html" (dict "v" $v "t" $t "dim" (cond (eq (index (index $rows (sub $n 1)) 0) $today) (sub $n 1) -1) "label" (printf "%s a day" .n)) }}
+    <p class="sst__axis"><span>{{ (time (index (index $rows 0) 0)).Format "Jan 2" }}</span><span></span><span>{{ (time (index (index $rows (sub $n 1)) 0)).Format "Jan 2" }}</span></p>
+  </div>
+{{- end }}{{ end }}{{ end }}
+</div><div class="win__status" title="the site's own counters (bots skipped), sampled every 6 hours; a rise between two samples is spread over the hours between them, so the newest day is drawn dim while it is open"><span>{{ $shown }} counts</span>{{ $stamp | safeHTML }}<span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
+<style>.cst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}.cst__k{min-width:0}.cst__h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin:0 0 4px}.cst__h b{color:var(--fg,#e9e6ff)}</style>
+{{- end -}}
+
+{{- if eq $part "videos" }}{{ with $d.youtube -}}
+{{- $rows := slice }}{{ range $id, $r := . }}{{ $rows = $rows | append (merge $r (dict "id" $id)) }}{{ end -}}
+{{- partial "wintable-open.html" (dict "title" "video.exe" "icon" "youtube" "filter" " " "wait" true "class" ($cls | default "desk__wide")) }}
+<table class="cfb__table cstv" data-cstv>
+  <thead><tr><th>video</th><th title="channel">ch</th><th title="published">date</th><th title="Short or long-form">type</th><th title="YouTube's own count at the last social pull">YouTube views</th><th title="plays started in a video player on this site, one a visitor a video a day">plays here</th></tr></thead>
+  <tbody>
+  {{- range sort $rows "n" "desc" }}
+  <tr data-vid="{{ .id }}"><td class="astat__t"><a href="https://www.youtube.com/watch?v={{ .id }}" target="_blank" rel="noopener" title="{{ .t }}">{{ strings.TrimSpace (replaceRE `\s*#[A-Za-z]\w*` "" .t) | default .t }}</a></td><td>{{ .c }}</td><td data-v="{{ .p | default 0 }}">{{ with .p }}{{ (time.AsTime (int (div . 1000))).Format "Jan 2 2006" }}{{ else }}—{{ end }}</td><td>{{ if .s }}short{{ else }}video{{ end }}</td><td class="cfb__num" data-v="{{ .n }}">{{ lang.FormatNumber 0 .n }}</td><td class="cfb__num" data-k="p" data-v="0">—</td></tr>
+  {{- end }}
+  </tbody>
+</table>
+<style>.cstv td.astat__t a{display:block;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media (max-width:640px){.cstv td.astat__t a{max-width:150px}}</style>
+{{- partial "wintable-close.html" (dict "rows" (len $rows) "about" "YouTube views are YouTube's own counts at the last social pull. plays here are plays started in a video player on this site, one a visitor a video a day, bots skipped.") }}
+<script>
+(function () {
+  var t = document.querySelector('[data-cstv]'); if (!t || !window.fetch) return;
+  var w = t.closest('.wintable');
+  fetch('/api/views').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (all) {
+    [].forEach.call(t.tBodies[0].rows, function (r) {
+      var c = all['video:' + r.getAttribute('data-vid')], n = c ? (c.v || 0) : 0, x = r.querySelector('[data-k="p"]');
+      x.setAttribute('data-v', n); x.textContent = Number(n).toLocaleString('en-US');
+    });
+  }).catch(function () {}).then(function () { w.removeAttribute('data-tf-wait'); if (window.__arkTfInit) window.__arkTfInit(); });
+})();
+</script>
+{{- end }}{{ end -}}
+
+{{- if eq $part "songs" -}}
+{{- $tracks := slice }}{{ with site.GetPage "/arkndjl-music" }}{{ $tracks = .Params.tracks }}{{ end -}}
+{{- $start := "2026-11-17" -}}
+{{- partial "wintable-open.html" (dict "title" "songs.exe" "icon" "site" "filter" " " "wait" true "class" ($cls | default "desk__wide")) }}
+<table class="cfb__table csts" data-csts data-start="{{ $start }}">
+  <thead><tr><th>song</th><th title="artist">by</th><th title="ST. CLAIRE music plays, one a visitor a song per 10 minutes, counted since Nov 17 2026">plays</th><th title="plays a day since counting began on Nov 17 2026">plays/day</th></tr></thead>
+  <tbody>
+  {{- range $tracks }}{{ $slug := path.Base (strings.TrimSuffix ".mp3" .src) }}
+  <tr data-song="{{ $slug }}"><td class="astat__t"><a href="/stclaire/music/">{{ .title }}</a></td><td>{{ .artist }}</td><td class="cfb__num" data-k="n">—</td><td class="cfb__num" data-k="d">—</td></tr>
+  {{- end }}
+  </tbody>
+</table>
+{{- partial "wintable-close.html" (dict "rows" (len $tracks) "about" "Plays are counted by the site when a song starts in arkplayer.exe, one a visitor a song per 10 minutes, bots skipped. Counting began Nov 17 2026.") }}
+<script>
+(function () {
+  var t = document.querySelector('[data-csts]'); if (!t || !window.fetch) return;
+  var w = t.closest('.wintable'), days = Math.max(1, (Date.now() - Date.parse(t.getAttribute('data-start') + 'T00:00:00Z')) / 864e5);
+  function cell(r, k, v, s) { var c = r.querySelector('[data-k="' + k + '"]'); c.setAttribute('data-v', v); c.textContent = s; }
+  fetch('/api/plays').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (all) {
+    var rows = [].slice.call(t.tBodies[0].rows);
+    rows.forEach(function (r) {
+      var n = all[r.getAttribute('data-song')] || 0; r._n = n;
+      cell(r, 'n', n, Number(n).toLocaleString('en-US'));
+      cell(r, 'd', n / days, (n / days).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+    });
+    rows.sort(function (a, b) { return b._n - a._n; }).forEach(function (r) { t.tBodies[0].appendChild(r); });
+  }).catch(function () {}).then(function () { w.removeAttribute('data-tf-wait'); if (window.__arkTfInit) window.__arkTfInit(); });
+})();
+</script>
+{{- end -}}
