@@ -1,7 +1,7 @@
 """CATALOGUE backgrounds (Noah, Nov 29: simple, dark and glitched; no gradient, no window). Writes two pixel images, drawn at
 whole multiples with image-rendering: pixelated (layouts/shortcodes/arkndjlcatalog.html, arkndjlfits.html):
   static/img/px/catalogue-glitch.png  256 x 160 tile: near-black with faint scanlines, a few torn rows shifted sideways,
-                                      thin lilac / aquamarine channel slivers and dead-pixel blocks
+                                      thin lilac / iris channel slivers (Noah, Nov 29: no green) and dead-pixel blocks
   static/img/px/catalogue-fade.png    8 x 48 strip: the caption's fade, ordered-dithered to transparent
 python3 scripts/catalogue_bg.py (rerun by hand; fixed seed, so the same files each time)."""
 import os
@@ -13,7 +13,7 @@ OUT = os.path.join(ROOT, 'static', 'img', 'px')
 B8 = np.array([[0, 32, 8, 40, 2, 34, 10, 42], [48, 16, 56, 24, 50, 18, 58, 26], [12, 44, 4, 36, 14, 46, 6, 38],
                [60, 28, 52, 20, 62, 30, 54, 22], [3, 35, 11, 43, 1, 33, 9, 41], [51, 19, 59, 27, 49, 17, 57, 25],
                [15, 47, 7, 39, 13, 45, 5, 37], [63, 31, 55, 23, 61, 29, 53, 21]]) / 64 + 1 / 128
-INK = np.array((6, 5, 10)); LIL = np.array((200, 199, 255)); AQ = np.array((127, 255, 212))
+INK = np.array((6, 5, 10)); LIL = np.array((200, 199, 255)); IRIS = np.array((91, 70, 194))
 
 
 def glitch():
@@ -29,9 +29,9 @@ def glitch():
         im[band] = np.roll(im[band], r.integers(-40, 40), axis=1)
     for _ in range(14):                                     # channel slivers: a short lilac or aquamarine line, very low
         y, x0, ln = r.integers(0, h), r.integers(0, w), r.integers(6, 46)
-        c = LIL if r.random() < .55 else AQ
+        c, k = (LIL, r.uniform(.07, .16)) if r.random() < .55 else (IRIS, r.uniform(.16, .3))
         xs = np.arange(x0, x0 + ln) % w
-        im[y, xs] = im[y, xs] * .5 + c * r.uniform(.07, .16)
+        im[y, xs] = im[y, xs] * .5 + c * k
     for _ in range(7):                                      # dead blocks
         y, x, bw, bh = r.integers(0, h), r.integers(0, w), r.integers(2, 9), r.integers(1, 3)
         im[y:y + bh, x:x + bw] = (1, 1, 3)
