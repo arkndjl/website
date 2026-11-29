@@ -3,14 +3,14 @@
 
 Source: the ARK project's wardrobe/catalog.json (one row an item: id, status keep | xmas, wave, cat, brand, name,
 price, was, size, url, img, cut, bg). Each piece is cut out (cut = the wardrobe cutout, else the photo's own alpha, else rembg) and
-set on a generated pixel ground (static/img/arkcatalog/<slug>.webp, 720 x 900); data/arkcatalog.json lists them in the
-page's row format (img, name, brand, cat, u, d) plus grp / o: newest wave first, wish list last, tops > outerwear > caps >
-shoes > the rest within each (o = that order). layouts/shortcodes/arkndjlcatalog.html draws the page. Run by hand after each wave:
+saved as a transparent webp (static/img/arkcatalog/<slug>.webp); data/arkcatalog.json lists them in the
+page's row format (img, name, brand, cat, u, d) plus grp, o (catalog order), the packed grid cell (r, c, w, h) and the
+background (m, s). layouts/shortcodes/arkndjlcatalog.html draws the page. Run by hand after each wave:
 
   python3 scripts/arkcatalog.py [path/to/catalog.json]      default /mnt/project-files/wardrobe/catalog.json
   python3 scripts/arkcatalog.py --test                      checks data/arkcatalog.json and its images
 """
-import colorsys, hashlib, json, os, re, sys
+import json, os, re, sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -25,22 +25,16 @@ TYPE = {'tee': 'top', 'jersey': 'top', 'shirt': 'top', 'hoodie': 'top', 'sweater
         'pants': 'bottom', 'shorts': 'bottom', 'sweatpants': 'bottom', 'jeans': 'bottom', 'shoes': 'shoes', 'cap': 'cap', 'hat': 'cap'}
 
 
-# ---- tiles: the piece cut out of its photo, on a generated pixel ground (one of four motifs, seeded by its slug,
-# tinted by its own colour; greens go teal), with a hard shadow. Needs Pillow, numpy, scipy; rembg for photos with no alpha.
-W, H, PX = 720, 900, 6           # tile size, pixel size of the generated ground
-K = np.array([14, 11, 22]); D = np.array([36, 26, 58]); P = np.array([87, 6, 140]); L = np.array([200, 199, 255]); A = np.array([127, 255, 212])
-BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + .5) / 16
-
-_sess = None
+# ---- tiles: each piece is a transparent cutout (static/img/arkcatalog/<slug>.webp, longest side 900). The page draws its
+# pixel background on a canvas (motif m, seed s) and places it on a 6-column grid (r, c = top-left cell, w x h cells),
+# packed here with no holes. Shapes, motifs and seeds match the wardrobe reference page (wardrobe/arkcatalog_build.py).
 def cutout(path):
     im = Image.open(path)
     if im.mode == 'RGBA' and (np.array(im)[:, :, 3] < 10).mean() > .05:
         im = im.convert('RGBA')
     else:
-        global _sess
         from rembg import remove, new_session
-        _sess = _sess or new_session('isnet-general-use')
-        im = remove(im.convert('RGB'), session=_sess)
+        im = remove(im.convert('RGB'), session=new_session('isnet-general-use'))
     a = np.array(im)
     m = a[:, :, 3] > 40
     lab, n = ndimage.label(ndimage.binary_dilation(m, iterations=3))
@@ -48,70 +42,50 @@ def cutout(path):
         sz = ndimage.sum(m, lab, range(1, n + 1)); keep = np.isin(lab, 1 + np.where(sz >= .08 * sz.max())[0])
         a[:, :, 3] = np.where(keep, a[:, :, 3], 0)
     im = Image.fromarray(a)
-    return im.crop(im.getbbox())
+    im = im.crop(im.getbbox())
+    im.thumbnail((900, 900), Image.LANCZOS)
+    return im
 
-def accent(im):
-    a = np.array(im.convert('RGBA')).reshape(-1, 4); a = a[a[:, 3] > 200][:, :3] / 255.
-    hs = np.array([colorsys.rgb_to_hsv(*c) for c in a[::max(1, len(a) // 4000)]])
-    sat = hs[(hs[:, 1] > .35) & (hs[:, 2] > .25)]
-    if len(sat) > .04 * len(hs):
-        h = np.median(sat[:, 0])
-        if .17 < h < .45: return A * 1.0   # no green on the site: greens become the teal
-        return np.array(colorsys.hsv_to_rgb(h, .75, .85)) * 255
-    return None
 
-def dither(v, col0, col1):
-    """v in [0,1] on the low-res grid -> two-colour ordered dither"""
-    h, w = v.shape
-    t = np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w]
-    on = v > t
-    return np.where(on[..., None], col1, col0)
+# tile shape options by category: (cols, rows) on a 6-column grid. pack() picks one per item so the grid has no holes.
+VAR = {'jacket': [(3, 3), (4, 3), (3, 2), (4, 2)], 'hoodie': [(3, 3), (4, 3), (3, 2)],
+       'sweatpants': [(2, 3), (2, 4), (3, 3)], 'sleeves': [(2, 3), (2, 2), (3, 2)],
+       'shoes': [(3, 2), (4, 2), (2, 2)], 'ring': [(2, 2), (3, 2), (2, 3)], 'cap': [(2, 2), (3, 2), (2, 3)]}
+DEF = [(2, 2), (3, 2), (2, 3), (3, 3)]
+MOTIFS = ['arch', 'rose', 'halo', 'beams', 'shards', 'grid']
+COLS = 6
 
-def ground(seed, acc):
-    rng = np.random.default_rng(int(hashlib.md5(seed.encode()).hexdigest()[:8], 16))
-    w, h = W // PX, H // PX
-    y, x = np.mgrid[0:h, 0:w]; cx, cy = w / 2, h * .48
-    c1 = acc if acc is not None else [P, L, A][rng.integers(3)]
-    motif = rng.integers(4)
-    r = np.hypot((x - cx) / w, (y - cy) / h)
-    if motif == 0:      # orb: dithered glow behind the piece
-        v = np.clip(1.05 - r * 2.1, 0, 1) ** 1.3
-        img = dither(v, K, D); img = np.where((dither(np.clip(v * 1.4 - .55, 0, 1), 0, 1) > 0), np.array(c1) * .8 + P * .2, img)
-    elif motif == 1:    # rings: concentric pixel squares
-        q = np.maximum(abs(x - cx) / w, abs(y - cy) / h)
-        band = (np.floor(q * 18) % 2 == 0) & (q < .48)
-        img = np.where(band[..., None], D, K); img = np.where(((np.floor(q * 18) % 6 == 0) & (q < .48))[..., None], np.array(c1) * .55 + K * .45, img)
-    elif motif == 2:    # halftone: dot field fading upward
-        g = 6; dx = (x % g) - g / 2 + .5; dy = (y % g) - g / 2 + .5
-        rad = (y / h) ** 1.2 * g * .55
-        dot = np.hypot(dx, dy) < rad
-        img = np.where(dot[..., None], np.array(c1) * .5 + D * .5, K)
-        img = np.where((np.hypot(dx, dy) < rad * .5)[..., None], np.array(c1) * .85 + K * .15, img)
-    else:               # horizon: dithered bands and a sun
-        v = np.clip((y / h - .25) * 1.4, 0, 1)
-        img = dither(v, K, D)
-        sun = np.hypot((x - cx) / w, (y - h * .42) / w) < .3
-        stripes = (np.floor(y / 3) % 2 == 0) | (y < h * .42)
-        img = np.where((sun & stripes)[..., None], np.array(c1) * .8 + P * .2, img)
-    # pixel stars
-    for _ in range(14):
-        sx, sy = rng.integers(2, w - 2), rng.integers(2, h - 2)
-        img[sy, sx] = L if rng.random() < .6 else A
-    big = Image.fromarray(img.astype(np.uint8)).resize((W, H), Image.NEAREST)
-    return big
-
-def tile(path, dst, seed, bg=None):
-    im = cutout(path)
-    acc = np.array([int(bg[i:i + 2], 16) for i in (1, 3, 5)]) if bg else accent(im)
-    g = ground(seed, acc).convert('RGBA')
-    im.thumbnail((int(W * .8), int(H * .72)), Image.LANCZOS)
-    x0, y0 = (W - im.width) // 2, int(H * .53 - im.height / 2)
-    # hard pixel shadow: the silhouette offset down-right in black
-    a = im.split()[3].point(lambda v: 255 if v > 100 else 0)
-    sh = Image.new('RGBA', im.size, (8, 6, 14, 255)); sh.putalpha(a)
-    g.alpha_composite(sh, (x0 + 14, y0 + 14))
-    g.alpha_composite(im, (x0, y0))
-    g.convert('RGB').save(dst, 'WEBP', quality=88, method=6)
+def pack(items, look=4, limit=200000):
+    """Depth-first fill of the first empty cell; keeps item order within a small look-ahead window."""
+    best = [None]; nodes = [0]
+    def first_empty(occ):
+        r = 0
+        while True:
+            for c in range(COLS):
+                if (r, c) not in occ: return r, c
+            r += 1
+    def ok(occ, r, c, w, h):
+        return c + w <= COLS and all((r + a, c + b) not in occ for a in range(h) for b in range(w))
+    def go(occ, queue, placed):
+        nodes[0] += 1
+        if nodes[0] > limit: return False
+        if not queue:
+            bottom = max(r + h for _, r, c, w, h in placed)
+            if len(occ) == bottom * COLS: best[0] = list(placed); return True
+            return False
+        r, c = first_empty(occ)
+        for qi in range(min(look, len(queue))):
+            it = queue[qi]
+            for w, h in VAR.get(it['cat'], DEF):
+                if ok(occ, r, c, w, h):
+                    cells = {(r + a, c + b) for a in range(h) for b in range(w)}
+                    placed.append((it, r, c, w, h))
+                    if go(occ | cells, queue[:qi] + queue[qi + 1:], placed): return True
+                    placed.pop()
+        return False
+    if go(frozenset(), list(items), []): return best[0]
+    # fallback: one shape each, CSS dense flow
+    return [(it, None, None, *VAR.get(it['cat'], DEF)[0]) for it in items]
 
 
 def slug(s):
@@ -131,18 +105,22 @@ def build(src):
         s = slug(i['brand'] + ' ' + i['name'])
         src_img = i.get('cut') or i['img']
         if '/' not in src_img: src_img = 'img/' + src_img
-        tile(os.path.join(base, src_img), os.path.join(IMG, s + '.webp'), s, i.get('bg'))
+        cutout(os.path.join(base, src_img)).save(os.path.join(IMG, s + '.webp'), 'WEBP', quality=88, method=6)
         r = {'id': i['id'], 'grp': g, 'img': s + '.webp', 'name': i['name'], 'brand': i['brand'],
              'cat': CAT.get(i['cat'], 'clothes'), 'u': i['url'], 'd': i.get('added') or d.get('updated'),
-             'type': TYPE.get(i['cat'], 'acc')}
+             'type': TYPE.get(i['cat'], 'acc'), 'shape': i['cat'],
+             's': sum(ord(ch) * (k + 1) for k, ch in enumerate(i['id']))}
         rows.append(r)
     order = sorted(groups.values(), key=lambda g: -g['k'])   # newest wave first, wish list last
-    gk = {g['id']: n for n, g in enumerate(order)}
-    tk = {'top': 0, 'outer': 1, 'cap': 2, 'bottom': 3, 'shoes': 4, 'acc': 5}
-    rows.sort(key=lambda r: (gk[r['grp']], tk.get(r['type'], 9)))
-    for n, r in enumerate(rows): r['o'] = n
+    placed = pack([dict(r, cat=r['shape']) for r in rows])   # catalog order, a small look-ahead to fill holes
+    by = {r['id']: r for r in rows}; rows = []
+    for n, (it, gr, gc, w, h) in enumerate(placed):
+        r = by[it['id']]; r.pop('shape')
+        r.update(o=n, m=MOTIFS[n % len(MOTIFS)], w=w, h=h)
+        if gr is not None: r.update(r=gr + 1, c=gc + 1)
+        rows.append(r)
     for g in order: g.pop('k')
-    out = {'about': 'ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, grp = shelf (wave-N, wish-list), o = catalog order.',
+    out = {'about': 'ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, grp = shelf (wave-N, wish-list), o = catalog order; r / c = grid row / column (1-based, 6 columns), w x h = span in cells, m = background motif, s = its seed.',
            'asof': d.get('updated'), 'groups': order, 'items': rows}
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, indent=1)
     open(OUT, 'a').write('\n')
@@ -157,13 +135,15 @@ def test():
     gid = {g['id'] for g in d['groups']}
     assert d['items'], 'no items'
     for r in d['items']:
-        for k in ('id', 'grp', 'name', 'brand', 'cat', 'u', 'img', 'd', 'o'):
+        for k in ('id', 'grp', 'name', 'brand', 'cat', 'u', 'img', 'd', 'o', 'm', 's', 'w', 'h'):
             assert k in r, (r.get('id'), k)
         assert r['grp'] in gid, r['id']
         assert r['u'].startswith('https://'), r['id']
         assert r['cat'] in ('clothes', 'shoes', 'accessories', 'products', 'other'), r['id']
         assert os.path.exists(os.path.join(IMG, r['img'])), r['img']
     assert sum(g['n'] for g in d['groups']) == len(d['items'])
+    cells = [(r['r'] + a, r['c'] + b) for r in d['items'] if 'r' in r for a in range(r['h']) for b in range(r['w'])]
+    assert len(cells) == len(set(cells)), 'tiles overlap'
     print('ok: %d items' % len(d['items']))
 
 
