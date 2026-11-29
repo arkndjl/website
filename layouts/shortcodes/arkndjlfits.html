@@ -63,6 +63,14 @@
 .of-sv-f span{color:#5d5378}
 .of-sv-f em{margin-left:auto;font-style:normal;color:#07060b;background:#c8c7ff;padding:2px 6px;box-shadow:3px 3px 0 #000}
 .of-sv-bar{grid-column:1/-1;display:flex;padding:10px;background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000}
+.of-sv-k{position:absolute;z-index:2;top:6px;width:30px;height:30px;padding:0;background:#000;border:1px solid var(--ac-line);border-radius:0;cursor:pointer;box-shadow:3px 3px 0 #000;font:inherit;font-size:10px;letter-spacing:.04em;color:#9a8cc4;-webkit-font-smoothing:none}
+.of-sv-k:hover{color:#f4f2ff;border-color:#c8c7ff}
+.of-sv-g{left:6px;width:auto;padding:0 6px}
+.of-sv-s{right:6px}.of-sv-s::before{content:'';position:absolute;inset:0;background:#5d5378;-webkit-mask:var(--ark-star) center/18px 18px no-repeat;mask:var(--ark-star) center/18px 18px no-repeat}
+.of-sv-s:hover::before{background:#c8c7ff}.of-sv-s[aria-pressed="true"]{border-color:#c8c7ff}.of-sv-s[aria-pressed="true"]::before{-webkit-mask:none;mask:none;background:var(--ark-star-on) center/18px 18px no-repeat}
+.of-sv-c.is-off .of-sv-b img{opacity:.35}
+.of-gx{flex:none;height:38px;padding:0 10px;background:#000;border:1px solid var(--ac-line);border-radius:0;cursor:pointer;box-shadow:3px 3px 0 #000;font:inherit;font-size:12px;letter-spacing:.12em;color:#9a8cc4;-webkit-font-smoothing:none}
+.of-gx:hover{color:#f4f2ff;border-color:#c8c7ff}
 .of-sv-0{grid-column:1/-1;padding:2rem 0;text-align:center;color:#5d5378}
 @media (max-width:760px){.of-sv{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.of-sv-f{flex-wrap:wrap;gap:4px 6px;font-size:10px}.of-sv-f b{font-size:13px}}
 .ac:not(.is-sr)>.of-sr{display:none}
@@ -205,6 +213,7 @@
   var srEl = document.createElement('div'); srEl.className = 'of-sr'; srEl.id = 'ratings'; svEl.after(srEl);
   var BYID = {}; rows.forEach(function (r) { BYID[r.id] = r; });
   function openTab(t, push) {
+    if (t === 'outfits') svKeep = {};
     ac.classList.toggle('is-of', t === 'shuffle');
     ac.classList.toggle('is-sv', t === 'outfits');
     ac.classList.toggle('is-sr', t === 'stars');
@@ -567,8 +576,68 @@
   // *OUTFITS comes in a random order, drawn once a visit (and again from its own dice), so the minute refetch never reorders it
   var svOrd = {};
   function svRank(k) { if (!(k in svOrd)) svOrd[k] = Math.random(); return svOrd[k]; }
-  function savedList() { saved = Object.keys(starred).map(function (k) { return { k: k, t: starred[k], s: score0[k] }; }).sort(function (a, b) { return svRank(a.k) - svRank(b.k); }); }
-  svEl.addEventListener('click', function (e) { if (!e.target.closest('[data-sv-go]')) return; svOrd = {}; savedList(); savedBoard(); });
+  var svKeep = {};   // outfits unstarred on this draw of *OUTFITS stay on it (dimmed, the star can put them back) until it is drawn again
+  function savedList() { saved = Object.keys(starred).concat(Object.keys(svKeep).filter(function (k) { return !starred[k]; })).map(function (k) { return { k: k, t: starred[k], s: score0[k] }; }).sort(function (a, b) { return svRank(a.k) - svRank(b.k); }); }
+  svEl.addEventListener('click', function (e) {
+    if (e.target.closest('[data-gfx]')) { e.preventDefault(); return; }   // gfx.js draws the card (buildOutfit)
+    var sb = e.target.closest('[data-sv-star]');
+    if (sb) {
+      e.preventDefault(); if (!RKEY || sb.disabled) return;
+      var c = sb.closest('[data-k]'), k = c.dataset.k, on = !starred[k];
+      sb.disabled = true;
+      // unstarring only takes it out of *OUTFITS: the check stays (the worker deletes the star row alone)
+      (on ? ensure(fitOf(k)) : Promise.resolve(null)).then(function (f) {
+        var sc = f ? score(list(f)) : null;
+        return fetch('/api/fits', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: RKEY, k: k, star: on, p: sc ? PARTS.map(function (x) { return sc.parts[x]; }) : [], s: sc ? sc.c : (score0[k] || 0) }) });
+      }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function () {
+        sb.disabled = false; svKeep[k] = 1;
+        if (on) starred[k] = Date.now(); else delete starred[k];
+        sb.setAttribute('aria-pressed', on ? 'true' : 'false'); c.classList.toggle('is-off', !on);
+        restar();
+      }).catch(function () { sb.disabled = false; });
+      return;
+    }
+    if (!e.target.closest('[data-sv-go]')) return; svOrd = {}; svKeep = {}; savedList(); savedBoard();
+  });
+  // an outfit from its key; its pieces' cutouts are read on demand when SHUFFLE has not loaded them yet
+  function fitOf(k) {
+    var f = { x: [] };
+    k.split(',').forEach(function (id) { var r = BYID[id]; if (!r) return; if (r.s === 'acc' || r.s === 'jew') f.x.push(r); else f[r.s] = r; });
+    return f;
+  }
+  function ensure(f) {
+    return Promise.all(list(f).filter(function (r) { return r && !r.a; }).map(function (r) {
+      return new Promise(function (res) { var im = new Image(); im.decoding = 'async'; im.onload = function () { try { r.a = read(im); r.im = im; } catch (e) {} res(); }; im.onerror = res; im.src = r.img; });
+    })).then(function () { return f; });
+  }
+  // the outfit's colours by area, biggest first (the swatch strip and the GFX card)
+  function swatches(f) {
+    var sw = [];
+    list(f).filter(Boolean).forEach(function (p) { if (!p.a) return; var w = p.s === 'top' && f.outer ? .18 : PW[p.s]; p.a.cl.forEach(function (o) { var hit = sw.filter(function (q) { return de(q.c, o.c) < 0.06; })[0]; if (hit) hit.w += w * o.w; else sw.push({ c: o.c, x: o.x, w: w * o.w }); }); });
+    sw.sort(function (a, b) { return b.w - a.w; }); return sw.slice(0, 7);
+  }
+  // what gfx.js buildOutfit draws: the outfit on its board (the same boxes as SHUFFLE), the colour match and its parts, the
+  // swatches, the checks and Xs, and every piece with its stars and price. No key = the outfit on screen in SHUFFLE.
+  window.__arkOutfit = function (k) {
+    var f = k ? fitOf(k) : cur; if (!f || !f.top) return Promise.resolve(null);
+    return ensure(f).then(function (f) {
+      var dx = f.outer ? 5 : 0, lay = [];
+      ['hat', 'top', 'bottom', 'shoes', 'outer'].forEach(function (s) { if (!f[s]) return; var b = BOX[s].slice(); if (s === 'outer') b = [1.5, 14.5, 29, 44]; else b[0] += dx; lay.push([f[s], b]); });
+      var slots = (f.outer ? [] : SIDE.l).concat(SIDE.r.map(function (b) { return f.outer ? [80, b[1], 18.5, b[3]] : b; }));
+      (f.x || []).forEach(function (r, i) { if (slots[i]) lay.push([r, slots[i]]); });
+      var key = fkey(f), sc = score(list(f)), t = tally[key] || { y: 0, n: 0 }, tot = 0, miss = false;
+      var order = [f.hat, f.outer, f.top, f.bottom, f.shoes].concat(f.x || []).filter(Boolean);
+      order.forEach(function (r) { if (r.p) tot += r.p; else miss = true; });
+      var lab = { harmony: 'HUE', palette: 'PALETTE', neutral: 'NEUTRAL', value: 'CONTRAST', match: 'MATCH', balance: 'BALANCE' };
+      return {
+        k: key, ids: order.map(function (r) { return r.id; }).join(','), star: !!starred[key], score: Math.round(sc.v), kind: sc.kind,
+        parts: Object.keys(lab).map(function (q) { return [lab[q], Math.round(sc.parts[q] * 100)]; }),
+        sw: swatches(f).map(function (o) { return [o.x, o.w]; }), y: t.y, n: t.n, total: money(tot) + (miss ? '+' : ''),
+        board: lay.filter(function (o) { return o[0].im && o[0].a; }).map(function (o) { return { id: o[0].id, im: o[0].im, crop: o[0].a.box, box: o[1], s: o[0].s }; }),
+        pieces: order.map(function (r) { return { id: r.id, b: r.b, n: r.n }; })
+      };
+    });
+  };
   function savedBoard() {
     if (!saved) { svEl.innerHTML = '<p class="of-sv-0">...</p>'; return; }
     var out = saved.map(function (x) {
@@ -581,8 +650,9 @@
       f.x.forEach(function (r, i) { if (slots[i]) im.push([r, slots[i]]); });
       ps.forEach(function (r) { if (r.p) tot += r.p; else miss = true; });
       var when = x.t ? new Date(x.t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toLowerCase() : '';
-      return '<a class="of-sv-c" href="#shuffle:' + encodeURIComponent(x.k) + '" title="' + ps.map(function (r) { return (r.b + ' ' + r.n).trim(); }).join(' / ').replace(/"/g, '&quot;') + '">' +
-        '<div class="of-sv-b">' + im.map(function (o) { var b = o[1]; return '<img src="' + o[0].img + '" alt="" loading="lazy" decoding="async" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + b[2] + '%;height:' + b[3] + '%">'; }).join('') + '</div>' +
+      return '<a class="of-sv-c' + (starred[x.k] ? '' : ' is-off') + '" data-k="' + x.k + '" href="#shuffle:' + encodeURIComponent(x.k) + '" title="' + ps.map(function (r) { return (r.b + ' ' + r.n).trim(); }).join(' / ').replace(/"/g, '&quot;') + '">' +
+        '<div class="of-sv-b">' + '<button type="button" class="of-sv-k of-sv-g" data-gfx data-gfx-mode="outfit" data-gfx-k="' + x.k + '" aria-label="outfit graphic">GFX</button>' +
+        (RKEY ? '<button type="button" class="of-sv-k of-sv-s" data-sv-star aria-pressed="' + (starred[x.k] ? 'true' : 'false') + '" aria-label="star" title="starred: in *OUTFITS"></button>' : '') + im.map(function (o) { var b = o[1]; return '<img src="' + o[0].img + '" alt="" loading="lazy" decoding="async" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + b[2] + '%;height:' + b[3] + '%">'; }).join('') + '</div>' +
         '<div class="of-sv-f">' + (x.s != null ? '<b title="colour match when rated">' + Math.round(x.s) + '</b>' : '') + '<span>' + when + '</span>' + tl(x.k) + '<em>' + money(tot) + (miss ? '+' : '') + '</em></div></a>';
     }).join('');
     svEl.innerHTML = out ? '<div class="of-sv-bar"><button type="button" class="of-go" data-sv-go>SHUFFLE</button></div>' + out : '<p class="of-sv-0">--</p>';
@@ -601,9 +671,7 @@
     root.querySelector('[data-of-sc]').innerHTML = '<b>' + Math.round(sc.v) + '</b><span>' + sc.kind + '</span>';
     root.querySelector('[data-of-sc]').title = 'colour match, 0-100; shuffle shows ' + THRESH + ' and up';
     // swatches: the outfit's colours by area
-    var sw = [];
-    ps.forEach(function (p) { var w = p.s === 'top' && f.outer ? .18 : PW[p.s]; p.a.cl.forEach(function (o) { var hit = sw.filter(function (q) { return de(q.c, o.c) < 0.06; })[0]; if (hit) hit.w += w * o.w; else sw.push({ c: o.c, x: o.x, w: w * o.w }); }); });
-    sw.sort(function (a, b) { return b.w - a.w; }); sw = sw.slice(0, 7);
+    var sw = swatches(f);
     var tw = sw.reduce(function (t, o) { return t + o.w; }, 0);
     root.querySelector('[data-of-sw]').innerHTML = sw.map(function (o) { return '<i style="flex:' + (o.w / tw).toFixed(3) + ';background:' + o.x + '" title="' + o.x + '"></i>'; }).join('');
     var lab = { harmony: 'hue', palette: 'palette', neutral: 'neutral', value: 'contrast', match: 'match', balance: 'balance' };
@@ -653,6 +721,8 @@
   rate = document.createElement('div'); rate.className = 'of-rate'; rate.setAttribute('role', 'group'); rate.setAttribute('aria-label', 'rate this outfit');
   rate.innerHTML = '<button type="button" class="of-v of-v--y" data-of-v="1" aria-pressed="false" aria-label="yes" title="yes"></button><button type="button" class="of-v of-v--n" data-of-v="0" aria-pressed="false" aria-label="no" title="no"></button>' + (RKEY ? '<button type="button" class="of-v of-v--s" data-of-star aria-pressed="false" aria-label="save to *outfits" title="save to *outfits"></button>' : '') + '<span data-of-tl></span>' + (RKEY ? '<span class="of-nr" title="rated" data-of-nr>0</span>' : '');
   root.querySelector('.of-bar').insertBefore(rate, root.querySelector('.of-ch'));
+  var gx = document.createElement('button'); gx.type = 'button'; gx.className = 'of-gx'; gx.setAttribute('data-gfx', ''); gx.setAttribute('data-gfx-mode', 'outfit'); gx.textContent = 'GFX'; gx.setAttribute('aria-label', 'outfit graphic');
+  rate.after(gx);
   rate.addEventListener('click', function (e) {
     var st = e.target.closest('[data-of-star]');
     if (st && cur.top && RKEY) {
@@ -719,4 +789,5 @@
   });
 })();
 </script>
+{{- partial "js.html" "gfx" -}}
 {{- end }}

@@ -108,6 +108,10 @@
   tiles; Noah, Nov 29), hover gives the votes behind them.
 - RATINGS tab (was STARS; Noah, Nov 29): PIECES | SHUFFLE | *OUTFITS | RATINGS, `#ratings` (old `#stars` too); every wearable piece ranked by its piece stars (ties by the unrounded term),
   columns rank, piece (pinned), slot, stars, term, and Noah's / visitors' N and CHK% (`y` / `yv` in `pieces`), and * = outfits with it Noah starred; every header sorts.
+- Outfit GFX (Noah, Nov 29): a GFX button on SHUFFLE and on every *OUTFITS card draws a 4:5 card (`buildOutfit` in gfx.js from
+  `window.__arkOutfit` in arkndjlfits.html): the outfit scaled to fill the stage in the page's own boxes, a number beside each piece,
+  a key with brand and short name only (no price, no link), and the ST. CLAIRE logo. On *OUTFITS each card has his star (key only):
+  unstarring takes it out of *OUTFITS and keeps his check; it stays dimmed until the list is drawn again.
 - Teams (Noah, Nov 29, rule of thumb): an outfit with pieces from two franchises loses 10 points a team past the first (`TEAM_PEN`),
   not a block; once the type pairs ship, their fitted `team:two` term replaces it.
 
