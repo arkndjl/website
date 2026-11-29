@@ -4,7 +4,8 @@ Fails when a cutout has
   holes  parts of the piece knocked out to the background (a hole closed in on every side by the piece, over HOLE of its area),
   bleed  a see-through piece that should be solid (over BLEED of it, rim aside, partly clear),
   small  too little of a picture to show (longest side under MIN_PX),
-  edge   stray specks of the photo's background (over SPECK of the cut in bits under 5% the size of the piece).
+  edge   stray specks of the photo's background (over SPECK of the cut in bits under 5% the size of the piece),
+  margin a crop that is not tight and even: MARGIN clear pixels on every side of what shows (scripts/catalogue_refine.py sets it).
 A piece with real gaps (a chain, a bracelet, a bag strap) is named in OPEN and a clear one (acrylic, glass) in CLEAR, after a
 look by eye. python3 scripts/catalogue_check.py [--all] prints every piece's numbers; --test runs the checks on made-up cuts.
 """
@@ -12,6 +13,7 @@ import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOLE, BLEED, MIN_PX, SPECK = .004, .05, 300, .02
+MARGIN = 4           # clear pixels around every cut (Nov 29 2026), so no piece touches its image's edge
 # real gaps, checked by eye Nov 29 2026
 OPEN = {
     'vivienne-westwood-mini-bas-relief-chain-bracelet-platinum-crystal.webp',
@@ -59,6 +61,16 @@ def measure(im):
             'speck': round(float(sum(x for x in sz2 if x < .05 * max(sz2)) / max(sum(sz2), 1)), 4)}
 
 
+def margin(im):
+    """Clear pixels left, top, right, bottom of what shows (alpha over 10)."""
+    import numpy as np
+    a = np.asarray(im.convert('RGBA'))[..., 3] > 10
+    if not a.any():
+        return [0, 0, 0, 0]
+    ys, xs = np.where(a)
+    return [int(xs.min()), int(ys.min()), int(a.shape[1] - 1 - xs.max()), int(a.shape[0] - 1 - ys.max())]
+
+
 def problems(name, m, thin=False):
     out = []
     if m['holes'] > HOLE and name not in OPEN and not thin:
@@ -69,6 +81,8 @@ def problems(name, m, thin=False):
         out.append(f"small {m['px']} px")
     if m['speck'] > SPECK and name not in OPEN and not thin:
         out.append(f"edge {m['speck']:.0%} of the cut in loose bits")
+    if 'margin' in m and m['margin'] != [MARGIN] * 4:
+        out.append(f"margin {m['margin']} px, not {MARGIN} on every side (run python3 scripts/catalogue_refine.py)")
     return out
 
 
@@ -81,6 +95,7 @@ def check(show=False):
         if not os.path.exists(p):
             errs.append(f"{it['img']}: missing"); continue
         m = measure(Image.open(p))
+        m['margin'] = margin(Image.open(p))
         bad = problems(it['img'], m, bool(it.get('thin')))
         if show:
             print(f"{'BAD ' if bad else 'ok  '}{m['holes']:.4f} {m['bleed']:.3f} {m['speck']:.3f} {m['px']:4} {it['img']}")
@@ -102,6 +117,9 @@ def test():
     assert not problems(next(iter(OPEN)), measure(cut(holed))), 'open'
     assert any('bleed' in p for p in problems('x', measure(cut(ghost)))), 'bleed'
     assert any('edge' in p for p in problems('x', measure(cut(speck)))), 'speck'
+    def tight(a): a[MARGIN:400 - MARGIN, MARGIN:400 - MARGIN, 3] = 255
+    assert margin(cut(solid)) == [50, 50, 50, 50] and margin(cut(tight)) == [MARGIN] * 4, 'margin'
+    assert any('margin' in p for p in problems('x', dict(measure(cut(solid)), margin=margin(cut(solid))))), 'margin flagged'
     print('catalogue_check: tests pass')
 
 
