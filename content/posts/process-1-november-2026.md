@@ -3,9 +3,9 @@ title = "PROCESS #1: Introducing ARKLOG / November Updates"
 date = "2026-12-01T09:00:00-05:00"
 author = "arkndjl"
 authorTwitter = "ARKNDJL" #do not include @
-tags = ["process", "arklog", "arkndjl.net", "monthly update", "models", "site data", "ovr", "xpm", "nhl", "nba", "nfl", "cfb", "cbb", "soccer", "cs2", "1nt", "laursen_111", "st. claire", "catalogue", "ytst"]
+tags = ["process", "arklog", "arkndjl.net", "monthly update", "models", "site data", "ovr", "xpm", "nhl", "nba", "nfl", "cfb", "cbb", "soccer", "cs2", "1nt", "laursen_111", "st. claire", "catalogue", "eephus.io", "playslugger.com"]
 form = "process"
-keywords = ["arklog", "process", "november 2026", "ovr", "xpm", "pwar", "dect", "nil", "ark stars", "team builder", "payrolls", "1nt", "laursen_111", "st. claire", "catalogue", "your team should tank", "site data"]
+keywords = ["arklog", "process", "november 2026", "ovr", "xpm", "pwar", "dect", "nil", "ark stars", "team builder", "payrolls", "1nt", "laursen_111", "st. claire", "catalogue", "eephus.io", "playslugger.com", "site data"]
 description = "November 2026 on arkndjl.net: ARKLOG, OVR, models and metrics that shipped and failed, team builders, new features, bug fixes, 1NT, LAURSEN_111, ST. CLAIRE and CATALOGUE, videos and articles, social data, milestones, and site data."
 series = "process"
 month = "2026-11"
@@ -17,7 +17,6 @@ Toc = true
 
 [gfx]
 keys = [
-  "friends, Economics degree, playslugger.com, eephus.io, Geese, Ethel Cain",
   "ARKLOG, milestones, retests, forward logs, Philosophy, By sport, 256 tests",
   "rXPM, pXPM, VORX, ARK lean, ARK stars, NIL, Agency+, DECT",
   "OVR, 0-99, one line, shared across leagues, half and half, ties, Team OVR",
@@ -25,26 +24,15 @@ keys = [
   "draft classes, projected college position, class rankings, CFP",
   "roster chain, depth chart, verdict, core, EXTEND (LT), CONTENDER",
   "sortable column, search, news ticker, calendar, your favs, iris",
+  "eephus.io, playslugger.com, Baseball Articles",
   "1NT, 8-6, Tractors, Kings Gambit, RWA, LAURSEN_111",
   "CATALOGUE, curate the world, CREED, SHUFFLE, piece stars, cybergothic",
-  "David Gabriel Georges, ARKMIX, Your Team Should Tank, State of the NBA, XPM",
+  "David Gabriel Georges, ARKMIX, Your Team Should Tank, video.exe, XPM",
   "page views, visitors, 75,000, followers, subscribers, 500 likes",
 ]
 +++
 
-This is the first monthly Process update. Every month I will write one of these going through everything that changed on the site, including the models and metrics that shipped or failed, new features, bug fixes, 1NT, LAURSEN_111, ST. CLAIRE, the videos and articles I put out, and how the site and my accounts did, and I will also write about whatever else was going on with me that month, since the site does not get built by somebody with nothing else going on. [PROCESS #0](/posts/process-0-design-philosophy/) goes through why the site looks the way it does and why the numbers are built the way they are, and this one goes through what happened in November.
-
-## November
-
-The most important thing to me this month has been continuing to spend time with my friends, plugging away at my jobs and my hobbies, making a deep playoff run with 1NT, and making CATALOGUE for my ST. CLAIRE project, and everything further down this page got done around those things.
-
-I'm still plugging away on my Economics degree, and I'm excited about the Spring semester.
-
-[playslugger.com: placeholder. Noah adds the details of the build and the voicelines for Agentiq Sports closer to the publishing date.]
-
-[eephus.io: placeholder. PROCESS #0 said the webmaster is porting the local build over to the live site. Noah confirms where that stands before publishing.]
-
-I've been listening to a lot of Geese and Ethel Cain, and the post I made on Nov 19 saying that Geese is the best band of my generation, and that it's not even close, was the first post of mine to pass 100 and then 250 likes.
+This is the first monthly Process update. Every month I will write one of these going through everything that changed on the site, including the models and metrics that shipped or failed, new features, bug fixes, 1NT, LAURSEN_111, ST. CLAIRE, the videos and articles I put out, and how the site and my accounts did. [PROCESS #0](/posts/process-0-design-philosophy/) goes through why the site looks the way it does and why the numbers are built the way they are, and this one goes through what happened in November.
 
 ## ARKLOG and Process
 
@@ -222,7 +210,7 @@ The CFB post moves to Monday from Dec 7 through the bowls and goes back to Wedne
 
 Every board shows every stat as its own sortable column now, with no stat buttons, and filters are only for which rows you see. On phones the tables scroll sideways with the name pinned.
 
-video.exe has a pixel YouTube player and the site has themed scrollbars, and every GFX title bar has the sport's ball and a bigger title. Articles show their views and a favorite star from PROCESS #0 on, the article lists have a strip for search, type, tag, sort, and favorites, and your favs keeps the articles, songs, videos, teams, and players you starred. The donate page shows the top donors and donations from Ko-fi. eephus.io moved under ARKBOARD > baseball, and the baseball page is Baseball Articles now since the boards live on eephus.io. Every article has an articleGFX card.
+video.exe has a pixel YouTube player and the site has themed scrollbars, and every GFX title bar has the sport's ball and a bigger title. Articles show their views and a favorite star from PROCESS #0 on, the article lists have a strip for search, type, tag, sort, and favorites, and your favs keeps the articles, songs, videos, teams, and players you starred. The donate page shows the top donors and donations from Ko-fi. Every article has an articleGFX card.
 
 {{< image src="/img/process-1/home-video.png" alt="The video.exe player on the home page" position="center" >}}
 
@@ -230,9 +218,17 @@ The bug sweeps on Nov 28 found that NBA payrolls had counted waived contracts as
 
 On Nov 29 the site's accent color changed from plum to iris (#5b46c2), on every page, every GFX title bar, and every piece of pixel art, which got redrawn. I did a visual pass over the whole site and every GFX at the end of the month, desktop and phone, section by section. The title bar buttons on every GFX carry the min, max, and close glyphs now, the 404 is a 404.exe window, team logos sit on the name's line in the ranking tables, the 1NT match log rows are half as tall, status bars stack whole on phones, and a card picker bug that drew no player card on projections and contract value is fixed. Charts, bars, menus, and windows open in pixel steps, and none of it moves under reduced motion.
 
+## eephus.io and playslugger.com
+
+eephus.io moved under ARKBOARD > baseball on the site this month, and the baseball page is Baseball Articles now, since the baseball boards live on eephus.io.
+
+[eephus.io: placeholder. PROCESS #0 said the webmaster is porting the local build over to the live site. Noah confirms where that stands before publishing.]
+
+[playslugger.com: placeholder. Noah adds the details of the build and the voicelines for Agentiq Sports closer to the publishing date.]
+
 ## Counter-Strike
 
-1NT went 8-6 in ESEA Main for Season 59, finished 29th of 83, and made the playoffs, where we beat Tractors 2-1 in our first playoff series. We are still in the Season 59 playoffs, so the season is not done yet, and making a deep run with this team has been one of the things I cared about most this month. Our next match is against Kings Gambit on Sunday, Nov 29 at 9 PM ET.
+1NT went 8-6 in ESEA Main for Season 59, finished 29th of 83, and made the playoffs, where we beat Tractors 2-1 in our first playoff series. We are still in the Season 59 playoffs, so the season is not done yet. Our next match is against Kings Gambit on Sunday, Nov 29 at 9 PM ET.
 
 [Kings Gambit result and whatever comes after it: fill from data/esea.json before publishing.]
 
@@ -268,13 +264,13 @@ RATINGS ranks every wearable piece by its piece stars, 1 to 5 in half steps, whe
 
 {{< image src="/img/process-1/ratings.png" alt="The CATALOGUE RATINGS tab: every wearable piece ranked by its piece stars, with slot, stars, term and vote counts" position="center" >}}
 
-## Videos, Articles, and Your Team Should Tank
+## Videos and Articles
 
 The biggest video of the month was DAVID GABRIEL GEORGES 5*+ RB HS Highlights (ARKMIX) on Nov 23, which has 19,003 views and 140 likes so far, and which is the first video on the ARKNDJL channel to pass 1,000, 2,500, 5,000, and 10,000 views, all inside of four days. Travis Burgess (QB, North Carolina), Keisean Henderson (QB, Houston), and Luke Wafle (EDGE, USC) are on the CFB ARKLIST, and their ARKMIXes are under upcoming on video.exe.
 
 I also put out the 1NT full VODs from ESEA Main Season 59 against THE GUILD (Nov 18) and Kaos (Nov 20), and nine LAURSEN_111 shorts since Nov 16, the most watched of which was "insane spraydown ez reads" with 2,407 views.
 
-Your Team Should Tank is back. Episode #4 will be a State of the NBA episode with @EmbiidAmputee, and it will probably be released by the time this article comes out. YTST is on video.exe now, numbered by episode, next to LAURSEN_111 and ARKNDJL.
+Your Team Should Tank is on video.exe now, numbered by episode, next to LAURSEN_111 and ARKNDJL.
 
 I published [How the ARKBOARD Works](/posts/arkboard-every-feature/) on Nov 2, [27 Strategy Questions, Answered](/posts/arkboard-research-27-questions/) on Nov 2, [Introducing XPM: Predictiveness, Stability, & Formulation Process](/posts/introducing-xpm/) on Nov 24, [Introducing XPM for College Basketball](/posts/introducing-cbb-xpm/) on Nov 26, and [PROCESS #0: My Design Philosophy, Anti-Minimalism, and the Beauty of Friction](/posts/process-0-design-philosophy/) on Nov 27, which has 82 views and 4 favorites so far.
 
