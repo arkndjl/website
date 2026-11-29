@@ -402,7 +402,7 @@
   `scripts/research/pro_builder_nov28/replace.py`): the line on deals that came with a new team (the market) where it passes (NFL,
   NHL by position), else every new deal (NBA; the market line failed, t 1.38). Core = team top two, league top 15% in projected
   value, 31 or under; untouchable (Noah): never Trade or Let walk, the read's lean shown beside it (the override failed held out).
-- Extend (long) / Extend (short) (Noah's call, Nov 29): long = three seasons ahead and xYrs rounds to 2+; short = only the one-season read
+- Extend (LT) / Extend (ST) (Noah's call, Nov 29; EXTEND (LT) / (ST) on the cards): long = three seasons ahead and xYrs rounds to 2+; short = only the one-season read
   (`live1` in `research/pro_builder_short_long.json`, `short_long.py`) is ahead, or xYrs rounds to 1. The one-season read tied carry (t .4-.5).
 - Future score failed against last season's record in all three leagues (`future.py`); the page shows value under contract by
   season, the top-ten window and Now / Window / Rebuild instead. xYrs: `term.py` (NFL OTC, NBA B-Ref signings; NHL xTerm).

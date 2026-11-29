@@ -5128,7 +5128,8 @@
   // ---- pro team builder card (teams > team builder, 4:5): the money, five seasons committed, the verdicts on the biggest
   //      contracts and the deals ending, and the future picks (scripts/pro_builder.py -> static/data/builder/<lg>.json) ----
   // pro team builder cards (layouts/shortcodes/probuilder.html; 4:5): the plan, the window and the depth chart
-  var PB_VDN = { E: 'EXTEND LONG', S: 'EXTEND SHORT', W: 'LET WALK', K: 'KEEP', T: 'TRADE' }, PB_VDC = { E: C.teal, S: '#c4fbe9', W: C.down, K: C.lilac, T: '#ffd34d' };
+  function pbLow(k) { return PB_VDN[k].toLowerCase().replace(/\((lt|st)\)/, function (m) { return m.toUpperCase(); }); }
+  var PB_VDN = { E: 'EXTEND (LT)', S: 'EXTEND (ST)', W: 'LET WALK', K: 'KEEP', T: 'TRADE' }, PB_VDC = { E: C.teal, S: '#c4fbe9', W: C.down, K: C.lilac, T: '#ffd34d' };
   function pbM(v, d) { return v == null ? '—' : (v < 0 ? '−' : '') + '$' + Math.abs(+v).toFixed(d == null ? 1 : d) + 'M'; }
   function pbS(v) { return v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + '$' + Math.abs(v).toFixed(1) + 'M'; }
   function pbKey(n) { return String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, '').replace(/[^a-z]/g, ''); }
@@ -5208,7 +5209,7 @@
     y += cellGrid(g, cells, x, y, w, cells.length, 170, gap) + 54;
     // the verdicts: two columns, every row the same height, headshot left, the badge in a fixed column on the right
     var vd = t.vd || {};
-    rule('VERDICTS', ['E', 'S', 'W', 'K', 'T'].map(function (k) { return (vd[k] || 0) + ' ' + PB_VDN[k].toLowerCase(); }).join(' · '));
+    rule('VERDICTS', ['E', 'S', 'W', 'K', 'T'].map(function (k) { return (vd[k] || 0) + ' ' + pbLow(k); }).join(' · '));
     var withV = P.filter(function (p) { return p.vd; }), half = Math.floor((w - 60) / 2), bottom;
     var cols = [['ENDING ' + D.years[0], withV.filter(function (p) { return p.left <= 1 || p.fa; }), x], ['UNDER CONTRACT', withV.filter(function (p) { return !(p.left <= 1 || p.fa); }), x + half + 60]];
     var npk = Math.min((t.picks || []).length, 14), bottom = F.y + F.h - 30 - 46 - Math.max(1, Math.ceil(npk / 7)) * 112 - 30;
@@ -5230,7 +5231,7 @@
         if (p.core) pbCore(g, tx + nmw + 28 + g.measureText(p.pos + (p.age ? ' · ' + p.age : '')).width, cy - 32, 24);
         var exp = p.left <= 1 || p.fa;
         var l2 = [p.h[0] != null ? pbM(p.h[0]) : '', exp ? (p.fst || 'FA') : 'thru ' + (p.thru || ''), exp && p.x != null ? 'xAAV ' + pbM(p.x) + (p.xt ? ' x ' + Math.round(p.xt) : '') : ''].filter(Boolean).join(' · ');
-        var l3 = ['vs repl ' + pbS(p.s), p.lean ? 'leans ' + PB_VDN[p.lean].toLowerCase() : '', p.fit && p.fit.length ? 'fits ' + p.fit.join(' ') : ''].filter(Boolean).join(' · ');
+        var l3 = ['vs repl ' + pbS(p.s), p.lean ? 'leans ' + pbLow(p.lean) : '', p.fit && p.fit.length ? 'fits ' + p.fit.join(' ') : ''].filter(Boolean).join(' · ');
         g.font = '26px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, l2, tw), tx, cy + 8);
         g.fillStyle = p.s < 0 ? C.down : C.teal; g.fillText(fit(g, l3, tw), tx, cy + 44);
         pbBadge(g, p.vd, L[2] + half - BW, cy, BW, BH);
@@ -5354,7 +5355,7 @@
         return { h: (u.u || 'starters').replace('special teams', 'specials'), t: a1 == null ? '—' : a1.toFixed(1), sub: 'all ' + (a2 == null ? '—' : a2.toFixed(1)) + ' · ' + all.length, color: a1 >= 80 ? C.teal : C.white }; });
       var TO = OV.t(TM), G = [{ l: 'OVR BY UNIT · ' + D.label, tint: 'rgba(127,255,212,0.10)', lc: C.teal, cells: (TO ? [{ h: 'team OVR', t: String(TO[0]), sub: '#' + TO[1] + ' of ' + TO[2], color: C.teal }] : []).concat(cells) }];
       G.push({ l: 'NEEDS ' + D.years[1], cells: D.groups.map(function (gp) { var z = t.need[gp]; return { h: gp, t: z == null ? '—' : (z > 0 ? '+' : z < 0 ? '−' : '') + Math.abs(z).toFixed(1), sub: z == null ? '' : z >= 0.4 ? 'need' : z <= -0.4 ? 'surplus' : 'even', color: z == null ? C.lilac : z >= 0.4 ? C.down : z <= -0.4 ? C.teal : C.white }; }) });
-      var vd = t.vd || {}, V = { l: 'VERDICTS', tint: 'rgba(255,211,77,0.08)', lc: '#ffd34d', cells: ['E', 'S', 'K', 'T', 'W'].map(function (k) { return { h: PB_VDN[k].toLowerCase(), t: String(vd[k] || 0), color: PB_VDC[k] }; }) };
+      var vd = t.vd || {}, V = { l: 'VERDICTS', tint: 'rgba(255,211,77,0.08)', lc: '#ffd34d', cells: ['E', 'S', 'K', 'T', 'W'].map(function (k) { return { h: pbLow(k), t: String(vd[k] || 0), color: PB_VDC[k] }; }) };
       var fy = F.y + F.h - 30 - FOOT;
       if (two) { tbBand(g, x, fy, w, 190, [G[0], V]); tbBand(g, x, fy + 210, w, 190, [G[1]]); }
       else tbBand(g, x, fy, w, FOOT, G.concat([V]));
@@ -5424,7 +5425,7 @@
         if (Math.floor(i / 2) % 2) { g.fillStyle = 'rgba(36,26,58,0.45)'; g.fillRect(bx, ry, cw2, RH2); }
         photoFrame(g, im2[i], bx, ry + 12, pw2, ph2);
         var tx2 = bx + pw2 + 20, tw2 = cw2 - pw2 - BW - 150;
-        var l3 = p && RH2 >= 150 ? ['vs repl ' + pbS(p.s), p.lean ? 'leans ' + PB_VDN[p.lean].toLowerCase() : '', p.fit && p.fit.length ? 'fits ' + p.fit.join(' ') : ''].filter(Boolean).join(' · ') : '', dy = l3 ? -18 : 0;
+        var l3 = p && RH2 >= 150 ? ['vs repl ' + pbS(p.s), p.lean ? 'leans ' + pbLow(p.lean) : '', p.fit && p.fit.length ? 'fits ' + p.fit.join(' ') : ''].filter(Boolean).join(' · ') : '', dy = l3 ? -18 : 0;
         g.font = '28px ' + FONT; g.fillStyle = C.lilac; g.fillText(b[0] + (p && p.age ? ' · ' + p.age : ''), tx2, cy - 36 + dy);
         g.font = '38px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, b[1][0], tw2), tx2, cy + 2 + dy);
         if (p) { g.font = '28px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, pbM(p.h[0]) + ' · ' + (p.thru || '') + (p.left <= 1 && p.x != null ? ' · xAAV ' + pbM(p.x) : ''), tw2), tx2, cy + 40 + dy); }
