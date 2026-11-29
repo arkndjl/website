@@ -1675,11 +1675,10 @@
     "NHL"
    ],
    "t": "NHL first-year OVR: draft-year FV on top of the OVR inputs, fit on first-year skaters only",
-   "was": "Nov 28 (firstyear.py): forwards next-season value r .448 to .455, t 2.45, rate t -.31, team t -.52 (passes the gate); defence r .290 to .287, t -.15. Held, not shipped: the fading FV prior on all rows failed the same day (ovr_rookie_fv_prior, NHL F t .54), so the forward pass waits for one more season",
+   "was": "Nov 28 (firstyear.py): forwards next-season value r .448 to .455, t 2.45, rate t -.31, team t -.52 (passes the gate); defence r .290 to .287, t -.15. Held, not shipped: the fading FV prior on all rows failed the same day (ovr_rookie_fv_prior, NHL F t .54), so the forward pass waits for one more season; Nov 28: shipped for forwards on Noah's call (\"ship it now, it passed\"); this retest checks it holds with 2026-27 added",
    "trigger": "2026-27 finished: one more season of first-year pairs",
    "gate": "forwards still pass the OVR gate with 2026-27 added; else take the FV term off",
-   "run_hint": "python3 scripts/research/ovr_nov28/firstyear.py",
-   "result": "Nov 28: shipped for forwards on Noah's call (\"ship it now, it passed\"); this retest checks it holds with 2026-27 added"
+   "run_hint": "python3 scripts/research/ovr_nov28/firstyear.py"
   },
   {
    "key": "ovr_nfl_ideas",
@@ -1724,14 +1723,13 @@
    "ar": "teams",
    "kind": "retest",
    "how": "hand",
-   "was": "Nov 28: NBA R2 0.6991 to 0.6992 (t 0.25; OVR is a straight line in pXPM there, so nothing to add), NHL 0.5172 to 0.5216 (t 0.92, 6 of 13 seasons); Nov 28 rerun on the round 3 OVR: NBA 0.6991 to 0.7022 (t 1.17), NHL 0.5172 to 0.5233 (t 1.18), still short; Nov 28 after the round 4 context: NHL 0.5172 to 0.5343 (t 2.19, 9 of 13 seasons) and on last season's minutes 0.4433 to 0.4687 (t 3.44), so NHL passes (team OVR already reads OVR); NBA unchanged (t 1.17)",
+   "was": "Nov 28: NBA R2 0.6991 to 0.6992 (t 0.25; OVR is a straight line in pXPM there, so nothing to add), NHL 0.5172 to 0.5216 (t 0.92, 6 of 13 seasons); Nov 28 rerun on the round 3 OVR: NBA 0.6991 to 0.7022 (t 1.17), NHL 0.5172 to 0.5233 (t 1.18), still short; Nov 28 after the round 4 context: NHL 0.5172 to 0.5343 (t 2.19, 9 of 13 seasons) and on last season's minutes 0.4433 to 0.4687 (t 3.44), so NHL passes (team OVR already reads OVR); NBA unchanged (t 1.17); Nov 28: NHL passed after round 4 (t 2.19); NBA still short",
    "after": "nhl:champ:2027",
    "lag": 14,
    "est": 1,
    "trigger": "2026-27 NHL finished: one more team-season pair",
    "gate": "paired t >= 2 on per-season R2 over the plain rate",
-   "run_hint": "python3 scripts/research/ovr_nov28/team.py --input",
-   "result": "Nov 28: NHL passed after round 4 (t 2.19); NBA still short"
+   "run_hint": "python3 scripts/research/ovr_nov28/team.py --input"
   },
   {
    "key": "ovr_fv_anchor",
@@ -1792,14 +1790,13 @@
    "ar": "players",
    "kind": "retest",
    "how": "hand",
-   "was": "Nov 28: grading within each position group lost on next-season value, r .395 to .324, t -5.65, 0 of 9 seasons; shipped anyway (Noah, Nov 28)",
+   "was": "Nov 28: grading within each position group lost on next-season value, r .395 to .324, t -5.65, 0 of 9 seasons; shipped anyway (Noah, Nov 28); Nov 28: Noah chose the half blend (weight .5 on the within-position z): r .387 against .395 on one scale, t -1.46; top 30 22 skill players",
    "after": "nfl:champ:2027",
    "lag": 14,
    "est": 1,
    "trigger": "2026 season finished: one more target season",
    "gate": "half blend no worse than one scale on next-season value r, |t| < 1; else bring the weights back to Noah",
-   "run_hint": "python3 scripts/research/nfl_poscredit_nov28/prep.py 2026 && python3 scripts/research/nfl_poscredit_nov28/posscale.py && python3 scripts/research/nfl_poscredit_nov28/blend.py",
-   "result": "Nov 28: Noah chose the half blend (weight .5 on the within-position z): r .387 against .395 on one scale, t -1.46; top 30 22 skill players"
+   "run_hint": "python3 scripts/research/nfl_poscredit_nov28/prep.py 2026 && python3 scripts/research/nfl_poscredit_nov28/posscale.py && python3 scripts/research/nfl_poscredit_nov28/blend.py"
   },
   {
    "sp": [
@@ -1935,14 +1932,13 @@
    "ar": "players",
    "kind": "retest",
    "how": "hand",
-   "was": "Nov 28: OL slope worse held out (MSE 30.139 to 30.317, t 2.50, better in 1 of 9 seasons), full-sample multiplier 0.83 (90% -1.17 to 3.77); OL within-position weight .7 costs value r .387 to .382 (t -17.5, 0 of 9), 1.0 to .370",
+   "was": "Nov 28: OL slope worse held out (MSE 30.139 to 30.317, t 2.50, better in 1 of 9 seasons), full-sample multiplier 0.83 (90% -1.17 to 3.77); OL within-position weight .7 costs value r .387 to .382 (t -17.5, 0 of 9), 1.0 to .370; Nov 28: OL within-position weight .7 shipped on Noah's call (NFL_WPOS in ovr.py); held out it costs value r .387 to .382",
    "after": "nfl:champ:2027",
    "lag": 14,
    "est": 1,
    "trigger": "2026 season finished: one more target season",
    "gate": "OL slope beats pooled at t <= -2 on team margin; else bring the .7 weight back to Noah if r falls further",
-   "run_hint": "python3 scripts/research/nfl_poscredit_nov28/ol.py",
-   "result": "Nov 28: OL within-position weight .7 shipped on Noah's call (NFL_WPOS in ovr.py); held out it costs value r .387 to .382"
+   "run_hint": "python3 scripts/research/nfl_poscredit_nov28/ol.py"
   },
   {
    "key": "ovr_game_rv_nhl",
