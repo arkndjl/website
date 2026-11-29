@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-11-29T19:34:19Z",
+ "asof": "2026-11-29T19:40:20Z",
  "recenter": {
   "2026-11-29": 1.27
  },
@@ -1830,7 +1830,7 @@
  },
  "model": {
   "asof": "2026-11-29T16:34:58Z",
-  "ageH": 3.0,
+  "ageH": 3.1,
   "stale": false
  },
  "picks": [],
@@ -1918,6 +1918,22 @@
    "tm": 155.9
   },
   {
+   "id": "401911255",
+   "sport": "cbb",
+   "kick": "2026-11-29T20:30:00Z",
+   "home": "Saint Louis",
+   "away": "South Florida",
+   "mk": "spread",
+   "side": "home",
+   "line": 5.5,
+   "price": -126.0,
+   "edge": 3.4,
+   "x": 4.0,
+   "why": "edge under 4 (venue: neutral)",
+   "m": 8.9,
+   "tm": 167.5
+  },
+  {
    "id": "401922049",
    "sport": "cbb",
    "kick": "2026-11-29T20:00:00Z",
@@ -1950,22 +1966,6 @@
    "tm": 156.8
   },
   {
-   "id": "401911255",
-   "sport": "cbb",
-   "kick": "2026-11-29T20:30:00Z",
-   "home": "Saint Louis",
-   "away": "South Florida",
-   "mk": "spread",
-   "side": "home",
-   "line": 6.5,
-   "price": 101.0,
-   "edge": 2.4,
-   "x": 4.0,
-   "why": "edge under 4 (venue: neutral)",
-   "m": 8.9,
-   "tm": 167.5
-  },
-  {
    "id": "401928390",
    "sport": "cbb",
    "kick": "2026-11-29T21:00:00Z",
@@ -1974,7 +1974,7 @@
    "mk": "total",
    "side": "over",
    "line": 148.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 4.0,
    "x": 7.0,
    "why": "edge under 7",
@@ -1996,22 +1996,6 @@
    "why": "edge under 5 (tier: mixed)",
    "m": 26.1,
    "tm": 172.1
-  },
-  {
-   "id": "401925821",
-   "sport": "cbb",
-   "kick": "2026-11-29T20:00:00Z",
-   "home": "Charlotte",
-   "away": "Western Carolina",
-   "mk": "spread",
-   "side": "home",
-   "line": 10.5,
-   "price": -121.0,
-   "edge": 2.3,
-   "x": 4.5,
-   "why": "edge under 4.5 (line: 9-15)",
-   "m": 12.8,
-   "tm": 147.0
   },
   {
    "id": "401929368",
@@ -2102,7 +2086,7 @@
    "mk": "total",
    "side": "under",
    "line": 152.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.4,
    "x": 6.5,
    "why": "edge under 6.5 (side: under)",
@@ -2158,6 +2142,22 @@
    "tm": 143.1
   },
   {
+   "id": "401925821",
+   "sport": "cbb",
+   "kick": "2026-11-29T20:00:00Z",
+   "home": "Charlotte",
+   "away": "Western Carolina",
+   "mk": "total",
+   "side": "over",
+   "line": 145.5,
+   "price": -116.0,
+   "edge": 1.5,
+   "x": 7.0,
+   "why": "edge under 7",
+   "m": 12.8,
+   "tm": 147.0
+  },
+  {
    "id": "401922232",
    "sport": "cbb",
    "kick": "2026-11-29T21:00:00Z",
@@ -2210,9 +2210,9 @@
   "401911255": {
    "mk": "spread",
    "side": "home",
-   "line": 6.5,
-   "price": 101.0,
-   "edge": 2.4,
+   "line": 5.5,
+   "price": -126.0,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "Saint Louis",
@@ -2256,11 +2256,11 @@
    "state": "under"
   },
   "401925821": {
-   "mk": "spread",
-   "side": "home",
-   "line": 10.5,
-   "price": -121.0,
-   "edge": 2.3,
+   "mk": "total",
+   "side": "over",
+   "line": 145.5,
+   "price": -116.0,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "Charlotte",
@@ -2331,7 +2331,7 @@
    "mk": "total",
    "side": "under",
    "line": 152.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -2391,7 +2391,7 @@
    "mk": "total",
    "side": "over",
    "line": 148.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 4.0,
    "ev": null,
    "units": 0.0,
@@ -2536,7 +2536,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 30681,
+  "snapshots": 30683,
   "buckets": [
    {
     "when": "24h+",
@@ -2550,20 +2550,20 @@
    {
     "when": "6-24h",
     "clvN": 6384,
-    "clvRet": -0.0089,
-    "clvT": -4.46,
+    "clvRet": -0.009,
+    "clvT": -4.54,
     "clv": 0.59,
-    "beat": 0.39,
-    "still": 0.379
+    "beat": 0.389,
+    "still": 0.38
    },
    {
     "when": "1-6h",
     "clvN": 2547,
-    "clvRet": -0.0417,
-    "clvT": -35.81,
-    "clv": 0.06,
-    "beat": 0.163,
-    "still": 0.702
+    "clvRet": -0.0419,
+    "clvT": -36.01,
+    "clv": 0.05,
+    "beat": 0.16,
+    "still": 0.705
    },
    {
     "when": "<1h",
@@ -21430,7 +21430,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-29T19:34:19Z",
+ "checked": "2026-11-29T19:40:20Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
