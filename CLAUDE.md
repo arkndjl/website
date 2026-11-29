@@ -119,8 +119,8 @@
   to see the detail). A photo of one shoe is drawn twice, one under each leg, toes out (`toe` from `read()`); photos that already show a pair are
   listed in `PAIR` (a new pair photo goes there).
 - CREED tab (Noah, Nov 29; `#creed`, `arkndjlcreed.html` before `arkndjlfits` in content/arkndjl-catalog.md, button in arkndjlfits): philosophy in Noah's own words only
-  (`data/creed.json`, from his answers; never add to it), keywords (his list, then catalogue words), palette read from the cutouts
-  (`scripts/creed_palette.py` -> `data/creed_palette.json`: piece medians in OKLab, lilac by hue, iridescent the coffee table's bands),
+  (`data/creed.json`, from his answers, an all-caps dashed list in the third person, academic; never add ideas), keywords (his list, site, inspirations, ARKLIBRARY, catalogue; hyphenated, caps), palette read from the cutouts
+  (`scripts/creed_palette.py` -> `data/creed_palette.json`: piece medians in OKLab, lilac by hue, iris the site #5b46c2, iridescent the coffee table's bands),
   brands and anti-brands grids (`catbrands.html` partial, `data/catalogue_brands.json`).
 - Teams (Noah, Nov 29, rule of thumb): an outfit with pieces from two franchises loses 10 points a team past the first (`TEAM_PEN`),
   not a block; once the type pairs ship, their fitted `team:two` term replaces it.
