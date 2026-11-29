@@ -128,6 +128,9 @@
   the waist). Everything else goes beside the outfit: carried bags, belts, wallets, pouches, rings, bracelets, earrings, watches, jewelry larger
   than life so the detail shows. Tops and jackets are sized on the cloth, not the photo: neck to hem on the body's axis is the back length (`cm()`),
   so a hood does not shrink the hoodie under it.
+- Accessory labels (Noah, Nov 29): beside the outfit the accessories stand in groups by kind, each under a small teal italic word that counts them
+  (BRACELET / BRACELETS, BAG, WATCH, RINGS; `kind()` / `plural()` in arkndjlfits.html, `labs` on the layout), flush on one column's inner edge; a second
+  column on the left only when the first is taller than the outfit and no jacket stands there. On the card the numbers of a column line up on its outer edge.
 - Outfit accessories (Noah, Nov 29): only what is worn or carried on the body. The catalogue types books, mugs, magnets and bobbleheads as "acc"
   too, so an "acc" row enters outfits only when its name or maker says bag, pouch, wallet, card case, belt or glasses (`$worn` in arkndjlfits.html);
   a new kind of wearable goes in that list. Socks and arm sleeves stay out. All jewelry is in.

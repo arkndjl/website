@@ -5759,11 +5759,18 @@
     g.imageSmoothingEnabled = false;
     // a lilac #n beside each piece (Noah, Nov 29: no box): left of it (middle, then top), else right, else above, else below, wherever it
     // covers no piece and no other number; on its top-left corner when there is no such place
-    var NF = 'italic 40px ' + FONT; g.font = NF;
+    var NF = 'italic 40px ' + FONT, LF = 'italic 28px ' + FONT;
+    // the small word over each group of accessories beside the outfit (BRACELETS, BAG, WATCH), on its column's inner edge
     var placed = [];
+    g.font = LF; g.fillStyle = C.teal; g.textBaseline = 'top';
+    (D.labs || []).forEach(function (l) {
+      var t = l.t.split('').join('\u200a'), tw0 = Math.ceil(g.measureText(t).width), LX = ox + k0 * 8 * l.x, LY = oy + k0 * 10 * l.y, X0 = l.sd > 0 ? LX : LX - tw0;
+      g.fillText(t, X0, LY); placed.push({ X: X0, Y: LY, W: tw0, H: 30 });
+    });
+    g.textBaseline = 'middle'; g.font = NF;
     function hits(bx) { return rects.concat(placed).some(function (q) { var X = q.dx != null ? q.dx : q.X, Y = q.dy != null ? q.dy : q.Y, W = q.dw != null ? q.dw : q.W, H = q.dh != null ? q.dh : q.H; return bx.X < X + W && bx.X + bx.W > X && bx.Y < Y + H && bx.Y + bx.H > Y; }) || bx.X < x + 8 || bx.Y < sy + 8 || bx.X + bx.W > x + w - 8 || bx.Y + bx.H > sy + sh - 8; }
     // one number a piece: the two shoes of a pair share theirs, beside the pair as a whole
-    var one = {}; rects.forEach(function (q) { var u = one[q.id]; if (!u) { one[q.id] = { id: q.id, dx: q.dx, dy: q.dy, dw: q.dw, dh: q.dh }; return; }
+    var one = {}; rects.forEach(function (q) { var u = one[q.id]; if (!u) { one[q.id] = { id: q.id, dx: q.dx, dy: q.dy, dw: q.dw, dh: q.dh, col: q.p.col || 0, cx: q.p.cx || 0 }; return; }
       var x1 = Math.max(u.dx + u.dw, q.dx + q.dw), y1 = Math.max(u.dy + u.dh, q.dy + q.dh); u.dx = Math.min(u.dx, q.dx); u.dy = Math.min(u.dy, q.dy); u.dw = x1 - u.dx; u.dh = y1 - u.dy; });
     Object.keys(one).map(function (k) { return one[k]; }).sort(function (p0, q0) { return NUM[p0.id] - NUM[q0.id]; }).forEach(function (q) {
       var k = NUM[q.id]; if (!k) return;
@@ -5774,6 +5781,9 @@
       // is left to the numbers of what is worn on the body
       var near = function (sd) { return rects.some(function (r) { if (r.id === q.id || r.dy >= q.dy + q.dh || r.dy + r.dh <= q.dy) return false; var d = sd < 0 ? q.dx - (r.dx + r.dw) : r.dx - (q.dx + q.dw); return d > -8 && d < 260; }); };
       if (near(-1) && !near(1)) c = [c[2], c[3], c[4], c[5], c[0], c[1]];
+      // a piece in a side column: its number on the column's outer edge, so the numbers of a column line up
+      if (q.col) { var CX = ox + k0 * 8 * q.cx; if (q.col > 0) CX = Math.min(CX, q.dx + q.dw + 84); else CX = Math.max(CX, q.dx - 84);   // never far from a narrow piece under a wide one
+        c.unshift({ X: q.col > 0 ? CX + gp : CX - gp - tw, Y: q.dy + q.dh / 2 - th / 2, W: tw, H: th }); }
       // a piece worn over another (a chain, a body bag): out past whatever it lies on, left then right, level with it
       for (var aj = 1; aj <= 4; aj++) c.push({ X: q.dx + aj * (tw + 10), Y: q.dy - th - gp, W: tw, H: th });   // several chains: their numbers in a row over the neck
       // level with it first, then a line up or down, so several chains stack their numbers in the one gap beside the cloth
