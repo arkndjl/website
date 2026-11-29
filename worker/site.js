@@ -203,12 +203,14 @@ async function posts(url, request, env) {
 //   GET  /api/fits                         -> {"rows": [{"k", "v", "p", "s", "t", "n"}]}: k = the outfit's ids, v = 1 check / 0 X,
 //                                             p = its seven rule scores, s = its score when rated, t = ms, n = 1 for Noah's
 //   POST /api/fits {key | id, k, v, p, s}  -> {"n"}; v null takes a vote back
+// Stars (Noah, Nov 29): the outfits he saves for *OUTFITS. Only his key can star; a star on an outfit he hasn't rated also
+// records a check. GET adds "stars": [{"k", "t"}]; POST {key, k, star: true | false, p, s} stars or unstars.
 const FIT_KEY_SHA = "cae24fd5e1fb1d9d23be3e0fee7f400a75bbbfb7f0e4029f4b922a84d58e3795";
 const FIT_K = /^[A-Za-z0-9_-]{1,24}(,[A-Za-z0-9_-]{1,24}){2,9}$/;
 
 async function fits(url, request, env) {
   const stub = env.POSTS.get(env.POSTS.idFromName("fits"));
-  if (request.method === "GET") return json({ rows: await stub.fitRows() }, 200, { "cache-control": "public, max-age=30", "access-control-allow-origin": "*" });
+  if (request.method === "GET") return json({ rows: await stub.fitRows(), stars: await stub.fitStars() }, 200, { "cache-control": "public, max-age=30", "access-control-allow-origin": "*" });
   if (request.method !== "POST") return json({ error: "method" }, 405, { allow: "GET, POST" });
   const origin = request.headers.get("origin");
   let originHost = "";
@@ -228,6 +230,11 @@ async function fits(url, request, env) {
   }
   const k = String(b.k || "");
   if (!FIT_K.test(k)) return json({ error: "k" }, 400);
+  if (b.star !== undefined) {
+    if (who !== "noah") return json({ error: "key" }, 403);
+    const p0 = Array.isArray(b.p) ? b.p.slice(0, 12).map((x) => Math.round(Math.max(0, Math.min(1, +x || 0)) * 1000) / 1000) : [];
+    return json(await stub.fitStar(k, !!b.star, JSON.stringify(p0), Math.round(Math.max(0, Math.min(100, +b.s || 0)) * 10) / 10, Date.now()));
+  }
   const v = b.v === null ? null : b.v ? 1 : 0;
   const p = Array.isArray(b.p) ? b.p.slice(0, 12).map((x) => Math.round(Math.max(0, Math.min(1, +x || 0)) * 1000) / 1000) : [];
   const sc = Math.round(Math.max(0, Math.min(100, +b.s || 0)) * 10) / 10;
@@ -246,6 +253,7 @@ export class PostStats extends DurableObject {
     this.sql.exec(`CREATE INDEX IF NOT EXISTS favs_slug ON favs (slug)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS fits (who TEXT NOT NULL, k TEXT NOT NULL, v INTEGER NOT NULL, p TEXT NOT NULL, s REAL NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (who, k))`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS fitclicks (ip TEXT NOT NULL, t INTEGER NOT NULL)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS fitstars (k TEXT PRIMARY KEY, t INTEGER NOT NULL)`);
   }
 
   // outfit ratings (/api/fits), kept in their own instance (idFromName "fits"); visitor ids are never sent back out
@@ -263,6 +271,15 @@ export class PostStats extends DurableObject {
     if (v === null) this.sql.exec(`DELETE FROM fits WHERE who = ? AND k = ?`, who, k);
     else this.sql.exec(`INSERT INTO fits (who, k, v, p, s, t) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(who, k) DO UPDATE SET v = excluded.v, p = excluded.p, s = excluded.s, t = excluded.t`, who, k, v, p, s, now);
     return { n: this.fitCount() };
+  }
+
+  fitStars() { return this.sql.exec(`SELECT k, t FROM fitstars ORDER BY t DESC`).toArray().map((r) => ({ k: r.k, t: r.t })); }
+
+  fitStar(k, on, p, s, now) {
+    if (!on) { this.sql.exec(`DELETE FROM fitstars WHERE k = ?`, k); return { star: false }; }
+    this.sql.exec(`INSERT INTO fitstars (k, t) VALUES (?, ?) ON CONFLICT(k) DO NOTHING`, k, now);
+    this.sql.exec(`INSERT INTO fits (who, k, v, p, s, t) VALUES ('noah', ?, 1, ?, ?, ?) ON CONFLICT(who, k) DO NOTHING`, k, p, s, now);
+    return { star: true };
   }
 
   fitCount() { return this.sql.exec(`SELECT COUNT(*) AS c FROM fits`).toArray()[0].c; }
