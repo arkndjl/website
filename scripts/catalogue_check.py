@@ -14,6 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOLE, BLEED, MIN_PX, SPECK = .004, .05, 300, .02
 # real gaps, checked by eye Nov 29 2026
 OPEN = {
+    'vivienne-westwood-mini-bas-relief-chain-bracelet-platinum-crystal.webp',
     'jewels-for-men-round-diamond-sterling-stud-0-11-ct-single.webp', 'rimowa-original-cross-body-bag-black-aluminium-sold-out.webp',
     'rimowa-original-cross-body-bag-silver-aluminium-sold-out.webp', 'cote-ciel-hyco-m-smooth-black.webp',
     'john-hardy-curb-chain-bracelet-sterling-11-mm.webp',
