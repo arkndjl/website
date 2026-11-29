@@ -1,5 +1,5 @@
 {{- /* One WAVE panel (content/arkndjl-wave.md, inside {{< arkndjlwave >}}'s tabs), from data/wave.json:
-       {{< wavepanel p="collections|new in|headlines|sales|knicks|mets|bands|collabs|staples|merch|shows|screen|tickets|promos|brands" tab="<tab name>" >}}.
+       {{< wavepanel p="arkcatalog|collections|new in|headlines|sales|knicks|mets|bands|collabs|staples|merch|shows|screen|tickets|promos|brands" tab="<tab name>" >}}.
        Cards and rows carry data-who so the logo strip can filter them. Table notes live in th titles / the status bar hover. */ -}}
 {{- $lg := printf "/img/px/wave-logos.svg?v=%s#px-wv-" (substr (readFile "static/img/px/wave-logos.svg" | md5) 0 8) -}}
 {{- $w := site.Data.wave | default dict -}}
@@ -9,7 +9,31 @@
 {{- range $w.suggested }}{{ $names = merge $names (dict .id .name) }}{{ end -}}
 {{- $btn := `<span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>` | safeHTML -}}
 {{- $blocks := `<span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>` | safeHTML -}}
-{{- if eq $p "collections" }}
+{{- if eq $p "arkcatalog" }}
+{{- /* ARKCATALOG: Noah's own picks, data/arkcatalog.json (one row a piece; images in static/img/arkcatalog/). Category chips show a subset. */ -}}
+{{- $c := site.Data.arkcatalog | default dict -}}
+{{- $rows := sort ($c.items | default slice) "d" "desc" -}}
+{{- $cats := slice }}{{ range $rows }}{{ with .cat }}{{ if not (in $cats .) }}{{ $cats = $cats | append . }}{{ end }}{{ end }}{{ end -}}
+<div class="win" data-tab="{{ $tab }}" data-wv-cat>
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-brush"/></svg>arkcatalog.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btn }}</div>
+  <div class="wv-body">
+    {{- if gt (len $cats) 1 }}
+    <div class="wv-bar" role="group" aria-label="category"><span class="wv-chips"><button type="button" aria-pressed="true" data-k="">all</button>{{ range $cats }}<button type="button" aria-pressed="false" data-k="{{ . }}">{{ . }}</button>{{ end }}</span></div>
+    {{- end }}
+    <div class="wv-grid">
+    {{- range $rows }}
+    {{- $img := cond (hasPrefix .img "http") .img (printf "/img/arkcatalog/%s" .img) }}
+    {{- if .u }}<a class="wv-c wv-ac" href="{{ .u }}" target="_blank" rel="noopener"{{ else }}<div class="wv-c wv-ac"{{ end }} data-cat="{{ .cat }}" title="{{ .name }}{{ with .brand }} · {{ . }}{{ end }}">
+      <span class="wv-c__i"><img src="{{ $img }}" alt="{{ .name }}" width="360" height="450" loading="lazy" decoding="async"></span>
+      <span class="wv-c__b">{{ with .brand }}<span class="wv-c__w"><i>{{ . }}</i></span>{{ end }}<span class="wv-c__t">{{ .name }}</span>{{ with .cat }}<span class="wv-c__s"><i>{{ . }}</i></span>{{ end }}</span>
+    {{ if .u }}</a>{{ else }}</div>{{ end }}
+    {{- end }}
+    </div>
+    {{- if not $rows }}<p class="wv-empty">--</p>{{ end }}
+  </div>
+  <div class="win__status" title="data/arkcatalog.json"><span data-wv-count>{{ len $rows }} pieces</span>{{ with $cats }}<span>{{ len . }} categories</span>{{ end }}{{ $blocks }}</div>
+</div>
+{{- else if eq $p "collections" }}
 {{- $rows := $w.showcases | default slice -}}
 <div class="win" data-tab="{{ $tab }}">
   <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-brush"/></svg>collections.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btn }}</div>
