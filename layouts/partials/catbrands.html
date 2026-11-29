@@ -1,0 +1,22 @@
+{{- /* Brand logo grid for CREED: (dict "list" "brands") or (dict "list" "anti"). Rows from data/catalogue_brands.json
+       (n name, s slug, u link, w / h pixel size), logos static/img/px/brands/<slug>.png written by scripts/catalogue_brands.py,
+       drawn at 2x. No title or box: the CREED section supplies both. */ -}}
+{{- $L := index (site.Data.catalogue_brands | default dict) .list -}}
+{{- with $L }}
+{{- if not ($.Page.Scratch.Get "catbrandsCSS") }}{{ $.Page.Scratch.Set "catbrandsCSS" true }}
+<style>
+.cbr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.cbr li{margin:0;padding:0;min-width:0}.cbr li::before,.cbr a::after{content:none!important;display:none}
+.cbr a{display:flex;align-items:center;justify-content:center;height:72px;padding:6px;border:1px solid #1d1830;background:#05040a;text-decoration:none}
+.cbr a:hover,.cbr a:focus-visible{border-color:#7fffd4}
+.cbr--anti a{height:124px}
+.cbr img{display:block;max-width:100%;height:auto;margin:0;border:0;image-rendering:pixelated}
+@media (max-width:640px){.cbr{grid-template-columns:repeat(2,minmax(0,1fr))}.cbr a{height:60px}.cbr--anti a{height:100px}}
+</style>
+{{- end }}
+<ul class="cbr{{ if eq $.list "anti" }} cbr--anti{{ end }}">
+{{- range . }}
+  <li><a href="{{ .u }}" rel="noopener" target="_blank" title="{{ .n }}"><img src="{{ printf "img/px/brands/%s.png" .s | relURL }}" width="{{ mul .w 2 }}" height="{{ mul .h 2 }}" alt="{{ .n }}" loading="lazy"></a></li>
+{{- end }}
+</ul>
+{{- end }}
