@@ -36,7 +36,7 @@
 .ac-f button,.ac-f select{flex:none;font:inherit;font-size:12px;line-height:1;padding:6px 8px;min-height:30px;background:var(--ac-bg);color:#9a8cc4;border:1px solid var(--ac-line);border-radius:0;cursor:pointer}
 .ac-f select{max-width:12rem;appearance:none;-webkit-appearance:none;padding-right:20px;background-image:linear-gradient(45deg,transparent 50%,#9a8cc4 50%),linear-gradient(-45deg,transparent 50%,#9a8cc4 50%);background-size:4px 4px;background-position:calc(100% - 10px) 50%,calc(100% - 6px) 50%;background-repeat:no-repeat}
 .ac-f button:hover,.ac-f select:hover{color:#f4f2ff;border-color:#4a3b6b}
-.ac-f button[aria-pressed="true"],.ac-f select.on{color:#07060b;background:var(--ac-a);border-color:var(--ac-a)}
+.ac-f button[aria-pressed="true"],.ac-f select.on{color:#07060b;background:#c8c7ff;border-color:#c8c7ff}
 .ac-f [data-ac-reset]{margin-left:auto;color:#5d5378}
 .ac-f [data-ac-reset][hidden]{display:none}
 .ac-g.is-f .ac-t{grid-row:auto/span 2!important;grid-column:auto/span 2!important}
@@ -73,7 +73,7 @@
   {{- $nm := printf "%s %s" (.brand | default "") .name | strings.TrimSpace }}
   {{- $pos := cond (isset . "r") (printf "grid-row:%v/span %v;grid-column:%v/span %v" .r (.h | default 2) .c (.w | default 2)) (printf "grid-row:span %v;grid-column:span %v" (.h | default 2) (.w | default 2)) }}
   {{- $off := 0 }}{{ if and .was .price (gt .was .price) }}{{ $off = math.Round (mul 100 (sub 1 (div (float .price) .was))) }}{{ end }}
-    <a class="ac-t" style="{{ $pos | safeCSS }}" data-q="{{ lower (printf "%s %s %s %s" (.brand | default "") .name (.type | default "") (index $TL (.type | default "") | default "")) }}" data-type="{{ .type }}" data-p="{{ .price | default 0 }}" data-off="{{ $off }}" data-sale="{{ cond (isset . "tbd") "tbd" (cond (gt $off 0) "sale" "full") }}" data-b="{{ .brand }}" data-g="{{ .grp }}" href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async"><span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ .name }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ if .tbd }}<span class="ac-pr">TBD</span>{{ end }}{{ end }}</span></a>
+    <a class="ac-t" style="{{ $pos | safeCSS }}" data-q="{{ lower (printf "%s %s %s %s" (.brand | default "") .name (.type | default "") (index $TL (.type | default "") | default "")) }}" data-type="{{ .type }}" data-p="{{ .price | default 0 }}" data-off="{{ $off }}" data-sale="{{ cond (isset . "tbd") "tbd" (cond (gt $off 0) "sale" "full") }}" data-b="{{ .brand }}" data-g="{{ .grp }}" href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async"><span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ .name }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ with .pt }}<span class="ac-pr">{{ . }}</span>{{ else }}{{ if .tbd }}<span class="ac-pr">TBD</span>{{ end }}{{ end }}{{ end }}</span></a>
   {{- end }}
   </div>
   <p class="ac-none">--</p>
