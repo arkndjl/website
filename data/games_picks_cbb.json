@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-11-29T23:15:44Z",
+ "asof": "2026-11-29T23:19:30Z",
  "recenter": {
-  "2026-11-29": 1.41,
-  "2026-11-30": 1.39
+  "2026-11-29": 1.4,
+  "2026-11-30": 1.44
  },
  "monitor": {
   "clocks": {
@@ -1831,7 +1831,7 @@
  },
  "model": {
   "asof": "2026-11-29T23:13:13Z",
-  "ageH": 0.0,
+  "ageH": 0.1,
   "stale": false
  },
  "picks": [],
@@ -1855,6 +1855,22 @@
    "tm": 143.1
   },
   {
+   "id": "401919034",
+   "sport": "cbb",
+   "kick": "2026-12-01T00:30:00Z",
+   "home": "Wichita State",
+   "away": "Southeast Missouri State",
+   "mk": "total",
+   "side": "over",
+   "line": 143.5,
+   "price": -274.0,
+   "edge": 8.1,
+   "x": 7.0,
+   "why": "no edge at -274",
+   "m": 24.5,
+   "tm": 151.6
+  },
+  {
    "id": "401925881",
    "sport": "cbb",
    "kick": "2026-12-01T01:00:00Z",
@@ -1869,22 +1885,6 @@
    "why": "edge under 5 (line: 4-9)",
    "m": -9.2,
    "tm": 143.9
-  },
-  {
-   "id": "401919034",
-   "sport": "cbb",
-   "kick": "2026-12-01T00:30:00Z",
-   "home": "Wichita State",
-   "away": "Southeast Missouri State",
-   "mk": "spread",
-   "side": "home",
-   "line": 19.5,
-   "price": -131.0,
-   "edge": 5.0,
-   "x": 5.5,
-   "why": "edge under 5.5 (inj: none)",
-   "m": 24.5,
-   "tm": 151.6
   },
   {
    "id": "401920687",
@@ -1943,7 +1943,7 @@
    "mk": "total",
    "side": "over",
    "line": 136.5,
-   "price": -110,
+   "price": -116.0,
    "edge": 3.1,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
@@ -1991,7 +1991,7 @@
    "mk": "total",
    "side": "over",
    "line": 151.5,
-   "price": -110,
+   "price": -109.0,
    "edge": 2.8,
    "x": 7.0,
    "why": "edge under 7",
@@ -2007,12 +2007,28 @@
    "mk": "total",
    "side": "over",
    "line": 140.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.0,
    "x": 7.0,
    "why": "edge under 7",
    "m": 7.2,
    "tm": 142.5
+  },
+  {
+   "id": "401925830",
+   "sport": "cbb",
+   "kick": "2026-11-29T23:30:00Z",
+   "home": "Drake",
+   "away": "North Texas",
+   "mk": "total",
+   "side": "under",
+   "line": 141.5,
+   "price": -121.0,
+   "edge": 1.1,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: under)",
+   "m": -1.4,
+   "tm": 140.4
   },
   {
    "id": "401924954",
@@ -2023,37 +2039,21 @@
    "mk": "total",
    "side": "over",
    "line": 136.5,
-   "price": -110,
+   "price": -105.0,
    "edge": 0.8,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
    "m": 14.6,
    "tm": 137.3
-  },
-  {
-   "id": "401925830",
-   "sport": "cbb",
-   "kick": "2026-11-29T23:30:00Z",
-   "home": "Drake",
-   "away": "North Texas",
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -126.0,
-   "edge": 0.1,
-   "x": 4.0,
-   "why": "edge under 4 (venue: neutral)",
-   "m": -1.4,
-   "tm": 140.4
   }
  ],
  "games": {
   "401925830": {
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -126.0,
-   "edge": 0.1,
+   "mk": "total",
+   "side": "under",
+   "line": 141.5,
+   "price": -121.0,
+   "edge": 1.1,
    "ev": null,
    "units": 0.0,
    "home": "Drake",
@@ -2109,11 +2109,11 @@
    "state": "under"
   },
   "401919034": {
-   "mk": "spread",
-   "side": "home",
-   "line": 19.5,
-   "price": -131.0,
-   "edge": 5.0,
+   "mk": "total",
+   "side": "over",
+   "line": 143.5,
+   "price": -274.0,
+   "edge": 8.1,
    "ev": null,
    "units": 0.0,
    "home": "Wichita State",
@@ -2148,7 +2148,7 @@
    "mk": "total",
    "side": "over",
    "line": 151.5,
-   "price": -110,
+   "price": -109.0,
    "edge": 2.8,
    "ev": null,
    "units": 0.0,
@@ -2160,7 +2160,7 @@
    "mk": "total",
    "side": "over",
    "line": 136.5,
-   "price": -110,
+   "price": -105.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -2172,7 +2172,7 @@
    "mk": "total",
    "side": "over",
    "line": 140.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2196,7 +2196,7 @@
    "mk": "total",
    "side": "over",
    "line": 136.5,
-   "price": -110,
+   "price": -116.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -2257,16 +2257,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 30712,
+  "snapshots": 30718,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 737,
-    "clvRet": 0.0189,
-    "clvT": 2.05,
+    "clvN": 739,
+    "clvRet": 0.0187,
+    "clvT": 2.04,
     "clv": 1.27,
-    "beat": 0.436,
-    "still": 0.232
+    "beat": 0.434,
+    "still": 0.234
    },
    {
     "when": "6-24h",
@@ -21151,7 +21151,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-29T23:15:44Z",
+ "checked": "2026-11-29T23:19:30Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
