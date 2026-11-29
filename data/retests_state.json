@@ -1,9 +1,9 @@
 {
 "asof":"2026-11-29",
-"n":123,
+"n":125,
 "count":{
 "watching":1,
-"waiting":118,
+"waiting":120,
 "shipped":4
 },
 "next":[
@@ -635,6 +635,24 @@
 "state":"waiting"
 },
 {
+"key":"builder_extend_short",
+"t":"Pro team builder: Extend (short term) from a one-season read, shipped on Noah's call Nov 29 though it tied last season carried forward; the retest checks it still earns its place",
+"sp":[
+"NFL",
+"NBA",
+"NHL"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 29: the one-season read tied last season carried forward (NFL .627 vs .624 t .42, NBA .714 vs .711 t .40, NHL .631 vs .627 t .53)",
+"trigger":"one more full season in each payroll panel",
+"gate":"short_long.py one_vs_carry: t >= 2 and most seasons",
+"due":"2027-03-16",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"builder_old_nfl",
 "t":"Pro team builder: players 34 and over called Let walk / Trade in place of the read (NFL; Calais Campbell, 40, read Extend)",
 "sp":[
@@ -647,6 +665,24 @@
 "was":"Nov 29: on 94 NFL rows 34 and over, 28% beat the line; the read was right 61.7%, calling all of them Let walk / Trade 72.3%, t 1.73, 4 of 5 seasons (NHL t .64, NBA t -1.21)",
 "trigger":"the 2026 season in the NFL payroll panel (more rows 34 and over with three seasons seen)",
 "gate":"old_ages.py: the 34+ rule beats the read on those rows, paired t >= 2 and most seasons",
+"due":"2027-03-16",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"builder_age_pos",
+"t":"Pro team builder: the verdict projection's age curve by position group (age group x position) in place of age group alone",
+"sp":[
+"NFL",
+"NBA",
+"NHL"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 29: right calls NFL .591 to .560 (t -3.76), NBA .679 to .675 (t -.67), NHL .622 to .625 (t .41)",
+"trigger":"one more full season in each payroll panel (more rows in each age x position cell)",
+"gate":"short_long.py pos_vs_read: t >= 2 and most seasons",
 "due":"2027-03-16",
 "est":0,
 "state":"waiting"
