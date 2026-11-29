@@ -2337,7 +2337,9 @@
     var logo = await loadImg(d.logo), LS = 360, lx = x, ly = y - 60;
     g.fillStyle = C.face; g.fillRect(lx, ly, LS, LS); bevel(g, lx, ly, LS, LS, true, 6);
     g.fillStyle = C.dark; g.fillRect(lx + 12, ly + 12, LS - 24, LS - 24);
-    if (logo) { var lr = Math.min(272 / logo.width, 272 / logo.height), lw = logo.width * lr, lh = logo.height * lr; drawLogo(g, logo, lx + (LS - lw) / 2, ly + (LS - lh) / 2, lw, lh); }
+    // a national team's flag is the site's pixel flag: scaled by a whole number with hard edges (a crest stays smooth)
+    if (logo && /\/img\/flags\//.test(d.logo || '')) { var fk = Math.max(1, Math.floor(Math.min(288 / logo.width, 288 / logo.height))), fw = logo.width * fk, fh = logo.height * fk, fsm = g.imageSmoothingEnabled; g.imageSmoothingEnabled = false; g.drawImage(logo, Math.round(lx + (LS - fw) / 2), Math.round(ly + (LS - fh) / 2), fw, fh); g.imageSmoothingEnabled = fsm; }
+    else if (logo) { var lr = Math.min(272 / logo.width, 272 / logo.height), lw = logo.width * lr, lh = logo.height * lr; drawLogo(g, logo, lx + (LS - lw) / 2, ly + (LS - lh) / 2, lw, lh); }
     else { g.font = '96px ' + FONT; g.fillStyle = C.lilac; g.textAlign = 'center'; g.fillText(String(d.short).slice(0, 4).toUpperCase(), lx + LS / 2, ly + LS / 2); g.textAlign = 'left'; }
     var tx = x + LS + 40, pw = 350, ph = 290, tw = w - LS - 40 - pw - 36;
     var rkGood = d.N > 1 ? Math.round(100 * (d.N - d.rk) / (d.N - 1)) : null, rkCol = tierCol(rkGood) || C.teal;
@@ -2539,7 +2541,9 @@
   async function buildGame(win, btn) {
     var card = btn.closest('[data-gfx-one]'); if (!card) return null;
     var d = unent(JSON.parse(card.getAttribute('data-gfx-one')));
-    var F = await frame(2160, 2700, d.lg + ' :: ' + d.a.n + ' at ' + d.h.n, win.getAttribute('data-gfx-date') || d.date);
+    // a window that covers several days (soccer: "sun nov 29, mon nov 30, ...") stamps the card with the game's own day
+    var gst = win.getAttribute('data-gfx-date') || d.date; if (d.date && String(gst).split(',').length > 2) gst = d.date;
+    var F = await frame(2160, 2700, d.lg + ' :: ' + d.a.n + ' at ' + d.h.n, gst);
     var g = F.g, x = F.x, y = F.y, w = F.w, gap = 24, pad = 40;
     // the two sides: logo, ARK rank, name, record; "at" between
     var th = 700, half = (w - gap) / 2, logos = [await loadImg(d.a.l), await loadImg(d.h.l)];
@@ -4767,7 +4771,7 @@
     var dTxt = new Date(day + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
     var F = await frame(2160, 2700, 'ARKLIST :: ' + (SP[sport] || sport) + ' :: ' + dTxt, '', 'arkndjl.net/arklist#performances');
     var g = F.g, n = rows.length, cols = n > 7 ? 2 : 1, rn = Math.ceil(n / cols), gap = 20;
-    var tw = (F.w - (cols - 1) * gap) / cols, th = Math.min(cols === 1 ? 640 : 420, (F.h - (rn - 1) * gap) / rn);
+    var tw = (F.w - (cols - 1) * gap) / cols, th = Math.min(cols === 1 ? 800 : 420, (F.h - (rn - 1) * gap) / rn);   // one to three players: the tiles grow to fill the card
     var y0 = F.y + Math.max(0, (F.h - (rn * th + (rn - 1) * gap)) / 2);
     for (var i = 0; i < n; i++) {
       var o = rows[i], p = o.p, gm = o.g, tx = F.x + (i % cols) * (tw + gap), ty = y0 + Math.floor(i / cols) * (th + gap), pad = Math.round(th * 0.07);
