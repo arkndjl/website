@@ -21,11 +21,11 @@ OUT = os.path.join(ROOT, 'data', 'arkcatalog.json')
 IMG = os.path.join(ROOT, 'static', 'img', 'arkcatalog')
 SRC = '/mnt/project-files/wardrobe/catalog.json'
 
-CAT = {'shoes': 'shoes', 'cap': 'accessories', 'hat': 'accessories', 'sleeves': 'accessories', 'ring': 'accessories', 'necklace': 'accessories', 'bag': 'accessories', 'belt': 'accessories', 'wallet': 'accessories', 'small': 'accessories', 'slippers': 'shoes', 'slides': 'shoes', 'sunglasses': 'accessories', 'pendant': 'accessories', 'bracelet': 'accessories',
+CAT = {'shoes': 'shoes', 'cap': 'accessories', 'hat': 'accessories', 'sleeves': 'accessories', 'ring': 'accessories', 'necklace': 'accessories', 'bag': 'accessories', 'belt': 'accessories', 'wallet': 'accessories', 'small': 'accessories', 'slippers': 'shoes', 'slides': 'shoes', 'sunglasses': 'accessories', 'pendant': 'accessories', 'bracelet': 'accessories', 'earrings': 'accessories',
        'cologne': 'products', 'fragrance': 'products', 'tech': 'products', 'decor': 'other', 'furniture': 'other', 'lamp': 'other', 'music': 'products'}   # page categories; the rest are clothes
 TYPE = {'tee': 'top', 'longsleeve': 'top', 'jersey': 'top', 'shirt': 'top', 'hoodie': 'top', 'sweater': 'top', 'jacket': 'outer', 'coat': 'outer',
         'pants': 'bottom', 'shorts': 'bottom', 'sweatpants': 'bottom', 'jeans': 'bottom', 'shoes': 'shoes', 'cap': 'cap', 'hat': 'cap',
-        'ring': 'jewelry', 'necklace': 'jewelry', 'bracelet': 'jewelry', 'pendant': 'jewelry', 'cologne': 'fragrance', 'fragrance': 'fragrance',
+        'ring': 'jewelry', 'necklace': 'jewelry', 'bracelet': 'jewelry', 'pendant': 'jewelry', 'earrings': 'jewelry', 'cologne': 'fragrance', 'fragrance': 'fragrance',
         'tech': 'tech', 'decor': 'home', 'furniture': 'home', 'lamp': 'home', 'music': 'music'}
 
 
@@ -78,7 +78,7 @@ def cutout(path):
 # tile shape options by category: (cols, rows) on a 6-column grid. pack() picks one per item so the grid has no holes.
 VAR = {'jacket': [(3, 3), (4, 3), (3, 2), (4, 2)], 'hoodie': [(3, 3), (4, 3), (3, 2)],
        'sweatpants': [(2, 3), (2, 4), (3, 3)], 'sleeves': [(2, 3), (2, 2), (3, 2)],
-       'shoes': [(3, 2), (4, 2), (2, 2)], 'ring': [(2, 2), (3, 2), (2, 3)], 'cap': [(2, 2), (3, 2), (2, 3)],
+       'shoes': [(3, 2), (4, 2), (2, 2)], 'ring': [(2, 2), (3, 2), (2, 3)], 'earrings': [(2, 2), (3, 2)], 'cap': [(2, 2), (3, 2), (2, 3)],
        'jeans': [(2, 3), (2, 4), (3, 3)], 'bag': [(3, 2), (4, 2), (2, 2), (2, 3)],
        'small': [(2, 2), (2, 3), (3, 2)],
        'necklace': [(2, 3), (2, 4)], 'bracelet': [(3, 2), (2, 2)], 'tech': [(2, 2), (3, 2), (2, 3)],
@@ -154,9 +154,10 @@ def build(src):
         if thin: r['thin'] = 1
         if isinstance(i.get('price'), str):   # a price in another currency ("€130"): shown as written, no dollar filters
             r['pt'] = i['price']
+            if isinstance(i.get('was'), str): r['ptw'] = i['was']   # the price before a sale, as written
         elif i.get('price') is not None: r['price'] = i['price']
         else: r['tbd'] = 1   # price not checked yet: the tag reads TBD
-        if i.get('was'): r['was'] = i['was']
+        if isinstance(i.get('was'), (int, float)) and 'price' in r: r['was'] = i['was']
         rows.append(r)
     order = sorted(groups.values(), key=lambda g: -g['k'])   # newest wave first, wish list last
     placed = pack([dict(r, cat=r['shape']) for r in rows])   # catalog order, a small look-ahead to fill holes
@@ -167,7 +168,7 @@ def build(src):
         if gr is not None: r.update(r=gr + 1, c=gc + 1)
         rows.append(r)
     for g in order: g.pop('k')
-    out = {'about': 'ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, price / was = store price and the price before a sale (pt = a price as written in another currency; tbd = 1: price not checked yet), grp = shelf (wave-N, cC-wave-N for later cycles, added, wish-list), o = catalog order; thin = 1: a thin piece (chain, clear acrylic) whose cut covers under 15% of its box; r / c = grid row / column (1-based, 6 columns), w x h = span in cells.',
+    out = {'about': 'ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, price / was = store price and the price before a sale (pt / ptw = a price and its pre-sale price as written in another currency; tbd = 1: price not checked yet), grp = shelf (wave-N, cC-wave-N for later cycles, added, wish-list), o = catalog order; thin = 1: a thin piece (chain, clear acrylic) whose cut covers under 15% of its box; r / c = grid row / column (1-based, 6 columns), w x h = span in cells.',
            'asof': d.get('updated'), 'groups': order, 'items': rows}
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, indent=1)
     open(OUT, 'a').write('\n')
