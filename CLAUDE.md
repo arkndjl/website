@@ -95,6 +95,10 @@
   (one outer layer). `scripts/outfits_fit.py` (process-refresh.yml) refits the seven weights on his votes (visitors at .3), shrunk
   to the hand weights; ships at 40 of his votes (10 each way) when held-out log loss beats the hand weights at t <= -2, and the line
   when its held-out accuracy holds; `data/outfits_fit.json`, retest `outfits_weights`. Shuffle skips outfits Noah gave an X.
+- Piece types (Noah, Nov 29): every wearable piece is tagged by rules (cat, aes = street / fan / heritage / band / lux / basic, team,
+  formality 1-3; `tag()` in outfits_fit.py -> `data/outfits_tags.json`). Type pairs (cat x cat, aes x aes, same team / two teams,
+  formality spread) enter as ridge terms on top of the colour score; they ship at 60 of Noah's votes when held-out log loss beats
+  colour alone at t <= -2 (`types` in data/outfits_fit.json, top and bottom pairs with lift), retest `outfits_types`.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
