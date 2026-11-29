@@ -79,7 +79,7 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, size, size);
     ctx.setTransform(s, 0, 0, -s, size / 2 - s * g.cx, size / 2 + s * g.cy);
     ctx.lineJoin = 'round'; ctx.lineWidth = g.stroke * 2.4; ctx.strokeStyle = 'rgb(' + col.join(',') + ')'; ctx.stroke(path);
-    ctx.fillStyle = '#4a3b6b'; ctx.fill(path);
+    ctx.fillStyle = '#5b46c2'; ctx.fill(path);
     link.href = c.toDataURL('image/png');
   }
   function start() { if (timer === null) timer = setInterval(function () { draw(Date.now()); }, 125); }

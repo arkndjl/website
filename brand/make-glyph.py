@@ -21,16 +21,17 @@ cx, cy = (xmin + xmax) / 2, (ymin + ymax) / 2
 side = max(xmax - xmin, ymax - ymin) * 1.12          # square box with 6% padding each side
 vb = '%.1f %.1f %.1f %.1f' % (cx - side / 2, -(cy + side / 2), side, side)
 LILAC, PURPLE, TEAL, STROKE = '#c8c7ff', '#4a3b6b', '#7fffd4', side * 0.045
+IRIS = '#5b46c2'   # favicon glyph fill (Noah, Nov 29: iris, not the page purple)
 
 (root / 'static/favicon.svg').write_text(
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">'
-    f'<path transform="scale(1,-1)" fill="{PURPLE}" stroke="{TEAL}" stroke-width="{STROKE * 2.4:.1f}" '
+    f'<path transform="scale(1,-1)" fill="{IRIS}" stroke="{TEAL}" stroke-width="{STROKE * 2.4:.1f}" '
     f'stroke-linejoin="round" paint-order="stroke" d="{d}"/></svg>\n')
 # raster page: the X logo (purple glyph, teal outline) on transparent; #solid puts it on lilac for iOS
 (root / 'brand/favicon.html').write_text(
     '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}'
     'svg{display:block;width:100vw;height:100vh}body.solid{background:' + LILAC + '}</style></head>'
-    f'<body><svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"><path transform="scale(1,-1)" fill="{PURPLE}" '
+    f'<body><svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"><path transform="scale(1,-1)" fill="{IRIS}" '
     f'stroke="{TEAL}" stroke-width="{STROKE * 2.4:.1f}" paint-order="stroke" stroke-linejoin="round" d="{d}"/></svg>'
     '<script>if(location.hash==="#solid")document.body.classList.add("solid")</script></body></html>\n')
 exports = root / 'brand/exports'; exports.mkdir(exist_ok=True)
