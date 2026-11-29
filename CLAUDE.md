@@ -115,7 +115,7 @@
   card has his star (key only): unstarring takes it out of *OUTFITS and keeps his check; it stays dimmed until the list is drawn again.
 - Outfit layout (Noah, Nov 29): one layout for SHUFFLE, *OUTFITS and the card (`layout()` / `cm()` in arkndjlfits.html), at true size:
   each kind has a real measure (top length, pants length, shoe pair width, cap width), worn order down the middle (pants under the top's
-  hem, shoes over the pants' hem), the jacket behind the top shifted left, bags and jewelry beside it (jewelry larger than life, big enough
+  hem, shoes over the pants' hem), the jacket left of the top with only its edge behind it, bags and jewelry beside it (jewelry larger than life, big enough
   to see the detail). A photo of one shoe is drawn twice, one under each leg, toes out (`toe` from `read()`); photos that already show a pair are
   listed in `PAIR` (a new pair photo goes there).
 - CREED tab (Noah, Nov 29; `#creed`, `arkndjlcreed.html` before `arkndjlfits` in content/arkndjl-catalog.md, button in arkndjlfits): philosophy in Noah's own words only
