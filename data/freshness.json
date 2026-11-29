@@ -41,7 +41,7 @@
   "models": {"label": "model refits", "season": ["01-01", "12-31"], "offHours": 216, "workflow": "model-refits.yml",
    "feeds": {"refits": "refits"},
    "feedHours": {"refits": 216}},
-  "wave": {"label": "WAVE", "season": ["01-01", "12-31"], "offHours": 336, "workflow": "wave.yml",
+  "wave": {"label": "WAVE", "season": ["01-01", "12-31"], "offHours": 336, "workflow": "wave.yml", "feedHours": {"wave": 192},
    "feeds": {"wave": "wave"}}
  }
 }

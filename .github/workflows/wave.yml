@@ -1,12 +1,12 @@
-# ST. CLAIRE WAVE (/stclaire/wave/): scripts/wave.py + wave_catalog.py -> data/wave.json (state scripts/data/wave_state.json).
+# ST. CLAIRE WAVE (private since Nov 28 2026: not on the public site; Noah views it as a private artifact): scripts/wave.py + wave_catalog.py -> data/wave.json (state scripts/data/wave_state.json).
 # Free public sources only (Shopify brand / retailer / team stores, RSS, NYC venue pages, MLB Stats API, ESPN); robots.txt checked per request.
 # Optional secret TICKETMASTER_API_KEY (free, developer.ticketmaster.com) adds every NYC Ticketmaster show for the bands.
-# Every 3 hours; data-health.yml watches the run and the file's checked stamp (data/freshness.json "wave").
+# Weekly, Monday 5:41 AM ET (Noah, Nov 28: was every 3 hours); data-health.yml watches the run and the file's checked stamp (data/freshness.json "wave").
 name: wave
 
 on:
   schedule:
-    - cron: "41 */3 * * *"
+    - cron: "41 10 * * 1"
   workflow_dispatch:
 
 permissions:

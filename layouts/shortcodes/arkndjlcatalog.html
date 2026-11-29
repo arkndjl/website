@@ -23,6 +23,7 @@
 .ac-nm b{font-weight:normal;font-size:11px;letter-spacing:.08em;color:#9a8cc4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ac-pr{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:16px;color:#07060b;background:#c8c7ff;padding:2px 6px;box-shadow:3px 3px 0 #000}
 .ac-pr s{font-size:10px;color:#4a3b6b}
+.ac-hero{display:block;width:100%;height:auto;aspect-ratio:3/1;max-width:100%;margin:0 0 10px;image-rendering:pixelated;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000}
 /* filter bar */
 .ac-f{display:grid;gap:8px;margin:0 0 10px;padding:10px;background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000;color:#e8e6f4;-webkit-font-smoothing:none}
 .ac-f__q{display:flex;gap:8px;align-items:stretch}
@@ -50,6 +51,7 @@
 </style>
 <div class="ac">
   <h1>CATALOGUE</h1>
+  <img class="ac-hero" src="/img/px/catalogue-hero.png" alt="" width="432" height="144" decoding="async">
   {{- if $rows }}
   <div class="ac-f" role="search" aria-label="filter the catalogue" data-ac-f>
     <div class="ac-f__q"><input type="search" placeholder="search" aria-label="search brand or piece" data-ac-q autocomplete="off"><span class="ac-f__n"><span data-ac-n>{{ len $rows }}</span>&nbsp;/&nbsp;{{ len $rows }}</span></div>
