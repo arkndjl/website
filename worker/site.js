@@ -204,8 +204,8 @@ async function posts(url, request, env) {
 //   GET  /api/fits                         -> {"rows": [{"k", "v", "p", "s", "t", "n"}]}: k = the outfit's ids, v = 1 check / 0 X,
 //                                             p = its seven rule scores, s = its score when rated, t = ms, n = 1 for Noah's
 //   POST /api/fits {key | id, k, v, p, s}  -> {"n"}; v null takes a vote back
-// Stars (Noah, Nov 29): the outfits he saves for *OUTFITS. Only his key can star; a star on an outfit he hasn't rated also
-// records a check. GET adds "stars": [{"k", "t"}]; POST {key, k, star: true | false, p, s} stars or unstars.
+// Stars (Noah, Nov 29): the outfits he saves for *OUTFITS. Only his key can star; a star is also his check on that outfit
+// (it replaces an X). GET adds "stars": [{"k", "t"}]; POST {key, k, star: true | false, p, s} stars or unstars.
 const FIT_KEY_SHA = "cae24fd5e1fb1d9d23be3e0fee7f400a75bbbfb7f0e4029f4b922a84d58e3795";
 const FIT_K = /^[A-Za-z0-9_-]{1,24}(,[A-Za-z0-9_-]{1,24}){2,9}$/;
 
@@ -313,7 +313,7 @@ export class PostStats extends DurableObject {
   fitStar(k, on, p, s, now) {
     if (!on) { this.sql.exec(`DELETE FROM fitstars WHERE k = ?`, k); return { star: false }; }
     this.sql.exec(`INSERT INTO fitstars (k, t) VALUES (?, ?) ON CONFLICT(k) DO NOTHING`, k, now);
-    this.sql.exec(`INSERT INTO fits (who, k, v, p, s, t) VALUES ('noah', ?, 1, ?, ?, ?) ON CONFLICT(who, k) DO NOTHING`, k, p, s, now);
+    this.sql.exec(`INSERT INTO fits (who, k, v, p, s, t) VALUES ('noah', ?, 1, ?, ?, ?) ON CONFLICT(who, k) DO UPDATE SET v = 1, p = excluded.p, s = excluded.s, t = excluded.t`, k, p, s, now);
     return { star: true };
   }
 

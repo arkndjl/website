@@ -87,8 +87,8 @@
   `scripts/catalogue_check.py` (build gate) fails a cut with holes, bleed or loose bits; real gaps (chains, straps) go in its
   OPEN list and clear acrylic in CLEAR only after a look. The tiles keep each piece clear of the caption and the small NEW tag.
 - SHUFFLE tab (was OUTFITS; Noah, Nov 29): `layouts/shortcodes/arkndjlfits.html`, after `arkndjlcatalog` in content/arkndjl-catalog.md; `#shuffle`
-  opens it (old `#outfits:<ids>` links too). *OUTFITS (`#outfits`) is every outfit Noah starred (a star beside check / X, his key only; `fitstars` in worker/site.js, a star on an unrated outfit
-  also records his check), newest first, each card opening in SHUFFLE. Check / X counts are public; the page refetches /api/fits each minute. Visitors (no key) get an outfit Noah
+  opens it (old `#outfits:<ids>` links too). *OUTFITS (`#outfits`) is every outfit Noah starred (a star beside check / X, his key only; `fitstars` in worker/site.js, a star is also his check,
+  replacing an X, and moves on to the next outfit like a check), in a random order drawn once a visit (its own SHUFFLE redraws it), each card opening in SHUFFLE. Check / X counts are public; the page refetches /api/fits each minute. Visitors (no key) get an outfit Noah
   checked seven shuffles in ten (`noahPick`) until they have seen or rated them all. The browser reads each wearable cutout's colours (OKLab k-means) and scores outfits on colour rules (hue harmony,
   palette size, neutral anchor, value contrast, near misses such as black on navy, saturation balance, echo); shuffle shows only
   82 and up (`THRESH`). A rule set, not a fitted model (no labels to test on). Never edits data/arkcatalog.json.
@@ -106,8 +106,8 @@
   `PIECE_LAMBDA` 6, a star = .5 log-odds); `pieces` in data/outfits_fit.json, and the page refits the same model live on every vote
   (`liveStars` in arkndjlfits.html; keep its constants equal to the Python ones). Drawn as ARK stars on the OUTFITS list and on the PIECES
   tiles (top right, matched by store link), hover gives the votes behind them.
-- STARS tab (Noah, Nov 29): PIECES | OUTFITS | STARS, `#stars`; every wearable piece ranked by its piece stars (ties by the unrounded term),
-  columns rank, piece (pinned), slot, stars, term, and Noah's / visitors' N and CHK% (`y` / `yv` in `pieces`); every header sorts.
+- RATINGS tab (was STARS; Noah, Nov 29): PIECES | SHUFFLE | *OUTFITS | RATINGS, `#ratings` (old `#stars` too); every wearable piece ranked by its piece stars (ties by the unrounded term),
+  columns rank, piece (pinned), slot, stars, term, and Noah's / visitors' N and CHK% (`y` / `yv` in `pieces`), and * = outfits with it Noah starred; every header sorts.
 - Teams (Noah, Nov 29, rule of thumb): an outfit with pieces from two franchises loses 10 points a team past the first (`TEAM_PEN`),
   not a block; once the type pairs ship, their fitted `team:two` term replaces it.
 
