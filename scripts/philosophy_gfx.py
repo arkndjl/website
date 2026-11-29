@@ -45,7 +45,7 @@ def figs(V):
     seg = ''.join(f'<i class="{c}" style="width:{V[k] / t * 100:.1f}%"></i>' for k, c in (('shipped', 's'), ('mixed', 'm'), ('failed', 'f')))
     f['shipping'] = (f'<div class="big">{t}<small>tests</small></div><div class="stack">{seg}</div>'
                      f'<div class="cap"><em class="s">{V["shipped"]} shipped</em> <em class="m">{V["mixed"]} part</em> <em class="f">{V["failed"]} failed</em></div>')
-    sw = ''.join(f'<i style="background:{c}"></i>' for c in ('#4a3b6b', '#57068c', '#7fffd4', '#c8c7ff', '#b46cff', '#ff9ec7', '#b9f2ff'))
+    sw = ''.join(f'<i style="background:{c}"></i>' for c in ('#4a3b6b', '#5b46c2', '#7fffd4', '#c8c7ff', '#b46cff', '#ff9ec7', '#b9f2ff'))
     f['friction'] = f'<div class="sw">{sw}</div>'
     f['human'] = sprite('human')
     f['skin in the game'] = sprite('skin in the game')
@@ -56,9 +56,9 @@ CSS = """
 @font-face { font-family: P; src: url('file://%s'); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { width: 1600px; height: 900px; font-family: P, monospace; color: #c8c7ff; -webkit-font-smoothing: none;
-  background: #4a3b6b; background-image: radial-gradient(#57068c 1px, transparent 1px); background-size: 4px 4px; padding: 22px; }
+  background: #4a3b6b; background-image: radial-gradient(#5b46c2 1px, transparent 1px); background-size: 4px 4px; padding: 22px; }
 .w { background: #4a3b6b; border: 3px solid; border-color: #c8c7ff #241a3a #241a3a #c8c7ff; height: 100%%; display: flex; flex-direction: column; }
-.t { background: #6a4fc8; color: #fff; font-size: 22px; padding: 6px 10px; display: flex; justify-content: space-between; }
+.t { background: #5b46c2; color: #fff; font-size: 22px; padding: 6px 10px; display: flex; justify-content: space-between; }
 .t b { font-weight: 400; } .t i { font-style: normal; letter-spacing: 6px; }
 .hd { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 22px 4px; }
 .hd h1 { font-weight: 400; font-size: 64px; color: #7fffd4; letter-spacing: 4px; text-shadow: 4px 4px 0 #241a3a; }
@@ -76,7 +76,7 @@ body { width: 1600px; height: 900px; font-family: P, monospace; color: #c8c7ff; 
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .two div { background: #241a3a; padding: 6px 8px; display: grid; } .two b { font-weight: 400; font-size: 30px; color: #7fffd4; }
 .two div + div b { color: #b46cff; }
-.fv { position: relative; height: 44px; } .fvb { height: 14px; background: linear-gradient(90deg, #241a3a, #57068c 40%%, #b46cff 70%%, #b9f2ff); }
+.fv { position: relative; height: 44px; } .fvb { height: 14px; background: linear-gradient(90deg, #241a3a, #5b46c2 40%%, #b46cff 70%%, #b9f2ff); }
 .fvt span { position: absolute; top: 16px; transform: translateX(-50%%); color: #fff; font-size: 14px; }
 .fvt span i { display: block; width: 2px; height: 6px; background: #c8c7ff; margin: 0 auto 2px; }
 .fvt span:first-child { transform: none; } .fvt span:last-child { transform: translateX(-100%%); }

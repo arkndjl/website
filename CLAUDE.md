@@ -5,7 +5,7 @@
 - Keep rules in two places: when a standing rule changes, update this file or `docs/rules/` and project memory in the
   same thread. A weekly sync and each monthly PROCESS batch check the two against each other. The repo is public:
   secrets, private client or business work, personal contact details and betting stakes stay in memory only.
-- Design ([docs/rules/design.md](docs/rules/design.md)): pixel art, purple / teal / lilac, one font (MS PGothic), no
+- Design ([docs/rules/design.md](docs/rules/design.md)): pixel art, purple / teal / lilac (iris #5b46c2 for bars and tags, no plum), one font (MS PGothic), no
   emoji, team logos full colour, ARK stars platinum with the 5-star+ shimmer, table/player/team GFX 4:5 (other cards 16:9), no overlap, boxed
   column groups, every page works on a phone.
 - Copy ([docs/rules/copy-voice.md](docs/rules/copy-voice.md)): minimal text, no blurbs; everything published in Noah's
@@ -115,12 +115,12 @@
   card has his star (key only): unstarring takes it out of *OUTFITS and keeps his check; it stays dimmed until the list is drawn again.
 - Outfit layout (Noah, Nov 29): one layout for SHUFFLE, *OUTFITS and the card (`layout()` / `cm()` in arkndjlfits.html), at true size:
   each kind has a real measure (top length, pants length, shoe pair width, cap width), worn order down the middle (pants under the top's
-  hem, shoes over the pants' hem), the jacket behind the top shifted left, bags and jewelry beside it (jewelry larger than life, big enough
+  hem, shoes over the pants' hem), the jacket left of the top with only its edge behind it, bags and jewelry beside it (jewelry larger than life, big enough
   to see the detail). A photo of one shoe is drawn twice, one under each leg, toes out (`toe` from `read()`); photos that already show a pair are
   listed in `PAIR` (a new pair photo goes there).
 - CREED tab (Noah, Nov 29; `#creed`, `arkndjlcreed.html` before `arkndjlfits` in content/arkndjl-catalog.md, button in arkndjlfits): philosophy in Noah's own words only
-  (`data/creed.json`, from his answers; never add to it), keywords (his list, then catalogue words), palette read from the cutouts
-  (`scripts/creed_palette.py` -> `data/creed_palette.json`: piece medians in OKLab, lilac by hue, iridescent the coffee table's bands),
+  (`data/creed.json`, from his answers, an all-caps dashed list in the third person, academic; never add ideas), keywords (his list, site, inspirations, ARKLIBRARY, catalogue; hyphenated, caps), palette read from the cutouts
+  (`scripts/creed_palette.py` -> `data/creed_palette.json`: piece medians in OKLab, lilac by hue, iris the site #5b46c2, iridescent the coffee table's bands),
   brands and anti-brands grids (`catbrands.html` partial, `data/catalogue_brands.json`).
 - Teams (Noah, Nov 29, rule of thumb): an outfit with pieces from two franchises loses 10 points a team past the first (`TEAM_PEN`),
   not a block; once the type pairs ship, their fitted `team:two` term replaces it.
