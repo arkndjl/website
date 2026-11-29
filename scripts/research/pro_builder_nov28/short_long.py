@@ -92,11 +92,17 @@ def run(lg):
             if r['age'] >= 34:
                 for m in ('read3', 'pos3', 'read1'):
                     old[m][0] += 1; old[m][1] += 1.0 if reads[m][0] == reads[m][1] else 0.0
+    # live parts for Extend (short term), shipped on Noah's call (Nov 29) though it ties carry: one-season projection by age
+    # group and the one-season line, both on every season
+    W1, _ = proj1(rows1)
+    L1A, P1A = lines1(rows1)
+    live1 = {'b': [[round(x, 5) for x in W1[b]] for b in range(len(BINS))], 'pos': {g: [round(x, 5) for x in w] for g, w in L1A.items()},
+             'pool': [round(x, 5) for x in P1A], 'form': 'value next season = c0 + c1 v + c2 cost1 by age group; line = a + b cost1 (cost1 = next season\'s pay above the minimum / cap)'}
     n = len(H['read3'])
     return {'n': n, 'years': f'{min(by)}-{max(by)}', 'line': R.LINE,
             'acc': {m: round(sum(h) / len(h), 4) for m, h in H.items()},
             'one_vs_carry': cmp(H, by, 'read1', 'carry1'), 'pos_vs_read': cmp(H, by, 'pos3', 'read3'),
-            'age34': {m: [v[0], round(v[1] / v[0], 4) if v[0] else None] for m, v in old.items()}}
+            'age34': {m: [v[0], round(v[1] / v[0], 4) if v[0] else None] for m, v in old.items()}, 'live1': live1}
 
 
 def main():

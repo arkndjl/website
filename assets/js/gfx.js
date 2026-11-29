@@ -5128,7 +5128,7 @@
   // ---- pro team builder card (teams > team builder, 4:5): the money, five seasons committed, the verdicts on the biggest
   //      contracts and the deals ending, and the future picks (scripts/pro_builder.py -> static/data/builder/<lg>.json) ----
   // pro team builder cards (layouts/shortcodes/probuilder.html; 4:5): the plan, the window and the depth chart
-  var PB_VDN = { E: 'EXTEND', W: 'LET WALK', K: 'KEEP', T: 'TRADE' }, PB_VDC = { E: C.teal, W: C.down, K: C.lilac, T: '#ffd34d' };
+  var PB_VDN = { E: 'EXTEND LONG', S: 'EXTEND SHORT', W: 'LET WALK', K: 'KEEP', T: 'TRADE' }, PB_VDC = { E: C.teal, S: '#c4fbe9', W: C.down, K: C.lilac, T: '#ffd34d' };
   function pbM(v, d) { return v == null ? '—' : (v < 0 ? '−' : '') + '$' + Math.abs(+v).toFixed(d == null ? 1 : d) + 'M'; }
   function pbS(v) { return v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + '$' + Math.abs(v).toFixed(1) + 'M'; }
   function pbKey(n) { return String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, '').replace(/[^a-z]/g, ''); }
@@ -5137,7 +5137,9 @@
   function pbBadge(g, vd, x, cy, bw, bh) {
     var top = Math.round(cy - bh / 2);
     g.fillStyle = PB_VDC[vd]; g.fillRect(x, top, bw, bh); bevel(g, x, top, bw, bh, true, 3);
-    g.font = Math.round(bh * 0.6) + 'px ' + FONT; g.fillStyle = C.dark; g.textAlign = 'center'; g.fillText(PB_VDN[vd], x + bw / 2, top + bh / 2 + 1); g.textAlign = 'left';
+    var fs = Math.round(bh * 0.6); g.font = fs + 'px ' + FONT;
+    while (fs > 12 && g.measureText(PB_VDN[vd]).width > bw - 14) { fs -= 2; g.font = fs + 'px ' + FONT; }   // the long labels fit the fixed badge
+    g.fillStyle = C.dark; g.textAlign = 'center'; g.fillText(PB_VDN[vd], x + bw / 2, top + bh / 2 + 1); g.textAlign = 'left';
   }
   function pbCore(g, x, cy, size) {
     g.font = size + 'px ' + FONT; var w = g.measureText('CORE').width + 14, h = Math.round(size * 1.3);
@@ -5206,7 +5208,7 @@
     y += cellGrid(g, cells, x, y, w, cells.length, 170, gap) + 54;
     // the verdicts: two columns, every row the same height, headshot left, the badge in a fixed column on the right
     var vd = t.vd || {};
-    rule('VERDICTS', ['E', 'W', 'K', 'T'].map(function (k) { return (vd[k] || 0) + ' ' + PB_VDN[k].toLowerCase(); }).join(' · '));
+    rule('VERDICTS', ['E', 'S', 'W', 'K', 'T'].map(function (k) { return (vd[k] || 0) + ' ' + PB_VDN[k].toLowerCase(); }).join(' · '));
     var withV = P.filter(function (p) { return p.vd; }), half = Math.floor((w - 60) / 2), bottom;
     var cols = [['ENDING ' + D.years[0], withV.filter(function (p) { return p.left <= 1 || p.fa; }), x], ['UNDER CONTRACT', withV.filter(function (p) { return !(p.left <= 1 || p.fa); }), x + half + 60]];
     var npk = Math.min((t.picks || []).length, 14), bottom = F.y + F.h - 30 - 46 - Math.max(1, Math.ceil(npk / 7)) * 112 - 30;
@@ -5352,7 +5354,7 @@
         return { h: (u.u || 'starters').replace('special teams', 'specials'), t: a1 == null ? '—' : a1.toFixed(1), sub: 'all ' + (a2 == null ? '—' : a2.toFixed(1)) + ' · ' + all.length, color: a1 >= 80 ? C.teal : C.white }; });
       var TO = OV.t(TM), G = [{ l: 'OVR BY UNIT · ' + D.label, tint: 'rgba(127,255,212,0.10)', lc: C.teal, cells: (TO ? [{ h: 'team OVR', t: String(TO[0]), sub: '#' + TO[1] + ' of ' + TO[2], color: C.teal }] : []).concat(cells) }];
       G.push({ l: 'NEEDS ' + D.years[1], cells: D.groups.map(function (gp) { var z = t.need[gp]; return { h: gp, t: z == null ? '—' : (z > 0 ? '+' : z < 0 ? '−' : '') + Math.abs(z).toFixed(1), sub: z == null ? '' : z >= 0.4 ? 'need' : z <= -0.4 ? 'surplus' : 'even', color: z == null ? C.lilac : z >= 0.4 ? C.down : z <= -0.4 ? C.teal : C.white }; }) });
-      var vd = t.vd || {}, V = { l: 'VERDICTS', tint: 'rgba(255,211,77,0.08)', lc: '#ffd34d', cells: ['E', 'K', 'T', 'W'].map(function (k) { return { h: PB_VDN[k].toLowerCase(), t: String(vd[k] || 0), color: PB_VDC[k] }; }) };
+      var vd = t.vd || {}, V = { l: 'VERDICTS', tint: 'rgba(255,211,77,0.08)', lc: '#ffd34d', cells: ['E', 'S', 'K', 'T', 'W'].map(function (k) { return { h: PB_VDN[k].toLowerCase(), t: String(vd[k] || 0), color: PB_VDC[k] }; }) };
       var fy = F.y + F.h - 30 - FOOT;
       if (two) { tbBand(g, x, fy, w, 190, [G[0], V]); tbBand(g, x, fy + 210, w, 190, [G[1]]); }
       else tbBand(g, x, fy, w, FOOT, G.concat([V]));

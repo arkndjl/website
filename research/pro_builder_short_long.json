@@ -32,6 +32,82 @@
     94,
     0.7447
    ]
+  },
+  "live1": {
+   "b": [
+    [
+     0.05735,
+     0.45585,
+     1.22816
+    ],
+    [
+     0.01371,
+     0.37194,
+     1.75535
+    ],
+    [
+     0.01641,
+     0.38995,
+     1.40173
+    ],
+    [
+     0.00183,
+     0.35672,
+     2.05613
+    ],
+    [
+     -0.00236,
+     0.578,
+     2.02879
+    ]
+   ],
+   "pos": {
+    "DL": [
+     0.02849,
+     1.78504
+    ],
+    "RB": [
+     0.00932,
+     1.8822
+    ],
+    "LB": [
+     0.04087,
+     1.59622
+    ],
+    "TE": [
+     -0.01961,
+     3.89277
+    ],
+    "ST": [
+     0.03995,
+     2.82987
+    ],
+    "QB": [
+     0.05913,
+     4.94054
+    ],
+    "WR": [
+     0.03712,
+     2.82863
+    ],
+    "OL": [
+     0.07424,
+     2.31311
+    ],
+    "DB": [
+     0.05988,
+     2.18228
+    ],
+    "ED": [
+     0.04967,
+     2.40618
+    ]
+   },
+   "pool": [
+    0.03995,
+    2.82987
+   ],
+   "form": "value next season = c0 + c1 v + c2 cost1 by age group; line = a + b cost1 (cost1 = next season's pay above the minimum / cap)"
   }
  },
  "nba": {
@@ -67,6 +143,54 @@
     101,
     0.7624
    ]
+  },
+  "live1": {
+   "b": [
+    [
+     0.45006,
+     0.81388,
+     3.63391
+    ],
+    [
+     -0.11558,
+     0.73315,
+     5.55824
+    ],
+    [
+     -0.10832,
+     0.69115,
+     2.98488
+    ],
+    [
+     -0.51928,
+     0.59771,
+     7.0873
+    ],
+    [
+     -0.40361,
+     0.6528,
+     4.29732
+    ]
+   ],
+   "pos": {
+    "C": [
+     0.22387,
+     19.54911
+    ],
+    "F": [
+     -0.24479,
+     19.96029
+    ],
+    "G": [
+     -0.12704,
+     21.28078
+    ]
+   },
+   "pool": [
+    -0.09616,
+    20.38246
+   ],
+   "form": "value next season = c0 + c1 v + c2 cost1 by age group; line = a + b cost1 (cost1 = next season's pay above the minimum / cap)"
   }
  },
  "nhl": {
@@ -102,6 +226,54 @@
     240,
     0.65
    ]
+  },
+  "live1": {
+   "b": [
+    [
+     0.17602,
+     0.49174,
+     13.77379
+    ],
+    [
+     0.10253,
+     0.38568,
+     13.72422
+    ],
+    [
+     -0.0381,
+     0.40464,
+     11.33267
+    ],
+    [
+     -0.12142,
+     0.35944,
+     11.33027
+    ],
+    [
+     -0.13737,
+     0.27689,
+     12.83878
+    ]
+   ],
+   "pos": {
+    "G": [
+     0.99725,
+     9.4457
+    ],
+    "D": [
+     0.03802,
+     1.66688
+    ],
+    "F": [
+     0.13053,
+     24.31717
+    ]
+   },
+   "pool": [
+    0.19558,
+    16.03641
+   ],
+   "form": "value next season = c0 + c1 v + c2 cost1 by age group; line = a + b cost1 (cost1 = next season's pay above the minimum / cap)"
   }
  },
  "note": "Extend (short term) against Extend (long term), and age curves by position, for the pro team builder verdicts\n(Noah, Nov 29, after the Ravens' Calais Campbell read Extend at 40).\n\n    python3 scripts/research/pro_builder_nov28/short_long.py [nfl nba nhl]   -> research/pro_builder_short_long.json\n\nRows, walk-forward folds and the replacement line set (deals with a new team in the NFL and NHL, every new deal in the NBA)\nare replace.py's.\n\n  one season   the same read on one season: his value in s + 1 = c0 + c1 v + c2 cost1 by age group, against the line\n               fit on new deals' first season (value in s + 1 on cost1); truth = he beat the all-season line in s + 1.\n               Ships (Extend short term) when it beats carry (v against the same line) at t >= 2 and most seasons.\n  age by pos   the three-season projection fit by age group within his position group (fallback: the age group) against\n               the age group alone, on the three-season truth. Ships when it beats the read in use at t >= 2."

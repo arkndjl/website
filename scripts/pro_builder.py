@@ -247,6 +247,7 @@ def develop(lg, v, age):
 
 
 REP = os.path.join(ROOT, 'research', 'pro_builder_replace.json')
+SL = os.path.join(ROOT, 'research', 'pro_builder_short_long.json')     # Extend long / short (short_long.py)
 TERM = os.path.join(ROOT, 'research', 'pro_term.json')
 FUT = os.path.join(ROOT, 'research', 'pro_builder_future.json')
 NFL_G = {'QB': 'QB', 'RB': 'RB', 'FB': 'RB', 'WR': 'WR', 'TE': 'TE', 'OL': 'OL', 'OT': 'OL', 'OG': 'OL', 'LT': 'OL', 'LG': 'OL',
@@ -307,6 +308,7 @@ def free_agent(lg, p, T, xt_nhl, draft):
 def verdicts(lg, T, rate):
     V = load(VER, {}).get(lg) or {}
     R = load(REP, {}).get(lg) or {}
+    L1 = (load(SL, {}).get(lg) or {}).get('live1') or {}
     read = 'repl' if R.get('pass') else V.get('read')
     cap, mn = T['cap'], T['min']
     live = V.get('live') or {}
@@ -356,6 +358,19 @@ def verdicts(lg, T, rate):
         if s is not None:
             row['s'] = r2(s)   # the verdict reads the shown surplus, so a -$0.04M never shows $0.0M beside Trade
             row['vd'] = ('E' if row['s'] >= 0 else 'W') if last_year else ('K' if row['s'] >= 0 else 'T')
+        # Extend (long term) and Extend (short term), Noah's call Nov 29 (the one-season read tied last season carried forward,
+        # research/pro_builder_short_long.json): long = three seasons ahead and a next deal of two years or more (xYrs);
+        # short = only the one-season read is ahead, or the three seasons are but his next deal projects under two years
+        if last_year and row.get('vd') and L1.get('b') and v is not None and age is not None:
+            c1 = max((x if x is not None else mn) - mn, 0) / cap
+            b1 = L1['b'][bin_of(min(max(age - 1, 0), 99))]
+            ln1 = (L1['pos'].get(g) if R.get('posPass') else None) or L1['pool']
+            row['s1'] = r2(rate * (b1[0] + b1[1] * v + b1[2] * c1 - (ln1[0] + ln1[1] * c1)))
+            longish = row.get('xt') is None or round(row['xt']) >= 2      # as shown on the card (x 2)
+            if row['vd'] == 'E' and not longish:
+                row['vd'] = 'S'
+            elif row['vd'] == 'W' and row['s1'] >= 0:
+                row['vd'] = 'S'
         out.append(row)
     # core: top two on his team and the league's top 15% in projected three seasons' value, 31 or under. Core is untouchable
     # (Noah, Nov 28): a core player is never Trade or Let walk; when the read leans that way it is kept in 'lean' for the hover.
@@ -375,7 +390,7 @@ def verdicts(lg, T, rate):
                 p['core'] = 1
                 if p['s'] < 0:
                     p['lean'] = p['vd']
-                    p['vd'] = 'E' if p['vd'] == 'W' else 'K'
+                    p['vd'] = 'E' if p['vd'] in ('W', 'S') else 'K'
     return out, read, V, R
 
 
@@ -429,7 +444,7 @@ def team_views(lg, teams, players, cap):
                 elif not under and p.get('left', 0) <= 1 and resign(p):
                     pay += p.get('x') or 0; val += (p.get('dev') or [0, 0])[1] or 0; n += 1
             return [r2(pay), r2(cap - pay), r2(val), n]
-        t['sc'] = {'plan': sc(lambda p: p.get('vd') != 'T', lambda p: p.get('vd') == 'E'),
+        t['sc'] = {'plan': sc(lambda p: p.get('vd') != 'T', lambda p: p.get('vd') in ('E', 'S')),
                    'all': sc(lambda p: True, lambda p: True),
                    'walk': sc(lambda p: True, lambda p: False),
                    'space': sc(lambda p: p.get('vd') in ('K', None) or p.get('core'), lambda p: False)}
@@ -485,7 +500,7 @@ def build(lg):
         d = dc.get(t['tm']) or dn.get((t.get('name') or '').lower()) or {}
         pl = [p for p in players if p['tm'] == t['tm']]
         pk = picks.get(t['tm'], [])
-        cnt = {k: sum(1 for p in pl if p.get('vd') == k) for k in 'EWKT'}
+        cnt = {k: sum(1 for p in pl if p.get('vd') == k) for k in 'ESWKT'}
         teams.append({'tm': t['tm'], 'dt': d.get('t'), 'name': t.get('name'), 'logo': t.get('logo') or d.get('logo'), 'pay': t.get('pay'),
                       'space': t.get('space') if t.get('space') is not None else r2(cap - (t.get('pay') or 0), 2),
                       'dead': t.get('dead'), 'ltir': t.get('ltir'), 'tax': t.get('tax'), 'apron1': t.get('apron1'),
