@@ -1,8 +1,14 @@
-{{- /* ST. CLAIRE ARKCATALOG (content/arkndjl-catalog.md): an image-only catalog from data/arkcatalog.json, written by
+{{- /* ST. CLAIRE CATALOGUE (was ARKCATALOG) (content/arkndjl-catalog.md): an image-only catalog from data/arkcatalog.json, written by
        scripts/arkcatalog.py (do not hand-edit). Each row is a transparent cutout (static/img/arkcatalog/) placed at its packed
-       cell on a 6-column grid (r, c, w, h) on plain black. Each tile links to the store; a caption carries brand, name and price (no section labels, counts or dates). Phones: 2 columns. */ -}}
+       cell on a 6-column grid (r, c, w, h) on plain black. Each tile links to the store; a caption carries brand, name and price (no section labels, counts or dates). Phones: 2 columns.
+       The filter bar (.ac-f) reads each tile's data-*: search (brand, name, type), type, price band, sale (was > price; TBD = price not checked),
+       brand, shelf (groups), sort. Any filter or sort drops the packed placement for an even grid; reset restores it. */ -}}
 {{- $c := site.Data.arkcatalog | default dict -}}
 {{- $rows := sort ($c.items | default slice) "o" -}}
+{{- $TL := dict "top" "tops" "bottom" "bottoms" "outer" "jackets" "shoes" "shoes" "cap" "caps" "acc" "accessories" -}}
+{{- $types := slice }}{{ $brands := slice }}{{ $nsale := 0 }}{{ $nrs := 0 -}}
+{{- range $rows }}{{ with .type }}{{ if not (in $types .) }}{{ $types = $types | append . }}{{ end }}{{ end }}{{ with .brand }}{{ if not (in $brands .) }}{{ $brands = $brands | append . }}{{ end }}{{ end }}{{ if and .was .price (gt .was .price) }}{{ $nsale = add $nsale 1 }}{{ end }}{{ if .tbd }}{{ $nrs = add $nrs 1 }}{{ end }}{{ end -}}
+{{- $tord := slice }}{{ range slice "top" "bottom" "outer" "shoes" "cap" "acc" }}{{ if in $types . }}{{ $tord = $tord | append . }}{{ end }}{{ end }}{{ range $types }}{{ if not (in $tord .) }}{{ $tord = $tord | append . }}{{ end }}{{ end -}}
 <style>
 .post:has(.ac)>.post-title{display:none}
 .ac{--ac-bg:#07060b;--ac-line:#2a2340;--ac-a:#7fffd4;margin:0 0 2rem;background:var(--ac-bg);padding:10px;min-width:0}
@@ -17,23 +23,103 @@
 .ac-nm b{font-weight:normal;font-size:11px;letter-spacing:.08em;color:#9a8cc4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ac-pr{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:16px;color:#07060b;background:#c8c7ff;padding:2px 6px;box-shadow:3px 3px 0 #000}
 .ac-pr s{font-size:10px;color:#4a3b6b}
+/* filter bar */
+.ac-f{display:grid;gap:8px;margin:0 0 10px;padding:10px;background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000;color:#e8e6f4;-webkit-font-smoothing:none}
+.ac-f__q{display:flex;gap:8px;align-items:stretch}
+.ac-f input{flex:1;min-width:0;font:inherit;font-size:16px;padding:6px 8px;background:var(--ac-bg);color:#f4f2ff;border:1px solid var(--ac-line);border-radius:0;outline:0}
+.ac-f input::placeholder{color:#5d5378}
+.ac-f input:focus{border-color:var(--ac-a)}
+.ac-f__n{flex:none;display:flex;align-items:center;padding:0 8px;font-size:13px;color:#07060b;background:#c8c7ff;box-shadow:3px 3px 0 #000;white-space:nowrap}
+.ac-f__r{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.ac-f__r::-webkit-scrollbar{display:none}
+.ac-f__r>i{flex:none;font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#5d5378;min-width:3.6rem}
+.ac-f button,.ac-f select{flex:none;font:inherit;font-size:12px;line-height:1;padding:6px 8px;min-height:30px;background:var(--ac-bg);color:#9a8cc4;border:1px solid var(--ac-line);border-radius:0;cursor:pointer}
+.ac-f select{max-width:12rem;appearance:none;-webkit-appearance:none;padding-right:20px;background-image:linear-gradient(45deg,transparent 50%,#9a8cc4 50%),linear-gradient(-45deg,transparent 50%,#9a8cc4 50%);background-size:4px 4px;background-position:calc(100% - 10px) 50%,calc(100% - 6px) 50%;background-repeat:no-repeat}
+.ac-f button:hover,.ac-f select:hover{color:#f4f2ff;border-color:#4a3b6b}
+.ac-f button[aria-pressed="true"],.ac-f select.on{color:#07060b;background:var(--ac-a);border-color:var(--ac-a)}
+.ac-f [data-ac-reset]{margin-left:auto;color:#5d5378}
+.ac-f [data-ac-reset][hidden]{display:none}
+.ac-g.is-f .ac-t{grid-row:auto/span 2!important;grid-column:auto/span 2!important}
+.ac-t.is-cut{display:none}
+.ac-none{display:none;padding:2rem 0;text-align:center;color:#5d5378}
+.ac-g.is-f:not(:has(.ac-t:not(.is-cut)))+.ac-none{display:block}
 .ac-empty{min-height:220px;border:2px dashed var(--ac-line)}
 @media (max-width:900px){.ac-g{grid-auto-rows:110px;gap:8px}}
-@media (max-width:640px){.ac-nm{font-size:12px}.ac-nm b{font-size:10px}.ac-pr{font-size:13px}.ac{padding:6px}.ac-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}.ac-t{grid-column:auto/span 1!important;grid-row:auto/span 2!important}}
+@media (max-width:640px){.ac-f{padding:8px}.ac-f__r>i{min-width:0}.ac-g.is-f .ac-t{grid-column:auto/span 1!important}.ac-nm{font-size:12px}.ac-nm b{font-size:10px}.ac-pr{font-size:13px}.ac{padding:6px}.ac-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}.ac-t{grid-column:auto/span 1!important;grid-row:auto/span 2!important}}
 @media (prefers-reduced-motion:reduce){.ac-t{transition:none}}
 </style>
 <div class="ac">
-  <h1>ARKCATALOG</h1>
+  <h1>CATALOGUE</h1>
   {{- if $rows }}
+  <div class="ac-f" role="search" aria-label="filter the catalogue" data-ac-f>
+    <div class="ac-f__q"><input type="search" placeholder="search" aria-label="search brand or piece" data-ac-q autocomplete="off"><span class="ac-f__n"><span data-ac-n>{{ len $rows }}</span>&nbsp;/&nbsp;{{ len $rows }}</span></div>
+    {{- if gt (len $tord) 1 }}
+    <div class="ac-f__r" data-ac-k="type"><i>type</i><button type="button" aria-pressed="true" data-v="">all</button>{{ range $tord }}<button type="button" aria-pressed="false" data-v="{{ . }}">{{ index $TL . | default . }}</button>{{ end }}</div>
+    {{- end }}
+    <div class="ac-f__r" data-ac-k="pr"><i>price</i><button type="button" aria-pressed="true" data-v="">all</button><button type="button" aria-pressed="false" data-v="0-50">under $50</button><button type="button" aria-pressed="false" data-v="50-150">$50-150</button><button type="button" aria-pressed="false" data-v="150-300">$150-300</button><button type="button" aria-pressed="false" data-v="300-1e9">$300+</button></div>
+    {{- if or $nsale $nrs }}
+    <div class="ac-f__r" data-ac-k="sale"><i>sale</i><button type="button" aria-pressed="true" data-v="">all</button>{{ if $nsale }}<button type="button" aria-pressed="false" data-v="sale">on sale</button>{{ end }}<button type="button" aria-pressed="false" data-v="full">full price</button>{{ if $nrs }}<button type="button" aria-pressed="false" data-v="tbd">TBD</button>{{ end }}</div>
+    {{- end }}
+    <div class="ac-f__r"><i>more</i>
+      {{- if gt (len $brands) 1 }}<select aria-label="brand" data-ac-s="b"><option value="">brand</option>{{ range sort $brands }}<option value="{{ . }}">{{ . }}</option>{{ end }}</select>{{ end }}
+      {{- with $c.groups }}{{ if gt (len .) 1 }}<select aria-label="shelf" data-ac-s="g"><option value="">shelf</option>{{ range . }}<option value="{{ .id }}">{{ .t }}</option>{{ end }}</select>{{ end }}{{ end }}
+      <select aria-label="sort" data-ac-sort><option value="">order</option><option value="pa">price, low</option><option value="pd">price, high</option><option value="off">% off</option></select>
+      <button type="button" data-ac-reset hidden>reset</button>
+    </div>
+  </div>
   <div class="ac-g">
   {{- range $rows }}
   {{- $img := cond (hasPrefix .img "http") .img (printf "/img/arkcatalog/%s" .img) }}
   {{- $nm := printf "%s %s" (.brand | default "") .name | strings.TrimSpace }}
   {{- $pos := cond (isset . "r") (printf "grid-row:%v/span %v;grid-column:%v/span %v" .r (.h | default 2) .c (.w | default 2)) (printf "grid-row:span %v;grid-column:span %v" (.h | default 2) (.w | default 2)) }}
-    <a class="ac-t" style="{{ $pos | safeCSS }}" href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async"><span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ .name }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ if .tbd }}<span class="ac-pr">TBD</span>{{ end }}{{ end }}</span></a>
+  {{- $off := 0 }}{{ if and .was .price (gt .was .price) }}{{ $off = math.Round (mul 100 (sub 1 (div (float .price) .was))) }}{{ end }}
+    <a class="ac-t" style="{{ $pos | safeCSS }}" data-q="{{ lower (printf "%s %s %s %s" (.brand | default "") .name (.type | default "") (index $TL (.type | default "") | default "")) }}" data-type="{{ .type }}" data-p="{{ .price | default 0 }}" data-off="{{ $off }}" data-sale="{{ cond (isset . "tbd") "tbd" (cond (gt $off 0) "sale" "full") }}" data-b="{{ .brand }}" data-g="{{ .grp }}" href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async"><span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ .name }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ if .tbd }}<span class="ac-pr">TBD</span>{{ end }}{{ end }}</span></a>
   {{- end }}
   </div>
+  <p class="ac-none">--</p>
   {{- else }}
   <div class="ac-empty" aria-label="no pieces yet"></div>
   {{- end }}
 </div>
+<script>
+(function () {
+  var f = document.querySelector('[data-ac-f]'); if (!f) return;
+  var g = document.querySelector('.ac-g'), tiles = [].slice.call(g.children), n = f.querySelector('[data-ac-n]'), q = f.querySelector('[data-ac-q]');
+  var sort = f.querySelector('[data-ac-sort]'), reset = f.querySelector('[data-ac-reset]'), st = { type: '', pr: '', sale: '' };
+  function apply() {
+    var s = (q.value || '').trim().toLowerCase(), sel = {}, k = 0, on = !!s || !!sort.value;
+    f.querySelectorAll('[data-ac-s]').forEach(function (x) { sel[x.dataset.acS] = x.value; x.classList.toggle('on', !!x.value); if (x.value) on = true; });
+    sort.classList.toggle('on', !!sort.value);
+    Object.keys(st).forEach(function (key) { if (st[key]) on = true; });
+    var pr = st.pr ? st.pr.split('-').map(Number) : null;
+    tiles.forEach(function (t) {
+      var d = t.dataset, p = +d.p || 0, hit = (!s || d.q.indexOf(s) >= 0) && (!st.type || d.type === st.type) && (!st.sale || d.sale === st.sale) &&
+        (!pr || (p > 0 && p >= pr[0] && p < pr[1])) && (!sel.b || d.b === sel.b) && (!sel.g || d.g === sel.g);
+      t.classList.toggle('is-cut', !hit); if (hit) k++;
+    });
+    var order = tiles.slice();
+    if (sort.value) order.sort(function (a, b) {
+      var A = +a.dataset.p || 0, B = +b.dataset.p || 0;
+      if (sort.value === 'off') return (+b.dataset.off) - (+a.dataset.off) || A - B;
+      if (!A !== !B) return A ? -1 : 1;   // no price (TBD) last
+      return sort.value === 'pa' ? A - B : B - A;
+    });
+    order.forEach(function (t) { g.appendChild(t); });
+    g.classList.toggle('is-f', on); reset.hidden = !on; n.textContent = k;
+  }
+  f.querySelectorAll('[data-ac-k]').forEach(function (row) {
+    row.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      row.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      st[row.dataset.acK] = b.dataset.v; apply();
+    });
+  });
+  q.addEventListener('input', apply);
+  f.querySelectorAll('select').forEach(function (x) { x.addEventListener('change', apply); });
+  reset.addEventListener('click', function () {
+    q.value = ''; f.querySelectorAll('select').forEach(function (x) { x.value = ''; });
+    f.querySelectorAll('[data-ac-k]').forEach(function (row) { st[row.dataset.acK] = ''; row.querySelectorAll('button').forEach(function (x, i) { x.setAttribute('aria-pressed', i ? 'false' : 'true'); }); });
+    apply();
+  });
+})();
+</script>
