@@ -7,12 +7,12 @@ draft = false
 
 # Everything on this page is data/wave.json (scripts/wave.py + wave_catalog.py, .github/workflows/wave.yml every 3 hours)
 # drawn by layouts/shortcodes/arkndjlwave.html (hero, logo strip) and wavepanel.html (each tab; cards = partials/wave/).
-# Logos: scripts/wave_logos.py. taste tab = data/wave_taste.json (hand-kept wardrobe taste profile).
+# Logos: scripts/wave_logos.py.
 +++
 
 {{< arkndjlnav >}}
 {{< arkndjlwave >}}
-{{< wintabs tabs="drops,sales,picks,merch,shows,screen,mets knicks,suggested,taste" label="WAVE" >}}
+{{< wintabs tabs="drops,sales,picks,merch,shows,screen,mets knicks,suggested" label="WAVE" >}}
 {{< wintabs tab="drops" tabs="collections,new in,headlines" sub="true" >}}
 {{< wavepanel p="collections" >}}
 {{< wavepanel p="new in" >}}
@@ -34,6 +34,5 @@ draft = false
 {{< wavepanel p="promos" >}}
 {{< /wintabs >}}
 {{< wavepanel p="brands" tab="suggested" >}}
-{{< wavepanel p="taste" >}}
 {{< /wintabs >}}
 {{< /arkndjlwave >}}
