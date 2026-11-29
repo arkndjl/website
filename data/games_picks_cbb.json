@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-11-29T19:14:03Z",
+ "asof": "2026-11-29T19:19:13Z",
  "recenter": {
-  "2026-11-29": 1.22
+  "2026-11-29": 1.23
  },
  "monitor": {
   "clocks": {
@@ -1918,22 +1918,6 @@
    "tm": 156.0
   },
   {
-   "id": "401911255",
-   "sport": "cbb",
-   "kick": "2026-11-29T20:30:00Z",
-   "home": "Saint Louis",
-   "away": "South Florida",
-   "mk": "spread",
-   "side": "home",
-   "line": 5.5,
-   "price": -116.0,
-   "edge": 3.4,
-   "x": 4.0,
-   "why": "edge under 4 (venue: neutral)",
-   "m": 8.9,
-   "tm": 167.6
-  },
-  {
    "id": "401922049",
    "sport": "cbb",
    "kick": "2026-11-29T20:00:00Z",
@@ -1942,7 +1926,7 @@
    "mk": "spread",
    "side": "home",
    "line": 14.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 3.3,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -1964,6 +1948,22 @@
    "why": "edge under 7",
    "m": 32.2,
    "tm": 156.9
+  },
+  {
+   "id": "401911255",
+   "sport": "cbb",
+   "kick": "2026-11-29T20:30:00Z",
+   "home": "Saint Louis",
+   "away": "South Florida",
+   "mk": "spread",
+   "side": "home",
+   "line": 6.5,
+   "price": 101.0,
+   "edge": 2.4,
+   "x": 4.0,
+   "why": "edge under 4 (venue: neutral)",
+   "m": 8.9,
+   "tm": 167.6
   },
   {
    "id": "401928390",
@@ -2067,13 +2067,13 @@
    "kick": "2026-11-29T21:00:00Z",
    "home": "Stanford",
    "away": "Portland",
-   "mk": "spread",
-   "side": "home",
-   "line": 16.5,
+   "mk": "total",
+   "side": "over",
+   "line": 145.5,
    "price": -121.0,
-   "edge": 2.0,
-   "x": 5.0,
-   "why": "edge under 5 (tier: mixed)",
+   "edge": 2.6,
+   "x": 6.5,
+   "why": "edge under 6.5 (tier: mixed)",
    "m": 18.5,
    "tm": 148.1
   },
@@ -2242,9 +2242,9 @@
   "401911255": {
    "mk": "spread",
    "side": "home",
-   "line": 5.5,
-   "price": -116.0,
-   "edge": 3.4,
+   "line": 6.5,
+   "price": 101.0,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "Saint Louis",
@@ -2336,11 +2336,11 @@
    "state": "under"
   },
   "401917552": {
-   "mk": "spread",
-   "side": "home",
-   "line": 16.5,
+   "mk": "total",
+   "side": "over",
+   "line": 145.5,
    "price": -121.0,
-   "edge": 2.0,
+   "edge": 2.6,
    "ev": null,
    "units": 0.0,
    "home": "Stanford",
@@ -2531,7 +2531,7 @@
    "mk": "spread",
    "side": "home",
    "line": 14.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -2604,7 +2604,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 30667,
+  "snapshots": 30671,
   "buckets": [
    {
     "when": "24h+",
@@ -2618,20 +2618,20 @@
    {
     "when": "6-24h",
     "clvN": 6383,
-    "clvRet": -0.009,
-    "clvT": -4.54,
+    "clvRet": -0.0089,
+    "clvT": -4.46,
     "clv": 0.59,
-    "beat": 0.389,
-    "still": 0.38
+    "beat": 0.39,
+    "still": 0.379
    },
    {
     "when": "1-6h",
-    "clvN": 2542,
-    "clvRet": -0.0418,
-    "clvT": -35.93,
-    "clv": 0.05,
-    "beat": 0.161,
-    "still": 0.704
+    "clvN": 2545,
+    "clvRet": -0.0417,
+    "clvT": -35.78,
+    "clv": 0.06,
+    "beat": 0.163,
+    "still": 0.702
    },
    {
     "when": "<1h",
@@ -21498,7 +21498,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-29T19:14:03Z",
+ "checked": "2026-11-29T19:19:13Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
