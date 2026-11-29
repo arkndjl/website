@@ -26,8 +26,8 @@
 (function () {
   var win = document.querySelector('[data-pb="{{ $lg }}"]'); if (!win || win.__pb) return; win.__pb = true;
   var LG = '{{ $lg }}', VL = { nba: 'VORX', nfl: 'WAR', nhl: 'WAR' }[LG], VLAST = { nba: '2025-26', nfl: '2025', nhl: '2025-26' }[LG];
-  var VD = { E: ['Extend (long)', 'last season of his deal; at his xAAV he returns more over three seasons than the replacement that money buys, and his next deal projects two years or more'],
-             S: ['Extend (short)', 'last season of his deal; ahead of the replacement on one season only, or his next deal projects under two years (Noah\'s call: the one-season read ties last season carried forward)'], W: ['Let walk', 'last season of his deal; at his xAAV he returns less than the replacement that money buys'],
+  var VD = { E: ['Extend (LT)', 'last season of his deal; at his xAAV he returns more over three seasons than the replacement that money buys, and his next deal projects two years or more'],
+             S: ['Extend (ST)', 'last season of his deal; ahead of the replacement on one season only, or his next deal projects under two years (Noah\'s call: the one-season read ties last season carried forward)'], W: ['Let walk', 'last season of his deal; at his xAAV he returns less than the replacement that money buys'],
              K: ['Keep', 'under contract past this season; returns more than the replacement his money buys'], T: ['Trade', 'under contract past this season; returns less than the replacement his money buys'] };
   var MODE = { now: 'now', window: 'window', rebuild: 'rebuild' };
   var D = null, DEP = null, tab = 'timeline', lmode = '', SB = {}, SIGN = [], lsort = 'v0';
