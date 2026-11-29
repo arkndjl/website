@@ -309,6 +309,7 @@ th {
 .social-icons a:focus-visible {
   --ic-face: #241a3a;
   --ic-hi: var(--foreground);
+  --ic-step: #241a3a;
   outline-offset: 2px;
 }
 
@@ -325,6 +326,7 @@ th {
   background: var(--ic-face, var(--iris));
   border: 2px solid;
   border-color: var(--ic-hi, #c8c7ff) #241a3a #241a3a var(--ic-hi, #c8c7ff);
+  box-shadow: inset -2px -2px 0 var(--ic-step, #3a2d56);   /* the same step the drawn tiles carry */
 }
 
 .social-icons .si-tile img {
@@ -4867,7 +4869,7 @@ code, pre, kbd, samp, pre code, .highlight, .highlight pre, .highlight code {
 .winpane--art > .win__status { margin: 6px 8px 6px 12px; align-self: center; }
 @media (max-width: 684px) {
   .winpane--art .winpane__body { margin: 4px 0 4px 6px; }
-  .winpane--art .winpane__sprite svg, .winpane--art .winpane__sprite .px { width: 77px; height: 48px; }
+  .winpane--art .winpane__sprite svg, .winpane--art .winpane__sprite .px { width: 64px; height: 40px; }
   .winpane--art > .win__status { margin: 4px 6px 4px 8px; font-size: 0.9em; }
   .winpane--art > .win__status > span:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 }
@@ -5769,7 +5771,6 @@ html.ytp-max { overflow: hidden; }
   .fv__n dd { font-size: 1.15em; }
   .fv__find, .fv__chips { margin: 10px 8px 0; }
   .fv__chip { padding: 2px 6px; }
-  .fv__chip .px { width: 18px; height: 18px; }
   .fv__cards { margin: 8px 8px 0; }
 }
 

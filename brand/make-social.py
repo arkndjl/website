@@ -1,9 +1,9 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """Social link icons as on-palette pixel tiles: a 16 x 16 bevelled button (lilac highlight top-left, dark shadow
-bottom-right, purple face) with a 12 x 12 glyph in lilac / teal / white / dark. Used by the header
+bottom-right with a deep purple step inside it, iris face) with a 12 x 12 glyph centred on the face (x and y 2-13) in lilac / teal / white / dark. Used by the header
 (partials/social-icons.html) and the about/contact tiles (shortcodes/aboutcontact.html) as <use href="#icon-s-NAME">.
 The single-colour icons from make-icons.py stay for small inline uses (music player, ESEA rosters).
-Colours are CSS variables so hover can change them: --ic-face, --ic-hi, --ic-l, --ic-t.
+Colours are CSS variables so hover can change them: --ic-face, --ic-hi, --ic-step, --ic-l, --ic-t.
 Writes layouts/partials/icons-social.html and static/img/icons/s-NAME.svg.  Run: python3 brand/make-social.py"""
 import math, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -11,6 +11,7 @@ COL = {  # glyph char -> (css fill, literal for exported svg)
     'L': ('var(--ic-l,#c8c7ff)', '#c8c7ff'), 'T': ('var(--ic-t,#7fffd4)', '#7fffd4'),
     'W': ('#ffffff', '#ffffff'), 'D': ('#241a3a', '#241a3a'),
     'F': ('var(--ic-face,#5b46c2)', '#5b46c2'), 'H': ('var(--ic-hi,#c8c7ff)', '#c8c7ff'), 'S': ('#241a3a', '#241a3a'),
+    'E': ('var(--ic-step,#3a2d56)', '#3a2d56'),   # the step between the face and the shadow edge
 }
 
 def drawn(fn):
@@ -21,10 +22,10 @@ def x_logo(x, y):   # X: thick stroke top-left to bottom-right, thin stroke the 
     if x + y == 11 and y not in (5, 6): return 'T'
     return '.'
 
-def rss(x, y):
-    d = math.hypot(x + .5, 11.5 - y)
-    if d < 2.6: return 'T'
-    if 5 <= d < 6.6 or 9 <= d < 10.6: return 'L'
+def rss(x, y):   # a 3 x 3 dot in the corner and two arcs two pixels thick, three pixels apart
+    if x < 3 and y > 8: return '.' if (x, y) == (2, 9) else 'T'
+    d = math.hypot(x, 11 - y)
+    if 5.5 <= d < 7.5 or 9.5 <= d < 11.5: return 'L'
     return '.'
 
 G = {
@@ -143,6 +144,8 @@ def grid(glyph):
     for i in range(16):
         g[0][i] = g[i][0] = 'H'
         g[15][i] = g[i][15] = 'S'
+    for i in range(1, 15):
+        g[14][i] = g[i][14] = 'E'
     g[0][15] = g[15][0] = 'S'
     for y, r in enumerate(rows):
         for x, c in enumerate(r):
