@@ -5,10 +5,10 @@
        brand, shelf (groups), sort. Any filter or sort drops the packed placement for an even grid; reset restores it. */ -}}
 {{- $c := site.Data.arkcatalog | default dict -}}
 {{- $rows := sort ($c.items | default slice) "o" -}}
-{{- $TL := dict "top" "tops" "bottom" "bottoms" "outer" "jackets" "shoes" "shoes" "cap" "caps" "acc" "accessories" -}}
+{{- $TL := dict "top" "tops" "bottom" "bottoms" "outer" "jackets" "shoes" "shoes" "cap" "caps" "acc" "accessories" "jewelry" "jewelry" "fragrance" "fragrance" "tech" "tech" "home" "home" -}}
 {{- $types := slice }}{{ $brands := slice }}{{ $nsale := 0 }}{{ $nrs := 0 -}}
 {{- range $rows }}{{ with .type }}{{ if not (in $types .) }}{{ $types = $types | append . }}{{ end }}{{ end }}{{ with .brand }}{{ if not (in $brands .) }}{{ $brands = $brands | append . }}{{ end }}{{ end }}{{ if and .was .price (gt .was .price) }}{{ $nsale = add $nsale 1 }}{{ end }}{{ if .tbd }}{{ $nrs = add $nrs 1 }}{{ end }}{{ end -}}
-{{- $tord := slice }}{{ range slice "top" "bottom" "outer" "shoes" "cap" "acc" }}{{ if in $types . }}{{ $tord = $tord | append . }}{{ end }}{{ end }}{{ range $types }}{{ if not (in $tord .) }}{{ $tord = $tord | append . }}{{ end }}{{ end -}}
+{{- $tord := slice }}{{ range slice "top" "bottom" "outer" "shoes" "cap" "acc" "jewelry" "fragrance" "tech" "home" }}{{ if in $types . }}{{ $tord = $tord | append . }}{{ end }}{{ end }}{{ range $types }}{{ if not (in $tord .) }}{{ $tord = $tord | append . }}{{ end }}{{ end -}}
 <style>
 .post:has(.ac)>.post-title{display:none}
 .ac{--ac-bg:#07060b;--ac-line:#2a2340;--ac-a:#7fffd4;margin:0 0 2rem;background:var(--ac-bg);padding:10px;min-width:0}
