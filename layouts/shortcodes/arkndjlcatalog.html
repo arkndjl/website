@@ -24,6 +24,9 @@
 .ac-pr{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:16px;color:#07060b;background:#c8c7ff;padding:2px 6px;box-shadow:3px 3px 0 #000}
 .ac-pr s{font-size:10px;color:#4a3b6b}
 .ac-hero{display:block;width:100%;height:auto;aspect-ratio:3/1;max-width:100%;margin:0 0 10px;image-rendering:pixelated;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000}
+/* dark pieces (measured on load: mean luminance of the opaque pixels < 72 of 255) get a soft spotlight and a rim light */
+.ac-t.is-dark{background:radial-gradient(ellipse 62% 58% at 50% 44%,#2a2438 0%,#16131f 46%,#000 78%)}
+.ac-t.is-dark img{filter:drop-shadow(0 0 1px rgba(232,230,244,.7)) drop-shadow(0 0 6px rgba(200,199,255,.22))}
 /* filter bar */
 .ac-f{display:grid;gap:8px;margin:0 0 10px;padding:10px;background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000;color:#e8e6f4;-webkit-font-smoothing:none}
 .ac-f__q{display:flex;gap:8px;align-items:stretch}
@@ -122,6 +125,23 @@
     q.value = ''; f.querySelectorAll('select').forEach(function (x) { x.value = ''; });
     f.querySelectorAll('[data-ac-k]').forEach(function (row) { st[row.dataset.acK] = ''; row.querySelectorAll('button').forEach(function (x, i) { x.setAttribute('aria-pressed', i ? 'false' : 'true'); }); });
     apply();
+  });
+})();
+</script>
+<script>
+(function () {
+  // light the dark cutouts: one 24 px sample of each image, mean luminance of its opaque pixels
+  var cv = document.createElement('canvas'); cv.width = cv.height = 24; var g = cv.getContext('2d', { willReadFrequently: true });
+  function check(im) {
+    try {
+      g.clearRect(0, 0, 24, 24); g.drawImage(im, 0, 0, 24, 24);
+      var d = g.getImageData(0, 0, 24, 24).data, s = 0, n = 0;
+      for (var i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { s += .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]; n++; }
+      if (n && s / n < 72) im.closest('.ac-t').classList.add('is-dark');
+    } catch (e) {}
+  }
+  document.querySelectorAll('.ac-t img').forEach(function (im) {
+    if (im.complete && im.naturalWidth) check(im); else im.addEventListener('load', function () { check(im); }, { once: true });
   });
 })();
 </script>
