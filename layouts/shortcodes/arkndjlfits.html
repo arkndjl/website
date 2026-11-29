@@ -109,6 +109,10 @@
 .of-v.is-err{border-color:#ff8fb8;animation:of-sh .3s steps(3)}
 @keyframes of-sh{50%{transform:translateX(3px)}}
 .of-nr{font-size:11px;color:#5d5378;padding:0 4px;letter-spacing:.1em}
+/* every rating is public: checks and Xs on an outfit from everyone, Noah's included */
+.of-tl{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#9a8cc4;padding:0 4px;white-space:nowrap}
+.of-tl i{display:inline-block;width:9px;height:9px;-webkit-mask:var(--m) center/9px 9px no-repeat;mask:var(--m) center/9px 9px no-repeat}
+.of-tl i.y{--m:var(--of-yes);background:var(--ac-a)}.of-tl i.n{--m:var(--of-no);background:#ff8fb8;margin-left:4px}
 .of-ch{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}
 .of-ch::-webkit-scrollbar{display:none}
 .of-ch button{flex:none;font:inherit;font-size:12px;line-height:1;padding:6px 8px;min-height:30px;background:var(--ac-bg);color:#9a8cc4;border:1px solid var(--ac-line);border-radius:0;cursor:pointer}
@@ -193,7 +197,7 @@
   tb.innerHTML = '<button type="button" role="tab" aria-selected="true" data-t="">PIECES</button><button type="button" role="tab" aria-selected="false" data-t="shuffle">SHUFFLE</button><button type="button" role="tab" aria-selected="false" data-t="outfits">OUTFITS</button><button type="button" role="tab" aria-selected="false" data-t="stars">STARS</button>';
   var hero = ac.querySelector('.ac-hero'); if (hero) hero.after(tb); else ac.prepend(tb);
   tb.after(root);
-  var svEl = document.createElement('div'); svEl.className = 'of-sv'; svEl.id = 'outfits'; root.after(svEl);
+  var svEl = document.createElement('div'); svEl.className = 'of-sv'; svEl.id = 'outfits'; svEl.setAttribute('style', root.getAttribute('style') || ''); root.after(svEl);
   var srEl = document.createElement('div'); srEl.className = 'of-sr'; srEl.id = 'stars'; svEl.after(srEl);
   var BYID = {}; rows.forEach(function (r) { BYID[r.id] = r; });
   function openTab(t, push) {
@@ -509,7 +513,7 @@
       var when = x.t ? new Date(x.t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toLowerCase() : '';
       return '<a class="of-sv-c" href="#shuffle:' + encodeURIComponent(x.k) + '" title="' + ps.map(function (r) { return (r.b + ' ' + r.n).trim(); }).join(' / ').replace(/"/g, '&quot;') + '">' +
         '<div class="of-sv-b">' + im.map(function (o) { var b = o[1]; return '<img src="' + o[0].img + '" alt="" loading="lazy" decoding="async" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + b[2] + '%;height:' + b[3] + '%">'; }).join('') + '</div>' +
-        '<div class="of-sv-f">' + (x.s != null ? '<b title="colour match when checked">' + Math.round(x.s) + '</b>' : '') + '<span>' + when + '</span><em>' + money(tot) + (miss ? '+' : '') + '</em></div></a>';
+        '<div class="of-sv-f">' + (x.s != null ? '<b title="colour match when checked">' + Math.round(x.s) + '</b>' : '') + '<span>' + when + '</span>' + tl(x.k) + '<em>' + money(tot) + (miss ? '+' : '') + '</em></div></a>';
     }).join('');
     svEl.innerHTML = out || '<p class="of-sv-0">--</p>';
   }
@@ -541,7 +545,7 @@
       return '<li><a href="' + r.u + '" target="_blank" rel="noopener"><b>' + r.b + '</b>' + r.n + stars(r) + '</a>' + (pr ? '<em>' + pr + '</em>' : '') + '</li>';
     }).join('') + '<li class="of-tot"><em>' + money(tot) + (miss ? '+' : '') + '</em></li>';
     if (ac.classList.contains('is-of')) history.replaceState(null, '', '#shuffle:' + order.map(function (r) { return r.id; }).join(','));
-    if (rate) rate.querySelectorAll('[data-of-v]').forEach(function (b) { b.setAttribute('aria-pressed', mine[fkey(f)] === +b.dataset.ofV ? 'true' : 'false'); });
+    if (rate) { rate.querySelectorAll('[data-of-v]').forEach(function (b) { b.setAttribute('aria-pressed', mine[fkey(f)] === +b.dataset.ofV ? 'true' : 'false'); }); rate.querySelector('[data-of-tl]').innerHTML = tl(fkey(f)); }
   }
 
   /* ---- ratings: a check and an X for everyone. Noah's votes carry his key (from ?rate=, kept in this browser) and count apart;
@@ -555,8 +559,11 @@
     if (!VID) { VID = Array.from(crypto.getRandomValues(new Uint8Array(12)), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); localStorage.setItem('of-id', VID); }
     mine = JSON.parse(localStorage.getItem('of-mine') || '{}') || {};
   } catch (e) {}
-  var saved = null;
+  var saved = null, tally = {};
+  function tl(k) { var t = tally[k]; return t && (t.y || t.n) ? '<span class="of-tl" title="checks and Xs from everyone"><i class="y"></i>' + t.y + '<i class="n"></i>' + t.n + '</span>' : ''; }
+  function tadd(k, v, d) { var t = tally[k] = tally[k] || { y: 0, n: 0 }; if (v === 1) t.y += d; else if (v === 0) t.n += d; }
   fetch('/api/fits').then(function (r) { return r.ok ? r.json() : { rows: [] }; }).then(function (d) {
+    (d.rows || []).forEach(function (x) { tadd(x.k, x.v, 1); });
     (d.rows || []).forEach(function (x) { if (x.n) rated[x.k] = x.v; });
     saved = (d.rows || []).filter(function (x) { return x.n && x.v === 1; }).sort(function (a, b) { return (b.t || 0) - (a.t || 0); });
     if (ac.classList.contains('is-sv')) savedBoard();
@@ -564,7 +571,7 @@
     if (cur.top) show(cur, false);
   }).catch(function () {});
   rate = document.createElement('div'); rate.className = 'of-rate'; rate.setAttribute('role', 'group'); rate.setAttribute('aria-label', 'rate this outfit');
-  rate.innerHTML = '<button type="button" class="of-v of-v--y" data-of-v="1" aria-pressed="false" aria-label="yes" title="yes"></button><button type="button" class="of-v of-v--n" data-of-v="0" aria-pressed="false" aria-label="no" title="no"></button>' + (RKEY ? '<span class="of-nr" title="rated" data-of-nr>0</span>' : '');
+  rate.innerHTML = '<button type="button" class="of-v of-v--y" data-of-v="1" aria-pressed="false" aria-label="yes" title="yes"></button><button type="button" class="of-v of-v--n" data-of-v="0" aria-pressed="false" aria-label="no" title="no"></button>' + '<span data-of-tl></span>' + (RKEY ? '<span class="of-nr" title="rated" data-of-nr>0</span>' : '');
   root.querySelector('.of-bar').insertBefore(rate, root.querySelector('.of-ch'));
   rate.addEventListener('click', function (e) {
     var b = e.target.closest('[data-of-v]'); if (!b || !cur.top) return;
@@ -577,6 +584,7 @@
       .then(function (o) {
         b.disabled = false;
         if (!o.ok) { b.classList.add('is-err'); setTimeout(function () { b.classList.remove('is-err'); }, 900); return; }
+        if (mine[k] != null) tadd(k, mine[k], -1); if (!back) tadd(k, v, 1);
         if (back) delete mine[k]; else mine[k] = v;
         if (RKEY) { if (back) delete rated[k]; else rated[k] = v; rate.querySelector('[data-of-nr]').textContent = Object.keys(rated).length; }
         try { localStorage.setItem('of-mine', JSON.stringify(mine)); } catch (e) {}
