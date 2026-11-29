@@ -37,7 +37,7 @@
     {{- $mid := and (eq $s "top") (gt (len (findRE `(?i)hood|zip|sweater|sweatshirt|pullover|cardigan|fleece|crewneck|jacket|anorak` .name)) 0) -}}
     {{- $tg := index $tags .id | default dict -}}
     {{- $pc := index ($fit.pieces | default dict) .id | default dict -}}
-    {{- $rows = $rows | append (dict "id" .id "s" $s "mid" $mid "st" ($pc.st | default 2.5) "sn" ($pc.n | default 0) "sv" ($pc.nv | default 0) "tg" (dict "cat" ($tg.cat | default "") "aes" ($tg.aes | default "") "team" ($tg.team | default "") "form" ($tg.form | default 2)) "img" $img "b" (.brand | default "") "n" $t "u" (.u | default "") "p" (.price | default 0) "pt" (.pt | default "")) -}}
+    {{- $rows = $rows | append (dict "id" .id "s" $s "mid" $mid "st" ($pc.st | default 2.5) "sn" ($pc.n | default 0) "sv" ($pc.nv | default 0) "sb" ($pc.b | default 0) "sy" ($pc.y | default 0) "syv" ($pc.yv | default 0) "tg" (dict "cat" ($tg.cat | default "") "aes" ($tg.aes | default "") "team" ($tg.team | default "") "form" ($tg.form | default 2)) "img" $img "b" (.brand | default "") "n" $t "u" (.u | default "") "p" (.price | default 0) "pt" (.pt | default "")) -}}
   {{- end -}}
 {{- end -}}
 {{- if $rows }}
@@ -48,6 +48,33 @@
 .ac-tb button[aria-selected="true"]{color:#07060b;background:#c8c7ff;border-color:#c8c7ff}
 .ac.is-of>.ac-f,.ac.is-of>.ac-g,.ac.is-of>.ac-none{display:none!important}
 .ac:not(.is-of)>.of{display:none}
+.ac.is-sr>.ac-f,.ac.is-sr>.ac-g,.ac.is-sr>.ac-none{display:none!important}
+.ac:not(.is-sr)>.of-sr{display:none}
+/* STARS: every piece ranked by its piece stars (adjusted plus-minus, scripts/outfits_fit.py piece_stars); every column sorts */
+.of-sr{background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000;color:#e8e6f4;-webkit-font-smoothing:none}
+.of-sr-w{overflow-x:auto;max-height:78vh;overflow-y:auto}
+.of-sr table{border-collapse:separate;border-spacing:0;width:100%;min-width:640px;font-size:13px;line-height:1.2;margin:0}
+.of-sr th,.of-sr td{padding:6px 8px;border:0;border-bottom:1px solid #1a1626;text-align:right;white-space:nowrap;background:#000}
+.of-sr th{position:sticky;top:0;z-index:3;font-weight:normal;font-size:10px;letter-spacing:.12em;color:#9a8cc4;cursor:pointer;user-select:none;border-bottom:1px solid var(--ac-line)}
+.of-sr th:hover,.of-sr th[aria-sort]{color:#c8c7ff}
+.of-sr th[aria-sort="descending"]::after{content:" \25BE"}.of-sr th[aria-sort="ascending"]::after{content:" \25B4"}
+.of-sr .l{text-align:left}
+.of-sr .g{border-left:1px solid var(--ac-line)}
+.of-sr thead tr.of-sr-g th{cursor:default;color:#5d5378;text-align:center;border-bottom:0}
+.of-sr thead tr.of-sr-g th:hover{color:#5d5378}
+.of-sr thead tr:nth-child(2) th{top:22px}
+.of-sr td.of-sr-n,.of-sr th.of-sr-n{position:sticky;left:0;z-index:2;width:38px;min-width:38px;max-width:38px}
+.of-sr td.of-sr-p,.of-sr th.of-sr-p{position:sticky;left:38px;z-index:2;text-align:left;max-width:300px;border-right:1px solid var(--ac-line)}
+.of-sr th.of-sr-p,.of-sr th.of-sr-n{z-index:4}
+.of-sr-p a{display:flex;width:280px;align-items:center;gap:8px;color:#e8e6f4;text-decoration:none;min-width:0}
+.of-sr-p a:hover{color:var(--ac-a)}
+.of-sr .of-sr-p img{flex:none;display:block;width:40px;height:40px;max-width:none;margin:0;padding:0;border:0;background:none;box-shadow:none;object-fit:contain;image-rendering:auto}
+.of-sr-p span{display:flex;flex-direction:column;gap:2px;min-width:0;white-space:normal}
+.of-sr-p b{font-weight:normal;font-size:10px;letter-spacing:.08em;color:#9a8cc4}
+.of-sr td.of-sr-n{color:#5d5378}
+.of-sr td.pos{color:var(--ac-a)}.of-sr td.neg{color:#ff8fb8}
+.of-sr tbody tr:hover td{background:#0d0b14}
+@media (max-width:760px){.of-sr-p a{width:150px;gap:6px}.of-sr .of-sr-p img{width:30px;height:30px}.of-sr table{font-size:12px}.of-sr th,.of-sr td{padding:5px 6px}.of-sr td.of-sr-n,.of-sr th.of-sr-n{width:30px;min-width:30px;max-width:30px}.of-sr td.of-sr-p,.of-sr th.of-sr-p{left:30px}}
 .of{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:10px;align-items:start;color:#e8e6f4;-webkit-font-smoothing:none}
 .of *{box-sizing:border-box}
 .of-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000}
@@ -147,15 +174,19 @@
 
   /* ---- tabs: pieces | outfits, under the hero; #outfits opens it (a hash with ids after a colon restores an outfit) ---- */
   var tb = document.createElement('div'); tb.className = 'ac-tb'; tb.setAttribute('role', 'tablist');
-  tb.innerHTML = '<button type="button" role="tab" aria-selected="true" data-t="">PIECES</button><button type="button" role="tab" aria-selected="false" data-t="outfits">OUTFITS</button>';
+  tb.innerHTML = '<button type="button" role="tab" aria-selected="true" data-t="">PIECES</button><button type="button" role="tab" aria-selected="false" data-t="outfits">OUTFITS</button><button type="button" role="tab" aria-selected="false" data-t="stars">STARS</button>';
   var hero = ac.querySelector('.ac-hero'); if (hero) hero.after(tb); else ac.prepend(tb);
   tb.after(root);
+  var srEl = document.createElement('div'); srEl.className = 'of-sr'; srEl.id = 'stars'; root.after(srEl);
   function openTab(t, push) {
     ac.classList.toggle('is-of', t === 'outfits');
-    tb.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false'); });
+    ac.classList.toggle('is-sr', t === 'stars');
+    if (t === 'stars') { starsBoard(); if (push) history.replaceState(null, '', '#stars'); return tbSel(t); }
+    tbSel(t);
     if (push) history.replaceState(null, '', t ? '#outfits' : location.pathname + location.search);
     if (t === 'outfits') boot();
   }
+  function tbSel(t) { tb.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false'); }); }
   tb.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) openTab(b.dataset.t, true); });
 
   /* ---- colour: sRGB -> OKLab ---- */
@@ -387,6 +418,54 @@
     var t = ac.querySelector('.ac-t[href="' + r.u.replace(/"/g, '\\"') + '"]');
     if (t && !t.querySelector('.of-st')) t.insertAdjacentHTML('beforeend', stars(r));
   });
+  /* ---- STARS: every piece ranked by its stars; ties by the unrounded term, then votes. Each header sorts. ---- */
+  var SLOT = { top: 'top', bottom: 'bottom', shoes: 'shoes', outer: 'jacket', hat: 'hat', acc: 'acc', jew: 'jewelry' };
+  var SRC = [
+    ['#', 'rank by stars', function (r) { return r._rk; }, 0],
+    ['PIECE', 'brand and piece', function (r) { return (r.b + ' ' + r.n).toLowerCase(); }, 1],
+    ['SLOT', 'where it goes in an outfit', function (r) { return SLOT[r.s] || r.s; }, 1],
+    ['STARS', '1-5 in half steps, 2.5 = no votes yet; a star = .5 log-odds of a check with the colour score and the other pieces held fixed', function (r) { return +r.st; }, 0],
+    ['TERM', 'the piece\'s own term in log-odds of a check, shrunk to 0 (adjusted plus-minus)', function (r) { return +r.sb || 0; }, 0],
+    ['N', 'outfits with it that Noah rated', function (r) { return r.sn || 0; }, 0, 'g'],
+    ['CHK%', 'share of those Noah checked', function (r) { return r.sn ? r.sy / r.sn : -1; }, 0],
+    ['N', 'outfits with it that visitors rated', function (r) { return r.sv || 0; }, 0, 'g'],
+    ['CHK%', 'share of those visitors checked', function (r) { return r.sv ? r.syv / r.sv : -1; }, 0]
+  ];
+  var srSort = 0, srDir = 1, srBuilt = false;
+  function rankRows() {
+    var o = rows.slice().sort(function (a, b) { return (b.st - a.st) || ((b.sb || 0) - (a.sb || 0)) || ((b.sn + b.sv) - (a.sn + a.sv)); });
+    o.forEach(function (r, i) { r._rk = i && o[i - 1].st === r.st && (o[i - 1].sb || 0) === (r.sb || 0) ? o[i - 1]._rk : i + 1; });
+  }
+  function starsBoard() {
+    if (!srBuilt) {
+      rankRows(); srBuilt = true;
+      srEl.innerHTML = '<div class="of-sr-w"><table><thead><tr class="of-sr-g"><th colspan="5"></th><th class="g" colspan="2">NOAH</th><th class="g" colspan="2">VISITORS</th></tr><tr>' +
+        SRC.map(function (c, i) { return '<th scope="col" data-i="' + i + '" class="' + (i === 1 ? 'of-sr-p' : i === 0 ? 'of-sr-n' : c[3] ? 'l' : '') + (c[4] ? ' g' : '') + '" title="' + c[1] + '">' + c[0] + '</th>'; }).join('') +
+        '</tr></thead><tbody></tbody></table></div>';
+      srEl.querySelector('thead').addEventListener('click', function (e) {
+        var th = e.target.closest('th[data-i]'); if (!th) return; var i = +th.dataset.i;
+        if (srSort === i) srDir = -srDir; else { srSort = i; srDir = SRC[i][3] || i === 0 ? 1 : -1; }
+        drawStars();
+      });
+    }
+    drawStars();
+  }
+  function pct(n, y) { return n ? Math.round(100 * y / n) + '' : ''; }
+  function drawStars() {
+    var c = SRC[srSort], o = rows.slice().sort(function (a, b) {
+      var x = c[2](a), y = c[2](b), d = typeof x === 'string' ? x.localeCompare(y) : x - y;
+      return d * srDir || a._rk - b._rk;
+    });
+    srEl.querySelectorAll('th[data-i]').forEach(function (th) { if (+th.dataset.i === srSort) th.setAttribute('aria-sort', srDir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
+    srEl.querySelector('tbody').innerHTML = o.map(function (r) {
+      var b = +r.sb || 0;
+      return '<tr><td class="of-sr-n">' + r._rk + '</td><td class="of-sr-p"><a href="' + r.u + '" target="_blank" rel="noopener"><img src="' + r.img + '" alt="" loading="lazy" decoding="async"><span><b>' + r.b + '</b>' + r.n + '</span></a></td>' +
+        '<td class="l">' + (SLOT[r.s] || r.s) + '</td><td>' + stars(r) + '</td>' +
+        '<td class="' + (b > 0 ? 'pos' : b < 0 ? 'neg' : '') + '">' + (b > 0 ? '+' : '') + b.toFixed(2) + '</td>' +
+        '<td class="g">' + (r.sn || 0) + '</td><td>' + pct(r.sn, r.sy) + '</td><td class="g">' + (r.sv || 0) + '</td><td>' + pct(r.sv, r.syv) + '</td></tr>';
+    }).join('');
+  }
+
   function money(v) { var r = Math.round(v) === v; return '$' + v.toLocaleString('en-US', { minimumFractionDigits: r ? 0 : 2, maximumFractionDigits: r ? 0 : 2 }); }
   function show(f, anim) {
     var prev = cur; cur = f;
@@ -464,7 +543,8 @@
     b.addEventListener('click', function () { var k = b.dataset.ofOpt; opt[k] = !opt[k]; b.setAttribute('aria-pressed', opt[k] ? 'true' : 'false'); shuffle(); });
   });
   if (/^#outfits/.test(location.hash)) openTab('outfits', false);
-  window.addEventListener('hashchange', function () { if (/^#outfits/.test(location.hash) && !ac.classList.contains('is-of')) openTab('outfits', false); });
+  else if (location.hash === '#stars') openTab('stars', false);
+  window.addEventListener('hashchange', function () { if (/^#outfits/.test(location.hash) && !ac.classList.contains('is-of')) openTab('outfits', false); else if (location.hash === '#stars' && !ac.classList.contains('is-sr')) openTab('stars', false); });
 })();
 </script>
 {{- end }}
