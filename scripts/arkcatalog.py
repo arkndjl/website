@@ -21,7 +21,7 @@ IMG = os.path.join(ROOT, 'static', 'img', 'arkcatalog')
 SRC = '/mnt/project-files/wardrobe/catalog.json'
 
 CAT = {'shoes': 'shoes', 'cap': 'accessories', 'hat': 'accessories', 'sleeves': 'accessories', 'ring': 'accessories', 'necklace': 'accessories', 'bag': 'accessories'}   # page categories; the rest are clothes
-TYPE = {'tee': 'top', 'jersey': 'top', 'shirt': 'top', 'hoodie': 'top', 'sweater': 'top', 'jacket': 'outer', 'coat': 'outer',
+TYPE = {'tee': 'top', 'longsleeve': 'top', 'jersey': 'top', 'shirt': 'top', 'hoodie': 'top', 'sweater': 'top', 'jacket': 'outer', 'coat': 'outer',
         'pants': 'bottom', 'shorts': 'bottom', 'sweatpants': 'bottom', 'jeans': 'bottom', 'shoes': 'shoes', 'cap': 'cap', 'hat': 'cap'}
 
 
@@ -108,8 +108,9 @@ def build(src):
         cutout(os.path.join(base, src_img)).save(os.path.join(IMG, s + '.webp'), 'WEBP', quality=88, method=6)
         r = {'id': i['id'], 'grp': g, 'img': s + '.webp', 'name': i['name'], 'brand': i['brand'],
              'cat': CAT.get(i['cat'], 'clothes'), 'u': i['url'], 'd': i.get('added') or d.get('updated'),
-             'type': TYPE.get(i['cat'], 'acc'), 'shape': i['cat'],
+             'type': TYPE.get(i['cat'], 'acc'), 'shape': i['cat'], 'price': i['price'],
              's': sum(ord(ch) * (k + 1) for k, ch in enumerate(i['id']))}
+        if i.get('was'): r['was'] = i['was']
         rows.append(r)
     order = sorted(groups.values(), key=lambda g: -g['k'])   # newest wave first, wish list last
     placed = pack([dict(r, cat=r['shape']) for r in rows])   # catalog order, a small look-ahead to fill holes
@@ -120,7 +121,7 @@ def build(src):
         if gr is not None: r.update(r=gr + 1, c=gc + 1)
         rows.append(r)
     for g in order: g.pop('k')
-    out = {'about': 'ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, grp = shelf (wave-N, wish-list), o = catalog order; r / c = grid row / column (1-based, 6 columns), w x h = span in cells, m = background motif, s = its seed.',
+    out = {'about': 'ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, price / was = store price and the price before a sale, grp = shelf (wave-N, wish-list), o = catalog order; r / c = grid row / column (1-based, 6 columns), w x h = span in cells, m = background motif, s = its seed.',
            'asof': d.get('updated'), 'groups': order, 'items': rows}
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, indent=1)
     open(OUT, 'a').write('\n')
