@@ -653,7 +653,7 @@
   // and the three window buttons (48). Everything shares the bar's centre line; the ball's 8 px inset in the tab matches on
   // every side.
   var TBAR = 112;
-  function titleBar(g, wx, wy, ww, title, week, logo) {
+  function titleBar(g, wx, wy, ww, title, week, logo, word) {
     var cy = wy + 6 + TBAR / 2, k = sportBall();
     g.fillStyle = C.title; g.fillRect(wx + 6, wy + 6, ww - 12, TBAR);
     if (logo) g.drawImage(logo, wx + 22, cy - 32, 64, 64);
@@ -671,8 +671,13 @@
     }
     // a long title steps down (64, 56, 48 px, the pixel face's whole steps) before anything is cut
     var room = tabR - tw - (wx + 108) - 40, ts = 64;
+    var tx0 = wx + 108;
+    if (word) {   // a lettered name before the title (the ST. CLAIRE banner lettering on the catalogue cards), drawn pixel for pixel
+      g.drawImage(word, tx0, Math.round(cy - word.naturalHeight / 2), word.naturalWidth, word.naturalHeight);
+      tx0 += word.naturalWidth + 4; room -= word.naturalWidth + 4;
+    }
     g.font = ts + 'px ' + FONT; while (ts > 48 && g.measureText(title + '_').width > room) { ts -= 8; g.font = ts + 'px ' + FONT; }
-    g.fillStyle = C.white; g.fillText(fit(g, title, room - g.measureText('_').width) + '_', wx + 108, cy + 1);
+    g.fillStyle = C.white; g.fillText(fit(g, title, room - g.measureText('_').width) + '_', tx0, cy + 1);
   }
   // what the tab beside the ball says on a table graphic: the season week on a live board; on a board of past
   // seasons (all-time, past boards, history, a past season picked in its season select) the season or year it shows:
@@ -693,7 +698,8 @@
     if (ys.length) { ys.sort(); return ys[0] === ys[ys.length - 1] ? ys[0] : ys[0].slice(0, 4) + '-' + endYear(ys[ys.length - 1]); }
     var m = title.match(/\b(19|20)\d{2}(-(19|20)?\d{2})?\b/); return m ? m[0] : '';
   }
-  async function frame(w, h, title, stamp, link, tab) {
+  async function frame(w, h, title, stamp, link, tab, o) {
+    o = o || {};
     W = w; H = h;
     try { await document.fonts.load('48px "MS PGothic Pixel"'); } catch (e) {}   // draw only once the site face is in; never a fallback face
     await document.fonts.ready;
@@ -705,10 +711,12 @@
     for (var gx = 0; gx < W; gx += 16) for (var gy = 0; gy < H; gy += 16) g.fillRect(gx, gy, 2, 2);
     var wx = PAD, wy = PAD, ww = W - 2 * PAD, wh = H - 2 * PAD - 56;
     g.fillStyle = C.face; g.fillRect(wx, wy, ww, wh); bevel(g, wx, wy, ww, wh, true);
-    titleBar(g, wx, wy, ww, title, tab || seasonWeek(), logo);
+    titleBar(g, wx, wy, ww, title, tab || seasonWeek(), logo, o.word);
     g.font = '32px ' + FONT; g.fillStyle = C.lilac;
-    g.fillText(link || SITE, PAD, H - PAD - 8);
-    var right = '@ARKNDJL' + (stamp ? ' · ' + stamp : '');
+    var lx = PAD;
+    if (o.glyph && logo) { g.drawImage(logo, lx, H - PAD - 8 - 16, 32, 32); lx += 44; }   // the site glyph before the link
+    g.fillText(link || SITE, lx, H - PAD - 8);
+    var right = (o.right || '@ARKNDJL') + (stamp ? ' · ' + stamp : '');
     g.fillText(right, W - PAD - g.measureText(right).width, H - PAD - 8);
     return { canvas: canvas, g: g, x: wx + 24, y: wy + TBAR + 24, w: ww - 48, h: wh - TBAR - 48 };
   }
@@ -5657,7 +5665,9 @@
     var D = await window.__arkOutfit(btn.getAttribute('data-gfx-k') || ''); if (!D) return null;
     // a black frame and backdrop on this card (Noah, Nov 29), the title bar stays purple
     var cb = C.bg, cf = C.face; C.bg = '#07060b'; C.face = '#000';
-    try { var F = await frame(2160, 2700, 'ST. CLAIRE :: CATALOGUE', '', 'arkndjl.net/stclaire/catalogue', D.star ? '*OUTFITS' : 'OUTFIT'); } finally { C.bg = cb; C.face = cf; }
+    // ST. CLAIRE in the lettering of the ST. CLAIRE banner, the site glyph before the link, his name before the handle (Noah, Nov 29)
+    var word = await loadImg('{{ "img/px/stclaire-wordmark.png" | relURL }}');
+    try { var F = await frame(2160, 2700, word ? ' :: CATALOGUE' : 'ST. CLAIRE :: CATALOGUE', '', 'arkndjl.net/stclaire/catalogue', D.star ? '*OUTFITS' : 'OUTFIT', { word: word, glyph: 1, right: 'NOAH DENGLER ;;; @ARKNDJL' }); } finally { C.bg = cb; C.face = cf; }
     F.canvas._name = D.ids.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60);
     var g = F.g, x = F.x, y = F.y, w = F.w, h = F.h, gap = 24, n = D.pieces.length;
     var logo = await loadImg('{{ "img/px/stclaire-logo.png" | relURL }}');
@@ -5682,7 +5692,9 @@
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     rects.forEach(function (q) {
       ['X', 'dx'].forEach(function (f) { q[f] = ox + k0 * q[f]; }); ['Y', 'dy'].forEach(function (f) { q[f] = oy + k0 * q[f]; }); ['BW', 'BH', 'dw', 'dh'].forEach(function (f) { q[f] *= k0; });
-      g.drawImage(q.p.im, q.sx, q.sy, q.cw, q.ch, q.dx, q.dy, q.dw, q.dh); q.id = q.p.id;
+      if (q.p.m) { g.save(); g.translate(q.dx + q.dw, q.dy); g.scale(-1, 1); g.drawImage(q.p.im, q.sx, q.sy, q.cw, q.ch, 0, 0, q.dw, q.dh); g.restore(); }   // the second shoe of a pair
+      else g.drawImage(q.p.im, q.sx, q.sy, q.cw, q.ch, q.dx, q.dy, q.dw, q.dh);
+      q.id = q.p.id;
     });
     g.imageSmoothingEnabled = false;
     // a lilac #n beside each piece (Noah, Nov 29: no box): left of it (middle, then top), else right, else above, else below, wherever it
@@ -5690,7 +5702,10 @@
     var NF = 'italic 40px ' + FONT; g.font = NF;
     var placed = [];
     function hits(bx) { return rects.concat(placed).some(function (q) { var X = q.dx != null ? q.dx : q.X, Y = q.dy != null ? q.dy : q.Y, W = q.dw != null ? q.dw : q.W, H = q.dh != null ? q.dh : q.H; return bx.X < X + W && bx.X + bx.W > X && bx.Y < Y + H && bx.Y + bx.H > Y; }) || bx.X < x + 8 || bx.Y < sy + 8 || bx.X + bx.W > x + w - 8 || bx.Y + bx.H > sy + sh - 8; }
-    rects.slice().sort(function (p0, q0) { return NUM[p0.id] - NUM[q0.id]; }).forEach(function (q) {
+    // one number a piece: the two shoes of a pair share theirs, beside the pair as a whole
+    var one = {}; rects.forEach(function (q) { var u = one[q.id]; if (!u) { one[q.id] = { id: q.id, dx: q.dx, dy: q.dy, dw: q.dw, dh: q.dh }; return; }
+      var x1 = Math.max(u.dx + u.dw, q.dx + q.dw), y1 = Math.max(u.dy + u.dh, q.dy + q.dh); u.dx = Math.min(u.dx, q.dx); u.dy = Math.min(u.dy, q.dy); u.dw = x1 - u.dx; u.dh = y1 - u.dy; });
+    Object.keys(one).map(function (k) { return one[k]; }).sort(function (p0, q0) { return NUM[p0.id] - NUM[q0.id]; }).forEach(function (q) {
       var k = NUM[q.id]; if (!k) return;
       var t = '#' + k, tw = Math.ceil(g.measureText(t).width) + 6, th = 44, gp = 12;
       var c = [{ X: q.dx - tw - gp, Y: q.dy + q.dh / 2 - th / 2 }, { X: q.dx - tw - gp, Y: q.dy }, { X: q.dx + q.dw + gp, Y: q.dy + q.dh / 2 - th / 2 },
@@ -5701,8 +5716,8 @@
     });
     // the key
     var ky = sy + sh + 12; g.fillStyle = '#000'; g.fillRect(x, ky, w, keyH); bevel(g, x, ky, w, keyH, false, 4);
-    var lz = keyH - 24 >= 192 ? 192 : 128, cw0 = Math.floor((w - 40 - (logo ? lz + 40 : 0)) / kc), oy0 = ky + Math.round((keyH - kr * eh) / 2);
-    if (logo) g.drawImage(logo, x + w - 20 - lz, ky + Math.round((keyH - lz) / 2), lz, lz);
+    var lz = Math.min(keyH - 8, 256), cw0 = Math.floor((w - 40 - (logo ? lz + 40 : 0)) / kc), oy0 = ky + Math.round((keyH - kr * eh) / 2);
+    if (logo) g.drawImage(logo, x + w - 12 - lz, ky + Math.round((keyH - lz) / 2), lz, lz);   // as big as the key's box allows (Noah, Nov 29)
     // each entry: the brand, then #n :: short name (Noah, Nov 29: the one place kept minimal)
     D.pieces.forEach(function (p, i) {
       var col = Math.floor(i / kr), row = i % kr, ex = x + 24 + col * cw0, ey = oy0 + row * eh, cw1 = cw0 - 24;
