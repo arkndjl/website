@@ -8,7 +8,7 @@ data/post_charts.json {id: {svg, legend}} and placed with {{< postchart "<id>" >
 xpm-*: the XPM stabilization post, from data/nba_xpm_stability_research.json and the pXPM shrink fits
 (old k 600 = nba_xpm.SHRINK_K; next-season RMSEs and the new pXPM from scripts/nba_pxpm_research.py).
 cbb-*: the college XPM post, from data/cbb_xpm_research.json.
-p1-*: Process #1, from the ARKLOG, site stats and LAURSEN_111 social files."""
+p1-*: Process #1, from the ARKLOG, site stats and the LAURSEN_111 and ARKNDJL social files."""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import library_build as LB
@@ -75,7 +75,7 @@ def process1_charts():
     import datetime as dt
     out = {}
     a = json.load(open(os.path.join(ROOT, 'data', 'arklog.json')))
-    wk = [w for w in a['weeks'] if '2026-10-26' <= w[0] <= '2026-11-23']
+    wk = [w for w in a['weeks'] if '2026-10-26' <= w[0] <= '2026-11-30']
     lab = lambda d: dt.date.fromisoformat(d).strftime('%b %-d')
     out['p1-weeks'] = {'legend': ['shipped', 'part shipped', 'failed'], 'svg': LB.chart_svg({
         'title': 'Tests by week', 'type': 'bar', 'x_label': 'week of', 'y_label': 'tests',
@@ -93,10 +93,12 @@ def process1_charts():
     for r in rows:
         if r['d'][:7] == '2026-11' and r.get('n'):
             sec[r['sec']] = sec.get(r['sec'], 0) + 1
+    w0 = LB.W; LB.W = 420
     out['p1-sections'] = {'legend': ['merged changes'], 'svg': LB.chart_svg({
         'title': 'November changes by section', 'type': 'bar', 'x_label': '', 'y_label': 'changes',
-        'series': [{'points': [{'x': {'ARKBOARD': 'ARKBOARD', 'LAURSEN_111': 'LAURSEN', 'ST. CLAIRE': 'ST. CLAIRE'}.get(k, k), 'y': v}
+        'series': [{'points': [{'x': {'LAURSEN_111': 'L_111', 'ST. CLAIRE': 'ST. C', 'ARKLIBRARY': 'LIBRARY'}.get(k, k), 'y': v}
                                for k, v in sorted(sec.items(), key=lambda t: -t[1])]}]})}
+    LB.W = w0
     ls = json.load(open(os.path.join(ROOT, 'data', 'laursen_socials.json')))['series']
     day = {}
     for p in ls:
@@ -105,6 +107,24 @@ def process1_charts():
     out['p1-laursen'] = {'legend': [n for _, n in nets], 'svg': LB.chart_svg({
         'title': 'LAURSEN_111 followers by day', 'x_label': 'November', 'y_label': 'followers',
         'series': [{'points': [{'x': d, 'y': p[k]} for d, p in sorted(day.items()) if p.get(k) is not None]} for k, _ in nets]})}
+    nov = sorted((d, v) for d, v in s.items() if d[:7] == '2026-11')
+    out['p1-days'] = {'legend': ['visitors', 'page views'], 'svg': LB.chart_svg({
+        'title': 'Visitors and page views by day', 'x_label': 'November', 'y_label': 'a day',
+        'series': [{'points': [{'x': int(d[8:]), 'y': v.get(k, 0)} for d, v in nov]} for k in ('u', 'pv')]})}
+    mon = {m['mo']: m for m in a['months']}
+    out['p1-months'] = {'legend': ['October', 'November'], 'svg': LB.chart_svg({
+        'title': 'Tests by verdict and month', 'type': 'bar', 'x_label': '', 'y_label': 'tests',
+        'series': [{'points': [{'x': n, 'y': mon[m][k]} for k, n in (('s', 'shipped'), ('m', 'part shipped'), ('f', 'failed'))]}
+                   for m in ('2026-10', '2026-11')]})}
+    ak = json.load(open(os.path.join(ROOT, 'data', 'arkndjl_socials.json')))
+    xd = {}
+    for p in ak['series']:
+        t = dt.datetime.fromtimestamp(p['t'] / 1000, dt.timezone.utc)
+        if t.month == 11 and p.get('x') is not None:
+            xd[t.day] = p['x']
+    out['p1-x'] = {'legend': ['@ARKNDJL followers on X'], 'svg': LB.chart_svg({
+        'title': '@ARKNDJL followers on X by day', 'x_label': 'November', 'y_label': 'followers',
+        'series': [{'points': [{'x': d, 'y': v} for d, v in sorted(xd.items())]}]})}
     return out
 
 
