@@ -1,5 +1,5 @@
 {{- /* One WAVE panel (content/arkndjl-wave.md, inside {{< arkndjlwave >}}'s tabs), from data/wave.json:
-       {{< wavepanel p="collections|new in|headlines|sales|knicks|mets|bands|collabs|staples|merch|shows|screen|tickets|promos|brands" tab="<tab name>" >}}.
+       {{< wavepanel p="taste|collections|new in|headlines|sales|knicks|mets|bands|collabs|staples|merch|shows|screen|tickets|promos|brands" tab="<tab name>" >}}.
        Cards and rows carry data-who so the logo strip can filter them. Table notes live in th titles / the status bar hover. */ -}}
 {{- $lg := printf "/img/px/wave-logos.svg?v=%s#px-wv-" (substr (readFile "static/img/px/wave-logos.svg" | md5) 0 8) -}}
 {{- $w := site.Data.wave | default dict -}}
@@ -9,7 +9,37 @@
 {{- range $w.suggested }}{{ $names = merge $names (dict .id .name) }}{{ end -}}
 {{- $btn := `<span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>` | safeHTML -}}
 {{- $blocks := `<span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>` | safeHTML -}}
-{{- if eq $p "collections" }}
+{{- if eq $p "taste" }}
+{{- /* data/wave_taste.json (hand-kept from the ARK wardrobe taste profile, updated after each round of idea waves): what
+       Noah keeps, keep rates by category and brand, the score weights and their history, and the loop. Tables only. */ -}}
+{{- $t := site.Data.wave_taste | default dict -}}
+<div class="win" data-tab="{{ $tab }}">
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-brush"/></svg>taste.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btn }}</div>
+  <div class="wv-body wv-taste">
+    <table><thead><tr><th>keeps</th><th></th></tr></thead><tbody>
+    {{- range $t.keeps }}<tr><td>{{ .k }}</td><td class="wrap">{{ .v }}</td></tr>{{ end }}
+    </tbody></table>
+    <table><thead><tr><th>category</th><th title="kept / shown">kept</th><th title="keep rate">rate</th></tr></thead><tbody>
+    {{- range $t.cats }}{{ $r := cond (gt .n 0) (div (mul 100.0 .k) .n) 0.0 }}<tr><td>{{ .c }}</td><td>{{ .k }} / {{ .n }}</td><td><span class="wv-tbar"><i style="width:{{ $r }}%"></i></span>{{ math.Round $r }}%</td></tr>{{ end }}
+    </tbody></table>
+    <table><thead><tr><th></th><th>brand</th><th title="kept / shown">kept</th><th>kept pieces</th><th>passed</th></tr></thead><tbody>
+    {{- range $t.brands }}<tr data-who="{{ .who }}"><td class="lgc">{{ with .who }}<svg class="lg lg--xs" aria-hidden="true"><use href="{{ $lg }}{{ . }}"/></svg>{{ end }}</td><td class="wrap">{{ .b }}</td><td>{{ .k }} / {{ .n }}</td><td class="wrap">{{ .kept }}</td><td class="wrap">{{ .passed }}</td></tr>{{ end }}
+    </tbody></table>
+    {{- with $t.score }}
+    <table><thead><tr><th>score {{ .v }}</th><th title="points of 100">pts</th><th>scale</th></tr></thead><tbody>
+    {{- range .parts }}<tr><td>{{ .p }}</td><td>{{ .w }}</td><td class="wrap">{{ .how }}</td></tr>{{ end }}
+    </tbody></table>
+    {{- end }}
+    <table><thead><tr><th>version</th><th>weights</th></tr></thead><tbody>
+    {{- range $t.history }}<tr><td>{{ .v }}</td><td class="wrap">{{ .w }}</td></tr>{{ end }}
+    </tbody></table>
+    <table><thead><tr><th>loop</th><th></th></tr></thead><tbody>
+    {{- range $i, $r := $t.loop }}<tr><td>{{ add $i 1 }} {{ .s }}</td><td class="wrap">{{ .v }}</td></tr>{{ end }}
+    </tbody></table>
+  </div>
+  <div class="win__status" title="{{ $t.about }}">{{ with $t.round }}<span>{{ .waves }} waves</span><span>{{ .keeps }} / {{ .ideas }} kept</span>{{ end }}{{ with $t.asof }}<span>{{ (time .).Format "Jan 2" }}</span>{{ end }}{{ $blocks }}</div>
+</div>
+{{- else if eq $p "collections" }}
 {{- $rows := $w.showcases | default slice -}}
 <div class="win" data-tab="{{ $tab }}">
   <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-brush"/></svg>collections.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btn }}</div>
