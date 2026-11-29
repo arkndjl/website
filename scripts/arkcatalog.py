@@ -49,7 +49,8 @@ def cutout(path):
 # tile shape options by category: (cols, rows) on a 6-column grid. pack() picks one per item so the grid has no holes.
 VAR = {'jacket': [(3, 3), (4, 3), (3, 2), (4, 2)], 'hoodie': [(3, 3), (4, 3), (3, 2)],
        'sweatpants': [(2, 3), (2, 4), (3, 3)], 'sleeves': [(2, 3), (2, 2), (3, 2)],
-       'shoes': [(3, 2), (4, 2), (2, 2)], 'ring': [(2, 2), (3, 2), (2, 3)], 'cap': [(2, 2), (3, 2), (2, 3)]}
+       'shoes': [(3, 2), (4, 2), (2, 2)], 'ring': [(2, 2), (3, 2), (2, 3)], 'cap': [(2, 2), (3, 2), (2, 3)],
+       'jeans': [(2, 3), (2, 4), (3, 3)]}
 DEF = [(2, 2), (3, 2), (2, 3), (3, 3)]
 COLS = 6
 
