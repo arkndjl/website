@@ -110,11 +110,14 @@
   columns rank, piece (pinned), slot, stars, term, and Noah's / visitors' N and CHK% (`y` / `yv` in `pieces`), and * = outfits with it Noah starred; every header sorts.
 - Outfit GFX (Noah, Nov 29): a GFX button on SHUFFLE and on every *OUTFITS card draws a 4:5 card (`buildOutfit` in gfx.js from
   `window.__arkOutfit` in arkndjlfits.html), kept minimal (Noah): black frame, the outfit scaled to fill the stage, a teal italic #n
-  beside each piece (no box), a key of brand over "#n :: short name" (no price, no link), and the ST. CLAIRE logo. On *OUTFITS each
+  beside each piece (no box), a key of brand over "#n :: short name" (no price, no link), the ST. CLAIRE logo as big as the key allows, ST. CLAIRE in the
+  banner lettering on the title bar (`static/img/px/stclaire-wordmark.png`, from the banner's `word.py`), the site glyph before the link, and "NOAH DENGLER ;;; @ARKNDJL". On *OUTFITS each
   card has his star (key only): unstarring takes it out of *OUTFITS and keeps his check; it stays dimmed until the list is drawn again.
 - Outfit layout (Noah, Nov 29): one layout for SHUFFLE, *OUTFITS and the card (`layout()` / `cm()` in arkndjlfits.html), at true size:
   each kind has a real measure (top length, pants length, shoe pair width, cap width), worn order down the middle (pants under the top's
-  hem, shoes over the pants' hem), the jacket behind the top shifted left, bags and jewelry beside it (jewelry larger than life).
+  hem, shoes over the pants' hem), the jacket behind the top shifted left, bags and jewelry beside it (jewelry larger than life, big enough
+  to see the detail). A photo of one shoe is drawn twice, one under each leg, toes out (`toe` from `read()`); photos that already show a pair are
+  listed in `PAIR` (a new pair photo goes there).
 - CREED tab (Noah, Nov 29; `#creed`, `arkndjlcreed.html` before `arkndjlfits` in content/arkndjl-catalog.md, button in arkndjlfits): philosophy in Noah's own words only
   (`data/creed.json`, from his answers; never add to it), keywords (his list, then catalogue words), palette read from the cutouts
   (`scripts/creed_palette.py` -> `data/creed_palette.json`: piece medians in OKLab, lilac by hue, iridescent the coffee table's bands),
