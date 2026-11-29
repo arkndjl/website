@@ -1,7 +1,7 @@
 {{- /* CATALOGUE > SHUFFLE, OUTFITS and STARS (content/arkndjl-catalog.md, after {{< arkndjlcatalog >}}; Noah, Nov 29). The page's JS adds a
        pieces | shuffle | outfits | stars tab strip under the hero, moves these blocks into .ac and hides the grid and filter bar while
        one is open (#shuffle, with ids after a colon for one outfit; old #outfits:<ids> links still open SHUFFLE). *OUTFITS (#outfits) is
-       every outfit Noah starred (the star beside check / X, his key only), newest first, each opening in SHUFFLE. Nothing here is typed in: the wearable rows of data/arkcatalog.json (written by the ARK side, never
+       every outfit Noah starred (the star beside check / X, his key only), in a random order a visit, each opening in SHUFFLE. Nothing here is typed in: the wearable rows of data/arkcatalog.json (written by the ARK side, never
        edited here) go to the browser, which reads each cutout's colours on a canvas and scores outfits by colour rules.
 
        Colour (OKLab / OKLCH, per cutout): opaque pixels at 128 px, k-means k = 5 seeded farthest-first, clusters under 6% dropped
@@ -62,6 +62,7 @@
 .of-sv-f b{font-weight:normal;font-size:15px;line-height:1;padding:3px 6px;background:var(--ac-a);color:#07060b;box-shadow:3px 3px 0 #000}
 .of-sv-f span{color:#5d5378}
 .of-sv-f em{margin-left:auto;font-style:normal;color:#07060b;background:#c8c7ff;padding:2px 6px;box-shadow:3px 3px 0 #000}
+.of-sv-bar{grid-column:1/-1;display:flex;padding:10px;background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000}
 .of-sv-0{grid-column:1/-1;padding:2rem 0;text-align:center;color:#5d5378}
 @media (max-width:760px){.of-sv{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.of-sv-f{flex-wrap:wrap;gap:4px 6px;font-size:10px}.of-sv-f b{font-size:13px}}
 .ac:not(.is-sr)>.of-sr{display:none}
@@ -195,25 +196,25 @@
   var rows = JSON.parse(document.getElementById('of-data').textContent || '[]');
 
   /* ---- tabs: pieces | shuffle | outfits | stars, under the hero. #shuffle opens the shuffle (ids after a colon restore an outfit; the
-     old #outfits:<ids> links still land there), #outfits the outfits Noah starred, #stars the piece stars. ---- */
+     old #outfits:<ids> links still land there), #outfits the outfits Noah starred, #ratings (or the old #stars) the piece stars. ---- */
   var tb = document.createElement('div'); tb.className = 'ac-tb'; tb.setAttribute('role', 'tablist');
-  tb.innerHTML = '<button type="button" role="tab" aria-selected="true" data-t="">PIECES</button><button type="button" role="tab" aria-selected="false" data-t="shuffle">SHUFFLE</button><button type="button" role="tab" aria-selected="false" data-t="outfits">*OUTFITS</button><button type="button" role="tab" aria-selected="false" data-t="stars">STARS</button>';
+  tb.innerHTML = '<button type="button" role="tab" aria-selected="true" data-t="">PIECES</button><button type="button" role="tab" aria-selected="false" data-t="shuffle">SHUFFLE</button><button type="button" role="tab" aria-selected="false" data-t="outfits">*OUTFITS</button><button type="button" role="tab" aria-selected="false" data-t="stars">RATINGS</button>';
   var hero = ac.querySelector('.ac-hero'); if (hero) hero.after(tb); else ac.prepend(tb);
   tb.after(root);
   var svEl = document.createElement('div'); svEl.className = 'of-sv'; svEl.id = 'outfits'; svEl.setAttribute('style', root.getAttribute('style') || ''); root.after(svEl);
-  var srEl = document.createElement('div'); srEl.className = 'of-sr'; srEl.id = 'stars'; svEl.after(srEl);
+  var srEl = document.createElement('div'); srEl.className = 'of-sr'; srEl.id = 'ratings'; svEl.after(srEl);
   var BYID = {}; rows.forEach(function (r) { BYID[r.id] = r; });
   function openTab(t, push) {
     ac.classList.toggle('is-of', t === 'shuffle');
     ac.classList.toggle('is-sv', t === 'outfits');
     ac.classList.toggle('is-sr', t === 'stars');
     tbSel(t);
-    if (push) history.replaceState(null, '', t ? '#' + t : location.pathname + location.search);
+    if (push) history.replaceState(null, '', t ? '#' + (t === 'stars' ? 'ratings' : t) : location.pathname + location.search);
     if (t === 'stars') starsBoard();
     if (t === 'outfits') savedBoard();
     if (t === 'shuffle') { if (ready) restore() || (cur.top || shuffle()); else boot(); }
   }
-  function tabOf(h) { return /^#(shuffle|outfits:)/.test(h) ? 'shuffle' : h === '#outfits' ? 'outfits' : h === '#stars' ? 'stars' : null; }
+  function tabOf(h) { return /^#(shuffle|outfits:)/.test(h) ? 'shuffle' : h === '#outfits' ? 'outfits' : h === '#ratings' || h === '#stars' ? 'stars' : null; }
   function tbSel(t) { tb.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false'); }); }
   tb.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) openTab(b.dataset.t, true); });
 
@@ -517,7 +518,10 @@
     Object.keys(col).forEach(function (i) { var b = th[2 + col[i]], r = BYID[i]; if (!isFinite(b)) return; r.sb = Math.round(b * 1000) / 1000; r.st = Math.max(1, Math.min(5, Math.round((2.5 + b / SSTEP) * 2) / 2)); });
   }
   function restar() {
-    liveStars(allRows); tileStars();
+    liveStars(allRows);
+    rows.forEach(function (r) { r.sst = 0; });
+    Object.keys(starred).forEach(function (k) { k.split(',').forEach(function (id) { if (BYID[id]) BYID[id].sst++; }); });
+    tileStars();
     if (srBuilt) { rankRows(); drawStars(); }
     if (cur.top) show(cur, false);
   }
@@ -531,6 +535,7 @@
     ['TERM', 'the piece\'s own term in log-odds of a check, shrunk to 0 (adjusted plus-minus)', function (r) { return +r.sb || 0; }, 0],
     ['N', 'outfits with it that Noah rated', function (r) { return r.sn || 0; }, 0, 'g'],
     ['CHK%', 'share of those Noah checked', function (r) { return r.sn ? r.sy / r.sn : -1; }, 0],
+    ['*', 'outfits with it that Noah starred (saved to *OUTFITS)', function (r) { return r.sst || 0; }, 0],
     ['N', 'outfits with it that visitors rated', function (r) { return r.sv || 0; }, 0, 'g'],
     ['CHK%', 'share of those visitors checked', function (r) { return r.sv ? r.syv / r.sv : -1; }, 0]
   ];
@@ -542,7 +547,7 @@
   function starsBoard() {
     if (!srBuilt) {
       rankRows(); srBuilt = true;
-      srEl.innerHTML = '<div class="of-sr-w"><table><thead><tr class="of-sr-g"><th colspan="5"></th><th class="g" colspan="2">NOAH</th><th class="g" colspan="2">VISITORS</th></tr><tr>' +
+      srEl.innerHTML = '<div class="of-sr-w"><table><thead><tr class="of-sr-g"><th colspan="5"></th><th class="g" colspan="3">NOAH</th><th class="g" colspan="2">VISITORS</th></tr><tr>' +
         SRC.map(function (c, i) { return '<th scope="col" data-i="' + i + '" class="' + (i === 1 ? 'of-sr-p' : i === 0 ? 'of-sr-n' : c[3] ? 'l' : '') + (c[4] ? ' g' : '') + '" title="' + c[1] + '">' + c[0] + '</th>'; }).join('') +
         '</tr></thead><tbody></tbody></table></div>';
       srEl.querySelector('thead').addEventListener('click', function (e) {
@@ -565,12 +570,16 @@
       return '<tr><td class="of-sr-n">' + r._rk + '</td><td class="of-sr-p"><a href="' + r.u + '" target="_blank" rel="noopener"><img src="' + r.img + '" alt="" loading="lazy" decoding="async"><span><b>' + r.b + '</b>' + r.n + '</span></a></td>' +
         '<td class="l">' + (SLOT[r.s] || r.s) + '</td><td>' + stars(r) + '</td>' +
         '<td class="' + (b > 0 ? 'pos' : b < 0 ? 'neg' : '') + '">' + (b > 0 ? '+' : '') + b.toFixed(2) + '</td>' +
-        '<td class="g">' + (r.sn || 0) + '</td><td>' + pct(r.sn, r.sy) + '</td><td class="g">' + (r.sv || 0) + '</td><td>' + pct(r.sv, r.syv) + '</td></tr>';
+        '<td class="g">' + (r.sn || 0) + '</td><td>' + pct(r.sn, r.sy) + '</td><td>' + (r.sst || '') + '</td><td class="g">' + (r.sv || 0) + '</td><td>' + pct(r.sv, r.syv) + '</td></tr>';
     }).join('');
   }
 
-  /* ---- *OUTFITS: every outfit Noah starred (stars on /api/fits), newest first; a card opens the outfit in SHUFFLE ---- */
-  function savedList() { saved = Object.keys(starred).map(function (k) { return { k: k, t: starred[k], s: score0[k] }; }).sort(function (a, b) { return b.t - a.t; }); }
+  /* ---- *OUTFITS: every outfit Noah starred (stars on /api/fits), random order a visit; a card opens the outfit in SHUFFLE ---- */
+  // *OUTFITS comes in a random order, drawn once a visit (and again from its own dice), so the minute refetch never reorders it
+  var svOrd = {};
+  function svRank(k) { if (!(k in svOrd)) svOrd[k] = Math.random(); return svOrd[k]; }
+  function savedList() { saved = Object.keys(starred).map(function (k) { return { k: k, t: starred[k], s: score0[k] }; }).sort(function (a, b) { return svRank(a.k) - svRank(b.k); }); }
+  svEl.addEventListener('click', function (e) { if (!e.target.closest('[data-sv-go]')) return; svOrd = {}; savedList(); savedBoard(); });
   function savedBoard() {
     if (!saved) { svEl.innerHTML = '<p class="of-sv-0">...</p>'; return; }
     var out = saved.map(function (x) {
@@ -587,7 +596,7 @@
         '<div class="of-sv-b">' + im.map(function (o) { var b = o[1]; return '<img src="' + o[0].img + '" alt="" loading="lazy" decoding="async" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + b[2] + '%;height:' + b[3] + '%">'; }).join('') + '</div>' +
         '<div class="of-sv-f">' + (x.s != null ? '<b title="colour match when rated">' + Math.round(x.s) + '</b>' : '') + '<span>' + when + '</span>' + tl(x.k) + '<em>' + money(tot) + (miss ? '+' : '') + '</em></div></a>';
     }).join('');
-    svEl.innerHTML = out || '<p class="of-sv-0">--</p>';
+    svEl.innerHTML = out ? '<div class="of-sv-bar"><button type="button" class="of-go" data-sv-go>SHUFFLE</button></div>' + out : '<p class="of-sv-0">--</p>';
   }
 
   function money(v) { var r = Math.round(v) === v; return '$' + v.toLocaleString('en-US', { minimumFractionDigits: r ? 0 : 2, maximumFractionDigits: r ? 0 : 2 }); }
@@ -639,10 +648,11 @@
   return fetch('/api/fits', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (d) {
     tally = {}; rated = {}; starred = {};
     (d.rows || []).forEach(function (x) { tadd(x.k, x.v, 1); });
-    allRows = (d.rows || []).slice(); restar();
+    allRows = (d.rows || []).slice();
     (d.rows || []).forEach(function (x) { if (x.n) rated[x.k] = x.v; });
     (d.rows || []).forEach(function (x) { if (x.n) score0[x.k] = x.s; });
     (d.stars || []).forEach(function (x) { starred[x.k] = x.t; });
+    restar();
     savedList();
     if (ac.classList.contains('is-sv')) savedBoard();
     if (RKEY) { mine = {}; Object.keys(rated).forEach(function (k) { mine[k] = rated[k]; }); if (rate) rate.querySelector('[data-of-nr]').textContent = Object.keys(rated).length; }
@@ -663,9 +673,18 @@
         .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
         .then(function () {
           st.disabled = false;
-          if (on) { starred[ks] = Date.now(); if (mine[ks] == null) { mine[ks] = 1; rated[ks] = 1; tadd(ks, 1, 1); score0[ks] = scs.c; if (allRows) { allRows.push({ k: ks, v: 1, s: scs.c, t: Date.now(), n: 1 }); setTimeout(restar, 0); } try { localStorage.setItem('of-mine', JSON.stringify(mine)); } catch (e) {} } }
-          else delete starred[ks];
-          savedList(); show(fs, false);
+          // a star works like a check (it is one, replacing an X) and moves on to the next outfit, and it saves the outfit to *OUTFITS
+          if (on) {
+            starred[ks] = Date.now();
+            if (mine[ks] !== 1) {
+              if (mine[ks] === 0) { tadd(ks, 0, -1); if (allRows) for (var q = allRows.length - 1; q >= 0; q--) if (allRows[q].k === ks && allRows[q].n === 1) { allRows.splice(q, 1); break; } }
+              mine[ks] = 1; rated[ks] = 1; tadd(ks, 1, 1); score0[ks] = scs.c;
+              if (allRows) { allRows.push({ k: ks, v: 1, s: scs.c, t: Date.now(), n: 1 }); setTimeout(restar, 0); }
+              try { localStorage.setItem('of-mine', JSON.stringify(mine)); } catch (e) {}
+              if (rate.querySelector('[data-of-nr]')) rate.querySelector('[data-of-nr]').textContent = Object.keys(rated).length;
+            }
+          } else delete starred[ks];
+          savedList(); restar(); if (on) setTimeout(shuffle, 260);
         }).catch(function () { st.disabled = false; st.classList.add('is-err'); setTimeout(function () { st.classList.remove('is-err'); }, 900); });
       return;
     }
