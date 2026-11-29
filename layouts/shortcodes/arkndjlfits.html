@@ -60,16 +60,17 @@
 .of-sv-c:hover,.of-sv-c:focus-visible{transform:translate(-2px,-2px);border-color:#4a3b6b;outline:none}
 .of-sv-b{position:relative;aspect-ratio:4/5;overflow:hidden;background:#030306 url({{ "img/px/catalogue-glitch.png" | relURL }}) 0 0/256px 160px;image-rendering:pixelated}
 .of-sv-b img{position:absolute;object-fit:contain;max-width:none;margin:0;padding:0;border:0;background:none;box-shadow:none}
-.of-sv-f{display:flex;align-items:center;gap:8px;padding:8px;border-top:1px solid var(--ac-line);font-size:12px;letter-spacing:.08em}
+.of-sv-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px;white-space:nowrap;border-top:1px solid var(--ac-line);font-size:12px;letter-spacing:.08em}
 .of-sv-f b{font-weight:normal;font-size:15px;line-height:1;padding:3px 6px;background:var(--ac-a);color:#07060b;box-shadow:3px 3px 0 #000}
 .of-sv-f span{color:#5d5378}
 .of-sv-f em{margin-left:auto;font-style:normal;color:#07060b;background:#c8c7ff;padding:2px 6px;box-shadow:3px 3px 0 #000}
 .of-sv-bar{grid-column:1/-1;display:flex;padding:10px;background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000}
-.of-sv-k{position:absolute;z-index:2;top:6px;width:30px;height:30px;padding:0;background:#000;border:1px solid var(--ac-line);border-radius:0;cursor:pointer;box-shadow:3px 3px 0 #000;font:inherit;font-size:10px;letter-spacing:.04em;color:#9a8cc4;-webkit-font-smoothing:none}
+/* the card's buttons sit in its bottom bar, small, so nothing covers the outfit (Noah, Nov 29) */
+.of-sv-k{position:relative;flex:none;width:20px;height:20px;padding:0;background:#000;border:1px solid var(--ac-line);border-radius:0;cursor:pointer;font:inherit;font-size:9px;line-height:18px;letter-spacing:.04em;color:#9a8cc4;-webkit-font-smoothing:none}
 .of-sv-k:hover{color:#f4f2ff;border-color:#c8c7ff}
-.of-sv-g{left:6px;width:auto;padding:0 6px}
-.of-sv-s{right:6px}.of-sv-s::before{content:'';position:absolute;inset:0;background:#5d5378;-webkit-mask:var(--ark-star) center/18px 18px no-repeat;mask:var(--ark-star) center/18px 18px no-repeat}
-.of-sv-s:hover::before{background:#c8c7ff}.of-sv-s[aria-pressed="true"]{border-color:#c8c7ff}.of-sv-s[aria-pressed="true"]::before{-webkit-mask:none;mask:none;background:var(--ark-star-on) center/18px 18px no-repeat}
+.of-sv-g{width:auto;padding:0 4px}
+.of-sv-s::before{content:'';position:absolute;inset:0;background:#5d5378;-webkit-mask:var(--ark-star) center/9px 9px no-repeat;mask:var(--ark-star) center/9px 9px no-repeat}
+.of-sv-s:hover::before{background:#c8c7ff}.of-sv-s[aria-pressed="true"]{border-color:#c8c7ff}.of-sv-s[aria-pressed="true"]::before{-webkit-mask:none;mask:none;background:var(--ark-star-on) center/9px 9px no-repeat;image-rendering:pixelated}
 .of-sv-c.is-off .of-sv-b img{opacity:.35}
 .of-gx{flex:none;height:38px;padding:0 10px;background:#000;border:1px solid var(--ac-line);border-radius:0;cursor:pointer;box-shadow:3px 3px 0 #000;font:inherit;font-size:12px;letter-spacing:.12em;color:#9a8cc4;-webkit-font-smoothing:none}
 .of-gx:hover{color:#f4f2ff;border-color:#c8c7ff}
@@ -756,14 +757,16 @@
       ps.forEach(function (r) { if (r.p) tot += r.p; else miss = true; });
       var when = x.t ? new Date(x.t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toLowerCase() : '';
       return '<a class="of-sv-c' + (starred[x.k] ? '' : ' is-off') + '" data-k="' + x.k + '" href="#shuffle:' + encodeURIComponent(x.k) + '" title="' + ps.map(function (r) { return (r.b + ' ' + r.n).trim(); }).join(' / ').replace(/"/g, '&quot;') + '">' +
-        '<div class="of-sv-b">' + '<button type="button" class="of-sv-k of-sv-g" data-gfx data-gfx-mode="outfit" data-gfx-k="' + x.k + '" aria-label="outfit graphic">GFX</button>' +
-        (RKEY ? '<button type="button" class="of-sv-k of-sv-s" data-sv-star aria-pressed="' + (starred[x.k] ? 'true' : 'false') + '" aria-label="star" title="starred: in *OUTFITS"></button>' : '') + im.map(function (o) {
+        '<div class="of-sv-b">' + im.map(function (o) {
           // the whole image placed so its cutout box lands on the piece's box (the rest of the image is clear)
           var b = o.b, c = o.r.a.box, iw = b[2] / (c[2] - c[0]), ih = b[3] / (c[3] - c[1]);
           if (o.m) c = [1 - c[2], c[1], 1 - c[0], c[3]];   // mirrored: the cutout sits at the other side of the image
           return '<img src="' + o.r.img + '" alt="" loading="lazy" decoding="async" style="' + (o.m ? 'transform:scaleX(-1);' : '') + 'left:' + (b[0] - c[0] * iw).toFixed(2) + '%;top:' + (b[1] - c[1] * ih).toFixed(2) + '%;width:' + iw.toFixed(2) + '%;height:' + ih.toFixed(2) + '%">';
         }).join('') + '</div>' +
-        '<div class="of-sv-f">' + (x.s != null ? '<b title="colour match when rated">' + Math.round(x.s) + '</b>' : '') + '<span>' + when + '</span>' + tl(x.k) + '<em>' + money(tot) + (miss ? '+' : '') + '</em></div></a>';
+        '<div class="of-sv-f">' + (x.s != null ? '<b title="colour match when rated">' + Math.round(x.s) + '</b>' : '') + '<span>' + when + '</span>' + tl(x.k) +
+        '<button type="button" class="of-sv-k of-sv-g" data-gfx data-gfx-mode="outfit" data-gfx-k="' + x.k + '" aria-label="outfit graphic">GFX</button>' +
+        (RKEY ? '<button type="button" class="of-sv-k of-sv-s" data-sv-star aria-pressed="' + (starred[x.k] ? 'true' : 'false') + '" aria-label="star" title="starred: in *OUTFITS"></button>' : '') +
+        '<em>' + money(tot) + (miss ? '+' : '') + '</em></div></a>';
     }).join('');
     // pieces not read yet (SHUFFLE not opened): read them, then draw again
     var need = [];
