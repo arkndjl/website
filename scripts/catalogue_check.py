@@ -23,7 +23,7 @@ OPEN = {
     'kartell-battery-lamp-blue.webp', 'kartell-invisible-table-low-crystal.webp', 'new-balance-9060r-bright-lavender-dark-silver-metallic.webp',
     'kith-x-knicks-basketball-pouch-clear-black.webp',
 }
-CLEAR = {'kartell-invisible-table-low-crystal.webp', 'kartell-bourgie-lamp-crystal.webp', 'kartell-battery-lamp-crystal.webp'}
+CLEAR = {'acrylic-iridescent-oval-coffee-table.webp', 'kartell-invisible-table-low-crystal.webp', 'kartell-bourgie-lamp-crystal.webp', 'kartell-battery-lamp-crystal.webp'}
 
 
 def measure(im):
