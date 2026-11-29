@@ -1,4 +1,239 @@
 {
-  "about": "ARKCATALOG: one row a piece. img = file in static/img/arkcatalog/ (or a full URL), name, brand, cat (clothes, shoes, accessories, products, other), u = link (optional), d = date added YYYY-MM-DD. Newest first by d.",
-  "items": []
+ "about": "ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, grp = shelf (wave-N, wish-list), o = catalog order.",
+ "asof": "2026-11-28",
+ "groups": [
+  {
+   "id": "wave-2",
+   "t": "wave 2",
+   "n": 6
+  },
+  {
+   "id": "wave-1",
+   "t": "wave 1",
+   "n": 4
+  },
+  {
+   "id": "wish-list",
+   "t": "wish list",
+   "n": 8
+  }
+ ],
+ "items": [
+  {
+   "id": "W2-01",
+   "grp": "wave-2",
+   "img": "awake-ny-x-vanson-bones-hoodie-navy.webp",
+   "name": "Bones Hoodie, navy",
+   "brand": "AWAKE NY x VANSON",
+   "cat": "clothes",
+   "u": "https://awakenewyork.com/products/awake-x-vanson-bones-hoodie-2",
+   "d": "2026-11-28",
+   "type": "top",
+   "o": 0
+  },
+  {
+   "id": "W2-03",
+   "grp": "wave-2",
+   "img": "who-decides-war-futbal-jersey-long-sleeve-white.webp",
+   "name": "Futbal Jersey Long Sleeve, white",
+   "brand": "WHO DECIDES WAR",
+   "cat": "clothes",
+   "u": "https://whodecideswar.com/products/futbal-jersey-long-sleeve",
+   "d": "2026-11-28",
+   "type": "top",
+   "o": 1
+  },
+  {
+   "id": "W2-12",
+   "grp": "wave-2",
+   "img": "alpha-industries-x-new-era-mets-black-2-in-1-ma-1-flight-jacket-vest.webp",
+   "name": "Mets Black 2-in-1 MA-1 Flight Jacket + Vest",
+   "brand": "ALPHA INDUSTRIES x NEW ERA",
+   "cat": "clothes",
+   "u": "https://www.neweracap.com/products/alpha-industries-x-new-york-mets-black-2-in-1-ma-1-flight-jacket-vest",
+   "d": "2026-11-28",
+   "type": "outer",
+   "o": 2
+  },
+  {
+   "id": "W2-02",
+   "grp": "wave-2",
+   "img": "awake-ny-x-vanson-bones-sweatpants-navy.webp",
+   "name": "Bones Sweatpants, navy",
+   "brand": "AWAKE NY x VANSON",
+   "cat": "clothes",
+   "u": "https://awakenewyork.com/products/awake-x-vanson-bones-sweatpants-2",
+   "d": "2026-11-28",
+   "type": "bottom",
+   "o": 3
+  },
+  {
+   "id": "W2-13",
+   "grp": "wave-2",
+   "img": "hellstar-gothic-sweatpants-black.webp",
+   "name": "Gothic Sweatpants, black",
+   "brand": "HELLSTAR",
+   "cat": "clothes",
+   "u": "https://extrabutterny.com/products/hellstar-mens-tattoo-sweatpants-hsaw26pnt02-blk",
+   "d": "2026-11-28",
+   "type": "bottom",
+   "o": 4
+  },
+  {
+   "id": "W2-15",
+   "grp": "wave-2",
+   "img": "enfants-riches-deprimes-german-x-ring-silver.webp",
+   "name": "German X Ring, silver",
+   "brand": "ENFANTS RICHES DEPRIMES",
+   "cat": "accessories",
+   "u": "https://ateliernewyork.com/products/enfants-riches-deprimes-unisex-german-x-ring",
+   "d": "2026-11-28",
+   "type": "acc",
+   "o": 5
+  },
+  {
+   "id": "W1-06",
+   "grp": "wave-1",
+   "img": "awake-ny-x-vanson-bones-football-jersey.webp",
+   "name": "Bones Football Jersey",
+   "brand": "AWAKE NY x VANSON",
+   "cat": "clothes",
+   "u": "https://awakenewyork.com/products/awake-x-vanson-bones-football-jersey-3",
+   "d": "2026-11-28",
+   "type": "top",
+   "o": 6
+  },
+  {
+   "id": "W1-08",
+   "grp": "wave-1",
+   "img": "who-decides-war-adore-jersey.webp",
+   "name": "Adore Jersey",
+   "brand": "WHO DECIDES WAR",
+   "cat": "clothes",
+   "u": "https://whodecideswar.com/products/adore-jersey",
+   "d": "2026-11-28",
+   "type": "top",
+   "o": 7
+  },
+  {
+   "id": "W1-14",
+   "grp": "wave-1",
+   "img": "the-strokes-longsleeve-cat-goalie-jersey.webp",
+   "name": "Longsleeve Cat Goalie Jersey",
+   "brand": "THE STROKES",
+   "cat": "clothes",
+   "u": "https://shop.thestrokes.com/products/striped-soccer-jersey",
+   "d": "2026-11-28",
+   "type": "top",
+   "o": 8
+  },
+  {
+   "id": "W1-11",
+   "grp": "wave-1",
+   "img": "alpha-industries-x-new-era-mets-black-59forty-a-frame.webp",
+   "name": "Mets Black 59FORTY A-Frame",
+   "brand": "ALPHA INDUSTRIES x NEW ERA",
+   "cat": "accessories",
+   "u": "https://www.neweracap.com/products/alpha-industries-x-new-york-mets-black-59forty-a-frame-fitted",
+   "d": "2026-11-28",
+   "type": "cap",
+   "o": 9
+  },
+  {
+   "id": "X-06",
+   "grp": "wish-list",
+   "img": "the-voidz-sheet-music-tee.webp",
+   "name": "Sheet Music Tee",
+   "brand": "THE VOIDZ",
+   "cat": "clothes",
+   "u": "https://cultrecords.com/products/the-voidz-death-waltz-tee",
+   "d": "2026-11-28",
+   "type": "top",
+   "o": 10
+  },
+  {
+   "id": "X-07",
+   "grp": "wish-list",
+   "img": "geese-100-horses-tee.webp",
+   "name": "100 Horses Tee",
+   "brand": "GEESE",
+   "cat": "clothes",
+   "u": "https://store.geeseband.com/products/100-horses-tee",
+   "d": "2026-11-28",
+   "type": "top",
+   "o": 11
+  },
+  {
+   "id": "X-08",
+   "grp": "wish-list",
+   "img": "the-voidz-blue-demon-tee.webp",
+   "name": "Blue Demon Tee",
+   "brand": "THE VOIDZ",
+   "cat": "clothes",
+   "u": "https://cultrecords.com/products/the-voidz-arabic-logo-cut-off-tee-copy",
+   "d": "2026-11-28",
+   "type": "top",
+   "o": 12
+  },
+  {
+   "id": "X-11",
+   "grp": "wish-list",
+   "img": "47-knicks-2026-champions-tee.webp",
+   "name": "Knicks 2026 Champions Tee",
+   "brand": "'47",
+   "cat": "clothes",
+   "u": "https://www.47brand.com/products/new-york-knicks-champions-champs-franklin-tee-men-2",
+   "d": "2026-11-28",
+   "type": "top",
+   "o": 13
+  },
+  {
+   "id": "X-12",
+   "grp": "wish-list",
+   "img": "47-mets-city-connect-tee.webp",
+   "name": "Mets City Connect Tee",
+   "brand": "'47",
+   "cat": "clothes",
+   "u": "https://www.47brand.com/products/new-york-mets-city-connect-premier-franklin-tee-me",
+   "d": "2026-11-28",
+   "type": "top",
+   "o": 14
+  },
+  {
+   "id": "X-03",
+   "grp": "wish-list",
+   "img": "the-strokes-new-york-coaches-jacket.webp",
+   "name": "New York Coaches Jacket",
+   "brand": "THE STROKES",
+   "cat": "clothes",
+   "u": "https://shop.thestrokes.com/products/the-strokes-new-york-coaches-jacket",
+   "d": "2026-11-28",
+   "type": "outer",
+   "o": 15
+  },
+  {
+   "id": "X-04",
+   "grp": "wish-list",
+   "img": "new-balance-1890-dark-silver-metallic.webp",
+   "name": "1890 Dark Silver Metallic",
+   "brand": "NEW BALANCE",
+   "cat": "shoes",
+   "u": "https://kith.com/products/nbu18907ng",
+   "d": "2026-11-28",
+   "type": "shoes",
+   "o": 16
+  },
+  {
+   "id": "X-14",
+   "grp": "wish-list",
+   "img": "new-balance-performance-arm-sleeves.webp",
+   "name": "Performance Arm Sleeves",
+   "brand": "NEW BALANCE",
+   "cat": "accessories",
+   "u": "https://www.newbalance.com/pd/performance-arm-sleeves/LAA13021.html",
+   "d": "2026-11-28",
+   "type": "acc",
+   "o": 17
+  }
+ ]
 }
