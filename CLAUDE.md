@@ -402,9 +402,11 @@
   `scripts/research/pro_builder_nov28/replace.py`): the line on deals that came with a new team (the market) where it passes (NFL,
   NHL by position), else every new deal (NBA; the market line failed, t 1.38). Core = team top two, league top 15% in projected
   value, 31 or under; untouchable (Noah): never Trade or Let walk, the read's lean shown beside it (the override failed held out).
+- Extend (long) / Extend (short) (Noah's call, Nov 29): long = three seasons ahead and xYrs rounds to 2+; short = only the one-season read
+  (`live1` in `research/pro_builder_short_long.json`, `short_long.py`) is ahead, or xYrs rounds to 1. The one-season read tied carry (t .4-.5).
 - Future score failed against last season's record in all three leagues (`future.py`); the page shows value under contract by
   season, the top-ten window and Now / Window / Rebuild instead. xYrs: `term.py` (NFL OTC, NBA B-Ref signings; NHL xTerm).
-  Retests: builder_verdict_nba_market, builder_old_nfl (34 and over, NFL t 1.73), builder_future_score, builder_dev_projection, builder_ovr_input (OVR as a verdict input failed
+  Retests: builder_verdict_nba_market, builder_old_nfl (34 and over, NFL t 1.73), builder_extend_short (one-season read ties carry), builder_age_pos (NFL t -3.76), builder_future_score, builder_dev_projection, builder_ovr_input (OVR as a verdict input failed
   Nov 28, `ovr_input.py`: NBA right calls .679 to .672, NHL .622 to .618).
 
 ## Season rollovers (calendar, phases, post days)
