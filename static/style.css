@@ -3258,6 +3258,9 @@ table.trophycase__hist td.trophycase__post {
 .cfb__toggle { display: none; }
 .cfb__filters { display: contents; }
 .cfb__dwrap { position: sticky; left: 12px; max-width: 110ch; }
+/* a scouting report opens in three pixel steps (no motion under reduced motion) */
+@keyframes cfb-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { .cfb__detail .cfb__dwrap { animation: cfb-open .18s steps(3, jump-none) both; } }
 .cfb__table tr.cfb__detail td { padding-left: 0; padding-right: 0; }
 
 @media (max-width: 684px) {
@@ -3293,6 +3296,8 @@ table.trophycase__hist td.trophycase__post {
   .cfb__table td.cfb__name .pxframe--row { float: left; margin: 1px 6px 0 0; }
   .cfb__table td.cfb__name .cfb__who { white-space: normal; max-width: calc(100% - 32px); }
   .cfb__table td.cfb__name .cfb__dim { white-space: nowrap; }
+  /* a pinned team cell breaks between words only (the theme's break-word cut Alabama and Tennessee mid-word) */
+  .cfb__table td.cfb__team > span { word-break: normal; overflow-wrap: normal; }
   .cfb__table td.cfb__rk, .cfb__table thead th:first-child { padding-left: 4px; padding-right: 6px; }
   /* a table that pins its first column instead (data-pin="1" in the markup) leaves the name cell in the flow */
   table.cfb__table[data-pin="1"] td.cfb__name:not(:first-child) { position: static; box-shadow: none; min-width: 0; width: auto; max-width: none; white-space: nowrap; }
@@ -3319,6 +3324,10 @@ table.trophycase__hist td.trophycase__post {
   .cfbst td[data-l] { grid-column: 2 / span 2; display: inline-block; font-size: 0.85em; }
   .cfbst td[data-l]::before { content: attr(data-l) " "; color: color-mix(in srgb, var(--foreground) 55%, transparent); }
   .cfbst tbody tr > td[data-l] { grid-row: auto; }
+  /* a two-coach name wraps under itself instead of running into the score; the basketball score cell (it carries a label) keeps the corner */
+  .cfbst .cfbst__name, .cfbst tbody td:nth-child(2) { white-space: normal; }
+  .cfbst tbody tr > td.cfbst__score[data-l] { grid-column: 3; grid-row: 1; font-size: 1em; text-align: right; }
+  .cfbst td.cfbst__score[data-l]::before { content: none; }
 
   /* coaching jobs and coach pay: the same cards. jobs: rank, team and open chance; head coach; then the rest,
      labelled. pay: rank, coach and surplus; team and role; then value, pay, score, leave chance */
@@ -3343,6 +3352,14 @@ table.trophycase__hist td.trophycase__post {
   .cfbj td[data-l], .cfbp td[data-l] { grid-column: 2 / span 2; grid-row: auto; display: inline-block; font-size: 0.85em; }
   .cfbj td[data-l]::before, .cfbp td[data-l]::before { content: attr(data-l) " "; color: color-mix(in srgb, var(--foreground) 55%, transparent); }
   .cfbj .cfbj__hires { overflow-wrap: anywhere; }
+  /* the pixel bar (td.vz) sits under its number on these cards, not through it: the cells have no padding of their own here */
+  .cfbst td.vz, .cfbj td.vz, .cfbp td.vz, .xw td.vz { padding-bottom: 6px !important; }
+  .cfbst td.vz::after, .cfbj td.vz::after, .cfbp td.vz::after, .xw td.vz::after { left: 0; bottom: 0; width: calc(100% * var(--vz, 0)); width: round(up, calc(100% * var(--vz, 0)), 6px); max-width: 100%; }
+  .cfbst td.cfbst__score.vz::after, .cfbj td.cfbj__open.vz::after, .cfbp td.cfbp__surplus.vz::after, .xw td.is-key.vz::after { left: auto; right: 0; }
+  .cfb__table.cfbst td.cfb__g, .cfb__table.cfbj td.cfb__g, .cfb__table.cfbp td.cfb__g { border-left: 0; }   /* no column-group rule beside a card's line */
+  /* only the card's corner number keeps a bar: under a labelled line it read as a stray mark beside the label */
+  .cfbst td[data-l].vz:not(.cfbst__score)::after, .cfbj td[data-l].vz:not(.cfbj__open)::after, .cfbp td[data-l].vz:not(.cfbp__surplus)::after { content: none; }
+  .cfbst td[data-l].vz:not(.cfbst__score), .cfbj td[data-l].vz:not(.cfbj__open), .cfbp td[data-l].vz:not(.cfbp__surplus) { padding-bottom: 0 !important; }
 
   /* transfer + coaching watch (xferwatch.html): rank, name and the key odds; team; then the labelled cells */
   .xw thead { display: none; }
@@ -3863,7 +3880,7 @@ table.trophycase__hist td.trophycase__post {
 .tb__bar { flex: 1; margin: 0; }
 .tb__body { padding: 8px 12px 14px; }
 .tb__head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 10px; background: var(--win-well); box-shadow: inset 4px 0 0 var(--team, var(--accent)); }
-.tb__logo { width: 56px; height: 56px; image-rendering: auto; }
+.tb__logo { width: 56px; height: 56px; margin: 0; padding: 0; border: 0; box-shadow: none; background: none; object-fit: contain; image-rendering: auto; }   /* the theme's picture frame is for article images, not a team logo */
 .tb__name { margin: 0; font-size: 1.4em; color: #fff; }
 .tb__head p { margin: 0; }
 .tb__mode { margin-left: auto; padding: 2px 8px; font-size: 0.85em; letter-spacing: 1px; color: var(--win-dark); background: var(--accent); box-shadow: inset -2px -2px 0 rgba(0,0,0,.35), inset 2px 2px 0 rgba(255,255,255,.4); }
@@ -4036,6 +4053,7 @@ i.tb__seg--over { width: 2px !important; background: #fff; }
   .nbaxpm__table td:nth-child(2) { white-space: normal; min-width: 36vw; max-width: 40vw; font-size: 0.85em; line-height: 1.15; }
   .nbaxpm__table td:nth-child(2) .pxframe--row, .nbaxpm__table td:nth-child(2) .cfb__medals { display: none; }
   .nbaxpm__table td:nth-child(2) .nbaxpm__tm { white-space: nowrap; font-size: 0.85em; }
+  .rookies__table td:nth-child(2) .nbaxpm__tm { white-space: normal; }   /* top performers: team, game and date wrap inside the pinned cell */
   .nbaxpm__table td { padding-top: 3px; padding-bottom: 3px; }
 }
 .nbaxpm__table th.is-key { color: var(--accent); }
@@ -5415,10 +5433,17 @@ a.tick__g--nw:hover .tick__me { color: #fff; }
 .tbx__big { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .tbx__big b { font-size: 2em; line-height: 1; font-weight: normal; color: #fff; }
 .tbx__big span { font-size: 0.82em; color: color-mix(in srgb, var(--foreground) 75%, transparent); }
-.tbx__bridge { display: grid; grid-template-columns: 9ch minmax(0, 1fr) 5ch 4ch; gap: 3px 6px; align-items: center; margin-top: 6px; font-size: 0.8em; }
+.tbx__bridge { display: grid; grid-template-columns: max-content minmax(0, 1fr) 5ch 4ch; gap: 3px 6px; align-items: center; margin-top: 6px; font-size: 0.8em; }
 .tbx__bridge .tbx__bar { position: relative; height: 10px; background: #241a3a; }
 .tbx__bridge .tbx__bar i { position: absolute; inset: 0 auto 0 0; background: var(--c, #c0b0ff); }
 .tbx__bridge .tbx__bar i::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 6px, rgba(36, 26, 58, 0.55) 6px 8px); }
+/* team builder bars fill in pixel steps when a team is drawn (strength bridge, NIL budget, units against the bar) */
+@keyframes tbx-fill { from { transform: scaleX(0); } to { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .tbx__bridge .tbx__bar i, .tb__meter i { transform-origin: 0 50%; animation: tbx-fill .5s steps(10, jump-none) both; }
+  .tb__budget { animation: tbx-fill .5s steps(10, jump-none) both; transform-origin: 0 50%; }
+}
+.tbx__bridge > span:nth-child(4n + 1) { white-space: nowrap; }
 .tbx__bridge .tbx__n { text-align: right; color: #fff; } .tbx__bridge .tbx__rk { text-align: right; color: color-mix(in srgb, var(--foreground) 70%, transparent); }
 .tbx__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
 .tbx__stat { display: flex; flex-direction: column; min-width: 0; }
@@ -5428,6 +5453,8 @@ a.tick__g--nw:hover .tick__me { color: #fff; }
 .tbx__tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 0; }
 .tbx__tab { font: inherit; font-size: 0.85em; padding: 3px 9px; color: var(--foreground); background: var(--win-face); cursor: pointer;
   border: 2px solid; border-color: var(--win-light) var(--win-dark) var(--win-dark) var(--win-light); }
+.tbx__tab:hover { color: #7fffd4; } .tbx__tab:active { border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); }
+.tbx__tab:focus-visible, .tb__who:focus-visible, .cfbst__more:focus-visible { outline: 2px dotted #7fffd4; outline-offset: 2px; }
 .tbx__tab[aria-selected="true"] { color: #241a3a; background: #7fffd4; border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); }
 .tbx__tab i { font-style: normal; margin-left: 4px; opacity: 0.75; }
 .tbx__pane[hidden] { display: none; }
@@ -5437,7 +5464,7 @@ a.tick__g--nw:hover .tick__me { color: #fff; }
 th.tbx__grp, td.tbx__grp { padding-left: 8px; }
 @media (max-width: 760px) {
   .tbx__board { grid-template-columns: minmax(0, 1fr); }
-  .tbx__bridge { grid-template-columns: 8ch minmax(0, 1fr) 5ch 4ch; }
+  .tbx__bridge { grid-template-columns: max-content minmax(0, 1fr) 5ch 4ch; }
   .tbx__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .tbx__tab { flex: none; }
 }

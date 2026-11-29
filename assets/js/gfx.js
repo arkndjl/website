@@ -742,12 +742,13 @@
   // ---- coach card: photo, role and team, score, the role's numbers and scheme percentiles (staff tab) ----
   async function buildCoach(win, btn) {
     var c = (window.__arkCoaches || [])[+btn.getAttribute('data-gfx-i')]; if (!c) return null;
-    var F = await frame(2160, 2700, 'staff :: ' + c.name, win.getAttribute('data-gfx-date'));
+    var F = await frame(2160, 2700, 'staff :: ' + c.name, win.getAttribute('data-gfx-date'), tabLink(win));
     var g = F.g, x = F.x + 40, y = F.y + 70, w = F.w - 80, s = c.scheme || {}, d = c.detail || {};
     well(g, F.x, F.y, F.w, F.h);
     var photo = await loadPhoto(c.photo), logo = await loadImg(c.logo);
     photoFrame(g, photo, x, y - 30, 560, 680);
-    if (!photo && logo) drawLogo(g, logo, x + 120, y + 130, 320, 320);
+    // no photo: the team logo alone in the frame (the silhouette is cleared, not drawn under it)
+    if (!photo && logo) { g.fillStyle = C.well; g.fillRect(x + 15, y - 15, 530, 650); drawLogo(g, logo, x + 120, y + 130, 320, 320); }
     var tx = x + 600, tw = w - 600;
     if (logo) drawLogo(g, logo, tx, y, 96, 96);
     g.font = '96px ' + FONT; g.fillStyle = C.white; wrap(g, c.name, tw).slice(0, 2).forEach(function (l, i) { g.fillText(l, tx, y + 190 + i * 110); });
@@ -761,7 +762,9 @@
       : [['OVER TALENT', c.over == null ? '—' : (c.over > 0 ? '+' : '') + c.over.toFixed(2)], ['DEVELOPMENT', c.dev == null ? '—' : (c.dev > 0 ? '+' : '') + c.dev.toFixed(1)], ['GROUPS', (c.groups || []).join(' ')]];
     var cw = (w - 48) / 3, th = 210;
     tiles.forEach(function (t, i) { var bx = x + i * (cw + 24); g.fillStyle = C.face; g.fillRect(bx, y, cw, th); bevel(g, bx, y, cw, th, true, 3);
-      g.font = '40px ' + FONT; g.fillStyle = C.lilac; g.fillText(t[0], bx + 24, y + 56); g.font = '80px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, t[1], cw - 48), bx + 24, y + 150); });
+      g.font = '40px ' + FONT; g.fillStyle = C.lilac; g.fillText(t[0], bx + 24, y + 56);
+      var ts = 80; g.font = ts + 'px ' + FONT; while (ts > 44 && g.measureText(t[1]).width > cw - 48) { ts -= 4; g.font = ts + 'px ' + FONT; }   // a long value (five position groups) steps down before it is cut
+      g.fillStyle = C.white; g.fillText(fit(g, t[1], cw - 48), bx + 24, y + 150); });
     y += th + 90;
     var bars = c.role === 'HC' ? [['4th-down go rate', s.go == null ? '—' : Math.round(s.go * 100) + '%', s.goP]]
       : c.role === 'OC' ? [['tempo', s.tempo ? s.tempo + ' plays/g' : '—', s.tempoP], ['run rate', s.run == null ? '—' : Math.round(s.run * 100) + '%', s.runP]]
@@ -886,7 +889,7 @@
       .sort(function (a, b) { return b.v - a.v; });
     rot.forEach(function (o) { var r = RS[o.n]; o.ps = [r && r.p1 != null ? r.p1 : o.p, r ? r.p2 : null, r ? r.p3 : null]; });
     var lvN = Math.max(1, (T.leave || []).length), hLvL = 56 + lvN * 60 + 8;
-    var RH = Math.max(52, Math.min(76, Math.floor((bottom - y - hLvL - 16 - 60) / (rot.length + 1)))), hRot = 60 + (rot.length + 1) * RH;
+    var RH = Math.max(52, Math.min(88, Math.floor((bottom - y - hLvL - 16 - 60) / (rot.length + 1)))), hRot = 60 + (rot.length + 1) * RH;
     if (bottom - y - hRot - 16 < hLvL) hRot = bottom - y - hLvL - 16;
     var CX = [0, 46, Math.round(lw * 0.42), Math.round(lw * 0.49), Math.round(lw * 0.56), Math.round(lw * 0.665), Math.round(lw * 0.755), Math.round(lw * 0.845)];
     tbCol(g, x, y, lw, hRot, 'ROTATION ' + SY, rot.length + ' of ' + D.roster + ' · returners + class', 'rgba(127,255,212,0.06)', [{ hd: 1 }].concat(rot), RH, function (o, cx, cy0, cw) {
@@ -927,9 +930,9 @@
       g.fillText(fit(g, [s.kind === 'keep' ? 'kept at market' : s.team, s.cls, 'pXPM ' + tbSg(s.bpm), '+' + s.gain.toFixed(1) + ' rating', money(s.cost), 'Xfer ' + tbPct(s.tp)].filter(Boolean).join(' · '), cw - 52), cx + 52, cy + 34);
     });
     y2 += hPlan + 16;
-    var hL = bottom - y - hRot - 16, RL = Math.max(R1, Math.min(84, Math.floor((hL - 64) / Math.max(1, lv.length))));
+    var hL = bottom - y - hRot - 16, RL = Math.max(R1, Math.min(108, Math.floor((hL - 64) / Math.max(1, lv.length))));   // a short list takes taller rows, its two lines centred in each
     tbCol(g, x, y + hRot + 16, lw, hL, 'LEAVING', lv.length + ' · ' + money(lv.reduce(function (a, p) { return a + (p.x || 0); }, 0)) + ' xNIL', 'rgba(255,158,199,0.08)', lv, RL, function (p, cx, cy0, cw) {
-      var two = RL >= 74, cy = cy0 + (two ? 24 : RL / 2), cwid = p.fv != null ? chip(g, cx, cy, String(Math.round(p.fv)), 26, p.fv) : 0;
+      var two = RL >= 74, cy = cy0 + (two ? Math.round(RL / 2 - 17) : RL / 2), cwid = p.fv != null ? chip(g, cx, cy, String(Math.round(p.fv)), 26, p.fv) : 0;
       var tags = 0; g.font = '22px ' + FONT;
       var wt = String(p.why).toUpperCase(), dw = p.dect && TB_DECT[p.dect[0]] ? g.measureText('DECT ' + TB_DECT[p.dect[0]][0]).width + 22 : 0;
       tags = g.measureText(wt).width + 14 + (dw ? dw + 8 : 0);
@@ -938,9 +941,9 @@
       if (two) { g.font = '24px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, [p.cls, 'back ' + tbPct(p.back), 'Xfer ' + tbPct(p.tp), p.bpm != null ? 'pXPM ' + tbSg(p.bpm) : '', p.x ? money(p.x) + ' xNIL' : '', p.dect && p.dect[1] != null ? 'staying edge ' + (p.dect[1] < 0 ? '−' : '+') + '$' + Math.abs(p.dect[1]).toFixed(1) + 'M' : ''].filter(Boolean).join(' · '), cw), cx, cy + 34); }
     });
     var nC = (T.commits || []).length, nTg = (po.next || []).length + (po.later || []).length;
-    var RR = Math.max(R1, Math.min(84, Math.floor((bottom - y2 - 64) / Math.max(1, rec.length))));
+    var RR = Math.max(R1, Math.min(108, Math.floor((bottom - y2 - 64) / Math.max(1, rec.length))));
     tbCol(g, rx, y2, rw, bottom - y2, 'RECRUITS', nC + ' committed · ' + nTg + ' targets', 'rgba(200,199,255,0.08)', rec, RR, function (o, cx, cy0, cw) {
-      var c = o.c, two = RR >= 74, cy = cy0 + (two ? 24 : RR / 2), cwid = c.fv != null ? chip(g, cx, cy, String(Math.round(c.fv)), 26, c.fv) : 0;
+      var c = o.c, two = RR >= 74, cy = cy0 + (two ? Math.round(RR / 2 - 17) : RR / 2), cwid = c.fv != null ? chip(g, cx, cy, String(Math.round(c.fv)), 26, c.fv) : 0;
       var right = o.k === 'commit' ? (c.yr || D.season) + ' · Y1 ' + (c.y1 == null ? '—' : Math.round(c.y1)) : (c.yr || D.season) + ' · P ' + tbPct(c.p);
       g.font = '26px ' + FONT; var rwid = g.measureText(right).width;
       g.fillStyle = o.k === 'commit' ? C.teal : C.lilac; g.fillText(right, cx + cw - rwid, cy);
@@ -2484,7 +2487,7 @@
     if (!cards.length) return null;
     var games = cards.map(function (c) { return unent(JSON.parse(c.getAttribute('data-gfx-game'))); });
     var title = txt(win.querySelector('.win__title-text')).replace(/_$/, '').trim();
-    var F = await frame(2160, 2700, title + (win.getAttribute('data-gfx-order') === 'soon' ? ' :: up next' : ' :: top games'), win.getAttribute('data-gfx-date'));
+    var F = await frame(2160, 2700, title + (win.getAttribute('data-gfx-order') === 'soon' ? ' :: up next' : ' :: top games'), win.getAttribute('data-gfx-date'), tabLink(win));
     var g = F.g, n = games.length, cols = n > 4 ? 2 : 1, rowsN = Math.ceil(n / cols), gap = 24;
     var tw = (F.w - (cols - 1) * gap) / cols, th = (F.h - (rowsN - 1) * gap) / rowsN;
     for (var i = 0; i < n; i++) {
@@ -2533,7 +2536,7 @@
   async function buildGame(win, btn) {
     var card = btn.closest('[data-gfx-one]'); if (!card) return null;
     var d = unent(JSON.parse(card.getAttribute('data-gfx-one')));
-    var F = await frame(2160, 2700, d.lg + ' :: ' + d.a.n + ' at ' + d.h.n, win.getAttribute('data-gfx-date') || d.date);
+    var F = await frame(2160, 2700, d.lg + ' :: ' + d.a.n + ' at ' + d.h.n, win.getAttribute('data-gfx-date') || d.date, tabLink(win));
     var g = F.g, x = F.x, y = F.y, w = F.w, gap = 24, pad = 40;
     // the two sides: logo, ARK rank, name, record; "at" between
     var th = 700, half = (w - gap) / 2, logos = [await loadImg(d.a.l), await loadImg(d.h.l)];
@@ -3009,7 +3012,7 @@
   async function buildRank(win, btn) {
     var d = JSON.parse(win.getAttribute('data-gfx-rank') || '{}'), teams = (d.teams || []).slice(0, 25);
     if (!teams.length) return null;
-    var F = await frame(2160, 2700, d.title || 'ARK Top 25 :: week ' + d.week, win.getAttribute('data-gfx-date'));   // d.title/foot/name: other sports (CBB)
+    var F = await frame(2160, 2700, d.title || 'ARK Top 25 :: week ' + d.week, win.getAttribute('data-gfx-date'), tabLink(win));   // d.title/foot/name: other sports (CBB)
     var g = F.g, gap = 24, per = Math.ceil(teams.length / 2), foot = 96;
     var cw = (F.w - gap) / 2, rh = (F.h - foot - (per - 1) * 12) / per, pad = 18;
     var top = Math.max.apply(null, teams.map(function (t) { return t.s; }).concat([1]));
@@ -3024,8 +3027,9 @@
       g.font = Math.round(sz * 1.35) + 'px ' + FONT; g.fillStyle = C.teal;
       var rk = String(t.rk); g.fillText(rk, cx + pad + (sz * 1.6 - g.measureText(rk).width) / 2, cy + rh / 2);
       var x = cx + pad + sz * 1.6 + 14, ls = rh - 2 * pad;
-      if (logos[i]) { drawLogo(g, logos[i], x, cy + pad, ls, ls); }
-      x += ls + 16;
+      var lp = Math.round(ls * 0.08);   // a wide mark (Michigan, Iowa State) keeps clear of the rank and the name
+      if (logos[i]) { drawLogo(g, logos[i], x + lp, cy + pad + lp, ls - 2 * lp, ls - 2 * lp); }
+      x += ls + 28;
       var right = cx + cw - pad;
       // record and movement, right-aligned on the name line
       g.font = Math.round(sz * 0.7) + 'px ' + FONT;
@@ -4866,7 +4870,8 @@
           s[1].forEach(function (p, i) {
             var py = ry + (i + 1) * LH, my = py + LH / 2, starter = i === 0 || (sport === 'cbb' && s[0] === 'starters');
             if (starter) { g.fillStyle = 'rgba(200,199,255,0.10)'; g.fillRect(cx + 6, py + 4, CW - 12, LH - 8); }
-            g.font = ss + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText(String(i + 1), cx + 18, my);
+            // the depth number sits right-aligned in its slot, so a two-digit one (10 to 15 linemen) grows left into the padding, not into the name
+            g.font = ss + 'px ' + FONT; g.fillStyle = C.lilac; g.textAlign = 'right'; g.fillText(String(i + 1), cx + 18 + g.measureText('0').width, my); g.textAlign = 'left';
             var nx = cx + 18 + fs * 0.9, room = CW - 18 - ns * sw - (nx - cx) - 12;
             // tags right after the name: injury (pink), fill-in (teal)
             var tags = [], inj = p[3] ? DC_INJ[String(p[3]).toLowerCase()] || String(p[3]).toUpperCase() : '';
@@ -5456,7 +5461,7 @@
     var pl = (D.fit && D.fit.plus) || {}, lead = D.fit && D.fit.lead, ldN = lead === 'agencyP' ? 'Agency+' : lead === 'dealP' ? 'Deal+' : lead === 'breakoutP' ? 'Breakout+' : '';
     var rk = lead ? D.agencies.filter(function (r) { return r[lead] != null && r.agency !== 'Family' && r.agency !== 'None'; }).indexOf(a) : -1;
     g.font = '48px ' + FONT; g.fillStyle = C.teal;
-    g.fillText(fit(g, [rk >= 0 ? '#' + (rk + 1) + ' ' + ldN : '', a.n + ' clients', a.nRec ? a.nRec + (a.nRec === 1 ? ' recruit' : ' recruits') : ''].filter(Boolean).join(' · '), lw - 20), x + 10, y + 30);
+    g.fillText(fit(g, [rk >= 0 ? '#' + (rk + 1) + ' ' + ldN : '', a.n + (a.n === 1 ? ' client' : ' clients'), a.nRec ? a.nRec + (a.nRec === 1 ? ' recruit' : ' recruits') : ''].filter(Boolean).join(' · '), lw - 20), x + 10, y + 30);
     var ty = y + 84, th = Math.round((y + h - ty - 2 * gap) / 3), tw = Math.round((lw - 2 * gap) / 3);
     var pc = function (v) { return v == null ? C.white : v >= 100 ? C.teal : C.down; }, ps = function (v) { return v == null ? '—' : String(v); };
     var T = [];
@@ -5471,7 +5476,7 @@
     // right: the clients by FV
     var L = (D.clients || []).filter(function (c) { return c.agency === a.agency; }).sort(function (p, q) { return (q.fv || 0) - (p.fv || 0); });
     well(g, rx, y, rw, h);
-    var n = Math.min(L.length, L.length > 14 ? 13 : 14), hh = 56, rh = n ? Math.min(78, Math.floor((h - hh - 24) / n)) : 78, fsz = Math.round(rh * 0.5);
+    var n = Math.min(L.length, L.length > 14 ? 13 : 14), hh = 56, rh = n ? Math.min(n <= 8 ? 104 : 78, Math.floor((h - hh - 24) / n)) : 78, fsz = Math.round(rh * 0.5);   // a short client list reads bigger
     var cols = [['PLAYER', rx + 30 + rh], ['POS', rx + rw * 0.50], ['TEAM', rx + rw * 0.64], ['FV', rx + rw - 90]];
     g.font = '28px ' + FONT; g.fillStyle = C.lilac;
     cols.forEach(function (c) { g.fillText(c[0], c[1], y + 36); });
@@ -5516,7 +5521,11 @@
       g.fillStyle = C.white; g.fillText(fit(g, r.agency, x0 - cols[1][1] - 120), cols[1][1], cy);
       g.textAlign = 'right';
       num.forEach(function (c, i) {
-        g.font = (c[3] ? Math.round(fsz * 1.15) : fsz) + 'px ' + FONT; g.fillStyle = c[2] ? c[2](r) : C.white; g.fillText(c[1](r), x0 + i * step, cy);
+        // each number in its own cell: plus scores tinted teal, counts lilac, the lead (Agency+) dark with the teal underline
+        var bw = Math.round(Math.min(step - 14, 190)), bh = Math.round(rh * 0.74), bx = Math.round(x0 + i * step + 18 - bw), by = Math.round(cy - bh / 2);
+        g.fillStyle = c[3] ? C.dark : c[2] ? 'rgba(127,255,212,0.15)' : 'rgba(200,199,255,0.10)'; g.fillRect(bx, by, bw, bh);
+        if (c[3]) { g.fillStyle = C.teal; g.fillRect(bx, by + bh - 4, bw, 4); }
+        g.font = (c[3] ? Math.round(fsz * 1.15) : fsz) + 'px ' + FONT; g.fillStyle = c[2] ? c[2](r) : C.white; g.fillText(c[1](r), x0 + i * step, cy - (c[3] ? 2 : 0));
       });
       g.textAlign = 'left';
       var lx = cols[cols.length - 1][1], ls = Math.round(rh * 0.62);
