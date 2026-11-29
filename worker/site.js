@@ -1,5 +1,5 @@
 // Site worker: static assets (public/) plus /api/plays, the ST. CLAIRE song play counter, /api/posts (article views and
-// favorites, PostStats below), /api/fits (outfit ratings, same class) and /api/photo (On3 recruit photos).
+// favorites, PostStats below), /api/views (page and item views, same class), /api/fits (outfit ratings, same class) and /api/photo (On3 recruit photos).
 // Only /api/* runs this code (run_worker_first in wrangler.toml); every other path is served straight from assets.
 //   GET  /api/plays          -> {"ambro_sia": 12, "PHOENiX": 9}
 //   POST /api/plays/<slug>   -> {"slug": "...", "plays": 13, "counted": true}
@@ -122,6 +122,7 @@ export default {
     if (url.pathname.replace(/\/+$/, "") === "/api/feeds" && request.method === "GET") return feeds(env);
     if (url.pathname.replace(/\/+$/, "") === "/api/posts" || url.pathname.startsWith("/api/posts/")) return posts(url, request, env);
     if (url.pathname.replace(/\/+$/, "") === "/api/fits") return fits(url, request, env);
+    if (url.pathname.replace(/\/+$/, "") === "/api/views" || url.pathname.startsWith("/api/views/")) return views(url, request, env);
     if (!url.pathname.startsWith("/api/plays")) return env.ASSETS.fetch(request);
     const stub = env.PLAYS.get(env.PLAYS.idFromName("stclaire"));
     const rest = url.pathname.slice("/api/plays".length).replace(/^\/+|\/+$/g, "");
@@ -239,6 +240,39 @@ async function fits(url, request, env) {
   const p = Array.isArray(b.p) ? b.p.slice(0, 12).map((x) => Math.round(Math.max(0, Math.min(1, +x || 0)) * 1000) / 1000) : [];
   const sc = Math.round(Math.max(0, Math.min(100, +b.s || 0)) * 10) / 10;
   return json(await stub.fitVote(who, who === "noah" ? "" : await ipDay(request), k, v, JSON.stringify(p), sc, Date.now()));
+}
+
+// /api/views: page and item views outside the articles, kept in their own PostStats instance (idFromName "views") with the
+// same rule as article views: one a visitor (hashed IP + user agent, salted per day) per key per day, at most 60 keys a visitor
+// a day, bots and other origins skipped.
+//   GET  /api/views               -> {"catalogue": {"v": 120}, "catalogue:W1-06": {"v": 9}, ...}
+//   POST /api/views/<key>/view    -> {"v", "counted"}
+// Keys: VIEW_KEYS names each page (the CATALOGUE page itself is "catalogue"); "<page>:<item>" counts one item on that page
+// (a CATALOGUE piece opened to its store, by its id). A new page = a new entry in VIEW_KEYS.
+const VIEW_KEYS = { catalogue: "/stclaire/catalogue/" };
+const VIEW_ITEM = /^[A-Za-z0-9_-]{1,24}$/;
+
+async function views(url, request, env) {
+  const stub = env.POSTS.get(env.POSTS.idFromName("views"));
+  const parts = url.pathname.slice("/api/views".length).replace(/^\/+|\/+$/g, "").split("/");
+  if (request.method === "GET" && !parts[0]) {
+    const out = {};
+    for (const [k, c] of Object.entries(await stub.all())) out[k] = { v: c.v };
+    return json(out, 200, { "cache-control": "public, max-age=30" });
+  }
+  if (request.method !== "POST") return json({ error: "method" }, 405, { allow: "GET, POST" });
+  const [key, act] = parts;
+  const [page, item, extra] = String(key || "").split(":");
+  if (parts.length !== 2 || act !== "view" || extra !== undefined || !Object.hasOwn(VIEW_KEYS, page) || (item !== undefined && !VIEW_ITEM.test(item))) {
+    return json({ error: "path" }, 400);
+  }
+  const origin = request.headers.get("origin");
+  let originHost = "";
+  try { originHost = origin ? new URL(origin).host : ""; } catch { originHost = ""; }
+  if (!origin || originHost !== url.host) return json({ error: "origin" }, 403);
+  if (looksLikeBot(request.headers.get("user-agent"))) return json({ v: (await stub.one(key)).v, counted: false });
+  const r = await stub.view(key, await visitorKey(request), Date.now());
+  return json({ v: r.v, counted: r.counted });
 }
 
 export class PostStats extends DurableObject {
