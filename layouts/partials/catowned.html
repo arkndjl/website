@@ -1,0 +1,6 @@
+{{- /* true when Noah owns this catalogue piece: data/catalogue_owned.json "owned" (piece ids) or "match" (a piece whose
+       image name contains the text, so a piece he owns that the catalogue has not listed yet lights up once it is added). */ -}}
+{{- $D := site.Data.catalogue_owned | default dict -}}
+{{- $own := in ($D.owned | default slice) .id -}}
+{{- range ($D.match | default slice) }}{{ if in ($.img | default "") . }}{{ $own = true }}{{ end }}{{ end -}}
+{{- return $own -}}
