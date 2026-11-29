@@ -3,7 +3,8 @@
        {{< standings part="table|picture|leaders|polls|rank|scores|vrs" k="nfl" title="..." tab="..." icon="football" >}}
        table: the league's groups (divisions/conferences) one after another, zone stripe on qualification places;
        picture: seeds and first-round pairs as the table stands; leaders: top 10 a category; polls: AP/Coaches/CFP;
-       rank: ATP/WTA; scores: recent finals and the next games; vrs: Valve Regional Standings. */ -}}
+       rank: ATP/WTA; scores: recent finals and the next games; vrs: Valve Regional Standings; titles: the college
+       conference title games (CFB) and tournament finals (CBB) with each champion, pending until played. */ -}}
 {{- $p := .Get "part" }}{{ $k := .Get "k" }}{{ $tab := .Get "tab" }}{{ $icon := .Get "icon" | default "standings" -}}
 {{- $D := site.Data.standings | default dict -}}
 {{- $asof := "" }}{{ with $D.asof }}{{ $asof = lower ((time .).Format "Jan 2, 3:04 PM MST") }}{{ end -}}
@@ -29,7 +30,9 @@
   </tbody>
 </table>
 {{- with .zones }}<div class="st-zones">{{ range . }}<span class="st-z{{ .z }}"><i></i>{{ .d }}</span>{{ end }}</div>{{ end -}}
-{{- partial "wintable-close.html" (dict "rows" $n "note" (cond (eq .src "results") (printf "from the match results · updated %s" $asof) $note)) -}}
+{{- $tn := cond (eq .src "results") (printf "from the match results · updated %s" $asof) $note -}}
+{{- if and (eq $k "cfb") site.Data.cfb_model.regDone }}{{ $tn = printf "regular season final · %s" $tn }}{{ end -}}
+{{- partial "wintable-close.html" (dict "rows" $n "note" $tn) -}}
 {{- end }}{{ end -}}
 
 {{- if eq $p "picture" }}{{ with index ($D.picture | default dict) $k -}}
@@ -127,4 +130,23 @@
   </tbody>
 </table>
 {{- partial "wintable-close.html" (dict "rows" $n "note" $note) -}}
+{{- end }}{{ end -}}
+{{- if eq $p "titles" }}{{ with index ($D.titles | default dict) $k -}}
+{{- $cfb := eq $k "cfb" -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default .title) "icon" $icon "tab" $tab "filter" "Status") -}}
+<table class="cfb__table st-table st-titles">
+  <thead><tr><th title="conference">Conference</th><th title="{{ if $cfb }}the conference title game, away at home or neutral site{{ else }}the conference tournament final{{ end }}">{{ if $cfb }}Title game{{ else }}Final{{ end }}</th><th title="kickoff (ET) or result">When</th><th title="final: the champion is decided; pending: not played yet">Status</th><th title="{{ if $cfb }}conference champion{{ else }}tournament champion, the conference's automatic NCAA tournament bid{{ end }}">Champion</th></tr></thead>
+  <tbody>
+  {{- range .rows }}{{ $g := .g }}{{ $post := and $g (eq $g.st "post") }}
+    <tr>
+      <td>{{ replaceRE ` Conference$` "" .conf }}</td>
+      <td class="st-team">{{ with $g }}{{ range $i, $s := slice .a .h }}{{ if $i }} <span class="cfb__dim">{{ if or $g.nt (not $cfb) }}v{{ else }}at{{ end }}</span> {{ end }}<span class="{{ if and $post $s.w }}st-w{{ end }}">{{ with $s.logo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"> {{ end }}{{ with $s.rk }}<span class="cfb__dim">{{ . }}</span> {{ end }}{{ $s.n }}{{ if $post }} {{ $s.s }}{{ end }}</span>{{ end }}{{ else }}<span class="cfb__dim">-</span>{{ end }}</td>
+      <td class="cfb__dim" data-v="{{ with $g }}{{ .key }}{{ end }}">{{ with $g }}{{ if eq .st "pre" }}{{ .day }}, {{ .time }} ET{{ else if eq .st "in" }}in progress{{ else }}{{ .day }}{{ end }}{{ else }}-{{ end }}</td>
+      <td>{{ if .champ }}final{{ else if and $g (eq $g.st "in") }}in progress{{ else }}pending{{ end }}</td>
+      <td class="st-team">{{ with .champ }}{{ with .logo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"> {{ end }}<b>{{ .n }}</b>{{ else }}<span class="cfb__dim">-</span>{{ end }}</td>
+    </tr>
+  {{- end }}
+  </tbody>
+</table>
+{{- partial "wintable-close.html" (dict "rows" (len .rows) "note" (cond (and $cfb site.Data.cfb_model.regDone) (printf "regular season final · %s" $note) $note)) -}}
 {{- end }}{{ end -}}

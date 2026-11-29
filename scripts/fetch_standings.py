@@ -7,12 +7,14 @@
 Every sport on ARKBOARD from ESPN's public site API: standings tables (NFL/NHL divisions, NBA conferences, CFB FBS and
 CBB D-I conferences, 18 soccer leagues + MLS + the UEFA league phases), the playoff picture as it stands (seeds and
 first-round pairs by each league's format), official stat leaders, AP/Coaches/CFP polls, ATP/WTA rankings, and
-recent scores + upcoming games. CS2's Valve ranking is read from data/cs2.json by the template.
+recent scores + upcoming games, and the college conference titles (CFB title games, CBB tournament finals and their
+champions, the automatic bids). CS2's Valve ranking is read from data/cs2.json by the template.
 Run by the odds-snap workflow (about every 30 minutes). A source that fails keeps its last good copy.
 """
 import datetime
 import json
 import os
+import re
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -369,7 +371,8 @@ def game(e):
     return {'day': f"{dt:%a} {dt.month}/{dt.day}", 'key': dt.strftime('%Y%m%d%H%M'),
             # a game in progress shows as such, no live score: the file refreshes every 30 minutes and each change rebuilds the site
             'st': st.get('state'), 'det': 'in progress' if st.get('state') == 'in' else st.get('shortDetail'), 'time': when,
-            'a': side.get('away'), 'h': side.get('home'), 'note': ((c.get('notes') or [{}])[0].get('headline'))}
+            'a': side.get('away'), 'h': side.get('home'), 'note': ((c.get('notes') or [{}])[0].get('headline')),
+            **({'nt': 1} if c.get('neutralSite') else {})}
 
 
 def days(games):
@@ -408,6 +411,82 @@ def scores_weekly(path, q):
     return days(games)
 
 
+# ---------------------------------------------------------------- conference titles (CFB title games, CBB tournaments)
+def conf_map(table):
+    """team full name -> conference (Sun Belt's divisions folded), and the conferences in table order"""
+    m, order = {}, []
+    for g in (table or {}).get('groups', []):
+        name = re.sub(r'\s+-\s+(East|West|North|South)$', '', g.get('name') or '')
+        if 'independent' in name.lower():
+            continue
+        if name not in order:
+            order.append(name)
+        for r in g['rows']:
+            m[r['full']] = name
+    return m, order
+
+
+def title_game(e, cmap):
+    """(conference, game, champion) for an ESPN event; champion only once final"""
+    c = e['competitions'][0]
+    conf = next((cmap[t['team'].get('displayName')] for t in c.get('competitors', []) if t['team'].get('displayName') in cmap), None)
+    g = game(e)
+    champ = None
+    if g['st'] == 'post':
+        champ = next(({'n': s['n'], 'logo': s['logo']} for s in (g['a'], g['h']) if s and s['w']), None)
+    return conf, g, champ
+
+
+def titles_cfb(table):
+    """the FBS title games: ESPN games in the last regular-season weeks noted '... Championship' between two teams of
+    one conference (Army-Navy carries no note; a TBD side counts as that conference's). A conference with no game listed yet shows pending."""
+    cmap, order = conf_map(table)
+    with ThreadPoolExecutor(4) as ex:
+        evs = sum(ex.map(lambda w: get(SITE + f'football/college-football/scoreboard?seasontype=2&week={w}&groups=80&limit=300').get('events', []),
+                         range(13, 17)), [])
+    by = {}
+    for e in evs:
+        c = e['competitions'][0]
+        note = ((c.get('notes') or [{}])[0].get('headline')) or ''
+        if 'championship' not in note.lower():
+            continue
+        cs = {cmap.get(t['team'].get('displayName')) for t in c.get('competitors', [])} - {None}
+        conf, g, champ = title_game(e, cmap)
+        if conf and len(cs) == 1:     # ESPN doesn't flag these as conference games; both known sides in one conference
+            by[conf] = {'g': g, 'champ': champ}
+    rows = [{'conf': k, **by.get(k, {})} for k in order]
+    return {'title': 'CFB conference championships', 'rows': rows}
+
+
+CBB_FINAL = re.compile(r'\s-\s(final|championship)$', re.I)
+
+
+def titles_cbb(table, old):
+    """the D-I tournament finals and their champions (the NCAA tournament's automatic bids): ESPN tournament games
+    noted '... - Final' between two teams of one conference, from the last three days, kept for the season (they only
+    happen in March, so each one is read when it is played and held)"""
+    cmap, order = conf_map(table)
+    now = datetime.datetime.now(ET)
+    season = now.year + 1 if now.month >= 7 else now.year
+    prev = old if (old or {}).get('season') == season else {}
+    keep = {r['conf']: r for r in prev.get('rows', []) if r.get('g')}
+    urls = [SITE + f'basketball/mens-college-basketball/scoreboard?dates={(now.date() - datetime.timedelta(days=i)).strftime("%Y%m%d")}&groups=50&limit=400'
+            for i in range(3, -2, -1)]
+    with ThreadPoolExecutor(5) as ex:
+        evs = sum(ex.map(lambda u: get(u).get('events', []), urls), [])
+    for e in evs:
+        c = e['competitions'][0]
+        note = ((c.get('notes') or [{}])[0].get('headline')) or ''
+        if not c.get('conferenceCompetition') or not CBB_FINAL.search(note):
+            continue
+        cs = {cmap.get(t['team'].get('displayName')) for t in c.get('competitors', [])} - {None}
+        conf, g, champ = title_game(e, cmap)
+        if conf and len(cs) == 1 and (champ or not (keep.get(conf) or {}).get('champ')):
+            keep[conf] = {'conf': conf, 'event': CBB_FINAL.sub('', note), 'g': g, 'champ': champ}
+    rows = [keep.get(k) or {'conf': k} for k in order]
+    return {'title': 'CBB conference tournaments', 'season': season, 'rows': rows}
+
+
 # ---------------------------------------------------------------- main
 def main():
     try:
@@ -415,7 +494,7 @@ def main():
             old = json.load(f)
     except (OSError, ValueError):
         old = {}
-    new = {'tables': {}, 'picture': {}, 'leaders': {}, 'polls': {}, 'rankings': {}, 'scores': {}}
+    new = {'tables': {}, 'picture': {}, 'leaders': {}, 'polls': {}, 'rankings': {}, 'scores': {}, 'titles': {}}
     fails = []
 
     def keep(sec, key, fn):
@@ -444,6 +523,8 @@ def main():
             keep('leaders', lg, lambda lg=lg: soccer_leaders(lg))
     for key, path, q, cats in LEADERS:
         keep('leaders', key, lambda key=key, path=path, q=q, cats=cats: leaders(key, path, q, cats))
+    keep('titles', 'cfb', lambda: titles_cfb(new['tables'].get('cfb')))
+    keep('titles', 'cbb', lambda: titles_cbb(new['tables'].get('cbb'), (old.get('titles') or {}).get('cbb')))
     keep('polls', 'cfb', lambda: polls('football/college-football'))
     keep('polls', 'cbb', lambda: polls('basketball/mens-college-basketball'))
     keep('rankings', 'atp', lambda: tennis('atp'))

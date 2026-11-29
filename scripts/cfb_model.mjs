@@ -183,7 +183,7 @@ function prepare(seasons, data, geo) {
       const pick = line.find(l => l.provider === 'consensus') || line.find(l => l.provider === 'ESPN Bet') || line.find(l => l.spread != null) || null;
       rows.push({
         id: g.id, S, w: wk(g), fbsGame: g.homeClassification === 'fbs' || g.awayClassification === 'fbs', date: g.startDate, done: !!g.completed && g.homePoints != null, h: g.homeId, a: g.awayId,
-        hn: g.homeTeam, an: g.awayTeam, hc: g.homeClassification, ac: g.awayClassification, conf: !!g.conferenceGame,
+        hn: g.homeTeam, an: g.awayTeam, hc: g.homeClassification, ac: g.awayClassification, conf: !!g.conferenceGame, note: g.notes || null,
         hconf: g.homeConference, aconf: g.awayConference, venueId: g.venueId, dome: !!v?.dome, lat: v?.lat, lon: v?.lon,
         n: !!g.neutralSite, m: g.completed ? g.homePoints - g.awayPoints : null, tot: g.completed ? g.homePoints + g.awayPoints : null,
         hp: g.homePoints, ap: g.awayPoints,
@@ -910,8 +910,14 @@ function gauss(R) { let u = 0, v = 0; while (!u) u = R(); while (!v) v = R(); re
 // several of which are analytics ratings). On the real 2017-25 standings, 33 conferences had a tie for a title-game
 // spot: head-to-head then rating named the real pair 20 times, rating alone 15 (scripts/cfb_cfp.py).
 // Playoff (CFP_FORMAT, 2026): 12 teams. The four Power Four champions get in whatever their rank, plus the
-// best-ranked Group of Six champion, Notre Dame if it ranks in the top 12, and the best-ranked others to 12; seeds 1-12
-// straight from the committee's ranking, top four bye, 5-12 / 6-11 / 7-10 / 8-9 at the higher seed, no reseeding.
+// best-ranked Group of Six team (from 2026 it need not be its conference's champion; the fifth-best champion's bid is
+// gone), Notre Dame if it ranks in the top 12, and the best-ranked others to 12; seeds 1-12 straight from the
+// committee's ranking (an automatic bid ranked below 12 takes the last seed), top four bye, 5-12 / 6-11 / 7-10 / 8-9 at
+// the higher seed, no reseeding. Independents other than Notre Dame have no automatic path.
+// Conference title games: once the schedule lists one (CFBD or ESPN notes "... Championship", both teams in one conference) it
+// is that pairing, played with the game model's own margin (site included), or its result once final; it is never a
+// regular-season game (it used to be simulated twice, once in the schedule and once as the sim's own title game). A
+// listed game with one side still TBD keeps that side and takes the other from the standings.
 // The committee's ranking: a Plackett-Luce model fit on every CFP release 2017-25 (scripts/cfb_cfp.py, data/cfb_cfp.json):
 // score = b . [losses, wins, rating, wins above bubble, champion, power conference] + Gumbel noise, sorted. It replaced
 // resume = -6 x losses + 0.5 x strength + 3 x champion: held out 2022-25, log loss of P(in the field) at the final
@@ -1003,15 +1009,18 @@ function gumbel(R) { let u = 0; while (!u) u = R(); return -Math.log(-Math.log(u
 export function simulate(rows, predict, fbs, conf, ratingNow, sigma, N = 10000, uncert = 8) {
   const R = rng(20261008);
   const S = rows[0]?.S, season = rows.filter(r => r.S === S && r.w < 20);
-  const done = season.filter(r => r.done), left = season.filter(r => !r.done);
+  const isCcg = r => r.hconf && r.hconf === r.aconf && /champion/i.test(r.note || '');
+  const ccgRows = season.filter(isCcg), ccgBy = {};
+  for (const r of ccgRows) if (conf[r.h] || r.hconf) ccgBy[conf[r.h] || r.hconf] = r;
+  const done = season.filter(r => r.done && !isCcg(r)), left = season.filter(r => !r.done && !isCcg(r));
   const teams = [...fbs], base = {}, cbase = {};
   for (const t of teams) { base[t] = { w: 0, l: 0 }; cbase[t] = { w: 0, l: 0 }; }
   for (const r of done) for (const [t, won] of [[r.h, r.m > 0], [r.a, r.m < 0]]) if (base[t]) { base[t][won ? 'w' : 'l']++; if (r.conf) cbase[t][won ? 'w' : 'l']++; }
-  const mu = left.map(r => predict(r));
+  const mu = left.map(r => predict(r)), muC = Object.fromEntries(ccgRows.filter(r => !r.done).map(r => [r.id, predict(r)]));
   // strength on the margin scale: the model's margins for every game this season, read back
   const rb = readback(season.map(r => ({ h: r.h, a: r.a, n: r.n, m: predict(r) })).filter(g => isFinite(g.m)));
   const rOf = t => rb.r[t] ?? ratingNow[t] ?? 0, hfa = Math.max(0, rb.h);
-  const nLeft = {}; for (const r of left) { nLeft[r.h] = (nLeft[r.h] || 0) + 1; nLeft[r.a] = (nLeft[r.a] || 0) + 1; }
+  const nLeft = {}; for (const r of [...left, ...ccgRows.filter(r => !r.done)]) { nLeft[r.h] = (nLeft[r.h] || 0) + 1; nLeft[r.a] = (nLeft[r.a] || 0) + 1; }
   const tu = Object.fromEntries(teams.map(t => [t, uncert * Math.sqrt(Math.min(1, (nLeft[t] || 0) / 12))]));
   const acc = Object.fromEntries(teams.map(t => [t, { w: 0, ccg: 0, title: 0, cfp: 0, bye: 0, qf: 0, semi: 0, fin: 0, natl: 0, seed: 0, bowl: 0, wins: Array(16).fill(0), sd: Array(CFP_FORMAT.size).fill(0) }]));
   const MEM = CFP ? cfpMemory(S) : null;
@@ -1038,8 +1047,9 @@ export function simulate(rows, predict, fbs, conf, ratingNow, sigma, N = 10000, 
       if (r.conf) { const k = won ? `${r.h}|${r.a}` : `${r.a}|${r.h}`; h2h[k] = (h2h[k] || 0) + 1; }
     });
     const champs = [], ccgG = [];
-    for (const list of Object.values(confs)) {
+    for (const [cn, list] of Object.entries(confs)) {
       if (list.length < 2) continue;
+      const cg = ccgBy[cn], fixed = cg ? [cg.h, cg.a].filter(t => list.includes(t)) : [];
       const pct = t => C[t].w / Math.max(1, C[t].w + C[t].l);
       const byPct = {}; for (const t of list) (byPct[pct(t).toFixed(6)] ||= []).push(t);
       const top = [];
@@ -1048,11 +1058,15 @@ export function simulate(rows, predict, fbs, conf, ratingNow, sigma, N = 10000, 
         const full = g.length > 1 && g.every(a => g.every(b => a === b || h2h[`${a}|${b}`] || h2h[`${b}|${a}`]));
         const hwin = t => full ? g.reduce((n, o) => n + (h2h[`${t}|${o}`] || 0), 0) : 0;
         top.push(...[...g].sort((x, y) => hwin(y) - hwin(x) || str(y) - str(x)));
-        if (top.length >= 2) break;
+        if (top.length >= 3) break;
       }
-      const [a, b] = top;
+      const [a, b] = fixed.length === 2 ? fixed : fixed.length === 1 ? [fixed[0], top.find(t => t !== fixed[0])] : top;
       acc[a].ccg++; acc[b].ccg++;
-      const m = str(a) - str(b) + gauss(R) * sigma, win = m > 0 ? a : b, lose = win === a ? b : a;
+      let win;
+      if (fixed.length === 2 && cg.done) win = cg.m > 0 ? cg.h : cg.a;
+      else if (fixed.length === 2) win = muC[cg.id] + (shock[cg.h] ?? 0) - (shock[cg.a] ?? 0) + gauss(R) * sigma > 0 ? cg.h : cg.a;
+      else win = str(a) - str(b) + gauss(R) * sigma > 0 ? a : b;
+      const lose = win === a ? b : a;
       W[win].w++; W[lose].l++; acc[win].title++; champs.push(win); ccgG.push([win, lose]);
     }
     let field = null, seedOf = null;
@@ -1075,7 +1089,7 @@ export function simulate(rows, predict, fbs, conf, ratingNow, sigma, N = 10000, 
       const order = teams.map((t, i) => i).sort((i, j) => score[j] - score[i]).map(i => teams[i]);
       const rank = Object.fromEntries(order.map((t, i) => [t, i + 1]));
       const auto = new Set(champs.filter(t => CFP_FORMAT.p4.includes(conf[t])));
-      const g6 = order.find(t => isCh.has(t) && !CFP_FORMAT.p4.includes(conf[t])); if (g6) auto.add(g6);
+      const g6 = order.find(t => conf[t] && !CFP_FORMAT.p4.includes(conf[t]) && !/independent/i.test(conf[t])); if (g6) auto.add(g6);
       if (rank[CFP_FORMAT.nd] <= CFP_FORMAT.size) auto.add(CFP_FORMAT.nd);
       field = new Set(auto); for (const t of order) { if (field.size >= CFP_FORMAT.size) break; field.add(t); }
       const seeds = [...field].sort((a, b) => rank[a] - rank[b]);
@@ -1137,11 +1151,17 @@ export function simulate(rows, predict, fbs, conf, ratingNow, sigma, N = 10000, 
       };
     }
   }
-  const res = teams.map(t => ({ tid: t, rec: `${base[t].w}-${base[t].l}`, conf: conf[t] || null, projW: r1(acc[t].w / N),
+  // the record shown counts a played title game
+  const recW = t => base[t].w + ccgRows.filter(r => r.done && (r.m > 0 ? r.h : r.a) === t).length,
+    recL = t => base[t].l + ccgRows.filter(r => r.done && (r.m > 0 ? r.a : r.h) === t).length;
+  const res = teams.map(t => ({ tid: t, rec: `${recW(t)}-${recL(t)}`, conf: conf[t] || null, projW: r1(acc[t].w / N),
     ccg: r3(acc[t].ccg / N), title: r3(acc[t].title / N), cfp: r3(acc[t].cfp / N), bye: r3(acc[t].bye / N), semi: r3(acc[t].semi / N),
     natl: r3(acc[t].natl / N), seed: acc[t].cfp ? r1(acc[t].seed / acc[t].cfp) : null, bowl: r3(acc[t].bowl / N),
     left: left.filter(r => r.h === t || r.a === t).length }));
   res.bracket = bracket;
+  // the regular season is over once no regular-season game is left; the title games still to play
+  res.regDone = season.length > 0 && left.length === 0;
+  res.ccgLeft = ccgRows.filter(r => !r.done).length;
   return res;
 }
 

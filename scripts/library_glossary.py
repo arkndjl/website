@@ -1077,7 +1077,7 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
        'Committee memory: final score = c × model + a × (26 - CFP rank) / 25 + d × wins above bubble since the release, with a, c and d by weeks to Selection Sunday.',
        f"Fit 2017-21 and held 2022-25 ({_CFPMR['pairs']} releases), final-ranking log lik goes from {_CFPMR['old']:.1f} to {_CFPMR['new']:.1f} (t = {_CFPMR['tVsOld']:.1f}), "
        f"and seed log loss from {_CFPMS['seedLL']['old']:.3f} to {_CFPMS['seedLL']['new']:.3f} (t = {_CFPMS['tSeedLL']:.1f}).",
-       '2026 rules: the P4 champions are in, plus the best G6 champion, and Notre Dame if it is in the top 12. The top 4 get byes.'],
+       '2026 rules: the P4 champions are in, plus the best-ranked G6 team whether or not it won its conference, and Notre Dame if it is in the top 12. Seeds go straight by the ranking and the top 4 get byes. A title game on the schedule is played as listed.'],
       'CFB season odds (Bye, Semis, Natl title), bracket', ['CFB']),
     E('NCAA tournament odds', 'Committee and bracket sims for bids, seeds and rounds.',
       ['The committee is fit on the 2015-26 fields from rating and wins above bubble (the 45th team), and gets 91% of at-large picks.',

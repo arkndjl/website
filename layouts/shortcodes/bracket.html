@@ -58,7 +58,7 @@
     </div>
   {{- end }}
   </div>
-  <div class="win__status" title="projected seeds: the seeding with the most expected exact seeds across the sims · each game to the side more likely to reach the next round · % = chance to reach that round · a played game shows its score"><span>{{ lang.FormatNumber 0 $D.sims }} simulated seasons</span><span class="cfb__asof">updated {{ $asof }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status" title="projected seeds: the seeding with the most expected exact seeds across the sims · each game to the side more likely to reach the next round · % = chance to reach that round · a played game shows its score"><span>{{ if $D.regDone }}regular season final · {{ end }}{{ lang.FormatNumber 0 $D.sims }} simulated {{ if $D.regDone }}postseasons{{ else }}seasons{{ end }}</span><span class="cfb__asof">updated {{ $asof }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 
 {{- /* seed odds: every team with a 0.5%+ chance in */ -}}

@@ -27,8 +27,8 @@ last release of each season (the one that picks the field) and the log loss of P
 
 The field: the 12-team rule applied to every season (2017-23 counterfactually) -- the five best-ranked conference
 champions plus the seven best-ranked others. The 2026 rule (Power Four champions in regardless of rank, the
-best-ranked Group of Six champion, Notre Dame if top 12, seeds 1-12 straight from the ranking, top four bye) is the
-live sim's; history can't separate the two because a Power Four champion has never ranked outside the field.
+best-ranked Group of Six team, champion or not, Notre Dame if top 12, seeds 1-12 straight from the ranking, top four
+bye) is the live sim's; history can't separate the two because a Power Four champion has never ranked outside the field.
 
 The old formula: resume = -6 x losses + 0.5 x strength + 3 x champion, deterministic. For a fair score it gets the
 same Gumbel treatment with a temperature fit on 2017-21.
