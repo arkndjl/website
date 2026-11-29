@@ -58,7 +58,7 @@ CSS = """
 body { width: 1600px; height: 900px; font-family: P, monospace; color: #c8c7ff; -webkit-font-smoothing: none;
   background: #4a3b6b; background-image: radial-gradient(#57068c 1px, transparent 1px); background-size: 4px 4px; padding: 22px; }
 .w { background: #4a3b6b; border: 3px solid; border-color: #c8c7ff #241a3a #241a3a #c8c7ff; height: 100%%; display: flex; flex-direction: column; }
-.t { background: #57068c; color: #fff; font-size: 22px; padding: 6px 10px; display: flex; justify-content: space-between; }
+.t { background: #6a4fc8; color: #fff; font-size: 22px; padding: 6px 10px; display: flex; justify-content: space-between; }
 .t b { font-weight: 400; } .t i { font-style: normal; letter-spacing: 6px; }
 .hd { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 22px 4px; }
 .hd h1 { font-weight: 400; font-size: 64px; color: #7fffd4; letter-spacing: 4px; text-shadow: 4px 4px 0 #241a3a; }
