@@ -2552,7 +2552,7 @@
     var card = btn.closest('[data-gfx-one]'); if (!card) return null;
     var d = unent(JSON.parse(card.getAttribute('data-gfx-one')));
     // a window that covers several days (soccer: "sun nov 29, mon nov 30, ...") stamps the card with the game's own day
-    var gst = win.getAttribute('data-gfx-date') || d.date; if (d.date && String(gst).split(',').length > 2) gst = d.date;
+    var gst = win.getAttribute('data-gfx-date') || d.date; if (d.date && String(gst).split(',').length > 1) gst = d.date;
     var F = await frame(2160, 2700, d.lg + ' :: ' + d.a.n + ' at ' + d.h.n, gst, tabLink(win));
     var g = F.g, x = F.x, y = F.y, w = F.w, gap = 24, pad = 40;
     // the two sides: logo, ARK rank, name, record; "at" between
