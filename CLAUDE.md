@@ -86,6 +86,11 @@
 - Every piece is a whole, solid cut: no part of it knocked out to the background, nothing half see-through, no stray bits.
   `scripts/catalogue_check.py` (build gate) fails a cut with holes, bleed or loose bits; real gaps (chains, straps) go in its
   OPEN list and clear acrylic in CLEAR only after a look. The tiles keep each piece clear of the caption and the small NEW tag.
+- Finish (Noah, Nov 29): after a new cut, `python3 scripts/catalogue_refine.py` (rim alpha set again against the store photo kept under
+  the clear pixels, loose bits dropped, tight crop, 4 clear px on every side; the gate fails any other margin). It never fills or
+  removes part of a piece: leftover background inside a cut (floor shadow, a model's neck) is fixed by hand after a look, since
+  segmentation models and colour floods both took parts of pieces when tried. Save cuts with `exact=True` so the photo stays under them.
+  Same file names, so the outfit layout (which reads each cut's alpha in the browser) needs nothing.
 - SHUFFLE tab (was OUTFITS; Noah, Nov 29): `layouts/shortcodes/arkndjlfits.html`, after `arkndjlcatalog` in content/arkndjl-catalog.md; `#shuffle`
   opens it (old `#outfits:<ids>` links too). *OUTFITS (`#outfits`) is every outfit Noah starred (a star beside check / X, his key only; `fitstars` in worker/site.js, a star is also his check,
   replacing an X, and moves on to the next outfit like a check), in a random order drawn once a visit (its own SHUFFLE redraws it), each card opening in SHUFFLE. Check / X counts, piece stars and RATINGS are private (Noah, Nov 29): they show only when the page holds his rating key, checked against the worker's SHA-256 (`PRIV` in arkndjlfits.html); visitors still vote; the page refetches /api/fits each minute. Visitors (no key) get an outfit Noah
