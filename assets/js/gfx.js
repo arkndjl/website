@@ -2,7 +2,7 @@
 (function () {
   if (window.__arkGfx) return; window.__arkGfx = true;
   var W, H, PAD = 44;   // the backdrop margin around the window: enough to read as a window, no more
-  var C = { bg: '#4a3b6b', face: '#4a3b6b', well: '#3a2d56', light: '#c8c7ff', dark: '#241a3a', title: '#57068c', bar: '#6a4fc8', teal: '#7fffd4', lilac: '#c8c7ff', white: '#ffffff', down: '#ff9ec7' };
+  var C = { bg: '#4a3b6b', face: '#4a3b6b', well: '#3a2d56', light: '#c8c7ff', dark: '#241a3a', title: '#5b46c2', teal: '#7fffd4', lilac: '#c8c7ff', white: '#ffffff', down: '#ff9ec7' };
   var PLAT = '#b9f2ff';   // ARK stars: flat platinum; 5-star+ adds the moving platinum sheen (plusStars)
   var FONT = '"MS PGothic Pixel", "MS PGothic", monospace';
   // college WAR a season per AV (scripts/cfb_av.mjs): team-builder values are AV at FV, drawn as WAR
@@ -85,7 +85,7 @@
       g.fillStyle = C.dark; g.fillText(t.t, x + 8, cy);
     } else if (t.kind === 'injl') {                                  // out long (injury tag, OUT chip): purple, lilac ink, as on the site
       g.fillStyle = C.dark; g.fillRect(x + 3, y + 3, w, h);
-      g.fillStyle = '#57068c'; g.fillRect(x, y, w, h);
+      g.fillStyle = '#5b46c2'; g.fillRect(x, y, w, h);
       g.fillStyle = C.lilac; g.fillText(t.t, x + 8, cy);
     } else if (t.kind === 'reach') {                                 // pink outline on dark, as on the site
       g.fillStyle = C.title; g.fillRect(x + 3, y + 3, w, h);
@@ -436,7 +436,7 @@
       var each = numK ? Math.min(spare / kinds.length, size * 1.1) : 0, rest = spare - each * numK;
       colW = colW.map(function (w, k) { return w + (kinds[k] !== 'id' ? each + (idK ? 0 : rest / numK) : rest / idK); });
     }
-    var TINT = { count: 'rgba(200,199,255,0.10)', rate: 'rgba(87,6,140,0.30)', value: 'rgba(127,255,212,0.15)', delta: 'rgba(36,26,58,0.75)' };
+    var TINT = { count: 'rgba(200,199,255,0.10)', rate: 'rgba(91,70,194,0.30)', value: 'rgba(127,255,212,0.15)', delta: 'rgba(36,26,58,0.75)' };
     g.font = size + 'px ' + FONT;
     for (var gi = 0; gi < groups; gi++) {
       var x0 = ix + PADI + gi * (gw + 40), y0 = iy + PADI;
@@ -648,14 +648,14 @@
     var sp = BALL[k]; if (!sp) return;
     sp.forEach(function (row, j) { for (var i = 0; i < row.length; i++) { var c = BALL_INK[row[i]]; if (c) { g.fillStyle = c; g.fillRect(x + i * u, y + j * u, u, u); } } });
   }
-  // the title bar of every graphic (tables and cards): 112 px lilac bar (C.bar, Noah Nov 29: bluer than the plum C.title); ARK logo (64), the title in 64 px (4x the pixel
+  // the title bar of every graphic (tables and cards): 112 px iris bar (C.title, #5b46c2 since Noah Nov 29); ARK logo (64), the title in 64 px (4x the pixel
   // face), then at the right a sunken 80 px tab holding the sport's ball (64, 4 px a pixel) and the season week (48 px text),
   // and the three window buttons (48). Everything shares the bar's centre line; the ball's 8 px inset in the tab matches on
   // every side.
   var TBAR = 112;
   function titleBar(g, wx, wy, ww, title, week, logo, word) {
     var cy = wy + 6 + TBAR / 2, k = sportBall();
-    g.fillStyle = C.bar; g.fillRect(wx + 6, wy + 6, ww - 12, TBAR);
+    g.fillStyle = C.title; g.fillRect(wx + 6, wy + 6, ww - 12, TBAR);
     if (logo) g.drawImage(logo, wx + 22, cy - 32, 64, 64);
     var bx0 = wx + ww - 26 - 3 * 48 - 2 * 12;   // the window buttons, right-aligned 26 px in
     for (var b = 0; b < 3; b++) { var bx = bx0 + b * 60; g.fillStyle = C.face; g.fillRect(bx, cy - 24, 48, 48); bevel(g, bx, cy - 24, 48, 48, true, 3); }

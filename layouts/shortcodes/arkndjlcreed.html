@@ -11,8 +11,13 @@
 .cr-b>h3 i{font-style:normal;color:#9a8cc4;letter-spacing:.06em}
 .cr-p p{margin:0 0 .8em;font-size:15px;line-height:1.55;max-width:68ch}
 .cr-p p:last-child{margin:0}
+.cr-p ul{list-style:none;margin:0;padding:0;max-width:72ch}
+.cr-p li{position:relative;padding-left:1.4em;margin:0 0 .7em;font-size:14px;line-height:1.55;letter-spacing:.03em}
+.cr-p li:last-child{margin:0}
+.cr-p li::before{content:"-";position:absolute;left:0;color:#7fffd4}
 .cr-p h4{margin:1em 0 .4em;font-size:12px;letter-spacing:.14em;font-weight:400;color:#c8c7ff}
 .cr-p h4:first-child{margin-top:0}
+.cr-k span{white-space:nowrap}
 .cr-k{margin:0;font-size:15px;line-height:1.6;color:#c8c7ff}
 .cr-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .cr-s{border:1px solid var(--ac-line,#2a2340);background:#07060b}
@@ -21,16 +26,16 @@
 .cr-s p{margin:0;padding:6px 8px;font-size:12px;line-height:1.35;display:flex;justify-content:space-between;gap:6px}
 .cr-s p b{font-weight:400;letter-spacing:.1em;color:#f4f2ff}
 .cr-s p span{color:#9a8cc4}
-@media (max-width:640px){.cr-b{padding:10px}.cr-p p,.cr-k{font-size:14px}.cr-sw{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cr-s>div{height:60px}.cr-s p{flex-direction:column;gap:2px;font-size:11px}}
+@media (max-width:640px){.cr-b{padding:10px}.cr-p p,.cr-k,.cr-p li{font-size:13px}.cr-sw{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cr-s>div{height:60px}.cr-s p{flex-direction:column;gap:2px;font-size:11px}}
 </style>
 <div class="cr" id="creed">
   {{- with $c.philosophy }}
   <section class="cr-b cr-p"><h3>PHILOSOPHY</h3>
-    {{- range . }}{{ with .h }}<h4>{{ . | upper }}</h4>{{ end }}{{ range .p }}<p>{{ . }}</p>{{ end }}{{ end }}
+    {{- range . }}{{ with .h }}<h4>{{ . | upper }}</h4>{{ end }}<ul>{{ range .p }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
   </section>
   {{- end }}
   {{- with $c.keywords }}
-  <section class="cr-b"><h3>KEYWORDS</h3><p class="cr-k">{{ delimit . ", " }}</p></section>
+  <section class="cr-b"><h3>KEYWORDS</h3><p class="cr-k">{{ range $i, $k := . }}{{ if $i }}, {{ end }}<span>{{ $k }}</span>{{ end }}</p></section>
   {{- end }}
   {{- with $pal }}
   <section class="cr-b"><h3>PALETTE</h3><div class="cr-sw">

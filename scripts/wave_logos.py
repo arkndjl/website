@@ -23,7 +23,7 @@ import wave  # noqa: E402
 ROOT = pa.ROOT
 OUT = os.path.join(ROOT, 'static', 'img', 'px', 'wave-logos.svg')     # <svg><use href="/img/px/wave-logos.svg#px-wv-<id>"/></svg>
 PORTAL = os.path.join(ROOT, 'static', 'img', 'px', 'wave-portal.svg')  # the ST. CLAIRE hub portal art
-L, A, P, M, D, K, W = '#c8c7ff', '#7fffd4', '#57068c', '#4a3b6b', '#241a3a', '#0e0b16', '#f4f2ff'
+L, A, P, M, D, K, W = '#c8c7ff', '#7fffd4', '#5b46c2', '#4a3b6b', '#241a3a', '#0e0b16', '#f4f2ff'
 S = 48
 
 # 5 x 7 capitals

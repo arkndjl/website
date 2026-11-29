@@ -54,6 +54,7 @@
 .am-mono{position:relative;display:block;width:104px;height:104px;margin:0;border:0;image-rendering:pixelated}
 .am-deck{padding-left:76px;padding-right:76px;border:2px solid;border-color:#60606c #000 #000 #60606c;image-rendering:pixelated}
 @media (max-width:684px){.am-deck{padding-left:1rem;padding-right:1rem;background:var(--am-ink) url({{ "img/px/stclaire-stone.png" | relURL }}) 0 0/512px 512px}}
+.am-lock{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem}.am-word{display:block;max-width:100%;height:auto;margin:0;border:0;image-rendering:pixelated}
 </style>
 <div class="am" data-am>
 <section class="am-deck" aria-label="ST. CLAIRE music">
@@ -63,7 +64,7 @@
     <div class="am-label" aria-hidden="true"><span data-am-label>ARKNDJL</span></div>
   </div>
   <div class="am-cover">
-    <img class="am-mono" src="{{ "img/px/stclaire-mark.png" | relURL }}" width="104" height="104" alt="ST. CLAIRE">
+    <span class="am-lock"><img class="am-mono" src="{{ "img/px/stclaire-mark.png" | relURL }}" width="104" height="104" alt=""><img class="am-word" src="{{ "img/px/stclaire-wordmark-sm.png" | relURL }}" width="203" height="60" alt="ST. CLAIRE"></span>
     <h1 class="am-title">music</h1>
     <ol class="am-tl">
     {{- range $i, $t := $tracks }}

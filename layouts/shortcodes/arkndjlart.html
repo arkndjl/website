@@ -49,11 +49,12 @@
 .aa-mono{position:relative;display:block;width:104px;height:104px;margin:0;border:0;image-rendering:pixelated}
 .aa-west{padding-left:76px;padding-right:76px;border:2px solid;border-color:#60606c #000 #000 #60606c;image-rendering:pixelated}
 @media (max-width:684px){.aa-west{padding-left:1rem;padding-right:1rem;background:var(--aa-ink) url({{ "img/px/stclaire-stone.png" | relURL }}) 0 0/512px 512px}}
+.aa-lock{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25rem .5rem}.aa-word{display:block;height:auto;max-width:100%;margin:0;border:0;image-rendering:pixelated}
 </style>
 <div class="aa">
 <section class="aa-west" aria-label="ST. CLAIRE art">
   <img class="aa-rose" src="{{ "img/px/rose-window.png" | relURL }}" width="96" height="96" alt="">
-  <img class="aa-mono" src="{{ "img/px/stclaire-mark.png" | relURL }}" width="104" height="104" alt="ST. CLAIRE">
+  <span class="aa-lock"><img class="aa-mono" src="{{ "img/px/stclaire-mark.png" | relURL }}" width="104" height="104" alt=""><picture><source media="(max-width:520px)" srcset="{{ "img/px/stclaire-wordmark-sm.png" | relURL }}" width="203" height="60"><img class="aa-word" src="{{ "img/px/stclaire-wordmark.png" | relURL }}" width="328" height="102" alt="ST. CLAIRE"></picture></span>
   <h1 class="aa-title aa-goth">Art</h1>
 </section>
 

@@ -7,6 +7,7 @@ the median of those pixels in OKLab for each piece, then the median across piece
 80th percentile lightness of the pieces as the dark and light shades. Lilac has no catalogue bucket of its own, so it is
 every solid pixel in the catalogue at OKLab hue 285-335, chroma .04-.17 and L over .62. Iridescent is the oval coffee
 table's hue bands (30 degree bands of OKLab hue, each band's median) as a gradient.
+Iris is the site's own iris (#5b46c2, Noah Nov 29), not read from a cutout.
 Writes data/creed_palette.json. python3 scripts/creed_palette.py [--test]
 """
 import json, os, sys
@@ -17,8 +18,9 @@ import catalogue_colors as cc  # noqa: E402
 
 # name, catalogue colours of the pieces, pixel buckets read
 SW = [('black', ['black'], ['black']), ('grey', ['grey'], ['grey']), ('white', ['white'], ['white']),
-      ('platinum', ['silver'], ['grey', 'white']), ('navy', ['navy'], ['navy', 'black']), ('lilac', None, None),
+      ('platinum', ['silver'], ['grey', 'white']), ('navy', ['navy'], ['navy', 'black']), ('lilac', None, None), ('iris', None, None),
       ('iridescent', None, None), ('royal blue', ['blue'], ['blue']), ('pink', ['pink'], ['pink'])]
+IRIS = '#5b46c2'
 IRID = 'acrylic-iridescent-oval-coffee-table.webp'
 
 
@@ -107,7 +109,7 @@ def iridescent(per):
 def run():
     per = pixels(); out = []
     for name, fams, bucks in SW:
-        s = lilac(per) if name == 'lilac' else iridescent(per) if name == 'iridescent' else swatch(per, fams, bucks)
+        s = {'hex': IRIS, 'light': IRIS, 'dark': IRIS, 'n': 0} if name == 'iris' else lilac(per) if name == 'lilac' else iridescent(per) if name == 'iridescent' else swatch(per, fams, bucks)
         out.append(dict(name=name, **s))
     json.dump({'about': 'scripts/creed_palette.py', 'colors': out}, open(os.path.join(ROOT, 'data', 'creed_palette.json'), 'w'), indent=1)
     for s in out:
