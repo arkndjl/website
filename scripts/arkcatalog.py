@@ -20,33 +20,56 @@ IMG = os.path.join(ROOT, 'static', 'img', 'arkcatalog')
 SRC = '/mnt/project-files/wardrobe/catalog.json'
 
 CAT = {'shoes': 'shoes', 'cap': 'accessories', 'hat': 'accessories', 'sleeves': 'accessories', 'ring': 'accessories', 'necklace': 'accessories', 'bag': 'accessories', 'belt': 'accessories', 'wallet': 'accessories', 'small': 'accessories', 'slippers': 'shoes', 'slides': 'shoes', 'sunglasses': 'accessories', 'pendant': 'accessories', 'bracelet': 'accessories',
-       'cologne': 'products', 'fragrance': 'products', 'tech': 'products', 'decor': 'other', 'furniture': 'other'}   # page categories; the rest are clothes
+       'cologne': 'products', 'fragrance': 'products', 'tech': 'products', 'decor': 'other', 'furniture': 'other', 'lamp': 'other'}   # page categories; the rest are clothes
 TYPE = {'tee': 'top', 'longsleeve': 'top', 'jersey': 'top', 'shirt': 'top', 'hoodie': 'top', 'sweater': 'top', 'jacket': 'outer', 'coat': 'outer',
         'pants': 'bottom', 'shorts': 'bottom', 'sweatpants': 'bottom', 'jeans': 'bottom', 'shoes': 'shoes', 'cap': 'cap', 'hat': 'cap',
         'ring': 'jewelry', 'necklace': 'jewelry', 'bracelet': 'jewelry', 'pendant': 'jewelry', 'cologne': 'fragrance', 'fragrance': 'fragrance',
-        'tech': 'tech', 'decor': 'home', 'furniture': 'home'}
+        'tech': 'tech', 'decor': 'home', 'furniture': 'home', 'lamp': 'home'}
 
 
 # ---- tiles: each piece is a transparent cutout (static/img/arkcatalog/<slug>.webp, longest side 900), shown on black and
 # placed on a 6-column grid (r, c = top-left cell, w x h cells), packed here with no holes. Shapes match the wardrobe
 # reference page (wardrobe/arkcatalog_build.py).
-def cutout(path):
-    im = Image.open(path)
-    if im.mode == 'RGBA' and (np.array(im)[:, :, 3] < 10).mean() > .05:
-        im = im.convert('RGBA')
-    else:
-        from rembg import remove, new_session
-        im = remove(im.convert('RGB'), session=new_session('isnet-general-use'))
-    a = np.array(im)
+MIN_COVER = .15   # opaque share of a cutout's bbox; below it the cut is redone (rembg keys out black leather, Nov 29)
+
+
+def cover(im):
+    """Opaque share (alpha > 40) inside the bbox of everything visible (alpha > 10)."""
+    a = np.array(im.convert('RGBA'))[:, :, 3]
+    bb = Image.fromarray(((a > 10) * 255).astype('uint8')).getbbox()
+    return float((a[bb[1]:bb[3], bb[0]:bb[2]] > 40).mean()) if bb else 0.0
+
+
+def _clean(a):
     m = a[:, :, 3] > 40
     lab, n = ndimage.label(ndimage.binary_dilation(m, iterations=3))
     if n > 1:   # keep the garment, drop stray captions and price tags
         sz = ndimage.sum(m, lab, range(1, n + 1)); keep = np.isin(lab, 1 + np.where(sz >= .08 * sz.max())[0])
         a[:, :, 3] = np.where(keep, a[:, :, 3], 0)
-    im = Image.fromarray(a)
+    return Image.fromarray(a)
+
+
+def cutout(path):
+    """Returns (image, thin). The photo's own alpha when it has one (a cut from the wardrobe), else rembg. A result under
+    MIN_COVER is redone: own alpha -> rembg; rembg -> the photo opaque, cropped to its bbox. thin = 1 when a thin piece
+    (chains, clear acrylic) keeps its own low-cover alpha because rembg did no better; --test lets only those through."""
+    src = Image.open(path)
+    own = src.mode == 'RGBA' and (np.array(src)[:, :, 3] < 10).mean() > .05
+    def rembg(im):
+        from rembg import remove, new_session
+        return remove(im.convert('RGB'), session=new_session('isnet-general-use'))
+    im = _clean(np.array(src.convert('RGBA') if own else rembg(src)))
+    thin = 0
+    if cover(im) < MIN_COVER:
+        if own:
+            alt = _clean(np.array(rembg(src)))
+            if cover(alt) > cover(im) and cover(alt) >= MIN_COVER: im = alt
+            else: thin = 1
+        else:   # rembg keyed out the piece: keep the photo opaque
+            im = src.convert('RGBA')
     im = im.crop(im.getbbox())
     im.thumbnail((900, 900), Image.LANCZOS)
-    return im
+    return im, thin
 
 
 # tile shape options by category: (cols, rows) on a 6-column grid. pack() picks one per item so the grid has no holes.
@@ -56,7 +79,7 @@ VAR = {'jacket': [(3, 3), (4, 3), (3, 2), (4, 2)], 'hoodie': [(3, 3), (4, 3), (3
        'jeans': [(2, 3), (2, 4), (3, 3)], 'bag': [(3, 2), (4, 2), (2, 2), (2, 3)],
        'small': [(2, 2), (2, 3), (3, 2)],
        'necklace': [(2, 3), (2, 4)], 'bracelet': [(3, 2), (2, 2)], 'tech': [(2, 2), (3, 2), (2, 3)],
-       'decor': [(3, 2), (4, 2), (3, 3)], 'furniture': [(3, 2), (4, 2), (3, 3)], 'cologne': [(2, 3), (2, 2)]}
+       'decor': [(3, 2), (4, 2), (3, 3)], 'furniture': [(3, 2), (4, 2), (3, 3)], 'cologne': [(2, 3), (2, 2)], 'lamp': [(2, 3), (2, 4)]}
 DEF = [(2, 2), (3, 2), (2, 3), (3, 3)]
 COLS = 6
 
@@ -103,19 +126,23 @@ def build(src):
     os.makedirs(IMG, exist_ok=True)
     rows, groups = [], {}
     for i in d['items']:
-        g = 'wave-%d' % i['wave'] if i['status'] == 'keep' else 'wish-list'
-        groups.setdefault(g, {'id': g, 't': 'wave %d' % i['wave'] if g != 'wish-list' else 'wish list', 'n': 0,
-                              'k': i.get('wave', 0) if g != 'wish-list' else -1})
+        if i['status'] != 'keep': g, t, k = 'wish-list', 'wish list', -1
+        elif isinstance(i.get('wave'), int): g, t, k = 'wave-%d' % i['wave'], 'wave %d' % i['wave'], i['wave']
+        else: g, t, k = 'added', 'added', 0   # pieces Noah added himself (wave "added")
+        groups.setdefault(g, {'id': g, 't': t, 'n': 0, 'k': k})
         groups[g]['n'] += 1
-        s = slug(i['brand'] + ' ' + i['name'])
+        name = re.sub(r'\s*\(size[^)]*\)', '', i['name'])   # sizes stay out of the public repo
+        s = slug(i['brand'] + ' ' + name)
         src_img = i.get('cut') or i['img']
         if '/' not in src_img: src_img = 'img/' + src_img
-        cutout(os.path.join(base, src_img)).save(os.path.join(IMG, s + '.webp'), 'WEBP', quality=88, method=6)
+        cut, thin = cutout(os.path.join(base, src_img))
+        cut.save(os.path.join(IMG, s + '.webp'), 'WEBP', quality=88, method=6)
         nm = i['name'].lower()   # the page's category; the tile shape stays the source cat
-        kind = 'sunglasses' if 'sunglasses' in nm else 'fragrance' if re.search(r'parfum|eau de|toilette|cologne', nm) else 'pendant' if 'pendant' in nm else i['cat']
-        r = {'id': i['id'], 'grp': g, 'img': s + '.webp', 'name': i['name'], 'brand': i['brand'],
+        kind = 'sunglasses' if 'sunglasses' in nm else 'fragrance' if re.search(r'parfum|eau de|toilette|cologne', nm) else 'pendant' if 'pendant' in nm else 'lamp' if re.search(r'\blamp\b', nm) else i['cat']
+        r = {'id': i['id'], 'grp': g, 'img': s + '.webp', 'name': name, 'brand': i['brand'],
              'cat': CAT.get(kind, 'clothes'), 'u': i['url'], 'd': i.get('added') or d.get('updated'),
              'type': TYPE.get(kind, 'acc'), 'shape': i['cat']}
+        if thin: r['thin'] = 1
         if isinstance(i.get('price'), str):   # a price in another currency ("€130"): shown as written, no dollar filters
             r['pt'] = i['price']
         elif i.get('price') is not None: r['price'] = i['price']
@@ -131,7 +158,7 @@ def build(src):
         if gr is not None: r.update(r=gr + 1, c=gc + 1)
         rows.append(r)
     for g in order: g.pop('k')
-    out = {'about': 'ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, price / was = store price and the price before a sale (pt = a price as written in another currency; tbd = 1: price not checked yet), grp = shelf (wave-N, wish-list), o = catalog order; r / c = grid row / column (1-based, 6 columns), w x h = span in cells.',
+    out = {'about': 'ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, price / was = store price and the price before a sale (pt = a price as written in another currency; tbd = 1: price not checked yet), grp = shelf (wave-N, added, wish-list), o = catalog order; thin = 1: a thin piece (chain, clear acrylic) whose cut covers under 15% of its box; r / c = grid row / column (1-based, 6 columns), w x h = span in cells.',
            'asof': d.get('updated'), 'groups': order, 'items': rows}
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, indent=1)
     open(OUT, 'a').write('\n')
@@ -152,6 +179,8 @@ def test():
         assert r['u'].startswith('https://'), r['id']
         assert r['cat'] in ('clothes', 'shoes', 'accessories', 'products', 'other'), r['id']
         assert os.path.exists(os.path.join(IMG, r['img'])), r['img']
+        c = cover(Image.open(os.path.join(IMG, r['img'])))
+        assert c >= MIN_COVER or r.get('thin'), '%s: cutout covers %.1f%% of its box (broken alpha?)' % (r['img'], 100 * c)
     assert sum(g['n'] for g in d['groups']) == len(d['items'])
     cells = [(r['r'] + a, r['c'] + b) for r in d['items'] if 'r' in r for a in range(r['h']) for b in range(r['w'])]
     assert len(cells) == len(set(cells)), 'tiles overlap'

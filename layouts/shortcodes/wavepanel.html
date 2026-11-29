@@ -10,12 +10,22 @@
 {{- $btn := `<span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>` | safeHTML -}}
 {{- $blocks := `<span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>` | safeHTML -}}
 {{- if eq $p "taste" }}
-{{- /* data/wave_taste.json (hand-kept from the ARK wardrobe taste profile, updated after each round of idea waves): keep rate
+{{- /* data/wave_taste.json (hand-kept from the ARK wardrobe taste profile, updated after each round of idea waves): lanes and next picks, keep rate
        by wave, what Noah keeps, kept pieces by category, brands, the rules, the score weights and their history, the loop. Tables only. */ -}}
 {{- $t := site.Data.wave_taste | default dict -}}
 <div class="win" data-tab="{{ $tab }}">
   <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-brush"/></svg>taste.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btn }}</div>
   <div class="wv-body wv-taste">
+    {{- with $t.lanes }}
+    <table><thead><tr><th>lane</th><th title="share of keeps">keeps</th><th>hit rate</th><th>brands</th><th></th></tr></thead><tbody>
+    {{- range . }}<tr><td class="wrap">{{ .l }}</td><td>{{ with .s }}<span class="wv-tbar"><i style="width:{{ mul . 2 }}%"></i></span>{{ . }}%{{ end }}</td><td class="wrap">{{ .h }}</td><td class="wrap">{{ .b }}</td><td class="wrap">{{ .v }}</td></tr>{{ end }}
+    </tbody></table>
+    {{- end }}
+    {{- with $t.picks }}
+    <table><thead><tr><th>next</th><th></th></tr></thead><tbody>
+    {{- range . }}<tr><td>{{ .k }}</td><td class="wrap">{{ .v }}</td></tr>{{ end }}
+    </tbody></table>
+    {{- end }}
     <table><thead><tr><th>wave</th><th title="kept / rated">kept</th><th title="keep rate">rate</th><th></th></tr></thead><tbody>
     {{- range $t.waves }}{{ $r := cond (gt .n 0) (div (mul 100.0 .k) .n) 0.0 }}<tr><td>{{ .w }}</td><td>{{ .k }} / {{ .n }}</td><td><span class="wv-tbar"><i style="width:{{ $r }}%"></i></span>{{ math.Round $r }}%</td><td class="wrap">{{ .v }}</td></tr>{{ end }}
     </tbody></table>
