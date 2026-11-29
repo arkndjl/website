@@ -1,5 +1,5 @@
 {
- "asof": "2026-11-29T02:05Z",
+ "asof": "2026-11-29T02:50Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,7 +10,7 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1022,
+   "players": 1037,
    "rows": 5297
   },
   "cfb": {
@@ -293,10 +293,10 @@
    "by_file": {
     "static/data/depth/nfl.json": {
      "flags": 14,
-     "rows": 2169
+     "rows": 2177
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 7,
+     "flags": 2,
      "rows": 629
     },
     "static/data/nfl-war.json": {
@@ -336,6 +336,24 @@
      "site": "ARI"
     },
     {
+     "d": "2026-08-31",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Joins Atlanta's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-08-31",
+      "head": "Joins Atlanta's practice squad",
+      "kind": "practice"
+     },
+     "pid": "20044",
+     "player": "Kam Dewberry",
+     "pos": "RG",
+     "rotowire": "FA",
+     "site": "ATL"
+    },
+    {
      "d": "2026-08-29",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
@@ -354,6 +372,24 @@
      "site": "ATL"
     },
     {
+     "d": "2026-10-21",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Released by Pittsburgh",
+     "kind": "waived",
+     "move": {
+      "d": "2026-10-21",
+      "head": "Released by Pittsburgh",
+      "kind": "waived"
+     },
+     "pid": "11994",
+     "player": "Rayshawn Jenkins",
+     "pos": "FS",
+     "rotowire": "FA",
+     "site": "BAL"
+    },
+    {
      "d": "2026-09-16",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
@@ -370,42 +406,6 @@
      "pos": "SLB",
      "rotowire": "JAX",
      "site": "CIN"
-    },
-    {
-     "d": "2026-11-28",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Dumped by Cleveland",
-     "kind": null,
-     "move": {
-      "d": "2026-09-15",
-      "head": "Signs to active roster",
-      "kind": "up"
-     },
-     "pid": "17319",
-     "player": "Jaleel McLaughlin",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "CLE"
-    },
-    {
-     "d": "2026-11-28",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Cut by Denver",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-28",
-      "head": "Cut by Denver",
-      "kind": "waived"
-     },
-     "pid": "17829",
-     "player": "Cody Schrader",
-     "pos": "KR",
-     "rotowire": "FA",
-     "site": "DEN"
     },
     {
      "d": "2026-09-14",
@@ -444,22 +444,22 @@
      "site": "KC"
     },
     {
-     "d": "2026-11-28",
+     "d": "2026-09-09",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Cut by Las Vegas",
-     "kind": "waived",
+     "flag": "practice",
+     "head": "PS contract disapproved by league",
+     "kind": "practice",
      "move": {
-      "d": "2026-11-28",
-      "head": "Cut by Las Vegas",
-      "kind": "waived"
+      "d": "2026-09-09",
+      "head": "PS contract disapproved by league",
+      "kind": "practice"
      },
-     "pid": "14495",
-     "player": "Cody White",
-     "pos": "WR",
+     "pid": "18319",
+     "player": "Kenny Dyson Jr.",
+     "pos": "ILB",
      "rotowire": "FA",
-     "site": "LV"
+     "site": "MIN"
     },
     {
      "d": "2026-08-30",
@@ -4400,24 +4400,6 @@
      "site": "PHI"
     },
     {
-     "d": "2026-11-28",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "released",
-     "head": "Cut loose by Atlanta",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-28",
-      "head": "Cut loose by Atlanta",
-      "kind": "waived"
-     },
-     "pid": "14465",
-     "player": "Tua Tagovailoa",
-     "pos": "QB",
-     "rotowire": "FA",
-     "site": "ATL"
-    },
-    {
      "d": "2026-11-26",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -4436,60 +4418,6 @@
      "site": "LAC"
     },
     {
-     "d": "2026-11-28",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "released",
-     "head": "Dumped by Cleveland",
-     "kind": null,
-     "move": {
-      "d": "2026-09-15",
-      "head": "Signs to active roster",
-      "kind": "up"
-     },
-     "pid": "17319",
-     "player": "Jaleel McLaughlin",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "CLE"
-    },
-    {
-     "d": "2026-11-28",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "released",
-     "head": "Cut by Las Vegas",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-28",
-      "head": "Cut by Las Vegas",
-      "kind": "waived"
-     },
-     "pid": "14495",
-     "player": "Cody White",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "LV"
-    },
-    {
-     "d": "2026-11-28",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "released",
-     "head": "Cut by Denver",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-28",
-      "head": "Cut by Denver",
-      "kind": "waived"
-     },
-     "pid": "17829",
-     "player": "Cody Schrader",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "DEN"
-    },
-    {
      "d": "2026-11-16",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -4506,29 +4434,11 @@
      "pos": "TE",
      "rotowire": "FA",
      "site": "GB"
-    },
-    {
-     "d": "2026-11-28",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "moved",
-     "head": "Up from practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-28",
-      "head": "Up from practice squad",
-      "kind": "practice"
-     },
-     "pid": "19608",
-     "player": "Carsen Ryan",
-     "pos": "TE",
-     "rotowire": "CLE",
-     "site": "FA"
     }
    ],
    "joined": 0,
    "players": 2328,
-   "rows": 8170
+   "rows": 8178
   },
   "nhl": {
    "by_file": {
