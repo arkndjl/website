@@ -5710,6 +5710,8 @@
       var t = '#' + k, tw = Math.ceil(g.measureText(t).width) + 6, th = 44, gp = 12;
       var c = [{ X: q.dx - tw - gp, Y: q.dy + q.dh / 2 - th / 2 }, { X: q.dx - tw - gp, Y: q.dy }, { X: q.dx + q.dw + gp, Y: q.dy + q.dh / 2 - th / 2 },
         { X: q.dx + q.dw + gp, Y: q.dy }, { X: q.dx, Y: q.dy - th - gp }, { X: q.dx, Y: q.dy + q.dh + gp }].map(function (o) { return { X: o.X, Y: o.Y, W: tw, H: th }; });
+      // a piece worn over another (a chain, a body bag): out past whatever it lies on, left then right, level with it
+      for (var st = 1; st <= 30; st++) { c.push({ X: q.dx - tw - gp - st * 24, Y: q.dy + q.dh / 2 - th / 2, W: tw, H: th }); c.push({ X: q.dx + q.dw + gp + st * 24, Y: q.dy + q.dh / 2 - th / 2, W: tw, H: th }); }
       var at = c.filter(function (o) { return !hits(o); })[0] || { X: q.dx + 10, Y: q.dy + 10, W: tw, H: th };
       placed.push(at);
       g.fillStyle = C.teal; g.fillText(t, at.X, at.Y + th / 2);
