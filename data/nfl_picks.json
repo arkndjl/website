@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 12,
- "asof": "2026-11-29T19:12:50Z",
+ "asof": "2026-11-29T22:54:46Z",
  "picks": [
   {
    "id": "2026_12_NYG_IND",
@@ -19,7 +19,8 @@
    "units": 1.5,
    "flagged": "2026-11-24T06:32:50Z",
    "now": null,
-   "started": true
+   "started": true,
+   "won": false
   },
   {
    "id": "2026_12_NE_LAC",
@@ -37,7 +38,7 @@
    "units": 0.5,
    "flagged": "2026-11-25T05:05:04Z",
    "now": null,
-   "started": false
+   "started": true
   }
  ],
  "upsetBt": {
@@ -962,25 +963,25 @@
  },
  "record": {
   "upset": {
-   "n": 10,
+   "n": 11,
    "won": 4,
    "w": 4,
-   "l": 6,
+   "l": 7,
    "p": 0,
-   "units": 0.2,
-   "roi": 0.021,
+   "units": -0.8,
+   "roi": -0.072,
    "sized": {
-    "units": 1.5,
-    "risked": 9.0,
-    "roi": 0.165
+    "units": -0.0,
+    "risked": 10.5,
+    "roi": -0.002
    },
-   "clv": 0.5,
-   "clvPos": 0.5,
-   "clvN": 10,
-   "clvRet": 0.0168,
-   "clvT": 0.57,
-   "beat": 0.5,
-   "still": 0.3
+   "clv": 0.64,
+   "clvPos": 0.545,
+   "clvN": 11,
+   "clvRet": 0.0329,
+   "clvT": 1.05,
+   "beat": 0.545,
+   "still": 0.273
   },
   "fav": {
    "n": 1,
@@ -1006,17 +1007,17 @@
  },
  "sofar": {
   "upset": {
-   "n": 16,
+   "n": 17,
    "w": 6,
-   "l": 10,
+   "l": 11,
    "p": 0,
-   "units": -2.7,
-   "roi": -0.171,
-   "t": -0.62,
+   "units": -3.7,
+   "roi": -0.22,
+   "t": -0.83,
    "sized": {
-    "risked": 16.0,
-    "units": -2.7,
-    "roi": -0.171
+    "risked": 17.0,
+    "units": -3.7,
+    "roi": -0.22
    },
    "won": 6
   },
@@ -1351,7 +1352,15 @@
    "edge": 8.1,
    "p": 0.55,
    "units": 1.5,
-   "flagged": "2026-11-24T06:32:50Z"
+   "flagged": "2026-11-24T06:32:50Z",
+   "res": -4.0,
+   "close": -4.5,
+   "won": false,
+   "profit": -1.0,
+   "ats": 0.909,
+   "clvRet": 0.1939,
+   "clv": 2.0,
+   "beat": 1
   },
   {
    "id": "2026_12_NE_LAC",
