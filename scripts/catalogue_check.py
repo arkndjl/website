@@ -21,7 +21,7 @@ OPEN = {
     'rains-valera-shoulder-bag-large-black.webp', 'ann-demeulemeester-medium-shoulder-bag-dialogue-lines-print.webp',
     'nothing-headphone-1-white.webp', 'kartell-bourgie-lamp-crystal.webp', 'kartell-battery-lamp-crystal.webp',
     'kartell-battery-lamp-blue.webp', 'kartell-invisible-table-low-crystal.webp', 'new-balance-9060r-bright-lavender-dark-silver-metallic.webp',
-    'kith-x-knicks-basketball-pouch-clear-black.webp',
+    'kith-x-knicks-basketball-pouch-clear-black.webp', 'bleue-burnham-oak-silver-ring-sterling-silver.webp',
 }
 CLEAR = {'acrylic-iridescent-oval-coffee-table.webp', 'kartell-invisible-table-low-crystal.webp', 'kartell-bourgie-lamp-crystal.webp', 'kartell-battery-lamp-crystal.webp'}
 

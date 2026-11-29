@@ -22,11 +22,11 @@ IMG = os.path.join(ROOT, 'static', 'img', 'arkcatalog')
 SRC = '/mnt/project-files/wardrobe/catalog.json'
 
 CAT = {'shoes': 'shoes', 'cap': 'accessories', 'hat': 'accessories', 'sleeves': 'accessories', 'ring': 'accessories', 'necklace': 'accessories', 'bag': 'accessories', 'belt': 'accessories', 'wallet': 'accessories', 'small': 'accessories', 'slippers': 'shoes', 'slides': 'shoes', 'sunglasses': 'accessories', 'pendant': 'accessories', 'bracelet': 'accessories',
-       'cologne': 'products', 'fragrance': 'products', 'tech': 'products', 'decor': 'other', 'furniture': 'other', 'lamp': 'other'}   # page categories; the rest are clothes
+       'cologne': 'products', 'fragrance': 'products', 'tech': 'products', 'decor': 'other', 'furniture': 'other', 'lamp': 'other', 'music': 'products'}   # page categories; the rest are clothes
 TYPE = {'tee': 'top', 'longsleeve': 'top', 'jersey': 'top', 'shirt': 'top', 'hoodie': 'top', 'sweater': 'top', 'jacket': 'outer', 'coat': 'outer',
         'pants': 'bottom', 'shorts': 'bottom', 'sweatpants': 'bottom', 'jeans': 'bottom', 'shoes': 'shoes', 'cap': 'cap', 'hat': 'cap',
         'ring': 'jewelry', 'necklace': 'jewelry', 'bracelet': 'jewelry', 'pendant': 'jewelry', 'cologne': 'fragrance', 'fragrance': 'fragrance',
-        'tech': 'tech', 'decor': 'home', 'furniture': 'home', 'lamp': 'home'}
+        'tech': 'tech', 'decor': 'home', 'furniture': 'home', 'lamp': 'home', 'music': 'music'}
 
 
 # ---- tiles: each piece is a transparent cutout (static/img/arkcatalog/<slug>.webp, longest side 900), shown on black and
@@ -131,6 +131,8 @@ def build(src):
     for i in d['items']:
         if i['status'] != 'keep': g, t, k = 'wish-list', 'wish list', -1
         elif isinstance(i.get('wave'), int): g, t, k = 'wave-%d' % i['wave'], 'wave %d' % i['wave'], i['wave']
+        elif re.fullmatch(r'c\d+w\d+', str(i.get('wave'))):   # later cycles: "c2w1" = cycle 2, wave 1
+            cy, wv = map(int, re.findall(r'\d+', i['wave'])); g, t, k = 'c%d-wave-%d' % (cy, wv), 'cycle %d wave %d' % (cy, wv), 100 * cy + wv
         else: g, t, k = 'added', 'added', 0   # pieces Noah added himself (wave "added")
         groups.setdefault(g, {'id': g, 't': t, 'n': 0, 'k': k})
         groups[g]['n'] += 1
@@ -145,7 +147,7 @@ def build(src):
             cut, thin = cutout(os.path.join(base, src_img))
             cut.save(out_img, 'WEBP', quality=88, method=6)
         nm = i['name'].lower()   # the page's category; the tile shape stays the source cat
-        kind = 'sunglasses' if 'sunglasses' in nm else 'fragrance' if re.search(r'parfum|eau de|toilette|cologne', nm) else 'pendant' if 'pendant' in nm else 'lamp' if re.search(r'\blamp\b', nm) else i['cat']
+        kind = 'sunglasses' if 'sunglasses' in nm else 'fragrance' if re.search(r'parfum|eau de|toilette|cologne', nm) else 'pendant' if 'pendant' in nm else 'lamp' if re.search(r'\blamp\b', nm) else 'music' if re.search(r'\b(\d?lp|vinyl|cassette|cd)\b', nm) else i['cat']
         r = {'id': i['id'], 'grp': g, 'img': s + '.webp', 'name': name, 'brand': i['brand'],
              'cat': CAT.get(kind, 'clothes'), 'u': i['url'], 'd': i.get('added') or d.get('updated'),
              'type': TYPE.get(kind, 'acc'), 'shape': i['cat']}
@@ -165,7 +167,7 @@ def build(src):
         if gr is not None: r.update(r=gr + 1, c=gc + 1)
         rows.append(r)
     for g in order: g.pop('k')
-    out = {'about': 'ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, price / was = store price and the price before a sale (pt = a price as written in another currency; tbd = 1: price not checked yet), grp = shelf (wave-N, added, wish-list), o = catalog order; thin = 1: a thin piece (chain, clear acrylic) whose cut covers under 15% of its box; r / c = grid row / column (1-based, 6 columns), w x h = span in cells.',
+    out = {'about': 'ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, price / was = store price and the price before a sale (pt = a price as written in another currency; tbd = 1: price not checked yet), grp = shelf (wave-N, cC-wave-N for later cycles, added, wish-list), o = catalog order; thin = 1: a thin piece (chain, clear acrylic) whose cut covers under 15% of its box; r / c = grid row / column (1-based, 6 columns), w x h = span in cells.',
            'asof': d.get('updated'), 'groups': order, 'items': rows}
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, indent=1)
     open(OUT, 'a').write('\n')
