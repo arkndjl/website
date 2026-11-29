@@ -19,9 +19,12 @@ OUT = os.path.join(ROOT, 'data', 'arkcatalog.json')
 IMG = os.path.join(ROOT, 'static', 'img', 'arkcatalog')
 SRC = '/mnt/project-files/wardrobe/catalog.json'
 
-CAT = {'shoes': 'shoes', 'cap': 'accessories', 'hat': 'accessories', 'sleeves': 'accessories', 'ring': 'accessories', 'necklace': 'accessories', 'bag': 'accessories', 'belt': 'accessories', 'wallet': 'accessories', 'small': 'accessories', 'slippers': 'shoes', 'slides': 'shoes', 'sunglasses': 'accessories', 'pendant': 'accessories'}   # page categories; the rest are clothes
+CAT = {'shoes': 'shoes', 'cap': 'accessories', 'hat': 'accessories', 'sleeves': 'accessories', 'ring': 'accessories', 'necklace': 'accessories', 'bag': 'accessories', 'belt': 'accessories', 'wallet': 'accessories', 'small': 'accessories', 'slippers': 'shoes', 'slides': 'shoes', 'sunglasses': 'accessories', 'pendant': 'accessories', 'bracelet': 'accessories',
+       'cologne': 'products', 'fragrance': 'products', 'tech': 'products', 'decor': 'other', 'furniture': 'other'}   # page categories; the rest are clothes
 TYPE = {'tee': 'top', 'longsleeve': 'top', 'jersey': 'top', 'shirt': 'top', 'hoodie': 'top', 'sweater': 'top', 'jacket': 'outer', 'coat': 'outer',
-        'pants': 'bottom', 'shorts': 'bottom', 'sweatpants': 'bottom', 'jeans': 'bottom', 'shoes': 'shoes', 'cap': 'cap', 'hat': 'cap'}
+        'pants': 'bottom', 'shorts': 'bottom', 'sweatpants': 'bottom', 'jeans': 'bottom', 'shoes': 'shoes', 'cap': 'cap', 'hat': 'cap',
+        'ring': 'jewelry', 'necklace': 'jewelry', 'bracelet': 'jewelry', 'pendant': 'jewelry', 'cologne': 'fragrance', 'fragrance': 'fragrance',
+        'tech': 'tech', 'decor': 'home', 'furniture': 'home'}
 
 
 # ---- tiles: each piece is a transparent cutout (static/img/arkcatalog/<slug>.webp, longest side 900), shown on black and
@@ -51,7 +54,9 @@ VAR = {'jacket': [(3, 3), (4, 3), (3, 2), (4, 2)], 'hoodie': [(3, 3), (4, 3), (3
        'sweatpants': [(2, 3), (2, 4), (3, 3)], 'sleeves': [(2, 3), (2, 2), (3, 2)],
        'shoes': [(3, 2), (4, 2), (2, 2)], 'ring': [(2, 2), (3, 2), (2, 3)], 'cap': [(2, 2), (3, 2), (2, 3)],
        'jeans': [(2, 3), (2, 4), (3, 3)], 'bag': [(3, 2), (4, 2), (2, 2), (2, 3)],
-       'small': [(2, 2), (2, 3), (3, 2)]}
+       'small': [(2, 2), (2, 3), (3, 2)],
+       'necklace': [(2, 3), (2, 4)], 'bracelet': [(3, 2), (2, 2)], 'tech': [(2, 2), (3, 2), (2, 3)],
+       'decor': [(3, 2), (4, 2), (3, 3)], 'furniture': [(3, 2), (4, 2), (3, 3)], 'cologne': [(2, 3), (2, 2)]}
 DEF = [(2, 2), (3, 2), (2, 3), (3, 3)]
 COLS = 6
 
@@ -106,7 +111,8 @@ def build(src):
         src_img = i.get('cut') or i['img']
         if '/' not in src_img: src_img = 'img/' + src_img
         cutout(os.path.join(base, src_img)).save(os.path.join(IMG, s + '.webp'), 'WEBP', quality=88, method=6)
-        kind = 'sunglasses' if 'sunglasses' in i['name'].lower() else i['cat']   # tile shape stays the source cat
+        nm = i['name'].lower()   # the page's category; the tile shape stays the source cat
+        kind = 'sunglasses' if 'sunglasses' in nm else 'fragrance' if re.search(r'parfum|eau de|toilette|cologne', nm) else 'pendant' if 'pendant' in nm else i['cat']
         r = {'id': i['id'], 'grp': g, 'img': s + '.webp', 'name': i['name'], 'brand': i['brand'],
              'cat': CAT.get(kind, 'clothes'), 'u': i['url'], 'd': i.get('added') or d.get('updated'),
              'type': TYPE.get(kind, 'acc'), 'shape': i['cat']}
