@@ -1,0 +1,50 @@
+{{- /* CATALOGUE > CREED (Noah, Nov 29; #creed). Noah's philosophy of dress in his own words (data/creed.json, from his interview
+       answers, never typed past them), the keywords line (his list, then the catalogue's), the palette (data/creed_palette.json,
+       read from the cutouts by scripts/creed_palette.py) and the brands and anti-brands logo grids (partial catbrands.html).
+       The tab button lives in arkndjlfits.html, which moves this block under the tab strip. */ -}}
+{{- $c := site.Data.creed | default dict -}}
+{{- $pal := (site.Data.creed_palette | default dict).colors | default slice -}}
+<style>
+.cr{display:grid;gap:14px;color:#e8e6f4;-webkit-font-smoothing:none}
+.cr-b{background:#000;border:1px solid var(--ac-line,#2a2340);box-shadow:5px 5px 0 #000;padding:12px 14px;min-width:0}
+.cr-b>h3{margin:0 0 10px;font-size:13px;letter-spacing:.18em;font-weight:400;color:#7fffd4}
+.cr-b>h3 i{font-style:normal;color:#9a8cc4;letter-spacing:.06em}
+.cr-p p{margin:0 0 .8em;font-size:15px;line-height:1.55;max-width:68ch}
+.cr-p p:last-child{margin:0}
+.cr-p h4{margin:1em 0 .4em;font-size:12px;letter-spacing:.14em;font-weight:400;color:#c8c7ff}
+.cr-p h4:first-child{margin-top:0}
+.cr-k{margin:0;font-size:15px;line-height:1.6;color:#c8c7ff}
+.cr-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cr-s{border:1px solid var(--ac-line,#2a2340);background:#07060b}
+.cr-s>div{height:76px;display:grid;grid-template-columns:1fr 3fr 1fr}
+.cr-s>div.is-g{display:block}
+.cr-s p{margin:0;padding:6px 8px;font-size:12px;line-height:1.35;display:flex;justify-content:space-between;gap:6px}
+.cr-s p b{font-weight:400;letter-spacing:.1em;color:#f4f2ff}
+.cr-s p span{color:#9a8cc4}
+@media (max-width:640px){.cr-b{padding:10px}.cr-p p,.cr-k{font-size:14px}.cr-sw{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cr-s>div{height:60px}.cr-s p{flex-direction:column;gap:2px;font-size:11px}}
+</style>
+<div class="cr" id="creed">
+  {{- with $c.philosophy }}
+  <section class="cr-b cr-p"><h3>PHILOSOPHY</h3>
+    {{- range . }}{{ with .h }}<h4>{{ . | upper }}</h4>{{ end }}{{ range .p }}<p>{{ . }}</p>{{ end }}{{ end }}
+  </section>
+  {{- end }}
+  {{- with $c.keywords }}
+  <section class="cr-b"><h3>KEYWORDS</h3><p class="cr-k">{{ delimit . ", " }}</p></section>
+  {{- end }}
+  {{- with $pal }}
+  <section class="cr-b"><h3>PALETTE</h3><div class="cr-sw">
+    {{- range . }}
+    <div class="cr-s" title="{{ .name }}: {{ .hex }}{{ with .light }}, light {{ . }}{{ end }}{{ with .dark }}, dark {{ . }}{{ end }}{{ if gt .n 1 }}; {{ .n }} pieces{{ end }}">
+      {{- if .stops }}<div class="is-g" style="background:linear-gradient(90deg,{{ delimit .stops "," | safeCSS }})"></div>
+      {{- else }}<div><i style="background:{{ .dark | safeCSS }}"></i><i style="background:{{ .hex | safeCSS }}"></i><i style="background:{{ .light | safeCSS }}"></i></div>{{ end }}
+      <p><b>{{ .name | upper }}</b>{{ if not .stops }}<span>{{ .hex }}</span>{{ end }}</p>
+    </div>
+    {{- end }}
+  </div></section>
+  {{- end }}
+  {{- if templates.Exists "partials/catbrands.html" }}
+  <section class="cr-b"><h3>BRANDS</h3>{{ partial "catbrands.html" (dict "list" "brands") }}</section>
+  <section class="cr-b"><h3>ANTI-BRANDS</h3>{{ partial "catbrands.html" (dict "list" "anti") }}</section>
+  {{- end }}
+</div>
