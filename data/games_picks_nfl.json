@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-11-29T13:43:02Z",
+ "asof": "2026-11-29T14:47:44Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-11-29T11:51:36Z",
-  "ageH": 1.9,
+  "ageH": 2.9,
   "stale": false
  },
  "picks": [],
@@ -68,7 +68,7 @@
    "mk": "total",
    "side": "over",
    "line": 36.5,
-   "price": -109.0,
+   "price": -112.0,
    "edge": 8.3,
    "x": null,
    "why": "total market off",
@@ -84,7 +84,7 @@
    "mk": "spread",
    "side": "home",
    "line": -4.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 6.2,
    "x": null,
    "why": "spread market off",
@@ -132,7 +132,7 @@
    "mk": "spread",
    "side": "home",
    "line": -6.5,
-   "price": -116.0,
+   "price": -114.0,
    "edge": 3.6,
    "x": null,
    "why": "spread market off",
@@ -180,7 +180,7 @@
    "mk": "spread",
    "side": "home",
    "line": 6.5,
-   "price": -114.0,
+   "price": -116.0,
    "edge": 2.8,
    "x": null,
    "why": "spread market off",
@@ -195,29 +195,13 @@
    "away": "NO",
    "mk": "total",
    "side": "over",
-   "line": 47.5,
-   "price": -121.0,
-   "edge": 2.7,
+   "line": 48.5,
+   "price": -105.0,
+   "edge": 1.7,
    "x": null,
    "why": "total market off",
    "m": 10.2,
    "tm": 50.2
-  },
-  {
-   "id": "2026_12_TEN_JAX",
-   "sport": "nfl",
-   "kick": "2026-11-29T18:00:00Z",
-   "home": "JAX",
-   "away": "TEN",
-   "mk": "total",
-   "side": "under",
-   "line": 48.5,
-   "price": -119.0,
-   "edge": 1.6,
-   "x": null,
-   "why": "total market off",
-   "m": 13.2,
-   "tm": 46.9
   },
   {
    "id": "2026_12_CAR_TB",
@@ -234,6 +218,22 @@
    "why": "spread market off",
    "m": 3.7,
    "tm": 44.0
+  },
+  {
+   "id": "2026_12_TEN_JAX",
+   "sport": "nfl",
+   "kick": "2026-11-29T18:00:00Z",
+   "home": "JAX",
+   "away": "TEN",
+   "mk": "total",
+   "side": "under",
+   "line": 47.5,
+   "price": -112.0,
+   "edge": 0.6,
+   "x": null,
+   "why": "total market off",
+   "m": 13.2,
+   "tm": 46.9
   }
  ],
  "games": {
@@ -241,7 +241,7 @@
    "mk": "spread",
    "side": "home",
    "line": 6.5,
-   "price": -114.0,
+   "price": -116.0,
    "edge": 2.8,
    "ev": null,
    "units": 0.0,
@@ -264,9 +264,9 @@
   "2026_12_NO_CIN": {
    "mk": "total",
    "side": "over",
-   "line": 47.5,
-   "price": -121.0,
-   "edge": 2.7,
+   "line": 48.5,
+   "price": -105.0,
+   "edge": 1.7,
    "ev": null,
    "units": 0.0,
    "home": "CIN",
@@ -277,7 +277,7 @@
    "mk": "spread",
    "side": "home",
    "line": -4.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 6.2,
    "ev": null,
    "units": 0.0,
@@ -300,9 +300,9 @@
   "2026_12_TEN_JAX": {
    "mk": "total",
    "side": "under",
-   "line": 48.5,
-   "price": -119.0,
-   "edge": 1.6,
+   "line": 47.5,
+   "price": -112.0,
+   "edge": 0.6,
    "ev": null,
    "units": 0.0,
    "home": "JAX",
@@ -313,7 +313,7 @@
    "mk": "total",
    "side": "over",
    "line": 36.5,
-   "price": -109.0,
+   "price": -112.0,
    "edge": 8.3,
    "ev": null,
    "units": 0.0,
@@ -337,7 +337,7 @@
    "mk": "spread",
    "side": "home",
    "line": -6.5,
-   "price": -116.0,
+   "price": -114.0,
    "edge": 3.6,
    "ev": null,
    "units": 0.0,
@@ -422,7 +422,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 7253,
+  "snapshots": 7259,
   "buckets": [
    {
     "when": "24h+",
@@ -435,21 +435,21 @@
    },
    {
     "when": "6-24h",
-    "clvN": 453,
+    "clvN": 455,
     "clvRet": -0.0358,
-    "clvT": -10.5,
+    "clvT": -10.54,
     "clv": 0.18,
-    "beat": 0.238,
-    "still": 0.687
+    "beat": 0.237,
+    "still": 0.688
    },
    {
     "when": "1-6h",
-    "clvN": 178,
-    "clvRet": -0.0482,
-    "clvT": -9.75,
+    "clvN": 180,
+    "clvRet": -0.0476,
+    "clvT": -9.68,
     "clv": 0.01,
-    "beat": 0.124,
-    "still": 0.803
+    "beat": 0.122,
+    "still": 0.806
    },
    {
     "when": "<1h",
@@ -2838,7 +2838,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-29T13:43:02Z",
+ "checked": "2026-11-29T14:47:44Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
