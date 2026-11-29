@@ -102,7 +102,7 @@
 <a class="ah-p ah-p--{{ $key }}" href="{{ $c.URL }}">
   <span class="ah-p__art" aria-hidden="true">
     {{- if eq $key "music" }}{{ if templates.Exists "partials/px/disc.html" }}{{ partial "px/disc.html" . }}{{ end }}{{ if templates.Exists "partials/px/eq.html" }}{{ partial "px/eq.html" . }}{{ end }}
-    {{- else if eq $key "catalog" }}{{ range first 8 (sort (site.Data.arkcatalog.items | default slice) "d" "desc") }}<img src="{{ cond (hasPrefix .img "http") .img (printf "/img/arkcatalog/%s" .img) }}" alt="" loading="lazy">{{ else }}<svg class="ah-cat0"><use href="#icon-kit"/></svg>{{ end }}
+    {{- else if eq $key "catalog" }}{{ range first 8 (site.Data.arkcatalog.items | default slice) }}<img src="{{ cond (or (hasPrefix .img "http") (hasPrefix .img "/")) .img (printf "/img/arkcatalog/%s" .img) }}" alt="" loading="lazy">{{ else }}<svg class="ah-cat0"><use href="#icon-kit"/></svg>{{ end }}
     {{- else if $l.img }}<img src="{{ $l.img | relURL }}" alt="" loading="lazy">{{ end }}
   </span>
   <span class="ah-p__body">
