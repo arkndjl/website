@@ -115,10 +115,10 @@
   card's small GFX button and his star (key only) sit in its bottom bar, never over the outfit: unstarring takes it out of *OUTFITS and keeps his check; it stays dimmed until the list is drawn again.
 - Outfit layout (Noah, Nov 29): one layout for SHUFFLE, *OUTFITS and the card (`layout()` / `cm()` in arkndjlfits.html), at true size:
   each kind has a real measure (top length, pants length, shoe length, cap width) and pieces line up on the garment, not the photo's
-  edges (`shape()` in `read()`: the torso's axis, neckline, hem, the neck under a hood, the waistband, each leg's hem). Worn order down
-  the body's axis: waistband under the top's hem, a shoe under each leg with its collar (a boot's shaft) up inside the pants; photos
-  that already show a pair are listed in `PAIR` and sit in front of the hems (a new pair photo goes there). The jacket sits left of the
-  top with only its edge behind it. Worn on the body at true size (`WORN`): necklaces photographed hanging over the neck, crossbodies
+  edges (`shape()` in `read()`: the torso's axis, neckline, hem, the neck under a hood, the waistband, each leg's hem). Every garment and shoe shows whole (Noah, Nov 29):
+  pieces are set against each other's outlines (`p` in `shape()`, `under()` / `beside()` in `layout()`), never over one another; only a worn
+  bag or necklace may cover cloth. Down the body's axis: waistband right under the top's hem, a shoe under each leg (moved apart until both show);
+  photos that already show a pair are listed in `PAIR` (a new pair photo goes there). The jacket sits left of the outfit, clear of it. Worn on the body at true size (`WORN`): necklaces photographed hanging over the neck, crossbodies
   on the chest, fanny packs and belt bags at the waist. Rings, bracelets, earrings, watches, loose pendants and other bags go beside
   the outfit, jewelry larger than life so the detail shows.
 - CREED tab (Noah, Nov 29; `#creed`, `arkndjlcreed.html` before `arkndjlfits` in content/arkndjl-catalog.md, button in arkndjlfits): philosophy in Noah's own words only
