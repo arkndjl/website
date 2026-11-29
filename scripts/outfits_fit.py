@@ -332,7 +332,7 @@ def affinity(raw, tg):
 
 def piece_stars(raw, tg):
     rows = [r for r in raw if r.get("v") in (0, 1) and r.get("k")]
-    out = {i: {"st": 2.5, "n": 0, "nv": 0} for i in tg}
+    out = {i: {"st": 2.5, "n": 0, "nv": 0, "y": 0, "yv": 0} for i in tg}
     if not rows:
         return out
     ids = sorted({i for r in rows for i in r["k"].split(",") if i in tg})
@@ -344,6 +344,7 @@ def piece_stars(raw, tg):
             if i in col:
                 x[2 + col[i]] = 1.0
                 out[i]["n" if r.get("n") else "nv"] += 1
+                out[i]["y" if r.get("n") else "yv"] += r["v"]
         X.append(x); y.append(r["v"]); w.append(1.0 if r.get("n") else VISITOR_W)
     lam = [1e-6, 1e-6] + [PIECE_LAMBDA] * len(ids)
     th = logit_fit(X, y, w, None, lam)
@@ -393,7 +394,7 @@ def test():
     top, sh = ids["top"][0], ids["shoes"][0]
     raw = []
     for i in range(300):
-        k = [rnd.choice(ids["top"]), rnd.choice(ids["bottom"]), rnd.choice(ids["shoes"])]
+        k = [rnd.choice(ids["top"][:10]), rnd.choice(ids["bottom"]), rnd.choice(ids["shoes"][:10])]   # a fixed pool, so the test does not thin out as the catalogue grows
         z = 1.5 * (k[0] == top) - 1.5 * (k[2] == sh)
         raw.append({"k": ",".join(k), "v": int(rnd.random() < sig(z)), "s": 85, "n": 1})
     st = piece_stars(raw, tg)
