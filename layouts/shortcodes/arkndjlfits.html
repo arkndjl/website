@@ -38,7 +38,7 @@
     {{- $mid := and (eq $s "top") (gt (len (findRE `(?i)hood|zip|sweater|sweatshirt|pullover|cardigan|fleece|crewneck|jacket|anorak` .name)) 0) -}}
     {{- $tg := index $tags .id | default dict -}}
     {{- $pc := index ($fit.pieces | default dict) .id | default dict -}}
-    {{- $rows = $rows | append (dict "id" .id "s" $s "mid" $mid "st" ($pc.st | default 2.5) "sn" ($pc.n | default 0) "sv" ($pc.nv | default 0) "sb" ($pc.b | default 0) "sy" ($pc.y | default 0) "syv" ($pc.yv | default 0) "tg" (dict "cat" ($tg.cat | default "") "aes" ($tg.aes | default "") "team" ($tg.team | default "") "form" ($tg.form | default 2)) "img" $img "b" (.brand | default "") "n" $t "u" (.u | default "") "p" (.price | default 0) "pt" (.pt | default "")) -}}
+    {{- $rows = $rows | append (dict "id" .id "s" $s "mid" $mid "st" ($pc.st | default 2.5) "sn" ($pc.n | default 0) "sv" ($pc.nv | default 0) "sb" ($pc.b | default 0) "sy" ($pc.y | default 0) "syv" ($pc.yv | default 0) "tg" (dict "cat" ($tg.cat | default "") "aes" ($tg.aes | default "") "team" ($tg.team | default "") "form" ($tg.form | default 2)) "img" $img "b" (.brand | default "") "n" $t "u" (.u | default "") "p" (.price | default 0) "pt" (.pt | default "") "own" (partial "catowned.html" .)) -}}
   {{- end -}}
 {{- end -}}
 {{- if $rows }}
@@ -669,7 +669,7 @@
     srEl.querySelectorAll('th[data-i]').forEach(function (th) { if (+th.dataset.i === srSort) th.setAttribute('aria-sort', srDir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
     srEl.querySelector('tbody').innerHTML = o.map(function (r) {
       var b = +r.sb || 0;
-      return '<tr><td class="of-sr-n">' + r._rk + '</td><td class="of-sr-p"><a href="' + r.u + '" target="_blank" rel="noopener"><img src="' + r.img + '" alt="" loading="lazy" decoding="async"><span><b>' + r.b + '</b>' + r.n + '</span></a></td>' +
+      return '<tr><td class="of-sr-n">' + r._rk + '</td><td class="of-sr-p"><a href="' + r.u + '" target="_blank" rel="noopener"><img src="' + r.img + '" alt="" loading="lazy" decoding="async"><span><b>' + (r.own ? '<i class="ac-own" title="owned"></i>' : '') + r.b + '</b>' + r.n + '</span></a></td>' +
         '<td class="l">' + (SLOT[r.s] || r.s) + '</td><td>' + stars(r) + '</td>' +
         '<td class="' + (b > 0 ? 'pos' : b < 0 ? 'neg' : '') + '">' + (b > 0 ? '+' : '') + b.toFixed(2) + '</td>' +
         '<td class="g">' + (r.sn || 0) + '</td><td>' + pct(r.sn, r.sy) + '</td><td>' + (r.sst || '') + '</td><td class="g">' + (r.sv || 0) + '</td><td>' + pct(r.sv, r.syv) + '</td></tr>';
