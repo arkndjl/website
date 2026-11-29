@@ -105,6 +105,38 @@
 </div>
 <script>
 (function () {
+  // soft shuffle on every view (Noah, Nov 29): pieces trade places only with pieces of the same size, so the packed grid keeps no holes,
+  // and only a few same-size spots from where newest-first puts them (key = rank in its size + up to JIT x a random draw); NEW pieces (under a week) shuffle freely among their own spots, so they stay above the rest
+  var g = document.querySelector('.ac-g'); if (!g) return;
+  var JIT = 4, wk = 7 * 864e5, now = Date.now(), groups = {};
+  [].slice.call(g.children).forEach(function (t) {
+    var st = t.getAttribute('style') || '', r = st.match(/grid-row:\s*(\d+)\s*\/\s*span\s*(\d+)/), c = st.match(/grid-column:\s*(\d+)\s*\/\s*span\s*(\d+)/);
+    if (!r || !c) return;
+    var d = t.dataset.d, isNew = d && now - Date.parse(d + 'T05:00:00Z') < wk;
+    var k = (isNew ? 'n' : 'o') + r[2] + 'x' + c[2];
+    (groups[k] = groups[k] || []).push({ t: t, row: +r[1], col: +c[1] });
+  });
+  Object.keys(groups).forEach(function (k) {
+    var gr = groups[k];
+    gr.sort(function (a, b) { return a.row - b.row || a.col - b.col; });
+    var spots = gr.map(function (x, j) { x.key = k[0] === 'n' ? Math.random() : j + Math.random() * JIT; return [x.row, x.col]; });
+    gr.sort(function (a, b) { return a.key - b.key; });
+    gr.forEach(function (x, j) {
+      var s = spots[j], sz = k.slice(1).split('x');
+      x.t.style.gridRow = s[0] + '/span ' + sz[0]; x.t.style.gridColumn = s[1] + '/span ' + sz[1];
+      x.t.dataset.sp = s[0] * 10 + s[1];
+    });
+  });
+  // the DOM follows the shuffled grid, so the filtered (even) grid and reset read the same order
+  var all = [].slice.call(g.children);
+  all.forEach(function (t) {
+    if (!t.dataset.sp) { var st = t.style; t.dataset.sp = (parseInt(st.gridRowStart, 10) || 0) * 10 + (parseInt(st.gridColumnStart, 10) || 0); }
+  });
+  all.sort(function (a, b) { return a.dataset.sp - b.dataset.sp; }).forEach(function (t) { g.appendChild(t); });
+})();
+</script>
+<script>
+(function () {
   var f = document.querySelector('[data-ac-f]'); if (!f) return;
   var g = document.querySelector('.ac-g'), tiles = [].slice.call(g.children), n = f.querySelector('[data-ac-n]'), q = f.querySelector('[data-ac-q]');
   var tg = f.querySelector('[data-ac-t]');
