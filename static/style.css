@@ -3291,6 +3291,7 @@ table.trophycase__hist td.trophycase__post {
   .cfb__table td.cfb__name { white-space: normal; min-width: 40vw; width: 40vw; max-width: 40vw; }
   .cs__table td.cfb__name, .tennis__table td.cfb__name { white-space: normal !important; }   /* Counter-Strike team cells (flag + logo + name) and tennis player cells wrap inside the 40vw too */
   .cfb__table td.cfb__name .pxframe--row { float: left; margin: 1px 6px 0 0; }
+  .arkl td.arkl__name { min-width: 40vw !important; } .arkl td.arkl__name .pxframe--row { float: left; margin: 1px 6px 0 0; }   /* ARKLIST: the name wraps beside the photo, not under it */
   .cfb__table td.cfb__name .cfb__who { white-space: normal; max-width: calc(100% - 32px); }
   .cfb__table td.cfb__name .cfb__dim { white-space: nowrap; }
   .cfb__table td.cfb__rk, .cfb__table thead th:first-child { padding-left: 4px; padding-right: 6px; }
@@ -3690,6 +3691,18 @@ table.trophycase__hist td.trophycase__post {
 .hub__vlabel { min-width: 96px; font-size: 0.75em; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--foreground) 55%, transparent); }
 .hub__views a { display: inline-block; padding: 1px 6px; border: 2px solid; border-color: var(--win-light) var(--win-dark) var(--win-dark) var(--win-light); background: var(--win-face); text-decoration: none; font-size: 0.9em; }
 .hub__views a:hover, .hub__views a:focus-visible { color: var(--win-dark); background: var(--accent); }
+/* hub buttons press in (bevel flips, one pixel down-right); the section windows open one after another in three steps */
+.hub__views a:active, .hub__links a:active { border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); transform: translate(1px, 1px); }
+.hub__open:hover, .hub__open:focus-visible { background: var(--accent); }
+.hub__open:active { transform: translate(1px, 1px); }
+.hub__card:hover .px, .hub__card:focus-within .px { --px-dur: 0.45s; }
+@media (prefers-reduced-motion: no-preference) {
+  .hub__grid > .hub__card { animation: hub-open 0.24s steps(3, end) both; }
+  .hub__grid > .hub__card:nth-child(2) { animation-delay: 0.06s; }
+  .hub__grid > .hub__card:nth-child(3) { animation-delay: 0.12s; }
+  .hub__grid > .hub__card:nth-child(n+4) { animation-delay: 0.18s; }
+}
+@keyframes hub-open { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .hub__more { font-size: 0.85em; color: color-mix(in srgb, var(--foreground) 55%, transparent); }
 @media (max-width: 640px) { .hub__views a { padding: 4px 8px; } .hub__vlabel { flex-basis: 100%; } }
 
@@ -4643,6 +4656,11 @@ a.tick__g:hover .tick__when, a.tick__g:hover .tick__note { color: #fff; }
 .st-zones i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; background: var(--stz); vertical-align: -1px; }
 .st-w { font-weight: bold; color: var(--accent); }
 .st-live td { background: color-mix(in srgb, var(--win-title) 35%, transparent); }
+/* a game in progress: a teal pixel blinks in the row's corner (still under reduced motion) */
+.st-live td:first-child { position: relative; }
+.st-live td:first-child::after { content: ""; position: absolute; left: 2px; top: 2px; width: 4px; height: 4px; background: var(--accent); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .st-live td:first-child::after { animation: st-live-blink 1.2s steps(1, end) infinite; } }
+@keyframes st-live-blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; } }
 .st-form { font-family: inherit; letter-spacing: 1px; }
 .st-body { padding: 8px 10px; }
 .st-note { margin: 0 0 8px; }
@@ -4666,6 +4684,8 @@ a.tick__g:hover .tick__when, a.tick__g:hover .tick__note { color: #fff; }
   .st-grid > .st-mini { flex-basis: 100%; }
 }
 .post-content .st-team img.cfb__logo { display: inline-block; vertical-align: -4px; margin-right: 2px; }
+/* phones: a pinned team keeps to one line beside its logo (the pinned column wrapped "North / Texas" under the crest) */
+@media (max-width: 684px) { .st-table td.st-team { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; } }
 .post-content .st-mini img.cfb__logo { width: 16px; height: 16px; vertical-align: -3px; }
 /* ------------------------------------------------------------------
    Library (/arkboard/library/): research study cards + glossary windows
@@ -4782,6 +4802,8 @@ td.vz-up { color: var(--foreground); }
 td.vz-dn { color: #ff9ec7; }
 /* a logo straight inside a name cell sits on the name's line */
 .cfb__table td.cfb__name > img.cfb__logo { display: inline-block; vertical-align: -4px; margin-right: 4px; }
+/* a logo ahead of the team button in a plain cell (ARK Ranking and season odds tables) sits on the code's line, not over it */
+.cfb__table td > img.cfb__logo:first-child:has(+ .cfb__who), .cfb__table td > img.cfb__logo:first-child:has(+ b) { display: inline-block; vertical-align: -5px; margin-right: 4px; }
 /* ARKBOARD pages: the wide card repeats the window art under it, so the board starts at the top (the card stays the share image) */
 .post:has(.arknav) .post-cover { display: none; }
 
@@ -4943,6 +4965,13 @@ code, pre, kbd, samp, pre code, .highlight, .highlight pre, .highlight code {
 
 /* all-time tables (shortcode alltime.html): an empty cell drops out of the phone card */
 @media (max-width: 684px) { .alltime td.at-na { display: none !important; } .alltime td.at-first[data-l] { grid-column: 2; grid-row: 2; } }
+/* phone card: the key number's value bar sits under the digits (the card strips cell padding, so it ran through them),
+   and a list with no team line (tennis) puts its first stat on the year's row instead of leaving that row empty */
+@media (max-width: 684px) {
+  .alltime td.cfbp__surplus.vz { padding-bottom: 7px !important; }
+  .alltime td.cfbp__surplus.vz::after { left: auto; right: 0; bottom: 0; width: calc(100% * var(--vz, 0)); width: round(up, calc(100% * var(--vz, 0)), 6px); min-width: 6px; }
+  .alltime td.cfbp__role + td[data-l]:not(.at-na) { grid-column: 2; grid-row: 2; align-self: end; }
+}
 
 /* ------------------------------------------------------------------
    Site search (partials/search-bar.html, shortcodes/search.html, assets/js/search.js)
