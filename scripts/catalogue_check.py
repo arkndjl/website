@@ -24,6 +24,7 @@ OPEN = {
     'kith-x-knicks-basketball-pouch-clear-black.webp', 'bleue-burnham-oak-silver-ring-sterling-silver.webp',
     'chrome-hearts-oval-star-ring-sterling-silver-pre-owned.webp', 'vivienne-westwood-solid-orb-earrings-platinum.webp',
     'kartell-victoria-ghost-chairs-set-of-2-smoke-grey.webp', 'vivienne-westwood-slim-squire-crossbody-off-black.webp',
+    'maple-double-link-bracelet-925-silver.webp',
 }
 CLEAR = {'kartell-victoria-ghost-chairs-set-of-2-smoke-grey.webp', 'acrylic-iridescent-oval-coffee-table.webp', 'kartell-invisible-table-low-crystal.webp', 'kartell-bourgie-lamp-crystal.webp', 'kartell-battery-lamp-crystal.webp'}
 
