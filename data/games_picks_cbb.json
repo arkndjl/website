@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-11-29T01:33:12Z",
+ "asof": "2026-11-29T02:00:15Z",
  "recenter": {
   "2026-11-28": 0.98,
-  "2026-11-29": 0.99
+  "2026-11-29": 1.0
  },
  "monitor": {
   "clocks": {
@@ -506,19 +506,19 @@
   "stopped": {},
   "checks": {
    "total": {
-    "n": 8,
-    "window": 8,
-    "mean": -0.0071,
-    "t": -0.08,
-    "p": null,
-    "days": 7,
+    "n": 9,
+    "window": 9,
+    "mean": 0.0284,
+    "t": 0.35,
+    "p": 0.6331,
+    "days": 8,
     "sd": 0.1435,
     "cusum": 0.0,
     "cusumMax": 3.23,
     "h": 10.0,
     "rho": 0.221,
     "edge": {
-     "cusum": 0.21,
+     "cusum": 0.0,
      "cusumMax": 0.91,
      "h": 4.595
     },
@@ -526,17 +526,17 @@
     "why": "",
     "drift": {
      "mu1": 0.0295,
-     "n": 8,
+     "n": 9,
      "sd": 0.1435,
      "rho": 0.221,
      "lo": -2.944,
      "hi": 2.944,
      "state": "watching",
      "at": null,
-     "llr": -0.105,
-     "info": 0.34,
-     "real": 0.586,
-     "realSe": 1.746,
+     "llr": 0.306,
+     "info": 0.38,
+     "real": 1.657,
+     "realSe": 1.643,
      "need": 139
     }
    },
@@ -1802,40 +1802,39 @@
    }
   }
  },
- "paper": true,
+ "paper": false,
  "paperState": {
-  "paper": true,
+  "paper": false,
   "since": "2026-11-11T20:00:00Z",
-  "why": "owner: paper until live picks beat the close (Nov 11 2026)",
+  "why": null,
   "pooled": {
-   "n": 425,
+   "n": 426,
    "days": 19,
-   "llr": -2.381,
+   "llr": -1.608,
    "lo": -2.944,
    "hi": 2.944,
    "state": "paused",
    "at": "2026-11-16",
    "sd": 0.12,
    "rho": 0.05,
-   "real": 0.084,
+   "real": 0.119,
    "realSe": 0.197,
-   "clvRet": -0.003,
-   "evDU": 0.0225
+   "clvRet": -0.0022,
+   "evDU": 0.0226
   },
   "back": {
-   "n": 306,
-   "clvRet": 0.0107,
-   "t": 1.63,
+   "n": 307,
+   "clvRet": 0.0117,
+   "t": 1.68,
    "days": 16
   }
  },
  "model": {
   "asof": "2026-11-28T22:53:51Z",
-  "ageH": 2.7,
+  "ageH": 3.1,
   "stale": false
  },
- "picks": [],
- "paperPicks": [
+ "picks": [
   {
    "id": "401925783",
    "espn": "401925783",
@@ -1867,6 +1866,7 @@
    "now": null
   }
  ],
+ "paperPicks": [],
  "withdrawn": [],
  "board": [
   {
@@ -1894,10 +1894,10 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 4.7,
    "x": 4.0,
-   "why": "no edge at -126",
+   "why": "no edge at -131",
    "m": 9.2,
    "tm": 168.2
   },
@@ -1974,7 +1974,7 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 3.1,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -1990,7 +1990,7 @@
    "mk": "spread",
    "side": "home",
    "line": 22.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 3.7,
    "x": 5.5,
    "why": "edge under 5.5 (inj: none)",
@@ -2020,12 +2020,12 @@
    "home": "Tulsa",
    "away": "IU Indianapolis",
    "mk": "spread",
-   "side": "away",
-   "line": 19.5,
-   "price": -303.0,
-   "edge": 3.1,
-   "x": 5.0,
-   "why": "edge under 5 (role: dog)",
+   "side": "home",
+   "line": 13.5,
+   "price": -137.0,
+   "edge": 2.9,
+   "x": 4.5,
+   "why": "edge under 4.5 (line: 9-15)",
    "m": 16.4,
    "tm": 156.5
   },
@@ -2054,7 +2054,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": 101.0,
+   "price": 110.0,
    "edge": 2.4,
    "x": 4.0,
    "why": "edge under 4 (venue: neutral)",
@@ -2070,7 +2070,7 @@
    "mk": "total",
    "side": "over",
    "line": 137.5,
-   "price": -116.0,
+   "price": -126.0,
    "edge": 4.2,
    "x": 7.0,
    "why": "edge under 7",
@@ -2227,13 +2227,13 @@
    "kick": "2026-11-29T20:00:00Z",
    "home": "Wyoming",
    "away": "Eastern Washington",
-   "mk": "total",
-   "side": "over",
-   "line": 148.5,
-   "price": -121.0,
-   "edge": 1.8,
-   "x": 7.0,
-   "why": "edge under 7",
+   "mk": "spread",
+   "side": "home",
+   "line": 12.5,
+   "price": -126.0,
+   "edge": 1.2,
+   "x": 4.5,
+   "why": "edge under 4.5 (line: 9-15)",
    "m": 13.7,
    "tm": 150.3
   },
@@ -2311,7 +2311,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 4.7,
    "ev": null,
    "units": 0.0,
@@ -2407,7 +2407,7 @@
    "mk": "total",
    "side": "over",
    "line": 147.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -2428,11 +2428,11 @@
    "state": "under"
   },
   "401920722": {
-   "mk": "total",
-   "side": "over",
-   "line": 148.5,
-   "price": -121.0,
-   "edge": 1.8,
+   "mk": "spread",
+   "side": "home",
+   "line": 12.5,
+   "price": -126.0,
+   "edge": 1.2,
    "ev": null,
    "units": 0.0,
    "home": "Wyoming",
@@ -2465,10 +2465,10 @@
   },
   "401925866": {
    "mk": "spread",
-   "side": "away",
-   "line": 19.5,
-   "price": -303.0,
-   "edge": 3.1,
+   "side": "home",
+   "line": 13.5,
+   "price": -137.0,
+   "edge": 2.9,
    "ev": null,
    "units": 0.0,
    "home": "Tulsa",
@@ -2479,7 +2479,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": 101.0,
+   "price": 110.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -2491,7 +2491,7 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -2527,7 +2527,7 @@
    "mk": "spread",
    "side": "home",
    "line": 22.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 3.7,
    "ev": null,
    "units": 0.0,
@@ -2551,7 +2551,7 @@
    "mk": "total",
    "side": "over",
    "line": 137.5,
-   "price": -116.0,
+   "price": -126.0,
    "edge": 4.2,
    "ev": null,
    "units": 0.0,
@@ -2672,7 +2672,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 29940,
+  "snapshots": 29960,
   "buckets": [
    {
     "when": "24h+",
@@ -2685,9 +2685,9 @@
    },
    {
     "when": "6-24h",
-    "clvN": 6243,
+    "clvN": 6250,
     "clvRet": -0.0087,
-    "clvT": -4.36,
+    "clvT": -4.35,
     "clv": 0.59,
     "beat": 0.391,
     "still": 0.381
@@ -21557,7 +21557,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-29T01:33:12Z",
+ "checked": "2026-11-29T02:00:15Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

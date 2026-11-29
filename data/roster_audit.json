@@ -1,5 +1,5 @@
 {
- "asof": "2026-11-29T01:32Z",
+ "asof": "2026-11-29T01:58Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1884,16 +1884,16 @@
      "site": "PHI"
     },
     {
-     "d": "2026-10-19",
+     "d": "2026-11-28",
      "field": "t",
      "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Joining Pittsburgh's practice squad",
-     "kind": "practice",
+     "flag": "released",
+     "head": "Parting ways with Pittsburgh",
+     "kind": "exit",
      "move": {
-      "d": "2026-10-19",
-      "head": "Joining Pittsburgh's practice squad",
-      "kind": "practice"
+      "d": "2026-11-28",
+      "head": "Parting ways with Pittsburgh",
+      "kind": "exit"
      },
      "pid": "12934",
      "player": "Marquez Valdes-Scantling",
@@ -2136,22 +2136,36 @@
      "site": "ATL"
     },
     {
-     "d": "2026-09-22",
+     "d": "2026-11-28",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
-     "head": "Signs with Pittsburgh's practice squad",
-     "kind": "practice",
+     "flag": "moved",
+     "head": "Returning to Pittsburgh",
+     "kind": "move",
      "move": {
-      "d": "2026-09-22",
-      "head": "Signs with Pittsburgh's practice squad",
-      "kind": "practice"
+      "d": "2026-11-28",
+      "head": "Returning to Pittsburgh",
+      "kind": "move"
      },
      "pid": "14356",
      "player": "Isaiah Hodgins",
      "pos": "WR",
-     "rotowire": "FA",
+     "rotowire": "PIT",
      "site": "NYG"
+    },
+    {
+     "d": "2026-11-28",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "moved",
+     "head": "Out for Sunday night",
+     "kind": null,
+     "move": null,
+     "pid": "16962",
+     "player": "Darrell Luter",
+     "pos": "CB",
+     "rotowire": "LV",
+     "site": "SF"
     },
     {
      "d": "2026-09-16",
@@ -2478,16 +2492,16 @@
      "site": "BAL"
     },
     {
-     "d": "2026-10-19",
+     "d": "2026-11-28",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
-     "head": "Joining Pittsburgh's practice squad",
-     "kind": "practice",
+     "flag": "released",
+     "head": "Parting ways with Pittsburgh",
+     "kind": "exit",
      "move": {
-      "d": "2026-10-19",
-      "head": "Joining Pittsburgh's practice squad",
-      "kind": "practice"
+      "d": "2026-11-28",
+      "head": "Parting ways with Pittsburgh",
+      "kind": "exit"
      },
      "pid": "12934",
      "player": "Marquez Valdes-Scantling",
@@ -2710,24 +2724,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "CLE"
-    },
-    {
-     "d": "2026-08-08",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Retires from NFL",
-     "kind": "exit",
-     "move": {
-      "d": "2026-08-08",
-      "head": "Retires from NFL",
-      "kind": "exit"
-     },
-     "pid": "15937",
-     "player": "D.J. Davidson",
-     "pos": "DL",
-     "rotowire": "WAS",
-     "site": "FA"
     },
     {
      "d": "2026-11-04",
@@ -4296,16 +4292,16 @@
      "site": "PHI"
     },
     {
-     "d": "2026-10-19",
+     "d": "2026-11-28",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Joining Pittsburgh's practice squad",
-     "kind": "practice",
+     "flag": "released",
+     "head": "Parting ways with Pittsburgh",
+     "kind": "exit",
      "move": {
-      "d": "2026-10-19",
-      "head": "Joining Pittsburgh's practice squad",
-      "kind": "practice"
+      "d": "2026-11-28",
+      "head": "Parting ways with Pittsburgh",
+      "kind": "exit"
      },
      "pid": "12934",
      "player": "Marquez Valdes-Scantling",
@@ -4531,7 +4527,7 @@
     }
    ],
    "joined": 0,
-   "players": 2327,
+   "players": 2328,
    "rows": 8170
   },
   "nhl": {
