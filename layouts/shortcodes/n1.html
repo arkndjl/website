@@ -35,6 +35,9 @@
 .n1-bar i{display:block;height:100%;background:var(--n1-lilac)}
 .n1-bar span{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 8px}
 .n1-bar span:last-child{right:0}
+@media (prefers-reduced-motion:no-preference){.n1-bar i{transform-origin:0 50%;animation:n1-fill .7s steps(10) both}.n1-md__vsx{animation:n1-vs 1.6s steps(2) infinite}}
+@keyframes n1-fill{from{transform:scaleX(0)}}
+@keyframes n1-vs{50%{opacity:.55}}
 .n1-md__facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
 .n1-md__facts li::before,.n1-hist__cols li::before{content:none!important}
 .n1-md__facts li{display:flex;flex-direction:column;gap:2px;padding:6px 10px;background:var(--win-well);box-shadow:inset 2px 2px 0 var(--win-dark)}

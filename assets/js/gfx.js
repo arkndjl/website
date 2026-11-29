@@ -3106,7 +3106,7 @@
     }
     var heads = [].slice.call(tables[0].tHead.rows[0].cells).map(txt);
     var nRows = tables.reduce(function (a, t) { return a + t.tBodies[0].rows.length + 1; }, 0);
-    var rowH = Math.min(78, (F.h - top - 24 - 24 * (tables.length - 1)) / nRows), size = rowH >= 64 ? 32 : 24;
+    var rowH = Math.min(112, (F.h - top - 24 - 24 * (tables.length - 1)) / nRows), size = Math.max(24, Math.min(44, Math.round(rowH * 0.42)));   // few rows: taller rows and bigger text, up to 44 px
     g.font = size + 'px ' + FONT;
     // column widths from the widest cell; the name column also holds a flag
     var colW = heads.map(function (h, i) {
@@ -3183,8 +3183,9 @@
       yy += 150; g.font = '150px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, n.c, pw), px, yy);
       yy += 110; g.font = '40px ' + FONT; g.fillStyle = C.teal; g.fillText(fit(g, '+' + n.pace + ' / MO' + (n.sub ? '  ·  ' + n.sub : ''), pw), px, yy);
       yy += 50;
+      var ng = (n.goals || []).length, gx = ng ? Math.max(0, Math.min(70, Math.floor((y + F.h - (n.last ? 100 : 40) - yy) / ng) - 140)) : 0;   // spare height shared between the goal rows
       (n.goals || []).forEach(function (q) {
-        yy += 70; g.font = '36px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, String(q.l).toUpperCase(), pw * 0.5), px, yy);
+        yy += 70 + gx; g.font = '36px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, String(q.l).toUpperCase(), pw * 0.5), px, yy);
         g.fillStyle = C.white; var vt = String(q.v); g.font = '44px ' + FONT; var vw = g.measureText(vt).width; g.fillText(vt, px + pw - vw - (q.p != null ? 130 : 0), yy);
         if (q.p != null) { g.font = '32px ' + FONT; g.fillStyle = C.teal; var pt = q.p; g.fillText(pt, px + pw - g.measureText(pt).width, yy); }
         yy += 30; bar(px, yy, pw, 28, q.f, q.m); yy += 40;
@@ -3399,13 +3400,13 @@
       g.fillStyle = '#ffd166'; g.fillRect(sx, cy - fs * 0.75, sw, fs * 1.5); g.fillStyle = '#b8860b'; g.fillRect(sx, cy + fs * 0.75 - 3, sw, 3);
       g.fillStyle = C.dark; g.fillText('SUB', sx + 8, cy);
     }
-    g.font = Math.round(size * 0.62) + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, p.role || '', w * 0.22), x + w * 0.5, cy);
+    g.font = Math.round(size * 0.76) + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, p.role || '', w * 0.22), x + w * 0.5, cy);
     var cx = x + w * 0.74;
-    if (p.stars != null) cx += drawStars(g, cx, cy, p.stars, Math.round(size * 0.6)) + 18;
-    g.font = Math.round(size * 0.62) + 'px ' + FONT;
+    if (p.stars != null) cx += drawStars(g, cx, cy, p.stars, Math.round(size * 0.68)) + 18;
+    g.font = Math.round(size * 0.76) + 'px ' + FONT;
     if (p.rwa != null) {   // RWA headlines (round win % added per round; beat ARK Rating held out), form ARK after it, smaller
       var rv = (p.rwa > 0 ? '+' : '') + Number(p.rwa).toFixed(1); g.fillStyle = p.rwa >= 0 ? C.teal : C.down; g.fillText(rv, cx, cy); cx += g.measureText(rv).width + 18;
-      if (p.form != null) { g.font = Math.round(size * 0.46) + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText(p.form.toFixed(2), cx, cy); }
+      if (p.form != null) { g.font = Math.round(size * 0.6) + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText(p.form.toFixed(2), cx, cy); }
     } else if (p.form != null) { g.fillStyle = p.form >= 1 ? C.teal : C.down; g.fillText(p.form.toFixed(2), cx, cy); } else if (p.stars != null) { g.fillStyle = C.lilac; g.fillText('—', cx, cy); }
   }
   async function buildFan(win, btn) {
