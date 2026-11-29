@@ -140,7 +140,7 @@
 ## Process (was ARKBOARD Process, "Reference", before that "Library"; ARKLOG folded in Nov 28)
 
 - **Process** is its own section (Noah, Nov 28 2026): page `content/arkboard-process.md`, URL `/process/`, top menu item
-  `process` right under donate (icon `static/img/icons/process.svg`); not in the ARKBOARD menu or hub (Noah, Nov 28).
+  `process` near the bottom, just above your favs (ST. CLAIRE right under donate, above ARKBOARD; Noah, Nov 29) (icon `static/img/icons/process.svg`); not in the ARKBOARD menu or hub (Noah, Nov 28).
   ARKLOG is a group inside it (log, updates, calendar, milestones, scoreboard, traffic, build, data). Milestones = `scripts/milestones.py` -> `data/milestones.json` (social, site and log thresholds, detected from the data, never typed in). Never call it "Library" (that is ARKLIBRARY),
   "Lab", "Reference" or "ARKPROCESS". `/arkboard/process/`, `/arklog/`, `/reference`, `/library`, `/lab` and the old
   ARKBOARD paths redirect to it in `static/_redirects`; bare `/arklog/` opens `/process/#log` (Noah, Nov 28).
