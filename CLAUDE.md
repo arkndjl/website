@@ -103,6 +103,8 @@
   term a piece (adjusted plus-minus: no credit for strong partners), Noah's votes 1, visitors .3, each piece shrunk to 0 (`piece_stars`,
   `PIECE_LAMBDA` 6, a star = .5 log-odds); `pieces` in data/outfits_fit.json. Drawn as ARK stars on the OUTFITS list and on the PIECES
   tiles (top right, matched by store link), hover gives the votes behind them.
+- Teams (Noah, Nov 29, rule of thumb): an outfit with pieces from two franchises loses 10 points a team past the first (`TEAM_PEN`),
+  not a block; once the type pairs ship, their fitted `team:two` term replaces it.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 

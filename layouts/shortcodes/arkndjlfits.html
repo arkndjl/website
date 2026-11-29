@@ -142,7 +142,7 @@
   var FIT = JSON.parse((document.getElementById('of-fit') || {}).textContent || '{}');
   var PARTS = ['harmony', 'palette', 'neutral', 'value', 'match', 'balance', 'echo'];
   var WT = FIT.w || { harmony: .26, palette: .10, neutral: .12, value: .18, match: .16, balance: .12, echo: .06 };
-  var THRESH = FIT.thresh || 82, RECENT = 40;
+  var THRESH = FIT.thresh || 82, RECENT = 40, TEAM_PEN = 10;
   var rows = JSON.parse(document.getElementById('of-data').textContent || '[]');
 
   /* ---- tabs: pieces | outfits, under the hero; #outfits opens it (a hash with ids after a colon restores an outfit) ---- */
@@ -288,6 +288,9 @@
     // piece types, once the refit ships them: 100 x beta . features / s on the same scale (scripts/outfits_fit.py features())
     var ty = 0;
     if (FIT.aff && FIT.aff.s > 0) { var tf = typeFeat(ps); Object.keys(tf).forEach(function (k) { ty += (FIT.aff.b[k] || 0) * tf[k]; }); ty = 100 * ty / FIT.aff.s; }
+    // until then, a rule of thumb (Noah, Nov 29): teams from two franchises in one outfit lose TEAM_PEN a team past the first, a
+    // penalty, not a block, so a mix still shows now and then when the colours carry it
+    else { var tm = {}; ps.forEach(function (p) { if (p.tg && p.tg.team) tm[p.tg.team] = 1; }); ty = -TEAM_PEN * Math.max(0, Object.keys(tm).length - 1); }
     var kind = !fam.length ? (dL < 0.12 ? 'tonal' : 'neutrals') : fam.length === 1 ? (share > .6 ? 'neutral + accent' : 'monochrome') : fam.length === 2 ? (hd(fam[0], fam[1]) >= 145 ? 'complementary' : hd(fam[0], fam[1]) <= 45 ? 'analogous' : Math.abs(hd(fam[0], fam[1]) - 120) <= 15 ? 'triad' : 'split') : 'triad';
     return { v: tot + ty, c: tot, ty: ty, kind: kind, parts: pv };
   }
