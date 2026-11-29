@@ -4052,24 +4052,24 @@
     if (bars.length) {
       var avail = sy + bh - pad - cy, rh = Math.min(96, avail / bars.length), fs = rh >= 80 ? 48 : 40;
       g.font = fs + 'px ' + FONT;
-      var unit = d.unit ? ' ' + d.unit : '', neg = bars.some(function (b) { return +b[1] < 0; });
-      var lw0 = function () { return Math.max.apply(null, bars.map(function (b) { return g.measureText(String(b[0])).width; })) + 16; };
+      var unit = d.unit ? (d.unit === '%' ? '' : ' ') + d.unit : '', neg = bars.some(function (b) { return +b[1] < 0; });
+      var lw0 = function () { return Math.max.apply(null, bars.map(function (b) { return g.measureText(String(b[0])).width; })) + 24; };
       while (fs > 32 && lw0() > sw * 0.48) { fs -= 8; g.font = fs + 'px ' + FONT; }
       var lab = Math.min(sw * 0.48, lw0());
       cy += Math.max(0, (avail - rh * bars.length) / 2);   // the chart sits in the middle of the space left
       var vals = bars.map(function (b) { var v = +b[1], s = (Math.abs(v) >= 100 ? Math.round(v) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2).replace(/0$/, '')); return (neg && v > 0 ? '+' : '') + s + unit; });
-      var vw = Math.max.apply(null, vals.map(function (t) { return g.measureText(t).width; })) + 16;
+      var vw = Math.max.apply(null, vals.map(function (t) { return g.measureText(t).width; })) + 24;
       var bx = sx + pad + lab, bw = sw - 2 * pad - lab - vw;
       var mx = Math.max.apply(null, bars.map(function (b) { return Math.abs(+b[1]); })) || 1;
       var lo = neg ? Math.min.apply(null, bars.map(function (b) { return Math.min(0, +b[1]); })) : 0, hi = Math.max.apply(null, bars.map(function (b) { return Math.max(0, +b[1]); }));
       var span = (hi - lo) || mx, zx = bx + bw * (-lo / span);
       bars.forEach(function (b, i) {
         var v = +b[1], ry = cy + i * rh, mid = ry + rh / 2, bhh = Math.max(16, Math.round(rh * 0.5 / 8) * 8);
-        g.fillStyle = C.white; g.fillText(fit(g, String(b[0]), lab - 16), sx + pad, mid);
+        g.fillStyle = C.white; g.fillText(fit(g, String(b[0]), lab - 24), sx + pad, mid);
         var len = Math.max(8, Math.round(bw * Math.abs(v) / span / 8) * 8), x0 = v < 0 ? zx - len : zx;
         g.fillStyle = v < 0 ? C.down : C.teal; g.fillRect(Math.round(x0), Math.round(mid - bhh / 2), len, bhh);
         g.fillStyle = C.dark; g.fillRect(Math.round(x0), Math.round(mid + bhh / 2) - 4, len, 4);
-        g.fillStyle = v < 0 ? C.down : C.teal; g.fillText(vals[i], bx + bw + 16, mid);
+        g.fillStyle = v < 0 ? C.down : C.teal; g.textAlign = 'right'; g.fillText(vals[i], sx + sw - pad, mid); g.textAlign = 'left';
       });
       if (neg) { g.fillStyle = C.lilac; g.fillRect(Math.round(zx) - 2, cy, 4, rh * bars.length); }
     }
@@ -4516,7 +4516,10 @@
     tiles.forEach(function (t, i) {
       var tx = Math.round(x + i * (tw + gap)); well(g, tx, y, Math.round(tw), th);
       g.font = '40px ' + FONT; g.fillStyle = C.lilac; g.fillText(t[0], tx + 32, y + 56);
-      g.font = '144px ' + FONT; g.fillStyle = t[2]; g.fillText(Number(t[1]).toLocaleString('en-US'), tx + 32, y + 176);
+      // the tally as big as the tile holds (1,433 at 144 px ran to the bevel)
+      var tn = Number(t[1]).toLocaleString('en-US'), ts = 144; g.font = ts + 'px ' + FONT;
+      while (ts > 80 && g.measureText(tn).width > tw - 64) { ts -= 8; g.font = ts + 'px ' + FONT; }
+      g.fillStyle = t[2]; g.fillText(tn, tx + 32, y + 176);
     });
     var top = y + th + gap, bh = y + h - top, half = (w - gap) / 2, K = [['shipped', VCOL.s], ['mixed', VCOL.m], ['failed', VCOL.f]];
     stackRows(g, x, top, Math.round(half), bh, 'tests by sport', d.sport || [], K);
