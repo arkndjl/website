@@ -2,7 +2,7 @@
 (function () {
   if (window.__arkGfx) return; window.__arkGfx = true;
   var W, H, PAD = 44;   // the backdrop margin around the window: enough to read as a window, no more
-  var C = { bg: '#4a3b6b', face: '#4a3b6b', well: '#3a2d56', light: '#c8c7ff', dark: '#241a3a', title: '#57068c', teal: '#7fffd4', lilac: '#c8c7ff', white: '#ffffff', down: '#ff9ec7' };
+  var C = { bg: '#4a3b6b', face: '#4a3b6b', well: '#3a2d56', light: '#c8c7ff', dark: '#241a3a', title: '#57068c', bar: '#6a4fc8', teal: '#7fffd4', lilac: '#c8c7ff', white: '#ffffff', down: '#ff9ec7' };
   var PLAT = '#b9f2ff';   // ARK stars: flat platinum; 5-star+ adds the moving platinum sheen (plusStars)
   var FONT = '"MS PGothic Pixel", "MS PGothic", monospace';
   // college WAR a season per AV (scripts/cfb_av.mjs): team-builder values are AV at FV, drawn as WAR
@@ -648,14 +648,14 @@
     var sp = BALL[k]; if (!sp) return;
     sp.forEach(function (row, j) { for (var i = 0; i < row.length; i++) { var c = BALL_INK[row[i]]; if (c) { g.fillStyle = c; g.fillRect(x + i * u, y + j * u, u, u); } } });
   }
-  // the title bar of every graphic (tables and cards): 112 px purple bar; ARK logo (64), the title in 64 px (4x the pixel
+  // the title bar of every graphic (tables and cards): 112 px lilac bar (C.bar, Noah Nov 29: bluer than the plum C.title); ARK logo (64), the title in 64 px (4x the pixel
   // face), then at the right a sunken 80 px tab holding the sport's ball (64, 4 px a pixel) and the season week (48 px text),
   // and the three window buttons (48). Everything shares the bar's centre line; the ball's 8 px inset in the tab matches on
   // every side.
   var TBAR = 112;
   function titleBar(g, wx, wy, ww, title, week, logo) {
     var cy = wy + 6 + TBAR / 2, k = sportBall();
-    g.fillStyle = C.title; g.fillRect(wx + 6, wy + 6, ww - 12, TBAR);
+    g.fillStyle = C.bar; g.fillRect(wx + 6, wy + 6, ww - 12, TBAR);
     if (logo) g.drawImage(logo, wx + 22, cy - 32, 64, 64);
     var bx0 = wx + ww - 26 - 3 * 48 - 2 * 12;   // the window buttons, right-aligned 26 px in
     for (var b = 0; b < 3; b++) { var bx = bx0 + b * 60; g.fillStyle = C.face; g.fillRect(bx, cy - 24, 48, 48); bevel(g, bx, cy - 24, 48, 48, true, 3); }
@@ -5655,7 +5655,7 @@
   async function buildOutfit(btn) {
     if (!window.__arkOutfit) return null;
     var D = await window.__arkOutfit(btn.getAttribute('data-gfx-k') || ''); if (!D) return null;
-    // a black frame and backdrop on this card (Noah, Nov 29), the title bar stays purple
+    // a black frame and backdrop on this card (Noah, Nov 29), the title bar stays lilac
     var cb = C.bg, cf = C.face; C.bg = '#07060b'; C.face = '#000';
     try { var F = await frame(2160, 2700, 'ST. CLAIRE :: CATALOGUE', '', 'arkndjl.net/stclaire/catalogue', D.star ? '*OUTFITS' : 'OUTFIT'); } finally { C.bg = cb; C.face = cf; }
     F.canvas._name = D.ids.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60);
