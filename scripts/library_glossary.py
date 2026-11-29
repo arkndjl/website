@@ -1522,6 +1522,9 @@ try:
     _adds = ld('research/library_adds.json')
 except OSError:
     _adds = {}
+for _f in sorted((pathlib.Path(ROOT) / 'research/library_adds').glob('*.json')):   # one file a glossary section
+    for _kk, _vv in json.loads(_f.read_text()).items():
+        _adds.setdefault(_kk, []).extend(_vv)
 _by = {e['term']: e for sec in sections for e in sec['entries']}
 for _r in _adds.get('replace', []):
     _by[_r['term']]['body'] = list(_r['body'])

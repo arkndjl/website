@@ -313,6 +313,14 @@ def main():
             'G League NBA% / 500% / xVORX': gleague(), 'Next up (breakout odds)': nextup(), 'Stat+': statplus(), 'OVR (overall)': ovr()}
     ab = {'G League NBA% / 500% / xVORX': 'NBA%', 'Next up (breakout odds)': 'BO%', 'pWAR / HPM': 'pWAR', 'OVR (overall)': 'OVR'}
     terms = {e['term'] for s in J('data/library.json')['sections'] for e in s['entries']}
+    # every other explainer: one module a glossary section in scripts/gfx_terms/ (cards(h) -> {term: card}, h = this module's helpers)
+    import importlib.util, sys
+    sys.modules.setdefault('glossary_gfx', sys.modules[__name__])
+    for f in sorted((ROOT / 'scripts/gfx_terms').glob('*.py')):
+        spec = importlib.util.spec_from_file_location('gfx_terms_' + f.stem, f); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        for k, v in mod.cards(sys.modules[__name__]).items():
+            assert k not in full, (f.name, k)
+            full[k] = v
     for k, v in full.items():
         assert k in terms, k
         base = {kk: vv for kk, vv in out.get(k, {}).items() if kk in ('ab',)}
@@ -322,7 +330,10 @@ def main():
     for k in out:
         assert k in terms, k
     (ROOT / 'data/glossary_gfx.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
-    print('explainers', len(full), 'cards', len(out))
+    miss = sorted(t for t in terms if not out.get(t, {}).get('x'))
+    print('explainers', len(full), 'cards', len(out), 'terms with no explainer', len(miss))
+    for t in miss:
+        print('  no explainer:', t)
 
 
 if __name__ == '__main__':

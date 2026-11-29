@@ -4106,7 +4106,7 @@
   // head (term + what it stands for + sports), WHAT / USE lines, formula, held-out test vs similar metrics,
   // a picture (distribution, calibration, bars or scale), top 10, footnote
   async function buildExplain(d) {
-    var F = await frame(1800, 2400, 'PROCESS :: GLOSSARY', '', 'arkndjl.net/process' + (d.id ? '#' + d.id : ''));
+    var F = await frame(1920, 2400, 'PROCESS :: GLOSSARY', '', 'arkndjl.net/process' + (d.id ? '#' + d.id : ''));
     var g = F.g, x = F.x, y = F.y, w = F.w, h = F.h, pad = 32, gap = 20, cy = y;
     var num = function (v, dec, sign, unit) {
       if (typeof v === 'string') return v;
@@ -4169,6 +4169,7 @@
     // test (left) + picture (right)
     var rowsH = (d.top && d.top.rows && d.top.rows.length) ? 560 : Math.max(560, y + h - cy - (d.foot ? 52 : 0)), lw2 = Math.round((w - gap) * 0.54), rw = w - gap - lw2, rx = x + lw2 + gap;
     var T = d.test;
+    if (!T) { lw2 = 0; rw = w; rx = x; } else   // no held-out test (a definition, a rule): the picture takes the whole row
     well(g, x, cy, lw2, rowsH);
     if (T && T.tiles) {
       cap('test', x + pad, cy + pad + 10, C.teal);
@@ -4241,16 +4242,52 @@
         g.fillText('given →', ox + s2, oy + s2 + 60); g.textAlign = 'left'; g.fillText('became ↑', ox - 20, oy - 6 < cy + pad + 40 ? oy + 24 : oy - 6);
       } else if (V.kind === 'bars') {
         var VR = V.rows, rh2 = Math.min(84, vh / VR.length), fz = rh2 >= 72 ? 40 : 32; g.font = fz + 'px ' + FONT;
+        vy += Math.max(0, Math.round((vh - rh2 * VR.length) / 2 / 8) * 8);   // a short list sits in the middle of its well
         var lw3 = Math.max.apply(null, VR.map(function (r) { return g.measureText(r[0]).width; })) + 20;
         var vv = VR.map(function (r) { return num(r[1], null, false, V.unit); }), vw3 = Math.max.apply(null, vv.map(function (t) { return g.measureText(t).width; })) + 16;
-        var bx3 = vx + lw3, bw3 = vw - lw3 - (V.txt ? 0 : vw3), mx3 = Math.max.apply(null, VR.map(function (r) { return +r[1] || 0; })) || 1;
+        var bx3 = vx + lw3, bw3 = vw - lw3 - (V.txt ? 0 : vw3), neg3 = VR.some(function (r) { return +r[1] < 0; });
+        var lo3 = neg3 ? Math.min.apply(null, VR.map(function (r) { return Math.min(0, +r[1] || 0); })) : 0, hi3 = Math.max.apply(null, VR.map(function (r) { return Math.max(0, +r[1] || 0); }));
+        var sp3 = (hi3 - lo3) || 1, z3 = bx3 + Math.round(bw3 * (-lo3) / sp3 / 8) * 8;
+        if (neg3) { vv = VR.map(function (r, i) { return (+r[1] > 0 ? '+' : '') + vv[i]; }); }
         VR.forEach(function (r, i) {
-          var mid = vy + i * rh2 + rh2 / 2; g.font = fz + 'px ' + FONT; g.fillStyle = C.white; g.fillText(r[0], vx, mid);
+          var mid = vy + i * rh2 + rh2 / 2, v3 = +r[1]; g.font = fz + 'px ' + FONT; g.fillStyle = r[2] === 0 ? C.lilac : C.white; g.fillText(fit(g, r[0], lw3 - 12), vx, mid);
           if (V.txt) { g.fillStyle = C.teal; g.fillText(fit(g, String(r[1]), bw3), bx3, mid); return; }
-          var len = Math.max(8, Math.round(bw3 * (+r[1]) / mx3 / 8) * 8);
-          g.fillStyle = C.teal; g.fillRect(bx3, Math.round(mid - rh2 * 0.22), len, Math.round(rh2 * 0.44));
-          g.fillStyle = C.teal; g.fillText(vv[i], bx3 + len + 12, mid);
+          var len = Math.max(8, Math.round(bw3 * Math.abs(v3) / sp3 / 8) * 8), x3 = v3 < 0 ? z3 - len : z3, col3 = v3 < 0 ? C.down : r[2] === 0 ? '#9a8cc4' : C.teal;
+          g.fillStyle = col3; g.fillRect(x3, Math.round(mid - rh2 * 0.22), len, Math.round(rh2 * 0.44));
+          g.fillStyle = C.dark; g.fillRect(x3, Math.round(mid + rh2 * 0.22) - 4, len, 4);
+          g.fillStyle = col3; if (v3 < 0 && neg3) { g.fillText(vv[i], Math.max(x3 + len + 12, z3 + 12), mid); } else g.fillText(vv[i], x3 + len + 12, mid);
         });
+        if (neg3) { g.fillStyle = C.lilac; g.fillRect(z3 - 2, vy, 4, rh2 * VR.length); }
+      } else if (V.kind === 'line') {   // curves: V.series [{n, pts: [[x, y], ...]}], first in teal; V.x / V.y axis words, V.marks [[x, word]], V.ref y of a dotted line
+        var S5 = V.series || [], all5 = [].concat.apply([], S5.map(function (s) { return s.pts; }));
+        if (all5.length) {
+          var xs5 = all5.map(function (p) { return +p[0]; }), ys5 = all5.map(function (p) { return +p[1]; }).concat(V.ref != null ? [+V.ref] : []);
+          var xl5 = V.xlo != null ? V.xlo : Math.min.apply(null, xs5), xh5 = V.xhi != null ? V.xhi : Math.max.apply(null, xs5), yl5 = V.ylo != null ? V.ylo : Math.min(0, Math.min.apply(null, ys5)), yh5 = V.yhi != null ? V.yhi : Math.max.apply(null, ys5);
+          if (yh5 === yl5) yh5 = yl5 + 1; if (xh5 === xl5) xh5 = xl5 + 1;
+          var LG5 = S5.length > 1 ? 48 : 0, ax5 = 120, px5 = vx + ax5, pw5 = vw - ax5 - 8, py5 = vy + 16 + LG5, ph5 = vh - 16 - LG5 - 110;
+          var X5 = function (v) { return px5 + (v - xl5) / (xh5 - xl5) * pw5; }, Y5 = function (v) { return py5 + ph5 - (v - yl5) / (yh5 - yl5) * ph5; };
+          var tk = function (v) { var a = Math.abs(v), s = a >= 100 ? Math.round(v).toLocaleString('en-US') : a >= 10 ? (Math.round(v * 10) / 10).toString() : (Math.round(v * 100) / 100).toString(); s = s.replace(/^(-?)0\./, '$1.').replace('-', '−'); return V.pct ? Math.round(v * 100) + '%' : s + (V.unit === '%' ? '%' : ''); };
+          g.fillStyle = C.lilac; g.fillRect(px5, py5 + ph5, pw5, 4); g.fillRect(px5 - 4, py5, 4, ph5 + 4);
+          g.font = '28px ' + FONT; g.textAlign = 'right';
+          [yl5, (yl5 + yh5) / 2, yh5].forEach(function (v) { g.fillStyle = C.white; g.fillText(tk(v), px5 - 16, Y5(v)); });
+          g.textAlign = 'left'; g.fillText(tk(xl5), px5, py5 + ph5 + 36); g.textAlign = 'right'; g.fillText(tk(xh5), px5 + pw5, py5 + ph5 + 36);
+          g.fillStyle = C.lilac; if (V.x) g.fillText(fit(g, V.x, pw5 * 0.7), px5 + pw5, py5 + ph5 + 76); g.textAlign = 'left'; if (V.y) g.fillText(fit(g, '↑ ' + V.y, pw5 * 0.6), px5 + 16, py5 + 20);
+          if (V.ref != null && V.ref >= yl5 && V.ref <= yh5) { var ry5 = Math.round(Y5(+V.ref)); for (var q5 = 0; q5 < pw5; q5 += 16) { g.fillStyle = 'rgba(200,199,255,0.5)'; g.fillRect(px5 + q5, ry5 - 2, 8, 4); } }
+          (V.marks || []).forEach(function (m) { var mx5 = Math.round(X5(+m[0])); for (var q6 = 0; q6 < ph5; q6 += 16) { g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(mx5 - 2, py5 + q6, 4, 8); } g.font = '28px ' + FONT; g.fillStyle = C.white; g.textAlign = 'center'; g.fillText(m[1], Math.min(Math.max(mx5, px5 + 60), px5 + pw5 - 60), py5 + ph5 + 36); g.textAlign = 'left'; });
+          var PC5 = [C.teal, C.lilac, C.down, '#9a8cc4'];
+          S5.forEach(function (s, si) {
+            var col = PC5[si % PC5.length], pts = s.pts.slice().sort(function (a, b) { return a[0] - b[0]; });
+            g.fillStyle = col;
+            for (var i5 = 0; i5 < pts.length; i5++) {   // pixel steps between points: 8 px blocks along the segment
+              var a0 = [X5(+pts[i5][0]), Y5(+pts[i5][1])];
+              if (V.dots || pts.length === 1) g.fillRect(Math.round(a0[0] / 4) * 4 - 8, Math.round(a0[1] / 4) * 4 - 8, 16, 16);
+              if (i5 === pts.length - 1 || V.dots === 2) continue;
+              var b0 = [X5(+pts[i5 + 1][0]), Y5(+pts[i5 + 1][1])], st = Math.max(1, Math.ceil(Math.max(Math.abs(b0[0] - a0[0]), Math.abs(b0[1] - a0[1])) / 4));
+              for (var k5 = 0; k5 <= st; k5++) { var t5 = k5 / st; g.fillRect(Math.round((a0[0] + (b0[0] - a0[0]) * t5) / 4) * 4 - 4, Math.round((a0[1] + (b0[1] - a0[1]) * t5) / 4) * 4 - 4, 8, 8); }
+            }
+            if (LG5) { var lx5 = px5 + si * Math.round(pw5 / S5.length); g.fillRect(lx5, vy + 4, 32, 16); g.font = '28px ' + FONT; g.fillText(fit(g, s.n, Math.round(pw5 / S5.length) - 48), lx5 + 44, vy + 14); }
+          });
+        }
       } else if (V.kind === 'scale') {
         var lo4 = V.lo, hi4 = V.hi, ry = vy + vh / 2 - 30, X4 = function (v) { return vx + Math.round((v - lo4) / (hi4 - lo4) * vw / 8) * 8; };
         for (var q = 0; q < 10; q++) { var t4 = q / 9; g.fillStyle = t4 < .5 ? 'rgba(200,199,255,' + (.25 + t4 * 1.3).toFixed(2) + ')' : 'rgba(127,255,212,' + (.35 + (t4 - .5) * 1.3).toFixed(2) + ')'; g.fillRect(vx + Math.round(vw * q / 10), ry, Math.round(vw / 10) - 4, 60); }
