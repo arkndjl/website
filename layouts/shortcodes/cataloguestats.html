@@ -1,0 +1,40 @@
+{{- /* Process > ARKLOG > traffic: CATALOGUE views (worker/site.js /api/views). The first row is the page itself, then one row a
+       piece with the times it was opened to its store; counts fill in on load and every header sorts. {{< cataloguestats >}} */ -}}
+{{- $c := site.Data.arkcatalog | default dict -}}
+{{- $rows := sort ($c.items | default slice) "o" "desc" -}}
+{{- $start := "2026-11-29" -}}
+{{- $TL := dict "top" "top" "bottom" "bottom" "outer" "jacket" "shoes" "shoes" "cap" "cap" "acc" "accessory" "jewelry" "jewelry" "fragrance" "fragrance" "tech" "tech" "home" "home" "music" "music" -}}
+{{- partial "wintable-open.html" (dict "title" "catalogue.exe" "icon" "site" "filter" " " "wait" true "class" "desk__wide") }}
+<table class="cfb__table astat" data-cstat data-start="{{ $start }}">
+  <thead><tr><th>piece</th><th>brand</th><th>type</th><th title="added to the catalogue">added</th><th title="the page: views, one a visitor a day; a piece: opened to its store, one a visitor a day; counted since Nov 29 2026">views</th><th title="opens per page view">open%</th><th title="a day since it was added, or since counting began on Nov 29 2026">views/day</th></tr></thead>
+  <tbody>
+  <tr data-k="catalogue" data-pub="{{ $start }}"><td class="astat__t"><a href="/stclaire/catalogue/">CATALOGUE page</a></td><td>—</td><td>page</td><td data-v="0">—</td><td class="cfb__num" data-c="v">—</td><td class="cfb__num" data-c="r">—</td><td class="cfb__num" data-c="d">—</td></tr>
+  {{- range $rows }}
+  <tr data-k="catalogue:{{ .id }}" data-pub="{{ .d | default $start }}"><td class="astat__t"><a href="{{ .u }}" target="_blank" rel="noopener">{{ .name }}</a></td><td>{{ .brand }}</td><td>{{ index $TL (.type | default "") | default .type }}</td><td data-v="{{ .o }}">{{ with .d }}{{ (time .).Format "Jan 2 2006" }}{{ else }}—{{ end }}</td><td class="cfb__num" data-c="v">—</td><td class="cfb__num" data-c="r">—</td><td class="cfb__num" data-c="d">—</td></tr>
+  {{- end }}
+  </tbody>
+</table>
+{{- partial "wintable-close.html" (dict "rows" (add 1 (len $rows)) "about" "Counted by the site, one a visitor a day, bots skipped. The page row is page views; a piece row is the times it was opened to its store. open% = opens / page views. views/day runs from the later of the day it was added and Nov 29 2026, when counting began.") }}
+<script>
+(function () {
+  var t = document.querySelector('[data-cstat]'); if (!t || !window.fetch) return;
+  var w = t.closest('.wintable'), start = Date.parse(t.getAttribute('data-start') + 'T00:00:00Z');
+  function fmt(n, d) { return Number(n).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function cell(r, k, v, s) { var c = r.querySelector('[data-c="' + k + '"]'); c.setAttribute('data-v', v == null ? '' : v); c.textContent = s; }
+  fetch('/api/views').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (all) {
+    var rows = [].slice.call(t.tBodies[0].rows), now = Date.now(), pv = (all.catalogue || {}).v || 0;
+    rows.forEach(function (r) {
+      var k = r.getAttribute('data-k'), v = (all[k] || {}).v || 0, page = k === 'catalogue';
+      var from = Math.max(start, Date.parse(r.getAttribute('data-pub') + 'T00:00:00Z') || start), days = Math.max(1, (now - from) / 864e5);
+      cell(r, 'v', v, fmt(v));
+      cell(r, 'r', page || !pv ? null : v / pv * 100, page || !pv ? '—' : fmt(v / pv * 100, 1) + '%');
+      cell(r, 'd', v / days, fmt(v / days, 1));
+      r._v = page ? 1e12 : v;
+    });
+    rows.sort(function (a, b) { return b._v - a._v; }).forEach(function (r) { t.tBodies[0].appendChild(r); });
+  }).catch(function () {}).then(function () {
+    w.removeAttribute('data-tf-wait');
+    if (window.__arkTfInit) window.__arkTfInit();
+  });
+})();
+</script>

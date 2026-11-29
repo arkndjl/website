@@ -44,6 +44,7 @@
 .ac-f input{flex:1;min-width:0;font:inherit;font-size:16px;padding:6px 8px;background:var(--ac-bg);color:#f4f2ff;border:1px solid var(--ac-line);border-radius:0;outline:0}
 .ac-f input::placeholder{color:#5d5378}
 .ac-f input:focus{border-color:var(--ac-a)}
+.ac-f__vw{flex:none;display:flex;align-items:center;padding:0 8px;font-size:11px;letter-spacing:.06em;color:#8e86b0;border:1px solid #2a2440;white-space:nowrap}
 .ac-f__n{flex:none;display:flex;align-items:center;padding:0 8px;font-size:13px;color:#07060b;background:#c8c7ff;box-shadow:3px 3px 0 #000;white-space:nowrap}
 .ac-f__r{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .ac-f__r::-webkit-scrollbar{display:none}
@@ -73,7 +74,7 @@
 .ac-g.is-f:not(:has(.ac-t:not(.is-cut)))+.ac-none{display:block}
 .ac-empty{min-height:220px;border:2px dashed var(--ac-line)}
 @media (max-width:900px){.ac-g{grid-auto-rows:110px;gap:8px}}
-@media (max-width:640px){.ac-f{padding:8px}.ac-f__of{display:none}.ac-f__r>i{min-width:0}.ac-g.is-f .ac-t{grid-column:auto/span 1!important}.ac-nm{font-size:12px}.ac-nm b{font-size:10px}.ac-pr{font-size:13px}.ac{padding:6px}.ac-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}.ac-t{grid-column:auto/span 1!important;grid-row:auto/span 2!important}}
+@media (max-width:640px){.ac-f{padding:8px}.ac-f__of{display:none}.ac-f__q{flex-wrap:wrap}.ac-f__vw{order:9;flex:1 0 100%;border:0;padding:2px 0 0;font-size:10px}.ac-f__r>i{min-width:0}.ac-g.is-f .ac-t{grid-column:auto/span 1!important}.ac-nm{font-size:12px}.ac-nm b{font-size:10px}.ac-pr{font-size:13px}.ac{padding:6px}.ac-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}.ac-t{grid-column:auto/span 1!important;grid-row:auto/span 2!important}}
 @media (prefers-reduced-motion:reduce){.ac-t{transition:none}}
 </style>
 <div class="ac">
@@ -81,7 +82,7 @@
   <img class="ac-hero" src="/img/px/catalogue-hero.png" alt="" width="432" height="144" decoding="async">
   {{- if $rows }}
   <div class="ac-f" role="search" aria-label="filter the catalogue" data-ac-f>
-    <div class="ac-f__q"><input type="search" placeholder="search" aria-label="search brand or piece" data-ac-q autocomplete="off"><button type="button" class="ac-f__t" aria-expanded="false" data-ac-t>filters</button><span class="ac-f__n"><span data-ac-n>{{ len $rows }}</span><span class="ac-f__of">&nbsp;/&nbsp;{{ len $rows }}</span></span></div>
+    <div class="ac-f__q"><input type="search" placeholder="search" aria-label="search brand or piece" data-ac-q autocomplete="off"><button type="button" class="ac-f__t" aria-expanded="false" data-ac-t>filters</button><span class="ac-f__n"><span data-ac-n>{{ len $rows }}</span><span class="ac-f__of">&nbsp;/&nbsp;{{ len $rows }}</span></span><span class="ac-f__vw" data-ac-vw title="page views, one a visitor a day" hidden></span></div>
     {{- if gt (len $tord) 1 }}
     <div class="ac-f__r" data-ac-k="type"><i>type</i><button type="button" aria-pressed="true" data-v="">all</button>{{ range $tord }}<button type="button" aria-pressed="false" data-v="{{ . }}">{{ index $TL . | default . }}</button>{{ end }}</div>
     {{- end }}
@@ -107,7 +108,7 @@
   {{- $nm := printf "%s %s" (.brand | default "") $t | strings.TrimSpace }}
   {{- $pos := cond (isset . "r") (printf "grid-row:%v/span %v;grid-column:%v/span %v" (add (sub $B (sub (add .r (.h | default 2)) 1)) 1) (.h | default 2) .c (.w | default 2)) (printf "grid-row:span %v;grid-column:span %v" (.h | default 2) (.w | default 2)) }}
   {{- $off := 0 }}{{ if and .was .price (gt .was .price) }}{{ $off = math.Round (mul 100 (sub 1 (div (float .price) .was))) }}{{ end }}
-    <a class="ac-t" style="{{ $pos | safeCSS }}" data-q="{{ lower (printf "%s %s %s %s" (.brand | default "") $t (.type | default "") (index $TL (.type | default "") | default "")) }}" data-type="{{ .type }}" data-p="{{ .price | default 0 }}" data-off="{{ $off }}" data-sale="{{ cond (isset . "tbd") "tbd" (cond (gt $off 0) "sale" "full") }}" data-b="{{ .brand }}" data-g="{{ .grp }}"{{ with index $COL .img }} data-col="{{ . }}"{{ end }}{{ with .d }} data-d="{{ . }}"{{ end }} href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async">{{ with .d }}<span class="ac-new" hidden>NEW</span>{{ end }}<span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ $t }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ $ptw := .ptw }}{{ with .pt }}<span class="ac-pr">{{ with $ptw }}<s>{{ . }}</s>{{ end }}{{ . }}</span>{{ else }}{{ if .tbd }}<span class="ac-pr">TBD</span>{{ end }}{{ end }}{{ end }}</span></a>
+    <a class="ac-t" style="{{ $pos | safeCSS }}" data-id="{{ .id }}" data-q="{{ lower (printf "%s %s %s %s" (.brand | default "") $t (.type | default "") (index $TL (.type | default "") | default "")) }}" data-type="{{ .type }}" data-p="{{ .price | default 0 }}" data-off="{{ $off }}" data-sale="{{ cond (isset . "tbd") "tbd" (cond (gt $off 0) "sale" "full") }}" data-b="{{ .brand }}" data-g="{{ .grp }}"{{ with index $COL .img }} data-col="{{ . }}"{{ end }}{{ with .d }} data-d="{{ . }}"{{ end }} href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async">{{ with .d }}<span class="ac-new" hidden>NEW</span>{{ end }}<span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ $t }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ $ptw := .ptw }}{{ with .pt }}<span class="ac-pr">{{ with $ptw }}<s>{{ . }}</s>{{ end }}{{ . }}</span>{{ else }}{{ if .tbd }}<span class="ac-pr">TBD</span>{{ end }}{{ end }}{{ end }}</span></a>
   {{- end }}
   </div>
   <p class="ac-none">--</p>
@@ -224,6 +225,22 @@
   document.querySelectorAll('.ac-t[data-d]').forEach(function (t) {
     var at = Date.parse(t.dataset.d + 'T05:00:00Z'), b = t.querySelector('.ac-new');
     if (b && at && now - at >= 0 && now - at < wk) b.hidden = false;
+  });
+})();
+</script>
+<script>
+/* views (worker/site.js /api/views): the page counts one a visitor a day as "catalogue", and a piece opened to its store as
+   "catalogue:<id>"; the page's own count shows beside the piece count. Process > ARKLOG > traffic lists them (cataloguestats.html). */
+(function () {
+  if (!window.fetch) return;
+  var el = document.querySelector('[data-ac-vw]'), g = document.querySelector('.ac-g');
+  function hit(k) { return fetch('/api/views/' + k + '/view', { method: 'POST', keepalive: true }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
+  if (el) hit('catalogue').then(function (d) {
+    if (!d || !d.v) return;
+    el.textContent = Number(d.v).toLocaleString('en-US') + (d.v === 1 ? ' view' : ' views'); el.hidden = false;
+  }).catch(function () {});
+  if (g) g.addEventListener('click', function (e) {
+    var t = e.target.closest('.ac-t[data-id]'); if (t) hit('catalogue:' + t.getAttribute('data-id')).catch(function () {});
   });
 })();
 </script>
