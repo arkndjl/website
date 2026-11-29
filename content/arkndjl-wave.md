@@ -12,7 +12,7 @@ draft = false
 
 {{< arkndjlnav >}}
 {{< arkndjlwave >}}
-{{< wintabs tabs="drops,sales,picks,merch,shows,screen,mets knicks,suggested,ARKCATALOG" label="WAVE" >}}
+{{< wintabs tabs="drops,sales,picks,merch,shows,screen,mets knicks,suggested" label="WAVE" >}}
 {{< wintabs tab="drops" tabs="collections,new in,headlines" sub="true" >}}
 {{< wavepanel p="collections" >}}
 {{< wavepanel p="new in" >}}
@@ -34,6 +34,5 @@ draft = false
 {{< wavepanel p="promos" >}}
 {{< /wintabs >}}
 {{< wavepanel p="brands" tab="suggested" >}}
-{{< wavepanel p="arkcatalog" tab="ARKCATALOG" >}}
 {{< /wintabs >}}
 {{< /arkndjlwave >}}
