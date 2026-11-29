@@ -10,6 +10,8 @@
 {{- $rows := sort ($c.items | default slice) "o" "desc" -}}
 {{- $B := 0 }}{{ range $rows }}{{ if isset . "r" }}{{ $e := sub (add .r (.h | default 2)) 1 }}{{ if gt $e $B }}{{ $B = $e }}{{ end }}{{ end }}{{ end -}}
 {{- $TL := dict "top" "tops" "bottom" "bottoms" "outer" "jackets" "shoes" "shoes" "cap" "caps" "acc" "accessories" "jewelry" "jewelry" "fragrance" "fragrance" "tech" "tech" "home" "home" "music" "music" -}}
+{{- /* primary colour per piece: data/catalogue_colors.json, written by scripts/catalogue_colors.py (store colour name, else the cut's pixels) */ -}}
+{{- $COL := site.Data.catalogue_colors | default dict }}{{ $CORD := slice "black" "white" "grey" "silver" "clear" "navy" "blue" "purple" "pink" "red" "orange" "yellow" "green" "brown" "cream" "multi" }}{{ $cols := slice }}{{ range $rows }}{{ with index $COL .img }}{{ if not (in $cols .) }}{{ $cols = $cols | append . }}{{ end }}{{ end }}{{ end -}}
 {{- $types := slice }}{{ $brands := slice }}{{ $nsale := 0 }}{{ $nrs := 0 -}}
 {{- range $rows }}{{ with .type }}{{ if not (in $types .) }}{{ $types = $types | append . }}{{ end }}{{ end }}{{ with .brand }}{{ if not (in $brands .) }}{{ $brands = $brands | append . }}{{ end }}{{ end }}{{ if and .was .price (gt .was .price) }}{{ $nsale = add $nsale 1 }}{{ end }}{{ if .tbd }}{{ $nrs = add $nrs 1 }}{{ end }}{{ end -}}
 {{- $tord := slice }}{{ range slice "top" "bottom" "outer" "shoes" "cap" "acc" "jewelry" "fragrance" "tech" "home" "music" }}{{ if in $types . }}{{ $tord = $tord | append . }}{{ end }}{{ end }}{{ range $types }}{{ if not (in $tord .) }}{{ $tord = $tord | append . }}{{ end }}{{ end -}}
@@ -53,6 +55,13 @@
 .ac-f [data-ac-reset]{margin-left:auto;color:#5d5378}
 .ac-f [data-ac-reset][hidden]{display:none}
 /* collapsed by default: search stays, the filter rows open from "filters" (Noah, Nov 29) */
+.ac-sw{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:-1px;box-shadow:0 0 0 1px #3a3352;text-decoration:none}
+.ac-sw--black{background:#0b0a10;box-shadow:0 0 0 1px #5d5378}.ac-sw--white{background:#f4f2f8}.ac-sw--grey{background:#86849a}
+.ac-sw--silver{background:linear-gradient(135deg,#e9e8f2 0 40%,#9a98ad 40% 60%,#d4d3e0 60%)}.ac-sw--clear{background:repeating-linear-gradient(135deg,#c8c7ff55 0 2px,transparent 2px 4px);box-shadow:0 0 0 1px #c8c7ff}
+.ac-sw--navy{background:#1c2452}.ac-sw--blue{background:#3a6fd8}.ac-sw--purple{background:#8a5ad0}.ac-sw--pink{background:#f39ac4}
+.ac-sw--red{background:#d6303a}.ac-sw--orange{background:#f08a2c}.ac-sw--yellow{background:#f2d24a}.ac-sw--green{background:#3fa35a}
+.ac-sw--brown{background:#7a4f2e}.ac-sw--cream{background:#ecdfc2}
+.ac-sw--multi{background:linear-gradient(90deg,#d6303a 0 25%,#f2d24a 25% 50%,#3fa35a 50% 75%,#3a6fd8 75%)}
 .ac-f:not(.is-open) .ac-f__r{display:none}
 .ac-f .ac-f__t{align-self:stretch;display:inline-flex;align-items:center;gap:6px}
 .ac-f .ac-f__t::after{content:"";width:0;height:0;border:4px solid transparent;border-top-color:currentColor;margin-top:4px}
@@ -80,6 +89,9 @@
     {{- if or $nsale $nrs }}
     <div class="ac-f__r" data-ac-k="sale"><i>sale</i><button type="button" aria-pressed="true" data-v="">all</button>{{ if $nsale }}<button type="button" aria-pressed="false" data-v="sale">on sale</button>{{ end }}<button type="button" aria-pressed="false" data-v="full">full price</button>{{ if $nrs }}<button type="button" aria-pressed="false" data-v="tbd">TBD</button>{{ end }}</div>
     {{- end }}
+    {{- if gt (len $cols) 1 }}
+    <div class="ac-f__r ac-f__c" data-ac-k="col"><i>color</i><button type="button" aria-pressed="true" data-v="">all</button>{{ range $CORD }}{{ if in $cols . }}<button type="button" aria-pressed="false" data-v="{{ . }}" title="{{ . }}"><s class="ac-sw ac-sw--{{ . }}"></s>{{ . }}</button>{{ end }}{{ end }}</div>
+    {{- end }}
     <div class="ac-f__r"><i>more</i>
       {{- if gt (len $brands) 1 }}<select aria-label="brand" data-ac-s="b"><option value="">brand</option>{{ range sort $brands }}<option value="{{ . }}">{{ . }}</option>{{ end }}</select>{{ end }}
       {{- with $c.groups }}{{ if gt (len .) 1 }}<select aria-label="shelf" data-ac-s="g"><option value="">shelf</option>{{ range . }}<option value="{{ .id }}">{{ .t }}</option>{{ end }}</select>{{ end }}{{ end }}
@@ -95,7 +107,7 @@
   {{- $nm := printf "%s %s" (.brand | default "") $t | strings.TrimSpace }}
   {{- $pos := cond (isset . "r") (printf "grid-row:%v/span %v;grid-column:%v/span %v" (add (sub $B (sub (add .r (.h | default 2)) 1)) 1) (.h | default 2) .c (.w | default 2)) (printf "grid-row:span %v;grid-column:span %v" (.h | default 2) (.w | default 2)) }}
   {{- $off := 0 }}{{ if and .was .price (gt .was .price) }}{{ $off = math.Round (mul 100 (sub 1 (div (float .price) .was))) }}{{ end }}
-    <a class="ac-t" style="{{ $pos | safeCSS }}" data-q="{{ lower (printf "%s %s %s %s" (.brand | default "") $t (.type | default "") (index $TL (.type | default "") | default "")) }}" data-type="{{ .type }}" data-p="{{ .price | default 0 }}" data-off="{{ $off }}" data-sale="{{ cond (isset . "tbd") "tbd" (cond (gt $off 0) "sale" "full") }}" data-b="{{ .brand }}" data-g="{{ .grp }}"{{ with .d }} data-d="{{ . }}"{{ end }} href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async">{{ with .d }}<span class="ac-new" hidden>NEW</span>{{ end }}<span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ $t }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ $ptw := .ptw }}{{ with .pt }}<span class="ac-pr">{{ with $ptw }}<s>{{ . }}</s>{{ end }}{{ . }}</span>{{ else }}{{ if .tbd }}<span class="ac-pr">TBD</span>{{ end }}{{ end }}{{ end }}</span></a>
+    <a class="ac-t" style="{{ $pos | safeCSS }}" data-q="{{ lower (printf "%s %s %s %s" (.brand | default "") $t (.type | default "") (index $TL (.type | default "") | default "")) }}" data-type="{{ .type }}" data-p="{{ .price | default 0 }}" data-off="{{ $off }}" data-sale="{{ cond (isset . "tbd") "tbd" (cond (gt $off 0) "sale" "full") }}" data-b="{{ .brand }}" data-g="{{ .grp }}"{{ with index $COL .img }} data-col="{{ . }}"{{ end }}{{ with .d }} data-d="{{ . }}"{{ end }} href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async">{{ with .d }}<span class="ac-new" hidden>NEW</span>{{ end }}<span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ $t }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ $ptw := .ptw }}{{ with .pt }}<span class="ac-pr">{{ with $ptw }}<s>{{ . }}</s>{{ end }}{{ . }}</span>{{ else }}{{ if .tbd }}<span class="ac-pr">TBD</span>{{ end }}{{ end }}{{ end }}</span></a>
   {{- end }}
   </div>
   <p class="ac-none">--</p>
@@ -141,7 +153,7 @@
   var g = document.querySelector('.ac-g'), tiles = [].slice.call(g.children), n = f.querySelector('[data-ac-n]'), q = f.querySelector('[data-ac-q]');
   var tg = f.querySelector('[data-ac-t]');
   tg.addEventListener('click', function () { var o = f.classList.toggle('is-open'); tg.setAttribute('aria-expanded', o ? 'true' : 'false'); });
-  var sort = f.querySelector('[data-ac-sort]'), reset = f.querySelector('[data-ac-reset]'), st = { type: '', pr: '', sale: '' };
+  var sort = f.querySelector('[data-ac-sort]'), reset = f.querySelector('[data-ac-reset]'), st = { type: '', pr: '', sale: '', col: '' };
   function apply() {
     var s = (q.value || '').trim().toLowerCase(), sel = {}, k = 0, on = !!s || !!sort.value;
     f.querySelectorAll('[data-ac-s]').forEach(function (x) { sel[x.dataset.acS] = x.value; x.classList.toggle('on', !!x.value); if (x.value) on = true; });
@@ -149,7 +161,7 @@
     Object.keys(st).forEach(function (key) { if (st[key]) on = true; });
     var pr = st.pr ? st.pr.split('-').map(Number) : null;
     tiles.forEach(function (t) {
-      var d = t.dataset, p = +d.p || 0, hit = (!s || d.q.indexOf(s) >= 0) && (!st.type || d.type === st.type) && (!st.sale || d.sale === st.sale) &&
+      var d = t.dataset, p = +d.p || 0, hit = (!s || d.q.indexOf(s) >= 0) && (!st.type || d.type === st.type) && (!st.sale || d.sale === st.sale) && (!st.col || d.col === st.col) &&
         (!pr || (p > 0 && p >= pr[0] && p < pr[1])) && (!sel.b || d.b === sel.b) && (!sel.g || d.g === sel.g);
       t.classList.toggle('is-cut', !hit); if (hit) k++;
     });
@@ -162,7 +174,7 @@
     });
     order.forEach(function (t) { g.appendChild(t); });
     g.classList.toggle('is-f', on); reset.hidden = !on; n.textContent = k;
-    tg.classList.toggle('on', on && !!(sort.value || st.type || st.pr || st.sale || sel.b || sel.g));
+    tg.classList.toggle('on', on && !!(sort.value || st.type || st.pr || st.sale || st.col || sel.b || sel.g));
   }
   f.querySelectorAll('[data-ac-k]').forEach(function (row) {
     row.addEventListener('click', function (e) {

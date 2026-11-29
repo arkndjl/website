@@ -33,3 +33,4 @@ jobs:
           python3 -m venv /tmp/cv && /tmp/cv/bin/pip install -q numpy scipy pillow
           /tmp/cv/bin/python scripts/catalogue_check.py --test
           /tmp/cv/bin/python scripts/catalogue_check.py --all
+          /tmp/cv/bin/python scripts/catalogue_colors.py --test
