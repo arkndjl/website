@@ -5645,9 +5645,80 @@
     return F.canvas;
   }
 
+  // ---- CATALOGUE outfit (ST. CLAIRE > CATALOGUE, SHUFFLE and *OUTFITS; 4:5, Noah Nov 29): the outfit as large as the card
+  //      allows, in the page's own boxes, a number beside each piece, and a key under it (brand and short name only);
+  //      the ST. CLAIRE logo in the board's free top-left corner (data from window.__arkOutfit in arkndjlfits.html) ----
+  function shortName(t) {
+    t = String(t || '').replace(/\s*\([^)]*\)/g, '').split(',')[0].replace(/\s+/g, ' ').trim();
+    return t;
+  }
+  async function buildOutfit(btn) {
+    if (!window.__arkOutfit) return null;
+    var D = await window.__arkOutfit(btn.getAttribute('data-gfx-k') || ''); if (!D) return null;
+    var F = await frame(2160, 2700, 'ST. CLAIRE :: CATALOGUE', '', 'arkndjl.net/stclaire/catalogue', D.star ? '*OUTFITS' : 'OUTFIT');
+    F.canvas._name = D.ids.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60);
+    var g = F.g, x = F.x, y = F.y, w = F.w, h = F.h, gap = 24, n = D.pieces.length;
+    var logo = await loadImg('{{ "img/px/stclaire-logo.png" | relURL }}');
+    // the key: numbered entries in two or three columns
+    var kc = n <= 4 ? 2 : 3, kr = Math.ceil(n / kc), eh = 112, keyH = Math.max(kr * eh + 40, 296);
+    // the board: the dark stage over the rest of the card, the outfit on a 4:5 layout as big as fits, centred
+    var sy = y, sh = h - keyH - gap;
+    g.fillStyle = '#000'; g.fillRect(x, sy, w, sh);
+    var rg = g.createRadialGradient(x + w / 2, sy + sh * 0.46, 0, x + w / 2, sy + sh * 0.46, Math.max(w, sh) * 0.62);
+    rg.addColorStop(0, '#221d30'); rg.addColorStop(0.55, '#121019'); rg.addColorStop(1, '#000'); g.fillStyle = rg; g.fillRect(x, sy, w, sh);
+    bevel(g, x, sy, w, sh, false, 4);
+    // every piece placed in the page's boxes on a 800 x 1000 board, then the group they make scaled up to fill the stage
+    var NUM = {}; D.pieces.forEach(function (p, i) { NUM[p.id] = i + 1; });
+    var tg = 64, P = tg + 40, rects = D.board.map(function (p) {
+      var c = p.crop, W0 = p.im.naturalWidth, H0 = p.im.naturalHeight, cw = (c[2] - c[0]) * W0, ch = (c[3] - c[1]) * H0;
+      var X = 8 * p.box[0], Y = 10 * p.box[1], BW = 8 * p.box[2], BH = 10 * p.box[3], r = Math.min(BW / cw, BH / ch);
+      return { p: p, sx: c[0] * W0, sy: c[1] * H0, cw: cw, ch: ch, X: X, Y: Y, BW: BW, BH: BH, dx: X + (BW - cw * r) / 2, dy: Y + (BH - ch * r) / 2, dw: cw * r, dh: ch * r };
+    });
+    var ux0 = Math.min.apply(null, rects.map(function (q) { return q.dx; })), uy0 = Math.min.apply(null, rects.map(function (q) { return q.dy; }));
+    var ux1 = Math.max.apply(null, rects.map(function (q) { return q.dx + q.dw; })), uy1 = Math.max.apply(null, rects.map(function (q) { return q.dy + q.dh; }));
+    var k0 = Math.min((w - 2 * P) / (ux1 - ux0), (sh - 2 * P) / (uy1 - uy0)), ox = x + (w - k0 * (ux1 - ux0)) / 2 - k0 * ux0, oy = sy + (sh - k0 * (uy1 - uy0)) / 2 - k0 * uy0;
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    rects.forEach(function (q) {
+      ['X', 'dx'].forEach(function (f) { q[f] = ox + k0 * q[f]; }); ['Y', 'dy'].forEach(function (f) { q[f] = oy + k0 * q[f]; }); ['BW', 'BH', 'dw', 'dh'].forEach(function (f) { q[f] *= k0; });
+      g.drawImage(q.p.im, q.sx, q.sy, q.cw, q.ch, q.dx, q.dy, q.dw, q.dh); q.id = q.p.id;
+    });
+    g.imageSmoothingEnabled = false;
+    // a number beside each piece: in the box's free side when there is room, else above it, else on its corner
+    rects.forEach(function (q) {
+      var k = NUM[q.id]; if (!k) return;
+      var tx, ty;
+      if (q.dx - q.X >= tg + 12) { tx = q.dx - tg - 12; ty = q.dy; }
+      else if (q.dy - q.Y >= tg + 12) { tx = q.dx; ty = q.dy - tg - 12; }
+      else { tx = q.X; ty = q.Y; }
+      numTag(g, Math.round(tx), Math.round(ty), tg, k);
+    });
+    // the key
+    var ky = sy + sh + gap; well(g, x, ky, w, keyH);
+    var lz = 256, cw0 = Math.floor((w - 40 - (logo ? lz + 40 : 0)) / kc);
+    if (logo) g.drawImage(logo, x + w - 20 - lz, ky + Math.round((keyH - lz) / 2), lz, lz);
+    D.pieces.forEach(function (p, i) {
+      var col = Math.floor(i / kr), row = i % kr, ex = x + 20 + col * cw0, ey = ky + 20 + row * eh, tw = cw0 - tg - 48;
+      numTag(g, ex, ey + Math.round((eh - tg) / 2), tg, i + 1);
+      g.font = '30px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, String(p.b || '').toUpperCase(), tw), ex + tg + 20, ey + 34);
+      g.font = '40px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, shortName(p.n), tw), ex + tg + 20, ey + 78);
+    });
+    return F.canvas;
+  }
+  function numTag(g, x, y, s, k) {   // a teal square with the piece's number, dark ink, a hard shadow
+    g.fillStyle = '#000'; g.fillRect(x + 6, y + 6, s, s);
+    g.fillStyle = C.teal; g.fillRect(x, y, s, s);
+    g.font = Math.round(s * 0.62) + 'px ' + FONT; g.fillStyle = C.dark; g.textAlign = 'center'; g.fillText(String(k), x + s / 2, y + s / 2 + 2); g.textAlign = 'left';
+  }
+
   document.addEventListener('click', async function (e) {
     var btn = e.target.closest('[data-gfx]'); if (!btn) return;
     GFX_WIN = null;
+    if (btn.getAttribute('data-gfx-mode') === 'outfit') {
+      btn.disabled = true; var ol = btn.textContent; btn.textContent = '…';
+      try { var oc = await buildOutfit(btn); if (oc) preview(oc, 'stclaire-outfit-' + (oc._name || 'outfit')); }
+      catch (err) { console.error('gfx outfit', err); } finally { btn.disabled = false; btn.textContent = ol; }
+      return;
+    }
     if (btn.getAttribute('data-gfx-mode') === 'article') {
       btn.disabled = true; var al = btn.textContent; btn.textContent = '…';
       try { var arc = await buildArticle(btn); if (arc) preview(arc, 'arkndjl-' + (artData(btn).n || 'article')); }
