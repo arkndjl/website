@@ -5,7 +5,7 @@
 - Keep rules in two places: when a standing rule changes, update this file or `docs/rules/` and project memory in the
   same thread. A weekly sync and each monthly PROCESS batch check the two against each other. The repo is public:
   secrets, private client or business work, personal contact details and betting stakes stay in memory only.
-- Design ([docs/rules/design.md](docs/rules/design.md)): pixel art, purple / teal / lilac, one font (MS PGothic), no
+- Design ([docs/rules/design.md](docs/rules/design.md)): pixel art, purple / teal / lilac (iris #5b46c2 for bars and tags, no plum), one font (MS PGothic), no
   emoji, team logos full colour, ARK stars platinum with the 5-star+ shimmer, table/player/team GFX 4:5 (other cards 16:9), no overlap, boxed
   column groups, every page works on a phone.
 - Copy ([docs/rules/copy-voice.md](docs/rules/copy-voice.md)): minimal text, no blurbs; everything published in Noah's

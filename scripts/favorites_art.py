@@ -21,7 +21,7 @@ PX = os.path.join(ROOT, 'layouts', 'partials', 'px')
 
 K = '#241a3a'      # win-dark
 D = '#3a2d56'      # win-well
-U = '#57068c'      # title purple
+U = '#5b46c2'      # title purple
 M = '#6d6a9e'      # dim lilac
 L = '#c8c7ff'      # lilac
 P = '#b46cff'      # purple

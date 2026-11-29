@@ -3,7 +3,7 @@
 make-icons.py. Every sprite is a list of ASCII frames, one character per pixel:
 
   l lilac #c8c7ff   t teal #7fffd4    p purple #4a3b6b (page bg)   d deep #3a2d56
-  k ink #241a3a     v NYU violet #57068c    w white #ffffff   . transparent
+  k ink #241a3a     v NYU violet #5b46c2    w white #ffffff   . transparent
 
 Writes, per sprite:
   layouts/partials/px/<name>.html      inline SVG, one <g class="px__f" style="--i:N"> per
@@ -26,7 +26,7 @@ PALETTE = {
     'p': '#4a3b6b',  # purple: page background
     'd': '#3a2d56',  # deep purple: sunken wells, dark body fill
     'k': '#241a3a',  # near-black purple: shadows, windows
-    'v': '#57068c',  # NYU violet: title bars, accent splashes
+    'v': '#5b46c2',  # NYU violet: title bars, accent splashes
     'w': '#ffffff',  # white: sparkles, caps
 }
 # name: (width, height, frames)
@@ -3534,7 +3534,7 @@ def preview(rows):
 SCALE = 4
 SHEET_CSS = """
 @font-face { font-family: "MS PGothic Pixel"; src: url("../../../static/fonts/mspgothic-pixel.woff2") format("woff2"); }
-:root { --bg: #4a3b6b; --deep: #3a2d56; --lilac: #c8c7ff; --teal: #7fffd4; --nyu: #57068c; --k: #241a3a; }
+:root { --bg: #4a3b6b; --deep: #3a2d56; --lilac: #c8c7ff; --teal: #7fffd4; --iris: #5b46c2; --k: #241a3a; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); }
 body { width: 1232px; padding: 32px; color: var(--lilac); font: 16px/1 "MS PGothic Pixel", "MS PGothic", monospace;
@@ -3545,7 +3545,7 @@ h1 { margin: 0 0 8px; font-size: 32px; font-weight: 400; color: var(--teal); }
 .pal span { display: flex; align-items: center; gap: 8px; }
 .pal i { width: 16px; height: 16px; outline: 1px solid var(--lilac); }
 .win { margin: 0 0 32px; border: 2px solid var(--lilac); }
-.bar { display: flex; justify-content: space-between; padding: 8px; background: var(--nyu); color: #fff; border-bottom: 2px solid var(--lilac); }
+.bar { display: flex; justify-content: space-between; padding: 8px; background: var(--iris); color: #fff; border-bottom: 2px solid var(--lilac); }
 .bar b { font-weight: 400; color: var(--teal); }
 .frames { display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; }
 figure { margin: 0; }
@@ -3553,7 +3553,7 @@ figure svg { display: block; image-rendering: pixelated; outline: 1px dashed rgb
 figcaption { margin-top: 8px; color: var(--lilac); }
 figure.loop figcaption { color: var(--teal); }
 .l { fill: #c8c7ff; } .t { fill: #7fffd4; } .p { fill: #4a3b6b; } .d { fill: #3a2d56; }
-.k { fill: #241a3a; } .v { fill: #57068c; } .w { fill: #ffffff; }
+.k { fill: #241a3a; } .v { fill: #5b46c2; } .w { fill: #ffffff; }
 /* live loop: the same --i / px--nN contract the site CSS uses */
 .loop .px__f { visibility: hidden; animation: var(--kf) var(--dur) infinite;
                animation-delay: calc((var(--i) - var(--n)) * var(--dur) / var(--n)); }

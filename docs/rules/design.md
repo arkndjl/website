@@ -5,7 +5,8 @@
 - Pixel art for site elements (icons, bars, badges, flags, stars, tiles). Y2K, retro and analog on purpose, as the
   opposite of minimalist "frictionless" design.
 - Palette: purple, teal (aquamarine) and lilac. Page background `#4a3b6b`; lilac `#c8c7ff` / `#9a8cc4`; teal
-  `#7fffd4`; platinum `#b9f2ff` for ARK stars.
+  `#7fffd4`; iris `#5b46c2` (`--iris` in style.css, the browser theme-color) for GFX title bars, tags, chips and row hover (Noah, Nov 29: replaced the plum `#57068c`
+  everywhere; white text 6.8:1, teal 5.5:1); platinum `#b9f2ff` for ARK stars. NYU violet `#57068c` only on the NYU badge.
 - One font everywhere: MS PGothic (the site's pixel cut, `static/fonts/mspgothic-pixel.woff2`). No second face in
   pages, GFX or guides.
 - No emoji anywhere: pages, GFX, news, log rows.
