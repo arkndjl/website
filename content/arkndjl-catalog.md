@@ -11,3 +11,4 @@ draft = false
 
 {{< arkndjlnav >}}
 {{< arkndjlcatalog >}}
+{{< arkndjlfits >}}

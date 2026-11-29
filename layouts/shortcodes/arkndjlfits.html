@@ -1,0 +1,361 @@
+{{- /* CATALOGUE > OUTFITS (content/arkndjl-catalog.md, after {{< arkndjlcatalog >}}; Noah, Nov 29). The page's JS adds a
+       pieces | outfits tab strip under the hero, moves this block into .ac and hides the grid and filter bar while it is
+       open (#outfits). Nothing here is typed in: the wearable rows of data/arkcatalog.json (written by the ARK side, never
+       edited here) go to the browser, which reads each cutout's colours on a canvas and scores outfits by colour rules.
+
+       Colour (OKLab / OKLCH, per cutout): opaque pixels at 128 px, k-means k = 5 seeded farthest-first, clusters under 6% dropped
+       (3% for a strong colour, so a print counts), near twins merged. Neutral = chroma < .035, or dark (L < .32, C < .10: black, charcoal, navy), cream / stone
+       (hue 40-110, C < .075, L > .55) or washed denim (hue 215-275, C < .11). Piece weights by visible area: top .30 (.18 under
+       a jacket), jacket .26, bottom .24, shoes .10, hat .06, bag or glasses .03, jewelry .02.
+       Score 0-100 = 26 hue harmony (pairs of accent colours on different pieces: within 35 deg analogous, 120 triad, 145-180
+       split / complementary all pass, the gaps between clash, scaled by the weaker colour's saturation) + 10 palette size (two
+       hue families at most, three only near a triad) + 12 neutral anchor (neutral share of the outfit's area, full at 55%)
+       + 18 value contrast (upper half against lower: tonal under .07 in L, clear at .22 and over, the muddy middle loses;
+       shoes should pick up a piece) + 16 match (no near misses: two big pieces .018-.07 apart on the colour plane at the
+       same lightness, black on navy) + 12 saturation balance (one loud piece at most, two only when they share a hue)
+       + 6 echo (a colour picked up again on another piece). Shuffle draws only outfits at 82 or more (THRESH), never one of the
+       last 40 shown; a lock keeps a piece and the rest are drawn around it. This is a rule set, not a fitted model: there are
+       no labels of outfits Noah likes to fit or test it on. */ -}}
+{{- $c := site.Data.arkcatalog | default dict -}}
+{{- $slot := dict "top" "top" "bottom" "bottom" "shoes" "shoes" "outer" "outer" "cap" "hat" "acc" "acc" "jewelry" "jew" -}}
+{{- $rows := slice -}}
+{{- range sort ($c.items | default slice) "o" -}}
+  {{- $s := index $slot (.type | default "") -}}
+  {{- /* carried, not worn: bobbleheads, wallets, card cases, pouches, socks and arm sleeves stay out */ -}}
+  {{- if and $s (not (findRE `(?i)bobblehead|wallet|card case|pouch|socks|sleeves` .name)) -}}
+    {{- $t := replaceRE `\s*\((?i)[^)]*\b(pre-?owned|pre-?order|sold out|giveaway|used|resale|in stock|limited)\b[^)]*\)` "" .name | strings.TrimSpace -}}
+    {{- $img := cond (hasPrefix .img "http") .img (printf "/img/arkcatalog/%s" .img) -}}
+    {{- $rows = $rows | append (dict "id" .id "s" $s "img" $img "b" (.brand | default "") "n" $t "u" (.u | default "") "p" (.price | default 0) "pt" (.pt | default "")) -}}
+  {{- end -}}
+{{- end -}}
+{{- if $rows }}
+<style>
+.ac-tb{display:flex;gap:4px;margin:0 0 10px}
+.ac-tb button{flex:none;font:inherit;font-size:13px;letter-spacing:.14em;line-height:1;padding:8px 12px;min-height:34px;background:#000;color:#9a8cc4;border:1px solid var(--ac-line,#2a2340);border-radius:0;cursor:pointer;-webkit-font-smoothing:none;box-shadow:3px 3px 0 #000}
+.ac-tb button:hover{color:#f4f2ff;border-color:#4a3b6b}
+.ac-tb button[aria-selected="true"]{color:#07060b;background:#c8c7ff;border-color:#c8c7ff}
+.ac.is-of>.ac-f,.ac.is-of>.ac-g,.ac.is-of>.ac-none{display:none!important}
+.ac:not(.is-of)>.of{display:none}
+.of{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:10px;align-items:start;color:#e8e6f4;-webkit-font-smoothing:none}
+.of *{box-sizing:border-box}
+.of-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000}
+.of-go{flex:none;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;letter-spacing:.14em;line-height:1;padding:9px 14px;min-height:38px;background:#c8c7ff;color:#07060b;border:1px solid #c8c7ff;border-radius:0;cursor:pointer;box-shadow:3px 3px 0 #000;transition:transform .1s steps(2)}
+.of-go:hover,.of-go:focus-visible{transform:translate(-2px,-2px);outline:1px solid var(--ac-a)}
+.of-go:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #000}
+.of-go[disabled]{opacity:.45;cursor:wait;transform:none}
+.of-go::before{content:"";width:14px;height:14px;background:#07060b;-webkit-mask:var(--of-dice) center/14px 14px no-repeat;mask:var(--of-dice) center/14px 14px no-repeat;image-rendering:pixelated}
+.of-ch{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.of-ch::-webkit-scrollbar{display:none}
+.of-ch button{flex:none;font:inherit;font-size:12px;line-height:1;padding:6px 8px;min-height:30px;background:var(--ac-bg);color:#9a8cc4;border:1px solid var(--ac-line);border-radius:0;cursor:pointer}
+.of-ch button:hover{color:#f4f2ff;border-color:#4a3b6b}
+.of-ch button[aria-pressed="true"]{color:#07060b;background:#c8c7ff;border-color:#c8c7ff}
+.of-b{position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000;background:radial-gradient(ellipse 58% 52% at 50% 46%,#221d30 0%,#121019 52%,#000 86%)}
+.of-p{position:absolute;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.of-p canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;image-rendering:auto;transition:transform .12s steps(2)}
+.of-p.is-dk canvas{filter:drop-shadow(0 0 1px rgba(232,230,244,.7)) drop-shadow(0 0 6px rgba(200,199,255,.22))}
+.of-p:hover canvas,.of-p:focus-visible canvas{transform:translate(-2px,-2px)}
+.of-p:focus-visible{outline:1px solid var(--ac-a)}
+.of-p[data-s="top"],.of-p[data-s="outer"]{align-items:flex-start}
+.of-p[data-s="bottom"]{align-items:flex-start}
+.of-p[data-s="shoes"]{align-items:flex-end}
+.of-p[data-s="hat"]{align-items:flex-end}
+.of-p.is-in canvas{animation:of-in .28s steps(4) both}
+@keyframes of-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.of-lk{position:absolute;top:0;right:0;z-index:2;width:22px;height:22px;padding:0;border:1px solid var(--ac-line);background:#000;cursor:pointer;opacity:.0;transition:opacity .1s steps(2)}
+.of-p:hover .of-lk,.of-p:focus-within .of-lk,.of-lk[aria-pressed="true"],.of-b.is-touch .of-lk{opacity:1}
+.of-lk::before{content:"";position:absolute;inset:3px;background:#9a8cc4;-webkit-mask:var(--of-lock) center/14px 14px no-repeat;mask:var(--of-lock) center/14px 14px no-repeat}
+.of-lk[aria-pressed="true"]{background:var(--ac-a);border-color:var(--ac-a)}
+.of-lk[aria-pressed="true"]::before{background:#07060b}
+.of-ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5d5378;font-size:13px;letter-spacing:.2em}
+.of-ld[hidden]{display:none}
+.of-sd{display:grid;gap:10px;min-width:0}
+.of-box{padding:10px;background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000}
+.of-sc{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.of-sc b{font-weight:normal;font-size:28px;line-height:1;padding:4px 8px;background:var(--ac-a);color:#07060b;box-shadow:3px 3px 0 #000}
+.of-sc span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c8c7ff}
+.of-sw{display:flex;gap:0;margin-top:10px;height:22px;border:1px solid var(--ac-line)}
+.of-sw i{display:block;height:100%;min-width:6px}
+.of-rl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:10px}
+.of-rl span{display:flex;flex-direction:column;gap:3px;font-size:9px;letter-spacing:.1em;color:#5d5378;text-transform:uppercase}
+.of-rl span i{display:block;height:6px;background:#1a1626;position:relative}
+.of-rl span i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--v,0%);background:#c8c7ff}
+.of-ls{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.post ul.of-ls li::before{content:none}
+.of-ls li{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font-size:13px;line-height:1.2;min-width:0}
+.of-ls a{color:#e8e6f4;text-decoration:none;min-width:0;display:flex;flex-direction:column;gap:2px}
+.of-ls a:hover{color:var(--ac-a)}
+.of-ls a b{font-weight:normal;font-size:10px;letter-spacing:.08em;color:#9a8cc4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.of-ls em{flex:none;font-style:normal;font-size:13px;color:#07060b;background:#c8c7ff;padding:2px 6px;box-shadow:3px 3px 0 #000}
+.of-ls li.of-tot{border-top:1px solid var(--ac-line);padding-top:8px;justify-content:flex-end}
+.of-ls li.of-tot em{background:var(--ac-a);font-size:15px}
+.of-none{display:none}
+@media (max-width:760px){.of{grid-template-columns:minmax(0,1fr)}.of-sc b{font-size:22px}.of-rl span{letter-spacing:.02em;font-size:8px;white-space:nowrap;overflow:hidden}}
+@media (prefers-reduced-motion:reduce){.of-p.is-in canvas{animation:none}.of-go,.of-p canvas{transition:none}}
+</style>
+<div class="of" id="outfits" data-of style="--of-dice:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v7H0z M1 1v5h5V1z M1.5 1.5h1v1h-1z M4.5 1.5h1v1h-1z M3 3h1v1H3z M1.5 4.5h1v1h-1z M4.5 4.5h1v1h-1z' fill-rule='evenodd'/%3E%3C/svg%3E&quot;);--of-lock:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1h1v2h1v4H0V3h1V1h1z M2 1v2h3V1z M3 4v2h1V4z' fill-rule='evenodd'/%3E%3C/svg%3E&quot;)">
+  <div class="of-bar">
+    <button type="button" class="of-go" data-of-go disabled>SHUFFLE</button>
+    <div class="of-ch" role="group" aria-label="layers"><button type="button" aria-pressed="true" data-of-opt="outer">jacket</button><button type="button" aria-pressed="true" data-of-opt="hat">hat</button><button type="button" aria-pressed="true" data-of-opt="acc">accessories</button></div>
+  </div>
+  <div class="of-b" data-of-b aria-live="polite"><div class="of-ld" data-of-ld>...</div></div>
+  <div class="of-sd">
+    <div class="of-box"><div class="of-sc" data-of-sc></div><div class="of-sw" data-of-sw></div><div class="of-rl" data-of-rl></div></div>
+    <div class="of-box"><ul class="of-ls" data-of-ls></ul></div>
+  </div>
+</div>
+<script type="application/json" id="of-data">{{ $rows | jsonify | safeJS }}</script>
+<script>
+(function () {
+  var root = document.querySelector('[data-of]'), ac = document.querySelector('.ac'); if (!root || !ac) return;
+  var THRESH = 82, RECENT = 40;
+  var rows = JSON.parse(document.getElementById('of-data').textContent || '[]');
+
+  /* ---- tabs: pieces | outfits, under the hero; #outfits opens it (a hash with ids after a colon restores an outfit) ---- */
+  var tb = document.createElement('div'); tb.className = 'ac-tb'; tb.setAttribute('role', 'tablist');
+  tb.innerHTML = '<button type="button" role="tab" aria-selected="true" data-t="">PIECES</button><button type="button" role="tab" aria-selected="false" data-t="outfits">OUTFITS</button>';
+  var hero = ac.querySelector('.ac-hero'); if (hero) hero.after(tb); else ac.prepend(tb);
+  tb.after(root);
+  function openTab(t, push) {
+    ac.classList.toggle('is-of', t === 'outfits');
+    tb.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false'); });
+    if (push) history.replaceState(null, '', t ? '#outfits' : location.pathname + location.search);
+    if (t === 'outfits') boot();
+  }
+  tb.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) openTab(b.dataset.t, true); });
+
+  /* ---- colour: sRGB -> OKLab ---- */
+  function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function oklab(r, g, b) {
+    r = lin(r); g = lin(g); b = lin(b);
+    var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+  }
+  function hex(c) {
+    var L = c[0], a = c[1], b = c[2], l = Math.pow(L + 0.3963377774 * a + 0.2158037573 * b, 3), m = Math.pow(L - 0.1055613458 * a - 0.0638541728 * b, 3), s = Math.pow(L - 0.0894841775 * a - 1.2914855480 * b, 3);
+    var rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+    return '#' + rgb.map(function (v) { v = v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(Math.max(v, 0), 1 / 2.4) - 0.055; return ('0' + Math.round(Math.min(1, Math.max(0, v)) * 255).toString(16)).slice(-2); }).join('');
+  }
+  function de(p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); }
+  function neutral(L, C, h) {
+    if (C < 0.035) return true;
+    if (L < 0.32 && C < 0.10) return true;                       // black, charcoal, navy, espresso
+    if (h >= 40 && h <= 110 && C < 0.075 && L > 0.55) return true; // cream, stone, khaki
+    if (h >= 215 && h <= 275 && C < 0.11 && L >= 0.3 && L <= 0.75) return true; // washed denim
+    return false;
+  }
+
+  /* one cutout: palette (k-means in OKLab), mean L, alpha box, dark flag */
+  var cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  function read(im) {
+    var W = im.naturalWidth, H = im.naturalHeight, k = 128 / Math.max(W, H), w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k));
+    cv.width = w; cv.height = h; cx.clearRect(0, 0, w, h); cx.drawImage(im, 0, 0, w, h);
+    var d = cx.getImageData(0, 0, w, h).data, px = [], x0 = w, y0 = h, x1 = 0, y1 = 0, lum = 0;
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+      var i = (y * w + x) * 4, A = d[i + 3];
+      if (A > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      if (A > 200 && (x + y) % 2 === 0) { px.push(oklab(d[i], d[i + 1], d[i + 2])); lum += .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]; }
+    }
+    if (!px.length) return null;
+    // seeds: the median pixel, then each next seed the pixel farthest from those so far (a small print still gets one)
+    px.sort(function (p, q) { return p[0] - q[0]; });
+    var K = 5, n = px.length, cen = [px[n >> 1].slice()], far = px.map(function (p) { return de(p, cen[0]); });
+    for (var j = 1; j < K; j++) {
+      var fi = 0; for (var p0 = 1; p0 < n; p0++) if (far[p0] > far[fi]) fi = p0;
+      cen.push(px[fi].slice()); for (p0 = 0; p0 < n; p0++) far[p0] = Math.min(far[p0], de(px[p0], cen[j]));
+    }
+    var as = new Array(n);
+    for (var it = 0; it < 10; it++) {
+      var sum = cen.map(function () { return [0, 0, 0, 0]; });
+      for (var p = 0; p < n; p++) { var bi = 0, bd = 9; for (j = 0; j < K; j++) { var dd = de(px[p], cen[j]); if (dd < bd) { bd = dd; bi = j; } } as[p] = bi; var s = sum[bi]; s[0] += px[p][0]; s[1] += px[p][1]; s[2] += px[p][2]; s[3]++; }
+      for (j = 0; j < K; j++) if (sum[j][3]) cen[j] = [sum[j][0] / sum[j][3], sum[j][1] / sum[j][3], sum[j][2] / sum[j][3]];
+      cen.w = sum.map(function (s) { return s[3] / n; });
+    }
+    var cl = cen.map(function (c, j) { return { c: c, w: cen.w[j] }; }).filter(function (o) { return o.w >= 0.06 || (o.w >= 0.03 && Math.hypot(o.c[1], o.c[2]) >= 0.08); });
+    cl.sort(function (a, b) { return b.w - a.w; });
+    for (var a = 0; a < cl.length; a++) for (var b = cl.length - 1; b > a; b--) if (de(cl[a].c, cl[b].c) < 0.045) { cl[a].w += cl[b].w; cl.splice(b, 1); }
+    var tw = cl.reduce(function (t, o) { return t + o.w; }, 0), Lm = 0;
+    cl.forEach(function (o) {
+      o.w /= tw; var C = Math.hypot(o.c[1], o.c[2]), hh = (Math.atan2(o.c[2], o.c[1]) * 180 / Math.PI + 360) % 360;
+      o.L = o.c[0]; o.C = C; o.h = hh; o.n = neutral(o.c[0], C, hh); o.s = o.n ? 0 : Math.min(1, Math.max(0, (C - 0.03) / 0.15)); o.x = hex(o.c); Lm += o.L * o.w;
+    });
+    return { cl: cl, L: Lm, dk: lum / px.length < 72, box: [x0 / w, y0 / h, (x1 + 1) / w, (y1 + 1) / h] };
+  }
+
+  /* ---- score ---- */
+  var PW = { top: .30, outer: .26, bottom: .24, shoes: .10, hat: .06, acc: .03, jew: .02 };
+  function hd(a, b) { var d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
+  function clash(d) {              // degrees off the nearest harmonic spacing, 0 = harmonic
+    var dev = Math.min(Math.max(0, d - 35), Math.max(0, Math.abs(d - 120) - 10), Math.max(0, 145 - d));
+    return Math.min(1, dev / 28);
+  }
+  function c01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function score(fit) {
+    var ps = fit.filter(Boolean), hasOuter = ps.some(function (p) { return p.s === 'outer'; });
+    var wt = function (p) { return p.s === 'top' && hasOuter ? .18 : PW[p.s]; }, W = 0;
+    var acc = [], neu = 0, loud = [];
+    ps.forEach(function (p) {
+      var w = wt(p); W += w; var ch = 0;
+      p.a.cl.forEach(function (o) { if (o.n) neu += w * o.w; else { if (o.w >= 0.03) acc.push({ p: p, o: o, W: w * o.w * o.s }); ch += o.w * o.s; } });
+      if (ch > 0.35 && (p.s === 'top' || p.s === 'outer' || p.s === 'bottom' || p.s === 'shoes')) loud.push(p);
+    });
+    // hue harmony between accent colours on different pieces
+    var num = 0, den = 0;
+    for (var i = 0; i < acc.length; i++) for (var j = i + 1; j < acc.length; j++) {
+      if (acc[i].p === acc[j].p) continue;
+      var ww = acc[i].W * acc[j].W + 1e-6; den += ww; num += ww * clash(hd(acc[i].o.h, acc[j].o.h)) * Math.min(acc[i].o.s, acc[j].o.s) * 1.6;
+    }
+    var H = den ? c01(1 - num / den) : 1;
+    // palette size: hue families (30 deg) that carry real weight
+    var fam = [];
+    acc.slice().sort(function (a, b) { return b.W - a.W; }).forEach(function (x) { if (x.W < 0.012) return; if (!fam.some(function (f) { return hd(f, x.o.h) < 30; })) fam.push(x.o.h); });
+    var P = fam.length <= 2 ? 1 : fam.length === 3 ? (fam.every(function (f, k) { return fam.every(function (g, m) { return k === m || Math.abs(hd(f, g) - 120) < 25; }); }) ? .85 : .6) : .3;
+    // neutral anchor
+    var share = neu / W, N = c01((share - 0.2) / 0.35);
+    // value contrast: upper layer against lower
+    var up = ps.filter(function (p) { return p.s === 'top' || p.s === 'outer'; }), lo = ps.filter(function (p) { return p.s === 'bottom'; })[0];
+    var Lu = up.reduce(function (t, p) { return t + wt(p) * p.a.L; }, 0) / up.reduce(function (t, p) { return t + wt(p); }, 0), dL = Math.abs(Lu - lo.a.L);
+    var same = function (a, b) { var A = a.a.cl[0], B = b.a.cl[0]; return (A.n && B.n) || (!A.n && !B.n && hd(A.h, B.h) < 30); };
+    var tonal = up.every(function (p) { return same(p, lo); });
+    var V = dL < 0.07 ? (tonal ? 1 : .6) : dL >= 0.22 ? 1 : dL < 0.12 ? (tonal ? .85 : .45) : (tonal ? .8 : .45 + (dL - 0.12) / 0.10 * .55);
+    var sh = ps.filter(function (p) { return p.s === 'shoes'; })[0];
+    if (sh) { var anchor = ps.some(function (p) { return p !== sh && p.s !== 'jew' && Math.abs(p.a.L - sh.a.L) < 0.12 && same(p, sh); }); V = V * (anchor ? 1 : .85); }
+    // saturation balance
+    var S = loud.length <= 1 ? 1 : loud.length === 2 ? (same(loud[0], loud[1]) ? .8 : .25) : .1;
+    // echo: a colour picked up on another piece
+    var echo = 0;
+    for (i = 0; i < ps.length; i++) for (j = i + 1; j < ps.length; j++) {
+      var best = 0;
+      ps[i].a.cl.forEach(function (x) { if (x.w < .1) return; ps[j].a.cl.forEach(function (y) { if (y.w < .1 || de(x.c, y.c) > 0.07) return; best = Math.max(best, x.n && y.n ? .25 : 1); }); });
+      echo += best;
+    }
+    var E = c01(echo / 2);
+    // near miss: two big pieces close in colour and value but not the same (navy on black, two greys a shade apart)
+    var big = ps.filter(function (p) { return p.s === 'top' || p.s === 'outer' || p.s === 'bottom' || p.s === 'shoes'; }), mn = 0, md = 0;
+    for (i = 0; i < big.length; i++) for (j = i + 1; j < big.length; j++) {
+      // on the colour plane only: two blacks a shade apart are fabric, black against navy is a miss
+      var A = big[i].a.cl[0], B = big[j].a.cl[0], d = Math.hypot(A.c[1] - B.c[1], A.c[2] - B.c[2]), pw = wt(big[i]) * wt(big[j]); md += pw;
+      if (d >= 0.018 && d < 0.07 && Math.abs(A.L - B.L) < 0.08) mn += pw * (d < 0.025 || d > 0.06 ? .5 : 1);
+    }
+    var M = md ? c01(1 - mn / md * 1.5) : 1;
+    var tot = 100 * (.26 * H + .10 * P + .12 * N + .18 * V + .16 * M + .12 * S + .06 * E);
+    var kind = !fam.length ? (dL < 0.12 ? 'tonal' : 'neutrals') : fam.length === 1 ? (share > .6 ? 'neutral + accent' : 'monochrome') : fam.length === 2 ? (hd(fam[0], fam[1]) >= 145 ? 'complementary' : hd(fam[0], fam[1]) <= 45 ? 'analogous' : Math.abs(hd(fam[0], fam[1]) - 120) <= 15 ? 'triad' : 'split') : 'triad';
+    return { v: tot, kind: kind, parts: { harmony: H, palette: P, neutral: N, value: V, match: M, balance: S, echo: E } };
+  }
+
+  /* ---- data ---- */
+  var by = {}, ready = false, booting = false, cur = {}, lock = {}, seen = [], opt = { outer: true, hat: true, acc: true };
+  function boot() {
+    if (booting) return; booting = true;
+    var left = rows.length;
+    rows.forEach(function (r) {
+      var im = new Image(); im.decoding = 'async';
+      im.onload = function () { try { r.a = read(im); r.im = im; } catch (e) {} done(); };
+      im.onerror = done; im.src = r.img;
+    });
+    function done() {
+      if (--left) return;
+      rows = rows.filter(function (r) { return r.a; });
+      rows.forEach(function (r) { (by[r.s] = by[r.s] || []).push(r); });
+      ready = !!(by.top && by.bottom && by.shoes);
+      root.querySelector('[data-of-ld]').hidden = ready;
+      if (!ready) return;
+      go.disabled = false;
+      var m = /^#outfits:(.+)$/.exec(location.hash), want = m ? decodeURIComponent(m[1]).split(',') : null;
+      if (want) { var f = {}; want.forEach(function (id) { rows.forEach(function (r) { if (r.id === id) { if (r.s === 'jew' || r.s === 'acc') (f.x = f.x || []).push(r); else f[r.s] = r; } }); }); if (f.top && f.bottom && f.shoes) { show(f); return; } }
+      shuffle();
+    }
+  }
+  function list(f) { return [f.outer, f.top, f.bottom, f.shoes, f.hat].concat(f.x || []); }
+  function key(f) { return [f.top, f.bottom, f.shoes].map(function (r) { return r.id; }).join(','); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function shuffle() {
+    if (!ready) return;
+    var T = by.top.filter(function (r) { return !lock.top || r === cur.top; }), B = by.bottom.filter(function (r) { return !lock.bottom || r === cur.bottom; }), S = by.shoes.filter(function (r) { return !lock.shoes || r === cur.shoes; });
+    var base = { outer: lock.outer ? cur.outer : null, hat: lock.hat ? cur.hat : null, x: lock.x ? cur.x : null }, pass = [], best = null;
+    T.forEach(function (t) { B.forEach(function (b) { S.forEach(function (s) {
+      var f = { top: t, bottom: b, shoes: s, outer: base.outer, hat: base.hat, x: base.x }, sc = score(list(f)).v;
+      if (!best || sc > best.sc) best = { f: f, sc: sc };
+      if (sc >= THRESH) pass.push(f);
+    }); }); });
+    var fresh = pass.filter(function (f) { return seen.indexOf(key(f)) < 0; });
+    var f = fresh.length ? pick(fresh) : pass.length ? pick(pass) : best.f;
+    // optional layers, each only when the outfit still clears the line with it
+    [['outer', .5], ['hat', .45], ['x', .55]].sort(function () { return Math.random() - .5; }).forEach(function (o) {
+      var sl = o[0], on = sl === 'x' ? opt.acc : opt[sl];
+      if (lock[sl] || !on || Math.random() > o[1]) return;
+      var floor = Math.max(THRESH, score(list(f)).v - 2), cand;
+      if (sl === 'x') {
+        var pool = (by.acc || []).concat(by.jew || []), n = Math.random() < .5 ? 1 : 2, xs = [];
+        for (var k = 0; k < n; k++) {
+          cand = pool.filter(function (r) { return xs.indexOf(r) < 0 && !xs.some(function (y) { return y.s === r.s && r.s === 'acc'; }); }).filter(function (r) { return score(list(Object.assign({}, f, { x: xs.concat([r]) }))).v >= floor; });
+          if (cand.length) xs.push(pick(cand));
+        }
+        if (xs.length) f.x = xs;
+      } else {
+        cand = (by[sl] || []).filter(function (r) { var g = Object.assign({}, f); g[sl] = r; return score(list(g)).v >= floor; });
+        if (cand.length) f[sl] = pick(cand);
+      }
+    });
+    if (!opt.outer && !lock.outer) f.outer = null; if (!opt.hat && !lock.hat) f.hat = null; if (!opt.acc && !lock.x) f.x = null;
+    seen.push(key(f)); if (seen.length > RECENT) seen.shift();
+    show(f, true);
+  }
+
+  /* ---- layout: worn order down the middle, jacket and extras in the side columns (4:5 board, % boxes) ---- */
+  var BOX = { hat: [36, 2, 28, 12], top: [27, 14.5, 46, 31], bottom: [31, 46.5, 38, 36], shoes: [34, 84, 32, 14], outer: [1.5, 14.5, 24, 40] };
+  var SIDE = { l: [[1.5, 57, 23, 18], [1.5, 77, 23, 18]], r: [[75.5, 14.5, 23, 18], [75.5, 36, 23, 18], [75.5, 57, 23, 18]] };
+  var board = root.querySelector('[data-of-b]'), go = root.querySelector('[data-of-go]');
+  function piece(r, box, tag, anim) {
+    var a = document.createElement('a'); a.className = 'of-p' + (r.a.dk ? ' is-dk' : '') + (anim ? ' is-in' : ''); a.dataset.s = r.s;
+    a.href = r.u || '#'; a.target = '_blank'; a.rel = 'noopener'; a.title = (r.b + ' ' + r.n).trim();
+    a.style.cssText = 'left:' + box[0] + '%;top:' + box[1] + '%;width:' + box[2] + '%;height:' + box[3] + '%';
+    var bx = r.a.box, W = r.im.naturalWidth, H = r.im.naturalHeight, sx = bx[0] * W, sy = bx[1] * H, sw = (bx[2] - bx[0]) * W, sh = (bx[3] - bx[1]) * H;
+    var c = document.createElement('canvas'), sc = Math.min(1, 600 / Math.max(sw, sh)); c.width = Math.max(1, Math.round(sw * sc)); c.height = Math.max(1, Math.round(sh * sc));
+    c.getContext('2d').drawImage(r.im, sx, sy, sw, sh, 0, 0, c.width, c.height); c.setAttribute('role', 'img'); c.setAttribute('aria-label', a.title);
+    a.appendChild(c);
+    var lk = document.createElement('button'); lk.type = 'button'; lk.className = 'of-lk'; lk.dataset.lk = tag; lk.setAttribute('aria-label', 'keep ' + a.title);
+    lk.setAttribute('aria-pressed', lock[tag] ? 'true' : 'false'); a.appendChild(lk);
+    board.appendChild(a);
+  }
+  function money(v) { return '$' + (Math.round(v) === v ? v : v.toFixed(2)).toLocaleString('en-US'); }
+  function show(f, anim) {
+    var prev = cur; cur = f;
+    board.querySelectorAll('.of-p').forEach(function (n) { n.remove(); });
+    // with a jacket the middle column moves right and the jacket takes the left third
+    var dx = f.outer ? 5 : 0;
+    ['hat', 'top', 'bottom', 'shoes', 'outer'].forEach(function (s) { if (!f[s]) return; var b = BOX[s].slice(); if (s === 'outer') { if (f.outer) b = [1.5, 14.5, 29, 44]; } else b[0] += dx; piece(f[s], b, s, anim && prev[s] !== f[s]); });
+    var slots = (f.outer ? [] : SIDE.l).concat(SIDE.r.map(function (b) { return f.outer ? [80, b[1], 18.5, b[3]] : b; }));
+    (f.x || []).forEach(function (r, i) { if (slots[i]) piece(r, slots[i], 'x', anim && (prev.x || []).indexOf(r) < 0); });
+    var sc = score(list(f)), ps = list(f).filter(Boolean);
+    root.querySelector('[data-of-sc]').innerHTML = '<b>' + Math.round(sc.v) + '</b><span>' + sc.kind + '</span>';
+    root.querySelector('[data-of-sc]').title = 'colour match, 0-100; shuffle shows ' + THRESH + ' and up';
+    // swatches: the outfit's colours by area
+    var sw = [];
+    ps.forEach(function (p) { var w = p.s === 'top' && f.outer ? .18 : PW[p.s]; p.a.cl.forEach(function (o) { var hit = sw.filter(function (q) { return de(q.c, o.c) < 0.06; })[0]; if (hit) hit.w += w * o.w; else sw.push({ c: o.c, x: o.x, w: w * o.w }); }); });
+    sw.sort(function (a, b) { return b.w - a.w; }); sw = sw.slice(0, 7);
+    var tw = sw.reduce(function (t, o) { return t + o.w; }, 0);
+    root.querySelector('[data-of-sw]').innerHTML = sw.map(function (o) { return '<i style="flex:' + (o.w / tw).toFixed(3) + ';background:' + o.x + '" title="' + o.x + '"></i>'; }).join('');
+    var lab = { harmony: 'hue', palette: 'palette', neutral: 'neutral', value: 'contrast', match: 'match', balance: 'balance' };
+    root.querySelector('[data-of-rl]').innerHTML = Object.keys(lab).map(function (k) { return '<span title="' + lab[k] + ' ' + Math.round(sc.parts[k] * 100) + '"><i style="--v:' + Math.round(sc.parts[k] * 100) + '%"></i>' + lab[k] + '</span>'; }).join('');
+    var tot = 0, miss = false, order = [f.hat, f.outer, f.top, f.bottom, f.shoes].concat(f.x || []).filter(Boolean);
+    root.querySelector('[data-of-ls]').innerHTML = order.map(function (r) {
+      if (r.p) tot += r.p; else miss = true;
+      var pr = r.p ? money(r.p) : r.pt || '';
+      return '<li><a href="' + r.u + '" target="_blank" rel="noopener"><b>' + r.b + '</b>' + r.n + '</a>' + (pr ? '<em>' + pr + '</em>' : '') + '</li>';
+    }).join('') + '<li class="of-tot"><em>' + money(tot) + (miss ? '+' : '') + '</em></li>';
+    if (ac.classList.contains('is-of')) history.replaceState(null, '', '#outfits:' + order.map(function (r) { return r.id; }).join(','));
+  }
+  go.addEventListener('click', shuffle);
+  board.addEventListener('click', function (e) {
+    var b = e.target.closest('.of-lk'); if (!b) return; e.preventDefault(); e.stopPropagation();
+    var t = b.dataset.lk; lock[t] = !lock[t]; board.querySelectorAll('.of-lk[data-lk="' + t + '"]').forEach(function (x) { x.setAttribute('aria-pressed', lock[t] ? 'true' : 'false'); });
+  });
+  board.addEventListener('touchstart', function () { board.classList.add('is-touch'); }, { passive: true, once: true });
+  root.querySelectorAll('[data-of-opt]').forEach(function (b) {
+    b.addEventListener('click', function () { var k = b.dataset.ofOpt; opt[k] = !opt[k]; b.setAttribute('aria-pressed', opt[k] ? 'true' : 'false'); shuffle(); });
+  });
+  if (/^#outfits/.test(location.hash)) openTab('outfits', false);
+  window.addEventListener('hashchange', function () { if (/^#outfits/.test(location.hash) && !ac.classList.contains('is-of')) openTab('outfits', false); });
+})();
+</script>
+{{- end }}
