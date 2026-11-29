@@ -292,6 +292,7 @@
      photo's edges (a sleeve that hangs past the hem, a pair of legs off centre). ax = the body's axis (the run of cloth through
      the middle, low on the piece), top / bot = where the cloth starts and ends on that axis (the neckline, the hem), pinch = the
      narrowest row under a hood (the neck), waist = the middle of the first rows, legs = the middle of each run at the hem ---- */
+  var NP = 48;
   function shape(d, w, h, x0, y0, x1, y1) {
     var bw = x1 - x0 + 1, bh = y1 - y0 + 1, on = function (x, y) { return d[(y * w + x) * 4 + 3] > 24; };
     function runs(y) { var out = [], a = -1; for (var x = x0; x <= x1 + 1; x++) { var o = x <= x1 && on(x, y); if (o && a < 0) a = x; if (!o && a >= 0) { if (x - a >= Math.max(2, bw * 0.04)) out.push([a, x - 1]); a = -1; } } return out; }
@@ -305,7 +306,16 @@
     for (y = hw; y <= row(0.5); y++) { var sp = span(y); if (sp && (!pin || sp < pin[0])) pin = [sp, y]; }
     var wr = mid(row(0.03)) || body, lg = runs(row(0.95)).map(function (q) { return ((q[0] + q[1]) / 2 + .5 - x0) / bw; });
     var wc = ((wr[0] + wr[1]) / 2 + .5 - x0) / bw; if (Math.abs(wc - .5) > .15) { wc = .5; lg = []; }   // a piece shot at an angle: its middle
-    return { ax: (ax + .5 - x0) / bw, bw: (body[1] - body[0] + 1) / bw, top: (t - y0) / bh, bot: (b + 1 - y0) / bh, pinch: pin ? (pin[1] - y0) / bh : 0, waist: wc, legs: lg };
+    // the outline from each side, NP bands a side (fractions of the box; null = an empty band): layout() uses them to set pieces
+    // against each other without one covering another
+    var pf = { t: [], b: [], l: [], r: [] }, i, x;
+    for (i = 0; i < NP; i++) { pf.t.push(null); pf.b.push(null); pf.l.push(null); pf.r.push(null); }
+    for (y = y0; y <= y1; y++) for (x = x0; x <= x1; x++) if (on(x, y)) {
+      var ci = Math.min(NP - 1, Math.floor((x - x0) * NP / bw)), ri = Math.min(NP - 1, Math.floor((y - y0) * NP / bh)), fy = (y - y0) / bh, fx = (x - x0) / bw;
+      if (pf.t[ci] === null || fy < pf.t[ci]) pf.t[ci] = fy; if (pf.b[ci] === null || fy + 1 / bh > pf.b[ci]) pf.b[ci] = fy + 1 / bh;
+      if (pf.l[ri] === null || fx < pf.l[ri]) pf.l[ri] = fx; if (pf.r[ri] === null || fx + 1 / bw > pf.r[ri]) pf.r[ri] = fx + 1 / bw;
+    }
+    return { p: pf, ax: (ax + .5 - x0) / bw, bw: (body[1] - body[0] + 1) / bw, top: (t - y0) / bh, bot: (b + 1 - y0) / bh, pinch: pin ? (pin[1] - y0) / bh : 0, waist: wc, legs: lg };
   }
 
   /* ---- score ---- */
@@ -522,22 +532,38 @@
     var hat = f.hat ? sized(f.hat) : null, tg = top.a.geo, bg = f.bottom.a.geo;
     if (hat) y = hat[1] + (hood ? 2 : 7);   // a cap rides a head's height over a collar, close over a hood
     var T = at(top, tg.ax, 0, y), hem = T.y + T.h * tg.bot;
-    // the waistband goes under the hem (a hand's width), centred on the torso
-    var B = at(f.bottom, bg.waist, 0, hem - Math.min(8, T.h * 0.1));
-    // shoes under the legs: the middle of the hems, their soles a little below them
-    var lg = bg.legs.length ? bg.legs : [0.5], lc = B.x + B.w * (lg[0] + lg[lg.length - 1]) / 2;
-    var sd = sized(f.shoes), toe = f.shoes.a.toe || 1, foot = B.y + B.h, sy0 = foot - Math.min(sd[1] * (PAIR[f.shoes.id] === 'top' ? 0.3 : 0.38), 8);
-    if (PAIR[f.shoes.id]) put(f.shoes, lc, sy0);
-    else if (lg.length > 1) {   // one shoe in profile: one under each leg, its collar (a boot's shaft) up inside the pants, the foot showing
-      [lg[0], lg[lg.length - 1]].forEach(function (c) { put(f.shoes, B.x + B.w * c + toe * sd[0] * 0.18, foot - sd[1] + Math.min(10, sd[1] * 0.8)).under = 1; });
-    } else {   // no two legs to stand in (a skirt, a closed pair): a pair the way a store shoots one, the far shoe a step back and up
-      var dx = sd[0] * 0.2;
-      put(f.shoes, lc + toe * dx, sy0 - sd[1] * 0.14).far = 1;
-      put(f.shoes, lc - toe * dx, sy0);
+    // every garment and shoe shows whole (Noah, Nov 29): pieces are set against each other's outlines, never over one another;
+    // only a worn bag or necklace may cover cloth
+    function pv(o, k, v) { return o.r.a.geo.p[k][Math.min(NP - 1, Math.max(0, Math.floor(v * NP)))]; }
+    function under(hi, lo, gap) {   // the highest y that keeps lo clear below hi
+      var need = null, x1 = Math.min(hi.x + hi.w, lo.x + lo.w);
+      for (var x = Math.max(hi.x, lo.x); x <= x1; x += 0.4) { var a = pv(hi, 'b', (x - hi.x) / hi.w), c = pv(lo, 't', (x - lo.x) / lo.w); if (a === null || c === null) continue; var v = hi.y + hi.h * a - lo.h * c; if (need === null || v > need) need = v; }
+      return need === null ? null : need + gap;
     }
+    function beside(lf, rt, gap) {   // how far right rt's left edge must be to clear lf (lf.x taken as 0)
+      var need = null, y1 = Math.min(lf.y + lf.h, rt.y + rt.h);
+      for (var yy = Math.max(lf.y, rt.y); yy <= y1; yy += 0.4) { var a = pv(lf, 'r', (yy - lf.y) / lf.h), c = pv(rt, 'l', (yy - rt.y) / rt.h); if (a === null || c === null) continue; var v = lf.w * a - rt.w * c; if (need === null || v > need) need = v; }
+      return need === null ? null : need + gap;
+    }
+    // the waistband right under the hem, centred on the torso
+    var B = at(f.bottom, bg.waist, 0, hem), by0 = under(T, B, 1); B.y = by0 === null ? T.y + T.h + 1 : by0;
+    // shoes right under the hems
+    var lg = bg.legs.length ? bg.legs : [0.5], lc = B.x + B.w * (lg[0] + lg[lg.length - 1]) / 2;
+    var sd = sized(f.shoes), foot = B.y + B.h, SH = [];
+    if (PAIR[f.shoes.id]) SH.push(put(f.shoes, lc, foot));
+    else {   // one shoe in profile: one under each leg, moved apart until both show whole
+      var s1 = put(f.shoes, 0, foot), s2 = put(f.shoes, 0, foot), gap = Math.max(beside(s1, s2, 1.5) || sd[0] + 1.5, lg.length > 1 ? B.w * (lg[lg.length - 1] - lg[0]) : 0);
+      s1.x = lc - (gap + sd[0]) / 2; s2.x = s1.x + gap; SH = [s1, s2];
+    }
+    var sy = Math.max.apply(null, SH.map(function (o) { var v = under(B, o, 1); return v === null ? foot + 1 : v; }));
+    SH.forEach(function (o) { o.y = sy; });
     if (hat) put(f.hat, 0, 0);
     var O = f.outer ? put(f.outer, 0, T.y - 2) : null;
-    if (O) O.x = T.x - O.w * 0.88;   // beside the top, only its edge tucked behind (Noah, Nov 29: the jacket has to show)
+    if (O) {   // the jacket beside the outfit, clear of every piece (Noah, Nov 29: the jacket has to show)
+      var ox = null;
+      P.forEach(function (o) { if (o === O) return; var v = beside(O, o, 2); if (v !== null && (ox === null || o.x - v < ox)) ox = o.x - v; });
+      O.x = ox === null ? T.x - O.w - 2 : ox;
+    }
     // accessories: beside the top, right first, the left too when there is no jacket
     // the neck: a hood sits above it, a crew or a collar at the top edge
     var nk = T.y + T.h * (hood && tg.pinch ? tg.pinch : tg.top);
@@ -547,14 +573,16 @@
       o.on = 1; return false;
     }), L = [], R = [];
     xs.forEach(function (r, i) { (!O && i % 2 ? L : R).push(r); });
-    var right = Math.max(T.x + T.w, B.x + B.w) + 6, left = Math.min(T.x, B.x) - 6;
+    var G = P.filter(function (o) { return !o.on; });
     [[R, 1], [L, -1]].forEach(function (c) {
-      var yy = T.y + 4;
+      // the column stands clear of every piece it runs beside
+      var yy = T.y + 4, end = yy + c[0].reduce(function (a, r) { return a + sized(r)[1] + 6; }, 0), right = -1e9, left = 1e9;
+      G.forEach(function (o) { if (o.y < end && o.y + o.h > yy) { right = Math.max(right, o.x + o.w + 6); left = Math.min(left, o.x - 6); } });
       c[0].forEach(function (r) { var d = sized(r), o = put(r, c[1] > 0 ? right + d[0] / 2 : left - d[0] / 2, yy); yy += o.h + 6; });
     });
-    // draw order: jacket, pants, top, shoes, hat, accessories
+    // draw order: jacket, pants, top, shoes, hat, accessories (nothing overlaps but the worn pieces, which go on top)
     var rank = { outer: 0, bottom: 1, top: 2, shoes: 3, hat: 4, acc: 5, jew: 5 };
-    var z = function (o) { return o.on ? 2.5 : o.under ? 0.5 : rank[o.r.s] - (o.far ? .1 : 0); };
+    var z = function (o) { return o.on ? 6 : rank[o.r.s]; };
     P.sort(function (a, b) { return z(a) - z(b); });   // worn pieces over the top
     // onto a 4:5 board, centred, 4% margin
     var x0 = Math.min.apply(null, P.map(function (o) { return o.x; })), x1 = Math.max.apply(null, P.map(function (o) { return o.x + o.w; }));
