@@ -30,7 +30,7 @@
   {{- $img := cond (hasPrefix .img "http") .img (printf "/img/arkcatalog/%s" .img) }}
   {{- $nm := printf "%s %s" (.brand | default "") .name | strings.TrimSpace }}
   {{- $pos := cond (isset . "r") (printf "grid-row:%v/span %v;grid-column:%v/span %v" .r (.h | default 2) .c (.w | default 2)) (printf "grid-row:span %v;grid-column:span %v" (.h | default 2) (.w | default 2)) }}
-    <a class="ac-t" style="{{ $pos | safeCSS }}" href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async"><span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ .name }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ if .resale }}<span class="ac-pr">resale</span>{{ end }}{{ end }}</span></a>
+    <a class="ac-t" style="{{ $pos | safeCSS }}" href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async"><span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ .name }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ if .tbd }}<span class="ac-pr">TBD</span>{{ end }}{{ end }}</span></a>
   {{- end }}
   </div>
   {{- else }}

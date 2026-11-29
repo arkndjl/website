@@ -1,7 +1,12 @@
 {
- "about": "ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, price / was = store price and the price before a sale (resale = 1: an unchecked resale price), grp = shelf (wave-N, wish-list), o = catalog order; r / c = grid row / column (1-based, 6 columns), w x h = span in cells.",
+ "about": "ARKCATALOG: one row a piece, written by scripts/arkcatalog.py from the wardrobe catalog (do not hand-edit). img = file in static/img/arkcatalog/, name, brand, cat (clothes, shoes, accessories, products, other), u = link, d = date added, price / was = store price and the price before a sale (tbd = 1: price not checked yet), grp = shelf (wave-N, wish-list), o = catalog order; r / c = grid row / column (1-based, 6 columns), w x h = span in cells.",
  "asof": "2026-11-29",
  "groups": [
+  {
+   "id": "wave-6",
+   "t": "wave 6",
+   "n": 5
+  },
   {
    "id": "wave-5",
    "t": "wave 5",
@@ -356,7 +361,7 @@
    "d": "2026-11-29",
    "type": "bottom",
    "price": null,
-   "resale": 1,
+   "tbd": 1,
    "o": 18,
    "w": 2,
    "h": 3,
@@ -409,7 +414,7 @@
    "d": "2026-11-29",
    "type": "top",
    "price": null,
-   "resale": 1,
+   "tbd": 1,
    "o": 21,
    "w": 4,
    "h": 3,
@@ -434,6 +439,93 @@
    "c": 1
   },
   {
+   "id": "W6-05",
+   "grp": "wave-6",
+   "img": "47-mets-city-connect-big-ups-headline-hood-grey.webp",
+   "name": "Mets City Connect Big Ups Headline Hood, grey",
+   "brand": "'47",
+   "cat": "clothes",
+   "u": "https://www.47brand.com/products/new-york-mets-city-connect-big-ups-headline-hood-m",
+   "d": "2026-11-29",
+   "type": "top",
+   "price": 80,
+   "o": 23,
+   "w": 3,
+   "h": 3,
+   "r": 29,
+   "c": 1
+  },
+  {
+   "id": "W6-06",
+   "grp": "wave-6",
+   "img": "nike-mets-city-connect-authentic-jersey.webp",
+   "name": "Mets City Connect Authentic Jersey",
+   "brand": "NIKE",
+   "cat": "clothes",
+   "u": "https://www.nike.com/t/new-york-mets-city-connect-mens-authentic-jersey-lqwhX20P",
+   "d": "2026-11-29",
+   "type": "top",
+   "price": null,
+   "tbd": 1,
+   "o": 24,
+   "w": 3,
+   "h": 2,
+   "r": 29,
+   "c": 4
+  },
+  {
+   "id": "W6-12",
+   "grp": "wave-6",
+   "img": "saint-laurent-nylon-nuxx-body-belt-bag-black-pre-owned.webp",
+   "name": "Nylon Nuxx Body Belt Bag, black (pre-owned)",
+   "brand": "SAINT LAURENT",
+   "cat": "accessories",
+   "u": "https://www.fashionphile.com/products/saint-laurent-nylon-logo-nuxx-body-belt-bag-black-1879200",
+   "d": "2026-11-29",
+   "type": "acc",
+   "price": null,
+   "tbd": 1,
+   "o": 25,
+   "w": 3,
+   "h": 2,
+   "r": 31,
+   "c": 4
+  },
+  {
+   "id": "W6-14",
+   "grp": "wave-6",
+   "img": "kith-for-the-knicks-shearling-slippers-kindling.webp",
+   "name": "for the Knicks Shearling Slippers, Kindling",
+   "brand": "KITH",
+   "cat": "shoes",
+   "u": "https://kith.com/products/khma330070-211",
+   "d": "2026-11-29",
+   "type": "shoes",
+   "price": 95,
+   "o": 26,
+   "w": 3,
+   "h": 2,
+   "r": 32,
+   "c": 1
+  },
+  {
+   "id": "W6-15",
+   "grp": "wave-6",
+   "img": "awake-ny-x-jordan-track-pants-navy.webp",
+   "name": "Track Pants, navy",
+   "brand": "AWAKE NY x JORDAN",
+   "cat": "clothes",
+   "u": "https://awakenewyork.com/products/awake-ny-x-jordan-mens-track-pants",
+   "d": "2026-11-29",
+   "type": "bottom",
+   "price": 90,
+   "o": 27,
+   "w": 3,
+   "h": 3,
+   "r": 33,
+   "c": 4
+  },
+  {
    "id": "X-03",
    "grp": "wish-list",
    "img": "the-strokes-new-york-coaches-jacket.webp",
@@ -444,10 +536,10 @@
    "d": "2026-11-29",
    "type": "outer",
    "price": 100,
-   "o": 23,
+   "o": 28,
    "w": 3,
    "h": 3,
-   "r": 29,
+   "r": 34,
    "c": 1
   },
   {
@@ -462,10 +554,10 @@
    "type": "shoes",
    "price": 90,
    "was": 179.99,
-   "o": 24,
+   "o": 29,
    "w": 3,
    "h": 2,
-   "r": 29,
+   "r": 36,
    "c": 4
   },
   {
@@ -479,11 +571,11 @@
    "d": "2026-11-29",
    "type": "top",
    "price": 50,
-   "o": 25,
+   "o": 30,
    "w": 3,
    "h": 2,
-   "r": 31,
-   "c": 4
+   "r": 37,
+   "c": 1
   },
   {
    "id": "X-07",
@@ -496,11 +588,11 @@
    "d": "2026-11-29",
    "type": "top",
    "price": 40,
-   "o": 26,
+   "o": 31,
    "w": 3,
    "h": 2,
-   "r": 32,
-   "c": 1
+   "r": 38,
+   "c": 4
   },
   {
    "id": "X-08",
@@ -513,11 +605,11 @@
    "d": "2026-11-29",
    "type": "top",
    "price": 39,
-   "o": 27,
+   "o": 32,
    "w": 3,
    "h": 2,
-   "r": 33,
-   "c": 4
+   "r": 39,
+   "c": 1
   },
   {
    "id": "X-11",
@@ -530,11 +622,11 @@
    "d": "2026-11-29",
    "type": "top",
    "price": 29.4,
-   "o": 28,
+   "o": 33,
    "w": 3,
    "h": 2,
-   "r": 34,
-   "c": 1
+   "r": 40,
+   "c": 4
   },
   {
    "id": "X-12",
@@ -547,11 +639,11 @@
    "d": "2026-11-29",
    "type": "top",
    "price": 26.6,
-   "o": 29,
+   "o": 34,
    "w": 3,
    "h": 3,
-   "r": 35,
-   "c": 4
+   "r": 41,
+   "c": 1
   },
   {
    "id": "X-14",
@@ -564,11 +656,11 @@
    "d": "2026-11-29",
    "type": "acc",
    "price": 11.99,
-   "o": 30,
+   "o": 35,
    "w": 3,
    "h": 2,
-   "r": 36,
-   "c": 1
+   "r": 42,
+   "c": 4
   }
  ]
 }
