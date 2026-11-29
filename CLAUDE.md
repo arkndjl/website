@@ -88,7 +88,8 @@
   OPEN list and clear acrylic in CLEAR only after a look. The tiles keep each piece clear of the caption and the small NEW tag.
 - SHUFFLE tab (was OUTFITS; Noah, Nov 29): `layouts/shortcodes/arkndjlfits.html`, after `arkndjlcatalog` in content/arkndjl-catalog.md; `#shuffle`
   opens it (old `#outfits:<ids>` links too). *OUTFITS (`#outfits`) is every outfit Noah starred (a star beside check / X, his key only; `fitstars` in worker/site.js, a star on an unrated outfit
-  also records his check), newest first, each card opening in SHUFFLE. Check / X counts are public; the page refetches /api/fits each minute. The browser reads each wearable cutout's colours (OKLab k-means) and scores outfits on colour rules (hue harmony,
+  also records his check), newest first, each card opening in SHUFFLE. Check / X counts are public; the page refetches /api/fits each minute. Visitors (no key) get an outfit Noah
+  checked seven shuffles in ten (`noahPick`) until they have seen or rated them all. The browser reads each wearable cutout's colours (OKLab k-means) and scores outfits on colour rules (hue harmony,
   palette size, neutral anchor, value contrast, near misses such as black on navy, saturation balance, echo); shuffle shows only
   82 and up (`THRESH`). A rule set, not a fitted model (no labels to test on). Never edits data/arkcatalog.json.
 - Outfit ratings (Noah, Nov 29): a check and an X for everyone (`/api/fits` in worker/site.js; visitors one vote an outfit, 300 a day
