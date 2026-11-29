@@ -1510,6 +1510,23 @@
    "run_hint": "LINE=moved python3 scripts/research/pro_builder_nov28/replace.py nba"
   },
   {
+   "key": "builder_old_nfl",
+   "t": "Pro team builder: players 34 and over called Let walk / Trade in place of the read (NFL; Calais Campbell, 40, read Extend)",
+   "sp": [
+    "NFL",
+    "NHL"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Nov 29: on 94 NFL rows 34 and over, 28% beat the line; the read was right 61.7%, calling all of them Let walk / Trade 72.3%, t 1.73, 4 of 5 seasons (NHL t .64, NBA t -1.21)",
+   "after": "nfl:champ:2027",
+   "lag": 30,
+   "trigger": "the 2026 season in the NFL payroll panel (more rows 34 and over with three seasons seen)",
+   "gate": "old_ages.py: the 34+ rule beats the read on those rows, paired t >= 2 and most seasons",
+   "run_hint": "python3 scripts/research/pro_builder_nov28/old_ages.py"
+  },
+  {
    "key": "builder_future_score",
    "t": "Pro team builder: future score (age curve times stay rate on every player, summed) against win share over the next three seasons",
    "sp": [
