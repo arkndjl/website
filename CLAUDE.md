@@ -112,7 +112,7 @@
   `window.__arkOutfit` in arkndjlfits.html), kept minimal (Noah): black frame, the outfit scaled to fill the stage, a teal italic #n
   beside each piece (no box), a key of brand over "#n :: short name" (no price, no link), the ST. CLAIRE logo as big as the key allows, ST. CLAIRE in the
   banner lettering on the title bar (`static/img/px/stclaire-wordmark.png`, from the banner's `word.py`), the site glyph before the link, and "NOAH DENGLER ;;; @ARKNDJL". On *OUTFITS each
-  card has his star (key only): unstarring takes it out of *OUTFITS and keeps his check; it stays dimmed until the list is drawn again.
+  card's small GFX button and his star (key only) sit in its bottom bar, never over the outfit: unstarring takes it out of *OUTFITS and keeps his check; it stays dimmed until the list is drawn again.
 - Outfit layout (Noah, Nov 29): one layout for SHUFFLE, *OUTFITS and the card (`layout()` / `cm()` in arkndjlfits.html), at true size:
   each kind has a real measure (top length, pants length, shoe length, cap width) and pieces line up on the garment, not the photo's
   edges (`shape()` in `read()`: the torso's axis, neckline, hem, the neck under a hood, the waistband, each leg's hem). Worn order down
