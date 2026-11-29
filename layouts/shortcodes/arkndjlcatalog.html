@@ -52,13 +52,19 @@
 .ac-f button[aria-pressed="true"],.ac-f select.on{color:#07060b;background:#c8c7ff;border-color:#c8c7ff}
 .ac-f [data-ac-reset]{margin-left:auto;color:#5d5378}
 .ac-f [data-ac-reset][hidden]{display:none}
+/* collapsed by default: search stays, the filter rows open from "filters" (Noah, Nov 29) */
+.ac-f:not(.is-open) .ac-f__r{display:none}
+.ac-f .ac-f__t{align-self:stretch;display:inline-flex;align-items:center;gap:6px}
+.ac-f .ac-f__t::after{content:"";width:0;height:0;border:4px solid transparent;border-top-color:currentColor;margin-top:4px}
+.ac-f.is-open .ac-f__t::after{border-top-color:transparent;border-bottom-color:currentColor;margin:0 0 4px}
+.ac-f .ac-f__t.on{color:#07060b;background:var(--ac-a);border-color:var(--ac-a)}
 .ac-g.is-f .ac-t{grid-row:auto/span 2!important;grid-column:auto/span 2!important}
 .ac-t.is-cut{display:none}
 .ac-none{display:none;padding:2rem 0;text-align:center;color:#5d5378}
 .ac-g.is-f:not(:has(.ac-t:not(.is-cut)))+.ac-none{display:block}
 .ac-empty{min-height:220px;border:2px dashed var(--ac-line)}
 @media (max-width:900px){.ac-g{grid-auto-rows:110px;gap:8px}}
-@media (max-width:640px){.ac-f{padding:8px}.ac-f__r>i{min-width:0}.ac-g.is-f .ac-t{grid-column:auto/span 1!important}.ac-nm{font-size:12px}.ac-nm b{font-size:10px}.ac-pr{font-size:13px}.ac{padding:6px}.ac-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}.ac-t{grid-column:auto/span 1!important;grid-row:auto/span 2!important}}
+@media (max-width:640px){.ac-f{padding:8px}.ac-f__of{display:none}.ac-f__r>i{min-width:0}.ac-g.is-f .ac-t{grid-column:auto/span 1!important}.ac-nm{font-size:12px}.ac-nm b{font-size:10px}.ac-pr{font-size:13px}.ac{padding:6px}.ac-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}.ac-t{grid-column:auto/span 1!important;grid-row:auto/span 2!important}}
 @media (prefers-reduced-motion:reduce){.ac-t{transition:none}}
 </style>
 <div class="ac">
@@ -66,7 +72,7 @@
   <img class="ac-hero" src="/img/px/catalogue-hero.png" alt="" width="432" height="144" decoding="async">
   {{- if $rows }}
   <div class="ac-f" role="search" aria-label="filter the catalogue" data-ac-f>
-    <div class="ac-f__q"><input type="search" placeholder="search" aria-label="search brand or piece" data-ac-q autocomplete="off"><span class="ac-f__n"><span data-ac-n>{{ len $rows }}</span>&nbsp;/&nbsp;{{ len $rows }}</span></div>
+    <div class="ac-f__q"><input type="search" placeholder="search" aria-label="search brand or piece" data-ac-q autocomplete="off"><button type="button" class="ac-f__t" aria-expanded="false" data-ac-t>filters</button><span class="ac-f__n"><span data-ac-n>{{ len $rows }}</span><span class="ac-f__of">&nbsp;/&nbsp;{{ len $rows }}</span></span></div>
     {{- if gt (len $tord) 1 }}
     <div class="ac-f__r" data-ac-k="type"><i>type</i><button type="button" aria-pressed="true" data-v="">all</button>{{ range $tord }}<button type="button" aria-pressed="false" data-v="{{ . }}">{{ index $TL . | default . }}</button>{{ end }}</div>
     {{- end }}
@@ -101,6 +107,8 @@
 (function () {
   var f = document.querySelector('[data-ac-f]'); if (!f) return;
   var g = document.querySelector('.ac-g'), tiles = [].slice.call(g.children), n = f.querySelector('[data-ac-n]'), q = f.querySelector('[data-ac-q]');
+  var tg = f.querySelector('[data-ac-t]');
+  tg.addEventListener('click', function () { var o = f.classList.toggle('is-open'); tg.setAttribute('aria-expanded', o ? 'true' : 'false'); });
   var sort = f.querySelector('[data-ac-sort]'), reset = f.querySelector('[data-ac-reset]'), st = { type: '', pr: '', sale: '' };
   function apply() {
     var s = (q.value || '').trim().toLowerCase(), sel = {}, k = 0, on = !!s || !!sort.value;
@@ -122,6 +130,7 @@
     });
     order.forEach(function (t) { g.appendChild(t); });
     g.classList.toggle('is-f', on); reset.hidden = !on; n.textContent = k;
+    tg.classList.toggle('on', on && !!(sort.value || st.type || st.pr || st.sale || sel.b || sel.g));
   }
   f.querySelectorAll('[data-ac-k]').forEach(function (row) {
     row.addEventListener('click', function (e) {
