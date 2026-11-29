@@ -1,9 +1,9 @@
 {
 "asof":"2026-11-29",
-"n":122,
+"n":123,
 "count":{
 "watching":1,
-"waiting":117,
+"waiting":118,
 "shipped":4
 },
 "next":[
@@ -632,6 +632,23 @@
 "gate":"walk-forward",
 "due":"2027-03-15",
 "est":1,
+"state":"waiting"
+},
+{
+"key":"builder_old_nfl",
+"t":"Pro team builder: players 34 and over called Let walk / Trade in place of the read (NFL; Calais Campbell, 40, read Extend)",
+"sp":[
+"NFL",
+"NHL"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 29: on 94 NFL rows 34 and over, 28% beat the line; the read was right 61.7%, calling all of them Let walk / Trade 72.3%, t 1.73, 4 of 5 seasons (NHL t .64, NBA t -1.21)",
+"trigger":"the 2026 season in the NFL payroll panel (more rows 34 and over with three seasons seen)",
+"gate":"old_ages.py: the 34+ rule beats the read on those rows, paired t >= 2 and most seasons",
+"due":"2027-03-16",
+"est":0,
 "state":"waiting"
 },
 {
