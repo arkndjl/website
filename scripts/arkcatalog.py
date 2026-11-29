@@ -21,11 +21,11 @@ OUT = os.path.join(ROOT, 'data', 'arkcatalog.json')
 IMG = os.path.join(ROOT, 'static', 'img', 'arkcatalog')
 SRC = '/mnt/project-files/wardrobe/catalog.json'
 
-CAT = {'shoes': 'shoes', 'cap': 'accessories', 'hat': 'accessories', 'sleeves': 'accessories', 'ring': 'accessories', 'necklace': 'accessories', 'bag': 'accessories', 'belt': 'accessories', 'wallet': 'accessories', 'small': 'accessories', 'slippers': 'shoes', 'slides': 'shoes', 'sunglasses': 'accessories', 'pendant': 'accessories', 'bracelet': 'accessories', 'earrings': 'accessories',
+CAT = {'shoes': 'shoes', 'cap': 'accessories', 'hat': 'accessories', 'sleeves': 'accessories', 'ring': 'accessories', 'necklace': 'accessories', 'bag': 'accessories', 'belt': 'accessories', 'wallet': 'accessories', 'small': 'accessories', 'slippers': 'shoes', 'slides': 'shoes', 'sunglasses': 'accessories', 'pendant': 'accessories', 'bracelet': 'accessories', 'earrings': 'accessories', 'watch': 'accessories',
        'cologne': 'products', 'fragrance': 'products', 'tech': 'products', 'decor': 'other', 'furniture': 'other', 'lamp': 'other', 'music': 'products'}   # page categories; the rest are clothes
 TYPE = {'tee': 'top', 'longsleeve': 'top', 'jersey': 'top', 'shirt': 'top', 'hoodie': 'top', 'sweater': 'top', 'jacket': 'outer', 'coat': 'outer',
         'pants': 'bottom', 'shorts': 'bottom', 'sweatpants': 'bottom', 'jeans': 'bottom', 'shoes': 'shoes', 'cap': 'cap', 'hat': 'cap',
-        'ring': 'jewelry', 'necklace': 'jewelry', 'bracelet': 'jewelry', 'pendant': 'jewelry', 'earrings': 'jewelry', 'cologne': 'fragrance', 'fragrance': 'fragrance',
+        'ring': 'jewelry', 'necklace': 'jewelry', 'bracelet': 'jewelry', 'pendant': 'jewelry', 'earrings': 'jewelry', 'watch': 'jewelry', 'cologne': 'fragrance', 'fragrance': 'fragrance',
         'tech': 'tech', 'decor': 'home', 'furniture': 'home', 'lamp': 'home', 'music': 'music'}
 
 
@@ -82,7 +82,7 @@ VAR = {'jacket': [(3, 3), (4, 3), (3, 2), (4, 2)], 'hoodie': [(3, 3), (4, 3), (3
        'jeans': [(2, 3), (2, 4), (3, 3)], 'bag': [(3, 2), (4, 2), (2, 2), (2, 3)],
        'small': [(2, 2), (2, 3), (3, 2)],
        'necklace': [(2, 3), (2, 4)], 'bracelet': [(3, 2), (2, 2)], 'tech': [(2, 2), (3, 2), (2, 3)],
-       'decor': [(3, 2), (4, 2), (3, 3)], 'furniture': [(3, 2), (4, 2), (3, 3)], 'cologne': [(2, 3), (2, 2)], 'lamp': [(2, 3), (2, 4)]}
+       'decor': [(3, 2), (4, 2), (3, 3)], 'furniture': [(3, 2), (4, 2), (3, 3)], 'cologne': [(2, 3), (2, 2)], 'lamp': [(2, 3), (2, 4)], 'sunglasses': [(3, 2), (4, 2)], 'watch': [(2, 3), (2, 2)]}
 DEF = [(2, 2), (3, 2), (2, 3), (3, 3)]
 COLS = 6
 
