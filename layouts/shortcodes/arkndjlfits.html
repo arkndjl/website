@@ -137,6 +137,8 @@
 .of-ch button:hover{color:#f4f2ff;border-color:#4a3b6b}
 .of-ch button[aria-pressed="true"]{color:#07060b;background:#c8c7ff;border-color:#c8c7ff}
 .of-b{position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000;background:#030306 url({{ "img/px/catalogue-glitch.png" | relURL }}) 0 0/256px 160px;image-rendering:pixelated}
+.of-b,.of-sv-b{container-type:inline-size}
+.of-lb{position:absolute;z-index:40;font-style:italic;font-size:clamp(6px,2.3cqw,12px);line-height:1;letter-spacing:.08em;color:#7fffd4;white-space:nowrap;pointer-events:none;image-rendering:auto}
 .of-p{position:absolute;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .of-p canvas{display:block;width:100%;height:100%;image-rendering:auto;transition:transform .12s steps(2)}
 .of-p.is-dk canvas{filter:drop-shadow(0 0 1px rgba(232,230,244,.7)) drop-shadow(0 0 6px rgba(200,199,255,.22))}
@@ -583,6 +585,18 @@
     var bx = r.a.box, W = r.im.naturalWidth * (bx[2] - bx[0]), H = r.im.naturalHeight * (bx[3] - bx[1]), m = cm(r), v = m[1] * (sc || 1);
     return m[0] === 'w' ? [v, v * H / W] : [v * W / H, v];
   }
+  // the kind an accessory beside the outfit is listed under, and the label for one or several of it
+  var LABH = 6, LABW = 2.1;   // a label's height and width a letter, in the layout's cm
+  function kind(r) {
+    var n = (r.n || '').toLowerCase();
+    if (r.s === 'jew') return /bracelet/.test(n) ? 'bracelet' : /earring|stud/.test(n) ? 'earring' : /\bring\b/.test(n) ? 'ring' : /pendant/.test(n) ? 'pendant' : /chain|necklace/.test(n) ? 'chain' : 'watch';
+    return /wallet|card/.test(n) ? 'wallet' : /pouch/.test(n) ? 'pouch' : /\bbelt\b(?! bag)/.test(n) ? 'belt' : /bag|crossbody|cross-body|backpack|fanny|squire|hyco/.test(n) ? 'bag' : 'glasses';
+  }
+  function plural(k, rs) {
+    if (k === 'glasses') return 'GLASSES';
+    var many = rs.length > 1 || (k === 'earring' && /earrings/i.test(rs[0].n || ''));
+    return (many ? (k === 'watch' || k === 'pouch' ? k + 'es' : k + 's') : k).toUpperCase();
+  }
   function layout(f) {
     var P = [], top = f.top, y = 0, hood = /hood/i.test(top.n || '');
     function put(r, cx, ty, sc) { var d = sized(r, sc), o = { r: r, x: cx - d[0] / 2, y: ty, w: d[0], h: d[1] }; P.push(o); return o; }
@@ -639,27 +653,47 @@
       // each further necklace hangs at least a sixth lower than the one before
       var h0 = sized(r)[1], sc = Math.max(1, lastN * 1.17 / h0), o = put(r, 0, ny, sc); lastN = h0 * sc; nn++;
       o.on = 1; o.len = lastN / 20; return false;
-    }), L = [], R = [];
-    xs.forEach(function (r, i) { (!O && i % 2 ? L : R).push(r); });
-    var G = P.filter(function (o) { return !o.on; });
-    [[R, 1], [L, -1]].forEach(function (c) {
+    });
+    // beside the outfit the accessories stand in groups by kind, each under a small label (Noah, Nov 29: "bracelets", "bag", "watch"),
+    // every piece flush on its column's inner edge
+    var groups = [], gi = {};
+    xs.forEach(function (r) { var kd = kind(r); if (!gi[kd]) groups.push(gi[kd] = { k: kd, rs: [] }); gi[kd].rs.push(r); });
+    groups.forEach(function (g) { g.h = LABH + g.rs.reduce(function (a, r) { return a + sized(r)[1] + 4; }, 0) + 5; g.w = Math.max.apply(null, g.rs.map(function (r) { return sized(r)[0]; })); });
+    var cols = [{ sd: 1, gs: [], h: 0 }, { sd: -1, gs: [], h: 0 }];
+    // one column while it is no taller than the outfit; past that the rest goes left (when no jacket stands there)
+    var tall = Math.max.apply(null, P.map(function (o) { return o.y + o.h; })) - T.y;
+    groups.forEach(function (g) { var c = !O && cols[0].gs.length && cols[0].h + g.h > tall && cols[1].h < cols[0].h ? cols[1] : cols[0]; c.gs.push(g); c.h += g.h; });
+    var G = P.filter(function (o) { return !o.on; }), labs = [];
+    cols.forEach(function (c) {
+      if (!c.gs.length) return;
       // the column stands clear of every piece it runs beside
-      var yy = T.y + 4, end = yy + c[0].reduce(function (a, r) { return a + sized(r)[1] + 6; }, 0), right = -1e9, left = 1e9;
-      var gut = nn ? 11 : 6;   // room for the numbers of what is worn on the body
-      G.forEach(function (o) { if (o.y < end && o.y + o.h > yy) { right = Math.max(right, o.x + o.w + gut); left = Math.min(left, o.x - gut); } });
-      c[0].forEach(function (r) { var d = sized(r), o = put(r, c[1] > 0 ? right + d[0] / 2 : left - d[0] / 2, yy); yy += o.h + 6; });
+      var yy = T.y, end = yy + c.h, edge = c.sd > 0 ? -1e9 : 1e9, gut = nn ? 11 : 6;   // room for the numbers of what is worn on the body
+      G.forEach(function (o) { if (o.y < end && o.y + o.h > yy) edge = c.sd > 0 ? Math.max(edge, o.x + o.w + gut) : Math.min(edge, o.x - gut); });
+      var cw = Math.max.apply(null, c.gs.map(function (g) { return g.w; }));
+      c.gs.forEach(function (g) {
+        var word = plural(g.k, g.rs);
+        labs.push({ t: word, x: edge, y: yy, sd: c.sd, w: word.length * LABW });
+        yy += LABH;
+        g.rs.forEach(function (r) { var d = sized(r), o = put(r, c.sd > 0 ? edge + d[0] / 2 : edge - d[0] / 2, yy); o.col = c.sd; o.cx = c.sd > 0 ? edge + cw : edge - cw; yy += o.h + 4; });
+        yy += 5;
+      });
     });
     // draw order: jacket, pants, top, shoes, hat, accessories (nothing overlaps but the worn pieces, which go on top)
     var rank = { outer: 0, bottom: 1, top: 2, shoes: 3, hat: 4, acc: 5, jew: 5 };
     var z = function (o) { return o.on ? 7 - (o.len || 1) : rank[o.r.s]; };
     P.sort(function (a, b) { return z(a) - z(b); });   // worn pieces over the top
     // onto a 4:5 board, centred, 4% margin
-    var x0 = Math.min.apply(null, P.map(function (o) { return o.x; })), x1 = Math.max.apply(null, P.map(function (o) { return o.x + o.w; }));
-    var y0 = Math.min.apply(null, P.map(function (o) { return o.y; })), y1 = Math.max.apply(null, P.map(function (o) { return o.y + o.h; }));
+    var E = P.concat(labs.map(function (l) { return { x: l.sd > 0 ? l.x : l.x - l.w, y: l.y, w: l.w, h: LABH }; }));
+    var x0 = Math.min.apply(null, E.map(function (o) { return o.x; })), x1 = Math.max.apply(null, E.map(function (o) { return o.x + o.w; }));
+    var y0 = Math.min.apply(null, E.map(function (o) { return o.y; })), y1 = Math.max.apply(null, E.map(function (o) { return o.y + o.h; }));
     // k = % of the board's width a cm takes; the board is 1.25 widths tall, so down the page a cm is k / 1.25 % of its height
     var k = Math.min(92 / (x1 - x0), 92 * 1.25 / (y1 - y0)), ox = (100 - k * (x1 - x0)) / 2, oy = (100 - k * (y1 - y0) / 1.25) / 2;
-    return P.map(function (o) { return { r: o.r, m: !!o.m, b: [ox + k * (o.x - x0), oy + k * (o.y - y0) / 1.25, k * o.w, k * o.h / 1.25] }; });
+    var out = P.map(function (o) { return { r: o.r, m: !!o.m, col: o.col || 0, cx: o.col ? ox + k * (o.cx - x0) : 0, b: [ox + k * (o.x - x0), oy + k * (o.y - y0) / 1.25, k * o.w, k * o.h / 1.25] }; });
+    // labels: x = the column's inner edge (%), y = the label's top (%), sd = 1 reads from the edge rightwards, -1 ends on it
+    out.labs = labs.map(function (l) { return { t: l.t, x: ox + k * (l.x - x0), y: oy + k * (l.y - y0) / 1.25, sd: l.sd }; });
+    return out;
   }
+  function labHTML(lay) { return (lay.labs || []).map(function (l) { return '<span class="of-lb" style="top:' + l.y.toFixed(2) + '%;' + (l.sd > 0 ? 'left:' + l.x.toFixed(2) + '%' : 'right:' + (100 - l.x).toFixed(2) + '%') + '">' + l.t + '</span>'; }).join(''); }
   var board = root.querySelector('[data-of-b]'), go = root.querySelector('[data-of-go]');
   function piece(r, box, tag, anim) {
     var a = document.createElement('a'); a.className = 'of-p' + (r.a.dk ? ' is-dk' : '') + (anim ? ' is-in' : ''); a.dataset.s = r.s;
@@ -822,7 +856,7 @@
   window.__arkOutfit = function (k) {
     var f = k ? fitOf(k) : cur; if (!f || !f.top) return Promise.resolve(null);
     return ensure(f).then(function (f) {
-      var lay = layout(f).map(function (o) { return [o.r, o.b, o.m]; });
+      var LY = layout(f), lay = LY.map(function (o) { return [o.r, o.b, o.m, o.col, o.cx]; });
       var key = fkey(f), sc = score(list(f)), t = tally[key] || { y: 0, n: 0 }, tot = 0, miss = false;
       var order = [f.hat, f.outer, f.top, f.bottom, f.shoes].concat(f.x || []).filter(Boolean);
       order.forEach(function (r) { if (r.p) tot += r.p; else miss = true; });
@@ -831,7 +865,7 @@
         k: key, ids: order.map(function (r) { return r.id; }).join(','), star: !!starred[key], score: Math.round(sc.v), kind: sc.kind,
         parts: Object.keys(lab).map(function (q) { return [lab[q], Math.round(sc.parts[q] * 100)]; }),
         sw: swatches(f).map(function (o) { return [o.x, o.w]; }), y: t.y, n: t.n, total: money(tot) + (miss ? '+' : ''),
-        board: lay.filter(function (o) { return o[0].im && o[0].a; }).map(function (o) { return { id: o[0].id, im: o[0].im, crop: o[0].a.box, box: o[1], s: o[0].s, m: o[2] }; }),
+        board: lay.filter(function (o) { return o[0].im && o[0].a; }).map(function (o) { return { id: o[0].id, im: o[0].im, crop: o[0].a.box, box: o[1], s: o[0].s, m: o[2], col: o[3], cx: o[4] }; }), labs: LY.labs,
         pieces: order.map(function (r) { return { id: r.id, b: r.b, n: r.n }; })
       };
     });
@@ -850,8 +884,9 @@
           // the whole image placed so its cutout box lands on the piece's box (the rest of the image is clear)
           var b = o.b, c = o.r.a.box, iw = b[2] / (c[2] - c[0]), ih = b[3] / (c[3] - c[1]);
           if (o.m) c = [1 - c[2], c[1], 1 - c[0], c[3]];   // mirrored: the cutout sits at the other side of the image
-          return '<img src="' + o.r.img + '" alt="" loading="lazy" decoding="async" style="' + (o.m ? 'transform:scaleX(-1);' : '') + 'left:' + (b[0] - c[0] * iw).toFixed(2) + '%;top:' + (b[1] - c[1] * ih).toFixed(2) + '%;width:' + iw.toFixed(2) + '%;height:' + ih.toFixed(2) + '%">';
-        }).join('') + '</div>' +
+          var src = o.r.im && o.r.im.toDataURL ? (o.r.durl || (o.r.durl = o.r.im.toDataURL('image/webp'))) : o.r.img;   // a levelled cutout is a canvas
+          return '<img src="' + src + '" alt="" loading="lazy" decoding="async" style="' + (o.m ? 'transform:scaleX(-1);' : '') + 'left:' + (b[0] - c[0] * iw).toFixed(2) + '%;top:' + (b[1] - c[1] * ih).toFixed(2) + '%;width:' + iw.toFixed(2) + '%;height:' + ih.toFixed(2) + '%">';
+        }).join('') + labHTML(im) + '</div>' +
         '<div class="of-sv-f">' + (x.s != null ? '<b title="colour match when rated">' + Math.round(x.s) + '</b>' : '') + '<span>' + when + '</span>' + tl(x.k) +
         '<button type="button" class="of-sv-k of-sv-g" data-gfx data-gfx-mode="outfit" data-gfx-k="' + x.k + '" aria-label="outfit graphic">GFX</button>' +
         (RKEY ? '<button type="button" class="of-sv-k of-sv-s" data-sv-star aria-pressed="' + (starred[x.k] ? 'true' : 'false') + '" aria-label="star" title="starred: in *OUTFITS"></button>' : '') +
@@ -868,7 +903,8 @@
   function show(f, anim) {
     var prev = cur; cur = f;
     board.querySelectorAll('.of-p').forEach(function (n) { n.remove(); });
-    layout(f).forEach(function (o, i) { var r = o.r, x = r.s === 'acc' || r.s === 'jew'; var a = piece(r, o.b, x ? 'x' : r.s, anim && (x ? (prev.x || []).indexOf(r) < 0 : prev[r.s] !== r)); a.style.zIndex = i + 1; if (o.m) a.classList.add('is-m'); });
+    var LY = layout(f); board.querySelectorAll('.of-lb').forEach(function (n) { n.remove(); }); board.insertAdjacentHTML('beforeend', labHTML(LY));
+    LY.forEach(function (o, i) { var r = o.r, x = r.s === 'acc' || r.s === 'jew'; var a = piece(r, o.b, x ? 'x' : r.s, anim && (x ? (prev.x || []).indexOf(r) < 0 : prev[r.s] !== r)); a.style.zIndex = i + 1; if (o.m) a.classList.add('is-m'); });
     var sc = score(list(f)), ps = list(f).filter(Boolean);
     root.querySelector('[data-of-sc]').innerHTML = '<b>' + Math.round(sc.v) + '</b><span>' + sc.kind + '</span>';
     root.querySelector('[data-of-sc]').title = 'colour match, 0-100; shuffle shows ' + THRESH + ' and up';
