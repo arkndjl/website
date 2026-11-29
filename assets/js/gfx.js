@@ -2842,7 +2842,23 @@
       while (left > 0 && got.some(function (v, i) { return v < want[i]; })) { for (var q = 0; q < want.length && left > 0; q++) if (got[q] < want[q]) { got[q]++; left--; } }
       var rows = []; secs.forEach(function (q, i) { q[1].slice(0, got[i]).forEach(function (r) { rows.push([q[0], r]); }); });
       var imgs = await Promise.all(rows.map(function (x) { return on3Photo(x[1].i, lh > 70 ? 192 : 128); }));
-      var lgs = await Promise.all(rows.map(function (x) { var r = x[1]; return x[0] !== 'LEADS' && r.c && r.c !== team && r.cl ? loadImg(r.cl) : null; }));
+      var lgs = await Promise.all(rows.map(function (x) { var r = x[1]; return r.c && r.c !== team && r.cl ? loadImg(r.cl) : null; }));
+      // where he ended up, right-aligned at xr: this school's logo and a check, the other school's logo and an X, or a beige PENDING chip
+      var MK = { y: ['.......', '......#', '.....##', '#...##.', '##.##..', '.###...', '..#....'], n: ['##...##', '###.###', '.#####.', '..###..', '.#####.', '###.###', '##...##'] };
+      function mark(m, x, cy, sz, col) { var u = Math.max(2, Math.round(sz / 7)), y0 = Math.round(cy - 3.5 * u); g.fillStyle = col; MK[m].forEach(function (ln, i) { for (var j = 0; j < 7; j++) if (ln[j] === '#') g.fillRect(x + j * u, y0 + i * u, u, u); }); return 7 * u; }
+      function outcome(r, k, xr, cy, lz) {
+        var u = Math.max(2, Math.round(lz * 0.55 / 7)), mw = 7 * u, gp = Math.round(lz * 0.2);
+        if (!r.c) {
+          g.save(); g.font = Math.round(lz * 0.6) + 'px ' + FONT; var t = 'PENDING', tw = g.measureText(t).width, cp = Math.round(lz * 0.22), cw0 = tw + 2 * cp, chh = Math.round(lz * 0.82);
+          g.fillStyle = '#e6d5b0'; g.fillRect(xr - cw0, Math.round(cy - chh / 2), cw0, chh); g.fillStyle = C.dark; g.fillText(t, xr - cw0 + cp, cy + 1); g.restore();
+          return cw0;
+        }
+        var here = r.c === team, lg = here ? logo : lgs[k], x = xr - mw;
+        mark(here ? 'y' : 'n', x, cy, mw, here ? C.teal : C.down); x -= gp;
+        if (lg) { x -= lz; drawLogo(g, lg, x, Math.round(cy - lz / 2), lz, lz); }
+        else { g.save(); g.font = Math.round(lz * 0.6) + 'px ' + FONT; var nm = fit(g, r.c, lz * 4); x -= g.measureText(nm).width; g.fillStyle = C.lilac; g.fillText(nm, x, cy + 1); g.restore(); }
+        return xr - x;
+      }
       function head(t, ry, right) {
         g.fillStyle = C.dark; g.fillRect(px, ry, pw, hh0 - 4);
         g.font = '22px ' + FONT; g.fillStyle = C.lilac; g.fillText(t, px + 10, ry + (hh0 - 4) / 2 + 1);
@@ -2855,10 +2871,9 @@
           var fs1 = lh - 8, my = ry + lh / 2 + 1, x1 = px + fs1 + 12;
           faceBox(g, imgs[k], px + 4, ry + 4, fs1, fs1, r.n);
           g.font = '28px ' + FONT; var f1 = String(r.f), w1 = g.measureText(f1).width; g.fillStyle = C.teal; g.fillText(f1, px + pw - 8 - w1, my);
-          var rt = px + pw - 8 - w1 - 14; g.font = '22px ' + FONT;
+          var rt = px + pw - 8 - w1 - 14; rt -= outcome(r, k, rt, my, 28) + 12; g.font = '22px ' + FONT;
           if (kind === 'LEADS') { var t1 = r.r != null ? 'RPM ' + r.r + '%' : r.l != null ? 'ARK ' + r.l + '%' : r.e ? 'EXP ' + r.e[0] + '/' + r.e[1] : ''; g.fillStyle = C.lilac; rt -= g.measureText(t1).width; g.fillText(t1, rt, my); }
           else {
-            if (lgs[k]) { rt -= 28; drawLogo(g, lgs[k], rt, my - 14, 28, 28); rt -= 8; }
             if (kind === 'VISITS') { var t2 = MON[+r.d.slice(5, 7) - 1] + ' ' + (+r.d.slice(8, 10)) + ' ' + (r.k === 'o' ? 'OV' : 'UV'); g.fillStyle = r.d >= today ? C.teal : C.lilac; rt -= g.measureText(t2).width; g.fillText(t2, rt, my); }
           }
           g.font = '22px ' + FONT; var pp = r.p || '', pwd1 = pp ? g.measureText(pp).width + 10 : 0;
@@ -2870,11 +2885,12 @@
         faceBox(g, imgs[k], px + 4, ry + 5, ps, ps, r.n);
         g.font = (big ? 36 : 30) + 'px ' + FONT; var fv = String(r.f), fw = g.measureText(fv).width;
         g.fillStyle = C.teal; g.fillText(fv, px + pw - 8 - fw, ry + lh / 2 + 1);
-        g.font = (big ? 30 : 26) + 'px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, r.n, px + pw - 8 - fw - 20 - tx), tx, l1);
+        var ow = outcome(r, k, px + pw - 8 - fw - 18, ry + lh / 2 + 1, big ? 40 : 32) + 18;
+        g.font = (big ? 30 : 26) + 'px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, r.n, px + pw - 8 - fw - 20 - ow - tx), tx, l1);
         g.font = (big ? 24 : 22) + 'px ' + FONT; g.fillStyle = C.teal; g.fillText(r.p || '', tx, l2);
         var sx = tx + (r.p ? g.measureText(r.p).width + 12 : 0), ss = big ? 17 : 14, sw = 5 * (ss + 2) + 12;
         arkStars(g, r.a || 0, sx, l2, ss, 2, { x: sx - 4, y: l2 - Math.round(ss * 0.8), w: sw + 2, h: Math.round(ss * 1.6), fills: i % 2 ? [C.well, 'rgba(36,26,58,0.35)'] : [C.well] });
-        var rx = sx + sw + 8, rmax = px + pw - 8 - fw - 20, lz = big ? 34 : 28;
+        var rx = sx + sw + 8, rmax = px + pw - 8 - fw - 20 - ow;
         g.font = (big ? 24 : 22) + 'px ' + FONT;
         if (kind === 'LEADS') {
           var tags = [r.e ? 'EXP ' + r.e[0] + '/' + r.e[1] : null, r.r != null ? 'RPM ' + r.r + '%' : null, r.l != null ? 'ARK ' + r.l + '%' : null].filter(Boolean).join(' · ');
@@ -2884,11 +2900,8 @@
         if (kind === 'VISITS') {
           var up = r.d >= today, dd = MON[+r.d.slice(5, 7) - 1] + ' ' + (+r.d.slice(8, 10));
           g.fillStyle = up ? C.teal : C.lilac; g.fillText(dd, rx, l2); rx += g.measureText(dd).width + 12;
-          g.fillStyle = r.k === 'o' ? C.white : C.lilac; g.fillText(r.k === 'o' ? 'OV' : 'UV', rx, l2); rx += g.measureText('OV').width + 14;
+          g.fillStyle = r.k === 'o' ? C.white : C.lilac; g.fillText(r.k === 'o' ? 'OV' : 'UV', rx, l2);
         }
-        // committed elsewhere: his school's logo (its name when there is no logo)
-        if (lgs[k]) drawLogo(g, lgs[k], rx, l2 - lz / 2, lz, lz);
-        else if (r.c && r.c !== team) { g.fillStyle = C.lilac; g.fillText(fit(g, r.c, rmax - rx), rx, l2); }
       }
       var yy = py, k = 0;
       secs.forEach(function (q, i) {
