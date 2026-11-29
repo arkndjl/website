@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-11-29T21:18:53Z",
+ "asof": "2026-11-29T22:52:44Z",
  "recenter": {
-  "2026-11-29": 1.34
+  "2026-11-29": 1.38
  },
  "monitor": {
   "clocks": {
@@ -1830,7 +1830,7 @@
  },
  "model": {
   "asof": "2026-11-29T16:34:58Z",
-  "ageH": 4.7,
+  "ageH": 6.3,
   "stale": false
  },
  "picks": [],
@@ -1845,13 +1845,29 @@
    "away": "Norfolk State",
    "mk": "spread",
    "side": "home",
-   "line": 22.5,
+   "line": 21.5,
    "price": -112.0,
-   "edge": 7.3,
+   "edge": 8.3,
    "x": 5.0,
    "why": "no edge at -112",
    "m": 29.8,
-   "tm": 143.2
+   "tm": 143.1
+  },
+  {
+   "id": "401925830",
+   "sport": "cbb",
+   "kick": "2026-11-29T23:30:00Z",
+   "home": "North Texas",
+   "away": "Drake",
+   "mk": "spread",
+   "side": "home",
+   "line": -1.5,
+   "price": -126.0,
+   "edge": 2.9,
+   "x": 4.0,
+   "why": "edge under 4 (venue: neutral)",
+   "m": 1.4,
+   "tm": 140.4
   },
   {
    "id": "401911348",
@@ -1863,11 +1879,11 @@
    "side": "over",
    "line": 152.5,
    "price": -121.0,
-   "edge": 4.3,
+   "edge": 4.2,
    "x": 7.0,
    "why": "edge under 7",
    "m": 32.2,
-   "tm": 156.8
+   "tm": 156.7
   },
   {
    "id": "401929182",
@@ -1878,97 +1894,21 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.7,
    "x": 4.0,
    "why": "edge under 4 (venue: neutral)",
    "m": -0.2,
-   "tm": 149.8
-  },
-  {
-   "id": "401925067",
-   "sport": "cbb",
-   "kick": "2026-11-29T22:00:00Z",
-   "home": "Texas State",
-   "away": "Nicholls",
-   "mk": "spread",
-   "side": "home",
-   "line": 19.5,
-   "price": -107.0,
-   "edge": 1.8,
-   "x": 5.5,
-   "why": "edge under 5.5 (inj: none)",
-   "m": 21.3,
-   "tm": 139.8
-  },
-  {
-   "id": "401922213",
-   "sport": "cbb",
-   "kick": "2026-11-29T22:00:00Z",
-   "home": "LSU New Orleans",
-   "away": "Florida Gulf Coast",
-   "mk": "total",
-   "side": "over",
-   "line": 146.5,
-   "price": -112.0,
-   "edge": 2.0,
-   "x": 7.0,
-   "why": "edge under 7",
-   "m": -3.2,
-   "tm": 148.5
-  },
-  {
-   "id": "401916320",
-   "sport": "cbb",
-   "kick": "2026-11-29T22:30:00Z",
-   "home": "Ohio State",
-   "away": "Lipscomb",
-   "mk": "total",
-   "side": "under",
-   "line": 162.5,
-   "price": -126.0,
-   "edge": 1.8,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 24.7,
-   "tm": 160.7
-  },
-  {
-   "id": "401925830",
-   "sport": "cbb",
-   "kick": "2026-11-29T23:30:00Z",
-   "home": "North Texas",
-   "away": "Drake",
-   "mk": "total",
-   "side": "under",
-   "line": 141.5,
-   "price": -121.0,
-   "edge": 1.0,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 1.4,
-   "tm": 140.5
+   "tm": 149.7
   }
  ],
  "games": {
-  "401916320": {
-   "mk": "total",
-   "side": "under",
-   "line": 162.5,
-   "price": -126.0,
-   "edge": 1.8,
-   "ev": null,
-   "units": 0.0,
-   "home": "Ohio State",
-   "away": "Lipscomb",
-   "state": "under"
-  },
   "401925830": {
-   "mk": "total",
-   "side": "under",
-   "line": 141.5,
-   "price": -121.0,
-   "edge": 1.0,
+   "mk": "spread",
+   "side": "home",
+   "line": -1.5,
+   "price": -126.0,
+   "edge": 2.9,
    "ev": null,
    "units": 0.0,
    "home": "North Texas",
@@ -1980,31 +1920,19 @@
    "side": "over",
    "line": 152.5,
    "price": -121.0,
-   "edge": 4.3,
+   "edge": 4.2,
    "ev": null,
    "units": 0.0,
    "home": "Grand Canyon",
    "away": "Incarnate Word",
    "state": "under"
   },
-  "401925067": {
-   "mk": "spread",
-   "side": "home",
-   "line": 19.5,
-   "price": -107.0,
-   "edge": 1.8,
-   "ev": null,
-   "units": 0.0,
-   "home": "Texas State",
-   "away": "Nicholls",
-   "state": "under"
-  },
   "401925898": {
    "mk": "spread",
    "side": "home",
-   "line": 22.5,
+   "line": 21.5,
    "price": -112.0,
-   "edge": 7.3,
+   "edge": 8.3,
    "ev": null,
    "units": 0.0,
    "home": "Washington",
@@ -2015,24 +1943,12 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
    "home": "Fresno State",
    "away": "South Dakota State",
-   "state": "under"
-  },
-  "401922213": {
-   "mk": "total",
-   "side": "over",
-   "line": 146.5,
-   "price": -112.0,
-   "edge": 2.0,
-   "ev": null,
-   "units": 0.0,
-   "home": "LSU New Orleans",
-   "away": "Florida Gulf Coast",
    "state": "under"
   }
  },
@@ -2088,7 +2004,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 30693,
+  "snapshots": 30696,
   "buckets": [
    {
     "when": "24h+",
@@ -2102,17 +2018,17 @@
    {
     "when": "6-24h",
     "clvN": 6384,
-    "clvRet": -0.0092,
-    "clvT": -4.61,
+    "clvRet": -0.0093,
+    "clvT": -4.69,
     "clv": 0.59,
     "beat": 0.389,
-    "still": 0.378
+    "still": 0.377
    },
    {
     "when": "1-6h",
-    "clvN": 2547,
+    "clvN": 2548,
     "clvRet": -0.0419,
-    "clvT": -36.03,
+    "clvT": -36.06,
     "clv": 0.05,
     "beat": 0.16,
     "still": 0.704
@@ -20982,7 +20898,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-29T21:18:53Z",
+ "checked": "2026-11-29T22:52:44Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
