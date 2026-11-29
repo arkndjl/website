@@ -3225,8 +3225,7 @@
     var bx = rx + 40, by = F.y + 60, bw = rw - 80;
     g.font = '40px ' + FONT; g.fillStyle = C.lilac; g.fillText('ARK RATING · K/D · ADR · MVPs', bx, by); by += 60;
     var pl = (d.players || []).slice(0, 7), maxR = Math.max(1.4, Math.max.apply(null, pl.map(function (p) { return p.r || 0; })) + 0.05);
-    var np = Math.min((d.pool || []).length, 6), sk = Math.max(1, Math.min(1.4, (F.h - 120 - 110 - 20) / (pl.length * 74 + np * 60)));   // spare height shared by the rows
-    var nameW = 300, statW = 420, barW = bw - nameW - statW, rowH = Math.floor(74 * sk), pH = Math.floor(60 * sk);
+    var nameW = 300, statW = 420, barW = bw - nameW - statW, rowH = 74;
     pl.forEach(function (p) {
       var cy = by + rowH / 2, len = barW * (p.r || 0) / maxR;
       g.font = '36px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, p.n, nameW - 20), bx, cy);
@@ -3238,14 +3237,14 @@
       by += rowH;
     });
     // map pool
-    by += 54; g.font = '40px ' + FONT; g.fillStyle = C.lilac; g.fillText('MAP POOL', bx, by); by += 56;
-    (d.pool || []).slice(0, Math.max(1, Math.floor((F.y + F.h - by - 20) / pH))).forEach(function (m) {
-      var n = m.w + m.l, cy = by + pH / 2;
+    by += 30; g.font = '40px ' + FONT; g.fillStyle = C.lilac; g.fillText('MAP POOL', bx, by); by += 56;
+    (d.pool || []).slice(0, Math.max(1, Math.floor((F.y + F.h - by - 20) / 60))).forEach(function (m) {
+      var n = m.w + m.l, cy = by + 26;
       g.font = '36px ' + FONT; g.fillStyle = C.white; g.fillText(m.m, bx, cy);
       g.fillStyle = C.dark; g.fillRect(bx + nameW, cy - 18, barW, 36);
       g.fillStyle = C.teal; g.fillRect(bx + nameW, cy - 14, n ? barW * m.w / n : 0, 28);
       g.fillStyle = C.lilac; g.font = '32px ' + FONT; g.fillText(m.w + '-' + m.l + ' · ' + (m.rd > 0 ? '+' : '') + m.rd, bx + nameW + barW + 20, cy);
-      by += pH;
+      by += 60;
     });
     return F.canvas;
   }

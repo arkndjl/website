@@ -46,11 +46,13 @@
   <div class="win__status"><span>{{ len $b }} unlocked</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 <style>
-.lzw__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;list-style:none;margin:0;padding:12px}
+.lzw__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:8px;list-style:none;margin:0;padding:12px}
 .lzw__b::before{content:none!important}
 .lzw__b{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:10px;align-items:center;padding:10px;background:var(--win-well);box-shadow:inset 2px 2px 0 var(--win-dark),inset -2px -2px 0 var(--win-light)}
 .lzw__b.is-gold{box-shadow:inset 0 0 0 2px var(--n1-lilac),inset 4px 4px 0 var(--win-dark)}
 .lzw__b.is-gold::after{content:"";position:absolute;right:6px;top:6px;width:6px;height:6px;background:var(--n1-lilac);box-shadow:-8px 0 0 var(--lz-lilac,#c8c7ff)}
+@media (prefers-reduced-motion:no-preference){.lzw__b.is-gold::after{animation:lzw-led 1.4s steps(1) infinite}.lzw__ic{transition:transform .12s steps(2)}.lzw__b:hover .lzw__ic{transform:translateY(-2px)}}
+@keyframes lzw-led{50%{background:var(--lz-lilac,#c8c7ff);box-shadow:-8px 0 0 var(--n1-lilac)}}
 .lzw__ic{grid-row:1/4;display:flex;align-items:center;justify-content:center;width:44px;height:52px}
 .lzw__ic svg{width:32px;height:40px;color:var(--n1-lilac);fill:currentColor}
 .lzw__ic.is-sm svg{width:28px;height:28px}

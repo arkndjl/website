@@ -123,6 +123,8 @@
 .esea-pv__prob { position: relative; height: 26px; background: #ff9ec7; display: flex; justify-content: space-between; align-items: center; color: var(--win-dark); font-size: .85em; }
 .esea-pv__prob i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--foreground); }
 .esea-pv__prob span { position: relative; padding: 0 8px; }
+@media (prefers-reduced-motion: no-preference) { .esea-pv__prob i { transform-origin: 0 50%; animation: esea-fill .7s steps(10) both; } .esea-pv__vs { animation: esea-vs 1.6s steps(2) infinite; } }
+@keyframes esea-fill { from { transform: scaleX(0); } } @keyframes esea-vs { 50% { opacity: .55; } }
 .esea-pv__sub { font-size: .8em; } .esea-pv__nb { display: inline-block; } .esea-pv__ml i { font-style: normal; } @media (max-width: 684px) { .esea-pv__ml i { display: none; } .esea-pv__ml .esea-pv__nb { display: block; } }
 .esea-vl { display: flex; flex-direction: column; gap: 8px; }
 .esea-vl__bar { display: flex; flex-wrap: wrap; gap: 6px; }

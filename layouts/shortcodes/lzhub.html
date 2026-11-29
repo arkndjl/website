@@ -48,6 +48,9 @@ html:has(.lz) .wintable__scroll{background:var(--win-well);border-color:var(--wi
 .lz-soc a:hover,.lz-soc a:focus-visible{background:var(--n1-lilac);color:#080b0c}
 .lz-soc svg{width:16px;height:16px;fill:currentColor}
 .lz-band{grid-column:1/-1;height:6px;margin:14px -20px 0;background:repeating-linear-gradient(90deg,var(--n1-lilac) 0 12px,var(--lz-lilac) 12px 24px)}
+@media (prefers-reduced-motion:no-preference){.lz-band{animation:lz-march 2.4s steps(4) infinite}}
+@keyframes lz-march{to{background-position:24px 0}}
+.lz-soc a:active{box-shadow:inset 2px 2px 0 var(--win-dark),inset -2px -2px 0 var(--win-light);transform:translate(1px,1px)}
 .lz-tick{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 -20px;padding:8px 20px;background:#101516;font-size:.9em}
 .lz-tick__k{color:#080b0c;background:var(--n1-lilac);padding:0 6px;letter-spacing:.1em}
 .lz-tick b{font-weight:normal;color:#fff}
