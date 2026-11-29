@@ -7,7 +7,7 @@
 {{- $mvFrom := .mvFrom -}}
 {{- $proj := partial "projsum.html" (dict "sport" "nhl" "k" "war") -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "ARK Ranking") "icon" "hockey" "filter" "Div" "tab" ($.Get "tab") "gfxCols" "RK,Team,Rating,Rec,xGF,xGA,xPts,Cup" "gfxDate" (lower ((time .asof).Format "Jan 2, 2006")) "gfxMax" "32") -}}
-<table class="cfb__table tstick2" data-td-kind="nhl" data-td-src="/data/teams/nhl.json" data-td-rows="{{ (resources.FromString "data/nhl-power-rows.json" (jsonify .power)).RelPermalink }}">
+<table class="cfb__table" data-td-kind="nhl" data-td-src="/data/teams/nhl.json" data-td-rows="{{ (resources.FromString "data/nhl-power-rows.json" (jsonify .power)).RelPermalink }}">
   <thead><tr>
     <th>RK</th><th title="rank change over the last week; hover: rank and rating then">±</th><th>Team</th><th title="division">Div</th>
     <th data-vz title="rating = expected goal margin vs an average team, neutral ice: Elo + xG rating + lineup value, at the model's weights">Rating</th>
