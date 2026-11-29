@@ -27,6 +27,9 @@
 /* dark pieces (measured on load: mean luminance of the opaque pixels < 72 of 255) get a soft spotlight and a rim light */
 .ac-t.is-dark{background:radial-gradient(ellipse 62% 58% at 50% 44%,#2a2438 0%,#16131f 46%,#000 78%)}
 .ac-t.is-dark img{filter:drop-shadow(0 0 1px rgba(232,230,244,.7)) drop-shadow(0 0 6px rgba(200,199,255,.22))}
+/* NEW: added in the last 7 days (data-d, checked in the browser so it expires on its own) */
+.ac-new{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:3px 6px 3px 5px;background:var(--ac-a);color:#07060b;font-size:11px;line-height:1;letter-spacing:.12em;box-shadow:3px 3px 0 #000;-webkit-font-smoothing:none}
+.ac-new::before{content:"";flex:none;width:9px;height:9px;background:#07060b;-webkit-mask:var(--ark-star) center/9px 9px no-repeat;mask:var(--ark-star) center/9px 9px no-repeat}
 /* filter bar */
 .ac-f{display:grid;gap:8px;margin:0 0 10px;padding:10px;background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000;color:#e8e6f4;-webkit-font-smoothing:none}
 .ac-f__q{display:flex;gap:8px;align-items:stretch}
@@ -75,10 +78,12 @@
   <div class="ac-g">
   {{- range $rows }}
   {{- $img := cond (hasPrefix .img "http") .img (printf "/img/arkcatalog/%s" .img) }}
-  {{- $nm := printf "%s %s" (.brand | default "") .name | strings.TrimSpace }}
+  {{- /* the title without store notes in brackets: (pre-owned), (pre-order), (sold out), (... giveaway) */ -}}
+  {{- $t := replaceRE `\s*\((?i)[^)]*\b(pre-?owned|pre-?order|sold out|giveaway|used|resale|in stock|limited)\b[^)]*\)` "" .name | strings.TrimSpace }}
+  {{- $nm := printf "%s %s" (.brand | default "") $t | strings.TrimSpace }}
   {{- $pos := cond (isset . "r") (printf "grid-row:%v/span %v;grid-column:%v/span %v" .r (.h | default 2) .c (.w | default 2)) (printf "grid-row:span %v;grid-column:span %v" (.h | default 2) (.w | default 2)) }}
   {{- $off := 0 }}{{ if and .was .price (gt .was .price) }}{{ $off = math.Round (mul 100 (sub 1 (div (float .price) .was))) }}{{ end }}
-    <a class="ac-t" style="{{ $pos | safeCSS }}" data-q="{{ lower (printf "%s %s %s %s" (.brand | default "") .name (.type | default "") (index $TL (.type | default "") | default "")) }}" data-type="{{ .type }}" data-p="{{ .price | default 0 }}" data-off="{{ $off }}" data-sale="{{ cond (isset . "tbd") "tbd" (cond (gt $off 0) "sale" "full") }}" data-b="{{ .brand }}" data-g="{{ .grp }}" href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async"><span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ .name }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ with .pt }}<span class="ac-pr">{{ . }}</span>{{ else }}{{ if .tbd }}<span class="ac-pr">TBD</span>{{ end }}{{ end }}{{ end }}</span></a>
+    <a class="ac-t" style="{{ $pos | safeCSS }}" data-q="{{ lower (printf "%s %s %s %s" (.brand | default "") $t (.type | default "") (index $TL (.type | default "") | default "")) }}" data-type="{{ .type }}" data-p="{{ .price | default 0 }}" data-off="{{ $off }}" data-sale="{{ cond (isset . "tbd") "tbd" (cond (gt $off 0) "sale" "full") }}" data-b="{{ .brand }}" data-g="{{ .grp }}"{{ with .d }} data-d="{{ . }}"{{ end }} href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async">{{ with .d }}<span class="ac-new" hidden>NEW</span>{{ end }}<span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ $t }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ with .pt }}<span class="ac-pr">{{ . }}</span>{{ else }}{{ if .tbd }}<span class="ac-pr">TBD</span>{{ end }}{{ end }}{{ end }}</span></a>
   {{- end }}
   </div>
   <p class="ac-none">--</p>
@@ -142,6 +147,16 @@
   }
   document.querySelectorAll('.ac-t img').forEach(function (im) {
     if (im.complete && im.naturalWidth) check(im); else im.addEventListener('load', function () { check(im); }, { once: true });
+  });
+})();
+</script>
+<script>
+(function () {
+  // NEW for 7 days from the date a piece was added (d, read as New York midnight)
+  var now = Date.now(), wk = 7 * 864e5;
+  document.querySelectorAll('.ac-t[data-d]').forEach(function (t) {
+    var at = Date.parse(t.dataset.d + 'T05:00:00Z'), b = t.querySelector('.ac-new');
+    if (b && at && now - at >= 0 && now - at < wk) b.hidden = false;
   });
 })();
 </script>
