@@ -14,9 +14,14 @@
        shoes should pick up a piece) + 16 match (no near misses: two big pieces .018-.07 apart on the colour plane at the
        same lightness, black on navy) + 12 saturation balance (one loud piece at most, two only when they share a hue)
        + 6 echo (a colour picked up again on another piece). Shuffle draws only outfits at 82 or more (THRESH), never one of the
-       last 40 shown; a lock keeps a piece and the rest are drawn around it. This is a rule set, not a fitted model: there are
-       no labels of outfits Noah likes to fit or test it on. */ -}}
+       last 40 shown, never one Noah rated X; a lock keeps a piece and the rest are drawn around it. This is a rule set, not a fitted model: there are
+       no labels of outfits Noah likes to fit or test it on. Ratings (Nov 29): every check / X goes to /api/fits (worker/site.js) with the
+       seven rule scores, Noah's tagged by his key; scripts/outfits_fit.py refits the weights and the line on them (data/outfits_fit.json) and the page reads
+       that file once a refit ships. */ -}}
 {{- $c := site.Data.arkcatalog | default dict -}}
+{{- /* refit weights and line from Noah's ratings (scripts/outfits_fit.py -> data/outfits_fit.json); used only once shipped */ -}}
+{{- $fit := site.Data.outfits_fit | default dict -}}
+{{- $use := dict -}}{{ if $fit.shipped }}{{ $use = dict "w" $fit.w "thresh" $fit.thresh }}{{ else if $fit.thresh }}{{ $use = dict "thresh" $fit.thresh }}{{ end -}}
 {{- $slot := dict "top" "top" "bottom" "bottom" "shoes" "shoes" "outer" "outer" "cap" "hat" "acc" "acc" "jewelry" "jew" -}}
 {{- $rows := slice -}}
 {{- range sort ($c.items | default slice) "o" -}}
@@ -25,7 +30,9 @@
   {{- if and $s (not (findRE `(?i)bobblehead|wallet|card case|pouch|socks|sleeves` .name)) -}}
     {{- $t := replaceRE `\s*\((?i)[^)]*\b(pre-?owned|pre-?order|sold out|giveaway|used|resale|in stock|limited)\b[^)]*\)` "" .name | strings.TrimSpace -}}
     {{- $img := cond (hasPrefix .img "http") .img (printf "/img/arkcatalog/%s" .img) -}}
-    {{- $rows = $rows | append (dict "id" .id "s" $s "img" $img "b" (.brand | default "") "n" $t "u" (.u | default "") "p" (.price | default 0) "pt" (.pt | default "")) -}}
+    {{- /* a hoodie, sweatshirt, sweater or zip is already a layer: no jacket goes over it (Noah, Nov 29: one outer layer) */ -}}
+    {{- $mid := and (eq $s "top") (gt (len (findRE `(?i)hood|zip|sweater|sweatshirt|pullover|cardigan|fleece|crewneck|jacket|anorak` .name)) 0) -}}
+    {{- $rows = $rows | append (dict "id" .id "s" $s "mid" $mid "img" $img "b" (.brand | default "") "n" $t "u" (.u | default "") "p" (.price | default 0) "pt" (.pt | default "")) -}}
   {{- end -}}
 {{- end -}}
 {{- if $rows }}
@@ -44,6 +51,17 @@
 .of-go:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #000}
 .of-go[disabled]{opacity:.45;cursor:wait;transform:none}
 .of-go::before{content:"";width:14px;height:14px;background:#07060b;-webkit-mask:var(--of-dice) center/14px 14px no-repeat;mask:var(--of-dice) center/14px 14px no-repeat;image-rendering:pixelated}
+.of-rate{display:flex;gap:4px;align-items:center}
+.of-v{position:relative;flex:none;width:38px;height:38px;padding:0;background:#000;border:1px solid var(--ac-line);border-radius:0;cursor:pointer;box-shadow:3px 3px 0 #000;transition:transform .1s steps(2)}
+.of-v::before{content:"";position:absolute;inset:0;background:#9a8cc4;-webkit-mask:var(--m) center/16px 16px no-repeat;mask:var(--m) center/16px 16px no-repeat}
+.of-v--y{--m:var(--of-yes)}.of-v--n{--m:var(--of-no)}
+.of-v:hover{transform:translate(-2px,-2px)}
+.of-v--y:hover::before,.of-v--y[aria-pressed="true"]::before{background:var(--ac-a)}
+.of-v--n:hover::before,.of-v--n[aria-pressed="true"]::before{background:#ff8fb8}
+.of-v--y[aria-pressed="true"]{border-color:var(--ac-a)}.of-v--n[aria-pressed="true"]{border-color:#ff8fb8}
+.of-v.is-err{border-color:#ff8fb8;animation:of-sh .3s steps(3)}
+@keyframes of-sh{50%{transform:translateX(3px)}}
+.of-nr{font-size:11px;color:#5d5378;padding:0 4px;letter-spacing:.1em}
 .of-ch{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}
 .of-ch::-webkit-scrollbar{display:none}
 .of-ch button{flex:none;font:inherit;font-size:12px;line-height:1;padding:6px 8px;min-height:30px;background:var(--ac-bg);color:#9a8cc4;border:1px solid var(--ac-line);border-radius:0;cursor:pointer}
@@ -92,7 +110,7 @@
 @media (max-width:760px){.of{grid-template-columns:minmax(0,1fr)}.of-sc b{font-size:22px}.of-rl span{letter-spacing:.02em;font-size:8px;white-space:nowrap;overflow:hidden}}
 @media (prefers-reduced-motion:reduce){.of-p.is-in canvas{animation:none}.of-go,.of-p canvas{transition:none}}
 </style>
-<div class="of" id="outfits" data-of style="--of-dice:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v7H0z M1 1v5h5V1z M1.5 1.5h1v1h-1z M4.5 1.5h1v1h-1z M3 3h1v1H3z M1.5 4.5h1v1h-1z M4.5 4.5h1v1h-1z' fill-rule='evenodd'/%3E%3C/svg%3E&quot;);--of-lock:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1h1v2h1v4H0V3h1V1h1z M2 1v2h3V1z M3 4v2h1V4z' fill-rule='evenodd'/%3E%3C/svg%3E&quot;)">
+<div class="of" id="outfits" data-of style="--of-dice:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v7H0z M1 1v5h5V1z M1.5 1.5h1v1h-1z M4.5 1.5h1v1h-1z M3 3h1v1H3z M1.5 4.5h1v1h-1z M4.5 4.5h1v1h-1z' fill-rule='evenodd'/%3E%3C/svg%3E&quot;);--of-yes:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M7 1h1v2H7v1H6v1H5v1H4v1H3V6H2V5H1V4H0V3h2v1h1v1h1V4h1V3h1V2h1z'/%3E%3C/svg%3E&quot;);--of-no:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h1v1h2V1h1V0h2v2H7v1H6v2h1v1h1v2H6V7H5V6H3v1H2v1H0V6h1V5h1V3H1V2H0z'/%3E%3C/svg%3E&quot;);--of-lock:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1h1v2h1v4H0V3h1V1h1z M2 1v2h3V1z M3 4v2h1V4z' fill-rule='evenodd'/%3E%3C/svg%3E&quot;)">
   <div class="of-bar">
     <button type="button" class="of-go" data-of-go disabled>SHUFFLE</button>
     <div class="of-ch" role="group" aria-label="layers"><button type="button" aria-pressed="true" data-of-opt="outer">jacket</button><button type="button" aria-pressed="true" data-of-opt="hat">hat</button><button type="button" aria-pressed="true" data-of-opt="acc">accessories</button></div>
@@ -103,11 +121,15 @@
     <div class="of-box"><ul class="of-ls" data-of-ls></ul></div>
   </div>
 </div>
+<script type="application/json" id="of-fit">{{ $use | jsonify | safeJS }}</script>
 <script type="application/json" id="of-data">{{ $rows | jsonify | safeJS }}</script>
 <script>
 (function () {
   var root = document.querySelector('[data-of]'), ac = document.querySelector('.ac'); if (!root || !ac) return;
-  var THRESH = 82, RECENT = 40;
+  var FIT = JSON.parse((document.getElementById('of-fit') || {}).textContent || '{}');
+  var PARTS = ['harmony', 'palette', 'neutral', 'value', 'match', 'balance', 'echo'];
+  var WT = FIT.w || { harmony: .26, palette: .10, neutral: .12, value: .18, match: .16, balance: .12, echo: .06 };
+  var THRESH = FIT.thresh || 82, RECENT = 40;
   var rows = JSON.parse(document.getElementById('of-data').textContent || '[]');
 
   /* ---- tabs: pieces | outfits, under the hero; #outfits opens it (a hash with ids after a colon restores an outfit) ---- */
@@ -237,9 +259,10 @@
       if (d >= 0.018 && d < 0.07 && Math.abs(A.L - B.L) < 0.08) mn += pw * (d < 0.025 || d > 0.06 ? .5 : 1);
     }
     var M = md ? c01(1 - mn / md * 1.5) : 1;
-    var tot = 100 * (.26 * H + .10 * P + .12 * N + .18 * V + .16 * M + .12 * S + .06 * E);
+    var pv = { harmony: H, palette: P, neutral: N, value: V, match: M, balance: S, echo: E }, tot = 0;
+    PARTS.forEach(function (k) { tot += 100 * (WT[k] || 0) * pv[k]; });
     var kind = !fam.length ? (dL < 0.12 ? 'tonal' : 'neutrals') : fam.length === 1 ? (share > .6 ? 'neutral + accent' : 'monochrome') : fam.length === 2 ? (hd(fam[0], fam[1]) >= 145 ? 'complementary' : hd(fam[0], fam[1]) <= 45 ? 'analogous' : Math.abs(hd(fam[0], fam[1]) - 120) <= 15 ? 'triad' : 'split') : 'triad';
-    return { v: tot, kind: kind, parts: { harmony: H, palette: P, neutral: N, value: V, match: M, balance: S, echo: E } };
+    return { v: tot, kind: kind, parts: pv };
   }
 
   /* ---- data ---- */
@@ -270,7 +293,13 @@
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function shuffle() {
     if (!ready) return;
-    var T = by.top.filter(function (r) { return !lock.top || r === cur.top; }), B = by.bottom.filter(function (r) { return !lock.bottom || r === cur.bottom; }), S = by.shoes.filter(function (r) { return !lock.shoes || r === cur.shoes; });
+    for (var tries = 0; tries < 8; tries++) { var f = draw(); if (rated[fkey(f)] !== 0) break; }
+    seen.push(key(f)); if (seen.length > RECENT) seen.shift();
+    show(f, true);
+  }
+  function fkey(f) { return [f.hat, f.outer, f.top, f.bottom, f.shoes].concat(f.x || []).filter(Boolean).map(function (r) { return r.id; }).join(','); }
+  function draw() {
+    var T = by.top.filter(function (r) { return (!lock.top || r === cur.top) && !(lock.outer && cur.outer && r.mid && !lock.top); }), B = by.bottom.filter(function (r) { return !lock.bottom || r === cur.bottom; }), S = by.shoes.filter(function (r) { return !lock.shoes || r === cur.shoes; });
     var base = { outer: lock.outer ? cur.outer : null, hat: lock.hat ? cur.hat : null, x: lock.x ? cur.x : null }, pass = [], best = null;
     T.forEach(function (t) { B.forEach(function (b) { S.forEach(function (s) {
       var f = { top: t, bottom: b, shoes: s, outer: base.outer, hat: base.hat, x: base.x }, sc = score(list(f)).v;
@@ -292,13 +321,13 @@
         }
         if (xs.length) f.x = xs;
       } else {
+        if (sl === 'outer' && f.top.mid) return;   // one outer layer: no jacket over a hoodie, sweater or zip
         cand = (by[sl] || []).filter(function (r) { var g = Object.assign({}, f); g[sl] = r; return score(list(g)).v >= floor; });
         if (cand.length) f[sl] = pick(cand);
       }
     });
     if (!opt.outer && !lock.outer) f.outer = null; if (!opt.hat && !lock.hat) f.hat = null; if (!opt.acc && !lock.x) f.x = null;
-    seen.push(key(f)); if (seen.length > RECENT) seen.shift();
-    show(f, true);
+    return f;
   }
 
   /* ---- layout: worn order down the middle, jacket and extras in the side columns (4:5 board, % boxes) ---- */
@@ -317,7 +346,7 @@
     lk.setAttribute('aria-pressed', lock[tag] ? 'true' : 'false'); a.appendChild(lk);
     board.appendChild(a);
   }
-  function money(v) { return '$' + (Math.round(v) === v ? v : v.toFixed(2)).toLocaleString('en-US'); }
+  function money(v) { var r = Math.round(v) === v; return '$' + v.toLocaleString('en-US', { minimumFractionDigits: r ? 0 : 2, maximumFractionDigits: r ? 0 : 2 }); }
   function show(f, anim) {
     var prev = cur; cur = f;
     board.querySelectorAll('.of-p').forEach(function (n) { n.remove(); });
@@ -344,7 +373,46 @@
       return '<li><a href="' + r.u + '" target="_blank" rel="noopener"><b>' + r.b + '</b>' + r.n + '</a>' + (pr ? '<em>' + pr + '</em>' : '') + '</li>';
     }).join('') + '<li class="of-tot"><em>' + money(tot) + (miss ? '+' : '') + '</em></li>';
     if (ac.classList.contains('is-of')) history.replaceState(null, '', '#outfits:' + order.map(function (r) { return r.id; }).join(','));
+    if (rate) rate.querySelectorAll('[data-of-v]').forEach(function (b) { b.setAttribute('aria-pressed', mine[fkey(f)] === +b.dataset.ofV ? 'true' : 'false'); });
   }
+
+  /* ---- ratings: a check and an X for everyone. Noah's votes carry his key (from ?rate=, kept in this browser) and count apart;
+     a visitor is this browser's random id, one vote an outfit. Shuffle skips outfits Noah gave an X. ---- */
+  var rated = {}, mine = {}, rate = null, RKEY = '', VID = '';
+  try {
+    var q = new URLSearchParams(location.search).get('rate');
+    if (q) { localStorage.setItem('of-rate', q); history.replaceState(null, '', location.pathname + location.hash); }
+    RKEY = localStorage.getItem('of-rate') || '';
+    VID = localStorage.getItem('of-id') || '';
+    if (!VID) { VID = Array.from(crypto.getRandomValues(new Uint8Array(12)), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); localStorage.setItem('of-id', VID); }
+    mine = JSON.parse(localStorage.getItem('of-mine') || '{}') || {};
+  } catch (e) {}
+  fetch('/api/fits').then(function (r) { return r.ok ? r.json() : { rows: [] }; }).then(function (d) {
+    (d.rows || []).forEach(function (x) { if (x.n) rated[x.k] = x.v; });
+    if (RKEY) { mine = {}; Object.keys(rated).forEach(function (k) { mine[k] = rated[k]; }); if (rate) rate.querySelector('[data-of-nr]').textContent = Object.keys(rated).length; }
+    if (cur.top) show(cur, false);
+  }).catch(function () {});
+  rate = document.createElement('div'); rate.className = 'of-rate'; rate.setAttribute('role', 'group'); rate.setAttribute('aria-label', 'rate this outfit');
+  rate.innerHTML = '<button type="button" class="of-v of-v--y" data-of-v="1" aria-pressed="false" aria-label="yes" title="yes"></button><button type="button" class="of-v of-v--n" data-of-v="0" aria-pressed="false" aria-label="no" title="no"></button>' + (RKEY ? '<span class="of-nr" title="rated" data-of-nr>0</span>' : '');
+  root.querySelector('.of-bar').insertBefore(rate, root.querySelector('.of-ch'));
+  rate.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-of-v]'); if (!b || !cur.top) return;
+    var f = cur, k = fkey(f), v = +b.dataset.ofV, sc = score(list(f)), back = mine[k] === v;
+    var body = { k: k, v: back ? null : v, p: PARTS.map(function (x) { return sc.parts[x]; }), s: sc.v };
+    if (RKEY) body.key = RKEY; else body.id = VID;
+    b.disabled = true;
+    fetch('/api/fits', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok && !d.limited, d: d }; }); })
+      .then(function (o) {
+        b.disabled = false;
+        if (!o.ok) { b.classList.add('is-err'); setTimeout(function () { b.classList.remove('is-err'); }, 900); return; }
+        if (back) delete mine[k]; else mine[k] = v;
+        if (RKEY) { if (back) delete rated[k]; else rated[k] = v; rate.querySelector('[data-of-nr]').textContent = Object.keys(rated).length; }
+        try { localStorage.setItem('of-mine', JSON.stringify(mine)); } catch (e) {}
+        show(f, false); if (!back) setTimeout(shuffle, 260);
+      }).catch(function () { b.disabled = false; });
+  });
+
   go.addEventListener('click', shuffle);
   board.addEventListener('click', function (e) {
     var b = e.target.closest('.of-lk'); if (!b) return; e.preventDefault(); e.stopPropagation();

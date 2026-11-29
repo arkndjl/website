@@ -90,6 +90,11 @@
   opens it. The browser reads each wearable cutout's colours (OKLab k-means) and scores outfits on colour rules (hue harmony,
   palette size, neutral anchor, value contrast, near misses such as black on navy, saturation balance, echo); shuffle shows only
   82 and up (`THRESH`). A rule set, not a fitted model (no labels to test on). Never edits data/arkcatalog.json.
+- Outfit ratings (Noah, Nov 29): a check and an X for everyone (`/api/fits` in worker/site.js; visitors one vote an outfit, 300 a day
+  per IP; Noah's carry his rating key, kept only in memory, opened once with `?rate=<key>`). No jacket over a hoodie, sweater or zip
+  (one outer layer). `scripts/outfits_fit.py` (process-refresh.yml) refits the seven weights on his votes (visitors at .3), shrunk
+  to the hand weights; ships at 40 of his votes (10 each way) when held-out log loss beats the hand weights at t <= -2, and the line
+  when its held-out accuracy holds; `data/outfits_fit.json`, retest `outfits_weights`. Shuffle skips outfits Noah gave an X.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
