@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-11-29T19:49:15Z",
+ "asof": "2026-11-29T21:18:47Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,29 +52,13 @@
  },
  "model": {
   "asof": "2026-11-29T19:29:08Z",
-  "ageH": 0.3,
+  "ageH": 1.8,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "2026_12_NE_LAC",
-   "sport": "nfl",
-   "kick": "2026-11-29T21:05:00Z",
-   "home": "LAC",
-   "away": "NE",
-   "mk": "total",
-   "side": "over",
-   "line": 36.5,
-   "price": -114.0,
-   "edge": 8.3,
-   "x": null,
-   "why": "total market off",
-   "m": -1.0,
-   "tm": 44.8
-  },
   {
    "id": "2026_12_SEA_SF",
    "sport": "nfl",
@@ -84,7 +68,7 @@
    "mk": "total",
    "side": "over",
    "line": 40.5,
-   "price": -112.0,
+   "price": -109.0,
    "edge": 4.9,
    "x": null,
    "why": "total market off",
@@ -116,7 +100,7 @@
    "mk": "spread",
    "side": "home",
    "line": -6.5,
-   "price": -119.0,
+   "price": -121.0,
    "edge": 3.6,
    "x": null,
    "why": "spread market off",
@@ -141,23 +125,11 @@
   }
  ],
  "games": {
-  "2026_12_NE_LAC": {
-   "mk": "total",
-   "side": "over",
-   "line": 36.5,
-   "price": -114.0,
-   "edge": 8.3,
-   "ev": null,
-   "units": 0.0,
-   "home": "LAC",
-   "away": "NE",
-   "state": "off"
-  },
   "2026_12_SEA_SF": {
    "mk": "total",
    "side": "over",
    "line": 40.5,
-   "price": -112.0,
+   "price": -109.0,
    "edge": 4.9,
    "ev": null,
    "units": 0.0,
@@ -169,7 +141,7 @@
    "mk": "spread",
    "side": "home",
    "line": -6.5,
-   "price": -119.0,
+   "price": -121.0,
    "edge": 3.6,
    "ev": null,
    "units": 0.0,
@@ -254,7 +226,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 7285,
+  "snapshots": 7287,
   "buckets": [
    {
     "when": "24h+",
@@ -276,12 +248,12 @@
    },
    {
     "when": "1-6h",
-    "clvN": 190,
-    "clvRet": -0.045,
-    "clvT": -9.45,
+    "clvN": 191,
+    "clvRet": -0.0446,
+    "clvT": -9.4,
     "clv": 0.01,
-    "beat": 0.116,
-    "still": 0.816
+    "beat": 0.115,
+    "still": 0.817
    },
    {
     "when": "<1h",
@@ -2670,7 +2642,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-29T19:49:15Z",
+ "checked": "2026-11-29T21:18:47Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
