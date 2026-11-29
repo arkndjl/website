@@ -47,11 +47,13 @@
 .ac-tb button{flex:none;font:inherit;font-size:13px;letter-spacing:.14em;line-height:1;padding:8px 12px;min-height:34px;background:#000;color:#9a8cc4;border:1px solid var(--ac-line,#2a2340);border-radius:0;cursor:pointer;-webkit-font-smoothing:none;box-shadow:3px 3px 0 #000}
 .ac-tb button:hover{color:#f4f2ff;border-color:#4a3b6b}
 .ac-tb button[aria-selected="true"]{color:#07060b;background:#c8c7ff;border-color:#c8c7ff}
-@media (max-width:760px){.ac-tb button{flex:1 1 0;min-width:0;padding:8px 4px;letter-spacing:.06em;font-size:12px}}
+@media (max-width:760px){.ac-tb button{flex:1 1 0;min-width:0;padding:8px 2px;letter-spacing:.02em;font-size:11px;white-space:nowrap;overflow:hidden}}
 .ac.is-of>.ac-f,.ac.is-of>.ac-g,.ac.is-of>.ac-none{display:none!important}
 .ac:not(.is-of)>.of{display:none}
 .ac.is-sr>.ac-f,.ac.is-sr>.ac-g,.ac.is-sr>.ac-none,.ac.is-sv>.ac-f,.ac.is-sv>.ac-g,.ac.is-sv>.ac-none{display:none!important}
 .ac:not(.is-sv)>.of-sv{display:none}
+.ac.is-cr>.ac-f,.ac.is-cr>.ac-g,.ac.is-cr>.ac-none{display:none!important}
+.ac:not(.is-cr)>.cr{display:none}
 /* *OUTFITS: the outfits Noah starred, each a small 4:5 board in the same layout as SHUFFLE */
 .of-sv{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;color:#e8e6f4;-webkit-font-smoothing:none}
 .of-sv-c{display:flex;flex-direction:column;background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000;text-decoration:none;color:inherit;transition:transform .1s steps(2)}
@@ -206,9 +208,10 @@
   /* ---- tabs: pieces | shuffle | outfits | stars, under the hero. #shuffle opens the shuffle (ids after a colon restore an outfit; the
      old #outfits:<ids> links still land there), #outfits the outfits Noah starred, #ratings (or the old #stars) the piece stars. ---- */
   var tb = document.createElement('div'); tb.className = 'ac-tb'; tb.setAttribute('role', 'tablist');
-  tb.innerHTML = '<button type="button" role="tab" aria-selected="true" data-t="">PIECES</button><button type="button" role="tab" aria-selected="false" data-t="shuffle">SHUFFLE</button><button type="button" role="tab" aria-selected="false" data-t="outfits">*OUTFITS</button><button type="button" role="tab" aria-selected="false" data-t="stars">RATINGS</button>';
+  tb.innerHTML = '<button type="button" role="tab" aria-selected="true" data-t="">PIECES</button><button type="button" role="tab" aria-selected="false" data-t="shuffle">SHUFFLE</button><button type="button" role="tab" aria-selected="false" data-t="outfits">*OUTFITS</button><button type="button" role="tab" aria-selected="false" data-t="stars">RATINGS</button><button type="button" role="tab" aria-selected="false" data-t="creed">CREED</button>';
   var hero = ac.querySelector('.ac-hero'); if (hero) hero.after(tb); else ac.prepend(tb);
   tb.after(root);
+  var crEl = document.querySelector('.cr'); if (crEl) tb.after(crEl);
   var svEl = document.createElement('div'); svEl.className = 'of-sv'; svEl.id = 'outfits'; svEl.setAttribute('style', root.getAttribute('style') || ''); root.after(svEl);
   var srEl = document.createElement('div'); srEl.className = 'of-sr'; srEl.id = 'ratings'; svEl.after(srEl);
   var BYID = {}; rows.forEach(function (r) { BYID[r.id] = r; });
@@ -217,13 +220,14 @@
     ac.classList.toggle('is-of', t === 'shuffle');
     ac.classList.toggle('is-sv', t === 'outfits');
     ac.classList.toggle('is-sr', t === 'stars');
+    ac.classList.toggle('is-cr', t === 'creed');
     tbSel(t);
     if (push) history.replaceState(null, '', t ? '#' + (t === 'stars' ? 'ratings' : t) : location.pathname + location.search);
     if (t === 'stars') starsBoard();
     if (t === 'outfits') savedBoard();
     if (t === 'shuffle') { if (ready) restore() || (cur.top || shuffle()); else boot(); }
   }
-  function tabOf(h) { return /^#(shuffle|outfits:)/.test(h) ? 'shuffle' : h === '#outfits' ? 'outfits' : h === '#ratings' || h === '#stars' ? 'stars' : null; }
+  function tabOf(h) { return /^#(shuffle|outfits:)/.test(h) ? 'shuffle' : h === '#outfits' ? 'outfits' : h === '#ratings' || h === '#stars' ? 'stars' : h === '#creed' ? 'creed' : null; }
   function tbSel(t) { tb.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false'); }); }
   tb.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) openTab(b.dataset.t, true); });
 
@@ -827,7 +831,7 @@
   var t0 = tabOf(location.hash); if (t0) openTab(t0, false);
   window.addEventListener('hashchange', function () {
     var t = tabOf(location.hash); if (!t) return;
-    var open = t === 'shuffle' ? 'is-of' : t === 'outfits' ? 'is-sv' : 'is-sr';
+    var open = t === 'shuffle' ? 'is-of' : t === 'outfits' ? 'is-sv' : t === 'creed' ? 'is-cr' : 'is-sr';
     if (!ac.classList.contains(open)) openTab(t, false);
     else if (t === 'shuffle' && ready) restore();
   });
