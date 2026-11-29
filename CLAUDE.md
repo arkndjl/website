@@ -118,7 +118,11 @@
   edges (`shape()` in `read()`: the torso's axis, neckline, hem, the neck under a hood, the waistband, each leg's hem). Every garment and shoe shows whole (Noah, Nov 29):
   pieces are set against each other's outlines (`p` in `shape()`, `under()` / `beside()` in `layout()`), never over one another; only a worn
   bag or necklace may cover cloth. Down the body's axis: waistband right under the top's hem, a shoe under each leg (moved apart until both show);
-  photos that already show a pair are listed in `PAIR` (a new pair photo goes there). The jacket sits left of the outfit, clear of it. Worn on the body at true size (`WORN`): necklaces photographed hanging over the neck, crossbodies
+  photos that already show a pair are listed in `PAIR` (a new pair photo goes there). The jacket sits left of the outfit, clear of it.
+  The body's axis on a top is the median of three reads (hem, neck, widest rows); a hat sits on a hood; pants or shorts shot at a tilt are turned level
+  from the waistband's slope before anything reads them (`level()`, 2.5 to 15 degrees); under shorts the shoes stay at the ankles.
+  Jewelry stacks (Noah, Nov 29): a shuffle draws 0 to 5 pieces of jewelry and one bag or other accessory at most; several necklaces hang layered, each a
+  step longer; on the card the numbers of worn pieces sit in the gap beside the cloth and side jewelry is numbered on its open side. Worn on the body at true size (`WORN`): necklaces photographed hanging over the neck, crossbodies
   on the chest, fanny packs and belt bags at the waist. Rings, bracelets, earrings, watches, loose pendants and other bags go beside
   the outfit, jewelry larger than life so the detail shows.
 - CREED tab (Noah, Nov 29; `#creed`, `arkndjlcreed.html` before `arkndjlfits` in content/arkndjl-catalog.md, button in arkndjlfits): philosophy in Noah's own words only

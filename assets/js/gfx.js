@@ -5765,8 +5765,15 @@
       var t = '#' + k, tw = Math.ceil(g.measureText(t).width) + 6, th = 44, gp = 12;
       var c = [{ X: q.dx - tw - gp, Y: q.dy + q.dh / 2 - th / 2 }, { X: q.dx - tw - gp, Y: q.dy }, { X: q.dx + q.dw + gp, Y: q.dy + q.dh / 2 - th / 2 },
         { X: q.dx + q.dw + gp, Y: q.dy }, { X: q.dx, Y: q.dy - th - gp }, { X: q.dx, Y: q.dy + q.dh + gp }].map(function (o) { return { X: o.X, Y: o.Y, W: tw, H: th }; });
+      // a piece that stands right of another (the jewelry beside the outfit): its number on its open side, so the gap between them
+      // is left to the numbers of what is worn on the body
+      var near = function (sd) { return rects.some(function (r) { if (r.id === q.id || r.dy >= q.dy + q.dh || r.dy + r.dh <= q.dy) return false; var d = sd < 0 ? q.dx - (r.dx + r.dw) : r.dx - (q.dx + q.dw); return d > -8 && d < 260; }); };
+      if (near(-1) && !near(1)) c = [c[2], c[3], c[4], c[5], c[0], c[1]];
       // a piece worn over another (a chain, a body bag): out past whatever it lies on, left then right, level with it
-      for (var st = 1; st <= 30; st++) { c.push({ X: q.dx - tw - gp - st * 24, Y: q.dy + q.dh / 2 - th / 2, W: tw, H: th }); c.push({ X: q.dx + q.dw + gp + st * 24, Y: q.dy + q.dh / 2 - th / 2, W: tw, H: th }); }
+      for (var aj = 1; aj <= 4; aj++) c.push({ X: q.dx + aj * (tw + 10), Y: q.dy - th - gp, W: tw, H: th });   // several chains: their numbers in a row over the neck
+      // level with it first, then a line up or down, so several chains stack their numbers in the one gap beside the cloth
+      for (var st = 1; st <= 30; st++) [0, 1, -1, 2, -2].forEach(function (dv) { var Y = q.dy + q.dh / 2 - th / 2 + dv * (th + 2);
+        c.push({ X: q.dx - tw - gp - st * 24, Y: Y, W: tw, H: th }); c.push({ X: q.dx + q.dw + gp + st * 24, Y: Y, W: tw, H: th }); });
       var at = c.filter(function (o) { return !hits(o); })[0] || { X: q.dx + 10, Y: q.dy + 10, W: tw, H: th };
       placed.push(at);
       g.fillStyle = C.teal; g.fillText(t, at.X, at.Y + th / 2);

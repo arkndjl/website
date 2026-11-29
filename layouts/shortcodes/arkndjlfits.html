@@ -251,6 +251,27 @@
 
   /* one cutout: palette (k-means in OKLab), mean L, alpha box, dark flag */
   var cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  /* ---- pants and shorts photographed at a tilt are turned level before anything reads them (Noah, Nov 29: shorts): the slope of
+     the waistband's top edge is the tilt; 2.5 to 15 degrees is turned back, on a canvas that stands in for the photo ---- */
+  function level(im, r) {
+    if (r.s !== 'bottom') return im;
+    var W = im.naturalWidth, H = im.naturalHeight, k = 160 / Math.max(W, H), w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k));
+    cv.width = w; cv.height = h; cx.clearRect(0, 0, w, h); cx.drawImage(im, 0, 0, w, h);
+    var d = cx.getImageData(0, 0, w, h).data, tops = [], x, y, y0 = h, y1 = 0;
+    for (x = 0; x < w; x++) { for (y = 0; y < h; y++) if (d[(y * w + x) * 4 + 3] > 24) break; tops.push(y < h ? y : null); if (y < h && y < y0) y0 = y; }
+    for (y = h - 1; y >= 0 && !y1; y--) for (x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 24) { y1 = y; break; }
+    // the waistband: the columns whose top edge lies in the upper sixth, their outer tenths left off (the corners round away)
+    var pts = []; tops.forEach(function (t, i) { if (t !== null && t - y0 < (y1 - y0) * 0.17) pts.push([i, t]); });
+    if (pts.length < 12) return im;
+    pts = pts.slice(Math.floor(pts.length * 0.1), Math.ceil(pts.length * 0.9));
+    var n = pts.length, sx = 0, sy = 0, sxx = 0, sxy = 0; pts.forEach(function (q) { sx += q[0]; sy += q[1]; sxx += q[0] * q[0]; sxy += q[0] * q[1]; });
+    var ang = Math.atan((n * sxy - sx * sy) / (n * sxx - sx * sx || 1)), deg = Math.abs(ang) * 180 / Math.PI;
+    if (deg < 2.5 || deg > 15) return im;
+    var c = document.createElement('canvas'), co = Math.cos(ang), si = Math.abs(Math.sin(ang)); c.width = Math.ceil(W * co + H * si); c.height = Math.ceil(W * si + H * co);
+    var g = c.getContext('2d'); g.translate(c.width / 2, c.height / 2); g.rotate(-ang); g.drawImage(im, -W / 2, -H / 2);
+    c.naturalWidth = c.width; c.naturalHeight = c.height; c.tilt = ang * 180 / Math.PI;
+    return c;
+  }
   function read(im) {
     var W = im.naturalWidth, H = im.naturalHeight, k = 128 / Math.max(W, H), w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k));
     cv.width = w; cv.height = h; cx.clearRect(0, 0, w, h); cx.drawImage(im, 0, 0, w, h);
@@ -298,13 +319,14 @@
     function runs(y) { var out = [], a = -1; for (var x = x0; x <= x1 + 1; x++) { var o = x <= x1 && on(x, y); if (o && a < 0) a = x; if (!o && a >= 0) { if (x - a >= Math.max(2, bw * 0.04)) out.push([a, x - 1]); a = -1; } } return out; }
     function mid(y) { var r = runs(y), c = (x0 + x1) / 2, best = null; r.forEach(function (q) { if (q[0] <= c && q[1] >= c) best = q; }); if (!best) r.forEach(function (q) { if (!best || q[1] - q[0] > best[1] - best[0]) best = q; }); return best; }
     var row = function (f) { return Math.min(y1, Math.round(y0 + bh * f)); };
-    var body = mid(row(0.8)) || [x0, x1], ax = (body[0] + body[1]) / 2, axc = Math.round(ax), t = y0, b = y1;
-    while (t < y1 && !on(axc, t)) t++; while (b > y0 && !on(axc, b)) b--;
+    var body = mid(row(0.8)) || [x0, x1], ax = (body[0] + body[1]) / 2, t = y0, b = y1, y;
     // the neck under a hood: the narrowest row below the hood's widest one
     var span = function (y) { var r = runs(y); return r.length ? r[r.length - 1][1] - r[0][0] : 0; }, hw = row(0.05), pin = null;
-    for (var y = row(0.05); y <= row(0.3); y++) if (span(y) > span(hw)) hw = y;
+    for (y = row(0.05); y <= row(0.3); y++) if (span(y) > span(hw)) hw = y;
     for (y = hw; y <= row(0.5); y++) { var sp = span(y); if (sp && (!pin || sp < pin[0])) pin = [sp, y]; }
-    var wr = mid(row(0.03)) || body, lg = runs(row(0.95)).map(function (q) { return ((q[0] + q[1]) / 2 + .5 - x0) / bw; });
+    var wr = mid(row(0.03)) || body, lg = [];
+    // the legs: the lowest row that shows two of them (a short's hems curve, so the last rows may show one)
+    for (y = row(0.97); y >= row(0.7) && lg.length < 2; y--) { var lr = runs(y); if (lr.length >= 2) lg = lr.map(function (q) { return ((q[0] + q[1]) / 2 + .5 - x0) / bw; }); }
     var wc = ((wr[0] + wr[1]) / 2 + .5 - x0) / bw; if (Math.abs(wc - .5) > .15) { wc = .5; lg = []; }   // a piece shot at an angle: its middle
     // the outline from each side, NP bands a side (fractions of the box; null = an empty band): layout() uses them to set pieces
     // against each other without one covering another
@@ -315,6 +337,13 @@
       if (pf.t[ci] === null || fy < pf.t[ci]) pf.t[ci] = fy; if (pf.b[ci] === null || fy + 1 / bh > pf.b[ci]) pf.b[ci] = fy + 1 / bh;
       if (pf.l[ri] === null || fx < pf.l[ri]) pf.l[ri] = fx; if (pf.r[ri] === null || fx + 1 / bw > pf.r[ri]) pf.r[ri] = fx + 1 / bw;
     }
+    // the axis: the median of three reads (the hem's run, the neck at the top edge, the middle of the widest rows), so a sleeve that
+    // hangs against the body or a folded arm cannot pull it off the torso
+    var fs = function (yy) { var r = runs(yy); return r.length ? (r[0][0] + r[r.length - 1][1]) / 2 : null; }, wy = row(0.15);
+    for (y = row(0.15); y <= row(0.5); y++) if (span(y) > span(wy)) wy = y;
+    var cands = [ax, fs(row(0.03)), fs(wy)].filter(function (v) { return v !== null; }).sort(function (a, b) { return a - b; });
+    ax = cands[cands.length >> 1];
+    var axc = Math.round(ax); while (t < y1 && !on(axc, t)) t++; while (b > y0 && !on(axc, b)) b--;
     return { p: pf, ax: (ax + .5 - x0) / bw, bw: (body[1] - body[0] + 1) / bw, top: (t - y0) / bh, bot: (b + 1 - y0) / bh, pinch: pin ? (pin[1] - y0) / bh : 0, waist: wc, legs: lg };
   }
 
@@ -404,7 +433,7 @@
     var left = rows.length;
     rows.forEach(function (r) {
       var im = new Image(); im.decoding = 'async';
-      im.onload = function () { try { r.a = read(im); r.im = im; } catch (e) {} done(); };
+      im.onload = function () { try { im = level(im, r); r.a = read(im); r.im = im; } catch (e) {} done(); };
       im.onerror = done; im.src = r.img;
     });
     function done() {
@@ -470,11 +499,15 @@
       if (!on || Math.random() > o[1]) return;
       var floor = Math.max(THRESH, score(list(f)).v - 2), cand;
       if (sl === 'x') {
-        var pool = (by.acc || []).concat(by.jew || []), n = Math.random() < .5 ? 1 : 2, xs = [];
-        for (var k = 0; k < n; k++) {
-          cand = pool.filter(function (r) { return xs.indexOf(r) < 0 && !xs.some(function (y) { return y.s === r.s && r.s === 'acc'; }); }).filter(function (r) { return score(list(Object.assign({}, f, { x: xs.concat([r]) }))).v >= floor; });
+        // one bag or other accessory at most; jewelry stacks (Noah, Nov 29: several necklaces, bracelets and rings in one outfit, or none)
+        var u = Math.random(), nj = u < .2 ? 0 : u < .45 ? 1 : u < .7 ? 2 : u < .87 ? 3 : u < .96 ? 4 : 5, xs = [];
+        var pools = [];
+        if (nj === 0 || Math.random() < .45) pools.push(by.acc || []);
+        for (var k = 0; k < nj; k++) pools.push(by.jew || []);
+        pools.forEach(function (pool) {
+          cand = pool.filter(function (r) { return xs.indexOf(r) < 0; }).filter(function (r) { return score(list(Object.assign({}, f, { x: xs.concat([r]) }))).v >= floor; });
           if (cand.length) xs.push(pick(cand));
-        }
+        });
         if (xs.length) f.x = xs;
       } else {
         if (sl === 'outer' && f.top.mid) return;   // one outer layer: no jacket over a hoodie, sweater or zip
@@ -520,18 +553,20 @@
     else if (r.s === 'acc' && /crossbody|squire/.test(n)) WORN[r.id] = 'chest';
     else if (r.s === 'acc' && /fanny|belt bag|body bag/.test(n)) WORN[r.id] = 'waist';
   });
-  function sized(r) {   // the cutout's width and height in cm
-    var bx = r.a.box, W = r.im.naturalWidth * (bx[2] - bx[0]), H = r.im.naturalHeight * (bx[3] - bx[1]), m = cm(r);
-    return m[0] === 'w' ? [m[1], m[1] * H / W] : [m[1] * W / H, m[1]];
+  function sized(r, sc) {   // the cutout's width and height in cm
+    var bx = r.a.box, W = r.im.naturalWidth * (bx[2] - bx[0]), H = r.im.naturalHeight * (bx[3] - bx[1]), m = cm(r), v = m[1] * (sc || 1);
+    return m[0] === 'w' ? [v, v * H / W] : [v * W / H, v];
   }
   function layout(f) {
     var P = [], top = f.top, y = 0, hood = /hood/i.test(top.n || '');
-    function put(r, cx, ty) { var d = sized(r), o = { r: r, x: cx - d[0] / 2, y: ty, w: d[0], h: d[1] }; P.push(o); return o; }
+    function put(r, cx, ty, sc) { var d = sized(r, sc), o = { r: r, x: cx - d[0] / 2, y: ty, w: d[0], h: d[1] }; P.push(o); return o; }
     function at(r, fx, x, ty) { var d = sized(r), o = { r: r, x: x - d[0] * fx, y: ty, w: d[0], h: d[1] }; P.push(o); return o; }   // its fraction fx on x
     // the body's axis is x = 0: the top's torso (not its sleeves), the pants' waistband and the shoes all sit on it
     var hat = f.hat ? sized(f.hat) : null, tg = top.a.geo, bg = f.bottom.a.geo;
-    if (hat) y = hat[1] + (hood ? 2 : 7);   // a cap rides a head's height over a collar, close over a hood
-    var T = at(top, tg.ax, 0, y), hem = T.y + T.h * tg.bot;
+    if (hat) y = hat[1] + (hood ? 2 : (f.x || []).some(function (r) { return WORN[r.id] === 'neck'; }) ? 10 : 7);   // a cap rides a head's height over a collar, and sits on a hood
+    var HT = hat ? put(f.hat, 0, 0) : null, T = at(top, tg.ax, 0, y);
+    if (HT && hood) { var hy = under(HT, T, 1.2); if (hy !== null) T.y = hy; }
+    var hem = T.y + T.h * tg.bot;
     // every garment and shoe shows whole (Noah, Nov 29): pieces are set against each other's outlines, never over one another;
     // only a worn bag or necklace may cover cloth
     function pv(o, k, v) { return o.r.a.geo.p[k][Math.min(NP - 1, Math.max(0, Math.floor(v * NP)))]; }
@@ -548,7 +583,7 @@
     // the waistband right under the hem, centred on the torso
     var B = at(f.bottom, bg.waist, 0, hem), by0 = under(T, B, 1); B.y = by0 === null ? T.y + T.h + 1 : by0;
     // shoes right under the hems
-    var lg = bg.legs.length ? bg.legs : [0.5], lc = B.x + B.w * (lg[0] + lg[lg.length - 1]) / 2;
+    var lg = bg.legs.length ? bg.legs : [bg.waist], lc = B.x + B.w * (lg[0] + lg[lg.length - 1]) / 2;
     var sd = sized(f.shoes), foot = B.y + B.h, SH = [];
     if (PAIR[f.shoes.id]) SH.push(put(f.shoes, lc, foot));
     else {   // one shoe in profile: one under each leg, moved apart until both show whole
@@ -556,8 +591,8 @@
       s1.x = lc - (gap + sd[0]) / 2; s2.x = s1.x + gap; SH = [s1, s2];
     }
     var sy = Math.max.apply(null, SH.map(function (o) { var v = under(B, o, 1); return v === null ? foot + 1 : v; }));
+    if (/short/i.test(f.bottom.n || '')) sy = Math.max(sy, B.y + 100 - SH[0].h * 0.7);   // bare legs: the shoes stay where the ankles are
     SH.forEach(function (o) { o.y = sy; });
-    if (hat) put(f.hat, 0, 0);
     var O = f.outer ? put(f.outer, 0, T.y - 2) : null;
     if (O) {   // the jacket beside the outfit, clear of every piece (Noah, Nov 29: the jacket has to show)
       var ox = null;
@@ -567,22 +602,24 @@
     // accessories: beside the top, right first, the left too when there is no jacket
     // the neck: a hood sits above it, a crew or a collar at the top edge
     var nk = T.y + T.h * (hood && tg.pinch ? tg.pinch : tg.top);
-    var xs = (f.x || []).filter(function (r) {
+    // several necklaces hang layered: each a step longer than the one before, the longest drawn first
+    var nn = 0, xs = (f.x || []).filter(function (r) {
       var w = WORN[r.id]; if (!w) return true;
-      var d = sized(r), o = put(r, w === 'chest' ? T.w * tg.bw * 0.2 : 0, w === 'neck' ? nk - 2 : w === 'chest' ? nk + 14 : hem - d[1] - 3);
-      o.on = 1; return false;
+      var sc = w === 'neck' ? 1 + 0.28 * nn++ : 1, d = sized(r, sc), o = put(r, w === 'chest' ? T.w * tg.bw * 0.2 : 0, w === 'neck' ? nk - 2 : w === 'chest' ? nk + 14 : hem - d[1] - 3, sc);
+      o.on = 1; o.len = sc; return false;
     }), L = [], R = [];
     xs.forEach(function (r, i) { (!O && i % 2 ? L : R).push(r); });
     var G = P.filter(function (o) { return !o.on; });
     [[R, 1], [L, -1]].forEach(function (c) {
       // the column stands clear of every piece it runs beside
       var yy = T.y + 4, end = yy + c[0].reduce(function (a, r) { return a + sized(r)[1] + 6; }, 0), right = -1e9, left = 1e9;
-      G.forEach(function (o) { if (o.y < end && o.y + o.h > yy) { right = Math.max(right, o.x + o.w + 6); left = Math.min(left, o.x - 6); } });
+      var gut = nn ? 11 : 6;   // room for the numbers of what is worn on the body
+      G.forEach(function (o) { if (o.y < end && o.y + o.h > yy) { right = Math.max(right, o.x + o.w + gut); left = Math.min(left, o.x - gut); } });
       c[0].forEach(function (r) { var d = sized(r), o = put(r, c[1] > 0 ? right + d[0] / 2 : left - d[0] / 2, yy); yy += o.h + 6; });
     });
     // draw order: jacket, pants, top, shoes, hat, accessories (nothing overlaps but the worn pieces, which go on top)
     var rank = { outer: 0, bottom: 1, top: 2, shoes: 3, hat: 4, acc: 5, jew: 5 };
-    var z = function (o) { return o.on ? 6 : rank[o.r.s]; };
+    var z = function (o) { return o.on ? 7 - (o.len || 1) : rank[o.r.s]; };
     P.sort(function (a, b) { return z(a) - z(b); });   // worn pieces over the top
     // onto a 4:5 board, centred, 4% margin
     var x0 = Math.min.apply(null, P.map(function (o) { return o.x; })), x1 = Math.max.apply(null, P.map(function (o) { return o.x + o.w; }));
@@ -739,7 +776,7 @@
   }
   function ensure(f) {
     return Promise.all(list(f).filter(function (r) { return r && !r.a; }).map(function (r) {
-      return new Promise(function (res) { var im = new Image(); im.decoding = 'async'; im.onload = function () { try { r.a = read(im); r.im = im; } catch (e) {} res(); }; im.onerror = res; im.src = r.img; });
+      return new Promise(function (res) { var im = new Image(); im.decoding = 'async'; im.onload = function () { try { im = level(im, r); r.a = read(im); r.im = im; } catch (e) {} res(); }; im.onerror = res; im.src = r.img; });
     })).then(function () { return f; });
   }
   // the outfit's colours by area, biggest first (the swatch strip and the GFX card)
