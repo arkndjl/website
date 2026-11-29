@@ -1,10 +1,13 @@
 {{- /* ST. CLAIRE ARKCATALOG (content/arkndjl-catalog.md): products, clothes and things Noah likes, from data/arkcatalog.json
-       (one row a piece: img = file in static/img/arkcatalog/ or a URL, name, brand, cat, u = link (optional), d = date added).
+       (scripts/arkcatalog.py writes it). A row: t (or name), v (or brand), img (site path "/img/...", a URL, or a file in
+       static/img/arkcatalog/), cat, u = store link (optional), grp = shelf id from "groups" (in that order), d = date added.
        A pixel rail over the title, category chips (a row subset), then a 4:5 card grid, newest first. Styles scoped under .ac. */ -}}
 {{- $c := site.Data.arkcatalog | default dict -}}
-{{- $rows := sort ($c.items | default slice) "d" "desc" -}}
+{{- $rows := slice -}}
+{{- $gs := $c.groups | default slice -}}
+{{- if $gs }}{{ range $gs }}{{ $rows = $rows | append (where ($c.items | default slice) "grp" .id) }}{{ end }}{{ else }}{{ $rows = sort ($c.items | default slice) "d" "desc" }}{{ end -}}
 {{- $cats := slice }}{{ range $rows }}{{ with .cat }}{{ if not (in $cats .) }}{{ $cats = $cats | append . }}{{ end }}{{ end }}{{ end -}}
-{{- $brands := slice }}{{ range $rows }}{{ with .brand }}{{ if not (in $brands .) }}{{ $brands = $brands | append . }}{{ end }}{{ end }}{{ end -}}
+{{- $brands := slice }}{{ range $rows }}{{ with (.v | default .brand) }}{{ if not (in $brands .) }}{{ $brands = $brands | append . }}{{ end }}{{ end }}{{ end -}}
 <style>
 .post:has(.ac)>.post-title{display:none}
 .ac{--ac-k:#0e0b16;--ac-d:#241a3a;--ac-m:#3a2d56;--ac-m2:#4a3b6b;--ac-p:#57068c;--ac-l:#c8c7ff;--ac-a:#7fffd4;--ac-w:#f4f2ff;--ac-g:#8d86a8;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin:0 0 2rem;color:var(--ac-l);min-width:0}
@@ -46,10 +49,11 @@ a.ac-c:hover,a.ac-c:focus-visible{border-color:var(--ac-a) var(--ac-k) var(--ac-
   {{- if $rows }}
   <div class="ac-grid">
   {{- range $rows }}
-  {{- $img := cond (hasPrefix .img "http") .img (printf "/img/arkcatalog/%s" .img) }}
-  {{ if .u }}<a class="ac-c" href="{{ .u }}" target="_blank" rel="noopener"{{ else }}<div class="ac-c"{{ end }} data-cat="{{ .cat }}" title="{{ .name }}{{ with .brand }} · {{ . }}{{ end }}">
-    <span class="ac-c__i"><img src="{{ $img }}" alt="{{ .name }}" width="360" height="450" loading="lazy" decoding="async"></span>
-    <span class="ac-c__b">{{ with .brand }}<span class="ac-c__w">{{ . }}</span>{{ end }}<span class="ac-c__t">{{ .name }}</span>{{ with .cat }}<span class="ac-c__s">{{ . }}</span>{{ end }}</span>
+  {{- $img := cond (or (hasPrefix .img "http") (hasPrefix .img "/")) .img (printf "/img/arkcatalog/%s" .img) }}
+  {{- $nm := .t | default .name }}{{ $br := .v | default .brand }}
+  {{ if .u }}<a class="ac-c" href="{{ .u }}" target="_blank" rel="noopener"{{ else }}<div class="ac-c"{{ end }} data-cat="{{ .cat }}" title="{{ $nm }}{{ with $br }} · {{ . }}{{ end }}">
+    <span class="ac-c__i"><img src="{{ $img }}" alt="{{ $nm }}" width="360" height="450" loading="lazy" decoding="async"></span>
+    <span class="ac-c__b">{{ with $br }}<span class="ac-c__w">{{ . }}</span>{{ end }}<span class="ac-c__t">{{ $nm }}</span>{{ with .cat }}<span class="ac-c__s">{{ . }}</span>{{ end }}</span>
   {{ if .u }}</a>{{ else }}</div>{{ end }}
   {{- end }}
   </div>
