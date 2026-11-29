@@ -1,13 +1,13 @@
 {{- /* ST. CLAIRE CATALOGUE (was ARKCATALOG) (content/arkndjl-catalog.md): an image-only catalog from data/arkcatalog.json, written by
        scripts/arkcatalog.py (do not hand-edit). Each row is a transparent cutout (static/img/arkcatalog/) placed at its packed
        cell on a 6-column grid (r, c, w, h) on plain black. Each tile links to the store; a caption carries brand, name and price (no section labels, counts or dates). Phones: 2 columns.
-       The filter bar (.ac-f) reads each tile's data-*: search (brand, name, type), type, price band, sale (was > price; resale),
+       The filter bar (.ac-f) reads each tile's data-*: search (brand, name, type), type, price band, sale (was > price; TBD = price not checked),
        brand, shelf (groups), sort. Any filter or sort drops the packed placement for an even grid; reset restores it. */ -}}
 {{- $c := site.Data.arkcatalog | default dict -}}
 {{- $rows := sort ($c.items | default slice) "o" -}}
 {{- $TL := dict "top" "tops" "bottom" "bottoms" "outer" "jackets" "shoes" "shoes" "cap" "caps" "acc" "accessories" -}}
 {{- $types := slice }}{{ $brands := slice }}{{ $nsale := 0 }}{{ $nrs := 0 -}}
-{{- range $rows }}{{ with .type }}{{ if not (in $types .) }}{{ $types = $types | append . }}{{ end }}{{ end }}{{ with .brand }}{{ if not (in $brands .) }}{{ $brands = $brands | append . }}{{ end }}{{ end }}{{ if and .was .price (gt .was .price) }}{{ $nsale = add $nsale 1 }}{{ end }}{{ if .resale }}{{ $nrs = add $nrs 1 }}{{ end }}{{ end -}}
+{{- range $rows }}{{ with .type }}{{ if not (in $types .) }}{{ $types = $types | append . }}{{ end }}{{ end }}{{ with .brand }}{{ if not (in $brands .) }}{{ $brands = $brands | append . }}{{ end }}{{ end }}{{ if and .was .price (gt .was .price) }}{{ $nsale = add $nsale 1 }}{{ end }}{{ if .tbd }}{{ $nrs = add $nrs 1 }}{{ end }}{{ end -}}
 {{- $tord := slice }}{{ range slice "top" "bottom" "outer" "shoes" "cap" "acc" }}{{ if in $types . }}{{ $tord = $tord | append . }}{{ end }}{{ end }}{{ range $types }}{{ if not (in $tord .) }}{{ $tord = $tord | append . }}{{ end }}{{ end -}}
 <style>
 .post:has(.ac)>.post-title{display:none}
@@ -58,7 +58,7 @@
     {{- end }}
     <div class="ac-f__r" data-ac-k="pr"><i>price</i><button type="button" aria-pressed="true" data-v="">all</button><button type="button" aria-pressed="false" data-v="0-50">under $50</button><button type="button" aria-pressed="false" data-v="50-150">$50-150</button><button type="button" aria-pressed="false" data-v="150-300">$150-300</button><button type="button" aria-pressed="false" data-v="300-1e9">$300+</button></div>
     {{- if or $nsale $nrs }}
-    <div class="ac-f__r" data-ac-k="sale"><i>sale</i><button type="button" aria-pressed="true" data-v="">all</button>{{ if $nsale }}<button type="button" aria-pressed="false" data-v="sale">on sale</button>{{ end }}<button type="button" aria-pressed="false" data-v="full">full price</button>{{ if $nrs }}<button type="button" aria-pressed="false" data-v="resale">resale</button>{{ end }}</div>
+    <div class="ac-f__r" data-ac-k="sale"><i>sale</i><button type="button" aria-pressed="true" data-v="">all</button>{{ if $nsale }}<button type="button" aria-pressed="false" data-v="sale">on sale</button>{{ end }}<button type="button" aria-pressed="false" data-v="full">full price</button>{{ if $nrs }}<button type="button" aria-pressed="false" data-v="tbd">TBD</button>{{ end }}</div>
     {{- end }}
     <div class="ac-f__r"><i>more</i>
       {{- if gt (len $brands) 1 }}<select aria-label="brand" data-ac-s="b"><option value="">brand</option>{{ range sort $brands }}<option value="{{ . }}">{{ . }}</option>{{ end }}</select>{{ end }}
@@ -73,7 +73,7 @@
   {{- $nm := printf "%s %s" (.brand | default "") .name | strings.TrimSpace }}
   {{- $pos := cond (isset . "r") (printf "grid-row:%v/span %v;grid-column:%v/span %v" .r (.h | default 2) .c (.w | default 2)) (printf "grid-row:span %v;grid-column:span %v" (.h | default 2) (.w | default 2)) }}
   {{- $off := 0 }}{{ if and .was .price (gt .was .price) }}{{ $off = math.Round (mul 100 (sub 1 (div (float .price) .was))) }}{{ end }}
-    <a class="ac-t" style="{{ $pos | safeCSS }}" data-q="{{ lower (printf "%s %s %s %s" (.brand | default "") .name (.type | default "") (index $TL (.type | default "") | default "")) }}" data-type="{{ .type }}" data-p="{{ .price | default 0 }}" data-off="{{ $off }}" data-sale="{{ cond .resale "resale" (cond (gt $off 0) "sale" "full") }}" data-b="{{ .brand }}" data-g="{{ .grp }}" href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async"><span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ .name }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ if .resale }}<span class="ac-pr">resale</span>{{ end }}{{ end }}</span></a>
+    <a class="ac-t" style="{{ $pos | safeCSS }}" data-q="{{ lower (printf "%s %s %s %s" (.brand | default "") .name (.type | default "") (index $TL (.type | default "") | default "")) }}" data-type="{{ .type }}" data-p="{{ .price | default 0 }}" data-off="{{ $off }}" data-sale="{{ cond (isset . "tbd") "tbd" (cond (gt $off 0) "sale" "full") }}" data-b="{{ .brand }}" data-g="{{ .grp }}" href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async"><span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ .name }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ if .tbd }}<span class="ac-pr">TBD</span>{{ end }}{{ end }}</span></a>
   {{- end }}
   </div>
   <p class="ac-none">--</p>
@@ -101,7 +101,7 @@
     if (sort.value) order.sort(function (a, b) {
       var A = +a.dataset.p || 0, B = +b.dataset.p || 0;
       if (sort.value === 'off') return (+b.dataset.off) - (+a.dataset.off) || A - B;
-      if (!A !== !B) return A ? -1 : 1;   // no price (resale) last
+      if (!A !== !B) return A ? -1 : 1;   // no price (TBD) last
       return sort.value === 'pa' ? A - B : B - A;
     });
     order.forEach(function (t) { g.appendChild(t); });
