@@ -792,6 +792,9 @@ th {
 
 @media (max-width: 684px) {
   .win { margin: 10px; }
+  /* a status bar with two long halves stacks them whole instead of wrapping both into ragged columns */
+  .win__status { flex-wrap: wrap; column-gap: 12px; }
+  .win__status > :last-child:not(:first-child) { margin-left: auto; }
   .gallery__rowbtn {
     grid-template-columns: 3ch minmax(0, 1fr) 5ch;
   }
@@ -3441,7 +3444,7 @@ table.trophycase__hist td.trophycase__post {
 .games__meta { grid-column: 1 / -1; margin: 0; font-size: 0.85em; color: color-mix(in srgb, var(--foreground) 60%, transparent); }
 .games__model p { margin: 4px 0 0; }
 .games__prob { display: flex; margin-top: 8px; height: 18px; border: 2px solid; border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); font-size: 0.8em; line-height: 14px; }
-.games__prob span { display: block; overflow: hidden; white-space: nowrap; padding: 0 4px; color: var(--win-dark); }
+.games__prob span { display: block; overflow: hidden; white-space: nowrap; padding: 0 4px; min-width: 3ch; box-sizing: content-box; color: var(--win-dark); }   /* a 1% side still shows its label */
 .games__prob span:first-child { background: var(--accent); }
 .games__prob span:last-child { background: var(--foreground); text-align: right; }
 .games__prob span.soccer__draw { background: var(--win-title); color: #fff; text-align: center; }   /* soccer: home / draw / away */
@@ -5431,6 +5434,7 @@ a.tick__g--nw:hover .tick__me { color: #fff; }
   .proc__gate span { flex: 0 0 100%; }
   .proc__cell { grid-template-columns: minmax(0, 1fr) 4ch; }
   .proc__cell .proc__r { display: none; }
+  .proc__lead .proc__m { white-space: normal; }   /* a long metric name wraps instead of running under its number */
   .proc__tiles--row { margin: 8px 8px 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .proclog__chips { margin: 6px 8px 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .proclog__chips .cfb__chip { flex: 0 0 auto; min-height: 32px; }
