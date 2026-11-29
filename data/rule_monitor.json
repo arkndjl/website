@@ -1,5 +1,5 @@
 {
- "asof": "2026-11-29T02:45:44Z",
+ "asof": "2026-11-29T08:51:59Z",
  "pre": {
   "registered": "2026-10-21",
   "window": 300,
@@ -3076,19 +3076,19 @@
    "status": "on",
    "stopped": null,
    "n": 25,
-   "clvN": 24,
-   "clvRet": 0.0524,
-   "clvT": 2.15,
+   "clvN": 25,
+   "clvRet": 0.0576,
+   "clvT": 2.41,
    "days": 11,
-   "beat": 0.708,
-   "settled": 24,
-   "w": 15,
+   "beat": 0.72,
+   "settled": 25,
+   "w": 16,
    "l": 9,
-   "roi": 0.1656,
+   "roi": 0.1954,
    "week": {
-    "n": 7,
-    "clvRet": 0.119,
-    "clvT": 2.17
+    "n": 8,
+    "clvRet": 0.1272,
+    "clvT": 2.63
    },
    "exp": {
     "clvRet": 0.1336,
@@ -3097,16 +3097,16 @@
     "n": 80
    },
    "vsExp": {
-    "gap": -0.0812,
-    "z": -3.34,
+    "gap": -0.076,
+    "z": -3.18,
     "read": "below the backtest"
    },
    "check": {
-    "n": 25,
-    "window": 25,
-    "mean": 0.0511,
-    "t": 2.19,
-    "p": 0.9745,
+    "n": 26,
+    "window": 26,
+    "mean": 0.0562,
+    "t": 2.44,
+    "p": 0.9837,
     "days": 12,
     "sd": 0.1355,
     "cusum": 0.0,
@@ -3114,7 +3114,7 @@
     "h": 10.0,
     "rho": 0.306,
     "edge": {
-     "cusum": 0.01,
+     "cusum": 0.0,
      "cusumMax": 1.55,
      "h": 4.595
     },
@@ -3122,33 +3122,33 @@
     "why": "",
     "drift": {
      "mu1": 0.04,
-     "n": 25,
+     "n": 26,
      "sd": 0.1355,
      "rho": 0.306,
      "lo": -2.944,
      "hi": 2.944,
      "state": "watching",
      "at": null,
-     "llr": 0.067,
-     "info": 2.18,
-     "real": 0.789,
-     "realSe": 0.781,
+     "llr": 0.202,
+     "info": 2.27,
+     "real": 0.926,
+     "realSe": 0.774,
      "need": 68
     }
    },
    "drift": {
     "mu1": 0.04,
-    "n": 25,
+    "n": 26,
     "sd": 0.1355,
     "rho": 0.306,
     "lo": -2.944,
     "hi": 2.944,
     "state": "watching",
     "at": null,
-    "llr": 0.067,
-    "info": 2.18,
-    "real": 0.789,
-    "realSe": 0.781,
+    "llr": 0.202,
+    "info": 2.27,
+    "real": 0.926,
+    "realSe": 0.774,
     "need": 68,
     "path": [
      [
@@ -3208,8 +3208,8 @@
      ],
      [
       "2026-11-28",
-      25,
-      0.067
+      26,
+      0.202
      ]
     ]
    }
@@ -4083,13 +4083,13 @@
    "sport": "cbb",
    "mk": "total",
    "label": "CBB total",
-   "n": 214,
-   "du": 137.5,
-   "clvRet": 0.004,
-   "clvT": 0.27,
-   "flat": 0.0061,
-   "adds": -0.0022,
-   "expEdge": 0.0194,
+   "n": 215,
+   "du": 138.75,
+   "clvRet": 0.0056,
+   "clvT": 0.36,
+   "flat": 0.007,
+   "adds": -0.0014,
+   "expEdge": 0.0195,
    "basis": "backtest + live picks"
   },
   {
