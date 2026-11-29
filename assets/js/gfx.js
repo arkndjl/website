@@ -5731,8 +5731,13 @@
     // the board: the dark stage over the rest of the card, the outfit on a 4:5 layout as big as fits, centred
     x -= 18; w += 36; y -= 18; h += 18; var sy = y, sh = h - keyH - 12;
     g.fillStyle = '#000'; g.fillRect(x, sy, w, sh);
-    var rg = g.createRadialGradient(x + w / 2, sy + sh * 0.46, 0, x + w / 2, sy + sh * 0.46, Math.max(w, sh) * 0.62);
-    rg.addColorStop(0, '#221d30'); rg.addColorStop(0.55, '#121019'); rg.addColorStop(1, '#000'); g.fillStyle = rg; g.fillRect(x, sy, w, sh);
+    // the page's dark glitch tile (scripts/catalogue_bg.py), drawn at 4x pixel for pixel
+    var gl = await loadImg('{{ "img/px/catalogue-glitch.png" | relURL }}');
+    if (gl) {
+      var gc = document.createElement('canvas'); gc.width = gl.width * 4; gc.height = gl.height * 4;
+      var gg = gc.getContext('2d'); gg.imageSmoothingEnabled = false; gg.drawImage(gl, 0, 0, gc.width, gc.height);
+      g.save(); g.beginPath(); g.rect(x, sy, w, sh); g.clip(); g.translate(x, sy); g.fillStyle = g.createPattern(gc, 'repeat'); g.fillRect(0, 0, w, sh); g.restore();
+    }
     bevel(g, x, sy, w, sh, false, 4);
     // every piece placed in the page's boxes on a 800 x 1000 board, then the group they make scaled up to fill the stage
     var NUM = {}; D.pieces.forEach(function (p, i) { NUM[p.id] = i + 1; });
