@@ -47,7 +47,7 @@ import { coachMarket } from './cfb_coach.mjs';
 import { fetchRotoballer, fetchNewsHeadlines, headlineStatus, statusOf, headlineClauses, seasonOut, fetchQbr, topPerformers, TOP_GROUPS } from './cfb_teams.mjs';
 import { fetchBoxes, fetchFullBoxes } from './cfb_box.mjs';
 import { timelines } from './cfb_avail.mjs';
-import { postWd, lastPost } from './season.mjs';
+import { postWd, lastPost, value as seasonValue } from './season.mjs';
 import { weekStatuses, loadReports } from './cfb_avail_reports.mjs';
 import { avOf, nameKey } from './cfb_teams.mjs';
 import { seasonAv, SAV_W, SAV_REPL, cwar, nwar, CWAR_PER_AV, specialistWar } from './cfb_av.mjs';
@@ -3349,7 +3349,10 @@ if (model) {
 // the model report and season simulation: data/cfb_model.json
 if (model) {
   const T = Object.fromEntries(teamList.map(t => [t.tid, t]));
-  fs.writeFileSync(path.join(ROOT, 'data', 'cfb_model.json'), JSON.stringify({ asof: out.asof, regDone: !!model.sim.regDone, ccgLeft: model.sim.ccgLeft ?? null, report: model.report, live: { record: rec, ou: ouRec },
+  // the regular season is over by the calendar's phase (data/seasons/cfb.json; Army-Navy still to play doesn't hold it
+  // open) or once the schedule has no regular-season game left
+  const regDone = !!model.sim.regDone || ['postseason', 'offseason'].includes(seasonValue('cfb', 'phase'));
+  fs.writeFileSync(path.join(ROOT, 'data', 'cfb_model.json'), JSON.stringify({ asof: out.asof, regDone, ccgLeft: model.sim.ccgLeft ?? null, report: model.report, live: { record: rec, ou: ouRec },
     sim: model.sim.filter(s => T[s.tid]).map(s => ({ ...s, team: T[s.tid].team, abbr: T[s.tid].abbr, logo: T[s.tid].logo, rating: r1(model.rating[s.tid] ?? 0), situ: model.situ?.[s.tid] || null,
       ratingRk: null })).sort((a, b) => b.rating - a.rating).map((s, i) => ({ ...s, ratingRk: i + 1 })) }, null, 1) + '\n');
   // projected CFP bracket: data/brackets/cfb.json (layouts/shortcodes/bracket.html)
@@ -3358,7 +3361,7 @@ if (model) {
     const tm = id => T[id] ? { n: T[id].team, a: T[id].abbr, logo: T[id].logo } : { n: id };
     const teams = Object.fromEntries(Object.keys(bk.odds).map(id => [id, tm(id)]));
     fs.mkdirSync(path.join(ROOT, 'data', 'brackets'), { recursive: true });
-    fs.writeFileSync(path.join(ROOT, 'data', 'brackets', 'cfb.json'), JSON.stringify({ asof: out.asof, sims: 10000, regDone: !!model.sim.regDone, ...bk, teams,
+    fs.writeFileSync(path.join(ROOT, 'data', 'brackets', 'cfb.json'), JSON.stringify({ asof: out.asof, sims: 10000, regDone, ...bk, teams,
       groups: [{ name: 'CFP', n: 12, seeds: bk.seeds }] }) + '\n');
   }
 }
