@@ -12,7 +12,7 @@
 {{- range $w.suggested }}{{ $names = merge $names (dict .id .name) }}{{ end -}}
 <style>
 .post:has(.wv)>.post-title{display:none}
-.wv{--wv-k:#0e0b16;--wv-d:#241a3a;--wv-m:#3a2d56;--wv-m2:#4a3b6b;--wv-p:#57068c;--wv-l:#c8c7ff;--wv-a:#7fffd4;--wv-w:#f4f2ff;--wv-g:#8d86a8;display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;margin:0 0 2rem;color:var(--wv-l);min-width:0}
+.wv{--wv-k:#0e0b16;--wv-d:#241a3a;--wv-m:#3a2d56;--wv-m2:#4a3b6b;--wv-p:#5b46c2;--wv-l:#c8c7ff;--wv-a:#7fffd4;--wv-w:#f4f2ff;--wv-g:#8d86a8;display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;margin:0 0 2rem;color:var(--wv-l);min-width:0}
 .wv *{box-sizing:border-box}
 .wv>*{min-width:0}
 .wv img{border:0;margin:0;padding:0;border-radius:0;max-width:none}
@@ -186,7 +186,7 @@
   // the tide: three pixel sine bands on a 160 x 80 canvas, ~12 fps; reduced motion draws one frame
   var c = root.querySelector('[data-wv-tide]'), x = c && c.getContext('2d');
   if (x) {
-    var cols = ['#241a3a', '#57068c', '#4a3b6b', '#7fffd4', '#c8c7ff'], t = 0;
+    var cols = ['#241a3a', '#5b46c2', '#4a3b6b', '#7fffd4', '#c8c7ff'], t = 0;
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var draw = function () {
       x.clearRect(0, 0, 160, 80);

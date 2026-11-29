@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 COL = {  # glyph char -> (css fill, literal for exported svg)
     'L': ('var(--ic-l,#c8c7ff)', '#c8c7ff'), 'T': ('var(--ic-t,#7fffd4)', '#7fffd4'),
     'W': ('#ffffff', '#ffffff'), 'D': ('#241a3a', '#241a3a'),
-    'F': ('var(--ic-face,#57068c)', '#57068c'), 'H': ('var(--ic-hi,#c8c7ff)', '#c8c7ff'), 'S': ('#241a3a', '#241a3a'),
+    'F': ('var(--ic-face,#5b46c2)', '#5b46c2'), 'H': ('var(--ic-hi,#c8c7ff)', '#c8c7ff'), 'S': ('#241a3a', '#241a3a'),
 }
 
 def drawn(fn):

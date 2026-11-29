@@ -12,6 +12,7 @@ The full guide with every element rendered is `exports/brand-guide.png` (also `b
 | lilac | `#c8c7ff` | 200, 199, 255 | accent: links, logo, rules, labels (site `--accent`) | 6.1 : 1 (AA) |
 | teal | `#7fffd4` | 127, 255, 212 | text, wordmark (site `--foreground`) | 8.1 : 1 (AAA) |
 | deep purple | `#3a2d56` | 58, 45, 86 | vignettes, secondary surfaces | |
+| iris | `#5b46c2` | 91, 70, 194 | GFX title bars, tags, chips, table row hover; white text 6.8 : 1, teal 5.5 : 1 (was plum `#57068c` until Nov 29 2026) | 6.8 : 1 (AA) white |
 | NYU violet | `#57068c` | 87, 6, 140 | the NYU badge only, white text, 2px lilac outline | |
 | white | `#ffffff` | 255, 255, 255 | badge text only | |
 

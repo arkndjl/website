@@ -16,9 +16,9 @@
   var BG = rgb(col('--win-dark', '#241a3a'));
   // light ramps, dark to light; a face's shade falls between two steps and is dithered (Bayer 4x4)
   var RAMP = {
-    p: ['#241a3a', '#3a2d56', '#57068c', '#b46cff', '#c8c7ff', '#ffffff'].map(rgb),
+    p: ['#241a3a', '#3a2d56', '#5b46c2', '#b46cff', '#c8c7ff', '#ffffff'].map(rgb),
     t: ['#241a3a', '#1f5c52', '#3fb39a', '#7fffd4', '#d6fff2'].map(rgb),
-    m: ['#241a3a', '#57068c', '#8a3fd1', '#b46cff', '#e0c4ff'].map(rgb),
+    m: ['#241a3a', '#5b46c2', '#8a3fd1', '#b46cff', '#e0c4ff'].map(rgb),
     f: ['#241a3a', '#7a3a63', '#c76a98', '#ff9ec7', '#ffe0ee'].map(rgb),
     w: ['#241a3a', '#3a2d56', '#6d6a9e', '#c8c7ff', '#b9f2ff'].map(rgb)
   };
