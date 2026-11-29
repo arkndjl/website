@@ -29,6 +29,7 @@
 .esea-ro__list { list-style: none; margin: 0; padding: 0 10px 6px; }
 .esea-ro__list li { display: grid; grid-template-columns: 22px minmax(0, 1fr) 3ch 58px 6ch 5ch; gap: 10px; align-items: center; padding: 4px 6px; }
 .esea-ro__list li::before { content: none !important; }
+@media (max-width: 684px) { .esea-ro__list { padding: 0 4px 6px; } .esea-ro__list li { gap: 6px; } .esea-ro__name { overflow-wrap: anywhere; } .esea-ro__name .esea-role { white-space: normal; } }
 .esea-ro__list li:nth-child(odd) { background: rgba(36, 26, 58, .35); }
 .esea-ro__list li.is-me { background: color-mix(in srgb, var(--win-title) 55%, transparent); color: var(--foreground); }
 .esea-ro__flag { width: 16px; height: 11px; }
@@ -54,6 +55,7 @@
 .esea-pc__bars .is-w { fill: var(--foreground); } .esea-pc__bars .is-l { fill: #ff9ec7; }
 .esea-rk { display: inline-block; padding: 0 5px; font-size: .78em; color: var(--win-dark); background: var(--accent); }
 .esea-m__score { white-space: nowrap; } .esea-map { white-space: nowrap; } @media (max-width: 684px) { .esea-m__mapsc { display: none; } }
+.esea-m--day > summary { grid-template-columns: 4.5ch 4ch minmax(10ch, 1.6fr) minmax(8ch, 1fr) minmax(9ch, auto) minmax(12ch, 1.3fr) 9ch; } .esea-m--day .esea-m__res { white-space: nowrap; } @media (max-width: 684px) { .esea-m--day > summary { grid-template-columns: 4ch minmax(0, 1fr) auto; } }
 .esea-m__tabs { display: flex; flex-wrap: wrap; margin: 8px 0 2px; } .esea-m__tabs button { min-height: 36px; }
 .esea-m__head b { margin: 0 2px; } .esea-m__sc { color: var(--foreground); margin: 0 8px !important; }
 .esea-box--opp { margin-top: 8px; opacity: .85; } .esea-box--opp th:first-child { color: #ff9ec7; }
@@ -90,7 +92,7 @@
 .esea-st__note { margin: 0; font-size: .8em; }
 .esea-pv__om { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; } .esea-pv__om li::before { content: none !important; }
 .esea-lc__h { margin: 8px 12px 0; }
-.esea-m__av { width: 20px; height: 20px; flex: none; object-fit: cover; box-shadow: none; padding: 0; border: 0; }
+.esea-m__av { display: inline-block; width: 20px; height: 20px; margin: 0; vertical-align: -4px; flex: none; object-fit: cover; box-shadow: none; padding: 0; border: 0; }
 .esea-sp__body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
 .esea-sp__vs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .esea-sp__side { background: var(--win-well); box-shadow: inset 2px 2px 0 var(--win-dark), inset -2px -2px 0 var(--win-light); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
@@ -121,7 +123,7 @@
 .esea-pv__prob { position: relative; height: 26px; background: #ff9ec7; display: flex; justify-content: space-between; align-items: center; color: var(--win-dark); font-size: .85em; }
 .esea-pv__prob i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--foreground); }
 .esea-pv__prob span { position: relative; padding: 0 8px; }
-.esea-pv__sub { font-size: .8em; }
+.esea-pv__sub { font-size: .8em; } .esea-pv__nb { display: inline-block; } .esea-pv__ml i { font-style: normal; } @media (max-width: 684px) { .esea-pv__ml i { display: none; } .esea-pv__ml .esea-pv__nb { display: block; } }
 .esea-vl { display: flex; flex-direction: column; gap: 8px; }
 .esea-vl__bar { display: flex; flex-wrap: wrap; gap: 6px; }
 .esea-vl__seg { display: inline-flex; gap: 0; }
@@ -479,7 +481,7 @@
   {{- with $pg.days }}
   {{- range $i, $dy := . }}
   {{- $dt := time.AsTime (printf "%sT12:00:00Z" $dy.day) }}{{ $lbl := $dt.Format "Mon Jan 2" }}{{ $a := $dy.avg }}
-  <details class="esea-m {{ if gt $dy.w $dy.l }}is-w{{ else if lt $dy.w $dy.l }}is-l{{ end }}"{{ if eq $i 0 }} open{{ end }}>
+  <details class="esea-m esea-m--day {{ if gt $dy.w $dy.l }}is-w{{ else if lt $dy.w $dy.l }}is-l{{ end }}"{{ if eq $i 0 }} open{{ end }}>
     <summary>
       <span class="esea-m__wk">{{ $dy.n }}×</span>
       <span class="esea-m__res">{{ $dy.w }}–{{ $dy.l }}</span>
@@ -674,8 +676,8 @@
     {{- with $pv.series }}{{ $sc := .score }}{{ $usFav := ge (float .p) 0.5 }}
     <div class="esea-pv__spread" title="Bo{{ .bo }}: each map at its own 1NT win chance (the map table), the veto played out as minimax on the series chance, both ban orders averaged">
       <div><span class="esea__k">series spread</span><b>{{ cond $usFav "1NT" $o.name }} −1.5 maps</b><span class="cfb__dim esea-pv__cov">covers {{ cond $usFav (index $sc "2-0") (index $sc "0-2") }}%</span></div>
-      <div><span class="esea__k">series score</span><b>1NT 2-0 {{ index $sc "2-0" }}% · 2-1 {{ index $sc "2-1" }}%</b><span class="cfb__dim esea-pv__cov">1-2 {{ index $sc "1-2" }}% · 0-2 {{ index $sc "0-2" }}%</span></div>
-      <div><span class="esea__k">maps</span><b>{{ range $i, $m := (index .orders 0).maps }}{{ if $i }} · {{ end }}<span class="esea-map" data-map="{{ $m.map }}">{{ $m.map }}</span> {{ $m.p }}%{{ with $m.score }} <span class="cfb__dim">{{ if eq $m.fav "them" }}{{ $o.name }}{{ else }}1NT{{ end }} {{ . }}</span>{{ end }}{{ end }}</b><span class="cfb__dim esea-pv__cov">exp. {{ partial "num.html" (slice "%.1f" (float .maps)) }} maps · 3 maps {{ .three }}%</span></div>
+      <div><span class="esea__k">series score</span><b><span class="esea-pv__nb">1NT 2-0 {{ index $sc "2-0" }}%</span> · <span class="esea-pv__nb">2-1 {{ index $sc "2-1" }}%</span></b><span class="cfb__dim esea-pv__cov">1-2 {{ index $sc "1-2" }}% · 0-2 {{ index $sc "0-2" }}%</span></div>
+      <div><span class="esea__k">maps</span><b class="esea-pv__ml">{{ range $i, $m := (index .orders 0).maps }}{{ if $i }}<i> · </i>{{ end }}<span class="esea-pv__nb"><span class="esea-map" data-map="{{ $m.map }}">{{ $m.map }}</span> {{ $m.p }}%{{ with $m.score }} <span class="cfb__dim">{{ if eq $m.fav "them" }}{{ $o.name }}{{ else }}1NT{{ end }} {{ . }}</span>{{ end }}</span>{{ end }}</b><span class="cfb__dim esea-pv__cov">exp. {{ partial "num.html" (slice "%.1f" (float .maps)) }} maps · 3 maps {{ .three }}%</span></div>
       <div><span class="esea__k">map win %</span><b>{{ .mapP }}%</b></div>
     </div>
     {{- end }}
