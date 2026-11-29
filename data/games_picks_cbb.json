@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-11-29T15:11:10Z",
+ "asof": "2026-11-29T15:14:41Z",
  "recenter": {
   "2026-11-29": 1.14
  },
@@ -1830,7 +1830,7 @@
  },
  "model": {
   "asof": "2026-11-29T02:41:09Z",
-  "ageH": 12.5,
+  "ageH": 12.6,
   "stale": true
  },
  "picks": [],
@@ -2086,7 +2086,7 @@
    "mk": "spread",
    "side": "home",
    "line": 6.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.9,
    "x": 5.0,
    "why": "edge under 5 (line: 4-9)",
@@ -2118,7 +2118,7 @@
    "mk": "total",
    "side": "over",
    "line": 139.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 3.8,
    "x": 7.0,
    "why": "edge under 7",
@@ -2140,6 +2140,22 @@
    "why": "edge under 5 (total: low)",
    "m": 2.0,
    "tm": 139.2
+  },
+  {
+   "id": "401926869",
+   "sport": "cbb",
+   "kick": "2026-11-29T19:30:00Z",
+   "home": "Oregon State",
+   "away": "Milwaukee",
+   "mk": "total",
+   "side": "under",
+   "line": 158.5,
+   "price": -121.0,
+   "edge": 3.3,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: under)",
+   "m": 19.1,
+   "tm": 155.2
   },
   {
    "id": "401919043",
@@ -2220,22 +2236,6 @@
    "why": "edge under 7",
    "m": -3.8,
    "tm": 155.3
-  },
-  {
-   "id": "401921415",
-   "sport": "cbb",
-   "kick": "2026-11-29T18:00:00Z",
-   "home": "UMass Lowell",
-   "away": "Radford",
-   "mk": "total",
-   "side": "over",
-   "line": 139.5,
-   "price": -121.0,
-   "edge": 2.7,
-   "x": 7.0,
-   "why": "edge under 7",
-   "m": 1.3,
-   "tm": 142.2
   }
  ],
  "games": {
@@ -2303,7 +2303,7 @@
    "mk": "total",
    "side": "over",
    "line": 154.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.4,
    "ev": null,
    "units": 0.0,
@@ -2362,9 +2362,9 @@
   "401926869": {
    "mk": "total",
    "side": "under",
-   "line": 157.5,
-   "price": -112.0,
-   "edge": 2.3,
+   "line": 158.5,
+   "price": -121.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "Oregon State",
@@ -2543,7 +2543,7 @@
    "mk": "total",
    "side": "over",
    "line": 139.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.7,
    "ev": null,
    "units": 0.0,
@@ -2579,7 +2579,7 @@
    "mk": "total",
    "side": "over",
    "line": 151.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -2639,7 +2639,7 @@
    "mk": "total",
    "side": "over",
    "line": 139.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 3.8,
    "ev": null,
    "units": 0.0,
@@ -2723,7 +2723,7 @@
    "mk": "spread",
    "side": "home",
    "line": 6.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.9,
    "ev": null,
    "units": 0.0,
@@ -2832,7 +2832,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 30487,
+  "snapshots": 30494,
   "buckets": [
    {
     "when": "24h+",
@@ -2854,12 +2854,12 @@
    },
    {
     "when": "1-6h",
-    "clvN": 2492,
+    "clvN": 2493,
     "clvRet": -0.0416,
-    "clvT": -35.2,
+    "clvT": -35.22,
     "clv": 0.06,
-    "beat": 0.163,
-    "still": 0.701
+    "beat": 0.162,
+    "still": 0.702
    },
    {
     "when": "<1h",
@@ -21726,7 +21726,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-29T15:11:10Z",
+ "checked": "2026-11-29T15:14:41Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
