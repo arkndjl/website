@@ -86,8 +86,8 @@
 - Every piece is a whole, solid cut: no part of it knocked out to the background, nothing half see-through, no stray bits.
   `scripts/catalogue_check.py` (build gate) fails a cut with holes, bleed or loose bits; real gaps (chains, straps) go in its
   OPEN list and clear acrylic in CLEAR only after a look. The tiles keep each piece clear of the caption and the small NEW tag.
-- OUTFITS tab (Noah, Nov 29): `layouts/shortcodes/arkndjlfits.html`, after `arkndjlcatalog` in content/arkndjl-catalog.md; `#outfits`
-  opens it. The browser reads each wearable cutout's colours (OKLab k-means) and scores outfits on colour rules (hue harmony,
+- SHUFFLE tab (was OUTFITS; Noah, Nov 29): `layouts/shortcodes/arkndjlfits.html`, after `arkndjlcatalog` in content/arkndjl-catalog.md; `#shuffle`
+  opens it (old `#outfits:<ids>` links too). OUTFITS (`#outfits`) is every outfit Noah checked, newest first, each card opening in SHUFFLE. The browser reads each wearable cutout's colours (OKLab k-means) and scores outfits on colour rules (hue harmony,
   palette size, neutral anchor, value contrast, near misses such as black on navy, saturation balance, echo); shuffle shows only
   82 and up (`THRESH`). A rule set, not a fitted model (no labels to test on). Never edits data/arkcatalog.json.
 - Outfit ratings (Noah, Nov 29): a check and an X for everyone (`/api/fits` in worker/site.js; visitors one vote an outfit, 300 a day
