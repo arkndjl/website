@@ -248,8 +248,9 @@ async function fits(url, request, env) {
 //   GET  /api/views               -> {"catalogue": {"v": 120}, "catalogue:W1-06": {"v": 9}, ...}
 //   POST /api/views/<key>/view    -> {"v", "counted"}
 // Keys: VIEW_KEYS names each page (the CATALOGUE page itself is "catalogue"); "<page>:<item>" counts one item on that page
-// (a CATALOGUE piece opened to its store, by its id). A new page = a new entry in VIEW_KEYS.
-const VIEW_KEYS = { catalogue: "/stclaire/catalogue/" };
+// (a CATALOGUE piece opened to its store, by its id; "video:<YouTube id>" a play started in a site video player, assets/js/ytpix.js,
+// which has no page of its own and so needs an item). A new page = a new entry in VIEW_KEYS.
+const VIEW_KEYS = { catalogue: "/stclaire/catalogue/", video: "" };
 const VIEW_ITEM = /^[A-Za-z0-9_-]{1,24}$/;
 
 async function views(url, request, env) {
@@ -263,7 +264,7 @@ async function views(url, request, env) {
   if (request.method !== "POST") return json({ error: "method" }, 405, { allow: "GET, POST" });
   const [key, act] = parts;
   const [page, item, extra] = String(key || "").split(":");
-  if (parts.length !== 2 || act !== "view" || extra !== undefined || !Object.hasOwn(VIEW_KEYS, page) || (item !== undefined && !VIEW_ITEM.test(item))) {
+  if (parts.length !== 2 || act !== "view" || extra !== undefined || !Object.hasOwn(VIEW_KEYS, page) || (!VIEW_KEYS[page] && item === undefined) || (item !== undefined && !VIEW_ITEM.test(item))) {
     return json({ error: "path" }, 400);
   }
   const origin = request.headers.get("origin");

@@ -38,7 +38,10 @@ draft = false
 {{< sitestats part="views" class="desk__wide" >}}
 {{< sitestats part="trend" >}}
 {{< sitestats part="traffic" >}}
+{{< countstats part="chart" class="desk__wide" >}}
 {{< articlestats >}}
+{{< countstats part="videos" >}}
+{{< countstats part="songs" >}}
 {{< cataloguestats >}}
 {{< /desk >}}
 {{< desk tab="build" >}}
