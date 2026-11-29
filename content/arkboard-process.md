@@ -42,6 +42,7 @@ draft = false
 {{< articlestats >}}
 {{< countstats part="videos" >}}
 {{< countstats part="songs" >}}
+{{< cataloguestats >}}
 {{< /desk >}}
 {{< desk tab="build" >}}
 {{< sitestats part="build" class="desk__wide" >}}

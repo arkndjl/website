@@ -173,7 +173,7 @@ ARKLOG = {
     'scoreboard': '{{< lazytab tab="scoreboard" >}}{{< arklogboard tab="scoreboard" >}}{{< /lazytab >}}',
     'traffic': '{{< desk tab="traffic" >}}\n{{< sitestats part="views" class="desk__wide" >}}\n{{< sitestats part="trend" >}}\n'
                '{{< sitestats part="traffic" >}}\n{{< countstats part="chart" class="desk__wide" >}}\n{{< articlestats >}}\n'
-               '{{< countstats part="videos" >}}\n{{< countstats part="songs" >}}\n{{< /desk >}}',
+               '{{< countstats part="videos" >}}\n{{< countstats part="songs" >}}\n{{< cataloguestats >}}\n{{< /desk >}}',
     'build': '{{< desk tab="build" >}}\n{{< sitestats part="build" class="desk__wide" >}}\n{{< /desk >}}',
     'data': '{{< desk tab="data" >}}\n{{< sitestats part="fresh" class="desk__wide" >}}\n{{< /desk >}}',
 }
