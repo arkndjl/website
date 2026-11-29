@@ -197,7 +197,7 @@ async function posts(url, request, env) {
 }
 
 // /api/fits: ratings of CATALOGUE outfits (layouts/shortcodes/arkndjlfits.html), the labels scripts/outfits_fit.py refits the
-// colour weights on. Anyone can rate; Noah's votes carry the rating key (checked against its SHA-256 here; the key itself is never
+// colour weights on. Anyone can rate; Noah's votes carry the rating key (checked against its SHA-256 here, and by the page before it opens the private RATINGS view; the key itself is never
 // in the repo, Noah opens /stclaire/catalogue/?rate=<key> once and the page keeps it) and are kept apart as who = "noah". A
 // visitor is the browser's own random id (local storage): one vote an outfit, rating it again replaces it, and per IP a day at
 // most 300 votes.
