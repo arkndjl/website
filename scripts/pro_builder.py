@@ -386,6 +386,9 @@ def season_value(p, i):
     return p['dev'][min(i, 2)] or 0.0
 
 
+TVM = [None]
+
+
 def team_views(lg, teams, players, cap):
     """timeline, needs, scenarios, trade fits and the plan metrics for every team"""
     by = {}
@@ -403,6 +406,9 @@ def team_views(lg, teams, players, cap):
         w = [i for i in range(3) if t['valRk'][i] <= WINDOW]
         t['win'] = w
         t['mode'] = 'now' if 0 in w else 'window' if w else 'rebuild'
+    # the team verdict (scripts/team_verdict.py) on value under contract, this season and the next two
+    import team_verdict as TV
+    TVM[0] = TV.apply(teams, [lambda t, i=i: t['val'][i] or 0 for i in range(3)], lg)
     # needs: value under contract next season at each position group, z across the league (negative = need)
     G = GROUPS[lg]
     vals = {g: [sum(season_value(p, 1) for p in by.get(t['tm'], []) if p.get('g') == g) for t in teams] for g in G}
@@ -492,7 +498,7 @@ def build(lg):
     teams.sort(key=lambda t: t['name'] or t['tm'])
     out = {'lg': lg, 'vl': {'nba': 'VORX', 'nfl': 'WAR', 'nhl': 'WAR'}[lg], 'season': T['season'], 'label': T['label'], 'asof': T['asof'], 'years': T['years'], 'cap': cap,
            'min': T['min'], 'rate': r2(rate, 2), 'read': read, 'tax': T.get('tax'), 'apron1': T.get('apron1'), 'apron2': T.get('apron2'),
-           'groups': GROUPS[lg], 'window': WINDOW, 'lgAge': lgAge, 'posLines': bool(R.get('posPass')), 'line': R.get('line'),
+           'groups': GROUPS[lg], 'window': WINDOW, 'lgAge': lgAge, 'tv': TVM[0], 'posLines': bool(R.get('posPass')), 'line': R.get('line'),
            'test': {k: V.get(k) for k in ('n', 'years', 'acc', 'pass', 'realized')} if V else None,
            'testVs': (R.get('agedp_vs') if read == 'repl' else V.get('agedp_vs') if read == 'agedp' else V.get('last_vs')) if V else None,
            'repTest': {k: R.get(k) for k in ('n', 'years', 'acc', 'agedp_vs', 'pass', 'posPass', 'core')} if R else None,

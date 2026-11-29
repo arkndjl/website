@@ -277,6 +277,10 @@
   strength band (now, next season, roster chain seasons 2-3, value: WAR, wins over replacement, NIL $ a win); the NIL bar; CFB the
   field with backups, CBB the rotation with P(on roster) for three seasons; boxed portal / transfer targets, leaving (why, DECT) and
   recruits (class, targets with P). Shared pieces `tbHead`, `tbBand`, `tbCol`, `tbBudget`.
+- Team verdict (Noah, Nov 29; `scripts/team_verdict.py`, all five builders, the plaque on every team builder card): CONTENDER, LAST
+  CALL, ASCENDING, HOLDING, REBUILD from the projected rank over three seasons (college roster chain y1-y3, pro value under contract
+  seasons 0-2) against the league's top seed group (`LINES`: CFB 12, CBB 16, pros 8) and the bottom third. A label on tested
+  projections, no gate; Process entry "team verdict" (`_tv_body` in library_glossary.py). `--test` after a change.
 - CBB development curve (`dev.py` -> `data/team_years_dev.json`, class, age, level, minutes) shows pXPM by season; it is not in the
   team chain (failed there next season) and CFB has none yet: both in data/retests.json.
 

@@ -249,6 +249,25 @@ _PBTEST = re.sub(r'(?<![\d.])0\.(\d)', r'.\1', _pbtest()) if _PBV else ''
 _PBMKT = re.sub(r'(?<![\d.])0\.(\d)', r'.\1', _pbmarket()) if _PBV else ''
 _PBPICK = re.sub(r'(?<![\d.])0\.(\d)', r'.\1', _pbpick()) if _PBP else ''
 _DR = ld('data/dect_fit.json')                             # DECT, declare / even / college / transfer in dollars (scripts/dect.py)
+_TV = {k: (ld(f).get('tv') or {}) for k, f in (('CFB', 'static/data/cfb-builder.json'), ('CBB', 'static/data/cbb-builder.json'), ('NFL', 'static/data/builder/nfl.json'),
+       ('NBA', 'static/data/builder/nba.json'), ('NHL', 'static/data/builder/nhl.json'))}   # scripts/team_verdict.py
+
+
+def _tv_body():
+    live = [k for k in _TV if _TV[k].get('n')]
+    lines = ', '.join(f'{k} {_TV[k]["line"]} of {_TV[k]["teams"]}' for k in live)
+    counts = '; '.join(f'{k} ' + ', '.join(f'{_TV[k]["n"][v]} {v.lower()}' for v in _TV[k]['order']) for k in live)
+    return ['Each season\'s projected strength is ranked across the league. In college that is the roster chain\'s rating for the next three seasons, '
+            'and in the pros it is value under contract this season and the next two.',
+            f'The contender line is the league\'s top seed group: the CFP field in football, the top four seed lines in college basketball, and the top four '
+            f'seeds in each conference in the NBA, NFL and NHL ({lines}). The floor is the bottom third of the league.',
+            'CONTENDER is inside the line the first two seasons. LAST CALL is inside it the first season only. ASCENDING is outside it the first season and '
+            'inside it in season two or three, or up a sixth of the league or more into the top half by season three. REBUILD is in the bottom third all '
+            'three seasons, and HOLDING is everything else.',
+            'It reads projections that passed their own held-out tests (the roster chain, value under contract), so it has no test of its own.',
+            f'Now: {counts}.']
+
+
 _TBX = {'cfb': ld('static/data/cfb-builder.json').get('nxFit') or {}, 'cbb': ld('static/data/cbb-builder.json').get('nxFit') or {}}   # scripts/team_builder_next.py
 _DX = {k: ld(f'scripts/research/dect_features_nov27/results_{k}.json') for k in ('ret', 'cbb_move', 'cfb_move')}   # DECT as a feature (failed; scripts/research/dect_features_nov27)
 _RP = ld('data/return_pay.json')                           # draft pay vs college pay in Return% (scripts/research/ret_pay_nov27/pay.py)
@@ -947,6 +966,8 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
        f'DECT as an input failed everywhere it was tested. In Ret% the staying edge made held-out log loss worse in both sports (CFB t = {_DX["ret"]["cfb"]["terms"]["R1 ce"]["lodo"]["t"]}, CBB t = {_DX["ret"]["cbb"]["terms"]["R1 ce"]["lodo"]["t"]} against it). CBB Transfer%: DECT t = {_DX["cbb_move"]["move"]["terms"]["T4 dect"]["A"]["t"]} on 2025-26 (needs 2), school pay per market dollar t = {_DX["cbb_move"]["move"]["terms"]["T2 k"]["A"]["t"]}, market over school pay t = {_DX["cbb_move"]["move"]["terms"]["T1 zgap"]["A"]["t"]}. CBB landing, money per market dollar at the destination t = {_DX["cbb_move"]["land"]["L1 dest_k"]["A"]["t"]}. CFB Transfer% has one fall board to test on and is retested after the 2026-27 cycle. DECT shows on the builder for reading only.',
        _tbx_pot(), _tbx_years(), _tbx_dev(), *_tbx_start()],
       'CFB team builder, CBB team builder', ['CFB', 'CBB']),
+    E('team verdict', 'Where a team stands over its next three seasons: CONTENDER, LAST CALL, ASCENDING, HOLDING or REBUILD.', _tv_body(),
+      'team builder GFX cards: CFB, CBB, NFL, NBA, NHL', ['CFB', 'CBB', 'NFL', 'NBA', 'NHL']),
     E('FBS%', 'The chance an FCS player is on an FBS roster next season.',
       ['A logit on 2023-26 FCS-to-FBS moves: production, team strength, year in school and position. It is capped at 1 - Draft%.'],
       'CFB FCS board', ['CFB']),
