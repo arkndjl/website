@@ -14,6 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOLE, BLEED, MIN_PX, SPECK = .004, .05, 300, .02
 # real gaps, checked by eye Nov 29 2026
 OPEN = {
+    'john-hardy-curb-chain-bracelet-sterling-11-mm.webp',
     'kith-x-knicks-2026-nba-champions-mug.webp', 'kith-x-wilson-knicks-mini-hoop.webp', 'kith-x-knicks-2026-nba-champions-teddy-bear-sold-out.webp',
     'porter-yoshida-tanker-fanny-pack-black.webp', 'vivienne-westwood-max-small-backpack-black-croc.webp', 'acne-studios-mohair-ear-flap-beanie-light-pink.webp', 'bikerringshop-cuban-link-chain-10-mm-sterling.webp', 'kartell-bourgie-lamp-chromed.webp',
     'nike-shox-nz-met-silver-and-black.webp', 'timberland-premium-6-inch-boot-black-nubuck.webp', 'bikerringshop-heavy-curb-bracelet-sterling.webp', 'akila-stereo-matte-silver-and-iris.webp', 'nothing-headphone-a-pink.webp',
