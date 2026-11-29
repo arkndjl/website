@@ -1298,7 +1298,7 @@
      "short": "Each program's next season: who comes back, who leaves, the class, the signings the budget buys, and what the team projects to be.",
      "body": [
       "Returners count at their chance to be back (Ret%, Transfer%, the draft), the class at its chance to be on the field, signings at Transfer% x landing odds. Money is the school's NIL budget (its roster yNIL, which shares the reported budget) as a soft limit.",
-      "Football strength is Elo from the plan's college WAR, fit on this season's Elo across FBS (R2 = 0.63, n = 138). Basketball strength is the ARK rating of the plan's rotation.",
+      "Football strength is Elo from the plan's college WAR, fit on this season's Elo across FBS (R2 = 0.62, n = 138). Basketball strength is the ARK rating of the plan's rotation.",
       "xW is wins over a conference schedule at every team's projected strength: 12 games in football, 31 in basketball. Wins over replacement are xW less a 10th-percentile team on the same schedule, and NIL $ a win is next season's spend over those wins.",
       "DECT as an input failed everywhere it was tested. In Ret% the staying edge made held-out log loss worse in both sports (CFB t = 2.96, CBB t = 0.72 against it). CBB Transfer%: DECT t = 1.47 on 2025-26 (needs 2), school pay per market dollar t = 1.61, market over school pay t = 0.17. CBB landing, money per market dollar at the destination t = 1.15. CFB Transfer% has one fall board to test on and is retested after the 2026-27 cycle. DECT shows on the builder for reading only.",
       "Targets are uncommitted recruits a school is in on. His chance to sign there is the ARK lean model's for that school when the model has him (its top three schools), else On3's RPM share, else his visits: the rate at which committed recruits signed with a school they took an official visit to was .44 with 2, .32 with 3, .24 with 4 official visits and .18 with five or more. Those rates include visits after the commitment, so they run high. A school under 5% is left off. Next class targets add their chance times what they add to the plan (football: On% times the room AV of his Y1 FV, in Elo; basketball: the team rating of his projected XPM in the rotation), shown as plan + targets.",
@@ -1819,7 +1819,7 @@
       "A Plackett-Luce fit on the CFP releases 2017-25: losses, wins, rating, wins above bubble and P4. Held out field log loss is .029, compared to .090.",
       "Committee memory: final score = c × model + a × (26 - CFP rank) / 25 + d × wins above bubble since the release, with a, c and d by weeks to Selection Sunday.",
       "Fit 2017-21 and held 2022-25 (20 releases), final-ranking log lik goes from -865.9 to -714.2 (t = 4.5), and seed log loss from 2.477 to 2.422 (t = 1.8).",
-      "2026 rules: the P4 champions are in, plus the best G6 champion, and Notre Dame if it is in the top 12. The top 4 get byes."
+      "2026 rules: the P4 champions are in, plus the best-ranked G6 team whether or not it won its conference, and Notre Dame if it is in the top 12. Seeds go straight by the ranking and the top 4 get byes. A title game on the schedule is played as listed."
      ],
      "where": "CFB season odds (Bye, Semis, Natl title), bracket",
      "sports": [
@@ -3299,7 +3299,7 @@
      "65",
      "All-Pro or 3+ Pro Bowls",
      "~7",
-     "5 of 5,208 (0.10%)",
+     "4 of 5,208 (0.08%)",
      "0.49 / 0.17",
      "top 10 pick",
      "65+: 71.2 -> 74.9 (n 19, 50+ 100%)"
@@ -3308,7 +3308,7 @@
      "60",
      "Pro Bowler",
      "~16",
-     "12 of 5,208 (0.23%)",
+     "11 of 5,208 (0.21%)",
      "0.40 / 0.13",
      "1st round",
      "60-64: 62.8 -> 60.6 (n 10, 50+ 70%)"
@@ -3317,7 +3317,7 @@
      "55",
      "6+ seasons as a starter",
      "~25",
-     "21 of 5,208 (0.40%)",
+     "22 of 5,208 (0.42%)",
      "0.31 / 0.10",
      "late 1st / 2nd round",
      "55-59: 57.3 -> 59.5 (n 17, 50+ 65%)"
@@ -3335,7 +3335,7 @@
      "45",
      "2+ seasons as a starter",
      "~43",
-     "201 of 5,208 (3.9%)",
+     "200 of 5,208 (3.8%)",
      "0.09 / 0.05",
      "rounds 3-4",
      "45-49: 47.2 -> 46.1 (n 167, 50+ 37%)"
@@ -3344,7 +3344,7 @@
      "40",
      "rotation, 48+ games",
      "~64",
-     "272 of 5,208 (5.2%)",
+     "271 of 5,208 (5.2%)",
      "0 / 0.02",
      "rounds 4-6",
      "40-44: 42.4 -> 42.3 (n 80, 50+ 32%)"
@@ -3353,7 +3353,7 @@
      "35",
      "backup, 16+ games",
      "~98",
-     "382 of 5,208 (7.3%)",
+     "383 of 5,208 (7.4%)",
      "0 / 0.01",
      "late round",
      "35-39: 37.3 -> 36.2 (n 107, 50+ 21%)"
@@ -3362,7 +3362,7 @@
      "30",
      "drafted / camp roster",
      "~150",
-     "540 of 5,208 (10.4%)",
+     "541 of 5,208 (10.4%)",
      "0 / 0",
      "late round / UDFA",
      "30-34: 32.3 -> 32.6 (n 165, 50+ 17%)"
@@ -3380,7 +3380,7 @@
   },
   {
    "board": "CBB / NBA prospects",
-   "note": "The outcome is peak NBA XPM, for careers ending 2008-16. Per class is the careers in the band in a college class, and per board is the players on a preseason board who reach that FV or better. pct is the share of the live D-I board (5,561). Stretch: the headline is the mean up to 55.9, then a straight line to 80 at 63.3 (an 80 about once every 5 seasons).",
+   "note": "The outcome is peak NBA XPM, for careers ending 2008-16. Per class is the careers in the band in a college class, and per board is the players on a preseason board who reach that FV or better. pct is the share of the live D-I board (5,563). Stretch: the headline is the mean up to 55.9, then a straight line to 80 at 63.3 (an 80 about once every 5 seasons).",
    "cols": [
     "FV",
     "meaning (rarity anchor; most common role in band)",
@@ -3456,7 +3456,7 @@
      "50",
      "4+ seasons as a starter; most common: 4+ seasons as a starter (31%)",
      "3.56",
-     "2 of 5,561 (0.04%)",
+     "2 of 5,563 (0.04%)",
      "+0.0 to +0.6",
      "28",
      "median pick 17, 84% drafted",
@@ -3466,7 +3466,7 @@
      "45",
      "2+ seasons as a starter; most common: 2+ seasons as a starter (34%)",
      "5.89",
-     "11 of 5,561 (0.20%)",
+     "11 of 5,563 (0.20%)",
      "-0.6 to +0.0",
      "43",
      "median pick 23, 85% drafted",
@@ -3476,7 +3476,7 @@
      "40",
      "rotation, 3+ seasons; most common: rotation, 3+ seasons (35%)",
      "7.33",
-     "27 of 5,561 (0.49%)",
+     "27 of 5,563 (0.49%)",
      "-1.4 to -0.6",
      "64",
      "median pick 19, 83% drafted",
@@ -3486,7 +3486,7 @@
      "35",
      "bench, 100+ games; most common: bench, 100+ games (52%)",
      "12",
-     "51 of 5,561 (0.92%)",
+     "51 of 5,563 (0.92%)",
      "-2.1 to -1.4",
      "104",
      "median pick 29, 66% drafted",
@@ -3496,7 +3496,7 @@
      "30",
      "reached the NBA; most common: reached the NBA (83%)",
      "23",
-     "93 of 5,561 (1.7%)",
+     "93 of 5,563 (1.7%)",
      "-3.5 to -2.1",
      "191",
      "median pick 38, 57% drafted",
@@ -3587,7 +3587,7 @@
      "0.66+ peak WAR a season",
      "top 30",
      "top 14.2% of picks",
-     "9 / 65",
+     "9 / 64",
      "45-49: 47.4 -> 49.1 (n 68, NHL 98%)"
     ],
     [
@@ -3595,7 +3595,7 @@
      "0.28+ peak WAR a season",
      "top 45 (NHL career)",
      "top 21.3% of picks",
-     "23 / 118",
+     "22 / 116",
      "40-44: 42.2 -> 43.8 (n 119, NHL 98%)"
     ],
     [
@@ -3603,7 +3603,7 @@
      "some NHL games",
      "-",
      "-",
-     "90 / 300",
+     "89 / 300",
      "30-34: 32.1 -> 31.3 (n 440, NHL 64%)"
     ],
     [
@@ -3611,14 +3611,14 @@
      "no NHL games",
      "-",
      "-",
-     "189 / 300",
+     "194 / 300",
      "20-24: 23.0 -> 23.7 (n 804, NHL 24%)"
     ]
    ]
   },
   {
    "board": "Soccer prospects",
-   "note": "The outcome is the best three GAR seasons at ages 22-26, by rarity within a birth year and position group (players who were 22 in 2013-21). pct is the share of the live pool of 31,490 under-22s. Stretch: the headline is the mean up to 64.8, then a straight line to 80 at 71.8 (an 80 about once every 5 seasons).",
+   "note": "The outcome is the best three GAR seasons at ages 22-26, by rarity within a birth year and position group (players who were 22 in 2013-21). pct is the share of the live pool of 31,512 under-22s. Stretch: the headline is the mean up to 64.8, then a straight line to 80 at 71.8 (an 80 about once every 5 seasons).",
    "cols": [
     "FV",
     "meaning",
@@ -3631,70 +3631,70 @@
      "80",
      "peak GAR a season GK 20.0 / D 16.3 / M 16.6 / F 15.7",
      "one in two birth years at the position",
-     "1 of 31,490 (<0.01%)",
+     "1 of 31,512 (<0.01%)",
      "-"
     ],
     [
      "75",
      "peak GAR a season GK 20.0 / D 14.9 / M 15.9 / F 15.0",
      "the best of a birth year at the position",
-     "1 of 31,490 (<0.01%)",
+     "1 of 31,512 (<0.01%)",
      "-"
     ],
     [
      "70",
      "peak GAR a season GK 15.2 / D 13.3 / M 14.0 / F 13.4",
      "top 3 of a birth year at the position",
-     "1 of 31,490 (<0.01%)",
+     "1 of 31,512 (<0.01%)",
      "-"
     ],
     [
      "65",
      "peak GAR a season GK 12.2 / D 11.8 / M 11.6 / F 10.6",
      "top 8 at the position",
-     "2 of 31,490 (<0.01%)",
+     "2 of 31,512 (<0.01%)",
      "65-69: 67.1 -> 67.8 (n 15, 50+ 100%)"
     ],
     [
      "60",
      "peak GAR a season GK 10.3 / D 10.2 / M 9.3 / F 8.8",
      "top 20 at the position",
-     "16 of 31,490 (0.05%)",
+     "16 of 31,512 (0.05%)",
      "60-64: 62.2 -> 61.6 (n 70, 50+ 94%)"
     ],
     [
      "55",
      "peak GAR a season GK 6.9 / D 8.4 / M 7.5 / F 7.2",
      "top 45 at the position",
-     "45 of 31,490 (0.14%)",
+     "45 of 31,512 (0.14%)",
      "55-59: 57.4 -> 57.1 (n 131, 50+ 81%)"
     ],
     [
      "50",
      "peak GAR a season GK 5.5 / D 6.7 / M 5.8 / F 5.7",
      "top 90 (big-five regular) at the position",
-     "106 of 31,490 (0.34%)",
+     "108 of 31,512 (0.34%)",
      "50-54: 52.1 -> 51.4 (n 338, 50+ 59%)"
     ],
     [
      "45",
      "peak GAR a season GK 3.9 / D 5.4 / M 4.5 / F 4.6",
      "top 150 at the position",
-     "223 of 31,490 (0.71%)",
+     "223 of 31,512 (0.71%)",
      "45-49: 47.3 -> 47.4 (n 623, 50+ 44%)"
     ],
     [
      "40",
      "peak GAR a season GK 2.8 / D 4.3 / M 3.5 / F 3.4",
      "top 250 (top-flight regular) at the position",
-     "426 of 31,490 (1.4%)",
+     "427 of 31,512 (1.4%)",
      "40-44: 42.2 -> 41.8 (n 1066, 50+ 26%)"
     ],
     [
      "30",
      "some senior value",
      "-",
-     "1,731 of 31,490 (5.5%)",
+     "1,736 of 31,512 (5.5%)",
      "30-34: 32.2 -> 32.5 (n 4378, 50+ 8%)"
     ],
     [

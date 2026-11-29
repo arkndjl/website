@@ -2518,6 +2518,9 @@ const gamesCfbdNow = withEspnScores(await source(`games${SEASON}cfbd.json`, () =
 function withEspnScores(list, espnGames) {
   const by = Object.fromEntries((espnGames || []).filter(g => g.done && isFinite(g.hs) && isFinite(g.as)).map(g => [String(g.id), g]));
   let n = 0;
+  // ESPN's game note ("SEC Championship") where CFBD has none: the season sim plays a listed title game as listed
+  const note = Object.fromEntries((espnGames || []).filter(g => g.note).map(g => [String(g.id), g.note]));
+  for (const g of list || []) if (!g.notes && note[String(g.id)]) g.notes = note[String(g.id)];
   for (const g of list || []) {
     const e = by[String(g.id)]; if (g.completed || !e) continue;
     const pts = id => String(id) === String(e.home) ? e.hs : String(id) === String(e.away) ? e.as : null;
@@ -3346,7 +3349,7 @@ if (model) {
 // the model report and season simulation: data/cfb_model.json
 if (model) {
   const T = Object.fromEntries(teamList.map(t => [t.tid, t]));
-  fs.writeFileSync(path.join(ROOT, 'data', 'cfb_model.json'), JSON.stringify({ asof: out.asof, report: model.report, live: { record: rec, ou: ouRec },
+  fs.writeFileSync(path.join(ROOT, 'data', 'cfb_model.json'), JSON.stringify({ asof: out.asof, regDone: !!model.sim.regDone, ccgLeft: model.sim.ccgLeft ?? null, report: model.report, live: { record: rec, ou: ouRec },
     sim: model.sim.filter(s => T[s.tid]).map(s => ({ ...s, team: T[s.tid].team, abbr: T[s.tid].abbr, logo: T[s.tid].logo, rating: r1(model.rating[s.tid] ?? 0), situ: model.situ?.[s.tid] || null,
       ratingRk: null })).sort((a, b) => b.rating - a.rating).map((s, i) => ({ ...s, ratingRk: i + 1 })) }, null, 1) + '\n');
   // projected CFP bracket: data/brackets/cfb.json (layouts/shortcodes/bracket.html)
@@ -3355,7 +3358,7 @@ if (model) {
     const tm = id => T[id] ? { n: T[id].team, a: T[id].abbr, logo: T[id].logo } : { n: id };
     const teams = Object.fromEntries(Object.keys(bk.odds).map(id => [id, tm(id)]));
     fs.mkdirSync(path.join(ROOT, 'data', 'brackets'), { recursive: true });
-    fs.writeFileSync(path.join(ROOT, 'data', 'brackets', 'cfb.json'), JSON.stringify({ asof: out.asof, sims: 10000, ...bk, teams,
+    fs.writeFileSync(path.join(ROOT, 'data', 'brackets', 'cfb.json'), JSON.stringify({ asof: out.asof, sims: 10000, regDone: !!model.sim.regDone, ...bk, teams,
       groups: [{ name: 'CFP', n: 12, seeds: bk.seeds }] }) + '\n');
   }
 }

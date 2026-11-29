@@ -1,7 +1,7 @@
 +++
 title = "Standings :: ARKBOARD"
 url = "/arkboard/standings/"
-description = "Standings, no model numbers: NFL, NBA and NHL standings and the playoff picture as it stands; college football and college basketball conference standings with the AP, Coaches and CFP polls; official stat leaders; scores and schedules; 18 soccer league tables, MLS and the UEFA league phases with goals and assists leaders; the ATP and WTA rankings; Valve's CS2 ranking."
+description = "Standings, no model numbers: NFL, NBA and NHL standings and the playoff picture as it stands; college football and college basketball conference standings, conference title games and tournament champions, with the AP, Coaches and CFP polls; official stat leaders; scores and schedules; 18 soccer league tables, MLS and the UEFA league phases with goals and assists leaders; the ATP and WTA rankings; Valve's CS2 ranking."
 keywords = ["arkboard", "standings", "games to watch", "best games this week", "nfl standings", "nba standings", "nhl standings", "college football standings", "college basketball standings", "playoff picture", "stat leaders", "ap poll", "coaches poll", "cfp rankings", "premier league table", "champions league table", "atp rankings", "wta rankings", "valve regional standings", "scores"]
 draft = false
 +++
@@ -22,8 +22,9 @@ draft = false
 {{< lazytab tab="NFL leaders" >}}{{< standings part="leaders" k="nfl" title="NFL stat leaders" tab="NFL leaders" icon="football" >}}{{< /lazytab >}}
 {{< lazytab tab="NFL scores" >}}{{< standings part="scores" k="nfl" title="NFL scores and schedule" tab="NFL scores" icon="football" >}}{{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="CFB" tabs="CFB standings,CFB polls,CFB bracket,CFB leaders,CFB scores" sub="true" label="CFB views" >}}
+{{< wintabs tab="CFB" tabs="CFB standings,CFB titles,CFB polls,CFB bracket,CFB leaders,CFB scores" sub="true" label="CFB views" >}}
 {{< lazytab tab="CFB standings" >}}{{< standings part="table" k="cfb" title="CFB standings" tab="CFB standings" icon="football" >}}{{< /lazytab >}}
+{{< lazytab tab="CFB titles" >}}{{< standings part="titles" k="cfb" title="CFB conference championships" tab="CFB titles" icon="football" >}}{{< /lazytab >}}
 {{< lazytab tab="CFB polls" >}}{{< standings part="polls" k="cfb" title="CFB polls" tab="CFB polls" icon="football" >}}{{< /lazytab >}}
 {{< lazytab tab="CFB bracket" >}}{{< bracket k="cfb" title="CFP projected bracket" tab="CFB bracket" icon="football" >}}{{< /lazytab >}}
 {{< lazytab tab="CFB leaders" >}}{{< standings part="leaders" k="cfb" title="CFB stat leaders" tab="CFB leaders" icon="football" >}}{{< /lazytab >}}
@@ -36,8 +37,9 @@ draft = false
 {{< lazytab tab="NBA leaders" >}}{{< standings part="leaders" k="nba" title="NBA stat leaders" tab="NBA leaders" icon="basketball" >}}{{< /lazytab >}}
 {{< lazytab tab="NBA scores" >}}{{< standings part="scores" k="nba" title="NBA scores and schedule" tab="NBA scores" icon="basketball" >}}{{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="CBB" tabs="CBB standings,CBB polls,CBB bracket,CBB leaders,CBB scores" sub="true" label="CBB views" >}}
+{{< wintabs tab="CBB" tabs="CBB standings,CBB titles,CBB polls,CBB bracket,CBB leaders,CBB scores" sub="true" label="CBB views" >}}
 {{< lazytab tab="CBB standings" >}}{{< standings part="table" k="cbb" title="CBB standings" tab="CBB standings" icon="basketball" >}}{{< /lazytab >}}
+{{< lazytab tab="CBB titles" >}}{{< standings part="titles" k="cbb" title="CBB conference tournaments" tab="CBB titles" icon="basketball" >}}{{< /lazytab >}}
 {{< lazytab tab="CBB polls" >}}{{< standings part="polls" k="cbb" title="CBB polls" tab="CBB polls" icon="basketball" >}}{{< /lazytab >}}
 {{< lazytab tab="CBB bracket" >}}{{< bracket k="cbb" title="NCAA tournament projected bracket" tab="CBB bracket" icon="basketball" >}}{{< /lazytab >}}
 {{< lazytab tab="CBB leaders" >}}{{< standings part="leaders" k="cbb" title="CBB stat leaders" tab="CBB leaders" icon="basketball" >}}{{< /lazytab >}}
