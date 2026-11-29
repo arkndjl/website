@@ -1527,6 +1527,42 @@
    "run_hint": "python3 scripts/research/pro_builder_nov28/old_ages.py"
   },
   {
+   "key": "builder_extend_short",
+   "t": "Pro team builder: Extend (short term) from a one-season read (value next season against the one-season replacement line) beside the three-season Extend (long term)",
+   "sp": [
+    "NFL",
+    "NBA",
+    "NHL"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Nov 29: the one-season read tied last season carried forward (NFL .627 vs .624 t .42, NBA .714 vs .711 t .40, NHL .631 vs .627 t .53)",
+   "after": "nfl:champ:2027",
+   "lag": 30,
+   "trigger": "one more full season in each payroll panel",
+   "gate": "short_long.py one_vs_carry: t >= 2 and most seasons",
+   "run_hint": "python3 scripts/research/pro_builder_nov28/short_long.py"
+  },
+  {
+   "key": "builder_age_pos",
+   "t": "Pro team builder: the verdict projection's age curve by position group (age group x position) in place of age group alone",
+   "sp": [
+    "NFL",
+    "NBA",
+    "NHL"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Nov 29: right calls NFL .591 to .560 (t -3.76), NBA .679 to .675 (t -.67), NHL .622 to .625 (t .41)",
+   "after": "nfl:champ:2027",
+   "lag": 30,
+   "trigger": "one more full season in each payroll panel (more rows in each age x position cell)",
+   "gate": "short_long.py pos_vs_read: t >= 2 and most seasons",
+   "run_hint": "python3 scripts/research/pro_builder_nov28/short_long.py"
+  },
+  {
    "key": "builder_future_score",
    "t": "Pro team builder: future score (age curve times stay rate on every player, summed) against win share over the next three seasons",
    "sp": [

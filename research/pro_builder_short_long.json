@@ -1,0 +1,108 @@
+{
+ "nfl": {
+  "n": 2456,
+  "years": "2018-2022",
+  "line": "moved",
+  "acc": {
+   "read3": 0.5908,
+   "pos3": 0.5603,
+   "read1": 0.627,
+   "carry1": 0.6238
+  },
+  "one_vs_carry": {
+   "t": 0.42,
+   "won": "3/5",
+   "pass": false
+  },
+  "pos_vs_read": {
+   "t": -3.76,
+   "won": "1/5",
+   "pass": false
+  },
+  "age34": {
+   "read3": [
+    94,
+    0.617
+   ],
+   "pos3": [
+    94,
+    0.617
+   ],
+   "read1": [
+    94,
+    0.7447
+   ]
+  }
+ },
+ "nba": {
+  "n": 1807,
+  "years": "2018-2023",
+  "line": "new",
+  "acc": {
+   "read3": 0.679,
+   "pos3": 0.6752,
+   "read1": 0.7144,
+   "carry1": 0.7106
+  },
+  "one_vs_carry": {
+   "t": 0.4,
+   "won": "3/6",
+   "pass": false
+  },
+  "pos_vs_read": {
+   "t": -0.67,
+   "won": "3/6",
+   "pass": false
+  },
+  "age34": {
+   "read3": [
+    101,
+    0.5842
+   ],
+   "pos3": [
+    101,
+    0.5941
+   ],
+   "read1": [
+    101,
+    0.7624
+   ]
+  }
+ },
+ "nhl": {
+  "n": 3249,
+  "years": "2016-2023",
+  "line": "moved",
+  "acc": {
+   "read3": 0.6223,
+   "pos3": 0.6251,
+   "read1": 0.631,
+   "carry1": 0.627
+  },
+  "one_vs_carry": {
+   "t": 0.53,
+   "won": "5/8",
+   "pass": false
+  },
+  "pos_vs_read": {
+   "t": 0.41,
+   "won": "5/8",
+   "pass": false
+  },
+  "age34": {
+   "read3": [
+    240,
+    0.5958
+   ],
+   "pos3": [
+    240,
+    0.6083
+   ],
+   "read1": [
+    240,
+    0.65
+   ]
+  }
+ },
+ "note": "Extend (short term) against Extend (long term), and age curves by position, for the pro team builder verdicts\n(Noah, Nov 29, after the Ravens' Calais Campbell read Extend at 40).\n\n    python3 scripts/research/pro_builder_nov28/short_long.py [nfl nba nhl]   -> research/pro_builder_short_long.json\n\nRows, walk-forward folds and the replacement line set (deals with a new team in the NFL and NHL, every new deal in the NBA)\nare replace.py's.\n\n  one season   the same read on one season: his value in s + 1 = c0 + c1 v + c2 cost1 by age group, against the line\n               fit on new deals' first season (value in s + 1 on cost1); truth = he beat the all-season line in s + 1.\n               Ships (Extend short term) when it beats carry (v against the same line) at t >= 2 and most seasons.\n  age by pos   the three-season projection fit by age group within his position group (fallback: the age group) against\n               the age group alone, on the three-season truth. Ships when it beats the read in use at t >= 2."
+}

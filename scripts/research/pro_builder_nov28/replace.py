@@ -114,6 +114,7 @@ def rows_of(lg):
         cost = [max(PAY.get((s + k, pid), 0.0) - S[s + k]['min'], 0.0) / S[s + k]['cap'] if PAY.get((s + k, pid), 0) > 0 else 0.0 for k in K]
         vr = [V.get((s + k, pid), 0.0) for k in K]
         rows.append({'s': s, 'id': pid, 'tm': TM[(s, pid)][0], 'age': a, 'b': bin_of(a), 'v': V[(s, pid)], 'c': sum(cost),
+                     'y1': vr[0], 'c1': cost[0],
                      'sum3': sum(vr), 'pos': group_of(lg, PS, PL, s, pid) or '?',
                      'new': abs(PAY[(s + 1, pid)] - PAY[(s, pid)]) > 0.1 * PAY[(s, pid)],
                      'moved': (s + 1, pid) in TM and TM[(s + 1, pid)][0] != TM[(s, pid)][0]})
