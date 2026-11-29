@@ -19,7 +19,7 @@ OUT = os.path.join(ROOT, 'data', 'arkcatalog.json')
 IMG = os.path.join(ROOT, 'static', 'img', 'arkcatalog')
 SRC = '/mnt/project-files/wardrobe/catalog.json'
 
-CAT = {'shoes': 'shoes', 'cap': 'accessories', 'hat': 'accessories', 'sleeves': 'accessories', 'ring': 'accessories', 'necklace': 'accessories', 'bag': 'accessories', 'belt': 'accessories', 'wallet': 'accessories', 'small': 'accessories', 'slippers': 'shoes', 'slides': 'shoes'}   # page categories; the rest are clothes
+CAT = {'shoes': 'shoes', 'cap': 'accessories', 'hat': 'accessories', 'sleeves': 'accessories', 'ring': 'accessories', 'necklace': 'accessories', 'bag': 'accessories', 'belt': 'accessories', 'wallet': 'accessories', 'small': 'accessories', 'slippers': 'shoes', 'slides': 'shoes', 'sunglasses': 'accessories', 'pendant': 'accessories'}   # page categories; the rest are clothes
 TYPE = {'tee': 'top', 'longsleeve': 'top', 'jersey': 'top', 'shirt': 'top', 'hoodie': 'top', 'sweater': 'top', 'jacket': 'outer', 'coat': 'outer',
         'pants': 'bottom', 'shorts': 'bottom', 'sweatpants': 'bottom', 'jeans': 'bottom', 'shoes': 'shoes', 'cap': 'cap', 'hat': 'cap'}
 
@@ -106,9 +106,10 @@ def build(src):
         src_img = i.get('cut') or i['img']
         if '/' not in src_img: src_img = 'img/' + src_img
         cutout(os.path.join(base, src_img)).save(os.path.join(IMG, s + '.webp'), 'WEBP', quality=88, method=6)
+        kind = 'sunglasses' if 'sunglasses' in i['name'].lower() else i['cat']   # tile shape stays the source cat
         r = {'id': i['id'], 'grp': g, 'img': s + '.webp', 'name': i['name'], 'brand': i['brand'],
-             'cat': CAT.get(i['cat'], 'clothes'), 'u': i['url'], 'd': i.get('added') or d.get('updated'),
-             'type': TYPE.get(i['cat'], 'acc'), 'shape': i['cat']}
+             'cat': CAT.get(kind, 'clothes'), 'u': i['url'], 'd': i.get('added') or d.get('updated'),
+             'type': TYPE.get(kind, 'acc'), 'shape': i['cat']}
         if isinstance(i.get('price'), str):   # a price in another currency ("€130"): shown as written, no dollar filters
             r['pt'] = i['price']
         elif i.get('price') is not None: r['price'] = i['price']
