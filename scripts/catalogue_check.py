@@ -14,6 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOLE, BLEED, MIN_PX, SPECK = .004, .05, 300, .02
 # real gaps, checked by eye Nov 29 2026
 OPEN = {
+    'bikerringshop-curb-link-wallet-chain-sterling-silver.webp', 'bikerringshop-tribal-hammered-id-bracelet-sterling-silver.webp', 'kartell-lantern-lamp-crystal.webp', 'kartell-lantern-lamp-smoked.webp', 'kartell-lantern-lamp-mauve.webp',
     'chrome-hearts-mini-extra-fancy-link-bracelet-sterling-silver.webp', 'vitaly-kusari-bracelet-stainless-steel.webp',
     'hatton-labs-silver-rope-chain-sterling-20-in.webp', 'chrome-hearts-cross-dog-tag-pendant-necklace-sterling-silver.webp',
     'vivienne-westwood-man-new-tiny-orb-pendant-oxi-silver.webp', 'chrome-hearts-fleur-de-lis-pendant-sterling-silver-pre-owned.webp',
