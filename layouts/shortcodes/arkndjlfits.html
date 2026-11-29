@@ -15,7 +15,7 @@
        shoes should pick up a piece) + 16 match (no near misses: two big pieces .018-.07 apart on the colour plane at the
        same lightness, black on navy) + 12 saturation balance (one loud piece at most, two only when they share a hue)
        + 6 echo (a colour picked up again on another piece). Shuffle draws only outfits at 82 or more (THRESH), never one of the
-       last 40 shown, never one Noah rated X; a lock keeps a piece and the rest are drawn around it. This is a rule set, not a fitted model: there are
+       last 40 shown, never one Noah rated X. This is a rule set, not a fitted model: there are
        no labels of outfits Noah likes to fit or test it on. Ratings (Nov 29): every check / X goes to /api/fits (worker/site.js) with the
        seven rule scores, Noah's tagged by his key; scripts/outfits_fit.py refits the weights and the line on them (data/outfits_fit.json) and the page reads
        that file once a refit ships. */ -}}
@@ -146,11 +146,6 @@
 .of-p[data-s="hat"]{align-items:flex-end}
 .of-p.is-in canvas{animation:of-in .28s steps(4) both}
 @keyframes of-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.of-lk{position:absolute;top:0;right:0;z-index:2;width:22px;height:22px;padding:0;border:1px solid var(--ac-line);background:#000;cursor:pointer;opacity:.0;transition:opacity .1s steps(2)}
-.of-p:hover .of-lk,.of-p:focus-within .of-lk,.of-lk[aria-pressed="true"],.of-b.is-touch .of-lk{opacity:1}
-.of-lk::before{content:"";position:absolute;inset:3px;background:#9a8cc4;-webkit-mask:var(--of-lock) center/14px 14px no-repeat;mask:var(--of-lock) center/14px 14px no-repeat}
-.of-lk[aria-pressed="true"]{background:var(--ac-a);border-color:var(--ac-a)}
-.of-lk[aria-pressed="true"]::before{background:#07060b}
 .of-ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5d5378;font-size:13px;letter-spacing:.2em}
 .of-ld[hidden]{display:none}
 .of-sd{display:grid;gap:10px;min-width:0}
@@ -185,7 +180,7 @@
 @media (max-width:760px){.of{grid-template-columns:minmax(0,1fr)}.of-sc b{font-size:22px}.of-rl span{letter-spacing:.02em;font-size:8px;white-space:nowrap;overflow:hidden}}
 @media (prefers-reduced-motion:reduce){.of-p.is-in canvas{animation:none}.of-go,.of-p canvas{transition:none}}
 </style>
-<div class="of" id="shuffle" data-of style="--of-dice:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v7H0z M1 1v5h5V1z M1.5 1.5h1v1h-1z M4.5 1.5h1v1h-1z M3 3h1v1H3z M1.5 4.5h1v1h-1z M4.5 4.5h1v1h-1z' fill-rule='evenodd'/%3E%3C/svg%3E&quot;);--of-yes:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M7 1h1v2H7v1H6v1H5v1H4v1H3V6H2V5H1V4H0V3h2v1h1v1h1V4h1V3h1V2h1z'/%3E%3C/svg%3E&quot;);--of-no:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h1v1h2V1h1V0h2v2H7v1H6v2h1v1h1v2H6V7H5V6H3v1H2v1H0V6h1V5h1V3H1V2H0z'/%3E%3C/svg%3E&quot;);--of-lock:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1h1v2h1v4H0V3h1V1h1z M2 1v2h3V1z M3 4v2h1V4z' fill-rule='evenodd'/%3E%3C/svg%3E&quot;)">
+<div class="of" id="shuffle" data-of style="--of-dice:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v7H0z M1 1v5h5V1z M1.5 1.5h1v1h-1z M4.5 1.5h1v1h-1z M3 3h1v1H3z M1.5 4.5h1v1h-1z M4.5 4.5h1v1h-1z' fill-rule='evenodd'/%3E%3C/svg%3E&quot;);--of-yes:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M7 1h1v2H7v1H6v1H5v1H4v1H3V6H2V5H1V4H0V3h2v1h1v1h1V4h1V3h1V2h1z'/%3E%3C/svg%3E&quot;);--of-no:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h1v1h2V1h1V0h2v2H7v1H6v2h1v1h1v2H6V7H5V6H3v1H2v1H0V6h1V5h1V3H1V2H0z'/%3E%3C/svg%3E&quot;)">
   <div class="of-bar">
     <button type="button" class="of-go" data-of-go disabled>SHUFFLE</button>
     <div class="of-ch" role="group" aria-label="layers"><button type="button" aria-pressed="true" data-of-opt="outer">jacket</button><button type="button" aria-pressed="true" data-of-opt="hat">hat</button><button type="button" aria-pressed="true" data-of-opt="acc">accessories</button></div>
@@ -393,7 +388,7 @@
   }
 
   /* ---- data ---- */
-  var by = {}, ready = false, booting = false, cur = {}, lock = {}, seen = [], opt = { outer: true, hat: true, acc: true };
+  var by = {}, ready = false, booting = false, cur = {}, seen = [], opt = { outer: true, hat: true, acc: true };
   function boot() {
     if (booting) return; booting = true;
     var left = rows.length;
@@ -426,7 +421,7 @@
   function key(f) { return [f.top, f.bottom, f.shoes].map(function (r) { return r.id; }).join(','); }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   // visitors (no rating key) see an outfit Noah checked first, seven shuffles in ten, until they have seen or rated them all;
-  // locks and the layer chips still apply
+  // the layer chips still apply
   var shownNoah = {};
   function noahPick() {
     if (RKEY || Math.random() > .7) return null;
@@ -436,7 +431,6 @@
       if (!ok || !(f.top && f.bottom && f.shoes)) return null;
       if (!f.x.length) f.x = null;
       if ((f.outer && !opt.outer) || (f.hat && !opt.hat) || (f.x && !opt.acc)) return null;
-      for (var sl in lock) if (lock[sl] && (sl === 'x' ? f.x !== cur.x : f[sl] !== cur[sl])) return null;
       return f;
     }).filter(Boolean);
     if (!pool.length) return null;
@@ -451,8 +445,8 @@
   }
   function fkey(f) { return [f.hat, f.outer, f.top, f.bottom, f.shoes].concat(f.x || []).filter(Boolean).map(function (r) { return r.id; }).join(','); }
   function draw() {
-    var T = by.top.filter(function (r) { return (!lock.top || r === cur.top) && !(lock.outer && cur.outer && r.mid && !lock.top); }), B = by.bottom.filter(function (r) { return !lock.bottom || r === cur.bottom; }), S = by.shoes.filter(function (r) { return !lock.shoes || r === cur.shoes; });
-    var base = { outer: lock.outer ? cur.outer : null, hat: lock.hat ? cur.hat : null, x: lock.x ? cur.x : null }, pass = [], best = null;
+    var T = by.top, B = by.bottom, S = by.shoes;
+    var base = { outer: null, hat: null, x: null }, pass = [], best = null;
     T.forEach(function (t) { B.forEach(function (b) { S.forEach(function (s) {
       var f = { top: t, bottom: b, shoes: s, outer: base.outer, hat: base.hat, x: base.x }, sc = score(list(f)).v;
       if (!best || sc > best.sc) best = { f: f, sc: sc };
@@ -463,7 +457,7 @@
     // optional layers, each only when the outfit still clears the line with it
     [['outer', .5], ['hat', .45], ['x', .55]].sort(function () { return Math.random() - .5; }).forEach(function (o) {
       var sl = o[0], on = sl === 'x' ? opt.acc : opt[sl];
-      if (lock[sl] || !on || Math.random() > o[1]) return;
+      if (!on || Math.random() > o[1]) return;
       var floor = Math.max(THRESH, score(list(f)).v - 2), cand;
       if (sl === 'x') {
         var pool = (by.acc || []).concat(by.jew || []), n = Math.random() < .5 ? 1 : 2, xs = [];
@@ -478,7 +472,7 @@
         if (cand.length) f[sl] = pick(cand);
       }
     });
-    if (!opt.outer && !lock.outer) f.outer = null; if (!opt.hat && !lock.hat) f.hat = null; if (!opt.acc && !lock.x) f.x = null;
+    if (!opt.outer) f.outer = null; if (!opt.hat) f.hat = null; if (!opt.acc) f.x = null;
     return f;
   }
 
@@ -578,8 +572,6 @@
     var c = document.createElement('canvas'), sc = Math.min(1, 600 / Math.max(sw, sh)); c.width = Math.max(1, Math.round(sw * sc)); c.height = Math.max(1, Math.round(sh * sc));
     c.getContext('2d').drawImage(r.im, sx, sy, sw, sh, 0, 0, c.width, c.height); c.setAttribute('role', 'img'); c.setAttribute('aria-label', a.title);
     a.appendChild(c);
-    var lk = document.createElement('button'); lk.type = 'button'; lk.className = 'of-lk'; lk.dataset.lk = tag; lk.setAttribute('aria-label', 'keep ' + a.title);
-    lk.setAttribute('aria-pressed', lock[tag] ? 'true' : 'false'); a.appendChild(lk);
     board.appendChild(a); return a;
   }
   function stars(r) {
@@ -885,11 +877,6 @@
   });
 
   go.addEventListener('click', shuffle);
-  board.addEventListener('click', function (e) {
-    var b = e.target.closest('.of-lk'); if (!b) return; e.preventDefault(); e.stopPropagation();
-    var t = b.dataset.lk; lock[t] = !lock[t]; board.querySelectorAll('.of-lk[data-lk="' + t + '"]').forEach(function (x) { x.setAttribute('aria-pressed', lock[t] ? 'true' : 'false'); });
-  });
-  board.addEventListener('touchstart', function () { board.classList.add('is-touch'); }, { passive: true, once: true });
   root.querySelectorAll('[data-of-opt]').forEach(function (b) {
     b.addEventListener('click', function () { var k = b.dataset.ofOpt; opt[k] = !opt[k]; b.setAttribute('aria-pressed', opt[k] ? 'true' : 'false'); shuffle(); });
   });
