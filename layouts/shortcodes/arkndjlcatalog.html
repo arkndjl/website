@@ -4,7 +4,11 @@
        The filter bar (.ac-f) reads each tile's data-*: search (brand, name, type), type, price band, sale (was > price; TBD = price not checked),
        brand, shelf (groups), sort. Any filter or sort drops the packed placement for an even grid; reset restores it. */ -}}
 {{- $c := site.Data.arkcatalog | default dict -}}
-{{- $rows := sort ($c.items | default slice) "o" -}}
+{{- /* newest first (Noah, Nov 28): o is the order pieces were added, so the tiles run from the highest o down, and the packed
+       grid is flipped top to bottom (row r of a piece h rows tall moves to B - (r + h - 1) + 1, B = the last row) so it stays
+       hole-free with the newest pieces on top */ -}}
+{{- $rows := sort ($c.items | default slice) "o" "desc" -}}
+{{- $B := 0 }}{{ range $rows }}{{ if isset . "r" }}{{ $e := sub (add .r (.h | default 2)) 1 }}{{ if gt $e $B }}{{ $B = $e }}{{ end }}{{ end }}{{ end -}}
 {{- $TL := dict "top" "tops" "bottom" "bottoms" "outer" "jackets" "shoes" "shoes" "cap" "caps" "acc" "accessories" "jewelry" "jewelry" "fragrance" "fragrance" "tech" "tech" "home" "home" -}}
 {{- $types := slice }}{{ $brands := slice }}{{ $nsale := 0 }}{{ $nrs := 0 -}}
 {{- range $rows }}{{ with .type }}{{ if not (in $types .) }}{{ $types = $types | append . }}{{ end }}{{ end }}{{ with .brand }}{{ if not (in $brands .) }}{{ $brands = $brands | append . }}{{ end }}{{ end }}{{ if and .was .price (gt .was .price) }}{{ $nsale = add $nsale 1 }}{{ end }}{{ if .tbd }}{{ $nrs = add $nrs 1 }}{{ end }}{{ end -}}
@@ -17,7 +21,9 @@
 .ac-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:158px;grid-auto-flow:dense;gap:10px}
 .ac-t{position:relative;display:block;overflow:hidden;border:1px solid var(--ac-line);background:#000;box-shadow:5px 5px 0 #000;transition:transform .12s steps(2)}
 .ac-t:hover,.ac-t:focus-visible{transform:translate(-3px,-3px);outline:1px solid var(--ac-a)}
-.ac-t img{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);max-width:80%;max-height:68%;width:auto;height:auto;object-fit:contain;border:0;margin:0;padding:0;border-radius:0;}
+/* safe frame: the piece sits whole between the top edge and the caption (--cap is the caption's measured height) */
+.ac-t{--cap:32%}
+.ac-t img{position:absolute;left:50%;top:calc((22px + 100% - var(--cap) - 4px)/2);transform:translate(-50%,-50%);max-width:82%;max-height:calc(100% - var(--cap) - 30px);width:auto;height:auto;object-fit:contain;border:0;margin:0;padding:0;border-radius:0;}
 .ac-cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:8px 10px 9px;background:linear-gradient(transparent,rgba(7,6,11,.92) 38%);-webkit-font-smoothing:none;color:#e8e6f4}
 .ac-nm{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:14px;line-height:1.2}
 .ac-nm b{font-weight:normal;font-size:11px;letter-spacing:.08em;color:#9a8cc4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -28,7 +34,7 @@
 .ac-t.is-dark{background:radial-gradient(ellipse 62% 58% at 50% 44%,#2a2438 0%,#16131f 46%,#000 78%)}
 .ac-t.is-dark img{filter:drop-shadow(0 0 1px rgba(232,230,244,.7)) drop-shadow(0 0 6px rgba(200,199,255,.22))}
 /* NEW: added in the last 7 days (data-d, checked in the browser so it expires on its own) */
-.ac-new{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:3px 6px 3px 5px;background:var(--ac-a);color:#07060b;font-size:11px;line-height:1;letter-spacing:.12em;box-shadow:3px 3px 0 #000;-webkit-font-smoothing:none}
+.ac-new{position:absolute;top:5px;left:5px;z-index:2;display:inline-flex;align-items:center;gap:3px;padding:2px 4px 2px 3px;background:var(--ac-a);color:#07060b;font-size:9px;line-height:1;letter-spacing:.1em;box-shadow:2px 2px 0 #000;-webkit-font-smoothing:none;pointer-events:none}
 .ac-new::before{content:"";flex:none;width:9px;height:9px;background:#07060b;-webkit-mask:var(--ark-star) center/9px 9px no-repeat;mask:var(--ark-star) center/9px 9px no-repeat}
 /* filter bar */
 .ac-f{display:grid;gap:8px;margin:0 0 10px;padding:10px;background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000;color:#e8e6f4;-webkit-font-smoothing:none}
@@ -71,7 +77,7 @@
     <div class="ac-f__r"><i>more</i>
       {{- if gt (len $brands) 1 }}<select aria-label="brand" data-ac-s="b"><option value="">brand</option>{{ range sort $brands }}<option value="{{ . }}">{{ . }}</option>{{ end }}</select>{{ end }}
       {{- with $c.groups }}{{ if gt (len .) 1 }}<select aria-label="shelf" data-ac-s="g"><option value="">shelf</option>{{ range . }}<option value="{{ .id }}">{{ .t }}</option>{{ end }}</select>{{ end }}{{ end }}
-      <select aria-label="sort" data-ac-sort><option value="">order</option><option value="pa">price, low</option><option value="pd">price, high</option><option value="off">% off</option></select>
+      <select aria-label="sort" data-ac-sort><option value="">newest</option><option value="pa">price, low</option><option value="pd">price, high</option><option value="off">% off</option></select>
       <button type="button" data-ac-reset hidden>reset</button>
     </div>
   </div>
@@ -81,7 +87,7 @@
   {{- /* the title without store notes in brackets: (pre-owned), (pre-order), (sold out), (... giveaway) */ -}}
   {{- $t := replaceRE `\s*\((?i)[^)]*\b(pre-?owned|pre-?order|sold out|giveaway|used|resale|in stock|limited)\b[^)]*\)` "" .name | strings.TrimSpace }}
   {{- $nm := printf "%s %s" (.brand | default "") $t | strings.TrimSpace }}
-  {{- $pos := cond (isset . "r") (printf "grid-row:%v/span %v;grid-column:%v/span %v" .r (.h | default 2) .c (.w | default 2)) (printf "grid-row:span %v;grid-column:span %v" (.h | default 2) (.w | default 2)) }}
+  {{- $pos := cond (isset . "r") (printf "grid-row:%v/span %v;grid-column:%v/span %v" (add (sub $B (sub (add .r (.h | default 2)) 1)) 1) (.h | default 2) .c (.w | default 2)) (printf "grid-row:span %v;grid-column:span %v" (.h | default 2) (.w | default 2)) }}
   {{- $off := 0 }}{{ if and .was .price (gt .was .price) }}{{ $off = math.Round (mul 100 (sub 1 (div (float .price) .was))) }}{{ end }}
     <a class="ac-t" style="{{ $pos | safeCSS }}" data-q="{{ lower (printf "%s %s %s %s" (.brand | default "") $t (.type | default "") (index $TL (.type | default "") | default "")) }}" data-type="{{ .type }}" data-p="{{ .price | default 0 }}" data-off="{{ $off }}" data-sale="{{ cond (isset . "tbd") "tbd" (cond (gt $off 0) "sale" "full") }}" data-b="{{ .brand }}" data-g="{{ .grp }}"{{ with .d }} data-d="{{ . }}"{{ end }} href="{{ .u }}" target="_blank" rel="noopener" title="{{ $nm }}" aria-label="{{ $nm }}"><img src="{{ $img }}" alt="{{ $nm }}" loading="lazy" decoding="async">{{ with .d }}<span class="ac-new" hidden>NEW</span>{{ end }}<span class="ac-cap"><span class="ac-nm">{{ with .brand }}<b>{{ . }}</b>{{ end }}{{ $t }}</span>{{ $was := .was }}{{ with .price }}<span class="ac-pr">{{ with $was }}<s>${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</s>{{ end }}${{ lang.FormatNumber (cond (eq (math.Round .) (float .)) 0 2) . }}</span>{{ else }}{{ with .pt }}<span class="ac-pr">{{ . }}</span>{{ else }}{{ if .tbd }}<span class="ac-pr">TBD</span>{{ end }}{{ end }}{{ end }}</span></a>
   {{- end }}
@@ -148,6 +154,14 @@
   document.querySelectorAll('.ac-t img').forEach(function (im) {
     if (im.complete && im.naturalWidth) check(im); else im.addEventListener('load', function () { check(im); }, { once: true });
   });
+})();
+</script>
+<script>
+(function () {
+  // safe frame: each tile's --cap = its caption's height, so the piece never sits under the name or price
+  function fit(t) { var c = t.querySelector('.ac-cap'); if (c && t.offsetHeight) t.style.setProperty('--cap', c.offsetHeight + 'px'); }
+  var ts = document.querySelectorAll('.ac-t'); ts.forEach(fit);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(function (es) { es.forEach(function (e) { fit(e.target); }); }); ts.forEach(function (t) { ro.observe(t); }); }
 })();
 </script>
 <script>

@@ -81,6 +81,12 @@
   (several artists share names); pin the artist id (`("deezer", "<id>")`) when the name search
   picks someone else.
 
+## CATALOGUE cutouts (ST. CLAIRE > CATALOGUE; Noah, Nov 29)
+
+- Every piece is a whole, solid cut: no part of it knocked out to the background, nothing half see-through, no stray bits.
+  `scripts/catalogue_check.py` (build gate) fails a cut with holes, bleed or loose bits; real gaps (chains, straps) go in its
+  OPEN list and clear acrylic in CLEAR only after a look. The tiles keep each piece clear of the caption and the small NEW tag.
+
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
 - A failed or deferred test with a later retest goes into `data/retests.json` in the same PR (trigger, gate, `after` =
