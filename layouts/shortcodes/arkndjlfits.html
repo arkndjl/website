@@ -36,7 +36,8 @@
     {{- /* a hoodie, sweatshirt, sweater or zip is already a layer: no jacket goes over it (Noah, Nov 29: one outer layer) */ -}}
     {{- $mid := and (eq $s "top") (gt (len (findRE `(?i)hood|zip|sweater|sweatshirt|pullover|cardigan|fleece|crewneck|jacket|anorak` .name)) 0) -}}
     {{- $tg := index $tags .id | default dict -}}
-    {{- $rows = $rows | append (dict "id" .id "s" $s "mid" $mid "tg" (dict "cat" ($tg.cat | default "") "aes" ($tg.aes | default "") "team" ($tg.team | default "") "form" ($tg.form | default 2)) "img" $img "b" (.brand | default "") "n" $t "u" (.u | default "") "p" (.price | default 0) "pt" (.pt | default "")) -}}
+    {{- $pc := index ($fit.pieces | default dict) .id | default dict -}}
+    {{- $rows = $rows | append (dict "id" .id "s" $s "mid" $mid "st" ($pc.st | default 2.5) "sn" ($pc.n | default 0) "sv" ($pc.nv | default 0) "tg" (dict "cat" ($tg.cat | default "") "aes" ($tg.aes | default "") "team" ($tg.team | default "") "form" ($tg.form | default 2)) "img" $img "b" (.brand | default "") "n" $t "u" (.u | default "") "p" (.price | default 0) "pt" (.pt | default "")) -}}
   {{- end -}}
 {{- end -}}
 {{- if $rows }}
@@ -111,6 +112,14 @@
 .of-ls li.of-tot{border-top:1px solid var(--ac-line);padding-top:8px;justify-content:flex-end}
 .of-ls li.of-tot em{background:var(--ac-a);font-size:15px}
 .of-none{display:none}
+/* piece stars (scripts/outfits_fit.py piece_stars): five ARK stars, platinum when lit, half steps */
+.of-st{display:inline-flex;gap:1px;line-height:0;vertical-align:middle}
+.of-st i{position:relative;display:block;width:9px;height:9px;background:#3a3150;-webkit-mask:var(--ark-star) 0 0/9px 9px no-repeat;mask:var(--ark-star) 0 0/9px 9px no-repeat}
+.of-st i.f,.of-st i.h::after{background:var(--ark-star-on) 0 0/9px 9px no-repeat}
+.of-st i.h::after{content:"";position:absolute;inset:0;clip-path:inset(0 5px 0 0)}
+.of-ls a .of-st{margin-top:3px}
+.ac-t .of-st{position:absolute;top:8px;right:8px;z-index:2;padding:3px 4px;background:#000;border:1px solid var(--ac-line);box-shadow:3px 3px 0 #000}
+.ac.is-of .ac-t .of-st{display:none}
 @media (max-width:760px){.of{grid-template-columns:minmax(0,1fr)}.of-sc b{font-size:22px}.of-rl span{letter-spacing:.02em;font-size:8px;white-space:nowrap;overflow:hidden}}
 @media (prefers-reduced-motion:reduce){.of-p.is-in canvas{animation:none}.of-go,.of-p canvas{transition:none}}
 </style>
@@ -364,6 +373,17 @@
     lk.setAttribute('aria-pressed', lock[tag] ? 'true' : 'false'); a.appendChild(lk);
     board.appendChild(a);
   }
+  function stars(r) {
+    var st = +r.st || 2.5, h = '';
+    for (var i = 1; i <= 5; i++) h += '<i class="' + (st >= i ? 'f' : st >= i - .5 ? 'h' : '') + '"></i>';
+    return '<span class="of-st" title="' + st + ' stars: ' + (r.sn || 0) + ' of Noah\'s votes, ' + (r.sv || 0) + ' others" aria-label="' + st + ' stars">' + h + '</span>';
+  }
+  // the same stars on the piece tiles in PIECES (matched by store link)
+  rows.forEach(function (r) {
+    if (!r.u) return;
+    var t = ac.querySelector('.ac-t[href="' + r.u.replace(/"/g, '\\"') + '"]');
+    if (t && !t.querySelector('.of-st')) t.insertAdjacentHTML('beforeend', stars(r));
+  });
   function money(v) { var r = Math.round(v) === v; return '$' + v.toLocaleString('en-US', { minimumFractionDigits: r ? 0 : 2, maximumFractionDigits: r ? 0 : 2 }); }
   function show(f, anim) {
     var prev = cur; cur = f;
@@ -388,7 +408,7 @@
     root.querySelector('[data-of-ls]').innerHTML = order.map(function (r) {
       if (r.p) tot += r.p; else miss = true;
       var pr = r.p ? money(r.p) : r.pt || '';
-      return '<li><a href="' + r.u + '" target="_blank" rel="noopener"><b>' + r.b + '</b>' + r.n + '</a>' + (pr ? '<em>' + pr + '</em>' : '') + '</li>';
+      return '<li><a href="' + r.u + '" target="_blank" rel="noopener"><b>' + r.b + '</b>' + r.n + stars(r) + '</a>' + (pr ? '<em>' + pr + '</em>' : '') + '</li>';
     }).join('') + '<li class="of-tot"><em>' + money(tot) + (miss ? '+' : '') + '</em></li>';
     if (ac.classList.contains('is-of')) history.replaceState(null, '', '#outfits:' + order.map(function (r) { return r.id; }).join(','));
     if (rate) rate.querySelectorAll('[data-of-v]').forEach(function (b) { b.setAttribute('aria-pressed', mine[fkey(f)] === +b.dataset.ofV ? 'true' : 'false'); });

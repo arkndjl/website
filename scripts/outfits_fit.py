@@ -30,6 +30,12 @@ and the formality spread. Kept only when MIN_SUPPORT target votes have it.
 Held out the same way as the weights (5-fold x 4 on the target votes, paired t on log loss). The type term ships when t <= -2
 with MIN_N_AFF of Noah's votes; the page then adds 100 * beta . features / s to the score. Lift = the check rate with the pair
 against the rate without; top and bottom pairs by shrunk beta are written either way once there are enough votes.
+
+Piece stars (Noah, Nov 29; 1-5 in half steps, every piece starts at 2.5): like adjusted plus-minus. One logistic regression of
+every vote on the colour score (the control) and one 0/1 term a piece in the outfit, Noah's votes at 1 and visitors' at VISITOR_W,
+each piece's term shrunk to 0 by PIECE_LAMBDA, so a piece gets no credit for riding with strong pieces and stays near 2.5 until
+the votes say otherwise. Stars = 2.5 + beta / STAR_STEP, rounded to the half, held to 1-5; n = Noah's votes with the piece, nv
+the visitors'. A description, not a model gate: it ships as it stands and moves with each refresh.
 """
 import json
 import math
@@ -47,6 +53,7 @@ HAND = {"harmony": .26, "palette": .10, "neutral": .12, "value": .18, "match": .
 HAND_THRESH = 82
 MIN_N, MIN_CLASS, MIN_POOL = 40, 10, 200
 MIN_N_AFF, MIN_SUPPORT, AFF_LAMBDA = 60, 6, 4.0
+PIECE_LAMBDA, STAR_STEP = 6.0, 0.5
 CATALOG = ROOT / "data" / "arkcatalog.json"
 TAGS = ROOT / "data" / "outfits_tags.json"
 SLOT = {"top": "top", "bottom": "bottom", "shoes": "shoes", "outer": "outer", "cap": "hat", "acc": "acc", "jewelry": "jew"}
@@ -323,6 +330,30 @@ def affinity(raw, tg):
     return out
 
 
+def piece_stars(raw, tg):
+    rows = [r for r in raw if r.get("v") in (0, 1) and r.get("k")]
+    out = {i: {"st": 2.5, "n": 0, "nv": 0} for i in tg}
+    if not rows:
+        return out
+    ids = sorted({i for r in rows for i in r["k"].split(",") if i in tg})
+    col = {i: j for j, i in enumerate(ids)}
+    X, y, w = [], [], []
+    for r in rows:
+        x = [1.0, float(r.get("s") or 0) / 100] + [0.0] * len(ids)
+        for i in r["k"].split(","):
+            if i in col:
+                x[2 + col[i]] = 1.0
+                out[i]["n" if r.get("n") else "nv"] += 1
+        X.append(x); y.append(r["v"]); w.append(1.0 if r.get("n") else VISITOR_W)
+    lam = [1e-6, 1e-6] + [PIECE_LAMBDA] * len(ids)
+    th = logit_fit(X, y, w, None, lam)
+    for i, j in col.items():
+        b = th[2 + j]
+        out[i]["b"] = round(b, 3)
+        out[i]["st"] = max(1.0, min(5.0, round((2.5 + b / STAR_STEP) * 2) / 2))
+    return out
+
+
 def fetch():
     req = urllib.request.Request(URL, headers={"user-agent": "arkndjl-site-refresh/1.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -358,6 +389,18 @@ def test():
     assert a["shipped"], a
     assert a["beta"].get("team:two", 0) < 0 and a["beta"].get("cat:denim|hoodie", 0) > 0, a
     assert not affinity(raw[:30], tg)["shipped"]
+    # stars: one loved hoodie, one hated pair of slides, everything else noise; the hoodie's usual partners stay near 2.5
+    top, sh = ids["top"][0], ids["shoes"][0]
+    raw = []
+    for i in range(300):
+        k = [rnd.choice(ids["top"]), rnd.choice(ids["bottom"]), rnd.choice(ids["shoes"])]
+        z = 1.5 * (k[0] == top) - 1.5 * (k[2] == sh)
+        raw.append({"k": ",".join(k), "v": int(rnd.random() < sig(z)), "s": 85, "n": 1})
+    st = piece_stars(raw, tg)
+    assert st[top]["st"] >= 3.5 and st[sh]["st"] <= 1.5, (st[top], st[sh])
+    assert all(1.5 <= v["st"] <= 3.5 for i, v in st.items() if i not in (top, sh) and v["n"]), [v for v in st.values() if v["n"]]
+    assert piece_stars([], tg)[top]["st"] == 2.5
+    print("ok stars", st[top], st[sh])
     print("ok types", json.dumps({k: a[k] for k in ("cv",)}), a["top"][:2], a["bottom"][:2])
 
 
@@ -374,6 +417,7 @@ if __name__ == "__main__":
     TAGS.write_text(json.dumps(tg, indent=0, ensure_ascii=False, sort_keys=True) + "\n")
     out = run(raw)
     out["types"] = affinity(raw, tg)
+    out["pieces"] = piece_stars(raw, tg)
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     if {k: v for k, v in old.items() if k != "asof"} != {k: v for k, v in out.items() if k != "asof"}:
         OUT.write_text(json.dumps(out, indent=1) + "\n")

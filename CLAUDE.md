@@ -99,6 +99,10 @@
   formality 1-3; `tag()` in outfits_fit.py -> `data/outfits_tags.json`). Type pairs (cat x cat, aes x aes, same team / two teams,
   formality spread) enter as ridge terms on top of the colour score; they ship at 60 of Noah's votes when held-out log loss beats
   colour alone at t <= -2 (`types` in data/outfits_fit.json, top and bottom pairs with lift), retest `outfits_types`.
+- Piece stars (Noah, Nov 29): 1-5 in half steps, every piece starts at 2.5. One logistic of every vote on the colour score and a
+  term a piece (adjusted plus-minus: no credit for strong partners), Noah's votes 1, visitors .3, each piece shrunk to 0 (`piece_stars`,
+  `PIECE_LAMBDA` 6, a star = .5 log-odds); `pieces` in data/outfits_fit.json. Drawn as ARK stars on the OUTFITS list and on the PIECES
+  tiles (top right, matched by store link), hover gives the votes behind them.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
