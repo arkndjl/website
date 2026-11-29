@@ -1,8 +1,8 @@
 {
- "asof": "2026-11-29T15:04Z",
- "n": 268,
+ "asof": "2026-11-29T16:39Z",
+ "n": 292,
  "n_visitors": 70,
- "checks": 236,
+ "checks": 256,
  "need": 40,
  "need_pool": 200,
  "hand": {
@@ -16,300 +16,307 @@
  },
  "hand_thresh": 82,
  "shipped": false,
- "thresh_shipped": true,
+ "thresh_shipped": false,
  "target": "noah",
  "cv": {
-  "ll_base": 0.3732,
-  "ll_fit": 0.3724,
-  "t": -0.4,
-  "acc_hand": 0.881,
-  "acc_base": 0.881,
-  "acc_fit": 0.881
+  "ll_base": 0.3836,
+  "ll_fit": 0.3834,
+  "t": -0.09,
+  "acc_hand": 0.866,
+  "acc_base": 0.877,
+  "acc_fit": 0.877
  },
  "w_tried": {
-  "harmony": 0.055,
-  "palette": 0.008,
-  "neutral": -0.056,
-  "value": -0.065,
-  "match": 0.419,
-  "balance": 0.009,
-  "echo": -0.332
+  "harmony": 0.067,
+  "palette": -0.0,
+  "neutral": -0.065,
+  "value": -0.017,
+  "match": 0.263,
+  "balance": -0.001,
+  "echo": -0.331
  },
- "thresh_fit": 70.0,
- "thresh": 70,
  "types": {
-  "n": 268,
+  "n": 292,
   "need": 60,
   "shipped": true,
   "cv": {
-   "ll_colour": 0.3752,
-   "ll_types": 0.3299,
-   "t": -3.13,
-   "acc_colour": 0.881,
-   "acc_types": 0.873
+   "ll_colour": 0.3826,
+   "ll_types": 0.3386,
+   "t": -3.18,
+   "acc_colour": 0.877,
+   "acc_types": 0.875
   },
   "top": [
    {
-    "pair": "aes:street|street",
-    "beta": 0.467,
-    "lift": 1.18,
-    "n": 226
-   },
-   {
     "pair": "team:same",
-    "beta": 0.448,
+    "beta": 0.486,
     "lift": 1.16,
-    "n": 32
+    "n": 34
    },
    {
     "pair": "cat:hoodie|sweats",
-    "beta": 0.413,
-    "lift": 1.17,
-    "n": 50
-   },
-   {
-    "pair": "cat:jersey|trackpant",
-    "beta": 0.369,
-    "lift": 1.14,
-    "n": 15
-   },
-   {
-    "pair": "cat:hoodie|slide",
-    "beta": 0.302,
-    "lift": 1.15,
-    "n": 24
+    "beta": 0.424,
+    "lift": 1.18,
+    "n": 53
    },
    {
     "pair": "cat:ballcap|hoodie",
-    "beta": 0.3,
+    "beta": 0.343,
     "lift": 1.15,
-    "n": 17
+    "n": 21
+   },
+   {
+    "pair": "aes:street|street",
+    "beta": 0.321,
+    "lift": 1.12,
+    "n": 243
    },
    {
     "pair": "cat:ballcap|zip",
-    "beta": 0.293,
-    "lift": 1.14,
+    "beta": 0.312,
+    "lift": 1.15,
     "n": 8
    },
    {
-    "pair": "aes:lux|street",
-    "beta": 0.272,
-    "lift": 1.05,
-    "n": 118
+    "pair": "cat:hoodie|slide",
+    "beta": 0.311,
+    "lift": 1.16,
+    "n": 25
+   },
+   {
+    "pair": "cat:longsleeve|sweats",
+    "beta": 0.311,
+    "lift": 1.15,
+    "n": 15
+   },
+   {
+    "pair": "cat:hoodie|trackpant",
+    "beta": 0.282,
+    "lift": 1.15,
+    "n": 21
    }
   ],
   "bottom": [
    {
+    "pair": "team:two",
+    "beta": -0.655,
+    "lift": 0.71,
+    "n": 22
+   },
+   {
+    "pair": "cat:jersey|sweats",
+    "beta": -0.529,
+    "lift": 0.81,
+    "n": 33
+   },
+   {
     "pair": "aes:heritage|heritage",
-    "beta": -0.522,
+    "beta": -0.495,
     "lift": 0.48,
     "n": 7
    },
    {
-    "pair": "team:two",
-    "beta": -0.522,
-    "lift": 0.74,
-    "n": 21
-   },
-   {
-    "pair": "cat:jersey|sweats",
-    "beta": -0.498,
-    "lift": 0.83,
-    "n": 32
-   },
-   {
-    "pair": "cat:jersey|slide",
-    "beta": -0.472,
+    "pair": "cat:beanie|denim",
+    "beta": -0.409,
     "lift": 0.72,
-    "n": 17
-   },
-   {
-    "pair": "aes:band|street",
-    "beta": -0.424,
-    "lift": 0.81,
-    "n": 50
-   },
-   {
-    "pair": "cat:denim|jersey",
-    "beta": -0.42,
-    "lift": 0.74,
-    "n": 18
+    "n": 11
    },
    {
     "pair": "aes:heritage|street",
-    "beta": -0.406,
+    "beta": -0.405,
     "lift": 0.92,
-    "n": 98
+    "n": 107
    },
    {
-    "pair": "aes:basic|fan",
-    "beta": -0.395,
-    "lift": 0.92,
-    "n": 57
+    "pair": "aes:band|street",
+    "beta": -0.405,
+    "lift": 0.82,
+    "n": 51
+   },
+   {
+    "pair": "cat:jersey|slide",
+    "beta": -0.404,
+    "lift": 0.73,
+    "n": 17
+   },
+   {
+    "pair": "cat:longsleeve|trackpant",
+    "beta": -0.403,
+    "lift": 0.65,
+    "n": 7
    }
   ],
   "beta": {
-   "aes:band|basic": -0.1323,
-   "aes:band|fan": -0.096,
-   "aes:band|heritage": -0.2831,
-   "aes:band|lux": 0.0617,
-   "aes:band|street": -0.4239,
-   "aes:basic|basic": 0.2062,
-   "aes:basic|fan": -0.3953,
-   "aes:basic|heritage": 0.1032,
-   "aes:basic|lux": 0.1452,
-   "aes:basic|street": 0.0782,
-   "aes:fan|fan": 0.1186,
-   "aes:fan|heritage": 0.1253,
-   "aes:fan|lux": -0.3572,
-   "aes:fan|street": -0.1441,
-   "aes:heritage|heritage": -0.5216,
-   "aes:heritage|lux": 0.1595,
-   "aes:heritage|street": -0.406,
-   "aes:lux|lux": 0.1468,
-   "aes:lux|street": 0.272,
-   "aes:street|street": 0.4666,
-   "cat:bag|beanie": -0.0771,
-   "cat:bag|chain": 0.0462,
-   "cat:bag|denim": -0.0987,
-   "cat:bag|hoodie": 0.0504,
-   "cat:bag|jersey": 0.2625,
-   "cat:bag|ring": 0.2568,
-   "cat:bag|slide": 0.2566,
-   "cat:bag|sneaker": 0.1351,
-   "cat:bag|sweats": 0.2541,
-   "cat:bag|tee": 0.2303,
-   "cat:bag|trackpant": 0.0811,
-   "cat:ballcap|boot": 0.0835,
-   "cat:ballcap|bracelet": 0.0607,
-   "cat:ballcap|chain": 0.1395,
-   "cat:ballcap|denim": 0.0554,
-   "cat:ballcap|hoodie": 0.3003,
-   "cat:ballcap|jersey": -0.2272,
-   "cat:ballcap|ring": -0.1893,
-   "cat:ballcap|slide": 0.0686,
-   "cat:ballcap|sneaker": -0.0105,
-   "cat:ballcap|sweats": -0.0833,
-   "cat:ballcap|tee": -0.0928,
-   "cat:ballcap|trackpant": 0.1695,
-   "cat:ballcap|zip": 0.2927,
-   "cat:beanie|boot": -0.0849,
-   "cat:beanie|chain": -0.0672,
-   "cat:beanie|denim": -0.3224,
-   "cat:beanie|jersey": -0.0615,
-   "cat:beanie|longsleeve": 0.0206,
-   "cat:beanie|ring": -0.3414,
-   "cat:beanie|shell": -0.0655,
-   "cat:beanie|slide": 0.0111,
-   "cat:beanie|sneaker": -0.3121,
-   "cat:beanie|sweats": 0.0659,
-   "cat:beanie|tee": -0.1817,
-   "cat:beanie|trackpant": -0.1293,
-   "cat:boot|chain": 0.1798,
-   "cat:boot|denim": 0.0088,
-   "cat:boot|fitted": 0.0728,
-   "cat:boot|hoodie": 0.2226,
-   "cat:boot|jersey": -0.0957,
-   "cat:boot|longsleeve": 0.1449,
-   "cat:boot|ring": 0.1457,
-   "cat:boot|shell": -0.0254,
-   "cat:boot|sweats": 0.0538,
-   "cat:boot|sweatshirt": 0.1111,
-   "cat:boot|tee": 0.1247,
-   "cat:boot|trackpant": 0.1496,
-   "cat:boot|zip": 0.175,
-   "cat:bracelet|denim": -0.3493,
-   "cat:bracelet|hoodie": 0.123,
-   "cat:bracelet|sneaker": -0.0039,
-   "cat:bracelet|sweats": -0.0066,
-   "cat:chain|denim": 0.143,
-   "cat:chain|hoodie": -0.0298,
-   "cat:chain|jersey": 0.1854,
-   "cat:chain|ring": -0.0812,
-   "cat:chain|slide": 0.1746,
-   "cat:chain|sneaker": 0.0505,
-   "cat:chain|sweats": 0.0658,
-   "cat:chain|tee": 0.12,
-   "cat:chain|trackpant": 0.196,
-   "cat:denim|hoodie": 0.1322,
-   "cat:denim|jersey": -0.4201,
-   "cat:denim|longsleeve": 0.1043,
-   "cat:denim|ring": 0.0232,
-   "cat:denim|shell": 0.0475,
-   "cat:denim|slide": -0.1481,
-   "cat:denim|sneaker": -0.323,
-   "cat:denim|sweatshirt": 0.0961,
-   "cat:denim|zip": 0.0297,
-   "cat:earring|sweats": -0.0017,
-   "cat:fitted|hoodie": 0.1049,
-   "cat:fitted|jersey": 0.1836,
-   "cat:fitted|slide": 0.0626,
-   "cat:fitted|sneaker": 0.0847,
-   "cat:fitted|sweats": 0.0546,
-   "cat:fitted|trackpant": 0.0977,
-   "cat:glasses|jersey": -0.1361,
-   "cat:glasses|slide": 0.0939,
-   "cat:glasses|sweats": -0.0288,
-   "cat:hoodie|ring": 0.2433,
-   "cat:hoodie|slide": 0.3016,
-   "cat:hoodie|sneaker": 0.2501,
-   "cat:hoodie|sweats": 0.4129,
-   "cat:hoodie|trackpant": 0.2293,
-   "cat:jersey|ring": -0.0328,
-   "cat:jersey|shell": -0.1413,
-   "cat:jersey|slide": -0.4724,
-   "cat:jersey|sneaker": 0.0183,
-   "cat:jersey|sweats": -0.4984,
-   "cat:jersey|trackpant": 0.3686,
-   "cat:jersey|zip": 0.0815,
-   "cat:knit|sweats": -0.2226,
-   "cat:longsleeve|ring": -0.1648,
-   "cat:longsleeve|shell": 0.1966,
-   "cat:longsleeve|slide": 0.189,
-   "cat:longsleeve|sneaker": -0.2785,
-   "cat:longsleeve|sweats": 0.2377,
-   "cat:ring|ring": -0.1766,
-   "cat:ring|shell": -0.0309,
-   "cat:ring|slide": 0.084,
-   "cat:ring|sneaker": -0.2057,
-   "cat:ring|sweats": -0.0994,
-   "cat:ring|sweatshirt": 0.0895,
-   "cat:ring|tee": -0.0684,
-   "cat:ring|trackpant": 0.1002,
-   "cat:ring|zip": 0.0482,
-   "cat:shell|slide": 0.0779,
-   "cat:shell|sneaker": -0.1966,
-   "cat:shell|sweats": -0.2434,
-   "cat:shell|tee": -0.1994,
-   "cat:shell|trackpant": 0.0519,
-   "cat:slide|sweats": -0.177,
-   "cat:slide|tee": -0.1622,
-   "cat:slide|trackpant": 0.2387,
-   "cat:slide|zip": -0.1713,
-   "cat:sneaker|sweats": 0.1006,
-   "cat:sneaker|sweatshirt": 0.0983,
-   "cat:sneaker|tee": -0.178,
-   "cat:sneaker|trackpant": 0.0965,
-   "cat:sneaker|zip": 0.1379,
-   "cat:sweats|sweatshirt": 0.2228,
-   "cat:sweats|tee": -0.175,
-   "cat:sweats|varsity": -0.1915,
-   "cat:sweats|zip": 0.2095,
-   "cat:tee|trackpant": 0.1395,
-   "cat:tee|zip": 0.1815,
-   "team:same": 0.4478,
-   "team:two": -0.5215
+   "aes:band|basic": -0.1063,
+   "aes:band|fan": -0.1485,
+   "aes:band|heritage": -0.2758,
+   "aes:band|lux": 0.07,
+   "aes:band|street": -0.4045,
+   "aes:basic|basic": 0.1133,
+   "aes:basic|fan": -0.3115,
+   "aes:basic|heritage": 0.0653,
+   "aes:basic|lux": 0.1345,
+   "aes:basic|street": -0.005,
+   "aes:fan|fan": 0.1337,
+   "aes:fan|heritage": 0.1654,
+   "aes:fan|lux": -0.3847,
+   "aes:fan|street": -0.0743,
+   "aes:heritage|heritage": -0.4948,
+   "aes:heritage|lux": 0.1114,
+   "aes:heritage|street": -0.4053,
+   "aes:lux|lux": 0.1556,
+   "aes:lux|street": 0.2679,
+   "aes:street|street": 0.3208,
+   "cat:bag|beanie": -0.1883,
+   "cat:bag|boot": -0.228,
+   "cat:bag|chain": -0.0717,
+   "cat:bag|denim": -0.1605,
+   "cat:bag|hoodie": 0.057,
+   "cat:bag|jersey": 0.2729,
+   "cat:bag|ring": 0.2759,
+   "cat:bag|slide": 0.2565,
+   "cat:bag|sneaker": 0.1705,
+   "cat:bag|sweats": 0.275,
+   "cat:bag|tee": 0.252,
+   "cat:bag|trackpant": 0.0845,
+   "cat:bag|zip": 0.1431,
+   "cat:ballcap|boot": 0.1901,
+   "cat:ballcap|bracelet": 0.0631,
+   "cat:ballcap|chain": 0.15,
+   "cat:ballcap|denim": 0.0854,
+   "cat:ballcap|hoodie": 0.3434,
+   "cat:ballcap|jersey": -0.1843,
+   "cat:ballcap|ring": -0.1651,
+   "cat:ballcap|slide": 0.0776,
+   "cat:ballcap|sneaker": -0.008,
+   "cat:ballcap|sweats": -0.0498,
+   "cat:ballcap|sweatshirt": 0.0865,
+   "cat:ballcap|tee": -0.1012,
+   "cat:ballcap|trackpant": 0.2242,
+   "cat:ballcap|zip": 0.3116,
+   "cat:beanie|boot": -0.1419,
+   "cat:beanie|chain": -0.1668,
+   "cat:beanie|denim": -0.4088,
+   "cat:beanie|hoodie": 0.047,
+   "cat:beanie|jersey": -0.0248,
+   "cat:beanie|longsleeve": 0.0389,
+   "cat:beanie|ring": -0.3207,
+   "cat:beanie|shell": -0.0793,
+   "cat:beanie|slide": 0.026,
+   "cat:beanie|sneaker": -0.312,
+   "cat:beanie|sweats": 0.076,
+   "cat:beanie|tee": -0.1774,
+   "cat:beanie|trackpant": -0.0951,
+   "cat:boot|chain": 0.1199,
+   "cat:boot|denim": 0.0071,
+   "cat:boot|fitted": -0.0938,
+   "cat:boot|hoodie": 0.2779,
+   "cat:boot|jersey": -0.3333,
+   "cat:boot|knit": -0.3416,
+   "cat:boot|longsleeve": 0.1636,
+   "cat:boot|ring": 0.0653,
+   "cat:boot|shell": -0.0022,
+   "cat:boot|sweats": 0.0316,
+   "cat:boot|sweatshirt": 0.1315,
+   "cat:boot|tee": 0.1677,
+   "cat:boot|trackpant": 0.0271,
+   "cat:boot|zip": 0.0713,
+   "cat:bracelet|denim": -0.3031,
+   "cat:bracelet|hoodie": 0.1231,
+   "cat:bracelet|sneaker": -0.0138,
+   "cat:bracelet|sweats": 0.0225,
+   "cat:chain|denim": 0.0695,
+   "cat:chain|hoodie": -0.0148,
+   "cat:chain|jersey": 0.2285,
+   "cat:chain|longsleeve": 0.0667,
+   "cat:chain|ring": -0.0689,
+   "cat:chain|slide": 0.1858,
+   "cat:chain|sneaker": 0.0809,
+   "cat:chain|sweats": 0.0748,
+   "cat:chain|tee": 0.1657,
+   "cat:chain|trackpant": 0.2423,
+   "cat:denim|hoodie": 0.1541,
+   "cat:denim|jersey": -0.3908,
+   "cat:denim|longsleeve": 0.0993,
+   "cat:denim|ring": 0.0479,
+   "cat:denim|shell": 0.0474,
+   "cat:denim|slide": -0.1128,
+   "cat:denim|sneaker": -0.2966,
+   "cat:denim|sweatshirt": 0.1039,
+   "cat:denim|tee": -0.0995,
+   "cat:denim|zip": 0.08,
+   "cat:earring|sweats": 0.0093,
+   "cat:fitted|hoodie": 0.1128,
+   "cat:fitted|jersey": 0.0136,
+   "cat:fitted|slide": 0.1095,
+   "cat:fitted|sneaker": 0.1197,
+   "cat:fitted|sweats": -0.0604,
+   "cat:fitted|trackpant": 0.1316,
+   "cat:glasses|jersey": -0.1372,
+   "cat:glasses|slide": 0.0891,
+   "cat:glasses|sweats": -0.037,
+   "cat:hoodie|ring": 0.2391,
+   "cat:hoodie|slide": 0.3114,
+   "cat:hoodie|sneaker": 0.2708,
+   "cat:hoodie|sweats": 0.4235,
+   "cat:hoodie|trackpant": 0.2824,
+   "cat:jersey|ring": -0.1206,
+   "cat:jersey|shell": -0.0987,
+   "cat:jersey|slide": -0.4039,
+   "cat:jersey|sneaker": 0.064,
+   "cat:jersey|sweats": -0.5288,
+   "cat:jersey|trackpant": 0.2464,
+   "cat:jersey|zip": 0.0171,
+   "cat:knit|sweats": -0.1942,
+   "cat:longsleeve|ring": -0.151,
+   "cat:longsleeve|shell": 0.21,
+   "cat:longsleeve|slide": 0.0117,
+   "cat:longsleeve|sneaker": -0.1683,
+   "cat:longsleeve|sweats": 0.3109,
+   "cat:longsleeve|trackpant": -0.4031,
+   "cat:ring|ring": -0.1778,
+   "cat:ring|shell": -0.0253,
+   "cat:ring|slide": 0.0776,
+   "cat:ring|sneaker": -0.1999,
+   "cat:ring|sweats": -0.0538,
+   "cat:ring|sweatshirt": 0.0853,
+   "cat:ring|tee": -0.0815,
+   "cat:ring|trackpant": -0.0509,
+   "cat:ring|zip": 0.0942,
+   "cat:shell|slide": 0.0892,
+   "cat:shell|sneaker": -0.2006,
+   "cat:shell|sweats": -0.255,
+   "cat:shell|tee": -0.2249,
+   "cat:shell|trackpant": 0.094,
+   "cat:slide|sweats": -0.1191,
+   "cat:slide|tee": -0.1269,
+   "cat:slide|trackpant": 0.0981,
+   "cat:slide|zip": -0.1483,
+   "cat:sneaker|sweats": 0.1512,
+   "cat:sneaker|sweatshirt": 0.101,
+   "cat:sneaker|tee": -0.1624,
+   "cat:sneaker|trackpant": 0.2135,
+   "cat:sneaker|zip": 0.1991,
+   "cat:sweats|sweatshirt": 0.2331,
+   "cat:sweats|tee": -0.1809,
+   "cat:sweats|varsity": -0.1849,
+   "cat:sweats|zip": 0.1,
+   "cat:tee|trackpant": 0.1588,
+   "cat:tee|zip": 0.2113,
+   "cat:trackpant|zip": -0.0579,
+   "team:same": 0.4863,
+   "team:two": -0.6551
   },
-  "s": 1.4644
+  "s": 3.4841
  },
  "pieces": {
   "W1-06": {
-   "st": 2.5,
-   "n": 6,
+   "st": 2.0,
+   "n": 7,
    "nv": 1,
    "y": 5,
    "yv": 1,
-   "b": -0.026
+   "b": -0.146
   },
   "W1-08": {
    "st": 2.5,
@@ -317,7 +324,7 @@
    "nv": 4,
    "y": 4,
    "yv": 3,
-   "b": 0.043
+   "b": 0.042
   },
   "W1-11": {
    "st": 2.5,
@@ -329,11 +336,11 @@
   },
   "W1-14": {
    "st": 2.5,
-   "n": 10,
+   "n": 11,
    "nv": 1,
-   "y": 9,
+   "y": 10,
    "yv": 1,
-   "b": 0.033
+   "b": 0.045
   },
   "W2-01": {
    "st": 2.5,
@@ -341,15 +348,15 @@
    "nv": 3,
    "y": 3,
    "yv": 2,
-   "b": 0.03
+   "b": 0.032
   },
   "W2-02": {
    "st": 2.5,
-   "n": 16,
+   "n": 18,
    "nv": 4,
-   "y": 14,
+   "y": 16,
    "yv": 3,
-   "b": 0.028
+   "b": 0.067
   },
   "W2-03": {
    "st": 3.0,
@@ -357,23 +364,23 @@
    "nv": 1,
    "y": 9,
    "yv": 1,
-   "b": 0.193
+   "b": 0.189
   },
   "W2-13": {
    "st": 3.0,
-   "n": 28,
+   "n": 29,
    "nv": 6,
-   "y": 27,
+   "y": 28,
    "yv": 3,
-   "b": 0.181
+   "b": 0.206
   },
   "W2-12": {
    "st": 2.5,
-   "n": 3,
+   "n": 4,
    "nv": 1,
-   "y": 3,
+   "y": 4,
    "yv": 1,
-   "b": 0.059
+   "b": 0.074
   },
   "W2-15": {
    "st": 2.5,
@@ -381,71 +388,71 @@
    "nv": 1,
    "y": 7,
    "yv": 0,
-   "b": 0.013
+   "b": 0.017
   },
   "W3-04": {
-   "st": 3.0,
-   "n": 9,
+   "st": 2.5,
+   "n": 11,
    "nv": 3,
-   "y": 9,
+   "y": 10,
    "yv": 3,
-   "b": 0.162
+   "b": 0.07
   },
   "W3-08": {
    "st": 3.0,
-   "n": 11,
+   "n": 12,
    "nv": 2,
-   "y": 11,
+   "y": 12,
    "yv": 2,
-   "b": 0.186
+   "b": 0.21
   },
   "W3-05": {
    "st": 2.5,
-   "n": 31,
+   "n": 33,
    "nv": 7,
-   "y": 27,
+   "y": 29,
    "yv": 3,
-   "b": -0.093
+   "b": -0.061
   },
   "W3-11": {
    "st": 3.0,
-   "n": 13,
+   "n": 14,
    "nv": 2,
-   "y": 13,
+   "y": 14,
    "yv": 2,
-   "b": 0.221
+   "b": 0.25
   },
   "W4-13": {
    "st": 2.0,
-   "n": 33,
+   "n": 36,
    "nv": 10,
-   "y": 28,
+   "y": 30,
    "yv": 5,
-   "b": -0.151
+   "b": -0.195
   },
   "W4-01": {
    "st": 2.5,
-   "n": 19,
+   "n": 20,
    "nv": 4,
-   "y": 17,
+   "y": 18,
    "yv": 3,
-   "b": 0.037
+   "b": 0.058
   },
   "W4-16": {
    "st": 1.5,
-   "n": 22,
+   "n": 25,
    "nv": 7,
-   "y": 14,
+   "y": 17,
    "yv": 3,
-   "b": -0.515
+   "b": -0.446
   },
   "W4-04": {
    "st": 2.5,
-   "n": 2,
+   "n": 4,
    "nv": 0,
-   "y": 2,
+   "y": 4,
    "yv": 0,
-   "b": 0.041
+   "b": 0.072
   },
   "W5-13": {
    "st": 2.0,
@@ -453,23 +460,23 @@
    "nv": 4,
    "y": 20,
    "yv": 2,
-   "b": -0.178
+   "b": -0.159
   },
   "W4-07": {
    "st": 2.5,
-   "n": 5,
+   "n": 6,
    "nv": 1,
-   "y": 5,
+   "y": 6,
    "yv": 1,
-   "b": 0.108
+   "b": 0.121
   },
   "W5-15": {
    "st": 3.0,
-   "n": 46,
+   "n": 48,
    "nv": 11,
-   "y": 43,
+   "y": 45,
    "yv": 5,
-   "b": 0.157
+   "b": 0.175
   },
   "W5-07": {
    "st": 2.5,
@@ -481,11 +488,11 @@
   },
   "W5-16": {
    "st": 2.5,
-   "n": 4,
+   "n": 5,
    "nv": 2,
-   "y": 3,
+   "y": 4,
    "yv": 0,
-   "b": -0.114
+   "b": -0.099
   },
   "W6-05": {
    "st": 2.5,
@@ -493,7 +500,7 @@
    "nv": 3,
    "y": 11,
    "yv": 2,
-   "b": 0.041
+   "b": 0.043
   },
   "W6-06": {
    "st": 1.0,
@@ -501,31 +508,31 @@
    "nv": 2,
    "y": 3,
    "yv": 0,
-   "b": -0.702
+   "b": -0.696
   },
   "W6-12": {
    "st": 3.0,
-   "n": 10,
+   "n": 11,
    "nv": 0,
-   "y": 10,
+   "y": 11,
    "yv": 0,
-   "b": 0.18
+   "b": 0.199
   },
   "W6-14": {
-   "st": 2.5,
-   "n": 22,
+   "st": 2.0,
+   "n": 23,
    "nv": 9,
    "y": 19,
    "yv": 5,
-   "b": -0.077
+   "b": -0.169
   },
   "W6-15": {
    "st": 2.5,
-   "n": 17,
+   "n": 20,
    "nv": 7,
-   "y": 15,
+   "y": 18,
    "yv": 5,
-   "b": -0.037
+   "b": 0.005
   },
   "W7-04": {
    "st": 2.5,
@@ -540,7 +547,7 @@
    "nv": 3,
    "y": 5,
    "yv": 2,
-   "b": 0.07
+   "b": 0.067
   },
   "W7-08": {
    "st": 3.0,
@@ -548,7 +555,7 @@
    "nv": 2,
    "y": 11,
    "yv": 1,
-   "b": 0.137
+   "b": 0.144
   },
   "W7-09": {
    "st": 2.5,
@@ -556,7 +563,7 @@
    "nv": 2,
    "y": 0,
    "yv": 1,
-   "b": -0.036
+   "b": -0.035
   },
   "W7-12": {
    "st": 2.5,
@@ -567,19 +574,19 @@
   },
   "W7-15": {
    "st": 2.0,
-   "n": 32,
+   "n": 34,
    "nv": 5,
-   "y": 24,
+   "y": 26,
    "yv": 3,
-   "b": -0.323
+   "b": -0.29
   },
   "W7-16": {
    "st": 2.5,
-   "n": 25,
+   "n": 26,
    "nv": 8,
-   "y": 21,
+   "y": 22,
    "yv": 6,
-   "b": -0.124
+   "b": -0.109
   },
   "X-03": {
    "st": 1.5,
@@ -587,15 +594,15 @@
    "nv": 3,
    "y": 8,
    "yv": 0,
-   "b": -0.428
+   "b": -0.431
   },
   "X-04": {
    "st": 3.0,
-   "n": 25,
+   "n": 26,
    "nv": 14,
-   "y": 24,
+   "y": 25,
    "yv": 9,
-   "b": 0.134
+   "b": 0.139
   },
   "X-06": {
    "st": 2.5,
@@ -603,7 +610,7 @@
    "nv": 2,
    "y": 6,
    "yv": 2,
-   "b": 0.012
+   "b": 0.014
   },
   "X-07": {
    "st": 3.0,
@@ -611,7 +618,7 @@
    "nv": 1,
    "y": 9,
    "yv": 1,
-   "b": 0.151
+   "b": 0.153
   },
   "X-08": {
    "st": 1.0,
@@ -619,7 +626,7 @@
    "nv": 3,
    "y": 5,
    "yv": 0,
-   "b": -0.725
+   "b": -0.716
   },
   "X-11": {
    "st": 2.5,
@@ -627,15 +634,15 @@
    "nv": 4,
    "y": 6,
    "yv": 1,
-   "b": -0.109
+   "b": -0.111
   },
   "X-12": {
    "st": 2.5,
-   "n": 6,
+   "n": 7,
    "nv": 0,
-   "y": 6,
+   "y": 7,
    "yv": 0,
-   "b": 0.108
+   "b": 0.123
   },
   "X-14": {
    "st": 2.5,
@@ -645,12 +652,12 @@
    "yv": 0
   },
   "W8-01": {
-   "st": 2.5,
-   "n": 8,
+   "st": 3.0,
+   "n": 9,
    "nv": 4,
-   "y": 8,
+   "y": 9,
    "yv": 3,
-   "b": 0.108
+   "b": 0.13
   },
   "W8-05": {
    "st": 2.5,
@@ -661,11 +668,11 @@
   },
   "W8-03": {
    "st": 3.0,
-   "n": 7,
+   "n": 8,
    "nv": 1,
-   "y": 7,
+   "y": 8,
    "yv": 1,
-   "b": 0.14
+   "b": 0.161
   },
   "W8-09": {
    "st": 2.5,
@@ -680,23 +687,23 @@
    "nv": 2,
    "y": 5,
    "yv": 2,
-   "b": 0.11
+   "b": 0.119
   },
   "W8-12": {
    "st": 2.0,
-   "n": 14,
+   "n": 15,
    "nv": 3,
-   "y": 11,
+   "y": 12,
    "yv": 2,
-   "b": -0.15
+   "b": -0.127
   },
   "W8-14": {
-   "st": 2.5,
-   "n": 9,
+   "st": 3.0,
+   "n": 10,
    "nv": 2,
-   "y": 9,
+   "y": 10,
    "yv": 1,
-   "b": 0.12
+   "b": 0.149
   },
   "W8-15": {
    "st": 3.0,
@@ -704,7 +711,7 @@
    "nv": 3,
    "y": 12,
    "yv": 2,
-   "b": 0.186
+   "b": 0.192
   },
   "W9-05": {
    "st": 2.5,
@@ -712,7 +719,7 @@
    "nv": 3,
    "y": 7,
    "yv": 1,
-   "b": 0.076
+   "b": 0.081
   },
   "W9-07": {
    "st": 2.0,
@@ -720,7 +727,7 @@
    "nv": 4,
    "y": 2,
    "yv": 2,
-   "b": -0.138
+   "b": -0.145
   },
   "W9-14": {
    "st": 3.0,
@@ -728,15 +735,15 @@
    "nv": 2,
    "y": 10,
    "yv": 2,
-   "b": 0.181
+   "b": 0.179
   },
   "W9-18": {
-   "st": 2.5,
-   "n": 27,
+   "st": 2.0,
+   "n": 30,
    "nv": 5,
-   "y": 23,
+   "y": 24,
    "yv": 4,
-   "b": -0.032
+   "b": -0.182
   },
   "W10-02": {
    "st": 2.5,
@@ -744,31 +751,31 @@
    "nv": 1,
    "y": 1,
    "yv": 0,
-   "b": -0.016
+   "b": -0.018
   },
   "W10-01": {
    "st": 2.5,
-   "n": 15,
+   "n": 16,
    "nv": 4,
-   "y": 12,
+   "y": 13,
    "yv": 4,
-   "b": -0.11
+   "b": -0.094
   },
   "W9-06": {
    "st": 3.0,
-   "n": 11,
+   "n": 12,
    "nv": 3,
-   "y": 11,
+   "y": 12,
    "yv": 3,
-   "b": 0.231
+   "b": 0.25
   },
   "W10-07": {
    "st": 2.5,
-   "n": 7,
+   "n": 8,
    "nv": 5,
-   "y": 7,
+   "y": 8,
    "yv": 1,
-   "b": -0.029
+   "b": -0.016
   },
   "W10-09": {
    "st": 2.5,
@@ -776,15 +783,15 @@
    "nv": 5,
    "y": 8,
    "yv": 4,
-   "b": -0.009
+   "b": -0.001
   },
   "W10-18": {
    "st": 2.5,
-   "n": 8,
+   "n": 9,
    "nv": 3,
-   "y": 7,
+   "y": 8,
    "yv": 3,
-   "b": 0.053
+   "b": 0.081
   },
   "W11-03": {
    "st": 2.5,
@@ -792,7 +799,7 @@
    "nv": 1,
    "y": 2,
    "yv": 0,
-   "b": -0.102
+   "b": -0.097
   },
   "W11-06": {
    "st": 2.0,
@@ -800,7 +807,7 @@
    "nv": 1,
    "y": 4,
    "yv": 1,
-   "b": -0.248
+   "b": -0.244
   },
   "W11-05": {
    "st": 2.5,
@@ -808,7 +815,7 @@
    "nv": 1,
    "y": 1,
    "yv": 1,
-   "b": 0.019
+   "b": 0.02
   },
   "A-01": {
    "st": 2.5,
@@ -816,7 +823,7 @@
    "nv": 1,
    "y": 6,
    "yv": 1,
-   "b": 0.105
+   "b": 0.107
   },
   "A-02": {
    "st": 3.0,
@@ -824,7 +831,7 @@
    "nv": 1,
    "y": 8,
    "yv": 1,
-   "b": 0.142
+   "b": 0.145
   },
   "A-03": {
    "st": 2.0,
@@ -832,23 +839,23 @@
    "nv": 1,
    "y": 4,
    "yv": 0,
-   "b": -0.154
+   "b": -0.156
   },
   "W11-17": {
    "st": 2.5,
-   "n": 6,
+   "n": 8,
    "nv": 1,
-   "y": 5,
+   "y": 6,
    "yv": 1,
-   "b": -0.015
+   "b": -0.116
   },
   "A-04": {
    "st": 2.5,
-   "n": 25,
+   "n": 27,
    "nv": 12,
-   "y": 23,
+   "y": 25,
    "yv": 6,
-   "b": 0.024
+   "b": 0.051
   },
   "A-05": {
    "st": 2.5,
@@ -856,7 +863,7 @@
    "nv": 4,
    "y": 9,
    "yv": 0,
-   "b": -0.088
+   "b": -0.084
   },
   "A-06": {
    "st": 2.0,
@@ -864,23 +871,23 @@
    "nv": 3,
    "y": 7,
    "yv": 0,
-   "b": -0.195
+   "b": -0.188
   },
   "A-07": {
    "st": 2.0,
-   "n": 8,
+   "n": 9,
    "nv": 0,
    "y": 5,
    "yv": 0,
-   "b": -0.235
+   "b": -0.341
   },
   "A-08": {
    "st": 2.5,
-   "n": 3,
+   "n": 4,
    "nv": 1,
    "y": 3,
    "yv": 0,
-   "b": 0.013
+   "b": -0.112
   },
   "A-09": {
    "st": 2.5,
@@ -888,7 +895,7 @@
    "nv": 2,
    "y": 7,
    "yv": 2,
-   "b": 0.042
+   "b": 0.047
   },
   "A-11": {
    "st": 2.5,
@@ -903,7 +910,7 @@
    "nv": 2,
    "y": 3,
    "yv": 2,
-   "b": 0.002
+   "b": -0.003
   },
   "A-13": {
    "st": 2.5,
@@ -911,15 +918,15 @@
    "nv": 1,
    "y": 6,
    "yv": 0,
-   "b": 0.056
+   "b": 0.058
   },
   "A-14": {
    "st": 2.5,
-   "n": 7,
+   "n": 9,
    "nv": 1,
-   "y": 5,
+   "y": 7,
    "yv": 1,
-   "b": -0.071
+   "b": -0.039
   },
   "A-16": {
    "st": 2.5,
@@ -927,7 +934,7 @@
    "nv": 3,
    "y": 3,
    "yv": 0,
-   "b": -0.044
+   "b": -0.04
   },
   "A-15": {
    "st": 2.5,
@@ -935,7 +942,7 @@
    "nv": 3,
    "y": 5,
    "yv": 2,
-   "b": -0.059
+   "b": -0.062
   },
   "A-17": {
    "st": 2.5,
@@ -943,15 +950,15 @@
    "nv": 3,
    "y": 0,
    "yv": 3,
-   "b": 0.019
+   "b": 0.02
   },
   "A-18": {
-   "st": 2.0,
-   "n": 3,
+   "st": 1.5,
+   "n": 4,
    "nv": 2,
    "y": 1,
    "yv": 1,
-   "b": -0.281
+   "b": -0.386
   },
   "A-19": {
    "st": 2.5,
@@ -959,7 +966,7 @@
    "nv": 2,
    "y": 0,
    "yv": 2,
-   "b": -0.106
+   "b": -0.108
   },
   "A-20": {
    "st": 2.5,
@@ -967,7 +974,7 @@
    "nv": 2,
    "y": 2,
    "yv": 1,
-   "b": 0.023
+   "b": 0.025
   },
   "A-21": {
    "st": 3.0,
@@ -975,23 +982,23 @@
    "nv": 0,
    "y": 14,
    "yv": 0,
-   "b": 0.246
+   "b": 0.248
   },
   "A-22": {
    "st": 2.5,
-   "n": 12,
+   "n": 13,
    "nv": 9,
-   "y": 11,
+   "y": 12,
    "yv": 8,
-   "b": 0.087
+   "b": 0.114
   },
   "A-23": {
    "st": 2.5,
-   "n": 9,
+   "n": 10,
    "nv": 3,
-   "y": 8,
+   "y": 9,
    "yv": 3,
-   "b": 0.044
+   "b": 0.078
   },
   "A-24": {
    "st": 3.0,
@@ -999,15 +1006,15 @@
    "nv": 3,
    "y": 6,
    "yv": 3,
-   "b": 0.138
+   "b": 0.141
   },
   "C2W1-03": {
    "st": 2.5,
-   "n": 5,
+   "n": 6,
    "nv": 1,
-   "y": 4,
+   "y": 5,
    "yv": 0,
-   "b": -0.073
+   "b": -0.05
   },
   "C2W1-06": {
    "st": 2.5,
@@ -1015,7 +1022,7 @@
    "nv": 3,
    "y": 6,
    "yv": 1,
-   "b": 0.029
+   "b": 0.031
   },
   "C2W1-14": {
    "st": 2.5,
@@ -1023,23 +1030,23 @@
    "nv": 7,
    "y": 8,
    "yv": 6,
-   "b": 0.108
+   "b": 0.114
   },
   "C2W1-15": {
    "st": 2.5,
-   "n": 7,
+   "n": 8,
    "nv": 1,
    "y": 7,
    "yv": 1,
-   "b": 0.11
+   "b": -0.006
   },
   "C2W1-16": {
    "st": 2.5,
-   "n": 10,
+   "n": 11,
    "nv": 1,
-   "y": 8,
+   "y": 9,
    "yv": 1,
-   "b": -0.053
+   "b": -0.038
   },
   "C2W2-01": {
    "st": 2.5,
@@ -1047,7 +1054,7 @@
    "nv": 6,
    "y": 16,
    "yv": 2,
-   "b": -0.018
+   "b": -0.016
   },
   "C2W2-02": {
    "st": 2.5,
@@ -1063,23 +1070,23 @@
    "nv": 1,
    "y": 3,
    "yv": 1,
-   "b": -0.218
+   "b": -0.227
   },
   "C2W2-08": {
    "st": 2.5,
-   "n": 5,
+   "n": 6,
    "nv": 3,
-   "y": 5,
+   "y": 6,
    "yv": 1,
-   "b": 0.005
+   "b": 0.02
   },
   "C2W2-25": {
    "st": 2.0,
-   "n": 29,
+   "n": 30,
    "nv": 10,
    "y": 25,
    "yv": 5,
-   "b": -0.125
+   "b": -0.189
   },
   "C2W2-32": {
    "st": 2.5,
@@ -1087,7 +1094,7 @@
    "nv": 3,
    "y": 7,
    "yv": 2,
-   "b": 0.078
+   "b": 0.077
   },
   "C2W2-33": {
    "st": 2.5,
@@ -1095,31 +1102,31 @@
    "nv": 4,
    "y": 14,
    "yv": 0,
-   "b": 0.03
+   "b": 0.025
   },
   "C2W3-05": {
    "st": 3.5,
-   "n": 26,
+   "n": 27,
    "nv": 2,
-   "y": 26,
+   "y": 27,
    "yv": 2,
-   "b": 0.421
+   "b": 0.434
   },
   "C2W3-10": {
    "st": 3.0,
-   "n": 33,
+   "n": 35,
    "nv": 4,
-   "y": 32,
+   "y": 33,
    "yv": 3,
-   "b": 0.346
+   "b": 0.268
   },
   "C2W3-16": {
-   "st": 3.0,
-   "n": 11,
+   "st": 2.5,
+   "n": 12,
    "nv": 0,
    "y": 11,
    "yv": 0,
-   "b": 0.213
+   "b": 0.123
   },
   "C2W3-17": {
    "st": 2.5,
@@ -1127,7 +1134,7 @@
    "nv": 0,
    "y": 12,
    "yv": 0,
-   "b": 0.103
+   "b": 0.094
   },
   "C2W3-09": {
    "st": 2.5,
@@ -1135,7 +1142,7 @@
    "nv": 0,
    "y": 13,
    "yv": 0,
-   "b": 0.038
+   "b": 0.043
   },
   "C2W3-11": {
    "st": 2.0,
@@ -1143,63 +1150,63 @@
    "nv": 2,
    "y": 25,
    "yv": 2,
-   "b": -0.149
+   "b": -0.142
   },
   "C2W3-12": {
    "st": 2.5,
-   "n": 2,
+   "n": 3,
    "nv": 1,
-   "y": 2,
+   "y": 3,
    "yv": 1,
-   "b": 0.057
+   "b": 0.07
   },
   "C2W4-02": {
    "st": 2.5,
-   "n": 4,
+   "n": 5,
    "nv": 0,
-   "y": 4,
+   "y": 5,
    "yv": 0,
-   "b": 0.09
+   "b": 0.109
   },
   "C2W4-03": {
    "st": 2.5,
-   "n": 14,
+   "n": 17,
    "nv": 3,
-   "y": 13,
+   "y": 15,
    "yv": 3,
-   "b": 0.121
+   "b": 0.05
   },
   "C2W4-04": {
    "st": 3.0,
-   "n": 16,
+   "n": 17,
    "nv": 1,
-   "y": 16,
+   "y": 17,
    "yv": 1,
-   "b": 0.261
+   "b": 0.275
   },
   "C2W4-12": {
    "st": 2.0,
-   "n": 16,
+   "n": 17,
    "nv": 2,
-   "y": 11,
+   "y": 12,
    "yv": 2,
-   "b": -0.313
+   "b": -0.298
   },
   "C2W4-13": {
    "st": 2.0,
-   "n": 13,
+   "n": 15,
    "nv": 2,
-   "y": 9,
+   "y": 10,
    "yv": 2,
-   "b": -0.289
+   "b": -0.361
   },
   "C2W4-16": {
    "st": 2.5,
-   "n": 4,
+   "n": 6,
    "nv": 1,
-   "y": 4,
+   "y": 6,
    "yv": 1,
-   "b": 0.059
+   "b": 0.101
   },
   "C2W4-06": {
    "st": 2.5,
@@ -1207,7 +1214,7 @@
    "nv": 1,
    "y": 5,
    "yv": 1,
-   "b": 0.011
+   "b": 0.012
   },
   "C2W4-11": {
    "st": 2.5,
@@ -1215,22 +1222,23 @@
    "nv": 1,
    "y": 2,
    "yv": 1,
-   "b": -0.058
+   "b": -0.062
   },
   "C2W5-02": {
    "st": 2.5,
-   "n": 1,
+   "n": 2,
    "nv": 0,
-   "y": 1,
+   "y": 2,
    "yv": 0,
-   "b": 0.011
+   "b": 0.037
   },
   "C2W5-03": {
    "st": 2.5,
-   "n": 0,
+   "n": 2,
    "nv": 0,
-   "y": 0,
-   "yv": 0
+   "y": 2,
+   "yv": 0,
+   "b": 0.042
   },
   "C2W5-06": {
    "st": 2.5,
@@ -1245,15 +1253,15 @@
    "nv": 0,
    "y": 2,
    "yv": 0,
-   "b": 0.043
+   "b": 0.044
   },
   "C2W5-12": {
    "st": 2.5,
-   "n": 2,
+   "n": 5,
    "nv": 0,
-   "y": 2,
+   "y": 5,
    "yv": 0,
-   "b": 0.023
+   "b": 0.08
   },
   "C2W5-11": {
    "st": 2.5,
@@ -1264,17 +1272,19 @@
   },
   "C2W5-13": {
    "st": 2.5,
-   "n": 0,
+   "n": 1,
    "nv": 0,
-   "y": 0,
-   "yv": 0
+   "y": 1,
+   "yv": 0,
+   "b": 0.019
   },
   "C2W5-14": {
    "st": 2.5,
-   "n": 0,
+   "n": 2,
    "nv": 0,
-   "y": 0,
-   "yv": 0
+   "y": 2,
+   "yv": 0,
+   "b": 0.036
   },
   "C2W5-15": {
    "st": 2.5,
@@ -1289,7 +1299,214 @@
    "nv": 0,
    "y": 1,
    "yv": 0,
-   "b": 0.019
+   "b": 0.018
+  },
+  "C2W6-02": {
+   "st": 2.5,
+   "n": 2,
+   "nv": 0,
+   "y": 2,
+   "yv": 0,
+   "b": 0.032
+  },
+  "C2W6-05": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W6-06": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W6-07": {
+   "st": 2.5,
+   "n": 3,
+   "nv": 0,
+   "y": 2,
+   "yv": 0,
+   "b": -0.1
+  },
+  "C2W6-08": {
+   "st": 2.5,
+   "n": 3,
+   "nv": 0,
+   "y": 2,
+   "yv": 0,
+   "b": -0.085
+  },
+  "C2W6-10a": {
+   "st": 2.5,
+   "n": 1,
+   "nv": 0,
+   "y": 1,
+   "yv": 0,
+   "b": 0.018
+  },
+  "C2W6-09": {
+   "st": 2.5,
+   "n": 1,
+   "nv": 0,
+   "y": 1,
+   "yv": 0,
+   "b": 0.021
+  },
+  "C2W6-10b": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W6-10c": {
+   "st": 2.5,
+   "n": 3,
+   "nv": 0,
+   "y": 3,
+   "yv": 0,
+   "b": 0.063
+  },
+  "C2W6-11": {
+   "st": 2.5,
+   "n": 1,
+   "nv": 0,
+   "y": 1,
+   "yv": 0,
+   "b": 0.021
+  },
+  "C2W6-12a": {
+   "st": 2.5,
+   "n": 2,
+   "nv": 0,
+   "y": 2,
+   "yv": 0,
+   "b": 0.044
+  },
+  "C2W6-12b": {
+   "st": 2.5,
+   "n": 3,
+   "nv": 0,
+   "y": 3,
+   "yv": 0,
+   "b": 0.068
+  },
+  "C2W6-13": {
+   "st": 2.5,
+   "n": 1,
+   "nv": 0,
+   "y": 0,
+   "yv": 0,
+   "b": -0.116
+  },
+  "C2W6-15": {
+   "st": 2.5,
+   "n": 1,
+   "nv": 0,
+   "y": 1,
+   "yv": 0,
+   "b": 0.025
+  },
+  "C2W7-01": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W7-02": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W7-03": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W7-06": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W7-07": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W7-08": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W7-09": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W6-18": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W7-10": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W7-12": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W7-13": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W7-14": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W7-15": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
+  },
+  "C2W7-16": {
+   "st": 2.5,
+   "n": 0,
+   "nv": 0,
+   "y": 0,
+   "yv": 0
   }
  }
 }
