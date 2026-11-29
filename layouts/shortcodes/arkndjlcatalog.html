@@ -17,13 +17,13 @@
 {{- $tord := slice }}{{ range slice "top" "bottom" "outer" "shoes" "cap" "acc" "jewelry" "fragrance" "tech" "home" "music" }}{{ if in $types . }}{{ $tord = $tord | append . }}{{ end }}{{ end }}{{ range $types }}{{ if not (in $tord .) }}{{ $tord = $tord | append . }}{{ end }}{{ end -}}
 <style>
 .post:has(.ac)>.post-title{display:none}
-.ac{--ac-bg:#07060b;--ac-line:#2a2340;--ac-a:#7fffd4;margin:0 0 2rem;background:var(--ac-bg) url({{ "img/px/catalogue-stone.png" | relURL }}) 0 0/256px 256px;image-rendering:pixelated;padding:10px;min-width:0}
-/* backgrounds (Noah, Nov 29: gothic, not a backlit gradient): dithered stone and a lancet window behind each piece, scripts/catalogue_bg.py */
+.ac{--ac-bg:#07060b;--ac-line:#2a2340;--ac-a:#7fffd4;margin:0 0 2rem;background:var(--ac-bg) url({{ "img/px/catalogue-glitch.png" | relURL }}) 0 0/512px 320px;image-rendering:pixelated;padding:10px;min-width:0}
+/* backgrounds (Noah, Nov 29: simple, dark and glitched): scripts/catalogue_bg.py; each tile shows the glitch tile at its own offset */
 .ac img{image-rendering:auto}.ac img.ac-hero{image-rendering:pixelated}
 .ac *{box-sizing:border-box}
 .ac h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ac-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:158px;grid-auto-flow:dense;gap:10px}
-.ac-t{position:relative;display:block;overflow:hidden;border:1px solid var(--ac-line);background:url({{ "img/px/catalogue-arch.png" | relURL }}) 50% 30%/auto 86% no-repeat,#05040a url({{ "img/px/catalogue-stone.png" | relURL }}) 0 0/128px 128px;box-shadow:5px 5px 0 #000;transition:transform .12s steps(2)}
+.ac-t{position:relative;display:block;overflow:hidden;border:1px solid var(--ac-line);background:#030306 url({{ "img/px/catalogue-glitch.png" | relURL }}) var(--gx,0) var(--gy,0)/256px 160px;box-shadow:5px 5px 0 #000;transition:transform .12s steps(2)}
 .ac-t:hover,.ac-t:focus-visible{transform:translate(-3px,-3px);outline:1px solid var(--ac-a)}
 /* safe frame: the piece sits whole between the top edge and the caption (--cap is the caption's measured height) */
 .ac-t{--cap:32%}
@@ -245,4 +245,8 @@
     var t = e.target.closest('.ac-t[data-id]'); if (t) hit('catalogue:' + t.getAttribute('data-id')).catch(function () {});
   });
 })();
+</script>
+<script>
+/* each tile shows the glitch background from its own spot, so no two tiles tear in the same place */
+(function () { document.querySelectorAll('.ac-t').forEach(function (t) { t.style.setProperty('--gx', -Math.floor(Math.random() * 128) * 2 + 'px'); t.style.setProperty('--gy', -Math.floor(Math.random() * 80) * 2 + 'px'); }); })();
 </script>
