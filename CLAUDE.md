@@ -404,7 +404,7 @@
   value, 31 or under; untouchable (Noah): never Trade or Let walk, the read's lean shown beside it (the override failed held out).
 - Future score failed against last season's record in all three leagues (`future.py`); the page shows value under contract by
   season, the top-ten window and Now / Window / Rebuild instead. xYrs: `term.py` (NFL OTC, NBA B-Ref signings; NHL xTerm).
-  Retests: builder_verdict_nba_market, builder_future_score, builder_dev_projection, builder_ovr_input (OVR as a verdict input failed
+  Retests: builder_verdict_nba_market, builder_old_nfl (34 and over, NFL t 1.73), builder_future_score, builder_dev_projection, builder_ovr_input (OVR as a verdict input failed
   Nov 28, `ovr_input.py`: NBA right calls .679 to .672, NHL .622 to .618).
 
 ## Season rollovers (calendar, phases, post days)
