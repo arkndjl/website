@@ -7,7 +7,9 @@ saved as a transparent webp (static/img/arkcatalog/<slug>.webp); data/arkcatalog
 page's row format (img, name, brand, cat, u, d) plus grp, o (catalog order), the packed grid cell (r, c, w, h). layouts/shortcodes/arkndjlcatalog.html draws the page. Run by hand after each wave:
 
   python3 scripts/arkcatalog.py [path/to/catalog.json]      default /mnt/project-files/wardrobe/catalog.json
+  python3 scripts/arkcatalog.py --recut                     cuts every piece again (new pieces are cut either way)
   python3 scripts/arkcatalog.py --test                      checks data/arkcatalog.json and its images
+Then python3 scripts/catalogue_check.py (build gate) for clean cuts.
 """
 import json, os, re, sys
 import numpy as np
@@ -30,6 +32,7 @@ TYPE = {'tee': 'top', 'longsleeve': 'top', 'jersey': 'top', 'shirt': 'top', 'hoo
 # ---- tiles: each piece is a transparent cutout (static/img/arkcatalog/<slug>.webp, longest side 900), shown on black and
 # placed on a 6-column grid (r, c = top-left cell, w x h cells), packed here with no holes. Shapes match the wardrobe
 # reference page (wardrobe/arkcatalog_build.py).
+RECUT = False   # --recut: cut every piece again (overwrites hand-cleaned cuts; run scripts/catalogue_check.py after)
 MIN_COVER = .15   # opaque share of a cutout's bbox; below it the cut is redone (rembg keys out black leather, Nov 29)
 
 
@@ -135,8 +138,12 @@ def build(src):
         s = slug(i['brand'] + ' ' + name)
         src_img = i.get('cut') or i['img']
         if '/' not in src_img: src_img = 'img/' + src_img
-        cut, thin = cutout(os.path.join(base, src_img))
-        cut.save(os.path.join(IMG, s + '.webp'), 'WEBP', quality=88, method=6)
+        out_img = os.path.join(IMG, s + '.webp')
+        if os.path.exists(out_img) and not RECUT:   # keep cuts already in the repo (hand-cleaned ones pass scripts/catalogue_check.py)
+            thin = int(cover(Image.open(out_img)) < MIN_COVER)
+        else:
+            cut, thin = cutout(os.path.join(base, src_img))
+            cut.save(out_img, 'WEBP', quality=88, method=6)
         nm = i['name'].lower()   # the page's category; the tile shape stays the source cat
         kind = 'sunglasses' if 'sunglasses' in nm else 'fragrance' if re.search(r'parfum|eau de|toilette|cologne', nm) else 'pendant' if 'pendant' in nm else 'lamp' if re.search(r'\blamp\b', nm) else i['cat']
         r = {'id': i['id'], 'grp': g, 'img': s + '.webp', 'name': name, 'brand': i['brand'],
@@ -190,4 +197,6 @@ def test():
 if __name__ == '__main__':
     a = sys.argv[1:]
     if '--test' in a: test()
-    else: build(a[0] if a else SRC)
+    else:
+        RECUT = '--recut' in a; a = [x for x in a if x != '--recut']
+        build(a[0] if a else SRC)
