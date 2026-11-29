@@ -57,7 +57,7 @@ def cutout(path):
     MIN_COVER is redone: own alpha -> rembg; rembg -> the photo opaque, cropped to its bbox. thin = 1 when a thin piece
     (chains, clear acrylic) keeps its own low-cover alpha because rembg did no better; --test lets only those through."""
     src = Image.open(path)
-    own = src.mode == 'RGBA' and (np.array(src)[:, :, 3] < 10).mean() > .05
+    own = src.mode == 'RGBA' and (np.array(src)[:, :, 3] < 10).mean() > .01   # a flat piece with only rounded corners clear (Diesel card holder) is still a cut
     def rembg(im):
         from rembg import remove, new_session
         return remove(im.convert('RGB'), session=new_session('isnet-general-use'))
