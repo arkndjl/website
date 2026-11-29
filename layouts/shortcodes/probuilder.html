@@ -63,7 +63,7 @@
     cells.push(['coming off', $m(t.exp), t.nfa + ' deals end ' + yrs[0]]);
     cells.push(['picks', $m(t.pv), '#' + t.pvRk + ' of ' + n + ' · ' + t.picks.length + ' picks']);
     var plan = [['mode', MODE[t.mode], 'value rank ' + t.valRk.join(' · ')], ['core', t.coreN + ' · ' + (t.coreSh == null ? '—' : Math.round(100 * t.coreSh) + '%'), 'share of projected value'],
-                ['age', t.vwAge == null ? '—' : t.vwAge.toFixed(1), 'value-weighted · league ' + D.lgAge], ['verdicts', ['E', 'S', 'W', 'K', 'T'].map(function (k) { return (t.vd[k] || 0) + ' ' + k; }).join(' '), 'extend · walk · keep · trade']];
+                ['age', t.vwAge == null ? '—' : t.vwAge.toFixed(1), 'value-weighted · league ' + D.lgAge], ['verdicts', ['E', 'S', 'W', 'K', 'T'].map(function (k) { return (t.vd[k] || 0) + '\u00a0' + k; }).join(' '), 'extend · walk · keep · trade']];
     var top = Math.max(cap * 1.1, Math.max.apply(null, t.c)), bars = yrs.map(function (y, i) { var v = t.c[i] || 0;
       return '<span>' + esc(y) + '</span><span class="tbx__bar" title="' + esc(y + ': $' + v.toFixed(1) + 'M committed') + '"><i style="width:' + Math.max(1, Math.min(100, v / top * 100)).toFixed(0) + '%;--c:' + (v > cap ? '#ff9ec7' : i ? '#c0b0ff' : '#7fffd4') + '"></i></span><span class="tbx__n">' + v.toFixed(1) + '</span><span class="tbx__rk">' + (cap - v >= 0 ? '+' : '') + (cap - v).toFixed(0) + '</span>'; }).join('');
     function box(c, h, cs) { return '<div class="tbx__box ' + c + '"><h4>' + h + '</h4><div class="tbx__stats">' + cs.map(function (c) { return '<span class="tbx__stat"><b>' + c[1] + '</b><span>' + esc(c[0] + ' · ' + c[2]) + '</span></span>'; }).join('') + '</div></div>'; }

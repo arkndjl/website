@@ -1294,7 +1294,7 @@
   // never on a player card: GAP / xGAP (value minus market or starter, read as noise on a card) and the weekly move
   var PC_DROP = /^(gap|xgap|±|\+\/-|δ|Δ)$/i;
   var PC_SKIP = /^(rk|#|pick|spot|tm)$/i, PC_SUB = /^(pos|position|team|school|club|org|league|lg|conf|class|yr|year|season|plays|tag|stage)$/i;
-  var PC_NOPCT = /^(rank|cons|xslot|vrs|ht|wt|ht \/ wt|hand-ht\/wt|eta|acq\/\$|stat|range|w-l|rec|season line|plays|tag|contract|yrs|last|form|roster|stage)$/i;   // baseball's mixed cells (S-6'1/180, an ETA year, DRFT/$8.2m, 128 wRC+ beside a 3.20 ERA) are not numbers to rank
+  var PC_NOPCT = /^(rank|pos\s*rk|cons|xslot|vrs|ht|wt|ht \/ wt|hand-ht\/wt|eta|acq\/\$|stat|range|w-l|rec|season line|plays|tag|contract|yrs|last|form|roster|stage)$/i;   // baseball's mixed cells (S-6'1/180, an ETA year, DRFT/$8.2m, 128 wRC+ beside a 3.20 ERA) are not numbers to rank
   var PC_MARKS = '.gfx-off, .cfb__star, .cfb__carried, .cfb__warin, .cfb__riser, .cfb__injchip, .injtag, .cfb__rbrole, .cfb__medals, .cfb__upchip, .cfb__movechip, .cfb__multichip, .cfb__valuechip, .cfb__reachchip, .cfb__divtag, .pxframe, .cfbst__more, .nflwar__col, .nflwar__tm, .nflwar__rook, .esea-flag, .nbaxpm__tm, svg, img';
   function pcRows(table) { return [].slice.call(table.tBodies[0].rows).filter(function (r) { return !r.hidden && getComputedStyle(r).display !== 'none' && !r.classList.contains('cfb__detail') && r.cells.length > 2; }); }
   // boards that render one page of a longer list hand over every filtered row (table.__gfxAll, built off the page by the
@@ -2123,10 +2123,11 @@
     rl.slice(0, Math.max(0, Math.floor((top + 350 - y) / 54))).forEach(function (l) { g.fillText(l, x + px, y); y += 54; });
     y = yb;
     var legend = false;
-    bands.forEach(function (b) {
+    bands.forEach(function (b, bi) {
       var h = Math.round(b.fvo ? Math.min(U * b.wgt, 300) : U * b.wgt), lg = !legend && b.items.some(function (it) { return it.pct != null && it.prob == null; });
       if (lg) legend = true;
-      cardRule(g, x, y, w, b.title, lg ? 'PCTL OF ' + rows.length + ' IN VIEW' : ''); y += 50;
+      // a band with no title (the tiles no group took) carries on under the band above: no bare rule, the grid's own gap
+      if (b.title || lg || !bi) { cardRule(g, x, y, w, b.title, lg ? 'PCTL OF ' + rows.length + ' IN VIEW' : ''); y += 50; } else y -= 30 - gap;
       if (b.fvo) { fvoBand(g, b, x, y, w, h); y += h; } else if (b.rc) { rcBand(g, b.items, x, y, w, RC_H, gap); y += RC_H; } else y += cellGrid(g, b.items, x, y, w, b.cols, h, gap);
       y += 30;
     });
@@ -2300,7 +2301,10 @@
           return '<option value="' + i + '">' + (i + 1) + '. ' + pcName(r, k).replace(/[<&"]/g, '') + '</option>'; }).join('');
       }
       sel.addEventListener('focus', fill); sel.addEventListener('mousedown', fill); sel.addEventListener('touchstart', fill, { passive: true });
-      sel.addEventListener('change', async function () {
+      // the picker sits in the table's filter bar: its events stay here, or the bar redraws the rows and the picked row is gone before the card is built
+      sel.addEventListener('input', function (e) { e.stopPropagation(); });
+      sel.addEventListener('change', async function (e) {
+        e.stopPropagation();
         if (sel.value === '') return;
         var t = win.querySelector('table'), r = pcRows(t)[+sel.value], k = pcNameAt(pcHeads(t).map(txt)); sel.value = ''; if (!r) return;
         sel.disabled = true;
@@ -2319,7 +2323,10 @@
       host.appendChild(document.createTextNode(' ')); host.appendChild(b);
     });
   }
-  document.addEventListener('click', function () { setTimeout(addCardButtons, 0); });
+  // a table drawn after the first pass (projections, rookies, first-year) gets its card picker on the next click or once the page has loaded
+  document.addEventListener('click', function () { setTimeout(addCardButtons, 0); setTimeout(addCardPickers, 0); setTimeout(addCardPickers, 900); });
+  window.addEventListener('load', function () { setTimeout(addCardPickers, 600); });
+  window.addEventListener('hashchange', function () { setTimeout(addCardPickers, 900); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(addCardPickers, 0); }); else setTimeout(addCardPickers, 0);
   document.addEventListener('ark:lazy', function () { setTimeout(addCardPickers, 0); });
   // a board that builds its table after load (lineups, on/off) calls this once its rows are in, for the rows and card pickers
@@ -2590,17 +2597,20 @@
     // tiles, two to a row, filling what's left
     var tiles = d.tiles || [], rowsN = Math.ceil(tiles.length / 2) || 1, tw = (w - gap) / 2, tH = Math.min(600, (bottom - y - (rowsN - 1) * gap) / rowsN), tk = Math.max(1, Math.min(1.8, tH / 330));
     y += (bottom - y - rowsN * tH - (rowsN - 1) * gap) / 2;   // spare height splits above and below the tiles
+    // label, value and note stacked as one block, centred in the tile; the two tiles of a row share the taller block's
+    // top, so their labels sit on one line (a row with no note has no gap under it)
+    var ls = Math.round(40 * tk), ss = Math.round(44 * tk), vs0 = Math.round(76 * tk), rowBlk = [];
+    tiles.forEach(function (t, i) { var r = Math.floor(i / 2); rowBlk[r] = Math.max(rowBlk[r] || 0, ls + 0.9 * ls + vs0 + (t.s ? 0.8 * ss + ss : 0)); });
     tiles.forEach(function (t, i) {
       var tx = x + (i % 2) * (tw + gap), ty = y + Math.floor(i / 2) * (tH + gap);
       var tw2 = tiles.length % 2 && i === tiles.length - 1 ? w : tw;   // an odd last tile spans the row
       well(g, tx, ty, tw2, tH);
-      // label, value and note stacked as one block, centred in the tile (a tile with no note has no gap under it)
-      var ls = Math.round(40 * tk), ss = Math.round(44 * tk), vs = Math.round(76 * tk);
+      var vs = vs0;
       g.font = vs + 'px ' + FONT; while (g.measureText(t.v).width > tw2 - 2 * pad && vs > 40) { vs -= 4; g.font = vs + 'px ' + FONT; }   // long values step down before they clip
-      var blk = ls + 0.9 * ls + vs + (t.s ? 0.8 * ss + ss : 0), by0 = ty + (tH - blk) / 2;
+      var by0 = ty + (tH - rowBlk[Math.floor(i / 2)]) / 2;
       g.font = ls + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, t.l, tw2 - 2 * pad), tx + pad, by0 + ls / 2);
-      g.font = vs + 'px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, t.v, tw2 - 2 * pad), tx + pad, by0 + 1.9 * ls + vs / 2);
-      if (t.s) { g.font = ss + 'px ' + FONT; g.fillStyle = C.teal; g.fillText(fit(g, t.s, tw2 - 2 * pad), tx + pad, by0 + 1.9 * ls + vs + 0.8 * ss + ss / 2); }
+      g.font = vs + 'px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, t.v, tw2 - 2 * pad), tx + pad, by0 + 1.9 * ls + vs0 / 2);
+      if (t.s) { g.font = ss + 'px ' + FONT; g.fillStyle = C.teal; g.fillText(fit(g, t.s, tw2 - 2 * pad), tx + pad, by0 + 1.9 * ls + vs0 + 0.8 * ss + ss / 2); }
     });
     if (d.pick) {
       var py = bottom + gap;
@@ -5303,7 +5313,10 @@
       var blocks = Math.max(0, Math.floor(bh * Math.max(v, 0) / mx / 16));
       for (var k = 0; k < blocks; k++) { g.fillStyle = inW ? C.teal : C.lilac; g.fillRect(bx + 40, base - (k + 1) * 16 + 3, cw - 80, 12); }
       var ly = Math.round(base - bh * line / mx); g.fillStyle = C.white; g.fillRect(bx, ly, cw, 4);
-      g.font = '28px ' + FONT; g.fillStyle = C.white; g.textAlign = 'right'; g.fillText('top ' + D.window + ' ' + line.toFixed(1), bx + cw, ly + 26);
+      // the line's label on its own dark tag, hung from the line's right end, so it reads over a bar that reaches it
+      g.font = '28px ' + FONT; var tl = 'top ' + D.window + ' ' + line.toFixed(1), tlw = Math.ceil(g.measureText(tl).width) + 20;
+      g.fillStyle = C.dark; g.fillRect(bx + cw - tlw, ly + 4, tlw, 40);
+      g.fillStyle = C.white; g.textAlign = 'right'; g.fillText(tl, bx + cw - 10, ly + 25);
       g.font = '56px ' + FONT; g.textAlign = 'center'; g.fillStyle = C.white;
       var vy = Math.min(base - blocks * 16, ly) - 40;                // above both the bar and the top-ten line
       g.fillText(v.toFixed(1), bx + cw / 2, Math.max(vy, y + 36));

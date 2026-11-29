@@ -782,6 +782,7 @@ th {
 .win__status {
   display: flex;
   justify-content: space-between;
+  column-gap: 12px;
   margin: 10px 2px 2px;
   padding: 1px 8px;
   border: 2px solid;
@@ -792,6 +793,9 @@ th {
 
 @media (max-width: 684px) {
   .win { margin: 10px; }
+  /* a status bar with two long halves stacks them whole instead of wrapping both into ragged columns */
+  .win__status { flex-wrap: wrap; column-gap: 12px; }
+  .win__status > :last-child:not(:first-child) { margin-left: auto; }
   .gallery__rowbtn {
     grid-template-columns: 3ch minmax(0, 1fr) 5ch;
   }
@@ -3441,7 +3445,7 @@ table.trophycase__hist td.trophycase__post {
 .games__meta { grid-column: 1 / -1; margin: 0; font-size: 0.85em; color: color-mix(in srgb, var(--foreground) 60%, transparent); }
 .games__model p { margin: 4px 0 0; }
 .games__prob { display: flex; margin-top: 8px; height: 18px; border: 2px solid; border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); font-size: 0.8em; line-height: 14px; }
-.games__prob span { display: block; overflow: hidden; white-space: nowrap; padding: 0 4px; color: var(--win-dark); }
+.games__prob span { display: block; overflow: hidden; white-space: nowrap; padding: 0 4px; min-width: 3ch; box-sizing: content-box; color: var(--win-dark); }   /* a 1% side still shows its label */
 .games__prob span:first-child { background: var(--accent); }
 .games__prob span:last-child { background: var(--foreground); text-align: right; }
 .games__prob span.soccer__draw { background: var(--win-title); color: #fff; text-align: center; }   /* soccer: home / draw / away */
@@ -4227,6 +4231,16 @@ i.tb__seg--over { width: 2px !important; background: #fff; }
 @media (max-width: 640px) { .bw .bw__x { display: none; } }
 @media (max-width: 640px) { .awards__table .awards__x { display: none; } }
 .awards__pick { margin: 0 0 6px; }
+/* awards and payroll tables: the team cell stays a table cell (centred on a wrapped row), the logo on the code's line */
+.awards__table td.cfb__team, .pay__table td.cfb__team { display: table-cell; white-space: nowrap; }
+.awards__table td.cfb__team > img.cfb__logo, .pay__table td.cfb__team > img.cfb__logo { display: inline-block; vertical-align: -5px; margin-right: 6px; }
+/* a name in the pinned payroll column wraps between words, never inside one */
+.pay__table td > b { word-break: normal; overflow-wrap: normal; }
+@media (max-width: 684px) {
+  /* awards on phones: the photo holds its own column, so the name, tag and position wrap beside it and never under it */
+  .awards__table td.cfb__name:has(> .pxframe--row) { padding-left: 38px; }
+  .awards__table td.cfb__name > .pxframe--row { float: none; position: absolute; left: 5px; top: 50%; margin: -13px 0 0; }
+}
 
 /* hockey prospects: the secondary columns fold away on phones */
 @media (max-width: 640px) { .hk .hk__x { display: none; } }
@@ -4300,7 +4314,7 @@ img.flag { display: inline-block; width: 16px; height: 11px; max-width: none; ma
 .dc__pick input[type="search"] { flex: 1; min-width: 0; min-height: 28px; font: inherit; color: #fff; background: var(--win-dark); border: 2px solid; border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); padding: 2px 6px; }
 .dc__body { padding: 8px 12px 10px; }
 .dc__head { display: flex; gap: 12px; align-items: center; padding: 8px 10px; background: var(--win-well); box-shadow: inset 4px 0 0 var(--accent); }
-.dc__logo { width: 48px; height: 48px; margin: 0; padding: 0; border: 0; box-shadow: none; background: none; object-fit: contain; image-rendering: auto; }
+.dc__logo { flex: none; max-width: none; width: 48px; height: 48px; margin: 0; padding: 0; border: 0; box-shadow: none; background: none; object-fit: contain; image-rendering: auto; }
 .dc__name { margin: 0; font-size: 1.3em; color: #fff; }
 .dc__head p { margin: 0; }
 .dc__unit { margin: 12px 0 6px; color: #7fffd4; font-size: 1em; text-transform: uppercase; letter-spacing: 1px; }
@@ -4832,6 +4846,8 @@ td.vz-dn { color: #ff9ec7; }
 .cfb__table td.cfb__name > img.cfb__logo { display: inline-block; vertical-align: -4px; margin-right: 4px; }
 /* a logo ahead of the team button in a plain cell (ARK Ranking and season odds tables) sits on the code's line, not over it */
 .cfb__table td > img.cfb__logo:first-child:has(+ .cfb__who), .cfb__table td > img.cfb__logo:first-child:has(+ b) { display: inline-block; vertical-align: -5px; margin-right: 4px; }
+/* a pro team logo straight inside a plain cell (ARK Ranking, season odds, goalies) sits on the code's line, not above it */
+.cfb__table td:not([class]) > img.cfb__logo:first-child:is([src^="/img/nba/"], [src^="/img/nfl/"], [src^="/img/nhl/"]) { display: inline-block; vertical-align: -5px; margin-right: 4px; }
 /* ARKBOARD pages: the wide card repeats the window art under it, so the board starts at the top (the card stays the share image) */
 .post:has(.arknav) .post-cover { display: none; }
 
@@ -4855,6 +4871,11 @@ code, pre, kbd, samp, pre code, .highlight, .highlight pre, .highlight code {
 .bk-g { border: 2px solid var(--win-dark); background: var(--win-well); padding: 2px 4px; }
 .bk-g--bye { border-style: dashed; }
 .bk-g--champ { border-color: var(--accent); }
+/* a matchup lifts its bevel under the pointer; the champion's box blinks its border in two steps */
+.bk-g:hover { border-color: var(--win-light); }
+.bk-g:hover .bk-t { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .bk-g--champ { animation: bk-champ 1.6s steps(1, end) infinite; } }
+@keyframes bk-champ { 0%, 100% { border-color: var(--accent); } 50% { border-color: var(--win-light); } }
 .bk-t { display: flex; align-items: center; gap: 4px; padding: 1px 0; white-space: nowrap; opacity: .72; }
 .bk-t--w { opacity: 1; font-weight: bold; }
 .bk-t--w .bk-n { color: var(--accent); }
@@ -5431,6 +5452,7 @@ a.tick__g--nw:hover .tick__me { color: #fff; }
   .proc__gate span { flex: 0 0 100%; }
   .proc__cell { grid-template-columns: minmax(0, 1fr) 4ch; }
   .proc__cell .proc__r { display: none; }
+  .proc__lead .proc__m { white-space: normal; }   /* a long metric name wraps instead of running under its number */
   .proc__tiles--row { margin: 8px 8px 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .proclog__chips { margin: 6px 8px 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .proclog__chips .cfb__chip { flex: 0 0 auto; min-height: 32px; }
@@ -5923,3 +5945,12 @@ button.pb__fit { cursor: pointer; text-decoration: underline dotted; }
 .pb__lnk { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; }
 .pb__sel { font: inherit; font-size: 0.85em; color: var(--foreground); background: var(--win-well); border: 1px solid #4a3a7a; }
 .pb__signed { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+/* pro team builder: the committed bars fill in pixel steps when a team opens; a depth slot lights its bevel under the pointer */
+.pb__body .tbx__bridge .tbx__bar i { transform-origin: 0 50%; }
+.pb__pos:hover { border-color: var(--win-light) var(--win-dark) var(--win-dark) var(--win-light); }
+@media (prefers-reduced-motion: no-preference) {
+  .pb__body .tbx__bridge .tbx__bar i { animation: pb-fill .48s steps(8, end) both; }
+  .pb__body .tbx__bridge .tbx__bar:nth-of-type(n + 4) i { animation-delay: .08s; }
+  .pb__body .tbx__bridge .tbx__bar:nth-of-type(n + 8) i { animation-delay: .16s; }
+}
+@keyframes pb-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
