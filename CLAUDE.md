@@ -87,7 +87,8 @@
   `scripts/catalogue_check.py` (build gate) fails a cut with holes, bleed or loose bits; real gaps (chains, straps) go in its
   OPEN list and clear acrylic in CLEAR only after a look. The tiles keep each piece clear of the caption and the small NEW tag.
 - SHUFFLE tab (was OUTFITS; Noah, Nov 29): `layouts/shortcodes/arkndjlfits.html`, after `arkndjlcatalog` in content/arkndjl-catalog.md; `#shuffle`
-  opens it (old `#outfits:<ids>` links too). OUTFITS (`#outfits`) is every outfit Noah checked, newest first, each card opening in SHUFFLE. The browser reads each wearable cutout's colours (OKLab k-means) and scores outfits on colour rules (hue harmony,
+  opens it (old `#outfits:<ids>` links too). *OUTFITS (`#outfits`) is every outfit Noah starred (a star beside check / X, his key only; `fitstars` in worker/site.js, a star on an unrated outfit
+  also records his check), newest first, each card opening in SHUFFLE. Check / X counts are public; the page refetches /api/fits each minute. The browser reads each wearable cutout's colours (OKLab k-means) and scores outfits on colour rules (hue harmony,
   palette size, neutral anchor, value contrast, near misses such as black on navy, saturation balance, echo); shuffle shows only
   82 and up (`THRESH`). A rule set, not a fitted model (no labels to test on). Never edits data/arkcatalog.json.
 - Outfit ratings (Noah, Nov 29): a check and an X for everyone (`/api/fits` in worker/site.js; visitors one vote an outfit, 300 a day
@@ -101,7 +102,8 @@
   colour alone at t <= -2 (`types` in data/outfits_fit.json, top and bottom pairs with lift), retest `outfits_types`.
 - Piece stars (Noah, Nov 29): 1-5 in half steps, every piece starts at 2.5. One logistic of every vote on the colour score and a
   term a piece (adjusted plus-minus: no credit for strong partners), Noah's votes 1, visitors .3, each piece shrunk to 0 (`piece_stars`,
-  `PIECE_LAMBDA` 6, a star = .5 log-odds); `pieces` in data/outfits_fit.json. Drawn as ARK stars on the OUTFITS list and on the PIECES
+  `PIECE_LAMBDA` 6, a star = .5 log-odds); `pieces` in data/outfits_fit.json, and the page refits the same model live on every vote
+  (`liveStars` in arkndjlfits.html; keep its constants equal to the Python ones). Drawn as ARK stars on the OUTFITS list and on the PIECES
   tiles (top right, matched by store link), hover gives the votes behind them.
 - STARS tab (Noah, Nov 29): PIECES | OUTFITS | STARS, `#stars`; every wearable piece ranked by its piece stars (ties by the unrounded term),
   columns rank, piece (pinned), slot, stars, term, and Noah's / visitors' N and CHK% (`y` / `yv` in `pieces`); every header sorts.
