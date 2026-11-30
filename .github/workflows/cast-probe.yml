@@ -1,0 +1,22 @@
+# temporary: checks the caster hub's live parser against a finished match room (removed before merge)
+name: cast probe
+on:
+  push:
+    branches: [claude/project-thread-row2b6]
+    paths: [".github/workflows/cast-probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          FACEIT_API_KEY: ${{ secrets.FACEIT_API_KEY }}
+        run: |
+          node scripts/nt_live.mjs --dump 1-2c492de3-4418-4291-8860-4a489c87105a
+          node scripts/nt_live.mjs --dump 1-c9a94cb6-8647-44e2-8aec-6f7efbc6481a

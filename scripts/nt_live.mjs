@@ -10,6 +10,10 @@
 //   before the veto: the preview's match win chance (data/esea.json preview.p.win)
 //   map picked:      that map's veto win chance (preview.maps[].p), and a bo3 plays out map by map (LiveWP.csSeries)
 //   finished:        100 or 0.
+// The caster hub (1NT > caster and the OBS scenes at /1nt/cast/, assets/js/cast.js) reads the same file: `maps` is each map's
+// round score as the room reports it and `box` each finished map's box score (/matches/<id>/stats, asked for only when a
+// map has finished since the last look).
+//   FACEIT_API_KEY=... node scripts/nt_live.mjs --dump <match id>   # print the state of any match room, write nothing
 // The page reads live/1nt.json from raw.githubusercontent.com (no site rebuild; GitHub caches it up to 5 minutes).
 // Each change is committed with [skip ci], so Cloudflare does not rebuild. The loop polls every 60 s from 15 minutes
 // before the start until the match is finished (at most 4 h). Started by .github/workflows/nt-live.yml, which the
@@ -59,17 +63,33 @@ function mapAvg(p, bo) {
   return (lo + hi) / 2;
 }
 
-async function room(id) {
+async function room(id, tail = '') {
   for (let a = 0; a < 4; a++) {
-    const r = await fetch(`https://open.faceit.com/data/v4/matches/${id}`, { headers: { Authorization: `Bearer ${KEY}`, Accept: 'application/json' } }).catch(() => null);
+    const r = await fetch(`https://open.faceit.com/data/v4/matches/${id}${tail}`, { headers: { Authorization: `Bearer ${KEY}`, Accept: 'application/json' } }).catch(() => null);
     if (r && r.ok) return r.json();
+    if (r && r.status === 404 && tail) return null;   // no box score yet
     await sleep(3000 * (a + 1));
   }
   return null;
 }
 
-function state(m, j) {
-  const us = j.teams?.faction1?.faction_id === TEAM_ID ? 'faction1' : 'faction2';
+const num = x => { const v = parseFloat(x); return isFinite(v) ? v : 0; };
+
+// each finished map's box score from /matches/<id>/stats: [{map, us, them, win, players: [{n, t, k, d, a, adr, hs, k3, ent, cl, mvp}]}]
+export function box(st, teamId = TEAM_ID) {
+  return (st?.rounds || []).map(r => {
+    const mine = (r.teams || []).find(t => t.team_id === teamId), other = (r.teams || []).find(t => t !== mine);
+    const line = t => p => { const x = p.player_stats || {}; return { n: p.nickname, t, k: num(x.Kills), d: num(x.Deaths), a: num(x.Assists), adr: Math.round(num(x.ADR) * 10) / 10,
+      hs: Math.round(num(x['Headshots %'])), k3: num(x['Triple Kills']) + num(x['Quadro Kills']) + num(x['Penta Kills']), ent: num(x['Entry Wins']),
+      cl: num(x['1v1Wins']) + num(x['1v2Wins']), mvp: num(x.MVPs) }; };
+    const sc = t => num(t?.team_stats?.['Final Score']);
+    return { map: mapName(r.round_stats?.Map), us: sc(mine), them: sc(other), win: mine ? r.round_stats?.Winner === mine.team_id : null,
+      players: (mine?.players || []).map(line('us')).concat((other?.players || []).map(line('them'))) };
+  }).filter(b => b.players.length);
+}
+
+export function state(m, j, teamId = TEAM_ID) {
+  const us = j.teams?.faction1?.faction_id === teamId ? 'faction1' : 'faction2', th = us === 'faction1' ? 'faction2' : 'faction1';
   const picks = (j.voting?.map?.pick || []).map(mapName).filter(Boolean);
   let won = 0, lost = 0;
   for (const r of j.detailed_results || []) { if (r.winner === us) won++; else if (r.winner) lost++; }
@@ -77,6 +97,8 @@ function state(m, j) {
   return {
     id: m.id, at: new Date(m.at).toISOString().replace('.000', ''), status: j.status || m.status, bo: j.best_of || m.best_of || 1,
     picks, won, lost, winner: fin ? (j.results.winner === us ? 'us' : 'them') : null,
+    maps: (j.detailed_results || []).map((r, i) => ({ map: picks[i] || null, us: r.factions?.[us]?.score ?? null, them: r.factions?.[th]?.score ?? null,
+      win: r.winner ? r.winner === us : null })),
   };
 }
 
@@ -104,8 +126,16 @@ function push(msg) {
 async function main() {
   if (args.includes('--due')) { console.log(current(esea(), 45 * 60e3) ? 'due' : 'none'); return; }
   if (!KEY) { console.log('FACEIT_API_KEY not set'); return; }
+  if (args.includes('--dump')) {
+    const id = args[args.indexOf('--dump') + 1], j = await room(id);
+    if (!j) { console.log('no room'); return; }
+    const st = state({ id, at: (j.started_at || j.scheduled_at || 0) * 1000, best_of: j.best_of }, j);
+    st.box = box(await room(id, '/stats'));
+    console.log(JSON.stringify({ keys: Object.keys(j), voting: j.voting, results: j.results, detailed_results: j.detailed_results, state: st }));
+    return;
+  }
   const stop = Date.now() + 5.5 * 3600e3;
-  let d = esea(), m = current(d, 5 * 3600e3);
+  let d = esea(), m = current(d, 5 * 3600e3), boxes = [];
   if (!m) { console.log('no 1NT match within 5 h'); return; }
   const wait = m.at - 15 * 60e3 - Date.now();
   if (wait > 0 && !args.includes('--once')) { console.log(`waiting ${Math.round(wait / 60e3)} min for ${m.opp?.name}`); await sleep(wait); }
@@ -115,6 +145,9 @@ async function main() {
       const st = state(m, j);
       st.opp = m.opp?.name || null;
       st.p = chance(st, d.preview);
+      const done = st.maps.filter(x => x.win != null).length;
+      if (done > boxes.length) { const b = box(await room(m.id, '/stats')); if (b.length > boxes.length) boxes = b; }
+      st.box = boxes;
       if (write(st)) { console.log(new Date().toISOString(), st.status, st.picks.join(','), `${st.won}-${st.lost}`, st.p); push(`1NT live: ${st.status} ${st.p ?? ''}`); }
       if (st.winner || ['CANCELLED', 'FINISHED'].includes(j.status)) break;
     }
