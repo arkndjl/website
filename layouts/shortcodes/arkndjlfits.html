@@ -15,7 +15,7 @@
        shoes should pick up a piece) + 16 match (no near misses: two big pieces .018-.07 apart on the colour plane at the
        same lightness, black on navy) + 12 saturation balance (one loud piece at most, two only when they share a hue)
        + 6 echo (a colour picked up again on another piece). Shuffle draws only outfits at 82 or more (THRESH), never one of the
-       last 40 shown, never one Noah rated X. This is a rule set, not a fitted model: there are
+       last 40 shown. Votes never change what is drawn. This is a rule set, not a fitted model: there are
        no labels of outfits Noah likes to fit or test it on. Ratings (Nov 29): every check / X goes to /api/fits (worker/site.js) with the
        seven rule scores, Noah's tagged by his key; scripts/outfits_fit.py refits the weights and the line on them (data/outfits_fit.json) and the page reads
        that file once a refit ships. */ -}}
@@ -74,6 +74,7 @@
 .of-sv-g{width:auto;padding:0 4px}
 .of-sv-s::before{content:'';position:absolute;inset:0;background:#5d5378;-webkit-mask:var(--ark-star) center/9px 9px no-repeat;mask:var(--ark-star) center/9px 9px no-repeat}
 .of-sv-s:hover::before{background:#c8c7ff}.of-sv-s[aria-pressed="true"]{border-color:#c8c7ff}.of-sv-s[aria-pressed="true"]::before{-webkit-mask:none;mask:none;background:var(--ark-star-on) center/9px 9px no-repeat;image-rendering:pixelated}
+.of-sv-b img.is-dk{filter:drop-shadow(0 0 1px rgba(232,230,244,.7)) drop-shadow(0 0 4px rgba(200,199,255,.22))}
 .of-sv-c.is-off .of-sv-b img{opacity:.35}
 .of-gx{flex:none;height:38px;padding:0 10px;background:#000;border:1px solid var(--ac-line);border-radius:0;cursor:pointer;box-shadow:3px 3px 0 #000;font:inherit;font-size:12px;letter-spacing:.12em;color:#9a8cc4;-webkit-font-smoothing:none}
 .of-gx:hover{color:#f4f2ff;border-color:#c8c7ff}
@@ -488,7 +489,7 @@
   function shuffle() {
     if (!ready) return;
     var f = noahPick();
-    if (!f) for (var tries = 0; tries < 8; tries++) { f = draw(); if (rated[fkey(f)] !== 0) break; }
+    if (!f) f = draw();   // votes never change what is drawn (Noah, Nov 29): an outfit rated X can come up again
     seen.push(key(f)); if (seen.length > RECENT) seen.shift();
     show(f, true);
   }
@@ -560,9 +561,7 @@
       if (!nb || sf < 0.05) return ['h', 32];
       return ['h', Math.max(17, Math.min(32, 15 / sf * (r.im.naturalHeight * (nb[3] - nb[1])) / (r.im.naturalWidth * (nb[2] - nb[0]))))];
     }
-    if (WORN[r.id] === 'chest') return /hyco/.test(n) ? ['h', 42] : ['w', 21];
-    if (WORN[r.id] === 'waist') return ['w', 33];   // worn: the drop from the neck (Noah, Nov 29: only necklaces lie on the outfit)
-    if (s === 'acc') return /card|holder/.test(n) ? ['w', 11] : /wallet/.test(n) ? ['w', 12] : /\bbelt\b(?! bag)/.test(n) ? ['w', 55] : /pouch/.test(n) ? ['w', 16] : /sunglass|cali|stereo|sl \d|tta|iconic/.test(n) ? ['w', 14] : /backpack/.test(n) ? ['h', 36] : /crossbody|squire/.test(n) ? ['w', 24] : ['w', /large/.test(n) ? 40 : 34];
+    if (s === 'acc') return /card|holder/.test(n) ? ['w', 11] : /wallet/.test(n) ? ['w', 12] : /\bbelt\b(?! bag)/.test(n) ? ['w', 55] : /pouch/.test(n) ? ['w', 16] : /sunglass|cali|stereo|sl \d|tta|iconic/.test(n) ? ['w', 14] : /backpack/.test(n) ? ['h', 36] : /hyco/.test(n) ? ['h', 42] : /crossbody|cross-body|squire/.test(n) ? ['w', 24] : /fanny|belt bag|body bag/.test(n) ? ['w', 33] : ['w', /large/.test(n) ? 40 : 34];
     // jewelry is drawn larger than life (at true size a ring is a speck): chains 30 cm, bracelets and watches 16, rings and studs 14
     // (Noah, Nov 29: big enough to see the detail, never bigger than the top)
     return /chain|necklace|pendant|dog tag/.test(n) ? ['h', 38] : /bracelet|watch|g[mb]\w*-|full metal/.test(n) ? ['w', 25] : ['w', 21];
@@ -570,16 +569,14 @@
   // shoe photos that already show a pair (the rest show one shoe in profile); 'top' = seen from above. A new pair photo goes here.
   var PAIR = { 'W6-14': 'top', 'A-04': 'top', 'W7-16': 1, 'C2W3-10': 1, 'C2W7-10': 1, 'C3W1-03a': 1 };
   // where a piece is worn on the body: necklaces photographed hanging (a chain laid flat or a pendant alone stays beside the outfit),
-  // bags made to be worn (a crossbody or sling on the chest, a fanny pack or belt bag at the waist). Everything else goes beside the
-  // outfit: bags that are carried, belts, wallets, pouches, rings, bracelets, earrings, watches (Noah, Nov 29).
+  // only necklaces lie on the outfit (Noah, Nov 29). Everything else goes beside it: every bag, belts, wallets, pouches, rings,
+  // bracelets, earrings, watches.
   var WORN = {};
   rows.forEach(function (r) {
     var n = (r.n || '').toLowerCase();
     // FLAT: a chain photographed laid flat or a pendant with no chain cannot hang, so it stays beside (a new one goes here)
     var FLAT = { 'C2W7-15': 1, 'W8-15': 1 };
     if (r.s === 'jew' && /chain|necklace|dog tag|pendant/.test(n) && !/wallet|bracelet/.test(n) && !FLAT[r.id]) WORN[r.id] = 'neck';
-    else if (r.s === 'acc' && /crossbody|cross-body|squire|sling|hyco/.test(n)) WORN[r.id] = 'chest';
-    else if (r.s === 'acc' && /fanny|belt bag|body bag|waist bag/.test(n)) WORN[r.id] = 'waist';
   });
   function sized(r, sc) {   // the cutout's width and height in cm
     var bx = r.a.box, W = r.im.naturalWidth * (bx[2] - bx[0]), H = r.im.naturalHeight * (bx[3] - bx[1]), m = cm(r), v = m[1] * (sc || 1);
@@ -649,7 +646,6 @@
     var necks = (f.x || []).filter(function (r) { return WORN[r.id] === 'neck'; }).sort(function (a, b) { return sized(a)[1] - sized(b)[1]; });
     var nn = 0, xs = necks.concat((f.x || []).filter(function (r) { return WORN[r.id] !== 'neck'; })).filter(function (r) {
       var w = WORN[r.id]; if (!w) return true;
-      if (w !== 'neck') { var d = sized(r), ob = put(r, w === 'chest' ? T.w * tg.bw * 0.2 : 0, w === 'chest' ? nk + 14 : hem - d[1] - 3); ob.on = 1; return false; }
       // each further necklace hangs at least a sixth lower than the one before
       var h0 = sized(r)[1], sc = Math.max(1, lastN * 1.17 / h0), o = put(r, 0, ny, sc); lastN = h0 * sc; nn++;
       o.on = 1; o.len = lastN / 20; return false;
@@ -865,11 +861,12 @@
         k: key, ids: order.map(function (r) { return r.id; }).join(','), star: !!starred[key], score: Math.round(sc.v), kind: sc.kind,
         parts: Object.keys(lab).map(function (q) { return [lab[q], Math.round(sc.parts[q] * 100)]; }),
         sw: swatches(f).map(function (o) { return [o.x, o.w]; }), y: t.y, n: t.n, total: money(tot) + (miss ? '+' : ''),
-        board: lay.filter(function (o) { return o[0].im && o[0].a; }).map(function (o) { return { id: o[0].id, im: o[0].im, crop: o[0].a.box, box: o[1], s: o[0].s, m: o[2], col: o[3], cx: o[4] }; }), labs: LY.labs,
+        board: lay.filter(function (o) { return o[0].im && o[0].a; }).map(function (o) { return { id: o[0].id, im: o[0].im, crop: o[0].a.box, box: o[1], s: o[0].s, m: o[2], col: o[3], cx: o[4], dk: o[0].a.dk }; }), labs: LY.labs,
         pieces: order.map(function (r) { return { id: r.id, b: r.b, n: r.n }; })
       };
     });
   };
+  var svLast = null;
   function savedBoard() {
     if (!saved) { svEl.innerHTML = '<p class="of-sv-0">...</p>'; return; }
     var out = saved.map(function (x) {
@@ -885,7 +882,7 @@
           var b = o.b, c = o.r.a.box, iw = b[2] / (c[2] - c[0]), ih = b[3] / (c[3] - c[1]);
           if (o.m) c = [1 - c[2], c[1], 1 - c[0], c[3]];   // mirrored: the cutout sits at the other side of the image
           var src = o.r.im && o.r.im.toDataURL ? (o.r.durl || (o.r.durl = o.r.im.toDataURL('image/webp'))) : o.r.img;   // a levelled cutout is a canvas
-          return '<img src="' + src + '" alt="" loading="lazy" decoding="async" style="' + (o.m ? 'transform:scaleX(-1);' : '') + 'left:' + (b[0] - c[0] * iw).toFixed(2) + '%;top:' + (b[1] - c[1] * ih).toFixed(2) + '%;width:' + iw.toFixed(2) + '%;height:' + ih.toFixed(2) + '%">';
+          return '<img src="' + src + '" alt=""' + (o.r.a.dk ? ' class="is-dk"' : '') + ' style="' + (o.m ? 'transform:scaleX(-1);' : '') + 'left:' + (b[0] - c[0] * iw).toFixed(2) + '%;top:' + (b[1] - c[1] * ih).toFixed(2) + '%;width:' + iw.toFixed(2) + '%;height:' + ih.toFixed(2) + '%">';
         }).join('') + labHTML(im) + '</div>' +
         '<div class="of-sv-f">' + (x.s != null ? '<b title="colour match when rated">' + Math.round(x.s) + '</b>' : '') + '<span>' + when + '</span>' + tl(x.k) +
         '<button type="button" class="of-sv-k of-sv-g" data-gfx data-gfx-mode="outfit" data-gfx-k="' + x.k + '" aria-label="outfit graphic">GFX</button>' +
@@ -896,6 +893,8 @@
     var need = [];
     saved.forEach(function (x) { x.k.split(',').forEach(function (id) { var r = BYID[id]; if (r && !r.a && need.indexOf(r) < 0) need.push(r); }); });
     if (need.length && !svReading) { svReading = true; ensure({ top: null, x: need }).then(function () { svReading = false; if (ac.classList.contains('is-sv')) savedBoard(); }); }
+    // drawn again only when it changed: the minute's refetch otherwise swapped every image out and back (pieces went missing on a phone)
+    if (out === svLast && svEl.querySelector('.of-sv-c')) return; svLast = out;
     svEl.innerHTML = out ? '<div class="of-sv-bar"><button type="button" class="of-go" data-sv-go>SHUFFLE</button></div>' + out : '<p class="of-sv-0">--</p>';
   }
 
