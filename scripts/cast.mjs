@@ -8,7 +8,7 @@
 //
 // Nothing is fetched and nothing is fitted here: every number is one scripts/fetch_esea.mjs already wrote for the preview,
 // only cut down to what a caster reads, so the hub and the 1NTERLYTICS preview can never disagree. esea.yml reruns it
-// after each pull. The live half (veto, map scores, box scores) is live/1nt.json from scripts/nt_live.mjs.
+// after each pull and holds a finished match for an hour. The live half (veto, map scores, box scores) is live/1nt.json from scripts/nt_live.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -114,7 +114,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const c = build(d, world);
   if (process.argv.includes('--test')) test(c);
   else {
-    const txt = JSON.stringify(c) + '\n', old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+    const old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+    // the post-game show: the finished match stays up for an hour after its result before the next one takes the hub
+    try {
+      const was = JSON.parse(old), live = J('live/1nt.json');
+      if (was.match && was.match.id !== c.match?.id && live.id === was.match.id && live.winner && Date.now() - Date.parse(live.asof) < 3600e3) { console.log('cast: holding the finished match'); process.exit(0); }
+    } catch { /* first run or no live file */ }
+    const txt = JSON.stringify(c) + '\n';
     if (txt !== old) { fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT, txt); }
     console.log(`cast: ${c.match ? c.us.name + ' v ' + c.them.name : 'no match'} (${txt.length} bytes${txt === old ? ', unchanged' : ''})`);
   }

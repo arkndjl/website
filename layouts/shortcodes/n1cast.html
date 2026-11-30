@@ -1,0 +1,53 @@
+{{- /* The caster hub (content/1nt.md, tab "caster", /1nt/#caster): what 1NT's caster reads on air, and the list of OBS browser
+       sources that draw the same parts on stream (/1nt/cast/?s=<scene>, layouts/_default/cast.html). Every part is drawn by
+       assets/js/cast.js from /data/cast.json (scripts/cast.mjs, the preview's own numbers) and live/1nt.json
+       (scripts/nt_live.mjs). No numbers are typed here. A new part: a P.<name> in cast.js, a window below, a scene in cast.html. */ -}}
+{{- $btns := `<span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>` | safeHTML -}}
+{{- $blocks := `<span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>` | safeHTML -}}
+{{- $wins := slice
+  (dict "p" "head" "t" "cast_match" "wide" true "about" "series score, maps and win chance; moves on the veto and on each finished map (FACEIT publishes no round-by-round score)" "asof" true)
+  (dict "p" "wp" "t" "cast_winchance" "about" "1NT's chance to win the series before the veto, after it, and after each map")
+  (dict "p" "tape" "t" "cast_tape" "about" "the expected fives side by side; the longer bar is the better number")
+  (dict "p" "maps" "t" "cast_maps" "wide" true "about" "each five's lifetime FACEIT win rate on the map, official records, 1NT's chance on it and the projected veto")
+  (dict "p" "veto" "t" "cast_veto" "wide" true "about" "the projected veto for either team going first, then the maps as played")
+  (dict "p" "players" "t" "cast_players" "wide" true "about" "both expected fives in one table; a header click sorts by that column; plus stats are 100 = league average")
+  (dict "p" "duels" "t" "cast_duels" "wide" true "about" "role against role: ARK stars, the seven plus stats (the dashed ring is league average) and the widest gap")
+  (dict "p" "form" "t" "cast_form" "about" "every match this season, oldest first: up is a win, down a loss, height the round margin")
+  (dict "p" "path" "t" "cast_path" "about" "where a win and a loss send 1NT, and the chance 1NT plays each later bracket match")
+  (dict "p" "common" "t" "cast_common" "about" "results against teams both have played this season")
+  (dict "p" "keys" "t" "cast_keys" "about" "the preview's own notes for this match")
+  (dict "p" "box" "t" "cast_box" "wide" true "about" "each finished map's box score; a header click sorts")
+-}}
+{{- $scenes := slice
+  (dict "s" "bug" "n" "scorebug")
+  (dict "s" "matchup" "n" "matchup")
+  (dict "s" "maps" "n" "map pool")
+  (dict "s" "veto" "n" "veto")
+  (dict "s" "lineups" "n" "lineups")
+  (dict "s" "duel&n=1" "n" "duel 1") (dict "s" "duel&n=2" "n" "duel 2") (dict "s" "duel&n=3" "n" "duel 3") (dict "s" "duel&n=4" "n" "duel 4") (dict "s" "duel&n=5" "n" "duel 5")
+  (dict "s" "wp" "n" "win chance")
+  (dict "s" "form" "n" "form")
+  (dict "s" "path" "n" "bracket path")
+  (dict "s" "box" "n" "box score, last map")
+  (dict "s" "lower" "n" "lower third")
+  (dict "s" "rotate" "n" "pre-show loop")
+-}}
+{{ partial "castcss.html" . }}
+{{- range $wins }}
+<div class="win cast{{ if .wide }} desk__wide{{ end }}">
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>{{ .t }}.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
+  <div class="cast-part" data-cast="{{ .p }}"></div>
+  <div class="win__status" title="{{ .about }}"><span>{{ if .asof }}<span data-cast-asof></span>{{ end }}</span>{{ $blocks }}</div>
+</div>
+{{- end }}
+<div class="win cast desk__wide">
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>cast_obs.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
+  <div class="cast-part"><div class="cast-src">
+    {{- range $scenes }}{{ $u := printf "1nt/cast/?s=%s" .s | relURL }}
+    <div><a href="{{ $u }}" target="_blank" rel="noopener">{{ .n }}</a><button type="button" data-cast-copy="{{ $u }}">copy</button></div>
+    {{- end }}
+  </div></div>
+  <div class="win__status" title="OBS: Sources > + > Browser, paste the URL, width 1920, height 1080; the page is transparent and updates by itself. Add &pos=top or &pos=bottom to move a scene, &w=1200 to set its width in pixels."><span>OBS browser sources · 1920 × 1080 · transparent</span>{{ $blocks }}</div>
+</div>
+{{- $js := resources.Get "js/cast.js" | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>

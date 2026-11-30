@@ -21,6 +21,8 @@
 - Use the real 1NT logo (disco ball, lilac band), never a redrawn one. No jerseys, stickers or 1NT brand kit on the
   site unless Noah asks again. 1NT is player-owned.
 - 1NT and LAURSEN_111 stats come from one synced source.
+- Caster hub (Noah, Nov 30): 1NT > caster holds what the caster reads on air and the OBS browser sources; its numbers are
+  the preview's own, never a second model (CLAUDE.md, Caster hub).
 
 ## ST. CLAIRE (/stclaire/)
 
