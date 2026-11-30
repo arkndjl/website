@@ -3785,9 +3785,8 @@
     var F = await frame(2400, 1350, '1NT :: ESEA S' + d.season, btn.getAttribute('data-gfx-date'));
     var g = F.g, gap = 24, lw = 760, rx = F.x + lw + gap, rw = F.w - lw - gap;
     well(g, F.x, F.y, lw, F.h); well(g, rx, F.y, rw, F.h);
-    var logo = document.getElementById('px-1nt');
     var x = F.x + 40, y = F.y + 60;
-    if (logo) { var li = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (logo.getAttribute('viewBox') || '0 0 32 32') + '" shape-rendering="crispEdges">' + logo.innerHTML + '</svg>')); if (li) g.drawImage(li, x, y - 20, 128, 128); }
+    await n1Logo(g, x, y - 20, 128);
     g.font = '40px ' + FONT; g.fillStyle = C.lilac; g.fillText('S' + d.season + ' RECORD', x + 160, y + 4);
     g.font = '176px ' + FONT; g.fillStyle = C.white; g.fillText(d.w + '-' + d.l, x + 156, y + 120);
     y += 230;
@@ -3840,10 +3839,10 @@
   }
 
   // ---- 1NT season summary (n1season.html, data/esea_seasons.json): summary card + round diff card ----
+  var N1LOGO = null;
   async function n1Logo(g, x, y, size) {
-    var logo = document.getElementById('px-1nt'); if (!logo) return;
-    var li = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (logo.getAttribute('viewBox') || '0 0 32 32') + '" shape-rendering="crispEdges">' + logo.innerHTML + '</svg>'));
-    if (li) g.drawImage(li, x, y, size, size);
+    var li = await (N1LOGO || (N1LOGO = loadImg('{{ "img/1nt/1nt-logo-800.webp" | relURL }}')));   // the team's own logo (Noah, Nov 30: never the pixel redraw), an 800 px copy drawn smooth
+    if (li) drawLogo(g, li, x, y, size, size);
   }
   function sgn(v) { return (v > 0 ? '+' : '') + v; }
   function n1Tiles(g, x, y, w, tiles, cols, th) {

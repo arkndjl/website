@@ -183,6 +183,8 @@
   for the codes the file leaves out (region plates, EU, IL). The GFX draws the code in a tag if one is ever missing.
 - Elo (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page and card, never "talent" or "stars"; the FACEIT elo column
   beside it is "FACEIT". The numbers and the grade (`grade()` in fetch_esea.mjs, `talent` keys in the data) are unchanged.
+- Logo (Noah, Nov 30): 1NT's logo is the team's own (the disco ball, `static/img/1nt/1nt-logo.webp`, and the 800 px copy
+  `1nt-logo-800.webp` that `n1Logo` in gfx.js draws on cards), on every page, card and scene; never the pixel redraw (`px-1nt`).
 
 ## LAURSEN_111 daily recap (stats > daily_report.exe; Nov 30)
 
