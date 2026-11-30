@@ -1,5 +1,5 @@
 {
- "asof": "2026-11-30T17:45Z",
+ "asof": "2026-11-30T19:28Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -77,7 +77,7 @@
     }
    ],
    "joined": 0,
-   "players": 2644,
+   "players": 2646,
    "rows": 16753
   },
   "nba": {
@@ -275,7 +275,7 @@
    "by_file": {
     "static/data/depth/nfl.json": {
      "flags": 14,
-     "rows": 2186
+     "rows": 2185
     },
     "static/data/nfl-fantasy.json": {
      "flags": 2,
@@ -283,11 +283,11 @@
     },
     "static/data/nfl-war.json": {
      "flags": 80,
-     "rows": 1865
+     "rows": 1887
     },
     "static/data/pctl-nfl.json": {
      "flags": 78,
-     "rows": 1793
+     "rows": 1815
     },
     "static/data/personnel/nfl.json": {
      "flags": 0,
@@ -385,7 +385,7 @@
      },
      "pid": "18727",
      "player": "Jack Kiser",
-     "pos": "SLB",
+     "pos": "WLB",
      "rotowire": "JAX",
      "site": "CIN"
     },
@@ -768,6 +768,24 @@
      "site": "HOU"
     },
     {
+     "d": "2026-10-21",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Released by Pittsburgh",
+     "kind": "waived",
+     "move": {
+      "d": "2026-10-21",
+      "head": "Released by Pittsburgh",
+      "kind": "waived"
+     },
+     "pid": "11994",
+     "player": "Rayshawn Jenkins",
+     "pos": "S",
+     "rotowire": "FA",
+     "site": "BAL"
+    },
+    {
      "d": "2026-11-18",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -948,22 +966,22 @@
      "site": "TEN"
     },
     {
-     "d": "2026-10-17",
+     "d": "2026-09-28",
      "field": "t",
      "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Cut by Chicago",
-     "kind": "waived",
+     "flag": "practice",
+     "head": "Reverts to Houston's practice squad",
+     "kind": "practice",
      "move": {
-      "d": "2026-10-17",
-      "head": "Cut by Chicago",
-      "kind": "waived"
+      "d": "2026-09-28",
+      "head": "Reverts to Houston's practice squad",
+      "kind": "practice"
      },
-     "pid": "12007",
-     "player": "Xavier Woods",
-     "pos": "S",
+     "pid": "19326",
+     "player": "Lewis Bond",
+     "pos": "WR",
      "rotowire": "FA",
-     "site": "CHI"
+     "site": "HOU"
     },
     {
      "d": "2026-10-20",
@@ -1108,6 +1126,24 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "SEA"
+    },
+    {
+     "d": "2026-11-04",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Signed to Rams' practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-04",
+      "head": "Signed to Rams' practice squad",
+      "kind": "practice"
+     },
+     "pid": "13911",
+     "player": "Alex Bachman",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "LA"
     },
     {
      "d": "2026-10-05",
@@ -1542,22 +1578,22 @@
      "site": "PIT"
     },
     {
-     "d": "2026-10-21",
+     "d": "2026-11-30",
      "field": "t",
      "file": "static/data/nfl-war.json",
      "flag": "released",
-     "head": "Released by Pittsburgh",
-     "kind": "waived",
+     "head": "Slated to join Falcons",
+     "kind": null,
      "move": {
-      "d": "2026-10-21",
-      "head": "Released by Pittsburgh",
+      "d": "2026-11-23",
+      "head": "Clears waivers, and now a free agent",
       "kind": "waived"
      },
-     "pid": "11994",
-     "player": "Rayshawn Jenkins",
-     "pos": "S",
+     "pid": "13491",
+     "player": "Daniel Jones",
+     "pos": "QB",
      "rotowire": "FA",
-     "site": "BAL"
+     "site": "IND"
     },
     {
      "d": "2026-11-28",
@@ -1614,24 +1650,6 @@
      "site": "NE"
     },
     {
-     "d": "2026-09-28",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Reverts to Houston's practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-09-28",
-      "head": "Reverts to Houston's practice squad",
-      "kind": "practice"
-     },
-     "pid": "19326",
-     "player": "Lewis Bond",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "HOU"
-    },
-    {
      "d": "2026-11-28",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -1648,6 +1666,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "CLE"
+    },
+    {
+     "d": "2026-10-17",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Cut by Chicago",
+     "kind": "waived",
+     "move": {
+      "d": "2026-10-17",
+      "head": "Cut by Chicago",
+      "kind": "waived"
+     },
+     "pid": "12007",
+     "player": "Xavier Woods",
+     "pos": "S",
+     "rotowire": "FA",
+     "site": "CHI"
     },
     {
      "d": "2026-10-16",
@@ -1684,24 +1720,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "HOU"
-    },
-    {
-     "d": "2026-11-04",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Signed to Rams' practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-04",
-      "head": "Signed to Rams' practice squad",
-      "kind": "practice"
-     },
-     "pid": "13911",
-     "player": "Alex Bachman",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "LA"
     },
     {
      "d": "2026-11-17",
@@ -1774,24 +1792,6 @@
      "pos": "K",
      "rotowire": "FA",
      "site": "MIA"
-    },
-    {
-     "d": "2026-11-23",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Clears waivers, and now a free agent",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-23",
-      "head": "Clears waivers, and now a free agent",
-      "kind": "waived"
-     },
-     "pid": "13491",
-     "player": "Daniel Jones",
-     "pos": "QB",
-     "rotowire": "FA",
-     "site": "IND"
     },
     {
      "d": "2026-11-24",
@@ -2878,24 +2878,6 @@
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
      "flag": "released",
-     "head": "Cut loose by Atlanta",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-28",
-      "head": "Cut loose by Atlanta",
-      "kind": "waived"
-     },
-     "pid": "14465",
-     "player": "Tua Tagovailoa",
-     "pos": "QB",
-     "rotowire": "FA",
-     "site": "ATL"
-    },
-    {
-     "d": "2026-11-28",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
      "head": "Cut by Las Vegas",
      "kind": "waived",
      "move": {
@@ -3144,6 +3126,42 @@
      "site": "DEN"
     },
     {
+     "d": "2026-10-21",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Released by Pittsburgh",
+     "kind": "waived",
+     "move": {
+      "d": "2026-10-21",
+      "head": "Released by Pittsburgh",
+      "kind": "waived"
+     },
+     "pid": "11994",
+     "player": "Rayshawn Jenkins",
+     "pos": "S",
+     "rotowire": "FA",
+     "site": "BAL"
+    },
+    {
+     "d": "2026-11-30",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Slated to join Falcons",
+     "kind": null,
+     "move": {
+      "d": "2026-11-23",
+      "head": "Clears waivers, and now a free agent",
+      "kind": "waived"
+     },
+     "pid": "13491",
+     "player": "Daniel Jones",
+     "pos": "QB",
+     "rotowire": "FA",
+     "site": "IND"
+    },
+    {
      "d": "2026-09-17",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -3342,22 +3360,22 @@
      "site": "TEN"
     },
     {
-     "d": "2026-10-17",
+     "d": "2026-09-28",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Cut by Chicago",
-     "kind": "waived",
+     "flag": "practice",
+     "head": "Reverts to Houston's practice squad",
+     "kind": "practice",
      "move": {
-      "d": "2026-10-17",
-      "head": "Cut by Chicago",
-      "kind": "waived"
+      "d": "2026-09-28",
+      "head": "Reverts to Houston's practice squad",
+      "kind": "practice"
      },
-     "pid": "12007",
-     "player": "Xavier Woods",
-     "pos": "S",
+     "pid": "19326",
+     "player": "Lewis Bond",
+     "pos": "WR",
      "rotowire": "FA",
-     "site": "CHI"
+     "site": "HOU"
     },
     {
      "d": "2026-10-20",
@@ -3538,6 +3556,24 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "CHI"
+    },
+    {
+     "d": "2026-11-28",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Cut loose by Atlanta",
+     "kind": "waived",
+     "move": {
+      "d": "2026-11-28",
+      "head": "Cut loose by Atlanta",
+      "kind": "waived"
+     },
+     "pid": "14465",
+     "player": "Tua Tagovailoa",
+     "pos": "QB",
+     "rotowire": "FA",
+     "site": "ATL"
     },
     {
      "d": "2026-11-10",
@@ -3918,24 +3954,6 @@
      "site": "PIT"
     },
     {
-     "d": "2026-10-21",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Released by Pittsburgh",
-     "kind": "waived",
-     "move": {
-      "d": "2026-10-21",
-      "head": "Released by Pittsburgh",
-      "kind": "waived"
-     },
-     "pid": "11994",
-     "player": "Rayshawn Jenkins",
-     "pos": "S",
-     "rotowire": "FA",
-     "site": "BAL"
-    },
-    {
      "d": "2026-11-28",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -3972,24 +3990,6 @@
      "site": "NE"
     },
     {
-     "d": "2026-09-28",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Reverts to Houston's practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-09-28",
-      "head": "Reverts to Houston's practice squad",
-      "kind": "practice"
-     },
-     "pid": "19326",
-     "player": "Lewis Bond",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "HOU"
-    },
-    {
      "d": "2026-11-28",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4006,6 +4006,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "CLE"
+    },
+    {
+     "d": "2026-10-17",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Cut by Chicago",
+     "kind": "waived",
+     "move": {
+      "d": "2026-10-17",
+      "head": "Cut by Chicago",
+      "kind": "waived"
+     },
+     "pid": "12007",
+     "player": "Xavier Woods",
+     "pos": "S",
+     "rotowire": "FA",
+     "site": "CHI"
     },
     {
      "d": "2026-10-16",
@@ -4076,24 +4094,6 @@
      "pid": "19078",
      "player": "Johnathan Edwards",
      "pos": "CB",
-     "rotowire": "FA",
-     "site": "IND"
-    },
-    {
-     "d": "2026-11-23",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Clears waivers, and now a free agent",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-23",
-      "head": "Clears waivers, and now a free agent",
-      "kind": "waived"
-     },
-     "pid": "13491",
-     "player": "Daniel Jones",
-     "pos": "QB",
      "rotowire": "FA",
      "site": "IND"
     },
@@ -4298,13 +4298,13 @@
    ],
    "joined": 0,
    "players": 2335,
-   "rows": 8186
+   "rows": 8229
   },
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
      "flags": 0,
-     "rows": 640
+     "rows": 639
     },
     "static/data/lines/nhl.json": {
      "flags": 0,
@@ -4575,7 +4575,7 @@
    ],
    "joined": 0,
    "players": 1451,
-   "rows": 3272
+   "rows": 3271
   }
  }
 }
