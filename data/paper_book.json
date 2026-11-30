@@ -1,5 +1,5 @@
 {
- "asof": "2026-11-22T20:19:36Z",
+ "asof": "2026-11-30T17:43:10Z",
  "registered": "2026-10-28T15:35:00Z",
  "source": "picks",
  "bankroll": {
@@ -7,7 +7,7 @@
   "now": 85.54,
   "peak": 117.38,
   "drawdown": 0.2713,
-  "open": 0,
+  "open": 0.5,
   "path": [
    106.56,
    104.56,
@@ -412,7 +412,7 @@
   ]
  },
  "record": {
-  "n": 441,
+  "n": 442,
   "clvN": 441,
   "clvRet": -0.0089,
   "clvT": -1.83,
@@ -596,7 +596,7 @@
    "label": "CBB total",
    "sport": "cbb",
    "mk": "total",
-   "n": 82,
+   "n": 83,
    "clvN": 82,
    "clvRet": -0.0312,
    "clvT": -2.83,
@@ -718,7 +718,29 @@
    "yield": 0.3882
   }
  ],
- "open": [],
+ "open": [
+  {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401920687",
+   "k": "2026-11-30T23:30:00Z",
+   "slate": "cbb:2026-11-30",
+   "h": "UConn",
+   "a": "Rider",
+   "mk": "total",
+   "side": "under",
+   "line": 137.5,
+   "price": 105,
+   "bet": "under 137.5 +105",
+   "placed": "2026-11-30T17:42:56Z",
+   "stake": 0.5,
+   "edge": 6.6,
+   "ev": 0.014,
+   "event": null,
+   "pass": false,
+   "close": 139.5
+  }
+ ],
  "recent": [
   {
    "rule": "tennis-ml",
@@ -17715,7 +17737,28 @@
    "res": "w",
    "ret": 0.4785,
    "profit": 0.7177
+  },
+  {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401920687",
+   "k": "2026-11-30T23:30:00Z",
+   "slate": "cbb:2026-11-30",
+   "h": "UConn",
+   "a": "Rider",
+   "mk": "total",
+   "side": "under",
+   "line": 137.5,
+   "price": 105,
+   "bet": "under 137.5 +105",
+   "placed": "2026-11-30T17:42:56Z",
+   "stake": 0.5,
+   "edge": 6.6,
+   "ev": 0.014,
+   "event": null,
+   "pass": false,
+   "close": 139.5
   }
  ],
- "checked": "2026-11-30T03:28:34Z"
+ "checked": "2026-11-30T17:43:10Z"
 }
