@@ -581,27 +581,37 @@
    ]
   ],
   "test": {
-   "t": "next-season team net rating · RMSE",
-   "lo": true,
+   "t": "next season's team net rating · R²",
+   "lo": false,
    "unit": "",
    "rows": [
     [
-     "XPM (.5 / .5)",
-     2.933,
+     "XPM",
+     0.6675,
      1
     ],
     [
-     "BPM alone",
-     2.966,
+     "BPM",
+     0.6438,
      0
     ],
     [
-     "DPM alone",
-     3.012,
+     "DPM",
+     0.623,
+     0
+    ],
+    [
+     "WS/48",
+     0.5586,
+     0
+    ],
+    [
+     "PER",
+     0.5379,
      0
     ]
    ],
-   "n": "leave one season out · 480 team seasons 2011-26"
+   "n": "9 season pairs · every metric as published, on next season's minutes"
   },
   "viz": {
    "kind": "dist",
@@ -29556,6 +29566,11 @@
      "O-BPM",
      0.6171,
      0
+    ],
+    [
+     "OWS/48",
+     0.5144,
+     0
     ]
    ],
    "n": "270 team seasons, 9 season pairs · ahead of O-BPM in 8, O-DPM in 5"
@@ -29703,6 +29718,11 @@
     [
      "D-BPM",
      0.3769,
+     0
+    ],
+    [
+     "DWS/48",
+     0.3324,
      0
     ]
    ],
