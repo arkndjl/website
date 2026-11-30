@@ -337,7 +337,7 @@ def plus_cs(h):
                  'tiles': [['players', f"{R['pick']['players']['test']:,}", 'Main, 200+ rounds a half'], ['confirmed on', f"{R['confirm']['players']['test']:,}", 'Advanced + Intermediate'], ['changed', f"{sum(1 for v in R['ship'].values() if v)} of 7", 'AWP+ kept']],
                  'n': f"{b['players']:,} Main players behind the averages · ESEA archive, no pugs"},
         'viz': {'kind': 'bars', 'txt': 1, 't': 'held-out r, the old form to the new one',
-                'rows': [[r[0], f"{r[1]} to {r[2]}" + (f" · {r[3]}" if r[3] else '')] for r in trs]},
+                'rows': [[r[0], f"{r[1]} to {r[2]} · {r[3]}" if r[3] else f"{r[1]} kept"] for r in trs]},
         'top': {'t': f"1NT · season {d['season']} · Duel+", 'rows': rows[:10], 'dec': 0},
         'foot': 'official maps only · a new form ships at t >= 2 on Main and on Advanced + Intermediate',
     }
