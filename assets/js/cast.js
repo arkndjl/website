@@ -17,6 +17,8 @@
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function stars(x) { return x == null ? '–' : '<span class="cast-st">' + f(x, x % 1 ? 1 : 0) + '★</span>'; }
   function logo(t, cls) { return t.logo ? '<img class="cast-logo ' + (cls || '') + '" src="' + esc(t.logo) + '" alt="">' : ''; }
+  // the team flag (3 of 5 one country, 3 of 5 North America = US, else EU): its pixel rects ride in cast.json
+  function flag(t) { var f = t && t.flag; return f && f.svg ? '<svg class="cast-flag" viewBox="0 0 16 11" shape-rendering="crispEdges" role="img" aria-label="' + esc(f.c.toUpperCase()) + '"><title>' + esc(f.c.toUpperCase() + ' · ' + f.how) + '</title>' + f.svg + '</svg>' : ''; }
   function when(ms) {
     try { return new Date(ms).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) { return ''; }
   }
@@ -59,7 +61,7 @@
     var L = liveOf(d), u = d.us, t = d.them, p = nowP(d), won = L ? L.won : 0, lost = L ? L.lost : 0,
         st = !L ? 'UPCOMING' : L.winner ? 'FINAL' : /ONGOING|READY|CONFIGURING|VOTING|CAPTAIN/.test(L.status || '') ? 'LIVE' : 'UPCOMING';
     function side(x, cls) {
-      return '<div class="cast-hd__team ' + cls + '">' + logo(x, 'cast-logo--l') + '<div class="cast-hd__id"><b>' + esc(x.name) + '</b><span class="cast-k">' +
+      return '<div class="cast-hd__team ' + cls + '">' + logo(x, 'cast-logo--l') + '<div class="cast-hd__id"><b>' + flag(x) + esc(x.name) + '</b><span class="cast-k">' +
         (x.world != null ? 'world #' + x.world + ' · ' : '') + (x.seed != null ? 'seed ' + x.seed + ' · ' : '') + esc(x.rec || '') + '</span></div></div>';
     }
     var chips = '';
@@ -77,10 +79,10 @@
   P.bug = function (d) {
     var L = liveOf(d), p = nowP(d), won = L ? L.won : 0, lost = L ? L.lost : 0, need = (d.match.bo + 1) / 2, cur = L && L.picks ? L.picks[won + lost] : null, g = gsiOf(d);
     function pips(n, cls) { var s = ''; for (var i = 0; i < need; i++) s += '<i class="' + (i < n ? 'is-on ' + cls : '') + '"></i>'; return '<span class="cast-pips">' + s + '</span>'; }
-    return '<div class="cast-bug"><div class="cast-bug__t is-us">' + logo(d.us) + '<b>' + esc(d.us.name) + '</b>' + pips(won, 'is-us') + '<span class="cast-bug__p">' + f(p) + '%</span></div>' +
+    return '<div class="cast-bug"><div class="cast-bug__t is-us">' + logo(d.us) + '<b>' + flag(d.us) + esc(d.us.name) + '</b>' + pips(won, 'is-us') + '<span class="cast-bug__p">' + f(p) + '%</span></div>' +
       '<div class="cast-bug__mid">' + (g ? '<b class="cast-bug__r"><i class="is-us">' + g.su + '</i> : <i class="is-them">' + g.st + '</i></b>' : '') + '<span>Bo' + d.match.bo + (cur && !(L && L.winner) ? ' · map ' + (won + lost + 1) + ' ' + esc(cur) : L && L.winner ? ' · final' : '') + '</span>' +
       '<div class="cast-wpbar cast-wpbar--s"><i style="width:' + clamp(p, 0, 100) + '%"></i></div></div>' +
-      '<div class="cast-bug__t is-them"><span class="cast-bug__p">' + f(100 - p) + '%</span>' + pips(lost, 'is-them') + '<b>' + esc(d.them.name) + '</b>' + logo(d.them) + '</div></div>';
+      '<div class="cast-bug__t is-them"><span class="cast-bug__p">' + f(100 - p) + '%</span>' + pips(lost, 'is-them') + '<b>' + esc(d.them.name) + flag(d.them) + '</b>' + logo(d.them) + '</div></div>';
   };
 
   P.wp = function (d) {
@@ -111,7 +113,7 @@
       ['Map win', d.p.map, d.p.map == null ? null : 100 - d.p.map, [0, 100], 0, 'chance to win an average map of this series'],
       ['Series win', d.p.win, d.p.win == null ? null : 100 - d.p.win, [0, 100], 0, 'chance to win the series']
     ];
-    return '<div class="cast-tape"><div class="cast-tape__h"><span>' + logo(u) + esc(u.name) + '</span><span></span><span>' + esc(t.name) + logo(t) + '</span></div>' + rows.map(function (r) {
+    return '<div class="cast-tape"><div class="cast-tape__h"><span>' + logo(u) + flag(u) + esc(u.name) + '</span><span></span><span>' + esc(t.name) + flag(t) + logo(t) + '</span></div>' + rows.map(function (r) {
       if (r[1] == null && r[2] == null) return '';
       var lo = r[3][0], hi = r[3][1], n = function (v) { return v == null ? 0 : clamp((v - lo) / (hi - lo), 0.04, 1) * 100; }, a = n(r[1]), b = n(r[2]), ua = a > b, ub = b > a,
           pct = r[0] === 'Map win' || r[0] === 'Series win' ? '%' : '', pre = r[0] === 'World rank' ? '#' : '';
@@ -186,7 +188,7 @@
   // lineups: the two fives as cards (OBS scene)
   P.lineups = function (d) {
     function col(t, x) {
-      return '<div class="cast-lu is-' + t + '"><div class="cast-lu__h">' + logo(x) + '<b>' + esc(x.name) + '</b><span class="cast-k">elo ' + f(x.st, 2) + '<span class="cast-st">★</span> · RWA ' + sg(x.rwa, 1) + '</span></div><div class="cast-lu__p is-k"><span></span><span></span><span>elo</span><span>Role+</span><span>ARK</span><span>K/D</span><span>ADR</span></div>' +
+      return '<div class="cast-lu is-' + t + '"><div class="cast-lu__h">' + logo(x) + '<b>' + flag(x) + esc(x.name) + '</b><span class="cast-k">elo ' + f(x.st, 2) + '<span class="cast-st">★</span> · RWA ' + sg(x.rwa, 1) + '</span></div><div class="cast-lu__p is-k"><span></span><span></span><span>elo</span><span>Role+</span><span>ARK</span><span>K/D</span><span>ADR</span></div>' +
         d.players.filter(function (p) { return p.t === t; }).slice(0, 5).map(function (p) {
           return '<div class="cast-lu__p"><b>' + esc(p.n) + '</b><span class="cast-lu__r"><span class="cast-k">' + esc(p.role || '') + '</span>' + mixbar(p.mix) + '</span>' + stars(p.st) + '<span class="cast-heat' + tier(p.rp) + '">' + f(p.rp) + '</span><span>' + f(p.ark, 2) + '</span><span>' + f(p.kd, 2) + '</span><span>' + f(p.adr, 0) + '</span></div>';
         }).join('') + '</div>';
