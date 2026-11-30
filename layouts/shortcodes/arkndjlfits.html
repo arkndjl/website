@@ -485,26 +485,9 @@
   function list(f) { return [f.outer, f.top, f.bottom, f.shoes, f.hat].concat(f.x || []); }
   function key(f) { return [f.top, f.bottom, f.shoes].map(function (r) { return r.id; }).join(','); }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-  // visitors (no rating key) see an outfit Noah checked first, seven shuffles in ten, until they have seen or rated them all;
-  // the layer chips still apply
-  var shownNoah = {};
-  function noahPick() {
-    if (RKEY || Math.random() > .7) return null;
-    var pool = Object.keys(rated).filter(function (k) { return rated[k] === 1 && !shownNoah[k] && mine[k] == null; }).map(function (k) {
-      var f = { x: [] }, ok = true;
-      k.split(',').forEach(function (id) { var r = BYID[id]; if (!r || !r.a) { ok = false; return; } if (r.s === 'acc' || r.s === 'jew') f.x.push(r); else f[r.s] = r; });
-      if (!ok || !(f.top && f.bottom && f.shoes)) return null;
-      if (!f.x.length) f.x = null;
-      if ((f.outer && !opt.outer) || (f.hat && !opt.hat) || (f.x && !opt.acc)) return null;
-      return f;
-    }).filter(Boolean);
-    if (!pool.length) return null;
-    var f = pick(pool); shownNoah[fkey(f)] = 1; return f;
-  }
   function shuffle() {
     if (!ready) return;
-    var f = noahPick();
-    if (!f) f = draw();   // votes never change what is drawn (Noah, Nov 29): an outfit rated X can come up again
+    var f = draw();   // votes never change what is drawn (Noah, Nov 29): no outfit he checked is shown first, one rated X can come up again
     seen.push(key(f)); if (seen.length > RECENT) seen.shift();
     show(f, true);
   }
