@@ -87,5 +87,76 @@ def main():
     json.dump(old, open(OUT, 'w'), indent=1)
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and '--ridge' not in sys.argv:
     main()
+
+
+# ---- the amendment: the page's own ridge fit (toward the prior weights), on league maps -------------------------
+PRIOR = np.array([0.12, -0.12, 0.05, 0.04, 0.06, 0.12, 0.02, 0.005, 0.03, 0.02, 0.01])
+
+
+def ridge(X, y, lam, cap):
+    """fetch_esea.mjs ARK_MODEL: X = (own five's sum - the other five's) / 2, y = round margin / 2R; ridge toward PRIOR
+    on standardised columns, wrong-signed weights pinned to 0, clutch capped"""
+    sd = np.sqrt((X ** 2).mean(0)) + 1e-12
+    pinned = set()
+    beta = None
+    for _ in range(X.shape[1]):
+        on = [i for i in range(X.shape[1]) if i not in pinned]
+        yp = y - X[:, on] @ PRIOR[on]
+        Z = X[:, on] / sd[on]
+        w = np.linalg.solve(Z.T @ Z + lam * len(y) * np.eye(len(on)), Z.T @ yp)
+        beta = np.zeros(X.shape[1])
+        beta[on] = PRIOR[on] + w / sd[on]
+        bad = [i for i in on if beta[i] * SIGN[i] < 0]
+        if not bad:
+            break
+        pinned.update(bad)
+    if cap:
+        beta[5] = min(beta[5], cap)
+    return beta
+
+
+def main_ridge():
+    ms, M, X5 = L.load()
+    X, y, sn, day, g = teams(M, M.A[:, :-1])
+    # the other five's sum on the same map: rows come in pairs (side 0, side 1) when both sides have five
+    pair = np.zeros(len(g), int)
+    idx = {}
+    for i, gi in enumerate(g):
+        if gi in idx:
+            pair[i], pair[idx[gi]] = idx[gi], i
+        else:
+            idx[gi] = i
+            pair[i] = -1
+    ok = pair >= 0
+    D = (X - X[np.maximum(pair, 0)]) / 2
+    tr, te = (sn <= 57) & ok, (sn >= 58) & ok
+    mu = X[sn <= 57].mean(0)
+    own = lambda b: (y - (X - mu) @ b) ** 2          # the registered target: the five's own sum against its round share
+    grid = []
+    a, b_ = (sn <= 55) & ok, (sn >= 56) & (sn <= 57) & ok
+    for lam in (.15, .05, .015, .005):
+        for cap in (.20, None):
+            bt = ridge(D[a], y[a], lam, cap)
+            grid.append((float(own(bt)[b_].mean()), lam, cap))
+    grid.sort(key=lambda t: t[0])
+    _, lam, cap = grid[0]
+    bt = ridge(D[tr], y[tr], lam, cap)
+    live = L.ark_beta()
+    e1, e0 = own(bt), own(live)
+    var = float(((y[te] - y[te].mean()) ** 2).mean())
+    al = tt(e1[te], e0[te], day[te])
+    by = {str(s): tt(e1[(sn == s) & ok], e0[(sn == s) & ok], day[(sn == s) & ok]) for s in (58, 59)}
+    res = {'grid': [[round(v, 6), l, c] for v, l, c in grid], 'lam': lam, 'cap': cap, 'beta': dict(zip(L.FEATS, [round(float(v), 4) for v in bt])),
+           'mu': dict(zip(L.FEATS, [round(float(v), 5) for v in mu / 5])),
+           'r2_held': round(1 - float(e1[te].mean()) / var, 4), 'r2_held_live': round(1 - float(e0[te].mean()) / var, 4),
+           'vs_live': {'all': al, 'seasons': by, 'pass': bool(al['t'] <= -2 and all(v['new'] < v['base'] for v in by.values()))}}
+    print(res, file=sys.stderr)
+    old = json.load(open(OUT))
+    old['ark']['ridge'] = res
+    json.dump(old, open(OUT, 'w'), indent=1)
+
+
+if __name__ == '__main__' and '--ridge' in sys.argv:
+    main_ridge()

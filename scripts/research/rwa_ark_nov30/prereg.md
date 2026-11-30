@@ -124,3 +124,20 @@ Greedy on TUNE: from `stab`, take the one change with the largest TUNE gain whil
 again from the new stack, until nothing gains. Then ONE held read of the final stack against the shipped RWA and
 against `stab` alone. It ships as a whole when it passes the Q2a gate against `stab` alone; otherwise `stab` alone
 (with `unc` when `unc` passes on top of it) ships.
+
+## Amendment after Q2b (written before `ridge` was run)
+
+Q2b as registered: every form passed against the shipped weights (held R2 of the five's sum on the map's round share:
+shipped .910, `sign` .922, `ols` .923, `plus` .930; `ols` over `sign` t -3.78, `plus` over `ols` t -5.19), so by the
+letter `plus` ships. It does not, and the reason is stated here before anything else is run: a fit on team sums
+cannot split credit inside a five. A team's damage is its kills x 100 plus the chip left on survivors, so least
+squares puts damage, opening duels and flashes at zero and gives the kill all of it; `plus` goes further and counts a
+clutch kill against the player (-.143), because clutches are mostly lost. Those weights describe the team's map and
+misdescribe the player, and the page shows each stat's part. The registered `sign` rule covered only the eleven.
+
+One more form, the page's own: `ridge`, the fit as scripts/fetch_esea.mjs runs it (ridge toward the prior weights,
+which carry the kill / damage / opening duel split, wrong-signed weights pinned to 0), on league maps of seasons 53-57
+in place of the 90-day cache (which holds pugs). Ridge strength from .15, .05, .015, .005 x n and the clutch cap (.20
+or none), picked by fitting seasons 53-55 and scoring 56-57. ONE held read against the shipped weights.
+PASS = held squared error lower, t <= -2 by match day, both seasons. `ridge` ships when it passes; `ols` and `plus`
+are logged as passed and not shipped (retest: a credit split inside the five needs round-level data, see Q3).

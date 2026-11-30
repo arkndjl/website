@@ -109,17 +109,17 @@ def rate(M, V, T, p):
         c = S.sum(1) + p['cw'] * cred
         fixed = np.bincount(M.p, w * c, n)
         theta = prior.copy()
-        for _ in range(8):
+        for _ in range(p.get('it', 8)):
             opp = np.bincount(M.oa, theta[M.p][M.ob], len(M.p)) / np.maximum(M.opp_cnt, 1)
             theta = (fixed + p['opp'] * np.bincount(M.p, w * opp, n) + p['k'] * prior) / (W + p['k'])
         return theta, W
     A = np.zeros(n)
     for j in range(S.shape[1]):
-        A += W / (W + p['s'] * ks[j]) * (np.bincount(M.p, w * S[:, j], n) / Ws)
-    A += W / (W + p['s'] * KTEAM) * p['cw'] * (np.bincount(M.p, w * cred, n) / Ws)
+        A += W / (Ws + p['s'] * ks[j]) * (np.bincount(M.p, w * S[:, j], n) / Ws)
+    A += W / (Ws + p['s'] * KTEAM) * p['cw'] * (np.bincount(M.p, w * cred, n) / Ws)
     lam = W / (W + p['k'])
     theta = prior + A
-    for _ in range(8):
+    for _ in range(p.get('it', 8)):
         opp = np.bincount(M.oa, theta[M.p][M.ob], len(M.p)) / np.maximum(M.opp_cnt, 1)
         theta = prior + A + lam * (p['opp'] * np.bincount(M.p, w * opp, n) / Ws - prior)
     return theta, W
