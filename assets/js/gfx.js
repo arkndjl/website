@@ -3637,7 +3637,7 @@
     // heights: the table takes what its rows need, the chart the rest
     var n = d.games.length, rowsN = n + 2 + (b ? 1 : 0) + (d.lg ? 1 : 0) + (d.pug ? 1 : 0), hasPlus = !!d.plus, plusH = hasPlus ? 136 : 0, botH = 408;
     var rest = F.y + F.h - y - botH - GAP - (hasPlus ? plusH + GAP : 0);
-    var rowH = Math.min(92, Math.floor((rest - 540 - GAP) / rowsN)), tabH = rowH * rowsN + 8, chH = rest - tabH - GAP;
+    var rowH = Math.min(92, Math.floor((rest - 500 - GAP) / rowsN)), tabH = rowH * rowsN + 8, chH = rest - tabH - GAP;
     if (chH > 620) { rowH = Math.min(104, Math.floor((rest - 620 - GAP) / rowsN)); tabH = rowH * rowsN + 8; chH = rest - tabH - GAP; }
 
     // RWA by game, in order, against the baseline
@@ -3682,7 +3682,7 @@
 
     // every game's line, the day's line and the baseline
     well(g, x, y, w, tabH);
-    var size = rowH >= 80 ? 48 : 32; f(size);
+    var size = rowH >= 80 ? 48 : rowH >= 62 ? 40 : 32; f(size);
     var COLS = [['GAME', 384, 'l'], ['MAP', 196, 'l'], ['W/L', 190, 'l'], ['K', 116], ['D', 116], ['A', 96], ['ADR', 141], ['HS%', 98], ['KPR', 112], ['3K+', 104], ['OPEN', 140], ['CL', 72], ['RTG', 112], ['RWA', 112]];   // widths by the widest value at 48 px
     var tx0 = x + 20, tW = w - 40, sumw = COLS.reduce(function (s, c) { return s + c[1]; }, 0), ty = y + 4;
     function row(cells, cols, bold, bg, opt) {
