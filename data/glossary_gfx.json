@@ -3278,22 +3278,37 @@
    ]
   ],
   "test": {
-   "t": "next-season team goal diff · R²",
+   "t": "next season's club goal difference · R²",
    "lo": false,
    "unit": "",
    "rows": [
     [
-     "GAR + priors",
-     0.686,
+     "GAR a 90",
+     0.6292,
      1
     ],
     [
-     "GAR, no priors",
-     0.63,
+     "market value",
+     0.608,
+     0
+    ],
+    [
+     "on-pitch xGD",
+     0.605,
+     0
+    ],
+    [
+     "G+A a 90",
+     0.5132,
+     0
+    ],
+    [
+     "npxG+xA a 90",
+     0.493,
      0
     ]
    ],
-   "n": "held out seasons"
+   "n": "big five, 11 season pairs · ahead of market value in 6 · fit held out .686"
   },
   "viz": {
    "kind": "dist",

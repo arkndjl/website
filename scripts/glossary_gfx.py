@@ -164,7 +164,7 @@ def nhl():
 
 def soccer():
     S = seasons('static/data/soccer-war/20*.json')
-    fit = J('data/soccer_war_fit.json')
+    fit = J('data/soccer_war_fit.json'); PB = J('data/soccer_public_research.json')['metrics']
     rows = [dict(p, lab=d['label']) for d in S for p in d['players']]
     yrs = span(S[0]['label'], S[-1]['label'])
     last = [p for p in S[-1]['players'] if (p.get('min') or 0) >= 900]
@@ -174,9 +174,10 @@ def soccer():
         'use': 'It is player value on the soccer board and the base of xMV, 1Y / 3Y, and backup watch.',
         'f': ['shrunk per-90 rates × weights', 'on-ice xGA, npxG, xA, xGBuildup, GK saves', f"PAR = GAR × {d3(fit['ptsPerGoal'])} points a goal"],
         'parts': [[n, fit['w'][k]] for n, k in (('xA', 'xas'), ('npxG', 'npxg'), ('xGBuildup', 'bup'), ('on-ice xGA', 'ona')) if k in fit['w']],
-        'test': {'t': 'next-season team goal diff · R²', 'lo': False, 'unit': '',
-                 'rows': [['GAR + priors', fit['r2Held'], 1], ['GAR, no priors', fit['r2HeldNoPriors'], 0]],
-                 'n': 'held out seasons'},
+        'test': {'t': "next season's club goal difference · R²", 'lo': False, 'unit': '',
+                 'rows': [['GAR a 90', PB['GAR/90']['team'], 1], ['market value', PB['market value']['team'], 0], ['on-pitch xGD', PB['on-pitch xGD']['team'], 0],
+                          ['G+A a 90', PB['G+A a 90']['team'], 0], ['npxG+xA a 90', PB['npxG+xA a 90']['team'], 0]],
+                 'n': f"big five, {PB['GAR/90']['pairs']} season pairs · ahead of market value in {PB['market value']['vs GAR/90']['pairsBetter']} · fit held out {d3(fit['r2Held'])}"},
         'viz': {'kind': 'dist', 't': f"900+ minutes · {S[-1]['label']}", 'unit': '',
                 'bins': hist([p['gar'] for p in last], -4, 12, 1), 'mark': 0, 'marks': [[0, 'repl']]},
         'top': {'t': f'best season per player · {yrs}', 'rows': [[p['n'], p['lab'], p['team'], p['gar']] for p in best(rows, 'gar')], 'dec': 1},

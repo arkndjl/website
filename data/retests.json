@@ -2258,6 +2258,23 @@
    "lag": 30,
    "est": 1,
    "trigger": "2026-27 finished"
+  },
+  {
+   "key": "soccer_gar_public_lead",
+   "t": "Soccer GAR a 90 against market value and on-pitch xG difference with 2026-27 added",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Nov 30: GAR a 90 .629 on next season's club goal difference against .608 (market value, 6 of 11 pairs, p .80), .605 (on-pitch xGD), .513 (G+A a 90), .493 (npxG+xA a 90); SV read .616, under GAR a 90",
+   "after": "soccer:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "GAR a 90 above market value with bootstrap p >= .9",
+   "run_hint": "python3 scripts/soccer_public_research.py"
   }
  ]
 }
