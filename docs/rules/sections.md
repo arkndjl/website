@@ -2,14 +2,16 @@
 
 ## Menu
 
-- Top menu: about/contact, tip/donate, process, ARKBOARD, 1NT, LAURSEN_111, ST. CLAIRE, ARKLIBRARY, eephus.io;
-  "Show more" holds the rest. Social icons are purple pixel tiles.
+- Top menu (Nov 29): about/contact, donate, ST. CLAIRE, ARKBOARD, 1NT, LAURSEN_111, ARKLIBRARY, process, your favs;
+  "Show more" holds the rest (eephus.io, ARKLOG). Social icons are purple pixel tiles.
 
 ## Process
 
 - By sport (Noah, Nov 28): Process has one page a sport (cfb, nfl, cbb, nba, hockey, soccer, tennis, cs2) that describes how
   its models, FV, metrics and OVR are built and links the Metrics, Models and Research entries instead of repeating them, then
   the sport sheet and its tests from ARKLOG. Text in Noah's voice in `research/bysport.json`, no fit numbers typed in.
+- Glossary (Noah, Nov 29): every metric and term shown on the site has its own entry and a GFX card with a chart from
+  live files. A value metric's card shows it against the public metrics of its kind on the same held-out test.
 
 ## 1NT and LAURSEN_111
 
@@ -22,10 +24,12 @@
 
 ## ST. CLAIRE (/stclaire/)
 
-- Noah's art home: Music, Art, Wave. The most stylistic part of the site: Y2K, neo-gothic, cyber transcendentalism,
+- Noah's art home: Music, Art, CATALOGUE. WAVE is private (never on the public site), like the style guide. The most stylistic part of the site: Y2K, neo-gothic, cyber transcendentalism,
   low-poly; lilac and aquamarine over black and charcoal, no dark purple in the art; MS PGothic only; no flavour text.
 - Each thing gets its own page with its own design, not a shared template.
 - The style guide is private and never on the public site.
+- CATALOGUE backgrounds are simple, dark and glitched (no gothic windows). Pieces Noah owns carry the lilac site glyph
+  on PIECES and RATINGS. Outfit, cutout, CREED and ratings rules are in CLAUDE.md (CATALOGUE cutouts).
 
 ## ARKLIBRARY
 

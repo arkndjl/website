@@ -16,6 +16,8 @@
   fragment lists, one-line kickers or summary closers. No advertising or marketing.
 - Articles and Process read academically. Start from Noah's own answers and keep them nearly verbatim; add only
   connectives. Keep his long compound sentences and Oxford commas ("A, B, and C").
+- Academic casual (Noah, Nov 29-30): a precise word where it replaces a phrase, never as padding, so a rewrite gets
+  shorter, not longer; mix short sentences with long compound ones (not every sentence a run-on); plain connectives.
 - Never add facts, examples or references he did not give (a Works Cited of real studies is fine when he asks).
 - Process style details: "t = 2.1", "from .643 to .732" (no arrows), "compared to" not "vs" in sentences, × for
   multiplication, R², "points", lowercase "failed". No dates, PR numbers or changelog framing in prose.
@@ -38,6 +40,8 @@
   `month = "YYYY-MM"`, tags always include `process` and `arklog`.
 - Covers every section that month (models and metrics, features, bug fixes, 1NT, ST. CLAIRE, videos and articles,
   social data, site data) with site screenshots and charts. Leaves out copy cleanups.
+- A site update only (Noah, Nov 30): the site, ARKBOARD, eephus.io, playslugger.com, ST. CLAIRE, 1NT and LAURSEN_111;
+  no life, school or music-taste section.
 - Keep outlining the month's PROCESS article as the work happens (Noah, Nov 28): after anything is done, added or tested,
   add it to the running outline with its numbers and PR, in Noah's voice. Style: academic blended with personal, a casual
   essay; run-on sentences and Oxford commas allowed; nothing invented; no LLM phrasing or formatting, marketing, taglines or blurbs.
