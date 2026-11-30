@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-11-30T03:58:10Z",
+ "asof": "2026-11-30T04:42:37Z",
  "recenter": {
-  "2026-11-30": 1.43
+  "2026-11-30": 1.42
  },
  "monitor": {
   "clocks": {
@@ -1830,7 +1830,7 @@
  },
  "model": {
   "asof": "2026-11-30T03:19:36Z",
-  "ageH": 0.6,
+  "ageH": 1.4,
   "stale": false
  },
  "picks": [],
@@ -1852,6 +1852,22 @@
    "why": "edge under 5 (line: 4-9)",
    "m": -9.2,
    "tm": 144.0
+  },
+  {
+   "id": "401919034",
+   "sport": "cbb",
+   "kick": "2026-12-01T00:30:00Z",
+   "home": "Wichita State",
+   "away": "Southeast Missouri State",
+   "mk": "spread",
+   "side": "home",
+   "line": 19.5,
+   "price": -126.0,
+   "edge": 5.0,
+   "x": 5.5,
+   "why": "edge under 5.5 (inj: none)",
+   "m": 24.5,
+   "tm": 151.5
   },
   {
    "id": "401919737",
@@ -1886,22 +1902,6 @@
    "tm": 142.2
   },
   {
-   "id": "401919034",
-   "sport": "cbb",
-   "kick": "2026-12-01T00:30:00Z",
-   "home": "Wichita State",
-   "away": "Southeast Missouri State",
-   "mk": "spread",
-   "side": "home",
-   "line": 20.5,
-   "price": -103.0,
-   "edge": 4.0,
-   "x": 5.5,
-   "why": "edge under 5.5 (inj: none)",
-   "m": 24.5,
-   "tm": 151.5
-  },
-  {
    "id": "401920687",
    "sport": "cbb",
    "kick": "2026-11-30T23:30:00Z",
@@ -1910,7 +1910,7 @@
    "mk": "total",
    "side": "under",
    "line": 137.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 4.6,
    "x": 6.5,
    "why": "edge under 6.5 (side: under)",
@@ -1950,6 +1950,22 @@
    "tm": 137.3
   },
   {
+   "id": "401926789",
+   "sport": "cbb",
+   "kick": "2026-12-01T00:00:00Z",
+   "home": "Kennesaw State",
+   "away": "Florida A&M",
+   "mk": "total",
+   "side": "under",
+   "line": 156.5,
+   "price": -131.0,
+   "edge": 2.3,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: under)",
+   "m": 25.2,
+   "tm": 154.2
+  },
+  {
    "id": "401928625",
    "sport": "cbb",
    "kick": "2026-12-01T01:00:00Z",
@@ -1974,28 +1990,12 @@
    "mk": "total",
    "side": "over",
    "line": 137.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.1,
    "x": 7.0,
    "why": "edge under 7",
    "m": 4.3,
    "tm": 139.6
-  },
-  {
-   "id": "401926789",
-   "sport": "cbb",
-   "kick": "2026-12-01T00:00:00Z",
-   "home": "Kennesaw State",
-   "away": "Florida A&M",
-   "mk": "spread",
-   "side": "away",
-   "line": 25.5,
-   "price": -116.0,
-   "edge": 0.3,
-   "x": 5.0,
-   "why": "edge under 5 (role: dog)",
-   "m": 25.2,
-   "tm": 154.2
   }
  ],
  "games": {
@@ -2026,9 +2026,9 @@
   "401919034": {
    "mk": "spread",
    "side": "home",
-   "line": 20.5,
-   "price": -103.0,
-   "edge": 4.0,
+   "line": 19.5,
+   "price": -126.0,
+   "edge": 5.0,
    "ev": null,
    "units": 0.0,
    "home": "Wichita State",
@@ -2051,7 +2051,7 @@
    "mk": "total",
    "side": "under",
    "line": 137.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 4.6,
    "ev": null,
    "units": 0.0,
@@ -2060,11 +2060,11 @@
    "state": "under"
   },
   "401926789": {
-   "mk": "spread",
-   "side": "away",
-   "line": 25.5,
-   "price": -116.0,
-   "edge": 0.3,
+   "mk": "total",
+   "side": "under",
+   "line": 156.5,
+   "price": -131.0,
+   "edge": 2.3,
    "ev": null,
    "units": 0.0,
    "home": "Kennesaw State",
@@ -2111,7 +2111,7 @@
    "mk": "total",
    "side": "over",
    "line": 137.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2172,24 +2172,24 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 30811,
+  "snapshots": 30822,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 758,
-    "clvRet": 0.0174,
-    "clvT": 1.94,
-    "clv": 1.24,
-    "beat": 0.431,
-    "still": 0.241
+    "clvRet": 0.0169,
+    "clvT": 1.89,
+    "clv": 1.23,
+    "beat": 0.425,
+    "still": 0.248
    },
    {
     "when": "6-24h",
-    "clvN": 6411,
-    "clvRet": -0.0093,
-    "clvT": -4.7,
-    "clv": 0.59,
-    "beat": 0.389,
+    "clvN": 6416,
+    "clvRet": -0.0094,
+    "clvT": -4.75,
+    "clv": 0.58,
+    "beat": 0.388,
     "still": 0.377
    },
    {
@@ -21066,7 +21066,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-30T03:58:10Z",
+ "checked": "2026-11-30T04:42:37Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
