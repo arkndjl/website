@@ -1,17 +1,17 @@
 {
- "asof": "2026-11-30T03:44:18Z",
+ "asof": "2026-11-30T04:37:25Z",
  "sport": "nba",
  "season": 2027,
  "loss": "abs margin error",
- "n": 294,
- "logged": 318,
+ "n": 296,
+ "logged": 326,
  "expectFrom": "walk-forward 2022-2026, same calendar month, lined games",
- "model": 11.2136,
- "expected": 10.1592,
- "z": -0.13,
- "line": 10.895,
- "lineN": 294,
- "modelAtLine": 11.2136,
+ "model": 11.1797,
+ "expected": 10.1586,
+ "z": -0.125,
+ "line": 10.851,
+ "lineN": 296,
+ "modelAtLine": 11.1797,
  "byMonth": [
   {
    "month": "oct",
@@ -21,25 +21,25 @@
   },
   {
    "month": "nov",
-   "n": 210,
-   "model": 10.8833,
+   "n": 212,
+   "model": 10.8392,
    "expected": 10.0779
   }
  ],
  "test": {
-  "n": 294,
-  "window": 294,
-  "mean": -0.1295,
-  "t": -2.0,
-  "p": 0.0263,
+  "n": 296,
+  "window": 296,
+  "mean": -0.1253,
+  "t": -1.94,
+  "p": 0.0296,
   "days": 39,
   "sd": 1.0,
-  "cusum": 3.66,
+  "cusum": 2.18,
   "cusumMax": 11.02,
   "h": 10.0,
   "stop": true,
-  "why": "last 294 worth t -2.00 at the close"
+  "why": "last 296 worth t -1.94 at the close"
  },
  "status": "alarm",
- "why": "last 294 worth t -2.00 at the close"
+ "why": "last 296 worth t -1.94 at the close"
 }
