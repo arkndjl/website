@@ -2573,6 +2573,22 @@
    "ar": "games",
    "how": "hand",
    "est": 1
+  },
+  {
+   "key": "esea_likely_maps",
+   "t": "1NT preview: the match-level value of the likely maps",
+   "was": "Nov 30: failed. Each pool map's five-man split term weighted by how often both teams play it (the three most likely) added nothing beside the RWA gap (log loss 0.5947 to 0.5955, t 0.73, 0 of 4 months). The term still prices each map once the veto is known",
+   "gate": "scripts/research/esea_game_nov30/prereg.md C: held log loss lower, t by day <= -2, most months, Main not worse at t >= 1, ahead of the live model in Main",
+   "run_hint": "python3 scripts/research/esea_game_nov30/test_c.py",
+   "kind": "retest",
+   "due": "2027-04-15",
+   "trigger": "season 60 in the archive, or veto logs (who banned what) from the match rooms",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "games",
+   "how": "hand",
+   "est": 1
   }
  ]
 }
