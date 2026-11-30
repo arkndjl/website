@@ -514,7 +514,9 @@
         if (nj === 0 || Math.random() < .45) pools.push(by.acc || []);
         for (var k = 0; k < nj; k++) pools.push(by.jew || []);
         pools.forEach(function (pool) {
-          cand = pool.filter(function (r) { return xs.indexOf(r) < 0; }).filter(function (r) { return score(list(Object.assign({}, f, { x: xs.concat([r]) }))).v >= floor; });
+          // one watch an outfit at most (Noah, Nov 29)
+          var hasW = xs.some(function (r) { return r.s === 'jew' && kind(r) === 'watch'; });
+          cand = pool.filter(function (r) { return xs.indexOf(r) < 0 && !(hasW && r.s === 'jew' && kind(r) === 'watch'); }).filter(function (r) { return score(list(Object.assign({}, f, { x: xs.concat([r]) }))).v >= floor; });
           if (cand.length) xs.push(pick(cand));
         });
         if (xs.length) f.x = xs;
