@@ -6,6 +6,7 @@ Disallow: /
 
 User-agent: *
 Disallow: /data/
+Disallow: /priv/
 Allow: /
 
 Sitemap: {{ "sitemap.xml" | absURL }}
