@@ -38,6 +38,7 @@ def _nfl_logo(t):
 def college_war(h):
     b, pb = h.J('data/cfb_war_backtest.json'), h.J('data/cfb_war_pos_backtest.json')
     c, t = b['college'], b['team']
+    pu = h.J('data/cfb_public_research.json'); pm = pu['metrics']
     rows, asof = _cfb_rows(h)
     line = sorted(pb['used'].items(), key=lambda kv: -kv[1])
     return {
@@ -45,14 +46,14 @@ def college_war(h):
         'what': 'The wins a college player adds over a replacement starter in a 12-game season.',
         'use': 'The value column on the CFB board, the WAR leaders tab, and team talent.',
         'f': ['WAR = snap share × (line + weight × quality)', f"× {c['winsPerPtSeason']} wins a point of margin a game"],
-        'test': {'t': 'margin a game to win %, 2026 held out',
-                 'tiles': [['r', f"{c['test2026']['r']:.3f}".lstrip('0'), f"{c['test2026']['teams']} teams"],
-                           ['points a win', f"{c['ptsPerWinGame']:.1f}", 'a game'],
-                           ['avg team WAR', f"{t['avgTeamWar']:.1f}", f"replacement wins {t['targetReplWinPct']:.2f}".replace('0.', '.')]]},
+        'test': {'t': "this season's team win share · R²", 'lo': False, 'unit': '',
+                 'rows': [['WAR', pm['WAR']['describe'], 1], ['PFSN grade', pm['PFSN grade over the position median']['describe'], 0],
+                          ['recruiting consensus', pm['recruiting consensus']['describe'], 0]],
+                 'n': f"{pu['teams']} FBS teams, {pu['season']} · rosters summed by snap share"},
         'viz': {'kind': 'bars', 't': 'the line · points a game', 'unit': '',
                 'rows': [[k, v] for k, v in line]},
         'top': {'t': f'FBS leaders · {asof[:4]} season', 'rows': _cfb_top(rows, 'war'), 'dec': 2},
-        'foot': f"{c['teamSeasons']} team seasons in the fit · the QB keeps {b['constants']['qbOwnPerSd']} points per SD",
+        'foot': f"{c['teamSeasons']} team seasons in the fit · {c['ptsPerWinGame']:.1f} points a win · the QB keeps {b['constants']['qbOwnPerSd']} points per SD",
     }
 
 

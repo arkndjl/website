@@ -605,12 +605,15 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
 ]})
 
 # ---------------------------------------------------------------- player value
+_CFPF = json.load(open(os.path.join(ROOT, 'data', 'cfb_public_research.json'))); _CFP, _CFPN = _CFPF['metrics'], _CFPF['teams']
+_d3 = lambda x: f'{x:.3f}'.lstrip('0')
 sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
     E('College WAR', 'Wins over a replacement starter in a 12-game season.',
       ['WAR = snap share × (line + weight × quality) × .227. One point of margin a game is worth .0189 win% (928 FBS team seasons).',
        'The line is the margin a team loses when an average starter sits: QB 2.7, RB 1.7, EDGE 1.4, WR 1.35, CB 1.3, S 1.1, DT 1.0, LB 1.0.',
        'Quality comes from Stat+, badges and FV. The QB keeps 1.25 points per SD, and the rest goes to his offensive teammates by snaps.',
-       'A replacement lineup wins .18 (2 of 12), and an average team\'s starters add up to 3.8 WAR.'],
+       'A replacement lineup wins .18 (2 of 12), and an average team\'s starters add up to 3.8 WAR.',
+       f'Summed over a roster, WAR explains {_d3(_CFP["WAR"]["describe"])} of FBS teams\' win share this season, where the public PFSN grade weighted by snap share explains {_d3(_CFP["PFSN grade over the position median"]["describe"])} and the recruiting consensus {_d3(_CFP["recruiting consensus"]["describe"])}. That lead is inside the noise of one season ({_CFPN} teams), and there is no next-season test until a second season is on file.'],
       'CFB board, WAR leaders tab, team talent', ['CFB']),
     E('WAA', 'WAR minus snap share × line, which is wins over an average starter at the position.',
       ['It compares across positions, and a below-average starter is below 0.'],
