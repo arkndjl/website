@@ -1,5 +1,5 @@
 {
- "asof": "2026-11-30T19:20:35Z",
+ "asof": "2026-11-30T20:38:32Z",
  "pre": {
   "registered": "2026-10-21",
   "window": 300,
@@ -51,10 +51,10 @@
     "clvT": null
    },
    "exp": {
-    "clvRet": 0.0026,
-    "beat": 0.542,
-    "roi": 0.183,
-    "n": 24
+    "clvRet": 0.0049,
+    "beat": 0.565,
+    "roi": 0.1522,
+    "n": 23
    },
    "check": {
     "n": 0,
@@ -84,7 +84,7 @@
    "drift": {
     "mu1": 0.0,
     "n": 0,
-    "sd": 0.1158,
+    "sd": 0.1175,
     "rho": 0.0,
     "lo": -2.944,
     "hi": 2.944,
@@ -287,6 +287,153 @@
    }
   },
   {
+   "id": "pick:cbb:spread | conf: SEC",
+   "book": "picks",
+   "sport": "cbb",
+   "label": "CBB spread 1.5+ (conf: SEC)",
+   "since": "2026-11-30",
+   "status": "on",
+   "stopped": null,
+   "n": 0,
+   "clvN": 0,
+   "clvRet": null,
+   "clvT": null,
+   "days": 0,
+   "beat": null,
+   "settled": 0,
+   "w": 0,
+   "l": 0,
+   "roi": null,
+   "week": {
+    "n": 0,
+    "clvRet": null,
+    "clvT": null
+   },
+   "exp": {
+    "clvRet": 0.0562,
+    "beat": 0.808,
+    "roi": 0.1284,
+    "n": 52
+   },
+   "check": {
+    "n": 0,
+    "window": 0,
+    "mean": null,
+    "t": null,
+    "p": null,
+    "days": 0,
+    "sd": 0.0936,
+    "cusum": 0.0,
+    "cusumMax": 0.0,
+    "h": 10.0,
+    "rho": 0.036,
+    "edge": {
+     "cusum": 0.0,
+     "cusumMax": 0.0,
+     "h": 4.595
+    },
+    "stop": false,
+    "why": "",
+    "drift": {
+     "mu1": 0.0013,
+     "n": 0,
+     "sd": 0.0936,
+     "rho": 0.036,
+     "lo": -2.944,
+     "hi": 2.944,
+     "state": "watching",
+     "at": null,
+     "llr": 0.0,
+     "info": 0.0,
+     "real": null,
+     "realSe": null,
+     "need": 29864
+    }
+   },
+   "drift": {
+    "mu1": 0.0013,
+    "n": 0,
+    "sd": 0.0936,
+    "rho": 0.036,
+    "lo": -2.944,
+    "hi": 2.944,
+    "state": "watching",
+    "at": null,
+    "llr": 0.0,
+    "info": 0.0,
+    "real": null,
+    "realSe": null,
+    "need": 29864,
+    "path": []
+   }
+  },
+  {
+   "id": "pick:cbb:spread | conf: Slnd",
+   "book": "picks",
+   "sport": "cbb",
+   "label": "CBB spread 1.5+ (conf: Slnd)",
+   "since": "2026-11-30",
+   "status": "on",
+   "stopped": null,
+   "n": 0,
+   "clvN": 0,
+   "clvRet": null,
+   "clvT": null,
+   "days": 0,
+   "beat": null,
+   "settled": 0,
+   "w": 0,
+   "l": 0,
+   "roi": null,
+   "week": {
+    "n": 0,
+    "clvRet": null,
+    "clvT": null
+   },
+   "exp": {
+    "clvRet": 0.0266,
+    "beat": 0.667,
+    "roi": -0.0293,
+    "n": 39
+   },
+   "check": {
+    "n": 0,
+    "window": 0,
+    "mean": null,
+    "t": null,
+    "p": null,
+    "days": 0,
+    "sd": 0.0802,
+    "cusum": 0.0,
+    "cusumMax": 0.0,
+    "h": 10.0,
+    "rho": 0.036,
+    "stop": false,
+    "why": "",
+    "drift": {
+     "mu1": 0.0,
+     "n": 0,
+     "sd": 0.0802,
+     "rho": 0.036,
+     "lo": -2.944,
+     "hi": 2.944,
+     "state": "no test",
+     "llr": null
+    }
+   },
+   "drift": {
+    "mu1": 0.0,
+    "n": 0,
+    "sd": 0.0802,
+    "rho": 0.036,
+    "lo": -2.944,
+    "hi": 2.944,
+    "state": "no test",
+    "llr": null,
+    "path": []
+   }
+  },
+  {
    "id": "pick:cbb:spread | conf: ACC",
    "book": "picks",
    "sport": "cbb",
@@ -364,87 +511,6 @@
     "real": null,
     "realSe": null,
     "need": 251,
-    "path": []
-   }
-  },
-  {
-   "id": "pick:cbb:spread | conf: B10",
-   "book": "picks",
-   "sport": "cbb",
-   "label": "CBB spread 2+ (conf: B10)",
-   "since": "2026-11-15",
-   "status": "on",
-   "stopped": null,
-   "n": 0,
-   "clvN": 0,
-   "clvRet": null,
-   "clvT": null,
-   "days": 0,
-   "beat": null,
-   "settled": 0,
-   "w": 0,
-   "l": 0,
-   "roi": null,
-   "week": {
-    "n": 0,
-    "clvRet": null,
-    "clvT": null
-   },
-   "exp": {
-    "clvRet": 0.0564,
-    "beat": 0.809,
-    "roi": -0.2348,
-    "n": 47
-   },
-   "check": {
-    "n": 0,
-    "window": 0,
-    "mean": null,
-    "t": null,
-    "p": null,
-    "days": 0,
-    "sd": 0.0824,
-    "cusum": 0.0,
-    "cusumMax": 0.0,
-    "h": 10.0,
-    "rho": 0.048,
-    "edge": {
-     "cusum": 0.0,
-     "cusumMax": 0.0,
-     "h": 4.595
-    },
-    "stop": false,
-    "why": "",
-    "drift": {
-     "mu1": 0.0014,
-     "n": 0,
-     "sd": 0.0824,
-     "rho": 0.048,
-     "lo": -2.944,
-     "hi": 2.944,
-     "state": "watching",
-     "at": null,
-     "llr": 0.0,
-     "info": 0.0,
-     "real": null,
-     "realSe": null,
-     "need": 20011
-    }
-   },
-   "drift": {
-    "mu1": 0.0014,
-    "n": 0,
-    "sd": 0.0824,
-    "rho": 0.048,
-    "lo": -2.944,
-    "hi": 2.944,
-    "state": "watching",
-    "at": null,
-    "llr": 0.0,
-    "info": 0.0,
-    "real": null,
-    "realSe": null,
-    "need": 20011,
     "path": []
    }
   },
@@ -530,87 +596,6 @@
    }
   },
   {
-   "id": "pick:cbb:spread | conf: SEC",
-   "book": "picks",
-   "sport": "cbb",
-   "label": "CBB spread 2+ (conf: SEC)",
-   "since": "2026-11-15",
-   "status": "on",
-   "stopped": null,
-   "n": 0,
-   "clvN": 0,
-   "clvRet": null,
-   "clvT": null,
-   "days": 0,
-   "beat": null,
-   "settled": 0,
-   "w": 0,
-   "l": 0,
-   "roi": null,
-   "week": {
-    "n": 0,
-    "clvRet": null,
-    "clvT": null
-   },
-   "exp": {
-    "clvRet": 0.062,
-    "beat": 0.811,
-    "roi": 0.1255,
-    "n": 37
-   },
-   "check": {
-    "n": 0,
-    "window": 0,
-    "mean": null,
-    "t": null,
-    "p": null,
-    "days": 0,
-    "sd": 0.0915,
-    "cusum": 0.0,
-    "cusumMax": 0.0,
-    "h": 10.0,
-    "rho": 0.048,
-    "edge": {
-     "cusum": 0.0,
-     "cusumMax": 0.0,
-     "h": 4.595
-    },
-    "stop": false,
-    "why": "",
-    "drift": {
-     "mu1": 0.0042,
-     "n": 0,
-     "sd": 0.0915,
-     "rho": 0.048,
-     "lo": -2.944,
-     "hi": 2.944,
-     "state": "watching",
-     "at": null,
-     "llr": 0.0,
-     "info": 0.0,
-     "real": null,
-     "realSe": null,
-     "need": 2778
-    }
-   },
-   "drift": {
-    "mu1": 0.0042,
-    "n": 0,
-    "sd": 0.0915,
-    "rho": 0.048,
-    "lo": -2.944,
-    "hi": 2.944,
-    "state": "watching",
-    "at": null,
-    "llr": 0.0,
-    "info": 0.0,
-    "real": null,
-    "realSe": null,
-    "need": 2778,
-    "path": []
-   }
-  },
-  {
    "id": "pick:cbb:spread | game: conference",
    "book": "picks",
    "sport": "cbb",
@@ -634,10 +619,10 @@
     "clvT": null
    },
    "exp": {
-    "clvRet": 0.1283,
-    "beat": 0.925,
-    "roi": 0.1357,
-    "n": 40
+    "clvRet": 0.1285,
+    "beat": 0.932,
+    "roi": 0.0755,
+    "n": 44
    },
    "check": {
     "n": 0,
@@ -646,7 +631,7 @@
     "t": null,
     "p": null,
     "days": 0,
-    "sd": 0.0987,
+    "sd": 0.0989,
     "cusum": 0.0,
     "cusumMax": 0.0,
     "h": 10.0,
@@ -659,9 +644,9 @@
     "stop": false,
     "why": "",
     "drift": {
-     "mu1": 0.0374,
+     "mu1": 0.0375,
      "n": 0,
-     "sd": 0.0987,
+     "sd": 0.0989,
      "rho": 0.077,
      "lo": -2.944,
      "hi": 2.944,
@@ -675,9 +660,9 @@
     }
    },
    "drift": {
-    "mu1": 0.0374,
+    "mu1": 0.0375,
     "n": 0,
-    "sd": 0.0987,
+    "sd": 0.0989,
     "rho": 0.077,
     "lo": -2.944,
     "hi": 2.944,
@@ -695,8 +680,8 @@
    "id": "pick:cbb:spread | game: non-conference",
    "book": "picks",
    "sport": "cbb",
-   "label": "CBB spread 6+ (game: non-conference)",
-   "since": "2026-11-15",
+   "label": "CBB spread 5.5+ (game: non-conference)",
+   "since": "2026-11-30",
    "status": "on",
    "stopped": null,
    "n": 0,
@@ -715,10 +700,10 @@
     "clvT": null
    },
    "exp": {
-    "clvRet": 0.0449,
-    "beat": 0.684,
-    "roi": 0.0294,
-    "n": 57
+    "clvRet": 0.0529,
+    "beat": 0.702,
+    "roi": -0.0986,
+    "n": 84
    },
    "check": {
     "n": 0,
@@ -727,18 +712,18 @@
     "t": null,
     "p": null,
     "days": 0,
-    "sd": 0.1389,
+    "sd": 0.1325,
     "cusum": 0.0,
     "cusumMax": 0.0,
     "h": 10.0,
-    "rho": 0.173,
+    "rho": 0.088,
     "stop": false,
     "why": "",
     "drift": {
      "mu1": 0.0,
      "n": 0,
-     "sd": 0.1389,
-     "rho": 0.173,
+     "sd": 0.1325,
+     "rho": 0.088,
      "lo": -2.944,
      "hi": 2.944,
      "state": "no test",
@@ -748,8 +733,8 @@
    "drift": {
     "mu1": 0.0,
     "n": 0,
-    "sd": 0.1389,
-    "rho": 0.173,
+    "sd": 0.1325,
+    "rho": 0.088,
     "lo": -2.944,
     "hi": 2.944,
     "state": "no test",
@@ -1993,87 +1978,6 @@
    }
   },
   {
-   "id": "pick:cbb:total | conf: Horz",
-   "book": "picks",
-   "sport": "cbb",
-   "label": "CBB total 3+ (conf: Horz)",
-   "since": "2026-11-15",
-   "status": "on",
-   "stopped": null,
-   "n": 0,
-   "clvN": 0,
-   "clvRet": null,
-   "clvT": null,
-   "days": 0,
-   "beat": null,
-   "settled": 0,
-   "w": 0,
-   "l": 0,
-   "roi": null,
-   "week": {
-    "n": 0,
-    "clvRet": null,
-    "clvT": null
-   },
-   "exp": {
-    "clvRet": 0.0593,
-    "beat": 0.833,
-    "roi": 0.1988,
-    "n": 30
-   },
-   "check": {
-    "n": 0,
-    "window": 0,
-    "mean": null,
-    "t": null,
-    "p": null,
-    "days": 0,
-    "sd": 0.0859,
-    "cusum": 0.0,
-    "cusumMax": 0.0,
-    "h": 10.0,
-    "rho": 0.092,
-    "edge": {
-     "cusum": 0.0,
-     "cusumMax": 0.0,
-     "h": 4.595
-    },
-    "stop": false,
-    "why": "",
-    "drift": {
-     "mu1": 0.0029,
-     "n": 0,
-     "sd": 0.0859,
-     "rho": 0.092,
-     "lo": -2.944,
-     "hi": 2.944,
-     "state": "watching",
-     "at": null,
-     "llr": 0.0,
-     "info": 0.0,
-     "real": null,
-     "realSe": null,
-     "need": 5300
-    }
-   },
-   "drift": {
-    "mu1": 0.0029,
-    "n": 0,
-    "sd": 0.0859,
-    "rho": 0.092,
-    "lo": -2.944,
-    "hi": 2.944,
-    "state": "watching",
-    "at": null,
-    "llr": 0.0,
-    "info": 0.0,
-    "real": null,
-    "realSe": null,
-    "need": 5300,
-    "path": []
-   }
-  },
-  {
    "id": "pick:cbb:total | conf: A10",
    "book": "picks",
    "sport": "cbb",
@@ -2237,11 +2141,11 @@
    }
   },
   {
-   "id": "pick:cbb:total | conf: CUSA",
+   "id": "pick:cbb:total | conf: Horz",
    "book": "picks",
    "sport": "cbb",
-   "label": "CBB total 1.5+ (conf: CUSA)",
-   "since": "2026-11-13",
+   "label": "CBB total 3+ (conf: Horz)",
+   "since": "2026-11-15",
    "status": "on",
    "stopped": null,
    "n": 0,
@@ -2260,10 +2164,10 @@
     "clvT": null
    },
    "exp": {
-    "clvRet": 0.0243,
-    "beat": 0.628,
-    "roi": 0.1005,
-    "n": 43
+    "clvRet": 0.0593,
+    "beat": 0.833,
+    "roi": 0.1988,
+    "n": 30
    },
    "check": {
     "n": 0,
@@ -2272,33 +2176,48 @@
     "t": null,
     "p": null,
     "days": 0,
-    "sd": 0.083,
+    "sd": 0.0859,
     "cusum": 0.0,
     "cusumMax": 0.0,
     "h": 10.0,
-    "rho": 0.04,
+    "rho": 0.092,
+    "edge": {
+     "cusum": 0.0,
+     "cusumMax": 0.0,
+     "h": 4.595
+    },
     "stop": false,
     "why": "",
     "drift": {
-     "mu1": 0.0,
+     "mu1": 0.0029,
      "n": 0,
-     "sd": 0.083,
-     "rho": 0.04,
+     "sd": 0.0859,
+     "rho": 0.092,
      "lo": -2.944,
      "hi": 2.944,
-     "state": "no test",
-     "llr": null
+     "state": "watching",
+     "at": null,
+     "llr": 0.0,
+     "info": 0.0,
+     "real": null,
+     "realSe": null,
+     "need": 5300
     }
    },
    "drift": {
-    "mu1": 0.0,
+    "mu1": 0.0029,
     "n": 0,
-    "sd": 0.083,
-    "rho": 0.04,
+    "sd": 0.0859,
+    "rho": 0.092,
     "lo": -2.944,
     "hi": 2.944,
-    "state": "no test",
-    "llr": null,
+    "state": "watching",
+    "at": null,
+    "llr": 0.0,
+    "info": 0.0,
+    "real": null,
+    "realSe": null,
+    "need": 5300,
     "path": []
    }
   },
@@ -2716,10 +2635,10 @@
     "clvT": null
    },
    "exp": {
-    "clvRet": 0.0495,
-    "beat": 0.927,
-    "roi": 0.108,
-    "n": 41
+    "clvRet": 0.0484,
+    "beat": 0.886,
+    "roi": 0.2045,
+    "n": 44
    },
    "check": {
     "n": 0,
@@ -2728,7 +2647,7 @@
     "t": null,
     "p": null,
     "days": 0,
-    "sd": 0.0727,
+    "sd": 0.0852,
     "cusum": 0.0,
     "cusumMax": 0.0,
     "h": 10.0,
@@ -2738,7 +2657,7 @@
     "drift": {
      "mu1": 0.0,
      "n": 0,
-     "sd": 0.0727,
+     "sd": 0.0852,
      "rho": 0.054,
      "lo": -2.944,
      "hi": 2.944,
@@ -2749,7 +2668,73 @@
    "drift": {
     "mu1": 0.0,
     "n": 0,
-    "sd": 0.0727,
+    "sd": 0.0852,
+    "rho": 0.054,
+    "lo": -2.944,
+    "hi": 2.944,
+    "state": "no test",
+    "llr": null,
+    "path": []
+   }
+  },
+  {
+   "id": "pick:cbb:total | conf: CUSA",
+   "book": "picks",
+   "sport": "cbb",
+   "label": "CBB total 2+ (conf: CUSA)",
+   "since": "2026-11-30",
+   "status": "on",
+   "stopped": null,
+   "n": 0,
+   "clvN": 0,
+   "clvRet": null,
+   "clvT": null,
+   "days": 0,
+   "beat": null,
+   "settled": 0,
+   "w": 0,
+   "l": 0,
+   "roi": null,
+   "week": {
+    "n": 0,
+    "clvRet": null,
+    "clvT": null
+   },
+   "exp": {
+    "clvRet": 0.0441,
+    "beat": 0.787,
+    "roi": 0.2082,
+    "n": 47
+   },
+   "check": {
+    "n": 0,
+    "window": 0,
+    "mean": null,
+    "t": null,
+    "p": null,
+    "days": 0,
+    "sd": 0.0752,
+    "cusum": 0.0,
+    "cusumMax": 0.0,
+    "h": 10.0,
+    "rho": 0.054,
+    "stop": false,
+    "why": "",
+    "drift": {
+     "mu1": 0.0,
+     "n": 0,
+     "sd": 0.0752,
+     "rho": 0.054,
+     "lo": -2.944,
+     "hi": 2.944,
+     "state": "no test",
+     "llr": null
+    }
+   },
+   "drift": {
+    "mu1": 0.0,
+    "n": 0,
+    "sd": 0.0752,
     "rho": 0.054,
     "lo": -2.944,
     "hi": 2.944,
@@ -2782,10 +2767,10 @@
     "clvT": null
    },
    "exp": {
-    "clvRet": 0.0381,
-    "beat": 0.766,
-    "roi": 0.0068,
-    "n": 47
+    "clvRet": 0.0518,
+    "beat": 0.786,
+    "roi": -0.1212,
+    "n": 56
    },
    "check": {
     "n": 0,
@@ -2794,7 +2779,7 @@
     "t": null,
     "p": null,
     "days": 0,
-    "sd": 0.0898,
+    "sd": 0.0959,
     "cusum": 0.0,
     "cusumMax": 0.0,
     "h": 10.0,
@@ -2804,7 +2789,7 @@
     "drift": {
      "mu1": 0.0,
      "n": 0,
-     "sd": 0.0898,
+     "sd": 0.0959,
      "rho": 0.054,
      "lo": -2.944,
      "hi": 2.944,
@@ -2815,7 +2800,7 @@
    "drift": {
     "mu1": 0.0,
     "n": 0,
-    "sd": 0.0898,
+    "sd": 0.0959,
     "rho": 0.054,
     "lo": -2.944,
     "hi": 2.944,
@@ -2906,6 +2891,219 @@
    }
   },
   {
+   "id": "pick:cbb:total | conf: Sum",
+   "book": "picks",
+   "sport": "cbb",
+   "label": "CBB total 2.5+ (conf: Sum)",
+   "since": "2026-11-30",
+   "status": "on",
+   "stopped": null,
+   "n": 0,
+   "clvN": 0,
+   "clvRet": null,
+   "clvT": null,
+   "days": 0,
+   "beat": null,
+   "settled": 0,
+   "w": 0,
+   "l": 0,
+   "roi": null,
+   "week": {
+    "n": 0,
+    "clvRet": null,
+    "clvT": null
+   },
+   "exp": {
+    "clvRet": 0.0309,
+    "beat": 0.76,
+    "roi": -0.0914,
+    "n": 25
+   },
+   "check": {
+    "n": 0,
+    "window": 0,
+    "mean": null,
+    "t": null,
+    "p": null,
+    "days": 0,
+    "sd": 0.0844,
+    "cusum": 0.0,
+    "cusumMax": 0.0,
+    "h": 10.0,
+    "rho": 0.078,
+    "stop": false,
+    "why": "",
+    "drift": {
+     "mu1": 0.0,
+     "n": 0,
+     "sd": 0.0844,
+     "rho": 0.078,
+     "lo": -2.944,
+     "hi": 2.944,
+     "state": "no test",
+     "llr": null
+    }
+   },
+   "drift": {
+    "mu1": 0.0,
+    "n": 0,
+    "sd": 0.0844,
+    "rho": 0.078,
+    "lo": -2.944,
+    "hi": 2.944,
+    "state": "no test",
+    "llr": null,
+    "path": []
+   }
+  },
+  {
+   "id": "pick:cbb:total | conf: WCC",
+   "book": "picks",
+   "sport": "cbb",
+   "label": "CBB total 2+ (conf: WCC)",
+   "since": "2026-11-30",
+   "status": "on",
+   "stopped": null,
+   "n": 0,
+   "clvN": 0,
+   "clvRet": null,
+   "clvT": null,
+   "days": 0,
+   "beat": null,
+   "settled": 0,
+   "w": 0,
+   "l": 0,
+   "roi": null,
+   "week": {
+    "n": 0,
+    "clvRet": null,
+    "clvT": null
+   },
+   "exp": {
+    "clvRet": 0.0457,
+    "beat": 0.814,
+    "roi": 0.1445,
+    "n": 43
+   },
+   "check": {
+    "n": 0,
+    "window": 0,
+    "mean": null,
+    "t": null,
+    "p": null,
+    "days": 0,
+    "sd": 0.0803,
+    "cusum": 0.0,
+    "cusumMax": 0.0,
+    "h": 10.0,
+    "rho": 0.054,
+    "stop": false,
+    "why": "",
+    "drift": {
+     "mu1": 0.0,
+     "n": 0,
+     "sd": 0.0803,
+     "rho": 0.054,
+     "lo": -2.944,
+     "hi": 2.944,
+     "state": "no test",
+     "llr": null
+    }
+   },
+   "drift": {
+    "mu1": 0.0,
+    "n": 0,
+    "sd": 0.0803,
+    "rho": 0.054,
+    "lo": -2.944,
+    "hi": 2.944,
+    "state": "no test",
+    "llr": null,
+    "path": []
+   }
+  },
+  {
+   "id": "pick:cbb:total | conf: ASun",
+   "book": "picks",
+   "sport": "cbb",
+   "label": "CBB total 2.5+ (conf: ASun)",
+   "since": "2026-11-30",
+   "status": "on",
+   "stopped": null,
+   "n": 0,
+   "clvN": 0,
+   "clvRet": null,
+   "clvT": null,
+   "days": 0,
+   "beat": null,
+   "settled": 0,
+   "w": 0,
+   "l": 0,
+   "roi": null,
+   "week": {
+    "n": 0,
+    "clvRet": null,
+    "clvT": null
+   },
+   "exp": {
+    "clvRet": 0.0616,
+    "beat": 0.829,
+    "roi": 0.0816,
+    "n": 35
+   },
+   "check": {
+    "n": 0,
+    "window": 0,
+    "mean": null,
+    "t": null,
+    "p": null,
+    "days": 0,
+    "sd": 0.0866,
+    "cusum": 0.0,
+    "cusumMax": 0.0,
+    "h": 10.0,
+    "rho": 0.078,
+    "edge": {
+     "cusum": 0.0,
+     "cusumMax": 0.0,
+     "h": 4.595
+    },
+    "stop": false,
+    "why": "",
+    "drift": {
+     "mu1": 0.004,
+     "n": 0,
+     "sd": 0.0866,
+     "rho": 0.078,
+     "lo": -2.944,
+     "hi": 2.944,
+     "state": "watching",
+     "at": null,
+     "llr": 0.0,
+     "info": 0.0,
+     "real": null,
+     "realSe": null,
+     "need": 2738
+    }
+   },
+   "drift": {
+    "mu1": 0.004,
+    "n": 0,
+    "sd": 0.0866,
+    "rho": 0.078,
+    "lo": -2.944,
+    "hi": 2.944,
+    "state": "watching",
+    "at": null,
+    "llr": 0.0,
+    "info": 0.0,
+    "real": null,
+    "realSe": null,
+    "need": 2738,
+    "path": []
+   }
+  },
+  {
    "id": "pick:cbb:total | game: conference",
    "book": "picks",
    "sport": "cbb",
@@ -2929,10 +3127,10 @@
     "clvT": null
    },
    "exp": {
-    "clvRet": 0.1312,
+    "clvRet": 0.1316,
     "beat": 0.919,
-    "roi": 0.1425,
-    "n": 111
+    "roi": 0.1449,
+    "n": 124
    },
    "check": {
     "n": 0,
@@ -2941,7 +3139,7 @@
     "t": null,
     "p": null,
     "days": 0,
-    "sd": 0.103,
+    "sd": 0.102,
     "cusum": 0.0,
     "cusumMax": 0.0,
     "h": 10.0,
@@ -2954,9 +3152,9 @@
     "stop": false,
     "why": "",
     "drift": {
-     "mu1": 0.0388,
+     "mu1": 0.039,
      "n": 0,
-     "sd": 0.103,
+     "sd": 0.102,
      "rho": 0.179,
      "lo": -2.944,
      "hi": 2.944,
@@ -2966,13 +3164,13 @@
      "info": 0.0,
      "real": null,
      "realSe": null,
-     "need": 41
+     "need": 40
     }
    },
    "drift": {
-    "mu1": 0.0388,
+    "mu1": 0.039,
     "n": 0,
-    "sd": 0.103,
+    "sd": 0.102,
     "rho": 0.179,
     "lo": -2.944,
     "hi": 2.944,
@@ -2982,7 +3180,7 @@
     "info": 0.0,
     "real": null,
     "realSe": null,
-    "need": 41,
+    "need": 40,
     "path": []
    }
   },
@@ -3075,7 +3273,7 @@
    "since": "2026-11-15",
    "status": "on",
    "stopped": null,
-   "n": 26,
+   "n": 27,
    "clvN": 25,
    "clvRet": 0.0576,
    "clvT": 2.41,
@@ -4076,7 +4274,7 @@
    "clvT": -0.87,
    "flat": -0.0084,
    "adds": -0.0048,
-   "expEdge": -0.0026,
+   "expEdge": -0.0037,
    "basis": "backtest + live picks"
   },
   {
@@ -4089,7 +4287,7 @@
    "clvT": 0.36,
    "flat": 0.007,
    "adds": -0.0014,
-   "expEdge": 0.0196,
+   "expEdge": 0.0194,
    "basis": "backtest + live picks"
   },
   {
@@ -4129,10 +4327,9 @@
  "drift": {
   "watching": [
    "pick:cbb:total",
-   "pick:cbb:spread | conf: ACC",
-   "pick:cbb:spread | conf: B10",
-   "pick:cbb:spread | conf: B12",
    "pick:cbb:spread | conf: SEC",
+   "pick:cbb:spread | conf: ACC",
+   "pick:cbb:spread | conf: B12",
    "pick:cbb:spread | game: conference",
    "pick:cbb:spread | inj: with",
    "pick:cbb:spread | inj: none",
@@ -4142,13 +4339,14 @@
    "pick:cbb:spread | tier: power",
    "pick:cbb:spread | venue: neutral",
    "pick:cbb:total | conf: BE",
-   "pick:cbb:total | conf: Horz",
    "pick:cbb:total | conf: B12",
+   "pick:cbb:total | conf: Horz",
    "pick:cbb:total | conf: SEC",
    "pick:cbb:total | conf: ACC",
    "pick:cbb:total | conf: Amer",
    "pick:cbb:total | conf: B10",
    "pick:cbb:total | conf: Metro",
+   "pick:cbb:total | conf: ASun",
    "pick:cbb:total | game: conference",
    "pick:cbb:total | season: late",
    "pick:cbb:total | side: under",
