@@ -47,3 +47,16 @@ Maps (C) and anything that needs the page's Node pipeline is written up after A 
 The shipped map term (five-man lifetime FACEIT split, 1.18 on the match logit) passed on the map actually played. New:
 the match-level value of the pool, each map's term weighted by how often the two teams have played it this season and
 last (product of shares, the three most likely), added to the base. Same gate as B.
+
+## Amendment after test A (written before any B or C held number was read)
+
+A failed as registered: the slope from the tune seasons (5.4 in Main) lost to the shipped 14.2 on held Main matches
+(log loss .6015 to .6127, t 1.30). The held seasons' own Bo1 slope is 10.9, and the slope climbs season by season on
+tune as well (3.2, 7.3, 5.4, 8.9): the archive starts at season 53, so early seasons price players on one season of
+maps and later ones on five. A fit pooled over 54-57 is therefore too flat for 58-59, and B as written would hand
+every candidate a base that is known to be wrong.
+
+B and C are therefore fit walk forward on the two seasons before each held season (58 from 56-57, 59 from 57-58), base
+and candidate alike. Nothing else changes: same columns, same gate. The shipped page model (14.2, Bo3 compounded) is
+scored beside them as a second base, and a candidate ships only when it also beats that one in Main (t <= -2 by day,
+most months), since that is the model it would replace.
