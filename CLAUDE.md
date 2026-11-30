@@ -200,6 +200,12 @@
 - Glossary numbers are read from the live fit files in `scripts/library_glossary.py` (never typed in; a line in
   `research/library_adds*.json` reads one with `{@data/file.json:dotted.key|format}`, formats in `_FMT`), and
   `.github/workflows/process-refresh.yml` reruns the scripts after every board/refit workflow (Noah, Nov 19: always auto-refresh).
+- Public metrics (Noah, Nov 29): a value metric's card shows it against the public metrics of its kind on the same held-out
+  test (D-XPM against D-BPM and D-DPM: `scripts/nba_side_research.py` -> `data/nba_side_research.json`, `versus()` in
+  `scripts/gfx_terms/value_bk.py`), reported as it comes out. Where ours trails, it is worked on until it leads, and where it
+  leads, the margin is worked on; every change still ships only through its held-out gate. NBA XPM: a row with no DPM line and
+  under 500 minutes is BPM shrunk toward the low-minute mean by 250 minutes (`nodpm()` in nba_xpm.py; team net R2 .640 to .663);
+  a weight by side failed (retest `xpm_side_weights`).
 - Glossary GFX cards (Noah, Nov 29: every metric and term has an entry and a card with a chart): every term window has a GFX
   card button (`assets/js/gfx.js` buildTerm, link `arkndjl.net/process#g-<term>`). `data/glossary_gfx.json` is written by
   `scripts/glossary_gfx.py` (rerun after a season file or refit; it prints any term with no explainer, which should be none):

@@ -660,7 +660,7 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
       ['It is the headline XPM on every NBA board. O-XPM and D-XPM are the same blend for each side.',
        'It includes BPM\'s team adjustment. Every player on a team moves by one amount on each side, so that minutes-weighted O-XPM × 5 = ORtg - league and D-XPM × 5 = league - DRtg.',
        f'Same-season team net R² is {_RX["rXPM (team-adjusted)"]["describe"]:.3f} (the box blend before the adjustment {_RX["XPM box blend"]["describe"]:.3f}, BPM {_RX["BPM"]["describe"]:.3f}). Next season it is {_RX["rXPM (team-adjusted)"]["predict"]:.3f} (box blend {_RX["XPM box blend"]["predict"]:.3f}, BPM {_RX["BPM"]["predict"]:.3f}).',
-       'The box blend before the adjustment feeds pXPM, the game models (which shrink it themselves) and the CBB board target. A player with no DPM row uses BPM alone (*).',
+       'The box blend before the adjustment feeds pXPM, the game models (which shrink it themselves) and the CBB board target. A player with no DPM row uses BPM alone (*), shrunk toward the low-minute mean by 250 minutes when he has played under 500.',
        'The XPM and rookie boards default to qualified players, 1,000 MP per 82 team games. For qualified rookies 2010-23, XPM orders next-three-season VORX at .607 (VORX .604), and .330 for all rookies.'],
       'NBA VORX/XPM leaders, rookies, team pages, ARKLIST', ['NBA']),
     E('pXPM (predictive XPM)', 'Projected XPM for next season: XPM over three seasons by minutes, shrunk toward a role mean and aged. On the depth charts and backup watch it shrinks toward replacement.',

@@ -160,6 +160,24 @@ def team_ratings(season, fresh=False):
     return out
 
 
+NODPM_K = 250                                    # minutes of the low-minute mean a BPM-only row carries (nodpm())
+
+
+def nodpm(players):
+    """A row DPM has no line for (most are a few minutes) used to take BPM alone, and a 20-minute BPM can read +/-20.
+    Under 500 minutes it is now shrunk toward the mean blend of the under-500-minute players with both lines by NODPM_K
+    minutes, on each side (a regular with no DPM line keeps his BPM). scripts/nba_side_research.py --nodpm (Nov 29 2026): next-season team net R2 .640 -> .663 over the nine
+    pairs, offense .627 -> .657, defense .407 -> .414, next-season player r .786 -> .829; any K from 100 up reads the same."""
+    both = [p for p in players if not p.get('pr') and p.get('dpm') is not None and p.get('bpm') is not None and p['mp'] < 500]
+    if len(both) < 20: return
+    fo = sum(.5 * p['odpm'] + .5 * p['obpm'] for p in both) / len(both); fd = sum(.5 * p['ddpm'] + .5 * p['dbpm'] for p in both) / len(both)
+    for p in players:
+        if p.get('pr') or p.get('dpm') is not None or p.get('bpm') is None or p['mp'] >= 500: continue
+        o = (p['mp'] * p['obpm'] + NODPM_K * fo) / (p['mp'] + NODPM_K); d = (p['mp'] * p['dbpm'] + NODPM_K * fd) / (p['mp'] + NODPM_K)
+        p['oxpm'], p['dxpm'], p['xpm'] = r1(o), r1(d), r1(o + d)
+        p['vorx'] = round(VORX_K * (p['xpm'] - VORX_REP) * p['mp'] / 48, 2)
+
+
 def team_adj(players, stints, rat):
     """rXPM's team adjustment (as BPM's): every player on a team moves by the same amount per side so the team's
     minutes-weighted O-XPM x 5 equals its ORtg over the league's and D-XPM x 5 the league's DRtg less its own; a
@@ -200,6 +218,7 @@ def reteam(seasons=None):
         if seasons and d['season'] not in seasons: continue
         rows = parse(fetch(d['season'], False))
         st = {r['id']: r['st'] for r in rows}
+        nodpm(d['players'])
         team_adj(d['players'], st, team_ratings(d['season'], False))
         json.dump(d, open(fn, 'w'), separators=(',', ':'))
         print(f, sum(1 for p in d['players'] if p.get('txpm') is not None), 'of', len(d['players']), flush=True)
@@ -343,6 +362,7 @@ def build(season, fresh=False):
         allmp += p['mp']
         if d: hit += 1; hitmp += p['mp']
         players.append(p)
+    nodpm(players)
     players.sort(key=lambda p: -p['vorx'])
     try:                                                # headshots (ESPN ids, scripts/faces.py); the board builds without them
         import faces

@@ -862,7 +862,7 @@
      "Russell Westbrook",
      "2016-17",
      "OKC",
-     7.8
+     7.9
     ],
     [
      "Dwyane Wade",
@@ -1401,7 +1401,7 @@
      "Shai Gilgeous-Alexander",
      "2024-25",
      "OKC",
-     17.05
+     16.89
     ],
     [
      "James Harden",
@@ -29537,131 +29537,63 @@
     0.5
    ]
   ],
-  "viz": {
-   "kind": "line",
-   "t": "qualified players by side · 2025-26 · sd 1.9 offense, 1.1 defense",
-   "x": "points per 100",
-   "y": "players",
-   "series": [
-    {
-     "n": "O-XPM",
-     "pts": [
-      [
-       -4.5,
-       0
-      ],
-      [
-       -3.5,
-       3
-      ],
-      [
-       -2.5,
-       13
-      ],
-      [
-       -1.5,
-       60
-      ],
-      [
-       -0.5,
-       61
-      ],
-      [
-       0.5,
-       69
-      ],
-      [
-       1.5,
-       37
-      ],
-      [
-       2.5,
-       13
-      ],
-      [
-       3.5,
-       10
-      ],
-      [
-       4.5,
-       6
-      ],
-      [
-       5.5,
-       3
-      ],
-      [
-       6.5,
-       3
-      ],
-      [
-       7.5,
-       1
-      ]
-     ]
-    },
-    {
-     "n": "D-XPM",
-     "pts": [
-      [
-       -4.5,
-       0
-      ],
-      [
-       -3.5,
-       0
-      ],
-      [
-       -2.5,
-       8
-      ],
-      [
-       -1.5,
-       36
-      ],
-      [
-       -0.5,
-       93
-      ],
-      [
-       0.5,
-       85
-      ],
-      [
-       1.5,
-       38
-      ],
-      [
-       2.5,
-       15
-      ],
-      [
-       3.5,
-       4
-      ],
-      [
-       4.5,
-       0
-      ],
-      [
-       5.5,
-       0
-      ],
-      [
-       6.5,
-       0
-      ],
-      [
-       7.5,
-       0
-      ]
-     ]
-    }
-   ],
-   "marks": [
+  "test": {
+   "t": "next season's team offense · R²",
+   "lo": false,
+   "unit": "",
+   "rows": [
     [
-     0,
-     "avg"
+     "O-XPM",
+     0.6451,
+     1
+    ],
+    [
+     "O-DPM",
+     0.6432,
+     0
+    ],
+    [
+     "O-BPM",
+     0.6171,
+     0
+    ]
+   ],
+   "n": "270 team seasons, 9 season pairs · ahead of O-BPM in 8, O-DPM in 5"
+  },
+  "viz": {
+   "kind": "bars",
+   "t": "team offense now, R² · public halves next, r",
+   "unit": "",
+   "rows": [
+    [
+     "O-XPM · this season",
+     0.9982,
+     1
+    ],
+    [
+     "O-DPM · this season",
+     0.8757,
+     0
+    ],
+    [
+     "O-BPM · this season",
+     0.9892,
+     0
+    ],
+    [
+     "O-XPM · next season",
+     0.8104,
+     1
+    ],
+    [
+     "O-DPM · next season",
+     0.8157,
+     0
+    ],
+    [
+     "O-BPM · next season",
+     0.7496,
+     0
     ]
    ]
   },
@@ -29699,16 +29631,16 @@
      7.6
     ],
     [
+     "Russell Westbrook",
+     "2016-17",
+     "OKC",
+     7.4
+    ],
+    [
      "Damian Lillard",
      "2019-20",
      "POR",
      7.4
-    ],
-    [
-     "Russell Westbrook",
-     "2016-17",
-     "OKC",
-     7.3
     ],
     [
      "Shai Gilgeous-Alexander",
@@ -29732,7 +29664,7 @@
    "dec": 1,
    "sign": true
   },
-  "foot": "same player, next qualified season: r .84 offense, .81 defense · 3,244 pairs 2009-10 to 2025-26",
+  "foot": "sd 1.9 offense, 1.1 defense among qualified players · same player, next qualified season: r .84 offense, .81 defense · 3,244 pairs 2009-10 to 2025-26",
   "x": 1
  },
  "D-XPM (NBA)": {
@@ -29753,131 +29685,63 @@
     0.5
    ]
   ],
-  "viz": {
-   "kind": "line",
-   "t": "qualified players by side · 2025-26 · sd 1.9 offense, 1.1 defense",
-   "x": "points per 100",
-   "y": "players",
-   "series": [
-    {
-     "n": "D-XPM",
-     "pts": [
-      [
-       -4.5,
-       0
-      ],
-      [
-       -3.5,
-       0
-      ],
-      [
-       -2.5,
-       8
-      ],
-      [
-       -1.5,
-       36
-      ],
-      [
-       -0.5,
-       93
-      ],
-      [
-       0.5,
-       85
-      ],
-      [
-       1.5,
-       38
-      ],
-      [
-       2.5,
-       15
-      ],
-      [
-       3.5,
-       4
-      ],
-      [
-       4.5,
-       0
-      ],
-      [
-       5.5,
-       0
-      ],
-      [
-       6.5,
-       0
-      ],
-      [
-       7.5,
-       0
-      ]
-     ]
-    },
-    {
-     "n": "O-XPM",
-     "pts": [
-      [
-       -4.5,
-       0
-      ],
-      [
-       -3.5,
-       3
-      ],
-      [
-       -2.5,
-       13
-      ],
-      [
-       -1.5,
-       60
-      ],
-      [
-       -0.5,
-       61
-      ],
-      [
-       0.5,
-       69
-      ],
-      [
-       1.5,
-       37
-      ],
-      [
-       2.5,
-       13
-      ],
-      [
-       3.5,
-       10
-      ],
-      [
-       4.5,
-       6
-      ],
-      [
-       5.5,
-       3
-      ],
-      [
-       6.5,
-       3
-      ],
-      [
-       7.5,
-       1
-      ]
-     ]
-    }
-   ],
-   "marks": [
+  "test": {
+   "t": "next season's team defense · R²",
+   "lo": false,
+   "unit": "",
+   "rows": [
     [
-     0,
-     "avg"
+     "D-XPM",
+     0.4085,
+     1
+    ],
+    [
+     "D-DPM",
+     0.3959,
+     0
+    ],
+    [
+     "D-BPM",
+     0.3769,
+     0
+    ]
+   ],
+   "n": "270 team seasons, 9 season pairs · ahead of D-BPM in 6, D-DPM in 5"
+  },
+  "viz": {
+   "kind": "bars",
+   "t": "team defense now, R² · public halves next, r",
+   "unit": "",
+   "rows": [
+    [
+     "D-XPM · this season",
+     0.9969,
+     1
+    ],
+    [
+     "D-DPM · this season",
+     0.7913,
+     0
+    ],
+    [
+     "D-BPM · this season",
+     0.9757,
+     0
+    ],
+    [
+     "D-XPM · next season",
+     0.7563,
+     1
+    ],
+    [
+     "D-DPM · next season",
+     0.7479,
+     0
+    ],
+    [
+     "D-BPM · next season",
+     0.6605,
+     0
     ]
    ]
   },
@@ -29948,7 +29812,7 @@
    "dec": 1,
    "sign": true
   },
-  "foot": "same player, next qualified season: r .84 offense, .81 defense · 3,244 pairs 2009-10 to 2025-26",
+  "foot": "sd 1.9 offense, 1.1 defense among qualified players · same player, next qualified season: r .84 offense, .81 defense · 3,244 pairs 2009-10 to 2025-26",
   "x": 1
  },
  "aXPM (NBA rookies)": {
