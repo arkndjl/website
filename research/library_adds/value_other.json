@@ -1,0 +1,127 @@
+{
+ "add": [
+  {
+   "section": "value",
+   "after": "NHLe",
+   "entry": {
+    "term": "NHLe+ (prospects)",
+    "short": "NHLe against drafted prospects of his age and position that season, where 100 is average and 25 points is one SD.",
+    "body": [
+     "NHLe+ = 100 + 25 × (x - mean) / SD, where x is ln(NHLe + 5), since junior scoring is right-skewed.",
+     "The mean and SD are those of drafted skaters at his position (F or D) and his age on Dec 31 in that season, so a 16-year-old defenceman is read against 16-year-old defencemen. The SD is pooled over the neighbouring seasons.",
+     "The pool is every skater drafted since 2008, in his seasons outside the NHL at 20+ games, from 16 to 21."
+    ],
+    "where": "Hockey prospects all-time seasons and careers",
+    "sports": [
+     "Hockey"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "pWAR / HPM",
+   "entry": {
+    "term": "mWAR/1k",
+    "short": "Marcel WAR a 1,000 minutes, which is his WAR rate over this season and the two before.",
+    "body": [
+     "mWAR/1k = 1,000 × Σ w × WAR / (Σ w × minutes + 1,000). The three seasons are weighted 5 / 4 / 3 by minutes, with the newest counting most, and the 1,000 minutes shrink the rate to replacement.",
+     "It is the current-level column on NHL next up, and it is one of the inputs of the ceiling there."
+    ],
+    "where": "NHL next up",
+    "sports": [
+     "NHL"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "GAR (soccer, senior)",
+   "entry": {
+    "term": "aGAR/90 (soccer rookies)",
+    "short": "GAR a 90 for a first-season player, adjusted for his age.",
+    "body": [
+     "aGAR/90 = GAR/90 - .0032 × (age - 21). It is the form of the NBA rookie board's aXPM, on first seasons in the big five leagues.",
+     "The .0032 a year is fit on 1,266 rookies with 900+ minutes from 2016-17 to 2023-24, against GAR a 90 over the next two seasons. With each season left out it runs from .0028 to .0036.",
+     "Held out it ranks the next two seasons better than GAR/90 does (Spearman .664 against .654, squared error t = -2.66, 7 of 8 seasons)."
+    ],
+    "where": "Soccer rookies",
+    "sports": [
+     "Soccer"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "SPW+ / RPW+ / xHold / xBreak",
+   "entry": {
+    "term": "PA / rPA (tennis)",
+    "short": "Points added, which is the points a 100 he wins over an average top-100 player against the same opponents.",
+    "body": [
+     "In each match PA is his serve points won minus what an average server wins against that returner's rating, plus his return points won minus what an average returner wins against that server's rating.",
+     "rPA is the last 52 weeks, 100 × PA / (points + 300). pPA is the same count with a half-life of 365 days, and it is the points term in ARK. Both are shown against the mean of the ARK top 100.",
+     "On the held-out half of the same season's matches pPA describes results better than every other metric I scored (R² .141, against .137 for ARK, .131 for Elo and .098 for WAR).",
+     "Shrinking rPA by 300 points moved that R² from .128 to .135, 15 of 15 seasons, and its next-season r from .72 to .83."
+    ],
+    "where": "Tennis ARK Ranking, tennis stats",
+    "sports": [
+     "Tennis"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "PA / rPA (tennis)",
+   "entry": {
+    "term": "SV+ (tennis)",
+    "short": "A tennis season's SV against its own year, where 100 is that year's #20 and 25 points is one SD of the year's top 100.",
+    "body": [
+     "SV is his wins that year minus what a replacement player would win against the same opponents. On the all-time list replacement is the year's 101st to 150th by year-end Elo, so no earlier season is in it.",
+     "SV+ = 100 + 25 × (SV - the year's #20 SV) / SD of the year's top 100, for years with 20+ tour-level matches.",
+     "A career is the sum of his years over the #20 line, in those SDs."
+    ],
+    "where": "Tennis all-time players",
+    "sports": [
+     "Tennis"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "xMV / xTV / team value (CS2)",
+   "entry": {
+    "term": "RAA / RAR (CS2)",
+    "short": "The rounds a player won over a replacement pro (RAR) or over an average player (RAA) in a season, which is his RWA rate times the rounds he played.",
+    "body": [
+     "RAR = (season RWA - replacement) × rounds / 100, over the last year. It reads that year's maps alone, with no recency weight and no shrink, because it is a descriptive total and the board's RWA is a decayed, shrunk rating.",
+     "Replacement is the median active pro, meaning a player with 1,000+ rounds in the last year and a map in the last 120 days.",
+     "The all-time list puts each calendar year in today's units, with RWA against that year's regulars and rounds against that year's load.",
+     "RAA on the 1NT page is season RWA × rounds / 100, so the line is an average Main player."
+    ],
+    "where": "Counter-Strike players, all-time players; 1NT seasons",
+    "sports": [
+     "CS2"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "RAA / RAR (CS2)",
+   "entry": {
+    "term": "Plus stats (CS2)",
+    "short": "Seven indices of what a player does in a round (Entry+, Duel+, Multi+, Clutch+, Util+, AWP+, Surv+), where 100 is average and 10 points is one SD.",
+    "body": [
+     "The averages and SDs come from every player with 15+ maps in the cached FACEIT box scores, which are the last 90 days of maps 1NT's players and opponents played. Rates are shrunk toward the pool where a player has few attempts.",
+     "Entry+ is half his opening duel win rate (shrunk by 10 duels) and half the net round value of his opening duels a round, at about .20 of a round a duel, so volume counts.",
+     "Duel+ is the fights after the opening one, half the share he wins (shrunk by 20) and half his kills a round. Multi+ is multi-kill rounds a round, weighted by size (two kills 1, three 2, four 3, an ace 4).",
+     "Clutch+ is half his 1v1 and 1v2 win rate on the setups he faced (shrunk by 10) and half their value a round, with a 1v1 won worth about .5 of a round and a 1v2 about .75.",
+     "Util+ is .4 utility damage a round, .3 enemies flashed a flash thrown and .3 flashes a round. AWP+ is .6 sniper kills a round and .4 the share of his kills with the sniper, against everyone, so AWPers land well above 100. Surv+ is deaths a round, turned over.",
+     "They are indices, with no held-out test behind them. The match preview pairs roles on the stat that fits the role, which is AWP+ for AWPers, Entry+ for entries, Util+ for supports and Clutch+ for lurkers."
+    ],
+    "where": "1NT and LAURSEN_111 player tables, 1NT match preview",
+    "sports": [
+     "CS2"
+    ]
+   }
+  }
+ ]
+}

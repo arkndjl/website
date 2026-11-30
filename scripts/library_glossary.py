@@ -404,17 +404,17 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
       _ovr(), 'leaders > overall on NBA, NFL, NHL, soccer and Counter-Strike; tennis ATP / WTA overall',
       ['NBA', 'NFL', 'NHL', 'Soccer', 'Tennis', 'CS2']),
     E('Outcome ladder', 'The outcome ladder is the realized result each FV tier stands for, set by how rare it is on each board.',
-      ['CFB: the NFL career (All-Pro, Pro Bowl, seasons as a starter), from the 2012-18 drafts.',
-       'CBB: peak NBA XPM, as rare as the matching NBA role (7+ All-NBA teams = 80), for careers ending 2008-16.',
-       'Hockey: peak NHL pWAR (best 3 of the first 7 seasons), by rarity in a draft class, 2008-19 classes.',
-       'Soccer: peak GAR at ages 22-26, by rarity in a birth year and position group, for players who were 22 in 2013-21.',
-       'Tennis: peak ranking points above No. 200 at ages 22-28, by rarity in a birth year on each tour, births 1979-97.',
+      ['In CFB the outcome is the NFL career (All-Pro, Pro Bowl, seasons as a starter), from the 2012-18 drafts.',
+       'In CBB it is peak NBA XPM, as rare as the matching NBA role (7+ All-NBA teams = 80), for careers ending 2008-16.',
+       'In hockey it is peak NHL pWAR (best 3 of the first 7 seasons), by rarity in a draft class, 2008-19 classes.',
+       'In soccer it is peak GAR at ages 22-26, by rarity in a birth year and position group, for players who were 22 in 2013-21.',
+       'In tennis it is peak ranking points above No. 200 at ages 22-28, by rarity in a birth year on each tour, births 1979-97.',
        'The ATP fit also trains on births after 1997, with partial careers imputed to a final outcome.'],
       'fv model tab on each prospect page; FV conversion charts below', ['CFB', 'CBB', 'Hockey', 'Soccer', 'Tennis']),
     E('Stretched top', 'Above each board\'s knot K the headline runs in a straight line to 80 at T, so an 80 comes about once every 5 seasons.',
       ['The mean of a capped outcome can never reach 80. The stretch makes 80 reachable, but rare.',
        'K is the mean that about 3 players a season reach, and T is the level one player reaches about every 5 seasons (exponential tail, held out).',
-       f'K / T: {_KT}.',
+       f'K and T by board are {_KT}.',
        'The order of players doesn\'t change. The exact mean (fvx) stays in the tooltips, and above K the headline reads higher than the realized means.'],
       'Headline FV on every prospect board (data/fv_scale.json)', ['CFB', 'CBB', 'Hockey', 'Soccer', 'Tennis']),
     E('FV range and tier odds', 'Each player\'s odds of reaching every outcome tier, and his 10th to 90th percentile outcome.',
@@ -429,7 +429,7 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
        'Soccer Top% is 40+ (a top-flight regular, top 250 of a birth year at the position), Reg% is 50+ (top 90) and Star% is 60+ (top 20).'],
       'Board columns: CBB, hockey prospects, soccer prospects', ['CBB', 'Hockey', 'Soccer']),
     E('+ (young for the grade)', 'A + marks a player whose odds of becoming a star beat those of a player 2.5 FV higher, because of his age.',
-      ['The rule: + when P(60+ | FV, age) >= P(60+ | FV + 2.5). Age is the only upside signal that passed held out.',
+      ['A player gets a + when P(60+ | FV, age) >= P(60+ | FV + 2.5). Age is the only upside signal that passed held out.',
        'Held out, soccer is t = 5.0 / 4.1 at 55+ / 60+, tennis ATP t = 4.3 / 3.3 and WTA 3.9 / 3.1. About 6% of tennis prospects and 30% of the soccer top 2000 get one.',
        'The CFB version failed held out (t = -.71 / -.34) and was removed. No signal passed in CBB or hockey.'],
       'Soccer prospects and tennis prospects boards', ['Soccer', 'Tennis']),
@@ -441,13 +441,13 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
       'Boards (prov tag)', ['CFB', 'CBB', 'Hockey', 'Soccer']),
     E('FV scorecard', 'The scorecard checks each board held out: the FV band a player was given against what he became.',
       ['For each band it shows the mean FV given and the mean reached (90% CI), and the predicted 40+, 50+ and 60+ odds against the realized share.',
-       'Slopes: CFB .99, CBB .97, soccer 1.01, tennis ATP .99 and WTA .97. Hockey is calibrated.',
-       'Where it runs hot: WTA 45-64 by 2.5-4.8, and CFB 40+ odds by 6-8 points at FV 40-49.'],
+       'The slopes are CFB .99, CBB .97, soccer 1.01, tennis ATP .99, and WTA .97, and hockey is calibrated.',
+       'It runs hot for WTA 45-64 by 2.5-4.8, and for CFB 40+ odds by 6-8 points at FV 40-49.'],
       'fv model tab, fv scorecard window', ['CFB', 'CBB', 'Hockey', 'Soccer', 'Tennis']),
     E('Driver gate (FV)', 'An input goes into an FV model only if it cuts held-out error.',
-      ['Hockey, soccer and tennis: t >= 2 across held-out classes, seasons or birth years, and it wins two thirds of them.',
-       'CBB: dropping the driver has to raise out-of-sample deviance in 4 of 5 folds, with whole players held out.',
-       'CFB: the multipliers are refit leaving one draft class out, and a driver stays only if the within-position r with NFL AV improves.'],
+      ['In hockey, soccer, and tennis a driver needs t >= 2 across held-out classes, seasons, or birth years, and it has to win two thirds of them.',
+       'In CBB, dropping the driver has to raise out-of-sample deviance in 4 of 5 folds, with whole players held out.',
+       'In CFB the multipliers are refit leaving one draft class out, and a driver stays only if the within-position r with NFL AV improves.'],
       'fv model tabs (drivers kept, out-of-sample evidence)', ['CFB', 'CBB', 'Hockey', 'Soccer', 'Tennis']),
     E('CFB FV model', 'The CFB model grades every FBS and FCS player on his NFL outcome.',
       ['The composite is production (Stat+, Marcel 5/4/3, regressed), On3 talent, age, frame, combine, badges and the XV parts.',
@@ -493,7 +493,7 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
       'Counter-Strike prospects, player model', ['CS2']),
     E('MLB FV (hand-graded)', 'The baseball boards are graded by hand on the FanGraphs 20-80 tiers.',
       ['There is no model. 80 is top 5 overall (7+ WAR a season), 60 is an All-Star (3.4-4.9) and 50 is an average regular (1.6-2.4).',
-       'Boards: 2026 draft hitters v1, U19 MiLB prospects and the White Sox org top 64, each in its article. Current prospect grades are on eephus.io.'],
+       'The boards are the 2026 draft hitters v1, the U19 MiLB prospects, and the White Sox org top 64, each in its article. Current prospect grades are on eephus.io.'],
       'Baseball Articles (draft hitters, U19 MiLB and White Sox org articles); eephus.io', ['MLB']),
     E('Recruit FV / xFV', 'Projected FV for high school recruits.',
       ['CFB xFV = P(on board) × FV if on + (1 - P(on)) × 20, in year 1, from a hurdle fit on the ESPN 2023-26 classes.',
@@ -502,7 +502,7 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
       'Recruits tabs: 2027-2029 classes, class rankings, recruit model', ['CFB', 'CBB']),
     E('ARK stars', 'A recruit star rating cut on what past recruits with the same profile became, instead of the industry stars.',
       [f"CFB is cut on the recruit index (expected NFL outcome, 2011-19 classes). A class holds about {_STF['tiers'][1]['perClass']:.0f} five-stars, {_STF['tiers'][2]['perClass']:.0f} four-stars and {_STF['tiers'][3]['perClass']:.0f} three-stars.",
-       'Share drafted in CFB, held out: ' + ', '.join(f"{'5-star+' if x['stars'] > 5 else str(x['stars']) + '-star'} {_pc(x['drafted'])}" for x in _STF['tiers']) + '.',
+       'Held out, the share drafted in CFB is ' + ', '.join(f"{'5-star+' if x['stars'] > 5 else str(x['stars']) + '-star'} {_pc(x['drafted'])}" for x in _STF['tiers']) + '.',
        'CBB is cut on FV. 5 = 2+ NBA seasons as a starter, 4 = reached the NBA, 3 = a D-I starter at BPM +3, 2 = played D-I, 1 = did not.',
        'There are half stars inside each tier. The arrow is ARK stars minus industry stars.',
        f"Past classes are graded back to 2008, so a college player carries his high school grade (HS). A CFB class has {min(_AHC):,} to {max(_AHC):,} graded recruits, from ESPN's class lists, the 247 composite and On3's team commit lists.",
@@ -513,10 +513,10 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
        'CBB past classes read the rank to stars curve at the recruit\'s industry rank. No rank is a 1-star.'],
       'Recruits tabs; recruit cards; HS column on the portal tabs', ['CFB', 'CBB']),
     E('5-star+', 'The tier above five stars, for recruits at even odds or better of the top pro outcome.',
-      [f"CFB: a five-star with a 50%+ chance of a top-64 pick. There are about {_STF['tiers'][0]['perClass']:.0f} a class. Held out, {_pc(_STF['tiers'][0]['top64'])} went top 64 and {_pc(_STF['tiers'][0]['drafted'])} were drafted (plain five-stars {_pc(_STF['tiers'][1]['top64'])} and {_pc(_STF['tiers'][1]['drafted'])}).",
+      [f"In CFB it is a five-star with a 50%+ chance of a top-64 pick. There are about {_STF['tiers'][0]['perClass']:.0f} a class. Held out, {_pc(_STF['tiers'][0]['top64'])} went top 64 and {_pc(_STF['tiers'][0]['drafted'])} were drafted (plain five-stars {_pc(_STF['tiers'][1]['top64'])} and {_pc(_STF['tiers'][1]['drafted'])}).",
        f"The chance reads the recruit index, the log industry rank and the industry rating past 95. Held out by class {_ASF['classes'][0]}-{str(_ASF['classes'][1])[2:]}: school-clustered t = {_ASF['E1']['t']:.2f}, {_ASF['E1']['won']} classes. The {_ASF['forwardClass']} class has {_ASF['forward']['new'][1]} of {_ASF['forward']['new'][0]} top-64.",
        f"Top-64 rate for the top 3 of a class: {_pc(_ASF['top3']['elite'])} with the industry terms, {_pc(_ASF['top3']['index'])} on the index alone and {_pc(_ASF['top3']['industry'])} on industry rank. Top 6: {_pc(_ASF['top6']['elite'])}, {_pc(_ASF['top6']['index'])}, {_pc(_ASF['top6']['industry'])}.",
-       f"CBB: FV {_STB['cuts'][4]}+, about {_STB['plusPer']} a class. Held out, {_pc(_ASB['tier']['hit'])} became NBA starters (2+ seasons) and {_pc(_ASB['tier']['fv55'])} reached FV 55+ (plain five-stars {_pc(_ASB['plain']['hit'])}).",
+       f"In CBB it is FV {_STB['cuts'][4]}+, about {_STB['plusPer']} a class. Held out, {_pc(_ASB['tier']['hit'])} became NBA starters (2+ seasons) and {_pc(_ASB['tier']['fv55'])} reached FV 55+ (plain five-stars {_pc(_ASB['plain']['hit'])}).",
        f"The CBB line was re-tested on the same even-odds rule. A line at FV {_ASB['rule']['line']:.1f} ({_ASB['rule']['perClass']:.1f} a class) hits {_pc(_ASB['rule']['hit'])}, but the recruits between the two lines hit {_pc(_ASB['between']['hit'])} and the six-tier R² falls from {_ASB['tierR2']['shipped']:.3f} to {_ASB['tierR2']['rule']:.3f}, so the line stays.",
        f"Position at the top failed in both: CFB quarterback and line flags t = {_ASF['E3']['t']:.2f}, CBB big and point guard flags t = {_ASB['B3']['t']:.2f}."],
       'Recruits tabs; recruit cards', ['CFB', 'CBB']),
@@ -539,11 +539,11 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
        f"CBB, one class at a time ({_CSB['classes'][0]}-{str(_CSB['classes'][1])[2:]}, n = {_CSB['n']:,}): discounting depth looks better (power x decay t = {_CSB['forms']['power x decay']['t']:.2f}, {_CSB['forms']['power x decay']['up']} of {_CSB['nClasses']} classes) and a depth point reads {_CSB['weights']['depth'][0]:.4f}. That is roster turnover: a deep freshman class follows a thin returning roster.",
        f"With returning and transfer value held fixed (first season, n = {_CSB['roster']['all']['n']:,}), a CBB top-end point is worth {_CSB['roster']['all']['top'][0]:.4f} (SE {_CSB['roster']['all']['top'][1]:.4f}) and a depth point {_CSB['roster']['all']['depth'][0]:.4f} (SE {_CSB['roster']['all']['depth'][1]:.4f}), difference t = {_CSB['roster']['all']['t_diff']:.2f}, and every discount loses: " + ', '.join(f"{k} t = {v['t']:.2f}" for k, v in _CSB['bend']['first']['roster controls']['forms'].items()) + '.',
        f"CBB rating bends with the class total (diminishing returns, t = {_CSB['bend']['roster']['t']:.2f}), which changes no class's order. CFB does not bend (t = {_CSF['bend']['roster']['t']:.2f}).",
-       f"The sum stays the class score in both sports, and top end and depth stay descriptive ranks. Lead: in NIL-era CFB seasons a top-end point is worth {_CSF['roster4']['nil']['weights']['top'][0]:.4f} and a depth point {_CSF['roster4']['nil']['weights']['depth'][0]:.4f} (t = {_CSF['roster4']['nil']['weights']['t_diff']:.2f}, n = {_CSF['roster4']['nil']['n']}); retest after the 2027 season.",
-       f"Second pass, same test. Another value basis does not beat the one in use: CFB FV if on the board t = {_CSF['round4']['value']['roster']['forms']['FV if on the board']['t']:.2f} and year-3 xFV t = {_CSF['round4']['value']['roster']['forms']['year-3 xFV']['t']:.2f}; CBB headline FV t = {_CSB['round4']['value']['roster']['forms']['headline FV']['t']:.2f} and Y1 FV t = {_CSB['round4']['value']['roster']['forms']['Y1 FV']['t']:.2f}. Blends fail too.",
+       f"The sum stays the class score in both sports, and top end and depth stay descriptive ranks. There is one lead, which is that in NIL-era CFB seasons a top-end point is worth {_CSF['roster4']['nil']['weights']['top'][0]:.4f} and a depth point {_CSF['roster4']['nil']['weights']['depth'][0]:.4f} (t = {_CSF['roster4']['nil']['weights']['t_diff']:.2f}, n = {_CSF['roster4']['nil']['n']}), and it gets a retest after the 2027 season.",
+       f"A second pass ran the same test. Another value basis does not beat the one in use: CFB FV if on the board t = {_CSF['round4']['value']['roster']['forms']['FV if on the board']['t']:.2f} and year-3 xFV t = {_CSF['round4']['value']['roster']['forms']['year-3 xFV']['t']:.2f}; CBB headline FV t = {_CSB['round4']['value']['roster']['forms']['headline FV']['t']:.2f} and Y1 FV t = {_CSB['round4']['value']['roster']['forms']['Y1 FV']['t']:.2f}. Blends fail too.",
        f"Program development times the sum: CFB t = {_CSF['round4']['development']['forms']['sum x development']['t']:.2f}, CBB t = {_CSB['round4']['development']['forms']['sum x development']['t']:.2f}. Early and late commits weighted apart: t = {_CSF['round4']['timing']['forms']['early / late / undated']['t']:.2f} and {_CSB['round4']['timing']['forms']['early / late / undated']['t']:.2f}. CBB enrol rate of the three classes before: t = {_CSB['round4']['attrition']['forms']['sum x enrol rate']['t']:.2f}.",
        f"Incoming transfers next to the class, first season: CBB passes at t = {_CSB['round4']['portal']['forms']['class + transfers']['t']:.2f}, {_CSB['round4']['portal']['forms']['class + transfers']['up']} of {_CSB['round4']['portal']['folds']} classes (NIL era t = {_CSB['round4']['portal']['nil']['t']:.2f}). A unit of transfer value is worth {_CSB['round4']['portal']['coef'][1][0] / _CSB['round4']['portal']['coef'][0][0]:.1f} class points, and per standard deviation transfers move the rating {_CSB['round4']['portal']['coef'][1][0] * _CSB['round4']['portal']['sd'][1]:.2f} SD to the class's {_CSB['round4']['portal']['coef'][0][0] * _CSB['round4']['portal']['sd'][0]:.2f}. CFB incoming transfer production: t = {_CSF['round4']['portal']['forms']['class + transfers']['t']:.2f}.",
-       'That is a net class (high school commits plus transfers), not a change to the high school score. Not testable on stored history: positional need against the returning roster, decommit risk, per-recruit Transfer% and Ret%.',
+       'That is a net class (high school commits plus transfers), not a change to the high school score. Positional need against the returning roster, decommit risk, and per-recruit Transfer% and Ret% are not testable on stored history.',
        f"History points are the live model's by composite rating and level (CFB) or consensus rank (CBB); against the live class scores r = {_CSF['map']['r']:.3f} and {_CSB['map']['r']:.3f}."],
       'Recruits tabs: class rankings; class rankings GFX', ['CFB', 'CBB']),
     E('Badges (players)', 'Bronze to platinum trait medals next to the name, each on one stat, regressed by volume.',
@@ -563,7 +563,7 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
        "Calibration is the log of career points over draft-day points, over every listed player of a class. On one pooled fit it falls " + _ox(f"{-100 * _FC[k]['calib']['pooled']['trend'][0]:.1f}% a year (t = {_FC[k]['calib']['pooled']['trend'][1]:.2f}) in {L}" for k, L in (('cfb', 'CFB'), ('cbb', 'CBB'))) + "; fit by era it falls " + _ox(f"{-100 * _FC[k]['calib']['era']['trend'][0]:.1f}% (t = {_FC[k]['calib']['era']['trend'][1]:.2f})" for k in ('cfb', 'cbb')) + f". Hockey has one era and falls {-100 * _FC['hockey']['calib']['era']['trend'][0]:.1f}% a year (t = {_FC['hockey']['calib']['era']['trend'][1]:.2f}); its newer classes have had fewer seasons to reach a peak.",
        "The era check is the spread of overall ranks across the earliest, middle and latest third of the classes (Kruskal-Wallis H), against the 95% line of 10,000 era-blind shuffles: " + _ox(f"{L} H = {_FC[k]['gate']['adj']['h']:.2f} on a line of {_FC[k]['gate']['adj']['line']:.2f} (pooled fit {_FC[k]['gate']['raw']['h']:.2f})" for k, L in (('cfb', 'CFB'), ('cbb', 'CBB'), ('hockey', 'hockey'))) + ". " + ('All three pass' if all(_FC[k]['gate']['adj']['pass'] for k in ('cfb', 'cbb', 'hockey')) else 'Not all pass') + (', and so does what the classes became.' if all((_FC[k]['gate']['became'] or {}).get('pass') for k in ('cfb', 'cbb', 'hockey')) else '.'),
        "Became is the same sum on the careers, the class's 10 and 50 best outcomes whoever was graded where, once the class has one. Draft-day overall against became, classes with an outcome: r = " + _ox(f"{_FC[k]['corr']['all']:.2f} ({L}, {len(_FC[k]['mature'])} classes)" for k, L in (('cfb', 'CFB'), ('cbb', 'CBB'), ('hockey', 'hockey'))) + ". Classes under eight seasons from their draft are marked provisional. On the complete classes alone r = " + _ox(f"{_FC[k]['corr']['done']['r']:.2f} ({L}, {_FC[k]['corr']['done']['n']})" for k, L in (('cfb', 'CFB'), ('cbb', 'CBB'), ('hockey', 'hockey'))) + ", and with the draft year held fixed r = " + _ox(f"{_FC[k]['corr']['done']['partialYear']:.2f}" for k in ('cfb', 'cbb', 'hockey')) + ". Year held fixed means the partial r of draft-day and became over every class with an outcome.",
-       "Strongest on draft day: " + _ox(f"{L} {_FC[k]['classes'][0]['y']}" for k, L in (('cfb', 'CFB'), ('cbb', 'CBB'), ('hockey', 'hockey'))) + ". Strongest careers among the complete classes: " + _ox(f"{L} {min((c for c in _FC[k]['classes'] if 'oallR' in c and not c.get('prov')), key=lambda c: c['oallR'])['y']}" for k, L in (('cfb', 'CFB'), ('cbb', 'CBB'), ('hockey', 'hockey'))) + ". CFB covers QB, RB, WR, TE, EDGE, DT, and LB."],
+       "The strongest classes on draft day are " + _ox(f"{L} {_FC[k]['classes'][0]['y']}" for k, L in (('cfb', 'CFB'), ('cbb', 'CBB'), ('hockey', 'hockey'))) + ". The strongest careers among the complete classes are " + _ox(f"{L} {min((c for c in _FC[k]['classes'] if 'oallR' in c and not c.get('prov')), key=lambda c: c['oallR'])['y']}" for k, L in (('cfb', 'CFB'), ('cbb', 'CBB'), ('hockey', 'hockey'))) + ". CFB covers QB, RB, WR, TE, EDGE, DT, and LB."],
       'all-time FV > draft classes on CFB, CBB and hockey prospect pages', ['CFB', 'CBB', 'Hockey']),
 ]})
 
@@ -579,9 +579,9 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
       ['It compares across positions, and a below-average starter is below 0.'],
       'CFB WAR leaders tab', ['CFB', 'NFL']),
     E('XV', 'WAR with quality taken from the parts of the stat line that track winning.',
-      ['CFB: the PFN score plus position parts (QB cmp %, yds/att and INT rate, OL pressure rate, DT splash, CB yds/target).',
+      ['In college, quality is the PFN score plus position parts (QB cmp %, yds/att and INT rate, OL pressure rate, DT splash, CB yds/target).',
        'It is fit on 2024-25 team margin. Held out, team r is .88 compared to .86 for WAR quality, and win% r is .73 compared to .68.',
-       'NFL: the same idea, fit to team margin a game. On missed games it is t = 4.9, compared to 2.1 for AV WAR.',
+       'The NFL version is the same idea, fit to team margin a game. On missed games it is t = 4.9, compared to 2.1 for AV WAR.',
        'Next-season forecasts tie with WAR, so the projections and the game models stay on WAR.'],
       'CFB and NFL WAR leaders tabs (XV column)', ['CFB', 'NFL']),
     E('NFL WAR', 'Wins over replacement, .6 × AV WAR + .4 × XV, season to date.',
@@ -603,7 +603,7 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        f'A reported deal ({len(_ND)} on file, read from headlines every three hours and held back unless a national outlet or two outlets carry it) moves the player half way from the model\'s number to the report: his yNIL when the deal is for this season, his xNIL when it was reported in the last year. It also enters the price fit, so a position\'s price follows the reports between On3\'s repricings. On3 moved toward each of the three reports it trailed.',
        f'A budget list from an earlier season is carried forward at the market\'s growth ({(_NB["cfb"].get("growth", 1) - 1) * 100:.0f}% a year).',
        'It isn\'t fit to On3 valuations, since those only move +18% per 10 FV. zNIL growth is 20% of each coach score.',
-       'Checked against the College Sports Commission\'s pay percentiles by position, On3 valuations and reported deals.',
+       'I check it against the College Sports Commission\'s pay percentiles by position, On3 valuations, and reported deals.',
        'FCS players at an FBS-starter FV are priced at 40% of the FBS rate. CBB xNIL is minutes share × (BPM + 3) at the school\'s price.'],
       'CFB board, team talent, team builder, fv to xNIL charts; CBB recruits', ['CFB', 'CBB']),
     E('NIL agencies', 'Agencies ranked by tendency scores built from their clients, with the talent they represent.',
@@ -616,7 +616,7 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        'Recruits count toward talent (FV, ARK stars) only. Low-confidence rows count toward talent only.',
        f'On file now: {len(_AGY["cfb"]["clients"])} football and {len(_AGY["cbb"]["clients"])} basketball players and recruits, {len(_AGY["cfb"]["agencies"])} and {len(_AGY["cbb"]["agencies"])} agencies.'],
       'CFB and CBB agencies tabs, player and recruit cards', ['CFB', 'CBB']),
-    E('Season AV (college)', 'A college player\'s on-field value for a season: snap share × position weight × quality.',
+    E('Season AV (college)', 'A college player\'s on-field value for a season, which is snap share × position weight × quality.',
       ['Quality = Stat+ z + .5 badge z + .25 FV z. Team R² against 2026 SRS is .63, compared to .44 for summed FV value.',
        'It is used for the cost of college injuries and for team value. NFL value stays on AV at FV.'],
       'CFB team talent (Season AV), fv to war chart', ['CFB']),
@@ -656,13 +656,13 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
       'NBA contract value tab', ['NBA']),
     E('xAAV', 'The AAV a player would sign for as a free agent now, as a share of the cap from position, age and his last full season.',
       ['It is fit on real signings and held out a signing year at a time against the mean by position × age. The forms were pre-registered, and the live form is the lowest held-out MAE whose top end is calibrated (players priced at 7%+ of the cap signed for 85-115% of it). It models the square root of the cap share, smeared back, and is clipped to the league minimum and maximum.',
-       'NHL: 3,241 CapWages deals 2010-26 (standard, 35+ and two-way, no ELCs or extensions), on WAR, pWAR, 3Y, points and TOI a game, games and age, by F/D/G. MAE is .83% of the cap compared to 1.70 (t = -40, 17/17 seasons, forward 11/11). Points and TOI alone tie it (t = -1.4), so the market pays for points.',
-       'NFL: 12,192 OverTheCap veteran contracts 2014-26 (3+ years after the draft), on WAR the last two seasons, snaps, games and age, by position. MAE is .86% compared to 1.50 (t = -52, 13/13, forward 9/9). WAR adds over snaps alone (t = -18). The ceiling is the record 24.5% (Burrow 2023).',
-       'NBA: 1,334 Basketball-Reference offseason signings 2011-26 (free agent, multi-year or plain contracts, with next season\'s salary on the signing team), on XPM the last two seasons, VORX, minutes, points and minutes a game, games, age and years in the league. MAE is 2.60% compared to 5.04 (t = -19, 16/16, forward 11/11). XPM and VORX add over points and minutes alone (t = -6, 14/16). The max is 25/30/35% by years in the league, and the 2026-27 cap is $165M (projected).',
+       'The NHL version is fit on 3,241 CapWages deals 2010-26 (standard, 35+ and two-way, no ELCs or extensions), on WAR, pWAR, 3Y, points and TOI a game, games and age, by F/D/G. MAE is .83% of the cap compared to 1.70 (t = -40, 17/17 seasons, forward 11/11). Points and TOI alone tie it (t = -1.4), so the market pays for points.',
+       'The NFL version is fit on 12,192 OverTheCap veteran contracts 2014-26 (3+ years after the draft), on WAR the last two seasons, snaps, games and age, by position. MAE is .86% compared to 1.50 (t = -52, 13/13, forward 9/9). WAR adds over snaps alone (t = -18). The ceiling is the record 24.5% (Burrow 2023).',
+       'The NBA version is fit on 1,334 Basketball-Reference offseason signings 2011-26 (free agent, multi-year or plain contracts, with next season\'s salary on the signing team), on XPM the last two seasons, VORX, minutes, points and minutes a game, games, age and years in the league. MAE is 2.60% compared to 5.04 (t = -19, 16/16, forward 11/11). XPM and VORX add over points and minutes alone (t = -6, 14/16). The max is 25/30/35% by years in the league, and the 2026-27 cap is $165M (projected).',
        'Soccer isn\'t built. The only wage source I can reach is Salary Sport\'s estimates, with no signing dates, and xMV is the transfer-market equivalent.'],
       'NBA, NFL, NHL contract value tabs', ['NBA', 'NFL', 'NHL']),
     E('Payroll', 'Every contract on a pro team: its cap hit this season and the next four, with the team\'s total, space and dead money.',
-      ['NHL: CapWages team pages (cap hits by season, expiry status, clauses, LTIR, buyouts and buried cap). NBA: Basketball-Reference contract pages (salary by season, player, team and early-termination options, guaranteed money left), against the league\'s cap, tax line and aprons. NFL: OverTheCap through nflverse (cap number by season, contract years, value and guarantees). MLS: American Soccer Analysis (MLSPA guaranteed pay and base salary).',
+      ['The NHL comes from CapWages team pages (cap hits by season, expiry status, clauses, LTIR, buyouts and buried cap). The NBA comes from Basketball-Reference contract pages (salary by season, player, team and early-termination options, guaranteed money left), against the league\'s cap, tax line and aprons. The NFL comes from OverTheCap through nflverse (cap number by season, contract years, value and guarantees). MLS comes from American Soccer Analysis (MLSPA guaranteed pay and base salary).',
        'The NFL source has no dead money, so the NFL table shows the active contracts against the cap and no space. MLS releases carry no contract years. The big five clubs come from Salary Sport\'s basic-wage estimates (bonuses out, pounds shown in euros at its 1.2 rate), the one free source that allows it: Capology, FBref, Spotrac and PuckPedia refuse scripted requests. Its Inter total came to 3.5% over Calcio e Finanza\'s published gross figure, and its contract ends match Transfermarkt\'s month for 71-82% of players. They are estimates and carry no efficiency numbers.',
        'A tag marks a contract that ends this season, with its status in the hover (UFA, RFA, ERFA, or a player, team or early-termination option). NHL and MLS status comes from the source, NFL status is read from his seasons in the league (two or fewer ERFA, three RFA, more UFA), and the NBA source has no RFA flag.'],
       'NBA, NFL, NHL payrolls, cap space, contracts and free agents; soccer wages (club wages, player wages, MLS payrolls, MLS salaries)', ['NBA', 'NFL', 'NHL', 'Soccer']),
@@ -681,7 +681,7 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        'I tried a future score for the team: the age curve on every player times the share of players like him still on the team k seasons on, summed and mapped to win share over the next three seasons. It did not beat last season\'s record in any league: ' + _PBFUT + ' The timeline shows value under contract by season instead, the same age curve on the players signed for that season, and the window is the seasons that value ranks in the league\'s top ten. A team is now when this season is in the window, window when a later one is, rebuild when none is.' + _PBOVR,
        'Scenarios price next season four ways at this season\'s cap: the verdicts as called, every expiring deal re-signed at xAAV, every expiring deal let go, and only the keeps. Trade fits are the three teams with the biggest need at his position (value under contract next season against the league) that can take his cap hit; contenders rank first for players 29 and up and rebuilding teams for players 25 and under. The need heatmap is the same z by position for every team.',
        'Free agents show xYrs, the years the next deal should run, from age, xAAV as a share of the cap, the two multiplied (older players get shorter deals at the same price) and position, held out one signing year at a time against the mean by position and age band: ' + _PBTERM + ' The NHL uses its own xTerm. NBA restricted free agents are first-round picks finishing the fourth year of the rookie scale.',
-       'Picks: NHL from the CapWages team pages (every pick a team owns through 2030), NFL from the Wikipedia draft pages (each team\'s seven picks moved by every listed trade, 2027 and 2028, compensatory picks not yet known), NBA the 2027 own picks before trades from the season sims, because no free source I can reach lists NBA pick trades. A pick\'s value is what the slot has returned over the cheap years, a curve in the log of the slot, at the price of a win, minus the slot\'s rookie pay above the minimum. Held out one draft at a time against the mean of the pick\'s round: ' + _PBPICK,
+       'Picks come from the CapWages team pages for the NHL (every pick a team owns through 2030) and from the Wikipedia draft pages for the NFL (each team\'s seven picks moved by every listed trade, 2027 and 2028, compensatory picks not yet known), and for the NBA they are the 2027 own picks before trades from the season sims, because no free source I can reach lists NBA pick trades. A pick\'s value is what the slot has returned over the cheap years, a curve in the log of the slot, at the price of a win, minus the slot\'s rookie pay above the minimum. Held out one draft at a time against the mean of the pick\'s round: ' + _PBPICK,
        'MLS is not in it. Its free source has no contract years or ages, so there is no multi-year decision to make.'],
       'NBA, NFL, NHL team builder', ['NBA', 'NFL', 'NHL']),
     E('xXPM', 'Projected XPM this season, the board\'s projection for every player, freshmen and transfers included.',
@@ -697,17 +697,17 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        'Team totals equal GBPM\'s, and the gaps between teammates equal BPM\'s.',
        f'Team totals, 2007-08 to 2025-26: wins above bubble a game R² is {_CR["team"]["wab_g"]["h"]:.3f} compared to {_CR["team"]["wab_g"]["bpm"]:.3f} for BPM (t = {_CR["team"]["wab_g"]["vsBPM"]["t"]:.1f}, {_CR["team"]["wab_g"]["vsBPM"]["seasonsBetter"]}/19), and win% is {_CR["team"]["wp"]["h"]:.3f} compared to {_CR["team"]["wp"]["bpm"]:.3f} ({_CR["team"]["wp"]["vsBPM"]["seasonsBetter"]}/19). On adjusted margin, which is BPM\'s own anchor, it is {_CR["team"]["em"]["h"]:.4f} compared to {_CR["team"]["em"]["bpm"]:.4f}.',
        'The split inside the team is tested on who sat out: game margin, adjusted for opponent and site, minus the team\'s season mean, on the minutes-weighted rating of the players who played, with ratings from the other games.',
-       f'Against GBPM: all rotation players t = {_CR["sat"]["A"]["t"]} ({_CR["sat"]["A"]["seasonsBetter"]}/19), starters t = {_CR["sat"]["R1"]["t"]} ({_CR["sat"]["R1"]["seasonsBetter"]}/19), split halves t = {_CR["sat"]["R2b"]["t"]} ({_CR["sat"]["R2b"]["seasonsBetter"]}/19). Against BPM it is identical.',
+       f'Against GBPM, all rotation players are t = {_CR["sat"]["A"]["t"]} ({_CR["sat"]["A"]["seasonsBetter"]}/19), starters are t = {_CR["sat"]["R1"]["t"]} ({_CR["sat"]["R1"]["seasonsBetter"]}/19), and split halves are t = {_CR["sat"]["R2b"]["t"]} ({_CR["sat"]["R2b"]["seasonsBetter"]}/19). Against BPM it is identical.',
        f'Next season, which isn\'t its job, team R² is {_CR["next"]["h"]["teamR2"]:.3f}, GBPM {_CR["next"]["gbpm"]["teamR2"]:.3f} (t = {_CR["nextVsGBPM"]["t"]}) and BPM {_CR["next"]["bpm"]["teamR2"]:.3f}. pXPM is the projection.',
-       f'SD {_CR["sd"]["h"]:.2f} (BPM {_CR["sd"]["bpm"]:.2f}), r with BPM {_CR["rBPM"]:.3f}, mean gap {_CR["absBPM"]:.2f}.',
-       'Failed held out: O/D blends of BPM and GBPM, college box weights fit to who sat out, wins or capped-margin anchors, and GBPM moved toward raw net rating (a schedule artifact).',
+       f'Its SD is {_CR["sd"]["h"]:.2f} (BPM {_CR["sd"]["bpm"]:.2f}), its r with BPM is {_CR["rBPM"]:.3f}, and the mean gap between the two is {_CR["absBPM"]:.2f}.',
+       'O/D blends of BPM and GBPM, college box weights fit to who sat out, wins or capped-margin anchors, and GBPM moved toward raw net rating (a schedule artifact) all failed held out.',
        f'As a model input in place of BPM it failed held out: the ten award voter models (t = {min(v["t"] for v in _SW["awards"].values())} to {max(v["t"] for v in _SW["awards"].values())}), Transfer% (t = {_SW["market"]["rXPM for BPM"]["move_t"]}), Ret% (t = {_SW["declare"]["rXPM for BPM"]["t"]}) and the school development outcome (rolling gain {_SW["school_dev"]["BPM"]["bpm"]["rolling"]["mseGainPct"]:.2f}% on BPM, {_SW["school_dev"]["rXPM"]["bpm"]["rolling"]["mseGainPct"]:.2f}% on rXPM). Those stay on BPM. Award conviction and the stats shown beside the awards use XPM.']],
       'CBB board (XPM), VORX/XPM leaders, stats, portal, award conviction, all-time list', ['CBB']),
     E('pXPM (CBB)', 'Projected XPM next season on offense and defense, from three seasons of box lines plus team and recruit ratings.',
       [re.sub(r'(?<![\d.])0\.(\d)', r'.\1', _t) for _t in ['For each side: (K × mean of sub-200-minute players + minutes × BPM, with the last three seasons weighted 1 / w1 / w2) / (K + weighted minutes),',
        'then a fit on next-season BPM from that history, ln minutes, class, and twelve box rates z-scored within the season × minutes / (minutes + 200)',
        '(steal, block, OREB, DREB, assist, turnover, FT rate, 3PA/100, rim share, usage, TS, height), with a ridge of 10 on the rates.',
-       f'O: w .35 / .2, K 200. D: w .6 / .4, K 100. Fit on next-season minutes, 2008-09 to 2025-26 pairs (in the research form below, D took 25% GBPM).',
+       f'Offense uses w .35 / .2 and K 200, and defense w .6 / .4 and K 100. It is fit on next-season minutes, 2008-09 to 2025-26 pairs (in the research form below, D took 25% GBPM).',
        f'Walk-forward 2012-13 to 2025-26: next-season team adjEM R² is {_CX["pxpm"]["teamR2"]:.3f} compared to {_CX["pxpm"]["bpm"]["teamR2"]:.3f} for BPM ({_CX["pxpm"]["vsBPM"]["pairsBetter"]}/14, t = {_CX["pxpm"]["vsBPM"]["t"]:.1f}). Player r is {_CX["pxpm"]["playerR"]:.3f} compared to {_CX["pxpm"]["bpm"]["playerR"]:.3f}, and RMSE {_CX["pxpm"]["playerRMSE"]:.2f} compared to {_CX["pxpm"]["bpm"]["playerRMSE"]:.2f}.',
        f'xXPM, the board\'s projection, takes the board form as an input next to recruiting and team context: for returners, team R² is {_XX["rXPM target + pXPM board"]["teamR2"]:.3f} and player r {_XX["rXPM target + pXPM board"]["playerR_vsBPM"]:.3f}.',
        f'In the roster prior, in place of last-season BPM, next-season team R² goes from {_CX["roster"]["teamR2"][0]:.3f} to {_CX["roster"]["teamR2"][1]:.3f} ({_CX["roster"]["pairsBetter"]}/14, t = {_CX["roster"]["t"]}). Game margin MAE goes from {_CX["game"]["tuneMae"][0]:.4f} to {_CX["game"]["tuneMae"][1]:.4f} in 2016-20 (t = {_CX["game"]["tuneT"]}) and from {_CX["game"]["heldMae"][0]:.4f} to {_CX["game"]["heldMae"][1]:.4f} in 2021-26 (t = {_CX["game"]["heldT"]}). xBPM fails there (t = {_CX["roster"]["xbpmSwap"]["t"]}).',
@@ -782,7 +782,7 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        'An average side totals about 26 GAR a season. 1Y / 3Y is fit on this line. Backup watch and the injury term of the game model grade on the earlier line (players under 900 minutes), in fit and live alike.',
        'PAR = GAR × points per goal of difference (.626).'],
       'Soccer player value, rookies, backup watch', ['Soccer']),
-    E('tGAR (soccer prospects)', 'Team-share goals above replacement: minutes / 90 × (club rating - replacement) / 11.',
+    E('tGAR (soccer prospects)', 'Team-share goals above replacement, which is minutes / 90 × (club rating - replacement) / 11.',
       ['Club rating is goals a match against an average big-five club. Replacement is -2.5, a bottom side in Scotland, Greece or Denmark.',
        'The outcome is the mean of the best three tGAR seasons at ages 22-26. It is a different scale from the senior GAR above, about 4-5× larger.'],
       'Soccer prospects board, first-year tab', ['Soccer']),
@@ -791,7 +791,7 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        'Held out R² runs from .68 in October to .78 in July. The gap to TM forecasts TM\'s next move (slope .23, 12/12 seasons).'],
       'Soccer player value, rookies', ['Soccer']),
     E('Elo / Elo+ (tennis)', 'Elo on every pro match since 1991 at every level, and Elo+ against players the same age.',
-      ['K = 250 / (matches + 5)^0.4, Slams ×1.1, starting at 1500. Elo+ = 100 + 25 per SD against same-age players with 20+ matches.'],
+      ['K is 250 / (matches + 5)^0.4, with Slams at ×1.1, and every player starts at 1500. Elo+ = 100 + 25 per SD against same-age players with 20+ matches.'],
       'Tennis prospects board, tennis ARK Ranking', ['Tennis']),
     E('RWA (CS2)', 'The round win % a Counter-Strike player adds per round, opponent-adjusted, where 0 is an average tier-1 starter.',
       ['The box part is the team\'s round share on its five players\' per-round stat lines (kills, deaths, assists, ADR, KAST, openings, trades,',
@@ -801,7 +801,7 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        'Opponents are credited ×1.0, with a half-life of 180 days and 25 rounds of shrink. Held out R² is .131, compared to .120 before and .108 for K-D.'],
       'Counter-Strike players, prospects, player model', ['CS2']),
     E('SPW+ / RPW+ / xHold / xBreak', 'Serve and return points won over an average top-100 player, opponent-adjusted.',
-      ['In percentage points, on hard court. xHold and xBreak are games held or broken against an average top-100 opponent, through the game chain.'],
+      ['Both are in percentage points on hard court. xHold and xBreak are games held or broken against an average top-100 opponent, through the game chain.'],
       'Tennis serve + return tabs', ['Tennis']),
     E('SV (NFL QBs)', 'SV (season value) is this season\'s points a game over a replacement QB (-0.12 EPA a play), opponent-adjusted. Proj is the game model\'s QB term.',
       ['SV takes each dropback and QB run, minus how much EPA a play the defense allowed over the league\'s (in its other games, shrunk with 300 plays): '
@@ -811,13 +811,13 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        % round(json.load(open(os.path.join(ROOT, 'data', 'nfl_games_fit.json')))['params']['qb_n0'])],
       'NFL QBs tab', ['NFL']),
     E('SV (NFL skill players, defenders)', 'SV (season value) is this season\'s points a game over replacement. Skill players are scored on EPA a run or target, and defenders on credited EPA on plays with negative EPA.',
-      ['Skill (RB, WR, TE): EPA minus the defense\'s EPA allowed on that play type over the league\'s (other games, shrunk 300 plays) for RB and WR, and minus the play\'s weather for RB. '
+      ['For skill players (RB, WR, TE) it is EPA minus the defense\'s EPA allowed on that play type over the league\'s (other games, shrunk 300 plays) for RB and WR, and minus the play\'s weather for RB. '
        'Replacement is the level of players past the starters (RB 48, WR 96, TE 48 by volume, 2016-25).',
        'Defenders (DL, LB, DB) split -(EPA minus the offense\'s rate over the league\'s; DL, DB) on a sack, INT, pass defensed, forced fumble, TFL, QB hit or a tackle on a failed play. Replacement is the credit a snap past the starters (DL 128, LB 80, DB 160) × snaps.',
        'An adjustment is kept only where split-half r rose (P >= .9): opponent for RB .199 to .217, WR .172 to .190, DL .308 to .315 and DB .147 to .149. TE and LB stay raw. Weather is used only for RB (.217 to .220).',
        'In place of WAR a game in the game model\'s injury term, it failed held out 2021-25 (MAE from 10.010 to 10.070, 0/5 seasons), so WAR stays.'],
       'NFL skill players + defenders tabs', ['NFL']),
-    E('SV (CFB QBs, skill players)', 'SV (season value) is this season\'s points a game over replacement from EPA a play (QB: dropbacks and runs; skill players: runs and targets), in FBS games.',
+    E('SV (CFB QBs, skill players)', 'SV (season value) is this season\'s points a game over replacement from EPA a play (dropbacks and runs for a QB, runs and targets for a skill player), in FBS games.',
       ['QB and RB are opponent-adjusted (the defense\'s EPA allowed on that play type over the league\'s, other games, shrunk 300 plays): split-half r goes from .360 to .403 for QB and from .179 to .199 for RB. '
        'WR and TE stay raw (P .84 / .88 on 2025-26, when target ids are complete). Weather (Open-Meteo at the stadium) added nothing.',
        'Replacement is the level of players past the starters by volume in 2025 (QB 134, RB 268, WR 402, TE 134).',
@@ -825,9 +825,9 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        'In the game model, the starter\'s adjusted season value scored the same as raw season EPA (t = +0.5), so the QB charge stays.'],
       'CFB QB SV + skill players tabs', ['CFB']),
     E('SVAR', 'SVAR is SV points over replacement for the season, in wins. It is shown next to WAR, and the models keep WAR.',
-      ['NFL: 36 points a win, the game model\'s points a win. All-time seasons are put on 17 games (1999-2020 × 17 / 16).',
-       'CFB: 53 points a win (FBS win % rises .0189 a point of margin a game over 12 games, from the cfb_war_backtest college fit).',
-       'All-time SV history: NFL from 1999 (defenders from 2013, with snap counts) and CFB from 2014 (cfbfastR play-by-play), with CFB WR/TE and RB targets from 2025 (target ids). Replacement moves with each season\'s league EPA a play, for era.',
+      ['In the NFL a win is 36 points, the game model\'s points a win. All-time seasons are put on 17 games (1999-2020 × 17 / 16).',
+       'In college a win is 53 points (FBS win % rises .0189 a point of margin a game over 12 games, from the cfb_war_backtest college fit).',
+       'The all-time SV history runs from 1999 in the NFL (defenders from 2013, with snap counts) and from 2014 in college (cfbfastR play-by-play), with college WR/TE and RB targets from 2025 (target ids). Replacement moves with each season\'s league EPA a play, for era.',
        'Every SV test in the game model failed against WAR (NFL QB MAE from 10.010 to 10.034, the NFL non-QB injury term 0/5 seasons, CFB QB = raw), so WAR stays the model input.'],
       'NFL QBs, skill players, defenders; CFB QB SV, skill players; rookie boards; all-time peak seasons', ['NFL', 'CFB']),
     E('SV / SVAR (soccer)', 'SV (season value) is this season\'s goals over replacement a 90, from this season alone. SVAR = SV × 90s, the season total in goals. It is shown next to GAR, and the models keep GAR.',
@@ -851,8 +851,8 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
                   'Rate = w × the frozen Understat rate + (1 - w) × the FotMob estimate, and the total is the rate × FotMob\'s minutes. w = a × min / (min + k) on his frozen minutes. '
                   'With three quarters of the matches seen, a is %.1f for GAR and %.1f for SV. With a quarter seen, %.1f and %.1f. A player Understat never saw gets the FotMob estimate.'
                   % (G['blend']['gar']['0.75'][0], G['blend']['sv']['0.75'][0], G['blend']['gar']['0.25'][0], G['blend']['sv']['0.25'][0]),
-                  'Test: Understat frozen at a quarter, half and three quarters of each season, scored on the full-season totals of %s player-seasons. Frozen at three quarters, RMSE of SVAR is %.2f for the frozen total, '
-                  '%.2f for the frozen rate on current minutes and %.2f for the blend (t %.1f, %d of %d seasons). GAR: %.2f, %.2f, %.2f (t %.1f).'
+                  'The test froze Understat at a quarter, half and three quarters of each season and scored on the full-season totals of %s player-seasons. Frozen at three quarters, RMSE of SVAR is %.2f for the frozen total, '
+                  '%.2f for the frozen rate on current minutes and %.2f for the blend (t %.1f, %d of %d seasons). For GAR the same three are %.2f, %.2f and %.2f (t %.1f).'
                   % (f"{q['n']:,}", q['rmse']['C0'], q['rmse']['C1'], q['rmse']['C3'], q['t_C3_vs_C1'], q['won_C3_vs_C1'], len(G['test']['seasons']),
                      h['rmse']['C0'], h['rmse']['C1'], h['rmse']['C3'], h['t_C3_vs_C1']),
                   'Frozen at a quarter, SVAR RMSE goes from %.2f to %.2f, and the top 150\'s rank correlation with the final order from %.2f to %.2f.'
@@ -865,14 +865,14 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
       ['YOE is return yards minus the mean return from the same spot (5-yard bins, this season). It uses yards instead of EPA, since EPA doesn\'t repeat.'],
       'special teams tab on NFL and CFB pages', ['NFL', 'CFB']),
     E('Development (school / coach)', 'The outcome per recruit over what his recruiting rating predicted, shrunk by sample.',
-      ['CFB: NFL FV per signee, with a school tau of .42 FV, rolling t = 5.3 (6/6). CBB NBA FV is null, and the college BPM change passes.',
-       'CBB head coach BPM over expected: split t = 5.1. Shown with +/- 1 SD.'],
+      ['In football the outcome is NFL FV per signee, with a school tau of .42 FV and a rolling t of 5.3 (6/6). In basketball NBA FV is null, and the college BPM change passes.',
+       'Basketball head coaches are scored on BPM over expected, with a split t of 5.1. Each score is shown with +/- 1 SD.'],
       'development tab on CFB and CBB pages', ['CFB', 'CBB']),
 ]})
 
 # ---------------------------------------------------------------- player odds & projections
 sections.append({'id': 'players', 'title': 'Player odds and projections', 'entries': [
-    E('Draft%', 'P(declares) × P(picked in the 2027 draft).',
+    E('Draft%', 'The chance a player declares for the 2027 draft times the chance he is picked in it.',
       ['Declare is a logit on ln xPick and age on draft day. Ranked underclassmen declare about 94% of the time, seniors about 69% and RS seniors 100%.',
        'Picked is a log-normal around the mock xPick, with an SD that narrows toward the draft (PFF dated boards, 2020-26).'],
       'CFB board, draft board', ['CFB']),
@@ -883,7 +883,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
        "A player gets one career and cannot spread the risk, so a sure yNIL counts for more than the same dollars spread over a few long careers. "
        f"The outcome spread is the pick spread times how far later earnings land from the fit at that pick, from the same drafts as the fit "
        f"(NBA: the {qn['drafts'][0]}-{str(qn['drafts'][1])[2:]} drafts, {qn['n']} picks and {qn['undrafted']} undrafted prospects). The hover keeps the edge on plain averages.",
-       f"Even: the top two are inside one standard error. Against declare that is yNIL's error (log error {f['sig']['cfb']:.2f} CFB, {f['sig']['cbb']:.2f} CBB against On3) and the age term's. "
+       f"Even means the top two are inside one standard error. Against declare that is yNIL's error (log error {f['sig']['cfb']:.2f} CFB, {f['sig']['cbb']:.2f} CBB against On3) and the age term's. "
        f"College against transfer it is the width of the reported school budgets (log {f['gap']['cfb']:.2f} CFB, {f['gap']['cbb']:.2f} CBB). "
        f"On the {k['drafts'][0]}-{str(k['drafts'][-1])[2:]} CFB boards {100 * q['even']['share']:.0f}% were Even, on the CBB boards {100 * n['check']['readings']['even']['share']:.0f}%.",
        f"Three readings against who went back, CFB ({q['n']} prospects, {100 * q['returned']:.0f}% returned) / CBB ({n['check']['readings']['n']}, {100 * n['check']['readings']['returned']:.0f}%). "
@@ -901,13 +901,13 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
         + " Only mid-major prospects had a market price above their own school's in that history, so the Transfer row is small.")(n['transfer'], n['transfer']['cost'], n['role']),
        "The college side holds his draft stock where it is, so going back costs a year and pays yNIL. A young player who develops can beat that, and one who gets hurt falls under it. "
        "Who went back is not a fair sample of either (the ones told they would go late stay), so their record is shown below and not used.",
-       f"NFL rookie deal: the 2026 slotted four-year totals, with the guaranteed share by pick from OverTheCap rookie deals and the rest counted at the odds he is still on a roster. "
-       f"Later earnings: every veteran contract of the {f['later']['drafts'][0]}-{str(f['later']['drafts'][1])[2:]} drafts ({f['later']['n']:,} picks) as a share of the cap, fit on pick, position and age. "
+       f"The NFL rookie deal is the 2026 slotted four-year totals, with the guaranteed share by pick from OverTheCap rookie deals and the rest counted at the odds he is still on a roster. "
+       f"Later earnings are every veteran contract of the {f['later']['drafts'][0]}-{str(f['later']['drafts'][1])[2:]} drafts ({f['later']['n']:,} picks) as a share of the cap, fit on pick, position and age. "
        f"A year older at the same pick is {f['later']['agePct']:.0f}% in later earnings (t = {f['later']['ageT']:.1f}). "
-       f"NBA: salary in seasons 1-4 by pick ({n['rookie']['drafts'][0]}-{str(n['rookie']['drafts'][1])[2:]} drafts, {n['rookie']['n']} college picks) and from season 5 on "
+       f"The NBA side is salary in seasons 1-4 by pick ({n['rookie']['drafts'][0]}-{str(n['rookie']['drafts'][1])[2:]} drafts, {n['rookie']['n']} college picks) and from season 5 on "
        f"({n['later']['drafts'][0]}-{str(n['later']['drafts'][1])[2:]}, {n['later']['n']} picks); a year older is {n['later']['agePct']:.0f}% (t = {n['later']['ageT']:.1f}). "
        f"Undrafted prospects on ESPN's final board made ${n['undrafted']['rookie']:.1f}M in seasons 1-4 and {100 * n['undrafted']['anyNba']:.0f}% drew an NBA salary.",
-       f"Pick spread, from players with no choice: {f['spread']['declare']['n']} redshirt seniors and grads on each draft's last PFF board before the January deadline "
+       f"The pick spread comes from players with no choice, {f['spread']['declare']['n']} redshirt seniors and grads on each draft's last PFF board before the January deadline "
        f"({f['spread']['drafts'][0]}-{str(f['spread']['drafts'][-1])[2:]}; {100 * f['spread']['declare']['undrafted']:.0f}% undrafted, sd {f['spread']['declare']['sd']:.2f} in ln pick) and "
        f"{n['spread']['declare']['n']} seniors on the No Ceilings midseason board ({n['spread']['drafts'][0]}-{str(n['spread']['drafts'][-1])[2:]}; "
        f"{100 * n['spread']['declare']['undrafted']:.0f}% undrafted, sd {n['spread']['declare']['sd']:.2f}). Early entrants who left went undrafted "
@@ -941,7 +941,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
        f"{100 * [x for x in _CD['stageB']['step']['bands'] if x['ranks'] == '31-60' and x['era'] == '2025-26'][0]['left']:.0f}% left, the model says "
        f"{100 * [x for x in _CD['stageB']['step']['bands'] if x['ranks'] == '31-60' and x['era'] == '2025-26'][0]['model']:.0f}% "
        f"({100 * [x for x in _CD['stageB']['step']['bands'] if x['ranks'] == '31-60' and x['era'] == '2025-26'][0]['before']:.0f}% before the step).",
-       *([f"CBB reported return: {n['cbb']['kinds']['return']['n']} players, {100 * n['cbb']['kinds']['return']['declared']:.0f}% left "
+       *([f"In CBB a reported return covers {n['cbb']['kinds']['return']['n']} players, and {100 * n['cbb']['kinds']['return']['declared']:.0f}% left "
           f"(the model said {100 * n['cbb']['kinds']['return']['model']:.0f}%), t = {n['cbb']['kinds']['return']['t']:.1f}, "
           f"{n['cbb']['kinds']['return']['cyclesWon']}/{n['cbb']['kinds']['return']['cycles']}. It {'passed' if n['cbb']['kinds']['return']['pass'] else 'failed'}."]
          if n.get('cbb', {}).get('kinds', {}).get('return', {}).get('n') else []),
@@ -971,7 +971,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
        f'Coach ties: in CBB the head coach\'s seasons at the school lower it (2025-26 held out t = {_CL["cbb"]["move"]["terms"]["T4 hc_ten"]["A"]["t"]}, log loss {_CMF["loglossRecal"]:.4f}, AUC {_CMF["auc"][1]:.3f}); in CFB the same term failed (t = {_CL["cfb"]["terms"]["T4 hc_ten"]["2024->25 fit, 2025->26 scored"]["t"]}).',
        f'A transfer who came with his head coach moved again {100 * _CL["cbb"]["move"]["rates"]["transfer in, came with coach"]["moved"]:.1f}% of the time in CBB against {100 * _CL["cbb"]["move"]["rates"]["transfer in, did not"]["moved"]:.1f}% for other transfers (n = {_CL["cbb"]["move"]["rates"]["transfer in, came with coach"]["n"]}), and {100 * _CL["cfb"]["rates"]["transfer in, came with head coach"]["transfer"]:.1f}% against {100 * _CL["cfb"]["rates"]["transfer in, did not"]["transfer"]:.1f}% in CFB (n = {_CL["cfb"]["rates"]["transfer in, came with head coach"]["n"]}). Too few to pass held out (t = {_CL["cbb"]["move"]["terms"]["T1 came_with"]["A"]["t"]} CBB, {_CL["cfb"]["terms"]["T1 came_with"]["2024->25 fit, 2025->26 scored"]["t"]} CFB). Seasons under the coach, players he inherited and a coach leaving x the tie failed in both sports too.'],
       'CFB board, portal, team builder; CBB portal', ['CFB', 'CBB']),
-    E('team builder', 'Each program\'s next season: who comes back, who leaves, the class, the signings the budget buys, and what the team projects to be.',
+    E('team builder', 'Each program\'s next season, with who comes back, who leaves, the class, the signings the budget buys, and what the team projects to be.',
       ['Returners count at their chance to be back (Ret%, Transfer%, the draft), the class at its chance to be on the field, signings at Transfer% x landing odds. Money is the school\'s NIL budget (its roster yNIL, which shares the reported budget) as a soft limit.',
        f'Football strength is Elo from the plan\'s college WAR, fit on this season\'s Elo across FBS (R2 = {_TBX["cfb"].get("r2", 0):.2f}, n = {_TBX["cfb"].get("n", 0)}). Basketball strength is the ARK rating of the plan\'s rotation.',
        f'xW is wins over a conference schedule at every team\'s projected strength: {_TBX["cfb"].get("games", 12)} games in football, {_TBX["cbb"].get("games", 31)} in basketball. Wins over replacement are xW less a 10th-percentile team on the same schedule, and NIL $ a win is next season\'s spend over those wins.',
@@ -990,7 +990,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
        'then what the 2009-16 arrivals with that season and class became (Poisson index + monotone map, out-of-fold deviance t = 2.8).'],
       'CBB board (D-II / D-III filter)', ['CBB']),
     E('Dec%', 'The chance a college player leaves school for this NBA draft.',
-      ['Recruit rank, minutes-shrunk BPM, class and era, plus the midseason board rank. Seniors and internationals are 100%.'],
+      ['It reads recruit rank, minutes-shrunk BPM, class and era, with the midseason board rank on top. Seniors and internationals are 100%.'],
       'CBB mocks', ['CBB']),
     E('P20 / P50 / P80 projections', 'The 20th, 50th and 80th percentile of WAR, VORX and stats, for the full season and the rest of the season.',
       ['Rest of season = rate × exposure (minutes, TOI, snaps), where the rate is a Marcel 1 / .7 / .5 with a fitted shrink.',
@@ -1021,19 +1021,19 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
       ['Workload is USG (NBA, CBB), TOI split EV/PP (NHL), shot involvement SI% (soccer) and target or touch share (NFL).',
        'Next-season efficiency on this season\'s, shrunk for sample, plus workload change × context blocks, in a ridge held out by season.',
        'A workload change alone doesn\'t drop efficiency on average, which is selection: players earn the work.',
-       'NBA: the shot profile sets the slope (high-2P% finishers lose the most). CBB: shot profile, role, frame, level and low-usage rates.',
-       'NHL: EV P/60 rises with minutes (instrumented, 0.14 a minute). Soccer: role. NFL RB: -0.23 Y/OPP per 10 share points.',
+       'In the NBA the shot profile sets the slope (high-2P% finishers lose the most), and CBB uses the shot profile, role, frame, level and low-usage rates.',
+       'In the NHL EV P/60 rises with minutes (instrumented, 0.14 a minute), in soccer the context is role, and an NFL RB loses 0.23 Y/OPP per 10 share points.',
        'Tiers past the 99th percentile of observed jumps are beyond the data. CFB has no tiers, since every test failed.',
        'CEIL is an 80th percentile season one tier up (NBA/CBB usage +5, NHL TOI +3, soccer SI% +10), on role seasons: mean + q × spread.',
-       'CEIL scales: NBA XPM, CBB BPM, NHL shrunk WAR/1k, soccer shrunk GAR/90. Workload change × context passes in all four.',
-       'CEIL held-out t (pinball .80): NBA 3.9, CBB 6.1, NHL 6.0, soccer 9.3. Coverage is 79-80% of workload-up seasons.'],
+       'CEIL is on XPM in the NBA, BPM in CBB, shrunk WAR/1k in the NHL and shrunk GAR/90 in soccer. Workload change × context passes in all four.',
+       'Held out on pinball loss at .80, CEIL has t = 3.9 in the NBA, 6.1 in CBB, 6.0 in the NHL and 9.3 in soccer. Coverage is 79-80% of workload-up seasons.'],
       'next up tab', ['NBA', 'CBB', 'NHL', 'Soccer', 'NFL']),
     E('Backup watch / xGap', 'Second and third-string players who grade above a starter.',
       ['Gap = backup value - starter value (WAA and BPM with pXPM in college; WAR, pXPM, HPM or GAR in the pros).',
        'They are ranked by xGap, the gap projected over two seasons with the age (or class) gap added. Held out t = -3.0 to -15.6.',
-       'NFL xGap projects from the pXP/60 gap on its own fit of 2,457 pairs: held out squared error .0429 to .0375, t 5.1, 5 of 5.',
+       'NFL xGap projects from the pXP/60 gap on its own fit of 2,457 pairs, where held-out squared error goes from .0429 to .0375 (t = 5.1, 5 of 5).',
        'NHL adds the Marcel GAR a 60 gap (t -2.4, 9 of 10) and soccer the p/90 gap (t -5.9, 7 of 7) beside the grade gap.',
-       'NBA grades are pXPM: next season XPM error 1.301 to 1.185, t 13, 15 of 15. With pXPM already aged, its age term drops out.'],
+       'NBA grades are pXPM, which takes next-season XPM error from 1.301 to 1.185 (t = 13, 15 of 15). With pXPM already aged, its age term drops out.'],
       'backup watch tab on every sport page', ['CFB', 'CBB', 'NFL', 'NBA', 'NHL', 'Soccer']),
     E('Comps', 'The nearest historical profiles, shown in the player dropdown.',
       ['CFB uses the nearest 2014-22 profiles. Hockey stage 3-4 comps also feed FV (they passed held out). Everywhere else they are display only.'],
@@ -1056,22 +1056,22 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
        'In CBB 2016-26, ARK picks the winner 77.3% of the time compared to 76.8% for the AP poll, and 77.1% compared to 76.7% for the Coaches poll.'],
       'ARK Ranking tab on every sport page; ARKRANKING page', ['CFB', 'NFL', 'CBB', 'NBA', 'NHL', 'Soccer', 'Tennis', 'CS2']),
     E('CFB rating', 'Points against an average FBS team on a neutral field.',
-      ['Elo (with a preseason prior from last season, SP+, 247 talent, returning production and transfers) + opponent-adjusted EPA/play.',
-       'Plus home, rest, travel, altitude, FCS (and the FCS side\'s own margin rating), special teams, P4 tier, 4th-down aggressiveness, returning production',
+      ['The rating is Elo (with a preseason prior from last season, SP+, 247 talent, returning production and transfers) + opponent-adjusted EPA/play.',
+       'The game model adds home, rest, travel, altitude, FCS (and the FCS side\'s own margin rating), special teams, P4 tier, 4th-down aggressiveness, returning production',
        'and game control. The sim\'s win sd is 14.2. Current injuries are charged (Inj), and Full is the team at full strength.'],
       'CFB ARK Ranking, games, season odds', ['CFB']),
     E('NFL rating', 'Expected margin against an average team on a neutral field, with this week\'s QB and injuries.',
-      ['Fitted terms: Elo, starting QB, rest, home, injuries, a market rating from earlier closes, and the return game.',
+      ['The fitted terms are Elo, starting QB, rest, home, injuries, a market rating from earlier closes, and the return game.',
        'Injury cost = WAR a game × 36 points a win × P(miss), where questionable is .25 and doubtful is .98.'],
       'NFL ARK Ranking, games, season odds', ['NFL']),
     E('CBB rating', 'Expected margin against an average D-I team on a neutral floor.',
-      ['Fitted terms: adjusted efficiency × possessions, Elo, home, game control, conference home game, injuries,',
+      ['The fitted terms are adjusted efficiency × possessions, Elo, home, game control, conference home game, injuries,',
        'home × attendance, ESPN BPI, form and the preseason injury report. The preseason prior comes from returning minutes, transfers and top-5 FV.',
        '50% of three-point luck is taken out.',
        'Market disagreement is each team\'s running gap between its earlier closes and the model (.2 a game, 0 at the start of the season), for spreads and totals. On lined games 2021-26, margin MAE goes from 9.057 to 9.009 (the close is 8.986) and totals from 13.401 to 13.366.'],
       'CBB ARK Ranking, games, season odds, tournament odds', ['CBB']),
     E('NBA rating', 'Expected margin against an average team on a neutral floor, with the current roster and today\'s injury report.',
-      ['Fitted terms: Elo, net rating, market rating, home, lineup value (XPM × minutes × chance to play), playoff Elo and rest.',
+      ['The fitted terms are Elo, net rating, market rating, home, lineup value (XPM × minutes × chance to play), playoff Elo and rest.',
        '25% of three-point luck is taken out. The Proj column (rest-of-season VORX) is display only.'],
       'NBA ARK Ranking, games, season odds', ['NBA']),
     E('NHL rating', 'Win chance from a logistic on Elo, an expected-goals rating, back-to-backs, home and lineup value.',
@@ -1107,10 +1107,10 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
       'season odds tab on every team sport; ARKRANKING', ['CFB', 'NFL', 'CBB', 'NBA', 'NHL', 'Soccer']),
     E('CFP odds', 'A committee model plus the bracket for the 12-team playoff.',
       ['A Plackett-Luce fit on the CFP releases 2017-25: losses, wins, rating, wins above bubble and P4. Held out field log loss is .029, compared to .090.',
-       'Committee memory: final score = c × model + a × (26 - CFP rank) / 25 + d × wins above bubble since the release, with a, c and d by weeks to Selection Sunday.',
+       'The committee also remembers its last ranking, so the final score = c × model + a × (26 - CFP rank) / 25 + d × wins above bubble since the release, with a, c and d by weeks to Selection Sunday.',
        f"Fit 2017-21 and held 2022-25 ({_CFPMR['pairs']} releases), final-ranking log lik goes from {_CFPMR['old']:.1f} to {_CFPMR['new']:.1f} (t = {_CFPMR['tVsOld']:.1f}), "
        f"and seed log loss from {_CFPMS['seedLL']['old']:.3f} to {_CFPMS['seedLL']['new']:.3f} (t = {_CFPMS['tSeedLL']:.1f}).",
-       '2026 rules: the P4 champions are in, plus the best-ranked G6 team whether or not it won its conference, and Notre Dame if it is in the top 12. Seeds go straight by the ranking and the top 4 get byes. A title game on the schedule is played as listed.'],
+       'Under the 2026 rules the P4 champions are in, plus the best-ranked G6 team whether or not it won its conference, and Notre Dame if it is in the top 12. Seeds go straight by the ranking and the top 4 get byes. A title game on the schedule is played as listed.'],
       'CFB season odds (Bye, Semis, Natl title), bracket', ['CFB']),
     E('NCAA tournament odds', 'Committee and bracket sims for bids, seeds and rounds.',
       ['The committee is fit on the 2015-26 fields from rating and wins above bubble (the 45th team), and gets 91% of at-large picks.',
@@ -1160,7 +1160,7 @@ sections.append({'id': 'games', 'title': 'Game models and predictions', 'entries
        'The chance at the bet line is the market mid there (from both asks) plus the calibrated chance edge, with the gap measured from the market\'s fair line.',
        'The NBA backtest edge is also ×.5, since the history saw tip-time injury news that the open did not.'],
       'Predictions picks backtest', ['CFB', 'NFL', 'CBB', 'NBA', 'Tennis']),
-    E('Kelly %', "The stake as a % of bankroll: Kelly on the calibrated edge × the book's live realization, compounding.",
+    E('Kelly %', "The stake as a % of bankroll, which is Kelly on the calibrated edge × the book's live realization, and it compounds.",
       ['It was formerly Dengler Units (DU), where 1 DU = 1% of bankroll. A pick qualifies where its edge at the price is above 0.',
        'The cap is 5% a bet (tennis 2%). A joint slate Kelly gave the same growth as per-pick (rho about 0).',
        'Walk-forward, 1× Kelly had the most log growth at the backtest edge and at half of it.',
@@ -1169,15 +1169,15 @@ sections.append({'id': 'games', 'title': 'Game models and predictions', 'entries
        'NBA from +0.81% to +1.05%).'],
       'Predictions picks, game table, paper book', ['CFB', 'NFL', 'CBB', 'NBA', 'Tennis']),
     E('Live vs the market', 'Every flagged pick, live and paper, judged out of sample.',
-      ['Close value and ROI with 95% ranges clustered by game day, and a one-sided p on G - 1 df.',
-       'Holm across the books (the unit that goes live or paper) and across rules with 8+ game days, family-wise .05.',
+      ['Close value and ROI come with 95% ranges clustered by game day, and a one-sided p on G - 1 df.',
+       'Holm is applied across the books (the unit that goes live or paper) and across rules with 8+ game days, at a family-wise .05.',
        "Win - chance is the win rate minus the stake's chance. Brier skill is against the close's chance at the pick's price.",
        'The venue is Novig, or Polymarket US after its taker fee (.095 p(1 - p)) when it pays more at the same line.',
        "Polymarket's flag-time price failed its pre-registered test as a signal (143 matched picks: slope t = .47). "
        'The filter kept worse picks, and it was a noisier forecast of the close than the posted price.'],
       'Predictions picks backtest', ['CFB', 'NFL', 'CBB', 'NBA', 'Tennis']),
     E('Nightly cap', 'The open picks on one ET date, across all sports, are scaled to at most 40% of bankroll.',
-      ['Stake × min(1, 40 / total). Walk-forward, P(50% drawdown) is .12, compared to .27 uncapped at 1× edge.'],
+      ['The stake is multiplied by min(1, 40 / total). Walk-forward, P(50% drawdown) is .12, compared to .27 uncapped at 1× edge.'],
       'Predictions picks (capped stake)', ['CFB', 'NFL', 'CBB', 'NBA', 'Tennis']),
     E('Close / CLV / Worth at close', 'Every pick is judged by the closing line first and by ROI second.',
       ['The close is the last snapshot before the start. CLV is the points the line moved our way.',
@@ -1188,14 +1188,14 @@ sections.append({'id': 'games', 'title': 'Game models and predictions', 'entries
       ['The mirrored opens were home/away swaps (mostly 2025-26 CBB neutral sites), and they inflated the backtests.'],
       'All backtests', ['CFB', 'CBB', 'NBA']),
     E('Close predictor', 'It predicts the close from the open and the model gap (market softness b).',
-      ['close - open = b × (model - open) + controls. b: CFB spread .10, CFB total .22, CBB .10, NBA spread .24, total .42.',
+      ['close - open = b × (model - open) + controls. b is .10 on CFB spreads, .22 on CFB totals, .10 in CBB, .24 on NBA spreads, and .42 on NBA totals.',
        'The break-even gap is where a -110 bet at the open breaks even at the predicted close.'],
       'Predictions picks backtest (close predictor)', ['CFB', 'CBB', 'NBA']),
     E('Totals recentring', 'The model total minus the mean gap between model and line over the slate and the season\'s last 100 games.',
-      ['It keeps the totals picks from being a bet on the league\'s scoring level. Used in CFB, NBA and CBB.'],
+      ['It keeps the totals picks from being a bet on the league\'s scoring level. It is used in CFB, NBA and CBB.'],
       'Predictions picks', ['CFB', 'CBB', 'NBA']),
     E('Paper book', 'The posted picks, graded at the posted line, price and Kelly %, compounding.',
-      ['It is identical to the picks tab, and it was reset on Oct 28 2026. No real money.'],
+      ['It is identical to the picks tab, and it was reset on Oct 28 2026. There is no real money in it.'],
       'Predictions paper book tab', ['CFB', 'NFL', 'CBB', 'NBA', 'Tennis']),
     E('Rule monitor (CUSUM)', 'A live switch that stops a losing pick rule until it is refit.',
       ['A rule is judged after 50+ picks, by game day, with each day over 1 + (n - 1) rho (rho is the within-slate correlation of close value on held-out picks).',
@@ -1207,7 +1207,7 @@ sections.append({'id': 'games', 'title': 'Game models and predictions', 'entries
        'It takes about 250 (NBA totals) to 430 (CBB, CFB totals) bets to stop a rule with no edge.'],
       'Predictions picks backtest (new rules)', ['CFB', 'NFL', 'CBB', 'NBA', 'Tennis']),
     E('Growth / DD 25/50', 'Held-out log growth a season at the close, and the chance of a 25% or 50% fall from the peak.',
-      ['Resampled from the walk-forward picks. Full Kelly accepts a high drawdown risk over long seasons.'],
+      ['It is resampled from the walk-forward picks. Full Kelly accepts a high drawdown risk over long seasons.'],
       'Predictions picks backtest', ['CFB', 'NFL', 'CBB', 'NBA']),
     E('NFL props', 'One prop per player per game, at full Kelly on Novig prices, with the week scaled to a budget.',
       ['P(over) comes from the projection\'s shape by decile, shrunk .414. Held out 2025-26: 3,732 bets at 55.3%, t = 3.1 at -110.',
@@ -1215,13 +1215,13 @@ sections.append({'id': 'games', 'title': 'Game models and predictions', 'entries
       'Predictions NFL fantasy (props), picks', ['NFL']),
     E('Tennis picks', 'The model\'s side when it differs from the Novig no-vig price by 4+ points of win chance.',
       ['Calibrated chance = no-vig + .5 × k toward the model (k .25 logits). The cap is 2% a bet.',
-       'Tour-level main draws, tuned on 2025 and held out on 2026: 1,935 picks, +4.5% worth at close (t = 19).'],
+       'On tour-level main draws, tuned on 2025 and held out on 2026, 1,935 picks were worth +4.5% at the close (t = 19).'],
       'Predictions picks, game table', ['Tennis']),
     E('Moneyline board / flip', 'Every game whose model winner is priced -200 to +200, or is the market underdog (a flip).',
       ['It is display only, and it isn\'t a pick rule. The held-out flip record across all sports is +1.2%, t = .6.'],
       'Predictions picks tab', ['CFB', 'NFL', 'CBB', 'NBA', 'NHL']),
     E('Not picked', 'The markets that were tested and are off, because they did not beat the close.',
-      ['NHL (ML and totals), soccer (1X2, O/U 2.5, MLS, props), CS2 (no free closing odds) and NBA/NHL props.',
+      ['They are the NHL (ML and totals), soccer (1X2, O/U 2.5, MLS, props), CS2 (no free closing odds), and NBA and NHL props.',
        'Their game projections still show, and Kelly % reads off.'],
       'Predictions game table', ['NHL', 'Soccer', 'CS2', 'NBA']),
     E("Major Pick'Em (CS2)", "The Valve Major Pick'Em picks with the best chance at each coin tier.",
@@ -1252,7 +1252,7 @@ sections.append({'id': 'drafts', 'title': 'Drafts and mocks', 'entries': [
       ['Need comes from the whole NFL position room: rookie-deal draft capital or salary, cut for age and expiring deals.',
        'There are penalties for doubling up, a set QB and position runs. The QB premium at the top of the draft decays by pick.'],
       'CFB mocks (pick reports)', ['CFB']),
-    E('Trades', 'Projected trades: the NFL on Massey-Thaler pick values, and the NBA on a Trade% for each pick. Real traded picks come from Wikipedia.',
+    E('Trades', 'Projected trades run on Massey-Thaler pick values for the NFL and on a Trade% for each pick in the NBA. Real traded picks come from Wikipedia.',
       ['There are trades in every round (5, 7, 6, 5, 5, 2, 1 a round), and next-year picks are worth .48 of a mid-round pick.',
        'A solid tag is a traded pick, and a dashed tag is a projected trade.',
        f"NBA Trade% is the chance a pick changes hands on draft night, from ln pick, its square, round 2 and ln picks the holder has, "
@@ -1266,8 +1266,8 @@ sections.append({'id': 'drafts', 'title': 'Drafts and mocks', 'entries': [
       ['It is on the site table only. The GFX drops the chips.'],
       'Mock tables', ['CFB']),
     E('Mock sims', 'Simulated drafts give each prospect\'s pick range.',
-      ['CFB: Gumbel pick noise by round (.40 / .525 / .625), 200 sims. CBB: a June board shock with sd 1.05 / .90 / .40 by days left.',
-       'NBA lottery and NHL order: simulated standings × lottery odds, for P(#1).'],
+      ['The CFB mock adds Gumbel pick noise by round (.40 / .525 / .625) over 200 sims, and the CBB mock adds a June board shock with sd 1.05 / .90 / .40 by days left.',
+       'The NBA lottery and the NHL order come from simulated standings × lottery odds, which gives P(#1).'],
       'Mocks (Range, Sims), lottery tab', ['CFB', 'CBB', 'NBA', 'Hockey']),
     E('Draft order', 'The order comes from projected standings (NFL tiebreakers in full) and the current pick owners.',
       ['The NFL order uses the sim\'s expected slot, the NHL uses projected points and Tankathon owners, and the NBA uses lottery sims.'],
@@ -1522,6 +1522,9 @@ try:
     _adds = ld('research/library_adds.json')
 except OSError:
     _adds = {}
+for _f in sorted((pathlib.Path(ROOT) / 'research/library_adds').glob('*.json')):   # one file a glossary section
+    for _kk, _vv in json.loads(_f.read_text()).items():
+        _adds.setdefault(_kk, []).extend(_vv)
 _by = {e['term']: e for sec in sections for e in sec['entries']}
 for _r in _adds.get('replace', []):
     _by[_r['term']]['body'] = list(_r['body'])
@@ -1597,9 +1600,9 @@ for osec in _old.get('sections', []):
     sec['entries'] += [e for e in osec['entries'] if e['term'] not in _mine]
 # coach terms in the recruit model (scripts/research/coach_loyalty_nov27): one line on the carried ARK lean entry, rewritten each run
 _rl, _rb = _CL['recruits_cfb'], _CL['recruits_cbb']
-_cl_line = (f'Coach terms (CFB, classes 2022-26 held out): a school whose head coach is gone after the recruit\'s senior fall is picked less (t = {_rl["R4 late"]["t"]:.1f}, '
+_cl_line = (f'Coach terms were tested in CFB on classes 2022-26 held out, where a school whose head coach is gone after the recruit\'s senior fall is picked less (t = {_rl["R4 late"]["t"]:.1f}, '
             f'log loss {-_rl["base"]["ll"]:.3f} to {-_rl["R4 late"]["with"]["ll"]:.3f}). Head coach tenure passed alone (t = {_rl["R2 hc_ten"]["t"]:.1f}) but not in every class on top of that. '
-            f'Failed: a first-year coach (t = {_rl["R1 newhc"]["t"]:.1f}), a coach who came from a school on his list (t = {_rl["R3 hc_from_list"]["t"]:.1f}), and all four in CBB (t = {min(_rb[k]["t"] for k in ("R1 newhc", "R2 hc_ten", "R3 hc_from_list", "R4 late")):.1f} to {max(_rb[k]["t"] for k in ("R1 newhc", "R2 hc_ten", "R3 hc_from_list", "R4 late")):.1f}).')
+            f'A first-year coach failed (t = {_rl["R1 newhc"]["t"]:.1f}), and so did a coach who came from a school on his list (t = {_rl["R3 hc_from_list"]["t"]:.1f}) and all four in CBB (t = {min(_rb[k]["t"] for k in ("R1 newhc", "R2 hc_ten", "R3 hc_from_list", "R4 late")):.1f} to {max(_rb[k]["t"] for k in ("R1 newhc", "R2 hc_ten", "R3 hc_from_list", "R4 late")):.1f}).')
 for sec in sections:
     for e in sec['entries']:
         if e['term'] == 'ARK lean (recruit commitment)':

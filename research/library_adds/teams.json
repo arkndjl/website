@@ -1,0 +1,68 @@
+{
+ "add": [
+  {
+   "section": "teams",
+   "after": "Staff score / coach pay",
+   "entry": {
+    "term": "Leave% (coaching jobs)",
+    "short": "The chance a head coach is not in his job next season.",
+    "body": [
+     "It is a multinomial logit on every public school season with three outcomes: the same coach next season, the coach left for another head job, and the coach is out (fired, retired or gone to the NFL). Leave% is the last two added together.",
+     "The CFB inputs are last season's win%, win% against the program's own 10-year norm, his first and second year in the job, and win% at a G5 school. An input stays only if it lowers the test log loss.",
+     "It is fit on 2007-19 and tested out of time on the seasons after, then refit on every season for the live numbers. The hire model fills each job that opens. CBB has the same three outcomes with its own inputs."
+    ],
+    "where": "CFB and CBB coaching jobs tabs",
+    "sports": [
+     "CFB",
+     "CBB"
+    ]
+   }
+  },
+  {
+   "section": "teams",
+   "after": "All-time coaches",
+   "entry": {
+    "term": "WAx / cWAR (coaches)",
+    "short": "WAx is a coach's wins over what his program does under its other coaches, and cWAR is WAx over a replacement coach.",
+    "body": [
+     "WAx is each season's wins over the program's expectation on a standard season, G × [Phi(r/s) - Phi(e/s)], where r is the team's rating, e is the expectation and s is the decade's points-to-wins scale.",
+     "The expectation comes from the seasons of the program's other coaches within 15 years, shrunk 1 season toward the conference that year, so he isn't credited for the program he walked into.",
+     "cWAR adds the replacement level for every season he coached, which is the mean season of coaches with two or fewer seasons. Score adds titles to cWAR.",
+     "The Hall of Fame, mover and walk-forward tests are under All-time coaches."
+    ],
+    "where": "all-time coaches tab on the CFB, CBB, NFL, NBA and NHL pages",
+    "sports": [
+     "CFB",
+     "CBB",
+     "NFL",
+     "NBA",
+     "NHL"
+    ]
+   }
+  },
+  {
+   "section": "teams",
+   "after": "All-time teams and players",
+   "entry": {
+    "term": "Rtg+ / Off+ / Def+",
+    "short": "A team season's rating against its own league that season, where 100 is average and 25 points is one s.",
+    "body": [
+     "Rtg+ = 100 + 25 z, the Stat+ scale, where z = (rating - that season's league mean) / s. Off+ and Def+ are the same on the offense and defense ratings.",
+     "s is the upper semi-deviation × sqrt 2, pooled over the season and the two on either side. It equals the SD in a symmetric season, but a long bottom tail of weak teams doesn't stretch it.",
+     "I use it because scoring levels and the spread between the best and worst teams change by era, so raw ratings from different decades can't sit on one list. The raw rating is shown next to it.",
+     "Each sport's rating source and the era check are under All-time teams and players."
+    ],
+    "where": "all-time tab (teams, offenses, defenses) on the CFB, CBB, NFL, NBA, NHL and soccer pages; CS2 all-time teams",
+    "sports": [
+     "CFB",
+     "CBB",
+     "NFL",
+     "NBA",
+     "NHL",
+     "Soccer",
+     "CS2"
+    ]
+   }
+  }
+ ]
+}

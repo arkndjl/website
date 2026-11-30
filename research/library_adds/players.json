@@ -1,0 +1,23 @@
+{
+ "add": [
+  {
+   "section": "players",
+   "after": "Transfer% (Xfer%)",
+   "entry": {
+    "term": "Land% (transfer landing)",
+    "short": "The chance a player who transfers picks a given school, set against every other school that season.",
+    "body": [
+     "It is a conditional logit in which the school he picked is set against every other school that season. In CFB that is every FBS and FCS school, for the 2024 and 2025 transfers with a known hometown.",
+     "A CFB school's pull on him is the level step (where he comes from and where it is), its roster's recruiting talent and how that compares to his current school, his grade and his production, its record, the share of its players at his position who left, the miles from his hometown and a home-state school, his role when the move is a step down or up a level, a new head coach, and private schools. Players who go with their head coach are a separate share of the mixture.",
+     "CFB is tested out of time both ways (fit on 2024 moves and scored on 2025's, and back) and then refit on both. The CBB model is fit on 2022-24 moves and scored on 2025-26 moves, and its two hometown terms have their own entry.",
+     "The team builders count a signing at Transfer% × Land%."
+    ],
+    "where": "CFB team builder, CBB transfer watch and team builder",
+    "sports": [
+     "CFB",
+     "CBB"
+    ]
+   }
+  }
+ ]
+}
