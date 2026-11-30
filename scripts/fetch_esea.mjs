@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stakes as playoffStakes } from './esea_playoffs.mjs';
 import { PELO, PELO_DIV, FIVE_V, archiveGames, replayElo, teamHistory, fiveWeights, restrict, wmean } from './esea_five.mjs';
 import { teamFlag } from './team_flag.mjs';
 import { price, readLog, writeLog, merge as mergeLog, settle, advKey, isAdvanced, inSeason, pickSeason } from './esea_league_log.mjs';
@@ -1252,6 +1253,14 @@ function veto(pool, edge, weStart, fixedBans = []) {
 // Bo3 (playoffs): ban, ban, pick, pick, then bans until one map is left (the decider); minimax on the series
 // win chance with each map at its own win chance pm(m). Map 1 = the first pick, map 2 = the second, map 3 = decider.
 const series3 = (a, b, c) => a * b + (a * (1 - b) + (1 - a) * b) * c;
+// Series shrink (Noah's call, Nov 30 2026; scripts/research/esea_game_nov30/test_a2.py): compounding the map chance over a
+// Bo3 runs hot at the top (held Main series said at 80%+ won 79% of 70), so the series logit is scaled by c, the fit on
+// seasons 58-59 (data/esea_game_research.json temperature.bo3.c_now). The out-of-sample fits missed the gate in Main
+// (t -0.34; every division t -2.36): retest `esea_series_shrink`.
+const SERIES_T = (() => { try { const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'esea_game_research.json'), 'utf8')).temperature?.bo3?.c_now; return c > 0.2 && c <= 1 ? c : 1; } catch { return 1; } })();
+const seriesT = p => (p > 0 && p < 1 ? 1 / (1 + Math.exp(-SERIES_T * Math.log(p / (1 - p)))) : p);
+// the same shrink on a score split: wins and losses rescaled to the new series chance
+const scoreT = (sc, p) => { const q = seriesT(p), kw = p > 0 ? q / p : 1, kl = p < 1 ? (1 - q) / (1 - p) : 1; return { '2-0': sc['2-0'] * kw, '2-1': sc['2-1'] * kw, '1-2': sc['1-2'] * kl, '0-2': sc['0-2'] * kl }; };
 function veto3(pool, pm, weStart, fixedBans = []) {
   const n = pool.length, acts = [];
   for (let i = 0; i < n - 1; i++) acts.push({ act: i === 2 || i === 3 ? 'pick' : 'ban', by: (i % 2 === 0) === weStart ? 'us' : 'them' });
@@ -1592,9 +1601,10 @@ async function preview(nx) {
     const pmOf = m => (maps.find(x => x.map === m)?.p ?? Math.round(pAll * 100)) / 100;
     const orders = [veto3(pool, pmOf, true, fixedBans), veto3(pool, pmOf, false, fixedBans)];
     for (const o of orders) for (const x of o.maps) { const sp = spread(pmOf(x.map)); x.score = sp.score; x.fav = sp.line >= 0 ? 'us' : 'them'; }   // each map's projected score
+    for (const o of orders) { const ps = o.score['2-0'] + o.score['2-1']; o.score = scoreT(o.score, ps); o.p = seriesT(o.p); }   // the series shrink (SERIES_T)
     const avg = k => (orders[0].score[k] + orders[1].score[k]) / 2, sc = Object.fromEntries(['2-0', '2-1', '1-2', '0-2'].map(k => [k, Math.round(avg(k) * 100)]));
     const likely = Object.entries(sc).sort((x, y) => y[1] - x[1])[0][0];
-    ser = { bo: boN, p: (orders[0].p + orders[1].p) / 2, mapP: Math.round(pAll * 100), score: sc, likely, three: Math.round((avg('2-1') + avg('1-2')) * 100),
+    ser = { bo: boN, shrink: SERIES_T, p: (orders[0].p + orders[1].p) / 2, mapP: Math.round(pAll * 100), score: sc, likely, three: Math.round((avg('2-1') + avg('1-2')) * 100),
       maps: (avg('2-0') + avg('0-2')) * 2 + (avg('2-1') + avg('1-2')) * 3,
       orders: orders.map(o => ({ weStart: o.weStart, seq: o.seq, decider: o.decider, maps: o.maps, p: Math.round(o.p * 100) })) };
     ser.maps = Math.round(ser.maps * 100) / 100;
@@ -1982,8 +1992,8 @@ async function leagueLog() {
     const q = price(sides[0], sides[1], LEAGUE_W); if (!q) return null;
     const r2 = x => (x == null ? null : Math.round(x * 100) / 100);
     // a Bo3 (playoffs) is priced as the series: per-map p, maps independent, p^2 (3 - 2p)
-    const pS = m.bo >= 3 ? q.p * q.p * (3 - 2 * q.p) : q.p;
-    return { f1: sides[0].ws, f2: sides[1].ws, p: pS, ...(m.bo >= 3 ? { bo: m.bo, pMap: q.p } : {}), v: LEAGUE_V + (m.div === 'advanced' ? '/adv' : '') + (q.face ? '' : '/noelo'),
+    const pS = m.bo >= 3 ? seriesT(q.p * q.p * (3 - 2 * q.p)) : q.p;   // then the series shrink (SERIES_T)
+    return { f1: sides[0].ws, f2: sides[1].ws, p: pS, ...(m.bo >= 3 ? { bo: m.bo, pMap: q.p } : {}), v: LEAGUE_V + (m.bo >= 3 && SERIES_T < 1 ? `/st${SERIES_T}` : '') + (m.div === 'advanced' ? '/adv' : '') + (q.face ? '' : '/noelo'),
       in: { elo: sides.map(x => x.elo), tal: sides.map(x => x.tal), rwa: sides.map(x => r2(x.rwa)), known: sides.map(x => r2(x.known)), pelo: sides.map(x => (x.pelo == null ? null : Math.round(x.pelo))),
         lf: Math.round(q.lf * 1e4) / 1e4, rw: Math.round(q.rw * 1e5) / 1e5 } };
   };
@@ -2159,6 +2169,8 @@ function bracket() {
     const nOf = new Map([...slots.values()].map(m => [m.n, m])), seq = new Map(order.map(([g, r, k], i) => [lab(g, r, k), i]));
     odds = { title: Math.round(titles.n / N * 10000) / 10000, top4: Math.round(top[4] / N * 10000) / 10000, top2: Math.round(top[2] / N * 10000) / 10000, path: [...reach.entries()].map(([n, c]) => ({ n, p: Math.round(c / N * 1000) / 1000, g: nOf.get(n)?.g, r: nOf.get(n)?.r }))
       .filter(x => x.p >= 0.005).sort((a, b) => seq.get(a.n) - seq.get(b.n)) };
+    // playoff stakes (Noah, Nov 30): series wins each target takes from here, odds, the finish split (scripts/esea_playoffs.mjs)
+    try { const tiers_ = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cs.json'), 'utf8')).eseaRewards?.tiers || []; odds.po = playoffStakes([...slots.values()], TEAM_ID, pr, { N, tiers: tiers_ }); } catch (e) { console.log('playoff stakes:', e.message); }
     // rewards: the worst finish a slot's winner is sure of (its earliest possible exit afterwards), against the tiers in
     // data/cs.json eseaRewards (S59 move-up table: Main 1st-2nd -> Season Finals, 1st-4th -> Advanced). Shown only on the
     // slot where a tier is first locked in. Places count all 2*n1 slots, so byes never move a late-round finish.

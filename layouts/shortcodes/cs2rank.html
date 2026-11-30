@@ -20,14 +20,23 @@
     <th title="Valve Regional Standings: global rank and points ({{ .vrsDate }})">VRS</th>
     <th title="series won-lost, last 90 days">W-L</th>
     <th title="last ten series, oldest to newest">Form</th>
-    <th>Region</th>
+    <th title="prize money in Valve's ledger over the last 365 days (the ten largest winnings Valve lists for the roster); ESEA pays by placement and its amounts are not on file">Prize</th>
+    <th title="events won in the last 365 days: S-tier events for pro teams (bo3.gg), division playoff titles for ESEA fives">Titles</th>
+    <th title="Europe, North America, South America, Asia, Oceania: Valve's region split by the team's flag; an ESEA five by its league region">Region</th>
     <th title="the five players in the team's latest series">Roster</th>
     <th title="date of the latest series we have">Last</th>
   </tr></thead>
   <tbody>
-  {{- range first $top .teams }}
-  <tr>
-    <td class="cfb__rk">{{ .rk }}</td>{{ partial "rkmove.html" (dict "r" . "from" $mvFrom "fmt" "%+.1f pts" "mul" 100) }}
+  {{- $ew := site.Data.esea_world | default dict }}{{ $pro := $ew.pro | default dict }}{{ $me := "a6e9c61b-de50-47d4-9fc8-3f03a13c4d4a" }}
+  {{- $south := slice "br" "ar" "cl" "uy" "pe" "co" "py" "bo" "ec" "ve" }}{{ $oce := slice "au" "nz" }}{{ $north := slice "us" "ca" "mx" }}{{ $asia := slice "cn" "mn" "kr" "jp" "in" "id" "th" "vn" "my" "sg" "ph" "kz" "uz" "hk" "tw" "ae" "sa" "pk" }}
+  {{- /* one ladder (scripts/esea_world.py): ranked pro teams at their world rank and every active ESEA five */}}
+  {{- $rows := slice }}{{ $i := 0 }}
+  {{- range first $top .teams }}{{ if not .esea }}{{ $i = add $i 1 }}{{ $w := $i }}{{ with index $pro .k }}{{ $w = .w }}{{ end }}{{ $rows = $rows | append (dict "w" $w "p" .) }}{{ end }}{{ end }}
+  {{- range $id, $t := ($ew.teams | default dict) }}{{ if $t.on }}{{ $rows = $rows | append (dict "w" $t.w "e" $t "id" $id) }}{{ end }}{{ end }}
+  {{- range $r := sort $rows "w" }}
+  {{- with $r.p }}
+  <tr data-tk="{{ .k }}">
+    <td class="cfb__rk">{{ $r.w }}</td>{{ partial "rkmove.html" (dict "r" . "from" $mvFrom "fmt" "%+.1f pts" "mul" 100) }}
     <td class="cfb__name" data-v="{{ .n }}" style="white-space: nowrap">{{ with .fl }}{{ partial "px/flag.html" . }}{{ end }}{{ if .logo }}<img class="cs__logo" src="/img/cs2/{{ .k }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}<b>{{ .n }}</b>{{ with .esea }} <span class="lzd__tag" title="ESEA {{ . }}: placed by its five's ESEA results on the pro scale (no Valve or bo3.gg series); ARK and Elo read off the teams either side">ESEA</span>{{ end }}</td>
     <td class="cs__tier" data-v="{{ .tier | default 4 }}" data-filter="Tier {{ .tier | default 4 }}"><span class="cs__t cs__t--{{ .tier | default 4 }}">T{{ .tier | default 4 }}</span>{{ with .ev }} <span class="cfb__dim" title="share of series at S-tier events, last 180 days">{{ partial "num.html" (slice "%.0f" (mul (index . 0) 100)) }}%</span>{{ end }}</td>
     <td class="cfb__num" data-v="{{ .ark }}"><b>{{ partial "num.html" (slice "%.1f" (mul .ark 100)) }}</b></td>
@@ -39,12 +48,37 @@
     <td class="cfb__num" data-v="{{ with .vrk }}{{ . }}{{ end }}">{{ with .vrk }}#{{ . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}{{ with .vpts }} <span class="cfb__dim">{{ . }}</span>{{ end }}</td>
     <td class="cfb__num" data-v="{{ .w90 }}">{{ .w90 }}-{{ .l90 }}</td>
     <td class="cs__form">{{ range split .form "" }}<i class="cs__f cs__f--{{ lower . }}">{{ . }}</i>{{ end }}</td>
-    <td data-filter="{{ .rg | default "—" }}">{{ .rg | default "—" }}</td>
+    {{- $pz := 0 }}{{ $ti := 0 }}{{ with index $pro .k }}{{ $pz = .prize }}{{ $ti = .titles }}{{ end }}
+    <td class="cfb__num" data-v="{{ $pz }}">{{ if $pz }}${{ lang.FormatNumber 0 $pz }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
+    <td class="cfb__num" data-v="{{ $ti }}">{{ if $ti }}{{ $ti }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
+    {{- $rg := .rg | default "" }}{{ $fl := .fl | default "" }}{{ if not $rg }}{{ $rg = cond (in $north $fl) "Americas" (cond (in $south $fl) "Americas" (cond (in $asia $fl) "Asia" (cond (in $oce $fl) "Asia" "Europe"))) }}{{ end }}{{ if eq $rg "Americas" }}{{ $rg = cond (in $south (.fl | default "")) "South America" "North America" }}{{ else if and (eq $rg "Asia") (in $oce (.fl | default "")) }}{{ $rg = "Oceania" }}{{ end }}
+    <td data-filter="{{ $rg }}">{{ $rg }}</td>
     <td class="cfb__dim" style="white-space: nowrap">{{ delimit .ros ", " }}</td>
     <td class="cfb__num" data-v="{{ .last }}">{{ (time .last).Format "Jan 2" }}</td>
   </tr>
   {{- end }}
+  {{- with $r.e }}{{ $rg := cond (eq .rg "NA") "North America" (cond (eq .rg "EU") "Europe" .rg) }}
+  <tr data-tk="{{ $r.id }}"{{ if eq $r.id $me }} class="is-me"{{ end }}>
+    <td class="cfb__rk">{{ .w }}</td><td></td>
+    <td class="cfb__name" data-v="{{ .n }}" style="white-space: nowrap">{{ if eq $r.id $me }}<img class="cs__logo" src="/img/1nt/1nt-logo.webp" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}<b>{{ .n | default "?" }}</b> <span class="lzd__tag" title="ESEA {{ .d }}: placed by its five's ESEA results on the pro scale (no Valve or bo3.gg series)">ESEA {{ .d }}</span></td>
+    <td class="cs__tier" data-v="{{ .t }}" data-filter="Tier {{ .t }}"><span class="cs__t cs__t--{{ .t }}">T{{ .t }}</span></td>
+    <td class="cfb__num" data-v="0"><span class="cfb__dim">—</span></td>
+    <td class="cfb__num" data-v="0"><span class="cfb__dim">—</span></td>
+    <td class="cfb__num" data-v="-99"><span class="cfb__dim">—</span></td>
+    <td class="cfb__num" data-v="0"><span class="cfb__dim">—</span></td>
+    <td class="cfb__num" data-v="0"><span class="cfb__dim">—</span></td>
+    <td class="cfb__num" data-v=""><span class="cfb__dim">—</span></td>
+    <td class="cfb__num" data-v="-1"><span class="cfb__dim">—</span></td>
+    <td class="cs__form"></td>
+    <td class="cfb__num" data-v="0"><span class="cfb__dim">—</span></td>
+    <td class="cfb__num" data-v="{{ .titles | default 0 }}">{{ with .titles }}{{ . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
+    <td data-filter="{{ $rg }}">{{ $rg }}</td>
+    <td class="cfb__dim" style="white-space: nowrap">{{ delimit .ros ", " }}</td>
+    <td class="cfb__num" data-v="{{ .last }}">{{ (time .last).Format "Jan 2" }}</td>
+  </tr>
+  {{- end }}
+  {{- end }}
   </tbody>
 </table>
-{{- partial "wintable-close.html" (dict "fresh" "cs2" "rows" (len (first $top .teams)) "about" (printf "ARK = series win %% vs the average top-20 team; RWA = the five's round win %% added; Tier = event access by Elo. Ratings over %d pro series since %s (Valve's Regional Standings through %s, Liquipedia since): player Elo that follows players between teams and moves map by map on round share, a bo3.gg team map rating with a veto, region offsets, and Valve's VRS points, the blend fit on Aug 2024 - Jun 2025 and scored on the series since. Tiers follow event access: over the last 180 days, a logistic of the event's bo3.gg tier on team Elo gives the Elo where a team mostly plays S-tier events (Tier 1), S or A-tier (Tier 2) and B-tier or better (Tier 3); Tier 5 and 6 sit under NA ESEA Advanced's and NA ESEA Main's medians (ESEA results on the pro scale through players in both; EU's divisions rate above both). The ranking runs 300 deep: lower-tier bo3.gg matches count toward the 15-series rule; the grey figure is the team's own share of series at S-tier events." (int .nSeries) ((time .first).Format "Jan 2006") ((time .lastVrs).Format "Jan 2"))) -}}
+{{- partial "wintable-close.html" (dict "fresh" "cs2" "rows" (len $rows) "about" (printf "ARK = series win %% vs the average top-20 team; RWA = the five's round win %% added; Tier = event access by Elo. Ratings over %d pro series since %s (Valve's Regional Standings through %s, Liquipedia since): player Elo that follows players between teams and moves map by map on round share, a bo3.gg team map rating with a veto, region offsets, and Valve's VRS points, the blend fit on Aug 2024 - Jun 2025 and scored on the series since. Tiers follow event access: over the last 180 days, a logistic of the event's bo3.gg tier on team Elo gives the Elo where a team mostly plays S-tier events (Tier 1), S or A-tier (Tier 2) and B-tier or better (Tier 3); Tier 5 and 6 sit under NA ESEA Advanced's and NA ESEA Main's medians (ESEA results on the pro scale through players in both; EU's divisions rate above both). The ranking runs 300 deep: lower-tier bo3.gg matches count toward the 15-series rule; the grey figure is the team's own share of series at S-tier events." (int .nSeries) ((time .first).Format "Jan 2006") ((time .lastVrs).Format "Jan 2"))) -}}
 {{- end -}}

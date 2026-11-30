@@ -1,8 +1,9 @@
-{{- /* 1NT rank chart (world_rank.exe): world rank and North America rank by week on two inverted scales, season bands
+{{- /* 1NT rank chart (world_rank.exe): world rank and North America rank by week, a panel each on its own axis (best at the top), season bands
        (regular season, playoffs), and marked milestones with pixel icons (data/esea_world.json weekly, data/esea_milestones.json
        seasons). Drawn in the browser at the window's own pixel size so the pixels stay square on any screen. */ -}}
 {{- $w := . }}{{ $n := len $w.weekly }}{{ $a := index $w.weekly 0 }}{{ $z := $w.now }}
-{{- $pts := slice }}{{ range $w.weekly }}{{ $pts = $pts | append (dict "d" .d "w" .vrs "n" .nar "s" .season "div" .div) }}{{ end }}
+{{- /* the last week is still open: it carries today's ranks, so the end of each line is the rank shown everywhere else */ -}}
+{{- $pts := slice }}{{ range $i, $p := $w.weekly }}{{ if eq (add $i 1) $n }}{{ $pts = $pts | append (dict "d" .d "w" $z.vrs "n" ($z.nar | default .nar) "s" .season "div" .div) }}{{ else }}{{ $pts = $pts | append (dict "d" .d "w" .vrs "n" .nar "s" .season "div" .div) }}{{ end }}{{ end }}
 {{- $ss := slice }}{{ with site.Data.esea_milestones }}{{ range .seasons }}{{ $po := 0 }}{{ $ser := slice }}{{ with .playoffs }}{{ range .series }}{{ if not $po }}{{ $po = .at }}{{ end }}{{ $ser = $ser | append (dict "t" .at "r" .res "o" .opp) }}{{ end }}{{ end }}
 {{- $ss = $ss | append (dict "s" .season "div" .div "mv" (.move | default "") "a" .start "z" .end "po" $po "ser" $ser "cur" (.current | default false)) }}{{ end }}{{ end }}
 <div class="wrk" data-wrk='{{ dict "p" $pts "of" $z.of "naOf" ($z.narOf | default 0) "s" $ss | jsonify }}'>
@@ -18,6 +19,8 @@
     <li data-ic="up" title="the season 1NT started a division higher">promoted</li>
     <li data-ic="down" title="the season 1NT started a division lower">relegated</li>
     <li data-ic="star" title="the best weekly rank on each line">best rank</li>
+    <li data-sq="w" title="a playoff series 1NT won, under the week it was played"><i></i>series won</li>
+    <li data-sq="l" title="a playoff series 1NT lost, under the week it was played"><i></i>series lost</li>
   </ul>
 </div>
 {{- if not (page.Store.Get "wrk-js") }}{{ page.Store.Set "wrk-js" true }}
@@ -27,13 +30,14 @@
 .wrk__s b { font-size: 1.2em; } .wrk__s i { display: inline-block; width: 12px; height: 4px; margin: 0 6px 3px 0; vertical-align: middle; background: var(--wrk-w); }
 .wrk__s.is-n i { background: var(--wrk-n); }
 .wrk__r { margin-left: auto; font-size: .8em; opacity: .9; text-align: right; min-height: 1.5em; }
-.wrk__c { position: relative; width: 100%; height: 280px; touch-action: pan-y; }
+.wrk__c { position: relative; width: 100%; height: 380px; touch-action: pan-y; }
 .wrk__c svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.wrk__c text { font-family: inherit; font-size: 11px; fill: var(--foreground); }
+.wrk__c text { font-family: inherit; fill: var(--foreground); }
 .wrk__k { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .8em; }
 .wrk__k li { display: inline-flex; align-items: center; gap: 6px; } .wrk__k li::before { content: none !important; }
 .wrk__k svg { width: 14px; height: 14px; flex: none; }
-@media (max-width: 684px) { .wrk__c { height: 250px; } .wrk__r { margin-left: 0; flex-basis: 100%; text-align: left; min-height: 3em; } .wrk__c text { font-size: 10px; } }
+.wrk__k li[data-sq] i { width: 6px; height: 6px; margin: 0 4px; background: var(--wrk-n); } .wrk__k li[data-sq="l"] i { background: var(--wrk-down); }
+@media (max-width: 684px) { .wrk__c { height: 340px; } .wrk__r { margin-left: 0; flex-basis: 100%; text-align: left; min-height: 3em; } }
 </style>
 <script>
 (function () {
@@ -55,101 +59,103 @@
   function tip(e, s) { el("title", {}, e).textContent = s; }
   function day(d) { return typeof d === "number" ? d : Date.parse(d + "T12:00:00Z"); }
   function fmt(t, o) { return new Date(t).toLocaleDateString("en-US", o || { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }); }
-  function ticks(lo, hi, n) {
-    var raw = (hi - lo) / n, p = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(function (m) { return m * p; }).filter(function (s) { return s >= raw; })[0] || 10 * p, out = [];
-    for (var v = Math.ceil(lo / st) * st; v <= hi; v += st) out.push(Math.round(v));
-    return out;
-  }
-  function draw(box) {
-    var D = JSON.parse(box.getAttribute("data-wrk")), host = box.querySelector(".wrk__c"), out = box.querySelector(".wrk__r");
-    var W = Math.max(280, Math.round(host.clientWidth)), H = Math.round(host.clientHeight), small = W < 560;
-    var mL = small ? 34 : 40, mR = small ? 34 : 40, mT = 38, mB = 34, pw = W - mL - mR, ph = H - mT - mB;
+  function draw(box, host, W, H) {
+    var D = JSON.parse(box.getAttribute("data-wrk")), live = host === box.querySelector(".wrk__c"), out = live ? box.querySelector(".wrk__r") : null;
+    var small = W < 560, fs = small ? 10 : 11;
+    var mL = small ? 38 : 44, mR = small ? 40 : 46, mT = 54, mB = 34, gap = 24, pw = W - mL - mR;
     var P = D.p.map(function (r) { return { t: day(r.d), w: r.w, n: r.n, s: r.s, div: r.div }; });
     var t0 = P[0].t, t1 = P[P.length - 1].t;
     var X = function (t) { return Math.round(mL + (Math.min(t1, Math.max(t0, t)) - t0) / (t1 - t0) * pw); };
-    function scale(k) {
-      var v = P.map(function (p) { return p[k]; }).filter(function (x) { return x != null; }), lo = Math.min.apply(0, v), hi = Math.max.apply(0, v), pad = Math.max(4, (hi - lo) * .12);
-      lo -= pad; hi += pad;
-      return { lo: lo, hi: hi, y: function (x) { return Math.round(mT + (x - lo) / (hi - lo) * ph); }, best: Math.min.apply(0, v) };
+    var two = !!D.naOf && P.some(function (p) { return p.n != null; });
+    var phAll = H - mT - mB, ph1 = two ? Math.round((phAll - gap) / 2) : phAll;
+    // one panel a ladder, each on its own axis: the axis ends on round ranks, best at the top
+    function scale(k, top, ph, of, name, col) {
+      var v = P.map(function (p) { return p[k]; }).filter(function (x) { return x != null; }), mn = Math.min.apply(0, v), mx = Math.max.apply(0, v);
+      var raw = Math.max(4, mx - mn) / 4, p10 = Math.pow(10, Math.floor(Math.log10(raw))), st = (p10 >= 10 ? [1, 2, 2.5, 5, 10] : [1, 2, 5, 10]).map(function (m) { return m * p10; }).filter(function (q) { return q >= raw; })[0];
+      var lo = Math.floor(mn / st) * st, hi = Math.ceil(mx / st) * st, tk = [];
+      if (hi === lo) hi = lo + st;
+      for (var q = lo; q <= hi; q += st) tk.push(q);
+      return { k: k, top: top, ph: ph, of: of, name: name, col: col, tk: tk, best: mn, y: function (x) { return Math.round(top + (x - lo) / (hi - lo) * ph); } };
     }
-    var SW = scale("w"), SN = D.naOf ? scale("n") : null;
+    var SW = scale("w", mT, ph1, D.of, "world", "var(--wrk-w)"), SN = two ? scale("n", mT + ph1 + gap, phAll - ph1 - gap, D.naOf, "North America", "var(--wrk-n)") : null;
+    var PN = SN ? [SW, SN] : [SW], last = PN[PN.length - 1], bot = last.top + last.ph;
     host.textContent = "";
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, "shape-rendering": "crispEdges" }, host);
-    el("rect", { x: mL, y: mT, width: pw, height: ph, fill: "var(--win-dark)", opacity: .45 }, svg);
+    function text(x, y, s, a) { a = a || {}; a.x = x; a.y = y; a["font-size"] = a["font-size"] || fs; var e = el("text", a, svg); e.textContent = s; return e; }
+    PN.forEach(function (S) { el("rect", { x: mL, y: S.top, width: pw, height: S.ph, fill: "var(--win-dark)", opacity: .45 }, svg); });
     // season bands and their milestones
-    var marks = [];
+    var marks = [], labs = [];
     (D.s || []).slice().sort(function (a, b) { return a.a - b.a; }).forEach(function (s) {
       if (!s.a || (s.z || s.a) < t0) return;
       var end = s.cur ? t1 : (s.z || s.a), rs1 = s.po || end, xa = X(s.a), xb = X(rs1), xz = X(end);
       if (s.a >= t0 - 864e5 * 21 && xb > xa) {
-        var b = el("rect", { x: xa, y: mT, width: xb - xa, height: ph, fill: "var(--iris)", opacity: .34 }, svg);
-        tip(b, "S" + s.s + " " + s.div + " · regular season · " + fmt(s.a) + " to " + fmt(rs1));
-        var lab = "S" + s.s + (xb - xa > 150 ? " · " + s.div.toUpperCase() : "");
-        if (xb - xa > 24) el("text", { x: Math.round((xa + xb) / 2), y: mT + ph - 7, "text-anchor": "middle", opacity: .85 }, svg).textContent = lab;
+        PN.forEach(function (S) { tip(el("rect", { x: xa, y: S.top, width: xb - xa, height: S.ph, fill: "var(--iris)", opacity: .34 }, svg), "S" + s.s + " " + s.div + " · regular season · " + fmt(s.a) + " to " + fmt(rs1)); });
+        if (xb - xa > 18) labs.push([Math.round((xa + xb) / 2), "S" + s.s + (xb - xa > 150 ? " · " + s.div.toUpperCase() : "")]);
       }
-      if (s.po && xz > xb) {
-        var g = el("rect", { x: xb, y: mT, width: Math.max(3, xz - xb), height: ph, fill: "var(--wrk-cup)", opacity: .2 }, svg);
-        tip(g, "S" + s.s + " playoffs · " + fmt(s.po) + " to " + fmt(end));
-      }
+      if (s.po && xz > xb) PN.forEach(function (S) { tip(el("rect", { x: xb, y: S.top, width: Math.max(3, xz - xb), height: S.ph, fill: "var(--wrk-cup)", opacity: .2 }, svg), "S" + s.s + " playoffs · " + fmt(s.po) + " to " + fmt(end)); });
       if (s.a >= t0) marks.push({ t: s.a, k: "flag", s: "S" + s.s + " regular season starts · " + s.div + " · " + fmt(s.a) });
       if (s.mv && s.a >= t0) marks.push({ t: s.a, k: s.mv === "up" ? "up" : "down", s: "S" + s.s + " · " + (s.mv === "up" ? "promoted" : "relegated") + " to " + s.div, top: 1 });
       if (s.po && s.po >= t0) marks.push({ t: s.po, k: "cup", s: "S" + s.s + " playoffs start · " + fmt(s.po) });
       (s.ser || []).forEach(function (r) {
         if (r.t < t0) return;
-        var q = el("rect", { x: X(r.t) - 2, y: mT + ph + 3, width: 5, height: 5, fill: r.r === "W" ? "var(--wrk-n)" : "var(--wrk-down)" }, svg);
+        var q = el("rect", { x: X(r.t) - 2, y: bot + 3, width: 5, height: 5, fill: r.r === "W" ? "var(--wrk-n)" : "var(--wrk-down)" }, svg);
         tip(q, "S" + s.s + " playoff series · " + (r.r === "W" ? "beat " : "lost to ") + r.o + " · " + fmt(r.t));
       });
     });
-    // gridlines and both rank axes (best at the top)
-    ticks(SW.lo, SW.hi, 4).forEach(function (v) {
-      var y = SW.y(v);
-      for (var x = mL; x < mL + pw; x += 6) el("rect", { x: x, y: y, width: 2, height: 1, fill: "var(--foreground)", opacity: .22 }, svg);
-      el("text", { x: mL - 5, y: y + 4, "text-anchor": "end", style: "fill:var(--wrk-w)" }, svg).textContent = "#" + v;
-    });
-    if (SN) ticks(SN.lo, SN.hi, 4).forEach(function (v) {
-      var y = SN.y(v);
-      el("rect", { x: mL + pw, y: y, width: 3, height: 1, fill: "var(--wrk-n)" }, svg);
-      el("text", { x: mL + pw + 6, y: y + 4, style: "fill:var(--wrk-n)" }, svg).textContent = "#" + v;
+    labs.forEach(function (l) { text(l[0], bot - 6, l[1], { "text-anchor": "middle", opacity: .85 }); });
+    // each panel's gridlines and rank axis, in its line's colour
+    PN.forEach(function (S) {
+      S.tk.forEach(function (v) {
+        var y = S.y(v);
+        for (var x = mL; x < mL + pw; x += 6) el("rect", { x: x, y: y, width: 2, height: 1, fill: "var(--foreground)", opacity: .25 }, svg);
+        el("rect", { x: mL - 3, y: y, width: 3, height: 1, fill: S.col }, svg);
+        text(mL - 6, y + 4, "#" + v, { "text-anchor": "end", style: "fill:" + S.col });
+      });
+      el("rect", { x: mL - 1, y: S.top, width: 1, height: S.ph + 1, fill: S.col, opacity: .7 }, svg);
     });
     // months along the bottom
     var step = small ? 3 : 2, d = new Date(t0); d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1, 12));
     for (var i = 0; d.getTime() <= t1; i++, d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1, 12))) {
       var x = X(d.getTime());
-      el("rect", { x: x, y: mT + ph, width: 1, height: i % step ? 2 : 4, fill: "var(--foreground)", opacity: .6 }, svg);
-      if (i % step === 0 && x < mL + pw - 24) el("text", { x: x, y: H - 8, "text-anchor": "middle", opacity: .85 }, svg).textContent = fmt(d.getTime(), { month: "short", timeZone: "UTC" }) + (d.getUTCMonth() === 0 || i === 0 ? " '" + String(d.getUTCFullYear()).slice(2) : "");
+      el("rect", { x: x, y: bot, width: 1, height: i % step ? 2 : 4, fill: "var(--foreground)", opacity: .6 }, svg);
+      if (i % step === 0 && x < mL + pw - 24) text(x, H - 8, fmt(d.getTime(), { month: "short", timeZone: "UTC" }) + (d.getUTCMonth() === 0 || i === 0 ? " '" + String(d.getUTCFullYear()).slice(2) : ""), { "text-anchor": "middle", opacity: .85 });
     }
-    // milestone marks: a dotted column and a pixel icon above the plot (division moves on the upper row)
+    // milestone marks: a dotted column down every panel and a pixel icon above the plot (division moves on the upper row)
     marks.forEach(function (m) {
       var x = X(m.t), c = "var(" + COL[m.k] + ")";
-      for (var y = mT; y < mT + ph; y += 4) el("rect", { x: x, y: y, width: 1, height: 2, fill: c, opacity: .8 }, svg);
-      var ic = icon(svg, m.k, x - 7, m.top ? 2 : 20, 2);
+      PN.forEach(function (S) { for (var y = S.top; y < S.top + S.ph; y += 4) el("rect", { x: x, y: y, width: 1, height: 2, fill: c, opacity: .8 }, svg); });
+      var ic = icon(svg, m.k, x - 7, m.top ? 0 : 17, 2);
       tip(ic, m.s);
-      el("rect", { x: x - 9, y: m.top ? 0 : 18, width: 18, height: 18, fill: "transparent" }, ic);
+      el("rect", { x: x - 9, y: m.top ? 0 : 16, width: 18, height: 18, fill: "transparent" }, ic);
     });
-    // the two lines: 2 px steps
-    function line(k, S, col) {
-      var g = el("g", { fill: col }, svg), prev = null;
-      P.forEach(function (p, i) {
+    // the lines: 2 px steps, the rank today written at the end of each
+    PN.forEach(function (S) {
+      var k = S.k, g = el("g", { fill: S.col }, svg), prev = null, lp = null;
+      P.forEach(function (p) {
         if (p[k] == null) return;
         var x = X(p.t), y = S.y(p[k]);
         if (prev) {
           el("rect", { x: prev.x, y: prev.y - 1, width: x - prev.x, height: 2 }, g);
           el("rect", { x: x - 1, y: Math.min(prev.y, y) - 1, width: 2, height: Math.abs(y - prev.y) + 2 }, g);
         }
-        prev = { x: x, y: y };
+        prev = { x: x, y: y }; lp = p;
       });
-      if (prev) el("rect", { x: prev.x - 3, y: prev.y - 3, width: 6, height: 6 }, g);
+      if (prev) {
+        el("rect", { x: prev.x - 3, y: prev.y - 3, width: 6, height: 6 }, g);
+        text(mL + pw + 6, prev.y + 4, "#" + lp[k], { style: "fill:" + S.col, "font-size": fs + 2 });
+      }
       var b = P.filter(function (p) { return p[k] === S.best; })[0];
       if (b) {
-        var bx = X(b.t), by = S.y(b[k]), st = icon(svg, "star", bx - 7, k === "w" ? by - 18 : by + 5, 2, k === "w" ? "var(--wrk-star)" : col);
-        tip(st, "best " + (k === "w" ? "world" : "North America") + " rank · #" + b[k] + " · week of " + fmt(b.t));
+        var bx = X(b.t), by = S.y(b[k]), st = icon(svg, "star", bx - 7, by - 18 < S.top ? by + 5 : by - 18, 2);
+        tip(st, "best " + S.name + " rank · #" + b[k] + " · week of " + fmt(b.t));
       }
-    }
-    if (SN) line("n", SN, "var(--wrk-n)");
-    line("w", SW, "var(--wrk-w)");
+      // the panel's name on the strip above it
+      text(mL, S.top - 6, S.name.toUpperCase() + " · OF " + S.of, { style: "fill:" + S.col });
+    });
+    if (!live) return svg;
     // readout: hover or tap a week
     var cur = el("g", { visibility: "hidden" }, svg);
-    var cl = el("rect", { y: mT, width: 1, height: ph, fill: "var(--foreground)" }, cur), cw = el("rect", { width: 6, height: 6, fill: "var(--foreground)" }, cur), cn = el("rect", { width: 6, height: 6, fill: "var(--foreground)" }, cur);
+    var cl = el("rect", { y: mT, width: 1, height: bot - mT, fill: "var(--foreground)" }, cur), cw = el("rect", { width: 6, height: 6, fill: "var(--foreground)" }, cur), cn = el("rect", { width: 6, height: 6, fill: "var(--foreground)" }, cur);
     function phase(t) {
       var r = "";
       (D.s || []).forEach(function (s) { var end = s.cur ? t1 : s.z; if (t >= s.a - 864e5 * 3 && t <= end + 864e5 * 4) r = "S" + s.s + " " + s.div + (s.po && t >= s.po ? " · playoffs" : " · regular season"); });
@@ -169,12 +175,16 @@
     }
     svg.addEventListener("pointermove", at); svg.addEventListener("pointerdown", at);
     svg.addEventListener("pointerleave", function (ev) { if (ev.pointerType !== "mouse") return; cur.setAttribute("visibility", "hidden"); out.textContent = ""; });
+    return svg;
+  }
+  function keys(box) {
     box.querySelectorAll(".wrk__k li[data-ic]").forEach(function (li) {
       if (li.firstElementChild) return;
       var s = el("svg", { viewBox: "0 0 7 7", "shape-rendering": "crispEdges" }); icon(s, li.getAttribute("data-ic"), 0, 0, 1); li.insertBefore(s, li.firstChild);
     });
   }
-  function all() { document.querySelectorAll(".wrk[data-wrk]").forEach(function (b) { if (b.querySelector(".wrk__c").clientWidth) draw(b); }); }
+  window.__wrk = { draw: draw, IC: IC, COL: COL };   // the chart card (buildEseaChart in gfx.js) draws the same chart at its own size
+  function all() { document.querySelectorAll(".wrk[data-wrk]").forEach(function (b) { var h = b.querySelector(".wrk__c"); if (h.clientWidth) { draw(b, h, Math.max(280, Math.round(h.clientWidth)), Math.round(h.clientHeight)); keys(b); } }); }
   var tm; function later() { clearTimeout(tm); tm = setTimeout(all, 120); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all); else all();
   window.addEventListener("resize", later); window.addEventListener("hashchange", later);
