@@ -202,9 +202,17 @@
 - North America rank (Noah, Nov 30): `nar` / `narOf` on `now` and each week = 1NT on the ladder of ARK-rated teams Valve lists in
   the Americas outside South America (the board's flag) and the active NA ESEA fives, by week the same way as the world rank.
   Chart: `layouts/partials/esea/wrchart.html` (world_rank.exe), drawn in the browser at the window's pixel size: world (lilac) and
-  North America (teal) on two inverted scales, regular-season bands (iris), playoff bands (gold), pixel icons for season start,
+  North America (teal) in a panel each on its own axis (Noah, Nov 30: round ranks at both ends, best at the top, the rank today written at the
+  end of the line; the last week carries `now`, so the line ends on the rank shown everywhere else), regular-season bands (iris), playoff bands (gold), pixel icons for season start,
   playoffs, promoted, relegated and best rank, a square a playoff series, a week readout on hover or tap. A new milestone = a
   7 x 7 bitmap in `IC`, a colour in `COL`, a `marks.push` and a legend row.
+  chartGFX (16:9, `buildEseaChart` in gfx.js, mode `esea-chart`): the same `draw()` (`window.__wrk`) at the card's size, painted rect by rect, with both ranks and the key.
+- Board (Noah, Nov 30): Counter-Strike > ARK Ranking lists the whole ladder (`cs2rank.html`): pro teams at their world rank (`pro[k].w` in
+  data/esea_world.json, their place among pro teams plus the ESEA fives seated ahead) and every active ESEA five (`teams[id].on`), Prize
+  (Valve's ledger, trailing 365 days; ESEA amounts are not on file) and Titles (S-tier events for pro teams, division playoff titles for
+  ESEA fives) as sortable columns, and a Region filter (Europe, North America, South America, Asia, Oceania; Valve's region split by flag,
+  an ESEA five by its league region). Every row carries `data-tk` (the ARK key, or the FACEIT team id for an ESEA five). `pro` is rewritten
+  only when esea_world.py runs.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 

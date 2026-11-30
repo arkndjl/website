@@ -1119,7 +1119,8 @@
       <li><span class="esea__v">#{{ $now.na }}</span><span class="esea__k" title="among {{ $now.naOf }} active NA ESEA fives (Advanced, Main, Intermediate)">NA ESEA</span></li>
       <li><span class="esea__v">{{ partial "num.html" (slice "%+.0f" (float $now.s)) }}</span><span class="esea__k" title="the five's mean player Elo plus Valve's Americas offset, pro scale">rating</span></li>
     </ul>
-    {{- if gt (len $w.weekly) 1 }}{{ partial "esea/wrchart.html" $w }}{{ end }}
+    {{- if gt (len $w.weekly) 1 }}{{ partial "esea/wrchart.html" $w }}
+    <div class="esea__gfxbar"><button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="esea-chart" data-gfx-title="1NT :: ARKRANK" data-gfx-date="{{ (time $w.asof).Format "Jan 2, 2006" }}" title="rank chart graphic (16:9)">GFX</button></div>{{ end }}
   </div>
   <div class="win__status"><span>ARK-rated teams and ESEA fives on one ladder · ESEA S{{ index $w.seasons 0 }}–S{{ index $w.seasons 1 }} (FACEIT) on the pro scale · {{ (time $w.asof).Format "Jan 2" }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
