@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-11-30T10:49:36Z",
+ "asof": "2026-11-30T11:42:59Z",
  "recenter": {
   "week": 1.0
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-11-30",
-  "ageH": -13.2,
+  "ageH": -12.3,
   "stale": false
  },
  "picks": [],
@@ -285,10 +285,10 @@
    "mk": "total",
    "side": "over",
    "line": 54.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 9.5,
    "x": 7.5,
-   "why": "no edge at -126",
+   "why": "no edge at -131",
    "m": 4,
    "tm": 64.0
   },
@@ -373,6 +373,22 @@
    "tm": 56.5
   },
   {
+   "id": "401869542",
+   "sport": "cfb",
+   "kick": "2026-12-05T01:00:00.000Z",
+   "home": "Boise State",
+   "away": "San Diego State",
+   "mk": "spread",
+   "side": "home",
+   "line": 14.5,
+   "price": -123.0,
+   "edge": 4.5,
+   "x": null,
+   "why": "spread market off",
+   "m": 19,
+   "tm": 54.7
+  },
+  {
    "id": "401869533",
    "sport": "cfb",
    "kick": "2026-12-05T01:00:00.000Z",
@@ -381,28 +397,12 @@
    "mk": "total",
    "side": "under",
    "line": 61.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 4.4,
    "x": null,
    "why": "total market off",
    "m": 2.3,
    "tm": 57.1
-  },
-  {
-   "id": "401869542",
-   "sport": "cfb",
-   "kick": "2026-12-05T01:00:00.000Z",
-   "home": "Boise State",
-   "away": "San Diego State",
-   "mk": "total",
-   "side": "under",
-   "line": 57.5,
-   "price": -107.0,
-   "edge": 2.8,
-   "x": null,
-   "why": "total market off",
-   "m": 19,
-   "tm": 54.7
   },
   {
    "id": "401869546",
@@ -442,7 +442,7 @@
    "mk": "total",
    "side": "under",
    "line": 61.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 4.4,
    "ev": null,
    "units": 0.0,
@@ -490,7 +490,7 @@
    "mk": "total",
    "side": "over",
    "line": 54.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 9.5,
    "ev": null,
    "units": 0.0,
@@ -535,11 +535,11 @@
    "state": "off"
   },
   "401869542": {
-   "mk": "total",
-   "side": "under",
-   "line": 57.5,
-   "price": -107.0,
-   "edge": 2.8,
+   "mk": "spread",
+   "side": "home",
+   "line": 14.5,
+   "price": -123.0,
+   "edge": 4.5,
    "ev": null,
    "units": 0.0,
    "home": "Boise State",
@@ -611,11 +611,11 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 32469,
+  "snapshots": 32475,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 6493,
+    "clvN": 6494,
     "clvRet": -0.0174,
     "clvT": -10.55,
     "clv": 0.94,
@@ -5394,7 +5394,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-30T10:49:36Z",
+ "checked": "2026-11-30T11:42:59Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
