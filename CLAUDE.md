@@ -214,6 +214,19 @@
   `scripts/esea_mvps.py` -> `data/esea_mvps.json` -> `layouts/shortcodes/n1mvp.html` (mvp_count.exe, mvp_tracker.exe; player_form.exe
   on the history tab: RWA and ARK map by map, 10-map rolling line by rounds). Map MVPs and series MVPs are separate awards, never summed.
 
+## 1NT next events (1NT > next events, /1nt/#next-events; Noah, Nov 30)
+
+- `scripts/next_events.mjs` -> `data/next_events.json` (esea.yml step, pulls once every 3 hours; `--test` in the build gate), drawn by
+  `layouts/shortcodes/n1events.html`: upcoming North American events 1NT can enter, cash prizes only. FACEIT championships (Data API
+  upcoming list: region NA, a 5v5 premade event, a public join policy, a cash amount in the organiser's text; FACEIT's own cups pay
+  points and never show), ESEA League's next season (registration window from the team-leagues web API), bo3.gg open qualifiers in
+  North America and the ESEA Season Finals while 1NT has a path (`bracket.odds.po`). Invite and closed events are left out.
+- Eligibility is read for 1NT's five (most official maps this season, FACEIT elo -> level): skill and elo caps that the five break drop
+  the event; other conditions show as notes. Prize, entry fee and the signup link are read from the description, else the FACEIT page.
+- The pixel check = registered: FACEIT subscriptions (the 1NT team, or a team with three of its members), an S<N> league name in 1NT's
+  tournaments, or an id in `registered` of `data/next_events_manual.json`; events no source lists go in its `events`. Rows past their
+  start hide in the browser. Columns sort; the strip filters subsets (open, league, qualify, registered).
+
 ## 1NT game model (preview win chance, league pricer, bracket odds; Nov 30)
 
 - Map chance = sig(.316 x FACEIT logit + 14.2 x RWA gap) in `scripts/fetch_esea.mjs` (`RWA_W`), a Bo3 compounded, then the series
