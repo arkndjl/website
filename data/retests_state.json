@@ -1,9 +1,9 @@
 {
 "asof":"2026-11-29",
-"n":127,
+"n":129,
 "count":{
 "watching":1,
-"waiting":122,
+"waiting":124,
 "shipped":4
 },
 "next":[
@@ -815,6 +815,38 @@
 "how":"hand",
 "trigger":"Next's target is still VORX on the flat -1.4 line (data/cbb_next_fit.json); refit it on the position lines with the 2026-27 season in",
 "gate":"scripts/cbb_next_research.py with the target on scripts/repl_levels.py cbb_line: walk-forward RMSE no worse (t > -2) than the flat-line fit on the same target",
+"due":"2027-05-05",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cbb_xpm_side_lead",
+"t":"CBB O-XPM and D-XPM against BPM and game BPM given the same minutes shrink",
+"sp":[
+"CBB"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: with the shrink XPM leads the published halves (offense .547 against .537, defense .553 against .522), but BPM shrunk the same reads .565 on offense and .551 on defense, so the team shift still costs next season on offense",
+"trigger":"2026-27 finished",
+"gate":"next-season team rating on that side above both public halves with the same shrink, bootstrap p >= .9",
+"due":"2027-05-05",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cbb_xpm_side_ideas",
+"t":"CBB XPM: the NBA team adjustment and box terms on each side",
+"sp":[
+"CBB"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: the team's sum set to its adjusted efficiency lost to the game BPM shift (offense .502 against .516, defense .504 against .521); box terms on top lost on both sides (.496, .499)",
+"trigger":"2026-27 finished",
+"gate":"next-season team rating on that side above live XPM, leave one pair out, bootstrap p >= .9",
 "due":"2027-05-05",
 "est":0,
 "state":"waiting"
