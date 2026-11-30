@@ -2667,20 +2667,27 @@
    "÷ 5.96 goals a win"
   ],
   "test": {
-   "t": "team WAR vs team goal differential, same season",
-   "tiles": [
+   "t": "the team's goal differential, same season · R²",
+   "lo": false,
+   "unit": "",
+   "rows": [
     [
-     "R²",
-     ".978",
-     "same season"
+     "WAR",
+     0.9631,
+     1
     ],
     [
-     "team seasons",
-     "524",
-     "2009-26"
+     "points a 60",
+     0.6639,
+     0
+    ],
+    [
+     "goals a 60",
+     0.6412,
+     0
     ]
    ],
-   "n": "projection test: see pWAR"
+   "n": "next season: WAR .388, points .416, pWAR .474 · 2009-26"
   },
   "viz": {
    "kind": "dist",
