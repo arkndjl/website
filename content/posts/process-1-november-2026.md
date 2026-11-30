@@ -25,7 +25,7 @@ keys = [
   "roster chain, depth chart, verdict, core, EXTEND (LT), CONTENDER",
   "sortable column, search, news ticker, calendar, your favs, iris",
   "eephus.io, playslugger.com, Baseball Articles",
-  "1NT, 8-6, Tractors, Kings Gambit, RWA, LAURSEN_111",
+  "1NT, 8-6, Tractors, Kings Gambit, 2-1, RWA, LAURSEN_111",
   "CATALOGUE, curate the world, CREED, SHUFFLE, piece stars, cybergothic",
   "David Gabriel Georges, ARKMIX, Your Team Should Tank, video.exe, XPM",
   "page views, visitors, 75,000, followers, subscribers, 500 likes",
@@ -226,9 +226,9 @@ eephus.io moved under ARKBOARD > baseball this month, and the baseball page is n
 
 ## Counter-Strike
 
-1NT went 8-6 in ESEA Main for Season 59, finished 29th of 83, and made the playoffs, where we beat Tractors 2-1 in our first series. We are still alive in the Season 59 playoffs. Our next match is against Kings Gambit on Sunday, Nov 29 at 9 PM ET.
+1NT went 8-6 in ESEA Main for Season 59, finished 29th of 83, and made the playoffs, where we beat Tractors 2-1 in our first series. On Nov 29 we beat Kings Gambit 2-1 in the second round, so we are two series deep in the upper bracket and still alive in the Season 59 playoffs. The bracket has VOID ALUNE next, on Monday, Nov 30 at 9 PM ET, the team that beat us 13-8 on Nov 4.
 
-[Kings Gambit result and whatever comes after it: fill from data/esea.json before publishing.]
+[Later playoff results: fill from data/esea.json before publishing.]
 
 {{< image src="/img/process-1/1nt.png" alt="The 1NT page" position="center" >}}
 
