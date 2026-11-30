@@ -125,7 +125,7 @@
   photos that already show a pair are listed in `PAIR` (a new pair photo goes there). The jacket sits left of the outfit, clear of it.
   The body's axis on a top is the median of three reads (hem, neck, widest rows); a hat sits on a hood; pants or shorts shot at a tilt are turned level
   from the waistband's slope before anything reads them (`level()`, 2.5 to 15 degrees); under shorts the shoes stay at the ankles.
-  Jewelry stacks (Noah, Nov 29): a shuffle draws 0 to 5 pieces of jewelry and one bag or other accessory at most; several necklaces hang layered, each a
+  Jewelry stacks (Noah, Nov 29): a shuffle draws 0 to 5 pieces of jewelry, one watch at most, and one bag or other accessory at most; several necklaces hang layered, each a
   step longer; on the card the numbers of worn pieces sit in the gap beside the cloth and side jewelry is numbered on its open side. Only necklaces lie on the outfit (`WORN`; Noah, Nov 29): every necklace, chain and pendant photographed
   hanging goes over the neck, from where the collar meets it, sized so its two strands leave the photo a neck's width apart (a chain laid flat or a
   pendant with no chain is in `FLAT` and stays beside). Everything else goes beside the outfit: every bag, belts, wallets, pouches, rings, bracelets,
