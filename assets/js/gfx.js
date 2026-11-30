@@ -3821,7 +3821,7 @@
     var line = ['TIER ' + (d.tier || 4), esea ? 'ESEA ' + (d.rg || '') + ' ' + (d.div || '') : (d.rg || ''), !esea && d.vrk ? 'VALVE #' + d.vrk : ''].filter(Boolean).join(' · ').toUpperCase();
     g.font = '44px ' + FONT; g.fillStyle = C.teal; g.fillText(fit(g, line, tw), tx, y + 168);
     var l3 = '', l3x = tx;
-    if (d.felo && fic) { g.imageSmoothingEnabled = false; g.drawImage(fic, tx, y + 216, 48, 48); l3x = tx + 60; l3 = 'FACEIT ' + d.felo + ' ELO'; }
+    if (d.felo && fic) { g.imageSmoothingEnabled = false; g.drawImage(fic, tx, y + 216, 48, 48); l3x = tx + 60; var hl = (d.ros || []).filter(function (p) { return p.elo; }); l3 = 'FACEIT ' + (hl.length >= 3 ? Math.round(hl.reduce(function (s, p) { return s + p.elo; }, 0) / hl.length) : d.felo) + ' ELO'; }
     else if (!esea && d.ark != null) l3 = 'ARK ' + (d.ark * 100).toFixed(1) + ' · ELO ' + d.elo + (d.d30 ? ' · 30D ' + (d.d30 > 0 ? '+' : '−') + Math.abs(d.d30) : '');
     else if (d.s != null) l3 = 'RATING ' + (d.s > 0 ? '+' : '−') + Math.abs(Math.round(d.s)) + ' ON THE PRO ELO SCALE';
     g.font = '36px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, l3, tw - (l3x - tx)), l3x, y + 242);

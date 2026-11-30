@@ -452,6 +452,8 @@ def build():
             dv = "ESEA NA " + ("Advanced" if x.get("div") == "advanced" else "Main")
             pend[x["t1"]].append({"id": x["id"], "ts": x["at"], "o": x.get("n2") or "TBD", "oid": x.get("t2"), "ev": dv, "p": round(x["p"], 3) if x.get("p") is not None else None})
             pend[x["t2"]].append({"id": x["id"], "ts": x["at"], "o": x.get("n1") or "TBD", "oid": x.get("t1"), "ev": dv, "p": round(1 - x["p"], 3) if x.get("p") is not None else None})
+    # a match the log priced twice (before and after a lineup or model change) is one series: the later line stands
+    pend = {t: list({(u["oid"], u["ts"]): u for u in us}.values()) for t, us in pend.items()}
     erg = defaultdict(list)
     for i, x in sorted(wt.items(), key=lambda kv: kv[1]["w"]):
         erg[x.get("rg")].append(i)
