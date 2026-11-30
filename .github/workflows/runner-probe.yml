@@ -1,8 +1,12 @@
-# One request per path from a GitHub-hosted runner, no retry: checks that the ratings files reach GitHub Actions on the
-# first try (the TLS Fantasy daily pull). Temporary until the private feed (Dec 31).
+# One GET of a team ratings file from a GitHub-hosted runner, no retry: fails when Cloudflare challenges it.
+# Checks the runner exception (scripts/gh_runner_allow.py), TEMPORARY until the TLS private feed launches Dec 31.
 name: runner probe
 on:
   workflow_dispatch:
+    inputs:
+      path:
+        description: path to fetch once
+        default: /data/teams/nfl.json
   push:
     branches: ['claude/project-thread-ij0lrc']
     paths: ['.github/workflows/runner-probe.yml']
@@ -10,37 +14,12 @@ permissions: {}
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 3
     steps:
       - name: One request, no retry
-        run: |
-          code=$(curl -s -o /dev/null -D /tmp/h --max-time 20 -A "python-requests/2.32.3" "https://arkndjl.net/data/teams/nfl.json" -w '%{http_code}')
-          echo "ip $(curl -s --max-time 10 https://api.ipify.org) /data/teams/nfl.json -> $code $(grep -i '^cf-mitigated' /tmp/h | tr -d '\r')"
-      - name: Read the zone's security settings (read only)
         env:
-          TOK: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          P: ${{ inputs.path || '/data/teams/nfl.json' }}
         run: |
-          python3 - <<'PY'
-          import json, os, urllib.request, datetime as dt
-          T = os.environ['TOK'].strip()
-          def cf(path, body=None):
-              req = urllib.request.Request('https://api.cloudflare.com/client/v4/' + path, data=json.dumps(body).encode() if body else None,
-                                           headers={'Authorization': 'Bearer ' + T, 'Content-Type': 'application/json'})
-              try:
-                  with urllib.request.urlopen(req, timeout=30) as r: return json.load(r)
-              except urllib.error.HTTPError as e: return {'http': e.code, 'body': e.read().decode()[:300]}
-          v = cf('user/tokens/verify'); print('token', v.get('result', v))
-          z = cf('zones?name=arkndjl.net')['result'][0]; zid = z['id']; print('plan', z.get('plan', {}).get('name'))
-          for s in ['security_level', 'browser_check', 'challenge_ttl']:
-              r = cf(f'zones/{zid}/settings/{s}'); print(s, r.get('result', {}).get('value') if 'result' in r else r)
-          r = cf(f'zones/{zid}/bot_management'); print('bot_management', r.get('result', r))
-          for ph in ['http_request_firewall_custom', 'http_request_firewall_managed', 'http_ratelimit', 'http_request_sbfm']:
-              r = cf(f'zones/{zid}/rulesets/phases/{ph}/entrypoint')
-              if 'result' in r:
-                  print(ph, json.dumps([{k: x.get(k) for k in ('action', 'expression', 'description', 'enabled', 'last_updated')} for x in r['result'].get('rules', [])])[:1500])
-              else: print(ph, r)
-          r = cf(f'zones/{zid}/firewall/access_rules/rules?per_page=50'); print('ip access rules', json.dumps([{k: x.get(k) for k in ('mode', 'configuration', 'notes', 'created_on')} for x in r.get('result', [])] if 'result' in r else r)[:1500])
-          since = (dt.datetime.utcnow() - dt.timedelta(hours=20)).strftime('%Y-%m-%dT%H:%M:%SZ')
-          q = '''query($z:String!,$s:Time!){viewer{zones(filter:{zoneTag:$z}){firewallEventsAdaptiveGroups(limit:20,filter:{datetime_gt:$s},orderBy:[count_DESC]){count dimensions{action source ruleId description clientASNDescription}}}}}'''
-          r = cf('graphql', {'query': q, 'variables': {'z': zid, 's': since}}); print('events', json.dumps(r)[:3000])
-          PY
+          code=$(curl -s -o /tmp/b -D /tmp/h --max-time 30 --retry 0 -A "python-requests/2.32.3" "https://arkndjl.net$P" -w '%{http_code}')
+          echo "runner $(curl -s --max-time 10 https://api.ipify.org): GET $P -> $code $(grep -i '^cf-mitigated' /tmp/h | tr -d '\r') $(wc -c </tmp/b) bytes"
+          [ "$code" = 200 ] && python3 -c "import json; json.load(open('/tmp/b'))"
