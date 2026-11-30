@@ -1153,6 +1153,48 @@ const pastSeasons = (() => {
   }
   return Object.fromEntries(Object.entries(by).map(([sn, ms]) => [sn, seasonRows(ms)]));
 })();
+// ---- map log (1NT > MVP tracker and player charts): every official 1NT map, newest first ------------------
+// Past seasons, cups and qualifiers from the history file (no "Normal Competitive" queue rooms: pugs never count), this
+// season from its matches. Each map: score, the map MVP (best RWA on 1NT's side, the same rule as the box scores) and
+// every 1NT player's [name, RWA, ARK Rating, rounds]. A series of 2+ maps carries its series MVP when series_mvp.mjs
+// is on file (same rule the box scores use; Bo1 rows have none).
+let seriesMvpFn = null;
+try { seriesMvpFn = (await import('./series_mvp.mjs')).seriesMvp || null; } catch {}
+const mapLog = (() => { try {
+  let H; try { H = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'research', 'esea_1nt_history.json.gz')))); } catch { H = {}; }
+  const nowNick = new Map((team?.members || []).map(m => [m.user_id, m.nickname]));
+  const evOf = nm => { const sm = /\bS(\d{2})\b/.exec(nm || ''); const q = /Qualifier/i.test(nm || '');
+    return { s: sm && !q && !/CCT|Liquid|Lockdown|Clash/i.test(nm) ? +sm[1] : null, po: /Playoff/i.test(nm || ''), ev: String(nm || '').replace(/\s*(?:[-|]\s*\d+)$/, '').replace(/^ESEA\s+/, '') }; };
+  const pl = ps => ps.filter(p => p.rwa != null || p.rating != null).map(p => [p.name, p.rwa ?? null, p.rating ?? null, p.rounds ?? null]);
+  const smvp = m => { if (!seriesMvpFn || (m.maps || []).filter(x => x.rf != null).length < 2) return null;
+    try { const r = seriesMvpFn(m); return r ? { name: r.name, rwa: r.rwa ?? null, rating: r.rating ?? null, maps: r.maps ?? null } : null; } catch { return null; } };
+  const out = [];
+  for (const m of H.matches || []) {
+    if (/^Normal/i.test(m.compName || '') || !(m.maps || []).length) continue;
+    const e = evOf(m.compName); if (e.s != null && e.s >= SEASON) continue;
+    const mm = { id: m.id, at: m.at, maps: [] };
+    for (const mp of m.maps || []) {
+      const R = (mp.rf ?? 0) + (mp.ra ?? 0); if (!R || !(mp.us || []).length || !(mp.them || []).length) continue;
+      const S = [mp.rf, mp.ra];
+      const sides = [mp.us, mp.them].map((t, i) => t.filter(x => Array.isArray(x[2]) && x[2].length >= 26).map(([pid, name, q]) => ({ pid, name: (i === 0 && nowNick.get(pid)) || name, ...lineFromCache(q, R, S[i]), rounds: R })));
+      if (!sides[0].length || !sides[1].length) continue;
+      const x = pugMap(sides, R, S, 0);
+      mm.maps.push({ map: mp.map, rf: mp.rf, ra: mp.ra, win: mp.rf > mp.ra, players: x.players });
+    }
+    if (!mm.maps.length) continue;
+    const w = mm.maps.filter(x => x.win).length, l = mm.maps.length - w;
+    out.push({ id: m.id, at: m.at, s: e.s, ev: e.ev, po: e.po, bo: m.bo || 1, opp: m.opp?.name || null,
+      res: m.winner ? (m.winner === 'us' ? 'W' : 'L') : (w > l ? 'W' : 'L'), smvp: smvp(mm),
+      maps: mm.maps.map(x => ({ map: x.map, rf: x.rf, ra: x.ra, mvp: x.players.find(p => p.mapMvp)?.name || null, p: pl(x.players) })) });
+  }
+  for (const m of matches) {
+    if (!m.result || !(m.maps || []).some(x => x.rf != null)) continue;
+    out.push({ id: m.id, at: m.at, s: SEASON, ev: m.stage || null, po: /playoff/i.test(m.stage || '') || (m.best_of || 1) > 1, bo: m.best_of || 1,
+      opp: m.opp?.name || null, res: m.result, smvp: m.smvp ? { name: m.smvp.name, rwa: m.smvp.rwa ?? null, rating: m.smvp.rating ?? null, maps: m.smvp.maps ?? null } : smvp(m),
+      maps: m.maps.filter(x => x.rf != null).map(x => ({ map: x.map, rf: x.rf, ra: x.ra, mvp: x.mvp || (x.players || []).find(p => p.mapMvp)?.name || null, p: pl(x.players || []) })) });
+  }
+  return out.sort((a, b) => (b.at || 0) - (a.at || 0));
+} catch (e) { console.log('mapLog:', e.message); return null; } })();
 let streak = null;
 for (const m of [...done].reverse()) { if (!streak) streak = { t: m.result, n: 1 }; else if (m.result === streak.t) streak.n++; else break; }
 const next = matches.find(m => !m.result && m.status !== 'CANCELLED' && m.at && m.at > Date.now() - 3 * 3600e3) || null;
@@ -2201,7 +2243,7 @@ const out = {
   next: next && { id: next.id, at: next.at, opp: next.opp, url: next.url, status: next.status },
   bracket: safe(bracket),
   standing: standings[TEAM_ID] || null, leaderboards: lbSeen, format: FORMAT, stakes: safe(stakes), sim: safe(simulate), calibration, calib, ou: safe(() => totals(0.5)), combos: combo, plusBase: { players: PLUS.players, awpers: PLUS.awpers, entry: PLUS.lgEntry, clutch: PLUS.lgClutch, duel: PLUS.lgDuel, B: PLUS.B /* each feature's [mean, SD]: scripts/lz_daily.mjs grades a day on it */ }, roleBase: ROLE_BASE, preview: prev_, countries, tflags, allTime: allT, members, memberLog,
-  statKeys: [...statKeys].sort(), rankings: RANKINGS, arkModel: { fitted: ARK_MODEL.fitted, maps: ARK_MODEL.n, r2: ARK_MODEL.r2, beta: Object.fromEntries(Object.entries(ARK_MODEL.beta).map(([k, v]) => [k, Math.round(v * 1000) / 1000])), centre: Math.round(ARK_MU * 10000) / 10000, stretch: Math.round(ARK_K * 100) / 100 }, matches, pool: Object.values(pool).sort((a, b) => (b.w + b.l) - (a.w + a.l) || b.w - a.w), players, seasons: pastSeasons, profile: prof,
+  statKeys: [...statKeys].sort(), mapLog, rankings: RANKINGS, arkModel: { fitted: ARK_MODEL.fitted, maps: ARK_MODEL.n, r2: ARK_MODEL.r2, beta: Object.fromEntries(Object.entries(ARK_MODEL.beta).map(([k, v]) => [k, Math.round(v * 1000) / 1000])), centre: Math.round(ARK_MU * 10000) / 10000, stretch: Math.round(ARK_K * 100) / 100 }, matches, pool: Object.values(pool).sort((a, b) => (b.w + b.l) - (a.w + a.l) || b.w - a.w), players, seasons: pastSeasons, profile: prof,
 };
 saveCache();
 writeOut(out);   // only rewrites when the content changed (the workflow commits on change)
