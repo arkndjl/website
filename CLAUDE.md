@@ -156,20 +156,31 @@
   score, each finished map's box score). FACEIT's Data API has no round-by-round score, so the hub moves on the veto and each map.
   The page reads the live file from GitHub's API every 150 s while a match is hot (60 reads an hour an address), else the raw host.
   `node scripts/cast.mjs --test` after a change; `node scripts/nt_live.mjs --dump <match id>` prints any room's state.
-- League maps only (Noah, Nov 30): every player number on the hub is from official maps (league, cups and qualifiers under a team name,
-  last 90 days; no pugs, no scrims): the `off` line `offLine()` in `scripts/fetch_esea.mjs` writes on each roster row, with its own star
-  grade; map records are official W-L. The role is the page's one rule (`roleFrom()`: AWPer at 25% sniper kills, else the highest of
-  entry / support / lurker, else rifler) and `mix` is its split, drawn as a bar. Role+ (`rolePlus()`, `ROLE_BASE`): his role's own plus
-  stat against the players in that role (AWP+ among AWPers, Entry+ entries, Util+ supports, Clutch+ lurkers, Duel+ riflers), 100 = the
-  average one, 10 = one SD; descriptive, no gate. Player cards: `P.player`, `/1nt/cast/?s=player&p=<name>`, radar against the role average.
+- Official maps only, all of 1NT (Noah, Nov 30): every number shown on the 1NT page and the caster hub is from official maps (league,
+  cups and qualifiers under a team name, last 90 days; no pugs, no scrims): roles, plus stats, Role+, the rolling form table,
+  lineups, map records. `rollingRole()` in `scripts/fetch_esea.mjs` reads a role from official maps only (none under 100 official
+  rounds); the `off` line (`offLine()`) is each roster row's official line. LAURSEN_111 keeps its own pug windows. The role
+  is the page's one rule (`roleFrom()`: AWPer at 25% sniper kills, else the highest of entry / support / lurker, else rifler) and
+  `mix` is its split, drawn as a bar. Role+ (`rolePlus()`, `ROLE_BASE`): his role's own plus stat against the Main players in that
+  role, 100 = the average one, 10 = one SD. Player cards: `P.player`, `/1nt/cast/?s=player&p=<name>`, radar against the role average.
+  Two model inputs still read pugs until they pass on official maps (retests `esea_grade_official`, `esea_map_official`): the win
+  model's player grade (.20) and the map model's lifetime FACEIT map rates; neither is shown.
+- Plus stats (Nov 30; `PLUS` / `plus()` in fetch_esea.mjs): baseline = Main players with 200+ rounds over the archive's last three
+  seasons (`research/esea_matches.json.gz`), 100 = average, 10 = one SD. Forms picked held out (`scripts/research/plus_nov30/test.mjs`
+  -> `research/plus_nov30.json`: first half of a player's league maps predicting the stat's target in his second, t >= 2 on Main
+  and again on Advanced + Intermediate): Entry+ value + share + opening kills (r .403 to .423), Duel+ share shrunk by 80 + KPR,
+  Multi+ + KPR (.589 to .609), Clutch+ = clutch kills a round (.055 to .290; conversion % did not repeat), Util+ damage + flashed +
+  successes (.722 to .773), Surv+ deaths against team rounds lost (.472 to .574), all but Duel+ and Clutch+ shrunk by 150 rounds;
+  AWP+ unchanged (retest `plus_awp_variants`). A new form ships only through that test.
 - Live rounds (Nov 30, Mikey's idea): CS2 Game State Integration on the caster's own client. `static/1nt/gsi/1nt-gsi.mjs` (Node, no packages,
   `--test`) is a relay he runs on his machine with `gamestate_integration_1nt_cast.cfg` in CS2's cfg folder; it counts kills, damage and
   grenades thrown by half and serves `http://127.0.0.1:3111/state`. A scene or the hub reads it only with `?gsi=1` (`gsiOf()` in cast.js):
   round score on the scorebug, `P.live` (this map, ADR against his league ADR) and `P.pop` (one stat at a time for round breaks). Never poll
   localhost without the flag. cast_topics (`P.topics`) lists interview topics from league numbers and each map's box score; topics from demo
   files wait on demo access (FACEIT's Downloads API or the .dem files).
-- Elo (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page and card, never "talent" or "stars"; the FACEIT elo column
-  beside it is "FACEIT". The numbers and the grade (`grade()` in fetch_esea.mjs, `talent` keys in the data) are unchanged.
+- FACEIT elo, no stars (Noah, Nov 30): no star grade anywhere on 1NT (pages, caster scenes, fanGFX / teamGFX). A player or a five
+  is shown by FACEIT elo beside the pixel FACEIT mark in teal (`px-faceit` in scripts/pixelart.py; `esea/elo.html`, `elo()` in
+  cast.js, `drawElo()` in gfx.js), column label "FACEIT". `grade()` / `talent` in fetch_esea.mjs stay as the win model's input only.
 
 ## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)
 

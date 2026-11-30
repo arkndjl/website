@@ -322,19 +322,24 @@ def plus_cs(h):
     for p in sorted(P, key=lambda p: -p['maps']):
         k, lab = key.get(p.get('role'), ('duelPlus', 'Duel+'))
         rows.append([p['name'], p.get('role') or '', f"{p['maps']} maps", p['duelPlus'], f"{lab} {p[k]}" if p.get(k) is not None and k != 'duelPlus' else ''])
+    R = h.J('research/plus_nov30.json'); S, Cf = R['pick']['stats'], R['confirm']['stats']
+    # the held-out test: each stat's shipped form against the form it replaced (first half of a player's league maps -> second half)
+    trs = []
+    for k in ['Entry+', 'Duel+', 'Multi+', 'Clutch+', 'Util+', 'AWP+', 'Surv+']:
+        v = R['ship'].get(k); new = S[k]['variants'][v] if v else None
+        trs.append([k, f"{S[k]['board']['r']:.3f}".lstrip('0'), f"{new['r']:.3f}".lstrip('0') if new else 'kept', f"t {new['t']:.2f}" if new else ''])
     return {
         'stands': 'role indices · CS2', 'ab': 'Plus stats',
-        'what': 'Seven indices of what a player does in a round, each against every player in the same pool of maps.',
-        'use': 'The 1NT and LAURSEN_111 player tables, and the role matchups in the 1NT match preview.',
-        'f': ['index = 100 + 10 × mean z of its parts', 'rates shrunk to the pool by 10 or 20 attempts'],
-        'test': {'t': 'the pool behind the averages, last 90 days of maps',
-                 'tiles': [['players', f"{b['players']:,}", '15+ maps'], ['entry win', f"{b['entry'] * 100:.1f}%", 'opening duels'], ['clutch win', f"{b['clutch'] * 100:.1f}%", '1v1 and 1v2']],
-                 'n': f"{b['awpers']} AWPers in the pool · FACEIT box scores"},
-        'viz': {'kind': 'bars', 'txt': 1, 't': 'what each index reads',
-                'rows': [['Entry+', 'opening duels won, round value'], ['Duel+', 'later fights won, kills a round'], ['Multi+', 'multi-kill rounds by size'],
-                         ['Clutch+', '1v1 and 1v2 won, round value'], ['Util+', 'grenade damage, flashes'], ['AWP+', 'sniper kills, sniper share'], ['Surv+', 'deaths a round, turned over']]},
+        'what': 'Seven indices of what a player does in a round on official maps, each against the Main players of the last three seasons.',
+        'use': 'The 1NT player tables, the role matchups in the match preview, and the caster hub.',
+        'f': ['index = 100 + 10 × z of its parts against Main', 'most are shrunk toward average by 150 rounds'],
+        'test': {'t': 'first half of a player\'s league maps predicting his second half · Main',
+                 'tiles': [['players', f"{R['pick']['players']['test']:,}", 'Main, 200+ rounds a half'], ['confirmed on', f"{R['confirm']['players']['test']:,}", 'Advanced + Intermediate'], ['changed', f"{sum(1 for v in R['ship'].values() if v)} of 7", 'AWP+ kept']],
+                 'n': f"{b['players']:,} Main players behind the averages · ESEA archive, no pugs"},
+        'viz': {'kind': 'bars', 'txt': 1, 't': 'held-out r, the old form to the new one',
+                'rows': [[r[0], f"{r[1]} to {r[2]}" + (f" · {r[3]}" if r[3] else '')] for r in trs]},
         'top': {'t': f"1NT · season {d['season']} · Duel+", 'rows': rows[:10], 'dec': 0},
-        'foot': 'an index, with no held-out test behind it',
+        'foot': 'official maps only · a new form ships at t >= 2 on Main and on Advanced + Intermediate',
     }
 
 
