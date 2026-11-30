@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-11-29T23:35:38Z",
+ "asof": "2026-11-30T00:22:31Z",
  "recenter": {
   "2026-11-29": 1.41,
-  "2026-11-30": 1.45
+  "2026-11-30": 1.38
  },
  "monitor": {
   "clocks": {
@@ -1831,7 +1831,7 @@
  },
  "model": {
   "asof": "2026-11-29T23:13:13Z",
-  "ageH": 0.4,
+  "ageH": 1.2,
   "stale": false
  },
  "picks": [],
@@ -1847,28 +1847,12 @@
    "mk": "spread",
    "side": "home",
    "line": 21.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 8.3,
    "x": 5.0,
-   "why": "no edge at -116",
+   "why": "no edge at -121",
    "m": 29.8,
    "tm": 143.1
-  },
-  {
-   "id": "401919034",
-   "sport": "cbb",
-   "kick": "2026-12-01T00:30:00Z",
-   "home": "Wichita State",
-   "away": "Southeast Missouri State",
-   "mk": "total",
-   "side": "over",
-   "line": 143.5,
-   "price": -274.0,
-   "edge": 8.1,
-   "x": 7.0,
-   "why": "no edge at -274",
-   "m": 24.5,
-   "tm": 151.6
   },
   {
    "id": "401925881",
@@ -1885,6 +1869,22 @@
    "why": "edge under 5 (line: 4-9)",
    "m": -9.2,
    "tm": 143.9
+  },
+  {
+   "id": "401919034",
+   "sport": "cbb",
+   "kick": "2026-12-01T00:30:00Z",
+   "home": "Wichita State",
+   "away": "Southeast Missouri State",
+   "mk": "spread",
+   "side": "home",
+   "line": 19.5,
+   "price": -126.0,
+   "edge": 5.0,
+   "x": 5.5,
+   "why": "edge under 5.5 (inj: none)",
+   "m": 24.5,
+   "tm": 151.6
   },
   {
    "id": "401921735",
@@ -1911,7 +1911,7 @@
    "mk": "total",
    "side": "under",
    "line": 137.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 4.5,
    "x": 6.5,
    "why": "edge under 6.5 (side: under)",
@@ -1935,22 +1935,6 @@
    "tm": 134.1
   },
   {
-   "id": "401911280",
-   "sport": "cbb",
-   "kick": "2026-12-01T00:00:00Z",
-   "home": "Fairleigh Dickinson",
-   "away": "Binghamton",
-   "mk": "total",
-   "side": "over",
-   "line": 136.5,
-   "price": -110,
-   "edge": 3.1,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": 4.3,
-   "tm": 139.6
-  },
-  {
    "id": "401911348",
    "sport": "cbb",
    "kick": "2026-11-30T01:00:00Z",
@@ -1959,7 +1943,7 @@
    "mk": "total",
    "side": "over",
    "line": 152.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 4.2,
    "x": 7.0,
    "why": "edge under 7",
@@ -1975,7 +1959,7 @@
    "mk": "total",
    "side": "under",
    "line": 161.5,
-   "price": -110,
+   "price": -238.0,
    "edge": 3.2,
    "x": 6.5,
    "why": "edge under 6.5 (side: under)",
@@ -1983,20 +1967,36 @@
    "tm": 158.3
   },
   {
-   "id": "401926789",
+   "id": "401924954",
    "sport": "cbb",
-   "kick": "2026-12-01T00:00:00Z",
-   "home": "Kennesaw State",
-   "away": "Florida A&M",
+   "kick": "2026-12-01T01:00:00Z",
+   "home": "Houston Christian",
+   "away": "Western Illinois",
    "mk": "total",
    "side": "over",
-   "line": 151.5,
-   "price": -110,
-   "edge": 2.8,
+   "line": 135.5,
+   "price": -116.0,
+   "edge": 1.8,
+   "x": 5.0,
+   "why": "edge under 5 (total: low)",
+   "m": 14.6,
+   "tm": 137.3
+  },
+  {
+   "id": "401911280",
+   "sport": "cbb",
+   "kick": "2026-12-01T00:00:00Z",
+   "home": "Fairleigh Dickinson",
+   "away": "Binghamton",
+   "mk": "total",
+   "side": "over",
+   "line": 137.5,
+   "price": -104.0,
+   "edge": 2.1,
    "x": 7.0,
    "why": "edge under 7",
-   "m": 25.3,
-   "tm": 154.3
+   "m": 4.3,
+   "tm": 139.6
   },
   {
    "id": "401928625",
@@ -2007,7 +2007,7 @@
    "mk": "total",
    "side": "over",
    "line": 140.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.0,
    "x": 7.0,
    "why": "edge under 7",
@@ -2015,20 +2015,20 @@
    "tm": 142.5
   },
   {
-   "id": "401924954",
+   "id": "401926789",
    "sport": "cbb",
-   "kick": "2026-12-01T01:00:00Z",
-   "home": "Houston Christian",
-   "away": "Western Illinois",
+   "kick": "2026-12-01T00:00:00Z",
+   "home": "Kennesaw State",
+   "away": "Florida A&M",
    "mk": "total",
    "side": "over",
-   "line": 136.5,
-   "price": -110,
-   "edge": 0.8,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": 14.6,
-   "tm": 137.3
+   "line": 152.5,
+   "price": -150.0,
+   "edge": 1.8,
+   "x": 7.0,
+   "why": "edge under 7",
+   "m": 25.3,
+   "tm": 154.3
   }
  ],
  "games": {
@@ -2036,7 +2036,7 @@
    "mk": "total",
    "side": "over",
    "line": 152.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 4.2,
    "ev": null,
    "units": 0.0,
@@ -2048,7 +2048,7 @@
    "mk": "spread",
    "side": "home",
    "line": 21.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 8.3,
    "ev": null,
    "units": 0.0,
@@ -2060,7 +2060,7 @@
    "mk": "total",
    "side": "under",
    "line": 161.5,
-   "price": -110,
+   "price": -238.0,
    "edge": 3.2,
    "ev": null,
    "units": 0.0,
@@ -2081,11 +2081,11 @@
    "state": "under"
   },
   "401919034": {
-   "mk": "total",
-   "side": "over",
-   "line": 143.5,
-   "price": -274.0,
-   "edge": 8.1,
+   "mk": "spread",
+   "side": "home",
+   "line": 19.5,
+   "price": -126.0,
+   "edge": 5.0,
    "ev": null,
    "units": 0.0,
    "home": "Wichita State",
@@ -2108,7 +2108,7 @@
    "mk": "total",
    "side": "under",
    "line": 137.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 4.5,
    "ev": null,
    "units": 0.0,
@@ -2119,9 +2119,9 @@
   "401926789": {
    "mk": "total",
    "side": "over",
-   "line": 151.5,
-   "price": -110,
-   "edge": 2.8,
+   "line": 152.5,
+   "price": -150.0,
+   "edge": 1.8,
    "ev": null,
    "units": 0.0,
    "home": "Kennesaw State",
@@ -2131,9 +2131,9 @@
   "401924954": {
    "mk": "total",
    "side": "over",
-   "line": 136.5,
-   "price": -110,
-   "edge": 0.8,
+   "line": 135.5,
+   "price": -116.0,
+   "edge": 1.8,
    "ev": null,
    "units": 0.0,
    "home": "Houston Christian",
@@ -2144,7 +2144,7 @@
    "mk": "total",
    "side": "over",
    "line": 140.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2167,9 +2167,9 @@
   "401911280": {
    "mk": "total",
    "side": "over",
-   "line": 136.5,
-   "price": -110,
-   "edge": 3.1,
+   "line": 137.5,
+   "price": -104.0,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Fairleigh Dickinson",
@@ -2229,22 +2229,22 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 30731,
+  "snapshots": 30742,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 744,
-    "clvRet": 0.0183,
-    "clvT": 2.0,
-    "clv": 1.26,
-    "beat": 0.431,
-    "still": 0.239
+    "clvN": 748,
+    "clvRet": 0.0179,
+    "clvT": 1.98,
+    "clv": 1.25,
+    "beat": 0.429,
+    "still": 0.243
    },
    {
     "when": "6-24h",
-    "clvN": 6384,
+    "clvN": 6385,
     "clvRet": -0.0093,
-    "clvT": -4.69,
+    "clvT": -4.7,
     "clv": 0.59,
     "beat": 0.389,
     "still": 0.377
@@ -2260,12 +2260,12 @@
    },
    {
     "when": "<1h",
-    "clvN": 432,
+    "clvN": 433,
     "clvRet": -0.0481,
-    "clvT": -29.81,
+    "clvT": -29.88,
     "clv": -0.04,
     "beat": 0.065,
-    "still": 0.84
+    "still": 0.841
    }
   ]
  },
@@ -21123,7 +21123,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-29T23:35:38Z",
+ "checked": "2026-11-30T00:22:31Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
