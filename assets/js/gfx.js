@@ -3522,7 +3522,20 @@
     // where to watch
     if (d.watch && d.watch.length) {
       var wy = F.y + F.h - 80; g.font = '48px ' + FONT; g.fillStyle = C.teal; g.fillText('WATCH LIVE', bx, wy);
-      g.fillStyle = C.white; g.fillText(fit(g, d.watch.map(function (h) { return 'twitch.tv/' + h; }).join('  ·  '), bw - 340), bx + 320, wy);
+      // each stream with a pixel icon: a camera for a caster (data/cs.json casters), a player for the five's own streams
+      var CAM = ['.##..##.....', '#..##..#....', '.##..##.....', '########...#', '########.###', '############', '########.###', '########...#'], PLR = ['..###..', '.#####.', '.#####.', '..###..', '.......', '#######', '#######'];
+      var cast = d.casters || [], wx = bx + 320, wr = bx + bw, k = 6, wf = 48;
+      var need = function () { return d.watch.reduce(function (a, h, i) { return a + (i ? g.measureText('  ·  ').width : 0) + (cast.indexOf(h) >= 0 ? CAM : PLR)[0].length * k + 16 + g.measureText('twitch.tv/' + h).width; }, 0); };
+      while (wf > 32 && need() > wr - wx) { wf -= 2; k = wf >= 44 ? 6 : 5; g.font = wf + 'px ' + FONT; }   // every stream fits: the line steps down before one drops
+      g.fillStyle = C.white;
+      d.watch.forEach(function (h, i) {
+        var ic = cast.indexOf(h) >= 0 ? CAM : PLR, iw = ic[0].length * k, ih = ic.length * k, t = 'twitch.tv/' + h, sep = i ? '  ·  ' : '';
+        if (sep) { g.fillStyle = C.lilac; g.fillText(sep, wx, wy); wx += g.measureText(sep).width; }
+        if (wx + iw + 16 + 60 > wr) return;
+        wx = Math.round(wx); g.fillStyle = C.lilac; var iy = Math.round(wy - ih / 2);
+        ic.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row[x] === '#') g.fillRect(wx + x * k, iy + y * k, k, k); });
+        wx += iw + 16; g.fillStyle = C.white; var ft = fit(g, t, wr - wx); g.fillText(ft, wx, wy); wx += g.measureText(ft).width;
+      });
     }
     return F.canvas;
   }

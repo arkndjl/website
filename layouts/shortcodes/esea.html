@@ -898,7 +898,7 @@
         "us" (dict "name" "1NT" "logo" ("img/1nt/1nt-logo.webp" | relURL) "rank" $uW  "rec" $pv.us.rec "talent" $pv.talent.us "tier" $uT "std" (cond (gt (int ($pv.us.rank | default 0)) 0) (printf "%s%v" (cond $pv.us.tied "T-#" "#") $pv.us.rank) "") "world" $uW "flag" $uF)
         "them" (dict "name" $o.name "logo" $oLogo "rank" $oW  "rec" $o.rec "talent" $pv.talent.them "tier" $oT "std" (cond (gt (int ($o.rank | default 0)) 0) (printf "%s%v" (cond $o.tied "T-#" "#") $o.rank) "") "world" $oW "flag" $oF)
         "series" $ser "stakes" $stk "pool" $pv.pool "oppMaps" ($pv.oppMaps | default slice) "bon" ($pv.bestOf | default 1) "sides" $sides
-        "five" $five "theirFive" $tf "lineupNote" ($pv.lineupNote | default "") "watch" $watch "vetoes" $pv.vetoes "maps" $pv.maps "matchups" $pv.matchups "plan" $pv.plan "talentUs" $pv.talent.us "talentThem" $pv.talent.them }}
+        "five" $five "theirFive" $tf "lineupNote" ($pv.lineupNote | default "") "watch" $watch "casters" (site.Data.cs.casters | default slice) "vetoes" $pv.vetoes "maps" $pv.maps "matchups" $pv.matchups "plan" $pv.plan "talentUs" $pv.talent.us "talentThem" $pv.talent.them }}
     <p class="esea-pv__gfx">
       <button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="esea-fan" data-gfx-pv="{{ $gd | jsonify }}" data-gfx-title="1nt-vs-{{ $o.name }}-fan" data-gfx-date="ESEA S{{ $season }}" title="fan graphic: teams, odds, lineups, streams (4:5)">fanGFX</button>
       <button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="esea-team" data-gfx-pv="{{ $gd | jsonify }}" data-gfx-title="1nt-vs-{{ $o.name }}-team" data-gfx-date="ESEA S{{ $season }}" title="pick/ban tree and knife side (4:5)">teamGFX</button>
