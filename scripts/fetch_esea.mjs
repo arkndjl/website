@@ -369,7 +369,7 @@ const PLUS = (() => {
   return { rows, feats, raw, S, B, players: rows.length, awpers: F.filter(f => f.snipShare >= 0.25).length, lgEntry: Math.round(lgEntry * 1000) / 1000, lgClutch: Math.round(lgClutch * 1000) / 1000, lgDuel: Math.round(lgDuel * 1000) / 1000 };
 })();
 function plus(q) {
-  if (!q?.rounds || !PLUS.players) return {};
+  if (!q?.rounds || q.rounds < ROLE_MIN_R || !PLUS.players) return {};   // under 100 official rounds: no line
   const r = PLUS.raw(q), P = k => Math.round(100 + 10 * (r[k] - PLUS.S[k][0]) / PLUS.S[k][1]);
   return { entryPlus: q.entries ? P('entryPlus') : null, duelPlus: P('duelPlus'), multiPlus: P('multiPlus'), clutchPlus: P('clutchPlus'), utilPlus: P('utilPlus'),
     awpPlus: P('awpPlus'), survPlus: P('survPlus'), entryPct: q.entries ? Math.round(q.entryWins / q.entries * 100) : null };
