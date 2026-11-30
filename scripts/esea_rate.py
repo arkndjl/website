@@ -41,6 +41,51 @@ def P():
     return p
 
 
+FACTORS = ROOT / "data" / "arkrank_factors.json"
+
+
+def factors():
+    """What scripts/research/arkrank_nov30/factors.py shipped (data/arkrank_factors.json), with the live rules when
+    the file is missing or a term did not pass: idle days before a five leaves the ladder (pro 120, ESEA None = this
+    season), the head to head weight a net series win by tier (pro ARK order), Elo a playoff series won last season."""
+    f = {"idlePro": 120, "idleEsea": None, "h2h": None, "playoff": 0.0}
+    try:
+        j = json.loads(FACTORS.read_text())
+    except (OSError, ValueError):
+        return f
+    for h, k in (("pro", "idlePro"), ("esea", "idleEsea")):
+        i = (j.get("idle") or {}).get(h) or {}
+        if i.get("pick") and i.get("holds"):
+            f[k] = int(i["pick"])
+    t = ((j.get("pro") or {}).get("terms") or {}).get("h2h") or {}
+    if t.get("pass"):
+        f["h2h"] = {"top": float(t["w"]["1"][-1]), "rest": float(t["w"]["0"][-1])}
+    t = ((j.get("esea") or {}).get("terms") or {}).get("playoff") or {}
+    if t.get("pass"):
+        w = t["w"]["0"]
+        f["playoff"] = float(w[1] / w[0] * 400 / math.log(10))
+    return f
+
+
+PO_STAGES, PO_CAP = ("Playoffs", "Playoffs A"), 5
+
+
+def playoffs(E):
+    """(team id, season) -> playoff series won that season (the main bracket), capped at PO_CAP."""
+    po = defaultdict(int)
+    for m in E["matches"]:
+        if m.get("stage") in PO_STAGES and m.get("winner") in ("faction1", "faction2"):
+            w = m["f1" if m["winner"] == "faction1" else "f2"].get("id")
+            if w and w != "bye":
+                po[(w, m["season"])] = min(PO_CAP, po[(w, m["season"])] + 1)
+    return po
+
+
+def same_five(a, b, need=NEED):
+    """Two rosters are one five when they share `need` players (sets of ids or name keys)."""
+    return len(set(a) & set(b)) >= need
+
+
 def _keys(nick, gname):
     return [k for k in dict.fromkeys(names.key(c) for c in (gname, nick) if c) if len(k) >= 4]
 

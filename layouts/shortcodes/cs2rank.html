@@ -1,5 +1,5 @@
 {{- /* Counter-Strike ARK Ranking (data/cs2.json teams, scripts/cs2_model.py): every team with 15+ pro series since Feb
-       2024 and one in the last 120 days, ranked by ARK = the model's series win chance against the average top-20
+       2024 and one inside the idle limit (data/arkrank_factors.json, 60 days back from the last Valve series), ranked by ARK = the model's series win chance against the average top-20
        team. The model: player Elo (ratings follow players between teams; a roster is the mean of its five) plus
        region offsets, blended with Valve's VRS points at weights fit on Aug 2024 - Jun 2025. top= rows (default
        all 100). */ -}}
