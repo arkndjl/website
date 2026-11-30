@@ -4120,7 +4120,7 @@
     while (nfz > 56 && g.measureText(d.n).width > tw - FG) { nfz -= 4; g.font = nfz + 'px ' + FONT; }
     teamFlag(g, flag, tx, y + 70, FK);
     g.fillStyle = C.white; g.fillText(fit(g, d.n, tw - FG), tx + FG, y + 74);
-    var line = ['TIER ' + (d.tier || 4), esea ? 'ESEA ' + (d.rg || '') + ' ' + (d.div || '') : (d.rg || ''), !esea && d.vrk ? 'VALVE #' + d.vrk : ''].filter(Boolean).join(' · ').toUpperCase();
+    var line = ['TIER ' + (d.tier || 4), esea ? 'ESEA ' + (d.rg || '') + ' ' + (d.div || '') : (d.rg || ''), ''].filter(Boolean).join(' · ').toUpperCase();
     g.font = '44px ' + FONT; g.fillStyle = C.teal; g.fillText(fit(g, line, tw), tx, y + 168);
     var l3 = '', l3x = tx;
     if (d.felo && fic) { g.imageSmoothingEnabled = false; g.drawImage(fic, tx, y + 216, 48, 48); l3x = tx + 60; var hl = (d.ros || []).filter(function (p) { return p.elo; }); l3 = 'FACEIT ' + (hl.length >= 3 ? Math.round(hl.reduce(function (s, p) { return s + p.elo; }, 0) / hl.length) : d.felo) + ' ELO'; }
@@ -4139,7 +4139,6 @@
     // ---- tiles
     var T = [];
     if (world && d.rk) T.push([esea && !d.ark ? 'ARK EQUIV.' : 'ARK RANK', '#' + d.rk, 'of ' + d.of]);
-    else if (d.vrk) T.push(['VALVE RANK', '#' + d.vrk, d.vpts ? d.vpts + ' pts' : '']);
     if (d.rr) T.push([String(d.rr[2]).toUpperCase(), '#' + d.rr[0], 'of ' + d.rr[1]]);
     if (!esea) { T.push(['ELO', String(d.elo), 'ARK ' + (d.ark * 100).toFixed(1)]); if (d.rwa != null) T.push(['TEAM RWA', (d.rwa >= 0 ? '+' : '−') + Math.abs(d.rwa).toFixed(1), 'round win % added']); }
     else { T.push(['DIVISION', String(d.div || '—'), 'ESEA ' + (d.rg || '')]); var lv = (d.ros || []).filter(function (p) { return p.elo; }); if (lv.length >= 3) T.push(['FACEIT ELO', String(Math.round(lv.reduce(function (s, p) { return s + p.elo; }, 0) / lv.length)), 'mean of ' + lv.length]); }
@@ -4290,7 +4289,7 @@
     // right: the latest series, then what is scheduled (the last box takes what is left)
     var opp = function (r, rx, cy, maxw) {
       var im = oImg(r), nx = rx; if (im) { drawLogo(g, im, rx, cy - 20, 40, 40); nx += 52; }
-      var rk = r.ork ? '#' + r.ork : r.ow ? 'W#' + r.ow : ''; g.font = '26px ' + FONT; var rkw = rk ? g.measureText(rk).width + 14 : 0;
+      var rk = r.ow ? '#' + r.ow : ''; g.font = '26px ' + FONT; var rkw = rk ? g.measureText(rk).width + 14 : 0;
       g.font = txt34(rh); g.fillStyle = C.white; var nm = fit(g, r.o, maxw - (nx - rx) - rkw); g.fillText(nm, nx, cy);
       if (rk) { var nw = g.measureText(nm).width; g.font = '26px ' + FONT; g.fillStyle = C.lilac; g.fillText(rk, nx + nw + 14, cy + 2); }
     };

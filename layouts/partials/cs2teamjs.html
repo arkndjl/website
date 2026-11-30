@@ -36,12 +36,12 @@
   function when(ts) { try { return new Date(ts * 1000).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) { return ''; } }
   function usd(n) { return n >= 1e6 ? '$' + (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? '$' + Math.round(n / 1e3) + 'K' : '$' + Math.round(n); }
   function dim(s) { return s ? ' <span class="cfb__dim">' + s + '</span>' : ''; }
-  function opp(r) { return (r.ol ? '<img class="cs__logo" src="/img/cs2/' + esc(r.ok) + '.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()"> ' : '') + esc(r.o) + dim(r.ork ? '#' + r.ork : r.ow ? 'W#' + r.ow : ''); }
+  function opp(r) { return (r.ol ? '<img class="cs__logo" src="/img/cs2/' + esc(r.ok) + '.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()"> ' : '') + esc(r.o) + dim(r.ow ? '#' + r.ow : ''); }
   function box(h, rows, none, cls) { return '<div><h4>' + h + '</h4><ul class="cst__l' + (cls ? ' cst__l--' + cls : '') + '">' + (rows.join('') || '<li class="cfb__dim">' + (none || 'none') + '</li>') + '</ul></div>'; }
   function render(d) {
     var esea = d.kind === 'esea', logo = d.logo === true ? '/img/cs2/' + d.k + '.png' : d.logo;
     var ranks = [d.w != null ? 'world <b>#' + d.w + '</b>' + dim('of ' + d.wof) : '', d.rk ? (esea && d.ark == null ? 'ARK equiv. ' : 'ARK ') + '<b>#' + d.rk + '</b>' + dim('of ' + d.of) : '',
-      d.rr ? esc(d.rr[2]) + ' <b>#' + d.rr[0] + '</b>' + dim('of ' + d.rr[1]) : '', d.vrk ? 'Valve <b>#' + d.vrk + '</b>' : '', d.felo ? 'FACEIT <b>' + d.felo + '</b> elo' : '',
+      d.rr ? esc(d.rr[2]) + ' <b>#' + d.rr[0] + '</b>' + dim('of ' + d.rr[1]) : '', d.felo ? 'FACEIT <b>' + d.felo + '</b> elo' : '',
       d.usd && d.usd.y1 ? 'prizes, 12 months <b>' + usd(d.usd.y1) + '</b>' + (d.usd.rk ? dim('#' + d.usd.rk) : '') : ''].filter(Boolean).join(' · ');
     var out = '<p class="cst__top">' + (logo ? '<img src="' + esc(logo) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(d.n) + '</b>' +
       '<span class="cfb__dim">Tier ' + (d.tier || 4) + ' · ' + esc(esea ? 'ESEA ' + (d.rg || '') + ' ' + (d.div || '') : d.rg || '') + '</span>' +
