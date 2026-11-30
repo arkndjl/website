@@ -226,7 +226,7 @@
       wl.slice().sort(function (a, b) { return (b.svar == null ? -1e9 : b.svar) - (a.svar == null ? -1e9 : a.svar); }).forEach(function (p, i) { p.rkw = i + 1; });
       var wkf = data.wkFrom;
       // stats view: npxG + xA a 90 then against now, every league (FotMob rows carry their own base in w0, Understat rows in wx)
-      if (stats) __wk.rank(list, 'rknx90', function (p) { return p.more || p.fmb ? p.w0 : (p.wx || {}).nx90; }); else __wk.rank(wl, 'rkw');
+      if (stats) __wk.rank(list, 'rknx90', function (p) { return p.more || p.fmb ? p.w0 : (p.wx || {}).nx90; }); else __wk.rank(wl, 'rkw', function (p) { return p.fmb ? null : p.w0; });   // a FotMob big-five row's w0 is its npxG + xA a 90, not SVAR: no SVAR base
       __wk.show(win, wkf);
       var shown = list.length;
       if (sortKey !== 'rk') {
