@@ -1,0 +1,8 @@
+{{- /* A team's flag from its five (Noah, Nov 30): 3 of 5 from one country = that country, 3 of 5 North American = US,
+       else EU (scripts/team_flag.mjs; data/esea.json tflags, team id -> [code, how]). Context: the team id. */ -}}
+{{- with . }}{{ with index (site.Data.esea.tflags | default dict) . }}{{ $c := index . 0 }}
+{{- if in site.Data.px_flags $c -}}
+<svg class="esea-flag esea-tflag" viewBox="0 0 16 11" role="img" aria-label="{{ upper $c }}"><title>team flag: {{ upper $c }} · {{ index . 1 }}</title><use href="#px-flag-{{ $c }}"/></svg>
+{{- else -}}
+<span class="esea-flag esea-flag--cc esea-tflag" title="team flag: {{ index . 1 }}">{{ upper $c }}</span>
+{{- end }}{{ end }}{{ end -}}

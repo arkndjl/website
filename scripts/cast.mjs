@@ -25,6 +25,15 @@ function logo(avatar) {
   return fs.existsSync(path.join(ROOT, 'static', 'img', '1nt', 'opp', f)) ? `/img/1nt/opp/${f}` : avatar;
 }
 const plus = p => PLUS.map(k => (p && p[k] != null ? p[k] : null));
+// a team's flag (data/esea.json tflags: 3 of 5 one country, 3 of 5 North America = US, else EU), carried with its pixel
+// rects from the site's sprite sheet so an OBS scene needs no sprite file
+let SPR = null;
+function flag(d, id) {
+  const f = (d.tflags || {})[id]; if (!f) return null;
+  SPR ??= (() => { try { return fs.readFileSync(path.join(ROOT, 'layouts', 'partials', 'px', 'sprites.html'), 'utf8'); } catch { return ''; } })();
+  const m = new RegExp(`<symbol id="px-flag-${f[0]}"[^>]*>(.*?)</symbol>`).exec(SPR);
+  return { c: f[0], how: f[1], svg: m ? m[1] : null };
+}
 
 export function build(d, world) {
   const pv = d.preview && d.next && d.preview.id === d.next.id ? d.preview : null;
@@ -68,9 +77,9 @@ export function build(d, world) {
   return {
     asof: d.asof, season: d.season,
     match: { id: pv.id, at: pv.at, url: pv.url, bo: pv.bestOf || 1, stage: pv.stage || null, event: br?.name || d.championship?.name || null },
-    us: { name: d.team?.name || '1NT', logo: '/img/1nt/1nt-logo.webp', seed: pv.us?.rank ?? null, rec: pv.us?.rec || null, world: world?.now?.vrs ?? null,
+    us: { name: d.team?.name || '1NT', logo: '/img/1nt/1nt-logo.webp', flag: flag(d, d.team?.id), seed: pv.us?.rank ?? null, rec: pv.us?.rec || null, world: world?.now?.vrs ?? null,
       tier: world?.now?.tier ?? null, elo: pv.us?.elo5 ?? null, rwa: r1(pv.rwa?.us), st: mean(us, 'sx', 2), ark: mean(us, 'ark', 2), res: mine },
-    them: { name: o.name, logo: logo(o.avatar), seed: o.rank ?? null, rec: o.rec || null, world: wt?.w ?? null, tier: wt?.t ?? null, elo: o.elo5 ?? null, rwa: r1(pv.rwa?.them),
+    them: { name: o.name, logo: logo(o.avatar), flag: flag(d, o.id), seed: o.rank ?? null, rec: o.rec || null, world: wt?.w ?? null, tier: wt?.t ?? null, elo: o.elo5 ?? null, rwa: r1(pv.rwa?.them),
       st: mean(them, 'sx', 2), ark: mean(them, 'ark', 2), res: theirs },
     p: { win: pv.p?.win ?? null, map: sr?.mapP ?? pv.p?.mapWin ?? null, score: sr?.score || null, likely: sr?.likely || null, maps: sr?.maps ?? null,
       spread: pv.spread ? { line: pv.spread.line, score: pv.spread.score } : null, total: pv.total ? { line: pv.total.line, exp: pv.total.exp } : null },

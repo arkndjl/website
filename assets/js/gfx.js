@@ -3104,6 +3104,14 @@
     return (flagCache[code] = loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)));
   }
 
+  // a team flag (Noah, Nov 30: 3 of 5 one country, 3 of 5 North America = US, else EU), drawn at a whole-number scale with a dark rim
+  function teamFlag(g, img, x, cy, k) {
+    if (!img) return 0;
+    var fw = 16 * k, fh = 11 * k, fy = Math.round(cy - fh / 2), sm = g.imageSmoothingEnabled;
+    g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(Math.round(x) - 2, fy - 2, fw + 4, fh + 4);
+    g.imageSmoothingEnabled = false; g.drawImage(img, Math.round(x), fy, fw, fh); g.imageSmoothingEnabled = sm;
+    return fw;
+  }
   // ---- 1NT box score: both teams' tables for one map ----
   async function buildEseaBox(win, btn) {
     var box = btn.closest('.esea-m__box'); if (!box) return null;
@@ -3435,13 +3443,18 @@
     // header: logos, names, VS with the time and event under it (names stop short of the centre column)
     var hy = y + 120, cw = 560;
     var LS = 240, logos = await Promise.all([d.us, d.them].map(function (t) { return t.logo ? loadImg(t.logo) : null; }));
+    var flags = await Promise.all([d.us, d.them].map(function (t) { return t.flag ? flagImg(t.flag) : null; }));
     for (var k = 0; k < 2; k++) teamLogo(g, logos[k], k ? x + w - 60 - LS : x + 60, hy - 60, LS);
     [[d.us, 'left'], [d.them, 'right']].forEach(function (t, k) {
-      var tx = k ? x + w - 60 - (logos[k] ? LS + 36 : 0) : x + 60 + (logos[k] ? LS + 36 : 0), al = k ? 'right' : 'left';
+      var tx = k ? x + w - 60 - (logos[k] ? LS + 36 : 0) : x + 60 + (logos[k] ? LS + 36 : 0), al = k ? 'right' : 'left', FK = 4, FG = flags[k] ? 16 * FK + 20 : 0;
       var nw = w / 2 - cw / 2 - 60 - (logos[k] ? LS + 36 : 0), fs = 120, tn = (t[0].rank ? t[0].rank + ' ' : '') + t[0].name;   // headline rank = ARK Ranking; a long name steps down before it's cut
       g.textAlign = al; g.font = fs + 'px ' + FONT; while (fs > 48 && g.measureText(tn).width > nw) { fs -= 8; g.font = fs + 'px ' + FONT; }
       g.fillStyle = C.white; g.fillText(fit(g, tn, nw), tx, hy + 40);
-      if (t[0].rank) { g.font = '40px ' + FONT; g.fillStyle = C.teal; g.fillText(fit(g, 'ARK RANKING' + (t[0].tier ? ' · ' + t[0].tier : ''), nw), tx, hy + 140); }
+      // the team flag leads the line under the name, so a long name keeps its room
+      var sub = t[0].rank ? 'ARK RANKING' + (t[0].tier ? ' · ' + t[0].tier : '') : '';
+      var sf = 40; g.font = sf + 'px ' + FONT; while (sub && sf > 30 && g.measureText(sub).width > nw - FG) { sf -= 2; g.font = sf + 'px ' + FONT; } sub = sub ? fit(g, sub, nw - FG) : ''; var swd = sub ? g.measureText(sub).width : 0;
+      teamFlag(g, flags[k], k ? tx - swd - FG : tx, hy + 140, FK);
+      if (sub) { g.fillStyle = C.teal; g.fillText(sub, k ? tx : tx + FG, hy + 140); }
     });
     g.textAlign = 'center'; g.font = '96px ' + FONT; g.fillStyle = C.lilac; g.fillText('VS', x + w / 2, hy + 20);
     g.font = '38px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, d.when, cw), x + w / 2, hy + 110);
@@ -3608,10 +3621,12 @@
     for (var k = 0; k < 2; k++) {
       var t = k ? d.them : d.us;
       if (teamLogo(g, t.logo ? await loadImg(t.logo) : null, lx, y - 20, LS)) lx += LS + 28;
-      var nf = 76, nt = (t.rank ? t.rank + ' ' : '') + t.name; g.font = nf + 'px ' + FONT; while (nf > 48 && g.measureText(nt).width > w / 2 - LS - 160) { nf -= 4; g.font = nf + 'px ' + FONT; }   // a long name steps down before it's cut
-      g.fillStyle = k ? C.down : C.teal; var nm = fit(g, nt, w / 2 - LS - 160), nx0 = lx, sw0 = 0; g.fillText(nm, lx, y - 20 + LS / 2 - 18);
+      var tfl = t.flag ? await flagImg(t.flag) : null, FG = tfl ? 16 * 3 + 18 : 0;   // the team flag before the name
+      var nf = 76, nt = (t.rank ? t.rank + ' ' : '') + t.name; g.font = nf + 'px ' + FONT; while (nf > 48 && g.measureText(nt).width > w / 2 - LS - 160 - FG) { nf -= 4; g.font = nf + 'px ' + FONT; }   // a long name steps down before it's cut
+      teamFlag(g, tfl, lx, y - 20 + LS / 2 - 18, 3); lx += FG;
+      g.fillStyle = k ? C.down : C.teal; var nm = fit(g, nt, w / 2 - LS - 160 - FG), nx0 = lx - FG, sw0 = 0; g.fillText(nm, lx, y - 20 + LS / 2 - 18);
       if (t.std || t.rec) { g.font = '36px ' + FONT; g.fillStyle = C.lilac; var sl = [t.std ? 'STANDINGS ' + t.std : '', t.rec].filter(Boolean).join(' · '); g.fillText(sl, nx0, y - 20 + LS / 2 + 44); sw0 = g.measureText(sl).width; g.font = nf + 'px ' + FONT; }
-      lx += Math.max(g.measureText(nm).width, sw0 || 0) + 44;
+      lx += Math.max(g.measureText(nm).width, (sw0 || 0) - FG) + 44;
       if (!k) { g.fillStyle = C.lilac; g.font = '52px ' + FONT; g.fillText('VS', lx, y - 20 + LS / 2); lx += g.measureText('VS').width + 44; }
     }
     y += LS + 30;
@@ -3797,6 +3812,8 @@
     var et = function (t) { if (!t) return ''; var d = new Date(t); return d.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'numeric', day: 'numeric' }) + ' ' + d.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(' ', ''); };
     var short = function (n) { var q = /^(winner|loser) of (\S+)$/i.exec(n); return q ? q[2] + ' ' + q[1].toUpperCase() : n; };   // "LB34 WINNER" when the long form won't fit
     var isUs = function (m) { return m.a.id === US || m.b.id === US || m.reach != null; };
+    var FI = {}, fl = D.flags || {};   // team flags, loaded before the boxes draw
+    await Promise.all(Object.keys(fl).map(function (id) { return flagImg(fl[id]).then(function (im) { if (im) FI[id] = im; }); }));
     var BW, BH = 118, RWH = 34;
     // one match box: label line (slot, date, 1NT reach), two team rows (seed, name, score or win %), reward chip under it
     function box(m, x, y, bw) {
@@ -3822,9 +3839,11 @@
         g.textAlign = 'left';
         g.fillStyle = t.id === US ? HOT : t.tbd ? C.lilac : lost ? C.lilac : C.white;
         g.font = (t.tbd ? '24px ' : '30px ') + FONT;
-        var room = bw - 60 - 12 - (vw ? vw + 14 : 0), nm = t.n === 'BYE' ? 'bye' : t.tbd ? String(t.n).toUpperCase() : t.n;
+        var tf = t.id && FI[t.id], fo = tf ? teamFlag(g, tf, x + 58, cy, 2) + 10 : 0;
+        g.fillStyle = t.id === US ? HOT : t.tbd ? C.lilac : lost ? C.lilac : C.white;
+        var room = bw - 60 - 12 - fo - (vw ? vw + 14 : 0), nm = t.n === 'BYE' ? 'bye' : t.tbd ? String(t.n).toUpperCase() : t.n;
         if (t.tbd && g.measureText(nm).width > room) nm = short(t.n).toUpperCase();
-        g.fillText(fit(g, nm, room), x + 58, cy);
+        g.fillText(fit(g, nm, room), x + 58 + fo, cy);
       });
       if (m.rw) {
         g.font = '24px ' + FONT; var t = 'WIN: ' + String(m.rw.s).toUpperCase(), tw = g.measureText(t).width + 24;

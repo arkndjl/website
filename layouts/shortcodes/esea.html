@@ -188,7 +188,7 @@
       <li class="esea__next">
         {{- with $d.next }}
         <span class="esea__v"><span class="esea__live" aria-hidden="true"></span><span data-esea-count="{{ .at }}">{{ (time.In "America/New_York" (time (int (div .at 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span></span>
-        <span class="esea__k">next: vs {{ with .url }}<a href="{{ . }}" rel="noopener">{{ $d.next.opp.name }}</a>{{ else }}{{ $d.next.opp.name }}{{ end }}</span>
+        <span class="esea__k">next: vs {{ partial "esea/tflag.html" $d.next.opp.id }}{{ with .url }}<a href="{{ . }}" rel="noopener">{{ $d.next.opp.name }}</a>{{ else }}{{ $d.next.opp.name }}{{ end }}</span>
         {{- else }}<span class="esea__v">—</span><span class="esea__k">no match scheduled</span>{{ end }}
       </li>
     </ul>
@@ -249,7 +249,7 @@
     <summary>
       <span class="esea-m__wk">{{ with .round }}wk {{ . }}{{ else }}{{ add $i 1 }}{{ end }}</span>
       <span class="esea-m__res">{{ .result }}</span>
-      <span class="esea-m__opp">{{ with .opp.avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}<span class="cfb__dim">vs</span> {{ .opp.name }}{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with .opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}</span>
+      <span class="esea-m__opp">{{ with .opp.avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}<span class="cfb__dim">vs</span> {{ partial "esea/tflag.html" .opp.id }}{{ .opp.name }}{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with .opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}</span>
       <span class="esea-m__maps">{{ range .maps }}<span class="esea-map" data-map="{{ .map }}">{{ .map }}</span>{{ end }}</span>
       <span class="esea-m__score">{{ if $multi }}<b title="series, maps">{{ $sw }}–{{ $sl }}</b><span class="esea-m__mapsc"> · {{ end }}{{ range $j, $x := .maps }}{{ if $j }} · {{ end }}{{ $x.rf }}–{{ $x.ra }}{{ end }}{{ if $multi }}</span>{{ end }}</span>
       <span class="esea-m__me">{{ with $mine.name }}<span class="cfb__dim">{{ $me }}</span> {{ $mine.k }}-{{ $mine.d }} · {{ $mine.adr }} ADR{{ end }}</span>
@@ -268,9 +268,9 @@
     {{- range .maps }}{{ $tiles = $tiles | append (dict "l" .map "v" (printf "%v–%v" .rf .ra) "t" (cond .win "up" "down")) }}{{ end }}
     <div class="esea-m__box esea-m__box--series" data-mt-pane="s">
       <p class="esea-m__head">{{ range .maps }}<span class="esea-map" data-map="{{ .map }}">{{ .map }}</span>{{ end }}
-        <b>1NT</b>{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}{{ with $st }} <span class="cfb__dim" title="standing">{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }}</span>{{ end }}
+        {{ partial "esea/tflag.html" $d.team.id }}<b>1NT</b>{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}{{ with $st }} <span class="cfb__dim" title="standing">{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }}</span>{{ end }}
         <b class="esea-m__sc">{{ $sw }}–{{ $sl }}</b>
-        <b>{{ $m.opp.name }}</b>{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with $m.opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}
+        {{ partial "esea/tflag.html" $m.opp.id }}<b>{{ $m.opp.name }}</b>{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with $m.opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}
         <span class="cfb__dim">· {{ len .maps }} maps · {{ $ser.rf }}–{{ $ser.ra }} rounds</span>
         <button type="button" class="cfb__btn cfb__gfx esea-m__gfx" data-gfx data-gfx-mode="esea-box" data-gfx-date="{{ $dt }}" data-gfx-tiles="{{ jsonify $tiles }}" data-gfx-title="{{ $t1 }}{{ $sw }}–{{ $sl }} {{ $t2 }} :: SERIES" title="series box score graphic (16:9)">GFX</button></p>
       {{- partial "esea/boxtable.html" (dict "sides" (slice (slice "1NT" $ser.players) (slice $m.opp.name $ser.opp)) "me" $me "at" $m.at "unit" "series") }}
@@ -280,9 +280,9 @@
     {{- $rounds := add .rf .ra }}
     <div class="esea-m__box"{{ if $multi }} data-mt-pane="{{ $j }}" hidden{{ end }}>
       <p class="esea-m__head"><span class="esea-map" data-map="{{ .map }}">{{ .map }}</span>
-        <b>1NT</b>{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}{{ with $st }} <span class="cfb__dim" title="standing">{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }}</span>{{ end }}
+        {{ partial "esea/tflag.html" $d.team.id }}<b>1NT</b>{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}{{ with $st }} <span class="cfb__dim" title="standing">{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }}</span>{{ end }}
         <b class="esea-m__sc">{{ .rf }}–{{ .ra }}</b>
-        <b>{{ $m.opp.name }}</b>{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with $m.opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}
+        {{ partial "esea/tflag.html" $m.opp.id }}<b>{{ $m.opp.name }}</b>{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with $m.opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}
         <span class="cfb__dim">· {{ $rounds }} rounds{{ with $st }} · current ARK Ranking{{ end }}</span>
         <button type="button" class="cfb__btn cfb__gfx esea-m__gfx" data-gfx data-gfx-mode="esea-box" data-gfx-date="{{ with $m.at }}{{ (time.In "America/New_York" (time (int (div . 1000)))).Format "Jan 2, 2006" }}{{ end }}" data-gfx-title="1NT {{ with $st }}{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }} {{ end }}{{ with site.Data.esea_world }}{{ with .now }}W#{{ .vrs }} {{ end }}{{ end }}{{ .rf }}–{{ .ra }} {{ $m.opp.name }}{{ with $m.opp.rank }} {{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}{{ end }}{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} W#{{ .w }}{{ end }}{{ end }} :: {{ .map }}" title="box score graphic (16:9)">GFX</button></p>
       {{- partial "esea/boxtable.html" (dict "sides" (slice (slice "1NT" .players) (slice $m.opp.name .opp)) "me" $me "at" $m.at "unit" "map") }}
@@ -294,7 +294,7 @@
   <div class="esea-m is-tbd">
     <span class="esea-m__wk">{{ with .round }}wk {{ . }}{{ else }}{{ add $i 1 }}{{ end }}</span>
     <span class="esea-m__res">·</span>
-    <span class="esea-m__opp"><span class="cfb__dim">vs</span> {{ .opp.name }}</span>
+    <span class="esea-m__opp"><span class="cfb__dim">vs</span> {{ partial "esea/tflag.html" .opp.id }}{{ .opp.name }}</span>
     <span class="esea-m__maps">{{ range .maps }}<span class="esea-map" data-map="{{ .map }}">{{ .map }}</span>{{ end }}</span>
     <span class="esea-m__score cfb__dim">{{ if eq .status "ONGOING" }}live{{ else }}upcoming{{ end }}{{ with $d.preview }}{{ if eq .id $m.id }}{{ with .spread }} · <b class="esea-m__line" title="predicted round spread">{{ if gt (float .line) 0 }}1NT −{{ partial "num.html" (slice "%.1f" (float .line)) }}{{ else }}1NT +{{ partial "num.html" (slice "%.1f" (math.Abs (float .line))) }}{{ end }}</b>{{ end }}{{ end }}{{ end }}
       {{- $ou := $d.ou }}{{ with $d.preview }}{{ if eq .id $m.id }}{{ with .total }}{{ $ou = . }}{{ end }}{{ end }}{{ end }}
@@ -668,9 +668,9 @@
   {{- if $pv }}{{ $o := $pv.opp }}
   <div class="esea-pv__body">
     <div class="esea-pv__head">
-      <div class="esea-pv__team"><b>1NT</b> {{ with $pv.talent.us }}{{ partial "esea/stars.html" (dict "t" (dict "stars" (div (math.Round (mul (float .) 2)) 2) "exact" .)) }}{{ end }}{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}<span class="cfb__dim">{{ with $pv.us.rank }}{{ if $pv.us.tied }}T-#{{ else }}#{{ end }}{{ . }} · {{ end }}{{ $pv.us.rec }} · elo {{ with $pv.us.elo }}{{ lang.FormatNumber 0 . }}{{ end }}</span></div>
+      <div class="esea-pv__team">{{ partial "esea/tflag.html" $d.team.id }}<b>1NT</b> {{ with $pv.talent.us }}{{ partial "esea/stars.html" (dict "t" (dict "stars" (div (math.Round (mul (float .) 2)) 2) "exact" .)) }}{{ end }}{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}<span class="cfb__dim">{{ with $pv.us.rank }}{{ if $pv.us.tied }}T-#{{ else }}#{{ end }}{{ . }} · {{ end }}{{ $pv.us.rec }} · elo {{ with $pv.us.elo }}{{ lang.FormatNumber 0 . }}{{ end }}</span></div>
       <div class="esea-pv__mid"><span class="esea-pv__vs">VS</span><span class="esea-rk">Bo{{ $pv.bestOf | default 1 }}{{ with $pv.stage }} · {{ lower . }}{{ end }}</span><span class="cfb__dim esea-pv__when" data-at="{{ $pv.at }}">{{ (time.In "America/New_York" (time (int (div $pv.at 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span></div>
-      <div class="esea-pv__team is-them">{{ with $o.avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<b>{{ $o.name }}</b> {{ with $pv.talent.them }}{{ partial "esea/stars.html" (dict "t" (dict "stars" (div (math.Round (mul (float .) 2)) 2) "exact" .)) }}{{ end }}{{ with site.Data.esea_world }}{{ with index .teams ($o.id | default "") }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}<span class="cfb__dim">{{ with $o.rank }}{{ if $o.tied }}T-#{{ else }}#{{ end }}{{ . }} · {{ end }}{{ $o.rec }} · elo {{ with $o.elo }}{{ lang.FormatNumber 0 . }}{{ end }}</span></div>
+      <div class="esea-pv__team is-them">{{ with $o.avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}{{ partial "esea/tflag.html" $o.id }}<b>{{ $o.name }}</b> {{ with $pv.talent.them }}{{ partial "esea/stars.html" (dict "t" (dict "stars" (div (math.Round (mul (float .) 2)) 2) "exact" .)) }}{{ end }}{{ with site.Data.esea_world }}{{ with index .teams ($o.id | default "") }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}<span class="cfb__dim">{{ with $o.rank }}{{ if $o.tied }}T-#{{ else }}#{{ end }}{{ . }} · {{ end }}{{ $o.rec }} · elo {{ with $o.elo }}{{ lang.FormatNumber 0 . }}{{ end }}</span></div>
     </div>
     <div class="esea-pv__prob" title="win probability = log-odds blend: FACEIT elo {{ with $pv.w }}.{{ .elo }}{{ end }}, team elo (stars) {{ with $pv.w }}.{{ .rating }}{{ end }}{{ with $pv.rwa }}, RWA 1.0 (five {{ partial "num.html" (slice "%+.1f" (float .us)) }} v {{ partial "num.html" (slice "%+.1f" (float .them)) }}){{ else }}{{ with $pv.pelo }}, ESEA player Elo 1.0 (five {{ .us }} v {{ .them }}){{ end }}{{ end }} (S59 fit; map and role terms shown, unweighted)">
       <i style="width: {{ $pv.p.win }}%"></i><span>1NT {{ $pv.p.win }}%</span><span>{{ sub 100 $pv.p.win }}% {{ $o.name }}</span>
@@ -892,10 +892,11 @@
       {{- $rw := slice }}{{ range $b.rewards }}{{ $rw = $rw | append (dict "s" .s "top" .top "p" (index $b.odds (printf "top%v" .top))) }}{{ end }}
       {{- $stk = dict "slot" .from "win" (dict "n" .n "opp" .opp.name "tbd" .opp.tbd) "lose" $lose "rewards" $rw }}
     {{- end }}{{ end }}{{ end }}
+    {{- $tfl := site.Data.esea.tflags | default dict }}{{ $uF := "" }}{{ with index $tfl ($d.team.id | default "") }}{{ $uF = index . 0 }}{{ end }}{{ $oF := "" }}{{ with index $tfl ($o.id | default "") }}{{ $oF = index . 0 }}{{ end }}
     {{- $gd := dict "opp" $o.name "when" (printf "%s ET" ((time.In "America/New_York" (time (int (div $pv.at 1000)))).Format "Mon Jan 2 · 3:04 PM")) "event" (printf "ESEA S%v · Main · Bo%v" $season ($pv.bestOf | default 1)) "bo" (printf "Bo%v" ($pv.bestOf | default 1))
         "win" $pv.p.win "line" $ln "score" (cond (ge (float $pv.spread.line) 0) (printf "1NT %s" $pv.spread.score) (printf "%s %s" $o.name $pv.spread.score))
-        "us" (dict "name" "1NT" "logo" ("img/1nt/1nt-logo.webp" | relURL) "rank" $uW  "rec" $pv.us.rec "talent" $pv.talent.us "tier" $uT "std" (cond (gt (int ($pv.us.rank | default 0)) 0) (printf "%s%v" (cond $pv.us.tied "T-#" "#") $pv.us.rank) "") "world" $uW)
-        "them" (dict "name" $o.name "logo" $oLogo "rank" $oW  "rec" $o.rec "talent" $pv.talent.them "tier" $oT "std" (cond (gt (int ($o.rank | default 0)) 0) (printf "%s%v" (cond $o.tied "T-#" "#") $o.rank) "") "world" $oW)
+        "us" (dict "name" "1NT" "logo" ("img/1nt/1nt-logo.webp" | relURL) "rank" $uW  "rec" $pv.us.rec "talent" $pv.talent.us "tier" $uT "std" (cond (gt (int ($pv.us.rank | default 0)) 0) (printf "%s%v" (cond $pv.us.tied "T-#" "#") $pv.us.rank) "") "world" $uW "flag" $uF)
+        "them" (dict "name" $o.name "logo" $oLogo "rank" $oW  "rec" $o.rec "talent" $pv.talent.them "tier" $oT "std" (cond (gt (int ($o.rank | default 0)) 0) (printf "%s%v" (cond $o.tied "T-#" "#") $o.rank) "") "world" $oW "flag" $oF)
         "series" $ser "stakes" $stk "pool" $pv.pool "oppMaps" ($pv.oppMaps | default slice) "bon" ($pv.bestOf | default 1) "sides" $sides
         "five" $five "theirFive" $tf "lineupNote" ($pv.lineupNote | default "") "watch" $watch "vetoes" $pv.vetoes "maps" $pv.maps "matchups" $pv.matchups "plan" $pv.plan "talentUs" $pv.talent.us "talentThem" $pv.talent.them }}
     <p class="esea-pv__gfx">
@@ -1066,7 +1067,8 @@
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
   </div>
   {{- with .gfx }}{{ $tp := "" }}{{ with $b.odds }}{{ $tp = .title }}{{ end }}
-  <div class="esea__gfxbar"><button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="esea-bracket" data-gfx-br="{{ merge . (dict "title" (printf "1NT :: S%v Main playoffs" $season) "title_p" $tp "rewards" $b.rewards) | jsonify }}" data-gfx-title="1nt-s{{ $season }}-bracket" data-gfx-date="{{ now.Format "Jan 2" }}" title="bracket graphic: 1NT's upper corner, lower path, rewards (16:9)">GFX</button></div>
+  {{- $bfl := dict }}{{ $tfl := $d.tflags | default dict }}{{ range $b.groups }}{{ range .rounds }}{{ range .m }}{{ range slice .a .b }}{{ with . }}{{ $tid := .id | default "" }}{{ with index $tfl $tid }}{{ $bfl = merge $bfl (dict $tid (index . 0)) }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
+  <div class="esea__gfxbar"><button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="esea-bracket" data-gfx-br="{{ merge . (dict "title" (printf "1NT :: S%v Main playoffs" $season) "title_p" $tp "rewards" $b.rewards "flags" $bfl) | jsonify }}" data-gfx-title="1nt-s{{ $season }}-bracket" data-gfx-date="{{ now.Format "Jan 2" }}" title="bracket graphic: 1NT's upper corner, lower path, rewards (16:9)">GFX</button></div>
   {{- end }}
   {{- range .groups }}{{ $g := . }}
   <p class="esea-br__h">{{ .label }}</p>
@@ -1082,7 +1084,7 @@
         {{- range $k, $t := slice .a .b }}{{ $n := add $k 1 }}{{ $won := or (eq $m.w $n) (and $m.bye (ne $t.name "BYE")) }}
         <a class="esea-br__t{{ if $won }} is-w{{ else if or $m.w $m.bye }} is-l{{ end }}{{ if or $t.tbd (eq $t.name "BYE") }} is-tbd{{ end }}{{ if eq $t.id "a6e9c61b-de50-47d4-9fc8-3f03a13c4d4a" }} is-1nt{{ end }}"{{ with $m.url }} href="{{ . }}" rel="noopener"{{ end }}>
           <span class="esea-br__sd">{{ with $t.seed }}{{ . }}{{ end }}</span>
-          <span class="esea-br__n">{{ if eq $t.name "BYE" }}bye{{ else }}{{ $t.name }}{{ end }}</span>{{ with $t.id }}{{ with index $wt . }}<span class="esea-br__wr" title="world rank: one ladder of ARK-rated teams and active ESEA fives">W#{{ .w }}</span>{{ end }}{{ end }}
+          <span class="esea-br__n">{{ partial "esea/tflag.html" $t.id }}{{ if eq $t.name "BYE" }}bye{{ else }}{{ $t.name }}{{ end }}</span>{{ with $t.id }}{{ with index $wt . }}<span class="esea-br__wr" title="world rank: one ladder of ARK-rated teams and active ESEA fives">W#{{ .w }}</span>{{ end }}{{ end }}
           <b class="esea-br__v">{{ if $m.bye }}{{ if $won }}✓{{ end }}{{ else if $m.s }}{{ index $m.s $k }}{{ else if $m.p }}{{ $q := cond (eq $k 0) (float $m.p) (sub 1.0 (float $m.p)) }}{{ partial "num.html" (slice "%.0f" (mul $q 100)) }}%{{ end }}</b>
         </a>
         {{- end }}{{ with .rw }}
@@ -1150,7 +1152,7 @@
   {{- range sort . "powerRank" }}
   <tr{{ if eq .id "a6e9c61b-de50-47d4-9fc8-3f03a13c4d4a" }} class="is-me"{{ end }}>
     <td class="cfb__num" data-v="{{ .powerRank }}"><b>#{{ .powerRank }}</b></td>
-    <td>{{ with .avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}{{ .name | default "?" }}{{ with .group }} <span class="cfb__dim">{{ . }}</span>{{ end }}</td>
+    <td>{{ with .avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}{{ partial "esea/tflag.html" .id }}{{ .name | default "?" }}{{ with .group }} <span class="cfb__dim">{{ . }}</span>{{ end }}</td>
     <td class="cfb__num" data-v="{{ .rank }}">{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }}</td>
     <td class="cfb__num" data-v="{{ .w }}">{{ .w }}–{{ .l }}</td><td class="cfb__num">{{ .pts }}</td>
     <td class="cfb__num {{ if ge (int .rd) 0 }}cfb__up{{ else }}cfb__down{{ end }}" data-v="{{ .rd }}">{{ if gt (int .rd) 0 }}+{{ end }}{{ .rd }}</td><td class="cfb__num">{{ .maps }}</td>

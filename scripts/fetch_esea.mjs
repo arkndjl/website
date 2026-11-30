@@ -13,6 +13,7 @@ import zlib from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PELO, PELO_DIV, FIVE_V, archiveGames, replayElo, teamHistory, fiveWeights, restrict, wmean } from './esea_five.mjs';
+import { teamFlag } from './team_flag.mjs';
 import { price, readLog, writeLog, merge as mergeLog, settle, advKey, isAdvanced, inSeason, pickSeason } from './esea_league_log.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -855,6 +856,7 @@ const POWER_W = { rd: 0.20, ark: 0.20, elo: 0.60 };
 // per 100 elo, flatter than FACEIT's 400, since a top-5 average isn't the five that plays)
 const ELO_SCALE = 600;
 const pEloGap = d => 1 / (1 + 10 ** (-d / ELO_SCALE));
+const TEAM_MAPS = {};   // team id -> [[player id, league maps this season]] (team flags)
 async function rankings() {
   const ids = Object.keys(standings); if (!ids.length) return null;
   const toLine = (q, R) => ({ k: q[0], d: q[1], a: q[2], adr: q[3], k2: q[4], k3: q[5], k4: q[6], k5: q[7], entries: q[8], entryWins: q[9], c11: q[10], c12: q[11],
@@ -886,6 +888,7 @@ async function rankings() {
       }
     }
   }
+  for (const P of Object.values(pl)) if (P.id) (TEAM_MAPS[P.tid] ||= []).push([P.id, P.maps]);
   const rows = [];
   for (const tid of ids) {
     const st = standings[tid], a = tark[tid];
@@ -2167,6 +2170,24 @@ function bracket() {
 // it had on file, and the season just finished keeps its own
 for (const [sn, v] of Object.entries(prev.seasons || {})) if (+sn < SEASON && !pastSeasons[sn]) pastSeasons[sn] = v;
 if (prev.season && prev.season < SEASON && !pastSeasons[prev.season] && prev.players?.length) pastSeasons[prev.season] = prev.players;
+// team flags (Noah, Nov 30; scripts/team_flag.mjs): the five who played the most of the team's league maps this season, filled
+// from its FACEIT member list when fewer than five have played; every team on the standings, the schedule and the bracket
+const tflags = {};
+await (async () => {
+  const ids = new Set([TEAM_ID, ...Object.keys(standings), ...matches.map(m => m.opp?.id), next?.opp?.id]);
+  for (const m of poM) { ids.add(m.teams?.faction1?.faction_id); ids.add(m.teams?.faction2?.faction_id); }
+  const ccOf = async pid => { if (!(pid in countries)) countries[pid] = (await api(`/players/${pid}`).catch(() => null))?.country?.toLowerCase() || null; return countries[pid]; };
+  for (const tid of ids) {
+    if (!tid) continue;
+    const five = (TEAM_MAPS[tid] || []).sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => x[0]);
+    if (five.length < 5) for (const mb of (await api(`/teams/${tid}`).catch(() => null))?.members || []) {
+      if (five.length >= 5) break;
+      if (!five.includes(mb.user_id)) { if (mb.country && !(mb.user_id in countries)) countries[mb.user_id] = String(mb.country).toLowerCase(); five.push(mb.user_id); }
+    }
+    const cc = []; for (const pid of five) cc.push(await ccOf(pid));
+    const f = teamFlag(cc); if (f) tflags[tid] = f;
+  }
+})().catch(e => console.log('team flags:', e.message));
 const out = {
   season: SEASON, asof: new Date().toISOString(),
   championship: { id: champId, name: champ?.name || champs.get(champId)?.name || null,
@@ -2179,7 +2200,7 @@ const out = {
     streak, form: done.slice(-5).map(m => m.result).join('') },
   next: next && { id: next.id, at: next.at, opp: next.opp, url: next.url, status: next.status },
   bracket: safe(bracket),
-  standing: standings[TEAM_ID] || null, leaderboards: lbSeen, format: FORMAT, stakes: safe(stakes), sim: safe(simulate), calibration, calib, ou: safe(() => totals(0.5)), combos: combo, plusBase: { players: PLUS.players, awpers: PLUS.awpers, entry: PLUS.lgEntry, clutch: PLUS.lgClutch }, roleBase: ROLE_BASE, preview: prev_, countries, allTime: allT, members, memberLog,
+  standing: standings[TEAM_ID] || null, leaderboards: lbSeen, format: FORMAT, stakes: safe(stakes), sim: safe(simulate), calibration, calib, ou: safe(() => totals(0.5)), combos: combo, plusBase: { players: PLUS.players, awpers: PLUS.awpers, entry: PLUS.lgEntry, clutch: PLUS.lgClutch }, roleBase: ROLE_BASE, preview: prev_, countries, tflags, allTime: allT, members, memberLog,
   statKeys: [...statKeys].sort(), rankings: RANKINGS, arkModel: { fitted: ARK_MODEL.fitted, maps: ARK_MODEL.n, r2: ARK_MODEL.r2, beta: Object.fromEntries(Object.entries(ARK_MODEL.beta).map(([k, v]) => [k, Math.round(v * 1000) / 1000])), centre: Math.round(ARK_MU * 10000) / 10000, stretch: Math.round(ARK_K * 100) / 100 }, matches, pool: Object.values(pool).sort((a, b) => (b.w + b.l) - (a.w + a.l) || b.w - a.w), players, seasons: pastSeasons, profile: prof,
 };
 saveCache();
