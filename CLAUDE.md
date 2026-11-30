@@ -191,6 +191,12 @@
   from the last Valve series on file (`arkPool.idle` in data/cs2.json), ESEA 90 days; retest `arkrank_idle`. One five once:
   an ESEA team is dropped when it shares its name or three players with a ranked pro team, or three players with a later
   ESEA team (`dedup` in data/esea_world.json).
+- North America rank (Noah, Nov 30): `nar` / `narOf` on `now` and each week = 1NT on the ladder of ARK-rated teams Valve lists in
+  the Americas outside South America (the board's flag) and the active NA ESEA fives, by week the same way as the world rank.
+  Chart: `layouts/partials/esea/wrchart.html` (world_rank.exe), drawn in the browser at the window's pixel size: world (lilac) and
+  North America (teal) on two inverted scales, regular-season bands (iris), playoff bands (gold), pixel icons for season start,
+  playoffs, promoted, relegated and best rank, a square a playoff series, a week readout on hover or tap. A new milestone = a
+  7 x 7 bitmap in `IC`, a colour in `COL`, a `marks.push` and a legend row.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 

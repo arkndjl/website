@@ -1113,29 +1113,13 @@
   </div>
   <div class="lzf__body">
     <ul class="esea__tiles lzf__tiles">
-      <li><span class="esea__v">#{{ $now.vrs }}</span><span class="esea__k" title="1NT's five among {{ $now.of }} teams: {{ $now.pool }} ARK-rated and {{ $now.esea }} ESEA fives this season">world</span></li>
+      <li><span class="esea__v">#{{ $now.vrs }}</span><span class="esea__k" title="1NT's five among {{ $now.of }} teams: {{ $now.pool }} ARK-rated and {{ $now.esea }} active ESEA fives">world</span></li>
       <li><span class="esea__v"><span class="cs__t cs__t--{{ $now.tier }}">T{{ $now.tier }}</span></span><span class="esea__k" title="Tier 5 = ESEA Advanced level, Tier 6 = ESEA Main level (region medians on the pro scale)">tier</span></li>
-      <li><span class="esea__v">#{{ $now.na }}</span><span class="esea__k" title="among {{ $now.naOf }} NA ESEA teams this season (Advanced, Main, Intermediate)">NA ESEA</span></li>
+      {{- with $now.nar }}<li><span class="esea__v">#{{ . }}</span><span class="esea__k" title="1NT's five among {{ $now.narOf }} North American teams: {{ $now.naPro }} ARK-rated and the active NA ESEA fives">North America</span></li>{{ end }}
+      <li><span class="esea__v">#{{ $now.na }}</span><span class="esea__k" title="among {{ $now.naOf }} active NA ESEA fives (Advanced, Main, Intermediate)">NA ESEA</span></li>
       <li><span class="esea__v">{{ partial "num.html" (slice "%+.0f" (float $now.s)) }}</span><span class="esea__k" title="the five's mean player Elo plus Valve's Americas offset, pro scale">rating</span></li>
     </ul>
-    {{- with $w.weekly }}{{ $pts := . }}{{ $n := len . }}
-    {{- if gt $n 1 }}{{ $lo := (index . 0).vrs }}{{ $hi := $lo }}{{ range . }}{{ if lt .vrs $lo }}{{ $lo = .vrs }}{{ end }}{{ if gt .vrs $hi }}{{ $hi = .vrs }}{{ end }}{{ end }}
-    {{- $span := math.Max (float (sub $hi $lo)) 50.0 }}{{ $W := 400 }}{{ $H := 80.0 }}{{ $sw := div (float $W) (sub $n 1) }}
-    <div class="lzf__tr esea-wr__tr">
-      <p class="lzf__trh"><span class="esea__k">world rank, weekly</span> <b>#{{ (index . (sub $n 1)).vrs }}</b>{{ $dl := sub (index . 0).vrs (index . (sub $n 1)).vrs }} <span class="{{ if ge $dl 0 }}cfb__up{{ else }}cfb__down{{ end }}">{{ if gt $dl 0 }}+{{ end }}{{ $dl }}</span></p>
-      <svg class="lzf__trc esea-wr__c" viewBox="0 0 {{ $W }} {{ $H }}" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="1NT world rank by week, best at the top">
-        {{- range $i, $p := $pts }}{{ $y := add 2.0 (mul (div (float (sub $p.vrs $lo)) $span) (sub $H 4)) }}
-        {{- if lt $i (sub $n 1) }}{{ $nx := index $pts (add $i 1) }}{{ $y2 := add 2.0 (mul (div (float (sub $nx.vrs $lo)) $span) (sub $H 4)) }}<rect x="{{ mul $i $sw }}" y="{{ sub $y 1 }}" width="{{ $sw }}" height="2" class="lzf__trl"><title>{{ $p.d }} · #{{ $p.vrs }} of {{ $p.of }} · S{{ $p.season }} {{ $p.div }}</title></rect><rect x="{{ sub (mul (add $i 1) $sw) 1 }}" y="{{ sub (math.Min $y $y2) 1 }}" width="2" height="{{ add (math.Abs (sub $y2 $y)) 2 }}" class="lzf__trl"/>{{ end }}
-        {{- end }}
-        {{- /* division moves (data/esea_milestones.json): a column at the first week of the new season */}}
-        {{- with site.Data.esea_milestones }}{{ range .seasons }}{{ if and .move .start }}{{ $mv := . }}{{ $sd := (time.In "America/New_York" (time (int (div .start 1000)))).Format "2006-01-02" }}
-          {{- $ix := -1 }}{{ range $i, $p := $pts }}{{ if and (lt $ix 0) (ge $p.d $sd) }}{{ $ix = $i }}{{ end }}{{ end }}
-          {{- if ge $ix 0 }}<rect x="{{ sub (mul $ix $sw) 1 }}" y="0" width="2" height="{{ $H }}" class="esea-wr__mv{{ if eq $mv.move "down" }} is-down{{ end }}"><title>S{{ $mv.season }} · {{ if eq $mv.move "up" }}promoted{{ else }}relegated{{ end }} to {{ $mv.div }}</title></rect>{{ end }}
-        {{- end }}{{ end }}{{ end }}
-      </svg>
-      <p class="esea-fc__axis lzf__axis"><span>{{ (time (index . 0).d).Format "Jan 2006" }}</span><span>best #{{ $lo }} · worst #{{ $hi }}</span><span>{{ (time (index . (sub $n 1)).d).Format "Jan 2" }}</span></p>
-    </div>
-    {{- end }}{{ end }}
+    {{- if gt (len $w.weekly) 1 }}{{ partial "esea/wrchart.html" $w }}{{ end }}
   </div>
   <div class="win__status"><span>ARK-rated teams and ESEA fives on one ladder · ESEA S{{ index $w.seasons 0 }}–S{{ index $w.seasons 1 }} (FACEIT) on the pro scale · {{ (time $w.asof).Format "Jan 2" }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>

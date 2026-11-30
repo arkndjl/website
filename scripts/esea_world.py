@@ -334,6 +334,22 @@ def main():
     # World ladder by week (Nov 30): the week's ratings and field are point in time, and 1NT's share of every region's
     # ESEA fives rated above it that week (qw) is read off today's field, so a season with more teams does not move it.
     field = [v for v in cur]
+    # North America's own ladder (Noah, Nov 30): the ARK-rated teams Valve lists in the Americas outside South America
+    # (the board's flag) and the active NA ESEA fives; by week, 1NT's share of that week's NA ESEA fives above it (q)
+    # is read off today's NA field, as the world rank is
+    SOUTH = {"br", "ar", "cl", "uy", "pe", "co", "py", "bo", "ec", "ve"}
+    napro = sorted(W0 * t["pl"] / 400 + W1 * (t.get("vpts") or 400) / 400 for t in board_t
+                   if t.get("rg") == "Americas" and t.get("fl") not in SOUTH and t.get("pl") is not None)
+    nacur = sorted(val[tid] for tid in on if latest[tid][0] == "NA" and tid != ME)
+
+    def na_rank(s):
+        return 1 + sum(v > arkz(s) for v in napro) + sum(v > s for v in nacur)
+
+    def na_today(q):
+        if not nacur:
+            return None
+        return na_rank(nacur[min(len(nacur) - 1, max(0, int(round((1 - q) * (len(nacur) - 1)))))])
+    natotal = len(napro) + len(nacur) + 1
     total = len(lad1) + len(cur) + (0 if ME in on else 1)
 
     def on_today(q):
@@ -345,8 +361,10 @@ def main():
         x["raw"] = x["vrs"]
         x["vrs"] = on_today(x["qw"])
         x["of"] = total
+        x["nar"], x["narOf"] = na_today(x["q"]), natotal
     now["raw"], now["ark"] = now["vrs"], 1 + sum(v > arkz(now["s"]) for v in lad1)
     now["vrs"], now["of"], now["pool"], now["esea"] = teams[ME]["w"] if ME in teams else world(now["s"]), total, len(lad1), len(cur)
+    now["nar"], now["narOf"], now["naPro"] = na_rank(now["s"]), natotal, len(napro)
     for x in pts + [now]:
         x["q"], x["qw"] = round(x["q"], 3), round(x["qw"], 3)
         x.pop("field", None)
