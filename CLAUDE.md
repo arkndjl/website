@@ -171,6 +171,18 @@
 - Elo (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page and card, never "talent" or "stars"; the FACEIT elo column
   beside it is "FACEIT". The numbers and the grade (`grade()` in fetch_esea.mjs, `talent` keys in the data) are unchanged.
 
+## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)
+
+- `scripts/esea_world.py` -> `data/esea_world.json` (esea-research.yml, Mondays): every region's ESEA results through
+  `scripts/esea_rate.py`, a player Elo with no pro players inside it, each region's division levels fit on the results
+  (`fit_gaps`, refit every run), then one offset a region onto the pro scale from players whose pro lineup matches their
+  ESEA five by three names (`bridges`, `link`; a name alone is never a bridge). Settings in `data/esea_rate_fit.json`,
+  written only by `scripts/research/arkrank_nov30/world.py` (tune seasons 54-55, held 56 on: log loss .687 to .652,
+  t -4.94). World rank stays the ARK Ranking equivalent (Noah, Nov 23); a forfeit win counts as a win.
+- The file is replaced only when `check()` passes, and the run ends red otherwise or when the region file is over nine
+  days old. esea.yml starts the workflow when the file is over eight days old; data/freshness.json lists it under esea.
+  `python3 scripts/esea_world.py --test` after a change (build gate). Process entry "World rank".
+
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
 - A failed or deferred test with a later retest goes into `data/retests.json` in the same PR (trigger, gate, `after` =

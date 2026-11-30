@@ -1,0 +1,347 @@
+{
+ "asof": "2026-11-30",
+ "data": "2026-11-30T17:09:31.815Z",
+ "tune": [
+  54,
+  55
+ ],
+ "heldFrom": 56,
+ "bridges": {
+  "names": 2739,
+  "lineup": 1522,
+  "lineup2": 1741,
+  "anchors": 810
+ },
+ "base": {
+  "tune": 0.7196,
+  "held": 0.6869,
+  "slope": 0.571,
+  "acc": 0.573
+ },
+ "picked": "levels",
+ "new": {
+  "tune": 0.6668,
+  "held": 0.652,
+  "slope": 1.292,
+  "acc": 0.619,
+  "d": -0.03482,
+  "tMonth": -4.94,
+  "months": [
+   11,
+   11
+  ],
+  "tDay": -12.77,
+  "pDay": 1.1884480723977131e-29
+ },
+ "other": {
+  "tune": 0.692,
+  "held": 0.6752,
+  "slope": 1.157,
+  "acc": 0.589,
+  "d": -0.0117,
+  "tMonth": -3.19,
+  "months": [
+   10,
+   11
+  ],
+  "tDay": -5.97,
+  "pDay": 3.875824810196511e-09
+ },
+ "held": {
+  "n": 12086,
+  "coin": 0.6931
+ },
+ "chain": {
+  "start": 0.72697,
+  "steps": [
+   {
+    "step": "lineup bridges",
+    "tune": 0.72581,
+    "dTune": -0.00115
+   },
+   {
+    "step": "lineup bridges (two names)",
+    "tune": 0.72551,
+    "dTune": -0.0003
+   },
+   {
+    "step": "K 128 to 64",
+    "tune": 0.71075,
+    "dTune": -0.01476
+   },
+   {
+    "step": "Kmin 26 to 12",
+    "tune": 0.71053,
+    "dTune": -0.00022
+   },
+   {
+    "step": "n0 50 to 15",
+    "tune": 0.70951,
+    "dTune": -0.00102
+   },
+   {
+    "step": "span 0.5 to 0.3",
+    "tune": 0.70914,
+    "dTune": -0.00037
+   },
+   {
+    "step": "y3 1.0 to 0.7",
+    "tune": 0.70817,
+    "dTune": -0.00097
+   },
+   {
+    "step": "rho 1.0 to 0.7",
+    "tune": 0.70395,
+    "dTune": -0.00422
+   },
+   {
+    "step": "anchor 30 to 80",
+    "tune": 0.69228,
+    "dTune": -0.01166
+   },
+   {
+    "step": "Kmin 12 to 26",
+    "tune": 0.69204,
+    "dTune": -0.00025
+   }
+  ]
+ },
+ "levels": {
+  "start": 0.68734,
+  "steps": [
+   {
+    "step": "K 32 to 24",
+    "tune": 0.68722,
+    "dTune": -0.00013
+   },
+   {
+    "step": "tk 0.0 to 32",
+    "tune": 0.68467,
+    "dTune": -0.00255
+   },
+   {
+    "step": "lv 0.0 to 100",
+    "tune": 0.6794,
+    "dTune": -0.00526
+   },
+   {
+    "step": "rho 1.0 to 0.85",
+    "tune": 0.67925,
+    "dTune": -0.00015
+   },
+   {
+    "step": "y3 1.0 to 0.5",
+    "tune": 0.67818,
+    "dTune": -0.00108
+   },
+   {
+    "step": "span 0.5 to 0.2",
+    "tune": 0.6774,
+    "dTune": -0.00078
+   },
+   {
+    "step": "division levels EU Adv 350, EU Mai 175, NA Adv 450, NA Mai 75",
+    "tune": 0.66788,
+    "dTune": -0.00951
+   },
+   {
+    "step": "K 24 to 32",
+    "tune": 0.66774,
+    "dTune": -0.00014
+   },
+   {
+    "step": "Kmin 32 to 12",
+    "tune": 0.66756,
+    "dTune": -0.00018
+   },
+   {
+    "step": "tk 32 to 16",
+    "tune": 0.66752,
+    "dTune": -4e-05
+   },
+   {
+    "step": "y3 0.5 to 0.6",
+    "tune": 0.66748,
+    "dTune": -4e-05
+   },
+   {
+    "step": "K 32 to 48",
+    "tune": 0.66689,
+    "dTune": -0.00058
+   },
+   {
+    "step": "division levels EU Adv 400, EU Mai 200, NA Adv 475, NA Mai 75",
+    "tune": 0.66678,
+    "dTune": -0.00012
+   }
+  ],
+  "gapsHeld": {
+   "heldFlat": 0.6595,
+   "d": -0.00746,
+   "t": -3.08
+  }
+ },
+ "divisions": {
+  "EU Advanced": {
+   "n": 805,
+   "base": 0.7731,
+   "new": 0.6464,
+   "t": -4.58,
+   "months": [
+    10,
+    11
+   ],
+   "slope": 1.111,
+   "slopeBase": 0.081,
+   "acc": 0.596
+  },
+  "EU Intermediate": {
+   "n": 3177,
+   "base": 0.6654,
+   "new": 0.644,
+   "t": -5.75,
+   "months": [
+    10,
+    10
+   ],
+   "slope": 2.012,
+   "slopeBase": 1.163,
+   "acc": 0.647
+  },
+  "EU Main": {
+   "n": 2158,
+   "base": 0.6896,
+   "new": 0.651,
+   "t": -5.77,
+   "months": [
+    11,
+    11
+   ],
+   "slope": 1.399,
+   "slopeBase": 0.558,
+   "acc": 0.616
+  },
+  "NA Advanced": {
+   "n": 1027,
+   "base": 0.7204,
+   "new": 0.6234,
+   "t": -6.43,
+   "months": [
+    11,
+    11
+   ],
+   "slope": 1.052,
+   "slopeBase": 0.344,
+   "acc": 0.655
+  },
+  "NA Intermediate": {
+   "n": 2151,
+   "base": 0.6804,
+   "new": 0.6657,
+   "t": -3.0,
+   "months": [
+    8,
+    10
+   ],
+   "slope": 0.956,
+   "slopeBase": 0.773,
+   "acc": 0.582
+  },
+  "NA Main": {
+   "n": 2768,
+   "base": 0.6768,
+   "new": 0.6638,
+   "t": -4.8,
+   "months": [
+    10,
+    11
+   ],
+   "slope": 1.225,
+   "slopeBase": 0.857,
+   "acc": 0.612
+  }
+ },
+ "scale": {
+  "base": {
+   "n": 736,
+   "bias": 268.5,
+   "mae": 380.6,
+   "rmse": 488.3,
+   "by": {
+    "EU Advanced": {
+     "n": 383,
+     "bias": 246.4,
+     "mae": 350.7
+    },
+    "EU Intermediate": {
+     "n": 63,
+     "bias": 427.1,
+     "mae": 469.0
+    },
+    "EU Main": {
+     "n": 114,
+     "bias": 214.4,
+     "mae": 327.7
+    },
+    "NA Advanced": {
+     "n": 172,
+     "bias": 300.6,
+     "mae": 450.5
+    }
+   }
+  },
+  "new": {
+   "n": 736,
+   "bias": 20.9,
+   "mae": 243.0,
+   "rmse": 313.1,
+   "by": {
+    "EU Advanced": {
+     "n": 383,
+     "bias": 48.5,
+     "mae": 218.0
+    },
+    "EU Intermediate": {
+     "n": 63,
+     "bias": 37.8,
+     "mae": 242.6
+    },
+    "EU Main": {
+     "n": 114,
+     "bias": -78.4,
+     "mae": 264.9
+    },
+    "NA Advanced": {
+     "n": 172,
+     "bias": 25.9,
+     "mae": 280.4
+    }
+   }
+  }
+ },
+ "ship": true,
+ "kind": "levels",
+ "params": {
+  "anchor": 30,
+  "K": 48,
+  "Kmin": 12,
+  "n0": 50,
+  "span": 0.2,
+  "y3": 0.6,
+  "init": "div",
+  "rho": 0.85,
+  "seed": 0,
+  "lvn": 200,
+  "mates": 2,
+  "tk": 16,
+  "lv": 100
+ },
+ "gapsTune": {
+  "EU Advanced": 400.0,
+  "EU Intermediate": 0.0,
+  "EU Main": 200.0,
+  "NA Advanced": 475.0,
+  "NA Intermediate": 0.0,
+  "NA Main": 75.0
+ }
+}

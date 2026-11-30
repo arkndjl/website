@@ -16,7 +16,7 @@ def _dig(d, path):
 
 _FMT = {'n': lambda x: f'{x:,}', 'd2': lambda x: f'{x:.2f}'.replace('0.', '.', 1), 'd3': lambda x: f'{x:.3f}'.replace('0.', '.', 1), 'f1': lambda x: f'{x:.1f}',
         'f2': lambda x: f'{x:.2f}', 'f3': lambda x: f'{x:.3f}', 'pct': lambda x: f'{100 * x:.0f}', 'pct1': lambda x: f'{100 * x:.1f}', 'pts': lambda x: f'{math.ceil(100 * x)}',
-        'yr2': lambda x: str(x)[2:], 's': str}
+        'yr2': lambda x: str(x)[2:], 's': str, 'i': lambda x: f'{round(x):,}'}
 
 
 def _fill(x):
