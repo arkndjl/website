@@ -1,0 +1,34 @@
+# temporary: runs the ESEA fetch on the thread branch and commits its file there (removed before merge)
+name: cast probe
+on:
+  push:
+    branches: [claude/project-thread-row2b6]
+    paths: [".github/workflows/cast-probe.yml", "scripts/fetch_esea.mjs"]
+permissions:
+  contents: write
+concurrency:
+  group: cast-probe
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/esea
+          key: esea-matches-probe-${{ github.run_id }}
+          restore-keys: esea-matches-
+      - env:
+          FACEIT_API_KEY: ${{ secrets.FACEIT_API_KEY }}
+        run: |
+          node scripts/fetch_esea.mjs
+          git config user.name "arkboard-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/esea.json
+          git commit -q -m "probe: esea.json from the branch's fetch" || exit 0
+          git push -q origin HEAD:claude/project-thread-row2b6
