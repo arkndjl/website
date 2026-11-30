@@ -1,10 +1,10 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-11-30T01:33:25Z",
+ "asof": "2026-11-30T01:38:16Z",
  "recenter": {
   "2026-11-29": 1.38,
-  "2026-11-30": 1.17
+  "2026-11-30": 1.37
  },
  "monitor": {
   "clocks": {
@@ -329,29 +329,13 @@
  },
  "model": {
   "asof": "2026-11-30T01:08:26Z",
-  "ageH": 0.4,
+  "ageH": 0.5,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401910061",
-   "sport": "nba",
-   "kick": "2026-12-01T00:00:00Z",
-   "home": "CHA",
-   "away": "WSH",
-   "mk": "total",
-   "side": "under",
-   "line": 236.5,
-   "price": -908.0,
-   "edge": 21.2,
-   "x": 6.0,
-   "why": "gap too big: a bad line",
-   "m": 4.4,
-   "tm": 215.3
-  },
   {
    "id": "401910060",
    "sport": "nba",
@@ -382,7 +366,23 @@
    "x": 5.0,
    "why": "edge under 5 (season: late)",
    "m": -9.2,
-   "tm": 223.6
+   "tm": 223.4
+  },
+  {
+   "id": "401910061",
+   "sport": "nba",
+   "kick": "2026-12-01T00:00:00Z",
+   "home": "CHA",
+   "away": "WSH",
+   "mk": "spread",
+   "side": "home",
+   "line": 3.5,
+   "price": -112.0,
+   "edge": 0.9,
+   "x": 4.0,
+   "why": "edge under 4 (line: <4)",
+   "m": 4.4,
+   "tm": 215.1
   }
  ],
  "games": {
@@ -399,11 +399,11 @@
    "state": "under"
   },
   "401910061": {
-   "mk": "total",
-   "side": "under",
-   "line": 236.5,
-   "price": -908.0,
-   "edge": 21.2,
+   "mk": "spread",
+   "side": "home",
+   "line": 3.5,
+   "price": -112.0,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "CHA",
@@ -475,7 +475,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 6384,
+  "snapshots": 6385,
   "buckets": [
    {
     "when": "24h+",
@@ -7150,7 +7150,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-30T01:33:25Z",
+ "checked": "2026-11-30T01:38:16Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
