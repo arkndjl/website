@@ -1062,6 +1062,9 @@ def counterstrike():
     g.rect(5, 8, 7, 1, "#fec50c")
     for y in range(1, 11, 2): g.set(1, y, "#fec50c")
     S["px-flag-kz"] = g
+    # Kyrgyzstan: a yellow sun (with the tunduk's red centre) on red
+    g = Grid(16, 11); g.rect(0, 0, 16, 11, "#e8112d"); g.rect(6, 3, 4, 5, "#ffef00"); g.rect(5, 4, 6, 3, "#ffef00"); g.rect(7, 5, 2, 1, "#e8112d")
+    S["px-flag-kg"] = g
     g = tri(False, ("#ffffff", "#005da4", "#ed1c24")); g.art(3, 1, ["###", "###", "#.#", ".#."], {"#": "#005da4"}); g.set(4, 2, "#ffffff")   # Slovenia
     S["px-flag-si"] = g
     g = tri(False, ("#ff0000", "#ffffff", "#171796"))   # Croatia: checkered shield
