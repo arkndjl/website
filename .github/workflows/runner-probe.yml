@@ -1,0 +1,24 @@
+# One request per path from a GitHub-hosted runner, no retry: checks that the ratings files reach GitHub Actions on the
+# first try (the TLS Fantasy daily pull). Temporary, with the runner exception in worker/site.js, until the private feed (Dec 31).
+name: runner probe
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/project-thread-ij0lrc']
+    paths: ['.github/workflows/runner-probe.yml']
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: One request each, no retry
+        run: |
+          echo "runner ip: $(curl -s --max-time 10 https://api.ipify.org)"
+          for p in /data/teams/nfl.json /data/teams/cbb.json /build.json / ; do
+            for ua in "python-requests/2.32.3" "curl/8.5.0" "Mozilla/5.0"; do
+              code=$(curl -s -o /tmp/b -D /tmp/h --max-time 20 -A "$ua" "https://arkndjl.net$p" -w '%{http_code}')
+              echo "$p [$ua] -> $code $(grep -i -E '^(cf-mitigated|server|cf-cache-status|content-type):' /tmp/h | tr -d '\r' | tr '\n' ' ') bytes=$(wc -c </tmp/b)"
+              head -c 300 /tmp/b | tr '\n' ' '; echo
+            done
+          done
