@@ -9,7 +9,7 @@
     "body": [
      "The hometown comes from the recruiting history (ranked recruits, 27% of moves). With no hometown on file, both terms are 0 for every school.",
      "Fit on 2022-24 moves and held on 2025-26 moves with a hometown (n 371),",
-     "log loss of the chosen school goes from 5.395 to 5.244 (t = 4.56 by origin team), and the top-10 hit rate from 12.1% to 21.8%. On all moves, top-10 goes from 12.6% to 15.1%.",
+     "log loss of the chosen school goes from 5.395 to 5.244 (t = 4.56 by origin team). The top-10 hit rate is {@data/cbb_market_fit.json:land.test.top10HomeKnown|pct1}% with a hometown on file and {@data/cbb_market_fit.json:land.test.top10|pct1}% on all {@data/cbb_market_fit.json:land.test.n|n} moves, across {@data/cbb_market_fit.json:land.test.teams|n} teams.",
      "A school within 150 miles of home has a coefficient of +.52, and log miles -.35."
     ],
     "where": "CBB transfer watch, team builder",
@@ -26,7 +26,7 @@
     "short": "Men's basketball expenses from the Equity in Athletics survey go into the pay model.",
     "body": [
      "ln(men's basketball expenses), z-scored inside the academic year, from the newest year ending before the season.",
-     "Leaving one school out, on 746 pay rows at 79 public schools, RMSE of ln pay goes from .336 to .280 and R² from .50 to .65 (t = 3.95 by school).",
+     "Leaving one school out, on {@data/cbb_market_fit.json:value.n|n} pay rows at {@data/cbb_market_fit.json:value.schools|n} public schools, RMSE of ln pay goes from {@data/cbb_market_fit.json:value.baseRmse|d3} on the year alone to {@data/cbb_market_fit.json:value.steps.0.1|d3} with spending and {@data/cbb_market_fit.json:value.looRmse|d3} with every driver kept, where R² is {@data/cbb_market_fit.json:value.looR2|d2}.",
      "The drivers kept are spending, tenure, high-major and program level.",
      "The survey covers private schools too, so their value estimate reads a measured budget."
     ],
@@ -102,10 +102,10 @@
     "body": [
      "The stay chance is a logistic on pWAR pace, age, age squared, ln TOI per 82 and the share of team games played.",
      "WAR if he plays is the 3Y form refit on the players who stayed.",
-     "Leaving one season out 2010-23, skaters RMSE goes from 2.455 to 2.447 (t = -6.9 by season, 14 of 14) and goalies from 4.074 to 4.066 (t = -3.0, 10 of 14).",
+     "Leaving one season out 2010-23, skaters RMSE goes from {@data/nhl_exit_fit.json:skaters.grid.-1.rmse.0|f3} to {@data/nhl_exit_fit.json:skaters.grid.-1.rmse.1|f3} (t = {@data/nhl_exit_fit.json:skaters.grid.-1.t|f1} by season, {@data/nhl_exit_fit.json:skaters.grid.-1.won|s} of {@data/nhl_exit_fit.json:skaters.grid.-1.seasons|s}) and goalies from {@data/nhl_exit_fit.json:goalies.grid.-1.rmse.0|f3} to {@data/nhl_exit_fit.json:goalies.grid.-1.rmse.1|f3} (t = {@data/nhl_exit_fit.json:goalies.grid.-1.t|f1}, {@data/nhl_exit_fit.json:goalies.grid.-1.won|s} of {@data/nhl_exit_fit.json:goalies.grid.-1.seasons|s}).",
      "It is kept at every season share from .1 to 1.",
      "The IN 3Y column (skaters) is the chance he plays in season S+3. Its held-out error is under 3 points in every tenth.",
-     "Goalies fail that check (up to 10 points), so they get no column.",
+     "Goalies fail that check (up to {@data/nhl_exit_fit.json:goalies.grid.-1.ilMaxBinErr|pts} points), so they get no column.",
      "In the NBA, 3Y XPM = stay × XPM given he plays + (1 - stay) × -2. The numbers are under 1Y / 3Y XPM."
     ],
     "where": "NHL value board (3Y, IN 3Y); NBA VORX/XPM leaders (3Y)",

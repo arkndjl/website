@@ -260,13 +260,13 @@
      "short": "An OLS on outcome FV for every under-22 in 33 leagues, plus academy and feeder leagues.",
      "body": [
       "The inputs kept include age, market value (deflated to the level of the fit seasons), GAR this season and last,",
-      "minutes share, club strength, scoring rate, height, position and PL2 minutes. 53,682 rows, 2013-20.",
+      "minutes share, club strength, scoring rate, height, position and PL2 minutes. 49,247 rows, 2013-20.",
       "The detailed position block (centre-back, full-back, defensive and attacking midfield, winger and striker, against central",
       "midfield) cuts season-out error by -0.10 (t = 3.9, 7 of 8 seasons), and the top 50 and forward tests are better too.",
       "The raw grade is the mean of the OLS grade and a gradient-boosted grade (300 trees of depth 3 on every design input,",
       "one set for each snapshot). Season-out error goes from 55.62 to 54.62 (t = 8.7, 8 of 8 seasons). The trees get no missing-height",
       "signal, and they see market values only as dated on a player's own lineups.",
-      "Held out by birth cohort, the error is 54.84, compared to 64.42 for age and market value alone (R² .43)."
+      "Held out by birth cohort, the error is 53.85, compared to 63.30 for age and market value alone (R² .43)."
      ],
      "where": "Soccer prospects board, fv model tab",
      "sports": [
@@ -523,7 +523,7 @@
      "body": [
       "In college, quality is the PFN score plus position parts (QB cmp %, yds/att and INT rate, OL pressure rate, DT splash, CB yds/target).",
       "It is fit on 2024-25 team margin. Held out, team r is .88 compared to .86 for WAR quality, and win% r is .73 compared to .68.",
-      "The NFL version is the same idea, fit to team margin a game. On missed games it is t = 4.9, compared to 2.1 for AV WAR.",
+      "The NFL version is the same idea, fit to team margin a game. On 2,127 missed games it is t = 4.48, compared to 2.19 for AV WAR.",
       "Next-season forecasts tie with WAR, so the projections and the game models stay on WAR.",
       "The NFL weights are fit for each side: offense parts on points scored a game, and defense parts on points allowed a game.",
       "XV from weeks 1 to 9 on the margin from week 10 on goes from R² .604 to .622 (t = 2.19, 7 of 8 seasons), and next-season team R² from .235 to .258.",
@@ -1503,7 +1503,7 @@
      "body": [
       "The hometown comes from the recruiting history (ranked recruits, 27% of moves). With no hometown on file, both terms are 0 for every school.",
       "Fit on 2022-24 moves and held on 2025-26 moves with a hometown (n 371),",
-      "log loss of the chosen school goes from 5.395 to 5.244 (t = 4.56 by origin team), and the top-10 hit rate from 12.1% to 21.8%. On all moves, top-10 goes from 12.6% to 15.1%.",
+      "log loss of the chosen school goes from 5.395 to 5.244 (t = 4.56 by origin team). The top-10 hit rate is 22.9% with a hometown on file and 16.5% on all 1,362 moves, across 364 teams.",
       "A school within 150 miles of home has a coefficient of +.52, and log miles -.35."
      ],
      "where": "CBB transfer watch, team builder",
@@ -1629,10 +1629,10 @@
      "body": [
       "The stay chance is a logistic on pWAR pace, age, age squared, ln TOI per 82 and the share of team games played.",
       "WAR if he plays is the 3Y form refit on the players who stayed.",
-      "Leaving one season out 2010-23, skaters RMSE goes from 2.455 to 2.447 (t = -6.9 by season, 14 of 14) and goalies from 4.074 to 4.066 (t = -3.0, 10 of 14).",
+      "Leaving one season out 2010-23, skaters RMSE goes from 2.455 to 2.447 (t = -6.9 by season, 14 of 14) and goalies from 4.074 to 4.066 (t = -3.0, 9 of 14).",
       "It is kept at every season share from .1 to 1.",
       "The IN 3Y column (skaters) is the chance he plays in season S+3. Its held-out error is under 3 points in every tenth.",
-      "Goalies fail that check (up to 10 points), so they get no column.",
+      "Goalies fail that check (up to 9 points), so they get no column.",
       "In the NBA, 3Y XPM = stay × XPM given he plays + (1 - stay) × -2. The numbers are under 1Y / 3Y XPM."
      ],
      "where": "NHL value board (3Y, IN 3Y); NBA VORX/XPM leaders (3Y)",
@@ -1700,7 +1700,7 @@
       "A logistic on shrunk value plus signals. Each signal is added alone, leaving one season out, and needs t >= 2 and most seasons won, then Holm.",
       "The age or class curve passes everywhere. Low-volume efficiency and the projection gap pass in most sports. CBB adds team context (t = 3.8) and the pXPM gap.",
       "Failed: vacated role (all six sports), coaching change, opportunity ahead, improvement trend, splines, Platt, and boosted trees (they never beat the logistic).",
-      "Held-out t: NBA 7.9, CBB 14.4, NHL 5.6, soccer 6.2, CFB 6.0, NFL 3.3."
+      "The held-out t is NBA 7.9, CBB 14.4, NHL 5.6, soccer 10, CFB 6, and NFL 3.3."
      ],
      "where": "next up tab on every sport page",
      "sports": [
@@ -1759,7 +1759,7 @@
      "term": "Comps",
      "short": "The nearest historical profiles, shown in the player dropdown.",
      "body": [
-      "CFB uses the nearest 2014-22 profiles. Hockey stage 3-4 comps also feed FV (they passed held out). Everywhere else they are display only."
+      "CFB uses the nearest 2014-23 profiles. Hockey stage 3-4 comps also feed FV (they passed held out). Everywhere else they are display only."
      ],
      "where": "Player dropdowns",
      "sports": [
@@ -1854,7 +1854,7 @@
      "body": [
       "It is the same number the game model uses, so the picks already read it. It splits into parts (Elo, efficiency, talent ...).",
       "The rank range is the 80% range of the true rank, from 4,000 draws at the rating sd measured on past seasons.",
-      "In CBB 2016-26, ARK picks the winner 77.3% of the time compared to 76.8% for the AP poll, and 77.1% compared to 76.7% for the Coaches poll."
+      "In CBB 2016-26, ARK picks the winner 77.8% of the time compared to 76.8% for the AP poll, and 77.7% compared to 76.8% for the Coaches poll."
      ],
      "where": "ARK Ranking tab on every sport page; ARKRANKING page",
      "sports": [
@@ -2110,7 +2110,7 @@
      "term": "Team badges",
      "short": "Team trait medals, each on one stat, shrunk by games to a reliability of .5.",
      "body": [
-      "59 of 72 pass the repeat test. NFL Return Game also passed against the close, and it is in the NFL model."
+      "51 of 61 pass the repeat test. NFL Return Game also passed against the close, and it is in the NFL model."
      ],
      "where": "ARK Ranking team dropdowns, team GFX cards",
      "sports": [
@@ -2153,7 +2153,7 @@
      "short": "Men's basketball expenses from the Equity in Athletics survey go into the pay model.",
      "body": [
       "ln(men's basketball expenses), z-scored inside the academic year, from the newest year ending before the season.",
-      "Leaving one school out, on 746 pay rows at 79 public schools, RMSE of ln pay goes from .336 to .280 and R² from .50 to .65 (t = 3.95 by school).",
+      "Leaving one school out, on 746 pay rows at 79 public schools, RMSE of ln pay goes from .447 on the year alone to .313 with spending and .280 with every driver kept, where R² is .65.",
       "The drivers kept are spending, tenure, high-major and program level.",
       "The survey covers private schools too, so their value estimate reads a measured budget."
      ],
@@ -2469,7 +2469,7 @@
       "It was formerly Dengler Units (DU), where 1 DU = 1% of bankroll. A pick qualifies where its edge at the price is above 0.",
       "The cap is 5% a bet (tennis 2%). A joint slate Kelly gave the same growth as per-pick (rho about 0).",
       "Walk-forward, 1× Kelly had the most log growth at the backtest edge and at half of it.",
-      "The stake multiplier r is close value per point of staked edge on the book's live picks, a normal update around .5 (sd .25), clipped 0-1. Walk-forward by game day it beat the posted stakes at the close (all books from -21.7% to -6.4% log growth, NBA from +0.81% to +1.05%)."
+      "The stake multiplier r is close value per point of staked edge on the book's live picks, a normal update around .5 (sd .25), clipped 0-1. Walk-forward by game day it beat the posted stakes at the close (all books from -10.5% to -1.1% log growth, NBA from +0.72% to +1.02%)."
      ],
      "where": "Predictions picks, game table, paper book",
      "sports": [
@@ -2548,7 +2548,7 @@
      "term": "Close predictor",
      "short": "It predicts the close from the open and the model gap (market softness b).",
      "body": [
-      "close - open = b × (model - open) + controls. b is .10 on CFB spreads, .22 on CFB totals, .10 in CBB, .24 on NBA spreads, and .42 on NBA totals.",
+      "close - open = b × (model - open) + controls. b is .16 on CFB spreads, .204 on CFB totals, .261 on CBB spreads, .31 on NBA spreads, and .553 on NBA totals.",
       "The break-even gap is where a -110 bet at the open breaks even at the predicted close."
      ],
      "where": "Predictions picks backtest (close predictor)",
@@ -2650,7 +2650,7 @@
      "short": "The model's side when it differs from the Novig no-vig price by 4+ points of win chance.",
      "body": [
       "Calibrated chance = no-vig + .5 × k toward the model (k .25 logits). The cap is 2% a bet.",
-      "On tour-level main draws, tuned on 2025 and held out on 2026, 1,935 picks were worth +4.5% at the close (t = 19).",
+      "On tour-level main draws, tuned on 2025 and held out on 2026, 2,078 picks were worth +4.1% at the close (t = 19).",
       "The Polymarket (global) venue takes tour-level main draws 6 to 24 hours out, with the model 4+ points over the mid and the mid between 25% and 75%.",
       "Price = ask + fee (.03 × p × (1 - p)). Tuned on Oct 2025-Apr 2026, 164 picks had a close value of +4.2 points (t = 3.5).",
       "Held out on May-Nov 10 2026, 404 picks had a close value of +2.2 points after costs (t = 4.5) and realised +8.3% (t = 1.3), on paper stakes."
@@ -2715,10 +2715,10 @@
       "A stage's picks only move that stage's chance, so every tier wants the highest P(5+ correct), which isn't the same as the most expected correct.",
       "P(5+) comes from joint stage sims (Valve pairing, Buchholz, Bo1 / Bo3, with team strength drawn once per sim, sd .45 logit).",
       "The search takes the exact max-expected set, then hill-climbs on P(5+), scored on a second set of sims. The bracket maximizes P(all 3).",
-      "Held out since Jul 2025 over 15 Swiss stages, the predicted pass rate was 47% and the actual was 47% (seed chalk 40%, VRS 47%).",
-      "Mean correct was 4.00, compared to 4.33 for chalk (t = -0.96), so there is no reliable edge over chalk in Swiss stages.",
+      "Held out since Jul 2025 over 15 Swiss stages, the predicted pass rate was 42% and the actual was 47% (seed chalk 40%, VRS 47%).",
+      "Mean correct was 4.00, compared to 4.33 for chalk (t = -0.89), so there is no reliable edge over chalk in Swiss stages.",
       "Max P(5+) and max expected correct pick the same set in 21 of 25 stages. Where they differ, it is under 1 point of pass chance.",
-      "In 12 held-out brackets it got 1.92 of 3 bracket challenges, compared to 1.42 for chalk and 1.50 for VRS."
+      "In 12 held-out brackets it got 2.00 of 3 bracket challenges, compared to 1.42 for chalk and 1.50 for VRS."
      ],
      "where": "Counter-Strike page, pick'em tab",
      "sports": [
@@ -2894,9 +2894,8 @@
      "term": "Refresh cadence",
      "short": "The scheduled builds by sport, in season.",
      "body": [
-      "The CFB board runs about 3× daily (Aug-Jan), the NFL about 3× daily plus the Sunday game windows (Sep-Feb), and CBB 3× daily (Nov-Apr).",
-      "NBA, NHL, soccer and tennis run 2× daily, CS2 every 4 h, and the soccer and tennis prospects daily.",
-      "Picks refresh every 2 h and on every odds snapshot."
+      "In season the scheduled builds a day are 3.3 for the CFB board, 3.7 for NFL, 3 for the CBB board, 4 for NBA, 2 for NHL, 2 for soccer, 2 for tennis, 6 for CS2, 1 for soccer prospects, and 1 for tennis prospects.",
+      "Picks refresh 12 times a day, and the odds snapshot runs 34 times a day."
      ],
      "where": "Window status bars (updated date)",
      "sports": [

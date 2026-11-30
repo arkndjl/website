@@ -7,6 +7,37 @@ ROOT = str(pathlib.Path(__file__).resolve().parent.parent)
 OUT = ROOT + '/research/library.json'
 ld = lambda p: json.load(open(f'{ROOT}/{p}'))
 
+
+def _dig(d, path):
+    for k in path.split('.'):
+        d = d[int(k)] if isinstance(d, list) else d[k]
+    return d
+
+
+_FMT = {'n': lambda x: f'{x:,}', 'd2': lambda x: f'{x:.2f}'.replace('0.', '.', 1), 'd3': lambda x: f'{x:.3f}'.replace('0.', '.', 1), 'f1': lambda x: f'{x:.1f}',
+        'f2': lambda x: f'{x:.2f}', 'f3': lambda x: f'{x:.3f}', 'pct': lambda x: f'{100 * x:.0f}', 'pct1': lambda x: f'{100 * x:.1f}', 'pts': lambda x: f'{math.ceil(100 * x)}',
+        'yr2': lambda x: str(x)[2:], 's': str}
+
+
+def _fill(x):
+    """a line in research/library_adds*.json reads a fit file with {@data/file.json:dotted.key|format}, so no test number is typed there"""
+    if isinstance(x, list):
+        return [_fill(v) for v in x]
+    return re.sub(r'\{@([^:}]+):([^|}]+)\|(\w+)\}', lambda m: _FMT[m.group(3)](_dig(ld(m.group(1)), m.group(2))), x) if isinstance(x, str) else x
+
+
+def _cadence():
+    """scheduled builds a day by sport, counted from the cron lines in .github/workflows (the Refresh cadence card's own count)"""
+    import importlib.util, sys
+    sys.path.insert(0, ROOT + '/scripts')
+    import glossary_gfx as h
+    sp = importlib.util.spec_from_file_location('gfx_terms_drafts_data', ROOT + '/scripts/gfx_terms/drafts_data.py')
+    m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    c = m.cadence(h)
+    g = lambda v: f'{v:g}'
+    return ['In season the scheduled builds a day are ' + _ox(f"{g(v)} for {n if n in ('soccer', 'tennis', 'soccer prospects', 'tennis prospects') else 'the ' + n if 'board' in n else n}" for n, v in c['viz']['rows']) + '.',
+            f"Picks refresh {c['test']['tiles'][2][2].split()[1]} times a day, and the odds snapshot runs {c['test']['tiles'][2][1]} times a day."]
+
 # live fit numbers (Process regenerates from these, never hand-typed)
 _SC = ld('data/fv_scale.json')['boards']
 _KT = ', '.join(f"{n} {_SC[b]['K']:.1f} / {_SC[b]['T']:.1f}" for n, b in
@@ -20,6 +51,11 @@ _HKN = {'ls': 'log slot (board rank as slot)', 'nhle': 'draft-year NHLe', 'D': '
 _HKEPT = ', '.join(dict.fromkeys(_HKN.get(k, k) for k in _HKF['kept'] if k != 'ls2'))
 
 _NX = ld('data/nba_proj3y_fit.json')['exit']['res']['1.0']
+_XVM = ld('data/nfl_xv.json')['backtest']['missed']             # NFL XV on missed games (scripts/nfl_xv.py)
+_SPM, _SPF = ld('data/soccer_prospects.json')['model'], ld('data/soccer_prospects.json')['fit']
+_PKF = ld('data/cs2_pickem_fit.json')                           # Major Pick'Em held-out stages and brackets
+_PKS, _PKE, _PKB = _PKF['score']['held/swiss'], _PKF['score']['held/se'], ld('data/cs2_pickem.json')['bt']
+_PKD = __import__('datetime').date.fromisoformat(_PKF['split']).strftime('%b %Y')
 _RX = ld('data/nba_rxpm_research.json')['metrics']
 _NB = ld('data/nil_budgets.json')                           # reported roster budgets by school (yNIL)
 _ND = ld('data/nil_deals.json')['deals']                       # reported deals (yNIL, xNIL, the price fit)
@@ -469,13 +505,13 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
       'Hockey prospects board, drafted prospects, fv model tab', ['Hockey']),
     E('Soccer FV model', 'An OLS on outcome FV for every under-22 in 33 leagues, plus academy and feeder leagues.',
       ['The inputs kept include age, market value (deflated to the level of the fit seasons), GAR this season and last,',
-       'minutes share, club strength, scoring rate, height, position and PL2 minutes. 53,682 rows, 2013-20.',
+       'minutes share, club strength, scoring rate, height, position and PL2 minutes. ' + f"{_SPM['n']:,} rows, {_SPF['rows'][0]}-{str(_SPF['rows'][1])[2:]}.",
        'The detailed position block (centre-back, full-back, defensive and attacking midfield, winger and striker, against central',
        'midfield) cuts season-out error by -0.10 (t = 3.9, 7 of 8 seasons), and the top 50 and forward tests are better too.',
        'The raw grade is the mean of the OLS grade and a gradient-boosted grade (300 trees of depth 3 on every design input,',
        'one set for each snapshot). Season-out error goes from 55.62 to 54.62 (t = 8.7, 8 of 8 seasons). The trees get no missing-height',
        'signal, and they see market values only as dated on a player\'s own lineups.',
-       'Held out by birth cohort, the error is 54.84, compared to 64.42 for age and market value alone (R² .43).'],
+       f"Held out by birth cohort, the error is {_SPM['mse']:.2f}, compared to {_SPM['mseBase']:.2f} for age and market value alone (R² {_FMT['d2'](_SPF['r2'])})."],
       'Soccer prospects board, fv model tab', ['Soccer']),
     E('Tennis FV model', 'A hurdle model for every ATP and WTA player under 22 with a ranking or a pro match in the last year.',
       ['A logistic for any peak value, then an OLS on outcome FV given value: FV = (1 - p) × 20 + p × mean given value.',
@@ -581,7 +617,7 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
     E('XV', 'WAR with quality taken from the parts of the stat line that track winning.',
       ['In college, quality is the PFN score plus position parts (QB cmp %, yds/att and INT rate, OL pressure rate, DT splash, CB yds/target).',
        'It is fit on 2024-25 team margin. Held out, team r is .88 compared to .86 for WAR quality, and win% r is .73 compared to .68.',
-       'The NFL version is the same idea, fit to team margin a game. On missed games it is t = 4.9, compared to 2.1 for AV WAR.',
+       f'The NFL version is the same idea, fit to team margin a game. On {_XVM["games"]:,} missed games it is t = {_XVM["xv"]["t"]}, compared to {_XVM["war"]["t"]} for AV WAR.',
        'Next-season forecasts tie with WAR, so the projections and the game models stay on WAR.'],
       'CFB and NFL WAR leaders tabs (XV column)', ['CFB', 'NFL']),
     E('NFL WAR', 'Wins over replacement, .6 × AV WAR + .4 × XV, season to date.',
@@ -1015,7 +1051,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
        'A logistic on shrunk value plus signals. Each signal is added alone, leaving one season out, and needs t >= 2 and most seasons won, then Holm.',
        'The age or class curve passes everywhere. Low-volume efficiency and the projection gap pass in most sports. CBB adds team context (t = 3.8) and the pXPM gap.',
        'Failed: vacated role (all six sports), coaching change, opportunity ahead, improvement trend, splines, Platt, and boosted trees (they never beat the logistic).',
-       'Held-out t: NBA 7.9, CBB 14.4, NHL 5.6, soccer 6.2, CFB 6.0, NFL 3.3.'],
+       'The held-out t is ' + _ox(f"{L} {math.floor(ld(f'data/{k}_breakout_fit.json')['breakout']['final']['t'] * 10 + .5) / 10:g}" for k, L in (('nba', 'NBA'), ('cbb', 'CBB'), ('nhl', 'NHL'), ('soccer', 'soccer'), ('cfb', 'CFB'), ('nfl', 'NFL'))) + '.'],
       'next up tab on every sport page', ['NBA', 'CBB', 'NHL', 'Soccer', 'NFL', 'CFB']),
     E('Next up tiers (usage scaling)', 'A player\'s projected output at a bigger workload, from players whose workload changed.',
       ['Workload is USG (NBA, CBB), TOI split EV/PP (NHL), shot involvement SI% (soccer) and target or touch share (NFL).',
@@ -1036,7 +1072,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
        'NBA grades are pXPM, which takes next-season XPM error from 1.301 to 1.185 (t = 13, 15 of 15). With pXPM already aged, its age term drops out.'],
       'backup watch tab on every sport page', ['CFB', 'CBB', 'NFL', 'NBA', 'NHL', 'Soccer']),
     E('Comps', 'The nearest historical profiles, shown in the player dropdown.',
-      ['CFB uses the nearest 2014-22 profiles. Hockey stage 3-4 comps also feed FV (they passed held out). Everywhere else they are display only.'],
+      [(lambda c: f"CFB uses the nearest {c[0]}-{str(c[-1])[2:]} profiles.")(ld('data/cfb_comps.json')['pool']['classes']) + ' Hockey stage 3-4 comps also feed FV (they passed held out). Everywhere else they are display only.'],
       'Player dropdowns', ['CFB', 'Hockey']),
     E('G League NBA% / 500% / xVORX', 'A G League player\'s chance of NBA minutes next season, his chance of 500+ NBA minutes (per 82 games), and his expected NBA VORX over the next 3 seasons.',
       ['A ridge logistic (L2 1) on 8,036 G League seasons 2008-25, regular season + Showcase Cup, 50+ minutes. Showcase-only seasons 2022-25 are pooled in with a part-season flag.',
@@ -1053,7 +1089,7 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
     E('ARK Ranking', 'Each sport\'s power ranking, which is the game model\'s neutral-site rating put in order.',
       ['It is the same number the game model uses, so the picks already read it. It splits into parts (Elo, efficiency, talent ...).',
        'The rank range is the 80% range of the true rank, from 4,000 draws at the rating sd measured on past seasons.',
-       'In CBB 2016-26, ARK picks the winner 77.3% of the time compared to 76.8% for the AP poll, and 77.1% compared to 76.7% for the Coaches poll.'],
+       (lambda R: f"In CBB {R['seasons'][0]}-{str(R['seasons'][-1])[2:]}, ARK picks the winner {100 * R['polls']['ap']['all']['ark']:.1f}% of the time compared to {100 * R['polls']['ap']['all']['poll']:.1f}% for the AP poll, and {100 * R['polls']['coaches']['all']['ark']:.1f}% compared to {100 * R['polls']['coaches']['all']['poll']:.1f}% for the Coaches poll.")(ld('data/rank_record.json')['cbb'])],
       'ARK Ranking tab on every sport page; ARKRANKING page', ['CFB', 'NFL', 'CBB', 'NBA', 'NHL', 'Soccer', 'Tennis', 'CS2']),
     E('CFB rating', 'Points against an average FBS team on a neutral field.',
       ['The rating is Elo (with a preseason prior from last season, SP+, 247 talent, returning production and transfers) + opponent-adjusted EPA/play.',
@@ -1120,7 +1156,7 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
       ['They are display only. The win-total backtests found no proven edge (NBA b .22, t = 3.0 in sample and t = 1.5 held out).'],
       'Predictions futures tab; title odds on ARKRANKING', ['NFL', 'NBA']),
     E('Team badges', 'Team trait medals, each on one stat, shrunk by games to a reliability of .5.',
-      ['59 of 72 pass the repeat test. NFL Return Game also passed against the close, and it is in the NFL model.'],
+      [(lambda O: f"{sum(1 for x in O if x.get('pass'))} of {len(O)} pass the repeat test.")([x for v in ld('data/team_badges_research.json')['sports'].values() for x in v['own'].values()]) + ' NFL Return Game also passed against the close, and it is in the NFL model.'],
       'ARK Ranking team dropdowns, team GFX cards', ['CFB', 'NFL', 'CBB', 'NBA', 'NHL', 'Soccer']),
     E('Staff score / coach pay', 'Head coach and coordinator scores, and a coach\'s market value against his public pay.',
       ['Pay is modelled on program plus wins (USA Today data). Surplus = Value - Pay. The staff score includes zNIL growth (20%).',
@@ -1165,8 +1201,8 @@ sections.append({'id': 'games', 'title': 'Game models and predictions', 'entries
        'The cap is 5% a bet (tennis 2%). A joint slate Kelly gave the same growth as per-pick (rho about 0).',
        'Walk-forward, 1× Kelly had the most log growth at the backtest edge and at half of it.',
        'The stake multiplier r is close value per point of staked edge on the book\'s live picks, a normal update around .5 (sd .25), '
-       'clipped 0-1. Walk-forward by game day it beat the posted stakes at the close (all books from -21.7% to -6.4% log growth, '
-       'NBA from +0.81% to +1.05%).'],
+       'clipped 0-1. ' + (lambda O, B: f"Walk-forward by game day it beat the posted stakes at the close (all books from {O['multTest']['growthPosted']:+.1f}% to {O['multTest']['growthMult']:+.1f}% log growth, "
+       f"NBA from {B['growthPosted']:+.2f}% to {B['growthMult']:+.2f}%).")(ld('data/picks_oos.json'), next(b for b in ld('data/picks_oos.json')['books'] if b['book'] == 'nba'))],
       'Predictions picks, game table, paper book', ['CFB', 'NFL', 'CBB', 'NBA', 'Tennis']),
     E('Live vs the market', 'Every flagged pick, live and paper, judged out of sample.',
       ['Close value and ROI come with 95% ranges clustered by game day, and a one-sided p on G - 1 df.',
@@ -1188,7 +1224,7 @@ sections.append({'id': 'games', 'title': 'Game models and predictions', 'entries
       ['The mirrored opens were home/away swaps (mostly 2025-26 CBB neutral sites), and they inflated the backtests.'],
       'All backtests', ['CFB', 'CBB', 'NBA']),
     E('Close predictor', 'It predicts the close from the open and the model gap (market softness b).',
-      ['close - open = b × (model - open) + controls. b is .10 on CFB spreads, .22 on CFB totals, .10 in CBB, .24 on NBA spreads, and .42 on NBA totals.',
+      [(lambda C: 'close - open = b × (model - open) + controls. b is ' + _ox(f"{_f2(C[s]['markets'][m]['slope']['b']).rstrip('0')} on {L}" for s, m, L in (('cfb', 'spread', 'CFB spreads'), ('cfb', 'total', 'CFB totals'), ('cbb', 'spread', 'CBB spreads'), ('nba', 'spread', 'NBA spreads'), ('nba', 'total', 'NBA totals'))) + '.')(ld('data/close_fit.json')['sports']),
        'The break-even gap is where a -110 bet at the open breaks even at the predicted close.'],
       'Predictions picks backtest (close predictor)', ['CFB', 'CBB', 'NBA']),
     E('Totals recentring', 'The model total minus the mean gap between model and line over the slate and the season\'s last 100 games.',
@@ -1215,7 +1251,7 @@ sections.append({'id': 'games', 'title': 'Game models and predictions', 'entries
       'Predictions NFL fantasy (props), picks', ['NFL']),
     E('Tennis picks', 'The model\'s side when it differs from the Novig no-vig price by 4+ points of win chance.',
       ['Calibrated chance = no-vig + .5 × k toward the model (k .25 logits). The cap is 2% a bet.',
-       'On tour-level main draws, tuned on 2025 and held out on 2026, 1,935 picks were worth +4.5% at the close (t = 19).'],
+       (lambda T: f"On tour-level main draws, tuned on {T['tune'][0]} and held out on {T['held'][-1]}, {T['heldAtX']['n']:,} picks were worth {100 * T['heldAtX']['clvRet']:+.1f}% at the close (t = {T['heldAtX']['clvT']:.0f}).")(ld('data/tennis_picks_fit.json'))],
       'Predictions picks, game table', ['Tennis']),
     E('Moneyline board / flip', 'Every game whose model winner is priced -200 to +200, or is the market underdog (a flip).',
       ['It is display only, and it isn\'t a pick rule. The held-out flip record across all sports is +1.2%, t = .6.'],
@@ -1230,10 +1266,10 @@ sections.append({'id': 'games', 'title': 'Game models and predictions', 'entries
        "A stage's picks only move that stage's chance, so every tier wants the highest P(5+ correct), which isn't the same as the most expected correct.",
        'P(5+) comes from joint stage sims (Valve pairing, Buchholz, Bo1 / Bo3, with team strength drawn once per sim, sd .45 logit).',
        'The search takes the exact max-expected set, then hill-climbs on P(5+), scored on a second set of sims. The bracket maximizes P(all 3).',
-       'Held out since Jul 2025 over 15 Swiss stages, the predicted pass rate was 47% and the actual was 47% (seed chalk 40%, VRS 47%).',
-       'Mean correct was 4.00, compared to 4.33 for chalk (t = -0.96), so there is no reliable edge over chalk in Swiss stages.',
+       f"Held out since {_PKD} over {_PKS['n']} Swiss stages, the predicted pass rate was {100 * _PKS['ARK tier']['pPass']:.0f}% and the actual was {100 * _PKS['ARK tier']['pass']:.0f}% (seed chalk {100 * _PKS['ARK chalk']['pass']:.0f}%, VRS {100 * _PKS['VRS ev']['pass']:.0f}%).",
+       f"Mean correct was {_PKS['ARK tier']['correct']:.2f}, compared to {_PKS['ARK chalk']['correct']:.2f} for chalk (t = {_PKS['ARK tier - ARK chalk']['t']:.2f}), so there is no reliable edge over chalk in Swiss stages.",
        'Max P(5+) and max expected correct pick the same set in 21 of 25 stages. Where they differ, it is under 1 point of pass chance.',
-       'In 12 held-out brackets it got 1.92 of 3 bracket challenges, compared to 1.42 for chalk and 1.50 for VRS.'],
+       f"In {_PKB['nSe']} held-out brackets it got {_PKB['se']:.2f} of 3 bracket challenges, compared to {_PKB['seChalk']:.2f} for chalk and {_PKE['VRS ev']['nGot']:.2f} for VRS."],
       "Counter-Strike page, pick'em tab", ['CS2']),
 ]})
 
@@ -1288,9 +1324,7 @@ sections.append({'id': 'data', 'title': 'Data and names', 'entries': [
        'Odds are snapshotted every 30 min, 13-04 UTC, plus 08 and 11 UTC.'],
       'Predictions; game cards', ['CFB', 'NFL', 'CBB', 'NBA', 'NHL', 'Soccer', 'Tennis']),
     E('Refresh cadence', 'The scheduled builds by sport, in season.',
-      ['The CFB board runs about 3× daily (Aug-Jan), the NFL about 3× daily plus the Sunday game windows (Sep-Feb), and CBB 3× daily (Nov-Apr).',
-       'NBA, NHL, soccer and tennis run 2× daily, CS2 every 4 h, and the soccer and tennis prospects daily.',
-       'Picks refresh every 2 h and on every odds snapshot.'],
+      [*_cadence()],
       'Window status bars (updated date)', ALLP + ['CS2']),
     E('Freshness / stale tag', 'Each window shows the date of its data, and a feed past its limit is tagged stale.',
       ['In season a feed is stale past 36 h, and in the off season past 10-14 days.'],
@@ -1527,14 +1561,14 @@ for _f in sorted((pathlib.Path(ROOT) / 'research/library_adds').glob('*.json')):
         _adds.setdefault(_kk, []).extend(_vv)
 _by = {e['term']: e for sec in sections for e in sec['entries']}
 for _r in _adds.get('replace', []):
-    _by[_r['term']]['body'] = list(_r['body'])
+    _by[_r['term']]['body'] = _fill(list(_r['body']))
 for _a in _adds.get('append', []):
-    _by[_a['term']]['body'] += [x for x in _a['lines'] if x not in _by[_a['term']]['body']]
+    _by[_a['term']]['body'] += [x for x in _fill(_a['lines']) if x not in _by[_a['term']]['body']]
 for _n in _adds.get('add', []):
     _ents = next(x for x in sections if x['id'] == _n['section'])['entries']
     _ents[:] = [e for e in _ents if e['term'] != _n['entry']['term']]
     _at = next((i + 1 for i, e in enumerate(_ents) if e['term'] == _n.get('after')), len(_ents))
-    _ents.insert(_at, dict(_n['entry']))
+    _ents.insert(_at, {_k: _fill(_v) for _k, _v in _n['entry'].items()})
 
 # ---------------------------------------------------------------- abbreviations (data/terms.json)
 # The site's term hovers (assets/js/terms.js) read data/terms.json. A label with no glossary term of its own links to its
