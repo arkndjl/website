@@ -183,6 +183,14 @@
 - Page: `esea part="daily"` in layouts/shortcodes/esea.html (`lzd__` styles). GFX: `buildDaily` in gfx.js (mode `lz-daily`, 4:5),
   drawn from the day's own JSON on the button. A new stat = a field in lz_daily.mjs, a cell on the page and on the card.
 
+## 1NT accolades (1NT > accolades, /1nt/#accolades; Noah, Nov 30)
+
+- `scripts/esea_accolades.py` -> `data/esea_accolades.json` (esea.yml after milestones; `--test`), drawn by `layouts/shortcodes/n1acc.html`
+  (trophy case shelf, player awards, league finishes, cups) with pixel trophies `layouts/partials/px/trophy.html`. Nothing typed: finishes,
+  playoffs and division ranks from data/esea_milestones.json, cups from the FACEIT history under the 1NT name, prize money from FACEIT's
+  Season Finals table. A player honor = top 10 or top 10% of the division pool on RWA, ARK, ADR, K/D, KPR or HS%. MVP counts live in the
+  MVP tracker, not here.
+
 ## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)
 
 - `scripts/esea_world.py` -> `data/esea_world.json` (esea-research.yml, Mondays): every region's ESEA results through
