@@ -162,6 +162,12 @@
   entry / support / lurker, else rifler) and `mix` is its split, drawn as a bar. Role+ (`rolePlus()`, `ROLE_BASE`): his role's own plus
   stat against the players in that role (AWP+ among AWPers, Entry+ entries, Util+ supports, Clutch+ lurkers, Duel+ riflers), 100 = the
   average one, 10 = one SD; descriptive, no gate. Player cards: `P.player`, `/1nt/cast/?s=player&p=<name>`, radar against the role average.
+- Live rounds (Nov 30, Mikey's idea): CS2 Game State Integration on the caster's own client. `static/1nt/gsi/1nt-gsi.mjs` (Node, no packages,
+  `--test`) is a relay he runs on his machine with `gamestate_integration_1nt_cast.cfg` in CS2's cfg folder; it counts kills, damage and
+  grenades thrown by half and serves `http://127.0.0.1:3111/state`. A scene or the hub reads it only with `?gsi=1` (`gsiOf()` in cast.js):
+  round score on the scorebug, `P.live` (this map, ADR against his league ADR) and `P.pop` (one stat at a time for round breaks). Never poll
+  localhost without the flag. cast_topics (`P.topics`) lists interview topics from league numbers and each map's box score; topics from demo
+  files wait on demo access (FACEIT's Downloads API or the .dem files).
 - Elo (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page and card, never "talent" or "stars"; the FACEIT elo column
   beside it is "FACEIT". The numbers and the grade (`grade()` in fetch_esea.mjs, `talent` keys in the data) are unchanged.
 
