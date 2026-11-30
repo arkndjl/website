@@ -1062,6 +1062,9 @@ def counterstrike():
     g.rect(5, 8, 7, 1, "#fec50c")
     for y in range(1, 11, 2): g.set(1, y, "#fec50c")
     S["px-flag-kz"] = g
+    # Kyrgyzstan: a yellow sun (with the tunduk's red centre) on red
+    g = Grid(16, 11); g.rect(0, 0, 16, 11, "#e8112d"); g.rect(6, 3, 4, 5, "#ffef00"); g.rect(5, 4, 6, 3, "#ffef00"); g.rect(7, 5, 2, 1, "#e8112d")
+    S["px-flag-kg"] = g
     g = tri(False, ("#ffffff", "#005da4", "#ed1c24")); g.art(3, 1, ["###", "###", "#.#", ".#."], {"#": "#005da4"}); g.set(4, 2, "#ffffff")   # Slovenia
     S["px-flag-si"] = g
     g = tri(False, ("#ff0000", "#ffffff", "#171796"))   # Croatia: checkered shield
@@ -1108,8 +1111,8 @@ def counterstrike():
         g.ctext(7.5, 3, lab, "#ffffff", font=dict(FONT3W if lab == "NA" else FONT3, I="### .#. .#. .#. ###".split()))
     g = F("gr", hs(["#0d5eaf", "#ffffff", "#0d5eaf", "#ffffff", "#0d5eaf", "#ffffff", "#0d5eaf", "#ffffff", "#0d5eaf"], [0, 1, 2, 3, 4, 5, 6, 7, 8, 11]))
     g.rect(0, 0, 6, 5, "#0d5eaf"); g.rect(2, 0, 2, 5, "#ffffff"); g.rect(0, 2, 6, 1, "#ffffff")
-    g = F("il", hs(["#ffffff"])); g.rect(0, 1, 16, 1, "#0038b8"); g.rect(0, 9, 16, 1, "#0038b8")
-    g.rect(7, 3, 2, 1, "#0038b8"); g.rect(6, 4, 4, 1, "#0038b8"); g.rect(6, 6, 4, 1, "#0038b8"); g.rect(7, 7, 2, 1, "#0038b8")
+    # Israel (Noah, Nov 30): a plain grey box in place of the flag everywhere on the site; the country data is unchanged
+    g = F("il", hs(["#5c5c66"])); g.rect(0, 0, 16, 1, "#8a8a94"); g.rect(0, 10, 16, 1, "#8a8a94"); g.rect(0, 0, 1, 11, "#8a8a94"); g.rect(15, 0, 1, 11, "#8a8a94")
     g = F("tr", hs(["#e30a17"])); g.disc(5.5, 5.5, 3.3, "#ffffff"); g.disc(6.6, 5.5, 2.7, "#e30a17"); g.rect(9, 5, 2, 2, "#ffffff")
     g = F("ge", cross("#ffffff", "#ff0000"))
     for x in (2, 12):

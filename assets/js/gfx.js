@@ -3401,6 +3401,7 @@
         if (series ? r.s : r.mvp) { g.fillStyle = 'rgba(127,255,212,0.10)'; g.fillRect(x0, y, gw, rowH); g.fillStyle = C.teal; g.fillRect(x0, y, 6, rowH); }
         var fi = r.c ? fimg[r.c] : null;
         if (fi) px(fi, tx, cy - Math.round(flW * 11 / 16 / 2), flW, Math.round(flW * 11 / 16));
+        else if (r.c) { var fh0 = Math.round(flW * 11 / 16); g.fillStyle = C.lilac; g.fillRect(tx, cy - Math.round(fh0 / 2), flW, fh0); g.font = Math.round(fh0 * 0.72) + 'px ' + FONT; g.fillStyle = C.dark; var cc0 = String(r.c).toUpperCase().slice(0, 2); g.fillText(cc0, tx + (flW - g.measureText(cc0).width) / 2, cy + 1); }   // a country with no pixel flag yet: its code in a tag, as on the page
         tx += flW + 12;
         g.font = size + 'px ' + FONT; g.fillStyle = r.me || r.s || r.mvp ? C.white : C.lilac; g.fillText(r.n, tx, cy); tx += g.measureText(r.n).width + 16;
         badges(r).forEach(function (b) {

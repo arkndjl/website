@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-11-30T23:07:29Z",
+ "asof": "2026-11-30T23:11:44Z",
  "recenter": {
   "2026-11-30": 1.37,
-  "2026-12-01": 0.96
+  "2026-12-01": 0.99
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-11-30T20:35:33Z",
-  "ageH": 2.5,
+  "ageH": 2.6,
   "stale": false
  },
  "picks": [
@@ -1961,7 +1961,7 @@
    "tmRaw": 145.2,
    "flagged": "2026-11-30T20:38:24Z",
    "betTo": 151.0,
-   "close": 154.5,
+   "close": 152.5,
    "now": null
   },
   {
@@ -2005,9 +2005,9 @@
    "away": "Southern Indiana",
    "mk": "total",
    "side": "under",
-   "line": 173.5,
+   "line": 170.5,
    "price": -5504.0,
-   "edge": 22.3,
+   "edge": 19.3,
    "x": 6.5,
    "why": "gap too big: a bad line",
    "m": 3.6,
@@ -2053,11 +2053,11 @@
    "away": "Belmont",
    "mk": "total",
    "side": "under",
-   "line": 154.5,
-   "price": -154.0,
-   "edge": 10.3,
+   "line": 152.5,
+   "price": -131.0,
+   "edge": 8.3,
    "x": 6.5,
-   "why": "no edge at -154",
+   "why": "no edge at -131",
    "m": 8.3,
    "tm": 144.2
   },
@@ -2134,7 +2134,7 @@
    "mk": "total",
    "side": "over",
    "line": 154.5,
-   "price": -110,
+   "price": -126.0,
    "edge": 2.3,
    "x": 2.5,
    "why": "edge under 2.5 (conf: B10)",
@@ -2150,28 +2150,12 @@
    "mk": "total",
    "side": "under",
    "line": 138.5,
-   "price": -107.0,
+   "price": 102.0,
    "edge": 5.6,
    "x": 6.5,
    "why": "edge under 6.5 (side: under)",
    "m": 46.8,
    "tm": 132.9
-  },
-  {
-   "id": "401919737",
-   "sport": "cbb",
-   "kick": "2026-12-01T01:00:00Z",
-   "home": "Evansville",
-   "away": "Chicago State",
-   "mk": "spread",
-   "side": "home",
-   "line": 7.5,
-   "price": -126.0,
-   "edge": 4.3,
-   "x": 5.0,
-   "why": "edge under 5 (line: 4-9)",
-   "m": 11.8,
-   "tm": 134.1
   },
   {
    "id": "401909710",
@@ -2236,6 +2220,22 @@
    "why": "edge under 5 (line: <4)",
    "m": -2.2,
    "tm": 162.0
+  },
+  {
+   "id": "401919737",
+   "sport": "cbb",
+   "kick": "2026-12-01T01:00:00Z",
+   "home": "Evansville",
+   "away": "Chicago State",
+   "mk": "spread",
+   "side": "home",
+   "line": 8.5,
+   "price": -103.0,
+   "edge": 3.3,
+   "x": 5.0,
+   "why": "edge under 5 (line: 4-9)",
+   "m": 11.8,
+   "tm": 134.1
   },
   {
    "id": "401921874",
@@ -2451,7 +2451,7 @@
    "mk": "total",
    "side": "under",
    "line": 138.5,
-   "price": -107.0,
+   "price": 102.0,
    "edge": 5.6,
    "ev": null,
    "units": 0.0,
@@ -2498,9 +2498,9 @@
   "401919737": {
    "mk": "spread",
    "side": "home",
-   "line": 7.5,
-   "price": -126.0,
-   "edge": 4.3,
+   "line": 8.5,
+   "price": -103.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "Evansville",
@@ -2619,7 +2619,7 @@
    "mk": "total",
    "side": "over",
    "line": 154.5,
-   "price": -110,
+   "price": -126.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
@@ -2714,9 +2714,9 @@
   "401920762": {
    "mk": "total",
    "side": "under",
-   "line": 154.5,
-   "price": -154.0,
-   "edge": 10.3,
+   "line": 152.5,
+   "price": -131.0,
+   "edge": 8.3,
    "ev": null,
    "units": 0.0,
    "home": "Western Kentucky",
@@ -2810,9 +2810,9 @@
   "401917906": {
    "mk": "total",
    "side": "under",
-   "line": 173.5,
+   "line": 170.5,
    "price": -5504.0,
-   "edge": 22.3,
+   "edge": 19.3,
    "ev": null,
    "units": 0.0,
    "home": "West Georgia",
@@ -2872,34 +2872,34 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 31150,
+  "snapshots": 31162,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 814,
+    "clvN": 817,
     "clvRet": 0.0202,
-    "clvT": 2.34,
+    "clvT": 2.35,
     "clv": 1.32,
-    "beat": 0.428,
-    "still": 0.265
+    "beat": 0.426,
+    "still": 0.272
    },
    {
     "when": "6-24h",
     "clvN": 6447,
-    "clvRet": -0.0095,
-    "clvT": -4.8,
-    "clv": 0.58,
-    "beat": 0.387,
-    "still": 0.377
+    "clvRet": -0.0093,
+    "clvT": -4.71,
+    "clv": 0.59,
+    "beat": 0.388,
+    "still": 0.378
    },
    {
     "when": "1-6h",
-    "clvN": 2573,
-    "clvRet": -0.0423,
-    "clvT": -36.58,
+    "clvN": 2576,
+    "clvRet": -0.0422,
+    "clvT": -36.53,
     "clv": 0.05,
     "beat": 0.159,
-    "still": 0.702
+    "still": 0.703
    },
    {
     "when": "<1h",
@@ -19779,7 +19779,7 @@
    "tmRaw": 145.2,
    "flagged": "2026-11-30T20:38:24Z",
    "betTo": 151.0,
-   "close": 154.5
+   "close": 152.5
   }
  ],
  "withdrawnLog": [
@@ -21823,7 +21823,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-30T23:07:29Z",
+ "checked": "2026-11-30T23:11:44Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {

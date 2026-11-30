@@ -73,3 +73,19 @@ shrink on the top of the range, fit out of sample) came before any number was re
 - PASS (per format): held Main log loss lower than the shipped chance, t by match day <= -2, ahead in most months
   (months with 10+ series for Bo3). All divisions reported.
 - The page ships c for the format that passes, refit on the last two seasons in the archive.
+
+## D. The two inputs that still read pugs (registered Nov 30 before either number was read)
+
+Noah's rule: nothing on 1NT reads pugs. Two model inputs still do. "At least neutral" ships the official-only form.
+
+D1. The map term. Shipped: each five's mean lifetime FACEIT map split (pugs included), shrunk n / (n + 50). Official
+    only: the same deviation from the player's league maps alone (league win rate on the map against his league win
+    rate, maps before the match), shrunk n / (n + K), K picked from 5 / 10 / 20 / 50 on the walk-forward tune seasons
+    (56-57). Rows: held Bo1 league matches on the map played, base = [RWA gap, FACEIT level], fit on the two seasons
+    before. NEUTRAL = the league-only column's held log loss is not above the lifetime column's at t by day >= 1.
+    Reported beside it: each column against the base.
+D2. The player grade inside the win chance (elo grade = .7 form ARK over the last 100 maps, pugs included, + .3 FACEIT
+    elo; 20% of the FACEIT part, which is .316 of the logit). The archive holds no rolling form, so the test is the
+    forward log (the page's own inputs, logged before each match): the logged chance against the same line with the
+    grade term dropped (FACEIT elo alone beside RWA). NEUTRAL = not worse at t by day >= 1. On neutral the grade leaves
+    the win chance; the official-only grade is logged on every line from then on and tested when 300 lines hold it.
