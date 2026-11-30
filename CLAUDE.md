@@ -260,6 +260,8 @@
   scripts/team_flag.mjs with the same region lists: 3 of 5 one country, else 3 of 5 one region = `r-na` / `r-sa` / `r-asia` / `r-oce` /
   `r-af`, else `eu`); a mixed or unknown five outside Europe takes its Valve region's plate on the board. An ESEA five takes `tflags`
   in data/esea.json when it has one, else its league region's plate. `px/flag.html` draws region plates (`data-flag` carries the code).
+  Plates (Noah, Nov 30; `scripts/pixelart.py`): a colour a region, teal NA, red SA, orange ASIA, purple OCE, yellow AF (blue is the EU
+  flag's, never a plate's), letters set by hand on an even width so they sit dead centre.
 
 ## CS2 team cards (ARK Ranking dropdown and teamGFX; Noah, Nov 30)
 
