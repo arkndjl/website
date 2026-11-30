@@ -655,7 +655,7 @@
       "Against the public halves it is built from, over nine season pairs, O-XPM on next season's minutes explains .645 of next season's team offense, compared to .643 for O-DPM and .617 for O-BPM, and it is ahead of O-BPM in 8 of the nine pairs and of O-DPM in 5. Win shares a 48 minutes on that side are at .514. The same season's team offense it explains at .998, since the team adjustment makes it add up, where O-BPM is .989 and O-DPM .876. Against next season's O-BPM and O-DPM, so that no metric is graded on itself alone, the mean r is .810, compared to .816 for O-DPM and .750 for O-BPM.",
       "The no-DPM shrink was tested on next season's team net rating, where R² went from .640 to .663 and the next-season player r from .786 to .829. A separate blend weight for each side failed, since leaving a season pair out the 50/50 blend stayed the best on both sides.",
       "The rounds that gave D-XPM its minutes term found nothing for offense. Usage, assist rate, true shooting, offensive rebounds, turnovers, threes, and free throw rate on top of the blend (.635 against .645), his own offensive on-off (.635), minutes a game, and a minutes shrink on every row all failed held out, so O-XPM is unchanged.",
-      "pO-XPM is the offensive side of pXPM, the projection for next season. It is the same three-season weighting on O-XPM before the team adjustment, shrunk toward its own role mean, -1.5 + .75 ln(1 + MP82 / 100), and it takes three quarters of the aging curve."
+      "pO-XPM is the offensive side of pXPM, the projection for next season. It is the same three-season weighting on O-XPM before the team adjustment, shrunk toward its own role mean, -1.5 + .75 ln(1 + MP82 / 100), and it takes three quarters of the aging curve. On next season's team offense it reads .651 against .645 for O-XPM, .643 for O-DPM, and .617 for O-BPM, and on its team-adjusted number it lost, so it stays on the blend."
      ],
      "where": "NBA VORX/XPM leaders, rookies, team pages",
      "sports": [
@@ -671,7 +671,7 @@
       "O-XPM and D-XPM add up to XPM. Defense is the narrower side, since the spread between players is smaller than on offense, and it carries over to the next season less closely.",
       "Against the public halves it is built from, over nine season pairs, D-XPM on next season's minutes explains .447 of next season's team defense, compared to .396 for D-DPM and .377 for D-BPM, and it is ahead of D-BPM in 8 of the nine pairs and of D-DPM in 6. Win shares a 48 minutes on that side are at .332. The same season's team defense it explains at .999, since the team adjustment makes it add up, where D-BPM is .976 and D-DPM .791. Against next season's D-BPM and D-DPM, so that no metric is graded on itself alone, the mean r is .729, compared to .748 for D-DPM and .660 for D-BPM.",
       "The minutes term came out of three rounds of tests on next season's team defense, each picked on eight season pairs and scored on the ninth. With it D-XPM went from .411 to .448 (7 of 9 pairs) and XPM on next season's team net rating from .668 to .676. The fitted size was 0.7 to 1.0 (.458), and half of that ships, which keeps most of the gain and leaves the top of the column a list of defenders. His own defensive on-off from the play-by-play did nothing on top of the blend (.402), while his offensive on-off and minutes a game both helped, which is why the term reads as role and not as a measurement. Steal, block, and rebound rates, fouls, a minutes shrink on every row, and a team adjustment handed out by minutes all failed, and the term makes D-XPM agree a little less with next season's D-BPM and D-DPM, since neither of them carries it.",
-      "pD-XPM is the defensive side of pXPM, the projection for next season. It is the same three-season weighting on D-XPM before the team adjustment, shrunk toward its own role mean, -.5 + .25 ln(1 + MP82 / 100), and it takes one quarter of the aging curve.",
+      "pD-XPM is the defensive side of pXPM, the projection for next season. It is the same three-season weighting on D-XPM as the board shows it, with the minutes term and the team adjustment in, shrunk toward its own role mean, -.5 + .25 ln(1 + MP82 / 100), and it takes one quarter of the aging curve. On the box blend it explained .423 of next season's team defense and on the board's number .468, and it now reads .470 against .447 for D-XPM, .396 for D-DPM, and .377 for D-BPM.",
       "MD and PAOE on the matchups view are a separate read on defense from the matchup data, and they are not in D-XPM."
      ],
      "where": "NBA VORX/XPM leaders, rookies, team pages",
@@ -687,6 +687,7 @@
       "k 200 MP, w1 0.35, w2 0.1, role mean = -3 + 1 ln(1 + MP82 / 100). Aging is the next-season change in XPM by age, fit on earlier seasons only.",
       "Next-season XPM 2011-26, leaving one season out: RMSE 1.187, compared to 1.238 for a one-dial k 600 shrink and 1.58 raw (t = -7.28, 14/15 seasons).",
       "Next-season team net rating, nine pairs, held out: R² 0.654, against rXPM 0.640, BPM 0.644, DPM 0.623 and the k 600 shrink 0.619.",
+      "Those two tests were run on the box blend of both sides. Since Nov 30 the defensive side reads D-XPM as the board shows it, with the minutes term and the team adjustment in, and offense stays on the blend, where its team-adjusted number lost (.646 against .652). On next season's team defense pD-XPM went from .423 to .468 (8 of 9 pairs) and pXPM on team net rating from .657 to .674, and the player error against next season's XPM fell from 1.314 to 1.289. Against the public numbers on the same test pXPM reads .674, compared to .644 for BPM and .623 for DPM, with XPM itself at .677, so the projection and the descriptive number are level on teams. By side, pO-XPM is .651 against .643 for O-DPM and .617 for O-BPM, and pD-XPM is .470 against .396 for D-DPM and .377 for D-BPM.",
       "Depth chart and backup watch: XPM over three seasons (minutes weighted 1, .5, .25) × M / (M + 500) + replacement (-1.4) × 500 / (M + 500)."
      ],
      "where": "NBA VORX/XPM leaders (pXPM chip), rookies, depth chart, backup watch",
@@ -953,6 +954,7 @@
       "In Transfer%, in place of BPM, log loss goes from .8999 to .8862 and AUC from .710 to .725 (t = 6.49). In the landing spot model the right school is in the top 10 16.4% of the time, up from 15.1% (t = 5.95).",
       "In the depth chart and backup watch grade it replaces last season's BPM (t = 45.15 to 63.87, 12/12 seasons at every share of the season).",
       "It failed in Ret% (t = .75), and in NBA mock conviction (t = -1.44, 2/15 drafts). The same gap added to NBA next up odds is t = 1.42, so it isn't there.",
+      "By side, on next season's minutes over 15 season pairs and with every past season's projection fit only on the seasons before it, pO-XPM explains .636 of next season's team adjusted offense, compared to .537 for O-XPM, .525 for O-BPM, and .556 for O-BPM given XPM's minutes shrink. pD-XPM explains .584 of team defense, compared to .549 for D-XPM, .524 for D-BPM, and .524 for the game BPM half. Together pXPM reads .742 against .638 for BPM, and it was ahead of every one of them in at least 14 of the 15 pairs, so the ideas that went into XPM on Nov 30 found nothing to add here.",
       "The descriptive counterpart is rXPM (CBB)."
      ],
      "where": "CBB pXPM leaders, portal, board hover; box form: FV (returners), roster prior / game model",
@@ -3967,7 +3969,7 @@
   },
   {
    "board": "Soccer prospects",
-   "note": "The outcome is the best three GAR seasons at ages 22-26, by rarity within a birth year and position group (players who were 22 in 2013-21). pct is the share of the live pool of 31,512 under-22s. Stretch: the headline is the mean up to 64.8, then a straight line to 80 at 71.8 (an 80 about once every 5 seasons).",
+   "note": "The outcome is the best three GAR seasons at ages 22-26, by rarity within a birth year and position group (players who were 22 in 2013-21). pct is the share of the live pool of 31,531 under-22s. Stretch: the headline is the mean up to 64.8, then a straight line to 80 at 71.8 (an 80 about once every 5 seasons).",
    "cols": [
     "FV",
     "meaning",
@@ -3980,70 +3982,70 @@
      "80",
      "peak GAR a season GK 20.0 / D 16.3 / M 16.6 / F 15.7",
      "one in two birth years at the position",
-     "1 of 31,512 (<0.01%)",
+     "1 of 31,531 (<0.01%)",
      "-"
     ],
     [
      "75",
      "peak GAR a season GK 20.0 / D 14.9 / M 15.9 / F 15.0",
      "the best of a birth year at the position",
-     "1 of 31,512 (<0.01%)",
+     "1 of 31,531 (<0.01%)",
      "-"
     ],
     [
      "70",
      "peak GAR a season GK 15.2 / D 13.3 / M 14.0 / F 13.4",
      "top 3 of a birth year at the position",
-     "1 of 31,512 (<0.01%)",
+     "1 of 31,531 (<0.01%)",
      "-"
     ],
     [
      "65",
      "peak GAR a season GK 12.2 / D 11.8 / M 11.6 / F 10.6",
      "top 8 at the position",
-     "2 of 31,512 (<0.01%)",
+     "2 of 31,531 (<0.01%)",
      "65-69: 67.1 -> 67.8 (n 15, 50+ 100%)"
     ],
     [
      "60",
      "peak GAR a season GK 10.3 / D 10.2 / M 9.3 / F 8.8",
      "top 20 at the position",
-     "16 of 31,512 (0.05%)",
+     "17 of 31,531 (0.05%)",
      "60-64: 62.2 -> 61.6 (n 70, 50+ 94%)"
     ],
     [
      "55",
      "peak GAR a season GK 6.9 / D 8.4 / M 7.5 / F 7.2",
      "top 45 at the position",
-     "45 of 31,512 (0.14%)",
+     "44 of 31,531 (0.14%)",
      "55-59: 57.4 -> 57.1 (n 131, 50+ 81%)"
     ],
     [
      "50",
      "peak GAR a season GK 5.5 / D 6.7 / M 5.8 / F 5.7",
      "top 90 (big-five regular) at the position",
-     "108 of 31,512 (0.34%)",
+     "108 of 31,531 (0.34%)",
      "50-54: 52.1 -> 51.4 (n 338, 50+ 59%)"
     ],
     [
      "45",
      "peak GAR a season GK 3.9 / D 5.4 / M 4.5 / F 4.6",
      "top 150 at the position",
-     "223 of 31,512 (0.71%)",
+     "228 of 31,531 (0.72%)",
      "45-49: 47.3 -> 47.4 (n 623, 50+ 44%)"
     ],
     [
      "40",
      "peak GAR a season GK 2.8 / D 4.3 / M 3.5 / F 3.4",
      "top 250 (top-flight regular) at the position",
-     "428 of 31,512 (1.4%)",
+     "429 of 31,531 (1.4%)",
      "40-44: 42.2 -> 41.8 (n 1066, 50+ 26%)"
     ],
     [
      "30",
      "some senior value",
      "-",
-     "1,736 of 31,512 (5.5%)",
+     "1,747 of 31,531 (5.5%)",
      "30-34: 32.2 -> 32.5 (n 4378, 50+ 8%)"
     ],
     [

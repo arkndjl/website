@@ -2275,6 +2275,23 @@
    "trigger": "2026-27 finished",
    "gate": "GAR a 90 above market value with bootstrap p >= .9",
    "run_hint": "python3 scripts/soccer_public_research.py"
+  },
+  {
+   "key": "pxpm_d_board",
+   "t": "NBA pXPM: pD-XPM on the board's D-XPM, and the same swap for offense; pXPM as the input to OVR, awards and the builders after it",
+   "was": "Nov 30: pD-XPM on next season's team defense .423 to .468 (8 of 9 pairs), pXPM on team net .657 to .674, player RMSE on next season's XPM 1.31 to 1.29; offense on its team-adjusted number lost (.652 to .646); pXPM (.674) is level with XPM (.677) on teams; the models that read pXPM (OVR, award fits, builder verdicts) were not refit on it",
+   "gate": "next-season team rating above the box-blend projection, bootstrap p >= .9, with 2026-27 in; each model that reads pXPM passes its own gate on the new number",
+   "run_hint": "python3 scripts/research/dxpm_nov30/round6.py",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished"
   }
  ]
 }

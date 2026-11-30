@@ -774,65 +774,75 @@
   "f": [
    "(200 × role mean + Σ w MP × XPM)",
    "/ (200 + Σ w MP)  · w 1 / 0.35 / 0.1",
-   "+ aging to next season"
+   "+ aging to next season · defense reads D-XPM as shown"
   ],
   "test": {
-   "t": "next-season XPM · RMSE",
-   "lo": true,
+   "t": "next season's team net rating · R²",
+   "lo": false,
    "unit": "",
    "rows": [
     [
      "pXPM",
-     1.1873,
+     0.6741,
      1
     ],
     [
-     "pXPM before",
-     1.2383,
-     0
-    ],
-    [
-     "DPM",
-     1.3788,
-     0
-    ],
-    [
      "XPM",
-     1.5778,
+     0.6767,
      0
     ],
     [
      "BPM",
-     1.9498,
+     0.6437,
+     0
+    ],
+    [
+     "DPM",
+     0.6229,
+     0
+    ],
+    [
+     "pXPM before",
+     0.6571,
      0
     ]
    ],
-   "n": "leave one season out · 2011-25"
+   "n": "9 season pairs · player RMSE on next season's XPM 1.29, before 1.31"
   },
   "viz": {
    "kind": "bars",
-   "t": "next-season team net · R²",
+   "t": "next season's team offense and defense · R²",
    "unit": "",
    "rows": [
     [
-     "pXPM",
-     0.6543
+     "pO-XPM",
+     0.6514,
+     1
     ],
     [
-     "BPM",
-     0.6438
+     "O-DPM",
+     0.6432,
+     0
     ],
     [
-     "XPM",
-     0.6399
+     "O-BPM",
+     0.6171,
+     0
     ],
     [
-     "DPM",
-     0.623
+     "pD-XPM",
+     0.4697,
+     1
     ],
     [
-     "pXPM before",
-     0.6193
+     "D-DPM",
+     0.3959,
+     0
+    ],
+    [
+     "D-BPM",
+     0.3769,
+     0
     ]
    ]
   },
@@ -843,61 +853,61 @@
      "LeBron James",
      "2009-10",
      "CLE",
-     9.8
+     10.4
     ],
     [
      "Nikola Jokić",
      "2023-24",
      "DEN",
-     9.6
+     9.9
     ],
     [
      "Stephen Curry",
      "2015-16",
      "GSW",
-     8.7
-    ],
-    [
-     "Giannis Antetokounmpo",
-     "2021-22",
-     "MIL",
-     8.3
+     9.0
     ],
     [
      "Shai Gilgeous-Alexander",
      "2025-26",
      "OKC",
-     8.0
+     8.7
     ],
     [
-     "Russell Westbrook",
-     "2016-17",
-     "OKC",
-     7.9
+     "Giannis Antetokounmpo",
+     "2019-20",
+     "MIL",
+     8.6
     ],
     [
      "Dwyane Wade",
      "2009-10",
      "MIA",
-     7.7
+     8.2
     ],
     [
      "Kevin Durant",
      "2013-14",
      "OKC",
-     7.7
+     8.2
     ],
     [
-     "Victor Wembanyama",
-     "2025-26",
-     "SAS",
-     7.6
+     "Russell Westbrook",
+     "2016-17",
+     "OKC",
+     8.1
     ],
     [
      "Kawhi Leonard",
      "2016-17",
      "SAS",
-     7.5
+     7.9
+    ],
+    [
+     "Victor Wembanyama",
+     "2025-26",
+     "SAS",
+     7.9
     ]
    ],
    "dec": 1,
@@ -3802,7 +3812,7 @@
      "Erling Haaland",
      "Man City",
      "F",
-     113.4,
+     110.6,
      "TM 220"
     ],
     [
@@ -3823,7 +3833,7 @@
      "Dominik Szoboszlai",
      "Liverpool",
      "M",
-     101.4,
+     101.5,
      "TM 100"
     ],
     [
@@ -3837,7 +3847,7 @@
      "Pedri",
      "Barcelona",
      "M",
-     97.3,
+     97.2,
      "TM 150"
     ],
     [
@@ -3851,7 +3861,7 @@
      "Enzo Fernández",
      "Man City",
      "M",
-     94.2,
+     95.1,
      "TM 120"
     ],
     [
@@ -5351,7 +5361,7 @@
      "sd .25"
     ]
    ],
-   "n": "1,037 live picks over 39 game days"
+   "n": "1,036 live picks over 39 game days"
   },
   "viz": {
    "kind": "bars",
@@ -5376,7 +5386,7 @@
     ],
     [
      "NFL props",
-     0.003
+     0.004
     ],
     [
      "Tennis",
@@ -6898,7 +6908,7 @@
    "dec": 1,
    "sign": true
   },
-  "foot": "player r .780 · RMSE 2.32 · the descriptive counterpart is rXPM",
+  "foot": "pO-XPM .636 on team offense, O-BPM .525 · pD-XPM .584 on team defense, D-BPM .524 · player r .780",
   "x": 1
  },
  "OVR (overall)": {
@@ -9361,7 +9371,7 @@
    "tiles": [
     [
      "price rows",
-     "114,857",
+     "115,012",
      "a game a snapshot"
     ],
     [
@@ -9387,7 +9397,7 @@
     ],
     [
      "Novig",
-     48.8
+     48.7
     ],
     [
      "DraftKings",
@@ -9402,7 +9412,7 @@
      "CBB",
      "Polymarket US",
      "",
-     31547,
+     31605,
      "57% of its rows"
     ],
     [
@@ -9416,35 +9426,35 @@
      "CBB",
      "Novig",
      "",
-     22583,
+     22614,
      "41% of its rows"
     ],
     [
      "CFB",
      "Polymarket US",
      "",
-     14783,
+     14793,
      "38% of its rows"
     ],
     [
      "NFL",
      "Novig",
      "",
-     5609,
+     5610,
      "54% of its rows"
     ],
     [
      "NBA",
      "Polymarket US",
      "",
-     5224,
-     "53% of its rows"
+     5248,
+     "54% of its rows"
     ],
     [
      "NFL",
      "Polymarket US",
      "",
-     4823,
+     4837,
      "46% of its rows"
     ],
     [
@@ -9465,7 +9475,7 @@
      "NHL",
      "Polymarket US",
      "",
-     563,
+     580,
      "99% of its rows"
     ]
    ],
@@ -9630,7 +9640,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Nov 30 2026 01:07 UTC",
+   "t": "every feed at the last build · Nov 30 2026 01:12 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -9644,7 +9654,7 @@
     ],
     [
      "median age",
-     "1.9 h",
+     "1.2 h",
      "since its stamp"
     ]
    ]
@@ -9655,11 +9665,11 @@
    "bins": [
     [
      0,
-     87
+     91
     ],
     [
      6,
-     9
+     5
     ],
     [
      12,
@@ -10838,7 +10848,7 @@
      "pts": [
       [
        16.5,
-       88.5
+       90.4
       ],
       [
        17.5,
@@ -10846,11 +10856,11 @@
       ],
       [
        18.5,
-       75.0
+       74.6
       ],
       [
        19.5,
-       16.5
+       16.8
       ],
       [
        20.5,
@@ -10911,7 +10921,7 @@
      "Pau Cubarsí",
      "age 19.4",
      "LaLiga",
-     66,
+     67,
      "FC Barcelona"
     ],
     [
@@ -10932,7 +10942,7 @@
      "Ayyoub Bouaddi",
      "age 18.8",
      "EPL",
-     61,
+     62,
      "Manchester City"
     ],
     [
@@ -11828,7 +11838,7 @@
    ]
   },
   "top": {
-   "t": "highest grades · 2026-27 · pool of 31,512 under-22s",
+   "t": "highest grades · 2026-27 · pool of 31,531 under-22s",
    "rows": [
     [
      "Lamine Yamal",
@@ -11841,7 +11851,7 @@
      "Pau Cubarsí",
      "CB",
      "LaLiga",
-     66,
+     67,
      "FC Barcelona"
     ],
     [
@@ -11850,6 +11860,13 @@
      "LaLiga",
      64,
      "Real Madrid"
+    ],
+    [
+     "Nico Paz",
+     "AM",
+     "Serie A",
+     63,
+     "Como 1907"
     ],
     [
      "Yan Diomande",
@@ -11866,13 +11883,6 @@
      "Paris Saint-Germain"
     ],
     [
-     "Nico Paz",
-     "AM",
-     "Serie A",
-     63,
-     "Como 1907"
-    ],
-    [
      "Luka Vuskovic",
      "CB",
      "EPL",
@@ -11887,18 +11897,18 @@
      "Paris Saint-Germain"
     ],
     [
+     "Ayyoub Bouaddi",
+     "DM",
+     "EPL",
+     62,
+     "Manchester City"
+    ],
+    [
      "João Neves",
      "CM",
      "Ligue 1",
      62,
      "Paris Saint-Germain"
-    ],
-    [
-     "Robin Risser",
-     "GK",
-     "Ligue 1",
-     62,
-     "RC Lens"
     ]
    ],
    "dec": 0
@@ -14370,17 +14380,17 @@
    "tiles": [
     [
      "picks",
-     "1,037",
+     "1,036",
      "39 game days"
     ],
     [
      "worth at close",
-     "+.02%",
+     "+.03%",
      "-1.1% to +1.2%"
     ],
     [
      "t",
-     "0.04",
+     "0.06",
      "beat the close 40%"
     ]
    ]
@@ -14437,8 +14447,8 @@
      "NFL props all",
      "15 game days",
      "",
-     163,
-     "-1.9% · t -2.7"
+     162,
+     "-1.9% · t -2.6"
     ],
     [
      "Tennis all",
@@ -14492,7 +14502,7 @@
    ],
    "dec": 0
   },
-  "foot": "as of 2026-11-29 · no book has passed Holm",
+  "foot": "as of 2026-11-30 · no book has passed Holm",
   "x": 1
  },
  "Nightly cap": {
@@ -17722,7 +17732,7 @@
     ],
     [
      "Soccer",
-     0.993,
+     0.996,
      1
     ],
     [
@@ -17758,7 +17768,7 @@
     ],
     [
      "Soccer",
-     322
+     331
     ],
     [
      "NBA",
@@ -17774,7 +17784,7 @@
     ]
    ]
   },
-  "foot": "2,707 games this season · held out: NBA 2022-26, NFL 2021-25, CBB 2021-2026",
+  "foot": "2,716 games this season · held out: NBA 2022-26, NFL 2021-25, CBB 2021-2026",
   "x": 1
  },
  "Ship gate, placebo-calibrated": {
@@ -23516,15 +23526,15 @@
     ],
     [
      0.0,
-     198
+     208
     ],
     [
      0.05,
-     107
+     117
     ],
     [
      0.1,
-     44
+     53
     ],
     [
      0.15,
@@ -23594,8 +23604,8 @@
      "Erling Haaland",
      "F · 26",
      "Manchester City",
-     0.242,
-     "SV 0.25",
+     0.24,
+     "SV 0.24",
      "/img/soccer/382.png"
     ],
     [
@@ -23611,7 +23621,7 @@
      "M · 28",
      "Arsenal",
      0.202,
-     "SV 0.24",
+     "SV 0.23",
      "/img/soccer/359.png"
     ],
     [
@@ -23626,7 +23636,7 @@
      "Pedri",
      "M · 24",
      "Barcelona",
-     0.196,
+     0.197,
      "SV 0.22",
      "/img/soccer/83.png"
     ],
@@ -25051,7 +25061,7 @@
    ]
   },
   "top": {
-   "t": "highest rating · 2026-11-29",
+   "t": "highest rating · 2026-11-30",
    "rows": [
     [
      "Barcelona",
@@ -25073,13 +25083,13 @@
      "Real Madrid",
      "11-0-3",
      "La Liga",
-     1.766,
+     1.767,
      "rank 2-6",
      "/img/soccer/86.png"
     ],
     [
      "Manchester City",
-     "7-1-3",
+     "7-2-3",
      "Premier League",
      1.548,
      "rank 2-9",
@@ -25087,7 +25097,7 @@
     ],
     [
      "Arsenal",
-     "9-1-1",
+     "9-2-1",
      "Premier League",
      1.52,
      "rank 2-9",

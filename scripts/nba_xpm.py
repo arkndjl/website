@@ -321,8 +321,17 @@ def pxpm_hist(season):
         if not os.path.exists(fn): continue
         for p in json.load(open(fn))['players']:
             if p.get('pr') or p.get('oxpm') is None: continue
-            H.setdefault(p['id'], [None, None])[j - 1] = (p['mp'], p['oxpm'], p['dxpm'])
+            H.setdefault(p['id'], [None, None])[j - 1] = (p['mp'], p['oxpm'], dboard(p))
     return H, N.aging_curve(min(season + 1, current_season()))
+
+
+def dboard(p):
+    """the defensive number pXPM reads: D-XPM as the board shows it (role term and team adjustment in), the box blend
+    where a row has none. On the box blend pD-XPM explained .423 of next season's team defense and on this .468 (8 of 9
+    pairs, P(better) .999), pXPM on team net .657 -> .674, and the player error against next season's XPM fell from
+    1.31 to 1.29; offense on its team-adjusted number lost (.652 -> .646) and stays on the blend
+    (scripts/research/dxpm_nov30/round6.py, Nov 30 2026)."""
+    return p['tdxpm'] if p.get('tdxpm') is not None else p['dxpm']
 
 
 def pxpm(p, games, hist):
@@ -334,7 +343,7 @@ def pxpm(p, games, hist):
         return p
     q = shrink(dict(p), games, pri); p['sx0'], p['sdx0'] = q['sxpm'], q['sdxpm']
     m = p['mp']; lm = math.log(1 + m * 82 / max(games, 1) / 100)
-    rows = [(PXPM_W[0], (m, p['oxpm'], p['dxpm']))] + [(w, r) for w, r in zip(PXPM_W[1:], H.get(p['id'], [None, None])) if r]
+    rows = [(PXPM_W[0], (m, p['oxpm'], dboard(p)))] + [(w, r) for w, r in zip(PXPM_W[1:], H.get(p['id'], [None, None])) if r]
     out = []
     for i, side in ((1, 'o'), (2, 'd')):
         a, b = PXPM_MU[side]
@@ -390,8 +399,8 @@ def build(season, fresh=False):
         print(season, 'faces skipped', e)
     gmax = min(82, max(p['g'] for p in players))    # a traded player's TOT can pass 82
     hist = (pxpm_hist(season), shrink_prior(season))
+    team_adj(players, {r['id']: r['st'] for r in rows}, team_ratings(season, fresh))      # before pXPM: pD-XPM reads the board's D-XPM
     for p in players: pxpm(p, gmax, hist)
-    team_adj(players, {r['id']: r['st'] for r in rows}, team_ratings(season, fresh))
     badges(players, h, fetch(season, fresh, 'totals'), gmax)
     if fresh:
         try:   # the season in progress: today's club from RotoWire's transaction news (Nov 5 2026)

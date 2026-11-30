@@ -110,19 +110,19 @@ def nba():
         'foot': f'constants fit to team wins, {ts}',
     }
     px = J('data/nba_pxpm_research.json'); k = px['ship'][0]
+    p5 = J('scripts/research/dxpm_nov30/round5.json')['sides']; p6 = J('scripts/research/dxpm_nov30/round6.json')
     pxpm = {
         'stands': 'predictive XPM · NBA',
         'what': "Next season's XPM from three seasons weighted by minutes, shrunk to a role mean and aged.",
         'use': "It is the read on small samples and on next season's level, since a short hot stretch is shrunk toward the role mean.",
-        'f': [f'({k} × role mean + Σ w MP × XPM)', f'/ ({k} + Σ w MP)  · w 1 / {px["ship"][1]:g} / {px["ship"][2]:g}', '+ aging to next season'],
-        'test': {'t': 'next-season XPM · RMSE', 'lo': True, 'unit': '',
-                 'rows': [['pXPM', px['loo']['player'], 1], ['pXPM before', px['base']['pXPM (live)']['player'], 0],
-                          ['DPM', px['base']['DPM']['player'], 0], ['XPM', px['base']['rXPM']['player'], 0],
-                          ['BPM', px['base']['BPM']['player'], 0]],
-                 'n': f"leave one season out · {yr2(min(px['loo']['picks']), max(px['loo']['picks']))}"},
-        'viz': {'kind': 'bars', 't': 'next-season team net · R²', 'unit': '',
-                'rows': [['pXPM', px['loo']['team']], ['BPM', px['base']['BPM']['team']], ['XPM', px['base']['rXPM']['team']],
-                         ['DPM', px['base']['DPM']['team']], ['pXPM before', px['base']['pXPM (live)']['team']]]},
+        'f': [f'({k} × role mean + Σ w MP × XPM)', f'/ ({k} + Σ w MP)  · w 1 / {px["ship"][1]:g} / {px["ship"][2]:g}', '+ aging to next season · defense reads D-XPM as shown'],
+        'test': {'t': "next season's team net rating · R²", 'lo': False, 'unit': '',
+                 'rows': [['pXPM', p5['net']['pXPM']['team'], 1], ['XPM', p5['net']['XPM']['team'], 0], ['BPM', p5['net']['BPM']['team'], 0],
+                          ['DPM', p5['net']['DPM']['team'], 0], ['pXPM before', p6['d']['net']['live'], 0]],
+                 'n': f"9 season pairs · player RMSE on next season's XPM {p6['d']['rmse']['board']:.2f}, before {p6['live']['rmse']['board']:.2f}"},
+        'viz': {'kind': 'bars', 't': "next season's team offense and defense · R²", 'unit': '',
+                'rows': [['pO-XPM', p5['o']['pO-XPM']['team'], 1], ['O-DPM', p5['o']['O-DPM']['team'], 0], ['O-BPM', p5['o']['O-BPM']['team'], 0],
+                         ['pD-XPM', p5['d']['pD-XPM']['team'], 1], ['D-DPM', p5['d']['D-DPM']['team'], 0], ['D-BPM', p5['d']['D-BPM']['team'], 0]]},
         'top': {'t': f'best qualified season per player · {yrs}', 'rows': top('sxpm'), 'dec': 1, 'sign': True},
     }
     return xpm, vorx, pxpm
