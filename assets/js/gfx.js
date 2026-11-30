@@ -122,13 +122,13 @@
 
   // ---- table graphics -----------------------------------------------------------------------------------
   // What's on screen (filters and sort included), as many rows as the "rows" picker next to the GFX button
-  // asks for (default 30). Layout by count: up to 13 rows one column at 16:9; 14-34 one column on a 4:5
-  // portrait (34: a full mock round); 35-60 two columns on the portrait. Rows fill the canvas; text never drops below 24 px, so
-  // the least important columns (rightmost) drop before the text shrinks. A subtitle says what's shown:
+  // asks for (default 30, up to 100). Layout by count: up to 13 rows one panel at 16:9; 14-34 one panel on a 4:5
+  // portrait (34: a full mock round); past 34 one panel, two panels or a numbered set of 4:5 cards, whichever keeps every column
+  // at 32 px or more on the fewest cards (the planner in build). Rows fill the canvas. A subtitle says what's shown:
   // how many, the filters in force and the sort.
   // The mock draft adds a round picker (a whole round, whatever the filters) and a trade list under the table.
   // A league table (one row per team: NHL/NFL 32, NBA 30, a soccer league 18-20) starts at "all", so every team is on it.
-  var ROWS_DEFAULT = 30, ROWS_MAX = 60, ROWS_OPTS = [10, 15, 20, 25, 30, 40, 50, 60];
+  var ROWS_DEFAULT = 30, ROWS_MAX = 100, ROWS_OPTS = [10, 15, 20, 25, 30, 40, 50, 60, 75, 100];
   function rowsWanted(win, btn) {
     var sel = btn.parentNode && btn.parentNode.querySelector('.gfx-rows select');
     if (btn.hasAttribute('data-gfx-all')) return Infinity;   // every row (the week's picks)
@@ -266,7 +266,14 @@
     }
     var teamK = idx.findIndex(function (i) { return TEAM_COL.test(heads[i]); });
     var all =[].slice.call(table.tBodies[0].rows).filter(function (r) { return !r.hidden && getComputedStyle(r).display !== 'none' && !r.classList.contains('cfb__detail') && r.cells.length > 2; });
-    var rows = all.slice(0, rowsWanted(win, btn));
+    var need = rowsWanted(win, btn), rows = all.slice(0, need), moreTb = null;
+    // a board that renders one page of a longer list (50 rows) hands over the rows past it (table.__gfxRows, set by the board's
+    // script); they sit in a hidden tbody while the graphic reads them, so chips keep their colours
+    if (isFinite(need) && all.length < need && table.__gfxRows) {
+      try { moreTb = document.createElement('tbody'); moreTb.hidden = true; moreTb.innerHTML = table.__gfxRows(need); table.appendChild(moreTb);
+        var mr = [].slice.call(moreTb.rows).filter(function (r) { return !r.classList.contains('cfb__detail') && r.cells.length > 2; }).slice(0, need);
+        if (mr.length > rows.length) rows = mr; } catch (e) { console.error('gfx rows', e); }
+    }
     // the round picker (tables with an Rd column, e.g. the mock draft): every pick of that round, whatever the filters
     var rdPick = btn.parentNode && btn.parentNode.querySelector('.gfx-round select'), rdWant = rdPick && rdPick.value;
     if (rdWant) {
@@ -276,9 +283,9 @@
     }
     // trade list under the table (mock draft): one line per trade among the rows shown, real first, by pick
     var deals = [], seenDeal = {};
-    rows.forEach(function (r) { [].slice.call(r.querySelectorAll('.cfbm__trade[data-gd]')).forEach(function (e) {
+    rows.forEach(function (r, ri) { [].slice.call(r.querySelectorAll('.cfbm__trade[data-gd]')).forEach(function (e) {
       var k = e.getAttribute('data-gk'), t = e.getAttribute('data-gd'); if (!t || seenDeal[k]) return; seenDeal[k] = 1;
-      deals.push({ real: e.classList.contains('is-real'), t: t, at: parseInt(k.slice(1), 10) });
+      deals.push({ real: e.classList.contains('is-real'), t: t, at: parseInt(k.slice(1), 10), row: ri });
     }); });
     deals.sort(function (a, b) { return (b.real - a.real) || a.at - b.at; });
     if (!rows.length) return null;
@@ -322,6 +329,7 @@
         return cells;
       });
     }));
+    if (moreTb) moreTb.remove();
     // one logo per row: when the team column carries it, the name goes without
     var nameK = idx.findIndex(function (i) { return NAME_COL.test(heads[i]) && !TEAM_COL.test(heads[i]); });
     if (teamK >= 0 && nameK >= 0 && nameK !== teamK) data.forEach(function (r) { if (r[teamK].img && r[nameK].img) delete r[nameK].img; });
@@ -347,15 +355,89 @@
     if (noun === ' players' && rows.length === 1) noun = ' player'; else if (noun === ' teams' && rows.length === 1) noun = ' team'; else if (noun === ' rows' && rows.length === 1) noun = ' row';
     var sub = [rows.length + (tot && +String(tot).replace(/,/g, '') > rows.length ? ' of ' + tot + noun : noun)].concat(fs.filters).concat(fs.sort ? [fs.sort] : []).join(' · ');
 
-    // layout
-    var n = data.length, groups = n > 34 ? 2 : 1, per = Math.ceil(n / groups);
-    var tall = win.hasAttribute('data-gfx-tall'), portrait = n > 13 || tall; W = portrait ? 2160 : 2400;   // data-gfx-tall: a short table on the 4:5 card
+    // layout: every column the one-panel card holds is on the graphic at any row count. Up to 34 rows: one panel (16:9 to 13
+    // rows, then 4:5). Past 34 the planner tries one panel and two panels side by side on one 4:5 card, then two cards, three ...
+    // and takes the fewest cards on which no column goes, no name is cut to an initial and the text stays at 32 px or more;
+    // between one panel and two on the same number of cards, the larger text. A set of cards is numbered in its subtitle.
+    var n = data.length, tall = win.hasAttribute('data-gfx-tall');
     var HEAD = TBAR + 20, SUB = 60, FOOT = 64, PADI = 24;
-    var rowTarget = portrait ? (groups === 2 ? 72 : 76) : 80;
-    var tableH = (per + 1) * rowTarget;
-    H = tall ? 2700 : portrait ? Math.min(2700, Math.max(1600, 2 * PAD + HEAD + SUB + tableH + 2 * PADI + FOOT)) : 1350;
-    var DL = 46, DETH = deals.length ? 40 + 56 + deals.length * DL : 0;   // the trade list's height
-    H += DETH;
+    var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+    function geom(per, groups, portrait) {
+      var W0 = portrait ? 2160 : 2400, rowTarget = portrait ? (groups === 2 ? 72 : 76) : 80;   // data-gfx-tall: a short table on the 4:5 card
+      var H0 = tall ? 2700 : portrait ? Math.min(2700, Math.max(1600, 2 * PAD + HEAD + SUB + (per + 1) * rowTarget + 2 * PADI + FOOT)) : 1350;
+      var ih0 = H0 - 2 * PAD - FOOT - HEAD - SUB - 24;
+      return { W: W0, H: H0, groups: groups, per: per, gw: (W0 - 2 * PAD - 48 - 2 * PADI - (groups - 1) * 40) / groups,
+               rowH: Math.min(tall ? 200 : groups === 1 && !portrait ? 92 : 104, (ih0 - 2 * PADI) / (per + 1)) };
+    }
+    // the largest size (64 down to 32 px, steps of 8) that fits the row height and the width. When none fits, the rightmost
+    // column goes, but never the rank, name, position, class, team or FV (or any column with logos). With nothing left to
+    // drop: first names to initials, then the team as its logo alone, then 24 px; text is cut short only past all of that.
+    // sq counts what it took (0: nothing, 1-3: the squeezes, 4: 24 px).
+    function fitTable(gw, rowH) {
+      var cols = idx.slice(), cdata = data.map(function (r) { return r.map(function (c) { var o = {}; for (var q in c) o[q] = c[q]; return o; }); });
+      function widths(sz) {
+        mctx.font = sz + 'px ' + FONT;
+        return cols.map(function (ci, k) {
+          var m = mctx.measureText(capHead(heads[ci])).width;
+          cdata.forEach(function (row) { var c = row[k], tw = tagsW(c, sz); mctx.font = sz + 'px ' + FONT; m = Math.max(m, mctx.measureText(c.t).width + (c.img ? sz * 0.95 + Math.round(sz * 0.3) : 0) + (c.flag ? sz + 10 : 0) + (c.chip ? 24 : 0) + tw); });
+          return m + sz * 0.7;
+        });
+      }
+      var keep = function (k) { var h = heads[cols[k]]; return k === 0 || cols[k] === sortI || cols[k] === wkI || (ageI >= 0 && cols[k] === ageI) || NAME_COL.test(h) || POS_COL.test(h) || CLASS_COL.test(h) || TEAM_COL.test(h) || FV_COL.test(h) || cdata.some(function (r) { return r[k].img; }); };
+      var size, colW, sq = 0, SIZES = [64, 56, 48, 40, 32];
+      var fits = function (sizes) {
+        for (var si = 0; si < sizes.length; si++) { size = sizes[si]; if (rowH < size * 1.3) continue; colW = widths(size); if (sum(colW) <= gw) return true; }
+        return false;
+      };
+      var squeezes = [
+        function () {   // "Connor McDavid" -> "C. McDavid"
+          var k = cols.findIndex(function (ci) { return NAME_COL.test(heads[ci]) && !/^(team|club|matchup|match|game|bet|lineup|unit)$/i.test(heads[ci]); });
+          if (k >= 0) cdata.forEach(function (r) { r[k].t = r[k].t.replace(/^([A-Z])[\w'’.-]*\s+(?=\S)/, '$1. '); });
+        },
+        function () { cdata.forEach(function (r) { r.forEach(function (c, k) { if (c.img && TEAM_COL.test(heads[cols[k]])) c.t = ''; }); }); },
+        function () { cdata.forEach(function (r) { r.forEach(function (c) { delete c.flag; }); }); }   // flags go last, before 24 px
+      ];
+      for (;;) {
+        if (fits(SIZES)) break;
+        var drop = -1; for (var dk = cols.length - 1; dk >= 0; dk--) if (!keep(dk)) { drop = dk; break; }
+        if (cols.length > 4 && drop >= 0) { cols.splice(drop, 1); cdata.forEach(function (r) { r.splice(drop, 1); }); continue; }
+        var done = false;
+        for (var q = 0; q < squeezes.length && !done; q++) { squeezes[q](); sq = q + 1; done = fits(SIZES); }
+        if (!done) { sq = 4; if (!fits([24])) { size = 24; colW = widths(24); } }
+        break;
+      }
+      return { cols: cols, cdata: cdata, size: size, colW: colW, sq: sq };
+    }
+    var G, T, pageN = 1, perPage = n;
+    if (n <= 34 || tall) { G = geom(n, 1, n > 13 || tall); T = fitTable(G.gw, G.rowH); }
+    else {
+      var ref = fitTable(geom(1, 1, true).gw, 42), floor = Math.min(32, ref.size);   // what one panel holds at the 32 px floor
+      for (var pg = 1; pg <= 8 && !T; pg++) {
+        var pp = Math.ceil(n / pg);
+        [1, 2].forEach(function (gr) {
+          var G1 = geom(Math.ceil(pp / gr), gr, true); if (G1.rowH < floor * 1.3) return;
+          var T1 = fitTable(G1.gw, G1.rowH);
+          if (T1.cols.length < ref.cols.length || T1.sq > ref.sq || T1.size < floor) return;
+          if (!T || T1.size > T.size) { G = G1; T = T1; pageN = pg; perPage = pp; }
+        });
+      }
+      if (!T) { pageN = Math.ceil(n / 50); perPage = Math.ceil(n / pageN); G = geom(perPage, 1, true); T = fitTable(G.gw, Math.max(G.rowH, 42)); }
+    }
+    var groups = G.groups, per = G.per, gw = G.gw, rowH = G.rowH, cols = T.cols, size = T.size, colW = T.colW;
+    W = G.W;
+    var hasReal = data.some(function (r) { return r.some(function (c) { return (c.tags || []).some(function (t) { return t.real; }); }); }),
+        hasProj = data.some(function (r) { return r.some(function (c) { return (c.tags || []).some(function (t) { return !t.real && !t.kind; }); }); });
+    var DL = 46, weekTab = tabLabel(win, title, heads, rows, seas);
+    var pages = [];
+    for (var pi = 0; pi < pageN; pi++) pages.push(drawPage(pi));
+    pages[0]._pages = pages;
+    return pages[0];
+
+    function drawPage(pi) {
+    var from = pi * perPage, cdata = T.cdata.slice(from, from + perPage);
+    var pdeals = deals.filter(function (d) { return d.row >= from && d.row < from + perPage; });
+    var DETH = pdeals.length ? 40 + 56 + pdeals.length * DL : 0;   // the trade list's height
+    H = G.H + DETH;
     var canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
     var g = pixelGlyphs(canvas.getContext('2d')); g.imageSmoothingEnabled = false; g.textBaseline = 'middle';
     // backdrop: pixel grid and a lilac border band
@@ -365,18 +447,17 @@
     // window with title bar
     var wx = PAD, wy = PAD, ww = W - 2 * PAD, wh = H - 2 * PAD - FOOT;
     g.fillStyle = C.face; g.fillRect(wx, wy, ww, wh); bevel(g, wx, wy, ww, wh, true);
-    titleBar(g, wx, wy, ww, title, tabLabel(win, title, heads, rows, seas), logo);
-    // subtitle strip: what is shown
-    var hasReal = data.some(function (r) { return r.some(function (c) { return (c.tags || []).some(function (t) { return t.real; }); }); }),
-        hasProj = data.some(function (r) { return r.some(function (c) { return (c.tags || []).some(function (t) { return !t.real && !t.kind; }); }); });
+    titleBar(g, wx, wy, ww, title, weekTab, logo);
+    // subtitle strip: what is shown (a card of a set: its rows and its number)
+    var psub = pageN > 1 ? sub.replace(/^\d+/, (from + 1) + '-' + (from + cdata.length)) + ' · card ' + (pi + 1) + ' of ' + pageN : sub;
     var legW = hasReal || hasProj ? legend(g, wx + ww - 28, wy + HEAD + SUB / 2 - 8, hasReal, hasProj) : 0;
-    g.font = '40px ' + FONT; g.fillStyle = C.teal; g.fillText(fit(g, sub, ww - 60 - legW), wx + 28, wy + HEAD + SUB / 2 - 8);
+    g.font = '40px ' + FONT; g.fillStyle = C.teal; g.fillText(fit(g, psub, ww - 60 - legW), wx + 28, wy + HEAD + SUB / 2 - 8);
     // the table well
     var ix = wx + 24, iy = wy + HEAD + SUB, iw = ww - 48, ih = wh - HEAD - SUB - 24 - DETH;
-    if (deals.length) {   // trades: a header, then each deal behind its tag (solid: already traded, dashed: projected)
+    if (pdeals.length) {   // trades: a header, then each deal behind its tag (solid: already traded, dashed: projected)
       var dy0 = iy + ih + 40, dx0 = ix + 8;
       g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText('TRADES', dx0, dy0 + 20);
-      deals.forEach(function (d, i) {
+      pdeals.forEach(function (d, i) {
         var cy = dy0 + 56 + i * DL + DL / 2;
         g.font = '24px ' + FONT;
         var tw = tagBox(g, { t: d.real ? 'real' : '⇅ proj', real: d.real }, dx0, cy, 24);
@@ -385,48 +466,12 @@
       });
     }
     g.fillStyle = C.well; g.fillRect(ix, iy, iw, ih); bevel(g, ix, iy, iw, ih, false);
-    var gw = (iw - 2 * PADI - (groups - 1) * 40) / groups, rowH = Math.min(tall ? 200 : groups === 1 && !portrait ? 92 : 104, (ih - 2 * PADI) / (per + 1));
-    var cols = idx.slice(), cdata = data.map(function (r) { return r.slice(); });
-    var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
-    function widths(sz) {
-      g.font = sz + 'px ' + FONT;
-      return cols.map(function (ci, k) {
-        var m = g.measureText(capHead(heads[ci])).width;
-        cdata.forEach(function (row) { var c = row[k]; m = Math.max(m, g.measureText(c.t).width + (c.img ? sz * 0.95 + Math.round(sz * 0.3) : 0) + (c.flag ? sz + 10 : 0) + (c.chip ? 24 : 0) + tagsW(c, sz)); g.font = sz + 'px ' + FONT; });
-        return m + sz * 0.7;
-      });
-    }
-    // the largest size (64 down to 32 px, steps of 8) that fits the row height and the width. When none fits, the rightmost
-    // column goes, but never the rank, name, position, class, team or FV (or any column with logos). With nothing left to
-    // drop: first names to initials, then the team as its logo alone, then 24 px; text is cut short only past all of that.
-    var keep = function (k) { var h = heads[cols[k]]; return k === 0 || cols[k] === sortI || cols[k] === wkI || (ageI >= 0 && cols[k] === ageI) || NAME_COL.test(h) || POS_COL.test(h) || CLASS_COL.test(h) || TEAM_COL.test(h) || FV_COL.test(h) || cdata.some(function (r) { return r[k].img; }); };
-    var size, colW, SIZES = [64, 56, 48, 40, 32];
-    var fits = function (sizes) {
-      for (var si = 0; si < sizes.length; si++) { size = sizes[si]; if (rowH < size * 1.3) continue; colW = widths(size); if (sum(colW) <= gw) return true; }
-      return false;
-    };
-    var squeezes = [
-      function () {   // "Connor McDavid" -> "C. McDavid"
-        var k = cols.findIndex(function (ci) { return NAME_COL.test(heads[ci]) && !/^(team|club|matchup|match|game|bet|lineup|unit)$/i.test(heads[ci]); });
-        if (k >= 0) cdata.forEach(function (r) { r[k].t = r[k].t.replace(/^([A-Z])[\w'’.-]*\s+(?=\S)/, '$1. '); });
-      },
-      function () { cdata.forEach(function (r) { r.forEach(function (c, k) { if (c.img && TEAM_COL.test(heads[cols[k]])) c.t = ''; }); }); },
-      function () { cdata.forEach(function (r) { r.forEach(function (c) { delete c.flag; }); }); }   // flags go last, before 24 px
-    ];
-    for (;;) {
-      if (fits(SIZES)) break;
-      var drop = -1; for (var dk = cols.length - 1; dk >= 0; dk--) if (!keep(dk)) { drop = dk; break; }
-      if (cols.length > 4 && drop >= 0) { cols.splice(drop, 1); cdata.forEach(function (r) { r.splice(drop, 1); }); continue; }
-      var done = false;
-      for (var q = 0; q < squeezes.length && !done; q++) { squeezes[q](); done = fits(SIZES); }
-      if (!done && !fits([24])) { size = 24; colW = widths(24); }
-      break;
-    }
+    var colW = T.colW;
     // every number sits in its own cell under a centred header. Columns are grouped by meaning and each group has its own
     // tint: counts (games, minutes, age, records), rates (%, per game), value (the metrics), delta (moves). The lead metric
     // (the sorted column, else FV, else the first value column) gets the dark cell with the teal underline. Identity columns
     // (rank, name, position, class, team) stay plain text at the left.
-    var kinds = cols.map(function (ci, k) { return colKind(heads[ci], cdata.map(function (r) { return r[k]; }), k === 0, ci === wkI, ci === ageI); });
+    var kinds = cols.map(function (ci, k) { return colKind(heads[ci], T.cdata.map(function (r) { return r[k]; }), k === 0, ci === wkI, ci === ageI); });
     var sk = cols.indexOf(sortI), lead = sk > 0 && kinds[sk] !== 'id' ? sk : -1;
     if (lead < 0) lead = cols.findIndex(function (ci, k) { return FV_COL.test(heads[ci]) && kinds[k] !== 'id'; });
     if (lead < 0) lead = kinds.indexOf('value');
@@ -500,6 +545,7 @@
     var right = '@ARKNDJL' + (stamp ? ' · ' + stamp : '');
     g.fillText(right, W - PAD - g.measureText(right).width, H - PAD - 16);
     return canvas;
+    }
   }
   // the rows picker beside each table GFX button (graphics of a table, not cards or match graphics)
   function addPickers() {
@@ -5031,47 +5077,63 @@
   }
   setTimeout(rqFromHash, 60); window.addEventListener('hashchange', rqFromHash);
 
+  // a set of cards (a table past one card: canvas._pages) gets a pager; save, copy and share act on the card shown, "save all"
+  // saves each as <name>-1of2.png ..., and share hands over the whole set where the device takes several files
   function preview(canvas, name) {
-    var url = canvas.toDataURL('image/png');
+    var pages = canvas._pages && canvas._pages.length > 1 ? canvas._pages : [canvas], many = pages.length > 1, cur = 0;
+    var urls = pages.map(function (c) { return c.toDataURL('image/png'); });
+    var fname = function (i) { return name + (many ? '-' + (i + 1) + 'of' + pages.length : ''); };
     var box = document.createElement('div'); box.className = 'gfx'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'graphic preview');
     box.innerHTML = '<div class="win gfx__win"><div class="win__title"><span class="win__title-text">gfx.exe<span class="win__cursor">_</span></span>' +
       '<button type="button" class="gfx__x" aria-label="close">×</button></div><div class="gfx__body"><img alt="graphic preview"></div>' +
-      '<div class="gfx__bar"><a class="cfb__btn" download>save PNG</a><button type="button" class="cfb__btn" data-copy hidden>copy</button><button type="button" class="cfb__btn" data-share hidden>share</button>' +
+      '<div class="gfx__bar">' + (many ? '<button type="button" class="cfb__btn" data-pg="-1" aria-label="previous card">&lt;</button><span class="gfx__pg" data-pgn></span><button type="button" class="cfb__btn" data-pg="1" aria-label="next card">&gt;</button>' : '') +
+      '<a class="cfb__btn" download>save PNG</a>' + (many ? '<button type="button" class="cfb__btn" data-all>save all</button>' : '') + '<button type="button" class="cfb__btn" data-copy hidden>copy</button><button type="button" class="cfb__btn" data-share hidden>share</button>' +
       '<button type="button" class="cfb__btn" data-close>close</button></div>' +
       '</div>';
-    box.querySelector('img').src = url;
+    var a = box.querySelector('a');
+    function show(i) {
+      cur = (i + pages.length) % pages.length;
+      var im = box.querySelector('img'); if (im) im.src = urls[cur];
+      a.href = urls[cur]; a.download = fname(cur) + '.png';
+      if (many) box.querySelector('[data-pgn]').textContent = (cur + 1) + ' / ' + pages.length;
+    }
+    show(0);
     // the window is as wide as the card comes out at the height the screen allows (36 px = the body's margins and bevels)
     box.querySelector('.gfx__win').style.width = 'min(1100px, 100%, max(300px, calc((100vh - 160px) * ' + (canvas.width / canvas.height).toFixed(4) + ' + 36px)))';
-    var a = box.querySelector('a'); a.href = url; a.download = name + '.png';
     // a card with moving parts (5-star+ stars) shows the canvas itself, stepped a few times a second; the saved,
     // copied and shared picture is the still frame
     var tick = null;
-    if (canvas._anim && canvas._anim.length && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    if (!many && canvas._anim && canvas._anim.length && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
       box.querySelector('img').replaceWith(canvas); var ph = 0;
       tick = setInterval(function () { ph++; canvas._anim.forEach(function (fn) { fn(ph); }); }, 170);
     }
     function close() { if (tick) clearInterval(tick); box.remove(); document.removeEventListener('keydown', esc); }
-    function esc(e) { if (e.key === 'Escape') close(); }
-    box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('[data-close], .gfx__x')) close(); });
+    function esc(e) { if (e.key === 'Escape') close(); else if (many && e.key === 'ArrowLeft') show(cur - 1); else if (many && e.key === 'ArrowRight') show(cur + 1); }
+    box.addEventListener('click', function (e) {
+      if (e.target === box || e.target.closest('[data-close], .gfx__x')) return close();
+      var pgb = e.target.closest('[data-pg]'); if (pgb) return show(cur + (+pgb.getAttribute('data-pg')));
+      if (e.target.closest('[data-all]')) pages.forEach(function (c, i) { setTimeout(function () { var l = document.createElement('a'); l.href = urls[i]; l.download = fname(i) + '.png'; document.body.appendChild(l); l.click(); l.remove(); }, i * 350); });
+    });
     document.addEventListener('keydown', esc);
     // copy: the PNG straight to the clipboard. Safari needs the ClipboardItem made inside the tap, with
     // the image as a promise, so the blob is made up front and handed over that way.
-    var blobP = new Promise(function (res) { canvas.toBlob(res, 'image/png'); });
+    var blobs = pages.map(function (c) { return new Promise(function (res) { c.toBlob(res, 'image/png'); }); });
     var cp = box.querySelector('[data-copy]');
     if (navigator.clipboard && window.ClipboardItem) {
       cp.hidden = false;
       cp.addEventListener('click', function () {
-        navigator.clipboard.write([new ClipboardItem({ 'image/png': blobP })])
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blobs[cur] })])
           .then(function () { cp.textContent = 'copied'; setTimeout(function () { cp.textContent = 'copy'; }, 1600); })
           .catch(function () { cp.textContent = 'copy failed: use save'; });
       });
     }
-    blobP.then(function (blob) {
-      var file = new File([blob], name + '.png', { type: 'image/png' }), sh = box.querySelector('[data-share]');
-      // the file alone, so the share sheet's "Copy" copies the picture (with text it copies the text)
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    Promise.all(blobs).then(function (bl) {
+      var files = bl.map(function (blob, i) { return new File([blob], fname(i) + '.png', { type: 'image/png' }); }), sh = box.querySelector('[data-share]');
+      // the files alone, so the share sheet's "Copy" copies the picture (with text it copies the text)
+      var set = navigator.canShare && navigator.canShare({ files: files }), one = navigator.canShare && navigator.canShare({ files: [files[0]] });
+      if (set || one) {
         sh.hidden = false;
-        sh.addEventListener('click', function () { navigator.share({ files: [file] }).catch(function () {}); });
+        sh.addEventListener('click', function () { navigator.share({ files: set ? files : [files[cur]] }).catch(function () {}); });
       }
     });
     document.body.appendChild(box);
