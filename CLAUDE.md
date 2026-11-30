@@ -231,7 +231,10 @@
   edges are small). Retests `esea_official_maps`, `esea_official_grade`.
 - Playoff stakes (Noah, Nov 30): once the bracket is drawn `s59_stakes` shows the playoffs: odds of Advanced, Season Finals and the
   title, series wins each takes through the upper and the lower bracket, win / lose this series, the finish split, prizes kept
-  (`scripts/esea_playoffs.mjs` -> `bracket.odds.po` in data/esea.json; `--test` in the build gate).
+  (`scripts/esea_playoffs.mjs` -> `bracket.odds.po` in data/esea.json; `--test` in the build gate). stakesGFX (4:5, `buildEseaStakes` in
+  gfx.js, mode `esea-stakes`, the button in the stakes window): 1NT's path a round through the upper and the lower bracket with the drop a
+  loss takes, each target's odds and series wins, win / lose this series, the finish split, the Season Finals prizes, all read from
+  `bracket.odds.po`, `bracket.gfx` and `format`; a new stakes number = a field in the button's JSON and a block on the card.
 
 ## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)
 

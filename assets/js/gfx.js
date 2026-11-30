@@ -4504,6 +4504,196 @@
     return F.canvas;
   }
 
+  // ---- 1NT playoff stakes (Noah, Nov 30; s<season>_stakes in layouts/shortcodes/esea.html, data/esea.json bracket.odds.po +
+  // bracket.gfx): 4:5. Where 1NT stands, its path through the upper and the lower bracket (a box a round, the drop a loss
+  // takes, the grand final), each target's odds and the series wins it takes either way, what this series moves, the finish
+  // split, the Season Finals prizes. Every number is read from the button's JSON; nothing here is typed.
+  var STK_IC = {   // 11 x 11 bitmaps: move up, Season Finals cup, title crown
+    up: ['.....#.....', '....###....', '...#####...', '..#######..', '.#########.', '....###....', '....###....', '....###....', '....###....', '....###....', '...........'],
+    cup: ['.#########.', '###.###.###', '#.#######.#', '#.#######.#', '.#.#####.#.', '...#####...', '....###....', '.....#.....', '.....#.....', '...#####...', '..#######..'],
+    crown: ['...........', '#....#....#', '#....#....#', '##..###..##', '##..###..##', '###########', '###########', '###########', '...........', '###########', '###########']
+  };
+  async function buildEseaStakes(win, btn) {
+    var D; try { D = JSON.parse(btn.getAttribute('data-gfx-stk') || '{}'); } catch (e) { return null; }
+    var po = D.po; if (!po) return null;
+    var US = D.us, B = D.br || {}, cur = po.cur, fl = D.flags || {}, LINE = '#8a5cc2', HOT = C.teal, gap = 24;
+    var F = await frame(2160, 2700, String(D.title || '1NT :: stakes').toUpperCase(), btn.getAttribute('data-gfx-date'));
+    var g = F.g, X = F.x, W0 = F.w, y = F.y;
+    var pc = function (p) { return p == null ? '—' : p > 0 && p < 0.0005 ? '<0.1%' : p >= 0.9995 ? '100%' : (p * 100).toFixed(1) + '%'; };
+    var day = function (t) { return t ? new Date(t).toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'numeric', day: 'numeric' }) : ''; };
+    var when = function (t) { if (!t) return ''; var d = new Date(t); return d.toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase() + ' · ' + d.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).replace(':00', '') + ' ET'; };
+    var FI = {};
+    await Promise.all(Object.keys(fl).map(function (id) { return flagImg(fl[id]).then(function (im) { if (im) FI[id] = im; }); }));
+    var oppLogo = await loadImg(D.oppLogo);
+    function head(x, yy, w, t, right) {
+      g.fillStyle = C.title; g.fillRect(x, yy, w, 56); g.textAlign = 'left'; g.font = '32px ' + FONT; g.fillStyle = C.white; g.fillText(t, x + 16, yy + 29);
+      if (right) { g.fillStyle = C.lilac; g.textAlign = 'right'; g.fillText(fit(g, right, w - 48 - g.measureText(t).width), x + w - 16, yy + 29); g.textAlign = 'left'; }
+    }
+    function icon(k, x, yy, u, col) { g.fillStyle = col; (STK_IC[k] || []).forEach(function (row, j) { for (var i = 0; i < row.length; i++) if (row.charAt(i) === '#') g.fillRect(x + i * u, yy + j * u, u, u); }); }
+    var mine = function (rd) { return (rd.m || []).filter(function (m) { return m.a.id === US || m.b.id === US || m.reach != null; })[0] || null; };
+    var ub = (B.ub || []).map(function (rd) { var m = mine(rd); return m ? Object.assign({ r: rd.r }, m) : null; }).filter(Boolean);
+    var lbAll = B.lb || [], lb = lbAll.filter(function (m) { return m.a.id === US || m.b.id === US || m.reach != null; }); if (!lb.length) lb = lbAll;
+    var them = function (m) { return m.a.id === US ? m.b : m.b.id === US ? m.a : null; };
+    var curM = cur ? ub.concat(lb).filter(function (m) { return m.n === cur.n; })[0] : null, opp = curM ? them(curM) : null;
+    var seed = null; ub.concat(lb).forEach(function (m) { [m.a, m.b].forEach(function (t) { if (t.id === US && t.seed != null) seed = t.seed; }); });
+
+    // 1. where 1NT stands: logo, bracket and round, the series, its chance; the finish already locked in
+    var hh = 300; well(g, X, y, W0, hh);
+    await n1Logo(g, X + 40, y + 50, 200);
+    var tx = X + 280, RW = 520, room = W0 - 280 - RW - 64, k = D.k || {};
+    g.textAlign = 'left'; g.font = '40px ' + FONT; g.fillStyle = C.lilac;
+    var l1 = 'S' + D.season + ' ' + String(k.group || '').toUpperCase() + ' PLAYOFFS' + (seed != null ? ' · SEED ' + seed : '') + (k.w != null ? ' · ' + k.w + '-' + k.l : '');
+    var f1 = FI[US] ? teamFlag(g, FI[US], tx, y + 58, 3) + 16 : 0; g.fillStyle = C.lilac; g.fillText(fit(g, l1, room - f1), tx + f1, y + 58);
+    var big = cur ? (cur.g === 1 ? 'UPPER ROUND ' + cur.r : cur.g === 2 ? 'LOWER ROUND ' + cur.r : 'GRAND FINAL') : 'OUT' + (po.place ? ' · ' + po.place : '');
+    var bs = 112; g.font = bs + 'px ' + FONT; while (bs > 64 && g.measureText(big).width > room) { bs -= 16; g.font = bs + 'px ' + FONT; }
+    g.fillStyle = C.white; g.fillText(big, tx - 4, y + 150);
+    if (cur) {
+      g.font = '40px ' + FONT; g.fillStyle = HOT; var s0 = cur.n + ' vs '; g.fillText(s0, tx, y + 244); var ox = tx + g.measureText(s0).width;
+      if (oppLogo) { drawLogo(g, oppLogo, ox, y + 244 - 28, 56, 56); ox += 68; }
+      if (opp && FI[opp.id]) ox += teamFlag(g, FI[opp.id], ox, y + 244, 3) + 14;
+      var wn = when(cur.at); g.font = '32px ' + FONT; var ww_ = wn ? g.measureText(wn).width + 28 : 0;
+      g.font = '40px ' + FONT; g.fillStyle = C.white; var on = fit(g, String(cur.opp || 'TBD'), tx + room - ox - ww_); g.fillText(on, ox, y + 244);
+      if (wn) { var nw_ = g.measureText(on).width; g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText(wn, ox + nw_ + 28, y + 246); }
+    }
+    n1Tiles(g, X + W0 - RW - 24, y + 14, RW, cur ? [['SERIES WIN CHANCE', pc(po.pWin), HOT], ['FINISH LOCKED IN', po.sure || po.place || '—']] : [['FINISH', po.place || po.sure || '—', HOT]], 1, cur ? 124 : 272);
+    y += hh + gap;
+
+    // 2. the path: upper rail, lower rail, the drop a loss takes, both finals into the grand final
+    var bh = 640; well(g, X, y, W0, bh); head(X, y, W0, 'BRACKET PATH', (B.ub || []).length + ' UPPER ROUNDS · ' + (po.rounds && po.rounds.lower ? po.rounds.lower : lbAll.length + 1) + ' LOWER ROUNDS · BO3');
+    var ix = X + 24, GFW = 250, GG = 48, railW = W0 - 48 - GFW - GG, BH = 156;
+    var ug = 20, ubw = ub.length ? Math.floor((railW - ug * (ub.length - 1)) / ub.length) : 0, lg = 16, lbw = lb.length ? Math.floor((railW - lg * (lb.length - 1)) / lb.length) : 0;
+    var uy = y + 56 + 64, ly = uy + BH + 150;
+    function state(m) {
+      var mineSide = m.a.id === US ? 1 : m.b.id === US ? 2 : 0;
+      if (m.w && mineSide) return m.w === mineSide ? 'won' : 'lost';
+      if (cur && m.n === cur.n) return 'now';
+      return m.reach != null ? 'ahead' : 'off';
+    }
+    function node(m, x, yy, bw, lab) {
+      var st = state(m), o = them(m), sideUs = m.a.id === US ? 0 : 1;
+      well(g, x, yy, bw, BH);
+      if (st === 'now') { g.fillStyle = HOT; g.fillRect(x, yy, bw, 4); g.fillRect(x, yy + BH - 4, bw, 4); g.fillRect(x, yy, 4, BH); g.fillRect(x + bw - 4, yy, 4, BH); }
+      g.textAlign = 'left'; g.font = '24px ' + FONT; g.fillStyle = st === 'off' ? LINE : C.lilac; g.fillText(lab + ' · ' + m.n, x + 14, yy + 26);
+      if (m.at && st !== 'won' && st !== 'lost') { g.textAlign = 'right'; var dd = day(m.at); if (g.measureText(lab + ' · ' + m.n + '  ' + dd).width < bw - 28) g.fillText(dd, x + bw - 14, yy + 26); g.textAlign = 'left'; }
+      var v, sub, col = C.white;
+      if (st === 'won' || st === 'lost') { v = (st === 'won' ? 'W ' : 'L ') + (m.s ? m.s[sideUs] + '-' + m.s[1 - sideUs] : ''); col = st === 'won' ? HOT : C.down; sub = o ? o.n : ''; }
+      else if (st === 'now') { v = pc(po.pWin); col = HOT; sub = o ? o.n : String(cur.opp || ''); }
+      else if (st === 'ahead') { v = pc(m.reach); sub = 'REACH'; }
+      else { v = '—'; col = LINE; sub = ''; }
+      g.font = '48px ' + FONT; g.fillStyle = col; g.fillText(fit(g, v, bw - 28), x + 14, yy + 74);
+      g.font = '28px ' + FONT; var fx = x + 14;
+      if (o && FI[o.id] && sub === o.n) fx += teamFlag(g, FI[o.id], fx, yy + 118, 2) + 10;
+      g.fillStyle = sub === 'REACH' ? C.lilac : C.white; g.fillText(fit(g, sub, x + bw - 14 - fx), fx, yy + 118);
+      if (st === 'ahead') { g.fillStyle = C.dark; g.fillRect(x + 14, yy + BH - 18, bw - 28, 6); g.fillStyle = HOT; g.fillRect(x + 14, yy + BH - 18, Math.max(2, Math.round((bw - 28) * Math.min(1, m.reach))), 6); }
+    }
+    function tag(t, xr, yy) {   // a reward tab on a box's edge, right-aligned
+      g.font = '24px ' + FONT; var t_ = String(t).toUpperCase(), tw = g.measureText(t_).width + 24;
+      g.fillStyle = C.title; g.fillRect(xr - tw, yy, tw, 32); bevel(g, xr - tw, yy, tw, 32, true, 2); g.fillStyle = C.white; g.textAlign = 'left'; g.fillText(t_, xr - tw + 12, yy + 17);
+    }
+    function hl(xa, xb, yy, col) { g.fillStyle = col; g.fillRect(Math.round(Math.min(xa, xb)), Math.round(yy) - 2, Math.round(Math.abs(xb - xa)), 4); }
+    function vl(x, ya, yb, col) { g.fillStyle = col; g.fillRect(Math.round(x) - 2, Math.round(Math.min(ya, yb)) - 2, 4, Math.round(Math.abs(yb - ya)) + 4); }
+    var ux = function (i) { return ix + i * (ubw + ug); }, lx = function (i) { return ix + i * (lbw + lg); };
+    var live = function (m) { var s = state(m); return s === 'won' || s === 'now'; };
+    // connectors first, boxes over them
+    ub.forEach(function (m, i) { if (i) hl(ux(i) - ug, ux(i), uy + BH / 2, live(m) && live(ub[i - 1]) ? HOT : LINE); });
+    lb.forEach(function (m, i) { if (i) hl(lx(i) - lg, lx(i), ly + BH / 2, live(m) && live(lb[i - 1]) ? HOT : LINE); });
+    var nd = 0;
+    ub.forEach(function (m, i) {
+      var st = state(m); if (st !== 'now' && st !== 'ahead' && st !== 'lost') return;
+      var j = -1; lb.forEach(function (q, qi) { if (q.r === 2 * (m.r - 1) || (m.r === 1 && q.r === 1)) j = qi; }); if (j < 0) return;
+      var xa = ux(i) + ubw / 2, xb = lx(j) + lbw / 2, ym = uy + BH + 34 + (nd++ % 5) * 20, col = st === 'ahead' ? LINE : C.down;
+      vl(xa, uy + BH, ym, col); hl(xa, xb, ym, col); vl(xb, ym, ly, col);
+      g.fillStyle = col; g.fillRect(Math.round(xb) - 10, ly - 12, 20, 4); g.fillRect(Math.round(xb) - 6, ly - 8, 12, 4);   // arrow head into the lower box
+    });
+    var gx = ix + railW + GG, gy = Math.round((uy + ly + BH) / 2 - BH / 2), gcx = gx + 40;
+    if (ub.length) { hl(ux(ub.length - 1) + ubw, gcx, uy + BH / 2, LINE); vl(gcx, uy + BH / 2, gy, LINE); }
+    if (lb.length) { hl(lx(lb.length - 1) + lbw, gcx, ly + BH / 2, LINE); vl(gcx, ly + BH / 2, gy + BH, LINE); }
+    g.font = '28px ' + FONT; g.fillStyle = HOT; g.textAlign = 'left'; g.fillText('UPPER', ix, uy - 22); g.fillText('LOWER', ix, ly + BH + 26);
+    ub.forEach(function (m, i) { node(m, ux(i), uy, ubw, 'R' + m.r); if (m.rw) tag(m.rw.s, ux(i) + ubw, uy - 38); });
+    lb.forEach(function (m, i) { node(m, lx(i), ly, lbw, 'R' + m.r); if (m.rw) tag(m.rw.s, lx(i) + lbw, ly + BH + 8); });
+    if (B.gf) {
+      well(g, gx, gy, GFW, BH); var inGf = cur && cur.g === 3;
+      if (inGf) { g.fillStyle = HOT; g.fillRect(gx, gy, GFW, 4); g.fillRect(gx, gy + BH - 4, GFW, 4); g.fillRect(gx, gy, 4, BH); g.fillRect(gx + GFW - 4, gy, 4, BH); }
+      g.font = '24px ' + FONT; g.fillStyle = C.lilac; g.textAlign = 'left'; g.fillText('GRAND FINAL', gx + 14, gy + 26);
+      if (B.gf.at) { g.textAlign = 'right'; g.fillText(day(B.gf.at), gx + GFW - 14, gy + 26); g.textAlign = 'left'; }
+      g.font = '48px ' + FONT; g.fillStyle = C.white; g.fillText(pc(po.top2), gx + 14, gy + 74);
+      g.font = '28px ' + FONT; g.fillStyle = C.lilac; g.fillText('REACH', gx + 14, gy + 118);
+      g.fillStyle = C.dark; g.fillRect(gx + 14, gy + BH - 18, GFW - 28, 6); g.fillStyle = HOT; g.fillRect(gx + 14, gy + BH - 18, Math.max(2, Math.round((GFW - 28) * Math.min(1, po.top2 || 0))), 6);
+      tag('TITLE ' + pc(po.title), gx + GFW, gy + BH + 8);
+    }
+    y += bh + gap;
+
+    // 3. the targets: odds from here, and the series wins each takes through the upper and through the lower bracket
+    var goals = po.goals || [], th = 420, n3 = goals.length || 1, tw3 = (W0 - gap * (n3 - 1)) / n3, ICN = { 4: 'up', 2: 'cup', 1: 'crown' };
+    goals.forEach(function (q, i) {
+      var x = X + i * (tw3 + gap); well(g, x, y, tw3, th); head(x, y, tw3, String(q.k).toUpperCase(), q.top === 1 ? 'WIN THE PLAYOFFS' : 'TOP ' + q.top);
+      icon(ICN[q.top] || 'up', x + tw3 - 24 - 88, y + 56 + 30, 8, C.title);
+      g.font = '128px ' + FONT; g.fillStyle = HOT; g.textAlign = 'left'; g.fillText(pc(q.p), x + 20, y + 56 + 84);
+      [['UPPER', q.up, HOT], ['LOWER', q.low, C.lilac]].forEach(function (r, j) {
+        var ry = y + 56 + 190 + j * 82; g.fillStyle = C.dark; g.fillRect(x + 12, ry - 41, tw3 - 24, 2);
+        g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.textAlign = 'left'; g.fillText(r[0], x + 20, ry);
+        var px0 = x + 20 + 124, n = r[1], ps = 30, pg = 8, maxN = Math.floor((tw3 - 20 - 124 - 150) / (ps + pg));
+        if (n != null) for (var p = 0; p < Math.min(n, maxN); p++) { g.fillStyle = r[2]; g.fillRect(px0 + p * (ps + pg), ry - ps / 2, ps, ps); g.fillStyle = C.dark; g.fillRect(px0 + p * (ps + pg), ry + ps / 2 - 4, ps, 4); }
+        g.font = '40px ' + FONT; g.fillStyle = C.white; g.textAlign = 'right'; g.fillText(n == null ? '—' : n + (n === 1 ? ' WIN' : ' WINS'), x + tw3 - 20, ry); g.textAlign = 'left';
+      });
+    });
+    y += th + gap;
+
+    // 4. what this series moves: its chance, then each target's odds after a loss, now, and after a win on one scale
+    var sh = 0;
+    if (cur && po.ifWin && po.ifLose) {
+      sh = 404; well(g, X, y, W0, sh); head(X, y, W0, cur.n + ' :: WIN OR LOSE', 'vs ' + String(cur.opp || ''));
+      var bx = X + 24, bw4 = W0 - 48, by = y + 56 + 24, bhh = 72, pw = Math.max(0, Math.min(1, po.pWin || 0)), wpx = Math.round(bw4 * pw);
+      g.fillStyle = C.down; g.fillRect(bx, by, bw4, bhh); g.fillStyle = HOT; g.fillRect(bx, by, wpx, bhh); bevel(g, bx, by, bw4, bhh, false, 3);
+      g.font = '40px ' + FONT; g.fillStyle = C.dark; var wl = '1NT ' + pc(pw), ll = pc(1 - pw) + ' ' + String(cur.opp || '');
+      g.textAlign = 'left'; if (g.measureText(wl).width + 32 <= wpx) g.fillText(wl, bx + 16, by + bhh / 2 + 1); else { ll = '1NT ' + pc(pw) + ' · ' + ll; }
+      g.textAlign = 'right'; g.fillText(fit(g, ll, bw4 - wpx - 32), bx + bw4 - 16, by + bhh / 2 + 1); g.textAlign = 'left';
+      var rows = [['ADVANCED', 'top4'], ['SEASON FINALS', 'top2']], mx = 0;
+      rows.forEach(function (r) { mx = Math.max(mx, po.ifWin[r[1]] || 0, po.ifLose[r[1]] || 0, po[r[1]] || 0); }); mx = mx || 1;
+      var LW = 400, CW = 240, trx = bx + LW, trw = bw4 - LW - 3 * CW - 40, cy0 = by + bhh + 62, cols = [['LOSE', 'ifLose', C.down], ['NOW', null, C.white], ['WIN', 'ifWin', HOT]];
+      g.font = '28px ' + FONT; cols.forEach(function (c, ci) { g.fillStyle = c[2]; g.textAlign = 'right'; g.fillText(c[0], bx + bw4 - (2 - ci) * CW - 8, cy0 - 14); }); g.textAlign = 'left';
+      g.fillStyle = C.lilac; g.fillText('0%', trx, cy0 - 14); g.textAlign = 'right'; g.fillText(pc(mx), trx + trw, cy0 - 14); g.textAlign = 'left';
+      rows.forEach(function (r, ri) {
+        var cy = cy0 + 56 + ri * 92, vals = [po.ifLose[r[1]], po[r[1]], po.ifWin[r[1]]];
+        g.font = '40px ' + FONT; g.fillStyle = C.white; g.fillText(r[0], bx + 4, cy);
+        g.fillStyle = C.dark; g.fillRect(trx, cy - 4, trw, 8);
+        var xs = vals.map(function (v) { return trx + Math.round(trw * Math.min(1, (v || 0) / mx)); });
+        g.fillStyle = C.down; g.fillRect(xs[0], cy - 4, Math.max(0, xs[1] - xs[0]), 8); g.fillStyle = HOT; g.fillRect(xs[1], cy - 4, Math.max(0, xs[2] - xs[1]), 8);
+        [0, 2, 1].forEach(function (vi) { var s = vi === 1 ? 14 : 18; g.fillStyle = C.dark; g.fillRect(xs[vi] - s - 3, cy - s - 3, 2 * s + 6, 2 * s + 6); g.fillStyle = cols[vi][2]; g.fillRect(xs[vi] - s, cy - s, 2 * s, 2 * s); });
+        g.font = '48px ' + FONT; vals.forEach(function (v, vi) { g.fillStyle = cols[vi][2]; g.textAlign = 'right'; g.fillText(pc(v), bx + bw4 - (2 - vi) * CW - 8, cy + 1); }); g.textAlign = 'left';
+      });
+      y += sh + gap;
+    }
+
+    // 5. the finish split and the Season Finals prizes
+    var rh = F.y + F.h - y, pwid = 700, fw = W0 - pwid - gap, fin = po.finish || [];
+    well(g, X, y, fw, rh); head(X, y, fw, 'FINISH', po.out ? String(po.place || '') : 'LOCKED IN ' + String(po.sure || '—'));
+    var kx = X + 24, ky = y + 56 + 34, key = [[HOT, 'SEASON FINALS'], [C.white, 'ADVANCED'], [C.lilac, 'MAIN']];
+    g.font = '24px ' + FONT; key.forEach(function (q) { g.fillStyle = q[0]; g.fillRect(kx, ky - 10, 20, 20); g.fillStyle = C.lilac; g.fillText(q[1], kx + 30, ky + 1); kx += 30 + g.measureText(q[1]).width + 36; });
+    var top = ky + 34 + 44, bot = y + rh - 64, mxp = 0; fin.forEach(function (q) { mxp = Math.max(mxp, q.p); }); mxp = mxp || 1;
+    var cw5 = fin.length ? (fw - 48) / fin.length : 0, F2 = (D.f && D.f.finals) || 2, F4 = (D.f && D.f.promote) || 4;
+    g.fillStyle = C.dark; g.fillRect(X + 24, bot, fw - 48, 4);
+    fin.forEach(function (q, i) {
+      var cx = X + 24 + i * cw5, bwid = Math.round(cw5 - 20), hgt = Math.max(4, Math.round((bot - top) * q.p / mxp)), col = q.hi <= F2 ? HOT : q.hi <= F4 ? C.white : C.lilac;
+      g.fillStyle = col; g.fillRect(Math.round(cx + 10), bot - hgt, bwid, hgt);
+      g.textAlign = 'center'; g.font = '32px ' + FONT; g.fillStyle = C.white; g.fillText(pc(q.p), cx + cw5 / 2, bot - hgt - 24);
+      g.font = '24px ' + FONT; g.fillStyle = C.lilac; g.fillText(String(q.place).replace(/(st|nd|rd|th)(?=-)/, ''), cx + cw5 / 2, bot + 34);
+    });
+    g.textAlign = 'left';
+    var px5 = X + fw + gap, prizes = (D.f && D.f.prizes) || [];
+    well(g, px5, y, pwid, rh); head(px5, y, pwid, 'SEASON FINALS PRIZES', 'REACH ' + pc(po.top2));
+    var pool = 0, mxz = 0; prizes.forEach(function (q) { mxz = Math.max(mxz, q[1]); });
+    var ph = prizes.length ? Math.min(84, (rh - 56 - 24) / prizes.length) : 0, py0 = y + 56 + (rh - 56 - ph * prizes.length) / 2;
+    prizes.forEach(function (q, i) {
+      var ry = py0 + i * ph;
+      g.fillStyle = C.title; g.fillRect(px5 + 16, ry + 6, Math.max(6, Math.round((pwid - 32) * q[1] / (mxz || 1))), ph - 12);
+      g.font = '40px ' + FONT; g.fillStyle = C.lilac; g.textAlign = 'left'; g.fillText(String(q[0]).replace('–', '-'), px5 + 32, ry + ph / 2 + 1);
+      g.fillStyle = C.white; g.textAlign = 'right'; g.fillText('$' + Number(q[1]).toLocaleString('en-US'), px5 + pwid - 32, ry + ph / 2 + 1);
+    });
+    g.textAlign = 'left';
+    return F.canvas;
+  }
+
   // CS2 Major Pick'Em (layouts/shortcodes/cs2pickem.html): coin chances, then 3-0 / 0-3 picks left and 3-1 / 3-2 right,
   // or the playoff bracket picks (QF, SF, champion) once the Swiss stages are done
   async function buildPickem(win, btn) {
@@ -6533,6 +6723,7 @@
         : mode === 'lz-social' ? await buildSocial(win, btn) : mode === 'lz-daily' ? await buildDaily(win, btn) : mode === 'esea-box' ? await buildEseaBox(win, btn) : mode === 'esea-match' ? await buildEseaMatch(win, btn) : mode === 'esea-chart' ? await buildEseaChart(win, btn) : mode === 'esea-season' ? await buildEseaSeason(win, btn)
         : mode === 'esea-summary' ? await buildEseaSummary(win, btn)
         : mode === 'esea-bracket' ? await buildEseaBracket(win, btn)
+        : mode === 'esea-stakes' ? await buildEseaStakes(win, btn)
         : mode === 'esea-fan' ? await buildFan(win, btn) : await build(win, btn);
       if (canvas) {
         var pre = SITE === 'arkndjl.net/1nt' ? '1nt-' : SITE === 'arkndjl.net/laursen_111' ? 'laursen-111-' : 'arkboard-';

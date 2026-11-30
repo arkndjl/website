@@ -717,6 +717,13 @@
     {{- if $po }}
     {{- /* playoffs (Noah, Nov 30): what each target takes from where 1NT stands (data/esea.json bracket.odds.po, scripts/esea_playoffs.mjs) */ -}}
     {{- $pc := "%.1f%%" }}
+    {{- /* stakesGFX (4:5, buildEseaStakes in gfx.js): the same playoff numbers with 1NT's bracket path; nothing typed */ -}}
+    {{- with $d.bracket.gfx }}
+    {{- $sfl := dict }}{{ $tfl := $d.tflags | default dict }}{{ range (.ub | default slice) }}{{ range .m }}{{ range slice .a .b }}{{ with . }}{{ $tid := .id | default "" }}{{ with index $tfl $tid }}{{ $sfl = merge $sfl (dict $tid (index . 0)) }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
+    {{- range (.lb | default slice) }}{{ range slice .a .b }}{{ with . }}{{ $tid := .id | default "" }}{{ with index $tfl $tid }}{{ $sfl = merge $sfl (dict $tid (index . 0)) }}{{ end }}{{ end }}{{ end }}{{ end }}
+    {{- $sLogo := "" }}{{ with $po.cur }}{{ $cn := .opp | default "" }}{{ with $d.preview }}{{ with .opp }}{{ if eq .name $cn }}{{ with .avatar }}{{ $af := path.Base . }}{{ if fileExists (printf "static/img/1nt/opp/%s" $af) }}{{ $sLogo = printf "img/1nt/opp/%s" $af | relURL }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
+    <div class="esea__gfxbar"><button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="esea-stakes" data-gfx-stk="{{ dict "title" (printf "1NT :: S%v stakes" $season) "season" $season "us" $d.team.id "po" $po "br" . "f" $f "k" $k "flags" $sfl "oppLogo" $sLogo | jsonify }}" data-gfx-title="1nt-s{{ $season }}-stakes" data-gfx-date="{{ now.Format "Jan 2" }}" title="stakes graphic: bracket path, odds, series wins needed, win or lose, finish, prizes (4:5)">stakesGFX</button></div>
+    {{- end }}
     <p class="esea__k">playoffs · {{ with $po.cur }}{{ if eq (int .g) 1 }}upper{{ else if eq (int .g) 2 }}lower{{ else }}grand final{{ end }} · {{ .n }}{{ with .opp }} vs {{ . }}{{ end }}{{ else }}out{{ with $po.place }} · {{ . }}{{ end }}{{ end }}</p>
     <ul class="esea__tiles esea-st__tiles">
       <li><span class="esea__v">{{ printf $pc (mul 100.0 $po.top4) }}</span><span class="esea__k">Advanced (top {{ $f.promote }})</span></li>
