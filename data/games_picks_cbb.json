@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-11-30T01:53:48Z",
+ "asof": "2026-11-30T02:47:01Z",
  "recenter": {
-  "2026-11-30": 1.42
+  "2026-11-30": 1.43
  },
  "monitor": {
   "clocks": {
@@ -1830,7 +1830,7 @@
  },
  "model": {
   "asof": "2026-11-29T23:13:13Z",
-  "ageH": 2.7,
+  "ageH": 3.6,
   "stale": false
  },
  "picks": [],
@@ -1852,6 +1852,38 @@
    "why": "edge under 5 (line: 4-9)",
    "m": -9.2,
    "tm": 143.9
+  },
+  {
+   "id": "401919737",
+   "sport": "cbb",
+   "kick": "2026-12-01T01:00:00Z",
+   "home": "Evansville",
+   "away": "Chicago State",
+   "mk": "spread",
+   "side": "home",
+   "line": 7.5,
+   "price": -121.0,
+   "edge": 4.4,
+   "x": 5.0,
+   "why": "edge under 5 (line: 4-9)",
+   "m": 11.9,
+   "tm": 134.1
+  },
+  {
+   "id": "401920687",
+   "sport": "cbb",
+   "kick": "2026-11-30T23:30:00Z",
+   "home": "UConn",
+   "away": "Rider",
+   "mk": "total",
+   "side": "under",
+   "line": 138.5,
+   "price": -131.0,
+   "edge": 5.5,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: under)",
+   "m": 46.8,
+   "tm": 133.0
   },
   {
    "id": "401921735",
@@ -1884,38 +1916,6 @@
    "why": "edge under 5.5 (inj: none)",
    "m": 24.5,
    "tm": 151.6
-  },
-  {
-   "id": "401920687",
-   "sport": "cbb",
-   "kick": "2026-11-30T23:30:00Z",
-   "home": "UConn",
-   "away": "Rider",
-   "mk": "total",
-   "side": "under",
-   "line": 137.5,
-   "price": -116.0,
-   "edge": 4.5,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 46.8,
-   "tm": 133.0
-  },
-  {
-   "id": "401919737",
-   "sport": "cbb",
-   "kick": "2026-12-01T01:00:00Z",
-   "home": "Evansville",
-   "away": "Chicago State",
-   "mk": "spread",
-   "side": "home",
-   "line": 8.5,
-   "price": -126.0,
-   "edge": 3.4,
-   "x": 5.0,
-   "why": "edge under 5 (line: 4-9)",
-   "m": 11.9,
-   "tm": 134.1
   },
   {
    "id": "401927383",
@@ -1956,12 +1956,12 @@
    "home": "Fairleigh Dickinson",
    "away": "Binghamton",
    "mk": "total",
-   "side": "under",
-   "line": 141.5,
-   "price": -208.0,
-   "edge": 1.9,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
+   "side": "over",
+   "line": 137.5,
+   "price": -116.0,
+   "edge": 2.1,
+   "x": 7.0,
+   "why": "edge under 7",
    "m": 4.3,
    "tm": 139.6
   },
@@ -1987,13 +1987,13 @@
    "kick": "2026-12-01T00:00:00Z",
    "home": "Kennesaw State",
    "away": "Florida A&M",
-   "mk": "total",
-   "side": "over",
-   "line": 152.5,
-   "price": -142.0,
-   "edge": 1.8,
-   "x": 7.0,
-   "why": "edge under 7",
+   "mk": "spread",
+   "side": "home",
+   "line": 24.5,
+   "price": -137.0,
+   "edge": 0.8,
+   "x": 5.5,
+   "why": "edge under 5.5 (inj: none)",
    "m": 25.3,
    "tm": 154.3
   }
@@ -2050,9 +2050,9 @@
   "401920687": {
    "mk": "total",
    "side": "under",
-   "line": 137.5,
-   "price": -116.0,
-   "edge": 4.5,
+   "line": 138.5,
+   "price": -131.0,
+   "edge": 5.5,
    "ev": null,
    "units": 0.0,
    "home": "UConn",
@@ -2060,11 +2060,11 @@
    "state": "under"
   },
   "401926789": {
-   "mk": "total",
-   "side": "over",
-   "line": 152.5,
-   "price": -142.0,
-   "edge": 1.8,
+   "mk": "spread",
+   "side": "home",
+   "line": 24.5,
+   "price": -137.0,
+   "edge": 0.8,
    "ev": null,
    "units": 0.0,
    "home": "Kennesaw State",
@@ -2098,9 +2098,9 @@
   "401919737": {
    "mk": "spread",
    "side": "home",
-   "line": 8.5,
-   "price": -126.0,
-   "edge": 3.4,
+   "line": 7.5,
+   "price": -121.0,
+   "edge": 4.4,
    "ev": null,
    "units": 0.0,
    "home": "Evansville",
@@ -2109,10 +2109,10 @@
   },
   "401911280": {
    "mk": "total",
-   "side": "under",
-   "line": 141.5,
-   "price": -208.0,
-   "edge": 1.9,
+   "side": "over",
+   "line": 137.5,
+   "price": -116.0,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Fairleigh Dickinson",
@@ -2172,25 +2172,25 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 30784,
+  "snapshots": 30790,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 757,
-    "clvRet": 0.0176,
-    "clvT": 1.97,
-    "clv": 1.25,
-    "beat": 0.431,
-    "still": 0.246
+    "clvN": 758,
+    "clvRet": 0.0173,
+    "clvT": 1.93,
+    "clv": 1.24,
+    "beat": 0.43,
+    "still": 0.243
    },
    {
     "when": "6-24h",
-    "clvN": 6399,
-    "clvRet": -0.0093,
-    "clvT": -4.67,
+    "clvN": 6401,
+    "clvRet": -0.0094,
+    "clvT": -4.71,
     "clv": 0.59,
     "beat": 0.388,
-    "still": 0.378
+    "still": 0.377
    },
    {
     "when": "1-6h",
@@ -21066,7 +21066,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-30T01:53:48Z",
+ "checked": "2026-11-30T02:47:01Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
