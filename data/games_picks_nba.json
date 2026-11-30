@@ -1,10 +1,10 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-11-30T19:31:46Z",
+ "asof": "2026-11-30T19:34:42Z",
  "recenter": {
   "2026-11-30": 1.29,
-  "2026-12-01": 1.29
+  "2026-12-01": 1.3
  },
  "monitor": {
   "clocks": {
@@ -344,9 +344,9 @@
    "away": "ATL",
    "mk": "total",
    "side": "under",
-   "line": 238.5,
-   "price": -121.0,
-   "edge": 5.1,
+   "line": 237.5,
+   "price": -112.0,
+   "edge": 4.1,
    "x": 6.0,
    "why": "edge under 6 (total: high)",
    "m": 1.7,
@@ -393,7 +393,7 @@
    "mk": "total",
    "side": "under",
    "line": 218.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 2.5,
    "x": 6.5,
    "why": "edge under 6.5 (total: mid)",
@@ -415,22 +415,6 @@
    "why": "edge under 6.5 (total: mid)",
    "m": 5.9,
    "tm": 215.0
-  },
-  {
-   "id": "401910071",
-   "sport": "nba",
-   "kick": "2026-12-02T01:00:00Z",
-   "home": "CHI",
-   "away": "NY",
-   "mk": "spread",
-   "side": "away",
-   "line": -6.5,
-   "price": -131.0,
-   "edge": 1.9,
-   "x": 5.0,
-   "why": "edge under 5 (season: late)",
-   "m": -8.4,
-   "tm": 222.9
   },
   {
    "id": "401910063",
@@ -511,6 +495,22 @@
    "why": "edge under 4 (line: <4)",
    "m": 1.6,
    "tm": 218.9
+  },
+  {
+   "id": "401910071",
+   "sport": "nba",
+   "kick": "2026-12-02T01:00:00Z",
+   "home": "CHI",
+   "away": "NY",
+   "mk": "spread",
+   "side": "away",
+   "line": -7.5,
+   "price": -116.0,
+   "edge": 0.9,
+   "x": 5.0,
+   "why": "edge under 5 (season: late)",
+   "m": -8.4,
+   "tm": 222.9
   }
  ],
  "games": {
@@ -566,7 +566,7 @@
    "mk": "total",
    "side": "under",
    "line": 218.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 2.5,
    "ev": null,
    "units": 0.0,
@@ -601,9 +601,9 @@
   "401910070": {
    "mk": "total",
    "side": "under",
-   "line": 238.5,
-   "price": -121.0,
-   "edge": 5.1,
+   "line": 237.5,
+   "price": -112.0,
+   "edge": 4.1,
    "ev": null,
    "units": 0.0,
    "home": "MIA",
@@ -613,9 +613,9 @@
   "401910071": {
    "mk": "spread",
    "side": "away",
-   "line": -6.5,
-   "price": -131.0,
-   "edge": 1.9,
+   "line": -7.5,
+   "price": -116.0,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "CHI",
@@ -699,7 +699,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 6468,
+  "snapshots": 6471,
   "buckets": [
    {
     "when": "24h+",
@@ -7374,7 +7374,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-30T19:31:46Z",
+ "checked": "2026-11-30T19:34:42Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
