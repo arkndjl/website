@@ -88,15 +88,16 @@ if (process.env.ESEA_DEBUG) {
 const pick = (o, ...ks) => { for (const k of ks) if (o && o[k] != null && o[k] !== '') return o[k]; return null; };
 const n = v => (v == null || v === '' || isNaN(+String(v).replace(/[%,]/g, '')) ? null : +String(v).replace(/[%,]/g, ''));
 // ---- role from a player's recent FACEIT matches -------------------------------------------------
-// Rolling, not lifetime: the player's last ROLE_MAPS maps from the past ROLE_DAYS days (PUGs, scrims
-// and league), read from each match's box score (sniper kills, opening duels, flashes and utility
+// Official maps only (Noah, Nov 30): the maps he played under a real team name (league, cups, qualifiers) among his last
+// ROLE_MAPS FACEIT maps of the past ROLE_DAYS days; pugs and scrims are kept in their own buckets for the LAURSEN_111
+// page and never read for a role or a rating. Read from each match's box score (sniper kills, opening duels, flashes and utility
 // thrown, 1v1/1v2 setups). Box scores are cached between runs in .cache/esea/matches.json (the
 // workflow keeps it with actions/cache), so a match is fetched once for everyone who played in it.
 // Shares and rates against typical level-10 values: sniper kills as a share of kills (AWPer at 25%+,
 // hybrid at 15%+), opening duels per round (entry), flashes and utility per round minus entry
 // (support), 1v1/1v2 setups per round minus entry (lurker: the one left alive late). The highest
 // standardized score names the role; nothing a half-SD above normal reads "rifler".
-const ROLE_MAPS = 100, ROLE_DAYS = 90, CACHE = path.join(ROOT, '.cache', 'esea', 'matches.json');
+const ROLE_MAPS = 100, ROLE_DAYS = 90, ROLE_MIN_R = 100, CACHE = path.join(ROOT, '.cache', 'esea', 'matches.json');
 const mcache = (() => { try { return JSON.parse(fs.readFileSync(CACHE, 'utf8')); } catch { return {}; } })();
 function saveCache() {
   const cut = Date.now() - 150 * 864e5;
@@ -135,12 +136,14 @@ async function rollingRole(pid, maxMaps = ROLE_MAPS) {
   // the same maps as one ARK-ready stat line (rated later, once the league baseline is known)
   const blankT = () => ({ maps: 0, w: 0, k: 0, d: 0, a: 0, adrSum: 0, rounds: 0, k2: 0, k3: 0, k4: 0, k5: 0, entries: 0, entryWins: 0, c11: 0, c12: 0, util: 0, flashed: 0, snip: 0, flashes: 0, utilN: 0, setups: 0 });
   const tot = blankT(), tot20 = blankT(), B = { official: blankT(), pug: blankT(), scrim: blankT() };
+  let seen = 0;
   for (const { id, at, official } of ids) {
-    if (t.maps >= maxMaps) break;
+    if (seen >= maxMaps) break;
     const m = await boxLines(id, at);
     for (const mp of m.maps) {
       const l = mp.L[pid]; if (!l || !mp.R) continue;
-      t.maps++; t.R += mp.R; t.k += l[0]; t.snip += l[1]; t.entry += l[2]; t.flash += l[3]; t.util += l[4]; t.clutch += l[5];
+      seen++;
+      if (official) { t.maps++; t.R += mp.R; t.k += l[0]; t.snip += l[1]; t.entry += l[2]; t.flash += l[3]; t.util += l[4]; t.clutch += l[5]; }   // the role reads official maps only
       const side = (mp.T || []).find(t => t.includes(pid)) || [];
 
       const bucket = official ? 'official' : side.filter(x => MEMBER_IDS.has(x)).length >= 5 ? 'scrim' : 'pug';
@@ -148,15 +151,15 @@ async function rollingRole(pid, maxMaps = ROLE_MAPS) {
         q.maps++; q.k += l[0]; q.d += l[6]; q.a += l[7]; q.adrSum += l[8] * mp.R; q.rounds += mp.R; q.k2 += l[9]; q.k3 += l[10]; q.k4 += l[11]; q.k5 += l[12];
         q.entries += l[2]; q.entryWins += l[13]; q.c11 += l[14]; q.c12 += l[15]; q.util += l[16]; q.flashed += l[17];
         q.snip += l[1]; q.flashes += l[3]; q.utilN += l[4]; q.setups += l[5];
-        q.fsucc = (q.fsucc || 0) + (l[19] ?? 0); q.usucc = (q.usucc || 0) + (l[20] ?? 0); q.pid = pid; (q.refs ||= []).push([id, m.maps.indexOf(mp)]);   // team credit added later (residOf)
+        q.fsucc = (q.fsucc || 0) + (l[19] ?? 0); q.usucc = (q.usucc || 0) + (l[20] ?? 0); q.ck = (q.ck || 0) + (l[21] ?? 0); q.pid = pid; (q.refs ||= []).push([id, m.maps.indexOf(mp)]);   // team credit added later (residOf)
         const si = (mp.T || []).findIndex(tm => tm.includes(pid)); if (si >= 0 && mp.S) q.rw = (q.rw || 0) + mp.S[si];
       }
     }
   }
-  if (t.R < 200) return null;
-  const rf = roleFrom(t);
-  const out = { ...rf.rates, mix: rf.mix, maps: t.maps, days: ROLE_DAYS, tot, tot20, buckets: B, ids };
-  return { role: rf.role, ...out };
+  if (!tot.maps) return null;
+  const rf = t.R >= ROLE_MIN_R ? roleFrom(t) : null;   // under 100 official rounds: no role, never one read off pugs
+  const out = { ...(rf?.rates || {}), mix: rf?.mix || null, maps: t.maps, days: ROLE_DAYS, tot, tot20, buckets: B, ids };
+  return { role: rf?.role || null, ...out };
 }
 // One role rule for every page (roster, 1NTERLYTICS, caster): AWPer at 25% of kills with the sniper, else the highest of
 // the entry, support and lurker scores when it clears half a standard deviation, else rifler. `mix` is how the five jobs
@@ -299,58 +302,80 @@ async function split(pid) {
 }
 const prof = await profile();
 // ---- plus stats: 100 = average, every 10 = one standard deviation (like OPS+) -------------------
-// Every player gets every stat. Baselines come from every player in the cached box scores (the last
-// 90 days of maps 1NT's players and opponents played, mostly level-10 NA), one row per player with
-// 15+ maps; rates are shrunk toward average where a player has few attempts.
-//   Entry+   opening duels: success rate (shrunk by 10 duels) and net round value per round
-//            (each opening duel ~ +/-0.20 of a round, so volume counts)
-//   Duel+    the fights after the opening one: share won (kills vs deaths outside opening duels,
-//            shrunk by 20) and kills per round
-//   Multi+   multi-kill rounds per round, weighted by size (2k 1, 3k 2, 4k 3, ace 4)
-//   Clutch+  1v1/1v2 conversion on the setups faced (shrunk by 10) and clutch value per round
-//            (a 1v1 won ~ 0.5 of a round, a 1v2 ~ 0.75)
-//   Util+    utility damage per round, enemies flashed per flash thrown, flashes per round
-//   AWP+     AWP impact: sniper kills per round and share of kills with the sniper, against everyone
-//            (AWPers land well above 100; AWP-vs-AWP duels and deaths holding it need demos)
-//   Surv+    deaths per round, inverted
+// League maps only (Noah, Nov 30). Baselines: every Main player with 200+ rounds over the archive's last three seasons
+// (research/esea_matches.json.gz). A player's own line is his official maps (rollingRole's official bucket). The formulas
+// are the variants that passed held out on Main and again on Advanced + Intermediate (scripts/research/plus_nov30/test.mjs
+// -> research/plus_nov30.json: first half of a player's league maps predicting the stat's target in his second half):
+//   Entry+   opening duels: net round value a round (.5), success rate shrunk by 25 duels (.25), opening kills a round
+//            (.25), the whole shrunk toward average by 150 rounds
+//   Duel+    the fights after the opening one: share won (shrunk by 80) and kills per round
+//   Multi+   multi-kill rounds a round weighted by size (2k 1, 3k 2, 4k 3, ace 4) and kills a round, shrunk by 150 rounds
+//   Clutch+  kills in clutch situations a round (the 1v1 / 1v2 conversion rate did not repeat: split-half r -.02)
+//   Util+    utility damage and enemies flashed a round (.35 each), flash and utility successes a round (.15 each),
+//            shrunk by 150 rounds
+//   AWP+     sniper kills per round (.6) and share of kills with the sniper (.4), against everyone (nothing beat it)
+//   Surv+    deaths per round against the rounds his team lost, inverted, shrunk by 150 rounds
 const PLUS = (() => {
+  const blank = () => ({ maps: 0, rounds: 0, k: 0, d: 0, snip: 0, entries: 0, entryWins: 0, setups: 0, c11: 0, c12: 0, util: 0, flashed: 0, flashes: 0, utilN: 0, k2: 0, k3: 0, k4: 0, k5: 0, fsucc: 0, usucc: 0, ck: 0, lost: 0 });
+  const add = (q, l, R, lost) => { q.utilN += l[4]; q.maps++; q.rounds += R; q.k += l[0]; q.d += l[6]; q.snip += l[1]; q.entries += l[2]; q.entryWins += l[13];
+    q.setups += l[5]; q.c11 += l[14]; q.c12 += l[15]; q.util += l[16]; q.flashed += l[17]; q.flashes += l[3]; q.k2 += l[9]; q.k3 += l[10]; q.k4 += l[11]; q.k5 += l[12];
+    q.fsucc += l[19] || 0; q.usucc += l[20] || 0; q.ck += l[21] || 0; q.lost += lost; };
   const P = {};
-  for (const m of Object.values(mcache)) for (const mp of m.maps || []) for (const [pid, l] of Object.entries(mp.L || {})) {
-    if (!mp.R || l.length < 18) continue;
-    const q = (P[pid] ||= { maps: 0, rounds: 0, k: 0, d: 0, snip: 0, entries: 0, entryWins: 0, setups: 0, c11: 0, c12: 0, util: 0, flashed: 0, flashes: 0, utilN: 0, k2: 0, k3: 0, k4: 0, k5: 0 });
-    q.utilN += l[4]; q.maps++; q.rounds += mp.R; q.k += l[0]; q.d += l[6]; q.snip += l[1]; q.entries += l[2]; q.entryWins += l[13];
-    q.setups += l[5]; q.c11 += l[14]; q.c12 += l[15]; q.util += l[16]; q.flashed += l[17]; q.flashes += l[3];
-    q.k2 += l[9]; q.k3 += l[10]; q.k4 += l[11]; q.k5 += l[12];
+  // the league baseline: Main, the archive's last three seasons (research/esea_matches.json.gz)
+  try {
+    const arch = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'research', 'esea_matches.json.gz'))).toString());
+    for (const m of arch.matches) { if (m.div !== 'Main' || m.season < arch.to - 2) continue;
+      for (const mp of m.maps || []) { const R = (mp.s1 || 0) + (mp.s2 || 0); if (!R) continue;
+        for (const [side, lost] of [[mp.p1, mp.s2], [mp.p2, mp.s1]]) for (const p of side || []) if (p[5]?.length >= 22) add((P[p[0]] ||= blank()), p[5], R, lost); } }
+  } catch (e) { console.log('plus baseline: no league archive (' + e.message + '), official maps in the cache instead'); }
+  if (!Object.keys(P).length) for (const m of Object.values(mcache)) for (const mp of m.maps || []) {
+    if (!mp.R || !(mp.TN || []).length || mp.TN.some(x => !x || /^team_/i.test(String(x)))) continue;
+    for (const [pid, l] of Object.entries(mp.L || {})) if (l.length >= 22) { const si = (mp.T || []).findIndex(t => t.includes(pid)); add((P[pid] ||= blank()), l, mp.R, si >= 0 && mp.S ? mp.S[1 - si] || 0 : mp.R / 2); }
   }
-  const rows = Object.values(P).filter(q => q.maps >= 15);
+  const rows = Object.values(P).filter(q => q.rounds >= 200);
   const sum = k => rows.reduce((a, q) => a + q[k], 0);
   const lgEntry = sum('entryWins') / Math.max(1, sum('entries')) || 0.5;
   const lgClutch = (sum('c11') + sum('c12')) / Math.max(1, sum('setups')) || 0.3;
   const lgDuel = (sum('k') - sum('entryWins')) / Math.max(1, sum('k') - sum('entryWins') + sum('d') - (sum('entries') - sum('entryWins'))) || 0.5;
+  const lgLoss = sum('lost') / Math.max(1, sum('rounds')) || 0.5;
+  const lostOf = q => (q.lost != null ? q.lost : q.rw != null ? q.rounds - q.rw : q.rounds * lgLoss) / q.rounds;
   const feats = q => {
     const el = Math.max(0, (q.entries || 0) - (q.entryWins || 0)), dk = Math.max(0, q.k - (q.entryWins || 0)), dd = Math.max(0, (q.d || 0) - el);
     return {
-      entryPct: ((q.entryWins || 0) + 10 * lgEntry) / ((q.entries || 0) + 10), entryVal: 0.2 * ((q.entryWins || 0) - el) / q.rounds,
-      duelPct: (dk + 20 * lgDuel) / (dk + dd + 20), kpr: q.k / q.rounds,
+      entryPct: ((q.entryWins || 0) + 25 * lgEntry) / ((q.entries || 0) + 25), entryVal: 0.2 * ((q.entryWins || 0) - el) / q.rounds, entryWinsR: (q.entryWins || 0) / q.rounds,
+      duelPct: (dk + 80 * lgDuel) / (dk + dd + 80), kpr: q.k / q.rounds,
       multi: ((q.k2 || 0) + 2 * (q.k3 || 0) + 3 * (q.k4 || 0) + 4 * (q.k5 || 0)) / q.rounds,
-      clutchPct: ((q.c11 || 0) + (q.c12 || 0) + 10 * lgClutch) / ((q.setups || 0) + 10), clutchVal: (0.5 * (q.c11 || 0) + 0.75 * (q.c12 || 0)) / q.rounds,
-      udr: (q.util || 0) / q.rounds, fpf: q.flashes ? (q.flashed || 0) / q.flashes : 0, fpr: (q.flashes || 0) / q.rounds,
-      snipKpr: (q.snip || 0) / q.rounds, snipShare: q.k ? (q.snip || 0) / q.k : 0, dpr: (q.d || 0) / q.rounds };
+      ckr: (q.ck || 0) / q.rounds,
+      udr: (q.util || 0) / q.rounds, flR: (q.flashed || 0) / q.rounds, fsR: (q.fsucc || 0) / q.rounds, usR: (q.usucc || 0) / q.rounds,
+      snipKpr: (q.snip || 0) / q.rounds, snipShare: q.k ? (q.snip || 0) / q.k : 0, dpr: (q.d || 0) / q.rounds, loss: lostOf(q) };
   };
   const F = rows.map(feats);
-  const ms = k => { const v = F.map(f => f[k]); const m = v.reduce((a, x) => a + x, 0) / (v.length || 1); const sd = Math.sqrt(v.reduce((a, x) => a + (x - m) ** 2, 0) / Math.max(1, v.length - 1)) || 1; return [m, sd]; };
-  const B = {}; for (const k of ['entryPct', 'entryVal', 'duelPct', 'kpr', 'multi', 'clutchPct', 'clutchVal', 'udr', 'fpf', 'fpr', 'snipKpr', 'snipShare', 'dpr']) B[k] = ms(k);
-  return { rows, feats, B, players: rows.length, awpers: F.filter(f => f.snipShare >= 0.25).length, lgEntry: Math.round(lgEntry * 1000) / 1000, lgClutch: Math.round(lgClutch * 1000) / 1000, lgDuel: Math.round(lgDuel * 1000) / 1000 };
+  const ms = v => { const m = v.reduce((a, x) => a + x, 0) / (v.length || 1); const sd = Math.sqrt(v.reduce((a, x) => a + (x - m) ** 2, 0) / Math.max(1, v.length - 1)) || 1; return [m, sd]; };
+  const B = {}; for (const k of Object.keys(F[0] || {})) B[k] = ms(F.map(f => f[k]));
+  // deaths a round against the rounds his team lost: the slope across the baseline
+  const survB = (() => { const [mx] = B.loss || [0.5], [my] = B.dpr || [0.7]; let a = 0, b = 0; for (const f of F) { a += (f.loss - mx) * (f.dpr - my); b += (f.loss - mx) ** 2; } return b ? a / b : 0; })();
+  // the seven as raw scores (each already shrunk toward the average player by 150 rounds where that passed)
+  const z = (f, k) => (f[k] - B[k][0]) / B[k][1], shr = (x, R) => x * R / (R + 150);
+  const raw = (q, f = feats(q)) => ({
+    entryPlus: shr(0.5 * z(f, 'entryVal') + 0.25 * z(f, 'entryPct') + 0.25 * z(f, 'entryWinsR'), q.rounds),
+    duelPlus: 0.5 * z(f, 'duelPct') + 0.5 * z(f, 'kpr'),
+    multiPlus: shr(0.5 * z(f, 'multi') + 0.5 * z(f, 'kpr'), q.rounds),
+    clutchPlus: z(f, 'ckr'),
+    utilPlus: shr(0.35 * z(f, 'udr') + 0.35 * z(f, 'flR') + 0.15 * z(f, 'fsR') + 0.15 * z(f, 'usR'), q.rounds),
+    awpPlus: 0.6 * z(f, 'snipKpr') + 0.4 * z(f, 'snipShare'),
+    survPlus: shr(-((f.dpr - survB * (f.loss - lgLoss)) - B.dpr[0]) / B.dpr[1], q.rounds) });
+  // each raw score against its own spread across the baseline, so 10 points are one standard deviation of the stat itself
+  const R0 = rows.map(q => raw(q)), S = {}; for (const k of Object.keys(R0[0] || {})) S[k] = ms(R0.map(r => r[k]));
+  return { rows, feats, raw, S, B, players: rows.length, awpers: F.filter(f => f.snipShare >= 0.25).length, lgEntry: Math.round(lgEntry * 1000) / 1000, lgClutch: Math.round(lgClutch * 1000) / 1000, lgDuel: Math.round(lgDuel * 1000) / 1000 };
 })();
 function plus(q) {
-  if (!q?.rounds) return {};
-  const f = PLUS.feats(q), z = k => (f[k] - PLUS.B[k][0]) / PLUS.B[k][1], P = x => Math.round(100 + 10 * x);
-  return { entryPlus: q.entries ? P(0.5 * z('entryPct') + 0.5 * z('entryVal')) : null, duelPlus: P(0.5 * z('duelPct') + 0.5 * z('kpr')), multiPlus: P(z('multi')),
-    clutchPlus: q.setups ? P(0.5 * z('clutchPct') + 0.5 * z('clutchVal')) : null, utilPlus: P(0.4 * z('udr') + 0.3 * z('fpf') + 0.3 * z('fpr')),
-    awpPlus: P(0.6 * z('snipKpr') + 0.4 * z('snipShare')), survPlus: P(-z('dpr')), entryPct: q.entries ? Math.round(q.entryWins / q.entries * 100) : null };
+  if (!q?.rounds || !PLUS.players) return {};
+  const r = PLUS.raw(q), P = k => Math.round(100 + 10 * (r[k] - PLUS.S[k][0]) / PLUS.S[k][1]);
+  return { entryPlus: q.entries ? P('entryPlus') : null, duelPlus: P('duelPlus'), multiPlus: P('multiPlus'), clutchPlus: P('clutchPlus'), utilPlus: P('utilPlus'),
+    awpPlus: P('awpPlus'), survPlus: P('survPlus'), entryPct: q.entries ? Math.round(q.entryWins / q.entries * 100) : null };
 }
 // ---- Role+: a player's own job against the others who do it ------------------------------------
-// Every baseline player (15+ maps, 200+ rounds in the cache) gets the role rule above; within a role the job's plus stat
+// Every baseline player (Main, 200+ league rounds) gets the role rule above; within a role the job's plus stat
 // (AWP+ for AWPers, Entry+ for entries, Util+ for supports, Clutch+ for lurkers, Duel+ for riflers) has its own mean and
 // spread, and Role+ = 100 + 10 standard deviations from that mean. So a 100 lurker is an average lurker, where his
 // Clutch+ alone compares him with everyone. Hybrids are graded with the AWPers. A role with under 8 players gives none.
@@ -359,7 +384,7 @@ const ROLE_BASE = (() => {
   const g = {};
   for (const q of PLUS.rows) {
     if (q.rounds < 200) continue;
-    const role = roleGroup(roleFrom({ k: q.k, snip: q.snip, entry: q.entries, flash: q.flashes, util: q.utilN, clutch: q.setups, R: q.rounds }).role);
+    const role = roleGroup(roleFrom({ k: q.k, snip: q.snip, entry: q.entries, flash: q.flashes, util: q.utilN, clutch: q.setups, R: q.rounds }).role);   // q = a Main player's league line
     (g[role] ||= []).push(plus(q));
   }
   const out = {}, KS = ['entryPlus', 'duelPlus', 'multiPlus', 'clutchPlus', 'utilPlus', 'awpPlus', 'survPlus'];
@@ -372,6 +397,7 @@ const ROLE_BASE = (() => {
   return out;
 })();
 function rolePlus(role, p) {
+  if (!role) return null;
   const b = ROLE_BASE[roleGroup(role)];
   return b && b.n >= 8 && p?.[b.key] != null ? Math.round(100 + 10 * (p[b.key] - b.mean) / b.sd) : null;
 }
@@ -1106,7 +1132,7 @@ for (const x of maps) for (const p of x.players) {
   const q = (ppl[key] ||= { id: p.pid || null, country: p.country || null, name: p.name, maps: 0, k: 0, d: 0, a: 0, adrSum: 0, hsSum: 0, rounds: 0, k2: 0, k3: 0, k4: 0, k5: 0, mvp: 0, entries: 0, entryWins: 0, clutch: 0, util: 0, flashed: 0, mapMvps: 0, games: [] });
   q.c11 = (q.c11 || 0) + (p.c11 ?? 0); q.c12 = (q.c12 || 0) + (p.c12 ?? 0); q.rw = (q.rw || 0) + (p.rw ?? 0);
   q.residR = (q.residR || 0) + (p.resid ?? 0) * ((x.rf ?? 0) + (x.ra ?? 0)); q.fsucc = (q.fsucc || 0) + (p.fsucc ?? 0); q.usucc = (q.usucc || 0) + (p.usucc ?? 0); q.mvpR = (q.mvpR || 0) + (p.mvp ?? 0); q.setups = (q.setups || 0) + (p.setups ?? 0); q.snip = (q.snip || 0) + (p.snip ?? 0); q.flashes = (q.flashes || 0) + (p.flashes ?? 0);
-  q.utilN = (q.utilN || 0) + (p.utilN ?? 0);
+  q.utilN = (q.utilN || 0) + (p.utilN ?? 0); q.ck = (q.ck || 0) + (p.clutchK ?? 0);
   q.k2 += p.k2 ?? 0; q.entries += p.entries ?? 0; q.entryWins += p.entryWins ?? 0; q.clutch += p.clutch ?? 0; q.util += p.util ?? 0; q.flashed += p.flashed ?? 0; if (p.mapMvp) q.mapMvps++;
   q.games.push({ map: x.map, rf: x.rf, ra: x.ra, win: x.win, k: p.k, d: p.d, adr: p.adr, rating: p.rating });
   const rounds = (x.rf ?? 0) + (x.ra ?? 0);
@@ -1330,12 +1356,12 @@ function pairUp(ours, theirs) {
   for (const u of sorted) out.push([u, take(t => ROLE_ORDER.find(k => rl(t).includes(k)) === ROLE_ORDER.find(k => rl(u).includes(k)))]);
   left.sort((a, b) => (b.talent?.exact ?? 0) - (a.talent?.exact ?? 0));
   for (const m of out) if (!m[1]) m[1] = left.shift() || null;
-  const side = r => r && { name: r.nickname, country: r.country ?? null, role: rl(r), stars: r.talent?.stars ?? null, exact: r.talent?.exact ?? null, form: r.form ?? null, plus: r.plus || {},
+  const side = r => r && { name: r.nickname, country: r.country ?? null, role: rl(r), elo: r.elo ?? null, form: r.off?.ark ?? null, maps: r.off?.maps ?? null, plus: r.plus || {},
     rolePlus: r.rolePlus ?? null, mix: (typeof r.role === 'string' ? r.mix : r.role?.mix) || null };
   // the stat that matters for the role: AWP+ for AWPers, Entry+ for entries, Util+ for supports, Clutch+ for lurkers
   const key = r => (/AWP/.test(r) ? 'awpPlus' : /entry/.test(r) ? 'entryPlus' : /support/.test(r) ? 'utilPlus' : /lurker/.test(r) ? 'clutchPlus' : null);
   return out.map(([u, t]) => { const k = u && key(rl(u)), a = k && u.plus?.[k], b = k && t?.plus?.[k];
-    return { us: side(u), them: side(t), edge: u?.talent && t?.talent ? Math.round((u.talent.exact - t.talent.exact) * 100) / 100 : null,
+    return { us: side(u), them: side(t), edge: u?.talent && t?.talent ? Math.round((u.talent.exact - t.talent.exact) * 100) / 100 : null, eloEdge: u?.elo && t?.elo ? u.elo - t.elo : null,
       stat: k ? k.replace('Plus', '+').replace('awp', 'AWP').replace(/^./, c => c.toUpperCase()) : null, statUs: a ?? null, statThem: b ?? null, statEdge: a != null && b != null ? a - b : null }; });
 }
 // ESEA player Elo on round share (scripts/esea_standin_research.py, Nov 3 2026; the pro method of
@@ -1412,8 +1438,8 @@ async function preview(nx) {
     const q = await api(`/players/${mb.user_id}`).catch(() => null);
     const rl = await rollingRole(mb.user_id, 60).catch(() => null);
     for (const x of rl?.ids || []) if (x.official) oppOfficial.add(x.id);
-    roster.push({ id: mb.user_id, nickname: q?.nickname || mb.nickname, country: q?.country?.toLowerCase() || null, level: q?.games?.cs2?.skill_level ?? null, elo: q?.games?.cs2?.faceit_elo ?? null, role: rl?.role || null, mix: rl?.mix || null, roleMaps: rl?.maps ?? null, form: formARK(rl?.tot), formMaps: rl?.maps ?? 0, plus: plus(rl?.tot),
-      rolePlus: rolePlus(rl?.role, plus(rl?.tot)), off: offLine(rl?.buckets?.official, rl?.role, q?.games?.cs2?.faceit_elo ?? null) });
+    roster.push({ id: mb.user_id, nickname: q?.nickname || mb.nickname, country: q?.country?.toLowerCase() || null, level: q?.games?.cs2?.skill_level ?? null, elo: q?.games?.cs2?.faceit_elo ?? null, role: rl?.role || null, mix: rl?.mix || null, roleMaps: rl?.maps ?? null, form: formARK(rl?.tot), formMaps: rl?.tot?.maps ?? 0, plus: plus(rl?.buckets?.official),
+      rolePlus: rolePlus(rl?.role, plus(rl?.buckets?.official)), off: offLine(rl?.buckets?.official, rl?.role, q?.games?.cs2?.faceit_elo ?? null) });
   }
   const theirs = allM.filter(m => [m.teams?.faction1?.faction_id, m.teams?.faction2?.faction_id].includes(oid));
   const res = [], lines = {};
@@ -1562,17 +1588,15 @@ async function preview(nx) {
   const plan = [];
   if (oppMaps.length) plan.push(`opp official maps (90 days): ${oppMaps.slice(0, 4).map(m => `${m.map} ${m.w}-${m.l}`).join(', ')}.`);
   const byRole = (rs, rl) => rs.filter(r => (typeof r.role === 'string' ? r.role : r.role?.role || '').includes(rl));
-  const nm = r => r.nickname, tg = r => (r.talent ? r.talent.stars + '★' : '—');
+  const nm = r => r.nickname, tg = r => (r.elo ? r.elo + ' elo' : '—');
   const ourAwp = byRole(five, 'AWP')[0], theirAwp = byRole(theirFive, 'AWP')[0] || byRole(roster, 'AWP')[0];
-  if (ourAwp && theirAwp) plan.push(`AWP: ${nm(ourAwp)} (${tg(ourAwp)}) vs ${nm(theirAwp)} (${tg(theirAwp)}); ${(ourAwp.talent?.exact ?? 0) >= (theirAwp.talent?.exact ?? 0) ? 'edge 1NT: take long fights' : 'edge opp: no dry peeks, flash or trade'}.`);
+  if (ourAwp && theirAwp) plan.push(`AWP: ${nm(ourAwp)} (${tg(ourAwp)}) vs ${nm(theirAwp)} (${tg(theirAwp)}); ${(ourAwp.elo ?? 0) >= (theirAwp.elo ?? 0) ? 'edge 1NT: take long fights' : 'edge opp: no dry peeks, flash or trade'}.`);
   else if (theirAwp) plan.push(`opp AWP: ${nm(theirAwp)} (${tg(theirAwp)}).`);
-  const theirStar = [...(theirFive.length ? theirFive : roster)].sort((a, b) => (b.talent?.exact ?? 0) - (a.talent?.exact ?? 0))[0];
-  if (theirStar) plan.push(`opp top elo: ${nm(theirStar)} (${tg(theirStar)}, ${typeof theirStar.role === 'string' ? theirStar.role : 'rifler'}${theirStar.form != null ? `, ${theirStar.form.toFixed(2)} ARK, last ${theirStar.formMaps} maps` : ''}); stack/util that position.`);
+  const theirStar = [...(theirFive.length ? theirFive : roster)].sort((a, b) => (b.elo ?? 0) - (a.elo ?? 0))[0];
+  if (theirStar) plan.push(`opp top elo: ${nm(theirStar)} (${tg(theirStar)}, ${typeof theirStar.role === 'string' ? theirStar.role : 'rifler'}${theirStar.off?.ark != null ? `, ${theirStar.off.ark.toFixed(2)} ARK on ${theirStar.off.maps} official maps` : ''}); stack/util that position.`);
   const theirEntry = byRole(theirFive.length ? theirFive : roster, 'entry')[0];
   if (theirEntry) plan.push(`opp entry: ${nm(theirEntry)}; CT: play for the trade, no free opening kill.`);
-  if (ourT != null && theirT != null) plan.push(`elo: 1NT five ${ourT.toFixed(2)}★ vs opp ${theirT.toFixed(2)}★ (Δ ${ourT >= theirT ? '+' : ''}${(ourT - theirT).toFixed(2)}).`);
-  const worst = [...maps].sort((a, b) => a.them.dev - b.them.dev)[0], best = [...maps].sort((a, b) => b.them.dev - a.them.dev)[0];
-  if (worst) plan.push(`opp five's weakest map: ${worst.map} (${worst.them.wr ?? '—'}% over ${worst.them.n} player-maps); strongest: ${best.map} (${best.them.wr ?? '—'}%), expect it banned.`);
+  { const a = top5(five), b = top5(theirFive.length ? theirFive : roster); if (a && b) plan.push(`FACEIT elo: 1NT five ${a} vs opp ${b} (Δ ${a >= b ? '+' : ''}${a - b}).`); }
   const ourBans = vetoes[0].bans.filter(b => b.by === 'us').map(b => b.map);
   plan.push(`veto: ban ${ourBans.join(', ')}; likely decider ${vetoes[0].decider} (1NT ${maps.find(m => m.map === vetoes[0].decider)?.p}%, ${maps[0].map} is the biggest edge at ${maps[0].edge >= 0 ? '+' : ''}${maps[0].edge}).`);
   if (res.length) { const rd = res.reduce((a, r) => a + ((r.rounds?.[0] ?? 0) - (r.rounds?.[1] ?? 0)), 0); plan.push(`opp S${SEASON}: ${res.filter(r => r.result === 'W').length}-${res.filter(r => r.result === 'L').length}, ${rd >= 0 ? '+' : ''}${rd} rounds.`); }
@@ -1669,8 +1693,8 @@ function grade({ form, formMaps, elo }) {
   return { exact: Math.round(st * 100) / 100, stars: Math.round(st * 2) / 2 };
 }
 // the official maps alone (league, cups and qualifiers under a team name; no pugs, no scrims) as one line: the stat line,
-// the star grade on it, and Role+ on it. The caster hub reads only this.
-const offLine = (q, role, elo) => { const b = bucketLine(q); return b ? { ...b, grade: grade({ form: b.ark, formMaps: b.maps, elo }), rolePlus: rolePlus(role, b) } : null; };
+// and Role+ on it. Every 1NT table and the caster hub read only this.
+const offLine = (q, role) => { const b = bucketLine(q); return b ? { ...b, rolePlus: rolePlus(role, b) } : null; };
 // a rolling bucket as a stat line for the tables (All / Official / PUGs / Scrims)
 const bucketLine = q => (q?.maps ? { maps: q.maps, ark: formARK(q), kd: q.d ? Math.round(q.k / q.d * 100) / 100 : null, kpr: Math.round(q.k / q.rounds * 100) / 100,
   adr: Math.round(q.adrSum / q.rounds * 10) / 10, entryPM: q.entryWins - (q.entries - q.entryWins), clutch: q.c11 + q.c12, multi: q.k3 + q.k4 + q.k5,
@@ -1679,14 +1703,14 @@ const OFFICIAL = new Map();   // match id -> official? (from every 1NT player's 
 for (const r of prof.roster || []) {
   const tot = r.role?.tot, bk = r.role?.buckets, t20 = r.role?.tot20;
   for (const x of r.role?.ids || []) OFFICIAL.set(x.id, x.official);
-  if (r.role) { delete r.role.tot; delete r.role.buckets; delete r.role.tot20; delete r.role.ids; }
+  if (r.role) { delete r.role.tot; delete r.role.buckets; delete r.role.tot20; delete r.role.ids; if (!r.role.role) r.role = null; }   // no official sample: no role
   // form trend: ARK over the last 20 maps vs the last 100 (hot/cold at +/-0.08)
   const a20 = formARK(t20), a100 = formARK(tot);
   r.trend = a20 != null && a100 != null && t20.maps >= 10 ? { last20: a20, last100: a100, delta: Math.round((a20 - a100) * 100) / 100, flag: a20 - a100 >= 0.08 ? 'hot' : a20 - a100 <= -0.08 ? 'cold' : null } : null;
-  r.form = formARK(tot); r.formMaps = tot ? (r.role?.maps ?? 0) : 0;
+  r.form = formARK(tot); r.formMaps = tot?.maps ?? 0;   // the win model's grade input only (its switch to official maps is a retest); never shown
   r.talent = grade({ form: r.form, formMaps: r.formMaps, elo: r.elo });
-  r.rolling = { all: bucketLine(tot), official: bucketLine(bk?.official), pug: bucketLine(bk?.pug), scrim: bucketLine(bk?.scrim) };
-  r.plus = plus(tot);
+  r.rolling = { official: bucketLine(bk?.official) };
+  r.plus = plus(bk?.official);
   r.rolePlus = rolePlus(r.role?.role, r.plus);
   r.off = offLine(bk?.official, r.role?.role, r.elo);
 }

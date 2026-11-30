@@ -1175,6 +1175,11 @@ def counterstrike():
     g.rect(0, 0, 11, 11, "#ffd166"); g.rect(0, 10, 11, 1, "#b8860b"); g.rect(10, 0, 1, 11, "#b8860b")
     g.art(1, 2, [".....#...", "########.", ".....#...", ".........", "...#.....", ".########", "...#....."], {"#": "#241a3a"})
     S["px-sub"] = g
+    # FACEIT elo mark, 9 x 9: the arrowhead of FACEIT's logo as a one-colour pixel glyph (drawn in the page's own colour,
+    # teal on the 1NT pages; layouts/partials/esea/elo.html)
+    g = Grid(9, 9)
+    g.art(0, 0, [".......##", "......###", ".....####", "....#####", "#########", "#########", "......###", "......###", "......###"], {"#": "c"})
+    S["px-faceit"] = g
     # rating stars, 9 x 9: full, half (left half lit), empty (outline)
     star = ["....#....", "....#....", "...###...", "#########", ".#######.", "..#####..", "..##.##..", ".##...##.", ".#.....#."]
     for name, fill in (("full", "#ffd166"), ("half", None), ("empty", None)):
