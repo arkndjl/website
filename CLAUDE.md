@@ -176,9 +176,11 @@
   elo with the FACEIT badge, both tables, round differential, team totals, MVP panel). The chart draws only the scores FACEIT reports (`h` on
   a map: first half, second half, overtime; a map without them is one segment), never invented rounds. Opponent logos are same-origin copies
   in `static/img/1nt/opp/` (this season's opponents, kept by fetch_esea.mjs). Process entry "Map MVP / series MVP (1NT)".
-- Country flags (Noah, Nov 30): every country has a pixel flag, so no player's flag comes up missing. Flags drawn by hand in
-  `scripts/pixelart.py` win; every other ISO code is cut from the flag-icons SVGs by `scripts/px_flags_auto.mjs` into
-  `scripts/data/px_flags_auto.json` (rerun by hand, then pixelart.py). The GFX draws the code in a tag if one is ever missing.
+- Country flags (Noah, Nov 30): every country has a pixel flag, so no player's flag comes up missing. Every country is cut from
+  the flag-icons SVGs by `scripts/px_flags_auto.mjs` on a 32 x 22 grid (half-unit pixels in the same 16 x 11 `px-flag-<code>`
+  box; a colour rare on the flag, a star or an emblem, outweighs the field in its cell; hand fixes in its `FIX`) into
+  `scripts/data/px_flags_auto.json` (rerun by hand, then `scripts/pixelart.py`). The flags drawn by hand in pixelart.py stay
+  for the codes the file leaves out (region plates, EU, IL). The GFX draws the code in a tag if one is ever missing.
 - Elo (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page and card, never "talent" or "stars"; the FACEIT elo column
   beside it is "FACEIT". The numbers and the grade (`grade()` in fetch_esea.mjs, `talent` keys in the data) are unchanged.
 
