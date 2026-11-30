@@ -145,6 +145,18 @@
 - Teams (Noah, Nov 29, rule of thumb): an outfit with pieces from two franchises loses 10 points a team past the first (`TEAM_PEN`),
   not a block; once the type pairs ship, their fitted `team:two` term replaces it.
 
+## Caster hub (1NT > caster, /1nt/#caster; Noah, Nov 30)
+
+- For 1NT's caster: twelve windows (`layouts/shortcodes/n1cast.html`: match, win chance, tape, maps, veto, players, duels, form, path,
+  common opponents, keys, box score) and the OBS browser sources at `/1nt/cast/?s=<scene>` (`layouts/_default/cast.html`, transparent
+  1920 x 1080; `&pos=top|bottom`, `&w=<px>`; scenes listed in cast_obs.exe). One renderer draws both: `assets/js/cast.js`
+  (`P.<part>`), styles `layouts/partials/castcss.html`, sized in em so a scene scales. A new part = a `P.<name>`, a window and a scene.
+- Data: `scripts/cast.mjs` cuts `static/data/cast.json` from the preview in data/esea.json (esea.yml reruns it; nothing fetched,
+  fitted or typed, a finished match is held an hour); the live half is `live/1nt.json` (`scripts/nt_live.mjs`: picks, each map's
+  score, each finished map's box score). FACEIT's Data API has no round-by-round score, so the hub moves on the veto and each map.
+  The page reads the live file from GitHub's API every 150 s while a match is hot (60 reads an hour an address), else the raw host.
+  `node scripts/cast.mjs --test` after a change; `node scripts/nt_live.mjs --dump <match id>` prints any room's state.
+
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
 - A failed or deferred test with a later retest goes into `data/retests.json` in the same PR (trigger, gate, `after` =
