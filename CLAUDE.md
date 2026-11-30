@@ -211,6 +211,23 @@
   title, series wins each takes through the upper and the lower bracket, win / lose this series, the finish split, prizes kept
   (`scripts/esea_playoffs.mjs` -> `bracket.odds.po` in data/esea.json; `--test` in the build gate).
 
+## RWA and ARK Rating (ESEA; Noah's question, Nov 30)
+
+- Which leads (`scripts/research/rwa_ark_nov30/`, `prereg.md` first -> `data/rwa_ark_research.json`): ARK Rating leads every
+  descriptive 1NT and LAURSEN_111 surface (box scores, daily recap and its card, map and series MVPs, form charts, season tables
+  and cards, milestones; one map R2 .91 against .51, season round share r .959 against .809), RWA leads every forecast (preview,
+  scouting, team RWA, league pricer, caster matchup; next match log loss .6021 against .6564, next season r .679 against .630).
+  The pro CS2 board has only RWA. A new 1NT table or card picks its lead column by this rule; `headSeason` in data/esea_rwa.json.
+- RWA form (shipped Nov 30, held .6021 to .5886, t -3.76): each stat shrunk on its own (`STAB` x `s` .25 in
+  `scripts/esea_rwa_research.py`), 32 opponent passes (`it`), and at the match the gap x n / (n + `unc` 100), n = the lower five's
+  mean rated rounds (`rwaUnc()` in fetch_esea.mjs, `price()` in esea_league_log.mjs). The preview slope and the Bo3 shrink follow
+  the gaps: `python3 scripts/research/rwa_ark_nov30/ship.py` after an archive pull writes `slope` (18.3) and `unc` to
+  data/esea_rwa_fit.json and `temperature.bo3.c_now` (.599); fetch_esea.mjs reads the slope from data/esea_rwa.json, 14.2 without it.
+- ARK Rating keeps its weights: refits on team sums passed on the held map and failed as RWA row values (t 2.46); the credit split
+  inside a five waits on round data from demos (retest `esea_ark_weights_split`). Failed RWA settings: retest `esea_rwa_settings`.
+- Pro CS2 RWA (`cross_cs2.py`): 32 opponent passes passed (`it` in `ratings()` of scripts/cs2_players.py, `DEF`); the stat-by-stat
+  and match shrinks failed on tune (retest `cs2_rwa_stab_unc`).
+
 ## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)
 
 - `scripts/esea_world.py` -> `data/esea_world.json` (esea-research.yml, Mondays): every region's ESEA results through

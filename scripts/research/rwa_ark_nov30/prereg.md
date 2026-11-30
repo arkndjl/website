@@ -161,3 +161,23 @@ to .5886, t -3.76, Main -3.10) and against `stab` alone (t -2.82). The split the
 with 32 passes and no match shrink is worse than `stab` (t 2.32), so the gain is `unc` and the 32 passes may cost.
 One more held read, declared: `stab` + `unc` at eight passes against the stack. The stack ships unless eight passes
 is better at t <= -2; then `stab` + `unc` ships and `iters` is logged as failed.
+
+## Cross test on the pro rating, registered before it was run (scripts/research/rwa_ark_nov30/cross_cs2.py)
+
+The three ESEA changes that shipped, each on scripts/cs2_players.py's own test (walk-forward round share of later
+maps, settings picked on Jul 2024 - Jun 2025, one held read on Jul 2025 on, paired squared error by map, t clustered
+by month). Base = the saved settings (h 180, k 25, six opponent passes, plus-minus .5, tier lift, teammate prior).
+1. `iters` opponent passes 12 or 32.
+2. `stab` stat-by-stat shrink: each stat's part and the plus-minus part shrunk at s x its own split-half rounds (odd
+   and even maps on the tune window), toward the prior the rating uses now; the opponent term keeps k. s from .25,
+   .5, 1, 2.
+3. `unc` the predicted gap x n / (n + kappa), n = the lower five's mean decayed rounds, kappa 100, 300, 1000.
+PASS = held squared error lower at t <= -2. A pass is then run through the series model's check (game_test: all
+series and the top 50, neither worse at t >= 2) before it ships.
+
+## Q3, the measured part (registered before it was run; demo_proxy.py)
+
+The pro rating refit without KAST, trade kills and traded deaths (the three a FACEIT box does not carry), every other
+setting as saved, weights on the tune window, one held read (Jul 2025 on) against the full rating: paired squared
+error by map, t by month. Its size is the measured gain a demo parse would bring to RWA from those three; nothing
+else about demos is tested.

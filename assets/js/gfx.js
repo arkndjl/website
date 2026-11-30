@@ -3285,7 +3285,7 @@
     y += hh + GAP;
 
     // six numbers, each over its gap to the games before the day
-    var T = [['RWA', a.rwa, 1, 'rwa', true], ['RATING', a.rating, 2, 'rating'], ['K/D', a.kd, 2, 'kd'], ['ADR', a.adr, 1, 'adr'], ['HS%', a.hs, 0, 'hs'], ['KPR', a.kpr, 2, 'kpr']];
+    var T = [['RATING', a.rating, 2, 'rating'], ['RWA', a.rwa, 1, 'rwa', true], ['K/D', a.kd, 2, 'kd'], ['ADR', a.adr, 1, 'adr'], ['HS%', a.hs, 0, 'hs'], ['KPR', a.kpr, 2, 'kpr']];
     var th = 252, tw6 = (w - GAP * 5) / 6;
     T.forEach(function (t, i) {
       var tx = x + i * (tw6 + GAP), v = t[1], dv = vs[t[3]];
@@ -3306,7 +3306,7 @@
     if (hl.ow != null) chips.push(['OPEN', hl.ow + '-' + hl.ol, hl.ow > hl.ol ? C.teal : hl.ow < hl.ol ? C.down : C.white]);
     if (hl.cl) chips.push(['CLUTCH', String(hl.cl), C.teal]);
     if (d.pr && d.pr.d) chips.push(['PREMIER', sg(d.pr.d, 0), tone(d.pr.d)]);
-    if (hl.best && d.n > 1) chips.push(['BEST', hl.best.map.toUpperCase() + ' ' + sg(hl.best.rwa, 1), tone(hl.best.rwa)]);
+    if (hl.best && d.n > 1) chips.push(['BEST', hl.best.map.toUpperCase() + ' ' + (hl.best.rating != null ? Number(hl.best.rating).toFixed(2) : sg(hl.best.rwa, 1)), hl.best.rating != null ? tone(hl.best.rating - 1) : tone(hl.best.rwa)]);
     if (chips.length) {
       var ch = 88; f(48);
       var cws = chips.map(function (c) { return tw(c[0]) + 20 + tw(c[1]) + 56; }), tot = cws.reduce(function (s, v) { return s + v; }, 0), cg = Math.min(40, (w - tot) / Math.max(1, chips.length - 1));
@@ -3326,18 +3326,19 @@
     var rowH = Math.min(92, Math.floor((rest - 360 - GAP) / rowsN)), tabH = rowH * rowsN + 8, chH = rest - tabH - GAP;
     if (chH > 620) { rowH = Math.min(104, Math.floor((rest - 620 - GAP) / rowsN)); tabH = rowH * rowsN + 8; chH = rest - tabH - GAP; }
 
-    // RWA by game, in order, against the baseline
+    // ARK Rating by game, in order, around 1.00, against the baseline (a recap is a description: the rating leads, RWA sits in the table)
     well(g, x, y, w, chH);
-    f(48); left('RWA BY GAME', x + 32, y + 52, C.lilac);
-    if (b && b.rwa != null) { var kt = 'L' + b.n + ' ' + sg(b.rwa, 1); right(kt, x + w - 32, y + 52, '#c8a2ff'); g.fillStyle = '#c8a2ff'; g.fillRect(x + w - 32 - tw(kt) - 76, y + 50, 56, 6); }
-    var M = 5; d.games.forEach(function (q) { if (q.rwa != null) M = Math.max(M, Math.abs(q.rwa)); }); if (b && b.rwa != null) M = Math.max(M, Math.abs(b.rwa));
+    var rt = function (q) { return q && q.rating != null ? q.rating - 1 : null; }, r2s = function (v) { return Number(v).toFixed(2); };
+    f(48); left('RATING BY GAME', x + 32, y + 52, C.lilac);
+    if (b && b.rating != null) { var kt = 'L' + b.n + ' ' + r2s(b.rating); right(kt, x + w - 32, y + 52, '#c8a2ff'); g.fillStyle = '#c8a2ff'; g.fillRect(x + w - 32 - tw(kt) - 76, y + 50, 56, 6); }
+    var M = 0.4; d.games.forEach(function (q) { if (rt(q) != null) M = Math.max(M, Math.abs(rt(q))); }); if (rt(b) != null) M = Math.max(M, Math.abs(rt(b)));
     var labH = 176, px0 = x + 32, pw = w - 64, py0 = y + 100 + 56, ph = chH - 100 - 56 - labH - 56, zy = py0 + ph / 2, cw2 = pw / n, bw = Math.min(220, cw2 * 0.5);
     d.games.forEach(function (q, i) {
       var cx = px0 + cw2 * (i + 0.5);
       if (i % 2 === 0) { g.fillStyle = 'rgba(36,26,58,0.35)'; g.fillRect(px0 + cw2 * i, y + 96, cw2, chH - 96 - 8); }
-      if (q.rwa != null) {
-        var bh = Math.max(4, Math.abs(q.rwa) / M * (ph / 2)); g.fillStyle = q.rwa >= 0 ? C.teal : C.down; g.fillRect(cx - bw / 2, q.rwa >= 0 ? zy - bh : zy, bw, bh);
-        f(48); mid(sg(q.rwa, 1), cx, q.rwa >= 0 ? zy - bh - 34 : zy + bh + 34, C.white);
+      if (rt(q) != null) {
+        var rv = rt(q), bh = Math.max(4, Math.abs(rv) / M * (ph / 2)); g.fillStyle = rv >= 0 ? C.teal : C.down; g.fillRect(cx - bw / 2, rv >= 0 ? zy - bh : zy, bw, bh);
+        f(48); mid(r2s(q.rating), cx, rv >= 0 ? zy - bh - 34 : zy + bh + 34, C.white);
       }
       var ly = y + chH - labH;
       mapChip(q.map, cx, ly + 10, n > 6 ? 32 : 48);
@@ -3345,7 +3346,7 @@
       if (q.src === 'esea' || q.mvp) { f(32); mid((q.src === 'esea' ? 'ESEA' : '') + (q.src === 'esea' && q.mvp ? ' · ' : '') + (q.mvp ? 'MVP' : ''), cx, ly + 130, C.lilac); }
     });
     g.fillStyle = C.lilac; g.fillRect(px0, zy - 2, pw, 4);
-    if (b && b.rwa != null) { var by = zy - b.rwa / M * (ph / 2); g.fillStyle = '#c8a2ff'; for (var dx = 0; dx < pw; dx += 32) g.fillRect(px0 + dx, by - 3, 20, 6); }
+    if (rt(b) != null) { var by = zy - rt(b) / M * (ph / 2); g.fillStyle = '#c8a2ff'; for (var dx = 0; dx < pw; dx += 32) g.fillRect(px0 + dx, by - 3, 20, 6); }
     y += chH + GAP;
 
     // plus stats on the day's rounds: 100 = league average, a bar from 100
@@ -3379,35 +3380,35 @@
     d.games.forEach(function (q, i) {
       var mk = (q.k3 || 0) + (q.k4 || 0) + (q.k5 || 0);
       row([q.time.replace(/\s/g, '') + ' ' + SRC[q.src], q.map, (q.win ? 'W ' : 'L ') + q.score, q.k, q.d, q.a, q.adr != null ? Number(q.adr).toFixed(1) : '—', q.hs != null ? q.hs : '—', q.kpr != null ? Number(q.kpr).toFixed(2) : '—', mk, q.ow != null ? q.ow + '-' + q.ol : '—', q.cl != null ? q.cl : '—', q.rating != null ? Number(q.rating).toFixed(2) : '—', sg(q.rwa, 1)],
-        [q.src === 'esea' ? C.teal : C.lilac, C.white, q.win ? C.teal : C.down, , , , , , , , q.ow != null ? (q.ow > q.ol ? C.teal : q.ow < q.ol ? C.down : C.white) : C.white, , , tone(q.rwa)], false, i % 2 ? 'rgba(36,26,58,0.35)' : null);
+        [q.src === 'esea' ? C.teal : C.lilac, C.white, q.win ? C.teal : C.down, , , , , , , , q.ow != null ? (q.ow > q.ol ? C.teal : q.ow < q.ol ? C.down : C.white) : C.white, , q.rating != null ? tone(q.rating - 1) : C.white, ], false, i % 2 ? 'rgba(36,26,58,0.35)' : null);
     });
     g.fillStyle = C.lilac; g.fillRect(x + 4, ty - 2, w - 8, 4);
     row(['DAY', '', d.w + '-' + d.l, a.k, a.d, a.a, a.adr != null ? Number(a.adr).toFixed(1) : '—', a.hs != null ? a.hs : '—', a.kpr != null ? Number(a.kpr).toFixed(2) : '—', (hl.k3 || 0) + (hl.k4 || 0) + (hl.k5 || 0), hl.ow != null ? hl.ow + '-' + hl.ol : '—', hl.cl != null ? hl.cl : '—', a.rating != null ? Number(a.rating).toFixed(2) : '—', sg(a.rwa, 1)],
-      [C.white, C.white, d.w > d.l ? C.teal : d.w < d.l ? C.down : C.white, , , , , , , , , , , tone(a.rwa)]);
+      [C.white, C.white, d.w > d.l ? C.teal : d.w < d.l ? C.down : C.white, , , , , , , , , , a.rating != null ? tone(a.rating - 1) : C.white, ]);
     if (b) { var LV = '#c8a2ff'; row(['L' + b.n + ' BEFORE', '', '', b.k, b.d, b.a, b.adr != null ? Number(b.adr).toFixed(1) : '—', b.hs != null ? b.hs : '—', b.kpr != null ? Number(b.kpr).toFixed(2) : '—', '', '', '', b.rating != null ? Number(b.rating).toFixed(2) : '—', sg(b.rwa, 1)], COLS.map(function () { return LV; })); }
     y += tabH + GAP;
 
-    // the day by map (left) and mean RWA a day over the window (right)
+    // the day by map (left) and mean ARK Rating a day over the window (right)
     var lw = Math.round(w * 0.46), rx = x + lw + GAP, rw = w - lw - GAP;
     well(g, x, y, lw, botH); well(g, rx, y, rw, botH);
-    f(48); left('MAPS', x + 32, y + 52, C.lilac); f(32); right('RWA', x + lw - 250, y + 54, C.lilac); right('BEFORE', x + lw - 32, y + 54, C.lilac);
+    f(48); left('MAPS', x + 32, y + 52, C.lilac); f(32); right('RATING', x + lw - 250, y + 54, C.lilac); right('BEFORE', x + lw - 32, y + 54, C.lilac);
     var ms = (d.maps || []).slice(0, 4), mrh = Math.min(84, (botH - 100 - 12) / Math.max(1, ms.length)), my0 = y + 100;
     ms.forEach(function (m, i) {
       var cy = my0 + mrh * (i + 0.5);
       if (i % 2 === 0) { g.fillStyle = 'rgba(36,26,58,0.35)'; g.fillRect(x + 4, my0 + mrh * i, lw - 8, mrh); }
       f(48); var cwm = tw(m.map) + 34; mapChip(m.map, x + 32 + cwm / 2, cy, 48);
       f(48); left(m.w + '-' + m.l, x + 32 + 290, cy, m.w > m.l ? C.teal : m.w < m.l ? C.down : C.white);
-      right(sg(m.rwa, 1), x + lw - 250, cy, tone(m.rwa));
-      right(m.base ? sg(m.base.rwa, 1) : '—', x + lw - 32, cy, '#c8a2ff');
+      if (m.rating != null) { right(r2s(m.rating), x + lw - 250, cy, tone(m.rating - 1)); right(m.base && m.base.rating != null ? r2s(m.base.rating) : '—', x + lw - 32, cy, '#c8a2ff'); }
+      else { right(sg(m.rwa, 1), x + lw - 250, cy, tone(m.rwa)); right(m.base ? sg(m.base.rwa, 1) : '—', x + lw - 32, cy, '#c8a2ff'); }   // a day file from before the map rating
     });
-    var st = o.strip || []; f(48); left('RWA BY DAY', rx + 32, y + 52, C.lilac);
+    var st = o.strip || []; f(48); left('RATING BY DAY', rx + 32, y + 52, C.lilac);
     if (st.length) {
-      var SM = 4; st.forEach(function (s) { if (s.r != null) SM = Math.max(SM, Math.abs(s.r)); });
+      var SM = 0.25; st.forEach(function (s) { if (s.r != null) SM = Math.max(SM, Math.abs(s.r - 1)); });
       var sx0 = rx + 32, sw = rw - 64, sc2 = sw / st.length, sy0 = y + 108, sh = botH - 108 - 76, szy = sy0 + sh / 2, sbw = Math.max(12, Math.floor(sc2 * 0.62));
       st.forEach(function (s, i) {
         var cx = sx0 + sc2 * (i + 0.5), cur = s.d === d.day;
         if (cur) { g.fillStyle = 'rgba(200,199,255,0.16)'; g.fillRect(sx0 + sc2 * i, sy0 - 8, sc2, sh + 76); }
-        if (s.r != null) { var bh = Math.max(4, Math.abs(s.r) / SM * (sh / 2)); g.fillStyle = s.r >= 0 ? C.teal : C.down; g.globalAlpha = cur ? 1 : 0.6; g.fillRect(cx - sbw / 2, s.r >= 0 ? szy - bh : szy, sbw, bh); g.globalAlpha = 1; }
+        if (s.r != null) { var sv = s.r - 1, bh = Math.max(4, Math.abs(sv) / SM * (sh / 2)); g.fillStyle = sv >= 0 ? C.teal : C.down; g.globalAlpha = cur ? 1 : 0.6; g.fillRect(cx - sbw / 2, sv >= 0 ? szy - bh : szy, sbw, bh); g.globalAlpha = 1; }
         if (st.length <= 14) { f(32); var p = s.d.split('-'), lb = st.length > 9 ? String(+p[2]) : +p[1] + '/' + +p[2]; mid(lb, cx, y + botH - 40, cur ? C.white : C.lilac); }
       });
       g.fillStyle = C.lilac; g.fillRect(sx0, szy - 2, sw, 4);
@@ -3600,7 +3601,7 @@
     // 4. players, this season only
     var ph2 = F.y + F.h - y0; well(g, F.x, y0, F.w, ph2);
     var bx = F.x + 40, bw = F.w - 80, by = y0 + 44;
-    var cols2 = [['PLAYER', 0, 'l'], ['MAPS', 0.36, 'r'], ['RWA', 0.47, 'r'], ['ARK', 0.57, 'r'], ['RATING', 0.68, 'r'], ['K/D', 0.77, 'r'], ['ADR', 0.86, 'r'], ['HS%', 0.95, 'r']];
+    var cols2 = [['PLAYER', 0, 'l'], ['MAPS', 0.36, 'r'], ['ARK', 0.47, 'r'], ['RWA', 0.57, 'r'], ['RATING', 0.68, 'r'], ['K/D', 0.77, 'r'], ['ADR', 0.86, 'r'], ['HS%', 0.95, 'r']];
     var colX = function (c) { return bx + bw * (c[2] === 'r' ? c[1] + 0.05 : c[1]); };
     g.font = '30px ' + FONT; g.fillStyle = C.lilac;
     cols2.forEach(function (c) { var cx = colX(c); g.fillText(c[0], c[2] === 'r' ? cx - g.measureText(c[0]).width : cx, by); });
@@ -3612,10 +3613,10 @@
       var img = P.country ? await flagImg(String(P.country).toLowerCase()) : null, nx = bx;
       if (img) { g.drawImage(img, nx, cy2 - fs * 0.38, fs * 1.1, fs * 0.76); nx += fs * 1.1 + 16; }
       g.font = fs + 'px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, P.name, bw * 0.33 - (nx - bx)), nx, cy2);
-      var vals = [String(P.maps), P.rwa != null ? (P.rwa > 0 ? '+' : '') + Number(P.rwa).toFixed(1) : '—', P.rating != null ? Number(P.rating).toFixed(2) : '—', P.hltv != null ? Number(P.hltv).toFixed(2) : '—', P.kd != null ? Number(P.kd).toFixed(2) : '—', P.adr != null ? Number(P.adr).toFixed(1) : '—', P.hs != null ? String(P.hs) : '—'];
+      var vals = [String(P.maps), P.rating != null ? Number(P.rating).toFixed(2) : '—', P.rwa != null ? (P.rwa > 0 ? '+' : '') + Number(P.rwa).toFixed(1) : '—', P.hltv != null ? Number(P.hltv).toFixed(2) : '—', P.kd != null ? Number(P.kd).toFixed(2) : '—', P.adr != null ? Number(P.adr).toFixed(1) : '—', P.hs != null ? String(P.hs) : '—'];
       vals.forEach(function (v, k) {
         var c = cols2[k + 1], cx = colX(c);
-        g.fillStyle = k === 1 && P.rwa != null ? (P.rwa >= 0 ? C.teal : C.down) : k === 2 && P.rating != null ? (P.rating >= 1 ? C.teal : C.down) : C.white;
+        g.fillStyle = k === 1 && P.rating != null ? (P.rating >= 1 ? C.teal : C.down) : k === 2 && P.rwa != null ? (P.rwa >= 0 ? C.teal : C.down) : C.white;   // a season card is a description: ARK Rating leads
         g.font = (k === 1 ? fs : fs - 6) + 'px ' + FONT; g.fillText(v, cx - g.measureText(v).width, cy2);
       });
       by += rowP;

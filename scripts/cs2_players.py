@@ -170,7 +170,7 @@ def ratings(M, c, T, p):
     # through few maps, so opponent credit alone left their ratings high (S/A-exposed fives beat the rating prediction
     # by .037 round share per unit of share gap, t 13.7)
     lift = p.get("ssg", 0.0) * sa_share(M, T) if p.get("ssg") else 0.0
-    for _ in range(6):
+    for _ in range(int(p.get("it", 6))):   # opponent passes (32 since Nov 30 2026, scripts/research/rwa_ark_nov30/cross_cs2.py)
         th_row = (theta + lift)[M.p]
         opp = th_row[M.five[M.g, 1 - M.side]].mean(1)
         adj = c + p["opp"] * opp

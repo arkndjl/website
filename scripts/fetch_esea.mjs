@@ -1441,12 +1441,17 @@ const PREVIEW_W = { elo: 0.80, rating: 0.20, map: 0, matchup: 0 };
 // (t -1.7). Player Elo adds nothing beside it there (coef < 0), so RWA replaces it in the blend.
 // Those numbers price the five who played. Priced as the page has to (a predicted five) the held loss is .6216
 // for RWA and .6317 for player Elo (t -3.7); the expected five of scripts/esea_five.mjs gets back .009 of the gap.
-const RWA_W = { a: 0.316, b: 14.2 };
+// Nov 30 2026 (scripts/research/rwa_ark_nov30): the rating shrinks stat by stat with 32 opponent passes, and the gap is
+// shrunk at the match by n / (n + unc), n = the lower of the two fives' mean rated rounds (held log loss .6021 to
+// .5886, t -3.76). The slope is carried to the new gaps by ship.py and read from the RWA file; 14.2 stands without it.
+const RWA_UNC = RWA?.unc > 0 ? RWA.unc : 0;
+const RWA_W = { a: 0.316, b: RWA_UNC && RWA?.slope > 0 ? RWA.slope : 14.2, unc: RWA_UNC };
+const rwaUnc = (a, b) => { if (!RWA_UNC || !a || !b) return 1; const n = Math.min(a.n ?? 0, b.n ?? 0); return n / (n + RWA_UNC); };
 function fiveRwa(ids, lift = 0) {
   if (!RWA?.p || !ids.length) return null;
   const dflt = (RWA.new ?? -3) + lift;   // no league maps: the division prior
   const ws = asW(ids), of = q => (RWA.p[q] ? RWA.p[q][0] : dflt);
-  return { sum: wmean(ws, of) * 5, known: ws.reduce((a, [q, w]) => a + (RWA.p[q] ? w : 0), 0), each: Object.fromEntries(ws.map(([q, w]) => [q, { rwa: of(q), rounds: RWA.p[q]?.[1] ?? 0, w }])) };
+  return { sum: wmean(ws, of) * 5, n: wmean(ws, q => RWA.p[q]?.[1] ?? 0), known: ws.reduce((a, [q, w]) => a + (RWA.p[q] ? w : 0), 0), each: Object.fromEntries(ws.map(([q, w]) => [q, { rwa: of(q), rounds: RWA.p[q]?.[1] ?? 0, w }])) };
 }
 async function preview(nx) {
   if (!nx?.opp?.id) return null;
@@ -1574,7 +1579,7 @@ async function preview(nx) {
   const pPelo = peGap != null ? ex(PELO.b * peGap / 400) : null;
   let rwUs = null, rwThem = null;
   try { rwUs = fiveRwa(usW || five.map(r => r.id).filter(Boolean)); rwThem = fiveRwa(theirW); } catch (e) { console.log('rwa:', e.message); }
-  const rwGap = rwUs && rwThem && five.length >= 4 && theirFive.length >= 4 ? (rwUs.sum - rwThem.sum) / 100 : null;
+  const rwGap = rwUs && rwThem && five.length >= 4 && theirFive.length >= 4 ? (rwUs.sum - rwThem.sum) / 100 * rwaUnc(rwUs, rwThem) : null;
   const pRwa = rwGap != null ? ex(RWA_W.b * rwGap) : null;
   const lf = lg(Math.min(0.97, Math.max(0.03, pFace)));
   const pAll = pRwa != null ? ex(RWA_W.a * lf + RWA_W.b * rwGap) : pPelo != null ? ex(PELO.a * lf + PELO.b * peGap / 400) : pFace;
@@ -1887,8 +1892,8 @@ function simulate(N = 10000) {
 // scores of finished matches (for who plays) and team elo (daily), all kept in .cache/esea/rounds.json. Ratings
 // of Advanced players are only as fresh as the archive, so those lines carry their own version tag.
 // Logging only: nothing here reaches the page.
-const LEAGUE_W = { a: RWA_W.a, b: RWA_W.b, elo: PREVIEW_W.elo, rating: PREVIEW_W.rating, star: 0.48, eloScale: ELO_SCALE };
-const LEAGUE_V = `pv3/rwa${RWA_W.a}-${RWA_W.b}/${FIVE_V}`;
+const LEAGUE_W = { a: RWA_W.a, b: RWA_W.b, unc: RWA_W.unc, elo: PREVIEW_W.elo, rating: PREVIEW_W.rating, star: 0.48, eloScale: ELO_SCALE };
+const LEAGUE_V = `pv3/rwa${RWA_W.a}-${RWA_W.b}${RWA_W.unc ? '-u' + RWA_W.unc : ''}/${FIVE_V}`;
 const LEAGUE_KNOWN = 0.6;   // share of a priced side's weight that must have an RWA rating
 const ADV = { calls: 80, stats: 30, elos: 4, listEvery: 55 * 60e3, findEvery: 6 * 3600e3, findV: 2 };
 async function advancedFeed() {
@@ -1987,14 +1992,14 @@ async function leagueLog() {
       if (ws.length < 4) return null;
       const rw = fiveRwa(ws, g * (dr - mainDr)), pe = fiveElo(ws, dr); if (!rw || rw.known < LEAGUE_KNOWN) return null;   // the model is the RWA gap: no rating, no price
       const r = rk.get(tid), elo = r?.elo || rcache.elo[tid]?.elo || null;
-      sides.push({ ws, elo, tal: r?.talent?.exact ?? null, rwa: rw.sum, known: rw.known, pelo: pe?.exact ?? null });
+      sides.push({ ws, elo, tal: r?.talent?.exact ?? null, rwa: rw.sum, n: rw.n, known: rw.known, pelo: pe?.exact ?? null });
     }
     const q = price(sides[0], sides[1], LEAGUE_W); if (!q) return null;
     const r2 = x => (x == null ? null : Math.round(x * 100) / 100);
     // a Bo3 (playoffs) is priced as the series: per-map p, maps independent, p^2 (3 - 2p)
     const pS = m.bo >= 3 ? seriesT(q.p * q.p * (3 - 2 * q.p)) : q.p;   // then the series shrink (SERIES_T)
     return { f1: sides[0].ws, f2: sides[1].ws, p: pS, ...(m.bo >= 3 ? { bo: m.bo, pMap: q.p } : {}), v: LEAGUE_V + (m.bo >= 3 && SERIES_T < 1 ? `/st${SERIES_T}` : '') + (m.div === 'advanced' ? '/adv' : '') + (q.face ? '' : '/noelo'),
-      in: { elo: sides.map(x => x.elo), tal: sides.map(x => x.tal), rwa: sides.map(x => r2(x.rwa)), known: sides.map(x => r2(x.known)), pelo: sides.map(x => (x.pelo == null ? null : Math.round(x.pelo))),
+      in: { elo: sides.map(x => x.elo), tal: sides.map(x => x.tal), rwa: sides.map(x => r2(x.rwa)), n: sides.map(x => Math.round(x.n ?? 0)), known: sides.map(x => r2(x.known)), pelo: sides.map(x => (x.pelo == null ? null : Math.round(x.pelo))),
         lf: Math.round(q.lf * 1e4) / 1e4, rw: Math.round(q.rw * 1e5) / 1e5 } };
   };
   QUOTE = quote;

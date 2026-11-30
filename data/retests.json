@@ -2573,6 +2573,70 @@
    "ar": "games",
    "how": "hand",
    "est": 1
+  },
+  {
+   "key": "esea_rwa_settings",
+   "t": "ESEA RWA settings: one larger shrink, decay, outcome credit weight, opponent weight, headshots, sniper kills, seasons 46-52",
+   "was": "Nov 30: all failed held out against the shipped RWA (log loss .6021; t by match day: shrink 30 rounds -1.78, half-life 730 days -0.38, no outcome credit -0.57, opponent weight .8 +5.02, headshots +4.43, sniper kills +0.28, seasons 46-52 +5.31). The stat-by-stat shrink, 32 opponent passes and the low-sample shrink at the match shipped (.6021 to .5886, t -3.76)",
+   "gate": "scripts/research/rwa_ark_nov30/prereg.md Q2a: held log loss lower, t by match day <= -2, both held seasons, Main not worse at t >= 1",
+   "run_hint": "python3 scripts/research/rwa_ark_nov30/test_rwa.py && python3 scripts/research/rwa_ark_nov30/test_rwa2.py",
+   "kind": "retest",
+   "due": "2027-04-15",
+   "trigger": "season 60 in the archive",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "players",
+   "how": "hand",
+   "est": 1
+  },
+  {
+   "key": "esea_ark_weights_split",
+   "t": "ARK Rating weights refit on league maps (least squares, added stats, ridge toward the prior)",
+   "was": "Nov 30: every refit beat the shipped weights on the held map (R2 .910 to .917 ridge, .923 least squares, .930 with added stats; t -6.25) and none shipped: a fit on team sums puts damage and opening duels at zero, and the ridge weights as RWA row values predicted the next match worse (t 2.46)",
+   "gate": "scripts/research/rwa_ark_nov30/prereg.md Q2b as amended: better on the held map at t <= -2 and not worse as RWA row values at t >= 2",
+   "run_hint": "python3 scripts/research/rwa_ark_nov30/test_ark.py --ridge",
+   "kind": "retest",
+   "due": "2027-04-15",
+   "trigger": "round-by-round data on file (FACEIT Downloads API or .dem files): a win probability added by round splits credit inside a five",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "players",
+   "how": "hand",
+   "est": 1
+  },
+  {
+   "key": "arkrank_rwa_input",
+   "t": "ARKRANK world rank: the RWA gap beside the world rating",
+   "was": "Nov 30: on North America held matches the RWA gap beside the world rating passed (log loss .6425 to .5953, t -4.79 by match day, both seasons, 1,444 matches) and the world rating beside RWA added nothing (t -0.17). It cannot ship: the regions file has no box lines, so RWA does not exist for the other regions",
+   "gate": "held log loss beside the world rating lower at t by match day <= -2, both seasons, every region rated",
+   "run_hint": "python3 scripts/research/rwa_ark_nov30/cross_world.py",
+   "kind": "retest",
+   "due": "2027-04-15",
+   "trigger": "box lines pulled for every region",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "teams",
+   "how": "hand",
+   "est": 1
+  },
+  {
+   "key": "cs2_rwa_stab_unc",
+   "t": "Pro CS2 RWA: stat-by-stat shrink and the low-sample shrink at the match",
+   "was": "Nov 30: both failed on the tune window (Jul 2024 - Jun 2025), so neither had a held read; 32 opponent passes passed (held squared error .027793 to .026795, t -6.62 by month)",
+   "gate": "scripts/research/rwa_ark_nov30/prereg.md cross test: held squared error lower at t by month <= -2, then the series model check",
+   "run_hint": "python3 scripts/research/rwa_ark_nov30/cross_cs2.py",
+   "kind": "retest",
+   "due": "2027-07-01",
+   "trigger": "a year more of pro maps",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "players",
+   "how": "hand",
+   "est": 1
   }
  ]
 }
