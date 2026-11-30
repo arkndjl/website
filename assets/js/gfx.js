@@ -3188,6 +3188,177 @@
     return F.canvas;
   }
 
+  // ---- LAURSEN_111 daily recap (4:5): data-gfx-daily = one day of data/lz_daily.json (scripts/lz_daily.mjs) ----
+  // date, record and FACEIT elo; six numbers against the games before the day; chips; RWA by game against that baseline;
+  // plus stats when the day has them; every game's line; the day by map; mean RWA a day over the window
+  var LZ_MAP = { mirage: '#ffd28a', inferno: '#ffab7a', nuke: '#9ee7ff', ancient: '#9eeadf', anubis: '#f2e59a', dust2: '#e8c89e', train: '#c8c7ff', overpass: '#b0ffe3', vertigo: '#d9c3ff' };
+  async function buildDaily(win, btn) {
+    var o; try { o = JSON.parse(btn.getAttribute('data-gfx-daily')); } catch (e) { return null; }
+    var d = o && o.day; if (!d || !d.games || !d.games.length) return null;
+    var F = await frame(2160, 2700, 'LAURSEN_111 :: DAILY RECAP', btn.getAttribute('data-gfx-date'));
+    var g = F.g, a = d.avg || {}, b = d.base, vs = d.vs || {}, hl = d.hl || {}, GAP = 20;
+    function f(px) { g.font = px + 'px ' + FONT; }
+    function tw(t) { return g.measureText(String(t)).width; }
+    function left(t, x, y, col) { g.fillStyle = col; g.fillText(String(t), x, y); return tw(t); }
+    function right(t, x, y, col) { g.fillStyle = col; g.fillText(String(t), x - tw(t), y); }
+    function mid(t, x, y, col) { g.fillStyle = col; g.fillText(String(t), x - tw(t) / 2, y); }
+    function sg(v, dp) { return v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(dp).replace(/^0\.(?=\d\d)/, dp === 2 ? '0.' : '0.'); }
+    function tone(v) { return v > 0 ? C.teal : v < 0 ? C.down : C.white; }
+    function mapChip(m, cx, cy, px) {   // the site's map chip, centred on cx
+      f(px); var w = tw(m) + px * 0.7, h = px * 1.25;
+      g.fillStyle = LZ_MAP[m] || C.lilac; g.fillRect(cx - w / 2, cy - h / 2, w, h); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(cx - w / 2, cy + h / 2 - 4, w, 4);
+      g.fillStyle = C.dark; g.fillText(m, cx - tw(m) / 2, cy); return w;
+    }
+    var fcSym = document.getElementById('px-faceit10'), fc = fcSym ? await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">' + fcSym.innerHTML + '</svg>')) : null;
+    var x = F.x, y = F.y, w = F.w;
+
+    // header: date, games and rounds; record; FACEIT elo and the day's change
+    var hh = 272; well(g, x, y, w, hh);
+    f(128); left(String(o.label || d.day).toUpperCase(), x + 36, y + 104, C.white);
+    f(48); left(d.n + (d.n === 1 ? ' GAME' : ' GAMES') + ' · ' + d.rounds + ' ROUNDS' + (d.lw + d.ll ? ' · ESEA ' + d.lw + '-' + d.ll : ''), x + 36, y + 212, C.lilac);
+    var ex = x + w - 36;
+    if (d.elo) {
+      f(96); var et = d.elo.to.toLocaleString('en-US'), ew = tw(et); f(64); var dt = sg(d.elo.d, 0), dw = tw(dt);
+      f(64); right(dt, ex, y + 104, tone(d.elo.d)); f(96); right(et, ex - dw - 24, y + 100, C.white);
+      if (fc) g.drawImage(fc, ex - dw - 24 - ew - 24 - 96, y + 100 - 48, 96, 96);
+      f(48); right('FACEIT ELO', ex, y + 212, C.lilac);
+      ex -= dw + 24 + ew + 24 + 96 + 72;
+    }
+    f(160); var rec = d.w + '-' + d.l; right(rec, ex, y + 112, d.w > d.l ? C.teal : d.w < d.l ? C.down : C.white);
+    f(48); right('RECORD', ex, y + 212, C.lilac);
+    y += hh + GAP;
+
+    // six numbers, each over its gap to the games before the day
+    var T = [['RWA', a.rwa, 1, 'rwa', true], ['RATING', a.rating, 2, 'rating'], ['K/D', a.kd, 2, 'kd'], ['ADR', a.adr, 1, 'adr'], ['HS%', a.hs, 0, 'hs'], ['KPR', a.kpr, 2, 'kpr']];
+    var th = 252, tw6 = (w - GAP * 5) / 6;
+    T.forEach(function (t, i) {
+      var tx = x + i * (tw6 + GAP), v = t[1], dv = vs[t[3]];
+      g.fillStyle = C.face; g.fillRect(tx, y, tw6, th); bevel(g, tx, y, tw6, th, true, 3);
+      f(32); left(t[0], tx + 24, y + 40, C.lilac);
+      f(96); left(v == null ? '—' : t[4] ? sg(v, t[2]) : Number(v).toFixed(t[2]), tx + 24, y + 124, t[4] ? tone(v) : C.white);
+      if (dv && b) { f(48); var dl = sg(dv.d, t[2]), lw2 = left(dl, tx + 24, y + 208, tone(dv.d)); f(32); left('L' + b.n, tx + 24 + lw2 + 14, y + 212, C.lilac); }
+    });
+    y += th + GAP;
+
+    // chips: counts of the day
+    var chips = [];
+    if (o.role && d.plus && d.plus.role != null) chips.push(['ROLE+', String(d.plus.role), d.plus.role >= 100 ? C.teal : C.down]);
+    if (d.mvps) chips.push(['MVP', String(d.mvps), C.teal]);
+    if (hl.k5) chips.push(['ACE', String(hl.k5), C.teal]);
+    if (hl.k4) chips.push(['4K', String(hl.k4), C.teal]);
+    if (hl.k3) chips.push(['3K', String(hl.k3), C.white]);
+    if (hl.ow != null) chips.push(['OPEN', hl.ow + '-' + hl.ol, hl.ow > hl.ol ? C.teal : hl.ow < hl.ol ? C.down : C.white]);
+    if (hl.cl) chips.push(['CLUTCH', String(hl.cl), C.teal]);
+    if (d.pr && d.pr.d) chips.push(['PREMIER', sg(d.pr.d, 0), tone(d.pr.d)]);
+    if (hl.best && d.n > 1) chips.push(['BEST', hl.best.map.toUpperCase() + ' ' + sg(hl.best.rwa, 1), tone(hl.best.rwa)]);
+    if (chips.length) {
+      var ch = 88; f(48);
+      var cws = chips.map(function (c) { return tw(c[0]) + 20 + tw(c[1]) + 56; }), tot = cws.reduce(function (s, v) { return s + v; }, 0), cg = Math.min(40, (w - tot) / Math.max(1, chips.length - 1));
+      while (tot + cg * (chips.length - 1) > w && chips.length > 1) { chips.pop(); cws.pop(); tot = cws.reduce(function (s, v) { return s + v; }, 0); cg = Math.min(40, (w - tot) / Math.max(1, chips.length - 1)); }
+      var grow = (w - tot - cg * (chips.length - 1)) / chips.length, cx = x;
+      chips.forEach(function (c, i) {
+        var cw = cws[i] + grow; g.fillStyle = C.well; g.fillRect(cx, y, cw, ch); bevel(g, cx, y, cw, ch, false, 3);
+        var inner = tw(c[0]) + 20 + tw(c[1]), sx = cx + (cw - inner) / 2;
+        left(c[0], sx, y + ch / 2, C.lilac); left(c[1], sx + tw(c[0]) + 20, y + ch / 2, c[2]); cx += cw + cg;
+      });
+      y += ch + GAP;
+    }
+
+    // heights: the table takes what its rows need, the chart the rest
+    var n = d.games.length, rowsN = n + 2 + (b ? 1 : 0), hasPlus = !!d.plus, plusH = hasPlus ? 136 : 0, botH = 408;
+    var rest = F.y + F.h - y - botH - GAP - (hasPlus ? plusH + GAP : 0);
+    var rowH = Math.min(92, Math.floor((rest - 360 - GAP) / rowsN)), tabH = rowH * rowsN + 8, chH = rest - tabH - GAP;
+    if (chH > 620) { rowH = Math.min(104, Math.floor((rest - 620 - GAP) / rowsN)); tabH = rowH * rowsN + 8; chH = rest - tabH - GAP; }
+
+    // RWA by game, in order, against the baseline
+    well(g, x, y, w, chH);
+    f(48); left('RWA BY GAME', x + 32, y + 52, C.lilac);
+    if (b && b.rwa != null) { var kt = 'L' + b.n + ' ' + sg(b.rwa, 1); right(kt, x + w - 32, y + 52, '#c8a2ff'); g.fillStyle = '#c8a2ff'; g.fillRect(x + w - 32 - tw(kt) - 76, y + 50, 56, 6); }
+    var M = 5; d.games.forEach(function (q) { if (q.rwa != null) M = Math.max(M, Math.abs(q.rwa)); }); if (b && b.rwa != null) M = Math.max(M, Math.abs(b.rwa));
+    var labH = 176, px0 = x + 32, pw = w - 64, py0 = y + 100 + 56, ph = chH - 100 - 56 - labH - 56, zy = py0 + ph / 2, cw2 = pw / n, bw = Math.min(220, cw2 * 0.5);
+    d.games.forEach(function (q, i) {
+      var cx = px0 + cw2 * (i + 0.5);
+      if (i % 2 === 0) { g.fillStyle = 'rgba(36,26,58,0.35)'; g.fillRect(px0 + cw2 * i, y + 96, cw2, chH - 96 - 8); }
+      if (q.rwa != null) {
+        var bh = Math.max(4, Math.abs(q.rwa) / M * (ph / 2)); g.fillStyle = q.rwa >= 0 ? C.teal : C.down; g.fillRect(cx - bw / 2, q.rwa >= 0 ? zy - bh : zy, bw, bh);
+        f(48); mid(sg(q.rwa, 1), cx, q.rwa >= 0 ? zy - bh - 34 : zy + bh + 34, C.white);
+      }
+      var ly = y + chH - labH;
+      mapChip(q.map, cx, ly + 10, n > 6 ? 32 : 48);
+      f(n > 6 ? 32 : 48); var sc = (q.win ? 'W ' : 'L ') + q.score; mid(sc, cx, ly + 78, q.win ? C.teal : C.down);
+      if (q.src === 'esea' || q.mvp) { f(32); mid((q.src === 'esea' ? 'ESEA' : '') + (q.src === 'esea' && q.mvp ? ' · ' : '') + (q.mvp ? 'MVP' : ''), cx, ly + 130, C.lilac); }
+    });
+    g.fillStyle = C.lilac; g.fillRect(px0, zy - 2, pw, 4);
+    if (b && b.rwa != null) { var by = zy - b.rwa / M * (ph / 2); g.fillStyle = '#c8a2ff'; for (var dx = 0; dx < pw; dx += 32) g.fillRect(px0 + dx, by - 3, 20, 6); }
+    y += chH + GAP;
+
+    // plus stats on the day's rounds: 100 = league average, a bar from 100
+    if (hasPlus) {
+      var PLS = [['ENTRY+', d.plus.entry], ['DUEL+', d.plus.duel], ['MULTI+', d.plus.multi], ['CLUTCH+', d.plus.clutch], ['UTIL+', d.plus.util], ['SURV+', d.plus.surv]].filter(function (p) { return p[1] != null; });
+      var pw6 = (w - GAP * (PLS.length - 1)) / PLS.length;
+      PLS.forEach(function (p, i) {
+        var tx = x + i * (pw6 + GAP); g.fillStyle = C.face; g.fillRect(tx, y, pw6, plusH); bevel(g, tx, y, pw6, plusH, true, 3);
+        f(32); left(p[0], tx + 20, y + 40, C.lilac); f(48); right(String(p[1]), tx + pw6 - 20, y + 44, p[1] >= 100 ? C.teal : C.down);
+        var mx = tx + 20, mw = pw6 - 40, my = y + 84, mh = 28, c = Math.max(60, Math.min(140, p[1])), len = Math.abs(c - 100) / 40 * (mw / 2);
+        g.fillStyle = C.dark; g.fillRect(mx, my, mw, mh); g.fillStyle = c >= 100 ? C.teal : C.down; g.fillRect(c >= 100 ? mx + mw / 2 : mx + mw / 2 - len, my, Math.max(4, len), mh);
+        g.fillStyle = C.white; g.fillRect(mx + mw / 2 - 2, my - 6, 4, mh + 12);
+      });
+      y += plusH + GAP;
+    }
+
+    // every game's line, the day's line and the baseline
+    well(g, x, y, w, tabH);
+    var size = rowH >= 80 ? 48 : 32; f(size);
+    var COLS = [['GAME', 356, 'l'], ['MAP', 196, 'l'], ['W/L', 190, 'l'], ['K', 116], ['D', 116], ['A', 96], ['ADR', 141], ['HS%', 98], ['KPR', 112], ['3K+', 104], ['OPEN', 140], ['CL', 72], ['RTG', 112], ['RWA', 112]];   // widths by the widest value at 48 px
+    var tx0 = x + 20, tW = w - 40, sumw = COLS.reduce(function (s, c) { return s + c[1]; }, 0), ty = y + 4;
+    function row(cells, cols, bold, bg) {
+      if (bg) { g.fillStyle = bg; g.fillRect(x + 4, ty, w - 8, rowH); }
+      var cx = tx0;
+      COLS.forEach(function (c, i) { var cw = tW * c[1] / sumw, t = cells[i]; if (t != null && t !== '') { f(size); t = fit(g, String(t), cw - 12); if (c[2] === 'l') left(t, cx + 8, ty + rowH / 2, cols[i] || C.white); else right(t, cx + cw - 8, ty + rowH / 2, cols[i] || C.white); } cx += cw; });
+      ty += rowH;
+    }
+    row(COLS.map(function (c) { return c[0]; }), COLS.map(function () { return C.lilac; }), false, C.face);
+    g.fillStyle = C.teal; g.fillRect(x + 4, ty - 4, w - 8, 4);
+    var SRC = { faceit: 'FACEIT', premier: 'PREMIER', comp: 'COMP', esea: 'ESEA' };
+    d.games.forEach(function (q, i) {
+      var mk = (q.k3 || 0) + (q.k4 || 0) + (q.k5 || 0);
+      row([q.time.replace(/\s/g, '') + ' ' + SRC[q.src], q.map, (q.win ? 'W ' : 'L ') + q.score, q.k, q.d, q.a, q.adr != null ? Number(q.adr).toFixed(1) : '—', q.hs != null ? q.hs : '—', q.kpr != null ? Number(q.kpr).toFixed(2) : '—', mk, q.ow != null ? q.ow + '-' + q.ol : '—', q.cl != null ? q.cl : '—', q.rating != null ? Number(q.rating).toFixed(2) : '—', sg(q.rwa, 1)],
+        [q.src === 'esea' ? C.teal : C.lilac, C.white, q.win ? C.teal : C.down, , , , , , , , q.ow != null ? (q.ow > q.ol ? C.teal : q.ow < q.ol ? C.down : C.white) : C.white, , , tone(q.rwa)], false, i % 2 ? 'rgba(36,26,58,0.35)' : null);
+    });
+    g.fillStyle = C.lilac; g.fillRect(x + 4, ty - 2, w - 8, 4);
+    row(['DAY', '', d.w + '-' + d.l, a.k, a.d, a.a, a.adr != null ? Number(a.adr).toFixed(1) : '—', a.hs != null ? a.hs : '—', a.kpr != null ? Number(a.kpr).toFixed(2) : '—', (hl.k3 || 0) + (hl.k4 || 0) + (hl.k5 || 0), hl.ow != null ? hl.ow + '-' + hl.ol : '—', hl.cl != null ? hl.cl : '—', a.rating != null ? Number(a.rating).toFixed(2) : '—', sg(a.rwa, 1)],
+      [C.white, C.white, d.w > d.l ? C.teal : d.w < d.l ? C.down : C.white, , , , , , , , , , , tone(a.rwa)]);
+    if (b) { var LV = '#c8a2ff'; row(['L' + b.n + ' BEFORE', '', '', b.k, b.d, b.a, b.adr != null ? Number(b.adr).toFixed(1) : '—', b.hs != null ? b.hs : '—', b.kpr != null ? Number(b.kpr).toFixed(2) : '—', '', '', '', b.rating != null ? Number(b.rating).toFixed(2) : '—', sg(b.rwa, 1)], COLS.map(function () { return LV; })); }
+    y += tabH + GAP;
+
+    // the day by map (left) and mean RWA a day over the window (right)
+    var lw = Math.round(w * 0.46), rx = x + lw + GAP, rw = w - lw - GAP;
+    well(g, x, y, lw, botH); well(g, rx, y, rw, botH);
+    f(48); left('MAPS', x + 32, y + 52, C.lilac); f(32); right('RWA', x + lw - 250, y + 54, C.lilac); right('BEFORE', x + lw - 32, y + 54, C.lilac);
+    var ms = (d.maps || []).slice(0, 4), mrh = Math.min(84, (botH - 100 - 12) / Math.max(1, ms.length)), my0 = y + 100;
+    ms.forEach(function (m, i) {
+      var cy = my0 + mrh * (i + 0.5);
+      if (i % 2 === 0) { g.fillStyle = 'rgba(36,26,58,0.35)'; g.fillRect(x + 4, my0 + mrh * i, lw - 8, mrh); }
+      f(48); var cwm = tw(m.map) + 34; mapChip(m.map, x + 32 + cwm / 2, cy, 48);
+      f(48); left(m.w + '-' + m.l, x + 32 + 290, cy, m.w > m.l ? C.teal : m.w < m.l ? C.down : C.white);
+      right(sg(m.rwa, 1), x + lw - 250, cy, tone(m.rwa));
+      right(m.base ? sg(m.base.rwa, 1) : '—', x + lw - 32, cy, '#c8a2ff');
+    });
+    var st = o.strip || []; f(48); left('RWA BY DAY', rx + 32, y + 52, C.lilac);
+    if (st.length) {
+      var SM = 4; st.forEach(function (s) { if (s.r != null) SM = Math.max(SM, Math.abs(s.r)); });
+      var sx0 = rx + 32, sw = rw - 64, sc2 = sw / st.length, sy0 = y + 108, sh = botH - 108 - 76, szy = sy0 + sh / 2, sbw = Math.max(12, Math.floor(sc2 * 0.62));
+      st.forEach(function (s, i) {
+        var cx = sx0 + sc2 * (i + 0.5), cur = s.d === d.day;
+        if (cur) { g.fillStyle = 'rgba(200,199,255,0.16)'; g.fillRect(sx0 + sc2 * i, sy0 - 8, sc2, sh + 76); }
+        if (s.r != null) { var bh = Math.max(4, Math.abs(s.r) / SM * (sh / 2)); g.fillStyle = s.r >= 0 ? C.teal : C.down; g.globalAlpha = cur ? 1 : 0.6; g.fillRect(cx - sbw / 2, s.r >= 0 ? szy - bh : szy, sbw, bh); g.globalAlpha = 1; }
+        if (st.length <= 14) { f(32); var p = s.d.split('-'), lb = st.length > 9 ? String(+p[2]) : +p[1] + '/' + +p[2]; mid(lb, cx, y + botH - 40, cur ? C.white : C.lilac); }
+      });
+      g.fillStyle = C.lilac; g.fillRect(sx0, szy - 2, sw, 4);
+    }
+    return F.canvas;
+  }
+
   // ---- LAURSEN_111 social data: count, change, pace, goal progress bars, latest milestone per network ----
   async function buildSocial(win, btn) {
     var d; try { d = JSON.parse(btn.getAttribute('data-gfx-social')); } catch (e) { return null; }
@@ -5927,12 +6098,13 @@
       if (mode === 'payroll') { var pc2 = await buildPayroll(win, btn); if (pc2) preview(pc2, 'arkboard-payroll-' + (pc2._name || 'team')); return; }
       if (mode === 'watch') { var wc = await buildWatch(win, btn); if (wc) preview(wc, 'arkboard-games-to-watch'); return; }
       var canvas = mode === 'term' ? await buildTerm(win, btn) : mode === 'pcard' ? await buildPCard(win, btn.closest('tr[class*="__detail"]').previousElementSibling) : mode === 'card' ? await buildCard(win, btn) : mode === 'team' ? await buildTeamCard(win, btn) : mode === 'class' ? await buildClassCard(win, btn) : mode === 'builder' ? await buildBuilder(win, btn) : mode === 'cbbplan' ? await buildCbbPlan(win, btn) : mode === 'coach' ? await buildCoach(win, btn) : mode === 'games' ? await buildGames(win, btn) : mode === 'game' ? await buildGame(win, btn) : mode === 'method' ? await buildMethod(win, btn) : mode === 'rank' ? await buildRank(win, btn) : mode === 'rq' ? await buildRQ(win, btn) : mode === 'bracket' ? await buildBracket(win, btn) : mode === 'pickem' ? await buildPickem(win, btn) : mode === 'perf' ? await buildPerf(win, btn) : mode === 'depth' ? await buildDepth(win, btn)
-        : mode === 'lz-social' ? await buildSocial(win, btn) : mode === 'esea-box' ? await buildEseaBox(win, btn) : mode === 'esea-season' ? await buildEseaSeason(win, btn)
+        : mode === 'lz-social' ? await buildSocial(win, btn) : mode === 'lz-daily' ? await buildDaily(win, btn) : mode === 'esea-box' ? await buildEseaBox(win, btn) : mode === 'esea-season' ? await buildEseaSeason(win, btn)
         : mode === 'esea-summary' ? await buildEseaSummary(win, btn)
         : mode === 'esea-bracket' ? await buildEseaBracket(win, btn)
         : mode === 'esea-fan' ? await buildFan(win, btn) : mode === 'esea-team' ? await buildTeam(win, btn) : await build(win, btn);
       if (canvas) {
         var pre = SITE === 'arkndjl.net/1nt' ? '1nt-' : SITE === 'arkndjl.net/laursen_111' ? 'laursen-111-' : 'arkboard-';
+        if (mode === 'lz-daily') { preview(canvas, 'laursen-111-daily-recap-' + String((JSON.parse(btn.getAttribute('data-gfx-daily') || '{}').day || {}).day || 'day')); return; }
         if (/^esea-/.test(mode || '')) { preview(canvas, pre + (btn.getAttribute('data-gfx-title') || mode).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)); return; }
         if (mode === 'term') { preview(canvas, 'arkboard-process-' + (btn.hasAttribute('data-gfx-wide') ? 'wide-' : '') + ((JSON.parse(termAttr(btn) || '{}').t) || 'term').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)); return; }
         if (mode === 'rq') { preview(canvas, 'arkboard-research-' + ((JSON.parse(btn.getAttribute('data-gfx-rq') || '{}').id) || 'card').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60)); return; }

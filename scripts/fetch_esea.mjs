@@ -2200,7 +2200,7 @@ const out = {
     streak, form: done.slice(-5).map(m => m.result).join('') },
   next: next && { id: next.id, at: next.at, opp: next.opp, url: next.url, status: next.status },
   bracket: safe(bracket),
-  standing: standings[TEAM_ID] || null, leaderboards: lbSeen, format: FORMAT, stakes: safe(stakes), sim: safe(simulate), calibration, calib, ou: safe(() => totals(0.5)), combos: combo, plusBase: { players: PLUS.players, awpers: PLUS.awpers, entry: PLUS.lgEntry, clutch: PLUS.lgClutch }, roleBase: ROLE_BASE, preview: prev_, countries, tflags, allTime: allT, members, memberLog,
+  standing: standings[TEAM_ID] || null, leaderboards: lbSeen, format: FORMAT, stakes: safe(stakes), sim: safe(simulate), calibration, calib, ou: safe(() => totals(0.5)), combos: combo, plusBase: { players: PLUS.players, awpers: PLUS.awpers, entry: PLUS.lgEntry, clutch: PLUS.lgClutch, duel: PLUS.lgDuel, B: PLUS.B /* each feature's [mean, SD]: scripts/lz_daily.mjs grades a day on it */ }, roleBase: ROLE_BASE, preview: prev_, countries, tflags, allTime: allT, members, memberLog,
   statKeys: [...statKeys].sort(), rankings: RANKINGS, arkModel: { fitted: ARK_MODEL.fitted, maps: ARK_MODEL.n, r2: ARK_MODEL.r2, beta: Object.fromEntries(Object.entries(ARK_MODEL.beta).map(([k, v]) => [k, Math.round(v * 1000) / 1000])), centre: Math.round(ARK_MU * 10000) / 10000, stretch: Math.round(ARK_K * 100) / 100 }, matches, pool: Object.values(pool).sort((a, b) => (b.w + b.l) - (a.w + a.l) || b.w - a.w), players, seasons: pastSeasons, profile: prof,
 };
 saveCache();
