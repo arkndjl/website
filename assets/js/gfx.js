@@ -3260,7 +3260,7 @@
           cl.querySelectorAll('svg, .esea-flag--cc').forEach(function (e) { e.remove(); });
           var s0 = txt(cl), isSub = !!c.querySelector('svg.esea-sub');
           if (i === 0) {
-            var fl = c.querySelector('svg.esea-flag'), code = fl ? (fl.getAttribute('aria-label') || '').toLowerCase() : '';
+            var fl = c.querySelector('svg.esea-flag'), code = fl ? (fl.getAttribute('data-flag') || (fl.getAttribute('aria-label') || '').toLowerCase()) : '';
             var img = code ? await flagImg(code) : null;
             if (img) { g.drawImage(img, tx, cy - size * 0.34, size, size * 0.69); tx += size + 10; }
             else { var cc = c.querySelector('.esea-flag--cc'); if (cc) { g.fillStyle = C.lilac; g.fillRect(tx, cy - size * 0.34, size, size * 0.69); g.font = Math.round(size * 0.5) + 'px ' + FONT; g.fillStyle = C.dark; g.fillText(txt(cc), tx + 3, cy); g.font = size + 'px ' + FONT; tx += size + 10; } }

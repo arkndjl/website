@@ -253,6 +253,10 @@
   ESEA fives) as sortable columns, and a Region filter (Europe, North America, South America, Asia, Oceania; Valve's region split by flag,
   an ESEA five by its league region). Every row carries `data-tk` (the ARK key, or the FACEIT team id for an ESEA five). `pro` is rewritten
   only when esea_world.py runs.
+- Board flags (Noah, Nov 30): every row has one. A pro team's flag is its five's (`team_flag()` in cs2_players.py, the 1NT rule of
+  scripts/team_flag.mjs with the same region lists: 3 of 5 one country, else 3 of 5 one region = `r-na` / `r-sa` / `r-asia` / `r-oce` /
+  `r-af`, else `eu`); a mixed or unknown five outside Europe takes its Valve region's plate on the board. An ESEA five takes `tflags`
+  in data/esea.json when it has one, else its league region's plate. `px/flag.html` draws region plates (`data-flag` carries the code).
 
 ## CS2 team cards (ARK Ranking dropdown and teamGFX; Noah, Nov 30)
 
