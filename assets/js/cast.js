@@ -2,7 +2,8 @@
 // The caster hub (1NT > caster, layouts/shortcodes/n1cast.html) and its OBS scenes (/1nt/cast/?s=<scene>, layouts/_default/cast.html).
 // One renderer for both: every element with data-cast="<part>" is drawn from /data/cast.json (scripts/cast.mjs, the preview's
 // own numbers) and live/1nt.json (scripts/nt_live.mjs: veto, map scores, box scores), and drawn again when either changes.
-// Parts: head, wp, tape, maps, veto, players, lineups, duels (data-n = one duel), form, common, path, keys, box (data-m = one map).
+// Parts: head, bug, wp, tape, maps, veto, players, lineups, duels (data-n = one duel), player (data-p = his name), form, common, path,
+// keys, box (data-m = one map), sources. Player stats are official maps only (the `off` lines scripts/cast.mjs reads).
 // FACEIT's Data API has no round-by-round score, so the live half moves on the veto and on each finished map.
 (function () {
   if (window.ArkCast) return;
@@ -102,9 +103,10 @@
     var rows = [
       ['World rank', u.world, t.world, [400, 1], 0, 'the CS2 ARK Ranking spot the five would hold'],
       ['Seed', u.seed, t.seed, [48, 1], 0, 'playoff seed from the regular season'],
-      ['FACEIT elo', u.elo, t.elo, [1800, 3200], 0, 'mean FACEIT elo of the expected five'],
-      ['RWA', u.rwa, t.rwa, [-12, 12], 1, 'round wins added by the expected five, a map'],
-      ['Talent', u.talent, t.talent, [1, 5], 2, 'mean ARK stars of the expected five'],
+      ['Elo', u.st, t.st, [1, 5], 2, 'mean elo grade of the expected five in stars, on official maps'],
+      ['FACEIT', u.elo, t.elo, [1800, 3200], 0, 'mean FACEIT elo of the expected five'],
+      ['RWA', u.rwa, t.rwa, [-12, 12], 1, 'round wins added by the expected five, a map, on league maps'],
+      ['ARK', u.ark, t.ark, [0.8, 1.2], 2, 'mean ARK rating of the expected five on official maps, 1.00 = league average'],
       ['Last 5', wins(u), wins(t), [0, 5], 0, 'wins in the last five matches'],
       ['Map win', d.p.map, d.p.map == null ? null : 100 - d.p.map, [0, 100], 0, 'chance to win an average map of this series'],
       ['Series win', d.p.win, d.p.win == null ? null : 100 - d.p.win, [0, 100], 0, 'chance to win the series']
@@ -113,7 +115,7 @@
       if (r[1] == null && r[2] == null) return '';
       var lo = r[3][0], hi = r[3][1], n = function (v) { return v == null ? 0 : clamp((v - lo) / (hi - lo), 0.04, 1) * 100; }, a = n(r[1]), b = n(r[2]), ua = a > b, ub = b > a,
           pct = r[0] === 'Map win' || r[0] === 'Series win' ? '%' : '', pre = r[0] === 'World rank' ? '#' : '';
-      var v = function (x) { return x == null ? '–' : pre + (r[0] === 'RWA' ? sg(x, 1) : f(x, r[4])) + pct; };
+      var v = function (x) { return x == null ? '–' : pre + (r[0] === 'RWA' ? sg(x, 1) : f(x, r[4])) + pct + (r[0] === 'Elo' ? '<span class="cast-st">★</span>' : ''); };
       return '<div class="cast-tape__r" title="' + esc(r[5]) + '"><span class="cast-tape__v' + (ua ? ' is-up' : '') + '">' + v(r[1]) + '</span><span class="cast-tape__b is-us"><i style="width:' + a + '%"></i></span>' +
         '<span class="cast-tape__k">' + r[0] + '</span><span class="cast-tape__b is-them"><i style="width:' + b + '%"></i></span><span class="cast-tape__v' + (ub ? ' is-up' : '') + '">' + v(r[2]) + '</span></div>';
     }).join('') + '</div>';
@@ -121,11 +123,11 @@
 
   P.maps = function (d) {
     var L = liveOf(d), picks = L && L.picks ? L.picks : [], ms = d.maps.slice().sort(function (a, b) { return b.p - a.p; });
-    return '<div class="cast-maps"><div class="cast-maps__h"><span title="' + esc(d.us.name) + ': official record this season">W-L</span><span title="the five\'s lifetime FACEIT win rate on the map">five win %</span><span>map</span><span title="the five\'s lifetime FACEIT win rate on the map">five win %</span><span title="' + esc(d.them.name) + ': official record, last 90 days">W-L</span><span title="1NT\'s chance to win the map">1NT %</span><span title="projected veto, 1NT first">veto</span></div>' +
+    var bar = function (x, cls) { var n = x.w + x.l; return '<span class="cast-maps__b ' + cls + (n ? '' : ' is-none') + '"><i style="width:' + (n ? clamp(x.w / n * 100, 4, 100) : 0) + '%"></i><b>' + (n ? x.w + '-' + x.l : 'not played') + '</b></span>'; };
+    return '<div class="cast-maps"><div class="cast-maps__h"><span title="official maps this season: wins, losses and the share won">' + esc(d.us.name) + ' W-L</span><span>map</span><span title="official maps in the last 90 days: wins, losses and the share won">' + esc(d.them.name) + ' W-L</span><span title="1NT\'s chance to win the map">1NT %</span><span title="projected veto, 1NT first">veto</span></div>' +
       ms.map(function (m) {
         var pi = picks.indexOf(m.map), v = m.veto, vt = pi >= 0 ? '<span class="cast-chip is-cur">map ' + (pi + 1) + '</span>' : v ? '<span class="cast-vt is-' + v.act + '">' + v.i + ' ' + v.act + (v.by ? ' ' + (v.by === 'us' ? esc(d.us.name) : 'opp') : '') + '</span>' : '';
-        var bar = function (x, cls) { return '<span class="cast-maps__b ' + cls + '"><i style="width:' + clamp(((x.wr || 0) - 30) / 40 * 100, 3, 100) + '%"></i><b>' + f(x.wr) + '</b></span>'; };
-        return '<div class="cast-maps__r' + (pi >= 0 ? ' is-pick' : '') + '"><span>' + m.us.w + '-' + m.us.l + '</span>' + bar(m.us, 'is-us') + '<span class="cast-maps__n">' + esc(m.map) + '</span>' + bar(m.them, 'is-them') + '<span>' + m.them.w + '-' + m.them.l + '</span>' +
+        return '<div class="cast-maps__r' + (pi >= 0 ? ' is-pick' : '') + '">' + bar(m.us, 'is-us') + '<span class="cast-maps__n">' + esc(m.map) + '</span>' + bar(m.them, 'is-them') +
           '<span class="cast-maps__p"><span class="cast-meter"><i style="width:' + clamp(m.p, 0, 100) + '%"></i></span>' + f(m.p) + '</span><span>' + vt + '</span></div>';
       }).join('') + '</div>';
   };
@@ -151,17 +153,31 @@
     return '<div class="cast-veto">' + out + '</div>';
   };
 
+  // how his jobs split: AWP, entry, support, lurker, rifler (shares of 100)
+  var MIX = ['awp', 'entry', 'support', 'lurker', 'rifler'];
+  function mixbar(m, lab) {
+    if (!m) return '';
+    var t = MIX.map(function (k) { return k + ' ' + (m[k] || 0) + '%'; }).join(' · ');
+    return '<span class="cast-mix" title="' + t + '">' + MIX.map(function (k) { return m[k] ? '<i class="is-' + k + '" style="flex:' + m[k] + '">' + (lab && m[k] >= 16 ? k + ' ' + m[k] : '') + '</i>' : ''; }).join('') + '</span>';
+  }
+  function who(d, n) { for (var i = 0; i < d.players.length; i++) if (d.players[i].n === n) return d.players[i]; return null; }
+  function roleBase(d, role) { return (d.roles || {})[/AWP/.test(role || '') ? 'AWPer' : role || 'rifler'] || null; }
+
   P.players = function (d) {
-    var cols = [['Player', 'n'], ['Team', 't'], ['Role', 'role'], ['Stars', 'st', 1, 'ARK stars: talent grade from the last 60 FACEIT maps'], ['RWA', 'rwa', 1, 'round wins added a map'],
-      ['ARK', 'ark', 2, 'ARK rating this season, 1.00 = league average'], ['K/D', 'kd', 2], ['ADR', 'adr', 1], ['Maps', 'maps', 0, 'official maps this season'], ['Elo', 'elo', 0, 'FACEIT elo'], ['Form', 'form', 2, 'ARK rating over the last 60 FACEIT maps']];
+    var cols = [['Player', 'n'], ['Team', 't'], ['Role', 'role'], ['Elo', 'st', 1, 'elo grade in stars: ARK on official maps and FACEIT elo, 3 = league average'],
+      ['Role+', 'rp', 0, 'his own job against the players who do it: AWP+ among AWPers, Entry+ among entries, Util+ among supports, Clutch+ among lurkers, Duel+ among riflers; 100 = the average one'],
+      ['RWA', 'rwa', 1, 'round wins added a map, career league maps'],
+      ['ARK', 'ark', 2, 'ARK rating on official maps, 1.00 = league average'], ['K/D', 'kd', 2, 'official maps'], ['ADR', 'adr', 1, 'official maps'], ['Maps', 'maps', 0, 'official maps in the last 90 days (league, cups, qualifiers; no pugs or scrims)'], ['FACEIT', 'elo', 0, 'FACEIT elo']];
     var h = cols.map(function (c, i) { return '<th data-k="' + i + '"' + (c[3] ? ' title="' + esc(c[3]) + '"' : '') + (i < 3 ? ' class="is-left"' : '') + '>' + c[0] + '</th>'; }).join('') +
-      PLUS.map(function (n, i) { return '<th data-k="' + (cols.length + i) + '" title="' + esc(PLUS_T[i] + ', 100 = league average') + '">' + n + '</th>'; }).join('');
+      PLUS.map(function (n, i) { return '<th data-k="' + (cols.length + i) + '" title="' + esc(PLUS_T[i] + ' on official maps, 100 = league average') + '">' + n + '</th>'; }).join('');
     var b = d.players.map(function (p) {
       return '<tr class="is-' + p.t + '">' + cols.map(function (c, i) {
         var v = p[c[1]];
         if (c[1] === 't') return '<td class="is-left" data-v="' + esc(p.t === 'us' ? d.us.name : d.them.name) + '">' + logo(p.t === 'us' ? d.us : d.them, 'cast-logo--s') + '</td>';
+        if (c[1] === 'role') return '<td class="is-left cast-role" data-v="' + esc(v || '') + '"><span>' + esc(v || '–') + '</span>' + mixbar(p.mix) + '</td>';
         if (i < 3) return '<td class="is-left' + (i ? '' : ' cast-nm') + '" data-v="' + esc(v || '') + '">' + esc(v || '–') + '</td>';
-        return '<td data-v="' + (v == null ? '' : v) + '">' + (c[1] === 'st' ? stars(v) : c[1] === 'rwa' ? sg(v, 1) : f(v, c[2])) + '</td>';
+        if (c[1] === 'rp') return '<td class="cast-heat' + tier(v) + '" data-v="' + (v == null ? '' : v) + '">' + f(v) + '</td>';
+        return '<td data-v="' + (v == null ? '' : c[1] === 'st' ? p.sx : v) + '">' + (c[1] === 'st' ? stars(v) : c[1] === 'rwa' ? sg(v, 1) : f(v, c[2])) + '</td>';
       }).join('') + p.plus.map(function (v) { return '<td class="cast-heat' + tier(v) + '" data-v="' + (v == null ? '' : v) + '">' + f(v) + '</td>'; }).join('') + '</tr>';
     }).join('');
     return '<div class="wintable__scroll cast-scroll"><table class="cast-tbl cast-sort"><thead><tr>' + h + '</tr></thead><tbody>' + b + '</tbody></table></div>';
@@ -170,15 +186,15 @@
   // lineups: the two fives as cards (OBS scene)
   P.lineups = function (d) {
     function col(t, x) {
-      return '<div class="cast-lu is-' + t + '"><div class="cast-lu__h">' + logo(x) + '<b>' + esc(x.name) + '</b><span class="cast-k">talent ' + f(x.talent, 2) + ' · RWA ' + sg(x.rwa, 1) + '</span></div><div class="cast-lu__p is-k"><span></span><span></span><span>stars</span><span>RWA</span><span>K/D</span><span>ADR</span></div>' +
+      return '<div class="cast-lu is-' + t + '"><div class="cast-lu__h">' + logo(x) + '<b>' + esc(x.name) + '</b><span class="cast-k">elo ' + f(x.st, 2) + '<span class="cast-st">★</span> · RWA ' + sg(x.rwa, 1) + '</span></div><div class="cast-lu__p is-k"><span></span><span></span><span>elo</span><span>Role+</span><span>ARK</span><span>K/D</span><span>ADR</span></div>' +
         d.players.filter(function (p) { return p.t === t; }).slice(0, 5).map(function (p) {
-          return '<div class="cast-lu__p"><b>' + esc(p.n) + '</b><span class="cast-k">' + esc(p.role || '') + '</span>' + stars(p.st) + '<span title="RWA">' + sg(p.rwa, 1) + '</span><span title="K/D">' + f(p.kd, 2) + '</span><span title="ADR">' + f(p.adr, 0) + '</span></div>';
+          return '<div class="cast-lu__p"><b>' + esc(p.n) + '</b><span class="cast-lu__r"><span class="cast-k">' + esc(p.role || '') + '</span>' + mixbar(p.mix) + '</span>' + stars(p.st) + '<span class="cast-heat' + tier(p.rp) + '">' + f(p.rp) + '</span><span>' + f(p.ark, 2) + '</span><span>' + f(p.kd, 2) + '</span><span>' + f(p.adr, 0) + '</span></div>';
         }).join('') + '</div>';
     }
     return '<div class="cast-lus">' + col('us', d.us) + col('them', d.them) + '</div>';
   };
 
-  function radar(a, b) {
+  function radar(a, b, solo) {
     var n = 7, R = 40, cx = 50, cy = 50, pt = function (v, i) { var r = R * clamp(((v == null ? 100 : v) - 70) / 60, 0.05, 1), th = -Math.PI / 2 + i * 2 * Math.PI / n; return (cx + r * Math.cos(th)).toFixed(1) + ',' + (cy + r * Math.sin(th)).toFixed(1); },
         ring = function (v) { var s = []; for (var i = 0; i < n; i++) s.push(pt(v, i)); return s.join(' '); }, ax = '', lab = '';
     for (var i = 0; i < n; i++) {
@@ -187,16 +203,37 @@
       lab += '<text class="cast-axt" x="' + (cx + (R + 7) * Math.cos(th)).toFixed(1) + '" y="' + (cy + (R + 7) * Math.sin(th) + 2).toFixed(1) + '" text-anchor="middle">' + PLUS[i].replace('+', '').toUpperCase() + '</text>';
     }
     return '<svg class="cast-svg cast-radar" viewBox="-6 -4 112 108" role="img" aria-label="plus stats, 100 = league average">' + [70.01, 100, 130].map(function (v) { return '<polygon class="cast-ring' + (v === 100 ? ' is-mid' : '') + '" points="' + ring(v) + '"/>'; }).join('') + ax + lab +
-      '<polygon class="cast-poly is-them" points="' + b.map(pt).join(' ') + '"/><polygon class="cast-poly is-us" points="' + a.map(pt).join(' ') + '"/></svg>';
+      '<polygon class="cast-poly ' + (solo ? 'is-base' : 'is-them') + '" points="' + b.map(pt).join(' ') + '"/><polygon class="cast-poly is-' + (solo || 'us') + '" points="' + a.map(pt).join(' ') + '"/></svg>';
   }
   P.duels = function (d, el) {
     var one = el && el.getAttribute('data-n'), list = d.duels.filter(function (x, i) { return !one || +one === i + 1; });
     return '<div class="cast-duels' + (one ? ' is-one' : '') + '">' + list.map(function (m) {
-      return '<div class="cast-duel"><div class="cast-duel__h"><span class="is-us"><b>' + esc(m.us) + '</b><span class="cast-k">' + esc(m.ru || '') + ' · ' + stars(m.su) + '</span></span><span class="cast-duel__e' + (m.edge > 0 ? ' is-us' : m.edge < 0 ? ' is-them' : '') + '" title="ARK stars, 1NT minus opponent">' + sg(m.edge, 2) + '</span>' +
-        '<span class="is-them"><b>' + esc(m.them) + '</b><span class="cast-k">' + stars(m.st) + ' · ' + esc(m.rt || '') + '</span></span></div>' + radar(m.pu, m.pt) +
-        (m.stat ? '<div class="cast-duel__s" title="the widest gap between the two"><span class="' + (m.a > m.b ? 'is-up' : '') + '">' + f(m.a) + '</span><span class="cast-k">' + esc(m.stat) + '</span><span class="' + (m.b > m.a ? 'is-up' : '') + '">' + f(m.b) + '</span></div>' : '') + '</div>';
+      var a = who(d, m.us), b = who(d, m.them); if (!a || !b) return '';
+      var e = a.sx != null && b.sx != null ? a.sx - b.sx : null, gap = null;
+      a.plus.forEach(function (v, i) { var w = b.plus[i]; if (v != null && w != null && (gap == null || Math.abs(v - w) > Math.abs(a.plus[gap] - b.plus[gap]))) gap = i; });
+      var line = function (k, x, y, n, t) { return '<div class="cast-duel__s" title="' + t + '"><span class="' + (x > y ? 'is-up' : '') + '">' + f(x, n) + '</span><span class="cast-k">' + k + '</span><span class="' + (y > x ? 'is-up' : '') + '">' + f(y, n) + '</span></div>'; };
+      return '<div class="cast-duel"><div class="cast-duel__h"><span class="is-us"><b>' + esc(a.n) + '</b><span class="cast-k">' + esc(a.role || '') + ' · ' + stars(a.st) + '</span></span><span class="cast-duel__e' + (e > 0 ? ' is-us' : e < 0 ? ' is-them' : '') + '" title="elo grade in stars, 1NT minus opponent">' + sg(e, 2) + '</span>' +
+        '<span class="is-them"><b>' + esc(b.n) + '</b><span class="cast-k">' + stars(b.st) + ' · ' + esc(b.role || '') + '</span></span></div>' +
+        '<div class="cast-duel__m">' + mixbar(a.mix) + mixbar(b.mix) + '</div>' + radar(a.plus, b.plus) +
+        line('Role+', a.rp, b.rp, 0, 'his own job against the players who do it, 100 = the average one') + line('ARK', a.ark, b.ark, 2, 'ARK rating on official maps') +
+        (gap != null ? line(PLUS[gap], a.plus[gap], b.plus[gap], 0, 'the widest gap between the two') : '') + '</div>';
     }).join('') + '</div>';
   };
+
+  // one player: his role and its split, the grade, and his plus stats against the average player in the same role
+  P.player = function (d, el) {
+    var want = el && el.getAttribute('data-p');
+    if (want === 'all') return '<div class="cast-pcs">' + d.players.map(function (q) { return card(d, q); }).join('') + '</div>';
+    return card(d, who(d, want) || d.players[0]);
+  };
+  function card(d, p) {
+    var x = p.t === 'us' ? d.us : d.them, rb = roleBase(d, p.role);
+    var tile = function (k, v, t) { return '<div title="' + (t || '') + '"><b>' + v + '</b><span class="cast-k">' + k + '</span></div>'; };
+    return '<div class="cast-pc is-' + p.t + '"><div class="cast-pc__h">' + logo(x, 'cast-logo--l') + '<div><b>' + esc(p.n) + '</b><span class="cast-k">' + esc(x.name) + ' · ' + esc(p.role || '') + '</span>' + mixbar(p.mix, 1) + '</div></div>' +
+      '<div class="cast-pc__b"><div class="cast-pc__t">' + tile('elo', stars(p.st), 'elo grade in stars on official maps') + tile('Role+', f(p.rp), 'his own job against the players who do it') + tile('RWA', sg(p.rwa, 1), 'round wins added a map') +
+      tile('ARK', f(p.ark, 2), 'official maps') + tile('K/D', f(p.kd, 2), 'official maps') + tile('ADR', f(p.adr, 1), 'official maps') + tile('maps', f(p.maps), 'official maps, last 90 days') + tile('FACEIT', f(p.elo), 'FACEIT elo') + '</div>' +
+      '<div class="cast-pc__r">' + radar(p.plus, rb ? rb.avg : [100, 100, 100, 100, 100, 100, 100], p.t) + '<span class="cast-k">' + (rb ? 'against the average ' + esc(/AWP/.test(p.role || '') ? 'AWPer' : p.role || 'rifler') + ' (' + rb.n + ')' : 'against league average') + '</span></div></div></div>';
+  }
 
   P.form = function (d) {
     function strip(x, cls) {
@@ -246,6 +283,14 @@
             cols.map(function (c) { var v = c[1] ? p[c[1]] : p.k - p.d; return '<td data-v="' + v + '">' + (c[1] ? f(v, c[1] === 'adr' ? 1 : 0) : sg(v)) + '</td>'; }).join('') + '</tr>';
         }).join('') + '</tbody></table></div></div>';
     }).join('');
+  };
+
+  // the OBS browser sources: every scene, and a card for each player of the two fives
+  P.sources = function (d, el) {
+    var base = el.getAttribute('data-base') || '/1nt/cast/', S = [['bug', 'scorebug'], ['matchup', 'matchup'], ['maps', 'map pool'], ['veto', 'veto'], ['lineups', 'lineups'], ['wp', 'win chance'], ['form', 'form'], ['path', 'bracket path'], ['box', 'box score, last map'], ['lower', 'lower third'], ['rotate', 'pre-show loop']];
+    d.duels.forEach(function (m, i) { S.push(['duel&n=' + (i + 1), 'duel: ' + m.us + ' v ' + m.them]); });
+    d.players.forEach(function (p) { S.push(['player&p=' + encodeURIComponent(p.n), 'player: ' + p.n]); });
+    return '<div class="cast-src">' + S.map(function (x) { var u = base + '?s=' + x[0]; return '<div><a href="' + esc(u) + '&bg=1" target="_blank" rel="noopener">' + esc(x[1]) + '</a><button type="button" data-cast-copy="' + esc(u) + '">copy</button></div>'; }).join('') + '</div>';
   };
 
   // ---- draw, sort, poll

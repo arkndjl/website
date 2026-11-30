@@ -156,6 +156,14 @@
   score, each finished map's box score). FACEIT's Data API has no round-by-round score, so the hub moves on the veto and each map.
   The page reads the live file from GitHub's API every 150 s while a match is hot (60 reads an hour an address), else the raw host.
   `node scripts/cast.mjs --test` after a change; `node scripts/nt_live.mjs --dump <match id>` prints any room's state.
+- League maps only (Noah, Nov 30): every player number on the hub is from official maps (league, cups and qualifiers under a team name,
+  last 90 days; no pugs, no scrims): the `off` line `offLine()` in `scripts/fetch_esea.mjs` writes on each roster row, with its own star
+  grade; map records are official W-L. The role is the page's one rule (`roleFrom()`: AWPer at 25% sniper kills, else the highest of
+  entry / support / lurker, else rifler) and `mix` is its split, drawn as a bar. Role+ (`rolePlus()`, `ROLE_BASE`): his role's own plus
+  stat against the players in that role (AWP+ among AWPers, Entry+ entries, Util+ supports, Clutch+ lurkers, Duel+ riflers), 100 = the
+  average one, 10 = one SD; descriptive, no gate. Player cards: `P.player`, `/1nt/cast/?s=player&p=<name>`, radar against the role average.
+- Elo (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page and card, never "talent" or "stars"; the FACEIT elo column
+  beside it is "FACEIT". The numbers and the grade (`grade()` in fetch_esea.mjs, `talent` keys in the data) are unchanged.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 

@@ -153,16 +153,30 @@ async function rollingRole(pid, maxMaps = ROLE_MAPS) {
     }
   }
   if (t.R < 200) return null;
+  const rf = roleFrom(t);
+  const out = { ...rf.rates, mix: rf.mix, maps: t.maps, days: ROLE_DAYS, tot, tot20, buckets: B, ids };
+  return { role: rf.role, ...out };
+}
+// One role rule for every page (roster, 1NTERLYTICS, caster): AWPer at 25% of kills with the sniper, else the highest of
+// the entry, support and lurker scores when it clears half a standard deviation, else rifler. `mix` is how the five jobs
+// split for him (shares that sum to 100), so a hybrid reads as one. t = { k, snip, entry, flash, util, clutch, R }.
+function roleFrom(t) {
   const snip = t.k ? t.snip / t.k : 0, entry = t.entry / t.R, flash = t.flash / t.R, util = t.util / t.R, clutch = t.clutch / t.R;
   const z = { entry: (entry - 0.22) / 0.035, flash: (flash - 0.55) / 0.15, util: (util - 0.5) / 0.12, clutch: (clutch - 0.055) / 0.012 };
   const sc = { entry: z.entry, support: (z.flash + z.util) / 2 - 0.5 * z.entry, lurker: z.clutch - 0.5 * z.entry };
   const top = Object.entries(sc).sort((a, b) => b[1] - a[1])[0];
   const r2 = x => Math.round(x * 100) / 100;
-  const out = { sniper: r2(snip), entry: r2(entry), flash: r2(flash), util: r2(util), clutch: Math.round(clutch * 1000) / 1000, maps: t.maps, days: ROLE_DAYS, tot, tot20, buckets: B, ids };
-  if (snip >= 0.25) return { role: 'AWPer', ...out };
   const main = top[1] >= 0.5 ? top[0] : 'rifler';
-  return { role: snip >= 0.15 ? `hybrid AWP / ${main}` : main, ...out };
+  // shares: each score through a logistic (0.5 = the cut), the AWP share from the sniper share of kills, rifler takes what no job claims
+  const lg = x => 1 / (1 + Math.exp(-(x - 0.5) * 1.5));
+  const raw = { awp: Math.min(1, snip / 0.25) ** 2, entry: lg(sc.entry), support: lg(sc.support), lurker: lg(sc.lurker) };
+  raw.rifler = Math.max(0.05, 1 - Math.max(raw.awp, raw.entry, raw.support, raw.lurker));
+  const tot = Object.values(raw).reduce((a, x) => a + x, 0), mix = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, Math.round(v / tot * 100)]));
+  return { role: snip >= 0.25 ? 'AWPer' : snip >= 0.15 ? `hybrid AWP / ${main}` : main, mix,
+    rates: { sniper: r2(snip), entry: r2(entry), flash: r2(flash), util: r2(util), clutch: Math.round(clutch * 1000) / 1000 } };
 }
+// the role's own plus stat: what the job is graded on
+const ROLE_KEY = r => (/AWP/.test(r || '') ? 'awpPlus' : /entry/.test(r || '') ? 'entryPlus' : /support/.test(r || '') ? 'utilPlus' : /lurker/.test(r || '') ? 'clutchPlus' : 'duelPlus');
 async function profile() {
   const out = { me: null, roster: [], teamMaps: [], recent: [] };
   const p = await api(`/players?nickname=${encodeURIComponent(PLAYER)}`).catch(() => null);
@@ -302,8 +316,8 @@ const PLUS = (() => {
   const P = {};
   for (const m of Object.values(mcache)) for (const mp of m.maps || []) for (const [pid, l] of Object.entries(mp.L || {})) {
     if (!mp.R || l.length < 18) continue;
-    const q = (P[pid] ||= { maps: 0, rounds: 0, k: 0, d: 0, snip: 0, entries: 0, entryWins: 0, setups: 0, c11: 0, c12: 0, util: 0, flashed: 0, flashes: 0, k2: 0, k3: 0, k4: 0, k5: 0 });
-    q.maps++; q.rounds += mp.R; q.k += l[0]; q.d += l[6]; q.snip += l[1]; q.entries += l[2]; q.entryWins += l[13];
+    const q = (P[pid] ||= { maps: 0, rounds: 0, k: 0, d: 0, snip: 0, entries: 0, entryWins: 0, setups: 0, c11: 0, c12: 0, util: 0, flashed: 0, flashes: 0, utilN: 0, k2: 0, k3: 0, k4: 0, k5: 0 });
+    q.utilN += l[4]; q.maps++; q.rounds += mp.R; q.k += l[0]; q.d += l[6]; q.snip += l[1]; q.entries += l[2]; q.entryWins += l[13];
     q.setups += l[5]; q.c11 += l[14]; q.c12 += l[15]; q.util += l[16]; q.flashed += l[17]; q.flashes += l[3];
     q.k2 += l[9]; q.k3 += l[10]; q.k4 += l[11]; q.k5 += l[12];
   }
@@ -325,7 +339,7 @@ const PLUS = (() => {
   const F = rows.map(feats);
   const ms = k => { const v = F.map(f => f[k]); const m = v.reduce((a, x) => a + x, 0) / (v.length || 1); const sd = Math.sqrt(v.reduce((a, x) => a + (x - m) ** 2, 0) / Math.max(1, v.length - 1)) || 1; return [m, sd]; };
   const B = {}; for (const k of ['entryPct', 'entryVal', 'duelPct', 'kpr', 'multi', 'clutchPct', 'clutchVal', 'udr', 'fpf', 'fpr', 'snipKpr', 'snipShare', 'dpr']) B[k] = ms(k);
-  return { feats, B, players: rows.length, awpers: F.filter(f => f.snipShare >= 0.25).length, lgEntry: Math.round(lgEntry * 1000) / 1000, lgClutch: Math.round(lgClutch * 1000) / 1000, lgDuel: Math.round(lgDuel * 1000) / 1000 };
+  return { rows, feats, B, players: rows.length, awpers: F.filter(f => f.snipShare >= 0.25).length, lgEntry: Math.round(lgEntry * 1000) / 1000, lgClutch: Math.round(lgClutch * 1000) / 1000, lgDuel: Math.round(lgDuel * 1000) / 1000 };
 })();
 function plus(q) {
   if (!q?.rounds) return {};
@@ -333,6 +347,32 @@ function plus(q) {
   return { entryPlus: q.entries ? P(0.5 * z('entryPct') + 0.5 * z('entryVal')) : null, duelPlus: P(0.5 * z('duelPct') + 0.5 * z('kpr')), multiPlus: P(z('multi')),
     clutchPlus: q.setups ? P(0.5 * z('clutchPct') + 0.5 * z('clutchVal')) : null, utilPlus: P(0.4 * z('udr') + 0.3 * z('fpf') + 0.3 * z('fpr')),
     awpPlus: P(0.6 * z('snipKpr') + 0.4 * z('snipShare')), survPlus: P(-z('dpr')), entryPct: q.entries ? Math.round(q.entryWins / q.entries * 100) : null };
+}
+// ---- Role+: a player's own job against the others who do it ------------------------------------
+// Every baseline player (15+ maps, 200+ rounds in the cache) gets the role rule above; within a role the job's plus stat
+// (AWP+ for AWPers, Entry+ for entries, Util+ for supports, Clutch+ for lurkers, Duel+ for riflers) has its own mean and
+// spread, and Role+ = 100 + 10 standard deviations from that mean. So a 100 lurker is an average lurker, where his
+// Clutch+ alone compares him with everyone. Hybrids are graded with the AWPers. A role with under 8 players gives none.
+const roleGroup = r => (/AWP/.test(r || '') ? 'AWPer' : r || 'rifler');
+const ROLE_BASE = (() => {
+  const g = {};
+  for (const q of PLUS.rows) {
+    if (q.rounds < 200) continue;
+    const role = roleGroup(roleFrom({ k: q.k, snip: q.snip, entry: q.entries, flash: q.flashes, util: q.utilN, clutch: q.setups, R: q.rounds }).role);
+    (g[role] ||= []).push(plus(q));
+  }
+  const out = {}, KS = ['entryPlus', 'duelPlus', 'multiPlus', 'clutchPlus', 'utilPlus', 'awpPlus', 'survPlus'];
+  for (const [role, ps] of Object.entries(g)) {
+    const key = ROLE_KEY(role), v = ps.map(p => p[key]).filter(x => x != null), m = v.reduce((a, x) => a + x, 0) / (v.length || 1);
+    const sd = Math.sqrt(v.reduce((a, x) => a + (x - m) ** 2, 0) / Math.max(1, v.length - 1)) || 10;
+    const avg = Object.fromEntries(KS.map(k => { const w = ps.map(p => p[k]).filter(x => x != null); return [k, w.length ? Math.round(w.reduce((a, x) => a + x, 0) / w.length) : null]; }));
+    out[role] = { n: ps.length, key, mean: Math.round(m * 10) / 10, sd: Math.round(sd * 10) / 10, avg };
+  }
+  return out;
+})();
+function rolePlus(role, p) {
+  const b = ROLE_BASE[roleGroup(role)];
+  return b && b.n >= 8 && p?.[b.key] != null ? Math.round(100 + 10 * (p[b.key] - b.mean) / b.sd) : null;
 }
 // demo access probe (logs only): can this key reach match demos? (positions/economy need demos)
 if (process.env.ESEA_DEMO_PROBE) {
@@ -1287,7 +1327,8 @@ function pairUp(ours, theirs) {
   for (const u of sorted) out.push([u, take(t => ROLE_ORDER.find(k => rl(t).includes(k)) === ROLE_ORDER.find(k => rl(u).includes(k)))]);
   left.sort((a, b) => (b.talent?.exact ?? 0) - (a.talent?.exact ?? 0));
   for (const m of out) if (!m[1]) m[1] = left.shift() || null;
-  const side = r => r && { name: r.nickname, country: r.country ?? null, role: rl(r), stars: r.talent?.stars ?? null, exact: r.talent?.exact ?? null, form: r.form ?? null, plus: r.plus || {} };
+  const side = r => r && { name: r.nickname, country: r.country ?? null, role: rl(r), stars: r.talent?.stars ?? null, exact: r.talent?.exact ?? null, form: r.form ?? null, plus: r.plus || {},
+    rolePlus: r.rolePlus ?? null, mix: (typeof r.role === 'string' ? r.mix : r.role?.mix) || null };
   // the stat that matters for the role: AWP+ for AWPers, Entry+ for entries, Util+ for supports, Clutch+ for lurkers
   const key = r => (/AWP/.test(r) ? 'awpPlus' : /entry/.test(r) ? 'entryPlus' : /support/.test(r) ? 'utilPlus' : /lurker/.test(r) ? 'clutchPlus' : null);
   return out.map(([u, t]) => { const k = u && key(rl(u)), a = k && u.plus?.[k], b = k && t?.plus?.[k];
@@ -1368,7 +1409,8 @@ async function preview(nx) {
     const q = await api(`/players/${mb.user_id}`).catch(() => null);
     const rl = await rollingRole(mb.user_id, 60).catch(() => null);
     for (const x of rl?.ids || []) if (x.official) oppOfficial.add(x.id);
-    roster.push({ id: mb.user_id, nickname: q?.nickname || mb.nickname, country: q?.country?.toLowerCase() || null, level: q?.games?.cs2?.skill_level ?? null, elo: q?.games?.cs2?.faceit_elo ?? null, role: rl?.role || null, roleMaps: rl?.maps ?? null, form: formARK(rl?.tot), formMaps: rl?.maps ?? 0, plus: plus(rl?.tot) });
+    roster.push({ id: mb.user_id, nickname: q?.nickname || mb.nickname, country: q?.country?.toLowerCase() || null, level: q?.games?.cs2?.skill_level ?? null, elo: q?.games?.cs2?.faceit_elo ?? null, role: rl?.role || null, mix: rl?.mix || null, roleMaps: rl?.maps ?? null, form: formARK(rl?.tot), formMaps: rl?.maps ?? 0, plus: plus(rl?.tot),
+      rolePlus: rolePlus(rl?.role, plus(rl?.tot)), off: offLine(rl?.buckets?.official, rl?.role, q?.games?.cs2?.faceit_elo ?? null) });
   }
   const theirs = allM.filter(m => [m.teams?.faction1?.faction_id, m.teams?.faction2?.faction_id].includes(oid));
   const res = [], lines = {};
@@ -1522,10 +1564,10 @@ async function preview(nx) {
   if (ourAwp && theirAwp) plan.push(`AWP: ${nm(ourAwp)} (${tg(ourAwp)}) vs ${nm(theirAwp)} (${tg(theirAwp)}); ${(ourAwp.talent?.exact ?? 0) >= (theirAwp.talent?.exact ?? 0) ? 'edge 1NT: take long fights' : 'edge opp: no dry peeks, flash or trade'}.`);
   else if (theirAwp) plan.push(`opp AWP: ${nm(theirAwp)} (${tg(theirAwp)}).`);
   const theirStar = [...(theirFive.length ? theirFive : roster)].sort((a, b) => (b.talent?.exact ?? 0) - (a.talent?.exact ?? 0))[0];
-  if (theirStar) plan.push(`opp top talent: ${nm(theirStar)} (${tg(theirStar)}, ${typeof theirStar.role === 'string' ? theirStar.role : 'rifler'}${theirStar.form != null ? `, ${theirStar.form.toFixed(2)} ARK, last ${theirStar.formMaps} maps` : ''}); stack/util that position.`);
+  if (theirStar) plan.push(`opp top elo: ${nm(theirStar)} (${tg(theirStar)}, ${typeof theirStar.role === 'string' ? theirStar.role : 'rifler'}${theirStar.form != null ? `, ${theirStar.form.toFixed(2)} ARK, last ${theirStar.formMaps} maps` : ''}); stack/util that position.`);
   const theirEntry = byRole(theirFive.length ? theirFive : roster, 'entry')[0];
   if (theirEntry) plan.push(`opp entry: ${nm(theirEntry)}; CT: play for the trade, no free opening kill.`);
-  if (ourT != null && theirT != null) plan.push(`talent: 1NT five ${ourT.toFixed(2)}★ vs opp ${theirT.toFixed(2)}★ (Δ ${ourT >= theirT ? '+' : ''}${(ourT - theirT).toFixed(2)}).`);
+  if (ourT != null && theirT != null) plan.push(`elo: 1NT five ${ourT.toFixed(2)}★ vs opp ${theirT.toFixed(2)}★ (Δ ${ourT >= theirT ? '+' : ''}${(ourT - theirT).toFixed(2)}).`);
   const worst = [...maps].sort((a, b) => a.them.dev - b.them.dev)[0], best = [...maps].sort((a, b) => b.them.dev - a.them.dev)[0];
   if (worst) plan.push(`opp five's weakest map: ${worst.map} (${worst.them.wr ?? '—'}% over ${worst.them.n} player-maps); strongest: ${best.map} (${best.them.wr ?? '—'}%), expect it banned.`);
   const ourBans = vetoes[0].bans.filter(b => b.by === 'us').map(b => b.map);
@@ -1623,6 +1665,9 @@ function grade({ form, formMaps, elo }) {
   const st = Math.max(1, Math.min(5, 3 + parts.reduce((a, [w, z]) => a + w * z, 0) / W));
   return { exact: Math.round(st * 100) / 100, stars: Math.round(st * 2) / 2 };
 }
+// the official maps alone (league, cups and qualifiers under a team name; no pugs, no scrims) as one line: the stat line,
+// the star grade on it, and Role+ on it. The caster hub reads only this.
+const offLine = (q, role, elo) => { const b = bucketLine(q); return b ? { ...b, grade: grade({ form: b.ark, formMaps: b.maps, elo }), rolePlus: rolePlus(role, b) } : null; };
 // a rolling bucket as a stat line for the tables (All / Official / PUGs / Scrims)
 const bucketLine = q => (q?.maps ? { maps: q.maps, ark: formARK(q), kd: q.d ? Math.round(q.k / q.d * 100) / 100 : null, kpr: Math.round(q.k / q.rounds * 100) / 100,
   adr: Math.round(q.adrSum / q.rounds * 10) / 10, entryPM: q.entryWins - (q.entries - q.entryWins), clutch: q.c11 + q.c12, multi: q.k3 + q.k4 + q.k5,
@@ -1639,6 +1684,8 @@ for (const r of prof.roster || []) {
   r.talent = grade({ form: r.form, formMaps: r.formMaps, elo: r.elo });
   r.rolling = { all: bucketLine(tot), official: bucketLine(bk?.official), pug: bucketLine(bk?.pug), scrim: bucketLine(bk?.scrim) };
   r.plus = plus(tot);
+  r.rolePlus = rolePlus(r.role?.role, r.plus);
+  r.off = offLine(bk?.official, r.role?.role, r.elo);
 }
 const talentBy = Object.fromEntries((prof.roster || []).map(r => [r.nickname.toLowerCase(), r]));
 
@@ -2132,7 +2179,7 @@ const out = {
     streak, form: done.slice(-5).map(m => m.result).join('') },
   next: next && { id: next.id, at: next.at, opp: next.opp, url: next.url, status: next.status },
   bracket: safe(bracket),
-  standing: standings[TEAM_ID] || null, leaderboards: lbSeen, format: FORMAT, stakes: safe(stakes), sim: safe(simulate), calibration, calib, ou: safe(() => totals(0.5)), combos: combo, plusBase: { players: PLUS.players, awpers: PLUS.awpers, entry: PLUS.lgEntry, clutch: PLUS.lgClutch }, preview: prev_, countries, allTime: allT, members, memberLog,
+  standing: standings[TEAM_ID] || null, leaderboards: lbSeen, format: FORMAT, stakes: safe(stakes), sim: safe(simulate), calibration, calib, ou: safe(() => totals(0.5)), combos: combo, plusBase: { players: PLUS.players, awpers: PLUS.awpers, entry: PLUS.lgEntry, clutch: PLUS.lgClutch }, roleBase: ROLE_BASE, preview: prev_, countries, allTime: allT, members, memberLog,
   statKeys: [...statKeys].sort(), rankings: RANKINGS, arkModel: { fitted: ARK_MODEL.fitted, maps: ARK_MODEL.n, r2: ARK_MODEL.r2, beta: Object.fromEntries(Object.entries(ARK_MODEL.beta).map(([k, v]) => [k, Math.round(v * 1000) / 1000])), centre: Math.round(ARK_MU * 10000) / 10000, stretch: Math.round(ARK_K * 100) / 100 }, matches, pool: Object.values(pool).sort((a, b) => (b.w + b.l) - (a.w + a.l) || b.w - a.w), players, seasons: pastSeasons, profile: prof,
 };
 saveCache();
