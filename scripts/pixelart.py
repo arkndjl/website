@@ -1102,6 +1102,10 @@ def counterstrike():
     g = F("eu", vs(["#003399"]))
     for x, y in ((7, 1), (8, 1), (5, 2), (10, 2), (4, 4), (11, 4), (4, 6), (11, 6), (5, 8), (10, 8), (7, 9), (8, 9)):
         g.set(x, y, "#ffcc00")
+    # region flags (Noah, Nov 30): a team with no 3-of-5 country but 3 of 5 from one region; iris field, lilac bands, the region in white
+    for code, lab in (("r-na", "NA"), ("r-sa", "SA"), ("r-asia", "ASIA"), ("r-oce", "OCE"), ("r-af", "AF")):   # "r-": na, sa and af are also country codes
+        g = F(code, vs(["#5b46c2"])); g.rect(0, 0, 16, 1, "#c8aaf0"); g.rect(0, 10, 16, 1, "#c8aaf0")
+        g.ctext(7.5, 3, lab, "#ffffff", font=dict(FONT3W if lab == "NA" else FONT3, I="### .#. .#. .#. ###".split()))
     g = F("gr", hs(["#0d5eaf", "#ffffff", "#0d5eaf", "#ffffff", "#0d5eaf", "#ffffff", "#0d5eaf", "#ffffff", "#0d5eaf"], [0, 1, 2, 3, 4, 5, 6, 7, 8, 11]))
     g.rect(0, 0, 6, 5, "#0d5eaf"); g.rect(2, 0, 2, 5, "#ffffff"); g.rect(0, 2, 6, 1, "#ffffff")
     g = F("il", hs(["#ffffff"])); g.rect(0, 1, 16, 1, "#0038b8"); g.rect(0, 9, 16, 1, "#0038b8")

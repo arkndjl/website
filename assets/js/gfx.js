@@ -305,7 +305,7 @@
         if (img) cell.img = await loadImg(img.currentSrc || img.src);
         // nationality flag beside the name: a pixel sprite (hockey, CS, tennis) or the small flag image (soccer)
         var fl = c && c.querySelector('svg.esea-flag'), fi = c && c.querySelector('img.flag');
-        if (fl) cell.flag = await flagImg((fl.getAttribute('aria-label') || '').toLowerCase());
+        if (fl) cell.flag = await flagImg(fl.getAttribute('data-flag') || (fl.getAttribute('aria-label') || '').toLowerCase());
         else if (fi) cell.flag = await loadImg(fi.currentSrc || fi.src);
         var col = c && (c.querySelector('.cfb__up, .cfb__down') || (c.classList.contains('cfb__up') || c.classList.contains('cfb__down') ? c : null));
         if (col && !ark) cell.color = col.classList.contains('cfb__up') ? C.teal : C.down;
@@ -1947,7 +1947,7 @@
     var tpl = win.getAttribute('data-gfx-logo'); if (!lsrc && tpl && team) lsrc = tpl.replace('{}', team.split('/').pop().trim().toLowerCase());
     var logo = rc && rc.o ? null : await loadImg(lsrc);
     var fl = row.querySelector('svg.esea-flag'), fi = row.querySelector('img.flag');
-    var flag = fl ? await flagImg((fl.getAttribute('aria-label') || '').toLowerCase()) : fi ? await loadImg(fi.currentSrc || fi.src) : null;
+    var flag = fl ? await flagImg(fl.getAttribute('data-flag') || (fl.getAttribute('aria-label') || '').toLowerCase()) : fi ? await loadImg(fi.currentSrc || fi.src) : null;
     // the featured stat: the sorted column (or the rank-by view's key column), else the first number after the name
     var sortI = sortedCol(table, hcells), desc = (hcells[sortI] || { getAttribute: function () {} }).getAttribute('aria-sort') !== 'ascending';
     var tiles = [], lines = [], info = [], rateI = gi(/^pxp\/60$/i);
@@ -3104,7 +3104,7 @@
     return (flagCache[code] = loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)));
   }
 
-  // a team flag (Noah, Nov 30: 3 of 5 one country, 3 of 5 North America = US, else EU), drawn at a whole-number scale with a dark rim
+  // a team flag (Noah, Nov 30: 3 of 5 one country, else 3 of 5 one region, else EU), drawn at a whole-number scale with a dark rim
   function teamFlag(g, img, x, cy, k) {
     if (!img) return 0;
     var fw = 16 * k, fh = 11 * k, fy = Math.round(cy - fh / 2), sm = g.imageSmoothingEnabled;

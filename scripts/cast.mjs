@@ -25,7 +25,7 @@ function logo(avatar) {
   return fs.existsSync(path.join(ROOT, 'static', 'img', '1nt', 'opp', f)) ? `/img/1nt/opp/${f}` : avatar;
 }
 const plus = p => PLUS.map(k => (p && p[k] != null ? p[k] : null));
-// a team's flag (data/esea.json tflags: 3 of 5 one country, 3 of 5 North America = US, else EU), carried with its pixel
+// a team's flag (data/esea.json tflags: 3 of 5 one country, else 3 of 5 one region, else EU), carried with its pixel
 // rects from the site's sprite sheet so an OBS scene needs no sprite file
 let SPR = null;
 function flag(d, id) {
