@@ -198,7 +198,8 @@
   then its Philosophy figures, the chart windows of its linked terms, its FV outcome tables, its studies (BYSPORT_FV / BYSPORT_FIG,
   shared partials libterm / libfvtable / libstudy), the sport sheet (`#sheet-<sport>`) and its ARKLOG tests (tally by
   area, latest twelve). New model or metric for a sport: add its term to that sport's links. `/process/#hockey` is the NHL page.
-- Glossary numbers are read from the live fit files in `scripts/library_glossary.py` (never typed in), and
+- Glossary numbers are read from the live fit files in `scripts/library_glossary.py` (never typed in; a line in
+  `research/library_adds*.json` reads one with `{@data/file.json:dotted.key|format}`, formats in `_FMT`), and
   `.github/workflows/process-refresh.yml` reruns the scripts after every board/refit workflow (Noah, Nov 19: always auto-refresh).
 - Glossary GFX cards (Noah, Nov 29: every metric and term has an entry and a card with a chart): every term window has a GFX
   card button (`assets/js/gfx.js` buildTerm, link `arkndjl.net/process#g-<term>`). `data/glossary_gfx.json` is written by
