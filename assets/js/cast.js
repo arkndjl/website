@@ -17,8 +17,8 @@
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function stars(x) { return x == null ? '–' : '<span class="cast-st">' + f(x, x % 1 ? 1 : 0) + '★</span>'; }
   function logo(t, cls) { return t.logo ? '<img class="cast-logo ' + (cls || '') + '" src="' + esc(t.logo) + '" alt="">' : ''; }
-  // the team flag (3 of 5 one country, 3 of 5 North America = US, else EU): its pixel rects ride in cast.json
-  function flag(t) { var f = t && t.flag; return f && f.svg ? '<svg class="cast-flag" viewBox="0 0 16 11" shape-rendering="crispEdges" role="img" aria-label="' + esc(f.c.toUpperCase()) + '"><title>' + esc(f.c.toUpperCase() + ' · ' + f.how) + '</title>' + f.svg + '</svg>' : ''; }
+  // the team flag (3 of 5 one country, else 3 of 5 one region, else EU): its pixel rects ride in cast.json
+  function flag(t) { var f = t && t.flag; return f && f.svg ? '<svg class="cast-flag" viewBox="0 0 16 11" shape-rendering="crispEdges" role="img" aria-label="' + esc(f.c.replace(/^r-/, '').toUpperCase()) + '"><title>' + esc(f.c.replace(/^r-/, '').toUpperCase() + ' · ' + f.how) + '</title>' + f.svg + '</svg>' : ''; }
   function when(ms) {
     try { return new Date(ms).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) { return ''; }
   }
