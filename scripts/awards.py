@@ -386,9 +386,12 @@ def nba(fit, rng):
         if tm not in teams: continue
         w, g, _, _, _ = teams[tm]
         q = pg0.get(pid, {})
+        # pXPM's defensive side is on the board's D-XPM (Nov 30 2026), which carries the team adjustment the draw adds back
+        # as 'tad': taken off here so the rest of the season is not adjusted twice
+        tad_ = lambda r: r.get('tdxpm', r['dxpm']) - r['dxpm']
         cands.append({'id': pid, 'n': r['n'], 'tm': tm, 'ph': r.get('ph'), 'g': p['games'], 'tg': g, 'mp': r['mp'],
                       'xpm': r['xpm'], 'dxpm': r['dxpm'], 'ta': r.get('txpm', r['xpm']) - r['xpm'], 'tad': r.get('tdxpm', r['dxpm']) - r['dxpm'],
-                      'pre_rvorx': (X0.get(pid) or {}).get('vorx') or 0.0, 'sx': r.get('sxpm', r['xpm']), 'sdx': r.get('sdxpm', r['dxpm']),   # games left at pXPM (Nov 27 2026: rest-of-season rate RMSE 1.457 -> 1.397, t 7.6, 8/8 vs the Nov 4 shrink)
+                      'pre_rvorx': (X0.get(pid) or {}).get('vorx') or 0.0, 'sx': r.get('sxpm', r['xpm'] + tad_(r)) - tad_(r), 'sdx': r.get('sdxpm', r['dxpm'] + tad_(r)) - tad_(r),   # games left at pXPM (Nov 27 2026: rest-of-season rate RMSE 1.457 -> 1.397, t 7.6, 8/8 vs the Nov 4 shrink)
                       'ppg': p['pts_per_g'], 'ppg0': q.get('pts_per_g'), 'rpg': p['trb_per_g'], 'rpg0': q.get('trb_per_g'),
                       'apg': p['ast_per_g'], 'apg0': q.get('ast_per_g'), 'st': p['stl_per_g'] + p['blk_per_g'],
                       'st0': (q.get('stl_per_g', 0) + q.get('blk_per_g', 0)) if q else None,

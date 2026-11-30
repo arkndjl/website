@@ -385,7 +385,7 @@ def rxpm(h):
 
 
 def pxpm(h):
-    R = h.J('data/cbb_xpm_research.json')['pxpm2']
+    R = h.J('data/cbb_xpm_research.json')['pxpm2']; PS = h.J('data/cbb_pside_research.json')['sides']
     d = h.J('static/data/cbb/pxpm.json'); s = d['seasons'][0]
     top = sorted((p for p in s['rows'] if p.get('pxpm') is not None), key=lambda p: -p['pxpm'])[:10]
     bp = R['byPair']
@@ -400,7 +400,7 @@ def pxpm(h):
         'viz': {'kind': 'line', 't': 'team R² by season', 'x': f"season, {min(bp['pxpm'])} to {max(bp['pxpm'])}", 'y': 'R²', 'dots': 1, 'ylo': .5, 'yhi': .85,
                 'series': [{'n': 'pXPM', 'pts': [[int(y) % 100, v] for y, v in sorted(bp['pxpm'].items())]}, {'n': 'BPM', 'pts': [[int(y) % 100, v] for y, v in sorted(bp['bpm'].items())]}]},
         'top': {'t': f"highest pXPM · {s['l']}", 'rows': [[p['n'], p['pos'], p['tm'], p['pxpm'], f"{sg(p['opx'])} / {sg(p['dpx'])}", p.get('lo')] for p in top], 'dec': 1, 'sign': True},
-        'foot': f"player r {f3(R['playerR'])} · RMSE {R['playerRMSE']:.2f} · the descriptive counterpart is rXPM",
+        'foot': f"pO-XPM {f3(PS['o']['pXPM']['team'])} on team offense, O-BPM {f3(PS['o']['BPM']['team'])} · pD-XPM {f3(PS['d']['pXPM']['team'])} on team defense, D-BPM {f3(PS['d']['BPM']['team'])} · player r {f3(R['playerR'])}",
     }}
 
 
