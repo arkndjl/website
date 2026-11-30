@@ -1,9 +1,9 @@
 {
 "asof":"2026-11-29",
-"n":125,
+"n":127,
 "count":{
 "watching":1,
-"waiting":120,
+"waiting":122,
 "shipped":4
 },
 "next":[
@@ -1574,6 +1574,38 @@
 "trigger":"the 2023-24 international classes mature (summer 2027)",
 "gate":"class folds t >= 2 and top-30 not worse",
 "due":"2027-07-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"xpm_side_lead",
+"t":"NBA O-XPM and D-XPM against O/D-DPM and O/D-BPM with 2026-27 added",
+"sp":[
+"NBA"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 29: D-XPM .409 against .396 (D-DPM) and .377 (D-BPM); O-XPM .645 against .643 and .617; the lead over DPM is inside the noise on both sides",
+"trigger":"2026-27 finished",
+"gate":"next-season team rating on that side above both public halves, bootstrap p >= .95",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"xpm_side_weights",
+"t":"NBA XPM: a separate BPM / DPM weight for offense and defense",
+"sp":[
+"NBA"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 29: leaving a season pair out, the picked weights lost to 50/50 on both sides (offense R² .624 against .627, defense .399 against .407)",
+"trigger":"2026-27 finished",
+"gate":"next-season team rating on that side, leave one pair out, above the 50/50 blend with bootstrap p >= .95",
+"due":"2027-07-20",
 "est":1,
 "state":"waiting"
 },
