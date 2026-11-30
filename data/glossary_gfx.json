@@ -774,65 +774,75 @@
   "f": [
    "(200 × role mean + Σ w MP × XPM)",
    "/ (200 + Σ w MP)  · w 1 / 0.35 / 0.1",
-   "+ aging to next season"
+   "+ aging to next season · defense reads D-XPM as shown"
   ],
   "test": {
-   "t": "next-season XPM · RMSE",
-   "lo": true,
+   "t": "next season's team net rating · R²",
+   "lo": false,
    "unit": "",
    "rows": [
     [
      "pXPM",
-     1.1873,
+     0.6741,
      1
     ],
     [
-     "pXPM before",
-     1.2383,
-     0
-    ],
-    [
-     "DPM",
-     1.3788,
-     0
-    ],
-    [
      "XPM",
-     1.5778,
+     0.6767,
      0
     ],
     [
      "BPM",
-     1.9498,
+     0.6437,
+     0
+    ],
+    [
+     "DPM",
+     0.6229,
+     0
+    ],
+    [
+     "pXPM before",
+     0.6571,
      0
     ]
    ],
-   "n": "leave one season out · 2011-25"
+   "n": "9 season pairs · player RMSE on next season's XPM 1.29, before 1.31"
   },
   "viz": {
    "kind": "bars",
-   "t": "next-season team net · R²",
+   "t": "next season's team offense and defense · R²",
    "unit": "",
    "rows": [
     [
-     "pXPM",
-     0.6543
+     "pO-XPM",
+     0.6514,
+     1
     ],
     [
-     "BPM",
-     0.6438
+     "O-DPM",
+     0.6432,
+     0
     ],
     [
-     "XPM",
-     0.6399
+     "O-BPM",
+     0.6171,
+     0
     ],
     [
-     "DPM",
-     0.623
+     "pD-XPM",
+     0.4697,
+     1
     ],
     [
-     "pXPM before",
-     0.6193
+     "D-DPM",
+     0.3959,
+     0
+    ],
+    [
+     "D-BPM",
+     0.3769,
+     0
     ]
    ]
   },
@@ -843,61 +853,61 @@
      "LeBron James",
      "2009-10",
      "CLE",
-     9.8
+     10.4
     ],
     [
      "Nikola Jokić",
      "2023-24",
      "DEN",
-     9.6
+     9.9
     ],
     [
      "Stephen Curry",
      "2015-16",
      "GSW",
-     8.7
-    ],
-    [
-     "Giannis Antetokounmpo",
-     "2021-22",
-     "MIL",
-     8.3
+     9.0
     ],
     [
      "Shai Gilgeous-Alexander",
      "2025-26",
      "OKC",
-     8.0
+     8.7
     ],
     [
-     "Russell Westbrook",
-     "2016-17",
-     "OKC",
-     7.9
+     "Giannis Antetokounmpo",
+     "2019-20",
+     "MIL",
+     8.6
     ],
     [
      "Dwyane Wade",
      "2009-10",
      "MIA",
-     7.7
+     8.2
     ],
     [
      "Kevin Durant",
      "2013-14",
      "OKC",
-     7.7
+     8.2
     ],
     [
-     "Victor Wembanyama",
-     "2025-26",
-     "SAS",
-     7.6
+     "Russell Westbrook",
+     "2016-17",
+     "OKC",
+     8.1
     ],
     [
      "Kawhi Leonard",
      "2016-17",
      "SAS",
-     7.5
+     7.9
+    ],
+    [
+     "Victor Wembanyama",
+     "2025-26",
+     "SAS",
+     7.9
     ]
    ],
    "dec": 1,
@@ -5337,7 +5347,7 @@
    "tiles": [
     [
      "posted stakes",
-     "-10.5",
+     "-10.1",
      "before r"
     ],
     [
@@ -5351,7 +5361,7 @@
      "sd .25"
     ]
    ],
-   "n": "1,036 live picks over 39 game days"
+   "n": "1,042 live picks over 39 game days"
   },
   "viz": {
    "kind": "bars",
@@ -5376,7 +5386,7 @@
     ],
     [
      "NFL props",
-     0.004
+     0.289
     ],
     [
      "Tennis",
@@ -6898,7 +6908,7 @@
    "dec": 1,
    "sign": true
   },
-  "foot": "player r .780 · RMSE 2.32 · the descriptive counterpart is rXPM",
+  "foot": "pO-XPM .636 on team offense, O-BPM .525 · pD-XPM .584 on team defense, D-BPM .524 · player r .780",
   "x": 1
  },
  "OVR (overall)": {
@@ -6954,11 +6964,11 @@
      "best in the league"
     ],
     [
-     "92-96",
+     "91-96",
      "top five"
     ],
     [
-     "85-91",
+     "85-90",
      "all-star (top 24)"
     ],
     [
@@ -6966,11 +6976,11 @@
      "starter (top four on a team)"
     ],
     [
-     "76-79",
+     "77-79",
      "rotation"
     ],
     [
-     "20-75",
+     "20-76",
      "below replacement"
     ]
    ]
@@ -6982,14 +6992,14 @@
      "Victor Wembanyama",
      "NBA",
      "SAS",
-     97,
+     96,
      null,
      "/img/nba/sas.png",
      [
-      88,
-      83,
+      87,
+      82,
       81,
-      76
+      77
      ]
     ],
     [
@@ -9361,7 +9371,7 @@
    "tiles": [
     [
      "price rows",
-     "115,074",
+     "115,158",
      "a game a snapshot"
     ],
     [
@@ -9402,7 +9412,7 @@
      "CBB",
      "Polymarket US",
      "",
-     31619,
+     31642,
      "57% of its rows"
     ],
     [
@@ -9416,35 +9426,35 @@
      "CBB",
      "Novig",
      "",
-     22634,
+     22662,
      "41% of its rows"
     ],
     [
      "CFB",
      "Polymarket US",
      "",
-     14798,
+     14803,
      "38% of its rows"
     ],
     [
      "NFL",
      "Novig",
      "",
-     5611,
+     5612,
      "54% of its rows"
     ],
     [
      "NBA",
      "Polymarket US",
      "",
-     5254,
+     5264,
      "54% of its rows"
     ],
     [
      "NFL",
      "Polymarket US",
      "",
-     4846,
+     4857,
      "46% of its rows"
     ],
     [
@@ -9465,7 +9475,7 @@
      "NHL",
      "Polymarket US",
      "",
-     587,
+     593,
      "99% of its rows"
     ]
    ],
@@ -9630,7 +9640,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Nov 30 2026 01:17 UTC",
+   "t": "every feed at the last build · Nov 30 2026 01:30 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -9644,7 +9654,7 @@
     ],
     [
      "median age",
-     "0.1 h",
+     "0.3 h",
      "since its stamp"
     ]
    ]
@@ -9655,11 +9665,11 @@
    "bins": [
     [
      0,
-     92
+     87
     ],
     [
      6,
-     4
+     9
     ],
     [
      12,
@@ -9721,14 +9731,14 @@
      "board",
      "college basketball",
      "",
-     817,
+     818,
      "limit 8760 h"
     ],
     [
      "event fit",
      "Counter-Strike",
      "",
-     403,
+     404,
      "limit 768 h"
     ],
     [
@@ -9742,7 +9752,7 @@
      "refits",
      "model refits",
      "",
-     151,
+     152,
      "limit 216 h"
     ],
     [
@@ -9784,7 +9794,7 @@
      "board",
      "tennis prospects",
      "",
-     8,
+     9,
      "limit 336 h"
     ]
    ]
@@ -13667,37 +13677,37 @@
      "ATM at BAR",
      "SOC",
      "Wed 3:30p",
-     67.5
+     67.7
+    ],
+    [
+     "CAR at TB",
+     "NFL",
+     "Mon 8:15p",
+     67.6
     ],
     [
      "DEN at DET",
      "NBA",
      "Mon 7p",
-     64.7
+     65.9
     ],
     [
      "MTL at UTA",
      "NHL",
      "Mon 9:30p",
-     63.4
+     63.6
     ],
     [
      "LAL at HOU",
      "NBA",
      "Mon 7:30p",
-     62.4
+     61.1
     ],
     [
      "LAFC at STL",
      "SOC",
      "Wed 8p",
-     58.4
-    ],
-    [
-     "MAN at NEW",
-     "SOC",
-     "Wed 3:15p",
-     57.4
+     57.6
     ]
    ],
    "dec": 1
@@ -14370,18 +14380,18 @@
    "tiles": [
     [
      "picks",
-     "1,036",
+     "1,042",
      "39 game days"
     ],
     [
      "worth at close",
-     "+.03%",
-     "-1.1% to +1.2%"
+     "+.18%",
+     "-1.0% to +1.3%"
     ],
     [
      "t",
-     "0.06",
-     "beat the close 40%"
+     "0.32",
+     "beat the close 41%"
     ]
    ]
   },
@@ -14408,7 +14418,7 @@
     ],
     [
      "NFL props (paper)",
-     -1.9
+     -0.9
     ],
     [
      "Tennis (paper)",
@@ -14437,8 +14447,8 @@
      "NFL props all",
      "15 game days",
      "",
-     162,
-     "-1.9% · t -2.6"
+     168,
+     "-0.9% · t -0.8"
     ],
     [
      "Tennis all",
@@ -17638,8 +17648,8 @@
    "tiles": [
     [
      "shipped",
-     "197",
-     "of 479 tests"
+     "198",
+     "of 481 tests"
     ],
     [
      "part shipped",
@@ -17648,7 +17658,7 @@
     ],
     [
      "failed",
-     "96",
+     "97",
      ""
     ]
    ],
@@ -17669,7 +17679,7 @@
     ],
     [
      "NBA",
-     95
+     97
     ],
     [
      "NFL",
@@ -21946,7 +21956,7 @@
    "rows": [
     [
      "NBA MVP",
-     3.16,
+     3.18,
      1
     ],
     [
@@ -21984,11 +21994,11 @@
    "rows": [
     [
      "NBA MVP",
-     68
+     69
     ],
     [
      "value alone",
-     47,
+     46,
      0
     ],
     [
@@ -23206,7 +23216,7 @@
      1
     ]
    ],
-   "n": "NBA 692 · NHL 914 · CBB 2,592 · NFL 1,545 · soccer 5,193 held pairs"
+   "n": "NBA 597 · NHL 914 · CBB 2,592 · NFL 1,545 · soccer 5,193 held pairs"
   },
   "viz": {
    "kind": "bars",
@@ -23215,7 +23225,7 @@
    "rows": [
     [
      "NBA",
-     0.8083
+     0.74277
     ],
     [
      "NHL",
