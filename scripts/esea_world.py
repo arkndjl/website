@@ -13,9 +13,11 @@ Elo - ESEA rating) over the players whose pro lineup matches their ESEA five (es
   - levels: each region's Advanced / Main median team rating in the latest season, on the pro scale (pl + Valve's
     region offset, the same scale as data/cs2.json teams[].pl). cs2_players.tiers(): a ranked team below the Tier 3 cut
     is Tier 5 under NA's ESEA Advanced median, Tier 6 under NA ESEA Main's (EU's divisions rate above both).
-  - world rank = ARK Ranking equivalent (Noah Nov 23): 1 + teams in ARK's pool (ark_pool) above the five on ARK's sort
-    key. 1NT weekly: its share of the NA ESEA field that week placed on today's pool (so weeks compare), its NA ESEA rank
-    and tier; "raw" keeps the rank against that week's own VRS ladder (on today's offset).
+  - world rank (Noah Nov 30) = the five's place on one ladder of ARK's pool (ark_pool) and this season's ESEA fives of
+    every region: 1 + ARK teams above it on ARK's sort key + ESEA fives rated above it. "a" / now.ark keep the ARK
+    Ranking equivalent alone (Nov 23). 1NT weekly: point-in-time ratings, its share of that week's ESEA fives rated
+    above it read off today's field (so weeks compare), its NA ESEA rank and tier; "raw" is the rank against that
+    week's own VRS ladder.
 The file is written only when it passes check() (1NT placed, a full field, both regions linked); the run ends red
 when it does not, or when the region file is over STALE days old, so data-health.yml opens an issue.
 """
@@ -178,6 +180,19 @@ def main():
             return 4
         return 5 if "Main" in lv and s >= lv["Main"] else 6
 
+    # ESEA teams that are already on the ARK board under the same name are counted there, not twice
+    tname = {}
+    for x in E["matches"]:
+        for g in ("f1", "f2"):
+            if x[g].get("id"):
+                tname[x[g]["id"]] = x[g].get("name")
+    try:
+        import names
+        pool_names = {names.key(t["n"]) for t in json.loads((ROOT / "data" / "cs2.json").read_text())["teams"] if t.get("k") != "1nt" and not t.get("esea")}
+        dup = {tid for tid, n in tname.items() if n and len(names.key(n)) >= 3 and names.key(n) in pool_names and tid != ME}
+    except (OSError, ValueError, KeyError):
+        dup = set()
+
     def point(d, rts, tms):
         sn = snap_at(d)
         before = [m for m in mine if ts(m) < d and len(m["f1" if m["f1"]["id"] == ME else "f2"]["roster"]) >= 4]
@@ -196,7 +211,16 @@ def main():
                         latest[x[g]["id"]] = (x["div"], x[g]["roster"], x["season"])
         na = {tid: five(ros, rts, tms, "NA", dv, tid, se) for tid, (dv, ros, se) in latest.items()}
         na[ME] = s1
-        return {"d": d, "s": round(s1, 1), "ros": [x[1] for x in m[f]["roster"]], "vrs": 1 + sum(v > s1 for v in lad), "of": len(lad), "q": sum(v > s1 for k, v in na.items() if k != ME) / max(1, len(na) - 1), "field": sorted(na.values()),
+        # every region's fives that week (this season's teams over last season's), for the world ladder
+        wl = {}
+        for x in sorted(E["matches"], key=lambda m: (m["season"], m["at"])):
+            if x["season"] in (sea - 1, sea) and ts(x) < d:
+                for g in ("f1", "f2"):
+                    if x[g].get("id") and x[g]["id"] != "bye" and len(x[g]["roster"]) >= 4 and x[g]["id"] not in dup:
+                        wl[x[g]["id"]] = (x["region"], x["div"], x[g]["roster"], x["season"])
+        wf = sorted(five(ros, rts, tms, rg, dv, tid, se) for tid, (rg, dv, ros, se) in wl.items() if tid != ME)
+        return {"d": d, "s": round(s1, 1), "ros": [x[1] for x in m[f]["roster"]], "vrs": 1 + sum(v > s1 for v in lad), "of": len(lad), "q": sum(v > s1 for k, v in na.items() if k != ME) / max(1, len(na) - 1), "field": wf,
+                "qw": sum(v > s1 for v in wf) / max(1, len(wf)),
                 "na": 1 + sum(v > s1 for k, v in na.items() if k != ME), "naOf": len(na), "season": sea, "div": m["div"],
                 "tier": tier(s1)}
 
@@ -215,17 +239,21 @@ def main():
         promo = set(json.loads((ROOT / "data" / "esea_board_research.json").read_text()).get("promoted") or [])
     except (OSError, ValueError):
         promo = set()
-    board, tname = [], {}
-    for x in E["matches"]:
-        for g in ("f1", "f2"):
-            if x[g].get("id"):
-                tname[x[g]["id"]] = x[g].get("name")
+    board = []
+    # the world ladder (Noah, Nov 30): ARK's pool and this season's ESEA fives on one list. An ESEA five's rank is one
+    # more than the ARK teams above it on ARK's sort key plus the ESEA fives rated above it ("a" keeps the ARK Ranking
+    # equivalent alone, which is where scripts/cs2_model.py seats a five on the ARK board).
+    val = {tid: five(ros, rt, tm, rg, dv, tid, se) for tid, (rg, dv, ros, se) in latest.items()}
+    cur = sorted(v for tid, v in val.items() if latest[tid][3] == last and tid not in dup)
+
+    def world(s, own=0):   # own = 1 when the five itself is in `cur`
+        return 1 + sum(v > arkz(s) for v in lad1) + max(0, len(cur) - int(np.searchsorted(cur, s, side="right")) )
     for tid, (rg, dv, ros, se) in latest.items():
-        s = five(ros, rt, tm, rg, dv, tid, se)
-        teams[tid] = {"w": 1 + sum(v > arkz(s) for v in lad1), "t": tier(s, rg), "s": round(s, 1),
+        s = val[tid]
+        teams[tid] = {"w": world(s), "a": 1 + sum(v > arkz(s) for v in lad1), "t": tier(s, rg), "s": round(s, 1),
                       "n": tname.get(tid) or "", "rg": rg, "d": dv}
         if f"{rg} {dv}" in promo and tid != ME:
-            board.append({"w": teams[tid]["w"], "t": teams[tid]["t"], "s": teams[tid]["s"], "id": tid,
+            board.append({"w": teams[tid]["w"], "a": teams[tid]["a"], "t": teams[tid]["t"], "s": teams[tid]["s"], "id": tid,
                           "n": tname.get(tid) or tid, "rg": rg, "div": dv, "ros": [q[1] for q in ros]})
     pts = [x for x in (point(w, *keep[w]) for w in weeks) if x]
     now = point((today + dt.timedelta(days=1)).isoformat(), rt, tm)
@@ -235,20 +263,24 @@ def main():
     # (Valve's ranked field grew from ~225 to ~350 teams, mostly near ESEA's level, and the pro scale drifts against the
     # ESEA ratings). Each week keeps only 1NT's place in that week's NA ESEA field (share of teams rated above it, all
     # divisions, opponent-adjusted, point in time); that share is read off today's NA field and placed on today's ladder.
-    field = now["field"]
+    # World ladder by week (Nov 30): the week's ratings and field are point in time, and 1NT's share of every region's
+    # ESEA fives rated above it that week (qw) is read off today's field, so a season with more teams does not move it.
+    field = [v for v in cur]
+    total = len(lad1) + len(cur) + (0 if ME in latest and latest[ME][3] == last else 1)
 
     def on_today(q):
         if not field:
             return None
         i = min(len(field) - 1, max(0, int(round((1 - q) * (len(field) - 1)))))
-        return 1 + sum(v > arkz(field[i]) for v in lad1)
+        return world(field[i])
     for x in pts:
         x["raw"] = x["vrs"]
-        x["vrs"] = on_today(x["q"])
-        x["of"] = len(lad1)
-    now["raw"], now["vrs"], now["of"] = now["vrs"], 1 + sum(v > arkz(now["s"]) for v in lad1), len(lad1)
+        x["vrs"] = on_today(x["qw"])
+        x["of"] = total
+    now["raw"], now["ark"] = now["vrs"], 1 + sum(v > arkz(now["s"]) for v in lad1)
+    now["vrs"], now["of"], now["pool"], now["esea"] = teams[ME]["w"] if ME in teams else world(now["s"]), total, len(lad1), len(cur)
     for x in pts + [now]:
-        x["q"] = round(x["q"], 3)
+        x["q"], x["qw"] = round(x["q"], 3), round(x["qw"], 3)
         x.pop("field", None)
         if x is not now:
             x.pop("ros", None)
@@ -284,8 +316,8 @@ def check(res):
         bad.append("1NT not placed")
     elif not 1 <= now["vrs"] <= now["of"] + 1:
         bad.append(f"1NT's rank {now['vrs']} is outside the pool of {now['of']}")
-    if (now.get("of") or 0) < 150:
-        bad.append(f"ARK pool of {now.get('of')} teams (150 at least)")
+    if (now.get("pool") or 0) < 150:
+        bad.append(f"ARK pool of {now.get('pool')} teams (150 at least)")
     if len(res.get("teams") or {}) < 300:
         bad.append(f"{len(res.get('teams') or {})} ESEA teams placed (300 at least)")
     for rg, least in (("NA", 40), ("EU", 100)):
@@ -343,7 +375,7 @@ def selftest():
         m["at"] = 1_767_225_600 + (m["at"] - 1_700_000_000) // 100
     ver, loose = X.bridges(E, idx, spell)
     assert set(ver) == {"A0p0", "A0p1", "A0p2"} and "M0p0" in loose and "M0p0" not in ver, (ver, len(loose))
-    ok = {"now": {"vrs": 250, "of": 311}, "teams": {str(i): 1 for i in range(400)}, "link": {"NA": {"n": 150}, "EU": {"n": 500}},
+    ok = {"now": {"vrs": 250, "of": 311, "pool": 311}, "teams": {str(i): 1 for i in range(400)}, "link": {"NA": {"n": 150}, "EU": {"n": 500}},
           "levels": {"NA": {"Advanced": 100, "Main": -200}}, "weekly": [1]}
     assert check(ok) == []
     assert check(dict(ok, now={})) and check(dict(ok, teams={})) and check(dict(ok, link={"NA": {"n": 3}, "EU": {"n": 500}}))
