@@ -15,6 +15,7 @@ newest first (a series row first, then its maps, last map first), `form` = each 
 for the charts; `seasons` = season start times for the chart bands.
 """
 import json
+import re
 import os
 import sys
 import time
@@ -29,6 +30,16 @@ def load(name):
             return json.load(f)
     except (OSError, ValueError):
         return {}
+
+
+def short_ev(ev):
+    """'S53 NA Open9-10 West - Regular Season' -> 'regular season', a playoff stage -> 'playoffs', a cup keeps its name."""
+    ev = str(ev or '')
+    if re.search(r'playoff', ev, re.I) and not re.search(r'qualifier', ev, re.I):
+        return 'playoffs'
+    if re.search(r'regular season', ev, re.I):
+        return 'regular season'
+    return 'ESEA ' + ev if ev.startswith('League ') else ev
 
 
 def build(E):
@@ -62,7 +73,7 @@ def build(E):
                 q['mapMvps'] += 1
                 q['lastMap'] = m['at']
                 me = next((p for p in x.get('p') or [] if p[0] == x['mvp']), None)
-                log.append({'k': 'map', 'at': m['at'], 'i': i + 1, 'id': m.get('id'), 's': m.get('s'), 'ev': m.get('ev'),
+                log.append({'k': 'map', 'at': m['at'], 'i': i + 1, 'id': m.get('id'), 's': m.get('s'), 'ev': short_ev(m.get('ev')),
                             'po': bool(m.get('po')), 'bo': m.get('bo') or 1, 'opp': m.get('opp'), 'map': x.get('map'),
                             'rf': x['rf'], 'ra': x['ra'], 'name': x['mvp'],
                             'rwa': me[1] if me else None, 'rating': me[2] if me else None})
@@ -75,7 +86,7 @@ def build(E):
                 q['seriesMvps'] += 1
                 q['lastSeries'] = m['at']
                 w = sum(1 for x in played if x['rf'] > x['ra'])
-                log.append({'k': 'series', 'at': m['at'], 'i': 0, 'id': m.get('id'), 's': m.get('s'), 'ev': m.get('ev'),
+                log.append({'k': 'series', 'at': m['at'], 'i': 0, 'id': m.get('id'), 's': m.get('s'), 'ev': short_ev(m.get('ev')),
                             'po': bool(m.get('po')), 'bo': m.get('bo') or len(played), 'opp': m.get('opp'),
                             'map': None, 'rf': w, 'ra': len(played) - w, 'name': sm['name'],
                             'rwa': sm.get('rwa'), 'rating': sm.get('rating')})
