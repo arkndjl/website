@@ -3113,6 +3113,62 @@
     return fw;
   }
   // ---- 1NT box score: both teams' tables for one map ----
+  // ---- 1NT rank chart card (16:9): the world_rank.exe chart drawn again at the card's size, its two lines and its key ----
+  function paintSvg(g, svg, ox, oy, s, css) {   // the chart's svg is rects and text only: paint them as card pixels
+    function col(v) { return String(v || '').replace(/var\((--[\w-]+)\)/g, function (_, n) { return css.getPropertyValue(n).trim() || '#ffffff'; }); }
+    (function walk(n, fill) {
+      [].forEach.call(n.children, function (e) {
+        var t = e.tagName.toLowerCase();
+        if (e.getAttribute('visibility') === 'hidden' || t === 'title') return;
+        if (t === 'g') { walk(e, e.getAttribute('fill') || fill); return; }
+        var op = e.getAttribute('opacity'); g.globalAlpha = op == null ? 1 : +op;
+        if (t === 'rect') {
+          var f = e.getAttribute('fill') || fill; if (!f || f === 'transparent') { g.globalAlpha = 1; return; }
+          g.fillStyle = col(f); g.fillRect(ox + (+e.getAttribute('x')) * s, oy + (+e.getAttribute('y')) * s, (+e.getAttribute('width')) * s, (+e.getAttribute('height')) * s);
+        } else if (t === 'text') {
+          var size = (+e.getAttribute('font-size') || 11) * s, m = /fill:\s*([^;]+)/.exec(e.getAttribute('style') || ''), a = e.getAttribute('text-anchor');
+          g.font = size + 'px ' + FONT; g.fillStyle = m ? col(m[1]) : C.white;
+          var w = g.measureText(e.textContent).width, x = ox + (+e.getAttribute('x')) * s;
+          g.fillText(e.textContent, a === 'middle' ? x - w / 2 : a === 'end' ? x - w : x, oy + (+e.getAttribute('y')) * s - size * 0.36);
+        }
+        g.globalAlpha = 1;
+      });
+    })(svg, null);
+  }
+  async function buildEseaChart(win, btn) {
+    var box = win.querySelector('.wrk[data-wrk]'), K = window.__wrk; if (!box || !K) return null;
+    var D = JSON.parse(box.getAttribute('data-wrk')), css = getComputedStyle(box);
+    var F = await frame(2400, 1350, btn.getAttribute('data-gfx-title') || '1NT :: ARKRANK', btn.getAttribute('data-gfx-date'), SITE + '#esea');
+    var g = F.g, headH = 132, keyH = 96, S = 3;
+    function v(n) { return css.getPropertyValue(n).trim(); }
+    // the two lines: swatch, name, rank today, places gained since the first week
+    var P = D.p, a = P[0], z = P[P.length - 1], x = F.x + 8, cy = F.y + headH / 2 - 8;
+    [['w', 'WORLD', D.of, '--wrk-w'], ['n', 'NORTH AMERICA', D.naOf, '--wrk-n']].forEach(function (L) {
+      if (z[L[0]] == null || !L[2]) return;
+      g.fillStyle = v(L[3]); g.fillRect(x, cy - 6, 56, 12); x += 76;
+      g.font = '44px ' + FONT; g.fillStyle = C.lilac; g.fillText(L[1], x, cy + 6); x += g.measureText(L[1]).width + 24;
+      g.font = '92px ' + FONT; g.fillStyle = C.white; g.fillText('#' + z[L[0]], x, cy); x += g.measureText('#' + z[L[0]]).width + 20;
+      g.font = '44px ' + FONT; g.fillStyle = C.lilac; g.fillText('of ' + L[2], x, cy + 6); x += g.measureText('of ' + L[2]).width + 28;
+      var d = a[L[0]] - z[L[0]], ds = (d > 0 ? '+' : '') + d;
+      g.fillStyle = d >= 0 ? C.teal : C.down; g.fillText(ds, x, cy + 6); x += g.measureText(ds).width + 88;
+    });
+    // the chart, in a dark well
+    var cx = F.x, cyy = F.y + headH, cw = F.w, ch = F.h - headH - keyH;
+    g.fillStyle = v('--win-dark') || C.dark; g.fillRect(cx, cyy, cw, ch); bevel(g, cx, cyy, cw, ch, false);
+    var W = Math.floor((cw - 36) / S), H = Math.floor((ch - 24) / S), svg = K.draw(box, document.createElement('div'), W, H);
+    paintSvg(g, svg, cx + 18, cyy + 12, S, css);
+    // the key: every icon and mark on the chart, spread across the card
+    var items = [].map.call(box.querySelectorAll('.wrk__k li'), function (li) { return { ic: li.getAttribute('data-ic'), sq: li.getAttribute('data-sq'), t: li.textContent.trim().toUpperCase() }; });
+    g.font = '34px ' + FONT;
+    var u = 5, iw = 7 * u, tot = items.reduce(function (s2, it) { return s2 + iw + 14 + g.measureText(it.t).width; }, 0), gapK = Math.min(72, (F.w - tot) / (items.length - 1)), kx = F.x + (F.w - tot - gapK * (items.length - 1)) / 2, ky = F.y + F.h - keyH / 2 + 12;
+    items.forEach(function (it) {
+      if (it.ic) { g.fillStyle = it.ic === 'star' ? PLAT : v(K.COL[it.ic]); K.IC[it.ic].forEach(function (row, j) { for (var i = 0; i < 7; i++) if (row[i] === '1') g.fillRect(kx + i * u, ky - iw / 2 + j * u, u, u); }); }
+      else if (it.sq) { g.fillStyle = it.sq === 'w' ? v('--wrk-n') : v('--wrk-down'); g.fillRect(kx + 10, ky - 8, 16, 16); }
+      g.fillStyle = C.white; g.fillText(it.t, kx + iw + 14, ky + 2);
+      kx += iw + 14 + g.measureText(it.t).width + gapK;
+    });
+    return F.canvas;
+  }
   async function buildEseaBox(win, btn) {
     var box = btn.closest('.esea-m__box'); if (!box) return null;
     var tables = [].slice.call(box.querySelectorAll('table')); if (!tables.length) return null;
@@ -5927,7 +5983,7 @@
       if (mode === 'payroll') { var pc2 = await buildPayroll(win, btn); if (pc2) preview(pc2, 'arkboard-payroll-' + (pc2._name || 'team')); return; }
       if (mode === 'watch') { var wc = await buildWatch(win, btn); if (wc) preview(wc, 'arkboard-games-to-watch'); return; }
       var canvas = mode === 'term' ? await buildTerm(win, btn) : mode === 'pcard' ? await buildPCard(win, btn.closest('tr[class*="__detail"]').previousElementSibling) : mode === 'card' ? await buildCard(win, btn) : mode === 'team' ? await buildTeamCard(win, btn) : mode === 'class' ? await buildClassCard(win, btn) : mode === 'builder' ? await buildBuilder(win, btn) : mode === 'cbbplan' ? await buildCbbPlan(win, btn) : mode === 'coach' ? await buildCoach(win, btn) : mode === 'games' ? await buildGames(win, btn) : mode === 'game' ? await buildGame(win, btn) : mode === 'method' ? await buildMethod(win, btn) : mode === 'rank' ? await buildRank(win, btn) : mode === 'rq' ? await buildRQ(win, btn) : mode === 'bracket' ? await buildBracket(win, btn) : mode === 'pickem' ? await buildPickem(win, btn) : mode === 'perf' ? await buildPerf(win, btn) : mode === 'depth' ? await buildDepth(win, btn)
-        : mode === 'lz-social' ? await buildSocial(win, btn) : mode === 'esea-box' ? await buildEseaBox(win, btn) : mode === 'esea-season' ? await buildEseaSeason(win, btn)
+        : mode === 'lz-social' ? await buildSocial(win, btn) : mode === 'esea-box' ? await buildEseaBox(win, btn) : mode === 'esea-chart' ? await buildEseaChart(win, btn) : mode === 'esea-season' ? await buildEseaSeason(win, btn)
         : mode === 'esea-summary' ? await buildEseaSummary(win, btn)
         : mode === 'esea-bracket' ? await buildEseaBracket(win, btn)
         : mode === 'esea-fan' ? await buildFan(win, btn) : mode === 'esea-team' ? await buildTeam(win, btn) : await build(win, btn);
