@@ -153,3 +153,11 @@ and the same map cannot: the `ridge` weights are run as RWA's row values in the 
 - Worse at t >= 2: the team fit strips signal that belongs to the player. ARK Rating keeps its weights (the split by
   prior), `ridge` is logged as passed on the map and not shipped, and the split inside a five waits for round-level
   data (retest, Q3).
+
+## Amendment after round 2 (written before the read it names)
+
+Greedy took `unc` (kappa 100) and then `iters` 32 and stopped. The stack passed against the shipped RWA (held .6021
+to .5886, t -3.76, Main -3.10) and against `stab` alone (t -2.82). The split the script printed beside it: the rating
+with 32 passes and no match shrink is worse than `stab` (t 2.32), so the gain is `unc` and the 32 passes may cost.
+One more held read, declared: `stab` + `unc` at eight passes against the stack. The stack ships unless eight passes
+is better at t <= -2; then `stab` + `unc` ships and `iters` is logged as failed.
