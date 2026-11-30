@@ -60,9 +60,35 @@ export function archiveGames(arch) {
     const maps = (m.maps || []).filter(mp => mp.s1 != null && mp.s2 != null && mp.p1?.length && mp.p2?.length);
     if (!maps.length) continue;
     games.push({ id: m.id, at: m.at, season: m.season, dr: PELO_DIV[String(m.div).toLowerCase()] ?? 0, t1: m.f1?.id, t2: m.f2?.id,
-      maps: maps.map(mp => ({ a: mp.p1.map(x => x[0]), b: mp.p2.map(x => x[0]), s1: mp.s1, s2: mp.s2 })) });
+      maps: maps.map(mp => ({ a: mp.p1.map(x => x[0]), b: mp.p2.map(x => x[0]), s1: mp.s1, s2: mp.s2, map: mp.map ? String(mp.map).toLowerCase().replace(/^de_/, '') : null })) });
   }
   return games;
+}
+// League-only map splits (Noah, Nov 30 2026: nothing on 1NT reads pugs; scripts/research/esea_game_nov30/test_d.py): each
+// player's league win rate on a map against his league win rate, logit gap shrunk n / (n + K). Games before `at` (s).
+// -> Map(player id -> { map: { n, wr, dev } }); a player with under five league maps has none.
+export function leagueMapDevs(games, K = 50, at = Infinity) {
+  const tot = new Map(), by = new Map(), lg = p => Math.log(p / (1 - p));
+  for (const g of games) {
+    if (!(g.at < at)) continue;
+    for (const mp of g.maps) {
+      if (mp.s1 == null || mp.s2 == null || mp.s1 === mp.s2) continue;
+      for (const [ids, won] of [[mp.a, mp.s1 > mp.s2], [mp.b, mp.s2 > mp.s1]]) for (const q of ids) {
+        const t = tot.get(q) || [0, 0]; t[0]++; t[1] += won ? 1 : 0; tot.set(q, t);
+        if (!mp.map) continue;
+        if (!by.has(q)) by.set(q, {});
+        const x = (by.get(q)[mp.map] ||= [0, 0]); x[0]++; x[1] += won ? 1 : 0;
+      }
+    }
+  }
+  const out = new Map();
+  for (const [q, ms] of by) {
+    const t = tot.get(q); if (!t || t[0] < 5) continue;
+    const lr = Math.min(0.95, Math.max(0.05, t[1] / t[0])), o = {};
+    for (const [m, [n, w]] of Object.entries(ms)) o[m] = { n, wr: Math.round(w / n * 100), dev: (lg(Math.min(0.99, Math.max(0.01, w / n))) - lg(lr)) * n / (n + K) };
+    out.set(q, o);
+  }
+  return out;
 }
 // round-share player Elo played forward over games (sorted here); before(g, peek) runs ahead of each game's update
 export function replayElo(games, before = null) {

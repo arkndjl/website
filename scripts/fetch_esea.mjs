@@ -1443,7 +1443,10 @@ function fiveElo(ids, dr = null) {
   const ws = asW(ids), of = q => (P.r.has(q) ? P.r.get(q) : PELO.gap * (dr ?? P.dr) + PELO.muNew);
   return { elo: Math.round(wmean(ws, of)), exact: wmean(ws, of), each: Object.fromEntries(ws.map(([q, w]) => [q, { elo: Math.round(of(q)), maps: P.n.get(q) || 0, w }])) };
 }
-const PREVIEW_W = { elo: 0.80, rating: 0.20, map: 0, matchup: 0 };
+// The elo grade (form ARK over the last 100 maps, pugs included) left the win chance on Nov 30 2026 (Noah: nothing on 1NT reads
+// pugs): the forward log scored the line with FACEIT elo alone at .6075 against .6068 with the grade (t .46, 111 matches;
+// scripts/research/esea_game_nov30/test_d.py). It is still shown beside the fives.
+const PREVIEW_W = { elo: 1, rating: 0, map: 0, matchup: 0 };
 // RWA (round win % added per round, scripts/esea_rwa_research.py, Nov 3 2026): ARK 2 weights + outcome credit,
 // opponent-credited, division prior, career league maps; data/esea_rwa.json from the previous run's build step.
 // Held S58-S59 match log loss .5972 vs player Elo .6205 (t -6.0) and ARK Rating .6532 (t -12.9), 2/2 seasons; on
@@ -1903,7 +1906,7 @@ function simulate(N = 10000) {
 // of Advanced players are only as fresh as the archive, so those lines carry their own version tag.
 // Logging only: nothing here reaches the page.
 const LEAGUE_W = { a: RWA_W.a, b: RWA_W.b, elo: PREVIEW_W.elo, rating: PREVIEW_W.rating, star: 0.48, eloScale: ELO_SCALE };
-const LEAGUE_V = `pv3/rwa${RWA_W.a}-${RWA_W.b}/${FIVE_V}`;
+const LEAGUE_V = `pv4/rwa${RWA_W.a}-${RWA_W.b}/${FIVE_V}`;
 const LEAGUE_KNOWN = 0.6;   // share of a priced side's weight that must have an RWA rating
 const ADV = { calls: 80, stats: 30, elos: 4, listEvery: 55 * 60e3, findEvery: 6 * 3600e3, findV: 2 };
 async function advancedFeed() {
