@@ -1,5 +1,5 @@
 {
- "asof": "2026-11-30T01:12Z",
+ "asof": "2026-11-30T01:19Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -16,7 +16,7 @@
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 2,
+     "flags": 3,
      "rows": 16753
     }
    },
@@ -38,6 +38,24 @@
      "pos": "LB",
      "rotowire": "Auburn",
      "site": "Auburn"
+    },
+    {
+     "d": "2026-11-29",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Enters transfer portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-11-29",
+      "head": "Enters transfer portal",
+      "kind": "exit"
+     },
+     "pid": "51131",
+     "player": "Brodie Malone-Bradford",
+     "pos": "WR",
+     "rotowire": "New Mexico State",
+     "site": "New Mexico State"
     },
     {
      "d": "2026-11-04",
@@ -261,7 +279,7 @@
     },
     "static/data/nfl-fantasy.json": {
      "flags": 2,
-     "rows": 627
+     "rows": 626
     },
     "static/data/nfl-war.json": {
      "flags": 80,
@@ -4280,7 +4298,7 @@
    ],
    "joined": 0,
    "players": 2334,
-   "rows": 8185
+   "rows": 8184
   },
   "nhl": {
    "by_file": {

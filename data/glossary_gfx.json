@@ -774,75 +774,65 @@
   "f": [
    "(200 × role mean + Σ w MP × XPM)",
    "/ (200 + Σ w MP)  · w 1 / 0.35 / 0.1",
-   "+ aging to next season · defense reads D-XPM as shown"
+   "+ aging to next season"
   ],
   "test": {
-   "t": "next season's team net rating · R²",
-   "lo": false,
+   "t": "next-season XPM · RMSE",
+   "lo": true,
    "unit": "",
    "rows": [
     [
      "pXPM",
-     0.6741,
+     1.1873,
      1
     ],
     [
-     "XPM",
-     0.6767,
-     0
-    ],
-    [
-     "BPM",
-     0.6437,
+     "pXPM before",
+     1.2383,
      0
     ],
     [
      "DPM",
-     0.6229,
+     1.3788,
      0
     ],
     [
-     "pXPM before",
-     0.6571,
+     "XPM",
+     1.5778,
+     0
+    ],
+    [
+     "BPM",
+     1.9498,
      0
     ]
    ],
-   "n": "9 season pairs · player RMSE on next season's XPM 1.29, before 1.31"
+   "n": "leave one season out · 2011-25"
   },
   "viz": {
    "kind": "bars",
-   "t": "next season's team offense and defense · R²",
+   "t": "next-season team net · R²",
    "unit": "",
    "rows": [
     [
-     "pO-XPM",
-     0.6514,
-     1
+     "pXPM",
+     0.6543
     ],
     [
-     "O-DPM",
-     0.6432,
-     0
+     "BPM",
+     0.6438
     ],
     [
-     "O-BPM",
-     0.6171,
-     0
+     "XPM",
+     0.6399
     ],
     [
-     "pD-XPM",
-     0.4697,
-     1
+     "DPM",
+     0.623
     ],
     [
-     "D-DPM",
-     0.3959,
-     0
-    ],
-    [
-     "D-BPM",
-     0.3769,
-     0
+     "pXPM before",
+     0.6193
     ]
    ]
   },
@@ -853,61 +843,61 @@
      "LeBron James",
      "2009-10",
      "CLE",
-     10.4
+     9.8
     ],
     [
      "Nikola Jokić",
      "2023-24",
      "DEN",
-     9.9
+     9.6
     ],
     [
      "Stephen Curry",
      "2015-16",
      "GSW",
-     9.0
+     8.7
+    ],
+    [
+     "Giannis Antetokounmpo",
+     "2021-22",
+     "MIL",
+     8.3
     ],
     [
      "Shai Gilgeous-Alexander",
      "2025-26",
      "OKC",
-     8.7
-    ],
-    [
-     "Giannis Antetokounmpo",
-     "2019-20",
-     "MIL",
-     8.6
-    ],
-    [
-     "Dwyane Wade",
-     "2009-10",
-     "MIA",
-     8.2
-    ],
-    [
-     "Kevin Durant",
-     "2013-14",
-     "OKC",
-     8.2
+     8.0
     ],
     [
      "Russell Westbrook",
      "2016-17",
      "OKC",
-     8.1
+     7.9
     ],
     [
-     "Kawhi Leonard",
-     "2016-17",
-     "SAS",
-     7.9
+     "Dwyane Wade",
+     "2009-10",
+     "MIA",
+     7.7
+    ],
+    [
+     "Kevin Durant",
+     "2013-14",
+     "OKC",
+     7.7
     ],
     [
      "Victor Wembanyama",
      "2025-26",
      "SAS",
-     7.9
+     7.6
+    ],
+    [
+     "Kawhi Leonard",
+     "2016-17",
+     "SAS",
+     7.5
     ]
    ],
    "dec": 1,
@@ -6908,7 +6898,7 @@
    "dec": 1,
    "sign": true
   },
-  "foot": "pO-XPM .636 on team offense, O-BPM .525 · pD-XPM .584 on team defense, D-BPM .524 · player r .780",
+  "foot": "player r .780 · RMSE 2.32 · the descriptive counterpart is rXPM",
   "x": 1
  },
  "OVR (overall)": {
@@ -6964,11 +6954,11 @@
      "best in the league"
     ],
     [
-     "91-96",
+     "92-96",
      "top five"
     ],
     [
-     "85-90",
+     "85-91",
      "all-star (top 24)"
     ],
     [
@@ -6976,11 +6966,11 @@
      "starter (top four on a team)"
     ],
     [
-     "77-79",
+     "76-79",
      "rotation"
     ],
     [
-     "20-76",
+     "20-75",
      "below replacement"
     ]
    ]
@@ -6992,14 +6982,14 @@
      "Victor Wembanyama",
      "NBA",
      "SAS",
-     96,
+     97,
      null,
      "/img/nba/sas.png",
      [
-      87,
-      82,
+      88,
+      83,
       81,
-      77
+      76
      ]
     ],
     [
@@ -21956,7 +21946,7 @@
    "rows": [
     [
      "NBA MVP",
-     3.18,
+     3.16,
      1
     ],
     [
@@ -21994,11 +21984,11 @@
    "rows": [
     [
      "NBA MVP",
-     69
+     68
     ],
     [
      "value alone",
-     46,
+     47,
      0
     ],
     [
@@ -23216,7 +23206,7 @@
      1
     ]
    ],
-   "n": "NBA 597 · NHL 914 · CBB 2,592 · NFL 1,545 · soccer 5,193 held pairs"
+   "n": "NBA 692 · NHL 914 · CBB 2,592 · NFL 1,545 · soccer 5,193 held pairs"
   },
   "viz": {
    "kind": "bars",
@@ -23225,7 +23215,7 @@
    "rows": [
     [
      "NBA",
-     0.74277
+     0.8083
     ],
     [
      "NHL",
