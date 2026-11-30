@@ -337,8 +337,34 @@ def cbb_season(h, f, i=1):
     return d, s
 
 
+def cbb_sides(h):
+    """college O-XPM / D-XPM against Barttorvik's BPM and game BPM halves (scripts/cbb_side_research.py)"""
+    R = h.J('data/cbb_side_research.json'); k = R['ship']['k']
+    d, s = cbb_season(h, 'static/data/cbb/war.json')
+    q = [p for p in s['rows'] if (p.get('mp') or 0) >= (s.get('qual') or 0) and p.get('oxpm') is not None and p.get('dxpm') is not None]
+    out = {}
+    for sd_k, word, what, key in (('o', 'offense', 'adds on offense', 'oxpm'), ('d', 'defense', 'saves on defense', 'dxpm')):
+        X = sd_k.upper(); M = R['ship'][sd_k]; top = sorted(q, key=lambda p: -p[key])[:10]
+        out[f'{X}-XPM (CBB)'] = {
+            'ab': f'{X}-XPM',
+            'stands': f"{'offensive' if sd_k == 'o' else 'defensive'} XPM · CBB",
+            'what': f'The points a college player {what} per 100 possessions over an average D-I player, as played.',
+            'use': f"The {word} column on the CBB stats and leaders tables. O-XPM and D-XPM add up to XPM.",
+            'f': [f'{X}-XPM = {X}-BPM + team mean of ({X}-GBPM − {X}-BPM)', f'then {k} minutes of the low-minute mean on every row'],
+            'test': {'t': f"next season's team adjusted {word} · R²", 'lo': False, 'unit': '',
+                     'rows': [[f'{X}-XPM', M['XPM']['team'], 1], [f'{X}-BPM', M['BPM']['team'], 0], [f'{X}-GBPM', M['GBPM']['team'], 0], ['before the shrink', M['XPM before']['team'], 0]],
+                     'n': f"18 season pairs · ahead of {X}-BPM in {M['BPM']['pairsBetter']} · {X}-BPM shrunk the same {f3(M['BPM shrunk']['team'])}"},
+            'viz': {'kind': 'bars', 't': f"team {word} now, R² · public halves next, r", 'unit': '',
+                    'rows': [[f'{X}-{n_} · this season', M[m]['describe'], w] for n_, m, w in (('XPM', 'XPM', 1), ('BPM', 'BPM', 0), ('GBPM', 'GBPM', 0))] +
+                            [[f'{X}-{n_} · next season', M[m]['avg'], w] for n_, m, w in (('XPM', 'XPM', 1), ('BPM', 'BPM', 0), ('GBPM', 'GBPM', 0))]},
+            'top': {'t': f"highest {X}-XPM · {s.get('qual')}+ minutes · {s['l']}", 'rows': [[p['n'], p['pos'], p['tm'], p[key], f"XPM {sg(p['xpm'])}", p.get('lo')] for p in top], 'dec': 1, 'sign': True},
+            'foot': f"sd {sd([p[key] for p in q]):.2f} among qualified players · VORX reads the unshrunk number",
+        }
+    return out
+
+
 def rxpm(h):
-    R = h.J('data/cbb_xpm_research.json')['rxpm3']; T = R['team']
+    R = h.J('data/cbb_xpm_research.json')['rxpm3']; T = R['team']; N = h.J('data/cbb_side_research.json')['ship']['net']
     d, s = cbb_season(h, 'static/data/cbb/war.json')
     q = [p for p in s['rows'] if (p.get('mp') or 0) >= (s.get('qual') or 0) and p.get('xpm') is not None]
     top = sorted(q, key=lambda p: -p['xpm'])[:10]
@@ -347,14 +373,14 @@ def rxpm(h):
         'stands': 'Cross Plus-Minus · CBB',
         'what': "A college season's points per 100 over an average D-I player, labelled XPM on the site.",
         'use': 'Every CBB board and stats table, VORX, Stat+ and award conviction. pXPM is the projection.',
-        'f': ['rXPM = BPM + team mean of (GBPM − BPM)', 'each side · team totals from game BPM', 'gaps between teammates from season BPM'],
+        'f': ['rXPM = BPM + team mean of (GBPM − BPM)', 'each side · team totals from game BPM', 'gaps between teammates from season BPM', '100 minutes of the low-minute mean on every row'],
         'test': {'t': 'team totals vs wins above bubble a game · R²', 'lo': False, 'unit': '',
                  'rows': [['rXPM', T['wab_g']['h'], 1], ['BPM', T['wab_g']['bpm'], 0], ['rXPM · win%', T['wp']['h'], 1], ['BPM · win%', T['wp']['bpm'], 0]],
                  'n': f"2007-08 to 2025-26 · t = {T['wab_g']['vsBPM']['t']} · {T['wab_g']['vsBPM']['seasonsBetter']}/19 seasons · r with BPM {f3(R['rBPM'])}"},
         'viz': {'kind': 'dist', 't': f"{s.get('qual')}+ minutes · {s['l']} · sd {sd([p['xpm'] for p in q]):.2f}", 'unit': '', 'bins': h.hist([p['xpm'] for p in q], -8, 12, 1), 'mark': 0,
                 'marks': [[0, 'avg D-I']]},
         'top': {'t': f"highest XPM · {s.get('qual')}+ minutes · {s['l']}", 'rows': [[p['n'], p['pos'], p['tm'], p['xpm'], f"{sg(p['oxpm'])} / {sg(p['dxpm'])}", p.get('lo')] for p in top], 'dec': 1, 'sign': True},
-        'foot': f"who sat out, against GBPM: rotation t = {R['sat']['A']['t']}, starters t = {R['sat']['R1']['t']} · next season team R² {f3(R['next']['h']['teamR2'])}, BPM {f3(R['next']['bpm']['teamR2'])}",
+        'foot': f"who sat out, against GBPM: rotation t = {R['sat']['A']['t']}, starters t = {R['sat']['R1']['t']} · next season team R² {f3(N['XPM']['team'])}, BPM {f3(N['BPM']['team'])}, GBPM {f3(N['GBPM']['team'])}",
     }}
 
 
@@ -495,7 +521,7 @@ def peak(h):
 
 def cards(h):
     out = {}
-    for fn in (sides, axpm, proj3y, proj, matchups, contract, xaav, payroll, surplus, builder, xxpm, rxpm, pxpm, vorx, statplus, gamescore, standouts, returning, peak):
+    for fn in (sides, axpm, proj3y, proj, matchups, contract, xaav, payroll, surplus, builder, xxpm, cbb_sides, rxpm, pxpm, vorx, statplus, gamescore, standouts, returning, peak):
         try:
             out.update(fn(h))
         except Exception as e:   # one odd file skips its card, not the run

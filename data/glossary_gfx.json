@@ -6407,7 +6407,8 @@
   "f": [
    "rXPM = BPM + team mean of (GBPM − BPM)",
    "each side · team totals from game BPM",
-   "gaps between teammates from season BPM"
+   "gaps between teammates from season BPM",
+   "100 minutes of the low-minute mean on every row"
   ],
   "test": {
    "t": "team totals vs wins above bubble a game · R²",
@@ -6618,7 +6619,7 @@
    "dec": 1,
    "sign": true
   },
-  "foot": "who sat out, against GBPM: rotation t = 3.03, starters t = 4.85 · next season team R² .624, BPM .642",
+  "foot": "who sat out, against GBPM: rotation t = 3.03, starters t = 4.85 · next season team R² .659, BPM .647, GBPM .614",
   "x": 1
  },
  "pXPM (CBB)": {
@@ -9610,7 +9611,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Nov 29 2026 23:37 UTC",
+   "t": "every feed at the last build · Nov 30 2026 00:24 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -9624,7 +9625,7 @@
     ],
     [
      "median age",
-     "0.6 h",
+     "1.4 h",
      "since its stamp"
     ]
    ]
@@ -9635,15 +9636,15 @@
    "bins": [
     [
      0,
-     89
+     84
     ],
     [
      6,
-     7
+     11
     ],
     [
      12,
-     0
+     1
     ],
     [
      18,
@@ -9736,7 +9737,7 @@
      "wave",
      "WAVE",
      "",
-     21,
+     22,
      "limit 192 h"
     ],
     [
@@ -9764,7 +9765,7 @@
      "paper book",
      "predictions",
      "",
-     8,
+     9,
      "limit 36 h"
     ]
    ]
@@ -33097,6 +33098,334 @@
    "dec": 1,
    "sign": true
   },
+  "x": 1
+ },
+ "O-XPM (CBB)": {
+  "ab": "O-XPM",
+  "stands": "offensive XPM · CBB",
+  "what": "The points a college player adds on offense per 100 possessions over an average D-I player, as played.",
+  "use": "The offense column on the CBB stats and leaders tables. O-XPM and D-XPM add up to XPM.",
+  "f": [
+   "O-XPM = O-BPM + team mean of (O-GBPM − O-BPM)",
+   "then 100 minutes of the low-minute mean on every row"
+  ],
+  "test": {
+   "t": "next season's team adjusted offense · R²",
+   "lo": false,
+   "unit": "",
+   "rows": [
+    [
+     "O-XPM",
+     0.5466,
+     1
+    ],
+    [
+     "O-BPM",
+     0.5373,
+     0
+    ],
+    [
+     "O-GBPM",
+     0.4871,
+     0
+    ],
+    [
+     "before the shrink",
+     0.5162,
+     0
+    ]
+   ],
+   "n": "18 season pairs · ahead of O-BPM in 14 · O-BPM shrunk the same .565"
+  },
+  "viz": {
+   "kind": "bars",
+   "t": "team offense now, R² · public halves next, r",
+   "unit": "",
+   "rows": [
+    [
+     "O-XPM · this season",
+     0.9898,
+     1
+    ],
+    [
+     "O-BPM · this season",
+     0.9996,
+     0
+    ],
+    [
+     "O-GBPM · this season",
+     0.9934,
+     0
+    ],
+    [
+     "O-XPM · next season",
+     0.647,
+     1
+    ],
+    [
+     "O-BPM · next season",
+     0.5986,
+     0
+    ],
+    [
+     "O-GBPM · next season",
+     0.5883,
+     0
+    ]
+   ]
+  },
+  "top": {
+   "t": "highest O-XPM · 496+ minutes · 2025-26",
+   "rows": [
+    [
+     "Cameron Boozer",
+     "F",
+     "Duke",
+     9.7,
+     "XPM +15.4",
+     "/img/cfb/logos/150.png"
+    ],
+    [
+     "Yaxel Lendeborg",
+     "F",
+     "Michigan",
+     8.5,
+     "XPM +14.7",
+     "/img/cfb/logos/130.png"
+    ],
+    [
+     "Bruce Thornton",
+     "G",
+     "Ohio State",
+     8.1,
+     "XPM +10.2",
+     "/img/cfb/logos/194.png"
+    ],
+    [
+     "Allen Graves",
+     "F",
+     "Santa Clara",
+     8.0,
+     "XPM +13.5",
+     "/img/cfb/logos/2541.png"
+    ],
+    [
+     "Keaton Wagler",
+     "G",
+     "Illinois",
+     8.0,
+     "XPM +10.4",
+     "/img/cfb/logos/356.png"
+    ],
+    [
+     "Oscar Cluff",
+     "C",
+     "Purdue",
+     7.7,
+     "XPM +12.4",
+     "/img/cfb/logos/2509.png"
+    ],
+    [
+     "Labaron Philon",
+     "G",
+     "Alabama",
+     7.5,
+     "XPM +7.6",
+     "/img/cfb/logos/333.png"
+    ],
+    [
+     "Richie Saunders",
+     "G",
+     "BYU",
+     7.4,
+     "XPM +8.9",
+     "/img/cfb/logos/252.png"
+    ],
+    [
+     "Jeremy Fears Jr.",
+     "G",
+     "Michigan State",
+     7.2,
+     "XPM +7.7",
+     "/img/cfb/logos/127.png"
+    ],
+    [
+     "Darius Acuff Jr.",
+     "G",
+     "Arkansas",
+     7.2,
+     "XPM +6.0",
+     "/img/cfb/logos/8.png"
+    ]
+   ],
+   "dec": 1,
+   "sign": true
+  },
+  "foot": "sd 2.31 among qualified players · VORX reads the unshrunk number",
+  "x": 1
+ },
+ "D-XPM (CBB)": {
+  "ab": "D-XPM",
+  "stands": "defensive XPM · CBB",
+  "what": "The points a college player saves on defense per 100 possessions over an average D-I player, as played.",
+  "use": "The defense column on the CBB stats and leaders tables. O-XPM and D-XPM add up to XPM.",
+  "f": [
+   "D-XPM = D-BPM + team mean of (D-GBPM − D-BPM)",
+   "then 100 minutes of the low-minute mean on every row"
+  ],
+  "test": {
+   "t": "next season's team adjusted defense · R²",
+   "lo": false,
+   "unit": "",
+   "rows": [
+    [
+     "D-XPM",
+     0.553,
+     1
+    ],
+    [
+     "D-BPM",
+     0.5225,
+     0
+    ],
+    [
+     "D-GBPM",
+     0.5269,
+     0
+    ],
+    [
+     "before the shrink",
+     0.5209,
+     0
+    ]
+   ],
+   "n": "18 season pairs · ahead of D-BPM in 18 · D-BPM shrunk the same .551"
+  },
+  "viz": {
+   "kind": "bars",
+   "t": "team defense now, R² · public halves next, r",
+   "unit": "",
+   "rows": [
+    [
+     "D-XPM · this season",
+     0.9869,
+     1
+    ],
+    [
+     "D-BPM · this season",
+     0.9999,
+     0
+    ],
+    [
+     "D-GBPM · this season",
+     0.9905,
+     0
+    ],
+    [
+     "D-XPM · next season",
+     0.7156,
+     1
+    ],
+    [
+     "D-BPM · next season",
+     0.6739,
+     0
+    ],
+    [
+     "D-GBPM · next season",
+     0.6373,
+     0
+    ]
+   ]
+  },
+  "top": {
+   "t": "highest D-XPM · 496+ minutes · 2025-26",
+   "rows": [
+    [
+     "Ugonna Onyenso",
+     "C",
+     "Virginia",
+     11.3,
+     "XPM +13.3",
+     "/img/cfb/logos/258.png"
+    ],
+    [
+     "Aday Mara",
+     "C",
+     "Michigan",
+     10.1,
+     "XPM +13.8",
+     "/img/cfb/logos/130.png"
+    ],
+    [
+     "Najai Hines",
+     "C",
+     "Seton Hall",
+     9.4,
+     "XPM +10.6",
+     "/img/cfb/logos/2550.png"
+    ],
+    [
+     "Joseph Tugler",
+     "F",
+     "Houston",
+     9.3,
+     "XPM +12.8",
+     "/img/cfb/logos/248.png"
+    ],
+    [
+     "Maliq Brown",
+     "F",
+     "Duke",
+     9.2,
+     "XPM +13.2",
+     "/img/cfb/logos/150.png"
+    ],
+    [
+     "Jerald Colonel",
+     "F",
+     "Stephen F. Austin",
+     8.3,
+     "XPM +7.9",
+     "/img/cfb/logos/2617.png"
+    ],
+    [
+     "Tarris Reed Jr.",
+     "C",
+     "UConn",
+     7.9,
+     "XPM +12.2",
+     "/img/cfb/logos/41.png"
+    ],
+    [
+     "Flory Bidunga",
+     "F",
+     "Kansas",
+     7.7,
+     "XPM +11.0",
+     "/img/cfb/logos/2305.png"
+    ],
+    [
+     "Will Heimbrodt",
+     "F",
+     "Seattle U",
+     7.5,
+     "XPM +3.4",
+     "/img/cfb/logos/2547.png"
+    ],
+    [
+     "Zvonimir Ivisic",
+     "F",
+     "Illinois",
+     7.5,
+     "XPM +9.6",
+     "/img/cfb/logos/356.png"
+    ]
+   ],
+   "dec": 1,
+   "sign": true
+  },
+  "foot": "sd 2.28 among qualified players · VORX reads the unshrunk number",
   "x": 1
  },
  "Standouts (CBB)": {

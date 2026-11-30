@@ -28,6 +28,7 @@ rXPM (descriptive, season only; rxpm_lines): BPM's split between teammates on GB
 scripts/research/cbb_xpm_nov26/rxpm10.py: against GBPM the who-sat-out test is better in all three designs (t 3.0, 4.9, 1.9)
 and next-season team R2 .611 -> .624 (12/14) on identical team totals; against BPM schedule-adjusted wins (WAB a game) R2
 .880 -> .888 and win% .652 -> .676 (19/19 seasons each) on an identical split.
+The board's rows then carry STAB_K minutes of the low-minute mean on each side (rxpm_stab, Nov 30 2026; scripts/cbb_side_research.py).
 
     python3 scripts/cbb_xpm.py --fit      # data/cbb_xpm_fit.json from the 2008-09 ... 2025-26 pairs (no 2026-27 outcome)
     python3 scripts/cbb_xpm.py --fit2     # adds beta2 (the board form) to that file; the core beta is left as it is
@@ -324,6 +325,26 @@ def rxpm_lines(lines, team=lambda l: l.get('team'), m=mins, shift=None):
         if l.get('obpm') is None or l.get('dbpm') is None: continue
         o, d = sh.get(team(l), (0.0, 0.0)); l['oxpm'] = l['obpm'] + o; l['dxpm'] = l['dbpm'] + d; l['xpm'] = l['oxpm'] + l['dxpm']
     return lines
+
+
+STAB_K = 100                                     # minutes of the low-minute mean every rXPM row carries (rxpm_stab())
+
+
+def rxpm_stab(pairs, k=None):
+    """pairs = [(line, minutes)] of one season, after rxpm_lines. A 40-minute BPM can read +/-20, so each side of rXPM is
+    shrunk toward the mean of the lines under 200 minutes by STAB_K minutes (a 1,000-minute regular moves a tenth of the
+    way, a 60-minute line most of it). The unshrunk values stay in xpm0 / oxpm0 / dxpm0 (VORX has its own shrink and reads
+    those). scripts/cbb_side_research.py (Nov 30 2026): next-season team offense R2 .516 -> .547 and defense .521 -> .553,
+    18 of 18 pairs each, picked on the other pairs."""
+    k = STAB_K if k is None else k
+    low = [l for l, m in pairs if m and m < 200 and l.get('oxpm') is not None and l.get('dxpm') is not None and 'xpm0' not in l]
+    if len(low) < 20: return pairs
+    mo = sum(l['oxpm'] for l in low) / len(low); md = sum(l['dxpm'] for l in low) / len(low)
+    for l, m in pairs:
+        if not m or l.get('oxpm') is None or l.get('dxpm') is None or 'xpm0' in l: continue
+        l['xpm0'], l['oxpm0'], l['dxpm0'] = l['xpm'], l['oxpm'], l['dxpm']
+        l['oxpm'] = (m * l['oxpm'] + k * mo) / (m + k); l['dxpm'] = (m * l['dxpm'] + k * md) / (m + k); l['xpm'] = l['oxpm'] + l['dxpm']
+    return pairs
 
 
 if __name__ == '__main__':

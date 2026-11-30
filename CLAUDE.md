@@ -205,7 +205,9 @@
   `scripts/gfx_terms/value_bk.py`), reported as it comes out. Where ours trails, it is worked on until it leads, and where it
   leads, the margin is worked on; every change still ships only through its held-out gate. NBA XPM: a row with no DPM line and
   under 500 minutes is BPM shrunk toward the low-minute mean by 250 minutes (`nodpm()` in nba_xpm.py; team net R2 .640 to .663);
-  a weight by side failed (retest `xpm_side_weights`).
+  a weight by side failed (retest `xpm_side_weights`). CBB XPM (`scripts/cbb_side_research.py` -> `data/cbb_side_research.json`): every board row carries 100
+  minutes of the low-minute mean a side (`rxpm_stab` in cbb_xpm.py; next-season team offense R2 .516 to .547, defense .521 to .553);
+  VORX and the fitted models read the unshrunk number (`xpm0`, cbb_xpm_hist.py untouched).
 - Glossary GFX cards (Noah, Nov 29: every metric and term has an entry and a card with a chart): every term window has a GFX
   card button (`assets/js/gfx.js` buildTerm, link `arkndjl.net/process#g-<term>`). `data/glossary_gfx.json` is written by
   `scripts/glossary_gfx.py` (rerun after a season file or refit; it prints any term with no explainer, which should be none):
