@@ -1,0 +1,34 @@
+{{- /* A private tab panel (Noah, Nov 30): {{< privtab tab="road to pro" >}}…{{< /privtab >}} inside {{< wintabs priv="road to pro" >}}.
+       Built like lazytab.html, but the windows go to /priv/<page>-<tab>.<hash>.txt, which the Worker (worker/site.js) serves only
+       with Noah's key (the catalogue rating key, ?rate= once a browser, same SHA-256 as /api/fits). The tab button is hidden and the
+       panel empty until this page checks the key; without it nothing of the tab is in the page, the search index or the sitemap. */ -}}
+{{- $re := `(?s)<script\b.*?</script>` -}}
+{{- $tab := .Get "tab" -}}
+{{- $f := resources.FromString (printf "priv/%s-%s.txt" (path.Base .Page.RelPermalink | urlize) (urlize $tab)) (replaceRE $re "" .Inner) | fingerprint -}}
+<div class="lazytab" data-tab="{{ $tab }}" data-priv="{{ $f.RelPermalink }}"><p class="cfb__dim lazytab__msg">loading…</p></div>
+{{- if not (.Page.Store.Get "privtab-js") }}{{ .Page.Store.Set "privtab-js" true }}
+<script>
+(function () {
+  var key = '';
+  try {
+    var q = new URLSearchParams(location.search).get('rate');
+    if (q) { localStorage.setItem('of-rate', q); history.replaceState(null, '', location.pathname + location.hash); }
+    key = q || localStorage.getItem('of-rate') || '';
+  } catch (e) {}
+  if (!key || !(window.crypto && crypto.subtle)) return;
+  function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  crypto.subtle.digest('SHA-256', new TextEncoder().encode(key)).then(function (b) {
+    if (Array.from(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('') !== 'cae24fd5e1fb1d9d23be3e0fee7f400a75bbbfb7f0e4029f4b922a84d58e3795') return;
+    function open() {
+      document.querySelectorAll('[data-priv]').forEach(function (p) {
+        var name = p.getAttribute('data-tab'), g = p.closest('[data-wintabs]'); if (!g) return;
+        p.setAttribute('data-lazy', p.getAttribute('data-priv') + '?k=' + encodeURIComponent(key)); p.removeAttribute('data-priv');
+        g.querySelectorAll('[data-wintab]').forEach(function (t) { if (t.getAttribute('data-wintab') === name) { t.hidden = false; t.removeAttribute('data-privtab'); } });
+        if (slug(location.hash.slice(1).split(':')[0]) === slug(name) && g.__show) g.__show(name);
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(open, 0); }); else open();
+  }).catch(function () {});
+})();
+</script>
+{{- end }}
