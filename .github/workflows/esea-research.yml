@@ -2,6 +2,8 @@
 # committed to research/esea_matches.json.gz on the branch it runs on. Run by hand from the Actions tab.
 # Weekly (Mondays): every region's results again (scripts/esea_regions_fetch.mjs), then scripts/esea_world.py ->
 # data/esea_world.json (CS2 Tier 5/6 levels, 1NT's world rank by week, every ESEA team's world rank).
+# A missed week is caught twice: esea.yml starts this workflow when data/esea_world.json is over eight days old, and
+# data/freshness.json lists the file under "esea" (stale past nine days, scripts/data_health.py opens the issue).
 name: esea research
 
 on:
@@ -20,6 +22,9 @@ on:
         default: "0"
       probe:
         description: "1 = print what the FACEIT API returns for discovery, fetch nothing"
+        default: "0"
+      world:
+        description: "1 = rebuild the world ranks from the region file on main, fetch nothing (scripts/esea_world.py)"
         default: "0"
 
 permissions:
@@ -43,7 +48,7 @@ jobs:
           path: scripts/.cache/cs
           key: cs2-vrs-v1
       - name: Fetch
-        if: github.event_name == 'workflow_dispatch' && inputs.regions != '1' && inputs.backfill != '1' && inputs.early != '1'
+        if: github.event_name == 'workflow_dispatch' && inputs.regions != '1' && inputs.backfill != '1' && inputs.early != '1' && inputs.world != '1'
         run: node scripts/esea_research_fetch.mjs
         env:
           FACEIT_API_KEY: ${{ secrets.FACEIT_API_KEY }}
@@ -84,8 +89,18 @@ jobs:
       - name: ESEA board test
         if: github.event_name == 'schedule' || (inputs.regions == '1' && inputs.probe != '1')
         run: python3 scripts/esea_board_research.py || echo "board test failed; keeping the committed result"
+      # ARKRANK world (scripts/esea_world.py). It writes data/esea_world.json only when the result passes its own
+      # check and ends red otherwise (or when the region file is over nine days old). A red step here does not stop
+      # the steps below or the commit: the last step turns the run red, so data-health.yml opens the issue.
+      - name: World ranks self-test
+        id: worldtest
+        if: github.event_name == 'schedule' || inputs.world == '1' || (inputs.regions == '1' && inputs.probe != '1')
+        continue-on-error: true
+        run: python3 scripts/esea_world.py --test
       - name: World ranks and ESEA tiers
-        if: github.event_name == 'schedule' || (inputs.regions == '1' && inputs.probe != '1')
+        id: world
+        if: github.event_name == 'schedule' || inputs.world == '1' || (inputs.regions == '1' && inputs.probe != '1')
+        continue-on-error: true
         run: python3 scripts/esea_world.py
       # ESEA -> pro history snapshot (weekly) and the standing ESEA-only prospect retest (data/esea_pro_test.json)
       - name: ESEA pro history and retest
@@ -96,6 +111,7 @@ jobs:
         if: github.event_name == 'schedule' || (inputs.regions == '1' && inputs.probe != '1')
         run: python3 scripts/cs2_prov_research.py > /dev/null || echo "provisional retest failed; keeping the committed result"
       - name: Commit
+        if: always()
         run: |
           git config user.name "arkboard-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -110,4 +126,9 @@ jobs:
             git rebase --abort 2>/dev/null || true
             sleep $((i * 5))
           done
+          exit 1
+      - name: World ranks ran clean
+        if: always() && (steps.world.outcome == 'failure' || steps.worldtest.outcome == 'failure')
+        run: |
+          echo "::error::scripts/esea_world.py failed (see the World ranks steps); data/esea_world.json is the last good file"
           exit 1

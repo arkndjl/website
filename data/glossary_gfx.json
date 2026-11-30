@@ -9378,7 +9378,7 @@
    "tiles": [
     [
      "price rows",
-     "116,747",
+     "116,917",
      "a game a snapshot"
     ],
     [
@@ -9400,11 +9400,11 @@
    "rows": [
     [
      "Polymarket US",
-     50.0
+     50.1
     ],
     [
      "Novig",
-     48.4
+     48.3
     ],
     [
      "DraftKings",
@@ -9419,7 +9419,7 @@
      "CBB",
      "Polymarket US",
      "",
-     32148,
+     32221,
      "57% of its rows"
     ],
     [
@@ -9433,14 +9433,14 @@
      "CBB",
      "Novig",
      "",
-     23029,
+     23055,
      "41% of its rows"
     ],
     [
      "CFB",
      "Polymarket US",
      "",
-     14914,
+     14927,
      "39% of its rows"
     ],
     [
@@ -9454,14 +9454,14 @@
      "NBA",
      "Polymarket US",
      "",
-     5482,
+     5502,
      "55% of its rows"
     ],
     [
      "NFL",
      "Polymarket US",
      "",
-     5068,
+     5087,
      "47% of its rows"
     ],
     [
@@ -9482,7 +9482,7 @@
      "NHL",
      "Polymarket US",
      "",
-     764,
+     783,
      "99% of its rows"
     ]
    ],
@@ -9647,11 +9647,11 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Nov 30 2026 17:41 UTC",
+   "t": "every feed at the last build · Nov 30 2026 17:48 UTC",
    "tiles": [
     [
      "feeds watched",
-     "102",
+     "103",
      "in 16 groups"
     ],
     [
@@ -9672,7 +9672,7 @@
    "bins": [
     [
      0,
-     52
+     56
     ],
     [
      6,
@@ -9680,7 +9680,7 @@
     ],
     [
      12,
-     10
+     8
     ],
     [
      18,
@@ -9688,7 +9688,7 @@
     ],
     [
      24,
-     1
+     0
     ],
     [
      30,
@@ -9777,13 +9777,6 @@
      "limit 192 h"
     ],
     [
-     "nhl props paper",
-     "predictions",
-     "",
-     27,
-     "limit 36 h"
-    ],
-    [
      "xpm",
      "NBA",
      "",
@@ -9799,6 +9792,13 @@
     ],
     [
      "breakouts",
+     "NFL",
+     "",
+     22,
+     "limit 192 h"
+    ],
+    [
+     "special teams",
      "NFL",
      "",
      22,
@@ -15206,7 +15206,7 @@
    "tiles": [
     [
      "picks",
-     "441",
+     "442",
      "221-220"
     ],
     [
@@ -16844,7 +16844,7 @@
      "CBB total",
      "43-39",
      "",
-     82,
+     83,
      "worth -3.1%"
     ],
     [
@@ -16913,7 +16913,7 @@
    ],
    "dec": 0
   },
-  "foot": "as of 2026-11-22 · an index, not money",
+  "foot": "as of 2026-11-30 · an index, not money",
   "x": 1
  },
  "Growth / DD 25/50": {
@@ -25689,6 +25689,158 @@
    "dec": 1,
    "unit": "%"
   },
+  "x": 1
+ },
+ "World rank": {
+  "stands": "ARK Ranking spot of an ESEA five · CS2",
+  "what": "The spot an ESEA five would hold on the CS2 ARK Ranking.",
+  "use": "1NT's headline rank, every ESEA opponent's rank, and CS2 Tiers 5 and 6.",
+  "f": [
+   "ESEA player Elo, division levels fit on results",
+   "+ one offset a region onto the pro scale",
+   "rank = 1 + ARK teams above the five"
+  ],
+  "test": {
+   "t": "ESEA match winner · log loss, seasons 56 on",
+   "lo": true,
+   "unit": "",
+   "rows": [
+    [
+     "world rating",
+     0.652,
+     1
+    ],
+    [
+     "Nov 23 rating",
+     0.6869,
+     0
+    ],
+    [
+     "coin",
+     0.6931,
+     0
+    ]
+   ],
+   "n": "12,086 matches · t = -4.94 by month"
+  },
+  "viz": {
+   "kind": "bars",
+   "t": "median five by division · pro scale",
+   "unit": "",
+   "rows": [
+    [
+     "EU Advanced",
+     330
+    ],
+    [
+     "EU Main",
+     140
+    ],
+    [
+     "EU Intermediate",
+     -15
+    ],
+    [
+     "NA Advanced",
+     -92
+    ],
+    [
+     "NA Main",
+     -362
+    ],
+    [
+     "NA Intermediate",
+     -425
+    ]
+   ]
+  },
+  "top": {
+   "t": "highest NA ESEA fives · 2026-11-30",
+   "rows": [
+    [
+     "Marsborne",
+     "Advanced",
+     "",
+     256,
+     "T4",
+     null
+    ],
+    [
+     "LAG",
+     "Advanced",
+     "",
+     258,
+     "T4",
+     null
+    ],
+    [
+     "BEBRA1769",
+     "Advanced",
+     "",
+     263,
+     "T4",
+     null
+    ],
+    [
+     "Overtake Sector",
+     "Advanced",
+     "",
+     264,
+     "T4",
+     null
+    ],
+    [
+     "Desi Boyz v6",
+     "Advanced",
+     "",
+     265,
+     "T4",
+     null
+    ],
+    [
+     "EMPIRE",
+     "Advanced",
+     "",
+     269,
+     "T4",
+     null
+    ],
+    [
+     "Villainous",
+     "Advanced",
+     "",
+     271,
+     "T4",
+     null
+    ],
+    [
+     "Chicken Coop",
+     "Advanced",
+     "",
+     272,
+     "T4",
+     null
+    ],
+    [
+     "Club 333",
+     "Advanced",
+     "",
+     275,
+     "T4",
+     null
+    ],
+    [
+     "F5 Esports",
+     "Advanced",
+     "",
+     275,
+     "T4",
+     null
+    ]
+   ],
+   "dec": 0
+  },
+  "foot": "of 311 ARK teams · 736 players tie the two scales",
   "x": 1
  },
  "Talent / TvE": {

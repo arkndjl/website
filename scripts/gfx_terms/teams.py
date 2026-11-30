@@ -271,6 +271,25 @@ def cards(h):
             'top': {'t': f"highest ARK · {cs['asof'][:10]}", 'rows': [[t['n'], t.get('rg') or '', '', pct(t['ark']), f"Elo {t['elo']}", logo(f"/img/cs2/{t['k']}.png")] for t in top], 'dec': 1, 'unit': '%'},
         }
 
+    @card('World rank')
+    def _():
+        w, fit = J('data/esea_world.json'), J('data/esea_rate_fit.json')
+        lv = w['levels']
+        rows = [[f'{rg} {dv}', round(lv[rg][dv])] for rg in ('EU', 'NA') for dv in ('Advanced', 'Main', 'Intermediate') if dv in lv.get(rg, {})]
+        na = sorted((t for t in w['teams'].values() if t.get('rg') == 'NA' and t.get('n')), key=lambda t: (t['w'], -t['s']))[:10]
+        return {
+            'stands': 'ARK Ranking spot of an ESEA five · CS2',
+            'what': 'The spot an ESEA five would hold on the CS2 ARK Ranking.',
+            'use': "1NT's headline rank, every ESEA opponent's rank, and CS2 Tiers 5 and 6.",
+            'f': ['ESEA player Elo, division levels fit on results', '+ one offset a region onto the pro scale', 'rank = 1 + ARK teams above the five'],
+            'test': {'t': f"ESEA match winner · log loss, seasons {fit['heldFrom']} on", 'lo': True, 'unit': '',
+                     'rows': [['world rating', fit['new']['held'], 1], ['Nov 23 rating', fit['base']['held'], 0], ['coin', fit['held']['coin'], 0]],
+                     'n': f"{fit['held']['n']:,} matches · t = {d2(fit['new']['tMonth'])} by month"},
+            'viz': {'kind': 'bars', 't': 'median five by division · pro scale', 'unit': '', 'rows': rows},
+            'top': {'t': f"highest NA ESEA fives · {w['asof']}", 'rows': [[t['n'], t['d'], '', t['w'], f"T{t['t']}", None] for t in na], 'dec': 0},
+            'foot': f"of {w['now']['of']} ARK teams · {w['link']['NA']['n'] + w['link']['EU']['n']:,} players tie the two scales",
+        }
+
     @card('Elo')
     def _():
         rows = []

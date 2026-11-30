@@ -98,6 +98,19 @@ jobs:
       - name: League log score
         continue-on-error: true
         run: python3 scripts/esea_league_score.py
+      # ARKRANK world (data/esea_world.json, esea-research.yml on Mondays): when the file is over eight days old the
+      # weekly run was missed or failed, so start it here, once a day at most
+      - name: ARKRANK world catch-up
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          age=$(python3 -c "import json,datetime as D;a=json.load(open('data/esea_world.json'))['asof'];print((D.date.today()-D.date.fromisoformat(a[:10])).days)" 2>/dev/null || echo 99)
+          last=$(gh run list -w esea-research.yml -L 1 --json createdAt -q '.[0].createdAt' 2>/dev/null || true)
+          since=$(python3 -c "import sys,datetime as D;a=sys.argv[1];print(int((D.datetime.now(D.timezone.utc)-D.datetime.fromisoformat(a.replace('Z','+00:00'))).total_seconds()//3600) if a else 999)" "$last" 2>/dev/null || echo 999)
+          if [ "$age" -gt 8 ] && [ "$since" -ge 24 ]; then
+            gh workflow run esea-research.yml -f regions=1 && echo "dispatched esea research (world file ${age} days old, last run ${since} h ago)"
+          fi
       - name: Commit if it changed
         # the build gate, then the push; on a rejection this run's files are taken whole onto the new main (scripts/data_push.py)
         run: |
