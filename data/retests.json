@@ -2158,6 +2158,40 @@
    "trigger": "60 of Noah's votes with 10 checks and 10 Xs",
    "gate": "out-of-fold log loss on Noah's votes, colour plus type pairs against colour alone, paired t <= -2",
    "run_hint": "python3 scripts/outfits_fit.py (process-refresh.yml reruns it)"
+  },
+  {
+   "key": "xpm_side_weights",
+   "t": "NBA XPM: a separate BPM / DPM weight for offense and defense",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Nov 29: leaving a season pair out, the picked weights lost to 50/50 on both sides (offense R² .624 against .627, defense .399 against .407)",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "next-season team rating on that side, leave one pair out, above the 50/50 blend with bootstrap p >= .95",
+   "run_hint": "python3 scripts/nba_side_research.py"
+  },
+  {
+   "key": "xpm_side_lead",
+   "t": "NBA O-XPM and D-XPM against O/D-DPM and O/D-BPM with 2026-27 added",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Nov 29: D-XPM .409 against .396 (D-DPM) and .377 (D-BPM); O-XPM .645 against .643 and .617; the lead over DPM is inside the noise on both sides",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "next-season team rating on that side above both public halves, bootstrap p >= .95",
+   "run_hint": "python3 scripts/nba_side_research.py"
   }
  ]
 }

@@ -56,13 +56,26 @@ def sides(h):
     top = lambda k: [[p['n'], p['lab'], p['tm'], p[k]] for p in h.best(rows, k)]
     viz = lambda a, b: {'kind': 'line', 't': f"qualified players by side · {S[-1]['label']} · sd {sd([p['o'] for p in last]):.1f} offense, {sd([p['d'] for p in last]):.1f} defense",
                         'x': 'points per 100', 'y': 'players', 'series': [a, b], 'marks': [[0, 'avg']]}
+    R = h.J('data/nba_side_research.json')
+
+    def versus(sd, word):
+        """the side against BPM's and DPM's half: next season's team rating on that side (test), then this season's team
+        rating and next season's public halves (viz), all from scripts/nba_side_research.py"""
+        M = R['sides'][sd]['metrics']; X = sd.upper()
+        ks = [f'{X}-XPM', f'{X}-DPM', f'{X}-BPM']; vs = R['sides'][sd]['vs']
+        test = {'t': f"next season's team {word} · R²", 'lo': False, 'unit': '', 'rows': [[k, M[k]['team'], 1 if k == ks[0] else 0] for k in ks],
+                'n': f"{M[ks[0]]['n']} team seasons, {len(R['pairs'])} season pairs · ahead of {X}-BPM in {vs[ks[2]]['pairsBetter']}, {X}-DPM in {vs[ks[1]]['pairsBetter']}"}
+        bars = [[f'{k} · this season', M[k]['describe'], 1 if k == ks[0] else 0] for k in ks] + [[f'{k} · next season', M[k]['avg'], 1 if k == ks[0] else 0] for k in ks]
+        return test, {'kind': 'bars', 't': f"team {word} now, R² · public halves next, r", 'unit': '', 'rows': bars}
+    (to, vo), (td, vd) = versus('o', 'offense'), versus('d', 'defense')
+    foot = f"sd {sd([p['o'] for p in last]):.1f} offense, {sd([p['d'] for p in last]):.1f} defense among qualified players · " + foot
     o = {
         'stands': 'offensive XPM · NBA',
         'what': 'The points a player adds on offense per 100 possessions over an average player, as played.',
         'use': 'The offense column on every NBA board. O-XPM and D-XPM add up to XPM.',
         'f': ['O-XPM = .5 ODPM + .5 OBPM + team adjustment', 'team O-XPM by minutes × 5 = ORtg − league'],
         'parts': [['databallr O-DPM', .5], ['Basketball-Reference OBPM', .5]],
-        'viz': viz(so, sdd),
+        'test': to, 'viz': vo,
         'top': {'t': f'best qualified season · {yrs}', 'rows': top('o'), 'dec': 1, 'sign': True},
         'foot': foot,
     }
@@ -72,7 +85,7 @@ def sides(h):
         'use': 'The defense column on every NBA board. Positive is good, and O-XPM and D-XPM add up to XPM.',
         'f': ['D-XPM = .5 DDPM + .5 DBPM + team adjustment', 'team D-XPM by minutes × 5 = league − DRtg'],
         'parts': [['databallr D-DPM', .5], ['Basketball-Reference DBPM', .5]],
-        'viz': viz(sdd, so),
+        'test': td, 'viz': vd,
         'top': {'t': f'best qualified season · {yrs}', 'rows': top('d'), 'dec': 1, 'sign': True},
         'foot': foot,
     }
