@@ -1,9 +1,9 @@
 {
 "asof":"2026-11-30",
-"n":146,
+"n":150,
 "count":{
 "watching":1,
-"waiting":141,
+"waiting":145,
 "shipped":4
 },
 "next":[
@@ -812,6 +812,70 @@
 "pr":1398
 },
 "state":"shipped"
+},
+{
+"key":"esea_game_inputs",
+"t":"1NT preview inputs beside RWA: world rank, form, team Elo, record, head to head, continuity, rest",
+"sp":[
+"CS2"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: all failed held out beside the RWA gap and FACEIT level (t by day: world rating -0.37, 60-day form +1.04, last five +1.19, season residual +1.09, record +1.68, team Elo +0.78, head to head +1.02, continuity -0.67, rest +1.17)",
+"trigger":"season 60 in the archive",
+"gate":"scripts/research/esea_game_nov30/prereg.md B as amended: held log loss lower, t by day <= -2, most months, Main not worse at t >= 1, and ahead of the live model in Main at t <= -2",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"esea_top_curve",
+"t":"1NT preview: a curve on the RWA gap (big gaps worth less than the line says)",
+"sp":[
+"CS2"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: the gap x |gap| column beat the straight line fit the same way (log loss d -0.00093, t -3.32, 4 of 4 months, Holm 0.0104) and only tied the live 14.2 line in Main (t 0.2), so it did not ship",
+"trigger":"season 60 in the archive",
+"gate":"ahead of the live model in Main at t by day <= -2 and most months (prereg.md B, amended)",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"esea_rwa_slope",
+"t":"1NT preview: the RWA slope refit by division on earlier seasons",
+"sp":[
+"CS2"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: failed. The slope from earlier seasons (5.4 to 6.7 in Main) lost to the shipped 14.2 on held Main matches (log loss 0.6015 to 0.6127, t 1.3); the slope climbs each season as the archive gives players more maps",
+"trigger":"season 60 in the archive (two more seasons of maps a player)",
+"gate":"scripts/research/esea_game_nov30/prereg.md A: held Main log loss lower, t by day <= -2, most months, the forward log not worse at t >= 2",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"esea_series_shrink",
+"t":"1NT preview: the shrink on a Bo3 series chance",
+"sp":[
+"CS2"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: up on Noah's call at c 0.536 (the fit on seasons 58-59). Held Main series the page had at 80% or more won 79% of 70 against 90% said. Fit on the two seasons before, the shrink missed the gate in Main (log loss 0.5966 to 0.5899, t -0.34) and passed over every division (0.6188 to 0.5797, t -2.36)",
+"trigger":"season 60's regular season in the archive",
+"gate":"c fit on the two seasons before, scored on season 59's playoffs and season 60: Main series log loss under the unshrunk chance, t by match day <= -2, ahead in most months; on a fail the shrink comes off",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
 },
 {
 "key":"arkrank_anchored",
