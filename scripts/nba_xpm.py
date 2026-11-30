@@ -178,6 +178,25 @@ def nodpm(players):
         p['vorx'] = round(VORX_K * (p['xpm'] - VORX_REP) * p['mp'] / 48, 2)
 
 
+ROLE_B, ROLE_K = 0.4, 250                        # D-XPM's minutes-a-game term (role_d())
+
+
+def role_d(players):
+    """id -> the defensive role term: ROLE_B x z(minutes a game, by minutes over the season) x mp / (mp + ROLE_K). The box
+    blend and an even team adjustment hand the regulars too little of the team's defense: with the term in before the
+    team adjustment, next-season team defense R2 .411 -> .448 over the nine pairs (7 of 9) and team net .668 -> .676
+    (scripts/research/dxpm_nov30/round4.py, Nov 30 2026). Picked on the other eight pairs b came out .7 to 1.0 (.458); .4 ships,
+    half of it, which keeps most of the gain and leaves the defensive leaders a list of defenders. His own defensive
+    on-off did nothing (round3.py) and the same term on offense did nothing, so offense has none. pXPM reads the blend
+    without it."""
+    q = [p for p in players if not p.get('pr') and p.get('dxpm') is not None and p.get('mp')]
+    w = sum(p['mp'] for p in q)
+    if len(q) < 50 or not w: return {}
+    x = {p['id']: p['mp'] / max(p.get('g') or 1, 1) for p in q}
+    mu = sum(x[p['id']] * p['mp'] for p in q) / w; sd = (sum((x[p['id']] - mu) ** 2 * p['mp'] for p in q) / w) ** .5
+    return {p['id']: ROLE_B * (x[p['id']] - mu) / sd * p['mp'] / (p['mp'] + ROLE_K) for p in q} if sd else {}
+
+
 def team_adj(players, stints, rat):
     """rXPM's team adjustment (as BPM's): every player on a team moves by the same amount per side so the team's
     minutes-weighted O-XPM x 5 equals its ORtg over the league's and D-XPM x 5 the league's DRtg less its own; a
@@ -185,17 +204,17 @@ def team_adj(players, stints, rat):
     scripts/nba_rxpm_research.py (same-season team net R2 .963 -> 1.000 by construction; next-season .640 -> .648)"""
     if not rat: return
     lo = sum(o for o, d in rat.values()) / len(rat); ld = sum(d for o, d in rat.values()) / len(rat)
-    mp, so, sd = {}, {}, {}
+    mp, so, sd = {}, {}, {}; ro = role_d(players); dx = lambda p: p['dxpm'] + ro.get(p['id'], 0.0)
     for p in players:
         for t, m in stints.get(p['id'], [(p['tm'], p['mp'])]):
-            mp[t] = mp.get(t, 0) + m; so[t] = so.get(t, 0) + m * p['oxpm']; sd[t] = sd.get(t, 0) + m * p['dxpm']
+            mp[t] = mp.get(t, 0) + m; so[t] = so.get(t, 0) + m * p['oxpm']; sd[t] = sd.get(t, 0) + m * dx(p)
     adj = {t: ((rat[t][0] - lo) / 5 - so[t] / mp[t], (ld - rat[t][1]) / 5 - sd[t] / mp[t]) for t in mp if t in rat and mp[t]}
     for p in players:
         st = [(adj[t], m) for t, m in stints.get(p['id'], [(p['tm'], p['mp'])]) if t in adj and m]
         w = sum(m for _, m in st)
         if not w or p.get('oxpm') is None: continue
         ao, ad = (sum(a[i] * m for a, m in st) / w for i in (0, 1))
-        p['toxpm'], p['tdxpm'] = r1(p['oxpm'] + ao), r1(p['dxpm'] + ad); p['txpm'] = r1(p['oxpm'] + ao + p['dxpm'] + ad)
+        p['toxpm'], p['tdxpm'] = r1(p['oxpm'] + ao), r1(dx(p) + ad); p['txpm'] = r1(p['oxpm'] + ao + dx(p) + ad)
     for p in players: vorx(p)
 
 

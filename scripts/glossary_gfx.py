@@ -86,7 +86,7 @@ def nba():
         'stands': 'Cross Plus-Minus · NBA',
         'what': 'The points a player adds per 100 possessions over an average player, as played.',
         'use': 'It is the headline number on every NBA board, and it feeds VORX, the game models, and the CBB FV target.',
-        'f': ['XPM = .5 DPM + .5 BPM', 'O-XPM, D-XPM: same blend each side'],
+        'f': ['XPM = .5 DPM + .5 BPM + team adjustment', 'O-XPM, D-XPM: same blend each side', 'defense adds .4 × z(minutes a game)'],
         'parts': [['databallr DPM', .5], ['Basketball-Reference BPM', .5]],
         'test': (lambda P: {'t': "next season's team net rating · R²", 'lo': False, 'unit': '',
                             'rows': [[k, v['team'], 1 if k == 'XPM' else 0] for k, v in sorted(P['public']['net'].items(), key=lambda kv: -kv[1]['team'])],

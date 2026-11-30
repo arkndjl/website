@@ -2185,7 +2185,7 @@
    "ar": "metrics",
    "kind": "retest",
    "how": "hand",
-   "was": "Nov 29: D-XPM .409 against .396 (D-DPM) and .377 (D-BPM); O-XPM .645 against .643 and .617; the lead over DPM is inside the noise on both sides",
+   "was": "Nov 30: with the minutes-a-game term D-XPM .447 against .396 (D-DPM) and .377 (D-BPM); O-XPM .645 against .643 and .617, level with O-DPM",
    "after": "nba:champ:2027",
    "lag": 30,
    "est": 1,
@@ -2224,6 +2224,40 @@
    "lag": 30,
    "trigger": "2026-27 finished",
    "run_hint": "python3 scripts/cbb_side_research.py"
+  },
+  {
+   "key": "xpm_role_d",
+   "t": "NBA D-XPM: the minutes-a-game term, its size and whether it holds with 2026-27 added",
+   "was": "Nov 30: next-season team defense R² .411 to .448 at b = .4 (7 of 9 pairs), team net .668 to .676; picked on the other pairs b came out .7 to 1.0 (.458) and half of it shipped",
+   "gate": "next-season team defense above D-XPM without the term, leave one pair out, bootstrap p >= .9, with the 2026-27 to 2027-28 pair in",
+   "run_hint": "python3 scripts/research/dxpm_nov30/round4.py",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished"
+  },
+  {
+   "key": "xpm_onoff_side",
+   "t": "NBA O-XPM and D-XPM: on-off by side and box terms on top of the blend",
+   "was": "Nov 30: his own side's on-off lost on both sides (defense .402 against .411, offense .635 against .645); the other side's on-off helped defense (.451), read as role; box terms, a minutes shrink on every row and a team adjustment by minutes all failed; nothing passed for offense",
+   "gate": "next-season team rating on that side above live, leave one pair out, bootstrap p >= .9",
+   "run_hint": "SIDE=o python3 scripts/research/dxpm_nov30/round3.py",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished"
   }
  ]
 }

@@ -567,8 +567,9 @@
   "what": "The points a player adds per 100 possessions over an average player, as played.",
   "use": "It is the headline number on every NBA board, and it feeds VORX, the game models, and the CBB FV target.",
   "f": [
-   "XPM = .5 DPM + .5 BPM",
-   "O-XPM, D-XPM: same blend each side"
+   "XPM = .5 DPM + .5 BPM + team adjustment",
+   "O-XPM, D-XPM: same blend each side",
+   "defense adds .4 × z(minutes a game)"
   ],
   "parts": [
    [
@@ -587,7 +588,7 @@
    "rows": [
     [
      "XPM",
-     0.6675,
+     0.6768,
      1
     ],
     [
@@ -1381,61 +1382,61 @@
      "LeBron James",
      "2009-10",
      "CLE",
-     21.69
+     22.62
     ],
     [
      "Nikola Jokić",
      "2023-24",
      "DEN",
-     20.19
-    ],
-    [
-     "Stephen Curry",
-     "2015-16",
-     "GSW",
-     18.9
+     20.7
     ],
     [
      "Kevin Durant",
      "2013-14",
      "OKC",
-     18.34
+     19.51
+    ],
+    [
+     "Stephen Curry",
+     "2015-16",
+     "GSW",
+     19.41
     ],
     [
      "Russell Westbrook",
      "2016-17",
      "OKC",
-     17.51
+     18.39
     ],
     [
      "Shai Gilgeous-Alexander",
      "2024-25",
      "OKC",
-     16.89
+     17.7
     ],
     [
      "James Harden",
      "2018-19",
      "HOU",
-     16.66
-    ],
-    [
-     "Chris Paul",
-     "2014-15",
-     "LAC",
-     16.61
+     17.38
     ],
     [
      "Dwyane Wade",
      "2009-10",
      "MIA",
-     16.58
+     17.28
+    ],
+    [
+     "Chris Paul",
+     "2014-15",
+     "LAC",
+     17.14
     ],
     [
      "Kawhi Leonard",
      "2016-17",
      "SAS",
-     14.53
+     15.31
     ]
    ],
    "dec": 1
@@ -29680,7 +29681,7 @@
    "dec": 1,
    "sign": true
   },
-  "foot": "sd 1.9 offense, 1.1 defense among qualified players · same player, next qualified season: r .84 offense, .81 defense · 3,244 pairs 2009-10 to 2025-26",
+  "foot": "sd 1.9 offense, 1.1 defense among qualified players · same player, next qualified season: r .84 offense, .82 defense · 3,244 pairs 2009-10 to 2025-26",
   "x": 1
  },
  "D-XPM (NBA)": {
@@ -29688,7 +29689,8 @@
   "what": "The points a player saves on defense per 100 possessions over an average player, as played.",
   "use": "The defense column on every NBA board. Positive is good, and O-XPM and D-XPM add up to XPM.",
   "f": [
-   "D-XPM = .5 DDPM + .5 DBPM + team adjustment",
+   "D-XPM = .5 DDPM + .5 DBPM + role + team adjustment",
+   "role = .4 × z(minutes a game) × MP / (MP + 250)",
    "team D-XPM by minutes × 5 = league − DRtg"
   ],
   "parts": [
@@ -29708,7 +29710,7 @@
    "rows": [
     [
      "D-XPM",
-     0.4085,
+     0.4471,
      1
     ],
     [
@@ -29727,7 +29729,7 @@
      0
     ]
    ],
-   "n": "270 team seasons, 9 season pairs · ahead of D-BPM in 6, D-DPM in 5"
+   "n": "270 team seasons, 9 season pairs · ahead of D-BPM in 8, D-DPM in 6"
   },
   "viz": {
    "kind": "bars",
@@ -29736,7 +29738,7 @@
    "rows": [
     [
      "D-XPM · this season",
-     0.9969,
+     0.9993,
      1
     ],
     [
@@ -29751,7 +29753,7 @@
     ],
     [
      "D-XPM · next season",
-     0.7563,
+     0.729,
      1
     ],
     [
@@ -29770,70 +29772,70 @@
    "t": "best qualified season · 2009-10 to 2025-26",
    "rows": [
     [
-     "Kevin Garnett",
-     "2010-11",
-     "BOS",
-     4.1
-    ],
-    [
      "Draymond Green",
      "2021-22",
      "GSW",
-     4.1
+     4.3
     ],
     [
-     "Andrew Bogut",
-     "2014-15",
-     "GSW",
-     3.9
-    ],
-    [
-     "Tim Duncan",
-     "2012-13",
-     "SAS",
-     3.8
+     "Kevin Garnett",
+     "2010-11",
+     "BOS",
+     4.2
     ],
     [
      "Giannis Antetokounmpo",
      "2019-20",
      "MIL",
-     3.8
+     4.2
+    ],
+    [
+     "Tim Duncan",
+     "2012-13",
+     "SAS",
+     4.1
     ],
     [
      "Rudy Gobert",
      "2020-21",
      "UTA",
-     3.8
+     4.0
     ],
     [
      "Marc Gasol",
      "2012-13",
      "MEM",
-     3.6
+     3.9
     ],
     [
      "Joakim Noah",
      "2013-14",
      "CHI",
-     3.6
+     3.9
     ],
     [
-     "Alex Caruso",
-     "2024-25",
-     "OKC",
-     3.5
-    ],
-    [
-     "Tony Allen",
+     "Andrew Bogut",
      "2014-15",
-     "MEM",
-     3.4
+     "GSW",
+     3.8
+    ],
+    [
+     "Nikola Jokić",
+     "2022-23",
+     "DEN",
+     3.7
+    ],
+    [
+     "Victor Wembanyama",
+     "2025-26",
+     "SAS",
+     3.6
     ]
    ],
    "dec": 1,
    "sign": true
   },
-  "foot": "sd 1.9 offense, 1.1 defense among qualified players · same player, next qualified season: r .84 offense, .81 defense · 3,244 pairs 2009-10 to 2025-26",
+  "foot": "sd 1.9 offense, 1.1 defense among qualified players · same player, next qualified season: r .84 offense, .82 defense · 3,244 pairs 2009-10 to 2025-26",
   "x": 1
  },
  "aXPM (NBA rookies)": {
