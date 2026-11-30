@@ -508,6 +508,12 @@
   Retests: builder_verdict_nba_market, builder_old_nfl (34 and over, NFL t 1.73), builder_extend_short (one-season read ties carry), builder_age_pos (NFL t -3.76), builder_future_score, builder_dev_projection, builder_ovr_input (OVR as a verdict input failed
   Nov 28, `ovr_input.py`: NBA right calls .679 to .672, NHL .622 to .618).
 
+## Runner exception (TEMPORARY until the TLS private feed, Dec 31 2026; Noah, Nov 30)
+
+- GitHub Actions runners may GET `/data/teams/` past Cloudflare's challenge, nothing else: `scripts/gh_runner_allow.py` (site-stats.yml)
+  keeps the `github_actions` IP list from api.github.com/meta and one skip rule (needs secret `CLOUDFLARE_WAF_TOKEN`; README
+  "Runner exception"). `runner probe` workflow = one request, no retry. From Jan 1 2027 the script takes both down; then delete it.
+
 ## Season rollovers (calendar, phases, post days)
 
 - One calendar per sport: `data/seasons/<sport>.json` (league dates `events`, step `keys`: phase, season, draft, class,

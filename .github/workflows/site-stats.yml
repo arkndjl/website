@@ -35,6 +35,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BACKFILL_DAYS: ${{ inputs.backfill || '7' }}
         run: python3 scripts/site_stats.py
+      - name: Runner exception for the ratings files   # TEMPORARY until the TLS private feed (Dec 31): scripts/gh_runner_allow.py
+        env:
+          CLOUDFLARE_WAF_TOKEN: ${{ secrets.CLOUDFLARE_WAF_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/gh_runner_allow.py
       - name: Article views and favorites   # the Worker's /api/posts counts, sampled for ARKLOG milestones
         run: python3 scripts/post_stats.py
       - name: Site counts   # article views, video plays, song plays and catalogue views (the Worker's own counters) + YouTube views
