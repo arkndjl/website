@@ -1,0 +1,184 @@
+{{- /* 1NT accolades (data/esea_accolades.json, scripts/esea_accolades.py): the trophy case.
+       part="case":    career tiles + the shelf (playoff runs, promotions, top-10% regular-season finishes, best world and NA rank).
+       part="seasons": every ESEA season's finish, playoff run and placing.
+       part="cups":    every cup and qualifier 1NT played under its name.
+       part="players": each player's maps, aces and division honors (top 10 or top 10% of the pool).
+       Official maps only (league, cups, qualifiers); no pugs, no scrims. */ -}}
+{{- $D := site.Data.esea_accolades -}}
+{{- $part := .Get "part" | default "case" -}}
+{{- $ny := "America/New_York" -}}
+{{- if and $D $D.seasons }}
+{{- if not ($.Page.Store.Get "n1acc-css") }}{{ $.Page.Store.Set "n1acc-css" true }}
+<style>
+.n1a { --n1a-gold: #ffd166; --n1a-gold2: #b9862a; --n1a-gold3: #fff3c4; --n1a-plat: #b9f2ff; --n1a-plat2: #6fa6bb; --n1a-plat3: #ffffff;
+  --n1a-lilac: #c8a2ff; --n1a-lilac2: #8461cf; --n1a-lilac3: #efe4ff; --n1a-teal: #7fffd4; --n1a-teal2: #35b58d; --n1a-teal3: #e0fff4; --n1a-iris: #5b46c2; }
+.n1a__ic { width: 36px; height: 36px; flex: none; image-rendering: pixelated; }
+.n1a__ic .c4 { fill: var(--n1a-iris); }
+.n1a__ic.is-gold .c1 { fill: var(--n1a-gold); } .n1a__ic.is-gold .c2 { fill: var(--n1a-gold2); } .n1a__ic.is-gold .c3 { fill: var(--n1a-gold3); }
+.n1a__ic.is-plat .c1 { fill: var(--n1a-plat); } .n1a__ic.is-plat .c2 { fill: var(--n1a-plat2); } .n1a__ic.is-plat .c3 { fill: var(--n1a-plat3); }
+.n1a__ic.is-lilac .c1 { fill: var(--n1a-lilac); } .n1a__ic.is-lilac .c2 { fill: var(--n1a-lilac2); } .n1a__ic.is-lilac .c3 { fill: var(--n1a-lilac3); }
+.n1a__ic.is-teal .c1 { fill: var(--n1a-teal); } .n1a__ic.is-teal .c2 { fill: var(--n1a-teal2); } .n1a__ic.is-teal .c3 { fill: var(--n1a-teal3); }
+.n1a__tiles { padding: 14px 14px 4px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.n1a__shelf { list-style: none; margin: 0; padding: 10px 14px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 0 8px; }
+.n1a__shelf li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 8px; text-align: center; min-width: 0;
+  border-bottom: 4px solid var(--n1a-iris); box-shadow: 0 2px 0 0 color-mix(in srgb, var(--n1a-iris) 45%, #000); margin-bottom: 14px; }
+.n1a__shelf li::before { content: none !important; }
+.n1a__v { font-size: 1.15em; font-weight: bold; line-height: 1.1; }
+.n1a__sub { font-size: .75em; opacity: .75; line-height: 1.2; }
+.n1a__live { color: var(--n1a-teal); }
+.n1a__tbl { margin: 0 14px 12px; overflow-x: auto; }
+.n1a__tbl td { white-space: nowrap !important; }
+.n1a__tbl td:first-child { position: sticky; left: 0; background: var(--win-bg, var(--background)); z-index: 1; }
+.n1a__tbl th[data-k] { cursor: pointer; }
+.n1a__tbl .n1a__ic { width: 18px; height: 18px; vertical-align: middle; margin-right: 6px; }
+.n1a__rk { display: block; font-size: .75em; opacity: .75; }
+.n1a__ser { display: inline-flex; gap: 2px; vertical-align: middle; margin-right: 4px; }
+.n1a__ser i { display: inline-block; width: 10px; height: 10px; background: var(--n1a-teal); font-style: normal; }
+.n1a__ser i.is-l { background: #ff9ec7; }
+.n1a__ppl { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; padding: 4px 14px 12px; }
+.n1a__card { background: var(--win-well, transparent); padding: 8px 10px; min-width: 0; }
+.n1a__name { display: flex; align-items: center; gap: 6px; font-weight: bold; margin-bottom: 4px; }
+.n1a__hon { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.n1a__hon li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; white-space: nowrap; }
+.n1a__hon .n1a__rk { display: inline; text-align: right; }
+.n1a__hon li::before { content: none !important; }
+.n1a__hon .n1a__ic { width: 18px; height: 18px; margin: 0; }
+.n1a__none { opacity: .6; font-size: .85em; }
+@media (max-width: 684px) {
+  .n1a__tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .n1a__tiles .esea__k { font-size: .62em; letter-spacing: 0; overflow-wrap: normal; word-break: keep-all; }
+  .n1a__shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 6px; padding: 8px 10px 0; }
+  .n1a__ic { width: 30px; height: 30px; }
+  .n1a__v { font-size: 1em; }
+  .n1a__tbl { margin: 0 10px 10px; }
+  .n1a__ppl { padding: 4px 10px 10px; grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+{{- end }}
+{{- $t := $D.totals }}
+
+{{- if eq $part "case" }}
+<div class="win n1a{{ with .Get "class" }} {{ . }}{{ end }}">
+  <div class="win__title">
+    <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>trophy_case.exe<span class="win__cursor" aria-hidden="true">_</span></span>
+    <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+  </div>
+  <ul class="esea__tiles n1a__tiles">
+    <li><span class="esea__v">{{ $t.titles }}</span><span class="esea__k" title="division and playoff titles">titles</span></li>
+    <li><span class="esea__v">{{ $t.po }}</span><span class="esea__k" title="ESEA seasons in the playoffs, of {{ $t.seasons }}">playoff runs</span></li>
+    <li><span class="esea__v">{{ $t.serW }}–{{ $t.serL }}</span><span class="esea__k" title="playoff series won–lost">series</span></li>
+    <li><span class="esea__v">{{ $t.up }}</span><span class="esea__k" title="promotions{{ with $t.down }}; {{ . }} relegation{{ if ne . 1 }}s{{ end }}{{ end }}">promotions</span></li>
+    <li><span class="esea__v">${{ lang.FormatNumber 0 $t.prize }}</span><span class="esea__k" title="prize money won, USD. ESEA pays only at the Season Finals (Main: the top 2 of each playoff group; {{ range $i, $p := $D.prizeTable }}{{ if $i }}, {{ end }}{{ index $p 0 }} ${{ lang.FormatNumber 0 (index $p 1) }}{{ end }}); no cup or qualifier finish has paid">prize money</span></li>
+    <li><span class="esea__v">{{ $t.honors }}</span><span class="esea__k" title="player division honors: top 10 or top 10% of the division on RWA, ARK Rating, ADR, K/D, KPR or HS%">honors</span></li>
+  </ul>
+  <ul class="n1a__shelf">
+    {{- range $D.shelf }}
+    <li title="{{ .h | default .sub }}">{{ partial "px/trophy.html" (dict "ic" .ic "t" .t) }}<span class="n1a__v{{ if .live }} n1a__live{{ end }}">{{ .v }}</span><span class="n1a__sub">{{ .sub }}{{ if .live }} · live{{ end }}</span></li>
+    {{- end }}
+  </ul>
+  <div class="win__status"><span title="gold = a title, top 3 or top 1%; platinum = top 10, top 3% or a playoff place in the top quarter; lilac = top 10% or a playoff series win; teal = promotion. League and cup maps under the 1NT name only.">trophy case · ESEA S{{ (index $D.seasons (sub (len $D.seasons) 1)).s }}–S{{ (index $D.seasons 0).s }} · {{ (time $D.asof).Format "Jan 2" }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+</div>
+
+{{- else if eq $part "seasons" }}
+<div class="win n1a{{ with .Get "class" }} {{ . }}{{ end }}">
+  <div class="win__title">
+    <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>league_finishes.exe<span class="win__cursor" aria-hidden="true">_</span></span>
+    <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+  </div>
+  <div class="n1a__tbl">
+  <table class="cfb__table">
+    <thead><tr><th>Season</th><th>Division</th><th title="regular season, FACEIT final standings (forfeits and byes count)">W–L</th><th title="final regular-season standing in the division">Finish</th><th>Playoffs</th><th title="playoff series, in order (teal won, pink lost)">Series</th><th title="playoff placing; teams out the same day share the range">Place</th><th title="prize money won, USD">Prize</th></tr></thead>
+    <tbody>
+    {{- range $D.seasons }}{{ $s := . }}
+    <tr>
+      <td>S{{ .s }}</td>
+      <td>{{ with .move }}{{ partial "px/mv.html" (dict "up" (eq . "up") "title" (printf "%s from %s" (cond (eq . "up") "promoted" "relegated") $s.from)) }}{{ end }}{{ .div }}</td>
+      <td class="cfb__num">{{ .w }}–{{ .l }}</td>
+      <td class="cfb__num">{{ with .rank }}{{ if $s.tied }}T-{{ end }}{{ . }}<span class="n1a__rk">of {{ $s.of }}</span>{{ else }}—{{ end }}</td>
+      <td>{{ with .po }}{{ .name }}{{ else }}{{ if $s.live }}—{{ else }}missed{{ end }}{{ end }}</td>
+      <td>{{ with .po }}<span class="n1a__ser">{{ range .ser }}<i class="{{ if eq (index . 0) "L" }}is-l{{ end }}" title="{{ index . 1 }} · {{ index . 0 }}{{ if index . 4 }} · forfeit{{ else }} {{ index . 2 }}-{{ index . 3 }}{{ end }}"></i>{{ end }}</span><span class="cfb__num">{{ .w }}–{{ .l }}</span>{{ end }}</td>
+      <td class="cfb__num">{{ with .po }}{{ if .champ }}<b>1st</b>{{ else if .alive }}<span class="n1a__live">alive</span>{{ else }}{{ with .place }}{{ index . 0 }}{{ if ne (index . 0) (index . 1) }}–{{ index . 1 }}{{ end }}{{ end }}{{ end }}{{ with .teams }}<span class="n1a__rk">of {{ . }}</span>{{ end }}{{ end }}</td>
+      <td class="cfb__num">${{ lang.FormatNumber 0 .prize }}</td>
+    </tr>
+    {{- end }}
+    </tbody>
+  </table>
+  </div>
+  <div class="win__status"><span title="FACEIT final standings and playoff brackets; prize money from FACEIT's Season Finals table">ESEA League · FACEIT</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+</div>
+
+{{- else if eq $part "cups" }}{{ with $D.cups }}
+<div class="win n1a{{ with $.Get "class" }} {{ . }}{{ end }}">
+  <div class="win__title">
+    <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>cups.exe<span class="win__cursor" aria-hidden="true">_</span></span>
+    <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+  </div>
+  <div class="n1a__tbl">
+  <table class="cfb__table">
+    <thead><tr><th>Event</th><th>Date</th><th title="maps won–lost">Maps</th><th title="prize money won, USD">Prize</th></tr></thead>
+    <tbody>
+    {{- range . }}
+    <tr><td>{{ .name }}</td><td class="cfb__num">{{ with .at }}{{ (time.In $ny (time (int (div . 1000)))).Format "Jan 2 2006" }}{{ end }}</td><td class="cfb__num">{{ .w }}–{{ .l }}</td><td class="cfb__num">${{ lang.FormatNumber 0 .prize }}</td></tr>
+    {{- end }}
+    </tbody>
+  </table>
+  </div>
+  <div class="win__status"><span title="every non-ESEA competition 1NT played under its name (FACEIT match history); FACEIT gives no placing for these, so maps won and lost">{{ len . }} cups and qualifiers · FACEIT</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+</div>
+{{- end }}
+
+{{- else if eq $part "players" }}{{ with $D.players }}
+<div class="win n1a n1a--ppl{{ with $.Get "class" }} {{ . }}{{ end }}">
+  <div class="win__title">
+    <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>player_awards.exe<span class="win__cursor" aria-hidden="true">_</span></span>
+    <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+  </div>
+  <div class="n1a__tbl">
+  <table class="cfb__table">
+    <thead><tr><th data-k="0">Player</th><th data-k="1" data-num title="ESEA seasons with 1NT">Seasons</th><th data-k="2" data-num title="official maps for 1NT: league, cups, qualifiers">Maps</th><th data-k="3" data-num title="five-kill rounds, every official 1NT map">Aces</th><th data-k="4" data-num title="division honors: top 10 or top 10% of the division on RWA, ARK Rating, ADR, K/D, KPR or HS%">Honors</th></tr></thead>
+    <tbody>
+    {{- range . }}
+    <tr><td>{{ with .country }}{{ partial "px/flag.html" . }}{{ end }}{{ .name }}</td><td class="cfb__num">{{ len .seasons }}</td><td class="cfb__num">{{ .maps | default "—" }}</td><td class="cfb__num">{{ .aces | default 0 }}</td><td class="cfb__num">{{ len .hon }}</td></tr>
+    {{- end }}
+    </tbody>
+  </table>
+  </div>
+  <div class="n1a__ppl">
+    {{- range . }}{{ if .hon }}
+    <div class="n1a__card">
+      <div class="n1a__name">{{ with .country }}{{ partial "px/flag.html" . }}{{ end }}{{ .name }}</div>
+      <ul class="n1a__hon">
+        {{- range .hon }}
+        <li title="#{{ .r }} of {{ .n }} in {{ .div }} on {{ .k }}{{ with .v }} ({{ . }}){{ end }}">{{ partial "px/trophy.html" (dict "ic" "ribbon" "t" .t) }}<span>{{ if eq .r 1 }}Division leader{{ else }}Top {{ .top }}{{ end }} {{ .k }}</span><span class="n1a__rk">S{{ .s }} {{ index (split .div " ") 0 }}</span><span class="n1a__rk">#{{ .r }} of {{ .n }}</span></li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}{{ end }}
+  </div>
+  <div class="win__status"><span title="division = every player in 1NT's regular-season division with 40% of the most-played player's maps; RWA and ARK over the season's league maps, box stats over the regular season">player awards · official maps only</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+</div>
+<script>document.querySelectorAll('.n1a--ppl').forEach(function (w) {
+  var tb = w.querySelector('table'); if (!tb || tb.dataset.s) return; tb.dataset.s = 1;
+  var cur = -1, dir = 1;
+  tb.tHead.querySelectorAll('th[data-k]').forEach(function (th) {
+    th.tabIndex = 0;
+    function go() {
+      var k = +th.dataset.k, num = th.hasAttribute('data-num');
+      dir = k === cur ? -dir : (num ? -1 : 1); cur = k;
+      var rows = [].slice.call(tb.tBodies[0].rows);
+      rows.sort(function (a, b) {
+        var x = a.cells[k].textContent.trim(), y = b.cells[k].textContent.trim();
+        if (num) { x = parseFloat(x); y = parseFloat(y); x = isNaN(x) ? -1e9 : x; y = isNaN(y) ? -1e9 : y; return (x - y) * dir; }
+        return x.localeCompare(y) * dir;
+      });
+      rows.forEach(function (r) { tb.tBodies[0].appendChild(r); });
+      tb.tHead.querySelectorAll('th').forEach(function (h) { h.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+    }
+    th.addEventListener('click', go);
+    th.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+});</script>
+{{- end }}
+{{- end }}
+{{- end -}}

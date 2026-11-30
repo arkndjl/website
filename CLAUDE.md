@@ -171,6 +171,14 @@
 - Elo (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page and card, never "talent" or "stars"; the FACEIT elo column
   beside it is "FACEIT". The numbers and the grade (`grade()` in fetch_esea.mjs, `talent` keys in the data) are unchanged.
 
+## 1NT accolades (1NT > accolades, /1nt/#accolades; Noah, Nov 30)
+
+- `scripts/esea_accolades.py` -> `data/esea_accolades.json` (esea.yml after milestones; `--test`), drawn by `layouts/shortcodes/n1acc.html`
+  (trophy case shelf, player awards, league finishes, cups) with pixel trophies `layouts/partials/px/trophy.html`. Nothing typed: finishes,
+  playoffs and division ranks from data/esea_milestones.json, cups from the FACEIT history under the 1NT name, prize money from FACEIT's
+  Season Finals table. A player honor = top 10 or top 10% of the division pool on RWA, ARK, ADR, K/D, KPR or HS%. MVP counts live in the
+  MVP tracker, not here.
+
 ## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)
 
 - `scripts/esea_world.py` -> `data/esea_world.json` (esea-research.yml, Mondays): every region's ESEA results through
