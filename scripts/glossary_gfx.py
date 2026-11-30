@@ -130,7 +130,7 @@ def nba():
 
 def nhl():
     S = seasons('static/data/nhl-war/20*.json')
-    fit = J('data/nhl_war.json')
+    fit = J('data/nhl_war.json'); NP = J('data/nhl_public_research.json')['metrics']
     wts = J('data/nhl_war_fit.json')['wts']                 # the Marcel weights, newest season first
     fy = yr2(min(s['season'] for s in fit['seasons']), max(s['season'] for s in fit['seasons'] if s['games'] >= 82))
     rows = [dict(p, lab=d['label']) for d in S for p in d['players']]
@@ -141,8 +141,9 @@ def nhl():
         'what': 'The wins a player added over a replacement-level player, from what happened on the ice.',
         'use': 'It is descriptive value, who drove results this season, and it sums to team goal differential.',
         'f': ['5v5 on-ice xG vs teammates', '+ PP xG / 5 + PK / 4', '+ finishing + penalties', f"÷ {fit['goalsPerWin']} goals a win"],
-        'test': {'t': 'team WAR vs team goal differential, same season', 'tiles': [['R²', f"{fit['r2Same']:.3f}".lstrip('0'), 'same season'], ['team seasons', f"{fit['teamSeasons']}", fy]],
-                 'n': 'projection test: see pWAR'},
+        'test': {'t': "the team's goal differential, same season · R²", 'lo': False, 'unit': '',
+                 'rows': [['WAR', NP['WAR']['describe'], 1], ['points a 60', NP['points a 60']['describe'], 0], ['goals a 60', NP['goals a 60']['describe'], 0]],
+                 'n': f"next season: WAR {d3(NP['WAR, skaters']['team'])}, points {d3(NP['points a 60']['team'])}, pWAR {d3(NP['pWAR']['team'])} · {fy}"},
         'viz': {'kind': 'dist', 't': f"skaters 500+ min · {S[-1]['label']}", 'unit': '',
                 'bins': hist([p['war'] for p in sk], -2, 6, .5), 'mark': 0, 'marks': [[0, 'repl']]},
         'top': {'t': f'best season per player · {yrs}', 'rows': [[p['n'], p['lab'], p['tm'], p['war']] for p in best(rows, 'war')], 'dec': 2},
