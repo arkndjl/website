@@ -30,6 +30,8 @@ jobs:
           /tmp/gv/bin/python scripts/cbb_games.py --smoke
       - name: ARKRANK world rating self-test (scripts/esea_world.py, scripts/esea_rate.py)
         run: /tmp/gv/bin/python scripts/esea_world.py --test
+      - name: Series MVP rule and half scores
+        run: node scripts/series_mvp.mjs --test
       - name: 1NT playoff stakes self-test (scripts/esea_playoffs.mjs)
         run: node scripts/esea_playoffs.mjs --test
       - name: CS2 team cards self-test (scripts/cs2_teamcards.py)

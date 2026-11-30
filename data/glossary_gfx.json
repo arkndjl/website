@@ -9647,7 +9647,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Nov 30 2026 23:04 UTC",
+   "t": "every feed at the last build · Nov 30 2026 23:05 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -18691,7 +18691,7 @@
    "tiles": [
     [
      "labels",
-     "522",
+     "524",
      ""
     ],
     [
@@ -18701,7 +18701,7 @@
     ],
     [
      "own entry",
-     "221",
+     "223",
      "metrics"
     ]
    ],
@@ -18775,7 +18775,7 @@
     ],
     [
      "own entry",
-     "221",
+     "223",
      "metrics"
     ]
    ],
@@ -18927,7 +18927,7 @@
     ],
     [
      "own entry",
-     "221",
+     "223",
      "metrics"
     ]
    ],
@@ -19070,7 +19070,7 @@
     ],
     [
      "own entry",
-     "221",
+     "223",
      "metrics"
     ]
    ],
@@ -19241,7 +19241,7 @@
     ],
     [
      "own entry",
-     "221",
+     "223",
      "metrics"
     ]
    ],
@@ -19420,7 +19420,7 @@
     ],
     [
      "own entry",
-     "221",
+     "223",
      "metrics"
     ]
    ],
@@ -19588,7 +19588,7 @@
     ],
     [
      "own entry",
-     "221",
+     "223",
      "metrics"
     ]
    ],
@@ -39630,6 +39630,91 @@
    "dec": 0
   },
   "foot": "an index, with no held-out test behind it",
+  "x": 1
+ },
+ "Map MVP / series MVP (1NT)": {
+  "stands": "map and series awards · 1NT",
+  "ab": "MVP",
+  "what": "The 1NT player with the best RWA on a map, and the one with the best RWA over a whole series.",
+  "use": "The 1NT match log, the box score cards, and the MVP and S MVP columns of the season table.",
+  "f": [
+   "map MVP = best map RWA on 1NT",
+   "series RWA = map RWA weighted by rounds",
+   "series MVP = best series RWA, half the rounds played"
+  ],
+  "test": {
+   "t": "awards given, season 59",
+   "tiles": [
+    [
+     "map MVPs",
+     "18",
+     "one a map"
+    ],
+    [
+     "series MVPs",
+     "2",
+     "two or more maps"
+    ],
+    [
+     "players",
+     "6",
+     "with an award"
+    ]
+   ],
+   "n": "descriptive awards, with no held-out test of their own"
+  },
+  "viz": {
+   "kind": "bars",
+   "t": "map MVPs · season 59",
+   "unit": "",
+   "rows": [
+    [
+     "Saintz",
+     6
+    ],
+    [
+     "LAURSEN_111",
+     6
+    ],
+    [
+     "Chawk",
+     2
+    ],
+    [
+     "mf_",
+     2
+    ],
+    [
+     "rezzah",
+     1
+    ],
+    [
+     "mIKEY-_-",
+     1
+    ]
+   ]
+  },
+  "top": {
+   "t": "series MVPs · latest first · series RWA",
+   "rows": [
+    [
+     "Saintz",
+     "Kings Gambit",
+     "",
+     1.5,
+     "47-36"
+    ],
+    [
+     "Saintz",
+     "Tractors",
+     "",
+     3.2,
+     "67-50"
+    ]
+   ],
+   "dec": 1
+  },
+  "foot": "ties go to more kills · ARK Rating stands in when a map has no RWA",
   "x": 1
  }
 }
