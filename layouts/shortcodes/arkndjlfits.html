@@ -141,7 +141,7 @@
 .of-ch button[aria-pressed="true"]{color:#07060b;background:#c8c7ff;border-color:#c8c7ff}
 .of-b{position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000;background:#030306 url({{ "img/px/catalogue-glitch.png" | relURL }}) 0 0/256px 160px;image-rendering:pixelated}
 .of-b,.of-sv-b{container-type:inline-size}
-.of-lb{position:absolute;z-index:40;font-style:italic;font-size:clamp(6px,2.3cqw,12px);line-height:1;letter-spacing:.08em;color:#7fffd4;white-space:nowrap;pointer-events:none;image-rendering:auto}
+.of-lb{position:absolute;z-index:40;font-style:italic;font-size:clamp(6px,1.9cqw,10px);line-height:1;letter-spacing:.06em;text-transform:lowercase;color:#7fffd4;white-space:nowrap;pointer-events:none;image-rendering:auto}
 .of-p{position:absolute;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .of-p canvas{display:block;width:100%;height:100%;image-rendering:auto;transition:transform .12s steps(2)}
 .of-p.is-dk canvas{filter:drop-shadow(0 0 1px rgba(232,230,244,.7)) drop-shadow(0 0 6px rgba(200,199,255,.22))}
@@ -581,18 +581,26 @@
     return m[0] === 'w' ? [v, v * H / W] : [v * W / H, v];
   }
   // the kind an accessory beside the outfit is listed under, and the label for one or several of it
-  var LABH = 6, LABW = 2.1;   // a label's height and width a letter, in the layout's cm
+  // a label's room is a fixed share of the board (Noah, Nov 29: small, lowercase, never on a piece): 4% of its width down (the word and a
+  // clear gap over the piece) and 1.4% a letter across; layout() turns that into the layout's cm once it knows the scale
+  var LABPH = 4, LABPW = 1.4;
   function kind(r) {
     var n = (r.n || '').toLowerCase();
     if (r.s === 'jew') return /bracelet/.test(n) ? 'bracelet' : /earring|stud/.test(n) ? 'earring' : /\bring\b/.test(n) ? 'ring' : /pendant/.test(n) ? 'pendant' : /chain|necklace/.test(n) ? 'chain' : 'watch';
     return /wallet|card/.test(n) ? 'wallet' : /pouch/.test(n) ? 'pouch' : /\bbelt\b(?! bag)/.test(n) ? 'belt' : /bag|crossbody|cross-body|backpack|fanny|squire|hyco/.test(n) ? 'bag' : 'glasses';
   }
   function plural(k, rs) {
-    if (k === 'glasses') return 'GLASSES';
+    if (k === 'glasses') return 'glasses';
     var many = rs.length > 1 || (k === 'earring' && /earrings/i.test(rs[0].n || ''));
-    return (many ? (k === 'watch' || k === 'pouch' ? k + 'es' : k + 's') : k).toUpperCase();
+    return many ? (k === 'watch' || k === 'pouch' ? k + 'es' : k + 's') : k;
   }
   function layout(f) {
+    // the scale depends on the labels' room and the labels' room on the scale: three passes settle it
+    var lh = 6, lw = 2.1, o = null;
+    for (var i = 0; i < 3; i++) { o = layout0(f, lh, lw); lh = LABPH / o.k; lw = LABPW / o.k; }
+    return layout0(f, lh, lw);
+  }
+  function layout0(f, LABH, LABW) {
     var P = [], top = f.top, y = 0, hood = /hood/i.test(top.n || '');
     function put(r, cx, ty, sc) { var d = sized(r, sc), o = { r: r, x: cx - d[0] / 2, y: ty, w: d[0], h: d[1] }; P.push(o); return o; }
     function at(r, fx, x, ty) { var d = sized(r), o = { r: r, x: x - d[0] * fx, y: ty, w: d[0], h: d[1] }; P.push(o); return o; }   // its fraction fx on x
@@ -684,6 +692,7 @@
     var k = Math.min(92 / (x1 - x0), 92 * 1.25 / (y1 - y0)), ox = (100 - k * (x1 - x0)) / 2, oy = (100 - k * (y1 - y0) / 1.25) / 2;
     var out = P.map(function (o) { return { r: o.r, m: !!o.m, col: o.col || 0, cx: o.col ? ox + k * (o.cx - x0) : 0, b: [ox + k * (o.x - x0), oy + k * (o.y - y0) / 1.25, k * o.w, k * o.h / 1.25] }; });
     // labels: x = the column's inner edge (%), y = the label's top (%), sd = 1 reads from the edge rightwards, -1 ends on it
+    out.k = k;
     out.labs = labs.map(function (l) { return { t: l.t, x: ox + k * (l.x - x0), y: oy + k * (l.y - y0) / 1.25, sd: l.sd }; });
     return out;
   }

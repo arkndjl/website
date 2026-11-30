@@ -5811,13 +5811,13 @@
     g.imageSmoothingEnabled = false;
     // a lilac #n beside each piece (Noah, Nov 29: no box): left of it (middle, then top), else right, else above, else below, wherever it
     // covers no piece and no other number; on its top-left corner when there is no such place
-    var NF = 'italic 40px ' + FONT, LF = 'italic 28px ' + FONT;
+    var NF = 'italic 40px ' + FONT, LF = 'italic 24px ' + FONT;
     // the small word over each group of accessories beside the outfit (BRACELETS, BAG, WATCH), on its column's inner edge
     var placed = [];
     g.font = LF; g.fillStyle = C.teal; g.textBaseline = 'top';
     (D.labs || []).forEach(function (l) {
-      var t = l.t.split('').join('\u200a'), tw0 = Math.ceil(g.measureText(t).width), LX = ox + k0 * 8 * l.x, LY = oy + k0 * 10 * l.y, X0 = l.sd > 0 ? LX : LX - tw0;
-      g.fillText(t, X0, LY); placed.push({ X: X0, Y: LY, W: tw0, H: 30 });
+      var t = l.t.toLowerCase().split('').join('\u200a'), tw0 = Math.ceil(g.measureText(t).width), LX = ox + k0 * 8 * l.x, LY = oy + k0 * 10 * l.y, X0 = l.sd > 0 ? LX : LX - tw0;
+      g.fillText(t, X0, LY); placed.push({ X: X0, Y: LY, W: tw0, H: 26 });
     });
     g.textBaseline = 'middle'; g.font = NF;
     function hits(bx) { return rects.concat(placed).some(function (q) { var X = q.dx != null ? q.dx : q.X, Y = q.dy != null ? q.dy : q.Y, W = q.dw != null ? q.dw : q.W, H = q.dh != null ? q.dh : q.H; return bx.X < X + W && bx.X + bx.W > X && bx.Y < Y + H && bx.Y + bx.H > Y; }) || bx.X < x + 8 || bx.Y < sy + 8 || bx.X + bx.W > x + w - 8 || bx.Y + bx.H > sy + sh - 8; }
