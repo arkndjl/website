@@ -1,9 +1,9 @@
 {
 "asof":"2026-11-29",
-"n":129,
+"n":131,
 "count":{
 "watching":1,
-"waiting":124,
+"waiting":126,
 "shipped":4
 },
 "next":[
@@ -1610,6 +1610,22 @@
 "state":"waiting"
 },
 {
+"key":"xpm_role_d",
+"t":"NBA D-XPM: the minutes-a-game term, its size and whether it holds with 2026-27 added",
+"sp":[
+"NBA"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: next-season team defense R² .411 to .448 at b = .4 (7 of 9 pairs), team net .668 to .676; picked on the other pairs b came out .7 to 1.0 (.458) and half of it shipped",
+"trigger":"2026-27 finished",
+"gate":"next-season team defense above D-XPM without the term, leave one pair out, bootstrap p >= .9, with the 2026-27 to 2027-28 pair in",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"xpm_side_lead",
 "t":"NBA O-XPM and D-XPM against O/D-DPM and O/D-BPM with 2026-27 added",
 "sp":[
@@ -1618,9 +1634,25 @@
 "ar":"metrics",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 29: D-XPM .409 against .396 (D-DPM) and .377 (D-BPM); O-XPM .645 against .643 and .617; the lead over DPM is inside the noise on both sides",
+"was":"Nov 30: with the minutes-a-game term D-XPM .447 against .396 (D-DPM) and .377 (D-BPM); O-XPM .645 against .643 and .617, level with O-DPM",
 "trigger":"2026-27 finished",
 "gate":"next-season team rating on that side above both public halves, bootstrap p >= .95",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"xpm_onoff_side",
+"t":"NBA O-XPM and D-XPM: on-off by side and box terms on top of the blend",
+"sp":[
+"NBA"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: his own side's on-off lost on both sides (defense .402 against .411, offense .635 against .645); the other side's on-off helped defense (.451), read as role; box terms, a minutes shrink on every row and a team adjustment by minutes all failed; nothing passed for offense",
+"trigger":"2026-27 finished",
+"gate":"next-season team rating on that side above live, leave one pair out, bootstrap p >= .9",
 "due":"2027-07-20",
 "est":1,
 "state":"waiting"
