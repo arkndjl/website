@@ -38,8 +38,9 @@ body.is-check{background:#30303a}
     matchup: { t: 'matchup', parts: ['head', 'tape'], em: 46, px: 1300 },
     maps: { t: 'map pool', parts: ['maps'], em: 50, px: 1400 },
     veto: { t: 'veto', parts: ['veto'], em: 56, px: 1500 },
-    lineups: { t: 'lineups', parts: ['lineups'], em: 58, px: 1500 },
+    lineups: { t: 'lineups', parts: ['lineups'], em: 66, px: 1600 },
     duel: { t: 'duel', parts: ['duels'], em: 24, px: 760 },
+    player: { t: 'player', parts: ['player'], em: 34, px: 1000 },
     wp: { t: 'win chance', parts: ['wp'], em: 34, px: 1100 },
     form: { t: 'season form', parts: ['form'], em: 40, px: 1200 },
     path: { t: 'bracket path', parts: ['path'], em: 40, px: 1200 },
@@ -55,6 +56,7 @@ body.is-check{background:#30303a}
     var attrs = function (p) {
       var a = Object.assign({}, sc.attr || {});
       if (p === 'duels') a['data-n'] = n ? n[1] : (q.get('n') || '1');
+      if (p === 'player') a['data-p'] = (q.get('p') || '').replace(/["<>&]/g, '');
       if (p === 'box') a['data-m'] = q.get('m') || 'last';
       return Object.keys(a).map(function (k) { return ' ' + k + '="' + a[k] + '"'; }).join('');
     };

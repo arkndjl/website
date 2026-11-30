@@ -23,6 +23,8 @@
 - 1NT and LAURSEN_111 stats come from one synced source.
 - Caster hub (Noah, Nov 30): 1NT > caster holds what the caster reads on air and the OBS browser sources; its numbers are
   the preview's own, never a second model (CLAUDE.md, Caster hub).
+- 1NT numbers (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page, the FACEIT elo column beside it "FACEIT"; the
+  caster hub shows official maps only (no pugs), and Role+ is a player against the others in his role (100 = the average one).
 
 ## ST. CLAIRE (/stclaire/)
 

@@ -3447,7 +3447,7 @@
     g.font = '38px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, d.when, cw), x + w / 2, hy + 110);
     g.fillStyle = C.lilac; g.fillText(fit(g, d.event, cw), x + w / 2, hy + 160);
     // tale of the tape: one labelled row per number, 1NT left of the label, the opponent right of it
-    var rows = [['STANDINGS', d.us.std, d.them.std], ['RECORD', d.us.rec, d.them.rec], ['TALENT', d.us.talent, d.them.talent]]
+    var rows = [['STANDINGS', d.us.std, d.them.std], ['RECORD', d.us.rec, d.them.rec], ['ELO', d.us.talent, d.them.talent]]
       .filter(function (r) { return r[1] != null && r[1] !== '' || r[2] != null && r[2] !== ''; });
     var ry = hy + 260, RR = 58, lx = x + w / 2 - 250, rx = x + w / 2 + 250, bx = x + 60, bw = w - 120;
     rows.forEach(function (r, i) {
@@ -3455,7 +3455,7 @@
       g.textAlign = 'center'; g.font = '34px ' + FONT; g.fillStyle = C.lilac; g.fillText(r[0], x + w / 2, cy);
       [1, 2].forEach(function (s) {
         var v = r[s]; if (v == null || v === '') return;
-        if (r[0] === 'TALENT') {   // the five's mean, drawn as stars (half steps) with the number outside them
+        if (r[0] === 'ELO') {   // the five's mean, drawn as stars (half steps) with the number outside them
           var sw = 5 * (40 + 6) - 6, sx = s === 1 ? lx - sw : rx; drawStars(g, sx, cy, Math.round(v * 2) / 2, 40);
           g.font = '36px ' + FONT; g.fillStyle = C.white; g.textAlign = s === 1 ? 'right' : 'left'; g.fillText(Number(v).toFixed(2), s === 1 ? sx - 18 : sx + sw + 18, cy); return;
         }
@@ -3498,7 +3498,7 @@
     for (var k = 0; k < 2; k++) {
       var L = k ? d.theirFive : d.five, label = (k ? d.opp : '1NT').toUpperCase() + ' · PROJECTED FIVE';
       g.font = '48px ' + FONT; g.fillStyle = k ? C.down : C.teal; g.fillText(label, bx, ly);
-      g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText('ROLE', bx + 12 + (bw - 24) * 0.5, ly); var hd = L.some(function (q) { return q.rwa != null; }) ? 'TALENT · CAREER RWA · ARK' : 'TALENT · FORM ARK', hf = 32;   // preview RWA = career league maps
+      g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText('ROLE', bx + 12 + (bw - 24) * 0.5, ly); var hd = L.some(function (q) { return q.rwa != null; }) ? 'ELO · CAREER RWA · ARK' : 'ELO · FORM ARK', hf = 32;   // preview RWA = career league maps
       while (hf > 20 && g.measureText(hd).width > (bw - 24) * 0.26) { hf--; g.font = hf + 'px ' + FONT; }
       g.fillText(hd, bx + 12 + (bw - 24) * 0.74, ly);
       ly += 90;
