@@ -881,16 +881,48 @@
      "short": "XPM for a college season: Barttorvik BPM's split of credit inside the team, on team totals that track wins.",
      "body": [
       "For each side, rXPM = BPM + the team's minutes-weighted mean of (GBPM - BPM). GBPM is the minutes-weighted mean of his games' BPM (Barttorvik).",
-      "Team totals equal GBPM's, and the gaps between teammates equal BPM's.",
+      "Team totals equal GBPM's, and the gaps between teammates equal BPM's, and then every row carries 100 minutes of the mean of that season's players under 200 minutes on each side, which moves a regular about a tenth of the way and a 40-minute line most of it.",
       "Team totals, 2007-08 to 2025-26: wins above bubble a game R² is .888 compared to .880 for BPM (t = 11.3, 19/19), and win% is .676 compared to .652 (19/19). On adjusted margin, which is BPM's own anchor, it is .9954 compared to .9996.",
       "The split inside the team is tested on who sat out: game margin, adjusted for opponent and site, minus the team's season mean, on the minutes-weighted rating of the players who played, with ratings from the other games.",
       "Against GBPM, all rotation players are t = 3.03 (14/19), starters are t = 4.85 (17/19), and split halves are t = 1.89 (11/19). Against BPM it is identical.",
-      "Next season, which isn't its job, team R² is .624, GBPM .611 (t = 3.37) and BPM .642. pXPM is the projection.",
+      "Next season, which isn't its job, team R² over 18 season pairs is .659, compared to .647 for BPM and .614 for GBPM as published. Before the shrink it read .629 and trailed BPM, and the shrink won 18 of 18 pairs picked on the others. BPM given the same shrink reads .674, so the team shift still costs a little next season, and what it buys is the team totals above. pXPM is the projection.",
       "Its SD is 3.62 (BPM 3.81), its r with BPM is .998, and the mean gap between the two is .24.",
       "O/D blends of BPM and GBPM, college box weights fit to who sat out, wins or capped-margin anchors, and GBPM moved toward raw net rating (a schedule artifact) all failed held out.",
       "As a model input in place of BPM it failed held out: the ten award voter models (t = -1.48 to .36), Transfer% (t = -5.09), Ret% (t = -.19) and the school development outcome (rolling gain 2.50% on BPM, 2.04% on rXPM). Those stay on BPM. Award conviction and the stats shown beside the awards use XPM."
      ],
      "where": "CBB board (XPM), VORX/XPM leaders, stats, portal, award conviction, all-time list",
+     "sports": [
+      "CBB"
+     ]
+    },
+    {
+     "term": "O-XPM (CBB)",
+     "short": "O-XPM is the offense half of college XPM, the points a player adds on offense per 100 possessions over an average D-I player, as played.",
+     "body": [
+      "For the offense side, O-XPM = O-BPM + the team's minutes-weighted mean of (O-GBPM - O-BPM), where both are Barttorvik's and GBPM is the minutes-weighted mean of his games' BPM, and then every row carries 100 minutes of the mean of that season's players under 200 minutes. A 40-minute line that reads +15 in the box score lands close to that mean, while a 1,000-minute regular moves about a tenth of the way.",
+      "Over the 18 season pairs from 2007-08 to 2025-26, O-XPM on next season's minutes explains .547 of next season's team adjusted offense, compared to .537 for O-BPM and .487 for the offense half of game BPM, and it was ahead of O-BPM in 14 of the 18 pairs and of game BPM in 18.",
+      "Before the shrink it read .516, and the shrink, picked on the other pairs each time, won all 18. The public halves given the same shrink read .565 for O-BPM and .525 for game BPM, so most of the lead over the published numbers comes from the low-minute rows, which the published numbers leave as they are.",
+      "This season's team adjusted offense from the minutes-weighted sum is .990, compared to 1.000 for O-BPM, whose team totals are set on adjusted efficiency itself. A player's O-XPM against the mean of his next season's O-BPM and game BPM half is r = .647, compared to .599 for O-BPM.",
+      "The NBA team adjustment, where the team's sum is set equal to its adjusted offense, lost to the game BPM shift next season (.501 to .516), and box terms on top (assist rate, usage, true shooting, offensive rebounds, turnovers, free throw rate, and threes) failed held out as well (.496).",
+      "O-XPM and D-XPM add up to XPM. VORX reads the unshrunk number, since it has its own shrink of the same size."
+     ],
+     "where": "CBB stats, VORX/XPM leaders, board hover",
+     "sports": [
+      "CBB"
+     ]
+    },
+    {
+     "term": "D-XPM (CBB)",
+     "short": "D-XPM is the defense half of college XPM, the points a player saves on defense per 100 possessions over an average D-I player, as played.",
+     "body": [
+      "For the defense side, D-XPM = D-BPM + the team's minutes-weighted mean of (D-GBPM - D-BPM), where both are Barttorvik's and GBPM is the minutes-weighted mean of his games' BPM, and then every row carries 100 minutes of the mean of that season's players under 200 minutes. A 40-minute line that reads +15 in the box score lands close to that mean, while a 1,000-minute regular moves about a tenth of the way.",
+      "Over the 18 season pairs from 2007-08 to 2025-26, D-XPM on next season's minutes explains .553 of next season's team adjusted defense, compared to .522 for D-BPM and .527 for the defense half of game BPM, and it was ahead of D-BPM in 18 of the 18 pairs and of game BPM in 17.",
+      "Before the shrink it read .521, and the shrink, picked on the other pairs each time, won all 18. The public halves given the same shrink read .551 for D-BPM and .555 for game BPM, so most of the lead over the published numbers comes from the low-minute rows, which the published numbers leave as they are.",
+      "This season's team adjusted defense from the minutes-weighted sum is .987, compared to 1.000 for D-BPM, whose team totals are set on adjusted efficiency itself. A player's D-XPM against the mean of his next season's D-BPM and game BPM half is r = .716, compared to .674 for D-BPM.",
+      "The NBA team adjustment, where the team's sum is set equal to its adjusted defense, lost to the game BPM shift next season (.504 to .521), and box terms on top (steal rate, block rate, defensive rebounds, fouls, and height) failed held out as well (.499).",
+      "Positive is good on both sides, and O-XPM and D-XPM add up to XPM. VORX reads the unshrunk number, since it has its own shrink of the same size."
+     ],
+     "where": "CBB stats, VORX/XPM leaders, board hover",
      "sports": [
       "CBB"
      ]

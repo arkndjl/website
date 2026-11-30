@@ -58,6 +58,46 @@
      "NBA"
     ]
    }
+  },
+  {
+   "section": "value",
+   "after": "rXPM (CBB)",
+   "entry": {
+    "term": "O-XPM (CBB)",
+    "short": "O-XPM is the offense half of college XPM, the points a player adds on offense per 100 possessions over an average D-I player, as played.",
+    "body": [
+     "For the offense side, O-XPM = O-BPM + the team's minutes-weighted mean of (O-GBPM - O-BPM), where both are Barttorvik's and GBPM is the minutes-weighted mean of his games' BPM, and then every row carries {@data/cbb_side_research.json:ship.k|n} minutes of the mean of that season's players under 200 minutes. A 40-minute line that reads +15 in the box score lands close to that mean, while a 1,000-minute regular moves about a tenth of the way.",
+     "Over the 18 season pairs from 2007-08 to 2025-26, O-XPM on next season's minutes explains {@data/cbb_side_research.json:ship.o.XPM.team|d3} of next season's team adjusted offense, compared to {@data/cbb_side_research.json:ship.o.BPM.team|d3} for O-BPM and {@data/cbb_side_research.json:ship.o.GBPM.team|d3} for the offense half of game BPM, and it was ahead of O-BPM in {@data/cbb_side_research.json:ship.o.BPM.pairsBetter|n} of the 18 pairs and of game BPM in {@data/cbb_side_research.json:ship.o.GBPM.pairsBetter|n}.",
+     "Before the shrink it read {@data/cbb_side_research.json:ship.o.XPM before.team|d3}, and the shrink, picked on the other pairs each time, won all 18. The public halves given the same shrink read {@data/cbb_side_research.json:ship.o.BPM shrunk.team|d3} for O-BPM and {@data/cbb_side_research.json:ship.o.GBPM shrunk.team|d3} for game BPM, so most of the lead over the published numbers comes from the low-minute rows, which the published numbers leave as they are.",
+     "This season's team adjusted offense from the minutes-weighted sum is {@data/cbb_side_research.json:ship.o.XPM.describe|d3}, compared to {@data/cbb_side_research.json:ship.o.BPM.describe|d3} for O-BPM, whose team totals are set on adjusted efficiency itself. A player's O-XPM against the mean of his next season's O-BPM and game BPM half is r = {@data/cbb_side_research.json:ship.o.XPM.avg|d3}, compared to {@data/cbb_side_research.json:ship.o.BPM.avg|d3} for O-BPM.",
+     "The NBA team adjustment, where the team's sum is set equal to its adjusted offense, lost to the game BPM shift next season ({@data/cbb_side_research.json:ideas.o.team.grid.xpm|d3} to {@data/cbb_side_research.json:ideas.o.team.grid.live|d3}), and box terms on top (assist rate, usage, true shooting, offensive rebounds, turnovers, free throw rate, and threes) failed held out as well ({@data/cbb_side_research.json:ideas.o.box.team|d3}).",
+     "O-XPM and D-XPM add up to XPM. VORX reads the unshrunk number, since it has its own shrink of the same size."
+    ],
+    "where": "CBB stats, VORX/XPM leaders, board hover",
+    "sports": [
+     "CBB"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "O-XPM (CBB)",
+   "entry": {
+    "term": "D-XPM (CBB)",
+    "short": "D-XPM is the defense half of college XPM, the points a player saves on defense per 100 possessions over an average D-I player, as played.",
+    "body": [
+     "For the defense side, D-XPM = D-BPM + the team's minutes-weighted mean of (D-GBPM - D-BPM), where both are Barttorvik's and GBPM is the minutes-weighted mean of his games' BPM, and then every row carries {@data/cbb_side_research.json:ship.k|n} minutes of the mean of that season's players under 200 minutes. A 40-minute line that reads +15 in the box score lands close to that mean, while a 1,000-minute regular moves about a tenth of the way.",
+     "Over the 18 season pairs from 2007-08 to 2025-26, D-XPM on next season's minutes explains {@data/cbb_side_research.json:ship.d.XPM.team|d3} of next season's team adjusted defense, compared to {@data/cbb_side_research.json:ship.d.BPM.team|d3} for D-BPM and {@data/cbb_side_research.json:ship.d.GBPM.team|d3} for the defense half of game BPM, and it was ahead of D-BPM in {@data/cbb_side_research.json:ship.d.BPM.pairsBetter|n} of the 18 pairs and of game BPM in {@data/cbb_side_research.json:ship.d.GBPM.pairsBetter|n}.",
+     "Before the shrink it read {@data/cbb_side_research.json:ship.d.XPM before.team|d3}, and the shrink, picked on the other pairs each time, won all 18. The public halves given the same shrink read {@data/cbb_side_research.json:ship.d.BPM shrunk.team|d3} for D-BPM and {@data/cbb_side_research.json:ship.d.GBPM shrunk.team|d3} for game BPM, so most of the lead over the published numbers comes from the low-minute rows, which the published numbers leave as they are.",
+     "This season's team adjusted defense from the minutes-weighted sum is {@data/cbb_side_research.json:ship.d.XPM.describe|d3}, compared to {@data/cbb_side_research.json:ship.d.BPM.describe|d3} for D-BPM, whose team totals are set on adjusted efficiency itself. A player's D-XPM against the mean of his next season's D-BPM and game BPM half is r = {@data/cbb_side_research.json:ship.d.XPM.avg|d3}, compared to {@data/cbb_side_research.json:ship.d.BPM.avg|d3} for D-BPM.",
+     "The NBA team adjustment, where the team's sum is set equal to its adjusted defense, lost to the game BPM shift next season ({@data/cbb_side_research.json:ideas.d.team.grid.xpm|d3} to {@data/cbb_side_research.json:ideas.d.team.grid.live|d3}), and box terms on top (steal rate, block rate, defensive rebounds, fouls, and height) failed held out as well ({@data/cbb_side_research.json:ideas.d.box.team|d3}).",
+     "Positive is good on both sides, and O-XPM and D-XPM add up to XPM. VORX reads the unshrunk number, since it has its own shrink of the same size."
+    ],
+    "where": "CBB stats, VORX/XPM leaders, board hover",
+    "sports": [
+     "CBB"
+    ]
+   }
   }
  ]
 }
