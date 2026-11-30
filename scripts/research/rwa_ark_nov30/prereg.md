@@ -141,3 +141,15 @@ in place of the 90-day cache (which holds pugs). Ridge strength from .15, .05, .
 or none), picked by fitting seasons 53-55 and scoring 56-57. ONE held read against the shipped weights.
 PASS = held squared error lower, t <= -2 by match day, both seasons. `ridge` ships when it passes; `ols` and `plus`
 are logged as passed and not shipped (retest: a credit split inside the five needs round-level data, see Q3).
+
+## Amendment after `ridge` (written before its weights were run through the RWA gate)
+
+`ridge` passed (held R2 .910 to .917, t -6.25, both seasons), at a ridge strength (.015 x n) weak enough that it too
+puts damage at zero (.0005) and opening duels near it (.003). The team fit keeps moving credit from damage to the
+kill whatever the prior. Whether that loses something real about the player is a question the next match can answer
+and the same map cannot: the `ridge` weights are run as RWA's row values in the final Q2a stack.
+- Not worse than the shipped weights there (held t < 2): damage carries nothing beyond the kill for the player either,
+  and `ridge` ships as ARK Rating's weights.
+- Worse at t >= 2: the team fit strips signal that belongs to the player. ARK Rating keeps its weights (the split by
+  prior), `ridge` is logged as passed on the map and not shipped, and the split inside a five waits for round-level
+  data (retest, Q3).
