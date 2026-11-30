@@ -4425,6 +4425,8 @@ html.menu-locked, html.menu-locked body { overflow: hidden; overscroll-behavior:
 .menu--mobile .menu-grp__links { padding-left: 12px; }
 .menu--mobile .menu__dropdown .menu-grp__links a { flex: 1 1 auto; border-bottom: 0; }
 .menu--mobile .menu-child .menu-grp__links a { padding-left: 10px !important; }
+.menu--mobile .menu-pair .menu-grp__links { padding-left: 0; flex-wrap: nowrap; }
+.menu--mobile .menu-pair .menu-grp__links a { flex: 1 1 0; min-width: 0; }
 .arknav__grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .arknav__glabel { margin-left: 4px; font-size: 0.8em; color: color-mix(in srgb, var(--foreground) 60%, transparent); white-space: nowrap; }
 @media (max-width: 684px) { .arknav__grp { flex: none; flex-wrap: nowrap; } }
