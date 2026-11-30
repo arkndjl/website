@@ -282,7 +282,7 @@
   old pick/ban teamGFX is gone. Card: rank plaque (world rank when the pack has one, else ARK rank), tiles, trend (1NT world rank by week, else series win
   share by month) and last ten, trophy case (pixel cups by event tier: S gold, A platinum, B lilac, else teal; medals and arrows for ESEA playoff runs
   and promotions), finishes, accolades, roster (RWA, or FACEIT elo / level with the px-faceit10 badge, never stars), roster
-  moves, map pool, results, upcoming. Every rank on the card and dropdown is the world rank, pro teams too, never Valve's (Noah, Nov 30). A new box = a list in the pack and a `tbCol` in buildCsTeam and a `box()` in the partial.
+  moves, map pool, results, upcoming. A roster flag is the player board's, else bo3.gg's player directory (`nat_of`). Every rank on the card and dropdown is the world rank, pro teams too, never Valve's (Noah, Nov 30). A new box = a list in the pack and a `tbCol` in buildCsTeam and a `box()` in the partial.
 - Data: `scripts/cs2_teamcards.py` -> `static/data/cs2teams/<0-f>.json` (shard = the key's character codes summed, mod 16;
   the same in gfx.js `csShard` and the partial) and `data/cs2_teamcards.json`; cs2.yml reruns it after a `--pull` of bo3.gg's
   events with every placement and prize (`scripts/data/cs2_tourn.json.gz`, 60 days back each run, `--full` for all), esea.yml

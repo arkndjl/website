@@ -284,6 +284,24 @@ def build():
     prw = {}
     for p in PB:
         prw.setdefault((p.get("tk"), (p.get("n") or "").lower()), p)
+    # a roster player off the player board takes his country from bo3.gg's player directory: the row on this team, else a
+    # nickname every row of which names one country (two players sharing a name with two countries get no flag)
+    try:
+        PD = json.loads(gzip.open(ROOT / "scripts" / "data" / "cs2_pdir.json.gz").read())
+    except OSError:
+        PD = {}
+    pdt, pdn = {}, defaultdict(set)
+    for v in PD.values():
+        if isinstance(v, list) and len(v) > 4 and v[1] and v[3] and len(v[3]) == 2:
+            pdt[(v[4], v[1].lower())] = v[3].lower()
+            pdn[v[1].lower()].add(v[3].lower())
+
+    def nat_of(k_, n_):
+        c = pdt.get((tid.get(k_), n_.lower()))
+        if not c and len(pdn.get(n_.lower(), ())) == 1:
+            c = next(iter(pdn[n_.lower()]))
+        return c
+
     rgs = defaultdict(list)
     for t in teams:
         rgs[t.get("rg") or ""].append(t["k"])
@@ -352,7 +370,7 @@ def build():
         P["ros"] = []
         for n in t.get("ros") or []:
             p = prw.get((k, n.lower())) or {}
-            P["ros"].append({"n": n} | ({"rwa": p["rwa"]} if p.get("rwa") is not None else {}) | ({"nat": p["nat"]} if p.get("nat") else {}))
+            P["ros"].append({"n": n} | ({"rwa": p["rwa"]} if p.get("rwa") is not None else {}) | (lambda c_: {"nat": c_} if c_ else {})(p.get("nat") or nat_of(k, n)))
         # moves: the transactions tab's rows for this team, else lineups
         mv = []
         for x in V.get("tx") or []:
