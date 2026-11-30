@@ -239,7 +239,7 @@
 ## RWA and ARK Rating (ESEA; Noah's question, Nov 30)
 
 - Which leads (`scripts/research/rwa_ark_nov30/`, `prereg.md` first -> `data/rwa_ark_research.json`): ARK Rating leads every
-  descriptive 1NT and LAURSEN_111 surface (box scores, daily recap and its card, map and series MVPs, form charts, season tables
+  descriptive 1NT and LAURSEN_111 surface (box scores, daily recap and its card, the MVP tracker's columns, form charts, season tables
   and cards, milestones; one map R2 .91 against .51, season round share r .959 against .809), RWA leads every forecast (preview,
   scouting, team RWA, league pricer, caster matchup; next match log loss .6021 against .6564, next season r .679 against .630).
   The pro CS2 board has only RWA. A new 1NT table or card picks its lead column by this rule; `headSeason` in data/esea_rwa.json.
@@ -250,8 +250,10 @@
   data/esea_rwa_fit.json and `temperature.bo3.c_now` (.599); fetch_esea.mjs reads the slope from data/esea_rwa.json, 14.2 without it.
 - ARK Rating keeps its weights: refits on team sums passed on the held map and failed as RWA row values (t 2.46); the credit split
   inside a five waits on round data from demos (retest `esea_ark_weights_split`). Failed RWA settings: retest `esea_rwa_settings`.
-- Pro CS2 RWA (`cross_cs2.py`): 32 opponent passes passed (`it` in `ratings()` of scripts/cs2_players.py, `DEF`); the stat-by-stat
-  and match shrinks failed on tune (retest `cs2_rwa_stab_unc`).
+- Pro CS2 RWA (`cross_cs2.py`): 32 opponent passes passed the rating's own test (t -6.62) and wait on the series model check
+  (`cross_cs2_game.py`, retest `cs2_rwa_iters`; `it` in `ratings()` of scripts/cs2_players.py, six until then); the stat-by-stat and
+  match shrinks failed on tune (retest `cs2_rwa_stab_unc`). RWA beside the world rating passed on NA (t -4.79) and needs every
+  region's box lines to ship (retest `arkrank_rwa_input`).
 
 ## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)
 
