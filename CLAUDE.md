@@ -178,6 +178,18 @@
 - Elo (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page and card, never "talent" or "stars"; the FACEIT elo column
   beside it is "FACEIT". The numbers and the grade (`grade()` in fetch_esea.mjs, `talent` keys in the data) are unchanged.
 
+## LAURSEN_111 daily recap (stats > daily_report.exe; Nov 30)
+
+- `scripts/lz_daily.mjs` cuts `data/lz_daily.json` from data/esea.json (esea.yml reruns it; nothing fetched): his PUGs and the ESEA
+  maps he played by ET day (a day runs to 6 AM), last 14 days played. Unlike the 1NT pages and the caster hub, his own recap counts
+  pugs. Each day: six numbers (RWA, Rating, K/D, ADR, HS%, KPR) against his 20 games before the day (point in time, `base` / `vs`,
+  z in standard errors), FACEIT elo change from `pugs.trend` (FACEIT icon, never stars), Role+ and the plus stats on the day's rounds
+  (`plusOf()`, the same formulas as `plus()` in fetch_esea.mjs on `plusBase.B`; keep the two equal), chips (ace, 4K, 3K, opening
+  duels, clutches, team MVPs, best game), RWA by game against the baseline, the day by map. Descriptive, no gate.
+  `node scripts/lz_daily.mjs --test` after a change.
+- Page: `esea part="daily"` in layouts/shortcodes/esea.html (`lzd__` styles). GFX: `buildDaily` in gfx.js (mode `lz-daily`, 4:5),
+  drawn from the day's own JSON on the button. A new stat = a field in lz_daily.mjs, a cell on the page and on the card.
+
 ## 1NT accolades (1NT > accolades, /1nt/#accolades; Noah, Nov 30)
 
 - `scripts/esea_accolades.py` -> `data/esea_accolades.json` (esea.yml after milestones; `--test`), drawn by `layouts/shortcodes/n1acc.html`
@@ -189,6 +201,22 @@
   this season, map MVP and each player's [name, RWA, ARK, rounds], `smvp` from `scripts/series_mvp.mjs` on 2+ map series) ->
   `scripts/esea_mvps.py` -> `data/esea_mvps.json` -> `layouts/shortcodes/n1mvp.html` (mvp_count.exe, mvp_tracker.exe; player_form.exe
   on the history tab: RWA and ARK map by map, 10-map rolling line by rounds). Map MVPs and series MVPs are separate awards, never summed.
+
+## 1NT game model (preview win chance, league pricer, bracket odds; Nov 30)
+
+- Map chance = sig(.316 x FACEIT logit + 14.2 x RWA gap) in `scripts/fetch_esea.mjs` (`RWA_W`), a Bo3 compounded, then the series
+  shrink (Noah's call, Nov 30): series logit x c, c read from `data/esea_game_research.json` temperature.bo3.c_now (`SERIES_T`,
+  `seriesT()`; preview, `quote()` and so the bracket sim). Held Main series said at 80%+ won 79% of 70; the out-of-sample fit missed
+  the gate in Main (t -0.34), retest `esea_series_shrink`.
+- Tests: `scripts/research/esea_game_nov30/` (`prereg.md` first; `feats.py` builds point-in-time rows for every league match in
+  research/esea_matches.json.gz, then `test_a.py` slope, `test_b.py` inputs, `test_a2.py` shrink -> `data/esea_game_research.json`).
+  Failed Nov 30: the slope from earlier seasons, world rating, form (60 / 180 day, last five), season residual, record, team Elo,
+  head to head, continuity, experience, rest, side 1, playoffs; a curve on the gap beat a line but tied the live model (retests
+  `esea_rwa_slope`, `esea_game_inputs`, `esea_top_curve`). The slope climbs by season (the archive starts at season 53), so fit
+  walk forward on the two seasons before, never pooled.
+- Playoff stakes (Noah, Nov 30): once the bracket is drawn `s59_stakes` shows the playoffs: odds of Advanced, Season Finals and the
+  title, series wins each takes through the upper and the lower bracket, win / lose this series, the finish split, prizes kept
+  (`scripts/esea_playoffs.mjs` -> `bracket.odds.po` in data/esea.json; `--test` in the build gate).
 
 ## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)
 
@@ -213,9 +241,17 @@
 - North America rank (Noah, Nov 30): `nar` / `narOf` on `now` and each week = 1NT on the ladder of ARK-rated teams Valve lists in
   the Americas outside South America (the board's flag) and the active NA ESEA fives, by week the same way as the world rank.
   Chart: `layouts/partials/esea/wrchart.html` (world_rank.exe), drawn in the browser at the window's pixel size: world (lilac) and
-  North America (teal) on two inverted scales, regular-season bands (iris), playoff bands (gold), pixel icons for season start,
+  North America (teal) in a panel each on its own axis (Noah, Nov 30: round ranks at both ends, best at the top, the rank today written at the
+  end of the line; the last week carries `now`, so the line ends on the rank shown everywhere else), regular-season bands (iris), playoff bands (gold), pixel icons for season start,
   playoffs, promoted, relegated and best rank, a square a playoff series, a week readout on hover or tap. A new milestone = a
   7 x 7 bitmap in `IC`, a colour in `COL`, a `marks.push` and a legend row.
+  chartGFX (16:9, `buildEseaChart` in gfx.js, mode `esea-chart`): the same `draw()` (`window.__wrk`) at the card's size, painted rect by rect, with both ranks and the key.
+- Board (Noah, Nov 30): Counter-Strike > ARK Ranking lists the whole ladder (`cs2rank.html`): pro teams at their world rank (`pro[k].w` in
+  data/esea_world.json, their place among pro teams plus the ESEA fives seated ahead) and every active ESEA five (`teams[id].on`), Prize
+  (Valve's ledger, trailing 365 days; ESEA amounts are not on file) and Titles (S-tier events for pro teams, division playoff titles for
+  ESEA fives) as sortable columns, and a Region filter (Europe, North America, South America, Asia, Oceania; Valve's region split by flag,
+  an ESEA five by its league region). Every row carries `data-tk` (the ARK key, or the FACEIT team id for an ESEA five). `pro` is rewritten
+  only when esea_world.py runs.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
