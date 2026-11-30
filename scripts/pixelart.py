@@ -1105,10 +1105,25 @@ def counterstrike():
     g = F("eu", vs(["#003399"]))
     for x, y in ((7, 1), (8, 1), (5, 2), (10, 2), (4, 4), (11, 4), (4, 6), (11, 6), (5, 8), (10, 8), (7, 9), (8, 9)):
         g.set(x, y, "#ffcc00")
-    # region flags (Noah, Nov 30): a team with no 3-of-5 country but 3 of 5 from one region; iris field, lilac bands, the region in white
-    for code, lab in (("r-na", "NA"), ("r-sa", "SA"), ("r-asia", "ASIA"), ("r-oce", "OCE"), ("r-af", "AF")):   # "r-": na, sa and af are also country codes
-        g = F(code, vs(["#5b46c2"])); g.rect(0, 0, 16, 1, "#c8aaf0"); g.rect(0, 10, 16, 1, "#c8aaf0")
-        g.ctext(7.5, 3, lab, "#ffffff", font=dict(FONT3W if lab == "NA" else FONT3, I="### .#. .#. .#. ###".split()))
+    # region flags (Noah, Nov 30): a team with no 3-of-5 country but 3 of 5 from one region. A colour a region (teal NA, red SA,
+    # orange Asia, purple Oceania, yellow Africa; blue is the EU flag's), a lighter band top and bottom, and the region's letters
+    # set by hand so they sit dead centre: every plate's letters and gaps add to an even width on the 16-wide field.
+    WN, O4, I2 = "#...# ##..# #.#.# #..## #...#".split(), "#### #..# #..# #..# ####".split(), "## ## ## ## ##".split()
+    for code, field, band, ink, gap, glyphs in (
+            ("r-na", "#1f9e8f", "#7fffd4", "#ffffff", 2, [WN, FONT3["A"]]),                                 # 5 + 2 + 3 = 10
+            ("r-sa", "#c8323c", "#ff8a8f", "#ffffff", 2, [FONT3["S"], FONT3["A"]]),                         # 3 + 2 + 3 = 8
+            ("r-asia", "#d9731a", "#ffb866", "#ffffff", 1, [FONT3["A"], FONT3["S"], I2, FONT3["A"]]),       # 3 + 3 + 2 + 3 + 3 gaps = 14
+            ("r-oce", "#5b46c2", "#c8aaf0", "#ffffff", 1, [O4, FONT3["C"], FONT3["E"]]),                    # 4 + 3 + 3 + 2 gaps = 12
+            ("r-af", "#d9a800", "#ffe680", "#241a3a", 2, [FONT3["A"], FONT3["F"]])):                        # 3 + 2 + 3 = 8
+        g = F(code, vs([field])); g.rect(0, 0, 16, 1, band); g.rect(0, 10, 16, 1, band)
+        wid = sum(len(gl[0]) for gl in glyphs) + gap * (len(glyphs) - 1)
+        assert wid % 2 == 0, code
+        x = (16 - wid) // 2
+        for gl in glyphs:
+            for j, row in enumerate(gl):
+                for i, ch in enumerate(row):
+                    if ch == "#": g.set(x + i, 3 + j, ink)
+            x += len(gl[0]) + gap
     g = F("gr", hs(["#0d5eaf", "#ffffff", "#0d5eaf", "#ffffff", "#0d5eaf", "#ffffff", "#0d5eaf", "#ffffff", "#0d5eaf"], [0, 1, 2, 3, 4, 5, 6, 7, 8, 11]))
     g.rect(0, 0, 6, 5, "#0d5eaf"); g.rect(2, 0, 2, 5, "#ffffff"); g.rect(0, 2, 6, 1, "#ffffff")
     # Israel (Noah, Nov 30): a plain grey box in place of the flag everywhere on the site; the country data is unchanged
