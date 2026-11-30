@@ -25,6 +25,7 @@
   (`scripts/series_mvp.mjs`). The box score card charts only the half and overtime scores FACEIT reports, never invented rounds.
 - LAURSEN_111 daily recap (Nov 30): his own recap counts pugs and ESEA maps together, each day read against his 20 games
   before it; FACEIT elo with the FACEIT icon, no stars (CLAUDE.md, LAURSEN_111 daily recap).
+  League matches and PUGs are always shown apart (a league series as one result with the ESEA mark, the PUG record beside it).
 - Caster hub (Noah, Nov 30): 1NT > caster holds what the caster reads on air and the OBS browser sources; its numbers are
   the preview's own, never a second model (CLAUDE.md, Caster hub).
 - 1NT numbers (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page, the FACEIT elo column beside it "FACEIT"; the

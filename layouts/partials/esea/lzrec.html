@@ -1,0 +1,5 @@
+{{- /* a recap day's results, league and PUGs apart (data/lz_daily.json day): each league series as one result with the ESEA
+       mark, then the PUG record. dict "day" <day> "opp" true adds the opponent. */ -}}
+{{- $dy := .day }}{{ $opp := .opp -}}
+{{- with $dy.lg }}{{ range .series }}<span class="lzd__rec lzd__rec--lg {{ if .win }}is-w{{ else }}is-l{{ end }}" title="ESEA League{{ with .stage }}, {{ . }}{{ end }}{{ if gt (int .bo) 1 }}, best of {{ .bo }}{{ end }}{{ with .opp }}, {{ . }}{{ end }}">{{ partial "esea/lgmark.html" . }}<b>{{ if .win }}W{{ else }}L{{ end }}</b> {{ replace .score "-" "–" }}{{ if $opp }}{{ with .opp }} <span class="lzd__vs">vs {{ . }}</span>{{ end }}{{ end }}</span>{{ end }}{{ end -}}
+{{- with $dy.pug }}<span class="lzd__rec lzd__rec--pug {{ if gt .w .l }}is-w{{ else if lt .w .l }}is-l{{ end }}" title="PUGs: FACEIT, Premier and competitive"><span class="lzd__pl">pugs</span> {{ .w }}–{{ .l }}</span>{{ end -}}
