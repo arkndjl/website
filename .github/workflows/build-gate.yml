@@ -32,6 +32,8 @@ jobs:
         run: /tmp/gv/bin/python scripts/esea_world.py --test
       - name: 1NT playoff stakes self-test (scripts/esea_playoffs.mjs)
         run: node scripts/esea_playoffs.mjs --test
+      - name: CS2 team cards self-test (scripts/cs2_teamcards.py)
+        run: /tmp/gv/bin/python scripts/cs2_teamcards.py --test
       - name: CATALOGUE cutouts (no knocked-out holes, see-through bleed or loose bits; scripts/catalogue_check.py)
         run: |
           python3 -m venv /tmp/cv && /tmp/cv/bin/pip install -q numpy scipy pillow

@@ -3812,219 +3812,248 @@
     }
     return F.canvas;
   }
-  // ---- teamGFX: pick/ban tree. 1NT's move = best expected map win (expectimax); at each opponent move two branches:
-  // HABIT (ban the map they have played least in 90 days, pick the one they play most: held-out decider log loss -1.61
-  // vs -1.95 uniform on ESEA S53-S59 Bo1s) and EDGE (minimax on the player map edges). Expected line = habit.
-  // HABIT_W = the chance a ban is HABIT, fit by likelihood on the played map (scripts/esea_veto_research.py: S53-S57
-  // fit, S58-S59 played-map log loss 1.685 -> 1.632 vs the habit softmax, t -4.6 by day; the minimax decider alone
-  // is the played map 16% of the time, the habit line 37%).
-  var HABIT_W = 0.9;
-  // Knife side: map win % of the team starting T on that map (ARKBOARD Research cs2-side-first, bo3.gg pro maps).
-  function vetoTree(d, weStart) {
-    var bo = +d.bon === 3 ? 3 : 1, P = {}, E = {}, N = {};
-    (d.maps || []).forEach(function (m) { P[m.map] = m.p / 100; E[m.map] = m.edge; });
-    (d.oppMaps || []).forEach(function (m) { N[m.map] = (m.w || 0) + (m.l || 0); });
-    var pool = (d.pool && d.pool.length ? d.pool : Object.keys(P)).filter(function (m) { return m in P; });
-    var A = weStart ? 'us' : 'them', B = weStart ? 'them' : 'us';
-    var S = bo === 3 ? [[A, 'ban'], [B, 'ban'], [A, 'pick'], [B, 'pick'], [A, 'ban'], [B, 'ban']] : [[A, 'ban'], [B, 'ban'], [A, 'ban'], [B, 'ban'], [A, 'ban'], [B, 'ban']];
-    S = S.slice(0, pool.length - 1);
-    function val(pk, dec) {
-      if (bo !== 3) return P[dec];
-      var a = P[pk[0]], b = P[pk[1]], c = P[dec];
-      return a * b + a * (1 - b) * c + (1 - a) * b * c;
-    }
-    function nxt(left, pk, t, m) { return [left.filter(function (x) { return x !== m; }), S[t][1] === 'pick' ? pk.concat(m) : pk]; }
-    function mm(left, pk, t) {
-      if (t === S.length) return val(pk, left[0]);
-      var us = S[t][0] === 'us', best = null;
-      left.forEach(function (m) { var n = nxt(left, pk, t, m), v = mm(n[0], n[1], t + 1); if (best == null || (us ? v > best : v < best)) best = v; });
-      return best;
-    }
-    function oppMoves(left, pk, t) {
-      var act = S[t][1], h = left.slice().sort(function (a, b) { return act === 'ban' ? ((N[a] || 0) - (N[b] || 0) || E[b] - E[a]) : ((N[b] || 0) - (N[a] || 0) || E[a] - E[b]); })[0];
-      var em = null, ev = null;
-      left.forEach(function (m) { var n = nxt(left, pk, t, m), v = mm(n[0], n[1], t + 1); if (ev == null || v < ev) { ev = v; em = m; } });
-      return h === em ? [[h, 1, '']] : [[h, HABIT_W, 'HABIT'], [em, 1 - HABIT_W, 'EDGE']];
-    }
-    var memo = {};
-    function ex(left, pk, t) {
-      if (t === S.length) return val(pk, left[0]);
-      var k = left.join() + '|' + pk.join() + '|' + t; if (k in memo) return memo[k];
-      var v;
-      if (S[t][0] === 'us') v = Math.max.apply(null, left.map(function (m) { var n = nxt(left, pk, t, m); return ex(n[0], n[1], t + 1); }));
-      else v = oppMoves(left, pk, t).reduce(function (a, o) { var n = nxt(left, pk, t, o[0]); return a + o[1] * ex(n[0], n[1], t + 1); }, 0);
-      return (memo[k] = v);
-    }
-    function build(left, pk, t, hab) {
-      if (t === S.length) return { leaf: true, map: left[0], p: val(pk, left[0]), hab: hab };
-      if (S[t][0] === 'us') {
-        var bm = null, bv = -1;
-        left.forEach(function (m) { var n = nxt(left, pk, t, m), v = ex(n[0], n[1], t + 1); if (v > bv + 1e-12) { bv = v; bm = m; } });
-        var n = nxt(left, pk, t, bm);
-        return { who: 'us', act: S[t][1], map: bm, kid: build(n[0], n[1], t + 1, hab) };
-      }
-      return { who: 'them', act: S[t][1], opts: oppMoves(left, pk, t).map(function (o) { var n = nxt(left, pk, t, o[0]);
-        return { map: o[0], tag: o[2], kid: build(n[0], n[1], t + 1, hab && o[2] !== 'EDGE') }; }) };
-    }
-    return { bo: bo, ev: ex(pool, [], 0), root: build(pool, [], 0, true) };
+  // ---- CS2 teamGFX (Noah, Nov 30): one card a team on the ARK Ranking's world ladder. The pack is
+  // static/data/cs2teams/<shard>.json (scripts/cs2_teamcards.py): trophy case, finishes, accolades, the five, roster
+  // moves, map pool, the latest series and what is scheduled. Official matches only; FACEIT elo, never stars.
+  // A button carries data-gfx-tk = the team key (the ARK Ranking dropdown, and the teamGFX button on the 1NT page).
+  var CST = {};
+  function csShard(k) { var s = 0; k = String(k); for (var i = 0; i < k.length; i++) s += k.charCodeAt(i); return (s & 15).toString(16); }
+  function csTeam(k) { var sh = csShard(k); return (CST[sh] || (CST[sh] = fetch('/data/cs2teams/' + sh + '.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }))).then(function (d) { return d[k] || null; }); }
+  var CS_ICON = {
+    cup: ['..ooooooooo..', '.oohmmmmmsoo.', 'o.ohmmmmmso.o', 'o.ohmmmmmso.o', 'o.ohmmmmmso.o', '.oohmmmmmsoo.', '...ohmmmso...', '....ohmso....', '.....oso.....', '.....oso.....', '....ohmso....', '...ohmmmso...', '...ooooooo...'],
+    medal: ['rrt.......trr', '.rrt.....trr.', '..rrt...trr..', '...rrt.trr...', '....rrtrr....', '....ooooo....', '...ohhmmmo...', '..ohhmmmmso..', '..ohmmmmmso..', '..ommmmmmso..', '..ommmmmsso..', '...omsssso...', '....ooooo....'],
+    up: ['......o......', '.....omo.....', '....ohmso....', '...ohmmmso...', '..ohmmmmmso..', '.ohmmmmmmmso.', 'ooooohmsooooo', '....ohmso....', '....ohmso....', '....ohmso....', '....ohmso....', '....ohmso....', '....ooooo....'],
+    globe: ['....ooooo....', '..oohmsmmoo..', '.ohmmsmmsmso.', '.ohmmsmmsmso.', 'ohsssssssssso', 'ohmmsmmsmmmso', 'ohmmsmmsmmmso', 'ohsssssssssso', '.ommsmmsmmso.', '.ommsmmsmmso.', '..oomsmmsoo..', '....ooooo....', '.............'] };
+  var CS_METAL = { gold: ['#fff1a8', '#ffd34d', '#c99a1c'], plat: ['#ffffff', '#b9f2ff', '#5fb8d6'], lilac: ['#ffffff', '#c8c7ff', '#8a84d6'], teal: ['#d6fff3', '#7fffd4', '#3fc6a0'] };
+  function csIcon(g, ic, metal, x, y, u) {
+    var m = CS_METAL[metal] || CS_METAL.teal, col = { o: C.dark, h: m[0], m: m[1], s: m[2], r: C.title, t: C.teal };
+    (CS_ICON[ic] || CS_ICON.medal).forEach(function (row, j) { for (var i = 0; i < row.length; i++) { var c = col[row[i]]; if (c) { g.fillStyle = c; g.fillRect(x + i * u, y + j * u, u, u); } } });
   }
-  // flatten a tree into rows: one row per opponent move, carrying 1NT's reply and, at the end, the decider
-  function treeRows(node, depth, out) {
-    out = out || [];
-    function tail(r, n) {   // 1NT's reply and the decider, if they follow this move directly
-      if (n && !n.leaf && n.who === 'us') { r.reply = n.map; r.act2 = n.act; n = n.kid; }
-      if (n && n.leaf) { r.leaf = n; return null; }
-      return n;
-    }
-    if (node && !node.leaf && node.who === 'us') { var r0 = { d: depth, who: 'us', act: node.act, map: node.map }; out.push(r0); node = node.kid; }
-    if (!node || node.leaf) return out;
-    node.opts.forEach(function (o, i) {
-      var br = node.opts.length > 1, r = { d: depth, who: 'them', act: node.act, map: o.map, tag: o.tag, br: br, last: i === node.opts.length - 1 };
-      out.push(r);
-      var rest = tail(r, o.kid);
-      if (rest) treeRows(rest, depth + (br ? 1 : 0), out);
-    });
-    return out;
+  var symCache = {};
+  function symImg(id, vb) {   // a sprite from the page's pixel sheet, as an image
+    if (id in symCache) return symCache[id];
+    var sym = document.getElementById(id);
+    if (!sym) return (symCache[id] = Promise.resolve(null));
+    return (symCache[id] = loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + vb + ' ' + vb + '" width="' + vb * 4 + '" height="' + vb * 4 + '" shape-rendering="crispEdges">' + sym.innerHTML + '</svg>')));
   }
-  // knife side: pro T-first map win %, each map shrunk toward the all-map rate (empirical Bayes on the map-to-map spread)
-  function knife(d, map) {
-    var S = d.sides || {}, ks = Object.keys(S).filter(function (k) { return S[k] && S[k].n > 0; }), s = S[map];
-    if (!s || !ks.length) return null;
-    var nT = 0, kT = 0; ks.forEach(function (k) { nT += S[k].n; kT += S[k].t * S[k].n; });
-    var mu = kT / nT, v = function (k) { return S[k].t * (1 - S[k].t) / S[k].n; };
-    var tau2 = Math.max(1e-6, ks.reduce(function (a, k) { return a + Math.pow(S[k].t - mu, 2) - v(k); }, 0) / ks.length);
-    var w = tau2 / (tau2 + v(map)), est = mu + w * (s.t - mu), se = Math.sqrt(1 / (1 / tau2 + 1 / v(map)));
-    var t = est >= 0.5;
-    return { side: t ? 'T' : 'CT', pct: Math.round((t ? est : 1 - est) * 1000) / 10, sure: est - 1.96 * se > 0.5 || est + 1.96 * se < 0.5 };
-  }
-  async function buildTeam(win, btn) {
-    var d = pvData(btn); if (!d) return null;
-    var F = await frame(2160, 2700, '1NT vs ' + d.opp + ' :: pick/ban', btn.getAttribute('data-gfx-date'));
-    var g = F.g, x = F.x + 48, y = F.y + 60, w = F.w - 96, bottom = F.y + F.h - 40;
+  var CS_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function csDay(d, yr) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ''); return !m ? String(d || '') : yr ? CS_MON[+m[2] - 1] + ' ' + m[1] : CS_MON[+m[2] - 1] + ' ' + (+m[3]); }
+  function csWhen(ts) { try { return new Date(ts * 1000).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).replace(',', ' ·') + ' ET'; } catch (e) { return ''; } }
+  function csUsd(n) { return n >= 1e6 ? '$' + (n / 1e6).toFixed(n >= 1e7 ? 1 : 2) + 'M' : n >= 1e3 ? '$' + Math.round(n / 1e3) + 'K' : '$' + Math.round(n); }
+  function csRight(g, t, xr, cy) { var ta = g.textAlign; g.textAlign = 'right'; g.fillText(t, xr, cy); g.textAlign = ta; }
+  async function buildCsTeam(win, btn) {
+    var key = btn.getAttribute('data-gfx-tk'), d = await csTeam(key); if (!d) return null;
+    var esea = d.kind === 'esea', nt = /1nt$/.test(SITE);
+    var F = await frame(2160, 2700, 'CS2 :: ' + d.n + ' :: team', btn.getAttribute('data-gfx-date') || win.getAttribute('data-gfx-date'), nt ? SITE : 'arkndjl.net/cs2#ark-ranking');
+    var g = F.g, x = F.x + 36, y = F.y + 40, w = F.w - 72, bottom = F.y + F.h - 36, gap = 24;
     well(g, F.x, F.y, F.w, F.h);
-    // header: logos, names, format and win chance
-    var LS = 150, lx = x;
-    for (var k = 0; k < 2; k++) {
-      var t = k ? d.them : d.us;
-      if (teamLogo(g, t.logo ? await loadImg(t.logo) : null, lx, y - 20, LS)) lx += LS + 28;
-      var tfl = t.flag ? await flagImg(t.flag) : null, FG = tfl ? 16 * 3 + 18 : 0;   // the team flag before the name
-      var nf = 76, nt = (t.rank ? t.rank + ' ' : '') + t.name; g.font = nf + 'px ' + FONT; while (nf > 48 && g.measureText(nt).width > w / 2 - LS - 160 - FG) { nf -= 4; g.font = nf + 'px ' + FONT; }   // a long name steps down before it's cut
-      teamFlag(g, tfl, lx, y - 20 + LS / 2 - 18, 3); lx += FG;
-      g.fillStyle = k ? C.down : C.teal; var nm = fit(g, nt, w / 2 - LS - 160 - FG), nx0 = lx - FG, sw0 = 0; g.fillText(nm, lx, y - 20 + LS / 2 - 18);
-      if (t.std || t.rec) { g.font = '36px ' + FONT; g.fillStyle = C.lilac; var sl = [t.std ? 'STANDINGS ' + t.std : '', t.rec].filter(Boolean).join(' · '); g.fillText(sl, nx0, y - 20 + LS / 2 + 44); sw0 = g.measureText(sl).width; g.font = nf + 'px ' + FONT; }
-      lx += Math.max(g.measureText(nm).width, (sw0 || 0) - FG) + 44;
-      if (!k) { g.fillStyle = C.lilac; g.font = '52px ' + FONT; g.fillText('VS', lx, y - 20 + LS / 2); lx += g.measureText('VS').width + 44; }
-    }
-    y += LS + 30;
-    var trees = [vetoTree(d, true), vetoTree(d, false)], bo = trees[0].bo, SR = bo === 3 && d.series, SK = SR && d.stakes;
-    g.font = '48px ' + FONT; g.fillStyle = C.lilac;
-    g.fillText(fit(g, SR ? ['BO3', SK ? SK.slot : '', d.when].filter(Boolean).join(' · ') : 'BO' + bo + ' · 1NT ' + d.win + '% · ' + d.when, w), x, y); y += 70;
-    if (SR) {   // a Bo3 is called as a series: series win %, spread in maps, likeliest score, the three maps the veto leads to
-      var bh = 80; g.fillStyle = C.down; g.fillRect(x, y, w, bh); g.fillStyle = C.teal; g.fillRect(x, y, w * d.win / 100, bh);
-      g.font = '48px ' + FONT; g.fillStyle = C.dark; g.fillText('1NT ' + d.win + '% SERIES', x + 24, y + bh / 2);
-      var rr = (100 - d.win) + '% ' + d.opp; g.textAlign = 'right'; g.fillText(fit(g, rr, w * 0.4), x + w - 24, y + bh / 2); g.textAlign = 'left';
-      y += bh + 24;
-      var tw = (w - 48) / 3, TH = 160, tiles = [['SERIES SPREAD', d.series.line, d.series.lineSub], ['PROJECTED SERIES', d.series.score, d.series.scoreSub], ['FORMAT', 'Bo3', d.series.mapsSub]];
-      tiles.forEach(function (t, i) {
-        var tx = x + i * (tw + 24); g.fillStyle = C.face; g.fillRect(tx, y, tw, TH); bevel(g, tx, y, tw, TH, true, 3);
-        g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, t[0], tw - 40), tx + 20, y + 34);
-        var tf = 60; g.font = tf + 'px ' + FONT; while (tf > 36 && g.measureText(t[1]).width > tw - 40) { tf -= 4; g.font = tf + 'px ' + FONT; }
-        g.fillStyle = C.white; g.fillText(fit(g, t[1], tw - 40), tx + 20, y + 88);
-        if (t[2]) { g.font = '30px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, t[2], tw - 40), tx + 20, y + 134); }
-      });
-      y += TH + 24;
-      var mps = d.series.maps || [], MH = 170;
-      mps.forEach(function (m, i) {   // side: the team that did not pick a map chooses its side; the decider goes to a knife
-        var mx = x + i * (tw + 24), kn = knife(d, m.map), dec = m.by === 'decider', ourPick = /^1NT/.test(m.by);
-        g.fillStyle = C.well; g.fillRect(mx, y, tw, MH); bevel(g, mx, y, tw, MH, false, 3);
-        g.font = '30px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, 'MAP ' + (i + 1) + ' · ' + m.by, tw - 40), mx + 20, y + 32);
-        g.font = '50px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, m.map, tw - 170), mx + 20, y + 86);
-        g.textAlign = 'right'; g.fillStyle = m.p >= 50 ? C.teal : C.down; g.fillText(m.p + '%', mx + tw - 20, y + 86); g.textAlign = 'left';
-        g.font = '30px ' + FONT;
-        var sd = ourPick ? 'OPP CHOOSES SIDE' : kn ? (dec ? 'WIN KNIFE: START ' : '1NT START ') + kn.side : dec ? 'KNIFE' : '1NT CHOOSES SIDE';
-        g.fillStyle = !ourPick && kn && kn.sure ? C.teal : C.lilac; g.fillText(fit(g, sd, tw - 40), mx + 20, y + 140);
-      });
-      if (mps.length) y += MH + 40;
-    }
-    var rows = trees.map(function (T) { return treeRows(T.root, 0); });
-    // expected map (habit line, 1NT bans first) and its knife side, at the bottom; a playoff Bo3 shows where a win or a loss goes instead
-    var expLeaf = null;   // the habit line's decider, 1NT banning first (set while drawing)
-    var BOXH = SK ? 280 : SR ? 0 : 300, boxY = bottom - BOXH, avail = boxY - 40 - y;
-    var nrows = rows[0].length + rows[1].length, rh = Math.max(56, Math.min(100, Math.floor((avail - 2 * 150) / nrows))), fs = Math.min(52, Math.round(rh * 0.56));
-    var ind = 64, cTag = x + w * 0.37, cRep = x + w * 0.47, cDec = x + w * 0.68;
-    rows.forEach(function (R, ti) {
-      g.font = '48px ' + FONT; g.fillStyle = C.white; g.fillText((ti ? d.opp.toUpperCase() : '1NT') + ' BANS FIRST', x, y + 24);
-      g.font = '36px ' + FONT; g.fillStyle = C.lilac; g.textAlign = 'right';
-      if (!SR) g.fillText('EXP. ' + (bo === 3 ? 'SERIES ' : 'MAP ') + Math.round(trees[ti].ev * 100) + '%', x + w, y + 24); g.textAlign = 'left';   // a Bo3 headlines the series call above
-      y += 74;
-      g.font = '32px ' + FONT; g.fillStyle = C.lilac;
-      g.fillText('1NT REPLY', cRep, y); g.fillText('DECIDER', cDec, y); g.textAlign = 'right'; g.fillText('KNIFE', x + w - 8, y); g.textAlign = 'left';
-      y += 30;
-      var bars = {};
-      R.forEach(function (r, i) {
-        var cy = y + rh / 2, rx = x + 16 + r.d * ind;
-        if (i % 2) { g.fillStyle = 'rgba(36,26,58,0.35)'; g.fillRect(x, y + 2, w, rh - 4); }
-        if (r.br) {   // branch connector: a pixel elbow down from the parent row
-          var bx = x + 24 + r.d * ind;
-          if (bars[r.d] == null) bars[r.d] = y - 6;
-          g.fillStyle = C.light; g.fillRect(bx, bars[r.d], 4, cy - bars[r.d] + 2); g.fillRect(bx, cy, 30, 4);
-          bars[r.d] = cy; rx = bx + 44;
-          if (r.last) delete bars[r.d];
-        }
-        var us = r.who === 'us';
-        g.font = fs + 'px ' + FONT; g.fillStyle = us ? C.teal : C.down; var lab = (us ? '1NT ' : 'OPP ') + r.act.toUpperCase() + ' ';
-        g.fillText(lab, rx, cy); g.fillStyle = C.white; g.fillText(fit(g, r.map, cTag - rx - g.measureText(lab).width - 12), rx + g.measureText(lab).width, cy);
-        if (r.tag) {   // the branch chip
-          var cs = Math.round(fs * 0.6); g.font = cs + 'px ' + FONT; var cw = g.measureText(r.tag).width + 20;
-          g.fillStyle = r.tag === 'HABIT' ? C.lilac : C.down; g.fillRect(cTag, cy - cs * 0.8, cw, cs * 1.6);
-          g.fillStyle = C.dark; g.fillText(r.tag, cTag + 10, cy);
-        }
-        g.font = fs + 'px ' + FONT;
-        if (r.reply) { g.fillStyle = C.teal; g.fillText((r.act2 === 'pick' ? 'PICK ' : 'BAN ') + r.reply, cRep, cy); }
-        if (r.leaf) {
-          var L = r.leaf, kn = knife(d, L.map), on = L.hab;
-          if (on) { g.fillStyle = C.teal; g.fillRect(cDec - 20, y + 6, 8, rh - 12); }
-          g.fillStyle = on ? C.white : C.lilac; g.fillText(L.map, cDec, cy);
-          g.fillStyle = L.p >= 0.5 ? C.teal : C.down; g.fillText(Math.round(L.p * 100) + '%', cDec + fs * 4.4, cy);
-          if (kn) { g.fillStyle = kn.sure ? C.teal : C.lilac; g.textAlign = 'right'; g.fillText(kn.side, x + w - 8, cy); g.textAlign = 'left'; }
-          if (on) expLeaf = expLeaf || L;
-        }
-        y += rh;
-      });
-      y += 40;
+    // everything a row draws is loaded first: logos, flags, the FACEIT badge
+    var logoSrc = d.logo === true ? '/img/cs2/' + d.k + '.png' : d.logo || null, logo = await loadImg(logoSrc), flag = d.fl ? await flagImg(d.fl) : null, fic = await symImg('px-faceit10', 16);
+    var rows = (d.res || []).concat(d.up || []), ol = {}, nf = {};
+    await Promise.all(rows.map(function (r) { var s = r.ol ? '/img/cs2/' + r.ok + '.png' : r.olu || null; if (!s || s in ol) return null; ol[s] = null; return loadImg(s).then(function (i) { ol[s] = i; }); })
+      .concat((d.ros || []).map(function (p) { if (!p.nat || p.nat in nf) return null; nf[p.nat] = null; return flagImg(p.nat).then(function (i) { nf[p.nat] = i; }); })));
+    var oImg = function (r) { return ol[r.ol ? '/img/cs2/' + r.ok + '.png' : r.olu || ''] || null; };
+
+    // ---- head: logo, flag and name, the line under it, the rank plaque
+    var LS = 300, pw = 380, ph = 300, tx = x + LS + 36, tw = w - LS - 36 - pw - 36;
+    g.fillStyle = C.face; g.fillRect(x, y, LS, LS); bevel(g, x, y, LS, LS, true, 6);
+    g.fillStyle = C.dark; g.fillRect(x + 12, y + 12, LS - 24, LS - 24);
+    if (logo) drawLogo(g, logo, x + 36, y + 36, LS - 72, LS - 72);
+    else { g.font = '88px ' + FONT; g.fillStyle = C.lilac; g.textAlign = 'center'; g.fillText(initials(d.n), x + LS / 2, y + LS / 2); g.textAlign = 'left'; }
+    var FK = 5, FG = flag ? 16 * FK + 24 : 0, nfz = 120; g.font = nfz + 'px ' + FONT;
+    while (nfz > 56 && g.measureText(d.n).width > tw - FG) { nfz -= 4; g.font = nfz + 'px ' + FONT; }
+    teamFlag(g, flag, tx, y + 70, FK);
+    g.fillStyle = C.white; g.fillText(fit(g, d.n, tw - FG), tx + FG, y + 74);
+    var line = ['TIER ' + (d.tier || 4), esea ? 'ESEA ' + (d.rg || '') + ' ' + (d.div || '') : (d.rg || ''), !esea && d.vrk ? 'VALVE #' + d.vrk : ''].filter(Boolean).join(' · ').toUpperCase();
+    g.font = '44px ' + FONT; g.fillStyle = C.teal; g.fillText(fit(g, line, tw), tx, y + 168);
+    var l3 = '', l3x = tx;
+    if (d.felo && fic) { g.imageSmoothingEnabled = false; g.drawImage(fic, tx, y + 216, 48, 48); l3x = tx + 60; var hl = (d.ros || []).filter(function (p) { return p.elo; }); l3 = 'FACEIT ' + (hl.length >= 3 ? Math.round(hl.reduce(function (s, p) { return s + p.elo; }, 0) / hl.length) : d.felo) + ' ELO'; }
+    else if (!esea && d.ark != null) l3 = 'ARK ' + (d.ark * 100).toFixed(1) + ' · ELO ' + d.elo + (d.d30 ? ' · 30D ' + (d.d30 > 0 ? '+' : '−') + Math.abs(d.d30) : '');
+    else if (d.s != null) l3 = 'RATING ' + (d.s > 0 ? '+' : '−') + Math.abs(Math.round(d.s)) + ' ON THE PRO ELO SCALE';
+    g.font = '36px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, l3, tw - (l3x - tx)), l3x, y + 242);
+    var world = d.w != null, rkN = world ? d.w : d.rk, rkOf = world ? d.wof : d.of, good = rkOf > 1 ? Math.round(100 * (rkOf - rkN) / (rkOf - 1)) : null;
+    var px0 = x + w - pw;
+    g.fillStyle = tierCol(good) || C.teal; g.fillRect(px0, y, pw, ph); bevel(g, px0, y, pw, ph, true, 6);
+    g.fillStyle = C.dark; g.textAlign = 'center'; g.font = '36px ' + FONT; g.fillText(world ? 'WORLD RANK' : 'ARK RANK', px0 + pw / 2, y + 46);
+    var rf = 132; g.font = rf + 'px ' + FONT; while (rf > 80 && g.measureText('#' + rkN).width > pw - 40) { rf -= 6; g.font = rf + 'px ' + FONT; }
+    g.fillText('#' + rkN, px0 + pw / 2, y + 150);
+    g.font = '34px ' + FONT; g.fillText('of ' + rkOf, px0 + pw / 2, y + 252); g.textAlign = 'left';
+    y += LS + gap;
+
+    // ---- tiles
+    var T = [];
+    if (world && d.rk) T.push([esea && !d.ark ? 'ARK EQUIV.' : 'ARK RANK', '#' + d.rk, 'of ' + d.of]);
+    else if (d.vrk) T.push(['VALVE RANK', '#' + d.vrk, d.vpts ? d.vpts + ' pts' : '']);
+    if (d.rr) T.push([String(d.rr[2]).toUpperCase(), '#' + d.rr[0], 'of ' + d.rr[1]]);
+    if (!esea) { T.push(['ELO', String(d.elo), 'ARK ' + (d.ark * 100).toFixed(1)]); if (d.rwa != null) T.push(['TEAM RWA', (d.rwa >= 0 ? '+' : '−') + Math.abs(d.rwa).toFixed(1), 'round win % added']); }
+    else { T.push(['DIVISION', String(d.div || '—'), 'ESEA ' + (d.rg || '')]); var lv = (d.ros || []).filter(function (p) { return p.elo; }); if (lv.length >= 3) T.push(['FACEIT ELO', String(Math.round(lv.reduce(function (s, p) { return s + p.elo; }, 0) / lv.length)), 'mean of ' + lv.length]); }
+    if (d.rec && d.rec[0] != null && d.rec[0] + d.rec[1] > 0) T.push(['90 DAYS', d.rec[0] + '-' + d.rec[1], esea ? 'league matches' : 'series']);
+    var cur = (d.fin || [])[0];
+    if (esea && cur && cur.live) T.push([String(cur.d), cur.pl, 'this season']);
+    if (d.usd && d.usd.y1) T.push(['PRIZES 12M', csUsd(d.usd.y1), d.usd.rk ? '#' + d.usd.rk + ' of ' + (d.usd.of || d.of) : '']);
+    else if (d.usd && d.usd.all) T.push(['PRIZES', csUsd(d.usd.all), 'since 2020']);
+    T = T.slice(0, 6);
+    var TH = 168, tcw = (w - (T.length - 1) * 16) / T.length;
+    T.forEach(function (t, i) {
+      var cx = x + i * (tcw + 16); g.fillStyle = C.face; g.fillRect(cx, y, tcw, TH); bevel(g, cx, y, tcw, TH, true, 3);
+      g.textAlign = 'center'; g.font = '28px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, t[0], tcw - 24), cx + tcw / 2, y + 32);
+      var vf = 68; g.font = vf + 'px ' + FONT; while (vf > 40 && g.measureText(t[1]).width > tcw - 28) { vf -= 4; g.font = vf + 'px ' + FONT; }
+      g.fillStyle = i ? C.white : C.teal; g.fillText(t[1], cx + tcw / 2, y + 92);
+      g.font = '26px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, t[2] || '', tcw - 24), cx + tcw / 2, y + 142); g.textAlign = 'left';
     });
-    // playoff stakes: where a series win and a loss send 1NT (upper / lower bracket), and 1NT's chance at each reward
-    if (SK) {
-      var pc = function (q) { return q == null ? '' : q >= 0.995 ? '>99%' : q < 0.001 ? '<0.1%' : q < 0.1 ? (q * 100).toFixed(1) + '%' : Math.round(q * 100) + '%'; };
-      var nm = function (o) { if (!o) return ''; var q = /^(winner|loser) of (\S+)$/i.exec(o.opp || ''); return o.n + (o.opp ? ' vs ' + (q ? q[2] + ' ' + q[1].toUpperCase() : o.opp) : ''); };
-      g.fillStyle = C.face; g.fillRect(x, boxY, w, BOXH); bevel(g, x, boxY, w, BOXH, true, 4);
-      var cw2 = (w - 48) / 2;
-      [['WIN', SK.win, C.teal], ['LOSE', SK.lose, C.down]].forEach(function (t, i) {
-        var tx = x + 24 + i * cw2;
-        g.font = '38px ' + FONT; g.fillStyle = t[2]; g.fillText(t[0] + (t[1] ? (/^UB/.test(t[1].n) ? ' · UPPER' : ' · LOWER') : ''), tx + 12, boxY + 60);
-        g.font = '60px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, t[1] ? nm(t[1]) : 'OUT', cw2 - 36), tx + 12, boxY + 130);
-      });
-      var cx2 = x + 36, cy2 = boxY + 220;
-      (SK.rewards || []).forEach(function (r) {   // reward chips, as on the bracket GFX
-        g.font = '34px ' + FONT; var t = 'TOP ' + r.top + ': ' + String(r.s).toUpperCase(), p = pc(r.p), tw2 = g.measureText(t).width + 24;
-        g.fillStyle = C.title; g.fillRect(cx2, cy2 - 26, tw2, 52); bevel(g, cx2, cy2 - 26, tw2, 52, true, 2);
-        g.fillStyle = C.white; g.fillText(t, cx2 + 12, cy2); cx2 += tw2 + 16;
-        if (p) { g.fillStyle = C.teal; g.fillText('1NT ' + p, cx2, cy2); cx2 += g.measureText('1NT ' + p).width + 48; }
-      });
+    if (T.length) y += TH + gap;
+
+    // ---- trend and form
+    var SH = 200, fw = 10 * 52 + 48, sw = w - fw - gap, sp = d.sp;
+    g.fillStyle = C.well; g.fillRect(x, y, sw, SH); bevel(g, x, y, sw, SH, false, 3);
+    g.fillStyle = C.well; g.fillRect(x + sw + gap, y, fw, SH); bevel(g, x + sw + gap, y, fw, SH, false, 3);
+    g.font = '28px ' + FONT; g.fillStyle = C.lilac; g.fillText(sp ? sp.l.toUpperCase() : 'TREND', x + 20, y + 30);
+    if (sp && sp.p.length > 1) {
+      var vs = sp.p.map(function (q) { return q[1]; }), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs), cx0 = x + 150, cw = sw - 300, cy0 = y + 64, ch = SH - 96;
+      if (sp.bar) {
+        var bw = Math.min(120, (cw + 280) / sp.p.length - 16), bx0 = x + 20;
+        sp.p.forEach(function (q, i) {
+          var bx = bx0 + i * (bw + 16), base = y + SH - 44, full = base - (y + 78), bh = Math.max(6, Math.round(q[1] * full));
+          g.fillStyle = C.dark; g.fillRect(bx, base - full, bw, full);
+          g.fillStyle = q[1] >= 0.5 ? C.teal : C.down; g.fillRect(bx, base - bh, bw, bh);
+          g.textAlign = 'center'; g.font = '24px ' + FONT; g.fillStyle = C.lilac; g.fillText(q[0], bx + bw / 2, y + SH - 22);
+          g.fillStyle = C.white; g.fillText(Math.round(q[1] * 100) + '%', bx + bw / 2, y + 62); g.textAlign = 'left';
+        });
+      } else {
+        var px = function (i) { return cx0 + Math.round(i * cw / (sp.p.length - 1)); }, py = function (v) { var f = hi === lo ? 0.5 : (v - lo) / (hi - lo); return cy0 + Math.round((sp.inv ? f : 1 - f) * ch); };
+        g.fillStyle = 'rgba(200,199,255,0.18)'; g.fillRect(cx0, cy0, cw, 2); g.fillRect(cx0, cy0 + ch, cw, 2);
+        g.fillStyle = C.teal;
+        for (var i = 1; i < sp.p.length; i++) {   // a stepped pixel line
+          var xa = px(i - 1), xb = px(i), ya = py(vs[i - 1]), yb = py(vs[i]);
+          g.fillRect(xa, ya - 3, xb - xa, 6); g.fillRect(xb - 3, Math.min(ya, yb) - 3, 6, Math.abs(yb - ya) + 6);
+        }
+        g.fillStyle = C.white; g.fillRect(px(sp.p.length - 1) - 8, py(vs[vs.length - 1]) - 8, 16, 16);
+        g.font = '30px ' + FONT; g.fillStyle = C.lilac;
+        csRight(g, '#' + vs[0], cx0 - 20, py(vs[0])); g.fillStyle = C.white; g.fillText('#' + vs[vs.length - 1], cx0 + cw + 20, py(vs[vs.length - 1]));
+        g.font = '24px ' + FONT; g.fillStyle = C.lilac; g.fillText(csDay(sp.p[0][0], true), cx0, y + SH - 18); csRight(g, csDay(sp.p[sp.p.length - 1][0], true), cx0 + cw, y + SH - 18);
+        csRight(g, 'best #' + (sp.inv ? lo : hi), x + sw - 20, y + 30);
+      }
+    } else { g.font = '30px ' + FONT; g.fillStyle = C.lilac; g.fillText('no rank history yet', x + 20, y + SH / 2 + 10); }
+    var fx = x + sw + gap + 24, form = String(d.form || '').slice(-10);
+    g.font = '28px ' + FONT; g.fillStyle = C.lilac; g.fillText('LAST ' + (form.length || 10), fx, y + 30);
+    var st = 0, fl0 = form.length ? form[form.length - 1] : ''; for (var q = form.length - 1; q >= 0 && form[q] === fl0; q--) st++;
+    if (st) csRight(g, fl0 + st + ' streak', x + w - 24, y + 30);
+    for (var k = 0; k < form.length; k++) {
+      var c = form[k] === 'W'; g.fillStyle = c ? C.teal : C.down; g.fillRect(fx + k * 52, y + 76, 44, 80);
+      g.fillStyle = C.dark; g.font = '36px ' + FONT; g.textAlign = 'center'; g.fillText(form[k], fx + k * 52 + 22, y + 118); g.textAlign = 'left';
     }
-    // the expected map box
-    if (expLeaf && !SR) {
-      var kn = knife(d, expLeaf.map), bx = x, bw = w;
-      g.fillStyle = C.face; g.fillRect(bx, boxY, bw, BOXH); bevel(g, bx, boxY, bw, BOXH, true, 4);
-      var cw = (bw - 48) / 3, tiles = [['EXPECTED MAP', expLeaf.map, C.white], [bo === 3 ? '1NT SERIES' : '1NT WIN', Math.round(expLeaf.p * 100) + '%', expLeaf.p >= 0.5 ? C.teal : C.down],
-        ['WIN KNIFE: START', kn ? kn.side : '—', kn && kn.sure ? C.teal : C.lilac]];
-      tiles.forEach(function (t, i) {
-        var tx = bx + 24 + i * cw;
-        g.font = '38px ' + FONT; g.fillStyle = C.lilac; g.fillText(t[0], tx + 12, boxY + 70);
-        g.font = '104px ' + FONT; g.fillStyle = t[2]; g.fillText(fit(g, t[1], cw - 24), tx + 12, boxY + 170);
-      });
-      if (kn) { g.font = '36px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, kn.side + '-first ' + kn.pct + '% · pro maps', cw - 24), bx + 36 + 2 * cw, boxY + 250); }
+    if (!form.length) { g.font = '30px ' + FONT; g.fillStyle = C.lilac; g.fillText('no series yet', fx, y + SH / 2 + 10); }
+    y += SH + gap;
+
+    // ---- two columns of boxes. A list box is 56 (bar) + rows + 8; rows share one height that fills the column.
+    var cwL = Math.round((w - gap) * 0.5), cwR = w - gap - cwL, xL = x, xR = x + cwL + gap, colH = bottom - y;
+    var tro = (d.tro || []).slice(0, 8), TROW = 236, troH = 56 + (tro.length ? Math.ceil(tro.length / 4) * TROW : 72) + 8;
+    var tc = d.tc || {}, tcR = esea ? '' : ['s', 'a', 'b', 'c'].filter(function (k_) { return tc[k_]; }).map(function (k_) { return tc[k_] + ' ' + k_.toUpperCase(); }).join(' · ');
+    var maps = (d.maps || []).slice(0, 7);
+    function plan(boxes, fixed) {   // boxes: [[rows, max]]: trim to max, then one row height for the column
+      var ns = boxes.map(function (b) { return Math.min(b[0].length, b[1]); }), n = boxes.length, tot = function () { return ns.reduce(function (a, v) { return a + Math.max(v, 1); }, 0); };
+      var room = colH - fixed - n * 64 - (n + (fixed ? 1 : 0) - 1) * gap, rh = room / tot();
+      while (rh < 50 && tot() > n) { var m = ns.indexOf(Math.max.apply(null, ns)); ns[m]--; rh = room / tot(); }
+      return { ns: ns, rh: Math.max(44, Math.min(88, Math.floor(rh))) };
     }
+    var fins = d.fin || [], acc = d.acc || [], ros = d.ros || [], mv = d.mv || [], res = d.res || [], up = d.up || [];
+    var PL = plan([[fins, 8], [acc, 8]], troH), mapsH = maps.length ? 56 + maps.length * 46 + 16 : 0;
+    var PR = plan([[ros, 5], [mv, 4], [res, 8], [up, 3]], mapsH);
+    var txt34 = function (rh) { return (rh >= 76 ? 38 : rh >= 56 ? 34 : 30) + 'px ' + FONT; };
+    var boxH = function (n, rh) { return 56 + Math.max(n, 1) * rh + 8; };
+
+    // left: trophy case
+    var yL = y;
+    g.fillStyle = C.well; g.fillRect(xL, yL, cwL, troH); bevel(g, xL, yL, cwL, troH, false, 3);
+    g.fillStyle = C.title; g.fillRect(xL, yL, cwL, 48); g.font = '32px ' + FONT; g.fillStyle = C.white; g.fillText('TROPHY CASE', xL + 12, yL + 25);
+    if (tcR) { g.font = '26px ' + FONT; g.fillStyle = C.teal; csRight(g, tcR + ' TITLES', xL + cwL - 12, yL + 25); }
+    if (!tro.length) { g.font = '30px ' + FONT; g.fillStyle = C.lilac; g.fillText('none yet', xL + 12, yL + 56 + 36); }
+    var tcw2 = (cwL - 24) / 4, U = 8;
+    tro.forEach(function (t, i) {
+      var cx = xL + 12 + (i % 4) * tcw2, cy = yL + 56 + Math.floor(i / 4) * TROW + 10, mc = (CS_METAL[t.t] || CS_METAL.teal)[1];
+      csIcon(g, t.ic, t.t, Math.round(cx + (tcw2 - 13 * U) / 2), cy, U);
+      g.textAlign = 'center'; g.font = '26px ' + FONT; g.fillStyle = mc; g.fillText(fit(g, String(t.v || '').toUpperCase(), tcw2 - 12), cx + tcw2 / 2, cy + 13 * U + 22);
+      g.font = '24px ' + FONT; g.fillStyle = C.white; var ls = wrap(g, String(t.sub || ''), tcw2 - 14).slice(0, 2);
+      ls.forEach(function (l, j) { g.fillText(j === 1 && wrap(g, String(t.sub || ''), tcw2 - 14).length > 2 ? fit(g, l + ' …', tcw2 - 14) : l, cx + tcw2 / 2, cy + 13 * U + 52 + j * 28); });
+      g.fillStyle = C.lilac; g.fillText(csDay(t.d, true), cx + tcw2 / 2, cy + 13 * U + 52 + 2 * 28 + 2); g.textAlign = 'left';
+    });
+    yL += troH + gap;
+    // left: finishes
+    var rh = PL.rh, fr = fins.slice(0, PL.ns[0]), fH = boxH(fr.length, rh);
+    tbCol(g, xL, yL, cwL, fH, esea ? 'LEAGUE FINISHES' : 'FINISHES', esea ? 'regular season · playoffs' : 'place · prize', C.well, fr, rh, function (r, rx, ry, rw) {
+      var cy = ry + rh / 2; g.font = txt34(rh); g.fillStyle = C.lilac; g.fillText(/^\d{4}-/.test(r.d) ? csDay(r.d) : r.d, rx, cy);
+      var ex = rx + 124, first = r.pl === '1st';
+      if (r.tier) { g.fillStyle = r.tier === 'S' ? CS_METAL.gold[1] : r.tier === 'A' ? CS_METAL.plat[1] : C.lilac; g.fillRect(ex, cy - 18, 36, 36); g.fillStyle = C.dark; g.font = '26px ' + FONT; g.textAlign = 'center'; g.fillText(r.tier, ex + 18, cy + 1); g.textAlign = 'left'; ex += 48; }
+      g.font = txt34(rh); var right = r.usd ? csUsd(r.usd) : r.q || '', rwid = esea ? Math.min(g.measureText(right).width, rw * 0.55) : 130, pwid = esea ? 110 : 150;
+      g.fillStyle = C.lilac; if (right) csRight(g, fit(g, right, rw * 0.55), rx + rw, cy);
+      g.fillStyle = first ? CS_METAL.gold[1] : C.white; csRight(g, r.pl, rx + rw - rwid - (right || !esea ? 20 : 0), cy);
+      g.fillStyle = C.white; g.fillText(fit(g, r.ev, rx + rw - rwid - 20 - pwid - ex), ex, cy);
+    });
+    yL += fH + gap;
+    // left: accolades (the last box takes what is left of the column)
+    var ar = acc.slice(0, PL.ns[1]), aH = Math.max(boxH(ar.length, rh), bottom - yL);
+    tbCol(g, xL, yL, cwL, aH, 'ACCOLADES', '', C.well, ar, rh, function (r, rx, ry, rw) {
+      var cy = ry + rh / 2, vw = 210, af = rh >= 56 ? 40 : 34; g.font = af + 'px ' + FONT; while (af > 24 && g.measureText(r.v).width > vw - 12) { af -= 2; g.font = af + 'px ' + FONT; } g.fillStyle = C.teal; g.fillText(fit(g, r.v, vw - 12), rx, cy);
+      g.font = (rh >= 56 ? 30 : 28) + 'px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, r.l, rw - vw), rx + vw, cy);
+    });
+
+    // right: the five
+    var yR = y; rh = PR.rh;
+    var rr = ros.slice(0, PR.ns[0]), rH = boxH(rr.length, rh);
+    tbCol(g, xR, yR, cwR, rH, 'ROSTER', esea ? 'FACEIT' : 'RWA', C.well, rr, rh, function (p, rx, ry, rw) {
+      var cy = ry + rh / 2, nx = rx; if (p.nat && nf[p.nat]) { teamFlag(g, nf[p.nat], rx, cy, 3); nx += 64; }
+      g.font = txt34(rh); g.fillStyle = C.white; g.fillText(fit(g, p.n, rw - 300), nx, cy);
+      if (p.rwa != null) { g.fillStyle = p.rwa >= 0 ? C.teal : C.down; csRight(g, (p.rwa >= 0 ? '+' : '−') + Math.abs(p.rwa).toFixed(2), rx + rw, cy); }
+      else if (p.elo || p.lvl) { var ft = p.elo ? p.elo + ' elo' : 'level ' + p.lvl; g.fillStyle = C.lilac; csRight(g, ft, rx + rw, cy); if (fic) { g.imageSmoothingEnabled = false; g.drawImage(fic, Math.round(rx + rw - g.measureText(ft).width - 48), Math.round(cy - 18), 36, 36); } }
+    });
+    yR += rH + gap;
+    var mr = mv.slice(0, PR.ns[1]), mH = boxH(mr.length, rh), MK = { 'in': ['IN', C.teal], out: ['OUT', C.down], drop: ['DROP', C.down], rebrand: ['NAME', C.lilac], exit: ['EXIT', C.down] };
+    tbCol(g, xR, yR, cwR, mH, 'ROSTER MOVES', '', C.well, mr, rh, function (m, rx, ry, rw) {
+      var cy = ry + rh / 2, mk = MK[m.k] || ['', C.lilac]; g.font = txt34(rh); g.fillStyle = C.lilac; g.fillText(csDay(m.d), rx, cy);
+      g.fillStyle = mk[1]; g.fillRect(rx + 124, cy - 18, 84, 36); g.fillStyle = C.dark; g.font = '26px ' + FONT; g.textAlign = 'center'; g.fillText(mk[0], rx + 166, cy + 1); g.textAlign = 'left';
+      g.font = txt34(rh); var ot = m.o ? (m.k === 'in' ? 'from ' : 'to ') + m.o : '', ow = ot ? Math.min(g.measureText(ot).width, rw * 0.4) : 0;
+      g.fillStyle = C.lilac; if (ot) csRight(g, fit(g, ot, rw * 0.4), rx + rw, cy);
+      g.fillStyle = C.white; g.fillText(fit(g, m.n, rw - 224 - ow - 20), rx + 224, cy);
+    });
+    yR += mH + gap;
+    // right: map pool
+    if (maps.length) {
+      g.fillStyle = C.well; g.fillRect(xR, yR, cwR, mapsH); bevel(g, xR, yR, cwR, mapsH, false, 3);
+      g.fillStyle = C.title; g.fillRect(xR, yR, cwR, 48); g.font = '32px ' + FONT; g.fillStyle = C.white; g.fillText('MAP POOL', xR + 12, yR + 25);
+      g.font = '26px ' + FONT; g.fillStyle = C.teal; csRight(g, fit(g, d.mapsL || '', cwR - 220), xR + cwR - 12, yR + 25);
+      var los = Math.min.apply(null, maps.map(function (m) { return m.r; })), his = Math.max.apply(null, maps.map(function (m) { return m.r; })), base = esea ? 0 : Math.max(0, los - 0.08), top = esea ? 1 : his;
+      maps.forEach(function (m, i) {
+        var cy = yR + 56 + i * 46 + 27, bx = xR + 170, bw = cwR - 170 - 250; g.font = '30px ' + FONT; g.fillStyle = C.white; g.fillText(m.m, xR + 12, cy);
+        g.fillStyle = C.dark; g.fillRect(bx, cy - 13, bw, 26);
+        g.fillStyle = m.r >= 0.5 ? C.teal : C.down; g.fillRect(bx, cy - 13, Math.max(6, Math.round(bw * (m.r - base) / Math.max(0.01, top - base))), 26);
+        g.fillStyle = C.white; g.fillText(m.wl ? m.wl : (m.r * 100).toFixed(1) + '%', bx + bw + 16, cy);
+        g.fillStyle = C.lilac; g.font = '26px ' + FONT; csRight(g, m.wl ? Math.round(m.r * 100) + '%' : m.n + ' maps', xR + cwR - 12, cy);
+      });
+      yR += mapsH + gap;
+    }
+    // right: the latest series, then what is scheduled (the last box takes what is left)
+    var opp = function (r, rx, cy, maxw) {
+      var im = oImg(r), nx = rx; if (im) { drawLogo(g, im, rx, cy - 20, 40, 40); nx += 52; }
+      var rk = r.ork ? '#' + r.ork : r.ow ? 'W#' + r.ow : ''; g.font = '26px ' + FONT; var rkw = rk ? g.measureText(rk).width + 14 : 0;
+      g.font = txt34(rh); g.fillStyle = C.white; var nm = fit(g, r.o, maxw - (nx - rx) - rkw); g.fillText(nm, nx, cy);
+      if (rk) { var nw = g.measureText(nm).width; g.font = '26px ' + FONT; g.fillStyle = C.lilac; g.fillText(rk, nx + nw + 14, cy + 2); }
+    };
+    var sr = res.slice(0, PR.ns[2]), sH = boxH(sr.length, rh);
+    tbCol(g, xR, yR, cwR, sH, 'RESULTS', esea ? 'league matches' : 'series', C.well, sr, rh, function (r, rx, ry, rw) {
+      var cy = ry + rh / 2; g.font = txt34(rh); g.fillStyle = C.lilac; g.fillText(csDay(r.d), rx, cy);
+      g.fillStyle = r.w ? C.teal : C.down; g.fillRect(rx + 124, cy - 18, 36, 36); g.fillStyle = C.dark; g.font = '26px ' + FONT; g.textAlign = 'center'; g.fillText(r.w ? 'W' : 'L', rx + 142, cy + 1); g.textAlign = 'left';
+      g.font = txt34(rh); g.fillStyle = C.white; if (r.s && r.s[0] != null) g.fillText(r.s[0] + '-' + r.s[1], rx + 174, cy);
+      var ew = rw * 0.34; opp(r, rx + 300, cy, rw - 300 - ew - 16);
+      g.font = '26px ' + FONT; g.fillStyle = C.lilac; if (r.ev) csRight(g, fit(g, r.ev, ew), rx + rw, cy + 1);
+    });
+    yR += sH + gap;
+    var ur = up.slice(0, PR.ns[3]), uH = Math.max(boxH(ur.length, rh), bottom - yR);
+    tbCol(g, xR, yR, cwR, uH, 'UPCOMING', ur.some(function (u) { return u.p != null; }) ? 'win chance' : '', C.well, ur, rh, function (u, rx, ry, rw) {
+      var cy = ry + rh / 2; g.font = '28px ' + FONT; g.fillStyle = C.lilac; var wt_ = csWhen(u.ts); g.fillText(wt_, rx, cy);
+      var ox = rx + Math.max(300, g.measureText(wt_).width + 20), pwid = u.p != null ? 110 : 0; opp(u, ox, cy, rw - (ox - rx) - pwid - 12);
+      if (u.p != null) { g.font = txt34(rh); g.fillStyle = u.p >= 0.5 ? C.teal : C.down; csRight(g, Math.round(u.p * 100) + '%', rx + rw, cy); }
+    });
+    F.canvas._name = String(d.n).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     return F.canvas;
   }
 
@@ -6214,12 +6243,13 @@
       if (mode === 'prowindow') { var pw2 = await buildProWindow(win, btn); if (pw2) preview(pw2, 'arkboard-team-window-' + (pw2._name || 'team')); return; }
       if (mode === 'prodepth') { var pd = await buildProDepth(win, btn); if (pd) preview(pd, 'arkboard-depth-chart-' + (pd._name || 'team')); return; }
       if (mode === 'payroll') { var pc2 = await buildPayroll(win, btn); if (pc2) preview(pc2, 'arkboard-payroll-' + (pc2._name || 'team')); return; }
+      if (mode === 'cs2-team') { var ct = await buildCsTeam(win, btn); if (ct) preview(ct, 'arkboard-cs2-team-' + (ct._name || 'team')); return; }
       if (mode === 'watch') { var wc = await buildWatch(win, btn); if (wc) preview(wc, 'arkboard-games-to-watch'); return; }
       var canvas = mode === 'term' ? await buildTerm(win, btn) : mode === 'pcard' ? await buildPCard(win, btn.closest('tr[class*="__detail"]').previousElementSibling) : mode === 'card' ? await buildCard(win, btn) : mode === 'team' ? await buildTeamCard(win, btn) : mode === 'class' ? await buildClassCard(win, btn) : mode === 'builder' ? await buildBuilder(win, btn) : mode === 'cbbplan' ? await buildCbbPlan(win, btn) : mode === 'coach' ? await buildCoach(win, btn) : mode === 'games' ? await buildGames(win, btn) : mode === 'game' ? await buildGame(win, btn) : mode === 'method' ? await buildMethod(win, btn) : mode === 'rank' ? await buildRank(win, btn) : mode === 'rq' ? await buildRQ(win, btn) : mode === 'bracket' ? await buildBracket(win, btn) : mode === 'pickem' ? await buildPickem(win, btn) : mode === 'perf' ? await buildPerf(win, btn) : mode === 'depth' ? await buildDepth(win, btn)
         : mode === 'lz-social' ? await buildSocial(win, btn) : mode === 'lz-daily' ? await buildDaily(win, btn) : mode === 'esea-box' ? await buildEseaBox(win, btn) : mode === 'esea-chart' ? await buildEseaChart(win, btn) : mode === 'esea-season' ? await buildEseaSeason(win, btn)
         : mode === 'esea-summary' ? await buildEseaSummary(win, btn)
         : mode === 'esea-bracket' ? await buildEseaBracket(win, btn)
-        : mode === 'esea-fan' ? await buildFan(win, btn) : mode === 'esea-team' ? await buildTeam(win, btn) : await build(win, btn);
+        : mode === 'esea-fan' ? await buildFan(win, btn) : await build(win, btn);
       if (canvas) {
         var pre = SITE === 'arkndjl.net/1nt' ? '1nt-' : SITE === 'arkndjl.net/laursen_111' ? 'laursen-111-' : 'arkboard-';
         if (mode === 'lz-daily') { preview(canvas, 'laursen-111-daily-recap-' + String((JSON.parse(btn.getAttribute('data-gfx-daily') || '{}').day || {}).day || 'day')); return; }
