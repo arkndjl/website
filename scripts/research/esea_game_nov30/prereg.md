@@ -60,3 +60,16 @@ B and C are therefore fit walk forward on the two seasons before each held seaso
 and candidate alike. Nothing else changes: same columns, same gate. The shipped page model (14.2, Bo3 compounded) is
 scored beside them as a second base, and a candidate ships only when it also beats that one in Main (t <= -2 by day,
 most months), since that is the model it would replace.
+
+## A2. A temperature on the series chance (registered after A and B; what had been seen is stated)
+
+Seen before this was written: the held calibration table of the shipped model (Main Bo3s it had at 80% or more won
+79%, 70 series, against 90% said; Bo1s at the same gap won 78% against 82% said), and that the curve column `rwa2`
+beat the straight line (t -3.32) and tied the shipped model in Main. The request for this test (a temperature or a
+shrink on the top of the range, fit out of sample) came before any number was read.
+
+- Candidate: series logit = c x logit(the shipped series chance: 14.2 x gap, two of three compounded), c fit on the Bo3
+  series of the two seasons before each held season, every division. Bo1 gets its own c the same way.
+- PASS (per format): held Main log loss lower than the shipped chance, t by match day <= -2, ahead in most months
+  (months with 10+ series for Bo3). All divisions reported.
+- The page ships c for the format that passes, refit on the last two seasons in the archive.
