@@ -14,6 +14,8 @@
 //          plus stat against the players in that role (roleBase). Games with no opening-duel data (Premier) are left out.
 //   elo    FACEIT elo at the last reading before the day and at the last reading of the day (pugs.trend; a reading is
 //          kept each run the number moves), on days with a FACEIT game; pr = Premier rating the same way
+//   lg     his league maps of the day against his league maps before, and each series as one result (opponent, W/L, score)
+//   pug    his PUGs of the day against his PUGs before
 //   maps   the day by map, with his RWA on that map over the games before the day (3 or more)
 //   hl     counts for the chips: aces, 4Ks, 3Ks, clutches, opening duels, team MVPs (best RWA on his five), best game
 //
@@ -52,7 +54,7 @@ export function collect(d) {
     out.push(game(p, r.at, r.src, r.map, r.win, r.rf, r.ra, {})); }
   for (const m of d.matches || []) { if (!m.at || m.status === 'SCHEDULED' || !m.maps) continue;
     m.maps.forEach((mp, i) => { const p = (mp.players || []).find(x => String(x.name).toLowerCase() === me); if (!p) return;
-      out.push(game(p, m.at + i, 'esea', mp.map, mp.win, mp.rf, mp.ra, { opp: m.opp?.name || null })); }); }
+      out.push(game(p, m.at + i, 'esea', mp.map, mp.win, mp.rf, mp.ra, { opp: m.opp?.name || null, mid: m.id })); }); }
   return out.sort((a, b) => a.at - b.at);
 }
 
@@ -86,6 +88,15 @@ export function plusOf(qs, pb, role, roleBase) {
 }
 const ROLE_LAB = { entryPlus: 'Entry+', duelPlus: 'Duel+', utilPlus: 'Util+', clutchPlus: 'Clutch+', awpPlus: 'AWP+' };
 
+// a set of games against the games before it: the baseline line, and each number's gap with its z
+function against(gs, avg, bs) {
+  const base = bs.length >= BASE_MIN ? { n: bs.length, ...line(bs) } : null, vs = {};
+  if (base) for (const k of KEYS) { if (avg[k] == null || base[k] == null) continue;
+    const s = sd(bs.map(PER[k]).filter(x => x != null)), n = gs.map(PER[k]).filter(x => x != null).length || 1, dl = avg[k] - base[k];
+    vs[k] = { d: k === 'rating' || k === 'kd' || k === 'kpr' ? r2(dl) : r1(dl), z: s ? r1(dl / (s / Math.sqrt(n))) : null }; }
+  return { base, vs };
+}
+
 export function build(d) {
   const all = collect(d), byDay = new Map();
   for (const g of all) { const k = dayOf(g.at); (byDay.get(k) || byDay.set(k, []).get(k)).push(g); }
@@ -95,10 +106,15 @@ export function build(d) {
   const read = (day, k, strict) => { let v = null; for (const t of trend) { const td = dayOf(t.t); if ((strict ? td < day : td <= day) && t[k] != null) v = t[k]; } return v; };
   const days = [...byDay.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1)).slice(0, DAYS).map(([day, gs]) => {
     const prior = all.filter(g => g.at < gs[0].at), bs = prior.slice(-BASE_N), avg = line(gs);
-    const base = bs.length >= BASE_MIN ? { n: bs.length, ...line(bs) } : null, vs = {};
-    if (base) for (const k of KEYS) { if (avg[k] == null || base[k] == null) continue;
-      const s = sd(bs.map(PER[k]).filter(x => x != null)), n = gs.map(PER[k]).filter(x => x != null).length || 1, dl = avg[k] - base[k];
-      vs[k] = { d: k === 'rating' || k === 'kd' || k === 'kpr' ? r2(dl) : r1(dl), z: s ? r1(dl / (s / Math.sqrt(n))) : null }; }
+    const { base, vs } = against(gs, avg, bs);
+    // the day by kind: league maps against his league maps before, PUGs against his PUGs before; a league series reads as one result
+    const isL = g => g.src === 'esea', part = (sub, pr) => { if (!sub.length) return null; const a = line(sub);
+      return { n: sub.length, w: sub.filter(g => g.win).length, l: sub.filter(g => !g.win).length, avg: a, ...against(sub, a, pr.slice(-BASE_N)) }; };
+    const lgs = gs.filter(isL), lg = part(lgs, prior.filter(isL)), pug = part(gs.filter(g => !isL(g)), prior.filter(g => !isL(g)));
+    if (lg) lg.series = [...new Set(lgs.map(g => g.mid))].map(id => { const m = (d.matches || []).find(x => x.id === id) || {}, ms = lgs.filter(g => g.mid === id), bo = m.best_of || 1;
+      const sw = ms.filter(g => g.win).length, sl = ms.length - sw, sc = Array.isArray(m.score) ? m.score : null;
+      return { opp: m.opp?.name || ms[0].opp || null, bo, stage: m.stage || null, win: m.result ? m.result === 'W' : sw > sl,
+        score: bo > 1 ? (sc ? `${sc[0]}-${sc[1]}` : `${sw}-${sl}`) : ms[0].score, maps: ms.length }; });
     const maps = {}; for (const g of gs) (maps[g.map] ||= []).push(g);
     const sum = f => gs.reduce((a, g) => a + (f(g) || 0), 0), hasO = gs.some(g => g.ow != null), hasC = gs.some(g => g.cl != null);
     const best = gs.filter(g => g.rwa != null).sort((a, b) => b.rwa - a.rwa)[0] || null;
@@ -106,7 +122,7 @@ export function build(d) {
     const pgame = gs.some(g => g.src === 'premier'), p0 = pgame ? read(day, 'pr', true) : null, p1 = pgame ? read(day, 'pr', false) : null;
     return { day, n: gs.length, w: gs.filter(g => g.win).length, l: gs.filter(g => !g.win).length,
       lw: gs.filter(g => g.src === 'esea' && g.win).length, ll: gs.filter(g => g.src === 'esea' && !g.win).length, mvps: gs.filter(g => g.mvp).length,
-      rounds: sum(g => g.rounds), avg, base, vs,
+      rounds: sum(g => g.rounds), avg, base, vs, lg, pug,
       plus: plusOf(gs.map(g => g._q).filter(Boolean), d.plusBase, role, d.roleBase),
       elo: e0 != null && e1 != null ? { from: e0, to: e1, d: e1 - e0 } : null, pr: p0 != null && p1 != null ? { from: p0, to: p1, d: p1 - p0 } : null,
       hl: { k5: sum(g => g.k5), k4: sum(g => g.k4), k3: sum(g => g.k3), cl: hasC ? sum(g => g.cl) : null, ow: hasO ? sum(g => g.ow) : null, ol: hasO ? sum(g => g.ol) : null,
@@ -114,7 +130,7 @@ export function build(d) {
       maps: Object.entries(maps).map(([map, ms]) => { const pm = prior.filter(g => g.map === map && g.rwa != null), l = line(ms);
         return { map, n: ms.length, w: ms.filter(g => g.win).length, l: ms.filter(g => !g.win).length, rwa: l.rwa, kd: l.kd, adr: l.adr,
           base: pm.length >= MAP_MIN ? { n: pm.length, rwa: r1(pm.reduce((a, g) => a + g.rwa, 0) / pm.length) } : null }; }).sort((a, b) => b.n - a.n || (b.rwa ?? -99) - (a.rwa ?? -99)),
-      games: gs.map(({ _q, ...g }) => g) };
+      games: gs.map(({ _q, mid, ...g }) => g) };
   });
   return { asof: d.asof || null, name: d.profile?.me?.nickname || null, role, roleKey: rkey, roleLabel: ROLE_LAB[rkey] || null, baseN: BASE_N,
     elo: d.profile?.me?.elo ?? null, level: d.profile?.me?.level ?? null, games: all.length, days };
@@ -131,7 +147,7 @@ function test() {
   rows.push({ src: 'premier', at: at('2026-11-11T07:00:00Z'), map: 'nuke', win: false, rf: 8, ra: 13, players: [me({ k: 10, d: 20, adr: 60, rwa: -4, rating: 0.7, rounds: 21, entries: null, entryWins: null, c11: undefined, c12: undefined, clutch: null, k3: 0 })] });
   const d = { asof: 'x', profile: { me: { id: 'me', nickname: 'LAURSEN_111', elo: 2500, level: 10 }, roster: [{ id: 'me', role: { role: 'entry' } }],
       pugs: { rows, trend: [{ t: at('2026-11-09T19:00:00Z'), elo: 2450, pr: 100 }, { t: at('2026-11-11T05:00:00Z'), elo: 2475, pr: 100 }, { t: at('2026-11-11T08:00:00Z'), elo: 2475, pr: 90 }] } },
-    matches: [{ at: at('2026-11-12T01:00:00Z'), status: 'FINISHED', opp: { name: 'Opp' }, maps: [{ map: 'cache', win: true, rf: 13, ra: 3, players: [{ name: 'laursen_111', ...me({ isMe: undefined }) }] }] }],
+    matches: [{ id: 'm1', best_of: 1, result: 'W', score: [13, 3], at: at('2026-11-12T01:00:00Z'), status: 'FINISHED', opp: { name: 'Opp' }, maps: [{ map: 'cache', win: true, rf: 13, ra: 3, players: [{ name: 'laursen_111', ...me({ isMe: undefined }) }] }] }],
     plusBase: { entry: 0.5, clutch: 0.3, duel: 0.5, B: { entryPct: [0.5, 0.05], entryVal: [0, 0.01], duelPct: [0.5, 0.04], kpr: [0.7, 0.1], multi: [0.2, 0.05], clutchPct: [0.3, 0.05], clutchVal: [0.01, 0.01], udr: [4, 2], fpf: [0.5, 0.2], fpr: [0.4, 0.15], snipKpr: [0.05, 0.1], snipShare: [0.07, 0.15], dpr: [0.68, 0.06] } },
     roleBase: { entry: { n: 61, key: 'entryPlus', mean: 100, sd: 10 } } };
   const o = build(d), D = Object.fromEntries(o.days.map(x => [x.day, x]));
@@ -151,7 +167,9 @@ function test() {
   assert(D['2026-11-01'].base === null && Object.keys(D['2026-11-01'].vs).length === 0, 'no baseline under five games');
   const e = D['2026-11-11'];
   assert(e.lw === 1 && e.games[0].src === 'esea' && e.games[0].opp === 'Opp' && e.elo === null, 'an ESEA map joins its day; no elo line without a FACEIT game');
-  assert(!JSON.stringify(o).includes('_q'), 'raw counts stay out of the file');
+  assert(e.lg && e.lg.series.length === 1 && e.lg.series[0].win && e.lg.series[0].score === '13-3' && e.lg.series[0].opp === 'Opp' && e.pug === null, 'a league series reads as one result');
+  assert(x.pug && x.pug.n === 2 && x.pug.w === 1 && x.pug.base.n === 8 && x.lg === null, 'PUGs against the PUGs before');
+  assert(!JSON.stringify(o).includes('_q') && !JSON.stringify(o).includes('"mid"'), 'raw counts stay out of the file');
   assert(build({ ...d, plusBase: { entry: 0.5 } }).days[1].plus === null, 'no plus stats without the baseline');
   if (!process.exitCode) console.log('lz_daily: tests pass');
 }

@@ -14,7 +14,7 @@ import zlib from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stakes as playoffStakes } from './esea_playoffs.mjs';
-import { PELO, PELO_DIV, FIVE_V, archiveGames, replayElo, teamHistory, fiveWeights, restrict, wmean } from './esea_five.mjs';
+import { PELO, PELO_DIV, FIVE_V, archiveGames, replayElo, teamHistory, fiveWeights, restrict, wmean, leagueMapDevs } from './esea_five.mjs';
 import { teamFlag } from './team_flag.mjs';
 import { price, readLog, writeLog, merge as mergeLog, settle, advKey, isAdvanced, inSeason, pickSeason } from './esea_league_log.mjs';
 
@@ -554,7 +554,9 @@ for (const c of poC.values()) {
 console.log('playoffs:', [...poC.values()].map(c => `${c.name} (${c.n} matches)`).join(' | ') || 'none found');
 const RCACHE = path.join(ROOT, '.cache', 'esea', 'rounds.json');
 const rcache = (() => { try { return JSON.parse(fs.readFileSync(RCACHE, 'utf8')); } catch { return {}; } })();
-rcache.m ||= {}; rcache.elo ||= {}; rcache.P ||= {}; delete rcache.L;   // P: match -> team -> per-map player lines (rankings)
+rcache.m ||= {}; rcache.elo ||= {}; rcache.P ||= {}; rcache.MP ||= {}; delete rcache.L;   // MP: match -> each map's name, in the order of P's lines (the league-only map splits)
+const mapNames = st => (st?.rounds || []).map(r => String(r.round_stats?.Map || '').toLowerCase().replace(/^de_/, '') || null);
+let mpFill = 0;   // P: match -> team -> per-map player lines (rankings)
 const teamRounds = {};   // team id -> [rounds for, rounds against]
 for (const m of allM) {
   if (m.status !== 'FINISHED') continue;
@@ -571,7 +573,9 @@ for (const m of allM) {
           n(x['Entry Count']), n(x['Entry Wins']), n(x['1v1Wins']), n(x['1v2Wins']), n(x['Utility Damage']), n(x['Enemies Flashed']), n(x['Flash Successes']), n(x['Utility Successes']), n(x.MVPs), a, b].map(v => v || 0).concat([p.nickname, p.player_id]); }));
       }
     }
-    rcache.m[m.match_id] = e; rcache.P[m.match_id] = L;
+    rcache.m[m.match_id] = e; rcache.P[m.match_id] = L; rcache.MP[m.match_id] = mapNames(st);
+  } else if (!rcache.MP[m.match_id] && mpFill < 60) {   // matches cached before Nov 30 2026 get their map names 60 a run
+    mpFill++; const st = await api(`/matches/${m.match_id}/stats`).catch(() => null); if (st) rcache.MP[m.match_id] = mapNames(st);
   }
   for (const [tid, [a, b]] of Object.entries(e)) { const q = (teamRounds[tid] ||= [0, 0]); q[0] += a; q[1] += b; }
 }
@@ -1214,30 +1218,25 @@ const next = matches.find(m => !m.result && m.status !== 'CANCELLED' && m.at && 
 const pvNext = next && Date.now() >= next.at && matches.find(m => !m.result && m.status !== 'CANCELLED' && m.at > Date.now() && m.at - next.at < 6 * 3600e3) || next;
 
 // ---- match preview: the next opponent, and a map veto ------------------------------------------
-// Map strength comes from the players, not the team: each of the ten likely starters' lifetime FACEIT
-// map split (every match they have played: league, cups, PUGs, years of it) against their own lifetime
-// win rate, as a log-odds deviation shrunk by n/(n+50) maps, averaged over each five. Map win chance =
-// the match win chance moved by MAP_COEF x (our five's deviation - theirs). Refit on ESEA S53-S59 (21,960
-// league maps, scripts/esea_ark_research.py): coef 1.18, held-out log loss beats map-blind t -3.96; team
-// map win rates (lifetime or league) and pistol share failed. Bo1 veto (regular season): six alternating
+// Map strength comes from the players, not the team, and from league maps alone (Noah, Nov 30 2026: nothing on 1NT reads
+// pugs): each likely starter's league win rate on the map against his league win rate (the ESEA archive, seasons 53 on,
+// plus this season's maps), a log-odds deviation shrunk by n/(n+K), averaged over each five (`leagueMapDevs` in
+// scripts/esea_five.mjs). Map win chance = the match win chance moved by MAP_COEF x (our five's deviation - theirs); K and
+// the coefficient are read from data/esea_game_research.json (official.map, scripts/research/esea_game_nov30/test_d.py).
+// Held out on the map played the league-only splits tied the lifetime FACEIT ones they replace (t .82, ahead in Main) and
+// neither beat no map term, so the coefficient is small and the edges are too (retest `esea_official_maps`). Bo1 veto
+// (regular season): six alternating
 // bans, the last map is played; every ban is a minimax (each side bans the map that leaves the decider
 // best for it, assuming the other does the same), shown for both orders. Standing bans, if any, come from
 // data/cs.json "fixedBans" (none by default: every ban is spent on the biggest advantage).
 const POOL_DEFAULT = ['ancient', 'anubis', 'dust2', 'inferno', 'mirage', 'nuke', 'overpass'];
-const MAP_K = 50, MAP_COEF = 1.18;
-// one player's lifetime map deviations: map -> { n, wr, dev } (dev in shrunk log-odds vs his lifetime rate)
+const MAPFIT = (() => { try { const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'esea_game_research.json'), 'utf8')).official?.map; return m && m.K > 0 && m.coef_now >= 0 ? m : null; } catch { return null; } })();
+const MAP_K = MAPFIT?.K ?? 50, MAP_COEF = MAPFIT?.coef_now ?? 0.105;
+// one player's league map deviations: map -> { n, wr, dev } (dev in shrunk log-odds vs his league win rate)
+let lmdMemo = null;
 async function mapDevs(pid) {
-  const st = pid ? await api(`/players/${pid}/stats/cs2`).catch(() => null) : null;
-  const lifeWr = n(pick(st?.lifetime || {}, 'Win Rate %')), out = {};
-  if (!st || !(lifeWr > 0 && lifeWr < 100)) return out;
-  for (const x of st.segments || []) {
-    if (!/map/i.test(x.type || '')) continue;
-    const m = String(x.label || '').toLowerCase().replace(/^de_/, ''), k = n(pick(x.stats, 'Matches')) || 0, wr = n(pick(x.stats, 'Win Rate %'));
-    if (!k || wr == null) continue;
-    const w = Math.min(99, Math.max(1, wr)) / 100;
-    out[m] = { n: k, wr, dev: (lgt(w) - lgt(lifeWr / 100)) * k / (k + MAP_K) };
-  }
-  return out;
+  if (!lmdMemo) { try { lmdMemo = leagueMapDevs(playerElo().games || [], MAP_K); } catch (e) { console.log('league map splits:', e.message); lmdMemo = new Map(); } }
+  return (pid && lmdMemo.get(pid)) || {};
 }
 function veto(pool, edge, weStart, fixedBans = []) {
   // returns the ban order and the decider; edge(m) > 0 favours 1NT
@@ -1422,7 +1421,7 @@ function playerElo() {
     for (let i = 0; i < Math.min(L[A].length, L[B].length); i++) {
       const la = L[A][i] || [], lb = L[B][i] || [];
       if (!la.length || !lb.length) continue;
-      maps.push({ a: la.map(x => x[20]).filter(Boolean), b: lb.map(x => x[20]).filter(Boolean), s1: la[0][17], s2: la[0][18] });
+      maps.push({ a: la.map(x => x[20]).filter(Boolean), b: lb.map(x => x[20]).filter(Boolean), s1: la[0][17], s2: la[0][18], map: rcache.MP?.[m.match_id]?.[i] ?? null });
     }
     if (maps.length) { seen.add(m.match_id); games.push({ id: m.match_id, at: m.started_at || m.finished_at || 0, season: SEASON, dr, t1: A, t2: B, maps }); }
   }
@@ -1592,7 +1591,7 @@ async function preview(nx) {
   const lf = lg(Math.min(0.97, Math.max(0.03, pFace)));
   const pAll = pRwa != null ? ex(RWA_W.a * lf + RWA_W.b * rwGap) : pPelo != null ? ex(PELO.a * lf + PELO.b * peGap / 400) : pFace;
   const wA = pRwa != null ? RWA_W.a : pPelo != null ? PELO.a : 1;
-  // ---- maps: each five's lifetime map deviations (see mapDevs), the map win chance around pAll
+  // ---- maps: each five's league map deviations (see mapDevs), the map win chance around pAll
   const devsOf = async rs => Promise.all(rs.map(r => mapDevs(r.id)));
   const [dUs, dThem] = await Promise.all([devsOf(five), devsOf(theirFive)]);
   const side = (ds, m) => { const v = ds.map(d => d[m]).filter(Boolean);
