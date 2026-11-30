@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-11-30T19:34:20Z",
+ "asof": "2026-11-30T20:41:51Z",
  "recenter": {
   "week": 0.99
  },
@@ -195,7 +195,7 @@
     "t": null,
     "p": null,
     "days": 0,
-    "sd": 0.1158,
+    "sd": 0.1175,
     "cusum": 0.0,
     "cusumMax": 0.0,
     "h": 10.0,
@@ -205,7 +205,7 @@
     "drift": {
      "mu1": 0.0,
      "n": 0,
-     "sd": 0.1158,
+     "sd": 0.1175,
      "rho": 0.0,
      "lo": -2.944,
      "hi": 2.944,
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-11-30",
-  "ageH": -4.4,
+  "ageH": -3.3,
   "stale": false
  },
  "picks": [],
@@ -365,7 +365,7 @@
    "mk": "total",
    "side": "under",
    "line": 61.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 4.4,
    "x": null,
    "why": "total market off",
@@ -397,7 +397,7 @@
    "mk": "total",
    "side": "under",
    "line": 51.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.7,
    "x": null,
    "why": "total market off",
@@ -413,7 +413,7 @@
    "mk": "total",
    "side": "under",
    "line": 57.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 2.8,
    "x": null,
    "why": "total market off",
@@ -442,7 +442,7 @@
    "mk": "total",
    "side": "under",
    "line": 61.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 4.4,
    "ev": null,
    "units": 0.0,
@@ -514,7 +514,7 @@
    "mk": "total",
    "side": "under",
    "line": 51.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.7,
    "ev": null,
    "units": 0.0,
@@ -538,7 +538,7 @@
    "mk": "total",
    "side": "under",
    "line": 57.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 2.8,
    "ev": null,
    "units": 0.0,
@@ -611,11 +611,11 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 32518,
+  "snapshots": 32523,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 6511,
+    "clvN": 6513,
     "clvRet": -0.0176,
     "clvT": -10.66,
     "clv": 0.93,
@@ -5394,12 +5394,16 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-30T19:34:20Z",
+ "checked": "2026-11-30T20:41:51Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-11-30": {
-    "raw": 0.5,
+    "raw": 0.25,
+    "scale": 1.0
+   },
+   "2026-12-01": {
+    "raw": 1.75,
     "scale": 1.0
    }
   }

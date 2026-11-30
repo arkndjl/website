@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-11-30T20:38:24Z",
+ "asof": "2026-11-30T20:41:58Z",
  "recenter": {
   "2026-11-30": 1.36,
-  "2026-12-01": 1.18
+  "2026-12-01": 1.17
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-11-30T20:35:33Z",
-  "ageH": 0.0,
+  "ageH": 0.1,
   "stale": false
  },
  "picks": [
@@ -2011,22 +2011,6 @@
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401917906",
-   "sport": "cbb",
-   "kick": "2026-12-01T16:00:00Z",
-   "home": "West Georgia",
-   "away": "Southern Indiana",
-   "mk": "spread",
-   "side": "home",
-   "line": -15.5,
-   "price": -5504.0,
-   "edge": 19.1,
-   "x": 5.0,
-   "why": "gap too big: a bad line",
-   "m": 3.6,
-   "tm": 151.0
-  },
   {
    "id": "401921778",
    "sport": "cbb",
@@ -2308,7 +2292,7 @@
    "mk": "total",
    "side": "under",
    "line": 154.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 3.1,
    "x": 5.0,
    "why": "edge under 5 (tier: power)",
@@ -2410,6 +2394,22 @@
    "why": "edge under 5 (total: low)",
    "m": 14.5,
    "tm": 137.3
+  },
+  {
+   "id": "401917906",
+   "sport": "cbb",
+   "kick": "2026-12-01T16:00:00Z",
+   "home": "West Georgia",
+   "away": "Southern Indiana",
+   "mk": "total",
+   "side": "over",
+   "line": 148.5,
+   "price": -113.0,
+   "edge": 2.5,
+   "x": 7.0,
+   "why": "edge under 7",
+   "m": 3.6,
+   "tm": 151.0
   }
  ],
  "games": {
@@ -2502,7 +2502,7 @@
    "mk": "total",
    "side": "over",
    "line": 140.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2538,7 +2538,7 @@
    "mk": "total",
    "side": "under",
    "line": 154.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -2824,11 +2824,11 @@
    "state": "under"
   },
   "401917906": {
-   "mk": "spread",
-   "side": "home",
-   "line": -15.5,
-   "price": -5504.0,
-   "edge": 19.1,
+   "mk": "total",
+   "side": "over",
+   "line": 148.5,
+   "price": -113.0,
+   "edge": 2.5,
    "ev": null,
    "units": 0.0,
    "home": "West Georgia",
@@ -2888,22 +2888,22 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 30932,
+  "snapshots": 30938,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 758,
-    "clvRet": 0.0187,
-    "clvT": 2.09,
-    "clv": 1.26,
-    "beat": 0.446,
-    "still": 0.231
+    "clvN": 761,
+    "clvRet": 0.0184,
+    "clvT": 2.06,
+    "clv": 1.25,
+    "beat": 0.444,
+    "still": 0.234
    },
    {
     "when": "6-24h",
-    "clvN": 6446,
-    "clvRet": -0.0092,
-    "clvT": -4.67,
+    "clvN": 6447,
+    "clvRet": -0.0091,
+    "clvT": -4.6,
     "clv": 0.59,
     "beat": 0.39,
     "still": 0.377
@@ -21839,7 +21839,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-11-30T20:38:24Z",
+ "checked": "2026-11-30T20:41:58Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
