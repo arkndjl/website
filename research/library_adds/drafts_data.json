@@ -1,0 +1,20 @@
+{
+ "add": [
+  {
+   "section": "drafts",
+   "after": "Trades",
+   "entry": {
+    "term": "Trade% (NBA)",
+    "short": "The chance an NBA draft pick changes hands on draft night.",
+    "body": [
+     "It is a logit on ln pick, its square, round 2 and the ln of how many picks the holder has in the draft, fit on the Wikipedia draft pages.",
+     "A team holding several picks trades them more often, and second-round picks move more than firsts.",
+     "The dashed tag goes on the likeliest picks in a round, as many as the round's expected count.",
+     "It names no trade partner, because the partner model failed held out. The held-out numbers are on the Trades entry."
+    ],
+    "where": "CBB mocks (Trade% column)",
+    "sports": ["CBB", "NBA"]
+   }
+  }
+ ]
+}

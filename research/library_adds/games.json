@@ -1,0 +1,21 @@
+{
+ "add": [
+  {
+   "section": "games",
+   "after": "Games to watch (W)",
+   "entry": {
+    "term": "Game quality (GQ)",
+    "short": "A 0-100 score for how good the two teams are and how close the game should be.",
+    "body": [
+     "GQ = 100 × Q^(2/3) × C^(1/3), so team quality carries two thirds of the weight and closeness one third.",
+     "Q is the mean of the two sides' rating percentiles in their sport, where the percentile is the mid-rank in the sport's rating order (the ARK ranking in CFB and CS2, the power rating everywhere else), with the best team near 1 and the worst near 0.",
+     "C (closeness) is 1 - (P home - P away)^2 from the game model, and soccer uses its three-way chances, so the draw is left out of the gap.",
+     "It is the default sort of every game table, it is display only, and it has no backtest.",
+     "Games to watch (W) is a separate score, since it also counts stars, the playoff swing of the result, the projected total and a rivalry bonus."
+    ],
+    "where": "game table tabs on every sport page; Games",
+    "sports": ["CFB", "NFL", "CBB", "NBA", "NHL", "Soccer", "Tennis", "CS2"]
+   }
+  }
+ ]
+}

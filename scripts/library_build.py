@@ -343,7 +343,7 @@ def dist_svg(bins, marks, label):
     return ''.join(out)
 
 
-def line_svg(series, label, marks=None, ref=None):
+def line_svg(series, label, marks=None, ref=None, dots=0):
     """Curves as pixel steps: series [{n, pts: [[x, y], ...]}], the first in the lead colour; ref = y of a dotted line."""
     pts = [p for s in series for p in s.get('pts', [])]
     if not pts:
@@ -370,11 +370,17 @@ def line_svg(series, label, marks=None, ref=None):
     for i, s in enumerate(series):
         cls = f'lc-s{0 if i == 0 else 3}'
         q = sorted(s.get('pts', []))
-        for a, b in zip(q, q[1:] or q):
-            ax, ay, bx, by = X(a[0]), Y(a[1]), X(b[0]), Y(b[1])
-            n = max(1, abs(bx - ax), abs(by - ay)) // 2
-            for k in range(n + 1):
-                out.append(f'<rect class="lc-bar {cls}" x="{ax + (bx - ax) * k // n - 1}" y="{ay + (by - ay) * k // n - 1}" width="2" height="2"/>')
+        cells = []   # 2 px cells, each once, as one path a series (a rect a pixel made the page heavy)
+        if dots == 2:
+            cells = [(X(a[0]) - 1, Y(a[1]) - 1) for a in q]
+        else:
+            for a, b in zip(q, q[1:] or q):
+                ax, ay, bx, by = X(a[0]), Y(a[1]), X(b[0]), Y(b[1])
+                n = max(2, abs(bx - ax), abs(by - ay)) // 2
+                cells += [(ax + (bx - ax) * k // n - 1, ay + (by - ay) * k // n - 1) for k in range(n + 1)]
+        w = 3 if dots == 2 else 2
+        d = ''.join(f'M{x} {y}h{w}v{w}h-{w}z' for x, y in dict.fromkeys(cells))
+        out.append(f'<path class="lc-bar {cls}" d="{d}"/>')
         if len(series) > 1:
             out.append(f'<rect class="lc-bar {cls}" x="{L_ + i * 90}" y="2" width="8" height="6"/><text class="lc-tick" x="{L_ + i * 90 + 11}" y="9">{esc(str(s.get("n", ""))[:14])}</text>')
     out.append(f'<text class="lc-label" x="{Wd // 2}" y="{Hd - 4}" text-anchor="middle">{esc(label)}</text>')
@@ -400,7 +406,7 @@ def entry_charts(g):
     elif v.get('kind') == 'bars' and v.get('rows') and not v.get('txt'):
         out.append({'svg': hbar_svg([[r[0], r[1]] + ([bool(r[2])] if len(r) > 2 else []) for r in v['rows']], v.get('t', ''), v.get('unit', '')), 'note': ''})
     elif v.get('kind') == 'line' and v.get('series'):
-        out.append({'svg': line_svg(v['series'], v.get('t', ''), v.get('marks'), v.get('ref')), 'note': ''})
+        out.append({'svg': line_svg(v['series'], v.get('t', ''), v.get('marks'), v.get('ref'), v.get('dots') or 0), 'note': ''})
     return [c for c in out if c.get('svg') or c.get('tiles')]
 
 

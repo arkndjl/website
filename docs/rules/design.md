@@ -19,7 +19,7 @@
 ## GFX cards
 
 - Table, player and team cards are 4:5 (2160 x 2700; Noah, Nov 28); brackets stay portrait. Log, scoreboard, sport sheet,
-  news, article, agency and wide glossary cards are 16:9; explainer cards also come in 3:4.
+  news, article, agency and wide glossary cards are 16:9; glossary explainer cards are 4:5 (1920 x 2400) and 16:9, and every glossary entry has one with a chart.
 - Clean layout: no overlap, no wrap, no cut text; text as big as fits.
 - Every table GFX keeps name, position, class, team logo and FV; the sorted column and the weekly move column are
   added and never dropped. Full-league GFX show every team (32 / 30).

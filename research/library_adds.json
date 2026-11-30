@@ -106,7 +106,7 @@
      "It is kept at every season share from .1 to 1.",
      "The IN 3Y column (skaters) is the chance he plays in season S+3. Its held-out error is under 3 points in every tenth.",
      "Goalies fail that check (up to 10 points), so they get no column.",
-     "NBA: 3Y XPM = stay × XPM given he plays + (1 - stay) × -2. The numbers are under 1Y / 3Y XPM."
+     "In the NBA, 3Y XPM = stay × XPM given he plays + (1 - stay) × -2. The numbers are under 1Y / 3Y XPM."
     ],
     "where": "NHL value board (3Y, IN 3Y); NBA VORX/XPM leaders (3Y)",
     "sports": [
@@ -164,12 +164,12 @@
     "term": "Ship gate, placebo-calibrated",
     "short": "I ran null inputs through the tune/held gate, and 0 of 1,200 passed.",
     "body": [
-     "200 placebos for each sport (NBA, NFL, CBB, CFB, NHL, soccer):",
+     "I built 200 placebos for each sport (NBA, NFL, CBB, CFB, NHL, soccer) from",
      "rest and recent-form columns permuted across the games of a day, or swapped between teams inside a season,",
-     "stacked on the model's walk-forward number.",
+     "and stacked each on the model's walk-forward number.",
      "False passes were 0 of 1,200 under both gates (95% upper bound .31%). Held t <= -2 alone passed 4 of 1,200 (.33%; nominal 2.3%).",
      "The held t has an sd of .89, so the clustered t is conservative, and an extra null column costs a parameter (mean t +.44).",
-     "The same recipe as a column of the real NBA design passed 0 of 200. The gate stands.",
+     "The same recipe as a column of the real NBA design passed 0 of 200, so the gate stays as it is.",
      "Registered Nov 19 2026: 87.7% of 24 rebuilt kept terms are forecast to keep their sign on the 2026-27 lockbox (80% interval",
      "79.2-95.8%)."
     ],
@@ -268,7 +268,7 @@
      "The blend is model^.05 × market^.95, renormalised. On 7 held 2025-26 races, winner log loss was 2.32 for the model, 1.12 for the market and 1.13 for the blend (t = -2.3).",
      "It is blended only when the event has 3+ two-sided quotes, prices summing within 25% of 1 and $50,000 traded. Otherwise it is the model only.",
      "The cell hover keeps the model number, and the weekly ledger scores the model alone against the market.",
-     "Conviction view: P(lead) is the share of simulations in which he leads the award's pool on this season's value alone.",
+     "In the conviction view, P(lead) is the share of simulations in which he leads the award's pool on this season's value alone.",
      "The games left run at this season's own rate, with no last season, no shrunk or predictive rate, no voter model and no market.",
      "NFL and CFB use SVAR by position (no SV for OL, K, P or CFB defence). NBA uses VORX, and D-XPM for DPOY. NHL uses WAR, and GSAx for the Vezina. CBB uses BPM.",
      "Soccer uses SVAR (GAR rebuilt from this season alone: a one-season xG plus-minus, with finishing and keeper saves at face value)."
@@ -299,12 +299,12 @@
      "College basketball lineups and on/off (2025-26, 6,247 games): the opponent is its season offence and defence rating,",
      "with schedule counted and a home term. Odd / even r: fives .18 to .25, pairs .48 to .64, on court .54 to .69, on-off .08 to .12.",
      "First half to second half, with ratings solved apart on each side: pairs r .41 to .44 (t = -6.3), on court .46 to .50 (t = -4.4).",
-     "Failed: NHL goalie GSAx against opposing finishing (P .18 to .60), NHL lines, pairs and on-ice xG (P .02 to .77),",
+     "It failed for NHL goalie GSAx against opposing finishing (P .18 to .60), NHL lines, pairs and on-ice xG (P .02 to .77),",
      "and NBA box value (+.003, too small to move a rank).",
-     "Already adjusted at the source: XPM, college BPM, tennis SPW+ / RPW+, CS2 and 1NT RWA, team units and every game model.",
+     "XPM, college BPM, tennis SPW+ / RPW+, CS2 and 1NT RWA, team units, and every game model are already adjusted at the source.",
      "I tested weather (airport hourly observations nearest the venue), and none of it is used.",
-     "Soccer, 24,926 matches 2013-26: wet +2% goals, cold -0.7% per F under 40, wind -0.3% per mph over 10. Walk-forward totals",
-     "deviance was t = +.1 to -1.5, and xG totals were worse. Tennis, 1,125 outdoor events: +.37 serve points won and +.50 aces per 100",
+     "In soccer, over 24,926 matches 2013-26, wet was +2% goals, cold -0.7% per F under 40, and wind -0.3% per mph over 10. Walk-forward totals",
+     "deviance was t = +.1 to -1.5, and xG totals were worse. In tennis, over 1,125 outdoor events, it was +.37 serve points won and +.50 aces per 100",
      "per 10 F inside an event (held 2020-26 t = -2.7), which is .04% of the error, and there are no match dates or forecast feed."
     ],
     "where": "NBA and college basketball lineups, on/off, lineup leaders; soccer GAR",
@@ -325,17 +325,17 @@
     "short": "The best games of the next seven days across every sport, on a 0-100 scale.",
     "body": [
      "W = 100 × (.30 Q + .20 C + .20 S + .20 L + .10 T) + bonus, capped at 100. It is display only, with no backtest.",
-     "Q (quality): each side is 1 - (rank - .5) / min(N, 60) in the sport's rating order, 0 past 60, and Q is the mean of the two.",
-     "C (closeness): 1 - (P home - P away)^2, as a percentile among the sport's games. T (total): projected points or goals, as a percentile.",
-     "S (stars): each side's top three players by the sport's value (NFL WAR, NBA VORX, NHL WAR, soccer GAR, college FV - 20)",
+     "Q (quality) takes each side as 1 - (rank - .5) / min(N, 60) in the sport's rating order, 0 past 60, and it is the mean of the two.",
+     "C (closeness) is 1 - (P home - P away)^2, as a percentile among the sport's games, and T (total) is the projected points or goals, as a percentile.",
+     "S (stars) is each side's top three players by the sport's value (NFL WAR, NBA VORX, NHL WAR, soccer GAR, college FV - 20)",
      "× chance to play (injury tags: out / IR 0, doubtful .25, questionable / day-to-day .6; the game model's play chances first),",
      "weighted 1 / .7 / .5, and scored by rank among the sport's teams like Q.",
-     "L (leverage): a target's swing from one result, dP = phi(Phi^-1(p)) / sqrt(n / 4 + 1 / 2), where p is the season sims' odds",
+     "L (leverage) is a target's swing from one result, dP = phi(Phi^-1(p)) / sqrt(n / 4 + 1 / 2), where p is the season sims' odds",
      "and n is games left. Playoff is 1, division / bye / top four .5, and soccer title and relegation 1. Side L = min(1, sum / .35),",
      "and game L = .6 × the higher side + .4 × the lower. Postseason games are 1. Tennis and CS2 use round and format levels.",
-     "Bonus: a named rivalry 6, a division or conference game 2, both ranked 4, one ranked 1. The list is the top 15, with at most 4 from a sport.",
+     "The bonus is 6 for a named rivalry, 2 for a division or conference game, 4 when both sides are ranked, and 1 when one is. The list is the top 15, with at most 4 from a sport.",
      "A listed game that starts moves to \"scores\" with its W frozen and its live or final score (ESPN scoreboard; tennis and CS2 from the site's files). It drops 24 hours after the final.",
-     "Source: scripts/watch_games.py to data/watch.json, every half hour."
+     "It is built by scripts/watch_games.py into data/watch.json every half hour."
     ],
     "where": "Standings: games to watch",
     "sports": [
@@ -387,7 +387,7 @@
      "minus .008 a year over age 29. Held out, next-season team GD R² goes from .634 to .650, 11 of 11 pairs,",
      "and r with next season's SV a 90 from .690 to .718. It is the most predictive soccer metric on players.",
      "1Y / 3Y count the two seasons before twice over, as GAR and as SVAR, pooled a 90 and shrunk with 900 minutes.",
-     "With SVAR in, the GAR prior's weight falls to about zero. Held out 1Y RMSE 1.310 to 1.305, t -2.6 (Nov 27 2026)."
+     "With SVAR in, the GAR prior's weight falls to about zero. Held out, 1Y RMSE goes from 1.310 to 1.305 (t = -2.6, Nov 27 2026)."
     ],
     "where": "Soccer SVAR leaders, depth chart, next up, backup watch xGap",
     "sports": [
@@ -402,12 +402,12 @@
     "term": "Most predictive and most descriptive metric (by sport)",
     "short": "Each sport's metrics scored on one test, held out, with no 2026-27 outcomes.",
     "body": [
-     "Describe: season value × season minutes summed for each team, on that season's results, held out. Predict: season n value ×",
+     "The describe test is season value × season minutes summed for each team, on that season's results, held out. The predict test is season n value ×",
      "season n+1 minutes, on n+1 results, and a player's value against his next season. Tennis and CS2 use held-out matches and maps.",
-     "NBA: describe rXPM (.999), predict pXPM (.657). NFL: describe XV (.604), predict pXP/60 within position, AV for teams (.317).",
-     "CFB: describe XV (.689), predict cWAR (.256, tie XV). CBB: describe VORX on rXPM, predict pXPM in board form.",
-     "NHL: describe WAR (.978), predict pWAR for teams (.387), Marcel WAR for a player (r .446). Soccer: describe SVAR (.894),",
-     "predict p/90 (.650, r .718). Tennis: describe PA (.141), predict ARK (.107, tie Elo). CS2: describe season RWA, predict RWA rating",
+     "The NBA is described by rXPM (.999) and predicted by pXPM (.657). The NFL is described by XV (.604) and predicted by pXP/60 within position, AV for teams (.317).",
+     "CFB is described by XV (.689) and predicted by cWAR (.256, tie XV). CBB is described by VORX on rXPM and predicted by pXPM in board form.",
+     "The NHL is described by WAR (.978) and predicted by pWAR for teams (.387), Marcel WAR for a player (r .446). Soccer is described by SVAR (.894)",
+     "and predicted by p/90 (.650, r .718). Tennis is described by PA (.141) and predicted by ARK (.107, tie Elo). CS2 is described by season RWA and predicted by the RWA rating",
      "(next month team R² .124, player r .820), ARK for teams. The public metrics scored were nflverse EPA, PFN impact, Barttorvik PRPG,",
      "MoneyPuck game score, FotMob rating, Transfermarkt value, official tennis rank, an HLTV 2.0 style rating and the bo3.gg rating. None of them leads."
     ],
@@ -479,9 +479,9 @@
   {
    "term": "Tennis picks",
    "lines": [
-    "Polymarket (global) venue: tour-level main draws, 6 to 24 hours out, with the model 4+ points over the mid and the mid between 25% and 75%.",
-    "Price = ask + fee (.03 × p × (1 - p)). Tuned Oct 2025-Apr 2026: 164 picks, close value +4.2 points (t = 3.5).",
-    "Held May-Nov 10 2026: 404 picks, close value +2.2 points after costs (t = 4.5), realised +8.3% (t = 1.3). Paper stakes."
+    "The Polymarket (global) venue takes tour-level main draws 6 to 24 hours out, with the model 4+ points over the mid and the mid between 25% and 75%.",
+    "Price = ask + fee (.03 × p × (1 - p)). Tuned on Oct 2025-Apr 2026, 164 picks had a close value of +4.2 points (t = 3.5).",
+    "Held out on May-Nov 10 2026, 404 picks had a close value of +2.2 points after costs (t = 4.5) and realised +8.3% (t = 1.3), on paper stakes."
    ]
   },
   {

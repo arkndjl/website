@@ -103,7 +103,7 @@
   "Y1 FV": {
    "n": "Year 1 FV",
    "d": "The grade he would carry at the end of his first college season if he plays.",
-   "g": "Recruit FV / xFV"
+   "g": "Y1 FV (year 1 FV)"
   },
   "MFV": {
    "n": "Model FV",
@@ -332,7 +332,7 @@
   "O-XPM": {
    "n": "Offensive XPM",
    "d": "The offensive half of his XPM.",
-   "g": "XPM",
+   "g": "O-XPM (NBA)",
    "by": {
     "college-basketball": {
      "g": "rXPM (CBB)"
@@ -342,7 +342,7 @@
   "D-XPM": {
    "n": "Defensive XPM",
    "d": "The defensive half of his XPM.",
-   "g": "XPM",
+   "g": "D-XPM (NBA)",
    "by": {
     "college-basketball": {
      "g": "rXPM (CBB)"
@@ -377,7 +377,7 @@
   "AXPM": {
    "n": "Age-adjusted XPM",
    "d": "XPM with a credit for being young, since young players keep improving.",
-   "g": "XPM"
+   "g": "aXPM (NBA rookies)"
   },
   "1Y XPM": {
    "n": "One-year XPM",
@@ -543,7 +543,7 @@
   "NHLe+": {
    "n": "NHLe plus",
    "d": "NHLe against drafted prospects of his age and position. 100 is average.",
-   "g": "NHLe"
+   "g": "NHLe+ (prospects)"
   },
   "GAR": {
    "n": "Goals Above Replacement",
@@ -560,7 +560,7 @@
   "aGAR": {
    "n": "Age-adjusted GAR",
    "d": "GAR with a credit for being young.",
-   "g": "GAR (soccer, senior)"
+   "g": "aGAR/90 (soccer rookies)"
   },
   "tGAR": {
    "n": "Team-share GAR",
@@ -616,10 +616,10 @@
   "SV+": {
    "n": "Season Value plus",
    "d": "His season SV against that year's #20. 100 is the line and 25 points is one standard deviation of the top 100.",
-   "a": "tn",
    "only": [
     "tennis"
-   ]
+   ],
+   "g": "SV+ (tennis)"
   },
   "SPW+": {
    "n": "Serve Points Won plus",
@@ -691,12 +691,12 @@
   "rXP/60": {
    "n": "Points over average per 60",
    "d": "The points of margin he adds over an average regular at his spot, per 60 snaps this season.",
-   "g": "Most predictive and most descriptive metric (by sport)"
+   "g": "rXP/60 / pXP/60 (NFL)"
   },
   "pXP/60": {
    "n": "Predictive points per 60",
    "d": "His points over an average regular per 60 snaps across three seasons, shrunk.",
-   "g": "Most predictive and most descriptive metric (by sport)"
+   "g": "rXP/60 / pXP/60 (NFL)"
   },
   "Yds+": {
    "n": "Yards plus",
@@ -747,12 +747,7 @@
   "LAND%": {
    "n": "Landing chance",
    "d": "The chance he picks this school if he moves.",
-   "g": "Transfer% (Xfer%)",
-   "by": {
-    "college-basketball": {
-     "g": "Transfer landing (CBB): distance from home"
-    }
-   }
+   "g": "Land% (transfer landing)"
   },
   "FBS%": {
    "n": "FBS chance",
@@ -956,7 +951,7 @@
   "Trade%": {
    "n": "Trade chance",
    "d": "The chance this pick changes hands on draft night.",
-   "g": "Trades"
+   "g": "Trade% (NBA)"
   },
   "CON": {
    "n": "Consensus",
@@ -1063,17 +1058,17 @@
   "RTG+": {
    "n": "Rating plus",
    "d": "A team's rating against its own season. 100 is average and 25 points is one standard deviation.",
-   "g": "All-time teams and players"
+   "g": "Rtg+ / Off+ / Def+"
   },
   "OFF+": {
    "n": "Offense plus",
    "d": "Offense against that season's league. 100 is average.",
-   "g": "All-time teams and players"
+   "g": "Rtg+ / Off+ / Def+"
   },
   "DEF+": {
    "n": "Defense plus",
    "d": "Defense against that season's league. 100 is average.",
-   "g": "All-time teams and players"
+   "g": "Rtg+ / Off+ / Def+"
   },
   "UNADJ": {
    "n": "Unadjusted",
@@ -1083,12 +1078,12 @@
   "WAX": {
    "n": "Wins Above Expectation",
    "d": "A coach's wins over what his program does under other coaches.",
-   "g": "All-time coaches"
+   "g": "WAx / cWAR (coaches)"
   },
   "CWAR": {
    "n": "Coach WAR",
    "d": "A coach's wins over a replacement coach.",
-   "g": "All-time coaches"
+   "g": "WAx / cWAR (coaches)"
   },
   "CT": {
    "n": "Conference titles",
@@ -1123,12 +1118,12 @@
   "Leave%": {
    "n": "Leave chance",
    "d": "The chance he is not in this job next season.",
-   "g": "Staff score / coach pay"
+   "g": "Leave% (coaching jobs)"
   },
   "GQ": {
    "n": "Game Quality",
    "d": "A 0-100 score for how good and how close a game should be.",
-   "g": "Games to watch (W)"
+   "g": "Game quality (GQ)"
   },
   "xW": {
    "n": "Expected wins",
@@ -1613,7 +1608,7 @@
   "ANY/A+": {
    "n": "ANY/A plus",
    "d": "ANY/A against that season's quarterbacks. 100 is average.",
-   "a": "fb"
+   "g": "ANY/A+ / TAY/P+ / AY+"
   },
   "AY/A": {
    "n": "Adjusted Yards per Attempt",
@@ -1629,7 +1624,7 @@
   "AY+": {
    "n": "Adjusted Yards plus",
    "d": "Adjusted yards against that season's starters at the position. 100 is average.",
-   "a": "fb"
+   "g": "ANY/A+ / TAY/P+ / AY+"
   },
   "TAY/P": {
    "n": "Total Adjusted Yards per Play",
@@ -1639,7 +1634,7 @@
   "TAY/P+": {
    "n": "TAY/P plus",
    "d": "TAY/P against that season's quarterbacks. 100 is average.",
-   "a": "fb"
+   "g": "ANY/A+ / TAY/P+ / AY+"
   },
   "QBR": {
    "n": "Total QBR",
@@ -1895,7 +1890,7 @@
   "FG+": {
    "n": "Field goal points over expected",
    "d": "Points from his kicks over what an average kicker makes from the same spots.",
-   "a": "fb"
+   "g": "FG+ / KO+ (kickers and punters)"
   },
   "XP": {
    "n": "Extra Points",
@@ -1906,7 +1901,7 @@
   "xPct": {
    "n": "Expected percentage",
    "d": "The make rate an average kicker has on the same kicks.",
-   "a": "fb"
+   "g": "FG+ / KO+ (kickers and punters)"
   },
   "KO": {
    "n": "Kickoffs",
@@ -1917,7 +1912,7 @@
   "KO+": {
    "n": "Kickoff points over expected",
    "d": "Points saved by his kickoffs against an average kickoff.",
-   "a": "fb"
+   "g": "FG+ / KO+ (kickers and punters)"
   },
   "KR": {
    "n": "Kick Returns",
@@ -2021,7 +2016,7 @@
   "mWAR/1k": {
    "n": "Marcel WAR per 1,000 minutes",
    "d": "His last three seasons of WAR by minutes, newest counting most, pulled toward replacement.",
-   "g": "NHL WAR"
+   "g": "mWAR/1k"
   },
   "WAA/FS": {
    "n": "WAA per full season",
@@ -2544,7 +2539,7 @@
   "PA": {
    "n": "Points Added",
    "d": "Points won per 100 over an average top-100 player against the same opponents.",
-   "g": "Tennis ARK",
+   "g": "PA / rPA (tennis)",
    "part": false,
    "only": [
     "tennis",
@@ -2554,7 +2549,7 @@
   "rPA": {
    "n": "Regressed Points Added",
    "d": "PA over the last 52 weeks, shrunk for sample.",
-   "g": "Tennis ARK"
+   "g": "PA / rPA (tennis)"
   },
   "DR": {
    "n": "Dominance Ratio",
@@ -3174,79 +3169,79 @@
   "Entry+": {
    "n": "Entry plus",
    "d": "Opening duels won and the rounds they swing. 100 is average, 10 is one standard deviation.",
-   "a": "cs",
    "only": [
     "counter-strike",
     "1nt",
     "laursen_111",
     "home"
-   ]
+   ],
+   "g": "Plus stats (CS2)"
   },
   "Duel+": {
    "n": "Duel plus",
    "d": "Fights after the opening one: the share he wins and his kills a round. 100 is average.",
-   "a": "cs",
    "only": [
     "counter-strike",
     "1nt",
     "laursen_111",
     "home"
-   ]
+   ],
+   "g": "Plus stats (CS2)"
   },
   "Multi+": {
    "n": "Multi-kill plus",
    "d": "Rounds with two or more kills, weighted by how many. 100 is average.",
-   "a": "cs",
    "only": [
     "counter-strike",
     "1nt",
     "laursen_111",
     "home"
-   ]
+   ],
+   "g": "Plus stats (CS2)"
   },
   "Clutch+": {
    "n": "Clutch plus",
    "d": "How often he wins 1v1 and 1v2 rounds and what they are worth. 100 is average.",
-   "a": "cs",
    "only": [
     "counter-strike",
     "1nt",
     "laursen_111",
     "home"
-   ]
+   ],
+   "g": "Plus stats (CS2)"
   },
   "Util+": {
    "n": "Utility plus",
    "d": "Grenade damage, enemies blinded a flash and flashes a round. 100 is average.",
-   "a": "cs",
    "only": [
     "counter-strike",
     "1nt",
     "laursen_111",
     "home"
-   ]
+   ],
+   "g": "Plus stats (CS2)"
   },
   "AWP+": {
    "n": "AWP plus",
    "d": "Sniper kills a round and his share of the team's sniper kills. 100 is average.",
-   "a": "cs",
    "only": [
     "counter-strike",
     "1nt",
     "laursen_111",
     "home"
-   ]
+   ],
+   "g": "Plus stats (CS2)"
   },
   "Surv+": {
    "n": "Survival plus",
    "d": "Deaths a round, turned over so that fewer deaths score higher. 100 is average.",
-   "a": "cs",
    "only": [
     "counter-strike",
     "1nt",
     "laursen_111",
     "home"
-   ]
+   ],
+   "g": "Plus stats (CS2)"
   },
   "Entry%": {
    "n": "Entry win percentage",
@@ -3273,24 +3268,24 @@
   "RAA": {
    "n": "Rounds Above Average",
    "d": "Rounds won over an average player at his level across the season: RWA times rounds over 100.",
-   "a": "cs",
    "only": [
     "counter-strike",
     "1nt",
     "laursen_111",
     "home"
-   ]
+   ],
+   "g": "RAA / RAR (CS2)"
   },
   "RAR": {
    "n": "Rounds Above Replacement",
    "d": "Rounds won over a replacement player: RWA over replacement times rounds over 100.",
-   "a": "cs",
    "only": [
     "counter-strike",
     "1nt",
     "laursen_111",
     "home"
-   ]
+   ],
+   "g": "RAA / RAR (CS2)"
   },
   "RD/m": {
    "n": "Round difference per map",

@@ -1,0 +1,60 @@
+{
+ "add": [
+  {
+   "section": "value",
+   "after": "XPM",
+   "entry": {
+    "term": "O-XPM (NBA)",
+    "short": "O-XPM is the offensive half of XPM, the points a player adds on offense per 100 possessions over an average player, as played.",
+    "body": [
+     "It is .5 databallr O-DPM + .5 Basketball-Reference OBPM, the same blend as XPM, and a player with no DPM row uses OBPM alone (*).",
+     "It carries the offensive side of XPM's team adjustment. Every player on a team moves by one amount, so that the team's minutes-weighted O-XPM × 5 = ORtg - league. A player who changed teams takes each stint's adjustment by his minutes there.",
+     "O-XPM and D-XPM add up to XPM. The spread between players is wider on offense than on defense, and a player's O-XPM carries over to his next season more closely than his D-XPM does.",
+     "pO-XPM is the offensive side of pXPM, the projection for next season. It is the same three-season weighting on O-XPM before the team adjustment, shrunk toward its own role mean, -1.5 + .75 ln(1 + MP82 / 100), and it takes three quarters of the aging curve."
+    ],
+    "where": "NBA VORX/XPM leaders, rookies, team pages",
+    "sports": [
+     "NBA"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "O-XPM (NBA)",
+   "entry": {
+    "term": "D-XPM (NBA)",
+    "short": "D-XPM is the defensive half of XPM, the points a player saves on defense per 100 possessions over an average player, as played.",
+    "body": [
+     "It is .5 databallr D-DPM + .5 Basketball-Reference DBPM, the same blend as XPM, and a player with no DPM row uses DBPM alone (*). Positive is good on both sides, so a +2.0 defender takes two points per 100 off what an average player allows.",
+     "It carries the defensive side of XPM's team adjustment. Every player on a team moves by one amount, so that the team's minutes-weighted D-XPM × 5 = league - DRtg.",
+     "O-XPM and D-XPM add up to XPM. Defense is the narrower side, since the spread between players is smaller than on offense, and it carries over to the next season less closely.",
+     "pD-XPM is the defensive side of pXPM, the projection for next season. It is the same three-season weighting on D-XPM before the team adjustment, shrunk toward its own role mean, -.5 + .25 ln(1 + MP82 / 100), and it takes one quarter of the aging curve.",
+     "MD and PAOE on the matchups view are a separate read on defense from the matchup data, and they are not in D-XPM."
+    ],
+    "where": "NBA VORX/XPM leaders, rookies, team pages",
+    "sports": [
+     "NBA"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "VORX",
+   "entry": {
+    "term": "aXPM (NBA rookies)",
+    "short": "aXPM is a rookie's XPM with a credit for his age, XPM - .20 × (age - 21).",
+    "body": [
+     "XPM here is the rookie board's XPM shrunk by minutes toward a role mean (k 300), and age is his Basketball-Reference season age on Feb 1.",
+     "The slope comes from a fit of rookies' XPM over their next three seasons on rookie XPM and age, on the 1,222 rookies of 2010-11 to 2022-23. The three-season XPM is weighted by minutes and shrunk toward -2 by 1,000 minutes, so a rookie who washes out sits near -2.",
+     "Leaving one class out, RMSE goes from .977 to .942 (t = -4.74) and the Spearman order from .382 to .413 (11/14 classes). At 500+ rookie minutes RMSE goes from 1.167 to 1.105 (t = -4.82) and the order from .573 to .593.",
+     "On next-three-season VORX the RMSE also falls, from 3.584 to 3.472 (t = -4.10), but the order gets worse (.397 to .379).",
+     "In this test the form with minutes added had the lowest RMSE (.876), and the rookie 3Y is built on those inputs. aXPM is display only."
+    ],
+    "where": "NBA rookies (aXPM view)",
+    "sports": [
+     "NBA"
+    ]
+   }
+  }
+ ]
+}

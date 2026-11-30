@@ -200,12 +200,18 @@
   area, latest twelve). New model or metric for a sport: add its term to that sport's links. `/process/#hockey` is the NHL page.
 - Glossary numbers are read from the live fit files in `scripts/library_glossary.py` (never typed in), and
   `.github/workflows/process-refresh.yml` reruns the scripts after every board/refit workflow (Noah, Nov 19: always auto-refresh).
-- Glossary GFX cards: every term window has a GFX card button (`assets/js/gfx.js` buildTerm, link `arkndjl.net/process#g-<term>`).
-  `data/glossary_gfx.json` is written by `scripts/glossary_gfx.py` (rerun after a season file or refit): compact cards from
-  `research/glossary_gfx_base.json` (16:9, formula + one picture) and explainer cards (3:4, and 16:9 from the "GFX 16:9" button, `buildWide`: stands for, what, use, formula,
-  held-out test vs similar metrics, distribution/calibration, top 10 from the site's data) from its EXPLAIN builders. Keys =
-  the term exactly as in `data/library.json`; a term with no entry gets the plain card. Test numbers come from backtest files
-  only, reported as they are even when ours does not win.
+- Glossary GFX cards (Noah, Nov 29: every metric and term has an entry and a card with a chart): every term window has a GFX
+  card button (`assets/js/gfx.js` buildTerm, link `arkndjl.net/process#g-<term>`). `data/glossary_gfx.json` is written by
+  `scripts/glossary_gfx.py` (rerun after a season file or refit; it prints any term with no explainer, which should be none):
+  explainer cards (4:5 `buildExplain`, and 16:9 from the "GFX 16:9" button, `buildWide`: stands for, what, use, formula, held-out
+  test vs similar metrics, one chart, top 10 from the site's data) from its own builders and one module a section in
+  `scripts/gfx_terms/<section>.py` (`cards(h)`; a key may live in one module only). Charts (`termViz`): dist, cal, bars, scale,
+  line (series, scatter with `dots: 2`); the same chart draws in the term window (`entry_charts` in library_build.py). Keys =
+  the term exactly as in `data/library.json`. Every number on a card is read from a file at build time, never typed; test numbers
+  come from backtest files only, reported as they are even when ours does not win. A metric a board shows with its own formula
+  gets its own entry (`research/library_adds/<section>.json`: add / append / replace) and its hover in `data/terms.json` points
+  at it (O-XPM and D-XPM no longer share the XPM entry). Render check: `node scripts/gfx_terms/render.mjs <outdir> ["term" ...]
+  [--wide]`, then look at the PNGs.
 - Data Sources tab: `{{< datasources >}}` reads `data/data_sources.json`. A new fetcher that pulls from a new outside
   source adds the source there (name, link, what the site takes from it).
 

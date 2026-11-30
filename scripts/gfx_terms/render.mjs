@@ -28,7 +28,7 @@ for (const e of ents) {
     document.querySelectorAll('.gfx').forEach(n => n.remove());
     const w = document.getElementById('w'); w.innerHTML = '';
     const b = document.createElement('button'); b.setAttribute('data-gfx', ''); b.setAttribute('data-gfx-mode', 'term'); b.textContent = 'GFX card';
-    if (wide) b.setAttribute('data-gfx-wide', '1'); b.setAttribute('data-gfx-term', JSON.stringify(card)); w.appendChild(b); b.click();
+    b.setAttribute('data-gfx-term', JSON.stringify(card)); w.appendChild(b); let c = b; if (wide) { c = document.createElement('button'); c.setAttribute('data-gfx', ''); c.setAttribute('data-gfx-mode', 'term'); c.setAttribute('data-gfx-wide', '1'); c.textContent = 'GFX 16:9'; w.appendChild(c); } c.click();
     for (let i = 0; i < 200; i++) { const im = document.querySelector('.gfx img'); if (im && im.src) return im.src; await new Promise(r => setTimeout(r, 50)); }
     return null;
   }, [card, wide]);

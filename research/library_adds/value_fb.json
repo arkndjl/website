@@ -1,0 +1,55 @@
+{
+ "add": [
+  {
+   "section": "value",
+   "after": "NFL WAR",
+   "entry": {
+    "term": "rXP/60 / pXP/60 (NFL)",
+    "short": "rXP/60 is the points of margin an NFL player adds over an average regular at his spot per 60 snaps this season, and pXP/60 is the same rate carried forward to next season.",
+    "body": [
+     "rXP/60 = (WAA - special teams WAR) × 35.5 points a win / snaps × 60. It is a rate, so a part-time player and a full-time starter are read on the same footing.",
+     "pXP/60 takes this season to date and the two before it, weighted 1, .7, and .5 by snaps, and shrinks the result to a prior with K snaps for his position group. The prior is his sub-position's mean moved by the market's read of him, which is his draft slot while he is on a rookie deal and the cap share of his contract after that.",
+     "Held out on 2016-25, next-season weighted MSE is .217, compared to .221 for the same weights with a plain position prior, .228 for one shrunk season, .282 for the position mean, and .792 for the raw rate. Against the plain prior that is t = -4.47, 9 of 9 seasons.",
+     "A player is qualified at 40% of his team's snaps on his side of the ball so far. Specialists get no rate.",
+     "pXP/60 is the rate NFL OVR reads, and backup watch projects xGap from the gap in it between a backup and his starter."
+    ],
+    "where": "NFL WAR leaders, overall (OVR), backup watch",
+    "sports": ["NFL"]
+   }
+  },
+  {
+   "section": "value",
+   "after": "Yds+ / YOE (returners)",
+   "entry": {
+    "term": "FG+ / KO+ (kickers and punters)",
+    "short": "The points a kicker or punter adds over the average kick from the same spot, shrunk for sample.",
+    "body": [
+     "Every kick is valued in expected points of where the next possession starts, against the mean kick from the same spot that season, so the coach's choice to kick and the spot are not put on the kicker.",
+     "FG+ is 3 × (made - the chance of a make), summed over his attempts. The chance comes from a logistic fit on distance, and in the NFL on the roof, wind, and cold as well. xPct is the make rate that fit gives his kicks.",
+     "KO+ is the expected points of the receiving team's start against the mean kickoff from the same line that season, with onside kicks left out, so the NFL's 2024 kickoff rules have their own baseline.",
+     "Punts are scored the same way against punts from the same line in 3-yard bins. Pin is the points over expected on punts from the opponent's 50 and in, Dist is punts from beyond the 50, and Leg is gross yards over expected a punt.",
+     "Adj is the rank. Each part is shrunk as total / (n + k), where k is the number of kicks at which half the observed rate is kept, and Adj is the shrunk rates times his attempts. One season of field goals over expected barely repeats (year-to-year r of -.02 in the NFL and .10 in college), so field goals are shrunk over a kicker's whole window.",
+     "A punter's Adj is .93 × his shrunk points over expected plus .0092 × his shrunk gross yards over expected a punt in the NFL, the mix that best predicted next season's points over expected a punt. Held out by season that is r .31 in the NFL, where gross yards added nothing, and r .24 against .19 for points alone in college, so the leg carries weight there."
+    ],
+    "where": "special teams tab on NFL and CFB pages",
+    "sports": ["NFL", "CFB"]
+   }
+  },
+  {
+   "section": "value",
+   "after": "FG+ / KO+ (kickers and punters)",
+   "entry": {
+    "term": "ANY/A+ / TAY/P+ / AY+",
+    "short": "A quarterback's or skill player's season rate against that season's players at his position, on the Stat+ scale where 100 is average and 25 points is one SD.",
+    "body": [
+     "ANY/A+ is for NFL quarterbacks. ANY/A = (pass yards + 20 × TD - 45 × INT - sack yards) / (attempts + sacks), and the plus is 100 + 25 z against that season's quarterbacks with 200 or more attempts. ANY/A has climbed with the passing game, so I set each season against its own league.",
+     "TAY/P+ is for college quarterbacks. TAY/P = (pass yards + 20 × pass TD - 45 × INT + rush yards + 20 × rush TD) / plays, where plays are pass attempts plus rushes and a sack counts as a rush, the way college scores it. The plus is against that season's FBS quarterbacks with 150 or more attempts.",
+     "AY+ is for college running backs, receivers, and tight ends. AY = rush yards + receiving yards + 20 × touchdowns - 45 × fumbles lost, and the plus is against that season's average starters at the position, which are the top 100 running backs, 200 receivers, and 40 tight ends by AY. ESPN's college history has no targets, so receivers are measured on volume.",
+     "None of the three is adjusted for opponent. They are on the all-time lists for display, and no model reads them."
+    ],
+    "where": "all-time QB and player lists on the NFL and CFB pages",
+    "sports": ["NFL", "CFB"]
+   }
+  }
+ ]
+}
