@@ -21,6 +21,8 @@
 - Use the real 1NT logo (disco ball, lilac band), never a redrawn one. No jerseys, stickers or 1NT brand kit on the
   site unless Noah asks again. 1NT is player-owned.
 - 1NT and LAURSEN_111 stats come from one synced source.
+- LAURSEN_111 daily recap (Nov 30): his own recap counts pugs and ESEA maps together, each day read against his 20 games
+  before it; FACEIT elo with the FACEIT icon, no stars (CLAUDE.md, LAURSEN_111 daily recap).
 - Caster hub (Noah, Nov 30): 1NT > caster holds what the caster reads on air and the OBS browser sources; its numbers are
   the preview's own, never a second model (CLAUDE.md, Caster hub).
 - 1NT numbers (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page, the FACEIT elo column beside it "FACEIT"; the

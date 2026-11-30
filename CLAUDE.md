@@ -171,6 +171,18 @@
 - Elo (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page and card, never "talent" or "stars"; the FACEIT elo column
   beside it is "FACEIT". The numbers and the grade (`grade()` in fetch_esea.mjs, `talent` keys in the data) are unchanged.
 
+## LAURSEN_111 daily recap (stats > daily_report.exe; Nov 30)
+
+- `scripts/lz_daily.mjs` cuts `data/lz_daily.json` from data/esea.json (esea.yml reruns it; nothing fetched): his PUGs and the ESEA
+  maps he played by ET day (a day runs to 6 AM), last 14 days played. Unlike the 1NT pages and the caster hub, his own recap counts
+  pugs. Each day: six numbers (RWA, Rating, K/D, ADR, HS%, KPR) against his 20 games before the day (point in time, `base` / `vs`,
+  z in standard errors), FACEIT elo change from `pugs.trend` (FACEIT icon, never stars), Role+ and the plus stats on the day's rounds
+  (`plusOf()`, the same formulas as `plus()` in fetch_esea.mjs on `plusBase.B`; keep the two equal), chips (ace, 4K, 3K, opening
+  duels, clutches, team MVPs, best game), RWA by game against the baseline, the day by map. Descriptive, no gate.
+  `node scripts/lz_daily.mjs --test` after a change.
+- Page: `esea part="daily"` in layouts/shortcodes/esea.html (`lzd__` styles). GFX: `buildDaily` in gfx.js (mode `lz-daily`, 4:5),
+  drawn from the day's own JSON on the button. A new stat = a field in lz_daily.mjs, a cell on the page and on the card.
+
 ## 1NT accolades (1NT > accolades, /1nt/#accolades; Noah, Nov 30)
 
 - `scripts/esea_accolades.py` -> `data/esea_accolades.json` (esea.yml after milestones; `--test`), drawn by `layouts/shortcodes/n1acc.html`
