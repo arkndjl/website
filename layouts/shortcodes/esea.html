@@ -116,6 +116,8 @@
 .esea-st__ladder li::before { content: none !important; }
 .esea-st__ladder li.is-done b, .esea-st__ladder li.is-on b { color: var(--foreground); }
 .esea-st__prize { max-width: 320px; }
+.esea-st__po { width: 100%; max-width: 460px; margin-bottom: 8px; }
+.esea-st__hist--fin { grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); row-gap: 10px; }
 .esea-pv__head { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
 .esea-pv__team { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .esea-pv__team.is-them { justify-content: flex-end; text-align: right; }
 .esea-pv__team > .cfb__dim { flex-basis: 100%; font-size: .8em; }
@@ -611,9 +613,41 @@
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>s{{ $season }}_stakes.exe<span class="win__cursor" aria-hidden="true">_</span></span>
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
   </div>
+  {{- $po := false }}{{ with $d.bracket }}{{ with .odds }}{{ with .po }}{{ $po = . }}{{ end }}{{ end }}{{ end }}
   {{- if and $f $k }}
   <div class="esea-st__body">
     <p class="esea__k">{{ $k.group }} · 1NT {{ if $k.tied }}T-#{{ else }}#{{ end }}{{ $k.rank }} ({{ $k.w }}–{{ $k.l }})</p>
+    {{- if $po }}
+    {{- /* playoffs (Noah, Nov 30): what each target takes from where 1NT stands (data/esea.json bracket.odds.po, scripts/esea_playoffs.mjs) */ -}}
+    {{- $pc := "%.1f%%" }}
+    <p class="esea__k">playoffs · {{ with $po.cur }}{{ if eq (int .g) 1 }}upper{{ else if eq (int .g) 2 }}lower{{ else }}grand final{{ end }} · {{ .n }}{{ with .opp }} vs {{ . }}{{ end }}{{ else }}out{{ with $po.place }} · {{ . }}{{ end }}{{ end }}</p>
+    <ul class="esea__tiles esea-st__tiles">
+      <li><span class="esea__v">{{ printf $pc (mul 100.0 $po.top4) }}</span><span class="esea__k">Advanced (top {{ $f.promote }})</span></li>
+      <li><span class="esea__v">{{ printf $pc (mul 100.0 $po.top2) }}</span><span class="esea__k">Season Finals (top {{ $f.finals }})</span></li>
+      <li><span class="esea__v">{{ printf $pc (mul 100.0 $po.title) }}</span><span class="esea__k">win the playoffs</span></li>
+      <li><span class="esea__v">{{ with $po.sure }}{{ . }}{{ else }}{{ $po.place | default "—" }}{{ end }}</span><span class="esea__k">{{ if $po.out }}finish{{ else }}finish locked in{{ end }}</span></li>
+    </ul>
+    {{- if not $po.out }}
+    <p class="esea__k">series wins needed</p>
+    <table class="esea-box esea-st__prize esea-st__po">
+      <thead><tr><th>Target</th><th title="chance from here, every unplayed series at the model's Bo3 chance">Odds</th><th title="series wins needed without losing again in the upper bracket">Upper</th><th title="series wins needed in the lower bracket{{ with $po.cur }}{{ if eq (int .g) 1 }}, after losing this series{{ end }}{{ end }}">Lower</th></tr></thead>
+      <tbody>{{ range $po.goals }}<tr><td>{{ .k }}</td><td>{{ printf $pc (mul 100.0 .p) }}</td><td>{{ if ne .up nil }}{{ .up }}{{ else }}—{{ end }}</td><td>{{ if ne .low nil }}{{ .low }}{{ else }}—{{ end }}</td></tr>{{ end }}</tbody>
+    </table>
+    {{- with $po.ifWin }}{{ $iw := . }}{{ with $po.ifLose }}{{ $il := . }}
+    <table class="esea-box esea-st__prize esea-st__po">
+      <thead><tr><th>{{ $po.cur.n }}</th><th title="1NT's chance in this series">Chance</th><th>Advanced</th><th>Season Finals</th></tr></thead>
+      <tbody>
+        <tr><td>win</td><td>{{ printf $pc (mul 100.0 $po.pWin) }}</td><td>{{ printf $pc (mul 100.0 $iw.top4) }}</td><td>{{ printf $pc (mul 100.0 $iw.top2) }}</td></tr>
+        <tr><td>lose</td><td>{{ printf $pc (sub 100.0 (mul 100.0 $po.pWin)) }}</td><td>{{ printf $pc (mul 100.0 $il.top4) }}</td><td>{{ printf $pc (mul 100.0 $il.top2) }}</td></tr>
+      </tbody>
+    </table>
+    {{- end }}{{ end }}
+    <p class="esea__k">finish</p>
+    <div class="esea-st__hist esea-st__hist--fin" role="img" aria-label="finish odds">
+      {{- range $po.finish }}<div><span class="esea-st__bar" style="--p: {{ printf "%.1f" (mul 100.0 .p) }}"><i></i></span><b>{{ printf $pc (mul 100.0 .p) }}</b><span class="cfb__dim">{{ .place }}</span></div>{{ end }}
+    </div>
+    {{- end }}
+    {{- else }}
     <div class="esea-st__strip" role="img" aria-label="1NT is {{ if $k.tied }}tied {{ end }}{{ $k.rank }} of {{ $k.teams }}; the top {{ $f.playoffSpots }} make the playoffs">
       {{- range $i := seq $k.teams }}<i class="{{ if le $i $f.playoffSpots }}is-po{{ end }}{{ if eq $i (int $k.rank) }} is-us{{ end }}"></i>{{ end }}
     </div>
@@ -637,6 +671,7 @@
     </div>
     <p class="cfb__dim esea-st__note">E[wins] {{ .expWins }} · #{{ $f.playoffSpots }} seed modal wins: {{ .cutWins }}</p>
     {{- end }}
+    {{- end }}
     <ol class="esea-st__ladder">
       <li class="{{ if ge (int $k.w) (int $f.safeWins) }}is-done{{ end }}"><b>Keep Main</b> {{ $f.safeWins }}+ wins of {{ $f.regSeason }}; fewer -> Intermediate <span class="cfb__dim">{{ if $k.winsToSafe }}{{ $k.winsToSafe }} to go{{ else }}done ✓{{ end }}</span></li>
       <li class="{{ if $k.inPlayoffs }}is-on{{ end }}"><b>Playoffs</b> top {{ $f.playoffSpots }} overall after {{ $f.regSeason }} matches{{ with $f.groups }}{{ if gt (int .) 1 }} ({{ $f.perGroup }} per group, seeded on the overall table){{ end }}{{ end }} · Bo3 double elimination <span class="cfb__dim">{{ if $k.inPlayoffs }}inside line, current{{ else }}outside line{{ end }}</span></li>
@@ -653,7 +688,7 @@
   {{- else }}
   <p class="esea__empty-line">no standings yet.</p>
   {{- end }}
-  <div class="win__status"><span>odds: 1NT remaining matches binomial at its mean elo win chance vs the group (elo formula, 600-pt scale); cut line = #{{ with $f }}{{ .playoffSpots }}{{ else }}48{{ end }} projected wins, all other teams .500 from here · sim: scheduled matches head to head on elo, the rest at each team's mean elo chance, ties random · rules: <a href="https://support.faceit.com/hc/en-us/articles/19451574692508" rel="noopener">FACEIT move-ups</a>, <a href="https://support.faceit.com/hc/en-us/articles/29496103330076" rel="noopener">S{{ $season }} prizes</a></span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span>{{ if $po }}playoff odds: 20,000 runs of the bracket, every unplayed series at the model's Bo3 chance · rules: <a href="https://support.faceit.com/hc/en-us/articles/19451574692508" rel="noopener">FACEIT move-ups</a>, <a href="https://support.faceit.com/hc/en-us/articles/29496103330076" rel="noopener">S{{ $season }} prizes</a>{{ else }}odds: 1NT remaining matches binomial at its mean elo win chance vs the group (elo formula, 600-pt scale); cut line = #{{ with $f }}{{ .playoffSpots }}{{ else }}48{{ end }} projected wins, all other teams .500 from here · sim: scheduled matches head to head on elo, the rest at each team's mean elo chance, ties random · rules: <a href="https://support.faceit.com/hc/en-us/articles/19451574692508" rel="noopener">FACEIT move-ups</a>, <a href="https://support.faceit.com/hc/en-us/articles/29496103330076" rel="noopener">S{{ $season }} prizes</a>{{ end }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 
 {{- else if eq $part "preview" }}
