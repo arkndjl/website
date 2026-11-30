@@ -75,10 +75,10 @@
 
   // scorebug: one bar for the top of the game feed
   P.bug = function (d) {
-    var L = liveOf(d), p = nowP(d), won = L ? L.won : 0, lost = L ? L.lost : 0, need = (d.match.bo + 1) / 2, cur = L && L.picks ? L.picks[won + lost] : null;
+    var L = liveOf(d), p = nowP(d), won = L ? L.won : 0, lost = L ? L.lost : 0, need = (d.match.bo + 1) / 2, cur = L && L.picks ? L.picks[won + lost] : null, g = gsiOf(d);
     function pips(n, cls) { var s = ''; for (var i = 0; i < need; i++) s += '<i class="' + (i < n ? 'is-on ' + cls : '') + '"></i>'; return '<span class="cast-pips">' + s + '</span>'; }
     return '<div class="cast-bug"><div class="cast-bug__t is-us">' + logo(d.us) + '<b>' + esc(d.us.name) + '</b>' + pips(won, 'is-us') + '<span class="cast-bug__p">' + f(p) + '%</span></div>' +
-      '<div class="cast-bug__mid"><span>Bo' + d.match.bo + (cur && !(L && L.winner) ? ' · map ' + (won + lost + 1) + ' ' + esc(cur) : L && L.winner ? ' · final' : '') + '</span>' +
+      '<div class="cast-bug__mid">' + (g ? '<b class="cast-bug__r"><i class="is-us">' + g.su + '</i> : <i class="is-them">' + g.st + '</i></b>' : '') + '<span>Bo' + d.match.bo + (cur && !(L && L.winner) ? ' · map ' + (won + lost + 1) + ' ' + esc(cur) : L && L.winner ? ' · final' : '') + '</span>' +
       '<div class="cast-wpbar cast-wpbar--s"><i style="width:' + clamp(p, 0, 100) + '%"></i></div></div>' +
       '<div class="cast-bug__t is-them"><span class="cast-bug__p">' + f(100 - p) + '%</span>' + pips(lost, 'is-them') + '<b>' + esc(d.them.name) + '</b>' + logo(d.them) + '</div></div>';
   };
@@ -269,6 +269,31 @@
     return '<ul class="cast-keys">' + d.keys.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul>';
   };
 
+  // interview topics: the numbers that stand out, before the match from league maps and after each map from its box score
+  P.topics = function (d) {
+    var L = liveOf(d), pre = [], post = [], PL = ['Entry+', 'Duel+', 'Multi+', 'Clutch+', 'Util+', 'AWP+', 'Surv+'];
+    d.players.filter(function (p) { return p.t === 'us'; }).forEach(function (p) {
+      var rb = roleBase(d, p.role), hi = null, lo = null; if (!rb || !p.maps) return;
+      p.plus.forEach(function (v, i) { var b = rb.avg[i]; if (v == null || b == null || (i === 5 && !/AWP/.test(p.role || ''))) return; var g = v - b; if (hi == null || g > hi[1]) hi = [i, g, v, b]; if (lo == null || g < lo[1]) lo = [i, g, v, b]; });
+      var nm = /AWP/.test(p.role || '') ? 'AWPer' : p.role || 'rifler';
+      if (hi && hi[1] >= 8) pre.push([hi[1], p.n + ': ' + PL[hi[0]] + ' ' + hi[2] + ' against ' + hi[3] + ' for the average ' + nm + ', over ' + p.maps + ' official maps']);
+      if (lo && lo[1] <= -8) pre.push([-lo[1] - 1, p.n + ': ' + PL[lo[0]] + ' ' + lo[2] + ' against ' + lo[3] + ' for the average ' + nm]);
+      if (p.rp != null && Math.abs(p.rp - 100) >= 10) pre.push([Math.abs(p.rp - 100), p.n + ': Role+ ' + p.rp + ' as ' + (nm === 'AWPer' || nm === 'entry' ? 'an ' : 'a ') + nm]);
+    });
+    d.maps.forEach(function (m) { var n = m.us.w + m.us.l; if (n >= 3 && (m.us.w / n >= .7 || m.us.w / n <= .3)) pre.push([8 + n, m.map + ': ' + d.us.name + ' ' + m.us.w + '-' + m.us.l + ' this season, ' + f(m.p) + '% to win it against ' + d.them.name]); });
+    d.duels.forEach(function (m) { var a = who(d, m.us), b = who(d, m.them); if (a && b && a.sx != null && b.sx != null && Math.abs(a.sx - b.sx) >= .5) pre.push([Math.abs(a.sx - b.sx) * 12, a.n + ' (' + f(a.sx, 2) + ' elo) against ' + b.n + ' (' + f(b.sx, 2) + '), both ' + (a.role === b.role ? a.role + 's' : 'in the same spot')]); });
+    (L && L.box ? L.box : []).forEach(function (m) {
+      m.players.filter(function (p) { return p.t === 'us'; }).forEach(function (p) {
+        var q = who(d, p.n), v = q ? vs(p.adr, q.adr) : null;
+        if (v != null && Math.abs(v) >= 20) post.push([Math.abs(v), p.n + ' on ' + m.map + ': ' + p.k + '-' + p.d + ', ' + f(p.adr, 0) + ' ADR, ' + sg(v, 0) + '% against his league ADR (' + f(q.adr, 1) + ')']);
+        if (p.cl >= 2) post.push([30 + p.cl * 5, p.n + ' on ' + m.map + ': ' + p.cl + ' clutch rounds won']);
+        if (p.ent >= 5) post.push([20 + p.ent * 3, p.n + ' on ' + m.map + ': ' + p.ent + ' opening duels won']);
+      });
+      post.push([25, m.map + ': ' + d.us.name + ' ' + f(m.us) + '-' + f(m.them) + (function () { var x = d.maps.filter(function (y) { return y.map === m.map; })[0]; return x ? ', ' + f(x.p) + '% before the match' : ''; })()]);
+    });
+    var ul = function (t, a) { return a.length ? '<p class="cast-k">' + t + '</p><ul class="cast-keys">' + a.sort(function (x, y) { return y[0] - x[0]; }).slice(0, 8).map(function (x) { return '<li>' + esc(x[1]) + '</li>'; }).join('') + '</ul>' : ''; };
+    return (ul('after the map', post) + ul('before the match', pre)) || '<p class="cast-none">nothing stands out yet</p>';
+  };
   P.box = function (d, el) {
     var L = liveOf(d), bx = L && L.box ? L.box : [], one = el && el.getAttribute('data-m');
     if (one) bx = one === 'last' ? bx.slice(-1) : bx.filter(function (x, i) { return +one === i + 1; });
@@ -285,9 +310,53 @@
     }).join('');
   };
 
+  // ---- live rounds from the caster's own CS2 client (static/1nt/gsi/1nt-gsi.mjs on his machine, read only with ?gsi=1)
+  function gsiOf(d) {
+    var G = C.gsi; if (!G || !G.players || !G.players.length || Date.now() - Date.parse(G.asof) > 10 * 60e3) return null;
+    var side = {}, n = { CT: 0, T: 0 };
+    G.players.forEach(function (p) { var q = who(d, p.n); if (q && q.t === 'us' && n[p.team] != null) n[p.team]++; });
+    var us = n.T > n.CT ? 'T' : 'CT', sc = function (k) { return (k === 'CT' ? G.ct : G.t) || { score: 0 }; };
+    return { G: G, us: us, su: sc(us).score, st: sc(us === 'CT' ? 'T' : 'CT').score,
+      rows: G.players.filter(function (p) { return p.team === 'CT' || p.team === 'T'; }).map(function (p) { var q = who(d, p.n) || {}, h = p.h[G.half - 1] || {}; return { p: p, h: h, t: p.team === us ? 'us' : 'them', base: q.adr == null ? null : q.adr, role: q.role || null }; }) };
+  }
+  function vs(x, base) { return x == null || !base ? null : Math.round((x / base - 1) * 100); }
+  // this map by player: the whole map and the current half, with ADR against his own league ADR
+  P.live = function (d) {
+    var g = gsiOf(d); if (!g) return '<p class="cast-none">waiting for the CS2 relay</p>';
+    var G = g.G, H = 'H' + G.half, cols = [['Player', 0], ['K', 0], ['D', 0], ['A', 0], ['ADR', 'damage a round this map'], ['League', 'his ADR on official maps'], ['v league', 'this map against his league ADR'], ['Util', 'grenades thrown this map'],
+      [H + ' K', 'kills this half'], [H + ' ADR', 'damage a round this half'], [H + ' v league', 'this half against his league ADR'], [H + ' util', 'grenades thrown this half']];
+    var pct = function (v) { return '<td class="cast-heat' + (v == null ? '' : v >= 25 ? ' is-5' : v >= 10 ? ' is-4' : v <= -25 ? ' is-1' : v <= -10 ? ' is-2' : '') + '" data-v="' + (v == null ? '' : v) + '">' + (v == null ? '–' : sg(v, 0) + '%') + '</td>'; };
+    var td = function (v, n) { return '<td data-v="' + (v == null ? '' : v) + '">' + f(v, n) + '</td>'; };
+    return '<div class="cast-live__h"><b class="is-us">' + esc(d.us.name) + ' ' + g.su + '</b><span class="cast-k">' + esc(String(G.map || '').replace(/^de_/, '')) + ' · round ' + G.round + ' · half ' + G.half + '</span><b class="is-them">' + g.st + ' ' + esc(d.them.name) + '</b></div>' +
+      '<div class="wintable__scroll cast-scroll"><table class="cast-tbl cast-sort"><thead><tr>' + cols.map(function (c, i) { return '<th data-k="' + i + '"' + (c[1] ? ' title="' + c[1] + '"' : '') + (i ? '' : ' class="is-left"') + '>' + c[0] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      g.rows.sort(function (a, b) { return (a.t === 'us' ? 0 : 1) - (b.t === 'us' ? 0 : 1) || (b.p.adr || 0) - (a.p.adr || 0); }).map(function (r) {
+        var p = r.p, h = r.h;
+        return '<tr class="is-' + r.t + '"><td class="is-left cast-nm" data-v="' + esc(p.n) + '">' + esc(p.n) + '</td>' + td(p.k) + td(p.d) + td(p.a) + td(p.adr, 1) + td(r.base, 1) + pct(vs(p.adr, r.base)) + td(p.util) + td(h.k) + td(h.adr, 1) + pct(vs(h.adr, r.base)) + td(h.util) + '</tr>';
+      }).join('') + '</tbody></table></div>';
+  };
+  // one line at a time for round breaks and pauses: the biggest numbers of the half, a new one every 12 seconds
+  function facts(d) {
+    var g = gsiOf(d), out = []; if (!g) return out;
+    var H = g.G.half === 1 ? 'first half' : 'second half';
+    g.rows.forEach(function (r) {
+      var h = r.h, p = r.p; if (!h.rounds || h.rounds < 4) return;
+      var v = vs(h.adr, r.base);
+      if (v != null && Math.abs(v) >= 20) out.push({ w: Math.abs(v) + (r.t === 'us' ? 10 : 0), t: r.t, n: p.n, big: sg(v, 0) + '%', k: 'ADR v league', line: h.k + ' kills and ' + f(h.adr, 0) + ' ADR in the ' + H + ' · league ADR ' + f(r.base, 1) });
+      if (h.util >= h.rounds * 2.5) out.push({ w: 20 + h.util / h.rounds * 8, t: r.t, n: p.n, big: f(h.util), k: 'util thrown', line: f(h.util) + ' grenades in ' + h.rounds + ' rounds of the ' + H });
+      if (h.k >= h.rounds) out.push({ w: 40 + h.k * 2, t: r.t, n: p.n, big: f(h.k), k: 'kills', line: h.k + ' kills in ' + h.rounds + ' rounds of the ' + H + (h.adr != null ? ' · ' + f(h.adr, 0) + ' ADR' : '') });
+    });
+    return out.sort(function (a, b) { return b.w - a.w; }).slice(0, 8);
+  }
+  P.pop = function (d) {
+    var fs = facts(d); if (!fs.length) return '';
+    var x = fs[Math.floor(Date.now() / 12e3) % fs.length];
+    return '<div class="cast-pop is-' + x.t + '"><div class="cast-pop__b"><b>' + x.big + '</b><span class="cast-k">' + x.k + '</span></div><div class="cast-pop__t"><b>' + esc(x.n) + '</b><span>' + esc(x.line) + '</span></div></div>';
+  };
+
   // the OBS browser sources: every scene, and a card for each player of the two fives
   P.sources = function (d, el) {
     var base = el.getAttribute('data-base') || '/1nt/cast/', S = [['bug', 'scorebug'], ['matchup', 'matchup'], ['maps', 'map pool'], ['veto', 'veto'], ['lineups', 'lineups'], ['wp', 'win chance'], ['form', 'form'], ['path', 'bracket path'], ['box', 'box score, last map'], ['lower', 'lower third'], ['rotate', 'pre-show loop']];
+    S.push(['bug&gsi=1', 'scorebug with rounds (relay)'], ['live&gsi=1', 'this map, live (relay)'], ['pop&gsi=1', 'pop-up stat (relay)']);
     d.duels.forEach(function (m, i) { S.push(['duel&n=' + (i + 1), 'duel: ' + m.us + ' v ' + m.them]); });
     d.players.forEach(function (p) { S.push(['player&p=' + encodeURIComponent(p.n), 'player: ' + p.n]); });
     return '<div class="cast-src">' + S.map(function (x) { var u = base + '?s=' + x[0]; return '<div><a href="' + esc(u) + '&bg=1" target="_blank" rel="noopener">' + esc(x[1]) + '</a><button type="button" data-cast-copy="' + esc(u) + '">copy</button></div>'; }).join('') + '</div>';
@@ -357,6 +426,9 @@
     setInterval(function () { loadLive(); }, 30e3);
     setInterval(loadCast, 5 * 60e3);
     setInterval(draw, 12e3);   // rotating lower third, "ago" stamps
+    // the caster's own machine only: ?gsi=1 (or ?gsi=<port>) reads the local relay every two seconds
+    var gq = new URLSearchParams(location.search).get('gsi');
+    if (gq) { var gu = 'http://127.0.0.1:' + (+gq > 1 ? +gq : 3111) + '/state', gp = function () { getJSON(gu).then(function (v) { C.gsi = v; draw(); }).catch(function () {}); }; gp(); setInterval(gp, 2e3); }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', C.start); else C.start();
 })();
