@@ -1,9 +1,9 @@
 {
 "asof":"2026-11-29",
-"n":131,
+"n":132,
 "count":{
 "watching":1,
-"waiting":126,
+"waiting":127,
 "shipped":4
 },
 "next":[
@@ -1066,6 +1066,22 @@
 "gate":"as registered, no look before the trigger",
 "ledger":"cbb_recruit_ladder",
 "due":"2027-06-27",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"soccer_gar_public_lead",
+"t":"Soccer GAR a 90 against market value and on-pitch xG difference with 2026-27 added",
+"sp":[
+"Soccer"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: GAR a 90 .629 on next season's club goal difference against .608 (market value, 6 of 11 pairs, p .80), .605 (on-pitch xGD), .513 (G+A a 90), .493 (npxG+xA a 90); SV read .616, under GAR a 90",
+"trigger":"2026-27 finished",
+"gate":"GAR a 90 above market value with bootstrap p >= .9",
+"due":"2027-06-29",
 "est":1,
 "state":"waiting"
 },
