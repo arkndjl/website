@@ -3501,7 +3501,7 @@
 
     // MVPs: the card's own MVP on top (series, or the map's), then every map with its MVP
     var mx0 = tx0 + tmW + gp; panel(mx0, mvW, 'MVP');
-    function line(r) { return r ? [r.rwa != null ? ['RWA ' + sg1(r.rwa), r.rwa >= 0 ? C.teal : C.down] : null, [r.k + '–' + r.d + (r.a != null ? '–' + r.a : ''), C.white], [Math.round(r.adr) + ' ADR', C.lilac]].filter(Boolean) : []; }
+    function line(r) { var rtg = r ? (r.rt != null ? r.rt : r.rating) : null; return r ? [rtg != null ? ['ARK ' + Number(rtg).toFixed(2), rtg >= 1 ? C.teal : C.down] : null, r.rwa != null ? ['RWA ' + sg1(r.rwa), C.lilac] : null, [r.k + '–' + r.d + (r.a != null ? '–' + r.a : ''), C.white], [Math.round(r.adr) + ' ADR', C.lilac]].filter(Boolean) : []; }
     var topR = null, topLab = '';
     if (series && D.smvp) { topR = D.rows[0].filter(function (r) { return r.n === D.smvp.name; })[0] || D.smvp; topLab = 'SERIES MVP'; }
     else if (!series) { topR = D.rows[0].filter(function (r) { return r.mvp; })[0] || null; topLab = D.maps.length > 1 ? 'MAP MVP' : 'MVP'; }
@@ -3527,10 +3527,10 @@
         g.font = ms + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText(String(m.m).toUpperCase(), xx, cy); xx += mapW + 20;
         var st = m.rf + '–' + m.ra; g.fillStyle = m.w ? C.teal : C.down; g.fillText(st, xx, cy); xx += g.measureText('00–00').width + 20;
         if (m.mvp) {
-          var rr = m.mr != null ? sg1(m.mr) : '', rw = rr ? g.measureText(rr).width : 0, pr = D.rows[0].filter(function (r) { return r.n === m.mvp; })[0], pf = pr && pr.c ? fimg[pr.c] : null;
+          var rr = m.mt != null ? Number(m.mt).toFixed(2) : m.mr != null ? sg1(m.mr) : '', rw = rr ? g.measureText(rr).width : 0, pr = D.rows[0].filter(function (r) { return r.n === m.mvp; })[0], pf = pr && pr.c ? fimg[pr.c] : null;
           if (pf) { var fh = Math.round(ms * 0.8), fw2 = Math.round(fh * 16 / 11); px(pf, xx, cy - fh / 2, fw2, fh); xx += fw2 + 10; }
           g.fillStyle = C.white; g.fillText(fit(g, m.mvp, mxi + mwi - 14 - rw - 16 - xx), xx, cy);
-          if (rr) { g.fillStyle = m.mr >= 0 ? C.teal : C.down; g.fillText(rr, mxi + mwi - 14 - rw, cy); }
+          if (rr) { g.fillStyle = (m.mt != null ? m.mt >= 1 : m.mr >= 0) ? C.teal : C.down; g.fillText(rr, mxi + mwi - 14 - rw, cy); }
         }
       });
     } else {
@@ -3786,9 +3786,8 @@
     var F = await frame(2400, 1350, '1NT :: ESEA S' + d.season, btn.getAttribute('data-gfx-date'));
     var g = F.g, gap = 24, lw = 760, rx = F.x + lw + gap, rw = F.w - lw - gap;
     well(g, F.x, F.y, lw, F.h); well(g, rx, F.y, rw, F.h);
-    var logo = document.getElementById('px-1nt');
     var x = F.x + 40, y = F.y + 60;
-    if (logo) { var li = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (logo.getAttribute('viewBox') || '0 0 32 32') + '" shape-rendering="crispEdges">' + logo.innerHTML + '</svg>')); if (li) g.drawImage(li, x, y - 20, 128, 128); }
+    await n1Logo(g, x, y - 20, 128);
     g.font = '40px ' + FONT; g.fillStyle = C.lilac; g.fillText('S' + d.season + ' RECORD', x + 160, y + 4);
     g.font = '176px ' + FONT; g.fillStyle = C.white; g.fillText(d.w + '-' + d.l, x + 156, y + 120);
     y += 230;
@@ -3841,10 +3840,10 @@
   }
 
   // ---- 1NT season summary (n1season.html, data/esea_seasons.json): summary card + round diff card ----
+  var N1LOGO = null;
   async function n1Logo(g, x, y, size) {
-    var logo = document.getElementById('px-1nt'); if (!logo) return;
-    var li = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (logo.getAttribute('viewBox') || '0 0 32 32') + '" shape-rendering="crispEdges">' + logo.innerHTML + '</svg>'));
-    if (li) g.drawImage(li, x, y, size, size);
+    var li = await (N1LOGO || (N1LOGO = loadImg('{{ "img/1nt/1nt-logo-800.webp" | relURL }}')));   // the team's own logo (Noah, Nov 30: never the pixel redraw), an 800 px copy drawn smooth
+    if (li) drawLogo(g, li, x, y, size, size);
   }
   function sgn(v) { return (v > 0 ? '+' : '') + v; }
   function n1Tiles(g, x, y, w, tiles, cols, th) {

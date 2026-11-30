@@ -73,7 +73,7 @@
   </ul>
   <div class="n1v__tbl">
   <table class="cfb__table">
-    <thead><tr><th data-k="0">Player</th><th data-k="1" data-num title="official maps for 1NT">Maps</th><th data-k="2" data-num title="map MVPs: best RWA on 1NT's side of a map">Map MVPs</th><th data-k="3" data-num title="map MVPs a map played">Map MVP %</th><th data-k="4" data-num title="Bo3 series played (2+ maps)">Series</th><th data-k="5" data-num title="series MVPs: best round-weighted RWA over a Bo3, among players in half its rounds">Series MVPs</th><th data-k="6" data-num title="last map MVP">Last map</th><th data-k="7" data-num title="last series MVP">Last series</th></tr></thead>
+    <thead><tr><th data-k="0">Player</th><th data-k="1" data-num title="official maps for 1NT">Maps</th><th data-k="2" data-num title="map MVPs: best ARK Rating on 1NT's side of a map">Map MVPs</th><th data-k="3" data-num title="map MVPs a map played">Map MVP %</th><th data-k="4" data-num title="Bo3 series played (2+ maps)">Series</th><th data-k="5" data-num title="series MVPs: best round-weighted RWA over a Bo3, among players in half its rounds">Series MVPs</th><th data-k="6" data-num title="last map MVP">Last map</th><th data-k="7" data-num title="last series MVP">Last series</th></tr></thead>
     <tbody>
     {{- range $D.count }}
     <tr><td>{{ with .country }}{{ partial "px/flag.html" . }}{{ end }}{{ .name }}</td><td class="cfb__num">{{ .maps }}</td><td class="cfb__num"><b>{{ .mapMvps }}</b></td><td class="cfb__num">{{ if .maps }}{{ printf "%.0f" (mul 100.0 (div (float .mapMvps) .maps)) }}%{{ end }}</td><td class="cfb__num">{{ .series }}</td><td class="cfb__num"><b>{{ .seriesMvps }}</b></td>
@@ -119,7 +119,7 @@
     </tbody>
   </table>
   </div>
-  <div class="win__status"><span title="every MVP on an official 1NT map, newest first; a Bo3's series MVP sits above its maps. Map MVP = best RWA on 1NT's side of the map. Series MVP = best round-weighted RWA over the series among players in half its rounds (ties to more kills).">MVP tracker · <span data-n1v-n>{{ len $D.log }}</span> MVPs</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span title="every MVP on an official 1NT map, newest first; a Bo3's series MVP sits above its maps. Map MVP = best ARK Rating on 1NT's side of the map. Series MVP = best round-weighted RWA over the series among players in half its rounds (ties to more kills).">MVP tracker · <span data-n1v-n>{{ len $D.log }}</span> MVPs</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 <script>document.querySelectorAll('.n1v--log').forEach(function (w) {
   var k = '', p = '', rows = [].slice.call(w.querySelectorAll('tbody tr')), n = w.querySelector('[data-n1v-n]');

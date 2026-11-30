@@ -14,7 +14,7 @@ Nothing is typed in; every line is read from files the 1NT workflow already writ
             map W-L from LAURSEN_111's side, which is every 1NT map.
   players   division honors: a 1NT player's rank among every player in the division with 40% of the most
             maps (esea_milestones), shown when it is top 10 or inside the top 10% of the pool; map MVPs
-            (best RWA on 1NT's side of a league map, data/esea.json seasons + players); round MVPs and aces
+            (best ARK Rating on 1NT's side of a league map, data/esea.json seasons + players); round MVPs and aces
             over every official 1NT map (data/esea.json allTime).
 Shelf tiers: gold = a title, top 3 or top 1%; platinum = top 10 or top 3%; lilac = the rest (top 10%).
 """

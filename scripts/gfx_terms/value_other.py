@@ -346,18 +346,18 @@ def mvp_cs(h):
     rows = []
     for m in reversed(ser):
         s = m['smvp']
-        rows.append([s['name'], m['opp']['name'], '', s.get('rwa') if s.get('rwa') is not None else s.get('rating'), f"{s['k']}-{s['d']}"])
+        rows.append([s['name'], m['opp']['name'], '', s.get('rating') if s.get('rating') is not None else s.get('rwa'), f"{s['k']}-{s['d']}"])
     return {
         'stands': 'map and series awards · 1NT', 'ab': 'MVP',
-        'what': 'The 1NT player with the best RWA on a map, and the one with the best RWA over a whole series.',
+        'what': 'The 1NT player with the best ARK Rating on a map, and the one with the best ARK Rating over a whole series.',
         'use': 'The 1NT match log, the box score cards, and the MVP and S MVP columns of the season table.',
-        'f': ['map MVP = best map RWA on 1NT', 'series RWA = map RWA weighted by rounds', 'series MVP = best series RWA, half the rounds played'],
+        'f': ['map MVP = best map ARK Rating on 1NT', 'series rating = map rating weighted by rounds', 'series MVP = best series rating, half the rounds played'],
         'test': {'t': f"awards given, season {d['season']}",
                  'tiles': [['map MVPs', f"{maps}", 'one a map'], ['series MVPs', f"{len(ser)}", 'two or more maps'], ['players', f"{len(P)}", 'with an award']],
                  'n': 'descriptive awards, with no held-out test of their own'},
         'viz': {'kind': 'bars', 't': f"map MVPs · season {d['season']}", 'unit': '', 'rows': [[p['name'], p.get('mapMvps') or 0] for p in P[:8]]},
-        'top': {'t': 'series MVPs · latest first · series RWA', 'rows': rows[:10], 'dec': 1},
-        'foot': 'ties go to more kills · ARK Rating stands in when a map has no RWA',
+        'top': {'t': 'series MVPs · latest first · series ARK Rating', 'rows': rows[:10], 'dec': 2},
+        'foot': 'ties go to more kills · RWA stands in when a map has no rating',
     }
 
 

@@ -17,7 +17,7 @@
 //   lg     his league maps of the day against his league maps before, and each series as one result (opponent, W/L, score)
 //   pug    his PUGs of the day against his PUGs before
 //   maps   the day by map, with his RWA on that map over the games before the day (3 or more)
-//   hl     counts for the chips: aces, 4Ks, 3Ks, clutches, opening duels, team MVPs (best RWA on his five), best game
+//   hl     counts for the chips: aces, 4Ks, 3Ks, clutches, opening duels, team MVPs (best ARK Rating on his five), best game
 //
 // node scripts/lz_daily.mjs          writes data/lz_daily.json
 // node scripts/lz_daily.mjs --test   checks the rules on fixed games

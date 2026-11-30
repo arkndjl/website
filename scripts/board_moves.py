@@ -57,7 +57,7 @@ BOARDS = {
     'soccerm': ('static/data/soccer-more/20*.json', [(('players',), 'p', '_nx90')]),
     'soccerb': ('static/data/soccer-more/b20*.json', [(('players',), 'p', '_nx90')]),
     'nbaproj': ('static/data/nba-proj.json', [(('players',), 'id', 'pxpm')]),    # the NBA board's XPM (proj) and 3Y views
-    'soccer': ('static/data/soccer-war/20*.json', [(('players',), 'p', 'svar')]),   # the board's lead (SVAR; GAR until Nov 26 2026)
+    'soccer': ('static/data/soccer-war/20*.json', [(('players',), ('p', 'team'), 'svar')]),   # by club too: a player who moved has a row a club   # the board's lead (SVAR; GAR until Nov 26 2026)
     'hockey': ('data/hockey.json', [(('board',), 'name', 'fv'), (('pipe',), 'id', 'fv')]),
     'soccerp': ('data/soccer_prospects.json', [(('board',), 'id', 'fv')]),
     'tennisp': ('data/tennis_prospects.json', [(('atp', 'board'), 'id', 'fv'), (('wta', 'board'), 'id', 'fv')]),

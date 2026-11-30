@@ -948,16 +948,16 @@ for (const m of matches) for (const x of m.maps) {
   for (const [side, other] of [['players', 'opp'], ['opp', 'players']]) { const o = (x[other] || []).map(p => p.pid).filter(Boolean); oppMean[side] = RWA?.p && o.length ? o.reduce((a, q) => a + rwaOf(q), 0) / o.length : null; }
   for (const side of ['players', 'opp']) if (x[side]) {
     x[side] = x[side].map(({ pid, ...p }) => { const a = ark(p) || {}; return { ...p, country: countries[pid] || null, ...(elos[pid] ? { elo: elos[pid] } : {}), ...a, rwa: a.swing != null && oppMean[side] != null ? Math.round((a.swing + oppMean[side]) * 10) / 10 : null }; })
-      .sort((a, b) => (b.rwa ?? b.rating ?? 0) - (a.rwa ?? a.rating ?? 0) || (b.k ?? 0) - (a.k ?? 0));
+      .sort((a, b) => (b.rating ?? -9) - (a.rating ?? -9) || (b.rwa ?? -99) - (a.rwa ?? -99) || (b.k ?? 0) - (a.k ?? 0));
   }
 }
-// map MVP: the best map RWA on 1NT's side (the opponent credit is the same for all five, so this is the best swing;
-// ARK Rating when RWA is missing; ties: more kills)
+// map MVP: the best map ARK Rating on 1NT's side (Noah, Nov 30: an award describes, so ARK Rating picks it and RWA sits
+// beside it; RWA when a map has no rating; ties: more kills)
 for (const m of matches) for (const x of m.maps) {
-  const all = [...(x.players || [])].filter(p => (p.rwa ?? p.rating) != null).sort((a, b) => (b.rwa ?? b.rating) - (a.rwa ?? a.rating) || (b.k ?? 0) - (a.k ?? 0));
+  const all = [...(x.players || [])].filter(p => (p.rating ?? p.rwa) != null).sort((a, b) => (b.rating ?? -9) - (a.rating ?? -9) || (b.rwa ?? -99) - (a.rwa ?? -99) || (b.k ?? 0) - (a.k ?? 0));
   if (all[0]) { all[0].mapMvp = true; x.mvp = all[0].name; }
 }
-// series MVP: one a series of two or more played maps, the best round-weighted series RWA on 1NT (scripts/series_mvp.mjs)
+// series MVP: one a series of two or more played maps, the best round-weighted series ARK Rating on 1NT (scripts/series_mvp.mjs)
 for (const m of matches) { const s = seriesMvp(m); if (s) m.smvp = s; }
 
 // ---- PUG box scores (FACEIT matchmaking + Premier) -------------------------------------------------
@@ -975,9 +975,9 @@ function pugMap(sides, R, S, mineIdx, names) {
   const om = t => t.reduce((a, p) => a + rwaOf(p.pid), 0) / (t.length || 1);
   const fin = (t, oppMean) => t.map(({ miss, refs, ...p }) => { const pid = p.pid, a = ark({ ...p, miss }) || {};
     return { ...p, ...(PUG_ME.has(pid) ? { isMe: true } : {}), country: countries[pid] || countries['s:' + pid] || null, rating: a.rating ?? null, swing: a.swing ?? null, rwa: a.swing != null && RWA?.p ? Math.round((a.swing + oppMean) * 10) / 10 : null }; })
-    .sort((a, b) => (b.rwa ?? b.rating ?? 0) - (a.rwa ?? a.rating ?? 0) || (b.k ?? 0) - (a.k ?? 0));
+    .sort((a, b) => (b.rating ?? -9) - (a.rating ?? -9) || (b.rwa ?? -99) - (a.rwa ?? -99) || (b.k ?? 0) - (a.k ?? 0));
   const players = fin(us, om(them)), opp = fin(them, om(us));
-  const top = players.filter(p => (p.rwa ?? p.rating) != null)[0]; if (top) top.mapMvp = true;
+  const top = players.filter(p => (p.rating ?? p.rwa) != null)[0]; if (top) top.mapMvp = true;
   return { rf, ra, win: rf > ra, players, opp, names: names || null };
 }
 async function faceitPugs(pid) {
@@ -1170,7 +1170,7 @@ const pastSeasons = (() => {
 })();
 // ---- map log (1NT > MVP tracker and player charts): every official 1NT map, newest first ------------------
 // Past seasons, cups and qualifiers from the history file (no "Normal Competitive" queue rooms: pugs never count), this
-// season from its matches. Each map: score, the map MVP (best RWA on 1NT's side, the same rule as the box scores) and
+// season from its matches. Each map: score, the map MVP (best ARK Rating on 1NT's side, the same rule as the box scores) and
 // every 1NT player's [name, RWA, ARK Rating, rounds]. A series of 2+ maps carries its series MVP when series_mvp.mjs
 // is on file (same rule the box scores use; Bo1 rows have none).
 let seriesMvpFn = null;

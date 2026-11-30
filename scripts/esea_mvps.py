@@ -7,8 +7,8 @@
 
 Reads data/esea.json `mapLog` (fetch_esea.mjs): every official 1NT map, newest first, league, cups and qualifiers
 (no queue rooms, so no pugs and no scrims). Two kinds of MVP, never added together:
-  map MVP     the best RWA on 1NT's side of a map (every official map, Bo1 included)
-  series MVP  a Bo3 with 2+ maps played: series_mvp.mjs's pick (round-weighted series RWA among players in at least
+  map MVP     the best ARK Rating on 1NT's side of a map (every official map, Bo1 included)
+  series MVP  a Bo3 with 2+ maps played: series_mvp.mjs's pick (round-weighted series ARK Rating among players in at least
               half the series' rounds), carried on the mapLog row as `smvp`
 Output: `count` = one row a player (maps, series, map MVPs, series MVPs, last of each), `log` = one row an MVP,
 newest first (a series row first, then its maps, last map first), `form` = each player's maps in order [at, season, RWA, ARK, rounds]

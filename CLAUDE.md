@@ -169,8 +169,8 @@
   round score on the scorebug, `P.live` (this map, ADR against his league ADR) and `P.pop` (one stat at a time for round breaks). Never poll
   localhost without the flag. cast_topics (`P.topics`) lists interview topics from league numbers and each map's box score; topics from demo
   files wait on demo access (FACEIT's Downloads API or the .dem files).
-- MVPs and the box score card (Noah, Nov 30): a map MVP a map (best map RWA on 1NT) and a series MVP a series of two or more played maps
-  (`scripts/series_mvp.mjs`, `--test`; `smvp` on the match row, `seriesMvps` on the season rows: best series RWA, map RWA weighted by rounds,
+- MVPs and the box score card (Noah, Nov 30): a map MVP a map (best map ARK Rating on 1NT) and a series MVP a series of two or more played maps
+  (`scripts/series_mvp.mjs`, `--test`; `smvp` on the match row, `seriesMvps` on the season rows: best series ARK Rating, map rating weighted by rounds,
   among players in half the series' rounds; ties to more kills). The two are always counted and labelled apart (MVP / SERIES MVP, S MVP column).
   Box score GFX = `buildEseaMatch` in gfx.js from `layouts/partials/esea/boxgfx.html` (16:9: logos, team and player flags, ranks, mean FACEIT
   elo with the FACEIT badge, both tables, round differential, team totals, MVP panel). The chart draws only the scores FACEIT reports (`h` on
@@ -183,6 +183,8 @@
   for the codes the file leaves out (region plates, EU, IL). The GFX draws the code in a tag if one is ever missing.
 - Elo (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page and card, never "talent" or "stars"; the FACEIT elo column
   beside it is "FACEIT". The numbers and the grade (`grade()` in fetch_esea.mjs, `talent` keys in the data) are unchanged.
+- Logo (Noah, Nov 30): 1NT's logo is the team's own (the disco ball, `static/img/1nt/1nt-logo.webp`, and the 800 px copy
+  `1nt-logo-800.webp` that `n1Logo` in gfx.js draws on cards), on every page, card and scene; never the pixel redraw (`px-1nt`).
 
 ## LAURSEN_111 daily recap (stats > daily_report.exe; Nov 30)
 
@@ -243,6 +245,8 @@
   and cards, milestones; one map R2 .91 against .51, season round share r .959 against .809), RWA leads every forecast (preview,
   scouting, team RWA, league pricer, caster matchup; next match log loss .6021 against .6564, next season r .679 against .630).
   The pro CS2 board has only RWA. A new 1NT table or card picks its lead column by this rule; `headSeason` in data/esea_rwa.json.
+  Noah's call (Nov 30): ARK Rating is the default and picks every award (map MVP, series MVP: `scripts/series_mvp.mjs`, the map
+  sort in fetch_esea.mjs), RWA is always shown beside it as the support number, and RWA leads only the forecasts.
 - RWA form (shipped Nov 30, held .6021 to .5886, t -3.76): each stat shrunk on its own (`STAB` x `s` .25 in
   `scripts/esea_rwa_research.py`), 32 opponent passes (`it`), and at the match the gap x n / (n + `unc` 100), n = the lower five's
   mean rated rounds (`rwaUnc()` in fetch_esea.mjs, `price()` in esea_league_log.mjs). The preview slope and the Bo3 shrink follow

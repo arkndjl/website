@@ -9378,7 +9378,7 @@
    "tiles": [
     [
      "price rows",
-     "118,212",
+     "118,418",
      "a game a snapshot"
     ],
     [
@@ -9388,7 +9388,7 @@
     ],
     [
      "Polymarket US",
-     "50%",
+     "51%",
      "of the rows"
     ]
    ]
@@ -9400,7 +9400,7 @@
    "rows": [
     [
      "Polymarket US",
-     50.4
+     50.5
     ],
     [
      "Novig",
@@ -9419,7 +9419,7 @@
      "CBB",
      "Polymarket US",
      "",
-     32906,
+     33017,
      "57% of its rows"
     ],
     [
@@ -9433,21 +9433,21 @@
      "CBB",
      "Novig",
      "",
-     23205,
+     23224,
      "40% of its rows"
     ],
     [
      "CFB",
      "Polymarket US",
      "",
-     15015,
+     15024,
      "39% of its rows"
     ],
     [
      "NBA",
      "Polymarket US",
      "",
-     5628,
+     5648,
      "55% of its rows"
     ],
     [
@@ -9461,7 +9461,7 @@
      "NFL",
      "Polymarket US",
      "",
-     5218,
+     5240,
      "48% of its rows"
     ],
     [
@@ -9482,7 +9482,7 @@
      "NHL",
      "Polymarket US",
      "",
-     864,
+     889,
      "99% of its rows"
     ]
    ],
@@ -9647,7 +9647,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Nov 30 2026 23:36 UTC",
+   "t": "every feed at the last build · Nov 30 2026 23:53 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -9676,7 +9676,7 @@
     ],
     [
      6,
-     7
+     8
     ],
     [
      12,
@@ -9700,7 +9700,7 @@
     ],
     [
      42,
-     1
+     0
     ],
     [
      48,
@@ -9770,13 +9770,6 @@
      "limit 72 h"
     ],
     [
-     "wave",
-     "WAVE",
-     "",
-     45,
-     "limit 192 h"
-    ],
-    [
      "coaching staffs",
      "college football",
      "",
@@ -9802,6 +9795,13 @@
      "NFL",
      "",
      13,
+     "limit 36 h"
+    ],
+    [
+     "special teams",
+     "college football",
+     "",
+     10,
      "limit 36 h"
     ]
    ]
@@ -13699,22 +13699,22 @@
      68.7
     ],
     [
-     "LAL at HOU",
-     "NBA",
-     "Mon 7:30p",
-     64.6
-    ],
-    [
      "ATL at MIA",
      "NBA",
      "Tue 7:30p",
-     63.6
+     65.4
     ],
     [
-     "MIN at POR",
+     "LAL at HOU",
      "NBA",
-     "Tue 11p",
-     62.3
+     "Mon 7:30p",
+     64.4
+    ],
+    [
+     "MTL at UTA",
+     "NHL",
+     "Mon 9:30p",
+     61.2
     ]
    ],
    "dec": 1
@@ -39635,12 +39635,12 @@
  "Map MVP / series MVP (1NT)": {
   "stands": "map and series awards · 1NT",
   "ab": "MVP",
-  "what": "The 1NT player with the best RWA on a map, and the one with the best RWA over a whole series.",
+  "what": "The 1NT player with the best ARK Rating on a map, and the one with the best ARK Rating over a whole series.",
   "use": "The 1NT match log, the box score cards, and the MVP and S MVP columns of the season table.",
   "f": [
-   "map MVP = best map RWA on 1NT",
-   "series RWA = map RWA weighted by rounds",
-   "series MVP = best series RWA, half the rounds played"
+   "map MVP = best map ARK Rating on 1NT",
+   "series rating = map rating weighted by rounds",
+   "series MVP = best series rating, half the rounds played"
   ],
   "test": {
    "t": "awards given, season 59",
@@ -39695,26 +39695,26 @@
    ]
   },
   "top": {
-   "t": "series MVPs · latest first · series RWA",
+   "t": "series MVPs · latest first · series ARK Rating",
    "rows": [
     [
      "Saintz",
      "Kings Gambit",
      "",
-     1.5,
+     1.16,
      "47-36"
     ],
     [
      "Saintz",
      "Tractors",
      "",
-     3.2,
+     1.24,
      "67-50"
     ]
    ],
-   "dec": 1
+   "dec": 2
   },
-  "foot": "ties go to more kills · ARK Rating stands in when a map has no RWA",
+  "foot": "ties go to more kills · RWA stands in when a map has no rating",
   "x": 1
  },
  "RWA (ESEA)": {

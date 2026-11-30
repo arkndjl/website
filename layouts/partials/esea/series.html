@@ -1,6 +1,6 @@
 {{- /* series box score: one line per player summed over the maps of a multi-map match (Bo3 etc.).
        Counts are summed; ADR, RWA and Rating are round-weighted means over the maps played; HS% is
-       kill-weighted. Series MVP = data/esea.json smvp (scripts/series_mvp.mjs: best round-weighted series RWA on 1NT among the
+       kill-weighted. Series MVP = data/esea.json smvp (scripts/series_mvp.mjs: best round-weighted series ARK Rating on 1NT among the
        players in half its rounds), flagged "seriesMvp"; "mapMvps" counts each line's map MVPs in the series. Returns dict "players" "opp" "rf" "ra"
        "w" "l" (map wins / losses) "rounds". Context: one data/esea.json match row. */ -}}
 {{- $out := dict "rf" 0 "ra" 0 "w" 0 "l" 0 }}
@@ -30,7 +30,7 @@
     {{- $ln := dict "name" $o.name "country" $o.country "pid" $o.pid "elo" $o.elo "mapMvps" $o.mapMvps "k" $o.k "d" $o.d "a" $o.a "entries" $o.entries "entryWins" $o.entryWins "clutch" $o.clutch "k3" $o.k3 "k4" $o.k4 "k5" $o.k5 "util" $o.util "flashed" $o.flashed "rounds" $o.rounds
         "adr" (cond (gt $o.rounds 0) (math.Round (div $o.adrR $o.rounds)) 0)
         "hs" (cond (gt $o.k 0) (math.Round (div $o.hsK $o.k)) 0)
-        "sort" (cond (gt $o.rwaN 0) (div $o.rwaR $o.rwaN) -99.0) }}
+        "sort" (cond (gt $o.ratN 0) (div $o.ratR $o.ratN) (cond (gt $o.rwaN 0) (div (div $o.rwaR $o.rwaN) 100.0) -99.0)) }}
     {{- if gt $o.rwaN 0 }}{{ $ln = merge $ln (dict "rwa" (div (math.Round (mul (div $o.rwaR $o.rwaN) 10)) 10)) }}{{ end }}
     {{- if gt $o.ratN 0 }}{{ $ln = merge $ln (dict "rating" (div (math.Round (mul (div $o.ratR $o.ratN) 100)) 100)) }}{{ end }}
     {{- $rows = $rows | append $ln }}
