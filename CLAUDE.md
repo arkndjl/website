@@ -101,7 +101,7 @@
   per IP; Noah's carry his rating key, kept only in memory, opened once with `?rate=<key>`). No jacket over a hoodie, sweater or zip
   (one outer layer). `scripts/outfits_fit.py` (process-refresh.yml) refits the seven weights on his votes (visitors at .3), shrunk
   to the hand weights; ships at 40 of his votes (10 each way) when held-out log loss beats the hand weights at t <= -2, and the line
-  when its held-out accuracy holds; `data/outfits_fit.json`, retest `outfits_weights`. Shuffle skips outfits Noah gave an X.
+  when its held-out accuracy holds; `data/outfits_fit.json`, retest `outfits_weights`. Votes never change what a shuffle draws (Noah, Nov 29): no piece is weighted by checks or Xs, and an outfit rated X can come up again.
 - Piece types (Noah, Nov 29): every wearable piece is tagged by rules (cat, aes = street / fan / heritage / band / lux / basic, team,
   formality 1-3; `tag()` in outfits_fit.py -> `data/outfits_tags.json`). Type pairs (cat x cat, aes x aes, same team / two teams,
   formality spread) enter as ridge terms on top of the colour score; they ship at 60 of Noah's votes when held-out log loss beats
@@ -127,11 +127,11 @@
   The body's axis on a top is the median of three reads (hem, neck, widest rows); a hat sits on a hood; pants or shorts shot at a tilt are turned level
   from the waistband's slope before anything reads them (`level()`, 2.5 to 15 degrees); under shorts the shoes stay at the ankles.
   Jewelry stacks (Noah, Nov 29): a shuffle draws 0 to 5 pieces of jewelry and one bag or other accessory at most; several necklaces hang layered, each a
-  step longer; on the card the numbers of worn pieces sit in the gap beside the cloth and side jewelry is numbered on its open side. Worn on the body at true size (`WORN`; Noah, Nov 29): every necklace, chain and pendant photographed
+  step longer; on the card the numbers of worn pieces sit in the gap beside the cloth and side jewelry is numbered on its open side. Only necklaces lie on the outfit (`WORN`; Noah, Nov 29): every necklace, chain and pendant photographed
   hanging goes over the neck, from where the collar meets it, sized so its two strands leave the photo a neck's width apart (a chain laid flat or a
-  pendant with no chain is in `FLAT` and stays beside); bags made to be worn go on the body (crossbody or sling on the chest, fanny pack or belt bag at
-  the waist). Everything else goes beside the outfit: carried bags, belts, wallets, pouches, rings, bracelets, earrings, watches, jewelry larger
-  than life so the detail shows. Tops and jackets are sized on the cloth, not the photo: neck to hem on the body's axis is the back length (`cm()`),
+  pendant with no chain is in `FLAT` and stays beside). Everything else goes beside the outfit: every bag, belts, wallets, pouches, rings, bracelets,
+  earrings, watches, jewelry larger than life so the detail shows. Dark pieces keep a faint rim against the dark page (board, *OUTFITS and card).
+  Tops and jackets are sized on the cloth, not the photo: neck to hem on the body's axis is the back length (`cm()`),
   so a hood does not shrink the hoodie under it.
 - Accessory labels (Noah, Nov 29): beside the outfit the accessories stand in groups by kind, each under a small teal italic word that counts them
   (BRACELET / BRACELETS, BAG, WATCH, RINGS; `kind()` / `plural()` in arkndjlfits.html, `labs` on the layout), flush on one column's inner edge; a second

@@ -5753,7 +5753,8 @@
     rects.forEach(function (q) {
       ['X', 'dx'].forEach(function (f) { q[f] = ox + k0 * q[f]; }); ['Y', 'dy'].forEach(function (f) { q[f] = oy + k0 * q[f]; }); ['BW', 'BH', 'dw', 'dh'].forEach(function (f) { q[f] *= k0; });
       if (q.p.m) { g.save(); g.translate(q.dx + q.dw, q.dy); g.scale(-1, 1); g.drawImage(q.p.im, q.sx, q.sy, q.cw, q.ch, 0, 0, q.dw, q.dh); g.restore(); }   // the second shoe of a pair
-      else g.drawImage(q.p.im, q.sx, q.sy, q.cw, q.ch, q.dx, q.dy, q.dw, q.dh);
+      else { g.save(); if (q.p.dk) { g.shadowColor = 'rgba(216,214,255,.5)'; g.shadowBlur = 16; }   // a dark piece keeps a faint rim against the dark page, as on the site
+        g.drawImage(q.p.im, q.sx, q.sy, q.cw, q.ch, q.dx, q.dy, q.dw, q.dh); g.restore(); }
       q.id = q.p.id;
     });
     g.imageSmoothingEnabled = false;
