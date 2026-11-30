@@ -29,7 +29,7 @@ After Dec 6, CFB can move to Monday. Weekly deltas baseline = the 10 AM ET posti
 
 - Match model, thinking effort and orchestration to the task: light for small edits, data refreshes and status
   checks; heavy for modelling, backtests and analysis. Multi-agent workflows only for broad audits or research
-  sweeps, never by default.
+  sweeps, never by default. Fable 5.2 is fine, especially for pixel art.
 - One thread per task. A stalled thread is ported to a new thread with a brief.
 
 ## Rules upkeep
