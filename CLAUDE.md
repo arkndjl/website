@@ -266,10 +266,10 @@
 - A click on a CS2 ARK Ranking row opens the team dropdown (`layouts/partials/cs2teamjs.html`; the row carries `data-tk`, the
   cs2.json key for an ARK team and the FACEIT team id for an ESEA five) with a teamGFX button: `buildCsTeam` in gfx.js, 4:5,
   mode `cs2-team`, `data-gfx-tk`. The 1NT page has the same button beside the season GFX and in the preview (key `1nt`); the
-  old pick/ban teamGFX is gone. Card: rank plaque (world rank when the pack has one, else ARK rank), tiles, rank trend and last
-  ten, trophy case (pixel cups by event tier: S gold, A platinum, B lilac, else teal; medals and arrows for ESEA playoff runs
+  old pick/ban teamGFX is gone. Card: rank plaque (world rank when the pack has one, else ARK rank), tiles, trend (1NT world rank by week, else series win
+  share by month) and last ten, trophy case (pixel cups by event tier: S gold, A platinum, B lilac, else teal; medals and arrows for ESEA playoff runs
   and promotions), finishes, accolades, roster (RWA, or FACEIT elo / level with the px-faceit10 badge, never stars), roster
-  moves, map pool, results, upcoming. A new box = a list in the pack and a `tbCol` in buildCsTeam and a `box()` in the partial.
+  moves, map pool, results, upcoming. Every rank on the card and dropdown is the world rank, pro teams too, never Valve's (Noah, Nov 30). A new box = a list in the pack and a `tbCol` in buildCsTeam and a `box()` in the partial.
 - Data: `scripts/cs2_teamcards.py` -> `static/data/cs2teams/<0-f>.json` (shard = the key's character codes summed, mod 16;
   the same in gfx.js `csShard` and the partial) and `data/cs2_teamcards.json`; cs2.yml reruns it after a `--pull` of bo3.gg's
   events with every placement and prize (`scripts/data/cs2_tourn.json.gz`, 60 days back each run, `--full` for all), esea.yml

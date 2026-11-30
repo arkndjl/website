@@ -16,7 +16,7 @@ Sources, all official matches (league, cup and qualifier series under a team nam
               stage), data/esea_world.json (world rank, division, rating), scripts/data/esea_league_log.jsonl (NA lines
               not yet played), data/esea.json (1NT: map records, FACEIT elo, flags).
 
-A pack: id (name, flag, region, tier, logo), ranks (world, region, ARK, Valve), `sp` a rank or record series for the
+A pack: id (name, flag, region, tier, logo), ranks (world, region, ARK), `sp` a rank or record series for the
 sparkline, `tro` first places, `fin` the latest finishes, `acc` accolades (each one counted from the rows above, never
 typed), `mv` roster moves, `ros` the five, `maps`, `res` the latest series, `up` what is scheduled, `usd` prize money.
 Nothing here is fitted: the card is descriptive, and the one predictive figure (a scheduled series' win chance) is
@@ -275,9 +275,7 @@ def build():
     usd1 = {k: sum(r[4] for r in fin[i] if r[0] >= y1) for k, i in tid.items()}
     usdrk = {k: 1 + sum(v > usd1[k] for v in usd1.values()) for k in usd1}
 
-    # Valve's standings by snapshot, and every series by team key
-    vdates = sorted(H["vrs"])
-    vrk = {d: {key(r[1]): r[0] for r in H["vrs"][d]} for d in vdates}
+    # every series by team key
     ser = defaultdict(list)
     for s in H["series"]:
         ka, kb = key(s[1]), key(s[2])
@@ -291,24 +289,26 @@ def build():
         rgs[t.get("rg") or ""].append(t["k"])
     ev_name = lambda i: (T.get(str(i)) or [""])[0]  # noqa: E731
 
-    def vbefore(d):
-        x = [v for v in vdates if v <= d]
-        return x[-1] if x else None
+    # every rank on a card is the world rank (the ARK Ranking's one ladder), never Valve's (Noah, Nov 30)
+    wr = lambda k_: ((W.get("pro") or {}).get(k_) or {}).get("w")  # noqa: E731
 
     packs = {}
     for k, t in by.items():
         i = tid.get(k)
         P = {"k": k, "n": t["n"], "kind": "ark", "fl": t.get("fl"), "rg": t.get("rg"), "logo": bool(t.get("logo")),
              "tier": t.get("tier") or 4, "rk": t["rk"], "of": N, "prev": t.get("prev"), "ark": t.get("ark"), "elo": t.get("elo"),
-             "rwa": t.get("rwa"), "vrk": t.get("vrk"), "vpts": t.get("vpts"), "rec": [t.get("w90"), t.get("l90")],
+             "rwa": t.get("rwa"), "rec": [t.get("w90"), t.get("l90")],
              "form": t.get("form") or "", "d30": t.get("d30"), "last": t.get("last")}
         rg = rgs[t.get("rg") or ""]
         if t.get("rg"):
             P["rr"] = [1 + rg.index(k), len(rg), t["rg"]]
-        # the sparkline: Valve's rank at each snapshot it listed the team
-        sp = [[d, vrk[d][k]] for d in vdates if k in vrk[d]][-30:]
+        # the trend: series win share by month, last eight months with a series (no weekly world rank is on file for pro teams)
+        bym = defaultdict(list)
+        for s_ in ser.get(k, []):
+            bym[s_[0][:7]].append(s_[3])
+        sp = [[MON[int(m_[5:7]) - 1], round(sum(v) / len(v), 3)] for m_, v in sorted(bym.items())[-8:]]
         if len(sp) >= 3:
-            P["sp"] = {"l": "Valve rank", "p": sp, "inv": 1}
+            P["sp"] = {"l": "series win share by month", "p": sp, "bar": 1}
         rows = sorted(fin.get(i, []), reverse=True) if i else []
         cups = [r for r in rows if r[3] == "1st" and not NOT_CUP.search(r[1])]
         order = {"s": 0, "a": 1, "b": 2}
@@ -330,10 +330,6 @@ def build():
         fl_ = [r for r in rows if place_lo(r[3]) in (1, 2) and r[3] in ("1st", "2nd") and not NOT_CUP.search(r[1])]
         if fl_:
             acc.append({"v": str(len(fl_)), "l": "final" + ("s" if len(fl_) > 1 else "") + " reached" + ((lambda n_: " · %d at S-tier" % n_ if n_ else "")(sum(1 for r in fl_ if r[2] == "s")))})
-        pk = [(vrk[d][k], d) for d in vdates if k in vrk[d]]
-        if pk:
-            b = min(pk)
-            acc.append({"v": "#" + str(b[0]), "l": "peak Valve rank · " + mon(b[1]) + (" · " + str(sum(1 for x in pk if x[0] == 1)) + " snapshots at #1" if b[0] == 1 else "")})
         ss = sorted(ser.get(k, []), key=lambda s: s[0])
         if ss:
             best, end, cur = streaks([s[3] for s in ss])
@@ -342,13 +338,12 @@ def build():
             wins = []
             for s in ss:
                 if s[3] and s[0] >= y1:
-                    vd = vbefore(s[0])
-                    r = vd and vrk[vd].get(s[1])
+                    r = wr(s[1])
                     if r:
                         wins.append((r, s[0], s[2]))
             if wins:
                 b = min(wins)
-                acc.append({"v": "W #" + str(b[0]), "l": "best win, 12 months · " + b[2] + " · " + mon(b[1], True)})
+                acc.append({"v": "W #" + str(b[0]), "l": "best win by world rank, 12 months · " + b[2] + " · " + mon(b[1], True)})
             acc.append({"v": "%d-%d" % (sum(s[3] for s in ss), sum(1 - s[3] for s in ss)), "l": "series since " + mon(ss[0][0])})
         if P["usd"]["all"]:
             acc.append({"v": money(P["usd"]["all"]), "l": "prize money since " + min(r[0] for r in rows)[:4] + " · " + str(P["usd"]["n"]) + " finishes"})
@@ -383,7 +378,7 @@ def build():
                 a = m[2] == i
                 oi, on = (m[3], m[5]) if a else (m[2], m[4])
                 ok = idk.get(oi)
-                o = {"o": on or "TBD"} | ({"ok": ok, "ork": by[ok]["rk"]} if ok else {}) | ({"ol": 1} if ok and by[ok].get("logo") else {})
+                o = {"o": on or "TBD"} | ({"ok": ok} | ({"ow": wr(ok)} if wr(ok) else {}) if ok else {}) | ({"ol": 1} if ok and by[ok].get("logo") else {})
                 if m[12] == "finished" and m[6]:
                     res.append({"d": m[1][:10], "s": [m[7], m[8]] if a else [m[8], m[7]], "w": 1 if m[6] == i else 0, "ev": ev_name(m[11]), "t": (m[10] or "").upper(), "bo": m[9]} | o)
                 elif m[12] != "finished":
@@ -394,7 +389,7 @@ def build():
         if not res:
             for s in ss[-8:]:
                 ok = s[1] if s[1] in by else None
-                res.append({"d": s[0], "o": s[2], "w": s[3]} | ({"ok": ok, "ork": by[ok]["rk"]} if ok else {}) | ({"ol": 1} if ok and by[ok].get("logo") else {}))
+                res.append({"d": s[0], "o": s[2], "w": s[3]} | ({"ok": ok} | ({"ow": wr(ok)} if wr(ok) else {}) if ok else {}) | ({"ol": 1} if ok and by[ok].get("logo") else {}))
         P["res"] = res[-8:][::-1]
         P["up"] = sorted(up, key=lambda u: u["ts"])[:4]
         packs[k] = P
