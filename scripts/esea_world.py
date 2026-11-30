@@ -55,21 +55,24 @@ def ark_pool(rows, st, vrs, p, raw, today):
     try:   # the pool cs2_model.build() ranked (rebrands merged, same weights): data/cs2.json arkPool
         ap = json.loads((ROOT / "data" / "cs2.json").read_text())["arkPool"]
         W0, W1 = ap["w"]
-        return ap["z"]
+        if ap.get("idle", 120) == AF["idlePro"]:
+            return ap["z"]
+        w = ap["w"]   # the board was built on another idle limit: the same key, cut here until cs2.yml runs again
     except (OSError, ValueError, KeyError):
-        pass
-    fitj = json.loads(M.FIT.read_text())
-    w = fitj["weights"]["top"]
-    try:
-        import cs2_players
-        live = cs2_players.Live(cs2_bo3.Bo3(raw))
-        if live.w:
-            w = live.w["top"]
-    except Exception as ex:  # noqa: BLE001
-        print("RWA weights skipped:", ex)
+        w = None
+    if w is None:
+        fitj = json.loads(M.FIT.read_text())
+        w = fitj["weights"]["top"]
+        try:
+            import cs2_players
+            live = cs2_players.Live(cs2_bo3.Bo3(raw))
+            if live.w:
+                w = live.w["top"]
+        except Exception as ex:  # noqa: BLE001
+            print("RWA weights skipped:", ex)
     W0, W1 = float(w[0]), float(w[1])
     vt = vrs.tab[vrs.dates[-1]]
-    cut = (today - dt.timedelta(days=120)).isoformat()
+    cut = (min(today, dt.date.fromisoformat(LASTV or today.isoformat())) - dt.timedelta(days=AF["idlePro"])).isoformat()
     lastd, n = {}, defaultdict(int)
     for r in list(rows) + list(st.get("xrows") or []):   # lower-tier bo3.gg matches count, as in cs2_model.build()
         for k in (r["a"], r["b"]):
@@ -86,10 +89,14 @@ def ark_pool(rows, st, vrs, p, raw, today):
 
 
 W0, W1 = 1.0, 0.0
+AF = X.factors()
+LASTV = None   # the last Valve series on file: pro idle days count back from it (Valve lists a month at a time)
 
 
 def main():
     H = json.load(gzip.open(M.HIST))
+    global LASTV
+    LASTV = H.get("lastVrs")
     series = [r for r in H["series"] if r[6] == "vrs"]
     raw = cs2_bo3.load()
     E = json.load(gzip.open(R.SRC))
@@ -138,9 +145,13 @@ def main():
     def snap_at(d):
         return snaps[max([x for x in months if x <= d] or [months[0]])]
 
+    po = X.playoffs(E)
+
     def five(roster, rts, tms, rg, dv, tid=None, sea=None):
         vals = [rts[x[0]] if x[0] in rts else dstart.get((rg, dv), 0.0) - P["lv"] * (10 - x[3] if x[3] else 0) for x in roster]
+        # playoff series won last season (factors.py, held t -3.31): AF["playoff"] Elo each, 0 when it did not pass
         return (float(np.mean(vals)) + tms.get((tid, sea), 0.0) + lk.get(rg, [0.0])[0]
+                + (AF["playoff"] * po.get((tid, sea - 1), 0) if sea else 0.0)
                 + snl["roff"].get(REGV.get(rg, "Asia"), 0.0))
 
     def ladder(d, sn):
@@ -186,12 +197,71 @@ def main():
         for g in ("f1", "f2"):
             if x[g].get("id"):
                 tname[x[g]["id"]] = x[g].get("name")
+    import names
     try:
-        import names
-        pool_names = {names.key(t["n"]) for t in json.loads((ROOT / "data" / "cs2.json").read_text())["teams"] if t.get("k") != "1nt" and not t.get("esea")}
-        dup = {tid for tid, n in tname.items() if n and len(names.key(n)) >= 3 and names.key(n) in pool_names and tid != ME}
+        board_t = [t for t in json.loads((ROOT / "data" / "cs2.json").read_text())["teams"] if t.get("k") != "1nt" and not t.get("esea")]
     except (OSError, ValueError, KeyError):
-        dup = set()
+        board_t = []
+    pool_names = {names.key(t["n"]) for t in board_t}
+    dup = {tid for tid, n in tname.items() if n and len(names.key(n)) >= 3 and names.key(n) in pool_names and tid != ME}
+    nname = len(dup)
+    # the same five under another name: an ESEA five sharing three players with a ranked pro roster (every rated team
+    # with a series inside the idle limit, by name key), and ESEA team ids that share three players (the later one stays)
+    cutp = (min(today, dt.date.fromisoformat(LASTV or today.isoformat())) - dt.timedelta(days=AF["idlePro"])).isoformat()
+    plast, pn = {}, defaultdict(int)
+    for r in list(prow) + list(st.get("xrows") or []):
+        for k in (r["a"], r["b"]):
+            plast[k] = max(plast.get(k, ""), r["d"])
+            pn[k] += 1
+    pro5 = [frozenset(names.key(q) for q in ros) for k, ros in st["lastros"].items()
+            if ros and plast.get(k, "") >= cutp and pn[k] >= 15 and k != "1nt"]
+    pro5 += [frozenset(names.key(q) for q in t.get("ros") or []) for t in board_t]
+    byname = defaultdict(list)
+    for i, f5 in enumerate(pro5):
+        for q in f5:
+            byname[q].append(i)
+    lastm = {}
+    for x in sorted(E["matches"], key=lambda m: m["at"]):
+        for g in ("f1", "f2"):
+            if x[g].get("id") and x[g]["id"] != "bye" and len(x[g]["roster"]) >= 4:
+                lastm[x[g]["id"]] = (x["at"], x[g]["roster"])
+    npro = nesea = 0
+    for tid, (_, ros) in lastm.items():
+        if tid == ME or tid in dup:
+            continue
+        hits = defaultdict(int)
+        for pid, nick, gname, _ in ros:
+            for i in {i for k in X._keys(nick, gname) for i in byname.get(k, ())}:
+                hits[i] += 1
+        if hits and max(hits.values()) >= X.NEED:
+            dup.add(tid)
+            npro += 1
+    bypid = defaultdict(list)
+    for tid, (at, ros) in sorted(lastm.items(), key=lambda kv: (kv[0] != ME, -kv[1][0])):   # 1NT first, then latest first
+        if tid in dup:
+            continue
+        mine5 = {q[0] for q in ros}
+        hits = defaultdict(int)
+        for q in mine5:
+            for o in bypid[q]:
+                hits[o] += 1
+        if hits and max(hits.values()) >= X.NEED:
+            dup.add(tid)
+            nesea += 1
+            continue
+        for q in mine5:
+            bypid[q].append(tid)
+    dedup = {"name": nname, "proFive": npro, "eseaFive": nesea}
+    idle_e = AF["idleEsea"]
+
+    def active(at, d, sea, cursea):
+        """A five is on the ladder at day d when its last league match is inside the idle limit (no limit shipped: this
+        season's teams)."""
+        if idle_e:
+            return (dt.date.fromisoformat(d) - dt.datetime.fromtimestamp(at, dt.timezone.utc).date()).days <= idle_e
+        return sea == cursea
+
+    byat = sorted(E["matches"], key=lambda m: m["at"])
 
     def point(d, rts, tms):
         sn = snap_at(d)
@@ -203,22 +273,19 @@ def main():
         sea = m["season"]
         s1 = five(m[f]["roster"], rts, tms, "NA", m["div"], ME, sea)
         lad = ladder(d, sn)
-        latest = {}
-        for x in sorted(E["matches"], key=lambda m: (m["season"], m["at"])):   # this season's teams over last season's
-            if x["season"] in (sea - 1, sea) and x["region"] == "NA" and ts(x) < d:
-                for g in ("f1", "f2"):
-                    if x[g].get("id") and x[g]["id"] != "bye" and len(x[g]["roster"]) >= 4:
-                        latest[x[g]["id"]] = (x["div"], x[g]["roster"], x["season"])
-        na = {tid: five(ros, rts, tms, "NA", dv, tid, se) for tid, (dv, ros, se) in latest.items()}
-        na[ME] = s1
-        # every region's fives that week (this season's teams over last season's), for the world ladder
+        # every region's fives that week: the last five each team fielded, inside the idle limit, each five once
         wl = {}
-        for x in sorted(E["matches"], key=lambda m: (m["season"], m["at"])):
-            if x["season"] in (sea - 1, sea) and ts(x) < d:
+        for x in byat:
+            if ts(x) >= d:
+                break
+            if x["season"] >= sea - 1:
                 for g in ("f1", "f2"):
-                    if x[g].get("id") and x[g]["id"] != "bye" and len(x[g]["roster"]) >= 4 and x[g]["id"] not in dup:
-                        wl[x[g]["id"]] = (x["region"], x["div"], x[g]["roster"], x["season"])
-        wf = sorted(five(ros, rts, tms, rg, dv, tid, se) for tid, (rg, dv, ros, se) in wl.items() if tid != ME)
+                    if x[g].get("id") and x[g]["id"] != "bye" and len(x[g]["roster"]) >= 4 and (x[g]["id"] not in dup or x[g]["id"] == ME):
+                        wl[x[g]["id"]] = (x["region"], x["div"], x[g]["roster"], x["season"], x["at"])
+        wl = {tid: v for tid, v in wl.items() if tid == ME or active(v[4], d, v[3], sea)}
+        na = {tid: five(ros, rts, tms, "NA", dv, tid, se) for tid, (rg, dv, ros, se, _) in wl.items() if rg == "NA"}
+        na[ME] = s1
+        wf = sorted(five(ros, rts, tms, rg, dv, tid, se) for tid, (rg, dv, ros, se, _) in wl.items() if tid != ME)
         return {"d": d, "s": round(s1, 1), "ros": [x[1] for x in m[f]["roster"]], "vrs": 1 + sum(v > s1 for v in lad), "of": len(lad), "q": sum(v > s1 for k, v in na.items() if k != ME) / max(1, len(na) - 1), "field": wf,
                 "qw": sum(v > s1 for v in wf) / max(1, len(wf)),
                 "na": 1 + sum(v > s1 for k, v in na.items() if k != ME), "naOf": len(na), "season": sea, "div": m["div"],
@@ -232,7 +299,7 @@ def main():
         if x["season"] >= last - 1:
             for g in ("f1", "f2"):
                 if x[g].get("id") and x[g]["id"] != "bye" and len(x[g]["roster"]) >= 4:
-                    latest[x[g]["id"]] = (x["region"], x["div"], x[g]["roster"], x["season"])
+                    latest[x[g]["id"]] = (x["region"], x["div"], x[g]["roster"], x["season"], x["at"])
     teams = {}
     # divisions that passed the board test (scripts/esea_board_research.py "promoted"): their teams go on the ARK board
     try:
@@ -243,12 +310,13 @@ def main():
     # the world ladder (Noah, Nov 30): ARK's pool and this season's ESEA fives on one list. An ESEA five's rank is one
     # more than the ARK teams above it on ARK's sort key plus the ESEA fives rated above it ("a" keeps the ARK Ranking
     # equivalent alone, which is where scripts/cs2_model.py seats a five on the ARK board).
-    val = {tid: five(ros, rt, tm, rg, dv, tid, se) for tid, (rg, dv, ros, se) in latest.items()}
-    cur = sorted(v for tid, v in val.items() if latest[tid][3] == last and tid not in dup)
+    val = {tid: five(ros, rt, tm, rg, dv, tid, se) for tid, (rg, dv, ros, se, _) in latest.items()}
+    on = {tid for tid, v in latest.items() if tid not in dup and active(v[4], d1, v[3], last)}
+    cur = sorted(val[tid] for tid in on)
 
     def world(s, own=0):   # own = 1 when the five itself is in `cur`
         return 1 + sum(v > arkz(s) for v in lad1) + max(0, len(cur) - int(np.searchsorted(cur, s, side="right")) )
-    for tid, (rg, dv, ros, se) in latest.items():
+    for tid, (rg, dv, ros, se, _) in latest.items():
         s = val[tid]
         teams[tid] = {"w": world(s), "a": 1 + sum(v > arkz(s) for v in lad1), "t": tier(s, rg), "s": round(s, 1),
                       "n": tname.get(tid) or "", "rg": rg, "d": dv}
@@ -266,7 +334,7 @@ def main():
     # World ladder by week (Nov 30): the week's ratings and field are point in time, and 1NT's share of every region's
     # ESEA fives rated above it that week (qw) is read off today's field, so a season with more teams does not move it.
     field = [v for v in cur]
-    total = len(lad1) + len(cur) + (0 if ME in latest and latest[ME][3] == last else 1)
+    total = len(lad1) + len(cur) + (0 if ME in on else 1)
 
     def on_today(q):
         if not field:
@@ -288,7 +356,9 @@ def main():
            "seasons": [min(m["season"] for m in E["matches"]), last], "nMatches": len(E["matches"]), "teams": teams,
            "board": sorted(board, key=lambda b: -b["s"]),
            "link": {rg: {"off": round(v[0], 1), "n": v[1]} for rg, v in sorted(lk.items())},
-           "gaps": {f"{k[0]} {k[1]}": v for k, v in sorted(dstart.items())}, "bridges": len(bridge)}
+           "gaps": {f"{k[0]} {k[1]}": v for k, v in sorted(dstart.items())}, "bridges": len(bridge),
+           "dedup": dedup, "idle": {"pro": AF["idlePro"], "esea": AF["idleEsea"]},
+           "terms": {"playoff": round(AF["playoff"], 2), "h2h": AF["h2h"]}}
     bad = check(res)
     if bad:
         sys.exit("esea_world: " + "; ".join(bad) + "; file kept")

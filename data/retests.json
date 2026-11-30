@@ -2423,6 +2423,92 @@
    "due": "2026-12-21",
    "est": 1,
    "trigger": "deferred from the Nov 30 world rank rebuild"
+  },
+  {
+   "key": "arkrank_factors_pro",
+   "t": "World rank: prize money, paid placements, team Elo, S-tier titles, and a region constant beside the pro rating",
+   "was": "Nov 30: each as one more term on the three-term series model, held out Jul 2025 on: prize money over 365 days -0.00211 log loss (t -1.25), paid placements -0.00136 (t -0.85), team Elo -0.00127 (t -0.5), S-tier titles -7e-05 (t -0.96), region constants -0.0004 (t 0.15). All lowered log loss a little and none cleared t -2. Head to head passed (t -3.86) and shipped in the ARK order",
+   "gate": "held log loss falls with t by month <= -2, Holm over the family at .05, top-50 pairs no worse than +.0005",
+   "run_hint": "python3 scripts/research/arkrank_nov30/factors.py",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "due": "2027-07-01",
+   "est": 1,
+   "trigger": "twelve more held months of Valve series"
+  },
+  {
+   "key": "arkrank_factors_esea",
+   "t": "World rank: team Elo, head to head, last season's win share, and a division title beside the ESEA rating",
+   "was": "Nov 30: each as one more term on the ESEA rating's gap, held out on seasons 56 on: team Elo by team id +0.00168 log loss (t 3.77), head to head +0.00063 (t 2.93), last season's regular-season win share +0.00045 (t 2.24), division title -0.00012 (t -0.5). Playoff series won last season passed (t -3.31) and shipped at 4.7 Elo a series. The file has no prize amounts, and ESEA pays by placement",
+   "gate": "held log loss falls with t by month <= -2, Holm over the family at .05",
+   "run_hint": "python3 scripts/research/arkrank_nov30/factors.py",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "due": "2027-04-15",
+   "est": 1,
+   "trigger": "ESEA Season 60 on file"
+  },
+  {
+   "key": "arkrank_h2h_series",
+   "t": "CS2 series chance: head to head on the live four-term model",
+   "was": "Nov 30: head to head over the trailing year passed on the three-term model (-0.00097 log loss, t -3.86, 17 of 17 months, top 50 -0.00087) and moves the ARK order only. The live series chance also reads the five's RWA term and was not retested with it",
+   "gate": "on the four-term model held out: log loss falls with t by month <= -2 and top-50 pairs not worse",
+   "run_hint": "python3 scripts/research/arkrank_nov30/factors.py",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "teams",
+   "kind": "deferred",
+   "how": "hand",
+   "due": "2026-12-21",
+   "est": 1,
+   "trigger": "none: run from the cs2_players game_test rows"
+  },
+  {
+   "key": "arkrank_idle",
+   "t": "World rank: the idle limit before a five leaves the ladder",
+   "was": "Nov 30: the idle time past which under half of fives came back inside 180 days with three of the same five was 60 days for pro teams (share back .485 on spells before Jul 2025, .51 after) and 90 days for ESEA fives (.11, .056). At 120 days pro it is .238 and at 180 .132",
+   "gate": "the same rule on spells through the date; the limit moves only when the pick changes and the later spells hold it (share back <= .6)",
+   "run_hint": "python3 scripts/research/arkrank_nov30/factors.py",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "due": "2027-04-15",
+   "est": 1,
+   "trigger": "ESEA Season 60 on file"
+  },
+  {
+   "key": "h2h_cross_sport",
+   "t": "Head to head beside the rating in every sport with a pairwise record (tennis, NBA, NHL, NFL, soccer, CBB, CFB)",
+   "was": "Nov 30: head to head net series wins over a trailing year passed held out in CS2 beside the series model (t -3.86); by the cross-sport rule it is owed a test in each sport's game model",
+   "gate": "each sport's own held-out gate for a game model term",
+   "run_hint": "each sport's games research script",
+   "sp": [
+    "Tennis",
+    "NBA",
+    "NHL",
+    "NFL",
+    "Soccer",
+    "CBB",
+    "CFB"
+   ],
+   "ar": "games",
+   "kind": "deferred",
+   "how": "hand",
+   "due": "2027-01-15",
+   "est": 1,
+   "trigger": "none"
   }
  ]
 }

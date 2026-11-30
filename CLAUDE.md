@@ -182,6 +182,15 @@
 - The file is replaced only when `check()` passes, and the run ends red otherwise or when the region file is over nine
   days old. esea.yml starts the workflow when the file is over eight days old; data/freshness.json lists it under esea.
   `python3 scripts/esea_world.py --test` after a change (build gate). Process entry "World rank".
+- Round 2 (Noah, Nov 30; `scripts/research/arkrank_nov30/factors.py` -> `data/arkrank_factors.json`, read through
+  `esea_rate.factors()`): eleven terms tried held out beside the two ratings. Shipped: head to head over the trailing year in
+  the pro ARK order (`h2h` in cs2_model.build, t -3.86; not yet in the series chance, retest `arkrank_h2h_series`) and playoff
+  series won last season for ESEA fives (4.7 Elo each, t -3.31). Failed: prize money, paid placements, team Elo, S-tier titles,
+  a region constant (pro); team Elo, head to head, win share, division title (ESEA); retests `arkrank_factors_pro` / `_esea`.
+  Idle limit (the idle time past which under half of fives come back with three of the same five): pro 60 days counted back
+  from the last Valve series on file (`arkPool.idle` in data/cs2.json), ESEA 90 days; retest `arkrank_idle`. One five once:
+  an ESEA team is dropped when it shares its name or three players with a ranked pro team, or three players with a later
+  ESEA team (`dedup` in data/esea_world.json).
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
