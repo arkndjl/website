@@ -1,0 +1,41 @@
+# TEMPORARY (removed before merge): runs the plus-stat test where the box score cache is, and commits its result to the branch.
+name: cast probe
+on:
+  push:
+    branches: [claude/project-thread-row2b6]
+    paths: ['.github/workflows/cast-probe.yml', 'scripts/research/plus_nov30/**', 'scripts/fetch_esea.mjs']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/esea
+          key: esea-probe-never
+          restore-keys: |
+            esea-matches-
+      - name: Plus stat test
+        run: |
+          ls -la .cache/esea || true
+          node scripts/research/plus_nov30/test.mjs 100
+          cp research/plus_nov30.json research/plus_nov30_r100.json
+          node scripts/research/plus_nov30/test.mjs 150 > /dev/null && cp research/plus_nov30.json research/plus_nov30_r150.json
+          node scripts/research/plus_nov30/test.mjs 60 > /dev/null && cp research/plus_nov30.json research/plus_nov30_r60.json
+          cp research/plus_nov30_r100.json research/plus_nov30.json
+      - name: Fetch (only with FETCH in the commit message)
+        if: contains(github.event.head_commit.message, 'FETCH')
+        env:
+          FACEIT_API_KEY: ${{ secrets.FACEIT_API_KEY }}
+        run: node scripts/fetch_esea.mjs && node scripts/cast.mjs
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/plus_nov30*.json data/esea.json static/data/cast.json
+          git commit -m "probe: plus stat test results" || exit 0
+          git push
