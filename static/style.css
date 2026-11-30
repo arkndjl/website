@@ -4425,6 +4425,8 @@ html.menu-locked, html.menu-locked body { overflow: hidden; overscroll-behavior:
 .menu--mobile .menu-grp__links { padding-left: 12px; }
 .menu--mobile .menu__dropdown .menu-grp__links a { flex: 1 1 auto; border-bottom: 0; }
 .menu--mobile .menu-child .menu-grp__links a { padding-left: 10px !important; }
+.menu--mobile .menu-pair .menu-grp__links { padding-left: 0; flex-wrap: nowrap; }
+.menu--mobile .menu-pair .menu-grp__links a { flex: 1 1 0; min-width: 0; }
 .arknav__grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .arknav__glabel { margin-left: 4px; font-size: 0.8em; color: color-mix(in srgb, var(--foreground) 60%, transparent); white-space: nowrap; }
 @media (max-width: 684px) { .arknav__grp { flex: none; flex-wrap: nowrap; } }
@@ -5012,6 +5014,28 @@ code, pre, kbd, samp, pre code, .highlight, .highlight pre, .highlight code {
 .lzd__meter { width: 100%; height: 10px; display: block; }
 .lzd__mbg { fill: var(--win-well); }
 .lzd__base-row td { color: #c8a2ff; }
+/* league and PUGs apart: the ESEA mark, result chips, group lines in the table */
+.lzd__mark { width: 16px; height: 16px; flex: none; vertical-align: -3px; margin-right: 4px; }
+.lzd__rec { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; margin-right: 6px; white-space: nowrap; background: var(--win-well); box-shadow: inset 1px 1px 0 var(--win-dark), inset -1px -1px 0 rgba(200, 199, 255, .35); }
+.lzd__rec .lzd__mark { margin: 0; }
+.lzd__rec--lg { box-shadow: inset 0 0 0 1px #0E9648; }
+.lzd__rec.is-w b, .lzd__rec--pug.is-w { color: #7fffd4; }
+.lzd__rec.is-l b, .lzd__rec--pug.is-l { color: #ff9ec7; }
+.lzd__pl, .lzd__vs { color: var(--accent); }
+.esea-m--day .esea-m__res.lzd__recs { background: none; color: inherit; text-align: left; display: flex; flex-wrap: nowrap; gap: 4px; }
+.lzd__recs .lzd__rec { margin: 0; }
+.lzd__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lzd__head .lzd__rec { margin: 0; }
+.lzd__src { display: inline-flex; align-items: center; color: var(--accent); }
+.lzd__lgcol .lzd__src { color: #7fffd4; }
+.lzd__sl { display: inline-flex; align-items: center; gap: 2px; }
+.lzd__sl .lzd__mark { width: 10px; height: 10px; margin: 0 2px 0 0; }
+.lzd__grp td { background: color-mix(in srgb, var(--iris) 38%, transparent); font-weight: bold; border-top: 2px solid var(--win-dark); }
+.lzd__grp--lg td:first-child { box-shadow: inset 3px 0 0 #0E9648; }
+.lzd__grp--pug td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.lzd__gd { font-size: .8em; font-weight: normal; }
+.lzd__lgrow td:first-child { box-shadow: inset 3px 0 0 #0E9648; }
+@media (max-width: 640px) { .esea-m--day .esea-m__res.lzd__recs { flex-direction: column; align-items: flex-start; align-self: center; min-width: 0; } .lzd__strip .lzd__cols .lzd__sl { display: none; } }
 .lzd__maps { margin-top: 10px; }
 .lzd .esea-log__body { max-height: 960px; }
 @media (max-width: 640px) { .lzd__strip { padding: 6px 6px 2px; } .lzd__strip .lzd__cols { font-size: .68em; } .lzd__strip .lzd__cols i { display: none; } .lzd__strip .lzd__cols li span + span { display: none; } .lzd__chart .lzd__cols { font-size: .7em; } .lzd__plus { grid-template-columns: minmax(0, 1fr); } }

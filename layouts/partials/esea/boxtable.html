@@ -1,5 +1,5 @@
 {{- /* one box score (1NT table + opponent table) for a map or a whole series.
-       Context: dict "sides" (slice of [team name, player lines]) "me" (highlighted player) "at" (match ms) "unit" ("map" | "series") */ -}}
+       Context: dict "sides" (slice of [team name, player lines]) "me" (highlighted player) "at" (match ms) "unit" ("map" | "series") "smvp" (the series MVP's name, on a map's box) */ -}}
 {{- range $side := $.sides }}{{ $ps := index $side 1 }}{{ if $ps }}
 <div class="wintable__scroll">
 <table class="esea-box{{ if ne (index $side 0) "1NT" }} esea-box--opp{{ end }}">
@@ -9,7 +9,7 @@
   {{- $pm := sub (int $p.k) (int $p.d) }}
   {{- $ep := sub (int ($p.entryWins | default 0)) (sub (int ($p.entries | default 0)) (int ($p.entryWins | default 0))) }}
   <tr{{ if eq $p.name $.me }} class="is-me"{{ end }}>
-    <td>{{ with $p.country }}{{ partial "px/flag.html" . }}{{ end }}{{ $p.name }}{{ if and (eq (index $side 0) "1NT") (eq (partial "esea/status.html" (dict "name" $p.name "at" $.at)) "sub") }} <svg class="esea-sub" viewBox="0 0 11 11" role="img" aria-label="sub"><title>sub: bench player, this match</title><use href="#px-sub"/></svg>{{ end }}{{ if $p.mapMvp }} <span class="esea-box__top" title="{{ $.unit }} MVP: best RWA on 1NT for the {{ $.unit }}">★ MVP</span>{{ end }}</td>
+    <td>{{ with $p.country }}{{ partial "px/flag.html" . }}{{ end }}{{ $p.name }}{{ if and (eq (index $side 0) "1NT") (eq (partial "esea/status.html" (dict "name" $p.name "at" $.at)) "sub") }} <svg class="esea-sub" viewBox="0 0 11 11" role="img" aria-label="sub"><title>sub: bench player, this match</title><use href="#px-sub"/></svg>{{ end }}{{ if eq (index $side 0) "1NT" }}{{ if or $p.seriesMvp (and $.smvp (eq $p.name $.smvp)) }} <span class="esea-box__top esea-box__top--s" title="series MVP: best RWA on 1NT over the series, each map weighted by its rounds">SERIES MVP</span>{{ end }}{{ if eq $.unit "series" }}{{ with $p.mapMvps }} <span class="esea-box__top" title="map MVPs in this series: best RWA on 1NT for the map">MVP{{ if gt . 1 }} ×{{ . }}{{ end }}</span>{{ end }}{{ else if $p.mapMvp }} <span class="esea-box__top" title="map MVP: best RWA on 1NT for the map">MVP</span>{{ end }}{{ end }}</td>
     <td class="esea-rt" data-r="{{ with $p.rating }}{{ if ge (float .) 1.15 }}hi{{ else if lt (float .) 0.85 }}lo{{ end }}{{ end }}"><b>{{ with $p.rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</b></td>
     <td>{{ if ne $p.rwa nil }}{{ partial "num.html" (slice "%+.1f" (float $p.rwa)) }}{{ else }}—{{ end }}</td>
     <td>{{ $p.k }}</td><td>{{ $p.d }}</td><td>{{ $p.a }}</td>

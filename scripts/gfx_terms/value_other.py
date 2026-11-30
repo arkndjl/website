@@ -338,6 +338,29 @@ def plus_cs(h):
     }
 
 
+def mvp_cs(h):
+    d = h.J('data/esea.json')
+    P = sorted((p for p in d['players'] if p.get('mapMvps') or p.get('seriesMvps')), key=lambda p: (-(p.get('mapMvps') or 0) - (p.get('seriesMvps') or 0), -p['maps']))
+    maps = sum(len([x for x in m.get('maps') or [] if x.get('mvp')]) for m in d['matches'])
+    ser = [m for m in d['matches'] if m.get('smvp')]
+    rows = []
+    for m in reversed(ser):
+        s = m['smvp']
+        rows.append([s['name'], m['opp']['name'], '', s.get('rwa') if s.get('rwa') is not None else s.get('rating'), f"{s['k']}-{s['d']}"])
+    return {
+        'stands': 'map and series awards · 1NT', 'ab': 'MVP',
+        'what': 'The 1NT player with the best RWA on a map, and the one with the best RWA over a whole series.',
+        'use': 'The 1NT match log, the box score cards, and the MVP and S MVP columns of the season table.',
+        'f': ['map MVP = best map RWA on 1NT', 'series RWA = map RWA weighted by rounds', 'series MVP = best series RWA, half the rounds played'],
+        'test': {'t': f"awards given, season {d['season']}",
+                 'tiles': [['map MVPs', f"{maps}", 'one a map'], ['series MVPs', f"{len(ser)}", 'two or more maps'], ['players', f"{len(P)}", 'with an award']],
+                 'n': 'descriptive awards, with no held-out test of their own'},
+        'viz': {'kind': 'bars', 't': f"map MVPs · season {d['season']}", 'unit': '', 'rows': [[p['name'], p.get('mapMvps') or 0] for p in P[:8]]},
+        'top': {'t': 'series MVPs · latest first · series RWA', 'rows': rows[:10], 'dec': 1},
+        'foot': 'ties go to more kills · ARK Rating stands in when a map has no RWA',
+    }
+
+
 def _rwa_ark(h):
     return h.J('data/rwa_ark_research.json')
 
@@ -380,7 +403,7 @@ def ark_esea(h):
 CARDS = [('GSAx', gsax), ('NHLe', nhle), ('NHLe+ (prospects)', nhle_plus), ('mWAR/1k', mwar),
          ('tGAR (soccer prospects)', tgar), ('xMV', xmv), ('SV / SVAR (soccer)', sv_soccer), ('GAR / SVAR on FotMob (soccer)', fotmob), ('aGAR/90 (soccer rookies)', agar),
          ('Elo / Elo+ (tennis)', elo), ('SPW+ / RPW+ / xHold / xBreak', spw), ('PA / rPA (tennis)', pa_tennis), ('SV+ (tennis)', svplus),
-         ('xMV / xTV / team value (CS2)', cs_value), ('RAA / RAR (CS2)', rar), ('Plus stats (CS2)', plus_cs),
+         ('xMV / xTV / team value (CS2)', cs_value), ('RAA / RAR (CS2)', rar), ('Plus stats (CS2)', plus_cs), ('Map MVP / series MVP (1NT)', mvp_cs),
          ('RWA (ESEA)', rwa_esea), ('ARK Rating (ESEA)', ark_esea)]
 
 

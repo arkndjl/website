@@ -2575,6 +2575,54 @@
    "est": 1
   },
   {
+   "key": "esea_likely_maps",
+   "t": "1NT preview: the match-level value of the likely maps",
+   "was": "Nov 30: failed. Each pool map's five-man split term weighted by how often both teams play it (the three most likely) added nothing beside the RWA gap (log loss 0.5947 to 0.5955, t 0.73, 0 of 4 months). The term still prices each map once the veto is known",
+   "gate": "scripts/research/esea_game_nov30/prereg.md C: held log loss lower, t by day <= -2, most months, Main not worse at t >= 1, ahead of the live model in Main",
+   "run_hint": "python3 scripts/research/esea_game_nov30/test_c.py",
+   "kind": "retest",
+   "due": "2027-04-15",
+   "trigger": "season 60 in the archive, or veto logs (who banned what) from the match rooms",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "games",
+   "how": "hand",
+   "est": 1
+  },
+  {
+   "key": "esea_official_grade",
+   "t": "1NT preview: the official-only elo grade as a win chance input",
+   "was": "Nov 30: the pug-based grade left the win chance (FACEIT elo alone 0.6075 against 0.6068 with it on the forward log, t 0.46, 111 matches). The official-only grade could not be tested: the archive holds no rolling form and the league pricer holds official grades only for 1NT and its next opponent",
+   "gate": "logged before each match for 300 lines, then added beside FACEIT elo and RWA: forward-log loss lower at t by day <= -2",
+   "run_hint": "add the official grade of both fives to the league log's `in`, then python3 scripts/research/esea_game_nov30/test_d.py",
+   "kind": "deferred",
+   "due": "2027-03-01",
+   "trigger": "official grades for every Main team in the rankings pull",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "games",
+   "how": "hand",
+   "est": 1
+  },
+  {
+   "key": "esea_official_maps",
+   "t": "1NT map chance: league-only map splits in place of lifetime FACEIT splits",
+   "was": "Nov 30: neutral as registered (league only against lifetime on the map played: log loss 0.5995 to 0.6005, t 0.82; Main t -0.44), and neither column beat no map term at all (lifetime t -0.44, league only t 0.37). The league-only coefficient on seasons 58-59 is 0.105, which leaves the veto tool nearly flat, and Noah switched to league only on Nov 30 (`leagueMapDevs` in scripts/esea_five.mjs, `mapDevs` in fetch_esea.mjs)",
+   "gate": "a map column beats the base on the map played at t by day <= -2 (prereg.md D1); then the coefficient is refit, else it stays as fit",
+   "run_hint": "python3 scripts/research/esea_game_nov30/test_d.py",
+   "kind": "retest",
+   "due": "2027-04-15",
+   "trigger": "season 60 in the archive; this season's map names in the rounds cache",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "games",
+   "how": "hand",
+   "est": 1
+  },
+  {
    "key": "esea_rwa_settings",
    "t": "ESEA RWA settings: one larger shrink, decay, outcome credit weight, opponent weight, headshots, sniper kills, seasons 46-52",
    "was": "Nov 30: all failed held out against the shipped RWA (log loss .6021; t by match day: shrink 30 rounds -1.78, half-life 730 days -0.38, no outcome credit -0.57, opponent weight .8 +5.02, headshots +4.43, sniper kills +0.28, seasons 46-52 +5.31). The stat-by-stat shrink, 32 opponent passes and the low-sample shrink at the match shipped (.6021 to .5886, t -3.76)",

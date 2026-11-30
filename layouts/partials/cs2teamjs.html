@@ -1,0 +1,83 @@
+{{- /* Counter-Strike team dropdown (the ARK Ranking, Noah Nov 30): click a row for the team's trophy case, finishes,
+       accolades, five, roster moves, map pool, latest series and what is scheduled, with the teamGFX card button
+       (assets/js/gfx.js buildCsTeam). A row carries data-tk = the team key; the pack is static/data/cs2teams/<shard>.json
+       (scripts/cs2_teamcards.py, shard = the key's character codes summed, mod 16), fetched on the first click.
+       Official matches only. The report closes when the table is sorted or filtered. Once per page. */ -}}
+{{- if not (.Page.Store.Get "cstjs") }}{{ .Page.Store.Set "cstjs" true -}}
+<style>
+.cs__table tbody tr[data-tk] { cursor: pointer; }
+.post .cst__top { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 0 0 8px; max-width: none; }
+.post .cst__top img { display: inline-block; width: 28px; height: 28px; object-fit: contain; margin: 0; padding: 0; border: 0; box-shadow: none; background: none; }
+.cst__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px 26px; }
+.post .cst__grid h4 { margin: 0 0 4px; }
+.post ul.cst__l { list-style: none; margin: 0; padding: 0; }
+.post ul.cst__l li { display: grid; grid-template-columns: 6.5ch minmax(0, 1fr) auto; gap: 8px; align-items: baseline; margin: 0; padding: 1px 0; font-variant-numeric: tabular-nums; }
+.post ul.cst__l li::before { content: none; }
+.post ul.cst__l--2 li { grid-template-columns: minmax(0, 1fr) auto; }
+.post ul.cst__l--y li { grid-template-columns: 9ch minmax(0, 1fr) auto; }
+.cst__l li > span:first-child { white-space: nowrap; }
+.post ul.cst__l--w li { grid-template-columns: 17ch minmax(0, 1fr) auto; }
+.cst__m { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cst__m img { display: inline-block; width: 16px; height: 16px; margin: 0 2px 0 0; vertical-align: -3px; border: 0; box-shadow: none; }
+.cst__r { text-align: right; white-space: nowrap; }
+.cst__l b { font-weight: normal; color: #fff; }
+.cst__k { display: inline-block; min-width: 1.6em; padding: 0 3px; text-align: center; font-style: normal; color: #241a3a; background: #c8c7ff; }
+.cst__k--w, .cst__k--in { background: #7fffd4; } .cst__k--l, .cst__k--out, .cst__k--drop, .cst__k--exit { background: #ff9ec7; }
+.cst__k--s { background: #ffd34d; } .cst__k--a { background: #b9f2ff; }
+</style>
+<script>
+(function () {
+  if (window.__arkCst) return; window.__arkCst = true;
+  var SH = {}, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function shard(k) { var s = 0; k = String(k); for (var i = 0; i < k.length; i++) s += k.charCodeAt(i); return (s & 15).toString(16); }
+  function pack(k) { var sh = shard(k); return (SH[sh] || (SH[sh] = fetch('/data/cs2teams/' + sh + '.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }))).then(function (d) { return d[k] || null; }); }
+  function day(d, yr) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ''); return !m ? esc(d || '') : yr ? MON[+m[2] - 1] + ' ' + m[1] : MON[+m[2] - 1] + ' ' + (+m[3]); }
+  function when(ts) { try { return new Date(ts * 1000).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) { return ''; } }
+  function usd(n) { return n >= 1e6 ? '$' + (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? '$' + Math.round(n / 1e3) + 'K' : '$' + Math.round(n); }
+  function dim(s) { return s ? ' <span class="cfb__dim">' + s + '</span>' : ''; }
+  function opp(r) { return (r.ol ? '<img class="cs__logo" src="/img/cs2/' + esc(r.ok) + '.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()"> ' : '') + esc(r.o) + dim(r.ow ? '#' + r.ow : ''); }
+  function box(h, rows, none, cls) { return '<div><h4>' + h + '</h4><ul class="cst__l' + (cls ? ' cst__l--' + cls : '') + '">' + (rows.join('') || '<li class="cfb__dim">' + (none || 'none') + '</li>') + '</ul></div>'; }
+  function render(d) {
+    var esea = d.kind === 'esea', logo = d.logo === true ? '/img/cs2/' + d.k + '.png' : d.logo;
+    var ranks = [d.w != null ? 'world <b>#' + d.w + '</b>' + dim('of ' + d.wof) : '', d.rk ? (esea && d.ark == null ? 'ARK equiv. ' : 'ARK ') + '<b>#' + d.rk + '</b>' + dim('of ' + d.of) : '',
+      d.rr ? esc(d.rr[2]) + ' <b>#' + d.rr[0] + '</b>' + dim('of ' + d.rr[1]) : '', d.felo ? 'FACEIT <b>' + d.felo + '</b> elo' : '',
+      d.usd && d.usd.y1 ? 'prizes, 12 months <b>' + usd(d.usd.y1) + '</b>' + (d.usd.rk ? dim('#' + d.usd.rk) : '') : ''].filter(Boolean).join(' · ');
+    var out = '<p class="cst__top">' + (logo ? '<img src="' + esc(logo) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(d.n) + '</b>' +
+      '<span class="cfb__dim">Tier ' + (d.tier || 4) + ' · ' + esc(esea ? 'ESEA ' + (d.rg || '') + ' ' + (d.div || '') : d.rg || '') + '</span>' +
+      '<button type="button" class="cfb__btn cfb__cardbtn" data-gfx data-gfx-mode="cs2-team" data-gfx-tk="' + esc(d.k) + '" title="team card graphic (4:5)">teamGFX</button></p>' +
+      '<p class="tdx__h">' + ranks + '</p><div class="cst__grid">';
+    out += box('trophy case', (d.tro || []).map(function (t) { return '<li><span class="cfb__dim">' + day(t.d, true) + '</span><span class="cst__m">' + esc(t.sub) + '</span><span class="cst__r"><b>' + esc(t.v) + '</b>' + dim(t.usd ? usd(t.usd) : '') + '</span></li>'; }), 'none yet', 'y');
+    out += box(esea ? 'league finishes' : 'finishes', (d.fin || []).map(function (r) { return '<li><span class="cfb__dim">' + day(r.d) + '</span><span class="cst__m">' + (r.tier ? '<i class="cst__k cst__k--' + esc(r.tier.toLowerCase()) + '">' + esc(r.tier) + '</i> ' : '') + esc(r.ev) + '</span><span class="cst__r"><b>' + esc(r.pl) + '</b>' + dim(r.usd ? usd(r.usd) : esc(r.q || '')) + '</span></li>'; }));
+    out += box('accolades', (d.acc || []).map(function (a) { return '<li><span style="color:#7fffd4">' + esc(a.v) + '</span><span class="cst__m">' + esc(a.l) + '</span><span></span></li>'; }));
+    out += box('roster', (d.ros || []).map(function (p) { return '<li><span class="cst__m"><b>' + esc(p.n) + '</b>' + (p.nat ? ' <span class="cfb__dim">' + esc(p.nat.toUpperCase()) + '</span>' : '') + '</span><span class="cst__r">' + (p.rwa != null ? 'RWA ' + (p.rwa >= 0 ? '+' : '−') + Math.abs(p.rwa).toFixed(2) : p.elo ? 'FACEIT ' + p.elo + ' elo' : p.lvl ? 'FACEIT level ' + p.lvl : '') + '</span></li>'; }), '', '2');
+    out += box('roster moves', (d.mv || []).map(function (m) { return '<li><span class="cfb__dim">' + day(m.d) + '</span><span class="cst__m"><i class="cst__k cst__k--' + esc(m.k) + '">' + esc(m.k) + '</i> ' + esc(m.n) + '</span><span class="cst__r cfb__dim">' + (m.o ? (m.k === 'in' ? 'from ' : 'to ') + esc(m.o) : '') + '</span></li>'; }));
+    if (d.maps && d.maps.length) out += box('map pool', d.maps.map(function (m) { return '<li><span>' + esc(m.m) + '</span><span class="cst__m"><b>' + (m.wl ? esc(m.wl) : (m.r * 100).toFixed(1) + '%') + '</b></span><span class="cst__r cfb__dim">' + (m.wl ? Math.round(m.r * 100) + '%' : m.n + ' maps') + '</span></li>'; }));
+    out += box('results', (d.res || []).map(function (r) { return '<li><span class="cfb__dim">' + day(r.d) + '</span><span class="cst__m"><i class="cst__k cst__k--' + (r.w ? 'w' : 'l') + '">' + (r.w ? 'W' : 'L') + '</i> ' + (r.s && r.s[0] != null ? '<b>' + r.s[0] + '-' + r.s[1] + '</b> ' : '') + opp(r) + dim(esc(r.ev || '')) + '</span><span></span></li>'; }));
+    out += box('upcoming', (d.up || []).map(function (u) { return '<li><span class="cfb__dim">' + when(u.ts) + '</span><span class="cst__m">' + opp(u) + dim(esc(u.ev || '')) + '</span><span class="cst__r">' + (u.p != null ? '<b>' + Math.round(u.p * 100) + '%</b>' : '') + '</span></li>'; }), 'nothing scheduled', 'w');
+    return out + '</div>';
+  }
+  function setup(t) {
+    var w = t.closest('.win'), body = t.tBodies[0], open = null; if (!body) return;
+    function close() { if (open) { open.remove(); open = null; } }
+    body.addEventListener('click', function (e) {
+      if (e.target.closest('a, button, .cfb__detail')) return;
+      var tr = e.target.closest('tr[data-tk]'); if (!tr) return;
+      var was = open && open.previousElementSibling === tr; close(); if (was) return;
+      pack(tr.getAttribute('data-tk')).then(function (d) {
+        if (!d) return; close();
+        var sc = t.closest('.wintable__scroll') || t.parentElement, cols = t.tHead.rows[0].cells.length;
+        tr.insertAdjacentHTML('afterend', '<tr class="cfb__detail"><td colspan="' + cols + '"><div class="cfb__dwrap tdx" style="width:' + Math.max(260, sc.clientWidth - 30) + 'px">' + render(d) + '</div></td></tr>');
+        open = tr.nextElementSibling;
+      });
+    });
+    t.tHead.addEventListener('click', close, true);
+    var bar = w && w.querySelector('[data-tf-bar]');
+    if (bar) { ['input', 'change', 'reset'].forEach(function (ev) { bar.addEventListener(ev, close); }); bar.addEventListener('click', function (e) { if (e.target.closest('button')) close(); }, true); }
+  }
+  function init() { document.querySelectorAll('table.cs__table').forEach(function (t) { if (!t.dataset.cstReady && t.querySelector('tr[data-tk]')) { t.dataset.cstReady = 1; setup(t); } }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  document.addEventListener('ark:lazy', init);
+})();
+</script>
+{{- end }}

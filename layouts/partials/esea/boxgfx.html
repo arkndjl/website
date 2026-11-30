@@ -1,0 +1,44 @@
+{{- /* The box score GFX's data (buildEseaMatch in assets/js/gfx.js): both teams with logo, flag and ranks, the score, every map
+       with its half scores and map MVP, the series MVP, and both fives' lines. Context: dict "m" (data/esea.json match row)
+       "ser" (esea/series.html, a series) "j" (map index, -1 = the series) "me" "sw" "sl". Returns a dict. */ -}}
+{{- $d := site.Data.esea }}{{ $m := .m }}{{ $j := int .j }}{{ $me := .me }}
+{{- $multi := gt (len $m.maps) 1 }}
+{{- $src := cond (lt $j 0) .ser (index $m.maps (cond (lt $j 0) 0 $j)) }}
+{{- $sm := "" }}{{ with $m.smvp }}{{ $sm = .name }}{{ end }}
+{{- $ra := slice }}{{ $rb := slice }}
+{{- range $k, $side := slice "players" "opp" }}{{ $rows := slice }}
+  {{- range (index $src $side) }}
+    {{- $r := dict "n" .name "k" (int (.k | default 0)) "d" (int (.d | default 0)) "a" (int (.a | default 0)) "adr" (math.Round (float (.adr | default 0))) "hs" (int (.hs | default 0))
+        "ep" (sub (int (.entryWins | default 0)) (sub (int (.entries | default 0)) (int (.entryWins | default 0)))) "cl" (int (.clutch | default 0))
+        "ew" (int (.entryWins | default 0)) "r" (int (.rounds | default 0)) "mk" (slice (int (.k3 | default 0)) (int (.k4 | default 0)) (int (.k5 | default 0))) "ut" (int (.util | default 0)) "fl" (int (.flashed | default 0)) }}
+    {{- with .country }}{{ $r = merge $r (dict "c" .) }}{{ end }}{{ with .elo }}{{ $r = merge $r (dict "elo" (int .)) }}{{ end }}
+    {{- if ne .rwa nil }}{{ $r = merge $r (dict "rwa" (float .rwa)) }}{{ end }}{{ with .rating }}{{ $r = merge $r (dict "rt" (float .)) }}{{ end }}
+    {{- if eq .name $me }}{{ $r = merge $r (dict "me" 1) }}{{ end }}
+    {{- if not $k }}
+      {{- if eq (partial "esea/status.html" (dict "name" .name "at" $m.at)) "sub" }}{{ $r = merge $r (dict "sub" 1) }}{{ end }}
+      {{- if eq .name $sm }}{{ $r = merge $r (dict "s" 1) }}{{ end }}
+      {{- if lt $j 0 }}{{ with .mapMvps }}{{ $r = merge $r (dict "mvp" .) }}{{ end }}{{ else if .mapMvp }}{{ $r = merge $r (dict "mvp" 1) }}{{ end }}
+    {{- end }}
+    {{- $rows = $rows | append $r }}
+  {{- end }}{{ if $k }}{{ $rb = $rows }}{{ else }}{{ $ra = $rows }}{{ end }}
+{{- end }}
+{{- $maps := slice }}
+{{- range $i, $x := $m.maps }}{{ if ne $x.rf nil }}
+  {{- $o := dict "m" $x.map "rf" $x.rf "ra" $x.ra "w" (cond $x.win 1 0) }}
+  {{- with $x.h }}{{ $o = merge $o (dict "h" .) }}{{ end }}{{ with $x.mvp }}{{ $o = merge $o (dict "mvp" .) }}{{ end }}
+  {{- range $x.players }}{{ if and .mapMvp (ne .rwa nil) }}{{ $o = merge $o (dict "mr" (float .rwa)) }}{{ end }}{{ end }}
+  {{- if eq $i $j }}{{ $o = merge $o (dict "on" 1) }}{{ end }}
+  {{- $maps = $maps | append $o }}
+{{- end }}{{ end }}
+{{- $st := $d.standing }}{{ $wr := site.Data.esea_world | default dict }}
+{{- $us := dict "n" "1NT" "logo" ("img/1nt/1nt-logo.webp" | relURL) }}
+{{- with index ($d.tflags | default dict) $d.team.id }}{{ $us = merge $us (dict "flag" (index . 0)) }}{{ end }}
+{{- with $wr.now }}{{ $us = merge $us (dict "w" .vrs) }}{{ end }}{{ with $st }}{{ $us = merge $us (dict "st" (printf "%s%v" (cond .tied "T-#" "#") .rank)) }}{{ end }}
+{{- $them := dict "n" $m.opp.name }}
+{{- with $m.opp.avatar }}{{ $f := path.Base . }}{{ if fileExists (printf "static/img/1nt/opp/%s" $f) }}{{ $them = merge $them (dict "logo" (printf "img/1nt/opp/%s" $f | relURL)) }}{{ end }}{{ end }}
+{{- with index ($d.tflags | default dict) $m.opp.id }}{{ $them = merge $them (dict "flag" (index . 0)) }}{{ end }}
+{{- with $wr.teams }}{{ with index . $m.opp.id }}{{ $them = merge $them (dict "w" .w) }}{{ end }}{{ end }}{{ with $m.opp.rank }}{{ $them = merge $them (dict "st" (printf "%s%v" (cond $m.opp.tied "T-#" "#") .)) }}{{ end }}
+{{- $ev := printf "ESEA S%v" $d.season }}{{ with $m.stage }}{{ $ev = printf "%s · %s" $ev . }}{{ end }}{{ with $m.round }}{{ $ev = printf "%s · %s %v" $ev (cond (eq $m.stage "Playoffs") "round" "week") . }}{{ end }}
+{{- $out := dict "u" (cond (lt $j 0) "series" "map") "ev" $ev "bo" (int ($m.best_of | default 1)) "us" $us "them" $them "maps" $maps "rows" (slice $ra $rb) }}
+{{- if $multi }}{{ $out = merge $out (dict "sc" (slice .sw .sl)) }}{{ with $m.smvp }}{{ $out = merge $out (dict "smvp" .) }}{{ end }}{{ end }}
+{{- return $out }}

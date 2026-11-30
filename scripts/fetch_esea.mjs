@@ -9,11 +9,12 @@
 //   FACEIT_API_KEY=... node scripts/fetch_esea.mjs            # season from data/esea.json (moves on by itself) or ESEA_SEASON
 //   FACEIT_API_KEY=... ESEA_SEASON=60 node scripts/fetch_esea.mjs
 import fs from 'node:fs';
+import { seriesMvp, seriesMvpCounts, halves } from './series_mvp.mjs';
 import zlib from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stakes as playoffStakes } from './esea_playoffs.mjs';
-import { PELO, PELO_DIV, FIVE_V, archiveGames, replayElo, teamHistory, fiveWeights, restrict, wmean } from './esea_five.mjs';
+import { PELO, PELO_DIV, FIVE_V, archiveGames, replayElo, teamHistory, fiveWeights, restrict, wmean, leagueMapDevs } from './esea_five.mjs';
 import { teamFlag } from './team_flag.mjs';
 import { price, readLog, writeLog, merge as mergeLog, settle, advKey, isAdvanced, inSeason, pickSeason } from './esea_league_log.mjs';
 
@@ -553,7 +554,9 @@ for (const c of poC.values()) {
 console.log('playoffs:', [...poC.values()].map(c => `${c.name} (${c.n} matches)`).join(' | ') || 'none found');
 const RCACHE = path.join(ROOT, '.cache', 'esea', 'rounds.json');
 const rcache = (() => { try { return JSON.parse(fs.readFileSync(RCACHE, 'utf8')); } catch { return {}; } })();
-rcache.m ||= {}; rcache.elo ||= {}; rcache.P ||= {}; delete rcache.L;   // P: match -> team -> per-map player lines (rankings)
+rcache.m ||= {}; rcache.elo ||= {}; rcache.P ||= {}; rcache.MP ||= {}; delete rcache.L;   // MP: match -> each map's name, in the order of P's lines (the league-only map splits)
+const mapNames = st => (st?.rounds || []).map(r => String(r.round_stats?.Map || '').toLowerCase().replace(/^de_/, '') || null);
+let mpFill = 0;   // P: match -> team -> per-map player lines (rankings)
 const teamRounds = {};   // team id -> [rounds for, rounds against]
 for (const m of allM) {
   if (m.status !== 'FINISHED') continue;
@@ -570,7 +573,9 @@ for (const m of allM) {
           n(x['Entry Count']), n(x['Entry Wins']), n(x['1v1Wins']), n(x['1v2Wins']), n(x['Utility Damage']), n(x['Enemies Flashed']), n(x['Flash Successes']), n(x['Utility Successes']), n(x.MVPs), a, b].map(v => v || 0).concat([p.nickname, p.player_id]); }));
       }
     }
-    rcache.m[m.match_id] = e; rcache.P[m.match_id] = L;
+    rcache.m[m.match_id] = e; rcache.P[m.match_id] = L; rcache.MP[m.match_id] = mapNames(st);
+  } else if (!rcache.MP[m.match_id] && mpFill < 60) {   // matches cached before Nov 30 2026 get their map names 60 a run
+    mpFill++; const st = await api(`/matches/${m.match_id}/stats`).catch(() => null); if (st) rcache.MP[m.match_id] = mapNames(st);
   }
   for (const [tid, [a, b]] of Object.entries(e)) { const q = (teamRounds[tid] ||= [0, 0]); q[0] += a; q[1] += b; }
 }
@@ -669,6 +674,7 @@ for (const m of ours.sort((a, b) => (a.scheduled_at || a.started_at || 0) - (b.s
       row.maps.push({
         map: (r.round_stats?.Map || '').replace(/^de_/, ''), rf: num(ts['Final Score']), ra: num(os['Final Score']),
         win: ts['Team Win'] === '1' || num(ts['Final Score']) > num(os['Final Score']),
+        ...(halves(ts, os) ? { h: halves(ts, os) } : {}),   // first half, second half, overtime: all the round detail FACEIT gives
         players: lines(mine), opp: lines(theirs),
       });
     }
@@ -924,9 +930,14 @@ for (const m of matches) { m.prank = standings[TEAM_ID]?.power ?? null; m.opp.pr
 fs.writeFileSync(RCACHE, JSON.stringify(rcache));   // elo lookups made for the rankings
 
 // countries for the box-score flags: one /players lookup per new player, cached in data/esea.json
-const countries = { ...(prev.countries || {}) };
+// FACEIT elo for the box-score GFX: read once a player, the first time a box score names him (so near the match), kept in `elos`
+const countries = { ...(prev.countries || {}) }, elos = { ...(prev.elos || {}) };
 for (const m of matches) for (const x of m.maps) for (const side of ['players', 'opp']) for (const p of x[side] || []) {
-  if (p.pid && !(p.pid in countries)) countries[p.pid] = (await api(`/players/${p.pid}`).catch(() => null))?.country?.toLowerCase() || null;
+  if (p.pid && (!(p.pid in countries) || !(p.pid in elos))) {
+    const q = await api(`/players/${p.pid}`).catch(() => null);
+    if (!(p.pid in countries)) countries[p.pid] = q?.country?.toLowerCase() || null;
+    if (q && !(p.pid in elos)) elos[p.pid] = q.games?.cs2?.faceit_elo ?? null;
+  }
 }
 // RWA ratings from the previous run's build step (scripts/esea_rwa.py)
 const RWA = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'esea_rwa.json'), 'utf8')); } catch { return null; } })();
@@ -936,7 +947,7 @@ for (const m of matches) for (const x of m.maps) {
   const oppMean = {};
   for (const [side, other] of [['players', 'opp'], ['opp', 'players']]) { const o = (x[other] || []).map(p => p.pid).filter(Boolean); oppMean[side] = RWA?.p && o.length ? o.reduce((a, q) => a + rwaOf(q), 0) / o.length : null; }
   for (const side of ['players', 'opp']) if (x[side]) {
-    x[side] = x[side].map(({ pid, ...p }) => { const a = ark(p) || {}; return { ...p, country: countries[pid] || null, ...a, rwa: a.swing != null && oppMean[side] != null ? Math.round((a.swing + oppMean[side]) * 10) / 10 : null }; })
+    x[side] = x[side].map(({ pid, ...p }) => { const a = ark(p) || {}; return { ...p, country: countries[pid] || null, ...(elos[pid] ? { elo: elos[pid] } : {}), ...a, rwa: a.swing != null && oppMean[side] != null ? Math.round((a.swing + oppMean[side]) * 10) / 10 : null }; })
       .sort((a, b) => (b.rwa ?? b.rating ?? 0) - (a.rwa ?? a.rating ?? 0) || (b.k ?? 0) - (a.k ?? 0));
   }
 }
@@ -946,6 +957,8 @@ for (const m of matches) for (const x of m.maps) {
   const all = [...(x.players || [])].filter(p => (p.rwa ?? p.rating) != null).sort((a, b) => (b.rwa ?? b.rating) - (a.rwa ?? a.rating) || (b.k ?? 0) - (a.k ?? 0));
   if (all[0]) { all[0].mapMvp = true; x.mvp = all[0].name; }
 }
+// series MVP: one a series of two or more played maps, the best round-weighted series RWA on 1NT (scripts/series_mvp.mjs)
+for (const m of matches) { const s = seriesMvp(m); if (s) m.smvp = s; }
 
 // ---- PUG box scores (FACEIT matchmaking + Premier) -------------------------------------------------
 // FACEIT: his last PUG_N queue/hub matches (split() labels them; league matches excluded), both
@@ -1132,7 +1145,8 @@ function seasonRole(q) {
   const top = Object.entries(sc).sort((a, b) => b[1] - a[1])[0], main = top[1] >= 0.5 ? top[0] : 'rifler';
   return { role: snip >= 0.25 ? 'AWPer' : snip >= 0.15 ? `hybrid AWP / ${main}` : main };
 }
-const players = seasonRows(maps);
+const smvpN = seriesMvpCounts(matches);
+const players = seasonRows(maps).map(p => ({ ...p, seriesMvps: smvpN[p.name] || 0 }));
 const r2 = x => Math.round(x * 100) / 100, r1 = x => Math.round(x * 10) / 10;
 // past league seasons: 1NT's own league history (research/esea_1nt_history.json.gz, scripts/esea_1nt_history.mjs),
 // box lines in cache order, rated like a PUG map (ARK + team-result credit); playoffs count in their season
@@ -1204,30 +1218,25 @@ const next = matches.find(m => !m.result && m.status !== 'CANCELLED' && m.at && 
 const pvNext = next && Date.now() >= next.at && matches.find(m => !m.result && m.status !== 'CANCELLED' && m.at > Date.now() && m.at - next.at < 6 * 3600e3) || next;
 
 // ---- match preview: the next opponent, and a map veto ------------------------------------------
-// Map strength comes from the players, not the team: each of the ten likely starters' lifetime FACEIT
-// map split (every match they have played: league, cups, PUGs, years of it) against their own lifetime
-// win rate, as a log-odds deviation shrunk by n/(n+50) maps, averaged over each five. Map win chance =
-// the match win chance moved by MAP_COEF x (our five's deviation - theirs). Refit on ESEA S53-S59 (21,960
-// league maps, scripts/esea_ark_research.py): coef 1.18, held-out log loss beats map-blind t -3.96; team
-// map win rates (lifetime or league) and pistol share failed. Bo1 veto (regular season): six alternating
+// Map strength comes from the players, not the team, and from league maps alone (Noah, Nov 30 2026: nothing on 1NT reads
+// pugs): each likely starter's league win rate on the map against his league win rate (the ESEA archive, seasons 53 on,
+// plus this season's maps), a log-odds deviation shrunk by n/(n+K), averaged over each five (`leagueMapDevs` in
+// scripts/esea_five.mjs). Map win chance = the match win chance moved by MAP_COEF x (our five's deviation - theirs); K and
+// the coefficient are read from data/esea_game_research.json (official.map, scripts/research/esea_game_nov30/test_d.py).
+// Held out on the map played the league-only splits tied the lifetime FACEIT ones they replace (t .82, ahead in Main) and
+// neither beat no map term, so the coefficient is small and the edges are too (retest `esea_official_maps`). Bo1 veto
+// (regular season): six alternating
 // bans, the last map is played; every ban is a minimax (each side bans the map that leaves the decider
 // best for it, assuming the other does the same), shown for both orders. Standing bans, if any, come from
 // data/cs.json "fixedBans" (none by default: every ban is spent on the biggest advantage).
 const POOL_DEFAULT = ['ancient', 'anubis', 'dust2', 'inferno', 'mirage', 'nuke', 'overpass'];
-const MAP_K = 50, MAP_COEF = 1.18;
-// one player's lifetime map deviations: map -> { n, wr, dev } (dev in shrunk log-odds vs his lifetime rate)
+const MAPFIT = (() => { try { const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'esea_game_research.json'), 'utf8')).official?.map; return m && m.K > 0 && m.coef_now >= 0 ? m : null; } catch { return null; } })();
+const MAP_K = MAPFIT?.K ?? 50, MAP_COEF = MAPFIT?.coef_now ?? 0.105;
+// one player's league map deviations: map -> { n, wr, dev } (dev in shrunk log-odds vs his league win rate)
+let lmdMemo = null;
 async function mapDevs(pid) {
-  const st = pid ? await api(`/players/${pid}/stats/cs2`).catch(() => null) : null;
-  const lifeWr = n(pick(st?.lifetime || {}, 'Win Rate %')), out = {};
-  if (!st || !(lifeWr > 0 && lifeWr < 100)) return out;
-  for (const x of st.segments || []) {
-    if (!/map/i.test(x.type || '')) continue;
-    const m = String(x.label || '').toLowerCase().replace(/^de_/, ''), k = n(pick(x.stats, 'Matches')) || 0, wr = n(pick(x.stats, 'Win Rate %'));
-    if (!k || wr == null) continue;
-    const w = Math.min(99, Math.max(1, wr)) / 100;
-    out[m] = { n: k, wr, dev: (lgt(w) - lgt(lifeWr / 100)) * k / (k + MAP_K) };
-  }
-  return out;
+  if (!lmdMemo) { try { lmdMemo = leagueMapDevs(playerElo().games || [], MAP_K); } catch (e) { console.log('league map splits:', e.message); lmdMemo = new Map(); } }
+  return (pid && lmdMemo.get(pid)) || {};
 }
 function veto(pool, edge, weStart, fixedBans = []) {
   // returns the ban order and the decider; edge(m) > 0 favours 1NT
@@ -1412,7 +1421,7 @@ function playerElo() {
     for (let i = 0; i < Math.min(L[A].length, L[B].length); i++) {
       const la = L[A][i] || [], lb = L[B][i] || [];
       if (!la.length || !lb.length) continue;
-      maps.push({ a: la.map(x => x[20]).filter(Boolean), b: lb.map(x => x[20]).filter(Boolean), s1: la[0][17], s2: la[0][18] });
+      maps.push({ a: la.map(x => x[20]).filter(Boolean), b: lb.map(x => x[20]).filter(Boolean), s1: la[0][17], s2: la[0][18], map: rcache.MP?.[m.match_id]?.[i] ?? null });
     }
     if (maps.length) { seen.add(m.match_id); games.push({ id: m.match_id, at: m.started_at || m.finished_at || 0, season: SEASON, dr, t1: A, t2: B, maps }); }
   }
@@ -1433,7 +1442,10 @@ function fiveElo(ids, dr = null) {
   const ws = asW(ids), of = q => (P.r.has(q) ? P.r.get(q) : PELO.gap * (dr ?? P.dr) + PELO.muNew);
   return { elo: Math.round(wmean(ws, of)), exact: wmean(ws, of), each: Object.fromEntries(ws.map(([q, w]) => [q, { elo: Math.round(of(q)), maps: P.n.get(q) || 0, w }])) };
 }
-const PREVIEW_W = { elo: 0.80, rating: 0.20, map: 0, matchup: 0 };
+// The elo grade (form ARK over the last 100 maps, pugs included) left the win chance on Nov 30 2026 (Noah: nothing on 1NT reads
+// pugs): the forward log scored the line with FACEIT elo alone at .6075 against .6068 with the grade (t .46, 111 matches;
+// scripts/research/esea_game_nov30/test_d.py). It is still shown beside the fives.
+const PREVIEW_W = { elo: 1, rating: 0, map: 0, matchup: 0 };
 // RWA (round win % added per round, scripts/esea_rwa_research.py, Nov 3 2026): ARK 2 weights + outcome credit,
 // opponent-credited, division prior, career league maps; data/esea_rwa.json from the previous run's build step.
 // Held S58-S59 match log loss .5972 vs player Elo .6205 (t -6.0) and ARK Rating .6532 (t -12.9), 2/2 seasons; on
@@ -1584,7 +1596,7 @@ async function preview(nx) {
   const lf = lg(Math.min(0.97, Math.max(0.03, pFace)));
   const pAll = pRwa != null ? ex(RWA_W.a * lf + RWA_W.b * rwGap) : pPelo != null ? ex(PELO.a * lf + PELO.b * peGap / 400) : pFace;
   const wA = pRwa != null ? RWA_W.a : pPelo != null ? PELO.a : 1;
-  // ---- maps: each five's lifetime map deviations (see mapDevs), the map win chance around pAll
+  // ---- maps: each five's league map deviations (see mapDevs), the map win chance around pAll
   const devsOf = async rs => Promise.all(rs.map(r => mapDevs(r.id)));
   const [dUs, dThem] = await Promise.all([devsOf(five), devsOf(theirFive)]);
   const side = (ds, m) => { const v = ds.map(d => d[m]).filter(Boolean);
@@ -1774,18 +1786,23 @@ function combos() {
 const combo = (() => { try { return combos(); } catch (e) { console.log('combos:', e.message); return null; } })();
 
 const prev_ = await preview(pvNext).catch(e => (console.log('preview:', e.message), null));
-// the opponent's FACEIT avatar, kept as a same-origin copy (the FACEIT CDN sends no CORS header, so the
-// fanGFX/teamGFX canvas can't draw it from there; esea.html finds it by the avatar's file name); only the
-// current opponent's file is kept
+// opponents' FACEIT avatars, kept as same-origin copies (the FACEIT CDN sends no CORS header, so a GFX canvas
+// can't draw them from there; esea.html finds each by the avatar's file name): the current opponent (fanGFX /
+// teamGFX) and every opponent this season (box score GFX); files from other seasons are dropped
 const OPP_DIR = path.join(ROOT, 'static', 'img', '1nt', 'opp');
-if (prev_?.opp) await (async () => {
-  const src = prev_.opp.avatar, id = src && (src.match(/([0-9a-f-]{36})\.(jpe?g|png)$/i) || [])[0];
+await (async () => {
+  const keep = new Set();
   fs.mkdirSync(OPP_DIR, { recursive: true });
-  if (id && !fs.existsSync(path.join(OPP_DIR, id))) {
-    const r = await fetch(src); if (!r.ok) throw new Error(`avatar ${r.status}`);
-    fs.writeFileSync(path.join(OPP_DIR, id), Buffer.from(await r.arrayBuffer()));
+  for (const src of [prev_?.opp?.avatar, ...matches.map(m => m.opp?.avatar)]) {
+    const id = src && (src.match(/([0-9a-f-]{36})\.(jpe?g|png)$/i) || [])[0]; if (!id || keep.has(id)) continue;
+    keep.add(id);
+    if (!fs.existsSync(path.join(OPP_DIR, id))) try {
+      const r = await fetch(src); if (!r.ok) throw new Error(`avatar ${r.status}`);
+      const b = Buffer.from(await r.arrayBuffer()); if (b.length > 1.5e6) throw new Error('avatar over 1.5 MB');
+      fs.writeFileSync(path.join(OPP_DIR, id), b);
+    } catch (e) { console.log('opp logo:', id, e.message); }
   }
-  for (const f of fs.readdirSync(OPP_DIR)) if (f !== id) fs.rmSync(path.join(OPP_DIR, f));
+  for (const f of fs.readdirSync(OPP_DIR)) if (!keep.has(f)) fs.rmSync(path.join(OPP_DIR, f));
 })().catch(e => console.log('opp logo:', e.message));
 for (const r of allT?.rows || []) if (!r.country) { const id = Object.keys(allT.cache).find(k => allT.cache[k].nick === r.name); if (id && !(id in countries)) countries[id] = (await api(`/players/${id}`).catch(() => null))?.country?.toLowerCase() || null; r.country = countries[id] || null; }
 
@@ -1893,7 +1910,7 @@ function simulate(N = 10000) {
 // of Advanced players are only as fresh as the archive, so those lines carry their own version tag.
 // Logging only: nothing here reaches the page.
 const LEAGUE_W = { a: RWA_W.a, b: RWA_W.b, unc: RWA_W.unc, elo: PREVIEW_W.elo, rating: PREVIEW_W.rating, star: 0.48, eloScale: ELO_SCALE };
-const LEAGUE_V = `pv3/rwa${RWA_W.a}-${RWA_W.b}${RWA_W.unc ? '-u' + RWA_W.unc : ''}/${FIVE_V}`;
+const LEAGUE_V = `pv4/rwa${RWA_W.a}-${RWA_W.b}${RWA_W.unc ? '-u' + RWA_W.unc : ''}/${FIVE_V}`;
 const LEAGUE_KNOWN = 0.6;   // share of a priced side's weight that must have an RWA rating
 const ADV = { calls: 80, stats: 30, elos: 4, listEvery: 55 * 60e3, findEvery: 6 * 3600e3, findV: 2 };
 async function advancedFeed() {
@@ -2259,7 +2276,7 @@ const out = {
     streak, form: done.slice(-5).map(m => m.result).join('') },
   next: next && { id: next.id, at: next.at, opp: next.opp, url: next.url, status: next.status },
   bracket: safe(bracket),
-  standing: standings[TEAM_ID] || null, leaderboards: lbSeen, format: FORMAT, stakes: safe(stakes), sim: safe(simulate), calibration, calib, ou: safe(() => totals(0.5)), combos: combo, plusBase: { players: PLUS.players, awpers: PLUS.awpers, entry: PLUS.lgEntry, clutch: PLUS.lgClutch, duel: PLUS.lgDuel, B: PLUS.B /* each feature's [mean, SD]: scripts/lz_daily.mjs grades a day on it */ }, roleBase: ROLE_BASE, preview: prev_, countries, tflags, allTime: allT, members, memberLog,
+  standing: standings[TEAM_ID] || null, leaderboards: lbSeen, format: FORMAT, stakes: safe(stakes), sim: safe(simulate), calibration, calib, ou: safe(() => totals(0.5)), combos: combo, plusBase: { players: PLUS.players, awpers: PLUS.awpers, entry: PLUS.lgEntry, clutch: PLUS.lgClutch, duel: PLUS.lgDuel, B: PLUS.B /* each feature's [mean, SD]: scripts/lz_daily.mjs grades a day on it */ }, roleBase: ROLE_BASE, preview: prev_, countries, elos, tflags, allTime: allT, members, memberLog,
   statKeys: [...statKeys].sort(), mapLog, rankings: RANKINGS, arkModel: { fitted: ARK_MODEL.fitted, maps: ARK_MODEL.n, r2: ARK_MODEL.r2, beta: Object.fromEntries(Object.entries(ARK_MODEL.beta).map(([k, v]) => [k, Math.round(v * 1000) / 1000])), centre: Math.round(ARK_MU * 10000) / 10000, stretch: Math.round(ARK_K * 100) / 100 }, matches, pool: Object.values(pool).sort((a, b) => (b.w + b.l) - (a.w + a.l) || b.w - a.w), players, seasons: pastSeasons, profile: prof,
 };
 saveCache();

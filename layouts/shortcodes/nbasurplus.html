@@ -134,6 +134,8 @@
         order.map(function (c) { return CELL[c](p, yrs); }).join('') + '</tr>';
     };
     body.innerHTML = list.slice(page * PER, page * PER + PER).map(gfxRow).join('');
+    // the table GFX past one page (assets/js/gfx.js build): the next n rows from the top of this page, logos kept
+    body.parentNode.__gfxRows = function (n) { return list.slice(page * PER, page * PER + n).map(gfxRow).join(''); };
     // every filtered row for the GFX card's percentiles (assets/js/gfx.js pcAll), built off the page on demand, photos left out
     var gfxAll = null; body.parentNode.__gfxOff = page * PER;
     body.parentNode.__gfxAll = function () { if (!gfxAll) { var b = document.createElement('tbody'); b.innerHTML = list.map(gfxRow).join('').replace(/<img[^>]*>/g, ''); gfxAll = [].slice.call(b.rows); } return gfxAll; };
