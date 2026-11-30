@@ -84,7 +84,7 @@ def sides(h):
         'stands': 'defensive XPM · NBA',
         'what': 'The points a player saves on defense per 100 possessions over an average player, as played.',
         'use': 'The defense column on every NBA board. Positive is good, and O-XPM and D-XPM add up to XPM.',
-        'f': ['D-XPM = .5 DDPM + .5 DBPM + team adjustment', 'team D-XPM by minutes × 5 = league − DRtg'],
+        'f': ['D-XPM = .5 DDPM + .5 DBPM + role + team adjustment', 'role = .4 × z(minutes a game) × MP / (MP + 250)', 'team D-XPM by minutes × 5 = league − DRtg'],
         'parts': [['databallr D-DPM', .5], ['Basketball-Reference DBPM', .5]],
         'test': td, 'viz': vd,
         'top': {'t': f'best qualified season · {yrs}', 'rows': top('d'), 'dec': 1, 'sign': True},
