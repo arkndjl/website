@@ -179,6 +179,22 @@
   Season Finals table. A player honor = top 10 or top 10% of the division pool on RWA, ARK, ADR, K/D, KPR or HS%. MVP counts live in the
   MVP tracker, not here.
 
+## 1NT game model (preview win chance, league pricer, bracket odds; Nov 30)
+
+- Map chance = sig(.316 x FACEIT logit + 14.2 x RWA gap) in `scripts/fetch_esea.mjs` (`RWA_W`), a Bo3 compounded, then the series
+  shrink (Noah's call, Nov 30): series logit x c, c read from `data/esea_game_research.json` temperature.bo3.c_now (`SERIES_T`,
+  `seriesT()`; preview, `quote()` and so the bracket sim). Held Main series said at 80%+ won 79% of 70; the out-of-sample fit missed
+  the gate in Main (t -0.34), retest `esea_series_shrink`.
+- Tests: `scripts/research/esea_game_nov30/` (`prereg.md` first; `feats.py` builds point-in-time rows for every league match in
+  research/esea_matches.json.gz, then `test_a.py` slope, `test_b.py` inputs, `test_a2.py` shrink -> `data/esea_game_research.json`).
+  Failed Nov 30: the slope from earlier seasons, world rating, form (60 / 180 day, last five), season residual, record, team Elo,
+  head to head, continuity, experience, rest, side 1, playoffs; a curve on the gap beat a line but tied the live model (retests
+  `esea_rwa_slope`, `esea_game_inputs`, `esea_top_curve`). The slope climbs by season (the archive starts at season 53), so fit
+  walk forward on the two seasons before, never pooled.
+- Playoff stakes (Noah, Nov 30): once the bracket is drawn `s59_stakes` shows the playoffs: odds of Advanced, Season Finals and the
+  title, series wins each takes through the upper and the lower bracket, win / lose this series, the finish split, prizes kept
+  (`scripts/esea_playoffs.mjs` -> `bracket.odds.po` in data/esea.json; `--test` in the build gate).
+
 ## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)
 
 - `scripts/esea_world.py` -> `data/esea_world.json` (esea-research.yml, Mondays): every region's ESEA results through
