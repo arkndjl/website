@@ -215,6 +215,9 @@
   head to head, continuity, experience, rest, side 1, playoffs, the likely maps' value (`test_c.py`, `esea_likely_maps`); a curve on the gap beat a line but tied the live model (retests
   `esea_rwa_slope`, `esea_game_inputs`, `esea_top_curve`). The slope climbs by season (the archive starts at season 53), so fit
   walk forward on the two seasons before, never pooled.
+- Pugs (Nov 30, `test_d.py`): the elo grade left the win chance (`PREVIEW_W` rating 0; FACEIT elo alone was neutral on the forward
+  log, t .46). League-only map splits (`leagueMapDevs` in scripts/esea_five.mjs) tied the lifetime FACEIT splits and neither beat no
+  map term; the map chance still reads the lifetime splits until Noah's call (retests `esea_official_maps`, `esea_official_grade`).
 - Playoff stakes (Noah, Nov 30): once the bracket is drawn `s59_stakes` shows the playoffs: odds of Advanced, Season Finals and the
   title, series wins each takes through the upper and the lower bracket, win / lose this series, the finish split, prizes kept
   (`scripts/esea_playoffs.mjs` -> `bracket.odds.po` in data/esea.json; `--test` in the build gate).

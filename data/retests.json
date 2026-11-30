@@ -2589,6 +2589,38 @@
    "ar": "games",
    "how": "hand",
    "est": 1
+  },
+  {
+   "key": "esea_official_grade",
+   "t": "1NT preview: the official-only elo grade as a win chance input",
+   "was": "Nov 30: the pug-based grade left the win chance (FACEIT elo alone 0.6075 against 0.6068 with it on the forward log, t 0.46, 111 matches). The official-only grade could not be tested: the archive holds no rolling form and the league pricer holds official grades only for 1NT and its next opponent",
+   "gate": "logged before each match for 300 lines, then added beside FACEIT elo and RWA: forward-log loss lower at t by day <= -2",
+   "run_hint": "add the official grade of both fives to the league log's `in`, then python3 scripts/research/esea_game_nov30/test_d.py",
+   "kind": "deferred",
+   "due": "2027-03-01",
+   "trigger": "official grades for every Main team in the rankings pull",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "games",
+   "how": "hand",
+   "est": 1
+  },
+  {
+   "key": "esea_official_maps",
+   "t": "1NT map chance: league-only map splits in place of lifetime FACEIT splits",
+   "was": "Nov 30: neutral as registered (league only against lifetime on the map played: log loss 0.5995 to 0.6005, t 0.82; Main t -0.44), and neither column beat no map term at all (lifetime t -0.44, league only t 0.37). The league-only coefficient on seasons 58-59 is 0.105, which leaves the veto tool nearly flat, so the switch waits on Noah's call. `leagueMapDevs` in scripts/esea_five.mjs is ready",
+   "gate": "prereg.md D1: league-only not worse than lifetime at t by day >= 1; to carry weight, a map column must beat the base at t <= -2",
+   "run_hint": "python3 scripts/research/esea_game_nov30/test_d.py",
+   "kind": "retest",
+   "due": "2027-04-15",
+   "trigger": "season 60 in the archive; this season's map names in the rounds cache",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "games",
+   "how": "hand",
+   "est": 1
   }
  ]
 }
