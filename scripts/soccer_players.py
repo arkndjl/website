@@ -188,6 +188,19 @@ def opp_adjust(parsed, K=OPP_K):
             r[out] = v - r['min'] * ((V - v1) - mu * n) / (n + K)
 
 
+def side_team(mt, r):
+    """(his club, the opponent) for a parsed row: the roster's own team id when it is one of the two clubs, else the side.
+    A few matches list home and away the other way round in the league file (PSG v Rennes, Nov 2026), which put each
+    side's players on the other club (two rows a player, a bad weekly base)"""
+    h, a = mt['hid'], mt['aid']
+    tm = str(r.get('team') or '')
+    if tm == str(a):
+        return a, h
+    if tm == str(h):
+        return h, a
+    return (h, a) if r['side'] == 'h' else (a, h)
+
+
 def build_rows(S0, S1, before=None):
     """player-season rows: (league, season, team title) -> player totals (before: only matches kicked off before this
     'YYYY-MM-DD', for an in-season snapshot)"""
@@ -211,9 +224,9 @@ def build_rows(S0, S1, before=None):
                 nm += 1
                 pens = penalties(m)
                 for r in parse_match(m, lg, S, mt['id']):
-                    r['mid'] = mt['id']; r['opp'] = mt['aid'] if r['side'] == 'h' else mt['hid']
+                    r['mid'] = mt['id']
                     r['np'] = r['x'] - pens.get(r['p'], 0.0); r['_pen'] = pens.get(r['p'], 0.0)
-                    r['_tid'] = mt['hid'] if r['side'] == 'h' else mt['aid']
+                    r['_tid'], r['opp'] = side_team(mt, r)
                     parsed.append(r)
             opp_adjust(parsed)
             for r in parsed:
