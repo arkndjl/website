@@ -81,8 +81,8 @@
 .of-sv-0{grid-column:1/-1;padding:2rem 0;text-align:center;color:#5d5378}
 @media (max-width:760px){.of-sv{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.of-sv-f{flex-wrap:wrap;gap:4px 6px;font-size:10px}.of-sv-f b{font-size:13px}}
 .ac:not(.is-sr)>.of-sr{display:none}
-/* ratings are private (Noah, Nov 29): the RATINGS tab, vote counts and piece stars show only with his rating key (is-priv) */
-.ac:not(.is-priv) .ac-tb [data-t="stars"],.ac:not(.is-priv) .of-tl,.ac:not(.is-priv) .of-st,.ac:not(.is-priv)>.of-sr{display:none!important}
+/* ratings are private (Noah, Nov 29): the RATINGS tab, the check / X buttons, vote counts and piece stars show only with his rating key (is-priv) */
+.ac:not(.is-priv) .ac-tb [data-t="stars"],.ac:not(.is-priv) .of-tl,.ac:not(.is-priv) .of-rate,.ac:not(.is-priv) .of-st,.ac:not(.is-priv)>.of-sr{display:none!important}
 /* STARS: every piece ranked by its piece stars (adjusted plus-minus, scripts/outfits_fit.py piece_stars); every column sorts */
 .of-sr{background:#000;border:1px solid var(--ac-line);box-shadow:5px 5px 0 #000;color:#e8e6f4;-webkit-font-smoothing:none}
 .of-sr-w{overflow-x:auto;max-height:78vh;overflow-y:auto}
