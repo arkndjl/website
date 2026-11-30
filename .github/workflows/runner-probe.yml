@@ -16,6 +16,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'push'
+        with: {sparse-checkout: scripts/gh_runner_allow.py}
+      - name: Sync (branch test only)
+        if: github.event_name == 'push'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/gh_runner_allow.py
+          python3 -c "
+          import ipaddress,json,urllib.request,sys
+          sys.path.insert(0,'scripts'); import gh_runner_allow as g
+          ip=ipaddress.ip_address(urllib.request.urlopen('https://api.ipify.org',timeout=10).read().decode())
+          a=g.collapse(g.github_actions_ranges()); print('runner',ip,'in actions list:',any(ip in ipaddress.ip_network(x) for x in a), len(a),'items')"
       - name: One request, no retry
         env:
           P: ${{ inputs.path || '/data/teams/nfl.json' }}
