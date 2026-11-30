@@ -201,6 +201,38 @@ def side_team(mt, r):
     return (h, a) if r['side'] == 'h' else (a, h)
 
 
+def unswap(matches):
+    """one league-season's parsed matches (a list of row lists): a match whose players mostly play for the other club in
+    every other match had its two clubs filed the wrong way round (PSG v Rennes, 2026-27: Hakimi, Marquinhos, Doue and the
+    rest on Rennes for 90 minutes, Rennes' side on PSG). The club and the opponent are switched for that match; the
+    on-pitch numbers stay as they are, since the two sides' rosters and shots agree with each other"""
+    cnt = defaultdict(Counter)
+    for rows in matches:
+        for r in rows:
+            cnt[r['p']][r['_tid']] += 1
+    fixed = 0
+    for rows in matches:
+        clubs = {r['_tid'] for r in rows}
+        if len(clubs) != 2:
+            continue
+        own = other = 0
+        for r in rows:
+            c = cnt[r['p']].copy(); c[r['_tid']] -= 1
+            c = +c
+            if not c:
+                continue
+            top = c.most_common(1)[0][0]
+            if top == r['_tid']:
+                own += 1
+            elif top == r['opp']:
+                other += 1
+        if other >= 6 and other > 3 * own:
+            for r in rows:
+                r['_tid'], r['opp'] = r['opp'], r['_tid']
+            fixed += 1
+    return fixed
+
+
 def build_rows(S0, S1, before=None):
     """player-season rows: (league, season, team title) -> player totals (before: only matches kicked off before this
     'YYYY-MM-DD', for an in-season snapshot)"""
@@ -223,11 +255,15 @@ def build_rows(S0, S1, before=None):
                     continue
                 nm += 1
                 pens = penalties(m)
+                rows_m = []
                 for r in parse_match(m, lg, S, mt['id']):
                     r['mid'] = mt['id']
                     r['np'] = r['x'] - pens.get(r['p'], 0.0); r['_pen'] = pens.get(r['p'], 0.0)
                     r['_tid'], r['opp'] = side_team(mt, r)
-                    parsed.append(r)
+                    rows_m.append(r)
+                parsed.append(rows_m)
+            unswap(parsed)
+            parsed = [r for rows_m in parsed for r in rows_m]
             opp_adjust(parsed)
             for r in parsed:
                     tid = r['_tid']
