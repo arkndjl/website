@@ -188,6 +188,10 @@
   (`plusOf()`, the same formulas as `plus()` in fetch_esea.mjs on `plusBase.B`; keep the two equal), chips (ace, 4K, 3K, opening
   duels, clutches, team MVPs, best game), RWA by game against the baseline, the day by map. Descriptive, no gate.
   `node scripts/lz_daily.mjs --test` after a change.
+- League and PUGs apart (Noah, Nov 30): never one record for the day. Each league series is one result with the ESEA mark
+  (`static/img/1nt/esea-mark.svg`, the league's own logo in its green #0E9648; `partials/esea/lgmark.html`, chips `esea/lzrec.html`), the PUG record
+  beside it ("W 2-1" and "pugs 0-1"); `lg` / `pug` on each day hold each kind's line against his games of that kind before. The table and
+  the card group league maps and PUGs under their own lines, and league columns on the RWA chart are tinted with the mark under them.
 - Page: `esea part="daily"` in layouts/shortcodes/esea.html (`lzd__` styles). GFX: `buildDaily` in gfx.js (mode `lz-daily`, 4:5),
   drawn from the day's own JSON on the button. A new stat = a field in lz_daily.mjs, a cell on the page and on the card.
 

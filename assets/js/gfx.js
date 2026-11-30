@@ -3567,22 +3567,33 @@
       g.fillStyle = C.dark; g.fillText(m, cx - tw(m) / 2, cy); return w;
     }
     var fcSym = document.getElementById('px-faceit10'), fc = fcSym ? await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">' + fcSym.innerHTML + '</svg>')) : null;
+    var lgMark = await loadImg('{{ "img/1nt/esea-mark.svg" | relURL }}'), LG = '#0E9648';   // the ESEA mark, for league matches
     var x = F.x, y = F.y, w = F.w;
 
-    // header: date, games and rounds; record; FACEIT elo and the day's change
+    // header: date; league result (each series one result, with the ESEA mark) and the PUG record apart; FACEIT elo and its change
     var hh = 272; well(g, x, y, w, hh);
-    f(128); left(String(o.label || d.day).toUpperCase(), x + 36, y + 104, C.white);
-    f(48); left(d.n + (d.n === 1 ? ' GAME' : ' GAMES') + ' · ' + d.rounds + ' ROUNDS' + (d.lw + d.ll ? ' · ESEA ' + d.lw + '-' + d.ll : ''), x + 36, y + 212, C.lilac);
-    var ex = x + w - 36;
+    f(112); left(String(o.label || d.day).toUpperCase(), x + 36, y + 100, C.white);
+    f(48); left(d.n + (d.n === 1 ? ' GAME' : ' GAMES') + ' · ' + d.rounds + ' ROUNDS', x + 36, y + 212, C.lilac);
+    var ex = x + w - 36, BG = 76;
     if (d.elo) {
-      f(96); var et = d.elo.to.toLocaleString('en-US'), ew = tw(et); f(64); var dt = sg(d.elo.d, 0), dw = tw(dt);
-      f(64); right(dt, ex, y + 104, tone(d.elo.d)); f(96); right(et, ex - dw - 24, y + 100, C.white);
-      if (fc) g.drawImage(fc, ex - dw - 24 - ew - 24 - 96, y + 100 - 48, 96, 96);
-      f(48); right('FACEIT ELO', ex, y + 212, C.lilac);
-      ex -= dw + 24 + ew + 24 + 96 + 72;
+      f(96); var et = d.elo.to.toLocaleString('en-US'), ew = tw(et);
+      right(et, ex, y + 100, C.white); if (fc) g.drawImage(fc, ex - ew - 24 - 96, y + 100 - 48, 96, 96);
+      f(48); var dt = sg(d.elo.d, 0); right(dt, ex, y + 212, tone(d.elo.d)); right('FACEIT', ex - tw(dt) - 20, y + 212, C.lilac);
+      ex -= ew + 24 + 96 + BG;
     }
-    f(160); var rec = d.w + '-' + d.l; right(rec, ex, y + 112, d.w > d.l ? C.teal : d.w < d.l ? C.down : C.white);
-    f(48); right('RECORD', ex, y + 212, C.lilac);
+    if (d.pug) {
+      f(112); var pr = d.pug.w + '-' + d.pug.l, pw0 = tw(pr); right(pr, ex, y + 100, d.pug.w > d.pug.l ? C.teal : d.pug.w < d.pug.l ? C.down : C.white);
+      f(48); right('PUGS', ex, y + 212, C.lilac); ex -= Math.max(pw0, tw('PUGS')) + BG;
+    }
+    if (d.lg && d.lg.series && d.lg.series.length) {
+      var sr = d.lg.series, one = sr.length === 1, lt = one ? (sr[0].win ? 'W ' : 'L ') + sr[0].score : sr.map(function (q) { return q.win ? 'W' : 'L'; }).join(' ');
+      f(112); var lw0 = tw(lt), MK = 104, room = ex - (x + 36 + 600), bwid = MK + 24 + lw0;
+      right(lt, ex, y + 100, one ? (sr[0].win ? C.teal : C.down) : C.white);
+      if (!one) { var px2 = ex - lw0; sr.forEach(function (q) { var ch = q.win ? 'W' : 'L'; left(ch, px2, y + 100, q.win ? C.teal : C.down); px2 += tw(ch + ' '); }); }
+      if (lgMark) g.drawImage(lgMark, ex - lw0 - 24 - MK, y + 100 - MK / 2, MK, MK);
+      f(48); var ll = one ? 'LEAGUE' + (sr[0].opp ? ' VS ' + String(sr[0].opp).toUpperCase() : '') : 'LEAGUE · ' + sr.length + ' SERIES'; ll = fit(g, ll, Math.max(bwid, Math.min(room, 620)));
+      right(ll, ex, y + 212, C.lilac);
+    }
     y += hh + GAP;
 
     // six numbers, each over its gap to the games before the day
@@ -3621,10 +3632,11 @@
       y += ch + GAP;
     }
 
+    var SRC = { faceit: 'FACEIT', premier: 'PREMIER', comp: 'COMP', esea: 'ESEA' };
     // heights: the table takes what its rows need, the chart the rest
-    var n = d.games.length, rowsN = n + 2 + (b ? 1 : 0), hasPlus = !!d.plus, plusH = hasPlus ? 136 : 0, botH = 408;
+    var n = d.games.length, rowsN = n + 2 + (b ? 1 : 0) + (d.lg ? 1 : 0) + (d.pug ? 1 : 0), hasPlus = !!d.plus, plusH = hasPlus ? 136 : 0, botH = 408;
     var rest = F.y + F.h - y - botH - GAP - (hasPlus ? plusH + GAP : 0);
-    var rowH = Math.min(92, Math.floor((rest - 360 - GAP) / rowsN)), tabH = rowH * rowsN + 8, chH = rest - tabH - GAP;
+    var rowH = Math.min(92, Math.floor((rest - 540 - GAP) / rowsN)), tabH = rowH * rowsN + 8, chH = rest - tabH - GAP;
     if (chH > 620) { rowH = Math.min(104, Math.floor((rest - 620 - GAP) / rowsN)); tabH = rowH * rowsN + 8; chH = rest - tabH - GAP; }
 
     // RWA by game, in order, against the baseline
@@ -3635,7 +3647,9 @@
     var labH = 176, px0 = x + 32, pw = w - 64, py0 = y + 100 + 56, ph = chH - 100 - 56 - labH - 56, zy = py0 + ph / 2, cw2 = pw / n, bw = Math.min(220, cw2 * 0.5);
     d.games.forEach(function (q, i) {
       var cx = px0 + cw2 * (i + 0.5);
-      if (i % 2 === 0) { g.fillStyle = 'rgba(36,26,58,0.35)'; g.fillRect(px0 + cw2 * i, y + 96, cw2, chH - 96 - 8); }
+      var isLg = q.src === 'esea';
+      g.fillStyle = isLg ? 'rgba(91,70,194,0.38)' : 'rgba(36,26,58,0.35)'; g.fillRect(px0 + cw2 * i + 6, y + 96, cw2 - 12, chH - 96 - 8);
+      if (isLg) { g.fillStyle = LG; g.fillRect(px0 + cw2 * i + 6, y + chH - 14, cw2 - 12, 6); }
       if (q.rwa != null) {
         var bh = Math.max(4, Math.abs(q.rwa) / M * (ph / 2)); g.fillStyle = q.rwa >= 0 ? C.teal : C.down; g.fillRect(cx - bw / 2, q.rwa >= 0 ? zy - bh : zy, bw, bh);
         f(48); mid(sg(q.rwa, 1), cx, q.rwa >= 0 ? zy - bh - 34 : zy + bh + 34, C.white);
@@ -3643,7 +3657,9 @@
       var ly = y + chH - labH;
       mapChip(q.map, cx, ly + 10, n > 6 ? 32 : 48);
       f(n > 6 ? 32 : 48); var sc = (q.win ? 'W ' : 'L ') + q.score; mid(sc, cx, ly + 78, q.win ? C.teal : C.down);
-      if (q.src === 'esea' || q.mvp) { f(32); mid((q.src === 'esea' ? 'ESEA' : '') + (q.src === 'esea' && q.mvp ? ' · ' : '') + (q.mvp ? 'MVP' : ''), cx, ly + 130, C.lilac); }
+      f(32); var st = (isLg ? 'LEAGUE' : SRC[q.src]) + (q.mvp ? ' · MVP' : ''), sw0 = tw(st), mk0 = isLg && lgMark ? 40 : 0;
+      if (mk0) g.drawImage(lgMark, cx - (sw0 + mk0 + 10) / 2, ly + 130 - 20, 40, 40);
+      left(st, cx - (sw0 + mk0 + (mk0 ? 10 : 0)) / 2 + mk0 + (mk0 ? 10 : 0), ly + 132, isLg ? C.teal : C.lilac);
     });
     g.fillStyle = C.lilac; g.fillRect(px0, zy - 2, pw, 4);
     if (b && b.rwa != null) { var by = zy - b.rwa / M * (ph / 2); g.fillStyle = '#c8a2ff'; for (var dx = 0; dx < pw; dx += 32) g.fillRect(px0 + dx, by - 3, 20, 6); }
@@ -3666,25 +3682,34 @@
     // every game's line, the day's line and the baseline
     well(g, x, y, w, tabH);
     var size = rowH >= 80 ? 48 : 32; f(size);
-    var COLS = [['GAME', 356, 'l'], ['MAP', 196, 'l'], ['W/L', 190, 'l'], ['K', 116], ['D', 116], ['A', 96], ['ADR', 141], ['HS%', 98], ['KPR', 112], ['3K+', 104], ['OPEN', 140], ['CL', 72], ['RTG', 112], ['RWA', 112]];   // widths by the widest value at 48 px
+    var COLS = [['GAME', 384, 'l'], ['MAP', 196, 'l'], ['W/L', 190, 'l'], ['K', 116], ['D', 116], ['A', 96], ['ADR', 141], ['HS%', 98], ['KPR', 112], ['3K+', 104], ['OPEN', 140], ['CL', 72], ['RTG', 112], ['RWA', 112]];   // widths by the widest value at 48 px
     var tx0 = x + 20, tW = w - 40, sumw = COLS.reduce(function (s, c) { return s + c[1]; }, 0), ty = y + 4;
-    function row(cells, cols, bold, bg) {
+    function row(cells, cols, bold, bg, opt) {
+      opt = opt || {};
       if (bg) { g.fillStyle = bg; g.fillRect(x + 4, ty, w - 8, rowH); }
+      if (opt.edge) { g.fillStyle = opt.edge; g.fillRect(x + 4, ty, 8, rowH); }
       var cx = tx0;
-      COLS.forEach(function (c, i) { var cw = tW * c[1] / sumw, t = cells[i]; if (t != null && t !== '') { f(size); t = fit(g, String(t), cw - 12); if (c[2] === 'l') left(t, cx + 8, ty + rowH / 2, cols[i] || C.white); else right(t, cx + cw - 8, ty + rowH / 2, cols[i] || C.white); } cx += cw; });
+      COLS.forEach(function (c, i) { var cw = tW * c[1] / sumw, t = cells[i]; if (t != null && t !== '') { f(size); t = fit(g, String(t), cw - 12); var mk = !i && opt.mark && lgMark ? Math.round(size * 1.1) : 0; if (mk) g.drawImage(lgMark, cx + 8, ty + (rowH - mk) / 2, mk, mk); if (c[2] === 'l') left(t, cx + 8 + (mk ? mk + 14 : 0), ty + rowH / 2, cols[i] || C.white); else right(t, cx + cw - 8, ty + rowH / 2, cols[i] || C.white); } cx += cw; });
       ty += rowH;
     }
     row(COLS.map(function (c) { return c[0]; }), COLS.map(function () { return C.lilac; }), false, C.face);
     g.fillStyle = C.teal; g.fillRect(x + 4, ty - 4, w - 8, 4);
-    var SRC = { faceit: 'FACEIT', premier: 'PREMIER', comp: 'COMP', esea: 'ESEA' };
-    d.games.forEach(function (q, i) {
-      var mk = (q.k3 || 0) + (q.k4 || 0) + (q.k5 || 0);
-      row([q.time.replace(/\s/g, '') + ' ' + SRC[q.src], q.map, (q.win ? 'W ' : 'L ') + q.score, q.k, q.d, q.a, q.adr != null ? Number(q.adr).toFixed(1) : '—', q.hs != null ? q.hs : '—', q.kpr != null ? Number(q.kpr).toFixed(2) : '—', mk, q.ow != null ? q.ow + '-' + q.ol : '—', q.cl != null ? q.cl : '—', q.rating != null ? Number(q.rating).toFixed(2) : '—', sg(q.rwa, 1)],
-        [q.src === 'esea' ? C.teal : C.lilac, C.white, q.win ? C.teal : C.down, , , , , , , , q.ow != null ? (q.ow > q.ol ? C.teal : q.ow < q.ol ? C.down : C.white) : C.white, , , tone(q.rwa)], false, i % 2 ? 'rgba(36,26,58,0.35)' : null);
+    function num(v, dp) { return v != null ? Number(v).toFixed(dp) : '—'; }
+    [['lg', d.lg], ['pug', d.pug]].forEach(function (G) {
+      var P = G[1], isL = G[0] === 'lg'; if (!P) return;
+      var pa = P.avg || {}, sr = P.series || [], res = isL ? sr.map(function (q) { return (q.win ? 'W' : 'L') + (sr.length === 1 ? ' ' + q.score : ''); }).join(' ') : P.w + '-' + P.l;
+      var win = isL ? (sr.length === 1 ? (sr[0].win ? 1 : -1) : 0) : P.w - P.l;
+      row([(isL ? 'LEAGUE ' : 'PUGS ') + res, '', isL && sr.length === 1 && sr[0].bo > 1 ? '' : '', pa.k, pa.d, pa.a, num(pa.adr, 1), pa.hs != null ? pa.hs : '—', num(pa.kpr, 2), '', '', '', num(pa.rating, 2), sg(pa.rwa, 1)],
+        [win > 0 ? C.teal : win < 0 ? C.down : C.white, , , , , , , , , , , , , tone(pa.rwa)], false, 'rgba(91,70,194,0.45)', { mark: isL, edge: isL ? LG : C.lilac });
+      d.games.filter(function (q) { return (q.src === 'esea') === isL; }).forEach(function (q, i) {
+        var mk = (q.k3 || 0) + (q.k4 || 0) + (q.k5 || 0);
+        row([isL ? (q.opp ? String(q.opp).toUpperCase() : 'ESEA') : q.time.replace(/\s/g, '') + ' ' + SRC[q.src], q.map, (q.win ? 'W ' : 'L ') + q.score, q.k, q.d, q.a, num(q.adr, 1), q.hs != null ? q.hs : '—', num(q.kpr, 2), mk, q.ow != null ? q.ow + '-' + q.ol : '—', q.cl != null ? q.cl : '—', num(q.rating, 2), sg(q.rwa, 1)],
+          [C.lilac, C.white, q.win ? C.teal : C.down, , , , , , , , q.ow != null ? (q.ow > q.ol ? C.teal : q.ow < q.ol ? C.down : C.white) : C.white, , , tone(q.rwa)], false, i % 2 ? 'rgba(36,26,58,0.35)' : null, { edge: isL ? LG : null });
+      });
     });
     g.fillStyle = C.lilac; g.fillRect(x + 4, ty - 2, w - 8, 4);
-    row(['DAY', '', d.w + '-' + d.l, a.k, a.d, a.a, a.adr != null ? Number(a.adr).toFixed(1) : '—', a.hs != null ? a.hs : '—', a.kpr != null ? Number(a.kpr).toFixed(2) : '—', (hl.k3 || 0) + (hl.k4 || 0) + (hl.k5 || 0), hl.ow != null ? hl.ow + '-' + hl.ol : '—', hl.cl != null ? hl.cl : '—', a.rating != null ? Number(a.rating).toFixed(2) : '—', sg(a.rwa, 1)],
-      [C.white, C.white, d.w > d.l ? C.teal : d.w < d.l ? C.down : C.white, , , , , , , , , , , tone(a.rwa)]);
+    row(['DAY', '', '', a.k, a.d, a.a, a.adr != null ? Number(a.adr).toFixed(1) : '—', a.hs != null ? a.hs : '—', a.kpr != null ? Number(a.kpr).toFixed(2) : '—', (hl.k3 || 0) + (hl.k4 || 0) + (hl.k5 || 0), hl.ow != null ? hl.ow + '-' + hl.ol : '—', hl.cl != null ? hl.cl : '—', a.rating != null ? Number(a.rating).toFixed(2) : '—', sg(a.rwa, 1)],
+      [C.white, C.white, C.white, , , , , , , , , , , tone(a.rwa)]);
     if (b) { var LV = '#c8a2ff'; row(['L' + b.n + ' BEFORE', '', '', b.k, b.d, b.a, b.adr != null ? Number(b.adr).toFixed(1) : '—', b.hs != null ? b.hs : '—', b.kpr != null ? Number(b.kpr).toFixed(2) : '—', '', '', '', b.rating != null ? Number(b.rating).toFixed(2) : '—', sg(b.rwa, 1)], COLS.map(function () { return LV; })); }
     y += tabH + GAP;
 
