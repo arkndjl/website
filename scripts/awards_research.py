@@ -18,6 +18,10 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'data', 'awards_fit.json')
 L2 = 1.0
 PREV = {}
+# races kept up on Noah's call when the voter model misses the gate (the test is still written as it came out, 'gate': False).
+# NBA DPOY, Nov 30 2026: D-XPM took a minutes term, D-XPM alone got better at the winner and the model's gain fell from .72
+# (t 2.33) to .44 (t 1.45); retest awards_dpoy_after_dxpm in data/retests.json
+CALL = {('nba', 'dpoy'): 'Noah, Nov 30 2026'}
 
 
 def t_sf(t, df):
@@ -95,6 +99,9 @@ def run_sport(sport, build):
     ok = holm(ps)
     for r, k in zip(res, ok):
         r['test']['pass'] = bool(k and r['test']['gain'] > 0 and r['test']['wins'] * 2 > r['test']['model']['n'])
+        c = CALL.get((sport, r['award']))
+        if c and not r['test']['pass'] and r['test']['gain'] > 0:      # published on Noah's call though it missed the gate
+            r['test'].update({'pass': True, 'gate': False, 'call': c})
         t = r['test']
         print(f"{sport} {r['label']:8s} held-out log P(winner) {t['model']['ll']:.3f} vs null {t['null']['ll']:.3f} "
               f"gain {t['gain']:+.3f} t {t['t']} p {t['p']} wins {t['wins']}/{t['model']['n']} "
