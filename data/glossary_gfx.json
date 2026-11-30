@@ -9378,7 +9378,7 @@
    "tiles": [
     [
      "price rows",
-     "118,290",
+     "118,418",
      "a game a snapshot"
     ],
     [
@@ -9388,7 +9388,7 @@
     ],
     [
      "Polymarket US",
-     "50%",
+     "51%",
      "of the rows"
     ]
    ]
@@ -9419,7 +9419,7 @@
      "CBB",
      "Polymarket US",
      "",
-     32941,
+     33017,
      "57% of its rows"
     ],
     [
@@ -9433,21 +9433,21 @@
      "CBB",
      "Novig",
      "",
-     23213,
+     23224,
      "40% of its rows"
     ],
     [
      "CFB",
      "Polymarket US",
      "",
-     15018,
+     15024,
      "39% of its rows"
     ],
     [
      "NBA",
      "Polymarket US",
      "",
-     5642,
+     5648,
      "55% of its rows"
     ],
     [
@@ -9461,7 +9461,7 @@
      "NFL",
      "Polymarket US",
      "",
-     5224,
+     5240,
      "48% of its rows"
     ],
     [
@@ -9482,7 +9482,7 @@
      "NHL",
      "Polymarket US",
      "",
-     876,
+     889,
      "99% of its rows"
     ]
    ],
@@ -9647,7 +9647,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Nov 30 2026 23:44 UTC",
+   "t": "every feed at the last build · Nov 30 2026 23:54 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -9661,7 +9661,7 @@
     ],
     [
      "median age",
-     "0.5 h",
+     "0.4 h",
      "since its stamp"
     ]
    ]
@@ -23533,7 +23533,7 @@
     ],
     [
      0.0,
-     209
+     210
     ],
     [
      0.05,
@@ -23541,11 +23541,11 @@
     ],
     [
      0.1,
-     53
+     54
     ],
     [
      0.15,
-     14
+     13
     ],
     [
      0.2,
@@ -39512,65 +39512,65 @@
  "Plus stats (CS2)": {
   "stands": "role indices · CS2",
   "ab": "Plus stats",
-  "what": "Seven indices of what a player does in a round on official maps, each against the Main players of the last three seasons.",
-  "use": "The 1NT player tables, the role matchups in the match preview, and the caster hub.",
+  "what": "Seven indices of what a player does in a round, each against every player in the same pool of maps.",
+  "use": "The 1NT and LAURSEN_111 player tables, and the role matchups in the 1NT match preview.",
   "f": [
-   "index = 100 + 10 × z of its parts against Main",
-   "most are shrunk toward average by 150 rounds"
+   "index = 100 + 10 × mean z of its parts",
+   "rates shrunk to the pool by 10 or 20 attempts"
   ],
   "test": {
-   "t": "first half of a player's league maps predicting his second half · Main",
+   "t": "the pool behind the averages, last 90 days of maps",
    "tiles": [
     [
      "players",
-     "968",
-     "Main, 200+ rounds a half"
+     "433",
+     "15+ maps"
     ],
     [
-     "confirmed on",
-     "1,471",
-     "Advanced + Intermediate"
+     "entry win",
+     "51.1%",
+     "opening duels"
     ],
     [
-     "changed",
-     "6 of 7",
-     "AWP+ kept"
+     "clutch win",
+     "29.1%",
+     "1v1 and 1v2"
     ]
    ],
-   "n": "433 Main players behind the averages · ESEA archive, no pugs"
+   "n": "48 AWPers in the pool · FACEIT box scores"
   },
   "viz": {
    "kind": "bars",
    "txt": 1,
-   "t": "held-out r, the old form to the new one",
+   "t": "what each index reads",
    "rows": [
     [
      "Entry+",
-     ".403 to .423 · t 2.69"
+     "opening duels won, round value"
     ],
     [
      "Duel+",
-     ".563 to .565 · t 2.03"
+     "later fights won, kills a round"
     ],
     [
      "Multi+",
-     ".589 to .609 · t 3.96"
+     "multi-kill rounds by size"
     ],
     [
      "Clutch+",
-     ".055 to .290 · t 6.77"
+     "1v1 and 1v2 won, round value"
     ],
     [
      "Util+",
-     ".722 to .773 · t 6.97"
+     "grenade damage, flashes"
     ],
     [
      "AWP+",
-     ".858 kept"
+     "sniper kills, sniper share"
     ],
     [
      "Surv+",
-     ".472 to .574 · t 6.41"
+     "deaths a round, turned over"
     ]
    ]
   },
@@ -39629,7 +39629,7 @@
    ],
    "dec": 0
   },
-  "foot": "official maps only · a new form ships at t >= 2 on Main and on Advanced + Intermediate",
+  "foot": "an index, with no held-out test behind it",
   "x": 1
  },
  "Map MVP / series MVP (1NT)": {
