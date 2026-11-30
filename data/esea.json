@@ -1,6 +1,6 @@
 {
  "season": 59,
- "asof": "2026-11-30T21:20:14.199Z",
+ "asof": "2026-11-30T22:13:37.426Z",
  "championship": {
   "id": "56565751-7595-4cf6-a320-2f1efe35dc24",
   "name": "S59 NA Main A - Regular Season",
@@ -83,8 +83,8 @@
   },
   "odds": {
    "title": 0,
-   "top4": 0.001,
-   "top2": 0.0001,
+   "top4": 0.0005,
+   "top2": 0,
    "path": [
     {
      "n": "UB6",
@@ -118,27 +118,21 @@
     },
     {
      "n": "LB49",
-     "p": 0.361,
+     "p": 0.36,
      "g": 2,
      "r": 5
     },
     {
      "n": "LB53",
-     "p": 0.179,
+     "p": 0.176,
      "g": 2,
      "r": 6
     },
     {
      "n": "LB57",
-     "p": 0.022,
+     "p": 0.021,
      "g": 2,
      "r": 7
-    },
-    {
-     "n": "LB59",
-     "p": 0.005,
-     "g": 2,
-     "r": 8
     }
    ]
   },
@@ -627,7 +621,7 @@
      "s": null,
      "bye": false,
      "rw": null,
-     "reach": 0.361,
+     "reach": 0.36,
      "p": null
     },
     {
@@ -650,7 +644,7 @@
      "s": null,
      "bye": false,
      "rw": null,
-     "reach": 0.179,
+     "reach": 0.176,
      "p": null
     },
     {
@@ -673,7 +667,7 @@
      "s": null,
      "bye": false,
      "rw": null,
-     "reach": 0.022,
+     "reach": 0.021,
      "p": null
     },
     {
@@ -701,7 +695,7 @@
       "top": 4,
       "place": 4
      },
-     "reach": 0.005,
+     "reach": null,
      "p": null
     },
     {
@@ -3271,7 +3265,7 @@
         "id": "1-49dc23a7-fe72-4fb7-9f9c-1436c7ec7008",
         "g": 2,
         "r": 2,
-        "at": 1796090400000,
+        "at": 1796094000000,
         "st": "SCHEDULED",
         "bo": 3,
         "a": {
@@ -4388,11 +4382,11 @@
    },
    {
     "range": "17-32",
-    "p": 70.4
+    "p": 69.8
    },
    {
     "range": "33-48",
-    "p": 29.6
+    "p": 30.2
    },
    {
     "range": "49+",
@@ -5112,186 +5106,6 @@
    "points": 27,
    "roster": [
     {
-     "id": "f0b0790c-849d-40e2-a061-f9c5a91565b1",
-     "nickname": "sum_ke",
-     "country": "mx",
-     "level": 10,
-     "elo": 2858,
-     "role": "lurker",
-     "mix": {
-      "awp": 20,
-      "entry": 6,
-      "support": 17,
-      "lurker": 39,
-      "rifler": 17
-     },
-     "roleMaps": 60,
-     "form": 1.05,
-     "formMaps": 60,
-     "plus": {
-      "entryPlus": 110,
-      "duelPlus": 98,
-      "multiPlus": 97,
-      "clutchPlus": 103,
-      "utilPlus": 99,
-      "awpPlus": 104,
-      "survPlus": 103,
-      "entryPct": 58
-     },
-     "rolePlus": 99,
-     "off": {
-      "maps": 8,
-      "ark": 1.01,
-      "kd": 0.98,
-      "kpr": 0.69,
-      "adr": 77.5,
-      "entryPM": 12,
-      "clutch": 4,
-      "multi": 7,
-      "udr": 4.2,
-      "fpr": 0.41,
-      "entryPlus": 121,
-      "duelPlus": 91,
-      "multiPlus": 86,
-      "clutchPlus": 107,
-      "utilPlus": 102,
-      "awpPlus": 120,
-      "survPlus": 104,
-      "entryPct": 67,
-      "grade": {
-       "exact": 3.82,
-       "stars": 4
-      },
-      "rolePlus": 103
-     },
-     "talent": {
-      "exact": 3.74,
-      "stars": 3.5
-     },
-     "apps": 91,
-     "share": 0.2
-    },
-    {
-     "id": "49dfbc24-dfed-4500-b89a-b3c3e52391a0",
-     "nickname": "Ichigo",
-     "country": "au",
-     "level": 10,
-     "elo": 2240,
-     "role": "support",
-     "mix": {
-      "awp": 0,
-      "entry": 3,
-      "support": 48,
-      "lurker": 24,
-      "rifler": 24
-     },
-     "roleMaps": 60,
-     "form": 1.02,
-     "formMaps": 60,
-     "plus": {
-      "entryPlus": 91,
-      "duelPlus": 98,
-      "multiPlus": 93,
-      "clutchPlus": 94,
-      "utilPlus": 105,
-      "awpPlus": 91,
-      "survPlus": 107,
-      "entryPct": 45
-     },
-     "rolePlus": 96,
-     "off": {
-      "maps": 11,
-      "ark": 0.95,
-      "kd": 0.81,
-      "kpr": 0.6,
-      "adr": 70.5,
-      "entryPM": -15,
-      "clutch": 4,
-      "multi": 9,
-      "udr": 5.6,
-      "fpr": 0.46,
-      "entryPlus": 77,
-      "duelPlus": 85,
-      "multiPlus": 88,
-      "clutchPlus": 103,
-      "utilPlus": 106,
-      "awpPlus": 90,
-      "survPlus": 93,
-      "entryPct": 36,
-      "grade": {
-       "exact": 2.56,
-       "stars": 2.5
-      },
-      "rolePlus": 97
-     },
-     "talent": {
-      "exact": 2.94,
-      "stars": 3
-     },
-     "apps": 77,
-     "share": 0.2
-    },
-    {
-     "id": "d17aba18-8fc5-48b7-a3c6-173aab8289fd",
-     "nickname": "-Tacho-",
-     "country": "mx",
-     "level": 10,
-     "elo": 2340,
-     "role": "AWPer",
-     "mix": {
-      "awp": 49,
-      "entry": 10,
-      "support": 5,
-      "lurker": 34,
-      "rifler": 2
-     },
-     "roleMaps": 60,
-     "form": 1.01,
-     "formMaps": 60,
-     "plus": {
-      "entryPlus": 103,
-      "duelPlus": 96,
-      "multiPlus": 95,
-      "clutchPlus": 98,
-      "utilPlus": 98,
-      "awpPlus": 121,
-      "survPlus": 110,
-      "entryPct": 53
-     },
-     "rolePlus": 109,
-     "off": {
-      "maps": 15,
-      "ark": 1.03,
-      "kd": 1.09,
-      "kpr": 0.72,
-      "adr": 74.4,
-      "entryPM": 5,
-      "clutch": 4,
-      "multi": 15,
-      "udr": 3.6,
-      "fpr": 0.32,
-      "entryPlus": 103,
-      "duelPlus": 101,
-      "multiPlus": 96,
-      "clutchPlus": 97,
-      "utilPlus": 97,
-      "awpPlus": 126,
-      "survPlus": 114,
-      "entryPct": 53,
-      "grade": {
-       "exact": 3.04,
-       "stars": 3
-      },
-      "rolePlus": 115
-     },
-     "talent": {
-      "exact": 2.99,
-      "stars": 3
-     },
-     "apps": 39,
-     "share": 0.063
-    },
-    {
      "id": "89bccdbd-a3ae-4de6-a6d5-a7b35aa4b47a",
      "nickname": "Don_therian",
      "country": "mx",
@@ -5350,6 +5164,161 @@
      },
      "apps": 86,
      "share": 0.189
+    },
+    {
+     "id": "943a6c34-ff41-4bdd-bdb3-55c144a09a2f",
+     "nickname": "-Mexii-",
+     "country": "mx",
+     "level": 10,
+     "elo": 2627,
+     "role": "lurker",
+     "mix": {
+      "awp": 0,
+      "entry": 6,
+      "support": 17,
+      "lurker": 54,
+      "rifler": 23
+     },
+     "roleMaps": 60,
+     "form": 1.08,
+     "formMaps": 60,
+     "plus": {
+      "entryPlus": 104,
+      "duelPlus": 103,
+      "multiPlus": 102,
+      "clutchPlus": 115,
+      "utilPlus": 93,
+      "awpPlus": 90,
+      "survPlus": 103,
+      "entryPct": 54
+     },
+     "rolePlus": 110,
+     "off": {
+      "maps": 12,
+      "ark": 1.02,
+      "kd": 1.02,
+      "kpr": 0.72,
+      "adr": 76.7,
+      "entryPM": 15,
+      "clutch": 5,
+      "multi": 11,
+      "udr": 2.4,
+      "fpr": 0.19,
+      "entryPlus": 118,
+      "duelPlus": 96,
+      "multiPlus": 98,
+      "clutchPlus": 105,
+      "utilPlus": 90,
+      "awpPlus": 90,
+      "survPlus": 104,
+      "entryPct": 64,
+      "grade": {
+       "exact": 3.42,
+       "stars": 3.5
+      },
+      "rolePlus": 101
+     },
+     "talent": {
+      "exact": 3.66,
+      "stars": 3.5
+     },
+     "apps": 57,
+     "share": 0.147
+    },
+    {
+     "id": "880f4b6c-8299-48ab-9c2a-99c9a9236829",
+     "nickname": "Znorux",
+     "country": "mx",
+     "level": 10,
+     "elo": 2553,
+     "role": "lurker",
+     "mix": {
+      "awp": 2,
+      "entry": 8,
+      "support": 28,
+      "lurker": 37,
+      "rifler": 25
+     },
+     "roleMaps": 60,
+     "form": 1.11,
+     "formMaps": 60,
+     "plus": {
+      "entryPlus": 104,
+      "duelPlus": 106,
+      "multiPlus": 106,
+      "clutchPlus": 100,
+      "utilPlus": 101,
+      "awpPlus": 95,
+      "survPlus": 101,
+      "entryPct": 54
+     },
+     "rolePlus": 96,
+     "off": {
+      "maps": 8,
+      "ark": 1.05,
+      "kd": 1.13,
+      "kpr": 0.77,
+      "adr": 77,
+      "entryPM": -4,
+      "clutch": 5,
+      "multi": 10,
+      "udr": 3.9,
+      "fpr": 0.3,
+      "entryPlus": 90,
+      "duelPlus": 107,
+      "multiPlus": 102,
+      "clutchPlus": 103,
+      "utilPlus": 97,
+      "awpPlus": 90,
+      "survPlus": 109,
+      "entryPct": 44,
+      "grade": {
+       "exact": 3.43,
+       "stars": 3.5
+      },
+      "rolePlus": 99
+     },
+     "talent": {
+      "exact": 3.74,
+      "stars": 3.5
+     },
+     "apps": 91,
+     "share": 0.2
+    },
+    {
+     "id": "0578ae8f-30e7-42ce-89fc-a4572841e572",
+     "nickname": "_De1v_",
+     "country": "mx",
+     "level": 10,
+     "elo": 2286,
+     "role": "rifler",
+     "mix": {
+      "awp": 0,
+      "entry": 21,
+      "support": 12,
+      "lurker": 21,
+      "rifler": 45
+     },
+     "roleMaps": 35,
+     "form": 1.05,
+     "formMaps": 35,
+     "plus": {
+      "entryPlus": 97,
+      "duelPlus": 100,
+      "multiPlus": 103,
+      "clutchPlus": 103,
+      "utilPlus": 97,
+      "awpPlus": 91,
+      "survPlus": 99,
+      "entryPct": 49
+     },
+     "rolePlus": 104,
+     "off": null,
+     "talent": {
+      "exact": 3.12,
+      "stars": 3
+     },
+     "apps": 0
     },
     {
      "id": "8bf46785-3f73-4346-84bc-8a030cbfd10d",
@@ -5446,92 +5415,117 @@
      "apps": 14
     },
     {
-     "id": "0578ae8f-30e7-42ce-89fc-a4572841e572",
-     "nickname": "_De1v_",
-     "country": "mx",
+     "id": "49dfbc24-dfed-4500-b89a-b3c3e52391a0",
+     "nickname": "Ichigo",
+     "country": "au",
      "level": 10,
-     "elo": 2286,
-     "role": "rifler",
+     "elo": 2240,
+     "role": "support",
      "mix": {
       "awp": 0,
-      "entry": 21,
-      "support": 12,
-      "lurker": 21,
-      "rifler": 45
-     },
-     "roleMaps": 35,
-     "form": 1.05,
-     "formMaps": 35,
-     "plus": {
-      "entryPlus": 97,
-      "duelPlus": 100,
-      "multiPlus": 103,
-      "clutchPlus": 103,
-      "utilPlus": 97,
-      "awpPlus": 91,
-      "survPlus": 99,
-      "entryPct": 49
-     },
-     "rolePlus": 104,
-     "off": null,
-     "talent": {
-      "exact": 3.12,
-      "stars": 3
-     },
-     "apps": 0
-    },
-    {
-     "id": "880f4b6c-8299-48ab-9c2a-99c9a9236829",
-     "nickname": "Znorux",
-     "country": "mx",
-     "level": 10,
-     "elo": 2553,
-     "role": "lurker",
-     "mix": {
-      "awp": 2,
-      "entry": 8,
-      "support": 28,
-      "lurker": 37,
-      "rifler": 25
+      "entry": 3,
+      "support": 48,
+      "lurker": 24,
+      "rifler": 24
      },
      "roleMaps": 60,
-     "form": 1.11,
+     "form": 1.02,
      "formMaps": 60,
      "plus": {
-      "entryPlus": 104,
-      "duelPlus": 106,
-      "multiPlus": 106,
-      "clutchPlus": 100,
-      "utilPlus": 101,
-      "awpPlus": 95,
-      "survPlus": 101,
-      "entryPct": 54
+      "entryPlus": 91,
+      "duelPlus": 98,
+      "multiPlus": 93,
+      "clutchPlus": 94,
+      "utilPlus": 105,
+      "awpPlus": 91,
+      "survPlus": 107,
+      "entryPct": 45
      },
      "rolePlus": 96,
      "off": {
-      "maps": 8,
-      "ark": 1.05,
-      "kd": 1.13,
-      "kpr": 0.77,
-      "adr": 77,
-      "entryPM": -4,
-      "clutch": 5,
-      "multi": 10,
-      "udr": 3.9,
-      "fpr": 0.3,
-      "entryPlus": 90,
-      "duelPlus": 107,
-      "multiPlus": 102,
+      "maps": 11,
+      "ark": 0.95,
+      "kd": 0.81,
+      "kpr": 0.6,
+      "adr": 70.5,
+      "entryPM": -15,
+      "clutch": 4,
+      "multi": 9,
+      "udr": 5.6,
+      "fpr": 0.46,
+      "entryPlus": 77,
+      "duelPlus": 85,
+      "multiPlus": 88,
       "clutchPlus": 103,
-      "utilPlus": 97,
+      "utilPlus": 106,
       "awpPlus": 90,
-      "survPlus": 109,
-      "entryPct": 44,
+      "survPlus": 93,
+      "entryPct": 36,
       "grade": {
-       "exact": 3.43,
-       "stars": 3.5
+       "exact": 2.56,
+       "stars": 2.5
       },
-      "rolePlus": 99
+      "rolePlus": 97
+     },
+     "talent": {
+      "exact": 2.94,
+      "stars": 3
+     },
+     "apps": 77,
+     "share": 0.2
+    },
+    {
+     "id": "f0b0790c-849d-40e2-a061-f9c5a91565b1",
+     "nickname": "sum_ke",
+     "country": "mx",
+     "level": 10,
+     "elo": 2858,
+     "role": "lurker",
+     "mix": {
+      "awp": 20,
+      "entry": 6,
+      "support": 17,
+      "lurker": 39,
+      "rifler": 17
+     },
+     "roleMaps": 60,
+     "form": 1.05,
+     "formMaps": 60,
+     "plus": {
+      "entryPlus": 110,
+      "duelPlus": 98,
+      "multiPlus": 97,
+      "clutchPlus": 103,
+      "utilPlus": 99,
+      "awpPlus": 104,
+      "survPlus": 103,
+      "entryPct": 58
+     },
+     "rolePlus": 99,
+     "off": {
+      "maps": 8,
+      "ark": 1.01,
+      "kd": 0.98,
+      "kpr": 0.69,
+      "adr": 77.5,
+      "entryPM": 12,
+      "clutch": 4,
+      "multi": 7,
+      "udr": 4.2,
+      "fpr": 0.41,
+      "entryPlus": 121,
+      "duelPlus": 91,
+      "multiPlus": 86,
+      "clutchPlus": 107,
+      "utilPlus": 102,
+      "awpPlus": 120,
+      "survPlus": 104,
+      "entryPct": 67,
+      "grade": {
+       "exact": 3.82,
+       "stars": 4
+      },
+      "rolePlus": 103
      },
      "talent": {
       "exact": 3.74,
@@ -5541,64 +5535,64 @@
      "share": 0.2
     },
     {
-     "id": "943a6c34-ff41-4bdd-bdb3-55c144a09a2f",
-     "nickname": "-Mexii-",
+     "id": "d17aba18-8fc5-48b7-a3c6-173aab8289fd",
+     "nickname": "-Tacho-",
      "country": "mx",
      "level": 10,
-     "elo": 2627,
-     "role": "lurker",
+     "elo": 2340,
+     "role": "AWPer",
      "mix": {
-      "awp": 0,
-      "entry": 6,
-      "support": 17,
-      "lurker": 54,
-      "rifler": 23
+      "awp": 49,
+      "entry": 10,
+      "support": 5,
+      "lurker": 34,
+      "rifler": 2
      },
      "roleMaps": 60,
-     "form": 1.08,
+     "form": 1.01,
      "formMaps": 60,
      "plus": {
-      "entryPlus": 104,
-      "duelPlus": 103,
-      "multiPlus": 102,
-      "clutchPlus": 115,
-      "utilPlus": 93,
-      "awpPlus": 90,
-      "survPlus": 103,
-      "entryPct": 54
-     },
-     "rolePlus": 110,
-     "off": {
-      "maps": 12,
-      "ark": 1.02,
-      "kd": 1.02,
-      "kpr": 0.72,
-      "adr": 76.7,
-      "entryPM": 15,
-      "clutch": 5,
-      "multi": 11,
-      "udr": 2.4,
-      "fpr": 0.19,
-      "entryPlus": 118,
+      "entryPlus": 103,
       "duelPlus": 96,
-      "multiPlus": 98,
-      "clutchPlus": 105,
-      "utilPlus": 90,
-      "awpPlus": 90,
-      "survPlus": 104,
-      "entryPct": 64,
+      "multiPlus": 95,
+      "clutchPlus": 98,
+      "utilPlus": 98,
+      "awpPlus": 121,
+      "survPlus": 110,
+      "entryPct": 53
+     },
+     "rolePlus": 109,
+     "off": {
+      "maps": 15,
+      "ark": 1.03,
+      "kd": 1.09,
+      "kpr": 0.72,
+      "adr": 74.4,
+      "entryPM": 5,
+      "clutch": 4,
+      "multi": 15,
+      "udr": 3.6,
+      "fpr": 0.32,
+      "entryPlus": 103,
+      "duelPlus": 101,
+      "multiPlus": 96,
+      "clutchPlus": 97,
+      "utilPlus": 97,
+      "awpPlus": 126,
+      "survPlus": 114,
+      "entryPct": 53,
       "grade": {
-       "exact": 3.42,
-       "stars": 3.5
+       "exact": 3.04,
+       "stars": 3
       },
-      "rolePlus": 101
+      "rolePlus": 115
      },
      "talent": {
-      "exact": 3.66,
-      "stars": 3.5
+      "exact": 2.99,
+      "stars": 3
      },
-     "apps": 57,
-     "share": 0.147
+     "apps": 39,
+     "share": 0.063
     }
    ],
    "elo": 2619,
@@ -6450,7 +6444,7 @@
   "lineupNote": null,
   "plan": [
    "opp official maps (90 days): mirage 9-4, ancient 3-3, cache 3-1, anubis 2-1.",
-   "AWP: mf_ (3★) vs -Tacho- (3★); edge 1NT: take long fights.",
+   "AWP: mf_ (3★) vs -effy- (2★); edge 1NT: take long fights.",
    "opp top elo: Znorux (3.5★, lurker, 1.11 ARK, last 60 maps); stack/util that position.",
    "opp entry: Don_therian; CT: play for the trade, no free opening kill.",
    "elo: 1NT five 3.16★ vs opp 3.50★ (Δ -0.34).",
@@ -7246,7 +7240,678 @@
   "bc2bca55-2eb0-485b-881b-10e60dcfeb4d": "us",
   "6518942d-1b6c-42c0-be40-88f176cb5f15": "tj",
   "6fd264cb-aca9-419d-8b71-6cb61dfa08a4": "kz",
-  "cde19f4d-db19-4824-8198-4dcce31f8d83": "kg"
+  "cde19f4d-db19-4824-8198-4dcce31f8d83": "kg",
+  "a9ae5629-e74f-4eb3-ac59-ff1da12074bd": "us",
+  "41971170-06b9-4532-b247-bbabfbb9ffb8": "us",
+  "5a1185e4-bf00-4f26-8897-9ad0cef62577": "us",
+  "40fd834f-51bd-447f-8874-b8e539fac409": "us",
+  "ff111d17-dbcc-4284-9320-1f965eac5c23": "us",
+  "2253bc2c-8587-4d52-b3f3-99026b5f6222": "us",
+  "4daf34d3-397f-4896-992b-88e057a14c1b": "us",
+  "7e00ac11-b5d0-4ce7-9c83-d29740203a93": "us",
+  "e1c3b1d0-43a5-4c11-a17f-e4e5e4ea47a8": "us",
+  "5f226170-97bf-4938-9fb9-2fcc9a726615": "us",
+  "87c9c569-ae98-4d54-ab65-48fa0450b93f": "us",
+  "f5ff5976-bc62-4b6c-a8d7-0145f97e6cad": "us",
+  "285c5a8e-b452-4a55-917d-58aad7ab98b6": "ca",
+  "3fe76004-0912-4f06-9ce3-0e0e6820ee56": "ca",
+  "3c54241c-d067-4f21-9a4d-67350ce1309b": "us",
+  "2056cc8a-2c41-45b8-8595-33527a995324": "us",
+  "17154ae6-6ddf-47e3-b652-ec54255b09b0": "us",
+  "2e9de2e3-f99c-481b-b418-c98f2219296c": "us",
+  "984eb43a-df6d-4381-836c-03239b510ffe": "ca",
+  "cc05d79f-cd41-4262-8c88-3a3f67f93efd": "us",
+  "b4739ac7-0d54-4310-bb66-7c56310570b6": "us",
+  "17241ea8-3933-4737-a08b-d7356bcc39bd": "lk",
+  "1de2c9e4-9b2e-40d1-921e-0956736486e5": "us",
+  "e10e672b-95ca-4882-88ef-c3615f23172c": "us",
+  "8277135d-4f3b-498a-a1e7-b598ecd44bc5": "us",
+  "61f29da8-ca6e-47a5-8c1d-26eabe70bd04": "us",
+  "870339ee-68a9-477d-97c3-2ffec565b80e": "us",
+  "0f2e0db7-39e8-4e0a-9c88-e1b7a8dfbb78": "vn",
+  "19554091-29a5-4439-8f1b-ca4ed855a94d": "us",
+  "755fcf56-d2e4-40ea-bf0c-9ab9a516380a": "us",
+  "836f5a09-1cc7-430a-9eff-5ce8853eb79a": "us",
+  "dc0909b6-2130-4b59-916b-7659678a8e8c": "us",
+  "4c20b011-aa6c-4714-bd20-846632b7e230": "de",
+  "dac919b3-0207-4d7c-ad9a-73c7aef53176": "us",
+  "136ac9dd-612f-495a-bd24-9318089db1f0": "us",
+  "dcbf76a8-c1e9-44b1-a15a-d2cbedc5dfa7": "us",
+  "ba6dd82b-c252-46be-83df-3ed4fa76f088": "us",
+  "6cae9693-8d89-4183-abe1-2d4cc13e9d88": "us",
+  "8545d909-904f-4841-afc2-2e27704c09c0": "us",
+  "8b21b059-4ea2-4d0f-9f5e-61210c1728c4": "us",
+  "a181dfad-4b65-4432-8cba-e07ade4d207f": "us",
+  "14ee47a2-b8dc-4f2c-8566-6f94a56b21cc": "us",
+  "6d88d2ac-7b06-4b1a-9e28-a0187be60ea6": "us",
+  "625925bc-76a1-41ba-9b3e-ca0182f4457e": "us",
+  "31eef309-ec0b-40d3-b8eb-1218a1f55ed2": "us",
+  "da253464-ebbb-411c-bc65-eec1ba19aa89": "vu",
+  "aeedd3ca-f216-4a6a-92a0-856609d59837": "us",
+  "244be7dd-8739-40f4-bdb5-a0f8b3abf38e": "us",
+  "e22a2c54-59e6-4fe4-9ad6-3b1f2a8b97ca": "se",
+  "84e33f84-2444-4036-9c77-49b766a21cdf": "us",
+  "11356161-7432-4366-bcc1-53079b7fdc48": "us",
+  "c8a05446-0277-4003-9a2b-ad7ae8c4d098": "us",
+  "8b2bd2a2-cc07-43b2-b345-b24d7b4ba822": "us",
+  "b3166dde-4247-48fa-ab21-ffa7633a2988": "us",
+  "92cd49b4-56c6-46a3-9b48-e9a12d3b89c4": "us",
+  "79380534-4eea-4452-a6e1-6867148e1642": "no",
+  "0164d715-4891-4f49-b071-b1fa3aa13dd0": "us",
+  "3be1edf2-fef1-47b1-bc5c-29ceedb58a08": "us",
+  "36172ae4-edad-453d-b33b-9219e6c3a04b": "us",
+  "09c4db2b-5306-4b65-9504-54cd51216252": "rs",
+  "d064c44f-b56d-4e18-bf8c-9c5fbd67fa90": "us",
+  "6c4bd750-905c-4bee-882e-15e0e5233859": "us",
+  "cfb0a73d-8e8e-4ac5-9565-df3d06d3246f": "us",
+  "2b334d18-d905-4f0d-b5e3-cefe029c2f89": "pe",
+  "0f1eb730-ae1a-4820-98b7-d84788bb78f0": "us",
+  "edd27f56-7644-4b84-ae29-b3f3951c92b0": "us",
+  "68beb157-0a62-4f74-b613-263e42d94edc": "us",
+  "8d1f7d03-f21e-4059-9332-fb6fdd2397b4": "us",
+  "41bac423-02b2-45f0-90e9-8e694074a748": "us",
+  "57cd8d2e-84c9-4430-ae28-bc57e7e719a2": "us",
+  "5034a15b-ae9a-4408-b3d1-9d627b06de9c": "us",
+  "70d7bbff-4fc1-4808-98d9-e0bdf5854195": "us",
+  "ae0159a1-035f-4bc8-be57-bedd103331d1": "us",
+  "ea30d6ea-1202-48fc-99ba-0153154ab278": "pr",
+  "42ab6dc0-edc0-462f-8414-9a0c83b3b61a": "us",
+  "47bad91c-f3e5-4943-9871-bd47118fc06a": "ca",
+  "46e2e9aa-db98-4bcf-a5df-9040b9dfacc3": "us",
+  "661dab71-e999-44cc-815f-2577faf17e6d": "us",
+  "faf52b84-d27d-4f93-8bc1-0c4ee4033efb": "kg",
+  "686230b5-a629-4eae-aa7b-8ca2fd23d195": "us",
+  "1ba93386-d985-4d78-bcaf-0b0c8718c243": "us",
+  "30aa65fb-6bb9-4acf-bf66-a4a2583e1844": "us",
+  "43120424-e174-4553-8c6c-2d894bfee5ee": "us",
+  "062b08ef-3174-4bed-8bc3-65372db2c643": "us",
+  "86685133-23ad-4a85-9e64-af315185bb2e": "us",
+  "3daca481-14b3-4729-af66-07773a4532ee": "vn",
+  "44a00086-a1ba-407d-9833-4a5d9a64585f": "us",
+  "05a20454-4ef7-44ca-b2a3-db77711b305a": "us",
+  "b197bd23-2913-45c2-aead-a77f3c964f5b": "us",
+  "53dbdbb0-0e6f-405b-b763-422d0c61b567": "us",
+  "1c92d6b8-9fb5-4073-9780-bfb07477b082": "us",
+  "e22ff1db-de6f-463a-b648-2ee45d856a84": "pr",
+  "b800dd7b-15a1-41e1-b067-7332ca57e85a": "us",
+  "a0203b92-7236-4862-88a9-cb1ef1babb4f": "us",
+  "7f7a66cc-551f-41b8-831f-0d110c402821": "us",
+  "c279a3ec-ab19-455a-9365-bc06629401e3": "us",
+  "076fe988-ff58-4036-8044-964828881dcf": "us",
+  "1de5d17c-3390-4c02-90ef-b091731c02d5": "us",
+  "28182dfb-e24a-437b-86e3-5651a1282bb4": "us",
+  "753406c2-375c-4982-ab71-16451c76664b": "us",
+  "d1e40d20-4b57-430c-af0b-d30a0ba2c7a2": "us",
+  "019f4f6e-168d-4a10-bafc-e56369cb9e38": "ca",
+  "4154f6a7-5a63-4575-8ade-6dea692839c3": "us",
+  "837030d6-c736-4757-8b25-d20d33b64816": "us",
+  "1e141a04-dd47-4d9d-91cb-04c14d931420": "us",
+  "4e1b1b7c-7054-46af-b62c-a51aa02fff4c": "us",
+  "366b185c-8f64-473f-a8a0-e65ecfd5d18d": "us",
+  "29a24819-f63d-4ae3-bfb5-d904732f7949": "kr",
+  "cae78ccd-e23f-46a0-9c0a-9d1417aca810": "ca",
+  "e2ef3642-efae-4765-971d-e35486d59248": "ie",
+  "949181ba-0881-4c53-a409-0f02fbc87a99": "us",
+  "25504624-d60f-4dc0-870f-03ca19b197b9": "us",
+  "4beb3659-e40f-4a15-aebd-887c6a662065": "ca",
+  "a2f73ee1-b300-431a-a6f7-1420f6b9b060": "us",
+  "4e2762da-99e1-4c12-abd4-92576156ee13": "us",
+  "ea7330d0-1c0b-4078-9d65-696eb7dd9b11": "ba",
+  "8e4ec82d-52c8-4739-9627-b075b02532c5": "us",
+  "58b86ae5-3d80-46ff-85c7-b54e8c443f55": "us",
+  "28d435b3-9b63-4454-948f-152ff8415737": "ca",
+  "d09f5258-6ff1-4a21-8b0d-62d0a2003651": "us",
+  "6b436961-7e56-43b9-af14-1f0bee58ff12": "ca",
+  "9c33068b-c082-439f-a997-99fd046fce04": "kr",
+  "57aa057f-6545-4bea-ad07-66cd4e59af65": "us",
+  "da2eee87-0e7f-4f92-938c-a55c779d87ff": "pl",
+  "06937782-9ccc-402d-aa12-7cbc600d9691": "us",
+  "b635b650-0a6c-45cd-8d8e-e16f2ff7eda0": "us",
+  "d1e0ad6f-0f6a-4a41-b2b3-7b71a3323bed": "us",
+  "12cc677e-4cf4-4dc1-9fb3-c21838329243": "hk",
+  "14a9c959-79b1-43ce-835f-e97e07861028": "us",
+  "d8b3dfab-6f11-4fec-8be4-4c0a5e383b16": "va",
+  "d3b17c3e-7854-4c00-8f4f-a94b06206764": "us",
+  "7881eee4-81ec-46e9-93fb-35d857fa8292": "us",
+  "dca11c78-71fe-4911-a720-619a97d0f63e": "us",
+  "5e1659e1-eb43-4b40-a75d-e3de49e10897": "us",
+  "555c296c-12a4-4216-a533-2d878f6e950a": "us",
+  "19b15713-f676-47a3-9611-5f08d8ae3c3a": "us",
+  "0d512bbe-ec2d-41eb-9eda-89120aa41548": "us",
+  "3525d187-fb11-4076-9a76-896e64dc7d1e": "us",
+  "236246f5-3fb6-4a40-97c0-3eba299f1f54": "us",
+  "eb32bb48-f682-4099-9677-ded559a6d1b7": "us",
+  "3fbe0c5d-450c-4624-b2a2-898f50009ada": "tw",
+  "c09c66ce-7374-44d1-9be0-49f24f46edf6": "us",
+  "861bb79c-f4f8-40a5-9e92-838b34271759": "ca",
+  "5441c421-1d7a-48ff-ae78-f54cefd62f27": "us",
+  "5c9c8352-93b3-4f1d-a0c4-0f39dff65485": "ca",
+  "cb4d03d8-ff2a-436c-b6a0-e17cee841785": "id",
+  "2acb0901-ff92-4f61-81a5-375aaaf4c46a": "us",
+  "0e98f346-3146-4c42-a630-21b4ed3e808e": "pg",
+  "cf3df369-e8f5-465b-bfe4-e965454402b4": "us",
+  "c25e5101-276e-4246-82f9-d5c9e1fa8c31": "us",
+  "33d14f4d-61a6-4a65-8de3-85727f747a58": "us",
+  "e25ae077-054d-414a-9b2e-c709ca6e1bed": "us",
+  "1b348367-df28-4921-896a-7d9e686d8bdb": "us",
+  "97511caa-d4f2-4b68-98d9-a2fe166ea7ac": "ca",
+  "0d578bfc-33a7-429d-ac7f-5b1857292492": "us",
+  "ed1c57f4-f096-405a-9ffb-92371e4fd72f": "us",
+  "b4716143-ba26-400f-b0ff-7d9fdf033dde": "us",
+  "f61a7896-9ee8-40bd-aeea-d002f5a97576": "ca",
+  "95085cf7-866d-44d2-bb60-5733dafed253": "us",
+  "a7cee8f3-083e-4912-9719-5f4725d11d8a": "us",
+  "73d00627-67f3-4227-979a-0cf78005ed1c": "us",
+  "6215f5df-a6dd-45e4-8c00-b962ce314d20": "ca",
+  "e1e15bdb-bd14-419a-a5bf-4cbffa16ec51": "us",
+  "dc8cb0af-a39f-4661-a0b8-cb1e8c8fbc55": "lb",
+  "39004cec-204b-4f1f-a374-ec05e72ac2ca": "us",
+  "865460fd-07cf-4217-ae75-a68810679987": "us",
+  "75ab656e-5336-4495-81cb-966a4799023a": "tw",
+  "f814fdea-fdab-4971-88a5-a5f0bb73ad1e": "us",
+  "d115e863-0b61-416d-b728-ecfa7ae79e8a": "us",
+  "33e3031d-4e83-4955-8ce2-4559ed4dc848": "us",
+  "48bcbb32-a806-4877-a7e8-9e219556fe72": "us",
+  "5a7b87d5-01e9-4916-9b91-82ca15d6b78c": "us",
+  "860fa219-2a87-46a2-8a84-52b0857c28a7": "us",
+  "74d295b7-565e-4c6b-97b3-c198bfbe428a": "us",
+  "48fb93f6-dea9-4afb-a59a-402a95e10301": "us",
+  "d96e38f1-270e-4c72-beee-97072fadd446": "ca",
+  "a3f9dd96-53ce-45ee-b718-b12a14013154": "us",
+  "2216c45b-8e65-4342-9abb-fcd174f6eb62": "us",
+  "d6243ed5-476e-4f54-b1c1-fe126cb1e850": "us",
+  "70799ad9-f650-4885-90b5-9f185e93fc26": "us",
+  "c04cfcf5-e92d-42b5-80a6-cfb9f4cbe6bd": "us",
+  "a4453185-20df-41f3-8c16-fede3ea65211": "us",
+  "8813de0f-ffef-4e54-909a-d03b2083d522": "ca",
+  "6592a37a-3c9a-496f-a7bb-21c39154ac59": "us",
+  "70037ada-dad8-499b-bbf6-30e1a6a9e2aa": "us",
+  "c9e8cdf2-cac3-4fe9-a513-bfaeb3dfb311": "us",
+  "11d4e88b-a9b3-4298-a64b-3018c9fd32cb": "us",
+  "fd74eea8-7188-407c-b20e-2647cfc29abd": "co",
+  "7bbcecba-dac7-4ef8-86be-74f6d8ed569a": "ca",
+  "ba049493-29dc-4e4f-a203-89e83abe5d5d": "ca",
+  "0e495bb0-46fd-40d6-adc3-275799bb681d": "us",
+  "4d99ab4c-13d3-48d0-ada2-7f0f3992a7c4": "mm",
+  "1d72d92e-925d-4475-bfab-261557481958": "us",
+  "b22deea8-bc4a-414c-9366-dde0ee20f511": "pk",
+  "e682257c-e2d5-406f-8a02-06922bbb03f3": "us",
+  "ad922347-1177-460d-a254-ba500c30a2df": "us",
+  "3f41788c-e000-4916-aebd-d8964e12daa9": "ca",
+  "f89b6392-d079-404d-89d4-ab302ce566ac": "us",
+  "f79d3dc0-ea4a-4489-93b2-b9b8c0363648": "us",
+  "6958a7db-045a-46db-9889-f52712d9f91b": "us",
+  "7f65fdc4-4726-4a01-a374-3fd7b07117af": "us",
+  "f3ab9b86-4df4-4782-89a7-7fd96afba0a9": "us",
+  "771178ec-ad3d-4b13-9ceb-b9051a810298": "us",
+  "7e2fa216-905e-42b6-bef9-e4163a15f2cc": "us",
+  "64c81e7f-d0a8-480c-99e9-3d42ebfdc357": "us",
+  "69f4d876-530c-4b27-a0c9-e363cdc043cb": "ca",
+  "2658a90d-226e-4c62-b029-2e6a7a62c1f1": "us",
+  "bfa7f9cd-ff04-4668-a154-bacde08a1ea0": "us",
+  "adbdb313-502d-4c86-a165-dddfa54408a0": "us",
+  "25e9e14d-73d5-4177-b417-ae3b7416d835": "us",
+  "e616163e-ab09-470e-b7d9-6cf1ddaec09f": "us",
+  "02a717d3-f04c-4161-80e7-7d24d87be7de": "lv",
+  "d89d8393-867a-4d6c-b507-ee63eb80cd23": "us",
+  "374a3589-26b1-46b4-a9f9-627c1c7c9215": "us",
+  "9a7c242a-0341-4167-ba4c-a4df67b0e3a4": "us",
+  "5d1223f6-293b-4c9d-839e-0cadb6fc01b5": "us",
+  "b3ac1554-0423-4da8-8d03-a76681e3cf75": "us",
+  "a859e914-f55b-469d-bc07-3ae99d96e1cf": "us",
+  "eabc3cd5-ec9d-40ed-89c1-8e80c5f97305": "bm",
+  "f66fce00-ef2e-4566-b602-2d695bec8777": "us",
+  "1fedab4f-a878-4505-919d-918286cd0aab": "us",
+  "c250c9f2-8d94-4509-99f3-48b899d45602": "ec",
+  "9e5cd3fe-2976-4e7b-9534-7ef125e8aa5c": "us",
+  "b763cac6-fa60-46aa-b02e-c6d405ca3bec": "us",
+  "ee191781-1394-4153-839f-4784d9b2f57c": "us",
+  "0463174f-14b0-4ce6-bcb0-23d3c4b73eef": "ca",
+  "c018ac65-44a0-4db2-88a1-cb526bde57fb": "ca",
+  "edba0b1b-66fb-42e2-8ece-7ce107968b8c": "ca",
+  "55459473-6d7c-410e-ad62-840dd4021a34": "us",
+  "71c3f1fe-5336-4ba3-b59d-18d46e6e2edb": "us",
+  "b3bc53bc-e3cb-4540-bf74-ded2b7ee203c": "us",
+  "e6fb9637-daad-4787-9aef-3757800ab799": "us",
+  "f027cc1e-2b43-419a-9070-9fa28c270c80": "us",
+  "fe89e4d7-9b5c-4461-a428-446b3a21c072": "us",
+  "6781af77-054e-4727-a7ed-329fa64debf3": "ca",
+  "1d22d4df-1685-4432-b90d-13e9e35cfe3d": "us",
+  "3d941bf2-c1a0-40d1-a831-7c61438b1ad8": "us",
+  "845c1a53-4eb8-474d-b5b9-aaa1c6c77909": "us",
+  "0dad2dae-3258-451d-a1f7-3cbf5ec8d30f": "us",
+  "0e46a514-9ecb-4449-b9b7-9bc26a7036de": "us",
+  "3119bda8-99ff-4916-a502-6951a5390326": "us",
+  "56d281e3-bad7-4717-93bf-c936c959c3c4": "us",
+  "ee226e29-cce1-44ca-8c9e-3ad4d9aa9d35": "fj",
+  "f5a3096b-2703-4dae-a37a-9da07ca2de20": "tv",
+  "7fb064e9-27d7-4550-a153-76ac6af6aa95": "us",
+  "9485c4e5-8008-438b-990e-277659b12a9f": "la",
+  "25ad6249-f13c-4880-91db-5b2bb34dd51f": "ca",
+  "c4f2202b-4c55-4523-923d-7d74ca3cb34b": "us",
+  "c363c30d-79e4-4203-8475-2b6a0624ccf3": "ve",
+  "e686e914-95be-467a-b7fe-27b1eee962d2": "us",
+  "ea06f514-5422-485e-83e3-69cf2b2c9d8c": "us",
+  "af781ff5-62f2-4df8-8f38-5fb78fd7acdd": "ve",
+  "27b50765-3b79-4923-81c0-2267cd988163": "us",
+  "eb950d80-3c71-4677-9117-31d4b53020e6": "us",
+  "56acfdb6-055b-4e3f-86b3-c3bba116b405": "us",
+  "a7fb5a03-008c-4794-b3a1-3d2c6c38df06": "dz",
+  "b02a3eb9-af14-4ba7-b767-65489e7bb30d": "ca",
+  "d53171da-5ab7-4bb1-822c-1097612557a4": "ca",
+  "1281a666-38a8-4e37-bd00-bdef6ac0388f": "ca",
+  "d67e4688-612a-4809-8cae-933a085217a7": "ca",
+  "14f2df63-ad78-4dd7-9141-306fe42174d2": "ca",
+  "48da5c10-74b4-43e3-a1ce-688bc99689b3": "ca",
+  "f03cbad2-29bf-45b0-81bc-17e5cc5ca8eb": "us",
+  "5ae92204-820c-430c-be27-930840909fe8": "us",
+  "adf6c584-9fde-4fcd-b600-a3c6d832dc9d": "td",
+  "0e9a844a-ed73-46d9-bf1f-a703b53e8055": "br",
+  "e499a373-b752-4958-9158-cb84b032f1ce": "us",
+  "2500b169-da2b-4d24-ac1c-d92094a2e022": "ca",
+  "8b001637-cddc-4804-a155-402b1a5dc189": "ca",
+  "33fd666d-4566-40a1-9598-bd0539b6e6c9": "ca",
+  "486acb3a-bd09-468a-8c33-da00f602a54a": "ca",
+  "3ad53a56-01e1-4fe7-b4be-944dfaabf043": "us",
+  "77b3c88c-9fa4-4940-8416-83a79240338f": "us",
+  "6304aa1d-8969-4f3d-aae4-d96c0cb172ef": "ca",
+  "d0c5ab74-362b-49a9-a773-48bb3725fdf3": "al",
+  "ac40fa63-ec4c-48f3-8c5a-49e82f6e5b37": "ca",
+  "ea0e575f-d601-4a73-8a2d-f16ffe7b3c76": "ca",
+  "f4a59fc6-e754-4a94-811d-44ddc0e3d0c9": "us",
+  "da0d074d-7f18-4d88-a842-aaf4876d35a3": "us",
+  "d2c49d56-65e5-4d53-97db-76242a28622b": "us",
+  "4fee3829-7404-4b9b-8411-cc984f60972f": "us",
+  "bc5b0a0a-527f-44f8-b664-e7ab83effa01": "us",
+  "576c8a27-4bb1-419f-82a6-69d4fde2d22e": "us",
+  "b3b9c6f1-fd07-4754-b08d-0e04ab821844": "kp",
+  "9f567ce2-3126-44df-b819-3bf6f0eb84a5": "us",
+  "42010414-ad90-4d71-8b0d-bc5c3d216dd8": "us",
+  "1193370e-4832-4b9d-a91d-403f1b337544": "fr",
+  "4797a228-2d91-4c61-a0b4-39baef30befe": "us",
+  "96b055a1-11fc-4e5a-bfde-815474754cdc": "us",
+  "00ab04a6-d624-4709-b7f6-0d604b4ff733": "us",
+  "df92ce89-d98b-45b8-8723-b92605970fbb": "us",
+  "c0b08cf5-cdde-49f9-807d-e31097437464": "us",
+  "e6e49f41-c306-49cf-b41f-ea7361c8381a": "us",
+  "6caea227-394a-45e6-8b74-6b38541f4e92": "us",
+  "9b61f426-878c-491a-ac9c-ca9516a54108": "us",
+  "68b49b48-5e38-4b5b-bd0a-b61ae5d776ba": "us",
+  "f59fa4bb-8390-4bc0-9660-924ae03ff24a": "us",
+  "4cef63c6-310e-4392-a152-7fa8fe3f555a": "us",
+  "8321290a-8b06-4118-be7a-fed3f769b52a": "zm",
+  "befed9f3-b492-4fbe-9338-f0ab67530bac": "cv",
+  "c3bf1af0-8d85-400e-9c9e-4aa95900f668": "us",
+  "6a063821-0141-42b6-a8d5-4e2202d7b2cc": "ie",
+  "d1d11ec3-e69c-4bea-8aad-657b1e7c688c": "us",
+  "27f36616-891d-4d54-9755-232e31d35b43": "us",
+  "a33c0d87-6cfb-449d-9c96-b0bd20a4a9c5": "us",
+  "f6113803-4264-405e-9ecc-38b91488097d": "us",
+  "85862bb9-7ead-439b-9834-de10ea12df70": "us",
+  "1dbc818f-8dff-4773-9548-d60a04cb183f": "us",
+  "c153a482-89f0-4fee-8f30-3a4fedff404b": "us",
+  "add194d2-9d6e-4e70-b53c-029b1451cf97": "mx",
+  "59caf405-c58c-4b29-912b-937418f05bb2": "us",
+  "af4d2b4e-6054-4612-ba4c-658b38554a1f": "us",
+  "7ea525ea-4f7f-4996-8dd1-8a76fed73a4e": "us",
+  "b61c4ab7-2a62-4978-b22d-832a60db8809": "us",
+  "c2161e82-0c4e-4c31-972f-f401fa417b91": "us",
+  "52f0cac2-1b05-428a-9658-dac1be57c194": "us",
+  "fe591e40-433c-4e7e-9c41-7283b877b0e5": "us",
+  "b19112af-ca05-4433-9372-57d2f622e7ae": "us",
+  "76001e64-827d-4642-bc44-eca4ca1a1904": "us",
+  "88cd14b1-2fbf-4f1a-b9e3-50cc1f318d05": "ca",
+  "b1ec5f9e-222f-49c2-a7c1-cd2d44e3ecf2": "ca",
+  "f20b3612-5e8a-4cab-ad20-35861035da90": "ca",
+  "e5b53fd8-b45b-4dba-a579-72d8482a570a": "ec",
+  "37e72d12-3fc4-4b46-aa69-cab40019db4e": "ec",
+  "17c53c8f-f3cd-49cc-9150-fde435e9de3b": "ec",
+  "00601d08-a8df-40da-919c-38f0a94c858b": "us",
+  "cd660bd2-6e4c-4b36-aff6-4363f05b0dbf": "ec",
+  "124b295b-3ee4-491a-8cbc-7d0343a5518f": "us",
+  "454083f7-d616-44fb-bb69-8220baaffe0e": "pl",
+  "5365f7bc-131e-465b-9840-dfbfb0a1cfb2": "us",
+  "90567a0d-b39d-4934-899f-2f084fa554db": "us",
+  "525cd74a-c1e0-432a-83ef-e4ae414cf003": "us",
+  "5d985dcc-5963-499f-996a-30602de1c45f": "us",
+  "49195b0d-6c33-4268-9024-a8f88e14d444": "ie",
+  "a9ad75a4-6c90-42dd-b8d7-3c914bcf731f": "ca",
+  "1213c51b-c00b-4369-9b0c-35414e533cff": "us",
+  "da05737d-253c-4cef-b3bd-ff3fba2be591": "us"
+ },
+ "tflags": {
+  "a6e9c61b-de50-47d4-9fc8-3f03a13c4d4a": [
+   "us",
+   "3 of 5 US"
+  ],
+  "52b90eea-0e55-42f7-a0d2-4567af691934": [
+   "us",
+   "3 of 5 North American"
+  ],
+  "ab8d6f20-2f29-4c68-a0c3-638b23d0f4e0": [
+   "us",
+   "5 of 5 US"
+  ],
+  "7614a81f-347b-4946-96d9-fb84ccce4583": [
+   "us",
+   "4 of 5 US"
+  ],
+  "f742f888-082b-4bc6-9f52-0ab43c90af60": [
+   "us",
+   "5 of 5 US"
+  ],
+  "acbf7d49-3ec0-4c99-86b4-8c8d6f4d47bc": [
+   "us",
+   "3 of 5 US"
+  ],
+  "60547072-c36b-40c2-8f0c-2d6a093286ba": [
+   "us",
+   "5 of 5 US"
+  ],
+  "b31275e7-1e6b-4376-8330-9471fe2421ed": [
+   "us",
+   "4 of 5 US"
+  ],
+  "1fa454b8-385a-4c5d-b9c8-a666be19368b": [
+   "us",
+   "4 of 5 US"
+  ],
+  "98769025-a80f-48e4-b785-b99c8a20851d": [
+   "us",
+   "4 of 5 US"
+  ],
+  "dae52217-785a-442e-87f0-5e95512af168": [
+   "us",
+   "4 of 5 US"
+  ],
+  "d34be1b4-bbd1-4076-9e5e-fadcdbc70f51": [
+   "us",
+   "5 of 5 US"
+  ],
+  "468b5f66-b16f-4e18-8954-c0e60d99061e": [
+   "us",
+   "5 of 5 US"
+  ],
+  "b2c9c9a3-d44e-424c-be1b-908a137e9c29": [
+   "us",
+   "3 of 5 US"
+  ],
+  "df523561-29d9-40a1-9c3c-6cee69d726a2": [
+   "us",
+   "5 of 5 US"
+  ],
+  "53c741d7-6e56-45b1-8ed5-f5abf63b7eeb": [
+   "us",
+   "4 of 5 US"
+  ],
+  "9111bfce-0ba9-4083-af99-995a52da4b11": [
+   "us",
+   "3 of 5 US"
+  ],
+  "f03c771e-d05c-4187-98b6-daa84948cb9e": [
+   "us",
+   "4 of 5 US"
+  ],
+  "b1afb56d-f8b7-4b0d-a940-d2280659d841": [
+   "mx",
+   "4 of 5 MX"
+  ],
+  "e7f802f2-96fa-4389-8287-affd27a43ce1": [
+   "us",
+   "4 of 5 US"
+  ],
+  "4f76684c-c780-4028-9946-60d1282a15db": [
+   "eu",
+   "no country or North America has 3 of 5"
+  ],
+  "a0e42f29-d916-4b91-91d8-9b73bfdccec1": [
+   "us",
+   "5 of 5 US"
+  ],
+  "a98f9a0c-3cfa-47c8-ba91-2645285ef69a": [
+   "us",
+   "3 of 5 US"
+  ],
+  "042d11d1-1739-481b-8e53-6de20a2209ea": [
+   "us",
+   "4 of 5 US"
+  ],
+  "2f4c3c42-841e-4fbd-ab67-f3ff6180cf7a": [
+   "us",
+   "4 of 5 US"
+  ],
+  "db3166cd-b56e-4b43-abee-5b3c5829d8fa": [
+   "us",
+   "4 of 5 US"
+  ],
+  "803850b4-dfc0-469a-92bf-cdcd90f31200": [
+   "us",
+   "4 of 5 US"
+  ],
+  "2f6638de-f81f-4259-af98-71a35e5a7134": [
+   "us",
+   "5 of 5 US"
+  ],
+  "a3a66da0-7b75-4b14-a9ca-d66063a529e4": [
+   "us",
+   "4 of 5 US"
+  ],
+  "e4849ec9-4118-4201-949f-80dc0241a809": [
+   "us",
+   "5 of 5 US"
+  ],
+  "b545be4b-847a-4b47-a77c-a96585899301": [
+   "us",
+   "3 of 5 North American"
+  ],
+  "8ab8e348-085d-473b-9084-a67a0d26281a": [
+   "us",
+   "3 of 5 US"
+  ],
+  "1f0a7bde-e099-431f-90cf-58e5f15fb3c0": [
+   "us",
+   "4 of 5 North American"
+  ],
+  "df45dead-ef77-451e-9f67-24f18fa91e6a": [
+   "us",
+   "4 of 5 US"
+  ],
+  "79645d42-768a-472e-b809-ccf666480d53": [
+   "us",
+   "3 of 5 US"
+  ],
+  "65eb1c03-6d39-47ed-b0aa-9e31db6b55dd": [
+   "us",
+   "5 of 5 US"
+  ],
+  "a1452aba-1b6b-4c9c-95d5-6b91a61ba9ce": [
+   "us",
+   "4 of 5 US"
+  ],
+  "f140bc76-589c-4d5e-839a-eca960ddd1ab": [
+   "us",
+   "3 of 5 US"
+  ],
+  "11049579-d7c9-4755-88fb-2a132757b78a": [
+   "us",
+   "4 of 5 North American"
+  ],
+  "138acd1d-5456-4cbc-aac2-777f978aa339": [
+   "us",
+   "4 of 5 US"
+  ],
+  "6130abcf-6f98-47f2-ba2a-01b48ba751b2": [
+   "us",
+   "4 of 5 US"
+  ],
+  "cb7d5cec-21a2-4d5e-afb5-4da9e856c66a": [
+   "ca",
+   "3 of 5 CA"
+  ],
+  "3b27e602-7156-4c08-b4c0-df6cc9735b5c": [
+   "us",
+   "3 of 5 US"
+  ],
+  "7a115769-857a-4572-88b0-1895528c3a8d": [
+   "us",
+   "3 of 5 US"
+  ],
+  "26eda39b-ea7d-4f73-b74b-2b2bca0f8f5c": [
+   "us",
+   "4 of 5 US"
+  ],
+  "6f3ff135-f5a2-46ea-a587-2cea0b10f048": [
+   "us",
+   "5 of 5 US"
+  ],
+  "c3bba60a-4858-4671-b3e7-311edb55392a": [
+   "us",
+   "4 of 5 US"
+  ],
+  "7498423d-0a98-4b8e-8c45-241ddb8d053c": [
+   "us",
+   "5 of 5 US"
+  ],
+  "c868d82d-a752-4e27-9a2b-5d5ef132409f": [
+   "us",
+   "4 of 5 US"
+  ],
+  "cc118538-a576-4adb-9db2-5c99b062b930": [
+   "us",
+   "3 of 5 North American"
+  ],
+  "0cb87283-41bb-4462-83c8-3c66716e73f4": [
+   "us",
+   "3 of 5 US"
+  ],
+  "2599109f-e53d-40d1-be57-3f697bc3beea": [
+   "us",
+   "5 of 5 US"
+  ],
+  "ceef1105-ea59-4c8a-ae46-2be06dcd331e": [
+   "us",
+   "4 of 5 US"
+  ],
+  "82cd82a5-e798-4a48-9f5b-513e2ca89cb6": [
+   "us",
+   "4 of 5 US"
+  ],
+  "a02a7421-b0b5-45ff-af40-95179b7b11b8": [
+   "us",
+   "5 of 5 US"
+  ],
+  "0453dfda-6307-4988-9034-b49c3f2a072d": [
+   "us",
+   "3 of 5 US"
+  ],
+  "fcf8f9fb-0740-43ed-a5bf-58b936ed8001": [
+   "us",
+   "5 of 5 US"
+  ],
+  "f38e0f8f-d145-4b3a-bd8c-995ccb156dda": [
+   "ca",
+   "3 of 5 CA"
+  ],
+  "8f7cdc70-85f6-452c-9a02-51a7d3d17934": [
+   "us",
+   "4 of 5 US"
+  ],
+  "ba69cceb-821b-4177-bfb8-22d4a70d3dd7": [
+   "us",
+   "4 of 5 US"
+  ],
+  "53de7e05-fe37-48ff-a34d-ce456c4d100f": [
+   "us",
+   "3 of 5 US"
+  ],
+  "fb715310-91a3-43e1-9465-1886a74431fc": [
+   "us",
+   "4 of 5 US"
+  ],
+  "7493e3ff-5c56-46dc-b069-5fef3afd2ede": [
+   "us",
+   "5 of 5 US"
+  ],
+  "f268949f-4a52-40f9-87e3-1a449c145339": [
+   "eu",
+   "no country or North America has 3 of 5"
+  ],
+  "26a1d874-6095-404e-b904-9aec96b9dd2c": [
+   "us",
+   "3 of 5 US"
+  ],
+  "2b514c51-24c5-453b-a6cd-3e5316aeb2e5": [
+   "us",
+   "3 of 5 US"
+  ],
+  "c360d595-486b-4764-b9ca-b7174b3978fb": [
+   "ca",
+   "5 of 5 CA"
+  ],
+  "3f9f07d7-5d9e-412a-8695-e693a8f5b563": [
+   "us",
+   "3 of 5 US"
+  ],
+  "77d92ca1-4665-4683-bdf9-86b084bf3387": [
+   "us",
+   "3 of 5 US"
+  ],
+  "35b4480b-2884-47ee-bf3d-cdfce1d566da": [
+   "ca",
+   "4 of 5 CA"
+  ],
+  "7debc060-bf0d-424f-a6df-f8d16fe01a46": [
+   "ca",
+   "3 of 5 CA"
+  ],
+  "c83dfac4-553c-422b-b51e-a026422b357b": [
+   "us",
+   "5 of 5 US"
+  ],
+  "f1b3d38f-d675-4498-8567-81f405ede139": [
+   "us",
+   "3 of 5 US"
+  ],
+  "24620cc6-bcc4-4769-a5db-0f4f200ea4e7": [
+   "us",
+   "5 of 5 US"
+  ],
+  "ae4200ce-13f1-4114-8e5f-905b5347bf1a": [
+   "us",
+   "5 of 5 US"
+  ],
+  "85eeef4d-e610-4547-89e6-fbe8270076e4": [
+   "eu",
+   "no country or North America has 3 of 5"
+  ],
+  "f242bfcf-a461-4672-95b3-565384ca8b48": [
+   "us",
+   "5 of 5 US"
+  ],
+  "04a82bb3-10ac-48ad-8de4-66071261b9d6": [
+   "us",
+   "4 of 5 US"
+  ],
+  "0b7fdfe9-2c65-4757-b212-a299793a1008": [
+   "us",
+   "5 of 5 US"
+  ],
+  "ee8d4038-89ed-4996-af95-2e570d44b4a6": [
+   "ca",
+   "3 of 5 CA"
+  ],
+  "f3af7621-6e42-41c9-b948-b55647770759": [
+   "ec",
+   "4 of 5 EC"
+  ],
+  "7af78b42-aeb3-40a5-988c-a843da6cdcde": [
+   "us",
+   "4 of 5 US"
+  ],
+  "46ff9364-d907-46b8-a5e7-4945ec65b966": [
+   "us",
+   "3 of 5 US"
+  ]
  },
  "allTime": {
   "team": "1NT",
@@ -8466,12 +9131,28 @@
  },
  "members": [
   {
+   "id": "cf6b683b-27ef-4bec-a4af-502873510e39",
+   "nick": "-TMoney-"
+  },
+  {
+   "id": "b76982b5-6b55-4976-9fd7-ad9e25181615",
+   "nick": "mIKEY-_-"
+  },
+  {
    "id": "37d02ade-699d-4a92-9c09-896bd3e37964",
    "nick": "mf_"
   },
   {
-   "id": "cf6b683b-27ef-4bec-a4af-502873510e39",
-   "nick": "-TMoney-"
+   "id": "e8e00077-0461-4b0f-ad50-e9f546e6093f",
+   "nick": "LAURSEN_111"
+  },
+  {
+   "id": "d9273e0f-f240-4003-9a59-14fd7cc02a28",
+   "nick": "Beasty_"
+  },
+  {
+   "id": "19b047a3-c8d3-442c-ac18-fc8ac344e1a7",
+   "nick": "rezzah"
   },
   {
    "id": "45309b43-02c6-4a57-b47e-6a640f9d91bc",
@@ -8482,32 +9163,16 @@
    "nick": "Saintz"
   },
   {
-   "id": "d9273e0f-f240-4003-9a59-14fd7cc02a28",
-   "nick": "Beasty_"
-  },
-  {
-   "id": "c8af7461-08b2-4971-8e29-e0114c58b883",
-   "nick": "deadacate"
-  },
-  {
    "id": "f372ac6c-12d7-48db-8e26-5d0d18c7238e",
    "nick": "Yo1nky"
-  },
-  {
-   "id": "19b047a3-c8d3-442c-ac18-fc8ac344e1a7",
-   "nick": "rezzah"
-  },
-  {
-   "id": "e8e00077-0461-4b0f-ad50-e9f546e6093f",
-   "nick": "LAURSEN_111"
   },
   {
    "id": "36c66368-3622-4f17-99c7-f674de0ff89b",
    "nick": "-BMoney-"
   },
   {
-   "id": "b76982b5-6b55-4976-9fd7-ad9e25181615",
-   "nick": "mIKEY-_-"
+   "id": "c8af7461-08b2-4971-8e29-e0114c58b883",
+   "nick": "deadacate"
   }
  ],
  "memberLog": [
@@ -28694,186 +29359,6 @@
   },
   "roster": [
    {
-    "nickname": "deadacate",
-    "id": "c8af7461-08b2-4971-8e29-e0114c58b883",
-    "country": "us",
-    "level": 9,
-    "elo": 1829,
-    "avatar": "https://distribution.faceit-cdn.net/images/cffc27a9-d9b2-4d48-a915-719aa4f30d13.jpeg",
-    "role": null,
-    "trend": null,
-    "form": null,
-    "formMaps": 0,
-    "talent": {
-     "exact": 1.37,
-     "stars": 1.5
-    },
-    "rolling": {
-     "all": null,
-     "official": null,
-     "pug": null,
-     "scrim": null
-    },
-    "plus": {},
-    "rolePlus": null,
-    "off": null
-   },
-   {
-    "nickname": "Beasty_",
-    "id": "d9273e0f-f240-4003-9a59-14fd7cc02a28",
-    "country": "us",
-    "level": 10,
-    "elo": 2198,
-    "avatar": "https://distribution.faceit-cdn.net/images/e0a2e1a2-4715-428e-8210-0eeca337dbba.jpeg",
-    "role": {
-     "role": "lurker",
-     "sniper": 0.02,
-     "entry": 0.18,
-     "flash": 0.73,
-     "util": 0.32,
-     "clutch": 0.054,
-     "mix": {
-      "awp": 0,
-      "entry": 4,
-      "support": 31,
-      "lurker": 33,
-      "rifler": 31
-     },
-     "maps": 16,
-     "days": 90
-    },
-    "trend": {
-     "last20": 0.86,
-     "last100": 0.86,
-     "delta": 0,
-     "flag": null
-    },
-    "form": 0.86,
-    "formMaps": 16,
-    "talent": {
-     "exact": 2.12,
-     "stars": 2
-    },
-    "rolling": {
-     "all": {
-      "maps": 16,
-      "ark": 0.86,
-      "kd": 0.68,
-      "kpr": 0.53,
-      "adr": 57.8,
-      "entryPM": -23,
-      "clutch": 7,
-      "multi": 6,
-      "udr": 1.9,
-      "fpr": 0.46,
-      "entryPlus": 71,
-      "duelPlus": 75,
-      "multiPlus": 71,
-      "clutchPlus": 108,
-      "utilPlus": 96,
-      "awpPlus": 91,
-      "survPlus": 83,
-      "entryPct": 31
-     },
-     "official": {
-      "maps": 7,
-      "ark": 0.92,
-      "kd": 0.69,
-      "kpr": 0.53,
-      "adr": 57.8,
-      "entryPM": -6,
-      "clutch": 2,
-      "multi": 4,
-      "udr": 2.4,
-      "fpr": 0.7,
-      "entryPlus": 81,
-      "duelPlus": 74,
-      "multiPlus": 70,
-      "clutchPlus": 101,
-      "utilPlus": 105,
-      "awpPlus": 91,
-      "survPlus": 87,
-      "entryPct": 35
-     },
-     "pug": {
-      "maps": 1,
-      "ark": 0.95,
-      "kd": 0.82,
-      "kpr": 0.61,
-      "adr": 69,
-      "entryPM": -4,
-      "clutch": 1,
-      "multi": 0,
-      "udr": 0.7,
-      "fpr": 0.3,
-      "entryPlus": 54,
-      "duelPlus": 93,
-      "multiPlus": 85,
-      "clutchPlus": 118,
-      "utilPlus": 92,
-      "awpPlus": 90,
-      "survPlus": 94,
-      "entryPct": 0
-     },
-     "scrim": {
-      "maps": 8,
-      "ark": 0.88,
-      "kd": 0.66,
-      "kpr": 0.53,
-      "adr": 56.3,
-      "entryPM": -13,
-      "clutch": 4,
-      "multi": 2,
-      "udr": 1.7,
-      "fpr": 0.29,
-      "entryPlus": 72,
-      "duelPlus": 74,
-      "multiPlus": 71,
-      "clutchPlus": 108,
-      "utilPlus": 90,
-      "awpPlus": 92,
-      "survPlus": 79,
-      "entryPct": 31
-     }
-    },
-    "plus": {
-     "entryPlus": 71,
-     "duelPlus": 75,
-     "multiPlus": 71,
-     "clutchPlus": 108,
-     "utilPlus": 96,
-     "awpPlus": 91,
-     "survPlus": 83,
-     "entryPct": 31
-    },
-    "rolePlus": 104,
-    "off": {
-     "maps": 7,
-     "ark": 0.92,
-     "kd": 0.69,
-     "kpr": 0.53,
-     "adr": 57.8,
-     "entryPM": -6,
-     "clutch": 2,
-     "multi": 4,
-     "udr": 2.4,
-     "fpr": 0.7,
-     "entryPlus": 81,
-     "duelPlus": 74,
-     "multiPlus": 70,
-     "clutchPlus": 101,
-     "utilPlus": 105,
-     "awpPlus": 91,
-     "survPlus": 87,
-     "entryPct": 35,
-     "grade": {
-      "exact": 2.39,
-      "stars": 2.5
-     },
-     "rolePlus": 97
-    }
-   },
-   {
     "nickname": "mf_",
     "id": "37d02ade-699d-4a92-9c09-896bd3e37964",
     "country": "us",
@@ -29029,184 +29514,159 @@
     }
    },
    {
-    "nickname": "Saintz",
-    "id": "58dd3079-9cfe-486f-8476-a59c62810bf3",
-    "country": "us",
+    "nickname": "LAURSEN_111",
+    "id": "e8e00077-0461-4b0f-ad50-e9f546e6093f",
+    "country": "dk",
     "level": 10,
-    "elo": 2511,
-    "avatar": "https://distribution.faceit-cdn.net/images/6b38780f-8f90-409c-8b41-bfc7ffccfd6f.jpeg",
+    "elo": 2459,
+    "avatar": "https://distribution.faceit-cdn.net/images/f003c30c-078f-4f40-a57d-af138c2f081b.jpg",
     "role": {
-     "role": "rifler",
-     "sniper": 0,
-     "entry": 0.2,
-     "flash": 0.43,
-     "util": 0.26,
-     "clutch": 0.038,
+     "role": "entry",
+     "sniper": 0.05,
+     "entry": 0.26,
+     "flash": 0.45,
+     "util": 0.37,
+     "clutch": 0.037,
      "mix": {
-      "awp": 0,
-      "entry": 15,
-      "support": 7,
-      "lurker": 7,
-      "rifler": 71
+      "awp": 3,
+      "entry": 67,
+      "support": 5,
+      "lurker": 2,
+      "rifler": 24
      },
-     "maps": 64,
+     "maps": 79,
      "days": 90
     },
     "trend": {
-     "last20": 1.02,
-     "last100": 1.05,
-     "delta": -0.03,
-     "flag": null
+     "last20": 1.11,
+     "last100": 1.03,
+     "delta": 0.08,
+     "flag": "hot"
     },
-    "form": 1.05,
-    "formMaps": 64,
+    "form": 1.03,
+    "formMaps": 79,
     "talent": {
-     "exact": 3.38,
-     "stars": 3.5
+     "exact": 3.22,
+     "stars": 3
     },
     "rolling": {
      "all": {
-      "maps": 64,
-      "ark": 1.05,
-      "kd": 1.06,
-      "kpr": 0.75,
-      "adr": 80.4,
-      "entryPM": 1,
-      "clutch": 17,
-      "multi": 68,
-      "udr": 2.6,
-      "fpr": 0.26,
-      "entryPlus": 98,
-      "duelPlus": 103,
-      "multiPlus": 100,
-      "clutchPlus": 100,
-      "utilPlus": 92,
-      "awpPlus": 90,
-      "survPlus": 102,
-      "entryPct": 50
-     },
-     "official": {
-      "maps": 17,
-      "ark": 1.01,
-      "kd": 1.03,
-      "kpr": 0.72,
-      "adr": 75.7,
-      "entryPM": 13,
-      "clutch": 0,
-      "multi": 19,
-      "udr": 1.3,
-      "fpr": 0.26,
-      "entryPlus": 112,
-      "duelPlus": 97,
-      "multiPlus": 97,
-      "clutchPlus": 77,
-      "utilPlus": 89,
-      "awpPlus": 90,
-      "survPlus": 104,
-      "entryPct": 59
-     },
-     "pug": {
-      "maps": 10,
-      "ark": 1.1,
-      "kd": 1.2,
-      "kpr": 0.83,
-      "adr": 84.3,
-      "entryPM": -8,
-      "clutch": 5,
-      "multi": 14,
-      "udr": 2.7,
-      "fpr": 0.23,
-      "entryPlus": 84,
-      "duelPlus": 114,
-      "multiPlus": 110,
-      "clutchPlus": 115,
-      "utilPlus": 91,
-      "awpPlus": 91,
-      "survPlus": 107,
-      "entryPct": 40
-     },
-     "scrim": {
-      "maps": 37,
+      "maps": 79,
       "ark": 1.03,
-      "kd": 1.04,
-      "kpr": 0.75,
-      "adr": 81.4,
-      "entryPM": -4,
-      "clutch": 12,
-      "multi": 35,
-      "udr": 3,
+      "kd": 0.99,
+      "kpr": 0.76,
+      "adr": 87.5,
+      "entryPM": -10,
+      "clutch": 13,
+      "multi": 92,
+      "udr": 3.9,
       "fpr": 0.27,
       "entryPlus": 96,
-      "duelPlus": 102,
-      "multiPlus": 98,
-      "clutchPlus": 105,
+      "duelPlus": 101,
+      "multiPlus": 105,
+      "clutchPlus": 89,
+      "utilPlus": 96,
+      "awpPlus": 95,
+      "survPlus": 86,
+      "entryPct": 49
+     },
+     "official": {
+      "maps": 19,
+      "ark": 1.02,
+      "kd": 0.94,
+      "kpr": 0.75,
+      "adr": 88.4,
+      "entryPM": 4,
+      "clutch": 3,
+      "multi": 22,
+      "udr": 3.6,
+      "fpr": 0.26,
+      "entryPlus": 101,
+      "duelPlus": 96,
+      "multiPlus": 104,
+      "clutchPlus": 90,
       "utilPlus": 94,
       "awpPlus": 90,
-      "survPlus": 99,
-      "entryPct": 49
+      "survPlus": 81,
+      "entryPct": 52
+     },
+     "pug": {
+      "maps": 22,
+      "ark": 1.1,
+      "kd": 1.11,
+      "kpr": 0.84,
+      "adr": 92.3,
+      "entryPM": 3,
+      "clutch": 5,
+      "multi": 30,
+      "udr": 4,
+      "fpr": 0.25,
+      "entryPlus": 100,
+      "duelPlus": 110,
+      "multiPlus": 113,
+      "clutchPlus": 94,
+      "utilPlus": 95,
+      "awpPlus": 98,
+      "survPlus": 89,
+      "entryPct": 51
+     },
+     "scrim": {
+      "maps": 38,
+      "ark": 1,
+      "kd": 0.95,
+      "kpr": 0.73,
+      "adr": 84.4,
+      "entryPM": -17,
+      "clutch": 5,
+      "multi": 40,
+      "udr": 4,
+      "fpr": 0.28,
+      "entryPlus": 91,
+      "duelPlus": 97,
+      "multiPlus": 102,
+      "clutchPlus": 87,
+      "utilPlus": 97,
+      "awpPlus": 94,
+      "survPlus": 86,
+      "entryPct": 46
      }
     },
     "plus": {
-     "entryPlus": 98,
-     "duelPlus": 103,
-     "multiPlus": 100,
-     "clutchPlus": 100,
-     "utilPlus": 92,
-     "awpPlus": 90,
-     "survPlus": 102,
-     "entryPct": 50
+     "entryPlus": 96,
+     "duelPlus": 101,
+     "multiPlus": 105,
+     "clutchPlus": 89,
+     "utilPlus": 96,
+     "awpPlus": 95,
+     "survPlus": 86,
+     "entryPct": 49
     },
-    "rolePlus": 107,
+    "rolePlus": 96,
     "off": {
-     "maps": 17,
-     "ark": 1.01,
-     "kd": 1.03,
-     "kpr": 0.72,
-     "adr": 75.7,
-     "entryPM": 13,
-     "clutch": 0,
-     "multi": 19,
-     "udr": 1.3,
+     "maps": 19,
+     "ark": 1.02,
+     "kd": 0.94,
+     "kpr": 0.75,
+     "adr": 88.4,
+     "entryPM": 4,
+     "clutch": 3,
+     "multi": 22,
+     "udr": 3.6,
      "fpr": 0.26,
-     "entryPlus": 112,
-     "duelPlus": 97,
-     "multiPlus": 97,
-     "clutchPlus": 77,
-     "utilPlus": 89,
+     "entryPlus": 101,
+     "duelPlus": 96,
+     "multiPlus": 104,
+     "clutchPlus": 90,
+     "utilPlus": 94,
      "awpPlus": 90,
-     "survPlus": 104,
-     "entryPct": 59,
+     "survPlus": 81,
+     "entryPct": 52,
      "grade": {
-      "exact": 3.2,
+      "exact": 3.17,
       "stars": 3
      },
-     "rolePlus": 101
+     "rolePlus": 102
     }
-   },
-   {
-    "nickname": "-TMoney-",
-    "id": "cf6b683b-27ef-4bec-a4af-502873510e39",
-    "country": "us",
-    "level": 10,
-    "elo": 2084,
-    "avatar": "https://distribution.faceit-cdn.net/images/79624522-aa0c-4c06-aa04-94e7974dd931.jpg",
-    "role": null,
-    "trend": null,
-    "form": null,
-    "formMaps": 0,
-    "talent": {
-     "exact": 2.1,
-     "stars": 2
-    },
-    "rolling": {
-     "all": null,
-     "official": null,
-     "pug": null,
-     "scrim": null
-    },
-    "plus": {},
-    "rolePlus": null,
-    "off": null
    },
    {
     "nickname": "rezzah",
@@ -29364,161 +29824,6 @@
     }
    },
    {
-    "nickname": "Chawk",
-    "id": "45309b43-02c6-4a57-b47e-6a640f9d91bc",
-    "country": "us",
-    "level": 10,
-    "elo": 2811,
-    "avatar": "https://assets.faceit-cdn.net/avatars/45309b43-02c6-4a57-b47e-6a640f9d91bc_1585805551514.jpg",
-    "role": {
-     "role": "lurker",
-     "sniper": 0.05,
-     "entry": 0.17,
-     "flash": 0.52,
-     "util": 0.32,
-     "clutch": 0.071,
-     "mix": {
-      "awp": 3,
-      "entry": 4,
-      "support": 19,
-      "lurker": 66,
-      "rifler": 7
-     },
-     "maps": 73,
-     "days": 90
-    },
-    "trend": {
-     "last20": 1.14,
-     "last100": 1.09,
-     "delta": 0.05,
-     "flag": null
-    },
-    "form": 1.09,
-    "formMaps": 73,
-    "talent": {
-     "exact": 3.9,
-     "stars": 4
-    },
-    "rolling": {
-     "all": {
-      "maps": 73,
-      "ark": 1.09,
-      "kd": 1.13,
-      "kpr": 0.76,
-      "adr": 81.4,
-      "entryPM": 8,
-      "clutch": 35,
-      "multi": 82,
-      "udr": 3.7,
-      "fpr": 0.37,
-      "entryPlus": 100,
-      "duelPlus": 105,
-      "multiPlus": 100,
-      "clutchPlus": 106,
-      "utilPlus": 99,
-      "awpPlus": 95,
-      "survPlus": 112,
-      "entryPct": 51
-     },
-     "official": {
-      "maps": 18,
-      "ark": 0.97,
-      "kd": 0.93,
-      "kpr": 0.6,
-      "adr": 67,
-      "entryPM": -21,
-      "clutch": 11,
-      "multi": 12,
-      "udr": 3.6,
-      "fpr": 0.33,
-      "entryPlus": 74,
-      "duelPlus": 91,
-      "multiPlus": 90,
-      "clutchPlus": 120,
-      "utilPlus": 97,
-      "awpPlus": 95,
-      "survPlus": 119,
-      "entryPct": 33
-     },
-     "pug": {
-      "maps": 18,
-      "ark": 1.16,
-      "kd": 1.31,
-      "kpr": 0.86,
-      "adr": 91.6,
-      "entryPM": 29,
-      "clutch": 8,
-      "multi": 28,
-      "udr": 4.8,
-      "fpr": 0.33,
-      "entryPlus": 126,
-      "duelPlus": 114,
-      "multiPlus": 109,
-      "clutchPlus": 103,
-      "utilPlus": 101,
-      "awpPlus": 99,
-      "survPlus": 114,
-      "entryPct": 69
-     },
-     "scrim": {
-      "maps": 37,
-      "ark": 1.08,
-      "kd": 1.12,
-      "kpr": 0.77,
-      "adr": 82.8,
-      "entryPM": 0,
-      "clutch": 16,
-      "multi": 42,
-      "udr": 3.3,
-      "fpr": 0.4,
-      "entryPlus": 98,
-      "duelPlus": 106,
-      "multiPlus": 100,
-      "clutchPlus": 100,
-      "utilPlus": 100,
-      "awpPlus": 93,
-      "survPlus": 107,
-      "entryPct": 50
-     }
-    },
-    "plus": {
-     "entryPlus": 100,
-     "duelPlus": 105,
-     "multiPlus": 100,
-     "clutchPlus": 106,
-     "utilPlus": 99,
-     "awpPlus": 95,
-     "survPlus": 112,
-     "entryPct": 51
-    },
-    "rolePlus": 102,
-    "off": {
-     "maps": 18,
-     "ark": 0.97,
-     "kd": 0.93,
-     "kpr": 0.6,
-     "adr": 67,
-     "entryPM": -21,
-     "clutch": 11,
-     "multi": 12,
-     "udr": 3.6,
-     "fpr": 0.33,
-     "entryPlus": 74,
-     "duelPlus": 91,
-     "multiPlus": 90,
-     "clutchPlus": 120,
-     "utilPlus": 97,
-     "awpPlus": 95,
-     "survPlus": 119,
-     "entryPct": 33,
-     "grade": {
-      "exact": 3.43,
-      "stars": 3.5
-     },
-     "rolePlus": 115
-    }
-   },
-   {
     "nickname": "-BMoney-",
     "id": "36c66368-3622-4f17-99c7-f674de0ff89b",
     "country": "us",
@@ -29531,6 +29836,31 @@
     "formMaps": 0,
     "talent": {
      "exact": 1.86,
+     "stars": 2
+    },
+    "rolling": {
+     "all": null,
+     "official": null,
+     "pug": null,
+     "scrim": null
+    },
+    "plus": {},
+    "rolePlus": null,
+    "off": null
+   },
+   {
+    "nickname": "-TMoney-",
+    "id": "cf6b683b-27ef-4bec-a4af-502873510e39",
+    "country": "us",
+    "level": 10,
+    "elo": 2084,
+    "avatar": "https://distribution.faceit-cdn.net/images/79624522-aa0c-4c06-aa04-94e7974dd931.jpg",
+    "role": null,
+    "trend": null,
+    "form": null,
+    "formMaps": 0,
+    "talent": {
+     "exact": 2.1,
      "stars": 2
     },
     "rolling": {
@@ -29699,6 +30029,31 @@
     }
    },
    {
+    "nickname": "deadacate",
+    "id": "c8af7461-08b2-4971-8e29-e0114c58b883",
+    "country": "us",
+    "level": 9,
+    "elo": 1829,
+    "avatar": "https://distribution.faceit-cdn.net/images/cffc27a9-d9b2-4d48-a915-719aa4f30d13.jpeg",
+    "role": null,
+    "trend": null,
+    "form": null,
+    "formMaps": 0,
+    "talent": {
+     "exact": 1.37,
+     "stars": 1.5
+    },
+    "rolling": {
+     "all": null,
+     "official": null,
+     "pug": null,
+     "scrim": null
+    },
+    "plus": {},
+    "rolePlus": null,
+    "off": null
+   },
+   {
     "nickname": "mIKEY-_-",
     "id": "b76982b5-6b55-4976-9fd7-ad9e25181615",
     "country": "us",
@@ -29854,158 +30209,468 @@
     }
    },
    {
-    "nickname": "LAURSEN_111",
-    "id": "e8e00077-0461-4b0f-ad50-e9f546e6093f",
-    "country": "dk",
+    "nickname": "Chawk",
+    "id": "45309b43-02c6-4a57-b47e-6a640f9d91bc",
+    "country": "us",
     "level": 10,
-    "elo": 2459,
-    "avatar": "https://distribution.faceit-cdn.net/images/f003c30c-078f-4f40-a57d-af138c2f081b.jpg",
+    "elo": 2811,
+    "avatar": "https://assets.faceit-cdn.net/avatars/45309b43-02c6-4a57-b47e-6a640f9d91bc_1585805551514.jpg",
     "role": {
-     "role": "entry",
+     "role": "lurker",
      "sniper": 0.05,
-     "entry": 0.26,
-     "flash": 0.45,
-     "util": 0.37,
-     "clutch": 0.037,
+     "entry": 0.17,
+     "flash": 0.52,
+     "util": 0.32,
+     "clutch": 0.071,
      "mix": {
       "awp": 3,
-      "entry": 67,
-      "support": 5,
-      "lurker": 2,
-      "rifler": 24
+      "entry": 4,
+      "support": 19,
+      "lurker": 66,
+      "rifler": 7
      },
-     "maps": 79,
+     "maps": 73,
      "days": 90
     },
     "trend": {
-     "last20": 1.11,
-     "last100": 1.03,
-     "delta": 0.08,
-     "flag": "hot"
+     "last20": 1.14,
+     "last100": 1.09,
+     "delta": 0.05,
+     "flag": null
     },
-    "form": 1.03,
-    "formMaps": 79,
+    "form": 1.09,
+    "formMaps": 73,
     "talent": {
-     "exact": 3.22,
-     "stars": 3
+     "exact": 3.9,
+     "stars": 4
     },
     "rolling": {
      "all": {
-      "maps": 79,
-      "ark": 1.03,
-      "kd": 0.99,
+      "maps": 73,
+      "ark": 1.09,
+      "kd": 1.13,
       "kpr": 0.76,
-      "adr": 87.5,
-      "entryPM": -10,
-      "clutch": 13,
-      "multi": 92,
-      "udr": 3.9,
-      "fpr": 0.27,
-      "entryPlus": 96,
-      "duelPlus": 101,
-      "multiPlus": 105,
-      "clutchPlus": 89,
-      "utilPlus": 96,
-      "awpPlus": 95,
-      "survPlus": 86,
-      "entryPct": 49
-     },
-     "official": {
-      "maps": 19,
-      "ark": 1.02,
-      "kd": 0.94,
-      "kpr": 0.75,
-      "adr": 88.4,
-      "entryPM": 4,
-      "clutch": 3,
-      "multi": 22,
-      "udr": 3.6,
-      "fpr": 0.26,
-      "entryPlus": 101,
-      "duelPlus": 96,
-      "multiPlus": 104,
-      "clutchPlus": 90,
-      "utilPlus": 94,
-      "awpPlus": 90,
-      "survPlus": 81,
-      "entryPct": 52
-     },
-     "pug": {
-      "maps": 22,
-      "ark": 1.1,
-      "kd": 1.11,
-      "kpr": 0.84,
-      "adr": 92.3,
-      "entryPM": 3,
-      "clutch": 5,
-      "multi": 30,
-      "udr": 4,
-      "fpr": 0.25,
+      "adr": 81.4,
+      "entryPM": 8,
+      "clutch": 35,
+      "multi": 82,
+      "udr": 3.7,
+      "fpr": 0.37,
       "entryPlus": 100,
-      "duelPlus": 110,
-      "multiPlus": 113,
-      "clutchPlus": 94,
-      "utilPlus": 95,
-      "awpPlus": 98,
-      "survPlus": 89,
+      "duelPlus": 105,
+      "multiPlus": 100,
+      "clutchPlus": 106,
+      "utilPlus": 99,
+      "awpPlus": 95,
+      "survPlus": 112,
       "entryPct": 51
      },
-     "scrim": {
-      "maps": 38,
-      "ark": 1,
-      "kd": 0.95,
-      "kpr": 0.73,
-      "adr": 84.4,
-      "entryPM": -17,
-      "clutch": 5,
-      "multi": 40,
-      "udr": 4,
-      "fpr": 0.28,
-      "entryPlus": 91,
-      "duelPlus": 97,
-      "multiPlus": 102,
-      "clutchPlus": 87,
+     "official": {
+      "maps": 18,
+      "ark": 0.97,
+      "kd": 0.93,
+      "kpr": 0.6,
+      "adr": 67,
+      "entryPM": -21,
+      "clutch": 11,
+      "multi": 12,
+      "udr": 3.6,
+      "fpr": 0.33,
+      "entryPlus": 74,
+      "duelPlus": 91,
+      "multiPlus": 90,
+      "clutchPlus": 120,
       "utilPlus": 97,
-      "awpPlus": 94,
-      "survPlus": 86,
-      "entryPct": 46
+      "awpPlus": 95,
+      "survPlus": 119,
+      "entryPct": 33
+     },
+     "pug": {
+      "maps": 18,
+      "ark": 1.16,
+      "kd": 1.31,
+      "kpr": 0.86,
+      "adr": 91.6,
+      "entryPM": 29,
+      "clutch": 8,
+      "multi": 28,
+      "udr": 4.8,
+      "fpr": 0.33,
+      "entryPlus": 126,
+      "duelPlus": 114,
+      "multiPlus": 109,
+      "clutchPlus": 103,
+      "utilPlus": 101,
+      "awpPlus": 99,
+      "survPlus": 114,
+      "entryPct": 69
+     },
+     "scrim": {
+      "maps": 37,
+      "ark": 1.08,
+      "kd": 1.12,
+      "kpr": 0.77,
+      "adr": 82.8,
+      "entryPM": 0,
+      "clutch": 16,
+      "multi": 42,
+      "udr": 3.3,
+      "fpr": 0.4,
+      "entryPlus": 98,
+      "duelPlus": 106,
+      "multiPlus": 100,
+      "clutchPlus": 100,
+      "utilPlus": 100,
+      "awpPlus": 93,
+      "survPlus": 107,
+      "entryPct": 50
      }
     },
     "plus": {
-     "entryPlus": 96,
-     "duelPlus": 101,
-     "multiPlus": 105,
-     "clutchPlus": 89,
-     "utilPlus": 96,
+     "entryPlus": 100,
+     "duelPlus": 105,
+     "multiPlus": 100,
+     "clutchPlus": 106,
+     "utilPlus": 99,
      "awpPlus": 95,
-     "survPlus": 86,
-     "entryPct": 49
+     "survPlus": 112,
+     "entryPct": 51
     },
-    "rolePlus": 96,
+    "rolePlus": 102,
     "off": {
-     "maps": 19,
-     "ark": 1.02,
-     "kd": 0.94,
-     "kpr": 0.75,
-     "adr": 88.4,
-     "entryPM": 4,
-     "clutch": 3,
-     "multi": 22,
+     "maps": 18,
+     "ark": 0.97,
+     "kd": 0.93,
+     "kpr": 0.6,
+     "adr": 67,
+     "entryPM": -21,
+     "clutch": 11,
+     "multi": 12,
      "udr": 3.6,
-     "fpr": 0.26,
-     "entryPlus": 101,
-     "duelPlus": 96,
-     "multiPlus": 104,
-     "clutchPlus": 90,
-     "utilPlus": 94,
-     "awpPlus": 90,
-     "survPlus": 81,
-     "entryPct": 52,
+     "fpr": 0.33,
+     "entryPlus": 74,
+     "duelPlus": 91,
+     "multiPlus": 90,
+     "clutchPlus": 120,
+     "utilPlus": 97,
+     "awpPlus": 95,
+     "survPlus": 119,
+     "entryPct": 33,
      "grade": {
-      "exact": 3.17,
+      "exact": 3.43,
+      "stars": 3.5
+     },
+     "rolePlus": 115
+    }
+   },
+   {
+    "nickname": "Saintz",
+    "id": "58dd3079-9cfe-486f-8476-a59c62810bf3",
+    "country": "us",
+    "level": 10,
+    "elo": 2511,
+    "avatar": "https://distribution.faceit-cdn.net/images/6b38780f-8f90-409c-8b41-bfc7ffccfd6f.jpeg",
+    "role": {
+     "role": "rifler",
+     "sniper": 0,
+     "entry": 0.2,
+     "flash": 0.43,
+     "util": 0.26,
+     "clutch": 0.038,
+     "mix": {
+      "awp": 0,
+      "entry": 15,
+      "support": 7,
+      "lurker": 7,
+      "rifler": 71
+     },
+     "maps": 64,
+     "days": 90
+    },
+    "trend": {
+     "last20": 1.02,
+     "last100": 1.05,
+     "delta": -0.03,
+     "flag": null
+    },
+    "form": 1.05,
+    "formMaps": 64,
+    "talent": {
+     "exact": 3.38,
+     "stars": 3.5
+    },
+    "rolling": {
+     "all": {
+      "maps": 64,
+      "ark": 1.05,
+      "kd": 1.06,
+      "kpr": 0.75,
+      "adr": 80.4,
+      "entryPM": 1,
+      "clutch": 17,
+      "multi": 68,
+      "udr": 2.6,
+      "fpr": 0.26,
+      "entryPlus": 98,
+      "duelPlus": 103,
+      "multiPlus": 100,
+      "clutchPlus": 100,
+      "utilPlus": 92,
+      "awpPlus": 90,
+      "survPlus": 102,
+      "entryPct": 50
+     },
+     "official": {
+      "maps": 17,
+      "ark": 1.01,
+      "kd": 1.03,
+      "kpr": 0.72,
+      "adr": 75.7,
+      "entryPM": 13,
+      "clutch": 0,
+      "multi": 19,
+      "udr": 1.3,
+      "fpr": 0.26,
+      "entryPlus": 112,
+      "duelPlus": 97,
+      "multiPlus": 97,
+      "clutchPlus": 77,
+      "utilPlus": 89,
+      "awpPlus": 90,
+      "survPlus": 104,
+      "entryPct": 59
+     },
+     "pug": {
+      "maps": 10,
+      "ark": 1.1,
+      "kd": 1.2,
+      "kpr": 0.83,
+      "adr": 84.3,
+      "entryPM": -8,
+      "clutch": 5,
+      "multi": 14,
+      "udr": 2.7,
+      "fpr": 0.23,
+      "entryPlus": 84,
+      "duelPlus": 114,
+      "multiPlus": 110,
+      "clutchPlus": 115,
+      "utilPlus": 91,
+      "awpPlus": 91,
+      "survPlus": 107,
+      "entryPct": 40
+     },
+     "scrim": {
+      "maps": 37,
+      "ark": 1.03,
+      "kd": 1.04,
+      "kpr": 0.75,
+      "adr": 81.4,
+      "entryPM": -4,
+      "clutch": 12,
+      "multi": 35,
+      "udr": 3,
+      "fpr": 0.27,
+      "entryPlus": 96,
+      "duelPlus": 102,
+      "multiPlus": 98,
+      "clutchPlus": 105,
+      "utilPlus": 94,
+      "awpPlus": 90,
+      "survPlus": 99,
+      "entryPct": 49
+     }
+    },
+    "plus": {
+     "entryPlus": 98,
+     "duelPlus": 103,
+     "multiPlus": 100,
+     "clutchPlus": 100,
+     "utilPlus": 92,
+     "awpPlus": 90,
+     "survPlus": 102,
+     "entryPct": 50
+    },
+    "rolePlus": 107,
+    "off": {
+     "maps": 17,
+     "ark": 1.01,
+     "kd": 1.03,
+     "kpr": 0.72,
+     "adr": 75.7,
+     "entryPM": 13,
+     "clutch": 0,
+     "multi": 19,
+     "udr": 1.3,
+     "fpr": 0.26,
+     "entryPlus": 112,
+     "duelPlus": 97,
+     "multiPlus": 97,
+     "clutchPlus": 77,
+     "utilPlus": 89,
+     "awpPlus": 90,
+     "survPlus": 104,
+     "entryPct": 59,
+     "grade": {
+      "exact": 3.2,
       "stars": 3
      },
-     "rolePlus": 102
+     "rolePlus": 101
+    }
+   },
+   {
+    "nickname": "Beasty_",
+    "id": "d9273e0f-f240-4003-9a59-14fd7cc02a28",
+    "country": "us",
+    "level": 10,
+    "elo": 2198,
+    "avatar": "https://distribution.faceit-cdn.net/images/e0a2e1a2-4715-428e-8210-0eeca337dbba.jpeg",
+    "role": {
+     "role": "lurker",
+     "sniper": 0.02,
+     "entry": 0.18,
+     "flash": 0.73,
+     "util": 0.32,
+     "clutch": 0.054,
+     "mix": {
+      "awp": 0,
+      "entry": 4,
+      "support": 31,
+      "lurker": 33,
+      "rifler": 31
+     },
+     "maps": 16,
+     "days": 90
+    },
+    "trend": {
+     "last20": 0.86,
+     "last100": 0.86,
+     "delta": 0,
+     "flag": null
+    },
+    "form": 0.86,
+    "formMaps": 16,
+    "talent": {
+     "exact": 2.12,
+     "stars": 2
+    },
+    "rolling": {
+     "all": {
+      "maps": 16,
+      "ark": 0.86,
+      "kd": 0.68,
+      "kpr": 0.53,
+      "adr": 57.8,
+      "entryPM": -23,
+      "clutch": 7,
+      "multi": 6,
+      "udr": 1.9,
+      "fpr": 0.46,
+      "entryPlus": 71,
+      "duelPlus": 75,
+      "multiPlus": 71,
+      "clutchPlus": 108,
+      "utilPlus": 96,
+      "awpPlus": 91,
+      "survPlus": 83,
+      "entryPct": 31
+     },
+     "official": {
+      "maps": 7,
+      "ark": 0.92,
+      "kd": 0.69,
+      "kpr": 0.53,
+      "adr": 57.8,
+      "entryPM": -6,
+      "clutch": 2,
+      "multi": 4,
+      "udr": 2.4,
+      "fpr": 0.7,
+      "entryPlus": 81,
+      "duelPlus": 74,
+      "multiPlus": 70,
+      "clutchPlus": 101,
+      "utilPlus": 105,
+      "awpPlus": 91,
+      "survPlus": 87,
+      "entryPct": 35
+     },
+     "pug": {
+      "maps": 1,
+      "ark": 0.95,
+      "kd": 0.82,
+      "kpr": 0.61,
+      "adr": 69,
+      "entryPM": -4,
+      "clutch": 1,
+      "multi": 0,
+      "udr": 0.7,
+      "fpr": 0.3,
+      "entryPlus": 54,
+      "duelPlus": 93,
+      "multiPlus": 85,
+      "clutchPlus": 118,
+      "utilPlus": 92,
+      "awpPlus": 90,
+      "survPlus": 94,
+      "entryPct": 0
+     },
+     "scrim": {
+      "maps": 8,
+      "ark": 0.88,
+      "kd": 0.66,
+      "kpr": 0.53,
+      "adr": 56.3,
+      "entryPM": -13,
+      "clutch": 4,
+      "multi": 2,
+      "udr": 1.7,
+      "fpr": 0.29,
+      "entryPlus": 72,
+      "duelPlus": 74,
+      "multiPlus": 71,
+      "clutchPlus": 108,
+      "utilPlus": 90,
+      "awpPlus": 92,
+      "survPlus": 79,
+      "entryPct": 31
+     }
+    },
+    "plus": {
+     "entryPlus": 71,
+     "duelPlus": 75,
+     "multiPlus": 71,
+     "clutchPlus": 108,
+     "utilPlus": 96,
+     "awpPlus": 91,
+     "survPlus": 83,
+     "entryPct": 31
+    },
+    "rolePlus": 104,
+    "off": {
+     "maps": 7,
+     "ark": 0.92,
+     "kd": 0.69,
+     "kpr": 0.53,
+     "adr": 57.8,
+     "entryPM": -6,
+     "clutch": 2,
+     "multi": 4,
+     "udr": 2.4,
+     "fpr": 0.7,
+     "entryPlus": 81,
+     "duelPlus": 74,
+     "multiPlus": 70,
+     "clutchPlus": 101,
+     "utilPlus": 105,
+     "awpPlus": 91,
+     "survPlus": 87,
+     "entryPct": 35,
+     "grade": {
+      "exact": 2.39,
+      "stars": 2.5
+     },
+     "rolePlus": 97
     }
    }
   ],
