@@ -1,9 +1,9 @@
 {
 "asof":"2026-11-29",
-"n":132,
+"n":135,
 "count":{
 "watching":1,
-"waiting":127,
+"waiting":130,
 "shipped":4
 },
 "next":[
@@ -1642,6 +1642,22 @@
 "state":"waiting"
 },
 {
+"key":"awards_dpoy_after_dxpm",
+"t":"NBA DPOY voter model against D-XPM alone, now that D-XPM carries minutes a game",
+"sp":[
+"NBA"
+],
+"ar":"models",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: refit on the new D-XPM the voter model's held-out log P(winner) is -1.920 against -2.361 for D-XPM alone, gain .44 (t 1.45, p .083, 11 of 17 seasons), short of the gate; before the change the gain was .72 (t 2.33). The race keeps its earlier fit; MVP refit and passed (gain .64 to .67, t 3.18)",
+"trigger":"2026-27 awards announced",
+"gate":"held-out log P(winner) above D-XPM alone, one-sided paired t, Holm at .05, most seasons won",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"xpm_side_lead",
 "t":"NBA O-XPM and D-XPM against O/D-DPM and O/D-BPM with 2026-27 added",
 "sp":[
@@ -1674,6 +1690,22 @@
 "state":"waiting"
 },
 {
+"key":"ovr_role_after_dxpm",
+"t":"NBA OVR: minutes a game (role) and the top-end term (conv) now that D-XPM carries minutes a game itself",
+"sp":[
+"NBA"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30, on the new pXPM: role against the form without it, rate error t 1.43, value r t -2.43, team R2 t 2.90, so it would not pass as a new input; the OVR rounds rerun from the start pick age x rate, teammates, availability and age by position only; that four-input form lost to the six-input form on value r (.804 against .807, t -12.74), so the six stay with weights refit",
+"trigger":"2026-27 finished",
+"gate":"the OVR gate (scripts/research/ovr_nov28): the form without role, or without conv, better on rate, value r or team R2 at t >= 2 and worse on none past 1",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"xpm_side_weights",
 "t":"NBA XPM: a separate BPM / DPM weight for offense and defense",
 "sp":[
@@ -1685,6 +1717,22 @@
 "was":"Nov 29: leaving a season pair out, the picked weights lost to 50/50 on both sides (offense R² .624 against .627, defense .399 against .407)",
 "trigger":"2026-27 finished",
 "gate":"next-season team rating on that side, leave one pair out, above the 50/50 blend with bootstrap p >= .95",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"pxpm_d_board",
+"t":"NBA pXPM: pD-XPM on the board's D-XPM, and the same swap for offense",
+"sp":[
+"NBA"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: pD-XPM on next season's team defense .423 to .468 (8 of 9 pairs), pXPM on team net .657 to .674, player RMSE on next season's XPM 1.31 to 1.29; offense on its team-adjusted number lost (.652 to .646); pXPM (.674) is level with XPM (.677) on teams. OVR refit on it the same day (value r .798 to .807, t 8.69)",
+"trigger":"2026-27 finished",
+"gate":"next-season team rating above the box-blend projection, bootstrap p >= .9, with 2026-27 in",
 "due":"2027-07-20",
 "est":1,
 "state":"waiting"
