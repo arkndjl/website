@@ -93,15 +93,14 @@
   Same file names, so the outfit layout (which reads each cut's alpha in the browser) needs nothing.
 - SHUFFLE tab (was OUTFITS; Noah, Nov 29): `layouts/shortcodes/arkndjlfits.html`, after `arkndjlcatalog` in content/arkndjl-catalog.md; `#shuffle`
   opens it (old `#outfits:<ids>` links too). *OUTFITS (`#outfits`) is every outfit Noah starred (a star beside check / X, his key only; `fitstars` in worker/site.js, a star is also his check,
-  replacing an X, and moves on to the next outfit like a check), in a random order drawn once a visit (its own SHUFFLE redraws it), each card opening in SHUFFLE. The check / X buttons, their counts, piece stars and RATINGS are private (Noah, Nov 29): they show only when the page holds his rating key, checked against the worker's SHA-256 (`PRIV` in arkndjlfits.html), so only he votes; the page refetches /api/fits each minute. Visitors (no key) get an outfit Noah
-  checked seven shuffles in ten (`noahPick`) until they have seen or rated them all. The browser reads each wearable cutout's colours (OKLab k-means) and scores outfits on colour rules (hue harmony,
+  replacing an X, and moves on to the next outfit like a check), in a random order drawn once a visit (its own SHUFFLE redraws it), each card opening in SHUFFLE. The check / X buttons, their counts, piece stars and RATINGS are private (Noah, Nov 29): they show only when the page holds his rating key, checked against the worker's SHA-256 (`PRIV` in arkndjlfits.html), so only he votes; the page refetches /api/fits each minute. The browser reads each wearable cutout's colours (OKLab k-means) and scores outfits on colour rules (hue harmony,
   palette size, neutral anchor, value contrast, near misses such as black on navy, saturation balance, echo); shuffle shows only
   82 and up (`THRESH`). A rule set, not a fitted model (no labels to test on). Never edits data/arkcatalog.json.
 - Outfit ratings (Noah, Nov 29): a check and an X for everyone (`/api/fits` in worker/site.js; visitors one vote an outfit, 300 a day
   per IP; Noah's carry his rating key, kept only in memory, opened once with `?rate=<key>`). No jacket over a hoodie, sweater or zip
   (one outer layer). `scripts/outfits_fit.py` (process-refresh.yml) refits the seven weights on his votes (visitors at .3), shrunk
   to the hand weights; ships at 40 of his votes (10 each way) when held-out log loss beats the hand weights at t <= -2, and the line
-  when its held-out accuracy holds; `data/outfits_fit.json`, retest `outfits_weights`. Votes never change what a shuffle draws (Noah, Nov 29): no piece is weighted by checks or Xs, and an outfit rated X can come up again.
+  when its held-out accuracy holds; `data/outfits_fit.json`, retest `outfits_weights`. Votes never change what a shuffle draws (Noah, Nov 29): no piece is weighted by checks or Xs, an outfit rated X can come up again, and visitors are not shown his checked outfits first (the 7-in-10 `noahPick` is gone).
 - Piece types (Noah, Nov 29): every wearable piece is tagged by rules (cat, aes = street / fan / heritage / band / lux / basic, team,
   formality 1-3; `tag()` in outfits_fit.py -> `data/outfits_tags.json`). Type pairs (cat x cat, aes x aes, same team / two teams,
   formality spread) enter as ridge terms on top of the colour score; they ship at 60 of Noah's votes when held-out log loss beats
