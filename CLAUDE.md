@@ -209,7 +209,9 @@
   adjustment (`role_d()` in nba_xpm.py, `scripts/research/dxpm_nov30/round4.py`: team defense R2 .411 to .448, net .668 to .676; half the
   fitted size, retest `xpm_role_d`); on-off by side and box terms failed, nothing passed for offense (`xpm_onoff_side`). pXPM's defensive side reads the board's D-XPM (`dboard()` in nba_xpm.py,
   round5 / round6: pD-XPM .423 to .468, pXPM .657 to .674; retest `pxpm_d_board`); college pXPM by side leads every public half
-  (`scripts/cbb_pside_research.py`). Soccer GAR a 90 against market value, on-pitch xGD, G+A and npxG+xA a 90:
+  (`scripts/cbb_pside_research.py`). A changed pXPM goes to the models that read it the same day: OVR refit on it (`scripts/research/dxpm_nov30/ovr_refit.py`,
+  value r .798 to .807, t 8.69; six inputs kept, retest `ovr_role_after_dxpm`), the backup watch grade line refit (`data/backup_age.json`), and the award
+  draw takes the team adjustment off pXPM before adding it back (`tad_` in awards.py). Soccer GAR a 90 against market value, on-pitch xGD, G+A and npxG+xA a 90:
   `scripts/soccer_public_research.py` -> `data/soccer_public_research.json` (rerun by hand after a season). NHL WAR against points and goals a 60:
   `scripts/nhl_public_research.py` -> `data/nhl_public_research.json` (same season on the WAR card, next season in its note). CBB XPM (`scripts/cbb_side_research.py` -> `data/cbb_side_research.json`): every board row carries 100
   minutes of the low-minute mean a side (`rxpm_stab` in cbb_xpm.py; next-season team offense R2 .516 to .547, defense .521 to .553);

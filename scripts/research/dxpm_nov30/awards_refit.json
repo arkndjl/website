@@ -1,0 +1,62 @@
+{
+ "note": "NBA award voter models refit on the board's D-XPM with the minutes term (python3 scripts/awards_research.py nba, Nov 30 2026). [before, after]",
+ "mvp": {
+  "gain": [
+   0.6425,
+   0.6654
+  ],
+  "t": [
+   3.16,
+   3.18
+  ],
+  "p": [
+   0.003,
+   0.0029
+  ],
+  "wins": [
+   12,
+   12
+  ],
+  "pass": [
+   true,
+   true
+  ]
+ },
+ "dpoy": {
+  "gain": [
+   0.7214,
+   0.4405
+  ],
+  "t": [
+   2.33,
+   1.45
+  ],
+  "p": [
+   0.0166,
+   0.0832
+  ],
+  "wins": [
+   11,
+   11
+  ],
+  "pass": [
+   true,
+   false
+  ]
+ },
+ "dpoy_ll": {
+  "model": -1.92,
+  "null": -2.361,
+  "seasons": 17
+ },
+ "dpoy_b": [
+  1.29037,
+  1.08856,
+  0.2718,
+  -0.09687,
+  1.40182,
+  0.48303,
+  0.07112
+ ],
+ "kept": "DPOY keeps its fit from before until Noah decides: on the new D-XPM it no longer beats D-XPM alone at the gate"
+}
