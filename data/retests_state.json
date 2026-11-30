@@ -1,9 +1,9 @@
 {
 "asof":"2026-11-29",
-"n":135,
+"n":138,
 "count":{
 "watching":1,
-"waiting":130,
+"waiting":133,
 "shipped":4
 },
 "next":[
@@ -123,6 +123,22 @@
 "was":"Nov 28: passed inside OVR, where it reads mostly as next season's playing time (next-season rate error t -.09); not yet run inside pWAR",
 "trigger":"the pWAR fit in scripts/nhl_war.py with the term added",
 "gate":"next-season WAR error t <= -2 leaving one season out, worse on none past 1",
+"due":"2026-12-15",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"soccer_gar_role",
+"t":"Soccer GAR: minutes an appearance as a rate in GAR's own fit",
+"sp":[
+"Soccer"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: added to GAR a 90 after the fact (.04 x z x min / (min + 900), picked leaving one pair out) it took next season's club goal difference R2 from .629 to .635 (8 of 11 pairs, bootstrap p .999; market value .608, p .86); starts a match the same (.635, 9 of 11); a 300 to 2,500 minute shrink did nothing (.630). Not shipped: a GAR rate ships through GAR's own fit (soccer_players.py --fit), which needs the Understat match files and the Transfermarkt dump, neither on hand",
+"trigger":"Understat back and the Transfermarkt dump on hand",
+"gate":"soccer_players.py --fit with the rate in FEATS: held-out error lower with it than without (the fit's own rule), then every model that reads GAR through its own gate",
 "due":"2026-12-15",
 "est":0,
 "state":"waiting"
@@ -423,6 +439,22 @@
 "trigger":"a full season of the depth chart log (scripts/data/snaps/depth, from Nov 28 2026)",
 "gate":"a move up the chart in season (weeks moved, slots gained) added to next up and the FV prior, point in time, held out on the next season's production; ship only where t >= 2",
 "due":"2027-02-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cfb_war_public_next",
+"t":"College WAR against the public PFSN grade on next season's teams",
+"sp":[
+"CFB"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: same season only, 2026: roster WAR on team win share R2 .632, PFSN grade by snap share .618 (P(WAR higher) .60 over resampled teams), recruiting consensus .073; the board holds one season, so there is no next-season test yet",
+"trigger":"2027 season on file beside 2026",
+"gate":"last season's WAR at this season's snaps against team margin, above the PFSN grade the same way, bootstrap p >= .9",
+"due":"2027-02-24",
 "est":1,
 "state":"waiting"
 },
@@ -1844,6 +1876,22 @@
 "trigger":"one more college season has three NBA seasons to show (realized FV through 2019-20)",
 "gate":"scripts/research/cbb_live_nov28/prereg.md test 2: held-out realized rung deviance, t <= -2 and better in 6+ of the seasons",
 "due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nhl_war_role",
+"t":"NHL WAR and pWAR: ice time a game as a term, against points a 60 on next season's teams",
+"sp":[
+"NHL"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: on WAR a 60 it raised next season's team R2 from .388 to .414 (15 of 17 pairs; points a 60 .416) but cut the same-season R2, the number WAR is for, from .818 to .792, so it failed; a minutes shrink lost (.375); on pWAR, which leads points next season at .474, it failed leaving one pair out (.472)",
+"trigger":"2026-27 finished",
+"gate":"next-season team R2 above the live number, bootstrap p >= .9, most pairs won, same-season R2 not down by more than .005",
+"due":"2027-07-23",
 "est":1,
 "state":"waiting"
 },
