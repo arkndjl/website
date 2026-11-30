@@ -30,6 +30,8 @@ jobs:
           /tmp/gv/bin/python scripts/cbb_games.py --smoke
       - name: ARKRANK world rating self-test (scripts/esea_world.py, scripts/esea_rate.py)
         run: /tmp/gv/bin/python scripts/esea_world.py --test
+      - name: Series MVP rule and half scores
+        run: node scripts/series_mvp.mjs --test
       - name: CATALOGUE cutouts (no knocked-out holes, see-through bleed or loose bits; scripts/catalogue_check.py)
         run: |
           python3 -m venv /tmp/cv && /tmp/cv/bin/pip install -q numpy scipy pillow

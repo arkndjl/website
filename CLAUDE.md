@@ -168,6 +168,13 @@
   round score on the scorebug, `P.live` (this map, ADR against his league ADR) and `P.pop` (one stat at a time for round breaks). Never poll
   localhost without the flag. cast_topics (`P.topics`) lists interview topics from league numbers and each map's box score; topics from demo
   files wait on demo access (FACEIT's Downloads API or the .dem files).
+- MVPs and the box score card (Noah, Nov 30): a map MVP a map (best map RWA on 1NT) and a series MVP a series of two or more played maps
+  (`scripts/series_mvp.mjs`, `--test`; `smvp` on the match row, `seriesMvps` on the season rows: best series RWA, map RWA weighted by rounds,
+  among players in half the series' rounds; ties to more kills). The two are always counted and labelled apart (MVP / SERIES MVP, S MVP column).
+  Box score GFX = `buildEseaMatch` in gfx.js from `layouts/partials/esea/boxgfx.html` (16:9: logos, team and player flags, ranks, mean FACEIT
+  elo with the FACEIT badge, both tables, round differential, team totals, MVP panel). The chart draws only the scores FACEIT reports (`h` on
+  a map: first half, second half, overtime; a map without them is one segment), never invented rounds. Opponent logos are same-origin copies
+  in `static/img/1nt/opp/` (this season's opponents, kept by fetch_esea.mjs). Process entry "Map MVP / series MVP (1NT)".
 - Elo (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page and card, never "talent" or "stars"; the FACEIT elo column
   beside it is "FACEIT". The numbers and the grade (`grade()` in fetch_esea.mjs, `talent` keys in the data) are unchanged.
 

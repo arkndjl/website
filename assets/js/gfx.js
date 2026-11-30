@@ -3188,6 +3188,261 @@
     return F.canvas;
   }
 
+  // a pixel symbol from the page's sprite sheet as an image (the FACEIT badge beside an elo)
+  var symCache = {};
+  function symImg(id) {
+    if (id in symCache) return symCache[id];
+    var sym = document.getElementById(id);
+    if (!sym) return (symCache[id] = Promise.resolve(null));
+    return (symCache[id] = loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (sym.getAttribute('viewBox') || '0 0 16 16') + '" shape-rendering="crispEdges">' + sym.innerHTML + '</svg>')));
+  }
+  // ---- 1NT box score (a map or a whole series; Noah, Nov 30): both teams with logo, flag, ranks and mean FACEIT elo, the score,
+  // both fives' lines with the series MVP and map MVPs badged, the round differential by half (FACEIT gives each map's first half,
+  // second half and overtime, never the rounds; a map with no half scores is one segment), team totals and the MVP panel.
+  // Data: data-gfx-match (layouts/partials/esea/boxgfx.html).
+  async function buildEseaMatch(win, btn) {
+    var D; try { D = JSON.parse(btn.getAttribute('data-gfx-match')); } catch (e) { D = null; }
+    if (!D || !D.rows || !D.maps || !D.maps.length) return buildEseaBox(win, btn);
+    var F = await frame(2400, 1350, btn.getAttribute('data-gfx-title') || '1NT :: BOX SCORE', btn.getAttribute('data-gfx-date'));
+    var g = F.g, X = F.x, Y = F.y, Wd = F.w, Ht = F.h, series = D.u === 'series';
+    well(g, X, Y, Wd, Ht);
+    var onMap = D.maps.filter(function (m) { return m.on; })[0] || null, cm = series || !onMap ? D.maps : [onMap];   // the maps this card covers
+    var rf = cm.reduce(function (a, m) { return a + m.rf; }, 0), ra = cm.reduce(function (a, m) { return a + m.ra; }, 0);
+    var sc = series && D.sc ? D.sc : [rf, ra], won = sc[0] > sc[1];
+    var teams = [D.us, D.them], tcol = [C.teal, C.down];
+    var logos = await Promise.all(teams.map(function (t) { return t.logo ? loadImg(t.logo) : null; }));
+    var tfl = await Promise.all(teams.map(function (t) { return t.flag ? flagImg(t.flag) : null; }));
+    var fc = await symImg('px-faceit10');
+    var codes = {}; D.rows.forEach(function (rs) { rs.forEach(function (r) { if (r.c) codes[r.c] = 1; }); });
+    var fimg = {}; await Promise.all(Object.keys(codes).map(async function (c) { fimg[c] = await flagImg(c); }));
+    function px(img, x, y, w, h) { var sm = g.imageSmoothingEnabled; g.imageSmoothingEnabled = false; g.drawImage(img, Math.round(x), Math.round(y), w, h); g.imageSmoothingEnabled = sm; }
+    function num(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+    function eloOf(rs) { var e = rs.filter(function (r) { return r.elo; }).sort(function (a, b) { return (b.r || 0) - (a.r || 0); }).slice(0, 5); return e.length >= 3 ? e.reduce(function (a, r) { return a + r.elo; }, 0) / e.length : null; }
+    var anyElo = D.rows.some(function (rs) { return rs.some(function (r) { return r.elo; }); });
+
+    // ---- header: logo, flag, name, ranks and mean elo a side; the score in the middle ----
+    var HH = 190, pad = 12, hx = X + pad, hy = Y + pad, hw = Wd - 2 * pad;
+    g.fillStyle = C.face; g.fillRect(hx, hy, hw, HH); bevel(g, hx, hy, hw, HH, true, 3);
+    var LS = HH - 24, mid = X + Wd / 2, cw = 250;
+    for (var k = 0; k < 2; k++) {
+      var t = teams[k], lx = k ? hx + hw - 12 - LS : hx + 12, has = teamLogo(g, logos[k], lx, hy + 12, LS);
+      var edge = has ? (k ? lx - 28 : lx + LS + 28) : (k ? hx + hw - 24 : hx + 24), room = Math.abs((k ? mid + cw : mid - cw) - edge);
+      var fw = tfl[k] ? 16 * 4 + 20 : 0, n1 = hy + 66, n2 = hy + 136;
+      g.font = '76px ' + FONT; var nm = fit(g, String(t.n).toUpperCase(), room - fw), nw = g.measureText(nm).width;
+      var nx = k ? edge - nw : edge + fw;
+      if (tfl[k]) teamFlag(g, tfl[k], k ? nx - fw : edge, n1, 4);
+      g.fillStyle = tcol[k]; g.fillText(nm, nx, n1);
+      // second line: world rank, standing, mean FACEIT elo of the five
+      var bits = []; if (t.w) bits.push(['W#' + t.w, C.white]); if (t.st) bits.push([t.st, C.lilac]);
+      var el = eloOf(D.rows[k]); if (el) bits.push([num(el), C.white, 1]);
+      g.font = '40px ' + FONT; var gap = 32, tw = bits.reduce(function (a, b) { return a + g.measureText(b[0]).width + (b[2] && fc ? 44 : 0); }, 0) + gap * Math.max(0, bits.length - 1);
+      var bx = k ? edge - tw : edge;
+      bits.forEach(function (b) { if (b[2] && fc) { px(fc, bx, n2 - 18, 32, 32); bx += 44; } g.fillStyle = b[1]; g.fillText(b[0], bx, n2); bx += g.measureText(b[0]).width + gap; });
+    }
+    g.textAlign = 'center';
+    g.font = '30px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, String(D.ev || '').toUpperCase(), cw * 2 + 200), mid, hy + 30);
+    g.font = '112px ' + FONT;
+    var s0 = String(sc[0]), s1 = String(sc[1]), dw = g.measureText('–').width, w0 = g.measureText(s0).width, w1 = g.measureText(s1).width;
+    g.textAlign = 'left'; var sx = mid - (w0 + dw + w1) / 2 + (w0 - w1) / 2 * 0;
+    sx = mid - dw / 2 - w0; g.fillStyle = won ? C.teal : C.white; g.fillText(s0, sx, hy + 100);
+    g.fillStyle = C.lilac; g.fillText('–', mid - dw / 2, hy + 100);
+    g.fillStyle = won ? C.white : C.down; g.fillText(s1, mid + dw / 2, hy + 100);
+    g.textAlign = 'center'; g.font = '30px ' + FONT; g.fillStyle = C.lilac;
+    var idx = onMap ? D.maps.indexOf(onMap) + 1 : 0;
+    var sub = series ? 'BO' + D.bo + ' · ' + rf + '–' + ra + ' ROUNDS' : (D.maps.length > 1 && D.sc ? 'MAP ' + idx + ' OF ' + D.maps.length + ' · SERIES ' + D.sc[0] + '–' + D.sc[1] : String(cm[0].m).toUpperCase() + ' · ' + (rf + ra) + ' ROUNDS');
+    g.fillText(sub, mid, hy + 166); g.textAlign = 'left';
+
+    // ---- the two tables ----
+    var BH = 276, ty0 = hy + HH + pad, tH = Y + Ht - pad - BH - pad - ty0, gapT = 10;
+    var nR = D.rows[0].length + D.rows[1].length + 2, rowH = Math.min(56, Math.floor((tH - gapT) / nR)), size = Math.max(24, Math.min(36, Math.round(rowH * 0.7)));
+    var sg1 = function (v) { return v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1); };
+    var sgi = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v); };
+    var tone = function (v) { return v > 0 ? C.teal : v < 0 ? C.down : C.white; };
+    var cols = [
+      ['RWA', function (r) { return sg1(r.rwa); }, function (r) { return r.rwa == null ? C.lilac : r.rwa >= 2 ? C.teal : r.rwa <= -2 ? C.down : C.white; }, 1],
+      ['RATING', function (r) { return r.rt == null ? '—' : r.rt.toFixed(2); }],
+      ['K', function (r) { return r.k; }], ['D', function (r) { return r.d; }], ['A', function (r) { return r.a; }],
+      ['+/−', function (r) { return sgi(r.k - r.d); }, function (r) { return tone(r.k - r.d); }],
+      ['ADR', function (r) { return r.adr; }], ['HS%', function (r) { return r.hs; }],
+      ['ENTRY ±', function (r) { return sgi(r.ep); }, function (r) { return tone(r.ep); }],
+      ['CLUTCH', function (r) { return r.cl; }],
+      ['3K·4K·5K', function (r) { return r.mk.join('·'); }],
+      ['UTIL', function (r) { return r.ut; }], ['FLASHED', function (r) { return r.fl; }]];
+    if (anyElo) cols.push(['FACEIT', function (r) { return r.elo ? num(r.elo) : '—'; }, function () { return C.lilac; }, 0, 1]);
+    var bsz = Math.round(size * 0.62);
+    function badges(r) { var b = []; if (r.sub) b.push(['SUB', '#ffd166', 0]); if (r.s) b.push(['SERIES MVP', C.teal, 1]); if (r.mvp) b.push([(series || D.maps.length > 1 ? 'MAP MVP' : 'MVP') + (r.mvp > 1 ? ' ×' + r.mvp : ''), C.lilac, 0]); return b; }
+    function badgeW(b) { g.font = bsz + 'px ' + FONT; var w = g.measureText(b[0]).width + bsz; g.font = size + 'px ' + FONT; return w; }
+    g.font = size + 'px ' + FONT;
+    var flW = Math.round(size * 1.2), nameW = 0;
+    D.rows.forEach(function (rs) { rs.forEach(function (r) { var w = flW + 12 + g.measureText(r.n).width + badges(r).reduce(function (a, b) { return a + badgeW(b) + 10; }, 6); nameW = Math.max(nameW, w); }); });
+    nameW = Math.max(nameW, g.measureText(String(D.them.n).toUpperCase()).width, 360) + size;
+    var gw = Wd - 2 * pad, cwd = cols.map(function (c) {
+      g.font = bsz + 'px ' + FONT; var m = g.measureText(c[0]).width + (c[4] && fc ? bsz + 8 : 0); g.font = size + 'px ' + FONT;
+      D.rows.forEach(function (rs) { rs.forEach(function (r) { m = Math.max(m, g.measureText(String(c[1](r))).width); }); });
+      return m + size * 0.9;
+    });
+    var totW = cwd.reduce(function (a, b) { return a + b; }, 0), spare = gw - nameW - totW;
+    if (spare > 0) { var give = Math.min(spare, 160); nameW += give; cwd = cwd.map(function (w) { return w + (spare - give) / cwd.length; }); }
+    else { var kf = (gw - nameW) / totW; cwd = cwd.map(function (w) { return w * kf; }); }
+    var y = ty0 + Math.max(0, Math.floor((tH - gapT - nR * rowH) / 2));
+    for (var ti = 0; ti < 2; ti++) {
+      var x0 = X + pad, rs = D.rows[ti];
+      g.fillStyle = C.face; g.fillRect(x0, y, gw, rowH - 4); bevel(g, x0, y, gw, rowH - 4, true, 2);
+      var hcy = y + (rowH - 4) / 2, cx = x0 + nameW;
+      g.font = size + 'px ' + FONT; g.fillStyle = tcol[ti]; g.fillText(fit(g, String(teams[ti].n).toUpperCase(), nameW - size), x0 + size * 0.4, hcy);
+      g.font = bsz + 'px ' + FONT; g.fillStyle = C.lilac; g.textAlign = 'right';
+      cols.forEach(function (c, i) { var rx = cx + cwd[i] - size * 0.45; g.fillText(c[0], rx, hcy); if (c[4] && fc) px(fc, rx - g.measureText(c[0]).width - bsz - 8, hcy - bsz / 2, bsz, bsz); cx += cwd[i]; });
+      g.textAlign = 'left'; y += rowH;
+      for (var ri = 0; ri < rs.length; ri++) {
+        var r = rs[ri], cy = y + rowH / 2, tx = x0 + size * 0.4;
+        if (ri % 2) { g.fillStyle = 'rgba(36,26,58,0.35)'; g.fillRect(x0, y, gw, rowH); }
+        if (series ? r.s : r.mvp) { g.fillStyle = 'rgba(127,255,212,0.10)'; g.fillRect(x0, y, gw, rowH); g.fillStyle = C.teal; g.fillRect(x0, y, 6, rowH); }
+        var fi = r.c ? fimg[r.c] : null;
+        if (fi) px(fi, tx, cy - Math.round(flW * 11 / 16 / 2), flW, Math.round(flW * 11 / 16));
+        tx += flW + 12;
+        g.font = size + 'px ' + FONT; g.fillStyle = r.me || r.s || r.mvp ? C.white : C.lilac; g.fillText(r.n, tx, cy); tx += g.measureText(r.n).width + 16;
+        badges(r).forEach(function (b) {
+          var bw = badgeW(b), bh = Math.round(bsz * 1.5);
+          if (b[2]) { g.fillStyle = C.title; g.fillRect(tx, cy - bh / 2, bw, bh); bevel(g, tx, cy - bh / 2, bw, bh, true, 2); }
+          else { g.fillStyle = C.dark; g.fillRect(tx, cy - bh / 2, bw, bh); }
+          g.font = bsz + 'px ' + FONT; g.fillStyle = b[1]; g.fillText(b[0], tx + bsz / 2, cy + 1); tx += bw + 10;
+        });
+        g.font = size + 'px ' + FONT; g.textAlign = 'right'; cx = x0 + nameW;
+        cols.forEach(function (c, i) {
+          if (c[3]) { g.fillStyle = C.dark; g.fillRect(cx + 4, y + 3, cwd[i] - 8, rowH - 6); g.fillStyle = C.teal; g.fillRect(cx + 4, y + rowH - 6, cwd[i] - 8, 3); }
+          g.fillStyle = c[2] ? c[2](r) : C.white; g.fillText(String(c[1](r)), cx + cwd[i] - size * 0.45, cy); cx += cwd[i];
+        });
+        g.textAlign = 'left'; y += rowH;
+      }
+      y += gapT;
+    }
+
+    // ---- bottom band: round differential, team totals, MVPs ----
+    var by = Y + Ht - pad - BH, gp = 12, chW = Math.round(gw * 0.44), tmW = Math.round(gw * 0.24), mvW = gw - chW - tmW - 2 * gp;
+    function panel(x, w, title, right) {
+      g.fillStyle = C.face; g.fillRect(x, by, w, BH); bevel(g, x, by, w, BH, true, 3);
+      g.font = '28px ' + FONT; g.fillStyle = C.lilac; g.fillText(title, x + 20, by + 30);
+      if (right) { g.fillStyle = right[1]; g.fillText(right[0], x + w - 20 - g.measureText(right[0]).width, by + 30); }
+    }
+    // chart: cumulative round differential at every score FACEIT reports (half, full time, overtime)
+    var byHalf = cm.every(function (m) { return m.h; }), diff = rf - ra;
+    var cxp = X + pad; panel(cxp, chW, 'ROUND DIFFERENTIAL · ' + (byHalf ? 'BY HALF' : 'BY MAP'), [sgi(diff) + ' ROUNDS', tone(diff)]);
+    var px0 = cxp + 20, pw = chW - 40, py0 = by + 54, ph = BH - 54 - 16, labT = 34, labB = 32;
+    g.fillStyle = C.dark; g.fillRect(px0, py0, pw, ph); bevel(g, px0, py0, pw, ph, false, 2);
+    var nodes = [{ r: 0, d: 0 }], bands = [], R = 0, Dv = 0;
+    cm.forEach(function (m) {
+      var parts = m.h || [[m.rf, m.ra]], st = R, segs = [];
+      parts.forEach(function (p, i) { var a = R; R += p[0] + p[1]; Dv += p[0] - p[1]; nodes.push({ r: R, d: Dv, end: i === parts.length - 1 }); segs.push({ a: a, b: R, s: p, ot: i === 2 }); });
+      bands.push({ a: st, b: R, m: m, segs: segs });
+    });
+    var lo = Math.min.apply(null, nodes.map(function (n) { return n.d; })), hi = Math.max.apply(null, nodes.map(function (n) { return n.d; }));
+    lo = Math.min(lo - 1, -2); hi = Math.max(hi + 1, 2);
+    var ix0 = px0 + 14, iw = pw - 28, iy0 = py0 + labT + 22, ih = ph - labT - labB - 44;
+    var xs = function (r) { return ix0 + iw * r / R; }, ys = function (d) { return iy0 + ih * (hi - d) / (hi - lo); };
+    bands.forEach(function (b, i) {
+      var bx0 = Math.round(xs(b.a)), bx1 = Math.round(xs(b.b));
+      if (i % 2) { g.fillStyle = 'rgba(200,199,255,0.06)'; g.fillRect(bx0, py0 + 4, bx1 - bx0, ph - 8); }
+      if (i) { g.fillStyle = C.title; g.fillRect(bx0 - 2, py0 + 4, 4, ph - 8); }
+      g.font = '26px ' + FONT; var lab = String(b.m.m).toUpperCase() + ' ', scT = b.m.rf + '–' + b.m.ra, lw = g.measureText(lab + scT).width, lxm = (bx0 + bx1) / 2 - lw / 2;
+      if (lw > bx1 - bx0 - 8) { lab = ''; lw = g.measureText(scT).width; lxm = (bx0 + bx1) / 2 - lw / 2; }
+      g.fillStyle = C.lilac; g.fillText(lab, lxm, py0 + 22); g.fillStyle = b.m.w ? C.teal : C.down; g.fillText(scT, lxm + g.measureText(lab).width, py0 + 22);
+      if (b.m.h) b.segs.forEach(function (s, j) {
+        var sx0 = xs(s.a), sx1 = xs(s.b);
+        if (j) { g.fillStyle = 'rgba(200,199,255,0.25)'; for (var dy = py0 + labT + 4; dy < py0 + ph - 8; dy += 12) g.fillRect(Math.round(sx0) - 1, dy, 2, 6); }
+        g.font = '22px ' + FONT; var st = (s.ot ? 'OT ' : '') + s.s[0] + '–' + s.s[1], sw = g.measureText(st).width;
+        if (sw < sx1 - sx0 - 6) { g.fillStyle = C.lilac; g.fillText(st, (sx0 + sx1) / 2 - sw / 2, py0 + ph - 20); }
+      });
+    });
+    var zy = Math.round(ys(0)); g.fillStyle = 'rgba(200,199,255,0.45)'; g.fillRect(ix0, zy - 1, iw, 2);
+    var q = 6;
+    for (var ni = 1; ni < nodes.length; ni++) {
+      var a = nodes[ni - 1], b = nodes[ni], xa = xs(a.r), xb = xs(b.r);
+      for (var xx = Math.round(xa / q) * q; xx < xb; xx += q) {
+        var f = Math.max(0, Math.min(1, (xx + q / 2 - xa) / (xb - xa))), dv = a.d + (b.d - a.d) * f, yy = Math.round(ys(dv) / q) * q;
+        g.fillStyle = dv >= 0 ? 'rgba(127,255,212,0.22)' : 'rgba(255,158,199,0.22)'; g.fillRect(xx, Math.min(yy, zy), q, Math.abs(zy - yy));
+        g.fillStyle = dv > 0 ? C.teal : dv < 0 ? C.down : C.white; g.fillRect(xx, yy - q / 2, q, q);
+      }
+    }
+    g.font = '24px ' + FONT;
+    nodes.forEach(function (n, i) {
+      if (!i) return;
+      var nxp = Math.round(xs(n.r)), nyp = Math.round(ys(n.d)), s = n.end ? 16 : 12;
+      g.fillStyle = C.dark; g.fillRect(nxp - s / 2 - 3, nyp - s / 2 - 3, s + 6, s + 6);
+      g.fillStyle = n.d > 0 ? C.teal : n.d < 0 ? C.down : C.white; g.fillRect(nxp - s / 2, nyp - s / 2, s, s);
+      var lt = sgi(n.d) || '0', lw = g.measureText(lt).width, ly = n.d >= 0 ? nyp - 26 : nyp + 28;
+      if (ly < iy0 - 18) ly = nyp + 28; if (ly > iy0 + ih + 18) ly = nyp - 26;
+      var lx = Math.max(ix0, Math.min(n.end ? nxp - lw - 16 : nxp - lw / 2, ix0 + iw - lw));
+      g.fillStyle = C.dark; g.fillRect(lx - 4, ly - 14, lw + 8, 28); g.fillStyle = C.white; g.fillText(lt, lx, ly);
+    });
+
+    // team totals: 1NT on the left, the opponent on the right, a split bar between
+    var tx0 = cxp + chW + gp; panel(tx0, tmW, 'TEAM TOTALS');
+    function tot(k, fn) { return D.rows[k].reduce(function (a, r) { return a + fn(r); }, 0); }
+    var rounds = rf + ra, stats = [
+      ['KILLS', function (r) { return r.k; }, 0], ['ADR', function (r) { return (r.adr || 0) * (r.r || rounds) / rounds; }, 1],
+      ['OPENING DUELS', function (r) { return r.ew || 0; }, 0], ['CLUTCHES', function (r) { return r.cl; }, 0],
+      ['3K+ ROUNDS', function (r) { return r.mk[0] + r.mk[1] + r.mk[2]; }, 0], ['UTIL DAMAGE', function (r) { return r.ut; }, 0]];
+    var sH = (BH - 54 - 12) / stats.length, vW = 110, barX = tx0 + 20 + vW, barW = tmW - 40 - 2 * vW;
+    stats.forEach(function (s, i) {
+      var a = tot(0, s[1]), b = tot(1, s[1]), cy = by + 54 + sH * i + sH / 2, sh = a + b > 0 ? a / (a + b) : 0.5;
+      var fa = num(a), fb = num(b); a = Math.round(a); b = Math.round(b);
+      g.font = '30px ' + FONT; g.fillStyle = a > b ? C.teal : C.white; g.fillText(fa, tx0 + 20, cy);
+      g.fillStyle = b > a ? C.down : C.white; g.fillText(fb, tx0 + tmW - 20 - g.measureText(fb).width, cy);
+      g.font = '20px ' + FONT; g.fillStyle = C.lilac; var lw = g.measureText(s[0]).width; g.fillText(s[0], barX + barW / 2 - lw / 2, cy - 9);
+      var bh = 8, bw0 = Math.round(barW * sh / 2) * 2; g.fillStyle = C.teal; g.fillRect(barX, cy + 8, bw0 - 2, bh); g.fillStyle = C.down; g.fillRect(barX + bw0 + 2, cy + 8, barW - bw0 - 2, bh);
+    });
+
+    // MVPs: the card's own MVP on top (series, or the map's), then every map with its MVP
+    var mx0 = tx0 + tmW + gp; panel(mx0, mvW, 'MVP');
+    function line(r) { return r ? [r.rwa != null ? ['RWA ' + sg1(r.rwa), r.rwa >= 0 ? C.teal : C.down] : null, [r.k + '–' + r.d + (r.a != null ? '–' + r.a : ''), C.white], [Math.round(r.adr) + ' ADR', C.lilac]].filter(Boolean) : []; }
+    var topR = null, topLab = '';
+    if (series && D.smvp) { topR = D.rows[0].filter(function (r) { return r.n === D.smvp.name; })[0] || D.smvp; topLab = 'SERIES MVP'; }
+    else if (!series) { topR = D.rows[0].filter(function (r) { return r.mvp; })[0] || null; topLab = D.maps.length > 1 ? 'MAP MVP' : 'MVP'; }
+    var my = by + 54, mxi = mx0 + 20, mwi = mvW - 40;
+    if (topR) {
+      g.fillStyle = C.dark; g.fillRect(mxi, my, mwi, 104); bevel(g, mxi, my, mwi, 104, false, 2);
+      g.font = '24px ' + FONT; var bw = g.measureText(topLab).width + 24; g.fillStyle = C.title; g.fillRect(mxi + 14, my + 14, bw, 36); bevel(g, mxi + 14, my + 14, bw, 36, true, 2);
+      g.fillStyle = C.teal; g.fillText(topLab, mxi + 26, my + 33);
+      var nx2 = mxi + 14 + bw + 18, tf = topR.c ? fimg[topR.c] : null;
+      if (tf) { px(tf, nx2, my + 32 - 17, 48, 33); nx2 += 60; }
+      g.font = '44px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, topR.n || topR.name, mxi + mwi - 14 - nx2), nx2, my + 33);
+      g.font = '30px ' + FONT; var lx2 = mxi + 14;
+      line(topR).forEach(function (b, i) { if (i) { g.fillStyle = C.lilac; g.fillText('·', lx2, my + 78); lx2 += 22; } g.fillStyle = b[1]; g.fillText(b[0], lx2, my + 78); lx2 += g.measureText(b[0]).width + 12; });
+      if (series && D.smvp && D.smvp.mapMvps) { var t2 = D.smvp.mapMvps + ' MAP MVP' + (D.smvp.mapMvps > 1 ? 'S' : ''); g.fillStyle = C.lilac; if (lx2 + 30 + g.measureText(t2).width < mxi + mwi - 10) { g.fillText('·', lx2, my + 78); g.fillText(t2, lx2 + 22, my + 78); } }
+      my += 116;
+    }
+    if (D.maps.length > 1) {
+      var mh = Math.min(40, (by + BH - 12 - my) / D.maps.length), ms = Math.min(30, Math.round(mh * 0.74));
+      g.font = ms + 'px ' + FONT; var mapW = 0; D.maps.forEach(function (m) { mapW = Math.max(mapW, g.measureText(String(m.m).toUpperCase()).width); });
+      D.maps.forEach(function (m, i) {
+        var cy = my + mh * i + mh / 2, xx = mxi + 14;
+        if (m.on) { g.fillStyle = 'rgba(127,255,212,0.10)'; g.fillRect(mxi, cy - mh / 2, mwi, mh); g.fillStyle = C.teal; g.fillRect(mxi, cy - mh / 2, 6, mh); }
+        g.font = ms + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText(String(m.m).toUpperCase(), xx, cy); xx += mapW + 20;
+        var st = m.rf + '–' + m.ra; g.fillStyle = m.w ? C.teal : C.down; g.fillText(st, xx, cy); xx += g.measureText('00–00').width + 20;
+        if (m.mvp) {
+          var rr = m.mr != null ? sg1(m.mr) : '', rw = rr ? g.measureText(rr).width : 0, pr = D.rows[0].filter(function (r) { return r.n === m.mvp; })[0], pf = pr && pr.c ? fimg[pr.c] : null;
+          if (pf) { var fh = Math.round(ms * 0.8), fw2 = Math.round(fh * 16 / 11); px(pf, xx, cy - fh / 2, fw2, fh); xx += fw2 + 10; }
+          g.fillStyle = C.white; g.fillText(fit(g, m.mvp, mxi + mwi - 14 - rw - 16 - xx), xx, cy);
+          if (rr) { g.fillStyle = m.mr >= 0 ? C.teal : C.down; g.fillText(rr, mxi + mwi - 14 - rw, cy); }
+        }
+      });
+    } else {
+      // one map: the leaders across both fives
+      var all = D.rows[0].map(function (r) { return [r, 0]; }).concat(D.rows[1].map(function (r) { return [r, 1]; }));
+      var lead = [['KILLS', function (r) { return r.k; }, function (v) { return v; }], ['ADR', function (r) { return r.adr; }, function (v) { return v; }], ['ENTRY ±', function (r) { return r.ep; }, sgi]];
+      var lh = Math.min(40, (by + BH - 12 - my) / lead.length);
+      lead.forEach(function (L, i) {
+        var best = all.slice().sort(function (a, b) { return L[1](b[0]) - L[1](a[0]); })[0], cy = my + lh * i + lh / 2, xx = mxi + 14;
+        g.font = '24px ' + FONT; g.fillStyle = C.lilac; g.fillText(L[0], xx, cy); xx += 130;
+        var pf = best[0].c ? fimg[best[0].c] : null; if (pf) { px(pf, xx, cy - 12, 35, 24); xx += 45; }
+        g.font = '30px ' + FONT; var v = String(L[2](L[1](best[0]))), vw = g.measureText(v).width;
+        g.fillStyle = tcol[best[1]]; g.fillText(fit(g, best[0].n, mxi + mwi - 14 - vw - 16 - xx), xx, cy);
+        g.fillStyle = C.white; g.fillText(v, mxi + mwi - 14 - vw, cy);
+      });
+    }
+    return F.canvas;
+  }
+
   // ---- LAURSEN_111 social data: count, change, pace, goal progress bars, latest milestone per network ----
   async function buildSocial(win, btn) {
     var d; try { d = JSON.parse(btn.getAttribute('data-gfx-social')); } catch (e) { return null; }
@@ -5927,7 +6182,7 @@
       if (mode === 'payroll') { var pc2 = await buildPayroll(win, btn); if (pc2) preview(pc2, 'arkboard-payroll-' + (pc2._name || 'team')); return; }
       if (mode === 'watch') { var wc = await buildWatch(win, btn); if (wc) preview(wc, 'arkboard-games-to-watch'); return; }
       var canvas = mode === 'term' ? await buildTerm(win, btn) : mode === 'pcard' ? await buildPCard(win, btn.closest('tr[class*="__detail"]').previousElementSibling) : mode === 'card' ? await buildCard(win, btn) : mode === 'team' ? await buildTeamCard(win, btn) : mode === 'class' ? await buildClassCard(win, btn) : mode === 'builder' ? await buildBuilder(win, btn) : mode === 'cbbplan' ? await buildCbbPlan(win, btn) : mode === 'coach' ? await buildCoach(win, btn) : mode === 'games' ? await buildGames(win, btn) : mode === 'game' ? await buildGame(win, btn) : mode === 'method' ? await buildMethod(win, btn) : mode === 'rank' ? await buildRank(win, btn) : mode === 'rq' ? await buildRQ(win, btn) : mode === 'bracket' ? await buildBracket(win, btn) : mode === 'pickem' ? await buildPickem(win, btn) : mode === 'perf' ? await buildPerf(win, btn) : mode === 'depth' ? await buildDepth(win, btn)
-        : mode === 'lz-social' ? await buildSocial(win, btn) : mode === 'esea-box' ? await buildEseaBox(win, btn) : mode === 'esea-season' ? await buildEseaSeason(win, btn)
+        : mode === 'lz-social' ? await buildSocial(win, btn) : mode === 'esea-box' ? await buildEseaBox(win, btn) : mode === 'esea-match' ? await buildEseaMatch(win, btn) : mode === 'esea-season' ? await buildEseaSeason(win, btn)
         : mode === 'esea-summary' ? await buildEseaSummary(win, btn)
         : mode === 'esea-bracket' ? await buildEseaBracket(win, btn)
         : mode === 'esea-fan' ? await buildFan(win, btn) : mode === 'esea-team' ? await buildTeam(win, btn) : await build(win, btn);

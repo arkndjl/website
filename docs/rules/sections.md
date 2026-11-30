@@ -21,6 +21,8 @@
 - Use the real 1NT logo (disco ball, lilac band), never a redrawn one. No jerseys, stickers or 1NT brand kit on the
   site unless Noah asks again. 1NT is player-owned.
 - 1NT and LAURSEN_111 stats come from one synced source.
+- MVPs (Noah, Nov 30): a map MVP a map and a series MVP a series of two or more maps, always counted and labelled apart
+  (`scripts/series_mvp.mjs`). The box score card charts only the half and overtime scores FACEIT reports, never invented rounds.
 - Caster hub (Noah, Nov 30): 1NT > caster holds what the caster reads on air and the OBS browser sources; its numbers are
   the preview's own, never a second model (CLAUDE.md, Caster hub).
 - 1NT numbers (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page, the FACEIT elo column beside it "FACEIT"; the

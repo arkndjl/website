@@ -1273,6 +1273,21 @@
      ]
     },
     {
+     "term": "Map MVP / series MVP (1NT)",
+     "short": "The 1NT player with the best RWA on a map, and the one with the best RWA over a whole series.",
+     "body": [
+      "The map MVP is the 1NT player with the highest RWA on that map. The opponent credit inside a map RWA is the same for all five, so within one map this is the best round win % added. ARK Rating stands in when a map has no RWA, and a tie goes to the player with more kills.",
+      "The series MVP is given once a series of two or more played maps, beside the map MVPs. A player's series RWA is his map RWA weighted by each map's rounds, over the maps he played, and the series MVP is the best series RWA on 1NT among the players who were in at least half of the series' rounds, so a one-map stand-in cannot take it over a player who carried three maps. Ties go to more kills. A best of one has a map MVP and no series MVP.",
+      "A player can take the series without taking a map, since the steadiest line over 70 rounds can beat three different one-map highs, and the season table counts the two apart (MVP and S MVP).",
+      "The box score card draws the round differential from the scores FACEIT reports, which are each map's first half, second half and overtime. FACEIT's Data API has no round-by-round score, so the line has a point at each half and runs straight between them, and no round inside a half is known.",
+      "Both are descriptive awards on a tested metric, with no held-out test of their own."
+     ],
+     "where": "1NT match log, box score cards, season stats",
+     "sports": [
+      "CS2"
+     ]
+    },
+    {
      "term": "SPW+ / RPW+ / xHold / xBreak",
      "short": "Serve and return points won over an average top-100 player, opponent-adjusted.",
      "body": [
