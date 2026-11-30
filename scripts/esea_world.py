@@ -323,6 +323,45 @@ def main():
         if f"{rg} {dv}" in promo and tid != ME:
             board.append({"w": teams[tid]["w"], "a": teams[tid]["a"], "t": teams[tid]["t"], "s": teams[tid]["s"], "id": tid,
                           "n": tname.get(tid) or tid, "rg": rg, "div": dv, "ros": [q[1] for q in ros]})
+    # the whole ladder for the CS2 ARK Ranking board (Noah, Nov 30): every ESEA five on it carries its roster, last
+    # match and an Elo on the board's scale (1500 = the average top-20 team, from the sort key alone), and every ranked
+    # pro team its world rank (its ARK rank plus the ESEA fives above its key)
+    top20 = float(np.mean(sorted(lad1, reverse=True)[:20])) if lad1 else 0.0
+    for tid in on:
+        rg, dv, ros, se, at = latest[tid]
+        teams[tid].update({"on": 1, "ros": [q[1] for q in ros], "last": dt.datetime.fromtimestamp(at, dt.timezone.utc).date().isoformat(),
+                           "elo": round(1500 + (arkz(val[tid]) - top20) * 400 / np.log(10))})
+    # one order: pro teams keep their ARK order, and a five sits after the pro teams whose key is above its own ("a"),
+    # so a pro team's world rank is its place among pro teams plus the fives seated at or before it
+    seats = sorted(teams[tid]["a"] for tid in on)
+    # prize money (Valve's ledger, scripts/data/cs2_prizes.json.gz) and S-tier events won (bo3.gg catalog), trailing
+    # 365 days; an ESEA five's titles are the division playoff finals it won in that time (the file has no prize amounts)
+    d365 = (today - dt.timedelta(days=365)).isoformat()
+    prize, won = defaultdict(float), defaultdict(int)
+    try:
+        for tk, dd, v in json.load(gzip.open(ROOT / "scripts" / "data" / "cs2_prizes.json.gz"))["prizes"]:
+            if dd >= d365:
+                prize[tk] += v
+        from cs2_data import key as ckey
+        for e in json.load(gzip.open(ROOT / "scripts" / "data" / "cs2_events.json.gz"))["events"].values():
+            ms = [m for m in e["matches"] if m[12] == "finished" and m[8]]
+            if len(ms) >= 7:
+                m = max(ms, key=lambda m: m[1])
+                if m[1][:10] >= d365:
+                    won[ckey(m[6] if m[8] == m[4] else m[7])] += 1
+    except (OSError, ValueError, KeyError) as ex:
+        print("prize ledger skipped:", ex)
+    fin = {}
+    for x in byat:
+        if x.get("stage") in X.PO_STAGES and x.get("winner") in ("faction1", "faction2") and ts(x) >= d365:
+            fin[(x["season"], x["region"], x["div"], x["stage"])] = x["f1" if x["winner"] == "faction1" else "f2"].get("id")
+    for k4, tid in fin.items():
+        if tid in teams and k4[0] < last:   # a finished season's last playoff match is its final
+            teams[tid]["titles"] = teams[tid].get("titles", 0) + 1
+    pro, i = {}, 0
+    for t in board_t:
+        i += 1
+        pro[t["k"]] = {"w": i + int(np.searchsorted(seats, i, side="right")), "prize": round(prize.get(t["k"], 0)), "titles": won.get(t["k"], 0)}
     pts = [x for x in (point(w, *keep[w]) for w in weeks) if x]
     now = point((today + dt.timedelta(days=1)).isoformat(), rt, tm)
     if not now:
@@ -334,6 +373,22 @@ def main():
     # World ladder by week (Nov 30): the week's ratings and field are point in time, and 1NT's share of every region's
     # ESEA fives rated above it that week (qw) is read off today's field, so a season with more teams does not move it.
     field = [v for v in cur]
+    # North America's own ladder (Noah, Nov 30): the ARK-rated teams Valve lists in the Americas outside South America
+    # (the board's flag) and the active NA ESEA fives; by week, 1NT's share of that week's NA ESEA fives above it (q)
+    # is read off today's NA field, as the world rank is
+    SOUTH = {"br", "ar", "cl", "uy", "pe", "co", "py", "bo", "ec", "ve"}
+    napro = sorted(W0 * t["pl"] / 400 + W1 * (t.get("vpts") or 400) / 400 for t in board_t
+                   if t.get("rg") == "Americas" and t.get("fl") not in SOUTH and t.get("pl") is not None)
+    nacur = sorted(val[tid] for tid in on if latest[tid][0] == "NA" and tid != ME)
+
+    def na_rank(s):
+        return 1 + sum(v > arkz(s) for v in napro) + sum(v > s for v in nacur)
+
+    def na_today(q):
+        if not nacur:
+            return None
+        return na_rank(nacur[min(len(nacur) - 1, max(0, int(round((1 - q) * (len(nacur) - 1)))))])
+    natotal = len(napro) + len(nacur) + 1
     total = len(lad1) + len(cur) + (0 if ME in on else 1)
 
     def on_today(q):
@@ -345,8 +400,10 @@ def main():
         x["raw"] = x["vrs"]
         x["vrs"] = on_today(x["qw"])
         x["of"] = total
+        x["nar"], x["narOf"] = na_today(x["q"]), natotal
     now["raw"], now["ark"] = now["vrs"], 1 + sum(v > arkz(now["s"]) for v in lad1)
     now["vrs"], now["of"], now["pool"], now["esea"] = teams[ME]["w"] if ME in teams else world(now["s"]), total, len(lad1), len(cur)
+    now["nar"], now["narOf"], now["naPro"] = na_rank(now["s"]), natotal, len(napro)
     for x in pts + [now]:
         x["q"], x["qw"] = round(x["q"], 3), round(x["qw"], 3)
         x.pop("field", None)
@@ -357,7 +414,7 @@ def main():
            "board": sorted(board, key=lambda b: -b["s"]),
            "link": {rg: {"off": round(v[0], 1), "n": v[1]} for rg, v in sorted(lk.items())},
            "gaps": {f"{k[0]} {k[1]}": v for k, v in sorted(dstart.items())}, "bridges": len(bridge),
-           "dedup": dedup, "idle": {"pro": AF["idlePro"], "esea": AF["idleEsea"]},
+           "pro": pro, "dedup": dedup, "idle": {"pro": AF["idlePro"], "esea": AF["idleEsea"]},
            "terms": {"playoff": round(AF["playoff"], 2), "h2h": AF["h2h"]}}
     bad = check(res)
     if bad:
