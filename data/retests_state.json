@@ -1,9 +1,9 @@
 {
-"asof":"2026-11-29",
-"n":138,
+"asof":"2026-11-30",
+"n":141,
 "count":{
 "watching":1,
-"waiting":133,
+"waiting":136,
 "shipped":4
 },
 "next":[
@@ -224,6 +224,38 @@
 "gate":"scripts/research/payrolls_nov28/test.py: Surplus on g+ beats record + payroll on held-out next-season points a game, t <= -2 and better in most seasons",
 "due":"2026-12-20",
 "est":0,
+"state":"waiting"
+},
+{
+"key":"arkrank_inputs",
+"t":"The ESEA world rating as an input: 1NT's match preview, and the start level of a new pro player in the CS2 player Elo",
+"sp":[
+"CS2"
+],
+"ar":"games",
+"kind":"deferred",
+"how":"hand",
+"was":"Nov 30: deferred, not run. The preview reads FACEIT Elo and the league power rating, and the pro Elo starts every new player at one level; the ESEA rating passed its own test the same day",
+"trigger":"deferred from the Nov 30 world rank rebuild",
+"gate":"preview: held log loss on NA league matches under the live preview with t <= -2; pro Elo: held series log loss under the live model with t by month <= -2, top 50 not worse",
+"due":"2026-12-21",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"arkrank_refit",
+"t":"World rank: settings and division levels refit with season 59 complete",
+"sp":[
+"CS2"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: settings chosen on seasons 54-55 passed held out (.687 to .652, t -4.94), but the held slope is 1.29 (EU Intermediate 2.01), so the rating is still too cautious there",
+"trigger":"ESEA Season 59 playoffs finished",
+"gate":"settings searched on seasons 54-57, held on 58 on: log loss under the live settings with t by month <= -2, no region and division worse at t >= 2",
+"due":"2027-01-10",
+"est":1,
 "state":"waiting"
 },
 {
@@ -742,6 +774,22 @@
 "pr":1398
 },
 "state":"shipped"
+},
+{
+"key":"arkrank_anchored",
+"t":"World rank: pro players fixed at their pro Elo inside the ESEA rating, on lineup-checked bridges",
+"sp":[
+"CS2"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: with bridges checked against the lineup and every setting searched on seasons 54-55, the anchored rating reached tune log loss .692 against .667 for the rating with no pro players inside it, so it was not picked; held out on seasons 56 on it scored .675 (the Nov 23 rating .687, the shipped one .652). Starting a new player at his teammates' level lost on tune too (.726 to .749)",
+"trigger":"ESEA Season 60 on file (two more seasons of pro series for the bridged players)",
+"gate":"tune log loss under the live rating's on the same seasons, then held log loss under it with t by month <= -2 and the scale check not worse",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
 },
 {
 "key":"cbb_vorx_level",
