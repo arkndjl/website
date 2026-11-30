@@ -14,7 +14,9 @@ For each side the board's XPM half (team-adjusted, toxpm / tdxpm), the box blend
 `nodpm` is the test behind nba_xpm.nodpm(): a row with no DPM line and under `cap` minutes takes BPM shrunk toward the
 low-minute mean blend by K minutes (K 0 = BPM alone, what the board did before), on next-season team net, each side and
 next-season player XPM r; any K from 100 up reads the same, and the 500-minute cap leaves regulars alone.
-Reported as they come out. -> data/nba_side_research.json"""
+`public` puts XPM beside every all-in-one number Basketball-Reference and databallr publish (BPM, DPM, win shares a 48,
+PER) on next season's team net rating, and the sides beside offensive and defensive win shares a 48; each is used as
+published. Reported as they come out. -> data/nba_side_research.json"""
 import json, os, sys
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..'); sys.path.insert(0, HERE)
@@ -35,6 +37,39 @@ def team_rows(vals, n, tgt):
     for r in R.P[R.P.year == n + 1].itertuples():
         rows[r.tm] = rows.get(r.tm, 0.0) + vals.get(r.pid, fill) * 5 * r.mp / R.TMP[(n + 1, r.tm)]
     return [(rows[t], tgt[(n + 1, t)]) for t in rows if (n + 1, t) in tgt]
+
+
+def bbref(n):
+    """pid -> PER, WS/48 and the two win-share halves a 48 from Basketball-Reference's advanced table (the TOT row)"""
+    import re
+    from nba_xpm import fetch, cell, num
+    tb = re.search(r'<table[^>]*id="advanced"[^>]*>(.*?)</table>', fetch(n, False), re.S); out = {}
+    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', tb.group(1), re.S):
+        c = dict(re.findall(r'data-stat="([^"]+)"[^>]*>(.*?)</t[dh]>', tr, re.S))
+        pid = re.search(r'/players/\w/(\w+)\.html', c.get('name_display', c.get('player', '')) or '')
+        g = lambda k: num(cell(c.get(k, '')))
+        if not pid or pid.group(1) in out or not g('mp'): continue
+        out[pid.group(1)] = {'per': g('per'), 'ws48': g('ws_per_48'), 'ows48': None if g('ows') is None else 48 * g('ows') / g('mp'),
+                             'dws48': None if g('dws') is None else 48 * g('dws') / g('mp')}
+    return out
+
+
+def public(pk):
+    B = {n: bbref(n) for n in range(2011, 2026)}
+    ext = lambda n, k: {pid: v[k] for pid, v in B[n].items() if pid in R.S[n]['p'] and v[k] is not None}
+    f = lambda q: np.array([R.r2(sum((q[n] for n in p), [])) for p in pk]); res = {}
+    def run(name, cols, rows_of, lead):
+        Q = {m: {n: rows_of(v(n), n) for n in R.TEAMPAIRS} for m, v in cols.items()}; a = f(Q[lead])
+        res[name] = {m: {'team': round(R.r2(sum(Q[m].values(), [])), 4), **({} if m == lead else {'p_better': round(float((a > f(Q[m])).mean()), 3),
+                         'pairsBetter': int(sum(R.r2(Q[lead][n]) > R.r2(Q[m][n]) for n in R.TEAMPAIRS))})} for m in cols}
+        print('public', name, res[name], flush=True)
+    run('net', {'XPM': lambda n: field(n, 'txpm'), 'BPM': lambda n: field(n, 'bpm'), 'DPM': lambda n: field(n, 'dpm'),
+                'WS/48': lambda n: ext(n, 'ws48'), 'PER': lambda n: ext(n, 'per')}, R.team_rows, 'XPM')
+    for sd, k in (('o', 'ows48'), ('d', 'dws48')):
+        X = sd.upper()
+        run(sd, {f'{X}-XPM': lambda n: field(n, f't{sd}xpm'), f'{X}-BPM': lambda n: field(n, f'{sd}bpm'), f'{X}-DPM': lambda n: field(n, f'{sd}dpm'),
+                 f'{X}WS/48': lambda n: ext(n, k)}, lambda v, n: team_rows(v, n, SIDE[sd]), f'{X}-XPM')
+    return res
 
 
 def describe(vals, n, tgt):
@@ -91,6 +126,7 @@ def main():
                                                        'pairsBetter': int(sum(R.r2(Q[lead][n]) > R.r2(Q[m][n]) for n in R.TEAMPAIRS))} for m in mm if m != lead}}
         print(sd, res['sides'][sd]['vs'])
     res['nodpm'] = nodpm(pk)
+    res['public'] = public(pk)
     json.dump(res, open(os.path.join(ROOT, 'data', 'nba_side_research.json'), 'w'), indent=1)
 
 

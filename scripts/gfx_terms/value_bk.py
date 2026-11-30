@@ -62,8 +62,9 @@ def sides(h):
         """the side against BPM's and DPM's half: next season's team rating on that side (test), then this season's team
         rating and next season's public halves (viz), all from scripts/nba_side_research.py"""
         M = R['sides'][sd]['metrics']; X = sd.upper()
-        ks = [f'{X}-XPM', f'{X}-DPM', f'{X}-BPM']; vs = R['sides'][sd]['vs']
-        test = {'t': f"next season's team {word} · R²", 'lo': False, 'unit': '', 'rows': [[k, M[k]['team'], 1 if k == ks[0] else 0] for k in ks],
+        ks = [f'{X}-XPM', f'{X}-DPM', f'{X}-BPM']; vs = R['sides'][sd]['vs']; ws = f'{X}WS/48'
+        test = {'t': f"next season's team {word} · R²", 'lo': False, 'unit': '',
+                'rows': [[k, M[k]['team'], 1 if k == ks[0] else 0] for k in ks] + [[ws, R['public'][sd][ws]['team'], 0]],
                 'n': f"{M[ks[0]]['n']} team seasons, {len(R['pairs'])} season pairs · ahead of {X}-BPM in {vs[ks[2]]['pairsBetter']}, {X}-DPM in {vs[ks[1]]['pairsBetter']}"}
         bars = [[f'{k} · this season', M[k]['describe'], 1 if k == ks[0] else 0] for k in ks] + [[f'{k} · next season', M[k]['avg'], 1 if k == ks[0] else 0] for k in ks]
         return test, {'kind': 'bars', 't': f"team {word} now, R² · public halves next, r", 'unit': '', 'rows': bars}
