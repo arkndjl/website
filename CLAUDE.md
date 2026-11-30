@@ -217,7 +217,9 @@
   walk forward on the two seasons before, never pooled.
 - Pugs (Nov 30, `test_d.py`): the elo grade left the win chance (`PREVIEW_W` rating 0; FACEIT elo alone was neutral on the forward
   log, t .46). League-only map splits (`leagueMapDevs` in scripts/esea_five.mjs) tied the lifetime FACEIT splits and neither beat no
-  map term; the map chance still reads the lifetime splits until Noah's call (retests `esea_official_maps`, `esea_official_grade`).
+  map term; Noah switched the map chance and the veto tool to league only (Nov 30): `mapDevs` reads the archive plus this season's
+  maps (names cached in rounds.json `MP`, 60 a run), K and coefficient from data/esea_game_research.json official.map (.105, so the
+  edges are small). Retests `esea_official_maps`, `esea_official_grade`.
 - Playoff stakes (Noah, Nov 30): once the bracket is drawn `s59_stakes` shows the playoffs: odds of Advanced, Season Finals and the
   title, series wins each takes through the upper and the lower bracket, win / lose this series, the finish split, prizes kept
   (`scripts/esea_playoffs.mjs` -> `bracket.odds.po` in data/esea.json; `--test` in the build gate).
