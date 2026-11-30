@@ -655,7 +655,7 @@ def build():
     # ARK and Elo read off the teams either side
     try:
         ew = json.loads((ROOT / "data" / "esea_world.json").read_text())["now"]
-        at = max(0, min(len(teams), int(ew["vrs"]) - 1))
+        at = max(0, min(len(teams), int(ew.get("ark") or ew["vrs"]) - 1))   # ark = the ARK Ranking equivalent
         res1 = []   # 1NT's ESEA series results (data/esea.json, scripts/fetch_esea.mjs)
         try:
             em = json.loads((ROOT / "data" / "esea.json").read_text()).get("matches") or []
@@ -686,9 +686,10 @@ def build():
         ewj = json.loads((ROOT / "data" / "esea_world.json").read_text())
         placed = [ewj["now"]["s"]] if any(t["k"] == "1nt" for t in teams) else []
         for b in ewj.get("board") or []:
-            if b["w"] > ARK_N:
+            ba = b.get("a") or b["w"]   # the ARK Ranking equivalent ("w" is the world ladder, ESEA fives counted)
+            if ba > ARK_N:
                 continue
-            at = min(len(teams), b["w"] - 1 + sum(s > b["s"] for s in placed))
+            at = min(len(teams), ba - 1 + sum(s > b["s"] for s in placed))
             placed.append(b["s"])
             teams.insert(at, {"rk": at + 1, "k": "esea-" + b["id"][:8], "n": b["n"], "ros": b.get("ros") or [],
                               "rg": "Europe" if b["rg"] == "EU" else "Americas" if b["rg"] == "NA" else "Asia",

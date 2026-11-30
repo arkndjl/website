@@ -171,7 +171,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-n1r]
   </div>
   <div class="n1r__body">
     <ul class="esea__tiles">
-      {{- with $now }}<li><span class="esea__v">#{{ .vrs }}</span><span class="esea__k" title="CS2 ARK Ranking spot 1NT's five would hold, of {{ .of }}; #{{ .na }} of {{ .naOf }} NA ESEA">ARK world</span></li>{{ end }}
+      {{- with $now }}<li><span class="esea__v">#{{ .vrs }}</span><span class="esea__k" title="1NT's five on one ladder of ARK-rated teams and this season's ESEA fives, of {{ .of }}; #{{ .na }} of {{ .naOf }} NA ESEA">ARK world</span></li>{{ end }}
       <li><span class="esea__v">{{ $st.w }}–{{ $st.l }}</span><span class="esea__k" title="S{{ $E.season }} {{ $nowDiv }} regular season, #{{ $st.rank }} of {{ $st.teams }}">S{{ $E.season }} {{ $nowDiv }}</span></li>
       {{- with $br.next }}{{ if ne .p nil }}<li><span class="esea__v">{{ printf "%.0f" (mul .p 100) }}%</span><span class="esea__k" title="series win % vs {{ .opp.name }} (seed {{ .opp.seed }})">vs {{ .opp.name }}</span></li>{{ end }}{{ end }}
       {{- $t4 := -1.0 }}{{ $t2 := -1.0 }}{{ $live := false }}

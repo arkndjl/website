@@ -101,7 +101,7 @@
   P.tape = function (d) {
     var u = d.us, t = d.them, last = function (x) { return (x.res || []).slice(-5); }, wins = function (x) { return last(x).filter(function (r) { return r.r === 'W'; }).length; };
     var rows = [
-      ['World rank', u.world, t.world, [400, 1], 0, 'the CS2 ARK Ranking spot the five would hold'],
+      ['World rank', u.world, t.world, [1000, 1], 0, 'one ladder of ARK-rated teams and this season\'s ESEA fives'],
       ['Seed', u.seed, t.seed, [48, 1], 0, 'playoff seed from the regular season'],
       ['Elo', u.st, t.st, [1, 5], 2, 'mean elo grade of the expected five in stars, on official maps'],
       ['FACEIT', u.elo, t.elo, [1800, 3200], 0, 'mean FACEIT elo of the expected five'],

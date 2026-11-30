@@ -168,7 +168,7 @@
         <span class="esea__k">1NT · S{{ $season }} record</span>
         {{ partial "px/digits.html" (dict "s" (printf "%d-%d" (int $r.w) (int $r.l)) "class" "esea__digits" "label" (printf "%d wins, %d losses" (int $r.w) (int $r.l))) }}
         {{- with $d.preview }}{{ with .talent.us }}<span class="esea__div">team elo {{ with . }}{{ partial "esea/stars.html" (dict "t" (dict "stars" (div (math.Round (mul (float .) 2)) 2) "exact" .)) }}{{ end }} {{ partial "num.html" (slice "%.2f" (float .)) }}</span>{{ end }}{{ end }}
-        {{- with $d.standing }}<span class="esea__div">{{ with site.Data.esea_world }}{{ with .now }}<b class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .tier }}">W#{{ .vrs }}</b> world · {{ end }}{{ end }}{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }} in the standings · {{ .board }}{{ with .group }} · {{ . }}{{ end }} · {{ .points }} pts</span>{{ end }}
+        {{- with $d.standing }}<span class="esea__div">{{ with site.Data.esea_world }}{{ with .now }}<b class="esea-rk" title="world rank: one ladder of ARK-rated teams and this season's ESEA fives · tier {{ .tier }}">W#{{ .vrs }}</b> world · {{ end }}{{ end }}{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }} in the standings · {{ .board }}{{ with .group }} · {{ . }}{{ end }} · {{ .points }} pts</span>{{ end }}
         {{- with $d.championship.name }}<span class="esea__div">{{ replaceRE "(?i)^ESEA League\\s*" "" . | replaceRE " - " " · " }}</span>{{ end }}
       </div>
     </div>
@@ -249,7 +249,7 @@
     <summary>
       <span class="esea-m__wk">{{ with .round }}wk {{ . }}{{ else }}{{ add $i 1 }}{{ end }}</span>
       <span class="esea-m__res">{{ .result }}</span>
-      <span class="esea-m__opp">{{ with .opp.avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}<span class="cfb__dim">vs</span> {{ .opp.name }}{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with .opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}</span>
+      <span class="esea-m__opp">{{ with .opp.avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}<span class="cfb__dim">vs</span> {{ .opp.name }}{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and this season's ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with .opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}</span>
       <span class="esea-m__maps">{{ range .maps }}<span class="esea-map" data-map="{{ .map }}">{{ .map }}</span>{{ end }}</span>
       <span class="esea-m__score">{{ if $multi }}<b title="series, maps">{{ $sw }}–{{ $sl }}</b><span class="esea-m__mapsc"> · {{ end }}{{ range $j, $x := .maps }}{{ if $j }} · {{ end }}{{ $x.rf }}–{{ $x.ra }}{{ end }}{{ if $multi }}</span>{{ end }}</span>
       <span class="esea-m__me">{{ with $mine.name }}<span class="cfb__dim">{{ $me }}</span> {{ $mine.k }}-{{ $mine.d }} · {{ $mine.adr }} ADR{{ end }}</span>
@@ -268,9 +268,9 @@
     {{- range .maps }}{{ $tiles = $tiles | append (dict "l" .map "v" (printf "%v–%v" .rf .ra) "t" (cond .win "up" "down")) }}{{ end }}
     <div class="esea-m__box esea-m__box--series" data-mt-pane="s">
       <p class="esea-m__head">{{ range .maps }}<span class="esea-map" data-map="{{ .map }}">{{ .map }}</span>{{ end }}
-        <b>1NT</b>{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}{{ with $st }} <span class="cfb__dim" title="standing">{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }}</span>{{ end }}
+        <b>1NT</b>{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and this season's ESEA fives · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}{{ with $st }} <span class="cfb__dim" title="standing">{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }}</span>{{ end }}
         <b class="esea-m__sc">{{ $sw }}–{{ $sl }}</b>
-        <b>{{ $m.opp.name }}</b>{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with $m.opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}
+        <b>{{ $m.opp.name }}</b>{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and this season's ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with $m.opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}
         <span class="cfb__dim">· {{ len .maps }} maps · {{ $ser.rf }}–{{ $ser.ra }} rounds</span>
         <button type="button" class="cfb__btn cfb__gfx esea-m__gfx" data-gfx data-gfx-mode="esea-box" data-gfx-date="{{ $dt }}" data-gfx-tiles="{{ jsonify $tiles }}" data-gfx-title="{{ $t1 }}{{ $sw }}–{{ $sl }} {{ $t2 }} :: SERIES" title="series box score graphic (16:9)">GFX</button></p>
       {{- partial "esea/boxtable.html" (dict "sides" (slice (slice "1NT" $ser.players) (slice $m.opp.name $ser.opp)) "me" $me "at" $m.at "unit" "series") }}
@@ -280,9 +280,9 @@
     {{- $rounds := add .rf .ra }}
     <div class="esea-m__box"{{ if $multi }} data-mt-pane="{{ $j }}" hidden{{ end }}>
       <p class="esea-m__head"><span class="esea-map" data-map="{{ .map }}">{{ .map }}</span>
-        <b>1NT</b>{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}{{ with $st }} <span class="cfb__dim" title="standing">{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }}</span>{{ end }}
+        <b>1NT</b>{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and this season's ESEA fives · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}{{ with $st }} <span class="cfb__dim" title="standing">{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }}</span>{{ end }}
         <b class="esea-m__sc">{{ .rf }}–{{ .ra }}</b>
-        <b>{{ $m.opp.name }}</b>{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with $m.opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}
+        <b>{{ $m.opp.name }}</b>{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and this season's ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with $m.opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}
         <span class="cfb__dim">· {{ $rounds }} rounds{{ with $st }} · current ARK Ranking{{ end }}</span>
         <button type="button" class="cfb__btn cfb__gfx esea-m__gfx" data-gfx data-gfx-mode="esea-box" data-gfx-date="{{ with $m.at }}{{ (time.In "America/New_York" (time (int (div . 1000)))).Format "Jan 2, 2006" }}{{ end }}" data-gfx-title="1NT {{ with $st }}{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }} {{ end }}{{ with site.Data.esea_world }}{{ with .now }}W#{{ .vrs }} {{ end }}{{ end }}{{ .rf }}–{{ .ra }} {{ $m.opp.name }}{{ with $m.opp.rank }} {{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}{{ end }}{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} W#{{ .w }}{{ end }}{{ end }} :: {{ .map }}" title="box score graphic (16:9)">GFX</button></p>
       {{- partial "esea/boxtable.html" (dict "sides" (slice (slice "1NT" .players) (slice $m.opp.name .opp)) "me" $me "at" $m.at "unit" "map") }}
@@ -668,9 +668,9 @@
   {{- if $pv }}{{ $o := $pv.opp }}
   <div class="esea-pv__body">
     <div class="esea-pv__head">
-      <div class="esea-pv__team"><b>1NT</b> {{ with $pv.talent.us }}{{ partial "esea/stars.html" (dict "t" (dict "stars" (div (math.Round (mul (float .) 2)) 2) "exact" .)) }}{{ end }}{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}<span class="cfb__dim">{{ with $pv.us.rank }}{{ if $pv.us.tied }}T-#{{ else }}#{{ end }}{{ . }} · {{ end }}{{ $pv.us.rec }} · elo {{ with $pv.us.elo }}{{ lang.FormatNumber 0 . }}{{ end }}</span></div>
+      <div class="esea-pv__team"><b>1NT</b> {{ with $pv.talent.us }}{{ partial "esea/stars.html" (dict "t" (dict "stars" (div (math.Round (mul (float .) 2)) 2) "exact" .)) }}{{ end }}{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and this season's ESEA fives · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}<span class="cfb__dim">{{ with $pv.us.rank }}{{ if $pv.us.tied }}T-#{{ else }}#{{ end }}{{ . }} · {{ end }}{{ $pv.us.rec }} · elo {{ with $pv.us.elo }}{{ lang.FormatNumber 0 . }}{{ end }}</span></div>
       <div class="esea-pv__mid"><span class="esea-pv__vs">VS</span><span class="esea-rk">Bo{{ $pv.bestOf | default 1 }}{{ with $pv.stage }} · {{ lower . }}{{ end }}</span><span class="cfb__dim esea-pv__when" data-at="{{ $pv.at }}">{{ (time.In "America/New_York" (time (int (div $pv.at 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span></div>
-      <div class="esea-pv__team is-them">{{ with $o.avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<b>{{ $o.name }}</b> {{ with $pv.talent.them }}{{ partial "esea/stars.html" (dict "t" (dict "stars" (div (math.Round (mul (float .) 2)) 2) "exact" .)) }}{{ end }}{{ with site.Data.esea_world }}{{ with index .teams ($o.id | default "") }} <span class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}<span class="cfb__dim">{{ with $o.rank }}{{ if $o.tied }}T-#{{ else }}#{{ end }}{{ . }} · {{ end }}{{ $o.rec }} · elo {{ with $o.elo }}{{ lang.FormatNumber 0 . }}{{ end }}</span></div>
+      <div class="esea-pv__team is-them">{{ with $o.avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<b>{{ $o.name }}</b> {{ with $pv.talent.them }}{{ partial "esea/stars.html" (dict "t" (dict "stars" (div (math.Round (mul (float .) 2)) 2) "exact" .)) }}{{ end }}{{ with site.Data.esea_world }}{{ with index .teams ($o.id | default "") }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and this season's ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}<span class="cfb__dim">{{ with $o.rank }}{{ if $o.tied }}T-#{{ else }}#{{ end }}{{ . }} · {{ end }}{{ $o.rec }} · elo {{ with $o.elo }}{{ lang.FormatNumber 0 . }}{{ end }}</span></div>
     </div>
     <div class="esea-pv__prob" title="win probability = log-odds blend: FACEIT elo {{ with $pv.w }}.{{ .elo }}{{ end }}, team elo (stars) {{ with $pv.w }}.{{ .rating }}{{ end }}{{ with $pv.rwa }}, RWA 1.0 (five {{ partial "num.html" (slice "%+.1f" (float .us)) }} v {{ partial "num.html" (slice "%+.1f" (float .them)) }}){{ else }}{{ with $pv.pelo }}, ESEA player Elo 1.0 (five {{ .us }} v {{ .them }}){{ end }}{{ end }} (S59 fit; map and role terms shown, unweighted)">
       <i style="width: {{ $pv.p.win }}%"></i><span>1NT {{ $pv.p.win }}%</span><span>{{ sub 100 $pv.p.win }}% {{ $o.name }}</span>
@@ -1082,7 +1082,7 @@
         {{- range $k, $t := slice .a .b }}{{ $n := add $k 1 }}{{ $won := or (eq $m.w $n) (and $m.bye (ne $t.name "BYE")) }}
         <a class="esea-br__t{{ if $won }} is-w{{ else if or $m.w $m.bye }} is-l{{ end }}{{ if or $t.tbd (eq $t.name "BYE") }} is-tbd{{ end }}{{ if eq $t.id "a6e9c61b-de50-47d4-9fc8-3f03a13c4d4a" }} is-1nt{{ end }}"{{ with $m.url }} href="{{ . }}" rel="noopener"{{ end }}>
           <span class="esea-br__sd">{{ with $t.seed }}{{ . }}{{ end }}</span>
-          <span class="esea-br__n">{{ if eq $t.name "BYE" }}bye{{ else }}{{ $t.name }}{{ end }}</span>{{ with $t.id }}{{ with index $wt . }}<span class="esea-br__wr" title="world rank: CS2 ARK Ranking equivalent">W#{{ .w }}</span>{{ end }}{{ end }}
+          <span class="esea-br__n">{{ if eq $t.name "BYE" }}bye{{ else }}{{ $t.name }}{{ end }}</span>{{ with $t.id }}{{ with index $wt . }}<span class="esea-br__wr" title="world rank: one ladder of ARK-rated teams and this season's ESEA fives">W#{{ .w }}</span>{{ end }}{{ end }}
           <b class="esea-br__v">{{ if $m.bye }}{{ if $won }}✓{{ end }}{{ else if $m.s }}{{ index $m.s $k }}{{ else if $m.p }}{{ $q := cond (eq $k 0) (float $m.p) (sub 1.0 (float $m.p)) }}{{ partial "num.html" (slice "%.0f" (mul $q 100)) }}%{{ end }}</b>
         </a>
         {{- end }}{{ with .rw }}
@@ -1102,7 +1102,7 @@
 {{- end }}
 
 {{- else if eq $part "world" }}
-{{- /* 1NT worldwide: the CS2 ARK Ranking spot its five would hold, NA ESEA rank, tier, weekly (data/esea_world.json, scripts/esea_world.py) */ -}}
+{{- /* 1NT worldwide: its five on one ladder of ARK-rated teams and ESEA fives, NA ESEA rank, tier, weekly (data/esea_world.json, scripts/esea_world.py) */ -}}
 {{- with site.Data.esea_world }}{{ $w := . }}{{ with .now }}{{ $now := . }}
 <div class="win lzf esea-wr{{ with $.Get "class" }} {{ . }}{{ end }}">
   <div class="win__title">
@@ -1111,7 +1111,7 @@
   </div>
   <div class="lzf__body">
     <ul class="esea__tiles lzf__tiles">
-      <li><span class="esea__v">#{{ $now.vrs }}</span><span class="esea__k" title="the CS2 ARK Ranking spot 1NT's five would hold, of {{ $now.of }} ARK-rated teams">world</span></li>
+      <li><span class="esea__v">#{{ $now.vrs }}</span><span class="esea__k" title="1NT's five among {{ $now.of }} teams: {{ $now.pool }} ARK-rated and {{ $now.esea }} ESEA fives this season">world</span></li>
       <li><span class="esea__v"><span class="cs__t cs__t--{{ $now.tier }}">T{{ $now.tier }}</span></span><span class="esea__k" title="Tier 5 = ESEA Advanced level, Tier 6 = ESEA Main level (region medians on the pro scale)">tier</span></li>
       <li><span class="esea__v">#{{ $now.na }}</span><span class="esea__k" title="among {{ $now.naOf }} NA ESEA teams this season (Advanced, Main, Intermediate)">NA ESEA</span></li>
       <li><span class="esea__v">{{ partial "num.html" (slice "%+.0f" (float $now.s)) }}</span><span class="esea__k" title="the five's mean player Elo plus Valve's Americas offset, pro scale">rating</span></li>
@@ -1135,7 +1135,7 @@
     </div>
     {{- end }}{{ end }}
   </div>
-  <div class="win__status"><span>CS2 ARK Ranking equivalent · ESEA S{{ index $w.seasons 0 }}–S{{ index $w.seasons 1 }} (FACEIT) on the pro scale · {{ (time $w.asof).Format "Jan 2" }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span>ARK-rated teams and ESEA fives on one ladder · ESEA S{{ index $w.seasons 0 }}–S{{ index $w.seasons 1 }} (FACEIT) on the pro scale · {{ (time $w.asof).Format "Jan 2" }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 {{- end }}{{ end }}
 
