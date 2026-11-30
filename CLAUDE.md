@@ -7,7 +7,8 @@
   secrets, private client or business work, personal contact details and betting stakes stay in memory only.
 - Design ([docs/rules/design.md](docs/rules/design.md)): pixel art, purple / teal / lilac (iris #5b46c2 for bars and tags, no plum), one font (MS PGothic), no
   emoji, team logos full colour, ARK stars platinum with the 5-star+ shimmer, table/player/team GFX 4:5 (other cards 16:9), no overlap, boxed
-  column groups, every page works on a phone.
+  column groups, every page works on a phone. A table GFX keeps every column at any row count (to 100): past one card it is a numbered
+  set of 4:5 cards, never a narrower table (Noah, Nov 30; `__gfxRows` on paged boards).
 - Copy ([docs/rules/copy-voice.md](docs/rules/copy-voice.md)): minimal text, no blurbs; everything published in Noah's
   voice (academic, his own words, Oxford commas, no LLM phrasing or marketing); ARKLOG never logs copy cleanups or
   mentions AI; one PROCESS #N article a month; every article gets an articleGFX card (each section's key words, a comma list).
@@ -163,8 +164,8 @@
   is the page's one rule (`roleFrom()`: AWPer at 25% sniper kills, else the highest of entry / support / lurker, else rifler) and
   `mix` is its split, drawn as a bar. Role+ (`rolePlus()`, `ROLE_BASE`): his role's own plus stat against the Main players in that
   role, 100 = the average one, 10 = one SD. Player cards: `P.player`, `/1nt/cast/?s=player&p=<name>`, radar against the role average.
-  Two model inputs still read pugs until they pass on official maps (retests `esea_grade_official`, `esea_map_official`): the win
-  model's player grade (.20) and the map model's lifetime FACEIT map rates; neither is shown.
+  One model input still reads pugs until it passes on official maps (retest `esea_grade_official`): the win model's player
+  grade (.20); it is not shown. The map chance is league only (`mapDevs`).
 - Plus stats (Nov 30; `PLUS` / `plus()` in fetch_esea.mjs): baseline = Main players with 200+ rounds over the archive's last three
   seasons (`research/esea_matches.json.gz`), 100 = average, 10 = one SD. Forms picked held out (`scripts/research/plus_nov30/test.mjs`
   -> `research/plus_nov30.json`: first half of a player's league maps predicting the stat's target in his second, t >= 2 on Main
@@ -178,9 +179,39 @@
   round score on the scorebug, `P.live` (this map, ADR against his league ADR) and `P.pop` (one stat at a time for round breaks). Never poll
   localhost without the flag. cast_topics (`P.topics`) lists interview topics from league numbers and each map's box score; topics from demo
   files wait on demo access (FACEIT's Downloads API or the .dem files).
+- MVPs and the box score card (Noah, Nov 30): a map MVP a map (best map RWA on 1NT) and a series MVP a series of two or more played maps
+  (`scripts/series_mvp.mjs`, `--test`; `smvp` on the match row, `seriesMvps` on the season rows: best series RWA, map RWA weighted by rounds,
+  among players in half the series' rounds; ties to more kills). The two are always counted and labelled apart (MVP / SERIES MVP, S MVP column).
+  Box score GFX = `buildEseaMatch` in gfx.js from `layouts/partials/esea/boxgfx.html` (16:9: logos, team and player flags, ranks, mean FACEIT
+  elo with the FACEIT badge, both tables, round differential, team totals, MVP panel). The chart draws only the scores FACEIT reports (`h` on
+  a map: first half, second half, overtime; a map without them is one segment), never invented rounds. Opponent logos are same-origin copies
+  in `static/img/1nt/opp/` (this season's opponents, kept by fetch_esea.mjs). Process entry "Map MVP / series MVP (1NT)".
+- Country flags (Noah, Nov 30): every country has a pixel flag, so no player's flag comes up missing. Every country is cut from
+  the flag-icons SVGs by `scripts/px_flags_auto.mjs` on a 32 x 22 grid (half-unit pixels in the same 16 x 11 `px-flag-<code>`
+  box; a colour rare on the flag, a star or an emblem, outweighs the field in its cell; hand fixes in its `FIX`) into
+  `scripts/data/px_flags_auto.json` (rerun by hand, then `scripts/pixelart.py`). The flags drawn by hand in pixelart.py stay
+  for the codes the file leaves out (region plates, EU, IL). The GFX draws the code in a tag if one is ever missing.
 - FACEIT elo, no stars (Noah, Nov 30): no star grade anywhere on 1NT (pages, caster scenes, fanGFX / teamGFX). A player or a five
   is shown by FACEIT elo beside the pixel FACEIT mark in teal (`px-faceit` in scripts/pixelart.py; `esea/elo.html`, `elo()` in
   cast.js, `drawElo()` in gfx.js), column label "FACEIT". `grade()` / `talent` in fetch_esea.mjs stay as the win model's input only.
+- Logo (Noah, Nov 30): 1NT's logo is the team's own (the disco ball, `static/img/1nt/1nt-logo.webp`, and the 800 px copy
+  `1nt-logo-800.webp` that `n1Logo` in gfx.js draws on cards), on every page, card and scene; never the pixel redraw (`px-1nt`).
+
+## LAURSEN_111 daily recap (stats > daily_report.exe; Nov 30)
+
+- `scripts/lz_daily.mjs` cuts `data/lz_daily.json` from data/esea.json (esea.yml reruns it; nothing fetched): his PUGs and the ESEA
+  maps he played by ET day (a day runs to 6 AM), last 14 days played. Unlike the 1NT pages and the caster hub, his own recap counts
+  pugs. Each day: six numbers (RWA, Rating, K/D, ADR, HS%, KPR) against his 20 games before the day (point in time, `base` / `vs`,
+  z in standard errors), FACEIT elo change from `pugs.trend` (FACEIT icon, never stars), Role+ and the plus stats on the day's rounds
+  (`plusOf()`, the same formulas as `plus()` in fetch_esea.mjs on `plusBase.B` / `.S`; keep the two equal; no Clutch+ on a pug day, pug rows carry no clutch kills), chips (ace, 4K, 3K, opening
+  duels, clutches, team MVPs, best game), RWA by game against the baseline, the day by map. Descriptive, no gate.
+  `node scripts/lz_daily.mjs --test` after a change.
+- League and PUGs apart (Noah, Nov 30): never one record for the day. Each league series is one result with the ESEA mark
+  (`static/img/1nt/esea-mark.svg`, the league's own logo in its green #0E9648; `partials/esea/lgmark.html`, chips `esea/lzrec.html`), the PUG record
+  beside it ("W 2-1" and "pugs 0-1"); `lg` / `pug` on each day hold each kind's line against his games of that kind before. The table and
+  the card group league maps and PUGs under their own lines, and league columns on the RWA chart are tinted with the mark under them.
+- Page: `esea part="daily"` in layouts/shortcodes/esea.html (`lzd__` styles). GFX: `buildDaily` in gfx.js (mode `lz-daily`, 4:5),
+  drawn from the day's own JSON on the button. A new stat = a field in lz_daily.mjs, a cell on the page and on the card.
 
 ## 1NT accolades (1NT > accolades, /1nt/#accolades; Noah, Nov 30)
 
@@ -203,12 +234,20 @@
 - Tests: `scripts/research/esea_game_nov30/` (`prereg.md` first; `feats.py` builds point-in-time rows for every league match in
   research/esea_matches.json.gz, then `test_a.py` slope, `test_b.py` inputs, `test_a2.py` shrink -> `data/esea_game_research.json`).
   Failed Nov 30: the slope from earlier seasons, world rating, form (60 / 180 day, last five), season residual, record, team Elo,
-  head to head, continuity, experience, rest, side 1, playoffs; a curve on the gap beat a line but tied the live model (retests
+  head to head, continuity, experience, rest, side 1, playoffs, the likely maps' value (`test_c.py`, `esea_likely_maps`); a curve on the gap beat a line but tied the live model (retests
   `esea_rwa_slope`, `esea_game_inputs`, `esea_top_curve`). The slope climbs by season (the archive starts at season 53), so fit
   walk forward on the two seasons before, never pooled.
+- Pugs (Nov 30, `test_d.py`): the elo grade left the win chance (`PREVIEW_W` rating 0; FACEIT elo alone was neutral on the forward
+  log, t .46). League-only map splits (`leagueMapDevs` in scripts/esea_five.mjs) tied the lifetime FACEIT splits and neither beat no
+  map term; Noah switched the map chance and the veto tool to league only (Nov 30): `mapDevs` reads the archive plus this season's
+  maps (names cached in rounds.json `MP`, 60 a run), K and coefficient from data/esea_game_research.json official.map (.105, so the
+  edges are small). Retests `esea_official_maps`, `esea_official_grade`.
 - Playoff stakes (Noah, Nov 30): once the bracket is drawn `s59_stakes` shows the playoffs: odds of Advanced, Season Finals and the
   title, series wins each takes through the upper and the lower bracket, win / lose this series, the finish split, prizes kept
-  (`scripts/esea_playoffs.mjs` -> `bracket.odds.po` in data/esea.json; `--test` in the build gate).
+  (`scripts/esea_playoffs.mjs` -> `bracket.odds.po` in data/esea.json; `--test` in the build gate). stakesGFX (4:5, `buildEseaStakes` in
+  gfx.js, mode `esea-stakes`, the button in the stakes window): 1NT's path a round through the upper and the lower bracket with the drop a
+  loss takes, each target's odds and series wins, win / lose this series, the finish split, the Season Finals prizes, all read from
+  `bracket.odds.po`, `bracket.gfx` and `format`; a new stakes number = a field in the button's JSON and a block on the card.
 
 ## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)
 
@@ -244,6 +283,29 @@
   ESEA fives) as sortable columns, and a Region filter (Europe, North America, South America, Asia, Oceania; Valve's region split by flag,
   an ESEA five by its league region). Every row carries `data-tk` (the ARK key, or the FACEIT team id for an ESEA five). `pro` is rewritten
   only when esea_world.py runs.
+- Board flags (Noah, Nov 30): every row has one. A pro team's flag is its five's (`team_flag()` in cs2_players.py, the 1NT rule of
+  scripts/team_flag.mjs with the same region lists: 3 of 5 one country, else 3 of 5 one region = `r-na` / `r-sa` / `r-asia` / `r-oce` /
+  `r-af`, else `eu`); a mixed or unknown five outside Europe takes its Valve region's plate on the board. An ESEA five takes `tflags`
+  in data/esea.json when it has one, else its league region's plate. `px/flag.html` draws region plates (`data-flag` carries the code).
+  Plates (Noah, Nov 30; `scripts/pixelart.py`): a colour a region, teal NA, red SA, orange ASIA, purple OCE, yellow AF (blue is the EU
+  flag's, never a plate's), letters set by hand on an even width so they sit dead centre.
+
+## CS2 team cards (ARK Ranking dropdown and teamGFX; Noah, Nov 30)
+
+- A click on a CS2 ARK Ranking row opens the team dropdown (`layouts/partials/cs2teamjs.html`; the row carries `data-tk`, the
+  cs2.json key for an ARK team and the FACEIT team id for an ESEA five) with a teamGFX button: `buildCsTeam` in gfx.js, 4:5,
+  mode `cs2-team`, `data-gfx-tk`. The 1NT page has the same button beside the season GFX and in the preview (key `1nt`); the
+  old pick/ban teamGFX is gone. Card: rank plaque (world rank when the pack has one, else ARK rank), tiles, trend (1NT world rank by week, else series win
+  share by month) and last ten, trophy case (pixel cups by event tier: S gold, A platinum, B lilac, else teal; medals and arrows for ESEA playoff runs
+  and promotions), finishes, accolades, roster (RWA, or FACEIT elo / level with the px-faceit10 badge, never stars), roster
+  moves, map pool, results, upcoming. A roster flag is the player board's, else bo3.gg's player directory (`nat_of`). Every rank on the card and dropdown is the world rank, pro teams too, never Valve's (Noah, Nov 30). A new box = a list in the pack and a `tbCol` in buildCsTeam and a `box()` in the partial.
+- Data: `scripts/cs2_teamcards.py` -> `static/data/cs2teams/<0-f>.json` (shard = the key's character codes summed, mod 16;
+  the same in gfx.js `csShard` and the partial) and `data/cs2_teamcards.json`; cs2.yml reruns it after a `--pull` of bo3.gg's
+  events with every placement and prize (`scripts/data/cs2_tourn.json.gz`, 60 days back each run, `--full` for all), esea.yml
+  after the accolades. Official matches only. Every accolade is counted from the rows in the pack, never typed. 1NT's trophy
+  case and totals come from `data/esea_accolades.json`, its results and record from data/esea.json. A scheduled series' win
+  chance is the board's two Elo figures (pro) or the league log's line (NA ESEA). FACEIT avatars draw only when saved under
+  static/img/1nt/opp (no CORS header on FACEIT's host). `--test` after a change (build gate).
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 

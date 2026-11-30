@@ -137,6 +137,8 @@
         (isPast ? '<td class="cfb__num">' + (p.o1 == null ? '<span class="cfb__dim">–</span>' : p.o1) + '</td><td class="cfb__num">' + sg(p.o3) + '</td><td class="cfb__num">' + sg(p.ox) + '</td>' : '') + '</tr>';
     };
     body.innerHTML = list.slice(page * PER, page * PER + PER).map(row).join('');
+    // the table GFX past one page (assets/js/gfx.js build): the next n rows from the top of this page, logos kept
+    body.parentNode.__gfxRows = function (n) { return list.slice(page * PER, page * PER + n).map(row).join(''); };
     var gfxAll = null; body.parentNode.__gfxOff = page * PER;
     body.parentNode.__gfxAll = function () { if (!gfxAll) { var b = document.createElement('tbody'); b.innerHTML = list.map(row).join('').replace(/<img[^>]*>/g, ''); gfxAll = [].slice.call(b.rows); } return gfxAll; };
     none.hidden = list.length > 0;

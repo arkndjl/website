@@ -1,8 +1,8 @@
 {{- /* A country's pixel flag (px-flag-<code> in px/sprites.html), else its code in a small tag.
-       Context: the lowercase ISO code ("us"). */ -}}
+       Context: the lowercase ISO code ("us") or a region plate ("r-na", "r-sa", "r-asia", "r-oce", "r-af"; data-flag carries the code, the label drops "r-"). */ -}}
 {{- $ids := site.Data.px_flags -}}
 {{- if in $ids . -}}
-<svg class="esea-flag" viewBox="0 0 16 11" role="img" aria-label="{{ upper . }}"><title>{{ upper . }}</title><use href="#px-flag-{{ . }}"/></svg>
+<svg class="esea-flag" data-flag="{{ . }}" viewBox="0 0 16 11" role="img" aria-label="{{ upper (strings.TrimPrefix "r-" .) }}"><title>{{ upper (strings.TrimPrefix "r-" .) }}</title><use href="#px-flag-{{ . }}"/></svg>
 {{- else -}}
 <span class="esea-flag esea-flag--cc" title="{{ upper . }}">{{ upper . }}</span>
 {{- end -}}

@@ -1062,6 +1062,9 @@ def counterstrike():
     g.rect(5, 8, 7, 1, "#fec50c")
     for y in range(1, 11, 2): g.set(1, y, "#fec50c")
     S["px-flag-kz"] = g
+    # Kyrgyzstan: a yellow sun (with the tunduk's red centre) on red
+    g = Grid(16, 11); g.rect(0, 0, 16, 11, "#e8112d"); g.rect(6, 3, 4, 5, "#ffef00"); g.rect(5, 4, 6, 3, "#ffef00"); g.rect(7, 5, 2, 1, "#e8112d")
+    S["px-flag-kg"] = g
     g = tri(False, ("#ffffff", "#005da4", "#ed1c24")); g.art(3, 1, ["###", "###", "#.#", ".#."], {"#": "#005da4"}); g.set(4, 2, "#ffffff")   # Slovenia
     S["px-flag-si"] = g
     g = tri(False, ("#ff0000", "#ffffff", "#171796"))   # Croatia: checkered shield
@@ -1102,14 +1105,29 @@ def counterstrike():
     g = F("eu", vs(["#003399"]))
     for x, y in ((7, 1), (8, 1), (5, 2), (10, 2), (4, 4), (11, 4), (4, 6), (11, 6), (5, 8), (10, 8), (7, 9), (8, 9)):
         g.set(x, y, "#ffcc00")
-    # region flags (Noah, Nov 30): a team with no 3-of-5 country but 3 of 5 from one region; iris field, lilac bands, the region in white
-    for code, lab in (("r-na", "NA"), ("r-sa", "SA"), ("r-asia", "ASIA"), ("r-oce", "OCE"), ("r-af", "AF")):   # "r-": na, sa and af are also country codes
-        g = F(code, vs(["#5b46c2"])); g.rect(0, 0, 16, 1, "#c8aaf0"); g.rect(0, 10, 16, 1, "#c8aaf0")
-        g.ctext(7.5, 3, lab, "#ffffff", font=dict(FONT3W if lab == "NA" else FONT3, I="### .#. .#. .#. ###".split()))
+    # region flags (Noah, Nov 30): a team with no 3-of-5 country but 3 of 5 from one region. A colour a region (teal NA, red SA,
+    # orange Asia, purple Oceania, yellow Africa; blue is the EU flag's), a lighter band top and bottom, and the region's letters
+    # set by hand so they sit dead centre: every plate's letters and gaps add to an even width on the 16-wide field.
+    WN, O4, I2 = "#...# ##..# #.#.# #..## #...#".split(), "#### #..# #..# #..# ####".split(), "## ## ## ## ##".split()
+    for code, field, band, ink, gap, glyphs in (
+            ("r-na", "#1f9e8f", "#7fffd4", "#ffffff", 2, [WN, FONT3["A"]]),                                 # 5 + 2 + 3 = 10
+            ("r-sa", "#c8323c", "#ff8a8f", "#ffffff", 2, [FONT3["S"], FONT3["A"]]),                         # 3 + 2 + 3 = 8
+            ("r-asia", "#d9731a", "#ffb866", "#ffffff", 1, [FONT3["A"], FONT3["S"], I2, FONT3["A"]]),       # 3 + 3 + 2 + 3 + 3 gaps = 14
+            ("r-oce", "#5b46c2", "#c8aaf0", "#ffffff", 1, [O4, FONT3["C"], FONT3["E"]]),                    # 4 + 3 + 3 + 2 gaps = 12
+            ("r-af", "#d9a800", "#ffe680", "#241a3a", 2, [FONT3["A"], FONT3["F"]])):                        # 3 + 2 + 3 = 8
+        g = F(code, vs([field])); g.rect(0, 0, 16, 1, band); g.rect(0, 10, 16, 1, band)
+        wid = sum(len(gl[0]) for gl in glyphs) + gap * (len(glyphs) - 1)
+        assert wid % 2 == 0, code
+        x = (16 - wid) // 2
+        for gl in glyphs:
+            for j, row in enumerate(gl):
+                for i, ch in enumerate(row):
+                    if ch == "#": g.set(x + i, 3 + j, ink)
+            x += len(gl[0]) + gap
     g = F("gr", hs(["#0d5eaf", "#ffffff", "#0d5eaf", "#ffffff", "#0d5eaf", "#ffffff", "#0d5eaf", "#ffffff", "#0d5eaf"], [0, 1, 2, 3, 4, 5, 6, 7, 8, 11]))
     g.rect(0, 0, 6, 5, "#0d5eaf"); g.rect(2, 0, 2, 5, "#ffffff"); g.rect(0, 2, 6, 1, "#ffffff")
-    g = F("il", hs(["#ffffff"])); g.rect(0, 1, 16, 1, "#0038b8"); g.rect(0, 9, 16, 1, "#0038b8")
-    g.rect(7, 3, 2, 1, "#0038b8"); g.rect(6, 4, 4, 1, "#0038b8"); g.rect(6, 6, 4, 1, "#0038b8"); g.rect(7, 7, 2, 1, "#0038b8")
+    # Israel (Noah, Nov 30): a plain grey box in place of the flag everywhere on the site; the country data is unchanged
+    g = F("il", hs(["#5c5c66"])); g.rect(0, 0, 16, 1, "#8a8a94"); g.rect(0, 10, 16, 1, "#8a8a94"); g.rect(0, 0, 1, 11, "#8a8a94"); g.rect(15, 0, 1, 11, "#8a8a94")
     g = F("tr", hs(["#e30a17"])); g.disc(5.5, 5.5, 3.3, "#ffffff"); g.disc(6.6, 5.5, 2.7, "#e30a17"); g.rect(9, 5, 2, 2, "#ffffff")
     g = F("ge", cross("#ffffff", "#ff0000"))
     for x in (2, 12):
@@ -1278,10 +1296,33 @@ def main():
     icon = icon[icon.index(">") + 1:icon.rindex("</symbol>")]
     with open(os.path.join(ROOT, "static", "img", "icons", "laursen.svg"), "w") as f:
         f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="#c8c7ff">{icon}</svg>\n')
+    # country flags (Noah, Nov 30): every country is cut from the flag-icons SVGs by scripts/px_flags_auto.mjs on a 32 x 22
+    # grid, written in half units inside the same 16 x 11 box, so every page and card that draws a px-flag keeps working.
+    # The flags drawn by hand above stay for the codes the file leaves out (region plates, EU, IL).
+    import json
+    def flag_symbol(sid, pal, rows):
+        n = lambda v: ("%g" % (v / 2)).lstrip("0") or "0"
+        open_, done = {}, {}
+        for y in range(len(rows) + 1):
+            runs = set()
+            if y < len(rows):
+                x = 0
+                while x < len(rows[y]):
+                    x0 = x
+                    while x < len(rows[y]) and rows[y][x] == rows[y][x0]: x += 1
+                    runs.add((x0, x, rows[y][x0]))
+            for r in [r for r in open_ if r not in runs]:
+                y0 = open_.pop(r); done.setdefault(r[2], []).append(f"M{n(r[0])} {n(y0)}h{n(r[1] - r[0])}v{n(y - y0)}h-{n(r[1] - r[0])}z")
+            for r in runs: open_.setdefault(r, y)
+        paths = "".join(f'<path fill="{pal[int(c, 36)]}" d="{"".join(d)}"/>' for c, d in sorted(done.items()))
+        return f'<symbol id="{sid}" viewBox="0 0 16 11" shape-rendering="crispEdges">{paths}</symbol>'
+    with open(os.path.join(ROOT, "scripts", "data", "px_flags_auto.json")) as f:
+        for code, (pal, rows) in json.load(f).items():
+            sprites["px-flag-" + code] = flag_symbol("px-flag-" + code, pal, rows)
     with open(OUT, "w") as f:
         f.write("{{- /* Generated by scripts/pixelart.py: edit that script, not this file. */ -}}\n")
         f.write('<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">')
-        f.write("".join(symbol(k, v) for k, v in sprites.items()))
+        f.write("".join(v if isinstance(v, str) else symbol(k, v) for k, v in sprites.items()))
         f.write("</svg>\n")
     print(f"wrote {len(sprites)} sprites to {os.path.relpath(OUT, ROOT)}")
     # the codes layouts/partials/px/flag.html draws as pixel flags (any other code shows as a text tag)

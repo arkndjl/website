@@ -37,7 +37,7 @@
   {{- with $r.p }}
   <tr data-tk="{{ .k }}">
     <td class="cfb__rk">{{ $r.w }}</td>{{ partial "rkmove.html" (dict "r" . "from" $mvFrom "fmt" "%+.1f pts" "mul" 100) }}
-    <td class="cfb__name" data-v="{{ .n }}" style="white-space: nowrap">{{ with .fl }}{{ partial "px/flag.html" . }}{{ end }}{{ if .logo }}<img class="cs__logo" src="/img/cs2/{{ .k }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}<b>{{ .n }}</b>{{ with .esea }} <span class="lzd__tag" title="ESEA {{ . }}: placed by its five's ESEA results on the pro scale (no Valve or bo3.gg series); ARK and Elo read off the teams either side">ESEA</span>{{ end }}</td>
+    <td class="cfb__name" data-v="{{ .n }}" style="white-space: nowrap">{{- /* the five's flag (cs2_players.team_flag); a mixed or unknown five outside Europe takes its Valve region's plate */ -}}{{ $rf := cond (eq .rg "Americas") "r-na" (cond (eq .rg "Asia") "r-asia" "eu") }}{{ partial "px/flag.html" (cond (or (not .fl) (eq .fl "eu")) $rf .fl) }}{{ if .logo }}<img class="cs__logo" src="/img/cs2/{{ .k }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}<b>{{ .n }}</b>{{ with .esea }} <span class="lzd__tag" title="ESEA {{ . }}: placed by its five's ESEA results on the pro scale (no Valve or bo3.gg series); ARK and Elo read off the teams either side">ESEA</span>{{ end }}</td>
     <td class="cs__tier" data-v="{{ .tier | default 4 }}" data-filter="Tier {{ .tier | default 4 }}"><span class="cs__t cs__t--{{ .tier | default 4 }}">T{{ .tier | default 4 }}</span>{{ with .ev }} <span class="cfb__dim" title="share of series at S-tier events, last 180 days">{{ partial "num.html" (slice "%.0f" (mul (index . 0) 100)) }}%</span>{{ end }}</td>
     <td class="cfb__num" data-v="{{ .ark }}"><b>{{ partial "num.html" (slice "%.1f" (mul .ark 100)) }}</b></td>
     <td class="cfb__num" data-v="{{ .elo }}">{{ .elo }}</td>
@@ -51,7 +51,7 @@
     {{- $pz := 0 }}{{ $ti := 0 }}{{ with index $pro .k }}{{ $pz = .prize }}{{ $ti = .titles }}{{ end }}
     <td class="cfb__num" data-v="{{ $pz }}">{{ if $pz }}${{ lang.FormatNumber 0 $pz }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     <td class="cfb__num" data-v="{{ $ti }}">{{ if $ti }}{{ $ti }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
-    {{- $rg := .rg | default "" }}{{ $fl := .fl | default "" }}{{ if not $rg }}{{ $rg = cond (in $north $fl) "Americas" (cond (in $south $fl) "Americas" (cond (in $asia $fl) "Asia" (cond (in $oce $fl) "Asia" "Europe"))) }}{{ end }}{{ if eq $rg "Americas" }}{{ $rg = cond (in $south (.fl | default "")) "South America" "North America" }}{{ else if and (eq $rg "Asia") (in $oce (.fl | default "")) }}{{ $rg = "Oceania" }}{{ end }}
+    {{- $rg := .rg | default "" }}{{ $fl := .fl | default "" }}{{ if not $rg }}{{ $rg = cond (in $north $fl) "Americas" (cond (in $south $fl) "Americas" (cond (in $asia $fl) "Asia" (cond (in $oce $fl) "Asia" "Europe"))) }}{{ end }}{{ if eq $rg "Americas" }}{{ $rg = cond (or (eq $fl "r-sa") (in $south $fl)) "South America" "North America" }}{{ else if and (eq $rg "Asia") (or (eq $fl "r-oce") (in $oce $fl)) }}{{ $rg = "Oceania" }}{{ end }}
     <td data-filter="{{ $rg }}">{{ $rg }}</td>
     <td class="cfb__dim" style="white-space: nowrap">{{ delimit .ros ", " }}</td>
     <td class="cfb__num" data-v="{{ .last }}">{{ (time .last).Format "Jan 2" }}</td>
@@ -60,7 +60,7 @@
   {{- with $r.e }}{{ $rg := cond (eq .rg "NA") "North America" (cond (eq .rg "EU") "Europe" .rg) }}
   <tr data-tk="{{ $r.id }}"{{ if eq $r.id $me }} class="is-me"{{ end }}>
     <td class="cfb__rk">{{ .w }}</td><td></td>
-    <td class="cfb__name" data-v="{{ .n }}" style="white-space: nowrap">{{ if eq $r.id $me }}<img class="cs__logo" src="/img/1nt/1nt-logo.webp" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}<b>{{ .n | default "?" }}</b> <span class="lzd__tag" title="ESEA {{ .d }}: placed by its five's ESEA results on the pro scale (no Valve or bo3.gg series)">ESEA {{ .d }}</span></td>
+    <td class="cfb__name" data-v="{{ .n }}" style="white-space: nowrap">{{ if index (site.Data.esea.tflags | default dict) $r.id }}{{ partial "esea/tflag.html" $r.id }}{{ else }}{{ partial "px/flag.html" (cond (eq .rg "NA") "r-na" (cond (eq .rg "SA") "r-sa" (cond (eq .rg "OCE") "r-oce" (cond (eq .rg "ASIA") "r-asia" "eu")))) }}{{ end }}{{ if eq $r.id $me }}<img class="cs__logo" src="/img/1nt/1nt-logo.webp" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}<b>{{ .n | default "?" }}</b> <span class="lzd__tag" title="ESEA {{ .d }}: placed by its five's ESEA results on the pro scale (no Valve or bo3.gg series)">ESEA {{ .d }}</span></td>
     <td class="cs__tier" data-v="{{ .t }}" data-filter="Tier {{ .t }}"><span class="cs__t cs__t--{{ .t }}">T{{ .t }}</span></td>
     <td class="cfb__num" data-v="0"><span class="cfb__dim">—</span></td>
     <td class="cfb__num" data-v="0"><span class="cfb__dim">—</span></td>
@@ -81,4 +81,5 @@
   </tbody>
 </table>
 {{- partial "wintable-close.html" (dict "fresh" "cs2" "rows" (len $rows) "about" (printf "ARK = series win %% vs the average top-20 team; RWA = the five's round win %% added; Tier = event access by Elo. Ratings over %d pro series since %s (Valve's Regional Standings through %s, Liquipedia since): player Elo that follows players between teams and moves map by map on round share, a bo3.gg team map rating with a veto, region offsets, and Valve's VRS points, the blend fit on Aug 2024 - Jun 2025 and scored on the series since. Tiers follow event access: over the last 180 days, a logistic of the event's bo3.gg tier on team Elo gives the Elo where a team mostly plays S-tier events (Tier 1), S or A-tier (Tier 2) and B-tier or better (Tier 3); Tier 5 and 6 sit under NA ESEA Advanced's and NA ESEA Main's medians (ESEA results on the pro scale through players in both; EU's divisions rate above both). The ranking runs 300 deep: lower-tier bo3.gg matches count toward the 15-series rule; the grey figure is the team's own share of series at S-tier events." (int .nSeries) ((time .first).Format "Jan 2006") ((time .lastVrs).Format "Jan 2"))) -}}
+{{- partial "cs2teamjs.html" $ -}}
 {{- end -}}
