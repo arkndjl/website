@@ -87,14 +87,14 @@
   </div>
   <div class="n1a__tbl">
   <table class="cfb__table">
-    <thead><tr><th>Season</th><th>Division</th><th title="regular season, FACEIT final standings (forfeits and byes count)">W–L</th><th title="final regular-season standing in the division">Finish</th><th>Playoffs</th><th title="playoff series, in order (teal won, pink lost)">Series</th><th title="playoff placing; teams out the same day share the range">Place</th><th title="prize money won, USD">Prize</th></tr></thead>
+    <thead><tr><th>Season</th><th>Division</th><th title="regular season, FACEIT final standings (forfeits and byes count)">W–L</th><th title="final regular-season standing in the division, which is the playoff seed">Seed</th><th>Playoffs</th><th title="playoff series, in order (teal won, pink lost)">Series</th><th title="playoff placing; teams out the same day share the range">Place</th><th title="prize money won, USD">Prize</th></tr></thead>
     <tbody>
     {{- range $D.seasons }}{{ $s := . }}
     <tr>
       <td>S{{ .s }}</td>
       <td>{{ with .move }}{{ partial "px/mv.html" (dict "up" (eq . "up") "title" (printf "%s from %s" (cond (eq . "up") "promoted" "relegated") $s.from)) }}{{ end }}{{ .div }}</td>
       <td class="cfb__num">{{ .w }}–{{ .l }}</td>
-      <td class="cfb__num">{{ with .rank }}{{ if $s.tied }}T-{{ end }}{{ . }}<span class="n1a__rk">of {{ $s.of }}</span>{{ else }}—{{ end }}</td>
+      <td class="cfb__num">{{ with .rank }}<b>{{ if $s.tied }}T-{{ end }}{{ . }}</b><span class="n1a__rk">of {{ $s.of }}</span>{{ else }}—{{ end }}</td>
       <td>{{ with .po }}{{ .name }}{{ else }}{{ if $s.live }}—{{ else }}missed{{ end }}{{ end }}</td>
       <td>{{ with .po }}<span class="n1a__ser">{{ range .ser }}<i class="{{ if eq (index . 0) "L" }}is-l{{ end }}" title="{{ index . 1 }} · {{ index . 0 }}{{ if index . 4 }} · forfeit{{ else }} {{ index . 2 }}-{{ index . 3 }}{{ end }}"></i>{{ end }}</span><span class="cfb__num">{{ .w }}–{{ .l }}</span>{{ end }}</td>
       <td class="cfb__num">{{ with .po }}{{ if .champ }}<b>1st</b>{{ else if .alive }}<span class="n1a__live">alive</span>{{ else }}{{ with .place }}{{ index . 0 }}{{ if ne (index . 0) (index . 1) }}–{{ index . 1 }}{{ end }}{{ end }}{{ end }}{{ with .teams }}<span class="n1a__rk">of {{ . }}</span>{{ end }}{{ end }}</td>

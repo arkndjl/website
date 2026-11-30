@@ -102,8 +102,9 @@ def build():
                 pl = q.get('place')
                 rng = (f'{pl[0]}' if pl[0] == pl[1] else f'{pl[0]}–{pl[1]}') if pl else None
                 tr = 'plat' if pl and q.get('teams') and pl[0] * 4 <= q['teams'] else 'lilac'
-                shelf.append({'ic': 'cup', 't': tr, 'v': f'{q["w"]}–{q["l"]}', 'sub': f'S{sn} playoffs',
-                              'h': f'{q["name"]} playoffs, series {q["w"]}–{q["l"]}'
+                seed = f' · seed {"T-" if row["tied"] else ""}{row["rank"]}' if row['rank'] else ''
+                shelf.append({'ic': 'cup', 't': tr, 'v': f'{q["w"]}–{q["l"]}', 'sub': f'S{sn} · seed {"T-" if row["tied"] else ""}{row["rank"]}' if row['rank'] else f'S{sn} playoffs',
+                              'h': f'{q["name"]} playoffs{seed}, series {q["w"]}–{q["l"]}'
                                    + (f', place {rng} of {q["teams"]}' if rng and q.get('teams') else '')
                                    + (', still alive' if alive else (f', out vs {q["out"]}' if q.get('out') else '')),
                               'at': at, 's': sn, 'live': alive})
@@ -112,7 +113,7 @@ def build():
                           'h': f'promoted to {div} from {s.get("from")}', 'at': s.get('start') or at, 's': sn})
         if st.get('rank') and st.get('of') and s.get('rsDone') and honored(st['rank'], st['of']):
             shelf.append({'ic': 'medal', 't': tier(st['rank'], st['of']), 'v': f'{"T-" if st.get("tied") else ""}{st["rank"]}',
-                          'sub': f'S{sn} of {st["of"]}', 'h': f'regular season {s.get("w")}–{s.get("l")}, {div}',
+                          'sub': f'S{sn} of {st["of"]}', 'h': f'regular season {s.get("w")}–{s.get("l")}, {div}, playoff seed {st["rank"]}',
                           'at': at, 's': sn})
     W = M.get('world') or {}
     if (W.get('best') or {}).get('vrs'):

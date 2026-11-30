@@ -108,12 +108,33 @@ async function photo(url, request) {
   });
 }
 
+// Private tab fragments (privtab.html; Noah, Nov 30: 1NT road to pro): /priv/* only with Noah's key in ?k=, checked against the
+// rating key's SHA-256 (FIT_KEY_SHA); anyone else gets the 404 page. Never cached by a shared cache.
+async function priv(url, request, env) {
+  const k = url.searchParams.get("k") || "";
+  let ok = false;
+  if (k) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(k));
+    ok = [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join("") === FIT_KEY_SHA;
+  }
+  if (!ok || request.method !== "GET") {
+    const nf = await env.ASSETS.fetch(new Request(new URL("/404.html", url.origin)));
+    return new Response(nf.body, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  }
+  const r = await env.ASSETS.fetch(new Request(new URL(url.pathname, url.origin)));
+  const out = new Response(r.body, r);
+  out.headers.set("Cache-Control", "private, no-store");
+  out.headers.set("X-Robots-Tag", "noindex");
+  return out;
+}
+
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(dispatchFeeds(env));
   },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/priv/")) return priv(url, request, env);
     if (url.pathname.replace(/\/+$/, "") === "/api/kofi") return kofi(request, env);
     if (url.pathname.replace(/\/+$/, "") === "/api/supporters") {
       return json(await supporters(request, env), 200, { "cache-control": "public, max-age=60" });

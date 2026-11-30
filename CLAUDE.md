@@ -184,7 +184,11 @@
   (trophy case shelf, player awards, league finishes, cups) with pixel trophies `layouts/partials/px/trophy.html`. Nothing typed: finishes,
   playoffs and division ranks from data/esea_milestones.json, cups from the FACEIT history under the 1NT name, prize money from FACEIT's
   Season Finals table. A player honor = top 10 or top 10% of the division pool on RWA, ARK, ADR, K/D, KPR or HS%. MVP counts live in the
-  MVP tracker, not here.
+  MVP tracker, not here. The playoff seed = the final regular-season standing (Seed column, shelf cups).
+- MVP tracker (1NT > mvps; Noah, Nov 30): `mapLog` in data/esea.json (fetch_esea.mjs: every official 1NT map from the history file and
+  this season, map MVP and each player's [name, RWA, ARK, rounds], `smvp` from `scripts/series_mvp.mjs` on 2+ map series) ->
+  `scripts/esea_mvps.py` -> `data/esea_mvps.json` -> `layouts/shortcodes/n1mvp.html` (mvp_count.exe, mvp_tracker.exe; player_form.exe
+  on the history tab: RWA and ARK map by map, 10-map rolling line by rounds). Map MVPs and series MVPs are separate awards, never summed.
 
 ## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)
 

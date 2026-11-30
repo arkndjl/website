@@ -27,6 +27,7 @@
 {{- range findRESubmatch `\{\{<\s*wintabs\s+([^>]*?)/?>\}\}` .RawContent -1 -}}
   {{- $a := index . 1 -}}
   {{- $parent := "" }}{{ with findRESubmatch `(?:^|\s)tab="([^"]*)"` $a 1 }}{{ $parent = index (index . 0) 1 }}{{ end -}}
+  {{- $priv := slice }}{{ with findRESubmatch `priv="([^"]*)"` $a 1 }}{{ range split (index (index . 0) 1) "," }}{{ $priv = $priv | append (trim . " ") }}{{ end }}{{ end -}}
   {{- $spec := "" -}}
   {{- with findRESubmatch `groups="([^"]*)"` $a 1 }}{{ $spec = index (index . 0) 1 }}{{ else }}{{ with findRESubmatch `tabs="([^"]*)"` $a 1 }}{{ $spec = printf ":%s" (index (index . 0) 1) }}{{ end }}{{ end -}}
   {{- range split $spec "|" -}}
@@ -36,7 +37,7 @@
     {{- range split $list "," -}}
       {{- $t := trim . " " -}}
       {{- $s := strings.Trim (replaceRE "[^a-z0-9]+" "-" (lower $t)) "-" -}}
-      {{- if and $t (not (index $seen $s)) -}}
+      {{- if and $t (not (index $seen $s)) (not (in $priv $t)) -}}
         {{- $seen = merge $seen (dict $s true) -}}
         {{- $rows = $rows | append (dict "g" $g "t" $t "s" (delimit (complement (slice "" nil) (slice $short $label)) " · ") "u" (printf "%s#%s" $u $s) "i" $icon) -}}
       {{- end -}}
