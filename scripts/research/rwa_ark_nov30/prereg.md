@@ -100,3 +100,27 @@ No test: no demo is on file. Written up from what the box lines cannot say, with
 pro box (bo3.gg) carries KAST, trade kills and traded deaths, which the FACEIT box does not, so the held gain of those
 three in the pro rating is the measured part of what a demo parse would add. The rest (round state, economy, sides,
 positions, utility by round) is stated as untested.
+
+## Amendment after Q2a round 1 (written before any further held number was read)
+
+Round 1 as registered: `stab` passed (s .25, the low edge of its grid; held .6021 to .5964, t -3.14, Main -3.37) and
+`unc` passed (kappa 100, also the low edge; .5919, t -3.57). `k`, `decay`, `cred`, `hs`, `awp` failed; `opp` failed
+badly (.6453) and so did `early` (.6647, and .0393 worse on TUNE).
+
+Read on TUNE only, to find why more history hurt: a player's division level enters the rating only through the prior,
+at k = 15 rounds, so it fades as his rounds grow, and what is left of it rides on the opponent loop stopping after
+eight passes. A veteran with 1,000 to 3,000 rounds before season 53 fell from -3.2 to -6.5 when those rounds were
+added, and the spread of all ratings narrowed from 3.9 to 2.5. The eight passes and the single k are settings nobody
+tuned. Round 2 tunes them, starting from `stab` at s .25:
+
+- `iters` opponent passes: 2, 4, 16, 32.
+- `anchor` the opponent term's own shrink toward the division prior (k_o, in place of 15): 50, 150, 500, 2000.
+- `s` .1 and 0 (no shrink on the stats).
+- `g` division step 3, 5, 6.
+- `early` seasons 46-52 added, with half-life none, 730 or 365 days.
+- `unc` kappa 25, 50, 100, 300 at the match.
+
+Greedy on TUNE: from `stab`, take the one change with the largest TUNE gain while that gain is at least .0005, then
+again from the new stack, until nothing gains. Then ONE held read of the final stack against the shipped RWA and
+against `stab` alone. It ships as a whole when it passes the Q2a gate against `stab` alone; otherwise `stab` alone
+(with `unc` when `unc` passes on top of it) ships.
