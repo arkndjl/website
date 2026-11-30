@@ -3342,7 +3342,11 @@
       bits.forEach(function (b) { if (b[2] && fc) { px(fc, bx, n2 - 18, 32, 32); bx += 44; } g.fillStyle = b[1]; g.fillText(b[0], bx, n2); bx += g.measureText(b[0]).width + gap; });
     }
     g.textAlign = 'center';
-    g.font = '30px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, String(D.ev || '').toUpperCase(), cw * 2 + 200), mid, hy + 30);
+    g.font = '30px ' + FONT; g.fillStyle = C.lilac;
+    var evT = fit(g, String(D.ev || '').toUpperCase(), cw * 2 + 150), evW = g.measureText(evT).width;
+    var evM = /^ESEA/i.test(evT) ? await loadImg('{{ "img/1nt/esea-mark.svg" | relURL }}') : null, evS = 36;   // the league's own mark on ESEA matches
+    if (evM) { g.drawImage(evM, Math.round(mid - (evW + evS + 12) / 2), hy + 7, evS, evS); g.fillText(evT, mid + (evS + 12) / 2, hy + 30); }
+    else g.fillText(evT, mid, hy + 30);
     g.font = '112px ' + FONT;
     var s0 = String(sc[0]), s1 = String(sc[1]), dw = g.measureText('–').width, w0 = g.measureText(s0).width, w1 = g.measureText(s1).width;
     g.textAlign = 'left'; var sx = mid - (w0 + dw + w1) / 2 + (w0 - w1) / 2 * 0;
