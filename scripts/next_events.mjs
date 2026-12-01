@@ -71,6 +71,19 @@ export function readDesc(desc = '') {
   return { prize: Math.round(prize), fee, signup, eloCap, eloMin };
 }
 
+// North American countries (FACEIT's NA region), for server flags and the signed-up field
+const NA = new Set(['US', 'CA', 'MX', 'PR', 'VI', 'BS', 'BB', 'JM', 'TT', 'DO', 'CR', 'PA', 'GT', 'HN', 'SV', 'NI', 'BZ', 'HT', 'CU', 'KY', 'BM']);
+// the countries of the game server locations an event offers (each location carries its flag image)
+export function servers(web) {
+  const v = web?.matchConfiguration?.tree?.location?.values?.value;
+  return (Array.isArray(v) ? v : v ? [v] : []).map(x => (/flags\/v1\/([a-z]{2})\./.exec(x.image_sm || '') || [])[1]).filter(Boolean).map(x => x.toUpperCase());
+}
+// share of the signed-up players from North America (null under 5 players)
+export function naField(cs) {
+  const c = cs.filter(Boolean).map(x => x.toUpperCase());
+  return c.length < 5 ? null : c.filter(x => NA.has(x)).length / c.length;
+}
+
 const FMT = { bracket: 'single elim', doubleElimination: 'double elim', swiss: 'swiss', roundRobin: 'round robin' };
 // can 1NT's five enter this championship? -> { ok, notes[] } (ok false = drop)
 export function eligible(c, web, five) {
@@ -188,16 +201,25 @@ async function main() {
     const web = (await get(`https://www.faceit.com/api/championships/v1/championship/${c.championship_id}`, WEB))?.payload || null;
     const el = eligible(c, web, five);
     if (!el.ok) { drops[el.why] = (drops[el.why] || 0) + 1; continue; }
-    // registered: 1NT itself, or a team holding three of 1NT's members
+    // servers: every game server location FACEIT offers must be in North America
+    const srv = servers(web);
+    if (srv.length && !srv.every(x => NA.has(x))) { drops['servers outside NA'] = (drops['servers outside NA'] || 0) + 1; continue; }
+    // registered (1NT itself, or a team holding three of 1NT's members) and the signed-up field's countries
     let mine = reg.has(`faceit:${c.championship_id}`);
-    if (!mine && c.current_subscriptions) {
-      for (let off = 0; off < 600 && !mine; off += 100) {
-        const s = await get(`${API}/championships/${c.championship_id}/subscriptions?offset=${off}&limit=100`);
-        const it = s?.items || [];
-        mine = it.some(x => x.team?.team_id === TEAM_ID || (x.roster || []).concat((x.team?.members || []).map(m => m.user_id)).filter(u => memberIds.has(u)).length >= 3);
-        if (it.length < 100) break;
-      }
+    const field = [];
+    for (let off = 0; off < 600 && off < (c.current_subscriptions || 0);) {
+      const s = await get(`${API}/championships/${c.championship_id}/subscriptions?offset=${off}&limit=100`);
+      const it = s?.items || [];
+      if (!it.length) break;
+      if (it.some(x => x.team?.team_id === TEAM_ID || (x.roster || []).concat((x.team?.members || []).map(m => m.user_id)).filter(u => memberIds.has(u)).length >= 3)) mine = true;
+      for (const x of it) for (const m of x.team?.members || []) field.push(m.country);
+      off += it.length;
     }
+    // no region lock and a field mostly from outside North America = an NA listing in name only
+    const na = naField(field);
+    if (!web?.joinChecks?.checkRegion && na != null && na < 0.5) { drops['field outside NA'] = (drops['field outside NA'] || 0) + 1; continue; }
+    if (na != null) el.notes.push(`field ${Math.round(na * 100)}% NA`);
+    if (srv.length) el.notes.unshift(`${[...new Set(srv)].join('/')} servers`);
     const o = await org(c.organizer_id);
     const bo = web?.matchConfiguration?.overview?.round?.label?.en;
     kept++;
@@ -294,6 +316,9 @@ function test() {
   checks.push(['ESEA finals once out', bo3Entry({ name: 'ESEA Season 59: North American Finals' }, { ...po, out: true }, 59) === null]);
   checks.push(['invite cups out', bo3Entry({ name: 'ESL Challenger League Season 52: North America - Cup 4' }, po, 59) === null]);
   checks.push(['open qualifiers in', bo3Entry({ name: 'BLAST Open Spring 2027: North America Open Qualifier' }, po, 59)?.entry === 'open']);
+  const loc = v => ({ matchConfiguration: { tree: { location: { values: { value: v } } } } });
+  checks.push(['server flags', servers(loc([{ image_sm: 'https://x/images/flags/v1/us.jpg?w=1' }, { image_sm: 'https://x/images/flags/v1/de.jpg' }])).join() === 'US,DE' && servers(loc({ image_sm: '/flags/v1/ca.jpg' })).join() === 'CA' && servers(null).length === 0]);
+  checks.push(['a mostly foreign field reads under half', naField(['RU', 'RU', 'RU', 'UA', 'US', 'CA', 'JP']) < 0.5 && naField(['US', 'US', 'CA', 'us', 'RU']) === 0.8 && naField(['US']) === null]);
   if (fs.existsSync(OUT)) {
     const d = JSON.parse(fs.readFileSync(OUT, 'utf8'));
     checks.push(['file shape', Array.isArray(d.events) && d.events.every(e => e.id && e.name && e.start && 'reg' in e && (e.prize == null || e.prize > 0))]);
