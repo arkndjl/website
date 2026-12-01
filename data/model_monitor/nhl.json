@@ -1,16 +1,16 @@
 {
- "asof": "2026-12-01T05:15:49Z",
+ "asof": "2026-12-01T09:59:34Z",
  "sport": "nhl",
  "season": 2027,
  "loss": "win log loss",
- "n": 266,
+ "n": 267,
  "logged": 279,
  "expectFrom": "walk-forward 2022-2026, same calendar month",
  "model": 0.6647,
  "expected": 0.6704,
  "z": 0.021,
- "line": 0.6618,
- "lineN": 266,
+ "line": 0.6622,
+ "lineN": 267,
  "modelAtLine": 0.6647,
  "byMonth": [
   {
@@ -27,20 +27,20 @@
   },
   {
    "month": "dec",
-   "n": 4,
-   "model": 0.8176,
+   "n": 5,
+   "model": 0.7876,
    "expected": 0.6608
   }
  ],
  "test": {
-  "n": 266,
-  "window": 266,
-  "mean": 0.021,
+  "n": 267,
+  "window": 267,
+  "mean": 0.0208,
   "t": 0.35,
-  "p": 0.6353,
+  "p": 0.6347,
   "days": 36,
   "sd": 1.0,
-  "cusum": 2.25,
+  "cusum": 2.02,
   "cusumMax": 9.61,
   "h": 10.0,
   "stop": false,
