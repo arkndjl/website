@@ -4,6 +4,7 @@
        Data: data/cs.json results. Usage: {{< csresults class="desk__wide" >}} */ -}}
 {{- $r := site.Data.cs.results -}}
 {{- $e := site.Data.esea -}}
+{{- $S := partial "esea/n1seasons.html" . }}{{/* 1NT rows read FACEIT's final leaderboard, as on /1nt/ (Noah, Dec 1) */}}
 <div class="win csres{{ with .Get "class" }} {{ . }}{{ end }}">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-trophy"/></svg>results.exe<span class="win__cursor" aria-hidden="true">_</span></span>
@@ -27,9 +28,9 @@
       {{- with $e }}{{ with .record }}{{ if .played }}
       <li class="is-live"><span class="csres__when">S{{ $e.season }}</span><img class="csres__ic csres__ic--1nt" src="{{ "img/1nt/1nt-logo.webp" | relURL }}" alt="" width="32" height="32"><span class="csres__what"><b>Main</b> · 1NT · {{ .w }}–{{ .l }}{{ with $e.standing }} · {{ with .power }}#{{ . }} power{{ else }}{{ if $e.standing.tied }}T-#{{ else }}#{{ end }}{{ $e.standing.rank }}{{ end }}{{ end }}</span><span class="csres__fin"><span class="esea__live" aria-hidden="true"></span>live</span></li>
       {{- end }}{{ end }}{{ end }}
-      {{- range $r.esea }}
+      {{- range $r.esea }}{{ $row := . }}{{ if eq .team "1NT" }}{{ with index $S (string .season) }}{{ $row = merge $row (dict "div" .div "record" .record "finish" .finish "playoffs" .playoffs) }}{{ end }}{{ end }}{{ with $row }}
       <li class="{{ if .podium }}is-podium{{ end }}"><span class="csres__when">S{{ .season }}</span>{{ if eq .icon "px-1nt" }}<img class="csres__ic csres__ic--1nt" src="{{ "img/1nt/1nt-logo.webp" | relURL }}" alt="" width="32" height="32">{{ else }}<svg class="csres__ic" viewBox="0 0 32 32" aria-hidden="true"><use href="#{{ .icon }}"/></svg>{{ end }}<span class="csres__what"><b>{{ .div }}</b> · {{ .team }}{{ with .record }} · {{ . }}{{ end }}{{ with .playoffs }} · playoffs {{ . }}{{ end }}</span><span class="csres__fin">{{ .finish }}{{ with .prize }} · {{ . }}{{ end }}</span></li>
-      {{- end }}
+      {{- end }}{{ end }}
     </ol>
 
     {{- with $e }}{{ with .profile }}{{ with .split }}{{ with .cups }}

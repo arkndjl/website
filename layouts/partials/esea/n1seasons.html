@@ -1,0 +1,19 @@
+{{- /* 1NT's ESEA seasons, one finish everywhere (Noah, Dec 1): division, W–L, the final regular-season standing and the
+       playoff run from FACEIT's final leaderboard and brackets (data/esea_accolades.json seasons, scripts/esea_accolades.py).
+       data/cs.json results.esea fills only the seasons FACEIT's history does not reach (before S53).
+       Returns a map "<season>" -> dict season, div (base: Open 9–10 / Intermediate / Main / Advanced), board (FACEIT's
+       division name), record, finish, playoffs, live. Usage: {{ $S := partial "esea/n1seasons.html" . }} */ -}}
+{{- $out := dict -}}
+{{- range site.Data.cs.results.esea }}{{ if eq .team "1NT" }}
+  {{- $out = merge $out (dict (string .season) (dict "season" .season "div" .div "board" .div "record" .record "finish" .finish "playoffs" (.playoffs | default "") "live" false)) }}
+{{- end }}{{ end -}}
+{{- with site.Data.esea_accolades }}{{ range .seasons }}{{ $s := . }}
+  {{- $base := replaceRE `^(Open ?9[-–]10|Intermediate|Main|Advanced).*$` "$1" .div }}{{ $base = replaceRE `^Open ?9[-–]10$` "Open 9–10" $base -}}
+  {{- $fin := "" }}{{ with .rank }}{{ $fin = printf "%s%s of %v" (cond $s.tied "T-" "") (humanize (int .)) $s.of }}{{ end -}}
+  {{- $po := "" }}{{ with .po }}{{ $pl := "" -}}
+    {{- if .champ }}{{ $pl = "champions" }}{{ else if .alive }}{{ $pl = "alive" }}{{ else }}{{ with .place }}{{ $pl = cond (eq (index . 0) (index . 1)) (humanize (int (index . 0))) (printf "%v–%s" (index . 0) (humanize (int (index . 1)))) }}{{ end }}{{ with .teams }}{{ if $pl }}{{ $pl = printf "%s of %v" $pl . }}{{ end }}{{ end }}{{ end -}}
+    {{- $po = printf "%s %d–%d%s" (replaceRE `Open ?9[-–]10` "Open 9–10" .name) (int .w) (int .l) (cond (ne $pl "") (printf " (%s)" $pl) "") }}
+  {{- end -}}
+  {{- $out = merge $out (dict (string .s) (dict "season" .s "div" $base "board" (replaceRE `Open ?9[-–]10` "Open 9–10" .div) "record" (printf "%d–%d" (int .w) (int .l)) "finish" $fin "playoffs" $po "live" (.live | default false))) }}
+{{- end }}{{ end -}}
+{{- return $out -}}
