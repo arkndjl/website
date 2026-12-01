@@ -1,0 +1,2 @@
+{{- /* FACEIT elo with the pixel FACEIT mark (px-faceit in px/sprites.html), in the 1NT teal. Context: dict "elo" n. */ -}}
+{{- with .elo -}}<span class="esea-elo" title="FACEIT elo"><svg viewBox="0 0 9 9" role="img" aria-label="FACEIT elo"><use href="#px-faceit"/></svg>{{ lang.FormatNumber 0 . }}</span>{{- end -}}

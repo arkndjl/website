@@ -32,6 +32,8 @@ jobs:
         run: /tmp/gv/bin/python scripts/esea_world.py --test
       - name: Series MVP rule and half scores
         run: node scripts/series_mvp.mjs --test
+      - name: 1NT next events self-test (scripts/next_events.mjs)
+        run: node scripts/next_events.mjs --test
       - name: 1NT playoff stakes self-test (scripts/esea_playoffs.mjs)
         run: node scripts/esea_playoffs.mjs --test
       - name: CS2 team cards self-test (scripts/cs2_teamcards.py)

@@ -1,9 +1,9 @@
 {
 "asof":"2026-11-30",
-"n":153,
+"n":155,
 "count":{
 "watching":1,
-"waiting":148,
+"waiting":150,
 "shipped":4
 },
 "next":[
@@ -224,6 +224,22 @@
 "gate":"scripts/research/payrolls_nov28/test.py: Surplus on g+ beats record + payroll on held-out next-season points a game, t <= -2 and better in most seasons",
 "due":"2026-12-20",
 "est":0,
+"state":"waiting"
+},
+{
+"key":"esea_grade_official",
+"t":"1NT win chance: the player grade (.20 weight) read from official maps only",
+"sp":[
+"CS2"
+],
+"ar":"games",
+"kind":"deferred",
+"how":"hand",
+"was":"Nov 30: every number shown on 1NT and the caster hub moved to official maps (league, cups, qualifiers). The win model's player grade still reads each player's last 100 FACEIT maps, pugs included, because the official-only form has not been tested; most players have under 20 official maps in 90 days",
+"trigger":"none: needs the box score cache in Actions",
+"gate":"held-out log loss on league matches no worse than the live grade (t <= 0), then it replaces it; better at t <= -2 ships outright",
+"due":"2026-12-21",
+"est":1,
 "state":"waiting"
 },
 {
@@ -921,6 +937,22 @@
 "was":"Nov 30: up on Noah's call at c 0.536 (the fit on seasons 58-59). Held Main series the page had at 80% or more won 79% of 70 against 90% said. Fit on the two seasons before, the shrink missed the gate in Main (log loss 0.5966 to 0.5899, t -0.34) and passed over every division (0.6188 to 0.5797, t -2.36)",
 "trigger":"season 60's regular season in the archive",
 "gate":"c fit on the two seasons before, scored on season 59's playoffs and season 60: Main series log loss under the unshrunk chance, t by match day <= -2, ahead in most months; on a fail the shrink comes off",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"plus_awp_variants",
+"t":"CS2 AWP+: sniper kills a round alone, an 80 / 20 weight, the share alone, and a 150-round shrink against the board form",
+"sp":[
+"CS2"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: on Main league maps (first half of a player's maps predicting sniper kills a round in his second, 968 players) the board form held r .858 and nothing beat it at t >= 2 (kills a round t 0.19; 80 / 20 t 0.68; share t -2.59; board, shrunk 150 rounds t -0.59). The other six plus stats changed form on the same test",
+"trigger":"ESEA Season 60 in the archive",
+"gate":"held-out r on the target above the board form at t >= 2 on Main and on Advanced + Intermediate, split-half reliability no more than .02 lower",
 "due":"2027-04-15",
 "est":1,
 "state":"waiting"

@@ -6,7 +6,7 @@ draft = false
 +++
 
 {{< n1hub >}}
-{{< wintabs tabs="matchday,roster,history,milestones,accolades,mvps,road to pro,watch,1NTERLYTICS,caster" priv="road to pro" label="1NT section" >}}
+{{< wintabs tabs="matchday,next events,roster,history,milestones,accolades,mvps,road to pro,watch,1NTERLYTICS,caster" priv="road to pro" label="1NT section" >}}
 {{< desk tab="matchday" >}}
 {{< n1 part="matchday" class="desk__wide" >}}
 {{< esea part="bracket" class="desk__wide" >}}
@@ -14,6 +14,9 @@ draft = false
 {{< esea part="stakes" class="desk__wide" >}}
 {{< esea part="matches" class="desk__wide" >}}
 {{< esea part="rankings" class="desk__wide" >}}
+{{< /desk >}}
+{{< desk tab="next events" >}}
+{{< n1events class="desk__wide" >}}
 {{< /desk >}}
 {{< desk tab="roster" >}}
 {{< esea part="roster" >}}

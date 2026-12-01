@@ -9378,7 +9378,7 @@
    "tiles": [
     [
      "price rows",
-     "118,418",
+     "118,466",
      "a game a snapshot"
     ],
     [
@@ -9419,7 +9419,7 @@
      "CBB",
      "Polymarket US",
      "",
-     33017,
+     33047,
      "57% of its rows"
     ],
     [
@@ -9433,21 +9433,21 @@
      "CBB",
      "Novig",
      "",
-     23224,
+     23228,
      "40% of its rows"
     ],
     [
      "CFB",
      "Polymarket US",
      "",
-     15024,
+     15026,
      "39% of its rows"
     ],
     [
      "NBA",
      "Polymarket US",
      "",
-     5648,
+     5650,
      "55% of its rows"
     ],
     [
@@ -9461,7 +9461,7 @@
      "NFL",
      "Polymarket US",
      "",
-     5240,
+     5246,
      "48% of its rows"
     ],
     [
@@ -9482,7 +9482,7 @@
      "NHL",
      "Polymarket US",
      "",
-     889,
+     893,
      "99% of its rows"
     ]
    ],
@@ -9647,7 +9647,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Nov 30 2026 23:53 UTC",
+   "t": "every feed at the last build · Nov 30 2026 23:57 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -9801,7 +9801,7 @@
      "special teams",
      "college football",
      "",
-     10,
+     11,
      "limit 36 h"
     ]
    ]
@@ -23533,7 +23533,7 @@
     ],
     [
      0.0,
-     209
+     210
     ],
     [
      0.05,
@@ -23541,11 +23541,11 @@
     ],
     [
      0.1,
-     53
+     54
     ],
     [
      0.15,
-     14
+     13
     ],
     [
      0.2,
@@ -39512,65 +39512,65 @@
  "Plus stats (CS2)": {
   "stands": "role indices · CS2",
   "ab": "Plus stats",
-  "what": "Seven indices of what a player does in a round, each against every player in the same pool of maps.",
-  "use": "The 1NT and LAURSEN_111 player tables, and the role matchups in the 1NT match preview.",
+  "what": "Seven indices of what a player does in a round on official maps, each against the Main players of the last three seasons.",
+  "use": "The 1NT player tables, the role matchups in the match preview, and the caster hub.",
   "f": [
-   "index = 100 + 10 × mean z of its parts",
-   "rates shrunk to the pool by 10 or 20 attempts"
+   "index = 100 + 10 × z of its parts against Main",
+   "most are shrunk toward average by 150 rounds"
   ],
   "test": {
-   "t": "the pool behind the averages, last 90 days of maps",
+   "t": "first half of a player's league maps predicting his second half · Main",
    "tiles": [
     [
      "players",
-     "433",
-     "15+ maps"
+     "968",
+     "Main, 200+ rounds a half"
     ],
     [
-     "entry win",
-     "51.1%",
-     "opening duels"
+     "confirmed on",
+     "1,471",
+     "Advanced + Intermediate"
     ],
     [
-     "clutch win",
-     "29.1%",
-     "1v1 and 1v2"
+     "changed",
+     "6 of 7",
+     "AWP+ kept"
     ]
    ],
-   "n": "48 AWPers in the pool · FACEIT box scores"
+   "n": "433 Main players behind the averages · ESEA archive, no pugs"
   },
   "viz": {
    "kind": "bars",
    "txt": 1,
-   "t": "what each index reads",
+   "t": "held-out r, the old form to the new one",
    "rows": [
     [
      "Entry+",
-     "opening duels won, round value"
+     ".403 to .423 · t 2.69"
     ],
     [
      "Duel+",
-     "later fights won, kills a round"
+     ".563 to .565 · t 2.03"
     ],
     [
      "Multi+",
-     "multi-kill rounds by size"
+     ".589 to .609 · t 3.96"
     ],
     [
      "Clutch+",
-     "1v1 and 1v2 won, round value"
+     ".055 to .290 · t 6.77"
     ],
     [
      "Util+",
-     "grenade damage, flashes"
+     ".722 to .773 · t 6.97"
     ],
     [
      "AWP+",
-     "sniper kills, sniper share"
+     ".858 kept"
     ],
     [
      "Surv+",
-     "deaths a round, turned over"
+     ".472 to .574 · t 6.41"
     ]
    ]
   },
@@ -39629,7 +39629,7 @@
    ],
    "dec": 0
   },
-  "foot": "an index, with no held-out test behind it",
+  "foot": "official maps only · a new form ships at t >= 2 on Main and on Advanced + Intermediate",
   "x": 1
  },
  "Map MVP / series MVP (1NT)": {

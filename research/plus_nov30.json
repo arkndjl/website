@@ -1,0 +1,821 @@
+{
+ "asof": "2026-11-30T22:44:24.091Z",
+ "rule": "t >= 2 against the board stat on both division sets, odd / even reliability no more than .02 lower",
+ "pick": {
+  "asof": "2026-11-30T22:44:19.090Z",
+  "divisions": [
+   "Main"
+  ],
+  "seasons": [
+   53,
+   59
+  ],
+  "maps": {
+   "archive": 23079,
+   "tested": 5282
+  },
+  "players": {
+   "any": 3200,
+   "test": 968,
+   "reliability": 977
+  },
+  "minRounds": 200,
+  "league": {
+   "entry": 0.5,
+   "clutch": 0.286,
+   "duel": 0.497,
+   "fpf": 0.703,
+   "dpr": 0.699,
+   "loss": 0.5
+  },
+  "stats": {
+   "Entry+": {
+    "board": {
+     "r": 0.403,
+     "rel": 0.424
+    },
+    "variants": {
+     "board": {
+      "r": 0.403,
+      "rel": 0.424
+     },
+     "pct25": {
+      "r": 0.405,
+      "rel": 0.427,
+      "d": 0.001,
+      "t": 1.64
+     },
+     "value": {
+      "r": 0.399,
+      "rel": 0.429,
+      "d": -0.004,
+      "t": -1.12
+     },
+     "value + wins a round": {
+      "r": 0.42,
+      "rel": 0.48,
+      "d": 0.017,
+      "t": 2.49
+     },
+     "board, shrunk 150 rounds": {
+      "r": 0.407,
+      "rel": 0.432,
+      "d": 0.004,
+      "t": 1.25
+     },
+     "value + wins, shrunk 150": {
+      "r": 0.423,
+      "rel": 0.488,
+      "d": 0.02,
+      "t": 2.69
+     },
+     "value + wins + rate": {
+      "r": 0.417,
+      "rel": 0.558,
+      "d": 0.015,
+      "t": 1.1
+     }
+    },
+    "pass": [
+     "value + wins, shrunk 150",
+     "value + wins a round"
+    ]
+   },
+   "Duel+": {
+    "board": {
+     "r": 0.563,
+     "rel": 0.662
+    },
+    "variants": {
+     "board": {
+      "r": 0.563,
+      "rel": 0.662
+     },
+     "pct40": {
+      "r": 0.564,
+      "rel": 0.663,
+      "d": 0,
+      "t": 2.15
+     },
+     "pct80": {
+      "r": 0.565,
+      "rel": 0.665,
+      "d": 0.001,
+      "t": 2.03
+     },
+     "net": {
+      "r": 0.536,
+      "rel": 0.6,
+      "d": -0.028,
+      "t": -4.04
+     },
+     "pct + ADR": {
+      "r": 0.56,
+      "rel": 0.691,
+      "d": -0.004,
+      "t": -0.66
+     },
+     "pct + KPR + ADR": {
+      "r": 0.564,
+      "rel": 0.69,
+      "d": 0.001,
+      "t": 0.16
+     },
+     "board, shrunk 150 rounds": {
+      "r": 0.566,
+      "rel": 0.677,
+      "d": 0.002,
+      "t": 0.74
+     },
+     "pct80, shrunk 150": {
+      "r": 0.565,
+      "rel": 0.68,
+      "d": 0.002,
+      "t": 0.59
+     }
+    },
+    "pass": [
+     "pct80",
+     "pct40"
+    ]
+   },
+   "Multi+": {
+    "board": {
+     "r": 0.589,
+     "rel": 0.641
+    },
+    "variants": {
+     "board": {
+      "r": 0.589,
+      "rel": 0.641
+     },
+     "count": {
+      "r": 0.584,
+      "rel": 0.617,
+      "d": -0.006,
+      "t": -0.83
+     },
+     "kills in multis": {
+      "r": 0.592,
+      "rel": 0.642,
+      "d": 0.002,
+      "t": 0.87
+     },
+     "squared": {
+      "r": 0.57,
+      "rel": 0.612,
+      "d": -0.02,
+      "t": -4.67
+     },
+     "board + KPR": {
+      "r": 0.603,
+      "rel": 0.679,
+      "d": 0.014,
+      "t": 3.54
+     },
+     "board, shrunk 150 rounds": {
+      "r": 0.594,
+      "rel": 0.657,
+      "d": 0.005,
+      "t": 1.71
+     },
+     "board + KPR, shrunk 150": {
+      "r": 0.609,
+      "rel": 0.695,
+      "d": 0.019,
+      "t": 3.96
+     },
+     "kills in multis + KPR": {
+      "r": 0.604,
+      "rel": 0.679,
+      "d": 0.015,
+      "t": 3.18
+     }
+    },
+    "pass": [
+     "board + KPR, shrunk 150",
+     "kills in multis + KPR",
+     "board + KPR"
+    ]
+   },
+   "Clutch+": {
+    "board": {
+     "r": 0.055,
+     "rel": -0.019
+    },
+    "variants": {
+     "board": {
+      "r": 0.055,
+      "rel": -0.019
+     },
+     "pct25": {
+      "r": 0.055,
+      "rel": -0.018,
+      "d": 0.001,
+      "t": 0.31
+     },
+     "value": {
+      "r": 0.14,
+      "rel": 0.114,
+      "d": 0.085,
+      "t": 7.16
+     },
+     "pct + value + clutch kills": {
+      "r": 0.116,
+      "rel": 0.056,
+      "d": 0.061,
+      "t": 8.26
+     },
+     "value + clutch kills": {
+      "r": 0.234,
+      "rel": 0.303,
+      "d": 0.179,
+      "t": 7.82
+     },
+     "board, shrunk 150 rounds": {
+      "r": 0.06,
+      "rel": -0.008,
+      "d": 0.005,
+      "t": 1.57
+     },
+     "value + clutch kills, shrunk 150": {
+      "r": 0.237,
+      "rel": 0.317,
+      "d": 0.182,
+      "t": 7.99
+     },
+     "value + clutch kills, shrunk 400": {
+      "r": 0.237,
+      "rel": 0.329,
+      "d": 0.183,
+      "t": 7.95
+     },
+     "clutch kills": {
+      "r": 0.29,
+      "rel": 0.429,
+      "d": 0.235,
+      "t": 6.77
+     }
+    },
+    "pass": [
+     "clutch kills",
+     "value + clutch kills, shrunk 150",
+     "value + clutch kills, shrunk 400",
+     "value + clutch kills",
+     "value",
+     "pct + value + clutch kills"
+    ]
+   },
+   "Util+": {
+    "board": {
+     "r": 0.722,
+     "rel": 0.748
+    },
+    "variants": {
+     "board": {
+      "r": 0.722,
+      "rel": 0.748
+     },
+     "flash rate shrunk": {
+      "r": 0.724,
+      "rel": 0.751,
+      "d": 0.002,
+      "t": 2.3
+     },
+     "damage + flashed a round": {
+      "r": 0.759,
+      "rel": 0.814,
+      "d": 0.038,
+      "t": 6.33
+     },
+     "damage + flashed + successes": {
+      "r": 0.767,
+      "rel": 0.837,
+      "d": 0.045,
+      "t": 6.5
+     },
+     "damage + flashed + thrown": {
+      "r": 0.748,
+      "rel": 0.842,
+      "d": 0.026,
+      "t": 3.06
+     },
+     "board, shrunk 150 rounds": {
+      "r": 0.73,
+      "rel": 0.765,
+      "d": 0.008,
+      "t": 2.98
+     },
+     "damage + flashed + successes + thrown": {
+      "r": 0.746,
+      "rel": 0.857,
+      "d": 0.025,
+      "t": 2.59
+     },
+     "damage + flashed + successes, shrunk 150": {
+      "r": 0.773,
+      "rel": 0.851,
+      "d": 0.051,
+      "t": 6.97
+     }
+    },
+    "pass": [
+     "damage + flashed + successes, shrunk 150",
+     "damage + flashed + successes",
+     "damage + flashed a round",
+     "damage + flashed + thrown",
+     "damage + flashed + successes + thrown",
+     "board, shrunk 150 rounds",
+     "flash rate shrunk"
+    ]
+   },
+   "AWP+": {
+    "board": {
+     "r": 0.858,
+     "rel": 0.959
+    },
+    "variants": {
+     "board": {
+      "r": 0.858,
+      "rel": 0.959
+     },
+     "kills a round": {
+      "r": 0.859,
+      "rel": 0.954,
+      "d": 0,
+      "t": 0.19
+     },
+     "80 / 20": {
+      "r": 0.859,
+      "rel": 0.957,
+      "d": 0,
+      "t": 0.68
+     },
+     "share": {
+      "r": 0.853,
+      "rel": 0.962,
+      "d": -0.005,
+      "t": -2.59
+     },
+     "board, shrunk 150 rounds": {
+      "r": 0.857,
+      "rel": 0.961,
+      "d": -0.001,
+      "t": -0.59
+     }
+    },
+    "pass": []
+   },
+   "Surv+": {
+    "board": {
+     "r": 0.472,
+     "rel": 0.604
+    },
+    "variants": {
+     "board": {
+      "r": 0.472,
+      "rel": 0.604
+     },
+     "against team rounds lost": {
+      "r": 0.565,
+      "rel": 0.619,
+      "d": 0.093,
+      "t": 5.73
+     },
+     "board, shrunk 150 rounds": {
+      "r": 0.486,
+      "rel": 0.619,
+      "d": 0.013,
+      "t": 4.95
+     },
+     "against rounds lost, shrunk 150": {
+      "r": 0.574,
+      "rel": 0.645,
+      "d": 0.102,
+      "t": 6.41
+     }
+    },
+    "pass": [
+     "against rounds lost, shrunk 150",
+     "against team rounds lost",
+     "board, shrunk 150 rounds"
+    ]
+   }
+  }
+ },
+ "confirm": {
+  "asof": "2026-11-30T22:44:21.287Z",
+  "divisions": [
+   "Advanced",
+   "Intermediate"
+  ],
+  "seasons": [
+   53,
+   59
+  ],
+  "maps": {
+   "archive": 23079,
+   "tested": 7637
+  },
+  "players": {
+   "any": 4454,
+   "test": 1471,
+   "reliability": 1477
+  },
+  "minRounds": 200,
+  "league": {
+   "entry": 0.5,
+   "clutch": 0.286,
+   "duel": 0.497,
+   "fpf": 0.718,
+   "dpr": 0.7,
+   "loss": 0.5
+  },
+  "stats": {
+   "Entry+": {
+    "board": {
+     "r": 0.326,
+     "rel": 0.372
+    },
+    "variants": {
+     "board": {
+      "r": 0.326,
+      "rel": 0.372
+     },
+     "pct25": {
+      "r": 0.329,
+      "rel": 0.379,
+      "d": 0.003,
+      "t": 3.72
+     },
+     "value": {
+      "r": 0.333,
+      "rel": 0.379,
+      "d": 0.007,
+      "t": 2.28
+     },
+     "value + wins a round": {
+      "r": 0.344,
+      "rel": 0.431,
+      "d": 0.018,
+      "t": 3.05
+     },
+     "board, shrunk 150 rounds": {
+      "r": 0.331,
+      "rel": 0.393,
+      "d": 0.005,
+      "t": 2.06
+     },
+     "value + wins, shrunk 150": {
+      "r": 0.349,
+      "rel": 0.451,
+      "d": 0.023,
+      "t": 3.52
+     },
+     "value + wins + rate": {
+      "r": 0.341,
+      "rel": 0.511,
+      "d": 0.015,
+      "t": 1.28
+     }
+    },
+    "pass": [
+     "value + wins, shrunk 150",
+     "value + wins a round",
+     "value",
+     "board, shrunk 150 rounds",
+     "pct25"
+    ]
+   },
+   "Duel+": {
+    "board": {
+     "r": 0.534,
+     "rel": 0.666
+    },
+    "variants": {
+     "board": {
+      "r": 0.534,
+      "rel": 0.666
+     },
+     "pct40": {
+      "r": 0.535,
+      "rel": 0.666,
+      "d": 0.001,
+      "t": 3.12
+     },
+     "pct80": {
+      "r": 0.536,
+      "rel": 0.668,
+      "d": 0.002,
+      "t": 2.99
+     },
+     "net": {
+      "r": 0.513,
+      "rel": 0.603,
+      "d": -0.021,
+      "t": -3.57
+     },
+     "pct + ADR": {
+      "r": 0.536,
+      "rel": 0.693,
+      "d": 0.002,
+      "t": 0.45
+     },
+     "pct + KPR + ADR": {
+      "r": 0.537,
+      "rel": 0.693,
+      "d": 0.003,
+      "t": 0.83
+     },
+     "board, shrunk 150 rounds": {
+      "r": 0.54,
+      "rel": 0.675,
+      "d": 0.006,
+      "t": 2.58
+     },
+     "pct80, shrunk 150": {
+      "r": 0.54,
+      "rel": 0.677,
+      "d": 0.007,
+      "t": 2.28
+     }
+    },
+    "pass": [
+     "board, shrunk 150 rounds",
+     "pct80, shrunk 150",
+     "pct80",
+     "pct40"
+    ]
+   },
+   "Multi+": {
+    "board": {
+     "r": 0.558,
+     "rel": 0.647
+    },
+    "variants": {
+     "board": {
+      "r": 0.558,
+      "rel": 0.647
+     },
+     "count": {
+      "r": 0.552,
+      "rel": 0.62,
+      "d": -0.006,
+      "t": -0.98
+     },
+     "kills in multis": {
+      "r": 0.561,
+      "rel": 0.647,
+      "d": 0.003,
+      "t": 1.05
+     },
+     "squared": {
+      "r": 0.54,
+      "rel": 0.62,
+      "d": -0.018,
+      "t": -4.24
+     },
+     "board + KPR": {
+      "r": 0.575,
+      "rel": 0.686,
+      "d": 0.017,
+      "t": 5.03
+     },
+     "board, shrunk 150 rounds": {
+      "r": 0.561,
+      "rel": 0.658,
+      "d": 0.003,
+      "t": 1.44
+     },
+     "board + KPR, shrunk 150": {
+      "r": 0.578,
+      "rel": 0.696,
+      "d": 0.02,
+      "t": 4.98
+     },
+     "kills in multis + KPR": {
+      "r": 0.576,
+      "rel": 0.685,
+      "d": 0.018,
+      "t": 4.63
+     }
+    },
+    "pass": [
+     "board + KPR, shrunk 150",
+     "kills in multis + KPR",
+     "board + KPR"
+    ]
+   },
+   "Clutch+": {
+    "board": {
+     "r": 0.135,
+     "rel": 0.084
+    },
+    "variants": {
+     "board": {
+      "r": 0.135,
+      "rel": 0.084
+     },
+     "pct25": {
+      "r": 0.135,
+      "rel": 0.084,
+      "d": 0,
+      "t": -0.14
+     },
+     "value": {
+      "r": 0.198,
+      "rel": 0.183,
+      "d": 0.062,
+      "t": 6.15
+     },
+     "pct + value + clutch kills": {
+      "r": 0.169,
+      "rel": 0.139,
+      "d": 0.034,
+      "t": 5.62
+     },
+     "value + clutch kills": {
+      "r": 0.229,
+      "rel": 0.321,
+      "d": 0.093,
+      "t": 5.13
+     },
+     "board, shrunk 150 rounds": {
+      "r": 0.134,
+      "rel": 0.084,
+      "d": -0.002,
+      "t": -0.67
+     },
+     "value + clutch kills, shrunk 150": {
+      "r": 0.23,
+      "rel": 0.334,
+      "d": 0.094,
+      "t": 5.26
+     },
+     "value + clutch kills, shrunk 400": {
+      "r": 0.229,
+      "rel": 0.344,
+      "d": 0.093,
+      "t": 5.2
+     },
+     "clutch kills": {
+      "r": 0.223,
+      "rel": 0.406,
+      "d": 0.088,
+      "t": 3.3
+     }
+    },
+    "pass": [
+     "value + clutch kills, shrunk 150",
+     "value + clutch kills",
+     "value + clutch kills, shrunk 400",
+     "clutch kills",
+     "value",
+     "pct + value + clutch kills"
+    ]
+   },
+   "Util+": {
+    "board": {
+     "r": 0.694,
+     "rel": 0.757
+    },
+    "variants": {
+     "board": {
+      "r": 0.694,
+      "rel": 0.757
+     },
+     "flash rate shrunk": {
+      "r": 0.694,
+      "rel": 0.757,
+      "d": 0,
+      "t": -0.2
+     },
+     "damage + flashed a round": {
+      "r": 0.731,
+      "rel": 0.811,
+      "d": 0.037,
+      "t": 7.81
+     },
+     "damage + flashed + successes": {
+      "r": 0.745,
+      "rel": 0.84,
+      "d": 0.051,
+      "t": 9.48
+     },
+     "damage + flashed + thrown": {
+      "r": 0.725,
+      "rel": 0.838,
+      "d": 0.031,
+      "t": 4.7
+     },
+     "board, shrunk 150 rounds": {
+      "r": 0.695,
+      "rel": 0.764,
+      "d": 0,
+      "t": 0.23
+     },
+     "damage + flashed + successes + thrown": {
+      "r": 0.729,
+      "rel": 0.857,
+      "d": 0.035,
+      "t": 4.78
+     },
+     "damage + flashed + successes, shrunk 150": {
+      "r": 0.742,
+      "rel": 0.845,
+      "d": 0.047,
+      "t": 8.38
+     }
+    },
+    "pass": [
+     "damage + flashed + successes",
+     "damage + flashed + successes, shrunk 150",
+     "damage + flashed a round",
+     "damage + flashed + successes + thrown",
+     "damage + flashed + thrown"
+    ]
+   },
+   "AWP+": {
+    "board": {
+     "r": 0.867,
+     "rel": 0.956
+    },
+    "variants": {
+     "board": {
+      "r": 0.867,
+      "rel": 0.956
+     },
+     "kills a round": {
+      "r": 0.868,
+      "rel": 0.952,
+      "d": 0.001,
+      "t": 0.47
+     },
+     "80 / 20": {
+      "r": 0.868,
+      "rel": 0.954,
+      "d": 0.001,
+      "t": 1
+     },
+     "share": {
+      "r": 0.862,
+      "rel": 0.959,
+      "d": -0.006,
+      "t": -2.88
+     },
+     "board, shrunk 150 rounds": {
+      "r": 0.861,
+      "rel": 0.957,
+      "d": -0.007,
+      "t": -3.47
+     }
+    },
+    "pass": []
+   },
+   "Surv+": {
+    "board": {
+     "r": 0.428,
+     "rel": 0.611
+    },
+    "variants": {
+     "board": {
+      "r": 0.428,
+      "rel": 0.611
+     },
+     "against team rounds lost": {
+      "r": 0.534,
+      "rel": 0.623,
+      "d": 0.106,
+      "t": 7.1
+     },
+     "board, shrunk 150 rounds": {
+      "r": 0.434,
+      "rel": 0.626,
+      "d": 0.006,
+      "t": 2.54
+     },
+     "against rounds lost, shrunk 150": {
+      "r": 0.535,
+      "rel": 0.635,
+      "d": 0.107,
+      "t": 7.29
+     }
+    },
+    "pass": [
+     "against rounds lost, shrunk 150",
+     "against team rounds lost",
+     "board, shrunk 150 rounds"
+    ]
+   }
+  }
+ },
+ "ship": {
+  "Entry+": "value + wins, shrunk 150",
+  "Duel+": "pct80",
+  "Multi+": "board + KPR, shrunk 150",
+  "Clutch+": "clutch kills",
+  "Util+": "damage + flashed + successes, shrunk 150",
+  "AWP+": null,
+  "Surv+": "against rounds lost, shrunk 150"
+ }
+}

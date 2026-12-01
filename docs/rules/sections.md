@@ -28,8 +28,10 @@
   League matches and PUGs are always shown apart (a league series as one result with the ESEA mark, the PUG record beside it).
 - Caster hub (Noah, Nov 30): 1NT > caster holds what the caster reads on air and the OBS browser sources; its numbers are
   the preview's own, never a second model (CLAUDE.md, Caster hub).
-- 1NT numbers (Noah, Nov 30): the star grade is labelled "elo" on every 1NT page, the FACEIT elo column beside it "FACEIT"; the
-  caster hub shows official maps only (no pugs), and Role+ is a player against the others in his role (100 = the average one).
+- 1NT numbers (Noah, Nov 30): no star grade anywhere; a player or five is shown by FACEIT elo beside the pixel FACEIT mark in teal.
+  Everything shown on 1NT and the caster hub is from official maps only (league, cups, qualifiers; no pugs, no scrims): roles,
+  plus stats, form, lineups, map records. Plus stats change form only through the held-out test on league maps
+  (`scripts/research/plus_nov30/test.mjs`); Role+ is a player against the Main players in his role (100 = the average one).
 
 ## ST. CLAIRE (/stclaire/)
 
