@@ -3365,8 +3365,8 @@
     var sgi = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v); };
     var tone = function (v) { return v > 0 ? C.teal : v < 0 ? C.down : C.white; };
     var cols = [
-      ['RWA', function (r) { return sg1(r.rwa); }, function (r) { return r.rwa == null ? C.lilac : r.rwa >= 2 ? C.teal : r.rwa <= -2 ? C.down : C.white; }, 1],
-      ['RATING', function (r) { return r.rt == null ? '—' : r.rt.toFixed(2); }],
+      ['RATING', function (r) { return r.rt == null ? '—' : r.rt.toFixed(2); }, function (r) { return r.rt == null ? C.lilac : r.rt >= 1.15 ? C.teal : r.rt < 0.85 ? C.down : C.white; }, 1],   // a box score describes: ARK Rating leads, RWA beside it (Noah, Nov 30)
+      ['RWA', function (r) { return sg1(r.rwa); }],
       ['K', function (r) { return r.k; }], ['D', function (r) { return r.d; }], ['A', function (r) { return r.a; }],
       ['+/−', function (r) { return sgi(r.k - r.d); }, function (r) { return tone(r.k - r.d); }],
       ['ADR', function (r) { return r.adr; }], ['HS%', function (r) { return r.hs; }],
