@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-01T12:24:36Z",
+ "asof": "2026-12-01T12:27:45Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-12-01T12:23:35Z",
-  "ageH": 0.0,
+  "ageH": 0.1,
   "stale": false
  },
  "picks": [],
@@ -100,7 +100,7 @@
    "mk": "spread",
    "side": "home",
    "line": 6.5,
-   "price": -114.0,
+   "price": -116.0,
    "edge": 3.8,
    "x": null,
    "why": "spread market off",
@@ -273,13 +273,13 @@
    "kick": "2026-12-06T18:00:00Z",
    "home": "TB",
    "away": "LAC",
-   "mk": "total",
-   "side": "under",
-   "line": 40.5,
-   "price": -121.0,
-   "edge": 0.6,
+   "mk": "spread",
+   "side": "away",
+   "line": 7.5,
+   "price": -137.0,
+   "edge": 0.7,
    "x": null,
-   "why": "total market off",
+   "why": "spread market off",
    "m": 6.8,
    "tm": 39.9
   }
@@ -346,11 +346,11 @@
    "state": "off"
   },
   "2026_13_LAC_TB": {
-   "mk": "total",
-   "side": "under",
-   "line": 40.5,
-   "price": -121.0,
-   "edge": 0.6,
+   "mk": "spread",
+   "side": "away",
+   "line": 7.5,
+   "price": -137.0,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "TB",
@@ -421,7 +421,7 @@
    "mk": "spread",
    "side": "home",
    "line": 6.5,
-   "price": -114.0,
+   "price": -116.0,
    "edge": 3.8,
    "ev": null,
    "units": 0.0,
@@ -506,16 +506,16 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 7439,
+  "snapshots": 7448,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 2836,
+    "clvN": 2841,
     "clvRet": -0.0354,
-    "clvT": -22.87,
+    "clvT": -22.92,
     "clv": 0.25,
-    "beat": 0.32,
-    "still": 0.527
+    "beat": 0.319,
+    "still": 0.528
    },
    {
     "when": "6-24h",
@@ -2922,7 +2922,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-01T12:24:36Z",
+ "checked": "2026-12-01T12:27:45Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
