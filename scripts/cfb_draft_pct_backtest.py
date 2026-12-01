@@ -119,7 +119,8 @@ def build_rows():
                          'declared': int(bool(same) or any(fmatch(f, F) for F in dtnames.get((y, l), []))),
                          'age': round(float(p['age']) - (FETCHED - datetime.date.fromisoformat(date)).days / 365.25, 2) if p.get('age') else None,
                          'p4': int(bool(P4 & {g['slug'] for g in (p.get('team') or {}).get('groups', [])}) or p.get('college') == 'Notre Dame'),
-                         'fcs': int(any(g['slug'] == 'fcs' for g in (p.get('team') or {}).get('groups', [])))})
+                         'fcs': int(any(g['slug'] == 'fcs' for g in (p.get('team') or {}).get('groups', []))),
+                         'pffId': p.get('id'), 'college': p.get('college') or (p.get('team') or {}).get('city'), 'snaps': (p.get('grade_1') or {}).get('snaps')})
     print('board rows', len(rows), 'boards', len(boards))
     return rows, boards
 

@@ -327,6 +327,67 @@
   "cfb": 0.084,
   "cbb": 0.11
  },
+ "transfer": {
+  "cost": {
+   "n": 239,
+   "moved": 48,
+   "draftedMoved": 0.188,
+   "draftedStayed": 0.565,
+   "b": -1.825,
+   "t": -3.82,
+   "walkForward": {
+    "from": 2022,
+    "n": 193,
+    "dLogLoss": -0.0633,
+    "t": -2.48
+   },
+   "leaveOneOut": {
+    "from": 2021,
+    "n": 239,
+    "dLogLoss": -0.0498,
+    "t": -2.37
+   },
+   "drafts": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "shipped": 1,
+   "ratio": {
+    "32": 0.608,
+    "100": 0.457,
+    "200": 0.378
+   }
+  },
+  "role": {
+   "n": 239,
+   "blockedMoved": {
+    "n": 17,
+    "snaps0": 0.236,
+    "nNext": 4,
+    "snaps1": 0.605,
+    "draftedLater": 0.059
+   },
+   "blockedStayed": {
+    "n": 36,
+    "snaps0": 0.272,
+    "nNext": 12,
+    "snaps1": 0.525,
+    "draftedLater": 0.306
+   },
+   "b": -0.209,
+   "t": -0.16,
+   "walkForward": {
+    "from": 2022,
+    "n": 193,
+    "dLogLoss": 0.017,
+    "t": 0.89
+   },
+   "shipped": 0
+  }
+ },
  "grid": {
   "lx": [
    0.0,
@@ -35419,7 +35480,50 @@
      ]
     ]
    ]
-  }
+  },
+  "move": [
+   0.946,
+   0.937,
+   0.926,
+   0.915,
+   0.902,
+   0.887,
+   0.871,
+   0.854,
+   0.836,
+   0.816,
+   0.794,
+   0.772,
+   0.748,
+   0.723,
+   0.698,
+   0.672,
+   0.645,
+   0.617,
+   0.59,
+   0.563,
+   0.536,
+   0.509,
+   0.483,
+   0.458,
+   0.433,
+   0.41,
+   0.388,
+   0.368,
+   0.348,
+   0.33,
+   0.313,
+   0.297,
+   0.283,
+   0.269,
+   0.257,
+   0.246,
+   0.236
+  ],
+  "ud": [
+   0.64,
+   1.74
+  ]
  },
  "table": [
   {
@@ -35594,8 +35698,8 @@
    "n": 107,
    "drafted": 0.57,
    "meanDeclareEV": 19.73,
-   "meanGot": 21.24,
-   "meanNil": 0.56,
+   "meanGot": 21.25,
+   "meanNil": 0.57,
    "beatDeclare": 0.411,
    "medianGain": -4.64,
    "pickUp": 0.467,
@@ -35604,7 +35708,7 @@
      "xPick": "1-32",
      "n": 3,
      "declareEV": 60.62,
-     "got": 37.35,
+     "got": 37.37,
      "beat": 0.333,
      "drafted": 1.0
     },
@@ -35612,7 +35716,7 @@
      "xPick": "33-100",
      "n": 22,
      "declareEV": 33.9,
-     "got": 32.5,
+     "got": 32.52,
      "beat": 0.273,
      "drafted": 0.818
     },
@@ -35637,14 +35741,14 @@
     "n": 101,
     "saysReturn": 0.0,
     "returned": 0.03,
-    "medianEdge": -10.58
+    "medianEdge": -10.53
    },
    {
     "xPick": "33-100",
     "n": 198,
     "saysReturn": 0.0,
     "returned": 0.111,
-    "medianEdge": -4.78
+    "medianEdge": -4.76
    },
    {
     "xPick": "101-400",
@@ -35666,26 +35770,26 @@
     "aucInThirds": 0.459
    },
    "median": {
-    "saysCollege": 0.334,
-    "returnedWhenCollege": 0.268,
-    "returnedWhenDeclare": 0.122,
+    "saysCollege": 0.337,
+    "returnedWhenCollege": 0.27,
+    "returnedWhenDeclare": 0.12,
     "auc": 0.69,
-    "aucRel": 0.695,
+    "aucRel": 0.694,
     "aucInThirds": 0.558
    },
    "ce": {
-    "saysCollege": 0.334,
-    "returnedWhenCollege": 0.258,
-    "returnedWhenDeclare": 0.127,
-    "auc": 0.691,
-    "aucRel": 0.693,
+    "saysCollege": 0.337,
+    "returnedWhenCollege": 0.256,
+    "returnedWhenDeclare": 0.128,
+    "auc": 0.69,
+    "aucRel": 0.692,
     "aucInThirds": 0.558
    },
    "even": {
-    "share": 0.361,
-    "returned": 0.252,
-    "returnedCollege": 0.299,
-    "nCollege": 67,
+    "share": 0.358,
+    "returned": 0.254,
+    "returnedCollege": 0.286,
+    "nCollege": 70,
     "returnedDeclare": 0.09
    }
   }
@@ -38078,7 +38182,7 @@
     "again": 33,
     "drafted": 0.474,
     "meanDeclareEV": 37.55,
-    "meanGot": 30.61,
+    "meanGot": 30.6,
     "beatDeclare": 0.316
    },
    "bands": [
@@ -38087,21 +38191,21 @@
      "n": 55,
      "saysReturn": 0.0,
      "returned": 0.018,
-     "medianEdge": -29.25
+     "medianEdge": -29.27
     },
     {
      "rank": "15-30",
      "n": 58,
      "saysReturn": 0.0,
      "returned": 0.276,
-     "medianEdge": -11.73
+     "medianEdge": -11.74
     },
     {
      "rank": "31-60",
      "n": 99,
      "saysReturn": 0.0,
      "returned": 0.556,
-     "medianEdge": -4.72
+     "medianEdge": -4.73
     }
    ],
    "readings": {
@@ -38112,31 +38216,31 @@
      "returnedWhenCollege": null,
      "returnedWhenDeclare": 0.34,
      "auc": 0.817,
-     "aucRel": 0.746,
+     "aucRel": 0.747,
      "aucInThirds": 0.662
     },
     "median": {
-     "saysCollege": 0.642,
-     "returnedWhenCollege": 0.493,
-     "returnedWhenDeclare": 0.066,
-     "auc": 0.807,
-     "aucRel": 0.823,
+     "saysCollege": 0.637,
+     "returnedWhenCollege": 0.496,
+     "returnedWhenDeclare": 0.065,
+     "auc": 0.808,
+     "aucRel": 0.824,
      "aucInThirds": 0.752
     },
     "ce": {
      "saysCollege": 0.637,
      "returnedWhenCollege": 0.467,
      "returnedWhenDeclare": 0.117,
-     "auc": 0.766,
-     "aucRel": 0.814,
+     "auc": 0.769,
+     "aucRel": 0.815,
      "aucInThirds": 0.737
     },
     "even": {
-     "share": 0.387,
-     "returned": 0.256,
+     "share": 0.377,
+     "returned": 0.263,
      "returnedCollege": 0.632,
      "nCollege": 76,
-     "returnedDeclare": 0.056
+     "returnedDeclare": 0.054
     }
    }
   },
@@ -38150,15 +38254,15 @@
    },
    "byVerdict": {
     "D": {
-     "n": 40,
+     "n": 42,
      "D": 1.0,
      "C": 0.0,
      "T": 0.0
     },
     "E": {
-     "n": 78,
-     "D": 0.846,
-     "C": 0.128,
+     "n": 76,
+     "D": 0.842,
+     "C": 0.132,
      "T": 0.026
     },
     "C": {
