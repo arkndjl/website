@@ -36,7 +36,7 @@ KEY = os.environ.get('FACEIT_API_KEY')
 LEVEL = {'Open': 0, 'Open9-10': 0, 'Open1-8': 0, 'Intermediate': 1, 'Main': 2, 'Advanced': 3}
 STATS = ('rwa', 'ark', 'adr', 'kd', 'kpr', 'hs')
 LABEL = {'rwa': 'RWA', 'ark': 'ARK', 'adr': 'ADR', 'kd': 'K/D', 'kpr': 'KPR', 'hs': 'HS%'}
-WORLD_N = (300, 275, 250, 225, 200, 175, 150, 125, 100, 75, 50, 25, 10)
+WORLD_N = (700, 650, 600, 550, 500, 450, 400, 350, 300, 275, 250, 225, 200, 175, 150, 125, 100, 75, 50, 25, 10)
 CAP = 600   # FACEIT's match list stops here: an archive championship this long may be cut short
 
 

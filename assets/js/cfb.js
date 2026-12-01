@@ -349,6 +349,8 @@
       var pages = Math.max(1, Math.ceil(match.length / PER));
       page = Math.min(Math.max(page, 0), pages - 1);
       body.innerHTML = match.slice(page * PER, page * PER + PER).map(function (r) { return rowHtml(r, RK[r.i], opt, PRK[r.i]); }).join('');
+      // the table GFX past one page (assets/js/gfx.js build): the next n rows from the top of this page, logos kept
+      body.parentNode.__gfxRows = function (n) { return match.slice(page * PER, page * PER + n).map(function (r) { return rowHtml(r, RK[r.i], opt, PRK[r.i]); }).join(''); };
       // every matching row for the GFX card's percentiles and "#k of N" (assets/js/gfx.js pcAll), built off the page on demand, photos left out
       var gfxAll = null, list = match; body.parentNode.__gfxOff = page * PER; body.parentNode.__gfxN = list.length;
       body.parentNode.__gfxAll = function () { if (!gfxAll) { var b = document.createElement('tbody'); b.innerHTML = list.map(function (r) { return rowHtml(r, RK[r.i], opt, PRK[r.i]); }).join('').replace(/<img[^>]*>/g, ''); gfxAll = [].slice.call(b.rows); } return gfxAll; };

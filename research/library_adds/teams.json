@@ -1,0 +1,88 @@
+{
+ "add": [
+  {
+   "section": "teams",
+   "after": "Staff score / coach pay",
+   "entry": {
+    "term": "Leave% (coaching jobs)",
+    "short": "The chance a head coach is not in his job next season.",
+    "body": [
+     "It is a multinomial logit on every public school season with three outcomes: the same coach next season, the coach left for another head job, and the coach is out (fired, retired or gone to the NFL). Leave% is the last two added together.",
+     "The CFB inputs are last season's win%, win% against the program's own 10-year norm, his first and second year in the job, and win% at a G5 school. An input stays only if it lowers the test log loss.",
+     "It is fit on 2007-19 and tested out of time on the seasons after, then refit on every season for the live numbers. The hire model fills each job that opens. CBB has the same three outcomes with its own inputs."
+    ],
+    "where": "CFB and CBB coaching jobs tabs",
+    "sports": [
+     "CFB",
+     "CBB"
+    ]
+   }
+  },
+  {
+   "section": "teams",
+   "after": "All-time coaches",
+   "entry": {
+    "term": "WAx / cWAR (coaches)",
+    "short": "WAx is a coach's wins over what his program does under its other coaches, and cWAR is WAx over a replacement coach.",
+    "body": [
+     "WAx is each season's wins over the program's expectation on a standard season, G × [Phi(r/s) - Phi(e/s)], where r is the team's rating, e is the expectation and s is the decade's points-to-wins scale.",
+     "The expectation comes from the seasons of the program's other coaches within 15 years, shrunk 1 season toward the conference that year, so he isn't credited for the program he walked into.",
+     "cWAR adds the replacement level for every season he coached, which is the mean season of coaches with two or fewer seasons. Score adds titles to cWAR.",
+     "The Hall of Fame, mover and walk-forward tests are under All-time coaches."
+    ],
+    "where": "all-time coaches tab on the CFB, CBB, NFL, NBA and NHL pages",
+    "sports": [
+     "CFB",
+     "CBB",
+     "NFL",
+     "NBA",
+     "NHL"
+    ]
+   }
+  },
+  {
+   "section": "teams",
+   "after": "All-time teams and players",
+   "entry": {
+    "term": "Rtg+ / Off+ / Def+",
+    "short": "A team season's rating against its own league that season, where 100 is average and 25 points is one s.",
+    "body": [
+     "Rtg+ = 100 + 25 z, the Stat+ scale, where z = (rating - that season's league mean) / s. Off+ and Def+ are the same on the offense and defense ratings.",
+     "s is the upper semi-deviation × sqrt 2, pooled over the season and the two on either side. It equals the SD in a symmetric season, but a long bottom tail of weak teams doesn't stretch it.",
+     "I use it because scoring levels and the spread between the best and worst teams change by era, so raw ratings from different decades can't sit on one list. The raw rating is shown next to it.",
+     "Each sport's rating source and the era check are under All-time teams and players."
+    ],
+    "where": "all-time tab (teams, offenses, defenses) on the CFB, CBB, NFL, NBA, NHL and soccer pages; CS2 all-time teams",
+    "sports": [
+     "CFB",
+     "CBB",
+     "NFL",
+     "NBA",
+     "NHL",
+     "Soccer",
+     "CS2"
+    ]
+   }
+  },
+  {
+   "section": "teams",
+   "after": "CS2 ARK",
+   "entry": {
+    "term": "World rank",
+    "short": "An ESEA five's place on one ladder of ARK-rated teams and ESEA fives.",
+    "body": [
+     "Every ESEA league match in Advanced, Main and Intermediate, NA and EU, since season 53 goes through a player Elo with no pro players inside it. A new player starts at his division's level, and each region's division levels are fit on the results, read off the players who change division.",
+     "The rating is put on the pro scale by one offset a region, which is the median gap between the pro player Elo and the ESEA rating of the players whose pro lineup matches their ESEA five by three names. A name alone is not a match. The five's rating plus Valve's region offset goes on the ARK Ranking's sort key. The world rank is its place on one ladder of the ARK-rated teams and the active ESEA fives from every region, which is one more than the ARK teams above it plus the ESEA fives rated above it. An ESEA team that is already on the ARK board is counted once.",
+     "Held out on seasons {@data/esea_rate_fit.json:heldFrom|s} on ({@data/esea_rate_fit.json:held.n|n} matches), log loss is {@data/esea_rate_fit.json:new.held|d3} against {@data/esea_rate_fit.json:base.held|d3} for the rating it replaced and .693 for a coin, t = {@data/esea_rate_fit.json:new.tMonth|f2} by month. Rated from his ESEA results alone, a player with a pro record lands {@data/esea_rate_fit.json:scale.new.mae|i} Elo from his pro rating on average, down from {@data/esea_rate_fit.json:scale.base.mae|i}.",
+     "A second round tried six more terms among pro teams and five among ESEA fives, each as one more term beside the rating, fit on the tune window and scored held out. Among pro teams the head to head record over the trailing year passed (log loss {@data/arkrank_factors.json:pro.terms.h2h.held|d4}, t = {@data/arkrank_factors.json:pro.terms.h2h.t|f2} by month) and it moves the ARK order. Prize money (t = {@data/arkrank_factors.json:pro.terms.prize.t|f2}), paid placements ({@data/arkrank_factors.json:pro.terms.cashes.t|f2}), a team Elo ({@data/arkrank_factors.json:pro.terms.telo.t|f2}), S-tier titles ({@data/arkrank_factors.json:pro.terms.titles.t|f2}), and a constant a region ({@data/arkrank_factors.json:pro.terms.region.t|f2}) did not. Among ESEA fives the playoff series won last season passed (t = {@data/arkrank_factors.json:esea.terms.playoff.t|f2}) and is worth {@data/arkrank_factors.json:ship.playoffElo|f1} Elo a series. A team Elo ({@data/arkrank_factors.json:esea.terms.telo.t|f2}), head to head ({@data/arkrank_factors.json:esea.terms.h2h.t|f2}), last season's win share ({@data/arkrank_factors.json:esea.terms.place.t|f2}), and a division title ({@data/arkrank_factors.json:esea.terms.title.t|f2}) did not.",
+     "A pro team leaves the ladder after {@data/arkrank_factors.json:idle.pro.pick|s} idle days and an ESEA five after {@data/arkrank_factors.json:idle.esea.pick|s}. That is the idle time past which under half of fives came back inside 180 days with three of the same five. Two teams that share three players are one five and are counted once, whatever they are called.",
+     "Tier 5 is a five under the NA Advanced median and Tier 6 is one under the NA Main median, in every region. A forfeit win counts as a win."
+    ],
+    "where": "1NT page; Counter-Strike ARK Ranking (1NT's row, Tiers 5 and 6)",
+    "sports": [
+     "CS2"
+    ]
+   }
+  }
+ ]
+}

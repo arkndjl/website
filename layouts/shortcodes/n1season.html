@@ -5,7 +5,7 @@
 {{- $D := site.Data.esea_seasons -}}
 {{- $me := "LAURSEN_111" -}}
 {{- if and $D $D.seasons }}
-{{- $ks := slice }}{{ range $k, $_ := $D.seasons }}{{ $ks = $ks | append (int $k) }}{{ end }}{{ $ks = sort $ks "value" "desc" }}
+{{- $ks := slice }}{{ range $k, $_ := $D.seasons }}{{ $ks = $ks | append (int $k) }}{{ end }}{{ $ks = sort $ks "value" "desc" }}{{ $ks = first 5 $ks }}{{/* last five seasons only (Noah, Dec 1) */}}
 {{- if not ($.Page.Store.Get "n1season-css") }}{{ $.Page.Store.Set "n1season-css" true }}
 <style>
 .n1s__strip { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px 0; }
@@ -101,12 +101,12 @@
     <p class="esea__k n1s__h">players · S{{ $k }}</p>
     <div class="n1s__tbl">
     <table class="cfb__table esea-season">
-      <thead><tr><th>Player</th><th>Maps</th><th title="round win % added per round, that season's league maps; 0 = average Main player">RWA</th><th title="ARK Rating: rounds added per round, 1.00 = average">ARK</th><th title="HLTV Rating 1.0 formula">Rating 1.0</th><th title="kills per death">K/D</th><th title="average damage a round">ADR</th><th title="headshot share of kills">HS%</th><th title="opening duels won minus lost">Entry ±</th><th title="clutch rounds won">Clutch</th><th title="map MVPs">MVP</th></tr></thead>
+      <thead><tr><th>Player</th><th>Maps</th><th title="ARK Rating: rounds added per round, 1.00 = average">ARK</th><th title="round win % added per round, that season's league maps; 0 = average Main player">RWA</th><th title="HLTV Rating 1.0 formula">Rating 1.0</th><th title="kills per death">K/D</th><th title="average damage a round">ADR</th><th title="headshot share of kills">HS%</th><th title="opening duels won minus lost">Entry ±</th><th title="clutch rounds won">Clutch</th><th title="map MVPs">MVP</th></tr></thead>
       <tbody>
       {{- range . }}
       <tr{{ if eq .name $me }} class="is-me"{{ end }}><td>{{ with .country }}{{ partial "px/flag.html" . }}{{ end }}{{ .name }}</td><td class="cfb__num">{{ .maps }}</td>
-        <td class="cfb__num"><b class="{{ with .rwa }}{{ if ge (float .) 0.0 }}cfb__up{{ else }}cfb__down{{ end }}{{ end }}">{{ with .rwa }}{{ partial "num.html" (slice "%+.1f" (float .)) }}{{ else }}—{{ end }}</b></td>
-        <td class="cfb__num">{{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ end }}</td><td class="cfb__num">{{ with .hltv }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ end }}</td>
+        <td class="cfb__num"><b class="{{ with .rating }}{{ if ge (float .) 1.0 }}cfb__up{{ else }}cfb__down{{ end }}{{ end }}">{{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</b></td>
+        <td class="cfb__num">{{ with .rwa }}{{ partial "num.html" (slice "%+.1f" (float .)) }}{{ else }}—{{ end }}</td><td class="cfb__num">{{ with .hltv }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ end }}</td>
         <td class="cfb__num">{{ .kd }}</td><td class="cfb__num">{{ .adr }}</td><td class="cfb__num">{{ .hs }}</td><td class="cfb__num">{{ with .entryPM }}{{ if gt . 0 }}+{{ end }}{{ . }}{{ else }}0{{ end }}</td><td class="cfb__num">{{ .clutch }}</td><td class="cfb__num">{{ .mapMvps }}</td></tr>
       {{- end }}
       </tbody>

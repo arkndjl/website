@@ -287,13 +287,15 @@ def nba():
     write('nba', {
         'asof': json.load(open(os.path.join(SD, 'nba-xpm', f'{files[-1]}.json'))).get('asof'), 'title': 'rookies', 'key': 'vorx',
         'def': 'rookies: first season on the XPM board. pre-draft FV = the CBB board\'s draft-year FV (college players only); slot = overall pick.',
-        'views': [['vorx', 'VORX', 'VORX: wins over replacement, .030 x (XPM + 1.4) x MP / 48'], ['xpm', 'XPM', 'XPM: Cross Plus-Minus, points per 100 over average'],
+        # Noah, Nov 28 / Dec 1 2026: one flat table, XPM before VORX; the qualified board (the default) ranks by XPM, an all-player one by VORX (qkey)
+        'qkey': 'xpm', 'flat': 1,
+        'views': [['xpm', 'XPM', 'XPM: Cross Plus-Minus, points per 100 over average'], ['vorx', 'VORX', 'VORX: wins over replacement, .030 x (XPM + 1.4) x MP / 48'],
                   ['sx', 'pXPM', 'pXPM: predictive XPM, next season from this season and the two before, aged'],
                   ['r3', '3Y', 'rookie projection: XPM over the next three seasons when he plays, from XPM, age and minutes per 82 games'],
                   ['axpm', 'aXPM', f"age-adjusted XPM: XPM {'-' if ak < 0 else '+'} {abs(ak):.2f} x (age - {a0})"],
                   ['pxpm', 'Proj', 'XPM (proj): this season blended with the preseason prior by minutes (current season)'],
                   ['sur', 'Surplus', 'contract surplus this season: projected VORX x $ per win - salary, $M (current season)']],
-        'cols': [col('vorx', 'VORX', 'wins over replacement', '1'), col('xpm', 'XPM', 'XPM: Cross Plus-Minus, points per 100 over average', 's1'),
+        'cols': [col('xpm', 'XPM', 'XPM: Cross Plus-Minus, points per 100 over average', 's1'), col('vorx', 'VORX', 'wins over replacement', '1'),
                  col('sx', 'pXPM', 'pXPM: predictive XPM, next season from this season and the two before, aged', 's1', 1),
                  col('r3', '3Y', 'rookie projection: XPM over the next three seasons when he plays, from XPM, age and minutes per 82 games', 's1', 1),
                  col('axpm', 'aXPM', f"age-adjusted XPM: XPM {'-' if ak < 0 else '+'} {abs(ak):.2f} x (age - {a0}), fit on 2010-23 rookies' next three seasons", 's1', 1),

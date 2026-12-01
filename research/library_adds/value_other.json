@@ -1,0 +1,184 @@
+{
+ "add": [
+  {
+   "section": "value",
+   "after": "NHLe",
+   "entry": {
+    "term": "NHLe+ (prospects)",
+    "short": "NHLe against drafted prospects of his age and position that season, where 100 is average and 25 points is one SD.",
+    "body": [
+     "NHLe+ = 100 + 25 × (x - mean) / SD, where x is ln(NHLe + 5), since junior scoring is right-skewed.",
+     "The mean and SD are those of drafted skaters at his position (F or D) and his age on Dec 31 in that season, so a 16-year-old defenceman is read against 16-year-old defencemen. The SD is pooled over the neighbouring seasons.",
+     "The pool is every skater drafted since 2008, in his seasons outside the NHL at 20+ games, from 16 to 21."
+    ],
+    "where": "Hockey prospects all-time seasons and careers",
+    "sports": [
+     "Hockey"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "pWAR / HPM",
+   "entry": {
+    "term": "mWAR/1k",
+    "short": "Marcel WAR a 1,000 minutes, which is his WAR rate over this season and the two before.",
+    "body": [
+     "mWAR/1k = 1,000 × Σ w × WAR / (Σ w × minutes + 1,000). The three seasons are weighted 5 / 4 / 3 by minutes, with the newest counting most, and the 1,000 minutes shrink the rate to replacement.",
+     "It is the current-level column on NHL next up, and it is one of the inputs of the ceiling there."
+    ],
+    "where": "NHL next up",
+    "sports": [
+     "NHL"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "GAR (soccer, senior)",
+   "entry": {
+    "term": "aGAR/90 (soccer rookies)",
+    "short": "GAR a 90 for a first-season player, adjusted for his age.",
+    "body": [
+     "aGAR/90 = GAR/90 - .0032 × (age - 21). It is the form of the NBA rookie board's aXPM, on first seasons in the big five leagues.",
+     "The .0032 a year is fit on 1,266 rookies with 900+ minutes from 2016-17 to 2023-24, against GAR a 90 over the next two seasons. With each season left out it runs from .0028 to .0036.",
+     "Held out it ranks the next two seasons better than GAR/90 does (Spearman .664 against .654, squared error t = -2.66, 7 of 8 seasons)."
+    ],
+    "where": "Soccer rookies",
+    "sports": [
+     "Soccer"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "SPW+ / RPW+ / xHold / xBreak",
+   "entry": {
+    "term": "PA / rPA (tennis)",
+    "short": "Points added, which is the points a 100 he wins over an average top-100 player against the same opponents.",
+    "body": [
+     "In each match PA is his serve points won minus what an average server wins against that returner's rating, plus his return points won minus what an average returner wins against that server's rating.",
+     "rPA is the last 52 weeks, 100 × PA / (points + 300). pPA is the same count with a half-life of 365 days, and it is the points term in ARK. Both are shown against the mean of the ARK top 100.",
+     "On the held-out half of the same season's matches pPA describes results better than every other metric I scored (R² .141, against .137 for ARK, .131 for Elo and .098 for WAR).",
+     "Shrinking rPA by 300 points moved that R² from .128 to .135, 15 of 15 seasons, and its next-season r from .72 to .83."
+    ],
+    "where": "Tennis ARK Ranking, tennis stats",
+    "sports": [
+     "Tennis"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "PA / rPA (tennis)",
+   "entry": {
+    "term": "SV+ (tennis)",
+    "short": "A tennis season's SV against its own year, where 100 is that year's #20 and 25 points is one SD of the year's top 100.",
+    "body": [
+     "SV is his wins that year minus what a replacement player would win against the same opponents. On the all-time list replacement is the year's 101st to 150th by year-end Elo, so no earlier season is in it.",
+     "SV+ = 100 + 25 × (SV - the year's #20 SV) / SD of the year's top 100, for years with 20+ tour-level matches.",
+     "A career is the sum of his years over the #20 line, in those SDs."
+    ],
+    "where": "Tennis all-time players",
+    "sports": [
+     "Tennis"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "xMV / xTV / team value (CS2)",
+   "entry": {
+    "term": "RAA / RAR (CS2)",
+    "short": "The rounds a player won over a replacement pro (RAR) or over an average player (RAA) in a season, which is his RWA rate times the rounds he played.",
+    "body": [
+     "RAR = (season RWA - replacement) × rounds / 100, over the last year. It reads that year's maps alone, with no recency weight and no shrink, because it is a descriptive total and the board's RWA is a decayed, shrunk rating.",
+     "Replacement is the median active pro, meaning a player with 1,000+ rounds in the last year and a map in the last 120 days.",
+     "The all-time list puts each calendar year in today's units, with RWA against that year's regulars and rounds against that year's load.",
+     "RAA on the 1NT page is season RWA × rounds / 100, so the line is an average Main player."
+    ],
+    "where": "Counter-Strike players, all-time players; 1NT seasons",
+    "sports": [
+     "CS2"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "RAA / RAR (CS2)",
+   "entry": {
+    "term": "Plus stats (CS2)",
+    "short": "Seven indices of what a player does in a round (Entry+, Duel+, Multi+, Clutch+, Util+, AWP+, Surv+) on official maps, where 100 is the average Main player and 10 points is one SD.",
+    "body": [
+     "Every number is from official maps only, which are league, cup, and qualifier maps played under a team name, with no pugs and no scrims. The averages and SDs come from every Main player with 200+ rounds over the last three seasons of the ESEA archive, and a player's own line is his official maps of the last 90 days.",
+     "Each one was tested held out on the archive: a player's league maps are put in time order and cut in two, and the stat on his first half is asked to predict what the stat is about in his second half. A new form shipped when it beat the old one at t of 2 or more on Main and again on Advanced and Intermediate, with split-half reliability no more than .02 lower.",
+     "Entry+ is the net round value of his opening duels a round (.5), the share he wins shrunk by 25 duels (.25), and his opening kills a round (.25), the whole shrunk toward average by 150 rounds.",
+     "Duel+ is the fights after the opening one, half the share he wins (shrunk by 80) and half his kills a round. Multi+ is half multi-kill rounds a round weighted by size (two kills 1, three 2, four 3, an ace 4) and half kills a round, shrunk by 150 rounds.",
+     "Clutch+ is his kills in clutch situations a round. The share of 1v1 and 1v2 rounds he wins did not repeat from one half of a player's maps to the other, so it is no longer in the stat.",
+     "Util+ is utility damage a round (.35), enemies flashed a round (.35), and flash and utility successes a round (.15 each), shrunk by 150 rounds. AWP+ is .6 sniper kills a round and .4 the share of his kills with the sniper, against everyone, so AWPers land well above 100, and nothing tried beat it. Surv+ is deaths a round against the rounds his team lost, turned over, shrunk by 150 rounds.",
+     "The match preview pairs roles on the stat that fits the role, which is AWP+ for AWPers, Entry+ for entries, Util+ for supports, Clutch+ for lurkers, and Duel+ for riflers. Role+ is that stat against the Main players in the same role."
+    ],
+    "where": "1NT player tables, match preview and caster hub",
+    "sports": [
+     "CS2"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "Plus stats (CS2)",
+   "entry": {
+    "term": "Map MVP / series MVP (1NT)",
+    "short": "The 1NT player with the best ARK Rating on a map, and the one with the best ARK Rating over a whole series.",
+    "body": [
+     "The map MVP is the 1NT player with the highest ARK Rating on that map. An award describes what happened, and ARK Rating is the number that describes a map best, so it picks the award and RWA is shown beside it. RWA stands in when a map has no rating, and a tie goes to the player with more kills.",
+     "The series MVP is given once a series of two or more played maps, beside the map MVPs. A player's series rating is his map ARK Rating weighted by each map's rounds, over the maps he played, and the series MVP is the best series rating on 1NT among the players who were in at least half of the series' rounds, so a one-map stand-in cannot take it over a player who carried three maps.",
+     "A player can take the series without taking a map, since the steadiest line over 70 rounds can beat three different one-map highs, and the season table counts the two apart (MVP and S MVP).",
+     "The box score card draws the round differential from the scores FACEIT reports, which are each map's first half, second half and overtime. FACEIT's Data API has no round-by-round score, so the line has a point at each half and runs straight between them, and no round inside a half is known.",
+     "Both are descriptive awards on a tested metric, with no held-out test of their own."
+    ],
+    "where": "1NT match log, box score cards, season stats",
+    "sports": [
+     "CS2"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "Plus stats (CS2)",
+   "entry": {
+    "term": "RWA (ESEA)",
+    "short": "The round win % an ESEA league player adds per round, credited with the fives he played against, where 0 is an average Main player.",
+    "body": [
+     "Each map line is the box score on the ARK Rating weights plus the outcome credit, times 100, and then the opposing five's mean RWA is added, solved over a few passes so a line against a strong five counts for more.",
+     "A player's lines are shrunk toward his division's level by 15 rounds of it. Career league and playoff maps only, no pugs and no decay.",
+     "On Nov 30 a form that shrank each stat on its own, ran 32 opponent passes and shrank the gap of a five of new players passed held out on seasons 58-59 (match log loss {@data/rwa_ark_research.json:rwa2.final_vs_shipped.all.base|d4} to {@data/rwa_ark_research.json:rwa2.final_vs_shipped.all.new|d4}, t = {@data/rwa_ark_research.json:rwa2.final_vs_shipped.all.t|f2} by match day). On the matches played after every fit it was worse, {@data/rwa_ark_research.json:confirm.confirm.base|d4} to {@data/rwa_ark_research.json:confirm.confirm.new|d4} on {@data/rwa_ark_research.json:confirm.confirm.n|n} season 59 matches (t = {@data/rwa_ark_research.json:confirm.confirm.t|f2}) and {@data/rwa_ark_research.json:confirm.forward.logged|d4} to {@data/rwa_ark_research.json:confirm.forward.new|d4} on the page's own forward log (t = {@data/rwa_ark_research.json:confirm.forward.t|f2}), so it came down the next day and the form before it stands. ARK Rating as the same input scored {@data/rwa_ark_research.json:q1.p1_next_match.rwa_vs_ark.all.base|d4}.",
+     "It is the forecast number: the win chance of the 1NT match preview, team RWA and the league pricer read it. A larger single shrink, a decay, the outcome credit at other weights, the opponent weight, headshots, sniper kills and seasons 46-52 all failed.",
+     "For a player's next season it leads ARK Rating too (r {@data/rwa_ark_research.json:q1.p2_next_season.later_raw_line.rwa|d3} against {@data/rwa_ark_research.json:q1.p2_next_season.later_raw_line.ark|d3} with his later box line, {@data/rwa_ark_research.json:q1.p2_next_season.later_raw_line.n|n} players)."
+    ],
+    "where": "1NT preview, scouting, team RWA, player tables (second column on season pages)",
+    "sports": [
+     "CS2"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "RWA (ESEA)",
+   "entry": {
+    "term": "ARK Rating (ESEA)",
+    "short": "A box-score rating of what a player did on a map, a day or a season, where 1.00 is the league-average player.",
+    "body": [
+     "It is kills, deaths, damage, multi-kill rounds, opening duels, clutches, assists and flash assists a round on fitted weights, plus a share of the round result, with each stat shrunk by the rounds it takes to be half signal. Opponents are not credited, so it describes the maps as they were played.",
+     "It is the descriptive number. On one held map the five's stat parts explain {@data/rwa_ark_research.json:q1.d1_map.ark_stats.r2_as_is|pct}% of the team's round share, against {@data/rwa_ark_research.json:q1.d1_map.rwa_map.r2_as_is|pct}% for map RWA; over a season its correlation with the team's round share is {@data/rwa_ark_research.json:q1.d2_season.held.round_share.ark|d3} against {@data/rwa_ark_research.json:q1.d2_season.held.round_share.rwa|d3} ({@data/rwa_ark_research.json:q1.d2_season.held.round_share.n|n} team seasons, 58-59).",
+     "So box scores, the daily recap, map and series MVPs, form charts and season tables lead with it, with RWA shown beside it, and RWA leads anything read forward.",
+     "Weights refit on team sums fit the held map better (R² {@data/rwa_ark_research.json:ark.live.r2_held|d3} to {@data/rwa_ark_research.json:ark.ridge.r2_held|d3}, t = {@data/rwa_ark_research.json:ark.ridge.vs_live.all.t|f2}) and were not shipped: a team fit moves all credit for damage and opening duels onto the kill, and as RWA's row values those weights predicted the next match worse. The split of credit inside a five waits on round-by-round data from demo files."
+    ],
+    "where": "1NT and LAURSEN_111 box scores, daily recap, season tables, MVP tracker, milestones",
+    "sports": [
+     "CS2"
+    ]
+   }
+  }
+ ]
+}

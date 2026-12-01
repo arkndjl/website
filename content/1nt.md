@@ -6,7 +6,7 @@ draft = false
 +++
 
 {{< n1hub >}}
-{{< wintabs tabs="matchday,roster,history,milestones,road to pro,watch,1NTERLYTICS" label="1NT section" >}}
+{{< wintabs tabs="matchday,next events,roster,history,milestones,accolades,road to pro,watch,1NTERLYTICS,caster" priv="road to pro" label="1NT section" >}}
 {{< desk tab="matchday" >}}
 {{< n1 part="matchday" class="desk__wide" >}}
 {{< esea part="bracket" class="desk__wide" >}}
@@ -15,12 +15,16 @@ draft = false
 {{< esea part="matches" class="desk__wide" >}}
 {{< esea part="rankings" class="desk__wide" >}}
 {{< /desk >}}
+{{< desk tab="next events" >}}
+{{< n1events class="desk__wide" >}}
+{{< /desk >}}
 {{< desk tab="roster" >}}
 {{< esea part="roster" >}}
 {{< esea part="lineup" >}}
 {{< esea part="cards" class="desk__wide" >}}
 {{< /desk >}}
 {{< desk tab="history" >}}
+{{< n1mvp part="form" class="desk__wide" >}}
 {{< n1season class="desk__wide" >}}
 {{< n1 part="history" class="desk__wide" >}}
 {{< esea part="alltime" class="desk__wide" >}}
@@ -31,14 +35,22 @@ draft = false
 {{< n1miles part="ranks" class="desk__wide" >}}
 {{< n1miles part="log" class="desk__wide" >}}
 {{< /desk >}}
-{{< desk tab="road to pro" >}}
+{{< desk tab="accolades" >}}
+{{< n1acc part="case" class="desk__wide" >}}
+{{< n1acc part="seasons" class="desk__wide" >}}
+{{< n1acc part="players" class="desk__wide" >}}
+{{< n1mvp part="count" class="desk__wide" >}}
+{{< n1mvp part="log" class="desk__wide" >}}
+{{< n1acc part="cups" class="desk__wide" >}}
+{{< /desk >}}
+{{< privtab tab="road to pro" >}}{{< desk >}}
 {{< n1road part="ladder" class="desk__wide" >}}
 {{< n1road part="climb" class="desk__wide" >}}
 {{< n1road part="now" >}}
 {{< n1road part="major" >}}
 {{< n1road part="money" class="desk__wide" >}}
 {{< n1road part="checkpoints" class="desk__wide" >}}
-{{< /desk >}}
+{{< /desk >}}{{< /privtab >}}
 {{< desk tab="watch" >}}
 {{< vods title="1nt_vods.exe" only="nt" class="desk__wide" >}}
 {{< n1 part="streams" class="desk__wide" >}}
@@ -57,6 +69,9 @@ draft = false
 {{< esea part="playerrankings" class="desk__wide" >}}
 {{< esea part="model" class="desk__wide" >}}
 {{< n1 part="method" class="desk__wide" >}}
+{{< /desk >}}
+{{< desk tab="caster" >}}
+{{< n1cast >}}
 {{< /desk >}}
 {{< /wintabs >}}
 {{< /n1hub >}}

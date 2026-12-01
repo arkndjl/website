@@ -9,24 +9,6 @@
    "sport": "nba",
    "games": [
     {
-     "id": "401910056",
-     "at": "2026-11-29T23:00:00Z",
-     "day": "Sun 11/29",
-     "time": "6:00 PM",
-     "home": true,
-     "neutral": false,
-     "opp": "Hawks",
-     "oppAbbr": "ATL",
-     "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
-     "note": null,
-     "p": 67,
-     "live": {
-      "ph": 0.667,
-      "sd": 12.25
-     },
-     "lg": null
-    },
-    {
      "id": "401910071",
      "at": "2026-12-02T01:00:00Z",
      "day": "Tue 12/1",
@@ -37,8 +19,11 @@
      "oppAbbr": "CHI",
      "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
      "note": null,
-     "p": null,
-     "live": null,
+     "p": 75,
+     "live": {
+      "ph": 0.249,
+      "sd": 12.25
+     },
      "lg": null
     },
     {
@@ -52,64 +37,23 @@
      "oppAbbr": "MIL",
      "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
      "note": null,
-     "p": null,
-     "live": null,
-     "lg": null
-    }
-   ],
-   "off": false
-  },
-  {
-   "key": "rangers",
-   "label": "Rangers",
-   "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/nyr.png",
-   "hours": 3,
-   "path": "hockey/nhl",
-   "sport": "nhl",
-   "games": [
-    {
-     "id": "401892826",
-     "at": "2026-12-01T00:00:00Z",
-     "day": "Mon 11/30",
-     "time": "7:00 PM",
-     "home": true,
-     "neutral": false,
-     "opp": "Hurricanes",
-     "oppAbbr": "CAR",
-     "oppLogo": "https://a.espncdn.com/i/teamlogos/nhl/500/car.png",
-     "note": null,
-     "p": 36,
+     "p": 77,
      "live": {
-      "ph": 0.36,
-      "t": 6.23
+      "ph": 0.232,
+      "sd": 12.25
      },
      "lg": null
     },
     {
-     "id": "401892846",
-     "at": "2026-12-04T00:00:00Z",
-     "day": "Thu 12/3",
-     "time": "7:00 PM",
+     "id": "401937099",
+     "at": "2026-12-06T23:00:00Z",
+     "day": "Sun 12/6",
+     "time": "6:00 PM",
      "home": true,
      "neutral": false,
-     "opp": "Sharks",
-     "oppAbbr": "SJ",
-     "oppLogo": "https://a.espncdn.com/i/teamlogos/nhl/500/sj.png",
-     "note": null,
-     "p": null,
-     "live": null,
-     "lg": null
-    },
-    {
-     "id": "401892865",
-     "at": "2026-12-06T00:00:00Z",
-     "day": "Sat 12/5",
-     "time": "7:00 PM",
-     "home": true,
-     "neutral": false,
-     "opp": "Avalanche",
-     "oppAbbr": "COL",
-     "oppLogo": "https://a.espncdn.com/i/teamlogos/nhl/500/col.png",
+     "opp": "Wizards",
+     "oppAbbr": "WSH",
+     "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png",
      "note": null,
      "p": null,
      "live": null,
@@ -137,10 +81,10 @@
      "oppAbbr": "ATM",
      "oppLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
      "note": null,
-     "p": 74,
+     "p": 73,
      "live": {
       "l": [
-       3.03,
+       2.95,
        1.28
       ]
      },
@@ -175,6 +119,62 @@
      "p": null,
      "live": null,
      "lg": "uefa.champions"
+    }
+   ],
+   "off": false
+  },
+  {
+   "key": "rangers",
+   "label": "Rangers",
+   "logo": "https://a.espncdn.com/i/teamlogos/nhl/500/nyr.png",
+   "hours": 3,
+   "path": "hockey/nhl",
+   "sport": "nhl",
+   "games": [
+    {
+     "id": "401892846",
+     "at": "2026-12-04T00:00:00Z",
+     "day": "Thu 12/3",
+     "time": "7:00 PM",
+     "home": true,
+     "neutral": false,
+     "opp": "Sharks",
+     "oppAbbr": "SJ",
+     "oppLogo": "https://a.espncdn.com/i/teamlogos/nhl/500/sj.png",
+     "note": null,
+     "p": null,
+     "live": null,
+     "lg": null
+    },
+    {
+     "id": "401892865",
+     "at": "2026-12-06T00:00:00Z",
+     "day": "Sat 12/5",
+     "time": "7:00 PM",
+     "home": true,
+     "neutral": false,
+     "opp": "Avalanche",
+     "oppAbbr": "COL",
+     "oppLogo": "https://a.espncdn.com/i/teamlogos/nhl/500/col.png",
+     "note": null,
+     "p": null,
+     "live": null,
+     "lg": null
+    },
+    {
+     "id": "401892879",
+     "at": "2026-12-08T00:00:00Z",
+     "day": "Mon 12/7",
+     "time": "7:00 PM",
+     "home": true,
+     "neutral": false,
+     "opp": "Devils",
+     "oppAbbr": "NJ",
+     "oppLogo": "https://a.espncdn.com/i/teamlogos/nhl/500/nj.png",
+     "note": null,
+     "p": null,
+     "live": null,
+     "lg": null
     }
    ],
    "off": false
@@ -245,9 +245,9 @@
    "games": [
     {
      "id": "401893775",
-     "at": "2027-03-25T04:00:00Z",
+     "at": "2027-03-25T20:10:00Z",
      "day": "Thu 3/25",
-     "time": null,
+     "time": "4:10 PM",
      "home": false,
      "neutral": false,
      "opp": "Marlins",
@@ -260,9 +260,9 @@
     },
     {
      "id": "401893795",
-     "at": "2027-03-27T04:00:00Z",
+     "at": "2027-03-27T20:10:00Z",
      "day": "Sat 3/27",
-     "time": null,
+     "time": "4:10 PM",
      "home": false,
      "neutral": false,
      "opp": "Marlins",
@@ -275,9 +275,9 @@
     },
     {
      "id": "401893808",
-     "at": "2027-03-28T04:00:00Z",
+     "at": "2027-03-28T17:40:00Z",
      "day": "Sun 3/28",
-     "time": null,
+     "time": "1:40 PM",
      "home": false,
      "neutral": false,
      "opp": "Marlins",
@@ -295,21 +295,7 @@
  "nt": {
   "season": 59,
   "hours": 1.5,
-  "games": [
-   {
-    "id": "1-2c492de3-4418-4291-8860-4a489c87105a",
-    "at": "2026-11-30T02:00:00Z",
-    "day": "Sun 11/29",
-    "time": "9:00 PM",
-    "opp": "Kings Gambit",
-    "oppLogo": "https://distribution.faceit-cdn.net/images/8646054d-e629-4508-a066-08a894ec25d9.jpg",
-    "oppRank": 19,
-    "bo": 3,
-    "stage": "Playoffs",
-    "url": "https://www.faceit.com/en/cs2/room/1-2c492de3-4418-4291-8860-4a489c87105a",
-    "p": 74
-   }
-  ]
+  "games": []
  },
- "asof": "2026-11-29T22:53:07Z"
+ "asof": "2026-12-01T11:32:50Z"
 }

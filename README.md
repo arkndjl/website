@@ -151,3 +151,15 @@ One-time setup from a computer:
 1. dash.cloudflare.com > My Profile > API Tokens > Create Token > "Edit Cloudflare Workers" template > Create. Copy the token.
 2. The Account ID is on the Workers & Pages overview page (right sidebar).
 3. github.com/arkndjl/website > Settings > Secrets and variables > Actions > New repository secret: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+## Runner exception (temporary, until Dec 31 2026)
+
+TLS Fantasy pulls the team ratings files (`/data/teams/*.json`) from a GitHub Actions runner once a day, and since Nov 13
+Cloudflare has answered runners with a challenge (403, `cf-mitigated: challenge`) on every path. `scripts/gh_runner_allow.py`
+(a step in site-stats.yml, every 6 hours) keeps an account IP list `github_actions` equal to api.github.com/meta "actions"
+(5,212 ranges after collapsing; the Free plan allows 10,000) and one WAF custom rule that skips the challenge only for
+`GET` from that list to `/data/teams/`. Everything else keeps its protection. It needs the secret `CLOUDFLARE_WAF_TOKEN`:
+a custom token with Account > Account Filter Lists > Edit, Zone > Zone WAF > Edit and Zone > Zone > Read on arkndjl.net.
+Check it with the `runner probe` workflow (one request, no retry). Bot Fight Mode on the Free plan cannot be skipped by a
+rule, so if the probe is still challenged with the rule in place, Bot Fight Mode is the cause. From Jan 1 2027 the script
+deletes the rule and the list; then remove the script, its step and the probe.

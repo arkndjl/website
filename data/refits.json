@@ -1,14 +1,12 @@
 {
- "asof": "2026-11-23T17:55:55Z",
+ "asof": "2026-11-30T19:42:12Z",
  "jobs": {
   "close_model": {
-   "last": "2026-11-02T22:35:03Z",
-   "status": "ok",
-   "secs": 158,
-   "note": "",
-   "changed": [
-    "data/close_fit.json"
-   ],
+   "last": "2026-11-30T18:58:41Z",
+   "status": "stale",
+   "secs": 95,
+   "note": "code or fit changed on main during the refit: scripts/cs2_model.py, scripts/esea_milestones.py, scripts/esea_world.py, scripts/gfx_terms/teams.py",
+   "changed": [],
    "lastOk": "2026-11-02T22:35:03Z",
    "cmd": "python3 scripts/close_model.py --fit",
    "months": [
@@ -29,13 +27,11 @@
    "sport": "predictions"
   },
   "clv": {
-   "last": "2026-11-02T22:36:14Z",
-   "status": "ok",
-   "secs": 11,
-   "note": "",
-   "changed": [
-    "data/clv_fit.json"
-   ],
+   "last": "2026-11-30T18:58:42Z",
+   "status": "stale",
+   "secs": 20,
+   "note": "code or fit changed on main during the refit: scripts/cs2_model.py, scripts/esea_milestones.py, scripts/esea_world.py, scripts/gfx_terms/teams.py",
+   "changed": [],
    "lastOk": "2026-11-02T22:36:14Z",
    "cmd": "python3 scripts/clv.py --fit",
    "months": [
@@ -56,13 +52,11 @@
    "sport": "predictions"
   },
   "cover": {
-   "last": "2026-11-02T22:36:51Z",
-   "status": "ok",
-   "secs": 1,
-   "note": "",
-   "changed": [
-    "data/cover_fit.json"
-   ],
+   "last": "2026-11-30T18:58:48Z",
+   "status": "stale",
+   "secs": 0,
+   "note": "code or fit changed on main during the refit: scripts/cs2_model.py, scripts/esea_milestones.py, scripts/esea_world.py, scripts/gfx_terms/teams.py",
+   "changed": [],
    "lastOk": "2026-11-02T22:36:51Z",
    "cmd": "python3 scripts/cover.py --fit",
    "months": [
@@ -110,13 +104,11 @@
    "sport": "cs2"
   },
   "nba_games": {
-   "last": "2026-11-02T22:35:08Z",
-   "status": "ok",
-   "secs": 596,
-   "note": "",
-   "changed": [
-    "data/nba_games_fit.json"
-   ],
+   "last": "2026-11-30T18:58:39Z",
+   "status": "stale",
+   "secs": 2336,
+   "note": "code or fit changed on main during the refit: scripts/cs2_model.py, scripts/esea_milestones.py, scripts/esea_world.py, scripts/gfx_terms/teams.py",
+   "changed": [],
    "lastOk": "2026-11-02T22:35:08Z",
    "cmd": "python3 scripts/nba_games.py --fit && python3 scripts/games_wf/nba_wf.py",
    "months": [
@@ -132,13 +124,11 @@
    "sport": "nba"
   },
   "nfl_games": {
-   "last": "2026-11-02T22:35:04Z",
-   "status": "ok",
-   "secs": 131,
-   "note": "",
-   "changed": [
-    "data/nfl_games_fit.json"
-   ],
+   "last": "2026-11-30T18:58:39Z",
+   "status": "stale",
+   "secs": 164,
+   "note": "code or fit changed on main during the refit: scripts/cs2_model.py, scripts/esea_milestones.py, scripts/esea_world.py, scripts/gfx_terms/teams.py",
+   "changed": [],
    "lastOk": "2026-11-02T22:35:04Z",
    "cmd": "python3 scripts/nfl_games.py --fit && python3 scripts/games_wf/nfl_wf.py",
    "months": [
@@ -151,14 +141,11 @@
    "sport": "nfl"
   },
   "nhl_games": {
-   "last": "2026-11-02T22:35:03Z",
-   "status": "ok",
-   "secs": 574,
-   "note": "",
-   "changed": [
-    "data/nhl_games_fit.json",
-    "scripts/data/games_wf/nhl.json.gz"
-   ],
+   "last": "2026-11-30T18:58:40Z",
+   "status": "stale",
+   "secs": 374,
+   "note": "code or fit changed on main during the refit: scripts/cs2_model.py, scripts/esea_milestones.py, scripts/esea_world.py, scripts/gfx_terms/teams.py",
+   "changed": [],
    "lastOk": "2026-11-02T22:35:03Z",
    "cmd": "python3 scripts/nhl_games.py --fit",
    "months": [

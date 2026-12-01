@@ -55,7 +55,7 @@
 .esea-pc__bars .is-w { fill: var(--foreground); } .esea-pc__bars .is-l { fill: #ff9ec7; }
 .esea-rk { display: inline-block; padding: 0 5px; font-size: .78em; color: var(--win-dark); background: var(--accent); }
 .esea-m__score { white-space: nowrap; } .esea-map { white-space: nowrap; } @media (max-width: 684px) { .esea-m__mapsc { display: none; } }
-.esea-m--day > summary { grid-template-columns: 4.5ch 4ch minmax(10ch, 1.6fr) minmax(8ch, 1fr) minmax(9ch, auto) minmax(12ch, 1.3fr) 9ch; } .esea-m--day .esea-m__res { white-space: nowrap; } @media (max-width: 684px) { .esea-m--day > summary { grid-template-columns: 4ch minmax(0, 1fr) auto; } }
+.esea-m--day > summary { grid-template-columns: 3.5ch 23ch minmax(10ch, 1fr) minmax(8ch, 1fr) minmax(7ch, auto) minmax(12ch, 1.3fr) 9ch; } .esea-m--day .esea-m__res { white-space: nowrap; } @media (max-width: 684px) { .esea-m--day > summary { grid-template-columns: auto minmax(0, 1fr) auto; } }
 .esea-m__tabs { display: flex; flex-wrap: wrap; margin: 8px 0 2px; } .esea-m__tabs button { min-height: 36px; }
 .esea-m__head b { margin: 0 2px; } .esea-m__sc { color: var(--foreground); margin: 0 8px !important; }
 .esea-box--opp { margin-top: 8px; opacity: .85; } .esea-box--opp th:first-child { color: #ff9ec7; }
@@ -76,7 +76,7 @@
 @media (min-width: 685px) { .esea-m.is-tbd { grid-template-columns: 4.5ch 2.5ch minmax(10ch, 1.6fr) minmax(8ch, 1fr) minmax(9ch, auto) minmax(0, 1fr) auto; } .esea-m.is-tbd .esea-m__when { white-space: nowrap; } }
 .esea-pv__spread { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .esea-pv__spread > div { background: var(--win-well); box-shadow: inset 2px 2px 0 var(--win-dark); padding: 6px 10px; display: flex; flex-direction: column; } .esea-pv__spread b { color: var(--foreground); font-size: 1.15em; } .esea-m__line { color: var(--foreground); } .esea-pv__cov { font-size: .75em; }
 @media (max-width: 684px) { .esea-pv__spread { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.esea-stars { display: inline-flex; gap: 1px; vertical-align: -1px; } .esea-stars svg { width: 10px; height: 10px; } .esea-ro__tal { text-align: center; }
+.esea-elo { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; } .esea-elo svg { width: 9px; height: 9px; fill: #7fffd4; flex: none; }
  .esea-pv__plan ul { margin: 0; padding-left: 1.2em; } .esea-pv__plan li { margin: 2px 0; }
 .esea-pv__more { background: var(--win-well); box-shadow: inset 2px 2px 0 var(--win-dark); padding: 6px 12px 10px; } .esea-pv__more > summary { cursor: pointer; list-style: none; padding: 4px 0; } .esea-pv__more > summary::-webkit-details-marker { display: none; } .esea-pv__more > summary::before { content: "▸ "; color: var(--accent); } .esea-pv__more[open] > summary::before { content: "▾ "; } .esea-pv__more[open] > summary { margin-bottom: 8px; } .esea-pv__more-hint { font-size: .8em; }
 .esea-pv__lineup { margin: 0; } .esea-pv__sub-in { color: #ffd166; margin-left: 6px; }
@@ -116,6 +116,8 @@
 .esea-st__ladder li::before { content: none !important; }
 .esea-st__ladder li.is-done b, .esea-st__ladder li.is-on b { color: var(--foreground); }
 .esea-st__prize { max-width: 320px; }
+.esea-st__po { width: 100%; max-width: 460px; margin-bottom: 8px; }
+.esea-st__hist--fin { grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); row-gap: 10px; }
 .esea-pv__head { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
 .esea-pv__team { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .esea-pv__team.is-them { justify-content: flex-end; text-align: right; }
 .esea-pv__team > .cfb__dim { flex-basis: 100%; font-size: .8em; }
@@ -167,8 +169,8 @@
       <div class="esea__score">
         <span class="esea__k">1NT · S{{ $season }} record</span>
         {{ partial "px/digits.html" (dict "s" (printf "%d-%d" (int $r.w) (int $r.l)) "class" "esea__digits" "label" (printf "%d wins, %d losses" (int $r.w) (int $r.l))) }}
-        {{- with $d.preview }}{{ with .talent.us }}<span class="esea__div">team talent {{ with . }}{{ partial "esea/stars.html" (dict "t" (dict "stars" (div (math.Round (mul (float .) 2)) 2) "exact" .)) }}{{ end }} {{ partial "num.html" (slice "%.2f" (float .)) }}</span>{{ end }}{{ end }}
-        {{- with $d.standing }}<span class="esea__div">{{ with site.Data.esea_world }}{{ with .now }}<b class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .tier }}">W#{{ .vrs }}</b> world · {{ end }}{{ end }}{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }} in the standings · {{ .board }}{{ with .group }} · {{ . }}{{ end }} · {{ .points }} pts</span>{{ end }}
+        {{- with $d.preview }}{{ with .us }}{{ with .elo }}<span class="esea__div">{{ partial "esea/elo.html" (dict "elo" .) }}</span>{{ end }}{{ end }}{{ end }}
+        {{- with $d.standing }}<span class="esea__div">{{ with site.Data.esea_world }}{{ with .now }}<b class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .tier }}">W#{{ .vrs }}</b> world · {{ end }}{{ end }}{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }} in the standings · {{ .board }}{{ with .group }} · {{ . }}{{ end }} · {{ .points }} pts</span>{{ end }}
         {{- with $d.championship.name }}<span class="esea__div">{{ replaceRE "(?i)^ESEA League\\s*" "" . | replaceRE " - " " · " }}</span>{{ end }}
       </div>
     </div>
@@ -188,7 +190,7 @@
       <li class="esea__next">
         {{- with $d.next }}
         <span class="esea__v"><span class="esea__live" aria-hidden="true"></span><span data-esea-count="{{ .at }}">{{ (time.In "America/New_York" (time (int (div .at 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span></span>
-        <span class="esea__k">next: vs {{ with .url }}<a href="{{ . }}" rel="noopener">{{ $d.next.opp.name }}</a>{{ else }}{{ $d.next.opp.name }}{{ end }}</span>
+        <span class="esea__k">next: vs {{ partial "esea/tflag.html" $d.next.opp.id }}{{ with .url }}<a href="{{ . }}" rel="noopener">{{ $d.next.opp.name }}</a>{{ else }}{{ $d.next.opp.name }}{{ end }}</span>
         {{- else }}<span class="esea__v">—</span><span class="esea__k">no match scheduled</span>{{ end }}
       </li>
     </ul>
@@ -207,7 +209,7 @@
   {{- with $d.standing }}{{ $gd = merge $gd (dict "rank" (printf "%s%s%v standings" (cond (and site.Data.esea_world site.Data.esea_world.now) (printf "W#%v world · " site.Data.esea_world.now.vrs) "") (cond .tied "T-#" "#") .rank) "board" .board "pts" .points) }}{{ end }}
   {{- with $d.stakes }}{{ $gd = merge $gd (dict "pPo" .pPlayoffs "pSafe" .pSafe "pace" .pace) }}{{ end }}
   {{- with $d.next }}{{ $gd = merge $gd (dict "next" .opp.name "nextAt" .at) }}{{ end }}
-  <div class="esea__gfxbar"><button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="esea-season" data-gfx-season="{{ $gd | jsonify }}" data-gfx-date="{{ $syncd }}" title="season overview graphic (16:9)">GFX</button></div>
+  <div class="esea__gfxbar"><button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="esea-season" data-gfx-season="{{ $gd | jsonify }}" data-gfx-date="{{ $syncd }}" title="season overview graphic (16:9)">GFX</button> <button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="cs2-team" data-gfx-tk="1nt" data-gfx-date="{{ $syncd }}" title="team card: trophy case, finishes, roster, results, upcoming (4:5)">teamGFX</button></div>
   {{- end }}
   <div class="win__status"><span>{{ if $has }}{{ with $d.championship.url }}<a href="{{ . }}" rel="noopener">1NT on FACEIT ↗</a> · {{ end }}{{ end }}{{ with $syncd }}synced {{ . }}{{ else }}not synced{{ end }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
@@ -249,7 +251,7 @@
     <summary>
       <span class="esea-m__wk">{{ with .round }}wk {{ . }}{{ else }}{{ add $i 1 }}{{ end }}</span>
       <span class="esea-m__res">{{ .result }}</span>
-      <span class="esea-m__opp">{{ with .opp.avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}<span class="cfb__dim">vs</span> {{ .opp.name }}{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with .opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}</span>
+      <span class="esea-m__opp">{{ with .opp.avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}<span class="cfb__dim">vs</span> {{ partial "esea/tflag.html" .opp.id }}{{ .opp.name }}{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with .opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}</span>
       <span class="esea-m__maps">{{ range .maps }}<span class="esea-map" data-map="{{ .map }}">{{ .map }}</span>{{ end }}</span>
       <span class="esea-m__score">{{ if $multi }}<b title="series, maps">{{ $sw }}–{{ $sl }}</b><span class="esea-m__mapsc"> · {{ end }}{{ range $j, $x := .maps }}{{ if $j }} · {{ end }}{{ $x.rf }}–{{ $x.ra }}{{ end }}{{ if $multi }}</span>{{ end }}</span>
       <span class="esea-m__me">{{ with $mine.name }}<span class="cfb__dim">{{ $me }}</span> {{ $mine.k }}-{{ $mine.d }} · {{ $mine.adr }} ADR{{ end }}</span>
@@ -264,15 +266,13 @@
       <button type="button" class="is-on" role="tab" aria-selected="true" data-mt="s">series</button>
       {{- range $j, $x := .maps }}<button type="button" role="tab" aria-selected="false" data-mt="{{ $j }}">{{ add $j 1 }} · {{ $x.map }}</button>{{ end }}
     </div>
-    {{- $tiles := slice (dict "l" (printf "series · bo%d" (int ($m.best_of | default (len .maps)))) "v" (printf "%v–%v" $sw $sl) "t" (cond (eq $m.result "W") "up" "down")) }}
-    {{- range .maps }}{{ $tiles = $tiles | append (dict "l" .map "v" (printf "%v–%v" .rf .ra) "t" (cond .win "up" "down")) }}{{ end }}
     <div class="esea-m__box esea-m__box--series" data-mt-pane="s">
       <p class="esea-m__head">{{ range .maps }}<span class="esea-map" data-map="{{ .map }}">{{ .map }}</span>{{ end }}
-        <b>1NT</b>{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}{{ with $st }} <span class="cfb__dim" title="standing">{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }}</span>{{ end }}
+        {{ partial "esea/tflag.html" $d.team.id }}<b>1NT</b>{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}{{ with $st }} <span class="cfb__dim" title="standing">{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }}</span>{{ end }}
         <b class="esea-m__sc">{{ $sw }}–{{ $sl }}</b>
-        <b>{{ $m.opp.name }}</b>{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with $m.opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}
+        {{ partial "esea/tflag.html" $m.opp.id }}<b>{{ $m.opp.name }}</b>{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with $m.opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}
         <span class="cfb__dim">· {{ len .maps }} maps · {{ $ser.rf }}–{{ $ser.ra }} rounds</span>
-        <button type="button" class="cfb__btn cfb__gfx esea-m__gfx" data-gfx data-gfx-mode="esea-box" data-gfx-date="{{ $dt }}" data-gfx-tiles="{{ jsonify $tiles }}" data-gfx-title="{{ $t1 }}{{ $sw }}–{{ $sl }} {{ $t2 }} :: SERIES" title="series box score graphic (16:9)">GFX</button></p>
+        <button type="button" class="cfb__btn cfb__gfx esea-m__gfx" data-gfx data-gfx-mode="esea-match" data-gfx-date="{{ $dt }}" data-gfx-match="{{ jsonify (partial "esea/boxgfx.html" (dict "m" $m "ser" $ser "j" -1 "me" $me "sw" $sw "sl" $sl)) }}" data-gfx-title="1NT {{ $sw }}–{{ $sl }} {{ $m.opp.name }} :: SERIES BOX SCORE" title="series box score graphic (16:9)">GFX</button></p>
       {{- partial "esea/boxtable.html" (dict "sides" (slice (slice "1NT" $ser.players) (slice $m.opp.name $ser.opp)) "me" $me "at" $m.at "unit" "series") }}
     </div>
     {{- end }}
@@ -280,12 +280,12 @@
     {{- $rounds := add .rf .ra }}
     <div class="esea-m__box"{{ if $multi }} data-mt-pane="{{ $j }}" hidden{{ end }}>
       <p class="esea-m__head"><span class="esea-map" data-map="{{ .map }}">{{ .map }}</span>
-        <b>1NT</b>{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}{{ with $st }} <span class="cfb__dim" title="standing">{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }}</span>{{ end }}
+        {{ partial "esea/tflag.html" $d.team.id }}<b>1NT</b>{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}{{ with $st }} <span class="cfb__dim" title="standing">{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }}</span>{{ end }}
         <b class="esea-m__sc">{{ .rf }}–{{ .ra }}</b>
-        <b>{{ $m.opp.name }}</b>{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with $m.opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}
+        {{ partial "esea/tflag.html" $m.opp.id }}<b>{{ $m.opp.name }}</b>{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with $m.opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}
         <span class="cfb__dim">· {{ $rounds }} rounds{{ with $st }} · current ARK Ranking{{ end }}</span>
-        <button type="button" class="cfb__btn cfb__gfx esea-m__gfx" data-gfx data-gfx-mode="esea-box" data-gfx-date="{{ with $m.at }}{{ (time.In "America/New_York" (time (int (div . 1000)))).Format "Jan 2, 2006" }}{{ end }}" data-gfx-title="1NT {{ with $st }}{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }} {{ end }}{{ with site.Data.esea_world }}{{ with .now }}W#{{ .vrs }} {{ end }}{{ end }}{{ .rf }}–{{ .ra }} {{ $m.opp.name }}{{ with $m.opp.rank }} {{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}{{ end }}{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} W#{{ .w }}{{ end }}{{ end }} :: {{ .map }}" title="box score graphic (16:9)">GFX</button></p>
-      {{- partial "esea/boxtable.html" (dict "sides" (slice (slice "1NT" .players) (slice $m.opp.name .opp)) "me" $me "at" $m.at "unit" "map") }}
+        <button type="button" class="cfb__btn cfb__gfx esea-m__gfx" data-gfx data-gfx-mode="esea-match" data-gfx-date="{{ $dt }}" data-gfx-match="{{ jsonify (partial "esea/boxgfx.html" (dict "m" $m "ser" $ser "j" $j "me" $me "sw" $sw "sl" $sl)) }}" data-gfx-title="1NT {{ .rf }}–{{ .ra }} {{ $m.opp.name }} :: {{ upper .map }} BOX SCORE" title="box score graphic (16:9)">GFX</button></p>
+      {{- partial "esea/boxtable.html" (dict "sides" (slice (slice "1NT" .players) (slice $m.opp.name .opp)) "me" $me "at" $m.at "unit" "map" "smvp" (cond (ne $m.smvp nil) $m.smvp.name "")) }}
     </div>
     {{- end }}
     {{- with .url }}<p class="esea-m__link"><a href="{{ . }}" rel="noopener">match room on FACEIT ↗</a></p>{{ end }}
@@ -294,7 +294,7 @@
   <div class="esea-m is-tbd">
     <span class="esea-m__wk">{{ with .round }}wk {{ . }}{{ else }}{{ add $i 1 }}{{ end }}</span>
     <span class="esea-m__res">·</span>
-    <span class="esea-m__opp"><span class="cfb__dim">vs</span> {{ .opp.name }}</span>
+    <span class="esea-m__opp"><span class="cfb__dim">vs</span> {{ partial "esea/tflag.html" .opp.id }}{{ .opp.name }}</span>
     <span class="esea-m__maps">{{ range .maps }}<span class="esea-map" data-map="{{ .map }}">{{ .map }}</span>{{ end }}</span>
     <span class="esea-m__score cfb__dim">{{ if eq .status "ONGOING" }}live{{ else }}upcoming{{ end }}{{ with $d.preview }}{{ if eq .id $m.id }}{{ with .spread }} · <b class="esea-m__line" title="predicted round spread">{{ if gt (float .line) 0 }}1NT −{{ partial "num.html" (slice "%.1f" (float .line)) }}{{ else }}1NT +{{ partial "num.html" (slice "%.1f" (math.Abs (float .line))) }}{{ end }}</b>{{ end }}{{ end }}{{ end }}
       {{- $ou := $d.ou }}{{ with $d.preview }}{{ if eq .id $m.id }}{{ with .total }}{{ $ou = . }}{{ end }}{{ end }}{{ end }}
@@ -338,15 +338,15 @@
 
 {{- else if eq $part "players" }}
 {{- if and $d $d.players }}
-{{- partial "wintable-open.html" (dict "title" (printf "season_stats_s%v.exe" $season) "filter" "Player" "gfxCols" (cond (and site.Data.esea_rwa (eq site.Data.esea_rwa.head "rwa")) "Player,Maps,RWA,Rating,K/D,ADR,HS%,Entry ±,Clutch,MVP" "Player,Maps,Rating,Swing,K/D,ADR,HS%,Entry ±,Clutch,MVP") "gfxDate" (printf "ESEA S%v · %s" $season $syncd) "gfxMax" "12") -}}
+{{- partial "wintable-open.html" (dict "title" (printf "season_stats_s%v.exe" $season) "filter" "Player" "gfxCols" (cond (and site.Data.esea_rwa (eq (site.Data.esea_rwa.headSeason | default "ark") "rwa")) "Player,Maps,RWA,Rating,K/D,ADR,HS%,Entry ±,Clutch,MVP" "Player,Maps,Rating,RWA,K/D,ADR,HS%,Entry ±,Clutch,MVP") "gfxDate" (printf "ESEA S%v · %s" $season $syncd) "gfxMax" "12") -}}
 <table class="cfb__table esea-season">
-  {{- $rw := site.Data.esea_rwa }}{{ $rwHead := and $rw (eq $rw.head "rwa") }}{{ $nid := dict }}{{ with $rw }}{{ range $id, $n := .names }}{{ $nid = merge $nid (dict $n $id) }}{{ end }}{{ end }}{{ range $d.members }}{{ $nid = merge $nid (dict .nick .id) }}{{ end }}
-  <thead><tr><th>Player</th><th>Maps</th>{{ if $rwHead }}<th title="RWA S{{ $season }}: round win % added per round, S{{ $season }} ESEA league maps, opponent- and division-adjusted; 0 = average Main player">RWA</th>{{ end }}<th title="ARK Rating (HLTV 3.0 structure) over the season's totals">Rating</th>{{ if and $rw (not $rwHead) }}<th title="RWA S{{ $season }}: round win % added per round, S{{ $season }} ESEA league maps, opponent- and division-adjusted; 0 = average Main player">RWA</th>{{ end }}<th title="swing = est. win probability added per round vs average, % of a round">Swing</th><th title="HLTV Rating 1.0 formula">1.0</th><th>K</th><th>D</th><th>A</th><th title="kills per death">K/D</th><th title="average damage per round">ADR</th><th title="headshot share of kills">HS%</th><th title="kills per round">KPR</th><th title="opening duels won − lost">Entry ±</th><th title="opening duels: success (shrunk) and net value per round; 100 = average">Entry+</th><th title="clutches won">Clutch</th><th title="clutch conversion (shrunk) and value per round; 100 = average">Clutch+</th><th title="3k+ rounds">Multi</th><th>Aces</th><th title="utility damage per round">UDR</th><th title="enemies flashed per round">Fl/R</th><th title="map MVPs: best RWA on 1NT for the map">MVP</th><th title="FACEIT round MVPs">Rd MVP</th></tr></thead>
+  {{- $rw := site.Data.esea_rwa }}{{ $rwHead := and $rw (eq ($rw.headSeason | default "ark") "rwa") }}{{/* a season table is a description: ARK Rating leads (Nov 30 2026, data/rwa_ark_research.json q1.d2_season); RWA leads the forecasts */}}{{ $nid := dict }}{{ with $rw }}{{ range $id, $n := .names }}{{ $nid = merge $nid (dict $n $id) }}{{ end }}{{ end }}{{ range $d.members }}{{ $nid = merge $nid (dict .nick .id) }}{{ end }}
+  <thead><tr><th>Player</th><th>Maps</th>{{ if $rwHead }}<th title="RWA S{{ $season }}: round win % added per round, S{{ $season }} ESEA league maps, opponent- and division-adjusted; 0 = average Main player">RWA</th>{{ end }}<th title="ARK Rating (HLTV 3.0 structure) over the season's totals">Rating</th>{{ if and $rw (not $rwHead) }}<th title="RWA S{{ $season }}: round win % added per round, S{{ $season }} ESEA league maps, opponent- and division-adjusted; 0 = average Main player">RWA</th>{{ end }}<th title="swing = est. win probability added per round vs average, % of a round">Swing</th><th title="HLTV Rating 1.0 formula">1.0</th><th>K</th><th>D</th><th>A</th><th title="kills per death">K/D</th><th title="average damage per round">ADR</th><th title="headshot share of kills">HS%</th><th title="kills per round">KPR</th><th title="opening duels won − lost">Entry ±</th><th title="opening duels: net round value, share won (shrunk), and opening kills a round, shrunk by 150 rounds; 100 = the average Main player, 10 = one SD">Entry+</th><th title="clutches won">Clutch</th><th title="kills in clutch situations a round">Clutch+</th><th title="3k+ rounds">Multi</th><th>Aces</th><th title="utility damage per round">UDR</th><th title="enemies flashed per round">Fl/R</th><th title="map MVPs: best RWA on 1NT for the map">MVP</th><th title="series MVPs: best RWA on 1NT over a series, each map weighted by its rounds">S MVP</th><th title="FACEIT round MVPs">Rd MVP</th></tr></thead>
   <tbody>
   {{- range $d.players }}
   <tr{{ if eq .name $me }} class="is-me"{{ end }}><td>{{ with .country }}{{ partial "px/flag.html" . }}{{ end }}{{ .name }}</td><td class="cfb__num">{{ .maps }}</td>{{ $pl := . }}{{ $rv := "" }}{{ with partial "esea/rwa.html" (dict "id" ($pl.id | default (index $nid $pl.name)) "name" $pl.name "win" (string $season)) }}{{ if .ok }}{{ $rv = partial "num.html" (slice "%+.1f" .v) }}{{ end }}{{ end }}{{ if $rwHead }}<td class="cfb__num" data-v="{{ $rv }}"><b>{{ $rv | default "—" }}</b></td>{{ end }}<td class="cfb__num">{{ if $rwHead }}{{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ end }}{{ else }}<b>{{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ end }}</b>{{ end }}</td>{{ if and $rw (not $rwHead) }}<td class="cfb__num" data-v="{{ $rv }}">{{ $rv | default "—" }}</td>{{ end }}<td class="cfb__num">{{ with .swing }}{{ if gt (float .) 0 }}+{{ end }}{{ partial "num.html" (slice "%.1f" (float .)) }}%{{ end }}</td><td class="cfb__num">{{ with .hltv }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ end }}</td><td class="cfb__num">{{ .k }}</td><td class="cfb__num">{{ .d }}</td><td class="cfb__num">{{ .a }}</td>
     <td class="cfb__num">{{ .kd }}</td><td class="cfb__num">{{ .adr }}</td><td class="cfb__num">{{ .hs }}</td><td class="cfb__num">{{ .kpr }}</td><td class="cfb__num">{{ with .entryPM }}{{ if gt . 0 }}+{{ end }}{{ . }}{{ else }}0{{ end }}</td><td class="cfb__num">{{ .entryPlus | default "—" }}</td><td class="cfb__num">{{ .clutch }}</td><td class="cfb__num">{{ .clutchPlus | default "—" }}</td>
-    <td class="cfb__num">{{ .multi }}</td><td class="cfb__num">{{ .aces }}</td><td class="cfb__num">{{ .utilPR }}</td><td class="cfb__num">{{ .flashPR }}</td><td class="cfb__num"><b>{{ .mapMvps | default 0 }}</b></td><td class="cfb__num">{{ .mvp }}</td></tr>
+    <td class="cfb__num">{{ .multi }}</td><td class="cfb__num">{{ .aces }}</td><td class="cfb__num">{{ .utilPR }}</td><td class="cfb__num">{{ .flashPR }}</td><td class="cfb__num"><b>{{ .mapMvps | default 0 }}</b></td><td class="cfb__num"><b>{{ .seriesMvps | default 0 }}</b></td><td class="cfb__num">{{ .mvp }}</td></tr>
   {{- end }}
   </tbody>
 </table>
@@ -414,8 +414,8 @@
     <ul class="esea__tiles lzf__tiles">
       <li><span class="esea__v">{{ $t.w }}–{{ $t.l }}</span><span class="esea__k">last 10</span></li>
       <li><span class="esea__v">{{ $pg.streak | default "—" }}</span><span class="esea__k">streak</span></li>
-      <li><span class="esea__v">{{ if ne $t.rwa nil }}{{ partial "num.html" (slice "%+.1f" (float $t.rwa)) }}{{ else }}—{{ end }}</span><span class="esea__k" title="round win % added per round, last 10">RWA L10</span></li>
       <li><span class="esea__v">{{ with $t.rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</span><span class="esea__k" title="ARK Rating, last 10">Rating L10</span></li>
+      <li><span class="esea__v">{{ if ne $t.rwa nil }}{{ partial "num.html" (slice "%+.1f" (float $t.rwa)) }}{{ else }}—{{ end }}</span><span class="esea__k" title="round win % added per round, last 10">RWA L10</span></li>
       <li><span class="esea__v">{{ $t.kd | default "—" }}</span><span class="esea__k">K/D L10</span></li>
       <li><span class="esea__v">{{ with $t.adr }}{{ partial "num.html" (slice "%.1f" (float .)) }}{{ else }}—{{ end }}</span><span class="esea__k">ADR L10</span></li>
     </ul>
@@ -438,26 +438,27 @@
     </div>
     {{- end }}
     <ol class="esea__strip lzf__strip" aria-label="last 10, oldest to newest">{{ range collections.Reverse (split $pg.form "") }}<li class="{{ if eq . "W" }}is-w{{ else }}is-l{{ end }}">{{ . }}</li>{{ end }}</ol>
-    {{- $n := len . }}{{ $max := 4.0 }}
-    {{- range . }}{{ with .rwa }}{{ if gt (math.Abs (float .)) $max }}{{ $max = math.Abs (float .) }}{{ end }}{{ end }}{{ end }}
+    {{- /* descriptive window: ARK Rating by match around 1.00 (Nov 30 2026: it describes a map better than RWA) */ -}}
+    {{- $n := len . }}{{ $max := 0.4 }}{{ $all := . }}
+    {{- range . }}{{ with .rating }}{{ if gt (math.Abs (sub (float .) 1.0)) $max }}{{ $max = math.Abs (sub (float .) 1.0) }}{{ end }}{{ end }}{{ end }}
     {{- $h := 80.0 }}{{ $mid := div $h 2 }}{{ $w := 10 }}
-    <svg class="lzf__chart" viewBox="0 0 {{ mul $n $w }} {{ $h }}" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="RWA by match, oldest to newest">
-      {{- range $i, $m := . }}{{ $v := float ($m.rwa | default 0) }}{{ $bh := div (mul (math.Abs $v) $mid) $max }}
-      <rect x="{{ add (mul $i $w) 1 }}" y="{{ cond (ge $v 0.0) (sub $mid $bh) $mid }}" width="{{ sub $w 2 }}" height="{{ math.Max $bh 0.6 }}" class="{{ if $m.win }}is-w{{ else }}is-l{{ end }}"><title>{{ index $src $m.src }} · {{ $m.map }} · {{ if $m.win }}W{{ else }}L{{ end }} {{ $m.score }}{{ if ne $m.rwa nil }} · {{ partial "num.html" (slice "%+.1f" (float $m.rwa)) }} RWA{{ end }}{{ with $m.rating }} · {{ . }} Rating{{ end }}</title></rect>
+    <svg class="lzf__chart" viewBox="0 0 {{ mul $n $w }} {{ $h }}" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="ARK Rating by match, oldest to newest">
+      {{- range $i, $m := . }}{{ $v := sub (float ($m.rating | default 1)) 1.0 }}{{ $bh := div (mul (math.Abs $v) $mid) $max }}
+      <rect x="{{ add (mul $i $w) 1 }}" y="{{ cond (ge $v 0.0) (sub $mid $bh) $mid }}" width="{{ sub $w 2 }}" height="{{ math.Max $bh 0.6 }}" class="{{ if $m.win }}is-w{{ else }}is-l{{ end }}"><title>{{ index $src $m.src }} · {{ $m.map }} · {{ if $m.win }}W{{ else }}L{{ end }} {{ $m.score }}{{ with $m.rating }} · {{ . }} Rating{{ end }}{{ if ne $m.rwa nil }} · {{ partial "num.html" (slice "%+.1f" (float $m.rwa)) }} RWA{{ end }}</title></rect>
       {{- end }}
       <rect x="0" y="{{ sub $mid 0.3 }}" width="{{ mul $n $w }}" height="0.6" class="lzf__zero"/>
-      {{- range $i, $m := . }}{{ with $m.roll }}<rect x="{{ mul $i $w }}" y="{{ sub (sub $mid (div (mul (float .) $mid) $max)) 1 }}" width="{{ $w }}" height="2" class="lzf__roll"><title>5-match RWA {{ partial "num.html" (slice "%+.1f" (float .)) }}</title></rect>{{ end }}{{ end }}
+      {{- range $i, $m := . }}{{ if ge $i 4 }}{{ $sm := 0.0 }}{{ $k := 0 }}{{ range first 5 (after (sub $i 4) $all) }}{{ with .rating }}{{ $sm = add $sm (float .) }}{{ $k = add $k 1 }}{{ end }}{{ end }}{{ if ge $k 3 }}{{ $r5 := div $sm $k }}<rect x="{{ mul $i $w }}" y="{{ sub (sub $mid (div (mul (sub $r5 1.0) $mid) $max)) 1 }}" width="{{ $w }}" height="2" class="lzf__roll"><title>5-match Rating {{ partial "num.html" (slice "%.2f" $r5) }}</title></rect>{{ end }}{{ end }}{{ end }}
     </svg>
-    <p class="esea-fc__axis lzf__axis"><span>older</span><span>RWA · <i class="lzf__key"></i> 5-match</span><span>latest</span></p>
+    <p class="esea-fc__axis lzf__axis"><span>older</span><span>Rating · <i class="lzf__key"></i> 5-match</span><span>latest</span></p>
     {{- range $tb := slice (slice "Map" $pg.maps) (slice "Queue" $pg.src) }}{{ with index $tb 1 }}
     <div class="wintable__scroll">
     <table class="esea-box lzf__split">
-      <thead><tr><th>{{ index $tb 0 }}</th><th>W–L</th><th title="round win % added per round">RWA</th><th title="ARK Rating">Rating</th><th>K/D</th><th>ADR</th></tr></thead>
+      <thead><tr><th>{{ index $tb 0 }}</th><th>W–L</th><th title="ARK Rating: 1.00 = league average player; beside a group, its gap to his games of that kind before the day">Rating</th><th title="round win % added per round">RWA</th><th>K/D</th><th>ADR</th></tr></thead>
       <tbody>{{ range . }}<tr>
         <td>{{ with .map }}<span class="esea-map" data-map="{{ . }}">{{ . }}</span>{{ end }}{{ with .src }}<span class="esea-pug__src" data-src="{{ . }}">{{ index $src . }}</span>{{ end }}</td>
         <td>{{ .w }}–{{ .l }}</td>
-        <td class="esea-rt" data-r="{{ with .rwa }}{{ if ge (float .) 2.0 }}hi{{ else if lt (float .) -2.0 }}lo{{ end }}{{ end }}"><b>{{ if ne .rwa nil }}{{ partial "num.html" (slice "%+.1f" (float .rwa)) }}{{ else }}—{{ end }}</b></td>
-        <td>{{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</td>
+        <td class="esea-rt" data-r="{{ with .rating }}{{ if ge (float .) 1.15 }}hi{{ else if lt (float .) 0.85 }}lo{{ end }}{{ end }}"><b>{{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</b></td>
+        <td>{{ if ne .rwa nil }}{{ partial "num.html" (slice "%+.1f" (float .rwa)) }}{{ else }}—{{ end }}</td>
         <td>{{ .kd | default "—" }}</td><td>{{ with .adr }}{{ partial "num.html" (slice "%.1f" (float .)) }}{{ else }}—{{ end }}</td>
       </tr>{{ end }}</tbody>
     </table>
@@ -471,62 +472,162 @@
 </div>
 
 {{- else if eq $part "daily" }}
-{{- /* LAURSEN_111 daily report: data/esea.json profile.pugs.days (pugDays in scripts/fetch_esea.mjs); an ET day runs to 6 AM */ -}}
-{{- $pg := cond (and $d $d.profile $d.profile.pugs) $d.profile.pugs dict }}
+{{- /* LAURSEN_111 daily recap: data/lz_daily.json (scripts/lz_daily.mjs, cut from data/esea.json); an ET day runs to 6 AM.
+       Each day: six numbers against the 20 games before it, FACEIT elo change, his Role+ and plus stats on the day's rounds,
+       ARK Rating by game against that baseline (the descriptive number leads a recap; RWA sits beside it), every game's line, the day by map. The GFX button draws the 4:5 card (buildDaily in gfx.js). */ -}}
+{{- $lz := site.Data.lz_daily | default dict }}
+{{- $days := $lz.days | default slice }}
 {{- $src := dict "faceit" "FACEIT" "premier" "Premier" "comp" "Comp" "esea" "ESEA" }}
+{{- $TL := slice (slice "rating" "Rating" "%.2f" "%+.2f" "ARK Rating, a plain mean of the day's games") (slice "rwa" "RWA" "%+.1f" "%+.1f" "round win % added a round, a plain mean of the day's games") (slice "kd" "K/D" "%.2f" "%+.2f" "kills over deaths on the day") (slice "adr" "ADR" "%.1f" "%+.1f" "damage a round on the day") (slice "hs" "HS%" "%.0f" "%+.0f" "headshot share of kills, a mean of the day's games") (slice "kpr" "KPR" "%.2f" "%+.2f" "kills a round on the day") }}
+{{- $PL := slice (slice "entry" "Entry+") (slice "duel" "Duel+") (slice "multi" "Multi+") (slice "clutch" "Clutch+") (slice "util" "Util+") (slice "surv" "Surv+") }}
 <div class="win esea-log lzd{{ with .Get "class" }} {{ . }}{{ end }}">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>daily_report.exe<span class="win__cursor" aria-hidden="true">_</span></span>
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
   </div>
   <div class="esea-log__body">
-  {{- with $pg.days }}
+  {{- with $days }}
+  {{- /* every day in the window, oldest on the left: mean ARK Rating a day, around 1.00 */ -}}
+  {{- $n := len . }}{{ $M := 0.25 }}{{ range . }}{{ if ne .avg.rating nil }}{{ $M = math.Max $M (math.Abs (sub (float .avg.rating) 1.0)) }}{{ end }}{{ end }}
+  {{- $strip := slice }}{{ range . }}{{ $lr := slice }}{{ with .lg }}{{ range .series }}{{ $lr = $lr | append (cond .win "W" "L") }}{{ end }}{{ end }}{{ $strip = (slice (dict "d" .day "r" .avg.rating "w" .w "l" .l "n" .n "lg" $lr "pw" (cond (not .pug) nil .pug.w) "pl" (cond (not .pug) nil .pug.l))) | append $strip }}{{ end }}
+  <div class="lzd__strip">
+    <svg class="lzd__svg lzd__svg--strip" viewBox="0 0 {{ mul $n 100 }} 60" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="mean ARK Rating a day, last {{ $n }} days played">
+      <rect x="0" y="29.5" width="{{ mul $n 100 }}" height="1" class="lzd__zero"/>
+      {{- range $i, $s := $strip }}{{ if ne $s.r nil }}{{ $v := sub (float $s.r) 1.0 }}{{ $h := math.Max 1.0 (mul (div (math.Abs $v) $M) 28) }}
+      <rect x="{{ add (mul $i 100) 18 }}" y="{{ if ge $v 0.0 }}{{ sub 30 $h }}{{ else }}30{{ end }}" width="64" height="{{ $h }}" class="{{ if ge $v 0.0 }}is-w{{ else }}is-l{{ end }}"><title>{{ $s.d }}: {{ partial "num.html" (slice "%.2f" (float $s.r)) }} Rating, {{ $s.w }}–{{ $s.l }}</title></rect>{{ end }}{{ end }}
+    </svg>
+    <ol class="lzd__cols">{{ range $strip }}{{ $t := time.AsTime (printf "%sT12:00:00Z" .d) }}<li><span><i>{{ $t.Format "1" }}/</i>{{ $t.Format "2" }}</span><span class="lzd__sl">{{ with .lg }}{{ partial "esea/lgmark.html" . }}{{ range . }}<b class="{{ if eq . "W" }}cfb__up{{ else }}cfb__down{{ end }}">{{ . }}</b>{{ end }}{{ else }}&nbsp;{{ end }}</span><span>{{ if ne .pw nil }}{{ .pw }}–{{ .pl }}{{ else }}&nbsp;{{ end }}</span></li>{{ end }}</ol>
+  </div>
   {{- range $i, $dy := . }}
-  {{- $dt := time.AsTime (printf "%sT12:00:00Z" $dy.day) }}{{ $lbl := $dt.Format "Mon Jan 2" }}{{ $a := $dy.avg }}
+  {{- $dt := time.AsTime (printf "%sT12:00:00Z" $dy.day) }}{{ $lbl := $dt.Format "Mon Jan 2" }}{{ $a := $dy.avg }}{{ $b := $dy.base }}{{ $vs := $dy.vs | default dict }}{{ $hl := $dy.hl | default dict }}
   <details class="esea-m esea-m--day {{ if gt $dy.w $dy.l }}is-w{{ else if lt $dy.w $dy.l }}is-l{{ end }}"{{ if eq $i 0 }} open{{ end }}>
     <summary>
       <span class="esea-m__wk">{{ $dy.n }}×</span>
-      <span class="esea-m__res">{{ $dy.w }}–{{ $dy.l }}</span>
+      <span class="esea-m__res lzd__recs">{{ partial "esea/lzrec.html" (dict "day" $dy) }}</span>
       <span class="esea-m__opp">{{ $lbl }}</span>
       <span class="esea-m__maps">{{ range $dy.games }}<span class="esea-map{{ if eq .src "esea" }} lzd__lg{{ end }}" data-map="{{ .map }}">{{ .map }}</span>{{ end }}</span>
-      <span class="esea-m__score">{{ if ne $a.rwa nil }}{{ partial "num.html" (slice "%+.1f" (float $a.rwa)) }}{{ end }}</span>
-      <span class="esea-m__me">{{ with $a.kd }}{{ . }} K/D{{ end }}{{ with $a.adr }} · {{ . }} ADR{{ end }}{{ with $a.rating }} · {{ . }} Rating{{ end }}</span>
-      <span class="esea-m__when cfb__dim">{{ with $dy.mvps }}{{ . }}★{{ end }}</span>
+      <span class="esea-m__score">{{ with $a.rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ end }}</span>
+      <span class="esea-m__me">{{ with $a.kd }}{{ . }} K/D{{ end }}{{ with $a.adr }} · {{ . }} ADR{{ end }}{{ if ne $a.rwa nil }} · {{ partial "num.html" (slice "%+.1f" (float $a.rwa)) }} RWA{{ end }}</span>
+      <span class="esea-m__when">{{ with $dy.elo }}<svg class="lzd__fc" viewBox="0 0 16 16" role="img" aria-label="FACEIT elo"><use href="#px-faceit10"/></svg><span class="{{ if gt .d 0 }}cfb__up{{ else if lt .d 0 }}cfb__down{{ end }}">{{ if gt .d 0 }}+{{ end }}{{ .d }}</span>{{ end }}</span>
     </summary>
     <div class="esea-m__box">
-      <p class="esea-m__head"><b>{{ $lbl }}</b> <b class="esea-m__sc">{{ $dy.w }}–{{ $dy.l }}</b>
-        <button type="button" class="cfb__btn cfb__gfx esea-m__gfx" data-gfx data-gfx-mode="esea-box" data-gfx-date="{{ $dt.Format "Jan 2, 2006" }}" {{ $tl := slice (dict "l" "record" "v" (printf "%d–%d" (int $dy.w) (int $dy.l)) "t" (cond (gt $dy.w $dy.l) "up" (cond (lt $dy.w $dy.l) "down" ""))) }}{{ if ne $a.rwa nil }}{{ $tl = $tl | append (dict "l" "avg RWA" "v" (printf "%+.1f" (float $a.rwa)) "t" (cond (ge (float $a.rwa) 0.0) "up" "down")) }}{{ end }}{{ with $a.rating }}{{ $tl = $tl | append (dict "l" "avg Rating" "v" (printf "%.2f" (float .)) "t" "") }}{{ end }}{{ if gt (add (int $dy.lw) (int $dy.ll)) 0 }}{{ $tl = $tl | append (dict "l" "ESEA" "v" (printf "%d–%d" (int $dy.lw) (int $dy.ll)) "t" "") }}{{ end }}{{ with $a.kd }}{{ $tl = $tl | append (dict "l" "K/D" "v" (printf "%.2f" (float .)) "t" "") }}{{ end }}{{ with $a.adr }}{{ $tl = $tl | append (dict "l" "avg ADR" "v" (printf "%.1f" (float .)) "t" "") }}{{ end }}
-        data-gfx-tiles="{{ $tl | jsonify }}" data-gfx-title="LAURSEN_111 :: DAILY REPORT" title="daily report graphic (16:9)">GFX</button></p>
+      <p class="esea-m__head lzd__head"><b>{{ $lbl }}</b> {{ partial "esea/lzrec.html" (dict "day" $dy "opp" true) }}
+        <button type="button" class="cfb__btn cfb__gfx esea-m__gfx" data-gfx data-gfx-mode="lz-daily" data-gfx-date="{{ $dt.Format "Jan 2, 2006" }}" data-gfx-daily="{{ dict "day" $dy "label" $lbl "role" $lz.roleLabel "baseN" $lz.baseN "strip" $strip | jsonify }}" title="daily recap graphic (4:5)">GFX</button></p>
+      <ul class="esea__tiles lzf__tiles lzd__tiles">
+        {{- range $t := $TL }}{{ $k := index $t 0 }}{{ $v := index $a $k }}{{ $d := index $vs $k }}
+        <li><span class="esea__v">{{ if ne $v nil }}{{ partial "num.html" (slice (index $t 2) (float $v)) }}{{ else }}—{{ end }}</span><span class="esea__k" data-term="{{ index $t 1 }}" title="{{ index $t 4 }}">{{ index $t 1 }}</span>
+          {{- if and $d $b }}{{ $dv := float $d.d }}<span class="lzd__dl {{ if gt $dv 0.0 }}cfb__up{{ else if lt $dv 0.0 }}cfb__down{{ end }}" title="against his {{ $b.n }} games before the day ({{ partial "num.html" (slice (index $t 2) (float (index $b $k))) }}){{ if ne $d.z nil }}, {{ partial "num.html" (slice "%+.1f" (float $d.z)) }} standard errors{{ end }}">{{ partial "num.html" (slice (index $t 3) $dv) }}</span>{{ else }}<span class="lzd__dl">&nbsp;</span>{{ end }}</li>
+        {{- end }}
+      </ul>
+      <p class="lzd__chips">
+        {{- with $dy.elo }}<span class="lzd__chip" title="FACEIT elo, the last reading before the day to the last reading of the day"><svg class="lzd__fc" viewBox="0 0 16 16" role="img" aria-label="FACEIT elo"><use href="#px-faceit10"/></svg>{{ lang.FormatNumber 0 .to }} <b class="{{ if gt .d 0 }}cfb__up{{ else if lt .d 0 }}cfb__down{{ end }}">{{ if gt .d 0 }}+{{ end }}{{ .d }}</b></span>{{ end }}
+        {{- with $dy.pr }}{{ if ne (int .d) 0 }}<span class="lzd__chip" title="Premier rating over the day">Premier {{ lang.FormatNumber 0 .to }} <b class="{{ if gt .d 0 }}cfb__up{{ else }}cfb__down{{ end }}">{{ if gt .d 0 }}+{{ end }}{{ .d }}</b></span>{{ end }}{{ end }}
+        {{- with $dy.plus }}{{ if ne .role nil }}<span class="lzd__chip" data-term="Role+" title="{{ $lz.roleLabel }} on the day against the players in his role, 100 = the average one, 10 = one SD">Role+ <b class="{{ if ge (int .role) 100 }}cfb__up{{ else }}cfb__down{{ end }}">{{ .role }}</b></span>{{ end }}{{ end }}
+        {{- with $dy.mvps }}<span class="lzd__chip" title="best ARK Rating on his five">MVP <b>{{ . }}</b></span>{{ end }}
+        {{- with $hl.k5 }}<span class="lzd__chip">ace <b>{{ . }}</b></span>{{ end }}
+        {{- with $hl.k4 }}<span class="lzd__chip">4K <b>{{ . }}</b></span>{{ end }}
+        {{- with $hl.k3 }}<span class="lzd__chip">3K <b>{{ . }}</b></span>{{ end }}
+        {{- if ne $hl.ow nil }}<span class="lzd__chip" title="opening duels won and lost">open <b class="{{ if gt $hl.ow $hl.ol }}cfb__up{{ else if lt $hl.ow $hl.ol }}cfb__down{{ end }}">{{ $hl.ow }}–{{ $hl.ol }}</b></span>{{ end }}
+        {{- with $hl.cl }}<span class="lzd__chip" title="1v1 and 1v2 clutches won">clutch <b>{{ . }}</b></span>{{ end }}
+        {{- with $hl.best }}{{ if gt $dy.n 1 }}<span class="lzd__chip" title="best game by ARK Rating">best <span class="esea-map" data-map="{{ .map }}">{{ .map }}</span><b>{{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}{{ partial "num.html" (slice "%+.1f" (float .rwa)) }}{{ end }}</b></span>{{ end }}{{ end }}
+      </p>
+      {{- /* ARK Rating by game, in order, around 1.00, against the baseline (lilac line) */ -}}
+      {{- $gn := len $dy.games }}{{ $GM := 0.4 }}{{ range $dy.games }}{{ with .rating }}{{ $GM = math.Max $GM (math.Abs (sub (float .) 1.0)) }}{{ end }}{{ end }}{{ with $b }}{{ with .rating }}{{ $GM = math.Max $GM (math.Abs (sub (float .) 1.0)) }}{{ end }}{{ end }}
+      <div class="lzd__chart">
+        <svg class="lzd__svg" viewBox="0 0 {{ mul $gn 100 }} 80" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="ARK Rating by game">
+          <rect x="0" y="39.5" width="{{ mul $gn 100 }}" height="1" class="lzd__zero"/>
+          {{- range $j, $g := $dy.games }}{{ with $g.rating }}{{ $v := sub (float .) 1.0 }}{{ $h := math.Max 1.0 (mul (div (math.Abs $v) $GM) 38) }}
+          <rect x="{{ add (mul $j 100) 25 }}" y="{{ if ge $v 0.0 }}{{ sub 40 $h }}{{ else }}40{{ end }}" width="50" height="{{ $h }}" class="{{ if ge $v 0.0 }}is-w{{ else }}is-l{{ end }}"><title>{{ $g.map }} {{ $g.score }}: {{ partial "num.html" (slice "%.2f" (float .)) }} Rating{{ if ne $g.rwa nil }}, {{ partial "num.html" (slice "%+.1f" (float $g.rwa)) }} RWA{{ end }}</title></rect>{{ end }}{{ end }}
+          {{- with $b }}{{ with .rating }}<rect x="0" y="{{ sub 39.5 (mul (div (sub (float .) 1.0) $GM) 38) }}" width="{{ mul $gn 100 }}" height="1" class="lzd__base"><title>his {{ $b.n }} games before the day: {{ partial "num.html" (slice "%.2f" (float .)) }} Rating</title></rect>{{ end }}{{ end }}
+        </svg>
+        <ol class="lzd__cols">{{ range $dy.games }}<li{{ if eq .src "esea" }} class="lzd__lgcol"{{ end }}><span class="lzd__src">{{ if eq .src "esea" }}{{ partial "esea/lgmark.html" . }}league{{ else }}{{ index $src .src | lower }}{{ end }}</span><span class="esea-map" data-map="{{ .map }}">{{ .map }}</span><span class="{{ if .win }}cfb__up{{ else }}cfb__down{{ end }}">{{ replace .score "-" "–" }}</span><b>{{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</b></li>{{ end }}</ol>
+        {{- with $b }}<p class="lzd__key"><i class="lzd__keyl"></i>L{{ .n }} {{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ end }}</p>{{ end }}
+      </div>
+      {{- with $dy.plus }}{{ $p := . }}
+      <ul class="lzd__plus" title="plus stats on the day's {{ .rounds }} rounds with opening-duel data; 100 = league average, 10 = one SD">
+        {{- range $PL }}{{ $v := index $p (index . 0) }}{{ if ne $v nil }}{{ $c := math.Max 60.0 (math.Min 140.0 (float $v)) }}{{ $w := div (math.Abs (sub $c 100.0)) 40 | mul 50 }}
+        <li><span class="esea__k" data-term="{{ index . 1 }}">{{ index . 1 }}</span><svg class="lzd__meter" viewBox="0 0 100 8" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="100" height="8" class="lzd__mbg"/><rect x="{{ if ge $c 100.0 }}50{{ else }}{{ sub 50 $w }}{{ end }}" y="0" width="{{ math.Max 1.0 $w }}" height="8" class="{{ if ge $c 100.0 }}is-w{{ else }}is-l{{ end }}"/><rect x="49.5" y="0" width="1" height="8" class="lzd__zero"/></svg><b class="{{ if ge (int $v) 100 }}cfb__up{{ else }}cfb__down{{ end }}">{{ $v }}</b></li>
+        {{- end }}{{ end }}
+      </ul>
+      {{- end }}
       <div class="wintable__scroll">
       <table class="esea-box">
-        <thead><tr><th>{{ $lbl }}</th><th title="round win % added per round">RWA</th><th title="ARK Rating">Rating</th><th>Map</th><th>W/L</th><th>K</th><th>D</th><th>A</th><th title="kills minus deaths">+/−</th><th>ADR</th><th>HS%</th></tr></thead>
+        <thead><tr><th>{{ $lbl }}</th><th title="ARK Rating: 1.00 = league average player">Rating</th><th title="round win % added per round">RWA</th><th>Map</th><th>W/L</th><th>K</th><th>D</th><th>A</th><th title="kills minus deaths">+/−</th><th>ADR</th><th>HS%</th><th title="kills a round">KPR</th><th title="rounds with three or more kills">3K+</th><th title="opening duels won and lost">Open</th><th title="1v1 and 1v2 clutches won">Clutch</th></tr></thead>
         <tbody>
-        {{- range $g := $dy.games }}{{ $pm := sub (int $g.k) (int $g.d) }}
+        {{- range $kind := slice "lg" "pug" }}{{ $pt := index $dy $kind }}{{ with $pt }}{{ $gs := where $dy.games "src" (cond (eq $kind "lg") "eq" "ne") "esea" }}{{ $pa := .avg }}{{ $pv := .vs | default dict }}{{ $pb := .base }}
+        <tr class="lzd__grp lzd__grp--{{ $kind }}">
+          <td>{{ if eq $kind "lg" }}{{ partial "esea/lgmark.html" . }}League{{ range .series }} <span class="{{ if .win }}cfb__up{{ else }}cfb__down{{ end }}">{{ if .win }}W{{ else }}L{{ end }} {{ replace .score "-" "–" }}</span>{{ end }}{{ else }}PUGs <span class="{{ if gt .w .l }}cfb__up{{ else if lt .w .l }}cfb__down{{ end }}">{{ .w }}–{{ .l }}</span>{{ end }}</td>
+          <td class="esea-rt" data-r="{{ with $pa.rating }}{{ if ge (float .) 1.15 }}hi{{ else if lt (float .) 0.85 }}lo{{ end }}{{ end }}"><b>{{ with $pa.rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</b>{{ with $pv.rating }} <span class="lzd__gd {{ if gt (float .d) 0.0 }}cfb__up{{ else if lt (float .d) 0.0 }}cfb__down{{ end }}" title="against his {{ $pb.n }} {{ if eq $kind "lg" }}league maps{{ else }}PUGs{{ end }} before the day ({{ partial "num.html" (slice "%.2f" (float $pb.rating)) }})">{{ partial "num.html" (slice "%+.2f" (float .d)) }}</span>{{ end }}</td>
+          <td>{{ if ne $pa.rwa nil }}{{ partial "num.html" (slice "%+.1f" (float $pa.rwa)) }}{{ else }}—{{ end }}</td>
+          <td>{{ with $pa.kd }}{{ . }} K/D{{ end }}</td>
+          <td>{{ if eq $kind "lg" }}{{ .w }}–{{ .l }} maps{{ end }}</td>
+          <td>{{ $pa.k }}</td><td>{{ $pa.d }}</td><td>{{ $pa.a }}</td><td></td>
+          <td>{{ $pa.adr | default "—" }}</td><td>{{ $pa.hs | default "—" }}</td>
+          <td>{{ with $pa.kpr }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</td><td></td><td></td><td></td>
+        </tr>
+        {{- range $g := $gs }}{{ $pm := sub (int $g.k) (int $g.d) }}{{ $mk := add (int ($g.k3 | default 0)) (int ($g.k4 | default 0)) (int ($g.k5 | default 0)) }}
         <tr{{ if eq $g.src "esea" }} class="lzd__lgrow"{{ end }}>
-          <td>{{ $g.time }} {{ if eq $g.src "esea" }}<span class="lzd__tag" title="ESEA League match">ESEA</span>{{ with $g.opp }} vs {{ . }}{{ end }}{{ else }}{{ index $src $g.src }}{{ end }}{{ if $g.mvp }} <span class="esea-box__top" title="best RWA on his team">★ MVP</span>{{ end }}</td>
-          <td class="esea-rt" data-r="{{ with $g.rwa }}{{ if ge (float .) 2.0 }}hi{{ else if lt (float .) -2.0 }}lo{{ end }}{{ end }}"><b>{{ if ne $g.rwa nil }}{{ partial "num.html" (slice "%+.1f" (float $g.rwa)) }}{{ else }}—{{ end }}</b></td>
-          <td>{{ with $g.rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</td>
+          <td>{{ $g.time }} {{ if eq $g.src "esea" }}{{ with $g.opp }}vs {{ . }}{{ end }}{{ else }}{{ index $src $g.src }}{{ end }}{{ if $g.mvp }} <span class="esea-box__top" title="best ARK Rating on his five">MVP</span>{{ end }}</td>
+          <td class="esea-rt" data-r="{{ with $g.rating }}{{ if ge (float .) 1.15 }}hi{{ else if lt (float .) 0.85 }}lo{{ end }}{{ end }}"><b>{{ with $g.rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</b></td>
+          <td>{{ if ne $g.rwa nil }}{{ partial "num.html" (slice "%+.1f" (float $g.rwa)) }}{{ else }}—{{ end }}</td>
           <td>{{ $g.map }}</td>
           <td class="{{ if $g.win }}cfb__up{{ else }}cfb__down{{ end }}">{{ if $g.win }}W{{ else }}L{{ end }} {{ $g.score }}</td>
           <td>{{ $g.k }}</td><td>{{ $g.d }}</td><td>{{ $g.a }}</td>
           <td class="{{ if ge $pm 0 }}cfb__up{{ else }}cfb__down{{ end }}">{{ if gt $pm 0 }}+{{ end }}{{ $pm }}</td>
           <td>{{ $g.adr | default "—" }}</td><td>{{ $g.hs | default "—" }}</td>
+          <td>{{ with $g.kpr }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</td>
+          <td>{{ $mk }}</td>
+          <td>{{ if ne $g.ow nil }}<span class="{{ if gt $g.ow $g.ol }}cfb__up{{ else if lt $g.ow $g.ol }}cfb__down{{ end }}">{{ $g.ow }}–{{ $g.ol }}</span>{{ else }}—{{ end }}</td>
+          <td>{{ if ne $g.cl nil }}{{ $g.cl }}{{ else }}—{{ end }}</td>
         </tr>
         {{- end }}
+        {{- end }}{{ end }}
         {{- $apm := sub (float ($a.k | default 0)) (float ($a.d | default 0)) }}
         <tr class="is-me lzd__avg">
-          <td>AVG · {{ $dy.n }} {{ if eq $dy.n 1 }}game{{ else }}games{{ end }}</td>
-          <td class="esea-rt" data-r="{{ with $a.rwa }}{{ if ge (float .) 2.0 }}hi{{ else if lt (float .) -2.0 }}lo{{ end }}{{ end }}"><b>{{ if ne $a.rwa nil }}{{ partial "num.html" (slice "%+.1f" (float $a.rwa)) }}{{ else }}—{{ end }}</b></td>
-          <td>{{ with $a.rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</td>
+          <td>Day · {{ $dy.n }} {{ if eq $dy.n 1 }}game{{ else }}games{{ end }}</td>
+          <td class="esea-rt" data-r="{{ with $a.rating }}{{ if ge (float .) 1.15 }}hi{{ else if lt (float .) 0.85 }}lo{{ end }}{{ end }}"><b>{{ with $a.rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</b></td>
+          <td>{{ if ne $a.rwa nil }}{{ partial "num.html" (slice "%+.1f" (float $a.rwa)) }}{{ else }}—{{ end }}</td>
           <td>{{ with $a.kd }}{{ . }} K/D{{ end }}</td>
-          <td class="{{ if gt $dy.w $dy.l }}cfb__up{{ else if lt $dy.w $dy.l }}cfb__down{{ end }}">{{ $dy.w }}–{{ $dy.l }}</td>
+          <td></td>
           <td>{{ $a.k }}</td><td>{{ $a.d }}</td><td>{{ $a.a }}</td>
           <td class="{{ if ge $apm 0.0 }}cfb__up{{ else }}cfb__down{{ end }}">{{ if gt $apm 0.0 }}+{{ end }}{{ partial "num.html" (slice "%.1f" $apm) }}</td>
           <td>{{ $a.adr | default "—" }}</td><td>{{ $a.hs | default "—" }}</td>
+          <td>{{ with $a.kpr }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</td>
+          <td>{{ add (int ($hl.k3 | default 0)) (int ($hl.k4 | default 0)) (int ($hl.k5 | default 0)) }}</td>
+          <td>{{ if ne $hl.ow nil }}{{ $hl.ow }}–{{ $hl.ol }}{{ else }}—{{ end }}</td>
+          <td>{{ if ne $hl.cl nil }}{{ $hl.cl }}{{ else }}—{{ end }}</td>
         </tr>
+        {{- with $b }}
+        <tr class="lzd__base-row" title="his {{ .n }} games before the day">
+          <td>L{{ .n }}</td>
+          <td class="esea-rt"><b>{{ if ne .rwa nil }}{{ partial "num.html" (slice "%+.1f" (float .rwa)) }}{{ else }}—{{ end }}</b></td>
+          <td>{{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</td>
+          <td>{{ with .kd }}{{ . }} K/D{{ end }}</td><td></td>
+          <td>{{ .k }}</td><td>{{ .d }}</td><td>{{ .a }}</td><td></td>
+          <td>{{ .adr | default "—" }}</td><td>{{ .hs | default "—" }}</td>
+          <td>{{ with .kpr }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</td><td></td><td></td><td></td>
+        </tr>
+        {{- end }}
         </tbody>
       </table>
       </div>
+      {{- if gt (len $dy.maps) 1 }}
+      <div class="wintable__scroll">
+      <table class="esea-box lzd__maps">
+        <thead><tr><th>Map</th><th>G</th><th>W–L</th><th title="ARK Rating on the map, on the day">Rating</th><th title="his ARK Rating on the map over the games before the day (three or more)">Before</th><th title="round win % added per round, on the day">RWA</th><th>K/D</th><th>ADR</th></tr></thead>
+        <tbody>
+        {{- range $dy.maps }}
+        <tr><td><span class="esea-map" data-map="{{ .map }}">{{ .map }}</span></td><td>{{ .n }}</td>
+          <td class="{{ if gt .w .l }}cfb__up{{ else if lt .w .l }}cfb__down{{ end }}">{{ .w }}–{{ .l }}</td>
+          <td class="esea-rt" data-r="{{ with .rating }}{{ if ge (float .) 1.15 }}hi{{ else if lt (float .) 0.85 }}lo{{ end }}{{ end }}"><b>{{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</b></td>
+          <td>{{ with .base }}{{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }} <span class="cfb__dim">({{ .n }})</span>{{ else }}—{{ end }}</td>
+          <td>{{ if ne .rwa nil }}{{ partial "num.html" (slice "%+.1f" (float .rwa)) }}{{ else }}—{{ end }}</td>
+          <td>{{ with .kd }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</td><td>{{ .adr | default "—" }}</td></tr>
+        {{- end }}
+        </tbody>
+      </table>
+      </div>
+      {{- end }}
     </div>
   </details>
   {{- end }}
@@ -535,7 +636,7 @@
   {{- end }}
   </div>
   {{ partial "gfx.html" . }}
-  <div class="win__status"><span title="a day runs to 6 AM ET">{{ with $pg.days }}{{ len . }} days · {{ end }}{{ with $syncd }}synced {{ . }}{{ else }}not synced{{ end }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span title="a day runs to 6 AM ET; each day is read against his {{ $lz.baseN | default 20 }} games before it">{{ with $days }}{{ len . }} days · {{ end }}{{ with $syncd }}synced {{ . }}{{ else }}not synced{{ end }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 
 {{- else if eq $part "pugs" }}
@@ -568,14 +669,14 @@
       {{- range $k, $side := slice (slice (cond (ne (index $nm 0) "") (index $nm 0) "us") $m.players) (slice (cond (ne (index $nm 1) "") (index $nm 1) "them") $m.opp) }}{{ $ps := index $side 1 }}{{ if $ps }}
       <div class="wintable__scroll">
       <table class="esea-box{{ if $k }} esea-box--opp{{ end }}">
-        <thead><tr><th>{{ index $side 0 }} · {{ cond (eq $k 0) $m.rf $m.ra }}</th><th title="RWA: round win % added per round on this map, plus the opposing five's mean RWA (opponent credit); 0 = average ESEA Main player">RWA</th><th title="ARK Rating: 1.00 = league average player">Rating</th><th>K</th><th>D</th><th>A</th><th title="kills minus deaths">+/−</th><th title="average damage a round">ADR</th><th title="headshot share of kills">HS%</th><th title="opening duels won − lost">Entry ±</th><th title="1v1 + 1v2 clutches won">Clutch</th><th title="3k / 4k / 5k rounds">3k·4k·5k</th><th title="utility damage · enemies flashed">Util</th></tr></thead>
+        <thead><tr><th>{{ index $side 0 }} · {{ cond (eq $k 0) $m.rf $m.ra }}</th><th title="ARK Rating: 1.00 = league average player">Rating</th><th title="RWA: round win % added per round on this map, plus the opposing five's mean RWA (opponent credit); 0 = average ESEA Main player">RWA</th><th>K</th><th>D</th><th>A</th><th title="kills minus deaths">+/−</th><th title="average damage a round">ADR</th><th title="headshot share of kills">HS%</th><th title="opening duels won − lost">Entry ±</th><th title="1v1 + 1v2 clutches won">Clutch</th><th title="3k / 4k / 5k rounds">3k·4k·5k</th><th title="utility damage · enemies flashed">Util</th></tr></thead>
         <tbody>
         {{- range $p := $ps }}
         {{- $pm := sub (int $p.k) (int $p.d) }}
         <tr{{ if $p.isMe }} class="is-me"{{ end }}>
-          <td>{{ with $p.country }}{{ partial "px/flag.html" . }}{{ end }}{{ $p.name }}{{ if $p.mapMvp }} <span class="esea-box__top" title="best RWA on his team">★ MVP</span>{{ end }}</td>
-          <td class="esea-rt" data-r="{{ with $p.rwa }}{{ if ge (float .) 2.0 }}hi{{ else if lt (float .) -2.0 }}lo{{ end }}{{ end }}"><b>{{ if ne $p.rwa nil }}{{ partial "num.html" (slice "%+.1f" (float $p.rwa)) }}{{ else }}—{{ end }}</b></td>
-          <td>{{ with $p.rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</td>
+          <td>{{ with $p.country }}{{ partial "px/flag.html" . }}{{ end }}{{ $p.name }}{{ if $p.mapMvp }} <span class="esea-box__top" title="best ARK Rating on his team">★ MVP</span>{{ end }}</td>
+          <td class="esea-rt" data-r="{{ with $p.rating }}{{ if ge (float .) 1.15 }}hi{{ else if lt (float .) 0.85 }}lo{{ end }}{{ end }}"><b>{{ with $p.rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</b></td>
+          <td>{{ if ne $p.rwa nil }}{{ partial "num.html" (slice "%+.1f" (float $p.rwa)) }}{{ else }}—{{ end }}</td>
           <td>{{ $p.k }}</td><td>{{ $p.d }}</td><td>{{ $p.a }}</td>
           <td class="{{ if ge $pm 0 }}cfb__up{{ else }}cfb__down{{ end }}">{{ if gt $pm 0 }}+{{ end }}{{ $pm }}</td>
           <td>{{ $p.adr | default "—" }}</td><td>{{ $p.hs | default "—" }}</td>
@@ -611,9 +712,48 @@
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>s{{ $season }}_stakes.exe<span class="win__cursor" aria-hidden="true">_</span></span>
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
   </div>
+  {{- $po := false }}{{ with $d.bracket }}{{ with .odds }}{{ with .po }}{{ $po = . }}{{ end }}{{ end }}{{ end }}
   {{- if and $f $k }}
   <div class="esea-st__body">
     <p class="esea__k">{{ $k.group }} · 1NT {{ if $k.tied }}T-#{{ else }}#{{ end }}{{ $k.rank }} ({{ $k.w }}–{{ $k.l }})</p>
+    {{- if $po }}
+    {{- /* playoffs (Noah, Nov 30): what each target takes from where 1NT stands (data/esea.json bracket.odds.po, scripts/esea_playoffs.mjs) */ -}}
+    {{- $pc := "%.1f%%" }}
+    {{- /* stakesGFX (4:5, buildEseaStakes in gfx.js): the same playoff numbers with 1NT's bracket path; nothing typed */ -}}
+    {{- with $d.bracket.gfx }}
+    {{- $sfl := dict }}{{ $tfl := $d.tflags | default dict }}{{ range (.ub | default slice) }}{{ range .m }}{{ range slice .a .b }}{{ with . }}{{ $tid := .id | default "" }}{{ with index $tfl $tid }}{{ $sfl = merge $sfl (dict $tid (index . 0)) }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
+    {{- range (.lb | default slice) }}{{ range slice .a .b }}{{ with . }}{{ $tid := .id | default "" }}{{ with index $tfl $tid }}{{ $sfl = merge $sfl (dict $tid (index . 0)) }}{{ end }}{{ end }}{{ end }}{{ end }}
+    {{- $sLogo := "" }}{{ with $po.cur }}{{ $cn := .opp | default "" }}{{ with $d.preview }}{{ with .opp }}{{ if eq .name $cn }}{{ with .avatar }}{{ $af := path.Base . }}{{ if fileExists (printf "static/img/1nt/opp/%s" $af) }}{{ $sLogo = printf "img/1nt/opp/%s" $af | relURL }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
+    <div class="esea__gfxbar"><button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="esea-stakes" data-gfx-stk="{{ dict "title" (printf "1NT :: S%v stakes" $season) "season" $season "us" $d.team.id "po" $po "br" . "f" $f "k" $k "flags" $sfl "oppLogo" $sLogo | jsonify }}" data-gfx-title="1nt-s{{ $season }}-stakes" data-gfx-date="{{ now.Format "Jan 2" }}" title="stakes graphic: bracket path, odds, series wins needed, win or lose, finish, prizes (4:5)">stakesGFX</button></div>
+    {{- end }}
+    <p class="esea__k">playoffs · {{ with $po.cur }}{{ if eq (int .g) 1 }}upper{{ else if eq (int .g) 2 }}lower{{ else }}grand final{{ end }} · {{ .n }}{{ with .opp }} vs {{ . }}{{ end }}{{ else }}out{{ with $po.place }} · {{ . }}{{ end }}{{ end }}</p>
+    <ul class="esea__tiles esea-st__tiles">
+      <li><span class="esea__v">{{ printf $pc (mul 100.0 $po.top4) }}</span><span class="esea__k">Advanced (top {{ $f.promote }})</span></li>
+      <li><span class="esea__v">{{ printf $pc (mul 100.0 $po.top2) }}</span><span class="esea__k">Season Finals (top {{ $f.finals }})</span></li>
+      <li><span class="esea__v">{{ printf $pc (mul 100.0 $po.title) }}</span><span class="esea__k">win the playoffs</span></li>
+      <li><span class="esea__v">{{ with $po.sure }}{{ . }}{{ else }}{{ $po.place | default "—" }}{{ end }}</span><span class="esea__k">{{ if $po.out }}finish{{ else }}finish locked in{{ end }}</span></li>
+    </ul>
+    {{- if not $po.out }}
+    <p class="esea__k">series wins needed</p>
+    <table class="esea-box esea-st__prize esea-st__po">
+      <thead><tr><th>Target</th><th title="chance from here, every unplayed series at the model's Bo3 chance">Odds</th><th title="series wins needed without losing again in the upper bracket">Upper</th><th title="series wins needed in the lower bracket{{ with $po.cur }}{{ if eq (int .g) 1 }}, after losing this series{{ end }}{{ end }}">Lower</th></tr></thead>
+      <tbody>{{ range $po.goals }}<tr><td>{{ .k }}</td><td>{{ printf $pc (mul 100.0 .p) }}</td><td>{{ if ne .up nil }}{{ .up }}{{ else }}—{{ end }}</td><td>{{ if ne .low nil }}{{ .low }}{{ else }}—{{ end }}</td></tr>{{ end }}</tbody>
+    </table>
+    {{- with $po.ifWin }}{{ $iw := . }}{{ with $po.ifLose }}{{ $il := . }}
+    <table class="esea-box esea-st__prize esea-st__po">
+      <thead><tr><th>{{ $po.cur.n }}</th><th title="1NT's chance in this series">Chance</th><th>Advanced</th><th>Season Finals</th></tr></thead>
+      <tbody>
+        <tr><td>win</td><td>{{ printf $pc (mul 100.0 $po.pWin) }}</td><td>{{ printf $pc (mul 100.0 $iw.top4) }}</td><td>{{ printf $pc (mul 100.0 $iw.top2) }}</td></tr>
+        <tr><td>lose</td><td>{{ printf $pc (sub 100.0 (mul 100.0 $po.pWin)) }}</td><td>{{ printf $pc (mul 100.0 $il.top4) }}</td><td>{{ printf $pc (mul 100.0 $il.top2) }}</td></tr>
+      </tbody>
+    </table>
+    {{- end }}{{ end }}
+    <p class="esea__k">finish</p>
+    <div class="esea-st__hist esea-st__hist--fin" role="img" aria-label="finish odds">
+      {{- range $po.finish }}<div><span class="esea-st__bar" style="--p: {{ printf "%.1f" (mul 100.0 .p) }}"><i></i></span><b>{{ printf $pc (mul 100.0 .p) }}</b><span class="cfb__dim">{{ .place }}</span></div>{{ end }}
+    </div>
+    {{- end }}
+    {{- else }}
     <div class="esea-st__strip" role="img" aria-label="1NT is {{ if $k.tied }}tied {{ end }}{{ $k.rank }} of {{ $k.teams }}; the top {{ $f.playoffSpots }} make the playoffs">
       {{- range $i := seq $k.teams }}<i class="{{ if le $i $f.playoffSpots }}is-po{{ end }}{{ if eq $i (int $k.rank) }} is-us{{ end }}"></i>{{ end }}
     </div>
@@ -637,6 +777,7 @@
     </div>
     <p class="cfb__dim esea-st__note">E[wins] {{ .expWins }} · #{{ $f.playoffSpots }} seed modal wins: {{ .cutWins }}</p>
     {{- end }}
+    {{- end }}
     <ol class="esea-st__ladder">
       <li class="{{ if ge (int $k.w) (int $f.safeWins) }}is-done{{ end }}"><b>Keep Main</b> {{ $f.safeWins }}+ wins of {{ $f.regSeason }}; fewer -> Intermediate <span class="cfb__dim">{{ if $k.winsToSafe }}{{ $k.winsToSafe }} to go{{ else }}done ✓{{ end }}</span></li>
       <li class="{{ if $k.inPlayoffs }}is-on{{ end }}"><b>Playoffs</b> top {{ $f.playoffSpots }} overall after {{ $f.regSeason }} matches{{ with $f.groups }}{{ if gt (int .) 1 }} ({{ $f.perGroup }} per group, seeded on the overall table){{ end }}{{ end }} · Bo3 double elimination <span class="cfb__dim">{{ if $k.inPlayoffs }}inside line, current{{ else }}outside line{{ end }}</span></li>
@@ -653,7 +794,7 @@
   {{- else }}
   <p class="esea__empty-line">no standings yet.</p>
   {{- end }}
-  <div class="win__status"><span>odds: 1NT remaining matches binomial at its mean elo win chance vs the group (elo formula, 600-pt scale); cut line = #{{ with $f }}{{ .playoffSpots }}{{ else }}48{{ end }} projected wins, all other teams .500 from here · sim: scheduled matches head to head on elo, the rest at each team's mean elo chance, ties random · rules: <a href="https://support.faceit.com/hc/en-us/articles/19451574692508" rel="noopener">FACEIT move-ups</a>, <a href="https://support.faceit.com/hc/en-us/articles/29496103330076" rel="noopener">S{{ $season }} prizes</a></span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span>{{ if $po }}playoff odds: 20,000 runs of the bracket, every unplayed series at the model's Bo3 chance · rules: <a href="https://support.faceit.com/hc/en-us/articles/19451574692508" rel="noopener">FACEIT move-ups</a>, <a href="https://support.faceit.com/hc/en-us/articles/29496103330076" rel="noopener">S{{ $season }} prizes</a>{{ else }}odds: 1NT remaining matches binomial at its mean elo win chance vs the group (elo formula, 600-pt scale); cut line = #{{ with $f }}{{ .playoffSpots }}{{ else }}48{{ end }} projected wins, all other teams .500 from here · sim: scheduled matches head to head on elo, the rest at each team's mean elo chance, ties random · rules: <a href="https://support.faceit.com/hc/en-us/articles/19451574692508" rel="noopener">FACEIT move-ups</a>, <a href="https://support.faceit.com/hc/en-us/articles/29496103330076" rel="noopener">S{{ $season }} prizes</a>{{ end }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 
 {{- else if eq $part "preview" }}
@@ -668,11 +809,11 @@
   {{- if $pv }}{{ $o := $pv.opp }}
   <div class="esea-pv__body">
     <div class="esea-pv__head">
-      <div class="esea-pv__team"><b>1NT</b> {{ with $pv.talent.us }}{{ partial "esea/stars.html" (dict "t" (dict "stars" (div (math.Round (mul (float .) 2)) 2) "exact" .)) }}{{ end }}{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}<span class="cfb__dim">{{ with $pv.us.rank }}{{ if $pv.us.tied }}T-#{{ else }}#{{ end }}{{ . }} · {{ end }}{{ $pv.us.rec }} · elo {{ with $pv.us.elo }}{{ lang.FormatNumber 0 . }}{{ end }}</span></div>
+      <div class="esea-pv__team">{{ partial "esea/tflag.html" $d.team.id }}<b>1NT</b> {{ partial "esea/elo.html" (dict "elo" ($pv.us.elo5 | default $pv.us.elo)) }}{{ with site.Data.esea_world }}{{ with .now }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .tier }}">W#{{ .vrs }}</span>{{ end }}{{ end }}<span class="cfb__dim">{{ with $pv.us.rank }}{{ if $pv.us.tied }}T-#{{ else }}#{{ end }}{{ . }} · {{ end }}{{ $pv.us.rec }}</span></div>
       <div class="esea-pv__mid"><span class="esea-pv__vs">VS</span><span class="esea-rk">Bo{{ $pv.bestOf | default 1 }}{{ with $pv.stage }} · {{ lower . }}{{ end }}</span><span class="cfb__dim esea-pv__when" data-at="{{ $pv.at }}">{{ (time.In "America/New_York" (time (int (div $pv.at 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span></div>
-      <div class="esea-pv__team is-them">{{ with $o.avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<b>{{ $o.name }}</b> {{ with $pv.talent.them }}{{ partial "esea/stars.html" (dict "t" (dict "stars" (div (math.Round (mul (float .) 2)) 2) "exact" .)) }}{{ end }}{{ with site.Data.esea_world }}{{ with index .teams ($o.id | default "") }} <span class="esea-rk" title="world rank: CS2 ARK Ranking equivalent · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}<span class="cfb__dim">{{ with $o.rank }}{{ if $o.tied }}T-#{{ else }}#{{ end }}{{ . }} · {{ end }}{{ $o.rec }} · elo {{ with $o.elo }}{{ lang.FormatNumber 0 . }}{{ end }}</span></div>
+      <div class="esea-pv__team is-them">{{ with $o.avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}{{ partial "esea/tflag.html" $o.id }}<b>{{ $o.name }}</b> {{ partial "esea/elo.html" (dict "elo" ($o.elo5 | default $o.elo)) }}{{ with site.Data.esea_world }}{{ with index .teams ($o.id | default "") }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}<span class="cfb__dim">{{ with $o.rank }}{{ if $o.tied }}T-#{{ else }}#{{ end }}{{ . }} · {{ end }}{{ $o.rec }}</span></div>
     </div>
-    <div class="esea-pv__prob" title="win probability = log-odds blend: elo {{ with $pv.w }}.{{ .elo }}{{ end }}, team talent {{ with $pv.w }}.{{ .rating }}{{ end }}{{ with $pv.rwa }}, RWA 1.0 (five {{ partial "num.html" (slice "%+.1f" (float .us)) }} v {{ partial "num.html" (slice "%+.1f" (float .them)) }}){{ else }}{{ with $pv.pelo }}, ESEA player Elo 1.0 (five {{ .us }} v {{ .them }}){{ end }}{{ end }} (S59 fit; map and role terms shown, unweighted)">
+    <div class="esea-pv__prob" title="win probability = log-odds blend: FACEIT elo {{ with $pv.w }}.{{ .elo }}{{ end }}, player grade {{ with $pv.w }}.{{ .rating }}{{ end }}{{ with $pv.rwa }}, RWA 1.0 (five {{ partial "num.html" (slice "%+.1f" (float .us)) }} v {{ partial "num.html" (slice "%+.1f" (float .them)) }}){{ else }}{{ with $pv.pelo }}, ESEA player Elo 1.0 (five {{ .us }} v {{ .them }}){{ end }}{{ end }} (S59 fit; map and role terms shown, unweighted)">
       <i style="width: {{ $pv.p.win }}%"></i><span>1NT {{ $pv.p.win }}%</span><span>{{ sub 100 $pv.p.win }}% {{ $o.name }}</span>
     </div>
     {{- with $pv.series }}{{ $sc := .score }}{{ $usFav := ge (float .p) 0.5 }}
@@ -691,10 +832,10 @@
       <div title="total rounds over/under: the hook nearest a 50/50 over, from rounds that run in streaks (scripts/esea_totals_research.py); the same for every match, since the strength gap doesn't move totals"><span class="esea__k">total rounds</span><b>o/u {{ partial "num.html" (slice "%.1f" (float .line)) }}</b><span class="cfb__dim esea-pv__cov">over {{ .over }}% · OT {{ .ot }}% · exp. {{ .exp }}</span></div>
       {{- end }}
       <div><span class="esea__k">round win %</span><b>{{ partial "num.html" (slice "%.1f" (mul (float .q) 100)) }}%</b></div>
-      <div><span class="esea__k">team talent (★)</span><b>{{ with $pv.talent }}{{ with .us }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }} v {{ with .them }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}{{ end }}</b></div>
+      <div><span class="esea__k">FACEIT elo</span><b>{{ partial "esea/elo.html" (dict "elo" ($pv.us.elo5 | default $pv.us.elo)) }} v {{ partial "esea/elo.html" (dict "elo" ($o.elo5 | default $o.elo)) }}</b></div>
     </div>
     {{- end }}
-    <p class="esea-pv__sub cfb__dim">{{ $w := $pv.w | default (dict "elo" 25 "map" 25 "rating" 35 "matchup" 15) }}blend in log-odds: elo {{ $pv.p.elo }}% ({{ $w.elo }}%) · expected map {{ $pv.p.map }}% ({{ $w.map }}%){{ with $pv.p.rating }} · team talent {{ . }}% ({{ $w.rating }}%){{ end }}{{ with $pv.p.rwa }} · RWA {{ . }}% (100%){{ end }}{{ with $pv.p.pelo }} · ESEA player Elo {{ . }}%{{ if not $pv.p.rwa }} (100%){{ end }}{{ end }}{{ with $pv.p.matchup }} · role matchups {{ . }}% ({{ $w.matchup }}%){{ end }} · {{ $o.name }} all-time {{ with $o.winRate }}{{ . }}%{{ end }} over {{ $o.matches }} team matches{{ with $o.results }} · S{{ $season }}: {{ range $i, $r := . }}{{ if $i }}, {{ end }}{{ $r.result }} {{ index $r.score 0 }}–{{ index $r.score 1 }} vs {{ $r.opp }}{{ with $r.map }} ({{ . }}){{ end }}{{ end }}{{ end }}</p>
+    <p class="esea-pv__sub cfb__dim">{{ $w := $pv.w | default (dict "elo" 25 "map" 25 "rating" 35 "matchup" 15) }}blend in log-odds: FACEIT elo {{ $pv.p.elo }}% ({{ $w.elo }}%) · expected map {{ $pv.p.map }}% ({{ $w.map }}%){{ with $pv.p.rating }} · player grade {{ . }}% ({{ $w.rating }}%){{ end }}{{ with $pv.p.rwa }} · RWA {{ . }}% (100%){{ end }}{{ with $pv.p.pelo }} · ESEA player Elo {{ . }}%{{ if not $pv.p.rwa }} (100%){{ end }}{{ end }}{{ with $pv.p.matchup }} · role matchups {{ . }}% ({{ $w.matchup }}%){{ end }} · {{ $o.name }} all-time {{ with $o.winRate }}{{ . }}%{{ end }} over {{ $o.matches }} team matches{{ with $o.results }} · S{{ $season }}: {{ range $i, $r := . }}{{ if $i }}, {{ end }}{{ $r.result }} {{ index $r.score 0 }}–{{ index $r.score 1 }} vs {{ $r.opp }}{{ with $r.map }} ({{ . }}){{ end }}{{ end }}{{ end }}</p>
     {{- $v1 := index $pv.vetoes 0 }}{{ $v2 := index $pv.vetoes 1 }}
     {{- with $pv.matchups }}<p class="esea-pv__lineup"><span class="esea__k">1NT lineup</span> {{ range $i, $m := . }}{{ with $m.us }}{{ if $i }} · {{ end }}{{ .name }}{{ if .sub }} <svg class="esea-sub" viewBox="0 0 11 11" role="img" aria-label="sub"><title>sub</title><use href="#px-sub"/></svg>{{ end }}{{ end }}{{ end }}{{ with $pv.lineupNote }} <span class="esea-pv__sub-in"><svg class="esea-sub" viewBox="0 0 11 11" aria-hidden="true"><use href="#px-sub"/></svg> {{ . }}</span>{{ end }}</p>{{ end }}
     {{- with $pv.plan }}
@@ -803,7 +944,7 @@
       <summary class="esea-pv__call">{{ with $pv.series }}{{ $o0 := index .orders 0 }}<b>Bo3 veto call:</b> {{ range $o0.seq }}{{ if eq .by "us" }}{{ .act }} <b>{{ .map }}</b> · {{ end }}{{ end }}decider <span class="esea-map" data-map="{{ $o0.decider }}">{{ $o0.decider }}</span> <span class="cfb__dim esea-pv__more-hint">· map edges, both ban orders</span></summary>{{ else }}{{ $ourB := slice }}{{ range $v1.bans }}{{ if eq .by "us" }}{{ $ourB = $ourB | append .map }}{{ end }}{{ end }}<b>Bo{{ $pv.bestOf | default 1 }} veto call:</b> ban <b>{{ delimit $ourB ", " }}</b> · expect <span class="esea-map" data-map="{{ $v1.decider }}">{{ $v1.decider }}</span>{{ if ne $v1.decider $v2.decider }} (or <span class="esea-map" data-map="{{ $v2.decider }}">{{ $v2.decider }}</span> if {{ $o.name }} bans first){{ end }} <span class="cfb__dim esea-pv__more-hint">· map edges, both ban orders</span></summary>{{ end }}
     <div class="wintable__scroll">
     <table class="esea-box esea-pv__maps">
-      <thead><tr><th>Map</th><th title="1NT five: mean lifetime FACEIT win rate on the map (player-maps)">1NT</th><th title="{{ $o.name }} five: mean lifetime FACEIT win rate on the map (player-maps)">{{ $o.name }}</th><th title="map win chance minus the match win chance, points">Edge</th><th title="match win chance moved by each five's map deviation vs their own lifetime win rate">1NT win</th><th>Veto</th></tr></thead>
+      <thead><tr><th>Map</th><th title="1NT five: mean league win rate on the map (player-maps, league only)">1NT</th><th title="{{ $o.name }} five: mean league win rate on the map (player-maps, league only)">{{ $o.name }}</th><th title="map win chance minus the match win chance, points">Edge</th><th title="match win chance moved by each five's map deviation vs their own league win rate">1NT win</th><th>Veto</th></tr></thead>
       <tbody>
       {{- range $pv.maps }}{{ $m := .map }}
       {{- $tag := "" }}{{ range $v1.bans }}{{ if eq .map $m }}{{ $tag = cond (eq .by "us") (cond .fixed "1NT ban (standing)" "1NT ban") (printf "%s ban" $o.name) }}{{ end }}{{ end }}{{ if eq $m $v1.decider }}{{ $tag = "decider" }}{{ end }}
@@ -839,15 +980,16 @@
     {{- end }}
     </details>
     {{- with $pv.matchups }}
-    <p class="esea__k">matchups · talent (stars) · edge</p>
+    <p class="esea__k">matchups · FACEIT elo · edge</p>
     <div class="wintable__scroll">
     <table class="esea-box esea-pv__mu">
-      <thead><tr><th>Role</th><th>1NT</th><th>Talent</th><th>{{ $o.name }}</th><th>Talent</th><th title="star difference">Edge</th><th title="the role's plus stat: AWP+, Entry+, Util+ or Clutch+ (100 = average)">Role stat</th></tr></thead>
+      <thead><tr><th>Role</th><th>1NT</th><th title="FACEIT elo">FACEIT</th><th>{{ $o.name }}</th><th title="FACEIT elo">FACEIT</th><th title="FACEIT elo, 1NT minus opponent">Edge</th><th title="the role's plus stat: AWP+, Entry+, Util+ or Clutch+ (100 = average)">Role stat</th><th title="each player's own job against the players who do it (AWP+ among AWPers, Entry+ among entries, Util+ among supports, Clutch+ among lurkers, Duel+ among riflers), 100 = the average one; rolling sample, the caster tab shows it on official maps">Role+</th></tr></thead>
       <tbody>{{ range . }}<tr><td class="cfb__dim">{{ with .us }}{{ .role }}{{ end }}</td>
-        <td>{{ with .us }}{{ with .country }}{{ partial "px/flag.html" (lower .) }}{{ end }}{{ .name }}{{ if .sub }} <svg class="esea-sub" viewBox="0 0 11 11" role="img" aria-label="sub"><title>sub</title><use href="#px-sub"/></svg>{{ end }}{{ end }}</td><td>{{ with .us }}{{ if .stars }}{{ partial "esea/stars.html" (dict "t" (dict "stars" .stars "exact" .exact)) }}{{ end }}{{ end }}</td>
-        <td>{{ with .them }}{{ with .country }}{{ partial "px/flag.html" (lower .) }}{{ end }}{{ .name }} <span class="cfb__dim">{{ .role }}</span>{{ end }}</td><td>{{ with .them }}{{ if .stars }}{{ partial "esea/stars.html" (dict "t" (dict "stars" .stars "exact" .exact)) }}{{ end }}{{ end }}</td>
-        <td>{{ with .edge }}<span class="{{ if ge (float .) 0 }}cfb__up{{ else }}cfb__down{{ end }}">{{ if gt (float .) 0 }}+{{ end }}{{ partial "num.html" (slice "%.2f" (float .)) }}</span>{{ end }}</td>
-        <td>{{ with .stat }}<span class="cfb__dim">{{ . }}</span>{{ end }}{{ with .statUs }}{{ . }}{{ else }}—{{ end }} v {{ with .statThem }}{{ . }}{{ else }}—{{ end }}{{ with .statEdge }} <span class="{{ if ge (int .) 0 }}cfb__up{{ else }}cfb__down{{ end }}">({{ if gt (int .) 0 }}+{{ end }}{{ . }})</span>{{ end }}</td></tr>{{ end }}</tbody>
+        <td>{{ with .us }}{{ with .country }}{{ partial "px/flag.html" (lower .) }}{{ end }}{{ .name }}{{ if .sub }} <svg class="esea-sub" viewBox="0 0 11 11" role="img" aria-label="sub"><title>sub</title><use href="#px-sub"/></svg>{{ end }}{{ end }}</td><td>{{ with .us }}{{ partial "esea/elo.html" (dict "elo" .elo) }}{{ end }}</td>
+        <td>{{ with .them }}{{ with .country }}{{ partial "px/flag.html" (lower .) }}{{ end }}{{ .name }} <span class="cfb__dim">{{ .role }}</span>{{ end }}</td><td>{{ with .them }}{{ partial "esea/elo.html" (dict "elo" .elo) }}{{ end }}</td>
+        <td>{{ with .eloEdge }}<span class="{{ if ge (int .) 0 }}cfb__up{{ else }}cfb__down{{ end }}">{{ if gt (int .) 0 }}+{{ end }}{{ . }}</span>{{ end }}</td>
+        <td>{{ with .stat }}<span class="cfb__dim">{{ . }}</span>{{ end }}{{ with .statUs }}{{ . }}{{ else }}—{{ end }} v {{ with .statThem }}{{ . }}{{ else }}—{{ end }}{{ with .statEdge }} <span class="{{ if ge (int .) 0 }}cfb__up{{ else }}cfb__down{{ end }}">({{ if gt (int .) 0 }}+{{ end }}{{ . }})</span>{{ end }}</td>
+        <td>{{ with .us }}{{ with .rolePlus }}{{ . }}{{ else }}—{{ end }}{{ end }} v {{ with .them }}{{ with .rolePlus }}{{ . }}{{ else }}—{{ end }}{{ end }}</td></tr>{{ end }}</tbody>
     </table>
     </div>
     {{- end }}
@@ -855,11 +997,11 @@
     <p class="esea__k">{{ $o.name }} roster{{ if $o.watch }} · S{{ $season }} ARK Rating{{ end }}</p>
     <div class="wintable__scroll">
     <table class="esea-box esea-pv__ro">
-      <thead><tr><th>Player</th><th title="talent, 1-5 stars (rolling)">Talent</th><th title="role: last 60 FACEIT maps, 90 days">Role</th><th>Lvl</th><th>Elo</th><th>Rating</th><th title="kills per death">K/D</th><th title="average damage a round">ADR</th><th>Maps</th></tr></thead>
+      <thead><tr><th>Player</th><th title="role, from official maps in the last 90 days">Role</th><th title="his own job against the players who do it, 100 = the average one">Role+</th><th>Lvl</th><th title="FACEIT elo">FACEIT</th><th>Rating</th><th title="kills per death">K/D</th><th title="average damage a round">ADR</th><th>Maps</th></tr></thead>
       <tbody>
       {{- $w := dict }}{{ range $o.watch }}{{ $w = merge $w (dict (lower .name) .) }}{{ end }}
       {{- range sort $o.roster "elo" "desc" }}{{ $x := index $w (lower .nickname) }}
-      <tr><td>{{ with .country }}{{ partial "px/flag.html" (lower .) }}{{ end }}{{ .nickname }}</td><td>{{ with .talent }}{{ partial "esea/stars.html" (dict "t" .) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td><td>{{ with .role }}<span class="esea-role" data-role="{{ index (split . " ") 0 }}">{{ . }}</span>{{ else }}<span class="cfb__dim">—</span>{{ end }}</td><td>{{ .level }}</td><td>{{ with .elo }}{{ lang.FormatNumber 0 . }}{{ end }}</td>
+      <tr><td>{{ with .country }}{{ partial "px/flag.html" (lower .) }}{{ end }}{{ .nickname }}</td><td>{{ with .role }}<span class="esea-role" data-role="{{ index (split . " ") 0 }}">{{ . }}</span>{{ else }}<span class="cfb__dim">—</span>{{ end }}</td><td>{{ with .rolePlus }}{{ . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td><td>{{ .level }}</td><td>{{ with .elo }}{{ lang.FormatNumber 0 . }}{{ end }}</td>
         <td class="esea-rt" data-r="{{ with $x }}{{ if ge (float (.rating | default 0)) 1.1 }}hi{{ else if lt (float (.rating | default 0)) 0.9 }}lo{{ end }}{{ end }}"><b>{{ with $x }}{{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ end }}{{ else }}—{{ end }}</b></td>
         <td>{{ with $x }}{{ .kd }}{{ end }}</td><td>{{ with $x }}{{ .adr }}{{ end }}</td><td>{{ with $x }}{{ .maps }}{{ end }}</td></tr>
       {{- end }}
@@ -891,22 +1033,23 @@
       {{- $rw := slice }}{{ range $b.rewards }}{{ $rw = $rw | append (dict "s" .s "top" .top "p" (index $b.odds (printf "top%v" .top))) }}{{ end }}
       {{- $stk = dict "slot" .from "win" (dict "n" .n "opp" .opp.name "tbd" .opp.tbd) "lose" $lose "rewards" $rw }}
     {{- end }}{{ end }}{{ end }}
+    {{- $tfl := site.Data.esea.tflags | default dict }}{{ $uF := "" }}{{ with index $tfl ($d.team.id | default "") }}{{ $uF = index . 0 }}{{ end }}{{ $oF := "" }}{{ with index $tfl ($o.id | default "") }}{{ $oF = index . 0 }}{{ end }}
     {{- $gd := dict "opp" $o.name "when" (printf "%s ET" ((time.In "America/New_York" (time (int (div $pv.at 1000)))).Format "Mon Jan 2 · 3:04 PM")) "event" (printf "ESEA S%v · Main · Bo%v" $season ($pv.bestOf | default 1)) "bo" (printf "Bo%v" ($pv.bestOf | default 1))
         "win" $pv.p.win "line" $ln "score" (cond (ge (float $pv.spread.line) 0) (printf "1NT %s" $pv.spread.score) (printf "%s %s" $o.name $pv.spread.score))
-        "us" (dict "name" "1NT" "logo" ("img/1nt/1nt-logo.webp" | relURL) "rank" $uW  "rec" $pv.us.rec "talent" $pv.talent.us "tier" $uT "std" (cond (gt (int ($pv.us.rank | default 0)) 0) (printf "%s%v" (cond $pv.us.tied "T-#" "#") $pv.us.rank) "") "world" $uW)
-        "them" (dict "name" $o.name "logo" $oLogo "rank" $oW  "rec" $o.rec "talent" $pv.talent.them "tier" $oT "std" (cond (gt (int ($o.rank | default 0)) 0) (printf "%s%v" (cond $o.tied "T-#" "#") $o.rank) "") "world" $oW)
+        "us" (dict "name" "1NT" "logo" ("img/1nt/1nt-logo.webp" | relURL) "rank" $uW  "rec" $pv.us.rec "elo" ($pv.us.elo5 | default $pv.us.elo) "tier" $uT "std" (cond (gt (int ($pv.us.rank | default 0)) 0) (printf "%s%v" (cond $pv.us.tied "T-#" "#") $pv.us.rank) "") "world" $uW "flag" $uF)
+        "them" (dict "name" $o.name "logo" $oLogo "rank" $oW  "rec" $o.rec "elo" ($o.elo5 | default $o.elo) "tier" $oT "std" (cond (gt (int ($o.rank | default 0)) 0) (printf "%s%v" (cond $o.tied "T-#" "#") $o.rank) "") "world" $oW "flag" $oF)
         "series" $ser "stakes" $stk "pool" $pv.pool "oppMaps" ($pv.oppMaps | default slice) "bon" ($pv.bestOf | default 1) "sides" $sides
-        "five" $five "theirFive" $tf "lineupNote" ($pv.lineupNote | default "") "watch" $watch "vetoes" $pv.vetoes "maps" $pv.maps "matchups" $pv.matchups "plan" $pv.plan "talentUs" $pv.talent.us "talentThem" $pv.talent.them }}
+        "five" $five "theirFive" $tf "lineupNote" ($pv.lineupNote | default "") "watch" $watch "casters" (site.Data.cs.casters | default slice) "vetoes" $pv.vetoes "maps" $pv.maps "matchups" $pv.matchups "plan" $pv.plan }}
     <p class="esea-pv__gfx">
       <button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="esea-fan" data-gfx-pv="{{ $gd | jsonify }}" data-gfx-title="1nt-vs-{{ $o.name }}-fan" data-gfx-date="ESEA S{{ $season }}" title="fan graphic: teams, odds, lineups, streams (4:5)">fanGFX</button>
-      <button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="esea-team" data-gfx-pv="{{ $gd | jsonify }}" data-gfx-title="1nt-vs-{{ $o.name }}-team" data-gfx-date="ESEA S{{ $season }}" title="pick/ban tree and knife side (4:5)">teamGFX</button>
+      <button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="cs2-team" data-gfx-tk="1nt" data-gfx-date="{{ lower (now.Format "Jan 2, 2006") }}" title="team card: trophy case, finishes, roster, results, upcoming (4:5)">teamGFX</button>
     </p>
     {{- with $pv.url }}<p class="esea-m__link"><a href="{{ . }}" rel="noopener">match room on FACEIT ↗</a></p>{{ end }}
   </div>
   {{- else }}
   <p class="esea__empty-line">no match scheduled.</p>
   {{- end }}
-  <div class="win__status"><span>map edge = each five's lifetime FACEIT map win rate vs their own overall rate (log-odds, shrunk by n/(n+{{ with $pv }}{{ .mapK | default 50 }}{{ else }}50{{ end }})), x{{ with $pv }}{{ .mapCoef | default 1.18 }}{{ else }}1.18{{ end }} on the match win chance; fit on ESEA S53-S59 league maps · regular season Bo1: six bans, last map played · veto = minimax on the edge{{ with $pv }}{{ with .fixedBans }}; standing bans {{ delimit . " + " }}{{ end }}{{ end }} · teamGFX tree: opp HABIT bans maps it played least in 90 days (decider log loss −1.61 vs −1.95 uniform, ESEA S58-S59 held out), EDGE = minimax; knife = pro T-first map win %, shrunk to the all-map rate</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span>map edge = each five's league map win rate vs their own league rate (league maps only, log-odds, shrunk by n/(n+{{ with $pv }}{{ .mapK | default 50 }}{{ else }}50{{ end }})), x{{ with $pv }}{{ .mapCoef | default 0.105 }}{{ else }}0.105{{ end }} on the match win chance; fit on ESEA S58-S59 league maps · regular season Bo1: six bans, last map played · veto = minimax on the edge{{ with $pv }}{{ with .fixedBans }}; standing bans {{ delimit . " + " }}{{ end }}{{ end }} · teamGFX tree: opp HABIT bans maps it played least in 90 days (decider log loss −1.61 vs −1.95 uniform, ESEA S58-S59 held out), EDGE = minimax; knife = pro T-first map win %, shrunk to the all-map rate</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 
 {{- else if eq $part "alltime" }}
@@ -956,33 +1099,29 @@
 </div>
 
 {{- else if eq $part "form" }}
-{{- /* players_rolling.exe: every 1NT player's last 100 FACEIT maps (90 days) split by kind, with tabs:
-       All Games, Official (league, cups, qualifiers), PUGs, Scrims (queue/hub with five of 1NT).
-       data/esea.json profile.roster[].rolling; ARK on the league baseline. */ -}}
+{{- /* players_rolling.exe: every 1NT player's official maps of the last 90 days (league, cups, qualifiers under a team
+       name; no pugs, no scrims: Noah, Nov 30). data/esea.json profile.roster[].rolling.official; ARK on the league baseline. */ -}}
 {{- $ro := slice }}{{ with $d }}{{ with .profile }}{{ $ro = .roster }}{{ end }}{{ end }}
-{{- $tabs := slice (slice "All Games" "all") (slice "Official" "official") (slice "PUGs" "pug") (slice "Scrims" "scrim") }}
+{{- $tabs := slice (slice "Official" "official") }}
 <div class="win esea-fm{{ with .Get "class" }} {{ . }}{{ end }}">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>players_rolling.exe<span class="win__cursor" aria-hidden="true">_</span></span>
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
   </div>
-  <div class="wintabs esea-fm__tabs" data-wintabs>
-    <div class="wintabs__strip" role="tablist" aria-label="match type">
-      {{- range $i, $t := $tabs }}<button type="button" class="wintabs__tab{{ if eq $i 0 }} is-active{{ end }}" role="tab" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-wintab="{{ index $t 0 }}">{{ index $t 0 }}</button>{{ end }}
-    </div>
-    <div class="wintabs__panels">
+  <div class="esea-fm__tabs">
+    <div class="esea-fm__one">
       {{- range $t := $tabs }}{{ $k := index $t 1 }}
-      <div data-tab="{{ index $t 0 }}">
+      <div>
         {{- $rows := slice }}{{ range $ro }}{{ with .rolling }}{{ with index . $k }}{{ $rows = $rows | append . }}{{ end }}{{ end }}{{ end }}
         <div class="wintable__scroll">
         <table class="cfb__table esea-season esea-fm__tbl">
-          <thead><tr><th>Player</th><th title="talent, rolling">Talent</th><th>Maps</th><th title="RWA career: round win % added per round, career ESEA league maps, opponent- and division-adjusted; 0 = average Main player">RWA</th><th title="ARK Rating over these maps">ARK</th><th title="kills per death">K/D</th><th title="kills a round">KPR</th><th title="average damage a round">ADR</th><th title="opening duels: success (shrunk) and net round value; 100 = average, 10 = one SD">Entry+</th><th title="fights after the opening one: share won (shrunk) and kills per round">Duel+</th><th title="multi-kill rounds per round, weighted by size">Multi+</th><th title="1v1/1v2 conversion (shrunk) and clutch value per round">Clutch+</th><th title="utility damage, enemies flashed per flash, flashes per round">Util+</th><th title="AWP impact: sniper kills per round and sniper share, vs everyone">AWP+</th><th title="deaths per round, inverted">Surv+</th></tr></thead>
+          <thead><tr><th>Player</th><th title="FACEIT elo">FACEIT</th><th>Maps</th><th title="ARK Rating over these maps">ARK</th><th title="RWA career: round win % added per round, career ESEA league maps, opponent- and division-adjusted; 0 = average Main player">RWA</th><th title="kills per death">K/D</th><th title="kills a round">KPR</th><th title="average damage a round">ADR</th><th title="opening duels: net round value, share won (shrunk), and opening kills a round, shrunk by 150 rounds; 100 = the average Main player, 10 = one SD">Entry+</th><th title="fights after the opening one: share won (shrunk by 80) and kills a round">Duel+</th><th title="multi-kill rounds a round weighted by size, and kills a round, shrunk by 150 rounds">Multi+</th><th title="kills in clutch situations a round">Clutch+</th><th title="utility damage and enemies flashed a round, flash and utility successes a round, shrunk by 150 rounds">Util+</th><th title="sniper kills a round and sniper share of his kills, against everyone">AWP+</th><th title="deaths a round against the rounds his team lost, inverted, shrunk by 150 rounds">Surv+</th></tr></thead>
           <tbody>
-          {{- $rwp := dict }}{{ with site.Data.esea_rwa }}{{ $rwp = .p }}{{ end }}{{ $ros := slice }}{{ range $ro }}{{ $v := -99.0 }}{{ with index $rwp .id }}{{ $v = float (index . 0) }}{{ end }}{{ $ros = $ros | append (merge . (dict "rwaS" $v)) }}{{ end }}
-          {{- range $r := sort $ros "rwaS" "desc" }}{{ with $r.rolling }}{{ with index . $k }}{{ $x := . }}
-          <tr{{ if eq $r.nickname $me }} class="is-me"{{ end }}><td>{{ with $r.country }}{{ partial "px/flag.html" (lower .) }}{{ end }}{{ $r.nickname }}</td><td>{{ partial "esea/stars.html" (dict "t" $r.talent) }}</td><td class="cfb__num">{{ $x.maps }}</td>
-            <td class="cfb__num esea-rt" data-v="{{ if gt $r.rwaS -98.0 }}{{ $r.rwaS }}{{ end }}" data-r="{{ if ge $r.rwaS 2.0 }}hi{{ else if and (lt $r.rwaS -2.0) (gt $r.rwaS -98.0) }}lo{{ end }}"><b>{{ if gt $r.rwaS -98.0 }}{{ partial "num.html" (slice "%+.1f" $r.rwaS) }}{{ else }}—{{ end }}</b></td>
-            <td class="cfb__num">{{ with $x.ark }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ end }}</td>
+          {{- $rwp := dict }}{{ with site.Data.esea_rwa }}{{ $rwp = .p }}{{ end }}{{ $ros := slice }}{{ range $ro }}{{ $v := -99.0 }}{{ with index $rwp .id }}{{ $v = float (index . 0) }}{{ end }}{{ $av := -99.0 }}{{ with .rolling }}{{ with index . $k }}{{ with .ark }}{{ $av = float . }}{{ end }}{{ end }}{{ end }}{{ $ros = $ros | append (merge . (dict "rwaS" $v "arkS" $av)) }}{{ end }}
+          {{- range $r := sort $ros "arkS" "desc" }}{{ with $r.rolling }}{{ with index . $k }}{{ $x := . }}
+          <tr{{ if eq $r.nickname $me }} class="is-me"{{ end }}><td>{{ with $r.country }}{{ partial "px/flag.html" (lower .) }}{{ end }}{{ $r.nickname }}</td><td class="cfb__num" data-v="{{ $r.elo }}">{{ partial "esea/elo.html" (dict "elo" $r.elo) }}</td><td class="cfb__num">{{ $x.maps }}</td>
+            <td class="cfb__num esea-rt" data-r="{{ with $x.ark }}{{ if ge (float .) 1.15 }}hi{{ else if lt (float .) 0.85 }}lo{{ end }}{{ end }}"><b>{{ with $x.ark }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ end }}</b></td>
+            <td class="cfb__num" data-v="{{ if gt $r.rwaS -98.0 }}{{ $r.rwaS }}{{ end }}">{{ if gt $r.rwaS -98.0 }}{{ partial "num.html" (slice "%+.1f" $r.rwaS) }}{{ else }}—{{ end }}</td>
             <td class="cfb__num">{{ $x.kd }}</td><td class="cfb__num">{{ $x.kpr }}</td><td class="cfb__num">{{ $x.adr }}</td>
             {{- range $k := slice "entryPlus" "duelPlus" "multiPlus" "clutchPlus" "utilPlus" "awpPlus" "survPlus" }}{{ $v := index $x $k }}<td class="cfb__num esea-plus" data-v="{{ $v }}"{{ if and (eq $k "entryPlus") $x.entryPct }} title="{{ $x.entryPct }}% of opening duels won · {{ if gt (int $x.entryPM) 0 }}+{{ end }}{{ $x.entryPM }}"{{ end }}>{{ with $v }}<span class="{{ if ge (int .) 110 }}cfb__up{{ else if lt (int .) 90 }}cfb__down{{ end }}">{{ . }}</span>{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}
             </tr>
@@ -994,7 +1133,7 @@
       {{- end }}
     </div>
   </div>
-  <div class="win__status"><span>last 100 FACEIT maps in 90 days per player · official = league, cups, qualifiers · scrims = queue/hub with five of 1NT · plus stats: 100 = average, 10 = one SD</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span>official maps, last 90 days (league, cups, qualifiers) · plus stats against Main, 100 = average, 10 = one SD</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 
 {{- else if eq $part "model" }}
@@ -1021,7 +1160,7 @@
 </div>
 
 {{- else if eq $part "lineups" }}
-{{- /* lineups.exe: maps by which 1NT players shared a side (official and scrims, last 90 days):
+{{- /* lineups.exe: official maps by which 1NT players shared a side (last 90 days; no scrims, Noah Nov 30):
        five-man groups and the best pairs (data/esea.json combos) */ -}}
 {{- $cb := $d.combos }}
 <div class="win esea-lc{{ with .Get "class" }} {{ . }}{{ end }}">
@@ -1030,13 +1169,10 @@
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
   </div>
   {{- if $cb }}
-  <div class="wintabs esea-fm__tabs" data-wintabs>
-    <div class="wintabs__strip" role="tablist" aria-label="match type">
-      <button type="button" class="wintabs__tab is-active" role="tab" aria-selected="true" data-wintab="Official lineups">Official</button><button type="button" class="wintabs__tab" role="tab" aria-selected="false" data-wintab="Scrim lineups">Scrims</button>
-    </div>
-    <div class="wintabs__panels">
-      {{- range $t := slice (slice "Official lineups" $cb.official) (slice "Scrim lineups" $cb.scrim) }}{{ $g := index $t 1 }}
-      <div data-tab="{{ index $t 0 }}">
+  <div class="esea-fm__tabs">
+    <div class="esea-fm__one">
+      {{- range $t := slice (slice "Official lineups" $cb.official) }}{{ $g := index $t 1 }}
+      <div>
         <p class="esea__k esea-lc__h">five-man groups</p>
         <div class="wintable__scroll"><table class="esea-box">
           <thead><tr><th>Lineup</th><th>Maps</th><th>W–L</th><th>Win %</th><th>Rounds ±</th></tr></thead>
@@ -1052,7 +1188,7 @@
     </div>
   </div>
   {{- else }}<p class="esea__empty-line">no lineup data.</p>{{ end }}
-  <div class="win__status"><span>maps, last 90 days, 4+ 1NT members on one side · fives: 1+ official, 2+ scrim maps · pairs: 4+ official, 8+ scrim maps</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span>official maps, last 90 days, 4+ 1NT members on one side · pairs: 4+ maps</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 
 {{- else if eq $part "bracket" }}
@@ -1065,7 +1201,8 @@
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
   </div>
   {{- with .gfx }}{{ $tp := "" }}{{ with $b.odds }}{{ $tp = .title }}{{ end }}
-  <div class="esea__gfxbar"><button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="esea-bracket" data-gfx-br="{{ merge . (dict "title" (printf "1NT :: S%v Main playoffs" $season) "title_p" $tp "rewards" $b.rewards) | jsonify }}" data-gfx-title="1nt-s{{ $season }}-bracket" data-gfx-date="{{ now.Format "Jan 2" }}" title="bracket graphic: 1NT's upper corner, lower path, rewards (16:9)">GFX</button></div>
+  {{- $bfl := dict }}{{ $tfl := $d.tflags | default dict }}{{ range $b.groups }}{{ range .rounds }}{{ range .m }}{{ range slice .a .b }}{{ with . }}{{ $tid := .id | default "" }}{{ with index $tfl $tid }}{{ $bfl = merge $bfl (dict $tid (index . 0)) }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
+  <div class="esea__gfxbar"><button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="esea-bracket" data-gfx-br="{{ merge . (dict "title" (printf "1NT :: S%v Main playoffs" $season) "title_p" $tp "rewards" $b.rewards "flags" $bfl) | jsonify }}" data-gfx-title="1nt-s{{ $season }}-bracket" data-gfx-date="{{ now.Format "Jan 2" }}" title="bracket graphic: 1NT's upper corner, lower path, rewards (16:9)">GFX</button></div>
   {{- end }}
   {{- range .groups }}{{ $g := . }}
   <p class="esea-br__h">{{ .label }}</p>
@@ -1081,7 +1218,7 @@
         {{- range $k, $t := slice .a .b }}{{ $n := add $k 1 }}{{ $won := or (eq $m.w $n) (and $m.bye (ne $t.name "BYE")) }}
         <a class="esea-br__t{{ if $won }} is-w{{ else if or $m.w $m.bye }} is-l{{ end }}{{ if or $t.tbd (eq $t.name "BYE") }} is-tbd{{ end }}{{ if eq $t.id "a6e9c61b-de50-47d4-9fc8-3f03a13c4d4a" }} is-1nt{{ end }}"{{ with $m.url }} href="{{ . }}" rel="noopener"{{ end }}>
           <span class="esea-br__sd">{{ with $t.seed }}{{ . }}{{ end }}</span>
-          <span class="esea-br__n">{{ if eq $t.name "BYE" }}bye{{ else }}{{ $t.name }}{{ end }}</span>{{ with $t.id }}{{ with index $wt . }}<span class="esea-br__wr" title="world rank: CS2 ARK Ranking equivalent">W#{{ .w }}</span>{{ end }}{{ end }}
+          <span class="esea-br__n">{{ partial "esea/tflag.html" $t.id }}{{ if eq $t.name "BYE" }}bye{{ else }}{{ $t.name }}{{ end }}</span>{{ with $t.id }}{{ with index $wt . }}<span class="esea-br__wr" title="world rank: one ladder of ARK-rated teams and active ESEA fives">W#{{ .w }}</span>{{ end }}{{ end }}
           <b class="esea-br__v">{{ if $m.bye }}{{ if $won }}✓{{ end }}{{ else if $m.s }}{{ index $m.s $k }}{{ else if $m.p }}{{ $q := cond (eq $k 0) (float $m.p) (sub 1.0 (float $m.p)) }}{{ partial "num.html" (slice "%.0f" (mul $q 100)) }}%{{ end }}</b>
         </a>
         {{- end }}{{ with .rw }}
@@ -1101,7 +1238,7 @@
 {{- end }}
 
 {{- else if eq $part "world" }}
-{{- /* 1NT worldwide: the CS2 ARK Ranking spot its five would hold, NA ESEA rank, tier, weekly (data/esea_world.json, scripts/esea_world.py) */ -}}
+{{- /* 1NT worldwide: its five on one ladder of ARK-rated teams and ESEA fives, NA ESEA rank, tier, weekly (data/esea_world.json, scripts/esea_world.py) */ -}}
 {{- with site.Data.esea_world }}{{ $w := . }}{{ with .now }}{{ $now := . }}
 <div class="win lzf esea-wr{{ with $.Get "class" }} {{ . }}{{ end }}">
   <div class="win__title">
@@ -1110,54 +1247,38 @@
   </div>
   <div class="lzf__body">
     <ul class="esea__tiles lzf__tiles">
-      <li><span class="esea__v">#{{ $now.vrs }}</span><span class="esea__k" title="the CS2 ARK Ranking spot 1NT's five would hold, of {{ $now.of }} ARK-rated teams">world</span></li>
+      <li><span class="esea__v">#{{ $now.vrs }}</span><span class="esea__k" title="1NT's five among {{ $now.of }} teams: {{ $now.pool }} ARK-rated and {{ $now.esea }} active ESEA fives">world</span></li>
       <li><span class="esea__v"><span class="cs__t cs__t--{{ $now.tier }}">T{{ $now.tier }}</span></span><span class="esea__k" title="Tier 5 = ESEA Advanced level, Tier 6 = ESEA Main level (region medians on the pro scale)">tier</span></li>
-      <li><span class="esea__v">#{{ $now.na }}</span><span class="esea__k" title="among {{ $now.naOf }} NA ESEA teams this season (Advanced, Main, Intermediate)">NA ESEA</span></li>
+      {{- with $now.nar }}<li><span class="esea__v">#{{ . }}</span><span class="esea__k" title="1NT's five among {{ $now.narOf }} North American teams: {{ $now.naPro }} ARK-rated and the active NA ESEA fives">North America</span></li>{{ end }}
+      <li><span class="esea__v">#{{ $now.na }}</span><span class="esea__k" title="among {{ $now.naOf }} active NA ESEA fives (Advanced, Main, Intermediate)">NA ESEA</span></li>
       <li><span class="esea__v">{{ partial "num.html" (slice "%+.0f" (float $now.s)) }}</span><span class="esea__k" title="the five's mean player Elo plus Valve's Americas offset, pro scale">rating</span></li>
     </ul>
-    {{- with $w.weekly }}{{ $pts := . }}{{ $n := len . }}
-    {{- if gt $n 1 }}{{ $lo := (index . 0).vrs }}{{ $hi := $lo }}{{ range . }}{{ if lt .vrs $lo }}{{ $lo = .vrs }}{{ end }}{{ if gt .vrs $hi }}{{ $hi = .vrs }}{{ end }}{{ end }}
-    {{- $span := math.Max (float (sub $hi $lo)) 50.0 }}{{ $W := 400 }}{{ $H := 80.0 }}{{ $sw := div (float $W) (sub $n 1) }}
-    <div class="lzf__tr esea-wr__tr">
-      <p class="lzf__trh"><span class="esea__k">world rank, weekly</span> <b>#{{ (index . (sub $n 1)).vrs }}</b>{{ $dl := sub (index . 0).vrs (index . (sub $n 1)).vrs }} <span class="{{ if ge $dl 0 }}cfb__up{{ else }}cfb__down{{ end }}">{{ if gt $dl 0 }}+{{ end }}{{ $dl }}</span></p>
-      <svg class="lzf__trc esea-wr__c" viewBox="0 0 {{ $W }} {{ $H }}" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="1NT world rank by week, best at the top">
-        {{- range $i, $p := $pts }}{{ $y := add 2.0 (mul (div (float (sub $p.vrs $lo)) $span) (sub $H 4)) }}
-        {{- if lt $i (sub $n 1) }}{{ $nx := index $pts (add $i 1) }}{{ $y2 := add 2.0 (mul (div (float (sub $nx.vrs $lo)) $span) (sub $H 4)) }}<rect x="{{ mul $i $sw }}" y="{{ sub $y 1 }}" width="{{ $sw }}" height="2" class="lzf__trl"><title>{{ $p.d }} · #{{ $p.vrs }} of {{ $p.of }} · S{{ $p.season }} {{ $p.div }}</title></rect><rect x="{{ sub (mul (add $i 1) $sw) 1 }}" y="{{ sub (math.Min $y $y2) 1 }}" width="2" height="{{ add (math.Abs (sub $y2 $y)) 2 }}" class="lzf__trl"/>{{ end }}
-        {{- end }}
-        {{- /* division moves (data/esea_milestones.json): a column at the first week of the new season */}}
-        {{- with site.Data.esea_milestones }}{{ range .seasons }}{{ if and .move .start }}{{ $mv := . }}{{ $sd := (time.In "America/New_York" (time (int (div .start 1000)))).Format "2006-01-02" }}
-          {{- $ix := -1 }}{{ range $i, $p := $pts }}{{ if and (lt $ix 0) (ge $p.d $sd) }}{{ $ix = $i }}{{ end }}{{ end }}
-          {{- if ge $ix 0 }}<rect x="{{ sub (mul $ix $sw) 1 }}" y="0" width="2" height="{{ $H }}" class="esea-wr__mv{{ if eq $mv.move "down" }} is-down{{ end }}"><title>S{{ $mv.season }} · {{ if eq $mv.move "up" }}promoted{{ else }}relegated{{ end }} to {{ $mv.div }}</title></rect>{{ end }}
-        {{- end }}{{ end }}{{ end }}
-      </svg>
-      <p class="esea-fc__axis lzf__axis"><span>{{ (time (index . 0).d).Format "Jan 2006" }}</span><span>best #{{ $lo }} · worst #{{ $hi }}</span><span>{{ (time (index . (sub $n 1)).d).Format "Jan 2" }}</span></p>
-    </div>
-    {{- end }}{{ end }}
+    {{- if gt (len $w.weekly) 1 }}{{ partial "esea/wrchart.html" $w }}
+    <div class="esea__gfxbar"><button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="esea-chart" data-gfx-title="1NT :: ARKRANK" data-gfx-date="{{ (time $w.asof).Format "Jan 2, 2006" }}" title="rank chart graphic (16:9)">GFX</button></div>{{ end }}
   </div>
-  <div class="win__status"><span>CS2 ARK Ranking equivalent · ESEA S{{ index $w.seasons 0 }}–S{{ index $w.seasons 1 }} (FACEIT) on the pro scale · {{ (time $w.asof).Format "Jan 2" }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span>ARK-rated teams and ESEA fives on one ladder · ESEA S{{ index $w.seasons 0 }}–S{{ index $w.seasons 1 }} (FACEIT) on the pro scale · {{ (time $w.asof).Format "Jan 2" }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 {{- end }}{{ end }}
 
 {{- else if eq $part "rankings" }}
 {{- /* S59 rankings: every team in the division: standing, record, round differential, team ARK,
-       talent stars, elo and a power rank (data/esea.json rankings) */ -}}
+       FACEIT elo and a power rank (data/esea.json rankings) */ -}}
 {{- with $d }}{{ with .rankings }}{{ with .teams }}
-{{- partial "wintable-open.html" (dict "title" (printf "S%v rankings" $season) "icon" "crosshair" "filter" "Team" "gfxCols" "#,Team,Standing,W–L,Rounds ±,RWA,ARK,Elo" "gfxDate" (printf "ESEA S%v · %s" $season $syncd) "gfxMax" "25") -}}
+{{- partial "wintable-open.html" (dict "title" (printf "S%v rankings" $season) "icon" "crosshair" "filter" "Team" "gfxCols" "#,Team,Standing,W–L,Rounds ±,RWA,ARK,FACEIT" "gfxDate" (printf "ESEA S%v · %s" $season $syncd) "gfxMax" "25") -}}
 <table class="cfb__table esea-rank">
-  <thead><tr><th title="ARK Ranking: round diff per map .20, team ARK .20, elo .60">#</th><th>Team</th><th title="standing: points, win rate, wins, round differential, rounds won, elo">Standing</th><th>W–L</th><th>Pts</th><th title="round differential">Rounds ±</th><th>Maps</th><th title="team RWA: sum of the career RWA of its five most-used players this season (round win % added per round); what the match preview compares">RWA</th><th title="team ARK Rating: round-weighted mean of its players' ARK this season">ARK</th><th title="talent = 3 + .7 z(team ARK, shrunk to 1.00 by 4 maps) + .3 z(elo); 1-5 stars">Talent</th><th title="FACEIT elo, top-5 average">Elo</th><th title="power score (z, blended)">Power</th></tr></thead>
+  <thead><tr><th title="ARK Ranking: round diff per map .20, team ARK .20, elo .60">#</th><th>Team</th><th title="standing: points, win rate, wins, round differential, rounds won, elo">Standing</th><th>W–L</th><th>Pts</th><th title="round differential">Rounds ±</th><th>Maps</th><th title="team ARK Rating: round-weighted mean of its players' ARK this season">ARK</th><th title="team RWA: sum of the career RWA of its five most-used players this season (round win % added per round); what the match preview compares">RWA</th><th title="FACEIT elo, top-5 average">FACEIT</th><th title="power score (z, blended)">Power</th></tr></thead>
   <tbody>
   {{- range sort . "powerRank" }}
   <tr{{ if eq .id "a6e9c61b-de50-47d4-9fc8-3f03a13c4d4a" }} class="is-me"{{ end }}>
     <td class="cfb__num" data-v="{{ .powerRank }}"><b>#{{ .powerRank }}</b></td>
-    <td>{{ with .avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}{{ .name | default "?" }}{{ with .group }} <span class="cfb__dim">{{ . }}</span>{{ end }}</td>
+    <td>{{ with .avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}{{ partial "esea/tflag.html" .id }}{{ .name | default "?" }}{{ with .group }} <span class="cfb__dim">{{ . }}</span>{{ end }}</td>
     <td class="cfb__num" data-v="{{ .rank }}">{{ if .tied }}T-#{{ else }}#{{ end }}{{ .rank }}</td>
     <td class="cfb__num" data-v="{{ .w }}">{{ .w }}–{{ .l }}</td><td class="cfb__num">{{ .pts }}</td>
     <td class="cfb__num {{ if ge (int .rd) 0 }}cfb__up{{ else }}cfb__down{{ end }}" data-v="{{ .rd }}">{{ if gt (int .rd) 0 }}+{{ end }}{{ .rd }}</td><td class="cfb__num">{{ .maps }}</td>
     {{- $tr := "" }}{{ $tid := .id }}{{ with site.Data.esea_rwa }}{{ with index .teams $tid }}{{ $tr = index . 0 }}{{ end }}{{ end }}
-    <td class="cfb__num esea-rt" data-v="{{ $tr }}" data-r="{{ if ne $tr "" }}{{ if ge (float $tr) 5.0 }}hi{{ else if lt (float $tr) -5.0 }}lo{{ end }}{{ end }}"><b>{{ if ne $tr "" }}{{ partial "num.html" (slice "%+.1f" (float $tr)) }}{{ else }}—{{ end }}</b></td>
     <td class="cfb__num">{{ with .ark }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</td>
-    <td data-v="{{ .talent.exact }}">{{ partial "esea/stars.html" (dict "t" .talent) }}</td>
-    <td class="cfb__num">{{ with .elo }}{{ lang.FormatNumber 0 . }}{{ else }}—{{ end }}</td>
+    <td class="cfb__num esea-rt" data-v="{{ $tr }}" data-r="{{ if ne $tr "" }}{{ if ge (float $tr) 5.0 }}hi{{ else if lt (float $tr) -5.0 }}lo{{ end }}{{ end }}"><b>{{ if ne $tr "" }}{{ partial "num.html" (slice "%+.1f" (float $tr)) }}{{ else }}—{{ end }}</b></td>
+    <td class="cfb__num" data-v="{{ .elo }}">{{ with .elo }}{{ partial "esea/elo.html" (dict "elo" .) }}{{ else }}—{{ end }}</td>
     <td class="cfb__num">{{ partial "num.html" (slice "%+.2f" (float .power)) }}</td></tr>
   {{- end }}
   </tbody>
@@ -1169,7 +1290,7 @@
 {{- /* S59 player rankings: every qualified player in the division (80% of the most maps any team has
        played), by season ARK Rating; 1NT highlighted (data/esea.json rankings.players) */ -}}
 {{- with $d }}{{ with .rankings }}{{ $rk := . }}{{ with .players }}
-{{- $rw := site.Data.esea_rwa }}{{ $rwHead := and $rw (eq $rw.head "rwa") }}
+{{- $rw := site.Data.esea_rwa }}{{ $rwHead := and $rw (eq ($rw.headSeason | default "ark") "rwa") }}{{/* a season table is a description: ARK Rating leads (Nov 30 2026, data/rwa_ark_research.json q1.d2_season); RWA leads the forecasts */}}
 {{- /* a season board reads the season's RWA (esea_rwa.json seasonAll, scripts/esea_rwa.py); career RWA in the hover.
        Until a file with seasonAll for this season is written, the career rating with its own label */ -}}
 {{- $sa := dict }}{{ with $rw }}{{ with .seasonAll }}{{ if eq (printf "%v" .season) (printf "%v" $season) }}{{ $sa = .p | default dict }}{{ end }}{{ end }}{{ end }}
@@ -1177,9 +1298,9 @@
 {{- $rows := slice }}{{ range . }}{{ $pl := . }}{{ $v := -99.0 }}{{ $cv := -99.0 }}{{ with $rw }}{{ with index .p ($pl.id | default "-") }}{{ $cv = float (index . 0) }}{{ end }}{{ end }}{{ if $seasonal }}{{ with index $sa ($pl.id | default "-") }}{{ $v = float (index . 0) }}{{ end }}{{ else }}{{ $v = $cv }}{{ end }}{{ $rows = $rows | append (merge $pl (dict "rwa" $v "rwaCareer" $cv)) }}{{ end }}
 {{- if $rwHead }}{{ $rows = sort $rows "rwa" "desc" }}{{ end }}
 {{- $rwTh := (cond $seasonal (printf `<th title="RWA S%v: round win %% added per round, S%v ESEA league maps, opponent- and division-adjusted; 0 = average Main player; hover: career">RWA</th>` $season $season) `<th title="RWA career: round win % added per round, career ESEA league maps, opponent- and division-adjusted; 0 = average Main player">RWA</th>`) | safeHTML }}
-{{- partial "wintable-open.html" (dict "title" (printf "S%v player rankings" $season) "icon" "crosshair" "filter" "Team" "gfxCols" (cond $rwHead "#,Player,Team,Maps,RWA,ARK,K/D,ADR" "#,Player,Team,Maps,ARK,K/D,ADR") "gfxDate" (printf "ESEA S%v · %s" $season $syncd) "gfxMax" "25") -}}
+{{- partial "wintable-open.html" (dict "title" (printf "S%v player rankings" $season) "icon" "crosshair" "filter" "Team" "gfxCols" (cond $rwHead "#,Player,Team,Maps,RWA,ARK,K/D,ADR" "#,Player,Team,Maps,ARK,RWA,K/D,ADR") "gfxDate" (printf "ESEA S%v · %s" $season $syncd) "gfxMax" "25") -}}
 <table class="cfb__table esea-season esea-prk">
-  <thead><tr><th>#</th><th>Player</th><th>Team</th><th>Maps</th>{{ if $rwHead }}{{ $rwTh }}{{ end }}<th title="season ARK Rating as a talent estimate: each stat regressed to the league mean by how fast it stabilises">ARK</th>{{ if and $rw (not $rwHead) }}{{ $rwTh }}{{ end }}<th title="kills per death">K/D</th><th title="kills a round">KPR</th><th title="average damage a round">ADR</th><th title="opening duels won − lost">Entry ±</th><th title="1v1 + 1v2 won">Clutch</th><th title="round MVPs per round">MVP/R</th></tr></thead>
+  <thead><tr><th>#</th><th>Player</th><th>Team</th><th>Maps</th>{{ if $rwHead }}{{ $rwTh }}{{ end }}<th title="season ARK Rating as an estimate of true level: each stat regressed to the league mean by how fast it stabilises">ARK</th>{{ if and $rw (not $rwHead) }}{{ $rwTh }}{{ end }}<th title="kills per death">K/D</th><th title="kills a round">KPR</th><th title="average damage a round">ADR</th><th title="opening duels won − lost">Entry ±</th><th title="1v1 + 1v2 won">Clutch</th><th title="round MVPs per round">MVP/R</th></tr></thead>
   <tbody>
   {{- range $i, $_ := $rows }}{{ $rv := cond (gt .rwa -98.0) (partial "num.html" (slice "%+.1f" .rwa)) "—" }}
   <tr{{ if eq .tid "a6e9c61b-de50-47d4-9fc8-3f03a13c4d4a" }} class="is-me"{{ end }}><td class="cfb__num">{{ if $rwHead }}{{ add $i 1 }}{{ else }}{{ .rank }}{{ end }}</td><td>{{ if eq .tid "a6e9c61b-de50-47d4-9fc8-3f03a13c4d4a" }}<b>{{ .name }}</b>{{ else }}{{ .name }}{{ end }}</td><td>{{ .team }}</td><td class="cfb__num">{{ .maps }}</td>
@@ -1298,11 +1419,10 @@
     <li{{ if eq $name $me }} class="is-me"{{ end }}>
       {{ partial "px/flag.html" (lower (index . 2)) }}
       <span class="esea-ro__name">{{ $name }}{{ if eq (index . 1) "captain" }} <span class="esea-box__top" title="captain">★</span>{{ end }}
-        {{- with $l }}{{ with .role }} <span class="esea-role" data-role="{{ index (split .role " ") 0 }}" title="from the last {{ .maps }} maps ({{ .days }} days): {{ mul .sniper 100 }}% sniper kills · {{ .entry }} opening duels/round · {{ .flash }} flashes/round · {{ .util }} utility/round">{{ .role }}</span>{{ end }}{{ end }}
+        {{- with $l }}{{ with .role }} <span class="esea-role" data-role="{{ index (split .role " ") 0 }}" title="from {{ .maps }} official maps ({{ .days }} days): {{ mul .sniper 100 }}% sniper kills · {{ .entry }} opening duels/round · {{ .flash }} flashes/round · {{ .util }} utility/round">{{ .role }}</span>{{ end }}{{ end }}
         {{- with index $socials $name }}<span class="esea-ro__soc">{{ with .twitch }}<a href="https://www.twitch.tv/{{ . }}" rel="noopener" title="twitch.tv/{{ . }}"><svg aria-hidden="true"><use href="#icon-twitch"/></svg><span class="visually-hidden">{{ $name }} on Twitch</span></a>{{ end }}{{ with .youtube }}<a href="https://www.youtube.com/{{ . }}" rel="noopener" title="youtube.com/{{ . }}"><svg aria-hidden="true"><use href="#icon-youtube"/></svg><span class="visually-hidden">{{ $name }} on YouTube</span></a>{{ end }}</span>{{ end }}</span>
       <span class="esea-ro__lvl" data-lvl="{{ $lvl }}">{{ $lvl }}</span>
-      <span class="esea-ro__tal">{{ with $l }}{{ with .talent }}{{ partial "esea/stars.html" (dict "t" .) }}{{ end }}{{ end }}</span>
-      <span class="esea-ro__elo">{{ with $l }}{{ with .elo }}{{ lang.FormatNumber 0 . }}{{ end }}{{ end }}</span>
+      <span class="esea-ro__elo">{{ with $l }}{{ partial "esea/elo.html" (dict "elo" .elo) }}{{ end }}</span>
       {{- $rs := partial "esea/rwa.html" (dict "id" (index $nid $name) "name" $name "win" (string $season)) }}{{ $rc := partial "esea/rwa.html" (dict "id" (index $nid $name) "name" $name) }}{{ $rx := cond $rs.ok $rs $rc }}
       <span class="esea-ro__rwa{{ if $rx.ok }}{{ if ge $rx.v 0.0 }} cfb__up{{ else }} cfb__down{{ end }}{{ if not $rs.ok }} cfb__dim{{ end }}{{ end }}" title="{{ if $rs.ok }}RWA S{{ $season }}: {{ partial "num.html" (slice "%+.1f" $rs.v) }} over {{ lang.FormatNumber 0 $rs.n }} rounds{{ else }}no S{{ $season }} league maps{{ end }}{{ if $rc.ok }} · RWA career: {{ partial "num.html" (slice "%+.1f" $rc.v) }} over {{ lang.FormatNumber 0 $rc.n }} rounds{{ end }}">{{ if $rx.ok }}{{ partial "num.html" (slice "%+.1f" $rx.v) }}{{ end }}</span>
     </li>
@@ -1314,8 +1434,8 @@
 <p class="visually-hidden">role: last 100 FACEIT maps, 90 days.</p>
 
 {{- else if eq $part "cards" }}
-{{- /* one card per 1NT player per ESEA season, league maps only (season tabs, current first): RWA in pixel digits
-       (that season's lines), the key numbers, best game, and a bar per map played (rating; teal = map won) */ -}}
+{{- /* one card per 1NT player per ESEA season, league maps only (season tabs, current first): ARK Rating in pixel digits
+       (that season's lines; a season card is a description, RWA sits in the stat row), the key numbers, best game, and a bar per map played (rating; teal = map won) */ -}}
 {{- $sl := slice (dict "s" (string $season) "rows" (cond (and $d $d.players) $d.players slice)) }}
 {{- with $d }}{{ with .seasons }}{{ $ks := slice }}{{ range $k, $_ := . }}{{ $ks = $ks | append (int $k) }}{{ end }}{{ range sort $ks "value" "desc" }}{{ $rs := index $d.seasons (string .) }}{{ if $rs }}{{ $sl = $sl | append (dict "s" (string .) "rows" $rs) }}{{ end }}{{ end }}{{ end }}{{ end }}
 {{- $lv := dict }}{{ with $d }}{{ with .profile }}{{ range .roster }}{{ $lv = merge $lv (dict (lower .nickname) .) }}{{ end }}{{ end }}{{ end }}
@@ -1337,20 +1457,15 @@
     <div class="esea-pc__grid">
     {{- range $t.rows }}{{ $rwv := "" }}{{ with partial "esea/rwa.html" (dict "id" .id "name" .name "win" $sn) }}{{ if .ok }}{{ $rwv = partial "num.html" (slice "%+.1f" .v) }}{{ end }}{{ end }}
       <article class="esea-pc__card{{ if eq .name $me }} is-me{{ end }}">
-        <header>{{ with .country }}{{ partial "px/flag.html" . }}{{ end }}<b>{{ .name }}</b>{{ if eq $i 0 }}{{ with index $lv (lower .name) }}{{ with .talent }} {{ partial "esea/stars.html" (dict "t" .) }}{{ end }}{{ with .level }} <span class="esea-ro__lvl" data-lvl="{{ . }}">{{ . }}</span>{{ end }}{{ end }}{{ end }}<span class="cfb__dim">{{ .maps }} map{{ if ne (int .maps) 1 }}s{{ end }}</span></header>
+        <header>{{ with .country }}{{ partial "px/flag.html" . }}{{ end }}<b>{{ .name }}</b>{{ if eq $i 0 }}{{ with index $lv (lower .name) }} {{ partial "esea/elo.html" (dict "elo" .elo) }}{{ with .level }} <span class="esea-ro__lvl" data-lvl="{{ . }}">{{ . }}</span>{{ end }}{{ end }}{{ end }}<span class="cfb__dim">{{ .maps }} map{{ if ne (int .maps) 1 }}s{{ end }}</span></header>
         {{- with .role }}<p class="esea-pc__role"><span class="esea-role" data-role="{{ index (split . " ") 0 }}">{{ . }}</span></p>{{ end }}
         {{- $pp := . }}<dl class="esea-pc__plus">{{ range (slice (slice "Entry+" "entryPlus") (slice "Duel+" "duelPlus") (slice "Multi+" "multiPlus") (slice "Clutch+" "clutchPlus") (slice "Util+" "utilPlus") (slice "AWP+" "awpPlus") (slice "Surv+" "survPlus")) }}{{ $v := index $pp (index . 1) }}<div><dt>{{ index . 0 }}</dt><dd class="{{ with $v }}{{ if ge (int .) 110 }}cfb__up{{ else if lt (int .) 90 }}cfb__down{{ end }}{{ end }}">{{ $v | default "—" }}</dd></div>{{ end }}</dl>
-        <div class="esea-pc__rt" title="RWA S{{ $sn }}: round win % added per round, S{{ $sn }} ESEA league maps, opponent- and division-adjusted; 0 = average Main player">
-          {{- if ne $rwv "" }}
-          {{ partial "px/digits.html" (dict "s" $rwv "class" (printf "esea-pc__digits%s" (cond (ge (float $rwv) 0.0) " is-up" " is-down")) "label" (printf "RWA %s" $rwv)) }}
-          <span class="esea__k">RWA</span>
-          {{- else }}
+        <div class="esea-pc__rt" title="ARK Rating S{{ $sn }}: the season's stat line on fitted weights plus a share of the team's result; 1.00 = league average player">
           {{ partial "px/digits.html" (dict "s" (partial "num.html" (slice "%.2f" (float (.rating | default 0)))) "class" (printf "esea-pc__digits%s" (cond (ge (float (.rating | default 0)) 1.0) " is-up" " is-down")) "label" (printf "rating %.2f" (float (.rating | default 0)))) }}
           <span class="esea__k">rating</span>
-          {{- end }}
         </div>
         <dl class="esea-pc__stats">
-          <div><dt>K/D</dt><dd>{{ .kd }}</dd></div><div><dt>ADR</dt><dd>{{ .adr }}</dd></div><div><dt title="ARK Rating, S{{ $sn }}">ARK</dt><dd>{{ partial "num.html" (slice "%.2f" (float (.rating | default 0))) }}</dd></div>
+          <div><dt>K/D</dt><dd>{{ .kd }}</dd></div><div><dt>ADR</dt><dd>{{ .adr }}</dd></div><div><dt title="RWA S{{ $sn }}: round win % added per round, S{{ $sn }} ESEA league maps, opponent- and division-adjusted; 0 = average Main player">RWA</dt><dd class="{{ if ne $rwv "" }}{{ if ge (float $rwv) 0.0 }}cfb__up{{ else }}cfb__down{{ end }}{{ end }}">{{ $rwv | default "—" }}</dd></div>
           <div><dt>HS%</dt><dd>{{ .hs }}</dd></div><div><dt>entry ±</dt><dd>{{ with .entryPM }}{{ if gt . 0 }}+{{ end }}{{ . }}{{ else }}0{{ end }}</dd></div><div><dt>clutch</dt><dd>{{ .clutch }}</dd></div>
         </dl>
         {{- with .best }}<p class="esea-pc__best"><span class="cfb__dim">best:</span> <span class="esea-map" data-map="{{ .map }}">{{ .map }}</span> <span class="esea-pc__nw">{{ .k }}-{{ .d }}</span> · <span class="esea-pc__nw">{{ .adr }} ADR</span> · <span class="esea-pc__nw">{{ partial "num.html" (slice "%.2f" (float (.rating | default 0))) }}</span></p>{{ end }}

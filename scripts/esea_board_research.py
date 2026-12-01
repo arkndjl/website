@@ -12,7 +12,10 @@ to rank them? Pre-registered before any held number was read:
     complete month; each new sealed month is a new look, and look k needs t by month <= Phi^-1(.0228 / k) (look 1 = -2.0).
     A division that passes is listed in "promoted" and scripts/esea_world.py puts its teams on the ARK Ranking board.
 
-    python3 scripts/esea_board_research.py   # ~2 min; weekly in esea-research.yml (exits early with no new sealed month)
+  - Nov 30 2026: the rating under test changed (scripts/esea_rate.py) and with it the held window, seasons 56 on
+    (the new rating's settings were chosen on seasons 54-55). The gate and the look count are as registered.
+
+    python3 scripts/esea_board_research.py   # under a minute; weekly in esea-research.yml (exits early with no new sealed month)
 """
 import datetime as dt
 import gzip
@@ -26,8 +29,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import cs2_bo3  # noqa: E402
 import cs2_model as M  # noqa: E402
+import esea_rate as X  # noqa: E402
 import esea_tiers_research as R  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,9 +40,6 @@ OUT = ROOT / "data" / "esea_board_research.json"
 def main():
     prev = json.loads(OUT.read_text()) if OUT.exists() else {}
     prev_meta = prev.get("_loop") or {"looks": 1 if prev else 0, "sealed": "2026-10" if prev else None}
-    H = json.load(gzip.open(M.HIST))
-    series = [r for r in H["series"] if r[6] == "vrs"]
-    raw = cs2_bo3.load()
     E = json.load(gzip.open(R.SRC))
     st_at = defaultdict(list)
     for m in E["matches"]:
@@ -56,21 +56,12 @@ def main():
         return
     look = prev_meta["looks"] + (1 if sealed != prev_meta.get("sealed") else 0)
     crit = -2.0 if look <= 1 else statistics.NormalDist().inv_cdf(.0228 / look)
-    pro = R.pro_nicks(series)
-    p = dict(json.loads(M.FIT.read_text())["params"])
-    today = dt.date.today()
-    months = [f"{y}-{m:02d}-01" for y in range(2024, today.year + 1) for m in range(1, 13)]
-    months = [x for x in months if "2024-02-01" <= x <= today.isoformat()]
-    _, st = M.replay(series, M.Vrs(H["vrs"]), p, bo3=cs2_bo3.Bo3(raw), snaps=months)
-    P = {"anchor": 30, "K": 128, "Kmin": 26, "n0": 50, "span": .5}
-    dstart = {}
-    for it in range(3):
-        out, _ = R.anchored(E, pro, st["snaps"], months, dstart, P)
-        lv = defaultdict(list)
-        for o in out:
-            lv[(o["region"], o["div"])] += [o["sa"], o["sb"]]
-        if it < 2:
-            dstart = {k: float(np.median(v)) for k, v in lv.items()}
+    # Nov 30 2026: the rating is scripts/esea_rate.py's (no pro players inside it, division levels fit on results;
+    # scripts/research/arkrank_nov30/world.py). Read point in time: the settings and division levels are the ones fit
+    # on seasons 54-55 (data/esea_rate_fit.json "params" / "gapsTune"), so held starts at season 56 (Jan 2026).
+    fit = json.loads(X.FIT.read_text())
+    ds = {tuple(k.split(" ", 1)): v for k, v in fit["gapsTune"].items()}
+    out = [o for o in X.rate(E, {}, None, None, X.P(), ds)[0] if o["season"] >= fit["heldFrom"]]
     res = {}
     for key in sorted({(o["region"], o["div"]) for o in out}):
         he = [o for o in out if (o["region"], o["div"]) == key and M.HELD[0] <= o["d"] and o["d"][:7] <= sealed]

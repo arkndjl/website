@@ -98,11 +98,11 @@
 {{- /* one player's division ranks after each finished regular season (LAURSEN_111 stats tab): top 10 or top 5% on
        any stat is an honor; rows for every season he made the division's eligible pool */ -}}
 {{- $who := .Get "name" | default $me }}
-{{- $cols := slice (slice "rwa" "RWA") (slice "ark" "ARK") (slice "adr" "ADR") (slice "kd" "K/D") (slice "kpr" "KPR") (slice "hs" "HS%") }}
+{{- $cols := slice (slice "ark" "ARK") (slice "rwa" "RWA") (slice "adr" "ADR") (slice "kd" "K/D") (slice "kpr" "KPR") (slice "hs" "HS%") }}
 {{- $rows := slice }}{{ $hon := slice }}{{ $lead := 0 }}{{ $best := 0 }}
 {{- range $D.seasons }}{{ $s := . }}{{ if .rsDone }}{{ range .players }}{{ if and (eq .name $who) .rwaR }}{{ $p := . }}
   {{- $rows = $rows | append (dict "s" $s "p" $p) }}
-  {{- if or (eq $best 0) (lt (int $p.rwaR) $best) }}{{ $best = int $p.rwaR }}{{ end }}
+  {{- with $p.arkR }}{{ if or (eq $best 0) (lt (int .) $best) }}{{ $best = int . }}{{ end }}{{ end }}
   {{- range $cols }}{{ $r := index $p (printf "%sR" (index . 0)) }}{{ if $r }}{{ if eq (int $r) 1 }}{{ $lead = add $lead 1 }}{{ end }}
     {{- if or (le (int $r) 10) (le (mul (int $r) 20) (int $s.pool)) }}{{ $hon = $hon | append (dict "s" $s.season "div" $s.div "pool" $s.pool "r" (int $r) "k" (index . 1) "at" $s.end) }}{{ end }}{{ end }}{{ end }}
 {{- end }}{{ end }}{{ end }}{{ end }}
@@ -114,7 +114,7 @@
   </div>
   <ul class="esea__tiles n1m__tiles">
     <li><span class="esea__v">{{ len $rows }}</span><span class="esea__k">seasons</span></li>
-    <li><span class="esea__v">#{{ $best }}</span><span class="esea__k" title="best RWA rank in the division">best RWA</span></li>
+    <li><span class="esea__v">#{{ $best }}</span><span class="esea__k" title="best ARK Rating rank in the division">best ARK</span></li>
     <li><span class="esea__v">{{ len $hon }}</span><span class="esea__k" title="division top 10 or top 5% on RWA, ARK, ADR, K/D, KPR or HS%">top finishes</span></li>
     <li><span class="esea__v">{{ $lead }}</span><span class="esea__k">stat titles</span></li>
   </ul>
@@ -143,7 +143,7 @@
 {{- end }}
 
 {{- else if eq $part "ranks" }}
-{{- $cols := slice (slice "rwa" "RWA" "round win % added per round, that season's league maps; 0 = average Main player") (slice "ark" "ARK" "ARK Rating, that season") (slice "adr" "ADR" "average damage a round") (slice "kd" "K/D" "kills per death") (slice "kpr" "KPR" "kills a round") (slice "hs" "HS%" "headshot share of kills") }}
+{{- $cols := slice (slice "ark" "ARK" "ARK Rating, that season") (slice "rwa" "RWA" "round win % added per round, that season's league maps; 0 = average Main player") (slice "adr" "ADR" "average damage a round") (slice "kd" "K/D" "kills per death") (slice "kpr" "KPR" "kills a round") (slice "hs" "HS%" "headshot share of kills") }}
 <div class="win n1m n1m--ranks{{ with .Get "class" }} {{ . }}{{ end }}">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg><span class="n1m__ttl">division_ranks_s{{ (index $D.seasons 0).season }}.exe</span><span class="win__cursor" aria-hidden="true">_</span></span>
@@ -162,7 +162,7 @@
       {{- range $s.players }}{{ $p := . }}
       <tr{{ if eq .name $me }} class="is-me"{{ end }}><td>{{ with .country }}{{ partial "px/flag.html" . }}{{ end }}{{ .name }}</td><td class="cfb__num">{{ .maps }}</td>
         {{- range $cols }}{{ $k := index . 0 }}{{ $v := index $p $k }}{{ $r := index $p (printf "%sR" $k) }}
-        <td class="cfb__num">{{ if ne $v nil }}{{ if eq $k "rwa" }}<b>{{ partial "num.html" (slice "%+.1f" (float $v)) }}</b>{{ else if eq $k "ark" }}{{ partial "num.html" (slice "%.2f" (float $v)) }}{{ else }}{{ $v }}{{ end }}{{ else }}—{{ end }}{{ with $r }}<span class="n1m__rk{{ if le (mul . 10) $s.pool }} is-top{{ end }}">#{{ . }}</span>{{ end }}</td>
+        <td class="cfb__num">{{ if ne $v nil }}{{ if eq $k "rwa" }}{{ partial "num.html" (slice "%+.1f" (float $v)) }}{{ else if eq $k "ark" }}<b>{{ partial "num.html" (slice "%.2f" (float $v)) }}</b>{{ else }}{{ $v }}{{ end }}{{ else }}—{{ end }}{{ with $r }}<span class="n1m__rk{{ if le (mul . 10) $s.pool }} is-top{{ end }}">#{{ . }}</span>{{ end }}</td>
         {{- end }}</tr>
       {{- end }}
       </tbody>

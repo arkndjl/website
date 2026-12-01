@@ -1,0 +1,137 @@
+{{- /* 1NT > next events (data/next_events.json, scripts/next_events.mjs): upcoming North American CS2 events 1NT can enter,
+       cash prizes only. Sources: FACEIT championships (NA, 5v5, public, a cash amount in the organiser's text), ESEA League's
+       next season, bo3.gg open qualifiers and the Season Finals while 1NT has a path; hand rows in data/next_events_manual.json.
+       The check = 1NT is registered (FACEIT subscriptions, or `registered` in the manual file). Rows past their start hide
+       in the browser, so the table never shows a passed event between pulls. */ -}}
+{{- $D := site.Data.next_events -}}
+{{- $ny := "America/New_York" -}}
+{{- if not ($.Page.Store.Get "n1ev-css") }}{{ $.Page.Store.Set "n1ev-css" true }}
+<style>
+.n1ev { --n1ev-teal: #7fffd4; --n1ev-teal2: #35b58d; --n1ev-lilac: #c8aaf0; --n1ev-iris: #5b46c2; --n1ev-pink: #ff9ec7; }
+.n1ev__bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 0; }
+.n1ev__bar button { font: inherit; font-size: .8em; padding: 3px 10px; background: transparent; color: inherit; border: 2px solid var(--n1ev-iris); cursor: pointer; }
+.n1ev__bar button.is-on { background: var(--n1ev-iris); color: #fff; }
+.n1ev__tbl { margin: 10px 14px 12px; overflow-x: auto; }
+.n1ev__tbl td { white-space: nowrap !important; vertical-align: middle; }
+.n1ev__tbl th[data-k] { cursor: pointer; }
+.n1ev__tbl td:first-child, .n1ev__tbl th:first-child { position: sticky; left: 0; background: var(--win-bg, var(--background)); z-index: 1; }
+.n1ev__ev { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.n1ev .n1ev__logo { width: 24px; height: 24px; flex: none; object-fit: contain; image-rendering: pixelated; border: 0; padding: 0; margin: 0; box-shadow: none; background: transparent; max-width: none; }
+.n1ev__nm { overflow: hidden; text-overflow: ellipsis; max-width: 30ch; }
+.n1ev__org { display: block; font-size: .72em; opacity: .7; }
+.n1ev__ck { width: 18px; height: 18px; display: block; margin: 0 auto; image-rendering: pixelated; }
+.n1ev__ck .a { fill: var(--n1ev-teal); } .n1ev__ck .b { fill: var(--n1ev-teal2); }
+.n1ev__sub { display: block; font-size: .72em; opacity: .7; }
+.n1ev__soon { color: var(--n1ev-pink); }
+.n1ev__tag { display: inline-block; font-size: .75em; padding: 0 6px; border: 2px solid var(--n1ev-iris); }
+.n1ev__tag.is-league { border-color: var(--n1ev-lilac); }
+.n1ev__tag.is-qualify { border-color: var(--n1ev-pink); }
+.n1ev__go { color: var(--n1ev-teal); text-decoration: none; border-bottom: 2px solid var(--n1ev-teal2); }
+.n1ev__go:hover { color: #fff; }
+.n1ev__tbl td.n1ev__note { font-size: .75em; opacity: .8; white-space: normal !important; min-width: 22ch; max-width: 30ch; }
+.n1ev__none { padding: 10px 14px 14px; opacity: .7; }
+.n1ev tr.is-reg td:first-child { box-shadow: inset 3px 0 0 var(--n1ev-teal); }
+.n1ev__ev .n1ev__ck { margin: 0; flex: none; }
+@media (max-width: 684px) {
+  .n1ev__tbl { margin: 8px 10px 10px; }
+  .n1ev__bar { padding: 8px 10px 0; }
+  .n1ev__nm { max-width: 15ch; }
+}
+</style>
+{{- end }}
+{{- $ck := `<svg class="n1ev__ck" viewBox="0 0 9 9" role="img" aria-label="registered"><rect class="b" x="0" y="0" width="9" height="9" opacity=".25"/><rect class="a" x="1" y="4" width="1" height="2"/><rect class="a" x="2" y="5" width="1" height="2"/><rect class="a" x="3" y="6" width="1" height="2"/><rect class="a" x="4" y="5" width="1" height="2"/><rect class="a" x="5" y="4" width="1" height="2"/><rect class="a" x="6" y="3" width="1" height="2"/><rect class="a" x="7" y="1" width="1" height="3"/></svg>` -}}
+<div class="win n1ev{{ with .Get "class" }} {{ . }}{{ end }}">
+  <div class="win__title">
+    <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-calendar"/></svg>next_events.exe<span class="win__cursor" aria-hidden="true">_</span></span>
+    <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+  </div>
+  {{- if and $D $D.events }}
+  <div class="n1ev__bar" role="group" aria-label="show">
+    <button type="button" class="is-on" data-f="all">all</button>
+    <button type="button" data-f="open" title="open signups">open</button>
+    <button type="button" data-f="league" title="leagues">league</button>
+    <button type="button" data-f="qualify" title="reached by a finish">qualify</button>
+    <button type="button" data-f="reg" title="1NT is registered">registered</button>
+  </div>
+  <div class="n1ev__tbl">
+  <table class="cfb__table">
+    <thead><tr>
+      <th data-k="0">Event</th>
+      <th data-k="1" data-num title="start, ET">Start</th>
+      <th data-k="2" data-num title="registration closes, ET; days left beside it">Deadline</th>
+      <th data-k="3" data-num title="cash prize pool, USD (scaling pools at their cap)">Prize</th>
+      <th data-k="4" data-num title="entry fee a team, USD">Fee</th>
+      <th data-k="5" title="bracket, best of; online or LAN">Format</th>
+      <th data-k="6" data-num title="teams signed up of the slots">Teams</th>
+      <th data-k="7" title="open = any eligible team signs up; league = season registration; qualify = reached by a finish, with 1NT's chance from the playoff sim">Entry</th>
+      <th data-k="8" title="eligibility notes for 1NT's five (most official maps this season)">Eligibility</th>
+      <th title="registration page">Sign up</th>
+    </tr></thead>
+    <tbody>
+    {{- range $D.events }}
+    {{- $st := time .start }}
+    <tr data-start="{{ $st.Unix }}" data-entry="{{ .entry }}"{{ if .reg }} class="is-reg" data-reg="1"{{ end }}>
+      <td data-v="{{ .name }}"><span class="n1ev__ev">{{ if .reg }}<span title="1NT is registered">{{ $ck | safeHTML }}</span>{{ end }}{{ with .logo }}<img class="n1ev__logo" src="{{ . }}" alt="" loading="lazy" referrerpolicy="no-referrer">{{ end }}<span class="n1ev__nm"><a class="n1ev__go" href="{{ .url }}" rel="noopener" target="_blank" title="{{ .name }}">{{ .name }}</a>{{ if and .org (ne .org .name) }}<span class="n1ev__org">{{ .org }}</span>{{ end }}</span></span></td>
+      <td data-v="{{ $st.Unix }}">{{ (time.In $ny $st).Format "Jan 2" }}<span class="n1ev__sub">{{ (time.In $ny $st).Format "Mon 3:04 PM" }}{{ with .end }} to {{ (time.In $ny (time .)).Format "Jan 2" }}{{ end }}</span></td>
+      {{- with .regClose }}{{ $rc := time . }}
+      <td data-v="{{ $rc.Unix }}" data-close="{{ $rc.Unix }}">{{ (time.In $ny $rc).Format "Jan 2" }}<span class="n1ev__sub n1ev__left"></span></td>
+      {{- else }}
+      <td data-v="">—</td>
+      {{- end }}
+      <td class="cfb__num" data-v="{{ .prize | default 0 }}">{{ with .prize }}${{ lang.FormatNumber 0 . }}{{ else }}—{{ end }}</td>
+      <td class="cfb__num" data-v="{{ if eq .fee nil }}{{ else }}{{ .fee }}{{ end }}" {{ if eq .fee nil }}title="not listed"{{ end }}>{{ if eq .fee nil }}—{{ else if eq .fee 0 }}free{{ else }}${{ lang.FormatNumber 0 .fee }}{{ end }}</td>
+      <td data-v="{{ .format }}">{{ .format | default "—" }}<span class="n1ev__sub{{ if eq .where "LAN" }} n1ev__soon{{ end }}">{{ .where }}</span></td>
+      <td class="cfb__num" data-v="{{ .subs | default 0 }}">{{ with .subs }}{{ lang.FormatNumber 0 . }}{{ else }}—{{ end }}{{ with .slots }}<span class="n1ev__sub">of {{ . }}</span>{{ end }}</td>
+      <td data-v="{{ .entry }}"><span class="n1ev__tag is-{{ .entry }}">{{ .entry }}</span>{{ if and (eq .entry "qualify") (ne .p nil) }}<span class="n1ev__sub" title="1NT's chance to get there, playoff sim">{{ if lt .p 0.001 }}&lt;0.1{{ else }}{{ lang.FormatNumber 1 (mul .p 100) }}{{ end }}%</span>{{ end }}</td>
+      <td data-v="{{ delimit (.notes | default slice) ", " }}" class="n1ev__note">{{ with .notes }}{{ delimit . ", " }}{{ else }}—{{ end }}</td>
+      <td>{{ with .signup }}<a class="n1ev__go" href="{{ . }}" rel="noopener" target="_blank">sign up</a>{{ else }}<a class="n1ev__go" href="{{ .url }}" rel="noopener" target="_blank" title="no signup page listed; event page">info</a>{{ end }}</td>
+    </tr>
+    {{- end }}
+    </tbody>
+  </table>
+  </div>
+  <p class="n1ev__none" hidden>none ahead</p>
+  {{- else }}
+  <p class="n1ev__none">none ahead</p>
+  {{- end }}
+  <div class="win__status"><span title="FACEIT championships in North America ({{ with $D }}{{ .scanned.faceitNA }} of {{ .scanned.faceit }} upcoming{{ end }}) kept when the event is 5v5, public and pays cash; ESEA League's next season; bo3.gg open qualifiers in North America and the ESEA Season Finals while 1NT can reach them. Invite-only events, solo and FACEIT points cups, and events whose skill or elo caps 1NT's five break are left out. Registration is read from each FACEIT event's signups.">next events · North America · cash prizes{{ with $D }} · {{ (time.In $ny (time .asof)).Format "Jan 2 3:04 PM" }} ET{{ end }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+</div>
+<script>document.querySelectorAll('.n1ev').forEach(function (w) {
+  var tb = w.querySelector('table'); if (!tb || tb.dataset.s) return; tb.dataset.s = 1;
+  var now = Date.now() / 1000, body = tb.tBodies[0];
+  [].forEach.call(body.rows, function (r) {
+    if (+r.dataset.start < now) r.remove();
+    var c = r.querySelector('[data-close]');
+    if (c) { var d = (+c.dataset.close - now) / 86400, s = c.querySelector('.n1ev__left');
+      if (d < 0) { s.textContent = 'closed'; } else { s.textContent = d < 1 ? Math.max(1, Math.round(d * 24)) + 'h left' : Math.floor(d) + 'd left'; if (d < 3) s.classList.add('n1ev__soon'); } }
+  });
+  var none = w.querySelector('.n1ev__none'), f = 'all';
+  function show() {
+    var n = 0;
+    [].forEach.call(body.rows, function (r) { var on = f === 'all' || (f === 'reg' ? r.dataset.reg : r.dataset.entry === f); r.hidden = !on; if (on) n++; });
+    if (none) none.hidden = n > 0;
+  }
+  w.querySelectorAll('.n1ev__bar button').forEach(function (b) {
+    b.addEventListener('click', function () { f = b.dataset.f; w.querySelectorAll('.n1ev__bar button').forEach(function (x) { x.classList.toggle('is-on', x === b); }); show(); });
+  });
+  show();
+  var cur = -1, dir = 1;
+  tb.tHead.querySelectorAll('th[data-k]').forEach(function (th) {
+    th.tabIndex = 0;
+    function go() {
+      var k = +th.dataset.k, num = th.hasAttribute('data-num');
+      dir = k === cur ? -dir : (num && k !== 1 && k !== 2 ? -1 : 1); cur = k;
+      var rows = [].slice.call(body.rows);
+      rows.sort(function (a, b) {
+        var x = a.cells[k].dataset.v, y = b.cells[k].dataset.v;
+        if (num) { x = x === '' ? NaN : parseFloat(x); y = y === '' ? NaN : parseFloat(y); var nx = isNaN(x), ny = isNaN(y); if (nx || ny) return nx - ny; return (x - y) * dir; }
+        return String(x).localeCompare(String(y)) * dir;
+      });
+      rows.forEach(function (r) { body.appendChild(r); });
+      tb.tHead.querySelectorAll('th').forEach(function (h) { h.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+    }
+    th.addEventListener('click', go);
+    th.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+});</script>

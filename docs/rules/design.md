@@ -19,10 +19,14 @@
 ## GFX cards
 
 - Table, player and team cards are 4:5 (2160 x 2700; Noah, Nov 28); brackets stay portrait. Log, scoreboard, sport sheet,
-  news, article, agency and wide glossary cards are 16:9; explainer cards also come in 3:4.
+  news, article, agency and wide glossary cards are 16:9; glossary explainer cards are 4:5 (1920 x 2400) and 16:9, and every glossary entry has one with a chart.
 - Clean layout: no overlap, no wrap, no cut text; text as big as fits.
 - Every table GFX keeps name, position, class, team logo and FV; the sorted column and the weekly move column are
   added and never dropped. Full-league GFX show every team (32 / 30).
+- Table GFX rows (Noah, Nov 30): any count up to 100 keeps every column. One panel to 34 rows; past that the planner in
+  `build` (gfx.js) takes the fewest 4:5 cards on which no column goes and text stays at 32 px or more (50 rows = one
+  card, 100 = two numbered cards; two panels side by side only when nothing is lost). A board that renders one page of
+  rows sets `table.__gfxRows(n)` so the graphic can read past it; a new paged board does the same.
 - Column groups are visibly boxed or tinted (the class rankings pattern): count, rate, value and delta columns drawn
   in tinted cells, the lead metric in the dark cell with the teal underline (`colKind` in `assets/js/gfx.js`).
 - Player cards colour percentiles in five tiers. A projection card (recruits) shows predictive numbers only.

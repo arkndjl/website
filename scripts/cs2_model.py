@@ -586,10 +586,26 @@ def build():
     def chance(ka, kb, bo=3):
         return float(1 / (1 + math.exp(-logit_ab(ka, kb, bo))))
 
-    # who is ranked: played in the last 120 days, 15+ series since Feb 2024
+    # who is ranked: 15+ series since Feb 2024 and one inside the idle limit (120 days until Nov 30 2026; now the
+    # limit scripts/research/arkrank_nov30/factors.py picked: the idle time past which under half of fives come back)
+    import esea_rate
+    AF = esea_rate.factors()
     lastd, n, form = {}, defaultdict(int), defaultdict(list)
     names = {}
-    cut = (dt.date.today() - dt.timedelta(days=120)).isoformat()
+    # idle days count back from the last Valve series on file: Valve lists a month of series at a time, so a team
+    # that only plays Valve-listed series looks up to a month idler than it is when counted from today
+    cut = (min(dt.date.today(), dt.date.fromisoformat(H.get("lastVrs") or today)) - dt.timedelta(days=AF["idlePro"])).isoformat()
+    # head to head (Nov 30 2026, factors.py: held -.0010, t by month -3.86, 17 of 17): the two teams' net series wins
+    # over the trailing 365 days, capped at 3; it moves the ARK order only (the series chance waits on its own test)
+    d365 = (dt.date.today() - dt.timedelta(days=365)).isoformat()
+    meet = defaultdict(int)
+    for r in rows:
+        if r["d"] >= d365:
+            meet[(r["a"], r["b"])] += 1 if r["s"] == 1 else -1
+            meet[(r["b"], r["a"])] -= 1 if r["s"] == 1 else -1
+
+    def h2h(ka, kb):
+        return (AF["h2h"]["top"] * max(-3, min(3, meet.get((ka, kb), 0)))) if AF["h2h"] else 0.0
     for r in rows:
         for k, nm, won in ((r["a"], r["r"][1], r["s"] == 1), (r["b"], r["r"][2], r["s"] == 0)):
             lastd[k] = r["d"]
@@ -624,7 +640,7 @@ def build():
     for _ in range(2):
         ref = order[:20]
         for k in order[:ARK_N]:
-            vs[k] = [logit_ab(k, j, 3, wt) for j in ref if j != k]
+            vs[k] = [logit_ab(k, j, 3, wt) + h2h(k, j) for j in ref if j != k]
         order = sorted(order[:ARK_N], key=lambda k: -np.mean([1 / (1 + math.exp(-x)) for x in vs[k]])) + order[ARK_N:]
     ref = order[:20]
     d30 = (dt.date.today() - dt.timedelta(days=30)).isoformat()
@@ -655,7 +671,7 @@ def build():
     # ARK and Elo read off the teams either side
     try:
         ew = json.loads((ROOT / "data" / "esea_world.json").read_text())["now"]
-        at = max(0, min(len(teams), int(ew["vrs"]) - 1))
+        at = max(0, min(len(teams), int(ew.get("ark") or ew["vrs"]) - 1))   # ark = the ARK Ranking equivalent
         res1 = []   # 1NT's ESEA series results (data/esea.json, scripts/fetch_esea.mjs)
         try:
             em = json.loads((ROOT / "data" / "esea.json").read_text()).get("matches") or []
@@ -686,9 +702,10 @@ def build():
         ewj = json.loads((ROOT / "data" / "esea_world.json").read_text())
         placed = [ewj["now"]["s"]] if any(t["k"] == "1nt" for t in teams) else []
         for b in ewj.get("board") or []:
-            if b["w"] > ARK_N:
+            ba = b.get("a") or b["w"]   # the ARK Ranking equivalent ("w" is the world ladder, ESEA fives counted)
+            if ba > ARK_N:
                 continue
-            at = min(len(teams), b["w"] - 1 + sum(s > b["s"] for s in placed))
+            at = min(len(teams), ba - 1 + sum(s > b["s"] for s in placed))
             placed.append(b["s"])
             teams.insert(at, {"rk": at + 1, "k": "esea-" + b["id"][:8], "n": b["n"], "ros": b.get("ros") or [],
                               "rg": "Europe" if b["rg"] == "EU" else "Americas" if b["rg"] == "NA" else "Asia",
@@ -898,7 +915,7 @@ def build():
            "matches": sorted(matches, key=lambda m: m["ts"]), "results": res, "lower": lower,
            "roff": {k: round(v) for k, v in st["roff"].items()}, "tp": tp, "tpw": tpw, "tiers": tier_fit,
            # ARK's sort key for the whole pool (scripts/esea_world.py places ESEA fives on it): key = w . (x, v)
-           "arkPool": {"w": [round(float(wt[0]), 4), round(float(wt[1]), 4)], "z": sorted((round(float(v), 4) for v in z.values()), reverse=True)},
+           "arkPool": {"w": [round(float(wt[0]), 4), round(float(wt[1]), 4)], "idle": AF["idlePro"], "h2h": bool(AF["h2h"]), "z": sorted((round(float(v), 4) for v in z.values()), reverse=True)},
            "fit": {k: fitj.get(k) for k in ("score", "calibration", "failed", "weights", "params", "tune", "held",
                                              "nTune", "nJoined", "nSeriesFit", "teamMaps", "monthsBeatOld")}}
     try:                                       # ARK Ranking movement over the week (scripts/rank_moves.py)

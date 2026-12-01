@@ -1,5 +1,5 @@
 {
- "asof": "2026-11-29T22:58:56.207Z",
+ "asof": "2026-12-01T11:50:04.246Z",
  "status": {
   "youtube": true
  },
@@ -7,16 +7,16 @@
   "youtube": {
    "rate": 0.8,
    "prior": 0.9,
-   "tracked": 1,
+   "tracked": 3.1,
    "d30": {
     "goal": 10,
     "base": 9,
     "set": 1795829502357,
     "due": 1798421502357,
     "p0": 45,
-    "p": 43,
+    "p": 40,
     "f": 0,
-    "m": 0.033
+    "m": 0.102
    },
    "d90": {
     "goal": 10,
@@ -24,20 +24,20 @@
     "set": 1795829502357,
     "due": 1803605502357,
     "p0": 69,
-    "p": 69,
+    "p": 67,
     "f": 0,
-    "m": 0.011
+    "m": 0.034
    },
    "next": {
     "goal": 25,
-    "eta": "2029-04-25",
-    "p90": 1,
+    "eta": "2029-06-24",
+    "p90": 0,
     "from": 0,
     "base": 9,
     "set": 1795829502357,
     "eta0": "2029-03-27",
     "f": 0.36,
-    "m": 0.361
+    "m": 0.362
    },
    "opened": "2026-01-16"
   }
@@ -84,6 +84,18 @@
    "x": null,
    "youtube": 9,
    "xn": null
+  },
+  {
+   "t": 1796006946369,
+   "x": null,
+   "youtube": 9,
+   "xn": null
+  },
+  {
+   "t": 1796093552363,
+   "x": null,
+   "youtube": 9,
+   "xn": null
   }
  ],
  "xp": {},
@@ -93,6 +105,10 @@
     [
      1795829502357,
      112
+    ],
+    [
+     1796025040205,
+     114
     ]
    ],
    "title": "Death, Joel Embiid, and Mikal Bridges - YOUR TEAM SHOULD TANK #3",
@@ -121,6 +137,10 @@
     [
      1795993136207,
      185
+    ],
+    [
+     1796025040205,
+     186
     ]
    ],
    "title": "EPISODE #1 (YOUR TEAM SHOULD TANK PODCAST)",
@@ -136,13 +156,6 @@
   },
   "ideas": [
    {
-    "k": "Subs / 1k views",
-    "v": null,
-    "d": "at 3 days of YouTube view history",
-    "n": null,
-    "wait": true
-   },
-   {
     "k": "YouTube L10 trend",
     "v": null,
     "d": "at 15 uploads tracked (3)",
@@ -152,7 +165,7 @@
    {
     "k": "YouTube pace",
     "v": null,
-    "d": "at 14 days tracked (1)",
+    "d": "at 14 days tracked (3.1)",
     "n": null,
     "wait": true
    },
@@ -185,9 +198,9 @@
    },
    "last30": 0,
    "gap": 44.2,
-   "vpd": 0.5,
-   "subsPerK": null,
-   "likeRate": 3.78,
+   "vpd": 1.8,
+   "subsPerK": 0,
+   "likeRate": 3.76,
    "grid": [
     [
      {
@@ -204,7 +217,7 @@
      },
      {
       "n": 1,
-      "med": 185
+      "med": 186
      },
      {
       "n": 0,
@@ -322,7 +335,7 @@
     [
      {
       "n": 1,
-      "med": 112
+      "med": 114
      },
      {
       "n": 0,
@@ -372,13 +385,13 @@
      }
     ]
    ],
-   "base": 138,
+   "base": 139,
    "days": [
     {
      "d": "Sun",
      "n": 1,
-     "med": 185,
-     "x": 148
+     "med": 186,
+     "x": 149
     },
     {
      "d": "Mon",
@@ -407,8 +420,8 @@
     {
      "d": "Fri",
      "n": 1,
-     "med": 112,
-     "x": 131
+     "med": 114,
+     "x": 132
     },
     {
      "d": "Sat",
@@ -423,10 +436,10 @@
      "title": "EPISODE #1 (YOUR TEAM SHOULD TANK PODCAST)",
      "pub": 1769373377000,
      "short": false,
-     "views": 185,
+     "views": 186,
      "likes": 8,
      "comments": null,
-     "age": 308.1,
+     "age": 309.6,
      "et": {
       "d": 0,
       "h": 15,
@@ -442,7 +455,7 @@
      "views": 126,
      "likes": 4,
      "comments": null,
-     "age": 298.9,
+     "age": 300.4,
      "et": {
       "d": 2,
       "h": 21,
@@ -455,16 +468,16 @@
      "title": "Death, Joel Embiid, and Mikal Bridges - YOUR TEAM SHOULD TANK #3",
      "pub": 1777009273000,
      "short": false,
-     "views": 112,
+     "views": 114,
      "likes": 4,
      "comments": null,
-     "age": 219.7,
+     "age": 221.3,
      "et": {
       "d": 5,
       "h": 1,
       "b": 0
      },
-     "r5": 141
+     "r5": 142
     }
    ]
   },
@@ -472,8 +485,8 @@
    "x": 10,
    "yt": {
     "n": 3,
-    "sum": 423,
-    "avg": 141,
+    "sum": 426,
+    "avg": 142,
     "med": 126
    },
    "ytl": "uploads"
@@ -492,6 +505,16 @@
    [
     1795993136207,
     423,
+    null
+   ],
+   [
+    1796025040205,
+    426,
+    null
+   ],
+   [
+    1796111995026,
+    426,
     null
    ]
   ]

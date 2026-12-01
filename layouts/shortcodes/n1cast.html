@@ -1,0 +1,38 @@
+{{- /* The caster hub (content/1nt.md, tab "caster", /1nt/#caster): what 1NT's caster reads on air, and the list of OBS browser
+       sources that draw the same parts on stream (/1nt/cast/?s=<scene>, layouts/_default/cast.html). Every part is drawn by
+       assets/js/cast.js from /data/cast.json (scripts/cast.mjs, the preview's own numbers) and live/1nt.json
+       (scripts/nt_live.mjs). No numbers are typed here. A new part: a P.<name> in cast.js, a window below, a scene in cast.html. */ -}}
+{{- $btns := `<span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>` | safeHTML -}}
+{{- $blocks := `<span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>` | safeHTML -}}
+{{- $wins := slice
+  (dict "p" "head" "t" "cast_match" "wide" true "about" "series score, maps and win chance; moves on the veto and on each finished map (FACEIT publishes no round-by-round score)" "asof" true)
+  (dict "p" "wp" "t" "cast_winchance" "about" "1NT's chance to win the series before the veto, after it, and after each map")
+  (dict "p" "tape" "t" "cast_tape" "about" "the expected fives side by side, player numbers from official maps; the longer bar is the better number")
+  (dict "p" "maps" "t" "cast_maps" "wide" true "about" "each team's official record on the map (1NT this season, the opponent the last 90 days), 1NT's chance on it and the projected veto")
+  (dict "p" "veto" "t" "cast_veto" "wide" true "about" "the projected veto for either team going first, then the maps as played")
+  (dict "p" "players" "t" "cast_players" "wide" true "about" "both expected fives in one table, official maps only (league, cups, qualifiers; no pugs); a header click sorts by that column; plus stats are 100 = league average")
+  (dict "p" "duels" "t" "cast_duels" "wide" true "about" "role against role on official maps: elo, how each splits his jobs, the seven plus stats (the dashed ring is league average), Role+ and the widest gap")
+  (dict "p" "player" "t" "cast_cards" "wide" true "all" true "about" "one card a player, official maps only: his role and how it splits, and his plus stats against the average player in the same role (grey)")
+  (dict "p" "form" "t" "cast_form" "about" "every match this season, oldest first: up is a win, down a loss, height the round margin")
+  (dict "p" "path" "t" "cast_path" "about" "where a win and a loss send 1NT, and the chance 1NT plays each later bracket match")
+  (dict "p" "common" "t" "cast_common" "about" "results against teams both have played this season")
+  (dict "p" "topics" "t" "cast_topics" "about" "interview topics: the numbers that stand out, before the match from official maps (each 1NT player against the average player in his role) and after each map from its box score against his league ADR")
+  (dict "p" "keys" "t" "cast_keys" "about" "the preview's own notes for this match")
+  (dict "p" "live" "t" "cast_live" "wide" true "about" "this map round by round from the caster's own CS2 client: open the page with ?gsi=1 while the relay runs (1nt/gsi/1nt-gsi.mjs); ADR is set against each player's ADR on official maps")
+  (dict "p" "box" "t" "cast_box" "wide" true "about" "each finished map's box score; a header click sorts")
+-}}
+{{ partial "castcss.html" . }}
+{{- range $wins }}
+<div class="win cast{{ if .wide }} desk__wide{{ end }}">
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>{{ .t }}.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
+  <div class="cast-part" data-cast="{{ .p }}"{{ if .all }} data-p="all"{{ end }}></div>
+  <div class="win__status" title="{{ .about }}"><span>{{ if .asof }}<span data-cast-asof></span>{{ end }}</span>{{ $blocks }}</div>
+</div>
+{{- end }}
+<div class="win cast desk__wide">
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>cast_obs.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
+  <div class="cast-part" data-cast="sources" data-base="{{ "1nt/cast/" | relURL }}"></div>
+  <div class="win__status" title="OBS: Sources > + > Browser, paste the URL, width 1920, height 1080; the page is transparent and updates by itself. Add &pos=top or &pos=bottom to move a scene, &w=1200 to set its width in pixels. A link opens the scene on a preview backdrop. Relay scenes need the caster's local relay: /1nt/gsi/1nt-gsi.mjs and /1nt/gsi/gamestate_integration_1nt_cast.cfg."><span>OBS browser sources · 1920 × 1080 · transparent</span>{{ $blocks }}</div>
+</div>
+{{- $js := resources.Get "js/cast.js" | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>

@@ -1,0 +1,207 @@
+{{- /* 1NT MVP tracker and player form (data/esea_mvps.json, scripts/esea_mvps.py; official maps only: league, cups, qualifiers).
+       part="count": one row a player, map MVPs and Bo3 series MVPs kept apart (every header sorts).
+       part="log":   every MVP, newest first, stamped by map or series; filters are row subsets (kind, player).
+       part="form":  a player's RWA and ARK Rating map by map, a 10-map rolling line, season bands; drawn in the browser. */ -}}
+{{- $D := site.Data.esea_mvps -}}
+{{- $part := .Get "part" | default "count" -}}
+{{- $ny := "America/New_York" -}}
+{{- if and $D $D.log }}
+{{- if not ($.Page.Store.Get "n1mvp-css") }}{{ $.Page.Store.Set "n1mvp-css" true }}
+<style>
+.n1v { --n1v-map: #c8a2ff; --n1v-ser: #ffd166; --n1v-teal: #7fffd4; --n1v-iris: #5b46c2; }
+.n1v__tiles { padding: 14px 14px 4px; }
+.n1v__tbl { margin: 0 14px 12px; overflow-x: auto; }
+.n1v__tbl td { white-space: nowrap !important; }
+.n1v__tbl td:first-child { position: sticky; left: 0; background: var(--win-bg, var(--background)); z-index: 1; }
+.n1v__tbl th[data-k] { cursor: pointer; }
+.n1v__scroll { max-height: 560px; overflow-y: auto; }
+.n1v__chip { display: inline-block; padding: 0 5px; font-size: .75em; line-height: 1.5; color: #0d0b14; font-weight: bold; letter-spacing: .04em; }
+.n1v__chip.is-map { background: var(--n1v-map); }
+.n1v__chip.is-series { background: var(--n1v-ser); }
+.n1v tr.is-series td { box-shadow: inset 0 2px 0 color-mix(in srgb, var(--n1v-ser) 55%, transparent); }
+.n1v__strip { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 14px 6px; }
+.n1v__dim { opacity: .65; }
+.n1v__chart { padding: 4px 14px 6px; }
+.n1v__chart svg { display: block; width: 100%; height: auto; }
+.n1v__chart text { font-family: inherit; font-size: 11px; fill: var(--foreground); }
+.n1v__read { min-height: 1.4em; padding: 0 14px 8px; font-size: .85em; }
+.n1v__key { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 14px 8px; font-size: .8em; opacity: .85; }
+.n1v__key i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; }
+@media (max-width: 684px) {
+  .n1v__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .n1v__tbl, .n1v__chart { margin-left: 0; margin-right: 0; padding-left: 10px; padding-right: 10px; }
+  .n1v__tbl { margin: 0 10px 10px; padding: 0; }
+  .n1v__strip { padding: 8px 10px 6px; }
+}
+</style>
+<script>window.__n1vSort = window.__n1vSort || function (w) {
+  var tb = w.querySelector('table'); if (!tb || tb.dataset.s) return; tb.dataset.s = 1;
+  var cur = -1, dir = 1;
+  tb.tHead.querySelectorAll('th[data-k]').forEach(function (th) {
+    th.tabIndex = 0;
+    function go() {
+      var k = +th.dataset.k, num = th.hasAttribute('data-num');
+      dir = k === cur ? -dir : (num ? -1 : 1); cur = k;
+      var rows = [].slice.call(tb.tBodies[0].rows);
+      rows.sort(function (a, b) {
+        var x = a.cells[k].getAttribute('data-v') || a.cells[k].textContent.trim(), y = b.cells[k].getAttribute('data-v') || b.cells[k].textContent.trim();
+        if (num) { x = parseFloat(x); y = parseFloat(y); x = isNaN(x) ? -1e15 : x; y = isNaN(y) ? -1e15 : y; return (x - y) * dir; }
+        return x.localeCompare(y) * dir;
+      });
+      rows.forEach(function (r) { tb.tBodies[0].appendChild(r); });
+      tb.tHead.querySelectorAll('th').forEach(function (h) { h.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+    }
+    th.addEventListener('click', go);
+    th.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+};</script>
+{{- end }}
+{{- $t := $D.totals }}
+
+{{- if eq $part "count" }}
+<div class="win n1v n1v--count{{ with .Get "class" }} {{ . }}{{ end }}">
+  <div class="win__title">
+    <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>mvp_count.exe<span class="win__cursor" aria-hidden="true">_</span></span>
+    <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+  </div>
+  <ul class="esea__tiles n1v__tiles">
+    <li><span class="esea__v">{{ $t.maps }}</span><span class="esea__k" title="official 1NT maps on file, each with one map MVP">maps</span></li>
+    <li><span class="esea__v">{{ $t.series }}</span><span class="esea__k" title="series with 2+ maps played">Bo3 series</span></li>
+    <li><span class="esea__v">{{ (index $D.count 0).name }}</span><span class="esea__k" title="most map MVPs">most map MVPs</span></li>
+    <li><span class="esea__v">{{ (time.In $ny (time (int (div $t.from 1000)))).Format "Jan 2006" }}</span><span class="esea__k">since</span></li>
+  </ul>
+  <div class="n1v__tbl">
+  <table class="cfb__table">
+    <thead><tr><th data-k="0">Player</th><th data-k="1" data-num title="official maps for 1NT">Maps</th><th data-k="2" data-num title="map MVPs: best ARK Rating on 1NT's side of a map">Map MVPs</th><th data-k="3" data-num title="map MVPs a map played">Map MVP %</th><th data-k="4" data-num title="Bo3 series played (2+ maps)">Series</th><th data-k="5" data-num title="series MVPs: best round-weighted RWA over a Bo3, among players in half its rounds">Series MVPs</th><th data-k="6" data-num title="last map MVP">Last map</th><th data-k="7" data-num title="last series MVP">Last series</th></tr></thead>
+    <tbody>
+    {{- range $D.count }}
+    <tr><td>{{ with .country }}{{ partial "px/flag.html" . }}{{ end }}{{ .name }}</td><td class="cfb__num">{{ .maps }}</td><td class="cfb__num"><b>{{ .mapMvps }}</b></td><td class="cfb__num">{{ if .maps }}{{ printf "%.0f" (mul 100.0 (div (float .mapMvps) .maps)) }}%{{ end }}</td><td class="cfb__num">{{ .series }}</td><td class="cfb__num"><b>{{ .seriesMvps }}</b></td>
+      <td class="cfb__num" data-v="{{ .lastMap | default 0 }}">{{ with .lastMap }}{{ (time.In $ny (time (int (div . 1000)))).Format "Jan 2 2006" }}{{ else }}—{{ end }}</td>
+      <td class="cfb__num" data-v="{{ .lastSeries | default 0 }}">{{ with .lastSeries }}{{ (time.In $ny (time (int (div . 1000)))).Format "Jan 2 2006" }}{{ else }}—{{ end }}</td></tr>
+    {{- end }}
+    </tbody>
+  </table>
+  </div>
+  <div class="win__status"><span title="official maps only: ESEA League, cups and qualifiers under the 1NT name; no pugs, no scrims. Map MVPs and series MVPs are separate awards and never added together.">MVP count · official maps · {{ (time $D.asof).Format "Jan 2" }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+</div>
+<script>document.querySelectorAll('.n1v--count').forEach(window.__n1vSort);</script>
+
+{{- else if eq $part "log" }}
+<div class="win n1v n1v--log{{ with .Get "class" }} {{ . }}{{ end }}">
+  <div class="win__title">
+    <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>mvp_tracker.exe<span class="win__cursor" aria-hidden="true">_</span></span>
+    <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+  </div>
+  <div class="n1v__strip wintabs__strip" role="group" aria-label="kind">
+    <button type="button" class="wintabs__tab is-active" data-n1v-k="">all</button><button type="button" class="wintabs__tab" data-n1v-k="map">map</button><button type="button" class="wintabs__tab" data-n1v-k="series">series</button>
+  </div>
+  <div class="n1v__strip wintabs__strip" role="group" aria-label="player">
+    <button type="button" class="wintabs__tab is-active" data-n1v-p="">everyone</button>{{ range $D.count }}{{ if or .mapMvps .seriesMvps }}<button type="button" class="wintabs__tab" data-n1v-p="{{ .name }}">{{ .name }}</button>{{ end }}{{ end }}
+  </div>
+  <div class="n1v__tbl n1v__scroll">
+  <table class="cfb__table">
+    <thead><tr><th>Date</th><th title="map = one map's MVP; series = a Bo3's MVP">MVP</th><th>Player</th><th>Event</th><th>Opponent</th><th title="the map, or the series">Map</th><th title="map score, or series score in maps">Score</th><th title="ARK Rating, that map or series">ARK</th><th title="round win % added per round, that map or series">RWA</th></tr></thead>
+    <tbody>
+    {{- range $D.log }}
+    <tr class="is-{{ .k }}" data-k="{{ .k }}" data-p="{{ .name }}">
+      <td class="cfb__num">{{ (time.In $ny (time (int (div .at 1000)))).Format "Jan 2 2006" }}</td>
+      <td><span class="n1v__chip is-{{ .k }}">{{ if eq .k "series" }}SERIES{{ else }}MAP{{ if gt (int .bo) 1 }} {{ .i }}{{ end }}{{ end }}</span></td>
+      <td><b>{{ .name }}</b></td>
+      <td>{{ with .s }}S{{ . }} {{ end }}{{ with $.Page }}{{ end }}<span class="n1v__dim">{{ .ev | default "" }}</span></td>
+      <td>{{ .opp | default "—" }}</td>
+      <td>{{ if eq .k "series" }}Bo{{ .bo }}{{ else }}{{ .map }}{{ end }}</td>
+      <td class="cfb__num"><span class="{{ if gt .rf .ra }}cfb__up{{ else }}cfb__down{{ end }}">{{ .rf }}–{{ .ra }}</span></td>
+      <td class="cfb__num">{{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ else }}—{{ end }}</td>
+      <td class="cfb__num">{{ with .rwa }}{{ partial "num.html" (slice "%+.1f" (float .)) }}{{ else }}—{{ end }}</td>
+    </tr>
+    {{- end }}
+    </tbody>
+  </table>
+  </div>
+  <div class="win__status"><span title="every MVP on an official 1NT map, newest first; a Bo3's series MVP sits above its maps. Map MVP = best ARK Rating on 1NT's side of the map. Series MVP = best round-weighted RWA over the series among players in half its rounds (ties to more kills).">MVP tracker · <span data-n1v-n>{{ len $D.log }}</span> MVPs</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+</div>
+<script>document.querySelectorAll('.n1v--log').forEach(function (w) {
+  var k = '', p = '', rows = [].slice.call(w.querySelectorAll('tbody tr')), n = w.querySelector('[data-n1v-n]');
+  function apply() { var c = 0; rows.forEach(function (r) { var on = (!k || r.dataset.k === k) && (!p || r.dataset.p === p); r.hidden = !on; if (on) c++; }); if (n) n.textContent = c; }
+  w.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-n1v-k],[data-n1v-p]'); if (!b || !w.contains(b)) return;
+    var isK = b.hasAttribute('data-n1v-k'), attr = isK ? 'data-n1v-k' : 'data-n1v-p';
+    if (isK) k = b.getAttribute(attr); else p = b.getAttribute(attr);
+    w.querySelectorAll('[' + attr + ']').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+    apply();
+  });
+});</script>
+
+{{- else if eq $part "form" }}{{ with $D.form }}
+{{- /* current roster only (Noah, Dec 1): data/cs.json starters, plus subs who played league maps this season (data/esea.json players) */ -}}
+{{- $cur := slice }}{{ with site.Data.cs.roster }}{{ range .starters }}{{ $cur = $cur | append (index . 0) }}{{ end }}
+{{- $now := slice }}{{ range site.Data.esea.players }}{{ $now = $now | append .name }}{{ end }}
+{{- range .subs }}{{ if in $now (index . 0) }}{{ $cur = $cur | append (index . 0) }}{{ end }}{{ end }}{{ end }}
+{{- $names := slice }}{{ range $D.count }}{{ if and (index $D.form .name) (in $cur .name) }}{{ $names = $names | append .name }}{{ end }}{{ end }}
+<div class="win n1v n1v--form{{ with $.Get "class" }} {{ . }}{{ end }}">
+  <div class="win__title">
+    <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>player_form.exe<span class="win__cursor" aria-hidden="true">_</span></span>
+    <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+  </div>
+  <div class="n1v__strip wintabs__strip" role="tablist" aria-label="player">
+    {{- range $i, $n := $names }}<button type="button" class="wintabs__tab{{ if eq $i 0 }} is-active{{ end }}" role="tab" data-n1v-f="{{ $n }}">{{ $n }}</button>{{ end }}
+  </div>
+  <div class="n1v__key"><span><i style="background:var(--n1v-teal)"></i>ARK Rating, 10-map rolling</span><span><i style="background:var(--n1v-map)"></i>RWA, 10-map rolling</span><span><i style="background:var(--foreground);opacity:.35"></i>one map</span><span><i style="background:var(--n1v-iris)"></i>ESEA season</span></div>
+  <div class="n1v__chart" data-n1v-chart></div>
+  <div class="n1v__read" data-n1v-read></div>
+  <div class="win__status"><span title="every official map for 1NT (league, cups, qualifiers), in order; RWA = round win % added per round on that map, ARK Rating = that map's rating; the line is the mean of the last 10 maps, weighted by rounds">player form · map by map</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <script type="application/json" data-n1v-json>{{ $ss := last 5 $D.seasons }}{{ $t0 := index (index $ss 0) 1 }}{{/* last five seasons only (Noah, Dec 1) */}}
+{{- $f := dict }}{{ range $names }}{{ $all := index $D.form . }}{{ $n := 0 }}{{ range $all }}{{ if lt (index . 0) $t0 }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ $pts := after $n $all }}{{ if ge (len $pts) 10 }}{{ $f = merge $f (dict . $pts) }}{{ end }}{{ end }}{{ dict "form" $f "seasons" $ss | jsonify | safeJS }}</script>
+</div>
+<script>document.querySelectorAll('.n1v--form').forEach(function (w) {
+  var D = JSON.parse(w.querySelector('[data-n1v-json]').textContent), box = w.querySelector('[data-n1v-chart]'), rd = w.querySelector('[data-n1v-read]');
+  var NS = 'http://www.w3.org/2000/svg', MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function day(ms) { var d = new Date(ms); return MO[d.getMonth()] + ' ' + d.getDate() + ' ' + d.getFullYear(); }
+  function roll(L, j) { var out = []; for (var i = 0; i < L.length; i++) { var sw = 0, s = 0; for (var q = Math.max(0, i - 9); q <= i; q++) { var v = L[q][j], r = L[q][4] || 24; if (v == null) continue; s += v * r; sw += r; } out.push(sw ? s / sw : null); } return out; }
+  function draw(name) {
+    var L = D.form[name] || []; box.textContent = ''; rd.textContent = '';
+    var W = Math.max(300, Math.round(box.clientWidth || 600)), ph = W < 500 ? 110 : 140, gap = 22, H = ph * 2 + gap + 22, l = 34, r = 8, t = 6;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'shape-rendering': 'crispEdges', role: 'img', 'aria-label': name + ' RWA and ARK Rating by map' }, box);
+    var n = L.length, X = function (i) { return l + (n < 2 ? 0 : i * (W - l - r) / (n - 1)); };
+    // season bands: alternate iris tint between season starts
+    var ss = D.seasons || [], idx = function (at) { for (var i = 0; i < n; i++) if (L[i][0] >= at) return i; return n; };
+    ss.forEach(function (s, k) { var a = idx(s[1]), b = k + 1 < ss.length ? idx(ss[k + 1][1]) : n; if (b <= a) return;
+      el('rect', { x: X(a) - 2, y: t, width: Math.max(2, X(b - 1) - X(a) + 4), height: H - t - 18, fill: 'var(--n1v-iris)', opacity: k % 2 ? .10 : .22 }, svg);
+      var tx = el('text', { x: (X(a) + X(b - 1)) / 2, y: H - 5, 'text-anchor': 'middle', opacity: .8 }, svg); tx.textContent = 'S' + s[0]; });
+    [[3, 'ARK', 'var(--n1v-teal)', 1, function (v) { return v.toFixed(2); }], [2, 'RWA', 'var(--n1v-map)', 0, function (v) { return (v > 0 ? '+' : '') + v.toFixed(1); }]].forEach(function (c, k) {
+      var j = c[0], y0 = t + k * (ph + gap), vals = L.map(function (q) { return q[j]; }).filter(function (v) { return v != null; });
+      if (!vals.length) return;
+      var lo = Math.min.apply(null, vals.concat([c[3]])), hi = Math.max.apply(null, vals.concat([c[3]])), pad = (hi - lo) * .06 || .5; lo -= pad; hi += pad;
+      var Y = function (v) { return y0 + ph - (v - lo) / (hi - lo) * ph; };
+      el('line', { x1: l, x2: W - r, y1: Y(c[3]), y2: Y(c[3]), stroke: 'var(--foreground)', opacity: .35, 'stroke-dasharray': '2 3' }, svg);
+      [hi - pad, c[3], lo + pad].forEach(function (v, q) { if (q !== 1 && Math.abs(v - c[3]) < (hi - lo) * .12) return; var tx = el('text', { x: l - 4, y: Y(v) + 4, 'text-anchor': 'end', opacity: .75 }, svg); tx.textContent = c[4](v); });
+      var lab = el('text', { x: l + 4, y: y0 + 12, fill: c[2] }, svg); lab.textContent = c[1];
+      L.forEach(function (q, i) { if (q[j] != null) el('rect', { x: X(i) - 2, y: Y(q[j]) - 2, width: 4, height: 4, fill: 'var(--foreground)', opacity: .5 }, svg); });
+      var R = roll(L, j), d = '';
+      R.forEach(function (v, i) { if (v != null) d += (d ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); });
+      el('path', { d: d, fill: 'none', stroke: c[2], 'stroke-width': 2.5, 'shape-rendering': 'auto' }, svg);
+      c.push(R);
+    });
+    var cur = el('line', { x1: 0, x2: 0, y1: t, y2: H - 18, stroke: 'var(--foreground)', opacity: 0 }, svg);
+    function show(ev) {
+      var b = svg.getBoundingClientRect(), x = (ev.clientX - b.left) * W / b.width, i = Math.round((x - l) / ((W - l - r) / Math.max(1, n - 1)));
+      i = Math.max(0, Math.min(n - 1, i)); var q = L[i]; if (!q) return;
+      cur.setAttribute('x1', X(i)); cur.setAttribute('x2', X(i)); cur.setAttribute('opacity', .5);
+      var r10 = roll(L.slice(0, i + 1), 2).pop(), a10 = roll(L.slice(0, i + 1), 3).pop();
+      rd.textContent = day(q[0]) + (q[1] ? ' · S' + q[1] : '') + ' · map ' + (i + 1) + ' of ' + n + ' · ARK ' + (q[3] == null ? '–' : q[3].toFixed(2)) + ' · RWA ' + (q[2] == null ? '–' : (q[2] > 0 ? '+' : '') + q[2].toFixed(1)) +
+        ' · last 10: ' + (a10 == null ? '–' : a10.toFixed(2)) + ' / ' + (r10 == null ? '–' : (r10 > 0 ? '+' : '') + r10.toFixed(1));
+    }
+    svg.addEventListener('pointermove', show); svg.addEventListener('pointerdown', show);
+    var last = L[n - 1]; if (last) { var r10 = roll(L, 2).pop(), a10 = roll(L, 3).pop(); rd.textContent = n + ' maps · last 10: ARK ' + (a10 == null ? '–' : a10.toFixed(2)) + ' · RWA ' + (r10 == null ? '–' : (r10 > 0 ? '+' : '') + r10.toFixed(1)); }
+  }
+  var on = (w.querySelector('[data-n1v-f].is-active') || {}).getAttribute ? w.querySelector('[data-n1v-f].is-active').getAttribute('data-n1v-f') : null;
+  w.addEventListener('click', function (e) { var b = e.target.closest('[data-n1v-f]'); if (!b) return; on = b.getAttribute('data-n1v-f');
+    w.querySelectorAll('[data-n1v-f]').forEach(function (x) { x.classList.toggle('is-active', x === b); }); draw(on); });
+  var go = function () { if (box.clientWidth) draw(on); };
+  if ('ResizeObserver' in window) { var lw = 0; new ResizeObserver(function () { if (box.clientWidth && box.clientWidth !== lw) { lw = box.clientWidth; draw(on); } }).observe(box); } else go();
+});</script>
+{{- end }}
+{{- end }}
+{{- end -}}

@@ -128,7 +128,7 @@ def label(s):
 def wx(L, mins=None, mu=None):
     """VORX's box input: rXPM (XPM), else GBPM, else BPM (a line with neither); with mins and the season's mean mu, shrunk GBPM_K
     minutes toward mu (see VORX above)"""
-    x = L.get('xpm') if L.get('xpm') is not None else L.get('gbpm') if L.get('gbpm') is not None else L.get('bpm')
+    x = L.get('xpm0') if L.get('xpm0') is not None else L.get('xpm') if L.get('xpm') is not None else L.get('gbpm') if L.get('gbpm') is not None else L.get('bpm')
     if x is None or mins is None or mu is None:
         return x
     return (x * mins + GBPM_K * mu) / (mins + GBPM_K)
@@ -396,6 +396,7 @@ def main():
                   open(SHIFT, 'w'), separators=(',', ':'))
     for r, L, mins in cur:
         XP.rxpm_lines([L], team=lambda l: r['team'], shift=shift)
+    XP.rxpm_stab([(L, mins) for r, L, mins in cur])
     PX = XP.frozen()
     pxof = lambda r: PX.get(pidof.get((r['name'], r['team'])) or '')
     board_cols(B, pxof)

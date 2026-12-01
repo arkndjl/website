@@ -160,6 +160,43 @@ def team_ratings(season, fresh=False):
     return out
 
 
+NODPM_K = 250                                    # minutes of the low-minute mean a BPM-only row carries (nodpm())
+
+
+def nodpm(players):
+    """A row DPM has no line for (most are a few minutes) used to take BPM alone, and a 20-minute BPM can read +/-20.
+    Under 500 minutes it is now shrunk toward the mean blend of the under-500-minute players with both lines by NODPM_K
+    minutes, on each side (a regular with no DPM line keeps his BPM). scripts/nba_side_research.py --nodpm (Nov 29 2026): next-season team net R2 .640 -> .663 over the nine
+    pairs, offense .627 -> .657, defense .407 -> .414, next-season player r .786 -> .829; any K from 100 up reads the same."""
+    both = [p for p in players if not p.get('pr') and p.get('dpm') is not None and p.get('bpm') is not None and p['mp'] < 500]
+    if len(both) < 20: return
+    fo = sum(.5 * p['odpm'] + .5 * p['obpm'] for p in both) / len(both); fd = sum(.5 * p['ddpm'] + .5 * p['dbpm'] for p in both) / len(both)
+    for p in players:
+        if p.get('pr') or p.get('dpm') is not None or p.get('bpm') is None or p['mp'] >= 500: continue
+        o = (p['mp'] * p['obpm'] + NODPM_K * fo) / (p['mp'] + NODPM_K); d = (p['mp'] * p['dbpm'] + NODPM_K * fd) / (p['mp'] + NODPM_K)
+        p['oxpm'], p['dxpm'], p['xpm'] = r1(o), r1(d), r1(o + d)
+        p['vorx'] = round(VORX_K * (p['xpm'] - VORX_REP) * p['mp'] / 48, 2)
+
+
+ROLE_B, ROLE_K = 0.4, 250                        # D-XPM's minutes-a-game term (role_d())
+
+
+def role_d(players):
+    """id -> the defensive role term: ROLE_B x z(minutes a game, by minutes over the season) x mp / (mp + ROLE_K). The box
+    blend and an even team adjustment hand the regulars too little of the team's defense: with the term in before the
+    team adjustment, next-season team defense R2 .411 -> .448 over the nine pairs (7 of 9) and team net .668 -> .676
+    (scripts/research/dxpm_nov30/round4.py, Nov 30 2026). Picked on the other eight pairs b came out .7 to 1.0 (.458); .4 ships,
+    half of it, which keeps most of the gain and leaves the defensive leaders a list of defenders. His own defensive
+    on-off did nothing (round3.py) and the same term on offense did nothing, so offense has none. pXPM reads the blend
+    without it."""
+    q = [p for p in players if not p.get('pr') and p.get('dxpm') is not None and p.get('mp')]
+    w = sum(p['mp'] for p in q)
+    if len(q) < 50 or not w: return {}
+    x = {p['id']: p['mp'] / max(p.get('g') or 1, 1) for p in q}
+    mu = sum(x[p['id']] * p['mp'] for p in q) / w; sd = (sum((x[p['id']] - mu) ** 2 * p['mp'] for p in q) / w) ** .5
+    return {p['id']: ROLE_B * (x[p['id']] - mu) / sd * p['mp'] / (p['mp'] + ROLE_K) for p in q} if sd else {}
+
+
 def team_adj(players, stints, rat):
     """rXPM's team adjustment (as BPM's): every player on a team moves by the same amount per side so the team's
     minutes-weighted O-XPM x 5 equals its ORtg over the league's and D-XPM x 5 the league's DRtg less its own; a
@@ -167,17 +204,17 @@ def team_adj(players, stints, rat):
     scripts/nba_rxpm_research.py (same-season team net R2 .963 -> 1.000 by construction; next-season .640 -> .648)"""
     if not rat: return
     lo = sum(o for o, d in rat.values()) / len(rat); ld = sum(d for o, d in rat.values()) / len(rat)
-    mp, so, sd = {}, {}, {}
+    mp, so, sd = {}, {}, {}; ro = role_d(players); dx = lambda p: p['dxpm'] + ro.get(p['id'], 0.0)
     for p in players:
         for t, m in stints.get(p['id'], [(p['tm'], p['mp'])]):
-            mp[t] = mp.get(t, 0) + m; so[t] = so.get(t, 0) + m * p['oxpm']; sd[t] = sd.get(t, 0) + m * p['dxpm']
+            mp[t] = mp.get(t, 0) + m; so[t] = so.get(t, 0) + m * p['oxpm']; sd[t] = sd.get(t, 0) + m * dx(p)
     adj = {t: ((rat[t][0] - lo) / 5 - so[t] / mp[t], (ld - rat[t][1]) / 5 - sd[t] / mp[t]) for t in mp if t in rat and mp[t]}
     for p in players:
         st = [(adj[t], m) for t, m in stints.get(p['id'], [(p['tm'], p['mp'])]) if t in adj and m]
         w = sum(m for _, m in st)
         if not w or p.get('oxpm') is None: continue
         ao, ad = (sum(a[i] * m for a, m in st) / w for i in (0, 1))
-        p['toxpm'], p['tdxpm'] = r1(p['oxpm'] + ao), r1(p['dxpm'] + ad); p['txpm'] = r1(p['oxpm'] + ao + p['dxpm'] + ad)
+        p['toxpm'], p['tdxpm'] = r1(p['oxpm'] + ao), r1(dx(p) + ad); p['txpm'] = r1(p['oxpm'] + ao + dx(p) + ad)
     for p in players: vorx(p)
 
 
@@ -200,6 +237,7 @@ def reteam(seasons=None):
         if seasons and d['season'] not in seasons: continue
         rows = parse(fetch(d['season'], False))
         st = {r['id']: r['st'] for r in rows}
+        nodpm(d['players'])
         team_adj(d['players'], st, team_ratings(d['season'], False))
         json.dump(d, open(fn, 'w'), separators=(',', ':'))
         print(f, sum(1 for p in d['players'] if p.get('txpm') is not None), 'of', len(d['players']), flush=True)
@@ -283,8 +321,17 @@ def pxpm_hist(season):
         if not os.path.exists(fn): continue
         for p in json.load(open(fn))['players']:
             if p.get('pr') or p.get('oxpm') is None: continue
-            H.setdefault(p['id'], [None, None])[j - 1] = (p['mp'], p['oxpm'], p['dxpm'])
+            H.setdefault(p['id'], [None, None])[j - 1] = (p['mp'], p['oxpm'], dboard(p))
     return H, N.aging_curve(min(season + 1, current_season()))
+
+
+def dboard(p):
+    """the defensive number pXPM reads: D-XPM as the board shows it (role term and team adjustment in), the box blend
+    where a row has none. On the box blend pD-XPM explained .423 of next season's team defense and on this .468 (8 of 9
+    pairs, P(better) .999), pXPM on team net .657 -> .674, and the player error against next season's XPM fell from
+    1.31 to 1.29; offense on its team-adjusted number lost (.652 -> .646) and stays on the blend
+    (scripts/research/dxpm_nov30/round6.py, Nov 30 2026)."""
+    return p['tdxpm'] if p.get('tdxpm') is not None else p['dxpm']
 
 
 def pxpm(p, games, hist):
@@ -296,7 +343,7 @@ def pxpm(p, games, hist):
         return p
     q = shrink(dict(p), games, pri); p['sx0'], p['sdx0'] = q['sxpm'], q['sdxpm']
     m = p['mp']; lm = math.log(1 + m * 82 / max(games, 1) / 100)
-    rows = [(PXPM_W[0], (m, p['oxpm'], p['dxpm']))] + [(w, r) for w, r in zip(PXPM_W[1:], H.get(p['id'], [None, None])) if r]
+    rows = [(PXPM_W[0], (m, p['oxpm'], dboard(p)))] + [(w, r) for w, r in zip(PXPM_W[1:], H.get(p['id'], [None, None])) if r]
     out = []
     for i, side in ((1, 'o'), (2, 'd')):
         a, b = PXPM_MU[side]
@@ -343,6 +390,7 @@ def build(season, fresh=False):
         allmp += p['mp']
         if d: hit += 1; hitmp += p['mp']
         players.append(p)
+    nodpm(players)
     players.sort(key=lambda p: -p['vorx'])
     try:                                                # headshots (ESPN ids, scripts/faces.py); the board builds without them
         import faces
@@ -351,8 +399,8 @@ def build(season, fresh=False):
         print(season, 'faces skipped', e)
     gmax = min(82, max(p['g'] for p in players))    # a traded player's TOT can pass 82
     hist = (pxpm_hist(season), shrink_prior(season))
+    team_adj(players, {r['id']: r['st'] for r in rows}, team_ratings(season, fresh))      # before pXPM: pD-XPM reads the board's D-XPM
     for p in players: pxpm(p, gmax, hist)
-    team_adj(players, {r['id']: r['st'] for r in rows}, team_ratings(season, fresh))
     badges(players, h, fetch(season, fresh, 'totals'), gmax)
     if fresh:
         try:   # the season in progress: today's club from RotoWire's transaction news (Nov 5 2026)

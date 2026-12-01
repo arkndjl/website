@@ -1,0 +1,22 @@
+# One GET of a team ratings file from a GitHub-hosted runner, no retry: fails when Cloudflare challenges it.
+# Checks the runner exception (scripts/gh_runner_allow.py), TEMPORARY until the TLS private feed launches Dec 31.
+name: runner probe
+on:
+  workflow_dispatch:
+    inputs:
+      path:
+        description: path to fetch once
+        default: /data/teams/nfl.json
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: One request, no retry
+        env:
+          P: ${{ inputs.path || '/data/teams/nfl.json' }}
+        run: |
+          code=$(curl -s -o /tmp/b -D /tmp/h --max-time 30 --retry 0 -A "python-requests/2.32.3" "https://arkndjl.net$P" -w '%{http_code}')
+          echo "runner $(curl -s --max-time 10 https://api.ipify.org): GET $P -> $code $(grep -i '^cf-mitigated' /tmp/h | tr -d '\r') $(wc -c </tmp/b) bytes"
+          [ "$code" = 200 ] && python3 -c "import json; json.load(open('/tmp/b'))"

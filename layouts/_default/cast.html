@@ -1,0 +1,77 @@
+{{- /* OBS browser sources for 1NT's caster (content/1nt-cast.md, /1nt/cast/?s=<scene>): one transparent 1920 x 1080 page that
+       draws a part of the caster hub in a pixel window and keeps itself current (assets/js/cast.js). Scenes are listed on
+       1NT > caster (shortcodes/n1cast.html). &pos=top|bottom|center places the window, &w=<px> sets its width. */ -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>1NT cast</title>
+<style>
+@font-face{font-family:"MS PGothic Pixel";src:url("{{ "fonts/mspgothic-pixel.woff2" | relURL }}?v=2") format("woff2");font-weight:normal;font-style:normal;font-display:block}
+:root{--win-face:#18181c;--win-well:#0d0d10;--win-dark:#050506;--win-light:#5a5a63;--win-title:#26262c;--n1-grey:#8d8d96;--n1-line:#2c2c33;--n1-lilac:#c8aaf0;--n1-loss:#ff9ec7}
+html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+body{font-family:"MS PGothic Pixel",monospace;color:#f2f2f5;-webkit-font-smoothing:none;font-smooth:never;line-height:1.3}
+body.is-check{background:#30303a}
+.stage{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;padding:36px}
+.stage.is-top{align-items:flex-start}.stage.is-bottom{align-items:flex-end}
+.frame{box-sizing:border-box;background:var(--win-face);border:.14em solid;border-color:var(--win-light) var(--win-dark) var(--win-dark) var(--win-light);box-shadow:.3em .3em 0 rgba(0,0,0,.55)}
+.frame__t{display:flex;justify-content:space-between;gap:1em;padding:.3em .7em;background:var(--win-title);box-shadow:inset 0 -.14em 0 var(--n1-lilac);font-size:.8em;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.frame__t span:last-child{color:var(--n1-grey)}
+.frame__b{display:grid;gap:0 1em}
+.frame__b.is-2{grid-template-columns:1fr 1fr}
+.frame .cast-part{padding:.8em 1em}
+.frame.is-bare .cast-part{padding:0}
+.wintable__scroll{overflow:hidden}
+</style>
+{{ partial "castcss.html" . }}
+</head>
+<body>
+<div class="stage cast" id="stage"></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), s = q.get('s') || 'matchup';
+  // scene: title, parts, width of the window in em, its default width in pixels, default position
+  var S = {
+    bug: { parts: ['bug'], em: 62, px: 1500, pos: 'top', bare: 1 },
+    matchup: { t: 'matchup', parts: ['head', 'tape'], em: 46, px: 1300 },
+    maps: { t: 'map pool', parts: ['maps'], em: 50, px: 1400 },
+    veto: { t: 'veto', parts: ['veto'], em: 56, px: 1500 },
+    lineups: { t: 'lineups', parts: ['lineups'], em: 66, px: 1600 },
+    duel: { t: 'duel', parts: ['duels'], em: 24, px: 760 },
+    player: { t: 'player', parts: ['player'], em: 34, px: 1000 },
+    live: { t: 'this map', parts: ['live'], em: 58, px: 1500 },
+    pop: { parts: ['pop'], em: 34, px: 900, pos: 'bottom', bare: 1 },
+    wp: { t: 'win chance', parts: ['wp'], em: 34, px: 1100 },
+    form: { t: 'season form', parts: ['form'], em: 40, px: 1200 },
+    path: { t: 'bracket path', parts: ['path'], em: 40, px: 1200 },
+    box: { t: 'box score', parts: ['box'], em: 46, px: 1400 },
+    lower: { t: 'scouting', parts: ['keys'], em: 52, px: 1500, pos: 'bottom', attr: { 'data-n': 'rotate' } }
+  };
+  var LOOP = ['matchup', 'lineups', 'maps', 'veto', 'duel1', 'duel2', 'duel3', 'duel4', 'duel5', 'form', 'path'];
+  var stage = document.getElementById('stage');
+  if (q.get('bg')) document.body.classList.add('is-check');
+  function show(name) {
+    var n = /^duel(\d)$/.exec(name), sc = S[n ? 'duel' : name] || S.matchup, px = +q.get('w') || sc.px, pos = q.get('pos') || sc.pos || 'center';
+    stage.className = 'stage cast is-' + pos;
+    var attrs = function (p) {
+      var a = Object.assign({}, sc.attr || {});
+      if (p === 'duels') a['data-n'] = n ? n[1] : (q.get('n') || '1');
+      if (p === 'player') a['data-p'] = (q.get('p') || '').replace(/["<>&]/g, '');
+      if (p === 'box') a['data-m'] = q.get('m') || 'last';
+      return Object.keys(a).map(function (k) { return ' ' + k + '="' + a[k] + '"'; }).join('');
+    };
+    stage.innerHTML = '<div class="frame' + (sc.bare ? ' is-bare' : '') + '" style="width:' + sc.em + 'em;font-size:' + (px / sc.em) + 'px">' +
+      (sc.t ? '<div class="frame__t"><span>1NT cast :: ' + sc.t + '</span><span>arkndjl.net/1nt</span></div>' : '') +
+      '<div class="frame__b">' + sc.parts.map(function (p) { return '<div class="cast-part" data-cast="' + p + '"' + attrs(p) + '></div>'; }).join('') + '</div></div>';
+    if (window.ArkCast) window.ArkCast.draw();
+  }
+  if (s === 'rotate') { var i = 0; show(LOOP[0]); setInterval(function () { i = (i + 1) % LOOP.length; show(LOOP[i]); }, (+q.get('t') || 15) * 1000); }
+  else show(s);
+})();
+</script>
+{{- $js := resources.Get "js/cast.js" | fingerprint }}
+<script src="{{ $js.RelPermalink }}"></script>
+</body>
+</html>

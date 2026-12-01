@@ -63,9 +63,7 @@ def live_matches(seen, div, now):
     return out, nick
 
 
-ARK_STAB = {'kpr': 145, 'dpr': 279, 'adr': 118, 'mks': 171, 'entry': 535, 'clutch': 916, 'apr': 371, 'fpr': 57, 'udr': 196,
-            'fsr': 46, 'usr': 113}   # fetch_esea.mjs ARK_STAB (rounds at which each stat is half signal)
-ARK_STAB_TEAM = 486
+ARK_STAB, ARK_STAB_TEAM = R.STAB, R.STAB_TEAM   # fetch_esea.mjs ARK_STAB (rounds at which each stat is half signal)
 
 
 def season_lines(M, c, th, p, es, center, cn, who=None):
@@ -190,7 +188,7 @@ def main():
     sall = {q: v[cur] for q, v in season_lines(M, c, th, p, es, center, cn, who=rkp).items() if cur in v}
     teams = team_rwa(ms + live, th, M, center, cn, new_v)
     t = fit['tests']
-    out = {'asof': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime(now)), 'head': fit.get('head', 'ark'),
+    out = {'asof': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime(now)), 'head': fit.get('head', 'ark'), 'headSeason': 'ark', 'unc': fit.get('unc', 0), 'slope': fit.get('slope'),
            'test': {k: t[k] for k in ('rwa_vs_ark', 'pelo+lv+rwa_vs_pelo+lv') if k in t},
            'params': p, 'center': round(center, 3), 'new': round(new_v, 2), 'n': len(pl), 'live_maps': sum(len(m['maps']) for m in live),
            'names': {q: nick[q] for q, _ in rk if nick.get(q)}, 'p': {q: v for q, v in rk}, 'seasons': seasons, 'teams': teams,

@@ -343,6 +343,51 @@ def dist_svg(bins, marks, label):
     return ''.join(out)
 
 
+def line_svg(series, label, marks=None, ref=None, dots=0):
+    """Curves as pixel steps: series [{n, pts: [[x, y], ...]}], the first in the lead colour; ref = y of a dotted line."""
+    pts = [p for s in series for p in s.get('pts', [])]
+    if not pts:
+        return ''
+    Wd, Hd, L_, R_, T_, B_ = 336, 150, 34, 8, 16 + (12 if len(series) > 1 else 0), 30
+    pw, ph = Wd - L_ - R_, Hd - T_ - B_
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts] + ([ref] if ref is not None else [])
+    x0, x1, y0, y1 = min(xs), max(xs), min(0, min(ys)), max(ys)
+    x1, y1 = (x1 if x1 > x0 else x0 + 1), (y1 if y1 > y0 else y0 + 1)
+    X = lambda v: L_ + round(pw * (v - x0) / (x1 - x0))
+    Y = lambda v: T_ + ph - round(ph * (v - y0) / (y1 - y0))
+    out = [f'<svg class="libchart" viewBox="0 0 {Wd} {Hd}" shape-rendering="crispEdges" role="img" aria-label="{esc(label)}">']
+    out.append(f'<rect class="lc-axis" x="{L_}" y="{T_ + ph}" width="{pw}" height="2"/><rect class="lc-axis" x="{L_ - 2}" y="{T_}" width="2" height="{ph + 2}"/>')
+    for v in (y0, y1):
+        out.append(f'<text class="lc-tick" x="{L_ - 4}" y="{Y(v) + 4}" text-anchor="end">{esc(gnum(v))}</text>')
+    out.append(f'<text class="lc-tick" x="{L_}" y="{T_ + ph + 13}">{esc(gnum(x0))}</text><text class="lc-tick" x="{L_ + pw}" y="{T_ + ph + 13}" text-anchor="end">{esc(gnum(x1))}</text>')
+    if ref is not None:
+        for xx in range(L_, L_ + pw, 4):
+            out.append(f'<rect class="lc-mark" x="{xx}" y="{Y(ref)}" width="2" height="1"/>')
+    for mx, word in (marks or []):
+        for yy in range(T_, T_ + ph, 4):
+            out.append(f'<rect class="lc-mark" x="{X(mx)}" y="{yy}" width="1" height="2"/>')
+        out.append(f'<text class="lc-marktext" x="{X(mx) + 3}" y="{T_ + 8}">{esc(word)}</text>')
+    for i, s in enumerate(series):
+        cls = f'lc-s{0 if i == 0 else 3}'
+        q = sorted(s.get('pts', []))
+        cells = []   # 2 px cells, each once, as one path a series (a rect a pixel made the page heavy)
+        if dots == 2:
+            cells = [(X(a[0]) - 1, Y(a[1]) - 1) for a in q]
+        else:
+            for a, b in zip(q, q[1:] or q):
+                ax, ay, bx, by = X(a[0]), Y(a[1]), X(b[0]), Y(b[1])
+                n = max(2, abs(bx - ax), abs(by - ay)) // 2
+                cells += [(ax + (bx - ax) * k // n - 1, ay + (by - ay) * k // n - 1) for k in range(n + 1)]
+        w = 3 if dots == 2 else 2
+        d = ''.join(f'M{x} {y}h{w}v{w}h-{w}z' for x, y in dict.fromkeys(cells))
+        out.append(f'<path class="lc-bar {cls}" d="{d}"/>')
+        if len(series) > 1:
+            out.append(f'<rect class="lc-bar {cls}" x="{L_ + i * 90}" y="2" width="8" height="6"/><text class="lc-tick" x="{L_ + i * 90 + 11}" y="9">{esc(str(s.get("n", ""))[:14])}</text>')
+    out.append(f'<text class="lc-label" x="{Wd // 2}" y="{Hd - 4}" text-anchor="middle">{esc(label)}</text>')
+    out.append('</svg>')
+    return ''.join(out)
+
+
 def entry_charts(g):
     """[{svg, note}] for one glossary_gfx entry: the held-out test, the blend's parts, bars, the distribution."""
     out = []
@@ -358,6 +403,10 @@ def entry_charts(g):
     v = g.get('viz') or {}
     if v.get('kind') == 'dist' and v.get('bins'):
         out.append({'svg': dist_svg(v['bins'], v.get('marks') or [], v.get('t', '')), 'note': ''})
+    elif v.get('kind') == 'bars' and v.get('rows') and not v.get('txt'):
+        out.append({'svg': hbar_svg([[r[0], r[1]] + ([bool(r[2])] if len(r) > 2 else []) for r in v['rows']], v.get('t', ''), v.get('unit', '')), 'note': ''})
+    elif v.get('kind') == 'line' and v.get('series'):
+        out.append({'svg': line_svg(v['series'], v.get('t', ''), v.get('marks'), v.get('ref'), v.get('dots') or 0), 'note': ''})
     return [c for c in out if c.get('svg') or c.get('tiles')]
 
 

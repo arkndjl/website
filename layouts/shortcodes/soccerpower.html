@@ -6,6 +6,7 @@
        and UEFA sims. */ -}}
 {{- with site.Data.soccer_games -}}
 {{- $mvFrom := .mvFrom -}}
+{{- $flag := dict "eng.1" "gb-eng" "esp.1" "es" "ger.1" "de" "ita.1" "it" "fra.1" "fr" "por.1" "pt" "ned.1" "nl" "bel.1" "be" "sco.1" "gb-sct" "tur.1" "tr" "aut.1" "at" "sui.1" "ch" "gre.1" "gr" "den.1" "dk" "nor.1" "no" "swe.1" "se" "rus.1" "ru" "usa.1" "us" "pol.1" "pl" "cze.1" "cz" -}}
 {{- $short := dict "eng.1" "EPL" "esp.1" "La Liga" "ger.1" "Bundesliga" "ita.1" "Serie A" "fra.1" "Ligue 1" "por.1" "Portugal" "ned.1" "Netherlands" "bel.1" "Belgium" "sco.1" "Scotland" "tur.1" "Turkey" "aut.1" "Austria" "sui.1" "Switzerland" "gre.1" "Greece" "den.1" "Denmark" "nor.1" "Norway" "swe.1" "Sweden" "rus.1" "Russia" "eng.2" "Championship" "esp.2" "La Liga 2" "ger.2" "2. Bundesliga" "ita.2" "Serie B" "fra.2" "Ligue 2" "usa.1" "MLS" "pol.1" "Poland" "cze.1" "Czechia" "x" "other" -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "ARK Ranking") "icon" "soccer" "filter" "League" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Club,League,Rating,Off,Def,xPts,Title" "gfxDate" (lower ((time .asof).Format "Jan 2, 2006")) "gfxMax" "25") -}}
 {{- $rows := slice }}{{ range .power }}{{ $rows = $rows | append (merge . (dict "lgName" (index $short .lg | default .lg))) }}{{ end }}
@@ -29,7 +30,7 @@
   <tr data-ti="{{ $i }}">
     <td class="cfb__rk">{{ .rk }}</td>{{ partial "rkmove.html" (dict "r" . "from" $mvFrom "fmt" "%+.2f" "mul" 1) }}
     <td data-v="{{ .n }}" style="white-space: nowrap"><img class="cfb__logo" src="/img/soccer/{{ .id }}.png" alt="" width="20" height="20" loading="lazy"> <button type="button" class="cfb__who" aria-expanded="false" title="team breakdown">{{ .n }}</button></td>
-    <td>{{ index $short .lg | default .lg }}</td>
+    <td style="white-space: nowrap">{{ with index $flag .lg }}<img class="flag" src="/img/flags/{{ . }}.png" alt="" width="16" height="11" loading="lazy"> {{ end }}{{ index $short .lg | default .lg }}</td>
     <td class="cfb__num" data-v="{{ .rating }}">{{ partial "num.html" (slice "%+.2f" (float .rating)) }}</td>
     {{- partial "rankodds-td.html" (dict "r" . "tops" (slice 1 4 10)) }}
     <td class="cfb__num" data-v="{{ if ne .pts nil }}{{ .pts }}{{ end }}">{{ .rec | default "—" }}</td>

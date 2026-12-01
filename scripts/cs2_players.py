@@ -170,7 +170,7 @@ def ratings(M, c, T, p):
     # through few maps, so opponent credit alone left their ratings high (S/A-exposed fives beat the rating prediction
     # by .037 round share per unit of share gap, t 13.7)
     lift = p.get("ssg", 0.0) * sa_share(M, T) if p.get("ssg") else 0.0
-    for _ in range(6):
+    for _ in range(int(p.get("it", 6))):   # opponent passes (32 since Nov 30 2026, scripts/research/rwa_ark_nov30/cross_cs2.py)
         th_row = (theta + lift)[M.p]
         opp = th_row[M.five[M.g, 1 - M.side]].mean(1)
         adj = c + p["opp"] * opp
@@ -254,7 +254,7 @@ def tiers(teams, bo3, days=180):
 
 TUNE = ("2024-07-01", "2025-06-30")
 HELD = ("2025-07-01", "2099-12-31")
-DEF = {"h": 180, "k": 300, "opp": 1.0, "prior": 0.0, "a": 1.0}
+DEF = {"h": 180, "k": 300, "opp": 1.0, "prior": 0.0, "a": 1.0, "it": 32}   # it: opponent passes (rwa_ark_nov30/cross_cs2.py, cross_cs2_game.py)
 
 
 def months(a, b, last):
@@ -825,14 +825,30 @@ def nat_code(c):
     return c if len(c) == 2 and c.isalpha() else None
 
 
+# the regions of scripts/team_flag.mjs (the 1NT pages' rule; keep the two lists equal, `--test` checks the cases)
+_REG = {
+    "r-na": "us ca mx pr vi gt bz sv hn ni cr pa cu do ht jm bs bb tt ag dm gd kn lc vc bm gl",
+    "r-sa": "ar bo br cl co ec gy py pe sr uy ve fk gf",
+    "eu": "al ad at by be ba bg hr cy cz dk ee fo fi fr de gi gr hu is ie im it xk lv li lt lu mt md mc me nl mk no pl pt ro ru sm rs sk si es se ch ua gb va tr ge am az kz",
+    "r-asia": "cn jp kr kp tw hk mo mn in pk bd lk np bt mv id my sg th vn ph kh la mm bn tl ae sa qa kw bh om ye iq ir jo lb sy il ps af uz tm tj kg",
+    "r-oce": "au nz fj pg nc pf ws to vu sb ki fm mh pw nr tv",
+    "r-af": "za ng eg ma dz tn ly ke gh et tz ug rw sn ci cm ao mz zm zw bw na mg mu sd ss so dj er ml ne td bf bj tg gn sl lr gm gw cv mr ga cg cd cf gq st sc km ls sz mw bi",
+}
+REGION = {c: r for r, cs in _REG.items() for c in cs.split()}
+
+
 def team_flag(nats):
-    """Team flag from the latest five's nationalities: the code 3+ of them share, else "eu" (a mixed roster, any
-    region); None when fewer than 3 nationalities are known."""
-    c = Counter((n or "").lower() for n in nats if n)
-    if sum(c.values()) < 3:
+    """Team flag from the latest five's nationalities (Noah, Nov 30): the country 3+ of them share, else the region 3+
+    share ("r-na", "r-sa", "r-asia", "r-oce", "r-af"; a European majority keeps "eu"), else "eu" (a mixed roster); None
+    when fewer than 3 nationalities are known."""
+    cc = [(n or "").lower() for n in nats if n][:5]
+    if len(cc) < 3:
         return None
-    code, k = c.most_common(1)[0]
-    return code if k >= 3 else "eu"
+    code, k = Counter(cc).most_common(1)[0]
+    if k >= 3:
+        return code
+    rr = Counter(REGION[c] for c in cc if c in REGION).most_common(1)
+    return rr[0][0] if rr and rr[0][1] >= 3 else "eu"
 
 
 def fv_of(x, mu, sd):

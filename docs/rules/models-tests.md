@@ -24,6 +24,12 @@
 - The pull request that runs a hand retest adds `result` {d, v, e, tt, pr} to its entry and ends with its ARKLOG line.
   ARKLOG > retests and the Process overview show what is scheduled and what has run.
 
+## Public metrics
+
+- Each value metric is compared with the public metrics of its kind on the same held-out test (Noah, Nov 29). Where
+  ours trails, keep working on it; where it leads, widen the margin; every change still ships only through its gate.
+- A changed input goes to every model that reads it the same day (refit, then gate).
+
 ## Lockbox
 
 - The 2026-27 seasons are a lockbox: no threshold, term choice, refit selection or "held" check may read their

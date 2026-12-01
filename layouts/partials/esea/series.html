@@ -1,6 +1,7 @@
 {{- /* series box score: one line per player summed over the maps of a multi-map match (Bo3 etc.).
        Counts are summed; ADR, RWA and Rating are round-weighted means over the maps played; HS% is
-       kill-weighted. Series MVP = best series RWA on 1NT. Returns dict "players" "opp" "rf" "ra"
+       kill-weighted. Series MVP = data/esea.json smvp (scripts/series_mvp.mjs: best round-weighted series ARK Rating on 1NT among the
+       players in half its rounds), flagged "seriesMvp"; "mapMvps" counts each line's map MVPs in the series. Returns dict "players" "opp" "rf" "ra"
        "w" "l" (map wins / losses) "rounds". Context: one data/esea.json match row. */ -}}
 {{- $out := dict "rf" 0 "ra" 0 "w" 0 "l" 0 }}
 {{- $rf := 0 }}{{ $ra := 0 }}{{ $w := 0 }}{{ $l := 0 }}
@@ -10,7 +11,7 @@
   {{- $s := newScratch }}{{ $names := slice }}
   {{- range $maps }}{{ $mr := add (int (.rf | default 0)) (int (.ra | default 0)) }}{{ range (index . $side) }}
     {{- $r := int (.rounds | default $mr) }}
-    {{- $o := $s.Get (printf "p:%s" .name) | default (dict "name" .name "country" .country "pid" .pid "k" 0 "d" 0 "a" 0 "entries" 0 "entryWins" 0 "clutch" 0 "k3" 0 "k4" 0 "k5" 0 "util" 0 "flashed" 0 "rounds" 0 "adrR" 0.0 "hsK" 0.0 "rwaR" 0.0 "rwaN" 0 "ratR" 0.0 "ratN" 0) }}
+    {{- $o := $s.Get (printf "p:%s" .name) | default (dict "name" .name "country" .country "pid" .pid "k" 0 "d" 0 "a" 0 "entries" 0 "entryWins" 0 "clutch" 0 "k3" 0 "k4" 0 "k5" 0 "util" 0 "flashed" 0 "rounds" 0 "adrR" 0.0 "hsK" 0.0 "rwaR" 0.0 "rwaN" 0 "ratR" 0.0 "ratN" 0 "mapMvps" 0 "elo" .elo) }}
     {{- if not (in $names .name) }}{{ $names = $names | append .name }}{{ end }}
     {{- $o = merge $o (dict
         "k" (add $o.k (int (.k | default 0))) "d" (add $o.d (int (.d | default 0))) "a" (add $o.a (int (.a | default 0)))
@@ -21,20 +22,21 @@
     {{- if ne .rwa nil }}{{ $o = merge $o (dict "rwaR" (add $o.rwaR (mul (float .rwa) $r)) "rwaN" (add $o.rwaN $r)) }}{{ end }}
     {{- if ne .rating nil }}{{ $o = merge $o (dict "ratR" (add $o.ratR (mul (float .rating) $r)) "ratN" (add $o.ratN $r)) }}{{ end }}
     {{- if and (not $o.country) .country }}{{ $o = merge $o (dict "country" .country) }}{{ end }}
+    {{- if .mapMvp }}{{ $o = merge $o (dict "mapMvps" (add $o.mapMvps 1)) }}{{ end }}
     {{- $s.Set (printf "p:%s" .name) $o }}
   {{- end }}{{ end }}
   {{- $rows := slice }}
   {{- range $names }}{{ $o := $s.Get (printf "p:%s" .) }}
-    {{- $ln := dict "name" $o.name "country" $o.country "pid" $o.pid "k" $o.k "d" $o.d "a" $o.a "entries" $o.entries "entryWins" $o.entryWins "clutch" $o.clutch "k3" $o.k3 "k4" $o.k4 "k5" $o.k5 "util" $o.util "flashed" $o.flashed "rounds" $o.rounds
+    {{- $ln := dict "name" $o.name "country" $o.country "pid" $o.pid "elo" $o.elo "mapMvps" $o.mapMvps "k" $o.k "d" $o.d "a" $o.a "entries" $o.entries "entryWins" $o.entryWins "clutch" $o.clutch "k3" $o.k3 "k4" $o.k4 "k5" $o.k5 "util" $o.util "flashed" $o.flashed "rounds" $o.rounds
         "adr" (cond (gt $o.rounds 0) (math.Round (div $o.adrR $o.rounds)) 0)
         "hs" (cond (gt $o.k 0) (math.Round (div $o.hsK $o.k)) 0)
-        "sort" (cond (gt $o.rwaN 0) (div $o.rwaR $o.rwaN) -99.0) }}
+        "sort" (cond (gt $o.ratN 0) (div $o.ratR $o.ratN) (cond (gt $o.rwaN 0) (div (div $o.rwaR $o.rwaN) 100.0) -99.0)) }}
     {{- if gt $o.rwaN 0 }}{{ $ln = merge $ln (dict "rwa" (div (math.Round (mul (div $o.rwaR $o.rwaN) 10)) 10)) }}{{ end }}
     {{- if gt $o.ratN 0 }}{{ $ln = merge $ln (dict "rating" (div (math.Round (mul (div $o.ratR $o.ratN) 100)) 100)) }}{{ end }}
     {{- $rows = $rows | append $ln }}
   {{- end }}
   {{- $rows = sort $rows "sort" "desc" }}
-  {{- if and (eq $side "players") $rows }}{{ $top := index $rows 0 }}{{ if ne $top.rwa nil }}{{ $rows = slice (merge $top (dict "mapMvp" true)) | append (after 1 $rows) }}{{ end }}{{ end }}
+  {{- if eq $side "players" }}{{ $sm := "" }}{{ with $.smvp }}{{ $sm = .name }}{{ end }}{{ $r2 := slice }}{{ range $rows }}{{ $r2 = $r2 | append (cond (eq .name $sm) (merge . (dict "seriesMvp" true)) .) }}{{ end }}{{ $rows = $r2 }}{{ end }}
   {{- $out = merge $out (dict $side $rows) }}
 {{- end }}
 {{- return merge $out (dict "rf" $rf "ra" $ra "w" $w "l" $l "rounds" (add $rf $ra)) }}

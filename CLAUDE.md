@@ -7,7 +7,8 @@
   secrets, private client or business work, personal contact details and betting stakes stay in memory only.
 - Design ([docs/rules/design.md](docs/rules/design.md)): pixel art, purple / teal / lilac (iris #5b46c2 for bars and tags, no plum), one font (MS PGothic), no
   emoji, team logos full colour, ARK stars platinum with the 5-star+ shimmer, table/player/team GFX 4:5 (other cards 16:9), no overlap, boxed
-  column groups, every page works on a phone.
+  column groups, every page works on a phone. A table GFX keeps every column at any row count (to 100): past one card it is a numbered
+  set of 4:5 cards, never a narrower table (Noah, Nov 30; `__gfxRows` on paged boards).
 - Copy ([docs/rules/copy-voice.md](docs/rules/copy-voice.md)): minimal text, no blurbs; everything published in Noah's
   voice (academic, his own words, Oxford commas, no LLM phrasing or marketing); ARKLOG never logs copy cleanups or
   mentions AI; one PROCESS #N article a month; every article gets an articleGFX card (each section's key words, a comma list).
@@ -86,17 +87,21 @@
 - Every piece is a whole, solid cut: no part of it knocked out to the background, nothing half see-through, no stray bits.
   `scripts/catalogue_check.py` (build gate) fails a cut with holes, bleed or loose bits; real gaps (chains, straps) go in its
   OPEN list and clear acrylic in CLEAR only after a look. The tiles keep each piece clear of the caption and the small NEW tag.
+- Finish (Noah, Nov 29): after a new cut, `python3 scripts/catalogue_refine.py` (rim alpha set again against the store photo kept under
+  the clear pixels, loose bits dropped, tight crop, 4 clear px on every side; the gate fails any other margin). It never fills or
+  removes part of a piece: leftover background inside a cut (floor shadow, a model's neck) is fixed by hand after a look, since
+  segmentation models and colour floods both took parts of pieces when tried. Save cuts with `exact=True` so the photo stays under them.
+  Same file names, so the outfit layout (which reads each cut's alpha in the browser) needs nothing.
 - SHUFFLE tab (was OUTFITS; Noah, Nov 29): `layouts/shortcodes/arkndjlfits.html`, after `arkndjlcatalog` in content/arkndjl-catalog.md; `#shuffle`
   opens it (old `#outfits:<ids>` links too). *OUTFITS (`#outfits`) is every outfit Noah starred (a star beside check / X, his key only; `fitstars` in worker/site.js, a star is also his check,
-  replacing an X, and moves on to the next outfit like a check), in a random order drawn once a visit (its own SHUFFLE redraws it), each card opening in SHUFFLE. Check / X counts are public; the page refetches /api/fits each minute. Visitors (no key) get an outfit Noah
-  checked seven shuffles in ten (`noahPick`) until they have seen or rated them all. The browser reads each wearable cutout's colours (OKLab k-means) and scores outfits on colour rules (hue harmony,
+  replacing an X, and moves on to the next outfit like a check), in a random order drawn once a visit (its own SHUFFLE redraws it), each card opening in SHUFFLE. The check / X buttons, their counts, piece stars and RATINGS are private (Noah, Nov 29): they show only when the page holds his rating key, checked against the worker's SHA-256 (`PRIV` in arkndjlfits.html), so only he votes; the page refetches /api/fits each minute. The browser reads each wearable cutout's colours (OKLab k-means) and scores outfits on colour rules (hue harmony,
   palette size, neutral anchor, value contrast, near misses such as black on navy, saturation balance, echo); shuffle shows only
   82 and up (`THRESH`). A rule set, not a fitted model (no labels to test on). Never edits data/arkcatalog.json.
 - Outfit ratings (Noah, Nov 29): a check and an X for everyone (`/api/fits` in worker/site.js; visitors one vote an outfit, 300 a day
   per IP; Noah's carry his rating key, kept only in memory, opened once with `?rate=<key>`). No jacket over a hoodie, sweater or zip
   (one outer layer). `scripts/outfits_fit.py` (process-refresh.yml) refits the seven weights on his votes (visitors at .3), shrunk
   to the hand weights; ships at 40 of his votes (10 each way) when held-out log loss beats the hand weights at t <= -2, and the line
-  when its held-out accuracy holds; `data/outfits_fit.json`, retest `outfits_weights`. Shuffle skips outfits Noah gave an X.
+  when its held-out accuracy holds; `data/outfits_fit.json`, retest `outfits_weights`. Votes never change what a shuffle draws (Noah, Nov 29): no piece is weighted by checks or Xs, an outfit rated X can come up again, and visitors are not shown his checked outfits first (the 7-in-10 `noahPick` is gone).
 - Piece types (Noah, Nov 29): every wearable piece is tagged by rules (cat, aes = street / fan / heritage / band / lux / basic, team,
   formality 1-3; `tag()` in outfits_fit.py -> `data/outfits_tags.json`). Type pairs (cat x cat, aes x aes, same team / two teams,
   formality spread) enter as ridge terms on top of the colour score; they ship at 60 of Noah's votes when held-out log loss beats
@@ -106,7 +111,7 @@
   `PIECE_LAMBDA` 6, a star = .5 log-odds); `pieces` in data/outfits_fit.json, and the page refits the same model live on every vote
   (`liveStars` in arkndjlfits.html; keep its constants equal to the Python ones). Drawn as ARK stars on the OUTFITS list and RATINGS (never on the PIECES
   tiles; Noah, Nov 29), hover gives the votes behind them.
-- RATINGS tab (was STARS; Noah, Nov 29): PIECES | SHUFFLE | *OUTFITS | RATINGS, `#ratings` (old `#stars` too); every wearable piece ranked by its piece stars (ties by the unrounded term),
+- RATINGS tab (was STARS; Noah, Nov 29; private, key only): PIECES | SHUFFLE | *OUTFITS | RATINGS, `#ratings` (old `#stars` too); every wearable piece ranked by its piece stars (ties by the unrounded term),
   columns rank, piece (pinned), slot, stars, term, and Noah's / visitors' N and CHK% (`y` / `yv` in `pieces`), and * = outfits with it Noah starred; every header sorts.
 - Outfit GFX (Noah, Nov 29): a GFX button on SHUFFLE and on every *OUTFITS card draws a 4:5 card (`buildOutfit` in gfx.js from
   `window.__arkOutfit` in arkndjlfits.html), kept minimal (Noah): black frame, the outfit scaled to fill the stage, a teal italic #n
@@ -121,13 +126,16 @@
   photos that already show a pair are listed in `PAIR` (a new pair photo goes there). The jacket sits left of the outfit, clear of it.
   The body's axis on a top is the median of three reads (hem, neck, widest rows); a hat sits on a hood; pants or shorts shot at a tilt are turned level
   from the waistband's slope before anything reads them (`level()`, 2.5 to 15 degrees); under shorts the shoes stay at the ankles.
-  Jewelry stacks (Noah, Nov 29): a shuffle draws 0 to 5 pieces of jewelry and one bag or other accessory at most; several necklaces hang layered, each a
-  step longer; on the card the numbers of worn pieces sit in the gap beside the cloth and side jewelry is numbered on its open side. Worn on the body at true size (`WORN`; Noah, Nov 29): every necklace, chain and pendant photographed
+  Jewelry stacks (Noah, Nov 29): a shuffle draws 0 to 5 pieces of jewelry, one watch at most, and one bag or other accessory at most; several necklaces hang layered, each a
+  step longer; on the card the numbers of worn pieces sit in the gap beside the cloth and side jewelry is numbered on its open side. Only necklaces lie on the outfit (`WORN`; Noah, Nov 29): every necklace, chain and pendant photographed
   hanging goes over the neck, from where the collar meets it, sized so its two strands leave the photo a neck's width apart (a chain laid flat or a
-  pendant with no chain is in `FLAT` and stays beside); bags made to be worn go on the body (crossbody or sling on the chest, fanny pack or belt bag at
-  the waist). Everything else goes beside the outfit: carried bags, belts, wallets, pouches, rings, bracelets, earrings, watches, jewelry larger
-  than life so the detail shows. Tops and jackets are sized on the cloth, not the photo: neck to hem on the body's axis is the back length (`cm()`),
+  pendant with no chain is in `FLAT` and stays beside). Everything else goes beside the outfit: every bag, belts, wallets, pouches, rings, bracelets,
+  earrings, watches, jewelry larger than life so the detail shows. Dark pieces keep a faint rim against the dark page (board, *OUTFITS and card).
+  Tops and jackets are sized on the cloth, not the photo: neck to hem on the body's axis is the back length (`cm()`),
   so a hood does not shrink the hoodie under it.
+- Accessory labels (Noah, Nov 29): beside the outfit the accessories stand in groups by kind, each under a small lowercase teal italic word that counts them
+  (bracelet / bracelets, bag, watch, rings; its room is a fixed share of the board, `LABPH` / `LABPW`, so the word never touches a piece at any tile size; `kind()` / `plural()` in arkndjlfits.html, `labs` on the layout), flush on one column's inner edge; a second
+  column on the left only when the first is taller than the outfit and no jacket stands there. On the card the numbers of a column line up on its outer edge.
 - Outfit accessories (Noah, Nov 29): only what is worn or carried on the body. The catalogue types books, mugs, magnets and bobbleheads as "acc"
   too, so an "acc" row enters outfits only when its name or maker says bag, pouch, wallet, card case, belt or glasses (`$worn` in arkndjlfits.html);
   a new kind of wearable goes in that list. Socks and arm sleeves stay out. All jewelry is in.
@@ -137,6 +145,205 @@
   brands and anti-brands grids (`catbrands.html` partial, `data/catalogue_brands.json`).
 - Teams (Noah, Nov 29, rule of thumb): an outfit with pieces from two franchises loses 10 points a team past the first (`TEAM_PEN`),
   not a block; once the type pairs ship, their fitted `team:two` term replaces it.
+
+## Caster hub (1NT > caster, /1nt/#caster; Noah, Nov 30)
+
+- For 1NT's caster: twelve windows (`layouts/shortcodes/n1cast.html`: match, win chance, tape, maps, veto, players, duels, form, path,
+  common opponents, keys, box score) and the OBS browser sources at `/1nt/cast/?s=<scene>` (`layouts/_default/cast.html`, transparent
+  1920 x 1080; `&pos=top|bottom`, `&w=<px>`; scenes listed in cast_obs.exe). One renderer draws both: `assets/js/cast.js`
+  (`P.<part>`), styles `layouts/partials/castcss.html`, sized in em so a scene scales. A new part = a `P.<name>`, a window and a scene.
+- Data: `scripts/cast.mjs` cuts `static/data/cast.json` from the preview in data/esea.json (esea.yml reruns it; nothing fetched,
+  fitted or typed, a finished match is held an hour); the live half is `live/1nt.json` (`scripts/nt_live.mjs`: picks, each map's
+  score, each finished map's box score). FACEIT's Data API has no round-by-round score, so the hub moves on the veto and each map.
+  The page reads the live file from GitHub's API every 150 s while a match is hot (60 reads an hour an address), else the raw host.
+  `node scripts/cast.mjs --test` after a change; `node scripts/nt_live.mjs --dump <match id>` prints any room's state.
+- Official maps only, all of 1NT (Noah, Nov 30): every number shown on the 1NT page and the caster hub is from official maps (league,
+  cups and qualifiers under a team name, last 90 days; no pugs, no scrims): roles, plus stats, Role+, the rolling form table,
+  lineups, map records. `rollingRole()` in `scripts/fetch_esea.mjs` reads a role from official maps only (none under 100 official
+  rounds); the `off` line (`offLine()`) is each roster row's official line. LAURSEN_111 keeps its own pug windows. The role
+  is the page's one rule (`roleFrom()`: AWPer at 25% sniper kills, else the highest of entry / support / lurker, else rifler) and
+  `mix` is its split, drawn as a bar. Role+ (`rolePlus()`, `ROLE_BASE`): his role's own plus stat against the Main players in that
+  role, 100 = the average one, 10 = one SD. Player cards: `P.player`, `/1nt/cast/?s=player&p=<name>`, radar against the role average.
+  One model input still reads pugs until it passes on official maps (retest `esea_grade_official`): the win model's player
+  grade (.20); it is not shown. The map chance is league only (`mapDevs`).
+- Plus stats (Nov 30; `PLUS` / `plus()` in fetch_esea.mjs): baseline = Main players with 200+ rounds over the archive's last three
+  seasons (`research/esea_matches.json.gz`), 100 = average, 10 = one SD. Forms picked held out (`scripts/research/plus_nov30/test.mjs`
+  -> `research/plus_nov30.json`: first half of a player's league maps predicting the stat's target in his second, t >= 2 on Main
+  and again on Advanced + Intermediate): Entry+ value + share + opening kills (r .403 to .423), Duel+ share shrunk by 80 + KPR,
+  Multi+ + KPR (.589 to .609), Clutch+ = clutch kills a round (.055 to .290; conversion % did not repeat), Util+ damage + flashed +
+  successes (.722 to .773), Surv+ deaths against team rounds lost (.472 to .574), all but Duel+ and Clutch+ shrunk by 150 rounds;
+  AWP+ unchanged (retest `plus_awp_variants`). A new form ships only through that test.
+- Live rounds (Nov 30, Mikey's idea): CS2 Game State Integration on the caster's own client. `static/1nt/gsi/1nt-gsi.mjs` (Node, no packages,
+  `--test`) is a relay he runs on his machine with `gamestate_integration_1nt_cast.cfg` in CS2's cfg folder; it counts kills, damage and
+  grenades thrown by half and serves `http://127.0.0.1:3111/state`. A scene or the hub reads it only with `?gsi=1` (`gsiOf()` in cast.js):
+  round score on the scorebug, `P.live` (this map, ADR against his league ADR) and `P.pop` (one stat at a time for round breaks). Never poll
+  localhost without the flag. cast_topics (`P.topics`) lists interview topics from league numbers and each map's box score; topics from demo
+  files wait on demo access (FACEIT's Downloads API or the .dem files).
+- MVPs and the box score card (Noah, Nov 30): a map MVP a map (best map ARK Rating on 1NT) and a series MVP a series of two or more played maps
+  (`scripts/series_mvp.mjs`, `--test`; `smvp` on the match row, `seriesMvps` on the season rows: best series ARK Rating, map rating weighted by rounds,
+  among players in half the series' rounds; ties to more kills). The two are always counted and labelled apart (MVP / SERIES MVP, S MVP column).
+  Box score GFX = `buildEseaMatch` in gfx.js from `layouts/partials/esea/boxgfx.html` (16:9: logos, team and player flags, ranks, mean FACEIT
+  elo with the FACEIT badge, both tables, round differential, team totals, MVP panel). The chart draws only the scores FACEIT reports (`h` on
+  a map: first half, second half, overtime; a map without them is one segment), never invented rounds. Opponent logos are same-origin copies
+  in `static/img/1nt/opp/` (this season's opponents, kept by fetch_esea.mjs). Process entry "Map MVP / series MVP (1NT)".
+- Country flags (Noah, Nov 30): every country has a pixel flag, so no player's flag comes up missing. Every country is cut from
+  the flag-icons SVGs by `scripts/px_flags_auto.mjs` on a 32 x 22 grid (half-unit pixels in the same 16 x 11 `px-flag-<code>`
+  box; a colour rare on the flag, a star or an emblem, outweighs the field in its cell; hand fixes in its `FIX`) into
+  `scripts/data/px_flags_auto.json` (rerun by hand, then `scripts/pixelart.py`). The flags drawn by hand in pixelart.py stay
+  for the codes the file leaves out (region plates, EU, IL). The GFX draws the code in a tag if one is ever missing.
+- FACEIT elo, no stars (Noah, Nov 30): no star grade anywhere on 1NT (pages, caster scenes, fanGFX / teamGFX). A player or a five
+  is shown by FACEIT elo beside the pixel FACEIT mark in teal (`px-faceit` in scripts/pixelart.py; `esea/elo.html`, `elo()` in
+  cast.js, `drawElo()` in gfx.js), column label "FACEIT". `grade()` / `talent` in fetch_esea.mjs stay as the win model's input only.
+- Logo (Noah, Nov 30): 1NT's logo is the team's own (the disco ball, `static/img/1nt/1nt-logo.webp`, and the 800 px copy
+  `1nt-logo-800.webp` that `n1Logo` in gfx.js draws on cards), on every page, card and scene; never the pixel redraw (`px-1nt`).
+
+## LAURSEN_111 daily recap (stats > daily_report.exe; Nov 30)
+
+- `scripts/lz_daily.mjs` cuts `data/lz_daily.json` from data/esea.json (esea.yml reruns it; nothing fetched): his PUGs and the ESEA
+  maps he played by ET day (a day runs to 6 AM), last 14 days played. Unlike the 1NT pages and the caster hub, his own recap counts
+  pugs. Each day: six numbers (RWA, Rating, K/D, ADR, HS%, KPR) against his 20 games before the day (point in time, `base` / `vs`,
+  z in standard errors), FACEIT elo change from `pugs.trend` (FACEIT icon, never stars), Role+ and the plus stats on the day's rounds
+  (`plusOf()`, the same formulas as `plus()` in fetch_esea.mjs on `plusBase.B` / `.S`; keep the two equal; no Clutch+ on a pug day, pug rows carry no clutch kills), chips (ace, 4K, 3K, opening
+  duels, clutches, team MVPs, best game), RWA by game against the baseline, the day by map. Descriptive, no gate.
+  `node scripts/lz_daily.mjs --test` after a change.
+- League and PUGs apart (Noah, Nov 30): never one record for the day. Each league series is one result with the ESEA mark
+  (`static/img/1nt/esea-mark.svg`, the league's own logo in its green #0E9648; `partials/esea/lgmark.html`, chips `esea/lzrec.html`), the PUG record
+  beside it ("W 2-1" and "pugs 0-1"); `lg` / `pug` on each day hold each kind's line against his games of that kind before. The table and
+  the card group league maps and PUGs under their own lines, and league columns on the RWA chart are tinted with the mark under them.
+- Page: `esea part="daily"` in layouts/shortcodes/esea.html (`lzd__` styles). GFX: `buildDaily` in gfx.js (mode `lz-daily`, 4:5),
+  drawn from the day's own JSON on the button. A new stat = a field in lz_daily.mjs, a cell on the page and on the card.
+
+## 1NT accolades (1NT > accolades, /1nt/#accolades; Noah, Nov 30)
+
+- `scripts/esea_accolades.py` -> `data/esea_accolades.json` (esea.yml after milestones; `--test`), drawn by `layouts/shortcodes/n1acc.html`
+  (trophy case shelf, player awards, league finishes, cups) with pixel trophies `layouts/partials/px/trophy.html`. Nothing typed: finishes,
+  playoffs and division ranks from data/esea_milestones.json, cups from the FACEIT history under the 1NT name, prize money from FACEIT's
+  Season Finals table. A player honor = top 10 or top 10% of the division pool on RWA, ARK, ADR, K/D, KPR or HS%. MVP counts live in the
+  MVP tracker, not here. The playoff seed = the final regular-season standing (Seed column, shelf cups).
+- MVP tracker (1NT > accolades, one tab with the trophy case since Dec 1, Noah; old `#mvps` ALIASed): `mapLog` in data/esea.json (fetch_esea.mjs: every official 1NT map from the history file and
+  this season, map MVP and each player's [name, RWA, ARK, rounds], `smvp` from `scripts/series_mvp.mjs` on 2+ map series) ->
+  `scripts/esea_mvps.py` -> `data/esea_mvps.json` -> `layouts/shortcodes/n1mvp.html` (mvp_count.exe, mvp_tracker.exe; player_form.exe
+  on the history tab: RWA and ARK map by map, 10-map rolling line by rounds). Map MVPs and series MVPs are separate awards, never summed.
+
+## 1NT next events (1NT > next events, /1nt/#next-events; Noah, Nov 30)
+
+- `scripts/next_events.mjs` -> `data/next_events.json` (esea.yml step, pulls once every 3 hours; `--test` in the build gate), drawn by
+  `layouts/shortcodes/n1events.html`: upcoming North American events 1NT can enter, cash prizes only. FACEIT championships (Data API
+  upcoming list: region NA, every game server location in North America, a region lock or a signed-up field at least half
+  North American (Noah, Dec 1: the TimHunt Cup was NA servers with a mostly Russian field), a 5v5 premade event, a public join policy, a cash amount in the organiser's text; FACEIT's own cups pay
+  points and never show), ESEA League's next season (registration window from the team-leagues web API), bo3.gg open qualifiers in
+  North America and the ESEA Season Finals while 1NT has a path (`bracket.odds.po`). Invite and closed events are left out.
+- Eligibility is read for 1NT's five (most official maps this season, FACEIT elo -> level): skill and elo caps that the five break drop
+  the event; other conditions show as notes. Prize, entry fee and the signup link are read from the description, else the FACEIT page.
+- The pixel check = registered: FACEIT subscriptions (the 1NT team, or a team with three of its members), an S<N> league name in 1NT's
+  tournaments, or an id in `registered` of `data/next_events_manual.json`; events no source lists go in its `events`. Rows past their
+  start hide in the browser. Columns sort; the strip filters subsets (open, league, qualify, registered).
+
+## 1NT game model (preview win chance, league pricer, bracket odds; Nov 30)
+
+- Map chance = sig(.316 x FACEIT logit + 14.2 x RWA gap) in `scripts/fetch_esea.mjs` (`RWA_W`), a Bo3 compounded, then the series
+  shrink (Noah's call, Nov 30): series logit x c, c read from `data/esea_game_research.json` temperature.bo3.c_now (`SERIES_T`,
+  `seriesT()`; preview, `quote()` and so the bracket sim). Held Main series said at 80%+ won 79% of 70; the out-of-sample fit missed
+  the gate in Main (t -0.34), retest `esea_series_shrink`.
+- Tests: `scripts/research/esea_game_nov30/` (`prereg.md` first; `feats.py` builds point-in-time rows for every league match in
+  research/esea_matches.json.gz, then `test_a.py` slope, `test_b.py` inputs, `test_a2.py` shrink -> `data/esea_game_research.json`).
+  Failed Nov 30: the slope from earlier seasons, world rating, form (60 / 180 day, last five), season residual, record, team Elo,
+  head to head, continuity, experience, rest, side 1, playoffs, the likely maps' value (`test_c.py`, `esea_likely_maps`); a curve on the gap beat a line but tied the live model (retests
+  `esea_rwa_slope`, `esea_game_inputs`, `esea_top_curve`). The slope climbs by season (the archive starts at season 53), so fit
+  walk forward on the two seasons before, never pooled.
+- Pugs (Nov 30, `test_d.py`): the elo grade left the win chance (`PREVIEW_W` rating 0; FACEIT elo alone was neutral on the forward
+  log, t .46). League-only map splits (`leagueMapDevs` in scripts/esea_five.mjs) tied the lifetime FACEIT splits and neither beat no
+  map term; Noah switched the map chance and the veto tool to league only (Nov 30): `mapDevs` reads the archive plus this season's
+  maps (names cached in rounds.json `MP`, 60 a run), K and coefficient from data/esea_game_research.json official.map (.105, so the
+  edges are small). Retests `esea_official_maps`, `esea_official_grade`.
+- Playoff stakes (Noah, Nov 30): once the bracket is drawn `s59_stakes` shows the playoffs: odds of Advanced, Season Finals and the
+  title, series wins each takes through the upper and the lower bracket, win / lose this series, the finish split, prizes kept
+  (`scripts/esea_playoffs.mjs` -> `bracket.odds.po` in data/esea.json; `--test` in the build gate). stakesGFX (4:5, `buildEseaStakes` in
+  gfx.js, mode `esea-stakes`, the button in the stakes window): 1NT's path a round through the upper and the lower bracket with the drop a
+  loss takes, each target's odds and series wins, win / lose this series, the finish split, the Season Finals prizes, all read from
+  `bracket.odds.po`, `bracket.gfx` and `format`; a new stakes number = a field in the button's JSON and a block on the card.
+
+## RWA and ARK Rating (ESEA; Noah's question, Nov 30)
+
+- Which leads (`scripts/research/rwa_ark_nov30/`, `prereg.md` first -> `data/rwa_ark_research.json`): ARK Rating leads every
+  descriptive 1NT and LAURSEN_111 surface (box scores, daily recap and its card, the MVP tracker's columns, form charts, season tables
+  and cards, milestones; one map R2 .91 against .51, season round share r .959 against .809), RWA leads every forecast (preview,
+  scouting, team RWA, league pricer, caster matchup; next match log loss .6021 against .6564, next season r .679 against .630).
+  The pro CS2 board has only RWA. A new 1NT table or card picks its lead column by this rule; `headSeason` in data/esea_rwa.json.
+  Noah's call (Nov 30): ARK Rating is the default and the headline number on every table and card, the match day card and the
+  caster hub included (ARK first, RWA right after it, smaller on a card), and picks every award (map MVP, series MVP:
+  `scripts/series_mvp.mjs`, the map sort in fetch_esea.mjs). RWA is always shown beside it as the support number and drives the
+  forecasts as a model input (win chance, team RWA), never as the headline of a player row.
+- RWA form (shipped Nov 30, taken down Dec 1): each stat shrunk on its own (`s` .25), 32 opponent passes (`it`) and the match
+  gap x n / (n + `unc` 100) passed held out (.6021 to .5886, t -3.76) and then failed the registered confirm on matches after
+  every fit (`confirm.py`: 335 season 59 matches .6448 to .6498, t 1.17; the page's forward log .6067 to .6235, t 2.47). The
+  form before it stands: one shrink k 15, preview slope 14.2, Bo3 shrink c .536. The code paths stay behind the settings
+  (`s`, `it`, `unc`, `slope` in data/esea_rwa_fit.json, written only by `ship.py`); retest `esea_rwa_form_s60`. The league
+  archive is added to, never replaced: a fresh pull dropped 2,644 earlier matches, so new matches are merged in by id.
+- ARK Rating keeps its weights: refits on team sums passed on the held map and failed as RWA row values (t 2.46); the credit split
+  inside a five waits on round data from demos (retest `esea_ark_weights_split`). Failed RWA settings: retest `esea_rwa_settings`.
+- Pro CS2 RWA (`cross_cs2.py`): 32 opponent passes shipped Dec 1 (`"it": 32` in `DEF` of scripts/cs2_players.py; the rating's own
+  test t -6.62, the series model check `cross_cs2_game.py` all series log loss .5946 to .5905, top 50 .6486 to .6478); the
+  stat-by-stat and match shrinks failed on tune (retest `cs2_rwa_stab_unc`). RWA beside the world rating passed on NA (t -4.79) and needs every
+  region's box lines to ship (retest `arkrank_rwa_input`).
+
+## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)
+
+- `scripts/esea_world.py` -> `data/esea_world.json` (esea-research.yml, Mondays): every region's ESEA results through
+  `scripts/esea_rate.py`, a player Elo with no pro players inside it, each region's division levels fit on the results
+  (`fit_gaps`, refit every run), then one offset a region onto the pro scale from players whose pro lineup matches their
+  ESEA five by three names (`bridges`, `link`; a name alone is never a bridge). Settings in `data/esea_rate_fit.json`,
+  written only by `scripts/research/arkrank_nov30/world.py` (tune seasons 54-55, held 56 on: log loss .687 to .652,
+  t -4.94). World rank (Noah, Nov 30) is one ladder of ARK's pool and this season's ESEA fives of every region (`w` / `now.vrs`; an ESEA team already on the ARK board counts once); `a` / `now.ark` keep the ARK Ranking equivalent, which seats a five on the CS2 board. The weekly chart and the world milestones are rebuilt from it each run, point in time. A forfeit win counts as a win.
+- The file is replaced only when `check()` passes, and the run ends red otherwise or when the region file is over nine
+  days old. esea.yml starts the workflow when the file is over eight days old; data/freshness.json lists it under esea.
+  `python3 scripts/esea_world.py --test` after a change (build gate). Process entry "World rank".
+- Round 2 (Noah, Nov 30; `scripts/research/arkrank_nov30/factors.py` -> `data/arkrank_factors.json`, read through
+  `esea_rate.factors()`): eleven terms tried held out beside the two ratings. Shipped: head to head over the trailing year in
+  the pro ARK order (`h2h` in cs2_model.build, t -3.86; not yet in the series chance, retest `arkrank_h2h_series`) and playoff
+  series won last season for ESEA fives (4.7 Elo each, t -3.31). Failed: prize money, paid placements, team Elo, S-tier titles,
+  a region constant (pro); team Elo, head to head, win share, division title (ESEA); retests `arkrank_factors_pro` / `_esea`.
+  Idle limit (the idle time past which under half of fives come back with three of the same five): pro 60 days counted back
+  from the last Valve series on file (`arkPool.idle` in data/cs2.json), ESEA 90 days; retest `arkrank_idle`. One five once:
+  an ESEA team is dropped when it shares its name or three players with a ranked pro team, or three players with a later
+  ESEA team (`dedup` in data/esea_world.json).
+- North America rank (Noah, Nov 30): `nar` / `narOf` on `now` and each week = 1NT on the ladder of ARK-rated teams Valve lists in
+  the Americas outside South America (the board's flag) and the active NA ESEA fives, by week the same way as the world rank.
+  Chart: `layouts/partials/esea/wrchart.html` (world_rank.exe), drawn in the browser at the window's pixel size: world (lilac) and
+  North America (teal) in a panel each on its own axis (Noah, Nov 30: round ranks at both ends, best at the top, the rank today written at the
+  end of the line; the last week carries `now`, so the line ends on the rank shown everywhere else), regular-season bands (iris), playoff bands (gold), pixel icons for season start,
+  playoffs, promoted, relegated and best rank, a square a playoff series, a week readout on hover or tap. A new milestone = a
+  7 x 7 bitmap in `IC`, a colour in `COL`, a `marks.push` and a legend row.
+  chartGFX (16:9, `buildEseaChart` in gfx.js, mode `esea-chart`): the same `draw()` (`window.__wrk`) at the card's size, painted rect by rect, with both ranks and the key.
+- Board (Noah, Nov 30): Counter-Strike > ARK Ranking lists the whole ladder (`cs2rank.html`): pro teams at their world rank (`pro[k].w` in
+  data/esea_world.json, their place among pro teams plus the ESEA fives seated ahead) and every active ESEA five (`teams[id].on`), Prize
+  (Valve's ledger, trailing 365 days; ESEA amounts are not on file) and Titles (S-tier events for pro teams, division playoff titles for
+  ESEA fives) as sortable columns, and a Region filter (Europe, North America, South America, Asia, Oceania; Valve's region split by flag,
+  an ESEA five by its league region). Every row carries `data-tk` (the ARK key, or the FACEIT team id for an ESEA five). `pro` is rewritten
+  only when esea_world.py runs.
+- Board flags (Noah, Nov 30): every row has one. A pro team's flag is its five's (`team_flag()` in cs2_players.py, the 1NT rule of
+  scripts/team_flag.mjs with the same region lists: 3 of 5 one country, else 3 of 5 one region = `r-na` / `r-sa` / `r-asia` / `r-oce` /
+  `r-af`, else `eu`); a mixed or unknown five outside Europe takes its Valve region's plate on the board. An ESEA five takes `tflags`
+  in data/esea.json when it has one, else its league region's plate. `px/flag.html` draws region plates (`data-flag` carries the code).
+  Plates (Noah, Nov 30; `scripts/pixelart.py`): a colour a region, teal NA, red SA, orange ASIA, purple OCE, yellow AF (blue is the EU
+  flag's, never a plate's), letters set by hand on an even width so they sit dead centre.
+
+## CS2 team cards (ARK Ranking dropdown and teamGFX; Noah, Nov 30)
+
+- A click on a CS2 ARK Ranking row opens the team dropdown (`layouts/partials/cs2teamjs.html`; the row carries `data-tk`, the
+  cs2.json key for an ARK team and the FACEIT team id for an ESEA five) with a teamGFX button: `buildCsTeam` in gfx.js, 4:5,
+  mode `cs2-team`, `data-gfx-tk`. The 1NT page has the same button beside the season GFX and in the preview (key `1nt`); the
+  old pick/ban teamGFX is gone. Card: rank plaque (world rank when the pack has one, else ARK rank), tiles, trend (1NT world rank by week, else series win
+  share by month) and last ten, trophy case (pixel cups by event tier: S gold, A platinum, B lilac, else teal; medals and arrows for ESEA playoff runs
+  and promotions), finishes, accolades, roster (RWA, or FACEIT elo / level with the px-faceit10 badge, never stars), roster
+  moves, map pool, results, upcoming. A roster flag is the player board's, else bo3.gg's player directory (`nat_of`). Every rank on the card and dropdown is the world rank, pro teams too, never Valve's (Noah, Nov 30). A new box = a list in the pack and a `tbCol` in buildCsTeam and a `box()` in the partial.
+- Data: `scripts/cs2_teamcards.py` -> `static/data/cs2teams/<0-f>.json` (shard = the key's character codes summed, mod 16;
+  the same in gfx.js `csShard` and the partial) and `data/cs2_teamcards.json`; cs2.yml reruns it after a `--pull` of bo3.gg's
+  events with every placement and prize (`scripts/data/cs2_tourn.json.gz`, 60 days back each run, `--full` for all), esea.yml
+  after the accolades. Official matches only. Every accolade is counted from the rows in the pack, never typed. 1NT's trophy
+  case and totals come from `data/esea_accolades.json`, its results and record from data/esea.json. A scheduled series' win
+  chance is the board's two Elo figures (pro) or the league log's line (NA ESEA). FACEIT avatars draw only when saved under
+  static/img/1nt/opp (no CORS header on FACEIT's host). `--test` after a change (build gate).
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
@@ -190,14 +397,41 @@
   then its Philosophy figures, the chart windows of its linked terms, its FV outcome tables, its studies (BYSPORT_FV / BYSPORT_FIG,
   shared partials libterm / libfvtable / libstudy), the sport sheet (`#sheet-<sport>`) and its ARKLOG tests (tally by
   area, latest twelve). New model or metric for a sport: add its term to that sport's links. `/process/#hockey` is the NHL page.
-- Glossary numbers are read from the live fit files in `scripts/library_glossary.py` (never typed in), and
+- Glossary numbers are read from the live fit files in `scripts/library_glossary.py` (never typed in; a line in
+  `research/library_adds*.json` reads one with `{@data/file.json:dotted.key|format}`, formats in `_FMT`), and
   `.github/workflows/process-refresh.yml` reruns the scripts after every board/refit workflow (Noah, Nov 19: always auto-refresh).
-- Glossary GFX cards: every term window has a GFX card button (`assets/js/gfx.js` buildTerm, link `arkndjl.net/process#g-<term>`).
-  `data/glossary_gfx.json` is written by `scripts/glossary_gfx.py` (rerun after a season file or refit): compact cards from
-  `research/glossary_gfx_base.json` (16:9, formula + one picture) and explainer cards (3:4, and 16:9 from the "GFX 16:9" button, `buildWide`: stands for, what, use, formula,
-  held-out test vs similar metrics, distribution/calibration, top 10 from the site's data) from its EXPLAIN builders. Keys =
-  the term exactly as in `data/library.json`; a term with no entry gets the plain card. Test numbers come from backtest files
-  only, reported as they are even when ours does not win.
+- Public metrics (Noah, Nov 29): a value metric's card shows it against the public metrics of its kind on the same held-out
+  test (D-XPM against D-BPM and D-DPM: `scripts/nba_side_research.py` -> `data/nba_side_research.json`, `versus()` in
+  `scripts/gfx_terms/value_bk.py`), reported as it comes out. Where ours trails, it is worked on until it leads, and where it
+  leads, the margin is worked on; every change still ships only through its held-out gate. NBA XPM: a row with no DPM line and
+  under 500 minutes is BPM shrunk toward the low-minute mean by 250 minutes (`nodpm()` in nba_xpm.py; team net R2 .640 to .663);
+  a weight by side failed (retest `xpm_side_weights`). D-XPM takes .4 x z(minutes a game) x MP / (MP + 250) before the team
+  adjustment (`role_d()` in nba_xpm.py, `scripts/research/dxpm_nov30/round4.py`: team defense R2 .411 to .448, net .668 to .676; half the
+  fitted size, retest `xpm_role_d`); on-off by side and box terms failed, nothing passed for offense (`xpm_onoff_side`). pXPM's defensive side reads the board's D-XPM (`dboard()` in nba_xpm.py,
+  round5 / round6: pD-XPM .423 to .468, pXPM .657 to .674; retest `pxpm_d_board`); college pXPM by side leads every public half
+  (`scripts/cbb_pside_research.py`). A changed pXPM goes to the models that read it the same day: OVR refit on it (`scripts/research/dxpm_nov30/ovr_refit.py`,
+  value r .798 to .807, t 8.69; six inputs kept, retest `ovr_role_after_dxpm`), the backup watch grade line refit (`data/backup_age.json`), and the award
+  draw takes the team adjustment off pXPM before adding it back (`tad_` in awards.py). The DPOY voter model missed its gate on the new
+  D-XPM (gain over D-XPM alone .72 to .44, t 1.45) and stays up on the refit weights on Noah's call (Nov 30; `CALL` in awards_research.py,
+  retest `awards_dpoy_after_dxpm`). Soccer GAR a 90 against market value, on-pitch xGD, G+A and npxG+xA a 90:
+  `scripts/soccer_public_research.py` -> `data/soccer_public_research.json` (rerun by hand after a season). NHL WAR against points and goals a 60:
+  `scripts/nhl_public_research.py` -> `data/nhl_public_research.json` (same season on the WAR card, next season in its note). College WAR against the PFSN grade,
+  same season only: `scripts/cfb_public_research.py` -> `data/cfb_public_research.json`. Basketball's shrink and minutes term tried on soccer GAR and NHL WAR / pWAR
+  (`scripts/research/public_nov30/`): soccer minutes an appearance passed but waits on GAR's own fit (retest `soccer_gar_role`), NHL failed (`nhl_war_role`). CBB XPM (`scripts/cbb_side_research.py` -> `data/cbb_side_research.json`): every board row carries 100
+  minutes of the low-minute mean a side (`rxpm_stab` in cbb_xpm.py; next-season team offense R2 .516 to .547, defense .521 to .553);
+  VORX and the fitted models read the unshrunk number (`xpm0`, cbb_xpm_hist.py untouched).
+- Glossary GFX cards (Noah, Nov 29: every metric and term has an entry and a card with a chart): every term window has a GFX
+  card button (`assets/js/gfx.js` buildTerm, link `arkndjl.net/process#g-<term>`). `data/glossary_gfx.json` is written by
+  `scripts/glossary_gfx.py` (rerun after a season file or refit; it prints any term with no explainer, which should be none):
+  explainer cards (4:5 `buildExplain`, and 16:9 from the "GFX 16:9" button, `buildWide`: stands for, what, use, formula, held-out
+  test vs similar metrics, one chart, top 10 from the site's data) from its own builders and one module a section in
+  `scripts/gfx_terms/<section>.py` (`cards(h)`; a key may live in one module only). Charts (`termViz`): dist, cal, bars, scale,
+  line (series, scatter with `dots: 2`); the same chart draws in the term window (`entry_charts` in library_build.py). Keys =
+  the term exactly as in `data/library.json`. Every number on a card is read from a file at build time, never typed; test numbers
+  come from backtest files only, reported as they are even when ours does not win. A metric a board shows with its own formula
+  gets its own entry (`research/library_adds/<section>.json`: add / append / replace) and its hover in `data/terms.json` points
+  at it (O-XPM and D-XPM no longer share the XPM entry). Render check: `node scripts/gfx_terms/render.mjs <outdir> ["term" ...]
+  [--wide]`, then look at the PNGs.
 - Data Sources tab: `{{< datasources >}}` reads `data/data_sources.json`. A new fetcher that pulls from a new outside
   source adds the source there (name, link, what the site takes from it).
 
@@ -435,6 +669,12 @@
   season, the top-ten window and Now / Window / Rebuild instead. xYrs: `term.py` (NFL OTC, NBA B-Ref signings; NHL xTerm).
   Retests: builder_verdict_nba_market, builder_old_nfl (34 and over, NFL t 1.73), builder_extend_short (one-season read ties carry), builder_age_pos (NFL t -3.76), builder_future_score, builder_dev_projection, builder_ovr_input (OVR as a verdict input failed
   Nov 28, `ovr_input.py`: NBA right calls .679 to .672, NHL .622 to .618).
+
+## Runner exception (TEMPORARY until the TLS private feed, Dec 31 2026; Noah, Nov 30)
+
+- GitHub Actions runners may GET `/data/teams/` past Cloudflare's challenge, nothing else: `scripts/gh_runner_allow.py` (site-stats.yml)
+  keeps the `github_actions` IP list from api.github.com/meta and one skip rule (needs secret `CLOUDFLARE_WAF_TOKEN`; README
+  "Runner exception"). `runner probe` workflow = one request, no retry. From Jan 1 2027 the script takes both down; then delete it.
 
 ## Season rollovers (calendar, phases, post days)
 

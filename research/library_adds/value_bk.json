@@ -1,0 +1,105 @@
+{
+ "add": [
+  {
+   "section": "value",
+   "after": "XPM",
+   "entry": {
+    "term": "O-XPM (NBA)",
+    "short": "O-XPM is the offensive half of XPM, the points a player adds on offense per 100 possessions over an average player, as played.",
+    "body": [
+     "It is .5 databallr O-DPM + .5 Basketball-Reference OBPM, the same blend as XPM, and a player with no DPM row uses OBPM alone (*), shrunk toward the low-minute mean by 250 minutes when he has played under 500.",
+     "It carries the offensive side of XPM's team adjustment. Every player on a team moves by one amount, so that the team's minutes-weighted O-XPM × 5 = ORtg - league. A player who changed teams takes each stint's adjustment by his minutes there.",
+     "O-XPM and D-XPM add up to XPM. The spread between players is wider on offense than on defense, and a player's O-XPM carries over to his next season more closely than his D-XPM does.",
+     "Against the public halves it is built from, over nine season pairs, O-XPM on next season's minutes explains {@data/nba_side_research.json:sides.o.metrics.O-XPM.team|d3} of next season's team offense, compared to {@data/nba_side_research.json:sides.o.metrics.O-DPM.team|d3} for O-DPM and {@data/nba_side_research.json:sides.o.metrics.O-BPM.team|d3} for O-BPM, and it is ahead of O-BPM in {@data/nba_side_research.json:sides.o.vs.O-BPM.pairsBetter|s} of the nine pairs and of O-DPM in {@data/nba_side_research.json:sides.o.vs.O-DPM.pairsBetter|s}. Win shares a 48 minutes on that side are at {@data/nba_side_research.json:public.o.OWS/48.team|d3}. The same season's team offense it explains at {@data/nba_side_research.json:sides.o.metrics.O-XPM.describe|d3}, since the team adjustment makes it add up, where O-BPM is {@data/nba_side_research.json:sides.o.metrics.O-BPM.describe|d3} and O-DPM {@data/nba_side_research.json:sides.o.metrics.O-DPM.describe|d3}. Against next season's O-BPM and O-DPM, so that no metric is graded on itself alone, the mean r is {@data/nba_side_research.json:sides.o.metrics.O-XPM.avg|d3}, compared to {@data/nba_side_research.json:sides.o.metrics.O-DPM.avg|d3} for O-DPM and {@data/nba_side_research.json:sides.o.metrics.O-BPM.avg|d3} for O-BPM.",
+     "The no-DPM shrink was tested on next season's team net rating, where R² went from {@data/nba_side_research.json:nodpm.0.net|d3} to {@data/nba_side_research.json:nodpm.250.net|d3} and the next-season player r from {@data/nba_side_research.json:nodpm.0.playerR|d3} to {@data/nba_side_research.json:nodpm.250.playerR|d3}. A separate blend weight for each side failed, since leaving a season pair out the 50/50 blend stayed the best on both sides.",
+     "The rounds that gave D-XPM its minutes term found nothing for offense. Usage, assist rate, true shooting, offensive rebounds, turnovers, threes, and free throw rate on top of the blend ({@scripts/research/dxpm_nov30/round2_o.json:A.all.team|d3} against {@scripts/research/dxpm_nov30/round2_o.json:live|d3}), his own offensive on-off ({@scripts/research/dxpm_nov30/round3_o.json:terms.o.team|d3}), minutes a game, and a minutes shrink on every row all failed held out, so O-XPM is unchanged.",
+     "pO-XPM is the offensive side of pXPM, the projection for next season. It is the same three-season weighting on O-XPM before the team adjustment, shrunk toward its own role mean, -1.5 + .75 ln(1 + MP82 / 100), and it takes three quarters of the aging curve. On next season's team offense it reads {@scripts/research/dxpm_nov30/round5.json:sides.o.pO-XPM.team|d3} against {@scripts/research/dxpm_nov30/round5.json:sides.o.O-XPM.team|d3} for O-XPM, {@scripts/research/dxpm_nov30/round5.json:sides.o.O-DPM.team|d3} for O-DPM, and {@scripts/research/dxpm_nov30/round5.json:sides.o.O-BPM.team|d3} for O-BPM, and on its team-adjusted number it lost, so it stays on the blend."
+    ],
+    "where": "NBA VORX/XPM leaders, rookies, team pages",
+    "sports": [
+     "NBA"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "O-XPM (NBA)",
+   "entry": {
+    "term": "D-XPM (NBA)",
+    "short": "D-XPM is the defensive half of XPM, the points a player saves on defense per 100 possessions over an average player, as played.",
+    "body": [
+     "It is .5 databallr D-DPM + .5 Basketball-Reference DBPM, the same blend as XPM, and a player with no DPM row uses DBPM alone (*), shrunk toward the low-minute mean by 250 minutes when he has played under 500. Positive is good on both sides, so a +2.0 defender takes two points per 100 off what an average player allows.",
+     "Before the team adjustment it takes a term for minutes a game, .4 points per standard deviation of minutes a game across the league, damped by MP / (MP + 250), since the box score sees little of defense and an even team adjustment hands the regulars, who are on the floor because the coach trusts them there and who guard the other side's regulars, too small a share of what the team does. It then carries the defensive side of XPM's team adjustment. Every player on a team moves by one amount, so that the team's minutes-weighted D-XPM × 5 = league - DRtg.",
+     "O-XPM and D-XPM add up to XPM. Defense is the narrower side, since the spread between players is smaller than on offense, and it carries over to the next season less closely.",
+     "Against the public halves it is built from, over nine season pairs, D-XPM on next season's minutes explains {@data/nba_side_research.json:sides.d.metrics.D-XPM.team|d3} of next season's team defense, compared to {@data/nba_side_research.json:sides.d.metrics.D-DPM.team|d3} for D-DPM and {@data/nba_side_research.json:sides.d.metrics.D-BPM.team|d3} for D-BPM, and it is ahead of D-BPM in {@data/nba_side_research.json:sides.d.vs.D-BPM.pairsBetter|s} of the nine pairs and of D-DPM in {@data/nba_side_research.json:sides.d.vs.D-DPM.pairsBetter|s}. Win shares a 48 minutes on that side are at {@data/nba_side_research.json:public.d.DWS/48.team|d3}. The same season's team defense it explains at {@data/nba_side_research.json:sides.d.metrics.D-XPM.describe|d3}, since the team adjustment makes it add up, where D-BPM is {@data/nba_side_research.json:sides.d.metrics.D-BPM.describe|d3} and D-DPM {@data/nba_side_research.json:sides.d.metrics.D-DPM.describe|d3}. Against next season's D-BPM and D-DPM, so that no metric is graded on itself alone, the mean r is {@data/nba_side_research.json:sides.d.metrics.D-XPM.avg|d3}, compared to {@data/nba_side_research.json:sides.d.metrics.D-DPM.avg|d3} for D-DPM and {@data/nba_side_research.json:sides.d.metrics.D-BPM.avg|d3} for D-BPM.",
+     "The minutes term came out of three rounds of tests on next season's team defense, each picked on eight season pairs and scored on the ninth. With it D-XPM went from {@scripts/research/dxpm_nov30/round4.json:shipped.d.live|d3} to {@scripts/research/dxpm_nov30/round4.json:shipped.d.team|d3} ({@scripts/research/dxpm_nov30/round4.json:shipped.d.pairsBetter|n} of 9 pairs) and XPM on next season's team net rating from {@scripts/research/dxpm_nov30/round4.json:shipped.net.live|d3} to {@scripts/research/dxpm_nov30/round4.json:shipped.net.team|d3}. The fitted size was {@scripts/research/dxpm_nov30/round4.json:shipped.picked.lo|f1} to {@scripts/research/dxpm_nov30/round4.json:shipped.picked.hi|f1} ({@scripts/research/dxpm_nov30/round4.json:shipped.picked.team|d3}), and half of that ships, which keeps most of the gain and leaves the top of the column a list of defenders. His own defensive on-off from the play-by-play did nothing on top of the blend ({@scripts/research/dxpm_nov30/round3_d.json:terms.d.team|d3}), while his offensive on-off and minutes a game both helped, which is why the term reads as role and not as a measurement. Steal, block, and rebound rates, fouls, a minutes shrink on every row, and a team adjustment handed out by minutes all failed, and the term makes D-XPM agree a little less with next season's D-BPM and D-DPM, since neither of them carries it.",
+     "pD-XPM is the defensive side of pXPM, the projection for next season. It is the same three-season weighting on D-XPM as the board shows it, with the minutes term and the team adjustment in, shrunk toward its own role mean, -.5 + .25 ln(1 + MP82 / 100), and it takes one quarter of the aging curve. On the box blend it explained {@scripts/research/dxpm_nov30/round6.json:d.d.live|d3} of next season's team defense and on the board's number {@scripts/research/dxpm_nov30/round6.json:d.d.team|d3}, and it now reads {@scripts/research/dxpm_nov30/round5.json:sides.d.pD-XPM.team|d3} against {@scripts/research/dxpm_nov30/round5.json:sides.d.D-XPM.team|d3} for D-XPM, {@scripts/research/dxpm_nov30/round5.json:sides.d.D-DPM.team|d3} for D-DPM, and {@scripts/research/dxpm_nov30/round5.json:sides.d.D-BPM.team|d3} for D-BPM.",
+     "MD and PAOE on the matchups view are a separate read on defense from the matchup data, and they are not in D-XPM."
+    ],
+    "where": "NBA VORX/XPM leaders, rookies, team pages",
+    "sports": [
+     "NBA"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "VORX",
+   "entry": {
+    "term": "aXPM (NBA rookies)",
+    "short": "aXPM is a rookie's XPM with a credit for his age, XPM - .20 × (age - 21).",
+    "body": [
+     "XPM here is the rookie board's XPM shrunk by minutes toward a role mean (k 300), and age is his Basketball-Reference season age on Feb 1.",
+     "The slope comes from a fit of rookies' XPM over their next three seasons on rookie XPM and age, on the 1,222 rookies of 2010-11 to 2022-23. The three-season XPM is weighted by minutes and shrunk toward -2 by 1,000 minutes, so a rookie who washes out sits near -2.",
+     "Leaving one class out, RMSE goes from .977 to .942 (t = -4.74) and the Spearman order from .382 to .413 (11/14 classes). At 500+ rookie minutes RMSE goes from 1.167 to 1.105 (t = -4.82) and the order from .573 to .593.",
+     "On next-three-season VORX the RMSE also falls, from 3.584 to 3.472 (t = -4.10), but the order gets worse (.397 to .379).",
+     "In this test the form with minutes added had the lowest RMSE (.876), and the rookie 3Y is built on those inputs. aXPM is display only."
+    ],
+    "where": "NBA rookies (aXPM view)",
+    "sports": [
+     "NBA"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "rXPM (CBB)",
+   "entry": {
+    "term": "O-XPM (CBB)",
+    "short": "O-XPM is the offense half of college XPM, the points a player adds on offense per 100 possessions over an average D-I player, as played.",
+    "body": [
+     "For the offense side, O-XPM = O-BPM + the team's minutes-weighted mean of (O-GBPM - O-BPM), where both are Barttorvik's and GBPM is the minutes-weighted mean of his games' BPM, and then every row carries {@data/cbb_side_research.json:ship.k|n} minutes of the mean of that season's players under 200 minutes. A 40-minute line that reads +15 in the box score lands close to that mean, while a 1,000-minute regular moves about a tenth of the way.",
+     "Over the 18 season pairs from 2007-08 to 2025-26, O-XPM on next season's minutes explains {@data/cbb_side_research.json:ship.o.XPM.team|d3} of next season's team adjusted offense, compared to {@data/cbb_side_research.json:ship.o.BPM.team|d3} for O-BPM and {@data/cbb_side_research.json:ship.o.GBPM.team|d3} for the offense half of game BPM, and it was ahead of O-BPM in {@data/cbb_side_research.json:ship.o.BPM.pairsBetter|n} of the 18 pairs and of game BPM in {@data/cbb_side_research.json:ship.o.GBPM.pairsBetter|n}.",
+     "Before the shrink it read {@data/cbb_side_research.json:ship.o.XPM before.team|d3}, and the shrink, picked on the other pairs each time, won all 18. The public halves given the same shrink read {@data/cbb_side_research.json:ship.o.BPM shrunk.team|d3} for O-BPM and {@data/cbb_side_research.json:ship.o.GBPM shrunk.team|d3} for game BPM, so most of the lead over the published numbers comes from the low-minute rows, which the published numbers leave as they are.",
+     "This season's team adjusted offense from the minutes-weighted sum is {@data/cbb_side_research.json:ship.o.XPM.describe|d3}, compared to {@data/cbb_side_research.json:ship.o.BPM.describe|d3} for O-BPM, whose team totals are set on adjusted efficiency itself. A player's O-XPM against the mean of his next season's O-BPM and game BPM half is r = {@data/cbb_side_research.json:ship.o.XPM.avg|d3}, compared to {@data/cbb_side_research.json:ship.o.BPM.avg|d3} for O-BPM.",
+     "The NBA team adjustment, where the team's sum is set equal to its adjusted offense, lost to the game BPM shift next season ({@data/cbb_side_research.json:ideas.o.team.grid.xpm|d3} to {@data/cbb_side_research.json:ideas.o.team.grid.live|d3}), and box terms on top (assist rate, usage, true shooting, offensive rebounds, turnovers, free throw rate, and threes) failed held out as well ({@data/cbb_side_research.json:ideas.o.box.team|d3}).",
+     "O-XPM and D-XPM add up to XPM. VORX reads the unshrunk number, since it has its own shrink of the same size."
+    ],
+    "where": "CBB stats, VORX/XPM leaders, board hover",
+    "sports": [
+     "CBB"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "O-XPM (CBB)",
+   "entry": {
+    "term": "D-XPM (CBB)",
+    "short": "D-XPM is the defense half of college XPM, the points a player saves on defense per 100 possessions over an average D-I player, as played.",
+    "body": [
+     "For the defense side, D-XPM = D-BPM + the team's minutes-weighted mean of (D-GBPM - D-BPM), where both are Barttorvik's and GBPM is the minutes-weighted mean of his games' BPM, and then every row carries {@data/cbb_side_research.json:ship.k|n} minutes of the mean of that season's players under 200 minutes. A 40-minute line that reads +15 in the box score lands close to that mean, while a 1,000-minute regular moves about a tenth of the way.",
+     "Over the 18 season pairs from 2007-08 to 2025-26, D-XPM on next season's minutes explains {@data/cbb_side_research.json:ship.d.XPM.team|d3} of next season's team adjusted defense, compared to {@data/cbb_side_research.json:ship.d.BPM.team|d3} for D-BPM and {@data/cbb_side_research.json:ship.d.GBPM.team|d3} for the defense half of game BPM, and it was ahead of D-BPM in {@data/cbb_side_research.json:ship.d.BPM.pairsBetter|n} of the 18 pairs and of game BPM in {@data/cbb_side_research.json:ship.d.GBPM.pairsBetter|n}.",
+     "Before the shrink it read {@data/cbb_side_research.json:ship.d.XPM before.team|d3}, and the shrink, picked on the other pairs each time, won all 18. The public halves given the same shrink read {@data/cbb_side_research.json:ship.d.BPM shrunk.team|d3} for D-BPM and {@data/cbb_side_research.json:ship.d.GBPM shrunk.team|d3} for game BPM, so most of the lead over the published numbers comes from the low-minute rows, which the published numbers leave as they are.",
+     "This season's team adjusted defense from the minutes-weighted sum is {@data/cbb_side_research.json:ship.d.XPM.describe|d3}, compared to {@data/cbb_side_research.json:ship.d.BPM.describe|d3} for D-BPM, whose team totals are set on adjusted efficiency itself. A player's D-XPM against the mean of his next season's D-BPM and game BPM half is r = {@data/cbb_side_research.json:ship.d.XPM.avg|d3}, compared to {@data/cbb_side_research.json:ship.d.BPM.avg|d3} for D-BPM.",
+     "The NBA team adjustment, where the team's sum is set equal to its adjusted defense, lost to the game BPM shift next season ({@data/cbb_side_research.json:ideas.d.team.grid.xpm|d3} to {@data/cbb_side_research.json:ideas.d.team.grid.live|d3}), and box terms on top (steal rate, block rate, defensive rebounds, fouls, and height) failed held out as well ({@data/cbb_side_research.json:ideas.d.box.team|d3}).",
+     "Positive is good on both sides, and O-XPM and D-XPM add up to XPM. VORX reads the unshrunk number, since it has its own shrink of the same size."
+    ],
+    "where": "CBB stats, VORX/XPM leaders, board hover",
+    "sports": [
+     "CBB"
+    ]
+   }
+  }
+ ]
+}
