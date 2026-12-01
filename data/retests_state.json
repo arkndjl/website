@@ -1,18 +1,19 @@
 {
 "asof":"2026-11-30",
-"n":161,
+"n":162,
 "count":{
 "watching":1,
-"waiting":156,
-"shipped":4
+"waiting":155,
+"failed":1,
+"shipped":5
 },
 "next":[
 "understat_return",
 "cfbd_portal_pull",
 "thunderpick_recheck",
 "dect_transfer_cost",
-"esea_rwa_confirm",
-"cs2_rwa_iters"
+"tennis_year_end",
+"soccer_lg_unrated"
 ],
 "rows":[
 {
@@ -92,7 +93,14 @@
 "gate":"scripts/research/rwa_ark_nov30/prereg.md: season 59 matches after Oct 26 and the page's forward log, neither worse at t by match day >= 2; a fail takes the change down",
 "due":"2026-12-02",
 "est":1,
-"state":"waiting"
+"result":{
+"d":"2026-12-01",
+"v":"f",
+"e":"forward log loss .6067 to .6235; the Nov 30 RWA form taken down",
+"tt":2.47,
+"pr":1605
+},
+"state":"failed"
 },
 {
 "key":"cs2_rwa_iters",
@@ -108,7 +116,14 @@
 "gate":"scripts/research/rwa_ark_nov30/prereg.md cross test: the series model check (all series and the top 50, neither worse at t >= 2)",
 "due":"2026-12-04",
 "est":1,
-"state":"waiting"
+"result":{
+"d":"2026-12-01",
+"v":"s",
+"e":"series log loss .5946 to .5905",
+"tt":null,
+"pr":1605
+},
+"state":"shipped"
 },
 {
 "key":"tennis_year_end",
@@ -781,6 +796,22 @@
 "was":"Nov 30: the pug-based grade left the win chance (FACEIT elo alone 0.6075 against 0.6068 with it on the forward log, t 0.46, 111 matches). The official-only grade could not be tested: the archive holds no rolling form and the league pricer holds official grades only for 1NT and its next opponent",
 "trigger":"official grades for every Main team in the rankings pull",
 "gate":"logged before each match for 300 lines, then added beside FACEIT elo and RWA: forward-log loss lower at t by day <= -2",
+"due":"2027-03-01",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"esea_rwa_form_s60",
+"t":"RWA: stat by stat shrink, 32 opponent passes and the low-sample gap shrink, again",
+"sp":[
+"CS2"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: passed held out on seasons 58-59 (log loss .6021 to .5886, t -3.76). Dec 1: failed the confirm on matches after every fit (335 season 59 matches .6448 to .6498, t 1.17; forward log .6067 to .6235, t 2.47) and came down",
+"trigger":"season 59 complete in the archive",
+"gate":"scripts/research/rwa_ark_nov30/prereg.md Q2a with season 59 whole as the held season, and the forward log not worse at t >= 2",
 "due":"2027-03-01",
 "est":1,
 "state":"waiting"
