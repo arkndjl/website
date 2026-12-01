@@ -102,7 +102,9 @@ def process1_charts():
     ls = json.load(open(os.path.join(ROOT, 'data', 'laursen_socials.json')))['series']
     day = {}
     for p in ls:
-        day[dt.datetime.fromtimestamp(p['t'] / 1000, dt.timezone.utc).day] = p
+        when = dt.datetime.fromtimestamp(p['t'] / 1000, dt.timezone.utc)
+        if when.strftime('%Y-%m') == '2026-11':
+            day[when.day] = p
     nets = [('twitch', 'Twitch'), ('tiktok', 'TikTok'), ('x', 'X'), ('youtube', 'YouTube')]
     out['p1-laursen'] = {'legend': [n for _, n in nets], 'svg': LB.chart_svg({
         'title': 'LAURSEN_111 followers by day', 'x_label': 'November', 'y_label': 'followers',
@@ -120,7 +122,7 @@ def process1_charts():
     xd = {}
     for p in ak['series']:
         t = dt.datetime.fromtimestamp(p['t'] / 1000, dt.timezone.utc)
-        if t.month == 11 and p.get('x') is not None:
+        if t.strftime('%Y-%m') == '2026-11' and p.get('x') is not None:
             xd[t.day] = p['x']
     out['p1-x'] = {'legend': ['@ARKNDJL followers on X'], 'svg': LB.chart_svg({
         'title': '@ARKNDJL followers on X by day', 'x_label': 'November', 'y_label': 'followers',

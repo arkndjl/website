@@ -17,7 +17,7 @@ Toc = true
 
 [gfx]
 keys = [
-  "ARKLOG, milestones, retests, forward logs, Philosophy, By sport, 256 tests",
+  "ARKLOG, milestones, retests, forward logs, Philosophy, By sport, 269 tests",
   "rXPM, pXPM, VORX, ARK lean, ARK stars, NIL, Agency+, DECT",
   "OVR, 0-99, one line, shared across leagues, half and half, ties, Team OVR",
   "pWAR, 84 games, NHLe, Star%, replacement, payrolls, Surplus",
@@ -25,8 +25,8 @@ keys = [
   "roster chain, depth chart, verdict, core, EXTEND (LT), CONTENDER",
   "sortable column, search, news ticker, calendar, your favs, iris",
   "eephus.io, playslugger.com, Baseball Articles",
-  "1NT, 8-6, Tractors, Kings Gambit, 2-1, RWA, LAURSEN_111",
-  "CATALOGUE, curate the world, CREED, SHUFFLE, piece stars, cybergothic",
+  "1NT, 10-7, Kings Gambit, VOID ALUNE, ARK Rating, caster hub, ARKRANK world, LAURSEN_111",
+  "CATALOGUE, curate the world, CREED, SHUFFLE, true size, cybergothic",
   "David Gabriel Georges, ARKMIX, Your Team Should Tank, video.exe, XPM",
   "page views, visitors, 75,000, followers, subscribers, 500 likes",
 ]
@@ -48,7 +48,7 @@ The calendar tab holds every sport's league dates, every step the site takes whe
 
 {{< image src="/img/process-1/arklog-scoreboard.png" alt="The ARKLOG scoreboard: totals of changes, tests shipped, part shipped and failed, with charts by week, sport, area, and section" position="center" >}}
 
-Through Nov 29, November had 849 merged changes and 256 tests, of which 95 shipped, 111 part shipped, and 50 failed, plus 35 research studies. October had 619 changes and 220 tests, with 99 shipped, 75 part shipped, and 46 failed.
+November had 912 merged changes and 269 tests, of which 103 shipped, 114 part shipped, and 52 failed, plus 35 research studies. October had 619 changes and 220 tests, with 99 shipped, 75 part shipped, and 46 failed.
 
 {{< postchart "p1-months" >}}
 
@@ -74,15 +74,17 @@ There is also a By sport section under Overview, with a page each for CFB, NFL, 
 
 {{< image src="/img/process-1/by-sport.png" alt="The Process hockey page: the most descriptive and most predictive NHL metric with their held-out numbers, then the text on player value and projection with links to each glossary term" position="center" >}}
 
-Every term has a window with its formula, its held-out test, and charts drawn from the same data as its GFX card, and every term exports as a 16:9 card. Everything on the Process page is read from the live fits and refreshes after each board run.
+Every metric and term now has a glossary entry, with a window holding its formula, its held-out test, and charts drawn from the same data as its GFX card, and every one exports as a 16:9 card. Everything on the Process page is read from the live fits and refreshes after each board run.
 
-Every acronym and metric label on the site now has a hover giving what it stands for, one line on what it is, and a link to its Process entry. That covers 447 terms.
+Every acronym and metric label on the site now has a hover giving what it stands for, one line on what it is, and a link to its Process entry. That covers 524 labels.
 
 ## Models and Metrics
 
 XPM got two articles this month. In the NBA, rXPM became the descriptive version (the number labeled XPM on the site) and pXPM the predictive one. rXPM now carries a team adjustment, which raised its fit to same-season team net rating from an R² of .640 to .647, and VORX moved onto the adjusted rXPM (R² .926 to .938, t = 2.33). pXPM was rebuilt as next season's XPM, shrunk toward a role mean by minutes and then aged. Its next-season RMSE is 1.187 against 1.238 for the old one-dial shrink (t = -7.28).
 
 College basketball got its own XPM. Its rXPM takes a team's total from Barttorvik's game BPM and the split between teammates from BPM, and it tracked wins above bubble better than BPM in 19 of 19 seasons. pXPM in board form predicted next-season team strength better than BPM in all 14 seasons I tested (R² .746 against .643), so it replaced BPM in Next, next up, Transfer%, landing, and the depth grades, and WAR became VORX on XPM.
+
+At the end of the month every value metric's card started showing it against the public metrics of its kind on the same held-out test, reported as it comes out, including where ours trails. That comparison drove another round of work on XPM. NBA XPM was tested side by side against D-BPM and D-DPM, with a shrink for rows that have no DPM line (R² .640 to .663), D-XPM gained a minutes-a-game term (R² .411 to .448), the defensive side of pXPM now reads the board's D-XPM (R² .657 to .674), and CBB O-XPM and D-XPM got a minutes shrink on every row (R² .629 to .659). The NBA DPOY voter model refit on the new D-XPM failed, and so did the comparisons of soccer GAR, NHL WAR, and college WAR against their public counterparts.
 
 Alongside that, I audited every sport for its most descriptive metric (the one that best explains a season's results) and its most predictive (the one that best forecasts the next), held out. Every board now leads with whichever suits its context. Season boards, standouts, and awards lead with the descriptive pick. Projections, FV, next up, and mocks lead with the predictive one. A second pass on Nov 27 audited every model's inputs the same way and moved the predictive tabs and models onto predictive inputs (RMSE 1.301 to 1.185, t = 13).
 
@@ -112,7 +114,7 @@ Coach loyalty passed in two places: coach tenure in CBB Transfer% and a late coa
 
 Anything I try in one sport gets tried in every sport with an analogue. The port pass on Nov 23 did that for every single-sport idea and shipped four display metrics. Re-picking a rating's settings each season passed in CS2, NHL, and CBB and failed in tennis, soccer, NFL, and NBA. Every sport now pairs a cumulative value metric with a rate, like VORX and XPM in the NBA or WAR and pXP/60 in the NFL. NHL WAR now splits traded players across their teams (R² .975 to .991, t = 5.34). In CS2, lower-tier matches in the player Elo (log loss .5522 to .5459, t = -4.2) and world rank and forfeit wins in the ARK Ranking (.6248 to .6025, t = -5.6) both shipped, and the ARK rating retunes monthly.
 
-50 tests failed in November, among them national team play for soccer prospect FV, deep completions in the soccer game model, the CS2 market tests against bookmaker closes, a gradual fade of the CFB absence charge, the CFB QB-change era weighting, expert track-record weights in the recruit leans, draft pay in dollars in Ret%, and a postseason-only title layer in every sport. Each is in ARKLOG with its number.
+52 tests failed in November, among them national team play for soccer prospect FV, deep completions in the soccer game model, the CS2 market tests against bookmaker closes, a gradual fade of the CFB absence charge, the CFB QB-change era weighting, expert track-record weights in the recruit leans, draft pay in dollars in Ret%, and a postseason-only title layer in every sport. Each is in ARKLOG with its number.
 
 ## OVR
 
@@ -210,7 +212,7 @@ The CFB post moves to Monday from Dec 7 through the bowls and returns to Wednesd
 
 Every board now shows every stat as its own sortable column. There are no stat buttons, and filters only choose which rows you see. On phones the tables scroll sideways with the name pinned.
 
-video.exe has a pixel YouTube player, the site has themed scrollbars, and every GFX title bar carries the sport's ball and a bigger title. Articles show their views and a favorite star from PROCESS #0 on. The article lists have a strip for search, type, tag, sort, and favorites, and your favs keeps the articles, songs, videos, teams, and players you starred. Every article has an articleGFX card.
+video.exe has a pixel YouTube player, the site has themed scrollbars, and every GFX title bar carries the sport's ball and a bigger title. Articles show their views and a favorite star from PROCESS #0 on. The article lists have a strip for search, type, tag, sort, and favorites, and your favs keeps the articles, songs, videos, teams, and players you starred. Every article has an articleGFX card. Video plays in the site players, song plays, and catalogue views are counted now and charted on the traffic tab beside the article views.
 
 {{< image src="/img/process-1/home-video.png" alt="The video.exe player on the home page" position="center" >}}
 
@@ -226,15 +228,21 @@ eephus.io moved under ARKBOARD > baseball this month, and the baseball page is n
 
 ## Counter-Strike
 
-1NT went 8-6 in ESEA Main for Season 59, finished 29th of 83, and made the playoffs, where we beat Tractors 2-1 in our first series. On Nov 29 we beat Kings Gambit 2-1 in the second round, so we are two series deep in the upper bracket and still alive in the Season 59 playoffs. The bracket has VOID ALUNE next, on Monday, Nov 30 at 9 PM ET, the team that beat us 13-8 on Nov 4.
+1NT went 8-6 in ESEA Main for Season 59, finished 26th of 83, and made the playoffs. We beat Tractors 2-1 in our first series, and on Nov 29 we beat Kings Gambit 2-1 in the second, losing Cache 10-13 before taking Nuke 13-10 and Dust2 13-5. On Nov 30 we lost to VOID ALUNE 1-2 in the third round of the upper bracket. We won Anubis 13-7, lost Cache 4-13, and lost Inferno 14-16 in overtime. That puts us at 10-7 on the season and 11-10 in maps, and it drops us to the lower bracket, where we are still alive.
 
-[Later playoff results: fill from data/esea.json before publishing.]
+[Lower bracket result: fill from data/esea.json before publishing if it has been played.]
 
 {{< image src="/img/process-1/1nt.png" alt="The 1NT page" position="center" >}}
 
-On the site, 1NT got RWA (round win added) as the headline player stat, a season summary window and GFX, a milestones tab with every finish, playoff series, and division rank, the ESEA playoff bracket in double elimination, Bo3 series pricing and box scores, and a Road to Pro tab with live playoff odds. On Nov 23 1NT reached its best world rank, 272nd of 315 ranked teams.
+On the site, 1NT got a season summary window and GFX, a milestones tab with every finish, playoff series, and division rank, the ESEA playoff bracket in double elimination, and Bo3 series pricing and box scores. Once the bracket was drawn, a stakes window started showing the odds of advancing, of the Season Finals, and of the title, along with the series wins each takes through the upper and the lower bracket, and stakesGFX puts that path on one card.
 
-LAURSEN_111 got its own hub, separate from 1NT. It has PUG box scores from FACEIT and Premier with RWA, a form window, Elo and rating trends, a daily report, the laursen111.log journal, now at entry #14, and a social data tab with goals, projections, and a milestone log. LAURSEN_111 also got a provisional FV of 20 on the CS2 prospects board.
+On Nov 30 I asked which of RWA (round win added) and ARK Rating should lead, and tested it. ARK Rating describes what happened better (one map R² .91 against .51), so it leads the box scores, the recap, the MVP tracker, and the season tables. RWA forecasts better (next match log loss .6021 against .6564, next season r .679 against .630), so it leads the previews, scouting, and the pricer. Every number on the 1NT page now comes from official maps only.
+
+1NT also got an accolades tab, with a trophy case, player honors, league finishes, cups, and an MVP tracker of every map and series MVP. There is a caster hub now for Mikey, our caster, with twelve on-air windows, OBS scenes, and live rounds read from the caster's own CS2 client, which was his idea. Teams carry nationality flags, drawn as pixel flags for every country.
+
+1NT's world rank is rebuilt too. ARKRANK world rates every region's ESEA results with division levels fit on the results, then bridges each region onto the pro scale through players whose pro lineup matches their ESEA five (held out, log loss .687 to .652, t = -4.94). It is one ladder of ARK-rated pro teams and this season's ESEA fives, and 1NT sits 719th of 936 in the world and 91st of 300 in North America. The CS2 ARK Ranking shows the whole world ladder with a region filter, and every team on it has a teamGFX card.
+
+LAURSEN_111 got its own hub, separate from 1NT. It has PUG box scores from FACEIT and Premier, a form window, Elo and rating trends, the laursen111.log journal, now at entry #15, and a social data tab with goals, projections, and a milestone log. The daily recap was rebuilt on Nov 30: each day's six numbers against his 20 games before it, league matches and pugs apart, with charts and a 4:5 card. LAURSEN_111 also got a provisional FV of 20 on the CS2 prospects board.
 
 {{< image src="/img/process-1/laursen.png" alt="The LAURSEN_111 page" position="center" >}}
 
@@ -242,7 +250,7 @@ LAURSEN_111 got its own hub, separate from 1NT. It has PUG box scores from FACEI
 
 The ARKNDJL section was renamed ST. CLAIRE, with a new monogram, a shards logo, a stone texture, and a lilac, pearl, grey, and black palette. Music now shows each song's public play count.
 
-CATALOGUE is the biggest thing I made for ST. CLAIRE this month. I built it now because I want to curate the world. It holds every piece I own or want, 294 so far, each cut out whole from its photo and set on a dark tile, with its own search and filter bar. It has five tabs: PIECES, SHUFFLE, *OUTFITS, RATINGS, and CREED.
+CATALOGUE is the biggest thing I made for ST. CLAIRE this month. I built it now because I want to curate the world. It holds every piece I own or want, 294 so far, each cut out whole from its photo and set on a dark tile, with its own search and filter bar. Its tabs are PIECES, SHUFFLE, *OUTFITS, and CREED.
 
 {{< image src="/img/process-1/catalogue.png" alt="The ST. CLAIRE CATALOGUE landing image: pixel cutouts of a jacket, a hoodie, a jersey, jeans, a bag and a sneaker beside the ST. CLAIRE mark" position="center" >}}
 
@@ -252,29 +260,25 @@ CREED is the philosophy underneath it, written as a list. It is silver, platinum
 
 It is the same philosophy as the rest of the site, organized maximalism and friction and things that look like a person chose them, applied to clothes. The CREED tab also has the keywords, a palette read from the cutouts themselves, and the brands and anti-brands.
 
-SHUFFLE composes outfits from the catalogue. The browser reads each cutout's colors and scores an outfit on color rules (hue harmony, palette size, a neutral anchor, value contrast, near misses like black on navy, saturation balance, and echo), and it shows only outfits scoring 82 or higher. Every outfit is laid out at true size, each piece aligned on the garment itself, ignoring the edges of its photo: the waistband sits right under the top's hem, a shoe sits under each leg, necklaces hang layered from the collar, and nothing covers anything else except a worn bag or a necklace. The color score is a rule set, since there were no labels to fit a model on when I wrote it.
+SHUFFLE composes outfits from the catalogue. The browser reads each cutout's colors and scores an outfit on color rules (hue harmony, palette size, a neutral anchor, value contrast, near misses like black on navy, saturation balance, and echo), and it shows only outfits scoring 82 or higher. Every outfit is laid out at true size, each piece aligned on the garment itself, ignoring the edges of its photo: the waistband sits right under the top's hem, a shoe sits under each leg, necklaces hang layered from the collar, and nothing covers anything else except a worn bag or a necklace. The color score is a rule set and has not been fit to anything.
 
-{{< image src="/img/process-1/shuffle.png" alt="The CATALOGUE SHUFFLE tab: a jacket, a Knicks sweater, red shorts, a cap and sneakers laid out as an outfit, with its color score and the list of pieces" position="center" >}}
+{{< image src="/img/process-1/shuffle.png" alt="The CATALOGUE SHUFFLE tab: a Mets tee, black track pants, boots and glasses laid out as an outfit, with its color score and the list of pieces" position="center" >}}
 
-So I started making the labels. Every outfit has a check and an X, for me and for everyone else, and through Nov 29 I had rated 347 outfits and checked 304. Weights refit on my votes did not beat the hand weights held out (log loss .3823 to .3843, t = 1.84), so the hand weights stay and the test is on the retest list. The piece types did pass. Tagging every piece by what it is (street, fan, heritage, band, luxury, or basic, its team, and its formality) and letting pairs of types enter on top of the color score beat color alone, so those shipped. The outfits I star go to *OUTFITS, and any outfit exports as a 4:5 card.
-
-RATINGS ranks every wearable piece by its piece stars, 1 to 5 in half steps. Every piece starts at 2.5 and moves with every vote. It is an adjusted plus-minus, the same idea as the player metrics elsewhere on the site: one logistic model of every vote gives each piece its own term after the color score and the rest of the outfit are accounted for, so a piece earns no credit for strong partners, and each is shrunk toward zero until it has enough votes.
-
-{{< image src="/img/process-1/ratings.png" alt="The CATALOGUE RATINGS tab: every wearable piece ranked by its piece stars, with slot, stars, term and vote counts" position="center" >}}
+The outfits I star go to *OUTFITS, and any outfit exports as a 4:5 card. Piece and page view counts are public, on the traffic tab.
 
 ## Videos and Articles
 
-The biggest video of the month was DAVID GABRIEL GEORGES 5*+ RB HS Highlights (ARKMIX) on Nov 23, at 19,003 views and 140 likes so far. It is the first video on the ARKNDJL channel to pass 1,000, 2,500, 5,000, and 10,000 views, all within four days. Travis Burgess (QB, North Carolina), Keisean Henderson (QB, Houston), and Luke Wafle (EDGE, USC) are on the CFB ARKLIST, with their ARKMIXes under upcoming on video.exe.
+The biggest video of the month was DAVID GABRIEL GEORGES 5*+ RB HS Highlights (ARKMIX) on Nov 23, at 22,161 views and 155 likes so far. It is the first video on the ARKNDJL channel to pass 1,000, 2,500, 5,000, and 10,000 views, all within four days. Travis Burgess (QB, North Carolina), Keisean Henderson (QB, Houston), and Luke Wafle (EDGE, USC) are on the CFB ARKLIST, with their ARKMIXes under upcoming on video.exe.
 
 I also released the 1NT full VODs from ESEA Main Season 59 against THE GUILD (Nov 18) and Kaos (Nov 20), and nine LAURSEN_111 shorts since Nov 16, the most watched being "insane spraydown ez reads" at 2,407 views.
 
 Your Team Should Tank is on video.exe now, numbered by episode, beside LAURSEN_111 and ARKNDJL.
 
-I published [How the ARKBOARD Works](/posts/arkboard-every-feature/) on Nov 2, [27 Strategy Questions, Answered](/posts/arkboard-research-27-questions/) on Nov 2, [Introducing XPM: Predictiveness, Stability, & Formulation Process](/posts/introducing-xpm/) on Nov 24, [Introducing XPM for College Basketball](/posts/introducing-cbb-xpm/) on Nov 26, and [PROCESS #0: My Design Philosophy, Anti-Minimalism, and the Beauty of Friction](/posts/process-0-design-philosophy/) on Nov 27, which has 82 views and 4 favorites so far.
+I published [How the ARKBOARD Works](/posts/arkboard-every-feature/) on Nov 2, [27 Strategy Questions, Answered](/posts/arkboard-research-27-questions/) on Nov 2, [Introducing XPM: Predictiveness, Stability, & Formulation Process](/posts/introducing-xpm/) on Nov 24, [Introducing XPM for College Basketball](/posts/introducing-cbb-xpm/) on Nov 26, and [PROCESS #0: My Design Philosophy, Anti-Minimalism, and the Beauty of Friction](/posts/process-0-design-philosophy/) on Nov 27, which has 88 views and 5 favorites so far.
 
 ## Social and Site Data
 
-The site averaged 786 page views and 1,082 visitors a day in November through the 29th, against 368 and 453 in October, so traffic more than doubled. The best day was Nov 28, with 1,696 page views and 1,777 visitors, and Nov 23 was the first day over 1,500 visitors (1,718). The site passed 75,000 total visitors on Nov 21 and 75,000 total page views on Nov 28. At this pace it reaches 100,000 visitors around Dec 9.
+The site averaged 805 page views and 1,120 visitors a day in November, against 368 and 453 in October, so traffic more than doubled. The month totalled 24,153 page views and 33,594 visitors. The best day for page views was Nov 29 (1,783), the best for visitors was Nov 30 (1,920), and Nov 23 was the first day over 1,500 visitors (1,718). The site passed 75,000 total visitors on Nov 21 and 75,000 total page views on Nov 28. At this pace it reaches 100,000 visitors around Dec 10.
 
 {{< postchart "p1-traffic" >}}
 
@@ -282,12 +286,12 @@ The site averaged 786 page views and 1,082 visitors a day in November through th
 
 {{< image src="/img/process-1/traffic.png" alt="The ARKLOG traffic tab: views by day for 90 days, the weekly growth trend, traffic by weekday and by country" position="center" >}}
 
-Tracking began on Nov 17 for LAURSEN_111 and Nov 18 for ARKNDJL. Since then @ARKNDJL on X went from 2,420 followers to 2,477, and the ARKNDJL YouTube channel from 17 subscribers to 25, mostly off the David Gabriel Georges video. My post about Drew Mestemaker on Nov 29 was my first past 500 likes, and it sits at 958 likes and about 90,000 views.
+Tracking began on Nov 17 for LAURSEN_111 and Nov 18 for ARKNDJL. Since then @ARKNDJL on X went from 2,420 followers to 2,476, and the ARKNDJL YouTube channel from 17 subscribers to 25, mostly off the David Gabriel Georges video. My post about Drew Mestemaker on Nov 29 was my first past 500 likes, and it sits at 975 likes and about 93,000 views.
 
 {{< postchart "p1-x" >}}
 
-LAURSEN_111 went from 274 to 278 followers on Twitch, 100 to 111 on TikTok, and 38 to 45 on X, and held at 42 on YouTube. TikTok passed 100 followers on Nov 17. The best stream, on Nov 25, ran 3 hours and 10 minutes and peaked at 16 viewers.
+LAURSEN_111 went from 274 to 279 followers on Twitch, 100 to 111 on TikTok, and 38 to 45 on X, and held at 42 on YouTube. TikTok passed 100 followers on Nov 17. The best stream was the VOID ALUNE series on Nov 30, which ran about three and a half hours and peaked at 44 viewers, against a previous high of 16.
 
 {{< postchart "p1-laursen" >}}
 
-ARKLOG itself passed 250 tests logged on Nov 2 and 1,000 changes logged on Nov 17. It stands at 1,469 changes and 476 tests, of which 194 shipped, 186 part shipped, and 96 failed.
+ARKLOG itself passed 250 tests logged on Nov 2, 1,000 changes logged on Nov 17, and 1,500 changes logged on Nov 30. It ended the month at 1,532 changes and 489 tests, of which 202 shipped, 189 part shipped, and 98 failed. PROCESS #0 became the first article with 5 favorites on Nov 30.
