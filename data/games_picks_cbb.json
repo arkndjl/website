@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-01T11:19:17Z",
+ "asof": "2026-12-01T11:23:29Z",
  "recenter": {
   "2026-12-01": 1.03
  },
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-01T10:12:15Z",
-  "ageH": 1.1,
+  "ageH": 1.2,
   "stale": false
  },
  "picks": [
@@ -2023,22 +2023,6 @@
    "tm": 158.6
   },
   {
-   "id": "401917555",
-   "sport": "cbb",
-   "kick": "2026-12-02T02:30:00Z",
-   "home": "San Diego",
-   "away": "Hawai'i",
-   "mk": "spread",
-   "side": "home",
-   "line": 4.5,
-   "price": -126.0,
-   "edge": 5.9,
-   "x": 5.0,
-   "why": "no edge at -126",
-   "m": 10.4,
-   "tm": 140.9
-  },
-  {
    "id": "401906808",
    "sport": "cbb",
    "kick": "2026-12-02T02:00:00Z",
@@ -2085,6 +2069,22 @@
    "why": "no edge at -131",
    "m": 2.8,
    "tm": 152.0
+  },
+  {
+   "id": "401917555",
+   "sport": "cbb",
+   "kick": "2026-12-02T02:30:00Z",
+   "home": "San Diego",
+   "away": "Hawai'i",
+   "mk": "spread",
+   "side": "home",
+   "line": 5.5,
+   "price": -103.0,
+   "edge": 4.9,
+   "x": 5.0,
+   "why": "edge under 5 (line: 4-9)",
+   "m": 10.4,
+   "tm": 140.9
   },
   {
    "id": "401906870",
@@ -2416,7 +2416,7 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -2632,9 +2632,9 @@
   "401917555": {
    "mk": "spread",
    "side": "home",
-   "line": 4.5,
-   "price": -126.0,
-   "edge": 5.9,
+   "line": 5.5,
+   "price": -103.0,
+   "edge": 4.9,
    "ev": null,
    "units": 0.0,
    "home": "San Diego",
@@ -3054,25 +3054,25 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 31691,
+  "snapshots": 31701,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 885,
-    "clvRet": 0.0096,
-    "clvT": 1.16,
-    "clv": 1.15,
+    "clvRet": 0.0115,
+    "clvT": 1.39,
+    "clv": 1.18,
     "beat": 0.4,
     "still": 0.26
    },
    {
     "when": "6-24h",
-    "clvN": 6547,
-    "clvRet": -0.0099,
-    "clvT": -5.08,
+    "clvN": 6548,
+    "clvRet": -0.0098,
+    "clvT": -5.04,
     "clv": 0.58,
     "beat": 0.385,
-    "still": 0.382
+    "still": 0.383
    },
    {
     "when": "1-6h",
@@ -22013,7 +22013,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-01T11:19:17Z",
+ "checked": "2026-12-01T11:23:29Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
