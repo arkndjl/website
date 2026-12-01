@@ -38,14 +38,15 @@ draft = false
 **arkndjl.net** :: my site. i build and run all of it: Hugo, Python and Node data pipelines, and GitHub workflows that refresh the boards, odds and news on a schedule.
 
 - [ARKBOARD](/arkboard/): player boards for college football, college basketball, the NFL, NBA, NHL, hockey prospects, soccer, soccer prospects, tennis, Counter-Strike 2 and baseball. Future Value on the 20-80 scale is the mean outcome of past players with the same profile, with outcome odds in each player's card.
-- pro models: NFL WAR, NBA and college XPM, NHL WAR and goalie GSAx, soccer GAR, ARK Ranking power ratings, game models and season odds from simulated seasons in every sport.
+- pro models: NFL WAR, NBA and college XPM, NHL WAR and pWAR and goalie GSAx, soccer GAR, OVR (a 0-99 grade for every pro player on one scale across leagues), ARK Ranking power ratings, game models and season odds from simulated seasons in every sport.
+- team builders: college builders that project three seasons ahead on a roster chain, pro builders for the NFL, NBA and NHL with every contract and a verdict, and payrolls with surplus where it passed held out.
 - college market: xNIL (what a player is worth), yNIL (what he is paid, from reported school budgets), a ledger of confirmed NIL deals, an agencies board ranking NIL agencies on their clients, the transfer portal with Transfer%, Ret%, and DECT, which puts declare, college and transfer in dollars for every draft prospect.
 - recruits: ARK stars and FV for every recruit, class rankings with their own GFX, and high school ARK stars graded back to the 2008 class for 27,937 college football and 5,561 college basketball players.
 - drafts: NFL and NBA mock drafts (predictive, blended, conviction) with trades.
 - [predictions](/arkboard-predictions/): every game model against the market, picks sized by Kelly on calibrated edge, each judged against the closing line.
-- method: every model change is tested out of sample and ships only if it beats the current model held out. [ARKLOG](/process/#log) has every change since May 2026: 1,266 changes and 429 tests, 170 shipped, 173 part shipped, 86 failed. [Process](/process/) holds the method, a glossary of every metric with its numbers read from the live fits, and the research.
-- also on the site: [1NT](/1nt/) and [LAURSEN_111](/laursen_111/) (my Counter-Strike team and stream), [ST. CLAIRE](/stclaire/) (music, art, wave), [ARKLIBRARY](/arklibrary/), a news feed written from the site's data, and site search.
-- [writing](/posts/): sabermetrics, prospects, the Mets and economics, including [introducing XPM](/posts/introducing-xpm/), [introducing college XPM](/posts/introducing-cbb-xpm/), [aWOBA](/posts/awoba-intro/) and [The State Of Analytics Across Team Sports](/posts/state-of-analytics-across-team-sports/).
+- method: every model change is tested out of sample and ships only if it beats the current model held out. [ARKLOG](/process/#log) has every change since May 2026: 1,543 changes and 494 tests, 205 shipped, 190 part shipped, 99 failed. [Process](/process/) holds the method, a glossary of every metric with its numbers read from the live fits, and the research.
+- also on the site: [1NT](/1nt/) and [LAURSEN_111](/laursen_111/) (my Counter-Strike team and stream), [ST. CLAIRE](/stclaire/) (music, art, CATALOGUE), [ARKLIBRARY](/arklibrary/), a news feed written from the site's data, and site search.
+- [writing](/posts/): sabermetrics, prospects, the Mets and economics, including [PROCESS #0](/posts/process-0-design-philosophy/), [PROCESS #1](/posts/process-1-november-2026/), [introducing XPM](/posts/introducing-xpm/), [introducing college XPM](/posts/introducing-cbb-xpm/), [aWOBA](/posts/awoba-intro/) and [The State Of Analytics Across Team Sports](/posts/state-of-analytics-across-team-sports/).
 {{< /winpane >}}
 
 {{< winpane title="skills.exe" icon="note" status="" >}}
@@ -60,15 +61,17 @@ draft = false
 
 - ESEA Intermediate S50, 3rd place ($750), with Bomb Squad
 - FACEIT level 10; North America top 1000 in FACEIT seasons 2, 3 and 6
-- 1NT, all time: 134 maps, 1.10 K/D, 86.1 ADR
+- 1NT, all time: 149 maps, 1.09 K/D, 86.1 ADR
+- ESEA Main S59: 8-6, 26th of 83, playoffs
 - [LAURSEN_111](/laursen_111/): streams FACEIT and ESEA on [twitch](https://www.twitch.tv/laursen_111); clips and VODs on [youtube](https://www.youtube.com/@LAURSEN_111)
-- built the [1NT page](/1nt/): ratings, match previews, season sims
+- built the [1NT page](/1nt/): ratings, match previews, season sims, playoff stakes, a world rank, and a caster hub with OBS scenes
 {{< /winpane >}}
 
 {{< winpane title="music.exe" icon="note" status="ARKNDJL" >}}
-**[ST. CLAIRE](/stclaire/)** :: music, art and wave.
+**[ST. CLAIRE](/stclaire/)** :: music, art and CATALOGUE.
 
 - tracks: ambro_sia, PHOENiX, on [soundcloud](https://soundcloud.com/arkndjl) and [youtube](https://www.youtube.com/@arkndjl)
+- [CATALOGUE](/stclaire/catalogue/): every piece i own or want, 294 so far, with SHUFFLE outfits and CREED
 - [ARKLIBRARY](/arklibrary/): music, film, games, books and art i like
 {{< /winpane >}}
 
