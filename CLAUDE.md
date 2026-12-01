@@ -578,7 +578,8 @@
   is fit by hand (needs the CBB kit and `scripts/xaav.py`'s Basketball-Reference cache) and writes `data/dect_fit.json`: rookie
   deal and later earnings by pick and draft age (NFL from OverTheCap contracts, NBA from salary history), pick spread from players
   with no choice (CFB grads, CBB seniors), outcome bins by pick. College = xNIL x the school's pay per market dollar (roster yNIL / xNIL) + the same draft value a year older, Transfer = the
-  same on xNIL; each side is a certainty equivalent (log utility); Even = the top two are inside one standard error; the mean edge
+  same on xNIL, CFB at his draft odds x the cost of a move (`grid.move`, from the portal history; Dec 1 2026, t -2.5 walking forward;
+  CBB has none; a bigger role failed in both); each side is a certainty equivalent (log utility); Even = the top two are inside one standard error; the mean edge
   stays in the hover. Returners' own record is the downside case on Process, never the model (they are a selected sample).
   `dectOf` in `scripts/cfb_teams.mjs` and `nba_dect` (read by `scripts/cbb_tabs.py`) write `dect` / `dectL` / `dectD` / `dectM` /
   `dectP` / `dectT` on the draft boards. Refit after each draft and when the rookie scale in `scripts/cfb_declare_econ.py` moves.

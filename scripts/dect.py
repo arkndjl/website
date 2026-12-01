@@ -9,8 +9,9 @@ Transfer% (what he will do).
   declare   the rookie deal + d^4 x later earnings, over the pick spread from his xPick and the spread of earnings at a pick
   college   what his school would pay him next season (xNIL x the school's pay per market dollar: its roster's yNIL over
             its xNIL) + d x the same draft value one year older
-  transfer  pay on the open market (xNIL) + d x the same draft value one year older. No draft cost for the move: the
-            test for one (CBB returners who transferred against those who stayed) is in the fit and is not there
+  transfer  pay on the open market (xNIL) + d x the same draft value one year older, at his draft odds x the cost of a
+            move where the test found one (CFB, cfb_move: the rest of the odds go to an undrafted signee's pay); CBB
+            returners who transferred were drafted at the same rate as those who stayed, so none there
   DECT      the one worth most as a certainty equivalent (log utility over W0 + the outcome), dollars at this season's
             cap. Even when the top two are inside one standard error: against declare, yNIL's error and the age
             term's; college against transfer, the width of the reported school budgets. The mean edge rides along.
@@ -100,20 +101,29 @@ def sig_gap():
     return {k: round(float(np.mean([math.log(hi / lo) / 2 for lo, hi in d[k]['teams'].values() if lo > 0])), 3) for k in ('cfb', 'cbb')}
 
 
-def verdict4(B, x, ageB, ageSE, nilC, nilT, sig, gap, d=D, w0=W0):
-    """[edge, ce declare, mean edge, label, pair, transfer - college]: label D / C / T = the side worth most, E = the top two inside one
-    standard error (pair names them). edge = the better of college and transfer less declare; nilT None = no market price, college only"""
+def mix(B, m, ud=None):
+    """the transfer side's outcome bins: his draft odds x m (the cost of a move, cfb_move), the rest an undrafted signee's (UD)"""
     B = np.asarray(B, float)
-    def val(n, b=ageB): c = sides(B, x, b, n, d, w0); return c[0] + c[1], c[2] + c[3]         # ce and mean of staying on pay n
+    if m >= 1: return B
+    u = ud or [UD['rookie'], UD['later']]; W = B[:, 0].sum()
+    return np.vstack([np.column_stack([B[:, 0] * m, B[:, 1:]]), [[W * (1 - m), u[0], u[1]]]])
+
+
+def verdict4(B, x, ageB, ageSE, nilC, nilT, sig, gap, d=D, w0=W0, m=1.0):
+    """[edge, ce declare, mean edge, label, pair, transfer - college]: label D / C / T = the side worth most, E = the top two inside one
+    standard error (pair names them). edge = the better of college and transfer less declare; nilT None = no market price, college only.
+    m = the transfer side's draft odds over staying (1 = no cost of a move)"""
+    B = np.asarray(B, float); BK = {'C': B, 'T': mix(B, m)}
+    def val(n, k='C', b=ageB): c = sides(BK[k], x, b, n, d, w0); return c[0] + c[1], c[2] + c[3]         # ce and mean of staying on pay n
     c0 = sides(B, x, ageB, 0.0, d, w0); V = {'D': c0[1], 'C': val(nilC)[0]}; N = {'C': nilC}
-    if nilT is not None: V['T'] = val(nilT)[0]; N['T'] = nilT
+    if nilT is not None: V['T'] = val(nilT, 'T')[0]; N['T'] = nilT
     o = sorted(V, key=lambda k: -V[k]); a, b_ = o[0], o[1]
     if 'D' in (a, b_):
-        k = b_ if a == 'D' else a; f = lambda bb, n: sides(B, x, bb, n, d, w0)[0]
+        k = b_ if a == 'D' else a; f = lambda bb, n: val(n, k, bb)[0] - sides(B, x, bb, 0.0, d, w0)[1]
         se = math.hypot((f(ageB, N[k] * math.exp(sig)) - f(ageB, N[k] * math.exp(-sig))) / 2, (f(ageB + ageSE, N[k]) - f(ageB - ageSE, N[k])) / 2)
-    else: se = abs(val(N[a] * math.exp(gap))[0] - val(N[a] * math.exp(-gap))[0]) / 2
+    else: se = abs(val(N[a] * math.exp(gap), a)[0] - val(N[a] * math.exp(-gap), a)[0]) / 2
     even = V[a] - V[b_] < se; st = 'T' if 'T' in V and V['T'] > V['C'] else 'C'
-    return [round(V[st] - V['D'], 2), round(V['D'], 2), round(val(N[st])[1] - c0[3], 2), 'E' if even else a, ''.join(sorted((a, b_))) if even else '',
+    return [round(V[st] - V['D'], 2), round(V['D'], 2), round(val(N[st], st)[1] - c0[3], 2), 'E' if even else a, ''.join(sorted((a, b_))) if even else '',
             round(V['T'] - V['C'], 2) if 'T' in V else None]
 
 
@@ -256,6 +266,64 @@ def board_rows():
         r['pickNext'] = next((x[1] for x in c if x[0] == r['draft'] + 1), None); r['pickLater'] = next((x[1] for x in c if x[0] == r['draft'] + 2), None)
         r['grad'] = r['cls'] in ('RS Sr.', 'G'); r['grp'] = GRP.get(r['pos'], 'LB')
     return fall, max(x[0] for v in picks.values() for x in v)
+
+
+def cfb_move(fall, LX):
+    """CFB, from the portal history (scripts/data/cfb_portal_hist.json.gz, seasons 2021-25): returning prospects on each
+    draft's fall PFF board, those who moved (portal, or a new school on the next fall board) against those who stayed,
+    drafted in a later draft or not, with ln rank, age, Power 4, grad, position group, draft year and his snap share
+    held (snaps over the 90th percentile of his group on that board). The cost of a move = his odds moved over his odds
+    stayed, by ln rank (walk-forward from 2022 and leave-one-draft-out log loss is the gate). A bigger role: the same for
+    blocked players (under half the snaps), moved x blocked."""
+    import names as N
+    port = json.load(gzip.open(os.path.join(HERE, 'data', 'cfb_portal_hist.json.gz'), 'rt'))
+    byS = collections.defaultdict(list)
+    for n, pos, a, b, dt, s in port: byS[s].append({'name': n, 'pos': pos, 'team': a, 'to': b})
+    M = {s: N.Matcher(L) for s, L in byS.items()}; Y = sorted(M)
+    ref = collections.defaultdict(list)
+    for r in fall: ref[(r['draft'], r['grp'])].append(r['snaps'] or 0)
+    p90 = {k: float(np.percentile(v, 90)) for k, v in ref.items()}
+    for r in fall: r['sh'] = min(1.0, (r['snaps'] or 0) / max(1.0, p90[(r['draft'], r['grp'])]))
+    nxt = {(r['draft'], r['pffId']): r for r in fall}; A = []
+    for r in fall:
+        y = r['draft']
+        if r['declared'] or y not in M: continue
+        h = M[y].find(r['name'], team=r['college'], pos=r['pos'])[0]; n1 = nxt.get((y + 1, r['pffId']))
+        mv = int(bool(h) or (n1 is not None and bool(n1['college']) and bool(r['college']) and not N.same_team(n1['college'], r['college'])))
+        A.append({**r, 'mv': mv, 'bl': int(r['sh'] < .5), 'later': int(r['pickNext'] is not None or r['pickLater'] is not None), 'sh1': n1['sh'] if n1 else None})
+    G = sorted({a['grp'] for a in A}); YD = sorted({a['draft'] for a in A})
+    MV = lambda a: a['mv']; SH = lambda a: a['sh']; BL = lambda a: a['bl']; MB = lambda a: a['mv'] * a['bl']
+    def X(S, cols, yd=True):
+        return np.array([[1, a['lx'], (a['age'] or 21.5) - 21.5, a['p4'], int(a['grad'])] + [int(a['grp'] == g) for g in G[1:]]
+                         + ([int(a['draft'] == t) for t in YD[1:]] if yd else []) + [c(a) for c in cols] for a in S], float)
+    def fit(S, cols, yd=True, l2=1e-3):
+        Xm = X(S, cols, yd); y = np.array([a['later'] for a in S], float); b = logit(Xm, y, l2); p = 1 / (1 + np.exp(-Xm @ b))
+        return b, np.sqrt(np.diag(np.linalg.inv((Xm * (p * (1 - p))[:, None]).T @ Xm + l2 * np.eye(Xm.shape[1]))))
+    def ll(tr, te, cols):
+        b, _ = fit(tr, cols, False); ye = np.array([a['later'] for a in te], float); p = np.clip(1 / (1 + np.exp(-X(te, cols, False) @ b)), 1e-6, 1 - 1e-6)
+        return -(ye * np.log(p) + (1 - ye) * np.log(1 - p))
+    def gate(base, full, walk):
+        dl = np.concatenate([ll([a for a in A if (a['draft'] < t if walk else a['draft'] != t)], [a for a in A if a['draft'] == t], full)
+                             - ll([a for a in A if (a['draft'] < t if walk else a['draft'] != t)], [a for a in A if a['draft'] == t], base) for t in (YD[1:] if walk else YD)])
+        return {'from': YD[1] if walk else YD[0], 'n': int(len(dl)), 'dLogLoss': round(float(dl.mean()), 4), 't': round(float(dl.mean() / (dl.std() / math.sqrt(len(dl)))), 2)}
+    b, se = fit(A, [SH, MV]); rate = lambda S: round(float(np.mean([a['later'] for a in S])), 3)
+    def ratio(lx):
+        S = [{**a, 'lx': lx} for a in A]; p1 = 1 / (1 + np.exp(-X([{**a, 'mv': 1} for a in S], [SH, MV]) @ b)); p0 = 1 / (1 + np.exp(-X([{**a, 'mv': 0} for a in S], [SH, MV]) @ b))
+        return round(float(p1.mean() / p0.mean()), 3)
+    wf, lo = gate([SH], [SH, MV], True), gate([SH], [SH, MV], False)
+    ok = wf['t'] <= -2 and lo['t'] <= -2
+    cost = {'n': len(A), 'moved': int(sum(a['mv'] for a in A)), 'draftedMoved': rate([a for a in A if a['mv']]), 'draftedStayed': rate([a for a in A if not a['mv']]),
+            'b': round(float(b[-1]), 3), 't': round(float(b[-1] / se[-1]), 2), 'walkForward': wf, 'leaveOneOut': lo, 'drafts': YD, 'shipped': int(ok),
+            'ratio': {str(k): ratio(math.log(k)) for k in (32, 100, 200)}}
+    b2, se2 = fit(A, [SH, MV, BL, MB])
+    def cell(bl, m):
+        S = [a for a in A if a['bl'] == bl and a['mv'] == m]; S1 = [a['sh1'] for a in S if a['sh1'] is not None]
+        return {'n': len(S), 'snaps0': round(float(np.mean([a['sh'] for a in S])), 3), 'nNext': len(S1), 'snaps1': round(float(np.mean(S1)), 3) if S1 else None, 'draftedLater': rate(S)}
+    role = {'n': len(A), 'blockedMoved': cell(1, 1), 'blockedStayed': cell(1, 0), 'b': round(float(b2[-1]), 3), 't': round(float(b2[-1] / se2[-1]), 2),
+            'walkForward': gate([SH, MV, BL], [SH, MV, BL, MB], True), 'shipped': 0}
+    move = [ratio(x) if ok else 1.0 for x in LX]
+    print('cfb move cost', json.dumps(cost)); print('cfb role', json.dumps(role))
+    return {'cost': cost, 'role': role}, move
 
 
 # ------------------------------------------------------------------------------------------------- NBA / CBB
@@ -538,10 +606,11 @@ def main():
     # the grid the board reads: by group, at age 22 on draft day; the age term scales the later part
     b = out['later']['b']
     ASE = out['later']['se'][3]
-    out['w0'] = W0; out['sig'] = SIG; GAP = out['gap'] = sig_gap()
+    out['w0'] = W0; out['sig'] = SIG; GAP = out['gap'] = sig_gap(); out['transfer'], MOVE = cfb_move(fall, LX)
     out['grid'] = {'lx': [float(x) for x in LX], 'age0': 22, 'ageB': b[3], 'ageSE': ASE,
                    'dec': {g: [[round(v, 3) for v in ev(TD, x, g, 22)] for x in LX] for g in GROUPS},
-                   'bins': {g: [[[round(v, 4) for v in t] for t in tobins(*nodes(x, g))] for x in LX] for g in GROUPS}}
+                   'bins': {g: [[[round(v, 4) for v in t] for t in tobins(*nodes(x, g))] for x in LX] for g in GROUPS},
+                   'move': MOVE, 'ud': [UD['rookie'], UD['later']]}
     def solve(f):                # the yNIL where f crosses zero, $M
         lo, hi = 0.0, 400.0
         for _ in range(50):
