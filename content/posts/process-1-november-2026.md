@@ -1,5 +1,5 @@
 +++
-title = "PROCESS #1: Introducing ARKLOG / November Updates"
+title = "PROCESS #1: ARKLOG, November Updates (eephus.io, YTST, 1NT), and CATALOGUE"
 date = "2026-12-01T17:30:00-05:00"
 author = "arkndjl"
 authorTwitter = "ARKNDJL" #do not include @
