@@ -2701,6 +2701,22 @@
    "ar": "players",
    "how": "hand",
    "est": 1
+  },
+  {
+   "key": "esea_rwa_confirm",
+   "t": "ESEA RWA (Nov 30 form): the read on matches played after every fit, and on the forward log",
+   "was": "Nov 30: shipped on the held test (seasons 58-59, log loss .6021 to .5886, t -3.76) before the archive pull past Oct 26 had finished",
+   "gate": "scripts/research/rwa_ark_nov30/prereg.md: season 59 matches after Oct 26 and the page's forward log, neither worse at t by match day >= 2; a fail takes the change down",
+   "run_hint": "python3 scripts/research/rwa_ark_nov30/confirm.py 1792978771 && python3 scripts/research/rwa_ark_nov30/ship.py --fresh",
+   "kind": "retest",
+   "due": "2026-12-02",
+   "trigger": "the league archive pulled past Oct 26",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "players",
+   "how": "hand",
+   "est": 1
   }
  ]
 }
