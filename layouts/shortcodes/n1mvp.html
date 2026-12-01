@@ -151,7 +151,8 @@
   <div class="n1v__chart" data-n1v-chart></div>
   <div class="n1v__read" data-n1v-read></div>
   <div class="win__status"><span title="every official map for 1NT (league, cups, qualifiers), in order; RWA = round win % added per round on that map, ARK Rating = that map's rating; the line is the mean of the last 10 maps, weighted by rounds">player form · map by map</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-  <script type="application/json" data-n1v-json>{{ $f := dict }}{{ range $names }}{{ $f = merge $f (dict . (index $D.form .)) }}{{ end }}{{ dict "form" $f "seasons" $D.seasons | jsonify | safeJS }}</script>
+  <script type="application/json" data-n1v-json>{{ $ss := last 5 $D.seasons }}{{ $t0 := index (index $ss 0) 1 }}{{/* last five seasons only (Noah, Dec 1) */}}
+{{- $f := dict }}{{ range $names }}{{ $all := index $D.form . }}{{ $n := 0 }}{{ range $all }}{{ if lt (index . 0) $t0 }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ $pts := after $n $all }}{{ if ge (len $pts) 10 }}{{ $f = merge $f (dict . $pts) }}{{ end }}{{ end }}{{ dict "form" $f "seasons" $ss | jsonify | safeJS }}</script>
 </div>
 <script>document.querySelectorAll('.n1v--form').forEach(function (w) {
   var D = JSON.parse(w.querySelector('[data-n1v-json]').textContent), box = w.querySelector('[data-n1v-chart]'), rd = w.querySelector('[data-n1v-read]');
