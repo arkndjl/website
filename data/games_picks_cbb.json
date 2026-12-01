@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-01T16:20:23Z",
+ "asof": "2026-12-01T16:23:49Z",
  "recenter": {
-  "2026-12-01": 1.28
+  "2026-12-01": 1.27
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-01T10:12:15Z",
-  "ageH": 6.1,
+  "ageH": 6.2,
   "stale": false
  },
  "picks": [
@@ -2088,10 +2088,10 @@
    "mk": "total",
    "side": "under",
    "line": 139.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.7,
    "x": 2.5,
-   "why": "no edge at -112",
+   "why": "no edge at -116",
    "m": -6.3,
    "tm": 136.8
   },
@@ -2192,6 +2192,22 @@
    "tm": 148.6
   },
   {
+   "id": "401919830",
+   "sport": "cbb",
+   "kick": "2026-12-02T00:00:00Z",
+   "home": "West Virginia",
+   "away": "Mercyhurst",
+   "mk": "spread",
+   "side": "home",
+   "line": 29.5,
+   "price": -112.0,
+   "edge": 4.4,
+   "x": 5.0,
+   "why": "edge under 5 (tier: mixed)",
+   "m": 33.9,
+   "tm": 131.4
+  },
+  {
    "id": "401909710",
    "sport": "cbb",
    "kick": "2026-12-02T00:00:00Z",
@@ -2280,28 +2296,12 @@
    "mk": "spread",
    "side": "away",
    "line": -3.5,
-   "price": 106.0,
+   "price": 108.0,
    "edge": 2.4,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
    "m": -5.9,
    "tm": 146.3
-  },
-  {
-   "id": "401919830",
-   "sport": "cbb",
-   "kick": "2026-12-02T00:00:00Z",
-   "home": "West Virginia",
-   "away": "Mercyhurst",
-   "mk": "spread",
-   "side": "home",
-   "line": 30.5,
-   "price": -103.0,
-   "edge": 3.4,
-   "x": 5.0,
-   "why": "edge under 5 (tier: mixed)",
-   "m": 33.9,
-   "tm": 131.4
   },
   {
    "id": "401918962",
@@ -2493,7 +2493,7 @@
    "mk": "spread",
    "side": "away",
    "line": -3.5,
-   "price": 106.0,
+   "price": 108.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -2541,7 +2541,7 @@
    "mk": "total",
    "side": "under",
    "line": 139.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.7,
    "ev": null,
    "units": 0.0,
@@ -2577,7 +2577,7 @@
    "mk": "total",
    "side": "under",
    "line": 146.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.7,
    "ev": null,
    "units": 0.0,
@@ -2720,9 +2720,9 @@
   "401919830": {
    "mk": "spread",
    "side": "home",
-   "line": 30.5,
-   "price": -103.0,
-   "edge": 3.4,
+   "line": 29.5,
+   "price": -112.0,
+   "edge": 4.4,
    "ev": null,
    "units": 0.0,
    "home": "West Virginia",
@@ -3034,7 +3034,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 31876,
+  "snapshots": 31882,
   "buckets": [
    {
     "when": "24h+",
@@ -3047,12 +3047,12 @@
    },
    {
     "when": "6-24h",
-    "clvN": 6607,
-    "clvRet": -0.0104,
-    "clvT": -5.35,
+    "clvN": 6609,
+    "clvRet": -0.0105,
+    "clvT": -5.4,
     "clv": 0.57,
     "beat": 0.383,
-    "still": 0.384
+    "still": 0.383
    },
    {
     "when": "1-6h",
@@ -21993,7 +21993,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-01T16:20:23Z",
+ "checked": "2026-12-01T16:23:49Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
