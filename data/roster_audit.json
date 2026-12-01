@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-01T00:22Z",
+ "asof": "2026-12-01T00:29Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -16,8 +16,8 @@
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 5,
-     "rows": 16753
+     "flags": 6,
+     "rows": 16746
     }
    },
    "flags": [
@@ -110,11 +110,29 @@
      "pos": "WR",
      "rotowire": "Central Florida",
      "site": "UCF"
+    },
+    {
+     "d": "2026-11-03",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Medically retires from football",
+     "kind": "exit",
+     "move": {
+      "d": "2026-11-03",
+      "head": "Medically retires from football",
+      "kind": "exit"
+     },
+     "pid": "51701",
+     "player": "Bo Polston",
+     "pos": "QB",
+     "rotowire": "UConn",
+     "site": "UConn"
     }
    ],
    "joined": 0,
    "players": 2650,
-   "rows": 16753
+   "rows": 16746
   },
   "nba": {
    "by_file": {
@@ -4358,7 +4376,7 @@
    "by_file": {
     "static/data/depth/nhl.json": {
      "flags": 0,
-     "rows": 639
+     "rows": 640
     },
     "static/data/lines/nhl.json": {
      "flags": 0,
@@ -4643,7 +4661,7 @@
    ],
    "joined": 0,
    "players": 1452,
-   "rows": 3271
+   "rows": 3272
   }
  }
 }
