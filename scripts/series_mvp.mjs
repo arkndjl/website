@@ -1,9 +1,10 @@
 // Series MVP and half scores for 1NT's league matches (Noah, Nov 30). Pure functions, read by scripts/fetch_esea.mjs.
 //
-// Series MVP: one a series of two or more played maps, beside each map's MVP. A player's series RWA is his map RWA
-// weighted by each map's rounds, over the maps he played; the MVP is the best series RWA on 1NT among the players
-// in at least half of the series' rounds (a one-map stand-in can't take it). ARK Rating stands in when no map
-// carries an RWA; ties go to more kills. Descriptive, the same rule as the map MVP, no gate.
+// Series MVP: one a series of two or more played maps, beside each map's MVP. A player's series ARK Rating is his map
+// rating weighted by each map's rounds, over the maps he played; the MVP is the best series rating on 1NT among the
+// players in at least half of the series' rounds (a one-map stand-in can't take it). His series RWA is carried beside
+// it and stands in when no map has a rating; ties go to more kills. Descriptive (Noah, Nov 30: ARK Rating picks every
+// award), the same rule as the map MVP, no gate.
 //
 // Half scores: FACEIT's Data API has no round-by-round score, only each map's first half, second half and overtime
 // totals a team. halves() keeps them when they add up to the final score, else nothing (the chart then draws the map whole).
@@ -39,11 +40,11 @@ export function seriesMvp(m) {
   const played = (m?.maps || []).filter(x => x.players?.length && (x.rf ?? 0) + (x.ra ?? 0) > 0);
   if (played.length < 2) return null;
   const { total, lines } = seriesLines(played);
-  const useRwa = lines.some(q => q.rwaN > 0);
-  const val = q => (useRwa ? (q.rwaN ? q.rwaR / q.rwaN : null) : (q.ratN ? q.ratR / q.ratN : null));
+  const useRat = lines.some(q => q.ratN > 0);   // ARK Rating picks the award (Noah, Nov 30); RWA stands in when no map has a rating
+  const val = q => (useRat ? (q.ratN ? q.ratR / q.ratN : null) : (q.rwaN ? q.rwaR / q.rwaN : null));
   const ok = lines.filter(q => q.rounds * 2 >= total && val(q) != null).sort((a, b) => val(b) - val(a) || b.k - a.k);
   const t = ok[0]; if (!t) return null;
-  return { name: t.name, ...(useRwa ? { rwa: r1(val(t)) } : {}), ...(t.ratN ? { rating: Math.round(t.ratR / t.ratN * 100) / 100 } : {}),
+  return { name: t.name, ...(t.rwaN ? { rwa: r1(t.rwaR / t.rwaN) } : {}), ...(t.ratN ? { rating: Math.round(t.ratR / t.ratN * 100) / 100 } : {}),
     maps: t.maps, rounds: t.rounds, k: t.k, d: t.d, a: t.a, adr: r1(t.adrR / t.rounds), mapMvps: t.mapMvps };
 }
 
@@ -84,6 +85,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
     A.equal(t.name, 'b');                                   // tie: more kills
     const nr = seriesMvp({ maps: [{ rf: 13, ra: 5, players: [{ name: 'a', rating: 1.1, k: 9 }, { name: 'b', rating: 1.3, k: 8 }] }, { rf: 13, ra: 5, players: [{ name: 'a', rating: 1.2, k: 9 }, { name: 'b', rating: 1.2, k: 8 }] }] });
     A.equal(nr.name, 'b'); A.equal(nr.rwa, undefined); A.equal(nr.rating, 1.25);
+    const both = seriesMvp({ maps: [{ rf: 13, ra: 5, players: [{ name: 'a', rating: 1.3, rwa: 1, k: 9 }, { name: 'b', rating: 1.1, rwa: 5, k: 8 }] }, { rf: 13, ra: 5, players: [{ name: 'a', rating: 1.3, rwa: 1, k: 9 }, { name: 'b', rating: 1.1, rwa: 5, k: 8 }] }] });
+    A.equal(both.name, 'a'); A.equal(both.rating, 1.3); A.equal(both.rwa, 1);   // ARK Rating picks, RWA rides along
     A.deepEqual(halves({ 'First Half Score': '8', 'Second Half Score': '5', 'Overtime score': '0', 'Final Score': '13' }, { 'First Half Score': '4', 'Second Half Score': '3', 'Overtime score': '0', 'Final Score': '7' }), [[8, 4], [5, 3]]);
     A.deepEqual(halves({ 'First Half Score': '6', 'Second Half Score': '6', 'Overtime score': '2', 'Final Score': '14' }, { 'First Half Score': '6', 'Second Half Score': '6', 'Overtime score': '4', 'Final Score': '16' }), [[6, 6], [6, 6], [2, 4]]);
     A.equal(halves({ 'First Half Score': '8', 'Second Half Score': '4', 'Final Score': '13' }, { 'First Half Score': '4', 'Second Half Score': '3', 'Final Score': '7' }), null);   // does not add up
@@ -96,6 +99,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
     const c = seriesMvpCounts(d.matches);
     for (const p of d.players || []) p.seriesMvps = c[p.name] || 0;
     fs.writeFileSync(f, JSON.stringify(d, null, 1) + '\n');
-    console.log('series MVPs:', (d.matches || []).filter(m => m.smvp).map(m => `${m.opp?.name}: ${m.smvp.name} ${m.smvp.rwa}`).join(' | ') || 'none');
+    console.log('series MVPs:', (d.matches || []).filter(m => m.smvp).map(m => `${m.opp?.name}: ${m.smvp.name} ${m.smvp.rating ?? m.smvp.rwa}`).join(' | ') || 'none');
   }
 }

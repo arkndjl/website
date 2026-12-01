@@ -129,15 +129,53 @@
    "after": "Plus stats (CS2)",
    "entry": {
     "term": "Map MVP / series MVP (1NT)",
-    "short": "The 1NT player with the best RWA on a map, and the one with the best RWA over a whole series.",
+    "short": "The 1NT player with the best ARK Rating on a map, and the one with the best ARK Rating over a whole series.",
     "body": [
-     "The map MVP is the 1NT player with the highest RWA on that map. The opponent credit inside a map RWA is the same for all five, so within one map this is the best round win % added. ARK Rating stands in when a map has no RWA, and a tie goes to the player with more kills.",
-     "The series MVP is given once a series of two or more played maps, beside the map MVPs. A player's series RWA is his map RWA weighted by each map's rounds, over the maps he played, and the series MVP is the best series RWA on 1NT among the players who were in at least half of the series' rounds, so a one-map stand-in cannot take it over a player who carried three maps. Ties go to more kills. A best of one has a map MVP and no series MVP.",
+     "The map MVP is the 1NT player with the highest ARK Rating on that map. An award describes what happened, and ARK Rating is the number that describes a map best, so it picks the award and RWA is shown beside it. RWA stands in when a map has no rating, and a tie goes to the player with more kills.",
+     "The series MVP is given once a series of two or more played maps, beside the map MVPs. A player's series rating is his map ARK Rating weighted by each map's rounds, over the maps he played, and the series MVP is the best series rating on 1NT among the players who were in at least half of the series' rounds, so a one-map stand-in cannot take it over a player who carried three maps.",
      "A player can take the series without taking a map, since the steadiest line over 70 rounds can beat three different one-map highs, and the season table counts the two apart (MVP and S MVP).",
      "The box score card draws the round differential from the scores FACEIT reports, which are each map's first half, second half and overtime. FACEIT's Data API has no round-by-round score, so the line has a point at each half and runs straight between them, and no round inside a half is known.",
      "Both are descriptive awards on a tested metric, with no held-out test of their own."
     ],
     "where": "1NT match log, box score cards, season stats",
+    "sports": [
+     "CS2"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "Plus stats (CS2)",
+   "entry": {
+    "term": "RWA (ESEA)",
+    "short": "The round win % an ESEA league player adds per round, credited with the fives he played against, where 0 is an average Main player.",
+    "body": [
+     "Each map line is the box score on the ARK Rating weights plus the outcome credit, times 100, and then the opposing five's mean RWA is added, solved over 32 passes so a line against a strong five counts for more.",
+     "Each stat is shrunk on its own toward the division's level, by the rounds it takes that stat to be half signal (a quarter of them, picked on seasons 54-57), so kills settle quickly and clutches slowly. Career league and playoff maps only, no pugs and no decay.",
+     "At the match the gap between two fives is multiplied by n / (n + {@data/rwa_ark_research.json:ship.unc|i}), where n is the lower five's mean rated rounds, so a five of new players moves the chance less.",
+     "Held out on seasons 58-59 the match log loss went from {@data/rwa_ark_research.json:rwa2.final_vs_shipped.all.base|d4} to {@data/rwa_ark_research.json:rwa2.final_vs_shipped.all.new|d4} (t = {@data/rwa_ark_research.json:rwa2.final_vs_shipped.all.t|f2} by match day) against the form before Nov 30, and ARK Rating as the same input scored {@data/rwa_ark_research.json:q1.p1_next_match.rwa_vs_ark.all.base|d4}.",
+     "It is the forecast number: the 1NT match preview, the scouting tables, team RWA and the league pricer read it. A larger single shrink, a decay, the outcome credit at other weights, the opponent weight, headshots, sniper kills and seasons 46-52 all failed.",
+     "For a player's next season it leads ARK Rating too (r {@data/rwa_ark_research.json:q1.p2_next_season.later_raw_line.rwa|d3} against {@data/rwa_ark_research.json:q1.p2_next_season.later_raw_line.ark|d3} with his later box line, {@data/rwa_ark_research.json:q1.p2_next_season.later_raw_line.n|n} players)."
+    ],
+    "where": "1NT preview, scouting, team RWA, player tables (second column on season pages)",
+    "sports": [
+     "CS2"
+    ]
+   }
+  },
+  {
+   "section": "value",
+   "after": "RWA (ESEA)",
+   "entry": {
+    "term": "ARK Rating (ESEA)",
+    "short": "A box-score rating of what a player did on a map, a day or a season, where 1.00 is the league-average player.",
+    "body": [
+     "It is kills, deaths, damage, multi-kill rounds, opening duels, clutches, assists and flash assists a round on fitted weights, plus a share of the round result, with each stat shrunk by the rounds it takes to be half signal. Opponents are not credited, so it describes the maps as they were played.",
+     "It is the descriptive number. On one held map the five's stat parts explain {@data/rwa_ark_research.json:q1.d1_map.ark_stats.r2_as_is|pct}% of the team's round share, against {@data/rwa_ark_research.json:q1.d1_map.rwa_map.r2_as_is|pct}% for map RWA; over a season its correlation with the team's round share is {@data/rwa_ark_research.json:q1.d2_season.held.round_share.ark|d3} against {@data/rwa_ark_research.json:q1.d2_season.held.round_share.rwa|d3} ({@data/rwa_ark_research.json:q1.d2_season.held.round_share.n|n} team seasons, 58-59).",
+     "So box scores, the daily recap, map and series MVPs, form charts and season tables lead with it, with RWA shown beside it, and RWA leads anything read forward.",
+     "Weights refit on team sums fit the held map better (R² {@data/rwa_ark_research.json:ark.live.r2_held|d3} to {@data/rwa_ark_research.json:ark.ridge.r2_held|d3}, t = {@data/rwa_ark_research.json:ark.ridge.vs_live.all.t|f2}) and were not shipped: a team fit moves all credit for damage and opening duels onto the kill, and as RWA's row values those weights predicted the next match worse. The split of credit inside a five waits on round-by-round data from demo files."
+    ],
+    "where": "1NT and LAURSEN_111 box scores, daily recap, season tables, MVP tracker, milestones",
     "sports": [
      "CS2"
     ]

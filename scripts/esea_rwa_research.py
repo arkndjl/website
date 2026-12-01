@@ -142,7 +142,14 @@ def ark_values(M, gmask):
     b = np.array([beta[f] for f in ARK.FEATS])
     F = M.A[:, :-1]
     mu = F[gmask[M.g]].mean(0)
+    M.parts = ((F - mu) * b * 100, M.A[:, -1] * 100)   # each stat's value and the outcome credit, for the stat-by-stat shrink
     return ((F - mu) @ b + M.A[:, -1]) * 100
+
+
+# rounds at which each stat is half signal (split-half, data/esea_ark_research.json "reliability"; the page's ARK_STAB)
+STAB = {'kpr': 145, 'dpr': 279, 'adr': 118, 'mks': 171, 'entry': 535, 'clutch': 916, 'apr': 371, 'fpr': 57, 'udr': 196,
+        'fsr': 46, 'usr': 113}
+STAB_TEAM = 486
 
 
 def ratings(M, c, T, p):
@@ -153,8 +160,23 @@ def ratings(M, c, T, p):
     wsum = np.bincount(M.p, w, n)
     dlev = np.bincount(M.p, w * M.dv, n) / np.maximum(wsum, 1e-9)
     prior = p['g'] * dlev + p['nu']
+    if p.get('s') is not None and getattr(M, 'parts', None) is not None and p.get('w', 'ark') == 'ark':
+        # Nov 30 2026 (scripts/research/rwa_ark_nov30): each stat shrunk by its own stability (s x the rounds at which
+        # it is half signal) in place of one k on the whole line; the opponent term keeps k toward the division prior
+        S, cred = M.parts
+        ws_ = np.maximum(wsum, 1e-9)
+        A = np.zeros(n)
+        for j, f in enumerate(ARK.FEATS):
+            A += wsum / (ws_ + p['s'] * STAB[f]) * (np.bincount(M.p, w * S[:, j], n) / ws_)
+        A += wsum / (ws_ + p['s'] * STAB_TEAM) * (np.bincount(M.p, w * cred, n) / ws_)
+        lam = wsum / (wsum + p['k'])
+        theta = prior + A
+        for _ in range(int(p.get('it', 8))):
+            opp = np.bincount(M.oa, theta[M.p][M.ob], len(M.p)) / np.maximum(M.opp_cnt, 1)
+            theta = prior + A + lam * (p['opp'] * np.bincount(M.p, w * opp, n) / ws_ - prior)
+        return theta, wsum
     theta = prior.copy()
-    for _ in range(8):
+    for _ in range(int(p.get('it', 8))):
         th = theta[M.p]
         opp = np.bincount(M.oa, th[M.ob], len(M.p)) / np.maximum(M.opp_cnt, 1)
         adj = c + p['opp'] * opp
@@ -272,7 +294,8 @@ def main():
     av = ark_values(M, tune_g)
     cw = lambda p: cs[p['pm']] if p['w'] == 'ols' else av
     gr = search(cw, pin({'w': ['ark', 'ols'], 'h': [100000], 'k': one([15, 50]), 'pm': [0.0],
-                         'g': one([2.0, 4.0]), 'nu': one([-3.0, -1.0])}, ('params', 'params_ols')), {'opp': 1.0})
+                         'g': one([2.0, 4.0]), 'nu': one([-3.0, -1.0])}, ('params', 'params_ols')),
+                {'opp': 1.0, **({k: old['params'][k] for k in ('s', 'it') if k in old['params']} if old else {})})
     best = gr[0][1]
     res['grid_top'] = old['grid_top'] if old else [{**p, 'tune_ll': round(v, 4)} for v, p in gr[:6]]
     res['params'] = best

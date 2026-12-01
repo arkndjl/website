@@ -27,7 +27,8 @@ export function price(s1, s2, W) {
   const tw = parts.reduce((a, x) => a + x[0], 0);
   const lf = tw ? lg(clamp(ex(parts.reduce((a, x) => a + x[0] * lg(clamp(x[1])), 0) / tw))) : 0;
   if (s1.rwa == null || s2.rwa == null) return null;
-  const rw = (s1.rwa - s2.rwa) / 100;
+  const n = Math.min(s1.n ?? 0, s2.n ?? 0);   // W.unc: the gap x n / (n + unc), n = the lower five's mean rated rounds
+  const rw = (s1.rwa - s2.rwa) / 100 * (W.unc ? n / (n + W.unc) : 1);
   return { p: ex(W.a * lf + W.b * rw), lf, rw, face: pElo != null };
 }
 export function readLog(file = LOG) {
@@ -134,6 +135,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const a = price({ elo: 2600, tal: 3.5, rwa: 2 }, { elo: 2500, tal: 3, rwa: -3 }, W), b = price({ elo: null, rwa: 2 }, { elo: 2500, rwa: -3 }, W);
   const pe = 1 / (1 + 10 ** (-100 / 600)), lf = lg(ex(0.8 * lg(pe) + 0.2 * lg(ex(0.24))));
   checks.push(['price is the preview logit', Math.abs(a.p - ex(0.316 * lf + 14.2 * 0.05)) < 1e-12 && Math.abs(b.p - ex(14.2 * 0.05)) < 1e-12 && !b.face]);
+  const u = price({ elo: null, rwa: 2, n: 300 }, { elo: null, rwa: -3, n: 100 }, { ...W, unc: 100 });
+  checks.push(['low-sample shrink on the gap', Math.abs(u.p - ex(14.2 * 0.05 * 0.5)) < 1e-12]);
   checks.push(['no rating, no price', price({ elo: 1, rwa: null }, { elo: 1, rwa: 0 }, W) === null]);
   const s = settle(L, merge(L, [mk('m1')], q, 1200).lines);
   checks.push(['an unchanged line keeps its stamp', s[0].logged === 1000]);

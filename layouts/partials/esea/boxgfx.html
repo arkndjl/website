@@ -26,7 +26,7 @@
 {{- range $i, $x := $m.maps }}{{ if ne $x.rf nil }}
   {{- $o := dict "m" $x.map "rf" $x.rf "ra" $x.ra "w" (cond $x.win 1 0) }}
   {{- with $x.h }}{{ $o = merge $o (dict "h" .) }}{{ end }}{{ with $x.mvp }}{{ $o = merge $o (dict "mvp" .) }}{{ end }}
-  {{- range $x.players }}{{ if and .mapMvp (ne .rwa nil) }}{{ $o = merge $o (dict "mr" (float .rwa)) }}{{ end }}{{ end }}
+  {{- range $x.players }}{{ if and .mapMvp (ne .rwa nil) }}{{ $o = merge $o (dict "mr" (float .rwa)) }}{{ end }}{{ if and .mapMvp .rating }}{{ $o = merge $o (dict "mt" (float .rating)) }}{{ end }}{{ end }}
   {{- if eq $i $j }}{{ $o = merge $o (dict "on" 1) }}{{ end }}
   {{- $maps = $maps | append $o }}
 {{- end }}{{ end }}

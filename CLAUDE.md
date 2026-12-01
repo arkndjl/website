@@ -179,8 +179,8 @@
   round score on the scorebug, `P.live` (this map, ADR against his league ADR) and `P.pop` (one stat at a time for round breaks). Never poll
   localhost without the flag. cast_topics (`P.topics`) lists interview topics from league numbers and each map's box score; topics from demo
   files wait on demo access (FACEIT's Downloads API or the .dem files).
-- MVPs and the box score card (Noah, Nov 30): a map MVP a map (best map RWA on 1NT) and a series MVP a series of two or more played maps
-  (`scripts/series_mvp.mjs`, `--test`; `smvp` on the match row, `seriesMvps` on the season rows: best series RWA, map RWA weighted by rounds,
+- MVPs and the box score card (Noah, Nov 30): a map MVP a map (best map ARK Rating on 1NT) and a series MVP a series of two or more played maps
+  (`scripts/series_mvp.mjs`, `--test`; `smvp` on the match row, `seriesMvps` on the season rows: best series ARK Rating, map rating weighted by rounds,
   among players in half the series' rounds; ties to more kills). The two are always counted and labelled apart (MVP / SERIES MVP, S MVP column).
   Box score GFX = `buildEseaMatch` in gfx.js from `layouts/partials/esea/boxgfx.html` (16:9: logos, team and player flags, ranks, mean FACEIT
   elo with the FACEIT badge, both tables, round differential, team totals, MVP panel). The chart draws only the scores FACEIT reports (`h` on
@@ -261,6 +261,29 @@
   gfx.js, mode `esea-stakes`, the button in the stakes window): 1NT's path a round through the upper and the lower bracket with the drop a
   loss takes, each target's odds and series wins, win / lose this series, the finish split, the Season Finals prizes, all read from
   `bracket.odds.po`, `bracket.gfx` and `format`; a new stakes number = a field in the button's JSON and a block on the card.
+
+## RWA and ARK Rating (ESEA; Noah's question, Nov 30)
+
+- Which leads (`scripts/research/rwa_ark_nov30/`, `prereg.md` first -> `data/rwa_ark_research.json`): ARK Rating leads every
+  descriptive 1NT and LAURSEN_111 surface (box scores, daily recap and its card, the MVP tracker's columns, form charts, season tables
+  and cards, milestones; one map R2 .91 against .51, season round share r .959 against .809), RWA leads every forecast (preview,
+  scouting, team RWA, league pricer, caster matchup; next match log loss .6021 against .6564, next season r .679 against .630).
+  The pro CS2 board has only RWA. A new 1NT table or card picks its lead column by this rule; `headSeason` in data/esea_rwa.json.
+  Noah's call (Nov 30): ARK Rating is the default and the headline number on every table and card, the match day card and the
+  caster hub included (ARK first, RWA right after it, smaller on a card), and picks every award (map MVP, series MVP:
+  `scripts/series_mvp.mjs`, the map sort in fetch_esea.mjs). RWA is always shown beside it as the support number and drives the
+  forecasts as a model input (win chance, team RWA), never as the headline of a player row.
+- RWA form (shipped Nov 30, held .6021 to .5886, t -3.76): each stat shrunk on its own (`STAB` x `s` .25 in
+  `scripts/esea_rwa_research.py`), 32 opponent passes (`it`), and at the match the gap x n / (n + `unc` 100), n = the lower five's
+  mean rated rounds (`rwaUnc()` in fetch_esea.mjs, `price()` in esea_league_log.mjs). The preview slope and the Bo3 shrink follow
+  the gaps: `python3 scripts/research/rwa_ark_nov30/ship.py` after an archive pull writes `slope` (18.3) and `unc` to
+  data/esea_rwa_fit.json and `temperature.bo3.c_now` (.599); fetch_esea.mjs reads the slope from data/esea_rwa.json, 14.2 without it.
+- ARK Rating keeps its weights: refits on team sums passed on the held map and failed as RWA row values (t 2.46); the credit split
+  inside a five waits on round data from demos (retest `esea_ark_weights_split`). Failed RWA settings: retest `esea_rwa_settings`.
+- Pro CS2 RWA (`cross_cs2.py`): 32 opponent passes passed the rating's own test (t -6.62) and wait on the series model check
+  (`cross_cs2_game.py`, retest `cs2_rwa_iters`; `it` in `ratings()` of scripts/cs2_players.py, six until then); the stat-by-stat and
+  match shrinks failed on tune (retest `cs2_rwa_stab_unc`). RWA beside the world rating passed on NA (t -4.79) and needs every
+  region's box lines to ship (retest `arkrank_rwa_input`).
 
 ## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)
 

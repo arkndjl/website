@@ -17,7 +17,7 @@
 //   lg     his league maps of the day against his league maps before, and each series as one result (opponent, W/L, score)
 //   pug    his PUGs of the day against his PUGs before
 //   maps   the day by map, with his RWA on that map over the games before the day (3 or more)
-//   hl     counts for the chips: aces, 4Ks, 3Ks, clutches, opening duels, team MVPs (best RWA on his five), best game
+//   hl     counts for the chips: aces, 4Ks, 3Ks, clutches, opening duels, team MVPs (best ARK Rating on his five), best game
 //
 // node scripts/lz_daily.mjs          writes data/lz_daily.json
 // node scripts/lz_daily.mjs --test   checks the rules on fixed games
@@ -122,7 +122,7 @@ export function build(d) {
         score: bo > 1 ? (sc ? `${sc[0]}-${sc[1]}` : `${sw}-${sl}`) : ms[0].score, maps: ms.length }; });
     const maps = {}; for (const g of gs) (maps[g.map] ||= []).push(g);
     const sum = f => gs.reduce((a, g) => a + (f(g) || 0), 0), hasO = gs.some(g => g.ow != null), hasC = gs.some(g => g.cl != null);
-    const best = gs.filter(g => g.rwa != null).sort((a, b) => b.rwa - a.rwa)[0] || null;
+    const best = gs.filter(g => g.rating != null).sort((a, b) => b.rating - a.rating || (b.rwa ?? -99) - (a.rwa ?? -99))[0] || gs.filter(g => g.rwa != null).sort((a, b) => b.rwa - a.rwa)[0] || null;   // best game: ARK Rating (the descriptive number, Nov 30 2026)
     const fgame = gs.some(g => g.src === 'faceit'), e0 = fgame ? read(day, 'elo', true) : null, e1 = fgame ? read(day, 'elo', false) : null;
     const pgame = gs.some(g => g.src === 'premier'), p0 = pgame ? read(day, 'pr', true) : null, p1 = pgame ? read(day, 'pr', false) : null;
     return { day, n: gs.length, w: gs.filter(g => g.win).length, l: gs.filter(g => !g.win).length,
@@ -131,10 +131,10 @@ export function build(d) {
       plus: plusOf(gs.map(g => g._q).filter(Boolean), d.plusBase, role, d.roleBase),
       elo: e0 != null && e1 != null ? { from: e0, to: e1, d: e1 - e0 } : null, pr: p0 != null && p1 != null ? { from: p0, to: p1, d: p1 - p0 } : null,
       hl: { k5: sum(g => g.k5), k4: sum(g => g.k4), k3: sum(g => g.k3), cl: hasC ? sum(g => g.cl) : null, ow: hasO ? sum(g => g.ow) : null, ol: hasO ? sum(g => g.ol) : null,
-        best: best ? { map: best.map, rwa: best.rwa, score: best.score, win: best.win, src: best.src } : null },
+        best: best ? { map: best.map, rating: best.rating ?? null, rwa: best.rwa, score: best.score, win: best.win, src: best.src } : null },
       maps: Object.entries(maps).map(([map, ms]) => { const pm = prior.filter(g => g.map === map && g.rwa != null), l = line(ms);
-        return { map, n: ms.length, w: ms.filter(g => g.win).length, l: ms.filter(g => !g.win).length, rwa: l.rwa, kd: l.kd, adr: l.adr,
-          base: pm.length >= MAP_MIN ? { n: pm.length, rwa: r1(pm.reduce((a, g) => a + g.rwa, 0) / pm.length) } : null }; }).sort((a, b) => b.n - a.n || (b.rwa ?? -99) - (a.rwa ?? -99)),
+        return { map, n: ms.length, w: ms.filter(g => g.win).length, l: ms.filter(g => !g.win).length, rating: l.rating, rwa: l.rwa, kd: l.kd, adr: l.adr,
+          base: pm.length >= MAP_MIN ? { n: pm.length, rwa: r1(pm.reduce((a, g) => a + g.rwa, 0) / pm.length), rating: (pr => (pr.length ? r2(pr.reduce((a, g) => a + g.rating, 0) / pr.length) : null))(pm.filter(g => g.rating != null)) } : null }; }).sort((a, b) => b.n - a.n || (b.rating ?? -99) - (a.rating ?? -99)),
       games: gs.map(({ _q, mid, ...g }) => g) };
   });
   return { asof: d.asof || null, name: d.profile?.me?.nickname || null, role, roleKey: rkey, roleLabel: ROLE_LAB[rkey] || null, baseN: BASE_N,

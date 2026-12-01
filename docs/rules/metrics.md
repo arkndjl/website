@@ -61,3 +61,9 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
 - Team OVR: the roster's player rates weighted by minutes (NFL snaps, CS2 the five with the most maps), on the same points
   (replacement roster 60, median team 75, best team in a typical season 97). Minutes beat last season's minutes, depth slots and
   equal weights held out (NBA R2 .699, NHL .522). `scripts/research/ovr_nov28/team.py`.
+- ESEA (1NT, LAURSEN_111): ARK Rating is the descriptive number and leads box scores, the daily recap, form charts, season tables and
+  their cards; RWA is the predictive number and leads the preview, scouting, team RWA and the league pricer (Noah's question, Nov 30:
+  one map R2 .91 against .51, season round share r .959 against .809; next match log loss .6021 against .6564). RWA shrinks stat by
+  stat with 32 opponent passes and the match gap by n / (n + 100) (held .6021 to .5886, t -3.76). `scripts/research/rwa_ark_nov30/`.
+  Noah's call (Nov 30): ARK Rating is the headline on every table and card and picks the MVPs, RWA sits beside it as support and
+  feeds the forecasts.

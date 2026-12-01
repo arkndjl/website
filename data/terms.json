@@ -645,7 +645,17 @@
    "n": "Round Win Added",
    "d": "The round win % he adds per round. Zero is an average tier-1 starter.",
    "g": "RWA (CS2)",
-   "inline": true
+   "inline": true,
+   "by": {
+    "1nt": {
+     "d": "The round win % he adds per round, credited with the fives he played. Zero is an average Main player.",
+     "g": "RWA (ESEA)"
+    },
+    "laursen_111": {
+     "d": "The round win % he adds per round, credited with the fives he played. Zero is an average Main player.",
+     "g": "RWA (ESEA)"
+    }
+   }
   },
   "SV": {
    "n": "Season Value",
@@ -1025,13 +1035,13 @@
     },
     "1nt": {
      "n": "ARK Rating",
-     "d": "A player rating where 1.00 is a league-average player.",
-     "a": "cs"
+     "d": "What he did from his box line. 1.00 is a league-average player.",
+     "g": "ARK Rating (ESEA)"
     },
     "laursen_111": {
      "n": "ARK Rating",
-     "d": "A player rating where 1.00 is a league-average player.",
-     "a": "cs"
+     "d": "What he did from his box line. 1.00 is a league-average player.",
+     "g": "ARK Rating (ESEA)"
     }
    },
    "when": [
@@ -3668,7 +3678,7 @@
   },
   "S MVP": {
    "n": "Series MVPs",
-   "d": "Series where he had the best RWA on 1NT, each map weighted by its rounds.",
+   "d": "Series where he had the best ARK Rating on 1NT, each map weighted by its rounds.",
    "g": "Map MVP / series MVP (1NT)",
    "only": [
     "1nt"
@@ -3676,7 +3686,7 @@
   },
   "MVP": {
    "n": "Map MVPs",
-   "d": "Maps where he had the best RWA on his team.",
+   "d": "Maps where he had the best ARK Rating on his team.",
    "g": "Map MVP / series MVP (1NT)",
    "only": [
     "1nt",

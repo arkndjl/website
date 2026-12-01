@@ -108,7 +108,9 @@
   "k": 15,
   "pm": 0.0,
   "g": 4.0,
-  "nu": -3.0
+  "nu": -3.0,
+  "s": 0.25,
+  "it": 32
  },
  "params_ols": {
   "opp": 1.0,
@@ -395,5 +397,26 @@
   }
  },
  "head": "rwa",
- "note": "held = fit on S54-S57, scored on S58-S59 matches; t < -2 and most seasons = passes"
+ "note": "held = fit on S54-S57, scored on S58-S59 matches; t < -2 and most seasons = passes",
+ "unc": 100,
+ "slope": 18.3,
+ "nov30": {
+  "held": {
+   "n": 2101,
+   "days": 68,
+   "base": 0.6021,
+   "new": 0.5886,
+   "diff": -0.01349,
+   "t": -3.76
+  },
+  "main": {
+   "n": 1305,
+   "days": 63,
+   "base": 0.6053,
+   "new": 0.5942,
+   "diff": -0.01118,
+   "t": -3.1
+  },
+  "src": "scripts/research/rwa_ark_nov30"
+ }
 }

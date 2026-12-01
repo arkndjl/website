@@ -351,25 +351,65 @@ def mvp_cs(h):
     rows = []
     for m in reversed(ser):
         s = m['smvp']
-        rows.append([s['name'], m['opp']['name'], '', s.get('rwa') if s.get('rwa') is not None else s.get('rating'), f"{s['k']}-{s['d']}"])
+        rows.append([s['name'], m['opp']['name'], '', s.get('rating') if s.get('rating') is not None else s.get('rwa'), f"{s['k']}-{s['d']}"])
     return {
         'stands': 'map and series awards · 1NT', 'ab': 'MVP',
-        'what': 'The 1NT player with the best RWA on a map, and the one with the best RWA over a whole series.',
+        'what': 'The 1NT player with the best ARK Rating on a map, and the one with the best ARK Rating over a whole series.',
         'use': 'The 1NT match log, the box score cards, and the MVP and S MVP columns of the season table.',
-        'f': ['map MVP = best map RWA on 1NT', 'series RWA = map RWA weighted by rounds', 'series MVP = best series RWA, half the rounds played'],
+        'f': ['map MVP = best map ARK Rating on 1NT', 'series rating = map rating weighted by rounds', 'series MVP = best series rating, half the rounds played'],
         'test': {'t': f"awards given, season {d['season']}",
                  'tiles': [['map MVPs', f"{maps}", 'one a map'], ['series MVPs', f"{len(ser)}", 'two or more maps'], ['players', f"{len(P)}", 'with an award']],
                  'n': 'descriptive awards, with no held-out test of their own'},
         'viz': {'kind': 'bars', 't': f"map MVPs · season {d['season']}", 'unit': '', 'rows': [[p['name'], p.get('mapMvps') or 0] for p in P[:8]]},
-        'top': {'t': 'series MVPs · latest first · series RWA', 'rows': rows[:10], 'dec': 1},
-        'foot': 'ties go to more kills · ARK Rating stands in when a map has no RWA',
+        'top': {'t': 'series MVPs · latest first · series ARK Rating', 'rows': rows[:10], 'dec': 2},
+        'foot': 'ties go to more kills · RWA stands in when a map has no rating',
+    }
+
+
+def _rwa_ark(h):
+    return h.J('data/rwa_ark_research.json')
+
+
+def rwa_esea(h):
+    R = _rwa_ark(h); t = R['rwa2']['final_vs_shipped']['all']; q = R['q1']['p1_next_match']['rwa_vs_ark']['all']
+    d = h.J('data/esea_rwa.json')
+    P = sorted(d['p'].items(), key=lambda kv: -kv[1][0])
+    pl = [[d['names'].get(k, k[:8]), f'{v[1]:,} rounds', '', v[0]] for k, v in P if v[1] >= 600][:10]
+    return {
+        'stands': 'round win % added · ESEA', 'ab': 'RWA',
+        'what': 'The round win % a league player adds per round, credited with the fives he played, where 0 is an average Main player.',
+        'use': 'The forecast number: the 1NT preview, scouting, team RWA and the league pricer.',
+        'f': ['box line on ARK weights + outcome credit', '+ the opposing five, 32 passes', 'each stat shrunk on its own toward the division'],
+        'test': {'t': 'next match · log loss', 'lo': True, 'unit': '',
+                 'rows': [['RWA', t['new'], 1], ['RWA before Nov 30', t['base'], 0], ['ARK Rating', q['base'], 0]],
+                 'n': f"held out seasons 58-59 · {t['n']:,} matches · t {t['t']:.2f} by match day"},
+        'viz': {'kind': 'dist', 't': 'active league players', 'unit': '', 'bins': h.hist([v[0] for v in d['p'].values()], -10, 8, 1), 'mark': 0, 'marks': [[0, 'avg Main']]},
+        'top': {'t': 'top RWA · 600+ rounds', 'rows': pl, 'dec': 2, 'sign': True},
+    }
+
+
+def ark_esea(h):
+    R = _rwa_ark(h); q = R['q1']; s = q['d2_season']['held']
+    d = h.J('data/esea.json')
+    pl = [[p['name'], f"{p['maps']} maps", p.get('team') or '', p['ark']] for p in sorted(d['rankings']['players'], key=lambda p: -p['ark'])[:10]]
+    return {
+        'stands': 'box-score rating · ESEA', 'ab': 'ARK Rating',
+        'what': 'What a player did on a map, a day or a season from his box line, where 1.00 is the league-average player.',
+        'use': 'The descriptive number: box scores, the daily recap, MVPs, form charts and season tables.',
+        'f': ['kills, deaths, damage, multi-kills, opening duels,', 'clutches, assists on fitted weights + outcome credit', 'no opponent credit'],
+        'test': {'t': "team round share over a season · r", 'lo': False, 'unit': '',
+                 'rows': [['ARK Rating', s['round_share']['ark'], 1], ['RWA', s['round_share']['rwa'], 0]],
+                 'n': f"seasons 58-59 · {s['round_share']['n']:,} team seasons · one map R² {q['d1_map']['ark_stats']['r2_as_is']:.2f} against {q['d1_map']['rwa_map']['r2_as_is']:.2f}"},
+        'viz': {'kind': 'dist', 't': f"season {d['season']} division", 'unit': '', 'bins': h.hist([p['ark'] for p in d['rankings']['players']], .5, 1.6, .05), 'mark': 1, 'marks': [[1, 'average']]},
+        'top': {'t': f"top ARK Rating · season {d['season']}", 'rows': pl, 'dec': 2},
     }
 
 
 CARDS = [('GSAx', gsax), ('NHLe', nhle), ('NHLe+ (prospects)', nhle_plus), ('mWAR/1k', mwar),
          ('tGAR (soccer prospects)', tgar), ('xMV', xmv), ('SV / SVAR (soccer)', sv_soccer), ('GAR / SVAR on FotMob (soccer)', fotmob), ('aGAR/90 (soccer rookies)', agar),
          ('Elo / Elo+ (tennis)', elo), ('SPW+ / RPW+ / xHold / xBreak', spw), ('PA / rPA (tennis)', pa_tennis), ('SV+ (tennis)', svplus),
-         ('xMV / xTV / team value (CS2)', cs_value), ('RAA / RAR (CS2)', rar), ('Plus stats (CS2)', plus_cs), ('Map MVP / series MVP (1NT)', mvp_cs)]
+         ('xMV / xTV / team value (CS2)', cs_value), ('RAA / RAR (CS2)', rar), ('Plus stats (CS2)', plus_cs), ('Map MVP / series MVP (1NT)', mvp_cs),
+         ('RWA (ESEA)', rwa_esea), ('ARK Rating (ESEA)', ark_esea)]
 
 
 def cards(h):
