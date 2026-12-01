@@ -1,9 +1,9 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-01T00:17:40Z",
+ "asof": "2026-12-01T00:20:26Z",
  "recenter": {
-  "2026-11-30": 1.25,
+  "2026-11-30": 1.24,
   "2026-12-01": 1.25
  },
  "monitor": {
@@ -353,22 +353,6 @@
    "tm": 230.9
   },
   {
-   "id": "401910067",
-   "sport": "nba",
-   "kick": "2026-12-01T03:00:00Z",
-   "home": "SAC",
-   "away": "NO",
-   "mk": "total",
-   "side": "under",
-   "line": 231.5,
-   "price": -121.0,
-   "edge": 4.9,
-   "x": 6.5,
-   "why": "edge under 6.5 (total: mid)",
-   "m": -1.2,
-   "tm": 226.6
-  },
-  {
    "id": "401910072",
    "sport": "nba",
    "kick": "2026-12-02T01:30:00Z",
@@ -385,6 +369,38 @@
    "tm": 214.6
   },
   {
+   "id": "401910067",
+   "sport": "nba",
+   "kick": "2026-12-01T03:00:00Z",
+   "home": "SAC",
+   "away": "NO",
+   "mk": "total",
+   "side": "under",
+   "line": 231.5,
+   "price": -121.0,
+   "edge": 4.8,
+   "x": 6.5,
+   "why": "edge under 6.5 (total: mid)",
+   "m": -1.2,
+   "tm": 226.7
+  },
+  {
+   "id": "401910066",
+   "sport": "nba",
+   "kick": "2026-12-01T01:00:00Z",
+   "home": "MIL",
+   "away": "SA",
+   "mk": "total",
+   "side": "under",
+   "line": 229.5,
+   "price": -112.0,
+   "edge": 4.7,
+   "x": 6.5,
+   "why": "edge under 6.5 (total: mid)",
+   "m": -11.1,
+   "tm": 224.8
+  },
+  {
    "id": "401910070",
    "sport": "nba",
    "kick": "2026-12-02T00:30:00Z",
@@ -399,22 +415,6 @@
    "why": "edge under 6 (total: high)",
    "m": 1.6,
    "tm": 233.6
-  },
-  {
-   "id": "401910066",
-   "sport": "nba",
-   "kick": "2026-12-01T01:00:00Z",
-   "home": "MIL",
-   "away": "SA",
-   "mk": "total",
-   "side": "under",
-   "line": 228.5,
-   "price": -107.0,
-   "edge": 3.8,
-   "x": 6.5,
-   "why": "edge under 6.5 (total: mid)",
-   "m": -11.1,
-   "tm": 224.7
   },
   {
    "id": "401910075",
@@ -442,11 +442,11 @@
    "side": "under",
    "line": 219.5,
    "price": -116.0,
-   "edge": 3.4,
+   "edge": 3.3,
    "x": 6.5,
    "why": "edge under 6.5 (total: mid)",
    "m": -4.2,
-   "tm": 216.1
+   "tm": 216.2
   },
   {
    "id": "401910069",
@@ -473,12 +473,12 @@
    "mk": "total",
    "side": "under",
    "line": 225.5,
-   "price": -116.0,
-   "edge": 2.3,
+   "price": -112.0,
+   "edge": 2.2,
    "x": 6.5,
    "why": "edge under 6.5 (total: mid)",
    "m": -9.2,
-   "tm": 223.2
+   "tm": 223.3
   },
   {
    "id": "401910071",
@@ -522,11 +522,11 @@
    "side": "under",
    "line": 220.5,
    "price": -112.0,
-   "edge": 0.7,
+   "edge": 0.6,
    "x": 6.5,
    "why": "edge under 6.5 (total: mid)",
    "m": 5.0,
-   "tm": 219.8
+   "tm": 219.9
   }
  ],
  "games": {
@@ -534,8 +534,8 @@
    "mk": "total",
    "side": "under",
    "line": 225.5,
-   "price": -116.0,
-   "edge": 2.3,
+   "price": -112.0,
+   "edge": 2.2,
    "ev": null,
    "units": 0.0,
    "home": "BKN",
@@ -547,7 +547,7 @@
    "side": "under",
    "line": 220.5,
    "price": -112.0,
-   "edge": 0.7,
+   "edge": 0.6,
    "ev": null,
    "units": 0.0,
    "home": "HOU",
@@ -559,7 +559,7 @@
    "side": "under",
    "line": 219.5,
    "price": -116.0,
-   "edge": 3.4,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "DAL",
@@ -569,9 +569,9 @@
   "401910066": {
    "mk": "total",
    "side": "under",
-   "line": 228.5,
-   "price": -107.0,
-   "edge": 3.8,
+   "line": 229.5,
+   "price": -112.0,
+   "edge": 4.7,
    "ev": null,
    "units": 0.0,
    "home": "MIL",
@@ -583,7 +583,7 @@
    "side": "under",
    "line": 231.5,
    "price": -121.0,
-   "edge": 4.9,
+   "edge": 4.8,
    "ev": null,
    "units": 0.0,
    "home": "SAC",
@@ -727,7 +727,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 6542,
+  "snapshots": 6543,
   "buckets": [
    {
     "when": "24h+",
@@ -758,12 +758,12 @@
    },
    {
     "when": "<1h",
-    "clvN": 82,
+    "clvN": 83,
     "clvRet": -0.0442,
-    "clvT": -10.6,
+    "clvT": -10.73,
     "clv": 0.06,
-    "beat": 0.11,
-    "still": 0.805
+    "beat": 0.108,
+    "still": 0.807
    }
   ]
  },
@@ -7402,7 +7402,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-01T00:17:40Z",
+ "checked": "2026-12-01T00:20:26Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
