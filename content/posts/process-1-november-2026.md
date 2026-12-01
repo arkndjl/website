@@ -23,7 +23,7 @@ keys = [
   "eephus.io, P/AB, WAR, playslugger.com, baseball trivia, Driveline Baseball, Agentiq Sports",
   "1NT, 10-7, VOID ALUNE, lower bracket, caster hub, ARK Rating, ARKRANK world, LAURSEN_111",
   "CATALOGUE, curate the world, CREED, SHUFFLE, true size, cybergothic, shows around NYC",
-  "David Gabriel Georges, ARKMIX, Your Team Should Tank, page views, visitors, 75,000, followers, 500 likes",
+  "David Gabriel Georges, ARKMIX, Your Team Should Tank, page views, visitors, 75,000, followers, subscribers",
   "December, playslugger.com, eephus.io, lower bracket, donate",
 ]
 +++
@@ -232,7 +232,7 @@ The site averaged 805 page views and 1,120 visitors a day in November, against 3
 
 {{< image src="/img/process-1/traffic.png" alt="The ARKLOG traffic tab: views by day for 90 days, the weekly growth trend, traffic by weekday and by country" position="center" >}}
 
-Tracking of my accounts began on Nov 17 for LAURSEN_111 and Nov 18 for ARKNDJL. Since then @ARKNDJL on X went from 2,420 followers to 2,481, and the ARKNDJL YouTube channel from 17 subscribers to 26, mostly off the David Gabriel Georges video. My post about Drew Mestemaker on Nov 29 was my first past 500 likes, and it sits at 975 likes and about 93,000 views. LAURSEN_111 went from 274 to 279 followers on Twitch, 100 to 112 on TikTok, and 38 to 45 on X, and held at 42 on YouTube, with TikTok passing 100 followers on Nov 17.
+Tracking of my accounts began on Nov 17 for LAURSEN_111 and Nov 18 for ARKNDJL. Since then @ARKNDJL on X went from 2,420 followers to 2,481, and the ARKNDJL YouTube channel from 17 subscribers to 26, mostly off the David Gabriel Georges video, whose 23,029 views are more than sixty times the 358 of the next most viewed video on the channel. LAURSEN_111 went from 274 to 279 followers on Twitch, 100 to 112 on TikTok, and 38 to 45 on X, and held at 42 on YouTube, with TikTok passing 100 followers on Nov 17.
 
 {{< postchart "p1-x" >}}
 
