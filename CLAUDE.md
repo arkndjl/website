@@ -229,7 +229,8 @@
 
 - `scripts/next_events.mjs` -> `data/next_events.json` (esea.yml step, pulls once every 3 hours; `--test` in the build gate), drawn by
   `layouts/shortcodes/n1events.html`: upcoming North American events 1NT can enter, cash prizes only. FACEIT championships (Data API
-  upcoming list: region NA, a 5v5 premade event, a public join policy, a cash amount in the organiser's text; FACEIT's own cups pay
+  upcoming list: region NA, every game server location in North America, a region lock or a signed-up field at least half
+  North American (Noah, Dec 1: the TimHunt Cup was NA servers with a mostly Russian field), a 5v5 premade event, a public join policy, a cash amount in the organiser's text; FACEIT's own cups pay
   points and never show), ESEA League's next season (registration window from the team-leagues web API), bo3.gg open qualifiers in
   North America and the ESEA Season Finals while 1NT has a path (`bracket.odds.po`). Invite and closed events are left out.
 - Eligibility is read for 1NT's five (most official maps this season, FACEIT elo -> level): skill and elo caps that the five break drop
