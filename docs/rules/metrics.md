@@ -63,7 +63,8 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
   equal weights held out (NBA R2 .699, NHL .522). `scripts/research/ovr_nov28/team.py`.
 - ESEA (1NT, LAURSEN_111): ARK Rating is the descriptive number and leads box scores, the daily recap, form charts, season tables and
   their cards; RWA is the predictive number and leads the preview, scouting, team RWA and the league pricer (Noah's question, Nov 30:
-  one map R2 .91 against .51, season round share r .959 against .809; next match log loss .6021 against .6564). RWA shrinks stat by
-  stat with 32 opponent passes and the match gap by n / (n + 100) (held .6021 to .5886, t -3.76). `scripts/research/rwa_ark_nov30/`.
+  one map R2 .91 against .51, season round share r .959 against .809; next match log loss .6021 against .6564). The Nov 30 RWA
+  form (stat by stat shrink, 32 passes, low-sample gap shrink) passed held out and failed its confirm on later matches (forward log
+  t 2.47), so it came down Dec 1. `scripts/research/rwa_ark_nov30/`.
   Noah's call (Nov 30): ARK Rating is the headline on every table and card and picks the MVPs, RWA sits beside it as support and
   feeds the forecasts.

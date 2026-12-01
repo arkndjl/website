@@ -2732,7 +2732,14 @@
    ],
    "ar": "players",
    "how": "hand",
-   "est": 1
+   "est": 1,
+   "result": {
+    "d": "2026-12-01",
+    "v": "s",
+    "e": "series log loss .5946 to .5905",
+    "tt": null,
+    "pr": 0
+   }
   },
   {
    "key": "esea_rwa_confirm",
@@ -2748,7 +2755,30 @@
    ],
    "ar": "players",
    "how": "hand",
-   "est": 1
+   "est": 1,
+   "result": {
+    "d": "2026-12-01",
+    "v": "f",
+    "e": "forward log loss .6067 to .6235; the Nov 30 RWA form taken down",
+    "tt": 2.47,
+    "pr": 0
+   }
+  },
+  {
+   "key": "esea_rwa_form_s60",
+   "t": "RWA: stat by stat shrink, 32 opponent passes and the low-sample gap shrink, again",
+   "was": "Nov 30: passed held out on seasons 58-59 (log loss .6021 to .5886, t -3.76). Dec 1: failed the confirm on matches after every fit (335 season 59 matches .6448 to .6498, t 1.17; forward log .6067 to .6235, t 2.47) and came down",
+   "gate": "scripts/research/rwa_ark_nov30/prereg.md Q2a with season 59 whole as the held season, and the forward log not worse at t >= 2",
+   "run_hint": "python3 scripts/research/rwa_ark_nov30/test_rwa.py, then confirm.py on the season 60 forward log",
+   "kind": "retest",
+   "trigger": "season 59 complete in the archive",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "players",
+   "how": "hand",
+   "est": 1,
+   "due": "2027-03-01"
   }
  ]
 }

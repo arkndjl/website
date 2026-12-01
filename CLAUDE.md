@@ -274,16 +274,17 @@
   caster hub included (ARK first, RWA right after it, smaller on a card), and picks every award (map MVP, series MVP:
   `scripts/series_mvp.mjs`, the map sort in fetch_esea.mjs). RWA is always shown beside it as the support number and drives the
   forecasts as a model input (win chance, team RWA), never as the headline of a player row.
-- RWA form (shipped Nov 30, held .6021 to .5886, t -3.76): each stat shrunk on its own (`STAB` x `s` .25 in
-  `scripts/esea_rwa_research.py`), 32 opponent passes (`it`), and at the match the gap x n / (n + `unc` 100), n = the lower five's
-  mean rated rounds (`rwaUnc()` in fetch_esea.mjs, `price()` in esea_league_log.mjs). The preview slope and the Bo3 shrink follow
-  the gaps: `python3 scripts/research/rwa_ark_nov30/ship.py` after an archive pull writes `slope` (18.3) and `unc` to
-  data/esea_rwa_fit.json and `temperature.bo3.c_now` (.599); fetch_esea.mjs reads the slope from data/esea_rwa.json, 14.2 without it.
+- RWA form (shipped Nov 30, taken down Dec 1): each stat shrunk on its own (`s` .25), 32 opponent passes (`it`) and the match
+  gap x n / (n + `unc` 100) passed held out (.6021 to .5886, t -3.76) and then failed the registered confirm on matches after
+  every fit (`confirm.py`: 335 season 59 matches .6448 to .6498, t 1.17; the page's forward log .6067 to .6235, t 2.47). The
+  form before it stands: one shrink k 15, preview slope 14.2, Bo3 shrink c .536. The code paths stay behind the settings
+  (`s`, `it`, `unc`, `slope` in data/esea_rwa_fit.json, written only by `ship.py`); retest `esea_rwa_form_s60`. The league
+  archive is added to, never replaced: a fresh pull dropped 2,644 earlier matches, so new matches are merged in by id.
 - ARK Rating keeps its weights: refits on team sums passed on the held map and failed as RWA row values (t 2.46); the credit split
   inside a five waits on round data from demos (retest `esea_ark_weights_split`). Failed RWA settings: retest `esea_rwa_settings`.
-- Pro CS2 RWA (`cross_cs2.py`): 32 opponent passes passed the rating's own test (t -6.62) and wait on the series model check
-  (`cross_cs2_game.py`, retest `cs2_rwa_iters`; `it` in `ratings()` of scripts/cs2_players.py, six until then); the stat-by-stat and
-  match shrinks failed on tune (retest `cs2_rwa_stab_unc`). RWA beside the world rating passed on NA (t -4.79) and needs every
+- Pro CS2 RWA (`cross_cs2.py`): 32 opponent passes shipped Dec 1 (`"it": 32` in `DEF` of scripts/cs2_players.py; the rating's own
+  test t -6.62, the series model check `cross_cs2_game.py` all series log loss .5946 to .5905, top 50 .6486 to .6478); the
+  stat-by-stat and match shrinks failed on tune (retest `cs2_rwa_stab_unc`). RWA beside the world rating passed on NA (t -4.79) and needs every
   region's box lines to ship (retest `arkrank_rwa_input`).
 
 ## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)

@@ -379,7 +379,7 @@ def rwa_esea(h):
         'stands': 'round win % added · ESEA', 'ab': 'RWA',
         'what': 'The round win % a league player adds per round, credited with the fives he played, where 0 is an average Main player.',
         'use': 'The forecast number: the 1NT preview, scouting, team RWA and the league pricer.',
-        'f': ['box line on ARK weights + outcome credit', '+ the opposing five, 32 passes', 'each stat shrunk on its own toward the division'],
+        'f': ['box line on ARK weights + outcome credit', '+ the opposing five', 'shrunk 15 rounds toward the division'],
         'test': {'t': 'next match · log loss', 'lo': True, 'unit': '',
                  'rows': [['RWA', t['new'], 1], ['RWA before Nov 30', t['base'], 0], ['ARK Rating', q['base'], 0]],
                  'n': f"held out seasons 58-59 · {t['n']:,} matches · t {t['t']:.2f} by match day"},

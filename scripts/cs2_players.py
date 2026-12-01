@@ -254,7 +254,7 @@ def tiers(teams, bo3, days=180):
 
 TUNE = ("2024-07-01", "2025-06-30")
 HELD = ("2025-07-01", "2099-12-31")
-DEF = {"h": 180, "k": 300, "opp": 1.0, "prior": 0.0, "a": 1.0}
+DEF = {"h": 180, "k": 300, "opp": 1.0, "prior": 0.0, "a": 1.0, "it": 32}   # it: opponent passes (rwa_ark_nov30/cross_cs2.py, cross_cs2_game.py)
 
 
 def months(a, b, last):
