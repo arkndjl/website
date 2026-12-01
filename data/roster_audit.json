@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-01T00:14Z",
+ "asof": "2026-12-01T00:22Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -123,7 +123,7 @@
      "rows": 597
     },
     "static/data/nba-proj.json": {
-     "flags": 6,
+     "flags": 5,
      "rows": 512
     },
     "static/data/nba-xpm/2027.json": {
@@ -211,24 +211,6 @@
      "pos": "PF",
      "rotowire": "FA",
      "site": "FA"
-    },
-    {
-     "d": "2026-11-30",
-     "field": "tm",
-     "file": "static/data/nba-proj.json",
-     "flag": "released",
-     "head": "Let go by Utah",
-     "kind": null,
-     "move": {
-      "d": "2026-10-17",
-      "head": "Claimed off waivers by Utah",
-      "kind": "claim"
-     },
-     "pid": "4170",
-     "player": "Tony Bradley",
-     "pos": "C",
-     "rotowire": "FA",
-     "site": "UTA"
     },
     {
      "d": "2026-09-14",
@@ -364,19 +346,19 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 14,
-     "rows": 2185
+     "flags": 13,
+     "rows": 2184
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 3,
+     "flags": 2,
      "rows": 628
     },
     "static/data/nfl-war.json": {
-     "flags": 81,
+     "flags": 80,
      "rows": 1887
     },
     "static/data/pctl-nfl.json": {
-     "flags": 79,
+     "flags": 78,
      "rows": 1815
     },
     "static/data/personnel/nfl.json": {
@@ -384,7 +366,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 49,
+     "flags": 48,
      "rows": 1650
     }
    },
@@ -622,24 +604,6 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "SEA"
-    },
-    {
-     "d": "2026-08-31",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Waived by Tennessee",
-     "kind": "waived",
-     "move": {
-      "d": "2026-08-31",
-      "head": "Waived by Tennessee",
-      "kind": "waived"
-     },
-     "pid": "16837",
-     "player": "Mohamoud Diabate",
-     "pos": "WLB",
-     "rotowire": "FA",
-     "site": "TEN"
     },
     {
      "d": "2026-11-29",
@@ -1701,7 +1665,7 @@
      "player": "Daniel Jones",
      "pos": "QB",
      "rotowire": "FA",
-     "site": "IND"
+     "site": "ATL"
     },
     {
      "d": "2026-11-28",
@@ -2080,24 +2044,6 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "ARI"
-    },
-    {
-     "d": "2026-11-30",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "moved",
-     "head": "Lands with Chicago",
-     "kind": "move",
-     "move": {
-      "d": "2026-11-30",
-      "head": "Lands with Chicago",
-      "kind": "move"
-     },
-     "pid": "15875",
-     "player": "Dameon Pierce",
-     "pos": "RB",
-     "rotowire": "CHI",
-     "site": "PHI"
     },
     {
      "d": "2026-09-09",
@@ -2712,24 +2658,6 @@
      "site": "CLE"
     },
     {
-     "d": "2026-11-30",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Cut by Carolina",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-30",
-      "head": "Cut by Carolina",
-      "kind": "waived"
-     },
-     "pid": "14370",
-     "player": "AJ Dillon",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "CAR"
-    },
-    {
      "d": "2026-11-04",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3285,7 +3213,7 @@
      "player": "Daniel Jones",
      "pos": "QB",
      "rotowire": "FA",
-     "site": "IND"
+     "site": "ATL"
     },
     {
      "d": "2026-09-17",
@@ -4386,42 +4314,6 @@
      "site": "ARI"
     },
     {
-     "d": "2026-11-30",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "moved",
-     "head": "Lands with Chicago",
-     "kind": "move",
-     "move": {
-      "d": "2026-11-30",
-      "head": "Lands with Chicago",
-      "kind": "move"
-     },
-     "pid": "15875",
-     "player": "Dameon Pierce",
-     "pos": "RB",
-     "rotowire": "CHI",
-     "site": "PHI"
-    },
-    {
-     "d": "2026-11-30",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "released",
-     "head": "Cut by Carolina",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-30",
-      "head": "Cut by Carolina",
-      "kind": "waived"
-     },
-     "pid": "14370",
-     "player": "AJ Dillon",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "CAR"
-    },
-    {
      "d": "2026-11-26",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -4459,8 +4351,8 @@
     }
    ],
    "joined": 0,
-   "players": 2335,
-   "rows": 8229
+   "players": 2336,
+   "rows": 8228
   },
   "nhl": {
    "by_file": {
