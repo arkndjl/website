@@ -134,7 +134,11 @@
 });</script>
 
 {{- else if eq $part "form" }}{{ with $D.form }}
-{{- $names := slice }}{{ range $D.count }}{{ if index $D.form .name }}{{ $names = $names | append .name }}{{ end }}{{ end }}
+{{- /* current roster only (Noah, Dec 1): data/cs.json starters, plus subs who played league maps this season (data/esea.json players) */ -}}
+{{- $cur := slice }}{{ with site.Data.cs.roster }}{{ range .starters }}{{ $cur = $cur | append (index . 0) }}{{ end }}
+{{- $now := slice }}{{ range site.Data.esea.players }}{{ $now = $now | append .name }}{{ end }}
+{{- range .subs }}{{ if in $now (index . 0) }}{{ $cur = $cur | append (index . 0) }}{{ end }}{{ end }}{{ end }}
+{{- $names := slice }}{{ range $D.count }}{{ if and (index $D.form .name) (in $cur .name) }}{{ $names = $names | append .name }}{{ end }}{{ end }}
 <div class="win n1v n1v--form{{ with $.Get "class" }} {{ . }}{{ end }}">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>player_form.exe<span class="win__cursor" aria-hidden="true">_</span></span>
@@ -147,7 +151,7 @@
   <div class="n1v__chart" data-n1v-chart></div>
   <div class="n1v__read" data-n1v-read></div>
   <div class="win__status"><span title="every official map for 1NT (league, cups, qualifiers), in order; RWA = round win % added per round on that map, ARK Rating = that map's rating; the line is the mean of the last 10 maps, weighted by rounds">player form · map by map</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-  <script type="application/json" data-n1v-json>{{ dict "form" $D.form "seasons" $D.seasons | jsonify | safeJS }}</script>
+  <script type="application/json" data-n1v-json>{{ $f := dict }}{{ range $names }}{{ $f = merge $f (dict . (index $D.form .)) }}{{ end }}{{ dict "form" $f "seasons" $D.seasons | jsonify | safeJS }}</script>
 </div>
 <script>document.querySelectorAll('.n1v--form').forEach(function (w) {
   var D = JSON.parse(w.querySelector('[data-n1v-json]').textContent), box = w.querySelector('[data-n1v-chart]'), rd = w.querySelector('[data-n1v-read]');
