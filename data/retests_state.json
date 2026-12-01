@@ -1,9 +1,9 @@
 {
 "asof":"2026-11-30",
-"n":155,
+"n":161,
 "count":{
 "watching":1,
-"waiting":150,
+"waiting":156,
 "shipped":4
 },
 "next":[
@@ -11,8 +11,8 @@
 "cfbd_portal_pull",
 "thunderpick_recheck",
 "dect_transfer_cost",
-"tennis_year_end",
-"soccer_lg_unrated"
+"esea_rwa_confirm",
+"cs2_rwa_iters"
 ],
 "rows":[
 {
@@ -76,6 +76,38 @@
 "gate":"point in time, held out t >= 2; price only what passes",
 "due":"2026-12-01",
 "est":0,
+"state":"waiting"
+},
+{
+"key":"esea_rwa_confirm",
+"t":"ESEA RWA (Nov 30 form): the read on matches played after every fit, and on the forward log",
+"sp":[
+"CS2"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: shipped on the held test (seasons 58-59, log loss .6021 to .5886, t -3.76) before the archive pull past Oct 26 had finished",
+"trigger":"the league archive pulled past Oct 26",
+"gate":"scripts/research/rwa_ark_nov30/prereg.md: season 59 matches after Oct 26 and the page's forward log, neither worse at t by match day >= 2; a fail takes the change down",
+"due":"2026-12-02",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cs2_rwa_iters",
+"t":"Pro CS2 RWA: 32 opponent passes in place of six",
+"sp":[
+"CS2"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: passed the rating's own test (held squared error of later maps' round share .027793 to .026795, t -6.62 by month) and waits on the series model check before it ships",
+"trigger":"the series model check finishes",
+"gate":"scripts/research/rwa_ark_nov30/prereg.md cross test: the series model check (all series and the top 50, neither worse at t >= 2)",
+"due":"2026-12-04",
+"est":1,
 "state":"waiting"
 },
 {
@@ -942,6 +974,38 @@
 "state":"waiting"
 },
 {
+"key":"esea_ark_weights_split",
+"t":"ARK Rating weights refit on league maps (least squares, added stats, ridge toward the prior)",
+"sp":[
+"CS2"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: every refit beat the shipped weights on the held map (R2 .910 to .917 ridge, .923 least squares, .930 with added stats; t -6.25) and none shipped: a fit on team sums puts damage and opening duels at zero, and the ridge weights as RWA row values predicted the next match worse (t 2.46)",
+"trigger":"round-by-round data on file (FACEIT Downloads API or .dem files): a win probability added by round splits credit inside a five",
+"gate":"scripts/research/rwa_ark_nov30/prereg.md Q2b as amended: better on the held map at t <= -2 and not worse as RWA row values at t >= 2",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"arkrank_rwa_input",
+"t":"ARKRANK world rank: the RWA gap beside the world rating",
+"sp":[
+"CS2"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: on North America held matches the RWA gap beside the world rating passed (log loss .6425 to .5953, t -4.79 by match day, both seasons, 1,444 matches) and the world rating beside RWA added nothing (t -0.17). It cannot ship: the regions file has no box lines, so RWA does not exist for the other regions",
+"trigger":"box lines pulled for every region",
+"gate":"held log loss beside the world rating lower at t by match day <= -2, both seasons, every region rated",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"plus_awp_variants",
 "t":"CS2 AWP+: sniper kills a round alone, an 80 / 20 weight, the share alone, and a 150-round shrink against the board form",
 "sp":[
@@ -953,6 +1017,22 @@
 "was":"Nov 30: on Main league maps (first half of a player's maps predicting sniper kills a round in his second, 968 players) the board form held r .858 and nothing beat it at t >= 2 (kills a round t 0.19; 80 / 20 t 0.68; share t -2.59; board, shrunk 150 rounds t -0.59). The other six plus stats changed form on the same test",
 "trigger":"ESEA Season 60 in the archive",
 "gate":"held-out r on the target above the board form at t >= 2 on Main and on Advanced + Intermediate, split-half reliability no more than .02 lower",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"esea_rwa_settings",
+"t":"ESEA RWA settings: one larger shrink, decay, outcome credit weight, opponent weight, headshots, sniper kills, seasons 46-52",
+"sp":[
+"CS2"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: all failed held out against the shipped RWA (log loss .6021; t by match day: shrink 30 rounds -1.78, half-life 730 days -0.38, no outcome credit -0.57, opponent weight .8 +5.02, headshots +4.43, sniper kills +0.28, seasons 46-52 +5.31). The stat-by-stat shrink, 32 opponent passes and the low-sample shrink at the match shipped (.6021 to .5886, t -3.76)",
+"trigger":"season 60 in the archive",
+"gate":"scripts/research/rwa_ark_nov30/prereg.md Q2a: held log loss lower, t by match day <= -2, both held seasons, Main not worse at t >= 1",
 "due":"2027-04-15",
 "est":1,
 "state":"waiting"
@@ -1392,6 +1472,22 @@
 "trigger":"2026-27 finished",
 "gate":"paired t <= -2, time split t <= -2",
 "due":"2027-06-29",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cs2_rwa_stab_unc",
+"t":"Pro CS2 RWA: stat-by-stat shrink and the low-sample shrink at the match",
+"sp":[
+"CS2"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: both failed on the tune window (Jul 2024 - Jun 2025), so neither had a held read",
+"trigger":"a year more of pro maps",
+"gate":"scripts/research/rwa_ark_nov30/prereg.md cross test: held squared error lower at t by month <= -2, then the series model check",
+"due":"2027-07-01",
 "est":1,
 "state":"waiting"
 },
