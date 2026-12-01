@@ -5,7 +5,7 @@
 {{- $D := site.Data.esea_seasons -}}
 {{- $me := "LAURSEN_111" -}}
 {{- if and $D $D.seasons }}
-{{- $ks := slice }}{{ range $k, $_ := $D.seasons }}{{ $ks = $ks | append (int $k) }}{{ end }}{{ $ks = sort $ks "value" "desc" }}
+{{- $ks := slice }}{{ range $k, $_ := $D.seasons }}{{ $ks = $ks | append (int $k) }}{{ end }}{{ $ks = sort $ks "value" "desc" }}{{ $ks = first 5 $ks }}{{/* last five seasons only (Noah, Dec 1) */}}
 {{- if not ($.Page.Store.Get "n1season-css") }}{{ $.Page.Store.Set "n1season-css" true }}
 <style>
 .n1s__strip { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px 0; }

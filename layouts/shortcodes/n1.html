@@ -155,7 +155,8 @@
   <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>1nt_history.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
   <div class="n1-body">
     <ol class="n1-hist__cols" aria-label="1NT's ESEA division by season">
-      {{- range sort $rows "season" }}{{ $t := index $tiers .div | default 1 }}
+      {{- $last5 := last 5 (sort $rows "season") }}{{/* the chart shows the last five seasons (Noah, Dec 1) */}}
+      {{- range $last5 }}{{ $t := index $tiers .div | default 1 }}
       <li class="{{ if .now }}is-now{{ end }}" title="S{{ .season }} {{ .div }} · {{ .record }} · {{ .finish }}">
         <span class="n1-hist__stack" aria-hidden="true">{{ range seq 4 }}<i class="{{ if lt . $t }}is-on{{ else if eq . $t }}is-top{{ else }}is-ph{{ end }}"></i>{{ end }}</span>
         <b>S{{ .season }}</b><span>{{ .record }}</span>
