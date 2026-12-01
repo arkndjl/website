@@ -1396,7 +1396,8 @@ export const declareOdds = (p, xPick, asof = new Date(), year) => {
 };
 // DECT (Declare, Even, College, Transfer; scripts/dect.py -> data/dect_fit.json): college = what his school would pay him
 // next season (xNIL x the school's pay per market dollar, its roster's yNIL over its xNIL; yNIL when he has no xNIL) + d x the
-// same draft value a year older (his stock held where it is), transfer = the same on xNIL (the open market), declare = the rookie
+// same draft value a year older (his stock held where it is), transfer = the same on xNIL (the open market) at his draft
+// odds x the cost of a move (G.move, from the portal history; the rest an undrafted signee's pay), declare = the rookie
 // deal + d^4 x later earnings, each as a certainty equivalent (log utility over w0 + the outcome) across the fit's
 // outcome bins [weight, rookie, later] by position group at age 22 (nflverse whole-year draft age, half a year under
 // the age on draft day); the age term scales the later part. Even = the top two are inside one standard error
@@ -1415,16 +1416,23 @@ export const dectSides = (B, x, ageB, nil, d, w0) => {      // [ce stay, ce decl
   }
   return [Math.exp(lr) - w0, Math.exp(ld) - w0, mr, md];
 };
-export const dectVerdict = (B, x, G, nilC, nilT, sig, gap, d, w0) => {
-  const f = (n, b = G.ageB) => dectSides(B, x, b, n, d, w0), c0 = f(0), V = { D: c0[1], C: f(nilC)[0] }, N = { C: nilC };
-  if (nilT != null) { V.T = f(nilT)[0]; N.T = nilT; }
+export const dectMix = (B, m, ud) => {      // the transfer side: his draft odds x m (the cost of a move), the rest an undrafted signee's pay
+  if (!(m < 1)) return B;
+  const W = B.reduce((s, b) => s + b[0], 0);
+  return [...B.map(([w, r, e]) => [w * m, r, e]), [W * (1 - m), ud[0], ud[1]]];
+};
+export const dectVerdict = (B, x, G, nilC, nilT, sig, gap, d, w0, m = 1) => {
+  const BK = { C: B, T: dectMix(B, m, G.ud || [0, 0]) };
+  const f = (n, k = 'C', b = G.ageB) => dectSides(BK[k], x, b, n, d, w0), dAt = b => dectSides(B, x, b, 0, d, w0)[1];
+  const c0 = dectSides(B, x, G.ageB, 0, d, w0), V = { D: c0[1], C: f(nilC)[0] }, N = { C: nilC };
+  if (nilT != null) { V.T = f(nilT, 'T')[0]; N.T = nilT; }
   const o = Object.keys(V).sort((a, b) => V[b] - V[a]), [a, b] = o; let se;
   if (a === 'D' || b === 'D') {
-    const k = a === 'D' ? b : a, e = (n, bb) => { const v = f(n, bb); return v[0] - v[1]; };
+    const k = a === 'D' ? b : a, e = (n, bb = G.ageB) => f(n, k, bb)[0] - dAt(bb);
     se = Math.hypot((e(N[k] * Math.exp(sig)) - e(N[k] * Math.exp(-sig))) / 2, (e(N[k], G.ageB + G.ageSE) - e(N[k], G.ageB - G.ageSE)) / 2);
-  } else se = Math.abs(f(N[a] * Math.exp(gap))[0] - f(N[a] * Math.exp(-gap))[0]) / 2;
+  } else se = Math.abs(f(N[a] * Math.exp(gap), a)[0] - f(N[a] * Math.exp(-gap), a)[0]) / 2;
   const even = V[a] - V[b] < se, st = V.T != null && V.T > V.C ? 'T' : 'C', r2 = v => Math.round(v * 100) / 100;
-  return [r2(V[st] - V.D), r2(V.D), r2(f(N[st])[2] - c0[3]), even ? 'E' : a, even ? [a, b].sort().join('') : '', V.T != null ? r2(V.T - V.C) : null];
+  return [r2(V[st] - V.D), r2(V.D), r2(f(N[st], st)[2] - c0[3]), even ? 'E' : a, even ? [a, b].sort().join('') : '', V.T != null ? r2(V.T - V.C) : null];
 };
 export function schoolPayK(rows) {
   const pay = {};
@@ -1440,7 +1448,8 @@ export const dectOf = (p, xPick, asof = new Date(), year, fit = DECT, k = null) 
   const B = G.bins[g][i - 1].map((b, k) => b.map((v, j) => v + w * (G.bins[g][i][k][j] - v)));
   const t = new Date(asof), y = year ?? (t.getUTCMonth() >= 4 ? t.getUTCFullYear() + 1 : t.getUTCFullYear());
   const x = a + Math.max(0, draftDay(y) - t) / 864e5 / 365.25 - 0.5 - G.age0;
-  return dectVerdict(B, x, G, (p.xnil != null && k != null ? p.xnil * k : p.ynil) / 1e6, p.xnil != null ? p.xnil / 1e6 : null, fit.sig.cfb, fit.gap.cfb, fit.d, fit.w0);
+  const m = G.move ? G.move[i - 1] + w * (G.move[i] - G.move[i - 1]) : 1;      // the cost of a move (scripts/dect.py cfb_move)
+  return dectVerdict(B, x, G, (p.xnil != null && k != null ? p.xnil * k : p.ynil) / 1e6, p.xnil != null ? p.xnil / 1e6 : null, fit.sig.cfb, fit.gap.cfb, fit.d, fit.w0, m);
 };
 // the likely entrants for a mock: a prospect more likely to stay in school than declare sits out, except that the
 // group still sends its expected number (the sum of its odds), the best by xPick, so the class isn't drafted as if
