@@ -145,11 +145,14 @@
 {{- else if eq $part "history" }}
 {{- /* 1NT by season: division ladder (Open 9-10, Intermediate, Main, Advanced) and each season's line */ -}}
 {{- $tiers := dict "Open 9–10" 1 "Open 9-10" 1 "Intermediate" 2 "Main" 3 "Advanced" 4 -}}
-{{- $rows := slice }}{{ range $c.results.esea }}{{ if eq .team "1NT" }}{{ $rows = $rows | append . }}{{ end }}{{ end -}}
-{{- $now := dict "season" $season "div" "Main" "record" "" "finish" "" "now" true -}}
-{{- with $d.standing }}{{ $now = merge $now (dict "div" (.board | default "Main") "finish" (printf "#%v of %v" .rank .of)) }}{{ end -}}
+{{- $S := partial "esea/n1seasons.html" . }}{{/* one finish everywhere: FACEIT's final leaderboard (Noah, Dec 1) */}}
+{{- $rows := slice }}{{ range $S }}{{ $rows = $rows | append . }}{{ end -}}
+{{- if not (index $S (string $season)) -}}
+{{- $now := dict "season" $season "div" "Main" "record" "" "finish" "" "playoffs" "" "live" true -}}
+{{- with $d.standing }}{{ $now = merge $now (dict "div" (.board | default "Main") "finish" (printf "%s%s of %v" (cond .tied "T-" "") (humanize (int .rank)) .of)) }}{{ end -}}
 {{- with $d.record }}{{ $now = merge $now (dict "record" (printf "%d–%d" (int .w) (int .l))) }}{{ end -}}
 {{- $rows = $rows | append $now -}}
+{{- end -}}
 {{- $labs := dict }}{{ range $l.seasons }}{{ $labs = merge $labs (dict (string .s) .) }}{{ end -}}
 <div class="win n1-hist{{ with $cls }} {{ . }}{{ end }}">
   <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>1nt_history.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
@@ -157,7 +160,7 @@
     <ol class="n1-hist__cols" aria-label="1NT's ESEA division by season">
       {{- $last5 := last 5 (sort $rows "season") }}{{/* the chart shows the last five seasons (Noah, Dec 1) */}}
       {{- range $last5 }}{{ $t := index $tiers .div | default 1 }}
-      <li class="{{ if .now }}is-now{{ end }}" title="S{{ .season }} {{ .div }} · {{ .record }} · {{ .finish }}">
+      <li class="{{ if .live }}is-now{{ end }}" title="S{{ .season }} {{ .board | default .div }} · {{ .record }} · {{ .finish }}">
         <span class="n1-hist__stack" aria-hidden="true">{{ range seq 4 }}<i class="{{ if lt . $t }}is-on{{ else if eq . $t }}is-top{{ else }}is-ph{{ end }}"></i>{{ end }}</span>
         <b>S{{ .season }}</b><span>{{ .record }}</span>
       </li>
@@ -166,9 +169,9 @@
     <p class="n1-hist__tiers"><span><i style="background:var(--n1-lilac)"></i>division that season</span><span>blocks: 1 Open 9–10 · 2 Intermediate · 3 Main · 4 Advanced</span></p>
     <div class="wintable__scroll">
     <table class="esea-box n1-tbl">
-      <thead><tr><th>Season</th><th class="is-l">Division</th><th>W–L</th><th class="is-l">Finish</th><th class="is-l">Playoffs</th><th title="all official maps that season, playoffs included">Maps</th><th title="share of rounds won">Rounds</th></tr></thead>
+      <thead><tr><th>Season</th><th class="is-l">Division</th><th>W–L</th><th class="is-l" title="final regular-season standing in the division (the playoff seed), FACEIT final leaderboard">Finish</th><th class="is-l" title="playoff bracket, series W–L and placing">Playoffs</th><th title="all official maps that season, playoffs included">Maps</th><th title="share of rounds won">Rounds</th></tr></thead>
       <tbody>{{ range sort $rows "season" "desc" }}{{ $x := index $labs (string .season) }}
-        <tr><td>S{{ .season }}</td><td class="is-l">{{ .div }}</td><td>{{ .record }}</td><td class="is-l">{{ .finish }}{{ if .now }} <span class="n1-dim">live</span>{{ end }}</td><td class="is-l">{{ .playoffs | default "" }}</td><td>{{ with $x }}{{ .w }}–{{ .l }}{{ end }}</td><td>{{ with $x }}{{ .rwp }}%{{ end }}</td></tr>{{ end }}</tbody>
+        <tr><td>S{{ .season }}</td><td class="is-l">{{ .board | default .div }}</td><td>{{ .record }}</td><td class="is-l">{{ .finish }}{{ if .live }} <span class="n1-dim">live</span>{{ end }}</td><td class="is-l">{{ .playoffs | default "" }}</td><td>{{ with $x }}{{ .w }}–{{ .l }}{{ end }}</td><td>{{ with $x }}{{ .rwp }}%{{ end }}</td></tr>{{ end }}</tbody>
     </table>
     </div>
   </div>
