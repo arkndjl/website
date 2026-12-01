@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-01T17:31Z",
+ "asof": "2026-12-01T21:00Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,13 +10,13 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1043,
+   "players": 1045,
    "rows": 5297
   },
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 6,
+     "flags": 7,
      "rows": 16746
     }
    },
@@ -94,6 +94,24 @@
      "site": "New Mexico State"
     },
     {
+     "d": "2026-12-01",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Plans to enter portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-01",
+      "head": "Plans to enter portal",
+      "kind": "exit"
+     },
+     "pid": "42215",
+     "player": "Bryson Rodgers",
+     "pos": "WR",
+     "rotowire": "South Florida",
+     "site": "South Florida"
+    },
+    {
      "d": "2026-11-04",
      "field": "depth",
      "file": "static/data/depth/cfb.json",
@@ -131,7 +149,7 @@
     }
    ],
    "joined": 0,
-   "players": 2660,
+   "players": 2662,
    "rows": 16746
   },
   "nba": {
@@ -372,11 +390,11 @@
      "rows": 625
     },
     "static/data/nfl-war.json": {
-     "flags": 80,
+     "flags": 81,
      "rows": 1887
     },
     "static/data/pctl-nfl.json": {
-     "flags": 78,
+     "flags": 79,
      "rows": 1815
     },
     "static/data/personnel/nfl.json": {
@@ -384,7 +402,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 49,
+     "flags": 52,
      "rows": 1650
     }
    },
@@ -1956,6 +1974,24 @@
      "site": "BAL"
     },
     {
+     "d": "2026-12-01",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Waived by Dallas",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-01",
+      "head": "Waived by Dallas",
+      "kind": "waived"
+     },
+     "pid": "7421",
+     "player": "Von Miller",
+     "pos": "LB",
+     "rotowire": "FA",
+     "site": "DAL"
+    },
+    {
      "d": "2026-11-10",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2008,6 +2044,20 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "ARI"
+    },
+    {
+     "d": "2026-12-01",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "moved",
+     "head": "Not yet ready to practice",
+     "kind": null,
+     "move": null,
+     "pid": "16070",
+     "player": "Coby Bryant",
+     "pos": "S",
+     "rotowire": "CHI",
+     "site": "SEA"
     },
     {
      "d": "2026-09-09",
@@ -2206,6 +2256,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-12-01",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "released",
+     "head": "Waived by Dallas",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-01",
+      "head": "Waived by Dallas",
+      "kind": "waived"
+     },
+     "pid": "7421",
+     "player": "Von Miller",
+     "pos": "EDGE",
+     "rotowire": "FA",
+     "site": "DAL"
     },
     {
      "d": "2026-11-16",
@@ -2692,6 +2760,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "ATL"
+    },
+    {
+     "d": "2026-12-01",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Signs to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-01",
+      "head": "Signs to practice squad",
+      "kind": "practice"
+     },
+     "pid": "14415",
+     "player": "James Proche",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "TEN"
     },
     {
      "d": "2026-11-02",
@@ -4242,6 +4328,24 @@
      "site": "PIT"
     },
     {
+     "d": "2026-12-01",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Waived by Dallas",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-01",
+      "head": "Waived by Dallas",
+      "kind": "waived"
+     },
+     "pid": "7421",
+     "player": "Von Miller",
+     "pos": "LB",
+     "rotowire": "FA",
+     "site": "DAL"
+    },
+    {
      "d": "2026-11-10",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4315,13 +4419,13 @@
     }
    ],
    "joined": 0,
-   "players": 2339,
+   "players": 2342,
    "rows": 8209
   },
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
-     "flags": 0,
+     "flags": 1,
      "rows": 640
     },
     "static/data/lines/nhl.json": {
@@ -4329,19 +4433,37 @@
      "rows": 32
     },
     "static/data/nhl-war/2027.json": {
-     "flags": 1,
+     "flags": 2,
      "rows": 875
     },
     "static/data/pctl-nhl.json": {
-     "flags": 1,
+     "flags": 2,
      "rows": 875
     },
     "static/data/xaav-nhl.json": {
-     "flags": 13,
+     "flags": 14,
      "rows": 850
     }
    },
    "flags": [
+    {
+     "d": "2026-12-01",
+     "field": "depth",
+     "file": "static/data/depth/nhl.json",
+     "flag": "minors",
+     "head": "Sent to AHL",
+     "kind": "down",
+     "move": {
+      "d": "2026-12-01",
+      "head": "Sent to AHL",
+      "kind": "down"
+     },
+     "pid": "6443",
+     "player": "Ben McCartney",
+     "pos": "LW",
+     "rotowire": "UTA",
+     "site": "UTA"
+    },
     {
      "d": "2026-11-07",
      "field": "tm",
@@ -4359,6 +4481,24 @@
      "pos": "G",
      "rotowire": "FA",
      "site": "NYR"
+    },
+    {
+     "d": "2026-12-01",
+     "field": "tm",
+     "file": "static/data/nhl-war/2027.json",
+     "flag": "released",
+     "head": "Lands on unconditional waivers",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-01",
+      "head": "Lands on unconditional waivers",
+      "kind": "waived"
+     },
+     "pid": "4463",
+     "player": "Jonas Johansson",
+     "pos": "G",
+     "rotowire": "FA",
+     "site": "OTT"
     },
     {
      "d": "2026-09-11",
@@ -4445,6 +4585,24 @@
      "pos": "D",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-12-01",
+     "field": "tm",
+     "file": "static/data/xaav-nhl.json",
+     "flag": "released",
+     "head": "Lands on unconditional waivers",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-01",
+      "head": "Lands on unconditional waivers",
+      "kind": "waived"
+     },
+     "pid": "4463",
+     "player": "Jonas Johansson",
+     "pos": "G",
+     "rotowire": "FA",
+     "site": "OTT"
     },
     {
      "d": "2026-08-14",
@@ -4603,6 +4761,24 @@
      "pos": "G",
      "rotowire": "FA",
      "site": "NYR"
+    },
+    {
+     "d": "2026-12-01",
+     "field": "tm",
+     "file": "static/data/pctl-nhl.json",
+     "flag": "released",
+     "head": "Lands on unconditional waivers",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-01",
+      "head": "Lands on unconditional waivers",
+      "kind": "waived"
+     },
+     "pid": "4463",
+     "player": "Jonas Johansson",
+     "pos": "G",
+     "rotowire": "FA",
+     "site": "OTT"
     }
    ],
    "joined": 0,
