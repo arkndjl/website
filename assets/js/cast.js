@@ -168,8 +168,8 @@
   P.players = function (d) {
     var cols = [['Player', 'n'], ['Team', 't'], ['Role', 'role'], ['FACEIT', 'elo', 0, 'FACEIT elo'],
       ['Role+', 'rp', 0, 'his own job against the players who do it: AWP+ among AWPers, Entry+ among entries, Util+ among supports, Clutch+ among lurkers, Duel+ among riflers; 100 = the average one'],
-      ['RWA', 'rwa', 1, 'round wins added a map, career league maps'],
-      ['ARK', 'ark', 2, 'ARK rating on official maps, 1.00 = league average'], ['K/D', 'kd', 2, 'official maps'], ['ADR', 'adr', 1, 'official maps'], ['Maps', 'maps', 0, 'official maps in the last 90 days (league, cups, qualifiers; no pugs or scrims)'], ['FACEIT', 'elo', 0, 'FACEIT elo']];
+      ['ARK', 'ark', 2, 'ARK rating on official maps, 1.00 = league average'],
+      ['RWA', 'rwa', 1, 'round wins added a map, career league maps'], ['K/D', 'kd', 2, 'official maps'], ['ADR', 'adr', 1, 'official maps'], ['Maps', 'maps', 0, 'official maps in the last 90 days (league, cups, qualifiers; no pugs or scrims)'], ['FACEIT', 'elo', 0, 'FACEIT elo']];
     var h = cols.map(function (c, i) { return '<th data-k="' + i + '"' + (c[3] ? ' title="' + esc(c[3]) + '"' : '') + (i < 3 ? ' class="is-left"' : '') + '>' + c[0] + '</th>'; }).join('') +
       PLUS.map(function (n, i) { return '<th data-k="' + (cols.length + i) + '" title="' + esc(PLUS_T[i] + ' on official maps, 100 = league average') + '">' + n + '</th>'; }).join('');
     var b = d.players.map(function (p) {
@@ -232,8 +232,8 @@
     var x = p.t === 'us' ? d.us : d.them, rb = roleBase(d, p.role);
     var tile = function (k, v, t) { return '<div title="' + (t || '') + '"><b>' + v + '</b><span class="cast-k">' + k + '</span></div>'; };
     return '<div class="cast-pc is-' + p.t + '"><div class="cast-pc__h">' + logo(x, 'cast-logo--l') + '<div><b>' + esc(p.n) + '</b><span class="cast-k">' + esc(x.name) + ' · ' + esc(p.role || '') + '</span>' + mixbar(p.mix, 1) + '</div></div>' +
-      '<div class="cast-pc__b"><div class="cast-pc__t">' + tile('FACEIT', elo(p.elo), 'FACEIT elo') + tile('Role+', f(p.rp), 'his own job against the players who do it') + tile('RWA', sg(p.rwa, 1), 'round wins added a map') +
-      tile('ARK', f(p.ark, 2), 'official maps') + tile('K/D', f(p.kd, 2), 'official maps') + tile('ADR', f(p.adr, 1), 'official maps') + tile('maps', f(p.maps), 'official maps, last 90 days') + (function () { var bi = -1; (p.plus || []).forEach(function (v, i) { if (v != null && (bi < 0 || v > p.plus[bi])) bi = i; }); return bi < 0 ? '' : tile(PLUS[bi], f(p.plus[bi]), 'his highest plus stat, on official maps'); })() + '</div>' +
+      '<div class="cast-pc__b"><div class="cast-pc__t">' + tile('FACEIT', elo(p.elo), 'FACEIT elo') + tile('Role+', f(p.rp), 'his own job against the players who do it') + tile('ARK', f(p.ark, 2), 'official maps') +
+      tile('RWA', sg(p.rwa, 1), 'round wins added a map') + tile('K/D', f(p.kd, 2), 'official maps') + tile('ADR', f(p.adr, 1), 'official maps') + tile('maps', f(p.maps), 'official maps, last 90 days') + (function () { var bi = -1; (p.plus || []).forEach(function (v, i) { if (v != null && (bi < 0 || v > p.plus[bi])) bi = i; }); return bi < 0 ? '' : tile(PLUS[bi], f(p.plus[bi]), 'his highest plus stat, on official maps'); })() + '</div>' +
       '<div class="cast-pc__r">' + radar(p.plus, rb ? rb.avg : [100, 100, 100, 100, 100, 100, 100], p.t) + '<span class="cast-k">' + (rb ? 'against the average ' + esc(/AWP/.test(p.role || '') ? 'AWPer' : p.role || 'rifler') + ' (' + rb.n + ')' : 'against league average') + '</span></div></div></div>';
   }
 

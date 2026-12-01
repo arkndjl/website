@@ -3991,10 +3991,13 @@
     var cx = x + w * 0.74;
     if (p.elo != null) cx += drawElo(g, cx, cy, p.elo, Math.round(size * 0.76)) + 22;
     g.font = Math.round(size * 0.76) + 'px ' + FONT;
-    if (p.rwa != null) {   // RWA headlines (round win % added per round; beat ARK Rating held out), form ARK after it, smaller
-      var rv = (p.rwa > 0 ? '+' : '') + Number(p.rwa).toFixed(1); g.fillStyle = p.rwa >= 0 ? C.teal : C.down; g.fillText(rv, cx, cy); cx += g.measureText(rv).width + 18;
-      if (p.form != null) { g.font = Math.round(size * 0.6) + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText(p.form.toFixed(2), cx, cy); }
-    } else if (p.form != null) { g.fillStyle = p.form >= 1 ? C.teal : C.down; g.fillText(p.form.toFixed(2), cx, cy); } else if (p.elo != null) { g.fillStyle = C.lilac; g.fillText('—', cx, cy); }
+    // ARK Rating headlines, RWA beside it smaller (Noah, Nov 30: ARK Rating is the headline number, RWA the support metric)
+    var big = Math.round(size * 0.76), small = Math.round(size * 0.6);
+    if (p.form != null) {
+      var fv = p.form.toFixed(2); g.fillStyle = p.form >= 1 ? C.teal : C.down; g.fillText(fv, cx, cy); cx += g.measureText(fv).width + 18;
+      if (p.rwa != null) { g.font = small + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText((p.rwa > 0 ? '+' : '') + Number(p.rwa).toFixed(1), cx, cy); }
+    } else if (p.rwa != null) { var rv = (p.rwa > 0 ? '+' : '') + Number(p.rwa).toFixed(1); g.fillStyle = p.rwa >= 0 ? C.teal : C.down; g.fillText(rv, cx, cy); }
+    else if (p.elo != null) { g.fillStyle = C.lilac; g.fillText('—', cx, cy); }
   }
   async function buildFan(win, btn) {
     var d = pvData(btn); if (!d) return null;
@@ -4069,7 +4072,7 @@
     for (var k = 0; k < 2; k++) {
       var L = k ? d.theirFive : d.five, label = (k ? d.opp : '1NT').toUpperCase() + ' · PROJECTED FIVE';
       g.font = '48px ' + FONT; g.fillStyle = k ? C.down : C.teal; g.fillText(label, bx, ly);
-      g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText('ROLE', bx + 12 + (bw - 24) * 0.5, ly); var hd = L.some(function (q) { return q.rwa != null; }) ? 'FACEIT · CAREER RWA · ARK' : 'FACEIT · ARK', hf = 32;   // preview RWA = career league maps
+      g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText('ROLE', bx + 12 + (bw - 24) * 0.5, ly); var hd = L.some(function (q) { return q.rwa != null; }) ? 'FACEIT · ARK · CAREER RWA' : 'FACEIT · ARK', hf = 32;   // preview RWA = career league maps
       while (hf > 20 && g.measureText(hd).width > (bw - 24) * 0.26) { hf--; g.font = hf + 'px ' + FONT; }
       g.fillText(hd, bx + 12 + (bw - 24) * 0.74, ly);
       ly += 90;

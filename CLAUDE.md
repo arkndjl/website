@@ -269,8 +269,10 @@
   and cards, milestones; one map R2 .91 against .51, season round share r .959 against .809), RWA leads every forecast (preview,
   scouting, team RWA, league pricer, caster matchup; next match log loss .6021 against .6564, next season r .679 against .630).
   The pro CS2 board has only RWA. A new 1NT table or card picks its lead column by this rule; `headSeason` in data/esea_rwa.json.
-  Noah's call (Nov 30): ARK Rating is the default and picks every award (map MVP, series MVP: `scripts/series_mvp.mjs`, the map
-  sort in fetch_esea.mjs), RWA is always shown beside it as the support number, and RWA leads only the forecasts.
+  Noah's call (Nov 30): ARK Rating is the default and the headline number on every table and card, the match day card and the
+  caster hub included (ARK first, RWA right after it, smaller on a card), and picks every award (map MVP, series MVP:
+  `scripts/series_mvp.mjs`, the map sort in fetch_esea.mjs). RWA is always shown beside it as the support number and drives the
+  forecasts as a model input (win chance, team RWA), never as the headline of a player row.
 - RWA form (shipped Nov 30, held .6021 to .5886, t -3.76): each stat shrunk on its own (`STAB` x `s` .25 in
   `scripts/esea_rwa_research.py`), 32 opponent passes (`it`), and at the match the gap x n / (n + `unc` 100), n = the lower five's
   mean rated rounds (`rwaUnc()` in fetch_esea.mjs, `price()` in esea_league_log.mjs). The preview slope and the Bo3 shrink follow

@@ -65,3 +65,5 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
   their cards; RWA is the predictive number and leads the preview, scouting, team RWA and the league pricer (Noah's question, Nov 30:
   one map R2 .91 against .51, season round share r .959 against .809; next match log loss .6021 against .6564). RWA shrinks stat by
   stat with 32 opponent passes and the match gap by n / (n + 100) (held .6021 to .5886, t -3.76). `scripts/research/rwa_ark_nov30/`.
+  Noah's call (Nov 30): ARK Rating is the headline on every table and card and picks the MVPs, RWA sits beside it as support and
+  feeds the forecasts.
