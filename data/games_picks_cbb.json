@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-01T10:17:00Z",
+ "asof": "2026-12-01T11:17:09Z",
  "recenter": {
-  "2026-12-01": 1.02
+  "2026-12-01": 1.03
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-01T10:12:15Z",
-  "ageH": 0.1,
+  "ageH": 1.1,
   "stale": false
  },
  "picks": [
@@ -1966,8 +1966,8 @@
     "side": "under",
     "line": 151.5,
     "price": -112.0,
-    "ev": 0.116,
-    "units": 0.75
+    "ev": 0.12,
+    "units": 1.0
    }
   }
  ],
@@ -2023,6 +2023,22 @@
    "tm": 158.6
   },
   {
+   "id": "401917555",
+   "sport": "cbb",
+   "kick": "2026-12-02T02:30:00Z",
+   "home": "San Diego",
+   "away": "Hawai'i",
+   "mk": "spread",
+   "side": "home",
+   "line": 4.5,
+   "price": -126.0,
+   "edge": 5.9,
+   "x": 5.0,
+   "why": "no edge at -126",
+   "m": 10.4,
+   "tm": 140.9
+  },
+  {
    "id": "401906808",
    "sport": "cbb",
    "kick": "2026-12-02T02:00:00Z",
@@ -2039,6 +2055,22 @@
    "tm": 147.5
   },
   {
+   "id": "401911339",
+   "sport": "cbb",
+   "kick": "2026-12-02T02:00:00Z",
+   "home": "Air Force",
+   "away": "Denver",
+   "mk": "spread",
+   "side": "away",
+   "line": 3.5,
+   "price": -126.0,
+   "edge": 5.7,
+   "x": 5.0,
+   "why": "no edge at -126",
+   "m": -2.2,
+   "tm": 162.2
+  },
+  {
    "id": "401912712",
    "sport": "cbb",
    "kick": "2026-12-02T00:30:00Z",
@@ -2053,22 +2085,6 @@
    "why": "no edge at -131",
    "m": 2.8,
    "tm": 152.0
-  },
-  {
-   "id": "401917555",
-   "sport": "cbb",
-   "kick": "2026-12-02T02:30:00Z",
-   "home": "San Diego",
-   "away": "Hawai'i",
-   "mk": "spread",
-   "side": "home",
-   "line": 5.5,
-   "price": -107.0,
-   "edge": 4.9,
-   "x": 5.0,
-   "why": "edge under 5 (line: 4-9)",
-   "m": 10.4,
-   "tm": 140.9
   },
   {
    "id": "401906870",
@@ -2103,22 +2119,6 @@
    "tm": 153.7
   },
   {
-   "id": "401911339",
-   "sport": "cbb",
-   "kick": "2026-12-02T02:00:00Z",
-   "home": "Air Force",
-   "away": "Denver",
-   "mk": "spread",
-   "side": "away",
-   "line": 2.5,
-   "price": -103.0,
-   "edge": 4.7,
-   "x": 5.0,
-   "why": "edge under 5 (line: <4)",
-   "m": -2.2,
-   "tm": 162.2
-  },
-  {
    "id": "401906785",
    "sport": "cbb",
    "kick": "2026-12-01T22:00:00Z",
@@ -2143,28 +2143,12 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 4.5,
    "x": 5.0,
    "why": "edge under 5 (line: <4)",
    "m": 7.0,
    "tm": 154.0
-  },
-  {
-   "id": "401917178",
-   "sport": "cbb",
-   "kick": "2026-12-02T00:00:00Z",
-   "home": "Penn State",
-   "away": "UAlbany",
-   "mk": "spread",
-   "side": "home",
-   "line": 19.5,
-   "price": -116.0,
-   "edge": 4.5,
-   "x": 5.0,
-   "why": "edge under 5 (tier: mixed)",
-   "m": 24.0,
-   "tm": 148.9
   },
   {
    "id": "401925734",
@@ -2207,7 +2191,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 2.8,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -2223,12 +2207,28 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 3.4,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
    "m": 14.9,
    "tm": 145.7
+  },
+  {
+   "id": "401917969",
+   "sport": "cbb",
+   "kick": "2026-12-02T01:00:00Z",
+   "home": "Abilene Christian",
+   "away": "Pepperdine",
+   "mk": "total",
+   "side": "over",
+   "line": 151.5,
+   "price": -126.0,
+   "edge": 5.2,
+   "x": 7.0,
+   "why": "edge under 7",
+   "m": -3.4,
+   "tm": 156.7
   },
   {
    "id": "401925689",
@@ -2247,6 +2247,38 @@
    "tm": 150.4
   },
   {
+   "id": "401911525",
+   "sport": "cbb",
+   "kick": "2026-12-02T02:00:00Z",
+   "home": "UC Davis",
+   "away": "Portland",
+   "mk": "total",
+   "side": "over",
+   "line": 146.5,
+   "price": -131.0,
+   "edge": 4.9,
+   "x": 7.0,
+   "why": "edge under 7",
+   "m": 4.7,
+   "tm": 151.4
+  },
+  {
+   "id": "401917178",
+   "sport": "cbb",
+   "kick": "2026-12-02T00:00:00Z",
+   "home": "Penn State",
+   "away": "UAlbany",
+   "mk": "spread",
+   "side": "home",
+   "line": 20.5,
+   "price": -107.0,
+   "edge": 3.5,
+   "x": 5.0,
+   "why": "edge under 5 (tier: mixed)",
+   "m": 24.0,
+   "tm": 148.9
+  },
+  {
    "id": "401918077",
    "sport": "cbb",
    "kick": "2026-12-02T00:00:00Z",
@@ -2255,7 +2287,7 @@
    "mk": "spread",
    "side": "away",
    "line": -3.5,
-   "price": -106.0,
+   "price": -104.0,
    "edge": 2.4,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -2295,6 +2327,22 @@
    "tm": 148.0
   },
   {
+   "id": "401909537",
+   "sport": "cbb",
+   "kick": "2026-12-02T00:00:00Z",
+   "home": "Providence",
+   "away": "Stonehill",
+   "mk": "spread",
+   "side": "home",
+   "line": 30.5,
+   "price": -131.0,
+   "edge": 3.3,
+   "x": 5.0,
+   "why": "edge under 5 (tier: mixed)",
+   "m": 33.8,
+   "tm": 140.9
+  },
+  {
    "id": "401921874",
    "sport": "cbb",
    "kick": "2026-12-02T00:00:00Z",
@@ -2325,54 +2373,6 @@
    "why": "edge under 4 (tier: power)",
    "m": -1.1,
    "tm": 147.7
-  },
-  {
-   "id": "401917969",
-   "sport": "cbb",
-   "kick": "2026-12-02T01:00:00Z",
-   "home": "Abilene Christian",
-   "away": "Pepperdine",
-   "mk": "total",
-   "side": "over",
-   "line": 152.5,
-   "price": -112.0,
-   "edge": 4.2,
-   "x": 7.0,
-   "why": "edge under 7",
-   "m": -3.4,
-   "tm": 156.7
-  },
-  {
-   "id": "401909764",
-   "sport": "cbb",
-   "kick": "2026-12-02T02:00:00Z",
-   "home": "Colorado",
-   "away": "UTEP",
-   "mk": "total",
-   "side": "under",
-   "line": 143.5,
-   "price": -116.0,
-   "edge": 3.7,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 10.0,
-   "tm": 139.8
-  },
-  {
-   "id": "401921876",
-   "sport": "cbb",
-   "kick": "2026-12-02T02:00:00Z",
-   "home": "Northwestern",
-   "away": "Wisconsin",
-   "mk": "total",
-   "side": "under",
-   "line": 138.5,
-   "price": -116.0,
-   "edge": 1.4,
-   "x": 2.5,
-   "why": "edge under 2.5 (conf: B10)",
-   "m": -6.3,
-   "tm": 137.1
   }
  ],
  "games": {
@@ -2416,7 +2416,7 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -2464,7 +2464,7 @@
    "mk": "spread",
    "side": "home",
    "line": 10.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -2500,7 +2500,7 @@
    "mk": "spread",
    "side": "away",
    "line": -3.5,
-   "price": -106.0,
+   "price": -104.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -2560,7 +2560,7 @@
    "mk": "spread",
    "side": "away",
    "line": 27.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 0.5,
    "ev": null,
    "units": 0.0,
@@ -2584,7 +2584,7 @@
    "mk": "total",
    "side": "under",
    "line": 146.5,
-   "price": -112.0,
+   "price": -103.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -2632,9 +2632,9 @@
   "401917555": {
    "mk": "spread",
    "side": "home",
-   "line": 5.5,
-   "price": -107.0,
-   "edge": 4.9,
+   "line": 4.5,
+   "price": -126.0,
+   "edge": 5.9,
    "ev": null,
    "units": 0.0,
    "home": "San Diego",
@@ -2645,7 +2645,7 @@
    "mk": "total",
    "side": "under",
    "line": 137.5,
-   "price": -137.0,
+   "price": -131.0,
    "edge": 1.6,
    "ev": null,
    "units": 0.0,
@@ -2693,7 +2693,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 2.8,
    "ev": null,
    "units": 0.0,
@@ -2705,7 +2705,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.2,
    "ev": null,
    "units": 0.0,
@@ -2740,9 +2740,9 @@
   "401917969": {
    "mk": "total",
    "side": "over",
-   "line": 152.5,
-   "price": -112.0,
-   "edge": 4.2,
+   "line": 151.5,
+   "price": -126.0,
+   "edge": 5.2,
    "ev": null,
    "units": 0.0,
    "home": "Abilene Christian",
@@ -2752,9 +2752,9 @@
   "401917554": {
    "mk": "spread",
    "side": "home",
-   "line": 23.5,
-   "price": -103.0,
-   "edge": 0.7,
+   "line": 22.5,
+   "price": -126.0,
+   "edge": 1.7,
    "ev": null,
    "units": 0.0,
    "home": "Saint Mary's",
@@ -2765,7 +2765,7 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 4.5,
    "ev": null,
    "units": 0.0,
@@ -2786,11 +2786,11 @@
    "state": "under"
   },
   "401911203": {
-   "mk": "spread",
-   "side": "home",
-   "line": 8.5,
-   "price": -121.0,
-   "edge": 2.0,
+   "mk": "total",
+   "side": "over",
+   "line": 143.5,
+   "price": -137.0,
+   "edge": 2.6,
    "ev": null,
    "units": 0.0,
    "home": "Fordham",
@@ -2822,11 +2822,11 @@
    "state": "under"
   },
   "401909537": {
-   "mk": "total",
-   "side": "under",
-   "line": 143.5,
-   "price": -126.0,
-   "edge": 2.6,
+   "mk": "spread",
+   "side": "home",
+   "line": 30.5,
+   "price": -131.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "Providence",
@@ -2870,11 +2870,11 @@
    "state": "under"
   },
   "401925814": {
-   "mk": "total",
-   "side": "over",
-   "line": 154.5,
-   "price": -126.0,
-   "edge": 2.7,
+   "mk": "spread",
+   "side": "away",
+   "line": 5.5,
+   "price": -121.0,
+   "edge": 1.8,
    "ev": null,
    "units": 0.0,
    "home": "La Salle",
@@ -2896,9 +2896,9 @@
   "401917178": {
    "mk": "spread",
    "side": "home",
-   "line": 19.5,
-   "price": -116.0,
-   "edge": 4.5,
+   "line": 20.5,
+   "price": -107.0,
+   "edge": 3.5,
    "ev": null,
    "units": 0.0,
    "home": "Penn State",
@@ -2908,9 +2908,9 @@
   "401917553": {
    "mk": "spread",
    "side": "home",
-   "line": 21.5,
-   "price": -103.0,
-   "edge": 1.1,
+   "line": 20.5,
+   "price": -121.0,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Seattle U",
@@ -2921,7 +2921,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2932,9 +2932,9 @@
   "401911525": {
    "mk": "total",
    "side": "over",
-   "line": 148.5,
-   "price": -107.0,
-   "edge": 2.9,
+   "line": 146.5,
+   "price": -131.0,
+   "edge": 4.9,
    "ev": null,
    "units": 0.0,
    "home": "UC Davis",
@@ -2945,7 +2945,7 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 3.4,
    "ev": null,
    "units": 0.0,
@@ -2956,9 +2956,9 @@
   "401911339": {
    "mk": "spread",
    "side": "away",
-   "line": 2.5,
-   "price": -103.0,
-   "edge": 4.7,
+   "line": 3.5,
+   "price": -126.0,
+   "edge": 5.7,
    "ev": null,
    "units": 0.0,
    "home": "Air Force",
@@ -2980,9 +2980,9 @@
   "401927343": {
    "mk": "total",
    "side": "under",
-   "line": 129.5,
-   "price": -126.0,
-   "edge": 1.2,
+   "line": 130.5,
+   "price": -131.0,
+   "edge": 2.2,
    "ev": null,
    "units": 0.0,
    "home": "Delaware State",
@@ -3054,25 +3054,25 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 31647,
+  "snapshots": 31684,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 885,
-    "clvRet": 0.0134,
-    "clvT": 1.64,
-    "clv": 1.21,
+    "clvRet": 0.0096,
+    "clvT": 1.16,
+    "clv": 1.15,
     "beat": 0.4,
     "still": 0.26
    },
    {
     "when": "6-24h",
-    "clvN": 6538,
-    "clvRet": -0.0097,
-    "clvT": -4.98,
+    "clvN": 6545,
+    "clvRet": -0.0099,
+    "clvT": -5.07,
     "clv": 0.58,
     "beat": 0.385,
-    "still": 0.384
+    "still": 0.382
    },
    {
     "when": "1-6h",
@@ -22013,12 +22013,12 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-01T10:17:00Z",
+ "checked": "2026-12-01T11:17:09Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-01": {
-    "raw": 0.75,
+    "raw": 1.0,
     "scale": 1.0
    }
   }
