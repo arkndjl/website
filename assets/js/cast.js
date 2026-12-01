@@ -9,13 +9,14 @@
   if (window.ArkCast) return;
   var C = window.ArkCast = { d: null, live: null }, REPO = 'arkndjl/website', FILE = 'live/1nt.json';
   var PLUS = ['Entry+', 'Duel+', 'Multi+', 'Clutch+', 'Util+', 'AWP+', 'Surv+'],
-      PLUS_T = ['opening duels taken and won', 'kills against deaths in even fights', 'rounds with two or more kills', '1v1 and 1v2 rounds won', 'utility damage and flash assists', 'AWP kills a round', 'rounds survived'];
+      PLUS_T = ['opening duels: round value, share won, and opening kills a round', 'fights after the opening duel won, and kills a round', 'multi-kill rounds by size, and kills a round', 'kills in clutch situations a round', 'utility damage, enemies flashed, and flash and utility successes a round', 'AWP kills a round and share of kills', 'deaths a round against the rounds his team lost'];
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function f(x, n) { return x == null || !isFinite(x) ? '–' : (+x).toFixed(n == null ? 0 : n); }
   function sg(x, n) { return x == null || !isFinite(x) ? '–' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(n == null ? 0 : n); }
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
-  function stars(x) { return x == null ? '–' : '<span class="cast-st">' + f(x, x % 1 ? 1 : 0) + '★</span>'; }
+  var FI = '<svg class="cast-fi" viewBox="0 0 9 9" aria-hidden="true"><path d="M7 0h2v1h-2zM6 1h3v1h-3zM5 2h4v1h-4zM4 3h5v1h-5zM0 4h9v2h-9zM6 6h3v3h-3z"/></svg>';
+  function elo(x) { return x == null ? '–' : '<span class="cast-elo" title="FACEIT elo">' + FI + f(x) + '</span>'; }
   function logo(t, cls) { return t.logo ? '<img class="cast-logo ' + (cls || '') + '" src="' + esc(t.logo) + '" alt="">' : ''; }
   // the team flag (3 of 5 one country, else 3 of 5 one region, else EU): its pixel rects ride in cast.json
   function flag(t) { var f = t && t.flag; return f && f.svg ? '<svg class="cast-flag" viewBox="0 0 16 11" shape-rendering="crispEdges" role="img" aria-label="' + esc(f.c.replace(/^r-/, '').toUpperCase()) + '"><title>' + esc(f.c.replace(/^r-/, '').toUpperCase() + ' · ' + f.how) + '</title>' + f.svg + '</svg>' : ''; }
@@ -105,7 +106,6 @@
     var rows = [
       ['World rank', u.world, t.world, [1000, 1], 0, 'one ladder of ARK-rated teams and this season\'s ESEA fives'],
       ['Seed', u.seed, t.seed, [48, 1], 0, 'playoff seed from the regular season'],
-      ['Elo', u.st, t.st, [1, 5], 2, 'mean elo grade of the expected five in stars, on official maps'],
       ['FACEIT', u.elo, t.elo, [1800, 3200], 0, 'mean FACEIT elo of the expected five'],
       ['RWA', u.rwa, t.rwa, [-12, 12], 1, 'round wins added by the expected five, a map, on league maps'],
       ['ARK', u.ark, t.ark, [0.8, 1.2], 2, 'mean ARK rating of the expected five on official maps, 1.00 = league average'],
@@ -117,9 +117,9 @@
       if (r[1] == null && r[2] == null) return '';
       var lo = r[3][0], hi = r[3][1], n = function (v) { return v == null ? 0 : clamp((v - lo) / (hi - lo), 0.04, 1) * 100; }, a = n(r[1]), b = n(r[2]), ua = a > b, ub = b > a,
           pct = r[0] === 'Map win' || r[0] === 'Series win' ? '%' : '', pre = r[0] === 'World rank' ? '#' : '';
-      var v = function (x) { return x == null ? '–' : pre + (r[0] === 'RWA' ? sg(x, 1) : f(x, r[4])) + pct + (r[0] === 'Elo' ? '<span class="cast-st">★</span>' : ''); };
+      var v = function (x) { return x == null ? '–' : pre + (r[0] === 'RWA' ? sg(x, 1) : f(x, r[4])) + pct; };
       return '<div class="cast-tape__r" title="' + esc(r[5]) + '"><span class="cast-tape__v' + (ua ? ' is-up' : '') + '">' + v(r[1]) + '</span><span class="cast-tape__b is-us"><i style="width:' + a + '%"></i></span>' +
-        '<span class="cast-tape__k">' + r[0] + '</span><span class="cast-tape__b is-them"><i style="width:' + b + '%"></i></span><span class="cast-tape__v' + (ub ? ' is-up' : '') + '">' + v(r[2]) + '</span></div>';
+        '<span class="cast-tape__k">' + (r[0] === 'FACEIT' ? FI : '') + r[0] + '</span><span class="cast-tape__b is-them"><i style="width:' + b + '%"></i></span><span class="cast-tape__v' + (ub ? ' is-up' : '') + '">' + v(r[2]) + '</span></div>';
     }).join('') + '</div>';
   };
 
@@ -166,7 +166,7 @@
   function roleBase(d, role) { return (d.roles || {})[/AWP/.test(role || '') ? 'AWPer' : role || 'rifler'] || null; }
 
   P.players = function (d) {
-    var cols = [['Player', 'n'], ['Team', 't'], ['Role', 'role'], ['Elo', 'st', 1, 'elo grade in stars: ARK on official maps and FACEIT elo, 3 = league average'],
+    var cols = [['Player', 'n'], ['Team', 't'], ['Role', 'role'], ['FACEIT', 'elo', 0, 'FACEIT elo'],
       ['Role+', 'rp', 0, 'his own job against the players who do it: AWP+ among AWPers, Entry+ among entries, Util+ among supports, Clutch+ among lurkers, Duel+ among riflers; 100 = the average one'],
       ['RWA', 'rwa', 1, 'round wins added a map, career league maps'],
       ['ARK', 'ark', 2, 'ARK rating on official maps, 1.00 = league average'], ['K/D', 'kd', 2, 'official maps'], ['ADR', 'adr', 1, 'official maps'], ['Maps', 'maps', 0, 'official maps in the last 90 days (league, cups, qualifiers; no pugs or scrims)'], ['FACEIT', 'elo', 0, 'FACEIT elo']];
@@ -179,7 +179,7 @@
         if (c[1] === 'role') return '<td class="is-left cast-role" data-v="' + esc(v || '') + '"><span>' + esc(v || '–') + '</span>' + mixbar(p.mix) + '</td>';
         if (i < 3) return '<td class="is-left' + (i ? '' : ' cast-nm') + '" data-v="' + esc(v || '') + '">' + esc(v || '–') + '</td>';
         if (c[1] === 'rp') return '<td class="cast-heat' + tier(v) + '" data-v="' + (v == null ? '' : v) + '">' + f(v) + '</td>';
-        return '<td data-v="' + (v == null ? '' : c[1] === 'st' ? p.sx : v) + '">' + (c[1] === 'st' ? stars(v) : c[1] === 'rwa' ? sg(v, 1) : f(v, c[2])) + '</td>';
+        return '<td data-v="' + (v == null ? '' : v) + '">' + (c[1] === 'elo' ? elo(v) : c[1] === 'rwa' ? sg(v, 1) : f(v, c[2])) + '</td>';
       }).join('') + p.plus.map(function (v) { return '<td class="cast-heat' + tier(v) + '" data-v="' + (v == null ? '' : v) + '">' + f(v) + '</td>'; }).join('') + '</tr>';
     }).join('');
     return '<div class="wintable__scroll cast-scroll"><table class="cast-tbl cast-sort"><thead><tr>' + h + '</tr></thead><tbody>' + b + '</tbody></table></div>';
@@ -188,9 +188,9 @@
   // lineups: the two fives as cards (OBS scene)
   P.lineups = function (d) {
     function col(t, x) {
-      return '<div class="cast-lu is-' + t + '"><div class="cast-lu__h">' + logo(x) + '<b>' + flag(x) + esc(x.name) + '</b><span class="cast-k">elo ' + f(x.st, 2) + '<span class="cast-st">★</span> · RWA ' + sg(x.rwa, 1) + '</span></div><div class="cast-lu__p is-k"><span></span><span></span><span>elo</span><span>Role+</span><span>ARK</span><span>K/D</span><span>ADR</span></div>' +
+      return '<div class="cast-lu is-' + t + '"><div class="cast-lu__h">' + logo(x) + '<b>' + flag(x) + esc(x.name) + '</b><span class="cast-k">' + elo(x.elo) + ' · RWA ' + sg(x.rwa, 1) + '</span></div><div class="cast-lu__p is-k"><span></span><span></span><span>FACEIT</span><span>Role+</span><span>ARK</span><span>K/D</span><span>ADR</span></div>' +
         d.players.filter(function (p) { return p.t === t; }).slice(0, 5).map(function (p) {
-          return '<div class="cast-lu__p"><b>' + esc(p.n) + '</b><span class="cast-lu__r"><span class="cast-k">' + esc(p.role || '') + '</span>' + mixbar(p.mix) + '</span>' + stars(p.st) + '<span class="cast-heat' + tier(p.rp) + '">' + f(p.rp) + '</span><span>' + f(p.ark, 2) + '</span><span>' + f(p.kd, 2) + '</span><span>' + f(p.adr, 0) + '</span></div>';
+          return '<div class="cast-lu__p"><b>' + esc(p.n) + '</b><span class="cast-lu__r"><span class="cast-k">' + esc(p.role || '') + '</span>' + mixbar(p.mix) + '</span>' + elo(p.elo) + '<span class="cast-heat' + tier(p.rp) + '">' + f(p.rp) + '</span><span>' + f(p.ark, 2) + '</span><span>' + f(p.kd, 2) + '</span><span>' + f(p.adr, 0) + '</span></div>';
         }).join('') + '</div>';
     }
     return '<div class="cast-lus">' + col('us', d.us) + col('them', d.them) + '</div>';
@@ -211,11 +211,11 @@
     var one = el && el.getAttribute('data-n'), list = d.duels.filter(function (x, i) { return !one || +one === i + 1; });
     return '<div class="cast-duels' + (one ? ' is-one' : '') + '">' + list.map(function (m) {
       var a = who(d, m.us), b = who(d, m.them); if (!a || !b) return '';
-      var e = a.sx != null && b.sx != null ? a.sx - b.sx : null, gap = null;
+      var e = a.elo != null && b.elo != null ? a.elo - b.elo : null, gap = null;
       a.plus.forEach(function (v, i) { var w = b.plus[i]; if (v != null && w != null && (gap == null || Math.abs(v - w) > Math.abs(a.plus[gap] - b.plus[gap]))) gap = i; });
       var line = function (k, x, y, n, t) { return '<div class="cast-duel__s" title="' + t + '"><span class="' + (x > y ? 'is-up' : '') + '">' + f(x, n) + '</span><span class="cast-k">' + k + '</span><span class="' + (y > x ? 'is-up' : '') + '">' + f(y, n) + '</span></div>'; };
-      return '<div class="cast-duel"><div class="cast-duel__h"><span class="is-us"><b>' + esc(a.n) + '</b><span class="cast-k">' + esc(a.role || '') + ' · ' + stars(a.st) + '</span></span><span class="cast-duel__e' + (e > 0 ? ' is-us' : e < 0 ? ' is-them' : '') + '" title="elo grade in stars, 1NT minus opponent">' + sg(e, 2) + '</span>' +
-        '<span class="is-them"><b>' + esc(b.n) + '</b><span class="cast-k">' + stars(b.st) + ' · ' + esc(b.role || '') + '</span></span></div>' +
+      return '<div class="cast-duel"><div class="cast-duel__h"><span class="is-us"><b>' + esc(a.n) + '</b><span class="cast-k">' + esc(a.role || '') + ' · ' + elo(a.elo) + '</span></span><span class="cast-duel__e' + (e > 0 ? ' is-us' : e < 0 ? ' is-them' : '') + '" title="FACEIT elo, 1NT minus opponent">' + sg(e, 0) + '</span>' +
+        '<span class="is-them"><b>' + esc(b.n) + '</b><span class="cast-k">' + elo(b.elo) + ' · ' + esc(b.role || '') + '</span></span></div>' +
         '<div class="cast-duel__m">' + mixbar(a.mix) + mixbar(b.mix) + '</div>' + radar(a.plus, b.plus) +
         line('Role+', a.rp, b.rp, 0, 'his own job against the players who do it, 100 = the average one') + line('ARK', a.ark, b.ark, 2, 'ARK rating on official maps') +
         (gap != null ? line(PLUS[gap], a.plus[gap], b.plus[gap], 0, 'the widest gap between the two') : '') + '</div>';
@@ -232,8 +232,8 @@
     var x = p.t === 'us' ? d.us : d.them, rb = roleBase(d, p.role);
     var tile = function (k, v, t) { return '<div title="' + (t || '') + '"><b>' + v + '</b><span class="cast-k">' + k + '</span></div>'; };
     return '<div class="cast-pc is-' + p.t + '"><div class="cast-pc__h">' + logo(x, 'cast-logo--l') + '<div><b>' + esc(p.n) + '</b><span class="cast-k">' + esc(x.name) + ' · ' + esc(p.role || '') + '</span>' + mixbar(p.mix, 1) + '</div></div>' +
-      '<div class="cast-pc__b"><div class="cast-pc__t">' + tile('elo', stars(p.st), 'elo grade in stars on official maps') + tile('Role+', f(p.rp), 'his own job against the players who do it') + tile('RWA', sg(p.rwa, 1), 'round wins added a map') +
-      tile('ARK', f(p.ark, 2), 'official maps') + tile('K/D', f(p.kd, 2), 'official maps') + tile('ADR', f(p.adr, 1), 'official maps') + tile('maps', f(p.maps), 'official maps, last 90 days') + tile('FACEIT', f(p.elo), 'FACEIT elo') + '</div>' +
+      '<div class="cast-pc__b"><div class="cast-pc__t">' + tile('FACEIT', elo(p.elo), 'FACEIT elo') + tile('Role+', f(p.rp), 'his own job against the players who do it') + tile('RWA', sg(p.rwa, 1), 'round wins added a map') +
+      tile('ARK', f(p.ark, 2), 'official maps') + tile('K/D', f(p.kd, 2), 'official maps') + tile('ADR', f(p.adr, 1), 'official maps') + tile('maps', f(p.maps), 'official maps, last 90 days') + (function () { var bi = -1; (p.plus || []).forEach(function (v, i) { if (v != null && (bi < 0 || v > p.plus[bi])) bi = i; }); return bi < 0 ? '' : tile(PLUS[bi], f(p.plus[bi]), 'his highest plus stat, on official maps'); })() + '</div>' +
       '<div class="cast-pc__r">' + radar(p.plus, rb ? rb.avg : [100, 100, 100, 100, 100, 100, 100], p.t) + '<span class="cast-k">' + (rb ? 'against the average ' + esc(/AWP/.test(p.role || '') ? 'AWPer' : p.role || 'rifler') + ' (' + rb.n + ')' : 'against league average') + '</span></div></div></div>';
   }
 
@@ -283,7 +283,7 @@
       if (p.rp != null && Math.abs(p.rp - 100) >= 10) pre.push([Math.abs(p.rp - 100), p.n + ': Role+ ' + p.rp + ' as ' + (nm === 'AWPer' || nm === 'entry' ? 'an ' : 'a ') + nm]);
     });
     d.maps.forEach(function (m) { var n = m.us.w + m.us.l; if (n >= 3 && (m.us.w / n >= .7 || m.us.w / n <= .3)) pre.push([8 + n, m.map + ': ' + d.us.name + ' ' + m.us.w + '-' + m.us.l + ' this season, ' + f(m.p) + '% to win it against ' + d.them.name]); });
-    d.duels.forEach(function (m) { var a = who(d, m.us), b = who(d, m.them); if (a && b && a.sx != null && b.sx != null && Math.abs(a.sx - b.sx) >= .5) pre.push([Math.abs(a.sx - b.sx) * 12, a.n + ' (' + f(a.sx, 2) + ' elo) against ' + b.n + ' (' + f(b.sx, 2) + '), both ' + (a.role === b.role ? a.role + 's' : 'in the same spot')]); });
+    d.duels.forEach(function (m) { var a = who(d, m.us), b = who(d, m.them); if (a && b && a.rp != null && b.rp != null && Math.abs(a.rp - b.rp) >= 8) pre.push([Math.abs(a.rp - b.rp) * .8, a.n + ' (' + f(a.rp) + ' Role+) against ' + b.n + ' (' + f(b.rp) + '), both ' + (a.role === b.role ? a.role + 's' : 'in the same spot')]); });
     (L && L.box ? L.box : []).forEach(function (m) {
       m.players.filter(function (p) { return p.t === 'us'; }).forEach(function (p) {
         var q = who(d, p.n), v = q ? vs(p.adr, q.adr) : null;

@@ -6,7 +6,7 @@
 .cast-part{padding:.75em .9em;min-width:0}
 .cast-k{font-size:.72em;letter-spacing:.1em;text-transform:uppercase;color:var(--c-grey)}
 .cast-none{margin:0;color:var(--c-grey);font-size:.9em}
-.cast-st{color:var(--c-plat)}
+.cast-elo{display:inline-flex;align-items:center;gap:.25em;white-space:nowrap}.cast-fi{width:.72em;height:.72em;fill:#7fffd4;flex:none;margin-right:.25em}.cast-elo .cast-fi{margin-right:0}
 .cast img.cast-logo{width:1.5em;height:1.5em;object-fit:contain;vertical-align:-.35em;margin:0 .4em;border:0;padding:0;box-shadow:none;background:none;image-rendering:auto;display:inline-block}
 .cast img.cast-logo--l{width:4.2em;height:4.2em;margin:0}
 .cast img.cast-logo--s{width:1.2em;height:1.2em;margin:0}
@@ -127,7 +127,7 @@ html:has(.n1) .cast table.cast-tbl tbody tr,html:has(.n1) .cast table.cast-tbl t
 .cast-lu.is-them .cast-lu__h{border-color:var(--c-them)}
 .cast-lu__h b{font-weight:normal}.cast-lu__h .cast-k{margin-left:auto;white-space:nowrap}
 .cast-lu__h img.cast-logo{margin:0}
-.cast-lu__p{display:grid;grid-template-columns:minmax(0,1fr) 5em 2.9em 2.7em 2.5em 2.5em 2.2em;gap:.4em;align-items:center;padding:.3em .5em;background:var(--c-well);box-shadow:inset 3px 0 0 var(--c-us);text-align:right}
+.cast-lu__p{display:grid;grid-template-columns:minmax(0,1fr) 5em 4.5em 2.9em 2.5em 2.5em 2.2em;gap:.4em;align-items:center;padding:.3em .5em;background:var(--c-well);box-shadow:inset 3px 0 0 var(--c-us);text-align:right}.cast-lu__p .cast-elo{justify-content:flex-end}
 .cast-lu.is-them .cast-lu__p{box-shadow:inset 3px 0 0 var(--c-them)}
 .cast-lu__p b{font-weight:normal;color:#fff;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cast-lu__p .cast-k{text-align:left}

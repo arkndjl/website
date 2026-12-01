@@ -45,9 +45,9 @@ export function build(d, world) {
 
   // one row a player, the same columns on both sides, from official maps only (league, cups and qualifiers under a team
   // name in the last 90 days: `off` on each roster row in data/esea.json; no pugs, no scrims). The role is the page's one
-  // role (roleFrom in fetch_esea.mjs), `mix` its split, `rp` Role+ on the official line, `st` the star grade on it.
+  // role (roleFrom in fetch_esea.mjs), `mix` its split, `rp` Role+ on the official line, `elo` his FACEIT elo.
   const row = (t, n, r, off, extra) => ({ n, t, cc: r.country ? String(r.country).toLowerCase() : null, role: (typeof r.role === 'string' ? r.role : r.role?.role) || null,
-    mix: (typeof r.role === 'string' ? r.mix : r.role?.mix) || null, st: off?.grade?.stars ?? null, sx: off?.grade?.exact ?? null, rp: off?.rolePlus ?? null,
+    mix: (typeof r.role === 'string' ? r.mix : r.role?.mix) || null, rp: off?.rolePlus ?? null,
     ark: r2(off?.ark), kd: r2(off?.kd), adr: r1(off?.adr), maps: off?.maps ?? null, elo: r.elo ?? null, plus: plus(off), ...extra });
   const us = (pv.talent?.five || Object.keys(rwaUs)).map(n => row('us', n, prof[n] || {}, prof[n]?.off, { rwa: r1(rwaUs[n]) }));
   const them = (o.roster || []).filter(p => rwaTh[p.nickname]).map(p => row('them', p.nickname, p, p.off, { rwa: r1(rwaTh[p.nickname][1]), share: rwaTh[p.nickname][3] ?? null }))
@@ -78,9 +78,9 @@ export function build(d, world) {
     asof: d.asof, season: d.season,
     match: { id: pv.id, at: pv.at, url: pv.url, bo: pv.bestOf || 1, stage: pv.stage || null, event: br?.name || d.championship?.name || null },
     us: { name: d.team?.name || '1NT', logo: '/img/1nt/1nt-logo.webp', flag: flag(d, d.team?.id), seed: pv.us?.rank ?? null, rec: pv.us?.rec || null, world: world?.now?.vrs ?? null,
-      tier: world?.now?.tier ?? null, elo: pv.us?.elo5 ?? null, rwa: r1(pv.rwa?.us), st: mean(us, 'sx', 2), ark: mean(us, 'ark', 2), res: mine },
+      tier: world?.now?.tier ?? null, elo: pv.us?.elo5 ?? null, rwa: r1(pv.rwa?.us), ark: mean(us, 'ark', 2), res: mine },
     them: { name: o.name, logo: logo(o.avatar), flag: flag(d, o.id), seed: o.rank ?? null, rec: o.rec || null, world: wt?.w ?? null, tier: wt?.t ?? null, elo: o.elo5 ?? null, rwa: r1(pv.rwa?.them),
-      st: mean(them, 'sx', 2), ark: mean(them, 'ark', 2), res: theirs },
+      ark: mean(them, 'ark', 2), res: theirs },
     p: { win: pv.p?.win ?? null, map: sr?.mapP ?? pv.p?.mapWin ?? null, score: sr?.score || null, likely: sr?.likely || null, maps: sr?.maps ?? null,
       spread: pv.spread ? { line: pv.spread.line, score: pv.spread.score } : null, total: pv.total ? { line: pv.total.line, exp: pv.total.exp } : null },
     maps, orders: (pv.series?.orders || []).map(x => ({ weStart: x.weStart, seq: x.seq, decider: x.decider, maps: x.maps, p: x.p })),

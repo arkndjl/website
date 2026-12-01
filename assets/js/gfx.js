@@ -3954,14 +3954,17 @@
   }
 
   // ---- 1NT next match: fanGFX (for fans) and teamGFX (for us) ----
-  function drawStars(g, x, cy, n, size) {   // 1-5 stars in half steps, pixel style
-    var pts = [[4,0],[5,3],[9,3],[6,5],[7,9],[4,7],[1,9],[2,5],[-1,3],[3,3]], u = size / 10, w = 0;
-    for (var i = 0; i < 5; i++) {
-      var sx = x + i * (size + 6), lit = n >= i + 1 ? 1 : n >= i + 0.5 ? 0.5 : 0;
-      g.save(); g.beginPath(); pts.forEach(function (p, k) { g[k ? 'lineTo' : 'moveTo'](sx + (p[0] + 1) * u * 0.9, cy - size / 2 + p[1] * u); }); g.closePath();
-      g.fillStyle = '#5b4a80'; g.fill(); if (lit) { g.clip(); g.fillStyle = '#ffd166'; g.fillRect(sx, cy - size / 2, size * lit, size); }
-      g.restore(); w = sx + size - x;
-    }
+  // FACEIT elo: the 9 x 9 pixel mark (px-faceit in scripts/pixelart.py) in teal, then the number; returns the width drawn
+  var FACEIT_PX = ['.......##', '......###', '.....####', '....#####', '#########', '#########', '......###', '......###', '......###'];
+  function drawFaceit(g, x, cy, size) {
+    var u = Math.max(1, Math.round(size / 9)), y = Math.round(cy - u * 4.5); g.fillStyle = C.teal;
+    FACEIT_PX.forEach(function (r, ry) { for (var cx = 0; cx < 9; cx++) if (r[cx] === '#') g.fillRect(Math.round(x) + cx * u, y + ry * u, u, u); });
+    return u * 9;
+  }
+  function drawElo(g, x, cy, v, size, right) {   // right = the block ends at x
+    var t = Number(v).toLocaleString('en-US'), is = Math.round(size * 0.8), u = Math.max(1, Math.round(is / 9)) * 9, gap = Math.round(size * 0.3);
+    g.font = size + 'px ' + FONT; var tw = g.measureText(t).width, w = u + gap + tw, x0 = right ? x - w : x, al = g.textAlign;
+    drawFaceit(g, x0, cy, is); g.textAlign = 'left'; g.fillStyle = C.white; g.fillText(t, x0 + u + gap, cy); g.textAlign = al;
     return w;
   }
   // a team logo in a sunken square (full colour, smoothed: logos aren't pixelated); 1NT's SVG, the opponent's FACEIT avatar
@@ -3973,7 +3976,7 @@
     return true;
   }
   function pvData(btn) { try { return JSON.parse(btn.getAttribute('data-gfx-pv')); } catch (e) { return null; } }
-  async function teamRow(g, x, cy, w, p, size, right) {   // flag, name, role, grade chip, form ARK
+  async function teamRow(g, x, cy, w, p, size, right) {   // flag, name, role, FACEIT elo, RWA, ARK on official maps
     if (!p) return;
     var img = p.country ? await flagImg(String(p.country).toLowerCase()) : null, tx = x;
     if (img) { g.drawImage(img, tx, cy - size * 0.36, size * 1.1, size * 0.76); tx += size * 1.1 + 14; }
@@ -3985,12 +3988,12 @@
     }
     g.font = Math.round(size * 0.76) + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, p.role || '', w * 0.22), x + w * 0.5, cy);
     var cx = x + w * 0.74;
-    if (p.stars != null) cx += drawStars(g, cx, cy, p.stars, Math.round(size * 0.68)) + 18;
+    if (p.elo != null) cx += drawElo(g, cx, cy, p.elo, Math.round(size * 0.76)) + 22;
     g.font = Math.round(size * 0.76) + 'px ' + FONT;
     if (p.rwa != null) {   // RWA headlines (round win % added per round; beat ARK Rating held out), form ARK after it, smaller
       var rv = (p.rwa > 0 ? '+' : '') + Number(p.rwa).toFixed(1); g.fillStyle = p.rwa >= 0 ? C.teal : C.down; g.fillText(rv, cx, cy); cx += g.measureText(rv).width + 18;
       if (p.form != null) { g.font = Math.round(size * 0.6) + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText(p.form.toFixed(2), cx, cy); }
-    } else if (p.form != null) { g.fillStyle = p.form >= 1 ? C.teal : C.down; g.fillText(p.form.toFixed(2), cx, cy); } else if (p.stars != null) { g.fillStyle = C.lilac; g.fillText('—', cx, cy); }
+    } else if (p.form != null) { g.fillStyle = p.form >= 1 ? C.teal : C.down; g.fillText(p.form.toFixed(2), cx, cy); } else if (p.elo != null) { g.fillStyle = C.lilac; g.fillText('—', cx, cy); }
   }
   async function buildFan(win, btn) {
     var d = pvData(btn); if (!d) return null;
@@ -4017,7 +4020,7 @@
     g.font = '38px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, d.when, cw), x + w / 2, hy + 110);
     g.fillStyle = C.lilac; g.fillText(fit(g, d.event, cw), x + w / 2, hy + 160);
     // tale of the tape: one labelled row per number, 1NT left of the label, the opponent right of it
-    var rows = [['STANDINGS', d.us.std, d.them.std], ['RECORD', d.us.rec, d.them.rec], ['ELO', d.us.talent, d.them.talent]]
+    var rows = [['STANDINGS', d.us.std, d.them.std], ['RECORD', d.us.rec, d.them.rec], ['FACEIT', d.us.elo, d.them.elo]]
       .filter(function (r) { return r[1] != null && r[1] !== '' || r[2] != null && r[2] !== ''; });
     var ry = hy + 260, RR = 58, lx = x + w / 2 - 250, rx = x + w / 2 + 250, bx = x + 60, bw = w - 120;
     rows.forEach(function (r, i) {
@@ -4025,10 +4028,7 @@
       g.textAlign = 'center'; g.font = '34px ' + FONT; g.fillStyle = C.lilac; g.fillText(r[0], x + w / 2, cy);
       [1, 2].forEach(function (s) {
         var v = r[s]; if (v == null || v === '') return;
-        if (r[0] === 'ELO') {   // the five's mean, drawn as stars (half steps) with the number outside them
-          var sw = 5 * (40 + 6) - 6, sx = s === 1 ? lx - sw : rx; drawStars(g, sx, cy, Math.round(v * 2) / 2, 40);
-          g.font = '36px ' + FONT; g.fillStyle = C.white; g.textAlign = s === 1 ? 'right' : 'left'; g.fillText(Number(v).toFixed(2), s === 1 ? sx - 18 : sx + sw + 18, cy); return;
-        }
+        if (r[0] === 'FACEIT') { drawElo(g, s === 1 ? lx : rx, cy, v, 48, s === 1); return; }   // the five's mean FACEIT elo beside the pixel mark
         g.font = '48px ' + FONT; g.fillStyle = C.white; g.textAlign = s === 1 ? 'right' : 'left'; g.fillText(String(v), s === 1 ? lx : rx, cy);
       });
     });
@@ -4068,7 +4068,7 @@
     for (var k = 0; k < 2; k++) {
       var L = k ? d.theirFive : d.five, label = (k ? d.opp : '1NT').toUpperCase() + ' · PROJECTED FIVE';
       g.font = '48px ' + FONT; g.fillStyle = k ? C.down : C.teal; g.fillText(label, bx, ly);
-      g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText('ROLE', bx + 12 + (bw - 24) * 0.5, ly); var hd = L.some(function (q) { return q.rwa != null; }) ? 'ELO · CAREER RWA · ARK' : 'ELO · FORM ARK', hf = 32;   // preview RWA = career league maps
+      g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText('ROLE', bx + 12 + (bw - 24) * 0.5, ly); var hd = L.some(function (q) { return q.rwa != null; }) ? 'FACEIT · CAREER RWA · ARK' : 'FACEIT · ARK', hf = 32;   // preview RWA = career league maps
       while (hf > 20 && g.measureText(hd).width > (bw - 24) * 0.26) { hf--; g.font = hf + 'px ' + FONT; }
       g.fillText(hd, bx + 12 + (bw - 24) * 0.74, ly);
       ly += 90;

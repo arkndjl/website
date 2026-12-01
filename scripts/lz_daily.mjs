@@ -10,7 +10,7 @@
 //   base   the same numbers over the BASE_N games before the day's first one (point in time; under BASE_MIN = none)
 //   vs     day minus base, and z = the gap over the base's game-to-game SD / sqrt(games that day)
 //   plus   Entry+, Duel+, Multi+, Clutch+, Util+ and Surv+ on the day's rounds against the league baseline
-//          (plusBase.B in data/esea.json, the same formulas as plus() in fetch_esea.mjs), and role = his role's own
+//          (plusBase.B and .S in data/esea.json, the same formulas as plus() in fetch_esea.mjs; Clutch+ needs clutch kills, which pug rows lack), and role = his role's own
 //          plus stat against the players in that role (roleBase). Games with no opening-duel data (Premier) are left out.
 //   elo    FACEIT elo at the last reading before the day and at the last reading of the day (pugs.trend; a reading is
 //          kept each run the number moves), on days with a FACEIT game; pr = Premier rating the same way
@@ -44,7 +44,8 @@ function game(p, at, src, map, win, rf, ra, extra) {
     ...extra,
     // raw counts for the day's plus stats (dropped before the file is written)
     _q: has ? { rounds: R, k: p.k || 0, d: p.d || 0, snip: p.snip || 0, entries: p.entries || 0, entryWins: p.entryWins || 0, setups: p.setups || 0, c11: p.c11 || 0, c12: p.c12 || 0,
-      util: p.util || 0, flashed: p.flashed || 0, flashes: p.flashes || 0, k2: p.k2 || 0, k3: p.k3 || 0, k4: p.k4 || 0, k5: p.k5 || 0 } : null };
+      util: p.util || 0, flashed: p.flashed || 0, flashes: p.flashes || 0, k2: p.k2 || 0, k3: p.k3 || 0, k4: p.k4 || 0, k5: p.k5 || 0,
+      fsucc: p.fsucc || 0, usucc: p.usucc || 0, ck: p.clutchK ?? null, lost: p.rw != null ? Math.max(0, R - p.rw) : null } : null };
 }
 
 // every game he played, oldest first: PUG rows (his own line is flagged isMe) and 1NT's ESEA maps (by nickname)
@@ -71,17 +72,21 @@ const sd = v => { if (v.length < 2) return null; const m = v.reduce((a, x) => a 
 
 // plus stats on a set of raw counts: the formulas of plus() in scripts/fetch_esea.mjs, on its baseline (keep the two equal)
 export function plusOf(qs, pb, role, roleBase) {
-  if (!pb?.B || !qs.length) return null;
-  const q = {}; for (const x of qs) for (const [k, v] of Object.entries(x)) q[k] = (q[k] || 0) + v;
+  if (!pb?.B || !pb?.S || !qs.length) return null;
+  const q = {}; for (const x of qs) for (const [k, v] of Object.entries(x)) if (v != null) q[k] = (q[k] || 0) + v;
   if (!q.rounds) return null;
-  const lgE = pb.entry ?? 0.5, lgC = pb.clutch ?? 0.3, lgD = pb.duel ?? 0.5;
+  const hasCk = qs.every(x => x.ck != null), lgE = pb.entry ?? 0.5, lgD = pb.duel ?? 0.5, lgL = pb.loss ?? 0.5, R = q.rounds;
   const el = Math.max(0, q.entries - q.entryWins), dk = Math.max(0, q.k - q.entryWins), dd = Math.max(0, q.d - el);
-  const f = { entryPct: (q.entryWins + 10 * lgE) / (q.entries + 10), entryVal: 0.2 * (q.entryWins - el) / q.rounds, duelPct: (dk + 20 * lgD) / (dk + dd + 20), kpr: q.k / q.rounds,
-    multi: (q.k2 + 2 * q.k3 + 3 * q.k4 + 4 * q.k5) / q.rounds, clutchPct: (q.c11 + q.c12 + 10 * lgC) / (q.setups + 10), clutchVal: (0.5 * q.c11 + 0.75 * q.c12) / q.rounds,
-    udr: q.util / q.rounds, fpf: q.flashes ? q.flashed / q.flashes : 0, fpr: q.flashes / q.rounds, snipKpr: q.snip / q.rounds, snipShare: q.k ? q.snip / q.k : 0, dpr: q.d / q.rounds };
-  const z = k => (pb.B[k] ? (f[k] - pb.B[k][0]) / (pb.B[k][1] || 1) : 0), P = x => Math.round(100 + 10 * x);
-  const p = { entryPlus: q.entries ? P(0.5 * z('entryPct') + 0.5 * z('entryVal')) : null, duelPlus: P(0.5 * z('duelPct') + 0.5 * z('kpr')), multiPlus: P(z('multi')),
-    clutchPlus: q.setups ? P(0.5 * z('clutchPct') + 0.5 * z('clutchVal')) : null, utilPlus: P(0.4 * z('udr') + 0.3 * z('fpf') + 0.3 * z('fpr')), awpPlus: P(0.6 * z('snipKpr') + 0.4 * z('snipShare')), survPlus: P(-z('dpr')) };
+  // the same forms as plus() in fetch_esea.mjs (held out on league maps, scripts/research/plus_nov30/test.mjs)
+  const f = { entryPct: (q.entryWins + 25 * lgE) / (q.entries + 25), entryVal: 0.2 * (q.entryWins - el) / R, entryWinsR: q.entryWins / R, duelPct: (dk + 80 * lgD) / (dk + dd + 80), kpr: q.k / R,
+    multi: (q.k2 + 2 * q.k3 + 3 * q.k4 + 4 * q.k5) / R, ckr: (q.ck || 0) / R, udr: q.util / R, flR: q.flashed / R, fsR: (q.fsucc || 0) / R, usR: (q.usucc || 0) / R,
+    snipKpr: q.snip / R, snipShare: q.k ? q.snip / q.k : 0, dpr: q.d / R, loss: qs.every(x => x.lost != null) ? q.lost / R : lgL };
+  const z = k => (pb.B[k] ? (f[k] - pb.B[k][0]) / (pb.B[k][1] || 1) : 0), shr = x => x * R / (R + 150);
+  const raw = { entryPlus: shr(0.5 * z('entryVal') + 0.25 * z('entryPct') + 0.25 * z('entryWinsR')), duelPlus: 0.5 * z('duelPct') + 0.5 * z('kpr'), multiPlus: shr(0.5 * z('multi') + 0.5 * z('kpr')),
+    clutchPlus: z('ckr'), utilPlus: shr(0.35 * z('udr') + 0.35 * z('flR') + 0.15 * z('fsR') + 0.15 * z('usR')), awpPlus: 0.6 * z('snipKpr') + 0.4 * z('snipShare'),
+    survPlus: shr(-((f.dpr - (pb.survB || 0) * (f.loss - lgL)) - pb.B.dpr[0]) / (pb.B.dpr[1] || 1)) };
+  const P = k => (pb.S[k] ? Math.round(100 + 10 * (raw[k] - pb.S[k][0]) / (pb.S[k][1] || 1)) : null);
+  const p = { entryPlus: q.entries ? P('entryPlus') : null, duelPlus: P('duelPlus'), multiPlus: P('multiPlus'), clutchPlus: hasCk ? P('clutchPlus') : null, utilPlus: P('utilPlus'), awpPlus: P('awpPlus'), survPlus: P('survPlus') };
   const grp = /AWP/.test(role || '') ? 'AWPer' : role || 'rifler', b = roleBase?.[grp];
   return { rounds: q.rounds, entry: p.entryPlus, duel: p.duelPlus, multi: p.multiPlus, clutch: p.clutchPlus, util: p.utilPlus, surv: p.survPlus,
     role: b && b.n >= 8 && p[b.key] != null ? Math.round(100 + 10 * (p[b.key] - b.mean) / (b.sd || 10)) : null };
@@ -148,7 +153,8 @@ function test() {
   const d = { asof: 'x', profile: { me: { id: 'me', nickname: 'LAURSEN_111', elo: 2500, level: 10 }, roster: [{ id: 'me', role: { role: 'entry' } }],
       pugs: { rows, trend: [{ t: at('2026-11-09T19:00:00Z'), elo: 2450, pr: 100 }, { t: at('2026-11-11T05:00:00Z'), elo: 2475, pr: 100 }, { t: at('2026-11-11T08:00:00Z'), elo: 2475, pr: 90 }] } },
     matches: [{ id: 'm1', best_of: 1, result: 'W', score: [13, 3], at: at('2026-11-12T01:00:00Z'), status: 'FINISHED', opp: { name: 'Opp' }, maps: [{ map: 'cache', win: true, rf: 13, ra: 3, players: [{ name: 'laursen_111', ...me({ isMe: undefined }) }] }] }],
-    plusBase: { entry: 0.5, clutch: 0.3, duel: 0.5, B: { entryPct: [0.5, 0.05], entryVal: [0, 0.01], duelPct: [0.5, 0.04], kpr: [0.7, 0.1], multi: [0.2, 0.05], clutchPct: [0.3, 0.05], clutchVal: [0.01, 0.01], udr: [4, 2], fpf: [0.5, 0.2], fpr: [0.4, 0.15], snipKpr: [0.05, 0.1], snipShare: [0.07, 0.15], dpr: [0.68, 0.06] } },
+    plusBase: { entry: 0.5, clutch: 0.3, duel: 0.5, B: { entryPct: [0.5, 0.05], entryVal: [0, 0.01], duelPct: [0.5, 0.04], kpr: [0.7, 0.1], multi: [0.2, 0.05], entryWinsR: [0.1, 0.03], ckr: [0.03, 0.015], udr: [4, 2], flR: [0.3, 0.15], fsR: [0.2, 0.1], usR: [0.2, 0.1], snipKpr: [0.05, 0.1], snipShare: [0.07, 0.15], dpr: [0.68, 0.06], loss: [0.5, 0.08] },
+      loss: 0.5, survB: 0.4, S: { entryPlus: [0, 0.6], duelPlus: [0, 0.9], multiPlus: [0, 0.6], clutchPlus: [0, 1], utilPlus: [0, 0.6], awpPlus: [0, 1], survPlus: [0, 0.6] } },
     roleBase: { entry: { n: 61, key: 'entryPlus', mean: 100, sd: 10 } } };
   const o = build(d), D = Object.fromEntries(o.days.map(x => [x.day, x]));
   assert(o.days[0].day === '2026-11-11' && o.days[1].day === '2026-11-10', 'newest day first');
@@ -181,6 +187,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const o = build(d);
     if (!o.days.length) { console.log('lz_daily: no games, file left as it is'); process.exit(0); }
     fs.writeFileSync(path.join(ROOT, 'data', 'lz_daily.json'), JSON.stringify(o) + '\n');
-    console.log(`lz_daily: ${o.days.length} days from ${o.games} games; plus stats ${o.days.some(x => x.plus) ? 'on' : 'off (no plusBase.B yet)'}`);
+    console.log(`lz_daily: ${o.days.length} days from ${o.games} games; plus stats ${o.days.some(x => x.plus) ? 'on' : 'off (no plusBase.S yet)'}`);
   }
 }

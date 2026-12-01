@@ -2621,6 +2621,38 @@
    "ar": "games",
    "how": "hand",
    "est": 1
+  },
+  {
+   "key": "plus_awp_variants",
+   "t": "CS2 AWP+: sniper kills a round alone, an 80 / 20 weight, the share alone, and a 150-round shrink against the board form",
+   "was": "Nov 30: on Main league maps (first half of a player's maps predicting sniper kills a round in his second, 968 players) the board form held r .858 and nothing beat it at t >= 2 (kills a round t 0.19; 80 / 20 t 0.68; share t -2.59; board, shrunk 150 rounds t -0.59). The other six plus stats changed form on the same test",
+   "gate": "held-out r on the target above the board form at t >= 2 on Main and on Advanced + Intermediate, split-half reliability no more than .02 lower",
+   "run_hint": "node scripts/research/plus_nov30/test.mjs",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "due": "2027-04-15",
+   "est": 1,
+   "trigger": "ESEA Season 60 in the archive"
+  },
+  {
+   "key": "esea_grade_official",
+   "t": "1NT win chance: the player grade (.20 weight) read from official maps only",
+   "was": "Nov 30: every number shown on 1NT and the caster hub moved to official maps (league, cups, qualifiers). The win model's player grade still reads each player's last 100 FACEIT maps, pugs included, because the official-only form has not been tested; most players have under 20 official maps in 90 days",
+   "gate": "held-out log loss on league matches no worse than the live grade (t <= 0), then it replaces it; better at t <= -2 ships outright",
+   "run_hint": "node scripts/fetch_esea.mjs (calibration block), with formARK on buckets.official",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "games",
+   "kind": "deferred",
+   "how": "hand",
+   "due": "2026-12-21",
+   "est": 1,
+   "trigger": "none: needs the box score cache in Actions"
   }
  ]
 }
