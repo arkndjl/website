@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-01T11:32:26Z",
+ "asof": "2026-12-01T11:48:27Z",
  "recenter": {
-  "2026-12-01": 1.03
+  "2026-12-01": 1.04
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-01T10:12:15Z",
-  "ageH": 1.3,
+  "ageH": 1.6,
   "stale": false
  },
  "picks": [
@@ -2055,22 +2055,6 @@
    "tm": 162.2
   },
   {
-   "id": "401912712",
-   "sport": "cbb",
-   "kick": "2026-12-02T00:30:00Z",
-   "home": "North Carolina",
-   "away": "Arkansas",
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -131.0,
-   "edge": 4.3,
-   "x": 4.0,
-   "why": "no edge at -131",
-   "m": 2.8,
-   "tm": 152.0
-  },
-  {
    "id": "401917555",
    "sport": "cbb",
    "kick": "2026-12-02T02:30:00Z",
@@ -2191,7 +2175,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.8,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -2367,21 +2351,37 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.6,
    "x": 4.0,
    "why": "edge under 4 (tier: power)",
    "m": -1.1,
    "tm": 147.7
+  },
+  {
+   "id": "401917553",
+   "sport": "cbb",
+   "kick": "2026-12-02T03:00:00Z",
+   "home": "Seattle U",
+   "away": "Norfolk State",
+   "mk": "spread",
+   "side": "home",
+   "line": 20.5,
+   "price": -121.0,
+   "edge": 2.1,
+   "x": 3.5,
+   "why": "edge under 3.5 (inj: with)",
+   "m": 22.6,
+   "tm": 138.2
   }
  ],
  "games": {
   "401906775": {
-   "mk": "total",
-   "side": "under",
-   "line": 152.5,
+   "mk": "spread",
+   "side": "home",
+   "line": 3.5,
    "price": -126.0,
-   "edge": 0.8,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "Florida",
@@ -2452,7 +2452,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.6,
    "ev": null,
    "units": 0.0,
@@ -2475,9 +2475,9 @@
   "401912712": {
    "mk": "spread",
    "side": "home",
-   "line": -1.5,
-   "price": -131.0,
-   "edge": 4.3,
+   "line": 1.5,
+   "price": 101.0,
+   "edge": 1.3,
    "ev": null,
    "units": 0.0,
    "home": "North Carolina",
@@ -2488,7 +2488,7 @@
    "mk": "spread",
    "side": "away",
    "line": 11.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.4,
    "ev": null,
    "units": 0.0,
@@ -2560,7 +2560,7 @@
    "mk": "spread",
    "side": "away",
    "line": 27.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 0.5,
    "ev": null,
    "units": 0.0,
@@ -2693,7 +2693,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.8,
    "ev": null,
    "units": 0.0,
@@ -3054,22 +3054,22 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 31718,
+  "snapshots": 31732,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 885,
-    "clvRet": 0.0115,
-    "clvT": 1.39,
-    "clv": 1.18,
-    "beat": 0.4,
-    "still": 0.26
+    "clvRet": 0.0129,
+    "clvT": 1.56,
+    "clv": 1.2,
+    "beat": 0.407,
+    "still": 0.253
    },
    {
     "when": "6-24h",
-    "clvN": 6554,
-    "clvRet": -0.0099,
-    "clvT": -5.06,
+    "clvN": 6558,
+    "clvRet": -0.0097,
+    "clvT": -4.95,
     "clv": 0.58,
     "beat": 0.385,
     "still": 0.383
@@ -22013,7 +22013,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-01T11:32:26Z",
+ "checked": "2026-12-01T11:48:27Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
