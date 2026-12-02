@@ -811,7 +811,9 @@ def main():
     # the season-end map (scripts/cbb_draftday.py end_map, Nov 3 2026): the preseason map left draft week's top 10 a
     # season 5.0 FV under what they became (-0.3 with it; MSE t -1.9, 3/5 folds; top-25 bias smaller 5/8 seasons); each
     # player's grade moves to it by his weight on this season
-    try: endm = json.load(open(os.path.join(D.ROOT, 'data', 'cbb_end_map.json')))
+    # both maps refit on the live arithmetic (scripts/cbb_live_cal.py, Dec 2 2026): the two above left each board's top
+    # 25 4.6 FV under what they became on Dec 1 (2010-16 boards, class held out; +0.2 with the refit)
+    try: endm = (F.live_cal() or {}).get('end') or json.load(open(os.path.join(D.ROOT, 'data', 'cbb_end_map.json')))
     except (OSError, ValueError): endm = None
     if endm and fit.get('emap'):
         ws = np.array([r['w'] for r in recs])

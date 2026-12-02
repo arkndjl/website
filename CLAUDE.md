@@ -402,6 +402,22 @@
   `horizon_nfl`, `horizon_nba`, `horizon_nhl`, `horizon_soccer`). Study `scripts/research/horizon_dec02/` (`prereg.md` first; the held
   seasons take their own level and same-day miss, so a stale miss cannot pass as distance). Season sims already draw rating change.
 
+## CBB live FV maps (Dec 2)
+
+- The live board's two score-to-grade maps are `data/cbb_live_cal.json` (`pre`, `end`), fit by hand by `scripts/cbb_live_cal.py` on
+  the same arithmetic the live board runs: `pre` on simulated preseason boards with the off-board branch, `end` on the blended
+  season-end score against the real June boards. `live_cal()` / `live_grade` in cbb_fit.py and cbb_live.py read it and fall back
+  to `emap.stage` and data/cbb_end_map.json without it. The maps before it were fit on arithmetic the board stopped using on
+  Nov 18 and ran 4 FV low in the top 25 on every date (Dec 1 boards 2010-16: 40.0 given, 44.6 became; top-300 squared error
+  -4.61 after the refit, t -5.76, 7 of 7 seasons; real dated boards 2022-26 within 2 of the season-end headline).
+- After any change to cbb_fit.py's models, the board stage, the minutes weights or cbb_live_backtest.py: run cbb_fit.py,
+  cbb_draftday.py, then `python3 scripts/cbb_live_cal.py` (needs cbb_careers_kit.py and the research rows of
+  `scripts/research/cbb_fvdist_dec02/build.py`). A live map is only ever fit on the code path the live board runs.
+- Tests and failures: `scripts/research/cbb_fvdist_dec02/` (`prereg.md` first). Failed: the end map by calendar, headline
+  stretches, June rank inputs, age against class in the odds, a recruit top-five term; the minutes term in the odds passed with
+  its size unfound (retests `cbb_map_weight_by_date`, `cbb_june_rank_inputs`, `cbb_odds_age_class`, `cbb_recruit_top5_gap`,
+  `cbb_odds_minutes_spread`, `cbb_pre_map_real_boards`, `live_cal_cross_sport`).
+
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
 - A failed or deferred test with a later retest goes into `data/retests.json` in the same PR (trigger, gate, `after` =
