@@ -84,7 +84,7 @@ html:has(.n1) .wintable__scroll{background:var(--win-well);border-color:var(--wi
     <span data-n1-at="{{ .at }}">{{ (time.In "America/New_York" (time (int (div .at 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span>
     <span class="n1-dim" data-n1-count="{{ .at }}"></span>
     {{- with $d.preview }}{{ if eq .id $d.next.id }}{{ with .p.win }}<span>1NT <b>{{ . }}%</b></span>{{ end }}{{ end }}{{ end }}
-    {{- else }}<span class="n1-tick__k">NEXT</span><span class="n1-dim">no match scheduled</span>{{ end }}
+    {{- else }}<span class="n1-tick__k">NEXT</span>{{ with partial "esea/pending.html" . }}<span><b>{{ .n }}</b> vs {{ range $i, $c := .cands }}{{ if $i }} <span class="n1-dim">or</span> {{ end }}<b>{{ partial "esea/tflag.html" $c.id }}{{ $c.name }}</b>{{ else }}{{ .opp }}{{ end }}</span>{{ with .at }}<span data-n1-at="{{ . }}">{{ (time.In "America/New_York" (time (int (div . 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span><span class="n1-dim" data-n1-count="{{ . }}"></span>{{ end }}{{ with .pWin }}<span>1NT <b>{{ partial "num.html" (slice "%.0f" (mul (float .) 100)) }}%</b></span>{{ end }}{{ else }}<span class="n1-dim">no match scheduled</span>{{ end }}{{ end }}
     <span class="n1-tick__links"><a href="https://www.faceit.com/en/teams/a6e9c61b-de50-47d4-9fc8-3f03a13c4d4a" rel="noopener">FACEIT ↗</a><a href="https://www.twitch.tv/laursen_111" rel="noopener">watch live ↗</a></span>
   </p>
 </header>

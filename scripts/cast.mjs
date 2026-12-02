@@ -35,9 +35,30 @@ function flag(d, id) {
   return { c: f[0], how: f[1], svg: m ? m[1] : null };
 }
 
+// 1NT's bracket slot while its other side is not decided (Dec 1): the slot, its time, the series that feeds it and each
+// side that can land there with its share (bracket.odds.po.cur.opps from scripts/esea_playoffs.mjs when it is on file,
+// else the feeder's own chance). The same reading as layouts/partials/esea/pending.html.
+export function pending(d, world) {
+  const br = d.bracket, tid = d.team?.id; if (!br || !tid || d.next) return null;
+  const all = (br.groups || []).flatMap(g => g.rounds.flatMap(r => r.m));
+  const mine = all.find(m => !m.w && !m.bye && [m.a?.id, m.b?.id].includes(tid)); if (!mine) return null;
+  const o = mine.a?.id === tid ? mine.b : mine.a; if (!o || o.id) return null;
+  const mm = /^(winner|loser) of (\S+)$/.exec(o.name || ''), f = mm ? all.find(m => m.n === mm[2]) : null, po = br.odds?.po || null;
+  const opps = Object.fromEntries((po?.cur?.opps || []).map(x => [x.id, x]));
+  const cands = [];
+  if (f && f.a?.id && f.b?.id) {
+    let pa = f.w ? (f.w === 1 ? 1 : 0) : f.p; if (pa != null && mm[1] === 'loser') pa = 1 - pa;
+    for (const [t, p] of [[f.a, pa], [f.b, pa == null ? null : 1 - pa]]) cands.push({ name: t.name, logo: logo(t.avatar), flag: flag(d, t.id), seed: t.seed ?? null,
+      world: (world?.teams || {})[t.id]?.w ?? null, p: opps[t.id]?.p ?? (p == null ? null : Math.round(p * 1000) / 1000), pw: opps[t.id]?.pw ?? null });
+  }
+  return { n: mine.n, g: mine.g, r: mine.r, at: mine.at || null, bo: mine.bo || 3, opp: o.name || null, how: mm ? mm[1] : null,
+    from: f ? { n: f.n, at: f.at || null } : null, pWin: po?.pWin ?? null, sure: po?.sure ?? null, top4: po?.ifWin?.top4 ?? null, cands,
+    us: { name: d.team?.name || '1NT', logo: '/img/1nt/1nt-logo.webp', flag: flag(d, tid), seed: d.standing?.rank ?? null, rec: d.standing ? `${d.standing.w}-${d.standing.l}` : null, world: world?.now?.vrs ?? null } };
+}
+
 export function build(d, world) {
   const pv = d.preview && d.next && d.preview.id === d.next.id ? d.preview : null;
-  if (!pv) return { asof: d.asof, season: d.season, match: null };
+  if (!pv) { const pend = pending(d, world); return { asof: d.asof, season: d.season, match: null, ...(pend ? { pending: pend } : {}) }; }
   const o = pv.opp, wt = (world?.teams || {})[o.id] || null;
     const rwaUs = Object.fromEntries((pv.rwa?.five || []).map(x => [x[0], x[1]]));
   const rwaTh = Object.fromEntries((pv.rwa?.theirFive || []).map(x => [x[0], x]));
@@ -99,7 +120,12 @@ export function build(d, world) {
 function test(c) {
   const bad = [];
   const need = (ok, msg) => { if (!ok) bad.push(msg); };
-  need(c.match && c.match.id, 'no match');
+  // between matches the file holds no match; in the playoffs it then holds the bracket slot 1NT waits in
+  if (!c.match && c.pending) {
+    need(c.pending.n && c.pending.us && Array.isArray(c.pending.cands), 'pending slot');
+    need(c.pending.cands.every(x => x.name && (x.p == null || (x.p >= 0 && x.p <= 1))), 'pending sides');
+    need(!/NaN|undefined/.test(JSON.stringify(c)), 'NaN or undefined in the payload');
+  }
   if (c.match) {
     need(c.players.filter(p => p.t === 'us').length === 5, 'our five is not five');
     need(c.players.filter(p => p.t === 'them').length >= 5, 'their five is short');
