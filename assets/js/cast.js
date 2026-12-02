@@ -185,7 +185,7 @@
     var cols = [['Player', 'n'], ['Team', 't'], ['Role', 'role'], ['FACEIT', 'elo', 0, 'FACEIT elo'],
       ['Role+', 'rp', 0, 'his own job against the players who do it: AWP+ among AWPers, Entry+ among entries, Util+ among supports, Clutch+ among lurkers, Duel+ among riflers; 100 = the average one'],
       ['ARK', 'ark', 2, 'ARK rating on official maps, 1.00 = league average'],
-      ['RWA', 'rwa', 1, 'round wins added a map, career league maps'], ['K/D', 'kd', 2, 'official maps'], ['ADR', 'adr', 1, 'official maps'], ['Maps', 'maps', 0, 'official maps in the last 90 days (league, cups, qualifiers; no pugs or scrims)'], ['FACEIT', 'elo', 0, 'FACEIT elo']];
+      ['RWA', 'rwa', 1, 'round wins added a map, career league maps'], ['K/D', 'kd', 2, 'official maps'], ['ADR', 'adr', 1, 'official maps'], ['Maps', 'maps', 0, 'official maps in the last 90 days (league, cups, qualifiers; no pugs or scrims)']];
     var h = cols.map(function (c, i) { return '<th data-k="' + i + '"' + (c[3] ? ' title="' + esc(c[3]) + '"' : '') + (i < 3 ? ' class="is-left"' : '') + '>' + c[0] + '</th>'; }).join('') +
       PLUS.map(function (n, i) { return '<th data-k="' + (cols.length + i) + '" title="' + esc(PLUS_T[i] + ' on official maps, 100 = league average') + '">' + n + '</th>'; }).join('');
     var b = d.players.map(function (p) {
