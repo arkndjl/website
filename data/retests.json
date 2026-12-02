@@ -3004,7 +3004,8 @@
    "est": 1,
    "trigger": "the 2027 draft adds a sixth season of dated No Ceilings boards (the simulated boards are drawn apart from the model's score, the real ones are not)",
    "gate": "headline on each dated board against the season-end headline by rank band (1-10, 11-25, 26-60), 2022-27: a band over by 2+ at t >= 2 clustered by season sends the pre map of scripts/cbb_live_cal.py to a fit on the real boards, which ships if the top-300 squared error holds (t <= 0) on the 2010-16 boards",
-   "run_hint": "scripts/research/cbb_fvdist_dec02/real_boards2.py"
+   "run_hint": "scripts/research/cbb_fvdist_dec02/real_boards2.py",
+   "pr": 1629
   },
   {
    "key": "cbb_june_rank_inputs",
@@ -3020,7 +3021,8 @@
    "est": 1,
    "trigger": "the 2027 draft (a sixth draft of dated boards; the gate is clustered by draft)",
    "gate": "log score a row with the draft left out, t >= 2 clustered by draft and better in 5 of 6 drafts, then the headline gate of scripts/research/cbb_fvdist_dec02/prereg.md",
-   "run_hint": "scripts/research/cbb_fvdist_dec02/test_b.py"
+   "run_hint": "scripts/research/cbb_fvdist_dec02/test_b.py",
+   "pr": 1629
   },
   {
    "key": "cbb_odds_minutes_spread",
@@ -3035,7 +3037,8 @@
    "due": "2026-12-16",
    "trigger": "a wider grid and one pooled term over the dates (spread x exp(g0 + g1 x minutes weight)), fit with the season held out",
    "gate": "ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
-   "run_hint": "scripts/research/cbb_fvdist_dec02/test_c.py"
+   "run_hint": "scripts/research/cbb_fvdist_dec02/test_c.py",
+   "pr": 1629
   },
   {
    "key": "cbb_odds_age_class",
@@ -3051,7 +3054,8 @@
    "est": 1,
    "trigger": "the 2016-17 boards reach six NBA seasons past the last class and join the scored boards",
    "gate": "same as cbb_odds_minutes_spread",
-   "run_hint": "scripts/research/cbb_fvdist_dec02/test_c.py"
+   "run_hint": "scripts/research/cbb_fvdist_dec02/test_c.py",
+   "pr": 1629
   },
   {
    "key": "cbb_recruit_top5_gap",
@@ -3067,7 +3071,8 @@
    "est": 1,
    "trigger": "the 2021 class has six NBA seasons and 2022 has five",
    "gate": "mean residual of the top five on the forward classes alone t >= 2, then the term in the value part with the class-held-out squared error not worse (scripts/research/cbb_fvdist_dec02/prereg.md, D1)",
-   "run_hint": "scripts/research/cbb_fvdist_dec02/test_d.py"
+   "run_hint": "scripts/research/cbb_fvdist_dec02/test_d.py",
+   "pr": 1629
   },
   {
    "key": "cbb_map_weight_by_date",
@@ -3083,7 +3088,8 @@
    "est": 1,
    "trigger": "the next refit of the two live maps (scripts/cbb_live_cal.py) after the 2027 draft",
    "gate": "top-300 squared error by date on the 2010-16 boards against the refit maps, t <= -2, 5 of 7 seasons, top 25 not worse",
-   "run_hint": "scripts/research/cbb_fvdist_dec02/test_a.py"
+   "run_hint": "scripts/research/cbb_fvdist_dec02/test_a.py",
+   "pr": 1629
   },
   {
    "key": "live_cal_cross_sport",
@@ -3100,7 +3106,8 @@
    "was": "not run (CBB's two maps had been fit on arithmetic the live board no longer used and ran 4 FV low in the top 25)",
    "due": "2026-12-16",
    "trigger": "for each board that turns a score into a grade through a fitted map (CFB live FV, hockey prospects, soccer prospects, tennis), rebuild the headline with the code path the live board runs on held-out seasons and read headline given against became in the top 10, 25 and 100",
-   "gate": "a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out"
+   "gate": "a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
+   "pr": 1629
   }
  ]
 }
