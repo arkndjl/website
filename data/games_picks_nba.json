@@ -1,9 +1,9 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-02T09:29:34Z",
+ "asof": "2026-12-02T09:34:59Z",
  "recenter": {
-  "2026-12-02": 1.27
+  "2026-12-02": 1.26
  },
  "monitor": {
   "clocks": {
@@ -328,7 +328,7 @@
  },
  "model": {
   "asof": "2026-12-02T09:13:20Z",
-  "ageH": 0.3,
+  "ageH": 0.4,
   "stale": false
  },
  "picks": [],
@@ -400,6 +400,22 @@
    "tm": 220.3
   },
   {
+   "id": "401910085",
+   "sport": "nba",
+   "kick": "2026-12-03T01:00:00Z",
+   "home": "ATL",
+   "away": "IND",
+   "mk": "total",
+   "side": "under",
+   "line": 229.5,
+   "price": -113.0,
+   "edge": 3.0,
+   "x": 6.5,
+   "why": "edge under 6.5 (total: mid)",
+   "m": 7.1,
+   "tm": 226.5
+  },
+  {
    "id": "401910082",
    "sport": "nba",
    "kick": "2026-12-03T01:00:00Z",
@@ -446,22 +462,6 @@
    "why": "edge under 4 (line: <4)",
    "m": 0.2,
    "tm": 217.3
-  },
-  {
-   "id": "401910085",
-   "sport": "nba",
-   "kick": "2026-12-03T01:00:00Z",
-   "home": "ATL",
-   "away": "IND",
-   "mk": "total",
-   "side": "under",
-   "line": 228.5,
-   "price": -113.0,
-   "edge": 2.0,
-   "x": 6.5,
-   "why": "edge under 6.5 (total: mid)",
-   "m": 7.1,
-   "tm": 226.5
   },
   {
    "id": "401910076",
@@ -600,9 +600,9 @@
   "401910085": {
    "mk": "total",
    "side": "under",
-   "line": 228.5,
+   "line": 229.5,
    "price": -113.0,
-   "edge": 2.0,
+   "edge": 3.0,
    "ev": null,
    "units": 0.0,
    "home": "ATL",
@@ -698,7 +698,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 6681,
+  "snapshots": 6683,
   "buckets": [
    {
     "when": "24h+",
@@ -7373,7 +7373,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-02T09:29:34Z",
+ "checked": "2026-12-02T09:34:59Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
