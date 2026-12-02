@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-02T21:50:53Z",
+ "asof": "2026-12-02T21:54:04Z",
  "recenter": {
   "2026-12-02": 0.92,
-  "2026-12-03": 1.18
+  "2026-12-03": 1.19
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-02T21:43:17Z",
-  "ageH": 0.1,
+  "ageH": 0.2,
   "stale": false
  },
  "picks": [
@@ -2162,7 +2162,7 @@
    "mk": "total",
    "side": "over",
    "line": 154.5,
-   "price": -110,
+   "price": -110.0,
    "edge": 3.0,
    "x": 2.0,
    "why": "no edge at -110",
@@ -2226,10 +2226,10 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 4.1,
    "x": 3.5,
-   "why": "no edge at -112",
+   "why": "no edge at -107",
    "m": 17.6,
    "tm": 155.7
   },
@@ -2248,6 +2248,22 @@
    "why": "no edge at -131",
    "m": 39.5,
    "tm": 141.0
+  },
+  {
+   "id": "401920955",
+   "sport": "cbb",
+   "kick": "2026-12-04T01:00:00Z",
+   "home": "Southern Illinois",
+   "away": "Washington State",
+   "mk": "total",
+   "side": "over",
+   "line": 144.5,
+   "price": -217.0,
+   "edge": 7.9,
+   "x": 7.0,
+   "why": "no edge at -217",
+   "m": 2.3,
+   "tm": 152.4
   },
   {
    "id": "401926146",
@@ -2306,10 +2322,10 @@
    "mk": "total",
    "side": "under",
    "line": 153.5,
-   "price": -110,
+   "price": -105.0,
    "edge": 2.1,
    "x": 2.0,
-   "why": "no edge at -110",
+   "why": "no edge at -105",
    "m": 5.0,
    "tm": 151.4
   },
@@ -2410,6 +2426,22 @@
    "tm": 153.5
   },
   {
+   "id": "401917374",
+   "sport": "cbb",
+   "kick": "2026-12-04T03:00:00Z",
+   "home": "Cal State Fullerton",
+   "away": "Sacramento State",
+   "mk": "total",
+   "side": "under",
+   "line": 170.5,
+   "price": -208.0,
+   "edge": 5.0,
+   "x": 5.5,
+   "why": "edge under 5.5 (game: conference)",
+   "m": 6.9,
+   "tm": 165.5
+  },
+  {
    "id": "401921647",
    "sport": "cbb",
    "kick": "2026-12-03T00:15:00Z",
@@ -2456,38 +2488,6 @@
    "why": "edge under 4.5 (line: 9-15)",
    "m": 16.3,
    "tm": 159.0
-  },
-  {
-   "id": "401917955",
-   "sport": "cbb",
-   "kick": "2026-12-03T02:00:00Z",
-   "home": "Wyoming",
-   "away": "Austin Peay",
-   "mk": "spread",
-   "side": "home",
-   "line": 14.5,
-   "price": -103.0,
-   "edge": 3.6,
-   "x": 4.5,
-   "why": "edge under 4.5 (line: 9-15)",
-   "m": 18.1,
-   "tm": 145.2
-  },
-  {
-   "id": "401919008",
-   "sport": "cbb",
-   "kick": "2026-12-03T01:30:00Z",
-   "home": "Southern Miss",
-   "away": "Tulane",
-   "mk": "spread",
-   "side": "home",
-   "line": 1.5,
-   "price": -121.0,
-   "edge": 2.8,
-   "x": 3.5,
-   "why": "edge under 3.5 (inj: with)",
-   "m": 4.3,
-   "tm": 147.6
   }
  ],
  "games": {
@@ -2519,7 +2519,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 4.1,
    "ev": null,
    "units": 0.0,
@@ -3096,7 +3096,7 @@
    "mk": "spread",
    "side": "away",
    "line": 2.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -3228,7 +3228,7 @@
    "mk": "total",
    "side": "over",
    "line": 146.5,
-   "price": -154.0,
+   "price": -148.0,
    "edge": 2.8,
    "ev": null,
    "units": 0.0,
@@ -3249,11 +3249,11 @@
    "state": "under"
   },
   "401920955": {
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -137.0,
-   "edge": 3.8,
+   "mk": "total",
+   "side": "over",
+   "line": 144.5,
+   "price": -217.0,
+   "edge": 7.9,
    "ev": null,
    "units": 0.0,
    "home": "Southern Illinois",
@@ -3263,9 +3263,9 @@
   "401917378": {
    "mk": "total",
    "side": "over",
-   "line": 147.5,
-   "price": -110,
-   "edge": 2.9,
+   "line": 146.5,
+   "price": -115.0,
+   "edge": 3.9,
    "ev": null,
    "units": 0.0,
    "home": "Cal State Bakersfield",
@@ -3276,7 +3276,7 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -110,
+   "price": -110.0,
    "edge": 0.6,
    "ev": null,
    "units": 0.0,
@@ -3312,7 +3312,7 @@
    "mk": "total",
    "side": "over",
    "line": 154.5,
-   "price": -110,
+   "price": -110.0,
    "edge": 3.0,
    "ev": null,
    "units": 0.0,
@@ -3324,7 +3324,7 @@
    "mk": "total",
    "side": "under",
    "line": 145.5,
-   "price": -110,
+   "price": -110.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -3336,7 +3336,7 @@
    "mk": "spread",
    "side": "away",
    "line": 5.5,
-   "price": -110,
+   "price": -117.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -3348,7 +3348,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -110,
+   "price": -133.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
@@ -3369,11 +3369,11 @@
    "state": "under"
   },
   "401917374": {
-   "mk": "spread",
-   "side": "home",
-   "line": 6.5,
-   "price": -137.0,
-   "edge": 0.4,
+   "mk": "total",
+   "side": "under",
+   "line": 170.5,
+   "price": -208.0,
+   "edge": 5.0,
    "ev": null,
    "units": 0.0,
    "home": "Cal State Fullerton",
@@ -3384,7 +3384,7 @@
    "mk": "total",
    "side": "under",
    "line": 141.5,
-   "price": -110,
+   "price": -116.0,
    "edge": 2.6,
    "ev": null,
    "units": 0.0,
@@ -3396,7 +3396,7 @@
    "mk": "total",
    "side": "under",
    "line": 153.5,
-   "price": -110,
+   "price": -105.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -3408,7 +3408,7 @@
    "mk": "total",
    "side": "under",
    "line": 147.5,
-   "price": -110,
+   "price": -110.0,
    "edge": 0.9,
    "ev": null,
    "units": 0.0,
@@ -3493,16 +3493,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 32807,
+  "snapshots": 32824,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 887,
-    "clvRet": 0.0122,
-    "clvT": 1.48,
+    "clvN": 889,
+    "clvRet": 0.012,
+    "clvT": 1.46,
     "clv": 1.18,
-    "beat": 0.424,
-    "still": 0.216
+    "beat": 0.423,
+    "still": 0.218
    },
    {
     "when": "6-24h",
@@ -3515,9 +3515,9 @@
    },
    {
     "when": "1-6h",
-    "clvN": 2640,
+    "clvN": 2644,
     "clvRet": -0.0423,
-    "clvT": -37.45,
+    "clvT": -37.51,
     "clv": 0.05,
     "beat": 0.156,
     "still": 0.708
@@ -22636,7 +22636,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-02T21:50:53Z",
+ "checked": "2026-12-02T21:54:04Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
