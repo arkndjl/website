@@ -3122,7 +3122,8 @@
    "due": "2026-12-16",
    "trigger": "refit the newcomer and returner models with the 2016-17 to 2019-20 boards in the training rows on the six-season outcome (cbb_fit.py TRAIN), drivers free to change by position",
    "gate": "class-held-out squared error on the 2017-20 boards' top 100 against the shipped fit t <= -2 and 3 of 4 seasons, the 2010-16 boards not worse, and on the 2021-26 boards that June's first-round AUC and the rank correlation with the pick both not worse; a pass reruns cbb_draftday.py, cbb_live_cal.py and cbb_past_end.py",
-   "run_hint": "scripts/research/cbb_fvdist_dec02/pos_class.py"
+   "run_hint": "scripts/research/cbb_fvdist_dec02/pos_class.py",
+   "pr": 1630
   }
  ]
 }
