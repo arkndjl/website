@@ -1,12 +1,12 @@
 {
- "asof": "2026-12-02T21:52:31.629Z",
+ "asof": "2026-12-02T21:56:02.900Z",
  "status": {
-  "x": false,
+  "x": true,
   "youtube": true
  },
  "goals": {
   "x": {
-   "rate": 101.5,
+   "rate": 101.4,
    "prior": 88.5,
    "tracked": 14.2,
    "d30": {
@@ -17,7 +17,7 @@
     "p0": 51,
     "p": 100,
     "f": 0.693,
-    "m": 0.473
+    "m": 0.474
    },
    "d90": {
     "goal": 2684,
@@ -43,7 +43,7 @@
    "opened": "2024-08-20"
   },
   "youtube": {
-   "rate": 6.7,
+   "rate": 7.3,
    "prior": 0.8,
    "tracked": 14.2,
    "d30": {
@@ -52,9 +52,9 @@
     "set": 1795801975666,
     "due": 1798393975666,
     "p0": 51,
-    "p": 73,
-    "f": 0.333,
-    "m": 0.171
+    "p": 89,
+    "f": 0.5,
+    "m": 0.172
    },
    "d90": {
     "goal": 35,
@@ -62,19 +62,19 @@
     "set": 1795745881086,
     "due": 1803521881086,
     "p0": 51,
-    "p": 94,
-    "f": 0.308,
-    "m": 0.064
+    "p": 98,
+    "f": 0.385,
+    "m": 0.065
    },
    "next": {
     "goal": 50,
-    "eta": "2027-03-23",
-    "p90": 29,
+    "eta": "2027-03-08",
+    "p90": 43,
     "from": 25,
     "base": 25,
     "set": 1795866350123,
     "eta0": "2027-03-24",
-    "f": 0.04,
+    "f": 0.08,
     "m": 0.038
    },
    "opened": "2025-02-21"
@@ -1123,6 +1123,12 @@
    "x": 2481,
    "youtube": 26,
    "xn": 14878
+  },
+  {
+   "t": 1796248562900,
+   "x": 2481,
+   "youtube": 27,
+   "xn": 14878
   }
  ],
  "xp": {
@@ -1130,7 +1136,7 @@
    "text": "yeah",
    "pub": 1796238952000,
    "kind": "photo",
-   "likes": 16,
+   "likes": 17,
    "reposts": 0,
    "replies": 1,
    "quotes": 0,
@@ -1139,12 +1145,20 @@
     [
      1796246422120,
      546
+    ],
+    [
+     1796248562900,
+     599
     ]
    ],
    "l": [
     [
      1796246422120,
      16
+    ],
+    [
+     1796248562900,
+     17
     ]
    ],
    "r": [
@@ -1267,6 +1281,10 @@
     [
      1796246422120,
      907
+    ],
+    [
+     1796248562900,
+     911
     ]
    ],
    "l": [
@@ -1343,6 +1361,10 @@
     [
      1796246422120,
      839
+    ],
+    [
+     1796248562900,
+     841
     ]
    ],
    "l": [
@@ -1366,7 +1388,7 @@
    "text": "NFL Top 32 QBs through Week 12 (12/1/26) by my SV (Season Value) model -Brock Purdy back to first at +15.8 points a game, .3 ahead of Joe Bu",
    "pub": 1796164061000,
    "kind": "photo",
-   "likes": 3,
+   "likes": 4,
    "reposts": 0,
    "replies": 0,
    "quotes": 0,
@@ -1423,12 +1445,20 @@
     [
      1796246422120,
      751
+    ],
+    [
+     1796248562900,
+     759
     ]
    ],
    "l": [
     [
      1796188590205,
      3
+    ],
+    [
+     1796248562900,
+     4
     ]
    ],
    "r": [
@@ -1495,6 +1525,10 @@
     [
      1796246422120,
      1423
+    ],
+    [
+     1796248562900,
+     1426
     ]
    ],
    "l": [
@@ -1571,6 +1605,10 @@
     [
      1796246422120,
      496
+    ],
+    [
+     1796248562900,
+     498
     ]
    ],
    "l": [
@@ -3331,6 +3369,10 @@
     [
      1796195903497,
      1183
+    ],
+    [
+     1796248562900,
+     1184
     ]
    ],
    "l": [
@@ -14999,7 +15041,7 @@
  },
  "plan": {
   "src": {
-   "x": null,
+   "x": "fxtwitter",
    "yt": "rss"
   },
   "ideas": [
@@ -15030,12 +15072,12 @@
    {
     "k": "X follows / 1k views",
     "v": "0.05",
-    "d": "89,059 views / day on tracked posts",
+    "d": "81,693 views / day on tracked posts",
     "n": 157
    },
    {
     "k": "X 2,500",
-    "v": "393,356 views",
+    "v": "361,451 views",
     "d": "0.05 follows / 1k views",
     "n": 157
    },
@@ -15047,14 +15089,14 @@
    },
    {
     "k": "YouTube 50",
-    "v": "93,272 views",
-    "d": "0.26 subs / 1k views",
+    "v": "80,587 views",
+    "d": "0.29 subs / 1k views",
     "n": 10
    },
    {
     "k": "X L10 trend",
     "v": "-88%",
-    "d": "810 vs 6,636 avg, prior 10",
+    "d": "817 vs 6,636 avg, prior 10",
     "n": 20
    },
    {
@@ -15066,14 +15108,14 @@
    },
    {
     "k": "X pace",
-    "v": "+40.5/mo vs lifetime",
-    "d": "129/mo tracked · 88.5/mo lifetime",
+    "v": "+40.2/mo vs lifetime",
+    "d": "128.7/mo tracked · 88.5/mo lifetime",
     "n": 14
    },
    {
     "k": "YouTube pace",
-    "v": "+18.4/mo vs lifetime",
-    "d": "19.2/mo tracked · 0.8/mo lifetime",
+    "v": "+20.2/mo vs lifetime",
+    "d": "21/mo tracked · 0.8/mo lifetime",
     "n": 14
    },
    {
@@ -15098,7 +15140,7 @@
    "perDay": 7.6,
    "last30": 115,
    "gap": 0.1,
-   "vpd": 89058.9,
+   "vpd": 81692.5,
    "fpk": 0.05,
    "base": 990,
    "kinds": {
@@ -15593,7 +15635,7 @@
      "text": "XPM (and O/D-XPM) are mathematically the most descriptive analytics in basketball in terms of correlation to impact, winning, team success, ",
      "pub": 1795978572000,
      "kind": "reply",
-     "views": 1183,
+     "views": 1184,
      "likes": 2,
      "reposts": 0,
      "replies": 2,
@@ -15749,7 +15791,7 @@
      "text": "NFL Team ARKRANKING through Week 12 (12/1/26) by my model -Bills first at +10.5 points over an average team, 3.4 clear of the Vikings -Vikin",
      "pub": 1796162861000,
      "kind": "photo",
-     "views": 496,
+     "views": 498,
      "likes": 5,
      "reposts": 0,
      "replies": 1,
@@ -15761,48 +15803,48 @@
      "text": "NFL Top 50 Rookies through Week 12 (12/1/26) by my SV (Season Value) model -Fernando Mendoza first at +3.9 points a game over replacement -C",
      "pub": 1796163989000,
      "kind": "photo",
-     "views": 1423,
+     "views": 1426,
      "likes": 3,
      "reposts": 0,
      "replies": 0,
      "er": 0.2,
-     "r5": 777
+     "r5": 778
     },
     {
      "id": "2127892420314517741",
      "text": "NFL Top 32 QBs through Week 12 (12/1/26) by my SV (Season Value) model -Brock Purdy back to first at +15.8 points a game, .3 ahead of Joe Bu",
      "pub": 1796164061000,
      "kind": "photo",
-     "views": 751,
-     "likes": 3,
+     "views": 759,
+     "likes": 4,
      "reposts": 0,
      "replies": 0,
-     "er": 0.4,
-     "r5": 809
+     "er": 0.5,
+     "r5": 812
     },
     {
      "id": "2127898356298944753",
      "text": "NFL Award Leaders via my predictive model through Week 13 (12/1/26) MVP: Joe Burrow OPOY: Jahmyr Gibbs DPOY: Fred Warner OROY: Emmett Johnso",
      "pub": 1796165477000,
      "kind": "photo",
-     "views": 839,
+     "views": 841,
      "likes": 4,
      "reposts": 0,
      "replies": 1,
      "er": 0.7,
-     "r5": 850
+     "r5": 853
     },
     {
      "id": "2127906260536209409",
      "text": "PROCESS #1: ARKLOG, November Updates (@eephus_io , @YTSTPod , 1NT), & CATALOGUE New article on my site from my monthly PROCESS series where ",
      "pub": 1796167361000,
      "kind": "photo",
-     "views": 907,
+     "views": 911,
      "likes": 8,
      "reposts": 1,
      "replies": 1,
      "er": 1.5,
-     "r5": 883
+     "r5": 887
     },
     {
      "id": "2127907427832193332",
@@ -15821,12 +15863,12 @@
      "text": "yeah",
      "pub": 1796238952000,
      "kind": "photo",
-     "views": 546,
-     "likes": 16,
+     "views": 599,
+     "likes": 17,
      "reposts": 0,
      "replies": 1,
-     "er": 3.1,
-     "r5": 893
+     "er": 3,
+     "r5": 907
     }
    ]
   },
@@ -15845,7 +15887,7 @@
    "last30": 1,
    "gap": 6,
    "vpd": 2466.6,
-   "subsPerK": 0.26,
+   "subsPerK": 0.29,
    "likeRate": 0.76,
    "grid": [
     [
@@ -16243,9 +16285,9 @@
    "x": 10,
    "xp": {
     "n": 10,
-    "sum": 8099,
-    "avg": 810,
-    "med": 745.5
+    "sum": 8171,
+    "avg": 817,
+    "med": 749.5
    },
    "yt": {
     "n": 10,
@@ -17745,6 +17787,11 @@
     1796248351629,
     27485,
     8099
+   ],
+   [
+    1796248562900,
+    27485,
+    8171
    ]
   ]
  }
