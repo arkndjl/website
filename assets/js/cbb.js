@@ -49,10 +49,10 @@
   function medals(r) { return r.bdg && r.bdg.length ? '<span class="cfb__medals" title="' + esc(r.bdg.map(function (b) { return badgeLine(b, r); }).join('\n') + '\npredictive of NBA value beyond FV; not in FV') + '">' + r.bdg.slice(0, 4).map(function (b) { return '<i class="cfb__medal cfb__medal--' + b[1] + '"></i>'; }).join('') + '</span>' : ''; }
   function badgeChips(r) { return r.bdg && r.bdg.length ? '<p class="cfb__badges">' + r.bdg.map(function (b) { return '<span class="cfb__bdg cfb__bdg--' + b[1] + '" title="' + esc(badgeLine(b, r)) + '">' + TIER[b[1]] + ' ' + esc(b[0]) + '</span>'; }).join('') + '</p>' : ''; }
   function outcome(r) {
-    if (r.outcome == null && !r.draft) return '<span class="cfb__dim" title="career not finished: no NBA role to score yet">open</span>';
+    if (r.outcome == null && !r.draft) return '<span class="cfb__dim" title="career not finished: no NBA role to score yet">' + (r.intl && r.june ? 'June board #' + r.june : 'open') + '</span>';
     var pick = r.draft ? ' · #' + r.pick + " '" + String(r.draft).slice(2) : '';
     var xp = r.nbaRole && /^peak XPM ([+-][\d.]+)/.exec(r.nbaRole);
-    return '<span title="' + esc((r.nbaRole || 'not yet scored') + (r.draft ? ', pick ' + r.pick + ' in ' + r.draft : ', undrafted')) + '">' +
+    return '<span title="' + esc((r.nbaRole || 'not yet scored') + (r.draft ? ', pick ' + r.pick + ' in ' + r.draft : r.intl ? (r.june ? ', June board #' + r.june : '') : ', undrafted')) + '">' +
       (r.outcome != null ? '<span class="fv-chip" data-fv="' + tierOf(r.outcome) + '">' + r.outcome + '</span> ' : '') + '<span class="cfb__dim">' +
       (r.outcome == null ? 'in NBA' : xp ? 'XPM ' + xp[1] : r.outcome > 20 ? 'NBA' : 'non-NBA') + pick + '</span></span>';
   }
@@ -221,9 +221,9 @@
   }
   function pastDetail(r, cols) {
     return '<tr class="cfb__detail"><td colspan="' + cols + '"><div class="cfb__dwrap"><p class="cfb__dhead"><b>' + esc(r.name) + '</b> · ' + esc(r.team) + ' · ' + esc(r.cls) +
-      ' · graded FV ' + r.fv + (r.preRk ? ' at the end of the ' : ' before the ') + (r.season - 1) + '-' + String(r.season).slice(2) + ' season' + (r.preRk ? ' (preseason FV ' + r.preFv + ', #' + r.preRk + ')' : '') + ' · NBA ' + pct(r.nbaP) + '</p><p class="cfb__role">outcome: ' +
-      (r.outcome != null ? 'FV ' + r.outcome + ', ' + esc(r.nbaRole) : 'not yet scored') + (r.draft ? ' · drafted ' + r.draft + ', pick ' + r.pick : ' · undrafted') +
-      '.</p><p class="cfb__dim">' + (r.season <= 2016 ? 'graded out of fold: the model that graded this board never saw his class.' : 'graded forward: fit on 2009-16 boards only.') + '</p></div></td></tr>';
+      ' · graded FV ' + r.fv + (r.intl ? ' on draft day after the ' : r.preRk ? ' at the end of the ' : ' before the ') + (r.season - 1) + '-' + String(r.season).slice(2) + ' season' + (r.preRk ? ' (preseason FV ' + r.preFv + ', #' + r.preRk + ')' : '') + (r.nbaP == null ? '' : ' · NBA ' + pct(r.nbaP)) + '</p><p class="cfb__role">outcome: ' +
+      (r.outcome != null ? 'FV ' + r.outcome + ', ' + esc(r.nbaRole) : 'not yet scored') + (r.draft ? ' · drafted ' + r.draft + ', pick ' + r.pick : r.intl ? (r.june ? ' · June board #' + r.june : '') : ' · undrafted') +
+      '.</p><p class="cfb__dim">' + (r.intl ? 'international: the draft-day grade of the international model.' : r.season <= 2016 ? 'graded out of fold: the model that graded this board never saw his class.' : 'graded forward: fit on 2009-16 boards only.') + '</p></div></td></tr>';
   }
 
   var KEY = {
@@ -331,7 +331,7 @@
         recs = past ? all.filter(function (r) { return r.season === +yr; }) : all.slice();
         w.querySelectorAll('[data-cbb-wk]').forEach(function (t) { t.hidden = past || !WKFROM; });
         byI = {}; recs.forEach(function (r) { byI[r.i] = r; });
-        if (asof) { asof.textContent = past ? (recs[0] && recs[0].preRk ? 'end of season ' : 'preseason ') + (yr - 1) + '-' + String(yr).slice(2) + ', top ' + recs.length + ' · ' + (yr <= 2016 ? 'out of fold' : 'forward test') : asof0.replace(/ stale$/, ''); if (window.__arkFreshSet) window.__arkFreshSet(asof, asof.getAttribute('data-asof'), 'cbb', !past); }
+        if (asof) { asof.textContent = past ? (recs.some(function (r) { return r.preRk; }) ? 'end of season ' : 'preseason ') + (yr - 1) + '-' + String(yr).slice(2) + ', top ' + recs.length + ' · ' + (yr <= 2016 ? 'out of fold' : 'forward test') : asof0.replace(/ stale$/, ''); if (window.__arkFreshSet) window.__arkFreshSet(asof, asof.getAttribute('data-asof'), 'cbb', !past); }
         loading.hidden = true; resort(); openWanted();
       });
     }

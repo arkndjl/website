@@ -7,7 +7,8 @@ games of that season), which put returning centers over the freshmen who went at
 season's last board instead, on the live board's own arithmetic at draft week: the blended score (preseason and the
 whole season by minutes), the board stage on that June's draft boards, the two live maps (data/cbb_live_cal.json)
 and the mean of the outcome odds. 2009-10 to 2015-16 hold out the player's college class; later seasons are forward
-(the models were fit on 2009-16 boards). Each row keeps its preseason grade and rank (`preFv`, `preRk`).
+(the models were fit on 2009-16 boards). Each row keeps its preseason grade and rank (`preFv`, `preRk`). The
+internationals of each draft class are ranked in at their draft-day grade (`intl`, `june` = June board rank).
 
 On what players became, top 100 of either board (scripts/research/cbb_fvdist_dec02/past_end.py):
   2010-16, class held out      squared error -77.8 against the preseason board (t -12.19, 7 of 7 seasons);
@@ -67,10 +68,23 @@ def main():
                          ((('peak XPM %+.1f, ' % (round(nb['peakXpm'], 1) + 0.0)) if y > 20 and nb.get('peakXpm') is not None else '') + (nb.get('role') or '')) if scored else None,
                          draft, pick, 1 if new else 0, pos, s.get('role'), round(float(g[i]), 2),
                          fv_scale.fv_of('cbb', float(hp[i])), prk[int(i)]])
-    json.dump({'cols': ['season', 'rk', 'name', 'team', 'conf', 'cls', 'ht', 'fv', 'plus', 'fvx', 'nbaP', 'outcome', 'role', 'draft', 'pick', 'new', 'pos', 'role0', 'fvg', 'preFv', 'preRk'],
+    # internationals of each draft class at their draft-day grade (cbb_draftday.intl_rows: the international model's
+    # line on what its out-of-fold scores became, the same mean-outcome scale), ranked in with the college players
+    import cbb_draftday as DD
+    for r in DD.intl_rows():
+        if not 2010 <= r['season'] <= 2026: continue
+        rows.append([r['season'], 0, r['name'], r['team'], 'Intl', 'Intl', None, fv_scale.fv_of('cbb', r['fvx']), False, r['fvx'], None, r['out'], r['role'],
+                     None, None, 0, r['pos'] if r['pos'] in ('G', 'F', 'C') else {'PG': 'G', 'SG': 'G', 'SF': 'F', 'PF': 'F'}.get(r['pos'], r['pos'] or 'F'), None, r['fvx'], None, None, 1, r['june']])
+    for r in rows:
+        if len(r) < 23: r.extend([0, None])
+    rows.sort(key=lambda r: (r[0], -r[9]))
+    k = {}
+    for r in rows: k[r[0]] = k.get(r[0], 0) + 1; r[1] = k[r[0]]
+    json.dump({'cols': ['season', 'rk', 'name', 'team', 'conf', 'cls', 'ht', 'fv', 'plus', 'fvx', 'nbaP', 'outcome', 'role', 'draft', 'pick', 'new', 'pos', 'role0', 'fvg', 'preFv', 'preRk', 'intl', 'june'],
                'when': 'end', 'rows': rows}, open(OUT, 'w'), separators=(',', ':'))
     print('wrote', os.path.normpath(OUT), len(rows), 'rows')
-    for r in [r for r in rows if r[0] == 2026][:12]: print('  ', r[1], r[2], r[7], r[9], 'pre', r[19], '#%d' % r[20])
+    for y in (2023, 2018, 2015):
+        print(y, [(r[2], r[7]) for r in rows if r[0] == y][:8])
 
 
 if __name__ == '__main__':
