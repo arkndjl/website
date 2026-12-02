@@ -38,7 +38,15 @@
       {{- if .games }}
       {{- partial "inline/tick-nt.html" . }}
       {{- else }}
+      {{- /* between playoff series: the bracket slot 1NT waits in (layouts/partials/esea/pending.html) */ -}}
+      {{- with partial "esea/pending.html" . }}
+      <a class="tick__g tick__g--nt" href="/1nt/">
+        <span class="tick__l1"><span class="tick__ha">vs</span><span class="tick__opp">{{ range $i, $c := .cands }}{{ if $i }} or {{ end }}{{ $c.name }}{{ else }}{{ .opp }}{{ end }}</span></span>
+        <span class="tick__l2"><span class="tick__when">{{ with .at }}{{ (time.In "America/New_York" (time (int (div . 1000)))).Format "Mon Jan 2 3:04 PM" }} ET{{ end }}</span><span class="tick__note tick__bo">{{ .n }} · bo3</span>{{ with .pWin }}<span class="tick__p">win {{ partial "num.html" (slice "%.0f" (mul (float .) 100)) }}%</span>{{ end }}</span>
+      </a>
+      {{- else }}
       <span class="tick__g tick__g--off"><span class="tick__l2"><span class="tick__when">no match scheduled</span></span></span>
+      {{- end }}
       {{- end }}
       {{- end }}
       <span class="tick__tag tick__tag--next">next</span>

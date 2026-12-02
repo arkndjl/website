@@ -1,12 +1,12 @@
 {
 "asof":"2026-12-01",
-"n":162,
+"n":166,
 "count":{
 "watching":1,
 "due":3,
 "failed":1,
 "shipped":5,
-"waiting":152
+"waiting":156
 },
 "next":[
 "understat_return",
@@ -802,6 +802,22 @@
 "state":"waiting"
 },
 {
+"key":"horizon_nfl",
+"t":"NFL games priced by days ahead (the gap kept and the miss by distance)",
+"sp":[
+"NFL"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 2: held out log loss .6508 to .6502, t -1.82 on 5,869 games 15+ days ahead; the slope held out falls to .95 at 57-98 days",
+"trigger":"the 2026 season is in scripts/data/games_wf/nfl.json.gz (a sixth held season)",
+"gate":"scripts/research/horizon_dec02/prereg.md: games 15+ days ahead, held-out log loss against today's price at the held seasons' own level and same-day miss, t <= -2 clustered by season and checkpoint",
+"due":"2027-03-01",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"esea_rwa_form_s60",
 "t":"RWA: stat by stat shrink, 32 opponent passes and the low-sample gap shrink, again",
 "sp":[
@@ -1391,6 +1407,23 @@
 "state":"waiting"
 },
 {
+"key":"horizon_soccer",
+"t":"Soccer and CS2 matches priced by days ahead",
+"sp":[
+"Soccer",
+"CS2"
+],
+"ar":"games",
+"kind":"deferred",
+"how":"hand",
+"was":"Dec 2: not run, the horizon study reads walk-forward margins and the three-way and series prices need their own read-back",
+"trigger":"the 2026-27 European season is complete; add a three-way read to horizon.py",
+"gate":"scripts/research/horizon_dec02/prereg.md: games 15+ days ahead, held-out log loss against today's price at the held seasons' own level and same-day miss, t <= -2 clustered by season and checkpoint",
+"due":"2027-06-01",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"cbb_net_class",
 "t":"Net class (recruits plus incoming transfers) in CBB",
 "sp":[
@@ -1504,6 +1537,38 @@
 "trigger":"2026-27 finished",
 "gate":"paired t <= -2, time split t <= -2",
 "due":"2027-06-29",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"horizon_nba",
+"t":"NBA games priced by days ahead",
+"sp":[
+"NBA"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 2: held out log loss .6377 to .6376, t -1.06; the slope stays near 1 to 98 days and only the miss grows (13.9 to 15.7 points)",
+"trigger":"the 2026-27 season is in scripts/data/games_wf/nba.json.gz; try the miss alone (k) with the slope held at 1",
+"gate":"scripts/research/horizon_dec02/prereg.md: games 15+ days ahead, held-out log loss against today's price at the held seasons' own level and same-day miss, t <= -2 clustered by season and checkpoint",
+"due":"2027-07-01",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"horizon_nhl",
+"t":"NHL games priced by days ahead",
+"sp":[
+"NHL"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 2: failed, the tune curve (floor .3) made held-out log loss worse, .6629 to .6660, t 8.57; the held-out slope does not fall with distance",
+"trigger":"the 2026-27 season is in scripts/data/games_wf/nhl.json.gz",
+"gate":"scripts/research/horizon_dec02/prereg.md: games 15+ days ahead, held-out log loss against today's price at the held seasons' own level and same-day miss, t <= -2 clustered by season and checkpoint",
+"due":"2027-07-01",
 "est":1,
 "state":"waiting"
 },

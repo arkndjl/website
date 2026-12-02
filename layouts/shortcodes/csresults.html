@@ -25,8 +25,9 @@
 
     <p class="esea__k">ESEA League</p>
     <ol class="csres__log">
-      {{- with $e }}{{ with .record }}{{ if .played }}
-      <li class="is-live"><span class="csres__when">S{{ $e.season }}</span><img class="csres__ic csres__ic--1nt" src="{{ "img/1nt/1nt-logo.webp" | relURL }}" alt="" width="32" height="32"><span class="csres__what"><b>Main</b> · 1NT · {{ .w }}–{{ .l }}{{ with $e.standing }} · {{ with .power }}#{{ . }} power{{ else }}{{ if $e.standing.tied }}T-#{{ else }}#{{ end }}{{ $e.standing.rank }}{{ end }}{{ end }}</span><span class="csres__fin"><span class="esea__live" aria-hidden="true"></span>live</span></li>
+      {{- /* the season in play: the same line as every other season (FACEIT's leaderboard and bracket, esea/n1seasons.html); no power rank */ -}}
+      {{- with $e }}{{ with index $S (string .season) }}{{ if .live }}
+      <li class="is-live"><span class="csres__when">S{{ .season }}</span><img class="csres__ic csres__ic--1nt" src="{{ "img/1nt/1nt-logo.webp" | relURL }}" alt="" width="32" height="32"><span class="csres__what"><b>{{ .div }}</b> · 1NT{{ with .record }} · {{ . }}{{ end }}{{ with .playoffs }} · playoffs {{ . }}{{ end }}</span><span class="csres__fin">{{ .finish }} · <span class="esea__live" aria-hidden="true"></span>live</span></li>
       {{- end }}{{ end }}{{ end }}
       {{- range $r.esea }}{{ $row := . }}{{ if eq .team "1NT" }}{{ with index $S (string .season) }}{{ $row = merge $row (dict "div" .div "record" .record "finish" .finish "playoffs" .playoffs) }}{{ end }}{{ end }}{{ with $row }}
       <li class="{{ if .podium }}is-podium{{ end }}"><span class="csres__when">S{{ .season }}</span>{{ if eq .icon "px-1nt" }}<img class="csres__ic csres__ic--1nt" src="{{ "img/1nt/1nt-logo.webp" | relURL }}" alt="" width="32" height="32">{{ else }}<svg class="csres__ic" viewBox="0 0 32 32" aria-hidden="true"><use href="#{{ .icon }}"/></svg>{{ end }}<span class="csres__what"><b>{{ .div }}</b> · {{ .team }}{{ with .record }} · {{ . }}{{ end }}{{ with .playoffs }} · playoffs {{ . }}{{ end }}</span><span class="csres__fin">{{ .finish }}{{ with .prize }} · {{ . }}{{ end }}</span></li>

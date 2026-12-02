@@ -213,6 +213,29 @@
 - Page: `esea part="daily"` in layouts/shortcodes/esea.html (`lzd__` styles). GFX: `buildDaily` in gfx.js (mode `lz-daily`, 4:5),
   drawn from the day's own JSON on the button. A new stat = a field in lz_daily.mjs, a cell on the page and on the card.
 
+## 1NT page layout (content/1nt.md; Dec 1)
+
+- Tabs with subtabs (one home a window, no table twice): matchday (match, bracket, stakes) | season (results, standings, scouting) |
+  roster (players, stats, lineups) | history (seasons, world rank, form, milestones) | accolades (trophy case, mvps, division ranks) |
+  next events | watch | 1NTERLYTICS (maps, economy, model) | caster | road to pro (private). One season table: finishes.exe
+  (history > seasons). A new window goes into the subtab it belongs to. No method text on the page (Process only).
+- Between playoff series `next` is empty until FACEIT opens the room: `layouts/partials/esea/pending.html` reads 1NT's bracket slot
+  (time, the series that feeds it, each side that can land there with its share) for matchday.exe, the hero strip and the record
+  tile; `pending()` in scripts/cast.mjs gives the caster hub and the OBS scenes the same (`P.pending` in cast.js; the hub hides its
+  empty windows). `cur.opps` in scripts/esea_playoffs.mjs adds 1NT's series chance against each side.
+- A team is out of the playoffs at its second series loss (double elimination; scripts/esea_milestones.py reads `bracket.odds.po.out`
+  while the season runs). S59 rankings rank by world rank (data/esea_world.json), never a power rank.
+
+## LAURSEN_111 page layout (content/laursen_111.md; Dec 2)
+
+- Views of one thing sit as subtabs: social (followers, twitch, youtube, tiktok, insights) and stats (profile, daily, pugs, splits,
+  with 1NT: his 1NT career line and division ranks). achievements holds the wall and results.exe. The old hashes still open
+  (`#social`, `#stats`, `#clips`, `#1nt`). A new window goes into the subtab it belongs to.
+- Counts are read, never typed: the profile's ESEA seasons tile counts `results.esea` in data/cs.json plus the live season
+  (csprofile.html, the same as lzwall.html); the live row of results.exe reads the season's division, record and playoff state
+  from n1seasons. Between playoff series the hero's NEXT LIVE reads the bracket slot (`esea/pending.html`).
+- Daily recap card: a game's number on the rating chart sits above the line on a plate of its column's colour, never on the map tag.
+
 ## 1NT accolades (1NT > accolades, /1nt/#accolades; Noah, Nov 30)
 
 - `scripts/esea_accolades.py` -> `data/esea_accolades.json` (esea.yml after milestones; `--test`), drawn by `layouts/shortcodes/n1acc.html`
@@ -345,6 +368,7 @@
   chance is the board's two Elo figures (pro) or the league log's line (NA ESEA). FACEIT avatars draw only when saved under
   static/img/1nt/opp (no CORS header on FACEIT's host). `--test` after a change (build gate).
 
+<<<<<<< HEAD
 ## Futures boards and the market consensus (Predictions > futures; Noah, Dec 1)
 
 - Market odds are a consensus, not one venue (Noah, Dec 1): awards, futures and every other market number may read
@@ -368,6 +392,17 @@
 - History: each board is logged once a day to `scripts/data/snaps/futures/<sport>-<yyyy-mm>.jsonl` (our chance, the
   consensus and each venue's own quote, a row a market), from Dec 2 2026. Blend weights by sport and market are fit from
   it after each season (retests `fwd_futures_blend_<sport>`).
+=======
+## Games priced by days ahead (team files; Dec 2)
+
+- A game left on a team's schedule (`static/data/teams/<sport>.json`, which TLS Fantasy reads) is priced off today's ratings, so a
+  game months out carried tonight's spread. `horizon()` in `scripts/team_detail.py` (through `schedules(..., sport=)`) keeps
+  b(h) = floor + (1 - floor) x 2^(-h / tau) of the margin h days ahead and widens the miss by k, read from
+  `data/horizon_research.json`, only where `ship` is true: CBB (held-out log loss 15+ days ahead .5812 to .5803, t -5.97) and CFB
+  (.6276 to .6224, t -2.84). NFL (t -1.82), NBA (t -1.06) and NHL (t 8.57, worse) stay flat; soccer and CS2 not run (retests
+  `horizon_nfl`, `horizon_nba`, `horizon_nhl`, `horizon_soccer`). Study `scripts/research/horizon_dec02/` (`prereg.md` first; the held
+  seasons take their own level and same-day miss, so a stale miss cannot pass as distance). Season sims already draw rating change.
+>>>>>>> origin/main
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
@@ -548,6 +583,19 @@
   `noTicker = true` drops it). `/news/` = `layouts/shortcodes/news.html`; the daily card = `buildNews` in
   `assets/js/gfx.js` (`/news/#gfx` opens the newest). Category icons: 11x11 bitmaps in `data/news_icons.json`.
 - Never surface hidden pages (Franchise Fantasy) or betting lines in the feed.
+- Move labels (Dec 2; TLS Fantasy reads these files): `kind()` in `scripts/rotowire_moves.py` reads each RotoWire headline, every
+  kind with its own guard (`GUARD`, and `SOFT` / `HARD` for "joins", "elevated", "promoted"): a player leaving a game, an
+  international game, an injury list, lineup and role news, contract talk and talk before a release are not moves. A headline
+  that fooled it goes into `_test()` there with the guard that stops it (`--test`, build gate), never a one-off fix in the data.
+  "Set to be waived" / "Will be released" stay releases (RotoWire often writes nothing after them); `scripts/transactions.py`
+  folds a second item inside three days into one row that keeps the club he left and the first day.
+- College rows carry the school: `school()` in rotowire_moves.py gives a portal entry his last school when RotoWire shows none
+  (kept from earlier fetches in `schools`, then the news store, the headline, the portal files, the board); a row without a
+  position takes it from his other items or the board (`_positions()` in transactions.py); a flip with no origin takes it from
+  the headline, his earlier commitment or CollegeFootballData's lagging class list (`flip_origins()` in recruit_news.py).
+- Feed items: a college item has `team` and its school's `logo`; a move's `s` is the site's own line (kind, position, club left),
+  never the source's headline; one call-up a player in 7 days (`UP_DAYS`); an item whose row is gone from the transactions
+  files comes down. `d` is the ET day.
 
 ## College team builders (CFB and CBB; Nov 27-28)
 

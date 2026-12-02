@@ -274,7 +274,16 @@ def main():
                 pp = placing(byc.get(pcid) or [])
                 if pp:
                     pl.update(pp)
-            if ser and ser[-1]['res'] == 'L' and not pl.get('champion'):
+            # ESEA playoffs are double elimination: the first loss drops a team to the lower bracket, the second ends
+            # its season. While the season runs, the bracket in data/esea.json says whether 1NT is still in (Dec 1).
+            lost = [x for x in ser if x['res'] == 'L']
+            gone = len(lost) >= 2 or sn != cur
+            if sn == cur:
+                try:
+                    gone = bool(json.load(open(os.path.join(ROOT, 'data', 'esea.json')))['bracket']['odds']['po']['out'])
+                except Exception:   # noqa: BLE001
+                    pass
+            if ser and ser[-1]['res'] == 'L' and not pl.get('champion') and gone:
                 pl['out'] = ser[-1]['opp']
         # ---- division ranks
         lines = []

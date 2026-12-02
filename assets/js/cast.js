@@ -76,6 +76,22 @@
       '<div class="cast-wpbar" role="img" aria-label="1NT ' + p + '% to win"><i style="width:' + clamp(p, 0, 100) + '%"></i><span>' + esc(u.name) + ' ' + f(p) + '%</span><span>' + f(100 - p) + '% ' + esc(t.name) + '</span></div>';
   };
 
+  // between matches in the playoffs: the bracket slot 1NT waits in, and each side that can still land there
+  P.pending = function (d) {
+    var q = d.pending, u = q.us, pw = q.pWin != null ? Math.round(q.pWin * 100) : null;
+    var pc = function (x) { return x == null ? '' : Math.round(x * 100) + '%'; };
+    return '<div class="cast-hd"><div class="cast-hd__team is-us">' + logo(u, 'cast-logo--l') + '<div class="cast-hd__id"><b>' + flag(u) + esc(u.name) + '</b><span class="cast-k">' +
+      (u.world != null ? 'world #' + u.world + ' · ' : '') + (u.seed != null ? 'seed ' + u.seed + ' · ' : '') + esc(u.rec || '') + '</span></div></div>' +
+      '<div class="cast-hd__mid"><span class="cast-k">' + (q.g === 2 ? 'lower' : q.g === 3 ? 'grand final' : 'upper') + ' round ' + q.r + ' · ' + esc(q.n) + ' · Bo' + q.bo + '</span>' +
+      '<span class="cast-tag">UPCOMING</span><span class="cast-k">' + esc(q.at ? when(q.at) : '') + '</span></div>' +
+      '<div class="cast-hd__team is-them"><div class="cast-hd__id"><b>' + esc(q.opp || '') + '</b><span class="cast-k">' + (q.from && q.from.at ? esc(when(q.from.at)) : '') + '</span></div></div></div>' +
+      (q.cands.length ? '<div class="cast-pend">' + q.cands.map(function (x) {
+        return '<div class="cast-pend__c">' + logo(x, '') + '<div class="cast-hd__id"><b>' + flag(x) + esc(x.name) + '</b><span class="cast-k">' + (x.world != null ? 'world #' + x.world + ' · ' : '') + (x.seed != null ? 'seed ' + x.seed : '') + '</span></div>' +
+          '<div class="cast-pend__n"><b>' + pc(x.p) + '</b><span class="cast-k">to be here</span></div><div class="cast-pend__n"><b>' + pc(x.pw) + '</b><span class="cast-k">' + (x.pw != null ? '1NT wins' : '') + '</span></div></div>';
+      }).join('') + '</div>' : '') +
+      (pw != null ? '<div class="cast-wpbar" role="img" aria-label="1NT ' + pw + '% to win"><i style="width:' + clamp(pw, 0, 100) + '%"></i><span>' + esc(u.name) + ' ' + pw + '%</span><span>' + (100 - pw) + '% ' + esc(q.opp || '') + '</span></div>' : '');
+  };
+
   // scorebug: one bar for the top of the game feed
   P.bug = function (d) {
     var L = liveOf(d), p = nowP(d), won = L ? L.won : 0, lost = L ? L.lost : 0, need = (d.match.bo + 1) / 2, cur = L && L.picks ? L.picks[won + lost] : null, g = gsiOf(d);
@@ -169,7 +185,7 @@
     var cols = [['Player', 'n'], ['Team', 't'], ['Role', 'role'], ['FACEIT', 'elo', 0, 'FACEIT elo'],
       ['Role+', 'rp', 0, 'his own job against the players who do it: AWP+ among AWPers, Entry+ among entries, Util+ among supports, Clutch+ among lurkers, Duel+ among riflers; 100 = the average one'],
       ['ARK', 'ark', 2, 'ARK rating on official maps, 1.00 = league average'],
-      ['RWA', 'rwa', 1, 'round wins added a map, career league maps'], ['K/D', 'kd', 2, 'official maps'], ['ADR', 'adr', 1, 'official maps'], ['Maps', 'maps', 0, 'official maps in the last 90 days (league, cups, qualifiers; no pugs or scrims)'], ['FACEIT', 'elo', 0, 'FACEIT elo']];
+      ['RWA', 'rwa', 1, 'round wins added a map, career league maps'], ['K/D', 'kd', 2, 'official maps'], ['ADR', 'adr', 1, 'official maps'], ['Maps', 'maps', 0, 'official maps in the last 90 days (league, cups, qualifiers; no pugs or scrims)']];
     var h = cols.map(function (c, i) { return '<th data-k="' + i + '"' + (c[3] ? ' title="' + esc(c[3]) + '"' : '') + (i < 3 ? ' class="is-left"' : '') + '>' + c[0] + '</th>'; }).join('') +
       PLUS.map(function (n, i) { return '<th data-k="' + (cols.length + i) + '" title="' + esc(PLUS_T[i] + ' on official maps, 100 = league average') + '">' + n + '</th>'; }).join('');
     var b = d.players.map(function (p) {
@@ -359,8 +375,8 @@
   P.sources = function (d, el) {
     var base = el.getAttribute('data-base') || '/1nt/cast/', S = [['bug', 'scorebug'], ['matchup', 'matchup'], ['maps', 'map pool'], ['veto', 'veto'], ['lineups', 'lineups'], ['wp', 'win chance'], ['form', 'form'], ['path', 'bracket path'], ['box', 'box score, last map'], ['lower', 'lower third'], ['rotate', 'pre-show loop']];
     S.push(['bug&gsi=1', 'scorebug with rounds (relay)'], ['live&gsi=1', 'this map, live (relay)'], ['pop&gsi=1', 'pop-up stat (relay)']);
-    d.duels.forEach(function (m, i) { S.push(['duel&n=' + (i + 1), 'duel: ' + m.us + ' v ' + m.them]); });
-    d.players.forEach(function (p) { S.push(['player&p=' + encodeURIComponent(p.n), 'player: ' + p.n]); });
+    (d.duels || []).forEach(function (m, i) { S.push(['duel&n=' + (i + 1), 'duel: ' + m.us + ' v ' + m.them]); });
+    (d.players || []).forEach(function (p) { S.push(['player&p=' + encodeURIComponent(p.n), 'player: ' + p.n]); });
     return '<div class="cast-src">' + S.map(function (x) { var u = base + '?s=' + x[0]; return '<div><a href="' + esc(u) + '&bg=1" target="_blank" rel="noopener">' + esc(x[1]) + '</a><button type="button" data-cast-copy="' + esc(u) + '">copy</button></div>'; }).join('') + '</div>';
   };
 
@@ -369,7 +385,15 @@
     var d = C.d; if (!d) return;
     [].forEach.call(document.querySelectorAll('[data-cast]'), function (el) {
       var fn = P[el.getAttribute('data-cast')]; if (!fn) return;
-      var html = d.match ? fn(d, el) : '<p class="cast-none">no match scheduled</p>';
+      var name = el.getAttribute('data-cast'), win = el.closest('.win.cast'), html;
+      if (d.match) { html = fn(d, el); if (win) win.hidden = false; }
+      else {
+        // no match on file: the hub keeps its head window (the bracket slot 1NT waits in, when there is one) and the scene
+        // list; an OBS scene draws the slot once
+        var lead = name === 'head' || (!win && el === el.parentElement.querySelector('[data-cast]'));
+        html = name === 'sources' ? fn(d, el) : lead ? (d.pending ? P.pending(d) : '<p class="cast-none">no match scheduled</p>') : '';
+        if (win) win.hidden = !(lead || name === 'sources');
+      }
       if (el.__h !== html) { el.__h = html; el.innerHTML = html; if (el.__sort) sortBy(el, el.__sort[0], el.__sort[1]); }
     });
     [].forEach.call(document.querySelectorAll('[data-cast-asof]'), function (el) {

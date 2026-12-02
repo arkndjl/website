@@ -514,6 +514,39 @@ def crystal_balls(sport, pool):
     return out
 
 
+COMMIT_OF = re.compile(rf"\b{SCHOOL} (?:[\w'-]+ ){{0,3}}commit\b")
+
+
+def flip_origins(sport, rows, pool, pack=None):
+    """a flip whose headline names only the new school ("Arkansas flips 2027 WR Kaegan Morton") takes the school he
+    left from, in order: "<School> ... commit" in the headline ("Western Kentucky TE commit Jack Stivers flips to
+    Kentucky"), his own earlier commitment in the rows, and for football the commitment CollegeFootballData's class
+    list still shows (scripts/data/cfb_recruits_cfbd_live.json lags a flip by days, so a school there that is not the
+    new one is the old one; not read when he has a later move on file). Left empty when nothing says."""
+    if pack is None:
+        try:
+            pack = json.load(open(os.path.join(ROOT, 'scripts', 'data', 'cfb_recruits_cfbd_live.json'), encoding='utf-8')).get('classes') or {} if sport == 'cfb' else {}
+        except (OSError, ValueError):
+            pack = {}
+    for r in rows:
+        if r.get('k') != 'flip' or r.get('fr') or not r.get('to'): continue
+        fr = None
+        for m in COMMIT_OF.finditer(r.get('t') or ''):
+            x = pool.school(m.group(1))
+            if x and not names.same_team(x, r['to']): fr = x; break
+        if not fr:
+            prev = [x for x in rows if x is not r and x.get('k') in ('commit', 'flip', 'sign') and x.get('to') and x['d'] <= r['d']
+                    and names.same(x['n'], r['n']) and not names.same_team(x['to'], r['to'])]
+            if prev: fr = max(prev, key=lambda x: x['d'])['to']
+        if not fr and not any(x is not r and x.get('k') in ('commit', 'flip', 'decommit') and x['d'] > r['d'] and names.same(x['n'], r['n']) for x in rows):
+            hit = {c[4] for y, cl in pack.items() if not r.get('cls') or str(r['cls']) == str(y)
+                   for c in cl if len(c) > 4 and c[4] and names.same(c[0], r['n']) and (not r.get('pos') or len(c) < 9 or not c[8] or names.pos_fits(c[8], r['pos'], 'football'))}
+            hit = {pool.school(h) or h for h in hit}
+            hit = {h for h in hit if not names.same_team(h, r['to'])}
+            if len(hit) == 1: fr = next(iter(hit))
+        if fr: r['fr'] = fr
+
+
 def main():
     if '--test' in sys.argv: return _test()
     today = dt.datetime.now(dt.timezone.utc).date()
@@ -544,6 +577,7 @@ def main():
             kept.append(r)
         rows = merge(kept, new, kept=True)
         for r in rows: r.pop('_v', None)
+        flip_origins(sport, rows, pool)
         for r in rows:          # school logos (full colour, the boards' files)
             for f, lf in (('to', 'tl'), ('fr', 'fl')):
                 u = pool.logos.get(names.team_key(r[f])) if r.get(f) else None
@@ -585,6 +619,8 @@ def main():
         # that no headline carries is a ledger row with its source
         for x in crystal_balls(sport, pool):
             if x['d'] >= since and not any(r['k'] == 'cb' and r['d'] == x['d'] and names.same(r['n'], x['n']) for r in rows): rows.append(x)
+        for r in rows:          # the rows added above (NIL deals) take their school's logo too
+            if r.get('to') and not r.get('tl') and pool.logos.get(names.team_key(r['to'])): r['tl'] = pool.logos[names.team_key(r['to'])]
         rows.sort(key=lambda r: (r['d'], r['n']), reverse=True)
         out[sport] = [{k: v for k, v in r.items() if v is not None} for r in rows]
         print(f'{sport}: {len(new)} moves pulled, {len(rows)} kept', file=sys.stderr)
@@ -609,6 +645,14 @@ def _test():
             self.by = {}
             for r in self.rows: self.by.setdefault(names.key(r['n']), []).append(r)
     p = P()
+    fl = [{'n': 'Jack Stivers', 'k': 'flip', 'to': 'Kentucky', 't': 'Western Kentucky TE commit Jack Stivers flips to Kentucky', 'd': '2026-11-17'},
+          {'n': 'Jamel Griffin', 'k': 'flip', 'to': 'Alabama', 'cls': 2027, 'pos': 'CB', 't': 'COMMITMENT: 2027 in-state CB Jamel Griffin flips to Alabama', 'd': '2026-11-22'},
+          {'n': 'Kaegan Morton', 'k': 'flip', 'to': 'Arkansas', 'cls': 2027, 't': 'Arkansas flips 2027 WR Kaegan Morton', 'd': '2026-11-16'},
+          {'n': 'Cayden Daughtry', 'k': 'commit', 'to': 'Kansas', 't': '', 'd': '2026-10-01'},
+          {'n': 'Cayden Daughtry', 'k': 'flip', 'to': 'Arkansas', 't': 'Arkansas flips Cayden Daughtry', 'd': '2026-11-01'}]
+    p.team('Western Kentucky'); p.team('Syracuse')
+    flip_origins('cfb', fl, p, pack={'2027': [['Jamel Griffin', 0.86, 3, 1325, 'Syracuse', 72, 160, 'AL', 'CB'], ['Kaegan Morton', 0.85, 3, 900, 'Arkansas', 72, 180, 'AR', 'WR']]})
+    assert [r.get('fr') for r in fl] == ['Western Kentucky', 'Syracuse', None, None, 'Kansas'], [r.get('fr') for r in fl]
     cases = [
         ('Penn State flips Louisville linebacker commit Josiah Pouncy', ('Josiah Pouncy', 'flip', 'Penn State', 'Louisville')),
         ('Five-star Cayden Daughtry commits to Arkansas', ('Cayden Daughtry', 'commit', 'Arkansas', None)),

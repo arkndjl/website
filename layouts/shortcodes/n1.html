@@ -43,6 +43,13 @@
 .n1-md__facts li{display:flex;flex-direction:column;gap:2px;padding:6px 10px;background:var(--win-well);box-shadow:inset 2px 2px 0 var(--win-dark)}
 .n1-md__facts b{font-weight:normal;color:#fff;font-size:1.1em}
 .n1-md__then{font-size:.9em}
+.n1-md__cands{display:flex;flex-direction:column;gap:6px}
+.n1-md__cand{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:6px 10px;background:var(--win-well);box-shadow:inset 2px 2px 0 var(--win-dark)}
+.n1-md__cand .n1-md__av{width:40px;height:40px;margin:0;image-rendering:pixelated}
+.n1-md__cand .n1-md__name{font-size:1.05em;color:#fff}
+.n1-md__cn,.n1-md__cp{display:flex;flex-direction:column;gap:2px;min-width:0}
+.n1-md__cp{text-align:right;align-items:flex-end}.n1-md__cp b{font-weight:normal;color:#fff;font-size:1.1em}
+@media (max-width:640px){.n1-md__team--tbd .n1-md__name{font-size:1em}.n1-md__cand{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}.n1-md__cand>img{display:none}}
 .n1-md__then b{font-weight:normal;color:#fff}
 /* history: one column per season, blocks stacked to its division */
 .n1-hist__cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;list-style:none;margin:0;padding:0;align-items:end}
@@ -136,7 +143,31 @@
     {{- $later := slice }}{{ range sort $d.matches "at" }}{{ if and (ne .status "FINISHED") (ne .id $n.id) }}{{ $later = $later | append . }}{{ end }}{{ end }}
     {{- with $later }}<p class="n1-md__then"><span class="n1-k">then</span> {{ range $i, $m := . }}{{ if $i }} · {{ end }}vs <b>{{ partial "esea/tflag.html" $m.opp.id }}{{ $m.opp.name }}</b>{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank">W#{{ .w }}</span>{{ end }}{{ end }} <span data-n1-at="{{ $m.at }}">{{ (time.In $et (time (int (div $m.at 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span>{{ end }}</p>{{ end }}
   {{- else }}
-    <p class="n1-dim">No match scheduled. ESEA posts the next fixture a few days ahead.</p>
+  {{- with partial "esea/pending.html" . }}{{ $pd := . }}
+    {{- /* the bracket slot before FACEIT opens the room: time, and each side that can still land there */ -}}
+    <div class="n1-md__vs">
+      <div class="n1-md__team"><img src="{{ "img/1nt/1nt-logo.webp" | relURL }}" alt="1NT" width="96" height="96"><span class="n1-md__name">{{ partial "esea/tflag.html" $d.team.id }}1NT</span><span class="n1-k">{{ with $d.standing }}#{{ .rank }} · {{ .w }}–{{ .l }}{{ end }}</span>{{ with site.Data.esea_world }}{{ with .now }}<span class="n1-k n1-wr" title="world rank: one ladder of ARK-rated teams and active ESEA fives, of {{ .of }}">world #{{ .vrs }} <span class="cs__t cs__t--{{ .tier }}">T{{ .tier }}</span></span>{{ end }}{{ end }}</div>
+      <div class="n1-md__mid">
+        <span class="n1-k">{{ cond (eq (int .g) 2) "lower" (cond (eq (int .g) 3) "grand final" "upper") }} round {{ .r }} · {{ .n }} · Bo3</span>
+        <span class="n1-md__vsx">VS</span>
+        {{- with .at }}<span class="n1-md__when" data-n1-at="{{ . }}">{{ (time.In $et (time (int (div . 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span>
+        <span class="n1-k" data-n1-count="{{ . }}"></span>{{ end }}
+      </div>
+      <div class="n1-md__team n1-md__team--tbd"><span class="n1-md__name">{{ .opp }}</span>{{ with .from }}{{ with .at }}<span class="n1-k" data-n1-at="{{ . }}">{{ (time.In $et (time (int (div . 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span>{{ end }}{{ end }}</div>
+    </div>
+    {{- with .cands }}<div class="n1-md__cands">
+        {{- range . }}{{ $c := . }}
+        <div class="n1-md__cand">{{ with .avatar }}<img class="n1-md__av" src="{{ . }}" alt="" width="40" height="40" loading="lazy">{{ end }}<span class="n1-md__cn"><span class="n1-md__name">{{ partial "esea/tflag.html" .id }}{{ .name }}</span><span class="n1-k">{{ with .seed }}seed {{ . }}{{ end }}{{ with site.Data.esea_world }}{{ with index .teams $c.id }} · world #{{ .w }}{{ end }}{{ end }}</span></span><span class="n1-md__cp">{{ if ne .p nil }}<b>{{ partial "num.html" (slice "%.0f" (mul (float .p) 100)) }}%</b><span class="n1-k">to be here</span>{{ end }}</span><span class="n1-md__cp">{{ with .pw }}<b>{{ partial "num.html" (slice "%.0f" (mul (float .) 100)) }}%</b><span class="n1-k">1NT wins</span>{{ end }}</span></div>
+        {{- end }}
+    </div>{{ end }}
+    {{- with .pWin }}{{ $w := int (math.Round (mul (float .) 100)) }}
+    <div class="n1-bar" role="img" aria-label="1NT {{ $w }}% to win {{ $pd.n }}"><i style="width:{{ $w }}%"></i><span>1NT {{ $w }}%</span><span>{{ sub 100 $w }}% {{ $pd.opp }}</span></div>
+    {{- end }}
+    {{- with .from }}{{ if .n }}<p class="n1-md__next"><span class="n1-k">{{ $pd.how }} of {{ .n }}</span> <b>{{ range $i, $c := $pd.cands }}{{ if $i }} v {{ end }}{{ $c.name }}{{ end }}</b>{{ with .at }} · <span data-n1-at="{{ . }}">{{ (time.In $et (time (int (div . 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span>{{ end }}{{ with .url }} · <a href="{{ . }}" rel="noopener">room ↗</a>{{ end }}</p>{{ end }}{{ end }}
+    {{- with $d.bracket.odds }}{{ with .po }}<p class="n1-md__next"><span class="n1-k">win {{ $pd.n }}</span> <b>{{ with .ifWin }}Advanced {{ partial "num.html" (slice "%.1f" (mul (float .top4) 100)) }}%{{ end }}</b> · <span class="n1-k">lose</span> <b>out, {{ .sure }}</b></p>{{ end }}{{ end }}
+  {{- else }}
+    <p class="n1-dim">no match scheduled</p>
+  {{- end }}
   {{- end }}
   </div>
   <div class="win__status"><span>{{ with $d.next }}{{ with .url }}<a href="{{ . }}" rel="noopener">match room ↗</a> · {{ end }}{{ end }}<a href="https://www.twitch.tv/laursen_111" rel="noopener">stream: twitch.tv/laursen_111 ↗</a></span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
@@ -155,7 +186,7 @@
 {{- end -}}
 {{- $labs := dict }}{{ range $l.seasons }}{{ $labs = merge $labs (dict (string .s) .) }}{{ end -}}
 <div class="win n1-hist{{ with $cls }} {{ . }}{{ end }}">
-  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>1nt_history.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>division_ladder.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
   <div class="n1-body">
     <ol class="n1-hist__cols" aria-label="1NT's ESEA division by season">
       {{- $last5 := last 5 (sort $rows "season") }}{{/* the chart shows the last five seasons (Noah, Dec 1) */}}
@@ -167,15 +198,8 @@
       {{- end }}
     </ol>
     <p class="n1-hist__tiers"><span><i style="background:var(--n1-lilac)"></i>division that season</span><span>blocks: 1 Open 9–10 · 2 Intermediate · 3 Main · 4 Advanced</span></p>
-    <div class="wintable__scroll">
-    <table class="esea-box n1-tbl">
-      <thead><tr><th>Season</th><th class="is-l">Division</th><th>W–L</th><th class="is-l" title="final regular-season standing in the division (the playoff seed), FACEIT final leaderboard">Finish</th><th class="is-l" title="playoff bracket, series W–L and placing">Playoffs</th><th title="all official maps that season, playoffs included">Maps</th><th title="share of rounds won">Rounds</th></tr></thead>
-      <tbody>{{ range sort $rows "season" "desc" }}{{ $x := index $labs (string .season) }}
-        <tr><td>S{{ .season }}</td><td class="is-l">{{ .board | default .div }}</td><td>{{ .record }}</td><td class="is-l">{{ .finish }}{{ if .live }} <span class="n1-dim">live</span>{{ end }}</td><td class="is-l">{{ .playoffs | default "" }}</td><td>{{ with $x }}{{ .w }}–{{ .l }}{{ end }}</td><td>{{ with $x }}{{ .rwp }}%{{ end }}</td></tr>{{ end }}</tbody>
-    </table>
-    </div>
   </div>
-  <div class="win__status"><span>ESEA League North America · maps and rounds from FACEIT box scores (S53 on)</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span>ESEA League North America · last five seasons</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 
 {{- else if eq $part "career" }}
@@ -193,17 +217,17 @@
       <li><b>{{ .adr }}</b><span class="n1-k">ADR · {{ .hs }}% HS</span></li>
       <li><b>{{ .hltv }}</b><span class="n1-k">rating 1.0 · {{ .aces }} aces</span></li>
     </ul>
-    <p class="n1-note">With 1NT since {{ (time.In $et (time (int (div .since 1000)))).Format "January 2006" }} (S53). ESEA seasons: {{ len .events.seasons }}; cups and qualifiers: {{ len .events.other }}.</p>
     {{- end }}
     {{- with $lp.seasons }}
     {{- /* rank on 1NT each season among players with 5+ maps */ -}}
     <h3 class="n1-h">ESEA seasons · rank on 1NT (5+ maps)</h3>
     <div class="wintable__scroll">
     <table class="esea-box n1-tbl">
-      <thead><tr><th>Season</th><th>Maps</th><th title="kills per death">K/D</th><th title="average damage a round">ADR</th><th title="kills per round">KPR</th><th title="headshot share of kills">HS %</th><th title="opening duels won">Entry %</th><th title="1v1 and 1v2 won">Clutch %</th><th title="utility damage per round">UD/R</th></tr></thead>
+      <thead><tr><th>Season</th><th>Maps</th><th title="ARK Rating that season, league maps; 1.00 = average">ARK</th><th title="RWA that season: round win % added per round, league maps">RWA</th><th title="kills per death">K/D</th><th title="average damage a round">ADR</th><th title="kills per round">KPR</th><th title="headshot share of kills">HS %</th><th title="opening duels won">Entry %</th><th title="1v1 and 1v2 won">Clutch %</th><th title="utility damage per round">UD/R</th></tr></thead>
       <tbody>{{ range . }}{{ $s := .s }}{{ $row := . }}
         {{- $peers := slice }}{{ range $l.players }}{{ range .seasons }}{{ if and (eq .s $s) (ge .maps 5) }}{{ $peers = $peers | append . }}{{ end }}{{ end }}{{ end }}
-        <tr><td>S{{ .s }}</td><td>{{ .maps }}</td>
+        {{- $x := false }}{{ with partial "esea/rwa.html" (dict "id" $lp.id "name" $me "win" (string .s)) }}{{ if .ok }}{{ $x = slice .v .ark }}{{ end }}{{ end }}
+        <tr><td>S{{ .s }}</td><td>{{ .maps }}</td><td>{{ with $x }}<b class="{{ if ge (float (index . 1)) 1.0 }}n1-up{{ else }}n1-down{{ end }}">{{ partial "num.html" (slice "%.2f" (float (index . 1))) }}</b>{{ else }}–{{ end }}</td><td>{{ with $x }}{{ partial "num.html" (slice "%+.1f" (float (index . 0))) }}{{ else }}–{{ end }}</td>
         {{- range slice "kd" "adr" "kpr" "hs" "entry" "clutch" "udr" }}{{ $k := . }}{{ $v := index $row $k }}
           {{- $rk := 1 }}{{ range $peers }}{{ $o := index . $k }}{{ if and $o $v (gt (float $o) (float $v)) }}{{ $rk = add $rk 1 }}{{ end }}{{ end }}
           <td>{{ with $v }}{{ . }}{{ else }}–{{ end }}{{ if and $v (ge $row.maps 5) (gt (len $peers) 1) }}<span class="n1-rk{{ if gt $rk 2 }} is-mid{{ end }}" title="rank {{ $rk }} of {{ len $peers }} on 1NT">{{ $rk }}</span>{{ end }}</td>
@@ -212,7 +236,7 @@
     </div>
     {{- end }}
   </div>
-  <div class="win__status"><span>official 1NT maps (ESEA, cups, qualifiers) · ranks among teammates that season</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span>{{ with $at }}With 1NT since {{ (time.In $et (time (int (div .since 1000)))).Format "January 2006" }} (S53). ESEA seasons: {{ len .events.seasons }}; cups and qualifiers: {{ len .events.other }}.{{ end }} · official maps</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 
 {{- else if eq $part "scout" }}
@@ -284,9 +308,8 @@
       {{- end }}{{ end }}
     </div>
     {{- end }}
-    <p class="n1-note">Led at half = 7 or more of the first 12 rounds. Overtime maps are counted only under overtime.</p>
   </div>
-  <div class="win__status"><span>{{ with $l.n }}{{ .maps }} official maps since S53{{ end }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span title="led at half = 7 or more of the first 12 rounds; overtime maps are counted only under overtime">{{ with $l.n }}{{ .maps }} official maps since S53{{ end }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 
 {{- else if eq $part "trends" }}
@@ -314,15 +337,15 @@
       </div>
     </details>
     {{- end }}
-    <p class="n1-note">ESEA league maps only (regular season and playoffs). KPR, UD/R and Flash/R are per round; entry % is opening duels won; clutch % is 1v1 and 1v2 won. Players with 10+ maps.</p>
   </div>
-  <div class="win__status"><span>FACEIT box scores · {{ with $l.asof }}built {{ (time.In $et (time .)).Format "Jan 2 · 3:04 PM" }} ET{{ end }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span title="ESEA league maps only (regular season and playoffs). KPR, UD/R and Flash/R are per round; entry % is opening duels won; clutch % is 1v1 and 1v2 won. Players with 10+ maps.">FACEIT box scores · {{ with $l.asof }}built {{ (time.In $et (time .)).Format "Jan 2 · 3:04 PM" }} ET{{ end }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 
 {{- else if eq $part "econ" }}
 {{- /* round economy from match demos (scripts/esea_econ_parse.py -> data/esea_econ.json); a status line until there are enough */ -}}
 {{- $e := site.Data.esea_econ -}}
 {{- $n := 0 }}{{ with $e }}{{ $n = int (.maps | default (len (.rows | default slice))) }}{{ end -}}
+{{- if $n }}
 <div class="win n1-ec{{ with $cls }} {{ . }}{{ end }}">
   <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>economy.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
   <div class="n1-body">
@@ -333,6 +356,7 @@
   </div>
   <div class="win__status"><span>ready</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
+{{- end }}
 
 {{- else if eq $part "streams" }}
 {{- /* who streams 1NT: every roster player with a channel in data/cs.json socials, each a tile to the stream */ -}}
@@ -360,18 +384,4 @@
 .n1-st__list b{font-weight:normal;color:#fff}
 .n1-st__list .n1-dim{flex-basis:100%;font-size:.8em}
 </style>
-{{- else if eq $part "method" }}
-<div class="win n1-me{{ with $cls }} {{ . }}{{ end }}">
-  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg>method.txt<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
-  <div class="n1-body">
-    <ol class="n1-method">
-      <li><b>Win chance.</b> Each five's mean FACEIT elo (weight .80) and the player grade (.20) on a 600-point scale. Held out on 149 S59 league matches its log loss was .586, against .613 for the power ranking and .661 for the record.</li>
-      <li><b>Veto.</b> Each player's lifetime FACEIT win rate on the map against that player's overall rate, shrunk by n/(n+50), averaged over the five and scaled 1.18 on the match log-odds; held out t −3.96. Team map records and pistol share failed, so the map book above is for reading the past.</li>
-      <li><b>Rounds.</b> A race to 13 where the round-win chance varies within a map (logit-normal, τ .55). It matches the overtime rate and every total line within 2 points; strength gaps did not move totals held out, so the line is a flat 20.5.</li>
-      <li><b>ARK rating.</b> Per-round box-score stats, each regressed to the mean by its split-half reliability, fit to round win share (R² {{ with $d.arkModel }}{{ partial "num.html" (slice "%.2f" (float .r2)) }}{{ end }}).</li>
-      <li><b>Season odds.</b> 10,000 simulations of the rest of the regular season on elo win chances; every scheduled match is played out, the rest at each team's mean chance.</li>
-    </ol>
-  </div>
-  <div class="win__status"><span>ready</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-</div>
 {{- end }}
