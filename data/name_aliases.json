@@ -1,137 +1,792 @@
 {
  "_readme": "Spellings that are one player, for scripts/names.py and scripts/names.mjs (every sport). The rules there already fold accents, case, periods, apostrophes, hyphens, suffixes (Jr., III) and spaced initials, and the nicknames below (each list is one first name: Sam / Sammy / Samuel); add a player group only for what they miss: a short form that isn't a common nickname (Neo / Neoklis), a second first name, a misspelling a source keeps. The first name in each group is the canonical spelling. Matching still checks team and position, so a group can't merge two different players unless the names alone were already ambiguous.",
  "nicknames": [
-  ["sam", "sammy", "samuel"],
-  ["wes", "wesley"],
-  ["mike", "michael", "mikey", "mikel"],
-  ["bill", "billy", "will", "william", "willie", "liam"],
-  ["bob", "bobby", "rob", "robbie", "robert"],
-  ["jim", "jimmy", "james", "jamie"],
-  ["chris", "christopher", "kris", "kristopher"],
-  ["nick", "nicholas", "nicolas", "nico", "nicky", "nikolas", "niko", "nikola", "nik"],
-  ["matt", "matthew", "mathew", "matty"],
-  ["tony", "anthony"],
-  ["joe", "joey", "joseph", "jo", "jojo"],
-  ["dan", "danny", "daniel"],
-  ["dave", "david", "davey"],
-  ["steve", "steven", "stephen"],
-  ["tom", "tommy", "thomas"],
-  ["ben", "benjamin", "benny"],
-  ["alex", "alexander", "alec", "aleksandar", "alexandre", "alejandro"],
-  ["tasos", "anastasios"],
-  ["andy", "drew", "andrew"],
-  ["ed", "eddie", "edward", "eddy"],
-  ["zach", "zack", "zachary", "zachariah", "zak"],
-  ["jon", "jonathan", "john", "johnny", "jonny", "jack"],
-  ["josh", "joshua"],
-  ["nate", "nathan", "nathaniel"],
-  ["greg", "gregory"],
-  ["jake", "jacob", "jakob"],
-  ["tim", "timothy", "timmy", "timo"],
-  ["finn", "finnegan"],
-  ["ken", "kenny", "kenneth"],
-  ["cam", "cameron", "camron"],
-  ["charlie", "charles", "chuck"],
-  ["dre", "andre"],
-  ["rick", "ricky", "richard", "rich", "richie"],
-  ["ty", "tyler"],
-  ["gabe", "gabriel"],
-  ["manny", "emmanuel", "immanuel"],
-  ["abe", "abraham"],
-  ["isaiah", "isiah", "zay"],
-  ["jeff", "jeffrey", "jeffery"],
-  ["pat", "patrick"],
-  ["fred", "freddie", "frederick"],
-  ["frank", "frankie", "francis"],
-  ["larry", "lawrence"],
-  ["ron", "ronnie", "ronald"],
-  ["don", "donnie", "donald"],
-  ["jerry", "gerald", "jerome"],
-  ["vince", "vincent"],
-  ["max", "maxwell", "maximilian", "maximus"],
-  ["sebastian", "seb", "bastian"],
-  ["jj", "jayjay"],
-  ["dj", "deejay"],
-  ["cj", "ceejay"],
-  ["tj", "teejay"],
-  ["ej", "eejay"],
-  ["kj", "kayjay"],
-  ["aj", "ayjay"],
-  ["pj", "peejay"],
-  ["trey", "tre"],
-  ["deuce", "duce"],
-  ["kam", "kameron", "kamron", "cam"],
-  ["geno", "eugene"],
-  ["hank", "henry"],
-  ["luke", "lucas"],
-  ["moe", "mohamed", "mohammed", "muhammad"],
-  ["ike", "isaac"],
-  ["zeke", "ezekiel"],
-  ["eli", "elijah", "elias"],
-  ["xavi", "xavier"],
-  ["tobi", "tobias", "toby"]
+  [
+   "sam",
+   "sammy",
+   "samuel"
+  ],
+  [
+   "wes",
+   "wesley"
+  ],
+  [
+   "mike",
+   "michael",
+   "mikey",
+   "mikel"
+  ],
+  [
+   "bill",
+   "billy",
+   "will",
+   "william",
+   "willie",
+   "liam"
+  ],
+  [
+   "bob",
+   "bobby",
+   "rob",
+   "robbie",
+   "robert"
+  ],
+  [
+   "jim",
+   "jimmy",
+   "james",
+   "jamie"
+  ],
+  [
+   "chris",
+   "christopher",
+   "kris",
+   "kristopher"
+  ],
+  [
+   "nick",
+   "nicholas",
+   "nicolas",
+   "nico",
+   "nicky",
+   "nikolas",
+   "niko",
+   "nikola",
+   "nik"
+  ],
+  [
+   "matt",
+   "matthew",
+   "mathew",
+   "matty"
+  ],
+  [
+   "tony",
+   "anthony"
+  ],
+  [
+   "joe",
+   "joey",
+   "joseph",
+   "jo",
+   "jojo"
+  ],
+  [
+   "dan",
+   "danny",
+   "daniel"
+  ],
+  [
+   "dave",
+   "david",
+   "davey"
+  ],
+  [
+   "steve",
+   "steven",
+   "stephen"
+  ],
+  [
+   "tom",
+   "tommy",
+   "thomas"
+  ],
+  [
+   "ben",
+   "benjamin",
+   "benny"
+  ],
+  [
+   "alex",
+   "alexander",
+   "alec",
+   "aleksandar",
+   "alexandre",
+   "alejandro"
+  ],
+  [
+   "tasos",
+   "anastasios"
+  ],
+  [
+   "andy",
+   "drew",
+   "andrew"
+  ],
+  [
+   "ed",
+   "eddie",
+   "edward",
+   "eddy"
+  ],
+  [
+   "zach",
+   "zack",
+   "zachary",
+   "zachariah",
+   "zak"
+  ],
+  [
+   "jon",
+   "jonathan",
+   "john",
+   "johnny",
+   "jonny",
+   "jack"
+  ],
+  [
+   "josh",
+   "joshua"
+  ],
+  [
+   "nate",
+   "nathan",
+   "nathaniel"
+  ],
+  [
+   "greg",
+   "gregory"
+  ],
+  [
+   "jake",
+   "jacob",
+   "jakob"
+  ],
+  [
+   "tim",
+   "timothy",
+   "timmy",
+   "timo"
+  ],
+  [
+   "finn",
+   "finnegan"
+  ],
+  [
+   "ken",
+   "kenny",
+   "kenneth"
+  ],
+  [
+   "cam",
+   "cameron",
+   "camron"
+  ],
+  [
+   "charlie",
+   "charles",
+   "chuck"
+  ],
+  [
+   "dre",
+   "andre"
+  ],
+  [
+   "rick",
+   "ricky",
+   "richard",
+   "rich",
+   "richie"
+  ],
+  [
+   "ty",
+   "tyler"
+  ],
+  [
+   "gabe",
+   "gabriel"
+  ],
+  [
+   "manny",
+   "emmanuel",
+   "immanuel"
+  ],
+  [
+   "abe",
+   "abraham"
+  ],
+  [
+   "isaiah",
+   "isiah",
+   "zay"
+  ],
+  [
+   "jeff",
+   "jeffrey",
+   "jeffery"
+  ],
+  [
+   "pat",
+   "patrick"
+  ],
+  [
+   "fred",
+   "freddie",
+   "frederick"
+  ],
+  [
+   "frank",
+   "frankie",
+   "francis"
+  ],
+  [
+   "larry",
+   "lawrence"
+  ],
+  [
+   "ron",
+   "ronnie",
+   "ronald"
+  ],
+  [
+   "don",
+   "donnie",
+   "donald"
+  ],
+  [
+   "jerry",
+   "gerald",
+   "jerome"
+  ],
+  [
+   "vince",
+   "vincent"
+  ],
+  [
+   "max",
+   "maxwell",
+   "maximilian",
+   "maximus"
+  ],
+  [
+   "sebastian",
+   "seb",
+   "bastian"
+  ],
+  [
+   "jj",
+   "jayjay"
+  ],
+  [
+   "dj",
+   "deejay"
+  ],
+  [
+   "cj",
+   "ceejay"
+  ],
+  [
+   "tj",
+   "teejay"
+  ],
+  [
+   "ej",
+   "eejay"
+  ],
+  [
+   "kj",
+   "kayjay"
+  ],
+  [
+   "aj",
+   "ayjay"
+  ],
+  [
+   "pj",
+   "peejay"
+  ],
+  [
+   "trey",
+   "tre"
+  ],
+  [
+   "deuce",
+   "duce"
+  ],
+  [
+   "kam",
+   "kameron",
+   "kamron",
+   "cam"
+  ],
+  [
+   "geno",
+   "eugene"
+  ],
+  [
+   "hank",
+   "henry"
+  ],
+  [
+   "luke",
+   "lucas"
+  ],
+  [
+   "moe",
+   "mohamed",
+   "mohammed",
+   "muhammad"
+  ],
+  [
+   "ike",
+   "isaac"
+  ],
+  [
+   "zeke",
+   "ezekiel"
+  ],
+  [
+   "eli",
+   "elijah",
+   "elias"
+  ],
+  [
+   "xavi",
+   "xavier"
+  ],
+  [
+   "tobi",
+   "tobias",
+   "toby"
+  ]
  ],
  "players": [
-  {"names": ["Neoklis Avdalas", "Neo Avdalas", "Neoklis Avidalas", "Neo Avidalas"], "sport": "college-basketball"},
-  {"names": ["Jakob Poeltl", "Jakob Pöltl"], "sport": "college-basketball"},
-  {"names": ["Klark Riethauser", "Klark Reithauser"], "sport": "college-basketball"},
-  {"names": ["LaMichael James", "LaMike James"], "sport": "college-football"},
-  {"names": ["D.J. Jacobs", "David Jacobs"], "sport": "college-football"},
-  {"names": ["Aroson Randle Jr.", "AJ Randle Jr."], "sport": "college-football"},
-  {"names": ["Demar Dotson Jr.", "DJ Dotson"], "sport": "college-football"},
-  {"names": ["David Segarra III", "Tre Segarra"], "sport": "college-football"},
-  {"names": ["Patrick Beverley", "Patrick Beverly"], "sport": "nba"},
-  {"names": ["Gigi Datome", "Luigi Datome"], "sport": "nba"},
-  {"names": ["Marcelo Huertas", "Marcelinho Huertas"], "sport": "nba"},
-  {"names": ["Viacheslav Kravtsov", "Slava Kravtsov"], "sport": "nba"},
-  {"names": ["Hamed Haddadi", "Hamed Ehaddadi"], "sport": "nba"},
-  {"names": ["Enes Freedom", "Enes Kanter", "Enes Kanter Freedom"], "sport": "nba"},
-  {"names": ["Kenyon Martin Jr.", "KJ Martin"], "sport": "nba"},
-  {"names": ["Nigel Hayes-Davis", "Nigel Hayes"], "sport": "nba"},
-  {"names": ["Alisson Becker", "Alisson"], "sport": "soccer"},
-  {"names": ["Kepa Arrizabalaga", "Kepa"], "sport": "soccer"},
-  {"names": ["Hervé Koffi", "Kouakou Herve Koffi"], "sport": "soccer"},
-  {"names": ["Kylian Mbappé", "Kylian Mbappe-Lottin"], "sport": "soccer"},
-  {"names": ["Sauce Gardner", "Ahmad Gardner"], "sport": "nfl"},
-  {"names": ["Fab Melo", "Fabricio de Melo"], "sport": "nba"},
-  {"names": ["Myke Henry", "Mycheal Henry"], "sport": "nba"},
-  {"names": ["Sheldon Mac", "Sheldon McClellan"], "sport": "nba"},
-  {"names": ["Ish Wainright", "Ishmail Wainright"], "sport": "nba"},
-  {"names": ["Jaxon Smith-Njigba", "Jaxson Smith-Njigba"], "sport": "nfl"},
-  {"names": ["JJ Peterka", "John-Jason Peterka"], "sport": "nhl"},
-  {"names": ["Michael Brandsegg-Nygård", "Michael Brandsegg-Nygrd"], "sport": "nhl"},
-  {"names": ["Antonio Martínez", "Toni Martínez"], "sport": "soccer"},
-  {"names": ["Youssef Lekhedim", "Youssef Enríquez"], "sport": "soccer"},
-  {"names": ["Carlos Benavídez", "Carlos Protesoni"], "sport": "soccer"},
-  {"names": ["Lilian Raolisoa", "Lilian Rao-Lisoa"], "sport": "soccer"},
-  {"names": ["Djibirin Harouna", "Harouna Djibirin"], "sport": "soccer"},
-  {"names": ["Lee Kang-In", "Kang-In Lee"], "sport": "soccer"},
-  {"names": ["Ezequiél Fernández", "Equi Fernández"], "sport": "soccer"},
-  {"names": ["Kouakou Gadou", "Joane Gadou"], "sport": "soccer"},
-  {"names": ["Kevin Omoruyi", "Kevin Carlos"], "sport": "soccer"},
-  {"names": ["Adrià Altimira", "Adrià Alti"], "sport": "soccer"},
-  {"names": ["Álex Calatrava", "Cala"], "sport": "soccer"},
-  {"names": ["Guemissongui Ouattara", "Abdoul Ouattara"], "sport": "soccer"},
-  {"names": ["Pierre Ganiou", "Ismaëlo Ganiou"], "sport": "soccer"},
-  {"names": ["Mezian Soares", "Mezian Mesloub"], "sport": "soccer"},
-  {"names": ["Ngal'ayel Mukau", "Ngal Ayel Mukau"], "sport": "soccer"},
-  {"names": ["Nianzou Kouassi", "Tanguy Nianzou"], "sport": "soccer"},
-  {"names": ["Jae-Sung Lee", "Lee Jae-Sung"], "sport": "soccer"},
-  {"names": ["Mathis Cherki", "Rayan Cherki"], "sport": "soccer"},
-  {"names": ["Naif Aguerd", "Nayef Aguerd"], "sport": "soccer"},
-  {"names": ["Franck Zambo", "Frank Anguissa"], "sport": "soccer"},
-  {"names": ["Enzo Boyomo", "Flavien Boyomo"], "sport": "soccer"},
-  {"names": ["Kike Barja", "Enrique Barja"], "sport": "soccer"},
-  {"names": ["Illia Zabarnyi", "Ilya Zabarnyi"], "sport": "soccer"},
-  {"names": ["Bote Baku", "Ridle Baku"], "sport": "soccer"},
-  {"names": ["Kouadio Kone", "Manu Koné"], "sport": "soccer"},
-  {"names": ["Junior Adamu", "Chukwubuike Adamu"], "sport": "soccer"},
-  {"names": ["Hee-Chan Hwang", "Hwang Hee-Chan"], "sport": "soccer"},
-  {"names": ["Woo-Yeong Jeong", "Jeong Woo-Yeong"], "sport": "soccer"},
-  {"names": ["Redouane Halal", "Redouane Halhal"], "sport": "soccer"},
-  {"names": ["Julian Chabot", "Jeff Chabot"], "sport": "soccer"},
-  {"names": ["Álvaro Fernández", "Álvaro Carreras"], "sport": "soccer"},
-  {"names": ["Andrés Castrín", "Andrés López"], "sport": "soccer"},
-  {"names": ["Joseph Nonge", "Joseph Boende"], "sport": "soccer"}
+  {
+   "names": [
+    "Neoklis Avdalas",
+    "Neo Avdalas",
+    "Neoklis Avidalas",
+    "Neo Avidalas"
+   ],
+   "sport": "college-basketball"
+  },
+  {
+   "names": [
+    "Jakob Poeltl",
+    "Jakob Pöltl"
+   ],
+   "sport": "college-basketball"
+  },
+  {
+   "names": [
+    "Klark Riethauser",
+    "Klark Reithauser"
+   ],
+   "sport": "college-basketball"
+  },
+  {
+   "names": [
+    "LaMichael James",
+    "LaMike James"
+   ],
+   "sport": "college-football"
+  },
+  {
+   "names": [
+    "D.J. Jacobs",
+    "David Jacobs"
+   ],
+   "sport": "college-football"
+  },
+  {
+   "names": [
+    "Aroson Randle Jr.",
+    "AJ Randle Jr."
+   ],
+   "sport": "college-football"
+  },
+  {
+   "names": [
+    "Demar Dotson Jr.",
+    "DJ Dotson"
+   ],
+   "sport": "college-football"
+  },
+  {
+   "names": [
+    "David Segarra III",
+    "Tre Segarra"
+   ],
+   "sport": "college-football"
+  },
+  {
+   "names": [
+    "Patrick Beverley",
+    "Patrick Beverly"
+   ],
+   "sport": "nba"
+  },
+  {
+   "names": [
+    "Gigi Datome",
+    "Luigi Datome"
+   ],
+   "sport": "nba"
+  },
+  {
+   "names": [
+    "Marcelo Huertas",
+    "Marcelinho Huertas"
+   ],
+   "sport": "nba"
+  },
+  {
+   "names": [
+    "Viacheslav Kravtsov",
+    "Slava Kravtsov"
+   ],
+   "sport": "nba"
+  },
+  {
+   "names": [
+    "Hamed Haddadi",
+    "Hamed Ehaddadi"
+   ],
+   "sport": "nba"
+  },
+  {
+   "names": [
+    "Enes Freedom",
+    "Enes Kanter",
+    "Enes Kanter Freedom"
+   ],
+   "sport": "nba"
+  },
+  {
+   "names": [
+    "Kenyon Martin Jr.",
+    "KJ Martin"
+   ],
+   "sport": "nba"
+  },
+  {
+   "names": [
+    "Nigel Hayes-Davis",
+    "Nigel Hayes"
+   ],
+   "sport": "nba"
+  },
+  {
+   "names": [
+    "Alisson Becker",
+    "Alisson"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Kepa Arrizabalaga",
+    "Kepa"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Hervé Koffi",
+    "Kouakou Herve Koffi"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Kylian Mbappé",
+    "Kylian Mbappe-Lottin"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Sauce Gardner",
+    "Ahmad Gardner"
+   ],
+   "sport": "nfl"
+  },
+  {
+   "names": [
+    "Fab Melo",
+    "Fabricio de Melo"
+   ],
+   "sport": "nba"
+  },
+  {
+   "names": [
+    "Myke Henry",
+    "Mycheal Henry"
+   ],
+   "sport": "nba"
+  },
+  {
+   "names": [
+    "Sheldon Mac",
+    "Sheldon McClellan"
+   ],
+   "sport": "nba"
+  },
+  {
+   "names": [
+    "Ish Wainright",
+    "Ishmail Wainright"
+   ],
+   "sport": "nba"
+  },
+  {
+   "names": [
+    "Jaxon Smith-Njigba",
+    "Jaxson Smith-Njigba"
+   ],
+   "sport": "nfl"
+  },
+  {
+   "names": [
+    "JJ Peterka",
+    "John-Jason Peterka"
+   ],
+   "sport": "nhl"
+  },
+  {
+   "names": [
+    "Michael Brandsegg-Nygård",
+    "Michael Brandsegg-Nygrd"
+   ],
+   "sport": "nhl"
+  },
+  {
+   "names": [
+    "Antonio Martínez",
+    "Toni Martínez"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Youssef Lekhedim",
+    "Youssef Enríquez"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Carlos Benavídez",
+    "Carlos Protesoni"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Lilian Raolisoa",
+    "Lilian Rao-Lisoa"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Djibirin Harouna",
+    "Harouna Djibirin"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Lee Kang-In",
+    "Kang-In Lee"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Ezequiél Fernández",
+    "Equi Fernández"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Kouakou Gadou",
+    "Joane Gadou"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Kevin Omoruyi",
+    "Kevin Carlos"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Adrià Altimira",
+    "Adrià Alti"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Álex Calatrava",
+    "Cala"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Guemissongui Ouattara",
+    "Abdoul Ouattara"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Pierre Ganiou",
+    "Ismaëlo Ganiou"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Mezian Soares",
+    "Mezian Mesloub"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Ngal'ayel Mukau",
+    "Ngal Ayel Mukau"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Nianzou Kouassi",
+    "Tanguy Nianzou"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Jae-Sung Lee",
+    "Lee Jae-Sung"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Mathis Cherki",
+    "Rayan Cherki"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Naif Aguerd",
+    "Nayef Aguerd"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Franck Zambo",
+    "Frank Anguissa"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Enzo Boyomo",
+    "Flavien Boyomo"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Kike Barja",
+    "Enrique Barja"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Illia Zabarnyi",
+    "Ilya Zabarnyi"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Bote Baku",
+    "Ridle Baku"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Kouadio Kone",
+    "Manu Koné"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Junior Adamu",
+    "Chukwubuike Adamu"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Hee-Chan Hwang",
+    "Hwang Hee-Chan"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Woo-Yeong Jeong",
+    "Jeong Woo-Yeong"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Redouane Halal",
+    "Redouane Halhal"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Julian Chabot",
+    "Jeff Chabot"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Álvaro Fernández",
+    "Álvaro Carreras"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Andrés Castrín",
+    "Andrés López"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Joseph Nonge",
+    "Joseph Boende"
+   ],
+   "sport": "soccer"
+  },
+  {
+   "names": [
+    "Armani Eusebio",
+    "Amari Eusebio"
+   ],
+   "sport": "college-football"
+  }
  ]
 }

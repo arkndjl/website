@@ -292,7 +292,7 @@ def transactions(V, since, live=None):
                 t = '%s %s' % (r['n'], verb) + (' · %s' % r['to'] if r.get('to') else '')
                 s = line
             team = (fr or r.get('to')) if college else None
-            at = times.get((sp, r['n'], r.get('h')))
+            at = r.get('at') or times.get((sp, r['n'], r.get('h')))
             out.append(item(rid, r['d'], 'arkboard', 'portal' if college else 'move', TAG[sp], t, w, s, href,
                             at=at if at and et_day(at) == r['d'] else None,
                             logo=school_logo(team) if college else pro_logo(sp, r.get('to') or r.get('fr')), sp=sp))

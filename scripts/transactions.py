@@ -208,6 +208,8 @@ def pro(sport):
             club[m['pid']] = to or fr if k not in ('waived',) else fr
         r = {'d': m['d'], 'n': m['player'], 'pos': pos_of(m, fr or to), 'k': LABEL.get(k, k), 'fr': fr, 'to': to,
              'h': m['head']}
+        if m.get('ts'):
+            r['at'] = m['ts'] * 1000     # RotoWire's own time for the item (ms); absent = only the day is known
         if k == 'trade':
             r['picks'] = parse_picks(m.get('body'), fr, to, m['player'])
         # one row a move: RotoWire often writes a trade twice ("Being traded to Jaguars", then "Sent to Jacksonville")
@@ -220,15 +222,20 @@ def pro(sport):
                 # second item about one release is not a second release a day later)
                 keep = {f: prev[f] for f in (('fr',) if k == 'trade' else ('fr', 'd')) if prev.get(f) and not (f == 'fr' and r.get('fr'))}
                 r0.setdefault(id(prev), prev['d'])
+                at0 = prev.get('at')
                 prev.update(r)
                 prev.update(keep)
+                if 'd' in keep:      # the kept day's own time, never the later item's
+                    prev.pop('at', None)
+                    if at0: prev['at'] = at0
             continue
         seen[key] = r
         rows.append(r)
     if college:               # a player on the pro feed who enters the portal (Trey Kaufman-Renn, NBA feed, Aug 2026)
         for m in RM.moves(RM.SITE[PRO_OF[sport]]):
             if m['kind'] == 'exit' and PORTAL.search(m['head']):
-                rows.append({'d': m['d'], 'n': m['player'], 'pos': m['pos'], 'k': 'exit', 'fr': None, 'to': None, 'h': m['head']})
+                rows.append({'d': m['d'], 'n': m['player'], 'pos': m['pos'], 'k': 'exit', 'fr': None, 'to': None, 'h': m['head'],
+                             **({'at': m['ts'] * 1000} if m.get('ts') else {})})
     for h in _hand().get(sport, []):      # hand entries win
         hit = next((r for r in rows if r['k'] == 'trade' and r['n'] == h['player'] and abs(
             (datetime.fromisoformat(r['d']) - datetime.fromisoformat(h['d'])).days) <= 3), None)

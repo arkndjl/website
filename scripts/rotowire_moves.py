@@ -20,6 +20,7 @@ with it; the depth chart builds call fix_depth() so a moved player leaves his ol
   python3 scripts/rotowire_moves.py                  # every sport: new news, then any unfinished backfill
   python3 scripts/rotowire_moves.py football --calls 900
   python3 scripts/rotowire_moves.py --recent 3       # also re-read the last 3 days
+  python3 scripts/rotowire_moves.py --recent 30 --times 2000   # and read each move's own time (40 a run otherwise)
 """
 import json
 import os
@@ -346,9 +347,9 @@ def save(sp, S):
     os.replace(p + '.tmp', p)
 
 
-def _feed(sp, last):
+def _feed(sp, last, n=25):
     u = f'https://www.rotowire.com/{sp}/ajax/get-more-updates.php?' + urllib.parse.urlencode(
-        {'type': 'sport', 'itemID': 1, 'lastUpdateTime': last, 'numUpdates': 25})
+        {'type': 'sport', 'itemID': 1, 'lastUpdateTime': last, 'numUpdates': n})
     return json.loads(RW._get(u))
 
 
@@ -357,6 +358,43 @@ def _day(s):
         return datetime.strptime(s.strip(), '%B %d, %Y').date().isoformat()
     except (ValueError, AttributeError):
         return None
+
+
+TIMES = [40]     # extra calls a run may spend on moves' own times (--times N)
+PT = None
+
+
+def _ts(t):
+    """the feed's "2026-12-01 14:54:35.510" (US Pacific, checked against the headline pages' datePublished) -> epoch seconds"""
+    global PT
+    if PT is None:
+        from zoneinfo import ZoneInfo
+        PT = ZoneInfo('America/Los_Angeles')
+    return round(datetime.strptime(t[:19], '%Y-%m-%d %H:%M:%S').replace(tzinfo=PT).timestamp())
+
+
+def _stamp(sp, S, items, last, new_last):
+    """a move's own time (`ts`). An item shows its day only, but a call for n items answers with the time of the nth
+    (`newLastUpdateTime`), so a move at place i of a page costs one call for i + 1 items from the same start; the last
+    item of the page is free. Inside the run's budget; a move it misses is read when a later run pages past it."""
+    for i, it in enumerate(items):
+        d = _day(it['day'])
+        m = S['moves'].get(f"{it.get('pid')}:{d}:{it['head']}") if d else None
+        if m is None or m.get('ts'):
+            continue
+        t = new_last if i == len(items) - 1 else None
+        if t is None and TIMES[0] > 0:
+            TIMES[0] -= 1
+            try:
+                t = _feed(sp, last, i + 1).get('newLastUpdateTime')
+            except Exception as e:  # noqa: BLE001
+                print(f'rotowire moves {sp}: time of {it["player"]}: {e}')
+            time.sleep(0.25)
+        if t:
+            try:
+                m['ts'] = _ts(t)
+            except ValueError:
+                pass
 
 
 def _add(S, items, fetched):
@@ -419,6 +457,7 @@ def walk(sp, calls=CALLS, recent=0):
             used += 1
             items = RW.parse(sp, d.get('updatesHTML') or '')
             added += _add(S, items, now)
+            _stamp(sp, S, items, last, d.get('newLastUpdateTime'))
             last = d.get('newLastUpdateTime')
             if kd == 'back':
                 S['oldest'] = START[sp] if d.get('noMoreUpdates') or not last or last <= START[sp] else last
@@ -706,6 +745,9 @@ if __name__ == '__main__':
     if '--calls' in sys.argv:
         args = [a for a in args if a != str(calls)]
     recent = int(sys.argv[sys.argv.index('--recent') + 1]) if '--recent' in sys.argv else 0
+    if '--times' in sys.argv:
+        TIMES[0] = int(sys.argv[sys.argv.index('--times') + 1])
+        args = [a for a in args if a != str(TIMES[0])]
     args = [a for a in args if a != str(recent)]
     for sp in (args or SPORTS):
         walk(sp, calls, recent)
