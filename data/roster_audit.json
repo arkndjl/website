@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-02T07:15Z",
+ "asof": "2026-12-02T09:27Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -213,7 +213,7 @@
      "rows": 597
     },
     "static/data/nba-proj.json": {
-     "flags": 6,
+     "flags": 5,
      "rows": 512
     },
     "static/data/nba-xpm/2027.json": {
@@ -222,7 +222,7 @@
     },
     "static/data/pctl-nba.json": {
      "flags": 4,
-     "rows": 484
+     "rows": 485
     },
     "static/data/xaav-nba.json": {
      "flags": 0,
@@ -319,24 +319,6 @@
      "pos": "C",
      "rotowire": "FA",
      "site": "FA"
-    },
-    {
-     "d": "2026-11-12",
-     "field": "tm",
-     "file": "static/data/nba-proj.json",
-     "flag": "moved",
-     "head": "Assigned to Grand Rapids",
-     "kind": "down",
-     "move": {
-      "d": "2026-11-12",
-      "head": "Assigned to Grand Rapids",
-      "kind": "down"
-     },
-     "pid": "6614",
-     "player": "Ryan Nembhard",
-     "pos": "PG",
-     "rotowire": "DEN",
-     "site": "CHO"
     },
     {
      "d": "2026-11-08",
@@ -485,16 +467,16 @@
    ],
    "joined": 0,
    "players": 610,
-   "rows": 2077
+   "rows": 2078
   },
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 12,
-     "rows": 2167
+     "flags": 11,
+     "rows": 2166
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 9,
+     "flags": 8,
      "rows": 625
     },
     "static/data/nfl-war.json": {
@@ -510,7 +492,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 69,
+     "flags": 50,
      "rows": 1650
     }
    },
@@ -622,24 +604,6 @@
      "pos": "K",
      "rotowire": "FA",
      "site": "KC"
-    },
-    {
-     "d": "2026-11-24",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Let go by Seattle",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-24",
-      "head": "Let go by Seattle",
-      "kind": "waived"
-     },
-     "pid": "19593",
-     "player": "Avery Smith",
-     "pos": "CB",
-     "rotowire": "FA",
-     "site": "LAC"
     },
     {
      "d": "2026-08-30",
@@ -1056,6 +1020,24 @@
      "site": "BAL"
     },
     {
+     "d": "2026-11-30",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Cut by Carolina",
+     "kind": "waived",
+     "move": {
+      "d": "2026-11-30",
+      "head": "Cut by Carolina",
+      "kind": "waived"
+     },
+     "pid": "14370",
+     "player": "AJ Dillon",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "CAR"
+    },
+    {
      "d": "2026-11-18",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2100,24 +2082,6 @@
      "site": "CLE"
     },
     {
-     "d": "2026-11-30",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Cut by Carolina",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-30",
-      "head": "Cut by Carolina",
-      "kind": "waived"
-     },
-     "pid": "14370",
-     "player": "AJ Dillon",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "CAR"
-    },
-    {
      "d": "2026-11-11",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2277,7 +2241,7 @@
      "player": "LaJohntay Wester",
      "pos": "WR",
      "rotowire": "FA",
-     "site": "BAL"
+     "site": "NYG"
     },
     {
      "d": "2026-10-26",
@@ -2550,108 +2514,22 @@
      "site": "NO"
     },
     {
-     "d": "2026-12-01",
+     "d": "2026-11-30",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
-     "flag": "moved",
-     "head": "Not yet ready to practice",
-     "kind": null,
-     "move": null,
-     "pid": "16070",
-     "player": "Coby Bryant",
-     "pos": "S",
-     "rotowire": "CHI",
-     "site": "SEA"
-    },
-    {
-     "d": "2026-12-01",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Goes unclaimed, reaches free agency",
-     "kind": null,
+     "flag": "practice",
+     "head": "Slated to join Falcons' practice squad",
+     "kind": "practice",
      "move": {
       "d": "2026-11-30",
-      "head": "Let go by Minnesota",
-      "kind": "waived"
+      "head": "Slated to join Falcons' practice squad",
+      "kind": "practice"
      },
-     "pid": "14376",
-     "player": "Jauan Jennings",
-     "pos": "WR",
+     "pid": "13491",
+     "player": "Daniel Jones",
+     "pos": "QB",
      "rotowire": "FA",
-     "site": "MIN"
-    },
-    {
-     "d": "2026-11-20",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Cut by New Orleans",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-20",
-      "head": "Cut by New Orleans",
-      "kind": "waived"
-     },
-     "pid": "12606",
-     "player": "Justin Reid",
-     "pos": "S",
-     "rotowire": "FA",
-     "site": "NO"
-    },
-    {
-     "d": "2026-09-09",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Let go from Saints' practice squad",
-     "kind": "waived",
-     "move": {
-      "d": "2026-09-09",
-      "head": "Let go from Saints' practice squad",
-      "kind": "waived"
-     },
-     "pid": "14980",
-     "player": "Jonah Williams",
-     "pos": "OL",
-     "rotowire": "FA",
-     "site": "ARI"
-    },
-    {
-     "d": "2026-12-01",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Let go from Arizona",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-01",
-      "head": "Let go from Arizona",
-      "kind": "waived"
-     },
-     "pid": "10907",
-     "player": "Andrew Billings",
-     "pos": "DL",
-     "rotowire": "FA",
-     "site": "ARI"
-    },
-    {
-     "d": "2026-09-28",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Let go from practice squad",
-     "kind": "waived",
-     "move": {
-      "d": "2026-09-28",
-      "head": "Let go from practice squad",
-      "kind": "waived"
-     },
-     "pid": "13649",
-     "player": "Clelin Ferrell",
-     "pos": "EDGE",
-     "rotowire": "FA",
-     "site": "MIA"
+     "site": "ATL"
     },
     {
      "d": "2026-10-26",
@@ -2672,20 +2550,6 @@
      "site": "NO"
     },
     {
-     "d": "2026-11-15",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "moved",
-     "head": "Cleared to return for Week 10",
-     "kind": null,
-     "move": null,
-     "pid": "18602",
-     "player": "Jordan Hancock",
-     "pos": "S",
-     "rotowire": "BUF",
-     "site": "FA"
-    },
-    {
      "d": "2026-08-21",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -2704,24 +2568,6 @@
      "site": "FA"
     },
     {
-     "d": "2026-11-24",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Let go by Tampa Bay",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-24",
-      "head": "Let go by Tampa Bay",
-      "kind": "waived"
-     },
-     "pid": "11841",
-     "player": "Cooper Rush",
-     "pos": "QB",
-     "rotowire": "FA",
-     "site": "ATL"
-    },
-    {
      "d": "2026-11-27",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -2737,43 +2583,7 @@
      "player": "John FitzPatrick",
      "pos": "TE",
      "rotowire": "FA",
-     "site": "KC"
-    },
-    {
-     "d": "2026-11-23",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Done for season with knee injury",
-     "kind": null,
-     "move": {
-      "d": "2026-09-30",
-      "head": "Signs to active roster",
-      "kind": "up"
-     },
-     "pid": "17718",
-     "player": "Chris Braswell",
-     "pos": "EDGE",
-     "rotowire": "FA",
-     "site": "HOU"
-    },
-    {
-     "d": "2026-10-13",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Let go by Jets",
-     "kind": "waived",
-     "move": {
-      "d": "2026-09-15",
-      "head": "Inks PS deal with Gang Green",
-      "kind": "practice"
-     },
-     "pid": "14432",
-     "player": "Tyler Johnson",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "NYJ"
+     "site": "GB"
     },
     {
      "d": "2026-09-16",
@@ -2866,24 +2676,6 @@
      "site": "NO"
     },
     {
-     "d": "2026-12-01",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Waived by Dallas",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-01",
-      "head": "Waived by Dallas",
-      "kind": "waived"
-     },
-     "pid": "7421",
-     "player": "Von Miller",
-     "pos": "EDGE",
-     "rotowire": "FA",
-     "site": "DAL"
-    },
-    {
      "d": "2026-11-16",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -2938,24 +2730,6 @@
      "site": "FA"
     },
     {
-     "d": "2026-09-04",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Let go with injury settlement",
-     "kind": "waived",
-     "move": {
-      "d": "2026-08-30",
-      "head": "Waived/injured by Kansas City",
-      "kind": "waived"
-     },
-     "pid": "16291",
-     "player": "Chris Oladokun",
-     "pos": "QB",
-     "rotowire": "FA",
-     "site": "KC"
-    },
-    {
      "d": "2026-09-22",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -2992,42 +2766,6 @@
      "site": "CAR"
     },
     {
-     "d": "2026-12-01",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Waived by the Cowboys",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-01",
-      "head": "Waived by the Cowboys",
-      "kind": "waived"
-     },
-     "pid": "16145",
-     "player": "Juanyeh Thomas",
-     "pos": "S",
-     "rotowire": "FA",
-     "site": "DAL"
-    },
-    {
-     "d": "2026-09-15",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Let go by New England",
-     "kind": "waived",
-     "move": {
-      "d": "2026-09-02",
-      "head": "Joins New England's practice squad",
-      "kind": "practice"
-     },
-     "pid": "15701",
-     "player": "Shane Zylstra",
-     "pos": "TE",
-     "rotowire": "FA",
-     "site": "DET"
-    },
-    {
      "d": "2026-11-09",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3046,6 +2784,24 @@
      "site": "CLE"
     },
     {
+     "d": "2026-11-10",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Goes on practice squad injured list",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-10",
+      "head": "Goes on practice squad injured list",
+      "kind": "practice"
+     },
+     "pid": "16321",
+     "player": "Stone Smartt",
+     "pos": "TE",
+     "rotowire": "FA",
+     "site": "NYJ"
+    },
+    {
      "d": "2026-09-01",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3062,24 +2818,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "ATL"
-    },
-    {
-     "d": "2026-11-30",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "moved",
-     "head": "Joins the Bolts",
-     "kind": "sign",
-     "move": {
-      "d": "2026-11-30",
-      "head": "Joins the Bolts",
-      "kind": "sign"
-     },
-     "pid": "17319",
-     "player": "Jaleel McLaughlin",
-     "pos": "RB",
-     "rotowire": "LAC",
-     "site": "FA"
     },
     {
      "d": "2026-10-22",
@@ -3116,24 +2854,6 @@
      "pos": "DL",
      "rotowire": "FA",
      "site": "FA"
-    },
-    {
-     "d": "2026-08-24",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Let go by Raiders",
-     "kind": "waived",
-     "move": {
-      "d": "2026-08-16",
-      "head": "Signs with Vegas",
-      "kind": "sign"
-     },
-     "pid": "11849",
-     "player": "Noah Brown",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "WAS"
     },
     {
      "d": "2026-09-01",
@@ -3316,60 +3036,6 @@
      "site": "HOU"
     },
     {
-     "d": "2026-12-01",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Cut by Houston",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-01",
-      "head": "Cut by Houston",
-      "kind": "waived"
-     },
-     "pid": "16342",
-     "player": "Ja'Marcus Ingram",
-     "pos": "CB",
-     "rotowire": "FA",
-     "site": "HOU"
-    },
-    {
-     "d": "2026-12-01",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Waived by Eagles",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-01",
-      "head": "Waived by Eagles",
-      "kind": "waived"
-     },
-     "pid": "18499",
-     "player": "Jaydon Blue",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "PHI"
-    },
-    {
-     "d": "2026-12-01",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Cut by G-Men",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-01",
-      "head": "Cut by G-Men",
-      "kind": "waived"
-     },
-     "pid": "15532",
-     "player": "Jason Pinnock",
-     "pos": "S",
-     "rotowire": "FA",
-     "site": "NYG"
-    },
-    {
      "d": "2026-09-03",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3424,24 +3090,6 @@
      "site": "TB"
     },
     {
-     "d": "2026-11-23",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Cut by Atlanta",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-23",
-      "head": "Cut by Atlanta",
-      "kind": "waived"
-     },
-     "pid": "16130",
-     "player": "Christian Harris",
-     "pos": "EDGE",
-     "rotowire": "FA",
-     "site": "ATL"
-    },
-    {
      "d": "2026-11-30",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3458,42 +3106,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "JAX"
-    },
-    {
-     "d": "2026-12-01",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Waived by Chicago",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-01",
-      "head": "Waived by Chicago",
-      "kind": "waived"
-     },
-     "pid": "12778",
-     "player": "Isaac Yiadom",
-     "pos": "CB",
-     "rotowire": "FA",
-     "site": "NO"
-    },
-    {
-     "d": "2026-09-09",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Let go from Saints' practice squad",
-     "kind": "waived",
-     "move": {
-      "d": "2026-09-09",
-      "head": "Let go from Saints' practice squad",
-      "kind": "waived"
-     },
-     "pid": "14980",
-     "player": "Jonah Williams",
-     "pos": "EDGE",
-     "rotowire": "FA",
-     "site": "NO"
     },
     {
      "d": "2026-09-17",
@@ -3710,6 +3322,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "CAR"
+    },
+    {
+     "d": "2026-11-30",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Set to join Giants' practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-30",
+      "head": "Set to join Giants' practice squad",
+      "kind": "practice"
+     },
+     "pid": "18567",
+     "player": "LaJohntay Wester",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "NYG"
     },
     {
      "d": "2026-11-09",
@@ -3997,7 +3627,7 @@
      "player": "LaJohntay Wester",
      "pos": "WR",
      "rotowire": "FA",
-     "site": "BAL"
+     "site": "NYG"
     },
     {
      "d": "2026-11-14",
@@ -4196,6 +3826,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "CLE"
+    },
+    {
+     "d": "2026-11-30",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Cut by Carolina",
+     "kind": "waived",
+     "move": {
+      "d": "2026-11-30",
+      "head": "Cut by Carolina",
+      "kind": "waived"
+     },
+     "pid": "14370",
+     "player": "AJ Dillon",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "CAR"
     },
     {
      "d": "2026-11-18",
@@ -5224,24 +4872,6 @@
      "site": "IND"
     },
     {
-     "d": "2026-11-30",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Cut by Carolina",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-30",
-      "head": "Cut by Carolina",
-      "kind": "waived"
-     },
-     "pid": "14370",
-     "player": "AJ Dillon",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "CAR"
-    },
-    {
      "d": "2026-11-11",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -5566,24 +5196,6 @@
      "site": "NO"
     },
     {
-     "d": "2026-12-01",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "released",
-     "head": "Goes unclaimed, reaches free agency",
-     "kind": null,
-     "move": {
-      "d": "2026-11-30",
-      "head": "Let go by Minnesota",
-      "kind": "waived"
-     },
-     "pid": "14376",
-     "player": "Jauan Jennings",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "MIN"
-    },
-    {
      "d": "2026-11-30",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -5730,7 +5342,7 @@
    ],
    "joined": 0,
    "players": 2363,
-   "rows": 8208
+   "rows": 8207
   },
   "nhl": {
    "by_file": {
@@ -5744,11 +5356,11 @@
     },
     "static/data/nhl-war/2027.json": {
      "flags": 2,
-     "rows": 875
+     "rows": 878
     },
     "static/data/pctl-nhl.json": {
      "flags": 2,
-     "rows": 875
+     "rows": 878
     },
     "static/data/xaav-nhl.json": {
      "flags": 16,
@@ -6111,7 +5723,7 @@
    ],
    "joined": 0,
    "players": 1453,
-   "rows": 3271
+   "rows": 3277
   }
  }
 }
