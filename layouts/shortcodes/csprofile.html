@@ -22,7 +22,7 @@
     </div>
     <ul class="csprofile__stats">
       {{- range $p.stats }}
-      {{- $v := .v }}{{ if eq .k "FACEIT level" }}{{ $v = $lvl }}{{ else if eq .k "FACEIT elo" }}{{ $v = $elo }}{{ end }}
+      {{- $v := .v }}{{ if eq .k "FACEIT level" }}{{ $v = $lvl }}{{ else if eq .k "FACEIT elo" }}{{ $v = $elo }}{{ else if eq .k "ESEA seasons" }}{{ $n := len $.Site.Data.cs.results.esea }}{{ with $.Site.Data.esea }}{{ with .record }}{{ if .played }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ end }}{{ $v = $n }}{{ end }}
       <li><span class="csprofile__v">{{ $v }}</span><span class="csprofile__k">{{ .k }}{{ with .src }} <i>({{ . }})</i>{{ end }}</span></li>
       {{- end }}
       {{- /* CS2 FV on the pro prospects scale: ESEA can't be graded there, so a provisional floor grade

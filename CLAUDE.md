@@ -226,6 +226,16 @@
 - A team is out of the playoffs at its second series loss (double elimination; scripts/esea_milestones.py reads `bracket.odds.po.out`
   while the season runs). S59 rankings rank by world rank (data/esea_world.json), never a power rank.
 
+## LAURSEN_111 page layout (content/laursen_111.md; Dec 2)
+
+- Views of one thing sit as subtabs: social (followers, twitch, youtube, tiktok, insights) and stats (profile, daily, pugs, splits,
+  with 1NT: his 1NT career line and division ranks). achievements holds the wall and results.exe. The old hashes still open
+  (`#social`, `#stats`, `#clips`, `#1nt`). A new window goes into the subtab it belongs to.
+- Counts are read, never typed: the profile's ESEA seasons tile counts `results.esea` in data/cs.json plus the live season
+  (csprofile.html, the same as lzwall.html); the live row of results.exe reads the season's division, record and playoff state
+  from n1seasons. Between playoff series the hero's NEXT LIVE reads the bracket slot (`esea/pending.html`).
+- Daily recap card: a game's number on the rating chart sits above the line on a plate of its column's colour, never on the map tag.
+
 ## 1NT accolades (1NT > accolades, /1nt/#accolades; Noah, Nov 30)
 
 - `scripts/esea_accolades.py` -> `data/esea_accolades.json` (esea.yml after milestones; `--test`), drawn by `layouts/shortcodes/n1acc.html`

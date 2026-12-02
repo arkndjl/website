@@ -111,7 +111,7 @@ html:has(.lz) .wintable__scroll{background:var(--win-well);border-color:var(--wi
     <span><a href="{{ "1nt/" | relURL }}">1NT</a> vs <b>{{ .opp.name }}</b></span>
     <span data-n1-at="{{ .at }}">{{ (time.In "America/New_York" (time (int (div .at 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span>
     <span class="lz-dim" data-n1-count="{{ .at }}"></span>
-    {{- else }}<span class="lz-tick__k">NEXT LIVE</span><span class="lz-dim">–</span>{{ end }}
+    {{- else }}<span class="lz-tick__k">NEXT LIVE</span>{{ with partial "esea/pending.html" . }}<span><a href="{{ "1nt/" | relURL }}">1NT</a> <b>{{ .n }}</b> vs {{ range $i, $c := .cands }}{{ if $i }} <span class="lz-dim">or</span> {{ end }}<b>{{ $c.name }}</b>{{ else }}<b>{{ .opp }}</b>{{ end }}</span>{{ with .at }}<span data-n1-at="{{ . }}">{{ (time.In "America/New_York" (time (int (div . 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span><span class="lz-dim" data-n1-count="{{ . }}"></span>{{ end }}{{ else }}<span class="lz-dim">no match scheduled</span>{{ end }}{{ end }}
   </p>
 </header>
 {{ .Inner }}
