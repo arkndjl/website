@@ -250,7 +250,7 @@ def restate(root=ROOT, quiet=False):
         return n
     rw(P('static', 'data', 'cfb-past.json'), cfb_past, compact=True)
     # basketball
-    for f in ('cbb-all.json', 'cbb-past.json', 'cbb-intl.json'):
+    for f in ('cbb-all.json', 'cbb-past.json', 'cbb-past-end.json', 'cbb-intl.json'):
         rw(P('static', 'data', f), lambda A: restate_cols(A, 'cbb'), compact=True)
     rw(P('data', 'cbb.json'), lambda A: restate_obj(A, 'cbb', skip=('fvTable',)))
     rw(P('data', 'cbb_recruits.json'), lambda A: restate_obj(A['classes'], 'cbb'))

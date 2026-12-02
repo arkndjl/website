@@ -3,13 +3,14 @@
        NCAA D-II and D-III players (static/data/cbb-lowdiv.json, scripts/cbb_lowdiv.py, with D-1%), graded on the 20-80
        FV scale, fetched and rendered by the browser 50 to a page.
        {{< cbbboard title="..." tab="all" >}}
-       A season select swaps in a past preseason board as the model graded it (static/data/cbb-past.json, written by
-       scripts/cbb_fit.py: out of fold for 2009-10 to 2015-16, forward for later boards), with what became of each player.
+       A season select swaps in a past season's last board (static/data/cbb-past-end.json, written by scripts/cbb_past_end.py:
+       the live board's arithmetic at draft week, class held out for 2009-10 to 2015-16, forward for later boards), with
+       what became of each player. The preseason record stays in static/data/cbb-past.json (scripts/cbb_fit.py).
        Filters (position, type, team, conference, class, age, FV, newcomers), click-to-sort headers, a scouting
        report when a name is clicked, GFX export, and the filters kept in the address (#cbb:pos=G). */ -}}
 {{- $d := site.Data.cbb -}}
 {{- $id := .Get "id" | default "cbb" -}}
-<div class="win cfb cbb" data-cbb="{{ $id }}" data-cbb-src="{{ "data/cbb-all.json" | relURL }}" data-cbb-past="{{ "data/cbb-past.json" | relURL }}" data-cbb-intl="{{ "data/cbb-intl.json" | relURL }}" data-cbb-low="{{ "data/cbb-lowdiv.json" | relURL }}"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }}
+<div class="win cfb cbb" data-cbb="{{ $id }}" data-cbb-src="{{ "data/cbb-all.json" | relURL }}" data-cbb-past="{{ "data/cbb-past-end.json" | relURL }}" data-cbb-intl="{{ "data/cbb-intl.json" | relURL }}" data-cbb-low="{{ "data/cbb-lowdiv.json" | relURL }}"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }}
      data-gfx-cols="RK,Player,FV,±,Pos,School,Class,Age,Ht / Wt,XPM"{{ with site.Data.cbb_live | default $d }} data-gfx-date="updated {{ (time .asof).Format "Jan 2, 2006" | lower }}"{{ end }}>
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-basketball"/></svg>{{ .Get "title" | default "cbb_board.exe" }}<span class="win__cursor" aria-hidden="true">_</span></span>
@@ -17,7 +18,7 @@
   </div>
   <form class="cfb__bar" data-cbb-bar hidden onsubmit="return false" aria-label="filter the players">
     <label class="cfb__field cfb__field--grow"><span>find</span><input type="search" name="q" placeholder="player or school" autocomplete="off"></label>
-    <label class="cfb__field" title="a past season shows that year's preseason board as the model grades it, with each player's NBA outcome"><span>season</span><select name="season" data-cbb-season data-gfx-season>
+    <label class="cfb__field" title="a past season shows that season's last board (draft week), with each player's NBA outcome"><span>season</span><select name="season" data-cbb-season data-gfx-season>
       <option value="">2026-27</option>{{ range seq 2026 -1 2010 }}<option value="{{ . }}">{{ sub . 1 }}-{{ substr (string .) 2 2 }}</option>{{ end }}
     </select></label>
     <button type="button" class="cfb__btn cfb__toggle" data-cbb-toggle aria-expanded="false">filters <span data-cbb-active></span></button>

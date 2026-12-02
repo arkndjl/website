@@ -413,6 +413,12 @@
 - After any change to cbb_fit.py's models, the board stage, the minutes weights or cbb_live_backtest.py: run cbb_fit.py,
   cbb_draftday.py, then `python3 scripts/cbb_live_cal.py` (needs cbb_careers_kit.py and the research rows of
   `scripts/research/cbb_fvdist_dec02/build.py`). A live map is only ever fit on the code path the live board runs.
+- Past seasons (Noah, Dec 2): the board's season select shows each season's last board, `static/data/cbb-past-end.json`
+  (`scripts/cbb_past_end.py`, by hand after cbb_live_cal.py: the live arithmetic at draft week on that June's draft boards,
+  class held out for 2009-10 to 2015-16; `preFv` / `preRk` keep the preseason grade). Against the preseason model board the
+  top 30 became 47.1 FV against 40.6 (squared error t -12.19, 7 of 7). `static/data/cbb-past.json` stays the preseason
+  record for rookies.py, fv_mean_games.py and the calibration. Group drift in the preseason model since 2017 (returning
+  centers over, newcomer guards under) is retest `cbb_pre_group_drift`.
 - Tests and failures: `scripts/research/cbb_fvdist_dec02/` (`prereg.md` first). Failed: the end map by calendar, headline
   stretches, June rank inputs, age against class in the odds, a recruit top-five term; the minutes term in the odds passed with
   its size unfound (retests `cbb_map_weight_by_date`, `cbb_june_rank_inputs`, `cbb_odds_age_class`, `cbb_recruit_top5_gap`,
