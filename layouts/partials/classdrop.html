@@ -12,7 +12,7 @@
     var lbl = a > 5 ? '5-star+' : a + ' ARK stars', s = '<span class="cfbrc__ark' + (a > 5 ? ' is-plus' : '') + '" style="--n:' + Math.min(a, 5) + '" role="img" aria-label="' + lbl + '" title="' + lbl + '"><i></i></span>';
     return a > 5 ? '<span class="cfbrc__glow">' + s + '<span class="cfbrc__plus" aria-hidden="true">+</span></span>' : s;
   }
-  // signed = teal pen, verbal commitment = lilac check (layouts/partials/recstatus.html, the same marks); no mark when no source says
+  // signed = pencil, verbal commitment = lilac check (layouts/partials/recstatus.html, the same marks); no mark when no source says
   function st(sg) { return sg === 1 ? '<span class="rcst rcst--sg" role="img" aria-label="signed" title="signed"></span>' : sg === 0 ? '<span class="rcst rcst--vb" role="img" aria-label="verbal commitment" title="verbal commitment (not signed)"></span>' : ''; }
   function shut(table) { table.querySelectorAll('tr.cfb__detail').forEach(function (d) { d.remove(); }); }
   function render(team, yr, Y, t, today, fvL) {
