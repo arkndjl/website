@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-02T02:48:40Z",
+ "asof": "2026-12-02T05:09:48Z",
  "pre": {
   "registered": "2026-10-21",
   "window": 300,
@@ -2539,18 +2539,18 @@
    "status": "on",
    "stopped": null,
    "n": 1,
-   "clvN": 0,
-   "clvRet": null,
+   "clvN": 1,
+   "clvRet": -0.0525,
    "clvT": null,
-   "days": 0,
-   "beat": null,
-   "settled": 0,
+   "days": 1,
+   "beat": 0.0,
+   "settled": 1,
    "w": 0,
-   "l": 0,
-   "roi": null,
+   "l": 1,
+   "roi": -1.0,
    "week": {
-    "n": 0,
-    "clvRet": null,
+    "n": 1,
+    "clvRet": -0.0525,
     "clvT": null
    },
    "exp": {
@@ -2558,6 +2558,11 @@
     "beat": 0.934,
     "roi": 0.055,
     "n": 61
+   },
+   "vsExp": {
+    "gap": -0.1542,
+    "z": -1.66,
+    "read": "in line"
    },
    "check": {
     "n": 0,
@@ -2596,19 +2601,25 @@
    },
    "drift": {
     "mu1": 0.0241,
-    "n": 0,
+    "n": 1,
     "sd": 0.093,
     "rho": 0.078,
     "lo": -2.944,
     "hi": 2.944,
     "state": "watching",
     "at": null,
-    "llr": 0.0,
-    "info": 0.0,
-    "real": null,
-    "realSe": null,
+    "llr": -0.44,
+    "info": 0.07,
+    "real": -6.066,
+    "realSe": 3.865,
     "need": 88,
-    "path": []
+    "path": [
+     [
+      "2026-12-01",
+      1,
+      -0.44
+     ]
+    ]
    }
   },
   {
@@ -2751,7 +2762,7 @@
    "since": "2026-11-15",
    "status": "on",
    "stopped": null,
-   "n": 0,
+   "n": 1,
    "clvN": 0,
    "clvRet": null,
    "clvT": null,
@@ -3274,19 +3285,19 @@
    "status": "on",
    "stopped": null,
    "n": 27,
-   "clvN": 26,
-   "clvRet": 0.0545,
-   "clvT": 2.35,
-   "days": 12,
-   "beat": 0.692,
-   "settled": 26,
-   "w": 16,
+   "clvN": 27,
+   "clvRet": 0.0605,
+   "clvT": 2.62,
+   "days": 13,
+   "beat": 0.704,
+   "settled": 27,
+   "w": 17,
    "l": 10,
-   "roi": 0.1494,
+   "roi": 0.1769,
    "week": {
-    "n": 7,
-    "clvRet": 0.1537,
-    "clvT": 3.33
+    "n": 8,
+    "clvRet": 0.1618,
+    "clvT": 3.97
    },
    "exp": {
     "clvRet": 0.1336,
@@ -3295,8 +3306,8 @@
     "n": 80
    },
    "vsExp": {
-    "gap": -0.0791,
-    "z": -3.41,
+    "gap": -0.0731,
+    "z": -3.16,
     "read": "below the backtest"
    },
    "check": {
@@ -3336,17 +3347,17 @@
    },
    "drift": {
     "mu1": 0.04,
-    "n": 27,
+    "n": 28,
     "sd": 0.1355,
     "rho": 0.306,
     "lo": -2.944,
     "hi": 2.944,
     "state": "watching",
     "at": null,
-    "llr": -0.06,
-    "info": 2.36,
-    "real": 0.799,
-    "realSe": 0.751,
+    "llr": 0.372,
+    "info": 2.44,
+    "real": 0.965,
+    "realSe": 0.731,
     "need": 68,
     "path": [
      [
@@ -3413,6 +3424,11 @@
       "2026-11-30",
       27,
       -0.06
+     ],
+     [
+      "2026-12-01",
+      28,
+      0.372
      ]
     ]
    }
@@ -4286,13 +4302,13 @@
    "sport": "cbb",
    "mk": "total",
    "label": "CBB total",
-   "n": 216,
-   "du": 139.25,
-   "clvRet": 0.0055,
-   "clvT": 0.35,
-   "flat": 0.0068,
-   "adds": -0.0013,
-   "expEdge": 0.0193,
+   "n": 218,
+   "du": 141.25,
+   "clvRet": 0.008,
+   "clvT": 0.5,
+   "flat": 0.0075,
+   "adds": 0.0005,
+   "expEdge": 0.0199,
    "basis": "backtest + live picks"
   },
   {
