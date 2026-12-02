@@ -3139,7 +3139,8 @@
    "est": 1,
    "trigger": "the 2021 international class reaches six NBA seasons (16 players in the top 14 until then)",
    "gate": "a steeper top term in the international line (cbb_draftday.intl_rows, cbb_intl.fv_of), fold held out: squared error on the top 50 by grade t <= -2 and both rank bands inside one standard error",
-   "run_hint": "scripts/research/cbb_fvdist_dec02/intl_bands.py"
+   "run_hint": "scripts/research/cbb_fvdist_dec02/intl_bands.py",
+   "pr": 1632
   },
   {
    "key": "cbb_pro_path_prospects",
@@ -3153,7 +3154,8 @@
    "was": "not graded: Scoot Henderson, the Thompsons, Jalen Green and Kuminga are on no past board and not on the all-time list",
    "due": "2027-01-15",
    "trigger": "season lines for the G League Ignite (2021-24) and Overtime Elite players from Basketball-Reference's G League pages, with a league factor as cbb_intl.league_factors fits them",
-   "gate": "their out-of-fold grade through the international model against what the 2021-24 players became so far (three-season outcome), bias inside one standard error, before they join the past boards and the all-time list"
+   "gate": "their out-of-fold grade through the international model against what the 2021-24 players became so far (three-season outcome), bias inside one standard error, before they join the past boards and the all-time list",
+   "pr": 1632
   }
  ]
 }
