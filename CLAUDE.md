@@ -591,6 +591,10 @@
   (kept from earlier fetches in `schools`, then the news store, the headline, the portal files, the board); a row without a
   position takes it from his other items or the board (`_positions()` in transactions.py); a flip with no origin takes it from
   the headline, his earlier commitment or CollegeFootballData's lagging class list (`flip_origins()` in recruit_news.py).
+- Move times (Dec 2): the feed shows a day only, but its paging call answers with the time of the nth item, so `_stamp()` in
+  rotowire_moves.py reads each move's `ts` (US Pacific, checked against the headline pages) for 40 extra calls a run (`--times N`);
+  transactions rows carry it as `at` (ms) and the feed item uses it. A flip whose old school no file names goes in
+  `data/flip_origins.json` with the report's link (read last by `flip_origins()`); a misread recruit name goes into recruit_news.py's `_test()`.
 - Feed items: a college item has `team` and its school's `logo`; a move's `s` is the site's own line (kind, position, club left),
   never the source's headline; one call-up a player in 7 days (`UP_DAYS`); an item whose row is gone from the transactions
   files comes down. `d` is the ET day.

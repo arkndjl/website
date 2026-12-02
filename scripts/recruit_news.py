@@ -203,6 +203,8 @@ class Pool:
         for n in (4, 3, 2):
             for i in range(len(toks) - n + 1):
                 k = names.key(' '.join(toks[i:i + n]))
+                if k in self.by and self.school(' '.join(toks[i:i + n])) and (i + n == len(toks) or toks[i + n] not in ('II', 'III', 'IV', 'Jr', 'Jr.', 'Sr.')):
+                    continue      # "flips Donte Dent from James Madison" names the school, not the board's James Madison II
                 if k in self.by:
                     rows = self.by[k]
                     return rows[0] if len(rows) == 1 else max(rows, key=lambda r: r['cls'] or 0)
@@ -214,7 +216,15 @@ LEAD = re.compile(r"^(?:[A-Z]{1,4}|No\.|\d+|(?:five|four|three|\d)-star|Top-?\d*
                   r"Breaking|Official|Instant|Analysis|Signee|Transfer|Portal|Alabama|Georgia|Texas|Florida|California|"
                   r"Ohio|Louisiana|Mississippi|Tennessee|Carolina|North|South|New|Virginia|Arizona|Michigan|Illinois|"
                   r"Maryland|Pennsylvania|Indiana|Kentucky|Missouri|Oklahoma|Arkansas|Kansas|Iowa|Nebraska|Colorado|"
-                  r"Utah|Nevada|Oregon|Washington|Minnesota|Wisconsin|Jersey|York|Sunshine|State|Lone|Peach|Bayou)$", re.I)
+                  r"Utah|Nevada|Oregon|Washington|Minnesota|Wisconsin|Jersey|York|Sunshine|State|Lone|Peach|Bayou|"
+                  r"Linebacker|Quarterback|Receiver|Wideout|Cornerback|Safety|Lineman|Tackle|Edge|Athlete|Kicker|Punter|"
+                  r"Defensive|Offensive|Wide|Tight|Running|Guard|Forward|Center|Big|Wing)$", re.I)
+
+
+NOT_NAME = {'bowl', 'game', 'classic', 'week', 'day', 'battle', 'cup', 'rivalry', 'showdown', 'saga', 'watch', 'update',
+            'alert', 'news', 'recruiting', 'football', 'basketball', 'signing', 'period', 'class', 'board', 'roundup'}
+POS_WORDS = {'linebacker', 'quarterback', 'receiver', 'wideout', 'cornerback', 'safety', 'lineman', 'tackle', 'edge', 'athlete',
+             'kicker', 'punter', 'guard', 'forward', 'center', 'wing'}
 
 
 def clean_name(cand, pool):
@@ -225,6 +235,9 @@ def clean_name(cand, pool):
     while len(w) > 2 and LEAD.match(w[0]) and w[0].isupper():
         w = w[1:]
     if any(x.isupper() and len(x) <= 4 and x not in ('II', 'III', 'IV') and '.' not in x for x in w[1:]): return None
+    if w[-1].lower() in NOT_NAME: return None     # "Iron Bowl flip as LB James Branch shifts commitment"
+    while len(w) > 2 and LEAD.match(w[0]) and w[0].lower() in POS_WORDS:     # "Linebacker Linkin Apana flips"
+        w = w[1:]
     if len(w) < 2 or len(w) > 3 or w[0].lower() in STOP_SCHOOL or w[0].isupper() and len(w[0]) <= 4 and '.' not in w[0]:
         return None
     if LEAD.match(w[0]) and not pool.player(' '.join(w)) and w[0].lower() in {'five', 'four', 'three', 'after', 'why', 'how'}:
@@ -522,7 +535,8 @@ def flip_origins(sport, rows, pool, pack=None):
     left from, in order: "<School> ... commit" in the headline ("Western Kentucky TE commit Jack Stivers flips to
     Kentucky"), his own earlier commitment in the rows, and for football the commitment CollegeFootballData's class
     list still shows (scripts/data/cfb_recruits_cfbd_live.json lags a flip by days, so a school there that is not the
-    new one is the old one; not read when he has a later move on file). Left empty when nothing says."""
+    new one is the old one; not read when he has a later move on file), then a report on file in data/flip_origins.json. Left empty
+    when nothing says."""
     if pack is None:
         try:
             pack = json.load(open(os.path.join(ROOT, 'scripts', 'data', 'cfb_recruits_cfbd_live.json'), encoding='utf-8')).get('classes') or {} if sport == 'cfb' else {}
@@ -544,7 +558,18 @@ def flip_origins(sport, rows, pool, pack=None):
             hit = {pool.school(h) or h for h in hit}
             hit = {h for h in hit if not names.same_team(h, r['to'])}
             if len(hit) == 1: fr = next(iter(hit))
+        if not fr:     # a report that names it, on file with its link (data/flip_origins.json; an FCS pledge is in no class list)
+            fr = next((x['fr'] for x in LEDGER_FR() if x.get('sport') == sport and names.same(x['n'], r['n'])
+                       and names.same_team(x['to'], r['to']) and abs((dt.date.fromisoformat(x['d']) - dt.date.fromisoformat(r['d'])).days) <= 7), None)
+            if fr: fr = pool.school(fr) or fr
         if fr: r['fr'] = fr
+
+
+def LEDGER_FR():
+    try:
+        return json.load(open(os.path.join(ROOT, 'data', 'flip_origins.json'), encoding='utf-8')).get('rows') or []
+    except (OSError, ValueError):
+        return []
 
 
 def main():
@@ -571,12 +596,28 @@ def main():
             if x is None: continue
             if r['k'] == 'cb' and r.get('src', {}).get('x'): continue   # the ledger's rows are added again below
             if r['k'] == 'cb': r['fr'] = x.get('fr')
+            if r['k'] != 'cb' and x['n'] != r['n'] and not names.same(x['n'], r['n']):   # a misread name ("Iron Bowl", "Linebacker Linkin Apana")
+                r['n'] = x['n']
+                if x.get('pos'): r['pos'] = x['pos']
             if r['k'] != 'cb' and x.get('to') and not (r['k'] == 'flip' and x['k'] == 'commit'):   # today's patterns fix a misread school
                 r['to'] = x['to']
                 if x.get('fr'): r['fr'] = x['fr']
             kept.append(r)
         rows = merge(kept, new, kept=True)
         for r in rows: r.pop('_v', None)
+        # one row a move: the same move told twice inside three days, under two spellings of his name (a source's "Amari
+        # Eusebio" is the board's Armani, data/name_aliases.json) or once misread, keeps the first, with the board's spelling
+        one = []
+        for r in sorted(rows, key=lambda r: r['d']):
+            prev = next((x for x in one if x['k'] == r['k'] and x['k'] != 'cb' and x.get('to') == r.get('to') and names.same(x['n'], r['n'])
+                         and (dt.date.fromisoformat(r['d']) - dt.date.fromisoformat(x['d'])).days <= 3), None)
+            if prev is None:
+                one.append(r); continue
+            if r.get('b') and not prev.get('b'): prev['n'], prev['b'] = r['n'], 1
+            for f in ('fr', 'pos', 'cls'):
+                if not prev.get(f) and r.get(f): prev[f] = r[f]
+            for k, v in (r.get('src') or {}).items(): prev.setdefault('src', {}).setdefault(k, v)
+        rows = sorted(one, key=lambda r: r['d'], reverse=True) if rows and rows[0]['d'] >= rows[-1]['d'] else one
         flip_origins(sport, rows, pool)
         for r in rows:          # school logos (full colour, the boards' files)
             for f, lf in (('to', 'tl'), ('fr', 'fl')):
@@ -638,10 +679,12 @@ def _test():
             self.sport, self.rows, self.teams = 'cfb', [], {}
             for t in ('Arkansas', 'Kentucky', 'Iowa State', 'Oklahoma', 'Maryland', 'North Carolina', 'Florida State',
                       'Alabama', 'Miami', 'Notre Dame', 'Texas A&M', 'Ohio State', 'LSU', 'Penn State', 'Tennessee',
-                      'Michigan', 'Michigan State', 'Ole Miss', 'Kansas', 'SMU', 'Louisville'):
+                      'Michigan', 'Michigan State', 'Ole Miss', 'Kansas', 'SMU', 'Louisville', 'TCU', 'Boise State', 'Auburn',
+                      'James Madison'):
                 self.team(t)
             self.add('Cayden Daughtry', 'WR', 2027, 'Arkansas', 3)
             self.add('Kaegan Morton', 'WR', 2027, 'Arkansas', 210)
+            self.add('James Madison II', 'S', 2027, 'Georgia', 400)
             self.by = {}
             for r in self.rows: self.by.setdefault(names.key(r['n']), []).append(r)
     p = P()
@@ -652,7 +695,8 @@ def _test():
           {'n': 'Cayden Daughtry', 'k': 'flip', 'to': 'Arkansas', 't': 'Arkansas flips Cayden Daughtry', 'd': '2026-11-01'}]
     p.team('Western Kentucky'); p.team('Syracuse')
     flip_origins('cfb', fl, p, pack={'2027': [['Jamel Griffin', 0.86, 3, 1325, 'Syracuse', 72, 160, 'AL', 'CB'], ['Kaegan Morton', 0.85, 3, 900, 'Arkansas', 72, 180, 'AR', 'WR']]})
-    assert [r.get('fr') for r in fl] == ['Western Kentucky', 'Syracuse', None, None, 'Kansas'], [r.get('fr') for r in fl]
+    assert [r.get('fr') for r in fl] == ['Western Kentucky', 'Syracuse', 'UTSA', None, 'Kansas']     # Morton's from data/flip_origins.json, [r.get('fr') for r in fl]
+    assert not [r for r in parse('Penn State flips wide receiver Donte Dent from James Madison', p) if 'Madison' in r['n']]   # the school, not the board's James Madison II
     cases = [
         ('Penn State flips Louisville linebacker commit Josiah Pouncy', ('Josiah Pouncy', 'flip', 'Penn State', 'Louisville')),
         ('Five-star Cayden Daughtry commits to Arkansas', ('Cayden Daughtry', 'commit', 'Arkansas', None)),
@@ -672,6 +716,8 @@ def _test():
         ('COMMITMENT: Michigan State lands 2028 De La Salle QB Grayson Thurston', None),
         ('Inside Notre Dame\'s rise for 2028 4-star DL Cayden Daughtry after the win', None),
         ('Ole Miss flips Top247 CB Tavares Harrington from Michigan', ('Tavares Harrington', 'flip', 'Ole Miss', 'Michigan')),
+        ('‘That’s my kind of place’: Linebacker Linkin Apana flips from TCU to Boise State', ('Linkin Apana', 'flip', 'Boise State', 'TCU')),
+        ('Iron Bowl flip as LB James Branch shifts commitment from Auburn to Alabama', None),
         ('Cayden Daughtry rises to No. 3 in the Top247 rankings', ('Cayden Daughtry', 'rank', None, None)),
     ]
     bad = 0
