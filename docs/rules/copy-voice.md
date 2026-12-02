@@ -14,6 +14,11 @@
   Noah's voice: plain full sentences, numbers as they came out, failures included.
 - No LLM phrasing or formatting: no dashes as punctuation, bold lead-ins, "not just X but Y", rhetorical questions,
   fragment lists, one-line kickers or summary closers. No advertising or marketing.
+- No AI copy anywhere (Noah, Dec 2): every project, site UI text, labels, buttons and status lines included. Beyond
+  dashes and "it's not X, it's Y", remove these tells: clipped fragment sentences that try to be cute ("One size. The
+  snapback adjusts."), odd subject and object swaps where the thing does the verb, forced active voice, and terse
+  verbs that are correct but nobody says ("1 in 10 couples marry" for "get married"). The test is whether a living
+  person would actually say it that way out loud.
 - Articles and Process read academically. Start from Noah's own answers and keep them nearly verbatim; add only
   connectives. Keep his long compound sentences and Oxford commas ("A, B, and C").
 - Academic casual (Noah, Nov 29-30): a precise word where it replaces a phrase, never as padding, so a rewrite gets
