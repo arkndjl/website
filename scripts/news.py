@@ -15,13 +15,15 @@ Weight `w` ranks an item; MAJOR (w >= 60) is what the ticker and the daily GFX d
   LAURSEN_111       social milestone hit 75, dated goal hit 65, new upload 62, log entry 55,
                     PUG day report 50 (60 when the day's RWA is +/-4 or the day is 3+ games unbeaten)
   trade             a player at or above the sport's 90th value percentile 88; 75th 72; other players 52; picks only 45
-  move              sign / release / claim / call-up only for a 75th+ percentile player: 56 (90th: 68)
+  move              sign / release / claim / call-up only for a 75th+ percentile player: 56 (90th: 68); one call-up a
+                    player in UP_DAYS days (a G League rehab stint or a weekly practice squad elevation is one item)
   soccer transfer   market value EUR 40M+ 80; 15M+ 62; smaller ones stay on the transactions tab
   NIL deal          confirmed college deal (data/nil_deals.json): $5M+ a season 80; $2M+ 62; smaller 45
   portal            college player entering: FV 50+ 78; 45+ 62; else 42
   injury            RotoWire item that takes a player out (OUT pattern; rest days skipped): 90th percentile 72; 75th 54;
-                    college FV 50+ 70; 45+ 54; +16 for a long absence (SEVERE: season, ACL, Achilles, tear,
-                    fracture, surgery, IR); everyone else stays on the injury tabs
+                    college FV 50+ 70; 45+ 54; 40+ 46 (never MAJOR: the college boards track FV 40+); +16 for a long
+                    absence (SEVERE: season, ACL, Achilles, tear, fracture, surgery, IR); everyone else stays on the
+                    injury tabs
   recruit           commit / sign / flip / decommit / reclass: a recruit on the site's board 70 (flip 76, decommit 66); cb (247 Crystal Ball alert) and fp (On3/Rivals flip pick, data/recruit_extra.json) 45, never MAJOR;
                     off the board 40
   FV                |change| >= 2 since the day's first build on an FV board: 44 + 6 per point (cap 92), so >= 3 is major;
@@ -29,6 +31,11 @@ Weight `w` ranks an item; MAJOR (w >= 60) is what the ticker and the daily GFX d
   game              final where the model's pregame winner chance was <= 30%: 60 + (30 - p) (cap 88);
                     both teams ranked 70 (both top 10: 82); a top-10 team losing to an unranked one 80;
                     one of Noah's teams (Knicks, Rangers, Ravens, Barcelona) 66; other finals are not news
+
+A move's `s` is the site's own line (kind, position, club left), never the source's headline. A college item carries its
+school's logo; a portal entry whose source shows no school takes his last one (rotowire_moves.school). `d` is the ET day;
+`at` is the source's own time where it gives one (injuries, games, a move RotoWire's news store also holds), else the
+build that first saw the item, and an FV move's is the board build that made it.
 
 Value percentile: NFL WAR, NBA VORX, NHL WAR among the players on the site's boards; college = FV. Names join through
 scripts/names.py. Items are kept KEEP_DAYS days; a past day is frozen (only today's FV moves are recomputed).
@@ -45,6 +52,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import names  # noqa: E402
+from rotowire_moves import ABROAD  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'news.json')
@@ -54,14 +62,24 @@ KEEP_DAYS = 30
 MAJOR = 60
 TICKER_N = 24     # cells on the strip
 TICKER_DAYS = 7
+UP_DAYS = 7       # one call-up item a player in this many days
 NEWS_FLOOR = 40   # impact = w - NEWS_FLOOR (40 = the "not news" line in the rules above)
 HALF_LIFE_H = 24  # impact halves every 24 h
 FV_FLOOR = 40     # an FV move is major only for a player at 40+ (before or after)
 PLAYS = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
-OUT_RE = re.compile(r"ruled out|won't play|will not play|not playing|out for (the )?season|season[- ]ending|lands on (ir|injured reserve)|"
+OUT0_RE = re.compile(r"ruled out|won't play|will not play|not playing|out for (the )?season|season[- ]ending|lands on (ir|injured reserve)|"
                     r"placed on (ir|injured reserve)|moved to (ir|injured reserve)|to injured reserve|undergoes \w+ surgery|has surgery|surgery (scheduled|set)|needs surgery|out indefinitely|"
                     r"downgraded to out|unavailable|out (multiple|several|at least)|sidelined|won't return|out for week|out (sun|mon|tues|wednes|thurs|fri|satur)day|"
                     r"tears|torn|fracture|out \d", re.I)
+OUT_RE = re.compile(r"ruled out|won't play|will not play|not playing|out for (the )?season|season[- ]ending|lands on (ir|injured reserve)|"
+                    r"placed on (ir|injured reserve)|moved to (ir|injured reserve)|to injured reserve|undergoes \w+ surgery|has surgery|surgery (scheduled|set)|needs surgery|out indefinitely|"
+                    r"downgraded to out|unavailable|out (multiple|several|at least)|sidelined|won't return|out for week|out (sun|mon|tues|wednes|thurs|fri|satur)day|"
+                    r"tears|torn|fracture|out \d|^out (vs\.?|versus|against|at|for|with|again|until|through)\b|not in uniform|"
+                    r"(will|^to|set to|slated to|expected to) miss\b|done for (the )?(season|year|remainder|rest)|miss(es|ing)? (the )?(remainder|rest)|^inactive\b", re.I)
+# college headlines for a missed game ("DNP for Week 13", "Not dressed for Week 12", "Slated to sit out Week 13"); in the NFL the
+# same words are a practice report, so they are read for college only
+OUT_COLLEGE_RE = re.compile(r"\bdnp\b|not (dressed|suited up)|(will|^to|set to|slated to|expected to) sit out\b|^sits out", re.I)
+PRACTICE_RE = re.compile(r"practice|estimate|walkthrough", re.I)
 SEVERE_RE = re.compile(r'season|acl|achilles|torn|tear|fracture|surgery|injured reserve|\bir\b|indefinite|broken', re.I)
 BACK_RE = re.compile(r'activated|returns to|cleared|back at practice|expected to play|good to go|will play|^available|tbd|avoids|no surgery|whether', re.I)
 MINE = {'nba': {'NY', 'NYK'}, 'nhl': {'NYR'}, 'nfl': {'BAL'}}
@@ -174,9 +192,44 @@ def pro_logo(sp, ab):
     return p if os.path.exists(os.path.join(ROOT, 'static', p.lstrip('/'))) else None
 
 
+_SCHOOL = {}
+
+
+def school_logo(team):
+    """a school's logo from the college boards' own rows (static/data/cfb-all.json, cbb-all.json: team, logo)"""
+    if not _SCHOOL:
+        _SCHOOL[''] = None
+        for rel in ('static/data/cfb-all.json', 'static/data/cbb-all.json'):
+            d = load(rel) or {}
+            try: i_t, i_l = d['cols'].index('team'), d['cols'].index('logo')
+            except (KeyError, ValueError): continue
+            for r in d['rows']:
+                if r[i_t] and isinstance(r[i_l], str): _SCHOOL.setdefault(names.team_key(r[i_t]), r[i_l])
+        for t in (load('data/cfb_teams.json') or {}).get('teams') or []:
+            if t.get('team') and t.get('logo'): _SCHOOL.setdefault(names.team_key(t['team']), t['logo'])
+    return _SCHOOL.get(names.team_key(team)) if team else None
+
+
+NOSCHOOL = ('No Current School', 'Free Agent')
+RETIRE_RE = re.compile(r'retir|hangs? up|hanging up|career|steps? away|stepping away', re.I)
+MOVE_S = {'sign': 'signing', 'release': 'release', 'claim': 'waiver claim', 'up': 'call-up', 'exit': 'departure', 'move': 'move'}
+
+
+def _rw_times():
+    """(sport, player, headline) -> RotoWire's own time for the items its news store also holds"""
+    out = {}
+    for v in ((load('scripts/data/rotowire_news.json') or {}).get('items') or {}).values():
+        if v.get('ts'): out[(RW_SPORT.get(v.get('sport')), v.get('player'), v.get('head'))] = v['ts'] * 1000
+    return out
+
+
 # ---- sources ------------------------------------------------------------------------------------------------------
-def transactions(V, since):
+def transactions(V, since, live=None):
+    """live (a dict) takes the id of every row still in the files, whatever its weight, and a pro move's own line: an earlier item whose row
+    is gone (read again as not a move, or folded into another row) is taken down in build()"""
     out = []
+    live = {} if live is None else live
+    times = _rw_times()
     for sp in ('nfl', 'nba', 'nhl', 'cfb', 'cbb'):
         d = load('data/transactions/%s.json' % sp) or {}
         href = PAGE[sp] + '#transactions'
@@ -201,10 +254,20 @@ def transactions(V, since):
                 lg, lg2 = pro_logo(sp, pk[2]), pro_logo(sp, pk[3])
             out.append(item('tx|%s|%s|%s' % (sp, deal['d'], slug(t)), deal['d'], 'arkboard', 'trade', TAG[sp], ' '.join(t.split()), w, s, href,
                             logo=lg, logo2=lg2, sp=sp))
-        for r in d.get('rows', []):
+        last_up = {}
+        for r in sorted(d.get('rows', []), key=lambda r: r['d']):
             if r['d'] < since or r['k'] in ('trade', 'practice', 'down') or (r['d'], r['n']) in traded: continue
             college = sp in ('cfb', 'cbb')
-            v = V.get(sp, r['n'], (r.get('fr') or r.get('to')) if college else (r.get('to') or r.get('fr')))
+            rid = 'mv|%s|%s|%s|%s' % (sp, r['d'], slug(r['n']), r['k'])
+            if r['k'] == 'up':   # a rehab stint in the G League, a weekly practice squad elevation: one item, not one a recall
+                p = last_up.get(r['n'])
+                if p and (dt.date.fromisoformat(r['d']) - dt.date.fromisoformat(p)).days < UP_DAYS: continue
+                last_up[r['n']] = r['d']
+            fr = None if r.get('fr') in NOSCHOOL else r.get('fr')
+            # the site's own line, never the source's headline
+            line = None if college else ' · '.join(x for x in [MOVE_S.get(r['k'], r['k']), r.get('pos') or None, 'from %s' % r['fr'] if r.get('fr') and r.get('fr') != r.get('to') else None] if x)
+            live[rid] = line
+            v = V.get(sp, r['n'], (fr or r.get('to')) if college else (r.get('to') or r.get('fr')))
             tr = tier(sp, v)
             if college and r['k'] == 'nil':
                 w = 80 if r.get('amt', 0) >= 5e6 else 62 if r.get('amt', 0) >= 2e6 else 45
@@ -213,18 +276,27 @@ def transactions(V, since):
                 if v is not None: s += ' · FV %s' % num(v)
             elif college and r['k'] == 'exit':
                 w = 78 if tr == 2 else 62 if tr == 1 else 42
-                t = '%s%s enters the portal' % (r['n'], ' (%s)' % r['fr'] if r.get('fr') and r['fr'] != 'No Current School' else '')
-                s = 'portal · %s' % r['pos'] if r.get('pos') else 'portal'
+                h = r.get('h') or ''
+                how = ('enters the portal', 'portal') if re.search(r'portal|transfer', h, re.I) else ('retires', 'retired') if RETIRE_RE.search(h) else \
+                    ('dismissed', 'dismissed') if re.search(r'dismiss', h, re.I) else ('leaves the program', 'left the program')
+                t = '%s%s %s' % (r['n'], ' (%s)' % fr if fr else '', how[0])
+                s = '%s · %s' % (how[1], r['pos']) if r.get('pos') else how[1]
                 if v is not None: s += ' · FV %s' % num(v)
             elif college or not tr:
                 continue
             else:
                 w = 68 if tr == 2 else 56
-                verb = {'sign': 'signs', 'release': 'released', 'claim': 'claimed', 'up': 'called up', 'exit': 'out', 'move': 'moves'}.get(r['k'], r['k'])
+                h = r.get('h') or ''
+                verb = {'sign': 'signs', 'release': 'released', 'claim': 'claimed', 'up': 'called up', 'move': 'moves',
+                        'exit': 'retires' if RETIRE_RE.search(h) else 'signs abroad' if ABROAD.search(h) else 'leaves'}.get(r['k'], r['k'])
                 t = '%s %s' % (r['n'], verb) + (' · %s' % r['to'] if r.get('to') else '')
-                s = clip(r.get('h') or r['k'], 60)
-            out.append(item('mv|%s|%s|%s|%s' % (sp, r['d'], slug(r['n']), r['k']), r['d'], 'arkboard', 'portal' if college else 'move', TAG[sp], t, w, s, href,
-                            logo=None if college else pro_logo(sp, r.get('to') or r.get('fr')), sp=sp))
+                s = line
+            team = (fr or r.get('to')) if college else None
+            at = times.get((sp, r['n'], r.get('h')))
+            out.append(item(rid, r['d'], 'arkboard', 'portal' if college else 'move', TAG[sp], t, w, s, href,
+                            at=at if at and et_day(at) == r['d'] else None,
+                            logo=school_logo(team) if college else pro_logo(sp, r.get('to') or r.get('fr')), sp=sp))
+            if team: out[-1]['team'] = team
     d = load('data/transactions/soccer.json') or {}
     for r in d.get('rows', []):
         mv = r.get('mv') or r.get('fee') or 0
@@ -286,18 +358,21 @@ def injuries(V, since):
         if not sp or not v.get('ts'): continue
         day = et_day(v['ts'] * 1000)
         head = v.get('head') or ''
-        if day < since or not OUT_RE.search(head) or BACK_RE.search(head) or str(v.get('inj') or '').lower() in ('rest', 'personal', 'not injury related', 'coach\'s decision'): continue
+        out_ = (OUT_RE.search(head) and not (PRACTICE_RE.search(head) and not OUT0_RE.search(head))) or (sp in ('cfb', 'cbb') and OUT_COLLEGE_RE.search(head))
+        if day < since or not out_ or BACK_RE.search(head) or str(v.get('inj') or '').lower() in ('rest', 'personal', 'not injury related', 'coach\'s decision'): continue
         college = sp in ('cfb', 'cbb')
         val = V.get(sp, v.get('player'), v.get('team') if college else v.get('abbr'))
         tr = tier(sp, val)
-        if not tr: continue
-        w = (70 if tr == 2 else 54) if college else (72 if tr == 2 else 54)
-        if SEVERE_RE.search(head + ' ' + str(v.get('inj') or '')): w += 16   # long absences lead the day
+        low = college and not tr and isinstance(val, (int, float)) and val >= FV_FLOOR   # FV 40-44: in the feed, never MAJOR
+        if not tr and not low: continue
+        w = 46 if low else (70 if tr == 2 else 54) if college else (72 if tr == 2 else 54)
+        if SEVERE_RE.search(head + ' ' + str(v.get('inj') or '')): w += 16 if not low else 8   # long absences lead the day
         team = v.get('team') if college else v.get('abbr')
         t = '%s%s: %s' % (v['player'], ' (%s)' % team if team else '', head[0].lower() + head[1:] if head[1:2].islower() else head)
         s = 'injury' + (' · %s' % v['inj'].lower() if v.get('inj') else '') + (' · FV %s' % num(val) if college else '')
         it = item('inj|%s|%s|%s' % (sp, day, slug(v['player'])), day, 'arkboard', 'injury', TAG[sp], t, w, s, PAGE[sp] + '#transactions',
-                  at=v['ts'] * 1000, logo=pro_logo(sp, v.get('abbr')), sp=sp)
+                  at=v['ts'] * 1000, logo=school_logo(team) if college else pro_logo(sp, v.get('abbr')), sp=sp)
+        if college and team: it['team'] = team
         if it['id'] not in best or best[it['id']]['at'] < it['at']: best[it['id']] = it
     return list(best.values())
 
@@ -559,8 +634,8 @@ def build(state, plays='fetch'):
     today = et_day()
     since = (dt.datetime.now(ET) - dt.timedelta(days=KEEP_DAYS)).strftime('%Y-%m-%d')
     V = Values()
-    new = []
-    for fn in (lambda: transactions(V, since), lambda: recruits(since), lambda: injuries(V, since), lambda: fv_moves(state, today, now),
+    new, live = [], {}
+    for fn in (lambda: transactions(V, since, live), lambda: recruits(since), lambda: injuries(V, since), lambda: fv_moves(state, today, now),
                lambda: games(state, since), lambda: nt_and_laursen(state, since, now), lambda: stclaire(state, today, now, plays)):
         try: new += fn()
         except Exception as ex:   # one broken source never empties the feed
@@ -584,8 +659,16 @@ def build(state, plays='fetch'):
         if o['cat'] != 'recruit': return False
         w = o['t'].split()
         return any(names.same(n, ' '.join(w[:j])) for n in now_rc for j in (2, 3, 4) if len(w) >= j)
-    keep = [o for k, o in old.items() if k not in ids and o['d'] >= since and not (o['cat'] == 'fv' and o['d'] == today) and not superseded(o)]
+    # a move whose row is no longer in the transactions files (a headline now read as not a move, a second item about one
+    # release, a repeat call-up) comes down; with no rows read at all (a source failed) every earlier item stays
+    gone = lambda o: bool(live) and o['id'].startswith('mv|') and o['id'] not in live
+    keep = [o for k, o in old.items() if k not in ids and o['d'] >= since and not (o['cat'] == 'fv' and o['d'] == today) and not superseded(o) and not gone(o)]
     for o in keep:   # items kept from before Nov 28 carry the raw move code in the subtitle
+        if live.get(o['id']): o['s'] = live[o['id']]   # a kept move's line is the site's own (before Dec 2: the source's headline)
+        if o['cat'] in ('injury', 'portal') and o.get('sp') in ('cfb', 'cbb') and not o.get('logo'):   # before Dec 2 college items had no school
+            m = re.search(r'\(([^)]+)\)', o['t'])
+            lg = school_logo(m.group(1)) if m else None
+            if lg: o['logo'], o['team'] = lg, m.group(1)
         if o['cat'] == 'recruit':
             o['s'] = o.get('s', '').replace('recruit · cb', 'recruit · crystal ball').replace('recruit · fp', 'recruit · flip pick')
     items = [i for i in new + keep if i['d'] >= since and i['d'] <= today]

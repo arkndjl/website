@@ -38,32 +38,93 @@ START = {'cfootball': '2026-08-10', 'football': '2026-07-20', 'basketball': '202
          'hockey': '2026-07-01'}
 CALLS = 1200
 FA = {'FA', 'Free Agent', ''}
+NOSCHOOL = FA | {'No Current School'}   # college: RotoWire's team for a player who has left
 FRESH = 30             # days: a newest item older than this that isn't a move says nothing about today's club
 
-KINDS = [  # (kind, headline pattern), first match wins; 'move' (a club named as where he is headed) is read in kind()
-    ('exit', r'overseas|\babroad\b|\b(to|in) (spain|greece|china|turkey|israel|italy|france|germany|japan|australia|'
-             r'serbia|lithuania|russia|switzerland|sweden|finland|the khl|khl)\b|euroleague|announces retirement|'
-             r'^retire|hangs? up|hanging up|ends? (his )?career|brings end to career|calls it a career|'
-             r'bound for free agency|departs\b|parts? ways|parting ways'),
+_LAND = (r'spain|greece|china|turkey|israel|italy|france|germany|japan|australia|serbia|lithuania|russia|switzerland|'
+         r'sweden|finland|europe|the khl|khl|the shl|shl')
+# gone abroad: the headline has to say he is going or has signed there. A country alone is an NFL international game
+# ("Will travel to Germany", "Expected to play in Australia") or a prospect's line in his home league ("Two-point effort
+# in Finland", "Trending up in KHL")
+ABROAD = re.compile(
+    r'overseas|\babroad\b|euroleague|'
+    r'\b(?:head(?:s|ed|ing)?|sent|bound|off|mov(?:es|ing)|going|goes|returns?|returning|jumps?|bolts?) (?:back )?(?:to|for) (?:%s)\b|'
+    r'\b(?:signs?|signed|signing|inks?|finds? work|lands? (?:a )?(?:job|deal|contract|spot|gig)|continu\w+ (?:his )?career|deal|'
+    r'contract|pact) in (?:%s)\b|'
+    r'\b(?:khl|shl|swiss|swedish|finnish|german|russian|czech|european|italian|spanish|turkish|chinese|israeli|greek|japanese|'
+    r'australian) (?:club|team|side|deal|contract|pact|league)\b' % (_LAND, _LAND), re.I)
+# "Departs" is a departure only when it is not a player leaving a game or a practice ("Departs Sunday's contest", "Departs
+# with hamstring issue", "Departs to locker room"); "Departs Commanders with injury settlement" is one
+INGAME = re.compile(r'game|contest|locker room|practice|\bearly\b|\blate\b|week \d|(?:sun|mon|tues|wednes|thurs|fri|satur)day|'
+                    r'preseason|opener|\bhalf\b|quarter|period|overtime|\bafter\b|night football|'
+                    r'with (?!.*settlement).*(?:injur|issue|illness|soreness|strain|sprain|cramp|concussion|tightness|spasm)', re.I)
+EXIT1 = re.compile(r'announces retirement|^retire|hangs? up|hanging up|ends? (his )?career|brings end to career|'
+                   r'calls it a career|bound for free agency|parts? ways|parting ways', re.I)
+# the college exits, each read with its own guard: "Previous charges dismissed", "No longer on IR", "No longer on injury
+# report" and "No longer on Patriots' sideline" are not departures
+EXIT2 = re.compile(r'dismissed|'
+                   r'leaves? (the )?(team|program)|left the (team|program)|'
+                   r'no longer with (?!(?:the )?(?:first|second|starting|starters|ones|twos)\b)|'
+                   r'no longer on .*\b(?:roster|team|squad)\b|no longer (?:a )?part of|transfer portal|'
+                   r'enter(?:s|ing)? (?:the )?portal|to transfer|transferring|steps away|stepping away|retires?\b|retiring', re.I)
+CHARGES = re.compile(r'\b(?:charges?|case|lawsuit|suit|complaint|citation|appeal)\b', re.I)
+
+KINDS = [  # (kind, headline pattern), first match wins; 'move' (a club named as where he is headed) is read in kind().
+    # The exits (ABROAD, EXIT1, "departs", EXIT2) and every kind's own guard are in kind()
     ('trade', r'\btraded?\b|\bdealt\b|\bacquired?\b|part of (a |the )?trade|in trade|via trade|sent to [A-Z][a-z]+ in|'
               r'\bshipped\b|\bswapped\b|\bflipped\b|in exchange'),
     ('claim', r'\bclaimed\b|\bclaims?\b off waivers|waiver claim|\bscooped\b'),
     ('waived', r'\bwaived\b|placed on waivers|\bon waivers\b|clears waivers|cleared waivers|\bcut\b|\breleased?\b|'
-               r'\bterminated\b|contract terminated|buyout|bought out|\bunconditional\b'),
-    ('practice', r'practice squad|\bps\b'),
-    ('up', r'\bpromoted\b|\brecalled?\b|called up|\bcall-up\b|elevated|signs to active|signing onto|to active roster|'
+               r'\bterminated\b|contract terminated|buyout|bought out|\bunconditional\b|\blet go\b|loses (his )?spot|'
+               r'done with \S+ (practice squad|ps)\b|dropped from (pto|tryout)|replaced by .* on (\S+ )?(practice squad|ps)\b'),
+    ('practice', r'practice[- ]sq\w+|\bps\b'),
+    ('up', r'\bpromoted\b|\brecalled?\b|called up\b|\bcall-up\b|elevated|signs to active|signing onto|to active roster|'
            r'joins? (the )?(nba|nhl|active)|back to (nba|nhl)|recall'),
     ('down', r'sent (down|to (the )?(ahl|echl|minors|g league))|\bassigned\b|\breassigned\b|\bdemoted\b|'
              r'to (the )?(ahl|echl|g league|minors)\b|\bloaned\b|optioned'),
     ('sign', r'\bsigns?\b|\bsigned\b|\bsigning\b|\binks?\b|agrees? to|lands? (a )?(deal|contract)|re-signs?|joins\b|'
              r'two-way (deal|contract|pact)|\bpact\b|camp deal|10-day|exhibit 10|extension|\bpto\b'),
-    ('exit', r'dismissed|leaves? (the )?(team|program)|left the (team|program)|no longer (with|on)|transfer portal|'
-             r'enters? portal|to transfer|transferring|steps away|stepping away|retires?\b|retiring'),
 ]
 KRE = [(k, re.compile(p, re.I)) for k, p in KINDS]
 NOT = re.compile(r'injur|practice[sd]? (fully|in|on|limited)|full practice|limited practice|game-time call|'
                  r'designation|status|absent|questionable|doubtful|inactive|out for|will play|won\'t play|returns? to '
                  r'practice|week \d+|signal|call\b', re.I)
+# a kind's own guard: a headline its pattern matches that is not that move
+GUARD = {
+    # "Dealt loss in growing rivalry" (a goalie), "Dealt with cramps in Week 1"
+    'trade': re.compile(r'\bdealt (?:with|a|an|another|his|loss|first|second|third|tough|narrow|overtime|shootout|\d)\b', re.I),
+    # talk before a release ("Expected to be waived", "Deemed 100 percent ahead of likely release", "Requests release"; "Set
+    # to be waived" and "Will be released" stay: RotoWire often writes nothing after them), and the
+    # other cuts ("Takes pay cut", "Makes the cut with Giants", "Shut down with cut lip", "Packers cut other kicker")
+    'waived': re.compile(r'\b(?:expected|likely) to be (?:waived|released|cut|placed)|ahead of (?:likely |expected |possible )?release|in danger of|'
+                         r'requests? (?:his )?release|securing release|\bpay cut\b|makes? the cut|^survives|'
+                         r'\bcut (?:lip|hand|finger|eye|chin|foot|on|other|another|fellow)\b', re.I),
+    # a role, not a call-up: "Elevated role on tap sans Cooper", "Shines with elevated snaps", "Promoted to starting lineup",
+    # "Steps up when called upon"
+    'up': re.compile(r'called upon|\bmay\b|could|might|\b(?:elevated|increased|expanded|bigger|larger) (?:role|snaps?|snap count|'
+                     r'opportunit\w+|yardage|usage|workload|numbers)', re.I),
+    # "Shines in return to AHL", "Strong start to AHL campaign", "Likely to make jump to AHL"
+    'down': re.compile(r'shines|start to|likely|campaign', re.I),
+    # the noun ("Showing signs of progress", "Worrying signs continue"), a lineup or a drill ("Joins starting unit Monday",
+    # "Joins Lamar on IR", "Rejoins team drills"), a milestone ("Joins the 1,000-yard club") and contract talk that is
+    # not a contract ("Eligible for extension", "Extension appears unlikely", "Zero targets in first game since extension")
+    'sign': re.compile(r'\bsigns (?:of\b|continue|point)|\b(?:worrying|some|good|positive|encouraging|early|shows?|showing|more) signs\b|'
+                       r'coaching|parade|rejoins? (?:the )?(?:team|squad|club)\b|joins? (?:\S+ )?practice\b(?! sq)|joins in\b|'
+                       r'(?:elite|exclusive|select|rare|\d[\d,]*-\w+) (?:club|company|group|list)|'
+                       r'\btalks\b|eligible|unlikely|\bnot\b|\bno\b|won\'t|could|\bmay\b|might|nearing|\bclose\b|next offseason|'
+                       r'\blikely\b|\bsince\b|delayed|imminent|signing of\b|hurdle|paused|on hold|standstill|\brush\b', re.I),
+}
+# the soft words ("joins", "elevated", "promoted") are read with a second guard; a headline with a hard word ("Recalled,
+# starting Thursday", "Signs with Giants, in lineup Sunday") is the move whatever else it says
+HARD = {'up': re.compile(r'recall|called up\b|call-up|active roster|from (?:the )?(?:minors|ahl|echl|g league|practice)|'
+                         r'\b(?:nba|nhl) (?:club|roster)|big club|majors', re.I),
+        'sign': re.compile(r'\b(?:re-)?(?:signs?|signed|signing|inks?|inked|agrees?|pens?|lands?|gets|earns|secures?)\b', re.I)}
+SOFT = {'up': re.compile(r'\brole\b|\bsnaps?\b|opportunit|yardage|numbers|usage|workload|\bstarting\b|\bstarter\b|lineup|'
+                         r'minutes|touches|targets', re.I),
+        'sign': re.compile(r'\bstarting\b|\bstarters?\b|lineup|\bunit\b|\bdrills\b|warmups|\bon IR\b', re.I)}
+# up from the practice squad: a call-up, not a practice squad signing
+UPFROM = re.compile(r'\b(?:up|elevated|promoted|promotion|signed|brought up|activated|bumped up) (?:off|from) (?:the )?'
+                    r'(?:\S+ )?(?:practice[- ]sq\w+|ps)\b|practice[- ]squad call-?up', re.I)
 
 
 MAYBE = re.compile(r'\bbut\b|likely to remain|pushes back|consider|mulling|weighs|contemplat|could|\bmay\b|might|'
@@ -88,10 +149,15 @@ RUMOR = re.compile(r'unlikely|interest|potential|fall(s|en)? through|fell throug
                    r'declin|assur|reportedly (?:want|seek)|amid|ahead of|before|after|standoff|reshape|desire|persists', re.I)
 
 
+def _exit(h):
+    """a departure the headline reports: retired, gone abroad, left the club or the program"""
+    return bool(EXIT1.search(h) or ABROAD.search(h) or (re.search(r'\bdeparts\b', h, re.I) and not INGAME.search(h)))
+
+
 def kind(head, sp=None):
     """the move a headline reports, or None. sp (a pro sport) also reads a club named as a destination."""
     h = head or ''
-    if MAYBE.search(h) and KRE[0][1].search(h):
+    if MAYBE.search(h) and _exit(h):
         return None           # "Retired, but likely to remain on roster", "Mulling retirement"
     if re.search(r'\b(shipped|sent|sends?) (back )?down\b', h, re.I):
         return 'down'
@@ -101,11 +167,27 @@ def kind(head, sp=None):
         m = PLACE.search(h)
         if m and club_of(sp, m.group(1)):
             return 'move'     # trade or signing: the item text says which (scripts/transactions.py)
+    if re.search(r'\bloaned\b', h, re.I):
+        return 'down'         # "Loaned to Swiss team": still the club's
+    if _exit(h):
+        return 'exit'
+    if sp not in PRO and re.search(r'\b(?i:transferr?(?:ing|s|ed)?) to [A-Z]', h):
+        return 'sign'         # college: "Transferring to San Jose State" is an arrival
     for k, r in KRE:
         if r.search(h):
-            if k in ('up', 'sign', 'practice') and NOT.search(h) and not re.search(r'recall|sign|promot|squad', h, re.I):
+            g = GUARD.get(k)
+            if g and g.search(h) or (k in SOFT and SOFT[k].search(h) and not HARD[k].search(h)):
+                continue      # not this move; a later kind may still fit
+            if k == 'claim' and re.search(r'\bnot claimed\b', h, re.I):
+                return 'waived'   # "Not claimed off waivers": he cleared
+            if k == 'practice' and UPFROM.search(h):
+                return 'up'
+            if k in ('up', 'sign', 'practice') and NOT.search(h) and not re.search(r'recall|sign|promot|squad|elevat', h, re.I):
                 return None
             return k
+    m = EXIT2.search(h)
+    if m and not (m.group(0).lower() == 'dismissed' and CHARGES.search(h)):
+        return 'exit'
     return None
 
 
@@ -196,6 +278,66 @@ def load(sp):
         return {'oldest': None, 'newest': None, 'moves': {}, 'teams': {}}
 
 
+_SCH = {}
+
+
+def school(sp, m):
+    """college: the school a move's player was last at when RotoWire's item shows none ("No Current School", "Free
+    Agent": the feed renders every item with his team as of the fetch, so a portal entry loses its school). In order:
+    the school kept by _add from an earlier fetch, his team on an earlier item in the injury news store (same RotoWire
+    id), the one board school the headline or the item's first clause names ("No longer on Ball State's roster"; the
+    rest of the text names reporters and papers, "Cade Hampton of The Star Press"), his newest move in the site's
+    portal file, the one board player of his name. None when nothing says."""
+    if m.get('team') and m['team'] not in NOSCHOOL:
+        return m['team']
+    if sp not in _SCH:
+        site = {v: k for k, v in SITE.items()}[sp]
+        byp, tn, byn, port = {}, {}, {}, {}
+        def j(*p):
+            try:
+                return json.load(open(os.path.join(RW.ROOT, *p)))
+            except (OSError, ValueError):
+                return {}
+        for v in (j('scripts', 'data', 'rotowire_news.json').get('items') or {}).values():
+            if v.get('sport') == sp and v.get('team') and v['team'] not in NOSCHOOL and v.get('pid'):
+                if v.get('ts', 0) >= byp.get(v['pid'], (0, ''))[0]:
+                    byp[v['pid']] = (v.get('ts', 0), v['team'])
+        import names as NM
+        d = j('static', 'data', f'{site}-all.json')
+        try:
+            i_n, i_t = d['cols'].index('name'), d['cols'].index('team')
+            for r in d['rows']:
+                if r[i_t]:
+                    tn[r[i_t]] = r[i_t]
+                    byn.setdefault(NM.key(r[i_n]), set()).add(r[i_t])
+        except (KeyError, ValueError):
+            pass
+        if site == 'cfb':
+            for r in sorted(j('data', 'cfb_portal.json').get('moves') or [], key=lambda r: r.get('date') or ''):
+                if r.get('name') and (r.get('to') or r.get('from')):
+                    port[NM.key(r['name'])] = r.get('to') or r['from']
+        else:
+            for x in sorted(j('static', 'data', 'cbb', 'portal.json').get('seasons') or [], key=lambda x: str(x.get('s'))):
+                for r in x.get('rows') or []:
+                    if r.get('n') and r.get('tm'):
+                        port[NM.key(r['n'])] = r['tm']
+        ks = sorted(tn, key=len, reverse=True)
+        _SCH[sp] = (byp, re.compile(r"(?<![\w'-])(" + '|'.join(re.escape(k) for k in ks) + r")(?![\w-])") if ks else None, byn, port, NM, ks)
+    byp, R, byn, port, NM = _SCH[sp][:5]
+    t = (_data(sp).get('schools') or {}).get(m['pid']) or (byp.get(m['pid']) or (0, None))[1]
+    if t:      # the board's spelling (RotoWire's "Louisiana State" is the boards' "LSU")
+        return next((x for x in _SCH[sp][5] if NM.same_team(x, t)), t)
+    if R:
+        hit = set(R.findall((m.get('head') or '') + ' . ' + (m.get('body') or '').split(',')[0]))
+        if len(hit) == 1:
+            return next(iter(hit))
+    k = NM.key(m['player'])
+    if port.get(k):
+        return port[k]
+    c = byn.get(k) or set()
+    return next(iter(c)) if len(c) == 1 else None
+
+
 def save(sp, S):
     os.makedirs(DIR, exist_ok=True)
     p = os.path.join(DIR, f'{sp}.json')
@@ -234,6 +376,8 @@ def _add(S, items, fetched):
             S['teams'][it['pid']] = {'player': it['player'], 'pos': it['pos'], 'abbr': it['abbr'], 'team': it['team'],
                                      'seen': fetched, 'd': d, 'head': it['head'], 'kind': k,
                                      **({'to': to} if to else {})}
+        if sp in ('cfootball', 'cbasketball') and it.get('team') and it['team'] not in NOSCHOOL:
+            S.setdefault('schools', {})[it['pid']] = it['team']   # his last school: the feed shows none once he leaves
         if not k:
             continue
         key = f"{it['pid']}:{d}:{it['head']}"
@@ -494,7 +638,69 @@ def drop_moved(sport, name, club, pos=None, R={}):
         return False
 
 
+def _test():
+    """headlines from the Dec 1 2026 files: the ones that were read as moves and are not, and real moves beside them"""
+    F, B, H, C = 'football', 'basketball', 'hockey', 'cfootball'
+    cases = [
+        # not a departure: a player leaving a game, an international game, an injury list, a court case
+        (B, 'Departs to locker room', None), (B, 'Departs with hamstring issue', None), (F, "Departs Sunday's contest", None),
+        (F, 'Departs late during Thursday Night Football', None), (F, 'Departs practice early Saturday', None),
+        (F, 'Will travel to Germany', None), (F, 'Two catches in Spain', None), (F, 'Expected to play in Australia', None),
+        (F, "Won't travel with team to Australia", None), (H, 'Two-point effort in Finland', None), (H, 'Trending up in KHL', None),
+        (F, 'No longer on IR', None), (F, 'No longer on injury report', None), (F, "No longer on Patriots' sideline", None),
+        ('cbasketball', 'Previous charges dismissed', None), (C, 'Departs game with injury', None),
+        # departures
+        (F, 'Departs Cleveland', 'exit'), (F, 'Departs Commanders with injury settlement', 'exit'), (C, 'Departs program', 'exit'),
+        (F, 'No longer with Buffalo', 'exit'), (C, "No longer on Ball State's roster", 'exit'), (C, 'Dismissed from program', 'exit'),
+        (B, 'Finds work in Spain', 'exit'), (B, 'Heading to Greece', 'exit'), (H, 'Headed to KHL', 'exit'), (H, 'Signs in KHL', 'exit'),
+        (H, 'Agrees to KHL contract', 'exit'), (H, 'Signs with Swedish club', 'exit'), (B, 'Signs in Europe', 'exit'),
+        (B, 'Lands overseas deal in China', 'exit'), (F, 'Announces retirement', 'exit'), (F, 'Hanging up cleats', 'exit'),
+        (C, 'Plans to enter portal', 'exit'), (C, 'Medically retires from football', 'exit'), (H, 'Loaned to Swiss team', 'down'),
+        ('cbasketball', 'Transferring to San Jose State', 'sign'),
+        # not a signing: the noun, a lineup, a drill, a milestone, contract talk
+        (B, 'Worrying signs continue', None), (F, 'Showing signs of progress', None), (B, 'Signs of rust in season opener', None),
+        (B, 'Joins starting unit Monday', None), (F, 'Joins Lamar on IR', None), (B, 'Joins starting lineup', None),
+        (F, 'Rejoins team drills', None), (H, 'Joins exclusive club Monday', None), (C, 'Joins the 1,000-yard club', None),
+        (B, 'Eligible for extension', None), (B, 'Extension appears unlikely', None), (F, 'Zero targets in first game since extension', None),
+        (F, 'Contract extension talks on hold', None), (F, 'Not expected to sign before start of season', None),
+        (F, 'Faces competition with signing of Waller', None), (B, 'Joins coaching staff in Dallas', None),
+        # signings
+        (F, 'Signs with active roster ahead of Week 3', 'sign'), (H, 'Signs offer sheet with New Jersey', 'sign'), (B, 'Agrees to five-year extension', 'sign'),
+        (H, 'Signs largest contract in NHL history', 'sign'), (F, 'Joins forces with Chargers', 'sign'), (B, 'To sign with Thunder', 'sign'),
+        (F, 'Lands extension after strong start to 2026', 'sign'), (F, 'Signs before elevation', 'sign'), (H, 'Signs PTO', 'sign'),
+        (F, 'Signs one-year deal, starting Sunday', 'sign'),
+        # not a call-up: a role
+        (F, 'Elevated role on tap sans Cooper', None), (F, 'Shines with elevated snaps', None), (B, 'Promoted to starting lineup', None),
+        (F, 'Only one catch despite elevated snap count', None), (C, 'Steps up when called upon', None), (C, 'May be promoted to starter', None),
+        # call-ups
+        (F, 'Elevated for Week 12', 'up'), (F, 'Elevated to active roster', 'up'), (B, 'Recalled from G League', 'up'), (H, 'Called up Wednesday', 'up'),
+        (H, 'Recalled, starting Thursday', 'up'), (F, 'Promoted to 53-man roster again', 'up'), (F, 'Elevated from practice squad', 'up'),
+        (F, 'Signed off practice squad', 'up'),
+        # before a release, and the other cuts
+        (B, 'Expected to be waived', None), (F, 'Deemed 100 percent ahead of likely release', None), (F, 'Requests release from Bolts', None),
+        (F, 'In danger of being cut', None), (F, 'Takes pay cut from Houston', None), (F, 'Makes the cut with Giants', None),
+        (B, 'Shut down with cut lip', None), (F, 'Packers cut other kicker', None),
+        # releases: RotoWire often writes no second item after "Set to be waived" / "Will be released", so those stay (one
+        # row a release: scripts/transactions.py folds a second item inside three days)
+        (B, 'Set to be waived', 'waived'), (F, 'Will be released by Giants', 'waived'), (F, 'Goes unclaimed on waivers', 'waived'),
+        (F, 'Gets cut by Bills', 'waived'), (F, "Doesn't survive roster cut", 'waived'), (F, 'Cut by Philly, likely bound for PS', 'waived'),
+        (F, 'Not claimed off waivers', 'waived'), (F, "Let go from Baltimore's practice squad", 'waived'), (H, 'Dropped from PTO', 'waived'),
+        (F, 'Waived from IR by Browns', 'waived'),
+        # the rest
+        (F, "Signs with Miami's practice sqaud", 'practice'), (F, 'Reverts to practice squad after starting', 'practice'),
+        (H, 'Dealt loss in growing rivalry', None), (C, 'Dealt with cramps in Week 1', None), (H, 'Dealt Thursday', 'trade'),
+        (H, 'Shines in return to AHL', None), (H, 'Sent to AHL on conditioning loan', 'down'), (F, 'Claimed off waivers', 'claim'),
+    ]
+    bad = [(sp, h, kind(h, sp), want) for sp, h, want in cases if kind(h, sp) != want]
+    assert not bad, bad
+    assert school('cfootball', {'pid': '0', 'player': 'x', 'team': 'Tulsa'}) == 'Tulsa'
+    print(f'rotowire moves ok: {len(cases)} headlines')
+
+
 if __name__ == '__main__':
+    if '--test' in sys.argv:
+        _test()
+        sys.exit(0)
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     calls = int(sys.argv[sys.argv.index('--calls') + 1]) if '--calls' in sys.argv else CALLS
     if '--calls' in sys.argv:

@@ -524,6 +524,19 @@
   `noTicker = true` drops it). `/news/` = `layouts/shortcodes/news.html`; the daily card = `buildNews` in
   `assets/js/gfx.js` (`/news/#gfx` opens the newest). Category icons: 11x11 bitmaps in `data/news_icons.json`.
 - Never surface hidden pages (Franchise Fantasy) or betting lines in the feed.
+- Move labels (Dec 2; TLS Fantasy reads these files): `kind()` in `scripts/rotowire_moves.py` reads each RotoWire headline, every
+  kind with its own guard (`GUARD`, and `SOFT` / `HARD` for "joins", "elevated", "promoted"): a player leaving a game, an
+  international game, an injury list, lineup and role news, contract talk and talk before a release are not moves. A headline
+  that fooled it goes into `_test()` there with the guard that stops it (`--test`, build gate), never a one-off fix in the data.
+  "Set to be waived" / "Will be released" stay releases (RotoWire often writes nothing after them); `scripts/transactions.py`
+  folds a second item inside three days into one row that keeps the club he left and the first day.
+- College rows carry the school: `school()` in rotowire_moves.py gives a portal entry his last school when RotoWire shows none
+  (kept from earlier fetches in `schools`, then the news store, the headline, the portal files, the board); a row without a
+  position takes it from his other items or the board (`_positions()` in transactions.py); a flip with no origin takes it from
+  the headline, his earlier commitment or CollegeFootballData's lagging class list (`flip_origins()` in recruit_news.py).
+- Feed items: a college item has `team` and its school's `logo`; a move's `s` is the site's own line (kind, position, club left),
+  never the source's headline; one call-up a player in 7 days (`UP_DAYS`); an item whose row is gone from the transactions
+  files comes down. `d` is the ET day.
 
 ## College team builders (CFB and CBB; Nov 27-28)
 
