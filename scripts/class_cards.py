@@ -63,6 +63,13 @@ def load(*p, default=None):
         return default
 
 
+def signed(r):
+    """1 once he has signed (ESPN or the news has him signed or enrolled; CBB rows carry `signed`), else None: the pen nib
+    on the dropdown and the classGFX, 0 (a check) while it is a verbal commitment, None when no source says (Noah, Dec 2)"""
+    st = str(r.get('status') or '').lower()
+    return 1 if r.get('signed') or st in ('signed', 'enrolled') else 0 if st in ('committed', 'verbal') else None
+
+
 def who(r, sp):
     return {'n': r['name'], 'p': r['pos'].split('-')[0] if sp == 'cfb' else r['pos'], 'a': r.get('ark'),
             'f': round(r['xfv'] if sp == 'cfb' else r['fv']), 'i': img(r.get('img'))}
@@ -106,7 +113,7 @@ def visits(sp, yr, lst, today):
                 sch, d, k = slugs.get(v[0]), v[2], 'o' if v[1] == 'Official' else 'u'
                 if not sch or not d or d < year or (r['name'], sch, d) in seen: continue
                 seen.add((r['name'], sch, d))
-                out.setdefault(sch, []).append(dict(who(r, sp), d=d, k=k, c=r.get('team') or None, cl=(r.get('logo') or None) if r.get('team') and r.get('team') != sch else None))
+                out.setdefault(sch, []).append(dict(who(r, sp), d=d, k=k, c=r.get('team') or None, cl=(r.get('logo') or None) if r.get('team') and r.get('team') != sch else None, sg=signed(r) if r.get('team') else None))
     for sch in out:
         up = sorted((x for x in out[sch] if x['d'] >= today), key=lambda x: (x['d'], -x['f']))
         recent = sorted((x for x in out[sch] if since <= x['d'] < today and x['k'] == 'o'), key=lambda x: x['d'], reverse=True)
@@ -127,7 +134,7 @@ def offers(sp, yr, lst):
         if not sch: return
         if r is not None:
             if r.get('team') and names.same_team(r['team'], sch): return
-            row = dict(who(r, sp), c=r.get('team') or None, cl=logo.get(r.get('team')) if r.get('team') else None)
+            row = dict(who(r, sp), c=r.get('team') or None, cl=logo.get(r.get('team')) if r.get('team') else None, sg=signed(r) if r.get('team') else None)
         else:
             c = slugs.get(org) if org else None
             if c and names.same_team(c, sch): return
@@ -269,7 +276,7 @@ def cfb():
             by.setdefault(r['team'], []).append({
                 'n': r['name'], 'p': r['pos'].split('-')[0], 'g': r.get('g') or r['pos'], 'h': feet(r.get('ht')), 'w': r.get('wt'),
                 'o': r.get('home'), 'f': round(r['xfv']), 'y': round(r['fvOn']), 'x': r.get('xnil'), 'a': r.get('ark'),
-                's': r.get('stars'), 'i': img(r.get('img')), 'fl': flipped('cfb', r['name'], yr, r['team']), 'fx': r['xfv']})
+                's': r.get('stars'), 'i': img(r.get('img')), 'fl': flipped('cfb', r['name'], yr, r['team']), 'fx': r['xfv'], 'sg': signed(r)})
         for team, rows in offboard('cfb', yr, lst).items(): by.setdefault(team, []).extend(rows)
         T, LD, VS, OF = {}, leads('cfb', yr, lst), visits('cfb', yr, lst, d['asof']), offers('cfb', yr, lst)
         for t in teams:
@@ -298,7 +305,7 @@ def cbb():
             by.setdefault(r['team'], []).append({
                 'n': r['name'], 'p': r['pos'], 'g': r['pos'], 'h': r.get('ht'), 'w': r.get('wt'), 'o': r.get('home'), 'hs': r.get('hs'),
                 'f': round(r['fv']), 'y': round(r['y1fv']), 'x': r.get('xnil'), 'a': r.get('ark'), 's': r.get('stars'),
-                'sp': 1 if r.get('fsp') else None, 'i': img(r.get('img')), 'fl': flipped('cbb', r['name'], c['year'], r['team']), 'fx': r['fv']})
+                'sp': 1 if r.get('fsp') else None, 'i': img(r.get('img')), 'fl': flipped('cbb', r['name'], c['year'], r['team']), 'fx': r['fv'], 'sg': signed(r)})
         for team, rows in offboard('cbb', c['year'], c['list']).items(): by.setdefault(team, []).extend(rows)
         T, LD, VS, OF = {}, leads('cbb', c['year'], c['list']), visits('cbb', c['year'], c['list'], d['asof']), offers('cbb', c['year'], c['list'])
         for t in teams:
