@@ -419,6 +419,11 @@
   top 30 became 47.1 FV against 40.6 (squared error t -12.19, 7 of 7). `static/data/cbb-past.json` stays the preseason
   record for rookies.py, fv_mean_games.py and the calibration. Group drift in the preseason model since 2017 (returning
   centers over, newcomer guards under) is retest `cbb_pre_group_drift`.
+- Internationals on past boards (Noah, Dec 2): each draft class's internationals are ranked into that season's board at their
+  draft-day grade (`cbb_draftday.intl_rows`, `intl` / `june` columns; one display stretch for the whole board). They are not
+  undergraded against outcomes: held out on 2009-20 the top 25 by grade were graded 47.8 and became 47.2, and internationals
+  at June ranks 6-14 became 39.3 where D-I players became 51.1 (`intl_bands.py`, retest `cbb_intl_rank_bands`). G League
+  Ignite and Overtime Elite prospects are graded nowhere yet (retest `cbb_pro_path_prospects`).
 - Tests and failures: `scripts/research/cbb_fvdist_dec02/` (`prereg.md` first). Failed: the end map by calendar, headline
   stretches, June rank inputs, age against class in the odds, a recruit top-five term; the minutes term in the odds passed with
   its size unfound (retests `cbb_map_weight_by_date`, `cbb_june_rank_inputs`, `cbb_odds_age_class`, `cbb_recruit_top5_gap`,

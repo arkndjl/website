@@ -3124,6 +3124,36 @@
    "gate": "class-held-out squared error on the 2017-20 boards' top 100 against the shipped fit t <= -2 and 3 of 4 seasons, the 2010-16 boards not worse, and on the 2021-26 boards that June's first-round AUC and the rank correlation with the pick both not worse; a pass reruns cbb_draftday.py, cbb_live_cal.py and cbb_past_end.py",
    "run_hint": "scripts/research/cbb_fvdist_dec02/pos_class.py",
    "pr": 1630
+  },
+  {
+   "key": "cbb_intl_rank_bands",
+   "t": "International draft-day FV by June rank: the top five under, ranks 6-14 over",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "was": "2009-20 classes held out: June rank 1-5 graded 50.5 and became 54.9 (n 6, t .91), ranks 6-14 graded 44.4 and became 39.3 (n 10, t -2.58); the top 25 by grade graded 47.8 and became 47.2. D-I players at ranks 6-14 became 51.1",
+   "due": "2027-07-15",
+   "est": 1,
+   "trigger": "the 2021 international class reaches six NBA seasons (16 players in the top 14 until then)",
+   "gate": "a steeper top term in the international line (cbb_draftday.intl_rows, cbb_intl.fv_of), fold held out: squared error on the top 50 by grade t <= -2 and both rank bands inside one standard error",
+   "run_hint": "scripts/research/cbb_fvdist_dec02/intl_bands.py"
+  },
+  {
+   "key": "cbb_pro_path_prospects",
+   "t": "Draft prospects outside college and the international leagues (G League Ignite, Overtime Elite)",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "players",
+   "kind": "data",
+   "how": "hand",
+   "was": "not graded: Scoot Henderson, the Thompsons, Jalen Green and Kuminga are on no past board and not on the all-time list",
+   "due": "2027-01-15",
+   "trigger": "season lines for the G League Ignite (2021-24) and Overtime Elite players from Basketball-Reference's G League pages, with a league factor as cbb_intl.league_factors fits them",
+   "gate": "their out-of-fold grade through the international model against what the 2021-24 players became so far (three-season outcome), bias inside one standard error, before they join the past boards and the all-time list"
   }
  ]
 }
