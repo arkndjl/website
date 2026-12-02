@@ -3,18 +3,19 @@
 "n":172,
 "count":{
 "watching":1,
-"due":3,
+"done":2,
+"part shipped":1,
 "failed":1,
 "shipped":5,
 "waiting":162
 },
 "next":[
 "understat_return",
-"cfbd_portal_pull",
-"thunderpick_recheck",
-"dect_transfer_cost",
 "tennis_year_end",
-"soccer_lg_unrated"
+"soccer_lg_unrated",
+"ovr_nhl_shrink_pwar",
+"soccer_gar_role",
+"soccer_props_novig"
 ],
 "rows":[
 {
@@ -46,7 +47,13 @@
 "gate":"rows land in the portal history file",
 "due":"2026-12-01",
 "est":0,
-"state":"due"
+"result":{
+"d":"2026-12-01",
+"v":"s",
+"e":"14,422 portal rows for 2021-25 in scripts/data/cfb_portal_hist.json.gz (commit 66f5d16)",
+"pr":1607
+},
+"state":"done"
 },
 {
 "key":"thunderpick_recheck",
@@ -61,7 +68,12 @@
 "gate":"feed serves prices again; then the blend refits on the archive (cs2.json tpw)",
 "due":"2026-12-01",
 "est":0,
-"state":"due"
+"result":{
+"d":"2026-12-02",
+"v":"s",
+"e":"feed still serving: 130 new price rows Dec 1-2, 911 series archived; the blend refits every cs2 run, tpw model 0 and price 1.155. The Dec 1 picks test failed separately (model log loss .705 against the close .615), picks stay off"
+},
+"state":"done"
 },
 {
 "key":"dect_transfer_cost",
@@ -78,7 +90,20 @@
 "gate":"point in time, held out t >= 2; price only what passes",
 "due":"2026-12-01",
 "est":0,
-"state":"due"
+"result":{
+"d":"2026-12-01",
+"v":"m",
+"e":[
+"walk-forward log loss, CFB move cost",
+0.0,
+-0.063,
+1
+],
+"tt":-2.5,
+"pr":1607,
+"note":"the draft cost of a move shipped on CFB (grid.move); the bigger role failed again (t -0.2, walk-forward log loss worse by .017); CBB cost t 0.3"
+},
+"state":"part shipped"
 },
 {
 "key":"esea_rwa_confirm",
