@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-02T11:12:53Z",
+ "asof": "2026-12-02T11:46:40Z",
  "recenter": {
   "2026-12-02": 0.94
  },
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-02T05:05:54Z",
-  "ageH": 6.1,
+  "ageH": 6.7,
   "stale": false
  },
  "picks": [
@@ -1964,8 +1964,8 @@
     "mk": "total",
     "side": "under",
     "line": 132.5,
-    "price": -112.0,
-    "ev": 0.106,
+    "price": -116.0,
+    "ev": 0.095,
     "units": 0.25
    }
   },
@@ -2011,10 +2011,10 @@
    "mk": "total",
    "side": "over",
    "line": 134.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 3.5,
    "x": 2.0,
-   "why": "no edge at -121",
+   "why": "no edge at -116",
    "m": 1.1,
    "tm": 138.0
   },
@@ -2235,7 +2235,7 @@
    "mk": "spread",
    "side": "home",
    "line": 14.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 4.3,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2257,22 +2257,6 @@
    "why": "edge under 7",
    "m": -1.9,
    "tm": 152.6
-  },
-  {
-   "id": "401920359",
-   "sport": "cbb",
-   "kick": "2026-12-02T23:00:00Z",
-   "home": "New Hampshire",
-   "away": "Harvard",
-   "mk": "spread",
-   "side": "home",
-   "line": -4.5,
-   "price": -126.0,
-   "edge": 4.3,
-   "x": 5.0,
-   "why": "edge under 5 (line: 4-9)",
-   "m": -0.2,
-   "tm": 131.5
   },
   {
    "id": "401921647",
@@ -2385,6 +2369,22 @@
    "why": "edge under 5 (line: 4-9)",
    "m": 8.2,
    "tm": 143.8
+  },
+  {
+   "id": "401920359",
+   "sport": "cbb",
+   "kick": "2026-12-02T23:00:00Z",
+   "home": "New Hampshire",
+   "away": "Harvard",
+   "mk": "spread",
+   "side": "home",
+   "line": -3.5,
+   "price": -107.0,
+   "edge": 3.3,
+   "x": 5.0,
+   "why": "edge under 5 (line: <4)",
+   "m": -0.2,
+   "tm": 131.5
   },
   {
    "id": "401920743",
@@ -2720,7 +2720,7 @@
    "mk": "total",
    "side": "over",
    "line": 134.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 3.5,
    "ev": null,
    "units": 0.0,
@@ -2745,7 +2745,7 @@
    "side": "under",
    "line": 158.5,
    "price": 105,
-   "ev": 0.034,
+   "ev": 0.033,
    "edge": 3.4,
    "units": 0.25,
    "bk": "poly",
@@ -2757,7 +2757,7 @@
    "mk": "spread",
    "side": "home",
    "line": 14.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 4.3,
    "ev": null,
    "units": 0.0,
@@ -2864,9 +2864,9 @@
   "401918989": {
    "mk": "total",
    "side": "over",
-   "line": 160.5,
-   "price": -102.0,
-   "edge": 2.9,
+   "line": 159.5,
+   "price": -111.0,
+   "edge": 3.9,
    "ev": null,
    "units": 0.0,
    "home": "Memphis",
@@ -2912,11 +2912,11 @@
   "401924955": {
    "mk": "total",
    "side": "under",
-   "line": 128.5,
-   "price": 135,
-   "ev": 0.046,
+   "line": 131.5,
+   "price": -103,
+   "ev": 0.022,
    "edge": 6.4,
-   "units": 1.25,
+   "units": 0.75,
    "bk": "poly",
    "home": "Louisiana",
    "away": "Houston Christian",
@@ -2983,11 +2983,11 @@
    "state": "under"
   },
   "401925842": {
-   "mk": "total",
-   "side": "under",
-   "line": 131.5,
-   "price": -121.0,
-   "edge": 1.7,
+   "mk": "spread",
+   "side": "home",
+   "line": 18.5,
+   "price": -131.0,
+   "edge": 2.2,
    "ev": null,
    "units": 0.0,
    "home": "Stony Brook",
@@ -2997,9 +2997,9 @@
   "401919810": {
    "mk": "total",
    "side": "under",
-   "line": 157.5,
-   "price": -116.0,
-   "edge": 2.0,
+   "line": 158.5,
+   "price": -126.0,
+   "edge": 3.0,
    "ev": null,
    "units": 0.0,
    "home": "Long Island University",
@@ -3009,9 +3009,9 @@
   "401920359": {
    "mk": "spread",
    "side": "home",
-   "line": -4.5,
-   "price": -126.0,
-   "edge": 4.3,
+   "line": -3.5,
+   "price": -107.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "New Hampshire",
@@ -3215,7 +3215,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 32309,
+  "snapshots": 32320,
   "buckets": [
    {
     "when": "24h+",
@@ -3228,21 +3228,21 @@
    },
    {
     "when": "6-24h",
-    "clvN": 6725,
+    "clvN": 6728,
     "clvRet": -0.0109,
-    "clvT": -5.73,
+    "clvT": -5.7,
     "clv": 0.56,
     "beat": 0.379,
     "still": 0.389
    },
    {
     "when": "1-6h",
-    "clvN": 2604,
+    "clvN": 2605,
     "clvRet": -0.0423,
-    "clvT": -37.0,
+    "clvT": -37.01,
     "clv": 0.05,
     "beat": 0.157,
-    "still": 0.705
+    "still": 0.706
    },
    {
     "when": "<1h",
@@ -22275,7 +22275,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-02T11:12:53Z",
+ "checked": "2026-12-02T11:46:40Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
