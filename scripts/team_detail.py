@@ -243,7 +243,42 @@ def sched_rows(games, key):
     return out
 
 
-def schedules(games, keys):
+def horizon(sport):
+    """f(days ahead, home win chance, home margin) -> (p, m) for a game priced off today's ratings, or None when the
+    sport's curve did not pass held out (data/horizon_research.json, scripts/research/horizon_dec02/). The margin keeps
+    b(h) = floor + (1 - floor) x 2^(-h / tau) of itself and the miss grows to sd0 x sqrt(1 + k (1 - b^2)), so the win
+    chance moves on the normal scale by b / sqrt(1 + k (1 - b^2))."""
+    from statistics import NormalDist
+    v = ((_load(os.path.join(ROOT, 'data', 'horizon_research.json')) or {}).get('sports') or {}).get(sport) or {}
+    if not v.get('ship'):
+        return None
+    tau, fl, k, nd = v['tau'], v['floor'], v['k'], NormalDist()
+
+    def f(h, p, m):
+        if h is None or h <= 0:
+            return p, m
+        b = fl + (1 - fl) * 2 ** (-h / tau)
+        if m is not None:
+            m = m * b
+        if p is not None and 0 < p < 1:
+            p = nd.cdf(nd.inv_cdf(p) * b / (1 + k * (1 - b * b)) ** 0.5)
+        return p, m
+    return f
+
+
+def schedules(games, keys, sport=None, today=None):
+    """sport: games left are priced by days ahead where the sport's horizon curve shipped (`horizon`)"""
+    f = horizon(sport) if sport else None
+    if f:
+        t0 = datetime.strptime(today, '%Y-%m-%d') if today else datetime.now(timezone.utc).replace(tzinfo=None) - __import__('datetime').timedelta(hours=5)
+        games = [dict(g) for g in games]
+        for g in games:
+            if g.get('hs') is None and isinstance(g.get('d'), str) and g.get('dr') is None:
+                try:
+                    h = (datetime.strptime(g['d'][:10], '%Y-%m-%d') - t0).days
+                except ValueError:
+                    continue
+                g['p'], g['m'] = f(h, g.get('p'), g.get('m'))
     by = defaultdict(list)
     for g in games:
         by[g['h']].append(g); by[g['a']].append(g)
@@ -304,7 +339,7 @@ def cfb():
     if not got:
         return print('team breakdowns: ESPN schedules unavailable')
     old = (_load(os.path.join(OUT, 'cfb.json')) or {}).get('teams', {})
-    S = schedules(list(games.values()), list(score))
+    S = schedules(list(games.values()), list(score), sport='cfb')
     save('cfb', {t: {'sch': S[t] if t in got else (old.get(t) or {}).get('sch')} for t in score}, names=names)
 
 
