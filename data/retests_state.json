@@ -1,13 +1,13 @@
 {
 "asof":"2026-12-02",
-"n":172,
+"n":179,
 "count":{
 "watching":1,
 "done":2,
 "part shipped":1,
 "failed":1,
 "shipped":5,
-"waiting":162
+"waiting":169
 },
 "next":[
 "understat_return",
@@ -270,6 +270,23 @@
 "state":"waiting"
 },
 {
+"key":"cbb_odds_minutes_spread",
+"t":"CBB outcome odds: spread by how much of the grade is this season",
+"sp":[
+"CBB"
+],
+"ar":"players",
+"kind":"deferred",
+"how":"hand",
+"was":"passed its gate (Dec 1 ranked probability score -.0003, t -4.67, 7 of 7; Feb 1 t -7.03) with the term at the edge of its grid (-.3) in every fold, so the size is not found yet; the odds on the top 25 are too wide (Dec 1 P(60+) .186 given, .14 became; draft week .265, .149)",
+"pr":1629,
+"trigger":"a wider grid and one pooled term over the dates (spread x exp(g0 + g1 x minutes weight)), fit with the season held out",
+"gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
+"due":"2026-12-16",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"esea_only_fv",
 "t":"ESEA-only CS2 prospects",
 "sp":[
@@ -282,6 +299,26 @@
 "pr":1183,
 "trigger":"weekly in esea-research.yml; each season 53+ joins the held set once it has a full year (S55 about Dec 16 2026)",
 "gate":"120 tune rows, 60 held players, held t <= -2, |bias t| < 2, slope > .5; on a pass cs2_players adds the ESEA grades",
+"due":"2026-12-16",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"live_cal_cross_sport",
+"t":"Live board maps against the live arithmetic, every sport with an in-season FV board",
+"sp":[
+"CFB",
+"NHL",
+"Soccer",
+"Tennis"
+],
+"ar":"players",
+"kind":"deferred",
+"how":"hand",
+"was":"not run (CBB's two maps had been fit on arithmetic the live board no longer used and ran 4 FV low in the top 25)",
+"pr":1629,
+"trigger":"for each board that turns a score into a grade through a fitted map (CFB live FV, hockey prospects, soccer prospects, tennis), rebuild the headline with the code path the live board runs on held-out seasons and read headline given against became in the top 10, 25 and 100",
+"gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
 "state":"waiting"
@@ -2248,6 +2285,91 @@
 "was":"t 2.24 but top-30 corr .718 to .465",
 "trigger":"the 2023-24 international classes mature (summer 2027)",
 "gate":"class folds t >= 2 and top-30 not worse",
+"due":"2027-07-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_june_rank_inputs",
+"t":"CBB board stage: the June rank forecast from more than today's rank",
+"sp":[
+"CBB"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov-Feb log gain a row: in-season score .0155 (t 1.65, 4 of 5 drafts), age and class .0248 (t .78), days to the draft .0096 (t 1.38)",
+"pr":1629,
+"trigger":"the 2027 draft (a sixth draft of dated boards; the gate is clustered by draft)",
+"gate":"log score a row with the draft left out, t >= 2 clustered by draft and better in 5 of 6 drafts, then the headline gate of scripts/research/cbb_fvdist_dec02/prereg.md",
+"due":"2027-07-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_pre_map_real_boards",
+"t":"CBB live board: the preseason map on real November draft boards",
+"sp":[
+"CBB"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"ranks 25-60 on real November boards +2.6 over the season-end headline (t 4.1); within 2 everywhere else",
+"pr":1629,
+"trigger":"the 2027 draft adds a sixth season of dated No Ceilings boards (the simulated boards are drawn apart from the model's score, the real ones are not)",
+"gate":"headline on each dated board against the season-end headline by rank band (1-10, 11-25, 26-60), 2022-27: a band over by 2+ at t >= 2 clustered by season sends the pre map of scripts/cbb_live_cal.py to a fit on the real boards, which ships if the top-300 squared error holds (t <= 0) on the 2010-16 boards",
+"due":"2027-07-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_map_weight_by_date",
+"t":"CBB live board: the season-end map weighted by the calendar, and stretches of the headline",
+"sp":[
+"CBB"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"season share in place of each player's minutes weight was worse on every in-season date (t 9 to 25); a stretch of the headline helped only while the maps ran low",
+"pr":1629,
+"trigger":"the next refit of the two live maps (scripts/cbb_live_cal.py) after the 2027 draft",
+"gate":"top-300 squared error by date on the 2010-16 boards against the refit maps, t <= -2, 5 of 7 seasons, top 25 not worse",
+"due":"2027-07-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_odds_age_class",
+"t":"CBB outcome odds: spread by age against class",
+"sp":[
+"CBB"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 1 t -.30, Feb 1 t -.05, draft week t -.94 (4 of 7 seasons each)",
+"pr":1629,
+"trigger":"the 2016-17 boards reach six NBA seasons past the last class and join the scored boards",
+"gate":"same as cbb_odds_minutes_spread",
+"due":"2027-07-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_recruit_top5_gap",
+"t":"CBB recruit FV: a top-five term",
+"sp":[
+"CBB"
+],
+"ar":"recruits",
+"kind":"retest",
+"how":"hand",
+"was":"top five became 5.83 FV over their grade on the 2009-16 classes (t 2.72 by class); forward on 2017-21 the gap was 2.59 (t .94 by player, 1.47 by class, 3 of 5 classes)",
+"pr":1629,
+"trigger":"the 2021 class has six NBA seasons and 2022 has five",
+"gate":"mean residual of the top five on the forward classes alone t >= 2, then the term in the value part with the class-held-out squared error not worse (scripts/research/cbb_fvdist_dec02/prereg.md, D1)",
 "due":"2027-07-15",
 "est":1,
 "state":"waiting"
