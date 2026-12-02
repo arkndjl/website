@@ -1,13 +1,13 @@
 {
 "asof":"2026-12-02",
-"n":179,
+"n":180,
 "count":{
 "watching":1,
 "done":2,
 "part shipped":1,
 "failed":1,
 "shipped":5,
-"waiting":169
+"waiting":170
 },
 "next":[
 "understat_return",
@@ -282,6 +282,23 @@
 "pr":1629,
 "trigger":"a wider grid and one pooled term over the dates (spread x exp(g0 + g1 x minutes weight)), fit with the season held out",
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
+"due":"2026-12-16",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cbb_pre_group_drift",
+"t":"CBB preseason FV: returning centers over and newcomer guards under since 2017",
+"sp":[
+"CBB"
+],
+"ar":"players",
+"kind":"deferred",
+"how":"hand",
+"was":"2017-20 preseason boards graded forward: returning centers became 4.1 FV under the board's mean miss, newcomer guards 1.9 over (no gap on 2010-16); group offsets passed with the season held out (top 100 squared error t -2.06, top 30 t -4.70) and on 2021-26 lottery picks (AUC .833 to .854, t 2.72) and lost on the rank correlation with the pick over the top 300 (.311 to .290, t -2.36)",
+"pr":1630,
+"trigger":"refit the newcomer and returner models with the 2016-17 to 2019-20 boards in the training rows on the six-season outcome (cbb_fit.py TRAIN), drivers free to change by position",
+"gate":"class-held-out squared error on the 2017-20 boards' top 100 against the shipped fit t <= -2 and 3 of 4 seasons, the 2010-16 boards not worse, and on the 2021-26 boards that June's first-round AUC and the rank correlation with the pick both not worse; a pass reruns cbb_draftday.py, cbb_live_cal.py and cbb_past_end.py",
 "due":"2026-12-16",
 "est":0,
 "state":"waiting"
