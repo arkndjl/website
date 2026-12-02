@@ -73,7 +73,7 @@
   function tagSz(sz) { return sz >= 48 ? 32 : 24; }
   function tagsW(c, sz) {
     if (!c.tags) return 0; var f = g0font(sz), w = 0;
-    c.tags.forEach(function (t) { w += t.kind === 'px' ? 12 + 11 * Math.max(2, Math.round(tagSz(sz) / 12)) : 12 + f.measure(t.t) + 16; }); return w;
+    c.tags.forEach(function (t) { w += t.kind === 'px' ? 12 + 9 * Math.max(2, Math.round(tagSz(sz) / 12)) : 12 + f.measure(t.t) + 16; }); return w;
   }
   var mctx = document.createElement('canvas').getContext('2d');
   function g0font(sz) { mctx.font = tagSz(sz) + 'px ' + FONT; return { measure: function (t) { return mctx.measureText(t).width; } }; }
@@ -101,14 +101,14 @@
     }
     return w;
   }
-  // commitment marks (Noah, Dec 2; layouts/partials/recstatus.html): signed = a teal pen (11 x 11), verbal = a lilac check (9 x 9);
+  // commitment marks (Noah, Dec 2; layouts/partials/recstatus.html): signed = a pixel pencil (lilac eraser, band, teal body, wood, graphite), verbal = a lilac check, 9 x 9;
   // returns the width drawn
-  var RC_ST = { sg: ['.........##', '........###', '.......####', '......####.', '.....#..#..', '....##.....', '...##......', '..##.......', '.#.........', '##.........', '#..........'],
+  var RC_ST = { sg: ['.......EE', '......FEE', '.....BFF.', '....BBb..', '...BBb...', '..BBb....', '.WWb.....', '.W.......', 'L........'],
     vb: ['.........', '........#', '.......##', '......##.', '#....##..', '##..##...', '.####....', '..##.....', '.........'] };
+  var RC_PC = { E: '#c8c7ff', F: '#e8ecf2', B: '#7fffd4', b: '#3fc6a0', W: '#e6d5b0', L: '#9aa3b2' };   // the pencil's colours (style.css .rcst--sg)
   function stMark(g, k, x, cy, sz) {
-    var P = RC_ST[k]; if (!P) return 0; var n = P.length, u = Math.max(2, Math.round(sz / 9)), y0 = Math.round(cy - n / 2 * u); x = Math.round(x);   // sz = the check's 9-cell size; the pen keeps the same cell
-    g.fillStyle = k === 'sg' ? C.teal : C.lilac;
-    P.forEach(function (r, ry) { for (var cx = 0; cx < n; cx++) if (r[cx] === '#') g.fillRect(x + cx * u, y0 + ry * u, u, u); });
+    var P = RC_ST[k]; if (!P) return 0; var n = P.length, u = Math.max(2, Math.round(sz / 9)), y0 = Math.round(cy - n / 2 * u); x = Math.round(x);   // sz = the mark's size (9 cells)
+    P.forEach(function (r, ry) { for (var cx = 0; cx < n; cx++) { var ch = r[cx]; if (ch === '.') continue; g.fillStyle = ch === '#' ? C.lilac : RC_PC[ch]; g.fillRect(x + cx * u, y0 + ry * u, u, u); } });
     return n * u;
   }
   function drawTags(g, tags, x, cy, sz) {
@@ -313,7 +313,7 @@
         var tags = c ? [].slice.call(c.querySelectorAll('.cfbm__trade[data-g], .nbagl__ct[data-g]')) : [];
         // G League contract tags: two-way teal, NBA contract lilac (solid, no legend)
         if (tags.length) cell.tags = tags.map(function (e) { var g = e.getAttribute('data-g'); return e.classList.contains('nbagl__ct') ? { t: g, kind: g === 'TW' ? 'value' : 'lilac' } : { t: g, real: e.classList.contains('is-real') }; });
-        // recruit tables: the signed pen or the verbal check after the school, as on the board
+        // recruit tables: the signed pencil or the verbal check after the school, as on the board
         var stE = c && c.querySelector('.rcst[data-st]'); if (stE) (cell.tags = cell.tags || []).push({ kind: 'px', px: stE.getAttribute('data-st'), t: '' });
         // OVR boards: the injury tag after the name (teal may play, lilac out, purple out long) and the OUT chip, as on the board
         if (c && table.classList.contains('ovr__table')) [].slice.call(c.querySelectorAll('.injtag, .ovr__out')).forEach(function (e) {
@@ -1929,9 +1929,9 @@
     if (flag) { g.imageSmoothingEnabled = false; g.drawImage(flag, nx, y - 33, 96, 66); nx += 120; }
     var ns = 96, nroom = x + px + tcol - nx; g.font = ns + 'px ' + FONT; while (ns > 64 && g.measureText(name).width > nroom) { ns -= 4; g.font = ns + 'px ' + FONT; }
     g.fillStyle = C.white; g.fillText(fit(g, name, nroom), nx, y); y += 110;
-    // signed or a verbal commitment: the word and its mark (a teal pen, a lilac check), as on the board
+    // signed or a verbal commitment: the word and its mark (a pencil, a lilac check), as on the board
     var stE = open ? null : row.querySelector('.rcst[data-st]'), sk = stE ? stE.getAttribute('data-st') : cbb && D.signed ? 'sg' : '', st = sk === 'sg' ? 'signed' : sk === 'vb' ? 'committed' : '';
-    g.font = '48px ' + FONT; g.fillStyle = C.teal; var tl = fit(g, [posT, open ? 'uncommitted' : team || (cbb && D.school) || '', conf, st].filter(Boolean).join(' · '), tcol - (sk ? 72 : 0));
+    g.font = '48px ' + FONT; g.fillStyle = C.teal; var tl = fit(g, [posT, open ? 'uncommitted' : team || (cbb && D.school) || '', conf, st].filter(Boolean).join(' · '), tcol - (sk ? 60 : 0));
     g.fillText(tl, x + px, y); if (sk) stMark(g, sk, x + px + g.measureText(tl).width + 14, y, 45); y += 74;
     var facts = function (list, size) {
       g.font = size + 'px ' + FONT; var ix = x + px, any = false;
@@ -2940,7 +2940,7 @@
       var rows = []; secs.forEach(function (q, i) { q[1].slice(0, got[i]).forEach(function (r) { rows.push([q[0], r]); }); });
       var imgs = await Promise.all(rows.map(function (x) { return on3Photo(x[1].i, lh > 70 ? 192 : 128); }));
       var lgs = await Promise.all(rows.map(function (x) { var r = x[1]; return r.c && r.c !== team && r.cl ? loadImg(r.cl) : null; }));
-      // where he ended up, right-aligned at xr: this school's logo and the signed pen (teal) or verbal check (lilac), the other school's logo and an X, or a beige PENDING chip
+      // where he ended up, right-aligned at xr: this school's logo and the signed pencil (teal) or verbal check (lilac), the other school's logo and an X, or a beige PENDING chip
       var MK = { n: ['##...##', '###.###', '.#####.', '..###..', '.#####.', '###.###', '##...##'] };
       function mark(m, x, cy, sz, col) { var u = Math.max(2, Math.round(sz / 7)), y0 = Math.round(cy - 3.5 * u); g.fillStyle = col; MK[m].forEach(function (ln, i) { for (var j = 0; j < 7; j++) if (ln[j] === '#') g.fillRect(x + j * u, y0 + i * u, u, u); }); return 7 * u; }
       function outcome(r, k, xr, cy, lz) {
@@ -2950,8 +2950,8 @@
           g.fillStyle = '#e6d5b0'; g.fillRect(xr - cw0, Math.round(cy - chh / 2), cw0, chh); g.fillStyle = C.dark; g.fillText(t, xr - cw0 + cp, cy + 1); g.restore();
           return cw0;
         }
-        var here = r.c === team, lg = here ? logo : lgs[k], x = xr - (here ? (r.sg ? 11 : 9) * u : mw);
-        if (here) stMark(g, r.sg ? 'sg' : 'vb', x, cy, 9 * u); else mark('n', x, cy, mw, C.down); x -= gp;   // here: the signed pen or the verbal check
+        var here = r.c === team, lg = here ? logo : lgs[k], x = xr - (here ? 9 * u : mw);
+        if (here) stMark(g, r.sg ? 'sg' : 'vb', x, cy, 9 * u); else mark('n', x, cy, mw, C.down); x -= gp;   // here: the signed pencil or the verbal check
         if (lg) { x -= lz; drawLogo(g, lg, x, Math.round(cy - lz / 2), lz, lz); }
         else { g.save(); g.font = Math.round(lz * 0.6) + 'px ' + FONT; var nm = fit(g, r.c, lz * 4); x -= g.measureText(nm).width; g.fillStyle = C.lilac; g.fillText(nm, x, cy + 1); g.restore(); }
         return xr - x;
@@ -3020,7 +3020,7 @@
         well(g, cx, Y0, cw, HH);
         faceBox(g, photos[i], cx + ip, cy, iw, fh, r.n); cy += fh + 22;
         var nf = cw >= 500 ? 54 : 44, mk = r.sg == null ? 0 : nf >= 54 ? 45 : 36; g.font = nf + 'px ' + FONT; g.fillStyle = C.white;
-        var nm0 = fit(g, r.n, iw - (mk ? Math.round(mk * 11 / 9) + 14 : 0)); g.fillText(nm0, cx + ip, cy + nf / 2);
+        var nm0 = fit(g, r.n, iw - (mk ? mk + 14 : 0)); g.fillText(nm0, cx + ip, cy + nf / 2);
         if (mk) stMark(g, r.sg ? 'sg' : 'vb', cx + ip + g.measureText(nm0).width + 14, cy + nf / 2, mk); cy += nf + 16;
         var ss = cw >= 500 ? 42 : 35, sg = 6;
         arkStars(g, r.a, cx + ip, cy + ss / 2 + 4, ss, sg, { x: cx + ip - 8, y: cy - 6, w: iw + 8, h: ss + 20, fills: [C.well] }); cy += ss + 26;
@@ -3080,8 +3080,8 @@
       });
       // name over position, size and where he is from
       var tx = fx + fs + P(12), room = cx - P(8) - tx, l1 = y2 + Math.round(rh * 0.32), l2 = y2 + Math.round(rh * 0.74);
-      // name, then the signed pen or the verbal check
-      var mk = r.sg == null ? 0 : 9 * Math.max(2, Math.round(P(24) / 9)), nm1 = fit(g, r.n, room - (mk ? Math.round(mk * 11 / 9) + P(10) : 0));
+      // name, then the signed pencil or the verbal check
+      var mk = r.sg == null ? 0 : 9 * Math.max(2, Math.round(P(24) / 9)), nm1 = fit(g, r.n, room - (mk ? mk + P(10) : 0));
       g.font = P(28) + 'px ' + FONT; g.fillStyle = C.white; g.fillText(nm1, tx, l1);
       if (mk) stMark(g, r.sg ? 'sg' : 'vb', tx + g.measureText(nm1).width + P(10), l1, mk);
       // line 2: position, the school he flipped from (FLIP, its logo and name), then size and where he is from as room allows

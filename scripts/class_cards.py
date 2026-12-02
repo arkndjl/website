@@ -64,7 +64,7 @@ def load(*p, default=None):
 
 
 def signed(r):
-    """1 once he has signed (ESPN or the news has him signed or enrolled; CBB rows carry `signed`), else None: the pen
+    """1 once he has signed (ESPN or the news has him signed or enrolled; CBB rows carry `signed`), else None: the pencil
     on the dropdown and the classGFX, 0 (a check) while it is a verbal commitment, None when no source says (Noah, Dec 2)"""
     st = str(r.get('status') or '').lower()
     return 1 if r.get('signed') or st in ('signed', 'enrolled') else 0 if st in ('committed', 'verbal') else None
