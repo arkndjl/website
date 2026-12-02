@@ -115,7 +115,12 @@
    "how": "hand",
    "due": "2026-12-01",
    "trigger": "Dec 1 2026",
-   "gate": "feed serves prices again; then the blend refits on the archive (cs2.json tpw)"
+   "gate": "feed serves prices again; then the blend refits on the archive (cs2.json tpw)",
+   "result": {
+    "d": "2026-12-02",
+    "v": "s",
+    "e": "feed still serving: 130 new price rows Dec 1-2, 911 series archived; the blend refits every cs2 run, tpw model 0 and price 1.155. The Dec 1 picks test failed separately (model log loss .705 against the close .615), picks stay off"
+   }
   },
   {
    "key": "soccer_props_novig",
@@ -145,7 +150,13 @@
    "how": "hand",
    "due": "2026-12-01",
    "trigger": "CFBD quota resets Dec 1 2026 (keep 500 calls for the boards)",
-   "gate": "rows land in the portal history file"
+   "gate": "rows land in the portal history file",
+   "result": {
+    "d": "2026-12-01",
+    "v": "s",
+    "e": "14,422 portal rows for 2021-25 in scripts/data/cfb_portal_hist.json.gz (commit 66f5d16)",
+    "pr": 1607
+   }
   },
   {
    "key": "dect_transfer_cost",
@@ -160,7 +171,20 @@
    "was": "untestable before the portal history",
    "due": "2026-12-01",
    "trigger": "after the portal history pull, Dec 1 2026",
-   "gate": "point in time, held out t >= 2; price only what passes"
+   "gate": "point in time, held out t >= 2; price only what passes",
+   "result": {
+    "d": "2026-12-01",
+    "v": "m",
+    "e": [
+     "walk-forward log loss, CFB move cost",
+     0.0,
+     -0.063,
+     1
+    ],
+    "tt": -2.5,
+    "pr": 1607,
+    "note": "the draft cost of a move shipped on CFB (grid.move); the bigger role failed again (t -0.2, walk-forward log loss worse by .017); CBB cost t 0.3"
+   }
   },
   {
    "key": "understat_return",
