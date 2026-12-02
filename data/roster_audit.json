@@ -1,16 +1,31 @@
 {
- "asof": "2026-12-02T02:38Z",
+ "asof": "2026-12-02T02:48Z",
  "sports": {
   "cbb": {
    "by_file": {
     "static/data/depth/cbb.json": {
-     "flags": 0,
+     "flags": 1,
      "rows": 5297
     }
    },
-   "flags": [],
+   "flags": [
+    {
+     "d": "2026-11-08",
+     "field": "depth",
+     "file": "static/data/depth/cbb.json",
+     "flag": "exit",
+     "head": "No longer part of starting lineup",
+     "kind": "exit",
+     "move": null,
+     "pid": "26566",
+     "player": "Jordan Frison",
+     "pos": "starters",
+     "rotowire": "Wichita State",
+     "site": "Wichita State"
+    }
+   ],
    "joined": 0,
-   "players": 1050,
+   "players": 1051,
    "rows": 5297
   },
   "cfb": {
@@ -213,15 +228,15 @@
      "rows": 597
     },
     "static/data/nba-proj.json": {
-     "flags": 5,
+     "flags": 7,
      "rows": 512
     },
     "static/data/nba-xpm/2027.json": {
-     "flags": 3,
+     "flags": 4,
      "rows": 484
     },
     "static/data/pctl-nba.json": {
-     "flags": 3,
+     "flags": 4,
      "rows": 484
     },
     "static/data/xaav-nba.json": {
@@ -285,6 +300,24 @@
      "site": "FA"
     },
     {
+     "d": "2026-10-17",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "released",
+     "head": "Let go by Phoenix",
+     "kind": "waived",
+     "move": {
+      "d": "2026-08-12",
+      "head": "Waived by Phoenix",
+      "kind": "waived"
+     },
+     "pid": "4583",
+     "player": "Haywood Highsmith",
+     "pos": "SF",
+     "rotowire": "FA",
+     "site": "PHO"
+    },
+    {
      "d": "2026-09-21",
      "field": "tm",
      "file": "static/data/nba-proj.json",
@@ -301,6 +334,24 @@
      "pos": "PF",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-10-17",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "released",
+     "head": "Let go by LAC",
+     "kind": "waived",
+     "move": {
+      "d": "2026-09-27",
+      "head": "Signs with Clippers",
+      "kind": "sign"
+     },
+     "pid": "5652",
+     "player": "Blake Wesley",
+     "pos": "SG",
+     "rotowire": "FA",
+     "site": "LAC"
     },
     {
      "d": "2026-09-14",
@@ -326,7 +377,7 @@
      "file": "static/data/nba-xpm/2027.json",
      "flag": "released",
      "head": "Let go Sunday",
-     "kind": null,
+     "kind": "waived",
      "move": {
       "d": "2026-10-17",
       "head": "Waived by Golden State",
@@ -337,6 +388,24 @@
      "pos": "SG",
      "rotowire": "FA",
      "site": "OKC"
+    },
+    {
+     "d": "2026-10-17",
+     "field": "tm",
+     "file": "static/data/nba-xpm/2027.json",
+     "flag": "released",
+     "head": "Let go by LAC",
+     "kind": "waived",
+     "move": {
+      "d": "2026-09-27",
+      "head": "Signs with Clippers",
+      "kind": "sign"
+     },
+     "pid": "5652",
+     "player": "Blake Wesley",
+     "pos": "SG",
+     "rotowire": "FA",
+     "site": "LAC"
     },
     {
      "d": "2026-11-18",
@@ -362,7 +431,7 @@
      "file": "static/data/nba-xpm/2027.json",
      "flag": "released",
      "head": "Let go by Utah",
-     "kind": null,
+     "kind": "waived",
      "move": {
       "d": "2026-10-17",
       "head": "Claimed off waivers by Utah",
@@ -380,7 +449,7 @@
      "file": "static/data/pctl-nba.json",
      "flag": "released",
      "head": "Let go Sunday",
-     "kind": null,
+     "kind": "waived",
      "move": {
       "d": "2026-10-17",
       "head": "Waived by Golden State",
@@ -398,7 +467,7 @@
      "file": "static/data/pctl-nba.json",
      "flag": "released",
      "head": "Let go by Utah",
-     "kind": null,
+     "kind": "waived",
      "move": {
       "d": "2026-10-17",
       "head": "Claimed off waivers by Utah",
@@ -409,6 +478,24 @@
      "pos": "C",
      "rotowire": "FA",
      "site": "UTA"
+    },
+    {
+     "d": "2026-10-17",
+     "field": "tm",
+     "file": "static/data/pctl-nba.json",
+     "flag": "released",
+     "head": "Let go by LAC",
+     "kind": "waived",
+     "move": {
+      "d": "2026-09-27",
+      "head": "Signs with Clippers",
+      "kind": "sign"
+     },
+     "pid": "5652",
+     "player": "Blake Wesley",
+     "pos": "G",
+     "rotowire": "FA",
+     "site": "LAC"
     },
     {
      "d": "2026-11-18",
@@ -444,11 +531,11 @@
      "rows": 625
     },
     "static/data/nfl-war.json": {
-     "flags": 87,
+     "flags": 86,
      "rows": 1887
     },
     "static/data/pctl-nfl.json": {
-     "flags": 85,
+     "flags": 84,
      "rows": 1815
     },
     "static/data/personnel/nfl.json": {
@@ -456,7 +543,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 56,
+     "flags": 60,
      "rows": 1650
     }
    },
@@ -773,7 +860,7 @@
      "file": "static/data/nfl-war.json",
      "flag": "released",
      "head": "Let go by New England",
-     "kind": null,
+     "kind": "waived",
      "move": {
       "d": "2026-10-10",
       "head": "Signed to New England's 53-man roster",
@@ -804,24 +891,6 @@
      "site": "NE"
     },
     {
-     "d": "2026-11-14",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "No longer on IR",
-     "kind": "exit",
-     "move": {
-      "d": "2026-11-14",
-      "head": "No longer on IR",
-      "kind": "exit"
-     },
-     "pid": "18602",
-     "player": "Jordan Hancock",
-     "pos": "CB",
-     "rotowire": "BUF",
-     "site": "BUF"
-    },
-    {
      "d": "2026-12-01",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -843,9 +912,9 @@
      "d": "2026-11-24",
      "field": "t",
      "file": "static/data/nfl-war.json",
-     "flag": "practice",
+     "flag": "released",
      "head": "Let go by Tampa Bay",
-     "kind": null,
+     "kind": "waived",
      "move": {
       "d": "2026-11-16",
       "head": "Set to join Tampa Bay practice squad",
@@ -953,7 +1022,7 @@
      "file": "static/data/nfl-war.json",
      "flag": "released",
      "head": "Let go by G-Men",
-     "kind": null,
+     "kind": "waived",
      "move": {
       "d": "2026-09-29",
       "head": "Signed to active roster",
@@ -1095,13 +1164,13 @@
      "d": "2026-09-28",
      "field": "t",
      "file": "static/data/nfl-war.json",
-     "flag": "practice",
+     "flag": "released",
      "head": "Let go from practice squad",
-     "kind": "practice",
+     "kind": "waived",
      "move": {
       "d": "2026-09-28",
       "head": "Let go from practice squad",
-      "kind": "practice"
+      "kind": "waived"
      },
      "pid": "13649",
      "player": "Clelin Ferrell",
@@ -1406,8 +1475,8 @@
      "kind": "exit",
      "move": {
       "d": "2026-10-05",
-      "head": "Requests release after debut",
-      "kind": "waived"
+      "head": "Hanging up cleats",
+      "kind": "exit"
      },
      "pid": "12863",
      "player": "Marcus Davenport",
@@ -2051,7 +2120,7 @@
      "file": "static/data/nfl-war.json",
      "flag": "released",
      "head": "Let go by Dolphins",
-     "kind": null,
+     "kind": "waived",
      "move": {
       "d": "2026-11-14",
       "head": "Signed to Miami's active roster",
@@ -2333,13 +2402,13 @@
      "d": "2026-09-09",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
+     "flag": "released",
      "head": "Let go from Saints' practice squad",
-     "kind": "practice",
+     "kind": "waived",
      "move": {
       "d": "2026-09-09",
       "head": "Let go from Saints' practice squad",
-      "kind": "practice"
+      "kind": "waived"
      },
      "pid": "14980",
      "player": "Jonah Williams",
@@ -2351,13 +2420,13 @@
      "d": "2026-09-28",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
+     "flag": "released",
      "head": "Let go from practice squad",
-     "kind": "practice",
+     "kind": "waived",
      "move": {
       "d": "2026-09-28",
       "head": "Let go from practice squad",
-      "kind": "practice"
+      "kind": "waived"
      },
      "pid": "13649",
      "player": "Clelin Ferrell",
@@ -2387,14 +2456,10 @@
      "d": "2026-11-14",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
-     "flag": "released",
+     "flag": "moved",
      "head": "No longer on IR",
-     "kind": "exit",
-     "move": {
-      "d": "2026-11-14",
-      "head": "No longer on IR",
-      "kind": "exit"
-     },
+     "kind": null,
+     "move": null,
      "pid": "18602",
      "player": "Jordan Hancock",
      "pos": "S",
@@ -2423,9 +2488,9 @@
      "d": "2026-11-24",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
+     "flag": "released",
      "head": "Let go by Tampa Bay",
-     "kind": null,
+     "kind": "waived",
      "move": {
       "d": "2026-11-16",
       "head": "Set to join Tampa Bay practice squad",
@@ -2436,6 +2501,24 @@
      "pos": "QB",
      "rotowire": "FA",
      "site": "ATL"
+    },
+    {
+     "d": "2026-10-13",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "released",
+     "head": "Let go by Jets",
+     "kind": "waived",
+     "move": {
+      "d": "2026-09-15",
+      "head": "Inks PS deal with Gang Green",
+      "kind": "practice"
+     },
+     "pid": "14432",
+     "player": "Tyler Johnson",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "NYJ"
     },
     {
      "d": "2026-09-16",
@@ -2590,14 +2673,32 @@
      "kind": "exit",
      "move": {
       "d": "2026-10-05",
-      "head": "Requests release after debut",
-      "kind": "waived"
+      "head": "Hanging up cleats",
+      "kind": "exit"
      },
      "pid": "12863",
      "player": "Marcus Davenport",
      "pos": "EDGE",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-09-04",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "released",
+     "head": "Let go with injury settlement",
+     "kind": "waived",
+     "move": {
+      "d": "2026-08-30",
+      "head": "Waived/injured by Kansas City",
+      "kind": "waived"
+     },
+     "pid": "16291",
+     "player": "Chris Oladokun",
+     "pos": "QB",
+     "rotowire": "FA",
+     "site": "KC"
     },
     {
      "d": "2026-09-22",
@@ -2652,6 +2753,24 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "DAL"
+    },
+    {
+     "d": "2026-09-15",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "released",
+     "head": "Let go by New England",
+     "kind": "waived",
+     "move": {
+      "d": "2026-09-02",
+      "head": "Joins New England's practice squad",
+      "kind": "practice"
+     },
+     "pid": "15701",
+     "player": "Shane Zylstra",
+     "pos": "TE",
+     "rotowire": "FA",
+     "site": "DET"
     },
     {
      "d": "2026-11-09",
@@ -2724,6 +2843,24 @@
      "pos": "DL",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-08-24",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "released",
+     "head": "Let go by Raiders",
+     "kind": "waived",
+     "move": {
+      "d": "2026-08-16",
+      "head": "Signs with Vegas",
+      "kind": "sign"
+     },
+     "pid": "11849",
+     "player": "Noah Brown",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "WAS"
     },
     {
      "d": "2026-09-01",
@@ -3017,13 +3154,13 @@
      "d": "2026-09-09",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
+     "flag": "released",
      "head": "Let go from Saints' practice squad",
-     "kind": "practice",
+     "kind": "waived",
      "move": {
       "d": "2026-09-09",
       "head": "Let go from Saints' practice squad",
-      "kind": "practice"
+      "kind": "waived"
      },
      "pid": "14980",
      "player": "Jonah Williams",
@@ -3343,7 +3480,7 @@
      "file": "static/data/pctl-nfl.json",
      "flag": "released",
      "head": "Let go by New England",
-     "kind": null,
+     "kind": "waived",
      "move": {
       "d": "2026-10-10",
       "head": "Signed to New England's 53-man roster",
@@ -3379,7 +3516,7 @@
      "file": "static/data/pctl-nfl.json",
      "flag": "released",
      "head": "Let go by G-Men",
-     "kind": null,
+     "kind": "waived",
      "move": {
       "d": "2026-09-29",
       "head": "Signed to active roster",
@@ -3390,24 +3527,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "NYG"
-    },
-    {
-     "d": "2026-11-14",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "No longer on IR",
-     "kind": "exit",
-     "move": {
-      "d": "2026-11-14",
-      "head": "No longer on IR",
-      "kind": "exit"
-     },
-     "pid": "18602",
-     "player": "Jordan Hancock",
-     "pos": "CB",
-     "rotowire": "BUF",
-     "site": "BUF"
     },
     {
      "d": "2026-12-01",
@@ -3431,9 +3550,9 @@
      "d": "2026-11-24",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
+     "flag": "released",
      "head": "Let go by Tampa Bay",
-     "kind": null,
+     "kind": "waived",
      "move": {
       "d": "2026-11-16",
       "head": "Set to join Tampa Bay practice squad",
@@ -3755,13 +3874,13 @@
      "d": "2026-09-28",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
+     "flag": "released",
      "head": "Let go from practice squad",
-     "kind": "practice",
+     "kind": "waived",
      "move": {
       "d": "2026-09-28",
       "head": "Let go from practice squad",
-      "kind": "practice"
+      "kind": "waived"
      },
      "pid": "13649",
      "player": "Clelin Ferrell",
@@ -4048,8 +4167,8 @@
      "kind": "exit",
      "move": {
       "d": "2026-10-05",
-      "head": "Requests release after debut",
-      "kind": "waived"
+      "head": "Hanging up cleats",
+      "kind": "exit"
      },
      "pid": "12863",
      "player": "Marcus Davenport",
@@ -4927,7 +5046,7 @@
      "rows": 875
     },
     "static/data/xaav-nhl.json": {
-     "flags": 14,
+     "flags": 16,
      "rows": 850
     }
    },
@@ -5121,6 +5240,38 @@
      "pos": "R",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-07-13",
+     "field": "tm",
+     "file": "static/data/xaav-nhl.json",
+     "flag": "released",
+     "head": "Signs with Swiss team",
+     "kind": "exit",
+     "move": {
+      "d": "2026-07-13",
+      "head": "Signs with Swiss team",
+      "kind": "exit"
+     },
+     "pid": "6117",
+     "player": "Rodrigo Abols",
+     "pos": "C",
+     "rotowire": "FA",
+     "site": "PHI"
+    },
+    {
+     "d": "2026-06-30",
+     "field": "tm",
+     "file": "static/data/xaav-nhl.json",
+     "flag": "released",
+     "head": "Off to Europe",
+     "kind": "exit",
+     "move": null,
+     "pid": "4249",
+     "player": "Colin Miller",
+     "pos": "D",
+     "rotowire": "FA",
+     "site": "WPG"
     },
     {
      "d": "2026-07-03",
