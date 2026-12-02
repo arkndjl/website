@@ -1,18 +1,29 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Our season sims next to DraftKings' futures prices from ESPN (data/futures_board_<sport>.json). Display only: no
-positions, no stakes. The win-total backtest (data/futures_fit.json) found no proven edge, so the page labels these
-as not beating the line yet.
+"""Our season sims next to the market's futures (data/futures_board_<sport>.json), NFL, NBA, CFB and CBB. Display and
+model input only: no positions, no stakes. The win-total backtest (data/futures_fit.json) found no proven edge, so the
+page labels these as not beating the line yet.
 
     python3 scripts/futures_board.py nba    # after scripts/nba_games.py (data/nba_games.json)
     python3 scripts/futures_board.py nfl    # after scripts/nfl_games.py
-
-ESPN's core API lists DraftKings futures (title, conference, division winners; no win totals) for free, no key.
-Each DraftKings market's prices are turned into chances and the vig removed by the power method (devig(): every
-chance raised to the one power that makes them sum to 1). Scaling them all by one factor leaves the longshots too
-high: a book loads its margin on them. Novig: the two-sided mids take up what the one-sided bounds leave.
-
+    python3 scripts/futures_board.py cfb    # after scripts/cfb_model.mjs (data/cfb_model.json)
+    python3 scripts/futures_board.py cbb    # after scripts/cbb_games.py (data/cbb_games.json)
     python3 scripts/futures_board.py --test
+
+Markets (MK): NFL Super Bowl, conference, division, playoffs; NBA title, conference, playoffs; CFB national title,
+the 12-team playoff, conference title; CBB national title, tournament bid, Final Four, conference regular season
+(conf) and conference tournament (conft). The market side is one consensus of Polymarket US, Kalshi, Novig and
+DraftKings through ESPN (scripts/futures_markets.py: weighted log-odds mean, then each market summed to its slots).
+
+A row: the team (college: id = its ESPN id, cn = its conference), then for each market f our sim's chance (f), the market's chance with the vig out (f + 'Dk', the
+name kept from when the market was DraftKings alone; null where no venue lists the team, never 0) and the venues
+behind it (f + 'Src': DK, K, N, PM joined by +). Top level: books (venues a market), read (when each market's
+prices were read, UTC), slots (what each market sums to), priced (teams with a market number), raw (markets left
+unsummed: a qualifier market that lists too little of its field, so its tight exchange mids stand as they are).
+
+Every board is logged once a day to scripts/data/snaps/futures/<sport>-<yyyy-mm>.jsonl: one row a market,
+{t, s, f, a: {team: our chance}, m: {team: consensus}, v: {venue: {team: its own quote}}}, so the weight on our sim
+against the market can be fit a sport and market once the seasons end (retests fwd_futures_blend_<sport>).
 """
 import json
 import os
@@ -20,14 +31,9 @@ import sys
 import time
 import urllib.request
 
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CORE = 'https://sports.core.api.espn.com/v2/sports/{}/leagues/{}/seasons/{}/futures?limit=100'
-TEAMS = 'https://site.api.espn.com/apis/site/v2/sports/{}/{}/teams?limit=100'
-LG = {'nba': ('basketball', 'nba'), 'nfl': ('football', 'nfl')}
-# market type -> our sim's field in data/<sport>_games.json power
-OURS = {'nba': {'winLeague': 'title', 'winConference': 'conf'},
-        'nfl': {'winLeague': 'sb', 'winConference': 'conf', 'winDivision': 'div'}}
-NFL = {'WSH': 'WAS', 'LAR': 'LA'}          # ESPN -> nflverse codes (nfl_games.py)
 
 
 def get(url):
@@ -46,206 +52,141 @@ def implied(american):
     return 100 / (a + 100) if a > 0 else -a / (-a + 100)
 
 
-def devig(raw):
-    """{team: implied chance with the vig in} -> {team: no-vig chance} by the power method: p ** k with the one k that
-    makes them sum to 1 (k > 1 when the book holds a margin). Against scaling by 1 / sum it takes more out of the
-    longshots, where a many-way book keeps most of its margin (the favourite-longshot bias). Under two prices, or with
-    no margin to take out, they are scaled"""
-    ps = {t: p for t, p in raw.items() if 0 < p < 1}
-    tot = sum(ps.values())
-    if len(ps) < 2 or tot <= 0:
-        return {t: p / tot for t, p in ps.items()} if tot > 0 else {}
-    lo, hi = (1.0, 50.0) if tot > 1 else (0.02, 1.0)
-    for _ in range(80):
-        k = (lo + hi) / 2
-        lo, hi = (k, hi) if sum(p ** k for p in ps.values()) > 1 else (lo, k)
-    k = (lo + hi) / 2
-    out = {t: p ** k for t, p in ps.items()}
-    z = sum(out.values())
-    return {t: p / z for t, p in out.items()}
+def _nfl(d):
+    rows = [{'k': t['t'], 't': t['t'], 'rec': t['rec'], 'xW': t['wins'], 'g': {'conf': t['dv'].split()[0], 'div': t['dv'], 'playoff': t['dv'].split()[0]},
+             'a': {f: t.get(f) for f in ('sb', 'playoff', 'conf', 'div')}} for t in d['power']]
+    return rows, int(d['season']), d['asof']
 
 
-# Novig event names -> our sim's field (scripts/novig.py; public catalog, no key)
-NOVIG = {'nba': {'Championship Winner': 'title', 'Eastern Conference Winner': 'conf', 'Western Conference Winner': 'conf'},
-         'nfl': {'Super Bowl Winner': 'sb', 'AFC Conference Winner': 'conf', 'NFC Conference Winner': 'conf',
-                 **{f'{c} {d} Winner': 'div' for c in ('AFC', 'NFC') for d in ('East', 'North', 'South', 'West')}}}
+def _nba(d):
+    rows = [{'k': t['t'], 't': t['t'], 'rec': t['rec'], 'xW': t['wins'], 'g': {'conf': t['cname'], 'playoff': t['cname']},
+             'a': {f: t.get(f) for f in ('title', 'playoff', 'conf')}} for t in d['power']]
+    return rows, int(d['season']), d['asof']
 
 
-def event_size(sport, desc):
-    """teams an event's winner comes from: the league, a conference or a division"""
-    if 'Division' in desc or any(f' {d} Winner' in desc for d in ('East', 'North', 'South', 'West')) and 'Conference' not in desc:
-        return 4
-    if 'Conference' in desc:
-        return 15 if sport == 'nba' else 16
-    return 30 if sport == 'nba' else 32
+def _cfb(d):
+    import season
+    rows = [{'k': str(t['tid']), 't': t['team'], 'id': str(t['tid']), 'cn': t['conf'], 'rec': t['rec'], 'xW': t.get('projW'),
+             'names': [t['team'], t.get('abbr') or t['team']], 'g': {'conf': t['conf']},
+             'a': {'title': t.get('natl'), 'cfp': t.get('cfp'), 'conf': None if 'Independent' in t['conf'] else t.get('title')}} for t in d['sim']]
+    return rows, int(season.value('cfb', 'season')), d['asof']
 
 
-def scale_event(raw):
-    """{team: (p, two_sided)} -> {team: no-vig chance}. A two-sided quote's mid is a price; a one-sided quote (a Yes bid,
-    or 1 - a No bid) is only a bound, so it is kept as given and the mids take up the rest of the event's 1 (all
-    scaled together only when no team, or the bounds alone, leave nothing for the mids)"""
-    mids = {t: p for t, (p, two) in raw.items() if two}
-    bnds = {t: p for t, (p, two) in raw.items() if not two}
-    sm, sb = sum(mids.values()), sum(bnds.values())
-    if sm > 0 and sb < 1:
-        k = (1 - sb) / sm
-        return {**{t: round(p * k, 4) for t, p in mids.items()}, **{t: round(p, 4) for t, p in bnds.items()}}
-    tot = sm + sb
-    return {t: round(p / tot, 4) for t, (p, _) in raw.items()} if tot > 0 else {}
-
-
-def novig_futures(sport, ids):
-    """[(field, event, teams in the event, {team: no-vig chance})] from Novig's Yes/No team markets: the mid where both
-    sides are quoted, else the one bound a side gives (Yes bid or 1 - No bid); each event scaled to sum to 1
-    (scale_event)"""
-    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
-    import names
-    import novig
-    lg = {'nba': 'NBA', 'nfl': 'NFL'}[sport]
-    full = {}
-    for t in get(TEAMS.format(*LG[sport]))['sports'][0]['leagues'][0]['teams']:
-        ab = t['team']['abbreviation']
-        full[names.team_key(t['team']['displayName'])] = NFL.get(ab, ab) if sport == 'nfl' else ab
-    out = []
-    for e in novig.pages('events', league=lg):
-        desc = e.get('description') or ''
-        f = NOVIG[sport].get(desc)
-        if not f:
-            continue
-        raw = {}
-        for m in novig.pages('markets', event=e['eventId']):
-            oc = {(o.get('name') or '').lower(): novig.bid(o) for o in m.get('outcomes') or []}
-            yes, no = oc.get('yes'), oc.get('no')
-            p = (yes + 1 - no) / 2 if yes is not None and no is not None else yes if yes is not None else 1 - no if no is not None else None
-            t = full.get(names.team_key((m.get('description') or '').rsplit(' ', 1)[0]))   # 'Phoenix Suns CHAMPIONSHIP_WINNER'
-            if p is not None and t:
-                raw[t] = (max(p, 1e-4), yes is not None and no is not None)
-        v = scale_event(raw)
-        if v:
-            out.append((f, desc, event_size(sport, desc), v))
-        time.sleep(0.25)
-    return out
-
-
-# Polymarket US futures (Nov 15 2026: the primary venue): event slug prefix -> our sim's field and the event's size
-PM_FUT = {'nba': {'nba-champ-': ('title', 30), 'nba-eastconf-': ('conf', 15), 'nba-westconf-': ('conf', 15)},
-          'nfl': {'nfl-champ-': ('sb', 32), 'nfl-afcchamp-': ('conf', 16), 'nfl-nfcchamp-': ('conf', 16),
-                  **{f'nfl-{c}{d}-': ('div', 4) for c in ('afc', 'nfc') for d in ('east', 'north', 'south', 'west')}}}
-
-
-def pm_futures(sport):
-    """[(field, event, teams in the event, {team: no-vig chance})] from Polymarket US's Yes/No team markets, the mid where
-    both sides are quoted, else the one bound (scale_event); team names through the shared matcher"""
-    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
-    import names
-    import polymarket
-    full = {}
-    for t in get(TEAMS.format(*LG[sport]))['sports'][0]['leagues'][0]['teams']:
-        ab = t['team']['abbreviation']
-        full[names.team_key(t['team']['displayName'])] = NFL.get(ab, ab) if sport == 'nfl' else ab
-    slugs, off = [], 0
-    while off < 3000:
-        j = polymarket.get(f'/v1/events?limit=100&offset={off}&active=true&closed=false')
-        ev = (j or {}).get('events') or []
-        slugs += [e['slug'] for e in ev if e.get('slug')]
-        if len(ev) < 100:
-            break
-        off += 100
-    out = []
-    for pre, (f, n) in PM_FUT[sport].items():
-        hit = [x for x in slugs if x.startswith(pre) and x.endswith('-w')]
-        if len(hit) != 1:
-            continue
-        j = polymarket.get(f'/v1/events/slug/{hit[0]}')
-        e = (j or {}).get('event') or j or {}
-        tm = {t['id']: t.get('name') for t in e.get('teams') or []}
-        raw = {}
-        for m in e.get('markets') or []:
-            if m.get('closed'):
-                continue
-            yes = [x for x in m.get('marketSides') or [] if x.get('long')]
-            t = full.get(names.team_key(tm.get(yes[0].get('teamId')) or '')) if yes else None
-            b, a = polymarket._v(m.get('bestBidQuote')), polymarket._v(m.get('bestAskQuote'))
-            p = (b + a) / 2 if b is not None and a is not None else b if b is not None else a
-            if p is not None and t:
-                raw[t] = (max(p, 1e-4), b is not None and a is not None)
-        v = scale_event(raw)
-        if v:
-            out.append((f, e.get('title') or hit[0], n, v))
-    return out
-
-
-def main():
-    sport = sys.argv[1]
-    sp, lg = LG[sport]
-    d = json.load(open(os.path.join(ROOT, 'data', f'{sport}_games.json')))
-    season = int(d['season'])
-    ids = {}
-    for t in get(TEAMS.format(sp, lg))['sports'][0]['leagues'][0]['teams']:
-        ab = t['team']['abbreviation']
-        ids[str(t['team']['id'])] = NFL.get(ab, ab) if sport == 'nfl' else ab
-    mk = {}                                  # field -> team -> no-vig chance
-    for it in get(CORE.format(sp, lg, season)).get('items', []):
-        f = OURS[sport].get(it.get('type'))
-        if not f:
-            continue
-        fut = get(it['$ref'])
-        books = [b for x in fut.get('futures', []) if x['provider']['name'] == 'DraftKings' for b in x.get('books', [])]
-        raw = {}
-        for b in books:
-            tid = b['team']['$ref'].split('/teams/')[1].split('?')[0]
-            try:
-                raw[ids.get(tid, tid)] = implied(b['value'])
-            except (ValueError, KeyError):
-                continue
-        mk.setdefault(f, {}).update(devig(raw))      # one winner a market (a division or conference)
-        time.sleep(0.3)
-    # Polymarket US's futures first, then Novig's; each event (a conference, a division, the title) stays on DraftKings
-    # unless the venue prices 80%+ of that event's own teams
-    src = {f: {} for f in mk}                # field -> team -> book
-    for f, v in mk.items():
-        for t in v: src[f][t] = 'DraftKings'
-    try:
-        nv = novig_futures(sport, ids)
-    except Exception as e:
-        print('novig futures failed:', e); nv = []
-    for f, desc, n, v in nv:
-        if len(v) >= 0.8 * n:
-            mk.setdefault(f, {}).update(v); src.setdefault(f, {}).update(dict.fromkeys(v, 'Novig'))
-    # Polymarket US over both (Nov 15 2026, Noah: Polymarket instead of Novig), same 80% coverage rule per event
-    try:
-        pv = pm_futures(sport)
-    except Exception as e:
-        print('polymarket futures failed:', e); pv = []
-    for f, desc, n, v in pv:
-        if len(v) >= 0.8 * n:
-            mk.setdefault(f, {}).update(v); src.setdefault(f, {}).update(dict.fromkeys(v, 'Polymarket'))
-    book = {f: ' / '.join(sorted(set(v.values()))) for f, v in src.items() if v}
+def _cbb(d):
     rows = []
     for t in d['power']:
-        r = {'t': t['t'], 'rec': t['rec'], 'xW': t['wins']}
-        for f in OURS[sport].values():
-            r[f] = t.get(f)
-            r[f + 'Dk'] = round(mk[f][t['t']], 3) if f in mk and t['t'] in mk[f] else None
-        rows.append(r)
-    out = {'sport': sport, 'season': season, 'asof': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'modelAsof': d['asof'],
-           'book': ' / '.join(sorted({b for v in book.values() for b in v.split(' / ')})) or 'DraftKings via ESPN', 'books': book, 'markets': list(OURS[sport].values()), 'rows': rows}
+        nc = t.get('nc') or {}
+        rows.append({'k': str(t['id']), 't': t['t'], 'id': str(t['id']), 'cn': t['conf'], 'rec': t['rec'], 'xW': t.get('xW'),
+                     'names': [t['t']], 'g': {'conf': t['conf'], 'conft': t['conf']},
+                     'a': {'title': nc.get('champ'), 'bid': nc.get('bid'), 'f4': nc.get('f4'), 'conf': t.get('title'), 'conft': nc.get('auto')}})
+    import season
+    return rows, int(season.value('cbb', 'season')), d['asof']
+
+
+# sport -> (the sim's file, its reader, markets in board order, slots a group where not 1)
+MK = {'nfl': ('nfl_games.json', _nfl, ['sb', 'playoff', 'conf', 'div'], {'playoff': 7}),
+      'nba': ('nba_games.json', _nba, ['title', 'playoff', 'conf'], {'playoff': 8}),
+      'cfb': ('cfb_model.json', _cfb, ['title', 'cfp', 'conf'], {'cfp': 12}),
+      'cbb': ('cbb_games.json', _cbb, ['title', 'bid', 'f4', 'conf', 'conft'], {'bid': 76, 'f4': 4})}     # 2027: a 76-team field
+SNAP = os.path.join(ROOT, 'scripts', 'data', 'snaps', 'futures')
+
+
+def board(sport, rows, quotes, fields, slot_n):
+    """(board rows, market {f: {k: p}}, venues {f: {k: 'K+PM'}}, markets left unsummed) from the sim rows and every
+    venue's quotes"""
+    import futures_markets as fm
+    grp = {r['k']: r['g'] for r in rows}
+    group = lambda f, k: grp[k].get(f, '')                # noqa: E731
+    slots = lambda f, g: slot_n.get(f, 1)                 # noqa: E731
+    ark = {f: {r['k']: r['a'].get(f) for r in rows if r['a'].get(f) is not None} for f in fields}
+    mk, src, unsummed = fm.consensus(quotes, ark, group, slots, fields)
+    out = []
+    for r in rows:
+        o = {x: r[x] for x in ('t', 'id', 'cn', 'rec', 'xW') if x in r}
+        for f in fields:
+            o[f] = r['a'].get(f)
+            m = mk.get(f, {}).get(r['k'])
+            o[f + 'Dk'] = round(m, 4) if m is not None else None
+            if m is not None:
+                o[f + 'Src'] = src[f][r['k']]
+        out.append(o)
+    return out, mk, src, sorted(unsummed)
+
+
+def log(sport, stamp, rows, mk, quotes, fields):
+    """one row a market, once a UTC day (the day's first run): our chances, the consensus and each venue's own quote"""
+    fn = os.path.join(SNAP, f'{sport}-{stamp[:7]}.jsonl')
+    if os.path.exists(fn) and any(l.startswith('{"t":"' + stamp[:10]) for l in open(fn)):
+        return 0
+    new = []
+    for f in fields:
+        m = {k: round(p, 4) for k, p in mk.get(f, {}).items()}
+        a = {r['k']: round(r['a'][f], 4) for r in rows if r['a'].get(f) is not None and (r['a'][f] >= 0.0005 or r['k'] in m)}
+        v = {c: {k: round(p, 4) for k, (p, w) in q[f].items()} for c, q in sorted(quotes.items()) if q.get(f)}
+        if a:
+            new.append({'t': stamp, 's': sport, 'f': f, 'a': a, 'm': m, 'v': v})
+    os.makedirs(SNAP, exist_ok=True)
+    with open(fn, 'a') as fh:
+        for r in new:
+            fh.write(json.dumps(r, separators=(',', ':')) + '\n')
+    return len(new)
+
+
+def main(sport, show=False):
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import futures_markets as fm
+    fn, reader, fields, slot_n = MK[sport]
+    d = json.load(open(os.path.join(ROOT, 'data', fn)))
+    rows, season, model_asof = reader(d)
+    if sport in ('nfl', 'nba'):
+        teams = fm.Teams(sport, fm.pro_teams(sport, d['power']))
+    else:
+        teams = fm.Teams(sport, [{'k': r['k'], 'names': r['names'], 'espn': r['id']} for r in rows])
+    grp = {r['k']: r['g'] for r in rows}
+    ark = {f: {r['k']: r['a'].get(f) for r in rows if r['a'].get(f) is not None} for f in fields}
+    quotes = fm.collect(sport, teams, season, lambda f, k: grp[k].get(f, ''), lambda f, g: slot_n.get(f, 1), ark)
+    stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    out_rows, mk, src, unsummed = board(sport, rows, quotes, fields, slot_n)
+    books = {f: ' / '.join(sorted({fm.CODE[c] for s in v.values() for c in s.split('+')})) for f, v in src.items() if v}
+    n_groups = {f: len({r['g'].get(f, '') for r in rows}) for f in fields}
+    out = {'sport': sport, 'season': season, 'asof': stamp, 'modelAsof': model_asof,
+           'book': ' / '.join(sorted({b for v in books.values() for b in v.split(' / ')})) or 'no market', 'books': books,
+           'read': {f: stamp for f in books}, 'slots': {f: slot_n.get(f, 1) * n_groups[f] for f in fields},
+           'priced': {f: len(mk.get(f, {})) for f in fields}, 'raw': unsummed, 'markets': fields, 'rows': out_rows}
+    old = None
+    try:
+        old = json.load(open(os.path.join(ROOT, 'data', f'futures_board_{sport}.json')))
+    except (OSError, ValueError):
+        pass
+    if old and sum(out['priced'].values()) == 0 and sum((old.get('priced') or {'x': 1}).values()) > 0:
+        return print(sport, 'no venue answered; the board is kept as it was')
     with open(os.path.join(ROOT, 'data', f'futures_board_{sport}.json'), 'w') as fh:
         json.dump(out, fh, indent=1)
-    print(sport, len(rows), 'teams', {f: len(v) for f, v in mk.items()})
+    logged = log(sport, stamp, rows, mk, quotes, fields)
+    print(sport, len(out_rows), 'teams', out['priced'], books, f'logged {logged}')
+    if teams.miss:
+        print('  venue names with no board team:', sorted(teams.miss)[:60])
+    if show:
+        for f in fields:
+            print(f, {c: len(q.get(f, {})) for c, q in quotes.items()}, 'sum', round(sum(mk.get(f, {}).values()), 3))
+            top = sorted(out_rows, key=lambda r: -(r.get(f + 'Dk') or 0))[:6]
+            print('  ', [(r['t'], r[f], r.get(f + 'Dk'), r.get(f + 'Src')) for r in top])
 
 
 def test():
-    raw = {'a': implied(-150), 'b': implied(250), 'c': implied(600), 'd': implied(2000)}
-    v, tot = devig(raw), sum(raw.values())
-    assert abs(sum(v.values()) - 1) < 1e-9 and tot > 1
-    # the favourite gives up less of its price than scaling takes, the longshot more; the order is kept
-    assert v['a'] > raw['a'] / tot and v['d'] < raw['d'] / tot and v['a'] > v['b'] > v['c'] > v['d'] > 0
-    fair = {'a': 0.5, 'b': 0.3, 'c': 0.2}
-    assert all(abs(devig(fair)[t] - p) < 1e-9 for t, p in fair.items())           # no margin: unchanged
-    assert devig({'a': 0.6}) == {'a': 1.0} and devig({}) == {}
+    import futures_markets as fm
+    fm.test()
+    rows = [{'k': k, 't': k, 'rec': '', 'xW': 0, 'g': {'conf': c, 'playoff': c}, 'a': {'title': a, 'playoff': p, 'conf': None}}
+            for k, c, a, p in (('A', 'E', 0.5, 0.9), ('B', 'E', 0.3, 0.6), ('C', 'W', 0.2, 0.5), ('D', 'W', 0.0, 0.0))]
+    q = {'K': {'title': {'A': (0.45, 1), 'B': (0.35, 1), 'C': (0.25, 1)}, 'playoff': {'A': (0.9, 1), 'B': (0.2, 1)}}}
+    out, mk, src, _ = board('nba', rows, q, ['title', 'playoff', 'conf'], {'playoff': 1})
+    by = {r['t']: r for r in out}
+    assert abs(sum(mk['title'].values()) - 1) < 1e-6 and by['D']['titleDk'] is None and by['D']['title'] == 0.0     # null, not 0
+    assert by['A']['titleSrc'] == 'K' and 'titleSrc' not in by['D']
+    assert abs(by['A']['playoffDk'] + by['B']['playoffDk'] - 1) < 1e-3 and by['C']['playoffDk'] is None             # W: no quotes
+    assert by['A']['confDk'] is None and by['A']['conf'] is None
     print('futures_board: ok')
 
 
 if __name__ == '__main__':
-    test() if sys.argv[1:] == ['--test'] else main()
+    test() if sys.argv[1:] == ['--test'] else main(sys.argv[1], show='--show' in sys.argv)

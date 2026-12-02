@@ -44,18 +44,22 @@
   <div class="win__status" title="An edge needs t 2+ by season and a held-out profit. Bets are shrunk toward the line before EVs; rho is the within-season return correlation, which sets the effective number of bets. College football and basketball: {{ $fit.excluded.cfb }}."><span>{{ .nba.teamSeasons }} + {{ .nfl.teamSeasons }}{{ with .nhl }} + {{ .teamSeasons }}{{ end }} team-seasons</span><span class="cfb__asof">fit {{ .asof }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 {{- end }}
-{{- $rows := slice }}{{ $asof := "" }}{{ $books := slice }}
-{{- range $sp := slice "nba" "nfl" }}{{ with index site.Data (printf "futures_board_%s" $sp) }}{{ $asof = .asof }}{{ range $f, $b := .books }}{{ $books = $books | append (printf "%s %s %s" (upper $sp) $f $b) }}{{ end }}{{ range .rows }}{{ $rows = $rows | append (dict "sp" $sp "r" . "title" (or .title .sb 0)) }}{{ end }}{{ end }}{{ end }}
+{{- $rows := slice }}{{ $asof := "" }}{{ $books := slice }}{{ $fresh := slice }}
+{{- range $sp := slice "nfl" "nba" "cfb" "cbb" }}{{ with index site.Data (printf "futures_board_%s" $sp) }}{{ $asof = .asof }}{{ $fresh = $fresh | append (printf "futures_board_%s" $sp) }}{{ with .book }}{{ $books = $books | append (printf "%s %s" (upper $sp) .) }}{{ end }}
+{{- $tf := cond (eq $sp "nfl") "sb" "title" }}{{ $pf := index (dict "nfl" "playoff" "nba" "playoff" "cfb" "cfp" "cbb" "bid") $sp }}{{ $pro := in (slice "nfl" "nba") $sp }}
+{{- range .rows }}{{ $t := index . $tf }}{{ $td := index . (printf "%sDk" $tf) }}{{ $p := index . $pf }}{{ $pd := index . (printf "%sDk" $pf) }}
+{{- if or $pro (ne $td nil) (ne $pd nil) (ne .confDk nil) }}{{ $rows = $rows | append (dict "sp" $sp "r" . "title" (or $t 0) "t" $t "td" $td "p" $p "pd" $pd) }}{{ end }}{{ end }}{{ end }}{{ end }}
 {{- define "futpair" }}{{ if eq .o nil }}<span class="cfb__dim">-</span>{{ else }}{{ if lt .o 0.005 }}&lt;1%{{ else }}{{ partial "num.html" (slice "%.0f%%" (mul .o 100)) }}{{ end }} <span class="cfb__dim">/ {{ with .d }}{{ if lt . 0.005 }}&lt;1%{{ else }}{{ partial "num.html" (slice "%.0f%%" (mul . 100)) }}{{ end }}{{ else }}-{{ end }}</span>{{ end }}{{ end }}
 {{- $book := delimit $books ", " }}
 {{- if $rows }}
-{{- partial "wintable-open.html" (dict "title" "futures" "icon" "football" "filter" "Lg" "gfxCols" "Lg,Team,xW,Title,Conf,Div" "gfxMax" "30") -}}
+{{- partial "wintable-open.html" (dict "title" "futures" "icon" "football" "filter" "Lg" "gfxCols" "Lg,Team,xW,Title,Playoff,Conf,Div" "gfxMax" "30") -}}
 <table class="cfb__table">
   <thead><tr>
     <th>Lg</th><th>Team</th>
     <th title="our expected regular-season wins (wins so far + simulated rest of season)">xW</th>
-    <th title="our sim's chance / the market's price as a chance, vig removed (Polymarket US where it quotes 80%+ of teams, else Novig, else DraftKings; see the note)">Title ours / mkt</th>
-    <th title="conference title: our sim / the market, vig removed">Conf ours / mkt</th>
+    <th title="league or national title: our sim's chance / the market's price as a chance, vig removed (one consensus of Polymarket US, Kalshi, Novig and DraftKings; see the note)">Title ours / mkt</th>
+    <th title="make the playoffs (NFL, NBA), the 12-team playoff (CFB), the tournament field (CBB): our sim / the market">Playoff ours / mkt</th>
+    <th title="conference title (CBB: regular season): our sim / the market, vig removed">Conf ours / mkt</th>
     <th title="division title (NFL): our sim / the market, vig removed">Div ours / mkt</th>
   </tr></thead>
   <tbody>
@@ -63,14 +67,43 @@
   <tr>
     <td>{{ upper .sp }}</td>
     <td><b>{{ $r.t }}</b> <span class="cfb__dim">{{ $r.rec }}</span></td>
-    <td class="cfb__num" data-v="{{ $r.xW }}">{{ partial "num.html" (slice "%.1f" (float $r.xW)) }}</td>
-    <td class="cfb__num" data-v="{{ .title }}">{{ if eq .sp "nba" }}{{ template "futpair" (dict "o" $r.title "d" $r.titleDk) }}{{ else }}{{ template "futpair" (dict "o" $r.sb "d" $r.sbDk) }}{{ end }}</td>
-    <td class="cfb__num">{{ template "futpair" (dict "o" $r.conf "d" $r.confDk) }}</td>
+    <td class="cfb__num" data-v="{{ $r.xW }}">{{ with $r.xW }}{{ partial "num.html" (slice "%.1f" (float .)) }}{{ end }}</td>
+    <td class="cfb__num" data-v="{{ .title }}">{{ template "futpair" (dict "o" .t "d" .td) }}</td>
+    <td class="cfb__num" data-v="{{ .p }}">{{ template "futpair" (dict "o" .p "d" .pd) }}</td>
+    <td class="cfb__num" data-v="{{ $r.conf }}">{{ template "futpair" (dict "o" $r.conf "d" $r.confDk) }}</td>
     <td class="cfb__num">{{ template "futpair" (dict "o" $r.div "d" $r.divDk) }}</td>
   </tr>
   {{- end }}
   </tbody>
 </table>
-{{- $about := "Display only: no bets, no positions. Our season sims next to the market's futures prices: Polymarket US's (then Novig's) where it quotes 80%+ of a market's teams (one-sided quotes count as the bound they give), else DraftKings' through ESPN; each market's vig removed. The backtest above found no proven edge against the line, so a gap here is a disagreement, not a pick." }}
-{{- partial "wintable-close.html" (dict "fresh" (slice "futures_board_nba" "futures_board_nfl") "rows" (len $rows) "note" (printf "%s, %s" $book (substr $asof 0 10)) "about" $about) -}}
+{{- $about := "Display only: no bets, no positions. Our season sims next to the market's futures prices: one consensus of Polymarket US, Kalshi, Novig and DraftKings (through ESPN), each market's vig removed and summed to its slots; a team no venue prices shows no market number. College teams are listed when a venue prices them. The backtest above found no proven edge against the line, so a gap here is a disagreement, not a pick." }}
+{{- partial "wintable-close.html" (dict "fresh" $fresh "rows" (len $rows) "note" (printf "%s, %s" $book (substr $asof 0 10)) "about" $about) -}}
+{{- end }}
+{{- with site.Data.futures_blend }}
+{{- partial "wintable-open.html" (dict "title" "futures :: blend weights" "icon" "football" "filter" "Lg") -}}
+<table class="cfb__table">
+  <thead><tr>
+    <th>Lg</th><th>Market</th><th title="whose prices: Polymarket, Kalshi, or the two as one consensus">Venue</th>
+    <th title="finished seasons with a usable market">Seasons</th><th title="team checkpoints">N</th>
+    <th title="the weight on our sim in sigmoid(w x logit(sim) + (1 - w) x logit(market)), on every row">w</th>
+    <th title="log loss: our sim / the market / the blend at w">LL sim / mkt / blend</th>
+    <th title="the earlier season's w scored on the later one against the market alone, t by team (negative = the blend was better); none with one season">Held t</th>
+    <th>Status</th>
+  </tr></thead>
+  <tbody>
+  {{- range $k, $v := .markets }}{{ $sp := index (split $k "_") 0 }}{{ $mk := index (split $k "_") 1 }}{{ range $ven, $o := $v }}
+  <tr>
+    <td>{{ upper $sp }}</td><td><b>{{ $mk }}</b></td><td>{{ $ven }}</td>
+    <td>{{ range $i, $y := $o.seasons }}{{ if $i }}, {{ end }}{{ $y }}{{ end }}</td>
+    <td class="cfb__num">{{ $o.n }}</td>
+    <td class="cfb__num" data-v="{{ $o.wAll }}">{{ partial "num.html" (slice "%.2f" (float $o.wAll)) }}</td>
+    <td class="cfb__num">{{ partial "num.html" (slice "%.3f" (float $o.llSim)) }} / {{ partial "num.html" (slice "%.3f" (float $o.llMarket)) }} / {{ partial "num.html" (slice "%.3f" (float $o.llBlendAll)) }}</td>
+    <td class="cfb__num">{{ if ne $o.heldT nil }}{{ partial "num.html" (slice "%.2f" (float $o.heldT)) }}{{ else }}<span class="cfb__dim">-</span>{{ end }}</td>
+    <td class="cfb__dim">{{ $o.status }}</td>
+  </tr>
+  {{- end }}{{ end }}
+  </tbody>
+</table>
+{{- $c := .consensus.all }}{{ $nb := 0 }}{{ range .markets }}{{ $nb = add $nb (len .) }}{{ end }}
+{{- partial "wintable-close.html" (dict "rows" $nb "note" (printf "consensus %.4f, Polymarket %.4f, t %.2f, n %d" (float $c.llConsensus) (float $c.llPolymarket) (float $c.t) (int $c.n)) "about" "The weight on our season sim against the futures market on finished seasons (scripts/research/futures_blend_dec01): walk-forward sims at dated checkpoints beside that day's Polymarket and Kalshi prices. Nothing here is proven at t -2, so no blended number is shown anywhere. The status bar is the consensus of the two venues against Polymarket alone, log loss on rows with both.") -}}
 {{- end -}}

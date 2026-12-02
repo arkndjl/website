@@ -14,6 +14,7 @@ append-only snapshots, what each one is for, and what is not logged yet. Swept N
 | agency ledger rows | data/agencies.json | after each board run | first-seen dates beside source dates, for the signed-before-the-process rule | fwd_agency_sign_date |
 | CFB recruit offers, commitments, visit counts | ESPN class lists (scripts/.cache/cfb) | daily (cfb-recruits) | offer momentum for leans and the recruit index | fwd_offer_momentum |
 | On3 college grades, ranks, NIL valuations | scripts/.cache/cfb/on3.json | each full CFB board run | whether yNIL leads On3 and reported deals | fwd_on3_nil_lead |
+| futures boards, NFL / NBA / CFB / CBB (from Dec 2 2026) | data/futures_board_<sport>.json as scripts/futures_board.py writes it | once a day, each board run | the weight on our sim against the market by sport and market (title, playoffs, conference, division, tournament field, Final Four); venue against venue | fwd_futures_blend_nfl, _nba, _cfb, _cbb |
 | NHL game lines | ESPN, Polymarket, Novig | 30 min (odds-snap, `odds_dense`) | NHL close model and bet timing, as the other four sports have | fwd_nhl_close |
 
 `data/snapshots.json` counts every log (rows, keys, first and last stamp); the retests' `ready` conditions read it.
