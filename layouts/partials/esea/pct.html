@@ -1,0 +1,3 @@
+{{- /* a chance (0-1) to one decimal; a chance above zero that rounds to 0.0 reads "<0.1%", never "0.0%" */ -}}
+{{- $p := float (. | default 0) -}}
+{{- if and (gt $p 0.0) (lt $p 0.0005) }}&lt;0.1%{{ else }}{{ printf "%.1f%%" (mul 100.0 $p) }}{{ end -}}

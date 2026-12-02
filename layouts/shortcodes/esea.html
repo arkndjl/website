@@ -251,7 +251,7 @@
     <summary>
       <span class="esea-m__wk">{{ with .round }}wk {{ . }}{{ else }}{{ add $i 1 }}{{ end }}</span>
       <span class="esea-m__res">{{ .result }}</span>
-      <span class="esea-m__opp">{{ with .opp.avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}<span class="cfb__dim">vs</span> {{ partial "esea/tflag.html" .opp.id }}{{ .opp.name }}{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with .opp.rank }} <span class="cfb__dim" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}</span>
+      <span class="esea-m__opp">{{ with .opp.avatar }}<img class="esea-m__av" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}<span class="cfb__dim">vs</span> {{ partial "esea/tflag.html" .opp.id }}{{ .opp.name }}{{ with site.Data.esea_world }}{{ with index .teams $m.opp.id }} <span class="esea-rk" title="world rank: one ladder of ARK-rated teams and active ESEA fives · tier {{ .t }}">W#{{ .w }}</span>{{ end }}{{ end }}{{ with .opp.rank }} <span class="cfb__dim esea-m__std" title="standing">{{ if $m.opp.tied }}T-#{{ else }}#{{ end }}{{ . }}</span>{{ end }}</span>
       <span class="esea-m__maps">{{ range .maps }}<span class="esea-map" data-map="{{ .map }}">{{ .map }}</span>{{ end }}</span>
       <span class="esea-m__score">{{ if $multi }}<b title="series, maps">{{ $sw }}–{{ $sl }}</b><span class="esea-m__mapsc"> · {{ end }}{{ range $j, $x := .maps }}{{ if $j }} · {{ end }}{{ $x.rf }}–{{ $x.ra }}{{ end }}{{ if $multi }}</span>{{ end }}</span>
       <span class="esea-m__me">{{ with $mine.name }}<span class="cfb__dim">{{ $me }}</span> {{ $mine.k }}-{{ $mine.d }} · {{ $mine.adr }} ADR{{ end }}</span>
@@ -728,29 +728,29 @@
     {{- end }}
     <p class="esea__k">playoffs · {{ with $po.cur }}{{ if eq (int .g) 1 }}upper{{ else if eq (int .g) 2 }}lower{{ else }}grand final{{ end }} · {{ .n }}{{ with .opp }} vs {{ . }}{{ end }}{{ else }}out{{ with $po.place }} · {{ . }}{{ end }}{{ end }}</p>
     <ul class="esea__tiles esea-st__tiles">
-      <li><span class="esea__v">{{ printf $pc (mul 100.0 $po.top4) }}</span><span class="esea__k">Advanced (top {{ $f.promote }})</span></li>
-      <li><span class="esea__v">{{ printf $pc (mul 100.0 $po.top2) }}</span><span class="esea__k">Season Finals (top {{ $f.finals }})</span></li>
-      <li><span class="esea__v">{{ printf $pc (mul 100.0 $po.title) }}</span><span class="esea__k">win the playoffs</span></li>
+      <li><span class="esea__v">{{ partial "esea/pct.html" $po.top4 }}</span><span class="esea__k">Advanced (top {{ $f.promote }})</span></li>
+      <li><span class="esea__v">{{ partial "esea/pct.html" $po.top2 }}</span><span class="esea__k">Season Finals (top {{ $f.finals }})</span></li>
+      <li><span class="esea__v">{{ partial "esea/pct.html" $po.title }}</span><span class="esea__k">win the playoffs</span></li>
       <li><span class="esea__v">{{ with $po.sure }}{{ . }}{{ else }}{{ $po.place | default "—" }}{{ end }}</span><span class="esea__k">{{ if $po.out }}finish{{ else }}finish locked in{{ end }}</span></li>
     </ul>
     {{- if not $po.out }}
     <p class="esea__k">series wins needed</p>
     <table class="esea-box esea-st__prize esea-st__po">
       <thead><tr><th>Target</th><th title="chance from here, every unplayed series at the model's Bo3 chance">Odds</th><th title="series wins needed without losing again in the upper bracket">Upper</th><th title="series wins needed in the lower bracket{{ with $po.cur }}{{ if eq (int .g) 1 }}, after losing this series{{ end }}{{ end }}">Lower</th></tr></thead>
-      <tbody>{{ range $po.goals }}<tr><td>{{ .k }}</td><td>{{ printf $pc (mul 100.0 .p) }}</td><td>{{ if ne .up nil }}{{ .up }}{{ else }}—{{ end }}</td><td>{{ if ne .low nil }}{{ .low }}{{ else }}—{{ end }}</td></tr>{{ end }}</tbody>
+      <tbody>{{ range $po.goals }}<tr><td>{{ .k }}</td><td>{{ partial "esea/pct.html" .p }}</td><td>{{ if ne .up nil }}{{ .up }}{{ else }}—{{ end }}</td><td>{{ if ne .low nil }}{{ .low }}{{ else }}—{{ end }}</td></tr>{{ end }}</tbody>
     </table>
     {{- with $po.ifWin }}{{ $iw := . }}{{ with $po.ifLose }}{{ $il := . }}
     <table class="esea-box esea-st__prize esea-st__po">
       <thead><tr><th>{{ $po.cur.n }}</th><th title="1NT's chance in this series">Chance</th><th>Advanced</th><th>Season Finals</th></tr></thead>
       <tbody>
-        <tr><td>win</td><td>{{ printf $pc (mul 100.0 $po.pWin) }}</td><td>{{ printf $pc (mul 100.0 $iw.top4) }}</td><td>{{ printf $pc (mul 100.0 $iw.top2) }}</td></tr>
-        <tr><td>lose</td><td>{{ printf $pc (sub 100.0 (mul 100.0 $po.pWin)) }}</td><td>{{ printf $pc (mul 100.0 $il.top4) }}</td><td>{{ printf $pc (mul 100.0 $il.top2) }}</td></tr>
+        <tr><td>win</td><td>{{ partial "esea/pct.html" $po.pWin }}</td><td>{{ partial "esea/pct.html" $iw.top4 }}</td><td>{{ partial "esea/pct.html" $iw.top2 }}</td></tr>
+        <tr><td>lose</td><td>{{ printf $pc (sub 100.0 (mul 100.0 $po.pWin)) }}</td><td>{{ partial "esea/pct.html" $il.top4 }}</td><td>{{ partial "esea/pct.html" $il.top2 }}</td></tr>
       </tbody>
     </table>
     {{- end }}{{ end }}
     <p class="esea__k">finish</p>
     <div class="esea-st__hist esea-st__hist--fin" role="img" aria-label="finish odds">
-      {{- range $po.finish }}<div><span class="esea-st__bar" style="--p: {{ printf "%.1f" (mul 100.0 .p) }}"><i></i></span><b>{{ printf $pc (mul 100.0 .p) }}</b><span class="cfb__dim">{{ .place }}</span></div>{{ end }}
+      {{- range $po.finish }}<div><span class="esea-st__bar" style="--p: {{ printf "%.1f" (mul 100.0 .p) }}"><i></i></span><b>{{ partial "esea/pct.html" .p }}</b><span class="cfb__dim">{{ .place }}</span></div>{{ end }}
     </div>
     {{- end }}
     {{- else }}

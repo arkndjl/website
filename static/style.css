@@ -3640,6 +3640,7 @@ table.trophycase__hist td.trophycase__post {
 .esea-m.is-tbd .esea-m__res { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
 .esea-m__opp { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .esea-m__opp img { image-rendering: pixelated; }
+@media (max-width: 640px) { .esea-m__std { display: none; } }   /* phones: the world rank stays, the standing would be cut */
 .esea-m__score { font-size: 1.1em; color: var(--foreground); }
 .esea-m.is-l .esea-m__score { color: #ff9ec7; }
 .esea-m__me { font-size: .85em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
