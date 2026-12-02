@@ -2844,6 +2844,127 @@
    "was": "Dec 2: not run, the horizon study reads walk-forward margins and the three-way and series prices need their own read-back",
    "due": "2027-06-01",
    "trigger": "the 2026-27 European season is complete; add a three-way read to horizon.py"
+  },
+  {
+   "key": "fwd_futures_blend_nfl",
+   "t": "NFL futures: weight on the season sim against the market consensus, by market",
+   "sp": [
+    "NFL"
+   ],
+   "ar": "games",
+   "kind": "forward",
+   "how": "hand",
+   "after": "nfl:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "ready": {
+    "file": "data/snapshots.json",
+    "key": "logs.futures.days",
+    "pass": "ge:60"
+   },
+   "trigger": "the season's outcomes beside the daily futures board log (scripts/data/snaps/futures/nfl-*.jsonl, from Dec 2 2026: our chance, the consensus and each venue's quote; Super Bowl, playoffs, conference, division)",
+   "gate": "w in sigmoid(w x logit(sim) + (1 - w) x logit(market)) by market, fit on the first half of the logged days and scored on the second, clustered by team; the blend is called tested at t <= -2 against the market alone. Also each venue against the consensus (scripts/research/futures_blend_dec01/prereg.md). TLS Fantasy's frozen weights are scored once, not refit",
+   "run_hint": "python3 scripts/research/futures_blend_dec01/blend.py (add a rows_<sport> reader of the log)"
+  },
+  {
+   "key": "fwd_futures_blend_nba",
+   "t": "NBA futures: weight on the season sim against the market consensus, by market",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "games",
+   "kind": "forward",
+   "how": "hand",
+   "after": "nba:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "ready": {
+    "file": "data/snapshots.json",
+    "key": "logs.futures.days",
+    "pass": "ge:60"
+   },
+   "trigger": "the season's outcomes beside the daily futures board log (scripts/data/snaps/futures/nba-*.jsonl, from Dec 2 2026: our chance, the consensus and each venue's quote; title, playoffs, conference)",
+   "gate": "w in sigmoid(w x logit(sim) + (1 - w) x logit(market)) by market, fit on the first half of the logged days and scored on the second, clustered by team; the blend is called tested at t <= -2 against the market alone. Also each venue against the consensus (scripts/research/futures_blend_dec01/prereg.md). TLS Fantasy's frozen weights are scored once, not refit",
+   "run_hint": "python3 scripts/research/futures_blend_dec01/blend.py (add a rows_<sport> reader of the log)"
+  },
+  {
+   "key": "fwd_futures_blend_cfb",
+   "t": "CFB futures: weight on the season sim against the market consensus, by market",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "games",
+   "kind": "forward",
+   "how": "hand",
+   "after": "cfb:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "ready": {
+    "file": "data/snapshots.json",
+    "key": "logs.futures.days",
+    "pass": "ge:60"
+   },
+   "trigger": "the season's outcomes beside the daily futures board log (scripts/data/snaps/futures/cfb-*.jsonl, from Dec 2 2026: our chance, the consensus and each venue's quote; national title, 12-team playoff, conference title)",
+   "gate": "w in sigmoid(w x logit(sim) + (1 - w) x logit(market)) by market, fit on the first half of the logged days and scored on the second, clustered by team; the blend is called tested at t <= -2 against the market alone. Also each venue against the consensus (scripts/research/futures_blend_dec01/prereg.md). TLS Fantasy's frozen weights are scored once, not refit",
+   "run_hint": "python3 scripts/research/futures_blend_dec01/blend.py (add a rows_<sport> reader of the log)"
+  },
+  {
+   "key": "fwd_futures_blend_cbb",
+   "t": "CBB futures: weight on the season sim against the market consensus, by market",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "games",
+   "kind": "forward",
+   "how": "hand",
+   "after": "cbb:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "ready": {
+    "file": "data/snapshots.json",
+    "key": "logs.futures.days",
+    "pass": "ge:60"
+   },
+   "trigger": "the season's outcomes beside the daily futures board log (scripts/data/snaps/futures/cbb-*.jsonl, from Dec 2 2026: our chance, the consensus and each venue's quote; national title, tournament field, Final Four, conference regular season and tournament)",
+   "gate": "w in sigmoid(w x logit(sim) + (1 - w) x logit(market)) by market, fit on the first half of the logged days and scored on the second, clustered by team; the blend is called tested at t <= -2 against the market alone. Also each venue against the consensus (scripts/research/futures_blend_dec01/prereg.md). TLS Fantasy's frozen weights are scored once, not refit",
+   "run_hint": "python3 scripts/research/futures_blend_dec01/blend.py (add a rows_<sport> reader of the log)"
+  },
+  {
+   "key": "fwd_market_consensus_inputs",
+   "t": "The venue consensus as the market input of the game and prior models",
+   "sp": [
+    "NFL",
+    "NBA",
+    "NHL",
+    "CFB",
+    "CBB"
+   ],
+   "ar": "games",
+   "kind": "forward",
+   "how": "hand",
+   "after": "nba:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "trigger": "the 2026-27 lockbox is scored; Polymarket US, Kalshi and Novig prices are archived only from this season (scripts/data/odds_novig, odds_dense, scripts/data/snaps/futures), so no earlier season can test it",
+   "gate": "by sport, the model with the consensus in place of its single-venue market input (game model market rating, preseason market prior), log loss or close-implied return t >= 2 better on held-out weeks and worse in no sport (cross-sport rule)"
+  },
+  {
+   "key": "awards_market_consensus",
+   "t": "Award odds: the venue consensus in place of Polymarket alone in the market blend",
+   "sp": [
+    "NBA",
+    "NFL",
+    "NHL",
+    "CFB",
+    "CBB"
+   ],
+   "ar": "awards",
+   "kind": "deferred",
+   "how": "hand",
+   "due": "2026-12-16",
+   "was": "not run",
+   "trigger": "Kalshi's daily history of the 2024-25 and 2025-26 award markets (public /historical endpoints, as scripts/research/futures_blend_dec01/kalshi_hist.py pulls futures) beside the Polymarket history the Nov 19 blend test used (scripts/research/sweep_nov19/markets/a1_award_market.py)",
+   "gate": "winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus"
   }
  ]
 }

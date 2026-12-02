@@ -3651,6 +3651,7 @@
     if (b && b.rating != null) { var kt = 'L' + b.n + ' ' + r2s(b.rating); right(kt, x + w - 32, y + 52, '#c8a2ff'); g.fillStyle = '#c8a2ff'; g.fillRect(x + w - 32 - tw(kt) - 76, y + 50, 56, 6); }
     var M = 0.4; d.games.forEach(function (q) { if (rt(q) != null) M = Math.max(M, Math.abs(rt(q))); }); if (rt(b) != null) M = Math.max(M, Math.abs(rt(b)));
     var labH = 176, px0 = x + 32, pw = w - 64, py0 = y + 100 + 56, ph = chH - 100 - 56 - labH - 56, zy = py0 + ph / 2, cw2 = pw / n, bw = Math.min(220, cw2 * 0.5);
+    var labs2 = [];
     d.games.forEach(function (q, i) {
       var cx = px0 + cw2 * (i + 0.5);
       var isLg = q.src === 'esea';
@@ -3658,7 +3659,7 @@
       if (isLg) { g.fillStyle = LG; g.fillRect(px0 + cw2 * i + 6, y + chH - 14, cw2 - 12, 6); }
       if (rt(q) != null) {
         var rv = rt(q), bh = Math.max(4, Math.abs(rv) / M * (ph / 2)); g.fillStyle = rv >= 0 ? C.teal : C.down; g.fillRect(cx - bw / 2, rv >= 0 ? zy - bh : zy, bw, bh);
-        f(48); mid(r2s(q.rating), cx, rv >= 0 ? zy - bh - 34 : zy + bh + 34, C.white);
+        labs2.push([r2s(q.rating), cx, rv >= 0 ? zy - bh - 34 : zy - 34, isLg]);  // a bar under the line carries its number over it, clear of the map tag
       }
       var ly = y + chH - labH;
       mapChip(q.map, cx, ly + 10, n > 6 ? 32 : 48);
@@ -3669,6 +3670,8 @@
     });
     g.fillStyle = C.lilac; g.fillRect(px0, zy - 2, pw, 4);
     if (rt(b) != null) { var by = zy - rt(b) / M * (ph / 2); g.fillStyle = '#c8a2ff'; for (var dx = 0; dx < pw; dx += 32) g.fillRect(px0 + dx, by - 3, 20, 6); }
+    // the numbers go on last, each on a plate of its column's colour, so neither line runs through one
+    f(48); labs2.forEach(function (L) { var lw = tw(L[0]) + 20; g.fillStyle = L[3] ? '#47357c' : '#33274f'; g.fillRect(L[1] - lw / 2, L[2] - 26, lw, 48); mid(L[0], L[1], L[2], C.white); });
     y += chH + GAP;
 
     // plus stats on the day's rounds: 100 = league average, a bar from 100

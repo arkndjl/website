@@ -226,6 +226,16 @@
 - A team is out of the playoffs at its second series loss (double elimination; scripts/esea_milestones.py reads `bracket.odds.po.out`
   while the season runs). S59 rankings rank by world rank (data/esea_world.json), never a power rank.
 
+## LAURSEN_111 page layout (content/laursen_111.md; Dec 2)
+
+- Views of one thing sit as subtabs: social (followers, twitch, youtube, tiktok, insights) and stats (profile, daily, pugs, splits,
+  with 1NT: his 1NT career line and division ranks). achievements holds the wall and results.exe. The old hashes still open
+  (`#social`, `#stats`, `#clips`, `#1nt`). A new window goes into the subtab it belongs to.
+- Counts are read, never typed: the profile's ESEA seasons tile counts `results.esea` in data/cs.json plus the live season
+  (csprofile.html, the same as lzwall.html); the live row of results.exe reads the season's division, record and playoff state
+  from n1seasons. Between playoff series the hero's NEXT LIVE reads the bracket slot (`esea/pending.html`).
+- Daily recap card: a game's number on the rating chart sits above the line on a plate of its column's colour, never on the map tag.
+
 ## 1NT accolades (1NT > accolades, /1nt/#accolades; Noah, Nov 30)
 
 - `scripts/esea_accolades.py` -> `data/esea_accolades.json` (esea.yml after milestones; `--test`), drawn by `layouts/shortcodes/n1acc.html`
@@ -357,6 +367,30 @@
   case and totals come from `data/esea_accolades.json`, its results and record from data/esea.json. A scheduled series' win
   chance is the board's two Elo figures (pro) or the league log's line (NA ESEA). FACEIT avatars draw only when saved under
   static/img/1nt/opp (no CORS header on FACEIT's host). `--test` after a change (build gate).
+
+## Futures boards and the market consensus (Predictions > futures; Noah, Dec 1)
+
+- Market odds are a consensus, not one venue (Noah, Dec 1): awards, futures and every other market number may read
+  Polymarket US, Kalshi, Novig and sportsbook or public prices together wherever that makes the market number more accurate
+  or improves a prediction model. A data-source rule only: picks stay paper, free and with no real money, and a market
+  input still enters a model only through its held-out gate (2026-27 stays a lockbox).
+- `scripts/futures_board.py <nfl|nba|cfb|cbb>` -> `data/futures_board_<sport>.json` (nfl.yml, nba-xpm.yml, cfb-board.yml,
+  cbb-board.yml; `--test` in the build gate): the season sim beside the market for NFL Super Bowl / playoffs / conference /
+  division, NBA title / playoffs / conference, CFB title / 12-team playoff (`cfp`) / conference, CBB title / tournament
+  field (`bid`) / Final Four (`f4`) / conference regular season (`conf`) / conference tournament (`conft`). A row keeps the
+  first board's shape: `f` = our chance, `fDk` = the market's with the vig out (the name kept from when it was DraftKings
+  alone), `fSrc` = the venues behind it (DK, K, N, PM). No venue lists the team = null, never 0. Top level: `books`,
+  `read` (when the prices were read), `slots`, `priced`, `raw`. TLS Fantasy reads these files; keep the shape.
+- The consensus is a rule set, not a fit (`scripts/futures_markets.py`): an exchange mid counts at weight 1 inside a 6 cent
+  spread, 6 / spread past it, nothing past 30 cents or one-sided off the edge of the book; DraftKings is de-vigged alone by
+  the power method; a team's number is the weighted mean of its venues' log-odds, then each market and group is moved by
+  one log-odds shift to its slots (1 winner, 7 NFL and 8 NBA playoff teams a conference, 12 CFP, 4 Final Four), the share
+  of teams nobody lists taken from the sim. A qualifier market that lists too little of its field (the CBB tournament
+  field) stays as raw mids and is named in `raw`. A new venue = a reader in `collect()`; a new market = a row in `MK` and
+  each venue's map (`PM`, `KX`, `NV`, `DK`).
+- History: each board is logged once a day to `scripts/data/snaps/futures/<sport>-<yyyy-mm>.jsonl` (our chance, the
+  consensus and each venue's own quote, a row a market), from Dec 2 2026. Blend weights by sport and market are fit from
+  it after each season (retests `fwd_futures_blend_<sport>`).
 
 ## Games priced by days ahead (team files; Dec 2)
 
