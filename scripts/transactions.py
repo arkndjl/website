@@ -52,6 +52,8 @@ TM = 'https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/'
 TM_LEAGUES = {'GB1': 'EPL', 'ES1': 'Liga', 'L1': 'Bund', 'IT1': 'SerA', 'FR1': 'Lig1', 'MLS1': 'MLS', 'NL1': 'Ered',
               'PO1': 'Prim', 'BE1': 'Belg', 'TR1': 'Süper', 'SC1': 'Scot'}
 SEASON_START = '2026-06-01'
+PORTAL = re.compile(r'transfer portal|enter(?:s|ing)? (?:the )?portal|return to college', re.I)
+PRO_OF = {'cfb': 'nfl', 'cbb': 'nba'}
 
 
 NUM = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'a pair of': 2, 'pair of': 2}
@@ -110,20 +112,73 @@ def _kind(m):
     return 'sign'
 
 
+def _positions(sport, sp):
+    """a position for a row whose RotoWire item carries none (most hockey items, some college football ones): the
+    player's own other items (same RotoWire id), then the one board player of his name (NHL WAR files and the
+    prospect board; the college board with his school). (by id, by name key -> {(team or None): pos})"""
+    import glob
+    import names as NM
+    S = RM._data(sp)
+    byid = {}
+    for m in list(S['teams'].items()) + [(m['pid'], m) for m in S['moves'].values()]:
+        if m[1].get('pos'):
+            byid[m[0]] = m[1]['pos']
+    try:
+        for v in json.load(open(os.path.join(ROOT, 'scripts', 'data', 'rotowire_news.json')))['items'].values():
+            if v.get('sport') == sp and v.get('pos') and v.get('pid'):
+                byid.setdefault(v['pid'], v['pos'])
+    except (OSError, ValueError, KeyError):
+        pass
+    byname = {}
+    def add(n, t, pos):
+        if n and pos:
+            byname.setdefault(NM.key(n), {})[t] = pos
+    try:
+        if sport == 'nhl':
+            for f in sorted(glob.glob(os.path.join(ROOT, 'static', 'data', 'nhl-war', '20*.json'))):
+                for r in json.load(open(f)).get('players') or []:
+                    add(r.get('n'), None, r.get('pos'))
+            for r in json.load(open(os.path.join(ROOT, 'data', 'hockey.json'))).get('board') or []:
+                if NM.key(r.get('name') or '') not in byname:
+                    add(r.get('name'), None, r.get('pos'))
+        elif sport in ('cfb', 'cbb'):
+            d = json.load(open(os.path.join(ROOT, 'static', 'data', f'{sport}-all.json')))
+            i_n, i_t, i_p = (d['cols'].index(x) for x in ('name', 'team', 'pos'))
+            for r in d['rows']:
+                add(r[i_n], NM.team_key(r[i_t] or ''), r[i_p])
+    except (OSError, ValueError, KeyError):
+        pass
+
+    def pos(m, team=None):
+        if m.get('pos'):
+            return m['pos']
+        if byid.get(m['pid']):
+            return byid[m['pid']]
+        c = byname.get(NM.key(m['player'])) or {}
+        if team and NM.team_key(team) in c:
+            return c[NM.team_key(team)]
+        return next(iter(c.values())) if len(set(c.values())) == 1 and len(c) == 1 else ''
+    return pos
+
+
 def pro(sport):
     sp = RM.SITE[sport]
+    pos_of = _positions(sport, sp)
     college = sport in ('cfb', 'cbb')
     teams = RM.teams(sp)
-    rows, seen = [], {}
+    rows, seen, r0, club = [], {}, {}, {}
     for m in RM.moves(sp):
         k = _kind(m)
+        if not college and k == 'exit' and PORTAL.search(m['head']):
+            continue          # a pro feed's player entering the college portal: the college file's row (below)
         t = teams.get(m['pid']) or {}
         if k == 'trade' and t.get('d', '') >= m['d'] and VOID.search(t.get('head') or ''):
             continue          # the deal fell through (Ebiketie, PHI -> CIN Nov 10)
         if k == 'trade' and not college and not m.get('to'):
             continue          # "Trade being finalized" to an unnamed club: the deal's own item follows
         if college:
-            fr, to = (m['team'] if k == 'exit' else None), (None if k == 'exit' else m['team'])
+            tm = RM.school(sp, m)      # his last school when RotoWire shows none ("No Current School", "Free Agent")
+            fr, to = (tm if k == 'exit' else None), (None if k == 'exit' else tm)
         else:
             ab = None if m['abbr'] in RM.FA else m['abbr']
             to, fr = m.get('to'), m.get('frm')
@@ -147,19 +202,33 @@ def pro(sport):
                 to = to or ab
                 if fr == to:
                     fr = None
-        r = {'d': m['d'], 'n': m['player'], 'pos': m['pos'], 'k': LABEL.get(k, k), 'fr': fr, 'to': to,
+        if k == 'exit' and not college and not fr:     # retired or gone abroad as a free agent: the club he was last with
+            fr = club.get(m['pid'])
+        if not college and (to or fr) and k != 'exit':
+            club[m['pid']] = to or fr if k not in ('waived',) else fr
+        r = {'d': m['d'], 'n': m['player'], 'pos': pos_of(m, fr or to), 'k': LABEL.get(k, k), 'fr': fr, 'to': to,
              'h': m['head']}
         if k == 'trade':
             r['picks'] = parse_picks(m.get('body'), fr, to, m['player'])
         # one row a move: RotoWire often writes a trade twice ("Being traded to Jaguars", then "Sent to Jacksonville")
         key = (m['pid'], r['k'], r['to'])
         prev = seen.get(key)
-        if prev is not None and abs((datetime.fromisoformat(m['d']) - datetime.fromisoformat(prev['d'])).days) <= 3:
+        if prev is not None and abs((datetime.fromisoformat(m['d']) - datetime.fromisoformat(r0.get(id(prev), prev['d']))).days) <= 3:
             if r.get('picks') or not prev.get('picks'):
+                # the newer item's text; the club he left stays when the newer item no longer has it ("Set to be waived"
+                # by PIT, then "Goes unclaimed on waivers" as a free agent), and so does the first day outside trades (a
+                # second item about one release is not a second release a day later)
+                keep = {f: prev[f] for f in (('fr',) if k == 'trade' else ('fr', 'd')) if prev.get(f) and not (f == 'fr' and r.get('fr'))}
+                r0.setdefault(id(prev), prev['d'])
                 prev.update(r)
+                prev.update(keep)
             continue
         seen[key] = r
         rows.append(r)
+    if college:               # a player on the pro feed who enters the portal (Trey Kaufman-Renn, NBA feed, Aug 2026)
+        for m in RM.moves(RM.SITE[PRO_OF[sport]]):
+            if m['kind'] == 'exit' and PORTAL.search(m['head']):
+                rows.append({'d': m['d'], 'n': m['player'], 'pos': m['pos'], 'k': 'exit', 'fr': None, 'to': None, 'h': m['head']})
     for h in _hand().get(sport, []):      # hand entries win
         hit = next((r for r in rows if r['k'] == 'trade' and r['n'] == h['player'] and abs(
             (datetime.fromisoformat(r['d']) - datetime.fromisoformat(h['d'])).days) <= 3), None)
