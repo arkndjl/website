@@ -33,6 +33,8 @@ export function stakes(matches, team, pr, { N = 20000, tiers = [], rand = Math.r
   const played = [...slots.values()].some(m => [m.a?.id, m.b?.id].includes(team));
   if (!played) return null;
   const cnt = { top4: 0, top2: 0, title: 0, w: 0, w4: 0, w2: 0, l4: 0, l2: 0 }, fin = new Map();
+  // a current slot whose other side is not decided yet (Dec 1): who it can be and how often (`opps` on cur)
+  const oppC = new Map(), nameOf = new Map(); for (const m of slots.values()) for (const t of [m.a, m.b]) if (t && t.id) nameOf.set(t.id, t.name);
   for (let it = 0; it < N; it++) {
     const W = new Map(), L = new Map(); let place = null, wonCur = null;
     for (const [g, r, k] of order) {
@@ -49,7 +51,7 @@ export function stakes(matches, team, pr, { N = 20000, tiers = [], rand = Math.r
       else w = rand() < (m.p != null && m.a?.id === a && m.b?.id === b ? m.p : m.p != null && m.a?.id === b && m.b?.id === a ? 1 - m.p : pr(a, b)) ? a : b;   // a priced real match keeps its own number
       const l = w === a ? b : a;
       W.set(key(g, r, k), w); L.set(key(g, r, k), l);
-      if (m === mine) wonCur = w === team;
+      if (m === mine) { wonCur = w === team; const o = a === team ? b : a; oppC.set(o, (oppC.get(o) || 0) + 1); }
       if (l === team && g === 2) place = lbPlace(r);
       if (g === 3) { if (w === team) place = [1, 1]; else if (l === team) place = [2, 2]; }
     }
@@ -75,8 +77,9 @@ export function stakes(matches, team, pr, { N = 20000, tiers = [], rand = Math.r
   const sure = !mine ? null : mine.g === 3 ? [2, 2] : mine.g === 2 ? lbPlace(mine.r) : lbPlace(mine.r === 1 ? 1 : 2 * (mine.r - 1));
   const lost = [...fin.values()].length === 1 && !mine ? [...fin.values()][0] : null;
   const pw = cnt.w / N;
+  const opps = mine && !(mine.a?.id && mine.b?.id) ? [...oppC.entries()].filter(([id]) => id && id !== 'BYE').map(([id, c]) => ({ id, name: nameOf.get(id) || null, p: r4(c / N), pw: Math.round(pr(team, id) * 1000) / 1000 })).sort((x, y) => y.p - x.p) : null;
   return {
-    cur: mine ? { n: mine.n, g: mine.g, r: mine.r, opp: (mine.a?.id === team ? mine.b : mine.a)?.name || null, at: mine.at || null } : null,
+    cur: mine ? { n: mine.n, g: mine.g, r: mine.r, opp: (mine.a?.id === team ? mine.b : mine.a)?.name || null, at: mine.at || null, ...(opps && opps.length ? { opps } : {}) } : null,
     out: !mine, place: lost ? placeLabel(lost.lo, lost.hi) : null,
     sure: sure ? placeLabel(sure[0], sure[1]) : null, rounds: { upper: R, lower: LR }, ...Object.fromEntries(Object.entries(P).map(([k, v]) => [k, r4(v)])),
     goals, pWin: mine ? r4(pw) : null,
@@ -107,6 +110,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   ms[0].w = 2; ms.find(m => m.g === 2 && m.r === 1 && m.pos === 1).a = T[0];
   const s2 = stakes(ms, 'A', () => 0.5, { N: 20000, tiers, rand });
   assert(s2.cur.g === 2 && s2.goals[0].up === null && s2.goals[0].low === 2 && Math.abs(s2.top4 - 0.25) < 0.015, 'lower ' + JSON.stringify(s2.goals[0]) + s2.top4);
+  // the other side of A's lower slot is the loser of UB2 (C or D, a coin flip each): both are named with their share
+  assert(s2.cur.opps && s2.cur.opps.length === 2 && s2.cur.opps.map(o => o.id).sort().join('') === 'CD' && Math.abs(s2.cur.opps[0].p - 0.5) < 0.02 && s2.cur.opps[0].pw === 0.5, 'opps ' + JSON.stringify(s2.cur.opps));
+  assert(!s.cur.opps, 'a decided opponent has no opps');
   // the live file, when it holds a bracket
   try {
     const d = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'esea.json'), 'utf8'));

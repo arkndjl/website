@@ -1,0 +1,21 @@
+{{- /* 1NT's bracket slot while its other side is not decided (Dec 1): data/esea.json has no `next` until FACEIT opens the room, but
+       the bracket already holds the slot, its time and the series that feeds it. Returns a dict (or nothing):
+       n, at, g (1 upper, 2 lower), r, how ("winner" / "loser"), from { n, at, url }, pWin (bracket sim), cands [{ id, name, seed, avatar, p (he is the opponent), pw (1NT wins the series; from bracket.odds.po.cur.opps, scripts/esea_playoffs.mjs) }]. */ -}}
+{{- $d := site.Data.esea }}{{ $out := dict }}
+{{- if and $d (not $d.next) }}{{ with $d.bracket }}{{ $b := . }}{{ $tid := $d.team.id }}
+{{- $all := slice }}{{ range .groups }}{{ range .rounds }}{{ range .m }}{{ $all = $all | append . }}{{ end }}{{ end }}{{ end }}
+{{- $mine := dict }}{{ range $all }}{{ if and (not $mine) (not .w) (not .bye) (or (eq .a.id $tid) (eq .b.id $tid)) }}{{ $mine = . }}{{ end }}{{ end }}
+{{- with $mine }}{{ $o := cond (eq .a.id $tid) .b .a }}{{ if not $o.id }}
+{{- $m := findRE `^(winner|loser) of (\S+)$` ($o.name | default "") }}
+{{- $how := "" }}{{ $fn := "" }}{{ if $m }}{{ $p := split (index $m 0) " " }}{{ $how = index $p 0 }}{{ $fn = index $p 2 }}{{ end }}
+{{- $f := dict }}{{ range $all }}{{ if and $fn (eq .n $fn) }}{{ $f = . }}{{ end }}{{ end }}
+{{- $po := dict }}{{ with $b.odds }}{{ with .po }}{{ $po = . }}{{ end }}{{ end }}
+{{- $pw := dict }}{{ with $po.cur }}{{ range .opps }}{{ $pw = merge $pw (dict .id .pw) }}{{ end }}{{ end }}
+{{- $c := slice }}{{ if and $f $f.a.id $f.b.id }}
+{{- $pa := $f.p }}{{ if $f.w }}{{ $pa = cond (eq (int $f.w) 1) 1.0 0.0 }}{{ end }}{{ if eq $how "loser" }}{{ with $pa }}{{ $pa = sub 1.0 (float .) }}{{ end }}{{ if and (not $pa) (ne $f.p nil) }}{{ $pa = sub 1.0 (float $f.p) }}{{ end }}{{ end }}
+{{- $c = $c | append (dict "id" $f.a.id "name" $f.a.name "seed" $f.a.seed "avatar" $f.a.avatar "p" $pa "pw" (index $pw $f.a.id)) }}
+{{- $c = $c | append (dict "id" $f.b.id "name" $f.b.name "seed" $f.b.seed "avatar" $f.b.avatar "p" (cond (ne $pa nil) (sub 1.0 (float ($pa | default 0))) nil) "pw" (index $pw $f.b.id)) }}
+{{- end }}
+{{- $out = dict "n" .n "at" .at "g" .g "r" .r "how" $how "opp" $o.name "from" (dict "n" $fn "at" $f.at "url" $f.url) "pWin" $po.pWin "cands" $c }}
+{{- end }}{{ end }}{{ end }}{{ end }}
+{{- return $out -}}

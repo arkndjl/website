@@ -213,6 +213,19 @@
 - Page: `esea part="daily"` in layouts/shortcodes/esea.html (`lzd__` styles). GFX: `buildDaily` in gfx.js (mode `lz-daily`, 4:5),
   drawn from the day's own JSON on the button. A new stat = a field in lz_daily.mjs, a cell on the page and on the card.
 
+## 1NT page layout (content/1nt.md; Dec 1)
+
+- Tabs with subtabs (one home a window, no table twice): matchday (match, bracket, stakes) | season (results, standings, scouting) |
+  roster (players, stats, lineups) | history (seasons, world rank, form, milestones) | accolades (trophy case, mvps, division ranks) |
+  next events | watch | 1NTERLYTICS (maps, economy, model) | caster | road to pro (private). One season table: finishes.exe
+  (history > seasons). A new window goes into the subtab it belongs to. No method text on the page (Process only).
+- Between playoff series `next` is empty until FACEIT opens the room: `layouts/partials/esea/pending.html` reads 1NT's bracket slot
+  (time, the series that feeds it, each side that can land there with its share) for matchday.exe, the hero strip and the record
+  tile; `pending()` in scripts/cast.mjs gives the caster hub and the OBS scenes the same (`P.pending` in cast.js; the hub hides its
+  empty windows). `cur.opps` in scripts/esea_playoffs.mjs adds 1NT's series chance against each side.
+- A team is out of the playoffs at its second series loss (double elimination; scripts/esea_milestones.py reads `bracket.odds.po.out`
+  while the season runs). S59 rankings rank by world rank (data/esea_world.json), never a power rank.
+
 ## 1NT accolades (1NT > accolades, /1nt/#accolades; Noah, Nov 30)
 
 - `scripts/esea_accolades.py` -> `data/esea_accolades.json` (esea.yml after milestones; `--test`), drawn by `layouts/shortcodes/n1acc.html`

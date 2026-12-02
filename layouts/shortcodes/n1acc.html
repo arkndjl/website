@@ -39,8 +39,8 @@
 .n1a__card { background: var(--win-well, transparent); padding: 8px 10px; min-width: 0; }
 .n1a__name { display: flex; align-items: center; gap: 6px; font-weight: bold; margin-bottom: 4px; }
 .n1a__hon { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
-.n1a__hon li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; white-space: nowrap; }
-.n1a__hon .n1a__rk { display: inline; text-align: right; }
+.n1a__hon li { display: grid; grid-template-columns: 18px auto minmax(0, 1fr) auto; gap: 8px; align-items: center; white-space: nowrap; }
+.n1a__hon .n1a__rk { display: inline; text-align: right; overflow: hidden; text-overflow: ellipsis; }
 .n1a__hon li::before { content: none !important; }
 .n1a__hon .n1a__ic { width: 18px; height: 18px; margin: 0; }
 .n1a__none { opacity: .6; font-size: .85em; }
