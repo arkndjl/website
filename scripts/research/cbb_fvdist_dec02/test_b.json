@@ -1,0 +1,203 @@
+{
+ "Nov-Feb (120+ days out)": {
+  "B1 in-season score": {
+   "rows": 749,
+   "logGain": 0.0155,
+   "tDraft": 1.65,
+   "drafts": 4,
+   "of": 5,
+   "coef": {
+    "const": -1.8303,
+    "x": 0.9362,
+    "e": 0.0334
+   }
+  },
+  "B1 preseason score": {
+   "rows": 749,
+   "logGain": -0.0038,
+   "tDraft": -6.22,
+   "drafts": 0,
+   "of": 5,
+   "coef": {
+    "const": -0.5324,
+    "x": 1.0537,
+    "e_pre": 0.0028
+   }
+  },
+  "B2 age and class": {
+   "rows": 749,
+   "logGain": 0.0248,
+   "tDraft": 0.78,
+   "drafts": 3,
+   "of": 5,
+   "coef": {
+    "const": -0.789,
+    "x": 1.1006,
+    "age": 0.0171,
+    "fr": 0.1763,
+    "sr": 0.558
+   }
+  },
+  "B1 + B2": {
+   "rows": 749,
+   "logGain": 0.0454,
+   "tDraft": 1.07,
+   "drafts": 3,
+   "of": 5,
+   "coef": {
+    "const": -2.3931,
+    "x": 0.9646,
+    "e": 0.0399,
+    "age": 0.0157,
+    "fr": 0.1363,
+    "sr": 0.6324
+   }
+  },
+  "B3 days to the draft": {
+   "rows": 749,
+   "logGain": 0.0096,
+   "tDraft": 1.38,
+   "drafts": 3,
+   "of": 5,
+   "coef": {
+    "const": 0.3147,
+    "x": 1.0622,
+    "days": -0.004
+   }
+  }
+ },
+ "Mar-Jun (under 120 days)": {
+  "B1 in-season score": {
+   "rows": 996,
+   "logGain": -0.0008,
+   "tDraft": 0.0,
+   "drafts": 3,
+   "of": 5,
+   "coef": {
+    "const": -0.2526,
+    "x": 1.0263,
+    "e": 0.0042
+   }
+  },
+  "B1 preseason score": {
+   "rows": 996,
+   "logGain": -0.0001,
+   "tDraft": -0.59,
+   "drafts": 4,
+   "of": 5,
+   "coef": {
+    "const": 0.0594,
+    "x": 1.0561,
+    "e_pre": -0.0032
+   }
+  },
+  "B2 age and class": {
+   "rows": 996,
+   "logGain": 0.0025,
+   "tDraft": -0.44,
+   "drafts": 2,
+   "of": 5,
+   "coef": {
+    "const": 0.9337,
+    "x": 1.0484,
+    "age": -0.0512,
+    "fr": 0.0391,
+    "sr": 0.3309
+   }
+  },
+  "B1 + B2": {
+   "rows": 996,
+   "logGain": 0.0013,
+   "tDraft": -0.44,
+   "drafts": 2,
+   "of": 5,
+   "coef": {
+    "const": 0.4137,
+    "x": 1.0252,
+    "e": 0.0067,
+    "age": -0.0398,
+    "fr": 0.0475,
+    "sr": 0.3285
+   }
+  },
+  "B3 days to the draft": {
+   "rows": 996,
+   "logGain": 0.0281,
+   "tDraft": 2.68,
+   "drafts": 4,
+   "of": 5,
+   "coef": {
+    "const": 0.0692,
+    "x": 1.0445,
+    "days": -0.0031
+   }
+  }
+ },
+ "all dates": {
+  "B1 in-season score": {
+   "rows": 1745,
+   "logGain": 0.0038,
+   "tDraft": 1.13,
+   "drafts": 4,
+   "of": 5,
+   "coef": {
+    "const": -0.9107,
+    "x": 0.98,
+    "e": 0.0154
+   }
+  },
+  "B1 preseason score": {
+   "rows": 1745,
+   "logGain": -0.0011,
+   "tDraft": -0.56,
+   "drafts": 3,
+   "of": 5,
+   "coef": {
+    "const": -0.0173,
+    "x": 1.0634,
+    "e_pre": -0.0058
+   }
+  },
+  "B2 age and class": {
+   "rows": 1745,
+   "logGain": 0.0242,
+   "tDraft": 1.09,
+   "drafts": 3,
+   "of": 5,
+   "coef": {
+    "const": -0.8274,
+    "x": 1.0857,
+    "age": 0.0274,
+    "fr": 0.1822,
+    "sr": 0.3731
+   }
+  },
+  "B1 + B2": {
+   "rows": 1745,
+   "logGain": 0.0312,
+   "tDraft": 1.08,
+   "drafts": 3,
+   "of": 5,
+   "coef": {
+    "const": -1.7641,
+    "x": 1.0033,
+    "e": 0.0228,
+    "age": 0.0269,
+    "fr": 0.157,
+    "sr": 0.425
+   }
+  },
+  "B3 days to the draft": {
+   "rows": 1745,
+   "logGain": 0.0589,
+   "tDraft": 7.72,
+   "drafts": 5,
+   "of": 5,
+   "coef": {
+    "const": 0.0965,
+    "x": 1.0523,
+    "days": -0.003
+   }
+  }
+ }
+}

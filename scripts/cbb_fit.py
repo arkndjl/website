@@ -636,10 +636,28 @@ def live_grade(scores, fit):
     """the board's grade for its E[FV] scores (after the board stage when it was kept): the absolute map in
     data/cbb_fit.json emap, or the rank ladder for a fit written before it"""
     M = fit.get('emap')
-    if M: return grade_abs(scores, M['stage' if (fit.get('boards') or {}).get('keep') else 'model'])
+    if M:
+        stage = (fit.get('boards') or {}).get('keep')
+        C = live_cal() if stage else None      # the map refit on the live arithmetic (scripts/cbb_live_cal.py, Dec 2 2026)
+        return grade_abs(scores, C['pre'] if C else M['stage' if stage else 'model'])
     global VALIDITY
     VALIDITY = fit.get('validity', 1.0)
     return grade(np.asarray(scores, float), {int(k): v for k, v in fit['cuts'].items()})
+
+
+_CAL = {}
+
+
+def live_cal():
+    """the live board's two maps fit on its own arithmetic (data/cbb_live_cal.json, scripts/cbb_live_cal.py): 'pre' in
+    place of emap.stage, 'end' in place of data/cbb_end_map.json. None when the file is missing or not kept."""
+    if 'v' not in _CAL:
+        try:
+            C = json.load(open(os.path.join(D.ROOT, 'data', 'cbb_live_cal.json')))
+            _CAL['v'] = C if C.get('keep') else None
+        except (OSError, ValueError):
+            _CAL['v'] = None
+    return _CAL['v']
 
 
 SCALE_CLASSES = range(2008, 2017)   # careers whose college ended 2008-2016: ten-plus NBA seasons to show a peak

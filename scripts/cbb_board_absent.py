@@ -12,7 +12,7 @@ at their real June rank (30% made a June board; listed players at the same E, 70
 at bias ~0. This refits both on the players off the first board (E from static/data/cbb-past.json fvg, the preseason
 grade, on emap 'model'); the live board takes min(the old term, this one), so being off the boards never adds credit.
 Kept when it lowers held-out squared error in 4 of 5 classes (leave one class out), over all of them and over E 33+.
-Not yet in preseason_sim (the stage map emap 'stage'): that needs a full cbb_fit.py refit.
+The live board's maps are fit with it on (scripts/cbb_live_cal.py, Dec 2 2026); cbb_fit's emap 'stage' is the fallback.
 """
 import json, math, os, sys
 import numpy as np
