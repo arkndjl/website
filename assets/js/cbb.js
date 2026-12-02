@@ -221,9 +221,9 @@
   }
   function pastDetail(r, cols) {
     return '<tr class="cfb__detail"><td colspan="' + cols + '"><div class="cfb__dwrap"><p class="cfb__dhead"><b>' + esc(r.name) + '</b> · ' + esc(r.team) + ' · ' + esc(r.cls) +
-      ' · graded FV ' + r.fv + ' before the ' + (r.season - 1) + '-' + String(r.season).slice(2) + ' season · NBA ' + pct(r.nbaP) + '</p><p class="cfb__role">outcome: ' +
+      ' · graded FV ' + r.fv + (r.preRk ? ' at the end of the ' : ' before the ') + (r.season - 1) + '-' + String(r.season).slice(2) + ' season' + (r.preRk ? ' (preseason FV ' + r.preFv + ', #' + r.preRk + ')' : '') + ' · NBA ' + pct(r.nbaP) + '</p><p class="cfb__role">outcome: ' +
       (r.outcome != null ? 'FV ' + r.outcome + ', ' + esc(r.nbaRole) : 'not yet scored') + (r.draft ? ' · drafted ' + r.draft + ', pick ' + r.pick : ' · undrafted') +
-      '.</p><p class="cfb__dim">' + (r.season <= 2016 ? 'graded out of fold: the model that graded this board never saw him.' : 'graded forward: fit on 2009-16 boards only.') + '</p></div></td></tr>';
+      '.</p><p class="cfb__dim">' + (r.season <= 2016 ? 'graded out of fold: the model that graded this board never saw his class.' : 'graded forward: fit on 2009-16 boards only.') + '</p></div></td></tr>';
   }
 
   var KEY = {
@@ -315,7 +315,7 @@
       var tr = body.querySelector('tr[data-i="' + match[k].i + '"]');
       if (tr) { tr.click(); setTimeout(function () { tr.scrollIntoView({ block: 'center' }); }, 80); }
     }
-    // the season select: the live board, or a past preseason board with its outcome column
+    // the season select: the live board, or a past season's last board (scripts/cbb_past_end.py) with its outcome column
     function useSeason() {
       var yr = val('season');
       past = !!yr;
@@ -331,7 +331,7 @@
         recs = past ? all.filter(function (r) { return r.season === +yr; }) : all.slice();
         w.querySelectorAll('[data-cbb-wk]').forEach(function (t) { t.hidden = past || !WKFROM; });
         byI = {}; recs.forEach(function (r) { byI[r.i] = r; });
-        if (asof) { asof.textContent = past ? 'preseason ' + (yr - 1) + '-' + String(yr).slice(2) + ', top ' + recs.length + ' · ' + (yr <= 2016 ? 'out of fold' : 'forward test') : asof0.replace(/ stale$/, ''); if (window.__arkFreshSet) window.__arkFreshSet(asof, asof.getAttribute('data-asof'), 'cbb', !past); }
+        if (asof) { asof.textContent = past ? (recs[0] && recs[0].preRk ? 'end of season ' : 'preseason ') + (yr - 1) + '-' + String(yr).slice(2) + ', top ' + recs.length + ' · ' + (yr <= 2016 ? 'out of fold' : 'forward test') : asof0.replace(/ stale$/, ''); if (window.__arkFreshSet) window.__arkFreshSet(asof, asof.getAttribute('data-asof'), 'cbb', !past); }
         loading.hidden = true; resort(); openWanted();
       });
     }

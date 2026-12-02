@@ -3108,6 +3108,22 @@
    "trigger": "for each board that turns a score into a grade through a fitted map (CFB live FV, hockey prospects, soccer prospects, tennis), rebuild the headline with the code path the live board runs on held-out seasons and read headline given against became in the top 10, 25 and 100",
    "gate": "a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
    "pr": 1629
+  },
+  {
+   "key": "cbb_pre_group_drift",
+   "t": "CBB preseason FV: returning centers over and newcomer guards under since 2017",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "players",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "2017-20 preseason boards graded forward: returning centers became 4.1 FV under the board's mean miss, newcomer guards 1.9 over (no gap on 2010-16); group offsets passed with the season held out (top 100 squared error t -2.06, top 30 t -4.70) and on 2021-26 lottery picks (AUC .833 to .854, t 2.72) and lost on the rank correlation with the pick over the top 300 (.311 to .290, t -2.36)",
+   "due": "2026-12-16",
+   "trigger": "refit the newcomer and returner models with the 2016-17 to 2019-20 boards in the training rows on the six-season outcome (cbb_fit.py TRAIN), drivers free to change by position",
+   "gate": "class-held-out squared error on the 2017-20 boards' top 100 against the shipped fit t <= -2 and 3 of 4 seasons, the 2010-16 boards not worse, and on the 2021-26 boards that June's first-round AUC and the rank correlation with the pick both not worse; a pass reruns cbb_draftday.py, cbb_live_cal.py and cbb_past_end.py",
+   "run_hint": "scripts/research/cbb_fvdist_dec02/pos_class.py",
+   "pr": 1630
   }
  ]
 }

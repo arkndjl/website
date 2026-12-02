@@ -1,6 +1,6 @@
 {{- /* Behaviour for {{< cbbboard >}} windows (the script runs once per page): fetch static/data/cbb-all.json, build
        the rows, then filters, header sorting, 50-row pages, a scouting report when a name is clicked, and the filters
-       mirrored in the address as #cbb:pos=G&cls=1. The season select swaps in a past preseason board
-       (static/data/cbb-past.json, loaded the first time it's picked). */ -}}
+       mirrored in the address as #cbb:pos=G&cls=1. The season select swaps in a past season's last board
+       (static/data/cbb-past-end.json, loaded the first time it's picked). */ -}}
 {{- partial "fvoutlook.html" . -}}
 {{- partial "js.html" "cbb" -}}
