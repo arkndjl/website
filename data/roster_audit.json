@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-01T23:00Z",
+ "asof": "2026-12-02T02:38Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,17 +10,35 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1047,
+   "players": 1050,
    "rows": 5297
   },
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 9,
+     "flags": 10,
      "rows": 16746
     }
    },
    "flags": [
+    {
+     "d": "2026-12-01",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Plans to enter portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-01",
+      "head": "Plans to enter portal",
+      "kind": "exit"
+     },
+     "pid": "41974",
+     "player": "Rodney Gallagher III",
+     "pos": "WR",
+     "rotowire": "Arizona",
+     "site": "Arizona"
+    },
     {
      "d": "2026-10-19",
      "field": "depth",
