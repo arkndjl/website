@@ -546,6 +546,9 @@
   included. No LLM phrasing or formatting (dashes as punctuation, bold lead-ins, "not just X but Y", rhetorical questions,
   summary closers), no advertising or marketing, no taglines. Ask Noah for writing samples when unsure; the posts
   `introducing-xpm` and `introducing-cbb-xpm` are the reference.
+- No AI copy in any project, site UI text included (Noah, Dec 2): also no cute clipped fragments ("One size. The snapback
+  adjusts."), no subject / object swaps where the thing does the verb, no forced active voice, no terse verbs nobody says
+  ("couples marry" for "get married"). Test: would a living person say it that way out loud ([copy-voice.md](docs/rules/copy-voice.md)).
 
 ## Copy: no intros or descriptive blurbs
 
