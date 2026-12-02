@@ -364,9 +364,9 @@ export function applyNews(cl, prog, news = readNews(), today = new Date()) {
   const last = {};
   // the latest move; on one day a commitment beats a decommitment (DJ Jacobs left Ohio State and picked Miami on Nov 26 2026)
   const later = (n, o) => !o || n.d > o.d || (n.d === o.d && o.k === 'decommit' && n.k !== 'decommit');
-  for (const n of news) if (['commit', 'flip', 'decommit'].includes(n.k) && n.d >= cut && later(n, last[key(n.n)])) last[key(n.n)] = n;
+  for (const n of news) if (['commit', 'flip', 'decommit', 'sign'].includes(n.k) && n.d >= cut && later(n, last[key(n.n)])) last[key(n.n)] = n;
   const toward = {};   // schools a recent commit / flip story took him to: a decommit story without a school is about the old one
-  for (const n of news) if (['commit', 'flip'].includes(n.k) && n.d >= cut && n.to) (toward[key(n.n)] ||= new Set()).add(teamKey(n.to));
+  for (const n of news) if (['commit', 'flip', 'sign'].includes(n.k) && n.d >= cut && n.to) (toward[key(n.n)] ||= new Set()).add(teamKey(n.to));
   let moved = 0;
   for (const c of cl) {
     const n = last[key(c.name)];
@@ -374,8 +374,10 @@ export function applyNews(cl, prog, news = readNews(), today = new Date()) {
     if (n.k === 'decommit') {
       if (c.tid && (n.fr ? sameTeam(n.fr, prog[c.tid]?.team) : !toward[key(c.name)]?.has(teamKey(prog[c.tid]?.team || '')))) { console.error(`  ${c.name} (${c.year}): ${prog[c.tid]?.team} decommitted (${n.d})`); c.tid = null; c.status = null; c.news = n.d; moved++; }
     } else {
-      const tid = tidOf[teamKey(n.to)];
-      if (tid && tid !== c.tid) { console.error(`  ${c.name} (${c.year}): ${prog[c.tid]?.team || '-'} -> ${n.to} (${n.k} ${n.d})`); c.tid = tid; c.status = 'Verbal'; c.news = n.d; moved++; }
+      // a signing story ESPN hasn't caught up to marks him signed (Easton Royal inked with Florida on Dec 2 2026, early
+      // signing day, hours before ESPN's list showed it); a signing elsewhere moves him like a flip
+      const tid = tidOf[teamKey(n.to)], st = n.k === 'sign' ? 'Signed' : 'Verbal';
+      if (tid && (tid !== c.tid || c.status !== st)) { console.error(`  ${c.name} (${c.year}): ${prog[c.tid]?.team || '-'} -> ${n.to} (${n.k} ${n.d})`); c.tid = tid; c.status = st; c.news = n.d; moved++; }
     }
   }
   return moved;

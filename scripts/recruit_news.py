@@ -458,6 +458,25 @@ def one_sport(out, pools):
     return out
 
 
+def signing(today):
+    """inside a football signing period: the early period's first three days (the first Wednesday of December) or
+    the first week of February; --signing forces it"""
+    if '--signing' in sys.argv: return True
+    if today.month == 12: return today.day <= 7 and 0 <= (today - dt.date(today.year, 12, 1 + (2 - dt.date(today.year, 12, 1).weekday()) % 7)).days <= 2
+    return today.month == 2 and today.day <= 7
+
+
+def signing_queries(today):
+    """one query a school with a commitment in the signing class, then the general signing words"""
+    try:
+        d = json.load(open(os.path.join(ROOT, 'static', 'data', 'cfb-recruits.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        d = {}
+    teams = sorted({r.get('team') for r in d.get('class') or [] if r.get('team')})
+    qs = [f'"{t}" football (signs OR inks OR signed OR "makes it official") when:2d' for t in teams]
+    return qs + [f'football {w} when:1d' for w in ('inks', '"makes it official"', '"signs with"', '"signing day"', 'signed')]
+
+
 def pull(today, days=7):
     pools = {s: Pool(s) for s in SPORT_WORD}
     since = (today - dt.timedelta(days=days + 3)).isoformat()
@@ -474,6 +493,19 @@ def pull(today, days=7):
                         r.update(d=it['date'], src={src: it['url']})
                         found[s].append(r)
                 time.sleep(1)
+    # signing periods (the early period in December, February's national day): a site's query tops out at 100 headlines,
+    # far under one day's signings, so each school with a commitment in the class gets its own signing query
+    if signing(today):
+        for site_q in signing_queries(today):
+            for src, site in SITES.items():
+                for it in gnews(f'site:{site} {site_q}'):
+                    if it['date'] < since or (src, it['title']) in seen: continue
+                    seen.add((src, it['title']))
+                    rows = parse(it['title'], pools['cfb'])
+                    for r in rows:
+                        r.update(d=it['date'], src={src: it['url']})
+                        found['cfb'].append(r)
+                time.sleep(.5)
     for s, f in pull_cb(pools, today, days).items(): found[s] += f
     out = {}
     for s, f in found.items():
