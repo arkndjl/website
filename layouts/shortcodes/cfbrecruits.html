@@ -71,7 +71,7 @@
     <td data-v="{{ .stars | default 0 }}">{{ with .stars }}<span class="cfbrc__stars">{{ strings.Repeat . "★" }}</span>{{ else }}<span class="cfb__dim">NR</span>{{ end }}</td>
     {{ if and .ark .stars }}{{ $dd := sub (cond (gt .ark 5) 5 .ark) .stars }}<td class="cfb__num" data-v="{{ $dd }}">{{ if gt $dd 0 }}<span class="cfb__up">+{{ replace (printf "%g" $dd) ".5" "½" | replaceRE "^0½" "½" }}</span>{{ else if lt $dd 0 }}<span class="cfb__down">−{{ replace (printf "%g" (sub 0 $dd)) ".5" "½" | replaceRE "^0½" "½" }}</span>{{ else }}<span class="cfb__dim">0</span>{{ end }}</td>{{ $rg := sub (index $ind .name) (add $i 1) }}<td class="cfb__num" data-v="{{ $rg }}">{{ if gt $rg 0 }}<span class="cfb__up">+{{ $rg }}</span>{{ else if lt $rg 0 }}<span class="cfb__down">−{{ sub 0 $rg }}</span>{{ else }}<span class="cfb__dim">0</span>{{ end }}</td>{{ else }}<td class="cfb__dim">—</td><td class="cfb__dim">—</td>{{ end }}
     <td class="rc-pos" data-v="{{ .g }}">{{ partial "recpos.html" (dict "sport" "cfb" "cls" $d.next "name" .name "pos" .pos) }}</td>
-    <td data-v="{{ .team | default "uncommitted" }}" data-filter="{{ with .team }}{{ . }}{{ else }}{{ with index $LN $r.name }}{{ index . 0 }}{{ else }}uncommitted{{ end }}{{ end }}">{{ with .team }}<span class="cfb__team">{{ with $r.logo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ . }}</span></span>{{ else }}{{ with index $LN $r.name }}<span class="cfb__team cfb__dim" title="uncommitted; ARK lean {{ index . 0 }} {{ index . 1 }}%">{{ with index . 2 }}<img class="cfb__logo" src="/img/cfb/logos/{{ . }}.png" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ index . 0 }} {{ index . 1 }}%</span></span>{{ else }}<span class="cfb__dim">—</span>{{ end }}{{ end }}</td>
+    <td data-v="{{ .team | default "uncommitted" }}" data-filter="{{ with .team }}{{ . }}{{ else }}{{ with index $LN $r.name }}{{ index . 0 }}{{ else }}uncommitted{{ end }}{{ end }}">{{ with .team }}<span class="cfb__team">{{ with $r.logo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ . }}</span>{{ partial "recstatus.html" (dict "st" $r.status) }}</span>{{ else }}{{ with index $LN $r.name }}<span class="cfb__team cfb__dim" title="uncommitted; ARK lean {{ index . 0 }} {{ index . 1 }}%">{{ with index . 2 }}<img class="cfb__logo" src="/img/cfb/logos/{{ . }}.png" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ index . 0 }} {{ index . 1 }}%</span></span>{{ else }}<span class="cfb__dim">—</span>{{ end }}{{ end }}</td>
     <td>{{ .conf | default "—" }}</td>
     <td class="cfb__num" data-v="{{ .wt }}">{{ with .ht }}{{ div (int .) 12 }}-{{ mod (int .) 12 }}{{ end }}{{ with .wt }}, {{ int . }}{{ end }}</td>
     <td class="cfb__dim">{{ .home | default "—" }}</td>
@@ -85,7 +85,7 @@
     <td class="cfb__num" data-v="{{ .comp | default 0 }}">{{ with .comp }}{{ partial "num.html" (slice "%.4f" .) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     <td class="cfb__num" data-v="{{ with .rRiv }}{{ . }}{{ end }}"{{ with .sRiv }} title="{{ . }}-star, Rivals"{{ end }}>{{ .rRiv | default "—" }}</td>
     <td class="cfb__num" data-v="{{ with .rank }}{{ . }}{{ end }}">{{ .rank | default "—" }}</td>
-    <td class="cfb__dim">{{ .status }}</td>
+    <td class="cfb__dim" data-v="{{ .status }}">{{ partial "recstatus.html" (dict "st" .status "word" true) }}</td>
   </tr>
   {{- end }}
   </tbody>
@@ -121,7 +121,7 @@
     {{- end }}
     {{- end }}
     <td class="rc-pos" data-v="{{ .g }}">{{ partial "recpos.html" (dict "sport" "cfb" "cls" $yr "name" .name "pos" .pos) }}</td>
-    <td data-v="{{ .team | default "uncommitted" }}" data-filter="{{ with .team }}{{ . }}{{ else }}{{ with index $LN $r.name }}{{ index . 0 }}{{ else }}uncommitted{{ end }}{{ end }}">{{ with .team }}<span class="cfb__team">{{ with $r.logo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ . }}</span></span>{{ else }}{{ with index $LN $r.name }}<span class="cfb__team cfb__dim" title="uncommitted; ARK lean {{ index . 0 }} {{ index . 1 }}%">{{ with index . 2 }}<img class="cfb__logo" src="/img/cfb/logos/{{ . }}.png" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ index . 0 }} {{ index . 1 }}%</span></span>{{ else }}<span class="cfb__dim">—</span>{{ end }}{{ end }}</td>
+    <td data-v="{{ .team | default "uncommitted" }}" data-filter="{{ with .team }}{{ . }}{{ else }}{{ with index $LN $r.name }}{{ index . 0 }}{{ else }}uncommitted{{ end }}{{ end }}">{{ with .team }}<span class="cfb__team">{{ with $r.logo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ . }}</span>{{ partial "recstatus.html" (dict "st" $r.status) }}</span>{{ else }}{{ with index $LN $r.name }}<span class="cfb__team cfb__dim" title="uncommitted; ARK lean {{ index . 0 }} {{ index . 1 }}%">{{ with index . 2 }}<img class="cfb__logo" src="/img/cfb/logos/{{ . }}.png" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ index . 0 }} {{ index . 1 }}%</span></span>{{ else }}<span class="cfb__dim">—</span>{{ end }}{{ end }}</td>
     <td class="cfb__dim">{{ .conf | default "—" }}</td>
     <td class="cfb__num" data-v="{{ .wt }}">{{ with .ht }}{{ div (int .) 12 }}-{{ mod (int .) 12 }}{{ end }}{{ with .wt }}, {{ int . }}{{ end }}</td>
     <td class="cfb__dim">{{ .home | default "—" }}</td>
@@ -137,7 +137,7 @@
     {{- if $hasEsp }}
     <td class="cfb__num" data-v="{{ with .rank }}{{ . }}{{ end }}">{{ if and .rank (eq .src "espn") }}{{ .rank }}{{ else }}—{{ end }}</td>
     {{- end }}
-    <td class="cfb__dim">{{ .status }}</td>
+    <td class="cfb__dim" data-v="{{ .status }}">{{ partial "recstatus.html" (dict "st" .status "word" true) }}</td>
   </tr>
   {{- end }}
   </tbody>
@@ -155,12 +155,12 @@
 {{- $sets := slice (dict "yr" .next "rows" (sort .teams "classRk") "cur" true) -}}
 {{- range .future }}{{ if .teams }}{{ $sets = $sets | append (dict "yr" .year "rows" (sort .teams "classRk") "cur" false) }}{{ end }}{{ end -}}
 {{- $n := 0 }}{{ range $sets }}{{ $n = add $n (len .rows) }}{{ end -}}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "class rankings") "filter" "Conf" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Team,Class,Commits,Top recruit,Roster 27" "gfxDate" $date "gfxMax" "25") -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "class rankings") "filter" "Conf" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Team,Class,Commits,Signed,Top recruit,Roster 27" "gfxDate" $date "gfxMax" "25") -}}
 {{ partial "classdrop.html" . }}
 <table class="cfb__table cfbt" data-cls-src="{{ "data/classes/cfb.json" | relURL }}">
   <thead><tr>
     <th>RK</th><th>Team</th><th title="conference">Conf</th>
-    <th title="sum over commits of (xFV - 20)">Class</th><th title="every commit; one the board does not grade (On3 team lists) counts at his HS ARK stars and xFV 20">Commits</th>
+    <th title="sum over commits of (xFV - 20)">Class</th><th title="every commit; one the board does not grade (On3 team lists) counts at his HS ARK stars and xFV 20">Commits</th><th title="commits who have signed (pen nib); the rest are verbal commitments (check)">Signed</th>
     <th title="commits at 5-star+ (ARK)">5★+</th><th title="commits at 4.5 or 5 ARK stars">4.5-5★</th><th title="commits at 3, 3.5 or 4 ARK stars">3-4★</th><th title="commits at 2.5 ARK stars or fewer, unranked (1 star) included">0-2.5★</th>
     <th title="mean xFV of the graded commits">Avg xFV</th>
     <th title="rank by the five best commits' (xFV - 20), summed">Top end</th><th title="rank by the rest of the class's (xFV - 20), summed">Depth</th>
@@ -173,13 +173,15 @@
     <th title="roster players, 0 snaps ({{ .next }} class)">Redshirts</th><th>Top recruits</th>
   </tr></thead>
   <tbody>
-  {{- range $set := $sets }}{{ range $set.rows }}
+  {{- $CS := (transform.Unmarshal (os.ReadFile "static/data/classes/cfb.json")).y }}
+  {{- range $set := $sets }}{{ range $r := $set.rows }}
   <tr data-yr="{{ $set.yr }}" data-cr="{{ dict "s" .classXfv "n" .classN "a6" (.a6 | default 0) "ah" (.ah | default 0) "am" (.am | default 0) "al" (.al | default 0) "avg" .avgXfv "te" .topRk "dp" .depthRk "top" .top | jsonify }}">
     <td class="cfb__rk"{{ if not .classN }} data-rk="last"{{ end }}>{{ .classRk }}</td>
     <td class="cfb__team">{{ with .logo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ .team }}</span></td>
     <td>{{ .conf }}</td>
     <td class="cfb__num" data-v="{{ .classXfv }}"><b class="cfbt__big">{{ partial "num.html" (slice "%.1f" .classXfv) }}</b></td>
     <td class="cfb__num">{{ .classN }}</td>
+    {{ $sg := 0 }}{{ with index $CS (string $set.yr) }}{{ with index .t $r.team }}{{ $sg = len (where .r "sg" 1) }}{{ end }}{{ end }}<td class="cfb__num" data-v="{{ $sg }}">{{ if $sg }}{{ $sg }}<span class="rcst rcst--sg" data-st="sg" aria-hidden="true"></span>{{ else }}<span class="cfb__dim">0</span>{{ end }}</td>
     <td class="cfb__num">{{ .a6 | default 0 }}</td><td class="cfb__num">{{ .ah | default 0 }}</td><td class="cfb__num">{{ .am | default 0 }}</td><td class="cfb__num">{{ .al | default 0 }}</td>
     <td class="cfb__num" data-v="{{ .avgXfv }}">{{ with .avgXfv }}{{ partial "num.html" (slice "%.1f" .) }}{{ end }}</td>
     <td class="cfb__num" data-v="{{ with .topRk }}{{ sub 0 . }}{{ end }}" title="{{ .topEnd }}">{{ with .topRk }}#{{ . }}{{ end }}</td><td class="cfb__num" data-v="{{ with .depthRk }}{{ sub 0 . }}{{ end }}" title="{{ .depth }}">{{ with .depthRk }}#{{ . }}{{ end }}</td>

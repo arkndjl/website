@@ -4184,6 +4184,11 @@ i.tb__seg--over { width: 2px !important; background: #fff; }
   background: color-mix(in srgb, var(--accent) 28%, transparent); -webkit-mask: var(--star) 0 0 / 20px 18px repeat-x; mask: var(--star) 0 0 / 20px 18px repeat-x; }
 .cfbrc__ark i { position: absolute; inset: 0 auto 0 0; width: calc(var(--n) * 20px); background: #b9f2ff; }   /* ARK stars: flat platinum, the badge platinum (Noah, Nov 26); industry stays lilac */
 .cfbrc__dstar { font-size: 0.75em; margin-left: 3px; }
+/* commitment marks (layouts/partials/recstatus.html; Noah, Dec 2): signed = teal pen nib, verbal = lilac check, 9 x 9 at 2x */
+.rcst { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; margin-left: 5px; flex: none; -webkit-mask: var(--rcst) 0 0 / 100% 100% no-repeat; mask: var(--rcst) 0 0 / 100% 100% no-repeat; }
+.rcst--sg { background: #7fffd4; --rcst: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h5v1h-5zM2 1h5v1h-5zM1 2h7v1h-7zM1 3h3v1h-3zM5 3h3v1h-3zM1 4h3v1h-3zM5 4h3v1h-3zM2 5h2v1h-2zM5 5h2v1h-2zM2 6h2v1h-2zM5 6h2v1h-2zM3 7h1v1h-1zM5 7h1v1h-1zM4 8h1v1h-1z'/%3E%3C/svg%3E"); }
+.rcst--vb { background: #c8c7ff; --rcst: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M8 1h1v1h-1zM7 2h2v1h-2zM6 3h2v1h-2zM0 4h1v1h-1zM5 4h2v1h-2zM0 5h2v1h-2zM4 5h2v1h-2zM1 6h4v1h-4zM2 7h2v1h-2z'/%3E%3C/svg%3E"); }
+.cfb__team .rcst { margin-left: 6px; }
 @media (max-width: 684px) { .cfbrc__ark { width: 75px; height: 13.5px; vertical-align: -2px; -webkit-mask-size: 15px 13.5px; mask-size: 15px 13.5px; } .cfbrc__ark i { width: calc(var(--n) * 15px); } }
 .games__gfx { float: right; margin-left: 8px; padding: 0 6px; font-size: 0.9em; }
 /* 5-star+: platinum (the badge platinum: ice to white), moving a pixel step at a time; a dark pixel outline, a pale
