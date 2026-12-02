@@ -853,7 +853,7 @@ def build():
             else:
                 m = None
             sg.append({'d': d, 'h': g['home'], 'a': g['away'], 'n': g['neutral'], 'm': m, 'p': None if m is None else float(C.phi(m / sd))})
-        for t, s in team_detail.schedules(sg, teams).items():
+        for t, s in team_detail.schedules(sg, teams, sport='cbb').items():
             TD[t]['sch'] = s
         team_detail.save('cbb', TD, names={t: names.get(t, t) for g in sg for t in (g['h'], g['a']) if t not in rk}, asof=now.strftime('%Y-%m-%dT%H:%M:%SZ'))
     except Exception as e:            # the dropdowns keep yesterday's file rather than stop the build

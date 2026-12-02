@@ -345,6 +345,16 @@
   chance is the board's two Elo figures (pro) or the league log's line (NA ESEA). FACEIT avatars draw only when saved under
   static/img/1nt/opp (no CORS header on FACEIT's host). `--test` after a change (build gate).
 
+## Games priced by days ahead (team files; Dec 2)
+
+- A game left on a team's schedule (`static/data/teams/<sport>.json`, which TLS Fantasy reads) is priced off today's ratings, so a
+  game months out carried tonight's spread. `horizon()` in `scripts/team_detail.py` (through `schedules(..., sport=)`) keeps
+  b(h) = floor + (1 - floor) x 2^(-h / tau) of the margin h days ahead and widens the miss by k, read from
+  `data/horizon_research.json`, only where `ship` is true: CBB (held-out log loss 15+ days ahead .5812 to .5803, t -5.97) and CFB
+  (.6276 to .6224, t -2.84). NFL (t -1.82), NBA (t -1.06) and NHL (t 8.57, worse) stay flat; soccer and CS2 not run (retests
+  `horizon_nfl`, `horizon_nba`, `horizon_nhl`, `horizon_soccer`). Study `scripts/research/horizon_dec02/` (`prereg.md` first; the held
+  seasons take their own level and same-day miss, so a stale miss cannot pass as distance). Season sims already draw rating change.
+
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
 - A failed or deferred test with a later retest goes into `data/retests.json` in the same PR (trigger, gate, `after` =
