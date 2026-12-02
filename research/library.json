@@ -2196,18 +2196,30 @@
     },
     {
      "term": "Futures",
-     "short": "The title, conference and division sims against DraftKings futures, with the vig removed.",
+     "short": "The title, playoff, conference and division sims against the market consensus, with the vig removed.",
      "body": [
       "They are display only. The win-total backtests found no proven edge (NBA b .22, t = 3.0 in sample and t = 1.5 held out).",
       "NHL points totals (Hockey-Reference preseason over/under, 2013-14 to 2025-26 without 2019-20, graded at -110):",
       "the day-0 season sim misses by 9.93 points, compared to 10.15 for the line. Actual - line = .65 × (sim - line), t = 4.8 (2014-19 .93,",
       "2021-26 .35, t = 2.6). The sim's side of every line went 191-150-2, +6.9% (season t = 1.4), and the held-out rule 54-45, +4.1% (t = .7).",
-      "There is no proven edge."
+      "There is no proven edge.",
+      "Since December 2026 the market side is one consensus of Polymarket US, Kalshi, Novig, and DraftKings, and the board covers the NFL, the NBA, college football, and college basketball:",
+      "the playoffs in both pro leagues, the national title, the 12-team playoff, and conference titles in college football, and the title, the tournament field, the Final Four, and conference titles in college basketball.",
+      "Each venue's quote becomes a chance (an exchange's mid inside a 30 cent spread, DraftKings with its vig taken out by the power method), a team's number is the weighted mean of its venues' log-odds,",
+      "and each market is then moved by one log-odds shift to sum to its slots. A team that no venue lists has no market number.",
+      "On finished seasons the consensus of Polymarket and Kalshi had a log loss of .2627 on 308 team checkpoints, compared to .2664 for Polymarket alone (t = -2.06 by team and season).",
+      "I also fit the weight on our sim against the market, p = sigmoid(w × logit(sim) + (1 - w) × logit(market)), and none of the weights is proven.",
+      "NFL playoffs took w .90 on 2025 against Kalshi (log loss .4170 for the sim, .4293 for the market), and the weight from 2024 scored t = -0.07 held out on Polymarket.",
+      "NBA playoffs took w .00 on 2025-26, where the market's log loss was .4819 to the preseason sim's .6281.",
+      "The Stanley Cup took w 1.00 (held out t = -1.04), NHL playoffs .40 on one season, and the college football playoff field .00 on 2025.",
+      "Every board has been logged once a day since December 2 2026, and each weight is fit again from that log after the season."
      ],
      "where": "Predictions futures tab; title odds on ARKRANKING",
      "sports": [
       "NFL",
-      "NBA"
+      "NBA",
+      "CFB",
+      "CBB"
      ]
     },
     {

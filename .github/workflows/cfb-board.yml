@@ -295,6 +295,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: python3 scripts/team_detail.py cfb
+      # the season sim next to the market's futures (title, 12-team playoff, conference title): one consensus of
+      # Polymarket US, Kalshi, Novig and DraftKings, logged once a day (scripts/futures_board.py)
+      - name: Futures board, college football
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 scripts/futures_board.py cfb
       - name: Commit if the board changed
         # main often moves while the board builds (merged PRs, odds snaps): scripts/data_push.py rebuilds the data commit
         # on the new main and retries. The generated files are taken whole from this run's build. A line-level rebase
@@ -307,4 +313,4 @@ jobs:
           python3 scripts/data_push.py -m "Update the College Football ARKBOARD ($(date -u +%Y-%m-%d))" \
             --rebuild data/games_picks_cfb.json data/rule_monitor.json \
             --regen "python3 scripts/games_picks.py cfb; python3 scripts/rule_monitor.py" \
-            -- 'data/cfb*.json' data/recruit_pos.json static/data/next-up/cfb.json static/data/next-up/cfb-tab.json data/college_returns.json data/brackets/cfb.json data/units_cfb.json scripts/data/cfb_ranks.json scripts/data/cfb_coord_log.jsonl scripts/data/nfl_meetings scripts/data/cfb_avail_reports.json data/model_monitor/cfb.json scripts/data/model_monitor/cfb.json data/backup_cfb.json static/data/depth/cfb.json data/games_picks_cfb.json data/rule_monitor.json 'static/data/cfb-*.json' static/data/teams/cfb.json data/team_badges static/data/rookies/cfb.json scripts/data/moves/r-cfb.json data/st_returners_cfb.json data/st_teams_cfb.json data/st_kickers_cfb.json scripts/data/cfb_ret_fv.json scripts/data/cfb_on3_live.json scripts/data/recruit_age_cfb.json scripts/data/cfb_recruits_cfbd_live.json static/img/cfb scripts/data/ledger/cfb scripts/data/consensus/cfb scripts/data/tankathon_nfl.json scripts/data/tankathon_draft_days.json scripts/data/school_bios_cfb.json scripts/data/wiki_cfb.json data/dob_conflicts_cfb.json 'scripts/data/odds/cfb-*.jsonl' scripts/data/snaps/on3
+            -- 'data/cfb*.json' data/futures_board_cfb.json scripts/data/snaps/futures data/recruit_pos.json static/data/next-up/cfb.json static/data/next-up/cfb-tab.json data/college_returns.json data/brackets/cfb.json data/units_cfb.json scripts/data/cfb_ranks.json scripts/data/cfb_coord_log.jsonl scripts/data/nfl_meetings scripts/data/cfb_avail_reports.json data/model_monitor/cfb.json scripts/data/model_monitor/cfb.json data/backup_cfb.json static/data/depth/cfb.json data/games_picks_cfb.json data/rule_monitor.json 'static/data/cfb-*.json' static/data/teams/cfb.json data/team_badges static/data/rookies/cfb.json scripts/data/moves/r-cfb.json data/st_returners_cfb.json data/st_teams_cfb.json data/st_kickers_cfb.json scripts/data/cfb_ret_fv.json scripts/data/cfb_on3_live.json scripts/data/recruit_age_cfb.json scripts/data/cfb_recruits_cfbd_live.json static/img/cfb scripts/data/ledger/cfb scripts/data/consensus/cfb scripts/data/tankathon_nfl.json scripts/data/tankathon_draft_days.json scripts/data/school_bios_cfb.json scripts/data/wiki_cfb.json data/dob_conflicts_cfb.json 'scripts/data/odds/cfb-*.jsonl' scripts/data/snaps/on3

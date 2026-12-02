@@ -1,0 +1,203 @@
+{
+ "asof": "2026-12-02",
+ "form": "p = sigmoid(w x logit(ARK) + (1 - w) x logit(market))",
+ "markets": {
+  "cfb_cfp": {
+   "kalshi": {
+    "n": 122,
+    "teams": 51,
+    "seasons": [
+     2025
+    ],
+    "checkpoints": 3,
+    "wAll": 0.0,
+    "llSim": 0.3222,
+    "llMarket": 0.2631,
+    "llBlendAll": 0.2631,
+    "status": "one season"
+   }
+  },
+  "nba_playoff": {
+   "kalshi": {
+    "n": 30,
+    "teams": 30,
+    "seasons": [
+     2026
+    ],
+    "checkpoints": 1,
+    "wAll": 0.0,
+    "llSim": 0.6281,
+    "llMarket": 0.4819,
+    "llBlendAll": 0.4819,
+    "status": "one season"
+   }
+  },
+  "nfl_playoff": {
+   "polymarket": {
+    "n": 141,
+    "teams": 55,
+    "seasons": [
+     2024,
+     2025
+    ],
+    "checkpoints": 5,
+    "wAll": 1.0,
+    "llSim": 0.4631,
+    "llMarket": 0.4863,
+    "llBlendAll": 0.4631,
+    "wTune": 0.0,
+    "tune": [
+     2024
+    ],
+    "held": 2025,
+    "heldN": 118,
+    "heldLlMarket": 0.5322,
+    "heldLlBlend": 0.5322,
+    "heldT": -0.07,
+    "status": "not proven"
+   },
+   "kalshi": {
+    "n": 191,
+    "teams": 32,
+    "seasons": [
+     2025
+    ],
+    "checkpoints": 6,
+    "wAll": 0.9,
+    "llSim": 0.417,
+    "llMarket": 0.4293,
+    "llBlendAll": 0.4168,
+    "status": "one season"
+   },
+   "consensus": {
+    "n": 117,
+    "teams": 32,
+    "seasons": [
+     2025
+    ],
+    "checkpoints": 4,
+    "wAll": 1.0,
+    "llSim": 0.5037,
+    "llMarket": 0.5212,
+    "llBlendAll": 0.5037,
+    "status": "one season"
+   }
+  },
+  "nhl_playoff": {
+   "polymarket": {
+    "n": 124,
+    "teams": 31,
+    "seasons": [
+     2026
+    ],
+    "checkpoints": 4,
+    "wAll": 0.4,
+    "llSim": 0.5147,
+    "llMarket": 0.5063,
+    "llBlendAll": 0.4906,
+    "status": "one season"
+   }
+  },
+  "nhl_title": {
+   "polymarket": {
+    "n": 288,
+    "teams": 64,
+    "seasons": [
+     2025,
+     2026
+    ],
+    "checkpoints": 9,
+    "wAll": 1.0,
+    "llSim": 0.0962,
+    "llMarket": 0.107,
+    "llBlendAll": 0.0962,
+    "wTune": 1.0,
+    "tune": [
+     2025
+    ],
+    "held": 2026,
+    "heldN": 160,
+    "heldLlMarket": 0.1047,
+    "heldLlBlend": 0.0916,
+    "heldT": -1.06,
+    "status": "not proven"
+   },
+   "kalshi": {
+    "n": 191,
+    "teams": 63,
+    "seasons": [
+     2025,
+     2026
+    ],
+    "checkpoints": 6,
+    "wAll": 1.0,
+    "llSim": 0.0924,
+    "llMarket": 0.1038,
+    "llBlendAll": 0.0924,
+    "wTune": 1.0,
+    "tune": [
+     2025
+    ],
+    "held": 2026,
+    "heldN": 160,
+    "heldLlMarket": 0.1029,
+    "heldLlBlend": 0.0916,
+    "heldT": -1.07,
+    "status": "not proven"
+   },
+   "consensus": {
+    "n": 191,
+    "teams": 63,
+    "seasons": [
+     2025,
+     2026
+    ],
+    "checkpoints": 6,
+    "wAll": 1.0,
+    "llSim": 0.0924,
+    "llMarket": 0.1044,
+    "llBlendAll": 0.0924,
+    "wTune": 1.0,
+    "tune": [
+     2025
+    ],
+    "held": 2026,
+    "heldN": 160,
+    "heldLlMarket": 0.1035,
+    "heldLlBlend": 0.0916,
+    "heldT": -1.04,
+    "status": "not proven"
+   }
+  }
+ },
+ "consensus": {
+  "nfl": {
+   "n": 117,
+   "teams": 32,
+   "llPolymarket": 0.529,
+   "llKalshi": 0.517,
+   "llConsensus": 0.5212,
+   "t": -1.76,
+   "tKalshi": -1.38
+  },
+  "nhl": {
+   "n": 191,
+   "teams": 63,
+   "llPolymarket": 0.1056,
+   "llKalshi": 0.1038,
+   "llConsensus": 0.1044,
+   "t": -1.32,
+   "tKalshi": -1.0
+  },
+  "all": {
+   "n": 308,
+   "teams": 95,
+   "llPolymarket": 0.2664,
+   "llKalshi": 0.2608,
+   "llConsensus": 0.2627,
+   "t": -2.06,
+   "tKalshi": -1.62
+  },
+  "verdict": "tested"
+ }
+}

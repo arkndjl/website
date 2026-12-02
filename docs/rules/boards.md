@@ -37,6 +37,11 @@
 
 - Free price sources only. Predictions is the only place for picks; sport pages keep xWins, season odds and
   power rankings. Never betting lines in the news feed.
+- Market odds are a consensus, not one venue (Noah, Dec 1 2026): awards, futures and every other market number may
+  read Polymarket US, Kalshi, Novig and sportsbook or public prices together wherever that makes the market number
+  more accurate or improves a prediction model. This is a data-source rule only. Picks stay paper, free and with no
+  real money, and a market input still enters a model only through its held-out gate (2026-27 stays a lockbox).
+  Futures: `scripts/futures_markets.py` (the rule set for one consensus) and `scripts/futures_board.py`.
 - Weekly board deltas use the 10 AM ET posting-day snapshot as the baseline.
 - Class rankings list every board program in every class, schools with no commit too, and every commit On3's team
   lists name; commits the board does not grade count at their HS ARK stars (1 at the lowest) and xFV 20, adding no

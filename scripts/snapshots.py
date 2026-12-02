@@ -26,6 +26,8 @@ Logs (scripts/data/snaps/), every row with t = the run's UTC stamp (scripts/data
   offers/cfb-<class>.jsonl  {t, rid, n, add, drop, tid, st, v}  offers added or dropped (ESPN team ids), the committed
                             school, ESPN status and visit count, on change
   on3/cfb-<yyyy>.jsonl      {t, slug, n, g, r, nil, tm}  On3 grade, overall rank, NIL valuation, team, on change
+  futures/<sport>-<yyyy-mm>.jsonl {t, s, f, a, m, v}  one row a futures market a day (written by scripts/futures_board.py,
+                            not here): our sim's chance a team, the market consensus, each venue's own quote
 data/snapshots.json: per log, rows, keys and first and last stamp (retests.json `ready` conditions read it).
 
 Public repo: only data the site already shows or reads from public pages. No visitor data, no stakes, no contacts.
@@ -310,7 +312,8 @@ def status(stamp):
                            ('depth', 'depth/*.jsonl', lambda r: r['k']),
                            ('agency', 'agency/rows.jsonl', lambda r: r['k']),
                            ('offers', 'offers/*.jsonl', lambda r: r['rid']),
-                           ('on3', 'on3/*.jsonl', lambda r: r['slug'])):
+                           ('on3', 'on3/*.jsonl', lambda r: r['slug']),
+                           ('futures', 'futures/*.jsonl', lambda r: (r['s'], r['f']))):
         rs = rows(pat)
         if not rs:
             logs[name] = {'rows': 0, 'keys': 0, 'first': None, 'last': None, 'days': 0}

@@ -368,6 +368,30 @@
   chance is the board's two Elo figures (pro) or the league log's line (NA ESEA). FACEIT avatars draw only when saved under
   static/img/1nt/opp (no CORS header on FACEIT's host). `--test` after a change (build gate).
 
+## Futures boards and the market consensus (Predictions > futures; Noah, Dec 1)
+
+- Market odds are a consensus, not one venue (Noah, Dec 1): awards, futures and every other market number may read
+  Polymarket US, Kalshi, Novig and sportsbook or public prices together wherever that makes the market number more accurate
+  or improves a prediction model. A data-source rule only: picks stay paper, free and with no real money, and a market
+  input still enters a model only through its held-out gate (2026-27 stays a lockbox).
+- `scripts/futures_board.py <nfl|nba|cfb|cbb>` -> `data/futures_board_<sport>.json` (nfl.yml, nba-xpm.yml, cfb-board.yml,
+  cbb-board.yml; `--test` in the build gate): the season sim beside the market for NFL Super Bowl / playoffs / conference /
+  division, NBA title / playoffs / conference, CFB title / 12-team playoff (`cfp`) / conference, CBB title / tournament
+  field (`bid`) / Final Four (`f4`) / conference regular season (`conf`) / conference tournament (`conft`). A row keeps the
+  first board's shape: `f` = our chance, `fDk` = the market's with the vig out (the name kept from when it was DraftKings
+  alone), `fSrc` = the venues behind it (DK, K, N, PM). No venue lists the team = null, never 0. Top level: `books`,
+  `read` (when the prices were read), `slots`, `priced`, `raw`. TLS Fantasy reads these files; keep the shape.
+- The consensus is a rule set, not a fit (`scripts/futures_markets.py`): an exchange mid counts at weight 1 inside a 6 cent
+  spread, 6 / spread past it, nothing past 30 cents or one-sided off the edge of the book; DraftKings is de-vigged alone by
+  the power method; a team's number is the weighted mean of its venues' log-odds, then each market and group is moved by
+  one log-odds shift to its slots (1 winner, 7 NFL and 8 NBA playoff teams a conference, 12 CFP, 4 Final Four), the share
+  of teams nobody lists taken from the sim. A qualifier market that lists too little of its field (the CBB tournament
+  field) stays as raw mids and is named in `raw`. A new venue = a reader in `collect()`; a new market = a row in `MK` and
+  each venue's map (`PM`, `KX`, `NV`, `DK`).
+- History: each board is logged once a day to `scripts/data/snaps/futures/<sport>-<yyyy-mm>.jsonl` (our chance, the
+  consensus and each venue's own quote, a row a market), from Dec 2 2026. Blend weights by sport and market are fit from
+  it after each season (retests `fwd_futures_blend_<sport>`).
+
 ## Games priced by days ahead (team files; Dec 2)
 
 - A game left on a team's schedule (`static/data/teams/<sport>.json`, which TLS Fantasy reads) is priced off today's ratings, so a
