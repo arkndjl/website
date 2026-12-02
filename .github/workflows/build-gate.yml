@@ -30,16 +30,13 @@ jobs:
           /tmp/gv/bin/python scripts/cbb_games.py --smoke
       - name: ARKRANK world rating self-test (scripts/esea_world.py, scripts/esea_rate.py)
         run: /tmp/gv/bin/python scripts/esea_world.py --test
-<<<<<<< HEAD
       - name: Futures boards and the market consensus (scripts/futures_board.py, scripts/futures_markets.py)
         run: python3 scripts/futures_board.py --test
-=======
       - name: Move headlines, flip origins and the news feed (scripts/rotowire_moves.py, recruit_news.py, news.py)
         run: |
           python3 scripts/rotowire_moves.py --test
           python3 scripts/recruit_news.py --test
           python3 scripts/news.py --test
->>>>>>> origin/main
       - name: Series MVP rule and half scores
         run: node scripts/series_mvp.mjs --test
       - name: 1NT next events self-test (scripts/next_events.mjs)

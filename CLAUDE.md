@@ -368,7 +368,6 @@
   chance is the board's two Elo figures (pro) or the league log's line (NA ESEA). FACEIT avatars draw only when saved under
   static/img/1nt/opp (no CORS header on FACEIT's host). `--test` after a change (build gate).
 
-<<<<<<< HEAD
 ## Futures boards and the market consensus (Predictions > futures; Noah, Dec 1)
 
 - Market odds are a consensus, not one venue (Noah, Dec 1): awards, futures and every other market number may read
@@ -392,7 +391,7 @@
 - History: each board is logged once a day to `scripts/data/snaps/futures/<sport>-<yyyy-mm>.jsonl` (our chance, the
   consensus and each venue's own quote, a row a market), from Dec 2 2026. Blend weights by sport and market are fit from
   it after each season (retests `fwd_futures_blend_<sport>`).
-=======
+
 ## Games priced by days ahead (team files; Dec 2)
 
 - A game left on a team's schedule (`static/data/teams/<sport>.json`, which TLS Fantasy reads) is priced off today's ratings, so a
@@ -402,7 +401,6 @@
   (.6276 to .6224, t -2.84). NFL (t -1.82), NBA (t -1.06) and NHL (t 8.57, worse) stay flat; soccer and CS2 not run (retests
   `horizon_nfl`, `horizon_nba`, `horizon_nhl`, `horizon_soccer`). Study `scripts/research/horizon_dec02/` (`prereg.md` first; the held
   seasons take their own level and same-day miss, so a stale miss cannot pass as distance). Season sims already draw rating change.
->>>>>>> origin/main
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
