@@ -217,17 +217,17 @@
       <li><b>{{ .adr }}</b><span class="n1-k">ADR · {{ .hs }}% HS</span></li>
       <li><b>{{ .hltv }}</b><span class="n1-k">rating 1.0 · {{ .aces }} aces</span></li>
     </ul>
-    <p class="n1-note">With 1NT since {{ (time.In $et (time (int (div .since 1000)))).Format "January 2006" }} (S53). ESEA seasons: {{ len .events.seasons }}; cups and qualifiers: {{ len .events.other }}.</p>
     {{- end }}
     {{- with $lp.seasons }}
     {{- /* rank on 1NT each season among players with 5+ maps */ -}}
     <h3 class="n1-h">ESEA seasons · rank on 1NT (5+ maps)</h3>
     <div class="wintable__scroll">
     <table class="esea-box n1-tbl">
-      <thead><tr><th>Season</th><th>Maps</th><th title="kills per death">K/D</th><th title="average damage a round">ADR</th><th title="kills per round">KPR</th><th title="headshot share of kills">HS %</th><th title="opening duels won">Entry %</th><th title="1v1 and 1v2 won">Clutch %</th><th title="utility damage per round">UD/R</th></tr></thead>
+      <thead><tr><th>Season</th><th>Maps</th><th title="ARK Rating that season, league maps; 1.00 = average">ARK</th><th title="RWA that season: round win % added per round, league maps">RWA</th><th title="kills per death">K/D</th><th title="average damage a round">ADR</th><th title="kills per round">KPR</th><th title="headshot share of kills">HS %</th><th title="opening duels won">Entry %</th><th title="1v1 and 1v2 won">Clutch %</th><th title="utility damage per round">UD/R</th></tr></thead>
       <tbody>{{ range . }}{{ $s := .s }}{{ $row := . }}
         {{- $peers := slice }}{{ range $l.players }}{{ range .seasons }}{{ if and (eq .s $s) (ge .maps 5) }}{{ $peers = $peers | append . }}{{ end }}{{ end }}{{ end }}
-        <tr><td>S{{ .s }}</td><td>{{ .maps }}</td>
+        {{- $x := false }}{{ with partial "esea/rwa.html" (dict "id" $lp.id "name" $me "win" (string .s)) }}{{ if .ok }}{{ $x = slice .v .ark }}{{ end }}{{ end }}
+        <tr><td>S{{ .s }}</td><td>{{ .maps }}</td><td>{{ with $x }}<b class="{{ if ge (float (index . 1)) 1.0 }}n1-up{{ else }}n1-down{{ end }}">{{ partial "num.html" (slice "%.2f" (float (index . 1))) }}</b>{{ else }}–{{ end }}</td><td>{{ with $x }}{{ partial "num.html" (slice "%+.1f" (float (index . 0))) }}{{ else }}–{{ end }}</td>
         {{- range slice "kd" "adr" "kpr" "hs" "entry" "clutch" "udr" }}{{ $k := . }}{{ $v := index $row $k }}
           {{- $rk := 1 }}{{ range $peers }}{{ $o := index . $k }}{{ if and $o $v (gt (float $o) (float $v)) }}{{ $rk = add $rk 1 }}{{ end }}{{ end }}
           <td>{{ with $v }}{{ . }}{{ else }}–{{ end }}{{ if and $v (ge $row.maps 5) (gt (len $peers) 1) }}<span class="n1-rk{{ if gt $rk 2 }} is-mid{{ end }}" title="rank {{ $rk }} of {{ len $peers }} on 1NT">{{ $rk }}</span>{{ end }}</td>
@@ -236,7 +236,7 @@
     </div>
     {{- end }}
   </div>
-  <div class="win__status"><span>official 1NT maps (ESEA, cups, qualifiers) · ranks among teammates that season</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span>{{ with $at }}With 1NT since {{ (time.In $et (time (int (div .since 1000)))).Format "January 2006" }} (S53). ESEA seasons: {{ len .events.seasons }}; cups and qualifiers: {{ len .events.other }}.{{ end }} · official maps</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 
 {{- else if eq $part "scout" }}
