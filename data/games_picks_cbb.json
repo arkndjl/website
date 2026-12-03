@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-03T21:58:56Z",
+ "asof": "2026-12-03T22:02:33Z",
  "recenter": {
-  "2026-12-03": 0.75,
-  "2026-12-04": 0.83
+  "2026-12-03": 0.74,
+  "2026-12-04": 0.81
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-03T21:14:02Z",
-  "ageH": 0.7,
+  "ageH": 0.8,
   "stale": false
  },
  "picks": [
@@ -2027,22 +2027,6 @@
    "why": "no edge at -116",
    "m": 0.4,
    "tm": 135.1
-  },
-  {
-   "id": "401924765",
-   "sport": "cbb",
-   "kick": "2026-12-05T00:00:00Z",
-   "home": "Fairfield",
-   "away": "Manhattan",
-   "mk": "total",
-   "side": "over",
-   "line": 140.5,
-   "price": -142.0,
-   "edge": 2.9,
-   "x": 2.0,
-   "why": "no edge at -142",
-   "m": 10.6,
-   "tm": 143.4
   },
   {
    "id": "401913416",
@@ -2149,7 +2133,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -137.0,
+   "price": -126.0,
    "edge": 3.6,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2197,7 +2181,7 @@
    "mk": "total",
    "side": "under",
    "line": 149.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.4,
    "x": 2.0,
    "why": "edge under 2 (conf: BSky)",
@@ -2325,12 +2309,28 @@
    "mk": "spread",
    "side": "home",
    "line": 37.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.0,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
    "m": 39.5,
    "tm": 141.6
+  },
+  {
+   "id": "401924765",
+   "sport": "cbb",
+   "kick": "2026-12-05T00:00:00Z",
+   "home": "Fairfield",
+   "away": "Manhattan",
+   "mk": "spread",
+   "side": "home",
+   "line": 8.5,
+   "price": -126.0,
+   "edge": 2.1,
+   "x": 4.0,
+   "why": "edge under 4 (game: conference)",
+   "m": 10.6,
+   "tm": 143.4
   },
   {
    "id": "401919207",
@@ -2486,7 +2486,7 @@
    "mk": "spread",
    "side": "home",
    "line": 37.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2654,7 +2654,7 @@
    "mk": "total",
    "side": "under",
    "line": 149.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.4,
    "ev": null,
    "units": 0.0,
@@ -2750,7 +2750,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -137.0,
+   "price": -126.0,
    "edge": 3.6,
    "ev": null,
    "units": 0.0,
@@ -2771,11 +2771,11 @@
    "state": "under"
   },
   "401924765": {
-   "mk": "total",
-   "side": "over",
-   "line": 140.5,
-   "price": -142.0,
-   "edge": 2.9,
+   "mk": "spread",
+   "side": "home",
+   "line": 8.5,
+   "price": -126.0,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Fairfield",
@@ -2810,7 +2810,7 @@
    "mk": "total",
    "side": "under",
    "line": 146.5,
-   "price": -137.0,
+   "price": -126.0,
    "edge": 0.6,
    "ev": null,
    "units": 0.0,
@@ -2871,16 +2871,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 33226,
+  "snapshots": 33233,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 904,
-    "clvRet": 0.0127,
-    "clvT": 1.56,
+    "clvN": 906,
+    "clvRet": 0.0125,
+    "clvT": 1.54,
     "clv": 1.19,
-    "beat": 0.423,
-    "still": 0.225
+    "beat": 0.422,
+    "still": 0.226
    },
    {
     "when": "6-24h",
@@ -22074,7 +22074,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-03T21:58:56Z",
+ "checked": "2026-12-03T22:02:33Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {

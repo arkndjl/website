@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-03T21:53Z",
+ "asof": "2026-12-03T22:00Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -544,8 +544,8 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 12,
-     "rows": 2173
+     "flags": 13,
+     "rows": 2175
     },
     "static/data/nfl-fantasy.json": {
      "flags": 9,
@@ -676,6 +676,24 @@
      "pos": "K",
      "rotowire": "FA",
      "site": "KC"
+    },
+    {
+     "d": "2026-11-16",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Reverts to Miami's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-16",
+      "head": "Reverts to Miami's practice squad",
+      "kind": "practice"
+     },
+     "pid": "14421",
+     "player": "Jalen Reagor",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "MIA"
     },
     {
      "d": "2026-08-31",
@@ -5304,6 +5322,24 @@
      "site": "IND"
     },
     {
+     "d": "2026-12-03",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Back with Philadelphia's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-03",
+      "head": "Back with Philadelphia's practice squad",
+      "kind": "practice"
+     },
+     "pid": "18499",
+     "player": "Jaydon Blue",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "PHI"
+    },
+    {
      "d": "2026-11-27",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -5356,24 +5392,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "JAX"
-    },
-    {
-     "d": "2026-12-03",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "released",
-     "head": "Hits free agency",
-     "kind": null,
-     "move": {
-      "d": "2026-12-02",
-      "head": "Cut loose by Denver",
-      "kind": "waived"
-     },
-     "pid": "14418",
-     "player": "J.K. Dobbins",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "DEN"
     },
     {
      "d": "2026-11-30",
@@ -5432,7 +5450,7 @@
    ],
    "joined": 0,
    "players": 2367,
-   "rows": 8215
+   "rows": 8217
   },
   "nhl": {
    "by_file": {

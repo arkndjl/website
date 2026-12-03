@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-03T21:58:48Z",
+ "asof": "2026-12-03T22:02:24Z",
  "recenter": {
-  "week": 1.03
+  "week": 1.01
  },
  "monitor": {
   "clocks": {
@@ -277,22 +277,6 @@
  "withdrawn": [],
  "board": [
   {
-   "id": "401869532",
-   "sport": "cfb",
-   "kick": "2026-12-06T01:00:00.000Z",
-   "home": "UTSA",
-   "away": "North Texas",
-   "mk": "total",
-   "side": "over",
-   "line": 55.5,
-   "price": -112.0,
-   "edge": 8.5,
-   "x": 7.5,
-   "why": "no edge at -112",
-   "m": 4.2,
-   "tm": 64.0
-  },
-  {
    "id": "401869534",
    "sport": "cfb",
    "kick": "2026-12-06T01:00:00.000Z",
@@ -307,6 +291,22 @@
    "why": "edge under 7.5 (side: over)",
    "m": 10.8,
    "tm": 45.9
+  },
+  {
+   "id": "401869532",
+   "sport": "cfb",
+   "kick": "2026-12-06T01:00:00.000Z",
+   "home": "UTSA",
+   "away": "North Texas",
+   "mk": "total",
+   "side": "over",
+   "line": 57.5,
+   "price": -112.0,
+   "edge": 6.5,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
+   "m": 4.2,
+   "tm": 64.0
   },
   {
    "id": "401869545",
@@ -489,9 +489,9 @@
   "401869532": {
    "mk": "total",
    "side": "over",
-   "line": 55.5,
+   "line": 57.5,
    "price": -112.0,
-   "edge": 8.5,
+   "edge": 6.5,
    "ev": null,
    "units": 0.0,
    "home": "UTSA",
@@ -611,14 +611,14 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 32964,
+  "snapshots": 32967,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 6649,
-    "clvRet": -0.0136,
-    "clvT": -8.05,
-    "clv": 1.01,
+    "clvRet": -0.0131,
+    "clvT": -7.73,
+    "clv": 1.02,
     "beat": 0.467,
     "still": 0.289
    },
@@ -5394,7 +5394,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-03T21:58:48Z",
+ "checked": "2026-12-03T22:02:24Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
