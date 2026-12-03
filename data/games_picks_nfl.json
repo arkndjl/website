@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-03T07:26:46Z",
+ "asof": "2026-12-03T09:39:49Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-12-03T02:06:50Z",
-  "ageH": 5.3,
+  "ageH": 7.5,
   "stale": false
  },
  "picks": [],
@@ -84,7 +84,7 @@
    "mk": "total",
    "side": "over",
    "line": 37.5,
-   "price": -119.0,
+   "price": -121.0,
    "edge": 5.0,
    "x": null,
    "why": "total market off",
@@ -100,7 +100,7 @@
    "mk": "spread",
    "side": "home",
    "line": 6.5,
-   "price": -129.0,
+   "price": -126.0,
    "edge": 4.8,
    "x": null,
    "why": "spread market off",
@@ -204,22 +204,6 @@
    "tm": 47.2
   },
   {
-   "id": "2026_13_JAX_CHI",
-   "sport": "nfl",
-   "kick": "2026-12-06T18:00:00Z",
-   "home": "CHI",
-   "away": "JAX",
-   "mk": "spread",
-   "side": "home",
-   "line": 2.5,
-   "price": -137.0,
-   "edge": 3.0,
-   "x": null,
-   "why": "spread market off",
-   "m": 5.5,
-   "tm": 47.9
-  },
-  {
    "id": "2026_13_GB_NO",
    "sport": "nfl",
    "kick": "2026-12-06T18:00:00Z",
@@ -250,6 +234,22 @@
    "why": "total market off",
    "m": -0.7,
    "tm": 45.3
+  },
+  {
+   "id": "2026_13_JAX_CHI",
+   "sport": "nfl",
+   "kick": "2026-12-06T18:00:00Z",
+   "home": "CHI",
+   "away": "JAX",
+   "mk": "total",
+   "side": "over",
+   "line": 45.5,
+   "price": -112.0,
+   "edge": 2.4,
+   "x": null,
+   "why": "total market off",
+   "m": 5.5,
+   "tm": 47.9
   },
   {
    "id": "2026_13_SF_NYG",
@@ -334,11 +334,11 @@
    "state": "off"
   },
   "2026_13_JAX_CHI": {
-   "mk": "spread",
-   "side": "home",
-   "line": 2.5,
-   "price": -137.0,
-   "edge": 3.0,
+   "mk": "total",
+   "side": "over",
+   "line": 45.5,
+   "price": -112.0,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "CHI",
@@ -421,7 +421,7 @@
    "mk": "spread",
    "side": "home",
    "line": 6.5,
-   "price": -129.0,
+   "price": -126.0,
    "edge": 4.8,
    "ev": null,
    "units": 0.0,
@@ -433,7 +433,7 @@
    "mk": "total",
    "side": "over",
    "line": 37.5,
-   "price": -119.0,
+   "price": -121.0,
    "edge": 5.0,
    "ev": null,
    "units": 0.0,
@@ -506,16 +506,16 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 7714,
+  "snapshots": 7723,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 2952,
-    "clvRet": -0.035,
-    "clvT": -22.96,
-    "clv": 0.26,
-    "beat": 0.32,
-    "still": 0.53
+    "clvN": 2957,
+    "clvRet": -0.0345,
+    "clvT": -22.7,
+    "clv": 0.27,
+    "beat": 0.329,
+    "still": 0.522
    },
    {
     "when": "6-24h",
@@ -2922,7 +2922,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-03T07:26:46Z",
+ "checked": "2026-12-03T09:39:49Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
