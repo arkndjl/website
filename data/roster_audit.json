@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-03T15:49Z",
+ "asof": "2026-12-03T19:03Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,13 +10,13 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1065,
+   "players": 1067,
    "rows": 5298
   },
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 10,
+     "flags": 12,
      "rows": 16746
     }
    },
@@ -112,6 +112,24 @@
      "site": "Mississippi State"
     },
     {
+     "d": "2026-12-03",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Entering transfer portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-03",
+      "head": "Entering transfer portal",
+      "kind": "exit"
+     },
+     "pid": "49474",
+     "player": "AJ Williams III",
+     "pos": "WR",
+     "rotowire": "New Mexico State",
+     "site": "New Mexico State"
+    },
+    {
      "d": "2026-11-29",
      "field": "depth",
      "file": "static/data/depth/cfb.json",
@@ -146,6 +164,24 @@
      "pos": "WR",
      "rotowire": "South Florida",
      "site": "South Florida"
+    },
+    {
+     "d": "2026-12-03",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Entering portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-03",
+      "head": "Entering portal",
+      "kind": "exit"
+     },
+     "pid": "49621",
+     "player": "Darius Johnson",
+     "pos": "WR",
+     "rotowire": "Syracuse",
+     "site": "Syracuse"
     },
     {
      "d": "2026-12-01",
@@ -203,7 +239,7 @@
     }
    ],
    "joined": 0,
-   "players": 2697,
+   "players": 2700,
    "rows": 16746
   },
   "nba": {
@@ -2352,16 +2388,16 @@
      "site": "PHI"
     },
     {
-     "d": "2026-12-01",
+     "d": "2026-12-03",
      "field": "t",
      "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Waived by Eagles",
-     "kind": "waived",
+     "flag": "practice",
+     "head": "Back with Philadelphia's practice squad",
+     "kind": "practice",
      "move": {
-      "d": "2026-12-01",
-      "head": "Waived by Eagles",
-      "kind": "waived"
+      "d": "2026-12-03",
+      "head": "Back with Philadelphia's practice squad",
+      "kind": "practice"
      },
      "pid": "18499",
      "player": "Jaydon Blue",
@@ -4548,16 +4584,16 @@
      "site": "KC"
     },
     {
-     "d": "2026-12-01",
+     "d": "2026-12-03",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Waived by Eagles",
-     "kind": "waived",
+     "flag": "practice",
+     "head": "Back with Philadelphia's practice squad",
+     "kind": "practice",
      "move": {
-      "d": "2026-12-01",
-      "head": "Waived by Eagles",
-      "kind": "waived"
+      "d": "2026-12-03",
+      "head": "Back with Philadelphia's practice squad",
+      "kind": "practice"
      },
      "pid": "18499",
      "player": "Jaydon Blue",
