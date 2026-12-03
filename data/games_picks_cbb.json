@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-03T02:18:20Z",
+ "asof": "2026-12-03T02:21:53Z",
  "recenter": {
   "2026-12-02": 0.78,
-  "2026-12-03": 0.77
+  "2026-12-03": 0.79
  },
  "monitor": {
   "clocks": {
@@ -2109,8 +2109,8 @@
     "mk": "total",
     "side": "over",
     "line": 154.5,
-    "price": -110,
-    "ev": 0.056,
+    "price": -110.0,
+    "ev": 0.055,
     "units": 0.25
    }
   }
@@ -2199,6 +2199,22 @@
    "tm": 159.1
   },
   {
+   "id": "401917378",
+   "sport": "cbb",
+   "kick": "2026-12-04T02:30:00Z",
+   "home": "Cal State Bakersfield",
+   "away": "UC Santa Barbara",
+   "mk": "total",
+   "side": "over",
+   "line": 146.5,
+   "price": -115.0,
+   "edge": 4.3,
+   "x": 5.5,
+   "why": "edge under 5.5 (game: conference)",
+   "m": -12.1,
+   "tm": 150.8
+  },
+  {
    "id": "401920955",
    "sport": "cbb",
    "kick": "2026-12-04T01:00:00Z",
@@ -2247,22 +2263,6 @@
    "tm": 147.3
   },
   {
-   "id": "401917378",
-   "sport": "cbb",
-   "kick": "2026-12-04T02:30:00Z",
-   "home": "Cal State Bakersfield",
-   "away": "UC Santa Barbara",
-   "mk": "total",
-   "side": "over",
-   "line": 147.5,
-   "price": -110,
-   "edge": 3.3,
-   "x": 5.5,
-   "why": "edge under 5.5 (game: conference)",
-   "m": -12.1,
-   "tm": 150.8
-  },
-  {
    "id": "401928626",
    "sport": "cbb",
    "kick": "2026-12-04T01:00:00Z",
@@ -2287,7 +2287,7 @@
    "mk": "spread",
    "side": "away",
    "line": 5.5,
-   "price": -110,
+   "price": -117.0,
    "edge": 2.0,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
@@ -2303,7 +2303,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -112.0,
+   "price": -121.0,
    "edge": 2.3,
    "x": 5.0,
    "why": "edge under 5 (line: 4-9)",
@@ -2543,9 +2543,9 @@
   "401917378": {
    "mk": "total",
    "side": "over",
-   "line": 147.5,
-   "price": -110,
-   "edge": 3.3,
+   "line": 146.5,
+   "price": -115.0,
+   "edge": 4.3,
    "ev": null,
    "units": 0.0,
    "home": "Cal State Bakersfield",
@@ -2592,11 +2592,11 @@
    "mk": "total",
    "side": "over",
    "line": 154.5,
-   "price": -110,
-   "ev": 0.056,
+   "price": -110.0,
+   "ev": 0.055,
    "edge": 3.4,
    "units": 0.25,
-   "bk": "poly",
+   "bk": "dk",
    "home": "Portland State",
    "away": "Eastern Washington",
    "state": "pick"
@@ -2617,7 +2617,7 @@
    "mk": "spread",
    "side": "away",
    "line": 5.5,
-   "price": -110,
+   "price": -117.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2665,7 +2665,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -112.0,
+   "price": -121.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
@@ -2774,7 +2774,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 32913,
+  "snapshots": 32920,
   "buckets": [
    {
     "when": "24h+",
@@ -2787,7 +2787,7 @@
    },
    {
     "when": "6-24h",
-    "clvN": 6882,
+    "clvN": 6883,
     "clvRet": -0.0114,
     "clvT": -6.1,
     "clv": 0.55,
@@ -21945,7 +21945,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-03T02:18:20Z",
+ "checked": "2026-12-03T02:21:53Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
