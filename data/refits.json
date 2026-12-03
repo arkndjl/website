@@ -1,13 +1,15 @@
 {
- "asof": "2026-11-30T19:42:12Z",
+ "asof": "2026-12-03T18:11:44Z",
  "jobs": {
   "close_model": {
-   "last": "2026-11-30T18:58:41Z",
-   "status": "stale",
-   "secs": 95,
-   "note": "code or fit changed on main during the refit: scripts/cs2_model.py, scripts/esea_milestones.py, scripts/esea_world.py, scripts/gfx_terms/teams.py",
-   "changed": [],
-   "lastOk": "2026-11-02T22:35:03Z",
+   "last": "2026-12-03T17:17:10Z",
+   "status": "ok",
+   "secs": 127,
+   "note": "",
+   "changed": [
+    "data/close_fit.json"
+   ],
+   "lastOk": "2026-12-03T17:17:10Z",
    "cmd": "python3 scripts/close_model.py --fit",
    "months": [
     1,
@@ -27,12 +29,14 @@
    "sport": "predictions"
   },
   "clv": {
-   "last": "2026-11-30T18:58:42Z",
-   "status": "stale",
+   "last": "2026-12-03T17:17:10Z",
+   "status": "ok",
    "secs": 20,
-   "note": "code or fit changed on main during the refit: scripts/cs2_model.py, scripts/esea_milestones.py, scripts/esea_world.py, scripts/gfx_terms/teams.py",
-   "changed": [],
-   "lastOk": "2026-11-02T22:36:14Z",
+   "note": "",
+   "changed": [
+    "data/clv_fit.json"
+   ],
+   "lastOk": "2026-12-03T17:17:10Z",
    "cmd": "python3 scripts/clv.py --fit",
    "months": [
     1,
@@ -52,12 +56,14 @@
    "sport": "predictions"
   },
   "cover": {
-   "last": "2026-11-30T18:58:48Z",
-   "status": "stale",
+   "last": "2026-12-03T17:17:57Z",
+   "status": "ok",
    "secs": 0,
-   "note": "code or fit changed on main during the refit: scripts/cs2_model.py, scripts/esea_milestones.py, scripts/esea_world.py, scripts/gfx_terms/teams.py",
-   "changed": [],
-   "lastOk": "2026-11-02T22:36:51Z",
+   "note": "",
+   "changed": [
+    "data/cover_fit.json"
+   ],
+   "lastOk": "2026-12-03T17:17:57Z",
    "cmd": "python3 scripts/cover.py --fit",
    "months": [
     1,
@@ -104,12 +110,15 @@
    "sport": "cs2"
   },
   "nba_games": {
-   "last": "2026-11-30T18:58:39Z",
-   "status": "stale",
-   "secs": 2336,
-   "note": "code or fit changed on main during the refit: scripts/cs2_model.py, scripts/esea_milestones.py, scripts/esea_world.py, scripts/gfx_terms/teams.py",
-   "changed": [],
-   "lastOk": "2026-11-02T22:35:08Z",
+   "last": "2026-12-03T17:17:11Z",
+   "status": "ok",
+   "secs": 2753,
+   "note": "",
+   "changed": [
+    "data/nba_games_fit.json",
+    "scripts/data/games_wf/nba.json.gz"
+   ],
+   "lastOk": "2026-12-03T17:17:11Z",
    "cmd": "python3 scripts/nba_games.py --fit && python3 scripts/games_wf/nba_wf.py",
    "months": [
     11,
@@ -124,12 +133,15 @@
    "sport": "nba"
   },
   "nfl_games": {
-   "last": "2026-11-30T18:58:39Z",
-   "status": "stale",
-   "secs": 164,
-   "note": "code or fit changed on main during the refit: scripts/cs2_model.py, scripts/esea_milestones.py, scripts/esea_world.py, scripts/gfx_terms/teams.py",
-   "changed": [],
-   "lastOk": "2026-11-02T22:35:04Z",
+   "last": "2026-12-03T17:17:09Z",
+   "status": "ok",
+   "secs": 180,
+   "note": "",
+   "changed": [
+    "data/nfl_games_fit.json",
+    "scripts/data/games_wf/nfl.json.gz"
+   ],
+   "lastOk": "2026-12-03T17:17:09Z",
    "cmd": "python3 scripts/nfl_games.py --fit && python3 scripts/games_wf/nfl_wf.py",
    "months": [
     10,
@@ -141,12 +153,15 @@
    "sport": "nfl"
   },
   "nhl_games": {
-   "last": "2026-11-30T18:58:40Z",
-   "status": "stale",
-   "secs": 374,
-   "note": "code or fit changed on main during the refit: scripts/cs2_model.py, scripts/esea_milestones.py, scripts/esea_world.py, scripts/gfx_terms/teams.py",
-   "changed": [],
-   "lastOk": "2026-11-02T22:35:03Z",
+   "last": "2026-12-03T17:17:11Z",
+   "status": "ok",
+   "secs": 610,
+   "note": "",
+   "changed": [
+    "data/nhl_games_fit.json",
+    "scripts/data/games_wf/nhl.json.gz"
+   ],
+   "lastOk": "2026-12-03T17:17:11Z",
    "cmd": "python3 scripts/nhl_games.py --fit",
    "months": [
     11,
@@ -246,7 +261,13 @@
     4
    ],
    "every": 28,
-   "sport": "nba"
+   "sport": "nba",
+   "last": "2026-12-03T17:17:14Z",
+   "status": "unchanged",
+   "secs": 242,
+   "note": "",
+   "changed": [],
+   "lastOk": "2026-12-03T17:17:14Z"
   },
   "cbb_players": {
    "cmd": "python3 scripts/cbb_players.py --fit",
