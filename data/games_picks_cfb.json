@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-03T15:51:01Z",
+ "asof": "2026-12-03T18:15:30Z",
  "recenter": {
-  "week": 1.05
+  "week": 1.03
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-03",
-  "ageH": -8.1,
+  "ageH": -5.7,
   "stale": false
  },
  "picks": [],
@@ -286,11 +286,11 @@
    "side": "over",
    "line": 55.5,
    "price": -107.0,
-   "edge": 8.4,
+   "edge": 8.5,
    "x": 7.5,
    "why": "no edge at -107",
    "m": 4.2,
-   "tm": 63.9
+   "tm": 64.0
   },
   {
    "id": "401869534",
@@ -300,13 +300,13 @@
    "away": "UCLA",
    "mk": "total",
    "side": "over",
-   "line": 37.5,
-   "price": -126.0,
-   "edge": 8.3,
+   "line": 38.5,
+   "price": -112.0,
+   "edge": 7.4,
    "x": 7.5,
-   "why": "no edge at -126",
+   "why": "edge under 7.5 (side: over)",
    "m": 10.8,
-   "tm": 45.8
+   "tm": 45.9
   },
   {
    "id": "401869545",
@@ -318,11 +318,11 @@
    "side": "over",
    "line": 43.5,
    "price": -121.0,
-   "edge": 4.2,
+   "edge": 4.3,
    "x": 7.5,
    "why": "edge under 7.5 (side: over)",
    "m": 9.3,
-   "tm": 47.7
+   "tm": 47.8
   },
   {
    "id": "401874049",
@@ -334,11 +334,11 @@
    "side": "over",
    "line": 39.5,
    "price": -116.0,
-   "edge": 3.8,
+   "edge": 3.9,
    "x": 7.5,
    "why": "edge under 7.5 (side: over)",
    "m": 10.2,
-   "tm": 43.3
+   "tm": 43.4
   },
   {
    "id": "401869542",
@@ -350,11 +350,11 @@
    "side": "under",
    "line": 57.5,
    "price": -112.0,
-   "edge": 4.8,
+   "edge": 4.7,
    "x": null,
    "why": "total market off",
    "m": 18.3,
-   "tm": 52.7
+   "tm": 52.8
   },
   {
    "id": "401869533",
@@ -366,11 +366,11 @@
    "side": "under",
    "line": 61.5,
    "price": -116.0,
-   "edge": 4.5,
+   "edge": 4.4,
    "x": null,
    "why": "total market off",
    "m": 2.4,
-   "tm": 57.0
+   "tm": 57.1
   },
   {
    "id": "401869535",
@@ -382,11 +382,11 @@
    "side": "under",
    "line": 50.5,
    "price": -112.0,
-   "edge": 3.5,
+   "edge": 3.4,
    "x": null,
    "why": "total market off",
    "m": 14.1,
-   "tm": 47.0
+   "tm": 47.1
   },
   {
    "id": "401869546",
@@ -394,15 +394,31 @@
    "kick": "2026-12-05T00:00:00.000Z",
    "home": "Georgia Southern",
    "away": "Louisiana Tech",
-   "mk": "spread",
-   "side": "home",
-   "line": 3.5,
-   "price": 103.0,
-   "edge": 1.5,
+   "mk": "total",
+   "side": "under",
+   "line": 52.5,
+   "price": -121.0,
+   "edge": 1.7,
    "x": null,
-   "why": "spread market off",
+   "why": "total market off",
    "m": 5,
-   "tm": 50.7
+   "tm": 50.8
+  },
+  {
+   "id": "401858318",
+   "sport": "cfb",
+   "kick": "2026-12-05T17:00:00.000Z",
+   "home": "Miami",
+   "away": "Wake Forest",
+   "mk": "total",
+   "side": "under",
+   "line": 57.5,
+   "price": -121.0,
+   "edge": 1.0,
+   "x": null,
+   "why": "total market off",
+   "m": 3.8,
+   "tm": 56.5
   },
   {
    "id": "401869536",
@@ -414,27 +430,11 @@
    "side": "under",
    "line": 48.5,
    "price": -107.0,
-   "edge": 0.8,
+   "edge": 0.7,
    "x": null,
    "why": "total market off",
    "m": -8,
-   "tm": 47.7
-  },
-  {
-   "id": "401858318",
-   "sport": "cfb",
-   "kick": "2026-12-05T17:00:00.000Z",
-   "home": "Miami",
-   "away": "Wake Forest",
-   "mk": "spread",
-   "side": "home",
-   "line": 3.5,
-   "price": 101.0,
-   "edge": 0.3,
-   "x": null,
-   "why": "spread market off",
-   "m": 3.8,
-   "tm": 56.4
+   "tm": 47.8
   }
  ],
  "games": {
@@ -443,7 +443,7 @@
    "side": "under",
    "line": 61.5,
    "price": -116.0,
-   "edge": 4.5,
+   "edge": 4.4,
    "ev": null,
    "units": 0.0,
    "home": "Utah",
@@ -455,7 +455,7 @@
    "side": "over",
    "line": 43.5,
    "price": -121.0,
-   "edge": 4.2,
+   "edge": 4.3,
    "ev": null,
    "units": 0.0,
    "home": "Georgia",
@@ -463,11 +463,11 @@
    "state": "under"
   },
   "401858318": {
-   "mk": "spread",
-   "side": "home",
-   "line": 3.5,
-   "price": 101.0,
-   "edge": 0.3,
+   "mk": "total",
+   "side": "under",
+   "line": 57.5,
+   "price": -121.0,
+   "edge": 1.0,
    "ev": null,
    "units": 0.0,
    "home": "Miami",
@@ -477,9 +477,9 @@
   "401869534": {
    "mk": "total",
    "side": "over",
-   "line": 37.5,
-   "price": -126.0,
-   "edge": 8.3,
+   "line": 38.5,
+   "price": -112.0,
+   "edge": 7.4,
    "ev": null,
    "units": 0.0,
    "home": "Indiana",
@@ -491,7 +491,7 @@
    "side": "over",
    "line": 55.5,
    "price": -107.0,
-   "edge": 8.4,
+   "edge": 8.5,
    "ev": null,
    "units": 0.0,
    "home": "UTSA",
@@ -503,7 +503,7 @@
    "side": "over",
    "line": 39.5,
    "price": -116.0,
-   "edge": 3.8,
+   "edge": 3.9,
    "ev": null,
    "units": 0.0,
    "home": "New Mexico",
@@ -511,11 +511,11 @@
    "state": "under"
   },
   "401869546": {
-   "mk": "spread",
-   "side": "home",
-   "line": 3.5,
-   "price": 103.0,
-   "edge": 1.5,
+   "mk": "total",
+   "side": "under",
+   "line": 52.5,
+   "price": -121.0,
+   "edge": 1.7,
    "ev": null,
    "units": 0.0,
    "home": "Georgia Southern",
@@ -527,7 +527,7 @@
    "side": "under",
    "line": 48.5,
    "price": -107.0,
-   "edge": 0.8,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "Buffalo",
@@ -539,7 +539,7 @@
    "side": "under",
    "line": 57.5,
    "price": -112.0,
-   "edge": 4.8,
+   "edge": 4.7,
    "ev": null,
    "units": 0.0,
    "home": "Boise State",
@@ -551,7 +551,7 @@
    "side": "under",
    "line": 50.5,
    "price": -112.0,
-   "edge": 3.5,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "Liberty",
@@ -582,8 +582,8 @@
   "byMarket": {
    "spread": {
     "clvN": 8,
-    "clvRet": -0.012,
-    "clvT": -0.58,
+    "clvRet": -0.0119,
+    "clvT": -0.57,
     "clv": -0.12,
     "beat": 0.0,
     "still": 0.875,
@@ -611,13 +611,13 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 32933,
+  "snapshots": 32940,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 6649,
     "clvRet": -0.0149,
-    "clvT": -8.84,
+    "clvT": -8.86,
     "clv": 0.99,
     "beat": 0.463,
     "still": 0.294
@@ -625,7 +625,7 @@
    {
     "when": "6-24h",
     "clvN": 834,
-    "clvRet": -0.0588,
+    "clvRet": -0.0589,
     "clvT": -25.04,
     "clv": 0.12,
     "beat": 0.209,
@@ -635,7 +635,7 @@
     "when": "1-6h",
     "clvN": 403,
     "clvRet": -0.0596,
-    "clvT": -20.58,
+    "clvT": -20.57,
     "clv": 0.06,
     "beat": 0.176,
     "still": 0.7
@@ -644,7 +644,7 @@
     "when": "<1h",
     "clvN": 92,
     "clvRet": -0.0721,
-    "clvT": -12.15,
+    "clvT": -12.14,
     "clv": -0.05,
     "beat": 0.022,
     "still": 0.891
@@ -895,7 +895,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": -0.0952,
+   "clvRet": -0.0953,
    "clv": 0.0,
    "beat": 0
   },
@@ -1109,7 +1109,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": 0.0086,
+   "clvRet": 0.0088,
    "clv": 0.0,
    "beat": 0
   },
@@ -1326,7 +1326,7 @@
    ],
    "res": "w",
    "profit": 0.82,
-   "clvRet": -0.0438,
+   "clvRet": -0.0437,
    "clv": 0.0,
    "beat": 0
   },
@@ -1398,7 +1398,7 @@
    ],
    "res": "w",
    "profit": 0.962,
-   "clvRet": 0.038,
+   "clvRet": 0.0382,
    "clv": 0.0,
    "beat": 0
   },
@@ -1648,7 +1648,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": 0.0875,
+   "clvRet": 0.0877,
    "clv": 0.0,
    "beat": 0
   },
@@ -1791,7 +1791,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": -0.0714,
+   "clvRet": -0.0715,
    "clv": -1.0,
    "beat": -1
   },
@@ -2191,7 +2191,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": -0.006,
+   "clvRet": -0.0061,
    "clv": 0.0,
    "beat": 0
   },
@@ -3114,7 +3114,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": -0.0656,
+   "clvRet": -0.0655,
    "clv": -2.0,
    "beat": -1
   },
@@ -3687,7 +3687,7 @@
    ],
    "res": "w",
    "profit": 0.98,
-   "clvRet": 0.0716,
+   "clvRet": 0.0715,
    "clv": 2.0,
    "beat": 1
   },
@@ -4825,7 +4825,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": 0.0875,
+   "clvRet": 0.0877,
    "clv": 0.0,
    "beat": 0
   },
@@ -4972,7 +4972,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": -0.0714,
+   "clvRet": -0.0715,
    "clv": -1.0,
    "beat": -1
   },
@@ -5119,7 +5119,7 @@
    ],
    "res": "w",
    "profit": 0.82,
-   "clvRet": -0.0438,
+   "clvRet": -0.0437,
    "clv": 0.0,
    "beat": 0
   },
@@ -5156,7 +5156,7 @@
    ],
    "res": "w",
    "profit": 0.962,
-   "clvRet": 0.038,
+   "clvRet": 0.0382,
    "clv": 0.0,
    "beat": 0
   },
@@ -5272,7 +5272,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": 0.0086,
+   "clvRet": 0.0088,
    "clv": 0.0,
    "beat": 0
   },
@@ -5346,7 +5346,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": -0.0952,
+   "clvRet": -0.0953,
    "clv": 0.0,
    "beat": 0
   }
@@ -5394,7 +5394,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-03T15:51:01Z",
+ "checked": "2026-12-03T18:15:30Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {

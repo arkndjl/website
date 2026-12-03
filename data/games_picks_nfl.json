@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-03T15:51:06Z",
+ "asof": "2026-12-03T18:15:36Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-12-03T13:41:00Z",
-  "ageH": 2.2,
+  "ageH": 4.6,
   "stale": false
  },
  "picks": [],
@@ -68,7 +68,7 @@
    "mk": "spread",
    "side": "home",
    "line": -4.5,
-   "price": -116.0,
+   "price": -114.0,
    "edge": 6.0,
    "x": null,
    "why": "spread market off",
@@ -124,6 +124,22 @@
    "tm": 38.8
   },
   {
+   "id": "2026_13_JAX_CHI",
+   "sport": "nfl",
+   "kick": "2026-12-06T18:00:00Z",
+   "home": "CHI",
+   "away": "JAX",
+   "mk": "total",
+   "side": "over",
+   "line": 43.5,
+   "price": -126.0,
+   "edge": 4.4,
+   "x": null,
+   "why": "total market off",
+   "m": 4.1,
+   "tm": 47.9
+  },
+  {
    "id": "2026_13_DET_ATL",
    "sport": "nfl",
    "kick": "2026-12-06T18:00:00Z",
@@ -148,7 +164,7 @@
    "mk": "total",
    "side": "under",
    "line": 51.5,
-   "price": -107.0,
+   "price": -109.0,
    "edge": 3.7,
    "x": null,
    "why": "total market off",
@@ -164,7 +180,7 @@
    "mk": "total",
    "side": "over",
    "line": 41.5,
-   "price": -107.0,
+   "price": -105.0,
    "edge": 3.4,
    "x": null,
    "why": "total market off",
@@ -236,22 +252,6 @@
    "tm": 45.3
   },
   {
-   "id": "2026_13_JAX_CHI",
-   "sport": "nfl",
-   "kick": "2026-12-06T18:00:00Z",
-   "home": "CHI",
-   "away": "JAX",
-   "mk": "total",
-   "side": "over",
-   "line": 45.5,
-   "price": -105.0,
-   "edge": 2.4,
-   "x": null,
-   "why": "total market off",
-   "m": 4.1,
-   "tm": 47.9
-  },
-  {
    "id": "2026_13_SF_NYG",
    "sport": "nfl",
    "kick": "2026-12-06T18:00:00Z",
@@ -259,9 +259,9 @@
    "away": "SF",
    "mk": "total",
    "side": "over",
-   "line": 45.5,
-   "price": -126.0,
-   "edge": 2.1,
+   "line": 46.5,
+   "price": -112.0,
+   "edge": 1.1,
    "x": null,
    "why": "total market off",
    "m": -7.2,
@@ -276,7 +276,7 @@
    "mk": "spread",
    "side": "away",
    "line": 6.5,
-   "price": -109.0,
+   "price": -116.0,
    "edge": 0.6,
    "x": null,
    "why": "spread market off",
@@ -301,7 +301,7 @@
    "mk": "total",
    "side": "over",
    "line": 41.5,
-   "price": -107.0,
+   "price": -105.0,
    "edge": 3.4,
    "ev": null,
    "units": 0.0,
@@ -336,9 +336,9 @@
   "2026_13_JAX_CHI": {
    "mk": "total",
    "side": "over",
-   "line": 45.5,
-   "price": -105.0,
-   "edge": 2.4,
+   "line": 43.5,
+   "price": -126.0,
+   "edge": 4.4,
    "ev": null,
    "units": 0.0,
    "home": "CHI",
@@ -349,7 +349,7 @@
    "mk": "spread",
    "side": "away",
    "line": 6.5,
-   "price": -109.0,
+   "price": -116.0,
    "edge": 0.6,
    "ev": null,
    "units": 0.0,
@@ -360,9 +360,9 @@
   "2026_13_SF_NYG": {
    "mk": "total",
    "side": "over",
-   "line": 45.5,
-   "price": -126.0,
-   "edge": 2.1,
+   "line": 46.5,
+   "price": -112.0,
+   "edge": 1.1,
    "ev": null,
    "units": 0.0,
    "home": "NYG",
@@ -397,7 +397,7 @@
    "mk": "spread",
    "side": "home",
    "line": -4.5,
-   "price": -116.0,
+   "price": -114.0,
    "edge": 6.0,
    "ev": null,
    "units": 0.0,
@@ -445,7 +445,7 @@
    "mk": "total",
    "side": "under",
    "line": 51.5,
-   "price": -107.0,
+   "price": -109.0,
    "edge": 3.7,
    "ev": null,
    "units": 0.0,
@@ -506,22 +506,22 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 7801,
+  "snapshots": 7808,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 2988,
+    "clvN": 2991,
     "clvRet": -0.0355,
-    "clvT": -23.54,
+    "clvT": -23.66,
     "clv": 0.25,
     "beat": 0.315,
-    "still": 0.535
+    "still": 0.536
    },
    {
     "when": "6-24h",
-    "clvN": 459,
-    "clvRet": -0.0358,
-    "clvT": -10.61,
+    "clvN": 460,
+    "clvRet": -0.0362,
+    "clvT": -10.85,
     "clv": 0.18,
     "beat": 0.235,
     "still": 0.691
@@ -529,8 +529,8 @@
    {
     "when": "1-6h",
     "clvN": 191,
-    "clvRet": -0.0446,
-    "clvT": -9.4,
+    "clvRet": -0.0448,
+    "clvT": -9.55,
     "clv": 0.01,
     "beat": 0.115,
     "still": 0.817
@@ -539,7 +539,7 @@
     "when": "<1h",
     "clvN": 50,
     "clvRet": -0.0605,
-    "clvT": -7.34,
+    "clvT": -7.45,
     "clv": 0.0,
     "beat": 0.0,
     "still": 1.0
@@ -786,7 +786,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": -0.1786,
+   "clvRet": -0.1785,
    "clv": -3.0,
    "beat": -1
   },
@@ -1001,7 +1001,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": -0.0585,
+   "clvRet": -0.0584,
    "clv": -1.0,
    "beat": -1
   },
@@ -1036,7 +1036,7 @@
    ],
    "res": "w",
    "profit": 1.02,
-   "clvRet": -0.051,
+   "clvRet": -0.0509,
    "clv": -1.0,
    "beat": -1
   },
@@ -1069,7 +1069,7 @@
    ],
    "res": "w",
    "profit": 1.04,
-   "clvRet": -0.1622,
+   "clvRet": -0.1621,
    "clv": -3.0,
    "beat": -1
   },
@@ -1168,7 +1168,7 @@
    ],
    "res": "w",
    "profit": 0.962,
-   "clvRet": 0.0994,
+   "clvRet": 0.0993,
    "clv": 2.0,
    "beat": 1
   },
@@ -1234,7 +1234,7 @@
    ],
    "res": "w",
    "profit": 0.926,
-   "clvRet": 0.1355,
+   "clvRet": 0.1354,
    "clv": 3.0,
    "beat": 1
   },
@@ -1506,7 +1506,7 @@
    ],
    "res": "w",
    "profit": 0.926,
-   "clvRet": 0.1355,
+   "clvRet": 0.1354,
    "clv": 3.0,
    "beat": 1
   },
@@ -1540,7 +1540,7 @@
    ],
    "res": "w",
    "profit": 1.08,
-   "clvRet": -0.0193,
+   "clvRet": -0.0179,
    "clv": 0.0,
    "beat": 0
   },
@@ -1642,7 +1642,7 @@
    ],
    "res": "w",
    "profit": 0.962,
-   "clvRet": 0.0994,
+   "clvRet": 0.0993,
    "clv": 2.0,
    "beat": 1
   },
@@ -1741,7 +1741,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": -0.1197,
+   "clvRet": -0.1196,
    "clv": -2.0,
    "beat": -1,
    "pass": true
@@ -1910,7 +1910,7 @@
    ],
    "res": "w",
    "profit": 1.04,
-   "clvRet": -0.1622,
+   "clvRet": -0.1621,
    "clv": -3.0,
    "beat": -1
   },
@@ -1944,7 +1944,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": 0.0542,
+   "clvRet": 0.0525,
    "clv": -1.0,
    "beat": -1
   },
@@ -1979,7 +1979,7 @@
    ],
    "res": "w",
    "profit": 1.02,
-   "clvRet": -0.051,
+   "clvRet": -0.0509,
    "clv": -1.0,
    "beat": -1
   },
@@ -2228,7 +2228,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": -0.1786,
+   "clvRet": -0.1785,
    "clv": -3.0,
    "beat": -1
   },
@@ -2329,7 +2329,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": -0.0585,
+   "clvRet": -0.0584,
    "clv": -1.0,
    "beat": -1
   },
@@ -2365,7 +2365,7 @@
    ],
    "res": "l",
    "profit": -1.0,
-   "clvRet": 0.1334,
+   "clvRet": 0.1315,
    "clv": 1.0,
    "beat": 1
   },
@@ -2512,7 +2512,7 @@
    ],
    "res": "w",
    "profit": 1.11,
-   "clvRet": -0.0214,
+   "clvRet": -0.0191,
    "clv": 0.0,
    "beat": 0
   },
@@ -2584,7 +2584,7 @@
    ],
    "res": "w",
    "profit": 0.943,
-   "clvRet": -0.1439,
+   "clvRet": -0.1438,
    "clv": -2.0,
    "beat": -1
   },
@@ -2662,7 +2662,7 @@
    ],
    "res": "w",
    "profit": 0.885,
-   "clvRet": -0.1693,
+   "clvRet": -0.1692,
    "clv": -2.0,
    "beat": -1
   },
@@ -2922,7 +2922,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-03T15:51:06Z",
+ "checked": "2026-12-03T18:15:36Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
