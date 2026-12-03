@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-03T02:29Z",
+ "asof": "2026-12-03T07:25Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -209,19 +209,19 @@
   "nba": {
    "by_file": {
     "static/data/depth/nba.json": {
-     "flags": 0,
+     "flags": 2,
      "rows": 597
     },
     "static/data/nba-proj.json": {
-     "flags": 5,
+     "flags": 7,
      "rows": 512
     },
     "static/data/nba-xpm/2027.json": {
-     "flags": 4,
+     "flags": 6,
      "rows": 484
     },
     "static/data/pctl-nba.json": {
-     "flags": 4,
+     "flags": 6,
      "rows": 485
     },
     "static/data/xaav-nba.json": {
@@ -230,6 +230,42 @@
     }
    },
    "flags": [
+    {
+     "d": "2026-12-02",
+     "field": "depth",
+     "file": "static/data/depth/nba.json",
+     "flag": "moved",
+     "head": "Heading to Phoenix",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-02",
+      "head": "Heading to Phoenix",
+      "kind": "move"
+     },
+     "pid": "3856",
+     "player": "Dejounte Murray",
+     "pos": "PG",
+     "rotowire": "PHO",
+     "site": "NOP"
+    },
+    {
+     "d": "2026-12-02",
+     "field": "depth",
+     "file": "static/data/depth/nba.json",
+     "flag": "moved",
+     "head": "Traded to New Orleans",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-02",
+      "head": "Traded to New Orleans",
+      "kind": "move"
+     },
+     "pid": "5230",
+     "player": "Jalen Green",
+     "pos": "SG",
+     "rotowire": "NOP",
+     "site": "PHO"
+    },
     {
      "d": "2026-11-06",
      "field": "tm",
@@ -285,6 +321,42 @@
      "site": "FA"
     },
     {
+     "d": "2026-12-02",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "moved",
+     "head": "Heading to Phoenix",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-02",
+      "head": "Heading to Phoenix",
+      "kind": "move"
+     },
+     "pid": "3856",
+     "player": "Dejounte Murray",
+     "pos": "PG",
+     "rotowire": "PHO",
+     "site": "NOP"
+    },
+    {
+     "d": "2026-12-02",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "moved",
+     "head": "Traded to New Orleans",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-02",
+      "head": "Traded to New Orleans",
+      "kind": "move"
+     },
+     "pid": "5230",
+     "player": "Jalen Green",
+     "pos": "SG",
+     "rotowire": "NOP",
+     "site": "PHO"
+    },
+    {
      "d": "2026-09-21",
      "field": "tm",
      "file": "static/data/nba-proj.json",
@@ -319,6 +391,24 @@
      "pos": "C",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-12-02",
+     "field": "tm",
+     "file": "static/data/nba-xpm/2027.json",
+     "flag": "moved",
+     "head": "Heading to Phoenix",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-02",
+      "head": "Heading to Phoenix",
+      "kind": "move"
+     },
+     "pid": "3856",
+     "player": "Dejounte Murray",
+     "pos": "PG",
+     "rotowire": "PHO",
+     "site": "NOP"
     },
     {
      "d": "2026-11-08",
@@ -391,6 +481,60 @@
      "pos": "C",
      "rotowire": "FA",
      "site": "UTA"
+    },
+    {
+     "d": "2026-12-02",
+     "field": "tm",
+     "file": "static/data/nba-xpm/2027.json",
+     "flag": "moved",
+     "head": "Traded to New Orleans",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-02",
+      "head": "Traded to New Orleans",
+      "kind": "move"
+     },
+     "pid": "5230",
+     "player": "Jalen Green",
+     "pos": "SG",
+     "rotowire": "NOP",
+     "site": "PHO"
+    },
+    {
+     "d": "2026-12-02",
+     "field": "tm",
+     "file": "static/data/pctl-nba.json",
+     "flag": "moved",
+     "head": "Heading to Phoenix",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-02",
+      "head": "Heading to Phoenix",
+      "kind": "move"
+     },
+     "pid": "3856",
+     "player": "Dejounte Murray",
+     "pos": "G",
+     "rotowire": "PHO",
+     "site": "NOP"
+    },
+    {
+     "d": "2026-12-02",
+     "field": "tm",
+     "file": "static/data/pctl-nba.json",
+     "flag": "moved",
+     "head": "Traded to New Orleans",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-02",
+      "head": "Traded to New Orleans",
+      "kind": "move"
+     },
+     "pid": "5230",
+     "player": "Jalen Green",
+     "pos": "G",
+     "rotowire": "NOP",
+     "site": "PHO"
     },
     {
      "d": "2026-11-08",
@@ -472,7 +616,7 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 14,
+     "flags": 12,
      "rows": 2172
     },
     "static/data/nfl-fantasy.json": {
@@ -480,11 +624,11 @@
      "rows": 625
     },
     "static/data/nfl-war.json": {
-     "flags": 102,
+     "flags": 101,
      "rows": 1887
     },
     "static/data/pctl-nfl.json": {
-     "flags": 100,
+     "flags": 99,
      "rows": 1815
     },
     "static/data/personnel/nfl.json": {
@@ -492,7 +636,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 53,
+     "flags": 54,
      "rows": 1650
     }
    },
@@ -552,24 +696,6 @@
      "site": "CIN"
     },
     {
-     "d": "2026-10-16",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Cut loose by Houston",
-     "kind": "waived",
-     "move": {
-      "d": "2026-10-16",
-      "head": "Cut loose by Houston",
-      "kind": "waived"
-     },
-     "pid": "14434",
-     "player": "Kenneth Murray Jr.",
-     "pos": "MLB",
-     "rotowire": "FA",
-     "site": "HOU"
-    },
-    {
      "d": "2026-09-14",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
@@ -622,24 +748,6 @@
      "pos": "K",
      "rotowire": "FA",
      "site": "KC"
-    },
-    {
-     "d": "2026-08-30",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Released by Minnesota",
-     "kind": "waived",
-     "move": {
-      "d": "2026-08-30",
-      "head": "Released by Minnesota",
-      "kind": "waived"
-     },
-     "pid": "13219",
-     "player": "Tavierre Thomas",
-     "pos": "NB",
-     "rotowire": "FA",
-     "site": "NYG"
     },
     {
      "d": "2026-08-31",
@@ -1902,12 +2010,12 @@
      "site": "DET"
     },
     {
-     "d": "2026-11-30",
+     "d": "2026-12-02",
      "field": "t",
      "file": "static/data/nfl-war.json",
      "flag": "practice",
-     "head": "Goes to practice squad IL",
-     "kind": "practice",
+     "head": "Set to miss time with bone injury",
+     "kind": null,
      "move": {
       "d": "2026-11-30",
       "head": "Goes to practice squad IL",
@@ -2188,24 +2296,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "NYG"
-    },
-    {
-     "d": "2026-10-16",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Cut loose by Houston",
-     "kind": "waived",
-     "move": {
-      "d": "2026-10-16",
-      "head": "Cut loose by Houston",
-      "kind": "waived"
-     },
-     "pid": "14434",
-     "player": "Kenneth Murray",
-     "pos": "LB",
-     "rotowire": "FA",
-     "site": "HOU"
     },
     {
      "d": "2026-11-25",
@@ -2760,6 +2850,24 @@
      "pos": "EDGE",
      "rotowire": "FA",
      "site": "PHI"
+    },
+    {
+     "d": "2026-12-02",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "moved",
+     "head": "Signs to active roster",
+     "kind": "up",
+     "move": {
+      "d": "2026-12-02",
+      "head": "Signs to active roster",
+      "kind": "up"
+     },
+     "pid": "14434",
+     "player": "Kenneth Murray",
+     "pos": "LB",
+     "rotowire": "HOU",
+     "site": "FA"
     },
     {
      "d": "2026-10-13",
@@ -4778,12 +4886,12 @@
      "site": "DET"
     },
     {
-     "d": "2026-11-30",
+     "d": "2026-12-02",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
      "flag": "practice",
-     "head": "Goes to practice squad IL",
-     "kind": "practice",
+     "head": "Set to miss time with bone injury",
+     "kind": null,
      "move": {
       "d": "2026-11-30",
       "head": "Goes to practice squad IL",
@@ -5046,24 +5154,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "NYG"
-    },
-    {
-     "d": "2026-10-16",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Cut loose by Houston",
-     "kind": "waived",
-     "move": {
-      "d": "2026-10-16",
-      "head": "Cut loose by Houston",
-      "kind": "waived"
-     },
-     "pid": "14434",
-     "player": "Kenneth Murray",
-     "pos": "LB",
-     "rotowire": "FA",
-     "site": "HOU"
     },
     {
      "d": "2026-11-25",
@@ -5481,7 +5571,7 @@
     }
    ],
    "joined": 0,
-   "players": 2365,
+   "players": 2366,
    "rows": 8213
   },
   "nhl": {

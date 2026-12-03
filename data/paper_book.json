@@ -1,17 +1,14 @@
 {
- "asof": "2026-12-03T02:30:41Z",
+ "asof": "2026-12-03T07:27:05Z",
  "registered": "2026-10-28T15:35:00Z",
  "source": "picks",
  "bankroll": {
   "start": 100,
-  "now": 86.01,
+  "now": 83.42,
   "peak": 117.38,
-  "drawdown": 0.2673,
-  "open": 5.0,
+  "drawdown": 0.2893,
+  "open": 2.0,
   "path": [
-   105.37,
-   106.3,
-   107.25,
    106.99,
    105.13,
    105.37,
@@ -408,48 +405,51 @@
    85.11,
    86.44,
    86.23,
-   86.01
+   86.01,
+   85.58,
+   84.93,
+   83.42
   ]
  },
  "record": {
   "n": 450,
-  "clvN": 445,
-  "clvRet": -0.0085,
-  "clvT": -1.75,
-  "clv": 0.09,
-  "beat": 0.332,
-  "settled": 445,
+  "clvN": 448,
+  "clvRet": -0.0081,
+  "clvT": -1.66,
+  "clv": 0.1,
+  "beat": 0.335,
+  "settled": 448,
   "w": 222,
-  "l": 223,
+  "l": 226,
   "p": 0,
-  "roi": -0.0166,
-  "roiT": -0.35,
-  "profit": -12.0,
-  "risked": 414.0,
-  "yield": -0.029
+  "roi": -0.0232,
+  "roiT": -0.49,
+  "profit": -15.0,
+  "risked": 417.0,
+  "yield": -0.036
  },
- "tEff": -1.39,
+ "tEff": -1.32,
  "corr": {
-  "rho": 0.023,
-  "n": 445,
+  "rho": 0.026,
+  "n": 448,
   "slates": 52,
-  "nEff": 284.6,
-  "avgSlate": 8.56
+  "nEff": 279.8,
+  "avgSlate": 8.62
  },
  "gates": [
   {
    "gate": "400+ picks judged by the close",
-   "value": 445,
+   "value": 448,
    "pass": true
   },
   {
    "gate": "close value +1%+ at t 2+ (effective n)",
-   "value": "-0.9% t -1.39",
+   "value": "-0.8% t -1.32",
    "pass": false
   },
   {
    "gate": "close moved our way 52%+",
-   "value": "33%",
+   "value": "34%",
    "pass": false
   },
   {
@@ -459,7 +459,7 @@
   },
   {
    "gate": "results within 2 SE of the close",
-   "value": "ROI -1.7% vs -0.9% (SE 4.8)",
+   "value": "ROI -2.3% vs -0.8% (SE 4.8)",
    "pass": true
   }
  ],
@@ -597,20 +597,20 @@
    "sport": "cbb",
    "mk": "total",
    "n": 91,
-   "clvN": 86,
-   "clvRet": -0.0281,
-   "clvT": -2.57,
-   "clv": -0.21,
-   "beat": 0.291,
-   "settled": 86,
+   "clvN": 89,
+   "clvRet": -0.0251,
+   "clvT": -2.31,
+   "clv": -0.18,
+   "beat": 0.303,
+   "settled": 89,
    "w": 44,
-   "l": 42,
+   "l": 45,
    "p": 0,
-   "roi": 0.0019,
-   "roiT": 0.02,
-   "profit": 0.52,
-   "risked": 36.25,
-   "yield": 0.0144
+   "roi": -0.0319,
+   "roiT": -0.31,
+   "profit": -2.48,
+   "risked": 39.25,
+   "yield": -0.0631
   },
   {
    "id": "nba-ml",
@@ -722,69 +722,6 @@
   {
    "rule": "cbb-total",
    "sport": "cbb",
-   "id": "401911038",
-   "k": "2026-12-03T00:00:00Z",
-   "slate": "cbb:2026-12-02",
-   "h": "Ohio",
-   "a": "Toledo",
-   "mk": "total",
-   "side": "under",
-   "line": 158.5,
-   "price": 110,
-   "bet": "under 158.5 +110",
-   "placed": "2026-12-02T05:09:32Z",
-   "stake": 0.5,
-   "edge": 4.4,
-   "ev": 0.0169,
-   "event": null,
-   "pass": false,
-   "close": 160.5
-  },
-  {
-   "rule": "cbb-total",
-   "sport": "cbb",
-   "id": "401926735",
-   "k": "2026-12-03T00:00:00Z",
-   "slate": "cbb:2026-12-02",
-   "h": "Eastern Kentucky",
-   "a": "UT Martin",
-   "mk": "total",
-   "side": "over",
-   "line": 145.5,
-   "price": -107,
-   "bet": "over 145.5 -107",
-   "placed": "2026-12-02T13:34:16Z",
-   "stake": 0.75,
-   "edge": 8.1,
-   "ev": 0.0184,
-   "event": null,
-   "pass": false,
-   "close": 147.5
-  },
-  {
-   "rule": "cbb-total",
-   "sport": "cbb",
-   "id": "401924955",
-   "k": "2026-12-03T01:00:00Z",
-   "slate": "cbb:2026-12-02",
-   "h": "Louisiana",
-   "a": "Houston Christian",
-   "mk": "total",
-   "side": "under",
-   "line": 130.5,
-   "price": 114,
-   "bet": "under 130.5 +114",
-   "placed": "2026-12-02T09:29:24Z",
-   "stake": 1.75,
-   "edge": 6.4,
-   "ev": 0.0567,
-   "event": null,
-   "pass": false,
-   "close": 128.5
-  },
-  {
-   "rule": "cbb-total",
-   "sport": "cbb",
    "id": "401913419",
    "k": "2026-12-04T01:00:00Z",
    "slate": "cbb:2026-12-03",
@@ -801,7 +738,7 @@
    "ev": 0.0424,
    "event": null,
    "pass": false,
-   "close": 140.5
+   "close": 138.5
   },
   {
    "rule": "cbb-total",
@@ -822,10 +759,103 @@
    "ev": 0.0087,
    "event": null,
    "pass": false,
-   "close": 154.5
+   "close": 153.5
   }
  ],
  "recent": [
+  {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401924955",
+   "k": "2026-12-03T01:00:00Z",
+   "slate": "cbb:2026-12-02",
+   "h": "Louisiana",
+   "a": "Houston Christian",
+   "mk": "total",
+   "side": "under",
+   "line": 130.5,
+   "price": 114,
+   "bet": "under 130.5 +114",
+   "placed": "2026-12-02T09:29:24Z",
+   "stake": 1.75,
+   "edge": 6.4,
+   "ev": 0.0567,
+   "event": null,
+   "pass": false,
+   "clvRet": 0.1745,
+   "clv": 2.0,
+   "beat": 1,
+   "close": 128.5,
+   "score": [
+    68.0,
+    63.0
+   ],
+   "res": "l",
+   "ret": -1.0,
+   "profit": -1.75
+  },
+  {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401911038",
+   "k": "2026-12-03T00:00:00Z",
+   "slate": "cbb:2026-12-02",
+   "h": "Ohio",
+   "a": "Toledo",
+   "mk": "total",
+   "side": "under",
+   "line": 158.5,
+   "price": 110,
+   "bet": "under 158.5 +110",
+   "placed": "2026-12-02T05:09:32Z",
+   "stake": 0.5,
+   "edge": 4.4,
+   "ev": 0.0169,
+   "event": null,
+   "pass": false,
+   "clvRet": -0.0525,
+   "clv": -2.0,
+   "beat": -1,
+   "close": 160.5,
+   "score": [
+    85.0,
+    82.0
+   ],
+   "res": "l",
+   "ret": -1.0,
+   "profit": -0.5
+  },
+  {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401926735",
+   "k": "2026-12-03T00:00:00Z",
+   "slate": "cbb:2026-12-02",
+   "h": "Eastern Kentucky",
+   "a": "UT Martin",
+   "mk": "total",
+   "side": "over",
+   "line": 145.5,
+   "price": -107,
+   "bet": "over 145.5 -107",
+   "placed": "2026-12-02T13:34:16Z",
+   "stake": 0.75,
+   "edge": 8.1,
+   "ev": 0.0184,
+   "event": null,
+   "pass": false,
+   "clvRet": 0.0617,
+   "clv": 2.0,
+   "beat": 1,
+   "close": 147.5,
+   "score": [
+    72.0,
+    67.0
+   ],
+   "res": "l",
+   "ret": -1.0,
+   "profit": -0.75
+  },
   {
    "rule": "cbb-total",
    "sport": "cbb",
@@ -2504,93 +2534,6 @@
    "res": "w",
    "ret": 0.9259,
    "profit": 1.3888
-  },
-  {
-   "rule": "nflprops-prop",
-   "sport": "nflprops",
-   "id": "401873051-4262921-rc",
-   "k": "2026-11-10T01:15:00Z",
-   "slate": "nflprops:2026-11-09",
-   "h": "",
-   "a": "",
-   "mk": "prop",
-   "side": "under",
-   "line": 5.5,
-   "price": 108.0,
-   "bet": "Justin Jefferson under 5.5 rec +108",
-   "placed": "2026-11-04T02:15:00Z",
-   "stake": 3.25,
-   "edge": 16.9,
-   "ev": 0.1128,
-   "event": null,
-   "pass": false,
-   "clvRet": -0.213,
-   "close": 6.5,
-   "score": 3.0,
-   "res": "w",
-   "ret": 1.08,
-   "profit": 3.51
-  },
-  {
-   "rule": "nba-total",
-   "sport": "nba",
-   "id": "401909956",
-   "k": "2026-11-10T01:00:00Z",
-   "slate": "nba:2026-11-09",
-   "h": "DAL",
-   "a": "IND",
-   "mk": "total",
-   "side": "over",
-   "line": 222.5,
-   "price": -104.0,
-   "bet": "over 222.5 -104",
-   "placed": "2026-11-09T06:15:01Z",
-   "stake": 0.5,
-   "edge": 3.3,
-   "ev": 0.0041,
-   "event": null,
-   "pass": false,
-   "clvRet": 0.2377,
-   "clv": 6.0,
-   "beat": 1,
-   "close": 228.5,
-   "score": [
-    122.0,
-    125.0
-   ],
-   "res": "w",
-   "ret": 0.9615,
-   "profit": 0.4808
-  },
-  {
-   "rule": "nba-ml",
-   "sport": "nba",
-   "id": "401909955",
-   "k": "2026-11-10T00:30:00Z",
-   "slate": "nba:2026-11-09",
-   "h": "TOR",
-   "a": "MEM",
-   "mk": "ml",
-   "side": "home",
-   "line": null,
-   "price": -147.0,
-   "bet": "TOR ML -147",
-   "placed": "2026-11-09T06:15:01Z",
-   "stake": 5.0,
-   "edge": 3.1,
-   "ev": 0.0553,
-   "event": null,
-   "pass": false,
-   "clvRet": -0.2394,
-   "beat": -1,
-   "close": -2.5,
-   "score": [
-    118.0,
-    102.0
-   ],
-   "res": "l",
-   "ret": -1.0,
-   "profit": -5.0
   }
  ],
  "ledger": [
@@ -17965,7 +17908,17 @@
    "ev": 0.0169,
    "event": null,
    "pass": false,
-   "close": 160.5
+   "clvRet": -0.0525,
+   "clv": -2.0,
+   "beat": -1,
+   "close": 160.5,
+   "score": [
+    85.0,
+    82.0
+   ],
+   "res": "l",
+   "ret": -1.0,
+   "profit": -0.5
   },
   {
    "rule": "cbb-total",
@@ -17986,7 +17939,17 @@
    "ev": 0.0184,
    "event": null,
    "pass": false,
-   "close": 147.5
+   "clvRet": 0.0617,
+   "clv": 2.0,
+   "beat": 1,
+   "close": 147.5,
+   "score": [
+    72.0,
+    67.0
+   ],
+   "res": "l",
+   "ret": -1.0,
+   "profit": -0.75
   },
   {
    "rule": "cbb-total",
@@ -18007,7 +17970,17 @@
    "ev": 0.0567,
    "event": null,
    "pass": false,
-   "close": 128.5
+   "clvRet": 0.1745,
+   "clv": 2.0,
+   "beat": 1,
+   "close": 128.5,
+   "score": [
+    68.0,
+    63.0
+   ],
+   "res": "l",
+   "ret": -1.0,
+   "profit": -1.75
   },
   {
    "rule": "cbb-total",
@@ -18028,7 +18001,7 @@
    "ev": 0.0424,
    "event": null,
    "pass": false,
-   "close": 140.5
+   "close": 138.5
   },
   {
    "rule": "cbb-total",
@@ -18049,8 +18022,8 @@
    "ev": 0.0087,
    "event": null,
    "pass": false,
-   "close": 154.5
+   "close": 153.5
   }
  ],
- "checked": "2026-12-03T02:30:41Z"
+ "checked": "2026-12-03T07:27:05Z"
 }
