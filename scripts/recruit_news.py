@@ -472,9 +472,12 @@ def signing_queries(today):
         d = json.load(open(os.path.join(ROOT, 'static', 'data', 'cfb-recruits.json'), encoding='utf-8'))
     except (OSError, ValueError):
         d = {}
-    teams = sorted({r.get('team') for r in d.get('class') or [] if r.get('team')})
-    qs = [f'"{t}" football (signs OR inks OR signed OR "makes it official") when:2d' for t in teams]
-    return qs + [f'football {w} when:1d' for w in ('inks', '"makes it official"', '"signs with"', '"signing day"', 'signed')]
+    rows = [r for r in d.get('class') or [] if r.get('team')]
+    left = {}
+    for r in rows: left[r['team']] = left.get(r['team'], 0) + (r.get('status') != 'signed')
+    teams = sorted(left, key=lambda t: (-left[t], t))
+    qs = [f'"{t}" football (signs OR inks OR signed OR flips OR "makes it official") when:2d' for t in teams]
+    return [f'football {w} when:1d' for w in ('flips', 'inks', '"makes it official"', '"signs with"', '"signing day"', 'signed')] + qs
 
 
 def pull(today, days=7):
@@ -496,7 +499,12 @@ def pull(today, days=7):
     # signing periods (the early period in December, February's national day): a site's query tops out at 100 headlines,
     # far under one day's signings, so each school with a commitment in the class gets its own signing query
     if signing(today):
+        # schools whose whole class has signed come last; past ten minutes the rest wait for the next run (a slow Google News
+        # from Actions ran one pull past the workflow's 25 minutes on Dec 2 2026)
+        stop = time.time() + 600
         for site_q in signing_queries(today):
+            if time.time() > stop:
+                print('signing queries: out of time, the rest next run', file=sys.stderr); break
             for src, site in SITES.items():
                 for it in gnews(f'site:{site} {site_q}'):
                     if it['date'] < since or (src, it['title']) in seen: continue
