@@ -1,6 +1,6 @@
 {
  "season": 59,
- "asof": "2026-12-02T22:55:18.104Z",
+ "asof": "2026-12-03T02:16:05.063Z",
  "championship": {
   "id": "56565751-7595-4cf6-a320-2f1efe35dc24",
   "name": "S59 NA Main A - Regular Season",
@@ -49,9 +49,9 @@
   ],
   "next": null,
   "odds": {
-   "title": 0,
-   "top4": 0.003,
-   "top2": 0.0002,
+   "title": 0.0001,
+   "top4": 0.0034,
+   "top2": 0.0001,
    "path": [
     {
      "n": "UB6",
@@ -79,19 +79,19 @@
     },
     {
      "n": "LB49",
-     "p": 0.683,
+     "p": 0.686,
      "g": 2,
      "r": 5
     },
     {
      "n": "LB53",
-     "p": 0.236,
+     "p": 0.238,
      "g": 2,
      "r": 6
     },
     {
      "n": "LB57",
-     "p": 0.047,
+     "p": 0.05,
      "g": 2,
      "r": 7
     },
@@ -120,7 +120,7 @@
        "id": "cb7d5cec-21a2-4d5e-afb5-4da9e856c66a",
        "name": "Tractors",
        "p": 0.4704,
-       "pw": 0.699
+       "pw": 0.695
       }
      ]
     },
@@ -131,21 +131,21 @@
      "upper": 6,
      "lower": 10
     },
-    "top4": 0.0038,
-    "top2": 0.0001,
+    "top4": 0.0034,
+    "top2": 0,
     "title": 0,
     "goals": [
      {
       "k": "Advanced",
       "top": 4,
-      "p": 0.0038,
+      "p": 0.0034,
       "up": null,
       "low": 5
      },
      {
       "k": "Season Finals",
       "top": 2,
-      "p": 0.0001,
+      "p": 0,
       "up": null,
       "low": 7
      },
@@ -157,10 +157,10 @@
       "low": 8
      }
     ],
-    "pWin": 0.6899,
+    "pWin": 0.6859,
     "ifWin": {
-     "top4": 0.0054,
-     "top2": 0.0002
+     "top4": 0.0049,
+     "top2": 0
     },
     "ifLose": {
      "top4": 0,
@@ -168,16 +168,10 @@
     },
     "finish": [
      {
-      "place": "2nd",
-      "lo": 2,
-      "hi": 2,
-      "p": 0.0001
-     },
-     {
       "place": "3rd",
       "lo": 3,
       "hi": 3,
-      "p": 0.0008
+      "p": 0.0005
      },
      {
       "place": "4th",
@@ -189,31 +183,31 @@
       "place": "5th-6th",
       "lo": 5,
       "hi": 6,
-      "p": 0.0117
+      "p": 0.0107
      },
      {
       "place": "7th-8th",
       "lo": 7,
       "hi": 8,
-      "p": 0.0324
+      "p": 0.0347
      },
      {
       "place": "9th-12th",
       "lo": 9,
       "hi": 12,
-      "p": 0.1935
+      "p": 0.1889
      },
      {
       "place": "13th-16th",
       "lo": 13,
       "hi": 16,
-      "p": 0.4486
+      "p": 0.4483
      },
      {
       "place": "17th-24th",
       "lo": 17,
       "hi": 24,
-      "p": 0.3101
+      "p": 0.3142
      }
     ]
    }
@@ -672,7 +666,10 @@
       "tbd": false
      },
      "w": null,
-     "s": null,
+     "s": [
+      1,
+      0
+     ],
      "bye": false,
      "rw": null,
      "reach": null,
@@ -721,7 +718,7 @@
      "s": null,
      "bye": false,
      "rw": null,
-     "reach": 0.683,
+     "reach": 0.686,
      "p": null
     },
     {
@@ -744,7 +741,7 @@
      "s": null,
      "bye": false,
      "rw": null,
-     "reach": 0.236,
+     "reach": 0.238,
      "p": null
     },
     {
@@ -767,7 +764,7 @@
      "s": null,
      "bye": false,
      "rw": null,
-     "reach": 0.047,
+     "reach": 0.05,
      "p": null
     },
     {
@@ -2501,7 +2498,7 @@
         "g": 1,
         "r": 4,
         "at": 1796263200000,
-        "st": "SCHEDULED",
+        "st": "READY",
         "bo": 3,
         "a": {
          "id": "52b90eea-0e55-42f7-a0d2-4567af691934",
@@ -2528,7 +2525,7 @@
         "g": 1,
         "r": 4,
         "at": 1796263200000,
-        "st": "SCHEDULED",
+        "st": "ONGOING",
         "bo": 3,
         "a": {
          "id": "b31275e7-1e6b-4376-8330-9471fe2421ed",
@@ -2543,7 +2540,10 @@
          "seed": 11
         },
         "w": null,
-        "s": null,
+        "s": [
+         0,
+         2
+        ],
         "p": 0.372,
         "url": "https://www.faceit.com/en/cs2/room/1-40757829-927c-4d12-b01d-071f205477f6",
         "bye": false,
@@ -2555,7 +2555,7 @@
         "g": 1,
         "r": 4,
         "at": 1796263200000,
-        "st": "SCHEDULED",
+        "st": "ONGOING",
         "bo": 3,
         "a": {
          "id": "ab8d6f20-2f29-4c68-a0c3-638b23d0f4e0",
@@ -2570,7 +2570,10 @@
          "seed": 6
         },
         "w": null,
-        "s": null,
+        "s": [
+         3,
+         0
+        ],
         "p": 0.844,
         "url": "https://www.faceit.com/en/cs2/room/1-70ee092b-94bb-44b8-9be3-05de2d2e6c5a",
         "bye": false,
@@ -2582,7 +2585,7 @@
         "g": 1,
         "r": 4,
         "at": 1796263200000,
-        "st": "SCHEDULED",
+        "st": "ONGOING",
         "bo": 3,
         "a": {
          "id": "b2c9c9a3-d44e-424c-be1b-908a137e9c29",
@@ -2597,7 +2600,10 @@
          "seed": 8
         },
         "w": null,
-        "s": null,
+        "s": [
+         3,
+         0
+        ],
         "p": 0.177,
         "url": "https://www.faceit.com/en/cs2/room/1-b57e2ba5-c394-4fa6-bbad-ab4330654593",
         "bye": false,
@@ -3613,7 +3619,7 @@
         "g": 2,
         "r": 3,
         "at": 1796263200000,
-        "st": "SCHEDULED",
+        "st": "ONGOING",
         "bo": 3,
         "a": {
          "id": "60547072-c36b-40c2-8f0c-2d6a093286ba",
@@ -3628,7 +3634,10 @@
          "seed": 28
         },
         "w": null,
-        "s": null,
+        "s": [
+         2,
+         0
+        ],
         "p": 0.51,
         "url": "https://www.faceit.com/en/cs2/room/1-aa47cbdb-c8fc-47c0-b7b5-59b279cf4c3b",
         "bye": false,
@@ -3640,7 +3649,7 @@
         "g": 2,
         "r": 3,
         "at": 1796263200000,
-        "st": "SCHEDULED",
+        "st": "ONGOING",
         "bo": 3,
         "a": {
          "id": "cb7d5cec-21a2-4d5e-afb5-4da9e856c66a",
@@ -3655,7 +3664,10 @@
          "seed": 38
         },
         "w": null,
-        "s": null,
+        "s": [
+         1,
+         0
+        ],
         "p": 0.472,
         "url": "https://www.faceit.com/en/cs2/room/1-c1fb56e1-b005-4899-bae7-00fed62d7962",
         "bye": false,
@@ -3667,7 +3679,7 @@
         "g": 2,
         "r": 3,
         "at": 1796261400000,
-        "st": "SCHEDULED",
+        "st": "READY",
         "bo": 3,
         "a": {
          "id": "53c741d7-6e56-45b1-8ed5-f5abf63b7eeb",
@@ -3681,8 +3693,11 @@
          "avatar": "https://distribution.faceit-cdn.net/images/a3e13dde-33b8-4947-8630-23fc9828ece8.jpg",
          "seed": 36
         },
-        "w": null,
-        "s": null,
+        "w": 1,
+        "s": [
+         13,
+         6
+        ],
         "p": 0.593,
         "url": "https://www.faceit.com/en/cs2/room/1-4da3c0e6-4be5-4646-87e9-f3c4ae78f9a6",
         "bye": false,
@@ -3694,7 +3709,7 @@
         "g": 2,
         "r": 3,
         "at": 1796261400000,
-        "st": "SCHEDULED",
+        "st": "ONGOING",
         "bo": 3,
         "a": {
          "id": "e7f802f2-96fa-4389-8287-affd27a43ce1",
@@ -3709,7 +3724,10 @@
          "seed": 22
         },
         "w": null,
-        "s": null,
+        "s": [
+         6,
+         12
+        ],
         "p": 0.359,
         "url": "https://www.faceit.com/en/cs2/room/1-aa31ba67-8ac8-4bd4-98e6-df6c077c8447",
         "bye": false,
@@ -3721,7 +3739,7 @@
         "g": 2,
         "r": 3,
         "at": 1796263200000,
-        "st": "SCHEDULED",
+        "st": "READY",
         "bo": 3,
         "a": {
          "id": "803850b4-dfc0-469a-92bf-cdcd90f31200",
@@ -3748,7 +3766,7 @@
         "g": 2,
         "r": 3,
         "at": 1796263200000,
-        "st": "SCHEDULED",
+        "st": "ONGOING",
         "bo": 3,
         "a": {
          "id": "2f4c3c42-841e-4fbd-ab67-f3ff6180cf7a",
@@ -3763,7 +3781,10 @@
          "seed": 40
         },
         "w": null,
-        "s": null,
+        "s": [
+         2,
+         0
+        ],
         "p": 0.685,
         "url": "https://www.faceit.com/en/cs2/room/1-7ab74805-e43c-41fe-8b45-3a4ec91e5d52",
         "bye": false,
@@ -3775,7 +3796,7 @@
         "g": 2,
         "r": 3,
         "at": 1796263200000,
-        "st": "SCHEDULED",
+        "st": "READY",
         "bo": 3,
         "a": {
          "id": "4f76684c-c780-4028-9946-60d1282a15db",
@@ -3802,7 +3823,7 @@
         "g": 2,
         "r": 3,
         "at": 1796263200000,
-        "st": "SCHEDULED",
+        "st": "ONGOING",
         "bo": 3,
         "a": {
          "id": "a0e42f29-d916-4b91-91d8-9b73bfdccec1",
@@ -3817,7 +3838,10 @@
          "seed": 43
         },
         "w": null,
-        "s": null,
+        "s": [
+         2,
+         0
+        ],
         "p": 0.606,
         "url": "https://www.faceit.com/en/cs2/room/1-f91d53c1-77de-4ac4-8b81-748c2f485a32",
         "bye": false,
@@ -3890,9 +3914,10 @@
         "st": "TBD",
         "bo": 3,
         "a": {
-         "id": null,
-         "name": "winner of LB35",
-         "tbd": true
+         "id": "53c741d7-6e56-45b1-8ed5-f5abf63b7eeb",
+         "name": "Spin da block",
+         "avatar": "https://distribution.faceit-cdn.net/images/aaf1c1fc-5d0d-43f7-a023-ca5e9f552c82.jpg",
+         "seed": 16
         },
         "b": {
          "id": "f742f888-082b-4bc6-9f52-0ab43c90af60",
@@ -4586,11 +4611,11 @@
    },
    {
     "range": "17-32",
-    "p": 69.9
+    "p": 70.1
    },
    {
     "range": "33-48",
-    "p": 30.1
+    "p": 29.9
    },
    {
     "range": "49+",
@@ -5094,11 +5119,11 @@
     },
     {
      "key": "Beasty_ · Chawk · LAURSEN_111 · mf_ · Saintz",
-     "maps": 8,
-     "w": 3,
+     "maps": 7,
+     "w": 2,
      "l": 5,
-     "rd": -9,
-     "winRate": 38
+     "rd": -12,
+     "winRate": 29
     },
     {
      "key": "Chawk · LAURSEN_111 · mf_ · mIKEY-_- · Saintz",
@@ -5136,11 +5161,11 @@
     },
     {
      "key": "Chawk + Saintz",
-     "maps": 36,
-     "w": 20,
+     "maps": 35,
+     "w": 19,
      "l": 16,
-     "rd": 0,
-     "winRate": 56
+     "rd": -3,
+     "winRate": 54
     },
     {
      "key": "LAURSEN_111 + rezzah",
@@ -5160,35 +5185,35 @@
     },
     {
      "key": "Chawk + LAURSEN_111",
-     "maps": 37,
-     "w": 19,
+     "maps": 36,
+     "w": 18,
      "l": 18,
-     "rd": -13,
-     "winRate": 51
+     "rd": -16,
+     "winRate": 50
     },
     {
      "key": "Chawk + mf_",
-     "maps": 37,
-     "w": 19,
+     "maps": 36,
+     "w": 18,
      "l": 18,
-     "rd": -14,
-     "winRate": 51
+     "rd": -17,
+     "winRate": 50
     },
     {
      "key": "LAURSEN_111 + Saintz",
-     "maps": 37,
-     "w": 19,
+     "maps": 36,
+     "w": 18,
      "l": 18,
-     "rd": -19,
-     "winRate": 51
+     "rd": -22,
+     "winRate": 50
     },
     {
      "key": "mf_ + Saintz",
-     "maps": 37,
-     "w": 19,
+     "maps": 36,
+     "w": 18,
      "l": 18,
-     "rd": -20,
-     "winRate": 51
+     "rd": -23,
+     "winRate": 50
     },
     {
      "key": "Chawk + mIKEY-_-",
@@ -5200,18 +5225,18 @@
     },
     {
      "key": "LAURSEN_111 + mf_",
-     "maps": 38,
-     "w": 18,
+     "maps": 37,
+     "w": 17,
      "l": 20,
-     "rd": -33,
-     "winRate": 47
+     "rd": -36,
+     "winRate": 46
     },
     {
-     "key": "Beasty_ + Chawk",
+     "key": "LAURSEN_111 + mIKEY-_-",
      "maps": 8,
      "w": 3,
      "l": 5,
-     "rd": -9,
+     "rd": -19,
      "winRate": 38
     }
    ]
@@ -6559,11 +6584,11 @@
   ],
   "7af78b42-aeb3-40a5-988c-a843da6cdcde": [
    "us",
-   "4 of 5 US"
+   "5 of 5 US"
   ],
   "46ff9364-d907-46b8-a5e7-4945ec65b966": [
-   "us",
-   "3 of 5 US"
+   "r-na",
+   "4 of 5 North American"
   ]
  },
  "allTime": {
@@ -7787,8 +7812,8 @@
  },
  "members": [
   {
-   "id": "c8af7461-08b2-4971-8e29-e0114c58b883",
-   "nick": "deadacate"
+   "id": "cf6b683b-27ef-4bec-a4af-502873510e39",
+   "nick": "-TMoney-"
   },
   {
    "id": "f372ac6c-12d7-48db-8e26-5d0d18c7238e",
@@ -7799,36 +7824,36 @@
    "nick": "mIKEY-_-"
   },
   {
-   "id": "19b047a3-c8d3-442c-ac18-fc8ac344e1a7",
-   "nick": "rezzah"
-  },
-  {
-   "id": "45309b43-02c6-4a57-b47e-6a640f9d91bc",
-   "nick": "Chawk"
+   "id": "d9273e0f-f240-4003-9a59-14fd7cc02a28",
+   "nick": "Beasty_"
   },
   {
    "id": "58dd3079-9cfe-486f-8476-a59c62810bf3",
    "nick": "Saintz"
   },
   {
-   "id": "e8e00077-0461-4b0f-ad50-e9f546e6093f",
-   "nick": "LAURSEN_111"
-  },
-  {
-   "id": "d9273e0f-f240-4003-9a59-14fd7cc02a28",
-   "nick": "Beasty_"
-  },
-  {
-   "id": "cf6b683b-27ef-4bec-a4af-502873510e39",
-   "nick": "-TMoney-"
+   "id": "36c66368-3622-4f17-99c7-f674de0ff89b",
+   "nick": "-BMoney-"
   },
   {
    "id": "37d02ade-699d-4a92-9c09-896bd3e37964",
    "nick": "mf_"
   },
   {
-   "id": "36c66368-3622-4f17-99c7-f674de0ff89b",
-   "nick": "-BMoney-"
+   "id": "e8e00077-0461-4b0f-ad50-e9f546e6093f",
+   "nick": "LAURSEN_111"
+  },
+  {
+   "id": "45309b43-02c6-4a57-b47e-6a640f9d91bc",
+   "nick": "Chawk"
+  },
+  {
+   "id": "c8af7461-08b2-4971-8e29-e0114c58b883",
+   "nick": "deadacate"
+  },
+  {
+   "id": "19b047a3-c8d3-442c-ac18-fc8ac344e1a7",
+   "nick": "rezzah"
   }
  ],
  "memberLog": [
@@ -15282,13 +15307,13 @@
     "rd": 114,
     "maps": 16,
     "ark": 1.33,
-    "elo": 3057,
+    "elo": 3085,
     "rdpm": 7.125,
     "talent": {
-     "exact": 4.8,
+     "exact": 4.82,
      "stars": 5
     },
-    "power": 3.16,
+    "power": 3.23,
     "powerRank": 1
    },
    {
@@ -15304,13 +15329,13 @@
     "rd": 85,
     "maps": 17,
     "ark": 1.2,
-    "elo": 2896,
+    "elo": 2910,
     "rdpm": 5,
     "talent": {
-     "exact": 4.18,
+     "exact": 4.19,
      "stars": 4
     },
-    "power": 2.24,
+    "power": 2.26,
     "powerRank": 2
    },
    {
@@ -15326,13 +15351,13 @@
     "rd": 32,
     "maps": 20,
     "ark": 1.08,
-    "elo": 2933,
+    "elo": 2913,
     "rdpm": 1.6,
     "talent": {
-     "exact": 3.77,
+     "exact": 3.75,
      "stars": 4
     },
-    "power": 1.73,
+    "power": 1.66,
     "powerRank": 4
    },
    {
@@ -15348,14 +15373,14 @@
     "rd": 41,
     "maps": 18,
     "ark": 1.11,
-    "elo": 2272,
+    "elo": 2258,
     "rdpm": 2.2777777777777777,
     "talent": {
-     "exact": 3.31,
+     "exact": 3.3,
      "stars": 3.5
     },
-    "power": 0.12,
-    "powerRank": 34
+    "power": 0.08,
+    "powerRank": 33
    },
    {
     "id": "f742f888-082b-4bc6-9f52-0ab43c90af60",
@@ -15370,14 +15395,14 @@
     "rd": 38,
     "maps": 20,
     "ark": 1.07,
-    "elo": 2435,
+    "elo": 2421,
     "rdpm": 1.9,
     "talent": {
-     "exact": 3.3,
+     "exact": 3.29,
      "stars": 3.5
     },
-    "power": 0.42,
-    "powerRank": 23
+    "power": 0.38,
+    "powerRank": 24
    },
    {
     "id": "acbf7d49-3ec0-4c99-86b4-8c8d6f4d47bc",
@@ -15398,8 +15423,8 @@
      "exact": 3.5,
      "stars": 3.5
     },
-    "power": 1.07,
-    "powerRank": 13
+    "power": 1.06,
+    "powerRank": 12
    },
    {
     "id": "b31275e7-1e6b-4376-8330-9471fe2421ed",
@@ -15414,14 +15439,14 @@
     "rd": 23,
     "maps": 18,
     "ark": 1.06,
-    "elo": 2761,
+    "elo": 2763,
     "rdpm": 1.2777777777777777,
     "talent": {
      "exact": 3.54,
      "stars": 3.5
     },
     "power": 1.19,
-    "powerRank": 9
+    "powerRank": 10
    },
    {
     "id": "98769025-a80f-48e4-b785-b99c8a20851d",
@@ -15442,7 +15467,7 @@
      "exact": 3.92,
      "stars": 4
     },
-    "power": 1.5,
+    "power": 1.49,
     "powerRank": 5
    },
    {
@@ -15458,13 +15483,13 @@
     "rd": 61,
     "maps": 17,
     "ark": 1.14,
-    "elo": 2653,
+    "elo": 2668,
     "rdpm": 3.588235294117647,
     "talent": {
-     "exact": 3.75,
-     "stars": 3.5
+     "exact": 3.76,
+     "stars": 4
     },
-    "power": 1.32,
+    "power": 1.35,
     "powerRank": 7
    },
    {
@@ -15487,7 +15512,7 @@
      "stars": 3.5
     },
     "power": 0.26,
-    "powerRank": 27
+    "powerRank": 29
    },
    {
     "id": "d34be1b4-bbd1-4076-9e5e-fadcdbc70f51",
@@ -15508,7 +15533,7 @@
      "exact": 3.85,
      "stars": 4
     },
-    "power": 1.86,
+    "power": 1.85,
     "powerRank": 3
    },
    {
@@ -15524,10 +15549,10 @@
     "rd": 36,
     "maps": 19,
     "ark": 1.09,
-    "elo": 2777,
+    "elo": 2783,
     "rdpm": 1.894736842105263,
     "talent": {
-     "exact": 3.67,
+     "exact": 3.68,
      "stars": 3.5
     },
     "power": 1.37,
@@ -15553,7 +15578,7 @@
      "stars": 3.5
     },
     "power": 1.22,
-    "powerRank": 8
+    "powerRank": 9
    },
    {
     "id": "df523561-29d9-40a1-9c3c-6cee69d726a2",
@@ -15568,14 +15593,14 @@
     "rd": 30,
     "maps": 17,
     "ark": 1.1,
-    "elo": 2701,
+    "elo": 2732,
     "rdpm": 1.7647058823529411,
     "talent": {
-     "exact": 3.64,
+     "exact": 3.66,
      "stars": 3.5
     },
-    "power": 1.17,
-    "powerRank": 10
+    "power": 1.25,
+    "powerRank": 8
    },
    {
     "id": "b1afb56d-f8b7-4b0d-a940-d2280659d841",
@@ -15597,7 +15622,7 @@
      "stars": 3.5
     },
     "power": 0.75,
-    "powerRank": 17
+    "powerRank": 16
    },
    {
     "id": "53c741d7-6e56-45b1-8ed5-f5abf63b7eeb",
@@ -15619,7 +15644,7 @@
      "stars": 3
     },
     "power": -0.1,
-    "powerRank": 41
+    "powerRank": 42
    },
    {
     "id": "9111bfce-0ba9-4083-af99-995a52da4b11",
@@ -15634,14 +15659,14 @@
     "rd": 17,
     "maps": 19,
     "ark": 1.05,
-    "elo": 2305,
+    "elo": 2313,
     "rdpm": 0.8947368421052632,
     "talent": {
-     "exact": 3.11,
+     "exact": 3.12,
      "stars": 3
     },
-    "power": -0.07,
-    "powerRank": 40
+    "power": -0.05,
+    "powerRank": 41
    },
    {
     "id": "e7f802f2-96fa-4389-8287-affd27a43ce1",
@@ -15678,14 +15703,14 @@
     "rd": 5,
     "maps": 19,
     "ark": 1.01,
-    "elo": 2351,
+    "elo": 2379,
     "rdpm": 0.2631578947368421,
     "talent": {
-     "exact": 3,
+     "exact": 3.02,
      "stars": 3
     },
-    "power": -0.1,
-    "powerRank": 42
+    "power": -0.03,
+    "powerRank": 40
    },
    {
     "id": "f03c771e-d05c-4187-98b6-daa84948cb9e",
@@ -15700,14 +15725,14 @@
     "rd": 4,
     "maps": 19,
     "ark": 1,
-    "elo": 2582,
+    "elo": 2593,
     "rdpm": 0.21052631578947367,
     "talent": {
-     "exact": 3.16,
+     "exact": 3.17,
      "stars": 3
     },
-    "power": 0.47,
-    "powerRank": 22
+    "power": 0.5,
+    "powerRank": 19
    },
    {
     "id": "a0e42f29-d916-4b91-91d8-9b73bfdccec1",
@@ -15722,13 +15747,13 @@
     "rd": 52,
     "maps": 18,
     "ark": 1.14,
-    "elo": 2610,
+    "elo": 2605,
     "rdpm": 2.888888888888889,
     "talent": {
      "exact": 3.71,
      "stars": 3.5
     },
-    "power": 1.14,
+    "power": 1.12,
     "powerRank": 11
    },
    {
@@ -15744,14 +15769,14 @@
     "rd": 36,
     "maps": 20,
     "ark": 1.09,
-    "elo": 2693,
+    "elo": 2655,
     "rdpm": 1.8,
     "talent": {
-     "exact": 3.6,
+     "exact": 3.57,
      "stars": 3.5
     },
-    "power": 1.14,
-    "powerRank": 12
+    "power": 1.03,
+    "powerRank": 14
    },
    {
     "id": "2f4c3c42-841e-4fbd-ab67-f3ff6180cf7a",
@@ -15766,14 +15791,14 @@
     "rd": 29,
     "maps": 21,
     "ark": 1.09,
-    "elo": 2372,
+    "elo": 2378,
     "rdpm": 1.380952380952381,
     "talent": {
      "exact": 3.33,
      "stars": 3.5
     },
-    "power": 0.26,
-    "powerRank": 28
+    "power": 0.27,
+    "powerRank": 26
    },
    {
     "id": "a3a66da0-7b75-4b14-a9ca-d66063a529e4",
@@ -15788,14 +15813,14 @@
     "rd": 23,
     "maps": 22,
     "ark": 1.06,
-    "elo": 2514,
+    "elo": 2506,
     "rdpm": 1.0454545454545454,
     "talent": {
      "exact": 3.33,
      "stars": 3.5
     },
-    "power": 0.52,
-    "powerRank": 19
+    "power": 0.5,
+    "powerRank": 20
    },
    {
     "id": "042d11d1-1739-481b-8e53-6de20a2209ea",
@@ -15810,14 +15835,14 @@
     "rd": 21,
     "maps": 22,
     "ark": 1.07,
-    "elo": 2468,
+    "elo": 2462,
     "rdpm": 0.9545454545454546,
     "talent": {
      "exact": 3.33,
      "stars": 3.5
     },
-    "power": 0.42,
-    "powerRank": 24
+    "power": 0.4,
+    "powerRank": 23
    },
    {
     "id": "a6e9c61b-de50-47d4-9fc8-3f03a13c4d4a",
@@ -15838,7 +15863,7 @@
      "exact": 3.2,
      "stars": 3
     },
-    "power": 0.55,
+    "power": 0.54,
     "powerRank": 18
    },
    {
@@ -15854,13 +15879,13 @@
     "rd": 11,
     "maps": 19,
     "ark": 1.03,
-    "elo": 2671,
+    "elo": 2664,
     "rdpm": 0.5789473684210527,
     "talent": {
-     "exact": 3.35,
+     "exact": 3.34,
      "stars": 3.5
     },
-    "power": 0.82,
+    "power": 0.79,
     "powerRank": 15
    },
    {
@@ -15876,14 +15901,14 @@
     "rd": 4,
     "maps": 22,
     "ark": 1,
-    "elo": 2323,
+    "elo": 2341,
     "rdpm": 0.18181818181818182,
     "talent": {
-     "exact": 2.93,
+     "exact": 2.95,
      "stars": 3
     },
-    "power": -0.21,
-    "powerRank": 47
+    "power": -0.16,
+    "powerRank": 45
    },
    {
     "id": "2f6638de-f81f-4259-af98-71a35e5a7134",
@@ -15898,14 +15923,14 @@
     "rd": 2,
     "maps": 19,
     "ark": 1.03,
-    "elo": 2479,
+    "elo": 2483,
     "rdpm": 0.10526315789473684,
     "talent": {
-     "exact": 3.18,
+     "exact": 3.19,
      "stars": 3
     },
     "power": 0.27,
-    "powerRank": 26
+    "powerRank": 27
    },
    {
     "id": "db3166cd-b56e-4b43-abee-5b3c5829d8fa",
@@ -15926,7 +15951,7 @@
      "exact": 3.11,
      "stars": 3
     },
-    "power": 0.13,
+    "power": 0.12,
     "powerRank": 32
    },
    {
@@ -15949,7 +15974,7 @@
      "stars": 3
     },
     "power": 0.48,
-    "powerRank": 21
+    "powerRank": 22
    },
    {
     "id": "8ab8e348-085d-473b-9084-a67a0d26281a",
@@ -15964,14 +15989,14 @@
     "rd": -4,
     "maps": 17,
     "ark": 1.02,
-    "elo": 2434,
+    "elo": 2423,
     "rdpm": -0.23529411764705882,
     "talent": {
      "exact": 3.1,
      "stars": 3
     },
-    "power": 0.09,
-    "powerRank": 35
+    "power": 0.06,
+    "powerRank": 36
    },
    {
     "id": "e4849ec9-4118-4201-949f-80dc0241a809",
@@ -15992,7 +16017,7 @@
      "exact": 3.05,
      "stars": 3
     },
-    "power": 0.18,
+    "power": 0.17,
     "powerRank": 31
    },
    {
@@ -16008,14 +16033,14 @@
     "rd": -10,
     "maps": 18,
     "ark": 0.99,
-    "elo": 2330,
+    "elo": 2358,
     "rdpm": -0.5555555555555556,
     "talent": {
-     "exact": 2.9,
+     "exact": 2.93,
      "stars": 3
     },
-    "power": -0.29,
-    "powerRank": 51
+    "power": -0.22,
+    "powerRank": 48
    },
    {
     "id": "1f0a7bde-e099-431f-90cf-58e5f15fb3c0",
@@ -16036,8 +16061,8 @@
      "exact": 3.29,
      "stars": 3.5
     },
-    "power": 1.07,
-    "powerRank": 14
+    "power": 1.06,
+    "powerRank": 13
    },
    {
     "id": "65eb1c03-6d39-47ed-b0aa-9e31db6b55dd",
@@ -16052,14 +16077,14 @@
     "rd": -17,
     "maps": 22,
     "ark": 0.97,
-    "elo": 2191,
+    "elo": 2194,
     "rdpm": -0.7727272727272727,
     "talent": {
      "exact": 2.7,
      "stars": 2.5
     },
     "power": -0.72,
-    "powerRank": 67
+    "powerRank": 66
    },
    {
     "id": "a1452aba-1b6b-4c9c-95d5-6b91a61ba9ce",
@@ -16074,13 +16099,13 @@
     "rd": -31,
     "maps": 17,
     "ark": 0.95,
-    "elo": 2217,
+    "elo": 2212,
     "rdpm": -1.8235294117647058,
     "talent": {
      "exact": 2.65,
      "stars": 2.5
     },
-    "power": -0.8,
+    "power": -0.81,
     "powerRank": 70
    },
    {
@@ -16102,8 +16127,8 @@
      "exact": 3.23,
      "stars": 3
     },
-    "power": 0.5,
-    "powerRank": 20
+    "power": 0.49,
+    "powerRank": 21
    },
    {
     "id": "f140bc76-589c-4d5e-839a-eca960ddd1ab",
@@ -16146,8 +16171,8 @@
      "exact": 3.11,
      "stars": 3
     },
-    "power": 0.21,
-    "powerRank": 29
+    "power": 0.2,
+    "powerRank": 30
    },
    {
     "id": "cb7d5cec-21a2-4d5e-afb5-4da9e856c66a",
@@ -16162,14 +16187,14 @@
     "rd": -2,
     "maps": 17,
     "ark": 0.99,
-    "elo": 2368,
+    "elo": 2386,
     "rdpm": -0.11764705882352941,
     "talent": {
-     "exact": 2.93,
+     "exact": 2.95,
      "stars": 3
     },
-    "power": -0.14,
-    "powerRank": 44
+    "power": -0.1,
+    "powerRank": 43
    },
    {
     "id": "138acd1d-5456-4cbc-aac2-777f978aa339",
@@ -16190,8 +16215,8 @@
      "exact": 3.01,
      "stars": 3
     },
-    "power": -0.19,
-    "powerRank": 46
+    "power": -0.2,
+    "powerRank": 47
    },
    {
     "id": "c3bba60a-4858-4671-b3e7-311edb55392a",
@@ -16213,7 +16238,7 @@
      "stars": 3
     },
     "power": -0.18,
-    "powerRank": 45
+    "powerRank": 46
    },
    {
     "id": "26eda39b-ea7d-4f73-b74b-2b2bca0f8f5c",
@@ -16235,7 +16260,7 @@
      "stars": 3
     },
     "power": -0.1,
-    "powerRank": 43
+    "powerRank": 44
    },
    {
     "id": "7a115769-857a-4572-88b0-1895528c3a8d",
@@ -16250,14 +16275,14 @@
     "rd": -24,
     "maps": 19,
     "ark": 0.95,
-    "elo": 2296,
+    "elo": 2327,
     "rdpm": -1.263157894736842,
     "talent": {
-     "exact": 2.72,
+     "exact": 2.74,
      "stars": 2.5
     },
-    "power": -0.54,
-    "powerRank": 57
+    "power": -0.46,
+    "powerRank": 55
    },
    {
     "id": "3b27e602-7156-4c08-b4c0-df6cc9735b5c",
@@ -16279,7 +16304,7 @@
      "stars": 2.5
     },
     "power": -0.61,
-    "powerRank": 60
+    "powerRank": 59
    },
    {
     "id": "6f3ff135-f5a2-46ea-a587-2cea0b10f048",
@@ -16300,7 +16325,7 @@
      "exact": 2.47,
      "stars": 2.5
     },
-    "power": -1.27,
+    "power": -1.26,
     "powerRank": 79
    },
    {
@@ -16323,7 +16348,7 @@
      "stars": 2.5
     },
     "power": -1.03,
-    "powerRank": 76
+    "powerRank": 77
    },
    {
     "id": "c868d82d-a752-4e27-9a2b-5d5ef132409f",
@@ -16338,14 +16363,14 @@
     "rd": 8,
     "maps": 13,
     "ark": 1.05,
-    "elo": 2635,
+    "elo": 2629,
     "rdpm": 0.6153846153846154,
     "talent": {
-     "exact": 3.38,
+     "exact": 3.37,
      "stars": 3.5
     },
-    "power": 0.76,
-    "powerRank": 16
+    "power": 0.74,
+    "powerRank": 17
    },
    {
     "id": "cc118538-a576-4adb-9db2-5c99b062b930",
@@ -16360,14 +16385,14 @@
     "rd": 1,
     "maps": 14,
     "ark": 1.05,
-    "elo": 2264,
+    "elo": 2236,
     "rdpm": 0.07142857142857142,
     "talent": {
-     "exact": 3.06,
+     "exact": 3.04,
      "stars": 3
     },
-    "power": -0.26,
-    "powerRank": 50
+    "power": -0.34,
+    "powerRank": 53
    },
    {
     "id": "0cb87283-41bb-4462-83c8-3c66716e73f4",
@@ -16382,14 +16407,14 @@
     "rd": 1,
     "maps": 14,
     "ark": 1.01,
-    "elo": 2477,
+    "elo": 2503,
     "rdpm": 0.07142857142857142,
     "talent": {
-     "exact": 3.1,
+     "exact": 3.12,
      "stars": 3
     },
-    "power": 0.21,
-    "powerRank": 30
+    "power": 0.27,
+    "powerRank": 28
    },
    {
     "id": "2599109f-e53d-40d1-be57-3f697bc3beea",
@@ -16411,7 +16436,7 @@
      "stars": 3
     },
     "power": -0.61,
-    "powerRank": 61
+    "powerRank": 60
    },
    {
     "id": "ceef1105-ea59-4c8a-ae46-2be06dcd331e",
@@ -16433,7 +16458,7 @@
      "stars": 3
     },
     "power": -0.3,
-    "powerRank": 52
+    "powerRank": 51
    },
    {
     "id": "82cd82a5-e798-4a48-9f5b-513e2ca89cb6",
@@ -16448,14 +16473,14 @@
     "rd": -6,
     "maps": 13,
     "ark": 1,
-    "elo": 2476,
+    "elo": 2454,
     "rdpm": -0.46153846153846156,
     "talent": {
-     "exact": 3.07,
+     "exact": 3.05,
      "stars": 3
     },
-    "power": 0.13,
-    "powerRank": 33
+    "power": 0.07,
+    "powerRank": 35
    },
    {
     "id": "a02a7421-b0b5-45ff-af40-95179b7b11b8",
@@ -16470,14 +16495,14 @@
     "rd": -9,
     "maps": 13,
     "ark": 0.97,
-    "elo": 2260,
+    "elo": 2236,
     "rdpm": -0.6923076923076923,
     "talent": {
-     "exact": 2.77,
+     "exact": 2.75,
      "stars": 3
     },
-    "power": -0.53,
-    "powerRank": 56
+    "power": -0.59,
+    "powerRank": 58
    },
    {
     "id": "0453dfda-6307-4988-9034-b49c3f2a072d",
@@ -16492,13 +16517,13 @@
     "rd": -10,
     "maps": 14,
     "ark": 0.98,
-    "elo": 1941,
+    "elo": 1952,
     "rdpm": -0.7142857142857143,
     "talent": {
-     "exact": 2.53,
+     "exact": 2.54,
      "stars": 2.5
     },
-    "power": -1.35,
+    "power": -1.31,
     "powerRank": 81
    },
    {
@@ -16514,14 +16539,14 @@
     "rd": -12,
     "maps": 13,
     "ark": 0.95,
-    "elo": 2518,
+    "elo": 2517,
     "rdpm": -0.9230769230769231,
     "talent": {
      "exact": 2.92,
      "stars": 3
     },
     "power": 0.08,
-    "powerRank": 36
+    "powerRank": 34
    },
    {
     "id": "f38e0f8f-d145-4b3a-bd8c-995ccb156dda",
@@ -16558,14 +16583,14 @@
     "rd": -16,
     "maps": 13,
     "ark": 0.98,
-    "elo": 2250,
+    "elo": 2222,
     "rdpm": -1.2307692307692308,
     "talent": {
-     "exact": 2.8,
+     "exact": 2.78,
      "stars": 3
     },
-    "power": -0.58,
-    "powerRank": 59
+    "power": -0.66,
+    "powerRank": 64
    },
    {
     "id": "ba69cceb-821b-4177-bfb8-22d4a70d3dd7",
@@ -16587,7 +16612,7 @@
      "stars": 2.5
     },
     "power": -0.61,
-    "powerRank": 62
+    "powerRank": 61
    },
    {
     "id": "53de7e05-fe37-48ff-a34d-ce456c4d100f",
@@ -16608,8 +16633,8 @@
      "exact": 2.81,
      "stars": 3
     },
-    "power": -0.25,
-    "powerRank": 48
+    "power": -0.26,
+    "powerRank": 49
    },
    {
     "id": "fb715310-91a3-43e1-9465-1886a74431fc",
@@ -16624,14 +16649,14 @@
     "rd": -23,
     "maps": 13,
     "ark": 0.9,
-    "elo": 2197,
+    "elo": 2201,
     "rdpm": -1.7692307692307692,
     "talent": {
      "exact": 2.47,
      "stars": 2.5
     },
-    "power": -0.95,
-    "powerRank": 75
+    "power": -0.94,
+    "powerRank": 74
    },
    {
     "id": "7493e3ff-5c56-46dc-b069-5fef3afd2ede",
@@ -16646,14 +16671,14 @@
     "rd": -31,
     "maps": 13,
     "ark": 0.9,
-    "elo": 2310,
+    "elo": 2278,
     "rdpm": -2.3846153846153846,
     "talent": {
-     "exact": 2.57,
+     "exact": 2.54,
      "stars": 2.5
     },
-    "power": -0.72,
-    "powerRank": 68
+    "power": -0.8,
+    "powerRank": 69
    },
    {
     "id": "f268949f-4a52-40f9-87e3-1a449c145339",
@@ -16719,7 +16744,7 @@
      "stars": 3
     },
     "power": -0.61,
-    "powerRank": 63
+    "powerRank": 62
    },
    {
     "id": "c360d595-486b-4764-b9ca-b7174b3978fb",
@@ -16734,14 +16759,14 @@
     "rd": -22,
     "maps": 14,
     "ark": 0.98,
-    "elo": 2388,
+    "elo": 2383,
     "rdpm": -1.5714285714285714,
     "talent": {
-     "exact": 2.92,
+     "exact": 2.91,
      "stars": 3
     },
-    "power": -0.25,
-    "powerRank": 49
+    "power": -0.27,
+    "powerRank": 50
    },
    {
     "id": "3f9f07d7-5d9e-412a-8695-e693a8f5b563",
@@ -16763,7 +16788,7 @@
      "stars": 3
     },
     "power": -0.46,
-    "powerRank": 55
+    "powerRank": 56
    },
    {
     "id": "77d92ca1-4665-4683-bdf9-86b084bf3387",
@@ -16800,14 +16825,14 @@
     "rd": -24,
     "maps": 11,
     "ark": 0.94,
-    "elo": 2272,
+    "elo": 2266,
     "rdpm": -2.1818181818181817,
     "talent": {
      "exact": 2.68,
      "stars": 2.5
     },
-    "power": -0.7,
-    "powerRank": 66
+    "power": -0.72,
+    "powerRank": 67
    },
    {
     "id": "7debc060-bf0d-424f-a6df-f8d16fe01a46",
@@ -16822,14 +16847,14 @@
     "rd": -26,
     "maps": 14,
     "ark": 0.93,
-    "elo": 2324,
+    "elo": 2332,
     "rdpm": -1.8571428571428572,
     "talent": {
-     "exact": 2.68,
+     "exact": 2.69,
      "stars": 2.5
     },
-    "power": -0.56,
-    "powerRank": 58
+    "power": -0.54,
+    "powerRank": 57
    },
    {
     "id": "c83dfac4-553c-422b-b51e-a026422b357b",
@@ -16844,7 +16869,7 @@
     "rd": -33,
     "maps": 13,
     "ark": 0.92,
-    "elo": 2224,
+    "elo": 2225,
     "rdpm": -2.5384615384615383,
     "talent": {
      "exact": 2.56,
@@ -16866,13 +16891,13 @@
     "rd": -61,
     "maps": 11,
     "ark": 0.79,
-    "elo": 1908,
+    "elo": 1884,
     "rdpm": -5.545454545454546,
     "talent": {
-     "exact": 1.86,
+     "exact": 1.84,
      "stars": 2
     },
-    "power": -2.31,
+    "power": -2.36,
     "powerRank": 83
    },
    {
@@ -16895,7 +16920,7 @@
      "stars": 2.5
     },
     "power": -0.94,
-    "powerRank": 74
+    "powerRank": 75
    },
    {
     "id": "ae4200ce-13f1-4114-8e5f-905b5347bf1a",
@@ -16910,13 +16935,13 @@
     "rd": -29,
     "maps": 11,
     "ark": 0.88,
-    "elo": 2099,
+    "elo": 2116,
     "rdpm": -2.6363636363636362,
     "talent": {
-     "exact": 2.33,
+     "exact": 2.35,
      "stars": 2.5
     },
-    "power": -1.33,
+    "power": -1.28,
     "powerRank": 80
    },
    {
@@ -16954,14 +16979,14 @@
     "rd": -34,
     "maps": 13,
     "ark": 0.87,
-    "elo": 2358,
+    "elo": 2373,
     "rdpm": -2.6153846153846154,
     "talent": {
-     "exact": 2.5,
+     "exact": 2.51,
      "stars": 2.5
     },
-    "power": -0.68,
-    "powerRank": 65
+    "power": -0.64,
+    "powerRank": 63
    },
    {
     "id": "04a82bb3-10ac-48ad-8de4-66071261b9d6",
@@ -16983,7 +17008,7 @@
      "stars": 2.5
     },
     "power": -0.66,
-    "powerRank": 64
+    "powerRank": 65
    },
    {
     "id": "0b7fdfe9-2c65-4757-b212-a299793a1008",
@@ -17005,7 +17030,7 @@
      "stars": 2.5
     },
     "power": -1.08,
-    "powerRank": 77
+    "powerRank": 78
    },
    {
     "id": "ee8d4038-89ed-4996-af95-2e570d44b4a6",
@@ -17042,14 +17067,14 @@
     "rd": -44,
     "maps": 10,
     "ark": 0.85,
-    "elo": 2279,
+    "elo": 2325,
     "rdpm": -4.4,
     "talent": {
-     "exact": 2.4,
+     "exact": 2.44,
      "stars": 2.5
     },
-    "power": -1.08,
-    "powerRank": 78
+    "power": -0.96,
+    "powerRank": 76
    },
    {
     "id": "7af78b42-aeb3-40a5-988c-a843da6cdcde",
@@ -17071,7 +17096,7 @@
      "stars": 3
     },
     "power": -0.31,
-    "powerRank": 53
+    "powerRank": 52
    },
    {
     "id": "46ff9364-d907-46b8-a5e7-4945ec65b966",
@@ -17093,7 +17118,7 @@
      "stars": 3
     },
     "power": -0.76,
-    "powerRank": 69
+    "powerRank": 68
    }
   ],
   "players": [
@@ -22494,7 +22519,7 @@
     "rank": 59,
     "tied": false,
     "rec": "6-8",
-    "prank": 59
+    "prank": 64
    },
    "rank": 26,
    "best_of": 1,
@@ -23074,7 +23099,7 @@
     "rank": 60,
     "tied": false,
     "rec": "6-8",
-    "prank": 62
+    "prank": 61
    },
    "rank": 26,
    "best_of": 1,
@@ -24814,7 +24839,7 @@
     "rank": 25,
     "tied": false,
     "rec": "8-6",
-    "prank": 24
+    "prank": 23
    },
    "rank": 26,
    "best_of": 1,
@@ -26558,7 +26583,7 @@
     "rank": 41,
     "tied": false,
     "rec": "7-7",
-    "prank": 44
+    "prank": 43
    },
    "rank": 26,
    "best_of": 1,
@@ -27138,7 +27163,7 @@
     "rank": 15,
     "tied": false,
     "rec": "9-5",
-    "prank": 17
+    "prank": 16
    },
    "rank": 26,
    "best_of": 1,
@@ -27718,7 +27743,7 @@
     "rank": 77,
     "tied": false,
     "rec": "4-10",
-    "prank": 65
+    "prank": 63
    },
    "rank": 26,
    "best_of": 1,
@@ -27745,7 +27770,7 @@
     "rank": 61,
     "tied": false,
     "rec": "6-8",
-    "prank": 48
+    "prank": 49
    },
    "rank": 26,
    "best_of": 1,
@@ -28932,7 +28957,7 @@
     "rank": 44,
     "tied": false,
     "rec": "7-7",
-    "prank": 43
+    "prank": 44
    },
    "rank": 26,
    "best_of": 1,
@@ -29512,7 +29537,7 @@
     "rank": 41,
     "tied": false,
     "rec": "7-7",
-    "prank": 44
+    "prank": 43
    },
    "rank": 26,
    "best_of": 3,
@@ -31212,7 +31237,7 @@
     "rank": 19,
     "tied": false,
     "rec": "9-5",
-    "prank": 42
+    "prank": 40
    },
    "rank": 26,
    "best_of": 3,
@@ -32908,7 +32933,7 @@
     "rank": 15,
     "tied": false,
     "rec": "9-5",
-    "prank": 17
+    "prank": 16
    },
    "rank": 26,
    "best_of": 3,
@@ -38141,219 +38166,6 @@
   },
   "roster": [
    {
-    "nickname": "Yo1nky",
-    "id": "f372ac6c-12d7-48db-8e26-5d0d18c7238e",
-    "country": "us",
-    "level": 10,
-    "elo": 2035,
-    "avatar": "https://distribution.faceit-cdn.net/images/0f1e0154-c148-4cde-b30b-bfedfca3f925.jpeg",
-    "role": null,
-    "trend": {
-     "last20": 1.31,
-     "last100": 1.29,
-     "delta": 0.02,
-     "flag": null
-    },
-    "form": 1.29,
-    "formMaps": 44,
-    "talent": {
-     "exact": 4.09,
-     "stars": 4
-    },
-    "rolling": {
-     "official": {
-      "maps": 2,
-      "ark": 0.97,
-      "kd": 0.74,
-      "kpr": 0.63,
-      "adr": 57.2,
-      "entryPM": 4,
-      "clutch": 1,
-      "multi": 1,
-      "udr": 1.8,
-      "fpr": 0.17
-     }
-    },
-    "plus": {},
-    "rolePlus": null,
-    "off": {
-     "maps": 2,
-     "ark": 0.97,
-     "kd": 0.74,
-     "kpr": 0.63,
-     "adr": 57.2,
-     "entryPM": 4,
-     "clutch": 1,
-     "multi": 1,
-     "udr": 1.8,
-     "fpr": 0.17,
-     "rolePlus": null
-    }
-   },
-   {
-    "nickname": "Beasty_",
-    "id": "d9273e0f-f240-4003-9a59-14fd7cc02a28",
-    "country": "us",
-    "level": 10,
-    "elo": 2198,
-    "avatar": "https://distribution.faceit-cdn.net/images/e0a2e1a2-4715-428e-8210-0eeca337dbba.jpeg",
-    "role": null,
-    "trend": {
-     "last20": 0.87,
-     "last100": 0.87,
-     "delta": 0,
-     "flag": null
-    },
-    "form": 0.87,
-    "formMaps": 13,
-    "talent": {
-     "exact": 2.18,
-     "stars": 2
-    },
-    "rolling": {
-     "official": {
-      "maps": 4,
-      "ark": 0.95,
-      "kd": 0.69,
-      "kpr": 0.52,
-      "adr": 54.5,
-      "entryPM": -1,
-      "clutch": 1,
-      "multi": 3,
-      "udr": 2.6,
-      "fpr": 0.79
-     }
-    },
-    "plus": {},
-    "rolePlus": null,
-    "off": {
-     "maps": 4,
-     "ark": 0.95,
-     "kd": 0.69,
-     "kpr": 0.52,
-     "adr": 54.5,
-     "entryPM": -1,
-     "clutch": 1,
-     "multi": 3,
-     "udr": 2.6,
-     "fpr": 0.79,
-     "rolePlus": null
-    }
-   },
-   {
-    "nickname": "Chawk",
-    "id": "45309b43-02c6-4a57-b47e-6a640f9d91bc",
-    "country": "us",
-    "level": 10,
-    "elo": 2831,
-    "avatar": "https://assets.faceit-cdn.net/avatars/45309b43-02c6-4a57-b47e-6a640f9d91bc_1585805551514.jpg",
-    "role": {
-     "role": "lurker",
-     "sniper": 0.07,
-     "entry": 0.17,
-     "flash": 0.55,
-     "util": 0.33,
-     "clutch": 0.065,
-     "mix": {
-      "awp": 5,
-      "entry": 3,
-      "support": 23,
-      "lurker": 58,
-      "rifler": 11
-     },
-     "maps": 17,
-     "days": 90
-    },
-    "trend": {
-     "last20": 1.1,
-     "last100": 1.1,
-     "delta": 0,
-     "flag": null
-    },
-    "form": 1.1,
-    "formMaps": 70,
-    "talent": {
-     "exact": 3.97,
-     "stars": 4
-    },
-    "rolling": {
-     "official": {
-      "maps": 17,
-      "ark": 0.98,
-      "kd": 0.96,
-      "kpr": 0.61,
-      "adr": 67.6,
-      "entryPM": -15,
-      "clutch": 10,
-      "multi": 11,
-      "udr": 3.3,
-      "fpr": 0.35,
-      "entryPlus": 86,
-      "duelPlus": 97,
-      "multiPlus": 93,
-      "clutchPlus": 122,
-      "utilPlus": 95,
-      "awpPlus": 98,
-      "survPlus": 118,
-      "entryPct": 37
-     }
-    },
-    "plus": {
-     "entryPlus": 86,
-     "duelPlus": 97,
-     "multiPlus": 93,
-     "clutchPlus": 122,
-     "utilPlus": 95,
-     "awpPlus": 98,
-     "survPlus": 118,
-     "entryPct": 37
-    },
-    "rolePlus": 117,
-    "off": {
-     "maps": 17,
-     "ark": 0.98,
-     "kd": 0.96,
-     "kpr": 0.61,
-     "adr": 67.6,
-     "entryPM": -15,
-     "clutch": 10,
-     "multi": 11,
-     "udr": 3.3,
-     "fpr": 0.35,
-     "entryPlus": 86,
-     "duelPlus": 97,
-     "multiPlus": 93,
-     "clutchPlus": 122,
-     "utilPlus": 95,
-     "awpPlus": 98,
-     "survPlus": 118,
-     "entryPct": 37,
-     "rolePlus": 117
-    }
-   },
-   {
-    "nickname": "-BMoney-",
-    "id": "36c66368-3622-4f17-99c7-f674de0ff89b",
-    "country": "us",
-    "level": 10,
-    "elo": 2001,
-    "avatar": "https://distribution.faceit-cdn.net/images/9bdb2164-cfbe-427d-b1b0-888b1f2e5f04.jpg",
-    "role": null,
-    "trend": null,
-    "form": null,
-    "formMaps": 0,
-    "talent": {
-     "exact": 1.86,
-     "stars": 2
-    },
-    "rolling": {
-     "official": null
-    },
-    "plus": {},
-    "rolePlus": null,
-    "off": null
-   },
-   {
     "nickname": "-TMoney-",
     "id": "cf6b683b-27ef-4bec-a4af-502873510e39",
     "country": "us",
@@ -38374,51 +38186,6 @@
     "plus": {},
     "rolePlus": null,
     "off": null
-   },
-   {
-    "nickname": "deadacate",
-    "id": "c8af7461-08b2-4971-8e29-e0114c58b883",
-    "country": "us",
-    "level": 9,
-    "elo": 1829,
-    "avatar": "https://distribution.faceit-cdn.net/images/cffc27a9-d9b2-4d48-a915-719aa4f30d13.jpeg",
-    "role": null,
-    "trend": null,
-    "form": 1.15,
-    "formMaps": 7,
-    "talent": {
-     "exact": 2.45,
-     "stars": 2.5
-    },
-    "rolling": {
-     "official": {
-      "maps": 2,
-      "ark": 0.98,
-      "kd": 0.75,
-      "kpr": 0.66,
-      "adr": 77.8,
-      "entryPM": -4,
-      "clutch": 0,
-      "multi": 4,
-      "udr": 3.1,
-      "fpr": 0.1
-     }
-    },
-    "plus": {},
-    "rolePlus": null,
-    "off": {
-     "maps": 2,
-     "ark": 0.98,
-     "kd": 0.75,
-     "kpr": 0.66,
-     "adr": 77.8,
-     "entryPM": -4,
-     "clutch": 0,
-     "multi": 4,
-     "udr": 3.1,
-     "fpr": 0.1,
-     "rolePlus": null
-    }
    },
    {
     "nickname": "Saintz",
@@ -38451,9 +38218,9 @@
      "flag": null
     },
     "form": 1.03,
-    "formMaps": 62,
+    "formMaps": 61,
     "talent": {
-     "exact": 3.29,
+     "exact": 3.3,
      "stars": 3.5
     },
     "rolling": {
@@ -38512,143 +38279,119 @@
     }
    },
    {
-    "nickname": "LAURSEN_111",
-    "id": "e8e00077-0461-4b0f-ad50-e9f546e6093f",
-    "country": "dk",
-    "level": 10,
-    "elo": 2479,
-    "avatar": "https://distribution.faceit-cdn.net/images/f003c30c-078f-4f40-a57d-af138c2f081b.jpg",
-    "role": {
-     "role": "entry",
-     "sniper": 0.01,
-     "entry": 0.3,
-     "flash": 0.46,
-     "util": 0.41,
-     "clutch": 0.032,
-     "mix": {
-      "awp": 0,
-      "entry": 90,
-      "support": 3,
-      "lurker": 0,
-      "rifler": 6
-     },
-     "maps": 18,
-     "days": 90
-    },
-    "trend": {
-     "last20": 1.09,
-     "last100": 1.04,
-     "delta": 0.05,
-     "flag": null
-    },
-    "form": 1.04,
-    "formMaps": 77,
-    "talent": {
-     "exact": 3.3,
-     "stars": 3.5
-    },
-    "rolling": {
-     "official": {
-      "maps": 18,
-      "ark": 1.06,
-      "kd": 1.01,
-      "kpr": 0.79,
-      "adr": 91.8,
-      "entryPM": 6,
-      "clutch": 3,
-      "multi": 23,
-      "udr": 3.7,
-      "fpr": 0.28,
-      "entryPlus": 108,
-      "duelPlus": 105,
-      "multiPlus": 111,
-      "clutchPlus": 89,
-      "utilPlus": 96,
-      "awpPlus": 95,
-      "survPlus": 80,
-      "entryPct": 53
-     }
-    },
-    "plus": {
-     "entryPlus": 108,
-     "duelPlus": 105,
-     "multiPlus": 111,
-     "clutchPlus": 89,
-     "utilPlus": 96,
-     "awpPlus": 95,
-     "survPlus": 80,
-     "entryPct": 53
-    },
-    "rolePlus": 106,
-    "off": {
-     "maps": 18,
-     "ark": 1.06,
-     "kd": 1.01,
-     "kpr": 0.79,
-     "adr": 91.8,
-     "entryPM": 6,
-     "clutch": 3,
-     "multi": 23,
-     "udr": 3.7,
-     "fpr": 0.28,
-     "entryPlus": 108,
-     "duelPlus": 105,
-     "multiPlus": 111,
-     "clutchPlus": 89,
-     "utilPlus": 96,
-     "awpPlus": 95,
-     "survPlus": 80,
-     "entryPct": 53,
-     "rolePlus": 106
-    }
-   },
-   {
-    "nickname": "mIKEY-_-",
-    "id": "b76982b5-6b55-4976-9fd7-ad9e25181615",
+    "nickname": "-BMoney-",
+    "id": "36c66368-3622-4f17-99c7-f674de0ff89b",
     "country": "us",
     "level": 10,
-    "elo": 2686,
-    "avatar": "https://distribution.faceit-cdn.net/images/42ff09c7-1276-4f42-97df-b67ee402608d.jpg",
+    "elo": 2001,
+    "avatar": "https://distribution.faceit-cdn.net/images/9bdb2164-cfbe-427d-b1b0-888b1f2e5f04.jpg",
     "role": null,
-    "trend": {
-     "last20": 1.1,
-     "last100": 1.07,
-     "delta": 0.03,
-     "flag": null
-    },
-    "form": 1.07,
-    "formMaps": 30,
+    "trend": null,
+    "form": null,
+    "formMaps": 0,
     "talent": {
-     "exact": 3.68,
-     "stars": 3.5
+     "exact": 1.86,
+     "stars": 2
+    },
+    "rolling": {
+     "official": null
+    },
+    "plus": {},
+    "rolePlus": null,
+    "off": null
+   },
+   {
+    "nickname": "deadacate",
+    "id": "c8af7461-08b2-4971-8e29-e0114c58b883",
+    "country": "us",
+    "level": 9,
+    "elo": 1829,
+    "avatar": "https://distribution.faceit-cdn.net/images/cffc27a9-d9b2-4d48-a915-719aa4f30d13.jpeg",
+    "role": null,
+    "trend": null,
+    "form": 1.15,
+    "formMaps": 7,
+    "talent": {
+     "exact": 2.45,
+     "stars": 2.5
     },
     "rolling": {
      "official": {
       "maps": 2,
-      "ark": 0.99,
-      "kd": 0.92,
-      "kpr": 0.56,
-      "adr": 54.2,
-      "entryPM": -1,
+      "ark": 0.98,
+      "kd": 0.75,
+      "kpr": 0.66,
+      "adr": 77.8,
+      "entryPM": -4,
       "clutch": 0,
-      "multi": 0,
-      "udr": 1.5,
-      "fpr": 0.41
+      "multi": 4,
+      "udr": 3.1,
+      "fpr": 0.1
      }
     },
     "plus": {},
     "rolePlus": null,
     "off": {
      "maps": 2,
-     "ark": 0.99,
-     "kd": 0.92,
-     "kpr": 0.56,
-     "adr": 54.2,
-     "entryPM": -1,
+     "ark": 0.98,
+     "kd": 0.75,
+     "kpr": 0.66,
+     "adr": 77.8,
+     "entryPM": -4,
      "clutch": 0,
-     "multi": 0,
-     "udr": 1.5,
-     "fpr": 0.41,
+     "multi": 4,
+     "udr": 3.1,
+     "fpr": 0.1,
+     "rolePlus": null
+    }
+   },
+   {
+    "nickname": "Beasty_",
+    "id": "d9273e0f-f240-4003-9a59-14fd7cc02a28",
+    "country": "us",
+    "level": 10,
+    "elo": 2198,
+    "avatar": "https://distribution.faceit-cdn.net/images/e0a2e1a2-4715-428e-8210-0eeca337dbba.jpeg",
+    "role": null,
+    "trend": {
+     "last20": 0.87,
+     "last100": 0.87,
+     "delta": 0,
+     "flag": null
+    },
+    "form": 0.87,
+    "formMaps": 12,
+    "talent": {
+     "exact": 2.19,
+     "stars": 2
+    },
+    "rolling": {
+     "official": {
+      "maps": 4,
+      "ark": 0.95,
+      "kd": 0.69,
+      "kpr": 0.52,
+      "adr": 54.5,
+      "entryPM": -1,
+      "clutch": 1,
+      "multi": 3,
+      "udr": 2.6,
+      "fpr": 0.79
+     }
+    },
+    "plus": {},
+    "rolePlus": null,
+    "off": {
+     "maps": 4,
+     "ark": 0.95,
+     "kd": 0.69,
+     "kpr": 0.52,
+     "adr": 54.5,
+     "entryPM": -1,
+     "clutch": 1,
+     "multi": 3,
+     "udr": 2.6,
+     "fpr": 0.79,
      "rolePlus": null
     }
    },
@@ -38774,7 +38517,7 @@
      "flag": null
     },
     "form": 1.03,
-    "formMaps": 61,
+    "formMaps": 60,
     "talent": {
      "exact": 3.17,
      "stars": 3
@@ -38832,6 +38575,288 @@
      "survPlus": 117,
      "entryPct": 69,
      "rolePlus": 97
+    }
+   },
+   {
+    "nickname": "Chawk",
+    "id": "45309b43-02c6-4a57-b47e-6a640f9d91bc",
+    "country": "us",
+    "level": 10,
+    "elo": 2831,
+    "avatar": "https://assets.faceit-cdn.net/avatars/45309b43-02c6-4a57-b47e-6a640f9d91bc_1585805551514.jpg",
+    "role": {
+     "role": "lurker",
+     "sniper": 0.07,
+     "entry": 0.17,
+     "flash": 0.55,
+     "util": 0.33,
+     "clutch": 0.065,
+     "mix": {
+      "awp": 5,
+      "entry": 3,
+      "support": 23,
+      "lurker": 58,
+      "rifler": 11
+     },
+     "maps": 17,
+     "days": 90
+    },
+    "trend": {
+     "last20": 1.1,
+     "last100": 1.09,
+     "delta": 0.01,
+     "flag": null
+    },
+    "form": 1.09,
+    "formMaps": 69,
+    "talent": {
+     "exact": 3.92,
+     "stars": 4
+    },
+    "rolling": {
+     "official": {
+      "maps": 17,
+      "ark": 0.98,
+      "kd": 0.96,
+      "kpr": 0.61,
+      "adr": 67.6,
+      "entryPM": -15,
+      "clutch": 10,
+      "multi": 11,
+      "udr": 3.3,
+      "fpr": 0.35,
+      "entryPlus": 86,
+      "duelPlus": 97,
+      "multiPlus": 93,
+      "clutchPlus": 122,
+      "utilPlus": 95,
+      "awpPlus": 98,
+      "survPlus": 118,
+      "entryPct": 37
+     }
+    },
+    "plus": {
+     "entryPlus": 86,
+     "duelPlus": 97,
+     "multiPlus": 93,
+     "clutchPlus": 122,
+     "utilPlus": 95,
+     "awpPlus": 98,
+     "survPlus": 118,
+     "entryPct": 37
+    },
+    "rolePlus": 117,
+    "off": {
+     "maps": 17,
+     "ark": 0.98,
+     "kd": 0.96,
+     "kpr": 0.61,
+     "adr": 67.6,
+     "entryPM": -15,
+     "clutch": 10,
+     "multi": 11,
+     "udr": 3.3,
+     "fpr": 0.35,
+     "entryPlus": 86,
+     "duelPlus": 97,
+     "multiPlus": 93,
+     "clutchPlus": 122,
+     "utilPlus": 95,
+     "awpPlus": 98,
+     "survPlus": 118,
+     "entryPct": 37,
+     "rolePlus": 117
+    }
+   },
+   {
+    "nickname": "mIKEY-_-",
+    "id": "b76982b5-6b55-4976-9fd7-ad9e25181615",
+    "country": "us",
+    "level": 10,
+    "elo": 2686,
+    "avatar": "https://distribution.faceit-cdn.net/images/42ff09c7-1276-4f42-97df-b67ee402608d.jpg",
+    "role": null,
+    "trend": {
+     "last20": 1.1,
+     "last100": 1.07,
+     "delta": 0.03,
+     "flag": null
+    },
+    "form": 1.07,
+    "formMaps": 30,
+    "talent": {
+     "exact": 3.68,
+     "stars": 3.5
+    },
+    "rolling": {
+     "official": {
+      "maps": 2,
+      "ark": 0.99,
+      "kd": 0.92,
+      "kpr": 0.56,
+      "adr": 54.2,
+      "entryPM": -1,
+      "clutch": 0,
+      "multi": 0,
+      "udr": 1.5,
+      "fpr": 0.41
+     }
+    },
+    "plus": {},
+    "rolePlus": null,
+    "off": {
+     "maps": 2,
+     "ark": 0.99,
+     "kd": 0.92,
+     "kpr": 0.56,
+     "adr": 54.2,
+     "entryPM": -1,
+     "clutch": 0,
+     "multi": 0,
+     "udr": 1.5,
+     "fpr": 0.41,
+     "rolePlus": null
+    }
+   },
+   {
+    "nickname": "LAURSEN_111",
+    "id": "e8e00077-0461-4b0f-ad50-e9f546e6093f",
+    "country": "dk",
+    "level": 10,
+    "elo": 2479,
+    "avatar": "https://distribution.faceit-cdn.net/images/f003c30c-078f-4f40-a57d-af138c2f081b.jpg",
+    "role": {
+     "role": "entry",
+     "sniper": 0.01,
+     "entry": 0.3,
+     "flash": 0.46,
+     "util": 0.41,
+     "clutch": 0.032,
+     "mix": {
+      "awp": 0,
+      "entry": 90,
+      "support": 3,
+      "lurker": 0,
+      "rifler": 6
+     },
+     "maps": 18,
+     "days": 90
+    },
+    "trend": {
+     "last20": 1.09,
+     "last100": 1.04,
+     "delta": 0.05,
+     "flag": null
+    },
+    "form": 1.04,
+    "formMaps": 76,
+    "talent": {
+     "exact": 3.3,
+     "stars": 3.5
+    },
+    "rolling": {
+     "official": {
+      "maps": 18,
+      "ark": 1.06,
+      "kd": 1.01,
+      "kpr": 0.79,
+      "adr": 91.8,
+      "entryPM": 6,
+      "clutch": 3,
+      "multi": 23,
+      "udr": 3.7,
+      "fpr": 0.28,
+      "entryPlus": 108,
+      "duelPlus": 105,
+      "multiPlus": 111,
+      "clutchPlus": 89,
+      "utilPlus": 96,
+      "awpPlus": 95,
+      "survPlus": 80,
+      "entryPct": 53
+     }
+    },
+    "plus": {
+     "entryPlus": 108,
+     "duelPlus": 105,
+     "multiPlus": 111,
+     "clutchPlus": 89,
+     "utilPlus": 96,
+     "awpPlus": 95,
+     "survPlus": 80,
+     "entryPct": 53
+    },
+    "rolePlus": 106,
+    "off": {
+     "maps": 18,
+     "ark": 1.06,
+     "kd": 1.01,
+     "kpr": 0.79,
+     "adr": 91.8,
+     "entryPM": 6,
+     "clutch": 3,
+     "multi": 23,
+     "udr": 3.7,
+     "fpr": 0.28,
+     "entryPlus": 108,
+     "duelPlus": 105,
+     "multiPlus": 111,
+     "clutchPlus": 89,
+     "utilPlus": 96,
+     "awpPlus": 95,
+     "survPlus": 80,
+     "entryPct": 53,
+     "rolePlus": 106
+    }
+   },
+   {
+    "nickname": "Yo1nky",
+    "id": "f372ac6c-12d7-48db-8e26-5d0d18c7238e",
+    "country": "us",
+    "level": 10,
+    "elo": 2035,
+    "avatar": "https://distribution.faceit-cdn.net/images/0f1e0154-c148-4cde-b30b-bfedfca3f925.jpeg",
+    "role": null,
+    "trend": {
+     "last20": 1.31,
+     "last100": 1.29,
+     "delta": 0.02,
+     "flag": null
+    },
+    "form": 1.29,
+    "formMaps": 44,
+    "talent": {
+     "exact": 4.09,
+     "stars": 4
+    },
+    "rolling": {
+     "official": {
+      "maps": 2,
+      "ark": 0.97,
+      "kd": 0.74,
+      "kpr": 0.63,
+      "adr": 57.2,
+      "entryPM": 4,
+      "clutch": 1,
+      "multi": 1,
+      "udr": 1.8,
+      "fpr": 0.17
+     }
+    },
+    "plus": {},
+    "rolePlus": null,
+    "off": {
+     "maps": 2,
+     "ark": 0.97,
+     "kd": 0.74,
+     "kpr": 0.63,
+     "adr": 57.2,
+     "entryPM": 4,
+     "clutch": 1,
+     "multi": 1,
+     "udr": 1.8,
+     "fpr": 0.17,
+     "rolePlus": null
     }
    }
   ],
