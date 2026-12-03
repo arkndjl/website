@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-03T13:27Z",
+ "asof": "2026-12-03T13:32Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -209,20 +209,20 @@
   "nba": {
    "by_file": {
     "static/data/depth/nba.json": {
-     "flags": 2,
+     "flags": 0,
      "rows": 597
     },
     "static/data/nba-proj.json": {
-     "flags": 7,
-     "rows": 512
+     "flags": 5,
+     "rows": 514
     },
     "static/data/nba-xpm/2027.json": {
-     "flags": 6,
-     "rows": 484
+     "flags": 4,
+     "rows": 488
     },
     "static/data/pctl-nba.json": {
-     "flags": 6,
-     "rows": 485
+     "flags": 4,
+     "rows": 488
     },
     "static/data/xaav-nba.json": {
      "flags": 0,
@@ -230,42 +230,6 @@
     }
    },
    "flags": [
-    {
-     "d": "2026-12-02",
-     "field": "depth",
-     "file": "static/data/depth/nba.json",
-     "flag": "moved",
-     "head": "Heading to Phoenix",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-02",
-      "head": "Heading to Phoenix",
-      "kind": "move"
-     },
-     "pid": "3856",
-     "player": "Dejounte Murray",
-     "pos": "PG",
-     "rotowire": "PHO",
-     "site": "NOP"
-    },
-    {
-     "d": "2026-12-02",
-     "field": "depth",
-     "file": "static/data/depth/nba.json",
-     "flag": "moved",
-     "head": "Traded to New Orleans",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-02",
-      "head": "Traded to New Orleans",
-      "kind": "move"
-     },
-     "pid": "5230",
-     "player": "Jalen Green",
-     "pos": "SG",
-     "rotowire": "NOP",
-     "site": "PHO"
-    },
     {
      "d": "2026-11-06",
      "field": "tm",
@@ -321,42 +285,6 @@
      "site": "FA"
     },
     {
-     "d": "2026-12-02",
-     "field": "tm",
-     "file": "static/data/nba-proj.json",
-     "flag": "moved",
-     "head": "Heading to Phoenix",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-02",
-      "head": "Heading to Phoenix",
-      "kind": "move"
-     },
-     "pid": "3856",
-     "player": "Dejounte Murray",
-     "pos": "PG",
-     "rotowire": "PHO",
-     "site": "NOP"
-    },
-    {
-     "d": "2026-12-02",
-     "field": "tm",
-     "file": "static/data/nba-proj.json",
-     "flag": "moved",
-     "head": "Traded to New Orleans",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-02",
-      "head": "Traded to New Orleans",
-      "kind": "move"
-     },
-     "pid": "5230",
-     "player": "Jalen Green",
-     "pos": "SG",
-     "rotowire": "NOP",
-     "site": "PHO"
-    },
-    {
      "d": "2026-09-21",
      "field": "tm",
      "file": "static/data/nba-proj.json",
@@ -393,24 +321,6 @@
      "site": "FA"
     },
     {
-     "d": "2026-12-02",
-     "field": "tm",
-     "file": "static/data/nba-xpm/2027.json",
-     "flag": "moved",
-     "head": "Heading to Phoenix",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-02",
-      "head": "Heading to Phoenix",
-      "kind": "move"
-     },
-     "pid": "3856",
-     "player": "Dejounte Murray",
-     "pos": "PG",
-     "rotowire": "PHO",
-     "site": "NOP"
-    },
-    {
      "d": "2026-11-08",
      "field": "tm",
      "file": "static/data/nba-xpm/2027.json",
@@ -445,6 +355,24 @@
      "pos": "SG",
      "rotowire": "FA",
      "site": "LAC"
+    },
+    {
+     "d": "2026-11-30",
+     "field": "tm",
+     "file": "static/data/nba-xpm/2027.json",
+     "flag": "released",
+     "head": "Let go by Utah",
+     "kind": "waived",
+     "move": {
+      "d": "2026-11-30",
+      "head": "Let go by Utah",
+      "kind": "waived"
+     },
+     "pid": "4170",
+     "player": "Tony Bradley",
+     "pos": "C",
+     "rotowire": "FA",
+     "site": "UTA"
     },
     {
      "d": "2026-11-18",
@@ -465,76 +393,22 @@
      "site": "CLE"
     },
     {
-     "d": "2026-11-30",
+     "d": "2026-10-17",
      "field": "tm",
-     "file": "static/data/nba-xpm/2027.json",
+     "file": "static/data/pctl-nba.json",
      "flag": "released",
-     "head": "Let go by Utah",
+     "head": "Let go by LAC",
      "kind": "waived",
      "move": {
-      "d": "2026-11-30",
-      "head": "Let go by Utah",
-      "kind": "waived"
+      "d": "2026-09-27",
+      "head": "Signs with Clippers",
+      "kind": "sign"
      },
-     "pid": "4170",
-     "player": "Tony Bradley",
-     "pos": "C",
+     "pid": "5652",
+     "player": "Blake Wesley",
+     "pos": "G",
      "rotowire": "FA",
-     "site": "UTA"
-    },
-    {
-     "d": "2026-12-02",
-     "field": "tm",
-     "file": "static/data/nba-xpm/2027.json",
-     "flag": "moved",
-     "head": "Traded to New Orleans",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-02",
-      "head": "Traded to New Orleans",
-      "kind": "move"
-     },
-     "pid": "5230",
-     "player": "Jalen Green",
-     "pos": "SG",
-     "rotowire": "NOP",
-     "site": "PHO"
-    },
-    {
-     "d": "2026-12-02",
-     "field": "tm",
-     "file": "static/data/pctl-nba.json",
-     "flag": "moved",
-     "head": "Heading to Phoenix",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-02",
-      "head": "Heading to Phoenix",
-      "kind": "move"
-     },
-     "pid": "3856",
-     "player": "Dejounte Murray",
-     "pos": "G",
-     "rotowire": "PHO",
-     "site": "NOP"
-    },
-    {
-     "d": "2026-12-02",
-     "field": "tm",
-     "file": "static/data/pctl-nba.json",
-     "flag": "moved",
-     "head": "Traded to New Orleans",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-02",
-      "head": "Traded to New Orleans",
-      "kind": "move"
-     },
-     "pid": "5230",
-     "player": "Jalen Green",
-     "pos": "G",
-     "rotowire": "NOP",
-     "site": "PHO"
+     "site": "LAC"
     },
     {
      "d": "2026-11-08",
@@ -571,24 +445,6 @@
      "pos": "C",
      "rotowire": "FA",
      "site": "UTA"
-    },
-    {
-     "d": "2026-10-17",
-     "field": "tm",
-     "file": "static/data/pctl-nba.json",
-     "flag": "released",
-     "head": "Let go by LAC",
-     "kind": "waived",
-     "move": {
-      "d": "2026-09-27",
-      "head": "Signs with Clippers",
-      "kind": "sign"
-     },
-     "pid": "5652",
-     "player": "Blake Wesley",
-     "pos": "G",
-     "rotowire": "FA",
-     "site": "LAC"
     },
     {
      "d": "2026-11-18",
@@ -611,7 +467,7 @@
    ],
    "joined": 0,
    "players": 610,
-   "rows": 2078
+   "rows": 2087
   },
   "nfl": {
    "by_file": {

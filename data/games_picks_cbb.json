@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-03T13:30:57Z",
+ "asof": "2026-12-03T13:33:23Z",
  "recenter": {
   "2026-12-03": 0.84
  },
@@ -2076,6 +2076,22 @@
    "tm": 148.0
   },
   {
+   "id": "401917378",
+   "sport": "cbb",
+   "kick": "2026-12-04T02:30:00Z",
+   "home": "Cal State Bakersfield",
+   "away": "UC Santa Barbara",
+   "mk": "spread",
+   "side": "away",
+   "line": -9.5,
+   "price": -116.0,
+   "edge": 2.6,
+   "x": 4.0,
+   "why": "edge under 4 (game: conference)",
+   "m": -12.1,
+   "tm": 150.5
+  },
+  {
    "id": "401913418",
    "sport": "cbb",
    "kick": "2026-12-04T01:30:00Z",
@@ -2218,22 +2234,6 @@
    "why": "edge under 3.5 (inj: with)",
    "m": 2.8,
    "tm": 160.6
-  },
-  {
-   "id": "401917378",
-   "sport": "cbb",
-   "kick": "2026-12-04T02:30:00Z",
-   "home": "Cal State Bakersfield",
-   "away": "UC Santa Barbara",
-   "mk": "total",
-   "side": "over",
-   "line": 148.5,
-   "price": -126.0,
-   "edge": 2.0,
-   "x": 5.5,
-   "why": "edge under 5.5 (game: conference)",
-   "m": -12.1,
-   "tm": 150.5
   },
   {
    "id": "401917377",
@@ -2418,11 +2418,11 @@
    "state": "under"
   },
   "401917378": {
-   "mk": "total",
-   "side": "over",
-   "line": 148.5,
-   "price": -126.0,
-   "edge": 2.0,
+   "mk": "spread",
+   "side": "away",
+   "line": -9.5,
+   "price": -116.0,
+   "edge": 2.6,
    "ev": null,
    "units": 0.0,
    "home": "Cal State Bakersfield",
@@ -2722,7 +2722,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 33051,
+  "snapshots": 33055,
   "buckets": [
    {
     "when": "24h+",
@@ -21925,7 +21925,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-03T13:30:57Z",
+ "checked": "2026-12-03T13:33:23Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
