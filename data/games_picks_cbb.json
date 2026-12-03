@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-03T02:15:23Z",
+ "asof": "2026-12-03T02:18:20Z",
  "recenter": {
   "2026-12-02": 0.78,
   "2026-12-03": 0.77
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-02T21:43:17Z",
-  "ageH": 4.5,
+  "ageH": 4.6,
   "stale": false
  },
  "picks": [
@@ -2109,7 +2109,7 @@
     "mk": "total",
     "side": "over",
     "line": 154.5,
-    "price": -110.0,
+    "price": -110,
     "ev": 0.056,
     "units": 0.25
    }
@@ -2159,28 +2159,12 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 4.7,
    "x": 4.0,
-   "why": "no edge at -126",
+   "why": "no edge at -131",
    "m": 9.2,
    "tm": 160.9
-  },
-  {
-   "id": "401911460",
-   "sport": "cbb",
-   "kick": "2026-12-03T03:00:00Z",
-   "home": "Nevada",
-   "away": "Pacific",
-   "mk": "spread",
-   "side": "home",
-   "line": 11.5,
-   "price": -121.0,
-   "edge": 4.4,
-   "x": 4.5,
-   "why": "edge under 4.5 (line: 9-15)",
-   "m": 15.9,
-   "tm": 138.5
   },
   {
    "id": "401921879",
@@ -2207,7 +2191,7 @@
    "mk": "spread",
    "side": "home",
    "line": 12.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.8,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2229,6 +2213,22 @@
    "why": "edge under 5 (line: <4)",
    "m": 2.3,
    "tm": 152.8
+  },
+  {
+   "id": "401911460",
+   "sport": "cbb",
+   "kick": "2026-12-03T03:00:00Z",
+   "home": "Nevada",
+   "away": "Pacific",
+   "mk": "spread",
+   "side": "home",
+   "line": 12.5,
+   "price": -112.0,
+   "edge": 3.4,
+   "x": 4.5,
+   "why": "edge under 4.5 (line: 9-15)",
+   "m": 15.9,
+   "tm": 138.5
   },
   {
    "id": "401919207",
@@ -2255,7 +2255,7 @@
    "mk": "total",
    "side": "over",
    "line": 147.5,
-   "price": -131.0,
+   "price": -110,
    "edge": 3.3,
    "x": 5.5,
    "why": "edge under 5.5 (game: conference)",
@@ -2287,7 +2287,7 @@
    "mk": "spread",
    "side": "away",
    "line": 5.5,
-   "price": -117.0,
+   "price": -110,
    "edge": 2.0,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
@@ -2367,7 +2367,7 @@
    "mk": "total",
    "side": "under",
    "line": 148.5,
-   "price": -116.0,
+   "price": -107.0,
    "edge": 0.6,
    "x": 2.0,
    "why": "edge under 2 (conf: BSky)",
@@ -2471,9 +2471,9 @@
   "401911460": {
    "mk": "spread",
    "side": "home",
-   "line": 11.5,
-   "price": -121.0,
-   "edge": 4.4,
+   "line": 12.5,
+   "price": -112.0,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "Nevada",
@@ -2496,7 +2496,7 @@
    "mk": "spread",
    "side": "home",
    "line": 12.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.8,
    "ev": null,
    "units": 0.0,
@@ -2544,7 +2544,7 @@
    "mk": "total",
    "side": "over",
    "line": 147.5,
-   "price": -131.0,
+   "price": -110,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -2592,11 +2592,11 @@
    "mk": "total",
    "side": "over",
    "line": 154.5,
-   "price": -110.0,
+   "price": -110,
    "ev": 0.056,
    "edge": 3.4,
    "units": 0.25,
-   "bk": "dk",
+   "bk": "poly",
    "home": "Portland State",
    "away": "Eastern Washington",
    "state": "pick"
@@ -2617,7 +2617,7 @@
    "mk": "spread",
    "side": "away",
    "line": 5.5,
-   "price": -117.0,
+   "price": -110,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2701,7 +2701,7 @@
    "mk": "total",
    "side": "under",
    "line": 148.5,
-   "price": -116.0,
+   "price": -107.0,
    "edge": 0.6,
    "ev": null,
    "units": 0.0,
@@ -2713,7 +2713,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 4.7,
    "ev": null,
    "units": 0.0,
@@ -2774,7 +2774,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 32907,
+  "snapshots": 32913,
   "buckets": [
    {
     "when": "24h+",
@@ -2787,30 +2787,30 @@
    },
    {
     "when": "6-24h",
-    "clvN": 6881,
+    "clvN": 6882,
     "clvRet": -0.0114,
-    "clvT": -6.14,
+    "clvT": -6.1,
     "clv": 0.55,
-    "beat": 0.377,
-    "still": 0.391
+    "beat": 0.378,
+    "still": 0.39
    },
    {
     "when": "1-6h",
     "clvN": 2661,
     "clvRet": -0.0423,
-    "clvT": -37.78,
+    "clvT": -37.77,
     "clv": 0.05,
     "beat": 0.155,
     "still": 0.71
    },
    {
     "when": "<1h",
-    "clvN": 437,
-    "clvRet": -0.0481,
-    "clvT": -30.15,
-    "clv": -0.04,
-    "beat": 0.064,
-    "still": 0.842
+    "clvN": 439,
+    "clvRet": -0.0479,
+    "clvT": -30.02,
+    "clv": -0.03,
+    "beat": 0.066,
+    "still": 0.841
    }
   ]
  },
@@ -21945,7 +21945,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-03T02:15:23Z",
+ "checked": "2026-12-03T02:18:20Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
