@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-04T21:28Z",
+ "asof": "2026-12-04T23:28Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -16,7 +16,7 @@
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 17,
+     "flags": 18,
      "rows": 16746
     }
    },
@@ -92,6 +92,24 @@
      "pos": "LB",
      "rotowire": "Auburn",
      "site": "Auburn"
+    },
+    {
+     "d": "2026-12-04",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Entering transfer portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-04",
+      "head": "Entering transfer portal",
+      "kind": "exit"
+     },
+     "pid": "49296",
+     "player": "Brennan Ridley",
+     "pos": "WR",
+     "rotowire": "Bowling Green",
+     "site": "Bowling Green"
     },
     {
      "d": "2026-11-30",
@@ -5499,19 +5517,55 @@
      "rows": 0
     },
     "static/data/nhl-war/2027.json": {
-     "flags": 2,
+     "flags": 4,
      "rows": 882
     },
     "static/data/pctl-nhl.json": {
-     "flags": 2,
+     "flags": 4,
      "rows": 878
     },
     "static/data/xaav-nhl.json": {
-     "flags": 16,
+     "flags": 19,
      "rows": 850
     }
    },
    "flags": [
+    {
+     "d": "2026-12-04",
+     "field": "tm",
+     "file": "static/data/nhl-war/2027.json",
+     "flag": "moved",
+     "head": "Dealt to Winnipeg",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-04",
+      "head": "Dealt to Winnipeg",
+      "kind": "move"
+     },
+     "pid": "5839",
+     "player": "Ilya Lyubushkin",
+     "pos": "D",
+     "rotowire": "WPG",
+     "site": "NSH"
+    },
+    {
+     "d": "2026-12-04",
+     "field": "tm",
+     "file": "static/data/nhl-war/2027.json",
+     "flag": "moved",
+     "head": "Flipped to Nashville",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-04",
+      "head": "Flipped to Nashville",
+      "kind": "move"
+     },
+     "pid": "3510",
+     "player": "Nino Niederreiter",
+     "pos": "R",
+     "rotowire": "NSH",
+     "site": "WPG"
+    },
     {
      "d": "2026-11-07",
      "field": "tm",
@@ -5567,6 +5621,24 @@
      "site": "FA"
     },
     {
+     "d": "2026-12-04",
+     "field": "tm",
+     "file": "static/data/xaav-nhl.json",
+     "flag": "moved",
+     "head": "Agrees to terms with Rangers",
+     "kind": "sign",
+     "move": {
+      "d": "2026-12-04",
+      "head": "Agrees to terms with Rangers",
+      "kind": "sign"
+     },
+     "pid": "3516",
+     "player": "Vladimir Tarasenko",
+     "pos": "R",
+     "rotowire": "NYR",
+     "site": "MIN"
+    },
+    {
      "d": "2026-09-11",
      "field": "tm",
      "file": "static/data/xaav-nhl.json",
@@ -5603,6 +5675,24 @@
      "site": "FA"
     },
     {
+     "d": "2026-12-04",
+     "field": "tm",
+     "file": "static/data/xaav-nhl.json",
+     "flag": "moved",
+     "head": "Flipped to Nashville",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-04",
+      "head": "Flipped to Nashville",
+      "kind": "move"
+     },
+     "pid": "3510",
+     "player": "Nino Niederreiter",
+     "pos": "R",
+     "rotowire": "NSH",
+     "site": "WPG"
+    },
+    {
      "d": "2026-11-07",
      "field": "tm",
      "file": "static/data/xaav-nhl.json",
@@ -5637,6 +5727,24 @@
      "pos": "D",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-12-04",
+     "field": "tm",
+     "file": "static/data/xaav-nhl.json",
+     "flag": "moved",
+     "head": "Dealt to Winnipeg",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-04",
+      "head": "Dealt to Winnipeg",
+      "kind": "move"
+     },
+     "pid": "5839",
+     "player": "Ilya Lyubushkin",
+     "pos": "D",
+     "rotowire": "WPG",
+     "site": "NSH"
     },
     {
      "d": "2026-12-01",
@@ -5829,6 +5937,42 @@
      "site": "FA"
     },
     {
+     "d": "2026-12-04",
+     "field": "tm",
+     "file": "static/data/pctl-nhl.json",
+     "flag": "moved",
+     "head": "Flipped to Nashville",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-04",
+      "head": "Flipped to Nashville",
+      "kind": "move"
+     },
+     "pid": "3510",
+     "player": "Nino Niederreiter",
+     "pos": "R",
+     "rotowire": "NSH",
+     "site": "WPG"
+    },
+    {
+     "d": "2026-12-04",
+     "field": "tm",
+     "file": "static/data/pctl-nhl.json",
+     "flag": "moved",
+     "head": "Dealt to Winnipeg",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-04",
+      "head": "Dealt to Winnipeg",
+      "kind": "move"
+     },
+     "pid": "5839",
+     "player": "Ilya Lyubushkin",
+     "pos": "D",
+     "rotowire": "WPG",
+     "site": "NSH"
+    },
+    {
      "d": "2026-11-07",
      "field": "tm",
      "file": "static/data/pctl-nhl.json",
@@ -5866,7 +6010,7 @@
     }
    ],
    "joined": 0,
-   "players": 1459,
+   "players": 1460,
    "rows": 3250
   }
  }
