@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-04T00:53:02Z",
+ "asof": "2026-12-04T01:25:47Z",
  "recenter": {
-  "week": 1.02
+  "week": 1.01
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-03",
-  "ageH": 0.9,
+  "ageH": 1.4,
   "stale": false
  },
  "picks": [],
@@ -426,13 +426,13 @@
    "kick": "2026-12-05T17:00:00.000Z",
    "home": "Miami",
    "away": "Wake Forest",
-   "mk": "spread",
-   "side": "home",
-   "line": 3.5,
-   "price": 101.0,
-   "edge": 0.3,
+   "mk": "total",
+   "side": "under",
+   "line": 57.5,
+   "price": -121.0,
+   "edge": 1.0,
    "x": null,
-   "why": "spread market off",
+   "why": "total market off",
    "m": 3.8,
    "tm": 56.5
   }
@@ -463,11 +463,11 @@
    "state": "under"
   },
   "401858318": {
-   "mk": "spread",
-   "side": "home",
-   "line": 3.5,
-   "price": 101.0,
-   "edge": 0.3,
+   "mk": "total",
+   "side": "under",
+   "line": 57.5,
+   "price": -121.0,
+   "edge": 1.0,
    "ev": null,
    "units": 0.0,
    "home": "Miami",
@@ -611,7 +611,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 32981,
+  "snapshots": 32986,
   "buckets": [
    {
     "when": "24h+",
@@ -5394,13 +5394,14 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-04T00:53:02Z",
+ "checked": "2026-12-04T01:25:47Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-03": {
-    "raw": 0.5,
-    "scale": 1.0
+    "raw": 0.25,
+    "scale": 1.0,
+    "down": 1.75
    }
   }
  }
