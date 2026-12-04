@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-04T17:20:19Z",
+ "asof": "2026-12-04T17:23:26Z",
  "recenter": {
   "2026-12-04": 0.73,
   "2026-12-05": 0.58
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-04T16:29:22Z",
-  "ageH": 0.8,
+  "ageH": 0.9,
   "stale": false
  },
  "picks": [],
@@ -1994,10 +1994,10 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 4.5,
    "x": 3.5,
-   "why": "no edge at -112",
+   "why": "no edge at -107",
    "m": 7.0,
    "tm": 142.6
   },
@@ -2122,7 +2122,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.8,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -2160,6 +2160,22 @@
    "why": "edge under 7",
    "m": 3.5,
    "tm": 159.7
+  },
+  {
+   "id": "401925899",
+   "sport": "cbb",
+   "kick": "2026-12-05T01:30:00Z",
+   "home": "Norfolk State",
+   "away": "Florida A&M",
+   "mk": "total",
+   "side": "over",
+   "line": 136.5,
+   "price": -121.0,
+   "edge": 3.2,
+   "x": 5.0,
+   "why": "edge under 5 (total: low)",
+   "m": 5.8,
+   "tm": 139.7
   },
   {
    "id": "401911314",
@@ -2272,22 +2288,6 @@
    "why": "edge under 5 (tier: power)",
    "m": -5.9,
    "tm": 162.7
-  },
-  {
-   "id": "401925899",
-   "sport": "cbb",
-   "kick": "2026-12-05T01:30:00Z",
-   "home": "Norfolk State",
-   "away": "Florida A&M",
-   "mk": "total",
-   "side": "over",
-   "line": 137.5,
-   "price": -112.0,
-   "edge": 2.2,
-   "x": 7.0,
-   "why": "edge under 7",
-   "m": 5.8,
-   "tm": 139.7
   },
   {
    "id": "401926138",
@@ -2495,7 +2495,7 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 4.5,
    "ev": null,
    "units": 0.0,
@@ -2518,9 +2518,9 @@
   "401925899": {
    "mk": "total",
    "side": "over",
-   "line": 137.5,
-   "price": -112.0,
-   "edge": 2.2,
+   "line": 136.5,
+   "price": -121.0,
+   "edge": 3.2,
    "ev": null,
    "units": 0.0,
    "home": "Norfolk State",
@@ -2543,7 +2543,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.8,
    "ev": null,
    "units": 0.0,
@@ -2664,7 +2664,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 33542,
+  "snapshots": 33549,
   "buckets": [
    {
     "when": "24h+",
@@ -2677,12 +2677,12 @@
    },
    {
     "when": "6-24h",
-    "clvN": 7020,
+    "clvN": 7022,
     "clvRet": -0.0123,
-    "clvT": -6.7,
+    "clvT": -6.71,
     "clv": 0.54,
     "beat": 0.375,
-    "still": 0.391
+    "still": 0.392
    },
    {
     "when": "1-6h",
@@ -21885,7 +21885,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-04T17:20:19Z",
+ "checked": "2026-12-04T17:23:26Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
