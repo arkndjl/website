@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-03T22:28:16Z",
+ "asof": "2026-12-04T00:53:02Z",
  "recenter": {
-  "week": 1.01
+  "week": 1.02
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-03",
-  "ageH": -1.5,
+  "ageH": 0.9,
   "stale": false
  },
  "picks": [],
@@ -317,7 +317,7 @@
    "mk": "total",
    "side": "over",
    "line": 43.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 4.3,
    "x": 7.5,
    "why": "edge under 7.5 (side: over)",
@@ -349,7 +349,7 @@
    "mk": "total",
    "side": "under",
    "line": 61.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 4.4,
    "x": null,
    "why": "total market off",
@@ -413,7 +413,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": 103.0,
+   "price": -105.0,
    "edge": 1.5,
    "x": null,
    "why": "spread market off",
@@ -426,13 +426,13 @@
    "kick": "2026-12-05T17:00:00.000Z",
    "home": "Miami",
    "away": "Wake Forest",
-   "mk": "total",
-   "side": "under",
-   "line": 57.5,
-   "price": -121.0,
-   "edge": 1.0,
+   "mk": "spread",
+   "side": "home",
+   "line": 3.5,
+   "price": 101.0,
+   "edge": 0.3,
    "x": null,
-   "why": "total market off",
+   "why": "spread market off",
    "m": 3.8,
    "tm": 56.5
   }
@@ -442,7 +442,7 @@
    "mk": "total",
    "side": "under",
    "line": 61.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 4.4,
    "ev": null,
    "units": 0.0,
@@ -454,7 +454,7 @@
    "mk": "total",
    "side": "over",
    "line": 43.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 4.3,
    "ev": null,
    "units": 0.0,
@@ -463,11 +463,11 @@
    "state": "under"
   },
   "401858318": {
-   "mk": "total",
-   "side": "under",
-   "line": 57.5,
-   "price": -121.0,
-   "edge": 1.0,
+   "mk": "spread",
+   "side": "home",
+   "line": 3.5,
+   "price": 101.0,
+   "edge": 0.3,
    "ev": null,
    "units": 0.0,
    "home": "Miami",
@@ -514,7 +514,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": 103.0,
+   "price": -105.0,
    "edge": 1.5,
    "ev": null,
    "units": 0.0,
@@ -611,7 +611,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 32972,
+  "snapshots": 32981,
   "buckets": [
    {
     "when": "24h+",
@@ -5394,12 +5394,12 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-03T22:28:16Z",
+ "checked": "2026-12-04T00:53:02Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-03": {
-    "raw": 2.0,
+    "raw": 0.5,
     "scale": 1.0
    }
   }
