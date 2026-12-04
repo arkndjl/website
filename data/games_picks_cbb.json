@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-04T19:10:57Z",
+ "asof": "2026-12-04T19:57:43Z",
  "recenter": {
   "2026-12-04": 0.74,
   "2026-12-05": 0.58
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-04T16:29:22Z",
-  "ageH": 2.7,
+  "ageH": 3.5,
   "stale": false
  },
  "picks": [],
@@ -2018,6 +2018,22 @@
    "tm": 141.9
   },
   {
+   "id": "401924812",
+   "sport": "cbb",
+   "kick": "2026-12-05T00:00:00Z",
+   "home": "Siena",
+   "away": "Merrimack",
+   "mk": "total",
+   "side": "under",
+   "line": 152.5,
+   "price": -116.0,
+   "edge": 2.3,
+   "x": 2.0,
+   "why": "no edge at -116",
+   "m": 2.5,
+   "tm": 150.2
+  },
+  {
    "id": "401919763",
    "sport": "cbb",
    "kick": "2026-12-05T00:00:00Z",
@@ -2042,10 +2058,10 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -131.0,
+   "price": -142.0,
    "edge": 4.4,
    "x": 4.0,
-   "why": "no edge at -131",
+   "why": "no edge at -142",
    "m": 2.9,
    "tm": 153.3
   },
@@ -2098,6 +2114,22 @@
    "tm": 131.2
   },
   {
+   "id": "401911708",
+   "sport": "cbb",
+   "kick": "2026-12-04T23:00:00Z",
+   "home": "Tennessee State",
+   "away": "Grambling",
+   "mk": "total",
+   "side": "over",
+   "line": 153.5,
+   "price": -108.0,
+   "edge": 6.2,
+   "x": 7.0,
+   "why": "edge under 7",
+   "m": 3.5,
+   "tm": 159.7
+  },
+  {
    "id": "401921099",
    "sport": "cbb",
    "kick": "2026-12-05T01:00:00Z",
@@ -2138,28 +2170,12 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -116.0,
+   "price": -107.0,
    "edge": 3.0,
    "x": 4.0,
    "why": "edge under 4 (tier: power)",
    "m": 7.5,
    "tm": 165.5
-  },
-  {
-   "id": "401911708",
-   "sport": "cbb",
-   "kick": "2026-12-04T23:00:00Z",
-   "home": "Tennessee State",
-   "away": "Grambling",
-   "mk": "total",
-   "side": "over",
-   "line": 154.5,
-   "price": 104.0,
-   "edge": 5.2,
-   "x": 7.0,
-   "why": "edge under 7",
-   "m": 3.5,
-   "tm": 159.7
   },
   {
    "id": "401911314",
@@ -2170,7 +2186,7 @@
    "mk": "total",
    "side": "under",
    "line": 137.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.6,
    "x": 6.5,
    "why": "edge under 6.5 (side: under)",
@@ -2186,28 +2202,12 @@
    "mk": "spread",
    "side": "home",
    "line": 8.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 2.1,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
    "m": 10.6,
    "tm": 143.7
-  },
-  {
-   "id": "401924812",
-   "sport": "cbb",
-   "kick": "2026-12-05T00:00:00Z",
-   "home": "Siena",
-   "away": "Merrimack",
-   "mk": "spread",
-   "side": "away",
-   "line": 4.5,
-   "price": -107.0,
-   "edge": 2.0,
-   "x": 4.0,
-   "why": "edge under 4 (game: conference)",
-   "m": 2.5,
-   "tm": 150.2
   },
   {
    "id": "401924706",
@@ -2234,7 +2234,7 @@
    "mk": "total",
    "side": "over",
    "line": 133.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 0.9,
    "x": 2.0,
    "why": "edge under 2 (conf: Metro)",
@@ -2327,7 +2327,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -116.0,
+   "price": -107.0,
    "edge": 3.0,
    "ev": null,
    "units": 0.0,
@@ -2408,11 +2408,11 @@
    "state": "under"
   },
   "401924812": {
-   "mk": "spread",
-   "side": "away",
-   "line": 4.5,
-   "price": -107.0,
-   "edge": 2.0,
+   "mk": "total",
+   "side": "under",
+   "line": 152.5,
+   "price": -116.0,
+   "edge": 2.3,
    "ev": null,
    "units": 0.0,
    "home": "Siena",
@@ -2422,9 +2422,9 @@
   "401911708": {
    "mk": "total",
    "side": "over",
-   "line": 154.5,
-   "price": 104.0,
-   "edge": 5.2,
+   "line": 153.5,
+   "price": -108.0,
+   "edge": 6.2,
    "ev": null,
    "units": 0.0,
    "home": "Tennessee State",
@@ -2447,7 +2447,7 @@
    "mk": "total",
    "side": "under",
    "line": 137.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.6,
    "ev": null,
    "units": 0.0,
@@ -2459,7 +2459,7 @@
    "mk": "spread",
    "side": "home",
    "line": 8.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2483,7 +2483,7 @@
    "mk": "total",
    "side": "over",
    "line": 133.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 0.9,
    "ev": null,
    "units": 0.0,
@@ -2591,7 +2591,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -131.0,
+   "price": -142.0,
    "edge": 4.4,
    "ev": null,
    "units": 0.0,
@@ -2664,31 +2664,31 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 33583,
+  "snapshots": 33596,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 941,
-    "clvRet": 0.0094,
-    "clvT": 1.19,
-    "clv": 1.15,
+    "clvN": 942,
+    "clvRet": 0.0093,
+    "clvT": 1.18,
+    "clv": 1.14,
     "beat": 0.407,
-    "still": 0.233
+    "still": 0.234
    },
    {
     "when": "6-24h",
-    "clvN": 7035,
+    "clvN": 7037,
     "clvRet": -0.0123,
-    "clvT": -6.74,
+    "clvT": -6.75,
     "clv": 0.54,
     "beat": 0.374,
-    "still": 0.392
+    "still": 0.393
    },
    {
     "when": "1-6h",
-    "clvN": 2665,
+    "clvN": 2668,
     "clvRet": -0.0423,
-    "clvT": -37.84,
+    "clvT": -37.89,
     "clv": 0.05,
     "beat": 0.155,
     "still": 0.711
@@ -21885,7 +21885,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-04T19:10:57Z",
+ "checked": "2026-12-04T19:57:43Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

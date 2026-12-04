@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-04T19:52:12Z",
+ "asof": "2026-12-04T19:57:38Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-12-04T19:52:00Z",
-  "ageH": 0.0,
+  "ageH": 0.1,
   "stale": false
  },
  "picks": [],
@@ -92,6 +92,22 @@
    "tm": 47.3
   },
   {
+   "id": "2026_13_MIA_DEN",
+   "sport": "nfl",
+   "kick": "2026-12-06T21:05:00Z",
+   "home": "DEN",
+   "away": "MIA",
+   "mk": "spread",
+   "side": "home",
+   "line": 16.5,
+   "price": -123.0,
+   "edge": 4.8,
+   "x": null,
+   "why": "spread market off",
+   "m": 21.3,
+   "tm": 38.6
+  },
+  {
    "id": "2026_13_HOU_PIT",
    "sport": "nfl",
    "kick": "2026-12-07T01:20:00Z",
@@ -122,22 +138,6 @@
    "why": "total market off",
    "m": 5.4,
    "tm": 48.0
-  },
-  {
-   "id": "2026_13_MIA_DEN",
-   "sport": "nfl",
-   "kick": "2026-12-06T21:05:00Z",
-   "home": "DEN",
-   "away": "MIA",
-   "mk": "spread",
-   "side": "home",
-   "line": 17.5,
-   "price": -103.0,
-   "edge": 3.8,
-   "x": null,
-   "why": "spread market off",
-   "m": 21.3,
-   "tm": 38.6
   },
   {
    "id": "2026_13_DAL_SEA",
@@ -356,9 +356,9 @@
   "2026_13_MIA_DEN": {
    "mk": "spread",
    "side": "home",
-   "line": 17.5,
-   "price": -103.0,
-   "edge": 3.8,
+   "line": 16.5,
+   "price": -123.0,
+   "edge": 4.8,
    "ev": null,
    "units": 0.0,
    "home": "DEN",
@@ -478,16 +478,16 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 7994,
+  "snapshots": 7995,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 3066,
-    "clvRet": -0.0331,
-    "clvT": -22.13,
-    "clv": 0.29,
-    "beat": 0.337,
-    "still": 0.517
+    "clvN": 3067,
+    "clvRet": -0.0343,
+    "clvT": -23.24,
+    "clv": 0.27,
+    "beat": 0.324,
+    "still": 0.53
    },
    {
     "when": "6-24h",
@@ -2894,7 +2894,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-04T19:52:12Z",
+ "checked": "2026-12-04T19:57:38Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
