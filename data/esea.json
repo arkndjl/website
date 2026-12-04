@@ -1,6 +1,6 @@
 {
  "season": 59,
- "asof": "2026-12-04T11:22:29.232Z",
+ "asof": "2026-12-04T11:25:49.725Z",
  "championship": {
   "id": "56565751-7595-4cf6-a320-2f1efe35dc24",
   "name": "S59 NA Main A - Regular Season",
@@ -63,9 +63,9 @@
   ],
   "next": null,
   "odds": {
-   "title": 0.0001,
-   "top4": 0.0038,
-   "top2": 0.0001,
+   "title": 0,
+   "top4": 0.0051,
+   "top2": 0.0002,
    "path": [
     {
      "n": "UB6",
@@ -93,27 +93,33 @@
     },
     {
      "n": "LB49",
-     "p": 0.678,
+     "p": 0.675,
      "g": 2,
      "r": 5
     },
     {
      "n": "LB53",
-     "p": 0.237,
+     "p": 0.236,
      "g": 2,
      "r": 6
     },
     {
      "n": "LB57",
-     "p": 0.058,
+     "p": 0.056,
      "g": 2,
      "r": 7
     },
     {
      "n": "LB59",
-     "p": 0.014,
+     "p": 0.016,
      "g": 2,
      "r": 8
+    },
+    {
+     "n": "LB61",
+     "p": 0.005,
+     "g": 2,
+     "r": 9
     }
    ],
    "po": {
@@ -131,21 +137,21 @@
      "upper": 6,
      "lower": 10
     },
-    "top4": 0.0045,
-    "top2": 0,
+    "top4": 0.0052,
+    "top2": 0.0001,
     "title": 0,
     "goals": [
      {
       "k": "Advanced",
       "top": 4,
-      "p": 0.0045,
+      "p": 0.0052,
       "up": null,
       "low": 5
      },
      {
       "k": "Season Finals",
       "top": 2,
-      "p": 0,
+      "p": 0.0001,
       "up": null,
       "low": 7
      },
@@ -160,39 +166,45 @@
     "pWin": 0,
     "ifWin": null,
     "ifLose": {
-     "top4": 0.0045,
-     "top2": 0
+     "top4": 0.0052,
+     "top2": 0.0001
     },
     "finish": [
+     {
+      "place": "2nd",
+      "lo": 2,
+      "hi": 2,
+      "p": 0.0001
+     },
      {
       "place": "3rd",
       "lo": 3,
       "hi": 3,
-      "p": 0.0008
+      "p": 0.0006
      },
      {
       "place": "4th",
       "lo": 4,
       "hi": 4,
-      "p": 0.0037
+      "p": 0.0046
      },
      {
       "place": "5th-6th",
       "lo": 5,
       "hi": 6,
-      "p": 0.0104
+      "p": 0.0118
      },
      {
       "place": "7th-8th",
       "lo": 7,
       "hi": 8,
-      "p": 0.0463
+      "p": 0.0423
      },
      {
       "place": "9th-12th",
       "lo": 9,
       "hi": 12,
-      "p": 0.1727
+      "p": 0.1742
      },
      {
       "place": "13th-16th",
@@ -204,7 +216,7 @@
       "place": "17th-24th",
       "lo": 17,
       "hi": 24,
-      "p": 0.3213
+      "p": 0.3216
      }
     ]
    }
@@ -728,7 +740,7 @@
      "s": null,
      "bye": false,
      "rw": null,
-     "reach": 0.678,
+     "reach": 0.675,
      "p": null
     },
     {
@@ -751,7 +763,7 @@
      "s": null,
      "bye": false,
      "rw": null,
-     "reach": 0.237,
+     "reach": 0.236,
      "p": null
     },
     {
@@ -774,7 +786,7 @@
      "s": null,
      "bye": false,
      "rw": null,
-     "reach": 0.058,
+     "reach": 0.056,
      "p": null
     },
     {
@@ -802,7 +814,7 @@
       "top": 4,
       "place": 4
      },
-     "reach": 0.014,
+     "reach": 0.016,
      "p": null
     },
     {
@@ -825,7 +837,7 @@
      "s": null,
      "bye": false,
      "rw": null,
-     "reach": null,
+     "reach": 0.005,
      "p": null
     },
     {
@@ -4649,11 +4661,11 @@
    },
    {
     "range": "17-32",
-    "p": 70.3
+    "p": 70
    },
    {
     "range": "33-48",
-    "p": 29.7
+    "p": 30
    },
    {
     "range": "49+",
@@ -5491,62 +5503,6 @@
    "points": 27,
    "roster": [
     {
-     "id": "92cd49b4-56c6-46a3-9b48-e9a12d3b89c4",
-     "nickname": "tensaii",
-     "country": "us",
-     "level": 10,
-     "elo": 2732,
-     "role": "AWPer",
-     "mix": {
-      "awp": 35,
-      "entry": 26,
-      "support": 3,
-      "lurker": 34,
-      "rifler": 2
-     },
-     "roleMaps": 19,
-     "form": 1.21,
-     "formMaps": 60,
-     "plus": {
-      "entryPlus": 124,
-      "duelPlus": 124,
-      "multiPlus": 121,
-      "clutchPlus": 137,
-      "utilPlus": 104,
-      "awpPlus": 131,
-      "survPlus": 120,
-      "entryPct": 65
-     },
-     "rolePlus": 116,
-     "off": {
-      "maps": 19,
-      "ark": 1.23,
-      "kd": 1.54,
-      "kpr": 0.9,
-      "adr": 89.1,
-      "entryPM": 31,
-      "clutch": 18,
-      "multi": 26,
-      "udr": 4.8,
-      "fpr": 0.41,
-      "entryPlus": 124,
-      "duelPlus": 124,
-      "multiPlus": 121,
-      "clutchPlus": 137,
-      "utilPlus": 104,
-      "awpPlus": 131,
-      "survPlus": 120,
-      "entryPct": 65,
-      "rolePlus": 116
-     },
-     "talent": {
-      "exact": 4.46,
-      "stars": 4.5
-     },
-     "apps": 102,
-     "share": 0.2
-    },
-    {
      "id": "0164d715-4891-4f49-b071-b1fa3aa13dd0",
      "nickname": "GoNo",
      "country": "us",
@@ -5679,57 +5635,57 @@
      "apps": 0
     },
     {
-     "id": "3be1edf2-fef1-47b1-bc5c-29ceedb58a08",
-     "nickname": "n7_",
+     "id": "92cd49b4-56c6-46a3-9b48-e9a12d3b89c4",
+     "nickname": "tensaii",
      "country": "us",
      "level": 10,
-     "elo": 2125,
-     "role": "rifler",
+     "elo": 2732,
+     "role": "AWPer",
      "mix": {
-      "awp": 0,
-      "entry": 34,
-      "support": 13,
-      "lurker": 3,
-      "rifler": 50
+      "awp": 35,
+      "entry": 26,
+      "support": 3,
+      "lurker": 34,
+      "rifler": 2
      },
-     "roleMaps": 24,
-     "form": 1.1,
-     "formMaps": 37,
+     "roleMaps": 19,
+     "form": 1.21,
+     "formMaps": 60,
      "plus": {
-      "entryPlus": 96,
-      "duelPlus": 105,
-      "multiPlus": 105,
-      "clutchPlus": 96,
-      "utilPlus": 102,
-      "awpPlus": 94,
-      "survPlus": 91,
-      "entryPct": 46
+      "entryPlus": 124,
+      "duelPlus": 124,
+      "multiPlus": 121,
+      "clutchPlus": 137,
+      "utilPlus": 104,
+      "awpPlus": 131,
+      "survPlus": 120,
+      "entryPct": 65
      },
-     "rolePlus": 108,
+     "rolePlus": 116,
      "off": {
-      "maps": 24,
-      "ark": 1.06,
-      "kd": 1.05,
-      "kpr": 0.73,
-      "adr": 79.5,
-      "entryPM": -8,
-      "clutch": 7,
-      "multi": 24,
-      "udr": 5.8,
-      "fpr": 0.25,
-      "entryPlus": 96,
-      "duelPlus": 105,
-      "multiPlus": 105,
-      "clutchPlus": 96,
-      "utilPlus": 102,
-      "awpPlus": 94,
-      "survPlus": 91,
-      "entryPct": 46,
-      "rolePlus": 108
+      "maps": 19,
+      "ark": 1.23,
+      "kd": 1.54,
+      "kpr": 0.9,
+      "adr": 89.1,
+      "entryPM": 31,
+      "clutch": 18,
+      "multi": 26,
+      "udr": 4.8,
+      "fpr": 0.41,
+      "entryPlus": 124,
+      "duelPlus": 124,
+      "multiPlus": 121,
+      "clutchPlus": 137,
+      "utilPlus": 104,
+      "awpPlus": 131,
+      "survPlus": 120,
+      "entryPct": 65,
+      "rolePlus": 116
      },
      "talent": {
-      "exact": 3.19,
-      "stars": 3
+      "exact": 4.46,
+      "stars": 4.5
      },
      "apps": 102,
      "share": 0.2
@@ -5786,6 +5742,62 @@
      "talent": {
       "exact": 2.51,
       "stars": 2.5
+     },
+     "apps": 102,
+     "share": 0.2
+    },
+    {
+     "id": "3be1edf2-fef1-47b1-bc5c-29ceedb58a08",
+     "nickname": "n7_",
+     "country": "us",
+     "level": 10,
+     "elo": 2125,
+     "role": "rifler",
+     "mix": {
+      "awp": 0,
+      "entry": 34,
+      "support": 13,
+      "lurker": 3,
+      "rifler": 50
+     },
+     "roleMaps": 24,
+     "form": 1.1,
+     "formMaps": 37,
+     "plus": {
+      "entryPlus": 96,
+      "duelPlus": 105,
+      "multiPlus": 105,
+      "clutchPlus": 96,
+      "utilPlus": 102,
+      "awpPlus": 94,
+      "survPlus": 91,
+      "entryPct": 46
+     },
+     "rolePlus": 108,
+     "off": {
+      "maps": 24,
+      "ark": 1.06,
+      "kd": 1.05,
+      "kpr": 0.73,
+      "adr": 79.5,
+      "entryPM": -8,
+      "clutch": 7,
+      "multi": 24,
+      "udr": 5.8,
+      "fpr": 0.25,
+      "entryPlus": 96,
+      "duelPlus": 105,
+      "multiPlus": 105,
+      "clutchPlus": 96,
+      "utilPlus": 102,
+      "awpPlus": 94,
+      "survPlus": 91,
+      "entryPct": 46,
+      "rolePlus": 108
+     },
+     "talent": {
+      "exact": 3.19,
+      "stars": 3
      },
      "apps": 102,
      "share": 0.2
@@ -8187,8 +8199,8 @@
    "4 of 5 US"
   ],
   "46ff9364-d907-46b8-a5e7-4945ec65b966": [
-   "r-na",
-   "4 of 5 North American"
+   "us",
+   "3 of 5 US"
   ]
  },
  "allTime": {
@@ -9412,44 +9424,44 @@
  },
  "members": [
   {
-   "id": "b76982b5-6b55-4976-9fd7-ad9e25181615",
-   "nick": "mIKEY-_-"
-  },
-  {
-   "id": "58dd3079-9cfe-486f-8476-a59c62810bf3",
-   "nick": "Saintz"
+   "id": "19b047a3-c8d3-442c-ac18-fc8ac344e1a7",
+   "nick": "rezzah"
   },
   {
    "id": "e8e00077-0461-4b0f-ad50-e9f546e6093f",
    "nick": "LAURSEN_111"
   },
   {
-   "id": "36c66368-3622-4f17-99c7-f674de0ff89b",
-   "nick": "-BMoney-"
-  },
-  {
    "id": "cf6b683b-27ef-4bec-a4af-502873510e39",
    "nick": "-TMoney-"
-  },
-  {
-   "id": "37d02ade-699d-4a92-9c09-896bd3e37964",
-   "nick": "mf_"
   },
   {
    "id": "c8af7461-08b2-4971-8e29-e0114c58b883",
    "nick": "deadacate"
   },
   {
-   "id": "d9273e0f-f240-4003-9a59-14fd7cc02a28",
-   "nick": "Beasty_"
+   "id": "b76982b5-6b55-4976-9fd7-ad9e25181615",
+   "nick": "mIKEY-_-"
   },
   {
-   "id": "19b047a3-c8d3-442c-ac18-fc8ac344e1a7",
-   "nick": "rezzah"
+   "id": "36c66368-3622-4f17-99c7-f674de0ff89b",
+   "nick": "-BMoney-"
+  },
+  {
+   "id": "37d02ade-699d-4a92-9c09-896bd3e37964",
+   "nick": "mf_"
   },
   {
    "id": "45309b43-02c6-4a57-b47e-6a640f9d91bc",
    "nick": "Chawk"
+  },
+  {
+   "id": "d9273e0f-f240-4003-9a59-14fd7cc02a28",
+   "nick": "Beasty_"
+  },
+  {
+   "id": "58dd3079-9cfe-486f-8476-a59c62810bf3",
+   "nick": "Saintz"
   },
   {
    "id": "f372ac6c-12d7-48db-8e26-5d0d18c7238e",
@@ -37433,94 +37445,170 @@
   },
   "roster": [
    {
-    "nickname": "mf_",
-    "id": "37d02ade-699d-4a92-9c09-896bd3e37964",
+    "nickname": "-TMoney-",
+    "id": "cf6b683b-27ef-4bec-a4af-502873510e39",
     "country": "us",
     "level": 10,
-    "elo": 2441,
-    "avatar": "https://distribution.faceit-cdn.net/images/20562ff0-df1e-475a-aea8-1c34dc05f42e.jpg",
-    "role": {
-     "role": "AWPer",
-     "sniper": 0.35,
-     "entry": 0.16,
-     "flash": 0.47,
-     "util": 0.41,
-     "clutch": 0.083,
-     "mix": {
-      "awp": 41,
-      "entry": 2,
-      "support": 16,
-      "lurker": 40,
-      "rifler": 2
-     },
-     "maps": 15,
-     "days": 90
-    },
-    "trend": {
-     "last20": 1.02,
-     "last100": 1.03,
-     "delta": -0.01,
-     "flag": null
-    },
-    "form": 1.03,
-    "formMaps": 60,
+    "elo": 2084,
+    "avatar": "https://distribution.faceit-cdn.net/images/79624522-aa0c-4c06-aa04-94e7974dd931.jpg",
+    "role": null,
+    "trend": null,
+    "form": 2.1,
+    "formMaps": 1,
     "talent": {
-     "exact": 3.2,
+     "exact": 3.1,
      "stars": 3
     },
     "rolling": {
+     "official": null
+    },
+    "plus": {},
+    "rolePlus": null,
+    "off": null
+   },
+   {
+    "nickname": "deadacate",
+    "id": "c8af7461-08b2-4971-8e29-e0114c58b883",
+    "country": "us",
+    "level": 9,
+    "elo": 1829,
+    "avatar": "https://distribution.faceit-cdn.net/images/cffc27a9-d9b2-4d48-a915-719aa4f30d13.jpeg",
+    "role": null,
+    "trend": null,
+    "form": 1.15,
+    "formMaps": 7,
+    "talent": {
+     "exact": 2.45,
+     "stars": 2.5
+    },
+    "rolling": {
      "official": {
-      "maps": 15,
-      "ark": 1,
-      "kd": 1.03,
-      "kpr": 0.65,
-      "adr": 69.9,
-      "entryPM": 19,
-      "clutch": 6,
-      "multi": 9,
-      "udr": 4.6,
-      "fpr": 0.28,
-      "entryPlus": 115,
-      "duelPlus": 96,
-      "multiPlus": 96,
-      "clutchPlus": 109,
-      "utilPlus": 99,
-      "awpPlus": 116,
-      "survPlus": 117,
-      "entryPct": 69
+      "maps": 2,
+      "ark": 0.98,
+      "kd": 0.75,
+      "kpr": 0.66,
+      "adr": 77.8,
+      "entryPM": -4,
+      "clutch": 0,
+      "multi": 4,
+      "udr": 3.1,
+      "fpr": 0.1
      }
     },
-    "plus": {
-     "entryPlus": 115,
-     "duelPlus": 96,
-     "multiPlus": 96,
-     "clutchPlus": 109,
-     "utilPlus": 99,
-     "awpPlus": 116,
-     "survPlus": 117,
-     "entryPct": 69
-    },
-    "rolePlus": 97,
+    "plus": {},
+    "rolePlus": null,
     "off": {
-     "maps": 15,
-     "ark": 1,
-     "kd": 1.03,
-     "kpr": 0.65,
-     "adr": 69.9,
-     "entryPM": 19,
-     "clutch": 6,
-     "multi": 9,
-     "udr": 4.6,
-     "fpr": 0.28,
-     "entryPlus": 115,
-     "duelPlus": 96,
-     "multiPlus": 96,
-     "clutchPlus": 109,
-     "utilPlus": 99,
-     "awpPlus": 116,
-     "survPlus": 117,
-     "entryPct": 69,
-     "rolePlus": 97
+     "maps": 2,
+     "ark": 0.98,
+     "kd": 0.75,
+     "kpr": 0.66,
+     "adr": 77.8,
+     "entryPM": -4,
+     "clutch": 0,
+     "multi": 4,
+     "udr": 3.1,
+     "fpr": 0.1,
+     "rolePlus": null
+    }
+   },
+   {
+    "nickname": "Yo1nky",
+    "id": "f372ac6c-12d7-48db-8e26-5d0d18c7238e",
+    "country": "us",
+    "level": 10,
+    "elo": 2035,
+    "avatar": "https://distribution.faceit-cdn.net/images/0f1e0154-c148-4cde-b30b-bfedfca3f925.jpeg",
+    "role": null,
+    "trend": {
+     "last20": 1.3,
+     "last100": 1.29,
+     "delta": 0.01,
+     "flag": null
+    },
+    "form": 1.29,
+    "formMaps": 44,
+    "talent": {
+     "exact": 4.09,
+     "stars": 4
+    },
+    "rolling": {
+     "official": {
+      "maps": 2,
+      "ark": 0.97,
+      "kd": 0.74,
+      "kpr": 0.63,
+      "adr": 57.2,
+      "entryPM": 4,
+      "clutch": 1,
+      "multi": 1,
+      "udr": 1.8,
+      "fpr": 0.17
+     }
+    },
+    "plus": {},
+    "rolePlus": null,
+    "off": {
+     "maps": 2,
+     "ark": 0.97,
+     "kd": 0.74,
+     "kpr": 0.63,
+     "adr": 57.2,
+     "entryPM": 4,
+     "clutch": 1,
+     "multi": 1,
+     "udr": 1.8,
+     "fpr": 0.17,
+     "rolePlus": null
+    }
+   },
+   {
+    "nickname": "mIKEY-_-",
+    "id": "b76982b5-6b55-4976-9fd7-ad9e25181615",
+    "country": "us",
+    "level": 10,
+    "elo": 2686,
+    "avatar": "https://distribution.faceit-cdn.net/images/42ff09c7-1276-4f42-97df-b67ee402608d.jpg",
+    "role": null,
+    "trend": {
+     "last20": 1.1,
+     "last100": 1.07,
+     "delta": 0.03,
+     "flag": null
+    },
+    "form": 1.07,
+    "formMaps": 30,
+    "talent": {
+     "exact": 3.68,
+     "stars": 3.5
+    },
+    "rolling": {
+     "official": {
+      "maps": 2,
+      "ark": 0.99,
+      "kd": 0.92,
+      "kpr": 0.56,
+      "adr": 54.2,
+      "entryPM": -1,
+      "clutch": 0,
+      "multi": 0,
+      "udr": 1.5,
+      "fpr": 0.41
+     }
+    },
+    "plus": {},
+    "rolePlus": null,
+    "off": {
+     "maps": 2,
+     "ark": 0.99,
+     "kd": 0.92,
+     "kpr": 0.56,
+     "adr": 54.2,
+     "entryPM": -1,
+     "clutch": 0,
+     "multi": 0,
+     "udr": 1.5,
+     "fpr": 0.41,
+     "rolePlus": null
     }
    },
    {
@@ -37615,235 +37703,166 @@
     }
    },
    {
-    "nickname": "Yo1nky",
-    "id": "f372ac6c-12d7-48db-8e26-5d0d18c7238e",
+    "nickname": "Beasty_",
+    "id": "d9273e0f-f240-4003-9a59-14fd7cc02a28",
     "country": "us",
     "level": 10,
-    "elo": 2035,
-    "avatar": "https://distribution.faceit-cdn.net/images/0f1e0154-c148-4cde-b30b-bfedfca3f925.jpeg",
+    "elo": 2198,
+    "avatar": "https://distribution.faceit-cdn.net/images/e0a2e1a2-4715-428e-8210-0eeca337dbba.jpeg",
     "role": null,
     "trend": {
-     "last20": 1.3,
-     "last100": 1.29,
-     "delta": 0.01,
+     "last20": 0.87,
+     "last100": 0.87,
+     "delta": 0,
      "flag": null
     },
-    "form": 1.29,
-    "formMaps": 44,
+    "form": 0.87,
+    "formMaps": 12,
     "talent": {
-     "exact": 4.09,
-     "stars": 4
+     "exact": 2.19,
+     "stars": 2
     },
     "rolling": {
      "official": {
-      "maps": 2,
-      "ark": 0.97,
-      "kd": 0.74,
-      "kpr": 0.63,
-      "adr": 57.2,
-      "entryPM": 4,
+      "maps": 4,
+      "ark": 0.95,
+      "kd": 0.69,
+      "kpr": 0.52,
+      "adr": 54.5,
+      "entryPM": -1,
       "clutch": 1,
-      "multi": 1,
-      "udr": 1.8,
-      "fpr": 0.17
+      "multi": 3,
+      "udr": 2.6,
+      "fpr": 0.79
      }
     },
     "plus": {},
     "rolePlus": null,
     "off": {
-     "maps": 2,
-     "ark": 0.97,
-     "kd": 0.74,
-     "kpr": 0.63,
-     "adr": 57.2,
-     "entryPM": 4,
+     "maps": 4,
+     "ark": 0.95,
+     "kd": 0.69,
+     "kpr": 0.52,
+     "adr": 54.5,
+     "entryPM": -1,
      "clutch": 1,
-     "multi": 1,
-     "udr": 1.8,
-     "fpr": 0.17,
+     "multi": 3,
+     "udr": 2.6,
+     "fpr": 0.79,
      "rolePlus": null
     }
    },
    {
-    "nickname": "Saintz",
-    "id": "58dd3079-9cfe-486f-8476-a59c62810bf3",
+    "nickname": "-BMoney-",
+    "id": "36c66368-3622-4f17-99c7-f674de0ff89b",
     "country": "us",
     "level": 10,
-    "elo": 2557,
-    "avatar": "https://distribution.faceit-cdn.net/images/6b38780f-8f90-409c-8b41-bfc7ffccfd6f.jpeg",
-    "role": {
-     "role": "rifler",
-     "sniper": 0,
-     "entry": 0.2,
-     "flash": 0.45,
-     "util": 0.27,
-     "clutch": 0.03,
-     "mix": {
-      "awp": 0,
-      "entry": 12,
-      "support": 9,
-      "lurker": 3,
-      "rifler": 76
-     },
-     "maps": 16,
-     "days": 90
-    },
-    "trend": {
-     "last20": 1,
-     "last100": 1.03,
-     "delta": -0.03,
-     "flag": null
-    },
-    "form": 1.03,
-    "formMaps": 61,
+    "elo": 2001,
+    "avatar": "https://distribution.faceit-cdn.net/images/9bdb2164-cfbe-427d-b1b0-888b1f2e5f04.jpg",
+    "role": null,
+    "trend": null,
+    "form": null,
+    "formMaps": 0,
     "talent": {
-     "exact": 3.32,
-     "stars": 3.5
-    },
-    "rolling": {
-     "official": {
-      "maps": 16,
-      "ark": 1.01,
-      "kd": 1,
-      "kpr": 0.71,
-      "adr": 74.7,
-      "entryPM": 3,
-      "clutch": 1,
-      "multi": 14,
-      "udr": 1.6,
-      "fpr": 0.27,
-      "entryPlus": 102,
-      "duelPlus": 101,
-      "multiPlus": 101,
-      "clutchPlus": 86,
-      "utilPlus": 86,
-      "awpPlus": 94,
-      "survPlus": 96,
-      "entryPct": 52
-     }
-    },
-    "plus": {
-     "entryPlus": 102,
-     "duelPlus": 101,
-     "multiPlus": 101,
-     "clutchPlus": 86,
-     "utilPlus": 86,
-     "awpPlus": 94,
-     "survPlus": 96,
-     "entryPct": 52
-    },
-    "rolePlus": 104,
-    "off": {
-     "maps": 16,
-     "ark": 1.01,
-     "kd": 1,
-     "kpr": 0.71,
-     "adr": 74.7,
-     "entryPM": 3,
-     "clutch": 1,
-     "multi": 14,
-     "udr": 1.6,
-     "fpr": 0.27,
-     "entryPlus": 102,
-     "duelPlus": 101,
-     "multiPlus": 101,
-     "clutchPlus": 86,
-     "utilPlus": 86,
-     "awpPlus": 94,
-     "survPlus": 96,
-     "entryPct": 52,
-     "rolePlus": 104
-    }
-   },
-   {
-    "nickname": "rezzah",
-    "id": "19b047a3-c8d3-442c-ac18-fc8ac344e1a7",
-    "country": "ca",
-    "level": 10,
-    "elo": 2057,
-    "avatar": "https://distribution.faceit-cdn.net/images/20db9e4c-58ff-4918-a74d-9a4fd51c849b.jpeg",
-    "role": {
-     "role": "lurker",
-     "sniper": 0.01,
-     "entry": 0.18,
-     "flash": 0.31,
-     "util": 0.27,
-     "clutch": 0.068,
-     "mix": {
-      "awp": 0,
-      "entry": 7,
-      "support": 6,
-      "lurker": 74,
-      "rifler": 13
-     },
-     "maps": 14,
-     "days": 90
-    },
-    "trend": {
-     "last20": 0.94,
-     "last100": 0.91,
-     "delta": 0.03,
-     "flag": null
-    },
-    "form": 0.91,
-    "formMaps": 55,
-    "talent": {
-     "exact": 2.17,
+     "exact": 1.86,
      "stars": 2
     },
     "rolling": {
+     "official": null
+    },
+    "plus": {},
+    "rolePlus": null,
+    "off": null
+   },
+   {
+    "nickname": "mf_",
+    "id": "37d02ade-699d-4a92-9c09-896bd3e37964",
+    "country": "us",
+    "level": 10,
+    "elo": 2441,
+    "avatar": "https://distribution.faceit-cdn.net/images/20562ff0-df1e-475a-aea8-1c34dc05f42e.jpg",
+    "role": {
+     "role": "AWPer",
+     "sniper": 0.35,
+     "entry": 0.16,
+     "flash": 0.47,
+     "util": 0.41,
+     "clutch": 0.083,
+     "mix": {
+      "awp": 41,
+      "entry": 2,
+      "support": 16,
+      "lurker": 40,
+      "rifler": 2
+     },
+     "maps": 15,
+     "days": 90
+    },
+    "trend": {
+     "last20": 1.02,
+     "last100": 1.03,
+     "delta": -0.01,
+     "flag": null
+    },
+    "form": 1.03,
+    "formMaps": 60,
+    "talent": {
+     "exact": 3.2,
+     "stars": 3
+    },
+    "rolling": {
      "official": {
-      "maps": 14,
-      "ark": 0.96,
-      "kd": 0.9,
+      "maps": 15,
+      "ark": 1,
+      "kd": 1.03,
       "kpr": 0.65,
-      "adr": 71.9,
-      "entryPM": 3,
-      "clutch": 7,
-      "multi": 11,
-      "udr": 4.1,
-      "fpr": 0.15,
-      "entryPlus": 102,
-      "duelPlus": 94,
-      "multiPlus": 94,
-      "clutchPlus": 100,
-      "utilPlus": 91,
-      "awpPlus": 95,
-      "survPlus": 97,
-      "entryPct": 53
+      "adr": 69.9,
+      "entryPM": 19,
+      "clutch": 6,
+      "multi": 9,
+      "udr": 4.6,
+      "fpr": 0.28,
+      "entryPlus": 115,
+      "duelPlus": 96,
+      "multiPlus": 96,
+      "clutchPlus": 109,
+      "utilPlus": 99,
+      "awpPlus": 116,
+      "survPlus": 117,
+      "entryPct": 69
      }
     },
     "plus": {
-     "entryPlus": 102,
-     "duelPlus": 94,
-     "multiPlus": 94,
-     "clutchPlus": 100,
-     "utilPlus": 91,
-     "awpPlus": 95,
-     "survPlus": 97,
-     "entryPct": 53
+     "entryPlus": 115,
+     "duelPlus": 96,
+     "multiPlus": 96,
+     "clutchPlus": 109,
+     "utilPlus": 99,
+     "awpPlus": 116,
+     "survPlus": 117,
+     "entryPct": 69
     },
-    "rolePlus": 91,
+    "rolePlus": 97,
     "off": {
-     "maps": 14,
-     "ark": 0.96,
-     "kd": 0.9,
+     "maps": 15,
+     "ark": 1,
+     "kd": 1.03,
      "kpr": 0.65,
-     "adr": 71.9,
-     "entryPM": 3,
-     "clutch": 7,
-     "multi": 11,
-     "udr": 4.1,
-     "fpr": 0.15,
-     "entryPlus": 102,
-     "duelPlus": 94,
-     "multiPlus": 94,
-     "clutchPlus": 100,
-     "utilPlus": 91,
-     "awpPlus": 95,
-     "survPlus": 97,
-     "entryPct": 53,
-     "rolePlus": 91
+     "adr": 69.9,
+     "entryPM": 19,
+     "clutch": 6,
+     "multi": 9,
+     "udr": 4.6,
+     "fpr": 0.28,
+     "entryPlus": 115,
+     "duelPlus": 96,
+     "multiPlus": 96,
+     "clutchPlus": 109,
+     "utilPlus": 99,
+     "awpPlus": 116,
+     "survPlus": 117,
+     "entryPct": 69,
+     "rolePlus": 97
     }
    },
    {
@@ -37938,192 +37957,185 @@
     }
    },
    {
-    "nickname": "-TMoney-",
-    "id": "cf6b683b-27ef-4bec-a4af-502873510e39",
-    "country": "us",
+    "nickname": "rezzah",
+    "id": "19b047a3-c8d3-442c-ac18-fc8ac344e1a7",
+    "country": "ca",
     "level": 10,
-    "elo": 2084,
-    "avatar": "https://distribution.faceit-cdn.net/images/79624522-aa0c-4c06-aa04-94e7974dd931.jpg",
-    "role": null,
-    "trend": null,
-    "form": 2.1,
-    "formMaps": 1,
-    "talent": {
-     "exact": 3.1,
-     "stars": 3
+    "elo": 2057,
+    "avatar": "https://distribution.faceit-cdn.net/images/20db9e4c-58ff-4918-a74d-9a4fd51c849b.jpeg",
+    "role": {
+     "role": "lurker",
+     "sniper": 0.01,
+     "entry": 0.18,
+     "flash": 0.31,
+     "util": 0.27,
+     "clutch": 0.068,
+     "mix": {
+      "awp": 0,
+      "entry": 7,
+      "support": 6,
+      "lurker": 74,
+      "rifler": 13
+     },
+     "maps": 14,
+     "days": 90
     },
-    "rolling": {
-     "official": null
-    },
-    "plus": {},
-    "rolePlus": null,
-    "off": null
-   },
-   {
-    "nickname": "deadacate",
-    "id": "c8af7461-08b2-4971-8e29-e0114c58b883",
-    "country": "us",
-    "level": 9,
-    "elo": 1829,
-    "avatar": "https://distribution.faceit-cdn.net/images/cffc27a9-d9b2-4d48-a915-719aa4f30d13.jpeg",
-    "role": null,
-    "trend": null,
-    "form": 1.15,
-    "formMaps": 7,
-    "talent": {
-     "exact": 2.45,
-     "stars": 2.5
-    },
-    "rolling": {
-     "official": {
-      "maps": 2,
-      "ark": 0.98,
-      "kd": 0.75,
-      "kpr": 0.66,
-      "adr": 77.8,
-      "entryPM": -4,
-      "clutch": 0,
-      "multi": 4,
-      "udr": 3.1,
-      "fpr": 0.1
-     }
-    },
-    "plus": {},
-    "rolePlus": null,
-    "off": {
-     "maps": 2,
-     "ark": 0.98,
-     "kd": 0.75,
-     "kpr": 0.66,
-     "adr": 77.8,
-     "entryPM": -4,
-     "clutch": 0,
-     "multi": 4,
-     "udr": 3.1,
-     "fpr": 0.1,
-     "rolePlus": null
-    }
-   },
-   {
-    "nickname": "mIKEY-_-",
-    "id": "b76982b5-6b55-4976-9fd7-ad9e25181615",
-    "country": "us",
-    "level": 10,
-    "elo": 2686,
-    "avatar": "https://distribution.faceit-cdn.net/images/42ff09c7-1276-4f42-97df-b67ee402608d.jpg",
-    "role": null,
     "trend": {
-     "last20": 1.1,
-     "last100": 1.07,
+     "last20": 0.94,
+     "last100": 0.91,
      "delta": 0.03,
      "flag": null
     },
-    "form": 1.07,
-    "formMaps": 30,
+    "form": 0.91,
+    "formMaps": 55,
     "talent": {
-     "exact": 3.68,
+     "exact": 2.17,
+     "stars": 2
+    },
+    "rolling": {
+     "official": {
+      "maps": 14,
+      "ark": 0.96,
+      "kd": 0.9,
+      "kpr": 0.65,
+      "adr": 71.9,
+      "entryPM": 3,
+      "clutch": 7,
+      "multi": 11,
+      "udr": 4.1,
+      "fpr": 0.15,
+      "entryPlus": 102,
+      "duelPlus": 94,
+      "multiPlus": 94,
+      "clutchPlus": 100,
+      "utilPlus": 91,
+      "awpPlus": 95,
+      "survPlus": 97,
+      "entryPct": 53
+     }
+    },
+    "plus": {
+     "entryPlus": 102,
+     "duelPlus": 94,
+     "multiPlus": 94,
+     "clutchPlus": 100,
+     "utilPlus": 91,
+     "awpPlus": 95,
+     "survPlus": 97,
+     "entryPct": 53
+    },
+    "rolePlus": 91,
+    "off": {
+     "maps": 14,
+     "ark": 0.96,
+     "kd": 0.9,
+     "kpr": 0.65,
+     "adr": 71.9,
+     "entryPM": 3,
+     "clutch": 7,
+     "multi": 11,
+     "udr": 4.1,
+     "fpr": 0.15,
+     "entryPlus": 102,
+     "duelPlus": 94,
+     "multiPlus": 94,
+     "clutchPlus": 100,
+     "utilPlus": 91,
+     "awpPlus": 95,
+     "survPlus": 97,
+     "entryPct": 53,
+     "rolePlus": 91
+    }
+   },
+   {
+    "nickname": "Saintz",
+    "id": "58dd3079-9cfe-486f-8476-a59c62810bf3",
+    "country": "us",
+    "level": 10,
+    "elo": 2557,
+    "avatar": "https://distribution.faceit-cdn.net/images/6b38780f-8f90-409c-8b41-bfc7ffccfd6f.jpeg",
+    "role": {
+     "role": "rifler",
+     "sniper": 0,
+     "entry": 0.2,
+     "flash": 0.45,
+     "util": 0.27,
+     "clutch": 0.03,
+     "mix": {
+      "awp": 0,
+      "entry": 12,
+      "support": 9,
+      "lurker": 3,
+      "rifler": 76
+     },
+     "maps": 16,
+     "days": 90
+    },
+    "trend": {
+     "last20": 1,
+     "last100": 1.03,
+     "delta": -0.03,
+     "flag": null
+    },
+    "form": 1.03,
+    "formMaps": 61,
+    "talent": {
+     "exact": 3.32,
      "stars": 3.5
     },
     "rolling": {
      "official": {
-      "maps": 2,
-      "ark": 0.99,
-      "kd": 0.92,
-      "kpr": 0.56,
-      "adr": 54.2,
-      "entryPM": -1,
-      "clutch": 0,
-      "multi": 0,
-      "udr": 1.5,
-      "fpr": 0.41
-     }
-    },
-    "plus": {},
-    "rolePlus": null,
-    "off": {
-     "maps": 2,
-     "ark": 0.99,
-     "kd": 0.92,
-     "kpr": 0.56,
-     "adr": 54.2,
-     "entryPM": -1,
-     "clutch": 0,
-     "multi": 0,
-     "udr": 1.5,
-     "fpr": 0.41,
-     "rolePlus": null
-    }
-   },
-   {
-    "nickname": "-BMoney-",
-    "id": "36c66368-3622-4f17-99c7-f674de0ff89b",
-    "country": "us",
-    "level": 10,
-    "elo": 2001,
-    "avatar": "https://distribution.faceit-cdn.net/images/9bdb2164-cfbe-427d-b1b0-888b1f2e5f04.jpg",
-    "role": null,
-    "trend": null,
-    "form": null,
-    "formMaps": 0,
-    "talent": {
-     "exact": 1.86,
-     "stars": 2
-    },
-    "rolling": {
-     "official": null
-    },
-    "plus": {},
-    "rolePlus": null,
-    "off": null
-   },
-   {
-    "nickname": "Beasty_",
-    "id": "d9273e0f-f240-4003-9a59-14fd7cc02a28",
-    "country": "us",
-    "level": 10,
-    "elo": 2198,
-    "avatar": "https://distribution.faceit-cdn.net/images/e0a2e1a2-4715-428e-8210-0eeca337dbba.jpeg",
-    "role": null,
-    "trend": {
-     "last20": 0.87,
-     "last100": 0.87,
-     "delta": 0,
-     "flag": null
-    },
-    "form": 0.87,
-    "formMaps": 12,
-    "talent": {
-     "exact": 2.19,
-     "stars": 2
-    },
-    "rolling": {
-     "official": {
-      "maps": 4,
-      "ark": 0.95,
-      "kd": 0.69,
-      "kpr": 0.52,
-      "adr": 54.5,
-      "entryPM": -1,
+      "maps": 16,
+      "ark": 1.01,
+      "kd": 1,
+      "kpr": 0.71,
+      "adr": 74.7,
+      "entryPM": 3,
       "clutch": 1,
-      "multi": 3,
-      "udr": 2.6,
-      "fpr": 0.79
+      "multi": 14,
+      "udr": 1.6,
+      "fpr": 0.27,
+      "entryPlus": 102,
+      "duelPlus": 101,
+      "multiPlus": 101,
+      "clutchPlus": 86,
+      "utilPlus": 86,
+      "awpPlus": 94,
+      "survPlus": 96,
+      "entryPct": 52
      }
     },
-    "plus": {},
-    "rolePlus": null,
+    "plus": {
+     "entryPlus": 102,
+     "duelPlus": 101,
+     "multiPlus": 101,
+     "clutchPlus": 86,
+     "utilPlus": 86,
+     "awpPlus": 94,
+     "survPlus": 96,
+     "entryPct": 52
+    },
+    "rolePlus": 104,
     "off": {
-     "maps": 4,
-     "ark": 0.95,
-     "kd": 0.69,
-     "kpr": 0.52,
-     "adr": 54.5,
-     "entryPM": -1,
+     "maps": 16,
+     "ark": 1.01,
+     "kd": 1,
+     "kpr": 0.71,
+     "adr": 74.7,
+     "entryPM": 3,
      "clutch": 1,
-     "multi": 3,
-     "udr": 2.6,
-     "fpr": 0.79,
-     "rolePlus": null
+     "multi": 14,
+     "udr": 1.6,
+     "fpr": 0.27,
+     "entryPlus": 102,
+     "duelPlus": 101,
+     "multiPlus": 101,
+     "clutchPlus": 86,
+     "utilPlus": 86,
+     "awpPlus": 94,
+     "survPlus": 96,
+     "entryPct": 52,
+     "rolePlus": 104
     }
    }
   ],
