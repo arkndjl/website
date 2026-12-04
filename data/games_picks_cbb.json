@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-04T04:14:24Z",
+ "asof": "2026-12-04T04:20:21Z",
  "recenter": {
-  "2026-12-04": 0.65
+  "2026-12-04": 0.64
  },
  "monitor": {
   "clocks": {
@@ -1494,12 +1494,12 @@
     }
    },
    "total | conf: BSky": {
-    "n": 0,
-    "window": 0,
-    "mean": null,
+    "n": 1,
+    "window": 1,
+    "mean": 0.0012,
     "t": null,
     "p": null,
-    "days": 0,
+    "days": 1,
     "sd": 0.0852,
     "cusum": 0.0,
     "cusumMax": 0.0,
@@ -1509,7 +1509,7 @@
     "why": "",
     "drift": {
      "mu1": 0.0,
-     "n": 0,
+     "n": 1,
      "sd": 0.0852,
      "rho": 0.054,
      "lo": -2.944,
@@ -1906,30 +1906,30 @@
   "since": "2026-11-11T20:00:00Z",
   "why": null,
   "pooled": {
-   "n": 434,
-   "days": 22,
-   "llr": -0.053,
+   "n": 435,
+   "days": 23,
+   "llr": -0.111,
    "lo": -2.944,
    "hi": 2.944,
    "state": "paused",
    "at": "2026-11-16",
    "sd": 0.12,
    "rho": 0.05,
-   "real": 0.195,
+   "real": 0.194,
    "realSe": 0.194,
    "clvRet": -0.001,
    "evDU": 0.0227
   },
   "back": {
-   "n": 315,
+   "n": 316,
    "clvRet": 0.013,
    "t": 1.8,
-   "days": 19
+   "days": 20
   }
  },
  "model": {
   "asof": "2026-12-03T21:14:02Z",
-  "ageH": 7.0,
+  "ageH": 7.1,
   "stale": false
  },
  "picks": [
@@ -1980,7 +1980,7 @@
    "x": 5.0,
    "why": "no edge at -121",
    "m": 38.2,
-   "tm": 136.8
+   "tm": 136.9
   },
   {
    "id": "401924797",
@@ -1996,7 +1996,7 @@
    "x": 3.5,
    "why": "no edge at -112",
    "m": 7.0,
-   "tm": 142.6
+   "tm": 142.7
   },
   {
    "id": "401909801",
@@ -2012,23 +2012,23 @@
    "x": 4.0,
    "why": "edge under 4 (tier: power)",
    "m": 13.3,
-   "tm": 145.1
+   "tm": 145.2
   },
   {
-   "id": "401921193",
+   "id": "401925832",
    "sport": "cbb",
-   "kick": "2026-12-05T00:00:00Z",
-   "home": "Iona",
-   "away": "Quinnipiac",
-   "mk": "total",
-   "side": "over",
-   "line": 132.5,
-   "price": -121.0,
-   "edge": 1.8,
-   "x": 2.0,
-   "why": "edge under 2 (conf: Metro)",
-   "m": 3.1,
-   "tm": 134.3
+   "kick": "2026-12-05T01:00:00Z",
+   "home": "North Texas",
+   "away": "Bradley",
+   "mk": "spread",
+   "side": "home",
+   "line": 8.5,
+   "price": -131.0,
+   "edge": 4.6,
+   "x": 5.0,
+   "why": "edge under 5 (line: 4-9)",
+   "m": 13.1,
+   "tm": 131.4
   },
   {
    "id": "401921099",
@@ -2044,7 +2044,7 @@
    "x": 5.0,
    "why": "edge under 5 (line: <4)",
    "m": 2.7,
-   "tm": 156.2
+   "tm": 156.3
   },
   {
    "id": "401917557",
@@ -2060,39 +2060,23 @@
    "x": 5.0,
    "why": "edge under 5 (line: 4-9)",
    "m": 8.6,
-   "tm": 143.4
+   "tm": 143.5
   },
   {
-   "id": "401913532",
+   "id": "401920925",
    "sport": "cbb",
-   "kick": "2026-12-05T00:00:00Z",
-   "home": "Illinois",
-   "away": "UConn",
+   "kick": "2026-12-04T23:30:00Z",
+   "home": "Niagara",
+   "away": "Mount St. Mary's",
    "mk": "total",
    "side": "over",
-   "line": 161.5,
-   "price": -131.0,
-   "edge": 4.0,
-   "x": 5.0,
-   "why": "edge under 5 (tier: power)",
-   "m": 7.5,
-   "tm": 165.5
-  },
-  {
-   "id": "401925832",
-   "sport": "cbb",
-   "kick": "2026-12-05T01:00:00Z",
-   "home": "North Texas",
-   "away": "Bradley",
-   "mk": "spread",
-   "side": "home",
-   "line": 9.5,
-   "price": 105.0,
-   "edge": 3.6,
-   "x": 4.5,
-   "why": "edge under 4.5 (line: 9-15)",
-   "m": 13.1,
-   "tm": 131.3
+   "line": 144.5,
+   "price": -126.0,
+   "edge": 1.6,
+   "x": 2.0,
+   "why": "edge under 2 (conf: Metro)",
+   "m": 2.9,
+   "tm": 146.1
   },
   {
    "id": "401924765",
@@ -2108,23 +2092,23 @@
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
    "m": 10.6,
-   "tm": 143.5
+   "tm": 143.6
   },
   {
-   "id": "401920925",
+   "id": "401913532",
    "sport": "cbb",
-   "kick": "2026-12-04T23:30:00Z",
-   "home": "Niagara",
-   "away": "Mount St. Mary's",
+   "kick": "2026-12-05T00:00:00Z",
+   "home": "Illinois",
+   "away": "UConn",
    "mk": "total",
    "side": "over",
-   "line": 144.5,
-   "price": -112.0,
-   "edge": 1.5,
-   "x": 2.0,
-   "why": "edge under 2 (conf: Metro)",
-   "m": 2.9,
-   "tm": 146.0
+   "line": 162.5,
+   "price": -121.0,
+   "edge": 3.1,
+   "x": 5.0,
+   "why": "edge under 5 (tier: power)",
+   "m": 7.5,
+   "tm": 165.6
   },
   {
    "id": "401924812",
@@ -2140,16 +2124,32 @@
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
    "m": 2.5,
-   "tm": 150.1
+   "tm": 150.2
+  },
+  {
+   "id": "401921193",
+   "sport": "cbb",
+   "kick": "2026-12-05T00:00:00Z",
+   "home": "Iona",
+   "away": "Quinnipiac",
+   "mk": "total",
+   "side": "over",
+   "line": 133.5,
+   "price": -112.0,
+   "edge": 0.9,
+   "x": 2.0,
+   "why": "edge under 2 (conf: Metro)",
+   "m": 3.1,
+   "tm": 134.4
   }
  ],
  "games": {
   "401913532": {
    "mk": "total",
    "side": "over",
-   "line": 161.5,
-   "price": -131.0,
-   "edge": 4.0,
+   "line": 162.5,
+   "price": -121.0,
+   "edge": 3.1,
    "ev": null,
    "units": 0.0,
    "home": "Illinois",
@@ -2207,9 +2207,9 @@
   "401925832": {
    "mk": "spread",
    "side": "home",
-   "line": 9.5,
-   "price": 105.0,
-   "edge": 3.6,
+   "line": 8.5,
+   "price": -131.0,
+   "edge": 4.6,
    "ev": null,
    "units": 0.0,
    "home": "North Texas",
@@ -2243,9 +2243,9 @@
   "401921193": {
    "mk": "total",
    "side": "over",
-   "line": 132.5,
-   "price": -121.0,
-   "edge": 1.8,
+   "line": 133.5,
+   "price": -112.0,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "Iona",
@@ -2268,8 +2268,8 @@
    "mk": "total",
    "side": "over",
    "line": 144.5,
-   "price": -112.0,
-   "edge": 1.5,
+   "price": -126.0,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "Niagara",
@@ -2329,23 +2329,23 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 33308,
+  "snapshots": 33313,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 918,
-    "clvRet": 0.0114,
-    "clvT": 1.43,
-    "clv": 1.17,
+    "clvRet": 0.0107,
+    "clvT": 1.34,
+    "clv": 1.16,
     "beat": 0.416,
-    "still": 0.232
+    "still": 0.222
    },
    {
     "when": "6-24h",
-    "clvN": 6918,
+    "clvN": 6920,
     "clvRet": -0.0114,
-    "clvT": -6.12,
-    "clv": 0.56,
+    "clvT": -6.14,
+    "clv": 0.55,
     "beat": 0.379,
     "still": 0.39
    },
@@ -21542,7 +21542,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-04T04:14:24Z",
+ "checked": "2026-12-04T04:20:21Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
