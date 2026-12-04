@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-04T16:55:57Z",
+ "asof": "2026-12-04T17:16:18Z",
  "recenter": {
-  "2026-12-04": 0.75,
+  "2026-12-04": 0.73,
   "2026-12-05": 0.58
  },
  "monitor": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-04T16:29:22Z",
-  "ageH": 0.4,
+  "ageH": 0.8,
   "stale": false
  },
  "picks": [],
@@ -1994,10 +1994,10 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 4.5,
    "x": 3.5,
-   "why": "no edge at -121",
+   "why": "no edge at -112",
    "m": 7.0,
    "tm": 142.6
   },
@@ -2010,10 +2010,10 @@
    "mk": "total",
    "side": "over",
    "line": 139.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.4,
    "x": 2.0,
-   "why": "no edge at -121",
+   "why": "no edge at -116",
    "m": 3.4,
    "tm": 141.9
   },
@@ -2138,28 +2138,12 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 3.0,
    "x": 4.0,
    "why": "edge under 4 (tier: power)",
    "m": 7.5,
    "tm": 165.5
-  },
-  {
-   "id": "401920925",
-   "sport": "cbb",
-   "kick": "2026-12-04T23:30:00Z",
-   "home": "Niagara",
-   "away": "Mount St. Mary's",
-   "mk": "total",
-   "side": "over",
-   "line": 144.5,
-   "price": -121.0,
-   "edge": 1.5,
-   "x": 2.0,
-   "why": "edge under 2 (conf: Metro)",
-   "m": 2.9,
-   "tm": 146.0
   },
   {
    "id": "401911708",
@@ -2176,22 +2160,6 @@
    "why": "edge under 7",
    "m": 3.5,
    "tm": 159.7
-  },
-  {
-   "id": "401925899",
-   "sport": "cbb",
-   "kick": "2026-12-05T01:30:00Z",
-   "home": "Norfolk State",
-   "away": "Florida A&M",
-   "mk": "total",
-   "side": "over",
-   "line": 136.5,
-   "price": -121.0,
-   "edge": 3.2,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": 5.8,
-   "tm": 139.7
   },
   {
    "id": "401911314",
@@ -2306,6 +2274,22 @@
    "tm": 162.7
   },
   {
+   "id": "401925899",
+   "sport": "cbb",
+   "kick": "2026-12-05T01:30:00Z",
+   "home": "Norfolk State",
+   "away": "Florida A&M",
+   "mk": "total",
+   "side": "over",
+   "line": 137.5,
+   "price": -112.0,
+   "edge": 2.2,
+   "x": 7.0,
+   "why": "edge under 7",
+   "m": 5.8,
+   "tm": 139.7
+  },
+  {
    "id": "401926138",
    "sport": "cbb",
    "kick": "2026-12-06T04:30:00Z",
@@ -2320,6 +2304,22 @@
    "why": "edge under 6.5 (tier: mixed)",
    "m": 0.5,
    "tm": 154.5
+  },
+  {
+   "id": "401920925",
+   "sport": "cbb",
+   "kick": "2026-12-04T23:30:00Z",
+   "home": "Niagara",
+   "away": "Mount St. Mary's",
+   "mk": "total",
+   "side": "over",
+   "line": 145.5,
+   "price": -116.0,
+   "edge": 0.5,
+   "x": 2.0,
+   "why": "edge under 2 (conf: Metro)",
+   "m": 2.9,
+   "tm": 146.0
   }
  ],
  "games": {
@@ -2327,7 +2327,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 3.0,
    "ev": null,
    "units": 0.0,
@@ -2495,7 +2495,7 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 4.5,
    "ev": null,
    "units": 0.0,
@@ -2506,9 +2506,9 @@
   "401920925": {
    "mk": "total",
    "side": "over",
-   "line": 144.5,
-   "price": -121.0,
-   "edge": 1.5,
+   "line": 145.5,
+   "price": -116.0,
+   "edge": 0.5,
    "ev": null,
    "units": 0.0,
    "home": "Niagara",
@@ -2518,9 +2518,9 @@
   "401925899": {
    "mk": "total",
    "side": "over",
-   "line": 136.5,
-   "price": -121.0,
-   "edge": 3.2,
+   "line": 137.5,
+   "price": -112.0,
+   "edge": 2.2,
    "ev": null,
    "units": 0.0,
    "home": "Norfolk State",
@@ -2531,7 +2531,7 @@
    "mk": "total",
    "side": "over",
    "line": 139.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -2664,22 +2664,22 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 33526,
+  "snapshots": 33537,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 935,
-    "clvRet": 0.0098,
-    "clvT": 1.23,
+    "clvN": 937,
+    "clvRet": 0.0096,
+    "clvT": 1.21,
     "clv": 1.15,
-    "beat": 0.41,
-    "still": 0.228
+    "beat": 0.409,
+    "still": 0.229
    },
    {
     "when": "6-24h",
-    "clvN": 7016,
+    "clvN": 7020,
     "clvRet": -0.0123,
-    "clvT": -6.69,
+    "clvT": -6.7,
     "clv": 0.54,
     "beat": 0.375,
     "still": 0.391
@@ -21885,7 +21885,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-04T16:55:57Z",
+ "checked": "2026-12-04T17:16:18Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
