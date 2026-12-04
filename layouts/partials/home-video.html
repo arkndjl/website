@@ -89,6 +89,7 @@
 </div>
 <style>
 .hvid{margin:0 auto 40px;max-width:760px}
+.hvid__skin,.hvid__skin *{word-break:normal;overflow-wrap:normal}
 .hvid__skin{--hv-lil:#c8c7ff;--hv-teal:#7fffd4;--hv-hi:#e9e6ff;--hv-mid:#8f84d6;--hv-lo:#4a3a86;--hv-ink:#120c22;
   display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin:8px;padding:10px;
   background:repeating-linear-gradient(180deg,#5a4a9a 0 2px,#54448f 2px 4px);
@@ -98,7 +99,7 @@
 .hvid__bezel{padding:6px;background:var(--hv-ink);box-shadow:inset 2px 2px 0 var(--hv-lo),inset -2px -2px 0 var(--hv-hi),0 0 0 2px var(--hv-ink)}
 .hvid__screen{box-shadow:0 0 0 2px var(--hv-lo)}
 .hvid__btn--sm{width:28px}
-.hvid__vol{height:22px}
+.hvid__vol{height:26px;flex:none}
 .hvid__deck:fullscreen,.hvid__deck.is-max{justify-content:center;padding:12px;background:var(--hv-ink)}
 .hvid__deck:fullscreen .hvid__bezel,.hvid__deck.is-max .hvid__bezel{flex:1;display:flex;min-height:0}
 .hvid__deck:fullscreen .hvid__screen,.hvid__deck.is-max .hvid__screen{flex:1;aspect-ratio:auto}
@@ -107,6 +108,7 @@
 .hvid__fill{position:absolute;left:2px;top:2px;bottom:2px;width:0;max-width:calc(100% - 4px);background:repeating-linear-gradient(90deg,var(--hv-teal) 0 4px,transparent 4px 6px)}
 .hvid__head{position:absolute;top:-2px;left:0;width:10px;height:16px;margin-left:-5px;background:var(--hv-lil);box-shadow:inset -2px -2px 0 var(--hv-lo),inset 2px 2px 0 #fff}
 .hvid__ctl{display:flex;align-items:center;gap:6px}
+.hvid__ctl>*{flex:none}
 .hvid__btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:26px;padding:0;cursor:pointer;color:var(--hv-ink);
   background:repeating-linear-gradient(180deg,var(--hv-hi) 0 6px,var(--hv-lil) 6px 12px,#ada9ec 12px 26px);border:0;
   box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 var(--hv-lo),0 0 0 2px var(--hv-ink)}
@@ -114,7 +116,7 @@
 .hvid__btn--main{width:46px;color:#1a5c4a}
 .hvid__btn:hover,.hvid__btn:focus-visible{color:#5b46c2;outline:none}
 .hvid__btn:active,.hvid__btn.is-on{box-shadow:inset 2px 2px 0 var(--hv-lo),inset -2px -2px 0 #fff,0 0 0 2px var(--hv-ink)}
-.hvid__grille{flex:1;height:18px;margin-left:6px;background:radial-gradient(var(--hv-ink) 1px,transparent 1.5px) 0 0/4px 4px}
+.hvid__grille{flex:1 1 0!important;min-width:0;height:18px;margin-left:6px;background:radial-gradient(var(--hv-ink) 1px,transparent 1.5px) 0 0/4px 4px}
 .hvid__led{width:8px;height:8px;background:#2a2050;box-shadow:0 0 0 2px var(--hv-ink)}
 .hvid.is-play .hvid__led{background:var(--hv-teal);animation:hvled 1s steps(2) infinite}
 @keyframes hvled{50%{background:#2f8f74}}
@@ -131,14 +133,15 @@
 .hvid__marq{overflow:hidden;white-space:nowrap;font-size:.85em}
 .hvid__marq span{display:inline-block;padding-left:100%;animation:hvmq 14s steps(140) infinite}
 @keyframes hvmq{to{transform:translateX(-100%)}}
-.hvid__lcd-bot{display:flex;align-items:center;gap:8px;font-size:.72em;letter-spacing:.06em}
+.hvid__lcd-bot{display:flex;align-items:center;gap:8px;min-width:0;font-size:.72em;letter-spacing:.06em}
 .hvid__date{flex:none;font-style:normal;color:#4fbf9c;white-space:nowrap}
-.hvid__ch{font-weight:normal;padding:0 3px;color:#000;white-space:nowrap}
+.hvid__ch{flex:none;font-weight:normal;padding:0 3px;color:#000;white-space:nowrap}
 .hvid__ch--laursen{background:#7fffd4}
 .hvid__ch--arkndjl{background:#c8c7ff}
 .hvid__ch--ytst{background:#e6c3ff}
-.hvid__modes{display:flex;gap:4px}
-.hvid__modes button{flex:1 1 auto;font:inherit;font-size:.7em;letter-spacing:.04em;padding:2px 4px;cursor:pointer;color:var(--hv-ink);background:#ada9ec;border:0;
+.hvid__modes{display:flex;gap:4px;padding:2px;margin:-2px;overflow-x:auto;scrollbar-width:none}
+.hvid__modes::-webkit-scrollbar{display:none}
+.hvid__modes button{flex:1 0 auto;white-space:nowrap;font:inherit;font-size:.7em;letter-spacing:.04em;padding:2px 4px;cursor:pointer;color:var(--hv-ink);background:#ada9ec;border:0;
   box-shadow:inset 2px 2px 0 var(--hv-hi),inset -2px -2px 0 var(--hv-lo),0 0 0 2px var(--hv-ink)}
 .hvid__modes button[aria-pressed="true"]{color:var(--hv-teal);background:var(--hv-ink);box-shadow:inset 2px 2px 0 #000,inset -2px -2px 0 var(--hv-mid),0 0 0 2px var(--hv-ink)}
 .hvid__bar{display:flex;gap:4px;margin:0}
@@ -169,8 +172,10 @@
 .hvid__no{flex:none;width:2ch;color:var(--hv-mid)}
 .hvid__list a.is-on .hvid__no{color:var(--hv-ink)}
 .hvid__t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.hvid__list .hvid__ch{font-size:.85em}
-@media (max-width:684px){
+.hvid__list .hvid__ch{flex:none;font-size:.85em}
+.hvid .win__status>span:first-child{min-width:0}
+.hvid .win__status a{white-space:nowrap}
+@media (max-width:780px){
   .hvid{margin-bottom:28px}
   .hvid__skin{grid-template-columns:minmax(0,1fr);gap:8px;margin:6px;padding:8px}
   .hvid__side{display:contents}
@@ -179,7 +184,8 @@
   .hvid__modes{order:1}.hvid__bar{order:2}.hvid__list{order:3;max-height:114px}
   .hvid__bar input,.hvid__bar select{height:28px;font-size:.8em}.hvid__bar button{width:34px;height:28px}
   .hvid__time{font-size:1.5em}
-  .hvid__btn{width:40px;height:30px}.hvid__btn--main{width:52px}
+  .hvid__ctl{gap:5px}.hvid__ctl>.hvid__btn{flex:1 1 0;min-width:0;width:auto;height:30px}.hvid__btn--main{flex-grow:1.4!important}
+  .hvid__grille,.hvid__led{display:none}.hvid__vol{height:30px}
   .hvid__modes button{padding:4px}
 }
 @media (prefers-reduced-motion:reduce){.hvid__marq span{animation:none;padding-left:0}.hvid.is-play .hvid__eq i,.hvid.is-play .hvid__led{animation:none}}
