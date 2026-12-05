@@ -424,6 +424,10 @@
   undergraded against outcomes: held out on 2009-20 the top 25 by grade were graded 47.8 and became 47.2, and internationals
   at June ranks 6-14 became 39.3 where D-I players became 51.1 (`intl_bands.py`, retest `cbb_intl_rank_bands`). G League
   Ignite and Overtime Elite prospects are graded nowhere yet (retest `cbb_pro_path_prospects`).
+- International live rank map (Noah's call, Dec 5): the live grade averages over the June rank a board rank predicts, fit on No
+  Ceilings' board nearest Dec 5 with the shared matcher and returners left out (`attenuation()` in cbb_intl.py; bias against the
+  draft-day grade -1.9 to +0.2, squared error t -1.5 by class on Joksimovic's line, missed the -2 gate; retest `cbb_intl_rank_att`).
+  The D-I board stage still reads the first-board map until 120 days out (retest `cbb_board_att_dec`).
 - Tests and failures: `scripts/research/cbb_fvdist_dec02/` (`prereg.md` first). Failed: the end map by calendar, headline
   stretches, June rank inputs, age against class in the odds, a recruit top-five term; the minutes term in the odds passed with
   its size unfound (retests `cbb_map_weight_by_date`, `cbb_june_rank_inputs`, `cbb_odds_age_class`, `cbb_recruit_top5_gap`,

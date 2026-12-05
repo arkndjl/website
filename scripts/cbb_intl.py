@@ -28,7 +28,7 @@ Model: the college board's (scripts/cbb_fit.py): a continuation-ratio ladder P(3
 P(60+ | 50+), E[FV] = 20 + 10 x P(30+) + 10 x P(40+) + 10 x P(50+) + (mean FV of 60+ careers - 50) x P(60+). Drivers
 kept only if they lower out-of-sample deviance with whole players held out (cbb_fit.select). Board rank is the June
 consensus in training; the live boards are months earlier, so the live rank enters as the distribution of the June
-rank it predicts (No Ceilings' first board of each class 2019-26 against ESPN's final: slope, intercept and spread),
+rank it predicts (No Ceilings' December board of each class 2022-26 against ESPN's final, returners left out: slope, intercept and spread),
 averaged over that spread.
 
 Top of the scale: only a few dozen board internationals reached 50+ (seven reached 60+), too few to fit the two upper
@@ -551,19 +551,36 @@ def oos(rows, cols):
 
 
 def attenuation():
-    """the June consensus rank a preseason board rank predicts: -ln(ESPN final rank) on -ln(No Ceilings' first board
-    rank), 2019-2026 classes (a player off the final board sits at 1.5 x its depth)."""
-    nc = defaultdict(lambda: defaultdict(dict))
-    for r in read_csv(os.path.join(BOARDS, 'noceilings.csv')): nc[int(r['draft_year'])][r['board_date']][D.norm(r['name'])] = int(r['rank'])
-    es = defaultdict(dict)
+    """the June consensus rank a live board rank predicts: -ln(ESPN final rank) on -ln(No Ceilings' board nearest
+    Dec 5 of the year before), 2022-2026 classes, names joined by the shared matcher (scripts/names.py). A player on
+    the next class's boards went back and is left out; a player off the final board otherwise sits at 1.5 x its depth.
+    Dec 5 2026 (scripts/research/cbb_intl_dec05/att.py): the first-board map with exact names (returners and Alex /
+    Alexandre Sarr at No. 150) graded the live internationals 2 FV under the draft-day grade they became, held out by class."""
+    import datetime as dt
+    import names as NM
+    nc = defaultdict(lambda: defaultdict(list))
+    for r in read_csv(os.path.join(BOARDS, 'noceilings.csv')): nc[int(r['draft_year'])][r['board_date']].append((int(r['rank']), r['name']))
+    es = defaultdict(list)
     for r in read_csv(os.path.join(BOARDS, 'espn.csv')):
-        if r['rank']: es[int(r['draft_year'])][D.norm(r['name'])] = int(r['rank'])
+        if r['rank']: es[int(r['draft_year'])].append((int(r['rank']), r['name']))
+    nxt = defaultdict(set)
+    for r in read_csv(os.path.join(BOARDS, 'all_boards.csv')): nxt[int(r['draft_year'])].add(r['name'])
+    for f in os.listdir(LIVE_BOARDS):
+        if f.endswith('.csv'):
+            for r in read_csv(os.path.join(LIVE_BOARDS, f)): nxt[SEASON].add(r.get('name') or '')
+
+    def find(n, pool):
+        hit = [rk for rk, m in pool if NM.strength(n, m) >= 2]
+        return min(hit) if hit else None
     X, Y = [], []
     for y in range(2019, SEASON):
         if y not in nc or not es.get(y): continue
-        b = nc[y][min(nc[y])]; dep = max(es[y].values())
-        for k, rk in b.items():
-            X.append(-math.log(rk)); Y.append(-math.log(es[y].get(k, 1.5 * dep)))
+        d = min(nc[y], key=lambda s: abs((dt.date.fromisoformat(s) - dt.date(y - 1, 12, 5)).days))
+        dep = max(r for r, _ in es[y])
+        for rk, n in nc[y][d]:
+            j = find(n, es[y])
+            if j is None and any(NM.strength(n, m) >= 2 for m in nxt.get(y + 1, ())): continue
+            X.append(-math.log(rk)); Y.append(-math.log(j if j else 1.5 * dep))
     X, Y = np.array(X), np.array(Y)
     b, a = np.polyfit(X, Y, 1)
     s = float(np.std(Y - (a + b * X), ddof=2))
