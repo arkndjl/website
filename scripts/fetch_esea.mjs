@@ -478,6 +478,14 @@ if (champId && !champs.has(champId)) champs.set(champId, { id: champId });
 if (!champId) {
   console.log(`ESEA S${SEASON}: no championship found for 1NT yet`);
   // never an empty season over one on file (a finished season stays until the next one has a championship)
+  // once 1NT is out of the playoffs the finish is fixed (Dec 5): the stakes are read again from the bracket on file, so a
+  // season that ended before the next one is listed still shows its place, not the last sim's spread
+  try {
+    const all = (prev.bracket?.groups || []).flatMap(x => x.rounds.flatMap(r => r.m));
+    const tiers_ = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cs.json'), 'utf8')).eseaRewards?.tiers || [];
+    const po = all.length && prev.bracket.odds ? playoffStakes(all, TEAM_ID, () => 0.5, { N: 2000, tiers: tiers_ }) : null;
+    if (po && po.out && po.place) prev.bracket.odds = { ...prev.bracket.odds, po, title: 0, top4: 0, top2: 0 };
+  } catch (e) { console.log('playoff stakes:', e.message); }
   if (prev.season && prev.matches?.length) writeOut({ ...prev, asof: new Date().toISOString(), profile: prof });
   else writeOut({ season: SEASON, asof: new Date().toISOString(), matches: [], profile: prof });
   process.exit(0);
