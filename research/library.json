@@ -260,13 +260,13 @@
      "short": "An OLS on outcome FV for every under-22 in 33 leagues, plus academy and feeder leagues.",
      "body": [
       "The inputs kept include age, market value (deflated to the level of the fit seasons), GAR this season and last,",
-      "minutes share, club strength, scoring rate, height, position and PL2 minutes. 49,247 rows, 2013-20.",
+      "minutes share, club strength, scoring rate, height, position and PL2 minutes. 53,002 rows, 2013-20.",
       "The detailed position block (centre-back, full-back, defensive and attacking midfield, winger and striker, against central",
       "midfield) cuts season-out error by -0.10 (t = 3.9, 7 of 8 seasons), and the top 50 and forward tests are better too.",
       "The raw grade is the mean of the OLS grade and a gradient-boosted grade (300 trees of depth 3 on every design input,",
       "one set for each snapshot). Season-out error goes from 55.62 to 54.62 (t = 8.7, 8 of 8 seasons). The trees get no missing-height",
       "signal, and they see market values only as dated on a player's own lineups.",
-      "Held out by birth cohort, the error is 53.85, compared to 63.30 for age and market value alone (R² .43)."
+      "Held out by birth cohort, the error is 51.62, compared to 60.80 for age and market value alone (R² .43)."
      ],
      "where": "Soccer prospects board, fv model tab",
      "sports": [
@@ -1627,7 +1627,7 @@
       "The contender line is the league's top seed group: the CFP field in football, the top four seed lines in college basketball, and the top four seeds in each conference in the NBA, NFL and NHL (CFB 12 of 138, CBB 16 of 362, NFL 8 of 32, NBA 8 of 30, NHL 8 of 32). The floor is the bottom third of the league.",
       "CONTENDER is inside the line the first two seasons. LAST CALL is inside it the first season only. ASCENDING is outside it the first season and inside it in season two or three, or up a sixth of the league or more into the top half by season three. REBUILD is in the bottom third all three seasons, and HOLDING is everything else.",
       "It reads projections that passed their own held-out tests (the roster chain, value under contract), so it has no test of its own.",
-      "Now: CFB 9 contender, 3 last call, 6 ascending, 75 holding, 45 rebuild; CBB 14 contender, 2 last call, 4 ascending, 228 holding, 114 rebuild; NFL 6 contender, 2 last call, 3 ascending, 14 holding, 7 rebuild; NBA 7 contender, 1 last call, 3 ascending, 11 holding, 8 rebuild; NHL 5 contender, 3 last call, 7 ascending, 10 holding, 7 rebuild."
+      "Now: CFB 9 contender, 3 last call, 6 ascending, 75 holding, 45 rebuild; CBB 14 contender, 2 last call, 3 ascending, 228 holding, 115 rebuild; NFL 6 contender, 2 last call, 3 ascending, 14 holding, 7 rebuild; NBA 7 contender, 1 last call, 3 ascending, 11 holding, 8 rebuild; NHL 5 contender, 3 last call, 7 ascending, 10 holding, 7 rebuild."
      ],
      "where": "team builder GFX cards: CFB, CBB, NFL, NBA, NHL",
      "sports": [
@@ -4042,7 +4042,7 @@
   },
   {
    "board": "Soccer prospects",
-   "note": "The outcome is the best three GAR seasons at ages 22-26, by rarity within a birth year and position group (players who were 22 in 2013-21). pct is the share of the live pool of 31,548 under-22s. Stretch: the headline is the mean up to 64.8, then a straight line to 80 at 71.8 (an 80 about once every 5 seasons).",
+   "note": "The outcome is the best three GAR seasons at ages 22-26, by rarity within a birth year and position group (players who were 22 in 2013-21). pct is the share of the live pool of 31,560 under-22s. Stretch: the headline is the mean up to 64.8, then a straight line to 80 at 71.8 (an 80 about once every 5 seasons).",
    "cols": [
     "FV",
     "meaning",
@@ -4055,70 +4055,70 @@
      "80",
      "peak GAR a season GK 20.0 / D 16.3 / M 16.6 / F 15.7",
      "one in two birth years at the position",
-     "1 of 31,548 (<0.01%)",
+     "none live",
      "-"
     ],
     [
      "75",
      "peak GAR a season GK 20.0 / D 14.9 / M 15.9 / F 15.0",
      "the best of a birth year at the position",
-     "1 of 31,548 (<0.01%)",
+     "1 of 31,560 (<0.01%)",
      "-"
     ],
     [
      "70",
      "peak GAR a season GK 15.2 / D 13.3 / M 14.0 / F 13.4",
      "top 3 of a birth year at the position",
-     "1 of 31,548 (<0.01%)",
+     "1 of 31,560 (<0.01%)",
      "-"
     ],
     [
      "65",
      "peak GAR a season GK 12.2 / D 11.8 / M 11.6 / F 10.6",
      "top 8 at the position",
-     "2 of 31,548 (<0.01%)",
+     "1 of 31,560 (<0.01%)",
      "65-69: 67.1 -> 67.8 (n 15, 50+ 100%)"
     ],
     [
      "60",
      "peak GAR a season GK 10.3 / D 10.2 / M 9.3 / F 8.8",
      "top 20 at the position",
-     "18 of 31,548 (0.06%)",
+     "13 of 31,560 (0.04%)",
      "60-64: 62.2 -> 61.6 (n 70, 50+ 94%)"
     ],
     [
      "55",
      "peak GAR a season GK 6.9 / D 8.4 / M 7.5 / F 7.2",
      "top 45 at the position",
-     "45 of 31,548 (0.14%)",
+     "33 of 31,560 (0.10%)",
      "55-59: 57.4 -> 57.1 (n 131, 50+ 81%)"
     ],
     [
      "50",
      "peak GAR a season GK 5.5 / D 6.7 / M 5.8 / F 5.7",
      "top 90 (big-five regular) at the position",
-     "110 of 31,548 (0.35%)",
+     "80 of 31,560 (0.25%)",
      "50-54: 52.1 -> 51.4 (n 338, 50+ 59%)"
     ],
     [
      "45",
      "peak GAR a season GK 3.9 / D 5.4 / M 4.5 / F 4.6",
      "top 150 at the position",
-     "227 of 31,548 (0.72%)",
+     "184 of 31,560 (0.58%)",
      "45-49: 47.3 -> 47.4 (n 623, 50+ 44%)"
     ],
     [
      "40",
      "peak GAR a season GK 2.8 / D 4.3 / M 3.5 / F 3.4",
      "top 250 (top-flight regular) at the position",
-     "432 of 31,548 (1.4%)",
+     "385 of 31,560 (1.2%)",
      "40-44: 42.2 -> 41.8 (n 1066, 50+ 26%)"
     ],
     [
      "30",
      "some senior value",
      "-",
-     "1,750 of 31,548 (5.5%)",
+     "1,617 of 31,560 (5.1%)",
      "30-34: 32.2 -> 32.5 (n 4378, 50+ 8%)"
     ],
     [
