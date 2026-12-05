@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-05T22:54Z",
+ "asof": "2026-12-05T22:59Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -634,8 +634,8 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 12,
-     "rows": 2177
+     "flags": 17,
+     "rows": 2186
     },
     "static/data/nfl-fantasy.json": {
      "flags": 7,
@@ -659,6 +659,24 @@
     }
    },
    "flags": [
+    {
+     "d": "2026-11-10",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Joins Arizona's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-10",
+      "head": "Joins Arizona's practice squad",
+      "kind": "practice"
+     },
+     "pid": "10208",
+     "player": "Phillip Dorsett II",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "ARI"
+    },
     {
      "d": "2026-10-24",
      "field": "depth",
@@ -748,6 +766,24 @@
      "pos": "CB",
      "rotowire": "TEN",
      "site": "KC"
+    },
+    {
+     "d": "2026-11-26",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Back with LAC on practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-26",
+      "head": "Back with LAC on practice squad",
+      "kind": "practice"
+     },
+     "pid": "18645",
+     "player": "Theo Wease Jr.",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "LAC"
     },
     {
      "d": "2026-11-16",
@@ -840,6 +876,24 @@
      "site": "PIT"
     },
     {
+     "d": "2026-11-30",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Back to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-30",
+      "head": "Back to practice squad",
+      "kind": "practice"
+     },
+     "pid": "15846",
+     "player": "Velus Jones Jr.",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "SEA"
+    },
+    {
      "d": "2026-08-30",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
@@ -858,22 +912,58 @@
      "site": "SEA"
     },
     {
-     "d": "2026-11-30",
+     "d": "2026-10-19",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
      "flag": "practice",
-     "head": "Back to practice squad",
+     "head": "Reverts to Tampa Bay's practice squad",
      "kind": "practice",
      "move": {
-      "d": "2026-11-30",
-      "head": "Back to practice squad",
+      "d": "2026-10-19",
+      "head": "Reverts to Tampa Bay's practice squad",
       "kind": "practice"
      },
-     "pid": "15846",
-     "player": "Velus Jones Jr.",
-     "pos": "KR",
+     "pid": "17919",
+     "player": "Josh Williams",
+     "pos": "RB",
      "rotowire": "FA",
-     "site": "SEA"
+     "site": "TB"
+    },
+    {
+     "d": "2026-10-26",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-10-26",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "14641",
+     "player": "K.J. Osborn",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "TEN"
+    },
+    {
+     "d": "2026-10-07",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Joins Washington's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-10-07",
+      "head": "Joins Washington's practice squad",
+      "kind": "practice"
+     },
+     "pid": "19677",
+     "player": "Nick DeGennaro",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "WAS"
     },
     {
      "d": "2026-11-29",
@@ -5342,7 +5432,7 @@
    ],
    "joined": 0,
    "players": 2369,
-   "rows": 8223
+   "rows": 8232
   },
   "nhl": {
    "by_file": {
