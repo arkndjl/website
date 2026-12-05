@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-05T16:49:39Z",
+ "asof": "2026-12-05T16:52:06Z",
  "recenter": {
-  "2026-12-05": 0.7
+  "2026-12-05": 0.71
  },
  "monitor": {
   "clocks": {
@@ -2198,6 +2198,22 @@
    "tm": 145.4
   },
   {
+   "id": "401919211",
+   "sport": "cbb",
+   "kick": "2026-12-05T19:00:00Z",
+   "home": "IU Indianapolis",
+   "away": "Oakland",
+   "mk": "spread",
+   "side": "home",
+   "line": -2.5,
+   "price": -131.0,
+   "edge": 5.2,
+   "x": 4.0,
+   "why": "no edge at -131",
+   "m": 2.7,
+   "tm": 155.5
+  },
+  {
    "id": "401929280",
    "sport": "cbb",
    "kick": "2026-12-06T00:30:00Z",
@@ -2326,22 +2342,6 @@
    "tm": 148.2
   },
   {
-   "id": "401919211",
-   "sport": "cbb",
-   "kick": "2026-12-05T19:00:00Z",
-   "home": "IU Indianapolis",
-   "away": "Oakland",
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -103.0,
-   "edge": 4.2,
-   "x": 4.0,
-   "why": "no edge at -103",
-   "m": 2.7,
-   "tm": 155.5
-  },
-  {
    "id": "401909754",
    "sport": "cbb",
    "kick": "2026-12-05T17:00:00Z",
@@ -2391,7 +2391,7 @@
    "mk": "spread",
    "side": "away",
    "line": -3.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.2,
    "ev": null,
    "units": 0.0,
@@ -2426,9 +2426,9 @@
   "401909497": {
    "mk": "total",
    "side": "under",
-   "line": 156.5,
-   "price": -107.0,
-   "edge": 3.3,
+   "line": 157.5,
+   "price": -121.0,
+   "edge": 4.3,
    "ev": null,
    "units": 0.0,
    "home": "Creighton",
@@ -2544,11 +2544,11 @@
    "state": "under"
   },
   "401919051": {
-   "mk": "total",
-   "side": "under",
-   "line": 153.5,
-   "price": -121.0,
-   "edge": 2.3,
+   "mk": "spread",
+   "side": "away",
+   "line": 1.5,
+   "price": -142.0,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "Notre Dame",
@@ -2787,7 +2787,7 @@
    "mk": "spread",
    "side": "home",
    "line": 6.5,
-   "price": -121.0,
+   "price": -107.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -2835,7 +2835,7 @@
    "mk": "total",
    "side": "under",
    "line": 147.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 5.3,
    "ev": null,
    "units": 0.0,
@@ -3268,7 +3268,7 @@
    "mk": "spread",
    "side": "home",
    "line": 12.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -3339,9 +3339,9 @@
   "401919211": {
    "mk": "spread",
    "side": "home",
-   "line": -1.5,
-   "price": -103.0,
-   "edge": 4.2,
+   "line": -2.5,
+   "price": -131.0,
+   "edge": 5.2,
    "ev": null,
    "units": 0.0,
    "home": "IU Indianapolis",
@@ -3675,9 +3675,9 @@
   "401912234": {
    "mk": "total",
    "side": "over",
-   "line": 141.5,
-   "price": -107.0,
-   "edge": 1.4,
+   "line": 140.5,
+   "price": -126.0,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "UAlbany",
@@ -3785,7 +3785,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 35286,
+  "snapshots": 35302,
   "buckets": [
    {
     "when": "24h+",
@@ -3798,7 +3798,7 @@
    },
    {
     "when": "6-24h",
-    "clvN": 7410,
+    "clvN": 7411,
     "clvRet": -0.0121,
     "clvT": -6.78,
     "clv": 0.55,
@@ -3807,20 +3807,20 @@
    },
    {
     "when": "1-6h",
-    "clvN": 2775,
-    "clvRet": -0.0423,
-    "clvT": -39.01,
+    "clvN": 2776,
+    "clvRet": -0.0425,
+    "clvT": -39.06,
     "clv": 0.05,
-    "beat": 0.154,
-    "still": 0.714
+    "beat": 0.153,
+    "still": 0.712
    },
    {
     "when": "<1h",
-    "clvN": 449,
+    "clvN": 450,
     "clvRet": -0.0478,
-    "clvT": -30.66,
+    "clvT": -30.73,
     "clv": -0.03,
-    "beat": 0.065,
+    "beat": 0.064,
     "still": 0.844
    }
   ]
@@ -23034,7 +23034,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-05T16:49:39Z",
+ "checked": "2026-12-05T16:52:06Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
