@@ -1,15 +1,14 @@
 {
- "asof": "2026-12-05T21:56:17Z",
+ "asof": "2026-12-05T22:57:01Z",
  "registered": "2026-10-28T15:35:00Z",
  "source": "picks",
  "bankroll": {
   "start": 100,
-  "now": 82.15,
+  "now": 82.66,
   "peak": 117.38,
-  "drawdown": 0.3001,
-  "open": 2.5,
+  "drawdown": 0.2958,
+  "open": 1.75,
   "path": [
-   105.37,
    105.88,
    106.9,
    110.63,
@@ -408,43 +407,44 @@
    84.93,
    83.42,
    81.96,
-   82.15
+   82.15,
+   82.66
   ]
  },
  "record": {
   "n": 452,
-  "clvN": 450,
-  "clvRet": -0.008,
-  "clvT": -1.66,
+  "clvN": 451,
+  "clvRet": -0.0082,
+  "clvT": -1.7,
   "clv": 0.1,
-  "beat": 0.339,
-  "settled": 450,
-  "w": 223,
+  "beat": 0.338,
+  "settled": 451,
+  "w": 224,
   "l": 227,
   "p": 0,
-  "roi": -0.0233,
-  "roiT": -0.49,
-  "profit": -16.52,
-  "risked": 419.0,
-  "yield": -0.0394
+  "roi": -0.0214,
+  "roiT": -0.45,
+  "profit": -15.9,
+  "risked": 419.75,
+  "yield": -0.0379
  },
- "tEff": -1.32,
+ "tEff": -1.36,
  "corr": {
-  "rho": 0.024,
-  "n": 450,
-  "slates": 53,
-  "nEff": 287.7,
-  "avgSlate": 8.49
+  "rho": 0.023,
+  "n": 451,
+  "slates": 54,
+  "nEff": 291.7,
+  "avgSlate": 8.35
  },
  "gates": [
   {
    "gate": "400+ picks judged by the close",
-   "value": 450,
+   "value": 451,
    "pass": true
   },
   {
    "gate": "close value +1%+ at t 2+ (effective n)",
-   "value": "-0.8% t -1.32",
+   "value": "-0.8% t -1.36",
    "pass": false
   },
   {
@@ -459,7 +459,7 @@
   },
   {
    "gate": "results within 2 SE of the close",
-   "value": "ROI -2.3% vs -0.8% (SE 4.8)",
+   "value": "ROI -2.1% vs -0.8% (SE 4.8)",
    "pass": true
   }
  ],
@@ -597,20 +597,20 @@
    "sport": "cbb",
    "mk": "total",
    "n": 93,
-   "clvN": 91,
-   "clvRet": -0.0245,
-   "clvT": -2.31,
+   "clvN": 92,
+   "clvRet": -0.0252,
+   "clvT": -2.4,
    "clv": -0.15,
-   "beat": 0.319,
-   "settled": 91,
-   "w": 45,
+   "beat": 0.315,
+   "settled": 92,
+   "w": 46,
    "l": 46,
    "p": 0,
-   "roi": -0.0322,
-   "roiT": -0.31,
-   "profit": -4.0,
-   "risked": 41.25,
-   "yield": -0.0969
+   "roi": -0.0229,
+   "roiT": -0.22,
+   "profit": -3.38,
+   "risked": 42.0,
+   "yield": -0.0805
   },
   {
    "id": "nba-ml",
@@ -722,27 +722,6 @@
   {
    "rule": "cbb-total",
    "sport": "cbb",
-   "id": "401920777",
-   "k": "2026-12-05T19:00:00Z",
-   "slate": "cbb:2026-12-05",
-   "h": "Colgate",
-   "a": "Cornell",
-   "mk": "total",
-   "side": "under",
-   "line": 157.5,
-   "price": -121.0,
-   "bet": "under 157.5 -121",
-   "placed": "2026-12-05T16:46:09Z",
-   "stake": 0.75,
-   "edge": 6.8,
-   "ev": 0.0173,
-   "event": null,
-   "pass": false,
-   "close": 157.5
-  },
-  {
-   "rule": "cbb-total",
-   "sport": "cbb",
    "id": "401924956",
    "k": "2026-12-05T22:00:00Z",
    "slate": "cbb:2026-12-05",
@@ -763,6 +742,37 @@
   }
  ],
  "recent": [
+  {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401920777",
+   "k": "2026-12-05T19:00:00Z",
+   "slate": "cbb:2026-12-05",
+   "h": "Colgate",
+   "a": "Cornell",
+   "mk": "total",
+   "side": "under",
+   "line": 157.5,
+   "price": -121.0,
+   "bet": "under 157.5 -121",
+   "placed": "2026-12-05T16:46:09Z",
+   "stake": 0.75,
+   "edge": 6.8,
+   "ev": 0.0173,
+   "event": null,
+   "pass": false,
+   "clvRet": -0.0868,
+   "clv": 0.0,
+   "beat": 0,
+   "close": 157.5,
+   "score": [
+    74.0,
+    82.0
+   ],
+   "res": "w",
+   "ret": 0.8264,
+   "profit": 0.6198
+  },
   {
    "rule": "cbb-total",
    "sport": "cbb",
@@ -2518,32 +2528,6 @@
    "res": "l",
    "ret": -1.0,
    "profit": -0.25
-  },
-  {
-   "rule": "nflprops-prop",
-   "sport": "nflprops",
-   "id": "401873051-2573079-py",
-   "k": "2026-11-10T01:15:00Z",
-   "slate": "nflprops:2026-11-09",
-   "h": "",
-   "a": "",
-   "mk": "prop",
-   "side": "under",
-   "line": 203.5,
-   "price": -113.0,
-   "bet": "Carson Wentz under 203.5 pass yds -113",
-   "placed": "2026-11-05T18:55:00Z",
-   "stake": 1.75,
-   "edge": 27.7,
-   "ev": 0.0509,
-   "event": null,
-   "pass": true,
-   "clvRet": -0.1172,
-   "close": 215.5,
-   "score": 81.0,
-   "res": "w",
-   "ret": 0.885,
-   "profit": 1.5488
   }
  ],
  "ledger": [
@@ -18073,7 +18057,17 @@
    "ev": 0.0173,
    "event": null,
    "pass": false,
-   "close": 157.5
+   "clvRet": -0.0868,
+   "clv": 0.0,
+   "beat": 0,
+   "close": 157.5,
+   "score": [
+    74.0,
+    82.0
+   ],
+   "res": "w",
+   "ret": 0.8264,
+   "profit": 0.6198
   },
   {
    "rule": "cbb-total",
@@ -18097,5 +18091,5 @@
    "close": 140.5
   }
  ],
- "checked": "2026-12-05T21:56:17Z"
+ "checked": "2026-12-05T22:57:01Z"
 }
