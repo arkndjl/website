@@ -1,7 +1,9 @@
-{{- /* A recruit's commitment mark (Noah, Dec 2): a pixel pencil once he has signed (the letter of intent, or ESPN /
-       the news has him signed), a lilac pixel check while it is a verbal commitment. The same two marks are drawn on the
-       table GFX, the classGFX and the recruit card (RC_ST in assets/js/gfx.js) and in the class dropdown (classdrop.html).
-       Context: dict "st" status ("signed", "enrolled", "committed"), "word" true = the word after the mark. */ -}}
+{{- /* A recruit's commitment mark (Noah, Dec 5): a solid teal box with a check once he has signed (the letter of intent,
+       or ESPN / the news has him signed), a lilac outline box with a check while it is a verbal commitment. The same two
+       marks are drawn on the table GFX, the classGFX and the recruit card (RC_ST in assets/js/gfx.js) and in the class
+       dropdown (classdrop.html). On the recruit tables the COM / SGN columns (recbox.html) show it, so the mark beside the
+       school is kept only for the table GFX ("gfx" true hides it on the page).
+       Context: dict "st" status ("signed", "enrolled", "committed"), "word" true = the word after the mark, "gfx" true. */ -}}
 {{- $s := lower (.st | default "") -}}
 {{- $k := cond (in (slice "signed" "enrolled") $s) "sg" (cond (eq $s "committed") "vb" "") -}}
-{{- with $k -}}<span class="rcst rcst--{{ . }}" data-st="{{ . }}" role="img" aria-label="{{ cond (eq . "sg") "signed" "verbal commitment" }}" title="{{ cond (eq . "sg") "signed" "verbal commitment (not signed)" }}"></span>{{ if $.word }} {{ cond (eq . "sg") "signed" "committed" }}{{ end }}{{- else -}}{{ if $.word }}{{ $s }}{{ end }}{{- end -}}
+{{- with $k -}}<span class="rcst rcst--{{ . }}{{ if $.gfx }} rcst--gfx{{ end }}" data-st="{{ . }}" role="img" aria-label="{{ cond (eq . "sg") "signed" "committed, not signed" }}" title="{{ cond (eq . "sg") "signed (filled box)" "committed, not signed yet (hollow box)" }}"></span>{{ if $.word }} {{ cond (eq . "sg") "signed" "committed" }}{{ end }}{{- else -}}{{ if $.word }}{{ $s }}{{ end }}{{- end -}}

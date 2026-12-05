@@ -1,0 +1,9 @@
+{{- /* The COM and SGN cells on the recruit tables (Noah, Dec 5): a box a step that fills in, solid teal with a check, once
+       it has happened (committed, then signed), and stays an empty outline until then. Sorts 1 / 0; SGN filters by status.
+       Context: dict "st" status ("signed", "enrolled", "committed", else uncommitted). */ -}}
+{{- $s := lower (.st | default "") -}}
+{{- $sg := in (slice "signed" "enrolled") $s -}}
+{{- $cm := or $sg (eq $s "committed") -}}
+<td class="rcbx" data-v="{{ cond $cm 1 0 }}"><span class="rcst {{ cond $cm "rcst--sg" "rcst--no" }}" role="img" aria-label="{{ cond $cm "committed" "not committed" }}" title="{{ cond $cm "committed (filled box)" "not committed (empty box)" }}"></span></td>
+<td class="rcbx" data-v="{{ cond $sg 1 0 }}" data-filter="{{ cond $sg "signed" (cond $cm "committed" "uncommitted") }}"><span class="rcst {{ cond $sg "rcst--sg" "rcst--no" }}" role="img" aria-label="{{ cond $sg "signed" "not signed" }}" title="{{ cond $sg "signed (filled box)" (cond $cm "committed, not signed yet (empty box)" "not signed (empty box)") }}"></span></td>
+{{- /**/ -}}
