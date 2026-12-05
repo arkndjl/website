@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-05T18:21Z",
+ "asof": "2026-12-05T19:30Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -634,8 +634,8 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 12,
-     "rows": 2173
+     "flags": 15,
+     "rows": 2177
     },
     "static/data/nfl-fantasy.json": {
      "flags": 9,
@@ -712,6 +712,60 @@
      "pos": "WLB",
      "rotowire": "JAX",
      "site": "CIN"
+    },
+    {
+     "d": "2026-09-17",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Added to Browns' practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-09-17",
+      "head": "Added to Browns' practice squad",
+      "kind": "practice"
+     },
+     "pid": "18569",
+     "player": "Jimmy Horn Jr.",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "CLE"
+    },
+    {
+     "d": "2026-11-30",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-30",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "19608",
+     "player": "Carsen Ryan",
+     "pos": "TE",
+     "rotowire": "FA",
+     "site": "CLE"
+    },
+    {
+     "d": "2026-09-01",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Gets look with Houston's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-09-01",
+      "head": "Gets look with Houston's practice squad",
+      "kind": "practice"
+     },
+     "pid": "18454",
+     "player": "Josh Kelly",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "HOU"
     },
     {
      "d": "2026-09-14",
@@ -5522,7 +5576,7 @@
    ],
    "joined": 0,
    "players": 2368,
-   "rows": 8219
+   "rows": 8223
   },
   "nhl": {
    "by_file": {
@@ -5865,12 +5919,12 @@
      "site": "FA"
     },
     {
-     "d": "2026-12-04",
+     "d": "2026-12-05",
      "field": "tm",
      "file": "static/data/pctl-nhl.json",
      "flag": "moved",
-     "head": "Flipped to Nashville",
-     "kind": "move",
+     "head": "Can't play Saturday",
+     "kind": null,
      "move": {
       "d": "2026-12-04",
       "head": "Flipped to Nashville",
