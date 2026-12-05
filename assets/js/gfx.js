@@ -101,15 +101,23 @@
     }
     return w;
   }
-  // commitment marks (Noah, Dec 2; layouts/partials/recstatus.html): signed = a pixel pencil (lilac eraser, band, teal body, wood, graphite), verbal = a lilac check, 9 x 9;
-  // returns the width drawn
-  var RC_ST = { sg: ['.......EE', '......FEE', '.....BFF.', '....BBb..', '...BBb...', '..BBb....', '.WWb.....', '.W.......', 'L........'],
-    vb: ['.........', '........#', '.......##', '......##.', '#....##..', '##..##...', '.####....', '..##.....', '.........'] };
-  var RC_PC = { E: '#c8c7ff', F: '#e8ecf2', B: '#7fffd4', b: '#3fc6a0', W: '#e6d5b0', L: '#9aa3b2' };   // the pencil's colours (style.css .rcst--sg)
+  // commitment marks (Noah, Dec 5; layouts/partials/recstatus.html): signed = a solid teal box with the check knocked out,
+  // committed = a lilac outline box with a check in it, 9 x 9; returns the width drawn
+  var RC_ST = { sg: ['#########', '#########', '#######.#', '######.##', '#.###.###', '##.#.####', '###.#####', '#########', '#########'],
+    vb: ['#########', '#.......#', '#......##', '#.....#.#', '##...#..#', '#.#.#...#', '#..#....#', '#.......#', '#########'] };
   function stMark(g, k, x, cy, sz) {
     var P = RC_ST[k]; if (!P) return 0; var n = P.length, u = Math.max(2, Math.round(sz / 9)), y0 = Math.round(cy - n / 2 * u); x = Math.round(x);   // sz = the mark's size (9 cells)
-    P.forEach(function (r, ry) { for (var cx = 0; cx < n; cx++) { var ch = r[cx]; if (ch === '.') continue; g.fillStyle = ch === '#' ? C.lilac : RC_PC[ch]; g.fillRect(x + cx * u, y0 + ry * u, u, u); } });
+    g.fillStyle = k === 'sg' ? C.teal : C.lilac;
+    P.forEach(function (r, ry) { for (var cx = 0; cx < n; cx++) if (r[cx] === '#') g.fillRect(x + cx * u, y0 + ry * u, u, u); });
     return n * u;
+  }
+  // the key to the two marks, left to right from x at the middle line cy: filled "signed", hollow "committed"; returns its width
+  function stKey(g, x, cy, sz, col) {
+    var x0 = x; g.textBaseline = 'middle'; g.textAlign = 'left';
+    [['sg', 'signed'], ['vb', 'committed']].forEach(function (it, i) {
+      x += stMark(g, it[0], x, cy, sz) + Math.round(sz * .35); g.fillStyle = col || C.lilac; g.fillText(it[1], x, cy); x += g.measureText(it[1]).width + (i ? 0 : Math.round(sz * .9));
+    });
+    return x - x0;
   }
   function drawTags(g, tags, x, cy, sz) {
     var f = g.font; g.font = tagSz(sz) + 'px ' + FONT; x += 12;
@@ -117,18 +125,22 @@
     g.font = f;
   }
   // the key, right-aligned in the subtitle strip; returns its width
-  function legend(g, right, cy, real, proj) {
+  function legend(g, right, cy, real, proj, st) {
     g.font = '32px ' + FONT;
-    var items = [], x;
+    var items = [], x, sw = 0;
+    if (st) {   // the signed / committed key (Noah, Dec 5), ahead of the trade keys
+      sw = 27 + 9 + g.measureText('signed').width + 24 + 27 + 9 + g.measureText('committed').width + ((real || proj) ? 28 : 0);
+    }
     if (real) items.push([{ t: 'via', real: true }, 'real trade']);
     if (proj) items.push([{ t: '⇅', real: false }, 'projected']);
     var w = items.reduce(function (a, it) { return a + g.measureText(it[0].t).width + 16 + 12 + g.measureText(it[1]).width + 28; }, 0);
-    x = right - w;
+    x = right - w - sw;
+    if (st) { stKey(g, x, cy, 27); x += sw; }
     items.forEach(function (it) {
       x += tagBox(g, it[0], x, cy, 32) + 12;
       g.fillStyle = C.lilac; g.fillText(it[1], x, cy); x += g.measureText(it[1]).width + 28;
     });
-    return w + 24;
+    return w + sw + 24;
   }
 
   // ---- table graphics -----------------------------------------------------------------------------------
@@ -313,7 +325,7 @@
         var tags = c ? [].slice.call(c.querySelectorAll('.cfbm__trade[data-g], .nbagl__ct[data-g]')) : [];
         // G League contract tags: two-way teal, NBA contract lilac (solid, no legend)
         if (tags.length) cell.tags = tags.map(function (e) { var g = e.getAttribute('data-g'); return e.classList.contains('nbagl__ct') ? { t: g, kind: g === 'TW' ? 'value' : 'lilac' } : { t: g, real: e.classList.contains('is-real') }; });
-        // recruit tables: the signed pencil or the verbal check after the school, as on the board
+        // recruit tables: the signed box (filled) or the committed box (hollow) after the school, as on the board
         var stE = c && c.querySelector('.rcst[data-st]'); if (stE) (cell.tags = cell.tags || []).push({ kind: 'px', px: stE.getAttribute('data-st'), t: '' });
         // OVR boards: the injury tag after the name (teal may play, lilac out, purple out long) and the OUT chip, as on the board
         if (c && table.classList.contains('ovr__table')) [].slice.call(c.querySelectorAll('.injtag, .ovr__out')).forEach(function (e) {
@@ -439,7 +451,8 @@
     var groups = G.groups, per = G.per, gw = G.gw, rowH = G.rowH, cols = T.cols, size = T.size, colW = T.colW;
     W = G.W;
     var hasReal = data.some(function (r) { return r.some(function (c) { return (c.tags || []).some(function (t) { return t.real; }); }); }),
-        hasProj = data.some(function (r) { return r.some(function (c) { return (c.tags || []).some(function (t) { return !t.real && !t.kind; }); }); });
+        hasProj = data.some(function (r) { return r.some(function (c) { return (c.tags || []).some(function (t) { return !t.real && !t.kind; }); }); }),
+        hasSt = data.some(function (r) { return r.some(function (c) { return (c.tags || []).some(function (t) { return t.kind === 'px'; }); }); });
     var DL = 46, weekTab = tabLabel(win, title, heads, rows, seas);
     var pages = [];
     for (var pi = 0; pi < pageN; pi++) pages.push(drawPage(pi));
@@ -463,7 +476,7 @@
     titleBar(g, wx, wy, ww, title, weekTab, logo);
     // subtitle strip: what is shown (a card of a set: its rows and its number)
     var psub = pageN > 1 ? sub.replace(/^\d+/, (from + 1) + '-' + (from + cdata.length)) + ' · card ' + (pi + 1) + ' of ' + pageN : sub;
-    var legW = hasReal || hasProj ? legend(g, wx + ww - 28, wy + HEAD + SUB / 2 - 8, hasReal, hasProj) : 0;
+    var legW = hasReal || hasProj || hasSt ? legend(g, wx + ww - 28, wy + HEAD + SUB / 2 - 8, hasReal, hasProj, hasSt) : 0;
     g.font = '40px ' + FONT; g.fillStyle = C.teal; g.fillText(fit(g, psub, ww - 60 - legW), wx + 28, wy + HEAD + SUB / 2 - 8);
     // the table well
     var ix = wx + 24, iy = wy + HEAD + SUB, iw = ww - 48, ih = wh - HEAD - SUB - 24 - DETH;
@@ -1929,7 +1942,7 @@
     if (flag) { g.imageSmoothingEnabled = false; g.drawImage(flag, nx, y - 33, 96, 66); nx += 120; }
     var ns = 96, nroom = x + px + tcol - nx; g.font = ns + 'px ' + FONT; while (ns > 64 && g.measureText(name).width > nroom) { ns -= 4; g.font = ns + 'px ' + FONT; }
     g.fillStyle = C.white; g.fillText(fit(g, name, nroom), nx, y); y += 110;
-    // signed or a verbal commitment: the word and its mark (a pencil, a lilac check), as on the board
+    // signed or a verbal commitment: the word and its mark (a filled teal box, a hollow lilac box), as on the board
     var stE = open ? null : row.querySelector('.rcst[data-st]'), sk = stE ? stE.getAttribute('data-st') : cbb && D.signed ? 'sg' : '', st = sk === 'sg' ? 'signed' : sk === 'vb' ? 'committed' : '';
     g.font = '48px ' + FONT; g.fillStyle = C.teal; var tl = fit(g, [posT, open ? 'uncommitted' : team || (cbb && D.school) || '', conf, st].filter(Boolean).join(' · '), tcol - (sk ? 60 : 0));
     g.fillText(tl, x + px, y); if (sk) stMark(g, sk, x + px + g.measureText(tl).width + 14, y, 45); y += 74;
@@ -2940,7 +2953,7 @@
       var rows = []; secs.forEach(function (q, i) { q[1].slice(0, got[i]).forEach(function (r) { rows.push([q[0], r]); }); });
       var imgs = await Promise.all(rows.map(function (x) { return on3Photo(x[1].i, lh > 70 ? 192 : 128); }));
       var lgs = await Promise.all(rows.map(function (x) { var r = x[1]; return r.c && r.c !== team && r.cl ? loadImg(r.cl) : null; }));
-      // where he ended up, right-aligned at xr: this school's logo and the signed pencil (teal) or verbal check (lilac), the other school's logo and an X, or a beige PENDING chip
+      // where he ended up, right-aligned at xr: this school's logo and the signed box (solid teal) or committed box (lilac outline), the other school's logo and an X, or a beige PENDING chip
       var MK = { n: ['##...##', '###.###', '.#####.', '..###..', '.#####.', '###.###', '##...##'] };
       function mark(m, x, cy, sz, col) { var u = Math.max(2, Math.round(sz / 7)), y0 = Math.round(cy - 3.5 * u); g.fillStyle = col; MK[m].forEach(function (ln, i) { for (var j = 0; j < 7; j++) if (ln[j] === '#') g.fillRect(x + j * u, y0 + i * u, u, u); }); return 7 * u; }
       function outcome(r, k, xr, cy, lz) {
@@ -2951,7 +2964,7 @@
           return cw0;
         }
         var here = r.c === team, lg = here ? logo : lgs[k], x = xr - (here ? 9 * u : mw);
-        if (here) stMark(g, r.sg ? 'sg' : 'vb', x, cy, 9 * u); else mark('n', x, cy, mw, C.down); x -= gp;   // here: the signed pencil or the verbal check
+        if (here) stMark(g, r.sg ? 'sg' : 'vb', x, cy, 9 * u); else mark('n', x, cy, mw, C.down); x -= gp;   // here: the signed box (filled) or the committed box (hollow)
         if (lg) { x -= lz; drawLogo(g, lg, x, Math.round(cy - lz / 2), lz, lz); }
         else { g.save(); g.font = Math.round(lz * 0.6) + 'px ' + FONT; var nm = fit(g, r.c, lz * 4); x -= g.measureText(nm).width; g.fillStyle = C.lilac; g.fillText(nm, x, cy + 1); g.restore(); }
         return xr - x;
@@ -3056,6 +3069,14 @@
       g.font = hf + 'px ' + FONT;
       CW.forEach(function (k) { g.fillStyle = k[2] === 'ark' ? C.teal : C.lilac; g.fillText(k[0], Math.round(hx - k[1] / 2 - g.measureText(k[0]).width / 2), Y0 + hh / 2 - 2); hx -= k[1]; });
       g.fillStyle = C.lilac; g.fillText('COMMIT', cx0 + P(8), Y0 + hh / 2 - 2);
+      if (c === cols - 1 && R.some(function (r) { return r.sg != null; })) {   // the key to the marks (Noah, Dec 5), in the last column's header between COMMIT and the numbers
+        var kx = cx0 + P(8) + g.measureText('COMMIT').width + P(24), room = hx - kx - P(12), kf = hf;
+        g.save();
+        var ksz = function (f) { return Math.max(18, Math.round(f * .8 / 9) * 9); };
+        for (; kf >= 14; kf--) { g.font = kf + 'px ' + FONT; var z = ksz(kf); if (2 * z + 2 * Math.round(z * .35) + Math.round(z * .9) + g.measureText('signedcommitted').width <= room) break; }
+        if (kf >= 14) stKey(g, kx, Y0 + hh / 2 - 2, ksz(kf));
+        g.restore();
+      }
     }
     R.forEach(function (r, i) {
       var c = Math.floor(i / per), x = RX + c * (cw2 + cg), y2 = Y0 + hh + (i % per) * (rh + rg), mid = y2 + rh / 2;
@@ -3080,7 +3101,7 @@
       });
       // name over position, size and where he is from
       var tx = fx + fs + P(12), room = cx - P(8) - tx, l1 = y2 + Math.round(rh * 0.32), l2 = y2 + Math.round(rh * 0.74);
-      // name, then the signed pencil or the verbal check
+      // name, then the signed box (filled) or the committed box (hollow)
       var mk = r.sg == null ? 0 : 9 * Math.max(2, Math.round(P(24) / 9)), nm1 = fit(g, r.n, room - (mk ? mk + P(10) : 0));
       g.font = P(28) + 'px ' + FONT; g.fillStyle = C.white; g.fillText(nm1, tx, l1);
       if (mk) stMark(g, r.sg ? 'sg' : 'vb', tx + g.measureText(nm1).width + P(10), l1, mk);
