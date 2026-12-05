@@ -191,7 +191,7 @@
         {{- with $d.next }}
         <span class="esea__v"><span class="esea__live" aria-hidden="true"></span><span data-esea-count="{{ .at }}">{{ (time.In "America/New_York" (time (int (div .at 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span></span>
         <span class="esea__k">next: vs {{ partial "esea/tflag.html" $d.next.opp.id }}{{ with .url }}<a href="{{ . }}" rel="noopener">{{ $d.next.opp.name }}</a>{{ else }}{{ $d.next.opp.name }}{{ end }}</span>
-        {{- else }}{{ with partial "esea/pending.html" . }}<span class="esea__v">{{ with .at }}<span data-esea-count="{{ . }}">{{ (time.In "America/New_York" (time (int (div . 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span>{{ else }}—{{ end }}</span><span class="esea__k">next: {{ .n }} vs {{ range $i, $c := .cands }}{{ if $i }} or {{ end }}{{ $c.name }}{{ else }}{{ .opp }}{{ end }}</span>{{ else }}<span class="esea__v">—</span><span class="esea__k">no match scheduled</span>{{ end }}{{ end }}
+        {{- else }}{{ with partial "esea/pending.html" . }}<span class="esea__v">{{ with .at }}<span data-esea-count="{{ . }}">{{ (time.In "America/New_York" (time (int (div . 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span>{{ else }}—{{ end }}</span><span class="esea__k">next: {{ .n }} vs {{ range $i, $c := .cands }}{{ if $i }} or {{ end }}{{ $c.name }}{{ else }}{{ .opp }}{{ end }}</span>{{ else }}{{ with partial "esea/over.html" . }}<span class="esea__v">{{ replace .place "-" "–" }}</span><span class="esea__k">playoffs{{ with .next }} · next: ESEA S{{ .s }}{{ with .start }} {{ (time.In "America/New_York" (time .)).Format "Jan 2" }}{{ end }}{{ end }}</span>{{ else }}<span class="esea__v">—</span><span class="esea__k">no match scheduled</span>{{ end }}{{ end }}{{ end }}
       </li>
     </ul>
   </div>
@@ -489,7 +489,7 @@
   {{- with $days }}
   {{- /* every day in the window, oldest on the left: mean ARK Rating a day, around 1.00 */ -}}
   {{- $n := len . }}{{ $M := 0.25 }}{{ range . }}{{ if ne .avg.rating nil }}{{ $M = math.Max $M (math.Abs (sub (float .avg.rating) 1.0)) }}{{ end }}{{ end }}
-  {{- $strip := slice }}{{ range . }}{{ $lr := slice }}{{ with .lg }}{{ range .series }}{{ $lr = $lr | append (cond .win "W" "L") }}{{ end }}{{ end }}{{ $strip = (slice (dict "d" .day "r" .avg.rating "w" .w "l" .l "n" .n "lg" $lr "pw" (cond (not .pug) nil .pug.w) "pl" (cond (not .pug) nil .pug.l))) | append $strip }}{{ end }}
+  {{- $strip := slice }}{{ range . }}{{ $lr := slice }}{{ with .lg }}{{ range .series }}{{ $lr = $lr | append (cond .win "W" "L") }}{{ end }}{{ end }}{{ $strip = (slice (dict "d" .day "r" .avg.rating "w" .w "l" .l "n" .n "lg" $lr "pw" (cond (not .pug) nil (index (.pug | default dict) "w")) "pl" (cond (not .pug) nil (index (.pug | default dict) "l")))) | append $strip }}{{ end }}
   <div class="lzd__strip">
     <svg class="lzd__svg lzd__svg--strip" viewBox="0 0 {{ mul $n 100 }} 60" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="mean ARK Rating a day, last {{ $n }} days played">
       <rect x="0" y="29.5" width="{{ mul $n 100 }}" height="1" class="lzd__zero"/>
@@ -1423,7 +1423,7 @@
     <li{{ if eq $name $me }} class="is-me"{{ end }}>
       {{ partial "px/flag.html" (lower (index . 2)) }}
       <span class="esea-ro__name">{{ $name }}{{ if eq (index . 1) "captain" }} <span class="esea-box__top" title="captain">C</span>{{ end }}
-        {{- with $l }}{{ with .role }} <span class="esea-role" data-role="{{ index (split .role " ") 0 }}" title="from {{ .maps }} official maps ({{ .days }} days): {{ mul .sniper 100 }}% sniper kills · {{ .entry }} opening duels/round · {{ .flash }} flashes/round · {{ .util }} utility/round">{{ .role }}</span>{{ end }}{{ end }}
+        {{- with $l }}{{ with .role }} <span class="esea-role" data-role="{{ index (split .role " ") 0 }}" title="from {{ .maps }} official maps ({{ .days }} days): {{ mul (.sniper | default 0) 100 }}% sniper kills · {{ .entry }} opening duels/round · {{ .flash }} flashes/round · {{ .util }} utility/round">{{ .role }}</span>{{ end }}{{ end }}
         {{- with index $socials $name }}<span class="esea-ro__soc">{{ with .twitch }}<a href="https://www.twitch.tv/{{ . }}" rel="noopener" title="twitch.tv/{{ . }}"><svg aria-hidden="true"><use href="#icon-twitch"/></svg><span class="visually-hidden">{{ $name }} on Twitch</span></a>{{ end }}{{ with .youtube }}<a href="https://www.youtube.com/{{ . }}" rel="noopener" title="youtube.com/{{ . }}"><svg aria-hidden="true"><use href="#icon-youtube"/></svg><span class="visually-hidden">{{ $name }} on YouTube</span></a>{{ end }}</span>{{ end }}</span>
       <span class="esea-ro__lvl" data-lvl="{{ $lvl }}">{{ $lvl }}</span>
       <span class="esea-ro__elo">{{ with $l }}{{ partial "esea/elo.html" (dict "elo" .elo) }}{{ end }}</span>

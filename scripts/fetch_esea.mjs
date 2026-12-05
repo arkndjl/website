@@ -2198,6 +2198,7 @@ function bracket() {
         else if (r === 1) { a = side(1, 1, 2 * k - 1, true); b = side(1, 1, 2 * k, true); }
         else if (r % 2 === 0) { a = side(2, r - 1, k); b = side(1, r / 2 + 1, k, true); }
         else { a = side(2, r - 1, 2 * k - 1); b = side(2, r - 1, 2 * k); }
+        if (m.a.id && m.b.id) { a = m.a.id; b = m.b.id; }   // sides FACEIT has set win over the feeding (Dec 5: its drop slots did not always match it)
         if ((a === TEAM_ID || b === TEAM_ID) && a !== 'BYE' && b !== 'BYE') {
           reach.set(m.n, (reach.get(m.n) || 0) + 1);
           if ((g === 1 && r === R) || (g === 2 && r >= LR - 1) || g === 3) t4 = true;
