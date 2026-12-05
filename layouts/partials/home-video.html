@@ -28,6 +28,11 @@
 {{- /* the 16 newest, plus each channel's 4 newest when they fell outside, so every channel button has its own list */ -}}
 {{- $all := $v }}{{ $v = first 16 $v -}}
 {{- range $chs }}{{ range first 4 (where $all "k" .k) }}{{ if not (where $v "id" .id) }}{{ $v = $v | append . }}{{ end }}{{ end }}{{ end -}}
+{{- /* an upcoming row drops out once it is posted: a YTST episode by its number, an ARKMIX by the player's name in an ARKNDJL title */ -}}
+{{- $up := slice }}{{ range site.Data.arkmixes_upcoming }}{{ $u := . }}{{ $done := false }}
+  {{- if and (eq $u.k "ytst") $u.ep }}{{ if where (where $all "k" "ytst") "s" (printf "YTST #%v" $u.ep) }}{{ $done = true }}{{ end }}
+  {{- else if $u.n }}{{ range where $all "k" "arkndjl" }}{{ if in (lower .t) (lower $u.n) }}{{ $done = true }}{{ end }}{{ end }}{{ end }}
+  {{- if not $done }}{{ $up = $up | append $u }}{{ end }}{{ end -}}
 {{- $tags := dict }}{{ range $v }}{{ range .tg }}{{ $tags = merge $tags (dict . (add (index $tags . | default 0) 1)) }}{{ end }}{{ end -}}
 {{- $tl := slice }}{{ range $k, $n := $tags }}{{ $tl = $tl | append (dict "t" $k "n" $n) }}{{ end -}}
 {{- with $v }}
@@ -63,7 +68,7 @@
       <div class="hvid__modes" role="group" aria-label="channel">
         <button type="button" data-ch="" aria-pressed="true">all</button>
         {{- range $chs }}{{ if .yt }}<button type="button" data-ch="{{ .k }}" aria-pressed="false"{{ if ne .b .n }} title="{{ .n }}"{{ end }}>{{ .b }}</button>{{ end }}{{ end }}
-        {{- with site.Data.arkmixes_upcoming }}<button type="button" data-ch="upcoming" aria-pressed="false">upcoming</button>{{ end }}
+        {{- with $up }}<button type="button" data-ch="upcoming" aria-pressed="false">upcoming</button>{{ end }}
       </div>
       <form class="hvid__bar" hidden onsubmit="return false" role="search" aria-label="search and filter videos">
         <input type="search" name="q" placeholder="find" autocomplete="off" aria-label="search videos">
@@ -76,7 +81,7 @@
         {{- end }}
         <li class="hvid__none" hidden>no videos</li>
       </ol>
-      {{- with site.Data.arkmixes_upcoming }}
+      {{- with $up }}
       <ol class="hvid__list hvid__up" hidden>
         {{- range $i, $x := . }}
         <li><span class="hvid__no">{{ printf "%02d" (add $i 1) }}</span><span class="hvid__t">{{ with .t }}{{ . }}{{ else }}{{ .n }} ARKMIX{{ end }}{{ with .d }} <i class="hvid__date">{{ . }}</i>{{ end }}</span>{{ if .tb }}<b class="hvid__ch hvid__ch--arkndjl">THROWBACK</b>{{ else if .k }}<b class="hvid__ch hvid__ch--{{ .k }}">{{ .s }}{{ with .ep }} #{{ . }}{{ end }}</b>{{ end }}</li>
