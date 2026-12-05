@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-05T12:04:13Z",
+ "asof": "2026-12-05T12:16:45Z",
  "recenter": {
-  "2026-12-05": 0.64
+  "2026-12-05": 0.63
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-05T03:07:48Z",
-  "ageH": 8.9,
+  "ageH": 9.1,
   "stale": false
  },
  "picks": [],
@@ -2177,6 +2177,22 @@
    "tm": 141.0
   },
   {
+   "id": "401911041",
+   "sport": "cbb",
+   "kick": "2026-12-05T18:00:00Z",
+   "home": "Ball State",
+   "away": "Eastern Michigan",
+   "mk": "spread",
+   "side": "home",
+   "line": -3.5,
+   "price": -126.0,
+   "edge": 4.5,
+   "x": 4.0,
+   "why": "no edge at -126",
+   "m": 1.0,
+   "tm": 126.9
+  },
+  {
    "id": "401919023",
    "sport": "cbb",
    "kick": "2026-12-05T22:15:00Z",
@@ -2319,22 +2335,6 @@
    "why": "edge under 4 (tier: power)",
    "m": 11.3,
    "tm": 144.1
-  },
-  {
-   "id": "401911043",
-   "sport": "cbb",
-   "kick": "2026-12-05T20:00:00Z",
-   "home": "Central Michigan",
-   "away": "Ohio",
-   "mk": "total",
-   "side": "under",
-   "line": 160.5,
-   "price": -112.0,
-   "edge": 1.9,
-   "x": 2.0,
-   "why": "edge under 2 (conf: MAC)",
-   "m": -1.5,
-   "tm": 158.6
   }
  ],
  "games": {
@@ -2378,7 +2378,7 @@
    "mk": "spread",
    "side": "home",
    "line": 8.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2423,11 +2423,11 @@
    "state": "under"
   },
   "401921880": {
-   "mk": "total",
-   "side": "over",
-   "line": 153.5,
-   "price": -131.0,
-   "edge": 1.2,
+   "mk": "spread",
+   "side": "home",
+   "line": -4.5,
+   "price": -107.0,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "Oregon",
@@ -2606,7 +2606,7 @@
    "mk": "total",
    "side": "over",
    "line": 141.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2917,9 +2917,9 @@
   "401911041": {
    "mk": "spread",
    "side": "home",
-   "line": -2.5,
-   "price": -103.0,
-   "edge": 3.5,
+   "line": -3.5,
+   "price": -126.0,
+   "edge": 4.5,
    "ev": null,
    "units": 0.0,
    "home": "Ball State",
@@ -2942,7 +2942,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 1.9,
    "ev": null,
    "units": 0.0,
@@ -2966,7 +2966,7 @@
    "mk": "total",
    "side": "under",
    "line": 156.5,
-   "price": -121.0,
+   "price": -107.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -2990,7 +2990,7 @@
    "mk": "total",
    "side": "over",
    "line": 144.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 3.2,
    "ev": null,
    "units": 0.0,
@@ -3386,7 +3386,7 @@
    "mk": "spread",
    "side": "home",
    "line": -18.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.5,
    "ev": null,
    "units": 0.0,
@@ -3601,9 +3601,9 @@
   "401912234": {
    "mk": "total",
    "side": "over",
-   "line": 139.5,
-   "price": -142.0,
-   "edge": 3.5,
+   "line": 140.5,
+   "price": -121.0,
+   "edge": 2.5,
    "ev": null,
    "units": 0.0,
    "home": "UAlbany",
@@ -3711,7 +3711,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 34773,
+  "snapshots": 34791,
   "buckets": [
    {
     "when": "24h+",
@@ -3724,12 +3724,12 @@
    },
    {
     "when": "6-24h",
-    "clvN": 7335,
-    "clvRet": -0.0118,
-    "clvT": -6.55,
-    "clv": 0.56,
-    "beat": 0.365,
-    "still": 0.411
+    "clvN": 7337,
+    "clvRet": -0.0119,
+    "clvT": -6.62,
+    "clv": 0.55,
+    "beat": 0.364,
+    "still": 0.41
    },
    {
     "when": "1-6h",
@@ -22932,7 +22932,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-05T12:04:13Z",
+ "checked": "2026-12-05T12:16:45Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
