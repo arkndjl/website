@@ -236,9 +236,12 @@ def build():
         ACC = json.loads((ROOT / "data" / "esea_accolades.json").read_text())
     except (OSError, ValueError):
         ACC = None
-    teams = C["teams"]
+    # ESEA fives that cs2_model.py seats on the ARK board (divisions promoted by scripts/esea_board_research.py, keys
+    # "esea-<id>") get their pack from the ESEA side below, keyed by FACEIT team id as the board's rows are, so the ARK
+    # packs and the bo3.gg join count pro teams (and 1NT) only; N stays the whole ladder
+    N = len(C["teams"])
+    teams = [t for t in C["teams"] if not t["k"].startswith("esea-")]
     by = {t["k"]: t for t in teams}
-    N = len(teams)
     T, M = B["t"], B["m"]
 
     # bo3.gg team ids for each ARK team: the name's key, and among several ids the exact name, else the busiest id
