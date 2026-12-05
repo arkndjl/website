@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-04T07:21:36Z",
+ "asof": "2026-12-05T16:49:50Z",
  "registered": "2026-10-28T15:35:00Z",
  "source": "picks",
  "bankroll": {
@@ -7,7 +7,7 @@
   "now": 82.15,
   "peak": 117.38,
   "drawdown": 0.3001,
-  "open": 0,
+  "open": 0.75,
   "path": [
    105.37,
    105.88,
@@ -412,7 +412,7 @@
   ]
  },
  "record": {
-  "n": 450,
+  "n": 451,
   "clvN": 450,
   "clvRet": -0.008,
   "clvT": -1.66,
@@ -596,7 +596,7 @@
    "label": "CBB total",
    "sport": "cbb",
    "mk": "total",
-   "n": 91,
+   "n": 92,
    "clvN": 91,
    "clvRet": -0.0245,
    "clvT": -2.31,
@@ -718,7 +718,29 @@
    "yield": 0.3882
   }
  ],
- "open": [],
+ "open": [
+  {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401920777",
+   "k": "2026-12-05T19:00:00Z",
+   "slate": "cbb:2026-12-05",
+   "h": "Colgate",
+   "a": "Cornell",
+   "mk": "total",
+   "side": "under",
+   "line": 157.5,
+   "price": -121.0,
+   "bet": "under 157.5 -121",
+   "placed": "2026-12-05T16:46:09Z",
+   "stake": 0.75,
+   "edge": 6.8,
+   "ev": 0.0173,
+   "event": null,
+   "pass": false,
+   "close": 157.5
+  }
+ ],
  "recent": [
   {
    "rule": "cbb-total",
@@ -18010,7 +18032,28 @@
    "res": "w",
    "ret": 0.9091,
    "profit": 0.2273
+  },
+  {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401920777",
+   "k": "2026-12-05T19:00:00Z",
+   "slate": "cbb:2026-12-05",
+   "h": "Colgate",
+   "a": "Cornell",
+   "mk": "total",
+   "side": "under",
+   "line": 157.5,
+   "price": -121.0,
+   "bet": "under 157.5 -121",
+   "placed": "2026-12-05T16:46:09Z",
+   "stake": 0.75,
+   "edge": 6.8,
+   "ev": 0.0173,
+   "event": null,
+   "pass": false,
+   "close": 157.5
   }
  ],
- "checked": "2026-12-05T08:12:06Z"
+ "checked": "2026-12-05T16:49:50Z"
 }

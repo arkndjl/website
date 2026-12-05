@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-05T16:46:09Z",
+ "asof": "2026-12-05T16:49:39Z",
  "recenter": {
-  "2026-12-05": 0.72
+  "2026-12-05": 0.7
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-05T16:40:31Z",
-  "ageH": 0.1,
+  "ageH": 0.2,
   "stale": false
  },
  "picks": [
@@ -2142,10 +2142,10 @@
    "mk": "spread",
    "side": "home",
    "line": 8.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 6.9,
    "x": 5.0,
-   "why": "no edge at -107",
+   "why": "no edge at -112",
    "m": 15.4,
    "tm": 142.8
   },
@@ -2174,10 +2174,10 @@
    "mk": "spread",
    "side": "home",
    "line": 1.5,
-   "price": -103.0,
+   "price": -107.0,
    "edge": 6.9,
    "x": 5.0,
-   "why": "no edge at -103",
+   "why": "no edge at -107",
    "m": 8.4,
    "tm": 149.9
   },
@@ -2294,6 +2294,22 @@
    "tm": 164.1
   },
   {
+   "id": "401911041",
+   "sport": "cbb",
+   "kick": "2026-12-05T18:00:00Z",
+   "home": "Ball State",
+   "away": "Eastern Michigan",
+   "mk": "spread",
+   "side": "home",
+   "line": -3.5,
+   "price": -126.0,
+   "edge": 4.5,
+   "x": 4.0,
+   "why": "no edge at -126",
+   "m": 1.0,
+   "tm": 126.9
+  },
+  {
    "id": "401919023",
    "sport": "cbb",
    "kick": "2026-12-05T22:15:00Z",
@@ -2356,22 +2372,6 @@
    "why": "no edge at -116",
    "m": 5.5,
    "tm": 152.3
-  },
-  {
-   "id": "401911043",
-   "sport": "cbb",
-   "kick": "2026-12-05T20:00:00Z",
-   "home": "Central Michigan",
-   "away": "Ohio",
-   "mk": "total",
-   "side": "under",
-   "line": 160.5,
-   "price": -112.0,
-   "edge": 2.0,
-   "x": 2.0,
-   "why": "no edge at -112",
-   "m": -1.6,
-   "tm": 158.5
   }
  ],
  "games": {
@@ -2379,7 +2379,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 3.0,
    "ev": null,
    "units": 0.0,
@@ -2679,7 +2679,7 @@
    "mk": "spread",
    "side": "home",
    "line": 8.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 6.9,
    "ev": null,
    "units": 0.0,
@@ -2787,7 +2787,7 @@
    "mk": "spread",
    "side": "home",
    "line": 6.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -2966,9 +2966,9 @@
   "401911041": {
    "mk": "spread",
    "side": "home",
-   "line": -2.5,
-   "price": -103.0,
-   "edge": 3.5,
+   "line": -3.5,
+   "price": -126.0,
+   "edge": 4.5,
    "ev": null,
    "units": 0.0,
    "home": "Ball State",
@@ -3304,7 +3304,7 @@
    "mk": "spread",
    "side": "away",
    "line": -9.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
@@ -3448,7 +3448,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -3495,9 +3495,9 @@
   "401925712": {
    "mk": "spread",
    "side": "home",
-   "line": 3.5,
-   "price": -126.0,
-   "edge": 1.4,
+   "line": 4.5,
+   "price": -107.0,
+   "edge": 0.4,
    "ev": null,
    "units": 0.0,
    "home": "Coastal Carolina",
@@ -3532,7 +3532,7 @@
    "mk": "spread",
    "side": "home",
    "line": 1.5,
-   "price": -103.0,
+   "price": -107.0,
    "edge": 6.9,
    "ev": null,
    "units": 0.0,
@@ -3785,7 +3785,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 35238,
+  "snapshots": 35286,
   "buckets": [
    {
     "when": "24h+",
@@ -3798,30 +3798,30 @@
    },
    {
     "when": "6-24h",
-    "clvN": 7405,
-    "clvRet": -0.012,
-    "clvT": -6.7,
+    "clvN": 7410,
+    "clvRet": -0.0121,
+    "clvT": -6.78,
     "clv": 0.55,
     "beat": 0.368,
-    "still": 0.4
+    "still": 0.399
    },
    {
     "when": "1-6h",
-    "clvN": 2764,
-    "clvRet": -0.0421,
-    "clvT": -38.75,
+    "clvN": 2775,
+    "clvRet": -0.0423,
+    "clvT": -39.01,
     "clv": 0.05,
     "beat": 0.154,
-    "still": 0.715
+    "still": 0.714
    },
    {
     "when": "<1h",
-    "clvN": 446,
+    "clvN": 449,
     "clvRet": -0.0478,
-    "clvT": -30.47,
+    "clvT": -30.66,
     "clv": -0.03,
     "beat": 0.065,
-    "still": 0.843
+    "still": 0.844
    }
   ]
  },
@@ -23034,7 +23034,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-05T16:46:09Z",
+ "checked": "2026-12-05T16:49:39Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
