@@ -280,7 +280,15 @@ def main():
             gone = len(lost) >= 2 or sn != cur
             if sn == cur:
                 try:
-                    gone = bool(json.load(open(os.path.join(ROOT, 'data', 'esea.json')))['bracket']['odds']['po']['out'])
+                    bk = json.load(open(os.path.join(ROOT, 'data', 'esea.json')))['bracket']
+                    gone = bool(bk['odds']['po']['out'])
+                    # out of the bracket before the archive holds it (Dec 5): the place comes from the slot of the second
+                    # loss (scripts/esea_playoffs.mjs gives it once the finish is fixed), the field from the first round
+                    fin = bk['odds']['po'].get('finish') or []
+                    if gone and not pl.get('place') and len(fin) == 1 and fin[0].get('p') == 1:
+                        ub1 = [m for g in bk.get('groups') or [] if g.get('label') == 'upper' for r in g['rounds'] if r['r'] == 1 for m in r['m']]
+                        pl.update({'place': [fin[0]['lo'], fin[0]['hi']], 'champion': False,
+                                   'teams': len({m[x]['id'] for m in ub1 for x in 'ab' if (m.get(x) or {}).get('id')}) or None})
                 except Exception:   # noqa: BLE001
                     pass
             if ser and ser[-1]['res'] == 'L' and not pl.get('champion') and gone:

@@ -32,6 +32,9 @@ export function stakes(matches, team, pr, { N = 20000, tiers = [], rand = Math.r
   const mine = [...slots.values()].filter(m => !m.w && !m.bye && [m.a?.id, m.b?.id].includes(team)).sort((x, y) => x.g - y.g || x.r - y.r)[0] || null;
   const played = [...slots.values()].some(m => [m.a?.id, m.b?.id].includes(team));
   if (!played) return null;
+  // out for real: a finished lower series or grand final lost fixes the finish, whatever the sim feeds later (Dec 5)
+  const gone = [...slots.values()].filter(m => m.w && m.a?.id && m.b?.id && m.g >= 2 && (m.w === 1 ? m.b.id : m.a.id) === team)[0] || null;
+  const realPlace = gone ? (gone.g === 3 ? [2, 2] : lbPlace(gone.r)) : null;
   const cnt = { top4: 0, top2: 0, title: 0, w: 0, w4: 0, w2: 0, l4: 0, l2: 0 }, fin = new Map();
   // a current slot whose other side is not decided yet (Dec 1): who it can be and how often (`opps` on cur)
   const oppC = new Map(), nameOf = new Map(); for (const m of slots.values()) for (const t of [m.a, m.b]) if (t && t.id) nameOf.set(t.id, t.name);
@@ -45,6 +48,9 @@ export function stakes(matches, team, pr, { N = 20000, tiers = [], rand = Math.r
       else if (r === 1) { a = L.get(key(1, 1, 2 * k - 1)); b = L.get(key(1, 1, 2 * k)); }
       else if (r % 2 === 0) { a = W.get(key(2, r - 1, k)); b = L.get(key(1, r / 2 + 1, k)); }
       else { a = W.get(key(2, r - 1, 2 * k - 1)); b = W.get(key(2, r - 1, 2 * k)); }
+      // a slot whose two sides FACEIT has set is taken as FACEIT has it, and a finished one as it was played (Dec 5: the drop slots FACEIT used did not always
+      // match the feeding above, so a real result could land on the wrong team and a team already out kept a finish split)
+      if (m.a?.id && m.b?.id) { a = m.a.id; b = m.b.id; }
       let w;
       if (a === 'BYE' || b === 'BYE') w = a === 'BYE' ? b : a;
       else if (m.w && m.a?.id && m.b?.id) w = m.w === 1 ? m.a.id : m.b.id;
@@ -55,6 +61,7 @@ export function stakes(matches, team, pr, { N = 20000, tiers = [], rand = Math.r
       if (l === team && g === 2) place = lbPlace(r);
       if (g === 3) { if (w === team) place = [1, 1]; else if (l === team) place = [2, 2]; }
     }
+    if (realPlace) place = realPlace;
     if (!place) continue;
     const lab = placeLabel(place[0], place[1]); fin.set(lab, { lo: place[0], hi: place[1], c: (fin.get(lab)?.c || 0) + 1 });
     const t4 = place[1] <= 4, t2 = place[1] <= 2;

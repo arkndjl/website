@@ -165,9 +165,14 @@
     {{- end }}
     {{- with .from }}{{ if .n }}<p class="n1-md__next"><span class="n1-k">{{ $pd.how }} of {{ .n }}</span> <b>{{ range $i, $c := $pd.cands }}{{ if $i }} v {{ end }}{{ $c.name }}{{ end }}</b>{{ with .at }} · <span data-n1-at="{{ . }}">{{ (time.In $et (time (int (div . 1000)))).Format "Mon Jan 2 · 3:04 PM" }} ET</span>{{ end }}{{ with .url }} · <a href="{{ . }}" rel="noopener">room ↗</a>{{ end }}</p>{{ end }}{{ end }}
     {{- with $d.bracket.odds }}{{ with .po }}<p class="n1-md__next"><span class="n1-k">win {{ $pd.n }}</span> <b>{{ with .ifWin }}Advanced {{ partial "num.html" (slice "%.1f" (mul (float .top4) 100)) }}%{{ end }}</b> · <span class="n1-k">lose</span> <b>out, {{ .sure }}</b></p>{{ end }}{{ end }}
+  {{- else }}{{ with partial "esea/over.html" . }}{{ $ov := . }}
+    {{- /* out of the playoffs (Dec 5): the finish, each series, and the next season */ -}}
+    <p class="n1-md__next"><span class="n1-k">S{{ $d.season }} playoffs</span> <b>{{ replace .place "-" "–" }}</b>{{ with $d.standing }} · <span class="n1-k">seed</span> <b>{{ .rank }}</b>{{ end }} · <span class="n1-k">series</span> <b>{{ .w }}–{{ .l }}</b></p>
+    {{- with .ser }}<p class="n1-md__then">{{ range $i, $x := . }}{{ if $i }} · {{ end }}<b>{{ $x.res }}</b> {{ $x.mw }}–{{ $x.ml }} {{ $x.opp }}{{ end }}</p>{{ end }}
+    {{- with .next }}<p class="n1-md__next"><span class="n1-k">next</span> <b>ESEA S{{ .s }}</b>{{ with .start }} · {{ (time.In $et (time .)).Format "Mon Jan 2" }}{{ end }}{{ if .reg }} · registered{{ end }}{{ with .url }} · <a href="{{ . }}" rel="noopener">FACEIT ↗</a>{{ end }}</p>{{ end }}
   {{- else }}
     <p class="n1-dim">no match scheduled</p>
-  {{- end }}
+  {{- end }}{{ end }}
   {{- end }}
   </div>
   <div class="win__status"><span>{{ with $d.next }}{{ with .url }}<a href="{{ . }}" rel="noopener">match room ↗</a> · {{ end }}{{ end }}<a href="https://www.twitch.tv/laursen_111" rel="noopener">stream: twitch.tv/laursen_111 ↗</a></span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>

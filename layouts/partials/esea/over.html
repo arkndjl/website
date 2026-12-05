@@ -1,0 +1,14 @@
+{{- /* 1NT's season once it is out of the playoffs (Dec 5): FACEIT opens no room and the bracket has no slot left, so the hero,
+       the NEXT strip and matchday.exe read the finish from bracket.odds.po (scripts/esea_playoffs.mjs, fixed once out) and the
+       next ESEA season from data/next_events.json (esea:s<N+1>). Returns a dict (or nothing):
+       place, w, l, ser [{ opp, res, mw, ml }], next { s, name, start, reg, url } */ -}}
+{{- $d := site.Data.esea }}{{ $out := dict }}
+{{- if and $d (not $d.next) }}{{ with $d.bracket }}{{ with .odds }}{{ with .po }}{{ if .out }}{{ $po := . }}
+{{- $sn := int $d.season }}{{ $ser := slice }}
+{{- with site.Data.esea_milestones }}{{ range .seasons }}{{ if eq (int .season) $sn }}{{ with .playoffs }}{{ $ser = .series }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{- $w := 0 }}{{ $l := 0 }}{{ range $ser }}{{ if eq .res "W" }}{{ $w = add $w 1 }}{{ else }}{{ $l = add $l 1 }}{{ end }}{{ end }}
+{{- $nx := dict }}{{ $want := printf "esea:s%d" (add $sn 1) }}
+{{- with site.Data.next_events }}{{ range .events }}{{ if eq .id $want }}{{ $nx = dict "s" (add $sn 1) "name" .name "start" .start "reg" .reg "url" .url }}{{ end }}{{ end }}{{ end }}
+{{- $out = dict "place" ($po.place | default "") "w" $w "l" $l "ser" $ser "next" $nx }}
+{{- end }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{- return $out -}}
