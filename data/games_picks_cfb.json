@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-05T23:04:13Z",
+ "asof": "2026-12-05T23:31:53Z",
  "recenter": {
-  "week": 0.95
+  "week": 0.94
  },
  "monitor": {
   "clocks": {
@@ -269,29 +269,13 @@
  },
  "model": {
   "asof": "2026-12-05",
-  "ageH": -0.9,
+  "ageH": -0.5,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401869532",
-   "sport": "cfb",
-   "kick": "2026-12-06T01:00:00.000Z",
-   "home": "UTSA",
-   "away": "North Texas",
-   "mk": "total",
-   "side": "over",
-   "line": 57.5,
-   "price": -116.0,
-   "edge": 6.6,
-   "x": 7.5,
-   "why": "edge under 7.5 (side: over)",
-   "m": 4.2,
-   "tm": 64.1
-  },
   {
    "id": "401869534",
    "sport": "cfb",
@@ -307,6 +291,22 @@
    "why": "edge under 7.5 (side: over)",
    "m": 10.8,
    "tm": 46.1
+  },
+  {
+   "id": "401869532",
+   "sport": "cfb",
+   "kick": "2026-12-06T01:00:00.000Z",
+   "home": "UTSA",
+   "away": "North Texas",
+   "mk": "total",
+   "side": "over",
+   "line": 58.5,
+   "price": -112.0,
+   "edge": 5.6,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
+   "m": 4.2,
+   "tm": 64.1
   }
  ],
  "games": {
@@ -325,9 +325,9 @@
   "401869532": {
    "mk": "total",
    "side": "over",
-   "line": 57.5,
-   "price": -116.0,
-   "edge": 6.6,
+   "line": 58.5,
+   "price": -112.0,
+   "edge": 5.6,
    "ev": null,
    "units": 0.0,
    "home": "UTSA",
@@ -387,7 +387,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 33093,
+  "snapshots": 33095,
   "buckets": [
    {
     "when": "24h+",
@@ -409,12 +409,12 @@
    },
    {
     "when": "1-6h",
-    "clvN": 404,
-    "clvRet": -0.0595,
-    "clvT": -20.57,
+    "clvN": 405,
+    "clvRet": -0.0594,
+    "clvT": -20.58,
     "clv": 0.06,
-    "beat": 0.176,
-    "still": 0.7
+    "beat": 0.175,
+    "still": 0.701
    },
    {
     "when": "<1h",
@@ -5170,7 +5170,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-05T23:04:13Z",
+ "checked": "2026-12-05T23:31:53Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
