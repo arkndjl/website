@@ -1,13 +1,13 @@
 {
-"asof":"2026-12-02",
-"n":182,
+"asof":"2026-12-05",
+"n":184,
 "count":{
 "watching":1,
 "done":2,
 "part shipped":1,
 "failed":1,
 "shipped":5,
-"waiting":172
+"waiting":174
 },
 "next":[
 "understat_return",
@@ -466,6 +466,22 @@
 "gate":"scripts/cs2_value.py fee test: replacement by role against one line, leave one fee out, t >= 2",
 "due":"2027-01-15",
 "est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_board_att_dec",
+"t":"D-I board stage: the same December map before 120 days out",
+"sp":[
+"CBB"
+],
+"ar":"fv",
+"kind":"retest",
+"how":"hand",
+"was":"not run: the D-I board reads the same first-board map (cbb_fit.json boards.att) until 120 days before the draft; the Dec 2 live calibration (data/cbb_live_cal.json) was fit on it, so a change needs that refit too",
+"trigger":"after the international map's call; refit cbb_fit boards.att on the December board, then cbb_live_cal.py",
+"gate":"cbb_live_cal backtest: top-300 squared error against the June boards t <= -2, no worse in the top 25",
+"due":"2027-01-15",
+"est":0,
 "state":"waiting"
 },
 {
@@ -2421,6 +2437,22 @@
 "pr":1632,
 "trigger":"the 2021 international class reaches six NBA seasons (16 players in the top 14 until then)",
 "gate":"a steeper top term in the international line (cbb_draftday.intl_rows, cbb_intl.fv_of), fold held out: squared error on the top 50 by grade t <= -2 and both rank bands inside one standard error",
+"due":"2027-07-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_intl_rank_att",
+"t":"International live grade: the December-to-June board rank map",
+"sp":[
+"CBB"
+],
+"ar":"fv",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 5 2026, classes 2022-26 held out (128 players): bias against the draft-day grade -1.9 to +0.2, squared error 20.1 to 16.9 on Joksimovic's line (t -1.79, by class -1.5) and 24.2 to 19.5 on the mean line (t -2.42, by class -2.3); June rank log likelihood t 2.16",
+"trigger":"the 2027 draft's final boards (a sixth class for the map)",
+"gate":"leave one class out, 2022-27: squared error of the live grade against the draft-day grade t <= -2 on both lines and |bias| smaller",
 "due":"2027-07-15",
 "est":1,
 "state":"waiting"
