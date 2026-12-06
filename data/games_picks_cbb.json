@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-06T13:19:53Z",
+ "asof": "2026-12-06T13:22:46Z",
  "recenter": {
-  "2026-12-06": 0.87
+  "2026-12-06": 0.89
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-06T02:47:33Z",
-  "ageH": 10.5,
+  "ageH": 10.6,
   "stale": false
  },
  "picks": [],
@@ -1961,10 +1961,10 @@
    "mk": "total",
    "side": "over",
    "line": 153.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 3.1,
    "x": 2.5,
-   "why": "no edge at -121",
+   "why": "no edge at -112",
    "m": 10.3,
    "tm": 156.6
   },
@@ -2009,7 +2009,7 @@
    "mk": "spread",
    "side": "home",
    "line": 10.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 4.1,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2105,7 +2105,7 @@
    "mk": "spread",
    "side": "home",
    "line": 16.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.8,
    "x": 5.5,
    "why": "edge under 5.5 (game: non-conference)",
@@ -2153,7 +2153,7 @@
    "mk": "spread",
    "side": "home",
    "line": 14.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 2.6,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2281,28 +2281,12 @@
    "mk": "spread",
    "side": "home",
    "line": 7.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 1.5,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
    "m": 9.0,
    "tm": 128.3
-  },
-  {
-   "id": "401911340",
-   "sport": "cbb",
-   "kick": "2026-12-06T19:00:00Z",
-   "home": "Air Force",
-   "away": "Navy",
-   "mk": "total",
-   "side": "under",
-   "line": 150.5,
-   "price": -131.0,
-   "edge": 2.7,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 5.2,
-   "tm": 147.8
   },
   {
    "id": "401925833",
@@ -2335,6 +2319,22 @@
    "why": "edge under 5 (total: low)",
    "m": 2.8,
    "tm": 132.1
+  },
+  {
+   "id": "401911340",
+   "sport": "cbb",
+   "kick": "2026-12-06T19:00:00Z",
+   "home": "Air Force",
+   "away": "Navy",
+   "mk": "total",
+   "side": "under",
+   "line": 149.5,
+   "price": -126.0,
+   "edge": 1.7,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: under)",
+   "m": 5.2,
+   "tm": 147.8
   }
  ],
  "games": {
@@ -2354,7 +2354,7 @@
    "mk": "total",
    "side": "over",
    "line": 153.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -2438,7 +2438,7 @@
    "mk": "spread",
    "side": "home",
    "line": 14.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 2.6,
    "ev": null,
    "units": 0.0,
@@ -2510,7 +2510,7 @@
    "mk": "spread",
    "side": "home",
    "line": 10.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 4.1,
    "ev": null,
    "units": 0.0,
@@ -2594,7 +2594,7 @@
    "mk": "total",
    "side": "over",
    "line": 147.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 1.2,
    "ev": null,
    "units": 0.0,
@@ -2606,7 +2606,7 @@
    "mk": "spread",
    "side": "home",
    "line": 16.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.8,
    "ev": null,
    "units": 0.0,
@@ -2618,7 +2618,7 @@
    "mk": "spread",
    "side": "home",
    "line": 7.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 1.5,
    "ev": null,
    "units": 0.0,
@@ -2713,9 +2713,9 @@
   "401911340": {
    "mk": "total",
    "side": "under",
-   "line": 150.5,
-   "price": -131.0,
-   "edge": 2.7,
+   "line": 149.5,
+   "price": -126.0,
+   "edge": 1.7,
    "ev": null,
    "units": 0.0,
    "home": "Air Force",
@@ -2799,7 +2799,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36018,
+  "snapshots": 36025,
   "buckets": [
    {
     "when": "24h+",
@@ -2812,21 +2812,21 @@
    },
    {
     "when": "6-24h",
-    "clvN": 7557,
-    "clvRet": -0.0126,
+    "clvN": 7559,
+    "clvRet": -0.0127,
     "clvT": -7.14,
     "clv": 0.54,
     "beat": 0.366,
-    "still": 0.405
+    "still": 0.406
    },
    {
     "when": "1-6h",
-    "clvN": 2848,
+    "clvN": 2849,
     "clvRet": -0.0429,
-    "clvT": -39.67,
+    "clvT": -39.68,
     "clv": 0.04,
     "beat": 0.156,
-    "still": 0.706
+    "still": 0.707
    },
    {
     "when": "<1h",
@@ -22092,7 +22092,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-06T13:19:53Z",
+ "checked": "2026-12-06T13:22:46Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
