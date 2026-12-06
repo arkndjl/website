@@ -1,10 +1,9 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-06T02:55:36Z",
+ "asof": "2026-12-06T03:17:41Z",
  "recenter": {
-  "2026-12-05": 1.08,
-  "2026-12-06": 1.02
+  "2026-12-06": 1.04
  },
  "monitor": {
   "clocks": {
@@ -329,7 +328,7 @@
  },
  "model": {
   "asof": "2026-12-05T19:30:27Z",
-  "ageH": 7.4,
+  "ageH": 7.8,
   "stale": false
  },
  "picks": [],
@@ -360,9 +359,9 @@
    "away": "PHX",
    "mk": "total",
    "side": "under",
-   "line": 220.5,
-   "price": -112.0,
-   "edge": 2.6,
+   "line": 221.5,
+   "price": -116.0,
+   "edge": 3.6,
    "x": 6.5,
    "why": "edge under 6.5 (total: mid)",
    "m": 9.9,
@@ -383,22 +382,6 @@
    "why": "edge under 5 (season: late)",
    "m": 15.9,
    "tm": 228.2
-  },
-  {
-   "id": "401909453",
-   "sport": "nba",
-   "kick": "2026-12-06T03:00:00Z",
-   "home": "POR",
-   "away": "MEM",
-   "mk": "spread",
-   "side": "home",
-   "line": 3.5,
-   "price": -121.0,
-   "edge": 1.1,
-   "x": 4.0,
-   "why": "edge under 4 (line: <4)",
-   "m": 4.6,
-   "tm": 222.6
   },
   {
    "id": "401937099",
@@ -441,7 +424,7 @@
    "mk": "total",
    "side": "under",
    "line": 219.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.2,
    "x": 6.5,
    "why": "edge under 6.5 (total: mid)",
@@ -455,35 +438,23 @@
    "home": "UTAH",
    "away": "MIL",
    "mk": "total",
-   "side": "under",
-   "line": 230.5,
+   "side": "over",
+   "line": 228.5,
    "price": -121.0,
-   "edge": 1.1,
+   "edge": 0.9,
    "x": 6.5,
-   "why": "edge under 6.5 (total: mid)",
+   "why": "edge under 6.5 (side: over)",
    "m": 2.9,
    "tm": 229.4
   }
  ],
  "games": {
-  "401909453": {
-   "mk": "spread",
-   "side": "home",
-   "line": 3.5,
-   "price": -121.0,
-   "edge": 1.1,
-   "ev": null,
-   "units": 0.0,
-   "home": "POR",
-   "away": "MEM",
-   "state": "under"
-  },
   "401937096": {
    "mk": "total",
    "side": "under",
-   "line": 220.5,
-   "price": -112.0,
-   "edge": 2.6,
+   "line": 221.5,
+   "price": -116.0,
+   "edge": 3.6,
    "ev": null,
    "units": 0.0,
    "home": "HOU",
@@ -492,10 +463,10 @@
   },
   "401937097": {
    "mk": "total",
-   "side": "under",
-   "line": 230.5,
+   "side": "over",
+   "line": 228.5,
    "price": -121.0,
-   "edge": 1.1,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "UTAH",
@@ -530,7 +501,7 @@
    "mk": "total",
    "side": "under",
    "line": 219.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.2,
    "ev": null,
    "units": 0.0,
@@ -615,7 +586,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 7045,
+  "snapshots": 7051,
   "buckets": [
    {
     "when": "24h+",
@@ -7290,7 +7261,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-06T02:55:36Z",
+ "checked": "2026-12-06T03:17:41Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
