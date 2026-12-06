@@ -3052,6 +3052,14 @@ if (kp.rows.length) {
 // lines), team records (CFBD games, FBS and FCS), hometowns (ESPN rosters) and this season's transfers in (CFBD portal)
 const TFIT = path.join(ROOT, 'data', 'cfb_transfer_fit.json');
 const portal = await source(`portal${SEASON}.json`, () => cfbd(`player/portal?year=${SEASON}`)) || [];
+// the cycle now open (players entering from December for next season): CFBD lists it under next season's year, one call
+// a run inside the 6-hour memo, kept slim in scripts/data/cfb_portal_next.json for scripts/cfb_portal_track.py
+{
+  const n = new Date(), CY = n.getUTCMonth() >= 6 ? n.getUTCFullYear() + 1 : n.getUTCFullYear();
+  const nx = CY === SEASON ? portal : await source(`portal${CY}.json`, () => cfbd(`player/portal?year=${CY}`));
+  if (Array.isArray(nx)) fs.writeFileSync(path.join(ROOT, 'scripts', 'data', 'cfb_portal_next.json'), JSON.stringify({ cycle: CY, rows: nx.filter(m => m.origin && (m.firstName || m.lastName))
+    .map(m => [`${m.firstName || ''} ${m.lastName || ''}`.trim(), m.position || null, m.origin, m.destination || null, m.transferDate?.slice(0, 10) || null, m.stars ?? null, m.rating ?? null]) }) + '\n');
+}
 const geo = loadGeo(ROOT);
 if (fs.existsSync(TFIT)) {
   const ESPN_CORE = 'https://sports.core.api.espn.com/v2/sports/football/leagues/college-football';
@@ -3164,6 +3172,16 @@ if (fs.existsSync(TFIT)) {
     try {
       const w = transferWatch(all, teamList, { fit: tctx.fit, geo, coachFlows: coachMkt?.flows || [], coachOpen: Object.fromEntries((coachMkt?.teams || []).map(t => [t.tid, t.open ?? 0])) });
       if (w) { writeWatch({ asof: out.asof, season: SEASON, players: w }); console.log(`transfer watch: ${w.length} players`); }
+      // the players already in the portal (scripts/data/cfb_portal_ledger.json, scripts/cfb_portal_track.py): the same landing
+      // model for each, read by the portal leaderboard
+      try {
+        const led = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'data', 'cfb_portal_ledger.json'), 'utf8'));
+        const inP = new Set(Object.values(led.players || {}).filter(p => p.st === 'open' && p.bn).map(p => p.bn + '|' + p.bt));
+        if (inP.size) {
+          const e = transferWatch(all, teamList, { fit: tctx.fit, geo, coachFlows: coachMkt?.flows || [], coachOpen: Object.fromEntries((coachMkt?.teams || []).map(t => [t.tid, t.open ?? 0])), pick: r => inP.has(r.name + '|' + r.team) });
+          if (e) { writeWatch({ entered: e.map(({ name, team, dest }) => ({ name, team, dest })) }); console.log(`portal leans: ${e.length} of ${inP.size} players in the portal`); }
+        }
+      } catch (e) { if (e.code !== 'ENOENT') console.log(`portal leans: ${e.message.slice(0, 200)}`); }
     } catch (e) { console.log(`transfer watch: ${e.stack?.slice(0, 300)}`); }
     console.log(`team builder: ${tb.teams.length} plans, ${tb.teams.reduce((a, t) => a + t.plan.length, 0)} signings; development x${tb.dev.k} (league next/now: ${tb.dev.flat} flat, ${tb.dev.measured} measured, ${tb.dev.level} scaled)`);
   }

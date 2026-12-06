@@ -747,20 +747,24 @@ export function teamBuilder(rows, teamList, { fit, geo, price, season, young = {
 // to land them. P(school | he moves) is the landing model mixed with his head coach's possible moves: with h_j the
 // coaching market's chance his coach takes job j and f the measured follow share, P(j) = (1 - f H) s_j + f h_j, H = sum h_j
 export const WATCH_MIN = 0.25, WATCH_N = 150;
-export function transferWatch(rows, teamList, { fit, geo, coachFlows = [], coachOpen = {} }) {
+// `pick` (a row test) swaps the watch's own cut for the rows it names, uncapped: the players already in the portal
+// (scripts/cfb_portal_track.py reads their schools as the Lean / 2nd / 3rd of the portal leaderboard)
+export function transferWatch(rows, teamList, { fit, geo, coachFlows = [], coachOpen = {}, pick = null }) {
   const land = landingModel(fit, geo, rows, teamList, coachOpen); if (!land) return null;
   const follow = fit.landing?.follow ?? HC_FOLLOW;
   const hc = {}; for (const f of coachFlows) if (f.role === 'HC') ((hc[f.from] ||= {})[f.to] = (hc[f.from]?.[f.to] || 0) + f.p);
   const info = {}; for (const r of rows) if (r.tid && !info[r.tid]) info[r.tid] = { team: r.team, logo: r.logo || null };
   for (const t of teamList) info[t.tid] = { team: t.team, logo: t.logo || null };
-  const cand = rows.filter(r => r.div !== 'FCS' && r.tid && r.fv != null && (r.transferP ?? 0) >= WATCH_MIN)
-    .sort((a, b) => b.fv - a.fv || b.transferP - a.transferP).slice(0, WATCH_N);
+  const cand = pick ? rows.filter(r => r.tid && r.fv != null && pick(r)).sort((a, b) => b.fv - a.fv)
+    : rows.filter(r => r.div !== 'FCS' && r.tid && r.fv != null && (r.transferP ?? 0) >= WATCH_MIN)
+      .sort((a, b) => b.fv - a.fv || b.transferP - a.transferP).slice(0, WATCH_N);
   return cand.map(r => {
-    const L = land(r), h = hc[r.tid] || {}, H = Object.values(h).reduce((a, v) => a + v, 0);
+    let L; try { L = land(r); } catch (e) { if (pick) return null; throw e; }
+    const h = hc[r.tid] || {}, H = Object.values(h).reduce((a, v) => a + v, 0);
     const P = {}; for (const [j, s] of Object.entries(L.share)) P[j] = (1 - follow * H) * s + follow * (h[j] || 0);
     const top = Object.entries(P).sort((a, b) => b[1] - a[1]).slice(0, 3);
     return { name: r.name, pos: r.pos, cls: r.cls, team: r.team, logo: r.logo || null, conf: r.conf, fv: r.fv, photo: r.photo || null, star: r.star || null,
-      tp: r3(r.transferP), stay: r3(r.stayP ?? 0), dp: r.draftP != null ? r3(r.draftP) : null,
+      tp: r.transferP != null ? r3(r.transferP) : null, stay: r3(r.stayP ?? 0), dp: r.draftP != null ? r3(r.draftP) : null,
       dest: top.map(([j, p]) => ({ team: info[j]?.team || j, logo: info[j]?.logo || null, p: r3(p) })) };
-  });
+  }).filter(Boolean);
 }

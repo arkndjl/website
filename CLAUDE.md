@@ -713,6 +713,27 @@
   `scripts/cbb_recruit_fit.py`) are set on the College Sports Commission's yearly pay report (`scripts/research/nil_nov27/pos2.py`,
   `cbb_levels.py`): redo both when a new report is out.
 
+## CFB portal tracker (market > portal, transfer classes; Noah, Dec 6)
+
+- `scripts/cfb_portal_track.py` -> `data/cfb_portal_track.json` (cfb-board.yml after the board, recruit-news.yml every 3 hours; `--test`
+  in the build gate), drawn by `layouts/shortcodes/cfbportalboard.html`. Subtabs: portal (every player who has entered this cycle, by
+  FV) | transfer classes (this cycle, the last finished one, last cycle's moves) | transfer watch (the likeliest movers, was the portal
+  tab) | re-signed | team builder. Nothing typed: entries are the `out` reports of `scripts/college_returns.py` that name the portal
+  (its two portal searches, RotoWire), RotoWire exits in data/transactions/cfb.json and CFBD's list for the cycle
+  (`scripts/data/cfb_portal_next.json`, one call a board run inside the 6-hour memo); a commitment is CFBD's destination or a headline
+  that names a ledger player before "commits to" / "transfers to" and a board school after it (`commit_of()`); a return report dated
+  after his entry reads as withdrew. The ledger (`scripts/data/cfb_portal_ledger.json`) is added to, never rebuilt.
+- The cycle is next season's year from July (`cycle()`): players entering in December 2026 are the 2027 class.
+- Status is the recruit boards' box (COM, filled once he commits), To beside it, and a COM filter (in the portal, committed, withdrew).
+  Lean / 2nd / 3rd are the landing model run on the ledger's open players (`pick` in `transferWatch`, `entered` in data/cfb_watch.json),
+  drawn once a board run has written them.
+- A transfer class is a plain sum, like a recruit class: expected college WAR a season by FV (`avOf` x `cwarPerAv`, the measure the
+  portal tab has always used) over the graded transfers in; Out WAR, Net, Open and Re-signed / Kept WAR sit beside it, so one row
+  holds who a school lost, who it kept and who it added. No new metric, so no gate; the forecasts (Xfer%, Lean) are scored by
+  `scripts/watch_ledger.py`.
+- A false commitment or portal headline gets a case in `_test()` of cfb_portal_track.py (or college_returns.py's rules), never a
+  hand fix in the data.
+
 ## HS ARK stars (every college player's high school grade)
 
 - `scripts/arkstars_hist.py` grades past classes (2008 on) with the same index and cuts as the live recruit tabs, one row a
