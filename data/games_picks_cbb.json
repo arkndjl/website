@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-06T13:22:46Z",
+ "asof": "2026-12-06T13:25:37Z",
  "recenter": {
-  "2026-12-06": 0.89
+  "2026-12-06": 0.9
  },
  "monitor": {
   "clocks": {
@@ -1969,6 +1969,22 @@
    "tm": 156.6
   },
   {
+   "id": "401924860",
+   "sport": "cbb",
+   "kick": "2026-12-06T19:00:00Z",
+   "home": "Quinnipiac",
+   "away": "Siena",
+   "mk": "spread",
+   "side": "home",
+   "line": -4.5,
+   "price": -121.0,
+   "edge": 4.1,
+   "x": 4.0,
+   "why": "no edge at -121",
+   "m": -0.4,
+   "tm": 166.3
+  },
+  {
    "id": "401902284",
    "sport": "cbb",
    "kick": "2026-12-06T20:00:00Z",
@@ -2009,7 +2025,7 @@
    "mk": "spread",
    "side": "home",
    "line": 10.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 4.1,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2079,22 +2095,6 @@
    "why": "edge under 4 (game: conference)",
    "m": -1.1,
    "tm": 142.0
-  },
-  {
-   "id": "401924860",
-   "sport": "cbb",
-   "kick": "2026-12-06T19:00:00Z",
-   "home": "Quinnipiac",
-   "away": "Siena",
-   "mk": "spread",
-   "side": "home",
-   "line": -3.5,
-   "price": -116.0,
-   "edge": 3.1,
-   "x": 4.0,
-   "why": "edge under 4 (game: conference)",
-   "m": -0.4,
-   "tm": 166.3
   },
   {
    "id": "401925823",
@@ -2249,7 +2249,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 1.8,
    "x": 4.0,
    "why": "edge under 4 (tier: power)",
@@ -2366,7 +2366,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 1.8,
    "ev": null,
    "units": 0.0,
@@ -2510,7 +2510,7 @@
    "mk": "spread",
    "side": "home",
    "line": 10.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 4.1,
    "ev": null,
    "units": 0.0,
@@ -2653,9 +2653,9 @@
   "401924860": {
    "mk": "spread",
    "side": "home",
-   "line": -3.5,
-   "price": -116.0,
-   "edge": 3.1,
+   "line": -4.5,
+   "price": -121.0,
+   "edge": 4.1,
    "ev": null,
    "units": 0.0,
    "home": "Quinnipiac",
@@ -2799,7 +2799,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36025,
+  "snapshots": 36032,
   "buckets": [
    {
     "when": "24h+",
@@ -2812,21 +2812,21 @@
    },
    {
     "when": "6-24h",
-    "clvN": 7559,
-    "clvRet": -0.0127,
-    "clvT": -7.14,
+    "clvN": 7562,
+    "clvRet": -0.0128,
+    "clvT": -7.2,
     "clv": 0.54,
     "beat": 0.366,
-    "still": 0.406
+    "still": 0.405
    },
    {
     "when": "1-6h",
-    "clvN": 2849,
+    "clvN": 2850,
     "clvRet": -0.0429,
-    "clvT": -39.68,
+    "clvT": -39.71,
     "clv": 0.04,
     "beat": 0.156,
-    "still": 0.707
+    "still": 0.706
    },
    {
     "when": "<1h",
@@ -22092,7 +22092,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-06T13:22:46Z",
+ "checked": "2026-12-06T13:25:37Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
