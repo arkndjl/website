@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-05T23:26:26Z",
+ "asof": "2026-12-06T02:50:40Z",
  "pre": {
   "registered": "2026-10-21",
   "window": 300,
@@ -178,9 +178,9 @@
    "l": 6,
    "roi": -0.3959,
    "week": {
-    "n": 2,
-    "clvRet": 0.1873,
-    "clvT": 1.49
+    "n": 1,
+    "clvRet": 0.0617,
+    "clvT": null
    },
    "exp": {
     "clvRet": 0.1126,
@@ -3138,18 +3138,18 @@
    "status": "on",
    "stopped": null,
    "n": 1,
-   "clvN": 0,
-   "clvRet": null,
+   "clvN": 1,
+   "clvRet": -0.0345,
    "clvT": null,
-   "days": 0,
-   "beat": null,
-   "settled": 0,
-   "w": 0,
+   "days": 1,
+   "beat": 0.0,
+   "settled": 1,
+   "w": 1,
    "l": 0,
-   "roi": null,
+   "roi": 1.14,
    "week": {
-    "n": 0,
-    "clvRet": null,
+    "n": 1,
+    "clvRet": -0.0345,
     "clvT": null
    },
    "exp": {
@@ -3158,56 +3158,67 @@
     "roi": 0.1449,
     "n": 124
    },
+   "vsExp": {
+    "gap": -0.1661,
+    "z": -1.63,
+    "read": "in line"
+   },
    "check": {
-    "n": 0,
-    "window": 0,
-    "mean": null,
+    "n": 1,
+    "window": 1,
+    "mean": -0.0345,
     "t": null,
     "p": null,
-    "days": 0,
+    "days": 1,
     "sd": 0.102,
-    "cusum": 0.0,
-    "cusumMax": 0.0,
+    "cusum": 1.18,
+    "cusumMax": 1.18,
     "h": 10.0,
     "rho": 0.179,
     "edge": {
-     "cusum": 0.0,
-     "cusumMax": 0.0,
+     "cusum": 0.62,
+     "cusumMax": 0.62,
      "h": 4.595
     },
     "stop": false,
     "why": "",
     "drift": {
      "mu1": 0.039,
-     "n": 0,
+     "n": 1,
      "sd": 0.102,
      "rho": 0.179,
      "lo": -2.944,
      "hi": 2.944,
      "state": "watching",
      "at": null,
-     "llr": 0.0,
-     "info": 0.0,
-     "real": null,
-     "realSe": null,
+     "llr": -0.62,
+     "info": 0.15,
+     "real": -3.742,
+     "realSe": 2.616,
      "need": 40
     }
    },
    "drift": {
     "mu1": 0.039,
-    "n": 0,
+    "n": 1,
     "sd": 0.102,
     "rho": 0.179,
     "lo": -2.944,
     "hi": 2.944,
     "state": "watching",
     "at": null,
-    "llr": 0.0,
-    "info": 0.0,
-    "real": null,
-    "realSe": null,
+    "llr": -0.62,
+    "info": 0.15,
+    "real": -3.742,
+    "realSe": 2.616,
     "need": 40,
-    "path": []
+    "path": [
+     [
+      "2026-12-05",
+      1,
+      -0.62
+     ]
+    ]
    }
   },
   {
@@ -3310,9 +3321,9 @@
    "l": 10,
    "roi": 0.2001,
    "week": {
-    "n": 5,
-    "clvRet": 0.1123,
-    "clvT": 1.39
+    "n": 3,
+    "clvRet": 0.0353,
+    "clvT": 0.38
    },
    "exp": {
     "clvRet": 0.1336,
@@ -4327,12 +4338,12 @@
    "sport": "cbb",
    "mk": "total",
    "label": "CBB total",
-   "n": 225,
-   "du": 147.25,
-   "clvRet": 0.0095,
-   "clvT": 0.6,
-   "flat": 0.0077,
-   "adds": 0.0017,
+   "n": 226,
+   "du": 149.0,
+   "clvRet": 0.0089,
+   "clvT": 0.57,
+   "flat": 0.0075,
+   "adds": 0.0014,
    "expEdge": 0.0201,
    "basis": "backtest + live picks"
   },
