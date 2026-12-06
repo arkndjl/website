@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-06T03:42:33Z",
+ "asof": "2026-12-06T03:48:43Z",
  "recenter": {
   "2026-12-05": 0.89,
-  "2026-12-06": 0.94
+  "2026-12-06": 0.91
  },
  "monitor": {
   "clocks": {
@@ -1930,29 +1930,13 @@
  },
  "model": {
   "asof": "2026-12-06T02:47:33Z",
-  "ageH": 0.9,
+  "ageH": 1.0,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401911315",
-   "sport": "cbb",
-   "kick": "2026-12-06T20:30:00Z",
-   "home": "Central Connecticut",
-   "away": "Brown",
-   "mk": "total",
-   "side": "over",
-   "line": 118.5,
-   "price": -547.0,
-   "edge": 12.7,
-   "x": 5.0,
-   "why": "no edge at -547",
-   "m": -5.3,
-   "tm": 131.2
-  },
   {
    "id": "401924860",
    "sport": "cbb",
@@ -1968,6 +1952,22 @@
    "why": "no edge at -121",
    "m": -0.4,
    "tm": 166.3
+  },
+  {
+   "id": "401911315",
+   "sport": "cbb",
+   "kick": "2026-12-06T20:30:00Z",
+   "home": "Central Connecticut",
+   "away": "Brown",
+   "mk": "total",
+   "side": "over",
+   "line": 122.5,
+   "price": -319.0,
+   "edge": 8.7,
+   "x": 5.0,
+   "why": "no edge at -319",
+   "m": -5.3,
+   "tm": 131.2
   },
   {
    "id": "401924878",
@@ -1994,10 +1994,10 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -126.0,
+   "price": -116.0,
    "edge": 4.5,
    "x": 3.5,
-   "why": "no edge at -126",
+   "why": "no edge at -116",
    "m": 14.0,
    "tm": 160.4
   },
@@ -2186,7 +2186,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 3.2,
    "x": 5.0,
    "why": "edge under 5 (line: <4)",
@@ -2202,7 +2202,7 @@
    "mk": "spread",
    "side": "home",
    "line": -3.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 2.4,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
@@ -2475,7 +2475,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 3.2,
    "ev": null,
    "units": 0.0,
@@ -2535,7 +2535,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -126.0,
+   "price": -116.0,
    "edge": 4.5,
    "ev": null,
    "units": 0.0,
@@ -2702,9 +2702,9 @@
   "401911315": {
    "mk": "total",
    "side": "over",
-   "line": 118.5,
-   "price": -547.0,
-   "edge": 12.7,
+   "line": 122.5,
+   "price": -319.0,
+   "edge": 8.7,
    "ev": null,
    "units": 0.0,
    "home": "Central Connecticut",
@@ -2739,7 +2739,7 @@
    "mk": "spread",
    "side": "home",
    "line": 5.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 0.4,
    "ev": null,
    "units": 0.0,
@@ -2751,7 +2751,7 @@
    "mk": "spread",
    "side": "home",
    "line": -3.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -2812,7 +2812,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 35828,
+  "snapshots": 35843,
   "buckets": [
    {
     "when": "24h+",
@@ -2825,9 +2825,9 @@
    },
    {
     "when": "6-24h",
-    "clvN": 7491,
+    "clvN": 7495,
     "clvRet": -0.0123,
-    "clvT": -6.89,
+    "clvT": -6.91,
     "clv": 0.55,
     "beat": 0.368,
     "still": 0.403
@@ -22105,7 +22105,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-06T03:42:33Z",
+ "checked": "2026-12-06T03:48:43Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
