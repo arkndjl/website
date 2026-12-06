@@ -1,0 +1,44 @@
+{{- /* Bowls: every postseason game ESPN lists (data/cfb_bowls.json, written by scripts/fetch_cfb.mjs), bowls and the CFP, by date.
+       A slot fills as it is announced; a game with both teams set carries the games model's spread, win chance, projected
+       score and total (scripts/cfb_teams.mjs gamesModel, bowl opt-outs and coaching changes in). Filters: Game (bowl / CFP),
+       Teams (set / open). */ -}}
+{{- with site.Data.cfb_bowls -}}
+{{- $ark := dict }}{{ with site.Data.cfb_rank }}{{ $ark = .rk }}{{ end }}
+{{- partial "wintable-open.html" (dict "title" (printf "%s :: %v-%v" ($.Get "title" | default "bowls") .season (sub (add .season 1) 2000)) "filter" "Game,Teams" "tab" ($.Get "tab") "gfxCols" "Bowl,Date,Matchup,Model,Win %" "gfxDate" (lower ((time .asof).Format "Jan 2, 2006")) "gfxMax" "13") -}}
+<table class="cfb__table cfbg cfbbowl">
+  <thead><tr>
+    <th>Matchup</th><th>Bowl</th><th title="kickoff, ET">Date</th>
+    <th title="model spread (games model, with expected bowl opt-outs and coaching changes)">Model</th>
+    <th title="model win probability, model favorite">Win %</th>
+    <th title="final score once played, else the projected score, away-home">Score</th><th title="model total">Total</th><th>Site</th>
+    <th>Game</th><th>Teams</th>
+  </tr></thead>
+  <tbody>
+  {{- range sort .games "date" }}
+  {{- $k := time.In "America/New_York" (time .date) }}
+  {{- $name := replaceRE `^College Football Playoff ` "CFP " (.bowl | default "") }}{{ $name = replaceRE ` Presented by .*$` "" $name }}{{ $name = replaceRE ` at the ` " · " $name }}
+  {{- $set := and .home .away }}
+  <tr>
+    <td class="cfbg__match" data-v="{{ with .away }}{{ .name }}{{ end }} {{ with .home }}{{ .name }}{{ end }}">
+      {{- range $i, $t := slice .away .home }}<span class="cfbg__side">{{ if $i }}<span class="cfb__dim"> vs </span>{{ end }}{{ with $t }}{{ with .logo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy"> {{ end }}{{ $r := .rank }}{{ if and $ark .id }}{{ $r = false }}{{ with index $ark (string .id) }}{{ if le . 25 }}{{ $r = . }}{{ end }}{{ end }}{{ end }}{{ with $r }}<span class="cfb__dim">#{{ . }}</span> {{ end }}{{ .name }}{{ with .rec }} <span class="cfb__dim">{{ . }}</span>{{ end }}{{ else }}<span class="cfb__dim">TBD</span>{{ end }}</span>{{ end -}}
+    </td>
+    <td data-v="{{ $name }}">{{ $name | default "TBD" }}</td>
+    <td class="cfb__num" data-v="{{ $k.Unix }}"{{ with .tv }} title="{{ . }}"{{ end }}>{{ $k.Format "Mon Jan 2 · 3:04 PM" }}</td>
+    {{- if and $set (isset . "pHome") }}
+    {{- $fav := cond (ge .pHome 0.5) .home .away }}{{ $fp := cond (ge .pHome 0.5) .pHome (sub 1 .pHome) }}
+    <td class="cfb__num" data-v="{{ .spread }}">{{ if lt .spread 0.0 }}{{ .home.name }} {{ .spread }}{{ else if gt .spread 0.0 }}{{ .away.name }} -{{ .spread }}{{ else }}pick'em{{ end }}</td>
+    <td class="cfb__num" data-v="{{ $fp }}">{{ partial "num.html" (slice "%.0f" (mul $fp 100)) }}% <span class="cfb__dim">{{ $fav.name }}</span></td>
+    {{- else }}
+    <td class="cfb__num" data-v="">—</td><td class="cfb__num" data-v="">—</td>
+    {{- end }}
+    <td class="cfb__num">{{ with .score }}{{ .away }}-{{ .home }} <span class="cfb__dim">final</span>{{ else }}{{ with .proj }}{{ .away }}-{{ .home }}{{ else }}—{{ end }}{{ end }}</td>
+    <td class="cfb__num" data-v="{{ .total }}">{{ with .total }}{{ partial "num.html" (slice "%.1f" .) }}{{ else }}—{{ end }}</td>
+    <td data-v="{{ .city }}"{{ with .venue }} title="{{ . }}"{{ end }}>{{ .city | default "TBD" }}</td>
+    <td>{{ if .cfp }}CFP{{ else }}bowl{{ end }}</td>
+    <td>{{ if $set }}set{{ else }}open{{ end }}</td>
+  </tr>
+  {{- end }}
+  </tbody>
+</table>
+{{- partial "wintable-close.html" (dict "fresh" "cfb_bowls" "rows" (len .games) "about" "Every bowl and CFP game as ESPN lists it, filled in as each slot is announced; the model columns come from the games model once both teams are set.") -}}
+{{- end -}}
