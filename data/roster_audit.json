@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-06T18:11Z",
+ "asof": "2026-12-06T19:31Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -634,8 +634,8 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 12,
-     "rows": 2185
+     "flags": 13,
+     "rows": 2189
     },
     "static/data/nfl-fantasy.json": {
      "flags": 7,
@@ -654,7 +654,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 50,
+     "flags": 47,
      "rows": 1650
     }
    },
@@ -766,6 +766,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "MIA"
+    },
+    {
+     "d": "2026-10-13",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Getting waived",
+     "kind": "waived",
+     "move": {
+      "d": "2026-10-13",
+      "head": "Getting waived",
+      "kind": "waived"
+     },
+     "pid": "18166",
+     "player": "Jayden Price",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "NO"
     },
     {
      "d": "2026-08-31",
@@ -2658,24 +2676,6 @@
      "site": "WAS"
     },
     {
-     "d": "2026-12-05",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Let go by New England",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-05",
-      "head": "Let go by New England",
-      "kind": "waived"
-     },
-     "pid": "8607",
-     "player": "Greg Van Roten",
-     "pos": "OL",
-     "rotowire": "FA",
-     "site": "NE"
-    },
-    {
      "d": "2026-10-26",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -2890,24 +2890,6 @@
      "pos": "LB",
      "rotowire": "FA",
      "site": "CAR"
-    },
-    {
-     "d": "2026-12-05",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "moved",
-     "head": "Elevated for Week 13",
-     "kind": "up",
-     "move": {
-      "d": "2026-12-05",
-      "head": "Elevated for Week 13",
-      "kind": "up"
-     },
-     "pid": "15989",
-     "player": "Jerome Ford",
-     "pos": "RB",
-     "rotowire": "ARI",
-     "site": "CLE"
     },
     {
      "d": "2026-11-10",
@@ -3214,24 +3196,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "JAX"
-    },
-    {
-     "d": "2026-12-05",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "moved",
-     "head": "Brought up to active roster",
-     "kind": "up",
-     "move": {
-      "d": "2026-12-05",
-      "head": "Brought up to active roster",
-      "kind": "up"
-     },
-     "pid": "14370",
-     "player": "AJ Dillon",
-     "pos": "RB",
-     "rotowire": "PHI",
-     "site": "FA"
     },
     {
      "d": "2026-11-04",
@@ -5359,8 +5323,8 @@
     }
    ],
    "joined": 0,
-   "players": 2370,
-   "rows": 8231
+   "players": 2372,
+   "rows": 8235
   },
   "nhl": {
    "by_file": {
