@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-06T16:48Z",
+ "asof": "2026-12-06T17:01Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -5365,7 +5365,7 @@
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
-     "flags": 0,
+     "flags": 2,
      "rows": 640
     },
     "static/data/lines/nhl.json": {
@@ -5386,6 +5386,42 @@
     }
    },
    "flags": [
+    {
+     "d": "2026-12-06",
+     "field": "depth",
+     "file": "static/data/depth/nhl.json",
+     "flag": "minors",
+     "head": "Headed back to AHL",
+     "kind": "down",
+     "move": {
+      "d": "2026-12-06",
+      "head": "Headed back to AHL",
+      "kind": "down"
+     },
+     "pid": "6500",
+     "player": "Dylan Duke",
+     "pos": "LW",
+     "rotowire": "TBL",
+     "site": "TBL"
+    },
+    {
+     "d": "2026-12-06",
+     "field": "depth",
+     "file": "static/data/depth/nhl.json",
+     "flag": "minors",
+     "head": "Returned to AHL",
+     "kind": "down",
+     "move": {
+      "d": "2026-12-06",
+      "head": "Returned to AHL",
+      "kind": "down"
+     },
+     "pid": "6193",
+     "player": "Alexander Holtz",
+     "pos": "RW",
+     "rotowire": "VGK",
+     "site": "VGK"
+    },
     {
      "d": "2026-11-07",
      "field": "tm",
