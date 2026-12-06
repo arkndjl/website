@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-06T20:12:28Z",
+ "asof": "2026-12-06T20:23:04Z",
  "recenter": {
-  "2026-12-06": 0.93
+  "2026-12-06": 0.9
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-06T16:41:45Z",
-  "ageH": 3.5,
+  "ageH": 3.7,
   "stale": false
  },
  "picks": [],
@@ -2033,6 +2033,22 @@
    "tm": 154.8
   },
   {
+   "id": "401926785",
+   "sport": "cbb",
+   "kick": "2026-12-06T21:00:00Z",
+   "home": "Jacksonville State",
+   "away": "Louisiana Tech",
+   "mk": "total",
+   "side": "under",
+   "line": 135.5,
+   "price": -121.0,
+   "edge": 3.3,
+   "x": 5.0,
+   "why": "edge under 5 (total: low)",
+   "m": 3.0,
+   "tm": 132.2
+  },
+  {
    "id": "401906855",
    "sport": "cbb",
    "kick": "2026-12-07T00:00:00Z",
@@ -2041,7 +2057,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 2.0,
    "x": 4.0,
    "why": "edge under 4 (tier: power)",
@@ -2113,22 +2129,6 @@
    "tm": 141.2
   },
   {
-   "id": "401926785",
-   "sport": "cbb",
-   "kick": "2026-12-06T21:00:00Z",
-   "home": "Jacksonville State",
-   "away": "Louisiana Tech",
-   "mk": "total",
-   "side": "under",
-   "line": 133.5,
-   "price": -112.0,
-   "edge": 1.3,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": 3.0,
-   "tm": 132.2
-  },
-  {
    "id": "401911315",
    "sport": "cbb",
    "kick": "2026-12-06T20:30:00Z",
@@ -2162,7 +2162,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2245,9 +2245,9 @@
   "401926785": {
    "mk": "total",
    "side": "under",
-   "line": 133.5,
-   "price": -112.0,
-   "edge": 1.3,
+   "line": 135.5,
+   "price": -121.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "Jacksonville State",
@@ -2355,7 +2355,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36199,
+  "snapshots": 36204,
   "buckets": [
    {
     "when": "24h+",
@@ -2386,11 +2386,11 @@
    },
    {
     "when": "<1h",
-    "clvN": 460,
+    "clvN": 461,
     "clvRet": -0.0484,
-    "clvT": -30.32,
+    "clvT": -30.38,
     "clv": -0.04,
-    "beat": 0.07,
+    "beat": 0.069,
     "still": 0.826
    }
   ]
@@ -21648,7 +21648,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-06T20:12:28Z",
+ "checked": "2026-12-06T20:23:04Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
