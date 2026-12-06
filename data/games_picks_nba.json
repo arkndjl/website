@@ -1,7 +1,7 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-06T19:45:25Z",
+ "asof": "2026-12-06T20:08:56Z",
  "recenter": {
   "2026-12-06": 1.06
  },
@@ -328,7 +328,7 @@
  },
  "model": {
   "asof": "2026-12-06T19:28:29Z",
-  "ageH": 0.3,
+  "ageH": 0.7,
   "stale": false
  },
  "picks": [],
@@ -350,6 +350,22 @@
    "why": "edge under 5 (season: late)",
    "m": 16.7,
    "tm": 228.4
+  },
+  {
+   "id": "401937100",
+   "sport": "nba",
+   "kick": "2026-12-07T00:00:00Z",
+   "home": "MIN",
+   "away": "LAC",
+   "mk": "total",
+   "side": "over",
+   "line": 216.5,
+   "price": -121.0,
+   "edge": 2.5,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: over)",
+   "m": 7.6,
+   "tm": 219.0
   },
   {
    "id": "401937097",
@@ -392,7 +408,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 1.3,
    "x": 4.0,
    "why": "edge under 4 (line: <4)",
@@ -424,28 +440,12 @@
    "mk": "total",
    "side": "under",
    "line": 219.5,
-   "price": -112.0,
+   "price": -121.0,
    "edge": 1.5,
    "x": 6.5,
    "why": "edge under 6.5 (total: mid)",
    "m": 9.8,
    "tm": 218.0
-  },
-  {
-   "id": "401937100",
-   "sport": "nba",
-   "kick": "2026-12-07T00:00:00Z",
-   "home": "MIN",
-   "away": "LAC",
-   "mk": "total",
-   "side": "over",
-   "line": 217.5,
-   "price": -112.0,
-   "edge": 1.5,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: over)",
-   "m": 7.6,
-   "tm": 219.0
   }
  ],
  "games": {
@@ -453,7 +453,7 @@
    "mk": "total",
    "side": "under",
    "line": 219.5,
-   "price": -112.0,
+   "price": -121.0,
    "edge": 1.5,
    "ev": null,
    "units": 0.0,
@@ -477,7 +477,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -500,9 +500,9 @@
   "401937100": {
    "mk": "total",
    "side": "over",
-   "line": 217.5,
-   "price": -112.0,
-   "edge": 1.5,
+   "line": 216.5,
+   "price": -121.0,
+   "edge": 2.5,
    "ev": null,
    "units": 0.0,
    "home": "MIN",
@@ -586,7 +586,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 7140,
+  "snapshots": 7145,
   "buckets": [
    {
     "when": "24h+",
@@ -7261,7 +7261,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-06T19:45:25Z",
+ "checked": "2026-12-06T20:08:56Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
