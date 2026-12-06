@@ -11,7 +11,7 @@ cover = "/og/college-football.png"
 
 {{< winpane title="football_prospects.exe :: CFB 2026-27" icon="football" sprite="px/hero-football" status="PFN · On3 · ESPN · CFBD · Rotoballer" class="winpane--art" />}}
 
-{{< wintabs groups="players:board,leaders,standouts,awards,all-time players,ARKLIST|rosters:depth chart,returning,transactions|games:games,game table,top performers|teams:ARK Ranking,units,talent,all-time|market:portal,NIL,agencies,coaches|recruits:classes,class rankings,recruit transactions|draft:draft board,mock draft|model:fv model,recruit model,all-time FV" side="true" label="College Football views" >}}
+{{< wintabs groups="players:board,leaders,standouts,awards,all-time players,ARKLIST|rosters:depth chart,returning,transactions|games:games,game table,bowls,top performers|teams:ARK Ranking,units,talent,all-time|market:portal,NIL,agencies,coaches|recruits:classes,class rankings,recruit transactions|draft:draft board,mock draft|model:fv model,recruit model,all-time FV" side="true" label="College Football views" >}}
 {{< cfbboard title="CFB 2026-27 :: 2027 draft board" tab="draft board" preset="d27" >}}
 {{< cfbboard title="ARKLIST :: starred players" tab="ARKLIST" preset="star" >}}
 {{< wintabs tab="awards" tabs="predictive awards,conviction awards" sub="true" label="awards views" >}}
@@ -46,6 +46,9 @@ cover = "/og/college-football.png"
 {{< cfbgames title="games" tab="games" >}}
 {{< lazytab tab="game table" >}}
 {{< cfbgametable title="game table" tab="game table" >}}
+{{< /lazytab >}}
+{{< lazytab tab="bowls" >}}
+{{< cfbbowls title="bowls" tab="bowls" >}}
 {{< /lazytab >}}
 {{< lazytab tab="top performers" >}}
 {{< cfbtop title="top performers" tab="top performers" >}}

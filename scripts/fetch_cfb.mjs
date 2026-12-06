@@ -3202,13 +3202,33 @@ let optout = null;
 try {
   const fit = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cfb_optout.json'), 'utf8'));
   const hs = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'data', 'cfb_hc_start.json'), 'utf8'));
-  if (nextWeek === 17 && boxesSeason) optout = { fit, share: yardShares(games, boxesSeason, fit.minShare),
+  if (games?.some(g => g.week === 17 && !g.done) && boxesSeason) optout = { fit, share: yardShares(games, boxesSeason, fit.minShare),
     coach: Object.fromEntries(Object.entries(espn?.teams || {}).filter(([, t]) => t.coach).map(([id, t]) => [id, t.coach])),
     start: hs.season === SEASON ? hs.coaches : {} };
 } catch (e) { console.log(`bowl opt-outs: ${e.message.slice(0, 200)}`); }
 const slate = nextWeek ? gamesModel(games.filter(g => g.week === nextWeek && !g.done), teamList, out.all, injuries || {},
-  { adv: byEspn(advanced, x => x), rates: playerRates(pstats, n => idxTeams.resolve(n), gpAll), ppg: ppgAll, gp, model, kickers: kp.byTeam, avail, optout }) : [];
+  { adv: byEspn(advanced, x => x), rates: playerRates(pstats, n => idxTeams.resolve(n), gpAll), ppg: ppgAll, gp, model, kickers: kp.byTeam, avail, optout: nextWeek === 17 ? optout : null }) : [];
 fs.writeFileSync(GAMES_OUT, JSON.stringify({ asof: out.asof, week: nextWeek, injuriesAsof: injuries ? out.asof : null, games: slate }, FVR, 1) + '\n');
+// bowls (data/cfb_bowls.json, layouts/shortcodes/cfbbowls.html): every postseason game ESPN lists, bowls and the CFP, as
+// soon as a slot is filled; a game with both teams set is priced by the same games model as the week's slate (opt-outs
+// and coaching changes included), a slot still open keeps its bowl, date and site with TBD
+try {
+  const post = (games || []).filter(g => g.week === 17), tids = new Set(teamList.map(t => String(t.tid)));
+  const set = g => tids.has(String(g.home)) && tids.has(String(g.away));
+  const priced = Object.fromEntries(gamesModel(post.filter(g => !g.done && set(g)), teamList, out.all, injuries || {},
+    { adv: byEspn(advanced, x => x), rates: playerRates(pstats, n => idxTeams.resolve(n), gpAll), ppg: ppgAll, gp, model, kickers: kp.byTeam, avail, optout })
+    .map(x => [String(x.id), x]));
+  const T = Object.fromEntries(teamList.map(t => [String(t.tid), t]));
+  const side = (id, name, rank) => { const t = T[String(id)]; return t ? { id: t.tid, name: t.team, logo: t.logo || null, rec: `${t.rec.w}-${t.rec.l}`, rank: rank ?? null } : (name && !/^TBD$/i.test(name) ? { id: null, name, logo: null, rec: null, rank: null } : null); };
+  const rows = post.map(g => { const m = priced[String(g.id)];
+    return { id: g.id, date: g.date, bowl: g.note || null, cfp: /playoff|national championship/i.test(g.note || ''), venue: g.venue, city: g.city || null, tv: g.tv, done: g.done,
+      away: side(g.away, g.awayName, g.awayRank), home: side(g.home, g.homeName, g.homeRank), score: g.done ? { away: g.as, home: g.hs } : null,
+      ...(m ? { pHome: m.pHome, spread: m.spread, total: m.proj?.total ?? null, proj: m.proj ? { home: m.proj.home, away: m.proj.away } : null } : {}) }; });
+  if (rows.length) {
+    fs.writeFileSync(path.join(ROOT, 'data', 'cfb_bowls.json'), JSON.stringify({ asof: out.asof, season: SEASON, games: rows }, null, 1) + '\n');
+    console.log(`bowls: ${rows.length} postseason games, ${rows.filter(r => r.home && r.away).length} set, ${Object.keys(priced).length} priced`);
+  }
+} catch (e) { console.log(`bowls: ${e.stack?.slice(0, 300)}`); }
 // top performers (data/cfb_top.json): the latest week with nearly every game played, from CFBD box scores
 // (one call a week; a played week's box scores don't change, so each is cached)
 {
