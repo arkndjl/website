@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-06T03:48:43Z",
+ "asof": "2026-12-06T03:51:58Z",
  "recenter": {
   "2026-12-05": 0.89,
-  "2026-12-06": 0.91
+  "2026-12-06": 0.86
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-06T02:47:33Z",
-  "ageH": 1.0,
+  "ageH": 1.1,
   "stale": false
  },
  "picks": [],
@@ -1952,22 +1952,6 @@
    "why": "no edge at -121",
    "m": -0.4,
    "tm": 166.3
-  },
-  {
-   "id": "401911315",
-   "sport": "cbb",
-   "kick": "2026-12-06T20:30:00Z",
-   "home": "Central Connecticut",
-   "away": "Brown",
-   "mk": "total",
-   "side": "over",
-   "line": 122.5,
-   "price": -319.0,
-   "edge": 8.7,
-   "x": 5.0,
-   "why": "no edge at -319",
-   "m": -5.3,
-   "tm": 131.2
   },
   {
    "id": "401924878",
@@ -1994,10 +1978,10 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -116.0,
+   "price": -126.0,
    "edge": 4.5,
    "x": 3.5,
-   "why": "no edge at -116",
+   "why": "no edge at -126",
    "m": 14.0,
    "tm": 160.4
   },
@@ -2112,22 +2096,6 @@
    "why": "edge under 4.5 (line: 9-15)",
    "m": 17.1,
    "tm": 136.7
-  },
-  {
-   "id": "401924766",
-   "sport": "cbb",
-   "kick": "2026-12-06T18:00:00Z",
-   "home": "Merrimack",
-   "away": "Fairfield",
-   "mk": "spread",
-   "side": "home",
-   "line": 6.5,
-   "price": -126.0,
-   "edge": 2.5,
-   "x": 3.5,
-   "why": "edge under 3.5 (inj: with)",
-   "m": 9.0,
-   "tm": 128.3
   },
   {
    "id": "401921881",
@@ -2336,6 +2304,38 @@
    "why": "edge under 6.5 (tier: mixed)",
    "m": 0.1,
    "tm": 154.4
+  },
+  {
+   "id": "401924766",
+   "sport": "cbb",
+   "kick": "2026-12-06T18:00:00Z",
+   "home": "Merrimack",
+   "away": "Fairfield",
+   "mk": "spread",
+   "side": "home",
+   "line": 7.5,
+   "price": -116.0,
+   "edge": 1.5,
+   "x": 3.5,
+   "why": "edge under 3.5 (inj: with)",
+   "m": 9.0,
+   "tm": 128.3
+  },
+  {
+   "id": "401911315",
+   "sport": "cbb",
+   "kick": "2026-12-06T20:30:00Z",
+   "home": "Central Connecticut",
+   "away": "Brown",
+   "mk": "total",
+   "side": "over",
+   "line": 129.5,
+   "price": -142.0,
+   "edge": 1.7,
+   "x": 5.0,
+   "why": "edge under 5 (total: low)",
+   "m": -5.3,
+   "tm": 131.2
   }
  ],
  "games": {
@@ -2535,7 +2535,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -116.0,
+   "price": -126.0,
    "edge": 4.5,
    "ev": null,
    "units": 0.0,
@@ -2630,9 +2630,9 @@
   "401924766": {
    "mk": "spread",
    "side": "home",
-   "line": 6.5,
-   "price": -126.0,
-   "edge": 2.5,
+   "line": 7.5,
+   "price": -116.0,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "Merrimack",
@@ -2702,9 +2702,9 @@
   "401911315": {
    "mk": "total",
    "side": "over",
-   "line": 122.5,
-   "price": -319.0,
-   "edge": 8.7,
+   "line": 129.5,
+   "price": -142.0,
+   "edge": 1.7,
    "ev": null,
    "units": 0.0,
    "home": "Central Connecticut",
@@ -2812,7 +2812,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 35843,
+  "snapshots": 35856,
   "buckets": [
    {
     "when": "24h+",
@@ -2825,10 +2825,10 @@
    },
    {
     "when": "6-24h",
-    "clvN": 7495,
-    "clvRet": -0.0123,
-    "clvT": -6.91,
-    "clv": 0.55,
+    "clvN": 7500,
+    "clvRet": -0.0124,
+    "clvT": -6.92,
+    "clv": 0.54,
     "beat": 0.368,
     "still": 0.403
    },
@@ -22105,7 +22105,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-06T03:48:43Z",
+ "checked": "2026-12-06T03:51:58Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
