@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-06T13:29:15Z",
+ "asof": "2026-12-06T13:35:56Z",
  "recenter": {
-  "2026-12-06": 0.88
+  "2026-12-06": 0.89
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-06T02:47:33Z",
-  "ageH": 10.7,
+  "ageH": 10.8,
   "stale": false
  },
  "picks": [],
@@ -1961,10 +1961,10 @@
    "mk": "total",
    "side": "over",
    "line": 153.5,
-   "price": -112.0,
+   "price": -121.0,
    "edge": 3.1,
    "x": 2.5,
-   "why": "no edge at -112",
+   "why": "no edge at -121",
    "m": 10.3,
    "tm": 156.6
   },
@@ -2025,7 +2025,7 @@
    "mk": "spread",
    "side": "home",
    "line": 10.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 4.1,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2041,7 +2041,7 @@
    "mk": "spread",
    "side": "home",
    "line": 32.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 4.4,
    "x": 5.0,
    "why": "edge under 5 (tier: mixed)",
@@ -2241,6 +2241,22 @@
    "tm": 154.8
   },
   {
+   "id": "401906855",
+   "sport": "cbb",
+   "kick": "2026-12-07T00:00:00Z",
+   "home": "Tennessee",
+   "away": "NC State",
+   "mk": "spread",
+   "side": "home",
+   "line": 4.5,
+   "price": -126.0,
+   "edge": 1.8,
+   "x": 4.0,
+   "why": "edge under 4 (tier: power)",
+   "m": 6.3,
+   "tm": 145.8
+  },
+  {
    "id": "401921194",
    "sport": "cbb",
    "kick": "2026-12-06T18:00:00Z",
@@ -2319,22 +2335,6 @@
    "why": "edge under 6.5 (side: under)",
    "m": 5.2,
    "tm": 147.8
-  },
-  {
-   "id": "401929382",
-   "sport": "cbb",
-   "kick": "2026-12-06T20:00:00Z",
-   "home": "Arkansas State",
-   "away": "Little Rock",
-   "mk": "total",
-   "side": "under",
-   "line": 170.5,
-   "price": -112.0,
-   "edge": 1.5,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 11.0,
-   "tm": 169.0
   }
  ],
  "games": {
@@ -2354,7 +2354,7 @@
    "mk": "total",
    "side": "over",
    "line": 153.5,
-   "price": -112.0,
+   "price": -121.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -2365,9 +2365,9 @@
   "401906855": {
    "mk": "spread",
    "side": "home",
-   "line": 5.5,
-   "price": -103.0,
-   "edge": 0.8,
+   "line": 4.5,
+   "price": -126.0,
+   "edge": 1.8,
    "ev": null,
    "units": 0.0,
    "home": "Tennessee",
@@ -2414,7 +2414,7 @@
    "mk": "spread",
    "side": "home",
    "line": 32.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 4.4,
    "ev": null,
    "units": 0.0,
@@ -2426,7 +2426,7 @@
    "mk": "spread",
    "side": "away",
    "line": -8.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 0.6,
    "ev": null,
    "units": 0.0,
@@ -2510,7 +2510,7 @@
    "mk": "spread",
    "side": "home",
    "line": 10.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 4.1,
    "ev": null,
    "units": 0.0,
@@ -2799,7 +2799,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36050,
+  "snapshots": 36061,
   "buckets": [
    {
     "when": "24h+",
@@ -2812,18 +2812,18 @@
    },
    {
     "when": "6-24h",
-    "clvN": 7564,
+    "clvN": 7567,
     "clvRet": -0.0127,
-    "clvT": -7.15,
+    "clvT": -7.16,
     "clv": 0.54,
     "beat": 0.367,
-    "still": 0.403
+    "still": 0.404
    },
    {
     "when": "1-6h",
-    "clvN": 2853,
+    "clvN": 2855,
     "clvRet": -0.0429,
-    "clvT": -39.72,
+    "clvT": -39.75,
     "clv": 0.04,
     "beat": 0.156,
     "still": 0.706
@@ -22092,7 +22092,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-06T13:29:15Z",
+ "checked": "2026-12-06T13:35:56Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
