@@ -1,17 +1,17 @@
 {
- "asof": "2026-12-05T18:18:58Z",
+ "asof": "2026-12-06T02:36:34Z",
  "sport": "soccer",
  "season": 2027,
  "loss": "1X2 log loss",
- "n": 362,
+ "n": 375,
  "logged": 965,
  "expectFrom": "walk-forward 2022-2026, same calendar month",
- "model": 0.9412,
- "expected": 0.9436,
- "z": 0.005,
- "line": 0.9928,
- "lineN": 125,
- "modelAtLine": 1.0181,
+ "model": 0.9506,
+ "expected": 0.9442,
+ "z": -0.013,
+ "line": 1.0141,
+ "lineN": 136,
+ "modelAtLine": 1.0402,
  "byMonth": [
   {
    "month": "oct",
@@ -27,25 +27,25 @@
   },
   {
    "month": "dec",
-   "n": 28,
-   "model": 0.9911,
+   "n": 41,
+   "model": 1.0618,
    "expected": 0.9614
   }
  ],
  "test": {
-  "n": 362,
+  "n": 375,
   "window": 300,
-  "mean": 0.0054,
-  "t": 0.08,
-  "p": 0.5331,
+  "mean": -0.0332,
+  "t": -0.5,
+  "p": 0.3112,
   "days": 24,
   "sd": 1.0,
-  "cusum": 3.21,
-  "cusumMax": 8.3,
+  "cusum": 6.98,
+  "cusumMax": 8.9,
   "h": 10.0,
   "stop": false,
   "why": ""
  },
- "status": "ok",
+ "status": "watch",
  "why": ""
 }
