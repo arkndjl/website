@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+# Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
+"""The portal cycle now open, kept as one ledger: who has entered, who has committed and where, who came back, who
+re-signed, and each school's transfer class.
+
+    python3 scripts/cfb_portal_track.py            # read the files below, write data/cfb_portal_track.json
+    python3 scripts/cfb_portal_track.py --no-news  # the same without the commitment headlines (no network)
+    python3 scripts/cfb_portal_track.py --test     # self-check
+
+Read, nothing typed:
+  entries      data/college_returns.json (`out` reports that name the portal: Google News and RotoWire headlines),
+               data/transactions/cfb.json (RotoWire exits, players off the board too) and CFBD's list for the cycle
+               (scripts/data/cfb_portal_next.json, written by scripts/fetch_cfb.mjs)
+  commitments  CFBD's destination, else a headline that names a player already in the ledger and a school after
+               "commits to" / "transfers to" (Google News, two searches a run)
+  back         a return report dated after his entry (college_returns locks)
+  staying      college_returns locks (the re-signed tab)
+  grades       static/data/cfb-all.json at his old school, then at his new one; the ledger keeps the grade he entered at
+  leans        data/cfb_watch.json `entered` (the landing model run on the ledger's open rows by fetch_cfb.mjs)
+
+The ledger (scripts/data/cfb_portal_ledger.json) is added to, never rebuilt: a player stays in it when his report ages
+out of a feed. A class is a plain sum: expected college WAR a season by FV (AV at FV x cwarPerAv, the measure the
+portal tab has always used) over the graded players in, the same over those out, and over those re-signed.
+A new false commitment headline gets a case in _test() and a guard in commit_of()."""
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import names  # noqa: E402
+import college_returns as CR  # noqa: E402
+
+ROOT = CR.ROOT
+OUT = os.path.join(ROOT, 'data', 'cfb_portal_track.json')
+LEDGER = os.path.join(ROOT, 'scripts', 'data', 'cfb_portal_ledger.json')
+AV_BY_FV = [[20, 0], [30, 0.4], [40, 1.7], [50, 3.7], [60, 5.0], [65, 6.3], [70, 7.2], [75, 8.1], [80, 10.1]]   # scripts/cfb_teams.mjs avOf
+
+PORTAL = re.compile(r'portal|\bto transfer\b|\btransferring\b', re.I)
+DRAFT = re.compile(r'\b(nfl|nba) draft\b', re.I)
+COMMIT = re.compile(r"\b(?:commits? to|committed to|has committed to|transfers? to|transferring to|transferred to|signs? with|signed with|"
+                    r"pledges? to|lands? (?:at|with)|heading to|headed to|picks|chooses|announces? (?:his )?(?:commitment|transfer) to)\s+(?:the\s+)?(.+)", re.I)
+MAYBE = re.compile(r"\?|\bcould\b|\bmight\b|\bmay\b|\bwould\b|\bif\b|\bvisit|\bpredict|\bfavou?rite|\bexpected\b|\blikely\b|\btarget|\binterest|"
+                   r"\boffer|\bcrystal ball|\bflip|\brumou?r|\bbest fits?\b|\blanding spots?\b|\bshould\b|\bde-?commit|\bformer\b.*\bcommit\b", re.I)
+QUERIES = ['("transfer" OR "portal") ("commits to" OR "committed to" OR "transfers to" OR "transferring to") football',
+           '("transfer portal") ("lands" OR "signs with" OR "picks" OR "pledges to") football']
+
+
+def j(*p, default=None):
+    f = os.path.join(ROOT, *p)
+    if not os.path.exists(f): return default
+    with open(f) as fh: return json.load(fh)
+
+
+def av(fv):
+    if fv is None: return 0.0
+    for (f0, a0), (f1, a1) in zip(AV_BY_FV, AV_BY_FV[1:]):
+        if fv <= f1: return a0 + (a1 - a0) * max(0, fv - f0) / (f1 - f0)
+    return AV_BY_FV[-1][1]
+
+
+def cycle(d): return d.year + 1 if d.month >= 7 else d.year
+
+
+def pkey(name, team): return names.key(name) + '|' + names.team_key(team or '')
+
+
+class Teams:
+    """board schools by key: name as the board writes it, logo, conference, division"""
+    def __init__(self, rows):
+        self.by = {}
+        for r in rows:
+            k = names.team_key(r['team'])
+            if k and k not in self.by: self.by[k] = {'team': r['team'], 'logo': r.get('logo'), 'conf': r.get('conf'), 'div': r.get('div')}
+
+    def get(self, s): return self.by.get(names.team_key(s or ''))
+
+    def lead(self, text):
+        """the school a text opens with (the longest run of its first words that is a board school)"""
+        w = re.findall(r"[A-Za-z0-9.&'’()-]+", text)[:5]
+        for n in range(min(4, len(w)), 0, -1):
+            t = self.by.get(names.team_key(' '.join(w[:n]).replace('’', "'").rstrip(".,'")))
+            if t: return t
+        return None
+
+
+def commit_of(title, name, teams, frm=None):
+    """the school a headline says he committed to, or None: the clause that holds his surname carries the verb, the
+    school follows it, and it is not the school he left"""
+    last = names.key(name).split()[-1]
+    for c in re.split(r"[;:|]\s*|\s+[-–—]\s+|\s+(?:as|after|while|but|amid)\s+", title):
+        if MAYBE.search(c): continue
+        m = COMMIT.search(c)
+        if not m or last not in names.tokens(c[:m.start()]): continue      # his name comes before the verb
+        t = teams.lead(m.group(1))
+        if t and not names.same_team(t['team'], frm or ''): return t
+    return None
+
+
+def board():
+    d = j('static', 'data', 'cfb-all.json')
+    c = {n: i for i, n in enumerate(d['cols'])}
+    rows = []
+    for x in d['rows']:
+        if not x[c['name']] or not x[c['team']]: continue
+        rows.append({'name': x[c['name']], 'team': x[c['team']], 'pos': x[c['pos']], 'cls': x[c['cls']], 'fv': x[c['fv']], 'xnil': x[c['xnil']],
+                     'tp': x[c['transferP']], 'conf': x[c['conf']], 'logo': x[c['logo']], 'div': x[c['div']],
+                     'photo': CR.cfb_photo(x[c['photo']], x[c['espnl']]), '_teams': [x[c['team']]]})
+    return rows
+
+
+def entries(cy, feed, tx, cfbd):
+    """every portal entry the files hold for the cycle: [{name, team, pos, d, src, url, to, stars}] (one a report)"""
+    out = []
+    for x in feed:
+        if x.get('kind') == 'out' and PORTAL.search(x['title']) and not DRAFT.search(x['title']):
+            out.append({'name': x['name'], 'team': x['team'], 'pos': x.get('pos'), 'd': x['date'][:10], 'src': x.get('src'), 'url': x.get('url')})
+    lo = f'{cy - 1}-08-01'
+    for r in tx:
+        if r.get('k') == 'exit' and r.get('fr') and PORTAL.search(r.get('h') or '') and (r.get('d') or '') >= lo:
+            out.append({'name': r['n'], 'team': r['fr'], 'pos': r.get('pos'), 'd': r['d'], 'src': 'RotoWire', 'url': None})
+    if cfbd and cfbd.get('cycle') == cy:
+        for n, pos, frm, to, d, stars, _ in cfbd.get('rows') or []:
+            out.append({'name': n, 'team': frm, 'pos': pos, 'd': d, 'src': 'CFBD', 'url': None, 'to': to, 'stars': stars, 'cfbd': 1})
+    return out
+
+
+def merge(led, ents, brd, teams, today):
+    """fold the entries into the ledger. A row is one player and the school he left; the first report dates it"""
+    P = led['players']
+    bix = {pkey(r['name'], r['team']): r for r in brd}
+    for e in sorted(ents, key=lambda e: e['d'] or '9'):
+        t = teams.get(e['team'])
+        if not t: continue                      # a school off the board (lower divisions)
+        k = pkey(e['name'], t['team'])
+        if k not in P:      # the same player under a spelling the key misses (Scotty Fox / Scotty Fox Jr.)
+            k = next((q for q, p in P.items() if names.same_team(p['from'], t['team']) and names.same(p['name'], e['name'])), k)
+        p = P.get(k)
+        if p is None:
+            r = bix.get(k) or next((r for r in brd if names.same_team(r['team'], t['team']) and names.same(r['name'], e['name'])), None)
+            p = P[k] = {'name': r['name'] if r else e['name'], 'from': t['team'], 'pos': (r or e).get('pos'), 'd': e['d'] or today, 'src': e.get('src'), 'url': e.get('url'), 'st': 'open'}
+            if r: p.update(bn=r['name'], bt=r['team'], cls=r['cls'], fv0=r['fv'], tp0=r['tp'], xnil0=r['xnil'])
+        if e.get('d') and e['d'] < p['d']: p['d'] = e['d']
+        if e.get('url') and not p.get('url'): p.update(url=e['url'], src=e.get('src'))
+        if e.get('stars') and not p.get('stars'): p['stars'] = e['stars']
+        if e.get('cfbd'):
+            to = teams.get(e.get('to')) if e.get('to') else None
+            if e.get('to') and p.get('st') != 'done':
+                p.update(st='done', to=to['team'] if to else e['to'], cd=p.get('cd') or today, csrc='CFBD')
+    return led
+
+
+def commits(led, items, teams):
+    """headlines -> commitments for open ledger rows"""
+    rows = [{'name': p['name'], '_teams': [p['from']], 'fv': p.get('fv0'), '_k': k} for k, p in led['players'].items() if p['st'] == 'open']
+    ix = CR.Index(rows); n = 0
+    for it in sorted(items, key=lambda it: it['date']):
+        if CR.PRO['cfb'].search(it['title']): continue
+        for r in ix.find(it['title']):
+            p = led['players'][r['_k']]
+            if p['st'] != 'open' or it['date'][:10] < p['d']: continue
+            t = commit_of(it['title'], p['name'], teams, p['from'])
+            if t: p.update(st='done', to=t['team'], cd=it['date'][:10], csrc=it.get('pub') or None, curl=it.get('url')); n += 1
+    return n
+
+
+def build(led, brd, teams, locks, watch, past, k, today):
+    bix = {pkey(r['name'], r['team']): r for r in brd}
+    lean = {pkey(x['name'], x['team']): x.get('dest') or [] for x in (watch.get('entered') or []) + (watch.get('players') or [])}
+    lk = {pkey(x['name'], x['team']): x for x in locks}
+    players = []
+    for key, p in led['players'].items():
+        l = lk.get(key)
+        if l and p['st'] != 'done' and l.get('date', '') > p['d']: p.update(st='back', bd=l['date'])       # a return report after his entry
+        elif p['st'] == 'back' and not l: p['st'] = 'open'
+        r = bix.get(pkey(p.get('bn') or p['name'], p.get('bt') or p['from'])) or (bix.get(pkey(p['name'], p['to'])) if p.get('to') else None) or {}
+        f, t = teams.get(p['from']) or {}, (teams.get(p['to']) if p.get('to') else None) or {}
+        fv = r.get('fv') if r.get('fv') is not None else p.get('fv0')
+        players.append({'name': p['name'], 'pos': r.get('pos') or p.get('pos'), 'cls': r.get('cls') or p.get('cls'), 'fv': fv, 'photo': r.get('photo'),
+                        'from': p['from'], 'fromLogo': f.get('logo'), 'conf': f.get('conf'), 'st': p['st'], 'to': p.get('to'), 'toLogo': t.get('logo'),
+                        'd': p['d'], 'cd': p.get('cd'), 'xnil': r.get('xnil') if r.get('xnil') is not None else p.get('xnil0'), 'stars': p.get('stars'),
+                        'lean': (lean.get(pkey(p.get('bn') or p['name'], p.get('bt') or p['from'])) or [])[:3] if p['st'] == 'open' else [],
+                        'src': p.get('src'), 'url': p.get('url')})
+    players.sort(key=lambda x: (-(x['fv'] if x['fv'] is not None else -1), -(x['xnil'] or 0), x['name']))
+    moves = [{'fv': x['fv'], 'name': x['name'], 'from': x['from'], 'to': x['to'] if x['st'] == 'done' else None, 'open': x['st'] == 'open'} for x in players if x['st'] != 'back']
+    stay = [{'fv': x.get('fv'), 'team': x['team']} for x in locks]
+    cur = classes(moves, stay, teams, k)
+    old = classes([{'fv': m.get('fv'), 'name': m['name'], 'from': m.get('from'), 'to': m.get('to'), 'open': not m.get('to')} for m in past.get('moves') or []], [], teams, k)
+    n = lambda s: sum(1 for x in players if x['st'] == s)
+    return {'asof': today, 'cycle': led['cycle'], 'counts': {'entered': len(players), 'open': n('open'), 'committed': n('done'), 'back': n('back'), 'staying': len(locks)},
+            'players': players, 'teams': cur, 'past': {'season': past.get('season'), 'teams': old}}
+
+
+def classes(moves, stay, teams, k):
+    """one row a board FBS school with anything to count: the class in, the players out, the players re-signed"""
+    T = {}
+    def row(name):
+        t = teams.get(name)
+        if not t or t.get('div') != 'FBS': return None
+        return T.setdefault(t['team'], {'team': t['team'], 'logo': t['logo'], 'conf': t['conf'], 'n': 0, 'in': 0.0, 'fv': [], 'top': None, 'topFv': None,
+                                        'nOut': 0, 'out': 0.0, 'open': 0, 'nStay': 0, 'stay': 0.0})
+    for m in moves:
+        a, b = row(m['from']), row(m['to']) if m.get('to') else None
+        if a: a['nOut'] += 1; a['out'] += av(m['fv']) * k; a['open'] += 1 if m.get('open') else 0
+        if b:
+            b['n'] += 1; b['in'] += av(m['fv']) * k
+            if m['fv'] is not None:
+                b['fv'].append(m['fv'])
+                if b['topFv'] is None or m['fv'] > b['topFv']: b['top'], b['topFv'] = m['name'], m['fv']
+    for s in stay:
+        a = row(s['team'])
+        if a: a['nStay'] += 1; a['stay'] += av(s['fv']) * k
+    out = []
+    for t in T.values():
+        f = t.pop('fv')
+        t.update(avg=round(sum(f) / len(f), 1) if f else None, net=round(t['in'] - t['out'], 2) + 0.0)
+        for q in ('in', 'out', 'stay'): t[q] = round(t[q], 2)
+        out.append(t)
+    return sorted(out, key=lambda t: (-t['in'], -t['n'], -(t['nOut'] + t['nStay']), t['team']))     # before the first commitments: the busiest schools
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--no-news', action='store_true'); ap.add_argument('--test', action='store_true'); ap.add_argument('--days', type=int, default=10)
+    a = ap.parse_args()
+    if a.test: return _test()
+    now = dt.datetime.now(dt.UTC); today = now.strftime('%Y-%m-%d'); cy = cycle(now)
+    brd = board(); teams = Teams(brd)
+    ret = (j('data', 'college_returns.json', default={}).get('sports') or {}).get('cfb') or {}
+    if ret.get('target') != cy: ret = {}
+    led = j('scripts', 'data', 'cfb_portal_ledger.json', default=None)
+    if not led or led.get('cycle') != cy: led = {'cycle': cy, 'players': {}}
+    ents = entries(cy, ret.get('feed') or [], (j('data', 'transactions', 'cfb.json', default={}) or {}).get('rows') or [], j('scripts', 'data', 'cfb_portal_next.json', default=None))
+    merge(led, ents, brd, teams, today)
+    if not a.no_news:
+        items = []
+        for q in QUERIES:
+            try: items += CR.gnews(q + f' when:{a.days}d')
+            except Exception as e: print(f'commitment headlines: {e}', file=sys.stderr)
+            time.sleep(0.6)
+        items += CR.roto_items('cfb')
+        print(f'{commits(led, items, teams)} commitments read from {len(items)} headlines')
+    past = j('data', 'cfb_portal.json', default={}) or {}
+    if past.get('season') == cy: past = {}          # the board's own file has caught up with the cycle
+    res = build(led, brd, teams, ret.get('locks') or [], j('data', 'cfb_watch.json', default={}) or {}, past,
+                j('data', 'cfb_war_backtest.json')['constants']['cwarPerAv'], today)
+    with open(LEDGER, 'w') as f: json.dump(led, f, indent=0, ensure_ascii=False, sort_keys=True); f.write('\n')
+    with open(OUT, 'w') as f: json.dump(res, f, indent=1, ensure_ascii=False); f.write('\n')
+    c = res['counts']
+    print(f"portal {cy}: {c['entered']} entered ({c['open']} open, {c['committed']} committed, {c['back']} back), {c['staying']} re-signed, {len(res['teams'])} schools")
+
+
+def _test():
+    brd = [{'name': 'Scotty Fox Jr.', 'team': 'West Virginia', 'pos': 'QB', 'cls': 'So', 'fv': 44, 'xnil': 9e5, 'tp': .2, 'conf': 'Big 12', 'logo': 'w', 'div': 'FBS', 'photo': None, '_teams': ['West Virginia']},
+           {'name': 'Jamar Browder', 'team': 'Michigan', 'pos': 'WR', 'cls': 'Fr', 'fv': 40, 'xnil': 3e5, 'tp': .1, 'conf': 'Big Ten', 'logo': 'm', 'div': 'FBS', 'photo': None, '_teams': ['Michigan']},
+           {'name': 'Al Stay', 'team': 'Missouri', 'pos': 'LB', 'cls': 'Jr', 'fv': 50, 'xnil': 1e6, 'tp': .1, 'conf': 'SEC', 'logo': 'z', 'div': 'FBS', 'photo': None, '_teams': ['Missouri']},
+           {'name': 'Bo Back', 'team': 'Michigan State', 'pos': 'S', 'cls': 'Jr', 'fv': 45, 'xnil': 1e5, 'tp': .1, 'conf': 'Big Ten', 'logo': 's', 'div': 'FBS', 'photo': None, '_teams': ['Michigan State']}]
+    T = Teams(brd)
+    assert T.lead('Michigan State on Sunday')['team'] == 'Michigan State' and T.lead('Michigan, his coach said')['team'] == 'Michigan'
+    C = lambda t, n, f=None: (commit_of(t, n, T, f) or {}).get('team')
+    assert C('West Virginia QB transfer Scotty Fox Jr. commits to Missouri', 'Scotty Fox Jr.', 'West Virginia') == 'Missouri'
+    assert C('Scotty Fox transfers to Michigan State after two seasons', 'Scotty Fox Jr.') == 'Michigan State'
+    assert C('Scotty Fox could commit to Missouri: what it means', 'Scotty Fox Jr.') is None
+    assert C('Missouri lands transfer commitment as Scotty Fox enters portal', 'Scotty Fox Jr.') is None           # the verb is another clause's
+    assert C('Scotty Fox commits to West Virginia return', 'Scotty Fox Jr.', 'West Virginia') is None                # his own school
+    assert C('Five-star commits to Michigan after Scotty Fox visit', 'Scotty Fox Jr.') is None
+    assert C('Scotty Fox predicted to land at Missouri', 'Scotty Fox Jr.') is None
+    feed = [{'name': 'Scotty Fox Jr.', 'team': 'West Virginia', 'pos': 'QB', 'kind': 'out', 'date': '2026-12-03T10:00Z', 'title': 'WVU quarterback Scotty Fox Jr. enters transfer portal', 'src': 'x', 'url': 'u'},
+            {'name': 'Al Stay', 'team': 'Missouri', 'pos': 'LB', 'kind': 'out', 'date': '2026-12-03T10:00Z', 'title': 'Al Stay declares for the NFL draft', 'src': 'x', 'url': 'u'},
+            {'name': 'Bo Back', 'team': 'Michigan State', 'pos': 'S', 'kind': 'out', 'date': '2026-12-01T10:00Z', 'title': 'Bo Back enters transfer portal', 'src': 'x', 'url': 'u'}]
+    tx = [{'d': '2026-12-04', 'n': 'Scotty Fox', 'pos': 'QB', 'k': 'exit', 'fr': 'West Virginia', 'to': None, 'h': 'Plans to enter portal'},
+          {'d': '2026-12-04', 'n': 'Jamar Browder', 'pos': 'WR', 'k': 'exit', 'fr': 'Michigan', 'to': None, 'h': 'Entering transfer portal'},
+          {'d': '2026-12-04', 'n': 'Cut Guy', 'pos': 'WR', 'k': 'exit', 'fr': 'Michigan', 'to': None, 'h': 'Dismissed from program'},
+          {'d': '2026-03-04', 'n': 'Old Guy', 'pos': 'WR', 'k': 'exit', 'fr': 'Michigan', 'to': None, 'h': 'Entering transfer portal'}]
+    led = {'cycle': 2027, 'players': {}}
+    merge(led, entries(2027, feed, tx, {'cycle': 2027, 'rows': [['Jamar Browder', 'WR', 'Michigan', 'Missouri', '2027-01-03', 3, .88]]}), brd, T, '2026-12-06')
+    P = led['players']
+    assert len(P) == 3, P.keys()                                    # Fox once (two spellings), Browder, Back; no draft, no dismissal, no old cycle
+    fox = P[pkey('Scotty Fox Jr.', 'West Virginia')]
+    assert fox['d'] == '2026-12-03' and fox['fv0'] == 44 and fox['st'] == 'open'
+    assert P[pkey('Jamar Browder', 'Michigan')]['to'] == 'Missouri' and P[pkey('Jamar Browder', 'Michigan')]['st'] == 'done'
+    assert commits(led, [{'title': 'Scotty Fox Jr. commits to Michigan State', 'date': '2026-12-20T10:00Z', 'pub': 'On3', 'url': 'c'},
+                         {'title': 'Scotty Fox Jr. commits to Missouri', 'date': '2026-11-20T10:00Z', 'pub': 'On3', 'url': 'c'}], T) == 1     # before his entry: not read
+    assert fox['to'] == 'Michigan State'
+    locks = [{'name': 'Al Stay', 'team': 'Missouri', 'fv': 50, 'date': '2026-12-02'}, {'name': 'Bo Back', 'team': 'Michigan State', 'fv': 45, 'date': '2026-12-05'}]
+    res = build(led, brd, T, locks, {}, {'season': 2026, 'moves': [{'name': 'P', 'fv': 60, 'from': 'Michigan', 'to': 'Missouri'}]}, .1, '2026-12-06')
+    assert res['counts'] == {'entered': 3, 'open': 0, 'committed': 2, 'back': 1, 'staying': 2}, res['counts']
+    by = {t['team']: t for t in res['teams']}
+    assert by['Missouri']['n'] == 1 and by['Missouri']['top'] == 'Jamar Browder' and by['Missouri']['nStay'] == 1
+    assert by['Michigan State']['n'] == 1 and by['Michigan State']['nOut'] == 0 and by['Michigan State']['nStay'] == 1      # Back came back: not out
+    assert abs(by['Michigan State']['in'] - round(av(44) * .1, 2)) < 1e-9 and by['West Virginia']['net'] == -by['West Virginia']['out']
+    assert res['past']['teams'][0]['team'] == 'Missouri' and res['players'][0]['name'] == 'Bo Back'
+    assert abs(av(55) - 4.35) < 1e-9 and av(None) == 0 and av(90) == 10.1 and cycle(dt.date(2026, 12, 6)) == 2027 and cycle(dt.date(2027, 6, 1)) == 2027
+    print('cfb_portal_track: ok')
+
+
+if __name__ == '__main__':
+    main()

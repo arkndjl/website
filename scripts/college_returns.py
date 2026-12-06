@@ -47,6 +47,9 @@ QUERIES = [
     '("NIL deal" OR "revenue share" OR "million deal") (re-signs OR return OR stay) {w}',
     '("announces return" OR "announces he will return" OR "will return for" OR "returning to") college {w} {y}',
     '("staying at" OR "stays at" OR "will stay at" OR "remain at" OR "back with") college {w} {y}',
+    # portal entries (Dec 6 2026): the other half of the count, read as `out` and listed by scripts/cfb_portal_track.py
+    '("enters transfer portal" OR "entering the transfer portal" OR "enter the transfer portal" OR "enter transfer portal") {w}',
+    '("enters the portal" OR "entering the portal" OR "enter the portal" OR "in the transfer portal" OR "hits the portal") {w}',
 ]
 # the backtest also reads the recruiting sites' own pages through the same search (more of the beat stories)
 SITES = ['on3.com', '247sports.com', 'si.com', 'rivals.com']
@@ -208,8 +211,12 @@ CLAUSE = re.compile(r"\s+(?:as|after|while|and|but|with|amid|plus|so)\s+|[;:,|]\
 def about(title, name, kind, target, sport):
     """True when a clause of the headline that holds his name (surname at least) reads as the same kind of report"""
     last = names.key(name).split()[-1]
-    for c in CLAUSE.split(title):
+    cs = CLAUSE.split(title)
+    for i, c in enumerate(cs):
         if last in names.key(c).split() and reading(c, target, sport)[0] == kind: return True
+        # a clause with no subject carries on the one before it: "Xavier Atkins sticks to plan; will enter the transfer portal"
+        if i and re.match(r"(will|plans?|set|intends?|is|has|enters?|entering|to)\b", c.strip(), re.I) and last in names.key(cs[i - 1]).split() \
+                and reading(c, target, sport)[0] == kind: return True
     return False
 
 
@@ -246,6 +253,12 @@ def pull(sport, days, target, ix):
     for q in QUERIES:
         items += gnews(q.format(w=SPORT[sport]['word'], y=target) + f' when:{days}d')
         time.sleep(0.6)
+    # a search answers with 100 headlines at most and December brings more portal entries than that: the same two
+    # searches over the last three days, and on the recruiting sites
+    for q in QUERIES[-2:]:
+        for tail in [' when:3d'] + [f' site:{s} when:{days}d' for s in SITES[:2]]:
+            items += gnews(q.format(w=SPORT[sport]['word'], y=target) + tail)
+            time.sleep(0.6)
     items += roto_items(sport)
     return collect(sport, items, target, ix, since)
 

@@ -3,7 +3,8 @@
 {{- if not $xw -}}
 {{- /* Transfer portal (data/cfb_portal.json, scripts/fetch_cfb.mjs): this season's portal moves (CFBD) matched to
        the board at the destination, with FV; and each team's net, expected college WAR a season by FV (AV at FV x
-       the college WAR rate, data/cfb_war_backtest.json) in minus out, over the graded players who moved. */ -}}
+       the college WAR rate, data/cfb_war_backtest.json) in minus out, over the graded players who moved.
+       moves="only" leaves the team table out (CFB: the transfer classes tab draws it, layouts/shortcodes/cfbportalboard.html). */ -}}
 {{- $k := site.Data.cfb_war_backtest.constants.cwarPerAv -}}
 {{- $hs := (site.Data.arkstars_hs | default dict).cfb.by | default dict -}}
 {{- with site.Data.cfb_portal -}}
@@ -26,6 +27,7 @@
   </tbody>
 </table>
 {{- partial "wintable-close.html" (dict "rows" (len .moves) "fresh" "cfb_portal" "note" (printf "%v portal · updated %s" .season (lower ((time .asof).Format "Jan 2")))) -}}
+{{- if ne ($.Get "moves") "only" }}
 {{- partial "wintable-open.html" (dict "title" "portal" "filter" "Conf" "tab" ($.Get "tab") "gfxCols" "Team,Net,In,Out" "gfxDate" (lower ((time .asof).Format "Jan 2, 2006"))) -}}
 <table class="cfb__table cfbt">
   <thead><tr><th>Team</th><th title="conference">Conf</th><th title="expected college WAR a season by FV, in minus out">Net</th><th>In</th><th>Out</th></tr></thead>
@@ -42,5 +44,6 @@
   </tbody>
 </table>
 {{- partial "wintable-close.html" (dict "rows" (len .teams) "note" "college WAR a season by FV, graded players only") -}}
+{{- end }}
 {{- end -}}
 {{- end -}}
