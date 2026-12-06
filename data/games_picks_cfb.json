@@ -1,8 +1,10 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-06T03:17:21Z",
- "recenter": {},
+ "asof": "2026-12-06T03:32:46Z",
+ "recenter": {
+  "week": 0.97
+ },
  "monitor": {
   "clocks": {
    "total": {
@@ -266,15 +268,45 @@
   }
  },
  "model": {
-  "asof": "2026-12-05",
-  "ageH": 3.3,
+  "asof": "2026-12-06",
+  "ageH": -20.5,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
- "board": [],
- "games": {},
+ "board": [
+  {
+   "id": "401862844",
+   "sport": "cfb",
+   "kick": "2026-12-12T20:00:00.000Z",
+   "home": "Army",
+   "away": "Navy",
+   "mk": "total",
+   "side": "over",
+   "line": 38.5,
+   "price": -112.0,
+   "edge": 10.5,
+   "x": 7.5,
+   "why": "no edge at -112",
+   "m": -1.1,
+   "tm": 49.0
+  }
+ ],
+ "games": {
+  "401862844": {
+   "mk": "total",
+   "side": "over",
+   "line": 38.5,
+   "price": -112.0,
+   "edge": 10.5,
+   "ev": null,
+   "units": 0.0,
+   "home": "Army",
+   "away": "Navy",
+   "state": "under"
+  }
+ },
  "record": {
   "n": 63,
   "w": 25,
@@ -327,7 +359,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 33095,
+  "snapshots": 33096,
   "buckets": [
    {
     "when": "24h+",
@@ -5110,7 +5142,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-06T03:17:21Z",
+ "checked": "2026-12-06T03:32:46Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
