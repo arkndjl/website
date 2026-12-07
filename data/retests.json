@@ -3221,6 +3221,34 @@
    "trigger": "a hand run of the full 2014-22 rebuild with snaps and undrafted signees in one table",
    "gate": "QB paired squared error t >= 2 and 6 of 9 classes held out, other positions by Holm; no 2026-27 outcomes",
    "run_hint": "scripts/research/cfb_starter_dec07/prereg.md"
+  },
+  {
+   "key": "dect_actual_choices",
+   "t": "DECT verdicts and Ret% against the choices CFB players actually made",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "drafts",
+   "kind": "retest",
+   "how": "hand",
+   "was": "tracker started Dec 7 2026 (scripts/cfb_declare_track.py); reports so far are the early ones, mostly players who are leaving, so the score waits for the whole class",
+   "due": "2027-01-20",
+   "trigger": "after the NFL's Jan 15 early entry deadline, the early entry list read against the ledger (scripts/data/cfb_declare_ledger.json)",
+   "gate": "point in time at each first report; Ret% log loss against the flat rate on all draft-eligible players, DECT right-call rate on non-Even verdicts, t <= -2; the selection check in scripts/dect.py reads the same rows"
+  },
+  {
+   "key": "cbb_declare_tracker",
+   "t": "CBB version of the declaration and return tracker (declares, withdraws before the NCAA date)",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "drafts",
+   "kind": "retest",
+   "how": "hand",
+   "was": "cross-sport rule: built for CFB Dec 7 2026, the CBB decision window is Mar 15 to May 28 (return_news.py)",
+   "due": "2027-03-15",
+   "trigger": "copy scripts/cfb_declare_track.py to cbb (cbb-all.json, the NBA draft, withdrawals as returning, the DECT verdict in cbb_tabs.py)",
+   "gate": "ships as a tracker with no gate; the score is read after the May withdrawal date like the CFB one"
   }
  ]
 }

@@ -47,6 +47,11 @@
 - CATALOGUE backgrounds are simple, dark and glitched (no gothic windows). Pieces Noah owns carry the lilac site glyph
   on PIECES and RATINGS. Outfit, cutout, CREED and ratings rules are in CLAUDE.md (CATALOGUE cutouts).
 
+## MY BOARDS
+
+- Noah's own draft-cycle boards, one file each in data/myboards/, kept by cycle with the older ones (Noah, Dec 7 2026).
+  Details in CLAUDE.md (MY BOARDS). Never fill a board with model output; the grades and ranks are his.
+
 ## ARKLIBRARY
 
 - Album and artist lists stay in sync; rules in CLAUDE.md.

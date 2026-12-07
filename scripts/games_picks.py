@@ -248,7 +248,10 @@ def recenter_live(sport, games, arch, now):
     archive saw close: model and line at their last snapshot before the start)"""
     if sport not in RC_SPORTS:
         return {}
+    import season as SEAS
     season = now.year + (1 if sport in ('nba', 'cbb') and now.month >= 10 else 0)
+    if sport in ('nba', 'cbb'):       # the sport's calendar season (data/seasons/<sport>.json, from Oct 1)
+        season = SEAS.covered(sport, 'season', now) or season
     fn = os.path.join(WF, sport + '.json.gz')
     wf = [r for r in json.load(gzip.open(fn)) if r.get('S') == season and r.get('tm') is not None and r.get('T') is not None] if os.path.exists(fn) else []
     seen = {str(r['id']) for r in wf}

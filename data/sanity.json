@@ -1,0 +1,165 @@
+{
+ "about": "Rules for scripts/sanity.py (Dec 7 2026). skip: files (globs) or \"file:table.field\" globs the bot-run check never holds back (logs and files whose rows legitimately turn over). expect: what must hold in the live files while a sport is in the listed phases, `after` days past its opener: the table has `min` rows and each `vary` field takes more than one value (a W-L-T string counts as its games). data health (scripts/data_health.py sanity, every 3 hours) opens \"implausible data: <sport>\" for a broken rule or a file a bot run held back.",
+ "skip": [
+  "*:games",
+  "*:*.dR",
+  "*:*.wk",
+  "data/futures_board_*:*.*Dk",
+  "data/cfb_proj.json:players",
+  "data/hockey_mock.json:lottery.*",
+  "data/cbb_recruits.json:intl.pct",
+  "static/data/nfl-fantasy.json:players.av",
+  "data/brackets/*:teams",
+  "data/brackets/*:odds",
+  "data/brackets/*:odds.*",
+  "data/cfb_proj.json:players.*"
+ ],
+ "expect": [
+  {
+   "sport": "nhl",
+   "file": "data/nhl_games.json",
+   "table": "power",
+   "min": 32,
+   "vary": [
+    "gp",
+    "pts",
+    "playoff"
+   ],
+   "phase": [
+    "regular"
+   ],
+   "after": 10
+  },
+  {
+   "sport": "nba",
+   "file": "data/nba_games.json",
+   "table": "power",
+   "min": 30,
+   "vary": [
+    "rec",
+    "wins",
+    "playoff"
+   ],
+   "phase": [
+    "regular"
+   ],
+   "after": 10
+  },
+  {
+   "sport": "nfl",
+   "file": "data/nfl_games.json",
+   "table": "rec",
+   "min": 32,
+   "vary": [
+    "v"
+   ],
+   "phase": [
+    "regular",
+    "postseason"
+   ],
+   "after": 10
+  },
+  {
+   "sport": "cbb",
+   "file": "data/cbb_games.json",
+   "table": "power",
+   "min": 300,
+   "vary": [
+    "rec",
+    "rating"
+   ],
+   "phase": [
+    "regular",
+    "postseason"
+   ],
+   "after": 10
+  },
+  {
+   "sport": "cfb",
+   "file": "data/cfb_rank.json",
+   "table": "teams",
+   "min": 100,
+   "vary": [
+    "rec",
+    "rating"
+   ],
+   "phase": [
+    "regular",
+    "postseason"
+   ],
+   "after": 10
+  },
+  {
+   "sport": "cfb",
+   "file": "data/cfb.json",
+   "table": "players",
+   "min": 100,
+   "vary": [
+    "fv"
+   ]
+  },
+  {
+   "sport": "soccer",
+   "file": "data/soccer_games.json",
+   "table": "power",
+   "min": 100,
+   "vary": [
+    "gp",
+    "pts"
+   ],
+   "phase": [
+    "regular"
+   ],
+   "after": 10
+  },
+  {
+   "sport": "soccer",
+   "file": "data/soccer_war.json",
+   "table": "players",
+   "min": 100,
+   "vary": [
+    "min",
+    "v90"
+   ]
+  },
+  {
+   "sport": "hockey",
+   "file": "data/hockey.json",
+   "table": "board",
+   "min": 100,
+   "vary": [
+    "fv"
+   ]
+  },
+  {
+   "sport": "tennis",
+   "file": "data/tennis.json",
+   "table": "tours.atp.players",
+   "min": 100,
+   "vary": [
+    "ark",
+    "elo"
+   ]
+  },
+  {
+   "sport": "tennis",
+   "file": "data/tennis.json",
+   "table": "tours.wta.players",
+   "min": 100,
+   "vary": [
+    "ark",
+    "elo"
+   ]
+  },
+  {
+   "sport": "cs2",
+   "file": "data/cs2.json",
+   "table": "teams",
+   "min": 100,
+   "vary": [
+    "ark",
+    "elo"
+   ]
+  }
+ ]
+}

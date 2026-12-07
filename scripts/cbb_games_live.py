@@ -568,7 +568,7 @@ def cbb_bracket(pj, nc, names, abbr, logo, confs, sims):
     for r in range(4):
         sl = pj['slots'][r * 16:(r + 1) * 16]
         ff = [BK.game(a, b, seed, odds, 'bid', 'r32') for a, b in sl if b]
-        cur = [BK.advance(a, b, odds, 'r32') if b else a for a, b in sl]
+        cur = [BK.game(a, b, seed, odds, 'bid', 'r32')['w'] if b else a for a, b in sl]
         rounds = ([{'name': pj.get('open', 'First Four'), 'games': ff}] if ff else [])
         for k in range(4):
             gs = [BK.game(cur[i], cur[i + 1], seed, odds, rk[k] if k else 'bid', rk[k + 1]) for i in range(0, len(cur), 2)]

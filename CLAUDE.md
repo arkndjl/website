@@ -73,6 +73,17 @@
   + `ovrof.html` for Hugo ones: the shared name key at the team, `ovrkey.html`; no OVR = a dash, sorted last) and team OVR on each ARK Ranking (`ovrteammap.html`); on player cards the OVR tile shows only in a predictive context
   (projection / OVR tab or a predictive sort, `pcPredCtx` in gfx.js). Explainer card: `ovr()` in `scripts/glossary_gfx.py`.
 
+## MY BOARDS (ARKBOARD > MY BOARDS, /arkboard/my-boards/; Noah, Dec 7)
+
+- Noah's own boards, made by hand before each draft cycle and kept by cycle, apart from the model's FV boards (his evaluations only,
+  nothing fitted). One file a board in `data/myboards/<id>.json` (sport, cycle, ver, date, title, `post` = the article it ran in, `cols`
+  after RK and Player, `rows` best first, `rk` null = unranked, `note` = a row's hover), drawn by `layouts/shortcodes/myboard.html`;
+  `content/arkboard-my-boards.md` holds one line a board: a side tab a sport's draft, subtabs a cycle and version, newest first.
+  The first three (NBA 2026 v2 and v3, MLB 2026 hitters v1) were read from their articles by `scripts/myboards_import.py`.
+- A board still being made sets `live` and `cmp` (cbb for the NBA draft): the page adds the model's FV and Δ MOD (model rank minus his,
+  + = he has him higher, like Δ IND) from the live board. Earlier boards are never compared (the model today is not the model then).
+  Every column is sortable, filters only Pos / Team, no stat toggles, columns every row has.
+
 ## ARKLIBRARY (content/arklibrary.md)
 
 - Keep music artists and albums in sync: when an album is added to `albums.exe`, add its artist
@@ -432,6 +443,21 @@
   stretches, June rank inputs, age against class in the odds, a recruit top-five term; the minutes term in the odds passed with
   its size unfound (retests `cbb_map_weight_by_date`, `cbb_june_rank_inputs`, `cbb_odds_age_class`, `cbb_recruit_top5_gap`,
   `cbb_odds_minutes_spread`, `cbb_pre_map_real_boards`, `live_cal_cross_sport`).
+
+## CFB draft declarations and returns (CFB > draft board Status, mock; Noah, Dec 7)
+
+- `scripts/cfb_declare_track.py` -> `data/cfb_declare_track.json` (ticker, mock, score) and `static/data/cfb-declare.json` (`by`: "name|school" -> D / R; the
+  draft board joins it in the browser, `dst` in cfb.js): cfb-board.yml and recruit-news.yml (every 3 hours), `--test` in the build gate. The pool is the draft-eligible rows of
+  cfb-all.json (`draft27`). Declared = a headline clause that names him with "declares for the NFL draft" / "will enter the draft" (Google News, two searches a run, and
+  RotoWire), returning = "forgoes the draft" / "returning to school" headlines and the re-sign locks of college_returns.py, all dated from Nov 20 (a year other than
+  the draft's rules a headline out). Noah's own word (an X post the pipeline cannot read) goes in `data/cfb_declare_manual.json` `entries`
+  ({name, team, st: "declared" | "returning", d, url}). The ledger (`scripts/data/cfb_declare_ledger.json`) is added to, never rebuilt: the newest report sets his
+  status, every report stays, and the FV, Ret% and DECT verdict at the first report are kept (point in time). A false headline gets a case in `_test()`.
+- Status column (draft board, after DECT): Declared, Returning, Undecided (a draft-eligible FV 40+ player with a choice and no report); the mock has Declared / Returning.
+  Ticker items (`declarations()` in news.py, category move): FV 45+ 78, FV 40+ 62, else 42, a return 6 lower.
+- Score (`score` in the data file): DECT verdicts (Declare / College / Transfer; Even counted apart) against his reported choice, and Ret% log loss against the flat
+  rate. Descriptive until the NFL's Jan 15 deadline (early reports are mostly players leaving); retest `dect_actual_choices` (due Jan 20 2027) reads the whole class
+  and the early entry list, and feeds the selection check in scripts/dect.py. CBB (declares, withdraws by the NCAA date, Mar 15 to May 28) is retest `cbb_declare_tracker`.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
@@ -839,6 +865,19 @@
 - A new hard-coded season constant goes in its sport's `bumps` (auto 0 when it needs a refit or new ids first). A
   year-named file a workflow commits uses a glob. Weekly post day = calendar `post` (rank_moves.py, fetch_cfb.mjs).
 - Dates a league hasn't published carry `est: 1`; replace them when announced (NBA Finals/draft, NHL playoffs, ESEA S60...).
+
+## Data sanity (Dec 7 2026, after five days of NHL 0-0-0 records)
+
+- A green run can write nonsense, so every bot commit goes through `scripts/sanity.py staged` (called by check_build.py in
+  GitHub Actions): a staged data file whose table flattened (a number that varied is now one value on every row), piled
+  (half the rows on one new value: FV 20 floods), emptied, lost three quarters of its rows or went null is put back to the
+  live copy, the rest of the run commits, and a note goes to `scripts/data/sanity/`. Not flagged: a file whose own season
+  changed, or the ten days after an opener by the calendar. A real change it misreads goes in `skip` of `data/sanity.json`,
+  never a switch-off; `expect` there lists what must hold in season (records and FV that vary). data_health.py `sanity`
+  (3-hourly) opens "implausible data: <sport>" with needs-fix, so the daily fix task takes it, and dispatches the sport's
+  workflow (fallback inputs first). `python3 scripts/sanity.py --test`; `backtest <date>` replays bot commits.
+- Season states read the calendar: a new phase, season-year or window rule reads `scripts/season.py` / `season.mjs`
+  (`covered()` keeps an old rule for dates the calendar does not reach), and workflow windows read `season.py --get`.
 
 ## Article views and favorites
 

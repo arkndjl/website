@@ -242,6 +242,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         run: python3 scripts/cfb_portal_track.py
+      # who declared for the draft and who is going back (scripts/cfb_declare_track.py -> data/cfb_declare_track.json and
+      # static/data/cfb-declare.json: the draft board's Status column, the mock, the ticker); the ledger is only added to
+      - name: Declaration tracker
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python3 scripts/cfb_declare_track.py
       # pre-registered transfer watch ledger (scripts/watch_ledger.py): Xfer% and the Lean / 2nd / 3rd schools, frozen
       # in the last week before the January window (Dec 25 - Jan 1); committed with scripts/data/ledger/cfb below
       - name: Transfer watch ledger
@@ -318,6 +324,6 @@ jobs:
         # writes it too, so on a newer main it is rebuilt on main's copy rather than replaced by this run's.
         run: |
           python3 scripts/data_push.py -m "Update the College Football ARKBOARD ($(date -u +%Y-%m-%d))" \
-            --rebuild data/games_picks_cfb.json data/rule_monitor.json scripts/data/cfb_portal_ledger.json \
-            --regen "python3 scripts/games_picks.py cfb; python3 scripts/rule_monitor.py; python3 scripts/cfb_portal_track.py" \
-            -- 'data/cfb*.json' data/futures_board_cfb.json scripts/data/snaps/futures data/recruit_pos.json static/data/next-up/cfb.json static/data/next-up/cfb-tab.json data/college_returns.json scripts/data/cfb_portal_ledger.json scripts/data/cfb_portal_next.json data/brackets/cfb.json data/units_cfb.json scripts/data/cfb_ranks.json scripts/data/cfb_coord_log.jsonl scripts/data/nfl_meetings scripts/data/cfb_avail_reports.json data/model_monitor/cfb.json scripts/data/model_monitor/cfb.json data/backup_cfb.json static/data/depth/cfb.json data/games_picks_cfb.json data/rule_monitor.json 'static/data/cfb-*.json' static/data/teams/cfb.json data/team_badges static/data/rookies/cfb.json scripts/data/moves/r-cfb.json data/st_returners_cfb.json data/st_teams_cfb.json data/st_kickers_cfb.json scripts/data/cfb_ret_fv.json scripts/data/cfb_on3_live.json scripts/data/recruit_age_cfb.json scripts/data/cfb_recruits_cfbd_live.json static/img/cfb scripts/data/ledger/cfb scripts/data/consensus/cfb scripts/data/tankathon_nfl.json scripts/data/tankathon_draft_days.json scripts/data/school_bios_cfb.json scripts/data/wiki_cfb.json data/dob_conflicts_cfb.json 'scripts/data/odds/cfb-*.jsonl' scripts/data/snaps/on3
+            --rebuild data/games_picks_cfb.json data/rule_monitor.json scripts/data/cfb_portal_ledger.json scripts/data/cfb_declare_ledger.json \
+            --regen "python3 scripts/games_picks.py cfb; python3 scripts/rule_monitor.py; python3 scripts/cfb_portal_track.py; python3 scripts/cfb_declare_track.py" \
+            -- 'data/cfb*.json' data/futures_board_cfb.json scripts/data/snaps/futures data/recruit_pos.json static/data/next-up/cfb.json static/data/next-up/cfb-tab.json data/college_returns.json scripts/data/cfb_portal_ledger.json scripts/data/cfb_declare_ledger.json scripts/data/cfb_portal_next.json data/brackets/cfb.json data/units_cfb.json scripts/data/cfb_ranks.json scripts/data/cfb_coord_log.jsonl scripts/data/nfl_meetings scripts/data/cfb_avail_reports.json data/model_monitor/cfb.json scripts/data/model_monitor/cfb.json data/backup_cfb.json static/data/depth/cfb.json data/games_picks_cfb.json data/rule_monitor.json 'static/data/cfb-*.json' static/data/teams/cfb.json data/team_badges static/data/rookies/cfb.json scripts/data/moves/r-cfb.json data/st_returners_cfb.json data/st_teams_cfb.json data/st_kickers_cfb.json scripts/data/cfb_ret_fv.json scripts/data/cfb_on3_live.json scripts/data/recruit_age_cfb.json scripts/data/cfb_recruits_cfbd_live.json static/img/cfb scripts/data/ledger/cfb scripts/data/consensus/cfb scripts/data/tankathon_nfl.json scripts/data/tankathon_draft_days.json scripts/data/school_bios_cfb.json scripts/data/wiki_cfb.json data/dob_conflicts_cfb.json 'scripts/data/odds/cfb-*.jsonl' scripts/data/snaps/on3

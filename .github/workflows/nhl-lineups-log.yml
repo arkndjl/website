@@ -23,11 +23,12 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-      - name: Game day window (14:00-04:00 UTC, October-June)
+      # the season's phase comes from the calendar (data/seasons/nhl.json), never a month rule
+      - name: Game day window (14:00-04:00 UTC, regular season and playoffs)
         id: g
         run: |
-          h=$(date -u +%-H); mo=$(date -u +%-m)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$mo" -le 6 -o "$mo" -ge 10 ] && [ "$h" -ge 14 -o "$h" -lt 4 ]; }; then
+          h=$(date -u +%-H); ph=$(python3 scripts/season.py --get nhl phase 2>/dev/null || echo regular)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { { [ "$ph" = regular ] || [ "$ph" = postseason ]; } && [ "$h" -ge 14 -o "$h" -lt 4 ]; }; then
             echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
       - name: Log the projected lineups
         if: steps.g.outputs.go == 'true'

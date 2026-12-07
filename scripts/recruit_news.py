@@ -459,9 +459,22 @@ def one_sport(out, pools):
 
 
 def signing(today):
-    """inside a football signing period: the early period's first three days (the first Wednesday of December) or
-    the first week of February; --signing forces it"""
+    """inside a football signing period, read from the season calendar's "sign" events (data/seasons/cfb.json): a
+    period with an end date runs to it, a single day takes the week around it (two days before to four after). With no
+    calendar event within 45 days the old rule stands: the first three days from the first Wednesday of December, or
+    the first week of February. --signing forces it"""
     if '--signing' in sys.argv: return True
+    import season as SEAS
+    near = []
+    for e in (SEAS.load().get('cfb') or {}).get('events', []):
+        if e.get('k') != 'sign':
+            continue
+        a = dt.date.fromisoformat(e['d'])
+        lo, hi = (a, dt.date.fromisoformat(e['to'])) if e.get('to') else (a - dt.timedelta(days=2), a + dt.timedelta(days=4))
+        if abs((a - today).days) <= 45:
+            near.append((lo, hi))
+    if near:
+        return any(lo <= today <= hi for lo, hi in near)
     if today.month == 12: return today.day <= 7 and 0 <= (today - dt.date(today.year, 12, 1 + (2 - dt.date(today.year, 12, 1).weekday()) % 7)).days <= 2
     return today.month == 2 and today.day <= 7
 

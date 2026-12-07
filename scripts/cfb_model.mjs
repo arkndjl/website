@@ -1133,15 +1133,19 @@ export function simulate(rows, predict, fbs, conf, ratingNow, sigma, N = 10000, 
     if (cand.length >= CFP_FORMAT.size) {
       const pick = assign(Array.from({ length: CFP_FORMAT.size }, (_, k) => cand.map(t => acc[t].sd[k] / N)));
       const sd = pick.map(j => cand[j]);
-      const P = (t, k) => r3(acc[t][k] / N), adv = (a, b, k) => (acc[a][k] >= acc[b][k] ? a : b);
-      const ent = (t, k) => ({ t, seed: sd.indexOf(t) + 1, p: P(t, k) });
+      const P = (t, k) => r3(acc[t][k] / N);
+      // a game's percent = the chance to win it given the matchup (log5 of each side's chance to win the round against the field), r = chance to reach it
+      const cond = (t, k, kn) => { const r = acc[t][k]; return r > 0 ? Math.min(0.999, Math.max(0.001, acc[t][kn] / r)) : 0.5; };
+      const h2h = (a, b, k, kn) => { const x = cond(a, k, kn), y = cond(b, k, kn); return x * (1 - y) / (x * (1 - y) + y * (1 - x)); };
+      const adv = (a, b, k, kn) => (h2h(a, b, k, kn) >= 0.5 ? a : b);
+      const ent = (t, k, p) => ({ t, seed: sd.indexOf(t) + 1, p: r3(p), r: P(t, k) });
       const fr = [[5, 12], [6, 11], [7, 10], [8, 9]].map(([x, y]) => [sd[x - 1], sd[y - 1]]);
-      const frW = fr.map(([a, b]) => adv(a, b, 'qf'));
+      const frW = fr.map(([a, b]) => adv(a, b, 'cfp', 'qf'));
       const qf = [[sd[0], frW[3]], [sd[1], frW[2]], [sd[2], frW[1]], [sd[3], frW[0]]];
-      const qfW = qf.map(([a, b]) => adv(a, b, 'semi'));
-      const sf = [[qfW[0], qfW[3]], [qfW[1], qfW[2]]], sfW = sf.map(([a, b]) => adv(a, b, 'fin'));
-      const ch = adv(sfW[0], sfW[1], 'natl');
-      const games = (gs, k, kw) => gs.map(([a, b]) => { const w = adv(a, b, kw); return { a: ent(a, k), b: ent(b, k), w }; });
+      const qfW = qf.map(([a, b]) => adv(a, b, 'qf', 'semi'));
+      const sf = [[qfW[0], qfW[3]], [qfW[1], qfW[2]]], sfW = sf.map(([a, b]) => adv(a, b, 'semi', 'fin'));
+      const ch = adv(sfW[0], sfW[1], 'fin', 'natl');
+      const games = (gs, k, kw) => gs.map(([a, b]) => { const p = h2h(a, b, k, kw); return { a: ent(a, k, p), b: ent(b, k, 1 - p), w: p >= 0.5 ? a : b }; });
       bracket = {
         memory: MEM ? { week: MEM.week, weeksLeft: MEM.weeksLeft, a: r3(MEM.a), c: r3(MEM.c), d: r3(MEM.d) } : null,
         seeds: sd.map((t, i) => ({ t, seed: i + 1, p: r3(acc[t].sd[i] / N), pin: P(t, 'cfp') })),
