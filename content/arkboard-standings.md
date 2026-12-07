@@ -10,19 +10,19 @@ draft = false
 
 {{< winpane title="standings.exe" icon="standings" sprite="px/hero-standings" status="" class="winpane--art" />}}
 
-{{< wintabs groups="scores:games to watch|football:NFL,CFB|basketball:NBA,CBB|hockey:NHL|soccer:big five,more leagues,MLS,UEFA cups|tennis:ATP ranking,WTA ranking|esports:CS2 ranking" side="true" label="Standings views" >}}
+{{< wintabs groups="scores:games to watch|football:NFL,CFB|basketball:NBA,CBB|hockey:NHL|soccer:big five,more leagues,MLS,UEFA cups|tennis:ATP ranking,WTA ranking|esports:CS2 ranking" side="true" season="hub" label="Standings views" >}}
 {{< lazytab tab="games to watch" >}}{{< watch tab="games to watch" >}}{{< /lazytab >}}
 {{< lazytab tab="ATP ranking" >}}{{< standings part="rank" k="atp" title="ATP ranking" tab="ATP ranking" icon="tennis" >}}{{< /lazytab >}}
 {{< lazytab tab="WTA ranking" >}}{{< standings part="rank" k="wta" title="WTA ranking" tab="WTA ranking" icon="tennis" >}}{{< /lazytab >}}
 {{< lazytab tab="CS2 ranking" >}}{{< standings part="vrs" title="Counter-Strike" tab="CS2 ranking" >}}{{< /lazytab >}}
-{{< wintabs tab="NFL" tabs="NFL standings,NFL playoffs,NFL bracket,NFL leaders,NFL scores" sub="true" label="NFL views" >}}
+{{< wintabs tab="NFL" tabs="NFL standings,NFL playoffs,NFL bracket,NFL leaders,NFL scores" sub="true" season="nfl" label="NFL views" >}}
 {{< lazytab tab="NFL standings" >}}{{< standings part="table" k="nfl" title="NFL standings" tab="NFL standings" icon="football" >}}{{< /lazytab >}}
 {{< lazytab tab="NFL playoffs" >}}{{< standings part="picture" k="nfl" title="NFL playoff picture" tab="NFL playoffs" icon="football" >}}{{< /lazytab >}}
 {{< lazytab tab="NFL bracket" >}}{{< bracket k="nfl" title="NFL projected bracket" tab="NFL bracket" icon="football" >}}{{< /lazytab >}}
 {{< lazytab tab="NFL leaders" >}}{{< standings part="leaders" k="nfl" title="NFL stat leaders" tab="NFL leaders" icon="football" >}}{{< /lazytab >}}
 {{< lazytab tab="NFL scores" >}}{{< standings part="scores" k="nfl" title="NFL scores and schedule" tab="NFL scores" icon="football" >}}{{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="CFB" tabs="CFB standings,CFB titles,CFB polls,CFB bracket,CFB leaders,CFB scores" sub="true" label="CFB views" >}}
+{{< wintabs tab="CFB" tabs="CFB standings,CFB titles,CFB polls,CFB bracket,CFB leaders,CFB scores" sub="true" season="cfb" label="CFB views" >}}
 {{< lazytab tab="CFB standings" >}}{{< standings part="table" k="cfb" title="CFB standings" tab="CFB standings" icon="football" >}}{{< /lazytab >}}
 {{< lazytab tab="CFB titles" >}}{{< standings part="titles" k="cfb" title="CFB conference championships" tab="CFB titles" icon="football" >}}{{< /lazytab >}}
 {{< lazytab tab="CFB polls" >}}{{< standings part="polls" k="cfb" title="CFB polls" tab="CFB polls" icon="football" >}}{{< /lazytab >}}
@@ -30,14 +30,14 @@ draft = false
 {{< lazytab tab="CFB leaders" >}}{{< standings part="leaders" k="cfb" title="CFB stat leaders" tab="CFB leaders" icon="football" >}}{{< /lazytab >}}
 {{< lazytab tab="CFB scores" >}}{{< standings part="scores" k="cfb" title="CFB scores and schedule" tab="CFB scores" icon="football" >}}{{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="NBA" tabs="NBA standings,NBA playoffs,NBA bracket,NBA leaders,NBA scores" sub="true" label="NBA views" >}}
+{{< wintabs tab="NBA" tabs="NBA standings,NBA playoffs,NBA bracket,NBA leaders,NBA scores" sub="true" season="nba" label="NBA views" >}}
 {{< lazytab tab="NBA standings" >}}{{< standings part="table" k="nba" title="NBA standings" tab="NBA standings" icon="basketball" >}}{{< /lazytab >}}
 {{< lazytab tab="NBA playoffs" >}}{{< standings part="picture" k="nba" title="NBA playoff picture" tab="NBA playoffs" icon="basketball" >}}{{< /lazytab >}}
 {{< lazytab tab="NBA bracket" >}}{{< bracket k="nba" title="NBA projected bracket" tab="NBA bracket" icon="basketball" >}}{{< /lazytab >}}
 {{< lazytab tab="NBA leaders" >}}{{< standings part="leaders" k="nba" title="NBA stat leaders" tab="NBA leaders" icon="basketball" >}}{{< /lazytab >}}
 {{< lazytab tab="NBA scores" >}}{{< standings part="scores" k="nba" title="NBA scores and schedule" tab="NBA scores" icon="basketball" >}}{{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="CBB" tabs="CBB standings,CBB titles,CBB polls,CBB bracket,CBB leaders,CBB scores" sub="true" label="CBB views" >}}
+{{< wintabs tab="CBB" tabs="CBB standings,CBB titles,CBB polls,CBB bracket,CBB leaders,CBB scores" sub="true" season="cbb" label="CBB views" >}}
 {{< lazytab tab="CBB standings" >}}{{< standings part="table" k="cbb" title="CBB standings" tab="CBB standings" icon="basketball" >}}{{< /lazytab >}}
 {{< lazytab tab="CBB titles" >}}{{< standings part="titles" k="cbb" title="CBB conference tournaments" tab="CBB titles" icon="basketball" >}}{{< /lazytab >}}
 {{< lazytab tab="CBB polls" >}}{{< standings part="polls" k="cbb" title="CBB polls" tab="CBB polls" icon="basketball" >}}{{< /lazytab >}}
@@ -45,7 +45,7 @@ draft = false
 {{< lazytab tab="CBB leaders" >}}{{< standings part="leaders" k="cbb" title="CBB stat leaders" tab="CBB leaders" icon="basketball" >}}{{< /lazytab >}}
 {{< lazytab tab="CBB scores" >}}{{< standings part="scores" k="cbb" title="CBB scores and schedule" tab="CBB scores" icon="basketball" >}}{{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="NHL" tabs="NHL standings,NHL playoffs,NHL bracket,NHL leaders,NHL scores" sub="true" label="NHL views" >}}
+{{< wintabs tab="NHL" tabs="NHL standings,NHL playoffs,NHL bracket,NHL leaders,NHL scores" sub="true" season="nhl" label="NHL views" >}}
 {{< lazytab tab="NHL standings" >}}{{< standings part="table" k="nhl" title="NHL standings" tab="NHL standings" icon="hockey" >}}{{< /lazytab >}}
 {{< lazytab tab="NHL playoffs" >}}{{< standings part="picture" k="nhl" title="NHL playoff picture" tab="NHL playoffs" icon="hockey" >}}{{< /lazytab >}}
 {{< lazytab tab="NHL bracket" >}}{{< bracket k="nhl" title="NHL projected bracket" tab="NHL bracket" icon="hockey" >}}{{< /lazytab >}}
@@ -74,11 +74,11 @@ draft = false
 {{< lazytab tab="Scottish Prem" >}}{{< standings part="table" k="sco.1" title="Scottish Prem table" tab="Scottish Prem" icon="soccer" >}}{{< standings part="leaders" k="sco.1" title="Scottish Prem" icon="soccer" >}}{{< /lazytab >}}
 {{< lazytab tab="Allsvenskan" >}}{{< standings part="table" k="swe.1" title="Allsvenskan table" tab="Allsvenskan" icon="soccer" >}}{{< standings part="leaders" k="swe.1" title="Allsvenskan" icon="soccer" >}}{{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="MLS" tabs="MLS,MLS bracket" sub="true" label="MLS views" >}}
+{{< wintabs tab="MLS" tabs="MLS,MLS bracket" sub="true" season="soccer" label="MLS views" >}}
 {{< lazytab tab="MLS" >}}{{< standings part="table" k="usa.1" title="MLS table" tab="MLS" icon="soccer" >}}{{< standings part="leaders" k="usa.1" title="MLS" icon="soccer" >}}{{< /lazytab >}}
 {{< lazytab tab="MLS bracket" >}}{{< bracket k="soccer" title="MLS projected bracket" tab="MLS bracket" icon="soccer" >}}{{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="UEFA cups" tabs="Champions League,Europa League,Conference League,UCL bracket,UEL bracket,UECL bracket" sub="true" label="UEFA cups views" >}}
+{{< wintabs tab="UEFA cups" tabs="Champions League,Europa League,Conference League,UCL bracket,UEL bracket,UECL bracket" sub="true" season="soccer" label="UEFA cups views" >}}
 {{< lazytab tab="Champions League" >}}{{< standings part="table" k="uefa.champions" title="Champions League table" tab="Champions League" icon="soccer" >}}{{< /lazytab >}}
 {{< lazytab tab="Europa League" >}}{{< standings part="table" k="uefa.europa" title="Europa League table" tab="Europa League" icon="soccer" >}}{{< /lazytab >}}
 {{< lazytab tab="Conference League" >}}{{< standings part="table" k="uefa.europa.conf" title="Conference League table" tab="Conference League" icon="soccer" >}}{{< /lazytab >}}

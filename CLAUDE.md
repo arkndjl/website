@@ -592,7 +592,19 @@
   `{{< wintabs tab="units" tabs="offense,defense" sub="true" >}}…{{< /wintabs >}}` inside the page's main `wintabs`
   (board, leaders, depth chart + backup watch, lineups, ARK Ranking + season odds + bracket, standouts/rookies + next up +
   true freshmen + G League, portal + re-signed + team builder, units, talent, NIL, coaches, classes, mock draft, leagues). A new view goes into the subtab group it belongs to before it gets a side tab of its own.
-- Group order: players | rosters | games | teams | market | recruits | draft | model (soccer: leagues after teams).
+- Group order on the page: players | rosters | games | teams | market | recruits | draft | history | model (soccer: leagues after
+  teams; pro pages end on history). history (Dec 7) holds all-time players, all-time teams, all-time FV and past boards, so the
+  other groups are this season only. Agencies are subtabs of NIL (NIL, team NIL, agencies, agency clients).
+- Season order (Noah, Dec 7): the strip follows the season state by itself. `season="<sport>"` on a page's main `wintabs`
+  (subtab rows take it from the page; Standings and ARKRANKING rows carry their own, their main strip is `season="hub"`: sports
+  in the postseason first, then regular, preseason, offseason). `data/tab_seasons.json` lists a sport's rules, read against
+  `data/seasons/<sport>.json` at build time (`layouts/partials/tabseason.html`): `when` = `phase:<phase>` or
+  `event:<kind>[@sport]` with `pre` / `post` days, `groups` move to the front of the strip, `lead` moves tabs to the front of a
+  group or a subtab row; every rule in force applies, the earlier one first, and the first tab is the one the page opens on
+  (`open` pins another). The page's own `groups=` order is the regular season. CFB bowl season: games (bowls first), teams
+  (bracket first), market while the portal is near. `scripts/tab_seasons.py` is the same rule in Python (`--on DATE` prints
+  every page's order, `--test` in the build gate checks every name in the rules is a real group or tab; keep the two equal).
+  A new tab that matters in one part of the year gets a line in the rules, never a hand reorder of the page.
 - Tab names are the URL hash. A subtab's own name still opens it (`#defense`), so nest without renaming; a renamed
   or removed name needs an ALIAS entry in `layouts/shortcodes/wintabs.html`.
 - Phones show the groups in one row and the open group's tabs in the next. A lazytab that renders nothing hides its tab.

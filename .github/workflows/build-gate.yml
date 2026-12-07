@@ -38,6 +38,7 @@ jobs:
           python3 scripts/recruit_news.py --test
           python3 scripts/news.py --test
           python3 scripts/cfb_portal_track.py --test
+          python3 scripts/tab_seasons.py --test
       - name: Series MVP rule and half scores
         run: node scripts/series_mvp.mjs --test
       - name: 1NT next events self-test (scripts/next_events.mjs)

@@ -10,31 +10,31 @@ draft = false
 
 {{< winpane title="arkranking.exe" icon="standings" sprite="px/hero-standings" status="" class="winpane--art" />}}
 
-{{< wintabs groups="all sports:title odds|football:CFB,NFL|basketball:CBB,NBA|hockey:NHL|soccer:soccer ranking,national teams,big five,more leagues,MLS,UEFA cups|tennis:ATP ranking,WTA ranking|esports:CS2 ranking" side="true" label="ARKRANKING views" >}}
+{{< wintabs groups="all sports:title odds|football:CFB,NFL|basketball:CBB,NBA|hockey:NHL|soccer:soccer ranking,national teams,big five,more leagues,MLS,UEFA cups|tennis:ATP ranking,WTA ranking|esports:CS2 ranking" side="true" season="hub" label="ARKRANKING views" >}}
 {{< titleodds tab="title odds" >}}
 {{< lazytab tab="soccer ranking" >}}{{< soccerpower title="soccer" tab="soccer ranking" >}}{{< /lazytab >}}
 {{< lazytab tab="MLS" >}}{{< soccermls tab="MLS" >}}{{< /lazytab >}}
 {{< lazytab tab="ATP ranking" >}}{{< tennisrank tour="atp" title="ATP :: ARK Ranking" tab="ATP ranking" >}}{{< /lazytab >}}
 {{< lazytab tab="WTA ranking" >}}{{< tennisrank tour="wta" title="WTA :: ARK Ranking" tab="WTA ranking" >}}{{< /lazytab >}}
 {{< lazytab tab="CS2 ranking" >}}{{< cs2rank title="Counter-Strike :: ARK Ranking" tab="CS2 ranking" >}}{{< /lazytab >}}
-{{< wintabs tab="CFB" tabs="CFB ranking,CFB odds" sub="true" label="CFB views" >}}
+{{< wintabs tab="CFB" tabs="CFB ranking,CFB odds" sub="true" season="cfb" label="CFB views" >}}
 {{< lazytab tab="CFB ranking" >}}{{< cfbrank title="CFB" tab="CFB ranking" >}}{{< /lazytab >}}
 {{< lazytab tab="CFB odds" >}}{{< cfbsim title="CFB season odds :: 10,000 simulated seasons" tab="CFB odds" >}}{{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="NFL" tabs="NFL ranking,NFL odds" sub="true" label="NFL views" >}}
+{{< wintabs tab="NFL" tabs="NFL ranking,NFL odds" sub="true" season="nfl" label="NFL views" >}}
 {{< lazytab tab="NFL ranking" >}}{{< nflpower title="NFL :: ARK Ranking" tab="NFL ranking" >}}{{< /lazytab >}}
 {{< lazytab tab="NFL odds" >}}{{< nflsim title="NFL season odds" tab="NFL odds" >}}{{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="CBB" tabs="CBB ranking,CBB odds,NCAA tourney" sub="true" label="CBB views" >}}
+{{< wintabs tab="CBB" tabs="CBB ranking,CBB odds,NCAA tourney" sub="true" season="cbb" label="CBB views" >}}
 {{< lazytab tab="CBB ranking" >}}{{< cbbpower title="CBB :: ARK Ranking" tab="CBB ranking" >}}{{< /lazytab >}}
 {{< lazytab tab="CBB odds" >}}{{< cbbsim title="CBB season odds" tab="CBB odds" >}}{{< /lazytab >}}
 {{< lazytab tab="NCAA tourney" >}}{{< cbbtourney title="NCAA tournament odds" tab="NCAA tourney" >}}{{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="NBA" tabs="NBA ranking,NBA odds" sub="true" label="NBA views" >}}
+{{< wintabs tab="NBA" tabs="NBA ranking,NBA odds" sub="true" season="nba" label="NBA views" >}}
 {{< lazytab tab="NBA ranking" >}}{{< nbapower title="NBA :: ARK Ranking" tab="NBA ranking" >}}{{< /lazytab >}}
 {{< lazytab tab="NBA odds" >}}{{< nbasim title="NBA season odds" tab="NBA odds" >}}{{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="NHL" tabs="NHL ranking,NHL odds" sub="true" label="NHL views" >}}
+{{< wintabs tab="NHL" tabs="NHL ranking,NHL odds" sub="true" season="nhl" label="NHL views" >}}
 {{< lazytab tab="NHL ranking" >}}{{< nhlpower title="NHL :: ARK Ranking" tab="NHL ranking" >}}{{< /lazytab >}}
 {{< lazytab tab="NHL odds" >}}{{< nhlsim title="NHL season odds" tab="NHL odds" >}}{{< /lazytab >}}
 {{< /wintabs >}}
@@ -64,7 +64,7 @@ draft = false
 {{< lazytab tab="Scottish Prem" >}}{{< soccerleague lg="sco.1" title="Scottish Premiership" tab="Scottish Prem" >}}{{< /lazytab >}}
 {{< lazytab tab="Allsvenskan" >}}{{< soccerleague lg="swe.1" title="Allsvenskan" tab="Allsvenskan" >}}{{< /lazytab >}}
 {{< /wintabs >}}
-{{< wintabs tab="UEFA cups" tabs="Champions League,Europa League,Conference League" sub="true" label="UEFA cups views" >}}
+{{< wintabs tab="UEFA cups" tabs="Champions League,Europa League,Conference League" sub="true" season="soccer" label="UEFA cups views" >}}
 {{< lazytab tab="Champions League" >}}{{< socceruefa lg="uefa.champions" title="Champions League" tab="Champions League" >}}{{< /lazytab >}}
 {{< lazytab tab="Europa League" >}}{{< socceruefa lg="uefa.europa" title="Europa League" tab="Europa League" >}}{{< /lazytab >}}
 {{< lazytab tab="Conference League" >}}{{< socceruefa lg="uefa.europa.conf" title="Conference League" tab="Conference League" >}}{{< /lazytab >}}

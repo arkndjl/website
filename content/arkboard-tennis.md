@@ -10,7 +10,7 @@ draft = false
 
 {{< winpane title="tennis.exe" icon="tennis" sprite="px/hero-tennis" status="Sackmann archive · weekly tour feed · ESPN" class="winpane--art" />}}
 
-{{< wintabs groups="players:ATP,WTA,all-time|games:games,game table,event odds|model:model" side="true" label="Tennis views" >}}
+{{< wintabs groups="players:ATP,WTA,all-time|games:games,game table,event odds|model:model" side="true" season="tennis" label="Tennis views" >}}
 {{< tennismatches title="games" tab="games" >}}
 {{< tennismatches view="results" title="game table" tab="game table" >}}
 {{< lazytab tab="event odds" >}}{{< tennisevents tab="event odds" >}}{{< /lazytab >}}
