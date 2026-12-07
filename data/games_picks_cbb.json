@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-07T22:13:07Z",
+ "asof": "2026-12-07T22:17:30Z",
  "recenter": {
   "2026-12-07": 0.64,
-  "2026-12-08": 0.7
+  "2026-12-08": 0.72
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-07T21:05:10Z",
-  "ageH": 1.1,
+  "ageH": 1.2,
   "stale": false
  },
  "picks": [
@@ -2160,6 +2160,22 @@
    "tm": 150.8
   },
   {
+   "id": "401909802",
+   "sport": "cbb",
+   "kick": "2026-12-09T02:00:00Z",
+   "home": "Kansas State",
+   "away": "IU Indianapolis",
+   "mk": "total",
+   "side": "over",
+   "line": 162.5,
+   "price": -131.0,
+   "edge": 2.4,
+   "x": 6.5,
+   "why": "edge under 6.5 (tier: mixed)",
+   "m": 17.3,
+   "tm": 164.9
+  },
+  {
    "id": "401906796",
    "sport": "cbb",
    "kick": "2026-12-08T00:00:00Z",
@@ -2174,22 +2190,6 @@
    "why": "edge under 5 (role: dog)",
    "m": 24.7,
    "tm": 143.9
-  },
-  {
-   "id": "401909802",
-   "sport": "cbb",
-   "kick": "2026-12-09T02:00:00Z",
-   "home": "Kansas State",
-   "away": "IU Indianapolis",
-   "mk": "spread",
-   "side": "home",
-   "line": 15.5,
-   "price": -126.0,
-   "edge": 1.8,
-   "x": 5.0,
-   "why": "edge under 5 (tier: mixed)",
-   "m": 17.3,
-   "tm": 165.6
   },
   {
    "id": "401920204",
@@ -2280,7 +2280,7 @@
    "mk": "total",
    "side": "under",
    "line": 154.5,
-   "price": -131.0,
+   "price": -107.0,
    "edge": 0.5,
    "x": 5.0,
    "why": "edge under 5 (tier: power)",
@@ -2477,7 +2477,7 @@
    "mk": "total",
    "side": "under",
    "line": 154.5,
-   "price": -131.0,
+   "price": -107.0,
    "edge": 0.5,
    "ev": null,
    "units": 0.0,
@@ -2522,11 +2522,11 @@
    "state": "under"
   },
   "401909802": {
-   "mk": "spread",
-   "side": "home",
-   "line": 15.5,
-   "price": -126.0,
-   "edge": 1.8,
+   "mk": "total",
+   "side": "over",
+   "line": 162.5,
+   "price": -131.0,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "Kansas State",
@@ -2610,16 +2610,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36479,
+  "snapshots": 36486,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 979,
-    "clvRet": 0.0265,
-    "clvT": 3.21,
+    "clvN": 980,
+    "clvRet": 0.0264,
+    "clvT": 3.2,
     "clv": 1.48,
     "beat": 0.437,
-    "still": 0.213
+    "still": 0.214
    },
    {
     "when": "6-24h",
@@ -21931,7 +21931,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-07T22:13:07Z",
+ "checked": "2026-12-07T22:17:30Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
