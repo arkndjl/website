@@ -132,6 +132,9 @@ def h2h(a, b, odds, k, kn):
     return ca * (1 - cb) / (ca * (1 - cb) + cb * (1 - ca))
 
 
+PW = None   # a sport's own head-to-head: PW(a, b, k, seed) = P(a beats b) in round k (seed: the bracket's seed numbers), set by the sim's builder and cleared after
+
+
 def ent(t, seed, odds, k, p=None):
     """p = chance to win this game given the matchup shown, r = chance to reach it"""
     if t is None:
@@ -145,7 +148,9 @@ def game(a, b, seed, odds, k, kn):
     b None = a bye (the side shows its chance to reach the round)"""
     if a is None or b is None:
         return {'a': ent(a, seed, odds, k), 'b': ent(b, seed, odds, k), 'w': advance(a, b, odds, kn)}
-    pa = h2h(a, b, odds, k, kn)
+    pa = PW(a, b, k, seed) if PW else None
+    if pa is None:
+        pa = h2h(a, b, odds, k, kn)
     return {'a': ent(a, seed, odds, k, pa), 'b': ent(b, seed, odds, k, 1 - pa), 'w': a if pa >= 0.5 else b}
 
 

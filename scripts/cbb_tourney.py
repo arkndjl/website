@@ -1043,6 +1043,8 @@ def live(rows, d1, confs, net, T, tau, elo, ng, coef, sd, season, nsim=5000, gm=
     meta = {'atLarge': n_at, 'autobids': len(ctinfo), 'field': n_field, 'bracket': bool(actual), 'sims': nsim, 'matrix': stacked}
     try:
         meta['proj'] = project_bracket(SS, teams, o, ctinfo, confs, actual, sr if actual else None, nsim, n_field)
+        # the bracket's percent is the sim's own game: strength gap over the game sd and both teams' strength sd
+        meta['proj']['pw'] = {'sd': float(sd), 'r': {t: [float(SS.r[SS.ti[t]]), float(tsd[SS.ti[t]])] for t in meta['proj']['seed'] if t in SS.ti}}
     except Exception as e:            # the projected bracket sits out rather than stop the odds
         print('projected bracket failed:', repr(e), flush=True)
     return out, meta
