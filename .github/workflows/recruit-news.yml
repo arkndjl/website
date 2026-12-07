@@ -72,7 +72,9 @@ jobs:
       - name: Stars and FV for the recruit transactions rows
         continue-on-error: true
         run: python3 scripts/transaction_values.py
+      # the portal ledger is only added to and the CFB board writes it too: on a newer main it is rebuilt on main's copy
       - name: Commit if anything changed
         run: |
           python3 scripts/data_push.py -m "Update the recruit news ($(date -u +%Y-%m-%d))" \
+            --rebuild scripts/data/cfb_portal_ledger.json --regen "python3 scripts/cfb_portal_track.py --days 4" \
             -- data/recruit_news.json data/cfb_recruits.json static/data/cfb-recruits.json static/data/cfb-builder.json static/data/classes static/data/moves scripts/data/player_moves_hist.json.gz data/news.json scripts/data/news_state.json data/recruit_extra.json data/transactions/values.json data/nil_deals.json scripts/data/nil_deal_candidates.json data/college_returns.json data/cfb_portal_track.json scripts/data/cfb_portal_ledger.json data/cfb_portal.json
