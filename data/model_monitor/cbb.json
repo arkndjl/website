@@ -1,17 +1,17 @@
 {
- "asof": "2026-12-06T23:31:15Z",
+ "asof": "2026-12-07T03:02:36Z",
  "sport": "cbb",
  "season": 2027,
  "loss": "abs margin error",
- "n": 1591,
+ "n": 1595,
  "logged": 2022,
  "expectFrom": "walk-forward 2022-2026, same calendar month, lined games",
- "model": 9.8452,
- "expected": 9.3545,
- "z": -0.067,
- "line": 9.384,
- "lineN": 1591,
- "modelAtLine": 9.8452,
+ "model": 9.8523,
+ "expected": 9.3536,
+ "z": -0.068,
+ "line": 9.392,
+ "lineN": 1595,
+ "modelAtLine": 9.8523,
  "byMonth": [
   {
    "month": "nov",
@@ -21,25 +21,25 @@
   },
   {
    "month": "dec",
-   "n": 308,
-   "model": 9.2295,
+   "n": 312,
+   "model": 9.2737,
    "expected": 8.9819
   }
  ],
  "test": {
-  "n": 1591,
+  "n": 1595,
   "window": 300,
-  "mean": -0.0398,
-  "t": -0.69,
+  "mean": -0.0524,
+  "t": -0.9,
   "p": null,
-  "days": 7,
+  "days": 6,
   "sd": 1.0,
-  "cusum": 8.42,
+  "cusum": 10.72,
   "cusumMax": 16.1,
   "h": 10.0,
-  "stop": false,
-  "why": ""
+  "stop": true,
+  "why": "CUSUM 10.7 past 10"
  },
- "status": "watch",
- "why": ""
+ "status": "alarm",
+ "why": "CUSUM 10.7 past 10"
 }
