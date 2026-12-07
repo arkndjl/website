@@ -79,7 +79,7 @@
   nothing fitted). One file a board in `data/myboards/<id>.json` (sport, cycle, ver, date, title, `post` = the article it ran in, `cols`
   after RK and Player, `rows` best first, `rk` null = unranked, `note` = a row's hover), drawn by `layouts/shortcodes/myboard.html`;
   `content/arkboard-arklist.md` holds one line a board (it was its own page for an hour; /arkboard/my-boards/ redirects): a side tab a sport's draft, subtabs a cycle and version, newest first. His writing is the `writing` tab (`mywriting.html`: every post, sport read from its tags, nothing moved). ARKLIST is the one section of his own work, the rest of ARKBOARD is model based (Noah, Dec 7).
-  The first three (NBA 2026 v2 and v3, MLB 2026 hitters v1) were read from their articles by `scripts/myboards_import.py`.
+  The first five (NBA 2026 v1, v2, v3 and final, MLB 2026 hitters v1) were read from their articles, and the final from the college basketball page's old past boards tab, by `scripts/myboards_import.py`. Order in the section (Noah, Dec 7): ARKLIST all sports, then the boards, then the rest. His boards no longer sit on any sport page, which is model only.
 - A board still being made sets `live` and `cmp` (cbb for the NBA draft): the page adds the model's FV and Δ MOD (model rank minus his,
   + = he has him higher, like Δ IND) from the live board. Earlier boards are never compared (the model today is not the model then).
   Every column is sortable, filters only Pos / Team, no stat toggles, columns every row has.

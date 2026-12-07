@@ -11,9 +11,9 @@ def strip(c):
     c = c.replace("**", "").replace("\\", "").strip()
     return c
 
-def table(path):
+def table(path, text=None):
     tabs, rows = [], []
-    for ln in pathlib.Path(path).read_text().splitlines() + [""]:
+    for ln in (text if text is not None else pathlib.Path(path).read_text()).splitlines() + [""]:
         if ln.startswith("|"):
             if not re.match(r"^\|\s*:?-", ln):
                 rows.append([strip(x) for x in re.split(r"(?<!\\)\|", ln.strip().strip("|"))])
@@ -26,7 +26,17 @@ def num(x):
     try: return float(x)
     except ValueError: return None
 
+def final_text():
+    """the final 2026 NBA board lived as a table on the college basketball page's past boards tab until Dec 7 (commit 375c076)"""
+    import subprocess
+    t = subprocess.run(["git", "show", "375c076:content/arkboard-college-basketball.md"], capture_output=True, text=True, cwd=ROOT).stdout
+    return t.split('{{< wintable title="ARKBOARD NBA 2026" icon="basketball" filter="FV,Team" >}}')[1].split("{{< /wintable >}}")[0]
+
 BOARDS = [
+ dict(id="nba-draft-2026-v1", file="nba-future-value-grading-system.md", sport="nba", cycle="2026", ver="v1", date="2026-01-31",
+      title="NBA 2026 draft, v1", post="/posts/nba-future-value-grading-system/"),
+ dict(id="nba-draft-2026-final", file=None, sport="nba", cycle="2026", ver="final", date="2026-06-19",
+      title="NBA 2026 draft, final", post="https://x.com/ARKNDJL/status/2067982251699126724"),
  dict(id="nba-draft-2026-v2", file="arkboard-nba-2026-v2.md", sport="nba", cycle="2026", ver="v2", date="2026-02-08",
       title="NBA 2026 draft, v2", post="/posts/arkboard-nba-2026-v2/"),
  dict(id="nba-draft-2026-v3", file="arkboard-nba-2026-v3.md", sport="nba", cycle="2026", ver="v3", date="2026-02-15",
@@ -38,13 +48,14 @@ LAB = {"rk": "RK", "name": "Player", "fv": "FV", "pos": "Pos", "team": "Team", "
 MAP = {"rk": "rk", "player": "name", "fv": "fv", "pos": "pos", "team": "team", "school": "team", "age": "age", "class": "cls", "ht": "ht", "wt": "wt", "bats": "bats"}
 
 for b in BOARDS:
-    head, body = table(ROOT / "content" / "posts" / b.pop("file"))
+    f = b.pop("file")
+    head, body = table(None, final_text()) if f is None else table(ROOT / "content" / "posts" / f)
     keys = [MAP[h.lower()] for h in head]
     rows = []
     for r in body:
         d = dict(zip(keys, r))
         rk = d.pop("rk")
-        row = {"rk": int(rk.lstrip("#")) if rk.lstrip("#").isdigit() else None}
+        row = {"rk": int(rk.lstrip("#")) if rk.lstrip("#").isdigit() else None}   # UR, N/A: listed, not ranked
         for k, v in d.items():
             if k in ("age", "wt"): row[k] = num(v)
             else: row[k] = v

@@ -8,8 +8,17 @@ draft = false
 
 {{< arknav >}}
 
-{{< wintabs groups="all sports:all sports|performances:performances|football:college football,NFL|basketball:college basketball,NBA|hockey:hockey prospects,NHL|soccer:soccer prospects,soccer|esports:CS2|recruits:recruits|boards:NBA draft,MLB draft|writing:writing" side="true" label="ARKLIST views" >}}
+{{< wintabs groups="all sports:all sports|boards:NBA draft,MLB draft|performances:performances|football:college football,NFL|basketball:college basketball,NBA|hockey:hockey prospects,NHL|soccer:soccer prospects,soccer|esports:CS2|recruits:recruits|writing:writing" side="true" label="ARKLIST views" >}}
 {{< arklist title="ARKLIST :: every sport" tab="all sports" >}}
+{{< wintabs tab="NBA draft" tabs="2026 final,2026 v3,2026 v2,2026 v1" sub="true" label="NBA draft boards" >}}
+{{< myboard id="nba-draft-2026-final" tab="2026 final" >}}
+{{< myboard id="nba-draft-2026-v3" tab="2026 v3" >}}
+{{< myboard id="nba-draft-2026-v2" tab="2026 v2" >}}
+{{< myboard id="nba-draft-2026-v1" tab="2026 v1" >}}
+{{< /wintabs >}}
+{{< wintabs tab="MLB draft" tabs="2026 hitters v1" sub="true" label="MLB draft boards" >}}
+{{< myboard id="mlb-draft-2026-hitters-v1" tab="2026 hitters v1" >}}
+{{< /wintabs >}}
 {{< arklistperf tab="performances" >}}
 {{< arklist sport="college-football" title="ARKLIST :: college football + recruits" tab="college football" >}}
 {{< arklist sport="college-basketball" title="ARKLIST :: college basketball + internationals" tab="college basketball" >}}
@@ -21,12 +30,5 @@ draft = false
 {{< arklist sport="soccer-prospects" title="ARKLIST :: soccer prospects" tab="soccer prospects" >}}
 {{< arklist sport="cs2" title="ARKLIST :: CS2" tab="CS2" >}}
 {{< arklist only="recruits" title="ARKLIST :: recruits (college football + basketball)" tab="recruits" >}}
-{{< wintabs tab="NBA draft" tabs="2026 v3,2026 v2" sub="true" label="NBA draft boards" >}}
-{{< myboard id="nba-draft-2026-v3" tab="2026 v3" >}}
-{{< myboard id="nba-draft-2026-v2" tab="2026 v2" >}}
-{{< /wintabs >}}
-{{< wintabs tab="MLB draft" tabs="2026 hitters v1" sub="true" label="MLB draft boards" >}}
-{{< myboard id="mlb-draft-2026-hitters-v1" tab="2026 hitters v1" >}}
-{{< /wintabs >}}
 {{< mywriting tab="writing" >}}
 {{< /wintabs >}}

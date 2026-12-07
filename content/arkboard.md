@@ -18,9 +18,6 @@ draft = false
 - [27 Strategy Questions, Answered](/posts/arkboard-research-27-questions/) | research | Nov 2
 - [How the ARKBOARD Works](/posts/arkboard-every-feature/) | every sport | Nov 2
 - [How the Football ARKBOARD Works](/posts/football-arkboard-every-feature/) | football | Oct 14
-- [ARKBOARD NBA 2026 v3](/posts/arkboard-nba-2026-v3/) | basketball | Feb 15
-- [Creating An NBA Future Value Grading System](/posts/nba-future-value-grading-system/) | the 20–80 scale | Jan 31
-- [ARKBOARD MLB 2026 HITTERS v1](/posts/arkboard-mlb-draft-hitters-v1/) | baseball | May 7
 - everything tagged | [#arkboard](/tags/arkboard/) |
 {{< /winlist >}}
 {{< /deskcol >}}
