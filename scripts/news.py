@@ -19,7 +19,11 @@ Weight `w` ranks an item; MAJOR (w >= 60) is what the ticker and the daily GFX d
                     player in UP_DAYS days (a G League rehab stint or a weekly practice squad elevation is one item)
   soccer transfer   market value EUR 40M+ 80; 15M+ 62; smaller ones stay on the transactions tab
   NIL deal          confirmed college deal (data/nil_deals.json): $5M+ a season 80; $2M+ 62; smaller 45
-  portal            college player entering: FV 50+ 78; 45+ 62; else 42
+  portal            college player entering: FV 50+ 78; 45+ 62; else 42 (basketball, and football exits the tracker does not hold)
+  CFB portal        the portal tracker's ledger (data/cfb_portal_track.json), one item an entry, a commitment and a withdrawal:
+                    FV 45+ 78; FV 40+ or xNIL $500K+ 62; else 42; a commitment is 6 above its entry (84 / 68 / 48).
+                    A RotoWire portal exit of a player in the ledger is not posted a second time. The strip keeps
+                    PORTAL_N cells for the newest portal majors of its window
   injury            RotoWire item that takes a player out (OUT pattern; rest days skipped): 90th percentile 72; 75th 54;
                     college FV 50+ 70; 45+ 54; 40+ 46 (never MAJOR: the college boards track FV 40+); +16 for a long
                     absence (SEVERE: season, ACL, Achilles, tear, fracture, surgery, IR); everyone else stays on the
@@ -62,6 +66,7 @@ KEEP_DAYS = 30
 MAJOR = 60
 TICKER_N = 24     # cells on the strip
 TICKER_DAYS = 7
+PORTAL_N = 4      # strip cells kept for the newest portal majors
 UP_DAYS = 7       # one call-up item a player in this many days
 NEWS_FLOOR = 40   # impact = w - NEWS_FLOOR (40 = the "not news" line in the rules above)
 HALF_LIFE_H = 24  # impact halves every 24 h
@@ -230,6 +235,7 @@ def transactions(V, since, live=None):
     out = []
     live = {} if live is None else live
     times = _rw_times()
+    tracked = {names.key(p['name']) for p in (load('data/cfb_portal_track.json') or {}).get('players') or []}
     for sp in ('nfl', 'nba', 'nhl', 'cfb', 'cbb'):
         d = load('data/transactions/%s.json' % sp) or {}
         href = PAGE[sp] + '#transactions'
@@ -275,6 +281,9 @@ def transactions(V, since, live=None):
                 s = 'NIL · %s' % r['pos'] if r.get('pos') else 'NIL'
                 if v is not None: s += ' · FV %s' % num(v)
             elif college and r['k'] == 'exit':
+                if sp == 'cfb' and names.key(r['n']) in tracked and re.search(r'portal|transfer', r.get('h') or '', re.I):
+                    live.pop(rid, None)   # the tracker's own item stands for it (portal() below)
+                    continue
                 w = 78 if tr == 2 else 62 if tr == 1 else 42
                 h = r.get('h') or ''
                 how = ('enters the portal', 'portal') if re.search(r'portal|transfer', h, re.I) else ('retires', 'retired') if RETIRE_RE.search(h) else \
@@ -635,7 +644,7 @@ def build(state, plays='fetch'):
     since = (dt.datetime.now(ET) - dt.timedelta(days=KEEP_DAYS)).strftime('%Y-%m-%d')
     V = Values()
     new, live = [], {}
-    for fn in (lambda: transactions(V, since, live), lambda: recruits(since), lambda: injuries(V, since), lambda: fv_moves(state, today, now),
+    for fn in (lambda: transactions(V, since, live), lambda: portal(since), lambda: recruits(since), lambda: injuries(V, since), lambda: fv_moves(state, today, now),
                lambda: games(state, since), lambda: nt_and_laursen(state, since, now), lambda: stclaire(state, today, now, plays)):
         try: new += fn()
         except Exception as ex:   # one broken source never empties the feed
@@ -701,8 +710,42 @@ def ticker_pool(items, now_ms):
         k = (i.get('cat'), i['t'])
         first[k] = min(first.get(k, i['at']), i['at'])
         if i['d'] >= since and (k not in show or i['at'] > show[k]['at']): show[k] = i
-    rank = sorted(show.items(), key=lambda kv: -blend(dict(kv[1], at=first[kv[0]]), now_ms))
-    return [i['id'] for _, i in rank][:TICKER_N]
+    rank = [i for _, i in sorted(show.items(), key=lambda kv: -blend(dict(kv[1], at=first[kv[0]]), now_ms))]
+    top = rank[:TICKER_N]
+    # transfer news always has cells (Noah, Dec 6): the newest PORTAL_N portal majors of the window, set evenly along the
+    # strip in place of its last cells, when the blend alone carries fewer
+    own = sorted((i for i in rank if i.get('cat') == 'portal'), key=lambda i: -i['at'])[:PORTAL_N]
+    add = [i for i in own if i not in top]
+    if add:
+        top = top[:max(0, TICKER_N - len(add))]
+        for n, i in enumerate(add): top.insert(min(len(top), 2 + n * (TICKER_N // PORTAL_N)), i)
+    return [i['id'] for i in top]
+
+
+def portal_w(fv, xnil):
+    return 78 if (fv or 0) >= 45 else 62 if (fv or 0) >= 40 or (xnil or 0) >= 5e5 else 42
+
+
+def portal(since, d=None):
+    """the CFB portal tracker's ledger: an entry (its day `d`), a commitment (`cd`) and a withdrawal (`bd`), weights in the docstring"""
+    d = d if d is not None else load('data/cfb_portal_track.json') or {}
+    out = []
+    href = PAGE['cfb'] + '#portal'
+    for p in d.get('players') or []:
+        sl, w = slug(p['name'] + ' ' + (p.get('from') or '')), portal_w(p.get('fv'), p.get('xnil'))
+        tail = ''.join(' · %s' % x for x in [p.get('pos'), 'FV %s' % num(p['fv']) if p.get('fv') is not None else None] if x)
+        fr = ' (%s)' % p['from'] if p.get('from') else ''
+        rows = [('in', p.get('d'), '%s%s enters the portal' % (p['name'], fr), 'portal' + tail, w, None)]
+        if p.get('st') == 'done' and p.get('to') and p.get('cd'):
+            rows.append(('to', p['cd'], '%s %s → %s' % (p['name'], p.get('from') or '', p['to']), 'transfer' + tail, w + 6, p.get('toLogo')))
+        if p.get('st') == 'back' and p.get('bd'):
+            rows.append(('back', p['bd'], '%s%s withdraws from the portal' % (p['name'], fr), 'withdrew' + tail, w, None))
+        for k, day, t, s, wt, lg2 in rows:
+            if not day or day < since: continue
+            out.append(item('pt|cfb|%s|%s|%s' % (d.get('cycle'), sl, k), day, 'arkboard', 'portal', TAG['cfb'], ' '.join(t.split()), wt, s, href,
+                            logo=p.get('fromLogo') or school_logo(p.get('from')), logo2=lg2, sp='cfb'))
+            if p.get('from'): out[-1]['team'] = p['from']
+    return out
 
 
 def _test():
@@ -716,6 +759,17 @@ def _test():
     tp = ticker_pool([{'id': 'a', 'w': 92, 'at': 0, 'd': '1970-01-01', 't': 'x'}, {'id': 'b', 'w': 92, 'at': H, 'd': '1970-01-01', 't': 'x'},
                       {'id': 'c', 'w': 62, 'at': 31 * H, 'd': '1970-01-02', 't': 'y'}, {'id': 'd', 'w': 59, 'at': 30 * H, 'd': '1970-01-02', 't': 'z'}], 31 * H)
     assert tp == ['c', 'b'], tp   # b is shown, aged from a (its first report)
+    tp = ticker_pool([{'id': str(k), 'w': 90, 'at': 100 * H, 'd': '1970-01-05', 't': str(k)} for k in range(30)] +
+                     [{'id': 'p%d' % k, 'w': 62, 'at': k * H, 'd': '1970-01-01', 't': 'p%d' % k, 'cat': 'portal'} for k in range(6)], 100 * H)
+    assert len(tp) == TICKER_N and [x for x in tp if x[0] == 'p'] == ['p5', 'p4', 'p3', 'p2'] and tp[2] == 'p5', tp
+    assert portal_w(47, 2e5) == 78 and portal_w(39, 6e5) == 62 and portal_w(None, None) == 42 and portal_w(44, 0) == 62
+    pt = portal('2026-12-01', {'cycle': 2027, 'players': [
+        {'name': 'A B', 'from': 'Troy', 'pos': 'LB', 'fv': 47, 'st': 'done', 'to': 'Utah', 'd': '2026-11-20', 'cd': '2026-12-06'},
+        {'name': 'C D', 'from': 'Rice', 'pos': 'WR', 'fv': None, 'xnil': 1e4, 'st': 'back', 'd': '2026-12-02', 'bd': '2026-12-05'},
+        {'name': 'E F', 'from': 'Navy', 'st': 'open', 'd': '2026-11-01'}]})
+    assert [(i['id'].split('|')[-1], i['w'], i['t'], i['s']) for i in pt] == [
+        ('to', 84, 'A B Troy → Utah', 'transfer · LB · FV 47'), ('in', 42, 'C D (Rice) enters the portal', 'portal · WR'),
+        ('back', 42, 'C D (Rice) withdraws from the portal', 'withdrew · WR')], pt
     st = {}
     a = fv_moves(st, '2026-01-01', 0)
     assert st['fv']['d'] == '2026-01-01' and all(abs(float(i['s'].split()[1].replace('−', '-').replace('+', ''))) >= 2 for i in a)
