@@ -526,7 +526,7 @@ def build():
         ws = [1 if m["winner"] == ("faction1" if f == "f1" else "faction2") else 0 for _, m, f, _ in ms]
         acc = []
         if ms:
-            acc.append({"v": "%d-%d" % (sum(ws), len(ws) - sum(ws)), "l": "league matches since S%d · %d seasons" % (ks[0], len(ks))})
+            acc.append({"v": "%d-%d" % (sum(ws), len(ws) - sum(ws)), "l": "league matches since S%d · %d season%s" % (ks[0], len(ks), "" if len(ks) == 1 else "s")})
             pw, pl = sum(s["pw"] for s in seas.values()), sum(s["pl"] for s in seas.values())
             if pw + pl:
                 acc.append({"v": "%d-%d" % (pw, pl), "l": "playoff series · %d playoff run%s" % ((lambda n_: (n_, "" if n_ == 1 else "s"))(sum(1 for s in seas.values() if s["pw"] + s["pl"])))})
@@ -616,9 +616,9 @@ def build():
             acc = []
             mt = (json.loads((ROOT / "data" / "esea_milestones.json").read_text()).get("totals") or {}) if (ROOT / "data" / "esea_milestones.json").exists() else {}
             if mt.get("w") is not None:
-                acc.append({"v": "%d-%d" % (mt["w"], mt["l"]), "l": "league matches · %d seasons" % (mt.get("seasons") or tot.get("seasons") or 0)})
+                acc.append({"v": "%d-%d" % (mt["w"], mt["l"]), "l": (lambda n_: "league matches · %d season%s" % (n_, "" if n_ == 1 else "s"))(mt.get("seasons") or tot.get("seasons") or 0)})
             if tot.get("serW") is not None:
-                acc.append({"v": "%d-%d" % (tot["serW"], tot["serL"]), "l": "playoff series · %d playoff runs" % (tot.get("po") or 0)})
+                acc.append({"v": "%d-%d" % (tot["serW"], tot["serL"]), "l": (lambda n_: "playoff series · %d playoff run%s" % (n_, "" if n_ == 1 else "s"))(tot.get("po") or 0)})
             if tot.get("up"):
                 acc.append({"v": str(tot["up"]), "l": "promotion" + ("s" if tot["up"] > 1 else "") + " to Main"})
             hon = []
