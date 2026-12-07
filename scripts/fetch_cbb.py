@@ -293,7 +293,8 @@ def report(r, f, L):
             # in season a newcomer's blend carries the returner model's age part while f is still his newcomer row
             a = f.get('age') if f.get('age') is not None else f.get('age_new')
             if a is None: continue
-            line = f"age: {a:.1f} entering the season"
+            # shown on draft night (June 25, 129 days before the Nov 1 age the model reads); same shift for everyone, so no model change
+            line = f"age: {a - 129 / 365.25:.1f} on draft night"
         elif k in ('ht', 'ht_g'):
             line = f"size: {r['p']['ht'] or '?'} for a {('guard' if f.get('guard') else 'big' if f.get('big') else 'wing') if not f['newcomer'] else r['p']['pos']}"
         elif k == 'yr':
