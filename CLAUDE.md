@@ -6,7 +6,7 @@
   same thread. A weekly sync and each monthly PROCESS batch check the two against each other. The repo is public:
   secrets, private client or business work, personal contact details and betting stakes stay in memory only.
 - Design ([docs/rules/design.md](docs/rules/design.md)): pixel art, purple / teal / lilac (iris #5b46c2 for bars and tags, no plum), one font (MS PGothic), no
-  emoji, team logos full colour, ARK stars platinum with the 5-star+ shimmer, table/player/team GFX 4:5 (other cards 16:9), no overlap, boxed
+  emoji, team logos full colour, ARK stars platinum with the 5-star+ shimmer, table/player/team GFX 4:5 (other cards 16:9; player and mock draft cards may run taller, Noah, Dec 7), no overlap, boxed
   column groups, every page works on a phone. A table GFX keeps every column at any row count (to 100): past one card it is a numbered
   set of 4:5 cards, never a narrower table (Noah, Nov 30; `__gfxRows` on paged boards).
 - Copy ([docs/rules/copy-voice.md](docs/rules/copy-voice.md)): minimal text, no blurbs; everything published in Noah's

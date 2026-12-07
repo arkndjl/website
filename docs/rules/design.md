@@ -18,7 +18,8 @@
 
 ## GFX cards
 
-- Table, player and team cards are 4:5 (2160 x 2700; Noah, Nov 28); brackets stay portrait. Log, scoreboard, sport sheet,
+- Table, player and team cards are 4:5 (2160 x 2700; Noah, Nov 28); brackets stay portrait. A player card or a mock draft card (trades under the
+  table) may run taller than 4:5 when its content needs the room (Noah, Dec 7). Log, scoreboard, sport sheet,
   news, article, agency and wide glossary cards are 16:9; glossary explainer cards are 4:5 (1920 x 2400) and 16:9, and every glossary entry has one with a chart.
 - Clean layout: no overlap, no wrap, no cut text; text as big as fits.
 - Every table GFX keeps name, position, class, team logo and FV; the sorted column and the weekly move column are
