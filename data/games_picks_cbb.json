@@ -1,10 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-06T23:34:30Z",
+ "asof": "2026-12-07T01:00:34Z",
  "recenter": {
-  "2026-12-06": 0.7,
-  "2026-12-07": 0.67
+  "2026-12-07": 0.68
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-06T23:26:01Z",
-  "ageH": 0.1,
+  "ageH": 1.6,
   "stale": false
  },
  "picks": [],
@@ -1938,34 +1937,18 @@
  "withdrawn": [],
  "board": [
   {
-   "id": "401918059",
-   "sport": "cbb",
-   "kick": "2026-12-07T01:00:00Z",
-   "home": "California",
-   "away": "Vanderbilt",
-   "mk": "spread",
-   "side": "away",
-   "line": -9.5,
-   "price": -107.0,
-   "edge": 2.8,
-   "x": 3.5,
-   "why": "edge under 3.5 (inj: with)",
-   "m": -12.3,
-   "tm": 151.8
-  },
-  {
    "id": "401918458",
    "sport": "cbb",
    "kick": "2026-12-08T01:00:00Z",
    "home": "Ole Miss",
    "away": "William & Mary",
-   "mk": "total",
-   "side": "under",
-   "line": 158.5,
-   "price": -131.0,
-   "edge": 4.0,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
+   "mk": "spread",
+   "side": "home",
+   "line": 22.5,
+   "price": -103.0,
+   "edge": 4.6,
+   "x": 5.0,
+   "why": "edge under 5 (tier: mixed)",
    "m": 27.1,
    "tm": 154.5
   },
@@ -1984,77 +1967,9 @@
    "why": "edge under 4 (game: conference)",
    "m": 5.4,
    "tm": 141.3
-  },
-  {
-   "id": "401925868",
-   "sport": "cbb",
-   "kick": "2026-12-07T00:00:00Z",
-   "home": "Missouri State",
-   "away": "Tulsa",
-   "mk": "spread",
-   "side": "away",
-   "line": -10.5,
-   "price": -121.0,
-   "edge": 1.0,
-   "x": 3.5,
-   "why": "edge under 3.5 (inj: with)",
-   "m": -11.5,
-   "tm": 141.4
-  },
-  {
-   "id": "401906855",
-   "sport": "cbb",
-   "kick": "2026-12-07T00:00:00Z",
-   "home": "Tennessee",
-   "away": "NC State",
-   "mk": "spread",
-   "side": "home",
-   "line": 5.5,
-   "price": -107.0,
-   "edge": 1.0,
-   "x": 4.0,
-   "why": "edge under 4 (tier: power)",
-   "m": 6.5,
-   "tm": 146.3
   }
  ],
  "games": {
-  "401906855": {
-   "mk": "spread",
-   "side": "home",
-   "line": 5.5,
-   "price": -107.0,
-   "edge": 1.0,
-   "ev": null,
-   "units": 0.0,
-   "home": "Tennessee",
-   "away": "NC State",
-   "state": "under"
-  },
-  "401918059": {
-   "mk": "spread",
-   "side": "away",
-   "line": -9.5,
-   "price": -107.0,
-   "edge": 2.8,
-   "ev": null,
-   "units": 0.0,
-   "home": "California",
-   "away": "Vanderbilt",
-   "state": "under"
-  },
-  "401925868": {
-   "mk": "spread",
-   "side": "away",
-   "line": -10.5,
-   "price": -121.0,
-   "edge": 1.0,
-   "ev": null,
-   "units": 0.0,
-   "home": "Missouri State",
-   "away": "Tulsa",
-   "state": "under"
-  },
   "401921882": {
    "mk": "spread",
    "side": "home",
@@ -2068,11 +1983,11 @@
    "state": "under"
   },
   "401918458": {
-   "mk": "total",
-   "side": "under",
-   "line": 158.5,
-   "price": -131.0,
-   "edge": 4.0,
+   "mk": "spread",
+   "side": "home",
+   "line": 22.5,
+   "price": -103.0,
+   "edge": 4.6,
    "ev": null,
    "units": 0.0,
    "home": "Ole Miss",
@@ -2132,16 +2047,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36218,
+  "snapshots": 36220,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 970,
-    "clvRet": 0.0239,
-    "clvT": 2.92,
-    "clv": 1.41,
+    "clvN": 971,
+    "clvRet": 0.0237,
+    "clvT": 2.9,
+    "clv": 1.4,
     "beat": 0.437,
-    "still": 0.212
+    "still": 0.211
    },
    {
     "when": "6-24h",
@@ -21425,7 +21340,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-06T23:34:30Z",
+ "checked": "2026-12-07T01:00:34Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
