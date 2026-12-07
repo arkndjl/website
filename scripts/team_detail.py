@@ -301,16 +301,21 @@ def cfb():
     score = {t['tid']: t['score'] for t in rank['teams']}
     season = int(rank['asof'][:4])
 
-    def one(tid):
-        url = f'https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/{tid}/schedule?season={season}'
+    def events_of(url):
         for _ in range(3):
             try:
                 req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
                 with urllib.request.urlopen(req, timeout=30) as r:
-                    return tid, json.load(r).get('events') or []
+                    return json.load(r).get('events') or []
             except Exception:
                 continue
-        return tid, None
+        return None
+
+    def one(tid):
+        # ESPN's team schedule is the regular season only: bowls and playoff games are seasontype 3
+        url = f'https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/{tid}/schedule?season={season}'
+        reg = events_of(url)
+        return tid, None if reg is None else reg + (events_of(url + '&seasontype=3') or [])
     games, names, got = {}, {}, set()
     with ThreadPoolExecutor(12) as ex:
         for tid, evs in ex.map(one, list(score)):
@@ -323,6 +328,8 @@ def cfb():
                 if 'home' not in cs or 'away' not in cs:
                     continue
                 h, a = cs['home']['id'], cs['away']['id']
+                if h.startswith('-') or a.startswith('-'):        # a playoff game whose opponent is still TBD
+                    continue
                 for x in (cs['home'], cs['away']):
                     if x['id'] not in score:
                         names[x['id']] = (x.get('team') or {}).get('shortDisplayName') or (x.get('team') or {}).get('displayName') or x['id']
