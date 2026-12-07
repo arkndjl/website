@@ -124,6 +124,7 @@ def first_fits(f, g):
     if a[0] == b[0] and _one_off(a, b, 4): return 1      # Jalen / Jaylen; Devin / Kevin are two names
     if len(s) >= 3 and l.startswith(s): return 1      # Tre / Trevon, but also Dan / Dante: only with the team
     if len(s) == 1 and l.startswith(s): return 1      # a lone initial (tennis feeds' "Sinner J."): only with the team
+    if len(s) == 2 and len(l) > 2 and s[0] == l[0] and s[1] not in 'aeiouy': return 1   # AJ / Anthony, DJ / Darius: initials of a first and middle name, only with the team
     if len(f0) == 1 and 2 <= len(a) <= 3 and a == ib: return 1    # initials of two first names (J. M. = Juan Manuel)
     if len(g0) == 1 and 2 <= len(b) <= 3 and b == ia: return 1
     return 0
@@ -297,6 +298,7 @@ def _test():
                ('Jaxon Smith-Njigba', 'Jaxon Njigba')]
     for a, b in same_ok: assert same(a, b), (a, b)
     assert key('Brian Blades ll') == key('Brian Blades II') and strength('Sylvester Smith-Reed', 'Sylvester Smith') == 1
+    assert strength('AJ Holmes', 'Anthony Holmes Jr.') == 1 and strength('AJ Holmes', 'Aaron Holmes') == 1 and strength('Al Holmes', 'Alex Holmes') == 1 and strength('Ja Holmes', 'Jaylen Holmes') == 0 and strength('AJ Holmes', 'Brian Holmes') == 0
     assert strength('Will Holmes', 'William Holmes') == 2 and strength('Devin Jackson', 'Devon Jackson') == 1 and strength('Devin Henderson', 'Kevin Henderson') == 0
     assert strength('Bryce Underwood', 'Bryce Underwod') == 1 and strength('Jalen Smith', 'Jaylen Smith') == 1
     assert strength('Mehmet Zeki Çelik', 'Zeki Çelik') == 1 and strength('Destiny Udogie', 'Iyenoma Destiny Udogie') == 1 and strength('Zeki Çelik', 'Zeki Mehmet Çelik') == 2
