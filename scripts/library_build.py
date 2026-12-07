@@ -420,7 +420,11 @@ def lead_metrics(sections):
     text = ' '.join(e.get('body') or [])
     names = '|'.join(SPORTS)
     out = {}
-    for m in re.finditer(rf'\b({names}): describe (.+?), predict (.+?)\.(?=\s+(?:{names}|The)\b|\s*$)', text):
+    # "NBA: describe rXPM (.999), predict pXPM (.657)." or the entry's prose form, "The NBA is described by rXPM (.999)
+    # and predicted by pXPM (.657)."
+    pats = [rf'\b({names}): describe (.+?), predict (.+?)\.(?=\s+(?:{names}|The)\b|\s*$)',
+            rf'\b({names}) is described by (.+?) and predicted by (.+?)\.(?=\s+(?:{names}|The)\b|\s*$)']
+    for m in (m for pat in pats for m in re.finditer(pat, text)):
         cut = lambda t: re.match(r'^(.*?)(?:\s*\(([^)]*)\))?(?:,.*)?$', t.strip())
         d, p = cut(m.group(2)), cut(m.group(3))
         num = lambda t: (re.search(r'-?\.\d+', t or '') or [None])[0]
