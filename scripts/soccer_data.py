@@ -170,8 +170,13 @@ def season_of(day, lg=''):
 
 
 def current_season(today=None):
+    """the European season on a day from the season calendar (data/seasons/soccer.json "season", from Jul 1); days
+    the calendar does not cover keep the Jul 1 rule"""
     d = today or dt.date.today()
-    return d.year + 1 if d.month >= 7 else d.year
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import season as SEAS
+    s = SEAS.covered('soccer', 'season', d)
+    return int(s) if s is not None else (d.year + 1 if d.month >= 7 else d.year)
 
 
 # ---------------------------------------------------------------- ESPN

@@ -1571,10 +1571,26 @@ def mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, po, o
         out[t].update(conf=groups[t], cpos=round(float(seed[:, i].mean()) + 1, 1),
                       po=round(float(res['po'][:, i].mean()), 4), r1=round(float(res['r1'][:, i].mean()), 4),
                       cf=round(float(res['cf'][:, i].mean()), 4), cup=round(float(cup[:, i].mean()), 4))
+    import bracket as BK_
+
+    def _pw(a, b, kk, seed):                          # the bracket's percent: this game or series through the sim's own game()
+        xa, xb = ix[a], ix[b]
+        X, Y = np.full(n, xa), np.full(n, xb)
+        if kk == 'po' and seed.get(a) == 8:
+            w = game(X, Y, False)
+        elif kk == 'po':
+            w = bo3(X, Y)
+        elif seed.get(a, 99) <= seed.get(b, 99):
+            w = game(X, Y, True)
+        else:
+            w = game(Y, X, True)
+        return float((w == xa).mean())
+    BK_.PW = _pw
     try:
         mls_bracket(L, teams, sdk, res, cup, n)
     except Exception as e:            # the bracket keeps its last file rather than stop the build
         print('mls bracket failed:', repr(e), flush=True)
+    BK_.PW = None
 
 
 def mls_bracket(L, teams, sdk, res, cup, n):
@@ -2012,10 +2028,21 @@ def uefa_odds(L, lg, S, rng, n=SIMS):
         np.add.at(reach['top8'], seat[:, k], 1)
     if not done:
         reach['r16'] += reach['top8']
+    import bracket as BK_
+
+    def _pw(a, b, kk, seed):                          # the bracket's percent: this tie (or the final) through the sim's own draws
+        xa, xb = ix[a], ix[b]
+        if kk == 'fin':
+            return float((final(L, np.full(n, xa), np.full(n, xb), rng, n, dl, lamn) == xa).mean())
+        hi, lo = (xa, xb) if seed.get(a, 99) <= seed.get(b, 99) else (xb, xa)
+        w = tie(L, np.full(n, hi), np.full(n, lo), rng, n, dl, ix, lam)
+        return float((w == xa).mean())
+    BK_.PW = _pw
     try:
         uefa_bracket(L, lg, teams, seat, reach, n, plan)
     except Exception as e:            # the bracket keeps its last file rather than stop the build
         print(f'{lg} bracket failed:', repr(e), flush=True)
+    BK_.PW = None
     out = {}
     for i, t in enumerate(teams):
         x = T0[t]

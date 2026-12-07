@@ -1428,6 +1428,33 @@ def add_photos(players):
         print('fantasy photos skipped', e)
 
 
+def season_over(last, on=None):
+    """No regular-season game of `last` is left. The season calendar (data/seasons/nfl.json) says whether that is
+    expected: after the calendar's regular-season end (postseason, offseason) the board keeps its last week and the
+    file is marked over; a new calendar season with no game played yet waits for its opener (no preseason build yet);
+    a calendar still in the regular season of `last` means the schedule file is behind, and the run fails."""
+    import season as SEAS
+    cal = SEAS.load().get('nfl') or {}
+    day = SEAS._day(on).isoformat()
+    ph, cur = SEAS.phase('nfl', on), SEAS.season('nfl', on)
+    start = next((a for a, x in cal.get('keys', {}).get('season', []) if x == last), '')
+    ended = any(e['k'] == 'reg_end' and start <= e['d'] <= day for e in cal.get('events', []))
+    if cur is not None and cur > last:
+        return print(f'nfl fantasy: {cur} has no game played yet ({ph}); the board keeps {last}')
+    if ph == 'regular' and not ended:
+        sys.exit(f'nfl fantasy: the calendar has the {last} regular season on, but games.csv lists no regular-season '
+                 'game left (schedule file behind?)')
+    try:
+        meta = json.load(open(OUT))
+    except (OSError, ValueError):
+        meta = None
+    if meta and meta.get('season') == last and not meta.get('over'):
+        meta['over'] = day     # the day the run found the regular season done; the page keeps the final week
+        with open(OUT, 'w') as fh:
+            json.dump(meta, fh, indent=1)
+    print(f'nfl fantasy: {last} regular season over ({ph}); the board keeps its last week')
+
+
 def build():
     import datetime
     F = json.load(open(FIT))
@@ -1437,7 +1464,7 @@ def build():
     last = max(int(g['season']) for g in done)
     left = [g for g in reg if int(g['season']) == last and g['home_score'] in ('', 'NA')]
     if not left:
-        return print('nfl fantasy: regular season over')
+        return season_over(last)
     week = min(int(g['week']) for g in left)
     games, box, dst, status, inj, info = load(last - 4, last, fresh=True)
     live_statuses(inj, status, last, week)

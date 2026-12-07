@@ -11,6 +11,7 @@ check in ops/odds-cron/worker.js (same issue titles, so the two can coexist).
     python3 scripts/data_health.py report            # print every feed's age and limit (no GitHub calls)
     python3 scripts/data_health.py rollover [--dry]  # season calendar steps past their date and not done (season_roll.py)
     python3 scripts/data_health.py injuries [report] [--dry]   # each sport's injury sources and snapshot (INJ)
+    python3 scripts/data_health.py sanity [--dry]    # files a bot run held back and broken live files (scripts/sanity.py)
     python3 scripts/data_health.py test              # self-check, no GitHub calls
 
 Alerts are GitHub issues (label data-alert), which notify the repo owner by mail and on the GitHub app:
@@ -25,6 +26,9 @@ Alerts are GitHub issues (label data-alert), which notify the repo owner by mail
   "stale injuries: <sport>"  in season, RotoWire's injury news for the sport, the model's injury snapshot or one of
                           its sources has gone quiet (INJ). Dispatches odds-snap (news) or the sport's workflow.
   "deploy stuck"          main has a commit older than 90 minutes that the live site still doesn't serve.
+  "implausible data: <sport>"  a green run wrote nonsense (all records 0-0-0, every FV 20, half the rows gone) and
+                          scripts/sanity.py held the file back, or a live file breaks a data/sanity.json rule in season.
+                          Label needs-fix; dispatches the sport's workflow (fallback inputs first) on open and daily.
   "season rollover: <id>" a season calendar step (data/seasons/<sport>.json) is two days past its date and not
                           done: the season-roll runner failed, or the step needs a hand job (new source ids, a
                           freeze). Opened by the runner itself too; closes once the step is in data/season_state.json.
@@ -365,6 +369,56 @@ def cmd_stale():
         if k in check_feeds() and not check_feeds()[k]['stale']:
             close_issue(i, 'Fresh again (scripts/data_health.py).')
     print(f'{bad} sport(s) with stale feeds')
+
+
+# ---------------------------------------------------------------- sanity (Dec 7 2026)
+# A green run that writes nonsense: the NHL stats API refused every game query from Dec 2 to Dec 7 and nhl.yml kept
+# committing 0-0-0 records. scripts/sanity.py holds a broken file back in the run and leaves a note; here the notes
+# and the live-file rules (data/sanity.json expect) open "implausible data: <sport>" with label needs-fix, so the
+# daily fix task takes it, and dispatch the sport's workflow once (its cached-source fallback when it has one, since
+# a refused source is the usual cause), again at most once a day while it stays open. Closes when nothing is left.
+SMARK = '<!-- last-sanity-dispatch: '
+
+
+def sanity_body(sp, probs, last):
+    return (f'The {FRESH["sports"].get(sp, {}).get("label", sp)} data looks broken (scripts/sanity.py):\n\n'
+            + ''.join(f'- `{f}`: {m}\n' for f, m in probs)
+            + '\nA held-back file keeps its live copy until a run writes a plausible one. Find the cause in the run that '
+              'wrote it (a refused or empty source, a fit that went NaN), fix it, and dispatch the workflow; a real change '
+              'the check misreads goes in `skip` of data/sanity.json. Closes itself once every file passes.\n'
+            + f'\n{SMARK}{last} -->')
+
+
+def cmd_sanity():
+    sys.path.insert(0, HERE)
+    import sanity as SA
+    probs = {}
+    for sp, f, m in SA.scan():
+        probs.setdefault(sp, []).append((f, m))
+    issues = open_issues()
+    for sp, ps in probs.items():
+        title = f'implausible data: {sp}'
+        cfg = FRESH['sports'].get(sp, {})
+        wf, fb = cfg.get('workflow'), cfg.get('fallback')
+        i = find(issues, title)
+        print(f'{sp}: ' + '; '.join(f'{f}: {m}' for f, m in ps))
+        if not i:
+            d = dispatch(wf, fb) if wf else 'no workflow'
+            r = open_issue(title, sanity_body(sp, ps, NOW.strftime('%Y-%m-%dT%H:%M:%SZ')))
+            if r and r.get('number'):
+                label_fix(r['number'])
+            print(f'  issue opened, {d}')
+        else:
+            body = i.get('body') or ''
+            last = body.split(SMARK, 1)[1].split(' -->')[0] if SMARK in body else i['created_at']
+            if wf and hours_since(last) >= 24 and not (latest_run(wf) or {}).get('status') in ('queued', 'in_progress'):
+                print(f'  still broken after {round(hours_since(last))} h: {dispatch(wf, fb)}')
+                last = NOW.strftime('%Y-%m-%dT%H:%M:%SZ')
+            gh(f'/issues/{i["number"]}', 'PATCH', {'body': sanity_body(sp, ps, last)})
+    for i in issues:
+        if i['title'].startswith('implausible data: ') and i['title'][18:] not in probs:
+            close_issue(i, 'Every file passes the sanity check again.')
+    print(f'{sum(len(v) for v in probs.values())} implausible file(s)')
 
 
 # ---------------------------------------------------------------- injuries
@@ -737,6 +791,8 @@ if __name__ == '__main__':
         cmd_deploy()
     elif c == 'rollover':
         cmd_rollover()
+    elif c == 'sanity':
+        cmd_sanity()
     elif c == 'injuries':
         cmd_injury_report() if 'report' in a[1:] else cmd_injuries()
     else:

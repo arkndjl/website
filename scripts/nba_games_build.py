@@ -639,10 +639,18 @@ def season_views(m, F, cur, rec, proj, S, slate, tstat=None):
         for t, (a1, a2) in do.items(): dcnt[t][a1 - 1] += 1; dcnt[t][a2 - 1] += 1
         if _s % DRAFT_EVERY == 0:
             orders.append([t for t, _ in sorted(do.items(), key=lambda x: x[1][0])] + [t for t, _ in sorted(do.items(), key=lambda x: x[1][1])])
+    def _pw(x, y, k, _s):                                # the bracket's percent: the sim's own game or series, played out 3,000 times
+        n, wn = 3000, 0
+        for _ in range(n):
+            sh = {x: rng.gauss(0, rsd), y: rng.gauss(0, rsd)}
+            wn += (one(x, y, sh) if k == 'top10' else series(x, y, sh)) == x
+        return wn / n
+    BK.PW = _pw
     try:
         nba_bracket(BK, tal, SIMS)
     except Exception as e:                           # the bracket keeps its last file rather than stop the build
         print('nba bracket failed:', repr(e), flush=True)
+    BK.PW = None
     power = []
     for t in teams:
         power.append({'t': t, 'cname': 'East' if t in EAST else 'West', 'rating': round(R[t], 1), 'elo': round(m.elo[t]),

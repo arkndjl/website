@@ -2,7 +2,7 @@
        cfb_model.mjs via fetch_cfb.mjs, nfl_games.py, nba_games_build.py, nhl_games.py, cbb_games_live.py, soccer_games.py).
        {{< bracket k="cfb" tab="bracket" title="..." icon="football" >}}
        Projected seeds: the seeding with the most expected exact seeds (Hungarian on P(seed)); each game goes to the side
-       more likely to reach the next round. Percent beside a team = P(reach that round). Method on Process. */ -}}
+       more likely to win it. Percent beside a team = P(win that game given the matchup shown); the hover has P(reach it). Method on Process. */ -}}
 {{- $k := .Get "k" -}}
 {{- $tab := .Get "tab" -}}
 {{- $icon := .Get "icon" | default "football" -}}
@@ -34,7 +34,7 @@
               <b class="bk-s">{{ $s.seed }}</b>
               {{- with $t.logo }}<img class="cfb__logo" src="{{ . }}" alt="" width="18" height="18" loading="lazy" onerror="this.style.display='none'">{{ end }}
               <span class="bk-n">{{ $t.a | default $t.n }}</span>
-              <span class="bk-p">{{ if isset $s "sc" }}{{ $s.sc }}{{ else if isset $s "g" }}{{ $s.g }}{{ else }}{{ if ge $s.p 0.995 }}&gt;99{{ else if lt $s.p 0.005 }}&lt;1{{ else }}{{ partial "num.html" (slice "%.0f" (mul $s.p 100)) }}{{ end }}%{{ end }}</span>
+              <span class="bk-p"{{ with $s.r }} title="chance to reach this round: {{ partial "num.html" (slice "%.0f" (mul . 100)) }}%"{{ end }}>{{ if isset $s "sc" }}{{ $s.sc }}{{ else if isset $s "g" }}{{ $s.g }}{{ else }}{{ if ge $s.p 0.995 }}&gt;99{{ else if lt $s.p 0.005 }}&lt;1{{ else }}{{ partial "num.html" (slice "%.0f" (mul $s.p 100)) }}{{ end }}%{{ end }}</span>
             </div>
             {{- else }}<div class="bk-t bk-t--bye"><span class="bk-n">bye</span></div>{{ end }}{{ end }}
           </div>
@@ -58,7 +58,7 @@
     </div>
   {{- end }}
   </div>
-  <div class="win__status" title="projected seeds: the seeding with the most expected exact seeds across the sims · each game to the side more likely to reach the next round · % = chance to reach that round · a played game shows its score"><span>{{ if $D.regDone }}regular season final · {{ end }}{{ lang.FormatNumber 0 $D.sims }} simulated {{ if $D.regDone }}postseasons{{ else }}seasons{{ end }}</span><span class="cfb__asof">updated {{ $asof }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status" title="projected seeds: the seeding with the most expected exact seeds across the sims · each game to the side more likely to win it · % = chance to win that game against the opponent shown (hover: chance to reach it) · a played game shows its score"><span>{{ if $D.regDone }}regular season final · {{ end }}{{ lang.FormatNumber 0 $D.sims }} simulated {{ if $D.regDone }}postseasons{{ else }}seasons{{ end }}</span><span class="cfb__asof">updated {{ $asof }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 
 {{- /* seed odds: every team with a 0.5%+ chance in */ -}}

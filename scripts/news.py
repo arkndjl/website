@@ -644,7 +644,7 @@ def build(state, plays='fetch'):
     since = (dt.datetime.now(ET) - dt.timedelta(days=KEEP_DAYS)).strftime('%Y-%m-%d')
     V = Values()
     new, live = [], {}
-    for fn in (lambda: transactions(V, since, live), lambda: portal(since), lambda: recruits(since), lambda: injuries(V, since), lambda: fv_moves(state, today, now),
+    for fn in (lambda: transactions(V, since, live), lambda: portal(since), lambda: declarations(since), lambda: recruits(since), lambda: injuries(V, since), lambda: fv_moves(state, today, now),
                lambda: games(state, since), lambda: nt_and_laursen(state, since, now), lambda: stclaire(state, today, now, plays)):
         try: new += fn()
         except Exception as ex:   # one broken source never empties the feed
@@ -748,6 +748,23 @@ def portal(since, d=None):
     return out
 
 
+def declarations(since, d=None):
+    """the draft tracker's ledger (data/cfb_declare_track.json): one item a player at his newest report, a declaration or a return to school;
+    FV 45+ 78, FV 40+ 62, else 42, a return 6 lower (it is the quieter news)"""
+    d = d if d is not None else load('data/cfb_declare_track.json') or {}
+    out = []
+    for p in d.get('players') or []:
+        if not p.get('d') or p['d'] < since: continue
+        w = portal_w(p.get('fv'), None) - (6 if p['st'] == 'R' else 0)
+        tail = ''.join(' · %s' % x for x in [p.get('pos'), 'FV %s' % num(p['fv']) if p.get('fv') is not None else None] if x)
+        fr = ' (%s)' % p['team'] if p.get('team') else ''
+        t = '%s%s declares for the NFL draft' % (p['name'], fr) if p['st'] == 'D' else '%s%s returns to school' % (p['name'], fr)
+        out.append(item('dc|cfb|%s|%s|%s' % (d.get('draft'), slug(p['name'] + ' ' + (p.get('team') or '')), p['st']), p['d'], 'arkboard', 'move', TAG['cfb'], ' '.join(t.split()), w,
+                        ('declared' if p['st'] == 'D' else 'returning') + tail, PAGE['cfb'] + '#draft-board', logo=p.get('logo') or school_logo(p.get('team')), sp='cfb'))
+        if p.get('team'): out[-1]['team'] = p['team']
+    return out
+
+
 def _test():
     assert OUT_RE.search('Ruled out for Sunday') and OUT_RE.search('Lands on IR') and not OUT_RE.search('Questionable for Monday')
     assert BACK_RE.search('Activated from IR')
@@ -770,6 +787,10 @@ def _test():
     assert [(i['id'].split('|')[-1], i['w'], i['t'], i['s']) for i in pt] == [
         ('to', 84, 'A B Troy → Utah', 'transfer · LB · FV 47'), ('in', 42, 'C D (Rice) enters the portal', 'portal · WR'),
         ('back', 42, 'C D (Rice) withdraws from the portal', 'withdrew · WR')], pt
+    dc = declarations('2026-12-01', {'draft': 2027, 'players': [{'name': 'A B', 'team': 'Troy', 'pos': 'LB', 'fv': 47, 'st': 'D', 'd': '2026-12-06'},
+                                                                  {'name': 'C D', 'team': 'Rice', 'pos': 'WR', 'fv': 41, 'st': 'R', 'd': '2026-12-05'},
+                                                                  {'name': 'E F', 'team': 'Navy', 'st': 'D', 'd': '2026-11-01'}]})
+    assert [(i['w'], i['t']) for i in dc] == [(78, 'A B (Troy) declares for the NFL draft'), (56, 'C D (Rice) returns to school')], dc
     st = {}
     a = fv_moves(st, '2026-01-01', 0)
     assert st['fv']['d'] == '2026-01-01' and all(abs(float(i['s'].split()[1].replace('−', '-').replace('+', ''))) >= 2 for i in a)

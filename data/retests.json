@@ -3223,6 +3223,34 @@
    "run_hint": "scripts/research/cfb_starter_dec07/prereg.md"
   },
   {
+   "key": "dect_actual_choices",
+   "t": "DECT verdicts and Ret% against the choices CFB players actually made",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "drafts",
+   "kind": "retest",
+   "how": "hand",
+   "was": "tracker started Dec 7 2026 (scripts/cfb_declare_track.py); reports so far are the early ones, mostly players who are leaving, so the score waits for the whole class",
+   "due": "2027-01-20",
+   "trigger": "after the NFL's Jan 15 early entry deadline, the early entry list read against the ledger (scripts/data/cfb_declare_ledger.json)",
+   "gate": "point in time at each first report; Ret% log loss against the flat rate on all draft-eligible players, DECT right-call rate on non-Even verdicts, t <= -2; the selection check in scripts/dect.py reads the same rows"
+  },
+  {
+   "key": "cbb_declare_tracker",
+   "t": "CBB version of the declaration and return tracker (declares, withdraws before the NCAA date)",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "drafts",
+   "kind": "retest",
+   "how": "hand",
+   "was": "cross-sport rule: built for CFB Dec 7 2026, the CBB decision window is Mar 15 to May 28 (return_news.py)",
+   "due": "2027-03-15",
+   "trigger": "copy scripts/cfb_declare_track.py to cbb (cbb-all.json, the NBA draft, withdrawals as returning, the DECT verdict in cbb_tabs.py)",
+   "gate": "ships as a tracker with no gate; the score is read after the May withdrawal date like the CFB one"
+  },
+  {
    "key": "cbb_pxpm_age",
    "t": "CBB returner FV: pXPM over the age curve (pXPM - 1.5 a year past 20.5)",
    "sp": [
@@ -3236,7 +3264,7 @@
    "trigger": "rerun scripts/research/cbb_pxpm_age_dec07/forward.py once the 2021 boards' careers reach the six-season horizon, or when cbb_fit.py is refit with new training boards (cbb_pre_group_drift)",
    "gate": "prereg.md in scripts/research/cbb_pxpm_age_dec07: driver bar, then forward RMSE lower, each board's top 50 realized no lower, and returners 23+ residual no further from 0",
    "run_hint": "CBB_PXPM_AGE=1 python3 scripts/research/cbb_pxpm_age_dec07/forward.py",
-   "pr": null
+   "pr": 1674
   }
  ]
 }

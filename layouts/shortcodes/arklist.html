@@ -34,7 +34,9 @@
 {{- /* college basketball recruits: one compact copy per page, shared by every table on it */ -}}
 {{- if and (index $lists "college-basketball") (not ($.Page.Store.Get "arklcbbrec")) }}{{ $.Page.Store.Set "arklcbbrec" true }}{{ with site.Data.cbb_recruits }}{{ $cr := slice }}{{ range .classes }}{{ $y := .year }}{{ range .list }}{{ $cr = $cr | append (dict "n" .name "t" (.team | default "") "l" (.logo | default "") "p" .pos "y" $y "r" .rk "f" .fv "i" (.img | default "")) }}{{ end }}{{ end }}
 <script type="application/json" data-arkl-cbbrec>{{ jsonify $cr | safeJS }}</script>{{ end }}{{ end }}
-<table class="cfb__table arkl" data-arkl{{ if $all }} data-arkl-all{{ end }} data-arkl-only="{{ $only }}" data-arkl-coaches="{{ jsonify $coaches }}" data-arkl-lists="{{ jsonify $lists }}"{{ with $inline }} data-arkl-inline="{{ jsonify . }}"{{ end }}
+{{- /* my videos: each long-form upload on the ARKNDJL channel, matched in the browser to a list name its title contains */ -}}
+{{- $vids := slice }}{{ range $id, $x := site.Data.arkndjl_socials.yt }}{{ if and $x.title (not $x.short) }}{{ $vids = $vids | append (dict "i" $id "t" $x.title) }}{{ end }}{{ end -}}
+<table class="cfb__table arkl" data-arkl data-arkl-vids="{{ jsonify $vids }}"{{ if $all }} data-arkl-all{{ end }} data-arkl-only="{{ $only }}" data-arkl-coaches="{{ jsonify $coaches }}" data-arkl-lists="{{ jsonify $lists }}"{{ with $inline }} data-arkl-inline="{{ jsonify . }}"{{ end }}
        data-arkl-from='{{ jsonify (dict "cfb" ("data/cfb-all.json" | relURL) "rec" ("data/cfb-recruits.json" | relURL) "cbb" ("data/cbb-all.json" | relURL) "intl" ("data/cbb-intl.json" | relURL) "nfl" ("data/nfl-war.json" | relURL) "nba" (printf "data/nba-xpm/%v.json" (site.Data.nba_xpm.current | default 2026) | relURL) "nhl" (printf "data/nhl-war/%v.json" (site.Data.nhl_war.current | default 2027) | relURL) "soc" (printf "data/soccer-war/%v.json" (site.Data.soccer_war.current | default 2027) | relURL)) }}'>
   {{- $tip := dict "Sport" "the board the player is on" "Pos" "position on his board" "Class" "recruiting class (high school graduation year)" "Rank" "national recruit rank: ESPN for football, On3 industry for basketball" "Stage" "where he is now: college, recruit, international, pro league or prospect pool" "Grade" "each board's own metric, not one scale: FV (20-80) for college players, internationals and hockey, soccer and CS2 prospects; xFV (projected FV) for recruits; staff score for coaches; WAR this season (NFL, NHL); XPM last season (NBA); GAR this season (soccer); RWA (other CS2 players)" }}
   <thead><tr>{{ range split $cols "," }}<th{{ with index $tip . }} title="{{ . }}"{{ end }}>{{ . }}</th>{{ end }}</tr></thead>
@@ -53,6 +55,14 @@
   function hkPh(ph) { return !ph ? '' : ph.charAt(0) === 'e' ? ESPN('nhl', ph.slice(1)) : 'https://assets.leaguestat.com/' + ph.replace('/', '/240x240/') + '.jpg'; }
   function cfbPh(r) { if (r.photo !== 1) return r.photo || ''; var m = /\/id\/(\d+)/.exec(r.espnl || ''); return m ? 'https://a.espncdn.com/i/headshots/college-football/players/full/' + m[1] + '.png' : ''; }
   function face(u) { return '<span class="pxframe pxframe--row"><img src="' + esc(u || '/img/face.svg') + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'/img/face.svg\'"></span>'; }
+  // a link to my video on a player, when a title on my channel has his name
+  var VIDS = null;
+  function vid(name) {
+    if (!VIDS) { var el = document.querySelector('[data-arkl-vids]'); VIDS = (el ? JSON.parse(el.getAttribute('data-arkl-vids') || '[]') : []).map(function (v) { return { i: v.i, k: ' ' + window.arkName.key(v.t) + ' ', t: v.t }; }); }
+    var k = window.arkName.key(name); if (!k) return '';
+    var v = VIDS.filter(function (x) { return x.k.indexOf(' ' + k + ' ') >= 0; })[0];
+    return v ? ' <a class="arkl__vid" href="https://www.youtube.com/watch?v=' + v.i + '" target="_blank" rel="noopener" title="' + esc(v.t) + '">video</a>' : '';
+  }
   function fvTxt(x) { return x == null ? '—' : 'FV ' + Math.round(x); }
   function get(u) { return window.__arkJson(u).catch(function () { return null; }); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -123,7 +133,7 @@
       if (!out.length) { body.innerHTML = '<tr><td colspan="' + t.tHead.rows[0].cells.length + '" class="cfb__dim">no ' + (only === 'prospects' ? 'prospects' : recs ? 'recruits' : 'one') + ' on this ARKLIST yet</td></tr>'; return false; }
       body.innerHTML = out.map(function (o) {
         var p = o.p, team = p.team ? '<span class="cfb__team">' + (p.logo ? '<img class="cfb__logo" src="' + esc(p.logo) + '" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">' : '') + '<span>' + esc(p.team) + '</span></span>' : '<span class="cfb__dim">—</span>';
-        return '<tr' + (p.miss ? ' class="cfb__dim"' : '') + '><td class="arkl__name">' + face(p.ph) + esc(p.name) + '<span class="cfb__star" title="ARKLIST">★</span></td>' +
+        return '<tr' + (p.miss ? ' class="cfb__dim"' : '') + '><td class="arkl__name">' + face(p.ph) + esc(p.name) + '<span class="cfb__star" title="ARKLIST">★</span>' + vid(p.name) + '</td>' +
           (all ? '<td data-o="' + sports.indexOf(o.s) + '">' + SPORT[o.s] + '</td>' : '') +
           '<td>' + esc(p.pos || '—') + '</td><td data-v="' + esc(p.team) + '">' + team + '</td>' + (recs ? '<td data-v="' + esc(p.cls) + '">' + esc(p.cls) + '</td><td class="cfb__num" data-v="' + (p.rk == null ? '' : p.rk) + '">' + (p.rk == null ? '—' : 'No. ' + p.rk) + '</td>' : '<td>' + esc(p.stage) + '</td>') +
           '<td class="cfb__num" data-v="' + (p.v == null ? '' : p.v) + '">' + esc(p.grade) + '</td></tr>';

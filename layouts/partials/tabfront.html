@@ -1,0 +1,5 @@
+{{- /* list with the tabs named in front moved to its start, in front's order; the rest keep their order */ -}}
+{{- $out := slice -}}{{- $list := .list -}}{{- $front := .front | default slice -}}
+{{- range $f := $front }}{{ range $list }}{{ if eq (trim . " ") $f }}{{ $out = $out | append . }}{{ end }}{{ end }}{{ end -}}
+{{- range $list }}{{ if not (in $front (trim . " ")) }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- return $out -}}

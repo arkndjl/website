@@ -1,0 +1,5 @@
+{{- /* a sport's phase on a day: the last keys.phase entry dated on or before it (data/seasons) */ -}}
+{{- $p := "regular" -}}
+{{- $today := .today -}}
+{{- with index site.Data.seasons .sport }}{{ range .keys.phase }}{{ if le (index . 0) $today }}{{ $p = index . 1 }}{{ end }}{{ end }}{{ end -}}
+{{- return $p -}}

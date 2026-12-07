@@ -83,6 +83,16 @@ def value(sport, key, on=None, default=None):
     return v
 
 
+def covered(sport, key, on=None, span=365):
+    """the key's value on a day the calendar covers (from its first entry to `span` days past its last), else None:
+    for scripts that keep their old month rule for past dates and for a calendar nobody has extended"""
+    d = _day(on)
+    es = entries(sport, key)
+    if not es or d < dt.date.fromisoformat(es[0][0]) or d >= dt.date.fromisoformat(es[-1][0]) + dt.timedelta(days=span):
+        return None
+    return value(sport, key, d)
+
+
 def changes(sport, key):
     """[(date, old, new)] for every change of the key"""
     out, prev = [], None
@@ -215,6 +225,8 @@ def _test():
     assert value('cfb', 'draft', '2027-05-03') == 2028
     assert value('cfb', 'class', '2026-11-28') == 2027 and value('cfb', 'class', '2027-01-02') == 2028
     assert post_wd('hockey', '2026-11-28') == 5 and post_wd('soccerp', '2026-11-28') == 0
+    assert covered('nhl', 'season', '2019-11-03') is None and covered('nhl', 'season', '2026-12-07') == 2027
+    assert covered('cbb', 'games', '2026-10-31') is None and covered('cbb', 'games', '2026-11-01') == 2027
     # every sport has a phase today, and the rows sort
     st = state('2026-11-28')
     assert all(v['phase'] in PHASES for v in st.values()), st

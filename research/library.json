@@ -1607,7 +1607,7 @@
       "Football strength is Elo from the plan's college WAR, fit on this season's Elo across FBS (R2 = 0.63, n = 138). Basketball strength is the ARK rating of the plan's rotation.",
       "xW is wins over a conference schedule at every team's projected strength: 12 games in football, 31 in basketball. Wins over replacement are xW less a 10th-percentile team on the same schedule, and NIL $ a win is next season's spend over those wins.",
       "DECT as an input failed everywhere it was tested. In Ret% the staying edge made held-out log loss worse in both sports (CFB t = 2.96, CBB t = 0.72 against it). CBB Transfer%: DECT t = 1.47 on 2025-26 (needs 2), school pay per market dollar t = 1.61, market over school pay t = 0.17. CBB landing, money per market dollar at the destination t = 1.15. CFB Transfer% has one fall board to test on and is retested after the 2026-27 cycle. DECT shows on the builder for reading only.",
-      "Targets are uncommitted recruits a school is in on. His chance to sign there is the ARK lean model's for that school when the model has him (its top three schools), else On3's RPM share, else his visits: the rate at which committed recruits signed with a school they took an official visit to was .43 with 2, .31 with 3, .24 with 4 official visits and .18 with five or more. Those rates include visits after the commitment, so they run high. A school under 5% is left off. Next class targets add their chance times what they add to the plan (football: On% times the room AV of his Y1 FV, in Elo; basketball: the team rating of his projected XPM in the rotation), shown as plan + targets.",
+      "Targets are uncommitted recruits a school is in on. His chance to sign there is the ARK lean model's for that school when the model has him (its top three schools), else On3's RPM share, else his visits: the rate at which committed recruits signed with a school they took an official visit to was .42 with 2, .31 with 3, .24 with 4 official visits and .18 with five or more. Those rates include visits after the commitment, so they run high. A school under 5% is left off. Next class targets add their chance times what they add to the plan (football: On% times the room AV of his Y1 FV, in Elo; basketball: the team rating of his projected XPM in the rotation), shown as plan + targets.",
       "The next three seasons come from the roster chain: each player is on the roster a season later at his chance to be back (Ret%, Transfer% and the draft next season, then the stay rate at his class), the committed class joins as freshmen, and the sum of their value above replacement is scaled with the team's strength now. Fit on NIL-era seasons, one season held out at a time, it beat strength now alone at every horizon. Basketball R2 went from .659 to .683 one season out (t = 5.88), .579 to .613 two out and .532 to .587 three out. Football R2 went from .544 to .614, .389 to .535 and .336 to .492 (t = 3.7 three out). Football value in the history is the 247 composite, because there is no season FV before 2025.",
       "Basketball development is a curve on class, age, level and minutes: a freshman gains +0.33 pXPM on a senior, each year older than his class costs -0.13, each point of pXPM now -0.05 and a full-time role +0.69. Walking forward it beat the class means one season on (t = 6.04) and two on (t = 4.75), so the roster shows pXPM by season on it. Inside the team chain it did not help next season, so the team projection keeps the class means. Football development waits for two season-end FV boards.",
       "The depth chart is ordered by the chance that a player starts for the team that season, which is his chance to be on the roster times his chance to win the job if he is. Football starters are the top players at each spot on PFN's rankings by snaps, attempts or targets (starting seasons 2022 to 2025, 35,164 players), and basketball starters are the top five in minutes (20,081 players). The base is the value we had at the time, 247 composite and last season's PFN score in football and pXPM in basketball, and each input was added to it and tested a season at a time. In football, class (t = 18.22), being the starter last season (t = 5.23) and transferring in (t = 4.48) passed, and a transfer starts more often than a returner of the same value (+0.41 in log odds, against +1.01 for the incumbent). Last season's snap share and his rank in the room passed alone but added nothing once incumbency was in (t = -0.46 and -0.22).",
@@ -1627,7 +1627,7 @@
       "The contender line is the league's top seed group: the CFP field in football, the top four seed lines in college basketball, and the top four seeds in each conference in the NBA, NFL and NHL (CFB 12 of 138, CBB 16 of 362, NFL 8 of 32, NBA 8 of 30, NHL 8 of 32). The floor is the bottom third of the league.",
       "CONTENDER is inside the line the first two seasons. LAST CALL is inside it the first season only. ASCENDING is outside it the first season and inside it in season two or three, or up a sixth of the league or more into the top half by season three. REBUILD is in the bottom third all three seasons, and HOLDING is everything else.",
       "It reads projections that passed their own held-out tests (the roster chain, value under contract), so it has no test of its own.",
-      "Now: CFB 9 contender, 3 last call, 6 ascending, 75 holding, 45 rebuild; CBB 15 contender, 1 last call, 3 ascending, 226 holding, 117 rebuild; NFL 7 contender, 1 last call, 2 ascending, 15 holding, 7 rebuild; NBA 7 contender, 1 last call, 3 ascending, 10 holding, 9 rebuild; NHL 5 contender, 3 last call, 7 ascending, 10 holding, 7 rebuild."
+      "Now: CFB 9 contender, 3 last call, 7 ascending, 73 holding, 46 rebuild; CBB 15 contender, 1 last call, 3 ascending, 226 holding, 117 rebuild; NFL 7 contender, 1 last call, 2 ascending, 15 holding, 7 rebuild; NBA 7 contender, 1 last call, 3 ascending, 10 holding, 9 rebuild; NHL 5 contender, 3 last call, 7 ascending, 10 holding, 7 rebuild."
      ],
      "where": "team builder GFX cards: CFB, CBB, NFL, NBA, NHL",
      "sports": [
@@ -3681,7 +3681,7 @@
   },
   {
    "board": "CFB / NFL prospects",
-   "note": "The outcome is the NFL career, from the 2012-18 drafts. Per class is the players in the band in a draft class, and pct is the share of the live FBS+FCS board (5,483 graded) at that FV or higher. Stretch: the headline is the mean up to 67.8, then a straight line to 80 at 74.9 (an 80 about once every 5 seasons).",
+   "note": "The outcome is the NFL career, from the 2012-18 drafts. Per class is the players in the band in a draft class, and pct is the share of the live FBS+FCS board (5,481 graded) at that FV or higher. Stretch: the headline is the mean up to 67.8, then a straight line to 80 at 74.9 (an 80 about once every 5 seasons).",
    "cols": [
     "FV",
     "meaning",
@@ -3714,7 +3714,7 @@
      "70",
      "2-time All-Pro",
      "~3",
-     "2 of 5,483 (0.04%)",
+     "2 of 5,481 (0.04%)",
      "0.67 / 0.23",
      "top 5 pick",
      "-"
@@ -3723,7 +3723,7 @@
      "65",
      "All-Pro or 3+ Pro Bowls",
      "~7",
-     "4 of 5,483 (0.07%)",
+     "4 of 5,481 (0.07%)",
      "0.49 / 0.17",
      "top 10 pick",
      "65+: 71.2 -> 74.9 (n 19, 50+ 100%)"
@@ -3732,7 +3732,7 @@
      "60",
      "Pro Bowler",
      "~16",
-     "12 of 5,483 (0.22%)",
+     "12 of 5,481 (0.22%)",
      "0.40 / 0.13",
      "1st round",
      "60-64: 62.8 -> 60.6 (n 10, 50+ 70%)"
@@ -3741,7 +3741,7 @@
      "55",
      "6+ seasons as a starter",
      "~25",
-     "21 of 5,483 (0.38%)",
+     "21 of 5,481 (0.38%)",
      "0.31 / 0.10",
      "late 1st / 2nd round",
      "55-59: 57.3 -> 59.5 (n 17, 50+ 65%)"
@@ -3750,7 +3750,7 @@
      "50",
      "4+ seasons as a starter",
      "~32",
-     "73 of 5,483 (1.3%)",
+     "72 of 5,481 (1.3%)",
      "0.19 / 0.07",
      "rounds 2-3",
      "50-54: 51.8 -> 48.5 (n 64, 50+ 38%)"
@@ -3759,7 +3759,7 @@
      "45",
      "2+ seasons as a starter",
      "~43",
-     "203 of 5,483 (3.7%)",
+     "202 of 5,481 (3.7%)",
      "0.09 / 0.05",
      "rounds 3-4",
      "45-49: 47.2 -> 46.1 (n 167, 50+ 37%)"
@@ -3768,7 +3768,7 @@
      "40",
      "rotation, 48+ games",
      "~64",
-     "276 of 5,483 (5.0%)",
+     "275 of 5,481 (5.0%)",
      "0 / 0.02",
      "rounds 4-6",
      "40-44: 42.4 -> 42.3 (n 80, 50+ 32%)"
@@ -3777,7 +3777,7 @@
      "35",
      "backup, 16+ games",
      "~98",
-     "364 of 5,483 (6.6%)",
+     "364 of 5,481 (6.6%)",
      "0 / 0.01",
      "late round",
      "35-39: 37.3 -> 36.2 (n 107, 50+ 21%)"
@@ -3786,7 +3786,7 @@
      "30",
      "drafted / camp roster",
      "~150",
-     "533 of 5,483 (9.7%)",
+     "532 of 5,481 (9.7%)",
      "0 / 0",
      "late round / UDFA",
      "30-34: 32.3 -> 32.6 (n 165, 50+ 17%)"

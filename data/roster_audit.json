@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-07T21:49Z",
+ "asof": "2026-12-07T22:15Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -353,16 +353,16 @@
   "nba": {
    "by_file": {
     "static/data/depth/nba.json": {
-     "flags": 1,
+     "flags": 0,
      "rows": 597
     },
     "static/data/nba-proj.json": {
-     "flags": 6,
-     "rows": 516
+     "flags": 5,
+     "rows": 517
     },
     "static/data/nba-xpm/2027.json": {
      "flags": 5,
-     "rows": 490
+     "rows": 491
     },
     "static/data/pctl-nba.json": {
      "flags": 5,
@@ -374,24 +374,6 @@
     }
    },
    "flags": [
-    {
-     "d": "2026-12-07",
-     "field": "depth",
-     "file": "static/data/depth/nba.json",
-     "flag": "released",
-     "head": "Waived by Kings",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Waived by Kings",
-      "kind": "waived"
-     },
-     "pid": "3442",
-     "player": "Mason Plumlee",
-     "pos": "C",
-     "rotowire": "FA",
-     "site": "SAC"
-    },
     {
      "d": "2026-11-06",
      "field": "tm",
@@ -445,24 +427,6 @@
      "pos": "PG",
      "rotowire": "FA",
      "site": "FA"
-    },
-    {
-     "d": "2026-12-07",
-     "field": "tm",
-     "file": "static/data/nba-proj.json",
-     "flag": "released",
-     "head": "Waived by Kings",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Waived by Kings",
-      "kind": "waived"
-     },
-     "pid": "3442",
-     "player": "Mason Plumlee",
-     "pos": "C",
-     "rotowire": "FA",
-     "site": "SAC"
     },
     {
      "d": "2026-09-21",
@@ -683,16 +647,16 @@
    ],
    "joined": 0,
    "players": 610,
-   "rows": 2094
+   "rows": 2096
   },
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
      "flags": 13,
-     "rows": 2191
+     "rows": 2194
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 10,
+     "flags": 8,
      "rows": 626
     },
     "static/data/nfl-war.json": {
@@ -5286,42 +5250,6 @@
      "site": "SEA"
     },
     {
-     "d": "2026-12-07",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "moved",
-     "head": "Lands with Jacksonville",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Lands with Jacksonville",
-      "kind": "move"
-     },
-     "pid": "14418",
-     "player": "J.K. Dobbins",
-     "pos": "RB",
-     "rotowire": "JAX",
-     "site": "FA"
-    },
-    {
-     "d": "2026-12-07",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "moved",
-     "head": "Lands with Baltimore",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Lands with Baltimore",
-      "kind": "move"
-     },
-     "pid": "14636",
-     "player": "Devin Duvernay",
-     "pos": "WR",
-     "rotowire": "BAL",
-     "site": "FA"
-    },
-    {
      "d": "2026-12-03",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -5396,7 +5324,7 @@
    ],
    "joined": 0,
    "players": 2378,
-   "rows": 8274
+   "rows": 8277
   },
   "nhl": {
    "by_file": {
@@ -5409,11 +5337,11 @@
      "rows": 32
     },
     "static/data/nhl-war/2027.json": {
-     "flags": 4,
+     "flags": 3,
      "rows": 887
     },
     "static/data/pctl-nhl.json": {
-     "flags": 4,
+     "flags": 3,
      "rows": 887
     },
     "static/data/xaav-nhl.json": {
@@ -5422,24 +5350,6 @@
     }
    },
    "flags": [
-    {
-     "d": "2026-12-07",
-     "field": "tm",
-     "file": "static/data/nhl-war/2027.json",
-     "flag": "moved",
-     "head": "Claimed off waivers",
-     "kind": "claim",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Claimed off waivers",
-      "kind": "claim"
-     },
-     "pid": "4428",
-     "player": "Andreas Englund",
-     "pos": "D",
-     "rotowire": "CGY",
-     "site": "DET"
-    },
     {
      "d": "2026-12-07",
      "field": "tm",
@@ -5456,7 +5366,7 @@
      "player": "Ilya Lyubushkin",
      "pos": "D",
      "rotowire": "FA",
-     "site": "WPG"
+     "site": "NSH"
     },
     {
      "d": "2026-11-07",
@@ -5796,24 +5706,6 @@
      "d": "2026-12-07",
      "field": "tm",
      "file": "static/data/pctl-nhl.json",
-     "flag": "moved",
-     "head": "Claimed off waivers",
-     "kind": "claim",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Claimed off waivers",
-      "kind": "claim"
-     },
-     "pid": "4428",
-     "player": "Andreas Englund",
-     "pos": "D",
-     "rotowire": "CGY",
-     "site": "DET"
-    },
-    {
-     "d": "2026-12-07",
-     "field": "tm",
-     "file": "static/data/pctl-nhl.json",
      "flag": "released",
      "head": "Waived unconditionally",
      "kind": "waived",
@@ -5826,7 +5718,7 @@
      "player": "Ilya Lyubushkin",
      "pos": "D",
      "rotowire": "FA",
-     "site": "WPG"
+     "site": "NSH"
     },
     {
      "d": "2026-11-07",

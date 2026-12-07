@@ -1,0 +1,35 @@
+{{- /* Season state of one sport for the tab strips (wintabs season="cfb"): which groups and tabs lead today.
+       Reads data/tab_seasons.json against data/seasons/<sport>.json (New York date at build time). Returns
+       {groups: [...], lead: {name: [...]}, phase, open}. scripts/tab_seasons.py is the same rule in Python
+       (plan and build gate); keep the two equal. */ -}}
+{{- $sport := . -}}
+{{- $cfg := index site.Data.tab_seasons.sports $sport | default dict -}}
+{{- $today := (now.UTC.Add (time.ParseDuration "-5h")).Format "2006-01-02" -}}
+{{- with os.Getenv "HUGO_ARK_TODAY" }}{{ $today = . }}{{ end -}}
+{{- $groups := slice -}}{{- $lead := dict -}}
+{{- $phase := partial "tabphase.html" (dict "sport" $sport "today" $today) -}}
+{{- range $r := $cfg.rules -}}
+  {{- $on := false -}}
+  {{- range $w := $r.when -}}
+    {{- $p := split $w ":" -}}{{- $kind := index $p 0 -}}{{- $arg := index $p 1 -}}
+    {{- if eq $kind "phase" -}}
+      {{- if eq $arg $phase }}{{ $on = true }}{{ end -}}
+    {{- else -}}
+      {{- $q := split $arg "@" -}}{{- $k := index $q 0 -}}{{- $s := $sport -}}{{- if gt (len $q) 1 }}{{ $s = index $q 1 }}{{ end -}}
+      {{- range (index site.Data.seasons $s).events -}}
+        {{- if eq .k $k -}}
+          {{- $a := ((time.AsTime .d).AddDate 0 0 (int (mul -1 (int ($r.pre | default 0))))).Format "2006-01-02" -}}
+          {{- $b := ((time.AsTime (.to | default .d)).AddDate 0 0 (int ($r.post | default 0))).Format "2006-01-02" -}}
+          {{- if and (le $a $today) (le $today $b) }}{{ $on = true }}{{ end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $on -}}
+    {{- with $r.groups }}{{ $groups = $groups | append . | uniq }}{{ end -}}
+    {{- range $name, $l := $r.lead -}}
+      {{- $lead = merge $lead (dict $name ((index $lead $name | default slice) | append $l | uniq)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "groups" $groups "lead" $lead "phase" $phase "open" ($cfg.open | default "")) -}}

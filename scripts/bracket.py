@@ -118,13 +118,40 @@ def advance(a, b, odds, rnd):
     return a if pa >= pb else b
 
 
-def ent(t, seed, odds, k):
-    return {'t': t, 'seed': seed, 'p': odds.get(t, {}).get(k, 0.0)} if t is not None else None
+def cond(t, odds, k, kn):
+    """P(team wins its round-k game) = P(reach kn) / P(reach k), against the field it meets, clamped"""
+    o = odds.get(t, {})
+    rk = o.get(k, 0.0)
+    return min(0.999, max(0.001, o.get(kn, 0.0) / rk)) if rk > 0 else 0.5
+
+
+def h2h(a, b, odds, k, kn):
+    """P(a beats b) in a game between them: each side's chance of winning the round against the field (cond), set
+    against the other by log5 (the odds ratio). Point in time from the sims; no new fit."""
+    ca, cb = cond(a, odds, k, kn), cond(b, odds, k, kn)
+    return ca * (1 - cb) / (ca * (1 - cb) + cb * (1 - ca))
+
+
+PW = None   # a sport's own head-to-head: PW(a, b, k, seed) = P(a beats b) in round k (seed: the bracket's seed numbers), set by the sim's builder and cleared after
+
+
+def ent(t, seed, odds, k, p=None):
+    """p = chance to win this game given the matchup shown, r = chance to reach it"""
+    if t is None:
+        return None
+    r = odds.get(t, {}).get(k, 0.0)
+    return {'t': t, 'seed': seed.get(t), 'p': r if p is None else round(p, 3), 'r': r}
 
 
 def game(a, b, seed, odds, k, kn):
-    """one projected game: both sides with P(reach this round k), the winner by P(reach round kn). b None = a bye"""
-    return {'a': ent(a, seed.get(a), odds, k), 'b': ent(b, seed.get(b), odds, k), 'w': advance(a, b, odds, kn)}
+    """one projected game: both sides with P(win this game vs the other side), the winner the favourite in it.
+    b None = a bye (the side shows its chance to reach the round)"""
+    if a is None or b is None:
+        return {'a': ent(a, seed, odds, k), 'b': ent(b, seed, odds, k), 'w': advance(a, b, odds, kn)}
+    pa = PW(a, b, k, seed) if PW else None
+    if pa is None:
+        pa = h2h(a, b, odds, k, kn)
+    return {'a': ent(a, seed, odds, k, pa), 'b': ent(b, seed, odds, k, 1 - pa), 'w': a if pa >= 0.5 else b}
 
 
 def payload(asof, sims, tally, proj, odds, sd, sections, rounds, teams, **extra):
@@ -153,6 +180,32 @@ def save(sport, payload):
     return path
 
 
+def backfill():
+    """one-off: rewrite the percent of every game in data/brackets/*.json already on file to the win chance (the sims
+    do it themselves from their next run). Keeps each file's winners; the round pair is read from the old reach figure"""
+    import glob
+    for f in sorted(glob.glob(os.path.join(OUT_DIR, '*.json'))):
+        d = json.load(open(f))
+        chain = [k for k, _ in d['rounds'] if k not in ('bye', 'top8')]
+        odds = d['odds']
+        n = 0
+        for sec in d['sections']:
+            for rd in sec['rounds']:
+                for g in rd['games']:
+                    a, b = g.get('a'), g.get('b')
+                    if not a or not b or 'r' in a:
+                        continue
+                    for i, k in enumerate(chain[:-1]):
+                        if all(abs(odds.get(x['t'], {}).get(k, -1) - x['p']) < 0.0006 for x in (a, b)):
+                            pa = h2h(a['t'], b['t'], odds, k, chain[i + 1])
+                            a['r'], b['r'] = a['p'], b['p']
+                            a['p'], b['p'] = round(pa, 3), round(1 - pa, 3)
+                            n += 1
+                            break
+        json.dump(d, open(f, 'w'), separators=(',', ':'))
+        print(os.path.basename(f), n, 'games')
+
+
 def _test():
     import random
     P = [[.9, .1, 0], [.8, .5, .1], [0, .3, .3]]
@@ -167,6 +220,9 @@ def _test():
         best = max(itertools.permutations(range(m), n), key=lambda c: sum(P[i][c[i]] for i in range(n)))
         got = assign(P)
         assert abs(sum(P[i][got[i]] for i in range(n)) - sum(P[i][best[i]] for i in range(n))) < 1e-9
+    o = {'x': {'a': .8, 'b': .4}, 'y': {'a': .8, 'b': .2}}
+    g = game('x', 'y', {}, o, 'a', 'b')
+    assert g['w'] == 'x' and abs(g['a']['p'] + g['b']['p'] - 1) < 1e-3 and g['a']['p'] > .5 and g['a']['r'] == .8
     T = Tally({'A': 2}, ['po', 'champ'])
     for s in range(10):
         T.season(); T.seeds('A', ['x', 'y'] if s < 6 else ['y', 'x']); T.reached('x', 'po'); T.reached('y', 'po')
@@ -179,3 +235,5 @@ if __name__ == '__main__':
     import sys
     if '--test' in sys.argv:
         _test()
+    if '--backfill' in sys.argv:
+        backfill()
