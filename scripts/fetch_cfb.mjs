@@ -53,7 +53,7 @@ import { avOf, nameKey } from './cfb_teams.mjs';
 import { seasonAv, SAV_W, SAV_REPL, cwar, nwar, CWAR_PER_AV, specialistWar } from './cfb_av.mjs';
 import { returning, draftsBy } from './cfb_ret_war.mjs';
 import { yardShares, playerRates, fetchGames, fetchInjuries, cfbd, teamModels, gamesModel, staffModels, mockDrafts, mockSims, draftOdds, schoolPayK, RET_FROM, fetchCombine, olSpot, fetchNflOrder, fetchNflNeeds, fetchNflTrades, applyNflTrades, fetchNflRecentR1, ledgerNflTrades } from './cfb_teams.mjs';
-import { espnBackups } from './cfb_espn_backups.mjs';
+import { espnBackups, refreshLines } from './cfb_espn_backups.mjs';
 import { readCfbAll, writeCfbAll } from './cfb_all.mjs';
 import { fvDist, cfbZ, fvdOf, atMean } from './fv_dist.mjs';
 // the headline's stretched top (Oct 31 2026): fv in memory stays the mean (the builder, mocks, portal and team talent
@@ -480,7 +480,7 @@ async function fetchConsensus() {
   const s = [...html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)].map(m => JSON.parse(m[1])).join('');
   const out = {};
   for (const m of s.matchAll(/\{"id":"/g)) {
-    try { const d = JSON.parse(s.slice(m.index, jsonEnd(s, m.index))); if (d.avgRank != null && d.name) out[d.id] = d; } catch {}
+    try { const d = JSON.parse(s.slice(m.index, jsonEnd(s, m.index))); d.avgRank ??= d.avg; d.analystRanks ??= d.ranks; if (d.avgRank != null && d.name) out[d.id] = d; } catch {}   // the page renamed avgRank / analystRanks to avg / ranks (Nov 2026)
   }
   const list = Object.values(out).sort((a, b) => a.rank - b.rank);
   if (list.length < 50) throw new Error(`consensus board: only ${list.length} prospects (page layout changed?)`);
@@ -2833,6 +2833,8 @@ function photoCode(r) {
   return id && r.photo === `${ESPN_HS}${id}.png` ? 1 : r.photo ?? null;
 }
 writeAll();
+// the first pass names the first and second year backups whose ESPN stat line is needed (a sitter is one with none)
+if (await refreshLines(SEASON).catch(e => { console.log('ESPN backup stat lines not read:', e.message); return 0; })) writeAll();
 // teams, staff, mock draft
 const fbsIds = new Set(Object.keys(espn.rosters));
 const idxTeams = teamIndex(espn.teams);

@@ -1,0 +1,79 @@
+--- scripts/hockey_prospects.py	2026-12-06 19:49:29.968208141 +0000
++++ /tmp/hp_ship/scripts/hockey_prospects.py	2026-12-07 22:52:59.358307491 +0000
+@@ -515,6 +515,26 @@
+ 
+ 
+ # -- features ---------------------------------------------------------------------------------------------------
++# Birth month (FV audit, Dec 7 2026; scripts/research/fv_audit_dec07/hockey/): the calendar month he was born, -1
++# January to +1 December, 0 with no birth date. Picks born early in the year came in under their slot and line and
++# later months over (the relative age effect: the oldest of a birth year are drafted ahead of what they become). Not
++# age at the draft: September 16 to December births are the oldest of a draft class and the youngest of their birth
++# year. Draft model class-out MSE 87.25 -> 86.75 (t 3.19, 10/12), first 64 picks MSE -0.64, forward (fit 2008-15,
++# grade 2016-19) MSE -0.72, first 64 -0.72.
++def birth_month(r):
++    b = r.get('birth')
++    try:
++        return (int(b[5:7]) - 6.5) / 5.5 if b else 0.0
++    except (TypeError, ValueError):
++        return 0.0
++
++
++def low_league(lg):
++    """a stage season in a league under the pro cut (PRO_CUT) outside the CHL and the NCAA: the ECHL, HockeyAllsvenskan,
++    Mestis, U Sports, the USHL, junior A, European junior"""
++    return int(bool(lg) and lg not in ('NHL', 'AHL') and not is_pro(lg) and lg not in CHL and group_of(lg) != 'ncaa')
++
++
+ def feats(r, sl=None):
+     """draft-time features (sl overrides ln slot for the live board)"""
+     d0, dm = r.get('d0'), r.get('dm1')
+@@ -536,6 +556,7 @@
+          'epro': int((d0 or {}).get('grp') == 'epro'), 'usjr': int((d0 or {}).get('grp') == 'usjr'),
+          'css': lc - ls, 'cssint': int(css.get('reg') == 'INT'),
+          'grow': 0.0 if g or nh is None or not dm or dm.get('nhle') is None else (nh - dm['nhle']) / 10, 'cs': 0.0,
++         'bm': birth_month(r),
+          'chl1': int((d0 or {}).get('grp') == 'chl' and bool(r.get('chlp')) and r['chlp'][1] == 1)}
+     return f
+ 
+@@ -575,7 +596,7 @@
+ 
+ 
+ BASE = ['ls', 'ls2', 'D', 'G']
+-CANDS = ['nhle', 'nhle_na', 'nhleD', 'gsh', 'age', 'agenh', 'ht', 'wt', 'chl', 'ncaa', 'epro', 'usjr', 'css', 'cssint', 'grow', 'chl1']
++CANDS = ['nhle', 'nhle_na', 'nhleD', 'gsh', 'age', 'agenh', 'ht', 'wt', 'chl', 'ncaa', 'epro', 'usjr', 'css', 'cssint', 'grow', 'chl1', 'bm']
+ 
+ 
+ def ols(X, y, lam=1.0):
+@@ -641,7 +662,8 @@
+             'pro': int(bool(q) and is_pro(q['lg'])), 'age': (r['age'] or 18.5) - 18.5,
+             'gp': min(r['gp_k'].get(k, 0), 164) / 82, 'war': war, 'G': r['G'], 'D': r['D'],
+             'nany': int(r['gp_k'].get(k, 0) > 0),
+-            'dur': r['dur_k'][k] - .85 if k in r.get('dur_k', {}) else 0.0, 'gsvc': gsvc(r, k)}
++            'dur': r['dur_k'][k] - .85 if k in r.get('dur_k', {}) else 0.0, 'gsvc': gsvc(r, k),
++            'low': low_league(canon(q['lg'])) if q else 0}
+ 
+ 
+ SBASE = ['fv0']
+@@ -649,7 +671,13 @@
+ # Oct 24 2026 (scripts/hockey_fv_drivers.py): a World Juniors spot after the draft, pro games played, and NHLe growth
+ # since the draft year pass the class-out rule at every stage they are offered to below, and also cut error on the first
+ # 64 picks and on classes 2016-19 graded from a 2008-15 fit. Where a stage is not offered one, it failed those checks.
+-SNEW = {1: ['wjc'], 2: ['wjc', 'progp', 'nhgrow'], 3: ['progp'], 4: []}
++# Dec 7 2026 (scripts/research/fv_audit_dec07/hockey/tests.py, the same gate; `ojr` there): a stage season in a league
++# under the pro cut outside the CHL and the NCAA (low: ECHL, HockeyAllsvenskan, U Sports, USHL, junior A, European
++# junior) at stages 2 (t 2.94, 9/12) and 4 (t 4.10, 11/12), top-64 and forward better at both; it failed at stage 3
++# (t 1.15) and a top-tier European pro season failed at 2, 3 and 4 (t 1.76, .86, 1.77): not offered there. Birth month
++# passed at stage 1 on the old draft grade (t 2.17) and is not kept there once the draft grade carries it, so it is
++# offered to the draft model only.
++SNEW = {1: ['wjc'], 2: ['wjc', 'progp', 'nhgrow', 'low'], 3: ['progp'], 4: ['low']}
+ # Oct 24 2026 (AHL shots, HockeyTech feed): AHL shots per game over the league's, offered after the stage's other inputs
+ # are chosen (as it was tested: on top of them). Passes at k2 only; at k3-4 it cuts class-out error (t 3.9, 8.1) but
+ # lowers forward top-64 Spearman (-.004, -.009), so it is not offered there.
+@@ -1116,6 +1144,7 @@
+         nh = (82 * f0 * (t['p'] or 0) + NHLE_K * prior) / (gp + NHLE_K) if gp else prior
+         nh_raw = 82 * f0 * t['p'] / gp if gp and t['p'] is not None else None
+         r = {'pick': 1, 'G': int(g), 'D': int(t['pos'] in ('D', 'LD', 'RD')), 'ht': t['ht'], 'wt': t['wt'], 'age': age_at(t['birth'], year or cur),
++             'birth': t['birth'],
+              'd0': None if g else {'nhle': nh, 'gsh': (t['g'] or 0) / max(t['p'] or 0, 1) if gp else 0.4, 'grp': group_of(lg)}, 'css': None,
+              'chlp': chlp.get(t['name']) if lg in HT else None}
+         f = feats(r, sl=ls)

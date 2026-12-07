@@ -1,8 +1,17 @@
 {
- "asof": "2026-11-26",
+ "asof": "2026-12-07",
  "method": "scripts/fv_scale.py --fit",
  "rule": "FV = mean up to K (3 a season); linear above to 80 at T (one a season x 0.2), capped at the board's reach",
  "boards": {
+  "cbbx": {
+   "K": 55.9,
+   "T": 64.82,
+   "tail": 3.84,
+   "tailT": 66.29,
+   "reach": 64.82,
+   "seasons": 8,
+   "src": "held-out draft-day grades, college exits 2009-16 (scripts/cbb_draftday.py)"
+  },
   "cfb": {
    "K": 67.85,
    "T": 74.88,
@@ -22,28 +31,28 @@
    "src": "held-out top 300 of the 2009-10 to 2015-16 preseason boards (data/fv_dist.json cbb scorecard); K and T from the draft-day scale (cbbx)"
   },
   "hockey": {
-   "K": 54.76,
-   "T": 73.86,
-   "tail": 7.05,
-   "tailT": 73.86,
+   "K": 56.39,
+   "T": 73.21,
+   "tail": 6.21,
+   "tailT": 73.21,
    "reach": 80.0,
    "seasons": 12,
    "src": "the 2008-19 draft classes as graded on the board (data/hockey.json past)"
   },
   "soccer": {
-   "K": 64.85,
-   "T": 71.8,
-   "tail": 2.57,
-   "tailT": 71.8,
+   "K": 63.65,
+   "T": 68.8,
+   "tail": 1.9,
+   "tailT": 68.8,
    "reach": 80.0,
    "seasons": 8,
    "src": "held-out prospect seasons 2013-20 (data/soccer_prospects.json fit calib)"
   },
   "atp": {
-   "K": 63.5,
-   "T": 76.56,
-   "tail": 4.82,
-   "tailT": 76.56,
+   "K": 63.57,
+   "T": 75.03,
+   "tail": 4.23,
+   "tailT": 75.03,
    "reach": 80.0,
    "seasons": 19,
    "src": "held-out October grades, players born 1979-97: 19 seasons of pools (data/tennis_prospects_fit.json)"
@@ -56,15 +65,6 @@
    "reach": 80.0,
    "seasons": 19,
    "src": "held-out October grades, players born 1979-97: 19 seasons of pools (data/tennis_prospects_fit.json)"
-  },
-  "cbbx": {
-   "K": 55.9,
-   "T": 64.82,
-   "tail": 3.84,
-   "tailT": 66.29,
-   "reach": 64.82,
-   "seasons": 8,
-   "src": "held-out draft-day grades, college exits 2009-16 (scripts/cbb_draftday.py)"
   }
  }
 }

@@ -18,6 +18,7 @@ import { frameFV, bmiOf } from './cfb_frame.mjs';
 import { atMean, cfbZ, fvDist } from './fv_dist.mjs';
 import { readCfbAll, writeCfbAll } from './cfb_all.mjs';
 import { measureOf } from './cfb_measure.mjs';
+import { value as seasonValue } from './season.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const FLOOR = 20, TRAIN_SNAPS = 60, RIDGE = 5;
@@ -33,6 +34,47 @@ const SIZE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cfb_calibration
 const CLS = { FR: 'Fr', SO: 'So', JR: 'Jr', SR: 'Sr', GR: 'Gr' };
 const OUTCOME = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cfb_backup_fit.json'), 'utf8'));
 const OPOS = ['QB', 'RB', 'WR', 'TE', 'OL', 'EDGE', 'DL', 'LB', 'CB', 'S'];
+// A season on a roster with no stat line (Dec 7 2026, scripts/research/fv_audit_dec07/recruits_prov/t2_years.py): the
+// hurdle is fit on every signee, and the ones who sit reach less than it says. A rostered 2016-19 signee with no line in
+// his first season reached 20 + .51 x (hurdle - 20), in his second 20 + .255 x (hurdle - 20) (held out by class against the
+// class and age step: MSE 25.37 to 21.95, t 7.04, and 12.95 to 9.04, t 6.37, 4 of 4 classes each). Year 3 missed its
+// gate and year 4 could not be measured, so those keep the step, as do offensive linemen (no stat lines to test on). OUTCOME.years.slope = { campus year: slope }.
+const SIT = OUTCOME.years?.slope || {};
+// the season he sat is over once the regular season is (the calendar's phase); before that a backup in campus year k
+// is known to have sat year k - 1 only
+// The test's state is a season with no stat line, so the grader reads each candidate's ESPN season line (any nonzero stat;
+// `gamesPlayed` alone is empty on older rows) before it calls him a sitter. A backup who played under the snap bar (a
+// freshman quarterback with 44 completions) keeps the class and age step, as does one whose line could not be read. Lines
+// are kept in scripts/data/cfb_backup_lines.json for the season: a line stays, no line is read again after three days.
+const LINES_F = path.join(ROOT, 'scripts', 'data', 'cfb_backup_lines.json');
+let LINES = (() => { try { return JSON.parse(fs.readFileSync(LINES_F, 'utf8')); } catch { return { season: null, by: {} }; } })();
+const WANT = new Set(), DAY = 864e5;
+const lineOf = (id, season) => {
+  const v = LINES.season === season ? LINES.by[id] : null;
+  if (!v || (v[0] === 0 && Date.now() - Date.parse(v[1]) > 3 * DAY)) WANT.add(String(id));
+  return v ? v[0] : null;
+};
+export async function refreshLines(season, { log = console.log, pool = 10 } = {}) {
+  if (LINES.season !== season) LINES = { season, by: {} };
+  const ids = [...WANT]; WANT.clear(); if (!ids.length) return 0;
+  const day = new Date().toISOString().slice(0, 10); let got = 0, i = 0;
+  const one = async id => {
+    const u = `https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/${season}/types/2/athletes/${id}/statistics`;
+    for (let k = 0; k < 3; k++) {
+      try {
+        const r = await fetch(u);
+        if (r.status === 404) { LINES.by[id] = [0, day]; got++; return; }
+        if (r.ok) { const d = await r.json(); LINES.by[id] = [(d.splits?.categories || []).some(c => (c.stats || []).some(st => (st.value || 0) !== 0)) ? 1 : 0, day]; got++; return; }
+      } catch {}
+      await new Promise(s => setTimeout(s, 500 * (k + 1)));
+    }
+  };
+  await Promise.all(Array.from({ length: pool }, async () => { while (i < ids.length) await one(ids[i++]); }));
+  fs.writeFileSync(LINES_F, JSON.stringify(LINES));
+  log(`ESPN backups: stat lines read for ${got} of ${ids.length} first and second year backups (${Object.values(LINES.by).filter(v => v[0]).length} of ${Object.keys(LINES.by).length} on file have one)`);
+  return got;
+}
+export const sitYear = (camp, phase = seasonValue('cfb', 'phase')) => camp == null ? null : (phase === 'postseason' || phase === 'offseason') ? camp : camp - 1;
 // the outcome fit's value: expected realized FV (P(drafted) x FV if drafted + the rest at the floor), features in
 // the order of scripts/cfb_backup_fit.py feats(); size against the signees' (high school) listings
 export function outcomeFV(g, ht, wt, comp, crank, level, M = OUTCOME) {
@@ -91,16 +133,17 @@ function ridge(X, y, lam) {   // intercept-free design (position dummies carry t
 // the position for size and a 2.5-year player for class), listed when worth half a point, and the feeder bars in
 // the board's composite units (FV / 10): age and class, pedigree, frame
 const sg = x => (x >= 0 ? '+' : '') + x.toFixed(1), ftIn = h => `${Math.floor(h / 12)}-${h % 12}`;
-function report(g, x, w, { ht, wt, bmi, years, rc, size, rec }) {
+function report(g, x, w, { ht, wt, bmi, years, rc, size, rec, sit = null }) {
   const k = POSS.length, c = i => x[k + i] * w[k + i], fr = 0;
-  const cls = (x[k + 2] - 2.5) * w[k + 2], age = c(7);
+  // sit: the step for a season on a roster with no stat line, in place of the class and age step
+  const cls = sit != null ? sit : (x[k + 2] - 2.5) * w[k + 2], age = sit != null ? 0 : c(7);
   const plus = [], minus = [], put = (v, line) => { if (Math.abs(v) >= 0.5) (v > 0 ? plus : minus).push(`${line} (${sg(v)} FV)`); };
   const frame = [ht ? ftIn(ht) : null, wt ? `${wt} lb` : null, bmi ? `BMI ${bmi.toFixed(1)}` : null].filter(Boolean).join(', ');
   if (g !== 'K' && g !== 'P') {
     put(size, `frame ${frame}`);   // size against the position, from the outcome fit
     if (rc?.rating != null && rc.kind !== 'JUCO') put(rec, `247 composite ${rc.rating.toFixed(4)}${rc.rank ? `, #${rc.rank} nationally` : ''}${rc.year ? ` (${rc.year} class)` : ''}`);
-    put(cls, `${years ?? '?'} year${years === 1 ? '' : 's'} in college`);
-    if (Math.abs(x[k + 7]) >= 1) put(age, x[k + 7] > 0 ? `${Math.round(x[k + 7])} year${Math.round(x[k + 7]) === 1 ? '' : 's'} older than his class (redshirt, gray shirt or JUCO)` : 'young for his class');
+    put(cls, sit != null ? 'a season on the roster with no stat line' : `${years ?? '?'} year${years === 1 ? '' : 's'} in college`);
+    if (sit == null && Math.abs(x[k + 7]) >= 1) put(age, x[k + 7] > 0 ? `${Math.round(x[k + 7])} year${Math.round(x[k + 7]) === 1 ? '' : 's'} older than his class (redshirt, gray shirt or JUCO)` : 'young for his class');
   }
   const r2 = v => Math.round(v * 100) / 100;
   return { report: { role: 'ESPN roster backup', line: 'graded from the 20 floor on what recruits like him became in the NFL: size, recruiting and school level, then class and age for class', plus, minus },
@@ -193,10 +236,14 @@ export function espnBackups(rows, rosters, { season, stars = new Set(), recById 
       const unrec = outcomeFV(og, oht, owt, null, null, level), plain = outcomeFV(og, null, null, null, null, level);
       const k0 = POSS.length, ac = (x[k0 + 2] - 2.5) * w[k0 + 2] + x[k0 + 7] * w[k0 + 7];
       const special = g === 'K' || g === 'P' || !OPOS.includes(og);
-      const target = special ? FLOOR : Math.max(FLOOR, Math.min(80, full + ac));
+      // year on campus: from his high school class when 247 has it (a redshirt counts), else ESPN's experience
+      // (linemen were not in the test: ESPN keeps no stat line for them, so they keep the step)
+      const sy0 = special || og === 'OL' ? undefined : SIT[sitYear(hsRec?.year ? season - hsRec.year + 1 : years)];
+      const sy = sy0 != null && lineOf(a.id, season) === 0 ? sy0 : undefined;   // a sitter only when ESPN has no line for him this season
+      const target = special ? FLOOR : sy != null ? FLOOR + sy * (full - FLOOR) : Math.max(FLOOR, Math.min(80, full + ac));
       const z = v => cfbZ({ pos: og, cls: CLS[a.cls] || null, years, noRec: !rc, cons: false, fv: v });
       const fvx = special ? FLOOR : gradeFor(target, z);
-      const bmi = bmiOf(ht, wt), rep = report(g, x, w, { ht, wt, bmi, years, rc, size: unrec - plain, rec: full - unrec });
+      const bmi = bmiOf(ht, wt), rep = report(g, x, w, { ht, wt, bmi, years, rc, size: unrec - plain, rec: full - unrec, sit: sy != null ? target - full : null });
       // measured (combine-equivalent) size from his ESPN and 247 listings, as for graded rows (scripts/cfb_measure.mjs)
       const meas = measureOf({ g, espnHt: inches(a.ht), espnWt: a.wt || null, recHt: prof?.ht || null, recWt: prof?.wt || null,
         recYear: prof?.year || null }, season);
@@ -229,7 +276,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
       cls: a.experience?.abbreviation, years: a.experience?.years, dob: a.dateOfBirth || null, headshot: a.headshot?.href || null }));
   }
   const ark = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'arklist.json'), 'utf8'))['college-football'] || [];
-  const extra = espnBackups(rows, [{ div: 'FBS', teams, rosters: by.FBS }, { div: 'FCS', teams, rosters: by.FCS }], { season: +(d.asof || '2026').slice(0, 4), stars: new Set(ark) });
+  const run = log => espnBackups(rows, [{ div: 'FBS', teams, rosters: by.FBS }, { div: 'FCS', teams, rosters: by.FCS }], { season: +(d.asof || '2026').slice(0, 4), stars: new Set(ark), log });
+  run(() => {});   // a first pass names the backups whose stat line is needed
+  await refreshLines(+(d.asof || '2026').slice(0, 4));
+  const extra = run(console.log);
   for (const r of extra) if (r.fvx != null) atMean(r, cfbZ({ pos: r.pos, cls: r.cls, years: r.years, noRec: r.noRec, fv: r.fvx }));
   const all = [...rows, ...extra].sort((a, b) => (b.fv ?? -1) - (a.fv ?? -1) || (b.plus - a.plus) || (b.fvx ?? b.fv) - (a.fvx ?? a.fv) || (a.ovr ?? 1e9) - (b.ovr ?? 1e9));
   const seen = {};

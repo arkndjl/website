@@ -1,0 +1,851 @@
+{
+ "t1": {
+  "a": {
+   "2017-20 vs shipped headline": {
+    "mse": [
+     176.46,
+     173.0
+    ],
+    "top100": [
+     -8.86,
+     0.58,
+     2.87,
+     -8.42
+    ],
+    "t100": -1.14,
+    "wins": 2,
+    "top30": [
+     -2.11,
+     0.69,
+     24.08,
+     -2.6
+    ],
+    "t30": 0.78
+   },
+   "2017-20 vs shipped E, same map": {
+    "mse": [
+     172.72,
+     173.0
+    ],
+    "top100": [
+     -3.08,
+     1.05,
+     0.93,
+     2.2
+    ],
+    "t100": 0.24,
+    "wins": 1,
+    "top30": [
+     -4.16,
+     -6.68,
+     12.65,
+     3.27
+    ],
+    "t30": 0.29
+   },
+   "2010-16 vs shipped headline": {
+    "mse": [
+     173.21,
+     174.32
+    ],
+    "top100": [
+     -4.27,
+     -4.33,
+     0.87,
+     9.62,
+     13.95,
+     -3.2,
+     -4.81
+    ],
+    "t100": 0.39,
+    "wins": 4,
+    "top30": [
+     4.06,
+     -11.84,
+     6.97,
+     8.17,
+     38.67,
+     -7.57,
+     -7.36
+    ],
+    "t30": 0.69
+   },
+   "2010-16 vs shipped E, same map": {
+    "mse": [
+     175.37,
+     174.32
+    ],
+    "top100": [
+     -0.65,
+     -6.53,
+     -3.25,
+     2.6,
+     7.4,
+     -2.32,
+     -4.6
+    ],
+    "t100": -0.59,
+    "wins": 5,
+    "top30": [
+     1.92,
+     -17.66,
+     -1.27,
+     -2.27,
+     25.28,
+     -4.07,
+     -11.81
+    ],
+    "t30": -0.28
+   },
+   "2021-26 first-round AUC vs shipped headline": {
+    "base": 0.798,
+    "cand": 0.79,
+    "t": -0.94,
+    "wins": 3
+   },
+   "2021-26 first-round AUC vs shipped E, same map": {
+    "base": 0.791,
+    "cand": 0.79,
+    "t": -0.15,
+    "wins": 3
+   },
+   "2021-26 rank corr with pick vs shipped headline": {
+    "base": 0.308,
+    "cand": 0.296,
+    "t": -1.15,
+    "wins": 4
+   },
+   "2021-26 rank corr with pick vs shipped E, same map": {
+    "base": 0.299,
+    "cand": 0.296,
+    "t": -0.39,
+    "wins": 4
+   },
+   "2021-26 lottery AUC vs shipped headline": {
+    "base": 0.833,
+    "cand": 0.823,
+    "t": -1.25,
+    "wins": 2
+   },
+   "2021-26 lottery AUC vs shipped E, same map": {
+    "base": 0.824,
+    "cand": 0.823,
+    "t": -0.25,
+    "wins": 4
+   },
+   "group residual (became - given), 2017-20 top 100": {
+    "h returning C": [
+     75,
+     -2.77
+    ],
+    "h returning G": [
+     126,
+     4.5
+    ],
+    "h newcomer G": [
+     71,
+     5.54
+    ],
+    "h newcomer": [
+     140,
+     4.95
+    ],
+    "h all": [
+     400,
+     3.01
+    ],
+    "hs returning C": [
+     75,
+     -4.68
+    ],
+    "hs returning G": [
+     126,
+     2.9
+    ],
+    "hs newcomer G": [
+     71,
+     4.14
+    ],
+    "hs newcomer": [
+     140,
+     3.45
+    ],
+    "hs all": [
+     400,
+     1.39
+    ],
+    "ha returning C": [
+     75,
+     -4.6
+    ],
+    "ha returning G": [
+     126,
+     2.57
+    ],
+    "ha newcomer G": [
+     71,
+     3.66
+    ],
+    "ha newcomer": [
+     140,
+     3.02
+    ],
+    "ha all": [
+     400,
+     1.13
+    ]
+   }
+  },
+  "b": {
+   "2017-20 vs shipped headline": {
+    "mse": [
+     176.46,
+     172.61
+    ],
+    "top100": [
+     -13.56,
+     2.1,
+     1.03,
+     -4.96
+    ],
+    "t100": -1.07,
+    "wins": 2,
+    "top30": [
+     -10.67,
+     -19.66,
+     8.91,
+     12.75
+    ],
+    "t30": -0.28
+   },
+   "2017-20 vs shipped E, same map": {
+    "mse": [
+     172.72,
+     172.61
+    ],
+    "top100": [
+     -7.77,
+     2.57,
+     -0.91,
+     5.66
+    ],
+    "t100": -0.04,
+    "wins": 2,
+    "top30": [
+     -12.73,
+     -27.02,
+     -2.52,
+     18.62
+    ],
+    "t30": -0.62
+   },
+   "2010-16 vs shipped headline": {
+    "mse": [
+     173.21,
+     173.22
+    ],
+    "top100": [
+     -3.35,
+     1.12,
+     -6.47,
+     7.28,
+     1.91,
+     -3.19,
+     2.78
+    ],
+    "t100": 0.01,
+    "wins": 3,
+    "top30": [
+     9.41,
+     6.23,
+     -10.96,
+     1.23,
+     1.23,
+     -10.27,
+     11.84
+    ],
+    "t30": 0.37
+   },
+   "2010-16 vs shipped E, same map": {
+    "mse": [
+     175.37,
+     173.22
+    ],
+    "top100": [
+     0.28,
+     -1.09,
+     -10.59,
+     0.27,
+     -4.65,
+     -2.3,
+     3.0
+    ],
+    "t100": -1.29,
+    "wins": 4,
+    "top30": [
+     7.26,
+     0.41,
+     -19.2,
+     -9.21,
+     -12.15,
+     -6.78,
+     7.39
+    ],
+    "t30": -1.21
+   },
+   "2021-26 first-round AUC vs shipped headline": {
+    "base": 0.798,
+    "cand": 0.802,
+    "t": 0.44,
+    "wins": 3
+   },
+   "2021-26 first-round AUC vs shipped E, same map": {
+    "base": 0.791,
+    "cand": 0.802,
+    "t": 1.59,
+    "wins": 4
+   },
+   "2021-26 rank corr with pick vs shipped headline": {
+    "base": 0.308,
+    "cand": 0.304,
+    "t": -0.49,
+    "wins": 4
+   },
+   "2021-26 rank corr with pick vs shipped E, same map": {
+    "base": 0.299,
+    "cand": 0.304,
+    "t": 0.85,
+    "wins": 4
+   },
+   "2021-26 lottery AUC vs shipped headline": {
+    "base": 0.833,
+    "cand": 0.837,
+    "t": 0.39,
+    "wins": 3
+   },
+   "2021-26 lottery AUC vs shipped E, same map": {
+    "base": 0.824,
+    "cand": 0.837,
+    "t": 1.2,
+    "wins": 4
+   },
+   "group residual (became - given), 2017-20 top 100": {
+    "h returning C": [
+     75,
+     -2.77
+    ],
+    "h returning G": [
+     126,
+     4.5
+    ],
+    "h newcomer G": [
+     71,
+     5.54
+    ],
+    "h newcomer": [
+     140,
+     4.95
+    ],
+    "h all": [
+     400,
+     3.01
+    ],
+    "hs returning C": [
+     75,
+     -4.68
+    ],
+    "hs returning G": [
+     126,
+     2.9
+    ],
+    "hs newcomer G": [
+     71,
+     4.14
+    ],
+    "hs newcomer": [
+     140,
+     3.45
+    ],
+    "hs all": [
+     400,
+     1.39
+    ],
+    "hb returning C": [
+     75,
+     -2.04
+    ],
+    "hb returning G": [
+     126,
+     2.98
+    ],
+    "hb newcomer G": [
+     71,
+     4.65
+    ],
+    "hb newcomer": [
+     140,
+     2.93
+    ],
+    "hb all": [
+     400,
+     1.69
+    ]
+   }
+  }
+ },
+ "t2": {
+  "a returner less on3, ftr, rim, power": {
+   "2009-16 out of fold": {
+    "top300 dSE": 1.289,
+    "t": 1.62,
+    "wins": 3,
+    "n": 8,
+    "top100 dSE": 1.815,
+    "t100": 1.46,
+    "top25 dSE": 3.778,
+    "t25": 1.53,
+    "row deviance d, t": [
+     0.0,
+     0.77
+    ]
+   },
+   "2017-20 forward": {
+    "top300 dSE": 1.585,
+    "t": 1.94,
+    "wins": 1,
+    "n": 4,
+    "top100 dSE": 2.799,
+    "t100": 1.51,
+    "top25 dSE": 0.799,
+    "t25": 0.68,
+    "row deviance d, t": [
+     -0.0001,
+     -0.73
+    ]
+   }
+  },
+  "b newcomer less top5": {
+   "2009-16 out of fold": {
+    "top300 dSE": 0.082,
+    "t": 1.25,
+    "wins": 3,
+    "n": 8,
+    "top100 dSE": 0.246,
+    "t100": 1.25,
+    "top25 dSE": 1.148,
+    "t25": 1.48,
+    "row deviance d, t": [
+     0.0,
+     1.33
+    ]
+   },
+   "2017-20 forward": {
+    "top300 dSE": -0.061,
+    "t": -1.24,
+    "wins": 2,
+    "n": 4,
+    "top100 dSE": -0.183,
+    "t100": -1.24,
+    "top25 dSE": -0.519,
+    "t25": -0.79,
+    "row deviance d, t": [
+     -0.0,
+     -0.58
+    ]
+   }
+  },
+  "c both": {
+   "2009-16 out of fold": {
+    "top300 dSE": 1.371,
+    "t": 1.75,
+    "wins": 3,
+    "n": 8,
+    "top100 dSE": 2.061,
+    "t100": 1.64,
+    "top25 dSE": 4.926,
+    "t25": 1.97,
+    "row deviance d, t": [
+     0.0,
+     0.79
+    ]
+   },
+   "2017-20 forward": {
+    "top300 dSE": 1.523,
+    "t": 1.85,
+    "wins": 1,
+    "n": 4,
+    "top100 dSE": 2.615,
+    "t100": 1.36,
+    "top25 dSE": 0.28,
+    "t25": 0.22,
+    "row deviance d, t": [
+     -0.0001,
+     -0.76
+    ]
+   }
+  },
+  "returner less on3 alone": {
+   "2009-16 out of fold": {
+    "top300 dSE": 0.848,
+    "t": 2.12,
+    "wins": 2,
+    "n": 8,
+    "top100 dSE": 0.427,
+    "t100": 0.68,
+    "top25 dSE": 1.022,
+    "t25": 0.94,
+    "row deviance d, t": [
+     0.0,
+     2.14
+    ]
+   },
+   "2017-20 forward": {
+    "top300 dSE": 0.648,
+    "t": 2.56,
+    "wins": 1,
+    "n": 4,
+    "top100 dSE": 1.687,
+    "t100": 2.15,
+    "top25 dSE": 0.342,
+    "t25": 0.53,
+    "row deviance d, t": [
+     0.0001,
+     0.68
+    ]
+   }
+  },
+  "returner less ftr alone": {
+   "2009-16 out of fold": {
+    "top300 dSE": -0.082,
+    "t": -2.33,
+    "wins": 5,
+    "n": 8,
+    "top100 dSE": -0.157,
+    "t100": -1.43,
+    "top25 dSE": 0.069,
+    "t25": 0.24,
+    "row deviance d, t": [
+     -0.0,
+     -0.11
+    ]
+   },
+   "2017-20 forward": {
+    "top300 dSE": -0.064,
+    "t": -2.19,
+    "wins": 4,
+    "n": 4,
+    "top100 dSE": -0.19,
+    "t100": -1.93,
+    "top25 dSE": -0.712,
+    "t25": -1.52,
+    "row deviance d, t": [
+     -0.0001,
+     -0.65
+    ]
+   }
+  },
+  "returner less rim alone": {
+   "2009-16 out of fold": {
+    "top300 dSE": 0.19,
+    "t": 0.6,
+    "wins": 3,
+    "n": 8,
+    "top100 dSE": 0.431,
+    "t100": 0.72,
+    "top25 dSE": 2.186,
+    "t25": 1.32,
+    "row deviance d, t": [
+     -0.0,
+     -0.05
+    ]
+   },
+   "2017-20 forward": {
+    "top300 dSE": 0.186,
+    "t": 0.72,
+    "wins": 2,
+    "n": 4,
+    "top100 dSE": 0.171,
+    "t100": 0.19,
+    "top25 dSE": 1.789,
+    "t25": 1.86,
+    "row deviance d, t": [
+     -0.0002,
+     -1.73
+    ]
+   }
+  },
+  "returner less power alone": {
+   "2009-16 out of fold": {
+    "top300 dSE": -0.047,
+    "t": -0.13,
+    "wins": 4,
+    "n": 8,
+    "top100 dSE": 0.38,
+    "t100": 0.66,
+    "top25 dSE": -0.649,
+    "t25": -0.47,
+    "row deviance d, t": [
+     0.0,
+     0.51
+    ]
+   },
+   "2017-20 forward": {
+    "top300 dSE": 0.61,
+    "t": 1.26,
+    "wins": 1,
+    "n": 4,
+    "top100 dSE": 0.618,
+    "t100": 0.98,
+    "top25 dSE": -0.655,
+    "t25": -0.83,
+    "row deviance d, t": [
+     -0.0,
+     -0.18
+    ]
+   }
+  }
+ },
+ "t3": {
+  "b by fold": [
+   1.002,
+   0.889,
+   0.915,
+   0.871,
+   0.974
+  ],
+  "b all": 0.936,
+  "a split map": {
+   "2009-16 graded 30+ dSE by fold": [
+    5.34,
+    -4.15,
+    0.43,
+    1.24,
+    1.73
+   ],
+   "t": 0.6,
+   "wins": 1,
+   "45+ dSE by fold": [
+    -1.94,
+    -8.63,
+    9.03,
+    4.51,
+    -1.21
+   ],
+   "t45": 0.12,
+   "forward 2017-20 30+ dSE by season": [
+    8.89,
+    -1.62,
+    1.29,
+    -6.24
+   ],
+   "t fwd": 0.18,
+   "forward 45+ dSE": [
+    28.65,
+    -11.26,
+    0.37,
+    -15.17
+   ],
+   "freshmen 45+ given/became (held out)": [
+    47,
+    53.3,
+    52.6,
+    51.5
+   ],
+   "freshmen 45+ given/became (forward)": [
+    45,
+    52.2,
+    51.5,
+    49.2
+   ]
+  },
+  "b freshman shrink above 45": {
+   "2009-16 graded 30+ dSE by fold": [
+    0.0,
+    -0.59,
+    0.29,
+    1.59,
+    -0.45
+   ],
+   "t": 0.44,
+   "wins": 2,
+   "45+ dSE by fold": [
+    0.01,
+    -1.84,
+    1.38,
+    2.82,
+    -1.61
+   ],
+   "t45": 0.17,
+   "forward 2017-20 30+ dSE by season": [
+    -1.55,
+    -1.03,
+    -0.47,
+    0.12
+   ],
+   "t fwd": -2.04,
+   "forward 45+ dSE": [
+    -4.17,
+    -2.96,
+    -1.22,
+    0.39
+   ],
+   "freshmen 45+ given/became (held out)": [
+    47,
+    53.3,
+    52.7,
+    51.5
+   ],
+   "freshmen 45+ given/became (forward)": [
+    45,
+    52.2,
+    51.8,
+    49.2
+   ]
+  }
+ },
+ "gaps": {
+  "missing birth date": {
+   "2017-20 forward": {
+    "returners": 11941,
+    "age error sd (estimate - true)": 0.74,
+    "mean": -0.82,
+    "graded 30+": 120,
+    "headline move sd, graded 30+": 3.47,
+    "mean abs move 30+": 2.84,
+    "moves of 3+ FV, graded 30+": 49,
+    "squared error, estimate less true age, graded 30+ by season": [
+     10.4,
+     -7.58,
+     16.65,
+     24.46
+    ],
+    "t": 1.61,
+    "mse true age, estimated age": [
+     182.8,
+     193.0
+    ]
+   },
+   "2021-26 (no outcome, grade moves only)": {
+    "returners": 20212,
+    "age error sd (estimate - true)": 0.69,
+    "mean": -0.85,
+    "graded 30+": 152,
+    "headline move sd, graded 30+": 3.17,
+    "mean abs move 30+": 2.72,
+    "moves of 3+ FV, graded 30+": 61
+   }
+  },
+  "unboarded map: grade spread at equal E among boarded rows": {
+   "E 21-23": {
+    "n": 115,
+    "grade sd at equal E": 0.26,
+    "median jump between neighbours": 0.06,
+    "max jump": 0.36
+   },
+   "E 23-25": {
+    "n": 36,
+    "grade sd at equal E": 0.18,
+    "median jump between neighbours": 0.03,
+    "max jump": 0.91
+   },
+   "E 25-27": {
+    "n": 34,
+    "grade sd at equal E": 0.24,
+    "median jump between neighbours": 0.2,
+    "max jump": 1.12
+   },
+   "E 27-30": {
+    "n": 17,
+    "grade sd at equal E": 0.12,
+    "median jump between neighbours": 0.11,
+    "max jump": 0.43
+   },
+   "E 30-35": {
+    "n": 31,
+    "grade sd at equal E": 0.29,
+    "median jump between neighbours": 0.21,
+    "max jump": 0.97
+   },
+   "E 35-45": {
+    "n": 50,
+    "grade sd at equal E": 1.67,
+    "median jump between neighbours": 0.39,
+    "max jump": 4.23
+   }
+  },
+  "live board gaps (static/data/cbb-all.json)": {
+   "all": {
+    "n": 5567,
+    "birth date on file": 0.337,
+    "no recruiting grade": 0.725,
+    "no weight": 409,
+    "no line this season": 570,
+    "provisional (src bt)": 75
+   },
+   "top 300": {
+    "n": 300,
+    "birth date on file": 0.837,
+    "no recruiting grade": 0.14,
+    "no weight": 14,
+    "no line this season": 13,
+    "provisional (src bt)": 7
+   },
+   "top 100": {
+    "n": 100,
+    "birth date on file": 0.91,
+    "no recruiting grade": 0.04,
+    "no weight": 8,
+    "no line this season": 4,
+    "provisional (src bt)": 0
+   },
+   "headline 30+": {
+    "n": 127,
+    "birth date on file": 0.874,
+    "no recruiting grade": 0.063,
+    "no weight": 9,
+    "no line this season": 4,
+    "provisional (src bt)": 0
+   }
+  },
+  "year-only birth date (Barttorvik Oct 15 stand-in) in place of the exact one, 2017-20 returners": {
+   "returners with an exact date": 9337,
+   "year-only age error sd": 0.26,
+   "mean": 0.01,
+   "graded 30+": 120,
+   "headline move sd 30+": 1.81,
+   "mean abs move": 1.44,
+   "moves 3+": 14,
+   "mse exact, year-only": [
+    182.8,
+    192.4
+   ]
+  },
+  "exact birth dates in the kit by season": {
+   "2012": "86%",
+   "2016": "78%",
+   "2020": "70%",
+   "2024": "46%",
+   "2026": "29% (71% year-only, 14 players none)"
+  }
+ },
+ "registry_result_cbb_pre_group_drift": {
+  "key": "cbb_pre_group_drift",
+  "result": {
+   "d": "2026-12-07",
+   "v": "f",
+   "tt": -1.14,
+   "e": "refit on the 2009-20 boards and the six-season outcome, class held out: 2017-20 top 100 squared error 176.5 to 173.0 against the shipped headline (t -1.14, 2 of 4 seasons) and 172.7 to 173.0 against the shipped score through the same map (t .24, 1 of 4); with the returner model split by role family and height added for newcomers 176.5 to 172.6 (t -1.07, 2 of 4) and 172.7 to 172.6 (t -.04). The 2010-16 boards and the 2021-26 draft checks were not worse. Returning centers stayed 4.6 over on the window refit and 2.0 over with the family split. Nothing ships"
+  }
+ },
+ "verdicts": {
+  "T1 a window refit": "failed",
+  "T1 b window + position": "failed",
+  "T2 drop on3, ftr, rim, power, top5": "failed (worse: forward top 300 +1.52, t 1.85)",
+  "T3 a split draft-day map": "failed (t .60)",
+  "T3 b freshman shrink above 45": "failed (t .44 held out; forward t -2.04)"
+ },
+ "not_run": {
+  "cbb_odds_minutes_spread": "needs in-season rows (Barttorvik game logs), none cached in this container",
+  "live_cal_cross_sport": "CFB, hockey, soccer and tennis boards, other areas"
+ }
+}

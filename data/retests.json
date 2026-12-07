@@ -218,7 +218,13 @@
    "was": "near misses Nov 1-7",
    "due": "2026-12-07",
    "trigger": "ATP and WTA year-end rankings final (the 1998 births complete their window)",
-   "gate": "birth-year-out t >= 2, 12/19, forward top-50 not worse; Holm at .05 inside the family; ATP tree blend on forward MSE t >= 2"
+   "gate": "birth-year-out t >= 2, 12/19, forward top-50 not worse; Holm at .05 inside the family; ATP tree blend on forward MSE t >= 2",
+   "result": {
+    "d": "2026-12-07",
+    "v": "m",
+    "e": "ATP tree blend passed: births 1998 graded forward, MSE 30.34 to 28.51, t 3.09 by player, p .0011, inside Holm over the family; shipped (TREE_TOURS atp). gapmx (ATP t 2.25, WTA 2.21) and the ATP recency weight (t 2.31) passed their own gates and missed Holm; gluck, the WTA age by rank slope and WTA recency failed",
+    "tt": 3.09
+   }
   },
   {
    "key": "hockey_trees",
@@ -1715,8 +1721,8 @@
    "ar": "fv",
    "kind": "deferred",
    "how": "hand",
-   "was": "not run: the Transfermarkt dump refit is a full soccer prospects run",
-   "due": "2026-12-14",
+   "was": "not run: the Transfermarkt dump refit is a full soccer prospects run; Dec 7 2026: not run again, the dump rows were not on hand, about 22 board players touched (see soccer_lg_unrated_rescope)",
+   "due": "2027-07-01",
    "trigger": "the next soccer prospects refit (Challenger Pro League, 3. Liga, Regionalliga, Austrian 2. Liga, Serie C, Primera Federacion and Czech second tier minutes now count at the replacement floor)",
    "gate": "lg_share from the mean squad-value club rating of the league; class-out t >= 2, forward top-50 not worse",
    "run_hint": "python3 scripts/soccer_prospects.py --fit (rlg_td in features())"
@@ -3123,7 +3129,13 @@
    "trigger": "refit the newcomer and returner models with the 2016-17 to 2019-20 boards in the training rows on the six-season outcome (cbb_fit.py TRAIN), drivers free to change by position",
    "gate": "class-held-out squared error on the 2017-20 boards' top 100 against the shipped fit t <= -2 and 3 of 4 seasons, the 2010-16 boards not worse, and on the 2021-26 boards that June's first-round AUC and the rank correlation with the pick both not worse; a pass reruns cbb_draftday.py, cbb_live_cal.py and cbb_past_end.py",
    "run_hint": "scripts/research/cbb_fvdist_dec02/pos_class.py",
-   "pr": 1630
+   "pr": 1630,
+   "result": {
+    "d": "2026-12-07",
+    "v": "f",
+    "e": "refit on the 2009-20 boards, class held out: 2017-20 top 100 squared error 176.5 to 173.0, t -1.14, 2 of 4; t .24 against the shipped score through the same map",
+    "tt": -1.14
+   }
   },
   {
    "key": "cbb_intl_rank_bands",
@@ -3446,6 +3458,718 @@
    "trigger": "the post-combine board (more ranked players in rounds 5-7), 30 or more simulated orders",
    "gate": "each round's count within one of the real average and the round 1 median jump within two slots, with the mock's real-pick accuracy (scripts/draft_replay7.py) not worse",
    "run_hint": "node scripts/mock_trade_calib.mjs 30 pred 7"
+  },
+  {
+   "key": "cbb_nba_rung_two_way",
+   "t": "CBB FV scale: the 30 rung (reached the NBA) since two-way contracts",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "fv",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "diagnostic, Dec 7 2026: NBA players a college exit class 59.7 (2009-15) to 88.3 (2017-20), undrafted ones 16 to 39, careers under 50 games 16 to 35; the 2009-16 fit graded forward left the 2017-20 preseason boards' ranks 26 to 100 3.4 FV under (t 7.6 on ranks 51 to 100) and gave the top 100 a 54% NBA chance where 67% played; draft-day exits graded 30 to 39 became 3.4 over their grade (t 11.1). A window refit with the class held out did not fix it (cbb_pre_group_drift, failed Dec 7)",
+   "due": "2027-01-31",
+   "trigger": "Noah's call on the scale first (does a two-way cup of coffee count as FV 30+, or does the rung need a floor such as 50 games or 500 minutes in the first six seasons), then the lowest rung of both board models refit on the 2013-20 boards with the six-season outcome",
+   "gate": "walk forward by season (fit on boards that ended at least four seasons before the scored one): ranked probability score and squared error on the top 300 of the 2019-20 boards t <= -2 by class, the NBA share given against became within 3 points on the top 100, top 25 not worse; a pass reruns cbb_draftday.py, cbb_live_cal.py, cbb_past_end.py and fv_dist_fit.py --cbb",
+   "run_hint": "scripts/research/fv_audit_dec07/cbb_players/cuts.py (rank band and odds tables), t1.py"
+  },
+  {
+   "key": "cbb_intl_era_drift",
+   "t": "International draft-day FV: the 2015-20 classes against the 2009-14 line",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "fv",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "diagnostic, Dec 7 2026: the outcome line fit on the 2009-14 internationals (b 1.465) graded the 2015-20 classes' 30+ group 40.0 and they became 35.3 (n 53, under in 6 of 6 classes, t -4.6); against the shipped pooled line (b 1.338) the same era is 3.0 over (n 49, t -2.9) where D-I draft-day grades of the same exits are within 1; June top-30 internationals became 47.5 in 2009-14 (n 19) and 41.8 in 2015-20 (n 27). No point-in-time test is possible on two halves",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "trigger": "the 2021 international class reaches six NBA seasons: refit cbb_intl.py with the folds cut by draft class instead of by player, and the line (beta, omap) on the latest eight mature classes against all of them",
+   "gate": "walk forward (line from classes that ended six seasons before the scored one) squared error on internationals graded 30+ in the 2018-21 classes t <= -2 by class and the top 15 by June rank not worse; a pass moves the live international grades and the all-time rows together",
+   "run_hint": "scripts/research/fv_audit_dec07/cbb_players/cuts.py (international tables); scripts/cbb_draftday.py intl_rows"
+  },
+  {
+   "key": "cbb_ret_ftr_drop",
+   "t": "CBB returner FV: free throw rate out of the drivers",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026, read beside a registered joint test and not registered alone: without ftr the top 300 squared error fell .08 on the 2009-16 boards with the class held out (t -2.33, 5 of 8) and .06 forward on 2017-20 (t -2.19, 4 of 4); the joint drop of on3, ftr, rim, power and newcomer top5 failed (forward +1.52, t 1.85), on3 alone is needed (forward +.65 without it, t 2.56), rim, power and top5 moved nothing either way",
+   "due": "2027-07-15",
+   "trigger": "the next full cbb_fit.py refit (selection rerun): ftr, rim, power and newcomer top5 each dropped alone, registered before the run",
+   "gate": "per driver, top 300 squared error on the 2017-21 boards (six-season outcome) not worse without it at t < 2 and the 2009-16 class-held-out error not worse: then it leaves the candidates; Holm over the four",
+   "run_hint": "scripts/research/fv_audit_dec07/cbb_players/t2.py"
+  },
+  {
+   "key": "cbb_draftday_fr_top",
+   "t": "Draft-day FV: one-and-done exits graded 45+",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026: freshman exits graded 45+ on draft day became 1.8 under with the class held out (53.3 given, 51.5 became, n 47, t -1.9) and 3.0 under forward on the six-season outcome (52.2, 49.2, n 45, t -5.4); a map of their own lost (t .60, 1 of 5 folds) and a shrink above 45 (b .94) tied held out (t .44) and won forward (t -2.04, 3 of 4)",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "trigger": "the 2021 exits reach six NBA seasons (a fifth forward class)",
+   "gate": "the shrink above 45 for freshman exits, fit on 2009-16 finals: squared error on finals graded 30+ in the 2017-21 exits t <= -2 by class and 4 of 5, the 45+ band not worse",
+   "run_hint": "scripts/research/fv_audit_dec07/cbb_players/t3.py"
+  },
+  {
+   "key": "cbb_dob_exact_top300",
+   "t": "CBB board: day-precise birth dates for the top 300",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "players",
+   "kind": "data",
+   "how": "hand",
+   "was": "Dec 7 2026: Barttorvik's file carries a day-precise birth date for 29% of 2025-26 players (86% in 2011-12; the rest are Oct 15 of a year) and the live board has one for 34% of rows, 84% of the top 300 and 71% of the top-300 newcomers. Swapping the exact date for the year-only one on the 2017-20 boards moved returners graded 30+ by 1.4 FV on average (14 of 120 by 3 or more) and raised their squared error 182.8 to 192.4. The no-date fallback (18.6 plus years in college) reads 0.82 years young",
+   "due": "2027-01-15",
+   "trigger": "scripts/cbb_dob.py pointed at the top 300 rows with ageEst set (49 on Dec 7), hand pins in data/dob_overrides.json for the rest; the fallback constant set from the class medians of dated players",
+   "gate": "every top-100 row and 95% of the top 300 carry a day-precise date; the fallback's mean error against dated players within 0.1 years",
+   "run_hint": "scripts/research/fv_audit_dec07/cbb_players/gaps.py"
+  },
+  {
+   "key": "cbb_live_k_after_refit",
+   "t": "CBB live board: the minutes weights refit on the Nov 26 model",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "data/cbb_live_fit.json is dated Nov 3 2026 (k 63 newcomers, 128 returners, the reconstruction and the xXPM weights), before the Nov 26 refit put pXPM into the returner drivers and took last-season BPM out; the Dec 2 live maps were fit on top of it (data/cbb_live_cal.json fit stamps cbb_fit Nov 26, cbb_live_fit Nov 3). Not rerun Dec 7: no game logs in the audit container",
+   "due": "2026-12-16",
+   "trigger": "python3 scripts/cbb_live_backtest.py on the current cbb_fit.json, with cbb_odds_minutes_spread (same rows)",
+   "gate": "k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
+   "run_hint": "scripts/cbb_live_backtest.py; scripts/research/cbb_fvdist_dec02/build.py"
+  },
+  {
+   "key": "cfb_dist_odds_form",
+   "t": "CFB FV odds: the 40+ and 50+ chances at FV 40-54, an odds form apart from the location",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "deferred Dec 7 2026: the scorecard still runs hot (class held out, 5,769 rows: FV 40-44 40+ .531 given .450 became; 45-49 .640 and .581; 50-54 50+ .537 and .375, mean 51.8 and 48.5; FV 25-29 cold, 40+ .154 and .189). A third location hinge at 35 failed Oct 26 (top 64 lower in 4 of 5 classes). The rows with the consensus grade are not in the repo and the all-time rows have none, so nothing was fit",
+   "due": "2027-01-15",
+   "trigger": "the distribution rows are rebuilt (node scripts/cfb_fv_refit.mjs --dist=scripts/.cache/fvdist/cfb_rows.json, about 40 minutes with the PFN and DraftTek pulls)",
+   "gate": "one logit slope and intercept a tier (30, 40, 50, 60) on the model's own odds, fit with the class held out inside each outer fold; pooled log loss on the four tiers better with class-clustered t >= 2, most classes, FV 55+ rows not worse; the headline mean is not touched. Cut the same run by consensus-lifted against model-only rows first",
+   "run_hint": "scripts/research/fv_audit_dec07/cfb_players/odds.py shows the table on the all-time rows; the test itself goes in scripts/fv_dist_fit.py beside select_terms (soccer's ODDS_HINGES in scripts/soccer_prospects.py is the form that passed there)"
+  },
+  {
+   "key": "cfb_grade_outcome_recency",
+   "t": "CFB grade to outcome map weighted toward recent draft classes",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "near miss Nov 7 2026 (all-time last seasons, drafts 2018-23, nested half-life): t 2.29, p .035, 4 of 6 classes, top 32 better; failed Holm over 7. The box-era grades (2015-19 drafts) are the confound: they run hot above 40 (Dec 7: 45-50 given 47.6 became 39.9, 60+ 66.2 and 58.4) where the PFN-era grades do not (47.5 and 45.5, 66.8 and 70.6)",
+   "after": "nfl:champ:2028",
+   "lag": 14,
+   "due": "2028-02-27",
+   "est": 1,
+   "trigger": "the 2024 and 2025 drafts have three NFL seasons, so the PFN era alone has six classes",
+   "gate": "same script and grid on PFN-era rows only (seasons 2019 on): one-sided t >= 2 over classes, most classes, top 32 a class not worse",
+   "run_hint": "/mnt/project-files/fv/sweep-nov07/scripts/c2_cfb.py with the season filter s >= 2019"
+  },
+  {
+   "key": "cfb_edge_tier_floor",
+   "t": "CFB EDGE top tiers floored at the measured counts (2.35 a class at 60+ against 3.29)",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "left alone Oct 14 when QB was floored; flooring every position failed Nov 1 (EDGE top 10 over-graded by 8.7). Dec 7 all-time rows, class held out: EDGE graded 50+ given 59.2 became 57.3 (n 39, t -1.0), PFN era 16 rows -2.4, so the EDGE top is not under-graded today",
+   "after": "nfl:champ:2028",
+   "lag": 14,
+   "due": "2028-02-27",
+   "est": 1,
+   "trigger": "the 2024 and 2025 drafts mature (about 20 more EDGE rows graded 50+)",
+   "gate": "FV_TIER_FLOOR with EDGE on the 2020-25 drafts: MSE against the NFL outcome lower in most classes with t >= 2 and the EDGE top 10 not over-graded",
+   "run_hint": "/mnt/project-files/fv/reachability-nov01/cfb_cap.py and cfb_pos.py"
+  },
+  {
+   "key": "cfb_past_early_flag",
+   "t": "CFB past-season grades: a season known not to be his last takes the early spread whatever his years on campus",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "failed Dec 7 2026 on one clause: PFN-era earlier seasons MSE 106.63 to 104.92 (t 9.28, 3 of 3 classes), the 1,158 changed rows 55.46 to 52.40 (t 7.84), box-era rows agree (t 4.47), but rows graded 40+ were worse (374.95 to 377.18, t -1.70; 12 changed rows)",
+   "after": "nfl:champ:2028",
+   "lag": 14,
+   "due": "2028-02-27",
+   "est": 1,
+   "trigger": "two more mature classes of fourth-year players who stayed (the 12 changed rows graded 40+ decide the clause)",
+   "gate": "as registered in scripts/research/fv_audit_dec07/cfb_players/prereg.md T1, every clause",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/cfb_players/t1.py"
+  },
+  {
+   "key": "cfb_pos_grade_outcome",
+   "t": "CFB FV: position terms in the grade to outcome map (QB 30-50, DL and LB 40-50, TE and RB at the top)",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "failed Dec 7 2026: two terms a position on top of the era lines, class held out, MSE 103.86 to 103.12 (t .96, 6 of 9 classes), rows graded 50+ worse (417.2 to 442.8), PFN era 2 of 4. The held-out gaps are local to a band: QB 30-40 given 34.8 became 9.5 less (t -7.4, n 71), DL 40-50 8.2 less (t -8.6, n 60), LB 40-50 10.2 less (t -5.1, n 74), TE 50+ 11.8 less (t -2.75, n 14), RB 50+ 10.7 more (t 2.64, n 26), QB 50+ 7.4 more (t 2.12, n 39)",
+   "after": "nfl:champ:2028",
+   "lag": 14,
+   "due": "2028-02-27",
+   "est": 1,
+   "trigger": "the 2024 and 2025 drafts mature; the terms are fixed now: QB x in 30-50, DL x in 40-50, LB x in 40-50, one offset each, nothing else",
+   "gate": "class held out on all-time rows, clustered t >= 2 on squared error, rows graded 50+ not worse, PFN-era rows alone agree in sign; a pass then goes to FV_QB_MID (1.6 to 1) and the DL and LB tier counts in the refit harness, same gate there",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/cfb_players/t2.py with XP swapped for the three band offsets"
+  },
+  {
+   "key": "cfb_fcs_floor_odds",
+   "t": "CFB FV odds for FCS players and off-board rows at the 20-24 floor",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "deferred Dec 7 2026: the distribution was fit on PFN-qualified FBS seasons and has no low block (basketball has one). The Dec 7 board's odds sum to 444 FCS players reaching 30+ at the seven fit positions over four cohorts where FCS supplies 4.8% of picks (about 21 of 448), and to 1,331 on the whole board against about 448 (40+ 739 against 285, 60+ 257 against 103)",
+   "after": "nfl:draft:2027",
+   "lag": 30,
+   "due": "2027-05-24",
+   "trigger": "FCS seasons 2022-25 (CFBD has every FCS game from 2022) against the 2023-27 drafts: drafted is the 30 rung, so the bottom of the odds can be scored without NFL seasons",
+   "gate": "a low block for cfb in data/fv_dist.json (the share of the fit's above-floor mass an FCS row and an off-board FBS row keep, by grade): held out by draft, log loss on drafted lower with t >= 2, and the board's summed 30+ odds for FCS within a factor of 1.5 of the FCS share of picks",
+   "run_hint": "scripts/fv_dist_fit.py cbb_low_cal is the basketball version; rows from scripts/cfb_fcs_up_fit.py's ESPN pool joined to nflverse picks"
+  },
+  {
+   "key": "cfb_cons_rank_by_date",
+   "t": "CFB consensus rank read by days to the draft (the basketball international rank map's analogue)",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "never run. consFV reads a December consensus rank as if it were a final one and the distribution was fit on DraftTek's final boards; Draft% already reads the board by window (fall, winter, final) from PFF's dated boards 2020-26. On the Dec 7 board, ranks 6-10 carry FV 55.5 where picks 6-10 became 67.0, ranks 11-20 50.8 against 59.8, so the blend is not hot at the top, and the size of the right discount by date is not known",
+   "after": "nfl:draft:2027",
+   "lag": 30,
+   "due": "2027-05-24",
+   "trigger": "PFF's dated boards for the 2020-23 drafts joined to NFL outcomes (the Draft% harness already pulls them), and the first full season of the weekly archive in scripts/data/consensus/cfb",
+   "gate": "the rank a fall board rank predicts on the final board, then consFV on that; held out by draft, squared error on the NFL outcome FV lower with t >= 2, top 32 not worse",
+   "run_hint": "scripts/cfb_draft_pct_backtest.py (PFF board versions) and scripts/cfb_consensus_backtest.py; cbb_intl.py attenuation() is the form"
+  },
+  {
+   "key": "fwd_cfb_consensus_weekly",
+   "t": "CFB consensus weight by position and by month, from the weekly archive",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "forward",
+   "how": "hand",
+   "was": "the archive (scripts/data/consensus/cfb, one file a week from Oct 26 2026) names no retest, and it stopped: the last fresh pull is Nov 16 2026, and the Dec 7 board's ranks equal that pull for 384 of 389 players",
+   "after": "nfl:draft:2027",
+   "lag": 30,
+   "due": "2027-05-24",
+   "trigger": "the 2027 draft is held (ranks by week against the pick), then the NFL outcome three seasons on",
+   "gate": "CONS_W by position group and by month, held out by week block: log pick error lower with t >= 2 against one weight",
+   "run_hint": "scripts/cfb_consensus_backtest.py on scripts/data/consensus/cfb/*.json"
+  },
+  {
+   "key": "hockey_firstyear_fv_coverage",
+   "t": "Provisional FV for first-year CHL and AHL players outside the coming draft class",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "players",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "not run (Dec 7 2026 census: 514 of 634 first-year rows have no FV: 186 of the 2027 class under the provisional display line, 169 of the 2028 and 2029 classes, 157 overage and undrafted)",
+   "due": "2027-01-15",
+   "trigger": "extend the provisional fit's rows (scripts/hockey_provisional.py, draft-eligible seasons 2008-19) to the season before first eligibility and to the second and third years of eligibility, and to undrafted AHL rookies, from the same HockeyTech feeds",
+   "gate": "held out by draft class against a flat 20: squared error better at clustered t >= 2 and in 8 of 12 classes, mean given within 1 FV of mean reached in every band; a group that fails stays at 20 with the provisional tag",
+   "run_hint": "python3 scripts/hockey_provisional.py (fit path); census in scripts/research/fv_audit_dec07/cross/census.py"
+  },
+  {
+   "key": "hockey_rank_map_live",
+   "t": "Hockey draft board: the in-season rank to June slot map, on the live arithmetic and by date",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "players",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "not run (one slope, b .81, from Central Scouting's January North American skater ranks against the June pick, n 1,950, applied to Tankathon's overall rank around the board's mean log rank from October to June)",
+   "due": "2026-12-16",
+   "trigger": "with live_cal_cross_sport: rebuild each 2008-19 class's January board as the live code builds it (slot from rank, NHLe to date shrunk by NHLE_K, live class strength), class held out, and read the top 10, 25 and 64 given against became",
+   "gate": "a top band off by 2+ FV at t >= 2 across classes means the map is refit on the live arithmetic, which ships if the top-64 squared error is better at t <= -2 with the class held out and the forward classes (2016-19) agree in sign",
+   "run_hint": "scripts/data/hockey_rows.json.gz (css mid and final on each row); hockey_prospects.py fit(frozen=True) for the class-out grades"
+  },
+  {
+   "key": "soccer_odds_spread",
+   "t": "Soccer prospect outcome odds at 50+ and 60+: a spread term on this season's minutes share",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "players",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "not run (Dec 7 2026 scorecard read: 50+ odds 2.0 to 3.5 points low at FV 30-39 and 5.1 to 9.7 high at 45-54 on 49,247 held-out rows, 40% of bands inside the interval; hinges at 50+ and 60+ failed Oct 26 at t 1.8 and .9)",
+   "due": "2027-01-15",
+   "trigger": "the next soccer prospects rebuild with the Transfermarkt dump on disk (the same run as soccer_lg_unrated)",
+   "gate": "ranked probability score over the 40+ / 50+ / 60+ tiers, cohort held out, better at clustered t <= -2 and in 6 of 8 cohorts, the top 50 by grade not worse; the headline mean does not change",
+   "run_hint": "python3 scripts/soccer_prospects.py --scorecard --odds (refits only prob)"
+  },
+  {
+   "key": "cfb_board_entrant_shrink",
+   "t": "CFB portal entrants who keep a board grade: is the grade hot for them",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "players",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "not run (Dec 6 2026: off-board entrants needed a shrink of .386 toward 20, t 2.74 post hoc; the 633 graded entrants of the 2027 cycle keep the full board grade)",
+   "due": "2027-05-24",
+   "trigger": "with cfb_portal_prov_unshrunk: join the held-out scorecard rows (FBS player-seasons 2019-22, scripts/.cache/fvdist/cfb_rows.json) to CFBD's portal lists 2021-25 by the shared name key",
+   "gate": "entrants' mean given minus mean reached at least 1.5 FV at clustered t >= 2 by draft class is the finding; a term ships only if squared error on entrants is better at t >= 2, 3 of 4 classes, and non-entrants are unchanged",
+   "run_hint": "node scripts/cfb_fv_refit.mjs --dist=scripts/.cache/fvdist/cfb_rows.json (about 40 min of caches), scripts/data/cfb_portal_hist.json.gz"
+  },
+  {
+   "key": "hockey_outcome_shown_pwar",
+   "t": "Hockey prospect outcome ladder on the pWAR the site shows (calibrated, Nov 28) in place of raw pWAR (pw0)",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "fv",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Dec 7: not a held-out question (a change of target). The ladder is cut on raw pw0: 60 = peak 2.27 raw, 2.72 on the pWAR shown, 3.32 WAR. Rebuilt on the shown column 152 of 538 picks at 40+ change rung, defencemen at 60+ fall from 13 to 5 and at 50+ from 74 to 42 (Hughes 78 to 61, Fox 80 to 64, Matthews 65 to 80); the refit drops the defence term (+1.03 to -.15), keeps chl1 (t 2.07) and loses NHLe growth and pro games at stage 2",
+   "due": "2026-12-16",
+   "trigger": "Noah's call on which column an outcome grade reads; then one refit with VALUE read from pwar",
+   "gate": "none (target definition); after the call rerun the driver selection and every Dec 7 test on the new target",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/hockey/refit_shown_pwar.py <copy of the tree in /tmp>"
+  },
+  {
+   "key": "hockey_top_hinge",
+   "t": "Hockey draft and stage grades of 55+: a hinge that pulls the top back to what those picks became",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7: failed the gate on thin rows (draft t .97, 38 rows; k1 t 1.38, 43; k2 t 1.91, 51, 8 of 12; k3 t 1.15, 15). Sign the same in every fold (c -.22 to -.44) and forward error on the 55+ rows fell at all four (k2 106.0 to 75.8). Top band as graded: draft 60-64 given 62.5 reached 58.1, k2 60+ given 69.2 reached 64.8",
+   "after": "nhl:draft:2027",
+   "lag": 10,
+   "due": "2027-07-05",
+   "est": 1,
+   "trigger": "the 2020 class matures after 2026-27 (a thirteenth class of 55+ rows)",
+   "gate": "prereg.md T3 in scripts/research/fv_audit_dec07/hockey: 55+ rows squared error clustered t >= 2 and two thirds of classes, all rows not worse, forward better",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/hockey/tests.py"
+  },
+  {
+   "key": "hockey_goalie_odds",
+   "t": "Hockey outcome odds with a goalie intercept and slope (P(30+), P(40+), P(50+))",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7: failed. Goalies' P(40+) is given .133 and was .095, P(50+) given .046 and was .080, Star% given .006 and was .027 (7 of 263); the goalie terms put the averages right but class-out log loss did not move (p40 t .07, p50 t .02, p30 t -.98; forward worse at 40 and 50). A goalie outcome has no rung between 32 and 44 (the 50-game gate), so one logistic on the grade cannot fit both",
+   "after": "nhl:draft:2027",
+   "lag": 10,
+   "due": "2027-07-05",
+   "est": 1,
+   "trigger": "the 2020 class matures (about 20 more goalies); or the goalie outcome ladder is redrawn so 40-45 exists for goalies",
+   "gate": "prereg.md T4: class-out log loss t >= 2, 8 of 12 classes, forward better, per rung",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/hockey/tests.py"
+  },
+  {
+   "key": "hockey_league_offsets",
+   "t": "Hockey draft model: one shrunk offset a draft-year league group",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7: failed, class-out t 1.56 (7 of 12), first-64 MSE -1.46 and Spearman +.012 but forward MSE +.04. First 64 picks as graded: QMJHL reached 3.0 under given (t -4.29), WHL -1.6 (t -2.84), NCAA +3.8 (t 2.63), USHL / NTDP +2.3 (t 2.42), other European pro +4.4 (t 3.27)",
+   "after": "nhl:draft:2027",
+   "lag": 14,
+   "due": "2027-07-08",
+   "est": 1,
+   "trigger": "the NHLe refit after 2026-27 (hockey_nhle_ratio) and the 2020 class; run with the factors refit first, since a league offset and a league factor are the same miss",
+   "gate": "prereg.md T5: class-out t >= 2, 8 of 12, first 64 and forward not worse",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/hockey/tests.py"
+  },
+  {
+   "key": "hockey_stage_euro_pro",
+   "t": "Hockey stages 2 to 4: a season in a top European pro league as its own flag (apart from the AHL and NHL), and the low-league flag at stage 3",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7: eur failed at k2 (t 1.76, 7 of 12), k3 (t .86) and k4 (t 1.77); the low-league flag failed at k3 (t 1.15) and shipped at k2 and k4. As graded, other European pro seasons reached 3.5 under given at k2 (t -3.75), 3.3 at k3 (t -6.71), 2.3 at k4 (t -3.48)",
+   "after": "nhl:draft:2027",
+   "lag": 10,
+   "due": "2027-07-05",
+   "est": 1,
+   "trigger": "the 2020 class matures",
+   "gate": "the stage gate: class-out t >= 2 and 8 of 12, first 64 MSE and Spearman, forward MSE and forward first 64 not worse",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/hockey/tests.py"
+  },
+  {
+   "key": "hockey_noline_slot_nhle",
+   "t": "Hockey draft model: a skater with no draft-year line takes his slot's typical NHLe in place of 0",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7: failed (44 rows; no-line rows squared error 62.4 to 59.8, t .90, 6 of 12; forward worse, 27.9 to 47.2). The rows reach 2.4 above their grade (t 1.63). 31 skaters of the 2021 class and 11 of 2026 (ten from Finnish and Swedish junior, pick 25 among them) have no line",
+   "due": "2027-01-15",
+   "trigger": "the missing Finnish and Swedish junior draft-year lines of the 2025 and 2026 classes are filled from a feed that carries them (the fix is the data; the model test waits on enough rows)",
+   "gate": "prereg.md T6",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/hockey/test6.py"
+  },
+  {
+   "key": "fwd_hockey_rank2slot",
+   "t": "Hockey live board: the rank to slot map (b .81, centred on the board's mean log rank) against the June slot",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "fv",
+   "kind": "forward",
+   "how": "hand",
+   "was": "Dec 7: never tested on an overall board. The slope is from Central Scouting's midterm North American skater ranks against the picks of those who were drafted; on those rows ranks 1 to 3 went at a geometric mean pick of 3.0 where the line says 4.6, ranks 31 to 100 at 87.7 where it says 75.7. Today rank 1 of a 92-player board is graded as slot 2.0 and rank 92 as slot 77",
+   "after": "nhl:draft:2027",
+   "lag": 10,
+   "due": "2027-07-05",
+   "est": 1,
+   "ready": {
+    "file": "data/snapshots.json",
+    "key": "logs.boards.weeks",
+    "pass": "ge:28"
+   },
+   "trigger": "the 2027 draft is in: weekly board vintages (scripts/data/snaps/boards, from Nov 28 2026) give the Tankathon rank by date beside the June slot, undrafted board players included",
+   "gate": "log slot error of the live map against a map fit by weeks to the draft on the vintages; with one class it is a reading, a change ships after two classes agree",
+   "run_hint": "scripts/data/snaps/boards hockey rows joined to scripts/data/hockey_rows.json.gz year 2027"
+  },
+  {
+   "key": "hockey_nhle_scoring_level",
+   "t": "Hockey NHLe on the league's scoring level that season (class drift)",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "fv",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Dec 7: not run (needs league goals a game by season; the HockeyTech season cache is not in the repo). Class-out draft grades of 2016-19 reached .76 under given (t -3.12; stages 1 and 2 -1.1, t -4.5), picks 101+ worst (-.74, t -2.78); the CHL points a game of picks 33+ rose from .65 in 2008 to .80 in 2019-21, and the factors are one number a league for all seasons. Class strength reads 4.55 (2023) and 4.36 (2024) against a 2008-19 range of -3.49 to 2.45",
+   "due": "2027-01-31",
+   "trigger": "league-season goals a game for the CHL leagues, USHL, NCAA and the European leagues (HockeyTech standings feeds already used by hockey_provisional.py; league sites)",
+   "gate": "draft model with NHLe over the league-season scoring level in place of NHLe: class-out t >= 2, 8 of 12, first 64 and forward not worse, and the 2016-19 residual closer to 0",
+   "run_hint": "python3 scripts/hockey_fv_drivers.py --pull, then a column in feats()"
+  },
+  {
+   "key": "hockey_prov_refit_pwar",
+   "t": "Hockey provisional grades refit on the board's current outcome",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "fv",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Dec 7: data/hockey_prov_fit.json is dated Nov 4, before the outcome moved to pWAR (Nov 11) and before the Nov 28 refit; the CHL season cache it needs (scripts/.cache/hockey/chl) is not in the repo, so it was not rerun. Its own table reads close (band 22: given 22.7, reached 23.1; band 26: 26.6 against 29.5 on 22 rows)",
+   "due": "2026-12-20",
+   "trigger": "python3 scripts/hockey_fv_drivers.py --pull (HockeyTech, allowed) restores the cache",
+   "gate": "the provisional fit's own class-out rule; ships if the kept set and the calibration table hold",
+   "run_hint": "python3 scripts/hockey_fv_drivers.py --pull && python3 scripts/hockey_provisional.py --fit"
+  },
+  {
+   "key": "cfb_backup_rank_curve",
+   "t": "CFB backup hurdle: a curve in the composite rank",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "failed Dec 7 2026: ln 400 - ln rank and its square in both parts, 2011-19 signees held out by class, MSE 44.47 to 44.36, t 1.43, 7 of 9 classes; ranks 1-41 better by 6.9 (t 1.17); forward (fit 2011-16, scored 2017-19) t 2.27 by player. Ranks 11-25 moved from 34.8 to 36.0 against 38.7 reached",
+   "due": "2027-02-15",
+   "trigger": "the signee rows are rebuilt with the 2020 class (drafts 2023-26 are on file), a tenth fold",
+   "gate": "per-class paired MSE t >= 2, 7 of 10 classes, not worse on composite ranks 1-41, the 2020 class alone has the same sign",
+   "run_hint": "scripts/research/backups_nov18/build.py with CLASSES through 2020, then scripts/research/fv_audit_dec07/recruits_prov/t1_curve.py"
+  },
+  {
+   "key": "cfb_backup_sit_year3",
+   "t": "CFB backups: a third or later season on the roster with no stat line",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026: years 1 and 2 passed (slopes .51 and .255 toward the floor, t 7.04 and 6.37, 4 of 4 classes); year 3 missed (slope .43, MSE 14.65 to 13.27, t 1.55, 3 of 4, ranks 1-143 level); year 4 could not be measured (ESPN's season roster still lists players who left for the draft: 52% of top-41 year-4 sitters were drafted). Linemen were left out (no stat lines)",
+   "after": "nfl:draft:2027",
+   "lag": 30,
+   "due": "2027-05-24",
+   "trigger": "the 2020 class's outcomes are in (a fifth class), with the draft year on each row so a player drafted before the season is dropped, and PFN snap lines for linemen where the archive has them",
+   "gate": "for each year 3, 4 and 5: player-level paired squared error t >= 2 against the shipped step, 4 of 5 classes, not worse on composite ranks 1-143, forward split same sign",
+   "run_hint": "scripts/research/fv_audit_dec07/recruits_prov/pull_gp.py, pull_ros.py, stat_line.py, t2_years.py --roster (add the 2020 class and the draft-year filter)"
+  },
+  {
+   "key": "cfb_recruit_headline_index",
+   "t": "CFB recruit FV headline: the NFL index score in place of year-1 xFV",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "recruits",
+   "kind": "retest",
+   "how": "hand",
+   "was": "deferred Dec 7 2026 (a definition, Noah's call): on 2011-19 signees held out by class the class table's xFV (year 1, sitters counted at 20) gave the top six a class 33.0 where they reached 47.1 and the next 35 29.0 against 37.6, and gave the bottom tier 22.3 against 20.7; squared error 50.05 against 44.55 for the index score the stars are cut on (t 13.29, 9 of 9 classes; top 41 a class 8 of 9, t 3.49)",
+   "due": "2027-01-31",
+   "trigger": "Noah's call on which number is a recruit's FV; then the class score rerun on it",
+   "gate": "the class score (scripts/research/class_score_nov26) on index FV sums against xFV sums: held-out team value not worse (t > -2) before class points move; the headline itself needs no further gate than the calibration on file",
+   "run_hint": "scripts/research/fv_audit_dec07/recruits_prov/calib.py (calib_cfb.json summary.x1_minus_idx)"
+  },
+  {
+   "key": "cbb_recruit_train_window",
+   "t": "CBB recruit FV: training classes through 2018",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "recruits",
+   "kind": "retest",
+   "how": "hand",
+   "was": "deferred Dec 7 2026: TRAIN is 2009-16 and 2017-18 are the forward look; the 2017 and 2018 classes have eight and seven NBA seasons. Forward ranks 11-25 were given 32.9 and stand at 36.5 (n 30), ranks 1-5 level. The ladder retest (cbb_recruit_ladder) is registered on 2017-18 as forward, so the window cannot move before it runs",
+   "after": "nba:champ:2027",
+   "lag": 14,
+   "due": "2027-07-04",
+   "est": 1,
+   "trigger": "cbb_recruit_ladder has run; then TRAIN 2009-18, forward 2019-20",
+   "gate": "the refit's class-held-out squared error on 2009-16 not worse than the shipped fit's, and 2019-20 forward squared error better at t >= 2 by player",
+   "run_hint": "scripts/cbb_recruit_fit.py --offline with TRAIN / FORWARD moved (outputs pointed away from data/ until it passes)"
+  },
+  {
+   "key": "tennis_gapmx_2027",
+   "t": "Tennis prospects: gap to the best rating of his age (gapmx)",
+   "sp": [
+    "Tennis"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026 year-end retest: ATP gain .106 (t 2.25, p .018, 15 of 20 birth years), WTA .097 (t 2.21, p .020, 15 of 20), forward top 50 not worse on either tour. Passed its own gate and missed Holm over the family of five (p .0183 against .0167).",
+   "due": "2027-12-06",
+   "trigger": "Births 1999 complete at the 2027 year-end ranking.",
+   "gate": "Same as registered: birth-year-out gain t >= 2 on both tours, wins in most folds, forward top 50 not worse, Holm inside the year-end family.",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/soccer_tennis_cs2/tn_yearend.py with folds 1979-99 after tn_common.py reads the 2027 year-end ranks"
+  },
+  {
+   "key": "tennis_recency_h4_atp_2027",
+   "t": "Tennis prospects: four-season recency weights (ATP)",
+   "sp": [
+    "Tennis"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026: ATP gain .391 (t 2.31, p .0205, 9 of 12), top 50 37.81 to 37.83, births 1998 +1.20; missed Holm. WTA failed (t .11, births 1998 -.77).",
+   "due": "2027-12-06",
+   "trigger": "Births 1999 complete at the 2027 year-end ranking.",
+   "gate": "Registered gate, ATP only: t >= 2, top 50 not worse, the newest birth year better, Holm inside the family.",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/soccer_tennis_cs2/tn_yearend.py (recency block)"
+  },
+  {
+   "key": "tennis_gluck_2027",
+   "t": "Tennis prospects: Glicko rating inputs (gluck)",
+   "sp": [
+    "Tennis"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026: ATP gain .105, t 1.95, 9 of 20 (failed). WTA gain .186, t 2.67, 13 of 20, but the forward top 50 was worse by .084 (failed).",
+   "due": "2027-12-06",
+   "trigger": "Births 1999 complete at the 2027 year-end ranking.",
+   "gate": "Registered gate.",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/soccer_tennis_cs2/tn_yearend.py"
+  },
+  {
+   "key": "tennis_wta_young_bands",
+   "t": "WTA prospects: grades of 50-55 and ages under 20 run high",
+   "sp": [
+    "Tennis"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026 diagnostic, birth-year-out: WTA rows graded 50-55 given 52.1, became 46.9 (t -2.5); graded 40+ at 18-19 -3.5 (t -2.6), at 19-20 -2.9 (t -2.4), at 21-22 +2.7 (t 3.4). The age x top slope failed (t 1.32). ATP rows graded 40+ at 14-17 ran 12.1 low (t 3.6, n 30).",
+   "trigger": "Next tennis refit.",
+   "gate": "A registered age x grade form: birth-year-out t >= 2, forward birth year agrees, top 50 not worse.",
+   "run_hint": "calibration tables in scripts/research/fv_audit_dec07/soccer_tennis_cs2/tn_yearend.json",
+   "due": "2027-12-06",
+   "est": 1
+  },
+  {
+   "key": "tennis_atp_recent_births_hot",
+   "t": "ATP prospects: births 1994-98 graded 40+ became 3 to 8 FV less",
+   "sp": [
+    "Tennis"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026: finished-births fit, rows graded 40+: births 1994-97 given 49.5, became 46.5 (t -2.3); births 1998 forward given 49.8, became 42.0 (t -2.8, 19 players). The unfinished-careers fit plus trees still gave 48.0 against 40.2 on 60 rows. Outcomes of these births miss ages 28 on.",
+   "due": "2027-12-06",
+   "trigger": "Births 1999 complete at the 2027 year-end ranking; check again with ages 28 to 30 on file.",
+   "gate": "Diagnostic: bias of rows graded 40+ inside 2 standard errors on the two newest finished birth years.",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/soccer_tennis_cs2/tn_tree_td.py"
+  },
+  {
+   "key": "soccer_lg_unrated_rescope",
+   "t": "Soccer prospects: unrated leagues (re-scope of soccer_lg_unrated)",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026: not run (the rows need the Transfermarkt dump, over 45 minutes). lg_share left the linear half at the Nov 11 fit (t 1.5, 5 of 8) and lives only in the trees; about 22 of the board's top 2,000 play mainly in the named unrated senior leagues.",
+   "trigger": "Next soccer prospect refit with the dump on the runner.",
+   "gate": "As registered for soccer_lg_unrated; if under 30 board players are touched, close it.",
+   "run_hint": "python3 scripts/soccer_prospects.py --fit with the league table extended",
+   "due": "2027-07-01",
+   "est": 1
+  },
+  {
+   "key": "soccer_prospect_oof_rows",
+   "t": "Soccer prospects: save cohort-out rows at the fit",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "fv",
+   "kind": "data",
+   "how": "hand",
+   "was": "Dec 7 2026: the fit file keeps only band scorecards (slope 1.01, bias -.04), so FV given against reached by position, age and league tier could not be cut. The frozen past file is selected on outcome.",
+   "trigger": "Next soccer prospect refit.",
+   "gate": "No gate: --fit writes player, season, age, position group, league, cohort-out grade, odds and outcome to scripts/data.",
+   "run_hint": "scripts/soccer_prospects.py --fit",
+   "due": "2027-07-01",
+   "est": 1
+  },
+  {
+   "key": "soccer_odds_p50_hinge",
+   "t": "Soccer prospects: P(50+) cold at 30-39 and hot at 50-54",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Scorecard at the Nov 11 fit: P(50+) .058 given against .078 at FV 30-34, .133 against .168 at 35-39, .689 against .592 at 50-54 (CI .547 to .635); P(60+) .237 against .183 at 50-54; P(30+) .914 against .831 at 40-44. The hinge failed at t 1.8 on Oct 26, before the tree blend.",
+   "trigger": "Next soccer prospect refit.",
+   "gate": "Cohort-out log loss t <= -2 for the odds with the hinge, bands inside their intervals.",
+   "run_hint": "ODDS_HINGES in scripts/soccer_prospects.py",
+   "due": "2027-07-01",
+   "est": 1
+  },
+  {
+   "key": "soccer_unfinished_training",
+   "t": "Soccer prospects: training on unfinished careers",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "The ATP form trained on unfinished careers passed forward twice (Nov 9, and Dec 7 2026: 35.49 to 31.80, t 3.90). Soccer trains on 2013-20 seasons only, so young ages come from 2013-15. The Nov 9 soccer run could not be made.",
+   "trigger": "Next soccer prospect refit with the dump on the runner.",
+   "gate": "As-of walk-forward by season, t >= 2 clustered by cohort, top band not worse.",
+   "run_hint": "td_hurdle in scripts/tennis_prospects.py is the pattern",
+   "due": "2027-07-01",
+   "est": 1
+  },
+  {
+   "key": "cs2_prospect_centred_gap",
+   "t": "CS2 prospects: centred line on a second pair of cutoffs",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026 (C1): the line on ratings centred on the S-tier pool, fit on the 2024-10 cutoff and scored on 2025-10 (666 players): squared error in FV 30.98 to 24.64 (t -6.76), bias 2.63 to .33 (t 1.68), top tenth 28.99 to 21.82. One split and a proxy pool. On the script's own split (775 players) 28.77 to 26.32, t -4.47, bias t 1.79.",
+   "trigger": "A cutoff 12 months after the last fit cutoff with a full outcome year, inside the lockbox rule (season-end scoring only for windows past Nov 11 2026).",
+   "gate": "Same gate: t <= -2 over players, bias |t| < 2, top tenth not worse.",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/soccer_tennis_cs2/cs2_c1.py with the later cutoffs",
+   "due": "2027-03-01",
+   "est": 1
+  },
+  {
+   "key": "cs2_reach_centred",
+   "t": "CS2 prospects: T1% on a centred rating",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026: the stored reach line was fit on ratings with 6 opponent passes and read 32-pass ratings: mean T1% .777 over 416 prospects against a held rate of 5.5%. The refit gives about .20. The reach line still reads the raw rating, whose level moved 2.58 to 2.94 across the file.",
+   "trigger": "Next CS2 player fit.",
+   "gate": "Held log loss t <= -2 against the raw-rating reach line, mean given inside 2 standard errors of the rate.",
+   "run_hint": "reach_fit in scripts/cs2_players.py prospect_fit",
+   "due": "2027-01-05",
+   "est": 1
+  },
+  {
+   "key": "cs2_fit_params_guard",
+   "t": "CS2: fail the build when the rating settings and the fitted lines differ",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 1 to Dec 7 2026: 32 opponent passes shipped with only --game rerun, so the prospect, reach and aging lines (fit at 6 passes) graded prospects 4.5 FV low (5.9 in the top 25).",
+   "due": "2026-12-14",
+   "trigger": "With the refit.",
+   "gate": "No gate: store the params each block was fit on and stop build() when they differ from params.",
+   "run_hint": "scripts/cs2_players.py fit() / build()"
+  },
+  {
+   "key": "cs2_lockbox_cutoffs",
+   "t": "CS2: cap fit cutoffs so outcome windows stay before Nov 11 2026",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "prospect_fit, aging_fit and cs2_proj_research walk cutoffs to last - 365 and the keep rule reads the held ones. From the Feb 1 2027 monthly fit the 2026-01-01 cutoff's outcome year runs past Nov 11 2026.",
+   "due": "2027-01-25",
+   "trigger": "Before the Feb 1 2027 fit.",
+   "gate": "No gate: cutoffs with T + 365 after 2026-11-10 are left out of tuning and selection until season-end scoring.",
+   "run_hint": "the cuts loop in prospect_fit"
   }
  ]
 }

@@ -1,0 +1,16 @@
+picks 2541 outcome FV mean 29.75 cuts [(80, 4.05), (75, 3.78), (70, 3.3), (65, 2.98), (60, 2.27), (55, 1.71), (50, 1.05), (45, 0.66), (40, 0.28)]
+slot-only LOCO mse 90.52
+  + nhle  mse 87.29  {'gain': 3.235, 't': 4.02, 'wins': 9, 'of': 12}
+  + bm  mse 86.78  {'gain': 0.509, 't': 3.3, 'wins': 10, 'of': 12}
+  + cs (forced: class strength) {'gain': 0.028, 't': 0.29, 'wins': 6, 'of': 12}
+kept ['ls', 'ls2', 'D', 'G', 'nhle', 'bm', 'cs'] mse 86.75 vs slot 90.52
+{'const': 57.2912, 'ls': -7.085, 'ls2': -0.0054, 'D': 0.9822, 'G': 3.5313, 'nhle': 5.421, 'bm': 1.2035, 'cs': 1.0491}
+[{'band': 20, 'n': 802, 'pred': 23.0, 'real': 23.7, 'nhl': 0.246}, {'band': 25, 'n': 804, 'pred': 27.2, 'real': 26.7, 'nhl': 0.409}, {'band': 30, 'n': 454, 'pred': 32.1, 'real': 31.1, 'nhl': 0.639}, {'band': 35, 'n': 220, 'pred': 37.3, 'real': 38.2, 'nhl': 0.882}, {'band': 40, 'n': 121, 'pred': 42.2, 'real': 43.6, 'nhl': 0.959}, {'band': 45, 'n': 65, 'pred': 47.4, 'real': 48.4, 'nhl': 1.0}, {'band': 50, 'n': 37, 'pred': 52.3, 'real': 52.8, 'nhl': 1.0}, {'band': 55, 'n': 17, 'pred': 57.6, 'real': 59.4, 'nhl': 1.0}, {'band': 60, 'n': 12, 'pred': 63.1, 'real': 57.2, 'nhl': 1.0}, {'band': 65, 'n': 8, 'pred': 68.0, 'real': 69.6, 'nhl': 1.0}]
+stage 1 ['fv0', 'nh', 'wjc', 'G', 'nh_na', 'nhgrow', 'gsvc'] mse 78.48 vs draft grade 86.95
+  + preseason mse 76.66 {'gain': 1.822, 't': 3.17, 'wins': 10, 'of': 12}
+stage 2 ['fv0', 'nh', 'wjc', 'G', 'low', 'nh_na', 'nhgrow', 'progp', 'D', 'gsvc'] mse 67.6 vs draft grade 86.95
+  + preseason mse 62.64 {'gain': 4.957, 't': 3.46, 'wins': 9, 'of': 12}
+stage 3 ['fv0', 'nany', 'nh', 'G', 'progp', 'D', 'age', 'nh_na', 'comp', 'nhgrow', 'gsvc'] mse 50.42 vs draft grade 83.41
+stage 4 ['fv0', 'nany', 'war', 'nh', 'G', 'low', 'D', 'gp', 'age', 'dur', 'comp', 'gsvc'] mse 33.05 vs draft grade 75.67
+  + preseason mse 30.06 {'gain': 2.985, 't': 3.87, 'wins': 10, 'of': 12}
+rank2slot {'a': 1.033, 'b': 0.811, 'sd': 0.574, 'n': 1950} nhleSlot [-1.772, 14.178] comp pools {3: 2417, 4: 2316}

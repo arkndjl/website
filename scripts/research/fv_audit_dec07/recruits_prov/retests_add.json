@@ -1,0 +1,59 @@
+[
+ {
+  "key": "cfb_backup_rank_curve",
+  "t": "CFB backup hurdle: a curve in the composite rank",
+  "sp": ["CFB"],
+  "ar": "fv",
+  "kind": "retest",
+  "how": "hand",
+  "was": "failed Dec 7 2026: ln 400 - ln rank and its square in both parts, 2011-19 signees held out by class, MSE 44.47 to 44.36, t 1.43, 7 of 9 classes; ranks 1-41 better by 6.9 (t 1.17); forward (fit 2011-16, scored 2017-19) t 2.27 by player. Ranks 11-25 moved from 34.8 to 36.0 against 38.7 reached",
+  "due": "2027-02-15",
+  "trigger": "the signee rows are rebuilt with the 2020 class (drafts 2023-26 are on file), a tenth fold",
+  "gate": "per-class paired MSE t >= 2, 7 of 10 classes, not worse on composite ranks 1-41, the 2020 class alone has the same sign",
+  "run_hint": "scripts/research/backups_nov18/build.py with CLASSES through 2020, then scripts/research/fv_audit_dec07/recruits_prov/t1_curve.py"
+ },
+ {
+  "key": "cfb_backup_sit_year3",
+  "t": "CFB backups: a third or later season on the roster with no stat line",
+  "sp": ["CFB"],
+  "ar": "fv",
+  "kind": "retest",
+  "how": "hand",
+  "was": "Dec 7 2026: years 1 and 2 passed (slopes .51 and .255 toward the floor, t 7.04 and 6.37, 4 of 4 classes); year 3 missed (slope .43, MSE 14.65 to 13.27, t 1.55, 3 of 4, ranks 1-143 level); year 4 could not be measured (ESPN's season roster still lists players who left for the draft: 52% of top-41 year-4 sitters were drafted). Linemen were left out (no stat lines)",
+  "after": "nfl:draft:2027",
+  "lag": 30,
+  "due": "2027-05-24",
+  "trigger": "the 2020 class's outcomes are in (a fifth class), with the draft year on each row so a player drafted before the season is dropped, and PFN snap lines for linemen where the archive has them",
+  "gate": "for each year 3, 4 and 5: player-level paired squared error t >= 2 against the shipped step, 4 of 5 classes, not worse on composite ranks 1-143, forward split same sign",
+  "run_hint": "scripts/research/fv_audit_dec07/recruits_prov/pull_gp.py, pull_ros.py, stat_line.py, t2_years.py --roster (add the 2020 class and the draft-year filter)"
+ },
+ {
+  "key": "cfb_recruit_headline_index",
+  "t": "CFB recruit FV headline: the NFL index score in place of year-1 xFV",
+  "sp": ["CFB"],
+  "ar": "recruits",
+  "kind": "retest",
+  "how": "hand",
+  "was": "deferred Dec 7 2026 (a definition, Noah's call): on 2011-19 signees held out by class the class table's xFV (year 1, sitters counted at 20) gave the top six a class 33.0 where they reached 47.1 and the next 35 29.0 against 37.6, and gave the bottom tier 22.3 against 20.7; squared error 50.05 against 44.55 for the index score the stars are cut on (t 13.29, 9 of 9 classes; top 41 a class 8 of 9, t 3.49)",
+  "due": "2027-01-31",
+  "trigger": "Noah's call on which number is a recruit's FV; then the class score rerun on it",
+  "gate": "the class score (scripts/research/class_score_nov26) on index FV sums against xFV sums: held-out team value not worse (t > -2) before class points move; the headline itself needs no further gate than the calibration on file",
+  "run_hint": "scripts/research/fv_audit_dec07/recruits_prov/calib.py (calib_cfb.json summary.x1_minus_idx)"
+ },
+ {
+  "key": "cbb_recruit_train_window",
+  "t": "CBB recruit FV: training classes through 2018",
+  "sp": ["CBB"],
+  "ar": "recruits",
+  "kind": "retest",
+  "how": "hand",
+  "was": "deferred Dec 7 2026: TRAIN is 2009-16 and 2017-18 are the forward look; the 2017 and 2018 classes have eight and seven NBA seasons. Forward ranks 11-25 were given 32.9 and stand at 36.5 (n 30), ranks 1-5 level. The ladder retest (cbb_recruit_ladder) is registered on 2017-18 as forward, so the window cannot move before it runs",
+  "after": "nba:champ:2027",
+  "lag": 14,
+  "due": "2027-07-04",
+  "est": 1,
+  "trigger": "cbb_recruit_ladder has run; then TRAIN 2009-18, forward 2019-20",
+  "gate": "the refit's class-held-out squared error on 2009-16 not worse than the shipped fit's, and 2019-20 forward squared error better at t >= 2 by player",
+  "run_hint": "scripts/cbb_recruit_fit.py --offline with TRAIN / FORWARD moved (outputs pointed away from data/ until it passes)"
+ }
+]

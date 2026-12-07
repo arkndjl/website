@@ -459,6 +459,25 @@
   rate. Descriptive until the NFL's Jan 15 deadline (early reports are mostly players leaving); retest `dect_actual_choices` (due Jan 20 2027) reads the whole class
   and the early entry list, and feeds the selection check in scripts/dect.py. CBB (declares, withdraws by the NCAA date, Mar 15 to May 28) is retest `cbb_declare_tracker`.
 
+## FV audit (Dec 7; scripts/research/fv_audit_dec07/README.md)
+
+- Hockey draft model reads birth month (`bm`, -1 January to +1 December; t 3.19) and stages 2 and 4 a season in a league under
+  the pro cut outside the CHL and NCAA (`low`). `--fit` writes the scorecard with every fit; after any `--fit` run
+  `python3 scripts/fv_scale.py --fit --restate` (the knots in data/fv_scale.json follow the boards' held-out tables).
+- CFB roster backups: a first or second year with no ESPN stat line that season is graded 20 + slope x (hurdle - 20)
+  (`years.slope` in data/cfb_backup_fit.json, .51 and .255; t 7.04 and 6.37). The grader reads each such backup's season line
+  first (`refreshLines` in scripts/cfb_espn_backups.mjs -> scripts/data/cfb_backup_lines.json; any nonzero stat, never
+  `gamesPlayed`, which ESPN leaves empty before 2023); one who played, a lineman, or one whose line could not be read keeps
+  the class and age step. Year 3 failed (retest `cfb_backup_sit_year3`).
+- Tennis: the ATP headline is half the hurdle and half the tree blend (`TREE_TOURS`; registered retest `tennis_year_end`,
+  t 3.09); WTA stays the hurdle alone. The trees are dumped into the fit file, so the live build needs numpy only.
+- CS2: the prospect, reach and aging lines are fit on the rating as it is run; after any change to the rating's settings
+  (`DEF` in scripts/cs2_players.py) run `python3 scripts/cs2_players.py --fit` and `scripts/cs2_proj_research.py` the same day.
+- A source that falls back to its cached pull has to say so somewhere a person reads: the CFB consensus page renamed two
+  fields on Nov 16 and half of every ranked prospect's grade was three weeks old before the audit found it.
+- Open with Noah: the hockey outcome ladder on the shown pWAR, the CBB bottom rung since two-way contracts, the CFB recruit
+  headline on the index (retests `hockey_outcome_shown_pwar`, `cbb_nba_rung_two_way`, `cfb_recruit_headline_index`).
+
 ## Mocks, projected trades and UDFAs (audit of Dec 7; `scripts/research/mocks_dec07/`, `prereg.md` first)
 
 - NFL UDFA team (`UDFA_FIT` in scripts/cfb_teams.mjs, `data/nfl_udfa_fit.json`): the team beside an undrafted player is the likeliest
