@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-07",
-"n":185,
+"n":186,
 "count":{
 "watching":1,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":1,
 "shipped":5,
 "due":1,
-"waiting":174
+"waiting":175
 },
 "next":[
 "understat_return",
@@ -167,6 +167,7 @@
 "ledger":"tennis_year_end",
 "due":"2026-12-07",
 "est":0,
+"issue":1663,
 "state":"due"
 },
 {
@@ -1546,6 +1547,22 @@
 "gate":"Holm across the family",
 "due":"2027-05-25",
 "est":1,
+"state":"waiting"
+},
+{
+"key":"cfb_starter_vs_pedigree",
+"t":"CFB FV: a starting season against recruiting pedigree for quarterbacks and every other position",
+"sp":[
+"CFB"
+],
+"ar":"fv",
+"kind":"retest",
+"how":"hand",
+"was":"deferred Dec 7 2026: the board's starters (20 to 30 given 20.6 became 20.8, drafts 2015-23) and the backup hurdle (QB ranks 42-143 became 26.4) are each calibrated, so Bailey's 21 under backups in the 30s matches what each group became; the joint sample needs a full rebuild",
+"trigger":"a hand run of the full 2014-22 rebuild with snaps and undrafted signees in one table",
+"gate":"QB paired squared error t >= 2 and 6 of 9 classes held out, other positions by Holm; no 2026-27 outcomes",
+"due":"2027-05-31",
+"est":0,
 "state":"waiting"
 },
 {
