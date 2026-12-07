@@ -1592,11 +1592,41 @@ const MAX_BONUS0 = Math.max(NEED_W, SPEC_NEED_LN * (1 - SPEC_CENTER)) + 1e-9;
 // draft-team, 3/3 drafts); as a logit, +.144 log-lik a pick (t 4.52). scripts/research/sweep_nov19/cfb/meetings.py
 // and meetings_weight.py. 0 for every player until the draft year's page exists (winter).
 const MEET_LN = [0, 1.75, 3.0];
-// UDFA signings: after round 7 the best prospects left (by xPick) sign where they can play: each, in order, goes
-// to the team with the biggest need left at his room after the draft (the picks fill it as in the mock), less what it
-// already added there in the draft and in this list (UDFA_CROWD per signing). A projection from need, not backtested:
-// the replay's needs need contract data the public file has only through 2022
-const UDFA_N = 32, UDFA_CROWD = 0.25;
+// UDFA signings: after round 7 the best prospects left (by xPick), each with the team likeliest to sign him. Where
+// undrafted rookies signed in 2017-25 (4,289 first deals, nflverse contracts; scripts/research/mocks_dec07/udfa.py,
+// data/nfl_udfa_fit.json), held out by draft: a team that drafted at his position group is less likely for each
+// player it took there (dr, t 5.45, 9 of 9 drafts) and a team within 150 miles of his college is about twice as
+// likely (local, t 3.82, 8 of 9). The need at his room, which placed him before, predicts nothing (t -0.62; the old
+// rule's first choice hit 2.8% of the 32 largest guarantees a year against 3.1% by chance), nor do the picks a team
+// made, its UDFA habit, the bodies in the room or his college's pipeline to the team. So the team is the best of
+// dr x (drafted + signed in this list at his group) + local, his chance there is that utility's share of the 32
+// (sign), and a tie goes to the team with fewer signings in this list, then to the bigger need (a tie-break, no weight)
+const UDFA_N = 32;
+const UDFA_FIT = (() => {
+  try { const f = JSON.parse(fs.readFileSync(new URL('../data/nfl_udfa_fit.json', import.meta.url), 'utf8')); return { dr: f.fit.dr, local: f.fit.local, miles: f.miles }; }
+  catch { return { dr: -0.2155, local: 0.7213, miles: 150 }; }
+})();
+// NFL team homes (ESPN codes) and FBS campuses (data/cfb_venues.json), for the local term
+const NFL_HOME = { ARI: [33.53, -112.26], ATL: [33.76, -84.40], BAL: [39.28, -76.62], BUF: [42.77, -78.79], CAR: [35.23, -80.85], CHI: [41.86, -87.62],
+  CIN: [39.10, -84.52], CLE: [41.51, -81.70], DAL: [32.75, -97.09], DEN: [39.74, -105.02], DET: [42.34, -83.05], GB: [44.50, -88.06], HOU: [29.68, -95.41],
+  IND: [39.76, -86.16], JAX: [30.32, -81.64], KC: [39.05, -94.48], LV: [36.09, -115.18], LAC: [33.95, -118.34], LAR: [33.95, -118.34], MIA: [25.96, -80.24],
+  MIN: [44.97, -93.26], NE: [42.09, -71.26], NO: [29.95, -90.08], NYG: [40.81, -74.07], NYJ: [40.81, -74.07], PHI: [39.90, -75.17], PIT: [40.45, -80.02],
+  SF: [37.40, -121.97], SEA: [47.60, -122.33], TB: [27.98, -82.50], TEN: [36.17, -86.77], WSH: [38.91, -76.86] };
+let CAMPUS = null;
+const campusOf = school => {
+  if (!CAMPUS) {
+    CAMPUS = new Map();
+    try {
+      for (const t of JSON.parse(fs.readFileSync(new URL('../data/cfb_venues.json', import.meta.url), 'utf8')).teamsFbs || [])
+        if (t.location?.latitude != null) CAMPUS.set(t.school, [t.location.latitude, t.location.longitude]);
+    } catch {}
+  }
+  return CAMPUS.get(school) || null;
+};
+const milesBetween = (a, b) => {
+  const r = Math.PI / 180, h = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2;
+  return 3959 * 2 * Math.asin(Math.sqrt(h));
+};
 function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise = null) {
   const conv = mode === 'conv';
   const P = { ...DEFAULT_PRIORS, ...(priors || {}) };
@@ -1806,24 +1836,27 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
       cons: pl.consRk ?? null, xPick: Math.round(pl._x), ...(conv ? { fvM: Math.round(meanAt(pl, gradeX(pl) - (pl.consAdj ?? 0))), mRk: pl._mRk } : {}) });
   }
   if (noise) { for (const p of pool) { delete p._dv; delete p._mRk; delete p._x; } return { picks }; }
-  // UDFA signings: the best left, each to the team with the most room for him (UDFA_*)
+  // UDFA signings: the best left, each with his likeliest team (UDFA_FIT)
   const signed = {}, udfa = [];
   for (const p of byX) {
     if (udfa.length >= UDFA_N) break;
     if (taken.has(p) || p._x >= 1e4 || p.draft27 !== true) continue;
-    const pos = p.pos, nk = pos === 'OL' ? olRooms(p)[0]?.[0] || 'G' : pos;
-    let best = null;
+    const pos = p.pos, nk = pos === 'OL' ? olRooms(p)[0]?.[0] || 'G' : pos, home = campusOf(p.team);
+    const cand = [];
     for (const t of Object.keys(tank.teams || {})) {
-      const tn = needOf(t), drafted = (teamPos[t] || []).filter(x => x === pos).length, adds = (signed[t] || []).filter(x => x === pos).length;
-      const v = (tn[nk]?.score ?? 0) - UDFA_CROWD * (drafted + adds) - 0.05 * (signed[t]?.length || 0);
-      if (!best || v > best.v) best = { t, v, need: tn[nk]?.score ?? 0, drafted };
+      const drafted = (teamPos[t] || []).filter(x => x === pos).length, adds = (signed[t] || []).filter(x => x === pos).length;
+      const mi = home && NFL_HOME[t] ? milesBetween(home, NFL_HOME[t]) : null, local = mi != null && mi <= UDFA_FIT.miles;
+      cand.push({ t, v: UDFA_FIT.dr * (drafted + adds) + (local ? UDFA_FIT.local : 0), drafted, adds, mi: local ? Math.round(mi) : null,
+        n: signed[t]?.length || 0, need: needOf(t)[nk]?.score ?? 0 });
     }
-    if (!best) break;
+    if (!cand.length) break;
+    const sum = cand.reduce((a, c) => a + Math.exp(c.v), 0);
+    const best = cand.sort((a, b) => b.v - a.v || a.n - b.n || b.need - a.need)[0];
     (signed[best.t] ||= []).push(pos);
-    const tn = needOf(best.t); if (tn[nk]) tn[nk].score *= 1 - 0.15 / (NFL_STARTERS[nk] || 1);
     udfa.push({ rank: udfa.length + 1, team: best.t, teamName: tank.teams[best.t]?.name || best.t, name: p.name, pos, group: nk, spot: olSpot(p.spot),
       school: p.team, logo: p.logo, fv: p.fv, plus: p.plus, fcs: p.div === 'FCS' || null, cls: p.cls, xPick: Math.round(p._x), cons: p.consRk ?? null,
-      why: `${nk} need ${best.need.toFixed(2)}${best.drafted ? `, ${best.drafted} ${pos} drafted` : ', none drafted'}` });
+      sign: Math.round(Math.exp(best.v) / sum * 1000) / 1000, local: best.mi,
+      why: `${best.mi != null ? `${best.mi} ${best.mi === 1 ? 'mile' : 'miles'} from campus, ` : ''}${best.drafted ? `${best.drafted} ${pos} drafted` : `no ${pos} drafted`}${best.adds ? `, ${best.adds} signed` : ''}` });
   }
   // where each pick sits on our draft-eligible big board, by FV (positive = taken earlier than we have him);
   // reach and value come from the other mock (mockDrafts)

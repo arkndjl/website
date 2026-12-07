@@ -143,6 +143,62 @@ def trade_pct(h):
     }
 
 
+def trade_pct_nhl(h):
+    f = h.J('data/nhl_trade_fit.json')
+    mk = h.J('data/hockey_mock.json')
+    n1 = sum(1 for k in mk['pred'] if k['round'] == 1)
+
+    def p(pick, held):
+        lp = math.log(pick)
+        x = {'lnpick': lp, 'ln2': lp * lp, 'r2': float(pick > n1), 'npk': math.log(max(held, 1))}
+        return 1 / (1 + math.exp(-(f['b'][0] + sum(b * x[k] for b, k in zip(f['b'][1:], f['keys'])))))
+    q = sorted(mk['pred'], key=lambda k: -(k.get('trade') or {}).get('p', 0))[:10]
+    hd, ex = f['held'], (mk.get('trades') or {}).get('expected') or {}
+    return {
+        'stands': 'trade chance · NHL draft',
+        'ab': 'Trade%',
+        'what': 'The chance an NHL draft pick in the first two rounds changes hands on draft day.',
+        'use': 'The Trade% column of the predictive hockey mock, and the dashed tag on the likeliest picks in each round.',
+        'f': ['logit = a + b ln pick + c (ln pick)²', '+ d round 2 + e ln picks the holder has', 'dashed tag: the top picks in a round, as many as expected'],
+        'test': {'t': f"log loss · drafts {f['drafts'][0]}-{f['drafts'][1]}, one held out at a time", 'lo': True, 'unit': '',
+                 'rows': [['Trade%', hd['ll'], 1], ['slot only', hd['llSlot'], 0], ['flat rate', hd['llFlat'], 0]],
+                 'n': f"{f['picks']:,} picks · t = {hd['tFlat']} vs flat ({hd['wonFlat']}/{hd['of']} drafts), {hd['tSlot']} vs slot"},
+        'viz': {'kind': 'line', 't': 'Trade% by pick and picks held', 'x': 'pick', 'y': 'chance, %', 'ylo': 0,
+                'series': [{'n': 'holder has 1 pick', 'pts': [[i, round(100 * p(i, 1), 1)] for i in range(1, 2 * n1 + 1)]},
+                           {'n': 'holder has 4', 'pts': [[i, round(100 * p(i, 4), 1)] for i in range(1, 2 * n1 + 1)]}], 'marks': [[n1 + .5, 'round 2']]},
+        'top': {'t': f"likeliest picks to move · predictive mock · {mk['asof'][:10]}", 'unit': '%', 'dec': 0,
+                'rows': [[k['name'], f"pick {k['pick']}", k['team'], pct(k['trade']['p']), 'projected' if k['trade'].get('proj') else None, None] for k in q]},
+        'foot': f"real trades a draft: {f['perRound']['R1']['actual']:.1f} in round 1, {f['perRound']['R2']['actual']:.1f} in round 2"
+                + (f" · expected on this order: {ex['R1']:.1f} and {ex['R2']:.1f}" if ex else '') + ' · Wikipedia draft pages',
+    }
+
+
+def sign_pct(h):
+    f = h.J('data/nfl_udfa_fit.json')
+    mk = h.J('data/cfb_mock_pred.json')
+    b, hd, nd = f['fit'], f['held'], f['need']
+    share = lambda v: 100 * math.exp(v) / (31 + math.exp(v))        # one team at v against 31 at 0
+    rows = [[k['name'], f"{k['pos']} · {k['school']}", k['team'], pct(k['sign'], 1), k.get('why'), NFL_LOGO(k['team'])]
+            for k in mk.get('udfa', []) if k.get('sign') is not None][:10]
+    out = {
+        'stands': 'signing chance · undrafted NFL rookies',
+        'ab': 'Sign%',
+        'what': 'The chance an undrafted rookie signs with the team shown, which is the likeliest of the 32.',
+        'use': 'The Team and Sign% columns of the UDFA signings tab on the CFB mocks.',
+        'f': ['share of team t = exp(v) / Σ exp(v) over the 32', f"v = {b['dr']:.2f} × drafted at his position", f"+ {b['local']:.2f} if his college is within {f['miles']} miles"],
+        'test': {'t': f"log-lik gained a signing over 1 in 32, × 100 · {f['drafts'][0]}-{f['drafts'][1]} held out", 'unit': '', 'dec': 2,
+                 'rows': [['both terms', round(100 * f['joint']['gain'], 2), 1], ['drafted at pos', round(100 * hd['dr']['gain'], 2), 0], ['college nearby', round(100 * hd['local']['gain'], 2), 0], ['team need', round(100 * nd['gain'], 2), 0]],
+                 'n': f"{f['n']:,} undrafted first deals · t = {f['joint']['t']} for both ({f['joint']['won']}/{f['joint']['of']} drafts), {nd['t']} for need"},
+        'viz': {'kind': 'bars', 't': 'Sign% of one team against 31 plain ones', 'unit': '%',
+                'rows': [['none drafted, nearby', round(share(b['local']), 1), 1], ['none drafted', round(share(0), 1), 0], ['1 drafted', round(share(b['dr']), 1), 0],
+                         ['2 drafted', round(share(2 * b['dr']), 1), 0], ['3 drafted', round(share(3 * b['dr']), 1), 0]]},
+        'foot': f"nflverse contracts (OverTheCap) · the need rule before it named the right team {pct(f['ruleBefore']['top1'], 1)}% of the time, against {pct(f['ruleBefore']['top1Uniform'], 1)}% by chance",
+    }
+    if rows:
+        out['top'] = {'t': f"best left after the last pick · predictive mock · {mk['asof'][:10]}", 'unit': '%', 'dec': 1, 'rows': rows}
+    return out
+
+
 def reach_value(h):
     cb = h.J('data/cbb_mock.json')
     mk = h.J('data/cfb_mock_pred.json')
@@ -510,7 +566,7 @@ def arklist(h):
     }
 
 
-CARDS = [('Three mocks', three_mocks), ('xPick', xpick), ('Team needs and pick rule', team_needs), ('Trades', trades), ('Trade% (NBA)', trade_pct),
+CARDS = [('Three mocks', three_mocks), ('xPick', xpick), ('Team needs and pick rule', team_needs), ('Trades', trades), ('Trade% (NBA)', trade_pct), ('Trade% (NHL)', trade_pct_nhl), ('Sign% (UDFA)', sign_pct),
          ('Reach / value', reach_value), ('Mock sims', mock_sims), ('Draft order', draft_order), ('CBB mock inputs', cbb_inputs), ('xSlot (hockey)', xslot),
          ('Odds', odds), ('Refresh cadence', cadence), ('Freshness / stale tag', freshness), ('Name matching', names), ('Portal era rule', portal_era),
          ('ARKLIST', arklist)]

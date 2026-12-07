@@ -11,7 +11,7 @@ the one replayed.
 
 Needs are rebuilt the way fetchNflNeeds builds them live, as of the October before each draft: the team's roster
 that season (nflverse rosters), each player's quality the better of his draft capital on a rookie deal and his
-pay against the top of his position (OverTheCap contracts, share of the cap), cut for age and an expiring deal;
+pay against the top of his position (OverTheCap contracts, share of the cap; needs pandas and pyarrow), cut for age and an expiring deal;
 a room's need is 1 - the quality of its starters, averaged with its rank among the 32.
 
 Metrics (per draft, averaged):
@@ -29,7 +29,7 @@ NV = 'https://github.com/nflverse/nflverse-data/releases/download/'
 get = lambda out, url: os.path.exists(out) or subprocess.run(['curl', '-sSLf', '-o', out, url])
 YEARS = list(range(2020, 2026))
 for y in range(2019, 2025): get(f'roster_{y}.csv', NV + f'rosters/roster_{y}.csv')
-get('contracts.csv.gz', NV + 'contracts/historical_contracts.csv.gz')
+get('contracts.parquet', NV + 'contracts/historical_contracts.parquet')   # the csv.gz is gone from the release (Dec 2026); the parquet runs through 2026
 get('games.csv', 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv')
 get('trades.csv', 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/trades.csv')
 get('combine.csv', NV + 'combine/combine.csv')
@@ -132,10 +132,11 @@ def spec_slots(excl, pos, n=6):
     return out
 
 # ---- needs as of the October before each draft ---------------------------------------------------------------
-con = list(csv.DictReader(gzip.open('contracts.csv.gz', 'rt')))
+import pandas as _pd
+con = _pd.read_parquet('contracts.parquet')[['player', 'year_signed', 'years', 'apy_cap_pct', 'apy']].astype(str).to_dict('records')
 cbyname = collections.defaultdict(list)
 for c in con:
-    try: cbyname[norm(c['player'])].append((int(c['year_signed']), int(c['years']), float(c['apy_cap_pct'] or 0), float(c['apy'] or 0)))
+    try: cbyname[norm(c['player'])].append((int(float(c['year_signed'])), int(float(c['years'])), float(c['apy_cap_pct']) if c['apy_cap_pct'] not in ('nan', 'None', '') else 0.0, float(c['apy']) if c['apy'] not in ('nan', 'None', '') else 0.0))
     except ValueError: pass
 DC = {'QB': 'QB', 'RB': 'RB', 'FB': 'RB', 'WR': 'WR', 'TE': 'TE', 'T': 'OT', 'OT': 'OT', 'G': 'G', 'OG': 'G', 'C': 'C', 'OL': 'G', 'DE': 'EDGE', 'DT': 'DL', 'NT': 'DL',
       'DL': 'DL', 'MLB': 'LB', 'ILB': 'LB', 'LB': 'LB', 'CB': 'CB', 'DB': 'CB', 'S': 'S', 'FS': 'S', 'SS': 'S', 'SAF': 'S', 'K': 'K', 'P': 'P', 'LS': 'LS'}
@@ -442,17 +443,17 @@ if __name__ == '__main__':
     run7 = show('+ run caps from each round\'s own counts (rounds 4-7 too)', evaluate(dict(B, runrounds=7)), sp)
     for w in (0.25, 0.4): show(f'  run weight {w} (live .15)', evaluate(dict(B, runrounds=7, runw=w)), run7)
     B = dict(B, runrounds=7)
-    NY = [2020, 2021, 2022]   # contracts (OverTheCap via nflverse) stop in mid-2022: needs can be rebuilt for these drafts only
+    NY = YEARS   # the contracts file (OverTheCap via nflverse) runs through 2026 since Dec 2026: needs are rebuilt for all six drafts (it stopped in mid-2022 before)
     sub = lambda b: {Y: b[Y] for Y in NY}
-    q = show('needs 2020-22: QB only', sub(evaluate(B)))
-    a = show('needs 2020-22: every room, live model (mean of starters)', sub(evaluate(dict(B, needs='all'))), q)
+    q = show('needs 2020-25: QB only', sub(evaluate(B)))
+    a = show('needs 2020-25: every room, live model (mean of starters)', sub(evaluate(dict(B, needs='all'))), q)
     for p in (2, 4, 'max'):
-        show(f'needs 2020-22: weakest starter weighs more (power mean {p})', sub(evaluate(dict(B, needs='all', needp=p))), a)
-        show(f'needs 2020-22: power mean {p}, a pick fills the weakest slot', sub(evaluate(dict(B, needs='all', needp=p, fill='slot'))), a)
+        show(f'needs 2020-25: weakest starter weighs more (power mean {p})', sub(evaluate(dict(B, needs='all', needp=p))), a)
+        show(f'needs 2020-25: power mean {p}, a pick fills the weakest slot', sub(evaluate(dict(B, needs='all', needp=p, fill='slot'))), a)
     for w in (0.2, 0.7):
-        show(f'needs 2020-22: every room, weight {w} (live .45)', sub(evaluate(dict(B, needs='all', needw=w))), a)
+        show(f'needs 2020-25: every room, weight {w} (live .45)', sub(evaluate(dict(B, needs='all', needw=w))), a)
     pv = {g: (TOP_PAY[g] / np.mean([TOP_PAY[x] for x in NK if x not in SPEC])) ** 0.5 for g in NK}
-    show('needs 2020-22: weighted by position value (sqrt of top pay)', sub(evaluate(dict(B, needs='all', wpos=pv))), a)
+    show('needs 2020-25: weighted by position value (sqrt of top pay)', sub(evaluate(dict(B, needs='all', wpos=pv))), a)
     b0 = evaluate(B)
     for f, ws in (('g', (-0.25, 0.25)), ('lvl', (0.05, 0.25, 0.5)), ('young', (0.05, 0.25, 0.5)), ('szz', (0.05, 0.25, 0.5)), ('fz', (0.05, 0.25, 0.5))):
         for how in ('team', 'coach'):

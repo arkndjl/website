@@ -459,6 +459,28 @@
   rate. Descriptive until the NFL's Jan 15 deadline (early reports are mostly players leaving); retest `dect_actual_choices` (due Jan 20 2027) reads the whole class
   and the early entry list, and feeds the selection check in scripts/dect.py. CBB (declares, withdraws by the NCAA date, Mar 15 to May 28) is retest `cbb_declare_tracker`.
 
+## Mocks, projected trades and UDFAs (audit of Dec 7; `scripts/research/mocks_dec07/`, `prereg.md` first)
+
+- NFL UDFA team (`UDFA_FIT` in scripts/cfb_teams.mjs, `data/nfl_udfa_fit.json`): the team beside an undrafted player is the likeliest
+  of the 32 on a conditional logit of 4,289 undrafted first deals 2017-25 (nflverse `historical_contracts.parquet`, leave one draft
+  out): players the team drafted at his position (-.22 each, t 5.45) and a college within 150 miles (+.72, t 3.82; both t 5.98).
+  The udfa rows carry `sign` (the Sign% column) and `local`. Need placed the list before and failed (t -0.62; the old rule named
+  the right team 2.8% of the time against 3.1% by chance), so it only breaks ties; habit, picks made, bodies in the room and the
+  college pipeline failed too (retest `nfl_udfa_team_terms`). Refit by hand after each draft: `python3 scripts/research/mocks_dec07/udfa.py`
+  (pandas + pyarrow). The NBA list still names no team (retest `nba_udfa_local`: the debut file has no college or position).
+- NHL Trade% (`scripts/nhl_draft_trades.py` -> `data/nhl_trade_fit.json`, `trade_odds()` in scripts/hockey_mock.py, predictive mock
+  only): the NBA form on Wikipedia's NHL draft pages, rounds 1-2, 2008-26 (1,178 picks, 22% traded). Held-out log loss .4999 against
+  .5257 flat (t -3.76) and .5068 on the slot alone (t -1.04), so it ships on the flat-rate gate and the picks held add little.
+  Dashed tag on the top picks a round, as many as expected; no partner. Rerun by hand after each draft (calendar alerts
+  `nhl-draft-trades-2027`, `nba-draft-trades-2027`, `nfl-draft-fits-2027`).
+- NFL need weight stays .45 (`NEED_W`): on real picks 2020-25 need beat none (t 3.35) and the fitted weight .92 did not beat .45
+  (t 1.32), while the argmax replay leans to .2 (retest `nfl_need_weight`). `scripts/draft_replay7.py` now rebuilds needs for all
+  six drafts from the contracts parquet (the csv.gz is gone).
+- Failed Dec 7, nothing shipped: who trades up (extra picks t 2.14, habit 2.04, short of Holm) and which picks are moved up to
+  (retest `nfl_trade_who_where`); positional need in NBA and NHL round 1 picks (`nba_nhl_need_pick`). The mock's round 2 and round 7
+  trade counts run short of real drafts over eight simulated orders (`nfl_mock_trade_counts_late`).
+- `node scripts/gfx_terms/render.mjs` fills gfx.js's Hugo tags itself; a new tag in gfx.js needs a line there.
+
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
 - A failed or deferred test with a later retest goes into `data/retests.json` in the same PR (trigger, gate, `after` =

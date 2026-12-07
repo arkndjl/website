@@ -136,6 +136,14 @@
    "do": "run",
    "t": "NHL game history takes in 2026-27",
    "cmd": "python3 scripts/nhl_games.py --hist"
+  },
+  {
+   "id": "nhl-draft-trades-2027",
+   "on": "2027-07-05",
+   "do": "alert",
+   "t": "hockey mock Trade% takes in the 2027 draft",
+   "lead": 0,
+   "body": "python3 scripts/nhl_draft_trades.py with 2027 added to YEARS (data/nhl_trade_fit.json, read by hockey_mock.py; it ships only while it beats the flat rate held out)."
   }
  ],
  "bumps": [

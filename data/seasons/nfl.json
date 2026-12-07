@@ -146,6 +146,14 @@
    "test": [
     "python3 -m py_compile scripts/nfl_games.py scripts/nfl_picks.py scripts/nfl_q.py"
    ]
+  },
+  {
+   "id": "nfl-draft-fits-2027",
+   "on": "2027-05-10",
+   "do": "alert",
+   "t": "mock draft fits take in the 2027 draft (UDFA team, trade shapes, replay)",
+   "lead": 0,
+   "body": "After the 2027 draft: python3 scripts/research/mocks_dec07/udfa.py (data/nfl_udfa_fit.json, read by UDFA_FIT in cfb_teams.mjs), python3 scripts/nfl_trade_history.py, python3 scripts/mock_trade_history.py, then python3 scripts/draft_backtest.py and python3 scripts/draft_replay7.py with 2026 and 2027 added to YEARS once DraftTek's final boards are up. The nflverse contracts file needs pandas and pyarrow."
   }
  ],
  "bumps": [
