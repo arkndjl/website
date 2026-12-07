@@ -411,6 +411,15 @@ def build():
             for s in ss[-8:]:
                 ok = s[1] if s[1] in by else None
                 res.append({"d": s[0], "o": s[2], "w": s[3]} | ({"ok": ok} | ({"ow": wr(ok)} if wr(ok) else {}) if ok else {}) | ({"ol": 1} if ok and by[ok].get("logo") else {}))
+        # the board's form and 90-day record run on Valve's ledger, which lags bo3.gg by days or weeks: series played since
+        # its last one go on the end, so LAST 10 and the record agree with the results box under them
+        lastv = t.get("last") or ""
+        newer = sorted((r for r in res if "w" in r and "s" in r and r["d"] > lastv), key=lambda r: r["d"])
+        if lastv and newer:
+            P["form"] = (P["form"] + "".join("W" if r["w"] else "L" for r in newer))[-10:]
+            if P["rec"][0] is not None and P["rec"][1] is not None:
+                P["rec"] = [P["rec"][0] + sum(r["w"] for r in newer), P["rec"][1] + sum(1 - r["w"] for r in newer)]
+            P["last"] = newer[-1]["d"]
         P["res"] = res[-8:][::-1]
         P["up"] = sorted(up, key=lambda u: u["ts"])[:4]
         packs[k] = P
