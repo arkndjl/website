@@ -105,7 +105,7 @@
 {{- $rows := sort (where .teams "vrk" "gt" 0) "vrk" -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "Valve Regional Standings") "icon" "cs" "tab" $tab "filter" "Region") -}}
 <table class="cfb__table st-table">
-  <thead><tr><th>RK</th><th>Team</th><th>Region</th><th title="Valve Regional Standings points">Pts</th><th title="series won-lost, last 90 days">90d</th><th title="last 10 series, newest first">Form</th></tr></thead>
+  <thead><tr><th>RK</th><th>Team</th><th>Region</th><th title="Valve Regional Standings points">Pts</th><th title="series won-lost, last 90 days">90d</th><th title="last ten series, oldest to newest">Form</th></tr></thead>
   <tbody>{{ range $rows }}<tr><td class="cfb__rk">{{ .vrk }}</td><td class="st-team">{{ if .logo }}<img class="cs__logo" src="/img/cs2/{{ .k }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}{{ .n }}</td><td>{{ .rg }}</td><td class="cfb__num">{{ .vpts }}</td><td class="cfb__num">{{ .w90 }}-{{ .l90 }}</td><td class="st-form">{{ .form }}</td></tr>{{ end }}</tbody>
 </table>
 {{- partial "wintable-close.html" (dict "rows" (len $rows) "note" (printf "Valve ranking %s" .vrsDate) "fresh" "cs2") -}}
