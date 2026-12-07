@@ -1,0 +1,4 @@
+{{- /* alias base -> the first name's base, from data/name_aliases.json "players" (scripts/names.py aliases()). */ -}}
+{{- $m := dict -}}
+{{- range (site.Data.name_aliases | default dict).players }}{{ $c := partial "ovrbase.html" (index .names 0) }}{{ range after 1 .names }}{{ $m = merge $m (dict (partial "ovrbase.html" .) $c) }}{{ end }}{{ end -}}
+{{- return $m -}}

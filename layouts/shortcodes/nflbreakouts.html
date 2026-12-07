@@ -2,6 +2,7 @@
        ranked by the week's WAR over what we expected of him. data/nfl_breakouts.json from scripts/nfl_breakouts.py
        (refreshed by the NFL job). One window a week; the week chips show one at a time (latest first). Phones keep rank,
        player, position, team, +WAR and z. */ -}}
+{{- $om := partialCached "ovrmap.html" "nfl" "nfl" }}
 {{- with site.Data.nfl_breakouts -}}
 {{- $d := . }}{{ $last := int .week }}
 {{- $date := lower ((time .asof).Format "Jan 2") }}
@@ -17,7 +18,7 @@
   {{- range $w := seq $last 1 }}
   {{- $rows := index $d.weeks (string $w) | default slice }}
   <div data-brk-pane="{{ $w }}"{{ if ne $w $last }} style="display:none"{{ end }}>
-  {{- partial "wintable-open.html" (dict "title" (printf "%s · week %v" ($.Get "title" | default "breakouts") $w) "icon" "football" "filter" "Pos,Team,Yr" "rerank" true "gfxCols" "RK,Player,+WAR,Pos,Team,z,Opp" "gfxDate" (printf "week %v · %v" $w $d.season) "gfxMax" "25") }}
+  {{- partial "wintable-open.html" (dict "title" (printf "%s · week %v" ($.Get "title" | default "breakouts") $w) "icon" "football" "filter" "Pos,Team,Yr" "rerank" true "gfxCols" "RK,Player,+WAR,Pos,Team,z,OVR,Opp" "gfxDate" (printf "week %v · %v" $w $d.season) "gfxMax" "25") }}
 <table class="cfb__table bw brk__table">
   <thead><tr>
     <th>RK</th><th>Player</th>
@@ -28,6 +29,7 @@
     <th title="+WAR in SDs of a game's WAR over expected at his snaps (fit on every player-week this season)">z</th>
     <th class="brk__war" title="the board's WAR for the game: WAR through the week minus WAR before it">WAR</th>
     <th class="bw__x" title="expected WAR: his WAR rate a snap before the week (last three seasons shrunk to his group, updated with the season so far) x his snaps in the game">xWAR</th>
+    <th class="bw__x" title="OVR: overall 0-99 on pXP/60 (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), one scale for every position; today's, not the week's">OVR</th>
     <th class="bw__x" title="opponent">Opp</th>
     <th class="bw__x" title="his stat line in the game">Line</th>
     <th class="bw__x">Note</th>
@@ -45,6 +47,8 @@
     <td class="cfb__num">{{ with .z }}{{ partial "num.html" (slice "%+.1f" (float .)) }}{{ end }}</td>
     <td class="cfb__num brk__war" data-v="{{ .war }}">{{ partial "num.html" (slice "%+.3f" (float .war)) }}</td>
     <td class="cfb__num bw__x" data-v="{{ .x }}">{{ partial "num.html" (slice "%+.3f" (float .x)) }}</td>
+    {{- $o := partial "ovrof.html" (dict "m" $om "n" .n "t" .t) }}
+    <td class="cfb__num bw__x">{{ with $o }}{{ . }}{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>
     <td class="bw__x">{{ .ha }} {{ .op }}</td>
     <td class="bw__x cfb__dim">{{ .line }}</td>
     <td class="bw__x cfb__dim">{{ .note }}</td>

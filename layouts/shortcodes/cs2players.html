@@ -65,7 +65,7 @@
 {{- partial "wintable-close.html" (dict "rows" (len .) "note" "ESEA (FACEIT)" "about" "ESEA-only players (under 300 bo3.gg rounds a year) graded on the pro scale; added when the standing held-out retest passes.") -}}
 {{- end }}
 {{- else if eq $view "values" -}}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "Counter-Strike :: transfer values") "icon" "cs" "filter" "Tier" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,xTV,Team,Age,RWA" "gfxDate" $date "gfxMax" "25") -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "Counter-Strike :: transfer values") "icon" "cs" "filter" "Tier" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,xTV,Team,Age,RWA,OVR" "gfxDate" $date "gfxMax" "25") -}}
 <table class="cfb__table hk cs__table">
   <thead><tr>
     <th>RK</th><th>Player</th>
@@ -77,9 +77,10 @@
     <th class="hk__x" title="maps in the last year">Maps</th>
     <th title="RWA now (0 = average tier-1 starter)">RWA</th>
     <th title="rounds above replacement, last year">RAR</th>
+    <th title="OVR: overall 0-99 on RWA (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90)">OVR</th>
   </tr></thead>
   <tbody>
-  {{- range $i, $r := first 200 (sort .board "xtv" "desc") }}{{ partial "cs2prow.html" (dict "r" $r "ctry" $ctry "view" "values" "rk" (add $i 1)) }}{{ end }}
+  {{- range $i, $r := first 200 (sort .board "xtv" "desc") }}{{ partial "cs2prow.html" (dict "r" $r "ctry" $ctry "view" "values" "rk" (add $i 1) "om" (partialCached "ovrmap.html" "cs2" "cs2")) }}{{ end }}
   </tbody>
 </table>
 {{- with $f.value }}

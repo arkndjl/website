@@ -119,14 +119,15 @@
 
 {{- else -}}
 {{- $fa := eq $view "fa" -}}
+{{- $om := cond $mls (dict) (partialCached "ovrmap.html" $lg $lg) -}}
 {{- $FX := index (site.Data.pro_fa | default dict) $lg | default dict -}}
 {{- $list := $D.players -}}
 {{- if $fa }}{{ $list = where (where $D.players "fa" true) "dead" "!=" 1 }}{{ $list = where $list "nr" "!=" 1 }}{{ end -}}
 {{- $key := "h0" -}}
 {{- $rows := slice }}{{ range $list }}{{ $h0 := 0.0 }}{{ with index .h 0 }}{{ $h0 = . }}{{ end }}{{ $x := -1.0 }}{{ with .x }}{{ $x = . }}{{ end }}{{ $rows = $rows | append (dict "p" . "h0" $h0 "x" $x) }}{{ end -}}
 {{- $rows = sort $rows (cond (and $fa (not $mls)) "x" "h0") "desc" -}}
-{{- $gc := "RK,Player,Cap hit,Pos,Team,Age,AAV,Yrs,Thru" -}}
-{{- if $fa }}{{ $gc = "RK,Player,xAAV,xYrs,Pos,Team,Age,Status" }}{{ end }}{{ if $mls }}{{ $gc = "RK,Player,Gtd comp,Pos,Team,Base,g+" }}{{ end -}}
+{{- $gc := "RK,Player,Cap hit,OVR,Pos,Team,Age,AAV,Yrs,Thru" -}}
+{{- if $fa }}{{ $gc = "RK,Player,xAAV,xYrs,OVR,Pos,Team,Age,Status" }}{{ end }}{{ if $mls }}{{ $gc = "RK,Player,Gtd comp,Pos,Team,Base,g+" }}{{ end -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (cond $fa "free agents" "contracts")) "icon" $icon "filter" (cond $mls "Team,Pos" "Team,Pos,Status") "rerank" true "tab" ($.Get "tab") "gfxCols" $gc "gfxDate" $date "gfxMax" "25" "class" "pay") -}}
 <table class="cfb__table pay__table pay__table--pl">
   <thead><tr>
@@ -144,6 +145,7 @@
     <th title="last season of the deal">Thru</th>
     {{- end }}
     {{- if $mls }}<th title="base salary, $M">Base</th>{{ end }}
+    {{- if not $mls }}<th title="OVR: overall 0-99 on {{ index (dict "nfl" "pXP/60, one scale for every position" "nba" "pXPM" "nhl" "pWAR a 60 at starter TOI by F / D / G") $lg }} (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season">OVR</th>{{ end }}
     <th class="cfb__g" title="{{ $vl }}, {{ $vlast }}">{{ $vl }}</th>
     {{- if and $ship (not $fa) }}<th data-term="SURPLUS" title="Surplus, $M: his {{ $vlast }} {{ $vl }} at ${{ printf "%.2f" $D.eff.rate }}M a win, less his cap hit above the minimum">Surplus</th>{{ end }}
     {{- if and $deal (not $fa) }}<th data-term="DEAL" title="Deal, $M: his expected value over the seasons left in view (age curve on his {{ $vlast }} {{ $vl }}) at ${{ printf "%.2f" $D.eff.rate }}M a win, less his cap hits above the minimum">Deal</th><th data-term="RISK" title="Risk, $M: cap dollars after this season that the age curve expects to buy no value">Risk</th>{{ end }}
@@ -171,6 +173,7 @@
     <td>{{ $p.thru }}</td>
     {{- end }}
     {{- if $mls }}<td class="cfb__num" data-v="{{ $p.base }}">{{ with $p.base }}{{ printf "%.2f" . }}{{ end }}</td>{{ end }}
+    {{- if not $mls }}<td class="cfb__num">{{ with partial "ovrof.html" (dict "m" $om "n" $p.n "t" $p.tm) }}{{ . }}{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>{{ end }}
     <td class="cfb__num cfb__g" data-v="{{ $p.v }}">{{ with $p.v }}{{ printf "%.1f" . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     {{- if and $ship (not $fa) }}<td class="cfb__num" data-v="{{ $p.sv }}">{{ with $p.sv }}{{ if lt . 0.0 }}<span class="cfb__down">{{ printf "%.1f" . }}</span>{{ else }}+{{ printf "%.1f" . }}{{ end }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}
     {{- if and $deal (not $fa) }}<td class="cfb__num" data-v="{{ $p.deal }}">{{ with $p.deal }}{{ if lt . 0.0 }}<span class="cfb__down">{{ printf "%.1f" . }}</span>{{ else }}+{{ printf "%.1f" . }}{{ end }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td><td class="cfb__num" data-v="{{ $p.risk }}">{{ if ne $p.risk nil }}{{ printf "%.1f" $p.risk }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}

@@ -12,7 +12,8 @@
 {{- $ctry := site.Data.soccer_countries.name -}}
 {{- $tl := cond (eq $tour "atp") "ATP" "WTA" -}}
 {{- $rows := sort $t.players "ppa" "desc" -}}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (printf "%s :: serve + return" $tl)) "icon" "tennis" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,PA,SPW+,RPW+,xHold,xBreak,DR" "gfxDate" (lower ((time .asof).Format "Jan 2, 2006")) "gfxMax" "25") -}}
+{{- $om := partialCached "ovrmap.html" $tour $tour -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (printf "%s :: serve + return" $tl)) "icon" "tennis" "filter" "find" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,PA,OVR,SPW+,RPW+,xHold,xBreak,DR" "gfxDate" (lower ((time .asof).Format "Jan 2, 2006")) "gfxMax" "25") -}}
 <table class="cfb__table tstick2 tennis__table">
   <thead><tr>
     <th title="rank by PA within the filters; hover: ARK Ranking">RK</th><th>Player</th>
@@ -24,6 +25,7 @@
     <th title="return points won over the average top-100 player, percentage points, opponent-adjusted (against an average top-100 server)">RPW+</th>
     <th title="service games held against an average top-100 returner, from SPW+ through the game chain">xHold</th>
     <th title="return games broken against an average top-100 server, from RPW+">xBreak</th>
+    <th title="OVR: overall 0-99 on ARK as log-odds (median top-100 player 75, the best in a typical season 97)">OVR</th>
     <th title="serve points won, last 52 weeks (raw)">SPW</th>
     <th title="return points won, last 52 weeks (raw)">RPW</th>
     <th title="service games held">Hold</th>
@@ -51,6 +53,7 @@
     <td class="cfb__num" data-v="{{ .rpwp }}">{{ partial "num.html" (slice "%+.1f" (float .rpwp)) }}</td>
     <td class="cfb__num" data-v="{{ .xhold }}">{{ partial "num.html" (slice "%.0f" (float .xhold)) }}%</td>
     <td class="cfb__num" data-v="{{ .xbrk }}">{{ partial "num.html" (slice "%.0f" (float .xbrk)) }}%</td>
+    <td class="cfb__num">{{ with partial "ovrof.html" (dict "m" $om "n" .n) }}{{ . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     {{- range $v := slice .spw .rpw .hold .brk }}
     <td class="cfb__num" data-v="{{ if ne $v nil }}{{ $v }}{{ end }}">{{ if eq $v nil }}<span class="cfb__dim">—</span>{{ else }}{{ partial "num.html" (slice "%.1f" (float $v)) }}{{ end }}</td>
     {{- end }}

@@ -6,7 +6,7 @@
        same minutes, $ per win grown with the cap; a player option counts only when it costs the team (he opts in when
        paid over his value), a team option only when it pays. Every number is a column; a header click on Contract or Surplus ranks the board by it (RK follows; Contract again = most overpaid first), Contract by default (no stat toggles, Nov 28 2026). Filters ride
        in the address with a c prefix, apart from the XPM tab's (#cteam=OKC&cview=s). */ -}}
-<div class="win cfb nbasur"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-nbasur data-gfx-logo="/img/nba/{}.png" data-src="{{ "data/nba-proj.json" | relURL }}" data-xaav="{{ "data/xaav-nba.json" | relURL }}" data-gfx-cols="RK,Player,Contract,Pos,Surplus,Salary,Value,xAAV,XPM (proj)">
+<div class="win cfb nbasur"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-nbasur data-gfx-logo="/img/nba/{}.png" data-src="{{ "data/nba-proj.json" | relURL }}" data-xaav="{{ "data/xaav-nba.json" | relURL }}" data-gfx-cols="RK,Player,Contract,Pos,Surplus,Salary,Value,xAAV,XPM (proj),OVR">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-basketball"/></svg>{{ .Get "title" | default "nba_contracts.exe" }}<span class="win__cursor" aria-hidden="true">_</span></span>
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
@@ -37,6 +37,7 @@
         <th data-sort="xa" data-num class="nbaxpm__ph" title="xAAV, $M: the AAV he would sign for as a free agent now, from position, age, years in the league and last full season's XPM, VORX, minutes and points, at this season's cap (25/30/35% max by years in the league)">xAAV</th>
         <th data-sort="pxpm" data-num class="nbaxpm__ph" title="XPM (proj): XPM to date blended with his preseason prior by minutes; below, the 80% range for his true level">XPM (proj)</th>
         <th data-sort="pvorx" data-num class="nbaxpm__ph" title="projected VORX this season: VORX to date plus the rest of the season at XPM (proj), his minutes per game and his share of games last season">VORX</th>
+        <th data-sort="ovr" data-num class="nbaxpm__ph" title="OVR: overall 0-99 on pXPM (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season">OVR</th>
       </tr></thead>
       <tbody></tbody>
     </table>
@@ -51,6 +52,7 @@
     </span>
     <span class="cfb__asof" data-ns-asof></span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
+{{- partial "ovrjs.html" . -}}
 <script>
 (function () {
   // board state in the hash as #<tab>:<state> (wintabs.html opens <tab>); a board reads only its own tab's state and
@@ -112,9 +114,10 @@
     function k(c) { return c === key ? ' is-key' : ''; }
     // one fixed column order (no stat toggles, Nov 28 2026): contract surplus right after the name, then Pos, Team, Age, MP,
     // this season's surplus, the contract, salary and value, then XPM (proj) and VORX (the board standard, Nov 23 2026)
-    var order = ['csur', 'pos', 'tm', 'age', 'mp', 'sur', 'ny', 'sal', 'val', 'xa', 'pxpm', 'pvorx'];
+    var order = ['csur', 'pos', 'tm', 'age', 'mp', 'sur', 'ny', 'sal', 'val', 'xa', 'pxpm', 'pvorx', 'ovr'];
     var CELL = {
       pxpm: function (p) { return '<td class="cfb__num nbaxpm__ph">' + sg(p.pxpm) + '<span class="cfb__dim nbaxpm__od" title="80% range">' + p.lo.toFixed(1) + '–' + p.hi.toFixed(1) + '</span></td>'; },
+      ovr: function (p) { return '<td class="cfb__num nbaxpm__ph">' + (p.ovr == null ? '<span class="cfb__dim">–</span>' : p.ovr) + '</td>'; },
       pvorx: function (p) { return '<td class="cfb__num nbaxpm__ph">' + p.pvorx.toFixed(1) + '</td>'; },
       sal: function (p) { return '<td class="cfb__num cfb__g nbaxpm__ph">' + m(p.sal) + '</td>'; },
       xa: function (p) { return '<td class="cfb__num nbaxpm__ph"' + (p.xa == null ? '>' : ' title="xAAV minus salary: ' + (p.xa - p.sal > 0 ? '+' : '') + (p.xa - p.sal).toFixed(1) + '">') + (p.xa == null ? '<span class="cfb__dim">–</span>' : m(p.xa)) + '</td>'; },
@@ -168,10 +171,11 @@
     th.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
   win.querySelectorAll('[data-ns-step]').forEach(function (b) { b.addEventListener('click', function () { page += +b.dataset.nsStep; if (page < 0) page = 0; render(); }); });
-  var xa = fetch(win.dataset.xaav).then(function (r) { return r.json(); }).catch(function () { return null; });
-  fetch(win.dataset.src).then(function (r) { return r.json(); }).then(function (d) { return xa.then(function (x) { return [d, x]; }); }).then(function (dx) {
-    var d = dx[0], x = dx[1] && dx[1].players || {};
-    d.players.forEach(function (p) { if (p.yrs) p.ny = p.yrs.length; if (x[p.id] != null) p.xa = x[p.id]; });
+  var xa = fetch(win.dataset.xaav).then(function (r) { return r.json(); }).catch(function () { return null; }),
+      ov = window.__arkOvr ? window.__arkOvr('nba') : null;   // OVR (ovrjs.html): the shared name key at the team; none = a dash, sorted last
+  fetch(win.dataset.src).then(function (r) { return r.json(); }).then(function (d) { return Promise.all([d, xa, ov]); }).then(function (dx) {
+    var d = dx[0], x = dx[1] && dx[1].players || {}, og = dx[2];
+    d.players.forEach(function (p) { if (p.yrs) p.ny = p.yrs.length; if (x[p.id] != null) p.xa = x[p.id]; if (og) { var o = og(p.n, p.tm); if (o) p.ovr = o[0]; } });
     data = d; readHash(); teams(); readHash(); loading.hidden = true; bar.hidden = false; render();
   }).catch(function () { loading.textContent = 'load failed.'; });
 })();

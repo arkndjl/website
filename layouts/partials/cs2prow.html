@@ -1,5 +1,5 @@
 {{- /* One Counter-Strike player row (shortcodes/cs2players.html): dict "r" (a data/cs2_players.json row) "ctry" (country
-       names) "view" (board | prospects | values) "rk" (rank override for re-sorted views) "from" (wkFrom, for the weekly move cell: partials/wkrk.html, wkfv.html). */ -}}
+       names) "view" (board | prospects | values) "om" (ovrmap.html, board and values) "rk" (rank override for re-sorted views) "from" (wkFrom, for the weekly move cell: partials/wkrk.html, wkfv.html). */ -}}
 {{- $r := .r -}}{{- $v := .view -}}
 <tr data-pk="{{ $r.id }}">
   <td class="cfb__rk">{{ .rk | default $r.rk }}</td>
@@ -41,6 +41,7 @@
   <td class="cfb__num hk__x">{{ $r.maps }}</td>
   <td class="cfb__num" data-v="{{ $r.rwa }}">{{ partial "num.html" (slice "%+.2f" (float $r.rwa)) }}</td>
   <td class="cfb__num" data-v="{{ $r.rar }}">{{ partial "num.html" (slice "%.0f" (float $r.rar)) }}</td>
+  <td class="cfb__num">{{ with partial "ovrof.html" (dict "m" .om "n" $r.n "t" $r.tk) }}{{ . }}{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>
   {{- end }}
 </tr>
 {{- /**/ -}}

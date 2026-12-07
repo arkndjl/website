@@ -1,0 +1,4 @@
+{{- /* A player name's key on the shared rules (scripts/names.py key()): ovrbase.html, then the player aliases of
+       data/name_aliases.json ("Neo Avdalas" -> "neoklis avdalas"). */ -}}
+{{- $b := partial "ovrbase.html" . -}}
+{{- return (index (partialCached "ovralias.html" "a") $b | default $b) -}}

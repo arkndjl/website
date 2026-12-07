@@ -4,7 +4,7 @@
        Every number is a column, ranked by xAAV; a header click sorts any column and RK follows (Gap: most underpaid first, again most overpaid; no stat toggles, Nov 28 2026). Filters ride in the address with an x prefix. */ -}}
 {{- $s := .Get "sport" -}}
 {{- $nhl := eq $s "nhl" -}}
-<div class="win cfb nbaxpm xaav"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-xaav="{{ $s }}" data-gfx-logo="/img/{{ $s }}/{}.png" data-src="{{ printf "data/xaav-%s.json" $s | relURL }}" data-gfx-cols="{{ if $nhl }}RK,Player,xAAV,Pos,Age,Gap,Cap hit,xTerm,Surplus,WAR,pWAR,3Y{{ else }}RK,Player,xAAV,Pos,Age,Gap,APY,WAR,WAA,Snaps{{ end }}">
+<div class="win cfb nbaxpm xaav"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-xaav="{{ $s }}" data-gfx-logo="/img/{{ $s }}/{}.png" data-src="{{ printf "data/xaav-%s.json" $s | relURL }}" data-gfx-cols="{{ if $nhl }}RK,Player,xAAV,Pos,Age,Gap,Cap hit,xTerm,Surplus,OVR,WAR,pWAR,3Y{{ else }}RK,Player,xAAV,Pos,Age,Gap,APY,OVR,WAR,WAA,Snaps{{ end }}">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-{{ if $nhl }}hockey{{ else }}football{{ end }}"/></svg>{{ .Get "title" | default (printf "%s_contracts.exe" $s) }}<span class="win__cursor" aria-hidden="true">_</span></span>
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
@@ -38,11 +38,13 @@
         <th data-sort="cap" data-num class="cfb__g nbaxpm__ph" title="cap hit this season, $M (CapWages); ELC = entry-level">Cap hit</th>
         <th data-sort="xt" data-num class="nbaxpm__ph" title="xTerm: the contract length, in years, he would sign for as a free agent now, from the same inputs as xAAV">xTerm</th>
         <th data-sort="sv" data-num class="nbaxpm__ph" title="Surplus, $M: Gap x seasons left on his deal">Surplus</th>
+        <th data-sort="ovr" data-num class="nbaxpm__ph" title="OVR: overall 0-99 on {{ if $nhl }}pWAR a 60 at starter TOI by F / D / G{{ else }}pXP/60, one scale for every position{{ end }} (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season">OVR</th>
         <th data-sort="war" data-num class="cfb__g nbaxpm__ph" title="WAR, last full season">WAR</th>
         <th data-sort="pwar" data-num class="nbaxpm__ph" title="pWAR: projected WAR a season, at the end of the last full season">pWAR</th>
         <th data-sort="p3" data-num class="nbaxpm__ph" title="3Y: projected WAR over the next three seasons, at the end of the last full season">3Y</th>
         {{- else }}
         <th data-sort="apy" data-num class="cfb__g nbaxpm__ph" title="APY of his current contract, $M (OverTheCap via nflverse); year signed and years below">APY</th>
+        <th data-sort="ovr" data-num class="nbaxpm__ph" title="OVR: overall 0-99 on {{ if $nhl }}pWAR a 60 at starter TOI by F / D / G{{ else }}pXP/60, one scale for every position{{ end }} (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season">OVR</th>
         <th data-sort="war" data-num class="cfb__g nbaxpm__ph" title="WAR, last full season (special teams in)">WAR</th>
         <th data-sort="waa" data-num class="nbaxpm__ph" title="WAA: wins above an average regular at his position, last full season">WAA</th>
         {{- end }}
@@ -60,6 +62,7 @@
     </span>
     <span class="cfb__asof" data-xa-asof></span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
+{{- partial "ovrjs.html" . -}}
 <script>
 (function () {
   // board state in the hash as #<tab>:<state> (wintabs.html opens <tab>); a board reads only its own tab's state and
@@ -126,7 +129,7 @@
     var pages = Math.max(1, Math.ceil(list.length / PER)); page = Math.min(page, pages - 1);
     // one fixed column order (no stat toggles, Nov 28 2026): xAAV right after the name, then Pos, Team, Age and the sample,
     // Gap, the deal and the value line (the board standard, Nov 23 2026)
-    var order = ['x', 'pos', 'tm', 'age', NHL ? 'gp' : 'sn', 'gap'].concat(NHL ? ['cap', 'xt', 'sv', 'war', 'pwar', 'p3'] : ['apy', 'war', 'waa']);
+    var order = ['x', 'pos', 'tm', 'age', NHL ? 'gp' : 'sn', 'gap'].concat(NHL ? ['cap', 'xt', 'sv', 'ovr', 'war', 'pwar', 'p3'] : ['apy', 'ovr', 'war', 'waa']);
     var gfxRow = function (p) {
       var d = deal(p), sub = esc(p.tm) + ' · ' + esc(p.pos) + (p.age == null ? '' : ' · ' + p.age) + (d == null ? '' : ' · $' + d.toFixed(1) + 'M');
       var C = {
@@ -141,6 +144,7 @@
         apy: '<td class="cfb__num cfb__g nbaxpm__ph"' + (p.ys ? ' title="signed ' + p.ys + (p.yrs ? ', ' + p.yrs + ' years' : '') + '"' : '') + '>' + f(p.apy, 2) + '</td>',
         xt: '<td class="cfb__num nbaxpm__ph">' + f(p.xt) + '</td>', sv: '<td class="cfb__num nbaxpm__ph">' + sg(p.sv) + '</td>',
         war: '<td class="cfb__num cfb__g nbaxpm__ph">' + f(p.war, NHL ? 1 : 2) + '</td>', pwar: '<td class="cfb__num nbaxpm__ph">' + f(p.pwar) + '</td>',
+        ovr: '<td class="cfb__num nbaxpm__ph">' + f(p.ovr, 0) + '</td>',
         p3: '<td class="cfb__num nbaxpm__ph">' + f(p.p3) + '</td>', waa: '<td class="cfb__num nbaxpm__ph">' + sg(p.waa, 2) + '</td>'
       };
       return '<tr><td class="cfb__rk">' + p.rk + '</td>' +
@@ -178,8 +182,10 @@
     th.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
   win.querySelectorAll('[data-xa-step]').forEach(function (b) { b.addEventListener('click', function () { page += +b.dataset.xaStep; if (page < 0) page = 0; render(); }); });
-  fetch(win.dataset.src).then(function (r) { return r.json(); }).then(function (d) {
-    data = d;
+  // OVR (ovrjs.html): this season's, by the shared name key at the team; none = a dash, sorted last
+  Promise.all([fetch(win.dataset.src).then(function (r) { return r.json(); }), window.__arkOvr ? window.__arkOvr(LG) : null]).then(function (a) {
+    var d = a[0]; data = d;
+    if (a[1]) d.players.forEach(function (p) { var o = a[1](p.n, p.tm); if (o) p.ovr = o[0]; });
     var tms = {}, ps = {};
     d.players.forEach(function (p) { if (p.tm) tms[p.tm] = 1; ps[NHL ? p.grp : p.pos] = 1; });
     var order = NHL ? ['F', 'D', 'G'] : ['QB', 'RB', 'WR', 'TE', 'OL', 'EDGE', 'DL', 'LB', 'CB', 'S', 'K', 'P'];

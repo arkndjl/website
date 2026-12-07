@@ -5,6 +5,7 @@
 {{- $feed := printf "st_returners_%s" $sport }}
 {{- with index site.Data $feed -}}
 {{- $d := . }}{{ $col := eq $sport "cfb" }}
+{{- $om := cond $col (dict) (partialCached "ovrmap.html" "nfl" "nfl") }}
 {{- $date := lower ((time .asof).Format "Jan 2") }}
 <div class="brk" data-brk{{ with $.Get "tab" }} data-tab="{{ . }}"{{ end }}>
   <div class="cfb__bar brk__weeks" role="group" aria-label="return type">
@@ -20,7 +21,7 @@
   {{- $v := index $d $kind }}{{ $rows := $v.rows | default slice }}{{ $h := $v.h }}
   {{- $lbl := cond (eq $kind "kr") "kick returns" "punt returns" }}
   <div data-brk-pane="{{ $kind }}"{{ if ne $kind "kr" }} style="display:none"{{ end }}>
-  {{- partial "wintable-open.html" (dict "title" (printf "%s · %s" ($.Get "title" | default "special teams") $lbl) "icon" "football" "filter" (cond $col "Pos,Team,Yr" "Pos,Team") "rerank" true "gfxCols" "RK,Player,Adj,Pos,Team,Ret,Avg" "gfxDate" (printf "%s · %v" $lbl $d.season) "gfxMax" "25") }}
+  {{- partial "wintable-open.html" (dict "title" (printf "%s · %s" ($.Get "title" | default "special teams") $lbl) "icon" "football" "filter" (cond $col "Pos,Team,Yr" "Pos,Team") "rerank" true "gfxCols" "RK,Player,Adj,Pos,Team,Ret,Avg,OVR" "gfxDate" (printf "%s · %v" $lbl $d.season) "gfxMax" "25") }}
 <table class="cfb__table bw brk__table">
   <thead><tr>
     {{- /* Adj (the rank) first, then position, team, class, the sample (returns), Adj's companions (Yds+, YOE, Pts), FV, the return line */}}
@@ -32,7 +33,7 @@
     <th class="bw__x" title="Adj x returns: yards over expected, shrunk">Yds+</th>
     <th class="bw__x" title="yards over expected a return: return yards minus the mean return from the same spot (5-yard bins, this season)">YOE</th>
     <th class="bw__x" title="{{ if $col }}points over expected, total: drive points by field position at the end of the return (a TD 7, a lost fumble the other side's drive), minus the mean from the same spot{{ else }}EPA over expected, total: EPA from the receiving side minus the mean EPA of returns from the same spot{{ end }}">Pts</th>
-    {{- if $col }}<th class="bw__x" title="future value, 20-80">FV</th>{{ end }}
+    {{- if $col }}<th class="bw__x" title="future value, 20-80">FV</th>{{ else }}<th class="bw__x" title="OVR: overall 0-99 on pXP/60 (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), one scale for every position">OVR</th>{{ end }}
     <th title="yards a return">Avg</th>
     <th class="bw__x" title="return yards">Yds</th>
     <th class="bw__x" title="longest return">Lng</th>
@@ -60,7 +61,7 @@
     <td class="cfb__num bw__x" data-v="{{ .val }}">{{ partial "num.html" (slice "%+.1f" (float .val)) }}</td>
     <td class="cfb__num bw__x" data-v="{{ .ryoe }}">{{ partial "num.html" (slice "%+.1f" (float .ryoe)) }}</td>
     <td class="cfb__num bw__x" data-v="{{ .poe }}">{{ partial "num.html" (slice "%+.2f" (float .poe)) }}</td>
-    {{- if $col }}<td class="cfb__num bw__x">{{ .fv }}</td>{{ end }}
+    {{- if $col }}<td class="cfb__num bw__x">{{ .fv }}</td>{{ else }}<td class="cfb__num bw__x">{{ with partial "ovrof.html" (dict "m" $om "n" .n "t" .t) }}{{ . }}{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>{{ end }}
     <td class="cfb__num" data-v="{{ .avg }}">{{ partial "num.html" (slice "%.1f" (float .avg)) }}</td>
     <td class="cfb__num bw__x">{{ .yds }}</td>
     <td class="cfb__num bw__x">{{ .lng }}</td>

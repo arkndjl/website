@@ -1,0 +1,8 @@
+{{- /* OVR of one board row: dict "m" (partialCached "ovrmap.html" sport sport) "n" (name) "t" (team, optional; "A/B"
+       reads the last). The key at the team, else the key alone when one player has it; nothing when he has none. */ -}}
+{{- $k := printf "k:%s" (partial "ovrkey.html" .n) -}}
+{{- $t := upper (trim (index (last 1 (split (string (.t | default "")) "/")) 0) " ") -}}
+{{- $o := index .m (printf "%s|%s" $k $t) -}}
+{{- if eq $o nil }}{{ $o = index .m $k }}{{ end -}}
+{{- $r := "" }}{{ if and (ne $o nil) (ge (int $o) 0) }}{{ $r = $o }}{{ end -}}
+{{- return $r -}}
