@@ -71,7 +71,7 @@
     return '<tr data-i="' + r.i + '">' +
       '<td class="cfb__rk"' + (rk !== r.ovr ? ' title="#' + r.ovr + ' overall"' : '') + '>' + rk + '</td>' +
       '<td class="cfb__name">' + faceHtml(r.photo, 'pxframe--row', 96) + '<button type="button" class="cfb__who" aria-expanded="false">' + esc(r.name) + '</button>' + medals(r) +
-      (r.src === 'bt' ? prov('not on the preseason board (in this season\'s box scores only). Graded up from the 20 floor on height, weight and BMI, class, age, recruiting rank, conference and team, then on his line as the minutes come in') : r.new && !(r.now && r.now.gp * r.now.mpg >= BPM_MIN) ? '<span class="cfb__divtag" title="newcomer: no D-I minutes yet (graded on recruiting and size until his line comes in)">NEW</span>' : '') +
+      (r.src === 'bt' ? prov('not on the preseason board (in this season\'s box scores only). Graded up from the 20 floor on height, weight and BMI, class, age, recruiting rank, conference and team, then on his line as the minutes come in') : r.new && !past && !(r.now && r.now.gp * r.now.mpg >= BPM_MIN) ? '<span class="cfb__divtag" title="newcomer: no D-I minutes yet (graded on recruiting and size until his line comes in)">NEW</span>' : '') +
       (r.intl ? '<span class="cfb__divtag cfb__divtag--intl" title="international: graded on the draft boards and his pro league line, adjusted for league strength and minutes">INTL</span>' : '') +
       (r.low ? '<span class="cfb__divtag" title="' + esc(LOWTAG[r.div] || r.div) + ': D-1% ' + pct(r.d1P) + '">' + esc(r.div) + '</span>' + prov('below D-I: graded on his projected first D-I season, its class and D-1%') : '') + '</td>' +
       '<td class="fv cfb__g"><span class="fv-chip" data-fv="' + tier + '" title="mean outcome ' + (+r.fvx).toFixed(2) + '">' + fv + '</span></td>' +
@@ -82,7 +82,7 @@
       '<td>' + esc(r.cls || '—') + '</td>' +
       (past ? '' : '<td class="cfb__num">' + (r.age != null ? (+r.age).toFixed(1) : r.ageEst != null ? '<span class="cfb__dim" title="estimated from class year (no birth date yet)">~' + f1(r.ageEst) + '</span>' : '—') + '</td>') +
       '<td class="cfb__num">' + size(r, past) + '</td>' +
-      '<td class="cfb__num cfb__g">' + pct(r.nbaP) + '</td>' +
+      '<td class="cfb__num cfb__g">' + (r.nbaP == null ? dim : pct(r.nbaP)) + '</td>' +
       (past ? '<td>' + outcome(r) + '</td>' : up ? '<td class="cfb__num">' + (r.d1P == null ? dim : pct(r.d1P)) + '</td>' : bpmCell(r)) + '</tr>';
   }
 
