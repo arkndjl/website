@@ -37,7 +37,7 @@
     <td style="white-space: nowrap">{{ with index site.Data.hockey_logos (printf "%s|%s" (.league | default "") (.club | default "")) }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}{{ .club }}</td>
     <td>{{ .league }}</td>
     <td class="cfb__num">{{ if .ageEst }}~{{ partial "num.html" (slice "%.1f" (float .age)) }}{{ else }}{{ with .age }}{{ partial "num.html" (slice "%.1f" (float .)) }}{{ end }}{{ end }}</td>
-    <td class="cfb__num hk__x" data-v="{{ .ht | default 0 }}" style="white-space: nowrap">{{ with .ht }}{{ div (int .) 12 }}-{{ mod (int .) 12 }}{{ end }}{{ if and .ht .wt }} / {{ end }}{{ with .wt }}{{ . }}{{ end }}</td>
+    <td class="cfb__num hk__x" data-v="{{ .ht | default 0 }}" style="white-space: nowrap">{{ with .ht }}{{ div (int .) 12 }}-{{ mod (int .) 12 }}{{ else }}{{ if .wt }}<span class="cfb__dim">–</span>{{ end }}{{ end }}{{ if .wt }} / {{ .wt }}{{ end }}</td>
     <td class="cfb__num hk__x">{{ with .gp }}{{ . }}{{ end }}</td>
     <td class="cfb__num" data-v="{{ .p40 }}">{{ partial "num.html" (slice "%.0f" (mul .p40 100)) }}%</td>
     <td class="cfb__num" data-v="{{ .p50 }}">{{ partial "num.html" (slice "%.0f" (mul .p50 100)) }}%</td>

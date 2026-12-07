@@ -81,7 +81,10 @@ class Teams:
         self.by = {}
         for r in rows:
             k = names.team_key(r['team'])
-            if k and k not in self.by: self.by[k] = {'team': r['team'], 'logo': r.get('logo'), 'conf': r.get('conf'), 'div': r.get('div')}
+            if not k: continue
+            t = self.by.setdefault(k, {'team': r['team'], 'logo': None, 'conf': None, 'div': None})
+            for f in ('logo', 'conf', 'div'):          # a board row can lack one (37 rows carry no conference)
+                if t[f] is None and r.get(f) is not None: t[f] = r[f]
 
     def get(self, s): return self.by.get(names.team_key(s or ''))
 

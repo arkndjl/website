@@ -9,6 +9,7 @@
   function fold(s) { return String(s).replace(/[øØłŁđĐðþßæÆœŒıħ]/g, function (c) { return LET[c]; }).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
   function num(s, isHt) {   // "#12" -> 12, "45+" -> 45.5, "6'2\"" or "L-6'2/180" -> 74 (height columns), "$1.2M" or "INT/$998k" -> dollars
     var h = isHt && /(\d)['-](\d{1,2}(?:\.\d+)?)/.exec(s); if (h) return h[1] * 12 + +h[2];
+    var dt = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(s); if (dt) return +(dt[1] + dt[2] + dt[3] + (dt[4] || '00') + (dt[5] || '00'));   // an ISO date (data-v "2026-12-06") sorts by the day, not by its year alone
     var $ = /\$([\d.]+)\s*([KM]?)/i.exec(s); if ($) return +$[1] * ($[2].toUpperCase() === 'M' ? 1e6 : $[2] ? 1e3 : 1);
     var m = /-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/i.exec(s.replace(/,/g, '')); if (!m) return NaN;   // Hugo writes big floats as 2.2e+08
     return +m[0] + (/\d\+/.test(s) ? 0.5 : 0);

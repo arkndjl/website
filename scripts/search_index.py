@@ -116,6 +116,13 @@ def cfb(ix):
     # FCS and other teams the ARK Ranking does not list open the board filtered to their players
     print('cfb other teams', ix.add('arkboard-college-football', 'all',
                                     [(n, s, lo, None, None) for n, s, lo in teams.values() if n not in order], 't'))
+    # recruits: each class tab (#<year>-class) filters on q like the board
+    rc = load('static/data/cfb-recruits.json') or {}
+    for yr, lst in [(rc.get('next'), rc.get('class'))] + [(f.get('year'), f.get('list')) for f in rc.get('future') or []]:
+        if yr and lst:
+            print(f'cfb {yr} class', ix.add('arkboard-college-football', f'{yr} class',
+                                           [(r.get('name'), sub(r.get('pos'), r.get('team'), f'{yr} class'), r.get('logo'),
+                                             r.get('grade'), None) for r in lst]))
 
 
 def cbb(ix):
@@ -130,6 +137,12 @@ def cbb(ix):
             pid = 'e' + m.group(1) if m else 'b' + b.group(1) if b else slug(f'{name} {team}')
             items.append((name, sub(r[c['pos']], team), r[c['logo']], r[c['fv']], pid))
         print('cbb players', ix.add('arkboard-college-basketball', 'cbb', items))
+    for cl in (load('data/cbb_recruits.json') or {}).get('classes') or []:
+        yr = cl.get('year')
+        if yr and cl.get('list'):
+            print(f'cbb {yr} class', ix.add('arkboard-college-basketball', f'{yr} class',
+                                           [(r.get('name'), sub(r.get('pos'), r.get('team'), f'{yr} class'), r.get('logo'),
+                                             r.get('fv'), None) for r in cl['list']]))
     g = load('data/cbb_games.json')
     if g:
         print('cbb teams', ix.add('arkboard-college-basketball', 'ARK Ranking',

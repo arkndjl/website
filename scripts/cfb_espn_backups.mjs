@@ -81,6 +81,9 @@ function ridge(X, y, lam) {   // intercept-free design (position dummies carry t
   const k = X[0].length, A = Array.from({ length: k }, () => Array(k).fill(0)), b = Array(k).fill(0);
   X.forEach((x, i) => { for (let a = 0; a < k; a++) { b[a] += x[a] * y[i]; for (let c = 0; c < k; c++) A[a][c] += x[a] * x[c]; } });
   for (let a = POSS.length; a < k; a++) A[a][a] += lam;
+  // a position with no training row (late in the season no EDGE is under the snap cutoff) leaves an empty dummy column,
+  // which made the system singular and every weight NaN, so every backup sat at the floor; its weight is 0 instead
+  for (let a = 0; a < POSS.length; a++) if (A[a][a] === 0) A[a][a] = 1;
   return solve(A, b);
 }
 

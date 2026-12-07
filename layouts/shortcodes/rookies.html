@@ -222,7 +222,7 @@
       count.textContent = (q ? list.length + ' of ' : '') + shown + ' players';
       pager.hidden = pages < 2; pageEl.textContent = page + 1; pagesEl.textContent = pages;
       var kl = (D.cols.filter(function (c) { return c.k === key; })[0] || {}).l || key;
-      var rx = D.cols.filter(function (c) { return c.k === 'xpm'; })[0];   // NBA: XPM, O-XPM and D-XPM stand in for the pick on the GFX
+      var rx = has('xpm') && D.cols.filter(function (c) { return c.k === 'xpm'; })[0];   // NBA: XPM, O-XPM and D-XPM stand in for the pick on the GFX (only when the column is drawn: CBB true freshmen carry none before games)
       var lab = function (k) { return (D.cols.filter(function (c) { return c.k === k; })[0] || {}).l; };
       var kx = key === 'xpm' ? [] : [kl];   // flat boards keep XPM ahead of the ranked number on the card too (Noah, Nov 28 2026: XPM before VORX)
       var gc = rx ? ['RK', 'Player'].concat(D.flat ? [rx.l + '=XPM'].concat(kx) : kx.concat([rx.l + '=XPM']), [['oxpm', 'O-XPM'], ['dxpm', 'D-XPM']].filter(function (o) { return lab(o[0]) && o[0] !== key; }).map(function (o) { return lab(o[0]) + '=' + o[1]; })) : ['RK', 'Player', kl, 'Pos', 'Age'].concat(D.pre ? [D.pre.l, 'Δ'] : D.pfv ? [D.pfv.l] : []);

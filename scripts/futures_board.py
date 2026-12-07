@@ -148,7 +148,8 @@ def main(sport, show=False):
     stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     out_rows, mk, src, unsummed = board(sport, rows, quotes, fields, slot_n)
     books = {f: ' / '.join(sorted({fm.CODE[c] for s in v.values() for c in s.split('+')})) for f, v in src.items() if v}
-    n_groups = {f: len({r['g'].get(f, '') for r in rows}) for f in fields}
+    # groups the sim prices (FBS independents have no conference title)
+    n_groups = {f: len({r['g'].get(f, '') for r in rows if r['a'].get(f) is not None}) for f in fields}
     out = {'sport': sport, 'season': season, 'asof': stamp, 'modelAsof': model_asof,
            'book': ' / '.join(sorted({b for v in books.values() for b in v.split(' / ')})) or 'no market', 'books': books,
            'read': {f: stamp for f in books}, 'slots': {f: slot_n.get(f, 1) * n_groups[f] for f in fields},

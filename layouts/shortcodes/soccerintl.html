@@ -135,7 +135,7 @@
     <td class="cfb__num" data-v="{{ .pts }}">{{ .pts }}</td>
     <td class="cfb__num" data-v="{{ .xpts }}">{{ partial "num.html" (slice "%.1f" (float .xpts)) }}</td>
     {{- $ps := .p }}{{ range $i := seq 0 3 }}{{ $v := cond (lt $i (len $ps)) (index $ps $i) nil }}
-    <td class="cfb__num" data-v="{{ if ne $v nil }}{{ $v }}{{ end }}">{{ if eq $v nil }}<span class="cfb__dim">—</span>{{ else if lt $v 0.0005 }}<span class="cfb__dim">0</span>{{ else if lt $v 0.005 }}<span class="cfb__dim">&lt;1%</span>{{ else if gt $v 0.995 }}&gt;99%{{ else }}{{ partial "num.html" (slice "%.0f" (float (mul $v 100))) }}%{{ end }}</td>
+    <td class="cfb__num" data-v="{{ if ne $v nil }}{{ $v }}{{ end }}">{{ if eq $v nil }}<span class="cfb__dim">—</span>{{ else if lt $v 0.0005 }}<span class="cfb__dim">0</span>{{ else if lt $v 0.005 }}<span class="cfb__dim">&lt;1%</span>{{ else if ge $v 0.995 }}&gt;99%{{ else }}{{ partial "num.html" (slice "%.0f" (float (mul $v 100))) }}%{{ end }}</td>
     {{- end }}
     {{- range $v := slice .sf .title }}
     <td class="cfb__num" data-v="{{ if ne $v nil }}{{ $v }}{{ end }}">{{ if eq $v nil }}<span class="cfb__dim">—</span>{{ else if lt $v 0.005 }}<span class="cfb__dim">&lt;1%</span>{{ else }}{{ partial "num.html" (slice "%.0f" (float (mul $v 100))) }}%{{ end }}</td>

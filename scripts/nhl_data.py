@@ -144,19 +144,44 @@ def repair_name(n, full):
 
 
 def games(S, fresh=False):
-    """every regular-season and playoff game of season S: id, date, start, teams, score, last period (4 OT, 5 SO)"""
+    """every regular-season and playoff game of season S: id, date, start (ET), teams, score, last period (4 OT, 5 SO).
+    From api-web's weekly schedule: the stats API's game list answers every query with "Invalid filter" since Dec 2026,
+    and an empty list there left the NHL board at 0-0-0. A week that does not load raises rather than pass for a season"""
     fn = os.path.join(CACHE, 'games', f'{S}.json')
     if not fresh and os.path.exists(fn):
         return load(fn)
-    j = get(f'{STATS}/game?cayenneExp=season={sid(S)}%20and%20gameType%3E=2%20and%20gameType%3C=3')
-    out = []
-    for g in (j or {}).get('data', []):
-        h, a = TEAM_ID.get(g['homeTeamId']), TEAM_ID.get(g['visitingTeamId'])
-        if not h or not a:
-            continue
-        out.append({'id': g['id'], 'day': g['gameDate'], 'et': g.get('easternStartTime'), 'type': g['gameType'],
-                    'h': h, 'a': a, 'hs': g.get('homeScore'), 'as': g.get('visitingScore'), 'per': g.get('period'),
-                    'final': g.get('gameStateId') == 7})
+    out, seen = [], set()
+    day, end = f'{S - 1}-09-01', f'{S}-07-15'
+    while day and day <= end:
+        j = get(f'{WEB}/schedule/{day}')
+        if j is None:
+            raise RuntimeError(f'NHL schedule week {day} did not load')
+        for w in j.get('gameWeek') or []:
+            for g in w.get('games') or []:
+                if g.get('gameType') not in (2, 3) or g['id'] in seen:
+                    continue
+                seen.add(g['id'])
+                ht, at = g.get('homeTeam') or {}, g.get('awayTeam') or {}
+                h = TEAM_ID.get(ht.get('id')) or team(ht.get('abbrev'))
+                a = TEAM_ID.get(at.get('id')) or team(at.get('abbrev'))
+                if not h or not a:
+                    continue
+                et = None
+                if g.get('startTimeUTC'):
+                    try:
+                        u = dt.datetime.fromisoformat(g['startTimeUTC'].replace('Z', '+00:00'))
+                        sh, sm = (g.get('easternUTCOffset') or '-05:00').split(':')
+                        off = dt.timedelta(hours=int(sh), minutes=int(sm) if not sh.startswith('-') else -int(sm))
+                        et = (u + off).strftime('%Y-%m-%dT%H:%M:%S')
+                    except ValueError:
+                        pass
+                fin = g.get('gameState') in ('FINAL', 'OFF')
+                out.append({'id': g['id'], 'day': w['date'], 'et': et, 'type': g['gameType'], 'h': h, 'a': a,
+                            'hs': ht.get('score'), 'as': at.get('score'),
+                            'per': (g.get('periodDescriptor') or {}).get('number') if fin or g.get('gameState') in ('LIVE', 'CRIT') else None,
+                            'final': fin})
+        nxt = j.get('nextStartDate')
+        day = nxt if nxt and nxt > day else None
     out.sort(key=lambda g: (g['et'] or g['day'], g['id']))
     if out and _done(S):
         save(fn, out)              # unplayed 'if necessary' playoff games stay in, not final

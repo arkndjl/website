@@ -40,7 +40,7 @@
     <td class="cfb__num">{{ partial "num.html" (slice "%+.0f" (float .xgd)) }}</td>
     {{- $vs := slice .title (cond (ne $L.split nil) .top6 .top4) }}{{ if $po }}{{ $vs = $vs | append .relpo }}{{ end }}{{ $vs = $vs | append .rel }}
     {{- range $v := $vs }}
-    <td class="cfb__num" data-v="{{ $v }}">{{ if lt $v 0.005 }}<span class="cfb__dim">&lt;1%</span>{{ else if gt $v 0.995 }}&gt;99%{{ else }}{{ partial "num.html" (slice "%.0f" (float (mul $v 100))) }}%{{ end }}</td>
+    <td class="cfb__num" data-v="{{ $v }}">{{ if lt $v 0.005 }}<span class="cfb__dim">&lt;1%</span>{{ else if ge $v 0.995 }}&gt;99%{{ else }}{{ partial "num.html" (slice "%.0f" (float (mul $v 100))) }}%{{ end }}</td>
     {{- end }}
     <td class="cfb__num" data-v="{{ with $p }}{{ .rating }}{{ end }}">{{ with $p }}{{ partial "num.html" (slice "%+.2f" (float .rating)) }} <span class="cfb__dim">#{{ .rk }}</span>{{ end }}</td>
   </tr>

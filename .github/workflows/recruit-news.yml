@@ -53,13 +53,6 @@ jobs:
         run: |
           if git diff --quiet -- static/data/cfb-recruits.json; then echo "no class change"; exit 0; fi
           python3 scripts/class_cards.py
-      # the header strip and /news/ read the recruit moves; the odds-snap rerun (every half hour on paper) can lag hours
-      # when GitHub drops scheduled runs, so a new move goes out with this run
-      - name: Site news
-        continue-on-error: true
-        run: |
-          if git diff --quiet -- data/recruit_news.json data/nil_deals.json; then echo "no news change"; exit 0; fi
-          python3 scripts/news.py
       # portal entries, commitments and re-signings between board runs (scripts/college_returns.py, scripts/cfb_portal_track.py):
       # the portal and transfer classes tabs on the CFB page
       - name: Portal tracker, college football
@@ -68,10 +61,20 @@ jobs:
         run: |
           python3 scripts/college_returns.py --sport cfb --days 4
           python3 scripts/cfb_portal_track.py --days 4
+      # the header strip and /news/ read the recruit moves; the odds-snap rerun (every half hour on paper) can lag hours
+      # when GitHub drops scheduled runs, so a new move goes out with this run; after the portal tracker, whose entries and
+      # commitments are transfer news (news.py portal())
+      - name: Site news
+        continue-on-error: true
+        run: |
+          if git diff --quiet -- data/recruit_news.json data/nil_deals.json data/cfb_portal_track.json; then echo "no news change"; exit 0; fi
+          python3 scripts/news.py
       - name: Stars and FV for the recruit transactions rows
         continue-on-error: true
         run: python3 scripts/transaction_values.py
+      # the portal ledger is only added to and the CFB board writes it too: on a newer main it is rebuilt on main's copy
       - name: Commit if anything changed
         run: |
           python3 scripts/data_push.py -m "Update the recruit news ($(date -u +%Y-%m-%d))" \
-            -- data/recruit_news.json data/cfb_recruits.json static/data/cfb-recruits.json static/data/cfb-builder.json static/data/classes static/data/moves scripts/data/player_moves_hist.json.gz data/news.json scripts/data/news_state.json data/recruit_extra.json data/transactions/values.json data/nil_deals.json scripts/data/nil_deal_candidates.json data/college_returns.json data/cfb_portal_track.json scripts/data/cfb_portal_ledger.json
+            --rebuild scripts/data/cfb_portal_ledger.json --regen "python3 scripts/cfb_portal_track.py --days 4" \
+            -- data/recruit_news.json data/cfb_recruits.json static/data/cfb-recruits.json static/data/cfb-builder.json static/data/classes static/data/moves scripts/data/player_moves_hist.json.gz data/news.json scripts/data/news_state.json data/recruit_extra.json data/transactions/values.json data/nil_deals.json scripts/data/nil_deal_candidates.json data/college_returns.json data/cfb_portal_track.json scripts/data/cfb_portal_ledger.json data/cfb_portal.json

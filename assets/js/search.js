@@ -124,6 +124,10 @@
       (it.s ? '<span class="srch__s">' + esc(it.s) + '</span>' : '') + '</span>' + (tag ? '<span class="srch__g">' + GROUPS[it.g] + '</span>' : '') + '</a>';
   }
   function go(q) { location.href = PAGE + '?q=' + encodeURIComponent(q.trim()); }
+  // a board row on this same page (#<tab>:q=…): the boards read their filter from the hash only as they load, so a hash
+  // change alone would open the tab unfiltered; reload with the new hash instead
+  function samePage(a) { return a.pathname === location.pathname && a.search === location.search && a.hash.indexOf(':') > 0; }
+  function open(a) { if (samePage(a)) { history.replaceState(null, '', a.href); location.reload(); } else location.href = a.href; }
 
   // ---- header bar ----
   function bar(form) {
@@ -154,11 +158,15 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var r = sel >= 0 && list.querySelectorAll('.srch__row')[sel];
-      if (r) location.href = r.href; else if (input.value.trim()) go(input.value);
+      if (r) open(r); else if (input.value.trim()) go(input.value);
     });
     document.addEventListener('click', function (e) { if (!form.contains(e.target)) close(); });
     // the link a result opens can be on this same page (a tab): close the list, let the hash open it
-    list.addEventListener('click', function (e) { if (e.target.closest('.srch__row')) setTimeout(close, 0); });
+    list.addEventListener('click', function (e) {
+      var a = e.target.closest('.srch__row'); if (!a) return;
+      if (samePage(a) && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) { e.preventDefault(); open(a); }
+      setTimeout(close, 0);
+    });
   }
 
   // ---- results page ----

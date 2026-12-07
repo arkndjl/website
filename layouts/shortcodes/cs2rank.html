@@ -1,8 +1,8 @@
 {{- /* Counter-Strike ARK Ranking (data/cs2.json teams, scripts/cs2_model.py): every team with 15+ pro series since Feb
        2024 and one inside the idle limit (data/arkrank_factors.json, 60 days back from the last Valve series), ranked by ARK = the model's series win chance against the average top-20
        team. The model: player Elo (ratings follow players between teams; a roster is the mean of its five) plus
-       region offsets, blended with Valve's VRS points at weights fit on Aug 2024 - Jun 2025. top= rows (default
-       all 100). */ -}}
+       region offsets, blended with Valve's VRS points at weights fit on Aug 2024 - Jun 2025. top= pro rows (default
+       300; data/cs2.json interleaves ESEA-placed rows, which are skipped here and not counted). */ -}}
 {{- $tom := partialCached "ovrteammap.html" "cs2" "cs2" }}
 {{- with site.Data.cs2 -}}
 {{- $mvFrom := .mvFrom -}}
@@ -31,7 +31,7 @@
   {{- $south := slice "br" "ar" "cl" "uy" "pe" "co" "py" "bo" "ec" "ve" }}{{ $oce := slice "au" "nz" }}{{ $north := slice "us" "ca" "mx" }}{{ $asia := slice "cn" "mn" "kr" "jp" "in" "id" "th" "vn" "my" "sg" "ph" "kz" "uz" "hk" "tw" "ae" "sa" "pk" }}
   {{- /* one ladder (scripts/esea_world.py): ranked pro teams at their world rank and every active ESEA five */}}
   {{- $rows := slice }}{{ $i := 0 }}
-  {{- range first $top .teams }}{{ if not .esea }}{{ $i = add $i 1 }}{{ $w := $i }}{{ with index $pro .k }}{{ $w = .w }}{{ end }}{{ $rows = $rows | append (dict "w" $w "p" .) }}{{ end }}{{ end }}
+  {{- range .teams }}{{ if and (not .esea) (lt $i $top) }}{{ $i = add $i 1 }}{{ $w := $i }}{{ with index $pro .k }}{{ $w = .w }}{{ end }}{{ $rows = $rows | append (dict "w" $w "p" .) }}{{ end }}{{ end }}
   {{- range $id, $t := ($ew.teams | default dict) }}{{ if $t.on }}{{ $rows = $rows | append (dict "w" $t.w "e" $t "id" $id) }}{{ end }}{{ end }}
   {{- range $r := sort $rows "w" }}
   {{- with $r.p }}

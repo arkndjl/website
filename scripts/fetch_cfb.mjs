@@ -966,6 +966,12 @@ function build({ pfn, on3, espn, manual, dobStore = {}, recruits = {}, recByName
     players.push({ name: o.name, g, label: POS.find(p => p.g === g)?.label || null, team: o.team, tid: o.tid,
       conf: null, div: 'FBS', pfn: null, snaps: null, gp: null, on3: o, noLine: true });
   }
+  // their conference is their teammates' (the P4 terms and NIL pools read it; null read as G5)
+  if (!FCS) {
+    const confOf = {};
+    for (const p of players) if (p.tid && p.conf) confOf[p.tid] ??= p.conf;
+    for (const p of players) if (p.noLine && !p.conf && p.tid) p.conf = confOf[p.tid] ?? null;
+  }
 
   // production, Marcel-style for everyone: the last three seasons (5/4/3, by snaps), any position,
   // regressed to average (z = 0) with FV_K weighted snaps. A season counts when it was at the player's
@@ -2689,9 +2695,18 @@ const carriedRows = now => {
   const roster = t => [...now.filter(x => x.team === t).map(x => x.name),
     ...(espn?.rosters?.[tix.resolve(t)] || espnFcs?.rosters?.[tix.resolve(t)] || []).map(a => a.name)];
   const fixName = r => /�/.test(r.name || '') ? { ...r, name: repairName(r.name, roster(r.team)) } : r;
+  // a row kept from before its school had a logo takes the school's (the ESPN backups find board players by the logo's
+  // team id, so without it UTRGV's carried rows came back a second time as backups)
+  const logoOf = {}; for (const x of now) if (x.team && x.logo) logoOf[x.team] ??= x.logo;
+  // one carried row a player: two kept under the old and new school name (Sam Houston State / Sam Houston) both
+  // survive the alias, so the latest listing stays (a specialist's K and P rows are two rows on purpose)
+  const once = new Set(), onceKey = r => `${norm(r.name || '')}|${r.team}|${r.pos === 'K' || r.pos === 'P' ? r.pos : ''}`;
   return PREV_ALL.rows.map(a => fixName(aliasTeam(Object.fromEntries(PREV_ALL.cols.map((c, j) => [c, a[j]])))))
     .filter(r => r.src !== 'espn' && !(espnId(r) && ids.has(espnId(r))) && !m.find(r.name, { team: r.team, pos: r.pos, id: espnId(r), crossTeam: 'none' })[0])
+    .sort((a, b) => String(b.carried || PREV_ALL.asof).localeCompare(String(a.carried || PREV_ALL.asof)))
+    .filter(r => !once.has(onceKey(r)) && once.add(onceKey(r)))
     .map(r => ({ ...r, ...(r.age > 35 ? { age: null, ageEst: r.elig ? r1(18.4 + r.elig) : null } : {}),   // an impossible age kept from an older build
+      logo: r.logo || logoOf[r.team] || null,
       carried: r.carried || PREV_ALL.asof, delta: null, ovr: null, star: ark.has(r.name) || ark.has(`${r.name}|${r.team}`) || null }));
 };
 // yNIL for the players the pay split doesn't list, from the same budget as the listed ones (NIL_BENCH). A carried row
@@ -3266,6 +3281,17 @@ try {
       from: TL[from]?.team || m.origin, fromLogo: TL[from]?.logo || null, to: to ? TL[to]?.team || m.destination : m.destination || null, toLogo: to ? TL[to]?.logo || null : null,
       stars: m.stars ?? null, rating: m.rating ?? null, date: m.transferDate?.slice(0, 10) || null, fromTid: from, toTid: to });
   }
+  // CFBD lists some moves twice (Mathias Smith-Davis, Central State to Northern Illinois twice; Corey Clark from
+  // Mississippi State with and without his destination; A'mari Wilson to Southern Miss from two schools): one row
+  // a player, the one with a destination. Same name and position with the same school left, or the same school joined
+  const dupOf = (a, b) => norm(a.name) === norm(b.name) && a.pos === b.pos
+    && ((a.from === b.from && (a.to === b.to || !a.to)) || (a.to && a.to === b.to));
+  const once = [], byName = {};
+  for (const m of moves) {
+    const L = (byName[norm(m.name)] ||= []), k = L.findIndex(i => dupOf(m, once[i]) || dupOf(once[i], m));
+    if (k < 0) { L.push(once.length); once.push(m); } else if (m.to && !once[L[k]].to) once[L[k]] = m;
+  }
+  moves.splice(0, moves.length, ...once);
   const net = {};
   for (const mv of moves) if (mv.fv != null) {
     const av = avOf(mv.fv);

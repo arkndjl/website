@@ -950,7 +950,12 @@ function selectionDay(y) {
 function cfpMemory(S) {
   try {
     const fit = JSON.parse(fs.readFileSync(MEM_PATH, 'utf8')).byWeeksLeft || {};
-    const rel = (JSON.parse(fs.readFileSync(STAND_PATH, 'utf8')).polls?.cfb || []).find(p => /playoff|cfp/i.test(p.name || ''));
+    const polls = JSON.parse(fs.readFileSync(STAND_PATH, 'utf8')).polls?.cfb || [];
+    const seedsOf = p => /seeding/i.test(`${p.name || ''} ${p.date || ''}`);
+    const rel = polls.find(p => /playoff|cfp/i.test(p.name || '') && !seedsOf(p));
+    // Selection Sunday also lists the 12 seeds: an automatic bid the top 25 leaves out (Boise State, 12th seed in
+    // 2026) takes its seed's place, so the field is the one announced rather than a draw among unranked teams
+    const seeding = polls.find(p => /playoff|cfp/i.test(p.name || '') && seedsOf(p) && p.released === rel?.released);
     if (!rel?.rows?.length || !S) return null;
     // the release: ESPN's date; before standings carried it, the last Tuesday (releases come out Tuesdays)
     let D = Date.parse(rel.released || '');
@@ -963,6 +968,7 @@ function cfpMemory(S) {
     const [a, c, d] = k == null ? [1000, 0, 0] : fit[k];
     const mem = {};
     for (const r of rel.rows) { const id = String(r.logo || '').match(/\/(\d+)\.png/)?.[1]; if (id) mem[id] = (26 - r.rk) / 25; }
+    for (const r of seeding?.rows || []) { const id = String(r.logo || '').match(/\/(\d+)\.png/)?.[1]; if (id && !(id in mem)) mem[id] = (26 - r.rk) / 25; }
     return { a, c, d, mem, D, weeksLeft: Math.max(0, wl), week: +(String(rel.date || '').match(/week (\d+)/i)?.[1]) || null };
   } catch { return null; }
 }

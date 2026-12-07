@@ -81,6 +81,24 @@
             td(t.box == null ? '—' : t.box.toFixed(2)) + td(pc(t.blitz) + rk(t.blitzR)) + td(t.rush == null ? '—' : t.rush.toFixed(2), 'nflp__w') + td(ep(t.blE) + ' / ' + ep(t.nbE), 'nflp__w') + '</tr>';
         }));
   }
+  // every column sorts on a header click (numbers high first, then flip; names A to Z): a cell's first number, − read as minus, its rank chip left out
+  function sortable(T) {
+    var ths = [].slice.call(T.tHead.rows[0].cells), cur = -1, dir = 1;
+    function val(r, c) { var x = r.cells[c], s = (x ? (x.querySelector('.nflp__r') ? x.firstChild.textContent : x.textContent) : '').replace(/−/g, '-'), m = /-?\d+(?:\.\d+)?/.exec(s); return m ? +m[0] : /^[-–—]?$/.test(s.trim()) ? null : s.trim().toLowerCase(); }
+    ths.forEach(function (th, c) {
+      th.tabIndex = 0; th.setAttribute('data-sort', '');
+      function go() {
+        var rows = [].slice.call(T.tBodies[0].rows), isNum = rows.every(function (r) { var v = val(r, c); return v === null || typeof v === 'number'; });
+        dir = c === cur ? -dir : (isNum ? -1 : 1); cur = c;
+        rows.sort(function (a, b) { var x = val(a, c), y = val(b, c); if (x === null || y === null) return (x === null) - (y === null); return (isNum ? x - y : String(x).localeCompare(String(y))) * dir; });
+        rows.forEach(function (r) { T.tBodies[0].appendChild(r); });
+        ths.forEach(function (t) { t.removeAttribute('aria-sort'); });
+        th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+      }
+      th.addEventListener('click', go);
+      th.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+  }
   function render(W, D, t, view) {
     var T = D.personnel.teams.filter(function (x) { return x.t === t; })[0] || D.personnel.teams[0];
     W.querySelector('[data-nflp-team]').disabled = view !== 'team';
@@ -90,6 +108,7 @@
     else h = '<div class="dc__head"><img class="dc__logo" src="' + esc(T.logo) + '" alt="" width="48" height="48"><div><h4 class="dc__name">' + esc(T.n) + '</h4><p class="cfb__dim">' +
       esc(D.personnelNote + ' · ' + T.plays + ' plays · offense EPA ' + (T.epa > 0 ? '+' : '') + T.epa.toFixed(3) + ' (rank ' + T.epaR + ') · allowed ' + (T.depa > 0 ? '+' : '') + T.depa.toFixed(3) + ' (rank ' + T.depaR + ')') + '</p></div></div>' + team(D, T);
     W.querySelector('[data-nflp-body]').innerHTML = h;
+    W.querySelectorAll('[data-nflp-body] table').forEach(sortable);
     try { localStorage.setItem('ark-dc-nfl', T.t); } catch (e) {}
   }
   function load(W) {

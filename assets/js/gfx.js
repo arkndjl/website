@@ -159,7 +159,7 @@
     return +(sel && sel.value) || ROWS_DEFAULT;
   }
   // name, position, class, team, FV and the sorted column stay on every graphic: when columns have to go for width, these go last
-  var NAME_COL = /^(player|recruit|goalie|coach|qb|team|club|matchup|match|game|bet|lineup|unit)$/i, POS_COL = /^(pos|position)$/i, CLASS_COL = /^(class|yr|year)$/i, TEAM_COL = /^(team|school|club|org)$/i, FV_COL = /^x?fv$/i;
+  var NAME_COL = /^(player|recruit|goalie|coach|qb|team|club|matchup|match|game|bet|lineup|unit)$/i, POS_COL = /^(pos|position)$/i, CLASS_COL = /^(class|cls|yr|year)$/i, TEAM_COL = /^(team|school|club|org)$/i, FV_COL = /^x?fv$/i;
   function isTeamTable(heads) {
     var key = heads.filter(function (h) { return !/^(rk|#|spot|lg)$/i.test(h.replace(/!$/, '')); })[0] || '';
     return /^(team|club)$/i.test(key);
@@ -376,8 +376,8 @@
     var cnt = win.querySelector('[data-cfb-count], [data-cbb-count], [data-tf-count], [data-gfx-count]'), total = cnt ? (/([\d,]+)\s*(?:of\s*([\d,]+))?/.exec(txt(cnt)) || []) : [];
     var tot = total[2] || total[1], noun = win.hasAttribute('data-gfx-noun') ? ' ' + win.getAttribute('data-gfx-noun') : cnt && /players/.test(txt(cnt)) ? ' players' : '';
     // no count line to read the noun from: the table's own name column says what a row is (a bare "30" said nothing)
-    if (!noun) { var hl = heads.map(function (h) { return h.toLowerCase(); }); noun = hl.indexOf('player') >= 0 || hl.indexOf('name') >= 0 ? ' players' : hl.indexOf('team') >= 0 ? ' teams' : hl.indexOf('agency') >= 0 ? ' agencies' : ' rows'; }
-    if (noun === ' players' && rows.length === 1) noun = ' player'; else if (noun === ' teams' && rows.length === 1) noun = ' team'; else if (noun === ' rows' && rows.length === 1) noun = ' row';
+    if (!noun) { var hl = heads.map(function (h) { return h.toLowerCase(); }); noun = hl.indexOf('player') >= 0 || hl.indexOf('name') >= 0 ? ' players' : hl.indexOf('recruit') >= 0 ? ' recruits' : hl.indexOf('goalie') >= 0 ? ' goalies' : hl.indexOf('coach') >= 0 ? ' coaches' : hl.indexOf('team') >= 0 ? ' teams' : hl.indexOf('agency') >= 0 ? ' agencies' : ' rows'; }
+    if (rows.length === 1) noun = ({ ' players': ' player', ' recruits': ' recruit', ' goalies': ' goalie', ' coaches': ' coach', ' teams': ' team', ' rows': ' row' })[noun] || noun;
     var sub = [rows.length + (tot && +String(tot).replace(/,/g, '') > rows.length ? ' of ' + tot + noun : noun)].concat(fs.filters).concat(fs.sort ? [fs.sort] : []).join(' · ');
 
     // layout: every column the one-panel card holds is on the graphic at any row count. Up to 34 rows: one panel (16:9 to 13
@@ -1368,7 +1368,7 @@
   function tierAcc(good) { return good == null || (good >= 30 && good < 70) ? null : tierCol(good); }
   // never on a player card: GAP / xGAP (value minus market or starter, read as noise on a card) and the weekly move
   var PC_DROP = /^(gap|xgap|±|\+\/-|δ|Δ)$/i;
-  var PC_SKIP = /^(rk|#|pick|spot|tm)$/i, PC_SUB = /^(pos|position|team|school|club|org|league|lg|conf|class|yr|year|season|plays|tag|stage)$/i;
+  var PC_SKIP = /^(rk|#|pick|spot|tm)$/i, PC_SUB = /^(pos|position|team|school|club|org|league|lg|conf|class|cls|yr|year|season|plays|tag|stage)$/i;
   var PC_NOPCT = /^(rank|pos\s*rk|cons|xslot|vrs|ht|wt|ht \/ wt|hand-ht\/wt|eta|acq\/\$|stat|range|w-l|rec|season line|plays|tag|contract|yrs|last|form|roster|stage)$/i;   // baseball's mixed cells (S-6'1/180, an ETA year, DRFT/$8.2m, 128 wRC+ beside a 3.20 ERA) are not numbers to rank
   var PC_MARKS = '.gfx-off, .cfb__star, .cfb__carried, .cfb__warin, .cfb__riser, .cfb__injchip, .injtag, .cfb__rbrole, .cfb__medals, .cfb__upchip, .cfb__movechip, .cfb__multichip, .cfb__valuechip, .cfb__reachchip, .cfb__divtag, .pxframe, .cfbst__more, .nflwar__col, .nflwar__tm, .nflwar__rook, .esea-flag, .nbaxpm__tm, svg, img';
   function pcRows(table) { return [].slice.call(table.tBodies[0].rows).filter(function (r) { return !r.hidden && getComputedStyle(r).display !== 'none' && !r.classList.contains('cfb__detail') && r.cells.length > 2; }); }
@@ -1393,7 +1393,10 @@
     var cc = c.cloneNode(true); cc.querySelectorAll(PC_MARKS).forEach(function (e) { e.remove(); });
     var subs = [].slice.call(cc.querySelectorAll('.nbaxpm__od, .cfb__dim')).map(function (e) { var s = txt(e); e.remove(); return s; }).filter(Boolean);
     var t = txt(cc).replace(/[▾▴▸★↗]/g, '').trim(), sub = subs.join(' · ');
-    if (!t && sub) { t = sub; sub = ''; }
+    // a cell that shows only a logo and a dim share (the portal's 2nd / 3rd school): the school is its data-v
+    var dv = c.getAttribute('data-v');
+    if (!t && sub && dv && !isFinite(+dv) && c.querySelector('img.cfb__logo')) t = dv;
+    else if (!t && sub) { t = sub; sub = ''; }
     var col = c.querySelector('.cfb__up, .cfb__down') || (c.classList.contains('cfb__up') || c.classList.contains('cfb__down') ? c : null);
     return { t: t || '—', sub: sub, color: col ? (col.classList.contains('cfb__up') ? C.teal : C.down) : null };
   }
