@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-07",
-"n":192,
+"n":193,
 "count":{
 "watching":1,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":1,
 "shipped":5,
 "due":1,
-"waiting":181
+"waiting":182
 },
 "next":[
 "understat_return",
@@ -2552,6 +2552,23 @@
 "pr":1674,
 "trigger":"rerun scripts/research/cbb_pxpm_age_dec07/forward.py once the 2021 boards' careers reach the six-season horizon, or when cbb_fit.py is refit with new training boards (cbb_pre_group_drift)",
 "gate":"prereg.md in scripts/research/cbb_pxpm_age_dec07: driver bar, then forward RMSE lower, each board's top 50 realized no lower, and returners 23+ residual no further from 0",
+"due":"2027-07-15",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cfb_prod_age",
+"t":"CFB FV: production x age (the CBB pXPM x age test carried across)",
+"sp":[
+"CFB"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"cfb_fv_refit.mjs --wide --stage=cand --gates, 10 classes 2014-23: production z x years under the 21 pivot (zXage) t .15, 2 of 10 classes; production z x years past the third (zOld) t -.28, 2 of 10; every class picked a weight at or near 0. Hockey (NHLe x age, t -.01) and soccer (minutes share x youth, CV t 3.44 but top 50 and forward worse) failed on Oct 24",
+"pr":1679,
+"trigger":"rerun the cand stage once real birth dates replace the 17.9 + years age estimate in the harness, or after the 2027 draft adds a class",
+"gate":"fold t >= 2 with 7 of 10 classes, within-position Spearman and the top 32 a class not worse, forward (2014-18 fit, 2019-23 graded) not worse",
 "due":"2027-07-15",
 "est":0,
 "state":"waiting"
