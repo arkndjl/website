@@ -21,7 +21,7 @@
     <td class="cfb__num" data-v="{{ .xW }}">{{ with .xW }}{{ partial "num.html" (slice "%.1f" (float .)) }}{{ end }}-{{ with .xL }}{{ partial "num.html" (slice "%.1f" (float .)) }}{{ end }}</td>
     <td class="cfb__num" data-v="{{ .cxW }}">{{ with .cxW }}{{ partial "num.html" (slice "%.1f" (float .)) }}{{ end }}-{{ with .cxL }}{{ partial "num.html" (slice "%.1f" (float .)) }}{{ end }}</td>
     {{- $v := float (.title | default 0) }}
-    <td class="cfb__num" data-v="{{ $v }}">{{ if lt $v 0.005 }}<span class="cfb__dim">&lt;1%</span>{{ else if gt $v 0.995 }}&gt;99%{{ else }}{{ partial "num.html" (slice "%.0f" (mul $v 100)) }}%{{ end }}</td>
+    <td class="cfb__num" data-v="{{ $v }}">{{ if lt $v 0.005 }}<span class="cfb__dim">&lt;1%</span>{{ else if ge $v 0.995 }}&gt;99%{{ else }}{{ partial "num.html" (slice "%.0f" (mul $v 100)) }}%{{ end }}</td>
   </tr>
   {{- end }}
   </tbody>
