@@ -36,6 +36,7 @@
   `data/next_up_young.json`), leading with the breakout edge (CFB/NHL BO%), plus position, class, age and FV.
 - SV = season-only value; SVAR boards.
 - Group order and subtab rules are in CLAUDE.md ("ARKBOARD tabs").
+- ARKRANKING and Standings are one page, Rank / Standings (Noah, Dec 7 2026); Predictions stays apart.
 - Tab order follows the season state (Noah, Dec 7 2026): `data/tab_seasons.json` against the season calendars, so the
   bracket and bowls lead in the postseason, the portal and recruits in the offseason, the draft before the draft. The
   page order is the regular season. All-time tabs and past boards sit in a history group.

@@ -621,8 +621,12 @@
 - Group order on the page: players | rosters | games | teams | market | recruits | draft | history | model (soccer: leagues after
   teams; pro pages end on history). history (Dec 7) holds all-time players, all-time teams, all-time FV and past boards, so the
   other groups are this season only. Agencies are subtabs of NIL (NIL, team NIL, agencies, agency clients).
+- Rank / Standings (Noah, Dec 7; `content/arkboard-standings.md`, `/arkboard/standings/`, `/arkboard/arkranking/` redirects): ARKRANKING
+  and Standings are one page. A tab a league holds its standings, playoff picture, polls, bracket, ARK Ranking, season odds, leaders and
+  scores as subtabs; a soccer league's tab stacks the table, the odds table and the leaders; ATP, WTA and CS2 hold the ARK Ranking and
+  the official ranking. Predictions stays its own page (picks only there).
 - Season order (Noah, Dec 7): the strip follows the season state by itself. `season="<sport>"` on a page's main `wintabs`
-  (subtab rows take it from the page; Standings and ARKRANKING rows carry their own, their main strip is `season="hub"`: sports
+  (subtab rows take it from the page; Rank / Standings rows carry their own, its main strip is `season="hub"`: sports
   in the postseason first, then regular, preseason, offseason). `data/tab_seasons.json` lists a sport's rules, read against
   `data/seasons/<sport>.json` at build time (`layouts/partials/tabseason.html`): `when` = `phase:<phase>` or
   `event:<kind>[@sport]` with `pre` / `post` days, `groups` move to the front of the strip, `lead` moves tabs to the front of a

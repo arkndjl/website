@@ -1,6 +1,6 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """Tab order by season state (Dec 7 2026): the Python reading of data/tab_seasons.json, the same rule as
-layouts/partials/tabseason.html (keep the two equal). The strips on the sport pages, Standings and ARKRANKING put
+layouts/partials/tabseason.html (keep the two equal). The strips on the sport pages and Rank / Standings put
 the groups and tabs of the season's state first: bracket and bowls in the postseason, portal and recruits in the
 offseason, the draft before the draft. Dates come from data/seasons/<sport>.json, so the order moves by itself.
 
