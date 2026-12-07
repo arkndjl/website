@@ -1,0 +1,599 @@
+{
+ "_": "Tab order by season state (wintabs season=). Rules are read top down and every rule in force applies, the earlier one first: groups move to the front of the strip, lead moves tabs to the front of a group or a subtab row (key = the group's label or the subtab group's tab). when: phase:<phase> or event:<kind>[@sport] from data/seasons, in force from pre days before the event to post days after it. open pins the tab a page opens on. scripts/tab_seasons.py --test checks every name.",
+ "sports": {
+  "cfb": {
+   "rules": [
+    {
+     "when": [
+      "event:draft@nfl"
+     ],
+     "pre": 95,
+     "post": 2,
+     "groups": [
+      "draft"
+     ],
+     "lead": {
+      "draft": [
+       "mock draft"
+      ]
+     }
+    },
+    {
+     "when": [
+      "phase:postseason"
+     ],
+     "groups": [
+      "games",
+      "teams"
+     ],
+     "lead": {
+      "games": [
+       "bowls"
+      ],
+      "ARK Ranking": [
+       "bracket",
+       "season odds"
+      ],
+      "CFB": [
+       "CFB bracket",
+       "CFB scores",
+       "CFB polls",
+       "CFB titles",
+       "CFB odds"
+      ]
+     }
+    },
+    {
+     "when": [
+      "event:portal"
+     ],
+     "pre": 30,
+     "post": 14,
+     "groups": [
+      "market"
+     ],
+     "lead": {
+      "market": [
+       "portal"
+      ]
+     }
+    },
+    {
+     "when": [
+      "event:sign"
+     ],
+     "pre": 10,
+     "post": 3,
+     "groups": [
+      "recruits"
+     ],
+     "lead": {
+      "recruits": [
+       "class rankings",
+       "recruit transactions"
+      ]
+     }
+    },
+    {
+     "when": [
+      "phase:offseason"
+     ],
+     "groups": [
+      "recruits",
+      "market",
+      "draft"
+     ]
+    },
+    {
+     "when": [
+      "phase:preseason"
+     ],
+     "lead": {
+      "ARK Ranking": [
+       "season odds"
+      ],
+      "CFB": [
+       "CFB odds"
+      ]
+     }
+    }
+   ]
+  },
+  "cbb": {
+   "rules": [
+    {
+     "when": [
+      "event:draft"
+     ],
+     "pre": 60,
+     "post": 2,
+     "groups": [
+      "draft"
+     ],
+     "lead": {
+      "draft": [
+       "mock draft"
+      ]
+     }
+    },
+    {
+     "when": [
+      "phase:postseason"
+     ],
+     "groups": [
+      "games",
+      "teams"
+     ],
+     "lead": {
+      "ARK Ranking": [
+       "bracket",
+       "tournament odds"
+      ],
+      "CBB": [
+       "CBB bracket",
+       "CBB scores",
+       "NCAA tourney",
+       "CBB titles",
+       "CBB polls"
+      ]
+     }
+    },
+    {
+     "when": [
+      "event:post"
+     ],
+     "pre": 21,
+     "lead": {
+      "ARK Ranking": [
+       "tournament odds",
+       "bracket"
+      ],
+      "CBB": [
+       "NCAA tourney",
+       "CBB titles"
+      ]
+     }
+    },
+    {
+     "when": [
+      "event:portal"
+     ],
+     "pre": 7,
+     "post": 21,
+     "groups": [
+      "market"
+     ],
+     "lead": {
+      "market": [
+       "portal"
+      ]
+     }
+    },
+    {
+     "when": [
+      "event:sign"
+     ],
+     "pre": 7,
+     "post": 3,
+     "groups": [
+      "recruits"
+     ],
+     "lead": {
+      "recruits": [
+       "class rankings",
+       "recruit transactions"
+      ]
+     }
+    },
+    {
+     "when": [
+      "phase:offseason"
+     ],
+     "groups": [
+      "recruits",
+      "market",
+      "draft"
+     ]
+    },
+    {
+     "when": [
+      "phase:preseason"
+     ],
+     "lead": {
+      "ARK Ranking": [
+       "season odds"
+      ],
+      "CBB": [
+       "CBB odds"
+      ]
+     }
+    }
+   ]
+  },
+  "nfl": {
+   "rules": [
+    {
+     "when": [
+      "phase:postseason"
+     ],
+     "groups": [
+      "games",
+      "teams"
+     ],
+     "lead": {
+      "ARK Ranking": [
+       "bracket",
+       "season odds"
+      ],
+      "NFL": [
+       "NFL bracket",
+       "NFL playoffs",
+       "NFL scores",
+       "NFL odds"
+      ]
+     }
+    },
+    {
+     "when": [
+      "event:reg_end"
+     ],
+     "pre": 28,
+     "lead": {
+      "ARK Ranking": [
+       "season odds"
+      ],
+      "NFL": [
+       "NFL playoffs",
+       "NFL odds"
+      ]
+     }
+    },
+    {
+     "when": [
+      "phase:offseason"
+     ],
+     "groups": [
+      "market",
+      "teams",
+      "rosters"
+     ],
+     "lead": {
+      "market": [
+       "free agents"
+      ],
+      "teams": [
+       "team builder"
+      ],
+      "rosters": [
+       "transactions"
+      ]
+     }
+    },
+    {
+     "when": [
+      "phase:preseason"
+     ],
+     "lead": {
+      "players": [
+       "projections"
+      ],
+      "ARK Ranking": [
+       "season odds"
+      ],
+      "NFL": [
+       "NFL odds"
+      ]
+     }
+    }
+   ]
+  },
+  "nba": {
+   "rules": [
+    {
+     "when": [
+      "event:deadline"
+     ],
+     "pre": 14,
+     "post": 3,
+     "groups": [
+      "rosters",
+      "market"
+     ],
+     "lead": {
+      "rosters": [
+       "transactions"
+      ]
+     }
+    },
+    {
+     "when": [
+      "phase:postseason"
+     ],
+     "groups": [
+      "games",
+      "teams"
+     ],
+     "lead": {
+      "ARK Ranking": [
+       "bracket",
+       "season odds"
+      ],
+      "NBA": [
+       "NBA bracket",
+       "NBA playoffs",
+       "NBA scores",
+       "NBA odds"
+      ]
+     }
+    },
+    {
+     "when": [
+      "event:reg_end"
+     ],
+     "pre": 28,
+     "lead": {
+      "ARK Ranking": [
+       "season odds"
+      ],
+      "NBA": [
+       "NBA playoffs",
+       "NBA odds"
+      ]
+     }
+    },
+    {
+     "when": [
+      "phase:offseason"
+     ],
+     "groups": [
+      "market",
+      "teams",
+      "rosters"
+     ],
+     "lead": {
+      "market": [
+       "free agents"
+      ],
+      "teams": [
+       "team builder"
+      ],
+      "rosters": [
+       "transactions"
+      ]
+     }
+    },
+    {
+     "when": [
+      "phase:preseason"
+     ],
+     "lead": {
+      "players": [
+       "projections"
+      ],
+      "ARK Ranking": [
+       "season odds"
+      ],
+      "NBA": [
+       "NBA odds"
+      ]
+     }
+    }
+   ]
+  },
+  "nhl": {
+   "rules": [
+    {
+     "when": [
+      "phase:postseason"
+     ],
+     "groups": [
+      "games",
+      "teams"
+     ],
+     "lead": {
+      "ARK Ranking": [
+       "bracket",
+       "season odds"
+      ],
+      "NHL": [
+       "NHL bracket",
+       "NHL playoffs",
+       "NHL scores",
+       "NHL odds"
+      ]
+     }
+    },
+    {
+     "when": [
+      "event:reg_end"
+     ],
+     "pre": 28,
+     "lead": {
+      "ARK Ranking": [
+       "season odds"
+      ],
+      "NHL": [
+       "NHL playoffs",
+       "NHL odds"
+      ]
+     }
+    },
+    {
+     "when": [
+      "phase:offseason"
+     ],
+     "groups": [
+      "market",
+      "teams",
+      "rosters"
+     ],
+     "lead": {
+      "market": [
+       "free agents"
+      ],
+      "teams": [
+       "team builder"
+      ],
+      "rosters": [
+       "transactions"
+      ]
+     }
+    },
+    {
+     "when": [
+      "phase:preseason"
+     ],
+     "lead": {
+      "players": [
+       "projections"
+      ],
+      "ARK Ranking": [
+       "season odds"
+      ],
+      "NHL": [
+       "NHL odds"
+      ]
+     }
+    }
+   ]
+  },
+  "soccer": {
+   "rules": [
+    {
+     "when": [
+      "event:post"
+     ],
+     "pre": 21,
+     "post": 31,
+     "lead": {
+      "leagues": [
+       "UEFA cups"
+      ],
+      "UEFA cups": [
+       "UCL bracket",
+       "UEL bracket",
+       "UECL bracket"
+      ]
+     }
+    },
+    {
+     "when": [
+      "event:champ"
+     ],
+     "pre": 30,
+     "post": 3,
+     "lead": {
+      "MLS": [
+       "MLS bracket"
+      ]
+     }
+    },
+    {
+     "when": [
+      "phase:offseason",
+      "phase:preseason"
+     ],
+     "groups": [
+      "rosters",
+      "market"
+     ],
+     "lead": {
+      "rosters": [
+       "transactions"
+      ]
+     }
+    }
+   ]
+  },
+  "tennis": {
+   "rules": [
+    {
+     "when": [
+      "event:major"
+     ],
+     "pre": 7,
+     "post": 1,
+     "groups": [
+      "games"
+     ],
+     "lead": {
+      "games": [
+       "event odds"
+      ]
+     }
+    }
+   ]
+  },
+  "cs2": {
+   "rules": [
+    {
+     "when": [
+      "event:major"
+     ],
+     "pre": 14,
+     "post": 1,
+     "groups": [
+      "teams",
+      "games"
+     ],
+     "lead": {
+      "teams": [
+       "events"
+      ]
+     }
+    },
+    {
+     "when": [
+      "phase:offseason"
+     ],
+     "groups": [
+      "rosters",
+      "market"
+     ]
+    }
+   ]
+  },
+  "hockeyp": {
+   "rules": [
+    {
+     "when": [
+      "event:draft@nhl"
+     ],
+     "pre": 60,
+     "post": 2,
+     "groups": [
+      "draft"
+     ]
+    }
+   ]
+  }
+ },
+ "hub": {
+  "pin": [
+   "scores",
+   "all sports"
+  ],
+  "heat": {
+   "postseason": 3,
+   "regular": 2,
+   "preseason": 1,
+   "offseason": 0
+  },
+  "tabs": {
+   "NFL": "nfl",
+   "CFB": "cfb",
+   "NBA": "nba",
+   "CBB": "cbb",
+   "NHL": "nhl",
+   "soccer ranking": "soccer",
+   "national teams": "soccer",
+   "big five": "soccer",
+   "more leagues": "soccer",
+   "MLS": "soccer",
+   "UEFA cups": "soccer",
+   "ATP ranking": "tennis",
+   "WTA ranking": "tennis",
+   "CS2 ranking": "cs2"
+  }
+ }
+}

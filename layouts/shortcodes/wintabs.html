@@ -22,11 +22,41 @@
 {{- with .Get "groups" }}{{ range split . "|" }}{{ $kv := split . ":" }}{{ $groups = $groups | append (dict "label" (trim (index $kv 0) " ") "tabs" (split (index $kv 1) ",")) }}{{ end }}{{ end -}}
 {{- $tabs := split (.Get "tabs") "," -}}
 {{- if $groups }}{{ $tabs = slice }}{{ range $groups }}{{ range .tabs }}{{ $tabs = $tabs | append . }}{{ end }}{{ end }}{{ end -}}
+{{- /* season="cfb": the strip follows the sport's season state (tabseason.html, data/tab_seasons.json); a subtab group
+       takes its page's sport. season="hub" (Standings, ARKRANKING): sports in season lead, by phase. */ -}}
+{{- $season := .Get "season" | default "" -}}{{- $open := "" -}}
+{{- if and (not $season) .Parent }}{{ if eq .Parent.Name "wintabs" }}{{ $season = .Parent.Get "season" | default "" }}{{ if eq $season "hub" }}{{ $season = "" }}{{ end }}{{ end }}{{ end -}}
+{{- if eq $season "hub" -}}
+  {{- $hub := site.Data.tab_seasons.hub -}}{{- $today := (now.UTC.Add (time.ParseDuration "-5h")).Format "2006-01-02" -}}{{ with os.Getenv "HUGO_ARK_TODAY" }}{{ $today = . }}{{ end -}}
+  {{- $gs := slice -}}
+  {{- range $gi, $g := $groups -}}
+    {{- $ts := slice -}}{{- $best := 0 -}}
+    {{- range $ti, $t := $g.tabs -}}
+      {{- $h := 2 -}}{{- with index $hub.tabs (trim $t " ") }}{{ $h = index $hub.heat (partial "tabphase.html" (dict "sport" . "today" $today)) }}{{ end -}}
+      {{- if gt $h $best }}{{ $best = $h }}{{ end -}}
+      {{- $ts = $ts | append (dict "k" (printf "%d%03d" (sub 3 $h) $ti) "t" $t) -}}
+    {{- end -}}
+    {{- $tabsOut := slice }}{{ range sort $ts "k" }}{{ $tabsOut = $tabsOut | append .t }}{{ end -}}
+    {{- $gs = $gs | append (dict "k" (printf "%d%03d" (cond (in $hub.pin $g.label) 0 (sub 4 $best)) $gi) "label" $g.label "tabs" $tabsOut) -}}
+  {{- end -}}
+  {{- $groups = sort $gs "k" -}}
+  {{- $tabs = slice }}{{ range $groups }}{{ range .tabs }}{{ $tabs = $tabs | append . }}{{ end }}{{ end -}}
+{{- else if $season -}}
+  {{- $st := partialCached "tabseason.html" $season $season -}}{{- $open = $st.open -}}
+  {{- if $groups -}}
+    {{- $by := dict }}{{ range $groups }}{{ $by = merge $by (dict .label (dict "label" .label "tabs" (partial "tabfront.html" (dict "list" .tabs "front" (index $st.lead .label))))) }}{{ end -}}
+    {{- $labels := slice }}{{ range $groups }}{{ $labels = $labels | append .label }}{{ end -}}
+    {{- $groups = slice }}{{ range partial "tabfront.html" (dict "list" $labels "front" $st.groups) }}{{ $groups = $groups | append (index $by .) }}{{ end -}}
+    {{- $tabs = slice }}{{ range $groups }}{{ range .tabs }}{{ $tabs = $tabs | append . }}{{ end }}{{ end -}}
+  {{- else -}}
+    {{- $tabs = partial "tabfront.html" (dict "list" $tabs "front" (index $st.lead (.Get "tab"))) -}}
+  {{- end -}}
+{{- end -}}
 {{- $md := eq (.Get "markdown") "true" -}}
 {{- $first := trim (index $tabs 0) " " -}}
 {{- $side := eq (.Get "side") "true" -}}
 {{- $priv := slice }}{{ with .Get "priv" }}{{ range split . "," }}{{ $priv = $priv | append (trim . " ") }}{{ end }}{{ end -}}
-<div class="wintabs{{ if $side }} wintabs--side{{ end }}{{ if eq (.Get "sub") "true" }} wintabs--sub{{ end }}{{ with .Get "class" }} {{ . }}{{ end }}" data-wintabs{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }}>
+<div class="wintabs{{ if $side }} wintabs--side{{ end }}{{ if eq (.Get "sub") "true" }} wintabs--sub{{ end }}{{ with .Get "class" }} {{ . }}{{ end }}" data-wintabs{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }}{{ with $open }} data-open="{{ . }}"{{ end }}>
   <div class="wintabs__strip{{ if $groups }} wintabs__strip--grouped{{ end }}{{ if and $side (gt (len $groups) 1) }} wintabs__strip--bar{{ end }}" role="tablist"{{ with .Get "label" }} aria-label="{{ . }}"{{ end }}>
     {{- if and $side (gt (len $groups) 1) }}<div class="wintabs__gbar" role="presentation">{{ range $groups }}<button type="button" class="wintabs__gbtn" tabindex="-1" data-wingroup="{{ .label }}">{{ .label }}</button>{{ end }}</div>{{ end }}
     {{- range $g := (cond (gt (len $groups) 0) $groups (slice (dict "label" "" "tabs" $tabs))) }}
@@ -91,7 +121,9 @@
       });
       var gid = 'wintabs-' + (window.__arkWintabsN = (window.__arkWintabsN || 0) + 1);
       tabs.forEach(function (t, i) { t.id = gid + '-tab-' + i; t.setAttribute('aria-controls', gid + '-panel-' + i); });
-      panels.forEach(function (p, i) { p.id = p.id || (gid + '-panel-' + i); p.setAttribute('role', 'tabpanel'); if (tabs[i]) p.setAttribute('aria-labelledby', tabs[i].id); });
+      panels.forEach(function (p, i) { p.id = p.id || (gid + '-panel-' + i); p.setAttribute('role', 'tabpanel'); });
+      // tab and panel are tied by name: the strip's order follows the season, the panels' order is the page's
+      tabs.forEach(function (t) { var p = panels.filter(function (x) { return x.getAttribute('data-tab') === t.getAttribute('data-wintab'); })[0]; if (p) { t.setAttribute('aria-controls', p.id); p.setAttribute('aria-labelledby', t.id); } });
       function show(name) {
         tabs.forEach(function (t) { var on = t.getAttribute('data-wintab') === name; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.setAttribute('tabindex', on ? '0' : '-1'); });
         panels.forEach(function (p) { var on = p.getAttribute('data-tab') === name; p.classList.toggle('is-active', on); if (on) { build(p); [].forEach.call(p.querySelectorAll('.is-active[data-lazy]'), build); } });
@@ -126,7 +158,8 @@
         });
       });
       g.classList.add('js-ready');
-      if (tabs.length) show(tabs[0].getAttribute('data-wintab'));
+      var op = g.getAttribute('data-open'), ot = op && tabs.filter(function (t) { return t.getAttribute('data-wintab') === op; })[0];
+      if (tabs.length) show((ot || tabs[0]).getAttribute('data-wintab'));
     });
   }
   // open every tab around a group (a subtab group is a panel of the group above it); true when there was one
