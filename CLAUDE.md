@@ -73,7 +73,7 @@
   + `ovrof.html` for Hugo ones: the shared name key at the team, `ovrkey.html`; no OVR = a dash, sorted last) and team OVR on each ARK Ranking (`ovrteammap.html`); on player cards the OVR tile shows only in a predictive context
   (projection / OVR tab or a predictive sort, `pcPredCtx` in gfx.js). Explainer card: `ovr()` in `scripts/glossary_gfx.py`.
 
-## MY BOARDS and writing (ARKBOARD > ARKLIST, boards and writing groups; Noah, Dec 7)
+## MY BOARDS and writing (ARKBOARD > "ARKLIST / my boards+articles", boards and writing groups; Noah, Dec 7)
 
 - Noah's own boards, made by hand before each draft cycle and kept by cycle, apart from the model's FV boards (his evaluations only,
   nothing fitted). One file a board in `data/myboards/<id>.json` (sport, cycle, ver, date, title, `post` = the article it ran in, `cols`

@@ -1,5 +1,5 @@
 +++
-title = "ARKLIST :: ARKBOARD"
+title = "ARKLIST / my boards+articles :: ARKBOARD"
 url = "/arkboard/arklist/"
 description = "ARKLIST: my favourite players and prospects in college football (FBS, FCS and recruits in the 2027-29 classes), college basketball (D-I and internationals), NFL, NBA, NHL, soccer, hockey prospects and soccer prospects."
 keywords = ["arklist", "arkboard", "favourite prospects", "college football", "college basketball", "recruits", "nfl", "nba"]
