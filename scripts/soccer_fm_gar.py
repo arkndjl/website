@@ -431,6 +431,9 @@ def overlay(S, out, stale, F, FS, LS):
         if fmg <= usg:
             continue
         fr = features(tab, G['shrink'])
+        # features() turns every count into a shrunk rate against the league, so the counts shown (goals, xG, shots)
+        # come from the table's own rows (before Dec 7 they were read off the rates: xG 0 for most players)
+        tot = {o['p']: o for o in tab['players']}
         L = link(fr, us, ahead=fmg - usg)
         depth = usg / fmg
         (ag, kg), (as_, ks) = blend_at(G, 'gar', depth), blend_at(G, 'sv', depth)
@@ -448,16 +451,17 @@ def overlay(S, out, stale, F, FS, LS):
             o['pv'], o['pn'] = prior_of(prev, u['p']) if u else (0.0, 1.0)
             eg = predict(o, G['co']['gar'], True) + lg_g(F, LS, lg, S) - F['repl'][pos]
             es = predict(o, G['co']['sv'], False) + lg_s(FS, LS, lg, S) - FS['repl'][pos]
-            pg = o.get('pg') or 0.0
-            fm = {'g': int(o.get('g') or 0), 'a': int(o.get('a') or 0), 'xg': o.get('xg') or 0.0, 'xa': o.get('xa') or 0.0,
-                  'npxg': max(0.0, (o.get('xg') or 0.0) - pg), 'kp': int(o.get('kp') or 0)}
+            c = tot.get(o['p'], {})
+            pg = c.get('pg') or 0.0
+            fm = {'g': int(c.get('g') or 0), 'a': int(c.get('a') or 0), 'xg': c.get('xg') or 0.0, 'xa': c.get('xa') or 0.0,
+                  'npxg': max(0.0, (c.get('xg') or 0.0) - pg), 'kp': int(c.get('kp') or 0), 'sh': c.get('sh')}
             if u is None:
                 if o['min'] < 90:
                     continue
                 t = title.get(o['tid'])
                 row = {'p': o['p'], 'n': o['n'], 'team': max(t, key=t.get) if t else o['team'], 'lg': lg, 'pos': pos,
                        'mp': o['mp'], 'min': o['min'], 'g': fm['g'], 'a': fm['a'], 'npxg': round(fm['npxg'], 2),
-                       'xa': round(fm['xa'], 2), 'xg': round(fm['xg'], 2), 'sh': round(o.get('sh') or 0), 'kp': fm['kp'],
+                       'xa': round(fm['xa'], 2), 'xg': round(fm['xg'], 2), 'sh': round(fm['sh'] or 0), 'kp': fm['kp'],
                        'ch': 0.0, 'bu': 0.0, 'st': min(o['mp'], round(o['min'] / 90)), 'onxgd': 0.0, 'off': 0.0, 'def': 0.0, 'oth': 0.0, 'fph': o['p'][2:]}
                 _spread(row, (eg + F['repl'][pos]) * o['min'] / 90)
                 rg, rs = eg, es
@@ -475,8 +479,8 @@ def overlay(S, out, stale, F, FS, LS):
                     u[k] = max(u[k], fm[k] - sum(q[k] for q in oth))
                 for k in ('xg', 'xa', 'npxg'):
                     u[k] = round(max(0.0, fm[k] - sum(q[k] for q in oth)), 2) if not oth else round(u[k] * x, 2)
-                if o.get('sh') is not None and not oth:
-                    u['sh'] = round(o['sh'])
+                if fm['sh'] is not None and not oth:
+                    u['sh'] = round(fm['sh'])
                 else:
                     u['sh'] = round(u['sh'] * x)
                 u['ch'], u['bu'], u['st'] = round(u['ch'] * x, 2), round(u['bu'] * x, 2), round(u['st'] * x)
