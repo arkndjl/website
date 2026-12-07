@@ -5,7 +5,9 @@
 #     on open and at most once a day after), or
 #   - arkndjl.net still serves an older build 90 minutes after a commit to main ("deploy stuck"), or
 #   - a season calendar step (data/seasons, scripts/season_roll.py) is two days past its date and not done ("season rollover: <step>"), or
-#   - a sport's injury news, injury snapshot or one of its sources goes quiet in season ("stale injuries: <sport>").
+#   - a sport's injury news, injury snapshot or one of its sources goes quiet in season ("stale injuries: <sport>"), or
+#   - a bot run held back a file that broke, or a live file breaks a rule in season ("implausible data: <sport>",
+#     scripts/sanity.py; Dec 7 2026, after the NHL's five days of 0-0-0 records).
 # Repair (Nov 19 2026): a failed run is read from its log and rerun once when the cause is transient; a stale sport's
 # workflow is redispatched 3 h after main moves past its red run, daily otherwise, with the sport's cached-source
 # fallback inputs (data/freshness.json) when the red run is on the current main.
@@ -92,6 +94,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/data_health.py runs
+      # a green run that wrote nonsense: files scripts/sanity.py held back in a bot run, and live files that break
+      # data/sanity.json in season ("implausible data: <sport>", label needs-fix, the sport's workflow dispatched)
+      - name: Implausible data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/data_health.py sanity
       - name: Season rollovers
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

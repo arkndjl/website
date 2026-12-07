@@ -23,6 +23,7 @@ import cbb_nbapos as NPOS   # projected NBA position, display only
 import names as N
 from fv_dist import fv_dist, fvd_of, cbb_z, at_mean
 import fv_scale as FS   # the headline's stretched top (80 reachable, about one a board every five seasons)
+import season as SEAS   # season calendar (data/seasons/cbb.json)
 
 SEASON = 2027                     # Barttorvik's year for 2026-27
 OFFLINE = '--offline' in sys.argv
@@ -80,8 +81,9 @@ def load_espn():
 def main():
     # Barttorvik's 2026-27 file turns from last season's lines into this season's once games start: a fresh pull
     # then would grade players on a few games as if they were last season. In season the board is scripts/cbb_live.py's.
-    if not OFFLINE and time.strftime('%Y-%m-%d') >= '2026-11-01' and '--force' not in sys.argv:
-        sys.exit('fetch_cbb.py: the 2026-27 season has started; rebuild with --offline from the preseason cache (or --force)')
+    # The day comes from the season calendar (data/seasons/cbb.json "games": Barttorvik's year with games on).
+    if not OFFLINE and (SEAS.value('cbb', 'games') or 0) >= SEASON and '--force' not in sys.argv:
+        sys.exit(f'fetch_cbb.py: the {SEASON - 1}-{SEASON % 100:02d} season has started; rebuild with --offline from the preseason cache (or --force)')
     fit = json.load(open(F.OUT))
     careers = {c['pid']: c for c in json.load(open(os.path.join(D.CACHE, 'careers.json')))}
     if not OFFLINE:
@@ -195,7 +197,7 @@ def main():
     # typical age by class (Barttorvik birth dates, last season), for players without one
     ages = defaultdict(list)
     for x in last:
-        a = D.age_on(x['dob'], 2026, 10, 16)
+        a = D.age_on(x['dob'], SEASON - 1, 10, 16)
         nxt = {'Fr': 'So', 'So': 'Jr', 'Jr': 'Sr', 'Sr': 'Gr'}.get(x['yr'])   # last season's class, one year on
         if a and nxt: ages[nxt].append(a)
     age_est = {k: round(float(np.median(v)), 1) for k, v in ages.items()}
@@ -243,7 +245,7 @@ def main():
     import cbb_comps
     cbb_comps.write([(r['p']['name'] + '|' + r['t']['name'], r['f']) for r in rows])
     tiers = Counter(r['fv'] for r in rows)
-    summary = {'asof': time.strftime('%Y-%m-%d'), 'season': '2026-27', 'population': len(out),
+    summary = {'asof': time.strftime('%Y-%m-%d'), 'season': f'{SEASON - 1}-{SEASON % 100:02d}', 'population': len(out),
                'teams': sorted({t['name'] for t in espn}), 'confs': sorted({t['conf'] for t in espn if t['conf']}),
                'tiers': {str(k): v for k, v in sorted(tiers.items(), reverse=True)},
                'top': [[o[0], o[1], o[8], o[9]] for o in out[:30]], 'fvTable': fit['fvTable'], 'backtest': fit['backtest'],

@@ -642,50 +642,57 @@
   }
 
   // ---- shared frame for the custom graphics: backdrop, window with title bar, footer ----
-  // the week of the season a graphic is made in (New York date), by the page's sport: CFB/NFL official weeks
-  // (Tue-Mon, week 1 holds Labor Day / its Thursday), the rest Mon-Sun weeks from the season's first week;
-  // outside the season a preseason / postseason / offseason tag. Multi-sport pages get none.
-  function seasonWeek() {
-    var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+  // the week of the season a graphic is made in (New York date), by the page's sport. The phase and the season year come
+  // from the season calendar (data/seasons/<sport>.json, read at build time): CFB/NFL count official weeks inside it
+  // (Tue-Mon, week 1 holds Labor Day / its Thursday), the fall-to-spring sports Mon-Sun weeks from the week their regular
+  // phase starts, tennis and CS2 calendar weeks; outside the season a preseason / postseason / offseason tag.
+  // Multi-sport pages get none.
+  var SEASON_CAL = {{ $c := dict }}{{ range $s, $v := site.Data.seasons }}{{ $c = merge $c (dict $s (dict "phase" $v.keys.phase "season" $v.keys.season)) }}{{ end }}{{ $c | jsonify | safeJS }};
+  function seasonWeek(now) {
+    var iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now || new Date()), p = iso.split('-');
     var y = +p[0], t = Date.UTC(y, +p[1] - 1, +p[2]), DAY = 864e5;
     function d(yy, m, dd) { return Date.UTC(yy, m - 1, dd); }
     function on(yy, m, dd, wd) { var x = d(yy, m, dd); return x + ((wd - new Date(x).getUTCDay() + 7) % 7) * DAY; }   // first weekday wd on/after
     function mon(x) { return x - ((new Date(x).getUTCDay() + 6) % 7) * DAY; }   // that week's Monday
     function wk(x0) { return Math.floor((t - x0) / (7 * DAY)) + 1; }
     function W(n) { return 'WEEK ' + n; }
-    var sp = /college-football|cfb/.test(location.pathname) ? 'cfb' : /arkboard\/nfl/.test(location.pathname) ? 'nfl'
-      : /college-basketball/.test(location.pathname) ? 'cbb' : /arkboard\/nba/.test(location.pathname) ? 'nba'
-      : /arkboard\/nhl|hockey-prospects/.test(location.pathname) ? 'nhl' : /arkboard\/soccer/.test(location.pathname) ? 'soccer'
-      : /arkboard\/tennis/.test(location.pathname) ? 'tennis' : /arkboard\/(cs2|counter)/.test(location.pathname) ? 'cs2'
-      : /arkboard\/baseball/.test(location.pathname) ? 'mlb' : '';
-    if (sp === 'cfb' || sp === 'nfl') {
-      var s = t < d(y, 3, 1) ? y - 1 : y, ld = on(s, 9, 1, 1);   // Labor Day
-      if (sp === 'cfb') { var w0 = ld - 6 * DAY, n = Math.floor((t - w0) / (7 * DAY)) + 1;
-        return t < w0 - 14 * DAY ? (t >= d(s, 8, 1) ? 'PRESEASON' : 'OFFSEASON') : n <= 0 ? 'WEEK 0' : n <= 15 ? W(n) : t < d(s + 1, 1, 25) ? 'POSTSEASON' : 'OFFSEASON'; }
-      var n2 = Math.floor((t - (ld + DAY)) / (7 * DAY)) + 1;
-      return n2 < 1 ? (t >= d(s, 7, 25) ? 'PRESEASON' : 'OFFSEASON') : n2 <= 18 ? W(n2) : ['WILD CARD', 'DIVISIONAL', 'CONF CHAMPIONSHIPS', 'SUPER BOWL', 'SUPER BOWL'][n2 - 19] || 'OFFSEASON';
-    }
-    if (sp === 'tennis' || sp === 'cs2') {   // calendar weeks: week 1 = the Mon-Sun week holding Jan 1
-      var a = mon(d(y + 1, 1, 1)), x1 = t >= a ? a : mon(d(y, 1, 1));
-      if (sp === 'tennis' && t >= d(y, 11, 30) && t < a) return 'OFFSEASON';
-      return W(wk(x1));
-    }
-    // fall-to-spring seasons: [opener(season year), last regular week, postseason tag, postseason end (month, day)]
-    var C2 = { cbb: [function (s) { return on(s, 11, 1, 1); }, function (s) { return on(s + 1, 3, 8, 0) + DAY; }, 'NCAA TOURNAMENT', [4, 10]],
-      nba: [function (s) { return on(s, 10, 20, 2); }, function (s) { return on(s + 1, 4, 10, 1); }, 'PLAYOFFS', [6, 25]],
-      nhl: [function (s) { return on(s, 10, 6, 2); }, function (s) { return on(s + 1, 4, 13, 1); }, 'PLAYOFFS', [6, 25]],
-      soccer: [function (s) { return mon(on(s, 8, 15, 6)); }, function (s) { return d(s + 1, 6, 1); }, '', [6, 1]] }[sp];
-    if (C2) {
-      var s2 = t < d(y, 7, 15) ? y - 1 : y, o = C2[0](s2);
-      if (t < mon(o)) return t >= o - 30 * DAY ? 'PRESEASON' : 'OFFSEASON';
-      if (t < C2[1](s2)) return W(wk(mon(o)));
-      return C2[2] && t < d(s2 + 1, C2[3][0], C2[3][1]) ? C2[2] : 'OFFSEASON';
-    }
-    if (sp === 'mlb') {
+    function ut(s) { var q = s.split('-'); return d(+q[0], +q[1], +q[2]); }
+    var path = location.pathname;
+    var sp = /college-football|cfb/.test(path) ? 'cfb' : /arkboard\/nfl/.test(path) ? 'nfl'
+      : /college-basketball/.test(path) ? 'cbb' : /arkboard\/nba/.test(path) ? 'nba'
+      : /arkboard\/nhl|hockey-prospects/.test(path) ? 'nhl' : /arkboard\/soccer/.test(path) ? 'soccer'
+      : /arkboard\/tennis/.test(path) ? 'tennis' : /arkboard\/(cs2|counter)/.test(path) ? 'cs2'
+      : /arkboard\/baseball/.test(path) ? 'mlb' : '';
+    if (sp === 'mlb') {   // no calendar file for baseball yet
       var od = on(y, 3, 25, 4);
       return t < mon(od) ? (t >= d(y, 2, 20) ? 'SPRING TRAINING' : 'OFFSEASON') : t < d(y, 9, 30) ? W(wk(mon(od))) : t < d(y, 11, 5) ? 'POSTSEASON' : 'OFFSEASON';
     }
-    return '';
+    var cal = SEASON_CAL[sp];
+    if (!cal) return '';
+    function key(es) { var v = null, a = null; (es || []).forEach(function (e) { if (e[0] <= iso) { v = e[1]; a = e[0]; } }); return [v, a]; }
+    var ph = key(cal.phase)[0] || 'regular', yr = key(cal.season)[0];
+    if (sp === 'tennis' || sp === 'cs2') {   // calendar weeks: week 1 = the Mon-Sun week holding Jan 1
+      var a = mon(d(y + 1, 1, 1)), x1 = t >= a ? a : mon(d(y, 1, 1));
+      if (sp === 'tennis' && ph === 'offseason') return 'OFFSEASON';
+      return W(wk(x1));
+    }
+    if (ph === 'offseason') return 'OFFSEASON';
+    if (sp === 'cfb' || sp === 'nfl') {
+      var ld = on(yr, 9, 1, 1);   // Labor Day of the calendar's season
+      if (sp === 'cfb') { var w0 = ld - 6 * DAY, n = Math.floor((t - w0) / (7 * DAY)) + 1;
+        if (ph === 'preseason' && t < w0 - 14 * DAY) return 'PRESEASON';
+        return n <= 0 ? 'WEEK 0' : n <= 15 ? W(n) : 'POSTSEASON'; }
+      var n2 = Math.floor((t - (ld + DAY)) / (7 * DAY)) + 1;
+      return n2 < 1 ? 'PRESEASON' : n2 <= 18 ? W(n2) : ['WILD CARD', 'DIVISIONAL', 'CONF CHAMPIONSHIPS', 'SUPER BOWL', 'SUPER BOWL'][n2 - 19] || 'SUPER BOWL';
+    }
+    // fall-to-spring seasons: weeks from the Monday of the week the regular phase starts, then the postseason tag
+    var TAG = { cbb: 'NCAA TOURNAMENT', nba: 'PLAYOFFS', nhl: 'PLAYOFFS', soccer: '' }[sp];
+    if (TAG == null) return '';
+    if (ph === 'postseason') return TAG || 'OFFSEASON';
+    // the regular phase in force, or the one starting later this week (its week counts from Monday)
+    var r0 = null; (cal.phase || []).forEach(function (e) { if (e[1] === 'regular' && mon(ut(e[0])) <= t) r0 = e[0]; });
+    if (ph === 'preseason' && !(r0 && r0 > iso)) return 'PRESEASON';
+    return r0 ? W(wk(mon(ut(r0)))) : 'PRESEASON';
   }
   // the sport's ball, 16x16 pixel sprites in site colours only (d dark, p purple, l lilac, m mid, t teal,
   // w white): football (CFB, NFL), basketball (CBB, NBA), puck (NHL, hockey prospects), soccer ball, tennis ball, baseball and
