@@ -21,7 +21,7 @@
        address (#season=2026&lg=eng.1&pos=F). */ -}}
 {{- $idx := site.Data.soccer_war -}}
 {{- $view := .Get "view" | default "value" -}}
-<div class="win cfb nbaxpm soccerpl"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-soccerpl data-view="{{ $view }}" data-src="{{ "data/soccer-war/" | relURL }}" data-more="{{ "data/soccer-more/" | relURL }}" data-cur="{{ with $idx }}{{ .current }}{{ end }}" data-gfx-cols="{{ if eq $view "stats" }}RK,Player,npxG+xA /90,Pos,Min,G,xG,A,xA{{ else }}RK,Player,SVAR,Pos,Min,GAR,PAR,xMV,TM{{ end }}">
+<div class="win cfb nbaxpm soccerpl"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-soccerpl data-view="{{ $view }}" data-src="{{ "data/soccer-war/" | relURL }}" data-more="{{ "data/soccer-more/" | relURL }}" data-cur="{{ with $idx }}{{ .current }}{{ end }}" data-gfx-cols="{{ if eq $view "stats" }}RK,Player,npxG+xA /90,Pos,Min,G,xG,A,xA,OVR{{ else }}RK,Player,SVAR,Pos,Min,GAR,OVR,PAR,xMV,TM{{ end }}">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-soccer"/></svg>{{ .Get "title" | default "players" }}<span class="win__cursor" aria-hidden="true">_</span></span>
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
@@ -73,6 +73,7 @@
         <th data-sort="kp" data-num title="key passes: passes leading to a shot">KP</th>
         <th data-sort="ch" data-num title="xGChain: xG of every possession he touched">xGChain</th>
         <th data-sort="bu" data-num title="xGBuildup: xGChain without his shots and key passes">xGBuild</th>
+        <th data-sort="ovr" data-num title="OVR: overall 0-99 on p/90 put on a full season (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season, big five">OVR</th>
         {{- else }}
         <th data-sort="gar" data-num class="cfb__g" title="goals above replacement (the regulars of bottom-three sides at his position, less sides that collapsed), on one scale across the big five: his league's strength counts">GAR</th>
         <th data-sort="sv" data-num title="SV (season value) = this season's goals over replacement a 90: team xG for and against with him on, xGBuildup, keepers' goals saved vs xG faced and finishing (goals less npxG), both shrunk by split-half reliability, and a this-season xG plus-minus, at GAR's weights; league strength in; replacement = bottom-three regulars. this season only">SV</th>
@@ -145,9 +146,9 @@
     if (!cache['m' + s]) cache['m' + s] = cache[s].then(function (d) {
       // a big-five league Understat trails (d.stale): FotMob's rows for it instead (soccer-more/b<S>.json, scripts/soccer_more.py)
       var lag = {}; (d.stale || []).forEach(function (x) { lag[x.lg] = 1; });
-      return Promise.all([d, fm(more + s + '.json'), Object.keys(lag).length ? fm(more + 'b' + s + '.json') : null, lag]);
+      return Promise.all([d, fm(more + s + '.json'), Object.keys(lag).length ? fm(more + 'b' + s + '.json') : null, lag, s === (document.querySelector('[data-soccerpl]') || { dataset: {} }).dataset.cur && window.__arkOvr ? window.__arkOvr('soccer') : null]);
     }).then(function (x) {
-      var d = x[0], m = x[1], b = x[2], lag = x[3];
+      var d = x[0], m = x[1], b = x[2], lag = x[3], og = x[4];
       function fmrow(p) {
         var n = Math.max(p.min, 1) / 90; p.st = p.st == null ? '' : p.st;
         p.npxg = null; p.ch = null; p.bu = null; p.nx90 = p.xg == null ? null : (p.xg + (p.xa || 0)) / n; p.gx = p.xg == null ? null : p.g - p.xg;
@@ -159,7 +160,7 @@
           // age, portrait and flag from the player's Understat row (same league, same name)
           var nk = function (p) { return p.lg + '|' + String(p.n).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, ''); }, us = {};
           ps.forEach(function (p) { if (lag[p.lg]) us[nk(p)] = p; });
-          bl.forEach(function (p) { fmrow(p); p.fmb = 1; var u = us[nk(p)]; if (u) { p.age = u.age; if (u.ph) p.ph = u.ph; p.nat = p.nat || u.nat; } });
+          bl.forEach(function (p) { fmrow(p); p.fmb = 1; var u = us[nk(p)]; if (u) { p.age = u.age; if (u.ph) p.ph = u.ph; p.nat = p.nat || u.nat; } if (og) { var o = og(p.n, p.team); if (o) p.ovr = o[0]; } });
           ps = ps.filter(function (p) { return !lag[p.lg]; }).concat(bl);
           Object.keys(lag).forEach(function (k) { if (b.games[k]) mg[k] = b.games[k]; });
         } else b = null;
@@ -233,14 +234,14 @@
         var num = ths.some(function (th) { return th.dataset.sort === sortKey && th.hasAttribute('data-num'); });
         list = list.slice().sort(function (a, b) {
           var x = a[sortKey], y = b[sortKey];
-          if (num) { if (x == null) x = -1e9; if (y == null) y = -1e9; }
-          if (num) return (x - y) * dir || a['rk' + KEY] - b['rk' + KEY];
+          if (num) { if (x == null && y == null) return a['rk' + KEY] - b['rk' + KEY]; if (x == null) return 1; if (y == null) return -1; return (x - y) * dir || a['rk' + KEY] - b['rk' + KEY]; }
           return String(x).localeCompare(String(y)) * dir || a['rk' + KEY] - b['rk' + KEY];
         });
       } else if (dir < 0) list = list.slice().reverse();
       if (sortKey !== 'rk') __rr(list, 'rk' + KEY, dir, best, function (p) { return p[sortKey]; });
       if (q) list = list.filter(function (p) { return (p.n + ' ' + p.team).toLowerCase().indexOf(q) >= 0; });
       var pages = Math.max(1, Math.ceil(list.length / PER)); page = Math.min(page, pages - 1);
+      var ovc = function (p) { return p.ovr == null ? '<span class="cfb__dim">–</span>' : p.ovr; };
       var gfxRow = function (p) {
         var head = '<tr><td class="cfb__rk">' + p['rk' + KEY] + '</td><td class="cfb__name">' + face(p) + flag(p.nat) + '<b>' + esc(p.n) + '</b>' + medals(p) + (p.rook ? ' <span class="nflwar__rook" data-term="R" title="first big-five league season">R</span>' : '') + ' <span class="cfb__dim nbaxpm__tm">' + lgo(p) + esc(p.team) + ' · ' + LG[p.lg] + '</span></td>' + ((p.more || p.fmb) && wkf && !stats ? __wk.none : (stats ? (p.nx90 == null && wkf ? __wk.none : __wk.rk(p, wkf, 'npxG+xA /90', null, p.nx90)) : __wk.rk(p, wkf, 'SVAR', null, p.svar)));
         var key = stats ? '<td class="cfb__num nbaxpm__v is-key">' + fx(p.nx90, 2) + '</td>' : '<td class="cfb__num nbaxpm__v is-key">' + sg(p.svar) + '</td>';
@@ -248,9 +249,9 @@
           '<td class="cfb__num nbaxpm__ph">' + p.mp + (p.st !== '' ? ' <span class="cfb__dim">(' + p.st + ')</span>' : '') + '</td><td class="cfb__num nbaxpm__ph">' + p.min + '</td>';
         var mid = stats
           ? '<td class="cfb__num cfb__g">' + p.g + '</td><td class="cfb__num">' + fx(p.xg, 1) + '</td><td class="cfb__num">' + fx(p.npxg, 1) + '</td><td class="cfb__num">' + p.a + '</td><td class="cfb__num">' + fx(p.xa, 1) + '</td>' +
-            '<td class="cfb__num">' + sg(p.gx) + '</td><td class="cfb__num">' + p.sh + '</td><td class="cfb__num">' + p.kp + '</td><td class="cfb__num">' + fx(p.ch, 1) + '</td><td class="cfb__num">' + fx(p.bu, 1) + '</td>'
+            '<td class="cfb__num">' + sg(p.gx) + '</td><td class="cfb__num">' + p.sh + '</td><td class="cfb__num">' + p.kp + '</td><td class="cfb__num">' + fx(p.ch, 1) + '</td><td class="cfb__num">' + fx(p.bu, 1) + '</td><td class="cfb__num">' + ovc(p) + '</td>'
           : '<td class="cfb__num cfb__g">' + sg(p.gar) + '</td><td class="cfb__num">' + sg(p.sv, 2) + '</td><td class="cfb__num">' + sg(p.off) + '</td><td class="cfb__num">' + sg(p.def) + '</td><td class="cfb__num">' + sg(p.gar90, 2) + '</td><td class="cfb__num">' + sg(p.pg90, 2) + '</td><td class="cfb__num">' + sg(p.pj) + '</td><td class="cfb__num nbaxpm__ph">' + (p.pjl != null ? sg(p.pjl) + ' to ' + sg(p.pjh) : sg(null)) + '</td><td class="cfb__num">' + sg(p.p3) + '</td>' +
-            '<td class="cfb__num">' + (p.ovr == null ? '' : p.ovr) + '</td><td class="cfb__num">' + sg(p.par) + '</td><td class="cfb__num nbaxpm__ph">' + sg(p.onxgd, 2) + '</td><td class="cfb__num">' + eur(p.xmv) + '</td><td class="cfb__num">' + eur(p.mv) + '</td><td class="cfb__num">' + gapc(p) + '</td>';
+            '<td class="cfb__num">' + ovc(p) + '</td><td class="cfb__num">' + sg(p.par) + '</td><td class="cfb__num nbaxpm__ph">' + sg(p.onxgd, 2) + '</td><td class="cfb__num">' + eur(p.xmv) + '</td><td class="cfb__num">' + eur(p.mv) + '</td><td class="cfb__num">' + gapc(p) + '</td>';
         var fv = '<td class="cfb__num">' + (p.fv ? '<b>' + p.fv + '</b>' + (p.prov ? '<span class="cfb__dim" title="provisional grade">*</span>' : '') : '<span class="cfb__dim">–</span>') + '</td>';
         return head + key + ctx + mid + fv + '</tr>';
       };

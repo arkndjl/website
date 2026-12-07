@@ -30,7 +30,7 @@
     <td class="cfb__num">{{ with .final }}{{ .away }}-{{ .home }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     {{- end }}
     <td>{{ (time .date).Format "Mon" }}</td>
-    <td>{{ if or (eq $A.conf $H.conf) (not $A.conf) }}{{ $H.conf }}{{ else if not $H.conf }}{{ $A.conf }}{{ else }}{{ $A.conf }}/{{ $H.conf }}{{ end }}</td>
+    <td{{ if and $A.conf $H.conf (ne $A.conf $H.conf) }} data-fm="{{ $A.conf }}|{{ $H.conf }}"{{ end }}>{{ if or (eq $A.conf $H.conf) (not $A.conf) }}{{ $H.conf }}{{ else if not $H.conf }}{{ $A.conf }}{{ else }}{{ $A.conf }}/{{ $H.conf }}{{ end }}</td>
   </tr>
   {{- end }}{{ end }}
   </tbody>

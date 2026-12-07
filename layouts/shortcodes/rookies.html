@@ -47,6 +47,7 @@
     </span>
     <span class="cfb__asof" data-rk-asof></span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
+{{- if in (slice "nfl" "nba" "nhl" "soccer") $sport }}{{ partial "ovrjs.html" . }}{{ end -}}
 <script>
 (function () {
   // one copy runs per page; it sets up every rookies-shaped window now and again when a lazy tab is filled (ark:lazy)
@@ -231,6 +232,7 @@
       if (D.title === 'next up') {   // next up: age, best so far, then the current value and its ceiling (or the workload)
         gc = ['RK', 'Player', kl, 'Pos'].concat(['yr'].map(lab).filter(Boolean), ['Age'], ['mpg', 'snp', 'snpg', 'fv', 'xpm', 'splus', 'war', 'pxp', 'pg90'].map(lab).filter(Boolean)).concat((lab('xc') ? ['best', 'x', 'xc'] : ['best', 'u']).map(lab).filter(function (l) { return l && l !== kl; }));
       }
+      if (has('ovr') && gc.indexOf('OVR') < 0) { var oi = gc.indexOf(kl); gc.splice(oi < 0 ? 3 : oi + 1, 0, 'OVR'); }   // OVR right after the ranked number
       win.dataset.gfxCols = gc.join(',');
       var t = D.asof ? new Date(D.asof.length === 10 ? D.asof + 'T12:00Z' : D.asof) : null;
       asof.textContent = S.l + (S.games ? ' · ' + S.games + ' games' : '') + (t && !isNaN(t) ? ' · updated ' + MON[t.getUTCMonth()] + ' ' + t.getUTCDate() + ', ' + t.getUTCFullYear() : '');
@@ -264,8 +266,23 @@
     }
     function load() {
       if (started) return; started = true;
-      fetch(win.dataset.src).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) { D = d; keyOver(); setup(); })
+      fetch(win.dataset.src).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) { D = d; keyOver(); return ovrJoin(); }).then(setup)
         .catch(function () { loading.textContent = 'load failed.'; started = false; });
+    }
+    // OVR on a pro board whose file has none (Noah, Nov 28 2026: an OVR column on every pro player board): the newest
+    // season's rows through window.__arkOvr (ovrjs.html, the shared name key at the team), first among the columns after
+    // the lead and its context; a player with no OVR shows a dash and sorts last
+    var OVRT = { nfl: 'pXP/60, one scale for every position', nba: 'pXPM', nhl: 'pWAR a 60 at starter TOI by F / D / G', soccer: 'p/90 put on a full season, big five' };
+    function ovrJoin() {
+      var sp = win.dataset.sport;
+      if (!OVRT[sp] || !window.__arkOvr || D.cols.some(function (c) { return c.k === 'ovr'; })) return;
+      return window.__arkOvr(sp).then(function (get) {
+        var S = D.seasons[0]; if (!get || !S) return;
+        S.rows.forEach(function (r) { var o = get(r.n, r.tm); if (o) r.ovr = o[0]; });
+        if (!S.rows.some(function (r) { return r.ovr != null; })) return;
+        var i = D.cols.findIndex(function (c) { return c.k === D.key; });
+        D.cols.splice(i + 1, 0, { k: 'ovr', l: 'OVR', t: 'OVR: overall 0-99 on ' + OVRT[sp] + ' (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season', f: 'i', num: 1 });
+      });
     }
     // the minutes floor: a season can carry its own default (mdef: low early in a season, higher for a full one)
     function minDef() { if (D.min) { var m = season().mdef; bar.elements.min.value = String(m != null ? m : (D.min.def || 0)); } }

@@ -34,6 +34,7 @@
         <th data-sort="p5" data-num class="c-p5" title="chance of being an NBA regular next season: 1,000+ NBA minutes (per 82 games). Out of sample: AUC .89">REG%</th>
         <th data-sort="xv" data-num class="c-xv" title="expected NBA VORX (wins over replacement) per season, averaged over the next 3 seasons; 0 for seasons out of the NBA">xVORX</th>
         <th data-sort="xx" data-num class="c-xx" title="expected NBA XPM (points per 100 over an average player) over the NBA minutes he plays in the next 3 seasons, if he plays; the rate, without the chance or the minutes">xXPM</th>
+        <th data-sort="ovr" data-num data-gl-cur class="nbaxpm__ph" title="OVR: overall 0-99 on pXPM (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season; a dash for a player with no NBA OVR">OVR</th>
         <th data-sort="o1" data-num data-gl-out hidden title="what happened: NBA minutes the next season (per 82 games)">MP next</th>
         <th data-sort="o3" data-num data-gl-out hidden title="what happened: NBA VORX per season over the next 3 seasons">VORX 3Y</th>
         <th data-sort="ox" data-num data-gl-out hidden title="what happened: NBA XPM over his NBA minutes in the next 3 seasons (blank: no NBA minutes)">XPM 3Y</th>
@@ -51,6 +52,7 @@
     </span>
     <span class="cfb__asof" data-gl-asof></span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
+{{- partial "ovrjs.html" . -}}
 <script>
 (function () {
   window.__hp = window.__hp || function (win) { var x = location.hash.slice(1), i = x.indexOf(':'), t = win.closest('[data-wintab]'),
@@ -115,8 +117,8 @@
     var pages = Math.max(1, Math.ceil(list.length / PER)); page = Math.min(page, pages - 1);
     table.dataset.key = key;
     var isPast = data !== cur;
-    ths.forEach(function (th) { if (th.hasAttribute('data-gl-out')) th.hidden = !isPast; });
-    win.dataset.gfxCols = 'RK,Player,Age,GP,MIN,GmSc/36,TS%,NBA MP,NBA%,REG%,xVORX,xXPM' + (isPast ? ',MP next,VORX 3Y,XPM 3Y' : '');
+    ths.forEach(function (th) { if (th.hasAttribute('data-gl-out')) th.hidden = !isPast; if (th.hasAttribute('data-gl-cur')) th.hidden = isPast; });
+    win.dataset.gfxCols = 'RK,Player,Age,GP,MIN,GmSc/36,TS%,NBA MP,NBA%,REG%,xVORX,xXPM' + (isPast ? ',MP next,VORX 3Y,XPM 3Y' : ',OVR');
     defEl.title = isPast ? DEF + ' Past seasons: the board the day that season ended, refit walk forward on the seasons known by then (NBA% and REG% through the season before, xVORX and xXPM three back, from 2014-15); out of sample 2010-11 to 2024-25: NBA% AUC ' + past.test.auc + ', Brier ' + past.test.brier + ' (rate ' + past.test.rate + ').' : DEF;
     function k(c) { return c === key ? ' is-key' : ''; }
     var row = function (p) {
@@ -134,7 +136,7 @@
         '<td class="cfb__num c-p5 nbaxpm__v' + k('p5') + '">' + pct(p.p5) + '</td>' +
         '<td class="cfb__num c-xv nbaxpm__v' + k('xv') + '">' + sg(p.xv) + '</td>' +
         '<td class="cfb__num c-xx nbaxpm__v' + k('xx') + '">' + sg(p.xx) + '</td>' +
-        (isPast ? '<td class="cfb__num">' + (p.o1 == null ? '<span class="cfb__dim">–</span>' : p.o1) + '</td><td class="cfb__num">' + sg(p.o3) + '</td><td class="cfb__num">' + sg(p.ox) + '</td>' : '') + '</tr>';
+        (isPast ? '<td class="cfb__num">' + (p.o1 == null ? '<span class="cfb__dim">–</span>' : p.o1) + '</td><td class="cfb__num">' + sg(p.o3) + '</td><td class="cfb__num">' + sg(p.ox) + '</td>' : '<td class="cfb__num nbaxpm__ph">' + (p.ovr == null ? '<span class="cfb__dim">–</span>' : p.ovr) + '</td>') + '</tr>';
     };
     body.innerHTML = list.slice(page * PER, page * PER + PER).map(row).join('');
     // the table GFX past one page (assets/js/gfx.js build): the next n rows from the top of this page, logos kept
@@ -175,9 +177,12 @@
   });
   win.querySelectorAll('[data-gl-step]').forEach(function (b) { b.addEventListener('click', function () { page += +b.dataset.glStep; if (page < 0) page = 0; render(); }); });
   // the past seasons file loads with the board (the select needs its list); a miss leaves this season alone
+  // OVR (ovrjs.html): this season's NBA OVR by the shared name key at his NBA team; a G League player not in the NBA file shows a dash, sorted last
   Promise.all([fetch(win.dataset.src).then(function (r) { return r.json(); }),
-               fetch(win.dataset.past).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (d) {
+               fetch(win.dataset.past).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+               window.__arkOvr ? window.__arkOvr('nba') : null]).then(function (d) {
     cur = data = d[0]; past = d[1];
+    if (d[2]) cur.players.forEach(function (p) { var o = d[2](p.n, p.nba); if (o) p.ovr = o[0]; });
     var sel = bar.elements.season;
     sel.innerHTML = '<option value="' + cur.season + '">' + esc(cur.label) + '</option>' + (past ? past.seasons.filter(function (x) { return x.season !== cur.season; }).map(function (x) { return '<option value="' + x.season + '">' + esc(x.label) + '</option>'; }).join('') : '');
     sel.value = String(cur.season); win.querySelector('[data-gl-season]').hidden = !past;

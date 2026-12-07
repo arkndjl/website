@@ -5,10 +5,11 @@
 {{- $date := lower ((time $D.asof).Format "Jan 2, 2006") -}}
 {{- $about := "Salary Sport's basic-wage estimates (bonuses out), published in pounds and shown in euros at its own 1.2 rate. Estimates, not club figures. SVAR = the player's 2025-26 season value over replacement in goals." -}}
 {{- if eq ($.Get "view") "players" -}}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "player wages") "icon" "soccer" "filter" "League,Team,Pos" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,Wage,Pos,Team,Age,Thru,SVAR" "gfxDate" $date "gfxMax" "25" "class" "pay") -}}
+{{- $om := partialCached "ovrmap.html" "soccer" "soccer" -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "player wages") "icon" "soccer" "filter" "League,Team,Pos" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,Wage,OVR,Pos,Team,Age,Thru,SVAR" "gfxDate" $date "gfxMax" "25" "class" "pay") -}}
 <table class="cfb__table pay__table pay__table--pl">
   <thead><tr><th>RK</th><th>Player</th><th class="pay__k" title="estimated basic wage, 2026-27, €M a year">Wage</th><th>Pos</th><th>Team</th><th title="the club's league, 2026-27">League</th><th>Age</th>
-    <th title="estimated basic wage, €K a week">€K/wk</th><th title="month the contract ends">Thru</th><th class="cfb__g" data-term="SVAR" title="SVAR, 2025-26 (big five only)">SVAR</th></tr></thead>
+    <th title="estimated basic wage, €K a week">€K/wk</th><th title="month the contract ends">Thru</th><th title="OVR: overall 0-99 on p/90 put on a full season (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season, big five">OVR</th><th class="cfb__g" data-term="SVAR" title="SVAR, 2025-26 (big five only)">SVAR</th></tr></thead>
   <tbody>
   {{- range $i, $p := sort $D.players "w" "desc" }}
   <tr><td class="cfb__rk">{{ add $i 1 }}</td>
@@ -18,6 +19,7 @@
     <td class="cfb__team">{{ with $p.logo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}<span>{{ $p.tm }}</span></td>
     <td>{{ $p.lg }}</td><td class="cfb__num">{{ $p.age }}</td>
     <td class="cfb__num" data-v="{{ $p.wk }}">{{ $p.wk }}</td><td>{{ $p.thru }}</td>
+    <td class="cfb__num">{{ with partial "ovrof.html" (dict "m" $om "n" $p.n "t" $p.tm) }}{{ . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     <td class="cfb__num cfb__g" data-v="{{ $p.v }}">{{ if ne $p.v nil }}{{ printf "%.1f" $p.v }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td></tr>
   {{- end }}
   </tbody>

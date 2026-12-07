@@ -175,13 +175,14 @@
   <tbody>
   {{- $CS := (transform.Unmarshal (os.ReadFile "static/data/classes/cfb.json")).y }}
   {{- range $set := $sets }}{{ range $r := $set.rows }}
-  <tr data-yr="{{ $set.yr }}" data-cr="{{ dict "s" .classXfv "n" .classN "a6" (.a6 | default 0) "ah" (.ah | default 0) "am" (.am | default 0) "al" (.al | default 0) "avg" .avgXfv "te" .topRk "dp" .depthRk "top" .top | jsonify }}">
+  {{- $sg := 0 }}{{ with index $CS (string $set.yr) }}{{ with index .t $r.team }}{{ $sg = len (where .r "sg" 1) }}{{ end }}{{ end }}
+  <tr data-yr="{{ $set.yr }}" data-cr="{{ dict "sg" $sg "s" .classXfv "n" .classN "a6" (.a6 | default 0) "ah" (.ah | default 0) "am" (.am | default 0) "al" (.al | default 0) "avg" .avgXfv "te" .topRk "dp" .depthRk "top" .top | jsonify }}">
     <td class="cfb__rk"{{ if not .classN }} data-rk="last"{{ end }}>{{ .classRk }}</td>
     <td class="cfb__team">{{ with .logo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ .team }}</span></td>
     <td>{{ .conf }}</td>
     <td class="cfb__num" data-v="{{ .classXfv }}"><b class="cfbt__big">{{ partial "num.html" (slice "%.1f" .classXfv) }}</b></td>
     <td class="cfb__num">{{ .classN }}</td>
-    {{ $sg := 0 }}{{ with index $CS (string $set.yr) }}{{ with index .t $r.team }}{{ $sg = len (where .r "sg" 1) }}{{ end }}{{ end }}<td class="cfb__num" data-v="{{ $sg }}">{{ if $sg }}{{ $sg }}<span class="rcst rcst--sg" data-st="sg" aria-hidden="true"></span>{{ else }}<span class="cfb__dim">0</span>{{ end }}</td>
+    <td class="cfb__num" data-v="{{ $sg }}">{{ if $sg }}{{ $sg }}<span class="rcst rcst--sg" data-st="sg" aria-hidden="true"></span>{{ else }}<span class="cfb__dim">0</span>{{ end }}</td>
     <td class="cfb__num">{{ .a6 | default 0 }}</td><td class="cfb__num">{{ .ah | default 0 }}</td><td class="cfb__num">{{ .am | default 0 }}</td><td class="cfb__num">{{ .al | default 0 }}</td>
     <td class="cfb__num" data-v="{{ .avgXfv }}">{{ with .avgXfv }}{{ partial "num.html" (slice "%.1f" .) }}{{ end }}</td>
     <td class="cfb__num" data-v="{{ with .topRk }}{{ sub 0 . }}{{ end }}" title="{{ .topEnd }}">{{ with .topRk }}#{{ . }}{{ end }}</td><td class="cfb__num" data-v="{{ with .depthRk }}{{ sub 0 . }}{{ end }}" title="{{ .depth }}">{{ with .depthRk }}#{{ . }}{{ end }}</td>

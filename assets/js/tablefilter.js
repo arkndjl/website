@@ -4,6 +4,8 @@
   function txt(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
   // a cell's value in its column's dropdown: its data-filter when it has one (a tier chip with a share beside it filters as "Tier 1"), else its text
   function fval(cell) { return cell.hasAttribute('data-filter') ? cell.getAttribute('data-filter') : txt(cell); }
+  // a cell that belongs under several options (a game between two conferences) lists them in data-fm, split by |
+  function fvals(cell) { return cell.hasAttribute('data-fm') ? cell.getAttribute('data-fm').split('|').filter(Boolean) : [fval(cell)]; }
   // search ignores accents and letters with no plain form, so "yildiz" finds Yıldız and "odegaard" Ødegaard (same folds as partials/namekey.html)
   var LET = { 'ø': 'o', 'Ø': 'o', 'ł': 'l', 'Ł': 'l', 'đ': 'd', 'Đ': 'd', 'ð': 'd', 'þ': 'th', 'ß': 'ss', 'æ': 'ae', 'Æ': 'ae', 'œ': 'oe', 'Œ': 'oe', 'ı': 'i', 'ħ': 'h' };
   function fold(s) { return String(s).replace(/[øØłŁđĐðþßæÆœŒıħ]/g, function (c) { return LET[c]; }).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
@@ -59,7 +61,7 @@
         }
         var c = col(name); if (c < 0) return;
         // a cell's data-o sets its option's place in the dropdown (e.g. days in calendar order)
-        var vals = {}; rows.forEach(function (r) { var cell = r.cells[c], v = fval(cell); if (v && !(v in vals)) vals[v] = cell.hasAttribute('data-o') ? +cell.getAttribute('data-o') : null; });
+        var vals = {}; rows.forEach(function (r) { var cell = r.cells[c]; fvals(cell).forEach(function (v) { if (v && !(v in vals)) vals[v] = cell.hasAttribute('data-o') ? +cell.getAttribute('data-o') : null; }); });
         var list = Object.keys(vals), isNum = list.every(function (v) { return !isNaN(num(v)); }), ord = list.every(function (v) { return vals[v] != null; });
         list.sort(ord ? function (a, b) { return vals[a] - vals[b]; } : isNum ? function (a, b) { return num(b) - num(a); } : function (a, b) { return a.localeCompare(b); });
         var lab = document.createElement('label'); lab.className = 'cfb__field';
@@ -116,8 +118,8 @@
           var ok = (!day || r.dataset.day === day) && (!yr || r.dataset.yr === yr);
           sels.forEach(function (s) {
             if (!ok || !s.el.value) return;
-            var v = s.attr ? r.getAttribute(s.attr) || '' : fval(r.cells[s.c]);
-            ok = s.fv ? num(v) >= num(s.el.value) : v === s.el.value;
+            var vs = sv(r, s);
+            ok = s.fv ? num(vs[0]) >= num(s.el.value) : vs.indexOf(s.el.value) >= 0;
           });
           if (ok && !isNaN(amax)) { var a = num(txt(r.cells[ageC])); ok = !isNaN(a) && a <= amax; }
           r.__f = ok; ok = ok && (!q || fold(txt(r)).indexOf(q) >= 0);
@@ -129,12 +131,12 @@
         if (count) count.textContent = (n === tot ? tot : n + ' of ' + tot) + ' ' + (count.dataset.noun || 'rows');
       }
       // each dropdown offers only values some row has under the other dropdowns (league Premier League: its 20 clubs)
-      function sv(r, s) { return s.attr ? r.getAttribute(s.attr) || '' : fval(r.cells[s.c]); }
+      function sv(r, s) { return s.attr ? [r.getAttribute(s.attr) || ''] : fvals(r.cells[s.c]); }
       function narrow() {
         var ex = sels.filter(function (s) { return !s.fv; }); if (ex.length < 2) return;
         ex.forEach(function (s) {
           var live = {};
-          rows.forEach(function (r) { if (ex.every(function (o) { return o === s || !o.el.value || sv(r, o) === o.el.value; })) live[sv(r, s)] = 1; });
+          rows.forEach(function (r) { if (ex.every(function (o) { return o === s || !o.el.value || sv(r, o).indexOf(o.el.value) >= 0; })) sv(r, s).forEach(function (v) { live[v] = 1; }); });
           [].forEach.call(s.el.options, function (o) { if (!o.value) return; var off = !live[o.value] && o.value !== s.el.value; o.hidden = off; o.disabled = off; });
         });
       }

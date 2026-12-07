@@ -63,7 +63,7 @@ def pull():
     os.makedirs(CACHE, exist_ok=True)
     out = {}
     for lg, i in FMID.items():
-        d = D.get(f'https://www.fotmob.com/api/data/leagues?id={i}')
+        d = D.fm_league(i)
         for L in ((d or {}).get('stats') or {}).get('seasonStatLinks') or []:
             S = int(L['Name'][-4:])
             if S >= D.current_season():

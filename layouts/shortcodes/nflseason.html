@@ -4,10 +4,11 @@
        number, Noah Nov 20); XV, the season's most descriptive number (metric audit Nov 24), comes second, first after the
        sample, once the rows carry it (xv: scripts/nfl_season_value.py copies it from the WAR row it already matches). */ -}}
 {{- $sk := eq ($.Get "group") "skill" -}}
+{{- $om := partialCached "ovrmap.html" "nfl" "nfl" }}
 {{- with site.Data.nfl_season_value -}}
 {{- $rows := cond $sk .skill .defense -}}
 {{- $xv := false }}{{ range $rows }}{{ if isset . "xv" }}{{ $xv = true }}{{ end }}{{ end -}}
-{{- $gfx := cond $sk (cond $xv "RK,Player,SV,XV,Pos,Team,G,aEPA,Rush,Rec Yds" "RK,Player,SV,Pos,Team,G,aEPA,Rush,Rec Yds") (cond $xv "RK,Player,SV,XV,Pos,Team,G,SV/100,Sk,INT,PD" "RK,Player,SV,Pos,Team,G,SV/100,Sk,INT,PD") -}}
+{{- $gfx := cond $sk (cond $xv "RK,Player,SV,XV,OVR,Pos,Team,G,aEPA,Rush,Rec Yds" "RK,Player,SV,OVR,Pos,Team,G,aEPA,Rush,Rec Yds") (cond $xv "RK,Player,SV,XV,OVR,Pos,Team,G,SV/100,Sk,INT,PD" "RK,Player,SV,OVR,Pos,Team,G,SV/100,Sk,INT,PD") -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (cond $sk "skill players" "defenders")) "filter" "Pos" "rerank" true "tab" ($.Get "tab") "gfxCols" $gfx "gfxDate" (printf "week %v · %s" .week (lower ((time .asof).Format "Jan 2, 2006"))) "gfxMax" "32") -}}
 <table class="cfb__table">
   <thead><tr>
@@ -31,6 +32,7 @@
   {{- if $xv }}
     <th title="XV = WAR from the parts of the stat line that track team margin (EPA, sacks, pressures, stops, coverage allowed, ...), z within the sub-position, weights fit on 2018-25 team margin, season to date (WAR leaders board). Held out, the season number that tracks team margin best (vs WAR, SV)">XV</th>
   {{- end }}
+    <th title="OVR: overall 0-99 on pXP/60 (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), one scale for every position">OVR</th>
     <th title="this season's points over replacement, total">Pts</th>
     <th title="SVAR = SV over replacement, season total, in wins: points / 36 a win (the game model's points a win). this season only">SVAR</th>
     <th title="WAR = .6 x AV WAR + .4 x XV, season to date (WAR leaders board)">WAR</th>
@@ -62,6 +64,8 @@
   {{- if $xv }}
     <td class="cfb__num">{{ with .xv }}{{ printf "%.2f" (float .) }}{{ end }}</td>
   {{- end }}
+    {{- $o := partial "ovrof.html" (dict "m" $om "n" .n "t" .t) }}
+    <td class="cfb__num">{{ with $o }}{{ . }}{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>
     <td class="cfb__num">{{ partial "num.html" (slice "%+.1f" (float .tot)) }}</td>
     <td class="cfb__num">{{ with .svar }}{{ partial "num.html" (slice "%+.2f" (float .)) }}{{ end }}</td>
     <td class="cfb__num">{{ with .war }}{{ printf "%.2f" (float .) }}{{ end }}</td>

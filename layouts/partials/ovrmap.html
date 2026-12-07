@@ -1,5 +1,12 @@
 {{- /* name (lower case) -> OVR for one sport, from data/ovr/<sport>.json (scripts/ovr.py); call with partialCached
-       "ovrmap.html" "nfl" "nfl". A Hugo-rendered pro board puts OVR in its own column with index $om (lower .n). */ -}}
+       "ovrmap.html" "nfl" "nfl". A Hugo-rendered pro board puts OVR in its own column with index $om (lower .n), or
+       partial "ovrof.html" (dict "m" $om "n" .n "t" .team): the shared name key ("k:<key>", ovrkey.html) at the team
+       ("k:<key>|<TEAM>"), the same lookup as ovrjs.html in the browser. A key two players share holds -1 (team needed). */ -}}
 {{- $s := newScratch }}{{ $s.Set "m" dict -}}
-{{- with index (site.Data.ovr | default dict) . }}{{ range .rows }}{{ if ne .ovr nil }}{{ $s.SetInMap "m" (lower .n) .ovr }}{{ end }}{{ end }}{{ end -}}
+{{- with index (site.Data.ovr | default dict) . }}{{ range .rows }}{{ $r := . }}{{ if ne .ovr nil -}}
+{{- $s.SetInMap "m" (lower .n) .ovr -}}
+{{- $k := printf "k:%s" (partial "ovrkey.html" .n) -}}
+{{- $s.SetInMap "m" $k (cond (isset ($s.Get "m") $k) -1 .ovr) -}}
+{{- with .tk | default .tm }}{{ $s.SetInMap "m" (printf "%s|%s" $k (upper (trim (index (last 1 (split (string .) "/")) 0) " "))) $r.ovr }}{{ end -}}
+{{- end }}{{ end }}{{ end -}}
 {{- return ($s.Get "m") -}}

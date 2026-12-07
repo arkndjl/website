@@ -142,7 +142,7 @@ def fm_pull(cur):
     os.makedirs(cache, exist_ok=True)
     out = {}
     for lg, i in FMID.items():
-        d = D.get(f'https://www.fotmob.com/api/data/leagues?id={i}')
+        d = D.fm_league(i)
         for L in ((d or {}).get('stats') or {}).get('seasonStatLinks') or []:
             S = int(L['Name'][-4:])
             p = os.path.join(cache, f'{lg}_{S}.json.gz')

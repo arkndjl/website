@@ -16,9 +16,10 @@ The chain, simulated a few thousand times from today:
   3. selection: the at-large bids go to the best committee scores among the rest, each score drawn with logistic noise
      (a logit fit on the 2015-26 fields: our power rating, wins above bubble, Quadrant 1 wins; held out by season)
   4. seeding: an S-curve from a second fit (seed line on the same resume), normal noise, four teams a line, the last
-     four at-large teams and the four lowest automatic bids in the First Four, regions serpentine down the S-curve
+     at-large teams and the lowest automatic bids in the opening round (field - 64 of each: four in the 68-team First
+     Four, twelve in the 76-team Opening Round from 2027), regions serpentine down the S-curve
   5. the bracket, every game from the game model's neutral-floor margin around the simulated true strengths
-Once the bracket is out (ESPN lists the First Four and first round with seeds) step 1-4 give way to the real field.
+Once the bracket is out (ESPN lists the opening round and first round with seeds) step 1-4 give way to the real field.
 Teams in their D-I transition years (not D-I in each of the last four seasons) can't be selected.
 Nothing here reads the market: odds are model-only (betting content lives in Predictions).
 """
@@ -47,6 +48,19 @@ REGION = re.compile(r'(East|West|South|Midwest|Southeast|Southwest)\s+Region', r
 ORDER = [1, 16, 8, 9, 5, 12, 4, 13, 6, 11, 3, 14, 7, 10, 2, 15]     # a region's bracket, top to bottom
 ROUNDS = ['r32', 's16', 'e8', 'f4', 'final', 'champ']                 # won a first-round game ... won it all
 BUBBLE = 45                                   # wins above bubble: against the 45th-rated team's chances
+# the field by season (Noah, Dec 7): 68 through 2026, 76 from 2027 (NCAA, May 7 2026: the 12 lowest automatic qualifiers
+# and the 12 lowest at-large teams play 12 Opening Round games into the 64). Past seasons keep their own field.
+FIELD = {2011: 68, 2027: 76}
+
+
+def field_size(season):
+    """teams in the NCAA men's field in a season (the year it ends)"""
+    return FIELD[max(y for y in FIELD if y <= season)] if season >= min(FIELD) else 65
+
+
+def open_round(n_field):
+    """the opening round's name for a field size"""
+    return 'First Four' if n_field <= 68 else 'Opening Round'
 
 
 def ncdf(x):
@@ -298,13 +312,16 @@ def ko(seeds, strength, sd, rng, bye=-1):
 
 
 def bracket_slots(field_z, field_al, rng=None):
-    """one sim's S-curve -> 64 bracket slots (team, First Four partner or -1) and each team's seed line.
-    field_z: {team index: committee seed score, higher better}; field_al: the at-large ones"""
+    """one sim's S-curve -> 64 bracket slots (team, opening-round partner or -1) and each team's seed line.
+    field_z: {team index: committee seed score, higher better}; field_al: the at-large ones. The last (field - 64)
+    at-large teams and the last (field - 64) automatic bids play in pairs down the S-curve (68: four and four)"""
     ts = sorted(field_z, key=lambda t: -field_z[t])
     al = [t for t in ts if t in field_al]
     au = [t for t in ts if t not in field_al]
-    ff = al[-4:] + au[-4:]
-    pairs = [(ff[0], ff[1]), (ff[2], ff[3]), (ff[4], ff[5]), (ff[6], ff[7])]
+    k = 4 if len(ts) <= 68 else len(ts) - 64   # 68 and the past fields: four and four, as before
+    k = k + (k % 2)                            # pairs: an odd surplus (never in a real field) takes one more each side
+    ff = (al[-k:] if k else []) + (au[-k:] if k else [])
+    pairs = [(ff[i], ff[i + 1]) for i in range(0, len(ff), 2)]
     inff = set(ff)
     ent = [(field_z[t], t, -1) for t in ts if t not in inff] + [(max(field_z[a], field_z[b]), a, b) for a, b in pairs]
     ent.sort(key=lambda e: -e[0])
@@ -325,7 +342,7 @@ def bracket_slots(field_z, field_al, rng=None):
 
 
 def play_bracket(slots, strength, sd, rng, reach, done=None):
-    """slots: (nsim, 64, 2) team / First Four partner (-1 none). Adds to reach[k] (n_teams,) for each round won.
+    """slots: (nsim, 64, 2) team / opening-round partner (-1 none). Adds to reach[k] (n_teams,) for each round won.
     done: [(winner, loser)] games already played, which keep their result"""
     nsim = slots.shape[0]
     rows = np.arange(nsim)[:, None]
@@ -347,7 +364,7 @@ def play_bracket(slots, strength, sd, rng, reach, done=None):
 
 
 def actual_bracket(ncaa_games, seeds_regions, f4_pairs=None, rating=None):
-    """the real bracket from the tournament's games: [(team, First Four partner or None)] x 64 in slot order.
+    """the real bracket from the tournament's games: [(team, opening-round partner or None)] x 64 in slot order.
     seeds_regions: {team: (seed, region)}. f4_pairs: [(region, region), (region, region)] semifinal pairings
     (default: the regions ranked by their 1 seed's rating, best v worst)"""
     by = defaultdict(list)
@@ -651,7 +668,7 @@ def fit_selection(R, rng):
 
 def fit_seeds(R, P, rng):
     """seed line on the resume among the field (OLS, held out by season), then the S-curve noise sigma by the held-out
-    log loss of each team's real seed line under the simulated S-curve (four a line, the First Four rule)"""
+    log loss of each team's real seed line under the simulated S-curve (four a line, the opening-round rule)"""
     seasons = sorted({r['s'] for r in R})
     fld = [r for r in R if r['bid']]
     sets = {'rating only': ['r'], 'rating + WAB': ['r', 'wab'], 'rating + WAB + Q1 wins': ['r', 'wab', 'q1'],
@@ -726,10 +743,10 @@ def committee(R, sel_f, seed_f, sigma, skip=None):
 
 
 def wins_in(ncaa):
-    """each team's main-bracket wins (First Four left out) and the semifinal region pairs"""
+    """each team's main-bracket wins (First Four / Opening Round left out) and the semifinal region pairs"""
     w = defaultdict(int)
     for g in ncaa:
-        if 'first four' in g['note'].lower():
+        if re.search(r'first four|opening round', g['note'], re.I):
             continue
         w[g['home'] if g['hs'] > g['as'] else g['away']] += 1
     return w
@@ -978,7 +995,8 @@ def live(rows, d1, confs, net, T, tau, elo, ng, coef, sd, season, nsim=5000, gm=
         if elim[c] and len(alive) == 1:
             info['champ'] = alive[0]
         ctinfo[c] = info
-    n_at = 68 - len(ctinfo)
+    n_field = field_size(season)
+    n_at = n_field - len(ctinfo)
     # the bracket, once ESPN lists it: seeds (curatedRank) and regions from the tournament's games
     tg = [g for g in rows if g.get('stype') == 3 and NCAA_NOTE.search(g.get('note') or '')]
     actual, fdone = None, None
@@ -1022,19 +1040,19 @@ def live(rows, d1, confs, net, T, tau, elo, ng, coef, sd, season, nsim=5000, gm=
         if actual:
             if t in sr:
                 out[t]['seed'] = sr[t][0]
-    meta = {'atLarge': n_at, 'autobids': len(ctinfo), 'bracket': bool(actual), 'sims': nsim, 'matrix': stacked}
+    meta = {'atLarge': n_at, 'autobids': len(ctinfo), 'field': n_field, 'bracket': bool(actual), 'sims': nsim, 'matrix': stacked}
     try:
-        meta['proj'] = project_bracket(SS, teams, o, ctinfo, confs, actual, sr if actual else None, nsim)
+        meta['proj'] = project_bracket(SS, teams, o, ctinfo, confs, actual, sr if actual else None, nsim, n_field)
     except Exception as e:            # the projected bracket sits out rather than stop the odds
         print('projected bracket failed:', repr(e), flush=True)
     return out, meta
 
 
-def project_bracket(SS, teams, o, ctinfo, confs, actual, sr, nsim):
+def project_bracket(SS, teams, o, ctinfo, confs, actual, sr, nsim, n_field=68):
     """the projected bracket (scripts/bracket.py): each conference's automatic bid to its likeliest champion, the
     at-large bids to the likeliest of the rest, seed lines by the assignment with the most expected exact lines
-    (each line's size from the sims: 4, 6 on the First Four lines), then the S-curve into regions and First Four
-    pairs as the sims do (bracket_slots). Once the bracket is out, the real one. -> {slots: [(team, partner)] x 64,
+    (each line's size from the sims: 4, more on the opening-round lines), then the S-curve into regions and
+    opening-round pairs as the sims do (bracket_slots). Once the bracket is out, the real one. -> {slots: [(team, partner)] x 64,
     seed: {team: line}, regions}"""
     import bracket as BK
     if actual:
@@ -1043,7 +1061,7 @@ def project_bracket(SS, teams, o, ctinfo, confs, actual, sr, nsim):
         for i in range(0, 64, 16):
             t = actual[i][0]
             reg.append(sr.get(t, (None, f'Region {i // 16 + 1}'))[1])
-        return {'slots': [[a, b] for a, b in actual], 'seed': seed, 'regions': reg, 'real': True}
+        return {'slots': [[a, b] for a, b in actual], 'seed': seed, 'regions': reg, 'real': True, 'open': open_round(n_field)}
     n = len(teams)
     bid, auto, sd = o['bid'], o['auto'], o['seed']
     autos = []
@@ -1052,14 +1070,14 @@ def project_bracket(SS, teams, o, ctinfo, confs, actual, sr, nsim):
         if mem:
             autos.append(max(mem, key=lambda i: (auto[i], bid[i])))
     aset = set(autos)
-    n_at = 68 - len(autos)
+    n_at = n_field - len(autos)
     pool = sorted([i for i in range(n) if i not in aset], key=lambda i: -(bid[i] - auto[i]))
     field = autos + pool[:n_at]
     al = set(pool[:n_at])
-    # line sizes from the sims (sum of P(line) over teams), rounded to 68
-    cap = sd.sum(0)
+    # line sizes from the sims (sum of P(line) over teams), rounded to the field
+    cap = sd.sum(0) * (len(field) / max(1e-9, sd.sum()))
     size = np.floor(cap).astype(int)
-    for k in np.argsort(-(cap - size))[:68 - size.sum()]:
+    for k in np.argsort(-(cap - size))[:len(field) - size.sum()]:
         size[k] += 1
     slots_l = [k for k in range(16) for _ in range(size[k])]
     P = [[float(sd[i, k]) for i in field] for k in slots_l]
@@ -1070,7 +1088,7 @@ def project_bracket(SS, teams, o, ctinfo, confs, actual, sr, nsim):
     z = {i: -(line[i] + 0.01 * ms[i]) for i in field}
     sl, seedl = bracket_slots(z, al)
     return {'slots': [[teams[a], teams[b] if b >= 0 else None] for a, b in sl], 'seed': {teams[i]: v for i, v in seedl.items()},
-            'regions': ['Region 1', 'Region 2', 'Region 3', 'Region 4'], 'real': False,
+            'regions': ['Region 1', 'Region 2', 'Region 3', 'Region 4'], 'real': False, 'open': open_round(n_field),
             'auto': [teams[i] for i in autos], 'atLarge': [teams[i] for i in pool[:n_at]],
             'lastIn': [teams[i] for i in pool[n_at - 4:n_at]], 'firstOut': [teams[i] for i in pool[n_at:n_at + 4]],
             'sd': {teams[i]: [round(float(x), 3) for x in sd[i]] for i in range(n) if bid[i] >= 0.005}}

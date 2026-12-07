@@ -5,8 +5,9 @@
 {{- with site.Data.nhl_war -}}{{- $f := printf "static/data/nhl-war/%v.json" .current -}}{{- if fileExists $f -}}
 {{- range (transform.Unmarshal (os.ReadFile $f)).players -}}{{- if eq .pos "G" -}}{{- $age = merge $age (dict (string .id) .age) -}}{{- end -}}{{- end -}}
 {{- end -}}{{- end -}}
+{{- $om := partialCached "ovrmap.html" "nhl" "nhl" -}}
 {{- with site.Data.nhl_games -}}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "goalies") "icon" "hockey" "filter" "Team" "tab" ($.Get "tab") "gfxCols" "Goalie,GSAx/GP,Team,Age,Share" "gfxDate" (lower ((time .asof).Format "Jan 2, 2006")) "gfxMax" "30") -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "goalies") "icon" "hockey" "filter" "Team" "tab" ($.Get "tab") "gfxCols" "Goalie,GSAx/GP,Team,Age,Share,OVR" "gfxDate" (lower ((time .asof).Format "Jan 2, 2006")) "gfxMax" "30") -}}
 <table class="cfb__table tstick">
   <thead><tr>
     <th>RK</th><th>Goalie</th>
@@ -15,6 +16,7 @@
     <th title="age on Sep 15 of the season">Age</th>
     <th title="games of evidence behind the rating (decayed across seasons)">Wt. GP</th>
     <th title="share of the team's recent starts">Share</th>
+    <th title="OVR: overall 0-99 on pWAR a 60 at starter TOI (goalies: the median starter 80 to the season's best), this season">OVR</th>
   </tr></thead>
   <tbody>
   {{- range $i, $g := .goalies }}
@@ -25,6 +27,7 @@
     <td class="cfb__num">{{ index $age (printf "%.0f" (float .id)) }}</td>
     <td class="cfb__num">{{ partial "num.html" (slice "%.0f" (float .gp)) }}</td>
     <td class="cfb__num" data-v="{{ .share }}">{{ partial "num.html" (slice "%.0f" (mul .share 100)) }}%</td>
+    <td class="cfb__num">{{ with partial "ovrof.html" (dict "m" $om "n" .name "t" .t) }}{{ . }}{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>
   </tr>
   {{- end }}
   </tbody>

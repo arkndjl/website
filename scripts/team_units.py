@@ -1309,7 +1309,7 @@ def soc_matches(lg, fid, S):
     cal = lg in D.CAL
     S = D.current_season() if not cal else datetime.date.today().year
     sea = str(S) if cal else f'{S - 1}%2F{S}'
-    d = D.get(f'{D.FM}?id={fid}&season={sea}', tries=2)
+    d = D.fm_league(fid, sea)
     if not d:
         return S, []
     ms = [{'id': m['id'], 'status': {'utcTime': (m.get('status') or {}).get('utcTime'), 'scoreStr': (m.get('status') or {}).get('scoreStr')},
@@ -1397,8 +1397,8 @@ def soccer(budget=900):
             setp.append({**base, 'adj': rnd(spf - spa, 2), 'spf': rnd(spf, 2), 'spa': rnd(spa, 2), 'rf': q('spf'), 'ra': q('spa'),
                          'shf': rnd(100 * c['spf'] / c['xgf'], 1) if c['xgf'] else None,
                          'sha': rnd(100 * c['spa'] / c['xga'], 1) if c['xga'] else None})
-    if not att:
-        print('no soccer xG'); return
+    if not att:                                          # FotMob gave nothing: keep the old file, end the step red
+        sys.exit('no soccer xG: no FotMob match page answered (scripts/soccer_data.py fm_match)')
     ko, kd = K['np']
     ac_ = [col('g', 'G', 'matches', '.0f', x=True),
            col('adj', 'Adj', f'non-penalty xG a match, opponent-adjusted (within the league) and shrunk: against an average defence on a neutral pitch, held toward the league by {ko:.0f} matches; the rank', '.2f', key=True),
