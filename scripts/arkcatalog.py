@@ -33,6 +33,29 @@ TYPE = {'tee': 'top', 'longsleeve': 'top', 'jersey': 'top', 'shirt': 'top', 'hoo
 # placed on a 6-column grid (r, c = top-left cell, w x h cells), packed here with no holes. Shapes match the wardrobe
 # reference page (wardrobe/arkcatalog_build.py).
 RECUT = False   # --recut: cut every piece again (overwrites hand-cleaned cuts; run scripts/catalogue_check.py after)
+# New York teams only (Noah, Dec 7 2026): a piece whose name or store link names a team from outside New York stays out of the
+# catalogue, its outfits and RATINGS. A team word with a New York place in the same name or link (New York Giants, Brooklyn
+# Dodgers) stays, and so do college teams (Noah kept the UNC jacket); nicknames New York shares (Giants, Rangers, Jets, Kings) are left off the list for that reason.
+AWAY = re.compile(r'\b(' + '|'.join([
+    'chicago', 'orlando', 'toronto', 'vancouver', 'tampa', 'boston', 'philadelphia', 'los angeles', 'san francisco', 'miami',
+    'atlanta', 'houston', 'dallas', 'denver', 'seattle', 'montreal', 'pittsburgh', 'baltimore', 'cleveland', 'cincinnati',
+    'milwaukee', 'minnesota', 'st louis', 'kansas city', 'san diego', 'oakland', 'phoenix', 'arizona', 'portland', 'sacramento',
+    'utah', 'memphis', 'new orleans', 'oklahoma city', 'indiana', 'charlotte', 'hurricanes', 'panthers', 'washington', 'buffalo', 'calgary',
+    'edmonton', 'winnipeg', 'ottawa', 'nashville', 'vegas', 'anaheim', 'san jose', 'columbus', 'green bay', 'jacksonville',
+    'tennessee', 'new england', 'colorado', 'texas', 'florida', 'golden state',
+    'bulls', 'magic', 'raptors', 'canucks', 'white sox', 'red sox', 'cubs', 'rays', 'lakers', 'celtics', 'warriors', 'heat',
+    'sixers', '76ers', 'pistons', 'tigers', 'red wings', 'lions', 'bruins', 'blackhawks', 'maple leafs', 'canadiens', 'cowboys',
+    'eagles', 'patriots', 'steelers', 'packers', 'braves', 'astros', 'phillies', 'cardinals', 'orioles', 'mariners']) + r')\b')
+HOME = re.compile(r'\b(new york|brooklyn|bronx|queens|harlem|nyc|ny)\b')
+
+
+def away(i):
+    """True for a piece tied to a team from outside New York (its name, brand and store link)."""
+    t = re.sub(r'[^a-z0-9]+', ' ', ' '.join([i.get('name', ''), i.get('brand', ''), i.get('url') or i.get('u') or '']).lower())
+    t = t.replace('www', ' ').replace('https', ' ')
+    return bool(AWAY.search(t)) and not HOME.search(t)
+
+
 MIN_COVER = .15   # opaque share of a cutout's bbox; below it the cut is redone (rembg keys out black leather, Nov 29)
 
 
@@ -129,6 +152,7 @@ def build(src):
     os.makedirs(IMG, exist_ok=True)
     rows, groups = [], {}
     for i in d['items']:
+        if away(i): continue   # New York teams only
         if i['status'] != 'keep': g, t, k = 'wish-list', 'wish list', -1
         elif isinstance(i.get('wave'), int): g, t, k = 'wave-%d' % i['wave'], 'wave %d' % i['wave'], i['wave']
         elif re.fullmatch(r'c\d+w\d+', str(i.get('wave'))):   # later cycles: "c2w1" = cycle 2, wave 1
@@ -186,6 +210,7 @@ def test():
         for k in ('id', 'grp', 'name', 'brand', 'cat', 'u', 'img', 'd', 'o', 'w', 'h'):
             assert k in r, (r.get('id'), k)
         assert r['grp'] in gid, r['id']
+        assert not away(r), '%s: a team from outside New York' % r['id']
         assert r['u'].startswith('https://'), r['id']
         assert r['cat'] in ('clothes', 'shoes', 'accessories', 'products', 'other'), r['id']
         assert os.path.exists(os.path.join(IMG, r['img'])), r['img']
