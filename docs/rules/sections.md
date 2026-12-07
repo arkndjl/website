@@ -50,7 +50,7 @@
 ## MY BOARDS
 
 - Noah's own draft-cycle boards, one file each in data/myboards/, kept by cycle with the older ones (Noah, Dec 7 2026).
-  Details in CLAUDE.md (MY BOARDS). Never fill a board with model output; the grades and ranks are his.
+  Details in CLAUDE.md (ARKLIST > boards). Never fill a board with model output; the grades and ranks are his.
 
 ## ARKLIBRARY
 

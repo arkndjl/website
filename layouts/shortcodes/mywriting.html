@@ -1,0 +1,21 @@
+{{- /* My writing: every article in content/posts, one row each, by sport (read from the post's tags, first match in SPORT order), newest
+       first. Nothing is moved or retyped: a new post shows up here by its tags (give it its sport or league). Filters: Sport, Type (form). */ -}}
+{{- $sport := slice (dict "n" "Basketball" "t" (slice "nba" "cbb" "basketball" "nba draft" "xpm")) (dict "n" "Football" "t" (slice "nfl" "cfb" "football" "nil" "recruiting")) (dict "n" "Hockey" "t" (slice "nhl" "hockey")) (dict "n" "Soccer" "t" (slice "soccer")) (dict "n" "Counter-Strike" "t" (slice "cs2" "esports" "1nt" "laursen_111")) (dict "n" "Tennis" "t" (slice "tennis")) (dict "n" "Baseball" "t" (slice "mlb" "baseball" "milb" "mets" "white sox" "eephus.io" "prospx")) -}}
+{{- partial "wintable-open.html" (dict "title" "writing :: by sport" "icon" "arkboard" "tab" ($.Get "tab") "filter" "Sport,Type" "gfxCols" "Date,Title,Sport,Type" "gfxMax" "25") -}}
+<table class="cfb__table mywrite">
+  <thead><tr><th>Date</th><th>Title</th><th>Sport</th><th>Type</th></tr></thead>
+  <tbody>
+  {{- range where site.RegularPages "Section" "posts" }}
+  {{- $p := . }}{{ $tags := apply (.Params.tags | default slice) "lower" "." }}
+  {{- $sp := "Other" }}{{ if eq .Params.form "process" }}{{ $sp = "Site" }}{{ end }}{{ $done := false }}
+  {{- range $sport }}{{ if and (not $done) (ne $sp "Site") }}{{ $m := . }}{{ range $m.t }}{{ if and (not $done) (in $tags .) }}{{ $sp = $m.n }}{{ $done = true }}{{ end }}{{ end }}{{ end }}{{ end }}
+  <tr>
+    <td class="cfb__num" data-v="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</td>
+    <td data-v="{{ .Title }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+    <td>{{ $sp }}</td>
+    <td>{{ .Params.form | default "essay" }}</td>
+  </tr>
+  {{- end }}
+  </tbody>
+</table>
+{{- partial "wintable-close.html" (dict "rows" (len (where site.RegularPages "Section" "posts")) "about" "Every article I have written, by the sport in its tags. They stay where they were published.") -}}
