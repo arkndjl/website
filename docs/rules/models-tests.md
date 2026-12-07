@@ -45,6 +45,7 @@
 
 - Predictive contexts (projections, FV, next up, mocks, game models) lead with and feed on the sport's most
   predictive metric; descriptive contexts (season boards, standouts, awards, SV) use the most descriptive one.
+- NFL leaderboard posts (rookies, QBs) rank by SV (Noah, Dec 1 2026).
 - Conviction and awards use season-only stats (shrinking toward league average within the season is fine).
 
 ## Eras
@@ -59,7 +60,9 @@
 - Never class- or board-relative: never map a score to FV by its rank within the current board or class.
 - No shared cross-sport scale and no share-of-a-team units (the rejected value scale; never redo it).
 - Headline FV = the mean outcome, whole numbers, steps of 1. Ranges and distributions only in dropdowns.
-- Provisional players start at 20 FV with a provisional tag.
+- Everyone gets an FV (Noah, Dec 6 2026): every player a board, tracker or class lists has one. A player no model
+  grades takes a provisional grade (20 FV, or a provisional model that passed held out, such as the CFB portal
+  entrants' shrunk backup grade) with the provisional tag.
 
 ## Process numbers
 
