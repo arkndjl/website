@@ -15,7 +15,12 @@ Read, nothing typed:
                "commits to" / "transfers to" (Google News, two searches a run)
   back         a return report dated after his entry (college_returns locks)
   staying      college_returns locks (the re-signed tab)
-  grades       static/data/cfb-all.json at his old school, then at his new one; the ledger keeps the grade he entered at
+  grades       static/data/cfb-all.json at his old school, then at his new one; the ledger keeps the grade he entered at.
+               An entrant no board row carries (he left the roster before ESPN or PFN listed him) gets a provisional grade
+               (`prov`, Prov below): the ESPN backup hurdle (data/cfb_backup_fit.json) on his position, high school 247
+               composite and rank (scripts/data/arkstars_hist_cfb.json.gz) and the level he left, shrunk toward 20 by the
+               slope in data/cfb_portal_prov.json (held out on 2016-19 signees who entered the portal: MSE 24.42 -> 23.27,
+               t 2.74; scripts/research/provisional_dec06/). Specialists and unknown positions stay at the 20 floor.
   leans        data/cfb_watch.json `entered` (the landing model run on the ledger's open rows by fetch_cfb.mjs)
 
 The ledger (scripts/data/cfb_portal_ledger.json) is added to, never rebuilt: a player stays in it when his report ages
@@ -28,6 +33,8 @@ import json
 import os
 import re
 import sys
+import gzip
+import math
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -85,6 +92,48 @@ class Teams:
             t = self.by.get(names.team_key(' '.join(w[:n]).replace('’', "'").rstrip(".,'")))
             if t: return t
         return None
+
+
+GROUP = {'QB': 'QB', 'RB': 'RB', 'FB': 'RB', 'WR': 'WR', 'TE': 'TE', 'OL': 'OL', 'OT': 'OL', 'T': 'OL', 'G': 'OL', 'OG': 'OL', 'C': 'OL',
+         'IOL': 'OL', 'DE': 'EDGE', 'EDGE': 'EDGE', 'DT': 'DL', 'NT': 'DL', 'DL': 'DL', 'LB': 'LB', 'OLB': 'LB', 'ILB': 'LB', 'MLB': 'LB',
+         'CB': 'CB', 'DB': 'CB', 'S': 'S', 'FS': 'S', 'SS': 'S'}
+
+
+class Prov:
+    """the provisional grade of an entrant the board never graded: the backup hurdle's value without size (the
+    portal list has none), 20 + slope x (value - 20). m: data/cfb_backup_fit.json; slope: data/cfb_portal_prov.json;
+    pack: the HS ARK stars pack (classes of [name, pos, .., c247, ..], prog = school names by class and team id)"""
+    def __init__(self, m, slope, pack, cy):
+        self.m, self.s, self.by = m, slope, {}
+        if not (m and slope and pack): return
+        C = {n: i for i, n in enumerate(pack['cols'])}
+        tname = {}
+        for y, P in (pack.get('prog') or {}).items():
+            for tid, v in P.items(): tname.setdefault(tid, v[2])
+        for y, L in pack['classes'].items():
+            if not cy - 8 <= int(y) <= cy - 1: continue
+            for r in L:
+                schools = [tname.get(r[C['tid']])] + [tname.get(str(t[0])) for t in r[C['later']] or []]
+                self.by.setdefault(names.key(r[C['name']]), []).append({'c': r[C['c247']], 'rk': r[C['rank']], 'teams': [t for t in schools if t]})
+
+    def rec(self, name, frm):
+        """his high school recruiting row: one that names the school he left (signed there or moved there), else the only one"""
+        h = self.by.get(names.key(name)) or []
+        at = [r for r in h if any(names.same_team(t, frm) for t in r['teams'])]
+        return at[0] if at else h[0] if len(h) == 1 else None
+
+    def grade(self, name, pos, frm, team):
+        if not (self.m and self.s): return None
+        g = GROUP.get((pos or '').upper())
+        if not g or g not in self.m['norms']: return 20
+        r = self.rec(name, frm); comp = r['c'] if r and r['c'] else None; rk = r['rk'] if comp and r['rk'] else None
+        level = 'FCS' if (team or {}).get('div') == 'FCS' else 'P4' if (team or {}).get('conf') in self.m['P4'] or names.same_team(frm, 'Notre Dame') else 'G5'
+        x = [float('pos_' + g == n) for n in self.m['names'][:10]] + [0.0, 0.0, 0.0, (comp - .85) * 10 if comp else 0.0, float(comp is not None),
+             6 - math.log(rk) if rk else 0.0, float(level == 'FCS'), float(level == 'G5')]
+        dot = lambda q: q['b0'] + sum(a * b for a, b in zip(q['coef'], x))
+        p = 1 / (1 + math.exp(-dot(self.m['on'])))
+        v = p * max(20.0, dot(self.m['fv'])) + (1 - p) * 20
+        return max(20, round(20 + self.s * (v - 20)))
 
 
 def commit_of(title, name, teams, frm=None):
@@ -167,7 +216,7 @@ def commits(led, items, teams):
     return n
 
 
-def build(led, brd, teams, locks, watch, past, k, today):
+def build(led, brd, teams, locks, watch, past, k, today, prov=None):
     bix = {pkey(r['name'], r['team']): r for r in brd}
     lean = {pkey(x['name'], x['team']): x.get('dest') or [] for x in (watch.get('entered') or []) + (watch.get('players') or [])}
     lk = {pkey(x['name'], x['team']): x for x in locks}
@@ -179,11 +228,12 @@ def build(led, brd, teams, locks, watch, past, k, today):
         r = bix.get(pkey(p.get('bn') or p['name'], p.get('bt') or p['from'])) or (bix.get(pkey(p['name'], p['to'])) if p.get('to') else None) or {}
         f, t = teams.get(p['from']) or {}, (teams.get(p['to']) if p.get('to') else None) or {}
         fv = r.get('fv') if r.get('fv') is not None else p.get('fv0')
+        pv = None if fv is not None or not prov else prov.grade(p['name'], r.get('pos') or p.get('pos'), p['from'], f)
         players.append({'name': p['name'], 'pos': r.get('pos') or p.get('pos'), 'cls': r.get('cls') or p.get('cls'), 'fv': fv, 'photo': r.get('photo'),
                         'from': p['from'], 'fromLogo': f.get('logo'), 'conf': f.get('conf'), 'st': p['st'], 'to': p.get('to'), 'toLogo': t.get('logo'),
                         'd': p['d'], 'cd': p.get('cd'), 'bd': p.get('bd') if p['st'] == 'back' else None, 'xnil': r.get('xnil') if r.get('xnil') is not None else p.get('xnil0'), 'stars': p.get('stars'),
                         'lean': (lean.get(pkey(p.get('bn') or p['name'], p.get('bt') or p['from'])) or [])[:3] if p['st'] == 'open' else [],
-                        'src': p.get('src'), 'url': p.get('url')})
+                        'src': p.get('src'), 'url': p.get('url'), **({'fv': pv, 'prov': 1} if pv is not None else {})})
     players.sort(key=lambda x: (-(x['fv'] if x['fv'] is not None else -1), -(x['xnil'] or 0), x['name']))
     moves = [{'fv': x['fv'], 'name': x['name'], 'from': x['from'], 'to': x['to'] if x['st'] == 'done' else None, 'open': x['st'] == 'open'} for x in players if x['st'] != 'back']
     stay = [{'fv': x.get('fv'), 'team': x['team']} for x in locks]
@@ -222,6 +272,33 @@ def classes(moves, stay, teams, k):
     return sorted(out, key=lambda t: (-t['in'], -t['n'], -(t['nOut'] + t['nStay']), t['team']))     # before the first commitments: the busiest schools
 
 
+def fill_past(past, brd, teams, prov):
+    """last cycle's moves (data/cfb_portal.json) that came without an FV: the board row at his new school, else at the
+    one he left (the board file only looks at the destination), else the provisional grade. Returns how many were filled"""
+    by = {}
+    for r in brd: by.setdefault(names.team_key(r['team']), []).append(r)
+    n = 0
+    for m in past.get('moves') or []:
+        if m.get('fv') is not None: continue
+        r = None
+        for t in (m.get('to'), m.get('from')):
+            if not t: continue
+            L = by.get(names.team_key(t)) or []
+            r = next((x for x in L if names.key(x['name']) == names.key(m['name'])), None) or next((x for x in L if names.same(x['name'], m['name'])), None)
+            if r: break
+        if r and r.get('fv') is not None:
+            m.update(fv=r['fv'], cls=m.get('cls') or r.get('cls'), photo=m.get('photo') or r.get('photo')); n += 1; continue
+        pv = prov.grade(m['name'], m.get('pos'), m.get('from'), teams.get(m.get('from')) or {}) if prov else None
+        if pv is not None: m.update(fv=pv, prov=1); n += 1
+    return n
+
+
+def prov_of(cy):
+    f = os.path.join(ROOT, 'scripts', 'data', 'arkstars_hist_cfb.json.gz')
+    pack = json.load(gzip.open(f, 'rt')) if os.path.exists(f) else None
+    return Prov(j('data', 'cfb_backup_fit.json'), (j('data', 'cfb_portal_prov.json') or {}).get('slope'), pack, cy)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--no-news', action='store_true'); ap.add_argument('--test', action='store_true'); ap.add_argument('--days', type=int, default=10)
@@ -244,9 +321,13 @@ def main():
         items += CR.roto_items('cfb')
         print(f'{commits(led, items, teams)} commitments read from {len(items)} headlines')
     past = j('data', 'cfb_portal.json', default={}) or {}
+    prov = prov_of(cy)
+    if fill_past(past, brd, teams, prov):
+        past['moves'].sort(key=lambda m: (-(m['fv'] or 0), -(m.get('rating') or 0)))
+        with open(os.path.join(ROOT, 'data', 'cfb_portal.json'), 'w') as f: json.dump(past, f, indent=1, ensure_ascii=False); f.write('\n')
     if past.get('season') == cy: past = {}          # the board's own file has caught up with the cycle
     res = build(led, brd, teams, ret.get('locks') or [], j('data', 'cfb_watch.json', default={}) or {}, past,
-                j('data', 'cfb_war_backtest.json')['constants']['cwarPerAv'], today)
+                j('data', 'cfb_war_backtest.json')['constants']['cwarPerAv'], today, prov)
     with open(LEDGER, 'w') as f: json.dump(led, f, indent=0, ensure_ascii=False, sort_keys=True); f.write('\n')
     with open(OUT, 'w') as f: json.dump(res, f, indent=1, ensure_ascii=False); f.write('\n')
     c = res['counts']
@@ -294,6 +375,21 @@ def _test():
     assert abs(by['Michigan State']['in'] - round(av(44) * .1, 2)) < 1e-9 and by['West Virginia']['net'] == -by['West Virginia']['out']
     assert res['past']['teams'][0]['team'] == 'Missouri' and res['players'][0]['name'] == 'Bo Back'
     assert abs(av(55) - 4.35) < 1e-9 and av(None) == 0 and av(90) == 10.1 and cycle(dt.date(2026, 12, 6)) == 2027 and cycle(dt.date(2027, 6, 1)) == 2027
+    m = j('data', 'cfb_backup_fit.json')
+    pack = {'cols': ['name', 'c247', 'rank', 'tid', 'later'], 'prog': {'2024': {'1': ['P4', 0, 'Michigan'], '2': ['P4', 0, 'Missouri']}},
+            'classes': {'2024': [['Top Kid', .98, 30, '1', []], ['Moved Kid', .90, None, '2', [['1', 2026]]], ['Moved Kid', .86, None, '2', []]]}}
+    pr = Prov(m, .3863, pack, 2027)
+    mich = {'div': 'FBS', 'conf': 'Big Ten'}
+    top, low, kid = pr.grade('Top Kid', 'RB', 'Michigan', mich), pr.grade('Nobody', 'RB', 'Michigan', mich), pr.grade('Moved Kid', 'CB', 'Michigan', mich)
+    assert top > kid >= low >= 20 and pr.grade('Top Kid', 'LS', 'Michigan', mich) == 20 and pr.rec('Moved Kid', 'Michigan')['c'] == .90, (top, kid, low)
+    assert Prov(m, None, pack, 2027).grade('Top Kid', 'RB', 'Michigan', mich) is None
+    led2 = {'cycle': 2027, 'players': {pkey('Top Kid', 'Michigan'): {'name': 'Top Kid', 'from': 'Michigan', 'pos': 'RB', 'd': '2026-12-04', 'st': 'open'}}}
+    r2 = build(led2, brd, T, [], {}, {}, .1, '2026-12-06', pr)['players'][0]
+    assert r2['fv'] == top and r2['prov'] == 1
+    past = {'moves': [{'name': 'Jamar Browder', 'pos': 'WR', 'fv': None, 'from': 'Michigan', 'to': None},
+                      {'name': 'Al Stay', 'pos': 'LB', 'fv': None, 'from': 'Ohio', 'to': 'Missouri'},
+                      {'name': 'Top Kid', 'pos': 'RB', 'fv': None, 'from': 'Michigan', 'to': 'Nowhere'}, {'name': 'X', 'fv': 30, 'from': 'Michigan'}]}
+    assert fill_past(past, brd, T, pr) == 3 and [m['fv'] for m in past['moves']] == [40, 50, top, 30] and past['moves'][2]['prov'] == 1
     print('cfb_portal_track: ok')
 
 

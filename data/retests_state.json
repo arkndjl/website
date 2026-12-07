@@ -1,13 +1,13 @@
 {
-"asof":"2026-12-05",
-"n":184,
+"asof":"2026-12-06",
+"n":185,
 "count":{
 "watching":1,
 "done":2,
 "part shipped":1,
 "failed":1,
 "shipped":5,
-"waiting":174
+"waiting":175
 },
 "next":[
 "understat_return",
@@ -1545,6 +1545,22 @@
 "gate":"Holm across the family",
 "due":"2027-05-25",
 "est":1,
+"state":"waiting"
+},
+{
+"key":"cfb_portal_prov_unshrunk",
+"t":"CFB portal entrants off the board: the backup grade without the shrink, and with an entrant shift",
+"sp":[
+"CFB"
+],
+"ar":"fv",
+"kind":"retest",
+"how":"hand",
+"was":"failed Dec 6 2026: the backup hurdle as is ran hot on 2016-19 signees who entered the portal (MSE 24.42 to 26.42, t -1.63, 1 of 4 classes); B plus an entrant shift 24.98, still worse than the floor. Shipped instead (post hoc): shrunk toward 20 by slope .386, MSE 24.42 to 23.27, t 2.74, 3 of 4",
+"trigger":"the 2020 signee class's outcomes are in (a fifth test class), and the 2021-22 entrants can be told apart as on or off the board (PFN lines)",
+"gate":"player-level paired squared error t >= 2 against the shipped shrink, wins 4 of 5 classes; refit the slope on the off-board subset if it has 300+ rows",
+"due":"2027-05-31",
+"est":0,
 "state":"waiting"
 },
 {
