@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-07T21:11Z",
+ "asof": "2026-12-07T21:46Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -692,15 +692,15 @@
      "rows": 2191
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 9,
+     "flags": 10,
      "rows": 626
     },
     "static/data/nfl-war.json": {
-     "flags": 97,
+     "flags": 96,
      "rows": 1908
     },
     "static/data/pctl-nfl.json": {
-     "flags": 95,
+     "flags": 94,
      "rows": 1835
     },
     "static/data/personnel/nfl.json": {
@@ -708,7 +708,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 48,
+     "flags": 47,
      "rows": 1650
     }
    },
@@ -1360,6 +1360,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "DEN"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Staying on practice squad for Week 13",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Staying on practice squad for Week 13",
+      "kind": "practice"
+     },
+     "pid": "15980",
+     "player": "Jashaun Corbin",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "DAL"
     },
     {
      "d": "2026-11-18",
@@ -2478,24 +2496,6 @@
      "site": "PHI"
     },
     {
-     "d": "2026-11-28",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Parting ways with Pittsburgh",
-     "kind": "exit",
-     "move": {
-      "d": "2026-11-28",
-      "head": "Parting ways with Pittsburgh",
-      "kind": "exit"
-     },
-     "pid": "12934",
-     "player": "Marquez Valdes-Scantling",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "DAL"
-    },
-    {
      "d": "2026-11-24",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2584,24 +2584,6 @@
      "pos": "WR",
      "rotowire": "BAL",
      "site": "ARI"
-    },
-    {
-     "d": "2026-11-10",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Joins Dallas practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-10",
-      "head": "Joins Dallas practice squad",
-      "kind": "practice"
-     },
-     "pid": "16898",
-     "player": "Kendre Miller",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "DAL"
     },
     {
      "d": "2026-11-21",
@@ -3072,21 +3054,21 @@
      "site": "BAL"
     },
     {
-     "d": "2026-11-28",
+     "d": "2026-12-07",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Parting ways with Pittsburgh",
-     "kind": "exit",
+     "flag": "moved",
+     "head": "Elevated for Week 13",
+     "kind": "up",
      "move": {
-      "d": "2026-11-28",
-      "head": "Parting ways with Pittsburgh",
-      "kind": "exit"
+      "d": "2026-12-07",
+      "head": "Elevated for Week 13",
+      "kind": "up"
      },
      "pid": "12934",
      "player": "Marquez Valdes-Scantling",
      "pos": "WR",
-     "rotowire": "FA",
+     "rotowire": "DAL",
      "site": "FA"
     },
     {
@@ -3106,24 +3088,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "HOU"
-    },
-    {
-     "d": "2026-11-10",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
-     "head": "Joins Dallas practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-10",
-      "head": "Joins Dallas practice squad",
-      "kind": "practice"
-     },
-     "pid": "16898",
-     "player": "Kendre Miller",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "DAL"
     },
     {
      "d": "2026-10-28",
@@ -4024,6 +3988,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "DEN"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Staying on practice squad for Week 13",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Staying on practice squad for Week 13",
+      "kind": "practice"
+     },
+     "pid": "15980",
+     "player": "Jashaun Corbin",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "DAL"
     },
     {
      "d": "2026-11-18",
@@ -5106,24 +5088,6 @@
      "site": "PHI"
     },
     {
-     "d": "2026-11-28",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Parting ways with Pittsburgh",
-     "kind": "exit",
-     "move": {
-      "d": "2026-11-28",
-      "head": "Parting ways with Pittsburgh",
-      "kind": "exit"
-     },
-     "pid": "12934",
-     "player": "Marquez Valdes-Scantling",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "DAL"
-    },
-    {
      "d": "2026-11-24",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -5158,24 +5122,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "PHI"
-    },
-    {
-     "d": "2026-11-10",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Joins Dallas practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-10",
-      "head": "Joins Dallas practice squad",
-      "kind": "practice"
-     },
-     "pid": "16898",
-     "player": "Kendre Miller",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "DAL"
     },
     {
      "d": "2026-11-21",
@@ -5284,6 +5230,24 @@
      "pos": "K",
      "rotowire": "FA",
      "site": "TEN"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Staying on practice squad for Week 13",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Staying on practice squad for Week 13",
+      "kind": "practice"
+     },
+     "pid": "15980",
+     "player": "Jashaun Corbin",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "DAL"
     },
     {
      "d": "2026-11-30",
