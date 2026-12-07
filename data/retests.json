@@ -3221,6 +3221,22 @@
    "trigger": "a hand run of the full 2014-22 rebuild with snaps and undrafted signees in one table",
    "gate": "QB paired squared error t >= 2 and 6 of 9 classes held out, other positions by Holm; no 2026-27 outcomes",
    "run_hint": "scripts/research/cfb_starter_dec07/prereg.md"
+  },
+  {
+   "key": "cbb_pxpm_age",
+   "t": "CBB returner FV: pXPM over the age curve (pXPM - 1.5 a year past 20.5)",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "was": "passed the driver bar (OOS deviance +.83 / +.97, 5/5 folds, t 3.3 / 3.5) and cbb_fit's selection kept it (returner OOS pseudo-R2 .176 to .183), then failed forward on the 2017-20 boards: RMSE of E[FV] 3.682 to 3.669 (t -.95), realized FV of each board's top 50 34.80 to 34.73, returners 23 and older residual +.145 to +.147; pXPM x age and a flatter age penalty past 23 failed the driver bar (t .46, -1.46)",
+   "due": "2027-07-15",
+   "trigger": "rerun scripts/research/cbb_pxpm_age_dec07/forward.py once the 2021 boards' careers reach the six-season horizon, or when cbb_fit.py is refit with new training boards (cbb_pre_group_drift)",
+   "gate": "prereg.md in scripts/research/cbb_pxpm_age_dec07: driver bar, then forward RMSE lower, each board's top 50 realized no lower, and returners 23+ residual no further from 0",
+   "run_hint": "CBB_PXPM_AGE=1 python3 scripts/research/cbb_pxpm_age_dec07/forward.py",
+   "pr": null
   }
  ]
 }

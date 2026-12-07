@@ -119,6 +119,10 @@ def extra(c, i, f):
     # age-adjusted production: BPM over the age curve (about +1.5 BPM a year of age among college players)
     f['bpm_age'] = f['bpm'] - 1.5 * (f['age'] - 20.5)
     f['bpm3_age'] = f['bpm3'] - 1.5 * (f['age'] - 20.5)
+    # Dec 7 2026 (scripts/research/cbb_pxpm_age_dec07/prereg.md): pXPM against age, and a flattening of the age penalty past 23
+    f['pxpm_x_age'] = f['pxpm'] * (f['age'] - 20.5) if f.get('pxpm') is not None else None
+    f['pxpm_age'] = f['pxpm'] - 1.5 * (f['age'] - 20.5) if f.get('pxpm') is not None else None
+    f['age_old'] = max(0.0, f['age'] - 23.0)
     p = prev[-1]
     f['ast_x_ht'] = (f['ast'] - 12) * f['ht_g']
     f['ast_size'] = (f['ast'] - 12) * (f['ht'] - 78)

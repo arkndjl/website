@@ -55,7 +55,7 @@ NBA_LAST = 2026
 FOLDS = 5
 MIN_FOLDS = 4   # a kept driver must lower OOS error in at least 4 of the 5 folds
 FLOOR = 20
-OUT = os.path.join(D.ROOT, 'data', 'cbb_fit.json')
+OUT = os.environ.get('CBB_FIT_OUT') or os.path.join(D.ROOT, 'data', 'cbb_fit.json')
 PAST_N = 300     # past-season boards keep their top 300
 
 POWER = {'ACC', 'B10', 'B12', 'SEC', 'BE', 'P12'}
@@ -184,6 +184,8 @@ def features(c, i):
         # shipped drivers OOS +.57 / +.62 (t 3.4 / 3.7, 5/5 folds both splits); in place of bpm3 +.28 / +.36 (t 2.5 / 3.1).
         # Selection keeps it over last-season BPM: nested pseudo-R2 .105 -> .107, FV range RPS .0802 -> .0789
         f['pxpm'] = XP.pxpm_lines(prev)
+        # Dec 7 2026 research flag (scripts/research/cbb_pxpm_age_dec07): pXPM over the age curve, off unless CBB_PXPM_AGE=1
+        if os.environ.get('CBB_PXPM_AGE') == '1' and f['pxpm'] is not None: f['pxpm_age'] = f['pxpm'] - 1.5 * (f['age'] - 20.5)
         # pXPM board form (team context + recruit rating): an xXPM input only (xbpm_fit), the FV drivers keep the box form
         try: _p2 = XP.pxpm2_parts(prev)
         except (OSError, ValueError, KeyError): _p2 = None
@@ -223,7 +225,7 @@ NEW_CANDS = ['lrank', 'rg_lrk', 'unranked2', 'top', 'top5', 'rated', 'grade', 'o
 # hurting in every form (t -3 to -5); two harnesses that disagree are not evidence for it
 RET_CANDS = ['lrank', 'rg_lrk', 'unranked2', 'prpg', 'dprpg', 'age2', 'top', 'top5', 'grade', 'on3', 'r247', 'btrec', 'bpm', 'bpm3', 'obpm', 'dbpm', 'bpm_rel', 'obpm_rel', 'dbpm_rel', 'bpm_x_age', 'trend', 'min_per', 'usg', 'ast', 'to', 'stl', 'blk',
              'orb', 'drb', 'ft', 'tp', 'tpa100', 'ftr', 'rim', 'ortg', 'porpag', 'dporpag', 'power', 'age', 'young',
-             'bpm_x_young', 'ht', 'ht_g', 'guard', 'big', 'yr', 'nprev', 'transfer', 'splus', 'pxpm']
+             'bpm_x_young', 'ht', 'ht_g', 'guard', 'big', 'yr', 'nprev', 'transfer', 'splus', 'pxpm'] + (['pxpm_age'] if os.environ.get('CBB_PXPM_AGE') == '1' else [])
 # the xBPM ridge's inputs: the FV candidates (less Stat+, which failed the xBPM forward test, and pXPM: walk-forward next-season
 # team R2 .7348 -> .7353, player r flat, Nov 26 2026) plus the terms that passed it
 # pxpm2 (Nov 26 2026, scripts/research/xpm_swap_nov26/xxpm.py): with the target moved to rXPM, walk-forward 2012-25 next-season
@@ -1109,9 +1111,9 @@ def main():
             v = XH.get(r['pid'], pv[-1], 'px2') if pv else None
             if v is not None: r['f']['pxpm2'] = v
     if '--xbpm' in sys.argv:   # refit the xXPM block alone, everything else in the fit file as it is
-        fit = json.load(open(OUT))
-        fit['xbpm'] = xb_block(rows)
-        json.dump(fit, open(OUT, 'w'), indent=1)
+        fj = json.load(open(OUT))   # not `fit`: that name is the function main() calls below
+        fj['xbpm'] = xb_block(rows)
+        json.dump(fj, open(OUT, 'w'), indent=1)
         return
     train = [r for r in rows if r['year'] in TRAIN and r['last'] <= 2020]
     held = [r for r in rows if r['year'] in HELD and r['yh'] is not None]
