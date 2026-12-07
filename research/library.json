@@ -87,7 +87,7 @@
      "body": [
       "The mean of a capped outcome can never reach 80. The stretch makes 80 reachable, but rare.",
       "K is the mean that about 3 players a season reach, and T is the level one player reaches about every 5 seasons (exponential tail, held out).",
-      "K and T by board are CFB 67.8 / 74.9, CBB 55.9 / 63.3, hockey 54.8 / 73.9, soccer 64.8 / 71.8, ATP 63.5 / 76.6, WTA 60.2 / 75.0.",
+      "K and T by board are CFB 67.8 / 74.9, CBB 55.9 / 63.3, hockey 56.4 / 73.2, soccer 63.6 / 68.8, ATP 63.6 / 75.0, WTA 60.2 / 75.0.",
       "The order of players doesn't change. The exact mean (fvx) stays in the tooltips, and above K the headline reads higher than the realized means."
      ],
      "where": "Headline FV on every prospect board (data/fv_scale.json)",
@@ -246,8 +246,8 @@
      "term": "Hockey FV model",
      "short": "An OLS on outcome FV for the draft class and for drafted players short of 100 NHL games.",
      "body": [
-      "The draft model keeps log slot (board rank as slot), defense, goalie, draft-year NHLe, class strength.",
-      "Leave-one-class-out error is 87.25, compared to 90.52 for draft slot alone (2008-19 classes, 2,541 picks).",
+      "The draft model keeps log slot (board rank as slot), defense, goalie, draft-year NHLe, bm, class strength.",
+      "Leave-one-class-out error is 86.75, compared to 90.52 for draft slot alone (2008-19 classes, 2,541 picks).",
       "After the draft, stage models add the latest NHLe, pro games, a World Juniors spot, NHL games and WAR so far."
      ],
      "where": "Hockey prospects board, drafted prospects, fv model tab",
@@ -3968,7 +3968,7 @@
   },
   {
    "board": "Hockey prospects (NHL)",
-   "note": "The outcome is the mean of the best three WAR seasons in the first 7 after the draft, and goalies are graded by the same rarity among goalies. pct is the share of a draft class (~212 picks, 2008-19). live is the 2027 board / drafted prospects at that FV or higher. Stretch: the headline is the mean up to 54.8, then a straight line to 80 at 73.9 (an 80 about once every 5 seasons).",
+   "note": "The outcome is the mean of the best three WAR seasons in the first 7 after the draft, and goalies are graded by the same rarity among goalies. pct is the share of a draft class (~212 picks, 2008-19). live is the 2027 board / drafted prospects at that FV or higher. Stretch: the headline is the mean up to 56.4, then a straight line to 80 at 73.2 (an 80 about once every 5 seasons).",
    "cols": [
     "FV",
     "meaning",
@@ -3983,7 +3983,7 @@
      "4.05+ peak WAR a season",
      "one in four classes",
      "top 0.1% of picks",
-     "0 / 0",
+     "0 / 1",
      "-"
     ],
     [
@@ -4008,47 +4008,47 @@
      "top 2 of a class",
      "top 0.9% of picks",
      "1 / 3",
-     "65-69: 66.9 -> 64.6 (n 9, NHL 100%)"
+     "65-69: 68.0 -> 69.6 (n 8, NHL 100%)"
     ],
     [
      "60",
      "2.27+ peak WAR a season",
      "top 5 of a class",
      "top 2.4% of picks",
-     "1 / 6",
-     "60-64: 62.5 -> 58.1 (n 11, NHL 100%)"
+     "1 / 7",
+     "60-64: 63.1 -> 57.2 (n 12, NHL 100%)"
     ],
     [
      "55",
      "1.71+ peak WAR a season",
      "top 10",
      "top 4.7% of picks",
-     "1 / 13",
-     "55-59: 57.3 -> 59.2 (n 16, NHL 100%)"
+     "1 / 9",
+     "55-59: 57.6 -> 59.4 (n 17, NHL 100%)"
     ],
     [
      "50",
      "1.05+ peak WAR a season",
      "top 20 (NHL regular)",
      "top 9.4% of picks",
-     "5 / 24",
-     "50-54: 52.3 -> 51.7 (n 35, NHL 100%)"
+     "5 / 25",
+     "50-54: 52.3 -> 52.8 (n 37, NHL 100%)"
     ],
     [
      "45",
      "0.66+ peak WAR a season",
      "top 30",
      "top 14.2% of picks",
-     "10 / 62",
-     "45-49: 47.4 -> 49.1 (n 68, NHL 98%)"
+     "13 / 63",
+     "45-49: 47.4 -> 48.4 (n 65, NHL 100%)"
     ],
     [
      "40",
      "0.28+ peak WAR a season",
      "top 45 (NHL career)",
      "top 21.3% of picks",
-     "23 / 114",
-     "40-44: 42.2 -> 43.8 (n 119, NHL 98%)"
+     "22 / 115",
+     "40-44: 42.2 -> 43.6 (n 121, NHL 96%)"
     ],
     [
      "30",
@@ -4056,7 +4056,7 @@
      "-",
      "-",
      "89 / 300",
-     "30-34: 32.1 -> 31.3 (n 440, NHL 64%)"
+     "30-34: 32.1 -> 31.1 (n 454, NHL 64%)"
     ],
     [
      "20",
@@ -4064,13 +4064,13 @@
      "-",
      "-",
      "204 / 300",
-     "20-24: 23.0 -> 23.7 (n 804, NHL 24%)"
+     "20-24: 23.0 -> 23.7 (n 802, NHL 25%)"
     ]
    ]
   },
   {
    "board": "Soccer prospects",
-   "note": "The outcome is the best three GAR seasons at ages 22-26, by rarity within a birth year and position group (players who were 22 in 2013-21). pct is the share of the live pool of 31,594 under-22s. Stretch: the headline is the mean up to 64.8, then a straight line to 80 at 71.8 (an 80 about once every 5 seasons).",
+   "note": "The outcome is the best three GAR seasons at ages 22-26, by rarity within a birth year and position group (players who were 22 in 2013-21). pct is the share of the live pool of 31,594 under-22s. Stretch: the headline is the mean up to 63.6, then a straight line to 80 at 68.8 (an 80 about once every 5 seasons).",
    "cols": [
     "FV",
     "meaning",
@@ -4083,7 +4083,7 @@
      "80",
      "peak GAR a season GK 20.0 / D 16.3 / M 16.6 / F 15.7",
      "one in two birth years at the position",
-     "none live",
+     "1 of 31,594 (<0.01%)",
      "-"
     ],
     [
@@ -4104,7 +4104,7 @@
      "65",
      "peak GAR a season GK 12.2 / D 11.8 / M 11.6 / F 10.6",
      "top 8 at the position",
-     "1 of 31,594 (<0.01%)",
+     "2 of 31,594 (<0.01%)",
      "65-69: 67.1 -> 67.8 (n 15, 50+ 100%)"
     ],
     [
@@ -4160,7 +4160,7 @@
   },
   {
    "board": "Tennis prospects (ATP)",
-   "note": "The outcome is the best three seasons at ages 22-28 of year-end points above No. 200, as a share of the top 100's mean, for births 1979-97. pct is the share of the live pool of 887 under-22s. Stretch: the headline is the mean up to 63.5, then a straight line to 80 at 76.6 (an 80 about once every 5 seasons).",
+   "note": "The outcome is the best three seasons at ages 22-28 of year-end points above No. 200, as a share of the top 100's mean, for births 1979-97. pct is the share of the live pool of 887 under-22s. Stretch: the headline is the mean up to 63.6, then a straight line to 80 at 75.0 (an 80 about once every 5 seasons).",
    "cols": [
     "FV",
     "meaning",
@@ -4187,7 +4187,7 @@
      "70",
      "peak like year-end No. 6",
      "one in two birth years",
-     "2 of 887 (0.23%)",
+     "3 of 887 (0.34%)",
      "-"
     ],
     [
@@ -4195,56 +4195,56 @@
      "peak like year-end No. 7",
      "the best of a birth year",
      "4 of 887 (0.45%)",
-     "65+: 69.6 -> 68.1 (n 46, 50+ 98%)"
+     "65+: 69.1 -> 69.6 (n 45, 50+ 100%)"
     ],
     [
      "60",
      "peak like year-end No. 12",
      "top 2 of a birth year",
      "7 of 887 (0.79%)",
-     "60-64: 62.4 -> 62.8 (n 48, 50+ 90%)"
+     "60-64: 62.2 -> 60.8 (n 58, 50+ 91%)"
     ],
     [
      "55",
      "peak like year-end No. 29",
      "top 4",
      "15 of 887 (1.7%)",
-     "55-59: 57.5 -> 54.9 (n 76, 50+ 76%)"
+     "55-59: 57.5 -> 55.8 (n 77, 50+ 78%)"
     ],
     [
      "50",
      "peak like year-end No. 52",
      "top 7",
      "23 of 887 (2.6%)",
-     "50-54: 52.3 -> 52.9 (n 122, 50+ 74%)"
+     "50-54: 52.2 -> 51.3 (n 110, 50+ 67%)"
     ],
     [
      "45",
      "peak like year-end No. 76",
      "top 10",
      "30 of 887 (3.4%)",
-     "45-49: 47.6 -> 47.8 (n 116, 50+ 57%)"
+     "45-49: 47.6 -> 50.9 (n 115, 50+ 65%)"
     ],
     [
      "40",
      "peak like year-end No. 101",
      "top 13 (top-100 regular)",
      "43 of 887 (4.8%)",
-     "40-44: 42.3 -> 43.0 (n 216, 50+ 37%)"
+     "40-44: 42.3 -> 41.8 (n 210, 50+ 34%)"
     ],
     [
      "30",
      "some value: peak between No. 200 and No. 100",
      "-",
      "73 of 887 (8.2%)",
-     "30-34: 32.4 -> 31.8 (n 482, 50+ 14%)"
+     "30-34: 32.2 -> 32.8 (n 475, 50+ 17%)"
     ],
     [
      "20",
      "never above No. 200 at ages 22-28",
      "-",
      "all",
-     "20-24: 20.6 -> 20.6 (n 29793, 50+ 1%)"
+     "20-24: 20.7 -> 20.6 (n 29837, 50+ 0%)"
     ]
    ]
   },
