@@ -25,6 +25,10 @@
 - Class score = plain sum (top-end vs depth reweighting failed held out). A school's top three commits are ordered
   by ARK stars then xFV, so a 5-star+ never drops out.
 - Recruit boards: one team filter entry per team; Δ★ and Δ IND (ARK vs industry) columns.
+- Signed and committed (Noah, Dec 5 2026): recruit tables carry sortable COM and SGN columns, a box each that fills
+  solid teal with a check when it happens and stays an empty outline until then (`recbox.html`). Cards mark signed as a
+  solid teal box with the check knocked out and committed as a lilac outline box with a check, with a small key on the
+  table GFX and classGFX (`stMark` / `stKey` in gfx.js). The meaning is spelled out in hovers; no pen, pencil or bare checks.
 
 ## Tab names and groups
 

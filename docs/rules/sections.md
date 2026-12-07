@@ -21,6 +21,11 @@
 - Use the real 1NT logo (disco ball, lilac band), never a redrawn one. No jerseys, stickers or 1NT brand kit on the
   site unless Noah asks again. 1NT is player-owned.
 - 1NT and LAURSEN_111 stats come from one synced source.
+- 1NT charts cover the last five seasons (S55 on), except the world rank chart, which keeps the full history; the
+  rolling form table shows the current roster only; accolades and MVPs share one tab (Noah, Dec 1 2026).
+- Road to pro is private and never on the public page (Noah, Nov 30 2026).
+- A team is out of the ESEA playoffs at its second series loss (double elimination). Once 1NT is out, the page shows
+  the finish and the next season (`esea/over.html`) until the next season's matches exist.
 - MVPs (Noah, Nov 30): a map MVP a map and a series MVP a series of two or more maps, always counted and labelled apart
   (`scripts/series_mvp.mjs`). The box score card charts only the half and overtime scores FACEIT reports, never invented rounds.
 - LAURSEN_111 daily recap (Nov 30): his own recap counts pugs and ESEA maps together, each day read against his 20 games

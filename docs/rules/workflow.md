@@ -15,21 +15,22 @@
 
 | Day | Boards |
 | --- | --- |
-| Mon | Soccer, CS2, Tennis (CS2/tennis delta cut Mon 10 AM, after Sunday finals) |
+| Mon | Soccer, CS2, Tennis (CS2/tennis delta cut Mon 10 AM, after Sunday finals); CFB from Dec 7 through the bowls |
 | Tue | NFL |
-| Wed | CFB, NFL Draft |
+| Wed | CFB (in season), NFL Draft |
 | Thu | CBB, NBA Draft |
 | Fri | NBA |
 | Sat | NHL, hockey prospects |
 
-After Dec 6, CFB can move to Monday. Weekly deltas baseline = the 10 AM ET posting-day snapshot. The calendar
+CFB posts Monday from Dec 7 2026 through the bowls and goes back to Wednesday from the 2027 opener. In the CS2 and
+tennis pro offseasons Monday is soccer only. Weekly deltas baseline = the 10 AM ET posting-day snapshot. The calendar
 `post` key in `data/seasons/<sport>.json` is the source of truth.
 
 ## Effort
 
 - Match model, thinking effort and orchestration to the task: light for small edits, data refreshes and status
   checks; heavy for modelling, backtests and analysis. Multi-agent workflows only for broad audits or research
-  sweeps, never by default. Fable 5.2 is fine, especially for pixel art.
+  sweeps, never by default. Fable 5.2 is fine, especially for pixel art, and is the model for article writing (Noah, Dec 1).
 - One thread per task. A stalled thread is ported to a new thread with a brief.
 
 ## Rules upkeep

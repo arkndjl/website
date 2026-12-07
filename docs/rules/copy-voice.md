@@ -31,6 +31,13 @@
 - Code comments carry no name, date or PR provenance; history belongs in git. First-party code files keep the
   one-line copyright header.
 
+## Drafts for Noah's posts
+
+- Noah writes his own tweets. When he asks for board tweet drafts, use his format: a title line
+  "<Scope> Top <N> <board> through Week <W> (<M/D/YY>) by my <model name> model", a blank line, hyphen bullets with no
+  space ("-Player up 7 to #9", "-Player slid 7 to #28"), then "Full: arkndjl.net/<short path>". No prose, hashtags or reach notes.
+- DM drafts are all lowercase.
+
 ## ARKLOG
 
 - Copy cleanups (taglines, blurbs, intros, rewrites into Noah's words) are never logged, and no row mentions AI,
