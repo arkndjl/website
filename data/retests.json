@@ -3330,6 +3330,22 @@
    "gate": "fold t >= 2 with 7 of 10 classes, within-position Spearman and the top 32 a class not worse, forward (2014-18 fit, 2019-23 graded) not worse",
    "run_hint": "node scripts/cfb_fv_refit.mjs --wide --stage=cand --cand=zXage,zOld --gates (needs cfb_roster_hist.py 2012 2022, --def, the cfbfastR ros files and cfb_fv_boxlines.py)",
    "pr": 1679
+  },
+  {
+   "key": "cfb_cast_wr_rb",
+   "t": "Supporting cast term for CFB WR and RB (games as a snap proxy)",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "not run: no history",
+   "due": "2027-01-20",
+   "est": 1,
+   "trigger": "after the bowls, when the 2019-25 PFN boards can be pulled again for scripts/cfb_fv_refit.mjs",
+   "gate": "cfb_fv_refit.mjs harness with the cast term at WR and RB (teammate QB / OL talent from the CFBD 247 composite, PFN games x SNAPS_PER_GAME where snaps are missing), one draft class left out: ship at t >= 2 on within-position r with NFL AV and no loss on draft slot",
+   "run_hint": "FV_CAST.spec in scripts/fetch_cfb.mjs fits WR and RB only on rows with 150+ snaps, and PFN lists games only for WR and RB in 2026, so the fit has n 0 and neither position takes a cast term; QB and TE fit as before"
   }
  ]
 }
