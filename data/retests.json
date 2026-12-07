@@ -3204,6 +3204,23 @@
    "trigger": "the 2020 signee class's outcomes are in (a fifth test class), and the 2021-22 entrants can be told apart as on or off the board (PFN lines)",
    "gate": "player-level paired squared error t >= 2 against the shipped shrink, wins 4 of 5 classes; refit the slope on the off-board subset if it has 300+ rows",
    "run_hint": "scripts/research/provisional_dec06/test.py <rows.json.gz from scripts/research/backups_nov18/build.py>"
+  },
+  {
+   "key": "cfb_starter_vs_pedigree",
+   "t": "CFB FV: a starting season against recruiting pedigree for quarterbacks and every other position",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "deferred Dec 7 2026: the board's starters (20 to 30 given 20.6 became 20.8, drafts 2015-23) and the backup hurdle (QB ranks 42-143 became 26.4) are each calibrated, so Bailey's 21 under backups in the 30s matches what each group became; the joint sample needs a full rebuild",
+   "after": "nfl:draft:2027",
+   "lag": 30,
+   "due": "2027-05-24",
+   "trigger": "a hand run of the full 2014-22 rebuild with snaps and undrafted signees in one table",
+   "gate": "QB paired squared error t >= 2 and 6 of 9 classes held out, other positions by Holm; no 2026-27 outcomes",
+   "run_hint": "scripts/research/cfb_starter_dec07/prereg.md"
   }
  ]
 }
