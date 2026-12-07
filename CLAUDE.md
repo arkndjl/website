@@ -731,6 +731,11 @@
   portal tab has always used) over the graded transfers in; Out WAR, Net, Open and Re-signed / Kept WAR sit beside it, so one row
   holds who a school lost, who it kept and who it added. No new metric, so no gate; the forecasts (Xfer%, Lean) are scored by
   `scripts/watch_ledger.py`.
+- Everyone gets an FV (Noah, Dec 6): an entrant no board row carries (he left the roster before ESPN or PFN listed him) gets the
+  backup hurdle (data/cfb_backup_fit.json) on position, HS 247 composite and rank (ARK stars pack) and the level he left, shrunk toward 20
+  by `slope` in data/cfb_portal_prov.json (`Prov` in cfb_portal_track.py; 2016-19 signees who entered: MSE 24.42 to 23.27, t 2.74, post
+  hoc after the unshrunk grade ran hot, retest `cfb_portal_prov_unshrunk`), with the prov tag. Last cycle's moves (data/cfb_portal.json)
+  with no FV take the board row at the new school, else the old one, else the same grade (`fill_past`). Specialists stay at 20.
 - A false commitment or portal headline gets a case in `_test()` of cfb_portal_track.py (or college_returns.py's rules), never a
   hand fix in the data.
 

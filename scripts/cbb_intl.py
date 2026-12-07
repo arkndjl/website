@@ -1031,7 +1031,23 @@ def daily():
     L = load_leagues({SEASON})
     for lg in LEAGUES:   # last season's pace, for the kept lines
         L.setdefault((lg, SEASON - 1), {'pace': fit.get('pace', {}).get(lg, 72.0), 'players': {}})
+    newcomers(fit, L)
     grade_live(fit, L)
+
+
+def newcomers(fit, L):
+    """internationals a board added after the full run: graded by the committed model like the rest (board rank, and
+    this season's league line when Basketball-Reference has one), so no board international goes without an FV"""
+    have = {D.norm(p['name']) for p in fit['live']}
+    names_now = defaultdict(lambda: defaultdict(set))
+    for (lg, yy), d in L.items():
+        for slug, r in d['players'].items(): names_now[D.norm(r['name'])][slug].add(yy)
+    for p in live_population(set()):
+        if D.norm(p['name']) in have or any(same_person(D.norm(p['name']), q) for q in have): continue
+        slug = link_slug(p['name'], SEASON, names_now)
+        fit['live'].append({'name': p['name'], 'school': p['school'], 'pos': p['pos'], 'lr_board': p['lr_board'], 'cons': p['cons'], 'nb': p['nb'],
+                            'ranks': p['ranks'], 'slug': slug, 'info': player_page(slug) if slug else {}, 'prev': []})
+        print('new on the boards:', p['name'], p['school'], 'cons', p['cons'])
 
 
 if __name__ == '__main__':

@@ -64,7 +64,7 @@
   {{- $done := eq .st "done" -}}{{- $back := eq .st "back" -}}
   <tr>
     <td class="cfb__rk">{{ add $i 1 }}</td>
-    <td class="cfb__name">{{ with .photo }}{{ partial "face.html" (dict "u" .) }}{{ end }}{{ .name }}{{ partial "arkstar.html" (dict "sport" "college-football" "name" .name "team" .from) }}</td>
+    <td class="cfb__name">{{ with .photo }}{{ partial "face.html" (dict "u" .) }}{{ end }}{{ .name }}{{ partial "arkstar.html" (dict "sport" "college-football" "name" .name "team" .from) }}{{ if .prov }} {{ partial "prov.html" (dict "why" "off the board when he entered; his position, high school 247 composite and the level he left, on what portal entrants like him became, shrunk toward the 20 floor") }}{{ end }}</td>
     <td class="fv" data-v="{{ .fv | default 0 }}">{{ with .fv }}<span class="fv-chip" data-fv="{{ mul (div (int .) 5) 5 }}">{{ . }}</span>{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     <td>{{ replaceRE "^DL$" "DT" (.pos | default "—") }}</td>
     <td>{{ .cls | default "—" }}</td>
