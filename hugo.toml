@@ -206,6 +206,16 @@ copyright = '© 2025-2026 Noah Dengler. All rights reserved.'
             group = "all sports"
             gname = "ARKLIST"
         [[languages.en.menu.main]]
+          identifier = "arkboard-myboards"
+          parent = "ARKBOARD"
+          name = "MY BOARDS"
+          url = "/arkboard/my-boards/"
+          weight = 32
+          [languages.en.menu.main.params]
+            icon = "img/icons/arklist.svg"
+            group = "all sports"
+            gname = "MY BOARDS"
+        [[languages.en.menu.main]]
           identifier = "arkboard-cfb"
           parent = "ARKBOARD"
           name = "Football Prospects / CFB"

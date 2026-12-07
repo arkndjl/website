@@ -1,0 +1,59 @@
+{{- /* One of Noah's own boards, a file in data/myboards/<id>.json (his evaluations, not the model's):
+       {{< myboard id="nba-draft-2026-v3" tab="2026 v3" >}}
+       File: id, sport, cycle, ver, date (when he made it), title, post (the article it ran in, optional), cols [[key, label]] in the order
+       shown after RK and Player (fv, pos, team, age, cls, ht, wt, bats, tier, anything else every row has), rows [{rk, name, ...}] best first
+       (rk null = listed with no rank, shown "UR"; "note" on a row is its hover). A board still being made sets "live": true and "cmp": "cbb"
+       and the page adds the model's FV and Δ MOD beside his (his rank against the model's rank on that sport's live board; cbb = college
+       basketball for the NBA draft). Earlier boards are never compared: the model's board today is not the model's board then.
+       Nothing is typed into the page but this line; a new board is a new file and a new line in content/arkboard-myboards.md.
+       scripts/myboards_import.py wrote the first three from the articles they ran in. */ -}}
+{{- $b := index site.Data.myboards (replace (.Get "id") "-" "_") | default (index site.Data.myboards (.Get "id")) -}}
+{{- with $b -}}
+{{- $cmp := and .live .cmp -}}
+{{- $cols := .cols -}}
+{{- $names := slice "RK" "Player" -}}{{ range $cols }}{{ $names = $names | append (index . 1) }}{{ end -}}
+{{- if $cmp }}{{ $names = $names | append "Model FV" "Δ MOD" }}{{ end -}}
+{{- $pos := false }}{{ range $cols }}{{ if eq (index . 0) "pos" }}{{ $pos = true }}{{ end }}{{ end -}}
+{{- $tip := dict "FV" "my future value grade, 20-80" "Pos" "position" "Class" "college class" "Ht" "height" "Wt" "weight in pounds" "Age" "age when I made the board" "Bats" "bats" "Tier" "my tier" "Model FV" "the model's FV for him today on the live board" "Δ MOD" "the model's rank minus mine, so a plus means I have him higher" -}}
+{{- partial "wintable-open.html" (dict "title" (printf "%s :: my board" .title) "icon" "arkboard" "tab" ($.Get "tab") "filter" (cond $pos "Pos,Team" "Team") "wait" (cond $cmp true false) "gfxCols" (delimit $names ",") "gfxMax" "50") -}}
+<table class="cfb__table myb" data-myb{{ if $cmp }} data-myb-cmp="{{ .cmp }}" data-myb-from='{{ jsonify (slice ("data/cbb-all.json" | relURL) ("data/cbb-intl.json" | relURL)) }}'{{ end }}>
+  <thead><tr>{{ range $names }}<th{{ with index $tip . }} title="{{ . }}"{{ end }}>{{ . }}</th>{{ end }}</tr></thead>
+  <tbody>
+  {{- range .rows }}
+  {{- $r := . }}
+  <tr>
+    <td class="cfb__rk" data-v="{{ if $r.rk }}{{ $r.rk }}{{ else }}999{{ end }}">{{ if $r.rk }}{{ $r.rk }}{{ else }}UR{{ end }}</td>
+    <td class="cfb__name"{{ with $r.note }} title="{{ . }}"{{ end }} data-myb-name="{{ $r.name }}" data-myb-team="{{ $r.team }}">{{ $r.name }}</td>
+    {{- range $cols }}{{ $k := index . 0 }}{{ $v := index $r $k }}
+    <td{{ if in (slice "fv" "age" "wt" "ht") $k }} class="cfb__num"{{ end }} data-v="{{ $v }}">{{ with $v }}{{ . }}{{ else }}—{{ end }}</td>
+    {{- end }}
+    {{- if $cmp }}<td class="cfb__num" data-v="" data-myb-m>—</td><td class="cfb__num" data-v="" data-myb-d>—</td>{{ end }}
+  </tr>
+  {{- end }}
+  </tbody>
+</table>
+{{- partial "wintable-close.html" (dict "rows" (len .rows) "note" (printf "as of %s" (time .date | time.Format "Jan 2, 2006")) "about" (printf "%s, made %s. These are my own evaluations, apart from the model's FV boards.%s" .title (time .date | time.Format "January 2, 2006") (cond (ne (.post | default "") "") " The article it ran in is linked from the Player column header." ""))) -}}
+{{- if $cmp }}
+{{- partial "namekey.html" $ -}}
+<script>
+(function () {
+  var t = document.currentScript.previousElementSibling; while (t && !(t.querySelector && t.querySelector('table[data-myb-cmp]'))) t = t.previousElementSibling;
+  var tab = t && t.querySelector('table[data-myb-cmp]'); if (!tab) return;
+  var win = tab.closest('.wintable'), src = JSON.parse(tab.dataset.mybFrom || '[]');
+  function rows(d) { return d && d.cols ? d.rows.map(function (a) { var r = {}; d.cols.forEach(function (c, j) { r[c] = a[j]; }); return r; }) : []; }
+  Promise.all(src.map(function (u) { return window.__arkJson(u).catch(function () { return null; }); })).then(function (ds) {
+    var pool = [].concat.apply([], ds.map(rows)).filter(function (r) { return r.fv != null; }).map(function (r) { return { name: r.name, team: r.team, fv: r.fv, plus: r.plus }; }).sort(function (a, b) { return b.fv - a.fv; });
+    pool.forEach(function (r, i) { r.rk = i + 1; });
+    [].forEach.call(tab.tBodies[0].rows, function (tr) {
+      var c = tr.querySelector('[data-myb-name]'), m = window.arkName.find(pool, c.dataset.mybName, c.dataset.mybTeam)[0];
+      if (!m) return;
+      var mine = +tr.cells[0].dataset.v, fv = tr.querySelector('[data-myb-m]'), d = tr.querySelector('[data-myb-d]');
+      fv.textContent = Math.round(m.fv) + (m.plus ? '+' : ''); fv.dataset.v = m.fv + (m.plus ? .5 : 0);
+      if (mine < 999) { var x = m.rk - mine; d.textContent = (x > 0 ? '+' : '') + x; d.dataset.v = x; }
+    });
+    win.removeAttribute('data-tf-wait'); if (window.__arkTfInit) window.__arkTfInit();
+  });
+})();
+</script>
+{{- end }}
+{{- end -}}
