@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-07T18:26Z",
+ "asof": "2026-12-07T21:11Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -310,22 +310,22 @@
      "site": "Texas State"
     },
     {
-     "d": "2026-12-01",
+     "d": "2026-12-07",
      "field": "depth",
      "file": "static/data/depth/cfb.json",
      "flag": "exit",
-     "head": "Set to enter portal",
+     "head": "Enters transfer portal",
      "kind": "exit",
      "move": {
-      "d": "2026-12-01",
-      "head": "Set to enter portal",
+      "d": "2026-12-07",
+      "head": "Enters transfer portal",
       "kind": "exit"
      },
-     "pid": "49245",
-     "player": "Baylor Hayes",
-     "pos": "QB",
-     "rotowire": "Tulsa",
-     "site": "Tulsa"
+     "pid": "40759",
+     "player": "Mojo Dortch",
+     "pos": "WR",
+     "rotowire": "Troy",
+     "site": "Troy"
     },
     {
      "d": "2026-11-04",
@@ -347,25 +347,25 @@
     }
    ],
    "joined": 0,
-   "players": 2711,
+   "players": 2713,
    "rows": 16746
   },
   "nba": {
    "by_file": {
     "static/data/depth/nba.json": {
-     "flags": 0,
+     "flags": 1,
      "rows": 597
     },
     "static/data/nba-proj.json": {
-     "flags": 5,
+     "flags": 6,
      "rows": 516
     },
     "static/data/nba-xpm/2027.json": {
-     "flags": 4,
+     "flags": 5,
      "rows": 490
     },
     "static/data/pctl-nba.json": {
-     "flags": 4,
+     "flags": 5,
      "rows": 491
     },
     "static/data/xaav-nba.json": {
@@ -374,6 +374,24 @@
     }
    },
    "flags": [
+    {
+     "d": "2026-12-07",
+     "field": "depth",
+     "file": "static/data/depth/nba.json",
+     "flag": "released",
+     "head": "Waived by Kings",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Waived by Kings",
+      "kind": "waived"
+     },
+     "pid": "3442",
+     "player": "Mason Plumlee",
+     "pos": "C",
+     "rotowire": "FA",
+     "site": "SAC"
+    },
     {
      "d": "2026-11-06",
      "field": "tm",
@@ -429,6 +447,24 @@
      "site": "FA"
     },
     {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "released",
+     "head": "Waived by Kings",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Waived by Kings",
+      "kind": "waived"
+     },
+     "pid": "3442",
+     "player": "Mason Plumlee",
+     "pos": "C",
+     "rotowire": "FA",
+     "site": "SAC"
+    },
+    {
      "d": "2026-09-21",
      "field": "tm",
      "file": "static/data/nba-proj.json",
@@ -481,6 +517,24 @@
      "pos": "SG",
      "rotowire": "FA",
      "site": "OKC"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/nba-xpm/2027.json",
+     "flag": "released",
+     "head": "Waived by Kings",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Waived by Kings",
+      "kind": "waived"
+     },
+     "pid": "3442",
+     "player": "Mason Plumlee",
+     "pos": "C",
+     "rotowire": "FA",
+     "site": "SAC"
     },
     {
      "d": "2026-10-17",
@@ -573,6 +627,24 @@
      "site": "OKC"
     },
     {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/pctl-nba.json",
+     "flag": "released",
+     "head": "Waived by Kings",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Waived by Kings",
+      "kind": "waived"
+     },
+     "pid": "3442",
+     "player": "Mason Plumlee",
+     "pos": "C",
+     "rotowire": "FA",
+     "site": "SAC"
+    },
+    {
      "d": "2026-11-30",
      "field": "tm",
      "file": "static/data/pctl-nba.json",
@@ -620,7 +692,7 @@
      "rows": 2191
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 8,
+     "flags": 9,
      "rows": 626
     },
     "static/data/nfl-war.json": {
@@ -2496,21 +2568,21 @@
      "site": "BAL"
     },
     {
-     "d": "2026-12-01",
+     "d": "2026-12-07",
      "field": "t",
      "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Cut by Arizona",
-     "kind": "waived",
+     "flag": "moved",
+     "head": "Lands with Baltimore",
+     "kind": "move",
      "move": {
-      "d": "2026-12-01",
-      "head": "Cut by Arizona",
-      "kind": "waived"
+      "d": "2026-12-07",
+      "head": "Lands with Baltimore",
+      "kind": "move"
      },
      "pid": "14636",
      "player": "Devin Duvernay",
      "pos": "WR",
-     "rotowire": "FA",
+     "rotowire": "BAL",
      "site": "ARI"
     },
     {
@@ -2550,11 +2622,11 @@
      "site": "GB"
     },
     {
-     "d": "2026-12-06",
+     "d": "2026-12-07",
      "field": "t",
      "file": "static/data/nfl-war.json",
      "flag": "practice",
-     "head": "Spurns Seattle to stay in Atlanta",
+     "head": "Could get backup nod for Atlanta in Week 14",
      "kind": null,
      "move": {
       "d": "2026-11-30",
@@ -2622,11 +2694,11 @@
      "site": "NO"
     },
     {
-     "d": "2026-12-06",
+     "d": "2026-12-07",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
      "flag": "practice",
-     "head": "Spurns Seattle to stay in Atlanta",
+     "head": "Could get backup nod for Atlanta in Week 14",
      "kind": null,
      "move": {
       "d": "2026-11-30",
@@ -3648,21 +3720,21 @@
      "site": "PHI"
     },
     {
-     "d": "2026-12-01",
+     "d": "2026-12-07",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Cut by Arizona",
-     "kind": "waived",
+     "flag": "moved",
+     "head": "Lands with Baltimore",
+     "kind": "move",
      "move": {
-      "d": "2026-12-01",
-      "head": "Cut by Arizona",
-      "kind": "waived"
+      "d": "2026-12-07",
+      "head": "Lands with Baltimore",
+      "kind": "move"
      },
      "pid": "14636",
      "player": "Devin Duvernay",
      "pos": "WR",
-     "rotowire": "FA",
+     "rotowire": "BAL",
      "site": "ARI"
     },
     {
@@ -5124,11 +5196,11 @@
      "site": "GB"
     },
     {
-     "d": "2026-12-06",
+     "d": "2026-12-07",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
      "flag": "practice",
-     "head": "Spurns Seattle to stay in Atlanta",
+     "head": "Could get backup nod for Atlanta in Week 14",
      "kind": null,
      "move": {
       "d": "2026-11-30",
@@ -5268,6 +5340,24 @@
      "site": "FA"
     },
     {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "moved",
+     "head": "Lands with Baltimore",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Lands with Baltimore",
+      "kind": "move"
+     },
+     "pid": "14636",
+     "player": "Devin Duvernay",
+     "pos": "WR",
+     "rotowire": "BAL",
+     "site": "FA"
+    },
+    {
      "d": "2026-12-03",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -5355,19 +5445,55 @@
      "rows": 32
     },
     "static/data/nhl-war/2027.json": {
-     "flags": 2,
+     "flags": 4,
      "rows": 887
     },
     "static/data/pctl-nhl.json": {
-     "flags": 2,
+     "flags": 4,
      "rows": 887
     },
     "static/data/xaav-nhl.json": {
-     "flags": 16,
+     "flags": 17,
      "rows": 850
     }
    },
    "flags": [
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/nhl-war/2027.json",
+     "flag": "moved",
+     "head": "Claimed off waivers",
+     "kind": "claim",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Claimed off waivers",
+      "kind": "claim"
+     },
+     "pid": "4428",
+     "player": "Andreas Englund",
+     "pos": "D",
+     "rotowire": "CGY",
+     "site": "DET"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/nhl-war/2027.json",
+     "flag": "released",
+     "head": "Waived unconditionally",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Waived unconditionally",
+      "kind": "waived"
+     },
+     "pid": "5839",
+     "player": "Ilya Lyubushkin",
+     "pos": "D",
+     "rotowire": "FA",
+     "site": "WPG"
+    },
     {
      "d": "2026-11-07",
      "field": "tm",
@@ -5493,6 +5619,24 @@
      "pos": "D",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/xaav-nhl.json",
+     "flag": "released",
+     "head": "Waived unconditionally",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Waived unconditionally",
+      "kind": "waived"
+     },
+     "pid": "5839",
+     "player": "Ilya Lyubushkin",
+     "pos": "D",
+     "rotowire": "FA",
+     "site": "WPG"
     },
     {
      "d": "2026-12-01",
@@ -5685,6 +5829,42 @@
      "site": "FA"
     },
     {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/pctl-nhl.json",
+     "flag": "moved",
+     "head": "Claimed off waivers",
+     "kind": "claim",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Claimed off waivers",
+      "kind": "claim"
+     },
+     "pid": "4428",
+     "player": "Andreas Englund",
+     "pos": "D",
+     "rotowire": "CGY",
+     "site": "DET"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/pctl-nhl.json",
+     "flag": "released",
+     "head": "Waived unconditionally",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Waived unconditionally",
+      "kind": "waived"
+     },
+     "pid": "5839",
+     "player": "Ilya Lyubushkin",
+     "pos": "D",
+     "rotowire": "FA",
+     "site": "WPG"
+    },
+    {
      "d": "2026-11-07",
      "field": "tm",
      "file": "static/data/pctl-nhl.json",
@@ -5722,7 +5902,7 @@
     }
    ],
    "joined": 0,
-   "players": 1469,
+   "players": 1470,
    "rows": 3296
   }
  }
