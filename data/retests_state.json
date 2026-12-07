@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-07",
-"n":186,
+"n":188,
 "count":{
 "watching":1,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":1,
 "shipped":5,
 "due":1,
-"waiting":175
+"waiting":177
 },
 "next":[
 "understat_return",
@@ -167,6 +167,7 @@
 "ledger":"tennis_year_end",
 "due":"2026-12-07",
 "est":0,
+"issue":1663,
 "state":"due"
 },
 {
@@ -556,6 +557,22 @@
 "trigger":"a season-by-season player file for each (tennis_ratings history by year, cs2 player ratings by month)",
 "gate":"the OVR gate on next-season (tennis) or next-six-months (CS2) results",
 "due":"2027-01-15",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"dect_actual_choices",
+"t":"DECT verdicts and Ret% against the choices CFB players actually made",
+"sp":[
+"CFB"
+],
+"ar":"drafts",
+"kind":"retest",
+"how":"hand",
+"was":"tracker started Dec 7 2026 (scripts/cfb_declare_track.py); reports so far are the early ones, mostly players who are leaving, so the score waits for the whole class",
+"trigger":"after the NFL's Jan 15 early entry deadline, the early entry list read against the ledger (scripts/data/cfb_declare_ledger.json)",
+"gate":"point in time at each first report; Ret% log loss against the flat rate on all draft-eligible players, DECT right-call rate on non-Even verdicts, t <= -2; the selection check in scripts/dect.py reads the same rows",
+"due":"2027-01-20",
 "est":0,
 "state":"waiting"
 },
@@ -994,6 +1011,22 @@
 "gate":"scripts/research/rwa_ark_nov30/prereg.md Q2a with season 59 whole as the held season, and the forward log not worse at t >= 2",
 "due":"2027-03-01",
 "est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_declare_tracker",
+"t":"CBB version of the declaration and return tracker (declares, withdraws before the NCAA date)",
+"sp":[
+"CBB"
+],
+"ar":"drafts",
+"kind":"retest",
+"how":"hand",
+"was":"cross-sport rule: built for CFB Dec 7 2026, the CBB decision window is Mar 15 to May 28 (return_news.py)",
+"trigger":"copy scripts/cfb_declare_track.py to cbb (cbb-all.json, the NBA draft, withdrawals as returning, the DECT verdict in cbb_tabs.py)",
+"gate":"ships as a tracker with no gate; the score is read after the May withdrawal date like the CFB one",
+"due":"2027-03-15",
+"est":0,
 "state":"waiting"
 },
 {
