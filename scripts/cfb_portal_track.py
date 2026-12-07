@@ -181,7 +181,7 @@ def build(led, brd, teams, locks, watch, past, k, today):
         fv = r.get('fv') if r.get('fv') is not None else p.get('fv0')
         players.append({'name': p['name'], 'pos': r.get('pos') or p.get('pos'), 'cls': r.get('cls') or p.get('cls'), 'fv': fv, 'photo': r.get('photo'),
                         'from': p['from'], 'fromLogo': f.get('logo'), 'conf': f.get('conf'), 'st': p['st'], 'to': p.get('to'), 'toLogo': t.get('logo'),
-                        'd': p['d'], 'cd': p.get('cd'), 'xnil': r.get('xnil') if r.get('xnil') is not None else p.get('xnil0'), 'stars': p.get('stars'),
+                        'd': p['d'], 'cd': p.get('cd'), 'bd': p.get('bd') if p['st'] == 'back' else None, 'xnil': r.get('xnil') if r.get('xnil') is not None else p.get('xnil0'), 'stars': p.get('stars'),
                         'lean': (lean.get(pkey(p.get('bn') or p['name'], p.get('bt') or p['from'])) or [])[:3] if p['st'] == 'open' else [],
                         'src': p.get('src'), 'url': p.get('url')})
     players.sort(key=lambda x: (-(x['fv'] if x['fv'] is not None else -1), -(x['xnil'] or 0), x['name']))
