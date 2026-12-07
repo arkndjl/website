@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-07",
-"n":193,
+"n":194,
 "count":{
 "watching":1,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":1,
 "shipped":5,
 "due":1,
-"waiting":182
+"waiting":183
 },
 "next":[
 "understat_return",
@@ -574,6 +574,22 @@
 "gate":"point in time at each first report; Ret% log loss against the flat rate on all draft-eligible players, DECT right-call rate on non-Even verdicts, t <= -2; the selection check in scripts/dect.py reads the same rows",
 "due":"2027-01-20",
 "est":0,
+"state":"waiting"
+},
+{
+"key":"cfb_cast_wr_rb",
+"t":"Supporting cast term for CFB WR and RB (games as a snap proxy)",
+"sp":[
+"CFB"
+],
+"ar":"fv",
+"kind":"deferred",
+"how":"hand",
+"was":"not run: no history",
+"trigger":"after the bowls, when the 2019-25 PFN boards can be pulled again for scripts/cfb_fv_refit.mjs",
+"gate":"cfb_fv_refit.mjs harness with the cast term at WR and RB (teammate QB / OL talent from the CFBD 247 composite, PFN games x SNAPS_PER_GAME where snaps are missing), one draft class left out: ship at t >= 2 on within-position r with NFL AV and no loss on draft slot",
+"due":"2027-01-20",
+"est":1,
 "state":"waiting"
 },
 {
