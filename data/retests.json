@@ -3265,6 +3265,55 @@
    "gate": "prereg.md in scripts/research/cbb_pxpm_age_dec07: driver bar, then forward RMSE lower, each board's top 50 realized no lower, and returners 23+ residual no further from 0",
    "run_hint": "CBB_PXPM_AGE=1 python3 scripts/research/cbb_pxpm_age_dec07/forward.py",
    "pr": 1674
+  },
+  {
+   "key": "rematch_cfb",
+   "t": "CFB rematches: the loser of the first meeting against the game model the second time",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026: 54 same-season FBS rematches 2017-25, the first loser beat the model by 1.9 points (t .97) and the close by 1.4 (t .74), postseason 3.6 (n 24, t 1.07); a constant held out made it worse (t .38, 5 of 9 seasons), the first-margin slope too (t 2.43)",
+   "after": "cfb:champ:2027",
+   "lag": 14,
+   "trigger": "the 2026 season's conference title games, bowls and CFP are in scripts/data/games_wf/cfb.json.gz; more power needs FBS results and closing lines before 2017",
+   "gate": "scripts/research/rematch_dec07/prereg.md: leave one season out, rematch squared error with the term against without, t <= -2 and better in more than half the seasons",
+   "run_hint": "python3 scripts/research/rematch_dec07/test.py"
+  },
+  {
+   "key": "rematch_cbb",
+   "t": "CBB second and third meetings: the first loser against the game model",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026: 10,979 regular-season rematches, the first loser beat the model by .33 points (t 3.15) and the close by .02 (the market prices it); a constant held out t -1.41, 8 of 11 seasons; conference tournament rematches nothing (t 4.45 worse)",
+   "after": "cbb:champ:2027",
+   "lag": 14,
+   "trigger": "the 2026-27 season is in scripts/data/games_wf/cbb.json.gz (a twelfth held season)",
+   "gate": "scripts/research/rematch_dec07/prereg.md: leave one season out, rematch squared error with the term against without, t <= -2 and better in more than half the seasons",
+   "run_hint": "python3 scripts/research/rematch_dec07/test.py"
+  },
+  {
+   "key": "rematch_nba_series",
+   "t": "NBA playoff games after a loss in the series, the team that lost at home (not preregistered)",
+   "sp": [
+    "NBA",
+    "NHL"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026, found in the rematch test's site split, not its gate: after losing the game before, a team at home in a series beat the model by 2.8 points (n 452, t 3.91) and the close by 1.4 (t 2.0); the preregistered series constant held out t -.77; NHL series away after a loss +.056 wins (t 2.15)",
+   "after": "nba:champ:2027",
+   "lag": 14,
+   "trigger": "register a series-game test (game after a loss, by site and seed) and score it on the 2026-27 playoffs only",
+   "gate": "a new prereg on 2015-26 then the 2027 playoffs held out, margin squared error t <= -2",
+   "run_hint": "python3 scripts/research/rematch_dec07/test.py"
   }
  ]
 }
