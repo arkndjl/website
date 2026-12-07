@@ -68,7 +68,7 @@
 {{- $nseed := 0 }}{{ range $D.groups }}{{ if gt .n $nseed }}{{ $nseed = .n }}{{ end }}{{ end -}}
 {{- $proj := dict }}{{ range $D.groups }}{{ $g := .name }}{{ range .seeds }}{{ if .t }}{{ $proj = merge $proj (dict .t (dict "s" .seed "g" $g)) }}{{ end }}{{ end }}{{ end -}}
 {{- $multi := gt (len $D.groups) 1 -}}
-{{- partial "wintable-open.html" (dict "title" (printf "%s :: seed odds" ($.Get "title" | default "projected bracket")) "icon" $icon "tab" $tab "filter" (cond $multi "Group" "")) -}}
+{{- partial "wintable-open.html" (dict "title" (printf "%s :: seed odds" ($.Get "title" | default "projected bracket")) "icon" $icon "tab" $tab "filter" "Group") -}}{{- /* one group: no Group column, so the bar gives search and header sort only */ -}}
 <table class="cfb__table bk-odds">
   <thead><tr>
     <th>Team</th>{{ if $multi }}<th title="conference">Group</th>{{ end }}
