@@ -804,7 +804,16 @@ def build():
             if r['id'] in nc:
                 r['nc'] = nc[r['id']]
         if tmeta and tmeta.get('proj'):
-            cbb_bracket(tmeta.pop('proj'), nc, names, abbr, logo, confs, tmeta.get('sims'))
+            pj_ = tmeta.pop('proj')
+            pw_ = pj_.pop('pw', None)
+            if pw_:
+                import bracket as BK_
+                BK_.PW = lambda a, b, k, _s: 0.5 * math.erfc(-(pw_['r'][a][0] - pw_['r'][b][0]) / math.sqrt(pw_['sd'] ** 2 + pw_['r'][a][1] ** 2 + pw_['r'][b][1] ** 2) / math.sqrt(2)) if a in pw_['r'] and b in pw_['r'] else None
+            cbb_bracket(pj_, nc, names, abbr, logo, confs, tmeta.get('sims'))
+            try:
+                BK_.PW = None
+            except NameError:
+                pass
     except Exception as e:            # the odds sit out a day rather than stop the build
         print('tournament odds failed:', repr(e), flush=True)
     import rank_odds                  # 80% rank range and P(#1 / top 4 / top 25) from the measured rating sd

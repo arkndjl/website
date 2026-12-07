@@ -1372,6 +1372,29 @@ def simulate(m, fit, remaining, pts, sims=10000, share=1.0, seed=11, rw=None, ta
         nonpo = sorted([t for t in TEAMS if t not in po], key=lambda t: order[t])
         for i, t in enumerate(nonpo):
             lot[t][i + 1] += 1
+    if tally is not None:
+        import bracket as BK
+
+        def _pw(a, b, k, _s):                           # the bracket's percent: this series played out 4,000 times on the sim's own ratings
+            s = ps.get(frozenset((a, b)))
+            if s and s['won']:
+                return 1.0 if s['won'] == a else 0.0
+            hi = s['hi'] if s else a
+            lo = b if hi == a else a
+            n, wn = 4000, 0
+            for _ in range(n):
+                z0 = base[hi] - base[lo] + rng.gauss(0, sd) - rng.gauss(0, sd)
+                w = {hi: s['w'][hi], lo: s['w'][lo]} if s else {hi: 0, lo: 0}
+                for g in range(w[hi] + w[lo], 7):
+                    home_hi = g in (0, 1, 4, 6)
+                    z = z0 + hc if home_hi else -z0 + hc
+                    hw = rng.random() < 1 / (1 + math.exp(-z))
+                    w[(hi if home_hi else lo) if hw else (lo if home_hi else hi)] += 1
+                    if 4 in w.values():
+                        break
+                wn += (w[hi] == 4) == (hi == a)
+            return wn / n
+        BK.PW = _pw
     out = {}
     for t in TEAMS:
         out[t] = {k: round(v / sims, 4) for k, v in cnt[t].items()}
@@ -1609,6 +1632,8 @@ def build():
         nhl_bracket(BK, tal, sims, ps)
     except Exception as e:            # the bracket keeps its last file rather than stop the build
         print('nhl bracket failed:', repr(e), flush=True)
+    import bracket as _BK
+    _BK.PW = None
     power = []
     for t in TEAMS:
         comp, z = team_logit(m, fit, t)

@@ -1845,10 +1845,14 @@ def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, ca
             slot[t] += i + 1
             top[t] += i < 5
     print(f'nfl games: {SIMS} season sims in {time.time() - t0:.1f}s (rating sd {rsd:.2f})')
+    # each game's percent on the bracket is the sim's own game: rating gap + home field (none in the Super Bowl) over the
+    # game's sd with both teams' season rating error
+    BK.PW = lambda x, y, k, _s: 0.5 * math.erfc(-(RL[x] - RL[y] + (0 if k == 'conf' else hfa)) / math.sqrt(sd * sd + 2 * rsd * rsd) / math.sqrt(2))
     try:
         nfl_bracket(BK, tal, SIMS, played)
     except Exception as e:            # the bracket keeps its last file rather than stop the build
         print('nfl bracket failed:', repr(e), flush=True)
+    BK.PW = None
 
     power = []
     for t in teams:
