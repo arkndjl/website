@@ -89,6 +89,7 @@ export function firstFits(f, g) {
   if (a[0] === b[0] && oneOff(a, b, 4)) return 1;   // Jalen / Jaylen; Devin / Kevin are two names
   if (s.length >= 3 && l.startsWith(s)) return 1;
   if (s.length === 1 && l.startsWith(s)) return 1;   // a lone initial (tennis feeds' "Sinner J."): only with the team
+  if (s.length === 2 && l.length > 2 && s[0] === l[0] && !'aeiouy'.includes(s[1])) return 1;   // AJ / Anthony: initials of a first and middle name, only with the team
   if (f0.length === 1 && a.length >= 2 && a.length <= 3 && a === ib) return 1;   // initials of two first names (J. M. = Juan Manuel)
   if (g0.length === 1 && b.length >= 2 && b.length <= 3 && b === ia) return 1;
   return 0;
@@ -236,6 +237,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes(
   ok(strength('Bremer', 'Gleison Bremer') === 1 && strength('Jonny Otto', 'Jonny') === 1 && strength('Rod', 'Rod Smith') === 0 && strength('Bremer', 'Pedro') === 0, 'mononym');
   { const m4 = new Matcher([{ name: 'Gleison Bremer', team: 'Juventus' }, { name: 'Jonny Otto', team: 'Alaves' }, { name: 'Djené', team: 'Getafe' }]);
     ok(m4.find('Bremer', { team: 'Juventus' })[1] === 'variant+team' && m4.find('Jonny', { team: 'Alaves' })[1] === 'variant+team' && m4.find('Bremer', { team: 'Torino' })[0] == null && m4.find('Djené Dakonam', { team: 'Getafe' })[1] === 'variant+team' && m4.find('Bremer')[0] == null, 'mononym matcher'); }
+  ok(strength('AJ Holmes', 'Anthony Holmes Jr.') === 1 && strength('AJ Holmes', 'Brian Holmes') === 0, 'AJ');
   ok(strength('J. M. Cerundolo', 'Juan Manuel Cerundolo') === 1 && strength('J. Sinner', 'Jannik Sinner') === 1 && strength('J. Sinner', 'Matteo Sinner') === 0, 'initial');
   ok(sameTeam('N. Carolina', 'North Carolina') && sameTeam('UConn', 'Connecticut') && !sameTeam('Michigan', 'Michigan State'), 'teams');
   // the short forms here, in scripts/names.py and in the browser (data/team_alias.json, python3 scripts/names.py --teams) are one list
