@@ -1045,8 +1045,11 @@ function build({ pfn, on3, espn, manual, dobStore = {}, recruits = {}, recByName
     else if (e?.years) cls = { years: e.years + 0.5, elig: e.years, label: CLASS_NAMES[Math.min(e.years, 5) - 1] };
     const key = `${p.name}|${t?.name || p.team}`;
     // a store date marked est (month and day from Wikipedia, year from his first college season) sets the estimate only
-    const st = plausible(dobStore[key]?.dob) ? dobStore[key] : null, guess = !dobs[key] && !dobs[p.name] && st?.est ? st.dob : null;
-    const dob = dobs[key] || dobs[p.name] || (st && !st.est ? st.dob : null) || (e?.dob && +e.dob.slice(0, 4) >= SEASON - 35 ? e.dob : null);   // ESPN's date unless impossible (it has listed 1979 for a current player; ex-pros in their 30s are real)
+    // the store may hold him under the name ESPN or On3 print ("A.J. Holmes" for PFN's "Anthony Holmes Jr."): try each
+    const keys = [key, ...[e?.name, o?.name].filter(n => n && n !== p.name).map(n => `${n}|${t?.name || p.team}`)];
+    const sk = keys.find(k => plausible(dobStore[k]?.dob)) || key;
+    const st = plausible(dobStore[sk]?.dob) ? dobStore[sk] : null, guess = !keys.some(k => dobs[k]) && !dobs[p.name] && st?.est ? st.dob : null;
+    const dob = keys.map(k => dobs[k]).find(Boolean) || dobs[p.name] || (st && !st.est ? st.dob : null) || (e?.dob && +e.dob.slice(0, 4) >= SEASON - 35 ? e.dob : null);   // ESPN's date unless impossible (it has listed 1979 for a current player; ex-pros in their 30s are real)
     const age = dob ? ageOn(dob, asof) : null;
     const ageEst = age ?? (guess ? ageOn(guess, asof) : cls ? 17.9 + cls.years : null);       // ~18.9 for a first-year in October
     p.rec = (e ? recruits[e.id] : null) || recByName[norm(p.name) + '|' + p.tid] || null;   // CFBD 247 composite, by ESPN athlete id (else name + school)
