@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-07T15:30:51Z",
+ "asof": "2026-12-07T17:54:33Z",
  "recenter": {
-  "2026-12-07": 0.71
+  "2026-12-07": 0.66
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-07T12:19:32Z",
-  "ageH": 3.2,
+  "ageH": 5.6,
   "stale": false
  },
  "picks": [
@@ -1959,15 +1959,8 @@
    "tmRaw": 149.1,
    "flagged": "2026-12-07T03:06:32Z",
    "betTo": 142.5,
-   "close": 142.5,
-   "now": {
-    "mk": "total",
-    "side": "over",
-    "line": 142.5,
-    "price": -121.0,
-    "ev": 0.089,
-    "units": 0.25
-   }
+   "close": 143.5,
+   "now": null
   }
  ],
  "paperPicks": [],
@@ -1998,28 +1991,12 @@
    "mk": "spread",
    "side": "home",
    "line": 24.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 7.2,
    "x": 5.0,
-   "why": "no edge at -116",
+   "why": "no edge at -112",
    "m": 31.7,
    "tm": 138.5
-  },
-  {
-   "id": "401920986",
-   "sport": "cbb",
-   "kick": "2026-12-08T00:00:00Z",
-   "home": "Lamar",
-   "away": "East Texas A&M",
-   "mk": "spread",
-   "side": "away",
-   "line": 11.5,
-   "price": -121.0,
-   "edge": 1.8,
-   "x": 1.5,
-   "why": "no edge at -121",
-   "m": 9.7,
-   "tm": 150.9
   },
   {
    "id": "401918458",
@@ -2030,10 +2007,10 @@
    "mk": "spread",
    "side": "home",
    "line": 21.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 5.6,
    "x": 5.0,
-   "why": "no edge at -121",
+   "why": "no edge at -116",
    "m": 27.1,
    "tm": 154.6
   },
@@ -2046,12 +2023,28 @@
    "mk": "spread",
    "side": "home",
    "line": 1.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.9,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
    "m": 5.4,
    "tm": 141.3
+  },
+  {
+   "id": "401924994",
+   "sport": "cbb",
+   "kick": "2026-12-08T00:30:00Z",
+   "home": "McNeese",
+   "away": "Incarnate Word",
+   "mk": "total",
+   "side": "over",
+   "line": 143.5,
+   "price": -116.0,
+   "edge": 4.9,
+   "x": 5.5,
+   "why": "edge under 5.5 (game: conference)",
+   "m": 19.4,
+   "tm": 148.4
   },
   {
    "id": "401920871",
@@ -2078,7 +2071,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 3.7,
    "x": 5.0,
    "why": "edge under 5 (line: <4)",
@@ -2086,20 +2079,36 @@
    "tm": 129.5
   },
   {
-   "id": "401920204",
+   "id": "401920986",
    "sport": "cbb",
    "kick": "2026-12-08T00:00:00Z",
-   "home": "VCU",
-   "away": "North Carolina Central",
+   "home": "Lamar",
+   "away": "East Texas A&M",
    "mk": "spread",
-   "side": "home",
-   "line": 29.5,
+   "side": "away",
+   "line": 10.5,
+   "price": -112.0,
+   "edge": 0.8,
+   "x": 1.5,
+   "why": "edge under 1.5 (conf: Slnd)",
+   "m": 9.7,
+   "tm": 150.9
+  },
+  {
+   "id": "401921188",
+   "sport": "cbb",
+   "kick": "2026-12-08T00:00:00Z",
+   "home": "Lafayette",
+   "away": "Pennsylvania",
+   "mk": "total",
+   "side": "under",
+   "line": 151.5,
    "price": -121.0,
-   "edge": 2.9,
-   "x": 5.5,
-   "why": "edge under 5.5 (game: non-conference)",
-   "m": 32.4,
-   "tm": 140.8
+   "edge": 2.4,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: under)",
+   "m": -2.9,
+   "tm": 149.1
   },
   {
    "id": "401920821",
@@ -2126,12 +2135,28 @@
    "mk": "spread",
    "side": "away",
    "line": 26.5,
-   "price": -102.0,
+   "price": -104.0,
    "edge": 1.8,
    "x": 5.0,
    "why": "edge under 5 (role: dog)",
    "m": 24.7,
    "tm": 143.8
+  },
+  {
+   "id": "401920204",
+   "sport": "cbb",
+   "kick": "2026-12-08T00:00:00Z",
+   "home": "VCU",
+   "away": "North Carolina Central",
+   "mk": "spread",
+   "side": "home",
+   "line": 30.5,
+   "price": -107.0,
+   "edge": 1.9,
+   "x": 5.5,
+   "why": "edge under 5.5 (game: non-conference)",
+   "m": 32.4,
+   "tm": 140.8
   },
   {
    "id": "401917562",
@@ -2142,28 +2167,12 @@
    "mk": "spread",
    "side": "home",
    "line": 7.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 1.7,
    "x": 5.0,
    "why": "edge under 5 (line: 4-9)",
    "m": 9.2,
    "tm": 145.6
-  },
-  {
-   "id": "401921188",
-   "sport": "cbb",
-   "kick": "2026-12-08T00:00:00Z",
-   "home": "Lafayette",
-   "away": "Pennsylvania",
-   "mk": "spread",
-   "side": "home",
-   "line": -4.5,
-   "price": -121.0,
-   "edge": 1.6,
-   "x": 5.0,
-   "why": "edge under 5 (line: 4-9)",
-   "m": -2.9,
-   "tm": 149.1
   },
   {
    "id": "401911205",
@@ -2187,7 +2196,7 @@
    "mk": "spread",
    "side": "home",
    "line": 1.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.9,
    "ev": null,
    "units": 0.0,
@@ -2199,7 +2208,7 @@
    "mk": "spread",
    "side": "home",
    "line": 21.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 5.6,
    "ev": null,
    "units": 0.0,
@@ -2211,7 +2220,7 @@
    "mk": "spread",
    "side": "home",
    "line": 7.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -2222,9 +2231,9 @@
   "401920204": {
    "mk": "spread",
    "side": "home",
-   "line": 29.5,
-   "price": -121.0,
-   "edge": 2.9,
+   "line": 30.5,
+   "price": -107.0,
+   "edge": 1.9,
    "ev": null,
    "units": 0.0,
    "home": "VCU",
@@ -2235,7 +2244,7 @@
    "mk": "spread",
    "side": "away",
    "line": 26.5,
-   "price": -102.0,
+   "price": -104.0,
    "edge": 1.8,
    "ev": null,
    "units": 0.0,
@@ -2246,9 +2255,9 @@
   "401920986": {
    "mk": "spread",
    "side": "away",
-   "line": 11.5,
-   "price": -121.0,
-   "edge": 1.8,
+   "line": 10.5,
+   "price": -112.0,
+   "edge": 0.8,
    "ev": null,
    "units": 0.0,
    "home": "Lamar",
@@ -2282,21 +2291,20 @@
   "401924994": {
    "mk": "total",
    "side": "over",
-   "line": 142.5,
-   "price": -121.0,
-   "ev": 0.089,
-   "edge": 5.9,
-   "units": 0.25,
-   "bk": "poly",
+   "line": 143.5,
+   "price": -116.0,
+   "edge": 4.9,
+   "ev": null,
+   "units": 0.0,
    "home": "McNeese",
    "away": "Incarnate Word",
-   "state": "pick"
+   "state": "under"
   },
   "401906810": {
    "mk": "spread",
    "side": "home",
    "line": 24.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 7.2,
    "ev": null,
    "units": 0.0,
@@ -2329,11 +2337,11 @@
    "state": "under"
   },
   "401921188": {
-   "mk": "spread",
-   "side": "home",
-   "line": -4.5,
+   "mk": "total",
+   "side": "under",
+   "line": 151.5,
    "price": -121.0,
-   "edge": 1.6,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "Lafayette",
@@ -2344,7 +2352,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 3.7,
    "ev": null,
    "units": 0.0,
@@ -2405,7 +2413,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36397,
+  "snapshots": 36409,
   "buckets": [
    {
     "when": "24h+",
@@ -2418,12 +2426,12 @@
    },
    {
     "when": "6-24h",
-    "clvN": 7632,
+    "clvN": 7637,
     "clvRet": -0.0132,
-    "clvT": -7.48,
+    "clvT": -7.5,
     "clv": 0.53,
-    "beat": 0.365,
-    "still": 0.404
+    "beat": 0.364,
+    "still": 0.405
    },
    {
     "when": "1-6h",
@@ -19682,7 +19690,7 @@
    "tmRaw": 149.1,
    "flagged": "2026-12-07T03:06:32Z",
    "betTo": 142.5,
-   "close": 142.5
+   "close": 143.5
   }
  ],
  "withdrawnLog": [
@@ -21726,7 +21734,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-07T15:30:51Z",
+ "checked": "2026-12-07T17:54:33Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
