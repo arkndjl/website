@@ -10,6 +10,8 @@ const lib = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library.json'))), G
 const ents = lib.sections.flatMap(s => s.entries).filter(e => !want.length || want.includes(e.term));
 let js = fs.readFileSync(path.join(ROOT, 'assets/js/gfx.js'), 'utf8')
   .replace(/\{\{ with site\.Data\.cfb_war_backtest \}\}.*?\{\{ else \}\}(.*?)\{\{ end \}\}/, '$1')
+  .replace(/\{\{ \$c := dict \}\}.*?\{\{ \$c \| jsonify \| safeJS \}\}/, () => JSON.stringify(Object.fromEntries(fs.readdirSync(path.join(ROOT, 'data/seasons')).filter(f => f.endsWith('.json')).map(f => {
+    const k = (JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seasons', f))).keys) || {}; return [f.slice(0, -5), { phase: k.phase, season: k.season }]; }))))   // SEASON_CAL, as Hugo fills it
   .replace(/\{\{ "([^"]+)" \| relURL \}\}/g, '/$1');
 const css = fs.readFileSync(path.join(ROOT, 'static/style.css'), 'utf8').match(/@font-face \{[\s\S]*?\}/)[0];
 const page = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="win" id="w"></div><script>${js}</script></body></html>`;

@@ -20,6 +20,7 @@
 {{- partial "wintable-close.html" (dict "rows" (len .lottery) "fresh" "hockey_mock" "note" (printf "updated %s" $date) "about" "Lottery teams by projected finish, with each one's chance of landing the first pick across the simulated seasons. The mocks themselves use the projected order without a draw.") -}}
 {{- else -}}
 {{- $picks := index . $mode -}}
+{{- $hasTr := and (eq $mode "pred") $d.trades -}}
 {{- $titles := dict "pred" "predictive mock" "conv" "conviction mock" "blend" "blended mock" -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (index $titles $mode)) "icon" "hockey" "filter" "Pos,Team,League" "tab" ($.Get "tab") "gfxCols" "Pick,Team,Player,FV,Pos,Club" "gfxDate" $date "gfxMax" "32") -}}
 <table class="cfb__table hk">
@@ -27,13 +28,14 @@
     <th>Pick</th><th>Team</th><th>Player</th><th class="cfb__g" title="future value, the mean NHL outcome (steps of 1)">FV</th><th>Pos</th><th>Club</th><th class="hk__x">League</th>
     <th class="hk__x" title="consensus rank (Tankathon's big board)">Cons</th>
     <th title="pick minus consensus rank: value = he went 5+ picks after his consensus rank, reach = 5+ before">vs Cons</th>
+    {{- if $hasTr }}<th title="chance this pick changes hands on a draft day (⇅ = projected trade: the likeliest picks in each round, as many as the round's expected count)">Trade%</th>{{ end }}
   </tr></thead>
   <tbody>
   {{- range $picks }}
   {{- $dlt := sub (int .pick) (int .rk) }}
   <tr>
     <td class="cfb__num">{{ .pick }}</td>
-    <td class="cfb__team"><img class="cfb__logo" src="/img/nhl/{{ lower .team }}.png" alt="" width="20" height="20" loading="lazy"><span>{{ .team }}</span>{{ if ne .team .orig }} <span class="cfb__dim">via {{ .orig }}</span>{{ end }}</td>
+    <td class="cfb__team"><img class="cfb__logo" src="/img/nhl/{{ lower .team }}.png" alt="" width="20" height="20" loading="lazy"><span class="cfbm__tm"><span>{{ .team }}</span>{{ if $hasTr }}{{ with .trade }}{{ if .proj }}{{ $tp := partial "num.html" (slice "%.0f" (mul .p 100)) }}<span class="cfbm__trade is-proj" title="projected trade: {{ $tp }}% this pick changes hands on a draft day" data-t="⇅ {{ $tp }}%" data-g="⇅ trade"></span>{{ end }}{{ end }}{{ end }}</span>{{ if ne .team .orig }} <span class="cfb__dim">via {{ .orig }}</span>{{ end }}</td>
     <td class="cfb__name">{{ partial "hockeyface.html" (dict "ph" (index $ph (anchorize .name))) }}<span class="hk__nm"><b>{{ .name }}</b>{{ if .ageEst }} <span class="cfb__dim">~{{ partial "num.html" (slice "%.1f" (float .age)) }}</span>{{ else }}{{ with .age }} <span class="cfb__dim">{{ partial "num.html" (slice "%.1f" (float .)) }}</span>{{ end }}{{ end }}</span></td>
     <td class="fv" data-v="{{ .fv }}"><span class="fv-chip" data-fv="{{ mul (div (int .fv) 5) 5 }}">{{ .fv }}</span></td>
     <td>{{ .pos }}</td>
@@ -41,6 +43,7 @@
     <td class="hk__x">{{ .league }}</td>
     <td class="cfb__num hk__x">{{ .rk }}</td>
     <td class="cfb__num" data-v="{{ $dlt }}">{{ if ge $dlt 5 }}<span class="cfb__up">+{{ $dlt }} value</span>{{ else if le $dlt -5 }}<span class="cfb__down">{{ $dlt }} reach</span>{{ else }}{{ if gt $dlt 0 }}+{{ end }}{{ $dlt }}{{ end }}</td>
+    {{- if $hasTr }}<td class="cfb__num" data-v="{{ with .trade }}{{ .p }}{{ end }}">{{ with .trade }}{{ partial "num.html" (slice "%.0f" (mul .p 100)) }}%{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>{{ end }}
   </tr>
   {{- end }}
   </tbody>
@@ -49,6 +52,8 @@
       "pred" "Where the picks are likely to go: at every pick the best player left on the consensus board (Tankathon's big board). The order is the projected final standings from 10,000 simulated seasons, worst first, with traded picks going to their owner (pick protections not modelled)."
       "conv" "Our board: at every pick the highest FV left (the mean NHL outcome of past picks with the same profile), consensus rank breaking ties. Same projected order as the predictive mock."
       "blend" "The midpoint: at every pick the player with the best geometric mean of his consensus rank and his FV rank. Same projected order." -}}
-{{- partial "wintable-close.html" (dict "rows" (len $picks) "fresh" "hockey_mock" "note" (printf "%v traded picks · updated %s" $d.traded $date) "about" (index $about $mode)) -}}
+{{- $ab := index $about $mode -}}
+{{- if $hasTr }}{{ with $d.trades }}{{ $ab = printf "%s Trade%%: chance the pick changes hands on a draft day, from the pick, its round and how many picks its holder has in the two rounds (Wikipedia draft pages %d-%d, %.0f%% of picks traded; held out by draft: log loss %.4f against %.4f flat, t %.1f). ⇅ marks the likeliest picks in each round, as many as the round's expected count. No partner is named." $ab (int (index .drafts 0)) (int (index .drafts 1)) (mul .rate 100) .held.ll .held.llFlat .held.tFlat }}{{ end }}{{ end -}}
+{{- partial "wintable-close.html" (dict "rows" (len $picks) "fresh" "hockey_mock" "note" (printf "%v traded picks · updated %s" $d.traded $date) "about" $ab) -}}
 {{- end -}}
 {{- end -}}

@@ -13,7 +13,46 @@
      "It names no trade partner, because the partner model failed held out. The held-out numbers are on the Trades entry."
     ],
     "where": "CBB mocks (Trade% column)",
-    "sports": ["CBB", "NBA"]
+    "sports": [
+     "CBB",
+     "NBA"
+    ]
+   }
+  },
+  {
+   "section": "drafts",
+   "after": "Trade% (NBA)",
+   "entry": {
+    "term": "Trade% (NHL)",
+    "short": "The chance an NHL draft pick in the first two rounds changes hands on draft day.",
+    "body": [
+     "It is the NBA form on the NHL's own draft pages: a logit on ln pick, its square, round 2 and the ln of how many picks the holder has in the two rounds.",
+     "Held out a draft at a time it beat the flat rate, and it only tied a curve on the slot alone, so the picks a team holds add little here.",
+     "The dashed tag goes on the likeliest picks in a round, as many as the round's expected count, and it names no trade partner."
+    ],
+    "where": "Hockey prospects mocks (Trade% column)",
+    "sports": [
+     "Hockey"
+    ]
+   }
+  },
+  {
+   "section": "drafts",
+   "after": "Trade% (NHL)",
+   "entry": {
+    "term": "Sign% (UDFA)",
+    "short": "The chance an undrafted NFL rookie signs with the team shown, which is the likeliest of the 32.",
+    "body": [
+     "It is a conditional logit over the 32 teams on undrafted first deals, with two terms: how many players the team drafted at his position, and whether his college is within 150 miles of the team.",
+     "A team that drafted nobody at his position signs him more often, and so does the team near his campus.",
+     "Team need had placed the list before and failed held out, so it only breaks ties now. A team's UDFA habit, its picks made and the bodies in its room failed as well.",
+     "The list is the best players left by xPick after the last pick."
+    ],
+    "where": "CFB mocks, udfa signings (Sign% column)",
+    "sports": [
+     "CFB",
+     "NFL"
+    ]
    }
   }
  ]

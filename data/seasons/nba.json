@@ -151,6 +151,14 @@
    "test": [
     "python3 -m py_compile scripts/xaav.py"
    ]
+  },
+  {
+   "id": "nba-draft-trades-2027",
+   "on": "2027-07-05",
+   "do": "alert",
+   "t": "NBA mock Trade% takes in the 2027 draft",
+   "lead": 0,
+   "body": "python3 scripts/nba_draft_trades.py with 2027 added to YEARS (data/nba_trade_fit.json, read by cbb_mock.py trade_odds)."
   }
  ],
  "bumps": [

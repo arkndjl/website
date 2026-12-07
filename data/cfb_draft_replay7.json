@@ -1,15 +1,15 @@
 {
- "_readme": "Seven-round draft replay for the mock draft (mockDraft in scripts/cfb_teams.mjs): specialists, FCS, team needs,\nteam tendencies, and draft-day trades in every round.\n\nReplays the 2020-25 drafts pick by pick in the real order (after trades), all seven rounds, from DraftTek's final\nboards (scripts/draft_backtest.py writes scripts/.cache/draft/rows.json) through the board-to-pick curve\n(BOARD_PICK). Each team takes the board player with the best mock utility: -ln xPick + need - dup - run - set-QB\nblock (the live constants), plus the candidate terms. Every term is scored leave-one-draft-out: a weight is chosen\non the other five drafts and scored on the sixth, and the team tendencies themselves come only from drafts before\nthe one replayed.\n\nNeeds are rebuilt the way fetchNflNeeds builds them live, as of the October before each draft: the team's roster\nthat season (nflverse rosters), each player's quality the better of his draft capital on a rookie deal and his\npay against the top of his position (OverTheCap contracts, share of the cap), cut for age and an expiring deal;\na room's need is 1 - the quality of its starters, averaged with its rank among the 32.\n\nMetrics (per draft, averaged):\n  team7 / team3: the share of each team's real picks (by position group) that the replay also gives that team, in\n                 rounds 1-7 / 1-3 (multiset overlap): how well the mock knows who takes what\n  cnt7:          sum over positions (K, P and LS included) and rounds 1-7 of |replayed - real picks|\n  mae100:        mean |replayed - real pick| for players really taken in the top 100 (undrafted = 290)\nWrites data/cfb_draft_replay7.json. Usage: python3 scripts/draft_replay7.py (needs numpy; run draft_backtest.py first).",
+ "_readme": "Seven-round draft replay for the mock draft (mockDraft in scripts/cfb_teams.mjs): specialists, FCS, team needs,\nteam tendencies, and draft-day trades in every round.\n\nReplays the 2020-25 drafts pick by pick in the real order (after trades), all seven rounds, from DraftTek's final\nboards (scripts/draft_backtest.py writes scripts/.cache/draft/rows.json) through the board-to-pick curve\n(BOARD_PICK). Each team takes the board player with the best mock utility: -ln xPick + need - dup - run - set-QB\nblock (the live constants), plus the candidate terms. Every term is scored leave-one-draft-out: a weight is chosen\non the other five drafts and scored on the sixth, and the team tendencies themselves come only from drafts before\nthe one replayed.\n\nNeeds are rebuilt the way fetchNflNeeds builds them live, as of the October before each draft: the team's roster\nthat season (nflverse rosters), each player's quality the better of his draft capital on a rookie deal and his\npay against the top of his position (OverTheCap contracts, share of the cap; needs pandas and pyarrow), cut for age and an expiring deal;\na room's need is 1 - the quality of its starters, averaged with its rank among the 32.\n\nMetrics (per draft, averaged):\n  team7 / team3: the share of each team's real picks (by position group) that the replay also gives that team, in\n                 rounds 1-7 / 1-3 (multiset overlap): how well the mock knows who takes what\n  cnt7:          sum over positions (K, P and LS included) and rounds 1-7 of |replayed - real picks|\n  mae100:        mean |replayed - real pick| for players really taken in the top 100 (undrafted = 290)\nWrites data/cfb_draft_replay7.json. Usage: python3 scripts/draft_replay7.py (needs numpy; run draft_backtest.py first).",
  "mock before (no K/P, run caps rounds 1-3, QB need only)": {
-  "team7": 0.6682,
-  "team3": 0.4223,
-  "exact": 0.0367,
-  "cnt7": 111.0,
-  "mae100": 26.1052,
-  "a_size": 0.3024,
-  "a_speed": 0.1645,
-  "a_small": 0.0345,
-  "a_young": 0.0408,
+  "team7": 0.665,
+  "team3": 0.4339,
+  "exact": 0.038,
+  "cnt7": 111.6667,
+  "mae100": 26.1452,
+  "a_size": 0.2762,
+  "a_speed": 0.1606,
+  "a_small": 0.0355,
+  "a_young": 0.0399,
   "perDraft": {
    "2020": {
     "team7": 0.6353,
@@ -33,38 +33,38 @@
     "mae100": 24.9091
    },
    "2023": {
-    "team7": 0.6795,
+    "team7": 0.668,
     "team3": 0.402,
     "exact": 0.0395,
-    "cnt7": 126,
-    "mae100": 23.93
+    "cnt7": 122,
+    "mae100": 23.92
    },
    "2024": {
-    "team7": 0.6732,
-    "team3": 0.47,
-    "exact": 0.0277,
-    "cnt7": 106,
-    "mae100": 20.71
+    "team7": 0.6537,
+    "team3": 0.51,
+    "exact": 0.0356,
+    "cnt7": 118,
+    "mae100": 20.89
    },
    "2025": {
-    "team7": 0.6809,
-    "team3": 0.3235,
+    "team7": 0.6926,
+    "team3": 0.3529,
     "exact": 0.036,
-    "cnt7": 96,
-    "mae100": 25.46
+    "cnt7": 92,
+    "mae100": 25.53
    }
   }
  },
  "+ kickers and punters at historical slots": {
-  "team7": 0.6643,
-  "team3": 0.4223,
-  "exact": 0.0334,
-  "cnt7": 113.6667,
-  "mae100": 26.081,
-  "a_size": 0.2565,
-  "a_speed": 0.143,
-  "a_small": 0.038,
-  "a_young": 0.0441,
+  "team7": 0.6669,
+  "team3": 0.4339,
+  "exact": 0.0327,
+  "cnt7": 113.3333,
+  "mae100": 26.1193,
+  "a_size": 0.2401,
+  "a_speed": 0.1433,
+  "a_small": 0.0351,
+  "a_young": 0.0427,
   "perDraft": {
    "2020": {
     "team7": 0.6275,
@@ -88,32 +88,32 @@
     "mae100": 25.0
    },
    "2023": {
-    "team7": 0.6718,
+    "team7": 0.6911,
     "team3": 0.402,
-    "exact": 0.0474,
-    "cnt7": 132,
-    "mae100": 22.59
+    "exact": 0.0435,
+    "cnt7": 128,
+    "mae100": 22.49
    },
    "2024": {
-    "team7": 0.6809,
-    "team3": 0.47,
-    "exact": 0.0277,
-    "cnt7": 118,
-    "mae100": 20.97
+    "team7": 0.677,
+    "team3": 0.51,
+    "exact": 0.0316,
+    "cnt7": 120,
+    "mae100": 21.05
    },
    "2025": {
     "team7": 0.677,
-    "team3": 0.3235,
-    "exact": 0.028,
+    "team3": 0.3529,
+    "exact": 0.024,
     "cnt7": 92,
-    "mae100": 25.63
+    "mae100": 25.88
    }
   },
   "wins": {
-   "team7": 1,
+   "team7": 2,
    "team3": 0,
    "exact": 1,
-   "cnt7": 2,
+   "cnt7": 1,
    "mae100": 1
   }
  },
@@ -192,15 +192,15 @@
   ]
  },
  "+ run caps from each round's own counts (rounds 4-7 too)": {
-  "team7": 0.6694,
-  "team3": 0.4223,
-  "exact": 0.0314,
-  "cnt7": 111.0,
-  "mae100": 26.0062,
-  "a_size": 0.2779,
-  "a_speed": 0.1541,
-  "a_small": 0.0388,
-  "a_young": 0.0426,
+  "team7": 0.6726,
+  "team3": 0.4339,
+  "exact": 0.034,
+  "cnt7": 110.6667,
+  "mae100": 26.0129,
+  "a_size": 0.2424,
+  "a_speed": 0.1457,
+  "a_small": 0.0344,
+  "a_young": 0.0423,
   "perDraft": {
    "2020": {
     "team7": 0.6392,
@@ -224,45 +224,45 @@
     "mae100": 24.9697
    },
    "2023": {
-    "team7": 0.6834,
+    "team7": 0.695,
     "team3": 0.402,
     "exact": 0.0435,
-    "cnt7": 130,
-    "mae100": 22.53
+    "cnt7": 128,
+    "mae100": 22.44
    },
    "2024": {
-    "team7": 0.677,
-    "team3": 0.47,
-    "exact": 0.0316,
-    "cnt7": 114,
-    "mae100": 20.99
+    "team7": 0.6809,
+    "team3": 0.51,
+    "exact": 0.0395,
+    "cnt7": 118,
+    "mae100": 21.14
    },
    "2025": {
-    "team7": 0.6576,
-    "team3": 0.3235,
-    "exact": 0.024,
-    "cnt7": 98,
-    "mae100": 25.66
+    "team7": 0.6615,
+    "team3": 0.3529,
+    "exact": 0.032,
+    "cnt7": 94,
+    "mae100": 25.64
    }
   },
   "wins": {
-   "team7": 4,
+   "team7": 5,
    "team3": 0,
-   "exact": 2,
-   "cnt7": 5,
-   "mae100": 3
+   "exact": 3,
+   "cnt7": 4,
+   "mae100": 4
   }
  },
  "  run weight 0.25 (live .15)": {
-  "team7": 0.6591,
-  "team3": 0.4255,
-  "exact": 0.0328,
+  "team7": 0.6578,
+  "team3": 0.4321,
+  "exact": 0.0294,
   "cnt7": 108.3333,
-  "mae100": 25.9629,
-  "a_size": 0.245,
-  "a_speed": 0.1535,
-  "a_small": 0.037,
-  "a_young": 0.0501,
+  "mae100": 25.9895,
+  "a_size": 0.2498,
+  "a_speed": 0.1553,
+  "a_small": 0.0385,
+  "a_young": 0.0481,
   "perDraft": {
    "2020": {
     "team7": 0.6314,
@@ -293,38 +293,38 @@
     "mae100": 22.18
    },
    "2024": {
-    "team7": 0.6654,
-    "team3": 0.47,
-    "exact": 0.0277,
+    "team7": 0.6615,
+    "team3": 0.49,
+    "exact": 0.0356,
     "cnt7": 112,
-    "mae100": 20.93
+    "mae100": 21.08
    },
    "2025": {
-    "team7": 0.6576,
-    "team3": 0.3137,
-    "exact": 0.048,
+    "team7": 0.6537,
+    "team3": 0.3333,
+    "exact": 0.02,
     "cnt7": 94,
-    "mae100": 25.55
+    "mae100": 25.56
    }
   },
   "wins": {
    "team7": 1,
    "team3": 2,
-   "exact": 2,
-   "cnt7": 5,
+   "exact": 1,
+   "cnt7": 4,
    "mae100": 4
   }
  },
  "  run weight 0.4 (live .15)": {
-  "team7": 0.6533,
-  "team3": 0.4157,
-  "exact": 0.0348,
-  "cnt7": 104.6667,
-  "mae100": 25.8607,
-  "a_size": 0.2411,
-  "a_speed": 0.1494,
-  "a_small": 0.0358,
-  "a_young": 0.0432,
+  "team7": 0.6572,
+  "team3": 0.4223,
+  "exact": 0.0355,
+  "cnt7": 106.6667,
+  "mae100": 25.949,
+  "a_size": 0.2348,
+  "a_speed": 0.1453,
+  "a_small": 0.035,
+  "a_young": 0.0448,
   "perDraft": {
    "2020": {
     "team7": 0.6314,
@@ -348,45 +348,45 @@
     "mae100": 24.6566
    },
    "2023": {
-    "team7": 0.6602,
+    "team7": 0.668,
     "team3": 0.3725,
     "exact": 0.0356,
     "cnt7": 114,
     "mae100": 22.24
    },
    "2024": {
-    "team7": 0.6459,
-    "team3": 0.46,
-    "exact": 0.0395,
-    "cnt7": 110,
-    "mae100": 20.85
+    "team7": 0.6732,
+    "team3": 0.48,
+    "exact": 0.0356,
+    "cnt7": 118,
+    "mae100": 21.08
    },
    "2025": {
-    "team7": 0.6576,
-    "team3": 0.3137,
-    "exact": 0.032,
-    "cnt7": 94,
-    "mae100": 25.28
+    "team7": 0.6459,
+    "team3": 0.3333,
+    "exact": 0.04,
+    "cnt7": 98,
+    "mae100": 25.58
    }
   },
   "wins": {
    "team7": 0,
    "team3": 1,
-   "exact": 4,
-   "cnt7": 5,
+   "exact": 3,
+   "cnt7": 3,
    "mae100": 5
   }
  },
- "needs 2020-22: QB only": {
-  "team7": 0.6662,
-  "team3": 0.4462,
-  "exact": 0.0297,
-  "cnt7": 108.0,
-  "mae100": 28.9525,
-  "a_size": 0.2841,
-  "a_speed": 0.1728,
-  "a_small": 0.0418,
-  "a_young": 0.0499,
+ "needs 2020-25: QB only": {
+  "team7": 0.6726,
+  "team3": 0.4339,
+  "exact": 0.034,
+  "cnt7": 110.6667,
+  "mae100": 26.0129,
+  "a_size": 0.2424,
+  "a_speed": 0.1457,
+  "a_small": 0.0344,
+  "a_young": 0.0423,
   "perDraft": {
    "2020": {
     "team7": 0.6392,
@@ -408,19 +408,40 @@
     "exact": 0.0285,
     "cnt7": 106,
     "mae100": 24.9697
+   },
+   "2023": {
+    "team7": 0.695,
+    "team3": 0.402,
+    "exact": 0.0435,
+    "cnt7": 128,
+    "mae100": 22.44
+   },
+   "2024": {
+    "team7": 0.6809,
+    "team3": 0.51,
+    "exact": 0.0395,
+    "cnt7": 118,
+    "mae100": 21.14
+   },
+   "2025": {
+    "team7": 0.6615,
+    "team3": 0.3529,
+    "exact": 0.032,
+    "cnt7": 94,
+    "mae100": 25.64
    }
   }
  },
- "needs 2020-22: every room, live model (mean of starters)": {
-  "team7": 0.6364,
-  "team3": 0.4494,
-  "exact": 0.0256,
-  "cnt7": 106.6667,
-  "mae100": 29.319,
-  "a_size": 0.2574,
-  "a_speed": 0.1881,
-  "a_small": 0.0441,
-  "a_young": 0.0538,
+ "needs 2020-25: every room, live model (mean of starters)": {
+  "team7": 0.6545,
+  "team3": 0.4403,
+  "exact": 0.032,
+  "cnt7": 107.3333,
+  "mae100": 26.338,
+  "a_size": 0.2329,
+  "a_speed": 0.1487,
+  "a_small": 0.0369,
+  "a_young": 0.0424,
   "perDraft": {
    "2020": {
     "team7": 0.5961,
@@ -430,38 +451,59 @@
     "mae100": 29.27
    },
    "2021": {
-    "team7": 0.6718,
+    "team7": 0.6795,
     "team3": 0.4762,
     "exact": 0.0357,
-    "cnt7": 92,
-    "mae100": 33.697
+    "cnt7": 94,
+    "mae100": 33.7374
    },
    "2022": {
-    "team7": 0.6412,
+    "team7": 0.6603,
     "team3": 0.4476,
-    "exact": 0.0285,
-    "cnt7": 102,
-    "mae100": 24.9899
+    "exact": 0.0325,
+    "cnt7": 98,
+    "mae100": 25.0505
+   },
+   "2023": {
+    "team7": 0.6641,
+    "team3": 0.4608,
+    "exact": 0.0474,
+    "cnt7": 124,
+    "mae100": 22.82
+   },
+   "2024": {
+    "team7": 0.6498,
+    "team3": 0.48,
+    "exact": 0.0435,
+    "cnt7": 108,
+    "mae100": 21.66
+   },
+   "2025": {
+    "team7": 0.677,
+    "team3": 0.3529,
+    "exact": 0.02,
+    "cnt7": 94,
+    "mae100": 25.49
    }
   },
   "wins": {
-   "team7": 0,
-   "team3": 2,
-   "exact": 0,
-   "cnt7": 1,
-   "mae100": 0
+   "team7": 2,
+   "team3": 3,
+   "exact": 3,
+   "cnt7": 3,
+   "mae100": 1
   }
  },
- "needs 2020-22: weakest starter weighs more (power mean 2)": {
-  "team7": 0.6299,
-  "team3": 0.4401,
-  "exact": 0.0285,
-  "cnt7": 106.0,
-  "mae100": 29.1477,
-  "a_size": 0.2848,
-  "a_speed": 0.1385,
-  "a_small": 0.053,
-  "a_young": 0.0644,
+ "needs 2020-25: weakest starter weighs more (power mean 2)": {
+  "team7": 0.6455,
+  "team3": 0.4375,
+  "exact": 0.0373,
+  "cnt7": 105.0,
+  "mae100": 26.2073,
+  "a_size": 0.2229,
+  "a_speed": 0.1391,
+  "a_small": 0.0372,
+  "a_young": 0.0454,
   "perDraft": {
    "2020": {
     "team7": 0.5843,
@@ -478,31 +520,52 @@
     "mae100": 33.6465
    },
    "2022": {
-    "team7": 0.6336,
-    "team3": 0.4762,
+    "team7": 0.645,
+    "team3": 0.4476,
     "exact": 0.0325,
-    "cnt7": 112,
-    "mae100": 24.6566
+    "cnt7": 108,
+    "mae100": 24.7071
+   },
+   "2023": {
+    "team7": 0.6486,
+    "team3": 0.4608,
+    "exact": 0.0474,
+    "cnt7": 116,
+    "mae100": 22.61
+   },
+   "2024": {
+    "team7": 0.6576,
+    "team3": 0.51,
+    "exact": 0.0632,
+    "cnt7": 110,
+    "mae100": 21.61
+   },
+   "2025": {
+    "team7": 0.6654,
+    "team3": 0.3627,
+    "exact": 0.028,
+    "cnt7": 90,
+    "mae100": 25.53
    }
   },
   "wins": {
-   "team7": 0,
-   "team3": 1,
-   "exact": 2,
-   "cnt7": 1,
-   "mae100": 3
+   "team7": 1,
+   "team3": 2,
+   "exact": 3,
+   "cnt7": 4,
+   "mae100": 5
   }
  },
- "needs 2020-22: power mean 2, a pick fills the weakest slot": {
-  "team7": 0.6132,
-  "team3": 0.4496,
-  "exact": 0.0272,
-  "cnt7": 114.0,
-  "mae100": 28.9465,
-  "a_size": 0.3547,
-  "a_speed": 0.147,
-  "a_small": 0.046,
-  "a_young": 0.0588,
+ "needs 2020-25: power mean 2, a pick fills the weakest slot": {
+  "team7": 0.632,
+  "team3": 0.4291,
+  "exact": 0.0334,
+  "cnt7": 108.3333,
+  "mae100": 26.2168,
+  "a_size": 0.2712,
+  "a_speed": 0.1462,
+  "a_small": 0.0425,
+  "a_young": 0.0405,
   "perDraft": {
    "2020": {
     "team7": 0.5882,
@@ -512,38 +575,59 @@
     "mae100": 28.89
    },
    "2021": {
-    "team7": 0.6293,
+    "team7": 0.6255,
     "team3": 0.4667,
     "exact": 0.0278,
-    "cnt7": 96,
+    "cnt7": 98,
     "mae100": 33.2929
    },
    "2022": {
     "team7": 0.6221,
-    "team3": 0.4952,
+    "team3": 0.4571,
     "exact": 0.0285,
-    "cnt7": 116,
-    "mae100": 24.6566
+    "cnt7": 110,
+    "mae100": 24.8081
+   },
+   "2023": {
+    "team7": 0.6525,
+    "team3": 0.4412,
+    "exact": 0.0356,
+    "cnt7": 124,
+    "mae100": 22.64
+   },
+   "2024": {
+    "team7": 0.6498,
+    "team3": 0.46,
+    "exact": 0.0514,
+    "cnt7": 100,
+    "mae100": 21.72
+   },
+   "2025": {
+    "team7": 0.6537,
+    "team3": 0.3627,
+    "exact": 0.032,
+    "cnt7": 88,
+    "mae100": 25.95
    }
   },
   "wins": {
    "team7": 0,
-   "team3": 1,
-   "exact": 1,
-   "cnt7": 0,
-   "mae100": 3
+   "team3": 2,
+   "exact": 3,
+   "cnt7": 2,
+   "mae100": 4
   }
  },
- "needs 2020-22: weakest starter weighs more (power mean 4)": {
-  "team7": 0.6325,
-  "team3": 0.3925,
-  "exact": 0.0295,
-  "cnt7": 110.6667,
-  "mae100": 29.2149,
-  "a_size": 0.2472,
-  "a_speed": 0.1602,
-  "a_small": 0.0529,
-  "a_young": 0.0554,
+ "needs 2020-25: weakest starter weighs more (power mean 4)": {
+  "team7": 0.6449,
+  "team3": 0.4316,
+  "exact": 0.0339,
+  "cnt7": 108.3333,
+  "mae100": 26.2027,
+  "a_size": 0.2517,
+  "a_speed": 0.1436,
+  "a_small": 0.0414,
+  "a_young": 0.0446,
   "perDraft": {
    "2020": {
     "team7": 0.5882,
@@ -556,35 +640,56 @@
     "team7": 0.6718,
     "team3": 0.4381,
     "exact": 0.0516,
-    "cnt7": 94,
-    "mae100": 33.8384
+    "cnt7": 92,
+    "mae100": 33.9192
    },
    "2022": {
-    "team7": 0.6374,
+    "team7": 0.6336,
     "team3": 0.3905,
-    "exact": 0.0285,
-    "cnt7": 114,
-    "mae100": 24.6465
+    "exact": 0.0366,
+    "cnt7": 108,
+    "mae100": 24.7273
+   },
+   "2023": {
+    "team7": 0.6525,
+    "team3": 0.4608,
+    "exact": 0.0277,
+    "cnt7": 124,
+    "mae100": 22.68
+   },
+   "2024": {
+    "team7": 0.6693,
+    "team3": 0.51,
+    "exact": 0.0514,
+    "cnt7": 108,
+    "mae100": 21.23
+   },
+   "2025": {
+    "team7": 0.6537,
+    "team3": 0.4412,
+    "exact": 0.028,
+    "cnt7": 94,
+    "mae100": 25.5
    }
   },
   "wins": {
-   "team7": 0,
-   "team3": 0,
-   "exact": 1,
-   "cnt7": 1,
-   "mae100": 2
+   "team7": 1,
+   "team3": 2,
+   "exact": 4,
+   "cnt7": 2,
+   "mae100": 4
   }
  },
- "needs 2020-22: power mean 4, a pick fills the weakest slot": {
-  "team7": 0.6081,
-  "team3": 0.421,
-  "exact": 0.035,
-  "cnt7": 106.6667,
-  "mae100": 29.1506,
-  "a_size": 0.2386,
-  "a_speed": 0.1307,
-  "a_small": 0.0495,
-  "a_young": 0.0621,
+ "needs 2020-25: power mean 4, a pick fills the weakest slot": {
+  "team7": 0.6314,
+  "team3": 0.4425,
+  "exact": 0.0373,
+  "cnt7": 109.6667,
+  "mae100": 26.1368,
+  "a_size": 0.2435,
+  "a_speed": 0.1435,
+  "a_small": 0.0369,
+  "a_young": 0.0481,
   "perDraft": {
    "2020": {
     "team7": 0.5843,
@@ -594,38 +699,59 @@
     "mae100": 29.26
    },
    "2021": {
-    "team7": 0.6293,
+    "team7": 0.6525,
     "team3": 0.4476,
-    "exact": 0.0595,
-    "cnt7": 92,
-    "mae100": 33.4646
+    "exact": 0.0556,
+    "cnt7": 94,
+    "mae100": 33.4949
    },
    "2022": {
-    "team7": 0.6107,
+    "team7": 0.5992,
     "team3": 0.419,
-    "exact": 0.0285,
-    "cnt7": 108,
-    "mae100": 24.7273
+    "exact": 0.0366,
+    "cnt7": 112,
+    "mae100": 24.6061
+   },
+   "2023": {
+    "team7": 0.6332,
+    "team3": 0.451,
+    "exact": 0.0474,
+    "cnt7": 120,
+    "mae100": 22.61
+   },
+   "2024": {
+    "team7": 0.6693,
+    "team3": 0.51,
+    "exact": 0.0435,
+    "cnt7": 114,
+    "mae100": 21.09
+   },
+   "2025": {
+    "team7": 0.6498,
+    "team3": 0.4314,
+    "exact": 0.024,
+    "cnt7": 98,
+    "mae100": 25.76
    }
   },
   "wins": {
-   "team7": 0,
-   "team3": 0,
-   "exact": 2,
-   "cnt7": 1,
-   "mae100": 3
+   "team7": 1,
+   "team3": 2,
+   "exact": 4,
+   "cnt7": 2,
+   "mae100": 5
   }
  },
- "needs 2020-22: weakest starter weighs more (power mean max)": {
-  "team7": 0.63,
-  "team3": 0.4116,
-  "exact": 0.0243,
-  "cnt7": 111.3333,
-  "mae100": 29.1561,
-  "a_size": 0.2288,
-  "a_speed": 0.1777,
-  "a_small": 0.0468,
-  "a_young": 0.068,
+ "needs 2020-25: weakest starter weighs more (power mean max)": {
+  "team7": 0.6507,
+  "team3": 0.4229,
+  "exact": 0.0306,
+  "cnt7": 111.0,
+  "mae100": 26.1962,
+  "a_size": 0.2262,
+  "a_speed": 0.149,
+  "a_small": 0.0389,
+  "a_young": 0.0494,
   "perDraft": {
    "2020": {
     "team7": 0.5843,
@@ -635,38 +761,59 @@
     "mae100": 28.64
    },
    "2021": {
-    "team7": 0.695,
+    "team7": 0.7066,
     "team3": 0.4762,
     "exact": 0.0397,
-    "cnt7": 92,
+    "cnt7": 94,
     "mae100": 33.5253
    },
    "2022": {
-    "team7": 0.6107,
+    "team7": 0.6145,
     "team3": 0.4,
-    "exact": 0.0163,
-    "cnt7": 122,
-    "mae100": 25.303
+    "exact": 0.0081,
+    "cnt7": 126,
+    "mae100": 25.1919
+   },
+   "2023": {
+    "team7": 0.6448,
+    "team3": 0.4216,
+    "exact": 0.0474,
+    "cnt7": 116,
+    "mae100": 22.65
+   },
+   "2024": {
+    "team7": 0.6848,
+    "team3": 0.43,
+    "exact": 0.0395,
+    "cnt7": 116,
+    "mae100": 21.24
+   },
+   "2025": {
+    "team7": 0.6693,
+    "team3": 0.451,
+    "exact": 0.032,
+    "cnt7": 94,
+    "mae100": 25.93
    }
   },
   "wins": {
-   "team7": 1,
-   "team3": 0,
-   "exact": 2,
-   "cnt7": 1,
-   "mae100": 2
+   "team7": 2,
+   "team3": 1,
+   "exact": 3,
+   "cnt7": 2,
+   "mae100": 4
   }
  },
- "needs 2020-22: power mean max, a pick fills the weakest slot": {
-  "team7": 0.6235,
-  "team3": 0.4052,
-  "exact": 0.0242,
-  "cnt7": 116.0,
-  "mae100": 29.0849,
-  "a_size": 0.2073,
-  "a_speed": 0.1467,
-  "a_small": 0.0508,
-  "a_young": 0.0619,
+ "needs 2020-25: power mean max, a pick fills the weakest slot": {
+  "team7": 0.6365,
+  "team3": 0.4184,
+  "exact": 0.0353,
+  "cnt7": 113.6667,
+  "mae100": 26.1268,
+  "a_size": 0.1836,
+  "a_speed": 0.1375,
+  "a_small": 0.041,
+  "a_young": 0.0473,
   "perDraft": {
    "2020": {
     "team7": 0.5765,
@@ -676,38 +823,59 @@
     "mae100": 28.77
    },
    "2021": {
-    "team7": 0.6757,
-    "team3": 0.4571,
+    "team7": 0.6641,
+    "team3": 0.419,
     "exact": 0.0437,
-    "cnt7": 94,
-    "mae100": 33.3535
+    "cnt7": 96,
+    "mae100": 32.9192
    },
    "2022": {
-    "team7": 0.6183,
+    "team7": 0.6069,
     "team3": 0.4,
     "exact": 0.0122,
     "cnt7": 126,
-    "mae100": 25.1313
+    "mae100": 25.1717
+   },
+   "2023": {
+    "team7": 0.6409,
+    "team3": 0.4118,
+    "exact": 0.0514,
+    "cnt7": 126,
+    "mae100": 22.68
+   },
+   "2024": {
+    "team7": 0.6654,
+    "team3": 0.47,
+    "exact": 0.0435,
+    "cnt7": 112,
+    "mae100": 21.15
+   },
+   "2025": {
+    "team7": 0.6654,
+    "team3": 0.451,
+    "exact": 0.044,
+    "cnt7": 94,
+    "mae100": 26.07
    }
   },
   "wins": {
    "team7": 1,
-   "team3": 0,
-   "exact": 2,
+   "team3": 1,
+   "exact": 4,
    "cnt7": 0,
-   "mae100": 2
+   "mae100": 4
   }
  },
- "needs 2020-22: every room, weight 0.2 (live .45)": {
-  "team7": 0.6519,
-  "team3": 0.4462,
-  "exact": 0.0367,
-  "cnt7": 108.6667,
-  "mae100": 29.1518,
-  "a_size": 0.2435,
-  "a_speed": 0.1728,
-  "a_small": 0.0434,
-  "a_young": 0.0583,
+ "needs 2020-25: every room, weight 0.2 (live .45)": {
+  "team7": 0.6642,
+  "team3": 0.4486,
+  "exact": 0.0356,
+  "cnt7": 108.3333,
+  "mae100": 26.206,
+  "a_size": 0.2376,
+  "a_speed": 0.1406,
+  "a_small": 0.0368,
+  "a_young": 0.0438,
   "perDraft": {
    "2020": {
     "team7": 0.6157,
@@ -724,31 +892,52 @@
     "mae100": 33.798
    },
    "2022": {
-    "team7": 0.6412,
+    "team7": 0.645,
     "team3": 0.4286,
     "exact": 0.0407,
     "cnt7": 110,
-    "mae100": 24.7273
+    "mae100": 24.798
+   },
+   "2023": {
+    "team7": 0.668,
+    "team3": 0.4314,
+    "exact": 0.0316,
+    "cnt7": 120,
+    "mae100": 22.61
+   },
+   "2024": {
+    "team7": 0.6693,
+    "team3": 0.5,
+    "exact": 0.0356,
+    "cnt7": 112,
+    "mae100": 21.08
+   },
+   "2025": {
+    "team7": 0.6887,
+    "team3": 0.4216,
+    "exact": 0.036,
+    "cnt7": 92,
+    "mae100": 26.02
    }
   },
   "wins": {
-   "team7": 2,
-   "team3": 1,
-   "exact": 2,
-   "cnt7": 1,
-   "mae100": 2
+   "team7": 5,
+   "team3": 3,
+   "exact": 3,
+   "cnt7": 3,
+   "mae100": 4
   }
  },
- "needs 2020-22: every room, weight 0.7 (live .45)": {
-  "team7": 0.6237,
-  "team3": 0.456,
-  "exact": 0.0353,
-  "cnt7": 105.3333,
-  "mae100": 29.524,
-  "a_size": 0.2354,
-  "a_speed": 0.1191,
-  "a_small": 0.0429,
-  "a_young": 0.0529,
+ "needs 2020-25: every room, weight 0.7 (live .45)": {
+  "team7": 0.6301,
+  "team3": 0.4424,
+  "exact": 0.0375,
+  "cnt7": 107.0,
+  "mae100": 26.3147,
+  "a_size": 0.2122,
+  "a_speed": 0.1399,
+  "a_small": 0.0336,
+  "a_young": 0.0403,
   "perDraft": {
    "2020": {
     "team7": 0.6118,
@@ -758,38 +947,59 @@
     "mae100": 29.38
    },
    "2021": {
-    "team7": 0.6486,
+    "team7": 0.6448,
     "team3": 0.5238,
-    "exact": 0.0357,
-    "cnt7": 88,
-    "mae100": 34.0505
+    "exact": 0.0516,
+    "cnt7": 86,
+    "mae100": 33.8788
    },
    "2022": {
     "team7": 0.6107,
-    "team3": 0.4857,
+    "team3": 0.4286,
     "exact": 0.0407,
+    "cnt7": 116,
+    "mae100": 24.9192
+   },
+   "2023": {
+    "team7": 0.6409,
+    "team3": 0.4608,
+    "exact": 0.0316,
+    "cnt7": 116,
+    "mae100": 22.6
+   },
+   "2024": {
+    "team7": 0.642,
+    "team3": 0.51,
+    "exact": 0.0514,
     "cnt7": 110,
-    "mae100": 25.1414
+    "mae100": 21.27
+   },
+   "2025": {
+    "team7": 0.6304,
+    "team3": 0.3725,
+    "exact": 0.02,
+    "cnt7": 96,
+    "mae100": 25.84
    }
   },
   "wins": {
    "team7": 1,
-   "team3": 2,
-   "exact": 2,
-   "cnt7": 2,
-   "mae100": 0
+   "team3": 3,
+   "exact": 4,
+   "cnt7": 3,
+   "mae100": 3
   }
  },
- "needs 2020-22: weighted by position value (sqrt of top pay)": {
-  "team7": 0.6312,
-  "team3": 0.4431,
-  "exact": 0.0325,
-  "cnt7": 106.0,
-  "mae100": 29.119,
-  "a_size": 0.3249,
-  "a_speed": 0.1488,
-  "a_small": 0.0397,
-  "a_young": 0.0573,
+ "needs 2020-25: weighted by position value (sqrt of top pay)": {
+  "team7": 0.6461,
+  "team3": 0.4455,
+  "exact": 0.0294,
+  "cnt7": 106.6667,
+  "mae100": 26.1579,
+  "a_size": 0.2542,
+  "a_speed": 0.1475,
+  "a_small": 0.0363,
+  "a_young": 0.049,
   "perDraft": {
    "2020": {
     "team7": 0.5882,
@@ -799,38 +1009,59 @@
     "mae100": 29.67
    },
    "2021": {
-    "team7": 0.6602,
-    "team3": 0.4381,
-    "exact": 0.0397,
-    "cnt7": 94,
-    "mae100": 33.1818
+    "team7": 0.668,
+    "team3": 0.4762,
+    "exact": 0.0317,
+    "cnt7": 98,
+    "mae100": 32.798
    },
    "2022": {
-    "team7": 0.645,
-    "team3": 0.4667,
-    "exact": 0.0366,
-    "cnt7": 106,
-    "mae100": 24.5051
+    "team7": 0.6336,
+    "team3": 0.419,
+    "exact": 0.0285,
+    "cnt7": 112,
+    "mae100": 24.9394
+   },
+   "2023": {
+    "team7": 0.6602,
+    "team3": 0.4314,
+    "exact": 0.0356,
+    "cnt7": 122,
+    "mae100": 22.8
+   },
+   "2024": {
+    "team7": 0.6537,
+    "team3": 0.51,
+    "exact": 0.0395,
+    "cnt7": 102,
+    "mae100": 21.14
+   },
+   "2025": {
+    "team7": 0.6732,
+    "team3": 0.4118,
+    "exact": 0.02,
+    "cnt7": 88,
+    "mae100": 25.6
    }
   },
   "wins": {
    "team7": 1,
-   "team3": 1,
-   "exact": 3,
-   "cnt7": 1,
-   "mae100": 2
+   "team3": 2,
+   "exact": 1,
+   "cnt7": 4,
+   "mae100": 4
   }
  },
  "tendency g (team), weight picked on the other drafts": {
-  "team7": 0.6404,
-  "team3": 0.436,
-  "exact": 0.0434,
+  "team7": 0.6352,
+  "team3": 0.4393,
+  "exact": 0.0408,
   "cnt7": 107.3333,
-  "mae100": 26.191,
-  "a_size": 0.2438,
-  "a_speed": 0.1583,
-  "a_small": 0.0358,
-  "a_young": 0.0388,
+  "mae100": 26.226,
+  "a_size": 0.226,
+  "a_speed": 0.163,
+  "a_small": 0.0383,
+  "a_young": 0.044,
   "perDraft": {
    "2020": {
     "team7": 0.6235,
@@ -861,38 +1092,38 @@
     "mae100": 22.88
    },
    "2024": {
-    "team7": 0.6537,
-    "team3": 0.55,
-    "exact": 0.0632,
+    "team7": 0.6304,
+    "team3": 0.54,
+    "exact": 0.0593,
     "cnt7": 110,
-    "mae100": 21.11
+    "mae100": 21.42
    },
    "2025": {
-    "team7": 0.6226,
-    "team3": 0.3627,
-    "exact": 0.036,
+    "team7": 0.6148,
+    "team3": 0.3922,
+    "exact": 0.024,
     "cnt7": 100,
-    "mae100": 25.49
+    "mae100": 25.39
    }
   },
   "wins": {
    "team7": 0,
    "team3": 4,
-   "exact": 5,
+   "exact": 4,
    "cnt7": 5,
    "mae100": 2
   }
  },
  "tendency g (coach), weight picked on the other drafts": {
-  "team7": 0.6383,
-  "team3": 0.445,
-  "exact": 0.0382,
-  "cnt7": 110.6667,
-  "mae100": 26.1879,
-  "a_size": 0.2883,
-  "a_speed": 0.1409,
-  "a_small": 0.039,
-  "a_young": 0.0433,
+  "team7": 0.6338,
+  "team3": 0.4286,
+  "exact": 0.0415,
+  "cnt7": 111.0,
+  "mae100": 26.1962,
+  "a_size": 0.2545,
+  "a_speed": 0.1319,
+  "a_small": 0.0378,
+  "a_young": 0.0439,
   "perDraft": {
    "2020": {
     "team7": 0.5843,
@@ -916,59 +1147,59 @@
     "mae100": 25.2424
    },
    "2023": {
-    "team7": 0.668,
-    "team3": 0.4608,
-    "exact": 0.0356,
+    "team7": 0.6448,
+    "team3": 0.4412,
+    "exact": 0.0316,
     "cnt7": 126,
-    "mae100": 22.97
+    "mae100": 22.78
    },
    "2024": {
-    "team7": 0.6304,
-    "team3": 0.47,
-    "exact": 0.0316,
-    "cnt7": 112,
-    "mae100": 21.15
+    "team7": 0.6342,
+    "team3": 0.44,
+    "exact": 0.0514,
+    "cnt7": 110,
+    "mae100": 21.32
    },
    "2025": {
-    "team7": 0.6459,
-    "team3": 0.3529,
-    "exact": 0.032,
-    "cnt7": 96,
-    "mae100": 25.85
+    "team7": 0.6381,
+    "team3": 0.3039,
+    "exact": 0.036,
+    "cnt7": 100,
+    "mae100": 25.92
    }
   },
   "wins": {
    "team7": 0,
-   "team3": 4,
-   "exact": 4,
-   "cnt7": 3,
+   "team3": 3,
+   "exact": 5,
+   "cnt7": 2,
    "mae100": 1
   }
  },
  "tendency lvl (team), weight picked on the other drafts": {
-  "team7": 0.65,
-  "team3": 0.4402,
-  "exact": 0.0287,
-  "cnt7": 111.0,
-  "mae100": 26.0339,
-  "a_size": 0.2342,
-  "a_speed": 0.1619,
-  "a_small": 0.0523,
-  "a_young": 0.0486,
+  "team7": 0.6579,
+  "team3": 0.4499,
+  "exact": 0.0327,
+  "cnt7": 111.6667,
+  "mae100": 26.1181,
+  "a_size": 0.2446,
+  "a_speed": 0.1334,
+  "a_small": 0.0557,
+  "a_young": 0.0404,
   "perDraft": {
    "2020": {
-    "team7": 0.6196,
-    "team3": 0.4434,
+    "team7": 0.6549,
+    "team3": 0.4623,
     "exact": 0.0211,
-    "cnt7": 126,
-    "mae100": 29.18
+    "cnt7": 128,
+    "mae100": 29.07
    },
    "2021": {
-    "team7": 0.6873,
-    "team3": 0.4857,
-    "exact": 0.0317,
+    "team7": 0.6834,
+    "team3": 0.5048,
+    "exact": 0.0357,
     "cnt7": 96,
-    "mae100": 32.6263
+    "mae100": 33.1414
    },
    "2022": {
     "team7": 0.6336,
@@ -978,29 +1209,29 @@
     "mae100": 24.7071
    },
    "2023": {
-    "team7": 0.6602,
-    "team3": 0.4216,
-    "exact": 0.0435,
-    "cnt7": 122,
-    "mae100": 22.74
+    "team7": 0.668,
+    "team3": 0.451,
+    "exact": 0.0395,
+    "cnt7": 120,
+    "mae100": 22.7
    },
    "2024": {
-    "team7": 0.6498,
-    "team3": 0.47,
+    "team7": 0.6459,
+    "team3": 0.5,
     "exact": 0.0356,
-    "cnt7": 116,
-    "mae100": 20.55
+    "cnt7": 114,
+    "mae100": 21.46
    },
    "2025": {
-    "team7": 0.6498,
-    "team3": 0.3824,
-    "exact": 0.016,
-    "cnt7": 96,
-    "mae100": 26.4
+    "team7": 0.6615,
+    "team3": 0.3431,
+    "exact": 0.04,
+    "cnt7": 102,
+    "mae100": 25.63
    }
   },
   "wins": {
-   "team7": 0,
+   "team7": 1,
    "team3": 4,
    "exact": 1,
    "cnt7": 2,
@@ -1008,15 +1239,15 @@
   }
  },
  "tendency lvl (coach), weight picked on the other drafts": {
-  "team7": 0.6624,
-  "team3": 0.4303,
-  "exact": 0.0422,
-  "cnt7": 109.0,
-  "mae100": 25.9295,
-  "a_size": 0.2283,
-  "a_speed": 0.1414,
-  "a_small": 0.0519,
-  "a_young": 0.0485,
+  "team7": 0.6675,
+  "team3": 0.4387,
+  "exact": 0.0355,
+  "cnt7": 111.0,
+  "mae100": 25.9944,
+  "a_size": 0.2344,
+  "a_speed": 0.1401,
+  "a_small": 0.0496,
+  "a_young": 0.048,
   "perDraft": {
    "2020": {
     "team7": 0.6471,
@@ -1033,11 +1264,11 @@
     "mae100": 32.6465
    },
    "2022": {
-    "team7": 0.626,
-    "team3": 0.4286,
-    "exact": 0.0569,
-    "cnt7": 108,
-    "mae100": 25.0808
+    "team7": 0.6527,
+    "team3": 0.419,
+    "exact": 0.0244,
+    "cnt7": 110,
+    "mae100": 25.0
    },
    "2023": {
     "team7": 0.6757,
@@ -1047,38 +1278,38 @@
     "mae100": 22.62
    },
    "2024": {
-    "team7": 0.6654,
-    "team3": 0.45,
-    "exact": 0.0316,
-    "cnt7": 110,
-    "mae100": 20.62
+    "team7": 0.6615,
+    "team3": 0.5,
+    "exact": 0.0435,
+    "cnt7": 112,
+    "mae100": 20.71
    },
    "2025": {
-    "team7": 0.6693,
-    "team3": 0.3431,
-    "exact": 0.044,
-    "cnt7": 96,
-    "mae100": 25.38
+    "team7": 0.677,
+    "team3": 0.3529,
+    "exact": 0.024,
+    "cnt7": 104,
+    "mae100": 25.76
    }
   },
   "wins": {
    "team7": 2,
-   "team3": 4,
-   "exact": 4,
-   "cnt7": 4,
-   "mae100": 3
+   "team3": 2,
+   "exact": 3,
+   "cnt7": 3,
+   "mae100": 2
   }
  },
  "tendency young (team), weight picked on the other drafts": {
-  "team7": 0.6617,
-  "team3": 0.4225,
-  "exact": 0.0333,
-  "cnt7": 109.0,
-  "mae100": 26.1104,
-  "a_size": 0.2309,
-  "a_speed": 0.1565,
-  "a_small": 0.0397,
-  "a_young": 0.0734,
+  "team7": 0.6553,
+  "team3": 0.4261,
+  "exact": 0.032,
+  "cnt7": 108.0,
+  "mae100": 26.1809,
+  "a_size": 0.2488,
+  "a_speed": 0.1564,
+  "a_small": 0.0443,
+  "a_young": 0.0799,
   "perDraft": {
    "2020": {
     "team7": 0.651,
@@ -1095,52 +1326,52 @@
     "mae100": 33.4343
    },
    "2022": {
-    "team7": 0.6527,
-    "team3": 0.4381,
+    "team7": 0.6336,
+    "team3": 0.4,
     "exact": 0.0325,
-    "cnt7": 106,
-    "mae100": 24.8081
+    "cnt7": 104,
+    "mae100": 25.101
    },
    "2023": {
-    "team7": 0.668,
+    "team7": 0.6602,
     "team3": 0.402,
     "exact": 0.0356,
     "cnt7": 116,
     "mae100": 22.65
    },
    "2024": {
-    "team7": 0.6654,
-    "team3": 0.49,
-    "exact": 0.0474,
+    "team7": 0.6498,
+    "team3": 0.52,
+    "exact": 0.0316,
     "cnt7": 114,
-    "mae100": 20.91
+    "mae100": 21.06
    },
    "2025": {
-    "team7": 0.6576,
-    "team3": 0.3235,
-    "exact": 0.024,
-    "cnt7": 98,
-    "mae100": 25.66
+    "team7": 0.6615,
+    "team3": 0.3529,
+    "exact": 0.032,
+    "cnt7": 94,
+    "mae100": 25.64
    }
   },
   "wins": {
    "team7": 1,
-   "team3": 2,
-   "exact": 3,
-   "cnt7": 2,
-   "mae100": 2
+   "team3": 1,
+   "exact": 2,
+   "cnt7": 4,
+   "mae100": 1
   }
  },
  "tendency young (coach), weight picked on the other drafts": {
-  "team7": 0.6643,
-  "team3": 0.4289,
-  "exact": 0.0348,
-  "cnt7": 110.0,
-  "mae100": 25.9996,
-  "a_size": 0.2508,
-  "a_speed": 0.1494,
-  "a_small": 0.0354,
-  "a_young": 0.0541,
+  "team7": 0.6655,
+  "team3": 0.4435,
+  "exact": 0.0362,
+  "cnt7": 109.3333,
+  "mae100": 26.0079,
+  "a_size": 0.2638,
+  "a_speed": 0.1413,
+  "a_small": 0.0376,
+  "a_young": 0.0474,
   "perDraft": {
    "2020": {
     "team7": 0.6353,
@@ -1150,11 +1381,11 @@
     "mae100": 29.07
    },
    "2021": {
-    "team7": 0.6834,
-    "team3": 0.4571,
+    "team7": 0.7027,
+    "team3": 0.4857,
     "exact": 0.0476,
-    "cnt7": 94,
-    "mae100": 32.8081
+    "cnt7": 90,
+    "mae100": 32.7576
    },
    "2022": {
     "team7": 0.6412,
@@ -1171,38 +1402,38 @@
     "mae100": 22.58
    },
    "2024": {
-    "team7": 0.6693,
-    "team3": 0.47,
+    "team7": 0.6537,
+    "team3": 0.5,
     "exact": 0.0316,
-    "cnt7": 112,
-    "mae100": 20.9
+    "cnt7": 116,
+    "mae100": 21.02
    },
    "2025": {
-    "team7": 0.6576,
-    "team3": 0.3235,
-    "exact": 0.024,
-    "cnt7": 98,
-    "mae100": 25.66
+    "team7": 0.6615,
+    "team3": 0.3529,
+    "exact": 0.032,
+    "cnt7": 94,
+    "mae100": 25.64
    }
   },
   "wins": {
    "team7": 1,
-   "team3": 2,
+   "team3": 3,
    "exact": 3,
-   "cnt7": 3,
-   "mae100": 2
+   "cnt7": 4,
+   "mae100": 3
   }
  },
  "tendency szz (team), weight picked on the other drafts": {
-  "team7": 0.6448,
-  "team3": 0.4392,
-  "exact": 0.0336,
-  "cnt7": 111.3333,
-  "mae100": 25.8593,
-  "a_size": 0.5518,
-  "a_speed": 0.1576,
-  "a_small": 0.0357,
-  "a_young": 0.0311,
+  "team7": 0.6526,
+  "team3": 0.4312,
+  "exact": 0.0289,
+  "cnt7": 112.3333,
+  "mae100": 25.9478,
+  "a_size": 0.4865,
+  "a_speed": 0.1406,
+  "a_small": 0.0358,
+  "a_young": 0.037,
   "perDraft": {
    "2020": {
     "team7": 0.6,
@@ -1219,59 +1450,59 @@
     "mae100": 32.8283
    },
    "2022": {
-    "team7": 0.6489,
-    "team3": 0.4381,
-    "exact": 0.0528,
-    "cnt7": 106,
-    "mae100": 24.7677
+    "team7": 0.6374,
+    "team3": 0.4,
+    "exact": 0.0407,
+    "cnt7": 116,
+    "mae100": 24.8384
    },
    "2023": {
-    "team7": 0.6641,
-    "team3": 0.4314,
-    "exact": 0.0356,
-    "cnt7": 122,
-    "mae100": 22.27
+    "team7": 0.695,
+    "team3": 0.4412,
+    "exact": 0.0237,
+    "cnt7": 118,
+    "mae100": 22.54
    },
    "2024": {
-    "team7": 0.6342,
+    "team7": 0.6537,
     "team3": 0.52,
     "exact": 0.0277,
-    "cnt7": 116,
-    "mae100": 20.84
+    "cnt7": 120,
+    "mae100": 20.8
    },
    "2025": {
-    "team7": 0.6693,
-    "team3": 0.402,
-    "exact": 0.024,
-    "cnt7": 92,
-    "mae100": 25.17
+    "team7": 0.677,
+    "team3": 0.3824,
+    "exact": 0.02,
+    "cnt7": 88,
+    "mae100": 25.4
    }
   },
   "wins": {
    "team7": 1,
-   "team3": 4,
+   "team3": 3,
    "exact": 2,
    "cnt7": 2,
-   "mae100": 4
+   "mae100": 3
   }
  },
  "tendency szz (coach), weight picked on the other drafts": {
-  "team7": 0.6623,
-  "team3": 0.4209,
-  "exact": 0.0274,
-  "cnt7": 110.0,
-  "mae100": 25.9766,
-  "a_size": 0.2936,
-  "a_speed": 0.1601,
-  "a_small": 0.0409,
-  "a_young": 0.0427,
+  "team7": 0.652,
+  "team3": 0.4293,
+  "exact": 0.0354,
+  "cnt7": 107.3333,
+  "mae100": 26.0953,
+  "a_size": 0.3689,
+  "a_speed": 0.1641,
+  "a_small": 0.0366,
+  "a_young": 0.0399,
   "perDraft": {
    "2020": {
-    "team7": 0.6549,
-    "team3": 0.4528,
+    "team7": 0.6196,
+    "team3": 0.4057,
     "exact": 0.0211,
     "cnt7": 124,
-    "mae100": 29.27
+    "mae100": 28.99
    },
    "2021": {
     "team7": 0.695,
@@ -1281,59 +1512,59 @@
     "mae100": 33.1616
    },
    "2022": {
-    "team7": 0.6565,
-    "team3": 0.4095,
-    "exact": 0.0244,
-    "cnt7": 112,
-    "mae100": 24.7778
+    "team7": 0.6183,
+    "team3": 0.4286,
+    "exact": 0.0366,
+    "cnt7": 110,
+    "mae100": 25.0404
    },
    "2023": {
     "team7": 0.6641,
-    "team3": 0.4314,
-    "exact": 0.0237,
-    "cnt7": 128,
-    "mae100": 22.29
+    "team3": 0.451,
+    "exact": 0.0356,
+    "cnt7": 124,
+    "mae100": 22.59
    },
    "2024": {
     "team7": 0.6459,
-    "team3": 0.47,
-    "exact": 0.0277,
-    "cnt7": 114,
-    "mae100": 20.93
+    "team3": 0.48,
+    "exact": 0.0395,
+    "cnt7": 110,
+    "mae100": 20.91
    },
    "2025": {
-    "team7": 0.6576,
-    "team3": 0.3235,
-    "exact": 0.032,
-    "cnt7": 94,
-    "mae100": 25.43
+    "team7": 0.6693,
+    "team3": 0.3725,
+    "exact": 0.044,
+    "cnt7": 88,
+    "mae100": 25.88
    }
   },
   "wins": {
-   "team7": 2,
-   "team3": 1,
-   "exact": 1,
-   "cnt7": 4,
-   "mae100": 4
+   "team7": 1,
+   "team3": 3,
+   "exact": 2,
+   "cnt7": 5,
+   "mae100": 2
   }
  },
  "tendency fz (team), weight picked on the other drafts": {
-  "team7": 0.6507,
-  "team3": 0.4034,
-  "exact": 0.0381,
-  "cnt7": 108.3333,
-  "mae100": 25.9961,
+  "team7": 0.6565,
+  "team3": 0.4213,
+  "exact": 0.03,
+  "cnt7": 110.0,
+  "mae100": 26.0647,
   "a_size": 0.241,
-  "a_speed": 0.2463,
-  "a_small": 0.0405,
-  "a_young": 0.053,
+  "a_speed": 0.2088,
+  "a_small": 0.0365,
+  "a_young": 0.0544,
   "perDraft": {
    "2020": {
-    "team7": 0.6314,
-    "team3": 0.3774,
-    "exact": 0.0253,
-    "cnt7": 126,
-    "mae100": 29.05
+    "team7": 0.6118,
+    "team3": 0.4057,
+    "exact": 0.0169,
+    "cnt7": 122,
+    "mae100": 29.16
    },
    "2021": {
     "team7": 0.6795,
@@ -1343,101 +1574,101 @@
     "mae100": 32.8384
    },
    "2022": {
-    "team7": 0.6412,
-    "team3": 0.4,
-    "exact": 0.0366,
-    "cnt7": 96,
-    "mae100": 24.8182
+    "team7": 0.645,
+    "team3": 0.419,
+    "exact": 0.0203,
+    "cnt7": 112,
+    "mae100": 24.9697
    },
    "2023": {
-    "team7": 0.6409,
-    "team3": 0.4118,
+    "team7": 0.6564,
+    "team3": 0.4216,
     "exact": 0.0474,
-    "cnt7": 122,
-    "mae100": 22.5
+    "cnt7": 126,
+    "mae100": 22.55
    },
    "2024": {
-    "team7": 0.6537,
-    "team3": 0.46,
-    "exact": 0.0435,
-    "cnt7": 114,
-    "mae100": 21.09
+    "team7": 0.6654,
+    "team3": 0.51,
+    "exact": 0.0395,
+    "cnt7": 112,
+    "mae100": 21.05
    },
    "2025": {
-    "team7": 0.6576,
+    "team7": 0.6809,
     "team3": 0.3333,
-    "exact": 0.052,
-    "cnt7": 96,
-    "mae100": 25.68
+    "exact": 0.032,
+    "cnt7": 92,
+    "mae100": 25.82
    }
   },
   "wins": {
-   "team7": 0,
-   "team3": 2,
-   "exact": 5,
-   "cnt7": 3,
-   "mae100": 3
+   "team7": 1,
+   "team3": 1,
+   "exact": 1,
+   "cnt7": 4,
+   "mae100": 1
   }
  },
  "tendency fz (coach), weight picked on the other drafts": {
-  "team7": 0.6488,
-  "team3": 0.4261,
-  "exact": 0.0401,
-  "cnt7": 108.6667,
-  "mae100": 26.0385,
-  "a_size": 0.2683,
-  "a_speed": 0.2536,
-  "a_small": 0.0334,
-  "a_young": 0.0441,
+  "team7": 0.6482,
+  "team3": 0.4294,
+  "exact": 0.0313,
+  "cnt7": 108.3333,
+  "mae100": 26.0081,
+  "a_size": 0.2232,
+  "a_speed": 0.2197,
+  "a_small": 0.0323,
+  "a_young": 0.0349,
   "perDraft": {
    "2020": {
     "team7": 0.6275,
-    "team3": 0.3962,
-    "exact": 0.0253,
-    "cnt7": 124,
-    "mae100": 28.86
+    "team3": 0.4245,
+    "exact": 0.0169,
+    "cnt7": 126,
+    "mae100": 29.04
    },
    "2021": {
-    "team7": 0.6911,
-    "team3": 0.4286,
-    "exact": 0.0516,
-    "cnt7": 98,
-    "mae100": 33.2121
+    "team7": 0.6795,
+    "team3": 0.4476,
+    "exact": 0.0476,
+    "cnt7": 92,
+    "mae100": 32.8384
    },
    "2022": {
-    "team7": 0.6221,
-    "team3": 0.4381,
-    "exact": 0.0528,
-    "cnt7": 104,
-    "mae100": 24.8889
+    "team7": 0.6183,
+    "team3": 0.4095,
+    "exact": 0.0285,
+    "cnt7": 106,
+    "mae100": 25.0505
    },
    "2023": {
     "team7": 0.6448,
     "team3": 0.4412,
     "exact": 0.0395,
-    "cnt7": 118,
+    "cnt7": 122,
     "mae100": 22.64
    },
    "2024": {
-    "team7": 0.6459,
-    "team3": 0.49,
-    "exact": 0.0395,
-    "cnt7": 114,
-    "mae100": 21.03
+    "team7": 0.6576,
+    "team3": 0.52,
+    "exact": 0.0316,
+    "cnt7": 108,
+    "mae100": 20.87
    },
    "2025": {
     "team7": 0.6615,
-    "team3": 0.3627,
-    "exact": 0.032,
-    "cnt7": 94,
-    "mae100": 25.6
+    "team3": 0.3333,
+    "exact": 0.024,
+    "cnt7": 96,
+    "mae100": 25.61
    }
   },
   "wins": {
-   "team7": 1,
-   "team3": 4,
-   "exact": 5,
-   "cnt7": 4,
+   "team7": 0,
+   "team3": 2,
+   "exact": 1,
+   "cnt7": 2,
    "mae100": 3
   }
  },
