@@ -3281,6 +3281,17 @@ try {
       from: TL[from]?.team || m.origin, fromLogo: TL[from]?.logo || null, to: to ? TL[to]?.team || m.destination : m.destination || null, toLogo: to ? TL[to]?.logo || null : null,
       stars: m.stars ?? null, rating: m.rating ?? null, date: m.transferDate?.slice(0, 10) || null, fromTid: from, toTid: to });
   }
+  // CFBD lists some moves twice (Mathias Smith-Davis, Central State to Northern Illinois twice; Corey Clark from
+  // Mississippi State with and without his destination; A'mari Wilson to Southern Miss from two schools): one row
+  // a player, the one with a destination. Same name and position with the same school left, or the same school joined
+  const dupOf = (a, b) => norm(a.name) === norm(b.name) && a.pos === b.pos
+    && ((a.from === b.from && (a.to === b.to || !a.to)) || (a.to && a.to === b.to));
+  const once = [], byName = {};
+  for (const m of moves) {
+    const L = (byName[norm(m.name)] ||= []), k = L.findIndex(i => dupOf(m, once[i]) || dupOf(once[i], m));
+    if (k < 0) { L.push(once.length); once.push(m); } else if (m.to && !once[L[k]].to) once[L[k]] = m;
+  }
+  moves.splice(0, moves.length, ...once);
   const net = {};
   for (const mv of moves) if (mv.fv != null) {
     const av = avOf(mv.fv);
