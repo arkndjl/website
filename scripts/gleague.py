@@ -45,8 +45,11 @@ HDR = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML,
 
 
 def current_season():
+    """the season on the NBA calendar (data/seasons/nba.json "season", from Oct 1; the G League runs beside it)"""
     t = time.gmtime()
-    return t.tm_year + (t.tm_mon >= 10)
+    import season as SEAS
+    s = SEAS.covered('nba', 'season', time.strftime('%Y-%m-%d', t))
+    return int(s) if s is not None else t.tm_year + (t.tm_mon >= 10)
 
 
 def pull(y):

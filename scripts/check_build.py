@@ -18,6 +18,8 @@
 - with --hugo: data/team_alias.json (the browser's team short forms, layouts/partials/namekey.html) matches
   scripts/names.py TEAM_ALIAS; `python3 scripts/names.py --teams` rewrites it
 - every team dropdown is one assets/js/teamsort.js sorts A to Z, and the footer loads it (Nov 28)
+- in a bot run (GitHub Actions) a staged data file that broke against the live copy is put back first and noted for
+  data health (scripts/sanity.py staged); the rest of the run commits
 Local hook: git config core.hooksPath .githooks (runs the fast checks on each commit). Stdlib only."""
 import json, os, shutil, subprocess, sys, tempfile
 
@@ -258,7 +260,22 @@ def check_hugo():
         shutil.rmtree(out, ignore_errors=True)
 
 
+def hold_implausible():
+    """a bot run (GitHub Actions, files staged): put back any staged data file that broke against the live copy
+    (all records 0-0-0, every FV 20, half the rows gone) and commit the rest; scripts/sanity.py, Dec 7"""
+    if os.environ.get('GITHUB_ACTIONS') != 'true' or '--hugo' in sys.argv[1:]:
+        return
+    try:
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import sanity
+        held = sanity.staged()
+        if held: print(f'sanity: {len(held)} file(s) held back, the rest goes ahead')
+    except Exception as e:   # the check must never stop a run on its own bug
+        print('sanity check skipped:', e)
+
+
 if __name__ == '__main__':
+    hold_implausible()
     errs, n = check_json()
     e2, warns = check_sizes(); errs += e2 + check_pairs() + check_cbb_mean() + check_awards() + check_article_gfx() + check_team_selects()
     e3, w3 = check_fv_scale(); errs += e3; warns += w3

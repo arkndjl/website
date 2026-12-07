@@ -51,8 +51,12 @@ UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 
 
 def current_season(today=None):
+    """the NBA season on a day from the season calendar (data/seasons/nba.json "season"; 2026-27 is 2027 from
+    October); days the calendar does not cover keep the October rule"""
     t = today or dt.date.today()
-    return t.year + 1 if t.month >= 10 else t.year          # the 2026-27 season is 2027 from October
+    import season as SEAS
+    s = SEAS.covered('nba', 'season', t)
+    return int(s) if s is not None else (t.year + 1 if t.month >= 10 else t.year)
 
 
 def fetch(season, fresh, table='advanced'):

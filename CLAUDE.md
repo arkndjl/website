@@ -839,6 +839,19 @@
   year-named file a workflow commits uses a glob. Weekly post day = calendar `post` (rank_moves.py, fetch_cfb.mjs).
 - Dates a league hasn't published carry `est: 1`; replace them when announced (NBA Finals/draft, NHL playoffs, ESEA S60...).
 
+## Data sanity (Dec 7 2026, after five days of NHL 0-0-0 records)
+
+- A green run can write nonsense, so every bot commit goes through `scripts/sanity.py staged` (called by check_build.py in
+  GitHub Actions): a staged data file whose table flattened (a number that varied is now one value on every row), piled
+  (half the rows on one new value: FV 20 floods), emptied, lost three quarters of its rows or went null is put back to the
+  live copy, the rest of the run commits, and a note goes to `scripts/data/sanity/`. Not flagged: a file whose own season
+  changed, or the ten days after an opener by the calendar. A real change it misreads goes in `skip` of `data/sanity.json`,
+  never a switch-off; `expect` there lists what must hold in season (records and FV that vary). data_health.py `sanity`
+  (3-hourly) opens "implausible data: <sport>" with needs-fix, so the daily fix task takes it, and dispatches the sport's
+  workflow (fallback inputs first). `python3 scripts/sanity.py --test`; `backtest <date>` replays bot commits.
+- Season states read the calendar: a new phase, season-year or window rule reads `scripts/season.py` / `season.mjs`
+  (`covered()` keeps an old rule for dates the calendar does not reach), and workflow windows read `season.py --get`.
+
 ## Article views and favorites
 
 - Every post shows its views and a "favorite" button with the platinum pixel ARK star and its favorite count in the post meta line (article page, home and

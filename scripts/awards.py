@@ -360,8 +360,9 @@ def attach_market(rows, sport, award):
 
 def nba(fit, rng):
     import awards_nba as A
+    import season as SEAS
     t = dt.date.today()
-    S = t.year + 1 if t.month >= 10 else t.year
+    S = SEAS.covered('nba', 'season', t) or (t.year + 1 if t.month >= 10 else t.year)   # the NBA calendar's season
     X = A.xpm(S)
     if not X: return None
     seen = set()

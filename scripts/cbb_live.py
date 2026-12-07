@@ -31,6 +31,7 @@ import cbb_badges as CBADGE
 import cbb_nbapos as NPOS
 from fv_dist import fv_dist, fvd_of, cbb_z, at_mean
 import fv_scale as FS   # the headline's stretched top (80 reachable, about one a board every five seasons)
+import season as SEAS   # season calendar (data/seasons/cbb.json)
 
 SEASON = 2027
 OFFLINE = '--offline' in sys.argv
@@ -356,6 +357,15 @@ def line_of(rs, a, o, team, dates, recon):
     return ln
 
 
+def logs_due(on=None):
+    """True from three days after the day the calendar's "games" key reaches SEASON (Barttorvik's file has games on)"""
+    import datetime as dt
+    start = next((a for a, x in SEAS.entries('cbb', 'games') if x >= SEASON), None)
+    if start is None:
+        return False
+    return SEAS._day(on) >= dt.date.fromisoformat(start) + dt.timedelta(days=3)
+
+
 def season_to_date(prior):
     """Barttorvik's 2026-27 lines and game logs. Returns {pid: line}, {(name key, team): pid}, {team: games played}.
     Only players with a game this season count: before the opener the 2026-27 file still carries last season's lines."""
@@ -374,8 +384,9 @@ def season_to_date(prior):
     except Exception as e:
         # a missing file before the opener is expected; once games are on, a failed pull (Barttorvik's browser check,
         # an outage) fails the run so it shows in the Actions tab instead of leaving the board quietly stale
-        if time.strftime('%Y-%m-%d') >= '2026-11-04':
-            sys.exit(f'no 2026-27 game logs from Barttorvik or ESPN ({e})')
+        # three days after the calendar's games date (data/seasons/cbb.json "games"), when logs are due
+        if logs_due():
+            sys.exit(f'no {SEASON - 1}-{SEASON % 100:02d} game logs from Barttorvik or ESPN ({e})')
         print('no game logs for this season yet:', e)
         return {}, {}, {}, None
     by_p, team_dates = defaultdict(list), defaultdict(set)

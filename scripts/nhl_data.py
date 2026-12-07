@@ -67,8 +67,13 @@ def load(path):
 
 
 def current_season(today=None):
+    """the NHL season on a day from the season calendar (data/seasons/nhl.json "season", from Aug 1); days the
+    calendar does not cover (past game dates) keep the Aug 1 rule"""
     d = today or dt.date.today()
-    return d.year + 1 if d.month >= 8 else d.year
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import season as SEAS
+    s = SEAS.covered('nhl', 'season', d)
+    return int(s) if s is not None else (d.year + 1 if d.month >= 8 else d.year)
 
 
 SHORT = {2013: 48, 2020: 70, 2021: 56}      # lockout and pandemic seasons (games a team, as played)
