@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 13,
- "asof": "2026-12-07T01:07:23Z",
+ "asof": "2026-12-07T01:45:55Z",
  "games": [
   {
    "id": "2026_13_KC_LA",
@@ -652,11 +652,11 @@
     "home": 1572,
     "away": 1548
    },
-   "line": -1.5,
-   "tline": 35.5,
+   "line": -2.5,
+   "tline": 36.5,
    "ml": {
-    "home": "104",
-    "away": "-131"
+    "home": "110",
+    "away": "-130"
    },
    "inj": {
     "home": [
@@ -713,8 +713,8 @@
      }
     ]
    },
-   "edge": 3.7,
-   "cover": 0.521,
+   "edge": 4.7,
+   "cover": 0.526,
    "side": "home",
    "over": 0.5
   },
@@ -759,7 +759,7 @@
    "tline": 51.5,
    "ml": {
     "home": "-311",
-    "away": "243"
+    "away": "246"
    },
    "inj": {
     "home": [
@@ -787,17 +787,17 @@
       "pts": 0.8
      },
      {
-      "name": "Tyler Booker",
-      "pos": "G",
-      "status": "Questionable",
-      "miss": 0.57,
-      "pts": 0.6
-     },
-     {
       "name": "Jake Ferguson",
       "pos": "TE",
       "status": "Out",
       "miss": 1.0,
+      "pts": 0.6
+     },
+     {
+      "name": "Tyler Booker",
+      "pos": "G",
+      "status": "Questionable",
+      "miss": 0.57,
       "pts": 0.6
      },
      {
@@ -10709,9 +10709,10 @@
  },
  "injSrc": {
   "espn": 800,
-  "rotoballer": 19,
+  "rotoballer": 18,
   "rotowire": 625,
   "rotowire long": 123,
+  "inactives": 1,
   "league": 348
  },
  "injTest": {
@@ -10778,7 +10779,7 @@
    "rk": 1,
    "rkLo": 1,
    "rkHi": 4,
-   "p1": 0.552,
+   "p1": 0.55,
    "p4": 0.91,
    "rsd": 3.15,
    "prev": 1,
@@ -10820,7 +10821,7 @@
    "rkLo": 1,
    "rkHi": 9,
    "p1": 0.13,
-   "p4": 0.594,
+   "p4": 0.592,
    "rsd": 3.15,
    "prev": 2,
    "dR": 0.5
@@ -10860,8 +10861,8 @@
    "rk": 3,
    "rkLo": 2,
    "rkHi": 10,
-   "p1": 0.083,
-   "p4": 0.487,
+   "p1": 0.082,
+   "p4": 0.485,
    "rsd": 3.15,
    "prev": 4,
    "dR": 0.4
@@ -10869,13 +10870,13 @@
   {
    "t": "CHI",
    "dv": "NFC North",
-   "rating": 5.5,
+   "rating": 5.6,
    "elo": 1678,
    "off": 0.036,
    "dfn": -0.028,
    "qb": "Caleb Williams",
    "qbPts": 3.2,
-   "inj": 2.3,
+   "inj": 2.2,
    "qb1": null,
    "qb1Status": "Active",
    "rec": "10-2",
@@ -10901,11 +10902,11 @@
    "rk": 4,
    "rkLo": 2,
    "rkHi": 10,
-   "p1": 0.073,
-   "p4": 0.445,
+   "p1": 0.078,
+   "p4": 0.458,
    "rsd": 3.15,
    "prev": 6,
-   "dR": 0.7
+   "dR": 0.8
   },
   {
    "t": "SF",
@@ -10984,7 +10985,7 @@
    "rkLo": 2,
    "rkHi": 11,
    "p1": 0.045,
-   "p4": 0.333,
+   "p4": 0.331,
    "rsd": 3.15,
    "prev": 3,
    "dR": -1.2
@@ -11025,7 +11026,7 @@
    "rkLo": 2,
    "rkHi": 12,
    "p1": 0.036,
-   "p4": 0.307,
+   "p4": 0.305,
    "rsd": 3.15,
    "prev": 5,
    "dR": -0.8
@@ -11065,8 +11066,8 @@
    "rk": 8,
    "rkLo": 3,
    "rkHi": 13,
-   "p1": 0.027,
-   "p4": 0.279,
+   "p1": 0.026,
+   "p4": 0.278,
    "rsd": 3.15,
    "prev": 12,
    "dR": 3.1
@@ -11107,7 +11108,7 @@
    "rkLo": 4,
    "rkHi": 16,
    "p1": 0.006,
-   "p4": 0.107,
+   "p4": 0.106,
    "rsd": 3.15,
    "prev": 7,
    "dR": -0.7
@@ -12937,7 +12938,7 @@
   "LAC MIA TEN NO ATL ARI BAL IND NYJ PHI LV WAS PIT DAL NE SEA TB GB CLE HOU LA NYG DET KC JAX CAR CHI BUF CIN SF DEN MIN",
   "MIA TEN LAC IND ATL TB NO NYJ DAL LV PHI ARI BAL LA NYG HOU GB NE WAS CIN PIT SEA CLE DET DEN KC CHI SF JAX MIN CAR BUF",
   "MIA LAC TEN NO ARI IND PHI ATL NYJ LV BAL NYG DAL HOU CAR SEA LA NE TB CLE PIT GB JAX DET WAS KC BUF SF CIN MIN DEN CHI",
-  "ATL LAC MIA TEN NO DAL NYJ PHI IND LV TB BAL GB ARI WAS HOU CLE LA CAR NE NYG DET JAX PIT KC SEA CHI BUF CIN MIN DEN SF",
+  "MIA LAC ATL TEN NO DAL NYJ PHI IND LV TB BAL GB ARI WAS HOU CLE LA CAR NE NYG DET JAX PIT KC SEA CHI BUF CIN MIN DEN SF",
   "LAC TEN MIA NO IND NYJ BAL TB PHI LV DAL ATL HOU ARI NE WAS SEA GB CAR CLE NYG PIT JAX MIN CIN KC CHI SF DET DEN LA BUF",
   "LAC MIA TEN BAL IND NO ARI WAS DAL NYJ ATL TB PHI CLE LV NE SEA GB HOU PIT DEN NYG MIN CHI JAX DET LA KC SF BUF CAR CIN",
   "MIA LAC TEN TB NO NYJ ATL ARI IND PHI BAL DAL LV HOU NE LA NYG GB WAS CLE CIN PIT DET MIN CAR JAX SEA KC BUF SF DEN CHI",
@@ -13741,7 +13742,7 @@
    ],
    "CHI": [
     4,
-    5.5
+    5.6
    ],
    "SF": [
     5,
