@@ -177,6 +177,9 @@ def entries(cy, feed, tx, cfbd):
     if cfbd and cfbd.get('cycle') == cy:
         for n, pos, frm, to, d, stars, _ in cfbd.get('rows') or []:
             out.append({'name': n, 'team': frm, 'pos': pos, 'd': d, 'src': 'CFBD', 'url': None, 'to': to, 'stars': stars, 'cfbd': 1})
+    for m in (j('data', 'cfb_portal_manual.json', default={}) or {}).get('entries') or []:     # Noah's word, until CFBD lists him
+        if m.get('cycle') == cy:
+            out.append({'name': m['name'], 'team': m['team'], 'pos': m.get('pos'), 'd': m['d'], 'src': 'Noah', 'url': None})
     return out
 
 
