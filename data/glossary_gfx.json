@@ -8156,6 +8156,739 @@
   "foot": "expected trades a draft: 8.0 in round 1, 11.8 in round 2 · a trade partner failed held out (t = -0.57)",
   "x": 1
  },
+ "Trade% (NHL)": {
+  "stands": "trade chance · NHL draft",
+  "ab": "Trade%",
+  "what": "The chance an NHL draft pick in the first two rounds changes hands on draft day.",
+  "use": "The Trade% column of the predictive hockey mock, and the dashed tag on the likeliest picks in each round.",
+  "f": [
+   "logit = a + b ln pick + c (ln pick)²",
+   "+ d round 2 + e ln picks the holder has",
+   "dashed tag: the top picks in a round, as many as expected"
+  ],
+  "test": {
+   "t": "log loss · drafts 2008-2026, one held out at a time",
+   "lo": true,
+   "unit": "",
+   "rows": [
+    [
+     "Trade%",
+     0.4999,
+     1
+    ],
+    [
+     "slot only",
+     0.5068,
+     0
+    ],
+    [
+     "flat rate",
+     0.5257,
+     0
+    ]
+   ],
+   "n": "1,178 picks · t = -3.76 vs flat (15/19 drafts), -1.04 vs slot"
+  },
+  "viz": {
+   "kind": "line",
+   "t": "Trade% by pick and picks held",
+   "x": "pick",
+   "y": "chance, %",
+   "ylo": 0,
+   "series": [
+    {
+     "n": "holder has 1 pick",
+     "pts": [
+      [
+       1,
+       0.0
+      ],
+      [
+       2,
+       0.1
+      ],
+      [
+       3,
+       0.3
+      ],
+      [
+       4,
+       0.9
+      ],
+      [
+       5,
+       1.8
+      ],
+      [
+       6,
+       3.1
+      ],
+      [
+       7,
+       4.5
+      ],
+      [
+       8,
+       6.1
+      ],
+      [
+       9,
+       7.7
+      ],
+      [
+       10,
+       9.4
+      ],
+      [
+       11,
+       11.0
+      ],
+      [
+       12,
+       12.5
+      ],
+      [
+       13,
+       14.0
+      ],
+      [
+       14,
+       15.4
+      ],
+      [
+       15,
+       16.6
+      ],
+      [
+       16,
+       17.8
+      ],
+      [
+       17,
+       18.9
+      ],
+      [
+       18,
+       19.8
+      ],
+      [
+       19,
+       20.7
+      ],
+      [
+       20,
+       21.5
+      ],
+      [
+       21,
+       22.2
+      ],
+      [
+       22,
+       22.8
+      ],
+      [
+       23,
+       23.4
+      ],
+      [
+       24,
+       23.9
+      ],
+      [
+       25,
+       24.3
+      ],
+      [
+       26,
+       24.7
+      ],
+      [
+       27,
+       25.0
+      ],
+      [
+       28,
+       25.3
+      ],
+      [
+       29,
+       25.5
+      ],
+      [
+       30,
+       25.7
+      ],
+      [
+       31,
+       25.9
+      ],
+      [
+       32,
+       26.0
+      ],
+      [
+       33,
+       17.5
+      ],
+      [
+       34,
+       17.6
+      ],
+      [
+       35,
+       17.6
+      ],
+      [
+       36,
+       17.6
+      ],
+      [
+       37,
+       17.6
+      ],
+      [
+       38,
+       17.6
+      ],
+      [
+       39,
+       17.5
+      ],
+      [
+       40,
+       17.5
+      ],
+      [
+       41,
+       17.4
+      ],
+      [
+       42,
+       17.3
+      ],
+      [
+       43,
+       17.2
+      ],
+      [
+       44,
+       17.2
+      ],
+      [
+       45,
+       17.1
+      ],
+      [
+       46,
+       16.9
+      ],
+      [
+       47,
+       16.8
+      ],
+      [
+       48,
+       16.7
+      ],
+      [
+       49,
+       16.6
+      ],
+      [
+       50,
+       16.4
+      ],
+      [
+       51,
+       16.3
+      ],
+      [
+       52,
+       16.2
+      ],
+      [
+       53,
+       16.0
+      ],
+      [
+       54,
+       15.9
+      ],
+      [
+       55,
+       15.7
+      ],
+      [
+       56,
+       15.5
+      ],
+      [
+       57,
+       15.4
+      ],
+      [
+       58,
+       15.2
+      ],
+      [
+       59,
+       15.1
+      ],
+      [
+       60,
+       14.9
+      ],
+      [
+       61,
+       14.7
+      ],
+      [
+       62,
+       14.6
+      ],
+      [
+       63,
+       14.4
+      ],
+      [
+       64,
+       14.2
+      ]
+     ]
+    },
+    {
+     "n": "holder has 4",
+     "pts": [
+      [
+       1,
+       0.0
+      ],
+      [
+       2,
+       0.1
+      ],
+      [
+       3,
+       0.6
+      ],
+      [
+       4,
+       1.8
+      ],
+      [
+       5,
+       3.5
+      ],
+      [
+       6,
+       5.7
+      ],
+      [
+       7,
+       8.3
+      ],
+      [
+       8,
+       11.0
+      ],
+      [
+       9,
+       13.8
+      ],
+      [
+       10,
+       16.6
+      ],
+      [
+       11,
+       19.1
+      ],
+      [
+       12,
+       21.6
+      ],
+      [
+       13,
+       23.8
+      ],
+      [
+       14,
+       25.9
+      ],
+      [
+       15,
+       27.7
+      ],
+      [
+       16,
+       29.4
+      ],
+      [
+       17,
+       30.9
+      ],
+      [
+       18,
+       32.2
+      ],
+      [
+       19,
+       33.4
+      ],
+      [
+       20,
+       34.5
+      ],
+      [
+       21,
+       35.4
+      ],
+      [
+       22,
+       36.3
+      ],
+      [
+       23,
+       37.0
+      ],
+      [
+       24,
+       37.6
+      ],
+      [
+       25,
+       38.2
+      ],
+      [
+       26,
+       38.7
+      ],
+      [
+       27,
+       39.1
+      ],
+      [
+       28,
+       39.4
+      ],
+      [
+       29,
+       39.7
+      ],
+      [
+       30,
+       40.0
+      ],
+      [
+       31,
+       40.2
+      ],
+      [
+       32,
+       40.3
+      ],
+      [
+       33,
+       29.0
+      ],
+      [
+       34,
+       29.1
+      ],
+      [
+       35,
+       29.1
+      ],
+      [
+       36,
+       29.1
+      ],
+      [
+       37,
+       29.1
+      ],
+      [
+       38,
+       29.1
+      ],
+      [
+       39,
+       29.0
+      ],
+      [
+       40,
+       28.9
+      ],
+      [
+       41,
+       28.8
+      ],
+      [
+       42,
+       28.7
+      ],
+      [
+       43,
+       28.6
+      ],
+      [
+       44,
+       28.5
+      ],
+      [
+       45,
+       28.3
+      ],
+      [
+       46,
+       28.2
+      ],
+      [
+       47,
+       28.0
+      ],
+      [
+       48,
+       27.8
+      ],
+      [
+       49,
+       27.6
+      ],
+      [
+       50,
+       27.4
+      ],
+      [
+       51,
+       27.2
+      ],
+      [
+       52,
+       27.0
+      ],
+      [
+       53,
+       26.8
+      ],
+      [
+       54,
+       26.6
+      ],
+      [
+       55,
+       26.4
+      ],
+      [
+       56,
+       26.1
+      ],
+      [
+       57,
+       25.9
+      ],
+      [
+       58,
+       25.7
+      ],
+      [
+       59,
+       25.4
+      ],
+      [
+       60,
+       25.2
+      ],
+      [
+       61,
+       24.9
+      ],
+      [
+       62,
+       24.7
+      ],
+      [
+       63,
+       24.4
+      ],
+      [
+       64,
+       24.2
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    [
+     32.5,
+     "round 2"
+    ]
+   ]
+  },
+  "top": {
+   "t": "likeliest picks to move · predictive mock · 2026-12-07",
+   "unit": "%",
+   "dec": 0,
+   "rows": [
+    [
+     "Shaeff. Gordon-Carroll",
+     "pick 28",
+     "CHI",
+     42,
+     "projected",
+     null
+    ],
+    [
+     "Timothy Kazda",
+     "pick 23",
+     "CHI",
+     40,
+     "projected",
+     null
+    ],
+    [
+     "Petr Tomek",
+     "pick 29",
+     "NJD",
+     36,
+     "projected",
+     null
+    ],
+    [
+     "Aleks Kulemin",
+     "pick 27",
+     "OTT",
+     36,
+     "projected",
+     null
+    ],
+    [
+     "Max Calce",
+     "pick 26",
+     "NJD",
+     36,
+     "projected",
+     null
+    ],
+    [
+     "Ryerson Edgar",
+     "pick 24",
+     "SEA",
+     34,
+     "projected",
+     null
+    ],
+    [
+     "Nolan Fitzhenry",
+     "pick 22",
+     "DET",
+     33,
+     "projected",
+     null
+    ],
+    [
+     "Diego Gutierrez",
+     "pick 32",
+     "CAR",
+     33,
+     null,
+     null
+    ],
+    [
+     "James Scantlebury",
+     "pick 31",
+     "TOR",
+     33,
+     null,
+     null
+    ],
+    [
+     "Vilmer Salén Forsberg",
+     "pick 34",
+     "CHI",
+     31,
+     "projected",
+     null
+    ]
+   ]
+  },
+  "foot": "real trades a draft: 6.1 in round 1, 7.4 in round 2 · expected on this order: 6.6 and 7.3 · Wikipedia draft pages",
+  "x": 1
+ },
+ "Sign% (UDFA)": {
+  "stands": "signing chance · undrafted NFL rookies",
+  "ab": "Sign%",
+  "what": "The chance an undrafted rookie signs with the team shown, which is the likeliest of the 32.",
+  "use": "The Team and Sign% columns of the UDFA signings tab on the CFB mocks.",
+  "f": [
+   "share of team t = exp(v) / Σ exp(v) over the 32",
+   "v = -0.22 × drafted at his position",
+   "+ 0.72 if his college is within 150 miles"
+  ],
+  "test": {
+   "t": "log-lik gained a signing over 1 in 32, × 100 · 2017-2025 held out",
+   "unit": "",
+   "dec": 2,
+   "rows": [
+    [
+     "both terms",
+     2.19,
+     1
+    ],
+    [
+     "drafted at pos",
+     1.19,
+     0
+    ],
+    [
+     "college nearby",
+     1.01,
+     0
+    ],
+    [
+     "team need",
+     -0.02,
+     0
+    ]
+   ],
+   "n": "4,289 undrafted first deals · t = 5.98 for both (8/9 drafts), -0.62 for need"
+  },
+  "viz": {
+   "kind": "bars",
+   "t": "Sign% of one team against 31 plain ones",
+   "unit": "%",
+   "rows": [
+    [
+     "none drafted, nearby",
+     6.2,
+     1
+    ],
+    [
+     "none drafted",
+     3.1,
+     0
+    ],
+    [
+     "1 drafted",
+     2.5,
+     0
+    ],
+    [
+     "2 drafted",
+     2.1,
+     0
+    ],
+    [
+     "3 drafted",
+     1.7,
+     0
+    ]
+   ]
+  },
+  "foot": "nflverse contracts (OverTheCap) · the need rule before it named the right team 2.8% of the time, against 3.1% by chance",
+  "x": 1
+ },
  "Reach / value": {
   "stands": "cross-grade chips · mocks",
   "ab": "Reach / value",
@@ -9602,7 +10335,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Dec 7 2026 23:03 UTC",
+   "t": "every feed at the last build · Dec 7 2026 23:31 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -9616,7 +10349,7 @@
     ],
     [
      "median age",
-     "0.6 h",
+     "1.0 h",
      "since its stamp"
     ]
    ]
@@ -9627,7 +10360,7 @@
    "bins": [
     [
      0,
-     91
+     92
     ],
     [
      6,
@@ -9655,7 +10388,7 @@
     ],
     [
      42,
-     1
+     0
     ],
     [
      48,
@@ -9693,70 +10426,70 @@
      "board",
      "college basketball",
      "",
-     1007,
+     1008,
      "limit 8760 h"
     ],
     [
      "event fit",
      "Counter-Strike",
      "",
-     593,
+     594,
      "limit 768 h"
     ],
     [
      "pick'em fit",
      "Counter-Strike",
      "",
-     593,
+     594,
      "limit 768 h"
     ],
     [
      "wave",
      "WAVE",
      "",
-     167,
+     168,
      "limit 192 h"
-    ],
-    [
-     "world rank",
-     "ESEA 1NT",
-     "",
-     47,
-     "limit 216 h"
     ],
     [
      "rule monitor",
      "predictions",
      "",
-     19,
+     20,
      "limit 36 h"
     ],
     [
      "props paper",
      "predictions",
      "",
-     15,
+     16,
      "limit 36 h"
     ],
     [
      "ratings",
      "Counter-Strike",
      "",
-     14,
+     15,
      "limit 36 h"
     ],
     [
      "events",
      "Counter-Strike",
      "",
-     14,
+     15,
      "limit 36 h"
     ],
     [
      "pick'em",
      "Counter-Strike",
      "",
-     14,
+     15,
+     "limit 36 h"
+    ],
+    [
+     "players",
+     "Counter-Strike",
+     "",
+     15,
      "limit 36 h"
     ]
    ]
@@ -18480,7 +19213,7 @@
    "tiles": [
     [
      "labels",
-     "524",
+     "525",
      ""
     ],
     [
@@ -18490,7 +19223,7 @@
     ],
     [
      "own entry",
-     "223",
+     "224",
      "metrics"
     ]
    ],
@@ -18564,7 +19297,7 @@
     ],
     [
      "own entry",
-     "223",
+     "224",
      "metrics"
     ]
    ],
@@ -18716,7 +19449,7 @@
     ],
     [
      "own entry",
-     "223",
+     "224",
      "metrics"
     ]
    ],
@@ -18859,7 +19592,7 @@
     ],
     [
      "own entry",
-     "223",
+     "224",
      "metrics"
     ]
    ],
@@ -19030,7 +19763,7 @@
     ],
     [
      "own entry",
-     "223",
+     "224",
      "metrics"
     ]
    ],
@@ -19209,7 +19942,7 @@
     ],
     [
      "own entry",
-     "223",
+     "224",
      "metrics"
     ]
    ],
@@ -19377,7 +20110,7 @@
     ],
     [
      "own entry",
-     "223",
+     "224",
      "metrics"
     ]
    ],
@@ -25523,54 +26256,54 @@
    "rows": [
     [
      "EU Advanced",
-     396
+     398
     ],
     [
      "EU Main",
-     206
+     207
     ],
     [
      "EU Intermediate",
-     55
+     58
     ],
     [
      "NA Advanced",
-     -54
+     -55
     ],
     [
      "NA Main",
-     -333
+     -334
     ],
     [
      "NA Intermediate",
-     -390
+     -388
     ]
    ]
   },
   "top": {
-   "t": "highest NA ESEA fives · 2026-12-05",
+   "t": "highest NA ESEA fives · 2026-12-07",
    "rows": [
     [
      "Marsborne",
      "Advanced",
      "",
-     338,
+     336,
      "T4",
      null
     ],
     [
-     "Vagrants",
+     "LAG",
      "Advanced",
      "",
-     374,
+     371,
      "T4",
      null
     ],
     [
-     "PROJECT-1",
+     "Oblock Zone Wars",
      "Advanced",
      "",
-     413,
+     412,
      "T4",
      null
     ],
@@ -25586,20 +26319,20 @@
      "Desi Boyz v6",
      "Advanced",
      "",
-     422,
+     418,
      "T4",
      null
     ],
     [
-     "Villainous",
+     "team mouse",
      "Advanced",
      "",
-     435,
+     429,
      "T4",
      null
     ],
     [
-     "HoustonSpartans",
+     "MAZRAEA",
      "Advanced",
      "",
      450,
@@ -25607,15 +26340,7 @@
      null
     ],
     [
-     "Aura",
-     "Advanced",
-     "",
-     452,
-     "T4",
-     null
-    ],
-    [
-     "TakeFlyte",
+     "Reactor 9",
      "Advanced",
      "",
      454,
@@ -25623,17 +26348,25 @@
      null
     ],
     [
+     "Chicken Coop",
+     "Advanced",
+     "",
+     455,
+     "T4",
+     null
+    ],
+    [
      "TEAM 33",
      "Advanced",
      "",
-     480,
+     478,
      "T4",
      null
     ]
    ],
    "dec": 0
   },
-  "foot": "of 910 teams (290 ARK-rated, 620 ESEA fives) · 741 players tie the two scales",
+  "foot": "of 911 teams (290 ARK-rated, 621 ESEA fives) · 741 players tie the two scales",
   "x": 1
  },
  "Talent / TvE": {

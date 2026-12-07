@@ -1,0 +1,50 @@
+{
+ "_readme": "Where an undrafted rookie signs (scripts/research/mocks_dec07/udfa.py, prereg.md family U): conditional logit over the 32 teams on undrafted first deals 2017-25 (nflverse contracts), leave one draft out. dr = players the team drafted at his position group, local = his college within `miles` of the team. Need failed and is not in it. Rerun after each draft.",
+ "asof": "2026-12-07",
+ "drafts": [
+  2017,
+  2025
+ ],
+ "n": 4289,
+ "miles": 150,
+ "fit": {
+  "dr": -0.2155,
+  "local": 0.7213
+ },
+ "held": {
+  "dr": {
+   "gain": 0.01185,
+   "t": 5.45,
+   "won": 9,
+   "of": 9
+  },
+  "local": {
+   "gain": 0.01009,
+   "t": 3.82,
+   "won": 8,
+   "of": 9
+  }
+ },
+ "joint": {
+  "gain": 0.02194,
+  "t": 5.98,
+  "won": 8,
+  "of": 9
+ },
+ "need": {
+  "gain": -0.00019,
+  "t": -0.62,
+  "won": 5,
+  "of": 9,
+  "coef": 0.0808
+ },
+ "ruleBefore": {
+  "n": 288.0,
+  "top1": 0.0278,
+  "top3": 0.1354,
+  "top1Uniform": 0.0312,
+  "top3Uniform": 0.0938,
+  "z1": -0.34,
+  "z3": 2.43
+ }
+}

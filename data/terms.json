@@ -961,7 +961,13 @@
   "Trade%": {
    "n": "Trade chance",
    "d": "The chance this pick changes hands on draft night.",
-   "g": "Trade% (NBA)"
+   "g": "Trade% (NBA)",
+   "by": {
+    "hockey-prospects": {
+     "d": "The chance this pick changes hands on draft day.",
+     "g": "Trade% (NHL)"
+    }
+   }
   },
   "CON": {
    "n": "Consensus",
@@ -3693,6 +3699,11 @@
     "laursen_111"
    ],
    "part": false
+  },
+  "Sign%": {
+   "n": "Signing chance",
+   "d": "The chance he signs with this team if he goes undrafted.",
+   "g": "Sign% (UDFA)"
   }
  }
 }

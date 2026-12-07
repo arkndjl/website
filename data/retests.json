@@ -3346,6 +3346,106 @@
    "trigger": "after the bowls, when the 2019-25 PFN boards can be pulled again for scripts/cfb_fv_refit.mjs",
    "gate": "cfb_fv_refit.mjs harness with the cast term at WR and RB (teammate QB / OL talent from the CFBD 247 composite, PFN games x SNAPS_PER_GAME where snaps are missing), one draft class left out: ship at t >= 2 on within-position r with NFL AV and no loss on draft slot",
    "run_hint": "FV_CAST.spec in scripts/fetch_cfb.mjs fits WR and RB only on rows with 150+ snaps, and PFN lists games only for WR and RB in 2026, so the fit has n 0 and neither position takes a cast term; QB and TE fit as before"
+  },
+  {
+   "key": "nfl_udfa_team_terms",
+   "t": "NFL UDFA team: need, UDFA habit, picks made, bodies in the room and the college pipeline",
+   "sp": [
+    "NFL",
+    "CFB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026, 4,289 undrafted first deals 2017-25, conditional logit over the 32 teams, leave one draft out: need at his room t -0.62, 5 of 9 drafts (coef 0.0808); habit t 1.03, 7 of 9 drafts; picks made t 0.53, 5 of 9 drafts; habit at his position t 0.42, 6 of 9 drafts; bodies in the room t 1.37, 6 of 9 drafts; college pipeline t 0.97, 5 of 9 drafts; need before the draft's picks t 0.05, 5 of 9 drafts. Drafted at his position (t 5.45, 9 of 9 drafts) and a college within 150 miles (t 3.82, 8 of 9 drafts) passed and place the UDFA list",
+   "after": "nfl:draft:2027",
+   "lag": 21,
+   "trigger": "the 2027 draft's undrafted deals in the nflverse contracts file (a tenth class)",
+   "gate": "scripts/research/mocks_dec07/prereg.md family U: t by draft >= 2, more than half the drafts, Holm at .05 over the family",
+   "run_hint": "python3 scripts/research/mocks_dec07/udfa.py (pandas and pyarrow for the contracts parquet)"
+  },
+  {
+   "key": "nfl_trade_who_where",
+   "t": "NFL projected trades: who moves up (extra picks, trade-up habit) and which picks are moved up to (QB, the start of a day)",
+   "sp": [
+    "NFL",
+    "CFB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026, draft-day trade-ups 2010-26: who moves up, beside ln gap and division (368 trade-ups): extra picks in the next two rounds t 2.14, 10 of 16 drafts, trade-ups in the three drafts before t 2.04, 11 of 16 drafts, picks held t 1.46, 8 of 16 drafts, a first-year head coach t -3.08, 3 of 16 drafts. Which pick, beside round and place in the round: a QB taken t 0.51, 8 of 17 drafts (27% of round 1-2 QB picks were moved up to against 17% of the rest), a premium position t -3.41, 3 of 17 drafts, the first four picks of rounds 2 and 4 t 0.07, 10 of 17 drafts, picks 27-32 t -3.79, 4 of 17 drafts. None passed Holm over the eight",
+   "after": "nfl:draft:2027",
+   "lag": 21,
+   "trigger": "the 2027 draft in nflverse trades (an 18th draft); extra picks and the habit were the two near the line",
+   "gate": "scripts/research/mocks_dec07/prereg.md family T: t by draft >= 2, more than half the drafts, Holm at .05; a pass is sized on scripts/mock_trade_calib.mjs until the mock's share matches history",
+   "run_hint": "python3 scripts/research/mocks_dec07/trades.py"
+  },
+  {
+   "key": "nfl_need_weight",
+   "t": "NFL mock need weight: the fitted weight against the live .45",
+   "sp": [
+    "NFL",
+    "CFB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026, real picks 2020-25 among the 60 best left on the DraftTek final board (1037 picks), needs rebuilt for all six drafts now that the contracts file runs past 2022: need against none t 3.35 (5 of 6), the live .45 against none t 6.2 (6 of 6); the fitted weight 0.922 against .45 t 1.32, short of the gate. The argmax replay leans the other way (weight .2 gave teams their real positions more often than .45 in 5 of 6 drafts), so the weight stays",
+   "after": "nfl:draft:2027",
+   "lag": 21,
+   "trigger": "DraftTek final boards for 2026 and 2027 added to the replay (eight drafts)",
+   "gate": "prereg.md family W: the fitted weight's held-out log-lik over the live weight's at t by draft >= 2 and more than half the drafts, and the replay's team7 not worse",
+   "run_hint": "python3 scripts/draft_backtest.py && python3 scripts/draft_replay7.py && python3 scripts/research/mocks_dec07/needw.py"
+  },
+  {
+   "key": "nba_nhl_need_pick",
+   "t": "Positional need in NBA and NHL first-round picks (the NFL need term carried across)",
+   "sp": [
+    "NBA",
+    "NHL",
+    "CBB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026, round 1 picks 2011-26, position group taken against how set the team's room is (under-30 minutes share the season before, z): NBA 480 picks t -0.56, 10 of 16 drafts; NHL 483 picks t 0.13, 10 of 16 drafts. Both mocks stay best player left",
+   "due": "2027-07-15",
+   "trigger": "a need built from contracts or depth charts (who is signed for next season) in place of last season's minutes",
+   "gate": "prereg.md family N: t by draft >= 2, more than half the drafts, Holm over the two leagues, the sign away from a set room",
+   "run_hint": "python3 scripts/nba_draft_trades.py && python3 scripts/nhl_draft_trades.py && python3 scripts/research/mocks_dec07/need.py"
+  },
+  {
+   "key": "nba_udfa_local",
+   "t": "NBA UDFA team: a college near the team and players drafted at his position (the two NFL terms that passed)",
+   "sp": [
+    "NBA",
+    "CBB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026: deferred. The NFL UDFA test passed a college within 150 miles (t 3.82) and players drafted at his position (t 5.45); the NBA file of undrafted debuts (scripts/research/cbb_udfa_nov26/udfa_first.json, 452 players) has no college or position, so neither could be run. The Nov 26 NBA terms (habit t 1.7, picks made t -0.8) failed",
+   "due": "2027-01-15",
+   "trigger": "college and position joined to the undrafted debuts (the CBB careers kit by name)",
+   "gate": "conditional logit over the 30 teams, leave one draft out, t by draft >= 2 and more than half the drafts; a pass names a team on the NBA mock's UDFA list",
+   "run_hint": "scripts/research/cbb_udfa_nov26/team_test.py with the two columns added"
+  },
+  {
+   "key": "nfl_mock_trade_counts_late",
+   "t": "NFL mock projected trades: round 2 and round 7 counts against real drafts",
+   "sp": [
+    "NFL",
+    "CFB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026, the predictive mock over eight simulated orders (scripts/mock_trade_calib.mjs 8 pred 7) against nflverse trades 2015-25: trade-ups a draft by round 5.0, 4.8, 6.0, 4.9, 5.1, 1.6, 0 against 5.0, 6.9, 5.2, 4.1, 4.0, 2.8, 1.9 real; round 1 median jump 8 slots against 5, and a future pick in 13% of round 1 deals against 33%. Round 7 never trades and round 2 runs two short. Left as it is: eight orders are too few to set a bar on, and the December board is thin past round 5",
+   "due": "2027-03-15",
+   "trigger": "the post-combine board (more ranked players in rounds 5-7), 30 or more simulated orders",
+   "gate": "each round's count within one of the real average and the round 1 median jump within two slots, with the mock's real-pick accuracy (scripts/draft_replay7.py) not worse",
+   "run_hint": "node scripts/mock_trade_calib.mjs 30 pred 7"
   }
  ]
 }

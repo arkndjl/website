@@ -13,6 +13,10 @@ Order       Projected standings from the NHL page's 10,000 simulated seasons (da
 Predictive  Where they go: the best player left on the consensus board (Tankathon's rank) at every pick.
 Conviction  Our board: the best FV left (the mean NHL outcome, data/hockey.json), consensus rank breaking ties.
 Blended     The geometric mean of a player's consensus rank and FV rank.
+Trade%      Predictive mock only: the chance each pick changes hands on a draft day (scripts/nhl_draft_trades.py,
+            data/nhl_trade_fit.json: ln pick, its square, round 2 and ln picks the holder has in the two rounds; held
+            out by draft, 2008-26). The projected trades are the likeliest picks in each round, as many as the round's
+            expected count, as in the NBA mock (cbb_mock.py trade_odds). No partner is named.
 """
 import datetime as dt
 import json
@@ -67,6 +71,28 @@ def p_first(lot):
     return p
 
 
+def trade_odds(order):
+    """{pick: {p, proj}} from data/nhl_trade_fit.json; {} when the fit is missing or did not pass"""
+    try:
+        fit = json.load(open(os.path.join(ROOT, 'data', 'nhl_trade_fit.json')))
+    except (OSError, ValueError):
+        return {}, None
+    if not fit.get('ship'):
+        return {}, None
+    import nhl_draft_trades as NT
+    held = {}
+    for o in order:
+        held[o['team']] = held.get(o['team'], 0) + 1
+    out = {o['pick']: {'p': NT.trade_p(fit, o['pick'], o['round'], held[o['team']])} for o in order}
+    for rd in range(1, ROUNDS + 1):
+        R = sorted((o['pick'] for o in order if o['round'] == rd), key=lambda k: -out[k]['p'])
+        for x in R[:round(sum(out[k]['p'] for k in R))]:
+            out[x]['proj'] = True
+    meta = {k: fit[k] for k in ('drafts', 'picks', 'traded', 'rate', 'held', 'perRound')}
+    meta['expected'] = {f'R{rd}': round(sum(v['p'] for k, v in out.items() if (k - 1) // 32 + 1 == rd), 1) for rd in range(1, ROUNDS + 1)}
+    return {k: {'p': round(v['p'], 3), 'proj': v.get('proj', False)} for k, v in out.items()}, meta
+
+
 def run_mock(order, board, key):
     left = list(board)
     picks = []
@@ -104,10 +130,16 @@ def main():
     for i, b in enumerate(sorted(board, key=lambda b: (-b['fvx'], b['rk'])), 1):
         b['frk'] = i
     pred = run_mock(order, board, lambda b: (b['rk'], -b['fvx']))
+    tr, trmeta = trade_odds(order)
+    for k in pred:
+        if k['pick'] in tr:
+            k['trade'] = tr[k['pick']]
     conv = run_mock(order, board, lambda b: (-b['fvx'], b['rk']))
     blend = run_mock(order, board, lambda b: (math.sqrt(b['rk'] * b['frk']), b['rk']))
     out = {'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'year': H.get('year'), 'season': G['season'],
            'traded': sum(1 for o in order if o['team'] != o['orig']), 'lottery': lottery, 'pred': pred, 'blend': blend, 'conv': conv}
+    if trmeta:
+        out['trades'] = trmeta
     json.dump(out, open(OUT, 'w'), separators=(',', ':'))
     print('wrote', OUT, len(pred), 'picks', out['traded'], 'traded')
 
