@@ -558,7 +558,7 @@ def write_injuries(report):
 
 def cbb_bracket(pj, nc, names, abbr, logo, confs, sims):
     """data/brackets/cbb.json: the projected NCAA bracket (scripts/cbb_tourney.py project_bracket), four regions of
-    16 lines with the First Four, each game to the side more likely to reach the next round"""
+    16 lines with the opening round (First Four to 2026, Opening Round from 2027), each game to the side more likely to reach the next round"""
     import bracket as BK
     rk = ['bid', 'r32', 's16', 'e8', 'f4', 'final', 'champ']
     odds = {t: {k: v.get(k, 0.0) for k in rk} for t, v in nc.items() if v.get('bid', 0) >= 0.005 or t in pj['seed']}
@@ -569,7 +569,7 @@ def cbb_bracket(pj, nc, names, abbr, logo, confs, sims):
         sl = pj['slots'][r * 16:(r + 1) * 16]
         ff = [BK.game(a, b, seed, odds, 'bid', 'r32') for a, b in sl if b]
         cur = [BK.advance(a, b, odds, 'r32') if b else a for a, b in sl]
-        rounds = ([{'name': 'First Four', 'games': ff}] if ff else [])
+        rounds = ([{'name': pj.get('open', 'First Four'), 'games': ff}] if ff else [])
         for k in range(4):
             gs = [BK.game(cur[i], cur[i + 1], seed, odds, rk[k] if k else 'bid', rk[k + 1]) for i in range(0, len(cur), 2)]
             rounds.append({'name': rn[k], 'games': gs})
