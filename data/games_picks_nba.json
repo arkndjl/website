@@ -1,9 +1,9 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-07T02:56:02Z",
+ "asof": "2026-12-07T03:06:42Z",
  "recenter": {
-  "2026-12-07": 0.97
+  "2026-12-07": 0.98
  },
  "monitor": {
   "clocks": {
@@ -328,7 +328,7 @@
  },
  "model": {
   "asof": "2026-12-07T00:58:45Z",
-  "ageH": 2.0,
+  "ageH": 2.1,
   "stale": false
  },
  "picks": [],
@@ -474,7 +474,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 7189,
+  "snapshots": 7191,
   "buckets": [
    {
     "when": "24h+",
@@ -487,12 +487,12 @@
    },
    {
     "when": "6-24h",
-    "clvN": 1528,
+    "clvN": 1529,
     "clvRet": -0.0141,
-    "clvT": -4.48,
+    "clvT": -4.49,
     "clv": 0.51,
     "beat": 0.474,
-    "still": 0.359
+    "still": 0.36
    },
    {
     "when": "1-6h",
@@ -7149,9 +7149,14 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-07T02:56:02Z",
+ "checked": "2026-12-07T03:06:42Z",
  "nightCap": {
   "cap": 40.0,
-  "nights": {}
+  "nights": {
+   "2026-12-07": {
+    "raw": 0.25,
+    "scale": 1.0
+   }
+  }
  }
 }
