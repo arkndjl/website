@@ -210,7 +210,10 @@ def calibrated(h):
         for mk, m in R['sports'][sp]['markets'].items():
             if m.get('xcal'):
                 c = m['xcal']; top.append([f'{SP[sp]} {mk}', f"gap {c['gbar']:.2f}", '', round(c['b'] * 100, 2), f"a {pc(c['a'])}"])
-        x = R['sports'][sp]['markets']['total']['xcal']; tim = x['timing']; leak = x.get('leak') or leak
+        x = R['sports'][sp]['markets']['total'].get('xcal')
+        if not x:   # a total fit only at the close (NFL) has no calibration line
+            continue
+        tim = x['timing']; leak = x.get('leak') or leak
         ser.append({'n': SP[sp], 'pts': [[g, (x['a'] + x['b'] * (g - x['gbar'])) * 100] for g in range(0, 11, 2)]})
     return {
         'ab': 'Cal. edge',
