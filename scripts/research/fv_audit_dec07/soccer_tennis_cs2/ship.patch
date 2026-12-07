@@ -1,0 +1,138 @@
+--- a/scripts/tennis_prospects.py	2026-12-07 22:55:42.944176575 +0000
++++ b/scripts/tennis_prospects.py	2026-12-07 22:55:42.945667885 +0000
+@@ -727,14 +727,15 @@
+ 
+ 
+ 
+-# Tree blend: off for both tours (TREE_TOURS empty). The blend would make the headline mean half the hurdle's and half
+-# a gradient-boosted regression's on every design column the live rows carry (no leaks, no serve stats), moving
+-# P(any value) to hit the blended mean (and MU once P is 1). ATP on finished births: leave-one-birth-year-out MSE
+-# 24.84 -> 24.45 (t 4.9, 17/19), but on top of the unfinished-careers fit those trees add nothing (as-of t -0.55, 2/8).
+-# Trees trained on the unfinished rows too: as-of walk-forward 2011-18 MSE 20.24 -> 19.86 (t 2.7, 7/8, one-sided p .015
+-# on 7 df), a second form tried after the first failed and judged on the same seasons; counted with the sweep's other
+-# tests under Holm (15) it needs p <= .005 and fails. WTA fails the forward test. The grade is the linear hurdle alone.
+-TREE_TOURS = ()
++# Tree blend: on for ATP (Dec 7 2026), off for WTA. The headline mean is half the hurdle's and half a gradient-boosted
++# regression's on every design column the live rows carry (no leaks, no serve stats), moving P(any value) to hit the
++# blended mean (and MU once P is 1). ATP, trees trained on the same rows as the hurdle (finished + unfinished careers):
++# as-of walk-forward 2011-18 MSE 20.24 -> 19.86 (t 2.7, 7/8) on Nov 9, short of Holm then and registered for the 2026
++# year-end. Registered retest tennis_year_end, Dec 7 2026 (scripts/research/fv_audit_dec07/soccer_tennis_cs2): births
++# 1998 graded forward, linear hurdle MSE 30.34 -> blend 28.51 (t 3.09 by player, p .0011, passes Holm); against the
++# unfinished-careers hurdle as-of 2012-19, 31.80 -> 30.11 (t 3.59), rows graded 40+ 303.4 -> 273.1. WTA fails the
++# forward test (Nov 9) and stays the linear hurdle.
++TREE_TOURS = ('atp',)
+ TREE_W = .5
+ TREE_OUT = LEAKS + ['lefty', 'spw', 'rpw', 'stx', 'acer']
+ TREE_SET = dict(max_depth=3, learning_rate=.05, max_iter=300, min_samples_leaf=40, l2_regularization=1.0, random_state=0)
+--- a/scripts/cs2_players.py	2026-12-07 23:07:25.451290666 +0000
++++ b/scripts/cs2_players.py	2026-12-07 23:10:40.691824132 +0000
+@@ -476,7 +476,15 @@
+     np.maximum.at(lastd, M.p[m], M.d[m])
+     ok = (sm < T1_MAPS) & (r12 >= min_r) & (lastd >= T - recent)
+     return {"i": np.where(ok)[0], "th": th, "rise": th - th6, "r12": r12, "age": ages(M, pdir, T), "sm": sm,
+-            "ss": sa_share(M, T)}
++            "ss": sa_share(M, T), "vet": vet_pool(r12, lastd, sm, T, recent)}
++
++
++def vet_pool(r12, lastd, sm, T, recent=120):
++    """The S-tier pool a prospect's rating is read against (Dec 7 2026): active players (1,000+ rounds in the last
++    year, a map in the last `recent` days) with T1_MAPS+ S-tier maps. The rating has no fixed level (opponent credit
++    over 32 passes: the pool's mean moved 5.1 to 5.4 across the file, and the 12-month outcome is on another level
++    again), so the prospect line is fit on (rating - pool mean) / pool SD against the same players' next-year line."""
++    return (r12 >= 1000) & (lastd >= T - recent) & (sm >= T1_MAPS)
+ 
+ 
+ def sa_share(M, T):
+@@ -513,7 +521,11 @@
+         i = pr["i"][rf[pr["i"]] >= 600]
+         # reached T1: 20+ S-tier maps within the next year
+         reach = (s_maps(M, T + 365) - pr["sm"])[pr["i"]] >= T1_MAPS
++        vet = pr["vet"]
++        vf = vet & (rf >= 600)
++        mu, sd, muf, sdf = pr["th"][vet].mean(), pr["th"][vet].std() or 1.0, fut[vf].mean(), fut[vf].std() or 1.0
+         data.append({"T": T, "i": i, "th": pr["th"][i], "rise": pr["rise"][i], "age": pr["age"][i], "y": fut[i],
++                     "thz": (pr["th"][i] - mu) / sd, "yz": (fut[i] - muf) / sdf, "gz": (mu, sd),
+                      "ss": pr["ss"][i], "w": np.minimum(rf[i], 3000), "reach_all": reach, "th_all": pr["th"][pr["i"]],
+                      "rise_all": pr["rise"][pr["i"]], "ss_all": pr["ss"][pr["i"]]})
+     tune = [x for x in data if dt.date.fromordinal(x["T"]).isoformat() < HELD[0]]
+@@ -580,12 +592,48 @@
+                                                           if nm.count("+") == 2 else [nm])):
+             keep = nm
+             break
+-    return {"models": res, "keep": keep, "cuts": [dt.date.fromordinal(x["T"]).isoformat() for x in data],
++    return {"models": res, "keep": keep, "centred": centred_fit(tune, held, res[keep]),
++            "cuts": [dt.date.fromordinal(x["T"]).isoformat() for x in data],
+             "nTune": int(sum(len(x["y"]) for x in tune)),
+             "reach": {"w": [round(float(v), 4) for v in wr], "tShare": t_ss, "ll": round(llh, 4), "llBase": round(llb, 4),
+                       "rate": round(float(yrh.mean()), 3), "n": int(len(yrh))}}
+ 
+ 
++CENTRED = ["thz", "age", "ss"]
++
++
++def centred_fit(tune, held, kept):
++    """The prospect line on ratings centred on the S-tier pool (vet_pool): z of the next-year rating among the pool's
++    next-year ratings from z now, age and S/A share. Scored on the held cutoffs as FV reached (50 + 10 z of the
++    outcome) against the kept raw-rating line read the way the board reads it (50 + 10 x (projection - pool mean) /
++    pool SD). Used when it beats that line (t <= -2 over players) with no bias (|t| < 2 over players). First run Dec 7 2026, fit on the 2024-10
++    cutoff and scored on 2025-10 (no shared outcome window): squared error 30.98 -> 24.64 (t -6.76), bias 2.63 FV
++    (t 13.1) -> 0.33 (t 1.68), top tenth 28.99 -> 21.82 (scripts/research/fv_audit_dec07/soccer_tennis_cs2/cs2_c1.py)."""
++    def stack(xs):
++        X = np.concatenate([np.column_stack([np.ones(len(x["y"]))] + [np.nan_to_num(x[k] - (22 if k == "age" else 0))
++                                                                      for k in CENTRED]) for x in xs])
++        return X, np.concatenate([x["yz"] for x in xs]), np.concatenate([x["w"] for x in xs])
++    X, yz, w = stack(tune)
++    b = ols(X, yz, w)
++    Xh, yh, wh = stack(held)
++    raw = np.concatenate([(np.column_stack([np.ones(len(x["y"]))] + [np.nan_to_num(x[k] - (22 if k == "age" else 0))
++                                                                      for k in kept["cols"]]) @ np.array(kept["b"])
++                           - x["gz"][0]) / x["gz"][1] for x in held])
++    e1, e0 = 10 * (yh - Xh @ b), 10 * (yh - raw)
++    # a player is in several cutoffs with shared outcome months, so both t values are over players, not rows
++    _, g = np.unique(np.concatenate([x["i"] for x in held]), return_inverse=True)
++    k = np.bincount(g)
++
++    def tp(v):
++        m = np.bincount(g, v) / k
++        return float(m.mean() / (m.std() + 1e-12) * math.sqrt(len(m)))
++    t, tb = tp(wh * (e1 ** 2 - e0 ** 2)), tp(wh * e1)
++    return {"cols": CENTRED, "b": [round(float(v), 4) for v in b], "n": int(len(yh)), "players": int(len(k)),
++            "mseFV": [round(float((wh * e0 ** 2).sum() / wh.sum()), 2), round(float((wh * e1 ** 2).sum() / wh.sum()), 2)],
++            "biasFV": [round(float((wh * e0).sum() / wh.sum()), 2), round(float((wh * e1).sum() / wh.sum()), 2)],
++            "t": round(t, 2), "tBias": round(tb, 2), "use": bool(t <= -2 and abs(tb) < 2)}
++
++
+ def nick_index(M, bo3):
+     """(nick key, team key) -> player id index and nick key -> the index with the most maps (Valve rosters are nicks)."""
+     by = defaultdict(lambda: defaultdict(int))
+@@ -966,11 +1014,21 @@
+     # 300-999 band held out (t -6.5 at 600-999, -3.5 at 300-599 vs the band constant; bias vs the live pool's t -0.2;
+     # mostly C/D-tier players t -6.3; scripts/cs2_prospects_lowtier_research.py)
+     actp = (r12 >= PRO_MIN_R) & np.array([M.d[lastrow[i]] >= T - 120 if i in lastrow else False for i in range(len(M.pids))])
++    # the centred line (centred_fit), when the fit says it beats the raw-rating line: z among the S-tier pool, back on
++    # today's rating level through the pool's mean and SD
++    cen = pf.get("centred") if (pf.get("centred") or {}).get("use") else None
++    if cen:
++        lastd = np.array([M.d[lastrow[i]] if i in lastrow else 0 for i in range(len(M.pids))])
++        vet = vet_pool(r12, lastd, sm, T)
++        muv, sdv = float(np.mean(th[vet])), float(np.std(th[vet]) or 1)
+     for i in sorted(np.where(actp)[0], key=lambda i: -th[i]):
+         if sm[i] >= T1_MAPS:
+             continue
+         x = {"th": th[i], "rise": th[i] - th6[i], "age": (age[i] - 22) if age[i] == age[i] else 0.0, "ss": ss[i]}
+         proj = keep["b"][0] + sum(b * x[k] for b, k in zip(keep["b"][1:], keep["cols"]))
++        if cen:
++            x["thz"] = (th[i] - muv) / sdv
++            proj = muv + sdv * (cen["b"][0] + sum(b * x[k] for b, k in zip(cen["b"][1:], cen["cols"])))
+         r = row(i)
+         r["proj"] = round(float(a / 2 * (proj - mu1)), 2)
+         r["fv"] = fv_of(proj, mu1, sd1)
+@@ -988,7 +1046,7 @@
+            "first": dt.date.fromordinal(int(M.gd.min())).isoformat(), "nMaps": len(M.games), "nPool": int(act.sum()),
+            "repl": round(a / 2 * (repl - mu1), 2), "t1sd": round(a / 2 * sd1, 2), "board": board, "prospects": pros,
+            "fit": {k: fitj.get(k) for k in ("beta", "r2", "params", "score", "tune", "held", "aging", "game")}}
+-    out["fit"]["prospects"] = {k: pf.get(k) for k in ("models", "keep", "reach", "cuts", "nTune")}
++    out["fit"]["prospects"] = {k: pf.get(k) for k in ("models", "keep", "centred", "reach", "cuts", "nTune")}
+     # ESEA-only prospects: only once scripts/esea_pro_history.py's standing retest passes (data/esea_pro_test.json)
+     try:
+         et = json.loads((ROOT / "data" / "esea_pro_test.json").read_text())

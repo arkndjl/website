@@ -1,0 +1,197 @@
+{
+ "asof": "2026-12-07",
+ "results": {
+  "tennis_year_end": {
+   "d": "2026-12-07",
+   "v": "part shipped",
+   "e": "atp_tree_forward passed (births 1998 forward MSE 30.34 to 28.51, t 3.09, p .0011; Holm passed). gapmx and recency_h4 ATP passed their own gates and missed Holm; gluck, wta_age_top_slope and recency_h4 WTA failed.",
+   "files": "scripts/research/fv_audit_dec07/soccer_tennis_cs2/tn_yearend.json, scripts/research/fv_audit_dec07/soccer_tennis_cs2/tn_tree_td.json"
+  },
+  "soccer_lg_unrated": {
+   "d": "2026-12-07",
+   "v": "deferred",
+   "e": "rows not on hand (dump rebuild over 45 minutes); see soccer_lg_unrated_rescope"
+  },
+  "cs2_prov_drivers": {
+   "d": "2026-12-07",
+   "v": "waiting",
+   "e": "trigger not met: season 55 joins the held seasons about Dec 16; watch file keep null"
+  },
+  "esea_only_fv": {
+   "d": "2026-12-07",
+   "v": "waiting",
+   "e": "trigger not met: tune 53 of 120, held 32 of 60 (Dec 5)"
+  }
+ },
+ "add": [
+  {
+   "key": "tennis_gapmx_2027",
+   "t": "Tennis prospects: gap to the best rating of his age (gapmx)",
+   "sp": "tennis",
+   "ar": "prospect FV",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026 year-end retest: ATP gain .106 (t 2.25, p .018, 15 of 20 birth years), WTA .097 (t 2.21, p .020, 15 of 20), forward top 50 not worse on either tour. Passed its own gate and missed Holm over the family of five (p .0183 against .0167).",
+   "due": "2027-12-06",
+   "trigger": "Births 1999 complete at the 2027 year-end ranking.",
+   "gate": "Same as registered: birth-year-out gain t >= 2 on both tours, wins in most folds, forward top 50 not worse, Holm inside the year-end family.",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/soccer_tennis_cs2/tn_yearend.py with folds 1979-99 after tn_common.py reads the 2027 year-end ranks"
+  },
+  {
+   "key": "tennis_recency_h4_atp_2027",
+   "t": "Tennis prospects: four-season recency weights (ATP)",
+   "sp": "tennis",
+   "ar": "prospect FV",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026: ATP gain .391 (t 2.31, p .0205, 9 of 12), top 50 37.81 to 37.83, births 1998 +1.20; missed Holm. WTA failed (t .11, births 1998 -.77).",
+   "due": "2027-12-06",
+   "trigger": "Births 1999 complete at the 2027 year-end ranking.",
+   "gate": "Registered gate, ATP only: t >= 2, top 50 not worse, the newest birth year better, Holm inside the family.",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/soccer_tennis_cs2/tn_yearend.py (recency block)"
+  },
+  {
+   "key": "tennis_gluck_2027",
+   "t": "Tennis prospects: Glicko rating inputs (gluck)",
+   "sp": "tennis",
+   "ar": "prospect FV",
+   "kind": "retest",
+   "how": "watch",
+   "was": "Dec 7 2026: ATP gain .105, t 1.95, 9 of 20 (failed). WTA gain .186, t 2.67, 13 of 20, but the forward top 50 was worse by .084 (failed).",
+   "due": "2027-12-06",
+   "trigger": "Births 1999 complete at the 2027 year-end ranking.",
+   "gate": "Registered gate.",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/soccer_tennis_cs2/tn_yearend.py"
+  },
+  {
+   "key": "tennis_wta_young_bands",
+   "t": "WTA prospects: grades of 50-55 and ages under 20 run high",
+   "sp": "tennis",
+   "ar": "prospect FV",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026 diagnostic, birth-year-out: WTA rows graded 50-55 given 52.1, became 46.9 (t -2.5); graded 40+ at 18-19 -3.5 (t -2.6), at 19-20 -2.9 (t -2.4), at 21-22 +2.7 (t 3.4). The age x top slope failed (t 1.32). ATP rows graded 40+ at 14-17 ran 12.1 low (t 3.6, n 30).",
+   "after": "tennis:refit:2027",
+   "trigger": "Next tennis refit.",
+   "gate": "A registered age x grade form: birth-year-out t >= 2, forward birth year agrees, top 50 not worse.",
+   "run_hint": "calibration tables in scripts/research/fv_audit_dec07/soccer_tennis_cs2/tn_yearend.json"
+  },
+  {
+   "key": "tennis_atp_recent_births_hot",
+   "t": "ATP prospects: births 1994-98 graded 40+ became 3 to 8 FV less",
+   "sp": "tennis",
+   "ar": "prospect FV",
+   "kind": "retest",
+   "how": "watch",
+   "was": "Dec 7 2026: finished-births fit, rows graded 40+: births 1994-97 given 49.5, became 46.5 (t -2.3); births 1998 forward given 49.8, became 42.0 (t -2.8, 19 players). The unfinished-careers fit plus trees still gave 48.0 against 40.2 on 60 rows. Outcomes of these births miss ages 28 on.",
+   "due": "2027-12-06",
+   "trigger": "Births 1999 complete at the 2027 year-end ranking; check again with ages 28 to 30 on file.",
+   "gate": "Diagnostic: bias of rows graded 40+ inside 2 standard errors on the two newest finished birth years.",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/soccer_tennis_cs2/tn_tree_td.py"
+  },
+  {
+   "key": "soccer_lg_unrated_rescope",
+   "t": "Soccer prospects: unrated leagues (re-scope of soccer_lg_unrated)",
+   "sp": "soccer",
+   "ar": "prospect FV",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026: not run (the rows need the Transfermarkt dump, over 45 minutes). lg_share left the linear half at the Nov 11 fit (t 1.5, 5 of 8) and lives only in the trees; about 22 of the board's top 2,000 play mainly in the named unrated senior leagues.",
+   "after": "soccer:refit:2027",
+   "trigger": "Next soccer prospect refit with the dump on the runner.",
+   "gate": "As registered for soccer_lg_unrated; if under 30 board players are touched, close it.",
+   "run_hint": "python3 scripts/soccer_prospects.py --fit with the league table extended"
+  },
+  {
+   "key": "soccer_prospect_oof_rows",
+   "t": "Soccer prospects: save cohort-out rows at the fit",
+   "sp": "soccer",
+   "ar": "prospect FV",
+   "kind": "data",
+   "how": "hand",
+   "was": "Dec 7 2026: the fit file keeps only band scorecards (slope 1.01, bias -.04), so FV given against reached by position, age and league tier could not be cut. The frozen past file is selected on outcome.",
+   "after": "soccer:refit:2027",
+   "trigger": "Next soccer prospect refit.",
+   "gate": "No gate: --fit writes player, season, age, position group, league, cohort-out grade, odds and outcome to scripts/data.",
+   "run_hint": "scripts/soccer_prospects.py --fit"
+  },
+  {
+   "key": "soccer_odds_p50_hinge",
+   "t": "Soccer prospects: P(50+) cold at 30-39 and hot at 50-54",
+   "sp": "soccer",
+   "ar": "prospect odds",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Scorecard at the Nov 11 fit: P(50+) .058 given against .078 at FV 30-34, .133 against .168 at 35-39, .689 against .592 at 50-54 (CI .547 to .635); P(60+) .237 against .183 at 50-54; P(30+) .914 against .831 at 40-44. The hinge failed at t 1.8 on Oct 26, before the tree blend.",
+   "after": "soccer:refit:2027",
+   "trigger": "Next soccer prospect refit.",
+   "gate": "Cohort-out log loss t <= -2 for the odds with the hinge, bands inside their intervals.",
+   "run_hint": "ODDS_HINGES in scripts/soccer_prospects.py"
+  },
+  {
+   "key": "soccer_unfinished_training",
+   "t": "Soccer prospects: training on unfinished careers",
+   "sp": "soccer",
+   "ar": "prospect FV",
+   "kind": "retest",
+   "how": "hand",
+   "was": "The ATP form trained on unfinished careers passed forward twice (Nov 9, and Dec 7 2026: 35.49 to 31.80, t 3.90). Soccer trains on 2013-20 seasons only, so young ages come from 2013-15. The Nov 9 soccer run could not be made.",
+   "after": "soccer:refit:2027",
+   "trigger": "Next soccer prospect refit with the dump on the runner.",
+   "gate": "As-of walk-forward by season, t >= 2 clustered by cohort, top band not worse.",
+   "run_hint": "td_hurdle in scripts/tennis_prospects.py is the pattern"
+  },
+  {
+   "key": "cs2_prospect_centred_gap",
+   "t": "CS2 prospects: centred line on a second pair of cutoffs",
+   "sp": "cs2",
+   "ar": "prospect FV",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026 (C1): the line on ratings centred on the S-tier pool, fit on the 2024-10 cutoff and scored on 2025-10 (666 players): squared error in FV 30.98 to 24.64 (t -6.76), bias 2.63 to .33 (t 1.68), top tenth 28.99 to 21.82. One split and a proxy pool. On the script's own split (775 players) 28.77 to 26.32, t -4.47, bias t 1.79.",
+   "after": "cs2:season:2027",
+   "trigger": "A cutoff 12 months after the last fit cutoff with a full outcome year, inside the lockbox rule (season-end scoring only for windows past Nov 11 2026).",
+   "gate": "Same gate: t <= -2 over players, bias |t| < 2, top tenth not worse.",
+   "run_hint": "python3 scripts/research/fv_audit_dec07/soccer_tennis_cs2/cs2_c1.py with the later cutoffs"
+  },
+  {
+   "key": "cs2_reach_centred",
+   "t": "CS2 prospects: T1% on a centred rating",
+   "sp": "cs2",
+   "ar": "prospect odds",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 7 2026: the stored reach line was fit on ratings with 6 opponent passes and read 32-pass ratings: mean T1% .777 over 416 prospects against a held rate of 5.5%. The refit gives about .20. The reach line still reads the raw rating, whose level moved 2.58 to 2.94 across the file.",
+   "after": "cs2:fit:2027-01",
+   "trigger": "Next CS2 player fit.",
+   "gate": "Held log loss t <= -2 against the raw-rating reach line, mean given inside 2 standard errors of the rate.",
+   "run_hint": "reach_fit in scripts/cs2_players.py prospect_fit"
+  },
+  {
+   "key": "cs2_fit_params_guard",
+   "t": "CS2: fail the build when the rating settings and the fitted lines differ",
+   "sp": "cs2",
+   "ar": "pipeline",
+   "kind": "guard",
+   "how": "hand",
+   "was": "Dec 1 to Dec 7 2026: 32 opponent passes shipped with only --game rerun, so the prospect, reach and aging lines (fit at 6 passes) graded prospects 4.5 FV low (5.9 in the top 25).",
+   "due": "2026-12-14",
+   "trigger": "With the refit.",
+   "gate": "No gate: store the params each block was fit on and stop build() when they differ from params.",
+   "run_hint": "scripts/cs2_players.py fit() / build()"
+  },
+  {
+   "key": "cs2_lockbox_cutoffs",
+   "t": "CS2: cap fit cutoffs so outcome windows stay before Nov 11 2026",
+   "sp": "cs2",
+   "ar": "lockbox",
+   "kind": "guard",
+   "how": "hand",
+   "was": "prospect_fit, aging_fit and cs2_proj_research walk cutoffs to last - 365 and the keep rule reads the held ones. From the Feb 1 2027 monthly fit the 2026-01-01 cutoff's outcome year runs past Nov 11 2026.",
+   "due": "2027-01-25",
+   "trigger": "Before the Feb 1 2027 fit.",
+   "gate": "No gate: cutoffs with T + 365 after 2026-11-10 are left out of tuning and selection until season-end scoring.",
+   "run_hint": "the cuts loop in prospect_fit"
+  }
+ ]
+}

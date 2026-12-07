@@ -1,0 +1,94 @@
+[
+ {
+  "key": "cbb_nba_rung_two_way",
+  "t": "CBB FV scale: the 30 rung (reached the NBA) since two-way contracts",
+  "sp": [
+   "CBB"
+  ],
+  "ar": "fv",
+  "kind": "deferred",
+  "how": "hand",
+  "was": "diagnostic, Dec 7 2026: NBA players a college exit class 59.7 (2009-15) to 88.3 (2017-20), undrafted ones 16 to 39, careers under 50 games 16 to 35; the 2009-16 fit graded forward left the 2017-20 preseason boards' ranks 26 to 100 3.4 FV under (t 7.6 on ranks 51 to 100) and gave the top 100 a 54% NBA chance where 67% played; draft-day exits graded 30 to 39 became 3.4 over their grade (t 11.1). A window refit with the class held out did not fix it (cbb_pre_group_drift, failed Dec 7)",
+  "due": "2027-01-31",
+  "trigger": "Noah's call on the scale first (does a two-way cup of coffee count as FV 30+, or does the rung need a floor such as 50 games or 500 minutes in the first six seasons), then the lowest rung of both board models refit on the 2013-20 boards with the six-season outcome",
+  "gate": "walk forward by season (fit on boards that ended at least four seasons before the scored one): ranked probability score and squared error on the top 300 of the 2019-20 boards t <= -2 by class, the NBA share given against became within 3 points on the top 100, top 25 not worse; a pass reruns cbb_draftday.py, cbb_live_cal.py, cbb_past_end.py and fv_dist_fit.py --cbb",
+  "run_hint": "scripts/research/fv_audit_dec07/cbb_players/cuts.py (rank band and odds tables), t1.py"
+ },
+ {
+  "key": "cbb_intl_era_drift",
+  "t": "International draft-day FV: the 2015-20 classes against the 2009-14 line",
+  "sp": [
+   "CBB"
+  ],
+  "ar": "fv",
+  "kind": "deferred",
+  "how": "hand",
+  "was": "diagnostic, Dec 7 2026: the outcome line fit on the 2009-14 internationals (b 1.465) graded the 2015-20 classes' 30+ group 40.0 and they became 35.3 (n 53, under in 6 of 6 classes, t -4.6); against the shipped pooled line (b 1.338) the same era is 3.0 over (n 49, t -2.9) where D-I draft-day grades of the same exits are within 1; June top-30 internationals became 47.5 in 2009-14 (n 19) and 41.8 in 2015-20 (n 27). No point-in-time test is possible on two halves",
+  "after": "nba:champ:2027",
+  "lag": 30,
+  "trigger": "the 2021 international class reaches six NBA seasons: refit cbb_intl.py with the folds cut by draft class instead of by player, and the line (beta, omap) on the latest eight mature classes against all of them",
+  "gate": "walk forward (line from classes that ended six seasons before the scored one) squared error on internationals graded 30+ in the 2018-21 classes t <= -2 by class and the top 15 by June rank not worse; a pass moves the live international grades and the all-time rows together",
+  "run_hint": "scripts/research/fv_audit_dec07/cbb_players/cuts.py (international tables); scripts/cbb_draftday.py intl_rows"
+ },
+ {
+  "key": "cbb_ret_ftr_drop",
+  "t": "CBB returner FV: free throw rate out of the drivers",
+  "sp": [
+   "CBB"
+  ],
+  "ar": "fv",
+  "kind": "retest",
+  "how": "hand",
+  "was": "Dec 7 2026, read beside a registered joint test and not registered alone: without ftr the top 300 squared error fell .08 on the 2009-16 boards with the class held out (t -2.33, 5 of 8) and .06 forward on 2017-20 (t -2.19, 4 of 4); the joint drop of on3, ftr, rim, power and newcomer top5 failed (forward +1.52, t 1.85), on3 alone is needed (forward +.65 without it, t 2.56), rim, power and top5 moved nothing either way",
+  "due": "2027-07-15",
+  "trigger": "the next full cbb_fit.py refit (selection rerun): ftr, rim, power and newcomer top5 each dropped alone, registered before the run",
+  "gate": "per driver, top 300 squared error on the 2017-21 boards (six-season outcome) not worse without it at t < 2 and the 2009-16 class-held-out error not worse: then it leaves the candidates; Holm over the four",
+  "run_hint": "scripts/research/fv_audit_dec07/cbb_players/t2.py"
+ },
+ {
+  "key": "cbb_draftday_fr_top",
+  "t": "Draft-day FV: one-and-done exits graded 45+",
+  "sp": [
+   "CBB"
+  ],
+  "ar": "fv",
+  "kind": "retest",
+  "how": "hand",
+  "was": "Dec 7 2026: freshman exits graded 45+ on draft day became 1.8 under with the class held out (53.3 given, 51.5 became, n 47, t -1.9) and 3.0 under forward on the six-season outcome (52.2, 49.2, n 45, t -5.4); a map of their own lost (t .60, 1 of 5 folds) and a shrink above 45 (b .94) tied held out (t .44) and won forward (t -2.04, 3 of 4)",
+  "after": "nba:champ:2027",
+  "lag": 30,
+  "trigger": "the 2021 exits reach six NBA seasons (a fifth forward class)",
+  "gate": "the shrink above 45 for freshman exits, fit on 2009-16 finals: squared error on finals graded 30+ in the 2017-21 exits t <= -2 by class and 4 of 5, the 45+ band not worse",
+  "run_hint": "scripts/research/fv_audit_dec07/cbb_players/t3.py"
+ },
+ {
+  "key": "cbb_dob_exact_top300",
+  "t": "CBB board: day-precise birth dates for the top 300",
+  "sp": [
+   "CBB"
+  ],
+  "ar": "players",
+  "kind": "data",
+  "how": "hand",
+  "was": "Dec 7 2026: Barttorvik's file carries a day-precise birth date for 29% of 2025-26 players (86% in 2011-12; the rest are Oct 15 of a year) and the live board has one for 34% of rows, 84% of the top 300 and 71% of the top-300 newcomers. Swapping the exact date for the year-only one on the 2017-20 boards moved returners graded 30+ by 1.4 FV on average (14 of 120 by 3 or more) and raised their squared error 182.8 to 192.4. The no-date fallback (18.6 plus years in college) reads 0.82 years young",
+  "due": "2027-01-15",
+  "trigger": "scripts/cbb_dob.py pointed at the top 300 rows with ageEst set (49 on Dec 7), hand pins in data/dob_overrides.json for the rest; the fallback constant set from the class medians of dated players",
+  "gate": "every top-100 row and 95% of the top 300 carry a day-precise date; the fallback's mean error against dated players within 0.1 years",
+  "run_hint": "scripts/research/fv_audit_dec07/cbb_players/gaps.py"
+ },
+ {
+  "key": "cbb_live_k_after_refit",
+  "t": "CBB live board: the minutes weights refit on the Nov 26 model",
+  "sp": [
+   "CBB"
+  ],
+  "ar": "fv",
+  "kind": "retest",
+  "how": "hand",
+  "was": "data/cbb_live_fit.json is dated Nov 3 2026 (k 63 newcomers, 128 returners, the reconstruction and the xXPM weights), before the Nov 26 refit put pXPM into the returner drivers and took last-season BPM out; the Dec 2 live maps were fit on top of it (data/cbb_live_cal.json fit stamps cbb_fit Nov 26, cbb_live_fit Nov 3). Not rerun Dec 7: no game logs in the audit container",
+  "due": "2026-12-16",
+  "trigger": "python3 scripts/cbb_live_backtest.py on the current cbb_fit.json, with cbb_odds_minutes_spread (same rows)",
+  "gate": "k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
+  "run_hint": "scripts/cbb_live_backtest.py; scripts/research/cbb_fvdist_dec02/build.py"
+ }
+]

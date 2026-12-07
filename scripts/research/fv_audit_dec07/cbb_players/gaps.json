@@ -1,0 +1,125 @@
+{
+ "missing birth date": {
+  "2017-20 forward": {
+   "returners": 11941,
+   "age error sd (estimate - true)": 0.74,
+   "mean": -0.82,
+   "graded 30+": 120,
+   "headline move sd, graded 30+": 3.47,
+   "mean abs move 30+": 2.84,
+   "moves of 3+ FV, graded 30+": 49,
+   "squared error, estimate less true age, graded 30+ by season": [
+    10.4,
+    -7.58,
+    16.65,
+    24.46
+   ],
+   "t": 1.61,
+   "mse true age, estimated age": [
+    182.8,
+    193.0
+   ]
+  },
+  "2021-26 (no outcome, grade moves only)": {
+   "returners": 20212,
+   "age error sd (estimate - true)": 0.69,
+   "mean": -0.85,
+   "graded 30+": 152,
+   "headline move sd, graded 30+": 3.17,
+   "mean abs move 30+": 2.72,
+   "moves of 3+ FV, graded 30+": 61
+  }
+ },
+ "unboarded map: grade spread at equal E among boarded rows": {
+  "E 21-23": {
+   "n": 115,
+   "grade sd at equal E": 0.26,
+   "median jump between neighbours": 0.06,
+   "max jump": 0.36
+  },
+  "E 23-25": {
+   "n": 36,
+   "grade sd at equal E": 0.18,
+   "median jump between neighbours": 0.03,
+   "max jump": 0.91
+  },
+  "E 25-27": {
+   "n": 34,
+   "grade sd at equal E": 0.24,
+   "median jump between neighbours": 0.2,
+   "max jump": 1.12
+  },
+  "E 27-30": {
+   "n": 17,
+   "grade sd at equal E": 0.12,
+   "median jump between neighbours": 0.11,
+   "max jump": 0.43
+  },
+  "E 30-35": {
+   "n": 31,
+   "grade sd at equal E": 0.29,
+   "median jump between neighbours": 0.21,
+   "max jump": 0.97
+  },
+  "E 35-45": {
+   "n": 50,
+   "grade sd at equal E": 1.67,
+   "median jump between neighbours": 0.39,
+   "max jump": 4.23
+  }
+ },
+ "live board gaps (static/data/cbb-all.json)": {
+  "all": {
+   "n": 5567,
+   "birth date on file": 0.337,
+   "no recruiting grade": 0.725,
+   "no weight": 409,
+   "no line this season": 570,
+   "provisional (src bt)": 75
+  },
+  "top 300": {
+   "n": 300,
+   "birth date on file": 0.837,
+   "no recruiting grade": 0.14,
+   "no weight": 14,
+   "no line this season": 13,
+   "provisional (src bt)": 7
+  },
+  "top 100": {
+   "n": 100,
+   "birth date on file": 0.91,
+   "no recruiting grade": 0.04,
+   "no weight": 8,
+   "no line this season": 4,
+   "provisional (src bt)": 0
+  },
+  "headline 30+": {
+   "n": 127,
+   "birth date on file": 0.874,
+   "no recruiting grade": 0.063,
+   "no weight": 9,
+   "no line this season": 4,
+   "provisional (src bt)": 0
+  }
+ },
+ "year-only birth date (Barttorvik Oct 15 stand-in) in place of the exact one, 2017-20 returners": {
+  "returners with an exact date": 9337,
+  "year-only age error sd": 0.26,
+  "mean": 0.01,
+  "graded 30+": 120,
+  "headline move sd 30+": 1.81,
+  "mean abs move": 1.44,
+  "moves 3+": 14,
+  "mse exact, year-only": [
+   182.8,
+   192.4
+  ]
+ },
+ "exact birth dates in the kit by season": {
+  "2012": "86%",
+  "2016": "78%",
+  "2020": "70%",
+  "2024": "46%",
+  "2026": "29% (71% year-only, 14 players none)"
+ }
+}

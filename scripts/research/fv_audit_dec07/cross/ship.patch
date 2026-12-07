@@ -1,0 +1,20 @@
+--- a/scripts/hockey_prospects.py	2026-12-07 22:53:38.219372858 +0000
++++ b/scripts/hockey_prospects.py	2026-12-07 22:53:38.229781362 +0000
+@@ -961,6 +961,11 @@
+            'nhleSlot': [round(float(v), 3) for v in nb], 'nhleK': NHLE_K, 'odds': odds_fit(p0, y),
+            'abs': {'cols': ABS, 'coef': [round(float(v), 5) for v in babs], 'k': CS_K, 'mean': round(Smean, 3),
+                    'byClass': {str(c): round(v, 2) for c, v in S.items()}}}
++    # the held-out scorecard (the fv model tab's fvcard window reads it) is built from the same out-of-class grades:
++    # write it with every fit, so a refit cannot drop the key (the Nov 28 2026 refit did, and the window drew nothing)
++    from fv_scorecard import card
++    out['scorecard'] = card(p0, y, cls=cls, note=f'{len(tr):,} draft picks {FIRST}-{LAST_FIT}, each graded by a fit that left his draft class out; '
++                            'outcome: the FV his first NHL seasons earned on pWAR; tier odds from a logistic on that grade, also class-out')
+     json.dump(out, open(FIT, 'w'), indent=1)
+     json.dump({'asof': out['asof'], 'k': COMP_K, 'stages': pools}, open(COMPS, 'w'), separators=(',', ':'))
+     print('rank2slot', out['rank2slot'], 'nhleSlot', out['nhleSlot'], 'comp pools', {k: len(v['rows']) for k, v in pools.items()})
+
+# Not a model change: restores a display key. Apply with `patch -p1 < scripts/research/fv_audit_dec07/cross/ship.patch`
+# from the repo root, then put the key back in the live fit without refitting anything:
+#   python3 scripts/hockey_prospects.py --scorecard      (frozen rows, about a minute; writes only data/hockey_fit.json "scorecard")
+# The table it writes is the one saved in scripts/research/fv_audit_dec07/cross/hockey_scorecard.json
+# (2,541 picks, slope .997, mean miss 0.0).

@@ -106,5 +106,7 @@ if __name__ == '__main__':
               'drafted': int(sum(r['drafted'] for r in rows)), 'P4': ['SEC', 'Big Ten', 'Big 12', 'ACC', 'Pac-12'],
               'test': json.load(open(os.path.join(ROOT, 'scripts', 'research', 'backups_nov18', 'results.json')))['primary']
               if os.path.exists(os.path.join(ROOT, 'scripts', 'research', 'backups_nov18', 'results.json')) else None})
+    # the sitter slopes (scripts/research/fv_audit_dec07/recruits_prov/t2_years.py --roster --write) are fit apart and kept
+    if os.path.exists(OUT) and json.load(open(OUT)).get('years'): m['years'] = json.load(open(OUT))['years']
     json.dump(m, open(OUT, 'w'), indent=1)
     print('wrote', OUT, 'rows', m['n'], 'drafted', m['drafted'])

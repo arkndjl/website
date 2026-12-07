@@ -1,0 +1,519 @@
+{
+ "T1": {
+  "draft": {
+   "mse0": 87.245,
+   "mse1": 86.752,
+   "gain": 0.494,
+   "t": 3.19,
+   "wins": 10,
+   "of": 12,
+   "coef": 1.203,
+   "nz": 2539,
+   "dTopMse": -0.638,
+   "dTopRho": 0.0052,
+   "dFwdMse": -0.716,
+   "dFwdTopMse": -0.717,
+   "pass": true
+  },
+  "k1": {
+   "mse0": 78.774,
+   "mse1": 78.482,
+   "gain": 0.292,
+   "t": 2.17,
+   "wins": 10,
+   "of": 12,
+   "coef": 0.963,
+   "nz": 2539,
+   "dTopMse": -0.402,
+   "dTopRho": 0.0026,
+   "dFwdMse": -0.501,
+   "dFwdTopMse": -0.768,
+   "pass": true
+  }
+ },
+ "T2": {
+  "k2 eur": {
+   "mse0": 68.381,
+   "mse1": 67.825,
+   "gain": 0.555,
+   "t": 1.76,
+   "wins": 7,
+   "of": 12,
+   "coef": -2.807,
+   "nz": 356,
+   "dTopMse": -0.344,
+   "dTopRho": -0.001,
+   "dFwdMse": -1.109,
+   "dFwdTopMse": -0.867,
+   "pass": false
+  },
+  "k2 ojr": {
+   "mse0": 68.381,
+   "mse1": 67.928,
+   "gain": 0.453,
+   "t": 2.94,
+   "wins": 9,
+   "of": 12,
+   "coef": -2.312,
+   "nz": 193,
+   "dTopMse": -0.408,
+   "dTopRho": 0.002,
+   "dFwdMse": -0.721,
+   "dFwdTopMse": -0.779,
+   "pass": true
+  },
+  "k3 eur": {
+   "mse0": 50.314,
+   "mse1": 50.157,
+   "gain": 0.157,
+   "t": 0.86,
+   "wins": 9,
+   "of": 12,
+   "coef": -1.619,
+   "nz": 289,
+   "dTopMse": 0.496,
+   "dTopRho": -0.0036,
+   "dFwdMse": -0.383,
+   "dFwdTopMse": 0.403,
+   "pass": false
+  },
+  "k3 ojr": {
+   "mse0": 50.314,
+   "mse1": 50.253,
+   "gain": 0.06,
+   "t": 1.15,
+   "wins": 8,
+   "of": 12,
+   "coef": -0.877,
+   "nz": 299,
+   "dTopMse": -0.083,
+   "dTopRho": 0.0003,
+   "dFwdMse": 0.038,
+   "dFwdTopMse": 0.135,
+   "pass": false
+  },
+  "k4 eur": {
+   "mse0": 33.305,
+   "mse1": 33.121,
+   "gain": 0.185,
+   "t": 1.77,
+   "wins": 9,
+   "of": 12,
+   "coef": -1.68,
+   "nz": 243,
+   "dTopMse": -0.144,
+   "dTopRho": 0.0001,
+   "dFwdMse": -0.401,
+   "dFwdTopMse": -0.29,
+   "pass": false
+  },
+  "k4 ojr": {
+   "mse0": 33.305,
+   "mse1": 33.046,
+   "gain": 0.26,
+   "t": 4.1,
+   "wins": 11,
+   "of": 12,
+   "coef": -1.579,
+   "nz": 395,
+   "dTopMse": -0.495,
+   "dTopRho": 0.0033,
+   "dFwdMse": -0.057,
+   "dFwdTopMse": -0.633,
+   "pass": true
+  }
+ },
+ "T3": {
+  "draft": {
+   "n_top": 38,
+   "c_folds": [
+    -0.237,
+    -0.261,
+    -0.278,
+    -0.24,
+    -0.234,
+    -0.251,
+    -0.24,
+    -0.282,
+    -0.232,
+    -0.224,
+    -0.253,
+    -0.234
+   ],
+   "c_all": -0.247,
+   "top_mse0": 85.08,
+   "top_mse1": 80.85,
+   "top_bias0": -1.17,
+   "top_bias1": 0.58,
+   "t": 0.97,
+   "wins": 7,
+   "of": 12,
+   "all_mse0": 87.171,
+   "all_mse1": 87.108,
+   "fwd_c": -0.197,
+   "fwd_n_top": 15,
+   "fwd_top_mse0": 113.12,
+   "fwd_top_mse1": 95.29,
+   "pass": false
+  },
+  "k1": {
+   "n_top": 43,
+   "c_folds": [
+    -0.389,
+    -0.406,
+    -0.404,
+    -0.372,
+    -0.337,
+    -0.418,
+    -0.354,
+    -0.439,
+    -0.341,
+    -0.408,
+    -0.432,
+    -0.401
+   ],
+   "c_all": -0.391,
+   "top_mse0": 94.15,
+   "top_mse1": 81.1,
+   "top_bias0": -1.51,
+   "top_bias1": 1.43,
+   "t": 1.38,
+   "wins": 6,
+   "of": 12,
+   "all_mse0": 78.756,
+   "all_mse1": 78.536,
+   "fwd_c": -0.432,
+   "fwd_n_top": 17,
+   "fwd_top_mse0": 141.16,
+   "fwd_top_mse1": 104.2,
+   "pass": false
+  },
+  "k2": {
+   "n_top": 51,
+   "c_folds": [
+    -0.353,
+    -0.39,
+    -0.398,
+    -0.367,
+    -0.379,
+    -0.398,
+    -0.384,
+    -0.427,
+    -0.354,
+    -0.372,
+    -0.416,
+    -0.396
+   ],
+   "c_all": -0.386,
+   "top_mse0": 83.68,
+   "top_mse1": 63.95,
+   "top_bias0": -3.78,
+   "top_bias1": -0.14,
+   "t": 1.91,
+   "wins": 8,
+   "of": 12,
+   "all_mse0": 68.363,
+   "all_mse1": 67.967,
+   "fwd_c": -0.384,
+   "fwd_n_top": 22,
+   "fwd_top_mse0": 105.98,
+   "fwd_top_mse1": 75.82,
+   "pass": false
+  },
+  "k3": {
+   "n_top": 15,
+   "c_folds": [
+    -0.339,
+    -0.282,
+    -0.254,
+    -0.293,
+    -0.294,
+    -0.334,
+    -0.289,
+    -0.309,
+    -0.374,
+    -0.367,
+    -0.367,
+    -0.36
+   ],
+   "c_all": -0.325,
+   "top_mse0": 46.65,
+   "top_mse1": 37.98,
+   "top_bias0": -2.54,
+   "top_bias1": -0.33,
+   "t": 1.15,
+   "wins": 3,
+   "of": 5,
+   "all_mse0": 50.319,
+   "all_mse1": 50.266,
+   "fwd_c": -0.504,
+   "fwd_n_top": 9,
+   "fwd_top_mse0": 71.48,
+   "fwd_top_mse1": 40.32,
+   "pass": false
+  }
+ },
+ "T4": {
+  "p30": {
+   "ll0": 0.53924,
+   "ll1": 0.53966,
+   "t": -0.98,
+   "wins": 5,
+   "of": 12,
+   "goalie_ll0": 0.6226,
+   "goalie_ll1": 0.6259,
+   "goalie_given0": 0.428,
+   "goalie_given1": 0.464,
+   "goalie_was": 0.464,
+   "fwd_ll0": 0.52833,
+   "fwd_ll1": 0.52779,
+   "coef_all": [
+    0.2492,
+    0.2181,
+    0.1609,
+    -0.0119
+   ],
+   "goalie_bands": [
+    {
+     "band": 20,
+     "n": 101,
+     "given0": 0.253,
+     "given1": 0.293,
+     "was": 0.307
+    },
+    {
+     "band": 25,
+     "n": 101,
+     "given0": 0.428,
+     "given1": 0.468,
+     "was": 0.446
+    },
+    {
+     "band": 30,
+     "n": 42,
+     "given0": 0.659,
+     "given1": 0.687,
+     "was": 0.714
+    },
+    {
+     "band": 35,
+     "n": 17,
+     "given0": 0.841,
+     "given1": 0.851,
+     "was": 0.824
+    }
+   ],
+   "pass": false
+  },
+  "p40": {
+   "ll0": 0.37628,
+   "ll1": 0.37624,
+   "t": 0.07,
+   "wins": 7,
+   "of": 12,
+   "goalie_ll0": 0.2884,
+   "goalie_ll1": 0.2877,
+   "goalie_given0": 0.133,
+   "goalie_given1": 0.096,
+   "goalie_was": 0.095,
+   "fwd_ll0": 0.33251,
+   "fwd_ll1": 0.33996,
+   "coef_all": [
+    -1.5601,
+    0.1833,
+    -0.4662,
+    0.0062
+   ],
+   "goalie_bands": [
+    {
+     "band": 20,
+     "n": 101,
+     "given0": 0.059,
+     "given1": 0.039,
+     "was": 0.01
+    },
+    {
+     "band": 25,
+     "n": 101,
+     "given0": 0.113,
+     "given1": 0.076,
+     "was": 0.109
+    },
+    {
+     "band": 30,
+     "n": 42,
+     "given0": 0.226,
+     "given1": 0.162,
+     "was": 0.19
+    },
+    {
+     "band": 35,
+     "n": 17,
+     "given0": 0.404,
+     "given1": 0.329,
+     "was": 0.235
+    }
+   ],
+   "pass": false
+  },
+  "p50": {
+   "ll0": 0.22647,
+   "ll1": 0.22639,
+   "t": 0.02,
+   "wins": 6,
+   "of": 12,
+   "goalie_ll0": 0.2658,
+   "goalie_ll1": 0.2637,
+   "goalie_given0": 0.046,
+   "goalie_given1": 0.081,
+   "goalie_was": 0.08,
+   "fwd_ll0": 0.2027,
+   "fwd_ll1": 0.20321,
+   "coef_all": [
+    -2.9378,
+    0.1603,
+    0.707,
+    0.0075
+   ],
+   "goalie_bands": [
+    {
+     "band": 20,
+     "n": 101,
+     "given0": 0.022,
+     "given1": 0.036,
+     "was": 0.01
+    },
+    {
+     "band": 25,
+     "n": 101,
+     "given0": 0.038,
+     "given1": 0.066,
+     "was": 0.109
+    },
+    {
+     "band": 30,
+     "n": 42,
+     "given0": 0.074,
+     "given1": 0.13,
+     "was": 0.119
+    },
+    {
+     "band": 35,
+     "n": 17,
+     "given0": 0.138,
+     "given1": 0.259,
+     "was": 0.176
+    }
+   ],
+   "pass": false
+  },
+  "p60": {
+   "ll0": 0.07198,
+   "ll1": 0.07072,
+   "t": 0.83,
+   "wins": 6,
+   "of": 12,
+   "goalie_ll0": 0.1273,
+   "goalie_ll1": 0.1166,
+   "goalie_given0": 0.006,
+   "goalie_given1": 0.027,
+   "goalie_was": 0.027,
+   "fwd_ll0": 0.06835,
+   "fwd_ll1": 0.06625,
+   "coef_all": [
+    -5.265,
+    0.1803,
+    1.746,
+    0.0406
+   ],
+   "goalie_bands": [
+    {
+     "band": 20,
+     "n": 101,
+     "given0": 0.003,
+     "given1": 0.007,
+     "was": 0.0
+    },
+    {
+     "band": 25,
+     "n": 101,
+     "given0": 0.005,
+     "given1": 0.017,
+     "was": 0.04
+    },
+    {
+     "band": 30,
+     "n": 42,
+     "given0": 0.01,
+     "given1": 0.045,
+     "was": 0.024
+    },
+    {
+     "band": 35,
+     "n": 17,
+     "given0": 0.021,
+     "given1": 0.116,
+     "was": 0.059
+    }
+   ],
+   "pass": false
+  }
+ },
+ "T5": {
+  "mse0": 87.245,
+  "gain": 0.364,
+  "t": 1.56,
+  "wins": 7,
+  "of": 12,
+  "dTopMse": -1.46,
+  "dTopRho": 0.0115,
+  "dFwdMse": 0.038,
+  "dFwdTopMse": -0.892,
+  "offsets_all": {
+   "Europe jr / other": -0.38,
+   "Europe pro other": 1.4,
+   "KHL/MHL/VHL": -0.29,
+   "Liiga": 0.17,
+   "NA jr A other": -0.25,
+   "NCAA": 1.28,
+   "OHL": -0.01,
+   "QMJHL": -1.06,
+   "SHL": 0.7,
+   "USHL/NTDP": 1.08,
+   "WHL": -0.9,
+   "no line": 1.27
+  },
+  "offsets_2008_15": {
+   "Europe jr / other": -0.47,
+   "Europe pro other": 1.42,
+   "KHL/MHL/VHL": 0.36,
+   "Liiga": 0.94,
+   "NA jr A other": -0.16,
+   "NCAA": 0.96,
+   "OHL": -0.15,
+   "QMJHL": -1.17,
+   "SHL": 1.19,
+   "USHL/NTDP": 1.13,
+   "WHL": -1.05,
+   "no line": 1.5
+  },
+  "pass": false
+ },
+ "T6": {
+  "n": 44,
+  "na_mse0": 62.43,
+  "na_mse1": 59.83,
+  "na_bias0": 2.39,
+  "na_bias1": -0.83,
+  "mean_move": 3.22,
+  "t": 0.9,
+  "wins": 6,
+  "of": 12,
+  "all_mse0": 87.171,
+  "all_mse1": 87.133,
+  "fwd_n": 21,
+  "fwd_na_mse0": 27.92,
+  "fwd_na_mse1": 47.17,
+  "pass": false
+ }
+}

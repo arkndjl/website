@@ -1,0 +1,54 @@
+[
+ {
+  "key": "hockey_firstyear_fv_coverage",
+  "t": "Provisional FV for first-year CHL and AHL players outside the coming draft class",
+  "sp": ["NHL"],
+  "ar": "players",
+  "kind": "deferred",
+  "how": "hand",
+  "was": "not run (Dec 7 2026 census: 514 of 634 first-year rows have no FV: 186 of the 2027 class under the provisional display line, 169 of the 2028 and 2029 classes, 157 overage and undrafted)",
+  "due": "2027-01-15",
+  "trigger": "extend the provisional fit's rows (scripts/hockey_provisional.py, draft-eligible seasons 2008-19) to the season before first eligibility and to the second and third years of eligibility, and to undrafted AHL rookies, from the same HockeyTech feeds",
+  "gate": "held out by draft class against a flat 20: squared error better at clustered t >= 2 and in 8 of 12 classes, mean given within 1 FV of mean reached in every band; a group that fails stays at 20 with the provisional tag",
+  "run_hint": "python3 scripts/hockey_provisional.py (fit path); census in scripts/research/fv_audit_dec07/cross/census.py"
+ },
+ {
+  "key": "hockey_rank_map_live",
+  "t": "Hockey draft board: the in-season rank to June slot map, on the live arithmetic and by date",
+  "sp": ["NHL"],
+  "ar": "players",
+  "kind": "deferred",
+  "how": "hand",
+  "was": "not run (one slope, b .81, from Central Scouting's January North American skater ranks against the June pick, n 1,950, applied to Tankathon's overall rank around the board's mean log rank from October to June)",
+  "due": "2026-12-16",
+  "trigger": "with live_cal_cross_sport: rebuild each 2008-19 class's January board as the live code builds it (slot from rank, NHLe to date shrunk by NHLE_K, live class strength), class held out, and read the top 10, 25 and 64 given against became",
+  "gate": "a top band off by 2+ FV at t >= 2 across classes means the map is refit on the live arithmetic, which ships if the top-64 squared error is better at t <= -2 with the class held out and the forward classes (2016-19) agree in sign",
+  "run_hint": "scripts/data/hockey_rows.json.gz (css mid and final on each row); hockey_prospects.py fit(frozen=True) for the class-out grades"
+ },
+ {
+  "key": "soccer_odds_spread",
+  "t": "Soccer prospect outcome odds at 50+ and 60+: a spread term on this season's minutes share",
+  "sp": ["Soccer"],
+  "ar": "players",
+  "kind": "deferred",
+  "how": "hand",
+  "was": "not run (Dec 7 2026 scorecard read: 50+ odds 2.0 to 3.5 points low at FV 30-39 and 5.1 to 9.7 high at 45-54 on 49,247 held-out rows, 40% of bands inside the interval; hinges at 50+ and 60+ failed Oct 26 at t 1.8 and .9)",
+  "due": "2027-01-15",
+  "trigger": "the next soccer prospects rebuild with the Transfermarkt dump on disk (the same run as soccer_lg_unrated)",
+  "gate": "ranked probability score over the 40+ / 50+ / 60+ tiers, cohort held out, better at clustered t <= -2 and in 6 of 8 cohorts, the top 50 by grade not worse; the headline mean does not change",
+  "run_hint": "python3 scripts/soccer_prospects.py --scorecard --odds (refits only prob)"
+ },
+ {
+  "key": "cfb_board_entrant_shrink",
+  "t": "CFB portal entrants who keep a board grade: is the grade hot for them",
+  "sp": ["CFB"],
+  "ar": "players",
+  "kind": "deferred",
+  "how": "hand",
+  "was": "not run (Dec 6 2026: off-board entrants needed a shrink of .386 toward 20, t 2.74 post hoc; the 633 graded entrants of the 2027 cycle keep the full board grade)",
+  "due": "2027-05-24",
+  "trigger": "with cfb_portal_prov_unshrunk: join the held-out scorecard rows (FBS player-seasons 2019-22, scripts/.cache/fvdist/cfb_rows.json) to CFBD's portal lists 2021-25 by the shared name key",
+  "gate": "entrants' mean given minus mean reached at least 1.5 FV at clustered t >= 2 by draft class is the finding; a term ships only if squared error on entrants is better at t >= 2, 3 of 4 classes, and non-entrants are unchanged",
+  "run_hint": "node scripts/cfb_fv_refit.mjs --dist=scripts/.cache/fvdist/cfb_rows.json (about 40 min of caches), scripts/data/cfb_portal_hist.json.gz"
+ }
+]

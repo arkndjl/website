@@ -727,14 +727,15 @@ def td_fit(rows, B, tour, snap, kept):
 
 
 
-# Tree blend: off for both tours (TREE_TOURS empty). The blend would make the headline mean half the hurdle's and half
-# a gradient-boosted regression's on every design column the live rows carry (no leaks, no serve stats), moving
-# P(any value) to hit the blended mean (and MU once P is 1). ATP on finished births: leave-one-birth-year-out MSE
-# 24.84 -> 24.45 (t 4.9, 17/19), but on top of the unfinished-careers fit those trees add nothing (as-of t -0.55, 2/8).
-# Trees trained on the unfinished rows too: as-of walk-forward 2011-18 MSE 20.24 -> 19.86 (t 2.7, 7/8, one-sided p .015
-# on 7 df), a second form tried after the first failed and judged on the same seasons; counted with the sweep's other
-# tests under Holm (15) it needs p <= .005 and fails. WTA fails the forward test. The grade is the linear hurdle alone.
-TREE_TOURS = ()
+# Tree blend: on for ATP (Dec 7 2026), off for WTA. The headline mean is half the hurdle's and half a gradient-boosted
+# regression's on every design column the live rows carry (no leaks, no serve stats), moving P(any value) to hit the
+# blended mean (and MU once P is 1). ATP, trees trained on the same rows as the hurdle (finished + unfinished careers):
+# as-of walk-forward 2011-18 MSE 20.24 -> 19.86 (t 2.7, 7/8) on Nov 9, short of Holm then and registered for the 2026
+# year-end. Registered retest tennis_year_end, Dec 7 2026 (scripts/research/fv_audit_dec07/soccer_tennis_cs2): births
+# 1998 graded forward, linear hurdle MSE 30.34 -> blend 28.51 (t 3.09 by player, p .0011, passes Holm); against the
+# unfinished-careers hurdle as-of 2012-19, 31.80 -> 30.11 (t 3.59), rows graded 40+ 303.4 -> 273.1. WTA fails the
+# forward test (Nov 9) and stays the linear hurdle.
+TREE_TOURS = ('atp',)
 TREE_W = .5
 TREE_OUT = LEAKS + ['lefty', 'spw', 'rpw', 'stx', 'acer']
 TREE_SET = dict(max_depth=3, learning_rate=.05, max_iter=300, min_samples_leaf=40, l2_regularization=1.0, random_state=0)
