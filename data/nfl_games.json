@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 13,
- "asof": "2026-12-06T22:58:15Z",
+ "asof": "2026-12-07T01:07:23Z",
  "games": [
   {
    "id": "2026_13_KC_LA",
@@ -437,16 +437,15 @@
     "qb": 3.9,
     "rest": 0.2,
     "home": 2.0,
-    "inj": 0.1,
+    "inj": -0.3,
     "mkt": 8.6,
     "ret": -0.6,
-    "ir": 0.2,
-    "roster": -0.0,
-    "trade": -0.0
+    "ir": 0.6,
+    "roster": -0.0
    },
    "elo": {
-    "home": 1615,
-    "away": 1325
+    "home": 1623,
+    "away": 1317
    },
    "line": 16.5,
    "tline": 37.5,
@@ -454,22 +453,14 @@
     "home": "-1940",
     "away": "1020"
    },
-   "inj": {
-    "home": [],
-    "away": [
-     {
-      "name": "Christian Haynes",
-      "pos": "G",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.1
-     }
-    ]
-   },
    "edge": 4.4,
    "cover": 0.524,
    "side": "home",
-   "over": 0.5
+   "over": 0.5,
+   "final": {
+    "home": 41,
+    "away": 10
+   }
   },
   {
    "id": "2026_13_PHI_ARI",
@@ -483,30 +474,29 @@
    "away": "PHI",
    "neutral": false,
    "stadium": "State Farm Stadium",
-   "roof": "",
+   "roof": "open",
    "div": false,
    "hqb": "Kedon Slovis",
    "aqb": "Joe Milton III",
-   "margin": 1.9,
-   "pHome": 0.558,
+   "margin": 1.0,
+   "pHome": 0.53,
    "total": 39.6,
-   "hs": 20.7,
-   "as": 18.9,
+   "hs": 20.3,
+   "as": 19.3,
    "parts": {
     "elo": -1.8,
     "qb": 0.3,
     "rest": -0.3,
     "home": 2.0,
-    "inj": 1.5,
+    "inj": 1.2,
     "mkt": -1.3,
     "ret": 1.1,
-    "ir": 0.0,
-    "roster": 0.1,
-    "trade": 0.2
+    "ir": -0.4,
+    "roster": 0.1
    },
    "elo": {
-    "home": 1343,
-    "away": 1426
+    "home": 1351,
+    "away": 1418
    },
    "line": -3.5,
    "tline": 38.5,
@@ -514,65 +504,14 @@
     "home": "174",
     "away": "-209"
    },
-   "inj": {
-    "home": [
-     {
-      "name": "Bam Knight",
-      "pos": "RB",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.2
-     },
-     {
-      "name": "Cody Simon",
-      "pos": "LB",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.2
-     }
-    ],
-    "away": [
-     {
-      "name": "Dallas Goedert",
-      "pos": "TE",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 1.0
-     },
-     {
-      "name": "Jeremiah Trotter Jr.",
-      "pos": "LB",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.6
-     },
-     {
-      "name": "A.J. Epenesa",
-      "pos": "DE",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.4
-     },
-     {
-      "name": "Marcus Epps",
-      "pos": "S",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.1
-     },
-     {
-      "name": "Jonathan Jones",
-      "pos": "CB",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.1
-     }
-    ]
-   },
-   "edge": 5.4,
-   "cover": 0.53,
+   "edge": 4.5,
+   "cover": 0.525,
    "side": "home",
-   "over": 0.5
+   "over": 0.5,
+   "final": {
+    "home": 39,
+    "away": 38
+   }
   },
   {
    "id": "2026_13_BUF_NE",
@@ -590,25 +529,25 @@
    "div": true,
    "hqb": "Tommy DeVito",
    "aqb": "Josh Allen",
-   "margin": -11.0,
-   "pHome": 0.197,
+   "margin": -12.9,
+   "pHome": 0.159,
    "total": 46.9,
-   "hs": 18.0,
-   "as": 29.0,
+   "hs": 17.0,
+   "as": 29.9,
    "parts": {
     "elo": -3.5,
     "qb": -5.5,
     "rest": -0.3,
     "home": 2.0,
-    "inj": 0.2,
+    "inj": -1.1,
     "mkt": -3.0,
     "ret": -0.2,
-    "ir": -0.5,
+    "ir": -1.1,
     "roster": -0.1
    },
    "elo": {
-    "home": 1558,
-    "away": 1717
+    "home": 1573,
+    "away": 1702
    },
    "line": -8.5,
    "tline": 44.5,
@@ -616,58 +555,14 @@
     "home": "358",
     "away": "-462"
    },
-   "inj": {
-    "home": [
-     {
-      "name": "Carlton Davis III",
-      "pos": "CB",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.5
-     },
-     {
-      "name": "Christian Barmore",
-      "pos": "DT",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.3
-     },
-     {
-      "name": "Karon Prunty",
-      "pos": "CB",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.1
-     }
-    ],
-    "away": [
-     {
-      "name": "Keon Coleman",
-      "pos": "WR",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.5
-     },
-     {
-      "name": "Mike Danna",
-      "pos": "DE",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.4
-     },
-     {
-      "name": "T.J. Sanders",
-      "pos": "DL",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.2
-     }
-    ]
-   },
-   "edge": -2.5,
-   "cover": 0.514,
+   "edge": -4.4,
+   "cover": 0.524,
    "side": "away",
-   "over": 0.5
+   "over": 0.5,
+   "final": {
+    "home": 26,
+    "away": 24
+   }
   },
   {
    "id": "2026_13_CAR_MIN",
@@ -686,25 +581,24 @@
    "hqb": "Kirk Cousins",
    "aqb": "Bryce Young",
    "margin": 9.2,
-   "pHome": 0.762,
+   "pHome": 0.764,
    "total": 42.9,
    "hs": 26.0,
-   "as": 16.9,
+   "as": 16.8,
    "parts": {
     "elo": 2.6,
     "qb": 3.5,
     "rest": 0.1,
     "home": 2.0,
-    "inj": -1.8,
+    "inj": -2.0,
     "mkt": 1.7,
     "ret": 1.1,
-    "ir": 0.0,
-    "roster": -0.0,
-    "trade": -0.0
+    "ir": 0.2,
+    "roster": -0.0
    },
    "elo": {
-    "home": 1605,
-    "away": 1490
+    "home": 1619,
+    "away": 1476
    },
    "line": 6.5,
    "tline": 44.5,
@@ -712,44 +606,14 @@
     "home": "-293",
     "away": "239"
    },
-   "inj": {
-    "home": [
-     {
-      "name": "Blake Cashman",
-      "pos": "LB",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 1.4
-     },
-     {
-      "name": "Isaiah Rodgers",
-      "pos": "CB",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.6
-     }
-    ],
-    "away": [
-     {
-      "name": "Aaron Hall",
-      "pos": "DT",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.1
-     },
-     {
-      "name": "Ja'Tavion Sanders",
-      "pos": "TE",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.1
-     }
-    ]
-   },
    "edge": 2.7,
    "cover": 0.515,
    "side": "home",
-   "over": 0.5
+   "over": 0.5,
+   "final": {
+    "home": 30,
+    "away": 17
+   }
   },
   {
    "id": "2026_13_HOU_PIT",
@@ -767,17 +631,17 @@
    "div": false,
    "hqb": "Mason Rudolph",
    "aqb": "C.J. Stroud",
-   "margin": 1.3,
-   "pHome": 0.542,
+   "margin": 2.2,
+   "pHome": 0.568,
    "total": 42.3,
-   "hs": 21.8,
-   "as": 20.5,
+   "hs": 22.2,
+   "as": 20.0,
    "parts": {
     "elo": 0.5,
     "qb": 0.1,
     "rest": 0.2,
     "home": 2.0,
-    "inj": 1.6,
+    "inj": 2.5,
     "mkt": -3.2,
     "ret": -0.4,
     "ir": 0.6,
@@ -791,8 +655,8 @@
    "line": -1.5,
    "tline": 35.5,
    "ml": {
-    "home": "105",
-    "away": "-132"
+    "home": "104",
+    "away": "-131"
    },
    "inj": {
     "home": [
@@ -827,6 +691,13 @@
       "pts": 0.8
      },
      {
+      "name": "Braden Smith",
+      "pos": "OT",
+      "status": "Out",
+      "miss": 1.0,
+      "pts": 0.6
+     },
+     {
       "name": "Jake Hansen",
       "pos": "LB",
       "status": "Out",
@@ -834,16 +705,16 @@
       "pts": 0.3
      },
      {
-      "name": "Tank Dell",
-      "pos": "WR",
-      "status": "Probable",
-      "miss": 0.05,
+      "name": "Wyatt Teller",
+      "pos": "G",
+      "status": "Out",
+      "miss": 1.0,
       "pts": 0.1
      }
     ]
    },
-   "edge": 2.8,
-   "cover": 0.516,
+   "edge": 3.7,
+   "cover": 0.521,
    "side": "home",
    "over": 0.5
   },
@@ -865,7 +736,7 @@
    "aqb": "Dak Prescott",
    "margin": 8.1,
    "pHome": 0.736,
-   "total": 48.0,
+   "total": 47.9,
    "hs": 28.0,
    "as": 19.9,
    "parts": {
@@ -888,7 +759,7 @@
    "tline": 51.5,
    "ml": {
     "home": "-311",
-    "away": "246"
+    "away": "243"
    },
    "inj": {
     "home": [
@@ -916,17 +787,17 @@
       "pts": 0.8
      },
      {
-      "name": "Jake Ferguson",
-      "pos": "TE",
-      "status": "Out",
-      "miss": 1.0,
-      "pts": 0.6
-     },
-     {
       "name": "Tyler Booker",
       "pos": "G",
       "status": "Questionable",
       "miss": 0.57,
+      "pts": 0.6
+     },
+     {
+      "name": "Jake Ferguson",
+      "pos": "TE",
+      "status": "Out",
+      "miss": 1.0,
       "pts": 0.6
      },
      {
@@ -979,7 +850,7 @@
    },
    "elo": {
     "home": 1637,
-    "away": 1558
+    "away": 1573
    },
    "line": 3.0,
    "tline": 44.5,
@@ -1183,7 +1054,7 @@
    },
    "elo": {
     "home": 1548,
-    "away": 1717
+    "away": 1702
    },
    "line": -1.5,
    "tline": 44.5,
@@ -1233,7 +1104,7 @@
     "roster": 0.4
    },
    "elo": {
-    "home": 1490,
+    "home": 1476,
     "away": 1678
    },
    "line": -3.0,
@@ -1489,7 +1360,7 @@
    },
    "elo": {
     "home": 1342,
-    "away": 1343
+    "away": 1351
    },
    "line": 8.5,
    "tline": 47.5,
@@ -1539,7 +1410,7 @@
     "roster": 0.7
    },
    "elo": {
-    "home": 1605,
+    "home": 1619,
     "away": 1549
    },
    "line": 1.5,
@@ -1591,7 +1462,7 @@
    },
    "elo": {
     "home": 1411,
-    "away": 1325
+    "away": 1317
    },
    "line": 3.0,
    "tline": 40.5,
@@ -1641,7 +1512,7 @@
     "roster": -0.8
    },
    "elo": {
-    "home": 1426,
+    "home": 1418,
     "away": 1451
    },
    "line": 6.0,
@@ -1744,7 +1615,7 @@
    },
    "elo": {
     "home": 1620,
-    "away": 1615
+    "away": 1623
    },
    "line": 2.5,
    "tline": 42.5,
@@ -1794,7 +1665,7 @@
     "roster": 0.2
    },
    "elo": {
-    "home": 1717,
+    "home": 1702,
     "away": 1629
    },
    "line": 5.5,
@@ -1846,7 +1717,7 @@
    },
    "elo": {
     "home": 1398,
-    "away": 1490
+    "away": 1476
    },
    "line": -2.5,
    "tline": 43.5,
@@ -2050,7 +1921,7 @@
    },
    "elo": {
     "home": 1678,
-    "away": 1605
+    "away": 1619
    },
    "line": 4.5,
    "tline": 46.5,
@@ -2152,7 +2023,7 @@
    },
    "elo": {
     "home": 1314,
-    "away": 1426
+    "away": 1418
    },
    "line": -7.0,
    "tline": 39.5,
@@ -2202,7 +2073,7 @@
     "roster": -0.5
    },
    "elo": {
-    "home": 1558,
+    "home": 1573,
     "away": 1572
    },
    "line": 4.5,
@@ -2253,7 +2124,7 @@
     "roster": 0.1
    },
    "elo": {
-    "home": 1615,
+    "home": 1623,
     "away": 1609
    },
    "line": 2.5,
@@ -2356,7 +2227,7 @@
    },
    "elo": {
     "home": 1702,
-    "away": 1325
+    "away": 1317
    },
    "line": 12.5,
    "tline": 44.5,
@@ -2406,7 +2277,7 @@
     "roster": 0.6
    },
    "elo": {
-    "home": 1343,
+    "home": 1351,
     "away": 1637
    },
    "line": -3.5,
@@ -2662,7 +2533,7 @@
    },
    "elo": {
     "home": 1481,
-    "away": 1490
+    "away": 1476
    },
    "line": -2.5,
    "tline": 41.5,
@@ -2814,7 +2685,7 @@
     "roster": 0.2
    },
    "elo": {
-    "home": 1325,
+    "home": 1317,
     "away": 1620
    },
    "line": -10.0,
@@ -2865,7 +2736,7 @@
     "roster": 0.2
    },
    "elo": {
-    "home": 1717,
+    "home": 1702,
     "away": 1342
    },
    "line": 7.0,
@@ -2917,7 +2788,7 @@
    },
    "elo": {
     "home": 1609,
-    "away": 1558
+    "away": 1573
    },
    "line": 3.0,
    "tline": 46.5,
@@ -3121,7 +2992,7 @@
    },
    "elo": {
     "home": 1702,
-    "away": 1343
+    "away": 1351
    },
    "line": 7.5,
    "tline": 48.5,
@@ -3172,7 +3043,7 @@
    },
    "elo": {
     "home": 1458,
-    "away": 1605
+    "away": 1619
    },
    "line": -1.5,
    "tline": 42.5,
@@ -3324,7 +3195,7 @@
     "roster": -0.1
    },
    "elo": {
-    "home": 1615,
+    "home": 1623,
     "away": 1611
    },
    "line": 1.5,
@@ -3376,7 +3247,7 @@
    },
    "elo": {
     "home": 1678,
-    "away": 1426
+    "away": 1418
    },
    "line": -3.5,
    "tline": 42.5,
@@ -3529,7 +3400,7 @@
    },
    "elo": {
     "home": 1492,
-    "away": 1343
+    "away": 1351
    },
    "line": -2.5,
    "tline": 44.5,
@@ -3732,7 +3603,7 @@
     "roster": -0.1
    },
    "elo": {
-    "home": 1426,
+    "home": 1418,
     "away": 1611
    },
    "line": -3.5,
@@ -3783,8 +3654,8 @@
     "roster": 0.3
    },
    "elo": {
-    "home": 1717,
-    "away": 1558
+    "home": 1702,
+    "away": 1573
    },
    "line": 7.0,
    "tline": 49.5,
@@ -3936,8 +3807,8 @@
     "roster": 0.1
    },
    "elo": {
-    "home": 1605,
-    "away": 1325
+    "home": 1619,
+    "away": 1317
    },
    "line": 10.0,
    "tline": 38.5,
@@ -3988,7 +3859,7 @@
    },
    "elo": {
     "home": 1702,
-    "away": 1615
+    "away": 1623
    },
    "line": 3.0,
    "tline": 48.5,
@@ -4140,7 +4011,7 @@
     "roster": 0.3
    },
    "elo": {
-    "home": 1490,
+    "home": 1476,
     "away": 1629
    },
    "line": -4.5,
@@ -4294,7 +4165,7 @@
    },
    "elo": {
     "home": 1609,
-    "away": 1426
+    "away": 1418
    },
    "line": 7.5,
    "tline": 41.5,
@@ -4395,7 +4266,7 @@
     "roster": -0.2
    },
    "elo": {
-    "home": 1325,
+    "home": 1317,
     "away": 1567
    },
    "line": -7.0,
@@ -4599,7 +4470,7 @@
     "roster": -0.7
    },
    "elo": {
-    "home": 1558,
+    "home": 1573,
     "away": 1411
    },
    "line": 3.5,
@@ -4651,7 +4522,7 @@
    },
    "elo": {
     "home": 1370,
-    "away": 1605
+    "away": 1619
    },
    "line": -2.5,
    "tline": 41.5,
@@ -4753,7 +4624,7 @@
    },
    "elo": {
     "home": 1342,
-    "away": 1615
+    "away": 1623
    },
    "line": -3.5,
    "tline": 42.5,
@@ -4803,7 +4674,7 @@
     "roster": 0.4
    },
    "elo": {
-    "home": 1343,
+    "home": 1351,
     "away": 1629
    },
    "line": -5.5,
@@ -4957,7 +4828,7 @@
    },
    "elo": {
     "home": 1611,
-    "away": 1717
+    "away": 1702
    },
    "line": 3.5,
    "tline": 55.5,
@@ -5007,7 +4878,7 @@
     "roster": 0.2
    },
    "elo": {
-    "home": 1615,
+    "home": 1623,
     "away": 1637
    },
    "line": -2.5,
@@ -5160,8 +5031,8 @@
     "roster": -0.2
    },
    "elo": {
-    "home": 1426,
-    "away": 1490
+    "home": 1418,
+    "away": 1476
    },
    "line": -3.0,
    "tline": 39.5,
@@ -5313,7 +5184,7 @@
     "roster": -0.8
    },
    "elo": {
-    "home": 1558,
+    "home": 1573,
     "away": 1377
    },
    "line": 7.5,
@@ -5467,7 +5338,7 @@
    },
    "elo": {
     "home": 1611,
-    "away": 1343
+    "away": 1351
    },
    "line": 12.5,
    "tline": 51.5,
@@ -5518,7 +5389,7 @@
    },
    "elo": {
     "home": 1411,
-    "away": 1717
+    "away": 1702
    },
    "line": -5.5,
    "tline": 53.5,
@@ -5722,7 +5593,7 @@
    },
    "elo": {
     "home": 1678,
-    "away": 1558
+    "away": 1573
    },
    "line": 3.0,
    "tline": 50.5,
@@ -5925,7 +5796,7 @@
     "roster": 0.3
    },
    "elo": {
-    "home": 1605,
+    "home": 1619,
     "away": 1369
    },
    "line": 6.5,
@@ -5977,7 +5848,7 @@
    },
    "elo": {
     "home": 1377,
-    "away": 1325
+    "away": 1317
    },
    "line": 3.5,
    "tline": 39.5,
@@ -6129,7 +6000,7 @@
     "roster": -0.0
    },
    "elo": {
-    "home": 1490,
+    "home": 1476,
     "away": 1458
    },
    "line": 3.0,
@@ -6180,8 +6051,8 @@
     "roster": 0.2
    },
    "elo": {
-    "home": 1343,
-    "away": 1615
+    "home": 1351,
+    "away": 1623
    },
    "line": -4.5,
    "tline": 44.5,
@@ -6384,7 +6255,7 @@
     "roster": -0.3
    },
    "elo": {
-    "home": 1426,
+    "home": 1418,
     "away": 1459
    },
    "line": -4.5,
@@ -6436,7 +6307,7 @@
    },
    "elo": {
     "home": 1549,
-    "away": 1490
+    "away": 1476
    },
    "line": 3.5,
    "tline": 47.5,
@@ -6487,7 +6358,7 @@
    },
    "elo": {
     "home": 1459,
-    "away": 1343
+    "away": 1351
    },
    "line": 7.0,
    "tline": 54.5,
@@ -6588,7 +6459,7 @@
     "roster": 0.0
    },
    "elo": {
-    "home": 1717,
+    "home": 1702,
     "away": 1438
    },
    "line": 3.0,
@@ -6793,7 +6664,7 @@
    },
    "elo": {
     "home": 1629,
-    "away": 1605
+    "away": 1619
    },
    "line": 3.0,
    "tline": 46.5,
@@ -6945,7 +6816,7 @@
     "roster": 0.1
    },
    "elo": {
-    "home": 1615,
+    "home": 1623,
     "away": 1620
    },
    "line": 1.5,
@@ -6996,8 +6867,8 @@
     "roster": 0.2
    },
    "elo": {
-    "home": 1325,
-    "away": 1558
+    "home": 1317,
+    "away": 1573
    },
    "line": -7.0,
    "tline": 41.5,
@@ -7048,7 +6919,7 @@
    },
    "elo": {
     "home": 1451,
-    "away": 1426
+    "away": 1418
    },
    "line": 6.0,
    "tline": 40.5,
@@ -7353,8 +7224,8 @@
     "roster": 0.1
    },
    "elo": {
-    "home": 1490,
-    "away": 1615
+    "home": 1476,
+    "away": 1623
    },
    "line": -3.0,
    "tline": 44.5,
@@ -7404,7 +7275,7 @@
     "roster": 0.1
    },
    "elo": {
-    "home": 1325,
+    "home": 1317,
     "away": 1629
    },
    "line": -6.5,
@@ -7506,7 +7377,7 @@
     "roster": -0.2
    },
    "elo": {
-    "home": 1426,
+    "home": 1418,
     "away": 1492
    },
    "line": -3.0,
@@ -7660,7 +7531,7 @@
    },
    "elo": {
     "home": 1637,
-    "away": 1343
+    "away": 1351
    },
    "line": 8.5,
    "tline": 39.5,
@@ -7710,7 +7581,7 @@
     "roster": 0.1
    },
    "elo": {
-    "home": 1558,
+    "home": 1573,
     "away": 1549
    },
    "line": 3.0,
@@ -7863,8 +7734,8 @@
     "roster": 0.1
    },
    "elo": {
-    "home": 1605,
-    "away": 1717
+    "home": 1619,
+    "away": 1702
    },
    "line": -3.0,
    "tline": 45.5,
@@ -7966,7 +7837,7 @@
    },
    "elo": {
     "home": 1629,
-    "away": 1558
+    "away": 1573
    },
    "line": 2.5,
    "tline": 50.5,
@@ -8017,7 +7888,7 @@
    },
    "elo": {
     "home": 1377,
-    "away": 1717
+    "away": 1702
    },
    "line": -8.5,
    "tline": 50.5,
@@ -8068,7 +7939,7 @@
    },
    "elo": {
     "home": 1370,
-    "away": 1490
+    "away": 1476
    },
    "line": 1.5,
    "tline": 48.5,
@@ -8272,7 +8143,7 @@
    },
    "elo": {
     "home": 1369,
-    "away": 1325
+    "away": 1317
    },
    "line": 4.5,
    "tline": 37.5,
@@ -8323,7 +8194,7 @@
    },
    "elo": {
     "home": 1549,
-    "away": 1605
+    "away": 1619
    },
    "line": 2.5,
    "tline": 42.5,
@@ -8373,7 +8244,7 @@
     "roster": 0.1
    },
    "elo": {
-    "home": 1343,
+    "home": 1351,
     "away": 1611
    },
    "line": -10.0,
@@ -8680,7 +8551,7 @@
    },
    "elo": {
     "home": 1620,
-    "away": 1343
+    "away": 1351
    },
    "line": 15.5,
    "tline": 40.5,
@@ -8730,7 +8601,7 @@
     "roster": 0.1
    },
    "elo": {
-    "home": 1490,
+    "home": 1476,
     "away": 1438
    },
    "line": 2.5,
@@ -8781,8 +8652,8 @@
     "roster": -0.0
    },
    "elo": {
-    "home": 1717,
-    "away": 1325
+    "home": 1702,
+    "away": 1317
    },
    "line": 16.5,
    "tline": 45.5,
@@ -8883,7 +8754,7 @@
     "roster": -0.1
    },
    "elo": {
-    "home": 1426,
+    "home": 1418,
     "away": 1572
    },
    "line": -3.5,
@@ -9138,7 +9009,7 @@
     "roster": -0.3
    },
    "elo": {
-    "home": 1615,
+    "home": 1623,
     "away": 1411
    },
    "line": 11.5,
@@ -9190,7 +9061,7 @@
    },
    "elo": {
     "home": 1702,
-    "away": 1605
+    "away": 1619
    },
    "line": 4.5,
    "tline": 44.5,
@@ -9394,7 +9265,7 @@
    },
    "elo": {
     "home": 1459,
-    "away": 1426
+    "away": 1418
    },
    "line": 8.5,
    "tline": 49.5,
@@ -9444,7 +9315,7 @@
     "roster": 0.1
    },
    "elo": {
-    "home": 1717,
+    "home": 1702,
     "away": 1620
    },
    "line": 3.0,
@@ -9496,7 +9367,7 @@
    },
    "elo": {
     "home": 1572,
-    "away": 1615
+    "away": 1623
    },
    "line": -4.5,
    "tline": 36.5,
@@ -9546,7 +9417,7 @@
     "roster": 0.1
    },
    "elo": {
-    "home": 1605,
+    "home": 1619,
     "away": 1398
    },
    "line": 6.5,
@@ -9750,7 +9621,7 @@
     "roster": -0.3
    },
    "elo": {
-    "home": 1325,
+    "home": 1317,
     "away": 1377
    },
    "line": -6.5,
@@ -9853,7 +9724,7 @@
    },
    "elo": {
     "home": 1342,
-    "away": 1558
+    "away": 1573
    },
    "line": -3.0,
    "tline": 36.5,
@@ -9954,7 +9825,7 @@
     "roster": -0.2
    },
    "elo": {
-    "home": 1343,
+    "home": 1351,
     "away": 1451
    },
    "line": -6.0,
@@ -10057,7 +9928,7 @@
    },
    "elo": {
     "home": 1458,
-    "away": 1490
+    "away": 1476
    },
    "line": 3.5,
    "tline": 43.5,
@@ -10481,21 +10352,225 @@
     "home": 27,
     "away": 20
    }
+  },
+  {
+   "id": "2026_13_MIA_DEN",
+   "espn": "401873103",
+   "kick": "2026-12-06T21:05:00Z",
+   "week": 13,
+   "date": "2026-12-06",
+   "time": "16:05",
+   "day": "Sun",
+   "home": "DEN",
+   "away": "MIA",
+   "neutral": false,
+   "stadium": "Empower Field at Mile High",
+   "roof": "outdoors",
+   "div": false,
+   "hqb": "Bo Nix",
+   "aqb": "Kyle McCord",
+   "margin": 20.9,
+   "pHome": 0.948,
+   "total": 38.6,
+   "hs": 29.7,
+   "as": 8.8,
+   "parts": {
+    "elo": 6.5,
+    "qb": 3.9,
+    "rest": 0.2,
+    "home": 2.0,
+    "inj": -0.3,
+    "mkt": 8.6,
+    "ret": -0.6,
+    "ir": 0.6,
+    "roster": -0.0
+   },
+   "elo": {
+    "home": 1623,
+    "away": 1317
+   },
+   "line": 16.5,
+   "tline": 37.5,
+   "ml": {
+    "home": "-1940",
+    "away": "1020"
+   },
+   "edge": 4.4,
+   "cover": 0.524,
+   "side": "home",
+   "over": 0.5,
+   "final": {
+    "home": 41,
+    "away": 10
+   }
+  },
+  {
+   "id": "2026_13_PHI_ARI",
+   "espn": "401873104",
+   "kick": "2026-12-06T21:05:00Z",
+   "week": 13,
+   "date": "2026-12-06",
+   "time": "16:05",
+   "day": "Sun",
+   "home": "ARI",
+   "away": "PHI",
+   "neutral": false,
+   "stadium": "State Farm Stadium",
+   "roof": "open",
+   "div": false,
+   "hqb": "Kedon Slovis",
+   "aqb": "Joe Milton III",
+   "margin": 1.0,
+   "pHome": 0.53,
+   "total": 39.6,
+   "hs": 20.3,
+   "as": 19.3,
+   "parts": {
+    "elo": -1.8,
+    "qb": 0.3,
+    "rest": -0.3,
+    "home": 2.0,
+    "inj": 1.2,
+    "mkt": -1.3,
+    "ret": 1.1,
+    "ir": -0.4,
+    "roster": 0.1
+   },
+   "elo": {
+    "home": 1351,
+    "away": 1418
+   },
+   "line": -3.5,
+   "tline": 38.5,
+   "ml": {
+    "home": "174",
+    "away": "-209"
+   },
+   "edge": 4.5,
+   "cover": 0.525,
+   "side": "home",
+   "over": 0.5,
+   "final": {
+    "home": 39,
+    "away": 38
+   }
+  },
+  {
+   "id": "2026_13_BUF_NE",
+   "espn": "401873105",
+   "kick": "2026-12-06T21:25:00Z",
+   "week": 13,
+   "date": "2026-12-06",
+   "time": "16:25",
+   "day": "Sun",
+   "home": "NE",
+   "away": "BUF",
+   "neutral": false,
+   "stadium": "Gillette Stadium",
+   "roof": "outdoors",
+   "div": true,
+   "hqb": "Tommy DeVito",
+   "aqb": "Josh Allen",
+   "margin": -12.9,
+   "pHome": 0.159,
+   "total": 46.9,
+   "hs": 17.0,
+   "as": 29.9,
+   "parts": {
+    "elo": -3.5,
+    "qb": -5.5,
+    "rest": -0.3,
+    "home": 2.0,
+    "inj": -1.1,
+    "mkt": -3.0,
+    "ret": -0.2,
+    "ir": -1.1,
+    "roster": -0.1
+   },
+   "elo": {
+    "home": 1573,
+    "away": 1702
+   },
+   "line": -8.5,
+   "tline": 44.5,
+   "ml": {
+    "home": "358",
+    "away": "-462"
+   },
+   "edge": -4.4,
+   "cover": 0.524,
+   "side": "away",
+   "over": 0.5,
+   "final": {
+    "home": 26,
+    "away": 24
+   }
+  },
+  {
+   "id": "2026_13_CAR_MIN",
+   "espn": "401873106",
+   "kick": "2026-12-06T21:25:00Z",
+   "week": 13,
+   "date": "2026-12-06",
+   "time": "16:25",
+   "day": "Sun",
+   "home": "MIN",
+   "away": "CAR",
+   "neutral": false,
+   "stadium": "U.S. Bank Stadium",
+   "roof": "dome",
+   "div": false,
+   "hqb": "Kirk Cousins",
+   "aqb": "Bryce Young",
+   "margin": 9.2,
+   "pHome": 0.764,
+   "total": 42.9,
+   "hs": 26.0,
+   "as": 16.8,
+   "parts": {
+    "elo": 2.6,
+    "qb": 3.5,
+    "rest": 0.1,
+    "home": 2.0,
+    "inj": -2.0,
+    "mkt": 1.7,
+    "ret": 1.1,
+    "ir": 0.2,
+    "roster": -0.0
+   },
+   "elo": {
+    "home": 1619,
+    "away": 1476
+   },
+   "line": 6.5,
+   "tline": 44.5,
+   "ml": {
+    "home": "-293",
+    "away": "239"
+   },
+   "edge": 2.7,
+   "cover": 0.515,
+   "side": "home",
+   "over": 0.5,
+   "final": {
+    "home": 30,
+    "away": 17
+   }
   }
  ],
  "rec": {
   "SEA": "6-5",
-  "NE": "6-5",
+  "NE": "7-5",
   "LA": "7-5",
   "SF": "11-1",
-  "CAR": "6-5",
+  "CAR": "6-6",
   "CHI": "10-2",
   "CIN": "8-4",
   "TB": "4-8",
   "DET": "9-3",
   "NO": "3-9",
   "HOU": "5-6",
-  "BUF": "10-1",
+  "BUF": "10-2",
   "IND": "3-9",
   "BAL": "4-8",
   "JAX": "8-4",
@@ -10505,55 +10580,55 @@
   "TEN": "2-10",
   "NYJ": "4-8",
   "LAC": "1-11",
-  "ARI": "3-9",
+  "ARI": "4-9",
   "LV": "5-7",
-  "MIA": "1-10",
-  "MIN": "8-3",
+  "MIA": "1-11",
+  "MIN": "9-3",
   "GB": "7-5",
-  "PHI": "4-7",
+  "PHI": "4-8",
   "WAS": "5-6-1",
   "NYG": "7-4-1",
   "DAL": "5-7",
   "KC": "9-3",
-  "DEN": "8-3"
+  "DEN": "9-3"
  },
  "elo": {
-  "BUF": 1717,
   "SF": 1702,
+  "BUF": 1702,
   "CHI": 1678,
   "SEA": 1637,
   "DET": 1629,
+  "DEN": 1623,
   "KC": 1620,
-  "DEN": 1615,
+  "MIN": 1619,
   "LA": 1611,
   "JAX": 1609,
-  "MIN": 1605,
+  "NE": 1573,
   "PIT": 1572,
   "CIN": 1567,
-  "NE": 1558,
   "GB": 1549,
   "HOU": 1548,
   "NYG": 1492,
-  "CAR": 1490,
   "CLE": 1481,
+  "CAR": 1476,
   "DAL": 1459,
   "TB": 1458,
   "WAS": 1451,
   "BAL": 1438,
-  "PHI": 1426,
+  "PHI": 1418,
   "LV": 1411,
   "ATL": 1398,
   "NYJ": 1377,
   "NO": 1370,
   "IND": 1369,
-  "ARI": 1343,
+  "ARI": 1351,
   "LAC": 1342,
-  "MIA": 1325,
+  "MIA": 1317,
   "TEN": 1314
  },
  "ats": {
-  "w": 94,
-  "l": 84,
+  "w": 97,
+  "l": 85,
   "p": 7
  },
  "sd": 12.85,
@@ -10634,9 +10709,9 @@
  },
  "injSrc": {
   "espn": 800,
-  "rotoballer": 26,
-  "rotowire": 633,
-  "rotowire long": 124,
+  "rotoballer": 19,
+  "rotowire": 625,
+  "rotowire long": 123,
   "league": 348
  },
  "injTest": {
@@ -10671,16 +10746,16 @@
   {
    "t": "BUF",
    "dv": "AFC East",
-   "rating": 9.5,
-   "elo": 1717,
-   "off": 0.112,
-   "dfn": -0.04,
+   "rating": 9.9,
+   "elo": 1702,
+   "off": 0.108,
+   "dfn": -0.038,
    "qb": "Josh Allen",
    "qbPts": 5.8,
-   "inj": 1.3,
+   "inj": 0.5,
    "qb1": null,
    "qb1Status": "Active",
-   "rec": "10-1",
+   "rec": "10-2",
    "war": 5.9,
    "wars": {
     "QB": 1.1,
@@ -10692,22 +10767,22 @@
     "LB": 0.3,
     "K/P": 0.0
    },
-   "wins": 14.6,
+   "wins": 13.8,
    "playoff": 1.0,
-   "div": 1.0,
-   "seed1": 0.833,
-   "conf": 0.464,
-   "sb": 0.27,
-   "xSlot": 29.88,
+   "div": 0.999,
+   "seed1": 0.685,
+   "conf": 0.439,
+   "sb": 0.256,
+   "xSlot": 29.53,
    "pTop5": 0.0,
    "rk": 1,
    "rkLo": 1,
-   "rkHi": 5,
-   "p1": 0.469,
-   "p4": 0.869,
-   "rsd": 3.16,
+   "rkHi": 4,
+   "p1": 0.552,
+   "p4": 0.91,
+   "rsd": 3.15,
    "prev": 1,
-   "dR": -0.9
+   "dR": -0.5
   },
   {
    "t": "KC",
@@ -10734,35 +10809,35 @@
     "K/P": -0.1
    },
    "wins": 12.6,
-   "playoff": 0.998,
-   "div": 0.451,
-   "seed1": 0.021,
-   "conf": 0.167,
-   "sb": 0.087,
-   "xSlot": 26.72,
+   "playoff": 0.996,
+   "div": 0.467,
+   "seed1": 0.064,
+   "conf": 0.169,
+   "sb": 0.089,
+   "xSlot": 26.78,
    "pTop5": 0.0,
    "rk": 2,
    "rkLo": 1,
    "rkHi": 9,
-   "p1": 0.129,
-   "p4": 0.561,
-   "rsd": 3.16,
+   "p1": 0.13,
+   "p4": 0.594,
+   "rsd": 3.15,
    "prev": 2,
    "dR": 0.5
   },
   {
    "t": "DEN",
    "dv": "AFC West",
-   "rating": 6.4,
-   "elo": 1615,
-   "off": -0.012,
-   "dfn": -0.043,
+   "rating": 5.7,
+   "elo": 1623,
+   "off": -0.001,
+   "dfn": -0.044,
    "qb": "Bo Nix",
-   "qbPts": 3.0,
-   "inj": 0.4,
+   "qbPts": 3.2,
+   "inj": 0.5,
    "qb1": null,
    "qb1Status": "Active",
-   "rec": "8-3",
+   "rec": "9-3",
    "war": 3.6,
    "wars": {
     "QB": 0.4,
@@ -10774,74 +10849,33 @@
     "RB": 0.2,
     "K/P": 0.0
    },
-   "wins": 12.6,
-   "playoff": 0.997,
-   "div": 0.549,
-   "seed1": 0.14,
-   "conf": 0.161,
-   "sb": 0.08,
-   "xSlot": 26.84,
+   "wins": 12.5,
+   "playoff": 0.993,
+   "div": 0.533,
+   "seed1": 0.232,
+   "conf": 0.163,
+   "sb": 0.078,
+   "xSlot": 26.83,
    "pTop5": 0.0,
    "rk": 3,
-   "rkLo": 1,
-   "rkHi": 9,
-   "p1": 0.115,
-   "p4": 0.549,
-   "rsd": 3.16,
-   "prev": 4,
-   "dR": 1.1
-  },
-  {
-   "t": "MIN",
-   "dv": "NFC North",
-   "rating": 5.9,
-   "elo": 1605,
-   "off": -0.098,
-   "dfn": -0.104,
-   "qb": "Kirk Cousins",
-   "qbPts": 3.4,
-   "inj": 2.3,
-   "qb1": null,
-   "qb1Status": "Active",
-   "rec": "8-3",
-   "war": 4.9,
-   "wars": {
-    "QB": 1.0,
-    "LB": 0.9,
-    "DB": 1.3,
-    "DL": 1.2,
-    "WR/TE": 0.3,
-    "OL": 0.5,
-    "K/P": 0.0,
-    "RB": -0.2
-   },
-   "wins": 12.4,
-   "playoff": 0.981,
-   "div": 0.421,
-   "seed1": 0.034,
-   "conf": 0.2,
-   "sb": 0.098,
-   "xSlot": 27.04,
-   "pTop5": 0.0,
-   "rk": 4,
    "rkLo": 2,
    "rkHi": 10,
-   "p1": 0.089,
-   "p4": 0.463,
-   "rsd": 3.16,
-   "prev": 3,
-   "dR": 0.1
+   "p1": 0.083,
+   "p4": 0.487,
+   "rsd": 3.15,
+   "prev": 4,
+   "dR": 0.4
   },
   {
    "t": "CHI",
    "dv": "NFC North",
-   "rating": 5.6,
+   "rating": 5.5,
    "elo": 1678,
-   "off": 0.037,
+   "off": 0.036,
    "dfn": -0.028,
    "qb": "Caleb Williams",
    "qbPts": 3.2,
-   "inj": 2.2,
+   "inj": 2.3,
    "qb1": null,
    "qb1Status": "Active",
    "rec": "10-2",
@@ -10856,30 +10890,30 @@
     "LB": 0.2,
     "K/P": -0.0
    },
-   "wins": 13.0,
-   "playoff": 0.99,
-   "div": 0.448,
-   "seed1": 0.12,
-   "conf": 0.211,
+   "wins": 13.1,
+   "playoff": 0.988,
+   "div": 0.449,
+   "seed1": 0.123,
+   "conf": 0.209,
    "sb": 0.103,
-   "xSlot": 27.5,
+   "xSlot": 27.47,
    "pTop5": 0.0,
-   "rk": 5,
+   "rk": 4,
    "rkLo": 2,
    "rkHi": 10,
-   "p1": 0.072,
-   "p4": 0.438,
-   "rsd": 3.16,
+   "p1": 0.073,
+   "p4": 0.445,
+   "rsd": 3.15,
    "prev": 6,
-   "dR": 0.8
+   "dR": 0.7
   },
   {
    "t": "SF",
    "dv": "NFC West",
    "rating": 4.7,
    "elo": 1702,
-   "off": 0.133,
-   "dfn": 0.023,
+   "off": 0.132,
+   "dfn": 0.022,
    "qb": "Brock Purdy",
    "qbPts": 6.5,
    "inj": 3.9,
@@ -10900,26 +10934,67 @@
    "wins": 14.5,
    "playoff": 1.0,
    "div": 0.998,
-   "seed1": 0.827,
-   "conf": 0.363,
-   "sb": 0.179,
-   "xSlot": 29.28,
+   "seed1": 0.822,
+   "conf": 0.353,
+   "sb": 0.175,
+   "xSlot": 29.3,
+   "pTop5": 0.0,
+   "rk": 5,
+   "rkLo": 2,
+   "rkHi": 11,
+   "p1": 0.04,
+   "p4": 0.352,
+   "rsd": 3.15,
+   "prev": 8,
+   "dR": 2.1
+  },
+  {
+   "t": "MIN",
+   "dv": "NFC North",
+   "rating": 4.6,
+   "elo": 1619,
+   "off": -0.084,
+   "dfn": -0.094,
+   "qb": "Kirk Cousins",
+   "qbPts": 3.5,
+   "inj": 3.4,
+   "qb1": null,
+   "qb1Status": "Active",
+   "rec": "9-3",
+   "war": 4.9,
+   "wars": {
+    "QB": 1.0,
+    "LB": 0.9,
+    "DB": 1.3,
+    "DL": 1.2,
+    "WR/TE": 0.3,
+    "OL": 0.5,
+    "K/P": 0.0,
+    "RB": -0.2
+   },
+   "wins": 12.5,
+   "playoff": 0.99,
+   "div": 0.422,
+   "seed1": 0.034,
+   "conf": 0.199,
+   "sb": 0.102,
+   "xSlot": 27.17,
    "pTop5": 0.0,
    "rk": 6,
    "rkLo": 2,
-   "rkHi": 12,
-   "p1": 0.048,
-   "p4": 0.317,
-   "rsd": 3.16,
-   "prev": 8,
-   "dR": 2.1
+   "rkHi": 11,
+   "p1": 0.045,
+   "p4": 0.333,
+   "rsd": 3.15,
+   "prev": 3,
+   "dR": -1.2
   },
   {
    "t": "SEA",
    "dv": "NFC West",
    "rating": 4.1,
    "elo": 1637,
-   "off": -0.007,
+   "off": -0.008,
    "dfn": -0.102,
    "qb": "Sam Darnold",
    "qbPts": 2.6,
@@ -10939,19 +11014,19 @@
     "K/P": 0.0
    },
    "wins": 10.0,
-   "playoff": 0.451,
+   "playoff": 0.455,
    "div": 0.0,
    "seed1": 0.0,
    "conf": 0.043,
-   "sb": 0.018,
-   "xSlot": 20.61,
+   "sb": 0.019,
+   "xSlot": 20.63,
    "pTop5": 0.0,
    "rk": 7,
    "rkLo": 2,
-   "rkHi": 13,
-   "p1": 0.037,
-   "p4": 0.278,
-   "rsd": 3.16,
+   "rkHi": 12,
+   "p1": 0.036,
+   "p4": 0.307,
+   "rsd": 3.15,
    "prev": 5,
    "dR": -0.8
   },
@@ -10961,7 +11036,7 @@
    "rating": 3.9,
    "elo": 1611,
    "off": 0.057,
-   "dfn": -0.067,
+   "dfn": -0.068,
    "qb": "Matthew Stafford",
    "qbPts": 4.1,
    "inj": 1.8,
@@ -10980,28 +11055,28 @@
     "K/P": -0.0
    },
    "wins": 9.7,
-   "playoff": 0.431,
+   "playoff": 0.415,
    "div": 0.002,
    "seed1": 0.0,
-   "conf": 0.045,
+   "conf": 0.043,
    "sb": 0.02,
-   "xSlot": 20.42,
+   "xSlot": 20.14,
    "pTop5": 0.0,
    "rk": 8,
    "rkLo": 3,
    "rkHi": 13,
-   "p1": 0.028,
-   "p4": 0.259,
-   "rsd": 3.16,
+   "p1": 0.027,
+   "p4": 0.279,
+   "rsd": 3.15,
    "prev": 12,
    "dR": 3.1
   },
   {
    "t": "CIN",
    "dv": "AFC North",
-   "rating": 2.0,
+   "rating": 1.9,
    "elo": 1567,
-   "off": 0.067,
+   "off": 0.066,
    "dfn": 0.052,
    "qb": "Joe Burrow",
    "qbPts": 4.8,
@@ -11021,70 +11096,29 @@
     "K/P": 0.0
    },
    "wins": 11.3,
-   "playoff": 0.958,
-   "div": 0.565,
-   "seed1": 0.001,
-   "conf": 0.069,
-   "sb": 0.035,
-   "xSlot": 24.42,
+   "playoff": 0.939,
+   "div": 0.56,
+   "seed1": 0.004,
+   "conf": 0.075,
+   "sb": 0.032,
+   "xSlot": 24.4,
    "pTop5": 0.0,
    "rk": 9,
-   "rkLo": 5,
+   "rkLo": 4,
    "rkHi": 16,
-   "p1": 0.007,
-   "p4": 0.097,
-   "rsd": 3.16,
+   "p1": 0.006,
+   "p4": 0.107,
+   "rsd": 3.15,
    "prev": 7,
-   "dR": -0.6
-  },
-  {
-   "t": "HOU",
-   "dv": "AFC South",
-   "rating": 0.6,
-   "elo": 1548,
-   "off": -0.008,
-   "dfn": -0.065,
-   "qb": "C.J. Stroud",
-   "qbPts": 3.5,
-   "inj": 3.3,
-   "qb1": null,
-   "qb1Status": "Active",
-   "rec": "5-6",
-   "war": 4.5,
-   "wars": {
-    "QB": 0.8,
-    "DL": 1.0,
-    "WR/TE": 1.1,
-    "DB": 0.7,
-    "OL": 1.0,
-    "LB": 0.1,
-    "K/P": 0.0,
-    "RB": -0.2
-   },
-   "wins": 8.6,
-   "playoff": 0.362,
-   "div": 0.176,
-   "seed1": 0.0,
-   "conf": 0.021,
-   "sb": 0.009,
-   "xSlot": 17.12,
-   "pTop5": 0.001,
-   "rk": 10,
-   "rkLo": 6,
-   "rkHi": 19,
-   "p1": 0.003,
-   "p4": 0.038,
-   "rsd": 3.16,
-   "prev": 13,
-   "dR": -0.1
+   "dR": -0.7
   },
   {
    "t": "GB",
    "dv": "NFC North",
    "rating": 0.5,
    "elo": 1549,
-   "off": 0.041,
-   "dfn": -0.006,
+   "off": 0.04,
+   "dfn": -0.007,
    "qb": "Jordan Love",
    "qbPts": 5.0,
    "inj": 2.5,
@@ -11103,19 +11137,19 @@
     "K/P": -0.0
    },
    "wins": 9.5,
-   "playoff": 0.247,
-   "div": 0.002,
+   "playoff": 0.249,
+   "div": 0.001,
    "seed1": 0.0,
    "conf": 0.016,
-   "sb": 0.006,
-   "xSlot": 18.78,
+   "sb": 0.007,
+   "xSlot": 18.74,
    "pTop5": 0.0,
-   "rk": 11,
-   "rkLo": 7,
+   "rk": 10,
+   "rkLo": 6,
    "rkHi": 19,
-   "p1": 0.001,
-   "p4": 0.034,
-   "rsd": 3.16,
+   "p1": 0.003,
+   "p4": 0.044,
+   "rsd": 3.15,
    "prev": 10,
    "dR": -0.6
   },
@@ -11124,8 +11158,8 @@
    "dv": "NFC North",
    "rating": 0.3,
    "elo": 1629,
-   "off": 0.084,
-   "dfn": 0.006,
+   "off": 0.083,
+   "dfn": 0.005,
    "qb": "Jared Goff",
    "qbPts": 4.7,
    "inj": 4.4,
@@ -11144,32 +11178,32 @@
     "K/P": 0.0
    },
    "wins": 11.7,
-   "playoff": 0.887,
-   "div": 0.13,
-   "seed1": 0.02,
-   "conf": 0.083,
-   "sb": 0.035,
-   "xSlot": 24.85,
+   "playoff": 0.89,
+   "div": 0.128,
+   "seed1": 0.021,
+   "conf": 0.093,
+   "sb": 0.038,
+   "xSlot": 24.91,
    "pTop5": 0.0,
-   "rk": 12,
-   "rkLo": 6,
+   "rk": 11,
+   "rkLo": 7,
    "rkHi": 19,
    "p1": 0.001,
-   "p4": 0.037,
-   "rsd": 3.16,
+   "p4": 0.035,
+   "rsd": 3.15,
    "prev": 9,
    "dR": -1.9
   },
   {
    "t": "PIT",
    "dv": "AFC North",
-   "rating": -0.0,
+   "rating": 0.0,
    "elo": 1572,
-   "off": -0.019,
-   "dfn": -0.017,
+   "off": -0.02,
+   "dfn": -0.018,
    "qb": "Mason Rudolph",
    "qbPts": 1.8,
-   "inj": 1.1,
+   "inj": 1.0,
    "qb1": null,
    "qb1Status": "Active",
    "rec": "7-4",
@@ -11185,32 +11219,73 @@
     "K/P": 0.0
    },
    "wins": 10.6,
-   "playoff": 0.84,
-   "div": 0.325,
-   "seed1": 0.002,
+   "playoff": 0.81,
+   "div": 0.332,
+   "seed1": 0.007,
    "conf": 0.025,
    "sb": 0.009,
-   "xSlot": 22.32,
+   "xSlot": 22.17,
    "pTop5": 0.0,
+   "rk": 12,
+   "rkLo": 7,
+   "rkHi": 20,
+   "p1": 0.002,
+   "p4": 0.036,
+   "rsd": 3.15,
+   "prev": 14,
+   "dR": 0.6
+  },
+  {
+   "t": "HOU",
+   "dv": "AFC South",
+   "rating": -0.2,
+   "elo": 1548,
+   "off": -0.008,
+   "dfn": -0.066,
+   "qb": "C.J. Stroud",
+   "qbPts": 3.5,
+   "inj": 4.1,
+   "qb1": null,
+   "qb1Status": "Active",
+   "rec": "5-6",
+   "war": 4.5,
+   "wars": {
+    "QB": 0.8,
+    "DL": 1.0,
+    "WR/TE": 1.1,
+    "DB": 0.7,
+    "OL": 1.0,
+    "LB": 0.1,
+    "K/P": 0.0,
+    "RB": -0.2
+   },
+   "wins": 8.6,
+   "playoff": 0.294,
+   "div": 0.163,
+   "seed1": 0.0,
+   "conf": 0.019,
+   "sb": 0.008,
+   "xSlot": 16.5,
+   "pTop5": 0.002,
    "rk": 13,
    "rkLo": 7,
    "rkHi": 20,
    "p1": 0.002,
-   "p4": 0.028,
-   "rsd": 3.16,
-   "prev": 14,
-   "dR": 0.6
+   "p4": 0.03,
+   "rsd": 3.15,
+   "prev": 13,
+   "dR": -0.9
   },
   {
    "t": "JAX",
    "dv": "AFC South",
    "rating": -1.2,
    "elo": 1609,
-   "off": 0.051,
+   "off": 0.05,
    "dfn": -0.056,
    "qb": "Trevor Lawrence",
    "qbPts": 3.7,
-   "inj": 6.7,
+   "inj": 6.6,
    "qb1": null,
    "qb1Status": "Active",
    "rec": "8-4",
@@ -11226,19 +11301,19 @@
     "K/P": 0.1
    },
    "wins": 10.9,
-   "playoff": 0.951,
-   "div": 0.824,
-   "seed1": 0.003,
-   "conf": 0.086,
-   "sb": 0.04,
-   "xSlot": 24.59,
+   "playoff": 0.947,
+   "div": 0.837,
+   "seed1": 0.008,
+   "conf": 0.101,
+   "sb": 0.048,
+   "xSlot": 24.69,
    "pTop5": 0.0,
    "rk": 14,
-   "rkLo": 9,
+   "rkLo": 8,
    "rkHi": 22,
    "p1": 0.0,
-   "p4": 0.009,
-   "rsd": 3.16,
+   "p4": 0.011,
+   "rsd": 3.15,
    "prev": 11,
    "dR": -2.1
   },
@@ -11247,7 +11322,7 @@
    "dv": "NFC South",
    "rating": -1.5,
    "elo": 1458,
-   "off": -0.025,
+   "off": -0.026,
    "dfn": -0.01,
    "qb": "Baker Mayfield",
    "qbPts": 3.1,
@@ -11267,19 +11342,19 @@
     "K/P": 0.0
    },
    "wins": 6.8,
-   "playoff": 0.126,
-   "div": 0.124,
+   "playoff": 0.155,
+   "div": 0.154,
    "seed1": 0.0,
-   "conf": 0.004,
-   "sb": 0.001,
-   "xSlot": 11.84,
-   "pTop5": 0.063,
+   "conf": 0.005,
+   "sb": 0.002,
+   "xSlot": 12.04,
+   "pTop5": 0.068,
    "rk": 15,
    "rkLo": 9,
    "rkHi": 23,
    "p1": 0.0,
-   "p4": 0.008,
-   "rsd": 3.16,
+   "p4": 0.009,
+   "rsd": 3.15,
    "prev": 15,
    "dR": -0.2
   },
@@ -11311,16 +11386,16 @@
    "playoff": 0.083,
    "div": 0.08,
    "seed1": 0.0,
-   "conf": 0.003,
-   "sb": 0.001,
-   "xSlot": 12.0,
-   "pTop5": 0.023,
+   "conf": 0.004,
+   "sb": 0.002,
+   "xSlot": 11.98,
+   "pTop5": 0.027,
    "rk": 16,
    "rkLo": 10,
    "rkHi": 24,
    "p1": 0.0,
-   "p4": 0.004,
-   "rsd": 3.16,
+   "p4": 0.005,
+   "rsd": 3.15,
    "prev": 17,
    "dR": -0.6
   },
@@ -11348,63 +11423,22 @@
     "RB": 0.0,
     "K/P": 0.0
    },
-   "wins": 7.6,
-   "playoff": 0.176,
-   "div": 0.173,
+   "wins": 7.7,
+   "playoff": 0.187,
+   "div": 0.185,
    "seed1": 0.0,
-   "conf": 0.006,
-   "sb": 0.001,
-   "xSlot": 14.47,
-   "pTop5": 0.001,
+   "conf": 0.009,
+   "sb": 0.003,
+   "xSlot": 14.52,
+   "pTop5": 0.002,
    "rk": 17,
    "rkLo": 10,
    "rkHi": 24,
    "p1": 0.0,
-   "p4": 0.005,
-   "rsd": 3.16,
+   "p4": 0.006,
+   "rsd": 3.15,
    "prev": 16,
    "dR": -0.8
-  },
-  {
-   "t": "CAR",
-   "dv": "NFC South",
-   "rating": -2.8,
-   "elo": 1490,
-   "off": 0.0,
-   "dfn": 0.041,
-   "qb": "Bryce Young",
-   "qbPts": 1.5,
-   "inj": 0.5,
-   "qb1": null,
-   "qb1Status": "Active",
-   "rec": "6-5",
-   "war": 3.8,
-   "wars": {
-    "RB": 0.5,
-    "QB": 0.5,
-    "WR/TE": 0.9,
-    "LB": 0.4,
-    "DB": 0.2,
-    "OL": 1.0,
-    "DL": 0.3,
-    "K/P": 0.0
-   },
-   "wins": 8.6,
-   "playoff": 0.839,
-   "div": 0.839,
-   "seed1": 0.0,
-   "conf": 0.014,
-   "sb": 0.004,
-   "xSlot": 20.34,
-   "pTop5": 0.0,
-   "rk": 18,
-   "rkLo": 11,
-   "rkHi": 25,
-   "p1": 0.0,
-   "p4": 0.002,
-   "rsd": 3.16,
-   "prev": 18,
-   "dR": 0.3
   },
   {
    "t": "BAL",
@@ -11412,7 +11446,7 @@
    "rating": -3.1,
    "elo": 1438,
    "off": 0.021,
-   "dfn": 0.02,
+   "dfn": 0.019,
    "qb": "Jacoby Brissett",
    "qbPts": 2.1,
    "inj": 0.7,
@@ -11431,32 +11465,73 @@
     "K/P": -0.0
    },
    "wins": 6.2,
-   "playoff": 0.013,
-   "div": 0.001,
+   "playoff": 0.007,
+   "div": 0.0,
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 9.18,
-   "pTop5": 0.126,
-   "rk": 19,
+   "xSlot": 9.03,
+   "pTop5": 0.145,
+   "rk": 18,
    "rkLo": 11,
    "rkHi": 25,
    "p1": 0.0,
-   "p4": 0.004,
-   "rsd": 3.16,
+   "p4": 0.002,
+   "rsd": 3.15,
    "prev": 19,
    "dR": 0.2
   },
   {
+   "t": "CAR",
+   "dv": "NFC South",
+   "rating": -3.1,
+   "elo": 1476,
+   "off": 0.009,
+   "dfn": 0.053,
+   "qb": "Bryce Young",
+   "qbPts": 1.5,
+   "inj": 1.0,
+   "qb1": null,
+   "qb1Status": "Active",
+   "rec": "6-6",
+   "war": 3.8,
+   "wars": {
+    "RB": 0.5,
+    "QB": 0.5,
+    "WR/TE": 0.9,
+    "LB": 0.4,
+    "DB": 0.2,
+    "OL": 1.0,
+    "DL": 0.3,
+    "K/P": 0.0
+   },
+   "wins": 8.4,
+   "playoff": 0.802,
+   "div": 0.802,
+   "seed1": 0.0,
+   "conf": 0.016,
+   "sb": 0.004,
+   "xSlot": 19.84,
+   "pTop5": 0.0,
+   "rk": 19,
+   "rkLo": 11,
+   "rkHi": 25,
+   "p1": 0.0,
+   "p4": 0.005,
+   "rsd": 3.15,
+   "prev": 18,
+   "dR": 0.0
+  },
+  {
    "t": "CLE",
    "dv": "AFC North",
-   "rating": -4.4,
+   "rating": -5.0,
    "elo": 1481,
-   "off": -0.087,
+   "off": -0.088,
    "dfn": -0.042,
    "qb": "Shedeur Sanders",
    "qbPts": 0.1,
-   "inj": 1.3,
+   "inj": 1.8,
    "qb1": null,
    "qb1Status": "Active",
    "rec": "7-5",
@@ -11472,29 +11547,29 @@
     "RB": -0.2
    },
    "wins": 9.3,
-   "playoff": 0.615,
-   "div": 0.11,
+   "playoff": 0.503,
+   "div": 0.108,
    "seed1": 0.0,
    "conf": 0.005,
-   "sb": 0.001,
-   "xSlot": 18.91,
+   "sb": 0.002,
+   "xSlot": 18.35,
    "pTop5": 0.0,
    "rk": 20,
-   "rkLo": 13,
-   "rkHi": 27,
+   "rkLo": 14,
+   "rkHi": 28,
    "p1": 0.0,
    "p4": 0.001,
-   "rsd": 3.16,
+   "rsd": 3.15,
    "prev": 22,
-   "dR": 0.9
+   "dR": 0.3
   },
   {
    "t": "ATL",
    "dv": "NFC South",
-   "rating": -5.5,
+   "rating": -5.6,
    "elo": 1398,
    "off": -0.061,
-   "dfn": 0.009,
+   "dfn": 0.008,
    "qb": "Michael Penix Jr.",
    "qbPts": 2.0,
    "inj": 1.4,
@@ -11513,35 +11588,35 @@
     "K/P": -0.0
    },
    "wins": 5.3,
-   "playoff": 0.029,
-   "div": 0.029,
+   "playoff": 0.035,
+   "div": 0.035,
    "seed1": 0.0,
-   "conf": 0.0,
+   "conf": 0.001,
    "sb": 0.0,
-   "xSlot": 8.41,
-   "pTop5": 0.207,
+   "xSlot": 8.46,
+   "pTop5": 0.215,
    "rk": 21,
    "rkLo": 15,
    "rkHi": 29,
    "p1": 0.0,
    "p4": 0.0,
-   "rsd": 3.16,
+   "rsd": 3.15,
    "prev": 21,
-   "dR": -0.8
+   "dR": -0.9
   },
   {
    "t": "NE",
    "dv": "AFC East",
-   "rating": -5.8,
-   "elo": 1558,
-   "off": 0.031,
-   "dfn": -0.011,
+   "rating": -5.6,
+   "elo": 1573,
+   "off": 0.033,
+   "dfn": -0.014,
    "qb": "Tommy DeVito",
-   "qbPts": -0.7,
-   "inj": 1.6,
+   "qbPts": -0.1,
+   "inj": 2.4,
    "qb1": null,
    "qb1Status": "Active",
-   "rec": "6-5",
+   "rec": "7-5",
    "war": 3.9,
    "wars": {
     "QB": 0.8,
@@ -11553,33 +11628,33 @@
     "RB": 0.1,
     "K/P": 0.0
    },
-   "wins": 8.0,
-   "playoff": 0.218,
-   "div": 0.0,
+   "wins": 8.9,
+   "playoff": 0.482,
+   "div": 0.001,
    "seed1": 0.0,
-   "conf": 0.001,
-   "sb": 0.0,
-   "xSlot": 15.84,
+   "conf": 0.005,
+   "sb": 0.001,
+   "xSlot": 18.52,
    "pTop5": 0.0,
    "rk": 22,
-   "rkLo": 16,
+   "rkLo": 15,
    "rkHi": 29,
    "p1": 0.0,
    "p4": 0.0,
-   "rsd": 3.16,
+   "rsd": 3.15,
    "prev": 20,
-   "dR": -1.5
+   "dR": -1.3
   },
   {
    "t": "NYJ",
    "dv": "AFC East",
-   "rating": -6.1,
+   "rating": -5.8,
    "elo": 1377,
-   "off": -0.044,
-   "dfn": 0.062,
+   "off": -0.045,
+   "dfn": 0.061,
    "qb": "Geno Smith",
    "qbPts": 2.1,
-   "inj": 2.3,
+   "inj": 2.4,
    "qb1": null,
    "qb1Status": "Active",
    "rec": "4-8",
@@ -11595,32 +11670,32 @@
     "K/P": 0.0
    },
    "wins": 5.7,
-   "playoff": 0.002,
+   "playoff": 0.001,
    "div": 0.0,
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 8.51,
-   "pTop5": 0.154,
+   "xSlot": 8.59,
+   "pTop5": 0.148,
    "rk": 23,
    "rkLo": 16,
    "rkHi": 29,
    "p1": 0.0,
    "p4": 0.0,
-   "rsd": 3.16,
+   "rsd": 3.15,
    "prev": 24,
-   "dR": 0.1
+   "dR": 0.4
   },
   {
    "t": "NYG",
    "dv": "NFC East",
-   "rating": -6.3,
+   "rating": -6.5,
    "elo": 1492,
    "off": -0.017,
    "dfn": 0.013,
    "qb": "J.J. McCarthy",
    "qbPts": 1.2,
-   "inj": 3.2,
+   "inj": 3.4,
    "qb1": null,
    "qb1Status": "Active",
    "rec": "7-4-1",
@@ -11636,62 +11711,21 @@
     "K/P": -0.0
    },
    "wins": 9.4,
-   "playoff": 0.735,
+   "playoff": 0.736,
    "div": 0.731,
    "seed1": 0.0,
-   "conf": 0.012,
-   "sb": 0.003,
-   "xSlot": 20.41,
+   "conf": 0.011,
+   "sb": 0.002,
+   "xSlot": 20.31,
    "pTop5": 0.0,
    "rk": 24,
-   "rkLo": 16,
-   "rkHi": 30,
-   "p1": 0.0,
-   "p4": 0.001,
-   "rsd": 3.16,
-   "prev": 23,
-   "dR": -0.8
-  },
-  {
-   "t": "IND",
-   "dv": "AFC South",
-   "rating": -6.8,
-   "elo": 1369,
-   "off": -0.054,
-   "dfn": 0.027,
-   "qb": "Anthony Richardson Sr.",
-   "qbPts": 0.8,
-   "inj": 1.2,
-   "qb1": null,
-   "qb1Status": "Active",
-   "rec": "3-9",
-   "war": 1.3,
-   "wars": {
-    "DB": 0.1,
-    "DL": 0.3,
-    "OL": 0.6,
-    "LB": 0.2,
-    "RB": 0.2,
-    "WR/TE": -0.1,
-    "QB": 0.0,
-    "K/P": 0.0
-   },
-   "wins": 4.9,
-   "playoff": 0.001,
-   "div": 0.0,
-   "seed1": 0.0,
-   "conf": 0.0,
-   "sb": 0.0,
-   "xSlot": 5.74,
-   "pTop5": 0.552,
-   "rk": 25,
    "rkLo": 17,
    "rkHi": 30,
    "p1": 0.0,
    "p4": 0.0,
-   "rsd": 3.16,
-   "prev": 26,
-   "dR": 0.2
+   "rsd": 3.15,
+   "prev": 23,
+   "dR": -1.0
   },
   {
    "t": "LAC",
@@ -11723,24 +11757,65 @@
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 2.53,
-   "pTop5": 0.959,
-   "rk": 26,
+   "xSlot": 2.56,
+   "pTop5": 0.955,
+   "rk": 25,
    "rkLo": 17,
    "rkHi": 30,
    "p1": 0.0,
    "p4": 0.0,
-   "rsd": 3.16,
+   "rsd": 3.15,
    "prev": 27,
    "dR": 0.5
+  },
+  {
+   "t": "IND",
+   "dv": "AFC South",
+   "rating": -7.0,
+   "elo": 1369,
+   "off": -0.055,
+   "dfn": 0.027,
+   "qb": "Anthony Richardson Sr.",
+   "qbPts": 0.8,
+   "inj": 1.2,
+   "qb1": null,
+   "qb1Status": "Active",
+   "rec": "3-9",
+   "war": 1.3,
+   "wars": {
+    "DB": 0.1,
+    "DL": 0.3,
+    "OL": 0.6,
+    "LB": 0.2,
+    "RB": 0.2,
+    "WR/TE": -0.1,
+    "QB": 0.0,
+    "K/P": 0.0
+   },
+   "wins": 4.9,
+   "playoff": 0.0,
+   "div": 0.0,
+   "seed1": 0.0,
+   "conf": 0.0,
+   "sb": 0.0,
+   "xSlot": 5.62,
+   "pTop5": 0.579,
+   "rk": 26,
+   "rkLo": 18,
+   "rkHi": 30,
+   "p1": 0.0,
+   "p4": 0.0,
+   "rsd": 3.15,
+   "prev": 26,
+   "dR": 0.0
   },
   {
    "t": "LV",
    "dv": "AFC West",
    "rating": -7.3,
    "elo": 1411,
-   "off": -0.062,
-   "dfn": 0.045,
+   "off": -0.063,
+   "dfn": 0.044,
    "qb": "Fernando Mendoza",
    "qbPts": 0.8,
    "inj": 2.4,
@@ -11759,35 +11834,35 @@
     "K/P": 0.0
    },
    "wins": 7.1,
-   "playoff": 0.045,
+   "playoff": 0.027,
    "div": 0.0,
    "seed1": 0.0,
-   "conf": 0.001,
+   "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 12.21,
-   "pTop5": 0.018,
+   "xSlot": 12.08,
+   "pTop5": 0.015,
    "rk": 27,
    "rkLo": 18,
    "rkHi": 30,
    "p1": 0.0,
    "p4": 0.0,
-   "rsd": 3.16,
+   "rsd": 3.15,
    "prev": 28,
    "dR": 0.5
   },
   {
    "t": "PHI",
    "dv": "NFC East",
-   "rating": -8.4,
-   "elo": 1426,
-   "off": -0.066,
-   "dfn": -0.018,
+   "rating": -8.0,
+   "elo": 1418,
+   "off": -0.061,
+   "dfn": -0.012,
    "qb": "Joe Milton III",
    "qbPts": 1.1,
-   "inj": 2.3,
+   "inj": 2.2,
    "qb1": null,
    "qb1Status": "Active",
-   "rec": "4-7",
+   "rec": "4-8",
    "war": 2.2,
    "wars": {
     "DL": 0.4,
@@ -11799,63 +11874,63 @@
     "K/P": 0.1,
     "RB": -0.2
    },
-   "wins": 6.1,
-   "playoff": 0.016,
-   "div": 0.016,
+   "wins": 5.6,
+   "playoff": 0.003,
+   "div": 0.003,
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 9.48,
-   "pTop5": 0.126,
+   "xSlot": 7.99,
+   "pTop5": 0.22,
    "rk": 28,
-   "rkLo": 21,
+   "rkLo": 20,
    "rkHi": 31,
    "p1": 0.0,
    "p4": 0.0,
-   "rsd": 3.16,
+   "rsd": 3.15,
    "prev": 29,
-   "dR": 0.1
+   "dR": 0.5
   },
   {
-   "t": "NO",
-   "dv": "NFC South",
-   "rating": -8.7,
-   "elo": 1370,
-   "off": -0.051,
-   "dfn": 0.004,
-   "qb": "Spencer Rattler",
-   "qbPts": -0.0,
-   "inj": 1.0,
-   "qb1": "Tyler Shough",
-   "qb1Status": "Out (season)",
-   "rec": "3-9",
-   "war": 2.7,
+   "t": "ARI",
+   "dv": "NFC West",
+   "rating": -8.8,
+   "elo": 1351,
+   "off": -0.052,
+   "dfn": 0.058,
+   "qb": "Kedon Slovis",
+   "qbPts": 0.5,
+   "inj": 0.7,
+   "qb1": "Carson Beck",
+   "qb1Status": "Out",
+   "rec": "4-9",
+   "war": 0.8,
    "wars": {
-    "WR/TE": 0.6,
-    "QB": 0.5,
-    "LB": 0.4,
-    "DL": 0.7,
-    "DB": 0.0,
-    "OL": 0.6,
+    "WR/TE": 0.3,
+    "OL": 0.4,
+    "DB": 0.1,
+    "DL": 0.3,
+    "QB": 0.1,
+    "LB": -0.2,
     "RB": -0.1,
     "K/P": -0.0
    },
-   "wins": 4.8,
-   "playoff": 0.007,
-   "div": 0.007,
+   "wins": 5.4,
+   "playoff": 0.0,
+   "div": 0.0,
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 6.14,
-   "pTop5": 0.49,
+   "xSlot": 8.28,
+   "pTop5": 0.173,
    "rk": 29,
    "rkLo": 21,
    "rkHi": 31,
    "p1": 0.0,
    "p4": 0.0,
-   "rsd": 3.16,
-   "prev": 25,
-   "dR": -2.1
+   "rsd": 3.15,
+   "prev": 31,
+   "dR": 3.5
   },
   {
    "t": "TEN",
@@ -11887,71 +11962,71 @@
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 2.92,
-   "pTop5": 0.931,
+   "xSlot": 2.87,
+   "pTop5": 0.944,
    "rk": 30,
-   "rkLo": 22,
+   "rkLo": 21,
    "rkHi": 31,
    "p1": 0.0,
    "p4": 0.0,
-   "rsd": 3.16,
+   "rsd": 3.15,
    "prev": 30,
    "dR": 1.2
   },
   {
-   "t": "ARI",
-   "dv": "NFC West",
-   "rating": -9.2,
-   "elo": 1343,
-   "off": -0.059,
-   "dfn": 0.054,
-   "qb": "Kedon Slovis",
-   "qbPts": 0.1,
-   "inj": 0.8,
-   "qb1": "Carson Beck",
-   "qb1Status": "Out",
+   "t": "NO",
+   "dv": "NFC South",
+   "rating": -9.1,
+   "elo": 1370,
+   "off": -0.052,
+   "dfn": 0.004,
+   "qb": "Spencer Rattler",
+   "qbPts": -0.0,
+   "inj": 1.0,
+   "qb1": "Tyler Shough",
+   "qb1Status": "Out (season)",
    "rec": "3-9",
-   "war": 0.8,
+   "war": 2.7,
    "wars": {
-    "WR/TE": 0.3,
-    "OL": 0.4,
-    "DB": 0.1,
-    "DL": 0.3,
-    "QB": 0.1,
-    "LB": -0.2,
+    "WR/TE": 0.6,
+    "QB": 0.5,
+    "LB": 0.4,
+    "DL": 0.7,
+    "DB": 0.0,
+    "OL": 0.6,
     "RB": -0.1,
     "K/P": -0.0
    },
-   "wins": 4.9,
-   "playoff": 0.0,
-   "div": 0.0,
+   "wins": 4.8,
+   "playoff": 0.009,
+   "div": 0.009,
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 7.03,
-   "pTop5": 0.358,
+   "xSlot": 6.08,
+   "pTop5": 0.514,
    "rk": 31,
-   "rkLo": 22,
+   "rkLo": 21,
    "rkHi": 31,
    "p1": 0.0,
    "p4": 0.0,
-   "rsd": 3.16,
-   "prev": 31,
-   "dR": 3.1
+   "rsd": 3.15,
+   "prev": 25,
+   "dR": -2.5
   },
   {
    "t": "MIA",
    "dv": "AFC East",
-   "rating": -13.9,
-   "elo": 1325,
-   "off": -0.072,
-   "dfn": 0.038,
+   "rating": -13.8,
+   "elo": 1317,
+   "off": -0.073,
+   "dfn": 0.049,
    "qb": "Kyle McCord",
-   "qbPts": -2.0,
-   "inj": 0.7,
+   "qbPts": -1.7,
+   "inj": 0.8,
    "qb1": null,
    "qb1Status": "Active",
-   "rec": "1-10",
+   "rec": "1-11",
    "war": 1.3,
    "wars": {
     "LB": 0.5,
@@ -11969,16 +12044,16 @@
    "seed1": 0.0,
    "conf": 0.0,
    "sb": 0.0,
-   "xSlot": 1.67,
-   "pTop5": 0.99,
+   "xSlot": 1.6,
+   "pTop5": 0.994,
    "rk": 32,
    "rkLo": 29,
    "rkHi": 32,
    "p1": 0.0,
    "p4": 0.0,
-   "rsd": 3.16,
+   "rsd": 3.15,
    "prev": 32,
-   "dR": -1.0
+   "dR": -0.9
   }
  ],
  "qbs": [
@@ -11997,9 +12072,9 @@
   {
    "n": "Josh Allen",
    "t": "BUF",
-   "plays": 419,
-   "epa": 0.153,
-   "val": 0.183,
+   "plays": 458,
+   "epa": 0.15,
+   "val": 0.181,
    "pts": 5.8,
    "starter": true,
    "role": "starter",
@@ -12139,6 +12214,18 @@
    "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/gfz8k5onuqjrche9ogqc"
   },
   {
+   "n": "Kirk Cousins",
+   "t": "LV/MIN",
+   "plays": 510,
+   "epa": 0.117,
+   "val": 0.06,
+   "pts": 3.5,
+   "starter": true,
+   "role": "starter",
+   "status": null,
+   "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/flrd5rbq2tiqee9qoddi"
+  },
+  {
    "n": "C.J. Stroud",
    "t": "HOU",
    "plays": 449,
@@ -12151,16 +12238,16 @@
    "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/tt4zrtxlhifaljhj0rn7"
   },
   {
-   "n": "Kirk Cousins",
-   "t": "LV/MIN",
-   "plays": 460,
-   "epa": 0.103,
-   "val": 0.054,
-   "pts": 3.4,
+   "n": "Bo Nix",
+   "t": "DEN",
+   "plays": 451,
+   "epa": -0.001,
+   "val": 0.045,
+   "pts": 3.2,
    "starter": true,
    "role": "starter",
    "status": null,
-   "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/flrd5rbq2tiqee9qoddi"
+   "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/zvo9xatffmqn9lnukpgk"
   },
   {
    "n": "Caleb Williams",
@@ -12197,18 +12284,6 @@
    "role": "backup",
    "status": null,
    "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/qzoa3bglbgxpxcvjqzo1"
-  },
-  {
-   "n": "Bo Nix",
-   "t": "DEN",
-   "plays": 421,
-   "epa": -0.042,
-   "val": 0.034,
-   "pts": 3.0,
-   "starter": true,
-   "role": "starter",
-   "status": null,
-   "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/zvo9xatffmqn9lnukpgk"
   },
   {
    "n": "Marcus Mariota",
@@ -12393,9 +12468,9 @@
   {
    "n": "Bryce Young",
    "t": "CAR",
-   "plays": 445,
-   "epa": 0.044,
-   "val": -0.042,
+   "plays": 486,
+   "epa": 0.042,
+   "val": -0.04,
    "pts": 1.5,
    "starter": true,
    "role": "starter",
@@ -12429,9 +12504,9 @@
   {
    "n": "Joe Milton III",
    "t": "PHI",
-   "plays": 118,
-   "epa": -0.059,
-   "val": -0.063,
+   "plays": 152,
+   "epa": -0.063,
+   "val": -0.064,
    "pts": 1.1,
    "starter": true,
    "role": "starter",
@@ -12499,6 +12574,18 @@
    "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/weixhyzal4ntsyszyepu"
   },
   {
+   "n": "Kedon Slovis",
+   "t": "ARI",
+   "plays": 43,
+   "epa": 0.003,
+   "val": -0.093,
+   "pts": 0.5,
+   "starter": true,
+   "role": "fill-in",
+   "status": null,
+   "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/nm8a2s0az2xryr4l2aho"
+  },
+  {
    "n": "Tanner McKee",
    "t": "PHI",
    "plays": 130,
@@ -12535,18 +12622,6 @@
    "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/joe08hz6to2madpko8zl"
   },
   {
-   "n": "Kedon Slovis",
-   "t": "ARI",
-   "plays": 13,
-   "epa": 0.049,
-   "val": -0.112,
-   "pts": 0.1,
-   "starter": true,
-   "role": "fill-in",
-   "status": null,
-   "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/nm8a2s0az2xryr4l2aho"
-  },
-  {
    "n": "Spencer Rattler",
    "t": "NO",
    "plays": 33,
@@ -12561,14 +12636,26 @@
   {
    "n": "Tommy DeVito",
    "t": "NE",
-   "plays": 67,
-   "epa": -0.122,
-   "val": -0.154,
-   "pts": -0.7,
+   "plays": 104,
+   "epa": -0.049,
+   "val": -0.127,
+   "pts": -0.1,
    "starter": true,
    "role": "starter",
    "status": null,
    "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/kpw2uxlkjkqxd7ksychq"
+  },
+  {
+   "n": "Kyle McCord",
+   "t": "MIA",
+   "plays": 150,
+   "epa": -0.265,
+   "val": -0.207,
+   "pts": -1.7,
+   "starter": true,
+   "role": "starter",
+   "status": null,
+   "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/dyekrxw6yeuspzik5pg3"
   },
   {
    "n": "Carson Beck",
@@ -12581,424 +12668,412 @@
    "role": "starter",
    "status": "Out",
    "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/yvybqpgnezk75h9rpobv"
-  },
-  {
-   "n": "Kyle McCord",
-   "t": "MIA",
-   "plays": 120,
-   "epa": -0.313,
-   "val": -0.225,
-   "pts": -2.0,
-   "starter": true,
-   "role": "starter",
-   "status": null,
-   "photo": "https://static.www.nfl.com/image/upload/f_auto,q_auto,w_96/league/dyekrxw6yeuspzik5pg3"
   }
  ],
  "sims": 10000,
- "ratingSd": 2.8,
- "left": 85,
+ "ratingSd": 2.73,
+ "left": 81,
  "draftOrders": [
-  "LAC MIA TEN BAL NO ATL IND ARI NYJ HOU TB PHI LV NYG WAS SEA NE GB DAL JAX CAR LA DEN CIN CLE PIT CHI MIN KC DET SF BUF",
-  "MIA LAC IND TEN NO LV PHI ATL TB NYJ ARI DAL NE GB NYG BAL PIT SEA WAS LA CAR CIN KC DEN CLE MIN DET BUF JAX CHI SF HOU",
-  "MIA TEN LAC IND PHI NO BAL ARI ATL DAL LV TB NYJ NE NYG HOU LA GB CAR CLE PIT JAX DET MIN WAS KC DEN SF CIN CHI SEA BUF",
-  "LAC MIA ATL TEN IND NO DAL NYJ ARI BAL TB LV CLE HOU PHI GB SEA NYG CAR MIN PIT JAX CHI DEN NE WAS CIN LA KC DET SF BUF",
-  "MIA TEN IND ARI ATL BAL NYJ LAC TB NO WAS NYG PHI LV LA NE SEA HOU DAL GB CAR CLE KC PIT JAX CIN MIN CHI DET BUF DEN SF",
-  "MIA LAC ARI TEN DAL BAL IND TB NO PHI NYJ WAS LV ATL CLE HOU LA GB CAR NE NYG PIT DEN CHI CIN JAX DET MIN SEA BUF SF KC",
-  "MIA LAC TEN PHI IND NO ARI ATL TB NYJ WAS BAL LV DAL SEA NE HOU GB CLE CAR JAX LA CHI DEN NYG CIN PIT SF MIN BUF KC DET",
-  "LAC TEN MIA ARI IND NO LV TB NYJ CAR WAS DAL PHI BAL NE GB SEA CIN CLE JAX DET DEN CHI MIN ATL HOU LA PIT NYG BUF KC SF",
-  "TEN LAC MIA NO NYJ ATL IND TB BAL PHI WAS DAL ARI HOU LV NE GB LA NYG CAR CLE JAX SEA KC CIN PIT DET SF DEN CHI MIN BUF",
-  "MIA TEN LAC IND BAL ATL NYJ NO ARI DAL TB LV PHI NE CLE GB SEA LA JAX HOU PIT DET CHI MIN NYG WAS CIN KC CAR DEN SF BUF",
-  "TEN MIA LAC PHI ATL NYJ ARI DAL IND TB CLE LV BAL NO WAS HOU LA GB CAR PIT NYG SEA KC JAX NE MIN DET BUF DEN CHI CIN SF",
-  "MIA TEN NO LAC ARI IND BAL NYJ PHI ATL DAL HOU LV TB NYG GB CLE SEA WAS PIT KC LA NE CHI CAR CIN JAX SF DET BUF DEN MIN",
-  "TEN ARI LAC MIA NYJ ATL IND NO TB BAL NE DAL HOU LV PHI SEA NYG GB CLE CAR KC DET CIN CHI PIT WAS DEN SF MIN BUF LA JAX",
-  "MIA IND LAC TEN ARI DAL NYJ NO ATL BAL LV PHI WAS CLE TB NE LA GB CAR HOU NYG PIT DET CIN JAX KC MIN CHI SEA BUF DEN SF",
-  "MIA IND LAC NO ATL TEN BAL PHI NYJ LV CAR ARI WAS NE GB NYG PIT SEA TB HOU CLE CHI CIN SF DAL LA KC BUF JAX MIN DET DEN",
-  "MIA LAC NO TEN BAL PHI ARI IND TB NYJ WAS DAL HOU ATL NE LV GB SEA CAR CLE LA CIN DEN CHI NYG DET JAX BUF MIN PIT KC SF",
-  "MIA LAC IND NO ATL TEN ARI PHI DAL BAL NYJ TB LV SEA GB WAS HOU CLE CAR LA NYG CIN NE PIT JAX DEN DET CHI MIN BUF KC SF",
-  "MIA TEN LAC ATL IND PHI NO ARI WAS NYJ BAL HOU DAL TB LV PIT LA SEA CLE NE CAR KC MIN GB NYG CIN JAX SF DET DEN BUF CHI",
-  "LAC MIA TEN ATL IND PHI NYJ LV NO ARI WAS DAL TB CLE BAL PIT SEA CHI CAR HOU NE GB LA KC JAX CIN MIN SF NYG DEN DET BUF",
-  "MIA LAC TEN IND NYJ NO PHI ARI ATL WAS BAL TB DAL LV DET NE SEA JAX CAR PIT CIN GB DEN MIN LA KC CHI BUF NYG CLE HOU SF",
-  "TEN LAC MIA NO IND PHI TB NYJ ARI ATL DAL BAL WAS HOU CLE NE DET LA CAR NYG PIT CIN KC CHI LV JAX GB SEA BUF SF MIN DEN",
-  "MIA LAC ARI TEN IND ATL PHI NYJ CAR NO BAL NE WAS DAL LV HOU DET GB TB CLE LA PIT SEA DEN NYG JAX CIN CHI SF BUF KC MIN",
-  "MIA TEN PHI NO DAL IND TB NYJ ARI LAC ATL LV WAS CLE PIT BAL SEA GB NE NYG DEN CIN DET MIN LA KC CHI BUF JAX SF CAR HOU",
-  "MIA LAC ARI TEN IND NO NYJ LV TB ATL CLE DAL BAL PHI NE WAS GB SEA HOU NYG CIN PIT DET CHI JAX MIN SF BUF CAR KC LA DEN",
-  "MIA LAC NO ARI IND TEN BAL PHI ATL HOU NYJ LV WAS TB CLE DAL LA GB NE CIN SEA MIN KC CHI CAR NYG JAX PIT DEN SF BUF DET",
-  "TEN LAC MIA ATL BAL PHI NYJ TB IND ARI WAS HOU DAL NO NE LV LA GB CAR CLE NYG PIT CHI JAX CIN DEN SF MIN DET KC BUF SEA",
-  "LAC TEN ATL ARI MIA NO BAL PHI TB DAL IND CLE HOU LV NYJ NYG GB LA NE CIN PIT CAR SEA DET WAS JAX CHI KC MIN DEN SF BUF",
-  "LAC MIA TEN NO ARI DAL NYJ BAL TB IND PHI ATL HOU NE WAS LV SEA GB CAR CLE NYG PIT DEN MIN LA DET KC BUF CIN SF CHI JAX",
-  "MIA IND LAC TEN NO LV BAL NYJ PHI ATL TB DAL ARI LA CLE HOU WAS GB CAR NE NYG JAX DET CIN PIT MIN SEA KC DEN CHI SF BUF",
-  "TEN LAC MIA IND ARI ATL LV NYJ NO WAS HOU CAR DAL BAL PHI SEA NE GB TB CLE LA NYG JAX CIN KC DET CHI BUF MIN DEN PIT SF",
-  "MIA NO TEN LAC IND ARI NYJ TB PHI ATL DAL HOU BAL LV WAS CLE LA SEA NE NYG GB MIN PIT KC CIN CAR JAX CHI SF DEN DET BUF",
-  "LAC TEN MIA NO ARI IND ATL WAS PHI DAL TB NYJ BAL LV NE HOU LA GB NYG CAR PIT CLE JAX MIN CIN DET CHI DEN SEA KC SF BUF",
-  "MIA IND LAC TEN LV PHI NO NYJ DAL TB BAL ARI ATL GB LA NE NYG HOU WAS CLE PIT JAX SEA DET CAR CIN CHI BUF DEN SF MIN KC",
-  "MIA LAC TEN NO TB ARI IND LV PHI ATL DAL BAL NYJ HOU NYG NE DET GB CAR CLE DEN LA CIN SEA WAS JAX KC SF MIN BUF CHI PIT",
-  "LAC TEN ATL PHI ARI MIA IND NO DAL NYJ BAL WAS TB LV LA NE HOU GB CLE CAR NYG JAX DET CIN MIN PIT DEN CHI SEA BUF KC SF",
-  "LAC MIA TEN IND NO ARI NYJ WAS PHI ATL DAL BAL TB NE CIN PIT SEA GB NYG LV CLE CAR MIN JAX DET SF KC BUF HOU LA CHI DEN",
-  "MIA TEN NYJ LAC ARI ATL IND NO HOU LV TB NYG CLE DAL BAL PHI LA GB CAR NE DET PIT KC SF WAS CIN DEN CHI JAX SEA MIN BUF",
-  "MIA TEN LAC ARI IND NO TB NYJ ATL WAS DAL BAL HOU PHI NE LV DET SEA CAR CLE JAX NYG DEN CHI PIT CIN MIN SF GB KC LA BUF",
-  "LAC MIA TEN IND NO ARI ATL BAL PHI NYJ HOU TB DAL LV SEA WAS CLE DET CAR NYG NE GB KC DEN PIT LA CIN MIN JAX CHI SF BUF",
-  "MIA LAC TEN IND BAL NYJ NO ARI ATL DAL LV WAS CLE HOU TB PHI SEA GB NYG JAX CIN KC DET CHI NE CAR PIT SF DEN MIN LA BUF",
-  "LAC MIA ATL NO DAL TB IND TEN PHI LV ARI BAL NYJ NE NYG JAX SEA MIN WAS PIT CLE GB DEN LA CAR HOU CIN CHI DET BUF SF KC",
-  "LAC TEN MIA IND NO NYJ ARI ATL HOU BAL PHI LV DAL TB NE NYG LA DET WAS CLE CAR PIT DEN MIN CIN JAX CHI SF GB KC SEA BUF",
-  "LAC MIA TEN ARI IND BAL NO TB NYJ PHI ATL LV DAL LA CLE NE NYG GB HOU CAR WAS PIT MIN KC JAX SEA CIN DET DEN CHI SF BUF",
-  "MIA LAC TEN BAL NYJ ATL IND PHI NO DAL ARI TB LV WAS NE HOU SEA LA NYG CAR DET CLE CIN DEN PIT CHI SF BUF JAX GB MIN KC",
-  "TEN MIA LAC DAL IND NYJ BAL PHI LV CAR ARI ATL NE WAS NO CLE GB LA TB CIN JAX DET DEN MIN HOU NYG SEA PIT KC CHI BUF SF",
-  "MIA IND NO LAC DAL LV TEN TB PHI BAL NYJ ATL ARI WAS PIT NE GB SEA NYG CLE HOU MIN CHI CIN CAR DET DEN BUF LA JAX SF KC",
-  "LAC MIA TEN IND BAL NO ATL DAL NYJ ARI NE TB PHI LV NYG HOU GB LA CAR WAS CLE PIT SEA DEN JAX CIN DET CHI KC SF BUF MIN",
-  "MIA TEN ARI NO LAC ATL PHI LV IND NYJ BAL NE WAS LA DAL HOU TB GB CLE CAR SEA KC CIN CHI NYG PIT DET DEN JAX MIN BUF SF",
-  "MIA IND LAC ATL TEN NO ARI DAL TB BAL HOU LV PHI NYJ SEA NYG PIT LA CAR WAS KC NE CIN CHI CLE DEN DET GB JAX MIN SF BUF",
-  "TEN LAC MIA ATL BAL TB NO PHI NYJ ARI IND DAL LV HOU NE NYG SEA LA PIT CLE CIN DET GB CHI WAS CAR JAX KC BUF MIN DEN SF",
-  "LAC MIA ARI IND TEN BAL NO PHI NYJ WAS CAR SEA ATL NE LV DAL HOU GB TB CIN CLE JAX NYG DET PIT LA MIN KC CHI BUF DEN SF",
-  "MIA TEN IND LAC NYJ ATL NO PHI LV CAR DAL ARI NYG NE LA BAL PIT GB TB CLE HOU MIN DET KC CIN SF DEN CHI WAS BUF JAX SEA",
-  "MIA LAC TEN NO TB ARI IND DAL ATL BAL NYJ LV PHI WAS GB NE HOU SEA CLE NYG CIN CAR MIN KC JAX PIT LA DET DEN SF BUF CHI",
-  "MIA TEN IND LAC TB NYJ BAL ATL NO LV PHI ARI WAS NYG LA NE GB CLE DAL JAX CAR SEA PIT DEN KC DET MIN CIN HOU CHI SF BUF",
-  "LAC TEN IND NO LV MIA TB PHI NYJ ARI ATL HOU BAL NE WAS DAL LA GB CAR CLE JAX DET SEA PIT NYG DEN MIN BUF CIN SF CHI KC",
-  "MIA LAC IND ATL TEN NYJ BAL PHI DAL NO LV ARI WAS TB GB NE HOU LA NYG PIT CLE CIN SEA MIN CHI KC DET BUF CAR DEN SF JAX",
-  "TEN MIA NO LAC IND NYJ TB LV PHI ATL BAL DAL ARI NYG CLE NE GB LA HOU CIN CAR JAX CHI SEA WAS PIT DET KC MIN BUF DEN SF",
-  "LAC MIA IND ARI TEN NYJ ATL HOU BAL NO PHI DAL TB WAS LV NE GB LA CIN MIN SEA DET KC DEN CAR CLE PIT SF NYG JAX BUF CHI",
-  "MIA LAC TEN ARI DAL NYJ NO IND PHI ATL TB BAL HOU LV NE WAS LA MIN CAR NYG CLE JAX PIT SEA CIN GB KC CHI DET BUF SF DEN",
-  "LAC TEN IND MIA ARI ATL BAL NYJ WAS TB NO LV NE HOU DAL PHI SEA LA CAR NYG CLE PIT DET DEN GB CIN JAX CHI MIN BUF SF KC",
-  "LAC TEN ATL MIA IND NO PHI NYJ ARI HOU BAL DAL LV NYG TB PIT LA SEA NE CLE CAR DET GB DEN WAS CIN SF KC CHI BUF MIN JAX",
-  "LAC MIA IND TEN ARI ATL HOU DAL BAL NO NYJ NE TB PHI NYG CLE GB LA CAR SEA CIN PIT DET DEN WAS LV MIN KC JAX CHI BUF SF",
-  "TEN MIA LAC ATL IND NYJ ARI DAL BAL LV NO NE PHI CAR WAS HOU SEA GB TB JAX NYG PIT CIN SF DET KC DEN MIN CLE CHI LA BUF",
-  "MIA LAC IND ATL TEN PHI NO BAL ARI DAL TB LV NYJ WAS NE GB HOU SEA NYG CLE PIT JAX LA SF DET MIN CIN BUF CAR DEN CHI KC",
-  "MIA TEN LAC ARI ATL IND LV TB NO BAL PHI WAS DAL NYJ HOU PIT SEA GB NYG CAR NE CLE DEN DET MIN LA CIN BUF JAX CHI KC SF",
-  "LAC MIA TEN ARI IND TB PHI ATL BAL NO LV NE WAS DAL NYJ GB HOU LA CAR NYG PIT KC SEA CLE JAX MIN DET BUF CIN CHI SF DEN",
-  "LAC MIA ARI ATL NYJ IND TB NO DAL BAL LV PHI TEN NE WAS HOU DET GB CLE PIT CAR LA SEA CIN NYG DEN CHI BUF KC MIN SF JAX",
-  "MIA TEN IND NYJ NO LAC PHI DAL TB LV ARI WAS ATL HOU BAL NE LA GB PIT CAR CLE NYG SEA JAX CIN DET KC MIN DEN SF CHI BUF",
-  "MIA TEN ARI LAC BAL ATL WAS IND PHI NO NYJ TB SEA DAL LV NE CLE GB CAR NYG PIT CIN KC SF LA DET DEN BUF HOU MIN CHI JAX",
-  "LAC MIA TEN NO NYJ IND PHI ARI TB BAL LV CAR NE LA HOU NYG WAS DET ATL CLE DAL CIN DEN MIN PIT GB JAX CHI SF BUF KC SEA",
-  "MIA LAC TEN IND PHI NO NYJ ATL ARI NE PIT BAL DAL CAR WAS LV SEA GB TB CIN HOU CLE LA DET JAX CHI KC MIN NYG DEN SF BUF",
-  "MIA LAC TEN ARI NO DAL IND PHI BAL ATL TB NYJ NE WAS CLE LV GB LA CAR NYG CIN HOU DET KC SEA DEN SF BUF JAX MIN PIT CHI",
-  "MIA TEN NO LAC IND NYJ BAL LV PHI ATL DAL TB WAS HOU ARI NE SEA DET NYG CIN PIT LA KC SF CAR CLE JAX MIN CHI DEN GB BUF",
-  "MIA LAC TEN NO PHI IND NYJ ARI BAL ATL TB NE WAS HOU LV DAL LA GB NYG CLE SEA KC CHI DEN CIN CAR PIT SF JAX MIN DET BUF",
-  "TEN MIA NO PHI LAC BAL NYJ ATL DAL IND LV ARI NE TB GB WAS LA CIN CLE CAR NYG JAX KC DET SEA PIT HOU MIN CHI DEN BUF SF",
-  "MIA TEN ATL LAC BAL ARI DAL LV NYJ IND NO TB PHI WAS HOU SEA NE GB CLE LA PIT DET DEN CHI NYG CIN JAX MIN KC SF CAR BUF",
-  "TEN LAC NO ARI MIA PHI TB BAL IND NYJ ATL NE WAS DAL CLE GB LV SEA PIT DET NYG KC MIN DEN HOU LA CIN CHI CAR JAX BUF SF",
-  "MIA TEN LAC IND ATL NYJ ARI DAL BAL NO PHI LV TB HOU NE LA WAS GB CAR NYG CIN DEN JAX CHI CLE DET PIT SEA BUF SF MIN KC",
-  "MIA NO LAC TEN IND BAL NYJ ARI PHI ATL DAL LV CAR JAX NE NYG LA GB WAS TB CLE PIT DEN CHI DET SEA KC BUF HOU MIN SF CIN",
-  "MIA LAC TEN NO BAL NYJ IND TB PHI WAS HOU CLE LV ARI ATL DAL SEA DET NE CAR JAX GB NYG DEN PIT MIN SF BUF LA KC CIN CHI",
-  "LAC MIA TEN NO IND ARI ATL TB NYJ BAL DAL LV NE HOU PHI NYG GB LA WAS CAR CIN SEA KC BUF PIT CLE CHI SF JAX DET MIN DEN",
-  "TEN LAC MIA NO ATL IND BAL NYJ ARI WAS TB PHI HOU LV SEA NE LA GB CLE CAR DAL PIT NYG JAX CHI KC SF BUF DET CIN MIN DEN",
-  "MIA LAC IND TEN BAL TB NO NYJ ARI ATL WAS DAL LV PHI HOU NE GB LA CAR NYG CLE SEA PIT KC DEN MIN CIN DET JAX CHI BUF SF",
-  "MIA IND PHI NYJ LAC TEN NO ARI ATL BAL LV TB NE DAL HOU WAS GB LA CAR NYG PIT JAX MIN DEN CLE DET CIN CHI SEA KC SF BUF",
-  "LAC TEN TB NYJ MIA NO LV PHI IND ATL ARI WAS CLE BAL HOU DAL GB LA CAR NYG CIN NE JAX SF CHI BUF DEN DET PIT SEA MIN KC",
-  "MIA LAC PHI ARI TEN IND NYJ TB BAL NO ATL DAL NE WAS CLE LV GB LA CAR HOU CIN KC DET MIN SEA PIT JAX CHI NYG BUF DEN SF",
-  "MIA LAC IND TEN ARI DAL NYJ ATL BAL NO PHI LV CAR HOU NYG LA NE GB TB WAS JAX PIT DET DEN SEA CHI CIN BUF CLE MIN KC SF",
-  "MIA TEN LAC NO ARI IND TB NYJ PHI BAL DAL ATL WAS CLE NE PIT LA MIN JAX LV NYG HOU GB SEA CAR CIN BUF CHI DEN DET KC SF",
-  "MIA IND ATL NO LAC NYJ TEN BAL LV DAL PHI CAR ARI GB HOU NE LA NYG PIT TB WAS JAX SEA DEN CLE KC CHI DET CIN SF BUF MIN",
-  "MIA TEN LAC IND NO NYJ ATL PHI ARI LV DAL BAL TB NYG HOU PIT SEA GB WAS CAR NE CIN KC LA CLE DET SF BUF JAX MIN DEN CHI",
-  "LAC IND MIA BAL TEN DAL NO ARI PHI NYJ NE HOU LV CAR ATL WAS DET SEA TB CLE GB PIT DEN MIN LA NYG JAX CIN BUF SF KC CHI",
-  "MIA TEN LAC ARI BAL TB NO ATL IND PHI DAL HOU NYG CIN LV NYJ GB SEA NE JAX CLE CAR LA CHI WAS PIT DEN SF DET BUF MIN KC",
-  "MIA LAC IND ATL TEN NO LV NYJ HOU DAL TB BAL PHI NE WAS ARI SEA GB NYG CLE PIT JAX MIN CHI LA DET KC DEN CAR CIN BUF SF",
-  "LAC MIA TEN IND ARI BAL NO NYJ ATL PHI DAL LV NYG TB HOU SEA NE GB WAS CAR CLE PIT DEN MIN LA CIN DET BUF CHI KC SF JAX",
-  "LAC TEN NO MIA IND NYJ ARI DAL LV TB PHI CAR WAS BAL LA HOU NE SEA ATL NYG CLE GB PIT KC JAX CIN DET MIN DEN CHI SF BUF",
-  "LAC MIA IND NO NYJ TEN BAL ARI ATL TB LV PHI WAS HOU GB NE LA NYG CAR DAL CLE JAX SEA DEN CIN DET KC CHI PIT SF MIN BUF",
-  "TEN LAC MIA ATL NO LV IND NYJ CLE CAR PHI ARI BAL DAL NE WAS SEA GB TB PIT NYG JAX DEN MIN HOU LA CIN CHI DET KC SF BUF",
-  "MIA LAC TEN NO LV IND DAL NYJ PHI ATL WAS HOU CLE BAL TB ARI GB LA NE CAR PIT SEA SF DEN CIN NYG DET BUF MIN KC JAX CHI",
-  "MIA LAC TEN ARI NO IND NYJ ATL BAL PHI LV DAL TB WAS GB LA JAX NE NYG CLE HOU PIT SEA CHI CAR DET DEN BUF CIN MIN SF KC",
-  "MIA TEN LAC NO ARI PHI ATL IND BAL NYJ CLE HOU LV NYG WAS TB SEA GB JAX CAR LA DET DEN PIT DAL NE KC SF CIN MIN BUF CHI",
-  "MIA TEN LAC NO ARI ATL IND NYJ HOU DAL BAL PHI NE LA CLE CAR WAS DET TB JAX GB CIN SEA KC LV NYG DEN CHI BUF SF MIN PIT",
-  "TEN LAC NO PHI ATL MIA NYJ ARI IND NE BAL TB LV CLE DAL WAS SEA LA PIT NYG HOU GB JAX CHI CAR KC BUF SF DEN MIN DET CIN",
-  "MIA TEN LAC PHI ATL IND NO ARI TB NYJ DAL NE WAS BAL HOU CLE GB SEA LV PIT KC NYG DET CHI CAR LA CIN BUF JAX SF MIN DEN",
-  "MIA TEN LAC ATL LV NO IND NYJ PHI ARI BAL TB NYG WAS NE SEA HOU GB CAR CLE DAL LA PIT DEN CIN SF BUF MIN JAX CHI KC DET",
-  "MIA IND LAC ATL TEN NO LV NYJ ARI HOU BAL DAL NE TB PHI NYG GB SEA CAR CLE LA PIT MIN DEN WAS CIN JAX DET KC SF BUF CHI",
-  "MIA LAC IND ATL TEN PHI NO ARI BAL WAS DAL NYJ NE PIT LV TB SEA LA CLE DET GB CIN JAX CHI NYG HOU CAR DEN KC SF MIN BUF",
-  "LAC TEN MIA NO IND NYJ TB PHI ARI ATL HOU BAL WAS CLE LV DAL LA SEA CAR NE GB NYG JAX KC CIN PIT MIN CHI DET BUF DEN SF",
-  "MIA LAC TEN IND BAL NO ATL WAS NYJ ARI TB PHI LV NE SEA JAX GB LA CAR NYG KC DEN CIN SF DAL CLE PIT DET BUF CHI HOU MIN",
-  "MIA TEN LAC ATL NO IND LV PHI TB BAL DAL NYJ ARI WAS CLE DEN LA SEA CAR HOU GB NE NYG JAX CIN PIT DET CHI KC MIN SF BUF",
-  "MIA IND NO NYJ LAC ATL TEN DAL LV ARI TB HOU PHI SEA BAL NYG PIT GB WAS NE CLE DET CAR DEN LA KC JAX MIN CIN CHI SF BUF",
-  "LAC MIA NO IND TEN BAL PHI HOU LV ARI NYJ TB NE ATL DAL LA SEA NYG PIT WAS JAX BUF CAR DET MIN KC GB DEN CLE SF CIN CHI",
-  "LAC MIA IND TEN PHI NO BAL ARI ATL DAL NE WAS HOU TB LV NYJ SEA GB CAR NYG CIN CLE DEN DET PIT LA JAX MIN BUF SF CHI KC",
-  "MIA LAC TEN IND TB PHI NYJ ATL NO ARI BAL WAS LV GB SEA NYG PIT NE CAR DAL CLE HOU CIN SF DET BUF DEN CHI LA KC MIN JAX",
-  "TEN NO MIA LAC DAL PHI IND NYJ ARI ATL NE BAL CLE LV CAR GB LA WAS TB HOU JAX SEA PIT MIN NYG CIN BUF DET DEN SF CHI KC",
-  "MIA IND LAC ATL TEN BAL LV ARI NO TB NYJ PHI DAL NE GB NYG JAX LA CAR HOU WAS CLE CIN DET DEN MIN SF BUF KC CHI PIT SEA",
-  "MIA TEN ARI LAC BAL ATL NO NYJ PHI WAS DAL CLE IND LV CAR LA NE GB HOU CIN JAX DET SEA CHI TB NYG BUF DEN PIT SF KC MIN",
-  "MIA IND NO LAC ATL TEN NYJ ARI BAL WAS TB PHI NYG LV NE HOU LA SEA CAR DAL PIT JAX CLE MIN CIN GB DEN CHI KC DET SF BUF",
-  "LAC MIA TEN ATL IND PHI ARI TB DAL NO LV NYJ NE WAS BAL CLE GB DET CAR NYG CIN DEN KC MIN HOU PIT CHI SF JAX LA BUF SEA",
-  "LAC TEN MIA NYJ ARI IND DAL TB NO PHI ATL BAL LV WAS CLE NE GB MIN HOU LA NYG SEA PIT KC CIN JAX CAR CHI SF BUF DEN DET",
-  "MIA TEN LAC ATL IND TB ARI BAL NYJ PHI NO LV HOU SEA WAS PIT GB NYG CLE NE DAL CAR LA JAX MIN KC DET DEN CHI BUF CIN SF",
-  "MIA LAC NO IND ARI TEN BAL LV NYJ ATL TB PHI DAL HOU NE NYG DET SEA CAR WAS LA CIN PIT KC CLE JAX GB CHI MIN BUF DEN SF",
-  "TEN NYJ LAC MIA DAL ATL IND TB NO ARI BAL PHI LV NE WAS PIT GB LA CAR CLE JAX SEA BUF SF HOU NYG KC CHI DET DEN MIN CIN",
-  "MIA LAC TEN NO TB NYJ ARI IND BAL PHI DAL ATL LV NYG HOU GB NE LA WAS CAR CLE CIN PIT CHI JAX DET MIN KC BUF SF DEN SEA",
-  "MIA TEN NO IND BAL PHI NYJ LAC DAL ATL WAS TB LV ARI GB NE HOU SEA CAR NYG CLE CIN DEN LA PIT JAX SF MIN DET KC BUF CHI",
-  "MIA ARI TEN LAC IND PHI NO WAS NYJ ATL DAL BAL LV HOU TB GB NE LA NYG PIT CAR CIN KC CHI CLE DET DEN SF SEA JAX BUF MIN",
-  "MIA TEN LAC IND ARI ATL PHI BAL NO NYJ CAR WAS DAL LV HOU SEA NE GB NYG CLE JAX DET KC MIN TB PIT DEN SF CIN CHI BUF LA",
-  "MIA TEN ATL LAC NO IND NYJ ARI TB BAL LV WAS CLE PHI NE LA NYG GB JAX CAR HOU PIT DET CHI CIN SEA MIN BUF DEN SF DAL KC",
-  "MIA TEN IND NO LV LAC ARI BAL NYJ CAR ATL HOU DAL PHI NYG CLE GB LA TB WAS NE DET CIN JAX PIT KC CHI SF SEA BUF MIN DEN",
-  "MIA TEN LAC ARI NO PHI NYJ BAL IND ATL WAS LV TB DAL HOU PIT LA GB NE NYG DET CIN DEN CHI CAR CLE SEA BUF JAX SF KC MIN",
-  "MIA TEN LAC ATL IND PHI NYJ BAL NO LV ARI DAL HOU TB NYG CIN SEA CHI CAR NE LA CLE KC DET GB MIN DEN BUF WAS PIT JAX SF",
-  "TEN MIA NO PHI LAC ARI DAL TB LV CLE HOU BAL ATL NE IND GB WAS LA NYJ PIT NYG MIN DEN DET CIN CAR JAX SEA KC CHI BUF SF",
-  "MIA TEN LAC LV IND NO ARI NYJ TB WAS CLE DAL ATL BAL PHI SEA HOU DET NE LA CIN JAX GB MIN CAR NYG PIT KC DEN CHI SF BUF",
-  "TEN MIA NO LAC DAL BAL NYJ ATL IND PHI ARI WAS CLE TB LV SEA GB NE CAR JAX KC CHI CIN DET PIT MIN DEN SF NYG HOU LA BUF",
-  "LAC TEN MIA IND TB NO NYJ DAL ARI WAS LV ATL HOU BAL PHI NE SEA GB CAR NYG CLE JAX LA DEN CIN DET KC CHI PIT MIN SF BUF",
-  "MIA TEN LAC NYJ ATL BAL PHI IND NO CAR LV ARI DAL GB WAS CLE HOU LA NE JAX SEA NYG CIN DET TB DEN CHI KC SF BUF MIN PIT",
-  "MIA TEN NO IND LAC ARI BAL NYJ ATL WAS CLE TB NE LV DAL PHI LA GB NYG KC JAX DET DEN MIN PIT SEA CHI BUF CAR CIN SF HOU",
-  "LAC TEN MIA NO NYJ ARI ATL TB IND BAL LV PHI HOU DAL NE GB SEA NYG CAR WAS DET JAX PIT CIN CLE SF DEN CHI MIN BUF LA KC",
-  "MIA TEN LAC ARI IND NYJ DAL TB NO PHI ATL LV WAS HOU CLE BAL GB LA NE CAR NYG CIN SEA JAX PIT MIN CHI KC DET BUF DEN SF",
-  "MIA TEN LAC NO IND NYJ ARI ATL BAL WAS HOU LV TB PHI NYG NE LA MIN DAL CAR JAX GB PIT DEN CIN CLE SF CHI DET KC BUF SEA",
-  "LAC MIA TEN IND NO NYJ DAL BAL LV ARI ATL HOU PHI CAR WAS CLE GB LA NE NYG DET CIN DEN MIN TB KC BUF SF PIT SEA JAX CHI",
-  "MIA TEN LAC NYJ NO IND PHI ATL ARI DAL BAL TB WAS LV LA CLE NE GB NYG PIT SEA CIN KC CHI JAX DEN MIN SF DET BUF HOU CAR",
-  "TEN LAC MIA IND ARI PHI NYJ TB ATL NE WAS DAL BAL LV NO HOU GB LA CLE JAX NYG PIT SEA DET CAR MIN KC BUF CIN CHI DEN SF",
-  "TEN NO LAC MIA ARI BAL ATL NYJ IND PHI LA NE WAS DAL LV CLE GB TB HOU NYG JAX DET SEA PIT KC CIN MIN CHI CAR DEN BUF SF",
-  "MIA TEN IND NYJ PHI BAL LAC ARI TB NO WAS ATL LA LV GB NYG JAX NE DAL HOU KC PIT DET CHI CAR CLE CIN SF SEA BUF MIN DEN",
-  "TEN MIA NO LAC BAL IND LV NYJ ATL HOU DAL PHI ARI TB LA WAS CLE DET NYG JAX NE PIT CHI MIN CAR DEN KC SF SEA CIN BUF GB",
-  "MIA TEN LAC ARI ATL DAL TB BAL NO IND LV WAS PHI NYJ NE LA CIN GB CAR CLE HOU PIT NYG MIN JAX SEA DET KC DEN SF BUF CHI",
-  "MIA LAC IND ATL TEN BAL NO HOU NYJ TB DAL LV ARI NYG WAS NE DET GB CAR CLE CIN LA MIN KC PHI PIT SEA DEN CHI BUF JAX SF",
-  "LAC MIA TEN IND NO ATL PHI ARI NYJ WAS DAL LV NE CAR BAL LA PIT SEA TB CLE JAX GB CHI KC NYG HOU CIN DET MIN DEN SF BUF",
-  "TEN LAC MIA ARI IND ATL DAL NO BAL PHI TB LV NYJ NE WAS CLE LA GB CAR NYG CIN JAX SEA DEN PIT CHI SF BUF HOU MIN KC DET",
-  "LAC TEN MIA IND NO BAL LV NYJ ARI WAS TB PHI NE ATL NYG LA HOU SEA CLE DAL CIN MIN CHI KC CAR PIT GB JAX DET BUF SF DEN",
-  "TEN MIA LAC NYJ BAL PHI NO IND ARI ATL LV HOU DAL TB GB NYG CLE LA WAS NE PIT DET MIN CIN CAR CHI DEN BUF JAX SEA SF KC",
-  "TEN LAC MIA NO ARI IND PHI ATL TB NYJ DAL HOU WAS LV BAL PIT LA GB CLE NE CAR DET KC CHI NYG SEA CIN BUF JAX MIN DEN SF",
-  "TEN MIA NO LAC ATL ARI NYJ IND TB PHI WAS BAL LV NYG CLE JAX SEA GB CAR PIT KC LA CIN DET DAL NE BUF CHI HOU MIN DEN SF",
-  "MIA TEN LAC NO IND ATL DAL NYJ PHI ARI HOU BAL LV NE TB WAS SEA GB PIT CLE LA NYG KC DET CAR MIN CIN JAX BUF CHI SF DEN",
-  "TEN LAC MIA ARI NO ATL IND PHI BAL LV NYJ HOU TB NE WAS LA NYG SEA CLE PIT DAL DEN DET MIN JAX CAR CIN GB CHI BUF KC SF",
-  "ARI LAC ATL MIA TEN IND NO PHI NYJ BAL LV WAS DAL HOU TB NE SEA GB PIT CAR LA JAX DET KC CLE NYG CIN CHI MIN BUF DEN SF",
-  "MIA TEN LAC ATL TB NYJ PHI ARI IND NO BAL DAL LV NE GB NYG JAX LA WAS CAR CLE HOU PIT SEA CIN DEN MIN SF KC CHI BUF DET",
-  "MIA IND TEN LAC BAL ARI WAS HOU PHI TB NYJ NO DAL LV ATL SEA CLE GB NE NYG JAX PIT DET MIN LA KC DEN CHI CAR CIN BUF SF",
-  "LAC TEN NO MIA IND ARI LV BAL TB NYJ ATL PHI NE HOU GB NYG WAS SEA CLE DAL CAR LA PIT CIN JAX DEN DET MIN CHI BUF KC SF",
-  "MIA LAC IND ARI ATL TEN NO NYJ HOU BAL LV PHI DAL TB NE WAS SEA GB NYG CLE CAR LA CIN PIT DET JAX CHI DEN KC MIN SF BUF",
-  "TEN NO LAC MIA IND PHI DAL NYJ ATL LV ARI TB NE WAS BAL CIN GB LA HOU CAR CLE PIT NYG CHI DEN MIN SF BUF JAX SEA DET KC",
-  "MIA TEN ARI LAC IND NO ATL PHI NYJ WAS LV BAL DAL TB LA HOU NE SEA NYG CLE GB PIT KC DET CAR CIN CHI DEN JAX SF MIN BUF",
-  "MIA TEN IND NO LAC LV PHI ATL TB BAL NYJ DAL ARI NE WAS HOU GB LA CAR NYG SEA CLE JAX DEN CIN DET MIN KC PIT SF CHI BUF",
-  "LAC MIA ARI ATL TEN BAL IND NYJ DAL LV NE TB NO WAS HOU PHI GB LA CAR JAX SEA NYG CIN BUF CLE MIN DEN SF DET KC CHI PIT",
-  "LAC TEN MIA NO ATL ARI IND BAL PHI CAR NYJ WAS NE NYG HOU LV GB SEA DAL PIT CHI MIN KC DEN TB CLE CIN SF JAX DET LA BUF",
-  "LAC MIA TEN NO NYJ PHI ATL ARI BAL DAL TB NE IND WAS CLE LV GB LA CAR JAX MIN DEN SF KC HOU NYG CIN SEA PIT DET CHI BUF",
-  "MIA IND NO NYJ TEN LAC ATL HOU ARI LV BAL TB NYG WAS PHI NE SEA DET DAL CIN DEN LA JAX MIN CLE CAR PIT SF GB KC BUF CHI",
-  "MIA TEN LAC PHI ATL NO NYJ ARI IND BAL DAL TB WAS LV LA GB NE PIT CAR HOU CLE SEA KC CHI NYG JAX CIN MIN SF BUF DEN DET",
-  "TEN LAC ATL MIA ARI BAL IND NO TB PHI LV NYJ NE DAL WAS HOU SEA GB CAR NYG DET CIN PIT KC CLE JAX SF CHI DEN MIN BUF LA",
-  "TEN MIA NO NYJ LAC IND ATL TB BAL PHI HOU LV ARI WAS NYG PIT GB LA DAL NE CLE DET KC SEA CAR CIN JAX CHI MIN DEN BUF SF",
-  "LAC MIA TEN ATL IND NYJ ARI DAL PHI LV NO CAR NYG HOU CIN BAL GB LA TB NE PIT CLE DET MIN WAS KC DEN SF CHI BUF JAX SEA",
-  "MIA IND LAC ARI TEN NO ATL NYJ TB LV WAS PHI NE BAL DAL PIT GB SEA CLE HOU CAR DET KC CHI MIN LA BUF DEN NYG CIN JAX SF",
-  "LAC TEN MIA IND ATL BAL NO ARI LV PHI NYJ CAR NE WAS HOU DAL SEA LA TB NYG CLE KC CIN DET JAX DEN CHI GB MIN PIT BUF SF",
-  "MIA LAC TEN IND ARI ATL NO BAL NYJ DAL PHI TB LV WAS GB HOU LA NE CAR NYG CLE JAX SEA DEN MIN KC DET BUF CIN SF CHI PIT",
-  "MIA IND LAC TEN LV TB ATL HOU NYJ NE ARI BAL NO WAS DAL PHI SEA GB NYG CLE JAX PIT CAR DET CIN CHI DEN SF LA KC MIN BUF",
-  "LAC MIA TEN ATL NO PHI BAL ARI NYJ HOU NE LA IND TB LV DAL SEA NYG CIN CLE DET GB KC CHI JAX CAR WAS PIT SF BUF DEN MIN",
-  "LAC NO TEN PHI BAL IND NYJ ATL MIA TB LV NE ARI DAL WAS JAX GB DET CAR HOU LA NYG CLE PIT CIN DEN MIN SF CHI BUF SEA KC",
-  "MIA LAC PHI NO IND TEN ARI BAL NYJ ATL LV WAS DAL TB PIT HOU SEA GB NYG CAR NE CLE LA CIN DEN KC DET SF JAX CHI BUF MIN",
-  "MIA ARI LAC TEN BAL NO ATL IND NYJ WAS DAL PHI LV TB NE CLE LA GB CAR HOU JAX DET SEA CIN NYG KC DEN SF PIT CHI MIN BUF",
-  "MIA TEN LAC ARI NO IND TB NE ATL NYG WAS PIT NYJ PHI LA GB CLE BAL HOU DAL CAR SEA DEN KC LV CIN CHI DET BUF SF JAX MIN",
-  "TEN LAC BAL ARI ATL MIA NO NYJ LV PHI TB IND NE SEA GB WAS DAL HOU CLE CAR NYG CIN KC MIN JAX DET DEN SF CHI BUF PIT LA",
-  "LAC MIA IND NO NYJ TEN PHI LV DAL ATL WAS TB BAL ARI NE GB CLE LA CAR SEA CIN DEN DET KC NYG PIT HOU CHI JAX SF MIN BUF",
-  "MIA TEN LAC BAL PHI NYJ NO ATL LV IND ARI NE TB SEA NYG WAS JAX GB HOU PIT CIN DET CHI MIN DAL CLE KC SF LA DEN CAR BUF",
-  "IND MIA LAC TEN NO NYJ ARI DAL TB LV WAS BAL NE NYG ATL PIT GB SEA CAR CLE CHI KC MIN DEN HOU LA JAX DET PHI BUF SF CIN",
-  "MIA LAC TEN NO ARI IND PHI BAL DAL NYJ LV WAS HOU CLE TB ATL LA GB CAR PIT SEA JAX DET DEN NE NYG KC SF CIN CHI MIN BUF",
-  "LAC MIA NO IND TEN NYJ BAL TB ATL LV PHI ARI WAS CLE DAL NE GB SEA HOU JAX PIT LA DET CHI NYG MIN KC DEN CAR CIN SF BUF",
-  "LAC MIA TEN ARI BAL NO TB LV NYJ PHI CAR WAS NE DAL HOU IND LA GB NYG CLE CIN DEN MIN CHI ATL JAX PIT SF DET BUF SEA KC",
-  "MIA TEN LAC IND ARI ATL NYJ NO PHI BAL LV DAL TB NE WAS CLE SEA GB NYG HOU CIN CHI MIN DEN PIT JAX CAR SF DET KC LA BUF",
-  "TEN LAC MIA NO ATL ARI BAL IND NE DAL LV CAR NYG PHI NYJ GB CLE LA WAS HOU PIT CIN CHI MIN TB JAX SF KC DET DEN SEA BUF",
-  "TEN MIA NO ARI LAC NYJ DAL PHI WAS IND BAL LV TB ATL CLE SEA HOU GB CAR NE PIT MIN SF DEN DET LA JAX BUF NYG CIN KC CHI",
-  "MIA TEN LAC NO NYJ ARI WAS PHI ATL IND CLE LV BAL LA HOU TB NYG SEA CIN DAL CAR NE KC MIN GB DEN BUF SF PIT CHI DET JAX",
-  "LAC MIA TEN TB ARI ATL IND PHI NYJ WAS HOU BAL NO NE NYG LV GB LA DAL CLE CAR SEA PIT DEN JAX MIN CIN DET BUF CHI KC SF",
-  "MIA TEN IND LAC NO NYJ ATL BAL PHI LV TB ARI HOU NE DAL NYG SEA GB WAS CAR CLE CIN KC SF JAX CHI PIT LA DET DEN BUF MIN",
-  "TEN LAC MIA NO IND DAL TB NYJ ARI ATL WAS PHI HOU CLE LV NE LA GB CAR NYG BAL PIT DEN SEA KC JAX SF MIN CIN DET CHI BUF",
-  "MIA TEN LAC NO ATL BAL ARI IND NYJ CLE HOU DAL NE PHI NYG TB LA SEA LV WAS GB PIT DET KC CIN CAR DEN SF MIN BUF CHI JAX",
-  "TEN LAC MIA NO ATL NYJ PHI ARI BAL IND NE HOU TB DAL LV GB WAS SEA CAR CIN LA KC CHI DEN CLE NYG JAX SF DET BUF PIT MIN",
-  "MIA TEN NO ARI IND LV LAC PHI ATL DAL BAL NYJ TB CLE NE WAS GB SEA CAR NYG KC PIT CIN DET JAX DEN MIN SF HOU LA CHI BUF",
-  "MIA IND TEN NO LV BAL LAC ARI PHI ATL DAL TB NYJ WAS HOU LA NE GB CLE PIT DEN DET SEA MIN CAR NYG KC CIN SF BUF JAX CHI",
-  "LAC MIA TEN NO NYJ ARI ATL WAS IND PHI BAL LV TB NYG JAX GB CLE LA CAR HOU DAL NE SEA CIN PIT DET SF BUF DEN MIN CHI KC",
-  "TEN MIA IND NO DAL BAL LAC ARI ATL PHI LV NE NYJ WAS TB HOU SEA GB CAR NYG DEN LA JAX CIN CLE PIT MIN CHI KC DET SF BUF",
-  "MIA TEN LAC IND ARI PHI NO NYJ ATL DAL BAL WAS PIT LV CAR NE LA GB TB HOU CLE NYG SF KC DET SEA CIN JAX MIN DEN BUF CHI",
-  "MIA TEN TB LAC ARI IND NO BAL NYJ ATL WAS PHI CLE DAL LV GB LA NE CAR NYG CIN DEN JAX CHI HOU MIN BUF SF DET KC PIT SEA",
-  "TEN LAC MIA IND NO ARI WAS BAL ATL TB NYJ PHI NE PIT CLE DAL SEA GB NYG CAR LA CIN JAX KC LV DEN DET MIN SF BUF CHI HOU",
-  "MIA LAC TEN ARI NO PHI ATL IND DAL NYJ BAL LA WAS TB CLE NE LV GB NYG HOU MIN KC CIN DET JAX PIT CAR SEA CHI BUF DEN SF",
-  "LAC TEN MIA PHI IND NYJ TB NO ATL LV ARI HOU DAL BAL NE SEA WAS GB CLE NYG PIT CAR DET KC JAX CIN LA SF CHI BUF MIN DEN",
-  "LAC TEN MIA IND ARI DAL BAL NO NYJ ATL TB SEA GB WAS LV CLE PHI NE CAR LA DET CIN PIT DEN HOU JAX MIN SF KC CHI NYG BUF",
-  "MIA LAC PHI BAL NYJ NO TEN LV ARI IND TB WAS DAL ATL CLE HOU LA SEA NYG CAR NE CIN PIT CHI JAX GB DEN SF DET BUF MIN KC",
-  "MIA LAC TEN ARI IND NYJ NO ATL TB PHI DAL WAS BAL LV NE PIT GB LA CLE JAX NYG HOU CAR SEA MIN CHI CIN DEN KC DET BUF SF",
-  "MIA TEN LAC ATL ARI IND DAL NYJ NO PHI BAL HOU LV TB NE GB LA SEA PIT WAS CLE JAX CAR NYG CIN DEN MIN SF KC DET CHI BUF",
-  "LAC MIA TEN IND NO BAL NYJ ARI PHI ATL TB DAL LV CLE HOU WAS LA GB CAR NE CIN JAX MIN CHI NYG SEA PIT BUF DEN SF DET KC",
-  "MIA TEN IND NO LAC NYJ ATL DAL LV PHI ARI TB BAL WAS HOU GB CLE DET CAR NYG NE CIN KC MIN LA SEA PIT DEN JAX SF BUF CHI",
-  "MIA LAC TEN IND PHI DAL NYJ NO ARI TB LV WAS BAL ATL HOU CLE LA GB NE NYG CIN CAR SEA DEN PIT JAX CHI MIN KC SF DET BUF",
-  "MIA TEN IND PHI LAC BAL NYJ NO DAL LV ARI ATL TB NE HOU GB LA NYG CLE MIN JAX KC DET CHI WAS PIT CIN SF SEA BUF CAR DEN",
-  "TEN LAC NO MIA BAL LV ARI IND TB NYJ PHI ATL HOU NYG WAS GB CLE SEA CAR DAL JAX LA NE BUF DET DEN PIT CHI CIN MIN SF KC",
-  "MIA TEN NO LAC ATL IND BAL PHI ARI TB LV NYJ WAS HOU DAL NE GB SEA NYG CLE CIN JAX CAR LA PIT DET CHI DEN KC MIN BUF SF",
-  "LAC MIA TEN NO PHI ARI ATL IND BAL TB NYJ WAS DAL LV NE HOU LA SEA CLE CAR NYG CIN JAX CHI DET GB KC BUF DEN SF PIT MIN",
-  "MIA LAC IND TEN DAL NO ARI BAL TB PHI NYJ ATL WAS PIT LV NE LA DET CAR CIN GB NYG JAX DEN HOU CLE SEA CHI KC MIN SF BUF",
-  "LAC MIA TEN ARI IND NO WAS NYJ NE ATL NYG PHI BAL TB LA HOU LV GB DAL CAR CLE PIT SEA KC JAX CHI SF BUF CIN DET MIN DEN",
-  "MIA TEN IND NO ARI LAC NYJ ATL WAS BAL NYG PHI TB CLE LV NE LA GB HOU DAL PIT CAR DEN SEA JAX KC DET MIN CIN SF CHI BUF",
-  "LAC TEN MIA IND BAL NO NYJ ATL TB ARI WAS DAL LV NYG HOU CLE SEA GB PHI CIN CHI KC PIT MIN CAR DET DEN BUF JAX SF NE LA",
-  "MIA TEN LAC ARI IND BAL NO ATL PHI LV NYJ WAS HOU DAL TB LA GB PIT CAR NYG CLE NE CIN CHI DEN MIN BUF SF JAX DET KC SEA",
-  "MIA LAC DAL NO LV NYJ ARI ATL TEN HOU BAL IND PHI TB WAS GB PIT LA CAR NE NYG CIN CLE DET KC DEN SEA CHI JAX SF MIN BUF",
-  "LAC MIA IND TEN NO PHI ARI ATL TB NYJ WAS BAL DAL LV HOU GB NE SEA CAR PIT DET LA CIN CLE NYG DEN KC MIN JAX SF BUF CHI",
-  "LAC TEN MIA IND TB PHI ARI NYJ ATL NO NE WAS BAL GB NYG PIT LV SEA CAR DAL CLE LA DEN KC HOU JAX MIN SF DET BUF CIN CHI",
-  "LAC TEN MIA BAL IND NO ARI ATL DAL TB PHI NYJ LV NYG GB HOU CIN SEA WAS CAR JAX NE CLE MIN DET LA DEN PIT CHI KC BUF SF",
-  "MIA IND LAC TEN NYJ PHI ARI ATL DAL BAL TB NO WAS HOU LV NE GB SEA CAR NYG CLE LA CIN JAX PIT DET SF DEN KC CHI MIN BUF",
-  "LAC MIA NO ARI TEN IND NYJ HOU ATL TB LV PHI WAS BAL GB LA DAL PIT CAR NE NYG CIN SEA DEN CLE BUF DET SF JAX CHI KC MIN",
-  "LAC MIA BAL IND NYJ ATL TEN DAL PHI TB NO LV ARI NE HOU GB SEA WAS CAR PIT DET LA JAX DEN CLE KC CHI MIN NYG BUF SF CIN",
-  "MIA LAC TEN IND ATL BAL NO NYJ PHI TB WAS LV ARI NE LA CLE DAL GB NYG HOU DET CIN DEN MIN JAX PIT CHI SF CAR BUF SEA KC",
-  "LAC MIA TEN ARI TB NYJ ATL HOU IND BAL PHI NE CLE NO DAL WAS LA SEA LV CAR NYG GB PIT KC DEN MIN SF BUF DET CIN CHI JAX",
-  "MIA LAC TEN IND NO NYJ ATL BAL PHI TB DAL ARI WAS LV LA HOU PIT GB NE NYG SEA CIN JAX MIN CAR CLE KC SF DEN CHI DET BUF",
-  "MIA NO LAC TEN IND BAL ARI TB PHI NYJ WAS DAL HOU CAR NE CLE GB SEA LV NYG JAX DET DEN CHI ATL PIT KC SF CIN MIN LA BUF",
-  "MIA LAC TEN NO PHI NYJ BAL LV ARI ATL DAL TB IND NE LA HOU NYG GB CAR CLE CIN DET DEN SEA WAS PIT JAX MIN KC CHI BUF SF",
-  "MIA IND LAC TEN NO ARI DAL ATL BAL LV NYJ PHI HOU TB NE WAS DET SEA CLE CAR CIN GB LA DEN NYG JAX PIT SF MIN KC BUF CHI",
-  "MIA TEN LAC PHI BAL NO NYJ ATL IND ARI WAS LV TB DAL CLE HOU SEA LA NE GB PIT JAX DET CHI NYG CAR DEN CIN KC SF BUF MIN",
-  "MIA TEN ATL LAC PHI BAL NO NYJ IND DAL TB LV ARI HOU WAS CLE GB LA CAR CIN NE NYG CHI KC PIT DET MIN BUF JAX SF SEA DEN",
-  "MIA LAC TEN ARI NO LV DAL ATL BAL IND TB NYJ PHI NE HOU GB NYG LA CAR CLE JAX WAS DEN SF DET SEA KC BUF PIT MIN CHI CIN",
-  "MIA LAC PHI NO TEN IND BAL ARI WAS DAL NYJ LV TB ATL NE GB DEN SEA CAR LA NYG CIN PIT KC JAX CLE DET SF BUF CHI HOU MIN",
-  "MIA TEN LAC PHI NO ARI NYJ DAL IND TB CLE ATL HOU BAL LV WAS GB LA CAR NE NYG SEA PIT CIN JAX MIN KC CHI DEN SF BUF DET",
-  "MIA LAC IND ARI TEN NO NYJ ATL HOU TB DAL LV WAS BAL PHI NE GB LA CAR NYG PIT SEA DEN KC CLE JAX DET SF CIN MIN CHI BUF",
-  "LAC MIA TEN NYJ ATL IND BAL NO ARI LV PHI WAS LA CIN TB DAL GB NE NYG JAX CAR CLE DET DEN HOU SEA KC MIN PIT SF BUF CHI",
-  "LAC MIA TEN ARI IND NO DAL NYJ ATL HOU BAL TB PHI WAS LV CLE LA GB NE NYG PIT SEA DEN MIN CAR DET JAX BUF KC CHI CIN SF",
-  "MIA LAC TEN BAL NYJ IND PHI NO DAL ATL CAR ARI WAS LV HOU PIT DET GB TB NYG JAX NE LA CLE CIN SEA DEN MIN CHI BUF KC SF",
-  "MIA TEN LAC ARI PHI ATL IND BAL TB DAL NYJ NYG CLE NO LV NE GB LA CAR HOU PIT JAX SEA DET WAS CIN SF BUF KC CHI DEN MIN",
-  "MIA LAC TEN ARI IND NO ATL TB WAS DAL BAL PHI NYJ LV HOU NE GB SEA NYG JAX CAR CLE PIT CHI MIN DET KC BUF LA DEN CIN SF",
-  "MIA LAC TEN ATL IND NO BAL PHI ARI TB DAL NYJ NYG LV NE LA PIT DET WAS CAR HOU CIN CLE MIN JAX SEA CHI DEN GB KC BUF SF",
-  "MIA IND ARI LAC TEN NO LV NYJ ATL WAS BAL PHI DAL TB NE CLE SEA GB NYG CAR HOU LA CIN KC PIT MIN CHI BUF JAX DET SF DEN",
-  "LAC TEN NO MIA BAL NYJ PHI ATL ARI HOU IND TB NE LV WAS DAL SEA GB CAR CIN NYG CLE JAX CHI LA PIT DET DEN MIN KC SF BUF",
-  "LAC MIA ARI TEN PHI IND NO NYJ DAL LV ATL NE TB WAS HOU BAL LA GB CAR PIT CLE NYG JAX MIN SEA DET DEN BUF KC SF CIN CHI",
-  "MIA LAC NYJ ARI TEN IND NO PHI DAL BAL ATL LV WAS CLE HOU CAR GB SEA NE NYG PIT MIN DET DEN CIN LA JAX CHI TB KC SF BUF",
-  "MIA TEN LAC IND ARI ATL PHI NO NYJ DAL LV TB WAS HOU BAL SEA PIT GB CAR CLE LA NE NYG KC CIN DET JAX MIN DEN CHI SF BUF",
-  "MIA LAC NO IND PHI TEN DAL ATL NYJ NE BAL HOU TB LV ARI WAS SEA GB CLE CAR LA SF JAX KC CIN PIT DET CHI NYG DEN MIN BUF",
-  "MIA LAC TEN NO IND NYJ ARI LV TB BAL ATL WAS DAL PHI NE SEA LA PIT CAR GB NYG CLE HOU KC DET CIN DEN CHI JAX SF MIN BUF",
-  "LAC MIA TEN TB NO IND NYJ ATL ARI PHI LV WAS BAL CLE DAL NE GB SEA PIT HOU CAR DET CIN SF JAX MIN DEN CHI LA BUF NYG KC",
-  "MIA TEN LAC TB PHI ATL IND NYJ LV ARI WAS DAL NO NE BAL PIT GB LA CAR NYG CIN HOU CLE SF JAX DET BUF CHI MIN DEN KC SEA",
-  "MIA TEN LAC ARI IND PHI NO ATL BAL DAL NYJ TB HOU LV NE SEA WAS LA PIT CLE GB NYG KC CAR DEN CHI SF BUF CIN MIN JAX DET",
-  "LAC MIA ATL TEN IND BAL TB NO LV PHI NYJ ARI DAL NE WAS CIN LA GB NYG CAR CLE CHI JAX DEN PIT SEA KC DET HOU MIN SF BUF",
-  "MIA TEN BAL NO LAC PHI IND ARI ATL WAS LV NYJ NYG HOU TB LA NE GB CLE CIN DET SEA DEN MIN CAR JAX CHI BUF DAL PIT SF KC",
-  "MIA TEN LAC PHI TB NYJ LV IND NO ARI WAS BAL ATL CLE DAL HOU LA SEA GB DEN NYG CIN CHI KC CAR NE PIT SF JAX MIN BUF DET",
-  "LAC MIA NO TEN IND PHI HOU ARI ATL TB CLE DAL NYJ NE BAL WAS LA SEA LV CAR GB NYG PIT JAX CIN DET DEN MIN KC SF BUF CHI",
-  "MIA LAC TEN NO NYJ ATL IND LV DAL HOU BAL PHI ARI CLE TB LA NYG GB JAX WAS CAR NE PIT CHI CIN SEA DET BUF DEN SF KC MIN",
-  "LAC ATL MIA NO TEN LV ARI IND NYJ PHI TB BAL HOU NE LA NYG DAL GB PIT CAR WAS CLE CIN CHI DET MIN KC BUF DEN SF JAX SEA",
-  "MIA TEN LAC ARI IND NYJ ATL BAL TB NO DAL HOU PHI WAS LV CLE LA GB CIN DEN SEA NE DET MIN NYG CAR PIT KC JAX SF BUF CHI",
-  "MIA TEN LAC IND ATL BAL NO PHI ARI LV NE WAS NYJ LA HOU DAL CAR GB CLE CIN SEA NYG PIT DET TB MIN KC DEN SF BUF JAX CHI",
-  "MIA LAC TEN TB PHI NYJ ARI DAL BAL IND LV NO CAR WAS NE HOU LA GB PIT NYG CIN SEA DEN MIN ATL KC CHI BUF CLE DET JAX SF",
-  "MIA LAC NO TEN IND BAL ARI LV NYJ PHI CLE TB DAL ATL NE WAS SEA GB CAR PIT HOU JAX CHI MIN NYG DEN CIN SF DET BUF LA KC",
-  "MIA LAC BAL ATL IND LV ARI DAL TEN NO PHI WAS HOU NYJ NE CAR LA MIN NYG TB PIT CLE GB KC CIN JAX CHI SF DET BUF DEN SEA",
-  "LAC MIA IND BAL NO NYJ ARI ATL TEN DAL PHI LV WAS PIT CAR NE SEA LA HOU CLE NYG GB CHI KC TB JAX DET DEN MIN CIN BUF SF",
-  "LAC NO MIA IND NYJ PHI TEN ATL ARI TB BAL NE DAL PIT LV LA WAS GB NYG HOU SEA KC DEN CHI CLE MIN DET CIN CAR JAX BUF SF",
-  "LAC MIA TEN NO NYJ BAL IND PHI ARI ATL DAL CAR WAS HOU LV LA NE GB NYG CIN PIT JAX SEA CHI TB CLE DEN SF DET BUF MIN KC",
-  "TEN MIA NO DAL IND NYJ LAC ATL BAL PHI ARI WAS LV NE TB HOU GB LA CLE NYG CIN CAR KC CHI PIT DET DEN MIN JAX SF SEA BUF",
-  "LAC MIA NO TEN ARI ATL BAL LV DAL IND NYJ PHI WAS TB NE SEA GB PIT CLE CIN HOU MIN NYG DET CAR JAX KC SF LA BUF CHI DEN",
-  "MIA IND TEN NO LAC BAL TB NYJ ATL DAL LV ARI WAS PHI NE GB SEA PIT CLE HOU JAX DET MIN CHI CAR CIN KC SF NYG DEN LA BUF",
-  "TEN LAC MIA NO IND BAL LV PHI ATL WAS NYJ ARI CLE CAR LA NE DAL GB NYG CIN PIT MIN BUF DET HOU TB SEA KC JAX SF CHI DEN",
-  "MIA LAC TEN ARI NO DAL LV IND BAL ATL WAS NYJ PHI TB SEA NE GB HOU CAR JAX DET CIN MIN KC CLE LA NYG PIT CHI BUF SF DEN",
-  "MIA LAC ATL TB TEN IND NO PHI ARI BAL NYJ HOU WAS DAL LV GB NE LA CIN PIT KC DET MIN CHI NYG CLE SEA JAX BUF SF CAR DEN",
-  "LAC TEN MIA ARI ATL IND DAL HOU PHI TB NYJ NO NE WAS BAL LV LA SEA PIT CLE CAR NYG CIN DET GB JAX KC CHI DEN MIN BUF SF",
-  "MIA NO LAC TEN PHI IND ATL LV ARI WAS TB HOU CLE NE NYG BAL SEA MIN DAL NYJ CAR PIT KC LA JAX CIN GB CHI BUF SF DEN DET",
-  "MIA TEN NO IND LAC ATL DAL BAL ARI LV NYJ TB PHI NYG HOU GB NE SEA WAS CAR PIT CLE KC CHI JAX DET CIN SF MIN DEN LA BUF",
-  "MIA TEN NO LAC ATL ARI IND BAL LV WAS NYG TB JAX NYJ PHI NE GB LA DAL HOU CLE SEA CIN MIN CAR KC DEN SF DET BUF PIT CHI",
-  "LAC MIA TEN IND BAL NYJ PHI TB NO WAS HOU LV ARI NE CAR LA NYG SEA ATL DAL CLE GB PIT CIN JAX KC MIN SF DET BUF DEN CHI",
-  "LAC MIA TEN PHI NYJ NO ARI DAL ATL WAS IND TB LV BAL NE CLE SEA DET CAR NYG HOU GB JAX CIN PIT KC MIN SF CHI DEN BUF LA",
-  "MIA TEN LAC NO ARI NYJ ATL BAL IND CLE LV PHI LA WAS HOU DAL CAR SEA GB DET JAX MIN DEN KC TB PIT CIN CHI NE NYG BUF SF",
-  "MIA TEN LAC IND PHI ARI BAL NO ATL CAR NYJ WAS DAL HOU LV NE SEA GB TB NYG CLE LA JAX CIN DET CHI KC DEN MIN BUF SF PIT",
-  "LAC TEN NO ATL MIA BAL IND NYJ ARI HOU PHI DAL LV CLE TB WAS LA SEA NE NYG CAR CIN DET PIT GB JAX DEN CHI BUF SF KC MIN",
-  "MIA LAC ARI TEN IND NO BAL TB PHI NYJ ATL DAL HOU LV NE WAS SEA GB NYG JAX PIT KC CHI MIN CAR CLE LA CIN DET DEN BUF SF",
-  "TEN LAC MIA ARI BAL IND NYJ TB PHI ATL WAS NO NE DAL LV HOU SEA LA CAR JAX DET GB KC DEN CLE NYG PIT SF CIN CHI MIN BUF",
-  "MIA TEN LAC BAL NYJ NO IND DAL ARI ATL LV TB PHI NE SEA HOU GB NYG CAR WAS JAX DET CLE CIN SF DEN CHI BUF MIN PIT KC LA",
-  "TEN LAC MIA IND BAL NO ARI ATL PHI TB LV NYJ NE NYG HOU DAL GB SEA WAS CAR JAX CLE DET KC CIN MIN LA DEN PIT SF CHI BUF",
-  "MIA LAC TEN NO BAL IND ARI ATL HOU LV CAR NYJ NYG WAS DAL SEA NE DET PHI DEN LA CLE PIT GB TB CHI KC BUF JAX MIN SF CIN",
-  "MIA LAC IND TEN ATL ARI DAL PHI BAL NO NYJ WAS TB LV SEA LA NE HOU CAR CLE GB PIT CHI CIN NYG JAX DEN SF MIN KC BUF DET",
-  "MIA TEN ARI LAC ATL IND NO DAL PHI BAL NYJ NE TB LV WAS CLE LA DET HOU PIT JAX SEA GB CHI CAR NYG CIN KC SF DEN BUF MIN",
-  "LAC MIA TEN NO IND NYJ PHI NE ATL LV DAL TB ARI WAS CLE BAL SEA LA GB CIN DET JAX KC CHI PIT CAR BUF SF DEN MIN HOU NYG",
-  "LAC TEN NO MIA NYJ BAL LV IND ARI ATL PHI NYG WAS CAR CLE NE GB LA DAL HOU CIN PIT CHI DET SEA JAX MIN DEN TB KC SF BUF",
-  "MIA IND LAC NYJ NO TEN BAL TB ATL ARI HOU DAL LV PHI NE WAS GB SEA CLE PIT CAR NYG DEN MIN CIN LA CHI BUF KC DET SF JAX",
-  "LAC ARI MIA TEN IND NYJ WAS DAL NO BAL TB ATL HOU CLE PHI NE SEA LA LV NYG CIN DET MIN JAX PIT CAR DEN GB KC SF CHI BUF",
-  "LAC ATL MIA IND TEN NO PHI BAL LV NYJ ARI NE LA HOU TB GB NYG WAS DAL CAR CLE PIT SEA JAX DET MIN CIN BUF KC SF DEN CHI",
-  "LAC MIA TEN ARI IND NO ATL BAL PHI NYJ WAS DAL TB NE LV HOU LA GB CAR NYG CIN PIT DET DEN CLE SEA MIN KC SF BUF JAX CHI",
-  "MIA LAC TEN PHI IND BAL ARI ATL NYJ NO WAS DAL TB NE LV SEA GB CIN CAR JAX NYG PIT DEN LA CLE KC DET CHI BUF MIN SF HOU",
-  "LAC MIA IND PHI TEN NO ARI BAL LV DAL ATL CAR NE HOU NYJ LA GB WAS TB CLE PIT JAX DET MIN SEA KC CIN CHI NYG DEN SF BUF",
-  "LAC MIA TEN ARI NO IND CAR WAS BAL PHI NYJ NE DAL CLE TB LV GB LA ATL NYG PIT MIN DEN KC HOU JAX DET SEA CIN CHI BUF SF",
-  "MIA TEN LAC ATL LV NYJ TB IND NO PHI ARI DAL CLE SEA WAS BAL NE GB CAR HOU JAX PIT DET CHI CIN MIN DEN SF NYG KC LA BUF",
-  "MIA TEN NO LAC IND NYJ ATL BAL PHI ARI DAL LV TB SEA NYG HOU CIN DET WAS NE KC CAR CHI BUF JAX GB LA DEN CLE MIN SF PIT",
-  "LAC MIA TEN NO ATL IND NYJ PHI ARI BAL NE SEA DAL TB CLE LV NYG DET CAR WAS HOU JAX GB CIN PIT DEN MIN LA SF BUF CHI KC",
-  "MIA LAC TEN NYJ PHI IND BAL DAL TB NO ARI WAS ATL NE LV CLE DET SEA CAR PIT GB HOU LA CIN JAX KC NYG SF CHI DEN BUF MIN",
-  "MIA LAC TEN BAL LV NO PHI IND NYJ DAL ATL CLE TB ARI NE WAS LA CHI CAR PIT NYG DET KC JAX GB SEA DEN BUF HOU SF CIN MIN",
-  "TEN LAC MIA PHI ARI ATL DAL NO IND LV NYJ WAS TB BAL NE HOU GB SEA CAR PIT CIN DET NYG KC CLE LA DEN CHI JAX SF MIN BUF",
-  "LAC MIA TEN IND BAL NYJ ATL TB PHI NO ARI HOU DAL NE NYG LV GB LA WAS JAX PIT SEA SF DEN CLE CAR DET CIN MIN KC CHI BUF",
-  "MIA LAC ATL TEN ARI IND NO BAL LV HOU NYJ PHI NE TB DAL WAS SEA LA CAR CLE PIT NYG GB KC JAX DET CHI DEN CIN MIN SF BUF",
-  "MIA TEN LAC PHI ARI ATL NO BAL LV IND TB NYJ DAL NE GB CLE NYG LA CAR JAX DEN CIN DET CHI HOU SEA MIN BUF WAS PIT SF KC",
-  "MIA TEN BAL NYJ NO IND LAC LV ARI ATL WAS PHI CAR CLE DAL HOU SEA GB TB NE JAX DET LA DEN NYG KC CIN CHI PIT MIN SF BUF",
-  "MIA TEN LAC IND TB ATL ARI NO NYJ HOU LV NE DAL BAL PHI GB WAS SEA CIN CAR NYG CLE DEN SF LA PIT JAX DET CHI BUF MIN KC",
-  "MIA TEN NO PHI LAC ARI NYJ ATL IND LV TB BAL WAS NYG LA GB CLE PIT DAL SEA KC DET NE DEN CAR JAX CIN SF HOU MIN CHI BUF",
-  "LAC MIA TEN ARI NYJ IND PHI NO DAL ATL LV BAL TB WAS HOU CLE LA GB NE JAX CIN SEA DET CHI CAR NYG DEN PIT KC SF MIN BUF",
-  "LAC MIA TEN NO PHI ARI IND NYJ ATL DAL TB BAL LV HOU WAS CLE LA GB NE NYG PIT SEA CIN CHI CAR JAX DEN SF DET KC BUF MIN",
-  "TEN LAC MIA IND BAL NO ARI ATL NYJ DAL LV PHI WAS HOU TB SEA CLE GB NYG LA NE DEN CIN DET CAR KC CHI BUF JAX SF PIT MIN",
-  "TEN MIA LAC NO TB PHI ATL ARI BAL NYJ DAL IND HOU CLE LV WAS GB SEA NYG NE DET DEN LA PIT JAX CAR CIN MIN SF KC BUF CHI",
-  "MIA TEN IND LAC NO NYJ ATL DAL LV ARI HOU BAL TB PHI NE GB NYG LA CAR CLE WAS PIT DET DEN JAX SEA CIN CHI KC SF BUF MIN",
-  "MIA NO IND NYJ TEN TB ARI LAC WAS DAL PHI LV ATL CLE BAL NE GB SEA NYG CIN HOU LA SF KC CAR PIT DEN MIN DET JAX CHI BUF",
-  "MIA IND TEN LAC NO ARI ATL DAL BAL LV PHI NYJ WAS CLE TB NE GB SEA HOU PIT LA KC MIN DET NYG JAX BUF SF CAR CIN CHI DEN",
-  "LAC TEN MIA NO NYJ PHI ARI IND BAL CAR ATL LV WAS CLE DAL LA GB NE HOU NYG SEA PIT MIN DEN TB JAX DET BUF CIN CHI KC SF",
-  "MIA TEN ARI ATL IND NO LAC BAL NYJ DAL TB PHI GB NE SEA WAS CLE LV HOU NYG CIN KC LA DET CAR PIT JAX MIN DEN CHI SF BUF",
-  "MIA TEN ATL NO NYJ LAC IND TB DAL PHI LV ARI NYG BAL NE SEA HOU GB CIN CLE LA DET MIN BUF WAS PIT CAR DEN JAX SF KC CHI",
-  "MIA IND TEN NO BAL ARI LAC ATL PHI DAL NYJ LV NE NYG TB GB LA HOU CIN MIN PIT KC CHI DET WAS JAX CLE SF SEA BUF CAR DEN",
-  "LAC ARI MIA TB TEN ATL IND NE WAS HOU NO PHI BAL NYJ NYG LV LA SEA DAL CLE PIT DET GB CIN CAR MIN DEN BUF JAX CHI KC SF",
-  "MIA LAC TEN TB IND NYJ ARI ATL BAL LV NE WAS NO NYG HOU PHI SEA GB DAL JAX CAR LA PIT BUF KC DET MIN DEN CIN CHI CLE SF",
-  "MIA TEN LAC NYJ NO ATL BAL ARI PHI IND WAS DAL TB CLE NE HOU LA SEA GB LV PIT CAR KC MIN NYG CIN DEN SF DET JAX BUF CHI",
-  "MIA TEN BAL NO LAC ARI IND TB NYJ PHI ATL WAS DAL NE HOU LV GB SEA NYG CIN CLE LA CHI PIT JAX KC DET MIN CAR DEN BUF SF",
-  "MIA LAC TEN NO NYJ ATL IND BAL PHI DAL ARI LV WAS TB SEA CLE GB HOU CAR NE LA DEN PIT CHI DET NYG JAX BUF CIN SF MIN KC",
-  "LAC MIA TEN BAL IND NYJ NO ARI LV ATL TB DAL CLE HOU PHI LA WAS GB NE NYG JAX DET PIT CHI CAR CIN SEA KC DEN SF BUF MIN",
-  "TEN MIA NYJ NO LAC ARI DAL IND TB BAL PHI LV CLE ATL NE WAS SEA GB CAR HOU NYG PIT KC MIN DEN DET SF BUF CIN CHI LA JAX",
-  "MIA TEN LAC BAL NO NYJ ARI IND DAL PHI CAR ATL JAX WAS LV LA CLE GB TB NYG PIT DEN CIN MIN DET NE KC SEA SF BUF HOU CHI",
-  "MIA TEN IND BAL LAC ARI ATL DAL PHI NO NYJ WAS LV CAR HOU NE LA SEA TB CLE GB CHI JAX KC NYG CIN PIT MIN DEN SF DET BUF",
-  "LAC ARI TEN NO MIA PHI IND ATL BAL NYJ WAS TB LV DAL NE PIT LA GB CAR NYG HOU CLE CIN MIN DEN SEA DET KC JAX CHI BUF SF",
-  "MIA TEN LAC BAL NYJ ATL ARI NO DAL IND HOU PHI LV CAR NE NYG SEA LA GB CLE CIN DET DEN CHI WAS TB BUF PIT JAX MIN KC SF",
-  "TEN LAC MIA IND NYJ PHI ATL ARI BAL TB NO DAL WAS CLE GB NE HOU SEA CAR LV DEN LA NYG CIN JAX PIT CHI MIN DET BUF SF KC",
-  "MIA NO LAC ARI IND PHI TEN LV NYJ ATL HOU BAL NE DAL CAR GB NYG LA WAS CLE TB PIT SEA KC CIN JAX SF DET MIN DEN CHI BUF",
-  "MIA TEN LAC NO ATL NYJ BAL IND PHI ARI DAL TB NYG CLE CIN LV SEA LA HOU NE CAR GB DET KC WAS PIT MIN DEN JAX CHI SF BUF",
-  "MIA TEN NO LAC PHI ATL IND ARI HOU NYJ BAL TB LV NE WAS DAL SEA LA CLE CIN CAR GB JAX DET NYG MIN KC DEN PIT CHI SF BUF",
-  "MIA TEN LAC ARI IND NYJ ATL DAL NO HOU TB WAS BAL CLE LV PHI SEA LA CAR NE GB DET DEN JAX PIT NYG MIN KC CIN SF BUF CHI",
-  "MIA LAC ATL TEN IND NO ARI NYJ BAL LV PHI NE LA NYG WAS TB PIT GB DAL HOU CLE CAR SEA KC JAX DET CHI BUF CIN MIN DEN SF",
-  "MIA TEN LAC IND ATL NO ARI DAL BAL NYJ PHI LV TB GB NE HOU LA NYG CLE CAR JAX DET MIN PIT CIN SEA SF DEN KC CHI WAS BUF",
-  "LAC MIA TEN NO ARI IND WAS BAL NYJ ATL DAL TB PHI NE LV CLE LA GB CAR NYG JAX PIT SEA KC CIN DET SF BUF HOU CHI MIN DEN",
-  "LAC ARI MIA TEN TB NO ATL IND NYJ HOU PHI WAS DAL BAL LV GB NE SEA CLE CAR CIN DET MIN DEN JAX NYG PIT CHI SF BUF KC LA",
-  "LAC NO MIA TEN ARI DAL NYJ PHI ATL BAL IND LV WAS TB CLE CIN LA GB NE HOU CAR NYG JAX MIN PIT CHI KC SF SEA BUF DET DEN",
-  "MIA TEN LAC TB NO IND LV PHI WAS ATL BAL NYJ NE ARI DAL GB LA PIT CLE SEA CIN HOU DET MIN NYG JAX KC SF CAR DEN CHI BUF",
-  "MIA TEN IND NO ARI LAC PHI NYJ TB ATL DAL LV BAL WAS NE HOU SEA GB NYG CLE PIT LA DEN SF CAR MIN CIN JAX DET BUF KC CHI",
-  "TEN LAC MIA ATL IND NO PHI ARI BAL NYJ DAL TB LV NE WAS CLE GB LA CAR NYG HOU JAX SEA KC PIT DET CHI CIN DEN MIN SF BUF",
-  "TEN ATL MIA NYJ LAC WAS IND BAL ARI PHI NO TB LV NE NYG HOU LA GB DAL JAX CAR CLE PIT MIN CIN KC DET SEA DEN CHI SF BUF",
-  "MIA TEN LAC BAL NYJ PHI NO ARI ATL IND DAL CLE TB WAS HOU NE LA DET CAR JAX NYG CIN PIT MIN LV GB SEA DEN KC CHI SF BUF",
-  "MIA TEN LAC ARI ATL IND NO NYJ HOU DAL PHI LV BAL PIT TB NYG LA GB CLE SEA JAX DET DEN CHI WAS NE CIN MIN CAR BUF SF KC",
-  "MIA TEN NO IND NYJ LAC ATL PHI WAS CAR LV BAL ARI NE SEA HOU DAL GB JAX LA NYG CIN KC CHI CLE PIT MIN SF DET DEN TB BUF",
-  "MIA TEN LAC PHI NO BAL NYJ WAS IND ARI DAL LV TB NE ATL SEA CLE GB NYG HOU CAR PIT LA KC JAX CIN DET MIN DEN SF CHI BUF",
-  "LAC TEN IND MIA TB PHI NO NYJ BAL ARI WAS LV ATL NE DAL GB PIT SEA NYG HOU CLE JAX CAR LA CIN DET KC SF CHI DEN MIN BUF",
-  "LAC MIA TEN TB IND LV NYJ ARI ATL PHI DAL HOU NO WAS BAL CLE GB SEA NE NYG KC LA DET DEN PIT JAX MIN CHI CAR CIN SF BUF",
-  "MIA LAC TEN NO ARI IND DAL NYJ BAL ATL LV PHI TB NE GB JAX SEA NYG CLE PIT CAR KC DET SF HOU MIN LA BUF WAS DEN CIN CHI",
-  "MIA LAC TEN IND ARI BAL ATL WAS TB NO LV NYJ LA NYG HOU PHI NE GB CLE CIN DET DEN SEA MIN CAR DAL JAX PIT CHI KC BUF SF",
-  "MIA TEN NO LAC IND PHI ATL BAL ARI HOU NYJ WAS DAL TB NE CIN DET SEA CLE CAR NYG LV KC GB DEN SF BUF CHI JAX LA PIT MIN",
-  "LAC TEN MIA ARI NO LV IND PHI NE ATL WAS BAL NYJ CAR SEA HOU DAL GB TB LA CIN PIT CLE NYG JAX DET MIN BUF CHI KC DEN SF",
-  "MIA TEN LAC ATL NO NYJ ARI IND HOU BAL DAL PHI LV CAR WAS CLE MIN SEA TB NYG GB JAX KC DEN PIT NE DET CHI LA CIN SF BUF",
-  "LAC MIA TEN BAL DAL IND PHI NO ATL NYJ ARI WAS TB LV NE PIT SEA GB HOU NYG CIN CLE MIN CHI CAR JAX KC SF DET DEN BUF LA",
-  "TEN MIA NO LAC ARI DAL TB IND BAL WAS ATL LV PHI NYJ SEA CLE GB HOU CAR NYG CIN PIT BUF CHI LA DEN JAX SF NE DET KC MIN",
-  "MIA TEN NO IND LAC ATL NYJ TB LV BAL PHI ARI DAL NYG NE JAX GB LA CAR WAS HOU DEN CLE DET CIN CHI SF BUF PIT SEA KC MIN",
-  "TEN LAC ARI MIA NO DAL BAL TB IND NYJ ATL HOU WAS PHI NE CIN GB SEA CAR LV CLE DET LA DEN NYG PIT MIN JAX SF KC CHI BUF",
-  "MIA IND LAC TEN ARI ATL DAL TB PHI BAL NYJ LV WAS NO NE HOU GB MIN NYG CIN SEA CLE PIT SF LA JAX DET BUF CAR DEN KC CHI",
-  "LAC TEN NO MIA IND PHI ARI ATL BAL CLE NE WAS TB LV NYJ DAL SEA GB CAR JAX NYG PIT LA HOU DET MIN CIN KC DEN SF CHI BUF",
-  "MIA LAC TEN IND NYJ TB ATL ARI PHI LV BAL DAL NO NYG CLE PIT GB LA CAR WAS NE CIN HOU SEA JAX DET SF BUF DEN MIN CHI KC",
-  "MIA IND NYJ LAC ARI ATL TEN NO BAL TB DAL LV PHI NE WAS DET GB PIT NYG HOU SEA CLE KC MIN CAR JAX CIN SF DEN CHI LA BUF",
-  "MIA TEN NO NYJ LAC IND TB PHI ATL BAL DAL LV ARI CLE NE GB SEA NYG HOU CAR PIT CHI DEN DET WAS CIN LA BUF JAX MIN KC SF",
-  "MIA LAC IND NO TEN TB NYJ BAL PHI ATL LV ARI SEA WAS HOU DAL NE DET PIT GB NYG CIN JAX CAR CLE DEN MIN SF KC CHI LA BUF",
-  "LAC MIA TEN IND BAL PHI ARI ATL NO NYJ HOU CAR WAS DAL LV LA NE GB TB NYG CLE CIN KC CHI JAX DET BUF SF SEA PIT MIN DEN",
-  "MIA IND LAC ARI TEN NO LV ATL BAL TB NYJ HOU PHI WAS CLE DAL SEA GB NE NYG CAR JAX DEN MIN PIT CIN CHI DET LA BUF SF KC",
-  "MIA ARI TEN LAC NO IND WAS LV PHI HOU BAL NYJ TB LA ATL NE DAL GB PIT NYG CAR DET CIN JAX CLE KC CHI SF DEN SEA MIN BUF",
-  "MIA TEN LAC ATL BAL NYJ TB ARI IND NO LV DAL PHI JAX NE WAS LA GB HOU NYG CLE CIN DET SEA CAR DEN CHI BUF PIT MIN KC SF",
-  "LAC MIA TEN IND TB NYJ NO LV PHI ARI ATL DAL BAL JAX GB NE NYG LA CAR CLE PIT SEA DET DEN HOU CIN MIN CHI WAS BUF SF KC",
-  "MIA TEN LAC TB NO NYJ ARI IND PHI ATL CLE BAL DAL LV NE WAS LA SEA HOU PIT CAR GB JAX NYG CIN CHI MIN BUF KC DET SF DEN",
-  "LAC ARI MIA TEN NO BAL PHI NYJ ATL DAL WAS IND TB LV NE CLE SEA LA CAR JAX GB NYG CIN KC HOU BUF MIN SF DET DEN CHI PIT",
-  "MIA TEN ATL IND NO LAC ARI BAL NYJ DAL LV PHI NE HOU NYG TB LA DET CLE CAR KC DEN MIN CHI PIT SEA GB CIN WAS BUF JAX SF",
-  "MIA TEN LAC NO ATL ARI BAL NYJ PHI NE TB IND LV WAS DAL GB JAX LA CAR HOU CLE NYG KC CHI CIN SEA PIT DET DEN MIN SF BUF",
-  "LAC MIA TEN BAL IND NYJ ARI ATL NO NE LV CAR PHI PIT LA WAS DAL SEA HOU DET NYG CLE DEN CHI TB JAX KC SF GB CIN MIN BUF",
-  "MIA TEN IND LAC ATL BAL NO HOU LV NYJ ARI DAL TB NE WAS PHI GB SEA CAR CLE PIT LA DEN CHI NYG DET KC CIN SF BUF MIN JAX",
-  "TEN LAC ATL MIA IND PHI ARI BAL NO DAL TB NYJ LV WAS HOU CLE GB MIN JAX CAR NE PIT DET SF LA NYG CIN DEN KC CHI SEA BUF",
-  "NO TEN IND LAC MIA ARI DAL ATL NE WAS BAL PHI NYJ CLE LV CAR SEA GB HOU PIT LA NYG CIN MIN DEN SF KC CHI TB JAX BUF DET",
-  "MIA TEN ARI LAC NYJ NO ATL IND PHI WAS BAL CLE HOU DAL LV TB SEA GB CAR NYG CIN KC MIN DEN PIT JAX CHI SF LA NE DET BUF",
-  "MIA LAC TEN TB IND PHI ARI DAL NYJ NO ATL WAS LV NE CIN PIT LA SEA BAL GB DET MIN JAX KC CAR NYG BUF DEN CLE CHI SF HOU",
-  "LAC MIA TEN ATL PHI NYJ IND DAL TB NO ARI WAS LV CLE BAL PIT LA GB CIN SEA MIN JAX DET DEN NYG HOU NE CHI BUF SF CAR KC",
-  "TEN LAC ATL PHI ARI MIA BAL NO NYJ HOU CAR NE IND LV DAL SEA NYG GB TB CLE WAS CIN DET DEN JAX LA CHI PIT KC MIN SF BUF",
-  "MIA LAC NYJ TEN NO ARI HOU IND BAL LV PHI TB DAL ATL WAS NE LA SEA CLE PIT JAX CAR GB CHI NYG CIN BUF SF DET KC DEN MIN",
-  "MIA LAC NO TEN BAL IND LV PHI ARI CLE NYJ CAR ATL WAS HOU DAL LA DET TB NE JAX PIT GB NYG DEN SEA CIN CHI KC MIN BUF SF",
-  "LAC MIA TEN ARI BAL PHI WAS TB NYJ NO IND LV LA ATL DAL HOU CLE DET NYG NE CAR PIT GB KC CIN JAX SEA CHI BUF SF MIN DEN",
-  "MIA TEN PHI ARI LAC NO IND ATL BAL NYJ DAL TB NE WAS LV GB CLE SEA CAR CIN DET LA PIT KC NYG HOU MIN BUF JAX SF DEN CHI",
-  "MIA TEN IND NYJ LAC ATL PHI NO ARI BAL DAL HOU TB WAS LV NE SEA DET CIN CAR NYG GB PIT DEN KC SF CHI BUF LA CLE JAX MIN",
-  "MIA TEN LAC NO NYJ PHI ATL IND DAL ARI TB BAL NE CLE LV SEA WAS DET CAR PIT GB JAX LA CIN HOU KC NYG MIN CHI DEN SF BUF",
-  "TEN LAC MIA NO BAL NYJ ARI IND ATL DAL TB WAS HOU PHI CLE LV SEA GB NE NYG PIT KC CHI MIN CAR JAX LA CIN DEN DET BUF SF",
-  "TEN LAC MIA ATL ARI IND NO NYJ PHI DAL TB BAL NE SEA GB CLE PIT NYG LV HOU CAR JAX CHI DET LA KC CIN MIN WAS BUF SF DEN",
-  "MIA TEN LAC IND LV NO ATL ARI NYJ DAL CAR CIN BAL HOU NYG PHI SEA GB NE WAS LA KC DET DEN CLE TB PIT MIN JAX SF CHI BUF",
-  "LAC MIA IND TEN ARI PHI NO DAL TB ATL LV NYJ BAL LA NE WAS HOU GB CAR CLE KC CIN DET CHI JAX SEA PIT MIN NYG DEN SF BUF",
-  "LAC MIA IND ATL TEN LV NYJ ARI TB WAS NO BAL HOU PHI NE DAL SEA GB CLE JAX PIT DET MIN CHI NYG LA CIN BUF DEN SF KC CAR",
-  "LAC TEN NO ARI MIA IND BAL NYJ DAL ATL WAS HOU TB PHI LV NE LA GB CAR NYG CIN PIT SEA KC CLE DET SF BUF CHI DEN MIN JAX",
-  "LAC TEN MIA NO ATL IND NYJ ARI BAL PHI DAL TB LV NE NYG PIT GB LA WAS CLE HOU JAX CHI SEA CAR CIN DET BUF DEN MIN SF KC"
+  "MIA LAC IND TEN BAL NO PHI ATL TB NYJ ARI WAS DAL LV NE HOU GB SEA CAR CLE NYG JAX PIT CHI LA MIN CIN KC DET DEN SF BUF",
+  "MIA LAC TEN BAL NO IND TB PHI ATL ARI WAS HOU LV NYJ CLE DAL GB SEA CAR NYG LA NE JAX DEN CIN PIT MIN CHI BUF SF DET KC",
+  "MIA TEN NO LAC ARI ATL PHI NYJ IND BAL TB LV HOU DAL NYG PIT SEA GB WAS CAR NE CLE KC CHI JAX LA CIN DET MIN DEN SF BUF",
+  "MIA LAC IND NO ATL TEN ARI HOU TB PHI NYJ BAL DAL LV LA WAS NE SEA CAR CIN NYG PIT DEN DET CLE GB KC MIN JAX CHI SF BUF",
+  "MIA LAC ATL TEN IND BAL NYJ ARI WAS NO PHI DAL TB LV HOU NE SEA GB CAR CLE CIN PIT LA CHI NYG JAX BUF DET KC SF DEN MIN",
+  "MIA TEN ATL IND PHI NYJ LAC DAL TB NO BAL LV ARI HOU NYG CLE LA GB CAR NE JAX DEN DET SEA WAS CIN PIT SF CHI KC BUF MIN",
+  "MIA IND LAC NYJ ATL TEN BAL ARI TB NO PHI DAL LV WAS GB HOU LA CLE DET NE NYG JAX PIT CHI CAR KC SEA CIN MIN DEN SF BUF",
+  "MIA TEN LAC BAL ATL NYJ PHI TB NO LV ARI IND WAS NE SEA DAL LA CIN NYG GB CLE HOU DET BUF PIT CHI MIN DEN CAR JAX SF KC",
+  "LAC TEN MIA PHI ARI NO IND LV NYJ ATL WAS CAR JAX BAL NYG CLE LA GB NE PIT DEN SEA CHI MIN DAL HOU DET KC TB CIN BUF SF",
+  "MIA ATL LAC IND TEN NO ARI BAL PHI NYJ WAS HOU TB GB NYG LV LA CLE DAL PIT NE DEN SEA DET CAR MIN JAX BUF CIN SF CHI KC",
+  "MIA IND TEN LAC NYJ TB LV ATL BAL DAL NO WAS HOU PHI ARI LA CLE SEA CAR GB NYG NE CIN JAX DET BUF SF DEN KC CHI MIN PIT",
+  "MIA TEN LAC NO NYJ PHI IND HOU BAL DAL ARI ATL CLE TB LV GB LA NYG CAR NE WAS PIT SEA JAX CIN CHI BUF SF KC DET DEN MIN",
+  "MIA LAC ATL TB NYJ LV TEN NO HOU IND PHI DAL ARI BAL NE NYG GB LA WAS CIN CLE PIT DET SF JAX MIN SEA KC CAR BUF DEN CHI",
+  "MIA TEN IND ARI LAC PHI TB NYJ NO ATL LV WAS DAL BAL JAX PIT DET SEA HOU NYG CLE CAR CIN MIN GB LA DEN BUF NE SF CHI KC",
+  "TEN MIA NO LAC ARI BAL IND PHI NYJ ATL DAL TB NYG NE LV LA PIT GB CAR HOU CLE JAX DET MIN WAS SEA KC BUF DEN CHI CIN SF",
+  "MIA LAC NO TEN ATL IND PHI DAL BAL NYJ ARI LV NYG GB LA HOU TB PIT CAR CIN JAX MIN DET DEN NE CLE CHI SF SEA BUF WAS KC",
+  "MIA NO LAC BAL TEN ATL IND DAL NYJ PHI TB LV WAS CLE HOU GB ARI LA SEA PIT DEN MIN NYG CIN NE JAX CHI SF DET BUF CAR KC",
+  "LAC MIA TEN NO IND PHI ARI ATL WAS NYJ BAL TB LV LA NE CIN DAL GB CLE HOU PIT DET SEA CHI CAR JAX NYG DEN SF BUF KC MIN",
+  "MIA LAC TEN IND NO BAL DAL PHI NYJ TB ATL LV ARI HOU WAS NE LA GB CAR NYG PIT DEN BUF MIN CLE CIN CHI SF JAX DET SEA KC",
+  "MIA TEN IND PHI NO ARI LAC WAS DAL NYJ ATL BAL LV CAR HOU CLE LA GB TB NE PIT SEA NYG JAX DEN CIN CHI DET MIN BUF KC SF",
+  "TEN MIA LAC ARI NO IND BAL PHI ATL NYJ SEA NE WAS DAL LV HOU CAR LA PIT GB NYG CIN DEN CHI CLE KC DET MIN TB JAX SF BUF",
+  "LAC MIA NO BAL TEN ATL PHI TB IND NYJ ARI LV WAS CLE HOU DAL LA GB DEN NYG PIT SEA NE DET CAR JAX CIN MIN KC SF CHI BUF",
+  "MIA TEN LAC PHI NO ARI IND BAL NYJ WAS CAR ATL DAL HOU CLE LV SEA GB NYG NE KC MIN DEN CHI JAX LA CIN DET TB PIT SF BUF",
+  "MIA LAC ATL TEN NO IND BAL LV NYJ PHI ARI HOU CIN DAL LA WAS TB DET NE NYG CAR PIT KC CHI CLE JAX GB SEA BUF SF DEN MIN",
+  "LAC MIA TEN IND NO NYJ PHI ATL BAL DAL LV CAR ARI CLE NE NYG GB LA TB HOU JAX WAS CIN CHI PIT KC SEA DET MIN DEN SF BUF",
+  "LAC MIA TEN IND NO ARI ATL WAS TB BAL PHI NYJ DAL HOU CLE LV GB SEA CAR NYG NE DET CIN DEN JAX MIN BUF SF LA PIT KC CHI",
+  "MIA TEN NO LAC NYJ ATL ARI IND PHI BAL DAL TB LV HOU NYG PIT GB LA CLE WAS NE CIN DET CHI CAR JAX SEA BUF KC SF MIN DEN",
+  "LAC MIA IND PHI ATL TEN ARI NO LV NYJ WAS DAL BAL TB HOU NE SEA GB CLE CAR LA NYG KC BUF CIN MIN DEN SF DET JAX PIT CHI",
+  "MIA LAC TEN IND DAL PHI TB NYJ LV NO ARI ATL CLE NE PIT WAS DET SEA HOU NYG DEN MIN JAX CHI CAR GB CIN BUF KC SF BAL LA",
+  "LAC TEN MIA IND NYJ NO PHI ATL TB ARI CLE BAL NE DAL LV GB WAS SEA JAX PIT CAR LA DEN MIN HOU DET KC SF NYG CIN CHI BUF",
+  "LAC NO MIA BAL TEN PHI ARI ATL WAS DAL IND LV NYJ HOU LA NE TB DET NYG CAR CLE CIN GB BUF SEA KC CHI DEN PIT SF MIN JAX",
+  "LAC MIA TEN NO NYJ BAL ATL ARI WAS IND TB HOU DAL PHI LA LV CIN SEA CAR PIT NE GB CLE DET NYG DEN KC SF JAX CHI MIN BUF",
+  "LAC MIA IND TEN PHI NO BAL LV NYJ ARI DAL TB ATL WAS HOU LA CLE GB CAR DET SEA CIN KC DEN NYG BUF MIN PIT NE SF JAX CHI",
+  "MIA NO TEN LAC BAL PHI ARI IND LV NYJ ATL CAR LA WAS DAL GB CLE HOU TB NYG NE CIN PIT MIN DET KC JAX CHI DEN SEA SF BUF",
+  "MIA TEN LAC NO NYJ TB LV IND PHI WAS BAL CAR ARI DAL CLE NE LA SEA ATL NYG HOU CIN KC MIN JAX DET BUF SF GB DEN PIT CHI",
+  "MIA IND TEN ATL NO NYJ LAC TB BAL DAL PHI ARI LV NYG PIT GB HOU DET WAS CIN NE DEN MIN CHI CAR SEA KC BUF CLE LA JAX SF",
+  "MIA TEN LAC ATL PHI ARI DAL IND BAL NO HOU NYJ WAS CAR NE GB CLE SEA NYG LV LA KC DEN DET TB PIT CHI BUF JAX SF CIN MIN",
+  "MIA TEN LAC ATL TB DAL NO ARI BAL HOU PHI IND NYJ CLE LV LA WAS GB NE CAR MIN NYG KC DEN JAX SEA DET BUF CIN CHI SF PIT",
+  "TEN LAC MIA NO NYJ PHI ATL IND DAL BAL LV ARI TB LA WAS HOU GB CIN JAX NE PIT DET CHI MIN CAR SEA CLE KC NYG BUF DEN SF",
+  "LAC MIA TEN NO IND TB NYJ ARI ATL DAL PHI NE BAL HOU NYG CLE LA SEA LV CAR CIN KC GB MIN PIT DET DEN CHI WAS BUF JAX SF",
+  "LAC MIA TEN BAL IND NO PHI DAL LV ATL ARI CAR NYJ WAS CLE NE SEA GB PIT NYG JAX DET CHI KC TB HOU CIN SF MIN DEN LA BUF",
+  "IND LAC MIA TEN NO NYJ ARI ATL DAL TB PHI NYG BAL NE HOU LV GB SEA WAS CLE CIN KC DET LA PIT CAR JAX SF DEN MIN CHI BUF",
+  "MIA TEN NYJ PHI NO LV LAC IND ARI ATL DAL BAL TB WAS CLE LA NE GB CAR NYG CIN KC DEN DET PIT SEA BUF CHI HOU SF MIN JAX",
+  "MIA LAC TEN IND NO NYJ PHI DAL ARI ATL LV BAL TB NE NYG JAX GB LA WAS CIN PIT SEA KC MIN CAR HOU DEN SF CLE DET BUF CHI",
+  "TEN LAC MIA ATL TB NO ARI HOU IND BAL NYJ PHI DAL LV SEA WAS CLE GB JAX LA NE NYG MIN PIT CAR KC DEN SF CIN DET BUF CHI",
+  "MIA TEN IND NO LAC NYJ ARI ATL BAL TB DAL LV PHI NE WAS HOU SEA LA CAR NYG CLE CIN DET DEN JAX PIT GB CHI BUF MIN KC SF",
+  "LAC MIA TEN IND NYJ ATL PHI NO ARI LV TB CLE BAL DAL PIT WAS SEA GB NE NYG LA CIN DET BUF JAX SF DEN MIN HOU CAR KC CHI",
+  "MIA TEN NO IND LAC ARI ATL PHI BAL LV WAS DAL CAR NYJ GB NE HOU SEA TB CIN LA CLE PIT MIN NYG JAX DET BUF KC CHI SF DEN",
+  "MIA TEN LAC PHI NO ARI ATL DAL IND TB BAL NYJ WAS LV HOU NE SEA DET CLE KC CIN GB CHI MIN LA NYG DEN BUF CAR JAX PIT SF",
+  "TEN LAC MIA NO ARI IND BAL NYJ PHI ATL DAL TB LV CLE WAS PIT LA SEA CAR NYG NE GB DEN KC HOU JAX MIN CHI DET BUF CIN SF",
+  "LAC TEN MIA BAL NO ATL IND ARI NYJ PHI DAL HOU TB LV LA SEA WAS CLE JAX NE GB NYG DEN DET CAR MIN PIT CIN SF KC BUF CHI",
+  "LAC MIA IND NO TEN ARI TB NYJ WAS HOU PHI ATL NE CLE PIT DAL SEA LA CAR LV NYG DEN JAX CHI BAL GB DET KC BUF SF MIN CIN",
+  "MIA IND TEN LAC BAL TB ATL NO LV ARI HOU PHI NYJ NYG DAL SEA GB KC WAS CAR CLE MIN PIT DEN JAX NE DET SF LA BUF CHI CIN",
+  "MIA TEN LAC PHI ARI IND NO NYJ TB BAL ATL WAS DAL HOU LV GB CIN LA SEA MIN CLE PIT CHI DEN NYG NE JAX SF CAR BUF DET KC",
+  "MIA LAC TEN ARI IND TB PHI BAL NO ATL WAS DAL CLE HOU NYJ LV DET LA CAR NYG PIT GB JAX CIN NE SEA DEN CHI MIN KC BUF SF",
+  "MIA TEN NO LAC PHI IND TB ARI NYJ DAL BAL ATL NYG HOU CLE LV SEA DET NE PIT DEN SF GB CHI WAS CIN KC MIN LA JAX CAR BUF",
+  "MIA IND NO LAC TEN LV DAL ARI PHI ATL BAL NYJ CLE HOU CAR WAS SEA GB PIT NYG CIN MIN DEN DET TB NE KC LA JAX CHI SF BUF",
+  "MIA TEN IND BAL LAC ATL NO ARI DAL LV NYJ WAS HOU TB PHI SEA NE DET CLE CAR CIN NYG DEN SF CHI KC BUF MIN GB PIT LA JAX",
+  "MIA TEN LAC PHI NO ARI ATL WAS IND BAL TB LV NYJ DAL NE PIT SEA GB CLE NYG CIN JAX DET MIN CAR LA DEN KC HOU CHI SF BUF",
+  "MIA TEN IND LAC PHI NYJ ARI ATL DAL TB NO PIT NYG BAL LV LA HOU DET WAS NE CLE CAR DEN SEA JAX KC MIN SF GB BUF CHI CIN",
+  "MIA NO LAC TEN IND ATL PHI ARI NYJ NE WAS BAL LV TB SEA NYG HOU LA CAR CIN CLE JAX DET CHI DAL PIT DEN GB MIN KC SF BUF",
+  "MIA LAC TEN IND BAL NO NYJ ARI ATL DAL HOU TB PHI NYG LV LA CIN DET CAR WAS NE CLE PIT CHI GB MIN DEN KC JAX SF SEA BUF",
+  "MIA TEN IND NO LAC LV ATL BAL PHI ARI DAL NYJ LA WAS HOU TB GB NE NYG JAX CLE PIT MIN CHI CIN DET DEN SEA CAR BUF SF KC",
+  "LAC MIA NO PHI IND TEN NYJ ATL BAL DAL ARI WAS CLE LV CAR NE LA GB TB PIT NYG HOU KC SEA MIN CIN DEN CHI JAX SF DET BUF",
+  "TEN MIA NYJ LAC ATL IND DAL PHI NO CAR ARI BAL LV WAS GB NE CLE SEA TB HOU LA NYG PIT CIN DET SF BUF DEN JAX CHI MIN KC",
+  "LAC MIA IND ARI TEN TB ATL WAS PHI DAL BAL LV NO NYJ SEA NE HOU GB CAR NYG CIN KC PIT SF CLE DET DEN MIN JAX LA CHI BUF",
+  "MIA LAC TEN IND NYJ PHI NO BAL ARI WAS DAL CAR ATL HOU LV NE SEA GB CLE LA PIT MIN DET JAX TB NYG CIN KC DEN CHI BUF SF",
+  "MIA TEN LAC ATL BAL NO IND PHI ARI DAL TB NYJ WAS HOU LV NE GB SEA CAR CLE LA MIN CIN DEN NYG PIT BUF DET KC CHI SF JAX",
+  "MIA TEN LAC ARI ATL PHI NYJ IND BAL TB NO DAL NYG LV NE JAX LA GB WAS CLE CIN KC SEA MIN CAR HOU PIT DET DEN SF BUF CHI",
+  "MIA BAL TEN NO LAC IND TB PHI ATL ARI DAL LV NE HOU NYJ NYG GB LA CLE JAX PIT SF SEA CHI WAS CIN MIN DEN CAR BUF DET KC",
+  "LAC MIA TEN IND BAL LV NO PHI ARI ATL HOU DAL TB NYJ NE LA NYG GB CAR CLE PIT JAX DET CHI WAS DEN CIN SF KC SEA MIN BUF",
+  "LAC MIA TEN NO BAL PHI NYJ ATL IND DAL ARI WAS HOU CAR LV CLE GB SEA TB NE NYG CIN JAX DET LA MIN DEN PIT KC SF BUF CHI",
+  "MIA LAC TEN IND NO ATL ARI TB PHI NYJ WAS LV DAL BAL CLE NE SEA GB CAR NYG HOU CIN DEN SF PIT JAX MIN CHI KC LA BUF DET",
+  "TEN LAC MIA NO IND BAL LV PHI NYJ ARI ATL WAS DAL TB HOU CLE SEA LA CAR JAX NE CIN DET MIN NYG PIT DEN SF CHI BUF KC GB",
+  "LAC TEN MIA NYJ BAL DAL NO ARI ATL HOU IND LV TB PHI NE NYG SEA CHI WAS CLE CAR LA CIN KC PIT JAX DET MIN GB DEN BUF SF",
+  "LAC IND MIA TEN ARI NO ATL NYJ PHI DAL TB LV BAL CLE SEA WAS HOU GB NE NYG CIN KC DET CHI CAR LA PIT BUF JAX SF MIN DEN",
+  "LAC MIA TEN IND NO NYJ LV TB PHI ATL BAL ARI DAL NYG PIT JAX GB SEA WAS CLE NE CAR KC SF CIN LA DET DEN HOU CHI MIN BUF",
+  "TEN LAC MIA ATL ARI BAL PHI IND TB NO NYJ WAS NYG HOU LV NE LA DET CAR CIN SEA DEN PIT CHI DAL CLE GB KC JAX SF BUF MIN",
+  "LAC MIA NYJ PHI IND LV BAL ATL TEN NO ARI DAL HOU CAR LA WAS CLE GB NE NYG JAX SEA DEN CHI TB DET PIT BUF KC SF CIN MIN",
+  "TEN LAC MIA ATL IND BAL TB NO PHI NYJ ARI LV NYG HOU LA WAS NE CHI CLE CIN GB KC SEA DET CAR JAX PIT SF DEN MIN DAL BUF",
+  "MIA IND NO LAC TEN BAL PHI NYJ ARI ATL DAL LV WAS HOU TB LA GB NE NYG CIN CLE KC DET CHI JAX PIT MIN SF CAR DEN SEA BUF",
+  "MIA TEN IND NYJ BAL LAC PHI ARI ATL TB NO DAL LV CLE GB NE LA WAS CAR HOU NYG DET KC PIT SEA CIN MIN BUF DEN SF JAX CHI",
+  "TEN LAC NO MIA PHI ARI DAL IND BAL TB NYJ ATL NE HOU LV WAS GB LA CAR CLE CIN SEA DEN MIN JAX PIT DET CHI NYG KC SF BUF",
+  "TEN MIA PHI NO LAC NYJ ARI ATL DAL TB IND HOU BAL LV WAS NE SEA LA NYG CLE PIT GB CHI KC CIN JAX CAR SF DET BUF DEN MIN",
+  "MIA NO PHI LAC LV TEN TB DAL IND ATL ARI BAL NYJ PIT HOU WAS GB SEA NE CLE NYG JAX CHI DET CAR LA BUF DEN CIN MIN KC SF",
+  "LAC TEN MIA IND NO NYJ ATL TB PHI HOU DAL BAL LV ARI NYG NE GB SEA WAS CLE CAR CIN DEN SF PIT LA DET KC BUF CHI MIN JAX",
+  "MIA IND NO LAC TEN NYJ BAL PHI ARI ATL WAS DAL LV TB LA CLE GB NE NYG CIN PIT DEN MIN CHI CAR SEA HOU KC BUF SF JAX DET",
+  "MIA LAC TEN TB NO WAS DAL IND PHI LV ATL ARI NYJ BAL NE HOU GB SEA CAR NYG CIN PIT MIN DEN CLE JAX DET CHI SF KC LA BUF",
+  "MIA LAC TEN IND NO NYJ TB ATL ARI BAL PHI CLE HOU LV WAS DAL LA SEA PIT JAX DET GB CIN CHI CAR NYG NE DEN KC MIN BUF SF",
+  "LAC MIA TEN IND DAL TB LV PHI NYJ ARI ATL NO BAL WAS HOU GB CLE LA NYG CIN PIT DEN DET CHI CAR NE KC SF MIN BUF SEA JAX",
+  "LAC MIA TEN NO PHI ARI NYJ BAL IND LV TB ATL CLE SEA WAS DAL JAX GB HOU NYG LA NE CIN CHI CAR PIT DET DEN MIN KC SF BUF",
+  "MIA TEN LAC NO NYJ ATL IND DAL PHI BAL ARI HOU TB LV SEA NYG CLE DET WAS NE PIT JAX GB MIN CIN LA DEN CHI CAR BUF SF KC",
+  "MIA IND LAC ARI ATL TEN NO LV BAL HOU TB PHI NYJ CLE DAL WAS SEA LA CAR DEN NE DET GB KC PIT NYG JAX MIN BUF CHI CIN SF",
+  "LAC NO MIA TEN IND NYJ ATL BAL PHI ARI WAS DAL CAR LV NE LA HOU GB TB NYG CIN CLE KC MIN PIT DET JAX SEA DEN SF CHI BUF",
+  "LAC TEN ARI MIA IND DAL NYJ NO PHI ATL BAL TB HOU CLE LV LA WAS SEA NE CAR PIT GB NYG DEN JAX MIN DET BUF CIN SF KC CHI",
+  "MIA LAC NO TEN IND NYJ DAL PHI ATL ARI BAL CAR CLE LV PIT GB LA WAS TB NE DET DEN CIN CHI HOU JAX MIN SF NYG KC BUF SEA",
+  "TEN MIA PHI IND NO LAC BAL TB NYJ LV ARI ATL WAS NE PIT DAL LA SEA CAR CLE CIN DET MIN DEN JAX GB NYG KC HOU CHI SF BUF",
+  "MIA LAC TEN NO PHI ARI ATL IND HOU BAL NYJ DAL WAS TB LV NE LA GB CAR NYG PIT SEA KC DEN CLE CIN MIN SF CHI BUF DET JAX",
+  "MIA TEN LAC IND NYJ ARI PHI NO CAR ATL WAS HOU CLE DAL BAL LV LA GB TB NYG PIT KC CIN MIN NE JAX SEA DET DEN CHI SF BUF",
+  "MIA IND LAC TEN LV ATL WAS TB NYJ ARI NO PHI BAL NYG HOU GB LA NE CAR SEA CIN DEN DET KC DAL CLE PIT MIN JAX SF CHI BUF",
+  "LAC MIA IND PHI TEN ARI NO CAR ATL WAS HOU NYJ BAL DAL LV NE LA CHI TB CLE NYG PIT CIN DET KC BUF GB MIN JAX SF SEA DEN",
+  "MIA LAC TEN IND NYJ ATL LV NO PHI ARI BAL WAS TB CLE CIN DAL SEA LA CAR NE NYG PIT KC MIN JAX DET CHI DEN HOU SF BUF GB",
+  "MIA LAC TEN NO IND NYJ ARI ATL BAL DAL TB PHI NYG HOU PIT LV GB LA WAS CAR NE CLE DET DEN CIN JAX CHI MIN SEA KC BUF SF",
+  "MIA TEN NO ARI WAS DAL IND PHI BAL LAC LV TB NYJ CAR NE HOU LA GB ATL CLE PIT JAX SEA MIN DET NYG KC CIN BUF CHI DEN SF",
+  "TEN IND LAC ATL LV NO NYJ MIA WAS BAL TB PHI ARI SEA DAL GB HOU CLE NE NYG PIT CAR LA DEN JAX KC DET SF CIN CHI BUF MIN",
+  "LAC MIA TEN ARI IND NO TB PHI ATL BAL CLE DAL LV NYJ NE WAS SEA GB PIT CAR NYG DEN CHI KC HOU CIN LA SF JAX MIN DET BUF",
+  "MIA LAC TEN IND NO PHI ATL NYJ ARI TB BAL DAL LV NE LA WAS CLE DET CAR HOU JAX NYG SEA CIN PIT KC GB SF DEN MIN BUF CHI",
+  "TEN LAC MIA NO ARI ATL BAL IND DAL PHI TB NYJ NE CLE LV WAS SEA DET HOU NYG CIN MIN DEN CHI CAR PIT GB JAX LA KC SF BUF",
+  "MIA TEN LAC ATL TB PHI IND DAL NO LV NYJ ARI BAL JAX CLE LA NYG GB HOU CAR NE CIN MIN SEA WAS KC DEN SF PIT DET BUF CHI",
+  "MIA LAC IND NO TEN TB DAL LV NYJ PHI ATL BAL ARI NE GB NYG HOU LA CAR CIN JAX MIN BUF SF CLE PIT SEA DET WAS DEN CHI KC",
+  "LAC NO MIA IND TEN PHI LV NYJ BAL ARI ATL DAL WAS HOU TB GB LA NE NYG CAR PIT CLE JAX MIN CIN SEA CHI KC DET DEN SF BUF",
+  "LAC TEN MIA BAL NO IND ARI ATL DAL NYJ PHI TB LV HOU GB NE NYG LA CAR JAX CIN MIN PIT CHI CLE DET DEN SF WAS KC SEA BUF",
+  "LAC MIA TEN IND NO ARI ATL DAL HOU BAL TB NYJ WAS PHI LV NE SEA GB CLE PIT LA DET DEN CHI NYG CAR JAX KC CIN MIN SF BUF",
+  "LAC MIA ATL TEN IND ARI HOU BAL DAL NO PHI LV NYJ TB NYG CLE GB LA CAR WAS NE SEA JAX DEN PIT CHI KC SF DET BUF CIN MIN",
+  "LAC MIA TEN ATL ARI TB PHI IND BAL NYJ LV WAS DAL NO NE LA GB PIT NYG CAR HOU CLE DET CIN JAX DEN CHI SF SEA KC MIN BUF",
+  "MIA TEN LAC ATL ARI IND PHI NO NYJ WAS DAL BAL LV TB HOU SEA GB CIN NYG PIT CLE JAX LA DET CAR NE DEN MIN KC CHI SF BUF",
+  "MIA IND TEN NO LAC LV ATL DAL BAL NYJ ARI TB PHI SEA GB NYG HOU NE MIN PIT LA KC CHI DEN WAS CAR CIN CLE DET BUF SF JAX",
+  "MIA LAC TEN IND ATL NO ARI HOU LV PHI BAL NYJ NYG TB LA NE DAL SEA CLE GB PIT DET DEN MIN CAR CIN JAX CHI WAS KC BUF SF",
+  "MIA LAC TEN NO ATL IND NYJ PHI ARI WAS BAL DAL TB LV HOU PIT SEA GB CLE NE CAR LA NYG KC CIN JAX DET CHI SF DEN BUF MIN",
+  "MIA LAC NO TEN PHI LV BAL IND ARI TB NYJ CAR WAS DAL HOU CLE LA GB NE JAX NYG BUF MIN CHI ATL SEA PIT DEN KC SF DET CIN",
+  "MIA TEN LAC IND BAL PHI NYJ NO ARI WAS ATL LV DAL HOU CLE CAR SEA LA NE TB CIN JAX DET CHI GB NYG KC DEN PIT MIN SF BUF",
+  "LAC TEN MIA ARI IND TB NO NYJ PHI ATL WAS DAL BAL GB CIN JAX LV LA CAR NYG CLE KC DEN MIN PIT NE CHI SF HOU SEA DET BUF",
+  "MIA LAC TEN IND NO ARI PHI BAL TB NYJ LV ATL HOU DAL WAS DET LA PIT CAR NE GB KC JAX CHI SEA CIN BUF MIN NYG CLE DEN SF",
+  "LAC MIA IND PHI NO NYJ TEN TB LV BAL ATL ARI CLE DAL GB WAS NE SEA CAR NYG HOU PIT KC CHI LA DET CIN BUF JAX MIN DEN SF",
+  "LAC TEN IND NO MIA DAL BAL PHI ARI NYJ LV ATL WAS HOU TB LA CLE SEA PIT CAR GB NYG NE CIN MIN JAX DEN DET KC CHI SF BUF",
+  "MIA IND ARI TEN DAL PHI LAC NO BAL NYJ ATL HOU LV TB WAS PIT SEA LA NE CLE DET CIN CAR NYG GB DEN KC MIN JAX CHI BUF SF",
+  "MIA TEN IND NO NYJ LAC LV CLE BAL TB DAL PHI CAR ARI WAS HOU GB LA NYG PIT SEA BUF DET DEN ATL NE CHI JAX CIN SF KC MIN",
+  "LAC MIA TEN ATL BAL NO NYJ PHI ARI WAS IND TB LV HOU NYG LA NE GB CLE JAX SEA DET CHI BUF DAL CIN PIT MIN SF DEN CAR KC",
+  "LAC TEN MIA PHI ARI IND NYJ NO ATL BAL CAR WAS DAL HOU CLE LV SEA GB TB NYG LA CIN PIT DEN NE DET KC SF CHI BUF MIN JAX",
+  "MIA TEN LAC IND ARI ATL NO BAL PHI NYJ CAR WAS HOU LV NYG SEA CLE GB PIT JAX DET LA KC MIN DAL NE CIN SF DEN CHI BUF TB",
+  "MIA TEN ATL BAL LAC ARI DAL IND NO TB LV NYJ PHI NYG CLE LA GB NE CAR CIN HOU DEN CHI MIN JAX DET SEA KC PIT SF WAS BUF",
+  "LAC MIA ATL IND TEN NO PHI BAL NYJ TB DAL LV ARI HOU NE LA WAS GB CAR NYG CLE CIN JAX MIN SEA PIT DEN SF CHI KC DET BUF",
+  "MIA TEN LAC IND BAL NYJ NO PHI TB ARI ATL DAL LV WAS SEA JAX NE DET NYG CLE LA GB KC DEN CAR CIN PIT MIN HOU CHI SF BUF",
+  "LAC TEN NO MIA PHI ARI IND LV BAL TB ATL PIT NYJ NE NYG WAS SEA GB CLE HOU JAX DET MIN CHI CAR CIN KC SF DAL BUF DEN LA",
+  "LAC MIA TEN IND ARI NO BAL PHI ATL NYJ LV WAS DAL TB HOU LA NE SEA NYG PIT GB CLE JAX DET KC CIN CHI MIN BUF SF CAR DEN",
+  "MIA TEN PHI LAC NO ARI TB NYJ LV ATL DAL BAL IND HOU NE WAS GB LA CAR CLE DET SEA PIT DEN JAX NYG CIN SF MIN KC CHI BUF",
+  "LAC MIA TEN ARI ATL IND NO PHI BAL WAS NYJ DAL LV CAR LA CLE NE GB TB HOU SEA MIN CIN KC DET DEN SF BUF PIT NYG CHI JAX",
+  "MIA LAC ATL BAL TEN NO LV ARI IND NYJ PHI TB DAL NE NYG JAX LA SEA WAS HOU CAR CLE GB BUF PIT DET KC MIN CIN CHI SF DEN",
+  "MIA IND ATL TEN LAC NO LV HOU NYJ ARI BAL PHI DAL CAR NE LA GB NYG TB CLE WAS SEA PIT KC CIN CHI SF DEN MIN BUF JAX DET",
+  "TEN MIA LAC NO DAL BAL ARI ATL LV PHI WAS HOU IND NYJ TB CLE SEA GB CAR NYG CIN KC DEN MIN NE CHI PIT DET BUF SF LA JAX",
+  "MIA IND LAC NO BAL LV ARI TEN HOU NYJ ATL PHI TB NYG DAL NE LA SEA CAR WAS JAX CIN CLE MIN PIT DET KC GB DEN SF CHI BUF",
+  "LAC MIA TEN BAL IND TB NO NYJ ATL ARI LV PHI WAS DAL NE CLE LA SEA CAR NYG HOU PIT GB KC CIN JAX DET SF BUF CHI MIN DEN",
+  "LAC MIA IND TEN NO NYJ ATL TB DAL PHI BAL LV PIT ARI LA CLE GB WAS CAR NE HOU DET NYG CIN KC MIN DEN SF CHI BUF JAX SEA",
+  "MIA TEN LAC NYJ NO ARI ATL BAL TB PHI HOU DAL IND WAS CLE SEA LV GB CAR CIN NYG PIT KC SF NE LA DET BUF DEN MIN CHI JAX",
+  "TEN LAC MIA TB IND NO NYJ PHI ATL BAL LV ARI WAS DAL HOU PIT SEA GB CLE NE NYG CIN CAR MIN JAX LA DET DEN KC SF CHI BUF",
+  "MIA TEN ATL BAL LAC IND NO NYJ ARI DAL LV PHI WAS HOU TB CLE GB SEA CAR JAX NYG PIT SF KC DEN MIN BUF CHI NE DET CIN LA",
+  "MIA TEN NO ARI LAC WAS IND TB PHI ATL DAL BAL NYJ CLE PIT LV GB SEA NE NYG CAR HOU DET DEN JAX CIN MIN SF CHI BUF KC LA",
+  "MIA LAC TEN IND NO NYJ PHI ARI ATL BAL DAL WAS HOU LV NE TB DET SEA GB LA JAX DEN KC CHI CAR CIN PIT NYG CLE SF BUF MIN",
+  "LAC MIA TEN NO NYJ ATL IND PHI DAL BAL HOU TB LV ARI WAS CLE SEA DET CAR NYG GB NE PIT DEN MIN CIN JAX SF CHI KC BUF LA",
+  "MIA LAC NO TEN BAL ARI DAL IND NYJ ATL TB PHI NYG LV CLE HOU GB LA CAR WAS CIN NE DEN DET JAX MIN SF BUF PIT CHI SEA KC",
+  "MIA LAC IND TEN TB NO DAL PHI ATL ARI BAL LV NYJ HOU WAS CIN GB SEA CAR NYG CLE MIN PIT KC JAX DET LA BUF NE CHI SF DEN",
+  "LAC TEN ARI ATL MIA IND NO PHI WAS DAL BAL TB LV NYJ HOU LA GB NE CLE NYG PIT SEA KC CAR JAX CIN CHI SF DET BUF MIN DEN",
+  "TEN LAC NO MIA IND BAL PHI NYJ ARI DAL TB LV ATL WAS HOU SEA GB CLE CAR NYG NE CIN DET KC PIT BUF MIN CHI DEN SF JAX LA",
+  "TEN LAC MIA NYJ ATL IND ARI WAS BAL TB NO NYG PHI LV SEA JAX NE GB CAR HOU LA CLE CIN DET DAL PIT SF BUF KC CHI MIN DEN",
+  "ATL MIA TEN LAC DAL PHI ARI NO NYJ IND BAL HOU LV WAS TB SEA GB CIN CLE PIT CAR DEN MIN CHI NYG LA NE JAX KC DET BUF SF",
+  "MIA TEN LAC IND TB NO ARI PHI DAL BAL CAR LV HOU CLE NYJ WAS GB SEA NE PIT DET DEN MIN CHI ATL JAX CIN SF LA KC NYG BUF",
+  "MIA TEN NO LAC BAL ARI ATL IND DAL LV NYJ PHI WAS CLE NE TB GB SEA NYG HOU LA PIT CHI KC CAR JAX CIN DET BUF SF MIN DEN",
+  "MIA TEN NO LAC IND PHI ARI BAL DAL NYJ ATL WAS HOU TB LV NE SEA DET CAR CLE PIT GB JAX NYG CIN LA KC CHI DEN MIN SF BUF",
+  "MIA LAC TEN NYJ IND TB PHI ATL ARI CLE BAL NO LV WAS DAL HOU DET LA CAR PIT JAX NYG CIN GB NE SEA DEN MIN SF BUF CHI KC",
+  "MIA TEN LAC PHI ATL LV NO BAL NYJ ARI WAS IND TB LA DAL HOU NE GB CAR NYG CLE DET PIT BUF CIN KC SEA MIN JAX CHI DEN SF",
+  "LAC MIA IND NO ATL TEN BAL ARI PHI WAS HOU DAL TB LV NYJ NE DET GB CAR NYG CIN CLE PIT SEA LA JAX DEN CHI MIN KC BUF SF",
+  "MIA TEN LAC IND NYJ NO TB PHI ATL BAL DAL HOU ARI LV NE WAS LA DET CAR CLE NYG GB BUF KC PIT SEA SF DEN JAX CHI MIN CIN",
+  "LAC MIA TEN NO NYJ IND PHI ARI ATL CLE TB DAL HOU LV WAS PIT LA SEA BAL CAR NYG DET CIN KC JAX CHI DEN SF NE GB MIN BUF",
+  "MIA LAC TEN IND NO NYJ BAL PHI CAR ATL WAS LV ARI NYG HOU GB LA CLE TB PIT JAX SEA DET KC DAL NE DEN CHI CIN SF MIN BUF",
+  "MIA TEN NYJ LAC IND HOU NO PHI ATL LV TB ARI WAS CLE BAL DAL SEA LA CAR NE NYG CIN KC DET DEN MIN BUF CHI PIT SF JAX GB",
+  "MIA TEN IND NYJ ARI ATL LV NO LAC CLE PHI BAL TB SEA LA GB WAS NE HOU NYG PIT CIN DET CHI CAR DAL DEN BUF KC MIN SF JAX",
+  "TEN LAC MIA PHI NYJ NO DAL TB ARI WAS IND BAL LV ATL HOU SEA NE GB NYG CLE CAR CIN LA KC DET JAX PIT CHI DEN SF BUF MIN",
+  "MIA LAC NO PHI NYJ TEN BAL IND ATL ARI WAS TB DAL LV CLE PIT LA GB CAR HOU NYG NE SEA CIN JAX KC MIN SF DET DEN CHI BUF",
+  "MIA LAC ARI ATL NO TEN BAL PHI DAL IND CAR NYJ WAS LV SEA HOU NE GB DEN CLE LA JAX MIN CHI TB PIT CIN DET NYG BUF SF KC",
+  "MIA TEN LAC IND NYJ NO DAL PHI ATL BAL TB ARI LV HOU CLE WAS SEA GB CAR NE NYG JAX LA PIT DEN MIN BUF CHI CIN DET SF KC",
+  "MIA LAC IND TEN PHI NYJ ARI NO ATL BAL TB WAS NYG CLE JAX LV LA SEA CAR DAL HOU NE PIT GB DET DEN MIN BUF CIN CHI KC SF",
+  "MIA TEN NO LAC IND ATL HOU BAL DAL ARI TB NYJ LV PHI NE WAS LA SEA CLE JAX DET MIN PIT CHI CAR CIN BUF SF NYG DEN KC GB",
+  "LAC MIA TEN IND ARI PHI NO ATL BAL NYJ HOU DAL LV TB WAS PIT LA SEA CAR GB CLE JAX DET BUF NE NYG KC SF CIN CHI DEN MIN",
+  "TEN NO LAC MIA BAL PHI IND ARI NYJ DAL TB ATL WAS HOU LV CLE LA GB CAR NE DET SEA CIN DEN NYG JAX PIT CHI MIN KC BUF SF",
+  "TEN MIA LAC BAL NO ATL ARI NYJ TB DAL IND LV PHI WAS GB HOU NE LA CAR NYG CLE CIN KC DET PIT CHI JAX SF MIN DEN BUF SEA",
+  "TEN MIA NO LAC BAL NYJ PHI IND DAL LV CAR ATL ARI GB CLE NYG HOU LA WAS CIN JAX DET KC SF NE MIN PIT CHI SEA BUF TB DEN",
+  "TEN MIA NO TB NYJ PHI LAC WAS IND BAL ARI DAL ATL NE HOU GB CLE SEA CAR LV CIN LA NYG DEN PIT KC SF CHI JAX MIN DET BUF",
+  "MIA LAC TEN NO IND ARI ATL BAL DAL NYJ PHI LV TB NE WAS CLE SEA LA JAX GB PIT DET KC CHI CAR NYG CIN BUF HOU SF DEN MIN",
+  "LAC MIA BAL IND NO ATL TEN DAL NYJ HOU LV ARI PHI LA TB NE WAS SEA CLE GB NYG JAX PIT CAR DEN CHI BUF SF CIN DET KC MIN",
+  "TEN LAC MIA IND NO ATL BAL NYJ PHI ARI LV DAL TB WAS HOU PIT GB SEA CAR LA NYG KC CIN DEN NE CLE MIN SF BUF DET JAX CHI",
+  "MIA TEN LAC BAL ATL IND ARI NO LV NYJ PHI TB WAS NE DAL PIT LA SEA CAR NYG HOU GB JAX CIN CLE SF DEN MIN DET KC CHI BUF",
+  "LAC MIA TEN IND BAL PHI ARI NO NYJ ATL DAL TB WAS LV CLE JAX DET GB CAR NYG LA PIT NE KC CIN DEN CHI SF HOU MIN BUF SEA",
+  "TEN MIA LAC ARI IND BAL DAL NO ATL PHI TB NYJ NYG LV NE PIT SEA GB HOU CLE LA DET DEN CHI WAS MIN CIN JAX CAR BUF SF KC",
+  "TEN MIA LAC ATL NYJ ARI IND TB NO PHI NYG HOU BAL PIT DAL LV GB LA NE CLE WAS JAX CAR SEA CIN DET BUF MIN KC SF CHI DEN",
+  "MIA TEN LAC IND BAL NO DAL NYJ ARI ATL HOU PHI LV CAR CLE WAS SEA LA TB NE GB NYG JAX PIT DEN DET KC SF CIN MIN BUF CHI",
+  "LAC TEN MIA ARI NO ATL IND NYJ DAL BAL PHI LV WAS SEA TB GB CIN JAX PIT CLE CAR LA DEN CHI NYG NE KC SF HOU MIN DET BUF",
+  "MIA TEN LAC IND ATL NO LV DAL NYJ PHI BAL CAR ARI JAX CLE GB WAS DET HOU TB NE SEA CIN SF PIT NYG KC CHI LA DEN MIN BUF",
+  "LAC MIA IND NO NYJ ATL TEN DAL PHI TB ARI WAS HOU BAL LV NE GB LA CAR JAX CLE NYG CIN MIN PIT DEN CHI SF DET KC BUF SEA",
+  "LAC MIA TEN LV NO ARI ATL IND PHI NYJ DAL WAS CLE HOU BAL CAR LA SEA NE PIT GB DET DEN MIN TB NYG JAX CIN BUF SF KC CHI",
+  "MIA NYJ TEN NO LAC PHI ARI IND BAL LV TB WAS CLE HOU ATL LA DAL GB PIT CAR NYG NE CIN CHI JAX DET DEN SF MIN KC SEA BUF",
+  "MIA TEN LAC IND ARI LV NO DAL BAL PHI NYJ CAR ATL SEA NE GB WAS CLE LA HOU CIN PIT MIN CHI NYG JAX DEN SF DET KC BUF TB",
+  "TEN LAC MIA NYJ IND NO TB ARI PHI ATL HOU DAL BAL CLE WAS PIT LA SEA LV NE DET GB KC MIN CAR CIN NYG JAX DEN CHI SF BUF",
+  "MIA TEN NO LAC IND PHI ATL NYJ WAS BAL LV ARI SEA CLE DAL TB NE GB HOU JAX MIN CIN DET CHI PIT NYG DEN SF CAR BUF KC LA",
+  "TEN MIA NO LAC IND BAL HOU DAL ATL ARI TB LV NYJ CLE PHI NYG LA DET NE CAR CIN JAX GB MIN SEA DEN CHI BUF WAS PIT SF KC",
+  "TEN LAC MIA NO ATL BAL ARI DAL IND PHI LV CAR NE NYG NYJ JAX GB LA WAS HOU CLE CIN CHI MIN TB PIT SF KC SEA DEN DET BUF",
+  "MIA TEN LAC PHI BAL NYJ ARI IND DAL TB NO LV ATL HOU CLE GB SEA NYG CAR NE WAS PIT JAX SF CIN MIN KC CHI LA DEN BUF DET",
+  "MIA IND NO TEN LAC BAL DAL PHI ARI WAS LV CAR NYJ ATL HOU CLE GB SEA NYG NE JAX DET KC LA TB CHI PIT DEN BUF SF CIN MIN",
+  "MIA ATL LAC NO TEN BAL PHI ARI WAS TB IND LV NYJ NE NYG PIT GB LA CAR KC MIN CIN DEN CHI CLE JAX SEA DET DAL BUF HOU SF",
+  "MIA TEN LAC PHI NO ARI DAL IND NYJ WAS BAL TB LV ATL CLE GB NE DET NYG CAR HOU CIN JAX SEA MIN SF BUF DEN KC CHI LA PIT",
+  "MIA NO LAC TEN ATL DAL PHI BAL NYJ IND ARI WAS TB LV HOU GB LA NE CAR NYG CIN CLE DET DEN JAX KC SEA CHI PIT SF MIN BUF",
+  "TEN LAC MIA NO ATL BAL IND PHI NYJ ARI TB LV WAS HOU LA NE DAL CHI CLE NYG PIT JAX GB SEA CAR BUF MIN DEN CIN DET KC SF",
+  "LAC MIA TEN NO DAL PHI NYJ ARI IND HOU BAL ATL CLE LV TB WAS SEA LA CAR NE NYG CIN GB JAX DET DEN BUF SF MIN KC CHI PIT",
+  "LAC MIA IND TEN NO ARI BAL DAL TB NYJ PHI ATL HOU CLE LV NYG GB MIN CAR NE DET SEA JAX KC PIT CIN SF CHI WAS BUF LA DEN",
+  "MIA IND TEN NO ARI PHI LAC BAL TB NYJ LV ATL WAS DAL HOU GB CLE LA NE CAR DEN SEA CHI KC CIN NYG PIT MIN DET BUF JAX SF",
+  "MIA TEN IND NO PHI NYJ ARI LAC ATL BAL DAL CLE TB WAS HOU LV LA SEA CAR NE NYG JAX DET KC DEN GB CHI CIN PIT SF MIN BUF",
+  "MIA TEN LAC IND LV NYJ NO ARI DAL BAL PHI WAS CLE TB ATL HOU LA DET NYG JAX NE PIT GB MIN CAR CIN SEA DEN CHI KC SF BUF",
+  "LAC TEN MIA NO IND NYJ PHI ARI ATL HOU BAL WAS DAL CLE LV TB LA SEA GB CIN KC MIN PIT DET NE NYG JAX SF CAR DEN CHI BUF",
+  "MIA LAC TEN IND BAL NYJ NO DAL LV ARI ATL TB PHI CLE GB NYG NE LA CAR WAS DEN CIN PIT CHI SEA MIN KC BUF JAX SF HOU DET",
+  "MIA TEN ATL IND LAC BAL TB LV PHI NYJ DAL NO ARI HOU NYG NE LA GB CAR WAS DET PIT KC DEN CLE JAX SF CHI CIN MIN SEA BUF",
+  "MIA TEN NO IND LAC ATL DAL BAL HOU LV PHI NYJ ARI NE LA TB NYG SEA CLE CAR WAS JAX CHI BUF PIT KC DET GB CIN MIN DEN SF",
+  "LAC MIA NO ARI HOU TEN BAL IND NYJ WAS DAL LV TB PHI CLE ATL SEA GB NE CAR NYG CIN CHI KC JAX BUF SF MIN LA PIT DET DEN",
+  "LAC MIA TEN NO ARI ATL IND BAL LV DAL NYJ PHI CAR LA WAS CLE HOU DET NE PIT JAX GB SEA MIN TB NYG CIN KC DEN SF CHI BUF",
+  "MIA TEN IND NO NYJ LAC ARI BAL LV PHI ATL DAL TB NYG HOU NE LA GB CAR CLE JAX PIT SEA DET WAS KC BUF SF CHI DEN CIN MIN",
+  "TEN MIA IND LAC TB ATL PHI LV BAL NYJ ARI CAR NYG HOU SEA GB WAS NE NO DAL LA JAX DEN CIN CLE PIT CHI SF KC DET BUF MIN",
+  "MIA TEN LAC IND BAL ARI ATL NYJ NO PHI CAR CLE DAL LV NE WAS SEA DET TB NYG JAX GB PIT BUF HOU LA KC MIN CIN SF CHI DEN",
+  "MIA NO LAC TEN IND LV NYJ PHI ARI ATL WAS TB BAL CLE DAL HOU GB LA CAR NE SEA NYG PIT DEN JAX MIN KC SF CIN CHI DET BUF",
+  "MIA LAC TEN IND NO BAL LV ATL PHI NYJ ARI TB HOU DAL LA NYG SEA NE CLE CIN CHI GB MIN DEN WAS CAR BUF KC PIT DET SF JAX",
+  "MIA NO LAC TEN NYJ PHI ATL CLE BAL HOU IND TB LV DAL ARI WAS GB SEA NE CIN CAR DEN DET LA PIT JAX CHI MIN NYG KC SF BUF",
+  "MIA NO LAC TEN IND NYJ ARI PHI ATL WAS BAL LV CLE DAL TB LA PIT SEA GB NYG DET CIN BUF KC NE JAX CAR CHI HOU MIN SF DEN",
+  "MIA LAC TEN IND NYJ BAL NO ARI ATL DAL TB PHI WAS HOU LV SEA CLE DET NE NYG CIN GB DEN MIN PIT JAX LA CHI CAR BUF KC SF",
+  "MIA TEN IND LAC BAL NO PHI ARI NYJ LV ATL DAL TB NE LA WAS CLE GB CAR DET SEA PIT KC BUF NYG CIN CHI DEN JAX MIN HOU SF",
+  "MIA TEN IND NO LAC BAL TB NYJ ARI PHI ATL WAS HOU DAL LV PIT LA SEA CAR NYG CLE DEN KC MIN NE CIN DET GB JAX CHI BUF SF",
+  "TEN MIA LAC NO IND BAL ATL PHI TB NYJ ARI NE HOU LV SEA NYG WAS GB DAL CLE LA PIT DET KC JAX CAR DEN MIN SF BUF CIN CHI",
+  "MIA TEN LAC ATL NO IND DAL BAL LV NYJ TB PHI ARI NYG PIT NE GB DET WAS CAR SEA CLE KC DEN CIN LA SF BUF HOU MIN CHI JAX",
+  "MIA IND NO LAC ATL TEN BAL LV NYJ PHI ARI DAL HOU CAR CLE WAS SEA LA TB NE NYG GB BUF DEN PIT JAX MIN CHI DET CIN KC SF",
+  "LAC MIA TEN BAL NYJ ATL NO PHI ARI IND WAS DAL CAR LA HOU CLE LV GB TB NYG NE CIN PIT DET DEN KC CHI SF SEA JAX BUF MIN",
+  "LAC MIA ATL ARI NO TEN PHI TB BAL IND LV NYJ HOU DAL NE NYG LA SEA WAS PIT CAR GB CIN KC DET MIN BUF DEN CLE SF CHI JAX",
+  "LAC MIA TEN IND NO PHI NYJ ARI DAL ATL BAL TB HOU LV NE NYG DET SEA CLE WAS PIT CAR KC MIN JAX CIN LA SF DEN CHI BUF GB",
+  "TEN LAC MIA ARI IND PHI NO DAL ATL NYJ CAR NE BAL CLE LV WAS SEA GB HOU TB CIN JAX MIN LA NYG DET KC DEN SF BUF CHI PIT",
+  "MIA LAC TEN PHI ARI NYJ NO DAL BAL IND LV TB ATL WAS CLE HOU LA DET NE NYG PIT CIN GB CHI CAR JAX DEN SF SEA KC BUF MIN",
+  "MIA TEN LAC IND PHI NO TB NYJ ATL WAS ARI DAL BAL HOU LV NE SEA GB NYG CLE CIN JAX DET CHI CAR PIT LA DEN SF BUF KC MIN",
+  "MIA TEN LAC NO ATL NYJ IND BAL ARI LV TB PHI HOU DAL SEA NYG CLE MIN WAS CAR JAX KC NE LA CIN DET DEN CHI PIT SF BUF GB",
+  "LAC MIA TEN ARI BAL NO DAL IND PHI NYJ ATL TB WAS HOU LV GB CLE LA NE CIN SEA DEN MIN DET CAR PIT JAX SF NYG KC CHI BUF",
+  "MIA TEN NO LAC ATL DAL PHI LV IND NYJ BAL ARI WAS CAR NE HOU GB SEA CLE NYG PIT LA DEN CHI DET SF JAX BUF TB CIN KC MIN",
+  "MIA IND LAC TEN NO ARI ATL PHI BAL NYJ LV WAS DAL HOU TB NE LA SEA CLE JAX PIT MIN CHI DET NYG DEN BUF SF CAR KC CIN GB",
+  "LAC MIA TEN IND NO ARI ATL TB PHI NYJ WAS HOU BAL DAL CLE SEA LV GB CAR LA NE PIT DET CIN NYG JAX DEN SF MIN BUF KC CHI",
+  "MIA LAC TEN NO PHI NYJ ATL DAL LV IND TB BAL ARI LA WAS JAX NE GB CAR SEA CLE MIN KC DEN NYG CIN PIT SF DET BUF HOU CHI",
+  "TEN LAC MIA ARI TB NYJ PHI BAL ATL NO WAS HOU DAL IND LV NE SEA GB CAR CLE CIN NYG JAX DET PIT MIN KC CHI SF DEN LA BUF",
+  "MIA LAC PHI TEN NO IND LV ATL WAS TB ARI DAL BAL NYJ LA GB NE HOU CLE PIT CIN MIN SEA DET CAR NYG JAX DEN KC CHI SF BUF",
+  "MIA TEN LAC NO IND BAL NYJ ARI DAL WAS HOU PHI LV ATL CAR NE SEA GB CLE TB PIT LA CIN DET KC DEN MIN SF NYG JAX CHI BUF",
+  "MIA LAC IND TEN PHI BAL NO ARI ATL WAS NYJ DAL HOU CAR NE LV LA GB NYG TB CLE SEA CIN KC JAX PIT MIN DET DEN SF CHI BUF",
+  "LAC TEN MIA ARI ATL PHI DAL IND TB BAL NO LV NYJ CLE NE NYG SEA GB WAS HOU JAX LA KC DET CAR PIT CIN SF DEN CHI MIN BUF",
+  "MIA TEN LAC ATL PHI ARI IND NYJ HOU BAL NO TB LV DAL CIN GB SEA NYG CAR NE WAS CLE PIT SF LA MIN JAX KC DET BUF DEN CHI",
+  "LAC TEN MIA NO ATL DAL PHI ARI IND BAL TB NYJ HOU WAS LV CLE GB LA KC CAR CIN NYG PIT MIN NE CHI SF DEN JAX SEA DET BUF",
+  "LAC TEN MIA ARI IND PHI NYJ DAL TB NO LV ATL WAS BAL HOU CLE LA DET CAR NE NYG PIT CIN GB BUF DEN SF CHI JAX SEA KC MIN",
+  "LAC TEN MIA NO IND ARI BAL LV PHI DAL NYJ ATL WAS CAR NE HOU SEA LA NYG CIN PIT GB DET KC TB CLE JAX SF CHI DEN MIN BUF",
+  "MIA LAC TEN BAL ARI IND NO ATL NYJ CAR WAS CLE LV PHI NE GB DAL SEA TB HOU JAX CIN LA DET NYG PIT DEN CHI KC MIN BUF SF",
+  "MIA TEN LAC IND NO PHI ARI ATL DAL NYJ TB BAL LV LA WAS CLE GB NE CAR HOU NYG CIN JAX CHI SEA DET DEN BUF PIT SF MIN KC",
+  "MIA TEN LAC IND ARI NO PHI ATL TB NYJ DAL LV WAS HOU BAL PIT SEA GB CAR NE NYG CLE MIN JAX CIN DET CHI BUF KC SF LA DEN",
+  "MIA TEN LAC TB IND NO NYJ PHI ATL DAL ARI LV HOU BAL CLE LA NYG GB CAR JAX KC DET SEA BUF WAS PIT NE SF CIN MIN DEN CHI",
+  "MIA NO LAC TEN ATL IND LV PHI NYJ ARI NYG WAS HOU BAL TB PIT LA SEA DAL CLE CAR BUF DEN CHI NE GB JAX DET CIN SF MIN KC",
+  "MIA TEN LAC IND NO ARI ATL NYJ WAS LV BAL CAR CLE PHI NE SEA DAL LA JAX DET GB BUF MIN CIN HOU NYG PIT CHI TB DEN KC SF",
+  "TEN MIA NO LAC IND DAL BAL PHI NYJ ARI ATL TB LV WAS NE PIT GB LA NYG CLE DET JAX BUF MIN HOU SEA KC SF CAR CIN DEN CHI",
+  "LAC MIA TEN TB IND NO NYJ PHI ATL DAL LV ARI WAS HOU BAL CLE GB LA CAR NE NYG JAX SEA CIN PIT CHI SF DEN BUF MIN KC DET",
+  "LAC IND MIA TEN ATL BAL ARI NO PHI DAL NYJ HOU CAR LV GB NYG LA PIT TB WAS CLE NE SEA DEN MIN CHI KC BUF JAX DET SF CIN",
+  "MIA LAC TEN NO BAL IND DAL ARI LV NYJ ATL PHI WAS HOU CLE GB TB SEA NE PIT CAR LA DEN CHI NYG JAX SF BUF DET KC CIN MIN",
+  "LAC MIA TEN NO ARI ATL TB DAL IND NYJ PHI BAL HOU WAS CLE PIT DET SEA LV CAR NYG GB KC DEN NE LA CIN MIN BUF SF CHI JAX",
+  "LAC MIA IND NO ATL TEN ARI DAL NYJ BAL HOU PHI TB LV NE GB SEA NYG CAR CLE PIT CIN LA MIN WAS DET DEN KC JAX SF CHI BUF",
+  "MIA LAC TEN IND NO PHI ARI TB ATL PIT LV NYJ BAL HOU DAL WAS GB SEA CLE NE NYG MIN KC CHI CAR LA BUF DEN CIN DET JAX SF",
+  "MIA LAC TEN IND PHI DAL NO ATL HOU TB NYJ ARI LV BAL NE WAS SEA GB CLE CIN CAR LA KC SF PIT BUF NYG MIN DET JAX CHI DEN",
+  "LAC MIA TEN NO ATL ARI BAL IND NYJ PHI LV WAS PIT DAL NE SEA TB GB CLE HOU LA NYG DET KC JAX CAR CHI BUF CIN SF DEN MIN",
+  "MIA TEN LAC IND ATL TB NO NYJ DAL LV PHI ARI BAL LA NYG HOU GB NE WAS CIN PIT SEA CLE DET DEN KC CHI SF JAX MIN CAR BUF",
+  "MIA LAC TEN NO ARI IND PHI ATL NYJ LV BAL NYG DAL HOU CAR SEA LA NE TB CLE PIT GB JAX DET WAS KC BUF SF CIN MIN DEN CHI",
+  "ATL LAC MIA TEN NO DAL NYJ PHI IND LV TB BAL GB ARI WAS HOU CLE LA CAR NE NYG DET JAX PIT KC SEA CHI BUF CIN MIN DEN SF",
+  "LAC TEN MIA NO IND NYJ BAL TB PHI LV DAL ATL HOU ARI NE WAS SEA GB CAR CLE NYG PIT JAX MIN CIN KC CHI SF DET DEN LA BUF",
+  "LAC MIA TEN BAL IND NO ARI WAS DAL NYJ ATL TB PHI CLE LV NE SEA GB HOU PIT DEN NYG MIN CHI JAX DET LA KC SF BUF CAR CIN",
+  "MIA LAC TEN TB NO NYJ ATL ARI IND PHI BAL DAL LV HOU NE LA NYG GB WAS CLE CIN PIT DET MIN CAR JAX SEA KC BUF SF DEN CHI",
+  "LAC TEN IND NO MIA DAL LV PHI NYJ ARI BAL TB GB WAS CLE NE ATL SEA JAX LA DET MIN KC DEN PIT CAR NYG CIN HOU CHI BUF SF",
+  "MIA TEN LAC IND BAL TB NO NYJ LV PHI ATL ARI WAS HOU DAL NE GB LA CAR CLE NYG SEA CIN KC PIT JAX MIN CHI DET BUF DEN SF",
+  "MIA TEN LAC BAL TB NYJ NO IND PHI ARI WAS HOU DAL LV CLE CAR LA GB ATL NE NYG JAX SEA PIT DET BUF DEN SF CHI KC CIN MIN",
+  "LAC MIA TEN NYJ ARI WAS PHI NO ATL IND BAL TB CLE DAL HOU LV SEA GB CAR NE CIN DET KC MIN NYG PIT LA JAX CHI DEN SF BUF",
+  "TEN MIA IND LAC PHI ATL ARI NO TB BAL LV DAL NYJ NE NYG CLE LA GB CAR KC DET CHI PIT DEN JAX HOU SEA MIN WAS CIN SF BUF",
+  "MIA LAC TEN ARI NO IND BAL TB NYJ PHI WAS DAL HOU LV CAR LA GB CLE NE SEA PIT DEN DET MIN ATL NYG KC BUF JAX SF CIN CHI",
+  "LAC TEN MIA IND BAL PHI ARI ATL TB NYJ WAS LV NO DAL HOU SEA CLE GB CAR JAX LA NE PIT DET NYG CIN KC SF MIN BUF DEN CHI",
+  "MIA LAC TEN IND NO NYJ ARI WAS DAL LV TB PHI CAR HOU BAL SEA GB CLE ATL NYG NE CIN PIT LA JAX KC CHI SF MIN BUF DET DEN",
+  "MIA TEN NO BAL LAC IND LV PHI ATL ARI DAL NYJ WAS HOU CLE TB GB SEA NE NYG CIN LA KC MIN CAR JAX DET DEN PIT CHI BUF SF",
+  "LAC MIA TEN IND NYJ ATL BAL NO ARI WAS LV CAR PHI CLE NYG GB PIT DET TB DAL HOU DEN NE MIN SEA LA KC BUF CIN CHI SF JAX",
+  "MIA TEN NO LAC IND NYJ ATL LV ARI TB WAS BAL DAL PHI CLE HOU GB LA SEA CIN PIT DET CHI KC CAR NYG NE JAX SF BUF MIN DEN",
+  "LAC MIA TEN ARI NO IND TB PHI NYJ ATL WAS HOU LV BAL NE NYG LA DET CAR CLE CIN DAL PIT MIN GB SEA JAX DEN CHI KC SF BUF",
+  "MIA TEN LAC ARI IND NO PHI DAL TB LV BAL NYJ ATL WAS LA CLE PIT GB NYG CAR KC CIN JAX CHI HOU DEN MIN SF DET BUF NE SEA",
+  "MIA TEN NO NYJ LAC PHI ATL IND BAL ARI TB NYG WAS JAX LV NE GB SEA DAL CLE LA CIN DET DEN CAR HOU PIT SF KC CHI MIN BUF",
+  "MIA TEN LAC NO PHI NYJ ARI IND LV ATL WAS BAL TB NE LA NYG HOU GB CAR PIT DAL CLE JAX MIN CIN DEN CHI SF DET KC SEA BUF",
+  "MIA LAC IND TEN ATL NYJ ARI DAL NO PHI BAL TB LV GB WAS CLE PIT SEA CAR HOU NE NYG CIN MIN JAX DEN SF DET LA KC CHI BUF",
+  "MIA TEN NO ARI DAL IND BAL LAC PHI NYJ ATL LV TB NE WAS HOU SEA LA CAR NYG CLE PIT GB DEN JAX KC DET CHI MIN CIN BUF SF",
+  "MIA TEN NO PHI LAC ATL IND BAL ARI DAL TB LV NYJ WAS CLE MIN NE SEA CAR GB NYG PIT KC CIN LA DET DEN BUF JAX SF CHI HOU",
+  "MIA TEN IND LAC NYJ TB DAL BAL NO ATL PHI LV ARI WAS HOU GB NE SEA NYG CLE CAR CIN JAX SF PIT MIN KC DET LA DEN BUF CHI",
+  "MIA LAC TEN IND ARI BAL TB NYJ PHI ATL DAL NO LV LA WAS PIT GB HOU CLE CIN NYG JAX DET MIN CAR NE DEN SF SEA KC CHI BUF",
+  "MIA TEN IND NYJ LAC NO DAL PHI ARI BAL LV TB ATL NYG HOU PIT LA GB WAS CLE NE JAX SEA DET CAR KC CIN SF DEN CHI MIN BUF",
+  "LAC MIA TEN BAL NYJ ATL ARI TB IND NO HOU PHI DAL LV NE WAS LA GB CLE NYG PIT JAX DET MIN SEA CHI DEN BUF CAR KC SF CIN",
+  "MIA LAC TEN IND ARI ATL NO NYJ BAL LV PHI WAS CLE DAL HOU TB SEA GB CAR CIN JAX LA MIN DEN PIT DET NE SF NYG KC CHI BUF",
+  "TEN NO MIA IND LAC PHI BAL LV NYJ ARI WAS TB CLE ATL LA DAL JAX GB CAR NYG HOU NE CIN MIN DET CHI DEN BUF PIT SF KC SEA",
+  "MIA LAC TEN PHI ARI ATL WAS IND NO BAL TB LV NYJ NE CIN SEA LA GB CAR HOU JAX NYG DAL CLE PIT DEN DET SF MIN KC BUF CHI",
+  "LAC MIA TEN DAL IND TB PHI NYJ ARI BAL NO ATL WAS HOU LV SEA CIN DET CLE PIT CHI NE NYG GB CAR JAX KC SF LA BUF MIN DEN",
+  "MIA TEN LAC IND NO ARI HOU BAL PHI NYJ ATL WAS DAL LV TB CLE SEA CHI NE NYG PIT CAR GB BUF CIN LA MIN JAX KC DET SF DEN",
+  "MIA LAC IND NO TEN PHI ARI DAL NYJ WAS BAL TB LV ATL HOU CLE LA GB NYG CAR PIT DET DEN KC NE CIN SEA CHI JAX MIN BUF SF",
+  "MIA LAC TEN IND NYJ NO ATL DAL PHI ARI BAL TB LV NYG NE GB LA CLE PIT JAX SEA DET DEN CHI WAS HOU CAR KC CIN MIN BUF SF",
+  "MIA LAC TEN IND PHI ARI ATL NO TB LV BAL NYJ NYG WAS LA HOU NE GB CAR DAL PIT CLE JAX SEA CIN DEN CHI SF DET KC BUF MIN",
+  "MIA LAC TEN NO DAL NYJ ATL ARI BAL IND LV PHI WAS CLE TB SEA HOU GB NE NYG CAR PIT KC MIN JAX DET CHI DEN CIN LA BUF SF",
+  "LAC TEN MIA NYJ NO ATL BAL DAL IND TB PHI ARI NE NYG HOU LV GB SEA WAS CLE PIT LA KC DET CAR JAX MIN DEN CIN CHI BUF SF",
+  "LAC MIA TEN NO ARI ATL DAL IND PHI LV NYJ NYG HOU CLE TB NE LA GB BAL PIT CIN MIN DET CHI WAS SEA BUF DEN KC SF CAR JAX",
+  "MIA TEN LAC ATL IND BAL ARI NO LV WAS TB PHI NYJ HOU SEA NYG LA NE DAL GB CIN CLE JAX MIN PIT DET DEN SF CAR BUF KC CHI",
+  "MIA LAC TEN ATL IND BAL NYJ NO DAL PHI LV ARI NE LA WAS HOU TB SEA CAR CLE PIT NYG CIN DET JAX CHI SF DEN GB KC BUF MIN",
+  "MIA LAC TEN NYJ PHI ATL CAR ARI WAS DAL BAL NO LV IND GB CLE SEA CIN TB NYG JAX NE KC SF PIT DET DEN MIN HOU LA BUF CHI",
+  "IND LAC ATL MIA TEN NO NYJ TB LV ARI PHI NE GB WAS DAL BAL HOU SEA CAR NYG CLE JAX PIT DET LA CHI CIN BUF KC SF MIN DEN",
+  "MIA LAC TEN IND ATL DAL TB BAL NO NYJ ARI PHI LV WAS NE HOU LA SEA NYG CAR PIT CLE JAX MIN GB DET KC BUF DEN SF CHI CIN",
+  "MIA TEN NO IND TB LAC NYJ ARI HOU PHI LV CAR NYG WAS CLE BAL SEA LA DAL NE PIT GB CIN CHI ATL JAX KC SF MIN DEN DET BUF",
+  "LAC IND MIA ATL TEN BAL NYJ TB NO ARI HOU PHI NE LV SEA WAS DAL GB CAR NYG PIT JAX MIN KC LA CLE CIN DET SF BUF DEN CHI",
+  "LAC MIA TEN NO BAL IND PHI ARI ATL DAL TB NYJ LV WAS HOU NE SEA GB CAR CLE PIT DET LA KC NYG CIN JAX SF DEN CHI MIN BUF",
+  "TEN LAC MIA NYJ DAL PHI NO ATL BAL IND ARI WAS CAR LV GB NE SEA CIN CLE PIT JAX DET CHI MIN LA NYG BUF DEN TB KC SF HOU",
+  "MIA LAC ATL TEN NYJ BAL NO IND PHI ARI HOU TB WAS NYG LV NE LA SEA CIN PIT CAR KC CHI MIN DAL JAX DEN SF CLE GB BUF DET",
+  "LAC MIA ATL TEN NYJ HOU IND TB NO ARI BAL LV PHI DAL NYG NE GB SEA CAR JAX WAS CLE CIN MIN PIT CHI SF DEN LA BUF KC DET",
+  "LAC MIA IND NO TEN DAL NYJ ARI ATL BAL PIT LV PHI TB HOU LA GB NYG CAR NE CIN SEA MIN KC CLE WAS DEN SF DET BUF CHI JAX",
+  "LAC MIA TEN IND ATL NO ARI BAL DAL LV NYJ PHI NE HOU TB WAS LA GB PIT CAR CLE NYG CIN CHI SEA JAX DET KC BUF SF DEN MIN",
+  "LAC MIA TEN IND NYJ BAL NO ATL ARI LV PHI WAS HOU DAL TB CLE LA GB NYG CAR NE CIN KC DET PIT SEA DEN MIN BUF SF JAX CHI",
+  "MIA TEN LAC ARI ATL IND NO PHI DAL BAL NYJ TB WAS HOU LV GB LA NE NYG CAR CLE CIN JAX SEA CHI DET DEN BUF PIT MIN SF KC",
+  "MIA LAC TEN NO ARI IND BAL LV ATL DAL PHI NYJ WAS HOU TB GB NE LA CIN CLE NYG SEA MIN KC CAR PIT JAX SF DET DEN CHI BUF",
+  "LAC MIA IND NYJ ATL TEN TB NO DAL LV HOU GB ARI PHI CLE BAL WAS DET CAR NE CIN NYG JAX SF PIT LA SEA BUF CHI DEN KC MIN",
+  "TEN LAC IND NO NYJ ARI ATL MIA BAL PHI TB LV DAL NE WAS HOU SEA GB CLE NYG PIT MIN KC DET CAR LA CIN BUF JAX SF CHI DEN",
+  "MIA TEN LAC IND PHI NO ARI ATL DAL BAL NYJ LV TB NE WAS CLE LA GB HOU JAX SEA NYG CIN CHI PIT DEN MIN SF CAR KC DET BUF",
+  "MIA TEN LAC IND BAL DAL NYJ ATL TB NO PHI ARI LV HOU GB NYG CLE SEA CAR NE CIN JAX LA CHI WAS MIN KC BUF PIT DET DEN SF",
+  "MIA TEN LAC NO NYJ LV TB PHI ARI WAS CLE IND DAL BAL ATL HOU SEA GB NYG CAR JAX KC DEN SF LA CIN DET BUF NE MIN PIT CHI",
+  "MIA LAC NO TEN IND NYJ ATL BAL LV DAL ARI HOU TB PHI NYG CLE LA SEA WAS NE CAR JAX GB CIN DET KC CHI DEN PIT SF BUF MIN",
+  "MIA NO TEN NYJ LAC PHI IND HOU CLE BAL DAL TB CAR LV ARI WAS LA GB ATL NYG KC NE SF CIN JAX PIT DET SEA MIN BUF DEN CHI",
+  "LAC MIA TEN NYJ PHI NO ARI IND DAL TB ATL BAL HOU CLE LV WAS LA DET NE PIT NYG DEN GB CHI CAR CIN JAX SF SEA KC BUF MIN",
+  "LAC ATL MIA IND PHI ARI NYJ DAL TEN NO TB BAL LV WAS HOU LA GB CLE NE NYG SEA CIN DET BUF CAR PIT DEN MIN KC SF JAX CHI",
+  "MIA TEN NO LAC IND BAL PHI ATL LV HOU TB ARI NYJ WAS NYG SEA CLE LA CAR CIN NE JAX GB CHI MIN KC DEN SF DET PIT DAL BUF",
+  "NO MIA TEN LAC ATL LV IND PHI TB BAL NYJ ARI DAL SEA WAS JAX GB NE CLE DET PIT CHI LA KC CAR HOU NYG BUF MIN CIN DEN SF",
+  "TEN LAC MIA NO IND PHI ARI BAL NYJ TB LA WAS CLE DAL LV ATL HOU GB CAR NE PIT JAX DET CHI NYG MIN CIN KC SEA DEN SF BUF",
+  "MIA TEN TB LAC IND NO LV PHI ARI WAS DAL BAL NYJ ATL HOU NE LA GB CIN PIT NYG MIN DEN SF CAR CLE SEA JAX DET KC CHI BUF",
+  "MIA LAC NYJ ATL TEN NO IND PHI LV ARI WAS DAL TB BAL NE LA PIT GB NYG CIN HOU DET SEA DEN CAR CLE JAX CHI MIN KC SF BUF",
+  "MIA TEN LAC NO PHI NYJ ATL BAL ARI IND HOU LA CLE TB LV DAL WAS DET CAR NE SEA JAX DEN CHI PIT GB MIN CIN NYG BUF KC SF",
+  "MIA LAC ATL PHI BAL TEN NO ARI LV NYJ IND TB DAL LA WAS HOU PIT GB CAR NYG CLE JAX NE MIN CIN DET DEN SF KC CHI SEA BUF",
+  "MIA LAC TEN IND NO ARI PHI NYJ ATL BAL WAS LV DAL HOU TB GB CIN SEA NYG CAR NE CLE PIT CHI DET KC DEN SF LA BUF JAX MIN",
+  "MIA IND LAC TEN NO ARI HOU TB BAL CAR PHI LV NYG NYJ WAS CLE GB LA ATL NE JAX SEA CIN CHI MIN DET DEN BUF DAL KC PIT SF",
+  "MIA LAC TEN PHI ATL DAL IND BAL TB NO NYJ ARI LV HOU NE GB NYG SEA CAR CLE LA KC DEN SF WAS CIN MIN BUF JAX DET PIT CHI",
+  "LAC TEN MIA TB IND NO NYJ ATL PHI ARI BAL LV DAL CLE WAS HOU GB SEA CAR NYG NE PIT JAX LA KC DEN CHI SF DET CIN MIN BUF",
+  "TEN LAC MIA IND NO ARI NYJ ATL DAL TB PHI LV WAS BAL SEA GB NE HOU CAR NYG CIN LA CLE PIT JAX KC DET MIN SF DEN CHI BUF",
+  "MIA IND PHI ATL TEN BAL LV LAC DAL NYJ ARI WAS TB NO PIT NE LA GB CLE HOU CAR KC SEA CHI NYG DEN DET BUF CIN SF JAX MIN",
+  "LAC MIA IND NO TEN PHI ARI ATL BAL DAL LV TB WAS HOU NYJ NE SEA MIN CAR NYG PIT CLE LA DEN JAX KC CHI SF CIN DET GB BUF",
+  "LAC MIA TEN IND NO ATL BAL TB ARI WAS LV DAL NYJ PHI HOU CLE SEA GB CAR NE PIT LA CIN CHI NYG KC BUF MIN DEN DET SF JAX",
+  "MIA LAC TEN NO PHI ARI ATL DAL BAL LV NYJ WAS IND TB HOU CLE GB LA NE CIN JAX NYG DET CHI CAR SEA PIT BUF DEN MIN SF KC",
+  "MIA NO TEN LAC PHI BAL LV NYJ ATL ARI IND CLE TB DAL JAX GB LA WAS HOU NE SEA NYG PIT CHI CAR CIN DET DEN KC SF BUF MIN",
+  "MIA LAC TEN TB NO ARI ATL IND NYJ BAL HOU PHI SEA WAS PIT LV DAL DET CAR NYG CLE JAX GB DEN CIN CHI SF BUF LA KC MIN NE",
+  "MIA IND LAC TEN ARI TB NO DAL HOU BAL PHI LV NYJ CAR NYG CLE LA GB WAS ATL NE DET JAX CIN PIT DEN SEA MIN KC CHI BUF SF",
+  "MIA TEN IND LAC ATL NYJ NO PHI HOU BAL DAL LV TB ARI NE LA NYG DET CAR CLE CIN PIT GB SEA WAS JAX DEN SF KC MIN BUF CHI",
+  "LAC MIA TEN IND NO PHI ARI BAL NYJ ATL DAL TB LV HOU NYG PIT LA GB CAR NE DET BUF KC CHI CIN CLE SEA MIN WAS JAX DEN SF",
+  "LAC MIA TEN TB NO PHI NYJ DAL IND LV ATL ARI NYG BAL HOU CLE DET GB CAR NE LA CIN PIT SEA MIN KC BUF CHI WAS DEN JAX SF",
+  "MIA LAC TEN NO ARI BAL PHI IND NYJ ATL CAR CLE DAL WAS HOU LV GB LA NE PIT DET SEA DEN CHI TB NYG JAX CIN SF BUF KC MIN",
+  "NO LAC MIA TEN PHI ARI DAL BAL IND ATL HOU TB NE LV NYJ WAS GB LA CLE CIN KC DET SEA MIN CAR NYG DEN BUF PIT SF CHI JAX",
+  "MIA TEN LAC PHI NO ARI IND WAS BAL CLE TB ATL NYJ SEA NYG PIT LV GB NE HOU JAX LA MIN DET CAR BUF DEN CHI DAL CIN KC SF",
+  "MIA TEN LAC NO IND PHI BAL ARI ATL LV WAS DAL TB NE JAX NYJ LA GB CAR NYG PIT CIN KC MIN CLE HOU DET SEA DEN SF CHI BUF",
+  "MIA LAC TEN NO IND PHI ARI ATL BAL NYJ WAS TB LV HOU NYG SEA LA NE DAL CAR CIN CLE DET KC GB PIT CHI DEN MIN BUF JAX SF",
+  "TEN MIA NYJ LAC PHI BAL NO LV ARI TB CAR DAL IND LA NYG CLE CIN GB JAX NE PIT DET CHI MIN ATL HOU SF BUF WAS KC DEN SEA",
+  "MIA LAC IND TEN NO NYJ TB ATL WAS DAL PHI LV ARI HOU BAL LA CLE GB NYG NE CIN SEA KC CHI CAR JAX PIT SF MIN BUF DET DEN",
+  "MIA TEN LAC ARI IND ATL BAL NYJ NO HOU DAL TB LV PHI CLE NYG LA GB NE JAX CAR PIT SEA MIN WAS CIN DEN SF CHI KC DET BUF",
+  "TEN MIA LAC NO ATL BAL PHI ARI IND NYJ DAL NE WAS HOU CLE CAR LA SEA LV PIT GB KC DET MIN TB NYG JAX DEN CIN CHI SF BUF",
+  "LAC MIA TEN NO ARI WAS IND PHI NYJ ATL DAL BAL TB LV CIN PIT GB SEA CAR NYG NE CLE LA KC HOU JAX DET SF DEN MIN BUF CHI",
+  "MIA LAC TEN TB NO NYJ WAS IND PHI ARI BAL ATL NE NYG CLE HOU SEA GB CAR DAL LV CIN PIT DET JAX LA DEN MIN KC CHI BUF SF",
+  "MIA TEN LAC IND NO TB ATL BAL PHI ARI LV HOU DAL NYJ NE NYG GB LA CAR WAS CLE SEA PIT JAX KC DET DEN SF CIN CHI MIN BUF",
+  "LAC TEN IND ARI MIA BAL TB PHI NYJ NO WAS DAL LV ATL GB CLE NE LA NYG SEA HOU PIT DET DEN CAR JAX CIN SF MIN KC BUF CHI",
+  "MIA TEN IND NO LAC TB NYJ DAL LV BAL ATL ARI WAS CLE PHI NE GB SEA NYG JAX MIN KC DEN DET CAR HOU PIT LA CIN CHI SF BUF",
+  "MIA TEN ATL IND LAC BAL ARI NYJ DAL PHI NO CAR NYG LV HOU CLE SEA GB WAS TB NE SF DEN PIT LA JAX DET CIN BUF CHI KC MIN",
+  "TEN LAC MIA ARI ATL IND BAL NYJ PHI NO DAL TB LV NYG HOU NE DET GB WAS CAR CLE CIN SF KC JAX PIT MIN CHI LA BUF DEN SEA",
+  "MIA IND LAC TEN NO NYJ LV BAL ARI ATL TB PHI LA WAS DAL GB NE CLE CAR NYG HOU DET PIT DEN CIN CHI BUF SF JAX MIN SEA KC",
+  "MIA LAC ARI ATL TEN IND PHI TB NO NYJ CLE DAL BAL LV HOU NYG LA SEA GB NE PIT DET MIN DEN CAR WAS JAX CIN CHI BUF SF KC",
+  "LAC MIA TEN NO IND PHI NYJ ARI ATL DAL HOU TB LV NYG BAL NE GB LA WAS CAR CLE PIT SEA KC JAX DET MIN DEN CIN SF CHI BUF",
+  "MIA TEN NO LAC IND BAL DAL LV PHI ATL ARI WAS TB NYJ HOU GB NE LA CAR CLE JAX NYG KC CHI DET SEA PIT BUF MIN DEN SF CIN",
+  "MIA TEN TB PHI LAC IND NO NYJ LV ARI WAS BAL ATL DAL HOU GB NE LA CLE CIN PIT SEA DET MIN CAR NYG BUF DEN SF KC CHI JAX",
+  "NO IND TEN LAC MIA PHI ATL NYJ DAL TB BAL LV ARI GB LA NE WAS HOU CAR CLE JAX DET PIT MIN NYG CIN DEN SEA BUF CHI SF KC",
+  "MIA TEN ATL IND LAC ARI BAL NO NYJ DAL PHI HOU TB LV NE WAS SEA DET CAR CLE PIT CIN GB LA JAX KC MIN SF NYG DEN BUF CHI",
+  "MIA TEN IND LAC NYJ NO ATL ARI BAL PHI LV WAS DAL GB HOU TB NE LA NYG CLE CIN SEA CHI KC CAR JAX BUF SF DET DEN PIT MIN",
+  "MIA LAC TEN BAL ATL IND ARI PHI HOU DAL TB NO NYJ LV WAS CLE SEA LA NE NYG CAR PIT GB CIN JAX DET KC SF CHI BUF MIN DEN",
+  "MIA LAC IND TEN PHI LV ATL TB BAL CAR ARI WAS NYJ DAL HOU CLE LA SEA NO NYG NE GB BUF KC DET MIN CIN DEN PIT CHI SF JAX",
+  "LAC MIA TEN PHI IND BAL NO ARI TB NYJ ATL WAS DAL NE HOU PIT SEA GB LV NYG CAR LA CLE DEN JAX CIN MIN DET KC SF CHI BUF",
+  "MIA LAC ARI ATL TEN NO BAL PHI NYJ DAL LV IND WAS TB LA JAX SEA NE GB CIN CLE PIT CHI DET NYG DEN SF BUF CAR HOU KC MIN",
+  "LAC MIA TEN IND NYJ PHI NO ARI WAS BAL ATL DAL PIT LV TB NE LA GB NYG CAR HOU CLE DET CIN KC DEN MIN SF SEA BUF CHI JAX",
+  "MIA LAC IND TEN PHI NO ARI BAL NYJ ATL WAS DAL TB LV LA GB HOU CIN CAR CLE NE NYG DEN DET SEA KC MIN BUF CHI PIT JAX SF",
+  "LAC MIA TEN IND BAL NO DAL TB LV PHI NYJ ATL ARI HOU NE NYG LA GB CLE JAX SEA CHI CIN DET CAR MIN KC BUF WAS PIT SF DEN",
+  "LAC MIA IND TEN NO PHI ARI TB NYJ ATL BAL LV HOU DAL PIT GB NYG SEA JAX CLE NE LA MIN DET CAR WAS CIN DEN KC SF CHI BUF",
+  "TEN LAC MIA NO PHI ARI BAL DAL NYJ ATL WAS IND HOU TB CLE LV SEA GB CAR NYG CIN NE KC LA DEN BUF SF CHI JAX MIN DET PIT",
+  "TEN MIA IND NO LAC BAL NYJ PHI ATL DAL ARI TB LV GB NE LA WAS PIT CLE SEA HOU MIN CIN DET CAR NYG DEN BUF JAX CHI KC SF",
+  "TEN MIA LAC PHI IND BAL NO NYJ DAL TB ARI LV CAR NE WAS CLE SEA GB ATL NYG HOU LA PIT DEN JAX KC MIN SF CIN DET BUF CHI",
+  "MIA NO LAC IND TEN PHI ATL BAL ARI TB NYJ DAL JAX WAS LV NE LA SEA HOU CAR GB PIT DEN MIN NYG CLE BUF SF KC DET CIN CHI",
+  "MIA LAC TEN IND TB ARI ATL DAL NO NYJ LV PHI CIN NE SEA WAS BAL GB HOU JAX CAR LA NYG KC CLE PIT DET CHI MIN BUF DEN SF",
+  "MIA LAC TEN BAL NYJ IND PHI ARI ATL WAS TB LV CAR LA DAL CLE GB NE NO HOU NYG SEA PIT DEN CIN JAX DET SF MIN BUF CHI KC",
+  "TEN LAC MIA NO IND ATL NYJ PHI BAL LV NE ARI HOU TB DAL GB LA NYG CAR WAS JAX CIN DET BUF CLE PIT SEA CHI MIN DEN SF KC",
+  "MIA LAC ATL IND NYJ PHI TEN NO TB LV ARI BAL HOU WAS PIT DAL DET SEA CLE CAR NE NYG GB KC CIN JAX LA CHI DEN MIN SF BUF",
+  "MIA TEN LAC ARI NO ATL DAL IND TB PHI NYJ LV HOU BAL NYG PIT GB SEA CAR NE WAS CLE LA KC JAX MIN CIN DET DEN SF CHI BUF",
+  "LAC TEN MIA IND DAL PHI ARI ATL BAL TB NYJ NO CLE LV GB NE WAS SEA JAX NYG KC CIN DET CHI PIT CAR LA HOU BUF SF DEN MIN",
+  "MIA TEN NO LAC IND NYJ ATL BAL PHI ARI LV DAL CLE HOU NYG TB LA SEA NE PIT CAR GB DET KC WAS CIN JAX MIN DEN CHI BUF SF",
+  "TEN MIA LAC NO IND PHI ARI NYJ ATL LV BAL CAR WAS GB LA DAL JAX NE TB HOU CLE PIT DET MIN SEA NYG DEN KC CIN SF CHI BUF",
+  "MIA LAC TEN NO IND NYJ ATL BAL DAL PHI LV WAS ARI HOU CAR NE LA GB CLE NYG PIT DET BUF CHI TB DEN KC SF CIN SEA MIN JAX",
+  "LAC TEN MIA NYJ ARI IND NO PHI CAR ATL BAL CLE HOU LV WAS DAL SEA LA JAX NE PIT CHI DET MIN TB GB CIN DEN NYG KC SF BUF",
+  "MIA TEN IND NO LAC NYJ ATL TB ARI HOU PIT BAL DAL PHI LV NYG SEA GB NE CLE LA JAX DET CHI CAR KC DEN SF CIN MIN WAS BUF",
+  "MIA IND BAL LAC DAL TEN PHI NO NYJ ARI ATL WAS TB LV LA HOU CLE GB NE KC NYG JAX SEA CHI CAR DET PIT DEN MIN BUF CIN SF",
+  "MIA LAC TEN LV IND NO NYJ PHI BAL ARI ATL DAL TB SEA WAS PIT JAX GB CLE NE LA DEN MIN SF CAR HOU KC CHI NYG CIN DET BUF",
+  "LAC MIA TEN IND ARI TB NYJ ATL PHI CAR LV WAS BAL LA NYG GB CLE HOU NO DAL SEA NE PIT JAX DEN DET BUF MIN CIN SF KC CHI",
+  "MIA LAC TEN ARI TB NO PHI ATL IND WAS DAL BAL LV NYJ HOU CLE LA DET NYG GB PIT JAX MIN DEN CAR NE SEA CIN KC CHI SF BUF",
+  "MIA TEN PHI LAC NO ATL ARI IND TB LV DAL BAL NYJ NYG CLE HOU GB LA CAR NE WAS MIN CIN KC SEA PIT DET BUF JAX SF CHI DEN",
+  "MIA TEN LAC ARI NO BAL ATL CAR DAL IND LV PHI NYJ HOU NYG CLE GB LA SEA KC DET CHI CIN PIT WAS JAX NE SF DEN MIN TB BUF"
  ],
  "mvHist": {
   "2026-12-01": {
@@ -13654,7 +13729,7 @@
   "2026-12-06": {
    "BUF": [
     1,
-    9.5
+    9.9
    ],
    "KC": [
     2,
@@ -13662,19 +13737,19 @@
    ],
    "DEN": [
     3,
-    6.4
-   ],
-   "MIN": [
-    4,
-    5.9
+    5.7
    ],
    "CHI": [
-    5,
-    5.6
+    4,
+    5.5
    ],
    "SF": [
-    6,
+    5,
     4.7
+   ],
+   "MIN": [
+    6,
+    4.6
    ],
    "SEA": [
     7,
@@ -13686,23 +13761,23 @@
    ],
    "CIN": [
     9,
-    2.0
-   ],
-   "HOU": [
-    10,
-    0.6
+    1.9
    ],
    "GB": [
-    11,
+    10,
     0.5
    ],
    "DET": [
-    12,
+    11,
     0.3
    ],
    "PIT": [
+    12,
+    0.0
+   ],
+   "HOU": [
     13,
-    -0.0
+    -0.2
    ],
    "JAX": [
     14,
@@ -13720,41 +13795,41 @@
     17,
     -2.4
    ],
-   "CAR": [
-    18,
-    -2.8
-   ],
    "BAL": [
+    18,
+    -3.1
+   ],
+   "CAR": [
     19,
     -3.1
    ],
    "CLE": [
     20,
-    -4.4
+    -5.0
    ],
    "ATL": [
     21,
-    -5.5
+    -5.6
    ],
    "NE": [
     22,
-    -5.8
+    -5.6
    ],
    "NYJ": [
     23,
-    -6.1
+    -5.8
    ],
    "NYG": [
     24,
-    -6.3
+    -6.5
    ],
-   "IND": [
+   "LAC": [
     25,
     -6.8
    ],
-   "LAC": [
+   "IND": [
     26,
-    -6.8
+    -7.0
    ],
    "LV": [
     27,
@@ -13762,23 +13837,23 @@
    ],
    "PHI": [
     28,
-    -8.4
+    -8.0
    ],
-   "NO": [
+   "ARI": [
     29,
-    -8.7
+    -8.8
    ],
    "TEN": [
     30,
     -9.0
    ],
-   "ARI": [
+   "NO": [
     31,
-    -9.2
+    -9.1
    ],
    "MIA": [
     32,
-    -13.9
+    -13.8
    ]
   }
  },
