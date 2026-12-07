@@ -966,6 +966,12 @@ function build({ pfn, on3, espn, manual, dobStore = {}, recruits = {}, recByName
     players.push({ name: o.name, g, label: POS.find(p => p.g === g)?.label || null, team: o.team, tid: o.tid,
       conf: null, div: 'FBS', pfn: null, snaps: null, gp: null, on3: o, noLine: true });
   }
+  // their conference is their teammates' (the P4 terms and NIL pools read it; null read as G5)
+  if (!FCS) {
+    const confOf = {};
+    for (const p of players) if (p.tid && p.conf) confOf[p.tid] ??= p.conf;
+    for (const p of players) if (p.noLine && !p.conf && p.tid) p.conf = confOf[p.tid] ?? null;
+  }
 
   // production, Marcel-style for everyone: the last three seasons (5/4/3, by snaps), any position,
   // regressed to average (z = 0) with FV_K weighted snaps. A season counts when it was at the player's
