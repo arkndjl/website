@@ -1,9 +1,9 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-07T12:33:49Z",
+ "asof": "2026-12-07T13:20:42Z",
  "recenter": {
-  "2026-12-07": 0.97,
+  "2026-12-07": 0.95,
   "2026-12-08": 1.1
  },
  "monitor": {
@@ -329,7 +329,7 @@
  },
  "model": {
   "asof": "2026-12-07T09:52:43Z",
-  "ageH": 2.7,
+  "ageH": 3.5,
   "stale": false
  },
  "picks": [],
@@ -361,7 +361,7 @@
    "mk": "total",
    "side": "over",
    "line": 214.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 2.7,
    "x": 6.5,
    "why": "edge under 6.5 (side: over)",
@@ -423,12 +423,12 @@
    "home": "TOR",
    "away": "CHA",
    "mk": "total",
-   "side": "over",
-   "line": 207.5,
+   "side": "under",
+   "line": 209.5,
    "price": -126.0,
-   "edge": 0.5,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: over)",
+   "edge": 1.5,
+   "x": null,
+   "why": "total market off",
    "m": 6.1,
    "tm": 208.0
   }
@@ -448,15 +448,15 @@
   },
   "401937104": {
    "mk": "total",
-   "side": "over",
-   "line": 207.5,
+   "side": "under",
+   "line": 209.5,
    "price": -126.0,
-   "edge": 0.5,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "TOR",
    "away": "CHA",
-   "state": "under"
+   "state": "off"
   },
   "401937105": {
    "mk": "spread",
@@ -486,7 +486,7 @@
    "mk": "total",
    "side": "over",
    "line": 214.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 2.7,
    "ev": null,
    "units": 0.0,
@@ -559,7 +559,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 7231,
+  "snapshots": 7234,
   "buckets": [
    {
     "when": "24h+",
@@ -572,12 +572,12 @@
    },
    {
     "when": "6-24h",
-    "clvN": 1541,
-    "clvRet": -0.0144,
-    "clvT": -4.61,
-    "clv": 0.51,
-    "beat": 0.47,
-    "still": 0.365
+    "clvN": 1542,
+    "clvRet": -0.0136,
+    "clvT": -4.36,
+    "clv": 0.52,
+    "beat": 0.482,
+    "still": 0.353
    },
    {
     "when": "1-6h",
@@ -7234,12 +7234,12 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-07T12:33:49Z",
+ "checked": "2026-12-07T13:20:42Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-07": {
-    "raw": 0.75,
+    "raw": 0.25,
     "scale": 1.0
    }
   }

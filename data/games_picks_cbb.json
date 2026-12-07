@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-07T12:33:41Z",
+ "asof": "2026-12-07T13:20:32Z",
  "recenter": {
-  "2026-12-07": 0.67
+  "2026-12-07": 0.63
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-07T12:19:32Z",
-  "ageH": 0.2,
+  "ageH": 1.0,
   "stale": false
  },
  "picks": [
@@ -1959,14 +1959,14 @@
    "tmRaw": 149.1,
    "flagged": "2026-12-07T03:06:32Z",
    "betTo": 142.5,
-   "close": 141.5,
+   "close": 142.5,
    "now": {
     "mk": "total",
     "side": "over",
-    "line": 141.5,
-    "price": -116.0,
-    "ev": 0.133,
-    "units": 0.75
+    "line": 142.5,
+    "price": -121.0,
+    "ev": 0.088,
+    "units": 0.25
    }
   }
  ],
@@ -1987,7 +1987,7 @@
    "x": 1.5,
    "why": "no edge at -112",
    "m": -8.3,
-   "tm": 146.8
+   "tm": 146.9
   },
   {
    "id": "401906810",
@@ -1998,12 +1998,28 @@
    "mk": "spread",
    "side": "home",
    "line": 25.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 6.2,
    "x": 5.0,
-   "why": "no edge at -112",
+   "why": "no edge at -107",
    "m": 31.7,
-   "tm": 138.5
+   "tm": 138.6
+  },
+  {
+   "id": "401920986",
+   "sport": "cbb",
+   "kick": "2026-12-08T00:00:00Z",
+   "home": "Lamar",
+   "away": "East Texas A&M",
+   "mk": "spread",
+   "side": "away",
+   "line": 11.5,
+   "price": -121.0,
+   "edge": 1.8,
+   "x": 1.5,
+   "why": "no edge at -121",
+   "m": 9.7,
+   "tm": 151.0
   },
   {
    "id": "401918458",
@@ -2019,7 +2035,7 @@
    "x": 5.0,
    "why": "no edge at -116",
    "m": 27.1,
-   "tm": 154.6
+   "tm": 154.7
   },
   {
    "id": "401921882",
@@ -2030,12 +2046,12 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.9,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
    "m": 5.4,
-   "tm": 141.3
+   "tm": 141.4
   },
   {
    "id": "401920871",
@@ -2046,12 +2062,12 @@
    "mk": "spread",
    "side": "home",
    "line": 26.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 3.0,
    "x": 5.0,
    "why": "edge under 5 (tier: mixed)",
    "m": 29.5,
-   "tm": 135.6
+   "tm": 135.7
   },
   {
    "id": "401919832",
@@ -2062,44 +2078,12 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 2.7,
    "x": 5.0,
    "why": "edge under 5 (line: <4)",
    "m": 1.2,
-   "tm": 129.5
-  },
-  {
-   "id": "401920986",
-   "sport": "cbb",
-   "kick": "2026-12-08T00:00:00Z",
-   "home": "Lamar",
-   "away": "East Texas A&M",
-   "mk": "spread",
-   "side": "away",
-   "line": 10.5,
-   "price": -107.0,
-   "edge": 0.8,
-   "x": 1.5,
-   "why": "edge under 1.5 (conf: Slnd)",
-   "m": 9.7,
-   "tm": 150.9
-  },
-  {
-   "id": "401911205",
-   "sport": "cbb",
-   "kick": "2026-12-08T00:00:00Z",
-   "home": "Fordham",
-   "away": "Fairleigh Dickinson",
-   "mk": "spread",
-   "side": "home",
-   "line": 15.5,
-   "price": -112.0,
-   "edge": 2.3,
-   "x": 5.5,
-   "why": "edge under 5.5 (game: non-conference)",
-   "m": 17.8,
-   "tm": 139.7
+   "tm": 129.6
   },
   {
    "id": "401920821",
@@ -2109,13 +2093,29 @@
    "away": "Houston Christian",
    "mk": "total",
    "side": "under",
-   "line": 139.5,
-   "price": -121.0,
-   "edge": 2.0,
+   "line": 140.5,
+   "price": -116.0,
+   "edge": 2.9,
    "x": 5.5,
    "why": "edge under 5.5 (game: conference)",
    "m": -0.3,
-   "tm": 137.5
+   "tm": 137.6
+  },
+  {
+   "id": "401906796",
+   "sport": "cbb",
+   "kick": "2026-12-08T00:00:00Z",
+   "home": "Mississippi State",
+   "away": "Alabama A&M",
+   "mk": "spread",
+   "side": "away",
+   "line": 26.5,
+   "price": -104.0,
+   "edge": 1.8,
+   "x": 5.0,
+   "why": "edge under 5 (role: dog)",
+   "m": 24.7,
+   "tm": 143.9
   },
   {
    "id": "401920204",
@@ -2126,12 +2126,12 @@
    "mk": "spread",
    "side": "home",
    "line": 30.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.9,
    "x": 5.5,
    "why": "edge under 5.5 (game: non-conference)",
    "m": 32.4,
-   "tm": 140.8
+   "tm": 140.9
   },
   {
    "id": "401917562",
@@ -2147,7 +2147,7 @@
    "x": 5.0,
    "why": "edge under 5 (line: 4-9)",
    "m": 9.2,
-   "tm": 145.6
+   "tm": 145.7
   },
   {
    "id": "401921188",
@@ -2158,28 +2158,28 @@
    "mk": "spread",
    "side": "home",
    "line": -4.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.6,
    "x": 5.0,
    "why": "edge under 5 (line: 4-9)",
    "m": -2.9,
-   "tm": 149.1
+   "tm": 149.2
   },
   {
-   "id": "401906796",
+   "id": "401911205",
    "sport": "cbb",
    "kick": "2026-12-08T00:00:00Z",
-   "home": "Mississippi State",
-   "away": "Alabama A&M",
-   "mk": "total",
-   "side": "under",
-   "line": 145.5,
-   "price": -106.0,
-   "edge": 1.7,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 24.7,
-   "tm": 143.8
+   "home": "Fordham",
+   "away": "Fairleigh Dickinson",
+   "mk": "spread",
+   "side": "home",
+   "line": 16.5,
+   "price": -103.0,
+   "edge": 1.3,
+   "x": 5.5,
+   "why": "edge under 5.5 (game: non-conference)",
+   "m": 17.8,
+   "tm": 139.8
   }
  ],
  "games": {
@@ -2187,7 +2187,7 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.9,
    "ev": null,
    "units": 0.0,
@@ -2223,7 +2223,7 @@
    "mk": "spread",
    "side": "home",
    "line": 30.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.9,
    "ev": null,
    "units": 0.0,
@@ -2232,11 +2232,11 @@
    "state": "under"
   },
   "401906796": {
-   "mk": "total",
-   "side": "under",
-   "line": 145.5,
-   "price": -106.0,
-   "edge": 1.7,
+   "mk": "spread",
+   "side": "away",
+   "line": 26.5,
+   "price": -104.0,
+   "edge": 1.8,
    "ev": null,
    "units": 0.0,
    "home": "Mississippi State",
@@ -2246,9 +2246,9 @@
   "401920986": {
    "mk": "spread",
    "side": "away",
-   "line": 10.5,
-   "price": -107.0,
-   "edge": 0.8,
+   "line": 11.5,
+   "price": -121.0,
+   "edge": 1.8,
    "ev": null,
    "units": 0.0,
    "home": "Lamar",
@@ -2258,9 +2258,9 @@
   "401911205": {
    "mk": "spread",
    "side": "home",
-   "line": 15.5,
-   "price": -112.0,
-   "edge": 2.3,
+   "line": 16.5,
+   "price": -103.0,
+   "edge": 1.3,
    "ev": null,
    "units": 0.0,
    "home": "Fordham",
@@ -2271,7 +2271,7 @@
    "mk": "spread",
    "side": "home",
    "line": 26.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 3.0,
    "ev": null,
    "units": 0.0,
@@ -2282,11 +2282,11 @@
   "401924994": {
    "mk": "total",
    "side": "over",
-   "line": 145.5,
-   "price": 129,
-   "ev": 0.025,
-   "edge": 6.9,
-   "units": 0.75,
+   "line": 141.5,
+   "price": -121,
+   "ev": 0.032,
+   "edge": 6.0,
+   "units": 1.25,
    "bk": "poly",
    "home": "McNeese",
    "away": "Incarnate Word",
@@ -2296,7 +2296,7 @@
    "mk": "spread",
    "side": "home",
    "line": 25.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 6.2,
    "ev": null,
    "units": 0.0,
@@ -2307,9 +2307,9 @@
   "401920821": {
    "mk": "total",
    "side": "under",
-   "line": 139.5,
-   "price": -121.0,
-   "edge": 2.0,
+   "line": 140.5,
+   "price": -116.0,
+   "edge": 2.9,
    "ev": null,
    "units": 0.0,
    "home": "SE Louisiana",
@@ -2332,7 +2332,7 @@
    "mk": "spread",
    "side": "home",
    "line": -4.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.6,
    "ev": null,
    "units": 0.0,
@@ -2344,7 +2344,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 2.7,
    "ev": null,
    "units": 0.0,
@@ -2405,7 +2405,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36363,
+  "snapshots": 36377,
   "buckets": [
    {
     "when": "24h+",
@@ -2418,9 +2418,9 @@
    },
    {
     "when": "6-24h",
-    "clvN": 7623,
-    "clvRet": -0.013,
-    "clvT": -7.37,
+    "clvN": 7626,
+    "clvRet": -0.0129,
+    "clvT": -7.34,
     "clv": 0.54,
     "beat": 0.366,
     "still": 0.405
@@ -19682,7 +19682,7 @@
    "tmRaw": 149.1,
    "flagged": "2026-12-07T03:06:32Z",
    "betTo": 142.5,
-   "close": 141.5
+   "close": 142.5
   }
  ],
  "withdrawnLog": [
@@ -21726,12 +21726,12 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-07T12:33:41Z",
+ "checked": "2026-12-07T13:20:32Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-07": {
-    "raw": 0.75,
+    "raw": 0.25,
     "scale": 1.0
    }
   }
