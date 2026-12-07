@@ -615,6 +615,10 @@
   `noTicker = true` drops it). `/news/` = `layouts/shortcodes/news.html`; the daily card = `buildNews` in
   `assets/js/gfx.js` (`/news/#gfx` opens the newest). Category icons: 11x11 bitmaps in `data/news_icons.json`.
 - Never surface hidden pages (Franchise Fantasy) or betting lines in the feed.
+- Transfer news (Noah, Dec 6): `portal()` in news.py reads the CFB portal tracker (data/cfb_portal_track.json) and posts an entry, a
+  commitment (old school → new, both logos) and a withdrawal a player (ids `pt|cfb|<cycle>|...`): FV 45+ 78, FV 40+ or xNIL $500K+ 62,
+  else 42, a commitment 6 above. A RotoWire portal exit of a ledger player is not posted twice, and the strip keeps `PORTAL_N` (4)
+  cells for the newest portal majors of its seven days, set evenly along it.
 - Move labels (Dec 2; TLS Fantasy reads these files): `kind()` in `scripts/rotowire_moves.py` reads each RotoWire headline, every
   kind with its own guard (`GUARD`, and `SOFT` / `HARD` for "joins", "elevated", "promoted"): a player leaving a game, an
   international game, an injury list, lineup and role news, contract talk and talk before a release are not moves. A headline
