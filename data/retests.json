@@ -3265,6 +3265,22 @@
    "gate": "prereg.md in scripts/research/cbb_pxpm_age_dec07: driver bar, then forward RMSE lower, each board's top 50 realized no lower, and returners 23+ residual no further from 0",
    "run_hint": "CBB_PXPM_AGE=1 python3 scripts/research/cbb_pxpm_age_dec07/forward.py",
    "pr": 1674
+  },
+  {
+   "key": "cfb_prod_age",
+   "t": "CFB FV: production x age (the CBB pXPM x age test carried across)",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "was": "cfb_fv_refit.mjs --wide --stage=cand --gates, 10 classes 2014-23: production z x years under the 21 pivot (zXage) t .15, 2 of 10 classes; production z x years past the third (zOld) t -.28, 2 of 10; every class picked a weight at or near 0. Hockey (NHLe x age, t -.01) and soccer (minutes share x youth, CV t 3.44 but top 50 and forward worse) failed on Oct 24",
+   "due": "2027-07-15",
+   "trigger": "rerun the cand stage once real birth dates replace the 17.9 + years age estimate in the harness, or after the 2027 draft adds a class",
+   "gate": "fold t >= 2 with 7 of 10 classes, within-position Spearman and the top 32 a class not worse, forward (2014-18 fit, 2019-23 graded) not worse",
+   "run_hint": "node scripts/cfb_fv_refit.mjs --wide --stage=cand --cand=zXage,zOld --gates (needs cfb_roster_hist.py 2012 2022, --def, the cfbfastR ros files and cfb_fv_boxlines.py)",
+   "pr": null
   }
  ]
 }

@@ -407,7 +407,7 @@ for (let S = 2015; S <= LASTCUT - 1; S++) {
 const CFBD_POS = { QB: 'QB', RB: 'RB', WR: 'WR', TE: 'TE' };
 const cfbdOf = h => { const M = CFBD[h.s]; if (!M || !CFBD_POS[h.row._g]) return undefined; const ck = 'cfbd|' + h.s + '|' + h.row.id; if (XC.has(ck)) return XC.get(ck);
   const [hit] = M.find(h.row.name, { team: h.row.team, pos: CFBD_POS[h.row._g], crossTeam: 'none' }); XC.set(ck, hit || null); return hit || null; };
-const CAND_KEYS = ['bttQ', 'bttV', 'avail', 'availMin', 'slope', 'peak', 'recent', 'nSeasons', 'transfer', 'transUp', 'wtGain', 'hsLrk', 'hsXprod', 'young1', ...RECV_KEYS, ...GAME_KEYS, ...X_KEYS, ...N1_KEYS];
+const CAND_KEYS = ['bttQ', 'bttV', 'avail', 'availMin', 'slope', 'peak', 'recent', 'nSeasons', 'transfer', 'transUp', 'wtGain', 'hsLrk', 'hsXprod', 'young1', 'zXage', 'zOld', ...RECV_KEYS, ...GAME_KEYS, ...X_KEYS, ...N1_KEYS];
 let CANDW = {}, REC_TERMS = false;
 function candTerm(p, g) {
   let t = 0;
@@ -431,6 +431,11 @@ function candRaw(r, by, hist, rc, rl, n, sch, s, h0, tg) {
   o.hsLrk = rc?.rank ? -Math.log(rc.rank) : -Math.log(4000);
   o.hsXprod = (rc ? (rc.rating - 0.86) / 0.04 : -1.5) * r._z;
   o.young1 = rc && s - rc.y + 1 <= 2 ? r._z : 0;
+  // Dec 7 2026 (scripts/research/cbb_pxpm_age_dec07, the CBB pXPM x age test carried across): production x years under
+  // the age pivot on the board's own age estimate (17.9 + years on campus), and production x years past the third
+  const yrs = rc ? s - rc.y + 1 : hist.length;
+  o.zXage = r._z * (21.0 - (17.9 + yrs));
+  o.zOld = r._z * Math.max(0, yrs - 3);
   // receiving sums for the depth terms (finished in the pool loop, which shrinks them to the pool)
   let tar = 0, rec = 0, yds = 0, yac = 0, rt = 0, tr = 0;
   for (const h of hist) {
