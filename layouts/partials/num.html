@@ -4,6 +4,9 @@
 {{- $f := index . 0 }}{{ $v := index . 1 -}}
 {{- /* a whole number from JSON (0, not 0.0) under a float verb would print "%!f(int=0)" */ -}}
 {{- if and (findRE `%[-+ 0-9.]*[feg]` $f 1) (in (slice "int" "int64") (printf "%T" $v)) }}{{ $v = float $v }}{{ end -}}
+{{- /* printf rounds an exact half to even ("%.0f" of 0.5 is "0", so a 0.5% chance printed 0% beside "<1%" rows); a nudge of
+       one part in 10^12 rounds halves away from zero, as people (and Math.round) do */ -}}
+{{- if and (eq (printf "%T" $v) "float64") (ne $v 0.0) }}{{ $v = mul $v 1.000000000001 }}{{ end -}}
 {{- $s := printf $f $v -}}
 {{- if findRE `^-0(\.0+)?([^0-9.]|$)` $s 1 }}{{ $s = printf $f 0.0 }}{{ end -}}
 {{- return $s -}}
