@@ -4297,6 +4297,9 @@ td.rcbx .rcst { margin-left: 0; }
 .ark-fresh { white-space: nowrap; }
 .ark-fresh + .ark-fresh, .cfb__asof + .ark-fresh { margin-left: 0; }
 .ark-fresh.is-stale { color: #ff9ec7; }
+/* a stamp with a long note after it (soccer's leagues behind) wraps on the right rather than push the bar past the window */
+.soccerpl > .win__status > .cfb__asof.ark-fresh { white-space: normal; min-width: 0; text-align: right; }
+.soccerpl > .win__status > :not(.cfb__asof) { flex: none; }
 .ark-fresh__tag {
   font-weight: normal;
   padding: 0 4px;
