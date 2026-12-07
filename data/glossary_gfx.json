@@ -1079,15 +1079,15 @@
      "Nikola Jokić",
      "C",
      "DEN",
-     7.9,
-     "+7.0 to +8.8"
+     8.0,
+     "+7.1 to +8.9"
     ],
     [
      "Shai Gilgeous-Alexander",
      "PG",
      "OKC",
-     6.9,
-     "+6.0 to +7.8"
+     6.8,
+     "+5.9 to +7.6"
     ],
     [
      "Luka Dončić",
@@ -1129,14 +1129,14 @@
      "PG",
      "IND",
      4.4,
-     "+3.2 to +5.6"
+     "+3.1 to +5.6"
     ],
     [
      "Karl-Anthony Towns",
      "C",
      "NYK",
-     4.2,
-     "+3.3 to +5.2"
+     4.1,
+     "+3.2 to +5.0"
     ]
    ],
    "dec": 1,
@@ -1272,15 +1272,15 @@
      "Shai Gilgeous-Alexander",
      "PG",
      "OKC",
-     7.1,
-     "1Y +7.5"
+     6.9,
+     "1Y +7.3"
     ],
     [
      "Luka Dončić",
      "PG",
      "LAL",
      6.5,
-     "1Y +6.9"
+     "1Y +6.8"
     ],
     [
      "Giannis Antetokounmpo",
@@ -1288,6 +1288,13 @@
      "MIA",
      4.6,
      "1Y +5.2"
+    ],
+    [
+     "Alperen Şengün",
+     "C",
+     "HOU",
+     4.6,
+     "1Y +4.5"
     ],
     [
      "Cade Cunningham",
@@ -1302,13 +1309,6 @@
      "BOS",
      4.4,
      "1Y +4.6"
-    ],
-    [
-     "Alperen Şengün",
-     "C",
-     "HOU",
-     4.4,
-     "1Y +4.4"
     ],
     [
      "Anthony Edwards",
@@ -5131,6 +5131,12 @@
      35
     ],
     [
+     "Darryn Peterson",
+     "SG",
+     "UTA",
+     35
+    ],
+    [
      "Cason Wallace",
      "SG",
      "OKC",
@@ -5147,12 +5153,6 @@
      "PF",
      "TOR",
      28
-    ],
-    [
-     "Darryn Peterson",
-     "SG",
-     "UTA",
-     27
     ],
     [
      "Kevin Porter Jr.",
@@ -9602,7 +9602,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Dec 7 2026 22:01 UTC",
+   "t": "every feed at the last build · Dec 7 2026 22:02 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -9627,7 +9627,7 @@
    "bins": [
     [
      0,
-     81
+     88
     ],
     [
      6,
@@ -9635,15 +9635,15 @@
     ],
     [
      12,
-     10
+     5
     ],
     [
      18,
-     2
+     1
     ],
     [
      24,
-     1
+     0
     ],
     [
      30,
@@ -9725,20 +9725,6 @@
      "limit 216 h"
     ],
     [
-     "xpm",
-     "NBA",
-     "",
-     27,
-     "limit 48 h"
-    ],
-    [
-     "backups",
-     "NBA",
-     "",
-     22,
-     "limit 36 h"
-    ],
-    [
      "rule monitor",
      "predictions",
      "",
@@ -9746,17 +9732,31 @@
      "limit 36 h"
     ],
     [
-     "units",
-     "NBA",
-     "",
-     17,
-     "limit 36 h"
-    ],
-    [
      "props paper",
      "predictions",
      "",
      14,
+     "limit 36 h"
+    ],
+    [
+     "ratings",
+     "Counter-Strike",
+     "",
+     13,
+     "limit 36 h"
+    ],
+    [
+     "events",
+     "Counter-Strike",
+     "",
+     13,
+     "limit 36 h"
+    ],
+    [
+     "pick'em",
+     "Counter-Strike",
+     "",
+     13,
      "limit 36 h"
     ]
    ]
@@ -21654,7 +21654,7 @@
      "C",
      "DEN",
      11.6,
-     "P20 8.2 · P80 15.0",
+     "P20 8.2 · P80 15.1",
      "/img/nba/den.png"
     ],
     [
@@ -21669,16 +21669,16 @@
      "Shai Gilgeous-Alexander",
      "G",
      "OKC",
-     9.1,
-     "P20 6.2 · P80 11.7",
+     9.0,
+     "P20 6.1 · P80 11.5",
      "/img/nba/okc.png"
     ],
     [
      "Luka Dončić",
      "G",
      "LAL",
-     8.6,
-     "P20 6.0 · P80 11.1",
+     8.5,
+     "P20 6.0 · P80 11.0",
      "/img/nba/lal.png"
     ],
     [
@@ -21693,16 +21693,24 @@
      "Jamal Murray",
      "G",
      "DEN",
-     6.3,
-     "P20 4.2 · P80 8.5",
+     6.1,
+     "P20 4.0 · P80 8.3",
      "/img/nba/den.png"
+    ],
+    [
+     "Alperen Şengün",
+     "C",
+     "HOU",
+     5.8,
+     "P20 3.9 · P80 7.7",
+     "/img/nba/hou.png"
     ],
     [
      "Karl-Anthony Towns",
      "C",
      "NYK",
-     5.8,
-     "P20 4.0 · P80 7.9",
+     5.7,
+     "P20 3.9 · P80 7.7",
      "/img/nba/nyk.png"
     ],
     [
@@ -21712,14 +21720,6 @@
      5.6,
      "P20 3.8 · P80 7.4",
      "/img/nba/bos.png"
-    ],
-    [
-     "Alperen Şengün",
-     "C",
-     "HOU",
-     5.6,
-     "P20 3.8 · P80 7.5",
-     "/img/nba/hou.png"
     ],
     [
      "Kevin Durant",
@@ -22317,7 +22317,7 @@
      "Giannis Antetokounmpo",
      "F",
      "MIA",
-     47.9,
+     46.7,
      "34 min",
      "/img/nba/mia.png"
     ],
@@ -22338,12 +22338,12 @@
      "/img/nba/bos.png"
     ],
     [
-     "Bam Adebayo",
-     "C",
-     "MIA",
-     35.5,
-     "37 min",
-     "/img/nba/mia.png"
+     "Jalen Johnson",
+     "F",
+     "ATL",
+     35.4,
+     "36 min",
+     "/img/nba/atl.png"
     ],
     [
      "Scottie Barnes",
@@ -22354,12 +22354,12 @@
      "/img/nba/tor.png"
     ],
     [
-     "Jalen Johnson",
-     "F",
-     "ATL",
-     34.3,
-     "35 min",
-     "/img/nba/atl.png"
+     "Bam Adebayo",
+     "C",
+     "MIA",
+     34.7,
+     "36 min",
+     "/img/nba/mia.png"
     ],
     [
      "Julius Randle",
@@ -22386,12 +22386,12 @@
      "/img/nba/ind.png"
     ],
     [
-     "Yaxel Lendeborg",
+     "Zion Williamson",
      "F",
-     "GS",
-     31.8,
-     "33 min",
-     "/img/nba/gs.png"
+     "NO",
+     32.0,
+     "35 min",
+     "/img/nba/no.png"
     ]
    ],
    "dec": 1
@@ -22914,7 +22914,7 @@
      "SG · 24",
      "OKC",
      2.7,
-     "pXPM +1.2",
+     "pXPM +1.3",
      "/img/nba/okc.png"
     ],
     [
@@ -23068,9 +23068,17 @@
      "Collin Gillespie",
      "PG",
      "PHO",
-     1.36,
+     1.43,
      "over Dejounte Murray",
      "/img/nba/pho.png"
+    ],
+    [
+     "Bennett Stirtz",
+     "SG",
+     "OKC",
+     1.36,
+     "over Jared McCain",
+     "/img/nba/okc.png"
     ],
     [
      "Saddiq Bey",
@@ -23084,33 +23092,17 @@
      "Aaron Wiggins",
      "PG",
      "ATL",
-     1.06,
+     0.99,
      "over Kingston Flemings",
      "/img/nba/atl.png"
     ],
     [
-     "Alex Caruso",
+     "Bones Hyland",
      "SG",
-     "OKC",
-     0.99,
-     "over Bennett Stirtz",
-     "/img/nba/okc.png"
-    ],
-    [
-     "Payton Pritchard",
-     "SG",
-     "BOS",
-     0.91,
-     "over Hugo Gonzalez",
-     "/img/nba/bos.png"
-    ],
-    [
-     "Meleek Thomas",
-     "SF",
-     "CLE",
-     0.91,
-     "over Peyton Watson",
-     "/img/nba/cle.png"
+     "MIN",
+     0.84,
+     "over Ayo Dosunmu",
+     "/img/nba/min.png"
     ],
     [
      "Kel'el Ware",
@@ -23119,6 +23111,14 @@
      0.84,
      "over Myles Turner",
      "/img/nba/mil.png"
+    ],
+    [
+     "Meleek Thomas",
+     "SF",
+     "CLE",
+     0.84,
+     "over Peyton Watson",
+     "/img/nba/cle.png"
     ],
     [
      "Derik Queen",
@@ -24587,18 +24587,10 @@
      "/img/nba/okc.png"
     ],
     [
-     "Denver Nuggets",
-     "12-9",
-     "DEN",
-     4.1,
-     "rank 3-17",
-     "/img/nba/den.png"
-    ],
-    [
      "New York Knicks",
      "12-11",
      "NY",
-     4.0,
+     3.9,
      "rank 3-18",
      "/img/nba/ny.png"
     ],
@@ -24609,6 +24601,14 @@
      3.9,
      "rank 3-18",
      "/img/nba/por.png"
+    ],
+    [
+     "Denver Nuggets",
+     "12-9",
+     "DEN",
+     3.7,
+     "rank 3-18",
+     "/img/nba/den.png"
     ],
     [
      "Detroit Pistons",
@@ -27072,7 +27072,7 @@
      "San Antonio Spurs",
      "NBA",
      "SA",
-     38.9,
+     39.1,
      "xW 62.6",
      "/img/nba/sa.png"
     ],
@@ -27080,8 +27080,8 @@
      "Boston Celtics",
      "NBA",
      "BOS",
-     26.0,
-     "xW 57.9",
+     25.6,
+     "xW 57.8",
      "/img/nba/bos.png"
     ],
     [
@@ -27649,63 +27649,63 @@
    "pct": true,
    "xlo": 0,
    "ylo": 0,
-   "xhi": 0.389,
-   "yhi": 0.389,
+   "xhi": 0.391,
+   "yhi": 0.391,
    "series": [
     {
      "n": "teams",
      "pts": [
       [
-       0.2424,
-       0.389
+       0.2408,
+       0.391
       ],
       [
-       0.086,
-       0.26
+       0.0853,
+       0.256
       ],
       [
-       0.0676,
-       0.099
+       0.0671,
+       0.101
       ],
       [
-       0.0377,
-       0.056
+       0.0398,
+       0.059
       ],
       [
-       0.083,
-       0.025
+       0.0823,
+       0.023
       ],
       [
-       0.0201,
-       0.017
-      ],
-      [
-       0.0595,
+       0.0573,
        0.041
       ],
       [
-       0.03,
-       0.019
+       0.0298,
+       0.021
       ],
       [
-       0.0348,
+       0.02,
+       0.018
+      ],
+      [
+       0.0344,
        0.029
       ],
       [
-       0.101,
-       0.011
-      ],
-      [
-       0.0109,
+       0.1049,
        0.008
       ],
       [
-       0.022,
-       0.002
+       0.0108,
+       0.009
       ],
       [
-       0.0797,
-       0.009
+       0.0218,
+       0.001
+      ],
+      [
+       0.082,
+       0.008
       ],
       [
        0.0057,
@@ -27713,18 +27713,18 @@
       ],
       [
        0.0049,
-       0.002
+       0.003
       ],
       [
-       0.0152,
-       0.005
+       0.0151,
+       0.004
       ],
       [
-       0.0401,
-       0.016
+       0.0395,
+       0.018
       ],
       [
-       0.0142,
+       0.0141,
        0.001
       ],
       [
@@ -27736,7 +27736,7 @@
        0.001
       ],
       [
-       0.0158,
+       0.0153,
        0.0
       ],
       [
@@ -27760,11 +27760,11 @@
        0.0
       ],
       [
-       0.0025,
+       0.0022,
        0.0
       ],
       [
-       0.0022,
+       0.0025,
        0.0
       ],
       [
@@ -27910,32 +27910,32 @@
      "San Antonio Spurs",
      "NBA",
      "SA",
-     38.9,
-     "market 24.2%",
+     39.1,
+     "market 24.1%",
      "/img/nba/sa.png"
     ],
     [
      "Boston Celtics",
      "NBA",
      "BOS",
-     26.0,
-     "market 8.6%",
+     25.6,
+     "market 8.5%",
      "/img/nba/bos.png"
     ],
     [
      "Houston Rockets",
      "NBA",
      "HOU",
-     9.9,
-     "market 6.8%",
+     10.1,
+     "market 6.7%",
      "/img/nba/hou.png"
     ],
     [
      "Los Angeles Lakers",
      "NBA",
      "LAL",
-     5.6,
-     "market 3.8%",
+     5.9,
+     "market 4.0%",
      "/img/nba/lal.png"
     ],
     [
@@ -27943,7 +27943,7 @@
      "NBA",
      "NY",
      4.1,
-     "market 5.9%",
+     "market 5.7%",
      "/img/nba/ny.png"
     ],
     [
@@ -31631,55 +31631,55 @@
     ],
     [
      -35,
-     4
+     5
     ],
     [
      -30,
-     11
-    ],
-    [
-     -25,
-     20
-    ],
-    [
-     -20,
-     29
-    ],
-    [
-     -15,
-     31
-    ],
-    [
-     -10,
-     61
-    ],
-    [
-     -5,
-     92
-    ],
-    [
-     0,
-     75
-    ],
-    [
-     5,
-     39
-    ],
-    [
-     10,
-     26
-    ],
-    [
-     15,
-     18
-    ],
-    [
-     20,
      9
     ],
     [
+     -25,
+     22
+    ],
+    [
+     -20,
+     28
+    ],
+    [
+     -15,
+     32
+    ],
+    [
+     -10,
+     58
+    ],
+    [
+     -5,
+     93
+    ],
+    [
+     0,
+     74
+    ],
+    [
+     5,
+     41
+    ],
+    [
+     10,
+     28
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     20,
+     7
+    ],
+    [
      25,
-     10
+     11
     ],
     [
      30,
@@ -31699,11 +31699,11 @@
     ],
     [
      50,
-     2
+     1
     ],
     [
      55,
-     6
+     7
     ]
    ],
    "mark": 0,
@@ -31721,76 +31721,76 @@
      "Victor Wembanyama",
      "C",
      "SAS",
-     597.9,
+     592.1,
      "6 seasons"
     ],
     [
      "Shai Gilgeous-Alexander",
      "PG",
      "OKC",
-     277.1,
+     269.2,
      "5 seasons"
     ],
     [
      "Amen Thompson",
      "SF",
      "HOU",
-     191.7,
+     190.2,
      "6 seasons"
     ],
     [
      "Cooper Flagg",
      "SF",
      "DAL",
-     191.5,
+     189.3,
      "3 seasons"
     ],
     [
      "Ausar Thompson",
      "SF",
      "DET",
-     177.9,
+     184.6,
      "6 seasons"
     ],
     [
      "Alperen Şengün",
      "C",
      "HOU",
-     164.0,
+     172.5,
      "4 seasons"
     ],
     [
      "Scottie Barnes",
      "PF",
      "TOR",
-     156.7,
+     154.1,
      "4 seasons"
     ],
     [
      "Dyson Daniels",
      "SF",
      "ATL",
-     152.4,
+     150.9,
      "4 seasons"
     ],
     [
      "Luka Dončić",
      "PG",
      "LAL",
-     141.1,
+     140.0,
      "3 seasons"
     ],
     [
      "Deni Avdija",
      "SF",
      "POR",
-     124.6,
+     123.4,
      "2 seasons"
     ]
    ],
    "dec": 1
   },
-  "foot": "$10.13M a win · minimum $2.45M · the price rises 7% a year (an assumption)",
+  "foot": "$10.05M a win · minimum $2.45M · the price rises 7% a year (an assumption)",
   "x": 1
  },
  "xTerm": {
@@ -32759,7 +32759,7 @@
   },
   "viz": {
    "kind": "bars",
-   "t": "verdicts now · NBA, NFL, NHL · 2026-12-06",
+   "t": "verdicts now · NBA, NFL, NHL · 2026-12-07",
    "unit": "",
    "rows": [
     [
