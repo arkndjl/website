@@ -22,3 +22,13 @@ Forward, fit on the 2009-16 boards, graded on the 2017-20 boards (11,434 returne
 Fails the gate on the top 50 and the 23+ residual. The term sharpens P(NBA) and lowers the top, as bpm3_age did on Oct 24.
 Older returners with a big pXPM realize about .8 FV over their grade, well under a grade step.
 Only 311 of 23,106 training rows are 24 or older. Retest `cbb_pxpm_age`.
+
+## Cross-sport (Dec 7)
+
+- CFB (scripts/cfb_fv_refit.mjs --wide --stage=cand --gates, 10 classes 2014-23, age = 17.9 + years on campus): production z x
+  years under 21 (`zXage`) t .15, 2/10 classes; production z x years past the third (`zOld`) t -.28, 2/10. Both fail.
+  young1 reruns at t 1.92 (6/10), as on Oct 24, so the rebuilt harness matches. Retest `cfb_prod_age`.
+- Hockey prospects: NHLe x age (`nhleAge`, data/hockey_fv_drivers.json) failed Oct 24, t -.01. Not rerun.
+- Soccer prospects: minutes share x years under 21 (`young_share`, data/soccer_fv_drivers.json) passed CV Oct 24 (t 3.44,
+  7/8) and failed on the top 50 and forward, the same way pxpm_age failed here. Not rerun.
+- NBA: OVR already carries age x rate (`ageP`, shipped Nov 28).
