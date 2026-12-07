@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-07T12:19Z",
+ "asof": "2026-12-07T12:24Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -5316,15 +5316,15 @@
     },
     "static/data/lines/nhl.json": {
      "flags": 0,
-     "rows": 0
+     "rows": 32
     },
     "static/data/nhl-war/2027.json": {
      "flags": 2,
-     "rows": 886
+     "rows": 887
     },
     "static/data/pctl-nhl.json": {
-     "flags": 4,
-     "rows": 878
+     "flags": 2,
+     "rows": 887
     },
     "static/data/xaav-nhl.json": {
      "flags": 16,
@@ -5649,42 +5649,6 @@
      "site": "FA"
     },
     {
-     "d": "2026-12-05",
-     "field": "tm",
-     "file": "static/data/pctl-nhl.json",
-     "flag": "moved",
-     "head": "Can't play Saturday",
-     "kind": null,
-     "move": {
-      "d": "2026-12-04",
-      "head": "Flipped to Nashville",
-      "kind": "move"
-     },
-     "pid": "3510",
-     "player": "Nino Niederreiter",
-     "pos": "R",
-     "rotowire": "NSH",
-     "site": "WPG"
-    },
-    {
-     "d": "2026-12-05",
-     "field": "tm",
-     "file": "static/data/pctl-nhl.json",
-     "flag": "moved",
-     "head": "Waived Saturday",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-05",
-      "head": "Waived Saturday",
-      "kind": "waived"
-     },
-     "pid": "5839",
-     "player": "Ilya Lyubushkin",
-     "pos": "D",
-     "rotowire": "WPG",
-     "site": "NSH"
-    },
-    {
      "d": "2026-11-07",
      "field": "tm",
      "file": "static/data/pctl-nhl.json",
@@ -5723,7 +5687,7 @@
    ],
    "joined": 0,
    "players": 1469,
-   "rows": 3254
+   "rows": 3296
   }
  }
 }
