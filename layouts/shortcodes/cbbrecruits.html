@@ -149,14 +149,15 @@
   {{- $CS := (transform.Unmarshal (os.ReadFile "static/data/classes/cbb.json")).y }}
   {{- $by := .teamsBy | default (dict (string (index .classes 0).year) .teams) }}{{ $n := 0 }}
   {{- range $c := .classes }}{{ $any := 0 }}{{ range index $by (string $c.year) }}{{ $any = add $any .n }}{{ end }}{{ range $r := index $by (string $c.year) }}{{ $n = add $n 1 }}
-  <tr data-yr="{{ $c.year }}" data-cr="{{ dict "s" .ets "n" .n "a6" (.a6 | default 0) "ah" (.ah | default 0) "am" (.am | default 0) "al" (.al | default 0) "avg" .avgFv "te" .topRk "dp" .depthRk "top" (.top3 | default .top) | jsonify }}">
+  {{- $sg := 0 }}{{ with index $CS (string $c.year) }}{{ with index .t $r.team }}{{ $sg = len (where .r "sg" 1) }}{{ end }}{{ end }}
+  <tr data-yr="{{ $c.year }}" data-cr="{{ dict "sg" $sg "s" .ets "n" .n "a6" (.a6 | default 0) "ah" (.ah | default 0) "am" (.am | default 0) "al" (.al | default 0) "avg" .avgFv "te" .topRk "dp" .depthRk "top" (.top3 | default .top) | jsonify }}">
     {{- /* a class with no commits at all ranks no one (–); a school with none in a ranked class shares the last rank */}}
     <td class="cfb__rk"{{ if not $any }} data-rk="none"{{ else if not .n }} data-rk="last"{{ end }}>{{ if $any }}{{ .rk }}{{ else }}–{{ end }}</td>
     <td data-v="{{ .team }}"><span class="cfb__team">{{ with .logo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ .team }}</span></span></td>
     <td>{{ .conf }}</td>
     <td class="cfb__num cfb__g" data-v="{{ .ets }}">{{ partial "num.html" (slice "%.1f" .ets) }}</td>
     <td class="cfb__num">{{ .n }}</td>
-    {{ $sg := 0 }}{{ with index $CS (string $c.year) }}{{ with index .t $r.team }}{{ $sg = len (where .r "sg" 1) }}{{ end }}{{ end }}<td class="cfb__num" data-v="{{ $sg }}">{{ if $sg }}{{ $sg }}<span class="rcst rcst--sg" data-st="sg" aria-hidden="true"></span>{{ else }}<span class="cfb__dim">0</span>{{ end }}</td>
+    <td class="cfb__num" data-v="{{ $sg }}">{{ if $sg }}{{ $sg }}<span class="rcst rcst--sg" data-st="sg" aria-hidden="true"></span>{{ else }}<span class="cfb__dim">0</span>{{ end }}</td>
     <td class="cfb__num">{{ .a6 | default 0 }}</td><td class="cfb__num">{{ .ah | default 0 }}</td><td class="cfb__num">{{ .am | default 0 }}</td><td class="cfb__num">{{ .al | default 0 }}</td>
     <td class="cfb__num" data-v="{{ .avgFv }}">{{ with .avgFv }}{{ partial "num.html" (slice "%.1f" .) }}{{ end }}</td>
     <td class="cfb__num" data-v="{{ with .topRk }}{{ sub 0 . }}{{ end }}">{{ with .topRk }}#{{ . }}{{ end }}</td><td class="cfb__num" data-v="{{ with .depthRk }}{{ sub 0 . }}{{ end }}">{{ with .depthRk }}#{{ . }}{{ end }}</td>

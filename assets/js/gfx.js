@@ -2750,15 +2750,16 @@
     var clsT = win.querySelector('table[data-cls-src]'), avgH = clsT && /cbb/.test(clsT.getAttribute('data-cls-src')) ? 'AVG FV' : 'AVG xFV', scH = (txt(win.querySelector('thead th:nth-child(4)')) || 'CLASS').toUpperCase();   // CBB recruits are graded on FV, CFB on xFV
     // columns right to left: [header, width, value, colour, star header]
     var cols = [
-      [scH, 200, function (d) { return d.s.toFixed(1); }, C.teal, 0, 1],
-      ['DEPTH', 140, function (d) { return d.dp ? '#' + d.dp : '–'; }, C.white],
-      ['TOP END', 160, function (d) { return d.te ? '#' + d.te : '–'; }, C.white],
-      [avgH, 160, function (d) { return d.avg != null ? d.avg.toFixed(1) : '–'; }, C.white],
-      ['0-2.5', 135, function (d) { return String(d.al || 0); }, C.white, 1],
-      ['3-4', 110, function (d) { return String(d.am || 0); }, C.white, 1],
-      ['4.5-5', 130, function (d) { return String(d.ah || 0); }, C.white, 1],
-      ['5', 105, function (d) { return String(d.a6); }, PT[1], 2],
-      ['COMMITS', 165, function (d) { return String(d.n); }, C.white]
+      [scH, 185, function (d) { return d.s.toFixed(1); }, C.teal, 0, 1],
+      ['DEPTH', 130, function (d) { return d.dp ? '#' + d.dp : '–'; }, C.white],
+      ['TOP END', 145, function (d) { return d.te ? '#' + d.te : '–'; }, C.white],
+      [avgH, 145, function (d) { return d.avg != null ? d.avg.toFixed(1) : '–'; }, C.white],
+      ['0-2.5', 120, function (d) { return String(d.al || 0); }, C.white, 1],
+      ['3-4', 100, function (d) { return String(d.am || 0); }, C.white, 1],
+      ['4.5-5', 115, function (d) { return String(d.ah || 0); }, C.white, 1],
+      ['5', 100, function (d) { return String(d.a6); }, PT[1], 2],
+      ['SIGNED', 140, function (d) { return String(d.sg || 0); }, C.white, 0, 0, 1],   // commits who have signed, with the board's filled box
+      ['COMMITS', 150, function (d) { return String(d.n); }, C.white]
     ];
     var hh = 60, gap = 10, n = rows.length, rh = Math.min(190, Math.floor((F.h - hh - (n - 1) * gap) / n)), pad = 14;
     var right = F.x + F.w - pad - 6;
@@ -2793,8 +2794,11 @@
         g.fillStyle = c[5] ? C.dark : c[4] ? 'rgba(36,26,58,0.75)' : 'rgba(200,199,255,0.10)'; g.fillRect(cx0, ct, cw0, ch);
         if (c[5]) { g.fillStyle = C.teal; g.fillRect(cx0, ct + ch - 4, cw0, 4); }
         g.font = Math.round(sz * (c[5] ? 1.05 : 0.9)) + 'px ' + FONT;
-        g.fillStyle = (c[4] && t === '0') ? 'rgba(200,199,255,0.4)' : c[3];
-        g.fillText(t, Math.round(nx - c[1] / 2 - g.measureText(t).width / 2), ct + ch / 2 + 2); nx -= c[1];
+        g.fillStyle = ((c[4] || c[6]) && t === '0') ? 'rgba(200,199,255,0.4)' : c[3];
+        var mk = c[6] && t !== '0' ? 9 * Math.max(2, Math.round(sz * 0.5 / 9)) : 0, mg = mk ? Math.round(mk * 0.35) : 0, tx0 = Math.round(nx - c[1] / 2 - (g.measureText(t).width + mg + mk) / 2);
+        g.fillText(t, tx0, ct + ch / 2 + 2);
+        if (mk) stMark(g, 'sg', tx0 + g.measureText(t).width + mg, ct + ch / 2, mk);
+        nx -= c[1];
       });
       g.font = sz + 'px ' + FONT; g.fillStyle = C.white;
       g.fillText(fit(g, txt(r.querySelector('.cfb__team')) || txt(r.cells[1]), numsLeft - 24 - x), x, l1);
