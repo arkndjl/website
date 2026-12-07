@@ -444,6 +444,21 @@
   its size unfound (retests `cbb_map_weight_by_date`, `cbb_june_rank_inputs`, `cbb_odds_age_class`, `cbb_recruit_top5_gap`,
   `cbb_odds_minutes_spread`, `cbb_pre_map_real_boards`, `live_cal_cross_sport`).
 
+## CFB draft declarations and returns (CFB > draft board Status, mock; Noah, Dec 7)
+
+- `scripts/cfb_declare_track.py` -> `data/cfb_declare_track.json` (ticker, mock, score) and `static/data/cfb-declare.json` (`by`: "name|school" -> D / R; the
+  draft board joins it in the browser, `dst` in cfb.js): cfb-board.yml and recruit-news.yml (every 3 hours), `--test` in the build gate. The pool is the draft-eligible rows of
+  cfb-all.json (`draft27`). Declared = a headline clause that names him with "declares for the NFL draft" / "will enter the draft" (Google News, two searches a run, and
+  RotoWire), returning = "forgoes the draft" / "returning to school" headlines and the re-sign locks of college_returns.py, all dated from Nov 20 (a year other than
+  the draft's rules a headline out). Noah's own word (an X post the pipeline cannot read) goes in `data/cfb_declare_manual.json` `entries`
+  ({name, team, st: "declared" | "returning", d, url}). The ledger (`scripts/data/cfb_declare_ledger.json`) is added to, never rebuilt: the newest report sets his
+  status, every report stays, and the FV, Ret% and DECT verdict at the first report are kept (point in time). A false headline gets a case in `_test()`.
+- Status column (draft board, after DECT): Declared, Returning, Undecided (a draft-eligible FV 40+ player with a choice and no report); the mock has Declared / Returning.
+  Ticker items (`declarations()` in news.py, category move): FV 45+ 78, FV 40+ 62, else 42, a return 6 lower.
+- Score (`score` in the data file): DECT verdicts (Declare / College / Transfer; Even counted apart) against his reported choice, and Ret% log loss against the flat
+  rate. Descriptive until the NFL's Jan 15 deadline (early reports are mostly players leaving); retest `dect_actual_choices` (due Jan 20 2027) reads the whole class
+  and the early entry list, and feeds the selection check in scripts/dect.py. CBB (declares, withdraws by the NCAA date, Mar 15 to May 28) is retest `cbb_declare_tracker`.
+
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
 
 - A failed or deferred test with a later retest goes into `data/retests.json` in the same PR (trigger, gate, `after` =
