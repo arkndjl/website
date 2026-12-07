@@ -4,7 +4,8 @@ score in the big five leagues, their second tiers, the other UEFA leagues that f
 themselves and the domestic cups, one calendar year a request; today's lines from DraftKings; rosters and
 injuries), football-data.co.uk (results, shots and the closing 1X2 and over/under prices, for the backtest), and
 Understat (expected goals for every big-five match since 2014-15, and each match's rosters and shots for player
-values), FotMob (team expected goals in twelve other leagues since 2020-21). Trimmed copies go to scripts/.cache/soccer/ so a finished year is fetched once. Stdlib only.
+values), FotMob (team expected goals in twelve other leagues since 2020-21; read from its public pages since its API
+went 401 on Dec 1 2026, fm_page). Trimmed copies go to scripts/.cache/soccer/ so a finished year is fetched once. Stdlib only.
 
     python3 scripts/soccer_data.py espn 2010 2027      # calendar years, every league in LEAGUES
     python3 scripts/soccer_data.py fd 2010 2027        # football-data seasons (end years)
@@ -12,10 +13,11 @@ values), FotMob (team expected goals in twelve other leagues since 2020-21). Tri
     python3 scripts/soccer_data.py fmx 2021 2027       # FotMob team xG, FMX_LG leagues (~3,000 match pages a season)
     python3 scripts/soccer_data.py us 2015 2027        # Understat league seasons (end years)
     python3 scripts/soccer_data.py usm 2015 2027       # Understat match rosters and shots (slow: ~1,800 a season)
+    python3 scripts/soccer_data.py --check             # soccer.yml's last step: red when a FotMob-fed output stopped moving
 
 Seasons are named by the year they end in (2027 = 2026-27). Teams are ESPN ids, which hold across competitions.
 """
-import csv, datetime as dt, gzip, html, io, json, os, sys, threading, time, urllib.request
+import csv, datetime as dt, gzip, html, io, json, os, re, sys, threading, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -60,13 +62,18 @@ FD_DIV = {'eng.1': 'E0', 'eng.2': 'E1', 'esp.1': 'SP1', 'esp.2': 'SP2', 'ger.1':
           'gre.1': 'G1', 'sco.1': 'SC0'}
 # football-data.co.uk's "new" files (one CSV a country, every season; result and the closing 1X2 only)
 FD_NEW = {'den.1': 'DNK', 'aut.1': 'AUT', 'sui.1': 'SWZ', 'pol.1': 'POL', 'nor.1': 'NOR', 'swe.1': 'SWE', 'usa.1': 'USA'}
-# FotMob (www.fotmob.com/api/data/leagues): the leagues ESPN doesn't carry (Switzerland after Sep 2025, Poland and
+# FotMob (league pages, fm_league): the leagues ESPN doesn't carry (Switzerland after Sep 2025, Poland and
 # Czechia), from season FM_FROM on, and the UEFA cups (only to tie FotMob's club ids to ESPN's)
 FM_LG = {'sui.1': 69, 'pol.1': 196, 'cze.1': 122}
 FM_FROM = {'sui.1': 2026, 'pol.1': 2011, 'cze.1': 2011}
 FM_EURO = {'uefa.champions': 42, 'uefa.europa': 73, 'uefa.europa.conf': 10216, 'uefa.champions_qual': 10611,
            'uefa.europa_qual': 10613, 'uefa.europa.conf_qual': 10615}
-FM = 'https://www.fotmob.com/api/data/leagues'
+# FotMob's JSON API (/api/*) answers 401 from Dec 1 2026 and its robots.txt bars /api/* to every general agent, so
+# everything is read from the public pages, whose embedded page data (__NEXT_DATA__ pageProps) is the same object
+# the API sent: fm_league() for /api/data/leagues, fm_match() for /api/data/matchDetails. data.fotmob.com (the stat
+# lists) is unchanged.
+FMW = 'https://www.fotmob.com'
+FM = FMW + '/api/data/leagues'
 NO_ESPN = {'pol.1', 'cze.1'}
 # FotMob team xG (matchDetails) outside the big five: these leagues from FMX_FROM (season end year; calendar leagues
 # the year). The other second tiers, Greece, Poland and Czechia have it only from 2026-27. MLS (id 130) from 2020
@@ -109,6 +116,34 @@ def get(url, tries=4, raw=False, headers=None, limit=600):
         except Exception:
             time.sleep(2 * (i + 1))
     return None
+
+
+_FM_NEXT = re.compile(rb'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
+
+
+def fm_page(path, tries=3):
+    """the page data (pageProps) FotMob embeds in its public page at path, or None"""
+    b = get(FMW + path, tries=tries, raw=True, headers={'Accept': 'text/html'})
+    m = _FM_NEXT.search(b or b'')
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(1))['props']['pageProps'] or None
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
+def fm_league(fid, season=None, tries=3):
+    """FotMob league fid (season '2025%2F2026' or '2026'; None = the current one): what /api/data/leagues sent
+    (details, fixtures, table, stats with seasonStatLinks)"""
+    d = fm_page(f'/leagues/{fid}/overview/x' + (f'?season={season}' if season else ''), tries=tries)
+    return d if d and d.get('details') else None
+
+
+def fm_match(mid, tries=2):
+    """FotMob match mid: what /api/data/matchDetails sent (general, header, content with stats)"""
+    d = fm_page(f'/match/{mid}', tries=tries)
+    return d if d and d.get('content') else None
 
 
 def save(path, obj):
@@ -374,7 +409,7 @@ def fm_season(lg, S, fresh=False):
     p = os.path.join(CACHE, 'fm', f'{fid}_{S}.json.gz')
     if os.path.exists(p) and not fresh and (S < current_season() or time.time() - os.path.getmtime(p) < 3 * 3600):
         return load(p)
-    d = get(f'{FM}?id={fid}&season={S - 1}%2F{S}')
+    d = fm_league(fid, f'{S - 1}%2F{S}', tries=4)
     if not d or (d.get('details') or {}).get('selectedSeason') != f'{S - 1}/{S}':
         return load(p) if os.path.exists(p) else []
     rows = []
@@ -414,7 +449,7 @@ def fm_match_stats(lg, S, m):
         # a page saved before FotMob posted the match's xG is asked again for three days
         if o['st'].get('expected_goals') or (o.get('t') or '9')[:10] < (dt.date.today() - dt.timedelta(days=3)).isoformat():
             return o
-    d = get(f'https://www.fotmob.com/api/data/matchDetails?matchId={m["id"]}', tries=2)
+    d = fm_match(m['id'])
     if d is None:
         return None
     o = {'id': m['id'], 'lg': lg, 'S': S, 't': m['status'].get('utcTime'), 'h': m['home']['id'], 'a': m['away']['id'],
@@ -442,7 +477,7 @@ def fm_xg(lg, S, fresh=False, budget=None):
         ms = load(p)
     else:
         sea = str(S) if lg in CAL else f'{S - 1}%2F{S}'
-        d = get(f'{FM}?id={fid}&season={sea}', tries=2)
+        d = fm_league(fid, sea)
         if not d:
             ms = load(p) if os.path.exists(p) else []
         else:
@@ -569,7 +604,40 @@ def us_matches(S0, S1):
         list(ex.map(one, todo))
 
 
+def check(max_h=30):
+    """soccer.yml's last step: the run ends red when a FotMob-fed output did not move (FotMob's API went 401 on Dec 1
+    2026 and every step stayed green for a week while writing nothing). Problems listed, exit 1 if any."""
+    now, bad = dt.datetime.now(dt.timezone.utc), []
+
+    def age(path):
+        try:
+            d = load(os.path.join(ROOT, path))
+            a = dt.datetime.fromisoformat(d['asof'].replace('Z', '+00:00'))
+            return d, (now - a).total_seconds() / 3600
+        except (OSError, ValueError, KeyError, TypeError):
+            return None, None
+    u, h = age('data/units_soccer.json')
+    if h is None or h > max_h:
+        bad.append(f'team units (FotMob match xG): asof {h and round(h)} h ago')
+    elif len(u.get('leagues') or []) < (len(FMX_LG) + len(BIG5)) * 0.8:
+        bad.append(f'team units: {len(u.get("leagues") or [])} leagues with xG')
+    m, h = age('data/soccer_more.json')
+    if h is None or h > max_h:
+        bad.append(f'other leagues\' player stats (FotMob): asof {h and round(h)} h ago')
+    S = current_season()
+    w, _ = age(f'static/data/soccer-war/{S}.json')
+    if w and w.get('stale') and not w.get('fmg'):
+        bad.append('soccer GAR: Understat behind in ' + ', '.join(x['lg'] for x in w['stale'])
+                   + ' and the FotMob stand-in is off')
+    for b in bad:
+        print('::error::' + b)
+    print('soccer sources:', 'ok' if not bad else f'{len(bad)} problem(s)')
+    return not bad
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--check']:
+        sys.exit(0 if check() else 1)
     what, a, b = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
     if what == 'espn':
         espn_all(a, b)

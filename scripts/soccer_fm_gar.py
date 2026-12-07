@@ -75,7 +75,7 @@ def pos_of(code):
 
 
 def season_bases(lg):
-    d = D.get(f'https://www.fotmob.com/api/data/leagues?id={FMB5[lg]}') or {}
+    d = D.fm_league(FMB5[lg]) or {}
     out = {}
     for L in (d.get('stats') or {}).get('seasonStatLinks') or []:
         out.setdefault(int(L['Name'][-4:]), 'https://data.fotmob.com/' + L['RelativePath'].rsplit('/', 1)[0] + '/')

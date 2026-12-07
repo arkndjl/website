@@ -54,7 +54,7 @@ def pos_of(code):
 
 
 def season_files(lg):
-    d = D.get(f'https://www.fotmob.com/api/data/leagues?id={FMLG.get(lg) or FMB5[lg]}')
+    d = D.fm_league(FMLG.get(lg) or FMB5[lg])
     out = {}
     for L in ((d or {}).get('stats') or {}).get('seasonStatLinks') or []:
         n = L['Name']
@@ -142,6 +142,7 @@ def build(seasons=None, big5=False):
                             break
                 by.setdefault(S, []).append(o)
     os.makedirs(OUT, exist_ok=True)
+    stamp = {}
     for S, ps in by.items():
         ps.sort(key=lambda o: -o['min'])
         games = {}
@@ -150,12 +151,31 @@ def build(seasons=None, big5=False):
         J = {'asof': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'season': S, 'games': games, 'players': ps}
         open(os.path.join(OUT, f'{"b" if big5 else ""}{S}.json'), 'w').write(json.dumps(J, separators=(',', ':'), allow_nan=False))
         print('wrote', S, len(ps), flush=True)
+        stamp[S] = {'players': len(ps), 'games': games}
     SF.fetch_flags({o.get('nat') for ps in by.values() for o in ps} - {None})
+    return stamp
+
+
+def write_stamp(other, big5):
+    """data/soccer_more.json: when the FotMob player lists last came back and what they held (the freshness feed
+    "other leagues" in data/freshness.json; the player files themselves live in static/)"""
+    S = D.current_season()
+    J = {'asof': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'season': S,
+         'other': (other or {}).get(S) or {}, 'big5': (big5 or {}).get(S) or {}}
+    open(os.path.join(ROOT, 'data', 'soccer_more.json'), 'w').write(json.dumps(J, separators=(',', ':'), allow_nan=False))
 
 
 if __name__ == '__main__':
-    build(None if '--all' in sys.argv else {D.current_season()})
+    other = build(None if '--all' in sys.argv else {D.current_season()})
+    big5 = {}
     try:                                                 # the big five's backup never stops the run
-        build({D.current_season()}, big5=True)
+        big5 = build({D.current_season()}, big5=True)
     except Exception as e:
         print(f'big five (FotMob backup) skipped: {e!r}', file=sys.stderr)
+    got = len(((other or {}).get(D.current_season()) or {}).get('games') or {})
+    if got:
+        write_stamp(other, big5)
+    # a run that reads under half of the leagues ends red (FotMob's league API went 401 on Dec 1 2026 and this step
+    # stayed green for a week while writing nothing); the files already written stay
+    if got < len(FMLG) / 2:
+        sys.exit(f'soccer_more: FotMob player lists for {got} of {len(FMLG)} leagues this season')
