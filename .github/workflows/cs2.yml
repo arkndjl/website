@@ -12,6 +12,11 @@ on:
   schedule:
     - cron: "25 */4 * * *"
   workflow_dispatch:
+    inputs:
+      fit:
+        description: "refit the player lines now (after a change to the rating's settings; about 40 minutes)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,7 +29,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 150   # the monthly refit runs the rating at 32 opponent passes over its whole grid (over 40 minutes); every other run is a few minutes
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -64,7 +69,7 @@ jobs:
       # player ratings, prospects, transfer values; the backtests refit on the 1st of each month
       - name: Players, prospects, transfer values
         run: |
-          if [ "$(date -u +%d%H)" = "0100" ] || [ ! -e data/cs2_players_fit.json ]; then python3 scripts/cs2_players.py --fit; python3 scripts/cs2_proj_research.py || echo "6-month projection refit failed; keeping the committed fit"; fi
+          if [ "$(date -u +%d%H)" = "0100" ] || [ "${{ inputs.fit }}" = "true" ] || [ ! -e data/cs2_players_fit.json ]; then python3 scripts/cs2_players.py --fit; python3 scripts/cs2_proj_research.py || echo "6-month projection refit failed; keeping the committed fit"; fi
           python3 scripts/cs2_players.py
       # team values, signings, one transfer value for every player (prize ledger from the VRS clone); refit on the 1st
       - name: Team values (prize money + reported fees)
