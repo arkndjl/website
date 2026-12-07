@@ -2695,9 +2695,18 @@ const carriedRows = now => {
   const roster = t => [...now.filter(x => x.team === t).map(x => x.name),
     ...(espn?.rosters?.[tix.resolve(t)] || espnFcs?.rosters?.[tix.resolve(t)] || []).map(a => a.name)];
   const fixName = r => /�/.test(r.name || '') ? { ...r, name: repairName(r.name, roster(r.team)) } : r;
+  // a row kept from before its school had a logo takes the school's (the ESPN backups find board players by the logo's
+  // team id, so without it UTRGV's carried rows came back a second time as backups)
+  const logoOf = {}; for (const x of now) if (x.team && x.logo) logoOf[x.team] ??= x.logo;
+  // one carried row a player: two kept under the old and new school name (Sam Houston State / Sam Houston) both
+  // survive the alias, so the latest listing stays (a specialist's K and P rows are two rows on purpose)
+  const once = new Set(), onceKey = r => `${norm(r.name || '')}|${r.team}|${r.pos === 'K' || r.pos === 'P' ? r.pos : ''}`;
   return PREV_ALL.rows.map(a => fixName(aliasTeam(Object.fromEntries(PREV_ALL.cols.map((c, j) => [c, a[j]])))))
     .filter(r => r.src !== 'espn' && !(espnId(r) && ids.has(espnId(r))) && !m.find(r.name, { team: r.team, pos: r.pos, id: espnId(r), crossTeam: 'none' })[0])
+    .sort((a, b) => String(b.carried || PREV_ALL.asof).localeCompare(String(a.carried || PREV_ALL.asof)))
+    .filter(r => !once.has(onceKey(r)) && once.add(onceKey(r)))
     .map(r => ({ ...r, ...(r.age > 35 ? { age: null, ageEst: r.elig ? r1(18.4 + r.elig) : null } : {}),   // an impossible age kept from an older build
+      logo: r.logo || logoOf[r.team] || null,
       carried: r.carried || PREV_ALL.asof, delta: null, ovr: null, star: ark.has(r.name) || ark.has(`${r.name}|${r.team}`) || null }));
 };
 // yNIL for the players the pay split doesn't list, from the same budget as the listed ones (NIL_BENCH). A carried row
