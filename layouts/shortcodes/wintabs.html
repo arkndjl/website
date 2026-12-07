@@ -23,7 +23,7 @@
 {{- $tabs := split (.Get "tabs") "," -}}
 {{- if $groups }}{{ $tabs = slice }}{{ range $groups }}{{ range .tabs }}{{ $tabs = $tabs | append . }}{{ end }}{{ end }}{{ end -}}
 {{- /* season="cfb": the strip follows the sport's season state (tabseason.html, data/tab_seasons.json); a subtab group
-       takes its page's sport. season="hub" (Standings, ARKRANKING): sports in season lead, by phase. */ -}}
+       takes its page's sport. season="hub" (Rank / Standings): sports in season lead, by phase. */ -}}
 {{- $season := .Get "season" | default "" -}}{{- $open := "" -}}
 {{- if and (not $season) .Parent }}{{ if eq .Parent.Name "wintabs" }}{{ $season = .Parent.Get "season" | default "" }}{{ if eq $season "hub" }}{{ $season = "" }}{{ end }}{{ end }}{{ end -}}
 {{- if eq $season "hub" -}}
