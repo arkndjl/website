@@ -1,9 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-08T19:58:54Z",
+ "asof": "2026-12-08T20:19:33Z",
  "recenter": {
-  "2026-12-08": 0.8
+  "2026-12-08": 0.78,
+  "2026-12-09": 0.85
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-08T19:50:40Z",
-  "ageH": 0.1,
+  "ageH": 0.5,
   "stale": false
  },
  "picks": [
@@ -1958,15 +1959,15 @@
    "tm": 140.4,
    "tmRaw": 141.3,
    "flagged": "2026-12-08T18:18:08Z",
-   "betTo": 137.0,
-   "close": 134.5,
+   "betTo": 137.5,
+   "close": 135.5,
    "now": {
     "mk": "total",
     "side": "over",
-    "line": 134.5,
-    "price": -116.0,
-    "ev": 0.091,
-    "units": 0.5
+    "line": 135.5,
+    "price": -112.0,
+    "ev": 0.072,
+    "units": 0.25
    }
   }
  ],
@@ -1980,10 +1981,10 @@
    "home": "Saint Mary's",
    "away": "New Mexico State",
    "mk": "spread",
-   "side": "home",
-   "line": -2.5,
-   "price": -9900.0,
-   "edge": 25.4,
+   "side": "away",
+   "line": 38.5,
+   "price": -5504.0,
+   "edge": 15.6,
    "x": 5.0,
    "why": "gap too big: a bad line",
    "m": 22.9,
@@ -2036,6 +2037,22 @@
    "why": "no edge at -107",
    "m": 31.1,
    "tm": 152.9
+  },
+  {
+   "id": "401925951",
+   "sport": "cbb",
+   "kick": "2026-12-09T19:00:00Z",
+   "home": "Weber State",
+   "away": "Washington State",
+   "mk": "total",
+   "side": "over",
+   "line": 151.5,
+   "price": -228.0,
+   "edge": 8.3,
+   "x": 7.0,
+   "why": "no edge at -228",
+   "m": -5.0,
+   "tm": 159.8
   },
   {
    "id": "401925110",
@@ -2238,7 +2255,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.7,
    "x": 5.0,
    "why": "edge under 5 (line: <4)",
@@ -2286,7 +2303,7 @@
    "mk": "total",
    "side": "under",
    "line": 143.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 4.5,
    "x": 6.5,
    "why": "edge under 6.5 (side: under)",
@@ -2318,7 +2335,7 @@
    "mk": "spread",
    "side": "home",
    "line": 23.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.0,
    "x": 5.0,
    "why": "edge under 5 (tier: mixed)",
@@ -2356,22 +2373,6 @@
    "why": "edge under 4 (tier: power)",
    "m": 14.8,
    "tm": 157.3
-  },
-  {
-   "id": "401920079",
-   "sport": "cbb",
-   "kick": "2026-12-09T00:00:00Z",
-   "home": "George Mason",
-   "away": "Morgan State",
-   "mk": "total",
-   "side": "under",
-   "line": 141.5,
-   "price": -112.0,
-   "edge": 3.5,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 31.4,
-   "tm": 138.0
   }
  ],
  "games": {
@@ -2511,7 +2512,7 @@
    "mk": "total",
    "side": "under",
    "line": 142.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 1.5,
    "ev": null,
    "units": 0.0,
@@ -2523,7 +2524,7 @@
    "mk": "total",
    "side": "under",
    "line": 143.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 4.5,
    "ev": null,
    "units": 0.0,
@@ -2631,7 +2632,7 @@
    "mk": "spread",
    "side": "home",
    "line": 23.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.0,
    "ev": null,
    "units": 0.0,
@@ -2715,7 +2716,7 @@
    "mk": "total",
    "side": "over",
    "line": 144.5,
-   "price": -112.0,
+   "price": -121.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -2775,10 +2776,10 @@
    "mk": "total",
    "side": "over",
    "line": 137.5,
-   "price": 119,
-   "ev": 0.024,
-   "edge": 6.0,
-   "units": 0.75,
+   "price": 114,
+   "ev": 0.043,
+   "edge": 5.0,
+   "units": 1.25,
    "bk": "poly",
    "home": "East Tennessee State",
    "away": "Presbyterian",
@@ -2797,11 +2798,11 @@
    "state": "under"
   },
   "401922034": {
-   "mk": "spread",
-   "side": "home",
-   "line": 5.5,
-   "price": -107.0,
-   "edge": 2.6,
+   "mk": "total",
+   "side": "over",
+   "line": 139.5,
+   "price": -116.0,
+   "edge": 3.2,
    "ev": null,
    "units": 0.0,
    "home": "Montana",
@@ -2860,7 +2861,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.7,
    "ev": null,
    "units": 0.0,
@@ -2894,10 +2895,10 @@
   },
   "401917564": {
    "mk": "spread",
-   "side": "home",
-   "line": -2.5,
-   "price": -9900.0,
-   "edge": 25.4,
+   "side": "away",
+   "line": 38.5,
+   "price": -5504.0,
+   "edge": 15.6,
    "ev": null,
    "units": 0.0,
    "home": "Saint Mary's",
@@ -2905,11 +2906,11 @@
    "state": "under"
   },
   "401925951": {
-   "mk": "spread",
-   "side": "home",
-   "line": -7.5,
-   "price": -126.0,
-   "edge": 2.5,
+   "mk": "total",
+   "side": "over",
+   "line": 151.5,
+   "price": -228.0,
+   "edge": 8.3,
    "ev": null,
    "units": 0.0,
    "home": "Weber State",
@@ -2969,33 +2970,33 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37333,
+  "snapshots": 37344,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 1025,
-    "clvRet": 0.0239,
-    "clvT": 3.02,
-    "clv": 1.41,
-    "beat": 0.429,
-    "still": 0.227
+    "clvN": 1026,
+    "clvRet": 0.0257,
+    "clvT": 3.21,
+    "clv": 1.49,
+    "beat": 0.431,
+    "still": 0.226
    },
    {
     "when": "6-24h",
-    "clvN": 7898,
+    "clvN": 7899,
     "clvRet": -0.0139,
-    "clvT": -8.13,
+    "clvT": -8.14,
     "clv": 0.52,
     "beat": 0.362,
-    "still": 0.406
+    "still": 0.407
    },
    {
     "when": "1-6h",
-    "clvN": 2931,
+    "clvN": 2935,
     "clvRet": -0.0432,
-    "clvT": -40.6,
+    "clvT": -40.65,
     "clv": 0.04,
-    "beat": 0.156,
+    "beat": 0.155,
     "still": 0.705
    },
    {
@@ -20281,8 +20282,8 @@
    "tm": 140.4,
    "tmRaw": 141.3,
    "flagged": "2026-12-08T18:18:08Z",
-   "betTo": 137.0,
-   "close": 134.5
+   "betTo": 137.5,
+   "close": 135.5
   }
  ],
  "withdrawnLog": [
@@ -22326,12 +22327,12 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-08T19:58:54Z",
+ "checked": "2026-12-08T20:19:33Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-08": {
-    "raw": 0.5,
+    "raw": 0.25,
     "scale": 1.0
    },
    "2026-12-09": {
