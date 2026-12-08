@@ -232,7 +232,11 @@
       if (D.title === 'next up') {   // next up: age, best so far, then the current value and its ceiling (or the workload)
         gc = ['RK', 'Player', kl, 'Pos'].concat(['yr'].map(lab).filter(Boolean), ['Age'], ['mpg', 'snp', 'snpg', 'fv', 'xpm', 'splus', 'war', 'pxp', 'pg90'].map(lab).filter(Boolean)).concat((lab('xc') ? ['best', 'x', 'xc'] : ['best', 'u']).map(lab).filter(function (l) { return l && l !== kl; }));
       }
-      if (has('ovr') && gc.indexOf('OVR') < 0) { var oi = gc.indexOf(kl); gc.splice(oi < 0 ? 3 : oi + 1, 0, 'OVR'); }   // OVR right after the ranked number
+      // no OVR on the rookie GFX (Noah, Dec 8 2026): its slot after the ranked number holds playing time, minutes where the file
+      // has them (NBA MP, NHL TOI, soccer Min, next up's a game), else snaps (NFL), else games (first-year CHL / AHL carry no TOI)
+      var ovrB = has('ovr'); gc = gc.filter(function (l) { return l !== 'OVR'; });
+      var mk = ['mp', 'toi', 'min', 'mpg', 'u', 'sn', 'snpg', 'gp'].filter(function (k) { return has(k) && lab(k) && k !== key && (k !== 'u' || lab(k) === 'TOI'); })[0];
+      if (ovrB && mk && gc.indexOf(lab(mk)) < 0) { var oi = gc.indexOf(kl); gc.splice(oi < 0 ? 3 : oi + 1, 0, lab(mk)); }
       win.dataset.gfxCols = gc.join(',');
       var t = D.asof ? new Date(D.asof.length === 10 ? D.asof + 'T12:00Z' : D.asof) : null;
       asof.textContent = S.l + (S.games ? ' · ' + S.games + ' games' : '') + (t && !isNaN(t) ? ' · updated ' + MON[t.getUTCMonth()] + ' ' + t.getUTCDate() + ', ' + t.getUTCFullYear() : '');

@@ -69,6 +69,7 @@
   (`tiebreak()` in ovr.py, `sk` = the board's sort key). Minutes passed among tied pairs on next-season value (NBA t 3.61, NHL F 6.88, D
   4.17, soccer 6.75); the current descriptive rate lost (NBA XPM t -6.70); NFL snaps t 1.88, so NFL ties go by the unrounded grade
   (retest `ovr_tiebreak_nfl`).
+- Rookie GFX (Noah, Dec 8): no OVR on the rookies / first-year / next up table GFX; its slot after the ranked number holds playing time (NBA MP, NHL TOI, soccer Min, NFL snaps, first-year GP; `mk` in rookies.html). The page keeps its OVR column.
 - Placement (Noah, Nov 28): an OVR column on every pro player board after the lead metrics (`ovrjs.html` for JS boards, `ovrmap.html`
   + `ovrof.html` for Hugo ones: the shared name key at the team, `ovrkey.html`; no OVR = a dash, sorted last) and team OVR on each ARK Ranking (`ovrteammap.html`); on player cards the OVR tile shows only in a predictive context
   (projection / OVR tab or a predictive sort, `pcPredCtx` in gfx.js). Explainer card: `ovr()` in `scripts/glossary_gfx.py`.
