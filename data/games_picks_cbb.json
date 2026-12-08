@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-08T22:42:37Z",
+ "asof": "2026-12-08T22:46:09Z",
  "recenter": {
   "2026-12-08": 0.77,
-  "2026-12-09": 0.8
+  "2026-12-09": 0.74
  },
  "monitor": {
   "clocks": {
@@ -2127,7 +2127,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 3.9,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2149,6 +2149,22 @@
    "why": "edge under 6.5 (side: under)",
    "m": 36.4,
    "tm": 139.0
+  },
+  {
+   "id": "401925951",
+   "sport": "cbb",
+   "kick": "2026-12-09T19:00:00Z",
+   "home": "Weber State",
+   "away": "Washington State",
+   "mk": "total",
+   "side": "under",
+   "line": 165.5,
+   "price": -249.0,
+   "edge": 5.5,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: under)",
+   "m": -5.0,
+   "tm": 160.0
   },
   {
    "id": "401909733",
@@ -2239,7 +2255,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.7,
    "x": 5.0,
    "why": "edge under 5 (line: <4)",
@@ -2319,7 +2335,7 @@
    "mk": "total",
    "side": "under",
    "line": 142.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 4.5,
    "x": 6.5,
    "why": "edge under 6.5 (side: under)",
@@ -2340,7 +2356,7 @@
    "x": 5.5,
    "why": "edge under 5.5 (game: non-conference)",
    "m": 22.9,
-   "tm": 146.5
+   "tm": 145.8
   },
   {
    "id": "401919812",
@@ -2357,22 +2373,6 @@
    "why": "edge under 5 (tier: mixed)",
    "m": 26.5,
    "tm": 148.2
-  },
-  {
-   "id": "401906786",
-   "sport": "cbb",
-   "kick": "2026-12-09T02:00:00Z",
-   "home": "Duke",
-   "away": "Georgia",
-   "mk": "spread",
-   "side": "home",
-   "line": 12.5,
-   "price": -112.0,
-   "edge": 2.3,
-   "x": 4.0,
-   "why": "edge under 4 (tier: power)",
-   "m": 14.8,
-   "tm": 157.3
   }
  ],
  "games": {
@@ -2584,7 +2584,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 3.9,
    "ev": null,
    "units": 0.0,
@@ -2764,7 +2764,7 @@
    "mk": "total",
    "side": "under",
    "line": 142.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 4.5,
    "ev": null,
    "units": 0.0,
@@ -2861,7 +2861,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.7,
    "ev": null,
    "units": 0.0,
@@ -2906,11 +2906,11 @@
    "state": "under"
   },
   "401925951": {
-   "mk": "spread",
-   "side": "home",
-   "line": -7.5,
-   "price": -121.0,
-   "edge": 2.5,
+   "mk": "total",
+   "side": "under",
+   "line": 165.5,
+   "price": -249.0,
+   "edge": 5.5,
    "ev": null,
    "units": 0.0,
    "home": "Weber State",
@@ -2970,16 +2970,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37413,
+  "snapshots": 37421,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 1029,
-    "clvRet": 0.0264,
+    "clvN": 1030,
+    "clvRet": 0.0263,
     "clvT": 3.28,
     "clv": 1.47,
     "beat": 0.431,
-    "still": 0.226
+    "still": 0.227
    },
    {
     "when": "6-24h",
@@ -2992,20 +2992,20 @@
    },
    {
     "when": "1-6h",
-    "clvN": 2963,
+    "clvN": 2967,
     "clvRet": -0.0431,
-    "clvT": -40.92,
+    "clvT": -40.97,
     "clv": 0.04,
-    "beat": 0.157,
+    "beat": 0.156,
     "still": 0.704
    },
    {
     "when": "<1h",
-    "clvN": 467,
+    "clvN": 468,
     "clvRet": -0.0483,
-    "clvT": -30.75,
+    "clvT": -30.81,
     "clv": -0.04,
-    "beat": 0.069,
+    "beat": 0.068,
     "still": 0.829
    }
   ]
@@ -22327,7 +22327,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-08T22:42:37Z",
+ "checked": "2026-12-08T22:46:09Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
