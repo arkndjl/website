@@ -3468,11 +3468,11 @@
    "ar": "fv",
    "kind": "deferred",
    "how": "hand",
-   "was": "Dec 8 2026, Noah's call, a games floor: 50 NBA games by the registered rule (2017-20 holds 53.5 a class at 50 games against 59.7 in 2009-15; 37 games matches). Run in a copy, not shipped: the refit on the 2009-16 boards left the 2017-20 boards' ranks 26-50 5.8 under and 51-100 5.3 under (3.9 and 3.2 before), top-300 squared error 133.0 (shipped fit on the floored outcome) to 139.4. The shipped fit scored on the floored outcome is within 1.5 on ranks 26-300",
-   "due": "2027-01-31",
-   "trigger": "Noah picks: the floor with the scale layers refit on the shipped drivers, the floor with training through 2020, or no floor; the chain needs the Barttorvik game logs",
-   "gate": "walk forward by season (fit on boards that ended at least four seasons before the scored one): ranked probability score and squared error on the top 300 of the 2019-20 boards t <= -2 by class, the NBA share given against became within 3 points on the top 100, top 25 not worse; a pass reruns cbb_draftday.py, cbb_live_cal.py, cbb_past_end.py and fv_dist_fit.py --cbb",
-   "run_hint": "scripts/research/fv_calls_dec08/cbb/commands.txt"
+   "was": "Dec 8 2026: a 50-game floor on the bottom rung, tried twice. The whole chain refit on the floored outcome left ranks 26-100 of the 2017-20 boards 5 to 6 under (3 to 4 before). With the shipped drivers and only the maps refit, top-300 squared error on the 2017-20 boards went 114.2 to 116.2 against the shipped maps on the same floored outcome (t 1.15, worse on 3 of 4 boards). The shipped grades scored on the floored outcome sit at 27.7 given and 26.8 became on those boards, so nothing was applied.",
+   "due": "2027-07-15",
+   "trigger": "the 2021 exits reach six NBA seasons, so a training window that holds two-way-era classes can be fit and the 2009-16 boards no longer set the rate of 50-game careers alone",
+   "gate": "refit on the floored outcome beats the shipped grades scored on the same outcome, forward boards, top-300 squared error t <= -2 and ranks 26-100 no further under",
+   "run_hint": "scripts/research/fv_calls_dec08/cbb/: ship.patch, maps_only.patch, commands.txt, maps_only.json"
   },
   {
    "key": "cbb_intl_era_drift",

@@ -1,0 +1,260 @@
+diff --git a/scripts/cbb_draftday.py b/scripts/cbb_draftday.py
+index d121121..3bd06a7 100644
+--- a/scripts/cbb_draftday.py
++++ b/scripts/cbb_draftday.py
+@@ -82,14 +82,13 @@ def build():
+     mod = fit['models']['returner']
+     F.TOP_MEAN = mod['topMean']
+     careers = json.load(open(os.path.join(D.CACHE, 'careers.json')))
+-    thr = F.xpm_scale(careers)
+-    for c in careers: c['nba']['fvx'] = F.xpm_fv(c, thr)
++    F.outcomes(careers)   # fvx0 the one-game outcome every fit and map here reads, fvx the floored outcome shown as what he became
+     # the live board (next season's rosters): a 2026 player on it came back
+     A = json.load(open(os.path.join(D.ROOT, 'static', 'data', 'cbb-all.json'))); ci = {k: i for i, k in enumerate(A['cols'])}
+     live = N.Matcher([{'name': r[ci['name']], 'team': r[ci['team']]} for r in A['rows']], name='name', team='team', pos=None, sport='basketball')
+     pre, ex = [], []
+     for c in careers:
+-        y = c['nba']['fvx']
++        y = c['nba']['fvx0']
+         for i, s in enumerate(c['seasons']):
+             if s['year'] < 2009: continue
+             base = {'pid': c['pid'], 'name': c['name'], 'team': s['team'], 'brole': s['role'], 'yr': s['yr'], 'year': s['year'], 'last': c['last'],
+@@ -191,8 +190,8 @@ def main():
+         for r in sorted(by[yr], key=lambda r: -r['fvx'])[:PER_SEASON]:
+             n = r['nba']; mature = r['last'] <= 2020   # six NBA seasons or more (the fit's outcome window)
+             out.append({'name': r['name'], 'season': yr, 'team': r['team'], 'pos': F.POS3.get(r['brole'], 'F'), 'cls': r['yr'],
+-                        'fvx': round(r['fvx'], 2), 'fv': FS.fv_of('cbbx', r['fvx']), 'out': int(r['y']) if mature else None,
+-                        'role': ((('peak XPM %+.1f, ' % (round(n['peakXpm'], 1) + 0.0)) if r['y'] > 20 and n.get('peakXpm') is not None else '') + n['role']) if mature else None,
++                        'fvx': round(r['fvx'], 2), 'fv': FS.fv_of('cbbx', r['fvx']), 'out': int(n['fvx']) if mature else None,
++                        'role': ((('peak XPM %+.1f, ' % (round(n['peakXpm'], 1) + 0.0)) if n['fvx'] > 20 and n.get('peakXpm') is not None else '') + n['role']) if mature else None,
+                         'pick': n.get('pick') or None, 'draft': n.get('draft') or None, 'status': None if r['final'] else 'college',
+                         'june': round(math.exp(-r['f']['lr'])) if r['f']['on'] else None})
+     out += intl_rows()
+diff --git a/scripts/cbb_fit.py b/scripts/cbb_fit.py
+index 75d1feb..4717149 100644
+--- a/scripts/cbb_fit.py
++++ b/scripts/cbb_fit.py
+@@ -11,9 +11,10 @@ Barttorvik's recruit score) for everyone, height, and age for returners (newcome
+ sources, so the newcomer model doesn't use it either).
+ 
+ Outcome: the realized FV of the career on peak XPM (50/50 BPM and DPM, best three NBA seasons; see xpm_scale: each FV
+-starts where as many careers reached as reached the matching cbb_link.py TIERS role; 20 = non-NBA). Training boards are
++starts where as many careers reached as reached the matching cbb_link.py TIERS role; 20 = non-NBA or under 50 NBA
++games, the floor of Dec 8 2026, cbb_link.NBA_MIN_G). Training boards are
+ 2009-2016, whose players all finished college by 2020 and have six or more NBA seasons to show their role.
+-Model, two parts (a hurdle): P(NBA) = P(realized FV >= 30), logistic; FV if NBA, linear. E[FV] = 20 + P x (FV if
++Model, two parts (a hurdle): P(NBA) = P(realized FV >= 30), which is 50 NBA games or more, logistic; FV if NBA, linear. E[FV] = 20 + P x (FV if
+ NBA - 20). Newcomers and returners are separate fits on their own drivers; their E[FV] sit on one scale.
+ 
+ Drivers: each candidate is kept only if it improves out-of-sample fit (5 folds that hold out whole players, so a
+@@ -44,7 +45,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ import cbb_data as D
+ import cbb_xpm as XP
+ import cbb_xpm_hist as XH
+-from cbb_link import TIERS
++from cbb_link import TIERS, NBA_MIN_G
+ 
+ TRAIN = range(2009, 2017)
+ TEST = range(2017, 2027)
+@@ -665,12 +666,18 @@ def live_cal():
+ SCALE_CLASSES = range(2008, 2017)   # careers whose college ended 2008-2016: ten-plus NBA seasons to show a peak
+ 
+ 
++def in_nba(c):
++    """the bottom rung's test on the whole career: NBA_MIN_G games or more (cbb_link, Dec 8 2026; one game before)"""
++    return c['nba']['games'] >= NBA_MIN_G
++
++
+ def xpm_scale(careers):
+     """the 20-80 scale on NBA impact: FV t starts at the peak XPM that as many careers reached as reached role tier t
+     (cbb_link TIERS: as many 80s as 3x All-NBA careers, as many 45s as two-year starters). The scarcity of each grade
+-    stays the role ladder's, the order inside it is XPM. Between cut points the FV runs linear in XPM; 20 = non-NBA."""
++    stays the role ladder's, the order inside it is XPM. Between cut points the FV runs linear in XPM; 20 = non-NBA or
++    a career under the games floor (in_nba), whose XPM is not ranked."""
+     cs = [c for c in careers if c['last'] in SCALE_CLASSES]
+-    nba = sorted((c['nba']['peakXpm'] for c in cs if c['nba']['games'] >= 1 and c['nba']['peakXpm'] is not None), reverse=True)
++    nba = sorted((c['nba']['peakXpm'] for c in cs if in_nba(c) and c['nba']['peakXpm'] is not None), reverse=True)
+     thr = {}
+     for fv, _, _ in TIERS:
+         if fv == FLOOR: continue
+@@ -679,37 +686,59 @@ def xpm_scale(careers):
+     return thr
+ 
+ 
+-def peak_h(c, H):
++def games_h(c, H):
++    """NBA games in the career's first H seasons after college"""
++    return sum(g for y, g in c['nba'].get('gy', []) if c['last'] < y <= c['last'] + H)
++
++
++def floor_h(careers, H):
++    """the games floor on an H-season horizon, by the rule scale_h uses for the XPM cuts: the games count that as many
++    2008-16 exits reached in their first H NBA seasons as reached NBA_MIN_G over the whole career (the largest such
++    count), so a career that has had three seasons is held to the three-season equivalent of the floor, not to games
++    it has not had time to play"""
++    cs = [c for c in careers if c['last'] in SCALE_CLASSES]
++    n = sum(1 for c in cs if in_nba(c))
++    g = sorted((games_h(c, H) for c in cs), reverse=True)
++    return max(1, g[n - 1])
++
++
++def peak_h(c, H, G=None):
+     """best 3 of the career's first H NBA seasons after college (each season's XPM shrunk to -2 by 500 MP, padded at
+-    -2.5), None for no NBA games"""
+-    if c['nba']['games'] < 1: return None
++    -2.5), None for a career under the games floor on that horizon (G = floor_h; the whole-career floor without it)"""
++    if (games_h(c, H) < G) if G is not None else not in_nba(c): return None
+     v = sorted((x for y, x in c['nba'].get('xs', []) if c['last'] < y <= c['last'] + H), reverse=True) + [-2.5] * 3
+     return round(sum(v[:3]) / 3, 2)
+ 
+ 
+-def scale_h(careers, H):
++def scale_h(careers, H, G=None):
+     """xpm_scale on the H-season peak: as many 2008-16 careers at FV t or better as reached role tier t, so an FV on
+     the short horizon is as rare as on the whole career"""
+     cs = [c for c in careers if c['last'] in SCALE_CLASSES]
+-    nba = sorted((peak_h(c, H) for c in cs if c['nba']['games'] >= 1), reverse=True)
++    nba = sorted((x for x in (peak_h(c, H, G) for c in cs) if x is not None), reverse=True)
+     return {fv: nba[min(sum(1 for c in cs if c['nba']['fv'] >= fv), len(nba)) - 1] for fv, _, _ in TIERS if fv != FLOOR}
+ 
+ 
++HORIZON_G = {}   # horizon -> its games floor, set by horizon_fv
++
++
+ def horizon_fv(careers):
+     """each career's training outcome (#20, Oct 25 2026): the FV of its peak over a common horizon, the first HORIZON
+     NBA seasons after college (fewer for a career that hasn't had them, at least MIN_H), on that horizon's own scale.
+-    The whole-career peak gave a 2009 class 17 seasons to find its best three and a 2020 class six. None = too recent."""
+-    sc = {h: scale_h(careers, h) for h in range(MIN_H, HORIZON + 1)}
++    The whole-career peak gave a 2009 class 17 seasons to find its best three and a 2020 class six. None = too recent.
++    The games floor is read on the same horizon (floor_h), Dec 8 2026."""
++    assert any(c['nba'].get('gy') for c in careers), 'careers.json has no games by season: rerun cbb_link.py or cbb_careers_kit.py'
++    for h in range(MIN_H, HORIZON + 1): HORIZON_G[h] = floor_h(careers, h)
++    sc = {h: scale_h(careers, h, HORIZON_G[h]) for h in range(MIN_H, HORIZON + 1)}
+     for c in careers:
+         h = min(HORIZON, NBA_LAST - c['last'])
+         if h < MIN_H: c['nba']['fvh'] = None; continue
+-        x = peak_h(c, h); ts = sorted(sc[h])
++        x = peak_h(c, h, HORIZON_G[h]); ts = sorted(sc[h])
+         c['nba']['fvh'] = float(FLOOR) if x is None else round(float(np.interp(x, [sc[h][t] for t in ts], ts)), 2)
+     return sc
+ 
+ 
+ def xpm_fv(c, thr):
+-    if c['nba']['games'] < 1 or c['nba']['peakXpm'] is None: return float(FLOOR)
++    if not in_nba(c) or c['nba']['peakXpm'] is None: return float(FLOOR)
+     ts = sorted(thr)
+     return round(float(np.interp(c['nba']['peakXpm'], [thr[t] for t in ts], ts)), 2)
+ 
+@@ -824,7 +853,7 @@ def board_stage(train, ranks):
+         k = (r['year'] + 0, D.norm(r['name']))
+         v = ranks.get(k)
+         if v is not None and seen[k] > 1 and not any(N.same_team(r['team'], x) for x in sch.get(k, ())): v = None
+-        rr.append({'pid': r['pid'], 'y': r['y'], 'year': r['year'], 'raw': r['e'], 'f': {'e': r['e'], 'lr': v if v is not None else CONS_FILL, 'on': v is not None}})
++        rr.append({'pid': r['pid'], 'y': r.get('y0', r['y']), 'year': r['year'], 'raw': r['e'], 'f': {'e': r['e'], 'lr': v if v is not None else CONS_FILL, 'on': v is not None}})
+     y = np.array([r['y'] for r in rr], float)
+     folds = folds_of(rr)
+     res = {}
+@@ -1086,12 +1115,32 @@ def ledger(rows, sel, grp, held_rows):
+     return out
+ 
+ 
++def outcomes(careers):
++    """Both readings of every career (Noah, Dec 8 2026: the games floor with everything fitted kept). `fvx0` / `fvh0`
++    hold the outcome with one NBA game as the bottom rung: the drivers, their weights, the board stage, the cuts, the
++    shrink and every score-to-grade map are still fit on it, since both refits on the floored outcome graded the
++    2017-20 boards worse (the whole chain: ranks 26-100 5 to 6 under; the maps alone: top-300 squared error 114.2 to
++    116.2 on the floored outcome, t 1.15, worse on 3 of 4 boards; scripts/research/fv_calls_dec08/cbb/). `fvx` / `fvh`
++    hold the outcome with the floor, which is what a career is said to have become: past boards, the calibration
++    tables, the FV table and the held-out rows. Returns the floored XPM cuts and the horizon cuts."""
++    global NBA_MIN_G
++    floor_g, NBA_MIN_G = NBA_MIN_G, 1
++    try:
++        thr0 = xpm_scale(careers)
++        for c in careers: c['nba']['fvx0'] = xpm_fv(c, thr0)
++        horizon_fv(careers)
++        for c in careers: c['nba']['fvh0'] = c['nba']['fvh']
++    finally:
++        NBA_MIN_G = floor_g; HORIZON_G.clear()
++    thr = xpm_scale(careers)
++    for c in careers: c['nba']['fvx'] = xpm_fv(c, thr)
++    return thr, horizon_fv(careers)
++
++
+ def main():
+     careers = json.load(open(os.path.join(D.CACHE, 'careers.json')))
+-    thr = xpm_scale(careers)
++    thr, hsc = outcomes(careers)
+     print('peak XPM where each FV starts:', thr)
+-    for c in careers: c['nba']['fvx'] = xpm_fv(c, thr)
+-    hsc = horizon_fv(careers)
+     print(f'peak XPM where each FV starts, first {HORIZON} NBA seasons:', hsc[HORIZON])
+     set_context(careers)
+     by_pid = {c['pid']: c for c in careers}
+@@ -1100,7 +1149,7 @@ def main():
+         for i, s in enumerate(c['seasons']):
+             if s['year'] < 2009: continue
+             rows.append({'pid': c['pid'], 'cls': (c['last'] - 2009) % FOLDS, 'name': c['name'], 'team': s['team'], 'brole': s['role'], 'conf': s['conf'], 'yr': s['yr'], 'ht': s['ht'],
+-                         'year': s['year'], 'last': c['last'], 'y': c['nba']['fvx'], 'yh': c['nba']['fvh'], 'yfull': c['nba']['fvx'], 'role': c['nba']['role'], 'peak': c['nba']['peak'], 'xpm': c['nba']['peakXpm'],
++                         'year': s['year'], 'last': c['last'], 'y': c['nba']['fvx0'], 'yh': c['nba']['fvh0'], 'y0': c['nba']['fvx0'], 'y1': c['nba']['fvx'], 'yh1': c['nba']['fvh'], 'yfull': c['nba']['fvx'], 'role': c['nba']['role'], 'peak': c['nba']['peak'], 'xpm': c['nba']['peakXpm'],
+                          'pick': c['nba']['pick'], 'draft': c['nba']['draft'], 'f': features(c, i),
+                          'bpm_now': s['bpm'], 'xpm_now': XH.get(c['pid'], s['year'], 'xpm', s['bpm']), 'mpt_now': (s['mp'] or 0) * (s['gp'] or 0)})
+     # the fit rows read pXPM point in time (the walking refit in scripts/cbb_xpm_hist.py), as the held-out test did: the
+@@ -1222,7 +1271,7 @@ def main():
+     for yr in TRAIN:
+         ix = [r for r in train if r['year'] == yr]
+         g, _, _ = grade_abs(np.array([r['e'] for r in ix]), emap['model'])
+-        for r, t in zip(ix, g): cal[tier_of(t)].append(r['y'])
++        for r, t in zip(ix, g): cal[tier_of(t)].append(r['y1'])   # what they became, on the floored outcome
+     calib = {t: {'n': len(v), 'meanFv': round(float(np.mean(v)), 1), 'nba': round(float(np.mean([x >= 30 for x in v])), 3),
+                  'starter': round(float(np.mean([x >= 45 for x in v])), 3), 'star': round(float(np.mean([x >= 60 for x in v])), 3)}
+              for t, v in sorted(cal.items(), reverse=True)}
+@@ -1230,12 +1279,13 @@ def main():
+     fit_out = {'asof': __import__('datetime').date.today().isoformat(), 'train': f'{TRAIN[0]}-{TRAIN[-1]}', 'floor': FLOOR,
+                'models': {g: model_json(sel, m) for g, (sel, m) in models.items()}, 'xbpm': xb, 'cuts': cuts,
+                'fvTable': fv_table(careers, cuts, thr), 'xpmCuts': thr, 'validity': VALIDITY, 'calib': calib, 'backtest': bt,
+-               'boards': cons, 'emap': emap, 'horizon': {'seasons': HORIZON, 'min': MIN_H, 'xpmCuts': hsc[HORIZON], 'note': 'the held-out ledger outcome (horizon_fv)'}}
++               'boards': cons, 'emap': emap, 'horizon': {'seasons': HORIZON, 'min': MIN_H, 'xpmCuts': hsc[HORIZON], 'note': 'the held-out ledger outcome (horizon_fv)'},
++               'nbaMinG': NBA_MIN_G, 'nbaMinGH': {str(h): g for h, g in sorted(HORIZON_G.items())}}
+     for g in fit_out['models']:
+         fit_out['models'][g]['ledger'] = books[g]; fit_out['models'][g]['nested'] = nest[g]
+     json.dump(fit_out, open(OUT, 'w'), indent=1)
+     # every 2009-20 board row's out-of-fold (training) or forward E[FV], for the research gates (scripts/cbb_fv_core.py)
+-    json.dump([[r['pid'], r['year'], r['last'], int(r['f']['newcomer']), round(r['e'], 4), r['yh'], r['yfull']] for r in rows if r['year'] <= 2020],
++    json.dump([[r['pid'], r['year'], r['last'], int(r['f']['newcomer']), round(r['e'], 4), r['yh1'], r['yfull']] for r in rows if r['year'] <= 2020],
+               open(os.path.join(D.CACHE, 'fit_oof.json'), 'w'), separators=(',', ':'))
+     json.dump({'cols': ['season', 'rk', 'name', 'team', 'conf', 'cls', 'ht', 'fv', 'plus', 'fvx', 'nbaP', 'outcome', 'role', 'draft', 'pick', 'new', 'pos', 'role0'],
+                'rows': past}, open(os.path.join(D.ROOT, 'static', 'data', 'cbb-past.json'), 'w'), separators=(',', ':'))
+diff --git a/scripts/research/fv_audit_dec07/cbb_players/rows.py b/scripts/research/fv_audit_dec07/cbb_players/rows.py
+index 1a5a8b6..da68e04 100644
+--- a/scripts/research/fv_audit_dec07/cbb_players/rows.py
++++ b/scripts/research/fv_audit_dec07/cbb_players/rows.py
+@@ -32,9 +32,7 @@ def gmap(M, e):
+ 
+ def careers():
+     cs = json.load(open(os.path.join(D.CACHE, 'careers.json')))
+-    thr = F.xpm_scale(cs)
+-    for c in cs: c['nba']['fvx'] = F.xpm_fv(c, thr)
+-    F.horizon_fv(cs); F.set_context(cs)
++    F.outcomes(cs); F.set_context(cs)   # Dec 8: fvx / fvh the floored outcome, fvx0 the one-game outcome the fold weights are fit on
+     tops = [c['nba']['fvx'] for c in cs if c['last'] in F.SCALE_CLASSES and c['nba']['fvx'] >= 60]
+     F.TOP_MEAN = round(float(np.mean(tops)), 2)
+     return cs
+@@ -48,7 +46,7 @@ def pre_rows(cs):
+             f = F.features(c, i)
+             prev = c['seasons'][i - 1] if i else None
+             rows.append({'pid': c['pid'], 'name': c['name'], 'team': s['team'], 'conf': s['conf'], 'yr': s['yr'], 'brole': s['role'], 'year': s['year'], 'last': c['last'],
+-                         'cls': (c['last'] - 2009) % F.FOLDS, 'y': c['nba']['fvx'], 'yh': c['nba']['fvh'], 'draft': c['nba']['draft'], 'pick': c['nba']['pick'],
++                         'cls': (c['last'] - 2009) % F.FOLDS, 'y': c['nba']['fvx'], 'y0': c['nba']['fvx0'], 'yh': c['nba']['fvh'], 'draft': c['nba']['draft'], 'pick': c['nba']['pick'],
+                          'new': bool(f['newcomer']), 'pos': F.POS3.get(s['role'], 'F'), 'ppos': F.POS3.get(prev['role'], 'F') if prev else None,
+                          'pconf': prev['conf'] if prev else None, 'dob': bool(c.get('dob')), 'nsea': i, 'f': f})
+     return rows
+@@ -66,7 +64,7 @@ def grade_pre(rows):
+         for r, a, b in zip(rs, e, P): r['e'] = float(a); r['e_full'] = float(a); r['oof'] = False
+         trr = [r for r, t in zip(rs, tr) if t]
+         for k in range(F.FOLDS):
+-            m = F.fit([r for r, t in zip(rs, tr & (fo != k)) if t], X[tr & (fo != k)], idx, mod['lam'])
++            m = F.fit([dict(r, y=r['y0']) for r, t in zip(rs, tr & (fo != k)) if t], X[tr & (fo != k)], idx, mod['lam'])
+             te = tr & (fo == k)
+             for r, a in zip([r for r, t in zip(rs, te) if t], F.predict(m, X[te])[2]): r['e'] = float(a); r['oof'] = True
+     M = FIT['emap']['model']

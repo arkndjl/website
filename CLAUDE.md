@@ -492,10 +492,12 @@
   numbers for the page and Process in data/cfb_recruit_headline.json, written by its `pack.py`). The row breakdown is `whyIdx`.
 - Hockey stage inputs that only carry weight together are offered together on the same rule (`SBLOCK` in hockey_prospects.py:
   NHLe growth, pro games and the defence flag at stage 2, class-out MSE 68.90 to 66.15, t 4.02).
-- CBB bottom rung (Noah, Dec 8: a games floor): tried in a copy and not applied. 50 NBA games by the registered rule, but the refit
-  on the 2009-16 boards left ranks 26-100 of the 2017-20 boards 5 to 6 under (3 to 4 before); the shipped fit scored on the floored
-  outcome is within 1.5. Patch and ordered commands in `scripts/research/fv_calls_dec08/cbb/`; the chain needs the Barttorvik game
-  logs (cbb-board workflow or Noah's computer). Retest `cbb_nba_rung_two_way`.
+- CBB bottom rung (Noah, Dec 8: a 50-game floor): tried twice and not applied. The whole chain refit on the floored outcome left
+  ranks 26-100 of the 2017-20 boards 5 to 6 under (3 to 4 before); with the shipped drivers and only the maps refit, top-300
+  squared error on those boards went 114.2 to 116.2 against the shipped maps on the same outcome (t 1.15). The 2009-16 boards hold
+  fewer 50-game careers a class than 2017-20 (44 against 54), so a refit on them grades the later boards low, while the shipped
+  grades already sit on the floored outcome there (27.7 given, 26.8 became). `scripts/research/fv_calls_dec08/cbb/` (ship.patch,
+  maps_only.patch, maps_only.json); the live maps need the 2010-20 game logs. Retest `cbb_nba_rung_two_way`.
 
 ## Mocks, projected trades and UDFAs (audit of Dec 7; `scripts/research/mocks_dec07/`, `prereg.md` first)
 
