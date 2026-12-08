@@ -4202,6 +4202,20 @@
    "due": "2027-01-15",
    "trigger": "with the next hockey refit",
    "gate": "a defence x slot or defence x grade term through the model's class-out rule, first 64 and forward not worse"
+  },
+  {
+   "key": "cs2_proj_6m_32pass",
+   "t": "CS2 six-month projection on the 32-pass rating",
+   "sp": [
+    "CS2"
+   ],
+   "ar": "proj",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 8 2026 refit on the rating as it is run (32 opponent passes): the rating alone read RMSE .430 six months on against .449 for rating and age (t 5.48 by player, 3 of 12 months), so the projection failed its own gate and the 6M column came down.",
+   "due": "2027-03-01",
+   "trigger": "three more held months on the 32-pass rating, or a change to the rating settings",
+   "gate": "scripts/cs2_proj_research.py: the form beats the flat rating at t <= -2 by player, wins over half the held months, slope .8 to 1.2"
   }
  ]
 }

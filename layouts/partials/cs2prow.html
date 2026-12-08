@@ -10,7 +10,7 @@
   <td class="cs__tier" data-v="{{ $r.tier }}" data-filter="Tier {{ $r.tier }}"><span class="cs__t cs__t--{{ $r.tier }}">T{{ $r.tier }}</span></td>
   <td class="cfb__num" data-v="{{ $r.age | default 0 }}">{{ with $r.age }}{{ partial "num.html" (slice "%.1f" (float .)) }}{{ else }}-{{ end }}</td>
   <td class="cfb__num">{{ $r.maps }}</td>
-  <td class="cfb__num" data-v="{{ $r.p6 | default 0 }}">{{ with $r.p6 }}{{ partial "num.html" (slice "%+.2f" (float .)) }}{{ else }}-{{ end }}</td>
+  {{ if .p6 }}<td class="cfb__num" data-v="{{ $r.p6 | default 0 }}">{{ with $r.p6 }}{{ partial "num.html" (slice "%+.2f" (float .)) }}{{ else }}-{{ end }}</td>{{ end }}
   {{- $o := index (.om | default dict) (lower $r.n) }}<td class="cfb__num" data-v="{{ $o | default 0 }}">{{ with $o }}{{ . }}{{ else }}-{{ end }}</td>
   <td class="cfb__num" data-v="{{ $r.d90 }}">{{ partial "num.html" (slice "%+.2f" (float $r.d90)) }}</td>
   <td class="cfb__num" data-v="{{ $r.rar }}">{{ partial "num.html" (slice "%.0f" (float $r.rar)) }}</td>

@@ -8,6 +8,7 @@
 {{- $view := $.Get "view" | default "board" -}}
 {{- $date := lower ((time .asof).Format "Jan 2") -}}
 {{- $ctry := site.Data.soccer_countries.name -}}
+{{- $has6 := false }}{{ range .board }}{{ if ne .p6 nil }}{{ $has6 = true }}{{ end }}{{ end -}}
 {{- if eq $view "board" -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "Counter-Strike :: players") "icon" "cs" "filter" "Tier" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,RWA,Team,Age,Maps,RAR,xTV" "gfxDate" $date "gfxMax" "25") -}}
 <table class="cfb__table hk cs__table">
@@ -18,7 +19,7 @@
     <th title="the team's event-access tier on the ARK Ranking (Tier 4 = unranked or below the Tier 3 cut)">Tier</th>
     <th>Age</th>
     <th title="maps in the last year">Maps</th>
-    <th title="projected RWA in six months if still active: RWA and age, fit on the monthly boards since Jul 2024">6M</th>
+    {{ if $has6 }}<th title="projected RWA in six months if still active: RWA and age, fit on the monthly boards since Jul 2024">6M</th>{{ end }}
     <th title="OVR: overall 0-99 on RWA (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90)">OVR</th>
     <th title="RWA change over the last 90 days">90d</th>
     <th title="rounds above replacement over the last year, from that year's maps alone (no recency weight): extra rounds won against a median active pro in the same seat">RAR</th>
@@ -28,10 +29,10 @@
     <th class="hk__x" title="opening kills minus opening deaths per 100 rounds, last year">Open</th>
     <th title="transfer value: what a buyout would cost, from the prize money he adds over two seasons (aging included), priced on reported fees">xTV</th>  </tr></thead>
   <tbody>
-  {{- range .board }}{{ partial "cs2prow.html" (dict "r" . "ctry" $ctry "view" "board" "from" $d.wkFrom "om" (partialCached "ovrmap.html" "cs2" "cs2")) }}{{ end }}
+  {{- range .board }}{{ partial "cs2prow.html" (dict "r" . "ctry" $ctry "view" "board" "p6" $has6 "from" $d.wkFrom "om" (partialCached "ovrmap.html" "cs2" "cs2")) }}{{ end }}
   </tbody>
 </table>
-{{- partial "wintable-close.html" (dict "rows" (len .board) "fresh" "cs2" "note" (printf "bo3.gg per-map stats · updated %s" $date) "about" (printf "1,000+ rounds in the last year, a map in the last 120 days (%d players). Stat lines weighted by their effect on round share, opponent-adjusted, recency-weighted, small samples regressed. Replacement %.1f. 6M: RWA 182 days on for players still in the pool, from RWA and age (age squared, unknown age flagged); held out Jul 2025 on, RMSE .507 held flat to .485 (t -2.4 by player, 9 of 11 months; scripts/cs2_proj_research.py). Photos: bo3.gg." (int .nPool) .repl)) -}}
+{{- partial "wintable-close.html" (dict "rows" (len .board) "fresh" "cs2" "note" (printf "bo3.gg per-map stats · updated %s" $date) "about" (printf "1,000+ rounds in the last year, a map in the last 120 days (%d players). Stat lines weighted by their effect on round share, opponent-adjusted, recency-weighted, small samples regressed. Replacement %.1f. Photos: bo3.gg." (int .nPool) .repl)) -}}
 {{- else if eq $view "prospects" -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "Counter-Strike :: prospects") "icon" "cs" "filter" "Tier" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,FV,Team,Age,1Y,T1%" "gfxDate" $date "gfxMax" "25") -}}
 <table class="cfb__table hk sp cs__table">
