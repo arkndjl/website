@@ -1,0 +1,38 @@
+Hockey prospect outcome ladder on the shown pWAR (Noah's call, Dec 8 2026). Registry key: hockey_outcome_shown_pwar.
+Written before the refit ran. The audit's Dec 7 run of the same change in a /tmp copy (fv_audit_dec07/hockey/
+fit_shown_pwar.log) was read first, so its direction is known; that run was before `bm` and `low` were in the candidate
+lists, so the selection below has not been seen.
+
+What changes (a definition Noah chose, so no gate decides it)
+1. outcome() and nhl_so_far() in scripts/hockey_prospects.py read the season file's `pwar` (the calibrated pWAR the site
+   has shown since Nov 28) in place of the raw `pw0`. The outcome is still the mean of the best three seasons in the
+   first seven after the draft, and the rarity cuts stay as stated (CUTS: 45 / 30 / 20 / 10 / 5 / 2 / 1 / .5 / .25 picks
+   a class at 40 ... 80). The stage input "NHL pWAR so far" (`war`) reads the same column as the outcome, as before.
+   Goalies are unchanged in definition (GSAx rank among goalies mapped to the skater value at the same rarity, 50-game
+   gate), but their FV moves with the skater ladder only through the cut values, which a rank map leaves alone.
+2. Two fixes in the same function, found by the audit: a season from 2026-27 on is scaled from 84 games to 82 (it was
+   read as 82), and SHORT reads 71 for 2019-20 and 57 for 2020-21 as the season files say (it said 69.8 and 56).
+3. `--fit --frozen`: the model's own rule (class-out MSE gain t >= 2 and two thirds of the 12 classes) reselects the
+   draft drivers (CANDS, with `bm`) and each stage's (SCANDS + SNEW, SLATE, comps, SPOST, preseason; with `low` at
+   stages 2 and 4). No candidate list is edited. cs stays forced.
+4. Board rebuilt, board_moves hockey, fv_scale --fit --restate.
+
+What is measured (all on the NEW outcome, classes 2008-19, class-out; 2026-27 outcomes are not read for any choice:
+every 2008-19 window ended by 2025-26)
+- Draft class-out MSE: (a) the old kept set refit on the new outcome, (b) the newly selected set, (c) the old grades as
+  they stood (fit on the old outcome) scored against the new outcome. Per-class difference t for (b) against (a).
+- Stages 1-4 class-out MSE the same way: old kept columns against the new kept columns, both refit on the new outcome
+  and both on the new draft grade's class-out values; and the preseason fits.
+- First 64 picks MSE and the 55+ band for (a) and (b): anything worse at the top is reported.
+- `bm` (draft) and `low` (stages 2, 4): kept or not, with the selection t.
+- Calibration by 5-point band and by position (F / D / G) of the new class-out draft grade on the new outcome.
+- Goalie outcome histogram (is there still no goalie outcome at 35-44).
+- Star% (P of a 60+ outcome): the rung's logistic before and after, the count of 60+ outcomes by position, and the live
+  board's Star% for the top rows.
+- Rungs changed among picks at 40+ on either outcome, biggest movers in the past classes table, top 10 moves on the
+  live board and on the pipeline (headline FV and fvx).
+- data/hockey_prov_fit.json (hockey_prov_refit_pwar): refit only if the CHL season cache can be rebuilt here; the fit
+  reads the same outcome through H.outcome_scale / H.fv_of. Reported before / after class-out MSE against flat and
+  late-slot the way its own fit prints them.
+
+Nothing here can fail the change. A driver that falls out or comes in does so by the selection rule alone.

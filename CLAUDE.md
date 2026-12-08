@@ -475,8 +475,23 @@
   (`DEF` in scripts/cs2_players.py) run `python3 scripts/cs2_players.py --fit` and `scripts/cs2_proj_research.py` the same day.
 - A source that falls back to its cached pull has to say so somewhere a person reads: the CFB consensus page renamed two
   fields on Nov 16 and half of every ranked prospect's grade was three weeks old before the audit found it.
-- Open with Noah: the hockey outcome ladder on the shown pWAR, the CBB bottom rung since two-way contracts, the CFB recruit
-  headline on the index (retests `hockey_outcome_shown_pwar`, `cbb_nba_rung_two_way`, `cfb_recruit_headline_index`).
+- Hockey outcome (Noah's call, Dec 8; `scripts/research/fv_calls_dec08/hockey/`): the prospect outcome ladder is cut on the pWAR
+  the site shows (`pwar`, calibrated), never the raw `pw0`; the rarity cuts (`CUTS`) are unchanged, seasons are scaled to 82 games
+  (`season_games()`: 84 from 2026-27, 71 and 57 in 2019-20 and 2020-21) and the stage input pWAR so far reads the same column. The
+  provisional fit reads the same outcome: its refit needs the CHL seasons (`fv_calls_dec08/hockey/pull_chl.py`, then
+  `python3 scripts/hockey_provisional.py --fit`). Stage 2 lost three drivers on the one-at-a-time rule (retest `hockey_stage2_block`).
+- CFB recruit FV (Noah, Dec 8): a recruit's headline is the index score (`fv` on the rows of data/cfb_recruits.json, `headOf` in
+  scripts/cfb_recruit.mjs: the number the ARK stars are cut on, a mean outcome), shown with Y1 FV (`fvOn`) and On%. The year-1
+  xFV stays as `xfv` for next season's roster (the roster a season ahead in team_builder_next.py) and is not a column; redshirts
+  keep xFV. Class points are sums of FV - 20 (`CLASS_BASIS`, `classFv`; `classXfv` keeps the year-1 sum): on the class score's own
+  test the index sum read t -0.79 and -0.59 against the xFV sum, inside the gate (`scripts/research/fv_calls_dec08/cfb_recruits/`,
+  numbers for the page and Process in data/cfb_recruit_headline.json, written by its `pack.py`). The row breakdown is `whyIdx`.
+- Hockey stage inputs that only carry weight together are offered together on the same rule (`SBLOCK` in hockey_prospects.py:
+  NHLe growth, pro games and the defence flag at stage 2, class-out MSE 68.90 to 66.15, t 4.02).
+- CBB bottom rung (Noah, Dec 8: a games floor): tried in a copy and not applied. 50 NBA games by the registered rule, but the refit
+  on the 2009-16 boards left ranks 26-100 of the 2017-20 boards 5 to 6 under (3 to 4 before); the shipped fit scored on the floored
+  outcome is within 1.5. Patch and ordered commands in `scripts/research/fv_calls_dec08/cbb/`; the chain needs the Barttorvik game
+  logs (cbb-board workflow or Noah's computer). Retest `cbb_nba_rung_two_way`.
 
 ## Mocks, projected trades and UDFAs (audit of Dec 7; `scripts/research/mocks_dec07/`, `prereg.md` first)
 
@@ -758,7 +773,7 @@
 
 - Every board program is ranked in every class, schools with no commit yet too (they share the last rank). Commits only
   On3's team lists name (`data/class_offboard.json`, `scripts/class_offboard.py` from the HS ARK stars packs) count in
-  the commits and star buckets at their HS ARK stars, 1 at the lowest, and xFV 20, so they add no class points: their
+  the commits and star buckets at their HS ARK stars, 1 at the lowest, and FV 20, so they add no class points: their
   points failed held out (`scripts/research/class_unranked_nov28`, t -2.05; a 0.5-star tier t -2.01). `everyClass` in
   `scripts/cfb_recruit.mjs`, `class_ranks` in `scripts/cbb_recruit_fit.py`.
 - classGFX shows leads, visits and offers on every card (`buildClassCard`): a column beside a small class, one-line rows

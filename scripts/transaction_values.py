@@ -8,7 +8,7 @@
   nba          XPM + VORX (static/data/nba-xpm/<latest season>.json)
   nhl          WAR + pWAR (static/data/nhl-war/<latest>.json)
   soccer       GAR, SVAR (static/data/soccer-war/<latest>.json)
-  recruits     ARK stars + FV (year-1 xFV, rounded) from static/data/cfb-recruits.json (full class, future classes) and
+  recruits     ARK stars + FV (CFB: the index score, rounded; the year-1 xFV in a file from before Dec 8 2026) from static/data/cfb-recruits.json (full class, future classes) and
                data/cbb_recruits.json (classes, international); a row that is no recruit (a portal move) takes the board FV
 Rows join by name through scripts/names.py (club from or to checked first, then the name alone when it is unique);
 a pro row with no value this season is left blank.
@@ -140,7 +140,7 @@ def recruit_pool(sport):
         for f in d.get('future') or []:
             rows += [dict(r, cls=f.get('year')) for r in f.get('list') or []]
         return [{'n': r['name'], 'team': r.get('team'), 'pos': r.get('pos'), 'cls': r.get('cls'), 'ark': r.get('ark'),
-                 'fv': None if r.get('xfv') is None else int(round(r['xfv']))} for r in rows]
+                 'fv': None if r.get('fv', r.get('xfv')) is None else int(round(r.get('fv', r.get('xfv'))))} for r in rows]
     d = load('data/cbb_recruits.json') or {}
     rows = []
     for c in d.get('classes') or []:

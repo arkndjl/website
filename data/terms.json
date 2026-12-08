@@ -92,13 +92,26 @@
    "n": "Future Value",
    "d": "A 20-80 grade on what he becomes at his peak. 50 is an average regular, 60 a plus player, 70 a star.",
    "g": "FV (future value)",
-   "inline": true
+   "inline": true,
+   "when": [
+    {
+     "m": "recruit index",
+     "d": "A recruit's FV is the mean outcome of past recruits with his profile, on the 20-80 scale.",
+     "g": "Recruit FV / xFV"
+    }
+   ]
   },
   "xFV": {
    "n": "Expected FV",
-   "d": "A recruit's FV with the chance he never gets on the field counted in.",
+   "d": "What a recruit is expected to be worth in his first year, with a recruit who is not on the board counted at 20.",
    "g": "Recruit FV / xFV",
-   "inline": true
+   "inline": true,
+   "when": [
+    {
+     "m": "CBB board",
+     "d": "A basketball recruit's FV, the mean outcome of recruits at his rank on the CBB board's scale."
+    }
+   ]
   },
   "Y1 FV": {
    "n": "Year 1 FV",

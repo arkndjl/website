@@ -1,0 +1,88 @@
+CFB recruit headline FV on the index score (Noah's call, Dec 8 2026). Registry key cfb_recruit_headline_index.
+Written before the builder was changed and before the class score was rerun. The unchanged builder was run once
+here first (ESPN class lists and rosters only, no CFBD call) and wrote the committed files back byte for byte in
+their numbers (2,716 rows of the 2027 class, 0 xFV changes, 0 class score changes), so every difference after this
+note is the definition.
+
+WHAT CHANGES
+A recruit row keeps three numbers under their own names:
+  fv     the headline: the recruit index score (indexScore() in scripts/cfb_recruit.mjs, the number the ARK stars
+         are already cut on: P(drafted) x FV a drafted recruit of his profile reaches, the rest at 20; a mean
+         outcome on the FV scale). New field. Shown in steps of 1, sorted on, drawn on cards.
+  fvOn   Y1 FV, the grade if he is on the board in year 1. Unchanged.
+  xfv    the year-1 expectation, P(on) x Y1 FV + the rest at 20. Unchanged, kept as a field, no longer the headline.
+pOn, range, pct, path, xnil, why (the click-open breakdown, which explains the year-1 expectation) stay as they are.
+The index needs the fit file and each recruit's inputs (ESPN grade and rank, size, composite, On3 industry rating,
+program), which the builder holds and the committed rows do not carry in full, so the headline cannot be recomputed
+from data/cfb_recruits.json alone; the builder has to run (it does here, 20 s, ESPN only).
+Redshirts (players on a roster with no snaps) keep xFV for next season: that table is a next-season projection
+recalibrated on sitters, not a recruit grade, and the audit found sitters reach less than the index says.
+Order on the class tables: ARK stars, then the headline, then ESPN grade (it was ARK stars, then xFV).
+
+READER MAP (what each reader should read after the change)
+H = headline (index, `fv`), X = year-1 expectation (`xfv`), Y = Y1 FV (`fvOn`)
+ scripts/cfb_recruit.mjs          builder. Rows gain fv. Sorts: H. classParts / classRanks / everyClass / roster:
+                                  class points by the class score test below (H if not worse, else X). Next
+                                  season's roster sim (add[], slotsAv) reads Y and P(on): unchanged. xnil: unchanged.
+ scripts/cfb_recruit_fit.py       fits P(on) and FV if on; its tests are of X and Y. Unchanged (docstrings say xFV
+ data/cfb_recruit_fit.json        of the year-1 hurdle, still true). Stars fallback cuts on year-3 xFV: unchanged.
+ scripts/cfb_recruit_retarget.py  fits the index (data/cfb_recruit_retarget.json): unchanged, now also the headline.
+ data/cfb_recruits.json, static/data/cfb-recruits.json   regenerated; fv on class and future rows, basis flag on top.
+ layouts/shortcodes/cfbrecruits.html   class / future tables: the FV column H (header FV), Y1 FV Y, On%; the why
+                                  popover reads X from its own attribute and says year 1. teams view: Class, Avg,
+                                  Top end, Depth, Top recruits by the class basis. redshirts view: X, unchanged.
+                                  model view: describes the year-1 hurdle (X, Y): labels stay xFV, one line added
+                                  for the headline's calibration read from the retarget file if it carries one.
+ layouts/partials/rcgfx.html      carries stars, range, lean: no FV. Unchanged. hsark / recpos: no FV. Unchanged.
+ assets/js/gfx.js buildRCard      FV tile: the FV column (H) with Y1 FV under it; FV INPUTS (why) is the year-1
+                                  breakdown and is labelled so. Table GFX columns: FV in place of xFV.
+ assets/js/gfx.js buildClassCard / class rankings card   AVG FV label and top commits' numbers by the class basis.
+ layouts/partials/classdrop.html  class dropdown rows: f = H, y = Y; column label FV.
+ scripts/class_cards.py           static/data/classes/cfb.json: f = H (rounded), fx = H (sort), y = Y; team s / avg
+                                  from the builder's class basis.
+ scripts/team_builder_next.py     targets (pot_row), class and later-class lists: fv = H, y1 = Y. Roster by season
+                                  rows (ros, the depth order a season ahead): X, the year-1 team value. Strength
+                                  itself reads the composite (team_years.cfb_value) and Y x P(on): unchanged.
+ scripts/team_years.py            reads the composite, not xFV. Unchanged.
+ scripts/fetch_cfb.mjs, cfb_transfer.mjs   next season's depth: Y and P(on). Unchanged.
+ scripts/recruit_news.py, player_moves.py, transaction_values.py   the FV beside a recruit's move: H.
+ layouts/shortcodes/recruitnews.html   hover text of that column: H.
+ scripts/agencies.py              a recruit client's fv (talent, Breakout+ is board players only): H.
+ layouts/shortcodes/arklist.html  recruit rows' Grade: FV H.
+ scripts/news.py                  recruit weights read ARK stars and the moves files, no xFV. Unchanged.
+ scripts/search_index.py          names and tabs only. Unchanged.
+ scripts/board_moves.py           no recruit board. Unchanged.
+ scripts/sanity.py, data/sanity.json   generic table checks (flattened, piled, emptied); no recruit expectation
+                                  names xfv. A new column is not a flag. Unchanged.
+ scripts/class_offboard.py        names only. Off-board commits stay at the floor in whichever basis: no points.
+ scripts/recruit_commit_fit.py, recruit_pos.py, nil_deal_scan.py, recruit_age.py   names / status only. Unchanged.
+ scripts/research/class_score_nov26/cfb_build.py   reads live xfv for its history map: left on xfv (it is the
+                                  record of that study); the rerun here builds both maps.
+ data/terms.json                  FV on /arkboard/cfb/ recruit tables, xFV, Y1 FV hovers: FV = the index mean
+                                  outcome for a recruit; xFV = the year-1 expectation.
+ scripts/library_glossary.py      "Recruit FV / xFV" and "Class score" entries; scripts/gfx_terms/fv.py cards
+ research/library_adds/fv.json    (xfv, stars, plus5, class score): headline lists by H, formula lines for both.
+ research/bysport.json            CFB recruits paragraph.
+ docs/rules/boards.md, CLAUDE.md  the column order line and the audit section.
+
+CLASS SCORE (the gate in the retest entry: held-out team value not worse, t > -2, before class points move)
+Design: the value-basis test of scripts/research/class_score_nov26/round4.py, unchanged. History points for every
+commit of classes 2009-22 are the live points mapped from his composite rating and program level (bin means,
+interpolated), once from the live xFV - 20 (the plain base, as shipped) and once from the live index - 20. Both
+designs of that study, leave one class (season) out, t clustered by program:
+  roster  season rating z on the four classes on the roster, controls two prior ratings, baseline, level (primary;
+          the design the Process entry quotes)
+  class   mean rating z over the three seasons after signing, round-2 controls
+Form: index sum in place of the xFV sum. Reported both ways with RMSE, t and folds improved, and the blend.
+Rule: class points switch to the index if t > -2 in the roster design and in the class design. If either is at or
+under -2 the class points stay the xFV sum, the class table says so in its status bar hover, and the Class column's
+hover names the year-1 basis.
+Secondary, reported and not decisive: on the audit's held-out 2011-19 signee rows (idx and x1 both refit leaving the
+class out), class sums of idx - 20 against x1 - 20 as predictors of the class's summed realized FV over the floor
+(per-class correlation across programs), since the composite map above cannot see what the index adds beyond the
+composite.
+
+MEASURED ON THE LIVE BOARD (no gate, reported)
+Before / after headline by ARK tier of the 2027 class (5-star+, 5, 4, 3) against the tier outcomes in
+data/cfb_recruit_retarget.json; the ten largest recruit moves in headline and in class rank; class rank moves if
+the points switch. Anything that reads worse is reported. No 2026-27 outcome is read anywhere.

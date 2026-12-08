@@ -1,0 +1,188 @@
+cuts old [[80, 4.05], [75, 3.78], [70, 3.3], [65, 2.98], [60, 2.27], [55, 1.71], [50, 1.05], [45, 0.66], [40, 0.28]]
+cuts new [[80, 4.76], [75, 4.5], [70, 4.09], [65, 3.6], [60, 2.72], [55, 1.97], [50, 1.24], [45, 0.79], [40, 0.36]]
+{
+ "oldKept": [
+  "ls",
+  "ls2",
+  "D",
+  "G",
+  "nhle",
+  "bm",
+  "cs"
+ ],
+ "newKept": [
+  "ls",
+  "ls2",
+  "D",
+  "G",
+  "nhle",
+  "bm",
+  "cs"
+ ],
+ "mse_old_model_old_outcome": 86.75,
+ "mse_old_grades_new_outcome": 85.97,
+ "mse_old_kept_refit_new_outcome": 85.64,
+ "mse_new_kept_new_outcome": 85.64,
+ "new_vs_old_kept": {
+  "gain": 0.0,
+  "t": 0.0,
+  "wins": 0,
+  "of": 12
+ },
+ "refit_vs_old_grades": {
+  "gain": 0.333,
+  "t": 1.12,
+  "wins": 8,
+  "of": 12
+ },
+ "top64": {
+  "old_grades": 106.69,
+  "old_kept": 105.85,
+  "new_kept": 105.85,
+  "refit_vs_old_grades": {
+   "gain": 0.839,
+   "t": 1.7,
+   "wins": 8,
+   "of": 12
+  }
+ },
+ "ev_new": {
+  "nhle": {
+   "gain": 3.367,
+   "t": 4.24,
+   "wins": 10,
+   "of": 12
+  },
+  "bm": {
+   "gain": 0.555,
+   "t": 3.52,
+   "wins": 10,
+   "of": 12
+  },
+  "chl1": {
+   "gain": 0.183,
+   "t": 1.66,
+   "wins": 9,
+   "of": 12
+  },
+  "cs": {
+   "gain": 0.164,
+   "t": 1.4,
+   "wins": 8,
+   "of": 12
+  }
+ },
+ "coef_old": {
+  "const": 57.2912,
+  "ls": -7.085,
+  "ls2": -0.0054,
+  "D": 0.9822,
+  "G": 3.5313,
+  "nhle": 5.421,
+  "bm": 1.2035,
+  "cs": 1.0491
+ },
+ "coef_new": {
+  "const": 57.5987,
+  "ls": -7.0706,
+  "ls2": -0.0007,
+  "D": -0.1614,
+  "G": 3.0589,
+  "nhle": 5.4727,
+  "bm": 1.247,
+  "cs": 1.4225
+ },
+ "band55+_old_grades": {
+  "n": 38,
+  "given": 62.06,
+  "became": 62.03,
+  "mse": 75.68
+ },
+ "band55+_new": {
+  "n": 40,
+  "given": 62.12,
+  "became": 61.64,
+  "mse": 81.19
+ }
+}
+stage 1 {"n": 2541, "oldKept": ["fv0", "nh", "wjc", "G", "nh_na", "nhgrow", "gsvc"], "newKept": ["fv0", "nh", "wjc", "G", "nh_na", "nhgrow", "gsvc"], "mse_old_model_old_outcome": 78.48, "mse_old_grades_new_outcome": 76.68, "mse_old_kept_refit_new_outcome": 76.84, "mse_new_kept_new_outcome": 76.84, "new_vs_old_kept": {"gain": 0.0, "t": 0.0, "wins": 0, "of": 12}, "top64_old_kept": 93.02, "top64_new_kept": 93.02, "ev_new": {"nhgrow": {"gain": 2.639, "t": 4.34, "wins": 10, "of": 12}, "gsvc": {"gain": 0.381, "t": 2.83, "wins": 9, "of": 12}, "D": {"gain": 0.255, "t": 1.02, "wins": 8, "of": 12}, "gp": {"gain": 0.142, "t": 0.97, "wins": 7, "of": 12}, "pro": {"gain": -0.057, "t": -1.13, "wins": 4, "of": 12}}, "band55+_old_kept": {"n": 46, "given": 62.69, "became": 62.3, "mse": 71.27}, "band55+_new_kept": {"n": 46, "given": 62.69, "became": 62.3, "mse": 71.27}, "pre": {"mse_old_kept": 75.13, "mse_new_kept": 75.13, "new_vs_old_kept": {"gain": 0.0, "t": 0.0, "wins": 0, "of": 12}, "ev_pnS": {"gain": 1.715, "t": 2.92, "wins": 9, "of": 12}}}
+stage 2 {"n": 2541, "oldKept": ["fv0", "nh", "wjc", "G", "low", "nh_na", "nhgrow", "progp", "D", "gsvc"], "newKept": ["fv0", "nh", "wjc", "G", "low", "nh_na", "gsvc"], "mse_old_model_old_outcome": 67.6, "mse_old_grades_new_outcome": 66.43, "mse_old_kept_refit_new_outcome": 66.15, "mse_new_kept_new_outcome": 68.9, "new_vs_old_kept": {"gain": -2.75, "t": -4.02, "wins": 2, "of": 12}, "top64_old_kept": 77.04, "top64_new_kept": 81.45, "ev_new": {"low": {"gain": 0.946, "t": 3.96, "wins": 9, "of": 12}, "nhgrow": {"gain": 0.823, "t": 1.9, "wins": 9, "of": 12}, "progp": {"gain": 0.386, "t": 1.12, "wins": 8, "of": 12}, "gsvc": {"gain": 1.127, "t": 7.39, "wins": 12, "of": 12}, "D": {"gain": 0.411, "t": 1.73, "wins": 9, "of": 12}, "gp": {"gain": -0.0, "t": -0.0, "wins": 6, "of": 12}, "pro": {"gain": -0.079, "t": -0.52, "wins": 8, "of": 12}, "ahls": {"gain": 0.399, "t": 1.72, "wins": 8, "of": 12}}, "band55+_old_kept": {"n": 51, "given": 64.79, "became": 61.11, "mse": 65.4}, "band55+_new_kept": {"n": 53, "given": 65.66, "became": 61.35, "mse": 81.32}, "pre": {"mse_old_kept": 60.99, "mse_new_kept": 62.65, "new_vs_old_kept": {"gain": -1.665, "t": -3.18, "wins": 3, "of": 12}, "ev_pnS": {"gain": 6.241, "t": 4.09, "wins": 11, "of": 12}}}
+stage 3 {"n": 2417, "oldKept": ["fv0", "nany", "nh", "G", "progp", "D", "age", "nh_na", "comp", "nhgrow", "gsvc"], "newKept": ["fv0", "nany", "nh", "G", "progp", "age", "D", "nh_na", "comp", "nhgrow", "gsvc"], "mse_old_model_old_outcome": 50.42, "mse_old_grades_new_outcome": 49.62, "mse_old_kept_refit_new_outcome": 49.31, "mse_new_kept_new_outcome": 49.31, "new_vs_old_kept": {"gain": 0.0, "t": 0.21, "wins": 4, "of": 12}, "top64_old_kept": 67.66, "top64_new_kept": 67.66, "ev_new": {"nhgrow": {"gain": 0.876, "t": 3.06, "wins": 9, "of": 12}, "progp": {"gain": 1.36, "t": 5.48, "wins": 11, "of": 12}, "comp": {"gain": 1.762, "t": 2.37, "wins": 9, "of": 12}, "gsvc": {"gain": 0.605, "t": 3.09, "wins": 9, "of": 12}, "D": {"gain": 0.429, "t": 2.29, "wins": 9, "of": 12}, "gp": {"gain": -0.022, "t": -0.49, "wins": 7, "of": 12}, "pro": {"gain": 0.071, "t": 0.79, "wins": 8, "of": 12}}, "band55+_old_kept": {"n": 15, "given": 61.09, "became": 57.59, "mse": 50.22}, "band55+_new_kept": {"n": 15, "given": 61.09, "became": 57.59, "mse": 50.22}}
+stage 4 {"n": 2316, "oldKept": ["fv0", "nany", "war", "nh", "G", "low", "D", "gp", "age", "dur", "comp", "gsvc"], "newKept": ["fv0", "nany", "war", "nh", "low", "G", "D", "age", "dur", "comp", "gsvc"], "mse_old_model_old_outcome": 33.05, "mse_old_grades_new_outcome": 32.41, "mse_old_kept_refit_new_outcome": 31.42, "mse_new_kept_new_outcome": 31.41, "new_vs_old_kept": {"gain": 0.005, "t": 0.1, "wins": 5, "of": 12}, "top64_old_kept": 41.11, "top64_new_kept": 41.08, "ev_new": {"low": {"gain": 0.823, "t": 7.31, "wins": 12, "of": 12}, "comp": {"gain": 0.91, "t": 4.71, "wins": 11, "of": 12}, "gsvc": {"gain": 0.327, "t": 2.23, "wins": 10, "of": 12}, "D": {"gain": 0.4, "t": 2.45, "wins": 9, "of": 12}, "gp": {"gain": 0.024, "t": 0.33, "wins": 9, "of": 12}, "pro": {"gain": 0.091, "t": 1.06, "wins": 8, "of": 12}, "dur": {"gain": 0.261, "t": 2.78, "wins": 9, "of": 12}}, "band55+_old_kept": {"n": 14, "given": 60.34, "became": 58.02, "mse": 54.63}, "band55+_new_kept": {"n": 14, "given": 60.73, "became": 58.02, "mse": 54.12}, "pre": {"mse_old_kept": 28.28, "mse_new_kept": 28.22, "new_vs_old_kept": {"gain": 0.058, "t": 2.82, "wins": 10, "of": 12}, "ev_pnS": {"gain": 3.194, "t": 4.3, "wins": 10, "of": 12}}}
+
+calibration all
+  {'band': '20-24', 'n': 792, 'given': 22.9, 'became': 23.5, 'diff': 0.52, 't': 1.84, 'p40': 0.044, 'p50': 0.009, 'p60': 0.0}
+  {'band': '25-29', 'n': 809, 'given': 27.3, 'became': 26.7, 'diff': -0.55, 't': -1.35, 'p40': 0.115, 'p50': 0.042, 'p60': 0.007}
+  {'band': '30-34', 'n': 452, 'given': 32.1, 'became': 31.5, 'diff': -0.57, 't': -0.56, 'p40': 0.232, 'p50': 0.075, 'p60': 0.011}
+  {'band': '35-39', 'n': 221, 'given': 37.3, 'became': 37.8, 'diff': 0.57, 't': 0.82, 'p40': 0.421, 'p50': 0.145, 'p60': 0.032}
+  {'band': '40-44', 'n': 128, 'given': 42.2, 'became': 43.3, 'diff': 1.16, 't': 0.55, 'p40': 0.664, 'p50': 0.305, 'p60': 0.055}
+  {'band': '45-49', 'n': 61, 'given': 47.3, 'became': 48.5, 'diff': 1.17, 't': 1.21, 'p40': 0.836, 'p50': 0.508, 'p60': 0.066}
+  {'band': '50-54', 'n': 38, 'given': 52.1, 'became': 51.7, 'diff': -0.41, 't': -0.86, 'p40': 0.947, 'p50': 0.553, 'p60': 0.211}
+  {'band': '55-59', 'n': 17, 'given': 57.4, 'became': 58.8, 'diff': 1.35, 't': 0.38, 'p40': 0.941, 'p50': 0.882, 'p60': 0.471}
+  {'band': '60+', 'n': 23, 'given': 65.6, 'became': 63.8, 'diff': -1.82, 't': -1.16, 'p40': 1.0, 'p50': 1.0, 'p60': 0.696}
+
+calibration F
+  {'band': '20-24', 'n': 337, 'given': 23.1, 'became': 23.5, 'diff': 0.42, 't': 1.24, 'p40': 0.053, 'p50': 0.006, 'p60': 0.0}
+  {'band': '25-29', 'n': 476, 'given': 27.3, 'became': 26.9, 'diff': -0.47, 't': -0.71, 'p40': 0.134, 'p50': 0.04, 'p60': 0.004}
+  {'band': '30-34', 'n': 267, 'given': 32.1, 'became': 31.1, 'diff': -1.0, 't': -0.83, 'p40': 0.232, 'p50': 0.086, 'p60': 0.011}
+  {'band': '35-39', 'n': 149, 'given': 37.2, 'became': 37.4, 'diff': 0.15, 't': -0.5, 'p40': 0.416, 'p50': 0.161, 'p60': 0.04}
+  {'band': '40-44', 'n': 88, 'given': 42.0, 'became': 44.4, 'diff': 2.36, 't': 1.21, 'p40': 0.693, 'p50': 0.375, 'p60': 0.068}
+  {'band': '45-49', 'n': 40, 'given': 47.4, 'became': 49.4, 'diff': 2.0, 't': 0.94, 'p40': 0.875, 'p50': 0.55, 'p60': 0.075}
+  {'band': '50-54', 'n': 26, 'given': 52.0, 'became': 53.2, 'diff': 1.19, 't': 0.27, 'p40': 0.962, 'p50': 0.615, 'p60': 0.231}
+  {'band': '55-59', 'n': 16, 'given': 57.6, 'became': 59.0, 'diff': 1.43, 't': 0.37, 'p40': 0.938, 'p50': 0.875, 'p60': 0.5}
+  {'band': '60+', 'n': 20, 'given': 65.6, 'became': 65.0, 'diff': -0.63, 't': -0.04, 'p40': 1.0, 'p50': 1.0, 'p60': 0.75}
+
+calibration D
+  {'band': '20-24', 'n': 356, 'given': 22.6, 'became': 23.3, 'diff': 0.72, 't': 1.61, 'p40': 0.042, 'p50': 0.008, 'p60': 0.0}
+  {'band': '25-29', 'n': 231, 'given': 27.2, 'became': 26.1, 'diff': -1.05, 't': -1.46, 'p40': 0.082, 'p50': 0.026, 'p60': 0.0}
+  {'band': '30-34', 'n': 140, 'given': 32.0, 'became': 32.1, 'diff': 0.1, 't': 0.25, 'p40': 0.25, 'p50': 0.036, 'p60': 0.007}
+  {'band': '35-39', 'n': 58, 'given': 37.4, 'became': 39.3, 'diff': 1.9, 't': 1.93, 'p40': 0.466, 'p50': 0.086, 'p60': 0.0}
+  {'band': '40-44', 'n': 37, 'given': 42.6, 'became': 41.3, 'diff': -1.23, 't': -0.96, 'p40': 0.622, 'p50': 0.135, 'p60': 0.0}
+  {'band': '45-49', 'n': 21, 'given': 47.2, 'became': 46.8, 'diff': -0.41, 't': 0.18, 'p40': 0.762, 'p50': 0.429, 'p60': 0.048}
+  {'band': '50-54', 'n': 12, 'given': 52.2, 'became': 48.3, 'diff': -3.9, 't': -1.85, 'p40': 0.917, 'p50': 0.417, 'p60': 0.167}
+
+calibration G
+  {'band': '20-24', 'n': 99, 'given': 23.7, 'became': 23.8, 'diff': 0.13, 't': 0.07, 'p40': 0.02, 'p50': 0.02, 'p60': 0.0}
+  {'band': '25-29', 'n': 102, 'given': 27.3, 'became': 27.5, 'diff': 0.21, 't': 0.03, 'p40': 0.098, 'p50': 0.088, 'p60': 0.039}
+  {'band': '30-34', 'n': 45, 'given': 32.0, 'became': 31.8, 'diff': -0.16, 't': 0.41, 'p40': 0.178, 'p50': 0.133, 'p60': 0.022}
+  {'band': '35-39', 'n': 14, 'given': 36.8, 'became': 36.2, 'diff': -0.54, 't': -0.32, 'p40': 0.286, 'p50': 0.214, 'p60': 0.071}
+
+F all {'n': 1419, 'given': 31.08, 'became': 31.08, 'diff': 0.0, 't': 0.01, 'before_diff': -0.0, 'before_t': -0.01}
+F 40+ {'n': 190, 'given': 48.31, 'became': 50.05, 'diff': 1.74, 't': 1.62, 'before_diff': 0.78, 'before_t': 0.71}
+F first 64 {'n': 460, 'given': 40.52, 'became': 41.15, 'diff': 0.52, 't': 0.81, 'before_diff': -0.05, 'before_t': -0.09}
+D all {'n': 859, 'given': 28.42, 'became': 28.42, 'diff': -0.04, 't': -0.11, 'before_diff': -0.04, 'before_t': -0.1}
+D 40+ {'n': 74, 'given': 46.51, 'became': 44.76, 'diff': -2.14, 't': -2.26, 'before_diff': 0.18, 'before_t': 0.14}
+D first 64 {'n': 255, 'given': 37.4, 'became': 37.23, 'diff': -0.31, 't': -0.48, 'before_diff': 0.67, 'before_t': 0.89}
+G all {'n': 263, 'given': 27.39, 'became': 27.42, 'diff': -0.01, 't': -0.02, 'before_diff': -0.01, 'before_t': -0.01}
+G 40+ {'n': 3, 'given': 41.45, 'became': 36.71, 'diff': -4.74, 't': -0.4, 'before_diff': -4.89, 'before_t': -0.41}
+G first 64 {'n': 50, 'given': 34.2, 'became': 34.09, 'diff': 0.57, 't': 0.33, 'before_diff': 0.55, 'before_t': 0.32}
+
+{"r": 0.989, "n40": 562, "rung_changed_40+": 161, "skaters_n40": 537, "skaters_rung_changed_40+": 161, "moved5": 94, "moved10": 9, "F": {"n": 1419, "mean": [30.58, 31.08], "40+": [343, 362], "50+": [141, 173], "60+": [41, 49], "70+": [7, 11]}, "D": {"n": 859, "mean": [29.1, 28.42], "40+": [170, 150], "50+": [74, 42], "60+": [13, 5], "70+": [4, 0]}, "G": {"n": 263, "mean": [27.42, 27.42], "40+": [25, 25], "50+": [21, 21], "60+": [7, 7], "70+": [2, 2]}, "goalie_hist": {"old": {"20": 141, "25": 0, "30": 97, "35": 0, "40": 2, "45": 2, "50": 8, "55": 6, "60": 4, "65": 1, "70": 1, "75": 0, "80": 1}, "new": {"20": 141, "25": 0, "30": 97, "35": 0, "40": 2, "45": 2, "50": 8, "55": 6, "60": 4, "65": 1, "70": 1, "75": 0, "80": 1}}, "skater_hist": {"old": {"20": 1134, "25": 0, "30": 521, "35": 110, "40": 189, "45": 109, "50": 107, "55": 54, "60": 32, "65": 11, "70": 6, "75": 2, "80": 3}, "new": {"20": 1134, "25": 0, "30": 512, "35": 120, "40": 189, "45": 108, "50": 107, "55": 54, "60": 32, "65": 11, "70": 6, "75": 2, "80": 3}}, "goalie_changed": 23}
+   ['Quinn Hughes', 2018, 7, 'D', 78, 61]
+   ['Adam Fox', 2016, 66, 'D', 80, 64]
+   ['Auston Matthews', 2016, 1, 'C', 65, 80]
+   ['Rasmus Ristolainen', 2013, 8, 'D', 55, 43]
+   ['Steven Stamkos', 2008, 1, 'C', 61, 73]
+   ['Jason Robertson', 2017, 39, 'LW', 69, 80]
+   ['Josh Norris', 2017, 19, 'C', 43, 54]
+   ['Rasmus Dahlin', 2018, 1, 'D', 71, 60]
+   ['Erik Karlsson', 2008, 15, 'D', 70, 60]
+   ['Vladimir Tarasenko', 2010, 16, 'RW', 58, 67]
+   ['Robert Thomas', 2017, 20, 'C', 70, 61]
+   ['Damon Severson', 2012, 60, 'D', 50, 41]
+   ['Noah Dobson', 2018, 12, 'D', 62, 53]
+   ['Cale Makar', 2017, 4, 'D', 74, 65]
+   ['Filip Hronek', 2016, 53, 'D', 52, 43]
+   ['Mikhail Sergachev', 2016, 9, 'D', 59, 51]
+   ['Brandon Pirri', 2009, 59, 'C', 38, 46]
+   ['Andreas Athanasiou', 2012, 110, 'C/LW', 43, 51]
+   ['Bowen Byram', 2019, 4, 'D', 48, 40]
+   ['Patrik Laine', 2016, 2, 'RW', 50, 57]
+   ['Darnell Nurse', 2013, 7, 'D', 48, 41]
+   ['Evgeny Kuznetsov', 2010, 26, 'C', 61, 54]
+   ['Moritz Seider', 2019, 6, 'D', 60, 53]
+   ['Zach Hyman', 2010, 123, 'C', 35, 42]
+   ['Eric Gelinas', 2009, 54, 'D', 45, 38]
+
+rungs {"old": {"p30": [0.2713, 0.2173], "p40": [-1.6077, 0.1865], "p50": [-2.8474, 0.1558], "p60": [-4.9274, 0.1669]}, "new": {"p30": [0.255, 0.2151], "p40": [-1.6264, 0.1882], "p50": [-2.9242, 0.1662], "p60": [-4.9103, 0.1645]}, "n60": [61, 61], "at": {"30": {"p30": [0.567, 0.563], "p40": [0.167, 0.164], "p50": [0.055, 0.051], "p60": [0.007, 0.007]}, "40": {"p30": [0.92, 0.917], "p40": [0.564, 0.564], "p50": [0.216, 0.221], "p60": [0.037, 0.037]}, "45": {"p30": [0.972, 0.97], "p40": [0.767, 0.768], "p50": [0.375, 0.394], "p60": [0.081, 0.08]}, "50": {"p30": [0.99, 0.99], "p40": [0.893, 0.895], "p50": [0.567, 0.599], "p60": [0.169, 0.165]}, "55": {"p30": [0.997, 0.996], "p40": [0.955, 0.956], "p50": [0.74, 0.774], "p60": [0.32, 0.31]}, "60": {"p30": [0.999, 0.999], "p40": [0.982, 0.982], "p50": [0.861, 0.887], "p60": [0.52, 0.506]}, "65": {"p30": [1.0, 1.0], "p40": [0.993, 0.993], "p50": [0.931, 0.947], "p60": [0.714, 0.7]}}, "p60_logloss_in_sample": {"old": 0.071, "new": 0.0714}}
+board not rebuilt yet

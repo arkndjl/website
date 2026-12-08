@@ -1897,7 +1897,7 @@
     var cbb = !!D, open = !!rc.o, nameC = cells[nameI >= 0 ? nameI : 1], name = nameC && nameC.querySelector('button.cfb__who, b') ? pcName(row, nameI >= 0 ? nameI : 1) : nameC ? pcCell(nameC).t : '';
     var posI = gi(POS_COL), pOf = function (r) { var c = r.cells[posI]; if (!c) return ''; c = c.cloneNode(true); pcPosTrim(c); return txt(c); };
     var posT = posI >= 0 ? pOf(row) : '', team = open ? '' : ct(TEAM_COL), conf = open ? '' : ct(/^conf$/i);
-    var fv = cbb ? D.fv : cn(/^xfv/i), alt = cbb ? (D.y1fv != null ? ['Y1 FV', D.y1fv] : D.fvIf != null ? ['IF NBA', D.fvIf] : null) : (cn(/^y1 fv$/i) != null ? ['Y1 FV', cn(/^y1 fv$/i)] : null);
+    var fv = cbb ? D.fv : cn(/^fv$/i) != null ? cn(/^fv$/i) : cn(/^xfv/i), alt = cbb ? (D.y1fv != null ? ['Y1 FV', D.y1fv] : D.fvIf != null ? ['IF NBA', D.fvIf] : null) : (cn(/^y1 fv$/i) != null ? ['Y1 FV', cn(/^y1 fv$/i)] : null);
     if (fv == null) return null;
     var lo = cbb ? D.q10 : rc.g && rc.g[0], hi = cbb ? D.ceil : rc.g && rc.g[1];
     var home = (cbb ? D.home : ct(/^home$/i)) || '', hs = cbb && D.hs ? D.hs : '', age = rc.ag != null ? rc.ag : cbb ? D.age : null, ar = typeof rc.ar === 'number' ? rc.ar : null;
@@ -2754,7 +2754,7 @@
     var F = await frame(2160, 2700, (yr ? yr + ' ' : '') + base + cv, win.getAttribute('data-gfx-date'), tabLink(win));
     var g = F.g, D = rows.map(function (r) { return JSON.parse(r.getAttribute('data-cr')); });
     var logos = await Promise.all(rows.map(function (r) { var im = r.querySelector('img.cfb__logo'); return loadImg(im && im.getAttribute('src')); }));
-    var clsT = win.querySelector('table[data-cls-src]'), avgH = clsT && /cbb/.test(clsT.getAttribute('data-cls-src')) ? 'AVG FV' : 'AVG xFV', scH = (txt(win.querySelector('thead th:nth-child(4)')) || 'CLASS').toUpperCase();   // CBB recruits are graded on FV, CFB on xFV
+    var clsT = win.querySelector('table[data-cls-src]'), avgH = (clsT && /cbb/.test(clsT.getAttribute('data-cls-src'))) || /(^|\s)Avg FV(\s|$)/.test(Array.prototype.map.call(win.querySelectorAll('thead th'), txt).join('  ')) ? 'AVG FV' : 'AVG xFV', scH = (txt(win.querySelector('thead th:nth-child(4)')) || 'CLASS').toUpperCase();   // CBB recruits are graded on FV, CFB on xFV
     // columns right to left: [header, width, value, colour, star header]
     var cols = [
       [scH, 185, function (d) { return d.s.toFixed(1); }, C.teal, 0, 1],
@@ -2810,7 +2810,7 @@
       g.font = sz + 'px ' + FONT; g.fillStyle = C.white;
       g.fillText(fit(g, txt(r.querySelector('.cfb__team')) || txt(r.cells[1]), numsLeft - 24 - x), x, l1);
       // the three best commits: ARK stars, name, position, FV
-      var top = (d.top || []).slice(0, 3).map(function (t) { return Array.isArray(t) ? t : [t.name, t.pos, t.xfv, t.ark]; }), tw3 = (right - x) / 3, fs = Math.max(26, Math.min(36, Math.round(rh * 0.23))), ss = Math.max(14, Math.floor(fs * 0.62 / 7) * 7), sg = 3;
+      var top = (d.top || []).slice(0, 3).map(function (t) { return Array.isArray(t) ? t : [t.name, t.pos, t.fv != null ? t.fv : t.xfv, t.ark]; }), tw3 = (right - x) / 3, fs = Math.max(26, Math.min(36, Math.round(rh * 0.23))), ss = Math.max(14, Math.floor(fs * 0.62 / 7) * 7), sg = 3;
       top.forEach(function (t, k) {
         var tx = Math.round(x + k * tw3), a = t[3] || 0, five = Math.min(a, 5), col = a > 5 ? PT[1] : PLAT;
         var sx = tx + 5 * (ss + sg) + 2, sy0 = Math.round(l2 - ss / 2);
@@ -2920,7 +2920,7 @@
     }
     tileRow([[String(d.a6 || 0), '5', PT[1], 2, PT[1]], [String(d.ah || 0), '4.5-5', C.lilac, 1], [String(d.am || 0), '3-4', C.lilac, 1], [String(d.al || 0), '0-2.5', C.lilac, 1]], y);
     y += th + 8;
-    tileRow([[String(d.n), 'COMMITS', C.lilac], [d.avg != null ? d.avg.toFixed(1) : '–', /cbb/.test(src) ? 'AVG FV' : 'AVG xFV', C.lilac], [d.te ? '#' + d.te : '–', 'TOP END', C.lilac], [d.dp ? '#' + d.dp : '–', 'DEPTH', C.lilac]], y);
+    tileRow([[String(d.n), 'COMMITS', C.lilac], [d.avg != null ? d.avg.toFixed(1) : '–', /cbb/.test(src) || data.basis === 'fv' ? 'AVG FV' : 'AVG xFV', C.lilac], [d.te ? '#' + d.te : '–', 'TOP END', C.lilac], [d.dp ? '#' + d.dp : '–', 'DEPTH', C.lilac]], y);
     y += th + 16;
     // position groups: commits, FV points as a bar against the class's biggest group, mean FV (two columns when leads or visits need the room)
     var G = d.g || [], top = Math.max.apply(null, G.map(function (q) { return q[2]; }).concat([1])), gcols = pipeLeft && G.length > 4 ? 2 : 1;

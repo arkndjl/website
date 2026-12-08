@@ -1,0 +1,68 @@
+FV calls, Dec 8 2026, CBB: the bottom rung of the outcome scale takes a games floor (registry key cbb_nba_rung_two_way)
+Written before any count by games was run and before any model was scored under a floor.
+
+What I knew when writing this: the Dec 7 audit's summary figures only (NBA players a college exit class 59.7 in
+2009-15 and 88.3 in 2017-20, undrafted 16 to 39, careers under 50 games 16 to 35), so I knew 50 games would leave
+about 53 a class in 2017-20 against a target of about 60, a gap near 11%. No other floor had been counted.
+
+1. The change (Noah's call, Dec 8, a definition, no gate decides whether it happens)
+   Today any NBA game makes a career FV 30 or better (cbb_link.TIERS 30 "reached the NBA", games >= 1; cbb_fit.xpm_fv,
+   peak_h, scale_h, xpm_scale read the same test). After: 30 or better needs G NBA regular-season games; a career under
+   G games is a 20, the same as a career with none. Nothing above the rung changes its test (35 stays 100 games).
+
+2. The measure: games, not minutes. The ladder's next rung is already in games (100), the audit's cut was in games,
+   and the careers file carries games. Minutes are in the kit's season table and are reported beside the choice only.
+
+3. The size of G, fixed here
+   N0 = players a class with one NBA game or more, college exits 2009-15 (seven classes), career games as the kit
+        has them (through 2025-26). This is the rung's rarity before two-way contracts.
+   c(G) = players a class with G career games or more, college exits 2017-20 (four classes), same file.
+   G* = the whole number G whose c(G) is nearest N0.
+   Round number: 50 games (the audit's cut) is taken if |c(50) / N0 - 1| is within about 10%, which I fix as under
+   12.5% because the caller who set the rule wrote it with the audit's 53 against 60 in hand. If 50 misses that, G is
+   the multiple of 5 nearest G*. G* and its nearest multiple of 5 are reported either way with the same count tables,
+   so the stricter reading (10.0%) can be taken by changing one constant.
+   Reported beside it, deciding nothing: the same counts on games in the first six seasons after college for both
+   eras (the 2017-20 careers are still running and the 2009-15 ones are not), and the counts by minutes.
+
+4. Careers still running: the same horizon rule the outcome already uses
+   cbb_fit.horizon_fv gives a career the FV of its best three of its first h NBA seasons, h = min(6, 2026 - last
+   college season), no outcome under h = 3, each h on its own scale: scale_h sets every XPM cut so that as many
+   2008-16 exits reach it in their first h seasons as reached the rung over the whole career.
+   The floor follows that rule exactly. On horizon h a career is 30 or better only with G_h games or more in its
+   first h NBA seasons, where G_h is the games count that as many 2008-16 exits reached in their first h seasons as
+   reached G over the whole career (ties: the largest such count). So a 2023 exit is held to the three-season
+   equivalent of G, not to G, and a 2021 exit to the five-season one. Exits of 2024 on have no horizon outcome, as today.
+   The whole-career outcome (xpm_fv, the role tier) uses career games >= G. For an exit after 2020 a past board shows
+   an outcome only once it is above 20, as today, so a recent player short of G shows no outcome yet, not a 20.
+   The careers file gets each career's games by NBA season (`gy`) from the same table `games` is summed from
+   (cbb_careers_kit.py and cbb_link.py).
+
+5. Readers, all moved together or none: cbb_link.TIERS / tier, cbb_careers_kit.py, cbb_fit.py (xpm_scale, xpm_fv,
+   peak_h, scale_h, horizon_fv, fv_table, the hurdle's P(NBA) = P(30+)), cbb_draftday.py, cbb_intl.py
+   (college_board_rows through xpm_fv, and its own internationals' outcome if it tests games), cbb_recruit_fit.py
+   (tier_of and the kit's realized_fv), fv_dist_fit.py --cbb and its `low` block (through cbb-past.json and
+   calib), cbb_live_cal.py / cbb_past_end.py / cbb_live_backtest.py (through horizon_fv and xpm_fv), and the research
+   copies cbb_fv_core.py and cbb_scale_proj_research.py.
+
+6. What is refit and how
+   cbb_fit.py as it is: drivers reselected by its own rule (backward elimination on player folds, nested class folds
+   for the out-of-fold grades), penalties by the same CV, cuts, shrink, emap, calib. Then cbb_draftday.py, fv_dist_fit
+   --cbb, then cbb_live_cal.py and cbb_past_end.py where the game logs exist. No driver is added or forced.
+
+7. What is measured, before (shipped fit, old outcome) and after (refit, new outcome); a middle column, the shipped
+   fit scored on the new outcome, shows what the definition alone does
+   a. players a class at 30+, 35+, 40+, 50+ by exit year 2009-20, career and six-season outcome
+   b. preseason model boards, the audit's rows (rows.py) and cuts (cuts.py): 2009-16 class held out (career outcome)
+      and 2017-20 forward (six-season outcome): top-300 squared error by board, became minus given at ranks 1-10,
+      11-25, 26-50, 51-100, 101-300, the odds given against became (30+, 40+, 50+, 60+) on the top 25 and top 100
+   c. the audit's position cells (returning centers, guards; newcomer guards) on the same rows
+   d. draft day: finals graded 30-39 and 40+, class held out 2009-16 and forward 2017-20
+   e. top band: top 10 and top 25 of each board, squared error and bias, reported plainly if worse
+   Aim, not a gate (the definition is Noah's): forward ranks 26-300 within about 1 FV of their grade and the top-100
+   NBA share given within 3 points of became. 2026-27 outcomes are not read anywhere.
+
+8. Where it runs. This container has no Barttorvik game logs (scripts/.cache/cbb/games is absent and Barttorvik bars
+   agents), and cbb_live_cal.py and cbb_past_end.py build their rows from them. If that holds when tried, the live
+   tree is left on the old definition whole, everything above is done in a /tmp copy, and ship.patch plus the ordered
+   commands are handed back.

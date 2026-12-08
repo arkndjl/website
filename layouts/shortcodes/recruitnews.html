@@ -17,7 +17,7 @@
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "recruit transactions") "icon" $icon "filter" "Move,Class,School" "tab" ($.Get "tab") "gfxCols" "Date,Player,Pos,ARK,FV,Class,Move,School" "gfxDate" (lower ((time $d.asof).Format "Jan 2")) "gfxMax" "30") -}}
 <table class="cfb__table tx">
   <thead><tr>
-    <th>Date</th><th>Player</th><th>Pos</th><th title="ARK stars (recruit model)">ARK</th><th title="FV: recruits year-1 xFV, college players the board's FV (mean outcome)">FV</th><th title="recruiting class (old→new on a reclassification)">Class</th><th>Move</th><th title="→ commit · A → B flip · A × decommit · ⇒ sign · ◇ crystal ball (confidence) · A ◇ B flip pick · ● official visit · ○ visit · A ↓ portal · ↑ reclass">School</th><th class="tx__x" title="247Sports, On3">Src</th>
+    <th>Date</th><th>Player</th><th>Pos</th><th title="ARK stars (recruit model)">ARK</th><th title="FV: mean outcome; a football recruit's is the index score, a college player's the board's FV">FV</th><th title="recruiting class (old→new on a reclassification)">Class</th><th>Move</th><th title="→ commit · A → B flip · A × decommit · ⇒ sign · ◇ crystal ball (confidence) · A ◇ B flip pick · ● official visit · ○ visit · A ↓ portal · ↑ reclass">School</th><th class="tx__x" title="247Sports, On3">Src</th>
   </tr></thead>
   <tbody>
   {{- range $r := $all }}

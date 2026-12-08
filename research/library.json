@@ -87,7 +87,7 @@
      "body": [
       "The mean of a capped outcome can never reach 80. The stretch makes 80 reachable, but rare.",
       "K is the mean that about 3 players a season reach, and T is the level one player reaches about every 5 seasons (exponential tail, held out).",
-      "K and T by board are CFB 67.8 / 74.9, CBB 55.9 / 63.3, hockey 56.4 / 73.2, soccer 63.6 / 68.8, ATP 63.6 / 75.0, WTA 60.2 / 75.0.",
+      "K and T by board are CFB 67.8 / 74.9, CBB 55.9 / 63.3, hockey 56.1 / 75.0, soccer 63.6 / 68.8, ATP 63.6 / 75.0, WTA 60.2 / 75.0.",
       "The order of players doesn't change. The exact mean (fvx) stays in the tooltips, and above K the headline reads higher than the realized means."
      ],
      "where": "Headline FV on every prospect board (data/fv_scale.json)",
@@ -247,7 +247,7 @@
      "short": "An OLS on outcome FV for the draft class and for drafted players short of 100 NHL games.",
      "body": [
       "The draft model keeps log slot (board rank as slot), defense, goalie, draft-year NHLe, bm, class strength.",
-      "Leave-one-class-out error is 86.75, compared to 90.52 for draft slot alone (2008-19 classes, 2,541 picks).",
+      "Leave-one-class-out error is 85.64, compared to 89.72 for draft slot alone (2008-19 classes, 2,541 picks).",
       "After the draft, stage models add the latest NHLe, pro games, a World Juniors spot, NHL games and WAR so far."
      ],
      "where": "Hockey prospects board, drafted prospects, fv model tab",
@@ -319,8 +319,11 @@
      "term": "Recruit FV / xFV",
      "short": "Projected FV for high school recruits.",
      "body": [
-      "CFB xFV = P(on board) × FV if on + (1 - P(on)) × 20, in year 1, from a hurdle fit on the ESPN 2023-26 classes.",
-      "The CFB recruit profile is weighted on the NFL outcomes of the 2011-19 classes, and the board sets the level.",
+      "A CFB recruit's FV is the recruit index score: P(drafted) × FV if drafted + (1 - P(drafted)) × 20, fit on the NFL outcomes of the 2011-19 classes. It is the mean outcome of recruits with his profile, and the ARK stars are cut on the same number.",
+      "CFB xFV = P(on board) × FV if on + (1 - P(on)) × 20, in year 1, from a hurdle fit on the ESPN 2023-26 classes. It is what he is expected to be worth next season, since a recruit who is not on the board counts at 20, and it was the headline until Dec 8 2026.",
+      "Held out by class on the 2011-19 signees (24,450), the top six a class were given 33.0 by xFV and 40.4 by the index and reached 47.1. The next 35 were given 29.0 and 34.1 and reached 37.6, and the bottom tier 22.3 and 20.7 against 20.7.",
+      "Squared error against the realized FV is 50.05 for xFV and 44.55 for the index (t = 13.29, 9 of 9 classes). The index still reads low at the very top.",
+      "The class tables show FV, Y1 FV and On%. xFV stays in the data for next season's roster.",
       "CBB uses a hurdle on consensus rank and old-for-class: P(reach NBA), then log(FV - 20) given NBA, trained on 2009-16."
      ],
      "where": "Recruits tabs: 2027-2029 classes, class rankings, recruit model",
@@ -406,7 +409,7 @@
      "term": "Class score",
      "short": "A class's commits' FV points over the floor, summed. Top end and depth are its two parts.",
      "body": [
-      "CFB sums xFV - 20 and CBB sums expected FV points. Top end is the best 5 commits in CFB and the best 2 in CBB, and depth is the rest.",
+      "CFB sums FV - 20 and CBB sums expected FV points. Top end is the best 5 commits in CFB and the best 2 in CBB, and depth is the rest.",
       "Both parts were tested against results: program rating z, with the ratings before signing, a three-season baseline and program level as controls, held out and clustered by program. Reweightings were pre-registered: split, decay by rank in class, cap, star premium (points to a power), average + size, power x decay.",
       "CFB, the four classes on a roster (2013-25, n = 1,605): the sum beats no class score at t = 3.49, 13 of 13 seasons. A top-end point is worth 0.0044 rating SD (SE 0.0015) and a depth point 0.0027 (SE 0.0011), difference t = 0.70.",
       "Per standard deviation that is 0.17 rating SD for top end and 0.11 for depth. Raw correlation with the season's rating: 0.54 and 0.43; after the controls 0.24 and 0.23.",
@@ -419,6 +422,8 @@
       "Program development times the sum: CFB t = -1.91, CBB t = 0.77. Early and late commits weighted apart: t = -1.20 and -0.40. CBB enrol rate of the three classes before: t = 0.79.",
       "Incoming transfers next to the class, first season: CBB passes at t = 6.45, 12 of 13 classes (NIL era t = 4.76). A unit of transfer value is worth 7.8 class points, and per standard deviation transfers move the rating 0.17 SD to the class's 0.08. CFB incoming transfer production: t = 0.73.",
       "That is a net class (high school commits plus transfers), not a change to the high school score. Positional need against the returning roster, decommit risk, and per-recruit Transfer% and Ret% are not testable on stored history.",
+      "On Dec 8 2026 the CFB class score moved from the year-1 xFV sum to the sum of the index FV, the recruit headline. On the same test, with history points mapped from each basis, the four classes on a roster read RMSE 0.7847 for xFV and 0.7855 for the index (t = -0.79, 5 of 13 seasons), and one class at a time 0.6022 and 0.6024 (t = -0.59). That is a little worse and inside the gate (t > -2). The tests above were run on the xFV sum.",
+      "With each 2011-19 signee's own held-out numbers in place of the composite map, the index sum follows a class's summed NFL outcome at r = 0.788 against 0.671 for xFV (t = 5.84, 9 of 9 classes), and against winning it reads RMSE 0.6113 to 0.6095 (t = 1.12).",
       "History points are the live model's by composite rating and level (CFB) or consensus rank (CBB); against the live class scores r = 0.966 and 0.997."
      ],
      "where": "Recruits tabs: class rankings; class rankings GFX",
@@ -1607,7 +1612,7 @@
       "Football strength is Elo from the plan's college WAR, fit on this season's Elo across FBS (R2 = 0.63, n = 138). Basketball strength is the ARK rating of the plan's rotation.",
       "xW is wins over a conference schedule at every team's projected strength: 12 games in football, 31 in basketball. Wins over replacement are xW less a 10th-percentile team on the same schedule, and NIL $ a win is next season's spend over those wins.",
       "DECT as an input failed everywhere it was tested. In Ret% the staying edge made held-out log loss worse in both sports (CFB t = 2.96, CBB t = 0.72 against it). CBB Transfer%: DECT t = 1.47 on 2025-26 (needs 2), school pay per market dollar t = 1.61, market over school pay t = 0.17. CBB landing, money per market dollar at the destination t = 1.15. CFB Transfer% has one fall board to test on and is retested after the 2026-27 cycle. DECT shows on the builder for reading only.",
-      "Targets are uncommitted recruits a school is in on. His chance to sign there is the ARK lean model's for that school when the model has him (its top three schools), else On3's RPM share, else his visits: the rate at which committed recruits signed with a school they took an official visit to was .42 with 2, .31 with 3, .24 with 4 official visits and .18 with five or more. Those rates include visits after the commitment, so they run high. A school under 5% is left off. Next class targets add their chance times what they add to the plan (football: On% times the room AV of his Y1 FV, in Elo; basketball: the team rating of his projected XPM in the rotation), shown as plan + targets.",
+      "Targets are uncommitted recruits a school is in on. His chance to sign there is the ARK lean model's for that school when the model has him (its top three schools), else On3's RPM share, else his visits: the rate at which committed recruits signed with a school they took an official visit to was .42 with 2, .32 with 3, .25 with 4 official visits and .19 with five or more. Those rates include visits after the commitment, so they run high. A school under 5% is left off. Next class targets add their chance times what they add to the plan (football: On% times the room AV of his Y1 FV, in Elo; basketball: the team rating of his projected XPM in the rotation), shown as plan + targets.",
       "The next three seasons come from the roster chain: each player is on the roster a season later at his chance to be back (Ret%, Transfer% and the draft next season, then the stay rate at his class), the committed class joins as freshmen, and the sum of their value above replacement is scaled with the team's strength now. Fit on NIL-era seasons, one season held out at a time, it beat strength now alone at every horizon. Basketball R2 went from .659 to .683 one season out (t = 5.88), .579 to .613 two out and .532 to .587 three out. Football R2 went from .544 to .614, .389 to .535 and .336 to .492 (t = 3.7 three out). Football value in the history is the 247 composite, because there is no season FV before 2025.",
       "Basketball development is a curve on class, age, level and minutes: a freshman gains +0.33 pXPM on a senior, each year older than his class costs -0.13, each point of pXPM now -0.05 and a full-time role +0.69. Walking forward it beat the class means one season on (t = 6.04) and two on (t = 4.75), so the roster shows pXPM by season on it. Inside the team chain it did not help next season, so the team projection keeps the class means. Football development waits for two season-end FV boards.",
       "The depth chart is ordered by the chance that a player starts for the team that season, which is his chance to be on the roster times his chance to win the job if he is. Football starters are the top players at each spot on PFN's rankings by snaps, attempts or targets (starting seasons 2022 to 2025, 35,164 players), and basketball starters are the top five in minutes (20,081 players). The base is the value we had at the time, 247 composite and last season's PFN score in football and pXPM in basketball, and each input was added to it and tested a season at a time. In football, class (t = 18.22), being the starter last season (t = 5.23) and transferring in (t = 4.48) passed, and a transfer starts more often than a returner of the same value (+0.41 in log odds, against +1.01 for the incumbent). Last season's snap share and his rank in the room passed alone but added nothing once incumbency was in (t = -0.46 and -0.22).",
@@ -3629,7 +3634,7 @@
      "generational",
      "5+ time All-Pro",
      "7+ All-NBA teams, 6.0+ peak XPM",
-     "1 in 4 classes, 4.05+ peak WAR",
+     "1 in 4 classes, 4.76+ peak WAR",
      "#1 / 2 birth years",
      "top 5 overall"
     ],
@@ -3638,7 +3643,7 @@
      "star",
      "2-time All-Pro",
      "3+ All-NBA teams, 3.2+ peak XPM",
-     "#1 / class, 3.30+ peak WAR",
+     "#1 / class, 4.09+ peak WAR",
      "top 3 / birth year",
      "top 10 overall"
     ],
@@ -3647,7 +3652,7 @@
      "plus",
      "Pro Bowler",
      "2+ All-Star, 1.7+ peak XPM",
-     "top 5 / class, 2.27+ peak WAR",
+     "top 5 / class, 2.71+ peak WAR",
      "top 20 / birth year",
      "All-Star / #3 SP"
     ],
@@ -3656,7 +3661,7 @@
      "above average",
      "6+ seasons starting",
      "above-avg starter, 0.6+ peak XPM",
-     "top 10 / class, 1.71+ peak WAR",
+     "top 10 / class, 1.97+ peak WAR",
      "top 45 / birth year",
      "above-average regular"
     ],
@@ -3665,7 +3670,7 @@
      "average",
      "4+ seasons starting",
      "average starter, 0.0+ peak XPM",
-     "top 20 / class, 1.05+ peak WAR",
+     "top 20 / class, 1.24+ peak WAR",
      "top 90 / birth year (big-five regular)",
      "average regular"
     ],
@@ -3674,7 +3679,7 @@
      "below average",
      "2+ seasons starting",
      "low-end starter, -0.6+ peak XPM",
-     "top 30 / class, 0.66+ peak WAR",
+     "top 30 / class, 0.79+ peak WAR",
      "top 150 / birth year",
      "low-end regular / platoon"
     ],
@@ -3683,7 +3688,7 @@
      "bench",
      "rotational",
      "end of rotation, -1.4+ peak XPM",
-     "top 45 / class, 0.28+ peak WAR",
+     "top 45 / class, 0.36+ peak WAR",
      "top 250 / birth year (top-flight regular)",
      "bench"
     ],
@@ -3968,7 +3973,7 @@
   },
   {
    "board": "Hockey prospects (NHL)",
-   "note": "The outcome is the mean of the best three WAR seasons in the first 7 after the draft, and goalies are graded by the same rarity among goalies. pct is the share of a draft class (~212 picks, 2008-19). live is the 2027 board / drafted prospects at that FV or higher. Stretch: the headline is the mean up to 56.4, then a straight line to 80 at 73.2 (an 80 about once every 5 seasons).",
+   "note": "The outcome is the mean of the best three seasons of pWAR as the NHL board shows it in the first 7 after the draft, and goalies are graded by the same rarity among goalies. pct is the share of a draft class (~212 picks, 2008-19). live is the 2027 board / drafted prospects at that FV or higher. Stretch: the headline is the mean up to 56.1, then a straight line to 80 at 75.0 (an 80 about once every 5 seasons).",
    "cols": [
     "FV",
     "meaning",
@@ -3980,7 +3985,7 @@
    "rows": [
     [
      "80",
-     "4.05+ peak WAR a season",
+     "4.76+ peak WAR a season",
      "one in four classes",
      "top 0.1% of picks",
      "0 / 1",
@@ -3988,7 +3993,7 @@
     ],
     [
      "75",
-     "3.78+ peak WAR a season",
+     "4.50+ peak WAR a season",
      "one in two classes",
      "top 0.2% of picks",
      "0 / 2",
@@ -3996,7 +4001,7 @@
     ],
     [
      "70",
-     "3.30+ peak WAR a season",
+     "4.09+ peak WAR a season",
      "the best of a class",
      "top 0.5% of picks",
      "0 / 3",
@@ -4004,67 +4009,67 @@
     ],
     [
      "65",
-     "2.98+ peak WAR a season",
+     "3.60+ peak WAR a season",
      "top 2 of a class",
      "top 0.9% of picks",
-     "1 / 3",
-     "65-69: 68.0 -> 69.6 (n 8, NHL 100%)"
+     "0 / 3",
+     "65-69: 66.6 -> 65.4 (n 7, NHL 100%)"
     ],
     [
      "60",
-     "2.27+ peak WAR a season",
+     "2.71+ peak WAR a season",
      "top 5 of a class",
      "top 2.4% of picks",
      "1 / 7",
-     "60-64: 63.1 -> 57.2 (n 12, NHL 100%)"
+     "60-64: 62.5 -> 59.8 (n 12, NHL 100%)"
     ],
     [
      "55",
-     "1.71+ peak WAR a season",
+     "1.97+ peak WAR a season",
      "top 10",
      "top 4.7% of picks",
-     "1 / 9",
-     "55-59: 57.6 -> 59.4 (n 17, NHL 100%)"
+     "1 / 13",
+     "55-59: 57.4 -> 58.8 (n 17, NHL 100%)"
     ],
     [
      "50",
-     "1.05+ peak WAR a season",
+     "1.24+ peak WAR a season",
      "top 20 (NHL regular)",
      "top 9.4% of picks",
-     "5 / 25",
-     "50-54: 52.3 -> 52.8 (n 37, NHL 100%)"
+     "5 / 29",
+     "50-54: 52.1 -> 51.7 (n 38, NHL 100%)"
     ],
     [
      "45",
-     "0.66+ peak WAR a season",
+     "0.79+ peak WAR a season",
      "top 30",
      "top 14.2% of picks",
-     "13 / 63",
-     "45-49: 47.4 -> 48.4 (n 65, NHL 100%)"
+     "13 / 67",
+     "45-49: 47.3 -> 48.5 (n 61, NHL 100%)"
     ],
     [
      "40",
-     "0.28+ peak WAR a season",
+     "0.36+ peak WAR a season",
      "top 45 (NHL career)",
      "top 21.3% of picks",
-     "22 / 115",
-     "40-44: 42.2 -> 43.6 (n 121, NHL 96%)"
+     "23 / 123",
+     "40-44: 42.2 -> 43.3 (n 128, NHL 96%)"
     ],
     [
      "30",
      "some NHL games",
      "-",
      "-",
-     "89 / 300",
-     "30-34: 32.1 -> 31.1 (n 454, NHL 64%)"
+     "88 / 300",
+     "30-34: 32.1 -> 31.5 (n 452, NHL 64%)"
     ],
     [
      "20",
      "no NHL games",
      "-",
      "-",
-     "204 / 300",
-     "20-24: 23.0 -> 23.7 (n 802, NHL 25%)"
+     "203 / 300",
+     "20-24: 22.9 -> 23.5 (n 792, NHL 24%)"
     ]
    ]
   },

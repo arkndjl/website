@@ -219,7 +219,7 @@ FLIP_DAYS = 120
 def recruit_extra(slugs, lg):
     """data/recruit_extra.json for the recruit transactions tab (layouts/shortcodes/recruitnews.html):
       visits  the last VISIT_DAYS days' On3 visits of the class tabs' recruits: {d, n, k: visit (official) | unofficial,
-              to, tl, cls, pos, a (ARK stars), f (xFV)}
+              to, tl, cls, pos, a (ARK stars), f (FV)}
       cb      a 247 Crystal Ball headline names no school: On3's RPM expert pick for the recruit on or before the headline
               day + 1 (On3 live pull, uncommitted recruits) -> {"<d>|<n>": [school, logo, confidence, pick date]}
       flips   flip picks: a committed recruit's On3/Rivals RPM expert picks (On3 committed pull) for another school, made on
@@ -255,7 +255,7 @@ def recruit_extra(slugs, lg):
                         seen.add(key)
                         to = slugs[v[0]]
                         vis.append({'d': v[2], 'n': r['name'], 'k': k, 'to': to, 'tl': lg.get(names.team_key(to)) or None, 'cls': int(y),
-                                    'pos': r.get('pos'), 'a': r.get('ark'), 'f': None if r.get('xfv', r.get('fv')) is None else int(round(r.get('xfv', r.get('fv'))))})
+                                    'pos': r.get('pos'), 'a': r.get('ark'), 'f': None if r.get('fv', r.get('xfv')) is None else int(round(r.get('fv', r.get('xfv'))))})
         vis.sort(key=lambda x: (x['d'], x['n']), reverse=True)
         out['visits'][sp] = [{k: v for k, v in x.items() if v is not None} for x in vis]
         cb = {}
@@ -298,7 +298,7 @@ def flip_picks(r, y, o, slugs, lg, since):
         d = max(p[0] for p in ps)
         if d < since: continue
         cs = [p[3] for p in ps if p[3] is not None]
-        f = r.get('xfv', r.get('fv'))
+        f = r.get('fv', r.get('xfv'))   # the headline FV (CFB: the index score)
         out.append({k: v for k, v in {'d': d, 'n': r['name'], 'k': 'fp', 'to': to, 'tl': lg.get(names.team_key(to)) or None, 'fr': r['team'],
                     'fl': r.get('logo') or lg.get(names.team_key(r['team'])) or None, 'cls': y, 'pos': r.get('pos'), 'a': r.get('ark'),
                     'f': None if f is None else int(round(f)), 'x': len(ps), 'of': len(after),
