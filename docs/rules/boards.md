@@ -20,10 +20,13 @@
 ## Recruits
 
 - Recruits show only current FV (whole number) and Y1 FV (CBB: IF NBA). No year 2-3 path on recruit cards or tables.
-- Class tables, both sports, in this order: Recruit, ARK, Pos, Team, xFV, Y1 FV, xNIL, On% (CFB) or D-I% (CBB).
+- Class tables, both sports, in this order: Recruit, ARK, Pos, Team, FV (the CBB header reads xFV), Y1 FV, xNIL, On% (CFB) or D-I% (CBB).
+- A CFB recruit's FV is the recruit index score, the mean NFL outcome of recruits with his profile and the number the ARK
+  stars are cut on (Noah, Dec 8 2026). xFV, the year-1 expectation (a recruit not on the board counts at 20), stays in
+  the data for next season's roster and is not a column.
 - Class tabs show uncommitted recruits with FV and the ARK lean in every sport.
 - Class score = plain sum (top-end vs depth reweighting failed held out). A school's top three commits are ordered
-  by ARK stars then xFV, so a 5-star+ never drops out.
+  by ARK stars then FV, so a 5-star+ never drops out. CFB class points are sums of FV - 20 on the index score.
 - Recruit boards: one team filter entry per team; Δ★ and Δ IND (ARK vs industry) columns.
 - Signed and committed (Noah, Dec 5 2026): recruit tables carry sortable COM and SGN columns, a box each that fills
   solid teal with a check when it happens and stays an empty outline until then (`recbox.html`). Cards mark signed as a
@@ -52,5 +55,5 @@
   Futures: `scripts/futures_markets.py` (the rule set for one consensus) and `scripts/futures_board.py`.
 - Weekly board deltas use the 10 AM ET posting-day snapshot as the baseline.
 - Class rankings list every board program in every class, schools with no commit too, and every commit On3's team
-  lists name; commits the board does not grade count at their HS ARK stars (1 at the lowest) and xFV 20, adding no
+  lists name; commits the board does not grade count at their HS ARK stars (1 at the lowest) and FV 20, adding no
   class points (their points failed held out, Nov 28). classGFX shows leads, visits and offers on every card.

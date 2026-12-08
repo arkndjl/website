@@ -70,9 +70,14 @@ def signed(r):
     return 1 if r.get('signed') or st in ('signed', 'enrolled') else 0 if st in ('committed', 'verbal') else None
 
 
+def cfb_fv(r):
+    """a CFB recruit's headline FV: the index score (`fv`, Noah's call of Dec 8 2026), the year-1 xFV in a file from before it"""
+    return r['fv'] if r.get('fv') is not None else r['xfv']
+
+
 def who(r, sp):
     return {'n': r['name'], 'p': r['pos'].split('-')[0] if sp == 'cfb' else r['pos'], 'a': r.get('ark'),
-            'f': round(r['xfv'] if sp == 'cfb' else r['fv']), 'i': img(r.get('img'))}
+            'f': round(cfb_fv(r) if sp == 'cfb' else r['fv']), 'i': img(r.get('img'))}
 
 
 def leads(sp, yr, lst):
@@ -266,6 +271,7 @@ def cfb():
     floor = d.get('floor', 20)
     sets = [(d['next'], d['class'], d['teams'])] + [(f['year'], f['list'], f.get('teams') or []) for f in d.get('future', [])]
     out = {'asof': d['asof'], 'y': {}}
+    if d.get('classBasis'): out['basis'] = d['classBasis']   # 'fv': f, s and avg are on the index FV (the dropdown and classGFX label them FV)
     for yr, lst, teams in sets:
         if not teams:
             continue
@@ -275,15 +281,15 @@ def cfb():
                 continue
             by.setdefault(r['team'], []).append({
                 'n': r['name'], 'p': r['pos'].split('-')[0], 'g': r.get('g') or r['pos'], 'h': feet(r.get('ht')), 'w': r.get('wt'),
-                'o': r.get('home'), 'f': round(r['xfv']), 'y': round(r['fvOn']), 'x': r.get('xnil'), 'a': r.get('ark'),
-                's': r.get('stars'), 'i': img(r.get('img')), 'fl': flipped('cfb', r['name'], yr, r['team']), 'fx': r['xfv'], 'sg': signed(r)})
+                'o': r.get('home'), 'f': round(cfb_fv(r)), 'y': round(r['fvOn']), 'x': r.get('xnil'), 'a': r.get('ark'),
+                's': r.get('stars'), 'i': img(r.get('img')), 'fl': flipped('cfb', r['name'], yr, r['team']), 'fx': cfb_fv(r), 'sg': signed(r)})
         for team, rows in offboard('cfb', yr, lst).items(): by.setdefault(team, []).extend(rows)
         T, LD, VS, OF = {}, leads('cfb', yr, lst), visits('cfb', yr, lst, d['asof']), offers('cfb', yr, lst)
         for t in teams:
             g, rows = pack(by.get(t['team'], []), CFB_G, floor)
             of = OF.get(t['team'], ([], 0, 0))
-            T[t['team']] = {'rk': t['classRk'], 's': t['classXfv'], 'n': t['classN'], **{k: t.get(k, 0) for k in BUCKETS},
-                            'avg': t.get('avgXfv'), 'te': t.get('topRk'), 'dp': t.get('depthRk'), 'x': t.get('classXnil'), 'conf': t.get('conf'), 'g': g, 'r': rows,
+            T[t['team']] = {'rk': t['classRk'], 's': t.get('classFv', t['classXfv']), 'n': t['classN'], **{k: t.get(k, 0) for k in BUCKETS},
+                            'avg': t.get('avgFv', t.get('avgXfv')), 'te': t.get('topRk'), 'dp': t.get('depthRk'), 'x': t.get('classXnil'), 'conf': t.get('conf'), 'g': g, 'r': rows,
                             'ld': LD.get(t['team'], []), 'v': VS.get(t['team'], []), 'of': of[0], 'on': of[1], 'oc': of[2]}
         out['y'][str(yr)] = {'of': len(teams), 't': T}
     return out

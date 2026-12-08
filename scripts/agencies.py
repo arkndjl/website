@@ -86,7 +86,7 @@ def cfb_recruits():
     lists = [(rc['next'], rc['class'])] + [(f['year'], f['list']) for f in rc.get('future', [])]
     for yr, l in lists:
         for r in l:
-            out.append(dict(name=r['name'], team=r.get('team'), pos=r.get('pos'), cls=yr, logo=r.get('logo'), fv=r.get('xfv'),
+            out.append(dict(name=r['name'], team=r.get('team'), pos=r.get('pos'), cls=yr, logo=r.get('logo'), fv=r.get('fv', r.get('xfv')),
                             x=r.get('xnil'), y=None, z=None, ark=r.get('ark'), kind='recruit'))
     return out
 

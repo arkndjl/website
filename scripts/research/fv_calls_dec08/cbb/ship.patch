@@ -1,0 +1,447 @@
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -488,6 +488,15 @@
+   numbers for the page and Process in data/cfb_recruit_headline.json, written by its `pack.py`). The row breakdown is `whyIdx`.
+ - Open with Noah: the hockey outcome ladder on the shown pWAR, the CBB bottom rung since two-way contracts, the CFB recruit
+   headline on the index (retests `hockey_outcome_shown_pwar`, `cbb_nba_rung_two_way`, `cfb_recruit_headline_index`).
++- CBB bottom rung (Noah, Dec 8): an FV 30 needs 50 NBA games (`NBA_MIN_G` in scripts/cbb_link.py); a shorter career is a 20.
++  One game made a 30 before, and two-way contracts took NBA players a college class from 59.7 (2009-15) to 88.3 (2017-20);
++  50 games leaves 53.5 (37 matches 59.7). The six-season outcome reads the floor on its own horizon (`floor_h` in cbb_fit.py:
++  36 games in three seasons, 44, 47, 47), and the careers file carries games by season (`gy`). Every reader moves together:
++  cbb_fit.py, cbb_draftday.py, `nba_outcomes` in cbb_intl.py, `relink` in cbb_recruit_fit.py. After a change to the floor:
++  cbb_careers_kit.py, cbb_fit.py, fv_dist_fit.py --cbb, fv_dist.py --past, cbb_draftday.py, cbb_live_cal.py, cbb_past_end.py,
++  cbb_recruit_fit.py --relink, cbb_intl.py, fv_dist_fit.py --scorecard --cbb, fv_scale.py --fit --restate. On the refit the
++  2009-16 boards still hold fewer 30s a class than 2017-20 (44 against 54), so ranks 26 to 100 of the 2017-20 boards stayed
++  under their grade (`scripts/research/fv_calls_dec08/cbb/`, retest `cbb_nba_rung_two_way`).
+ 
+ ## Mocks, projected trades and UDFAs (audit of Dec 7; `scripts/research/mocks_dec07/`, `prereg.md` first)
+ 
+--- a/scripts/cbb_link.py
++++ b/scripts/cbb_link.py
+@@ -20,6 +20,11 @@
+ FIRST, LAST = 2008, 2026
+ NBA_LAST = 2026
+ SEASON_G = {2012: 66, 2020: 70, 2021: 72}   # lockout and pandemic seasons; 82 otherwise
++# The bottom rung's games floor (Noah, Dec 8 2026). One NBA game used to make a career a 30. Two-way contracts (2017-18
++# on) took NBA players a college exit class from 59.7 (2009-15) to 88.3 (2017-20), all of it careers under 50 games,
++# so a 30 now needs 50 NBA games and a shorter career is a 20. 50 leaves 53.5 a class in 2017-20, within about 10% of
++# the 59.7 the rung held before two-way contracts (37 games matches it exactly; scripts/research/fv_calls_dec08/cbb/).
++NBA_MIN_G = 50
+ 
+ # realized FV: the NBA role a career reached (checked in order, the first that holds)
+ TIERS = [   # the top is set by rarity: 80 is generational (7+ All-NBA teams: Curry, Harden, Westbrook, Kawhi among
+@@ -34,14 +39,14 @@
+     (45, '2+ seasons as a starter', lambda c: c['starts'] >= 2),
+     (40, 'rotation, 3+ seasons', lambda c: c['rot'] >= 3),
+     (35, 'bench, 100+ games', lambda c: c['games'] >= 100),
+-    (30, 'reached the NBA', lambda c: c['games'] >= 1),
+-    (20, 'non-NBA', lambda c: True),
++    (30, '50+ NBA games', lambda c: c['games'] >= NBA_MIN_G),
++    (20, 'non-NBA', lambda c: True),   # no NBA games, or fewer than NBA_MIN_G
+ ]
+ 
+ 
+ def tier(c):
+     for fv, label, ok in TIERS:
+-        if ok(c): return fv, label
++        if ok(c): return fv, (label if fv > 20 or c['games'] < 1 else f'under {NBA_MIN_G} NBA games')
+ 
+ 
+ def team_key(s):
+@@ -154,6 +159,8 @@
+         # each NBA season's shrunk XPM by year, for a common-horizon outcome (cbb_fit: best 3 of the first six seasons)
+         o['xs'] = [[s['year'], round((s['mp'] * (0.5 * s['bpm'] + 0.5 * dy_[s['year']] if s['year'] in dy_ else s['bpm']) + 500 * -2.0) / (s['mp'] + 500), 2)]
+                    for s in sorted(ss, key=lambda s: s['year']) if s['bpm'] is not None]
++        # games by NBA season, so the games floor can be read on the same horizon as the XPM peak (cbb_fit.games_h)
++        o['gy'] = [[s['year'], int(s['g'] or 0)] for s in sorted(ss, key=lambda s: s['year'])]
+         o['fv'], o['role'] = tier(o)
+         c['nba'] = o
+ 
+--- a/scripts/cbb_careers_kit.py
++++ b/scripts/cbb_careers_kit.py
+@@ -55,6 +55,7 @@
+     o['peakXpm'] = round(sum(xv[:3]) / 3, 2) if ss else None
+     o['xs'] = [[s['year'], round((s['mp'] * (0.5 * s['bpm'] + 0.5 * dy_[s['year']] if s['year'] in dy_ else s['bpm']) + 500 * -2.0) / (s['mp'] + 500), 2)]
+                for s in sorted(ss, key=lambda s: s['year']) if s['bpm'] is not None]
++    o['gy'] = [[s['year'], int(s['g'] or 0)] for s in sorted(ss, key=lambda s: s['year'])]   # games by NBA season (cbb_fit.games_h)
+     o['fv'], o['role'] = tier(o)
+     rec = None
+     if any(r[k] for k in ('on3', 'on3rk', 'r247', 'rk247')):
+--- a/scripts/cbb_fit.py
++++ b/scripts/cbb_fit.py
+@@ -11,9 +11,10 @@
+ sources, so the newcomer model doesn't use it either).
+ 
+ Outcome: the realized FV of the career on peak XPM (50/50 BPM and DPM, best three NBA seasons; see xpm_scale: each FV
+-starts where as many careers reached as reached the matching cbb_link.py TIERS role; 20 = non-NBA). Training boards are
++starts where as many careers reached as reached the matching cbb_link.py TIERS role; 20 = non-NBA or under 50 NBA
++games, the floor of Dec 8 2026, cbb_link.NBA_MIN_G). Training boards are
+ 2009-2016, whose players all finished college by 2020 and have six or more NBA seasons to show their role.
+-Model, two parts (a hurdle): P(NBA) = P(realized FV >= 30), logistic; FV if NBA, linear. E[FV] = 20 + P x (FV if
++Model, two parts (a hurdle): P(NBA) = P(realized FV >= 30), which is 50 NBA games or more, logistic; FV if NBA, linear. E[FV] = 20 + P x (FV if
+ NBA - 20). Newcomers and returners are separate fits on their own drivers; their E[FV] sit on one scale.
+ 
+ Drivers: each candidate is kept only if it improves out-of-sample fit (5 folds that hold out whole players, so a
+@@ -44,7 +45,7 @@
+ import cbb_data as D
+ import cbb_xpm as XP
+ import cbb_xpm_hist as XH
+-from cbb_link import TIERS
++from cbb_link import TIERS, NBA_MIN_G
+ 
+ TRAIN = range(2009, 2017)
+ TEST = range(2017, 2027)
+@@ -665,12 +666,18 @@
+ SCALE_CLASSES = range(2008, 2017)   # careers whose college ended 2008-2016: ten-plus NBA seasons to show a peak
+ 
+ 
++def in_nba(c):
++    """the bottom rung's test on the whole career: NBA_MIN_G games or more (cbb_link, Dec 8 2026; one game before)"""
++    return c['nba']['games'] >= NBA_MIN_G
++
++
+ def xpm_scale(careers):
+     """the 20-80 scale on NBA impact: FV t starts at the peak XPM that as many careers reached as reached role tier t
+     (cbb_link TIERS: as many 80s as 3x All-NBA careers, as many 45s as two-year starters). The scarcity of each grade
+-    stays the role ladder's, the order inside it is XPM. Between cut points the FV runs linear in XPM; 20 = non-NBA."""
++    stays the role ladder's, the order inside it is XPM. Between cut points the FV runs linear in XPM; 20 = non-NBA or
++    a career under the games floor (in_nba), whose XPM is not ranked."""
+     cs = [c for c in careers if c['last'] in SCALE_CLASSES]
+-    nba = sorted((c['nba']['peakXpm'] for c in cs if c['nba']['games'] >= 1 and c['nba']['peakXpm'] is not None), reverse=True)
++    nba = sorted((c['nba']['peakXpm'] for c in cs if in_nba(c) and c['nba']['peakXpm'] is not None), reverse=True)
+     thr = {}
+     for fv, _, _ in TIERS:
+         if fv == FLOOR: continue
+@@ -679,37 +686,59 @@
+     return thr
+ 
+ 
+-def peak_h(c, H):
++def games_h(c, H):
++    """NBA games in the career's first H seasons after college"""
++    return sum(g for y, g in c['nba'].get('gy', []) if c['last'] < y <= c['last'] + H)
++
++
++def floor_h(careers, H):
++    """the games floor on an H-season horizon, by the rule scale_h uses for the XPM cuts: the games count that as many
++    2008-16 exits reached in their first H NBA seasons as reached NBA_MIN_G over the whole career (the largest such
++    count), so a career that has had three seasons is held to the three-season equivalent of the floor, not to games
++    it has not had time to play"""
++    cs = [c for c in careers if c['last'] in SCALE_CLASSES]
++    n = sum(1 for c in cs if in_nba(c))
++    g = sorted((games_h(c, H) for c in cs), reverse=True)
++    return max(1, g[n - 1])
++
++
++def peak_h(c, H, G=None):
+     """best 3 of the career's first H NBA seasons after college (each season's XPM shrunk to -2 by 500 MP, padded at
+-    -2.5), None for no NBA games"""
+-    if c['nba']['games'] < 1: return None
++    -2.5), None for a career under the games floor on that horizon (G = floor_h; the whole-career floor without it)"""
++    if (games_h(c, H) < G) if G is not None else not in_nba(c): return None
+     v = sorted((x for y, x in c['nba'].get('xs', []) if c['last'] < y <= c['last'] + H), reverse=True) + [-2.5] * 3
+     return round(sum(v[:3]) / 3, 2)
+ 
+ 
+-def scale_h(careers, H):
++def scale_h(careers, H, G=None):
+     """xpm_scale on the H-season peak: as many 2008-16 careers at FV t or better as reached role tier t, so an FV on
+     the short horizon is as rare as on the whole career"""
+     cs = [c for c in careers if c['last'] in SCALE_CLASSES]
+-    nba = sorted((peak_h(c, H) for c in cs if c['nba']['games'] >= 1), reverse=True)
++    nba = sorted((x for x in (peak_h(c, H, G) for c in cs) if x is not None), reverse=True)
+     return {fv: nba[min(sum(1 for c in cs if c['nba']['fv'] >= fv), len(nba)) - 1] for fv, _, _ in TIERS if fv != FLOOR}
+ 
+ 
++HORIZON_G = {}   # horizon -> its games floor, set by horizon_fv
++
++
+ def horizon_fv(careers):
+     """each career's training outcome (#20, Oct 25 2026): the FV of its peak over a common horizon, the first HORIZON
+     NBA seasons after college (fewer for a career that hasn't had them, at least MIN_H), on that horizon's own scale.
+-    The whole-career peak gave a 2009 class 17 seasons to find its best three and a 2020 class six. None = too recent."""
+-    sc = {h: scale_h(careers, h) for h in range(MIN_H, HORIZON + 1)}
++    The whole-career peak gave a 2009 class 17 seasons to find its best three and a 2020 class six. None = too recent.
++    The games floor is read on the same horizon (floor_h), Dec 8 2026."""
++    assert any(c['nba'].get('gy') for c in careers), 'careers.json has no games by season: rerun cbb_link.py or cbb_careers_kit.py'
++    for h in range(MIN_H, HORIZON + 1): HORIZON_G[h] = floor_h(careers, h)
++    sc = {h: scale_h(careers, h, HORIZON_G[h]) for h in range(MIN_H, HORIZON + 1)}
+     for c in careers:
+         h = min(HORIZON, NBA_LAST - c['last'])
+         if h < MIN_H: c['nba']['fvh'] = None; continue
+-        x = peak_h(c, h); ts = sorted(sc[h])
++        x = peak_h(c, h, HORIZON_G[h]); ts = sorted(sc[h])
+         c['nba']['fvh'] = float(FLOOR) if x is None else round(float(np.interp(x, [sc[h][t] for t in ts], ts)), 2)
+     return sc
+ 
+ 
+ def xpm_fv(c, thr):
+-    if c['nba']['games'] < 1 or c['nba']['peakXpm'] is None: return float(FLOOR)
++    if not in_nba(c) or c['nba']['peakXpm'] is None: return float(FLOOR)
+     ts = sorted(thr)
+     return round(float(np.interp(c['nba']['peakXpm'], [thr[t] for t in ts], ts)), 2)
+ 
+@@ -1230,7 +1259,8 @@
+     fit_out = {'asof': __import__('datetime').date.today().isoformat(), 'train': f'{TRAIN[0]}-{TRAIN[-1]}', 'floor': FLOOR,
+                'models': {g: model_json(sel, m) for g, (sel, m) in models.items()}, 'xbpm': xb, 'cuts': cuts,
+                'fvTable': fv_table(careers, cuts, thr), 'xpmCuts': thr, 'validity': VALIDITY, 'calib': calib, 'backtest': bt,
+-               'boards': cons, 'emap': emap, 'horizon': {'seasons': HORIZON, 'min': MIN_H, 'xpmCuts': hsc[HORIZON], 'note': 'the held-out ledger outcome (horizon_fv)'}}
++               'boards': cons, 'emap': emap, 'horizon': {'seasons': HORIZON, 'min': MIN_H, 'xpmCuts': hsc[HORIZON], 'note': 'the held-out ledger outcome (horizon_fv)'},
++               'nbaMinG': NBA_MIN_G, 'nbaMinGH': {str(h): g for h, g in sorted(HORIZON_G.items())}}
+     for g in fit_out['models']:
+         fit_out['models'][g]['ledger'] = books[g]; fit_out['models'][g]['nested'] = nest[g]
+     json.dump(fit_out, open(OUT, 'w'), indent=1)
+--- a/scripts/cbb_recruit_fit.py
++++ b/scripts/cbb_recruit_fit.py
+@@ -7,8 +7,8 @@
+     python3 scripts/cbb_recruit_fit.py --offline    # refit from scripts/data/cbb_recruit_hist.json.gz (no kit, no pulls)
+     python3 scripts/cbb_recruit_fit.py --relink     # rerun the NBA link audit on the committed history (needs the kit)
+ 
+-Outcome: the board's realized FV, the NBA role a career reached (scripts/cbb_link.py TIERS: 20 non-NBA, 30 reached
+-the NBA ... 50 4+ seasons as a starter, 60 2+ All-Star, 65-80 All-NBA), so a recruit's FV reads like a freshman's on the
++Outcome: the board's realized FV, the NBA role a career reached (scripts/cbb_link.py TIERS: 20 non-NBA or under 50 NBA games, 30 50+ NBA
++games ... 50 4+ seasons as a starter, 60 2+ All-Star, 65-80 All-NBA), so a recruit's FV reads like a freshman's on the
+ board. The headline is the expected FV (the mean outcome). Noah rejected the shared value scale (Oct 26), so the
+ first version's peak-share target was dropped.
+ 
+@@ -167,6 +167,7 @@
+ 
+ 
+ SEASON_G = {2012: 66, 2020: 70, 2021: 72}
++from cbb_link import NBA_MIN_G   # the bottom rung's games floor (Dec 8 2026): a 30 needs 50 NBA games
+ 
+ 
+ def tier_of(bref, bbs):
+@@ -177,7 +178,7 @@
+     g = sum(x['g'] or 0 for x in ss)
+     st = sum(1 for x in ss if (x['gs'] or 0) >= 0.5 * SEASON_G.get(x['year'], 82))
+     rot = sum(1 for x in ss if (x['mp'] or 0) >= 1000 * SEASON_G.get(x['year'], 82) / 82)
+-    return 55 if st >= 6 else 50 if st >= 4 else 45 if st >= 2 else 40 if rot >= 3 else 35 if g >= 100 else 30 if g >= 1 else 20
++    return 55 if st >= 6 else 50 if st >= 4 else 45 if st >= 2 else 40 if rot >= 3 else 35 if g >= 100 else 30 if g >= NBA_MIN_G else 20
+ 
+ 
+ def build_history():
+@@ -338,6 +339,12 @@
+         r['nba'] = [s for s in car[b]['s']] if b in car else []
+         r['rfv'] = kitfv.get(b) or tier_of(b, bbs)
+         log['added'].append([r['cls'], r['rk'], r['name'], b, r['rfv']])
++    # the bottom rung's games floor (Noah, Dec 8 2026; cbb_link.NBA_MIN_G): the kit's realized FV still calls one NBA
++    # game a 30, so a linked career on that rung with fewer than 50 games goes back to 20, as on the board
++    log['floored'] = []
++    for r in recs:
++        if r.get('bref') and r.get('rfv') == 30 and sum(x['g'] or 0 for x in bbs.get(r['bref'], [])) < NBA_MIN_G:
++            r['rfv'] = 20; log['floored'].append([r['cls'], r['rk'], r['name'], r['bref']])
+     return log
+ 
+ 
+@@ -366,7 +373,7 @@
+     log = relink(H['recruits'], *kit_tables())
+     with gzip.GzipFile(HIST, 'wb', mtime=0) as g:
+         g.write(json.dumps(H, separators=(',', ':')).encode())
+-    for k in ('added', 'dropped'):
++    for k in ('added', 'dropped', 'floored'):
+         print(k, len(log[k]))
+         for x in log[k]: print('  ', x)
+     return log
+--- a/scripts/cbb_intl.py
++++ b/scripts/cbb_intl.py
+@@ -57,6 +57,8 @@
+ BOARDS = os.environ.get('CBB_BOARDS', '/mnt/project-files/cbb/boards')
+ LIVE_BOARDS = os.path.join(D.ROOT, 'scripts', 'data', 'cbb_boards')
+ NBA_SEASONS = os.environ.get('CBB_NBA', '/mnt/project-files/cbb/xpm/nba_player_seasons.csv')
++NBA_GAMES = os.environ.get('CBB_NBA_GAMES', '/mnt/project-files/cbb/kit/bbref_nba_seasons.json')
++from cbb_link import NBA_MIN_G
+ FIT = os.path.join(D.ROOT, 'scripts', 'data', 'cbb_intl_fit.json')
+ OUT = os.path.join(D.ROOT, 'static', 'data', 'cbb-intl.json')
+ SUMMARY = os.path.join(D.ROOT, 'data', 'cbb_intl.json')
+@@ -337,8 +339,13 @@
+         if v is None: continue
+         by[(D.norm(r['name']), r['pid'])].append((int(r['year']), mp, v))
+     ts = sorted(int(k) for k in cuts)
++    # the bottom rung's games floor (Noah, Dec 8 2026; cbb_link.NBA_MIN_G): a career under 50 NBA games is a 20, as on
++    # the college board. Games come from the kit's Basketball-Reference season table (same ids as the XPM set)
++    gm = defaultdict(float)
++    for s in json.load(open(NBA_GAMES)): gm[s['bref']] += s['g'] or 0
+     out = {}
+     for (k, pid), ss in by.items():
++        if gm.get(pid, 0) < NBA_MIN_G: continue
+         xv = sorted(((mp * v + 500 * -2.0) / (mp + 500) for _, mp, v in ss), reverse=True) + [-2.5] * 3
+         px = sum(xv[:3]) / 3
+         o = {'pid': pid, 'first': min(y for y, _, _ in ss), 'mp': sum(mp for _, mp, _ in ss), 'peakXpm': round(px, 2),
+--- a/scripts/cbb_fv_core.py
++++ b/scripts/cbb_fv_core.py
+@@ -39,7 +39,7 @@
+ 
+ def peak_h(c, H):
+     """best 3 of the career's first H NBA seasons after college (shrunk XPM, padded at -2.5); None if no NBA games"""
+-    if c['nba']['games'] < 1: return None
++    if not F.in_nba(c): return None   # the games floor of Dec 8 2026 (cbb_fit.in_nba; the live outcome reads it by horizon, cbb_fit.floor_h)
+     v = sorted((x for y, x in c['nba'].get('xs', []) if c['last'] < y <= c['last'] + H), reverse=True) + [-2.5] * 3
+     return round(sum(v[:3]) / 3, 2)
+ 
+@@ -47,7 +47,7 @@
+ def scale_h(careers, H):
+     """the FV scale on the H-season peak: as many careers (2008-16 classes) at FV t or better as reached role tier t"""
+     cs = [c for c in careers if c['last'] in F.SCALE_CLASSES]
+-    nba = sorted((peak_h(c, H) for c in cs if c['nba']['games'] >= 1), reverse=True)
++    nba = sorted((peak_h(c, H) for c in cs if F.in_nba(c)), reverse=True)
+     return {fv: nba[min(sum(1 for c in cs if c['nba']['fv'] >= fv), len(nba)) - 1] for fv, _, _ in TIERS if fv != F.FLOOR}
+ 
+ 
+--- a/scripts/cbb_scale_proj_research.py
++++ b/scripts/cbb_scale_proj_research.py
+@@ -31,7 +31,7 @@
+ 
+ def peak(c, P, use_proj):
+     n = c['nba']
+-    if n['games'] < 1: return None
++    if n['games'] < F.NBA_MIN_G: return None   # the games floor of Dec 8 2026
+     xs = [x for _, x in n.get('xs', [])]
+     if use_proj and n.get('bref') in P: xs += [P[n['bref']]] * 3
+     if not xs: return n['peakXpm']
+@@ -43,7 +43,7 @@
+     """the cut for tier t: order statistic at rank = per-class role rate (mature classes) x classes in the pool"""
+     rate = {t: sum(1 for c in mature if c['nba']['fv'] >= t) / len({c['last'] for c in mature}) for t in TS}
+     ncls = len({c['last'] for c in mature}) + len({c['last'] for c in extra})
+-    vals = sorted([c['nba']['peakXpm'] for c in mature if c['nba']['games'] >= 1 and c['nba']['peakXpm'] is not None] +
++    vals = sorted([c['nba']['peakXpm'] for c in mature if F.in_nba(c) and c['nba']['peakXpm'] is not None] +
+                   [x for x in (peak(c, P, use_proj) for c in extra) if x is not None], reverse=True)
+     out = {}
+     for t in TS:
+@@ -69,7 +69,7 @@
+ 
+ def score(held, thr):
+     R = 0.0; per = []
+-    nb = [c for c in held if c['nba']['games'] >= 1 and c['nba']['peakXpm'] is not None]
++    nb = [c for c in held if F.in_nba(c) and c['nba']['peakXpm'] is not None]
+     for t in TS:
+         if t < 35: continue
+         R += (sum(1 for c in nb if c['nba']['peakXpm'] >= thr[t]) - sum(1 for c in held if c['nba']['fv'] >= t)) ** 2
+--- a/scripts/library_glossary.py
++++ b/scripts/library_glossary.py
+@@ -544,7 +544,7 @@
+     E('ARK stars', 'A recruit star rating cut on what past recruits with the same profile became, instead of the industry stars.',
+       [f"CFB is cut on the recruit index (expected NFL outcome, 2011-19 classes). A class holds about {_STF['tiers'][1]['perClass']:.0f} five-stars, {_STF['tiers'][2]['perClass']:.0f} four-stars and {_STF['tiers'][3]['perClass']:.0f} three-stars.",
+        'Held out, the share drafted in CFB is ' + ', '.join(f"{'5-star+' if x['stars'] > 5 else str(x['stars']) + '-star'} {_pc(x['drafted'])}" for x in _STF['tiers']) + '.',
+-       'CBB is cut on FV. 5 = 2+ NBA seasons as a starter, 4 = reached the NBA, 3 = a D-I starter at BPM +3, 2 = played D-I, 1 = did not.',
++       'CBB is cut on FV. 5 = 2+ NBA seasons as a starter, 4 = 50 NBA games or more, 3 = a D-I starter at BPM +3, 2 = played D-I, 1 = did not.',
+        'There are half stars inside each tier. The arrow is ARK stars minus industry stars.',
+        f"Past classes are graded back to 2008, so a college player carries his high school grade (HS). A CFB class has {min(_AHC):,} to {max(_AHC):,} graded recruits, from ESPN's class lists, the 247 composite and On3's team commit lists.",
+        f"A recruit off ESPN's signee list with no ESPN grade gets a correction to his draft odds. Fit on {_AH['thin']['fitOn'][0]}-{str(_AH['thin']['fitOn'][1])[2:]}, tested forward on {_AH['thin']['forward'][0]}-{str(_AH['thin']['forward'][1])[2:]} ({_AH['thin']['nForward']:,} recruits): t = {_AHT['t']:.2f} by recruit, {_AHT['tSchool']:.2f} clustered by school.",
+@@ -1464,7 +1464,7 @@
+ hb = held(fvd['cbb']['scorecard'])
+ ANCH = {80: '7+ All-NBA', 75: '5+ All-NBA', 70: '3+ All-NBA', 65: 'All-NBA', 60: '2+ All-Star',
+         55: 'All-Star or 6+ seasons as a starter', 50: '4+ seasons as a starter', 45: '2+ seasons as a starter',
+-        40: 'rotation, 3+ seasons', 35: 'bench, 100+ games', 30: 'reached the NBA', 20: 'non-NBA'}
++        40: 'rotation, 3+ seasons', 35: 'bench, 100+ games', 30: '50+ NBA games', 20: 'non-NBA'}
+ rows = []
+ for r in cbb['fvTable']:
+     f = r['fv']
+--- a/scripts/gfx_terms/fv.py
++++ b/scripts/gfx_terms/fv.py
+@@ -218,7 +218,7 @@
+         'use': 'It sets the CBB board and draft board, and it moves in season as his minutes add up.',
+         'f': ['E[FV] = 20 + 10 P(30+) + 10 P(40+) + 10 P(50+)', '+ (mean 60+ career − 50) × P(60+)',
+               f"in season: w = min / (min + k) · k {lf['k']['newcomer']} newcomers, {lf['k']['returner']} returners"],
+-        'test': {'t': f"reached the NBA · AUC · boards {c['backtest']['train']['boards']}", 'lo': False, 'unit': '',
++        'test': {'t': f"50+ NBA games · AUC · boards {c['backtest']['train']['boards']}", 'lo': False, 'unit': '',
+                  'rows': [['FV model', y['model'], 1], ['recruit rank', y['recruit_rank'], 0], ['last BPM', y['last_bpm'], 0]],
+                  'n': f"{c['backtest']['train']['rows']:,} player seasons"},
+         'viz': {'kind': 'line', 't': 'in season: error on the full-season rating', 'x': f"days from {lf['byDate'][0]['date']}", 'y': 'RMSE', 'ylo': 0,
+@@ -386,7 +386,7 @@
+         'what': 'A recruit star rating cut on what past recruits with the same profile became.',
+         'use': 'The stars on the recruit tabs and cards, and the HS grade every college player carries.',
+         'f': ['CFB: cuts on the recruit index (expected NFL outcome)', 'CBB: cuts on FV · 5 = 2+ seasons as an NBA starter',
+-              '4 = reached the NBA · 3 = D-I starter · 2 = played D-I'],
++              '4 = 50+ NBA games · 3 = D-I starter · 2 = played D-I'],
+         'test': {'t': f"thin-source correction, fit {fw['fitOn'][0]}-{str(fw['fitOn'][1])[2:]}, forward {fw['forward'][0]}-{str(fw['forward'][1])[2:]}",
+                  'tiles': [['t by recruit', f"{tt['t']:.2f}", f"{fw['nForward']:,} recruits"], ['t by school', f"{tt['tSchool']:.2f}", 'clustered']],
+                  'n': f"a lone service's grade failed · t = {A['lone']['tSchool']:.2f}"},
+@@ -439,7 +439,7 @@
+         'viz': {'kind': 'line', 't': 'pro outcome by age on Sep 1', 'x': 'age on Sep 1', 'y': 'rate, %', 'dots': 1, 'ylo': 0, 'yhi': 50,
+                 'series': [{'n': 'CBB: NBA', 'pts': [[mid(x), round(100 * x['nba'], 1)] for x in b['bins']]},
+                            {'n': 'CFB: top-64 pick', 'pts': [[mid(x), round(100 * x['top64'], 1)] for x in c['bins']]}]},
+-        'top': {'t': 'CBB reached the NBA, then CFB top-64 pick given an NFL entry, by age',
++        'top': {'t': 'CBB 50+ NBA games, then CFB top-64 pick given an NFL entry, by age',
+                 'rows': [['CBB ' + lab(x), f"n {x['n']}", f"rank {x['rank']}", round(100 * x['nba'])] for x in b['bins']]
+                 + [['CFB ' + lab(x), f"n {x['n']}", f"rank {x['rank']}", round(100 * x['top64'])] for x in c['bins']], 'dec': 0, 'unit': '%'},
+         'foot': f"rank = the bin's mean recruit rank · CFB draft slot t = {c['pick']['t']:.2f}, short of the gate, so CFB doesn't use it",
+--- a/assets/js/gfx.js
++++ b/assets/js/gfx.js
+@@ -1710,7 +1710,7 @@
+     var logos = await Promise.all(near.map(function (c) { return lg[c[1]] ? loadImg(lg[c[1]]) : null; }));
+     return { mix: e[e.length - 1], near: near, logos: logos };
+   }
+-  var COMP_H = 156, COMP_ROLE = { 'reached the NBA': 'NBA', 'bench, 100+ games': 'bench', 'rotation, 3+ seasons': 'rotation', '2+ seasons as a starter': 'starter', '4+ seasons as a starter': 'starter 4+', 'All-Star or 6+ seasons as a starter': 'All-Star' };
++  var COMP_H = 156, COMP_ROLE = { 'reached the NBA': 'NBA', '50+ NBA games': 'NBA', 'bench, 100+ games': 'bench', 'rotation, 3+ seasons': 'rotation', '2+ seasons as a starter': 'starter', '4+ seasons as a starter': 'starter 4+', 'All-Star or 6+ seasons as a starter': 'All-Star' };
+   function pcCompsH(cp) { return cp ? 50 + COMP_H + 30 : 0; }
+   // the comps strip: three share cells (NBA, starter FV 45+, All-Star level FV 60+), then the nearest NBA comps
+   function compStrip(g, cp, x, y, w) {
+--- a/layouts/partials/fvoutlook.html
++++ b/layouts/partials/fvoutlook.html
+@@ -10,7 +10,7 @@
+   };
+   var TIP = {
+     cfb: 'Outcome tiers on the FV scale by NFL AV a season over his first NFL years (30 = 0.4, 40 = 1.7, 50 = 3.7, 60+ = 5.0 or more). Odds from the 2020-24 drafts: what players graded like him became, with a wider spread a year or more before the draft, for walk-ons and for prospects on the consensus boards. The FV is the mean of these odds, stretched above the board\'s top few a season so an 80 comes about once every five seasons. Held out by draft class.',
+-    cbb: 'Outcome tiers on the FV scale by peak NBA XPM (30 = reached the NBA, 40 = rotation, 50 = 4+ seasons as a starter, 60 = 2+ All-Star). Odds from the 2010-16 preseason boards: what players graded like him became, a little tighter for seniors. The FV is the mean of these odds, stretched above the board\'s top few a season so an 80 comes about once every five seasons. Held out by player.'
++    cbb: 'Outcome tiers on the FV scale by peak NBA XPM (30 = 50+ NBA games, 40 = rotation, 50 = 4+ seasons as a starter, 60 = 2+ All-Star). Odds from the 2010-16 preseason boards: what players graded like him became, a little tighter for seniors. The FV is the mean of these odds, stretched above the board\'s top few a season so an 80 comes about once every five seasons. Held out by player.'
+   };
+   function pc(x) { return x < 0.005 ? '&lt;1%' : x > 0.995 ? '&gt;99%' : Math.round(x * 100) + '%'; }
+   return function (d, sport) {
+--- a/layouts/shortcodes/cbbintl.html
++++ b/layouts/shortcodes/cbbintl.html
+@@ -19,7 +19,7 @@
+ <table class="cfb__table cbbintl">
+   <thead><tr>
+     <th>RK</th><th>Player</th>
+-    <th class="cfb__g" title="FV on the CBB board's scale (20 non-NBA, 30 reached the NBA, 40 rotation, 50 4+ seasons as a starter, 60 2+ All-Star); the mean outcome. prov = FIBA youth leader no service ranks, graded with no ranking">FV</th>
++    <th class="cfb__g" title="FV on the CBB board's scale (20 non-NBA or under 50 NBA games, 30 50+ NBA games, 40 rotation, 50 4+ seasons as a starter, 60 2+ All-Star); the mean outcome. prov = FIBA youth leader no service ranks, graded with no ranking">FV</th>
+     <th class="cfb__g">Pos</th><th>Club</th>
+     <th title="league this season (pros) or FIBA youth event (best line)">League</th>
+     <th>Age</th><th>Ht</th>
+--- a/layouts/shortcodes/cbbrecruits.html
++++ b/layouts/shortcodes/cbbrecruits.html
+@@ -71,12 +71,12 @@
+ <table class="cfb__table cbbrc">
+   <thead><tr>
+     <th>RK</th><th>Recruit</th>
+-    <th class="cfb__g" title="ARK stars = cut of the recruit's FV; cuts set on backtested outcomes: 5-star+ = top {{ $st.plusPer }} a class, 5 = 2+ seasons as an NBA starter, 4 = reached the NBA, 3 = a D-I season as a starter at BPM +3 or better, 2 = played D-I, 1 = did not. arrow = ARK stars - industry stars">ARK</th>
++    <th class="cfb__g" title="ARK stars = cut of the recruit's FV; cuts set on backtested outcomes: 5-star+ = top {{ $st.plusPer }} a class, 5 = 2+ seasons as an NBA starter, 4 = 50+ NBA games, 3 = a D-I season as a starter at BPM +3 or better, 2 = played D-I, 1 = did not. arrow = ARK stars - industry stars">ARK</th>
+     <th title="industry consensus stars (On3, 247, ESPN; 5-star+ marked +)">Stars</th><th title="ARK stars minus industry stars (5-star+ counts as 5); sort to see who ARK rates above or below the industry">Δ★</th><th title="industry consensus rank minus ARK rank within this list; + = ARK ranks him higher">Δ IND</th>
+     <th class="cfb__g">Pos</th><th title="committed school; dim = On3 prediction leader">Team</th>{{ if $hasConf }}<th title="conference">Conf</th>{{ end }}
+     <th title="age (dash = no birth date)">Age</th><th title="height, weight">Size</th>
+     <th>Home</th>
+-    <th class="cfb__g" title="FV on the CBB board's scale: the NBA role a career reaches (20 non-NBA, 30 reached the NBA, 40 rotation, 50 4+ seasons as a starter, 60 2+ All-Star, 65+ All-NBA); the mean outcome, steps of 1">xFV</th>
++    <th class="cfb__g" title="FV on the CBB board's scale: the NBA role a career reaches (20 non-NBA or under 50 NBA games, 30 50+ NBA games, 40 rotation, 50 4+ seasons as a starter, 60 2+ All-Star, 65+ All-NBA); the mean outcome, steps of 1">xFV</th>
+     {{ if $hasY1 }}<th title="board FV at the end of year 1 if he plays D-I (season-end grades of 2009-25 recruits' freshman seasons)">Y1 FV</th>{{ else }}<th title="FV if he reaches the NBA">If NBA</th>{{ end }}
+     <th title="chance he plays D-I in year 1 (5+ games, any school)">D-I%</th>
+     <th title="FV percentile, all players on this season's board">Pct</th>
+@@ -178,7 +178,7 @@
+   <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-basketball"/></svg>{{ $.Get "title" | default "recruit model" }}<span class="win__cursor" aria-hidden="true">_</span></span><span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+   <div class="cfbm__body">
+     <p><b>target</b> FV: 20 no NBA · 30 NBA · 35 100+ games · 40 3+ rotation seasons · 45 2+ seasons as a starter · 50 4+ · 55 6+ or All-Star · 60 2+ All-Star · 65-80 All-NBA</p>
+-    <p><b>sample</b> On3 {{ index $m.train.classes 0 }}-{{ index $m.train.classes 1 }}, n = {{ $m.train.n }} · reached the NBA {{ $m.train.nba }}</p>
++    <p><b>sample</b> On3 {{ index $m.train.classes 0 }}-{{ index $m.train.classes 1 }}, n = {{ $m.train.n }} · 50+ NBA games {{ $m.train.nba }}</p>
+     <p><b>model</b> P(NBA) = logistic · FV if NBA = linear on log(FV - 20) · kept, P(NBA): {{ delimit $m.kept.p ", " }} · kept, FV if NBA: {{ delimit $m.kept.value ", " }}</p>
+     <p><b>held out</b> rank correlation with realized FV: consensus rank {{ partial "num.html" (slice "%.3f" $m.heldout.rank) }}, model <b>{{ partial "num.html" (slice "%.3f" $m.heldout.model) }}</b> (t {{ $m.heldout.t }}, {{ $m.heldout.wins }} of 8 classes) · forward: 2017 {{ (index $m.forward "2017").rank }} → {{ (index $m.forward "2017").model }}, 2018 {{ (index $m.forward "2018").rank }} → {{ (index $m.forward "2018").model }}</p>
+     {{- with $m.stars }}{{ $st := . }}{{ $pk := index .schemes .pick }}{{ $ind := .schemes.industry }}{{ $sh := .schemes.share }}
+@@ -202,7 +202,7 @@
+ <div class="win wintable">
+   <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-basketball"/></svg>what ranked recruits became (2009-16)<span class="win__cursor" aria-hidden="true">_</span></span><span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+   <div class="wintable__scroll"><table class="cfb__table">
+-    <thead><tr><th>Nat rank</th><th>Recruits</th><th title="mean realized FV">FV</th><th title="reached the NBA">NBA%</th><th title="4+ seasons as a starter or better">50+%</th></tr></thead>
++    <thead><tr><th>Nat rank</th><th>Recruits</th><th title="mean realized FV">FV</th><th title="50 NBA games or more">NBA%</th><th title="4+ seasons as a starter or better">50+%</th></tr></thead>
+     <tbody>{{ range $m.bands }}<tr><td>{{ .lo }}-{{ .hi }}</td><td class="cfb__num">{{ .n }}</td><td class="fv cfb__g"><span class="fv-chip" data-fv="{{ math.Max 20 (mul (div (int .fv) 5) 5) }}">{{ math.Round .fv }}</span></td><td class="cfb__num">{{ math.Round (mul .nba 100) }}%</td><td class="cfb__num">{{ math.Round (mul .p50 100) }}%</td></tr>{{ end }}</tbody>
+   </table></div>
+ </div>
+--- a/layouts/shortcodes/cbbfv.html
++++ b/layouts/shortcodes/cbbfv.html
+@@ -15,7 +15,7 @@
+   </tbody>
+ </table>
+ <table class="tstick">
+-  <thead><tr><th>Inputs, out of sample</th><th title="mean over the four FV rungs of 1 - deviance / null deviance, 5 folds holding out whole players">R²</th><th title="reached the NBA">AUC NBA</th><th title="realized FV 45+: about a two-year starter">AUC 45+</th></tr></thead>
++  <thead><tr><th>Inputs, out of sample</th><th title="mean over the four FV rungs of 1 - deviance / null deviance, 5 folds holding out whole players">R²</th><th title="50 NBA games or more">AUC NBA</th><th title="realized FV 45+: about a two-year starter">AUC 45+</th></tr></thead>
+   <tbody>
+   {{- range .ladder }}
+     <tr><td>{{ .name }}</td><td>{{ lang.FormatNumber 3 .pseudoR2 }}</td><td>{{ lang.FormatNumber 3 .auc_nba }}</td><td>{{ lang.FormatNumber 3 .auc_starter }}</td></tr>

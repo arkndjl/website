@@ -1,0 +1,23 @@
+cbb_nba_rung_two_way: what has to run where the caches exist (Dec 8 2026). The live tree is on the old definition, whole.
+This container has no Barttorvik game logs (scripts/.cache/cbb/games), no international league pages (scripts/.cache/cbb/intl)
+and no On3 class pulls (scripts/.cache/cbb/on3), so steps 6, 7, 9 (live classes), 10 and 12 could not run here.
+
+ 0. cd <repo> && patch -p1 < scripts/research/fv_calls_dec08/cbb/ship.patch
+ 1. python3 scripts/cbb_careers_kit.py                 (or cbb_link.py where 247 answers: careers.json gets `gy`, the floored tier)
+ 2. python3 scripts/cbb_fit.py                         (about 25 min; data/cbb_fit.json, static/data/cbb-past.json, .cache fit_oof.json)
+ 3. python3 scripts/fv_dist_fit.py --cbb               (odds and the `low` block on the new past boards)
+ 4. python3 scripts/fv_dist.py --past                  (past boards and calibMean at the new mean)
+ 5. python3 scripts/cbb_draftday.py                    (scripts/data/cbb_draftday.json.gz, data/cbb_end_map.json, cbbx knots in data/fv_scale.json)
+ 6. python3 scripts/cbb_live_cal.py                    (needs the game logs: rebuilds fvdist_rows through research/cbb_fvdist_dec02/build.py; data/cbb_live_cal.json)
+ 7. python3 scripts/cbb_past_end.py                    (same caches; static/data/cbb-past-end.json)
+ 8. python3 scripts/cbb_recruit_fit.py --relink        (needs the kit: scripts/data/cbb_recruit_hist.json.gz, 30s under 50 games back to 20)
+ 9. python3 scripts/cbb_recruit_fit.py                 (cbb-recruits workflow, with the On3 pulls: data/cbb_recruits.json)
+10. python3 scripts/cbb_intl.py                        (full run, needs scripts/cbb_intl_pull.sh's cache: scripts/data/cbb_intl_fit.json), then python3 scripts/cbb_draftday.py --intl
+11. python3 scripts/fv_dist_fit.py --scorecard --cbb && python3 scripts/fv_scale.py --fit --restate
+12. the cbb-board workflow (cbb_live.py and what follows it), then python3 scripts/board_moves.py cbb r-cbb 'cbb-*'
+13. python3 scripts/cbb_comps.py, scripts/cbb_intl_comps.py, scripts/fv_alltime.py, scripts/library_glossary.py, scripts/library_build.py, scripts/glossary_gfx.py
+14. python3 scripts/check_build.py
+Checks after step 5, from the repo: python3 scripts/research/fv_audit_dec07/cbb_players/rows.py &&
+    python3 scripts/research/fv_calls_dec08/cbb/check.py /tmp/cbb_audit_rows.pkl.gz /tmp/check_after.json   (compare with results.json "check".after)
+Steps 1 to 5, 8, 9 --offline (fit only) and 11 ran in a /tmp copy on Dec 8; their numbers are in results.json.
+To take the stricter reading of the floor (37 games matches 59.7 a class exactly; 35 is the nearest multiple of 5): NBA_MIN_G in scripts/cbb_link.py.

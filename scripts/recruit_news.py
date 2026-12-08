@@ -552,7 +552,7 @@ def full_class(sport, x):
         if len(hit) == 1:
             r = hit[0]
             return {'n': r['name'], 'pos': r.get('pos'), 'cls': int(c['year']), 'team': r.get('team') if r.get('status') != 'uncommitted' else None, 'logo': r.get('logo'),
-                    'a': r.get('ark'), 'f': None if r.get('xfv', r.get('fv')) is None else int(round(r.get('xfv', r.get('fv'))))}
+                    'a': r.get('ark'), 'f': None if r.get('fv', r.get('xfv')) is None else int(round(r.get('fv', r.get('xfv'))))}   # the headline FV (CFB: the index score, xFV in a file from before Dec 8 2026)
     return None
 
 

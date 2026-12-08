@@ -324,24 +324,30 @@ def mlb(h):
 
 
 # ------------------------------------------------------------------ recruits
+def _rfv(r):
+    """a CFB recruit's headline FV: the index score (`fv`), the year-1 xFV in a file from before Dec 8 2026"""
+    return r['fv'] if r.get('fv') is not None else r['xfv']
+
+
 def xfv(h):
     f = h.J('data/cfb_recruit_fit.json')
     R = h.J('data/cfb_recruits.json')
-    top = sorted(R['class'], key=lambda r: -r['xfv'])[:10]
-    t, b = f['test'], f['baseline']
+    H = h.J('data/cfb_recruit_headline.json')   # the index against the year-1 xFV, 2011-19 signees held out by class (Dec 8 2026)
+    top = sorted(R['class'], key=lambda r: -_rfv(r))[:10]
+    m = H['headline']
     return {
-        'ab': 'xFV', 'stands': 'expected FV · high school recruits',
-        'what': "A recruit's projected FV, with the chance that he never gets on the field counted in.",
-        'use': 'It ranks the recruit classes, sums to the class score, and prices xNIL for recruits.',
-        'f': [f"CFB xFV = On% × FV if on + (1 − On%) × {f['floor']}", 'CBB = P(reach NBA) × FV given NBA, on consensus rank'],
-        'test': {'t': 'CFB FV a year, recruits held out · RMSE', 'lo': True, 'unit': '',
-                 'rows': [['xFV model', t['rmse'], 1], ['grade + year', b['grade_year']['rmse'], 0], ['position + year', b['pos_year']['rmse'], 0]],
-                 'n': f"{f['n']:,} recruit seasons · ESPN {f['classes'][0]}-{str(f['classes'][1])[2:]} classes · {round(100 * f['onRate'])}% on the board"},
-        'viz': {'kind': 'bars', 't': 'CFB: chance to be on the board, by ESPN tier', 'unit': '%',
-                'rows': [[x['tier'], round(100 * x['onAct'])] for x in f['tiers']]},
-        'top': {'t': f"highest xFV · CFB class of {R['next']}",
-                'rows': [[r['name'], r['pos'], r.get('team') or 'uncommitted', r['xfv'], f"On {round(100 * r['pOn'])}%", r.get('logo')] for r in top], 'dec': 1},
-        'foot': 'the profile is weighted on NFL outcomes of the 2011-19 classes, and the board sets the level',
+        'ab': 'FV', 'stands': 'recruit FV · high school recruits',
+        'what': "A recruit's FV is the mean outcome of past recruits with his profile. xFV is what he is worth in year 1.",
+        'use': 'FV orders the class tables and sums to the class score. xFV and Y1 FV carry next season.',
+        'f': [f"CFB FV = P(drafted) × FV if drafted + (1 − P(drafted)) × {f['floor']}", f"CFB xFV = On% × Y1 FV + (1 − On%) × {f['floor']}", 'CBB = P(reach NBA) × FV given NBA, on consensus rank'],
+        'test': {'t': 'CFB realized FV, classes held out · squared error', 'lo': True, 'unit': '',
+                 'rows': [['FV (index)', m['mse']['index'], 1], ['xFV (year 1)', m['mse']['xfv'], 0], ['Y1 FV', m['mse']['y1'], 0]],
+                 'n': f"{H['n']:,} signees {H['classes'][0]}-{str(H['classes'][1])[2:]} · t = {m['t']:.2f} · {m['won'].replace('/', ' of ')} classes"},
+        'viz': {'kind': 'bars', 'txt': 1, 't': 'CFB rank in class · FV given · xFV given · reached',
+                'rows': [[x['tier'], f"{x['index']:.1f} · {x['xfv']:.1f} · {x['reached']:.1f}"] for x in H['tiers']]},
+        'top': {'t': f"highest FV · CFB class of {R['next']}",
+                'rows': [[r['name'], r['pos'], r.get('team') or 'uncommitted', _rfv(r), f"Y1 {round(r['fvOn'])} · On {round(100 * r['pOn'])}%", r.get('logo')] for r in top], 'dec': 1},
+        'foot': 'the profile is weighted on NFL outcomes of the 2011-19 classes, and the index still reads low at the very top',
     }
 
 
@@ -374,7 +380,7 @@ def stars(h):
     nm = lambda s: '5-star+' if s > 5 else f'{s:g}-star'
     fw = A['thin']
     tt = fw['tests'][fw['pick']]
-    top = sorted(R['class'], key=lambda r: (-(r.get('ark') or 0), -r['xfv']))[:10]
+    top = sorted(R['class'], key=lambda r: (-(r.get('ark') or 0), -_rfv(r)))[:10]
     return {
         'ab': 'ARK stars', 'stands': 'ARK recruit stars · CFB, CBB',
         'what': 'A recruit star rating cut on what past recruits with the same profile became.',
@@ -386,8 +392,8 @@ def stars(h):
                  'n': f"a lone service's grade failed · t = {A['lone']['tSchool']:.2f}"},
         'viz': {'kind': 'bars', 't': 'CFB share drafted by ARK stars, held out', 'unit': '%',
                 'rows': [[nm(x['stars']), round(100 * x['drafted'])] for x in S['tiers']]},
-        'top': {'t': f"CFB class of {R['next']} · most ARK stars, then xFV",
-                'rows': [[r['name'], r['pos'], r.get('team') or 'uncommitted', r['xfv'], nm(r['ark']) if r.get('ark') else '', r.get('logo')] for r in top], 'dec': 1},
+        'top': {'t': f"CFB class of {R['next']} · most ARK stars, then FV",
+                'rows': [[r['name'], r['pos'], r.get('team') or 'uncommitted', _rfv(r), nm(r['ark']) if r.get('ark') else '', r.get('logo')] for r in top], 'dec': 1},
         'foot': 'a CFB class holds about ' + ', '.join(f"{x['perClass']:.0f} {nm(x['stars'])}" for x in S['tiers'][:4]) + ' recruits',
     }
 
@@ -398,7 +404,7 @@ def plus5(h):
     S = h.J('data/cfb_recruit_retarget.json')['stars']
     R = h.J('data/cfb_recruits.json')
     pool = [dict(r, yr=R['next']) for r in R['class']] + [dict(r, yr=f['year']) for f in R['future'] for r in f['list']]
-    six = sorted((r for r in pool if (r.get('ark') or 0) > 5), key=lambda r: -r['xfv'])[:10]
+    six = sorted((r for r in pool if (r.get('ark') or 0) > 5), key=lambda r: -_rfv(r))[:10]
     lo = lambda s: (lambda a, z: (float(a) + float(z)) / 2)(*s.split('-'))
     return {
         'ab': '5-star+', 'stands': 'the tier above five stars',
@@ -411,8 +417,8 @@ def plus5(h):
                  'n': f"classes {c['classes'][0]}-{str(c['classes'][1])[2:]} held out · school-clustered t = {c['E1']['t']:.2f} · {c['E1']['won']} classes"},
         'viz': {'kind': 'cal', 't': 'CFB: top-64 chance given vs reached', 'lo': 0, 'hi': 1, 'pct': True,
                 'rows': [[x['pred'], x['hit'], x['n']] for x in c['calibration']]},
-        'top': {'t': f"5-star+ recruits by xFV · CFB classes of {R['next']} on",
-                'rows': [[r['name'], f"{r['pos']} {r['yr']}", r.get('team') or 'open', r['xfv'], f"On {round(100 * r['pOn'])}%", r.get('logo')] for r in six], 'dec': 1},
+        'top': {'t': f"5-star+ recruits by FV · CFB classes of {R['next']} on",
+                'rows': [[r['name'], f"{r['pos']} {r['yr']}", r.get('team') or 'open', _rfv(r), f"On {round(100 * r['pOn'])}%", r.get('logo')] for r in six], 'dec': 1},
         'foot': f"held out: {round(100 * S['tiers'][0]['top64'])}% went top 64 (plain five-stars {round(100 * S['tiers'][1]['top64'])}%) · CBB {round(100 * b['tier']['hit'])}% became NBA starters ({round(100 * b['plain']['hit'])}%)",
     }
 
@@ -450,13 +456,13 @@ def classscore(h):
         'ab': 'class score', 'stands': 'recruiting class score · CFB, CBB',
         'what': "A class's commits' FV points over the floor, summed, with top end and depth as its two parts.",
         'use': 'It ranks every school in every class on the class rankings tab and the class GFX.',
-        'f': ['CFB class score = Σ (xFV − 20)', f"top end = best {c['k']} commits (CBB best {b['k']}) · depth = the rest"],
+        'f': ['CFB class score = Σ (FV − 20)', f"top end = best {c['k']} commits (CBB best {b['k']}) · depth = the rest"],
         'test': {'t': f"CFB: the sum against no class score, {r4['seasons'][0]}-{str(r4['seasons'][1])[2:]}",
                  'tiles': [['t', f"{r4['plain']['t']:.2f}", 'held out, by program'], ['seasons won', f"{r4['plain']['up']} of {r4['nSeasons']}", ''],
                            ['team seasons', f"{r4['n']:,}", 'four classes a roster']]},
         'viz': {'kind': 'bars', 't': 'CFB reweightings against the sum · t', 'unit': '', 'rows': [[k, v['t']] for k, v in r4['forms'].items()]},
         'top': {'t': f"class score · CFB class of {R['next']}",
-                'rows': [[t['team'], f"{t['classN']} commits", '', t['classXfv'], f"top {t['topEnd']:.0f} · depth {t['depth']:.0f}", t.get('logo')] for t in T], 'dec': 1},
+                'rows': [[t['team'], f"{t['classN']} commits", '', t.get('classFv', t['classXfv']), f"top {t['topEnd']:.0f} · depth {t['depth']:.0f}", t.get('logo')] for t in T], 'dec': 1},
         'foot': f"a top-end point is worth {r4['weights']['top'][0]:.4f} rating SD and a depth point {r4['weights']['depth'][0]:.4f} (difference t = {r4['weights']['t_diff']:.2f})",
     }
 

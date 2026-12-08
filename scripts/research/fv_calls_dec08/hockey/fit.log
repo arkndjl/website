@@ -1,0 +1,20 @@
+picks 2541 outcome FV mean 29.81 cuts [(80, 4.76), (75, 4.5), (70, 4.09), (65, 3.6), (60, 2.72), (55, 1.97), (50, 1.24), (45, 0.79), (40, 0.36)]
+slot-only LOCO mse 89.72
+  + nhle  mse 86.36  {'gain': 3.367, 't': 4.24, 'wins': 10, 'of': 12}
+  + bm  mse 85.80  {'gain': 0.555, 't': 3.52, 'wins': 10, 'of': 12}
+  + cs (forced: class strength) {'gain': 0.164, 't': 1.4, 'wins': 8, 'of': 12}
+kept ['ls', 'ls2', 'D', 'G', 'nhle', 'bm', 'cs'] mse 85.64 vs slot 89.72
+{'const': 57.5987, 'ls': -7.0706, 'ls2': -0.0007, 'D': -0.1614, 'G': 3.0589, 'nhle': 5.4727, 'bm': 1.247, 'cs': 1.4225}
+[{'band': 20, 'n': 792, 'pred': 22.9, 'real': 23.5, 'nhl': 0.239}, {'band': 25, 'n': 809, 'pred': 27.3, 'real': 26.7, 'nhl': 0.413}, {'band': 30, 'n': 452, 'pred': 32.1, 'real': 31.5, 'nhl': 0.642}, {'band': 35, 'n': 221, 'pred': 37.3, 'real': 37.8, 'nhl': 0.864}, {'band': 40, 'n': 128, 'pred': 42.2, 'real': 43.3, 'nhl': 0.961}, {'band': 45, 'n': 61, 'pred': 47.3, 'real': 48.5, 'nhl': 1.0}, {'band': 50, 'n': 38, 'pred': 52.1, 'real': 51.7, 'nhl': 1.0}, {'band': 55, 'n': 17, 'pred': 57.4, 'real': 58.8, 'nhl': 1.0}, {'band': 60, 'n': 12, 'pred': 62.5, 'real': 59.8, 'nhl': 1.0}, {'band': 65, 'n': 7, 'pred': 66.6, 'real': 65.4, 'nhl': 1.0}]
+stage 1 ['fv0', 'nh', 'wjc', 'G', 'nh_na', 'nhgrow', 'gsvc'] mse 76.84 vs draft grade 85.84
+  + preseason mse 75.13 {'gain': 1.715, 't': 2.92, 'wins': 9, 'of': 12}
+stage 2 ['fv0', 'nh', 'wjc', 'G', 'low', 'nh_na', 'gsvc'] mse 68.9 vs draft grade 85.84
+  + preseason mse 62.65 {'gain': 6.241, 't': 4.09, 'wins': 11, 'of': 12}
+stage 3 ['fv0', 'nany', 'nh', 'G', 'progp', 'age', 'D', 'nh_na', 'comp', 'nhgrow', 'gsvc'] mse 49.31 vs draft grade 82.77
+stage 4 ['fv0', 'nany', 'war', 'nh', 'low', 'G', 'D', 'age', 'dur', 'comp', 'gsvc'] mse 31.41 vs draft grade 75.45
+  + preseason mse 28.22 {'gain': 3.194, 't': 4.3, 'wins': 10, 'of': 12}
+rank2slot {'a': 1.033, 'b': 0.811, 'sd': 0.574, 'n': 1950} nhleSlot [-1.772, 14.178] comp pools {3: 2417, 4: 2316}
+
+real	0m2.058s
+user	0m2.317s
+sys	0m0.064s

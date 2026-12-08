@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-07",
+ "asof": "2026-12-08",
  "method": "scripts/fv_scale.py --fit",
  "rule": "FV = mean up to K (3 a season); linear above to 80 at T (one a season x 0.2), capped at the board's reach",
  "boards": {
@@ -31,10 +31,10 @@
    "src": "held-out top 300 of the 2009-10 to 2015-16 preseason boards (data/fv_dist.json cbb scorecard); K and T from the draft-day scale (cbbx)"
   },
   "hockey": {
-   "K": 56.39,
-   "T": 73.21,
-   "tail": 6.21,
-   "tailT": 73.21,
+   "K": 56.12,
+   "T": 74.97,
+   "tail": 6.96,
+   "tailT": 74.97,
    "reach": 80.0,
    "seasons": 12,
    "src": "the 2008-19 draft classes as graded on the board (data/hockey.json past)"

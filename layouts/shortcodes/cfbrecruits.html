@@ -1,5 +1,7 @@
 {{- /* Recruits (data/cfb_recruits.json, scripts/cfb_recruit.mjs; fit in data/cfb_recruit_fit.json by
-       scripts/cfb_recruit_fit.py). view="class": the next recruiting class, each commit's projected FV.
+       scripts/cfb_recruit_fit.py). view="class": the next recruiting class. A recruit's FV column is the index score
+       (`fv`, the mean NFL outcome of recruits with his profile; Noah, Dec 8 2026) with Y1 FV and On% beside it; a data
+       file from before that has no `fv` and the column falls back to the year-1 xFV under its old header.
        view="future" year="2028": a class two or three years out (every recruit ESPN lists, committed or not).
        view="teams": class rankings and next season's projected roster. view="redshirts": players on a roster
        who haven't played yet, and young low-snap players blended toward production. view="model": how it
@@ -10,7 +12,8 @@
 {{- if not ($.Page.Scratch.Get "cfbrcWhy") }}{{ $.Page.Scratch.Set "cfbrcWhy" true }}
 <script>
 (function () {
-  // click a recruit or redshirt: what goes into his xFV opens under the row (scripts/cfb_recruit.mjs whyOf()); sorting closes it
+  // click a recruit or redshirt: what goes into his FV opens under the row (scripts/cfb_recruit.mjs: whyIdx() for a
+  // recruit's index FV, whyOf() for a redshirt's next-season xFV); sorting closes it
   if (window.__arkRcWhy) return; window.__arkRcWhy = true;
   var SIGNEE = {{ .season }};
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -34,11 +37,16 @@
       return '<li><span class="cfb__bk">' + esc(r[0]) + '</span><span class="cfb__bv">' + sgn(v, 1) + '</span><span class="cfb__meter"><i class="' + (v < 0 ? 'is-neg' : '') + '" style="' + (v < 0 ? 'right:50%' : 'left:50%') + ';width:' + wd + '%"></i></span>' +
         (via.length ? '<span class="cfbrc__via">' + via.join(' · ') + '</span>' : '') + '</li>';
     }).join('');
-    var html = '<div class="cfbrc__why"><p class="cfb__dhead"><b>' + esc(c[1].textContent.trim()) + '</b> · ' + esc(tr.querySelector('td.rc-pos').textContent.trim()) + ' · xFV ' + xfv.toFixed(1) + '</p>' +
-      '<p>start: mean ' + SIGNEE + ' signee, xFV ' + w.x0.toFixed(1) + ' (P(on) ' + Math.round(w.p0 * 100) + '%, FV if on ' + w.f0.toFixed(1) + '). ' +
-      'end: P(on) ' + Math.round(on * 100) + '%, FV if on ' + fvOn.toFixed(1) + ', xFV ' + xfv.toFixed(1) + '.</p>' +
+    // w.idx: the index FV (P(drafted), FV if drafted, his own two parts in w.p1 / w.f1); else the xFV hurdle (P(on), FV if on)
+    var ix = !!w.idx, L = ix ? 'FV' : 'xFV', PL = ix ? 'P(drafted)' : 'P(on)', FL = ix ? 'FV if drafted' : 'FV if on';
+    if (ix) { on = w.p1; fvOn = w.f1; }
+    else if (tr.querySelector('td.fv').dataset.x) xfv = parseFloat(tr.querySelector('td.fv').dataset.x);
+    lis = lis.replace(/pts P\(on\)/g, 'pts ' + PL).replace(/FV if on/g, FL);
+    var html = '<div class="cfbrc__why"><p class="cfb__dhead"><b>' + esc(c[1].textContent.trim()) + '</b> · ' + esc(tr.querySelector('td.rc-pos').textContent.trim()) + ' · ' + L + ' ' + xfv.toFixed(1) + '</p>' +
+      '<p>start: mean ' + SIGNEE + ' signee, ' + L + ' ' + w.x0.toFixed(1) + ' (' + PL + ' ' + Math.round(w.p0 * 100) + '%, ' + FL + ' ' + w.f0.toFixed(1) + '). ' +
+      'end: ' + PL + ' ' + Math.round(on * 100) + '%, ' + FL + ' ' + fvOn.toFixed(1) + ', ' + L + ' ' + xfv.toFixed(1) + '.</p>' +
       '<ul class="cfb__parts cfbrc__parts">' + lis + '</ul>' +
-      '<p class="cfb__dim">row = xFV added by the input vs the mean signee, via P(on) and FV if on; rows sum to end xFV - start xFV.</p></div>';
+      '<p class="cfb__dim">row = ' + L + ' added by the input vs the mean signee, via ' + PL + ' and ' + FL + '; rows sum to end ' + L + ' - start ' + L + '.</p></div>';
     tr.insertAdjacentHTML('afterend', '<tr class="cfb__detail cfbrc__detail"><td colspan="' + c.length + '">' + html + '</td></tr>');
     var body = tr.nextElementSibling.querySelector('.cfbrc__why'), box = table.parentElement;
     if (body && box) body.style.width = Math.max(260, Math.min(box.clientWidth, table.offsetWidth) - 24) + 'px';
@@ -47,14 +55,14 @@
 </script>
 {{- end }}
 
-{{- if eq $view "class" -}}{{ $LN := index (site.Data.recruit_commit_leans.cfb | default dict) (string .next) | default dict }}{{ $EP := index (site.Data.recruit_expert_picks.cfb | default dict) (string .next) | default dict }}{{ $RP := index (site.Data.recruit_rpm.cfb | default dict) (string .next) | default dict }}
+{{- if eq $view "class" -}}{{ $hd := false }}{{ range first 1 .class }}{{ $hd = isset . "fv" }}{{ end }}{{ $LN := index (site.Data.recruit_commit_leans.cfb | default dict) (string .next) | default dict }}{{ $EP := index (site.Data.recruit_expert_picks.cfb | default dict) (string .next) | default dict }}{{ $RP := index (site.Data.recruit_rpm.cfb | default dict) (string .next) | default dict }}
 {{- $ks := slice }}{{ range .class }}{{ $ks = $ks | append (dict "n" .name "k" (add (float .grade) (mul (float (.comp | default 0)) 0.9))) }}{{ end }}{{ $ind := dict }}{{ range $j, $x := sort $ks "k" "desc" }}{{ $ind = merge $ind (dict $x.n (add $j 1)) }}{{ end }}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "recruits") "filter" "Pos,Team,Conf,Stars,SGN" "tab" ($.Get "tab") "gfxCols" "Recruit,ARK,Pos,Team,xFV,Y1 FV,xNIL,On%" "gfxDate" $date "gfxMax" "25") -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "recruits") "filter" "Pos,Team,Conf,Stars,SGN" "tab" ($.Get "tab") "gfxCols" (cond $hd "Recruit,ARK,Pos,Team,FV,Y1 FV,xNIL,On%" "Recruit,ARK,Pos,Team,xFV,Y1 FV,xNIL,On%") "gfxDate" $date "gfxMax" "25") -}}
 <table class="cfb__table cfbrc">
   <thead><tr>
-    {{- /* ARK (the rank) first, then stars, position, team, conf, size, home; the xFV line; NIL; the industry grades */}}
+    {{- /* ARK (the rank) first, then stars, position, team, conf, size, home; FV (the index), Y1 FV and On%; NIL; the industry grades */}}
     <th>RK</th><th>Recruit</th><th title="ARK stars = cut of the recruit index (expected NFL outcome, 2011-19 classes); drafted by tier: 5-star+ 76% (about 6 a class), 5 56%, 4 29%, 3 18%, 2 9%, 1 3%. arrow = ARK stars - industry stars">ARK</th><th title="industry stars from ESPN grade: 90+ 5, 80+ 4, 70+ 3, 60+ 2">Stars</th><th title="ARK stars minus industry stars (5-star+ counts as 5); sort to see who ARK rates above or below the industry">Δ★</th><th title="industry rank minus ARK rank within this list; + = ARK ranks him higher. Industry rank = ESPN grade, then 247 composite">Δ IND</th><th>Pos</th><th>Team</th><th title="conference">Conf</th><th>Size</th><th>Home</th>
-    <th title="xFV = P(on) x FV if on + (1 - P(on)) x 20 (board floor); year 1">xFV</th>
+    {{ if $hd }}<th title="FV = recruit index score: P(drafted) x FV if drafted + (1 - P(drafted)) x 20; the mean NFL outcome of 2011-19 recruits with his profile, the number the ARK stars are cut on">FV</th>{{ else }}<th title="xFV = P(on) x FV if on + (1 - P(on)) x 20 (board floor); year 1">xFV</th>{{ end }}
     <th title="FV if on the field, year 1; compare with board FV">Y1 FV</th><th title="P(on) = P(on board, snaps > 0), year 1">On%</th>
     <th title="Y1 FV percentile, all graded players on this season's board">Pct</th>
     <th title="Y1 FV, 10th-90th percentile; width = out-of-sample miss">Range</th>
@@ -75,7 +83,7 @@
     <td>{{ .conf | default "—" }}</td>
     <td class="cfb__num" data-v="{{ .wt }}">{{ with .ht }}{{ div (int .) 12 }}-{{ mod (int .) 12 }}{{ end }}{{ with .wt }}, {{ int . }}{{ end }}</td>
     <td class="cfb__dim">{{ .home | default "—" }}</td>
-    <td class="fv" data-v="{{ .xfv }}"><span class="fv-chip" data-fv="{{ mul (div (int (math.Round .xfv)) 5) 5 }}">{{ partial "num.html" (slice "%.0f" .xfv) }}</span></td>
+    {{ $h := .fv | default .xfv }}<td class="fv" data-v="{{ $h }}" data-x="{{ .xfv }}"><span class="fv-chip" data-fv="{{ mul (div (int (math.Round $h)) 5) 5 }}">{{ partial "num.html" (slice "%.0f" $h) }}</span></td>
     <td class="cfb__num rc-fvon" data-v="{{ .fvOn }}">{{ partial "num.html" (slice "%.0f" .fvOn) }}</td>
     <td class="cfb__num rc-on" data-v="{{ .pOn }}">{{ math.Round (mul .pOn 100) }}%</td>
     <td class="cfb__num" data-v="{{ .pct }}">{{ .pct }}</td>
@@ -92,14 +100,14 @@
 </table>
 {{- partial "wintable-close.html" (dict "rows" (len .class) "fresh" "cfb_recruits" "note" (printf "top %d of %d commits and %d uncommitted, %d class · updated %s" (len .class) (int .counts.class) (int (.counts.open | default 0)) (int .next) (lower ((time .asof).Format "Jan 2")))) -}}
 {{- else if eq $view "future" -}}{{ $yr := int ($.Get "year") }}
-{{- range where (.future | default slice) "year" $yr -}}{{ $F := . }}{{ $LN := index (site.Data.recruit_commit_leans.cfb | default dict) (string $yr) | default dict }}{{ $EP := index (site.Data.recruit_expert_picks.cfb | default dict) (string $yr) | default dict }}{{ $RP := index (site.Data.recruit_rpm.cfb | default dict) (string $yr) | default dict }}{{ $hasEsp := gt (len (where $F.list "src" "espn")) 0 }}
+{{- range where (.future | default slice) "year" $yr -}}{{ $F := . }}{{ $hd := false }}{{ range first 1 $F.list }}{{ $hd = isset . "fv" }}{{ end }}{{ $LN := index (site.Data.recruit_commit_leans.cfb | default dict) (string $yr) | default dict }}{{ $EP := index (site.Data.recruit_expert_picks.cfb | default dict) (string $yr) | default dict }}{{ $RP := index (site.Data.recruit_rpm.cfb | default dict) (string $yr) | default dict }}{{ $hasEsp := gt (len (where $F.list "src" "espn")) 0 }}
 {{- $ks := slice }}{{ range $F.list }}{{ $ks = $ks | append (dict "n" .name "k" (add (float .grade) (mul (float (.comp | default 0)) 0.9))) }}{{ end }}{{ $ind := dict }}{{ range $j, $x := sort $ks "k" "desc" }}{{ $ind = merge $ind (dict $x.n (add $j 1)) }}{{ end }}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (printf "%d class" $yr)) "filter" "Pos,Team,Stars,SGN,Source" "tab" ($.Get "tab") "gfxCols" "Recruit,ARK,Pos,Team,xFV,Y1 FV,xNIL,On%" "gfxDate" $date "gfxMax" "25") -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (printf "%d class" $yr)) "filter" "Pos,Team,Stars,SGN,Source" "tab" ($.Get "tab") "gfxCols" (cond $hd "Recruit,ARK,Pos,Team,FV,Y1 FV,xNIL,On%" "Recruit,ARK,Pos,Team,xFV,Y1 FV,xNIL,On%") "gfxDate" $date "gfxMax" "25") -}}
 <table class="cfb__table cfbrc">
   <thead><tr>
-    {{- /* ARK (the rank) first, then stars, position, team (or the lean), conf, size, home; the xFV line; NIL; the grades */}}
+    {{- /* ARK (the rank) first, then stars, position, team (or the lean), conf, size, home; FV (the index), Y1 FV and On%; NIL; the grades */}}
     <th>RK</th><th>Recruit</th><th title="ARK stars = cut of the recruit index (expected NFL outcome, 2011-19 classes); drafted by tier: 5-star+ 76% (about 6 a class), 5 56%, 4 29%, 3 18%, 2 9%, 1 3%. arrow = ARK stars - industry stars">ARK</th>{{ if $hasEsp }}<th title="industry stars from ESPN grade: 90+ 5, 80+ 4, 70+ 3, 60+ 2">Stars</th><th title="ARK stars minus industry stars (5-star+ counts as 5); sort to see who ARK rates above or below the industry">Δ★</th><th title="industry rank minus ARK rank within this list; + = ARK ranks him higher. Industry rank = ESPN grade, then 247 composite">Δ IND</th>{{ end }}<th>Pos</th><th>Team</th><th title="conference, committed recruits">Conf</th><th>Size</th><th>Home</th>
-    <th title="xFV = P(on) x FV if on + (1 - P(on)) x 20 (board floor); year 1 ({{ $yr }})">xFV</th>
+    {{ if $hd }}<th title="FV = recruit index score: P(drafted) x FV if drafted + (1 - P(drafted)) x 20; the mean NFL outcome of 2011-19 recruits with his profile, the number the ARK stars are cut on">FV</th>{{ else }}<th title="xFV = P(on) x FV if on + (1 - P(on)) x 20 (board floor); year 1 ({{ $yr }})">xFV</th>{{ end }}
     <th title="FV if on the field, year 1">Y1 FV</th><th title="P(on) = P(on board, snaps > 0), year 1">On%</th>
     <th title="Y1 FV percentile, this season's board">Pct</th>
     <th title="Y1 FV, 10th-90th percentile; width = fit miss, + mapping miss for grades from 247 or the watch list">Range</th>
@@ -125,7 +133,7 @@
     <td class="cfb__dim">{{ .conf | default "—" }}</td>
     <td class="cfb__num" data-v="{{ .wt }}">{{ with .ht }}{{ div (int .) 12 }}-{{ mod (int .) 12 }}{{ end }}{{ with .wt }}, {{ int . }}{{ end }}</td>
     <td class="cfb__dim">{{ .home | default "—" }}</td>
-    <td class="fv" data-v="{{ .xfv }}"><span class="fv-chip" data-fv="{{ mul (div (int (math.Round .xfv)) 5) 5 }}">{{ partial "num.html" (slice "%.0f" .xfv) }}</span></td>
+    {{ $h := .fv | default .xfv }}<td class="fv" data-v="{{ $h }}" data-x="{{ .xfv }}"><span class="fv-chip" data-fv="{{ mul (div (int (math.Round $h)) 5) 5 }}">{{ partial "num.html" (slice "%.0f" $h) }}</span></td>
     <td class="cfb__num rc-fvon" data-v="{{ .fvOn }}">{{ partial "num.html" (slice "%.0f" .fvOn) }}</td>
     <td class="cfb__num rc-on" data-v="{{ .pOn }}">{{ math.Round (mul .pOn 100) }}%</td>
     <td class="cfb__num" data-v="{{ .pct }}">{{ .pct }}</td>
@@ -152,6 +160,7 @@
 {{- $b := site.Data.cfb_war_backtest.constants.teamReplWar.all -}}
 {{- /* each class with commits: the next class (with next season's roster columns) and the later classes (future[].teams);
        the year chips (tablefilter.js, rows' data-yr) show one class at a time, RK counted within the class and filters */ -}}
+{{- $cb := eq (.classBasis | default "xfv") "fv" -}}
 {{- $sets := slice (dict "yr" .next "rows" (sort .teams "classRk") "cur" true) -}}
 {{- range .future }}{{ if .teams }}{{ $sets = $sets | append (dict "yr" .year "rows" (sort .teams "classRk") "cur" false) }}{{ end }}{{ end -}}
 {{- $n := 0 }}{{ range $sets }}{{ $n = add $n (len .rows) }}{{ end -}}
@@ -160,10 +169,11 @@
 <table class="cfb__table cfbt" data-cls-src="{{ "data/classes/cfb.json" | relURL }}">
   <thead><tr>
     <th>RK</th><th>Team</th><th title="conference">Conf</th>
-    <th title="sum over commits of (xFV - 20)">Class</th><th title="every commit; one the board does not grade (On3 team lists) counts at his HS ARK stars and xFV 20">Commits</th><th title="commits who have signed (filled box); the rest are committed, not signed yet (hollow box)">Signed</th>
+    <th title="sum over commits of ({{ if $cb }}FV{{ else }}xFV{{ end }} - 20)">Class</th><th title="every commit; one the board does not grade (On3 team lists) counts at his HS ARK stars and {{ if $cb }}FV{{ else }}xFV{{ end }} 20">Commits</th><th title="commits who have signed (filled box); the rest are committed, not signed yet (hollow box)">Signed</th>
     <th title="commits at 5-star+ (ARK)">5★+</th><th title="commits at 4.5 or 5 ARK stars">4.5-5★</th><th title="commits at 3, 3.5 or 4 ARK stars">3-4★</th><th title="commits at 2.5 ARK stars or fewer, unranked (1 star) included">0-2.5★</th>
-    <th title="mean xFV of the graded commits">Avg xFV</th>
-    <th title="rank by the five best commits' (xFV - 20), summed">Top end</th><th title="rank by the rest of the class's (xFV - 20), summed">Depth</th>
+    {{ if $cb }}<th title="mean FV of the graded commits">Avg FV</th>
+    <th title="rank by the five best commits' (FV - 20), summed">Top end</th><th title="rank by the rest of the class's (FV - 20), summed">Depth</th>{{ else }}<th title="mean xFV of the graded commits">Avg xFV</th>
+    <th title="rank by the five best commits' (xFV - 20), summed">Top end</th><th title="rank by the rest of the class's (xFV - 20), summed">Depth</th>{{ end }}
     <th title="sum over commits of P(on) x college WAR/season at FV if on; year 1">Class WAR</th>
     <th title="sum of commits' xNIL, year 1">Class xNIL</th>
     <th title="next season's starters, returners only; college WAR/season by FV ({{ .next }} class)">Back</th>
@@ -176,15 +186,16 @@
   {{- $CS := (transform.Unmarshal (os.ReadFile "static/data/classes/cfb.json")).y }}
   {{- range $set := $sets }}{{ range $r := $set.rows }}
   {{- $sg := 0 }}{{ with index $CS (string $set.yr) }}{{ with index .t $r.team }}{{ $sg = len (where .r "sg" 1) }}{{ end }}{{ end }}
-  <tr data-yr="{{ $set.yr }}" data-cr="{{ dict "sg" $sg "s" .classXfv "n" .classN "a6" (.a6 | default 0) "ah" (.ah | default 0) "am" (.am | default 0) "al" (.al | default 0) "avg" .avgXfv "te" .topRk "dp" .depthRk "top" .top | jsonify }}">
+  {{- $cs := .classXfv }}{{ $ca := .avgXfv }}{{ if $cb }}{{ $cs = .classFv }}{{ $ca = .avgFv }}{{ end }}
+  <tr data-yr="{{ $set.yr }}" data-cr="{{ dict "sg" $sg "s" $cs "n" .classN "a6" (.a6 | default 0) "ah" (.ah | default 0) "am" (.am | default 0) "al" (.al | default 0) "avg" $ca "te" .topRk "dp" .depthRk "top" .top | jsonify }}">
     <td class="cfb__rk"{{ if not .classN }} data-rk="last"{{ end }}>{{ .classRk }}</td>
     <td class="cfb__team">{{ with .logo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy">{{ end }}<span>{{ .team }}</span></td>
     <td>{{ .conf }}</td>
-    <td class="cfb__num" data-v="{{ .classXfv }}"><b class="cfbt__big">{{ partial "num.html" (slice "%.1f" .classXfv) }}</b></td>
+    <td class="cfb__num" data-v="{{ $cs }}"><b class="cfbt__big">{{ partial "num.html" (slice "%.1f" $cs) }}</b></td>
     <td class="cfb__num">{{ .classN }}</td>
     <td class="cfb__num" data-v="{{ $sg }}">{{ if $sg }}{{ $sg }}<span class="rcst rcst--sg" data-st="sg" aria-hidden="true"></span>{{ else }}<span class="cfb__dim">0</span>{{ end }}</td>
     <td class="cfb__num">{{ .a6 | default 0 }}</td><td class="cfb__num">{{ .ah | default 0 }}</td><td class="cfb__num">{{ .am | default 0 }}</td><td class="cfb__num">{{ .al | default 0 }}</td>
-    <td class="cfb__num" data-v="{{ .avgXfv }}">{{ with .avgXfv }}{{ partial "num.html" (slice "%.1f" .) }}{{ end }}</td>
+    <td class="cfb__num" data-v="{{ $ca }}">{{ with $ca }}{{ partial "num.html" (slice "%.1f" .) }}{{ end }}</td>
     <td class="cfb__num" data-v="{{ with .topRk }}{{ sub 0 . }}{{ end }}" title="{{ .topEnd }}">{{ with .topRk }}#{{ . }}{{ end }}</td><td class="cfb__num" data-v="{{ with .depthRk }}{{ sub 0 . }}{{ end }}" title="{{ .depth }}">{{ with .depthRk }}#{{ . }}{{ end }}</td>
     <td class="cfb__num" data-v="{{ .classAv }}">{{ partial "num.html" (slice "%.2f" (mul .classAv $k)) }}</td>
     <td class="cfb__num" data-v="{{ .classXnil }}">{{ with .classXnil }}{{ partial "nil.html" . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
@@ -197,7 +208,7 @@
     {{- else }}
     <td class="cfb__num cfb__dim">—</td><td class="cfb__num cfb__dim">—</td><td class="cfb__num cfb__dim">—</td><td class="cfb__num cfb__dim">—</td><td class="cfb__num cfb__dim">—</td>
     {{- end }}
-    <td class="cfbt__top" data-v="{{ with index .top 0 }}{{ .xfv }}{{ end }}">{{ range $j, $p := .top }}{{ if $j }}, {{ end }}{{ $p.name }} <span class="cfb__dim">{{ with $p.pos }}{{ partial "rpos.html" . }} {{ end }}{{ partial "num.html" (slice "%.0f" $p.xfv) }}</span>{{ end }}</td>
+    <td class="cfbt__top" data-v="{{ with index .top 0 }}{{ .fv | default .xfv }}{{ end }}">{{ range $j, $p := .top }}{{ if $j }}, {{ end }}{{ $p.name }} <span class="cfb__dim">{{ with $p.pos }}{{ partial "rpos.html" . }} {{ end }}{{ partial "num.html" (slice "%.0f" ($p.fv | default $p.xfv)) }}</span>{{ end }}</td>
   </tr>
   {{- end }}{{ end }}
   </tbody>
@@ -281,7 +292,17 @@
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
   </div>
   <div class="winpane__body"><div class="winpane__text">
-    <p><b>target</b> xFV = P(on) x FV if on + (1 - P(on)) x 20 · n = {{ lang.FormatNumber 0 $f.n }} signees, ESPN {{ index $f.classes 0 }}-{{ index $f.classes 1 }} classes · on board {{ math.Round (mul $f.onRate 100) }}%</p>
+    {{- if $f.index }}{{ with site.Data.cfb_recruit_retarget }}
+    <p><b>FV</b> index score = P(drafted) x FV if drafted + (1 - P(drafted)) x 20 · n = {{ lang.FormatNumber 0 .n }} signees, ESPN {{ index .classes 0 }}-{{ index .classes 1 }} classes · {{ lang.FormatNumber 0 .drafted }} drafted</p>
+    {{- end }}{{ end }}
+    {{- with site.Data.cfb_recruit_headline }}{{ $h := .headline }}
+    <p><b>FV vs xFV</b> realized FV, {{ index .classes 0 }}-{{ index .classes 1 }} signees, classes held out · squared error xFV {{ partial "num.html" (slice "%.2f" $h.mse.xfv) }} → FV <b>{{ partial "num.html" (slice "%.2f" $h.mse.index) }}</b> (t {{ $h.t }}, {{ replace $h.won "/" " of " }} classes)</p>
+    <div class="wintable__scroll"><table class="cfb__table cfbrc">
+      <thead><tr><th title="rank in the class by the held-out index; the tiers are the ARK stars' sizes">Rank in class</th><th>Signees</th><th title="index score, mean">FV</th><th title="year-1 xFV, mean">xFV</th><th title="FV if on the board in year 1, mean">Y1 FV</th><th title="realized FV, mean (undrafted = 20)">Reached</th></tr></thead>
+      <tbody>{{ range .tiers }}<tr><td>{{ .tier }}</td><td class="cfb__num">{{ lang.FormatNumber 0 .n }}</td><td class="cfb__num"><b>{{ partial "num.html" (slice "%.1f" .index) }}</b></td><td class="cfb__num cfb__dim">{{ partial "num.html" (slice "%.1f" .xfv) }}</td><td class="cfb__num cfb__dim">{{ partial "num.html" (slice "%.1f" .y1) }}</td><td class="cfb__num">{{ partial "num.html" (slice "%.1f" .reached) }}</td></tr>{{ end }}</tbody>
+    </table></div>
+    {{- end }}
+    <p><b>year 1</b> xFV = P(on) x FV if on + (1 - P(on)) x 20 · n = {{ lang.FormatNumber 0 $f.n }} signees, ESPN {{ index $f.classes 0 }}-{{ index $f.classes 1 }} classes · on board {{ math.Round (mul $f.onRate 100) }}%</p>
     <p><b>held out</b> (5 folds, programs) P(on) AUC <b>{{ partial "num.html" (slice "%.3f" $t.auc) }}</b> · FV if on RMSE <b>{{ partial "num.html" (slice "%.1f" $t.rmse_on) }}</b> (R² {{ partial "num.html" (slice "%.2f" $t.r2_on) }}) · xFV r <b>{{ partial "num.html" (slice "%.2f" $t.r) }}</b> (R² {{ partial "num.html" (slice "%.2f" $t.r2) }}) · position + year r {{ partial "num.html" (slice "%.2f" $b.pos_year.r) }} · grade + year r {{ partial "num.html" (slice "%.2f" $b.grade_year.r) }}</p>
     <div class="wintable__scroll"><table class="cfb__table cfbrc">
       <thead><tr><th>Tier</th><th>Recruits</th><th>On board</th><th>Predicted</th><th>FV if on</th><th>Predicted</th><th title="projected FV for a recruit, on the 20-80 scale">xFV</th><th>Predicted</th></tr></thead>
@@ -334,7 +355,7 @@
     <p><b>sitter inputs</b> {{ $k := slice }}{{ $n := slice }}{{ range $b, $x := $g }}{{ $lab := index (dict "games" "played in 1-4 games (vs none)" "grade" "ESPN grade" "offer_q" "offer quality" "gap" "247 vs ESPN" "hs" "high school pipeline" "bmi" "BMI" "size" "height and weight" "level" "Power 4" "moved" "left signing school") $b }}{{ if $x.kept }}{{ $k = $k | append (printf "%s (t %v)" $lab $x.tFinal) }}{{ else }}{{ $n = $n | append (printf "%s (t %v)" $lab $x.t) }}{{ end }}{{ end }}{{ with $k }}kept {{ delimit . ", " }}{{ else }}none kept{{ end }} · not kept {{ delimit $n ", " }} · AUC {{ $rs.aucBase }} → {{ $rs.auc }}</p>
     {{- end }}
   </div></div>
-  <div class="win__status" title="P(on) = chance he is on the board (snaps > 0, FBS or FCS). Signees matched to this season's board; held-out tests leave whole programs out (5 folds); inputs and drivers kept at t >= 2. ARK stars cut projected year-3 xFV (5 = top 3% of board FV, 4 = top 10%, 3 = above median, 2 = on board, 1 = off board). Since Oct 25 2026 profile weights are fit on NFL outcomes (mean of AV a season and draft capital), not this board, which prices 247 pedigree; the board sets only the level. 2028-29 classes: 247 scores mapped to ESPN grades, ranges widened by the mapping miss. Redshirts: 0 snaps, scored at next year, recalibrated on last season's sitters (<= 4 games); years 1-2 under one game's snaps blend board FV with the projection (w = .5 at one game)."><span>recruit model</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status" title="P(on) = chance he is on the board (snaps > 0, FBS or FCS). Signees matched to this season's board; held-out tests leave whole programs out (5 folds); inputs and drivers kept at t >= 2. A recruit's FV is the index score, the mean NFL outcome of 2011-19 recruits with his profile, and the ARK stars are cuts of it; xFV is the year-1 expectation, with a recruit who is not on the board counted at 20. Since Oct 25 2026 profile weights are fit on NFL outcomes (mean of AV a season and draft capital), not this board, which prices 247 pedigree; the board sets only the level. 2028-29 classes: 247 scores mapped to ESPN grades, ranges widened by the mapping miss. Redshirts: 0 snaps, scored at next year, recalibrated on last season's sitters (<= 4 games); years 1-2 under one game's snaps blend board FV with the projection (w = .5 at one game)."><span>recruit model</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 {{- end -}}
 {{- end -}}

@@ -6,7 +6,10 @@
 //
 //   P(on)  the chance he is on the board (has PFN snaps, FBS or FCS) in year k of college
 //   FV(on) his FV if he is
-//   xFV    P(on) x FV(on) + (1 - P(on)) x 20, the board floor
+//   xFV    P(on) x FV(on) + (1 - P(on)) x 20, the board floor: the year-1 expectation, what he adds next season
+//   FV     a recruit's headline (Noah, Dec 8 2026): the recruit index score (indexScore below, the number the ARK
+//          stars are cut on), the mean NFL outcome of recruits with his profile on the FV scale. Class points are
+//          summed on it (CLASS_BASIS)
 //
 // Three groups: the next class (ESPN commitments, year 1 next season); players on a roster now who have no
 // snaps (redshirts and buried freshmen), scored at year k + 1 with the redshirt recalibration (sitters
@@ -200,6 +203,23 @@ export function whyOf(fit, r, ref, redshirt = false) {
   // rounding: the largest row carries it, so the rows add up to the xFV shown
   if (out.length) out[0][1] = r1(out[0][1] + r1(x1) - r1(x0) - out.reduce((a, x) => a + x[1], 0));
   return { x0: r1(x0), p0: r3(p0), f0: r1(f0), rows: out.filter(x => Math.abs(x[1]) >= 0.05 || Math.abs(x[2]) >= 0.5 || Math.abs(x[3]) >= 0.05) };
+}
+// What goes into a recruit's headline FV (the index score), the same split as whyOf: each source's linear term in the
+// index against the average signee's, through P(drafted) and FV if drafted. p1 / f1 are his own two parts.
+export function whyIdx(fit, r, ref) {
+  const ix = indexOf(fit, r); if (!ix) return null;
+  const F = fit.floor, KMAX = fit.classes[1] - fit.classes[0] + 1, ip = indexParts(ix, blocks(r, fit.sizeNorms, KMAX, ix));
+  const sum = o => Object.values(o).reduce((a, x) => a + x, 0);
+  const z0 = fit.index.on.b0 + sum(ref.on), z1 = fit.index.on.b0 + sum(ip.on), f0 = Math.max(F, fit.index.fv.b0 + sum(ref.fv)), f1 = Math.max(F, fit.index.fv.b0 + sum(ip.fv));
+  const p0 = sig(z0), p1 = sig(z1), dz = z1 - z0, k = Math.abs(dz) > 1e-6 ? (p1 - p0) / dz : p0 * (1 - p0);
+  const gBar = (f0 - F + f1 - F) / 2, pBar = (p0 + p1) / 2, rows = {};
+  const addRow = (lab, dpp, dfv) => { const x = rows[lab] ||= [0, 0, 0]; x[0] += dpp * gBar + dfv * pBar; x[1] += dpp; x[2] += dfv; };
+  for (const u of new Set([...Object.keys(ip.on), ...Object.keys(ip.fv)])) addRow(WHY_LABEL[u] || u, ((ip.on[u] || 0) - (ref.on[u] || 0)) * k, (ip.fv[u] || 0) - (ref.fv[u] || 0));
+  const x0 = p0 * (f0 - F) + F, x1 = p1 * (f1 - F) + F, got = x0 + Object.values(rows).reduce((a, x) => a + x[0], 0);
+  if (Math.abs(x1 - got) >= 0.05) addRow('FV floor (20)', 0, 0), rows['FV floor (20)'][0] = x1 - got;
+  const out = Object.entries(rows).sort((a, b) => Math.abs(b[1][0]) - Math.abs(a[1][0])).map(([lab, x]) => [lab, r1(x[0]), Math.round(x[1] * 1000) / 10, r1(x[2])]);
+  if (out.length) out[0][1] = r1(out[0][1] + r1(x1) - r1(x0) - out.reduce((a, x) => a + x[1], 0));
+  return { idx: 1, x0: r1(x0), p0: r3(p0), f0: r1(f0), p1: r3(p1), f1: r1(f1), rows: out.filter(x => Math.abs(x[1]) >= 0.05 || Math.abs(x[2]) >= 0.5 || Math.abs(x[3]) >= 0.05) };
 }
 // a player on a roster who hasn't played: next season (year k + 1), recalibrated on last season's sitters
 // the sitters' test inputs (scripts/cfb_recruit_fit.py RS_EXTRA); a current redshirt has no snaps, so games is 0
@@ -488,6 +508,12 @@ export async function recruitBoard({ fit, rows, teams, builder, season, asof, of
     return sig(e.b0 + e.coef[0] * x + e.coef[1] * lir + e.coef[2] * Math.max(0, ((r.ind || 0) - 95) / 5)); };
   const idxStars = r => { const x = indexScore(fit, r), t = cutStars(x, SI); return t === 5 && SI.elite && eliteP(r, x) >= SI.elite.line ? 6 : t; };
   const starsOf = r => SI ? idxStars(r) : arkStars(predict(fit, { ...r, k: 3 }).g.xfv);
+  // the headline FV of a recruit (Noah, Dec 8 2026): the index score, a mean outcome on the FV scale. xFV counts a
+  // recruit who is not on the board in year 1 at 20, so it is what he is expected to add next season and not what he
+  // becomes: held out on the 2011-19 signees the top six a class were given 33.0 by xFV and reached 47.1 (squared error
+  // 50.05 against 44.55 for the index, t 13.29, 9 of 9 classes; scripts/research/fv_audit_dec07/recruits_prov/calib.py).
+  // A fit with no index falls back to xFV.
+  const headOf = (r, p) => { const x = fit.index ? indexScore(fit, r) : null; return r1(x ?? p.xfv); };
   // where FV if on sits on this season's board (percentile), and the P10-P90 range of FV if on at year k:
   // the fit's out-of-sample miss at that year, widened by a mapped grade's own miss when ESPN has no grade yet
   const boardFv = rows.filter(r => r.fv != null && r.pos !== 'K' && r.pos !== 'P').map(r => r.fv).sort((a, b) => a - b);
@@ -530,11 +556,11 @@ export async function recruitBoard({ fit, rows, teams, builder, season, asof, of
     whyQueue.push([null, r, false]);
     klass.push({ name: c.name, pos: c.pos, g: r.g, ht: c.ht, wt: c.wt, grade: c.grade || null, rank: c.rank, posRank: c.posRank, home: c.city && c.state ? `${c.city}, ${c.state}` : c.state,
       status: c.status === 'Verbal' ? 'committed' : c.status === 'Signed' ? 'signed' : String(c.status || '').toLowerCase(), team: P.team, tid: c.tid, logo: P.logo, conf: P.conf, level: P.level,
-      pOn: r3(p.pOn), fvOn: r1(p.fvOn), xfv: r1(p.xfv), pct: pct(p.fvOn), range: range(p, 1, 0, r), path: pathOf(r), xnil: xnil(P.level, p), comp: c.comp, rRiv: c.rRiv ?? null, sRiv: c.sRiv ?? null, img: c.img ?? null, ...ageOf(c), ark: 0, stars: c.grade >= 90 ? 5 : c.grade >= 80 ? 4 : c.grade >= 70 ? 3 : c.grade >= 60 ? 2 : null });
+      fv: headOf(r, p), pOn: r3(p.pOn), fvOn: r1(p.fvOn), xfv: r1(p.xfv), pct: pct(p.fvOn), range: range(p, 1, 0, r), path: pathOf(r), xnil: xnil(P.level, p), comp: c.comp, rRiv: c.rRiv ?? null, sRiv: c.sRiv ?? null, img: c.img ?? null, ...ageOf(c), ark: 0, stars: c.grade >= 90 ? 5 : c.grade >= 80 ? 4 : c.grade >= 70 ? 3 : c.grade >= 60 ? 2 : null });
     { const x = klass[klass.length - 1]; x.ark = starsOf(r); whyQueue[whyQueue.length - 1][0] = x; }
   }
-  // default order (and RK): ARK stars, then xFV, then ESPN grade
-  klass.sort((a, b) => (b.ark || 0) - (a.ark || 0) || b.xfv - a.xfv || (b.grade || 0) - (a.grade || 0));
+  // default order (and RK): ARK stars, then the headline FV, then the year-1 xFV, then ESPN grade
+  klass.sort(byHead);
 
   // 2) on a roster now, no snaps: redshirts and buried freshmen of the last four classes
   const past = [];
@@ -588,10 +614,10 @@ export async function recruitBoard({ fit, rows, teams, builder, season, asof, of
       whyQueue.push([null, r, false]);
       klass.push({ name: c.name, pos: c.pos, g: r.g, ht: c.ht, wt: c.wt, grade: c.grade || null, rank: c.rank, posRank: c.posRank, home: c.city && c.state ? `${c.city}, ${c.state}` : c.state,
         status: 'uncommitted', team: null, tid: null, logo: null, conf: null, level: null,
-        pOn: r3(p.pOn), fvOn: r1(p.fvOn), xfv: r1(p.xfv), pct: pct(p.fvOn), range: range(p, 1, 0, r), path: pathOf(r), xnil: xnil(r.level, p), comp: c.comp, rRiv: c.rRiv ?? null, sRiv: c.sRiv ?? null, img: c.img ?? null, ark: starsOf(r), stars: band(c.grade) || 2, ...ageOf(c) });
+        fv: headOf(r, p), pOn: r3(p.pOn), fvOn: r1(p.fvOn), xfv: r1(p.xfv), pct: pct(p.fvOn), range: range(p, 1, 0, r), path: pathOf(r), xnil: xnil(r.level, p), comp: c.comp, rRiv: c.rRiv ?? null, sRiv: c.sRiv ?? null, img: c.img ?? null, ark: starsOf(r), stars: band(c.grade) || 2, ...ageOf(c) });
       whyQueue[whyQueue.length - 1][0] = klass[klass.length - 1];
     }
-    klass.sort((a, b) => (b.ark || 0) - (a.ark || 0) || b.xfv - a.xfv || (b.grade || 0) - (a.grade || 0));
+    klass.sort(byHead);
   }
   const gm = fit.gradeMap || {};
   const future = [];
@@ -634,12 +660,12 @@ export async function recruitBoard({ fit, rows, teams, builder, season, asof, of
       whyQueue.push([null, r, false]);
       list.push({ name: c.name, pos: c.pos, g, ht: c.ht, wt: c.wt, grade: r1(c.grade), src: c.src, rank: c.rank, home: c.city && c.state ? `${c.city}, ${c.state}` : c.state,
         status: committed ? 'committed' : 'uncommitted', team: committed ? P.team : null, tid: committed ? c.tid : null, logo: committed ? P.logo : null, conf: committed ? P.conf : null,
-        pOn: r3(p.pOn), fvOn: r1(p.fvOn), xfv: r1(p.xfv), pct: pct(p.fvOn), range: range(p, 1, c.gsd || 0, r), path: pathOf(r), xnil: xnil(P.level, p),
+        fv: headOf(r, p), pOn: r3(p.pOn), fvOn: r1(p.fvOn), xfv: r1(p.xfv), pct: pct(p.fvOn), range: range(p, 1, c.gsd || 0, r), path: pathOf(r), xnil: xnil(P.level, p),
         rRiv: c.rRiv ?? null, sRiv: c.sRiv ?? null, img: c.img ?? null, ...ageOf(c), stars: c.src === 'espn' ? band(c.grade) || 2 : null });
       list[list.length - 1].ark = starsOf(r);
       whyQueue[whyQueue.length - 1][0] = list[list.length - 1];
     }
-    list.sort((a, b) => (b.ark || 0) - (a.ark || 0) || b.xfv - a.xfv || (b.grade || 0) - (a.grade || 0));
+    list.sort(byHead);
     future.push({ year: y, lead: y - next + 1, n: list.length, committed: list.filter(x => x.tid).length, src, list,
       agree: (fit.agree || []).filter(a => a.class === y), agreeFinal: (fit.agree || []).filter(a => a.class <= season) });
   }
@@ -652,7 +678,10 @@ export async function recruitBoard({ fit, rows, teams, builder, season, asof, of
       return acc;
     };
     const ref = { on: avg(fit.model.on), fv: avg(fit.model.fv) };
-    for (const [row, r, rsh] of whyQueue) if (row) row.why = whyOf(fit, r, ref, rsh);
+    // a recruit's breakdown is of his headline (the index); a redshirt's is of his next-season xFV
+    const refIx = { on: {}, fv: {} };
+    if (fit.index) for (const r of refRows) { const ix = indexOf(fit, r), ip = indexParts(ix, blocks(r, fit.sizeNorms, KMAX, ix)); for (const part of ['on', 'fv']) for (const u in ip[part]) refIx[part][u] = (refIx[part][u] || 0) + ip[part][u] / refRows.length; }
+    for (const [row, r, rsh] of whyQueue) if (row) row.why = (!rsh && row.fv != null && fit.index && whyIdx(fit, r, refIx)) || whyOf(fit, r, ref, rsh);
   }
 
   // 3) young players with a few snaps: next season's FV blends the board with the recruit projection
@@ -696,49 +725,60 @@ export async function recruitBoard({ fit, rows, teams, builder, season, asof, of
     }
     const mine = klass.filter(x => x.tid === t.tid);
     roster.push({ tid: t.tid, team: t.team, logo: t.logo, conf: t.conf, level: prog[t.tid].level, av26: T.av26, avBack: r1(avBase), av27: r1(avNew), gain: r1(avNew - avBase),
-      classN: mine.length, classXfv: r1(mine.reduce((s, x) => s + (x.xfv - fit.floor), 0)), classAv: r1(mine.reduce((s, x) => s + x.pOn * avOf(x.fvOn), 0)),
+      classN: mine.length, ...classSums(mine, fit.floor), classAv: r1(mine.reduce((s, x) => s + x.pOn * avOf(x.fvOn), 0)),
       classXnil: mine.reduce((s, x) => s + x.xnil, 0), redshirtN: redshirts.filter(x => x.tid === t.tid).length, ...classParts(mine, fit.floor), pos });
   }
-  // class rank: expected FV points over the floor, summed (FBS programs)
-  roster.sort((a, b) => b.classXfv - a.classXfv).forEach((t, i) => { t.classRk = i + 1; });
+  // class rank: FV points over the floor, summed (FBS programs)
+  roster.sort((a, b) => cpts(b) - cpts(a)).forEach((t, i) => { t.classRk = i + 1; });
   partRanks(roster);
   roster.slice().sort((a, b) => b.av27 - a.av27).forEach((t, i) => { t.rk27 = i + 1; });
   // later classes ranked the same way, commits so far (the class-rankings year filter)
   for (const f of future) f.teams = classRanks(f.list, fit.floor);
   const q = f => boardFv[Math.floor(f * (boardFv.length - 1))];
   const boardRef = { p50: q(0.5), p75: q(0.75), p90: q(0.9), p99: q(0.99) };
-  return { asof, season, next, floor: fit.floor, blendGames: BLEND_GAMES, boardRef, class: klass, future, redshirts, young, teams: roster,
+  return { asof, season, next, floor: fit.floor, blendGames: BLEND_GAMES, boardRef, classBasis: CLASS_BASIS, class: klass, future, redshirts, young, teams: roster,
     counts: { class: klass.filter(x => x.tid).length, open: klass.filter(x => !x.tid).length, committed: cls.length, redshirts: redshirts.length, young: young.length, future: future.map(f => f.n) },
     ...(Object.keys(cfbdCover).length ? { cfbd: Object.values(cfbdCover) } : {}) };
 }
-// the class-rankings card's parts: ARK star counts (5-star+, 4.5-5, 3-4, unranked-2.5), mean xFV, the three best commits (ARK stars, then xFV: the board's order), and the
+// The class score's basis (Noah, Dec 8 2026): 'fv', the headline (the index score). The year-1 xFV sum stays on each
+// team as classXfv. Rerun on the class score's own held-out test with the index in place of xFV (history points mapped
+// from the composite, scripts/research/fv_calls_dec08/cfb_recruits/class_score.py): four classes on the roster RMSE
+// .7847 to .7855, t -0.79; three seasons after signing .6022 to .6024, t -0.59; inside the gate (t > -2). On the
+// 2011-19 signees' own held-out numbers the index sum follows a class's summed outcome at r .788 against .671 (t 5.84).
+export const CLASS_BASIS = 'fv';
+const hv = x => x[CLASS_BASIS] ?? x.xfv;                         // one commit's number on the class basis
+const cpts = t => t.classFv ?? t.classXfv ?? 0;                  // a team's class points
+const classSums = (xs, floor) => ({ classFv: r1(xs.reduce((s, x) => s + (hv(x) - floor), 0)), classXfv: r1(xs.reduce((s, x) => s + (x.xfv - floor), 0)) });
+// the class-rankings card's parts: ARK star counts (5-star+, 4.5-5, 3-4, unranked-2.5), mean FV, the three best commits (ARK stars, then FV: the board's order), and the
 // class score split into its top end (the TOP_END best commits' FV points over the floor) and its depth (the rest)
 const TOP_END = 5;
+const byHead = (a, b) => (b.ark || 0) - (a.ark || 0) || (b.fv ?? b.xfv) - (a.fv ?? a.xfv) || b.xfv - a.xfv || (b.grade || 0) - (a.grade || 0);
 function classParts(xs, floor) {
-  xs = xs.slice().sort((a, b) => b.xfv - a.xfv);
-  const pts = a => r1(a.reduce((s, x) => s + (x.xfv - floor), 0));
+  xs = xs.slice().sort((a, b) => hv(b) - hv(a));
+  const pts = a => r1(a.reduce((s, x) => s + (hv(x) - floor), 0));
+  const mean = (g, f) => g.length ? r1(g.reduce((s, x) => s + f(x), 0) / g.length) : null, on = xs.filter(x => !x.ob);   // the board's commits (list-only commits sit at the floor)
   // ARK star buckets (Noah, Nov 28): 5-star+ | 4.5-5 | 3-4 (3, 3.5, 4) | unranked-2.5 (1 = no grade); every half star lands in one
   return { a6: xs.filter(x => x.ark > 5).length, ah: xs.filter(x => x.ark >= 4.5 && x.ark <= 5).length, am: xs.filter(x => x.ark >= 3 && x.ark < 4.5).length,
     al: xs.filter(x => !(x.ark >= 3)).length,
-    avgXfv: (g => g.length ? r1(g.reduce((s, x) => s + x.xfv, 0) / g.length) : null)(xs.filter(x => !x.ob)),   // the board's commits (list-only commits sit at the floor)
+    avgFv: mean(on, hv), avgXfv: mean(on, x => x.xfv),
     topEnd: pts(xs.slice(0, TOP_END)), depth: pts(xs.slice(TOP_END)),
-    top: xs.slice().sort((a, b) => (b.ark || 0) - (a.ark || 0) || b.xfv - a.xfv).slice(0, 3).map(x => ({ name: x.name, pos: x.pos, xfv: x.xfv, ark: x.ark ?? null })) };
+    top: xs.slice().sort(byHead).slice(0, 3).map(x => ({ name: x.name, pos: x.pos, fv: hv(x), xfv: x.xfv, ark: x.ark ?? null })) };
 }
 function partRanks(ts) {
   for (const [k, rk] of [['topEnd', 'topRk'], ['depth', 'depthRk']])
-    ts.slice().sort((a, b) => b[k] - a[k] || b.classXfv - a.classXfv).forEach((t, i) => { t[rk] = i + 1; });
+    ts.slice().sort((a, b) => b[k] - a[k] || cpts(b) - cpts(a)).forEach((t, i) => { t[rk] = i + 1; });
 }
-// class rankings for one class: each school's commits, expected FV points over the floor summed (as classXfv above)
+// class rankings for one class: each school's commits, FV points over the floor summed (as classFv above)
 export function classRanks(list, floor) {
   const by = {};
   for (const x of list) if (x.tid) (by[x.tid] ||= []).push(x);
   const out = Object.values(by).map(xs => {
-    xs = xs.slice().sort((a, b) => b.xfv - a.xfv);
+    xs = xs.slice().sort((a, b) => hv(b) - hv(a));
     return { tid: xs[0].tid, team: xs[0].team, logo: xs[0].logo, conf: xs[0].conf, classN: xs.length,
-      classXfv: r1(xs.reduce((s, x) => s + (x.xfv - floor), 0)), classAv: r1(xs.reduce((s, x) => s + x.pOn * avOf(x.fvOn), 0)),
+      ...classSums(xs, floor), classAv: r1(xs.reduce((s, x) => s + x.pOn * avOf(x.fvOn), 0)),
       classXnil: xs.reduce((s, x) => s + (x.xnil || 0), 0), ...classParts(xs, floor) };
   });
-  out.sort((a, b) => b.classXfv - a.classXfv || b.classN - a.classN).forEach((t, i) => { t.classRk = i + 1; });
+  out.sort((a, b) => cpts(b) - cpts(a) || b.classN - a.classN).forEach((t, i) => { t.classRk = i + 1; });
   partRanks(out);
   return out;
 }
@@ -749,14 +789,14 @@ export function classRanks(list, floor) {
 // list row of the same name. Ranks: class points, then commits; schools with no commit share the last rank.
 export function everyClass(ts, list, ob, floor, progs) {
   const on = new Set(list.map(x => norm(x.name))), extra = {};
-  for (const [name, pos, tid, ark, home, ht, wt] of ob || []) if (!on.has(norm(name))) (extra[tid] ||= []).push({ name, pos: pos || '', xfv: floor, ark, home, ht, wt, ob: 1 });
+  for (const [name, pos, tid, ark, home, ht, wt] of ob || []) if (!on.has(norm(name))) (extra[tid] ||= []).push({ name, pos: pos || '', fv: floor, xfv: floor, ark, home, ht, wt, ob: 1 });
   const by = Object.fromEntries(ts.map(t => [t.tid, t]));
-  for (const [tid, p] of Object.entries(progs)) if (!by[tid]) ts.push(by[tid] = { tid, team: p.team, logo: p.logo, conf: p.conf, classXfv: 0, classAv: 0, classXnil: 0 });
+  for (const [tid, p] of Object.entries(progs)) if (!by[tid]) ts.push(by[tid] = { tid, team: p.team, logo: p.logo, conf: p.conf, classFv: 0, classXfv: 0, classAv: 0, classXnil: 0 });
   for (const t of ts) {
     const mine = list.filter(x => x.tid === t.tid).concat(extra[t.tid] || []);
     Object.assign(t, { classN: mine.length, obN: (extra[t.tid] || []).length, ...classParts(mine, floor) });
   }
-  ts.sort((a, b) => b.classXfv - a.classXfv || b.classN - a.classN || (a.team || '').localeCompare(b.team || ''));
+  ts.sort((a, b) => cpts(b) - cpts(a) || b.classN - a.classN || (a.team || '').localeCompare(b.team || ''));
   let zero = 0;
   ts.forEach((t, i) => { t.classRk = t.classN ? i + 1 : (zero ||= i + 1); });
   partRanks(ts);

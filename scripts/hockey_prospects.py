@@ -9,7 +9,8 @@ the NHL, graded on the 20-80 FV scale against what past picks became in the NHL.
 
 Outcome   Peak NHL value: the mean of a player's best three seasons of projected WAR (pWAR, static/data/nhl-war/,
           scripts/nhl_players.py; Nov 11 2026, Noah: descriptive WAR from Oct 25 to Nov 11, which loses to pWAR's rate as
-          a game-model input) in his first seven seasons after the draft, missing seasons counted as 0. Goalies are ranked
+          a game-model input; Dec 8 2026, Noah: the pWAR the site shows, calibrated, not the raw pw0) in his first seven
+          seasons after the draft, each on an 82-game schedule, missing seasons counted as 0. Goalies are ranked
           among goalies on peak goals saved above expected and given the skater value at the same rarity, so a goalie
           and a skater with the same FV were as rare among picks.
 FV scale  By rarity among picks, classes 2008-19 (about 212 picks a class): 80 = one in four classes (McDavid), 75 =
@@ -450,24 +451,33 @@ def load_rows(W):
     return chl_rows(ahl_shots(rows), fetch=True)
 
 
-SHORT = {2013: 48, 2020: 69.8, 2021: 56}   # team games in the shortened seasons (2019-20: 1,082 games over 31 teams)
+SHORT = {2013: 48, 2020: 71, 2021: 57}   # team games in the shortened seasons, as the season files count them (static/data/nhl-war/<S>.json `games`)
 # The outcome's season value (Noah, Nov 11 2026): projected WAR (pWAR: the season file's HPM, a Marcel rate through that
 # season, over replacement x that season's ice time), not descriptive WAR. Descriptive WAR hands each skater the whole
 # 5-on-5 on-ice differential and travels with teammates; priced as the NHL game model's lineup value it loses to HPM
 # (walk-forward win log loss t -2.4 tune / -2.8 held, 1 of 10 seasons). Stage inputs read the same column.
+# Dec 8 2026 (Noah's call; scripts/research/fv_calls_dec08/hockey/): the column is the pWAR the site shows, the
+# calibrated one (`pwar`, on next season's WAR a 60 since Nov 28). From Nov 28 to Dec 8 the ladder was still cut on the
+# raw value (`pw0`), which credits defencemen more than the shown number does: on the shown column 152 of 538 picks at
+# 40+ sat on another rung and defencemen at 60+ went from 13 to 5. The rarity cuts (CUTS) did not change.
 VALUE = 'pwar'
 
 
+def season_games(S):
+    """team games in season S: the short seasons as played, 84 from 2026-27 (the 2025 CBA), 82 otherwise"""
+    return SHORT.get(S) or (84 if S >= 2027 else 82)
+
+
 def outcome(r, W, cur):
-    """NHL outcome: WAR seasons in the window (and what is in so far), each season's WAR and goals saved on an
+    """NHL outcome: pWAR seasons in the window (and what is in so far), each season's pWAR and goals saved on an
     82-game schedule: the league's WAR was 401 in the 48-game 2012-13 against 680-735 in a full season, so a peak
     season there counted for .59 of one"""
     wins, gps, gsx = [], 0, []
     for S in range(r['year'] + 1, r['year'] + 1 + WINDOW):
         q = W.get(S, {}).get(r.get('id'))
         if q:
-            k = 82 / SHORT.get(S, 82)
-            wins.append(k * (q.get('pw0', q.get(VALUE)) or 0.0)); gps += q.get('gp') or 0   # pw0: the raw pWAR this fit is on (Nov 28)
+            k = 82 / season_games(S)
+            wins.append(k * (q.get(VALUE) or 0.0)); gps += q.get('gp') or 0
             gsx.append(k * (q.get('gsax') or 0.0))
     r['nhl_war'] = wins; r['nhl_gp'] = gps
     r['peak'] = sum((sorted(wins, reverse=True) + [0, 0, 0])[:3]) / 3
@@ -476,7 +486,7 @@ def outcome(r, W, cur):
 
 
 def outcome_scale(rows):
-    """FV cuts on peak pWAR by rarity among 2008-19 picks; goalies mapped by rarity among goalies"""
+    """FV cuts on peak pWAR (the shown, calibrated column) by rarity among 2008-19 picks; goalies mapped by rarity among goalies"""
     fit = [r for r in rows if FIRST <= r['year'] <= LAST_FIT]
     ncls = LAST_FIT - FIRST + 1
     sk = sorted((r['peak'] for r in fit if not r['G']), reverse=True)
@@ -677,6 +687,11 @@ SCANDS = ['nh', 'nh_na', 'nhD', 'pro', 'age', 'gp', 'war', 'G', 'D']
 # (t 1.15) and a top-tier European pro season failed at 2, 3 and 4 (t 1.76, .86, 1.77): not offered there. Birth month
 # passed at stage 1 on the old draft grade (t 2.17) and is not kept there once the draft grade carries it, so it is
 # offered to the draft model only.
+# Dec 8 2026 (outcome on the shown pWAR; scripts/research/fv_calls_dec08/hockey/): the same lists reselected. The draft
+# model and stages 1 and 3 kept their columns (bm t 3.52, 10/12). low stays at stage 2 (t 3.96, 9/12) and stage 4 (t 7.31,
+# 12/12). Stage 2 lost NHLe growth (t 1.90), pro games (t 1.12) and the defence flag (t 1.73), each offered alone after
+# the others; the three together are worth 2.75 of class-out MSE on the new outcome (68.90 against 66.15, t 4.02, 10/12),
+# which the one-at-a-time rule does not see (retest hockey_stage2_block). Stage 4 dropped NHL games so far (t .33).
 SNEW = {1: ['wjc'], 2: ['wjc', 'progp', 'nhgrow', 'low'], 3: ['progp'], 4: ['low']}
 # Oct 24 2026 (AHL shots, HockeyTech feed): AHL shots per game over the league's, offered after the stage's other inputs
 # are chosen (as it was tested: on top of them). Passes at k2 only; at k3-4 it cuts class-out error (t 3.9, 8.1) but
@@ -688,6 +703,7 @@ SLATE = {1: [], 2: ['ahls'], 3: [], 4: []}
 # forward and top-64 better. At k2 it cuts class-out MSE (t 3.2) but raises forward top-64 MSE (91.2 -> 93.5): not offered,
 # and k1-2 keep fitting on every pick.
 SNEW[3] = SNEW[3] + ['nany']; SNEW[4] = SNEW[4] + ['nany']
+SBLOCK = {2: ['nhgrow', 'progp', 'D']}
 # Nov 1 2026 FV sweep (scripts/hockey_fv_sweep2.py): NHLe growth since the draft year, re-offered at stages 1 and 3 after
 # each stage's other inputs are chosen (SLATE, as it was tested: offered in the first pass it changes the greedy path,
 # drops nh/war at k1 and comps at k3, and ends worse) on the current stage models (NHLe refit, nany, comps and the preseason share all came after the Oct 24 test that kept it
@@ -808,7 +824,7 @@ def nhl_so_far(rows, W):
         for k in range(1, 6):
             q = W.get(r['year'] + k, {}).get(r['id']) if r['id'] else None
             if q:
-                gp += q.get('gp') or 0; wl.append(q.get('pw0', q.get(VALUE)) or 0.0)
+                gp += q.get('gp') or 0; wl.append(q.get(VALUE) or 0.0)
             r['gp_k'][k] = gp; r['war_k'][k] = list(wl)
     durability(rows)
 
@@ -928,7 +944,7 @@ def fit(frozen=False, scorecard=False):
     if scorecard:
         from fv_scorecard import card
         sc_ = card(p0, y, cls=cls, note=f'{len(tr):,} draft picks {FIRST}-{LAST_FIT}, each graded by a fit that left his draft class out; '
-                   'outcome: the FV his first NHL seasons earned on pWAR; tier odds from a logistic on that grade, also class-out')
+                   'outcome: the FV his first seven NHL seasons earned on the pWAR the site shows; tier odds from a logistic on that grade, also class-out')
         print('scorecard', sc_['summary'])
         cur_fit = json.load(open(FIT)); cur_fit['scorecard'] = sc_
         json.dump(cur_fit, open(FIT, 'w'), indent=1)
@@ -943,6 +959,16 @@ def fit(frozen=False, scorecard=False):
         yk = np.array([fv_of(r, sc) for r in sub]); ck = np.array([r['year'] for r in sub])
         s0, _ = score(Fk, yk, ck, SBASE)
         kk, evk, curk = select(Fk, yk, ck, SBASE, SCANDS + SNEW[k])
+        # inputs that only carry weight together are offered together, on the same rule (Dec 8 2026): on the shown-pWAR
+        # outcome NHLe growth, pro games and the defence flag each missed alone at stage 2 (t 1.90, 1.12, 1.73) and
+        # passed as a block (class-out MSE 68.90 to 66.15, t 4.02, 10 of 12)
+        blk = [c for c in SBLOCK.get(k, []) if c not in kk]
+        if blk:
+            sb, _ = score(Fk, yk, ck, kk + blk); d = curk - sb
+            t = d.mean() / (d.std(ddof=1) / math.sqrt(len(d))) if d.std() > 0 else 0
+            evk['+'.join(blk)] = {'gain': round(float(d.mean()), 3), 't': round(float(t), 2), 'wins': int((d > 0).sum()), 'of': len(d)}
+            if t >= 2 and (d > 0).sum() >= math.ceil(len(d) * 2 / 3):
+                kk, curk = kk + blk, sb
         if SLATE[k]:
             kk, ev2, curk = select(Fk, yk, ck, kk, SLATE[k]); evk.update(ev2)
         if k in COMP_STAGES:
@@ -993,7 +1019,7 @@ def fit(frozen=False, scorecard=False):
     # write it with every fit, so a refit cannot drop the key (the Nov 28 2026 refit did, and the window drew nothing)
     from fv_scorecard import card
     out['scorecard'] = card(p0, y, cls=cls, note=f'{len(tr):,} draft picks {FIRST}-{LAST_FIT}, each graded by a fit that left his draft class out; '
-                            'outcome: the FV his first NHL seasons earned on pWAR; tier odds from a logistic on that grade, also class-out')
+                            'outcome: the FV his first seven NHL seasons earned on the pWAR the site shows; tier odds from a logistic on that grade, also class-out')
     json.dump(out, open(FIT, 'w'), indent=1)
     json.dump({'asof': out['asof'], 'k': COMP_K, 'stages': pools}, open(COMPS, 'w'), separators=(',', ':'))
     print('rank2slot', out['rank2slot'], 'nhleSlot', out['nhleSlot'], 'comp pools', {k: len(v['rows']) for k, v in pools.items()})

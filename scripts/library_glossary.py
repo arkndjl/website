@@ -334,6 +334,7 @@ _AH = ld('data/arkstars_hist_research.json')                # past classes' ARK 
 _AHT = _AH['thin']['tests'][_AH['thin']['pick']]
 _AHC = [v['graded'] for v in _AH['counts'].values()]
 _ASF, _ASB = _AS['cfb'], _AS['cbb']
+_RH = ld('data/cfb_recruit_headline.json')                  # recruit headline on the index: held-out calibration, class score rerun (Dec 8)
 _STF = ld('data/cfb_recruit_retarget.json')['stars']        # CFB star cuts, 5-star+ model and held-out tiers
 _STB = ld('data/cbb_recruits.json')['model']['stars']       # CBB star cuts and the 5-star+ sweep
 _STB5 = next(x for x in _STB['plusSweep'] if x['perClass'] == _STB['plusPer'])
@@ -533,8 +534,11 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
        'The boards are the 2026 draft hitters v1, the U19 MiLB prospects, and the White Sox org top 64, each in its article. Current prospect grades are on eephus.io.'],
       'Baseball Articles (draft hitters, U19 MiLB and White Sox org articles); eephus.io', ['MLB']),
     E('Recruit FV / xFV', 'Projected FV for high school recruits.',
-      ['CFB xFV = P(on board) × FV if on + (1 - P(on)) × 20, in year 1, from a hurdle fit on the ESPN 2023-26 classes.',
-       'The CFB recruit profile is weighted on the NFL outcomes of the 2011-19 classes, and the board sets the level.',
+      ['A CFB recruit\'s FV is the recruit index score: P(drafted) × FV if drafted + (1 - P(drafted)) × 20, fit on the NFL outcomes of the 2011-19 classes. It is the mean outcome of recruits with his profile, and the ARK stars are cut on the same number.',
+       'CFB xFV = P(on board) × FV if on + (1 - P(on)) × 20, in year 1, from a hurdle fit on the ESPN 2023-26 classes. It is what he is expected to be worth next season, since a recruit who is not on the board counts at 20, and it was the headline until Dec 8 2026.',
+       f"Held out by class on the {_RH['classes'][0]}-{str(_RH['classes'][1])[2:]} signees ({_RH['n']:,}), the top six a class were given {_RH['tiers'][0]['xfv']:.1f} by xFV and {_RH['tiers'][0]['index']:.1f} by the index and reached {_RH['tiers'][0]['reached']:.1f}. The next 35 were given {_RH['tiers'][1]['xfv']:.1f} and {_RH['tiers'][1]['index']:.1f} and reached {_RH['tiers'][1]['reached']:.1f}, and the bottom tier {_RH['tiers'][5]['xfv']:.1f} and {_RH['tiers'][5]['index']:.1f} against {_RH['tiers'][5]['reached']:.1f}.",
+       f"Squared error against the realized FV is {_RH['headline']['mse']['xfv']:.2f} for xFV and {_RH['headline']['mse']['index']:.2f} for the index (t = {_RH['headline']['t']:.2f}, {_RH['headline']['won'].replace('/', ' of ')} classes). The index still reads low at the very top.",
+       'The class tables show FV, Y1 FV and On%. xFV stays in the data for next season\'s roster.',
        'CBB uses a hurdle on consensus rank and old-for-class: P(reach NBA), then log(FV - 20) given NBA, trained on 2009-16.'],
       'Recruits tabs: 2027-2029 classes, class rankings, recruit model', ['CFB', 'CBB']),
     E('ARK stars', 'A recruit star rating cut on what past recruits with the same profile became, instead of the industry stars.',
@@ -568,7 +572,7 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
        'Cards show age against the class once the birth date is known to within 45 days. Hockey late birthdays and soccer birth month failed.'],
       'Recruit cards; CBB recruit model', ['CFB', 'CBB']),
     E('Class score', 'A class\'s commits\' FV points over the floor, summed. Top end and depth are its two parts.',
-      [f"CFB sums xFV - 20 and CBB sums expected FV points. Top end is the best {_CSF['k']} commits in CFB and the best {_CSB['k']} in CBB, and depth is the rest.",
+      [f"CFB sums FV - 20 and CBB sums expected FV points. Top end is the best {_CSF['k']} commits in CFB and the best {_CSB['k']} in CBB, and depth is the rest.",
        f"Both parts were tested against results: program rating z, with the ratings before signing, a three-season baseline and program level as controls, held out and clustered by program. Reweightings were pre-registered: split, decay by rank in class, cap, star premium (points to a power), average + size, power x decay.",
        f"CFB, the four classes on a roster ({_CSF['roster4']['seasons'][0]}-{str(_CSF['roster4']['seasons'][1])[2:]}, n = {_CSF['roster4']['n']:,}): the sum beats no class score at t = {_CSF['roster4']['plain']['t']:.2f}, {_CSF['roster4']['plain']['up']} of {_CSF['roster4']['nSeasons']} seasons. A top-end point is worth {_CSF['roster4']['weights']['top'][0]:.4f} rating SD (SE {_CSF['roster4']['weights']['top'][1]:.4f}) and a depth point {_CSF['roster4']['weights']['depth'][0]:.4f} (SE {_CSF['roster4']['weights']['depth'][1]:.4f}), difference t = {_CSF['roster4']['weights']['t_diff']:.2f}.",
        f"Per standard deviation that is {_CSF['roster4']['weights']['per_sd'][0]:.2f} rating SD for top end and {_CSF['roster4']['weights']['per_sd'][1]:.2f} for depth. Raw correlation with the season's rating: {_CSF['roster4']['weights']['r'][0]:.2f} and {_CSF['roster4']['weights']['r'][1]:.2f}; after the controls {_CSF['roster4']['weights']['partial'][0]:.2f} and {_CSF['roster4']['weights']['partial'][1]:.2f}.",
@@ -581,6 +585,8 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
        f"Program development times the sum: CFB t = {_CSF['round4']['development']['forms']['sum x development']['t']:.2f}, CBB t = {_CSB['round4']['development']['forms']['sum x development']['t']:.2f}. Early and late commits weighted apart: t = {_CSF['round4']['timing']['forms']['early / late / undated']['t']:.2f} and {_CSB['round4']['timing']['forms']['early / late / undated']['t']:.2f}. CBB enrol rate of the three classes before: t = {_CSB['round4']['attrition']['forms']['sum x enrol rate']['t']:.2f}.",
        f"Incoming transfers next to the class, first season: CBB passes at t = {_CSB['round4']['portal']['forms']['class + transfers']['t']:.2f}, {_CSB['round4']['portal']['forms']['class + transfers']['up']} of {_CSB['round4']['portal']['folds']} classes (NIL era t = {_CSB['round4']['portal']['nil']['t']:.2f}). A unit of transfer value is worth {_CSB['round4']['portal']['coef'][1][0] / _CSB['round4']['portal']['coef'][0][0]:.1f} class points, and per standard deviation transfers move the rating {_CSB['round4']['portal']['coef'][1][0] * _CSB['round4']['portal']['sd'][1]:.2f} SD to the class's {_CSB['round4']['portal']['coef'][0][0] * _CSB['round4']['portal']['sd'][0]:.2f}. CFB incoming transfer production: t = {_CSF['round4']['portal']['forms']['class + transfers']['t']:.2f}.",
        'That is a net class (high school commits plus transfers), not a change to the high school score. Positional need against the returning roster, decommit risk, and per-recruit Transfer% and Ret% are not testable on stored history.',
+       f"On Dec 8 2026 the CFB class score moved from the year-1 xFV sum to the sum of the index FV, the recruit headline. On the same test, with history points mapped from each basis, the four classes on a roster read RMSE {_RH['classScore']['roster']['xfv']:.4f} for xFV and {_RH['classScore']['roster']['index']:.4f} for the index (t = {_RH['classScore']['roster']['t']:.2f}, {_RH['classScore']['roster']['up']} of {_RH['classScore']['roster']['folds']} seasons), and one class at a time {_RH['classScore']['class']['xfv']:.4f} and {_RH['classScore']['class']['index']:.4f} (t = {_RH['classScore']['class']['t']:.2f}). That is a little worse and inside the gate (t > -2). The tests above were run on the xFV sum.",
+       f"With each {_RH['classes'][0]}-{str(_RH['classes'][1])[2:]} signee's own held-out numbers in place of the composite map, the index sum follows a class's summed NFL outcome at r = {_RH['classScore']['realized']['mean_r_index']:.3f} against {_RH['classScore']['realized']['mean_r_xfv']:.3f} for xFV (t = {_RH['classScore']['realized']['t_diff']:.2f}, {_RH['classScore']['realized']['index_higher'].replace('/', ' of ')} classes), and against winning it reads RMSE {_RH['classScore']['own']['xfv']:.4f} to {_RH['classScore']['own']['index']:.4f} (t = {_RH['classScore']['own']['t']:.2f}).",
        f"History points are the live model's by composite rating and level (CFB) or consensus rank (CBB); against the live class scores r = {_CSF['map']['r']:.3f} and {_CSB['map']['r']:.3f}."],
       'Recruits tabs: class rankings; class rankings GFX', ['CFB', 'CBB']),
     E('Badges (players)', 'Bronze to platinum trait medals next to the name, each on one stat, regressed by volume.',
@@ -1499,7 +1505,7 @@ for f, m, b in [(30, 'some NHL games', 30), (20, 'no NHL games', 20)]:
     c = cal[b]
     rows.append([str(f), m, '-', '-', hlive(f) if f > 20 else f"{len(hbv)} / {len(hpv)}", f"{b}-{b + 4}: {c['pred']} -> {c['real']} (n {c['n']}, NHL {round(100 * c['nhl'])}%)"])
 fv_tables.append({'board': 'Hockey prospects (NHL)',
-                  'note': f"The outcome is the mean of the best three WAR seasons in the first 7 after the draft, and goalies are graded by the same rarity among goalies. "
+                  'note': f"The outcome is the mean of the best three seasons of pWAR as the NHL board shows it in the first 7 after the draft, and goalies are graded by the same rarity among goalies. "
                           f"pct is the share of a draft class (~{per_class_picks:.0f} picks, 2008-19). live is the 2027 board / drafted prospects at that FV or higher. "
                           f"{knot('hockey', 'Stretch')}",
                   'cols': ['FV', 'meaning', 'per class', 'pct', 'live', 'held out: graded band -> reached'],

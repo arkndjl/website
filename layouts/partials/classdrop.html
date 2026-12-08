@@ -61,7 +61,7 @@
       var Y = (d.y || {})[yr], c = Y && Y.t[team];
       if (!box.isConnected) return;
       if (!c) { shut(table); return; }
-      box.innerHTML = render(team, yr, Y, c, d.asof || '', /cbb/.test(table.getAttribute('data-cls-src')) ? 'FV' : 'xFV');   // CBB recruits are graded on FV, CFB on xFV
+      box.innerHTML = render(team, yr, Y, c, d.asof || '', /cbb/.test(table.getAttribute('data-cls-src')) || d.basis === 'fv' ? 'FV' : 'xFV');   // CFB: the index FV since Dec 8 2026 (basis in the class file), xFV in a file from before it
     }).catch(function () { if (box.isConnected) shut(table); });
   });
   // a filter, a class year or a search reorders the rows: the open class closes

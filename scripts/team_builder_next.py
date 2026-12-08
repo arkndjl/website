@@ -186,10 +186,10 @@ def pot_sources(sp, classes):
 
 
 def pot_row(r, v, yr, cfb):
-    o = {'name': r['name'], 'pos': r.get('pos'), 'yr': yr, 'fv': r1(r.get('xfv') if cfb else r.get('fv')), 'y1': r1(r.get('fvOn') if cfb else r.get('y1fv')),
+    o = {'name': r['name'], 'pos': r.get('pos'), 'yr': yr, 'fv': r1(r.get('fv', r.get('xfv')) if cfb else r.get('fv')), 'y1': r1(r.get('fvOn') if cfb else r.get('y1fv')),
          'ark': r.get('ark'), 'stars': r.get('stars'), 'rk': r.get('rank') if cfb else r.get('rk'), 'x': r.get('xnil'),
          'p': None if v['p'] is None else round(v['p'], 3), 'src': v['src']}
-    if cfb: o['on'] = r.get('pOn')
+    if cfb: o['on'] = r.get('pOn'); o['x1'] = r1(r.get('xfv'))   # x1: the year-1 expectation (xFV), for the roster a season ahead; fv is the headline (the index score)
     for k in ('lean', 'rpm', 'ex', 'ov', 'uv'):
         if v.get(k) is not None: o[k] = v[k]
     return o
@@ -364,12 +364,13 @@ def cfb_years(D, T, conf, pw):
             k = yr - nx; ps = [0.0] * k + [1.0]
             while len(ps) < 3: ps.append(ps[-1] * stay[min(4, len(ps) - k)])
             g = CFB_G.get(rec_pos('cfb', yr, x['name'], x.get('pos')), x.get('g'))
+            # the roster a season ahead orders a commit by his year-1 expectation (xFV), not his headline FV (the index score)
             ros[str(x['tid'])].append([x['name'], g, 'HS ' + str(yr), r1(x.get('xfv')), *[round(v, 2) for v in ps[:3]], 'cls', None, SO_new(k + 1, g, TY.cfb_value(x.get('comp')))])
     later = defaultdict(list)
     for yr, L in groups[1:]:
         for x in L:
             if x.get('tid') and x.get('status') in ('committed', 'signed', 'enrolled'):
-                later[str(x['tid'])].append({'name': x['name'], 'pos': rec_lab('cfb', yr, x['name'], x.get('pos')), 'yr': yr, 'fv': r1(x.get('xfv')), 'y1': r1(x.get('fvOn')),
+                later[str(x['tid'])].append({'name': x['name'], 'pos': rec_lab('cfb', yr, x['name'], x.get('pos')), 'yr': yr, 'fv': r1(x.get('fv', x.get('xfv'))), 'y1': r1(x.get('fvOn')),
                                              'ark': x.get('ark'), 'stars': x.get('stars'), 'rk': x.get('rank'), 'x': x.get('xnil')})
     for t in T: t['cls2'] = sorted(later.get(str(t['tid']), []), key=lambda c: (c['yr'], -(c['fv'] or 0)))
     tal = {k: TY.chain(rows, stay, dev, k) for k in (1, 2, 3)}
@@ -389,7 +390,7 @@ def cfb_years(D, T, conf, pw):
             k = o['yr'] - nx; ps = [0.0] * k + [o['p']]
             while len(ps) < 3: ps.append(ps[-1] * stay[min(4, len(ps) - k)])
             g = CFB_G.get(rec_pos('cfb', o['yr'], o['name'], o.get('pos')), o.get('pos'))
-            ros[str(t['tid'])].append([o['name'], g, 'HS ' + str(o['yr']), o.get('fv'), *[round(v, 2) for v in ps[:3]], 'tgt', None, SO_new(k + 1, g, TY.cfb_value(o.get('comp')))])
+            ros[str(t['tid'])].append([o['name'], g, 'HS ' + str(o['yr']), o.get('x1', o.get('fv')), *[round(v, 2) for v in ps[:3]], 'tgt', None, SO_new(k + 1, g, TY.cfb_value(o.get('comp')))])
     SO_add('cfb', ros, 4, lambda t, m: (t, m['room']))
     out = {tid: sorted(L, key=lambda x: -(x[3] or 0)) for tid, L in ros.items()}
     json.dump({'cols': ['name', 'pos', 'cls', 'fv', 'p1', 'p2', 'p3', 'kind', 'dect', 'ps1', 'ps2', 'ps3'], 'next': nx, 'teams': out},
@@ -536,7 +537,7 @@ def cfb():
         cls = {}
         for x in R.get('class') or []:
             if x.get('tid') and x.get('status') in ('committed', 'signed', 'enrolled'):
-                cls.setdefault(x['tid'], []).append({'name': x['name'], 'pos': rec_lab('cfb', int(R['next']), x['name'], x.get('pos')), 'fv': r1(x.get('xfv')), 'y1': r1(x.get('fvOn')), 'on': x.get('pOn'),
+                cls.setdefault(x['tid'], []).append({'name': x['name'], 'pos': rec_lab('cfb', int(R['next']), x['name'], x.get('pos')), 'fv': r1(x.get('fv', x.get('xfv'))), 'y1': r1(x.get('fvOn')), 'on': x.get('pOn'),
                                                      'ark': x.get('ark'), 'stars': x.get('stars'), 'rk': x.get('rank'), 'x': x.get('xnil')})
         for t in T: t['cls'] = sorted(cls.get(t['tid'], []), key=lambda c: -(c['fv'] or 0))
     except (OSError, ValueError): pass

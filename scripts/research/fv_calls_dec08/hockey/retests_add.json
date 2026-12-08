@@ -1,0 +1,34 @@
+{
+ "hockey_outcome_shown_pwar": {
+  "result": {
+   "d": "2026-12-08",
+   "v": "shipped",
+   "e": "Noah's call, no gate. The outcome ladder is cut on the shown pWAR (cuts 40 / 50 / 60 / 70 at .36 / 1.24 / 2.72 / 4.09 against .28 / 1.05 / 2.27 / 3.30 on the raw column); 161 of 562 picks at 40+ changed rung and defencemen at 60+ went from 13 to 5. On the new outcome the draft model kept its columns (class-out MSE 85.97 for the old grades, 85.64 refit, t 1.12, 8 of 12; bm t 3.52). Stages 1, 3 and 4 kept theirs within one column (76.84, 49.31, 31.41). Stage 2 lost NHLe growth, pro games and the defence flag on the one-at-a-time rule and is worse than its old columns refit on the same outcome (68.90 against 66.15, t -4.02; first 64 picks 81.45 against 77.04). Defencemen graded 40+ now run 2.1 over what they became (t -2.26).",
+   "tt": 1.12
+  }
+ },
+ "hockey_prov_refit_pwar": {
+  "result": {
+   "d": "2026-12-08",
+   "v": "shipped",
+   "e": "The provisional fit was refit on the shown-pWAR outcome from a fresh pull of the CHL seasons (8,596 off-board skaters). The same eight drivers were kept. Class-out MSE 10.74 against 12.11 flat (t 4.75, 11 of 12) and 11.36 for the board model at a late slot (t 4.72, 11 of 12); on the old outcome from the same pull 10.39, 11.67 and 10.92.",
+   "tt": 4.75
+  }
+ },
+ "hockey_stage2_block": {
+  "what": "Stage 2 of the hockey pipeline: NHLe growth since the draft year, pro games that season and the defence flag offered together",
+  "last": "Dec 8 2026: on the shown-pWAR outcome each failed alone after the other inputs (t 1.90, 1.12, 1.73) and the three together cut class-out MSE 68.90 to 66.15 (t 4.02, 10 of 12), first 64 picks 81.45 to 77.04. Seen after the reselection, so post hoc.",
+  "trigger": "a registered test with the forward split (fit 2008-15, grade 2016-19) and the first 64 picks, before any other stage 2 change",
+  "gate": "the audit's gate G for the block: class-out t >= 2 and 8 of 12, first 64 MSE and Spearman not worse, forward MSE and forward first 64 not worse",
+  "how": "hand",
+  "due": "2026-12-22"
+ },
+ "hockey_d_top_overgrade": {
+  "what": "Defencemen graded 40+ on the hockey draft model against the shown-pWAR outcome",
+  "last": "Dec 8 2026: 74 defencemen graded 40+ class-out were given 46.5 and became 44.8 (-2.14, t -2.26 by class); the 50-54 band -3.9 (t -1.85, n 12). On the raw outcome the same rows were +0.18. One defence intercept (-0.16) cannot carry it.",
+  "trigger": "with the next hockey refit",
+  "gate": "a defence x slot or defence x grade term through the model's class-out rule, first 64 and forward not worse",
+  "how": "hand",
+  "due": "2027-01-15"
+ }
+}

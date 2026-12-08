@@ -8,6 +8,7 @@
 {{- $d := . -}}
 {{- $view := $.Get "view" | default "board" -}}
 {{- $date := lower ((time .asof).Format "Jan 2") -}}
+{{- $c60 := 0.0 -}}{{- range .fit.cuts }}{{ if eq (int (index . 0)) 60 }}{{ $c60 = float (index . 1) }}{{ end }}{{ end -}}
 {{- if eq $view "board" -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (printf "%v NHL draft :: draft board" .year)) "icon" "hockey" "filter" "Pos,League" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,FV,±,Pos,Club,League,Age,NHLe" "gfxDate" $date "gfxMax" "32") -}}
 {{- /* Δ IND: ARK order (FV) and consensus order (Tankathon rank), both among the rows Tankathon ranks */ -}}
@@ -21,7 +22,7 @@
     <th class="hk__x" title="games this season">GP</th>
     <th title="chance of a 40+ outcome: an NHL career (top 45 of a draft class)">NHL%</th>
     <th title="chance of a 50+ outcome: an NHL regular (top 20 of a draft class)">Reg%</th>
-    <th title="chance of a 60+ outcome: a star (top 5 of a draft class, peak 2.3+ pWAR a season); logistic on the out-of-class grades of the 2008-19 picks">Star%</th>
+    <th title="chance of a 60+ outcome: a star (top 5 of a draft class, a peak of {{ printf "%.1f" $c60 }}+ pWAR a season as the NHL board shows pWAR); logistic on the out-of-class grades of the 2008-19 picks">Star%</th>
     <th title="NHL points over 82 games at this season's scoring rate and the league's fitted translation factor; ~ = under 20 games, pulled toward his draft slot's typical NHLe as the grade reads it (no games yet: last season's line where Tankathon gives it)">NHLe</th>
     <th class="hk__x" title="Tankathon's big board rank">Cons</th>
     <th title="consensus rank minus ARK rank by FV, both counted among the players on Tankathon's board; + = ARK ranks him higher. — = not on the board">Δ IND</th>
@@ -65,7 +66,7 @@
     <th class="hk__x" title="NHL games so far (under 100; goalies under 50)">NHL GP</th>
     <th title="chance of a 40+ outcome: an NHL career">NHL%</th>
     <th title="chance of a 50+ outcome: an NHL regular">Reg%</th>
-    <th title="chance of a 60+ outcome: a star (top 5 of a draft class, peak 2.3+ pWAR a season)">Star%</th>
+    <th title="chance of a 60+ outcome: a star (top 5 of a draft class, a peak of {{ printf "%.1f" $c60 }}+ pWAR a season as the NHL board shows pWAR)">Star%</th>
     <th title="NHL points over 82 games at his latest full season's scoring rate and the league's fitted translation factor; ~ = no line of 5+ games that season, his latest earlier line">NHLe</th>
     <th title="draft class">Class</th><th class="hk__x" title="overall pick">Pick</th>
     <th class="hk__x" title="the grade on draft day">Draft FV</th>
@@ -104,8 +105,8 @@
     <th class="cfb__g" title="the draft-day grade, fit without his class (out of sample)">FV</th>
     <th>Pos</th><th>Team</th><th>Class</th>
     <th class="hk__x" title="NHL games, first seven seasons after the draft">NHL GP</th>
-    <th title="outcome FV: peak NHL value (best three pWAR seasons in his first seven after the draft; goalies by saves above expected) on the same scale">Out</th>
-    <th class="hk__x" title="peak: mean of his best three pWAR seasons (skaters) or goals saved above expected (goalies)">Peak</th>
+    <th title="outcome FV: peak NHL value (the mean of his best three pWAR seasons in his first seven after the draft, pWAR as the NHL board shows it; goalies by goals saved above expected) on the same scale">Out</th>
+    <th class="hk__x" title="peak: the mean of his best three pWAR seasons, each on an 82-game schedule (skaters), or of his best three seasons of goals saved above expected (goalies)">Peak</th>
     <th title="overall pick">Pick</th>
   </tr></thead>
   <tbody>
@@ -128,12 +129,12 @@
 {{- partial "wintable-close.html" (dict "rows" (len .past) "note" (printf "%v-%v classes, out of sample" (index .fit.classes 0) (index .fit.classes 1)) "about" "Each pick's draft-day grade, fit on the other classes only, next to what he became. Shown: the first two rounds plus any later pick graded 35+ or who reached 45+.") -}}
 {{- else -}}
 {{- $f := .fit -}}
-{{- $names := dict "ls" "log draft slot" "ls2" "log slot, squared" "D" "defenseman" "G" "goalie" "nhle" "draft-year NHLe" "nhle_na" "no draft-year line" "nhleD" "NHLe x defense" "gsh" "goals share of points" "age" "age at the draft" "agenh" "age x NHLe" "ht" "height" "wt" "weight" "chl" "CHL league" "ncaa" "NCAA" "epro" "European pro league" "usjr" "US/Canadian junior A" "css" "Central Scouting rank vs slot" "cssint" "international (Central Scouting)" "grow" "NHLe growth on the year before" "bm" "birth month" "low" "season in a lower league" "fv0" "draft grade" "nh" "latest-season NHLe" "nh_na" "no season line" "nhD" "NHLe x defense" "pro" "played pro (AHL, NHL, top Europe)" "gp" "NHL games so far" "war" "NHL pWAR so far" "wjc" "World Juniors (U20) roster spot" "progp" "pro games that season" "nhgrow" "NHLe growth since the draft year" "ahls" "AHL shots a game over the league" "over" "second or third year of eligibility" "nhm" "NHLe the year before" "nhm_na" "no line the year before" "nhle2" "NHLe squared" "cs" "class strength (top picks on draft-time lines vs the average class)" "chl1" "first round of the CHL priority selection (age 15)" "pnS" "share of his NHL team's preseason games (the fall after that season)" "dur" "games played that season, share of the schedule" -}}
+{{- $names := dict "ls" "log draft slot" "ls2" "log slot, squared" "D" "defenseman" "G" "goalie" "nhle" "draft-year NHLe" "nhle_na" "no draft-year line" "nhleD" "NHLe x defense" "gsh" "goals share of points" "age" "age at the draft" "agenh" "age x NHLe" "ht" "height" "wt" "weight" "chl" "CHL league" "ncaa" "NCAA" "epro" "European pro league" "usjr" "US/Canadian junior A" "css" "Central Scouting rank vs slot" "cssint" "international (Central Scouting)" "grow" "NHLe growth on the year before" "nhgrow+progp+D" "NHLe growth, pro games and defenseman, together" "bm" "birth month" "low" "season in a lower league" "fv0" "draft grade" "nh" "latest-season NHLe" "nh_na" "no season line" "nhD" "NHLe x defense" "pro" "played pro (AHL, NHL, top Europe)" "gp" "NHL games so far" "war" "NHL pWAR so far" "wjc" "World Juniors (U20) roster spot" "progp" "pro games that season" "nhgrow" "NHLe growth since the draft year" "ahls" "AHL shots a game over the league" "over" "second or third year of eligibility" "nhm" "NHLe the year before" "nhm_na" "no line the year before" "nhle2" "NHLe squared" "cs" "class strength (top picks on draft-time lines vs the average class)" "chl1" "first round of the CHL priority selection (age 15)" "pnS" "share of his NHL team's preseason games (the fall after that season)" "dur" "games played that season, share of the schedule" -}}
 <div class="win cfbm"{{ with $.Get "tab" }} data-tab="{{ . }}"{{ end }}>
   <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-hockey"/></svg>{{ $.Get "title" | default "fv model" }}<span class="win__cursor" aria-hidden="true">_</span></span><span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
   <div class="cfbm__body">
     <div class="wintable__scroll"><table class="cfb__table">
-      <thead><tr><th title="future value: projected peak on the 20-80 scale (50 = average regular)">FV</th><th>Peak pWAR a season</th><th>How rare</th></tr></thead>
+      <thead><tr><th title="future value: projected peak on the 20-80 scale (50 = average regular)">FV</th><th title="the mean of his best three pWAR seasons in his first seven after the draft, pWAR as the NHL board shows it">Peak pWAR a season</th><th>How rare</th></tr></thead>
       <tbody>
       {{- $per := dict "80" "one in four classes" "75" "one in two classes" "70" "the best of a class" "65" "top 2 of a class" "60" "top 5" "55" "top 10" "50" "top 20" "45" "top 30" "40" "top 45" }}
       {{- range $f.cuts }}<tr><td><span class="fv-chip" data-fv="{{ index . 0 }}">{{ index . 0 }}</span></td><td class="cfb__num">{{ partial "num.html" (slice "%.2f" (float (index . 1))) }}+</td><td>{{ index $per (string (index . 0)) }}</td></tr>{{ end }}
