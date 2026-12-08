@@ -1,13 +1,13 @@
 {
 "asof":"2026-12-07",
-"n":244,
+"n":245,
 "count":{
 "watching":1,
 "done":2,
 "part shipped":2,
 "failed":2,
-"shipped":5,
-"waiting":232
+"shipped":8,
+"waiting":230
 },
 "next":[
 "understat_return",
@@ -378,7 +378,13 @@
 "gate":"none (target definition); after the call rerun the driver selection and every Dec 7 test on the new target",
 "due":"2026-12-16",
 "est":0,
-"state":"waiting"
+"result":{
+"d":"2026-12-08",
+"v":"s",
+"e":"{\"result\": {\"d\": \"2026-12-08\", \"v\": \"shipped\", \"e\": \"Noah's call, no gate. The outcome ladder is cut on the shown pWAR (cuts 40 / 50 / 60 / 70 at .36 / 1.24 / 2.72 / 4.09 against .28 / 1.05 / 2.27 / 3.30 on the raw column); 161 of 562 picks at 40+ changed rung and defencemen at 60+ went from 13 to 5. On the new outcome the draft model kept its columns (class-out MSE 85.97 for the old grades, 85.64 refit, t 1.12, 8 of 12; bm t 3.52). Stages 1, 3 and 4 kept theirs within one column (76.84, 49.31, 31.41). Stage 2 lost NHLe growth, pro games and the defence flag on the one-at-a-time rule and is worse than its old columns refit on the same outcome (68.90 against 66.15, t -4.02; first 64 picks 81.45 against 77.04). Defencemen graded 40+ now run 2.1 over what they became (t -2.26).\", \"tt\": 1.12}} Stage 2 then took the three inputs back as a block on the same rule (68.90 to 66.15, t 4.02, 10 of 12).",
+"tt":1.12
+},
+"state":"shipped"
 },
 {
 "key":"live_cal_cross_sport",
@@ -431,7 +437,13 @@
 "gate":"the provisional fit's own class-out rule; ships if the kept set and the calibration table hold",
 "due":"2026-12-20",
 "est":0,
-"state":"waiting"
+"result":{
+"d":"2026-12-08",
+"v":"s",
+"e":"{\"result\": {\"d\": \"2026-12-08\", \"v\": \"shipped\", \"e\": \"The provisional fit was refit on the shown-pWAR outcome from a fresh pull of the CHL seasons (8,596 off-board skaters). The same eight drivers were kept. Class-out MSE 10.74 against 12.11 flat (t 4.75, 11 of 12) and 11.36 for the board model at a late slot (t 4.72, 11 of 12); on the old outcome from the same pull 10.39, 11.67 and 10.92.\", \"tt\": 4.75}}",
+"tt":4.75
+},
+"state":"shipped"
 },
 {
 "key":"payroll_surplus_mls",
@@ -664,6 +676,22 @@
 "state":"waiting"
 },
 {
+"key":"hockey_d_top_overgrade",
+"t":"Hockey draft model: defencemen graded 40+ on the shown-pWAR outcome",
+"sp":[
+"NHL"
+],
+"ar":"fv",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 8 2026: 74 defencemen graded 40+ class-out were given 46.5 and became 44.8 (-2.14, t -2.26 by class); the 50-54 band -3.9 (t -1.85, n 12). On the raw outcome the same rows were +0.18. One defence intercept (-0.16) cannot carry it.",
+"trigger":"with the next hockey refit",
+"gate":"a defence x slot or defence x grade term through the model's class-out rule, first 64 and forward not worse",
+"due":"2027-01-15",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"nba_udfa_local",
 "t":"NBA UDFA team: a college near the team and players drafted at his position (the two NFL terms that passed)",
 "sp":[
@@ -804,8 +832,8 @@
 "ar":"fv",
 "kind":"deferred",
 "how":"hand",
-"was":"diagnostic, Dec 7 2026: NBA players a college exit class 59.7 (2009-15) to 88.3 (2017-20), undrafted ones 16 to 39, careers under 50 games 16 to 35; the 2009-16 fit graded forward left the 2017-20 preseason boards' ranks 26 to 100 3.4 FV under (t 7.6 on ranks 51 to 100) and gave the top 100 a 54% NBA chance where 67% played; draft-day exits graded 30 to 39 became 3.4 over their grade (t 11.1). A window refit with the class held out did not fix it (cbb_pre_group_drift, failed Dec 7)",
-"trigger":"Noah's call on the scale first (does a two-way cup of coffee count as FV 30+, or does the rung need a floor such as 50 games or 500 minutes in the first six seasons), then the lowest rung of both board models refit on the 2013-20 boards with the six-season outcome",
+"was":"Dec 8 2026, Noah's call, a games floor: 50 NBA games by the registered rule (2017-20 holds 53.5 a class at 50 games against 59.7 in 2009-15; 37 games matches). Run in a copy, not shipped: the refit on the 2009-16 boards left the 2017-20 boards' ranks 26-50 5.8 under and 51-100 5.3 under (3.9 and 3.2 before), top-300 squared error 133.0 (shipped fit on the floored outcome) to 139.4. The shipped fit scored on the floored outcome is within 1.5 on ranks 26-300",
+"trigger":"Noah picks: the floor with the scale layers refit on the shipped drivers, the floor with training through 2020, or no floor; the chain needs the Barttorvik game logs",
 "gate":"walk forward by season (fit on boards that ended at least four seasons before the scored one): ranked probability score and squared error on the top 300 of the 2019-20 boards t <= -2 by class, the NBA share given against became within 3 points on the top 100, top 25 not worse; a pass reruns cbb_draftday.py, cbb_live_cal.py, cbb_past_end.py and fv_dist_fit.py --cbb",
 "due":"2027-01-31",
 "est":0,
@@ -825,7 +853,13 @@
 "gate":"the class score (scripts/research/class_score_nov26) on index FV sums against xFV sums: held-out team value not worse (t > -2) before class points move; the headline itself needs no further gate than the calibration on file",
 "due":"2027-01-31",
 "est":0,
-"state":"waiting"
+"result":{
+"d":"2026-12-08",
+"v":"s",
+"e":"On Noah's call the CFB recruit headline is the index score; xFV stays as the year-1 number. Class score rerun on the value-basis test of class_score_nov26 with the index sum in place of the xFV sum: four classes on the roster RMSE .7847 to .7855 (t -0.79, 5 of 13), one class at a time .6022 to .6024 (t -0.59, 4 of 11), inside the gate (t > -2), so class points moved to the index sum. On the 2011-19 signees the index sum follows a class's summed NFL outcome at r .788 against .671 (t 5.84, 9 of 9). The blend of both sums failed (t -2.45, -2.92). Still open: the index reads low for the top 41 a class (40.4 given, 47.1 reached) and high at ranks 42-143 (28.5 against 27.6)",
+"tt":13.29
+},
+"state":"shipped"
 },
 {
 "key":"hockey_nhle_scoring_level",
