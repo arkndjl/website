@@ -10149,7 +10149,7 @@
    "tiles": [
     [
      "price rows",
-     "138,748",
+     "138,786",
      "a game a snapshot"
     ],
     [
@@ -10190,7 +10190,7 @@
      "CBB",
      "Polymarket US",
      "",
-     44176,
+     44198,
      "62% of its rows"
     ],
     [
@@ -10218,14 +10218,14 @@
      "NBA",
      "Polymarket US",
      "",
-     7064,
+     7067,
      "60% of its rows"
     ],
     [
      "NFL",
      "Polymarket US",
      "",
-     7024,
+     7034,
      "55% of its rows"
     ],
     [
@@ -10246,7 +10246,7 @@
      "NHL",
      "Polymarket US",
      "",
-     3385,
+     3387,
      "97% of its rows"
     ],
     [
@@ -10418,7 +10418,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Dec 8 2026 07:25 UTC",
+   "t": "every feed at the last build · Dec 8 2026 07:55 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -10432,7 +10432,7 @@
     ],
     [
      "median age",
-     "1.5 h",
+     "0.7 h",
      "since its stamp"
     ]
    ]
@@ -10443,19 +10443,19 @@
    "bins": [
     [
      0,
-     67
+     72
     ],
     [
      6,
-     32
+     27
     ],
     [
      12,
-     4
+     2
     ],
     [
      18,
-     2
+     4
     ],
     [
      24,
@@ -10509,35 +10509,35 @@
      "board",
      "college basketball",
      "",
-     1015,
+     1016,
      "limit 8760 h"
     ],
     [
      "event fit",
      "Counter-Strike",
      "",
-     601,
+     602,
      "limit 768 h"
     ],
     [
      "pick'em fit",
      "Counter-Strike",
      "",
-     601,
+     602,
      "limit 768 h"
     ],
     [
      "breakouts",
      "NFL",
      "",
-     19,
+     20,
      "limit 192 h"
     ],
     [
      "units",
      "college football",
      "",
-     18,
+     19,
      "limit 36 h"
     ],
     [
@@ -10565,14 +10565,14 @@
      "refits",
      "model refits",
      "",
-     12,
+     13,
      "limit 216 h"
     ],
     [
-     "units",
-     "NBA",
+     "season value",
+     "college football",
      "",
-     9,
+     10,
      "limit 36 h"
     ]
    ]
@@ -14464,7 +14464,7 @@
      "ALA at HOU",
      "CBB",
      "Tue 6:30p",
-     66.7
+     66.8
     ],
     [
      "PSG at AVL",
@@ -14488,7 +14488,7 @@
      "USU at BYU",
      "CBB",
      "Wed 10p",
-     63.3
+     63.6
     ],
     [
      "VGK at MTL",
@@ -14500,7 +14500,7 @@
      "ILL at MINN",
      "CBB",
      "Tue 7p",
-     57.1
+     57.6
     ]
    ],
    "dec": 1
@@ -14530,7 +14530,7 @@
   ],
   "viz": {
    "kind": "dist",
-   "t": "games on the tables today · 144",
+   "t": "games on the tables today · 153",
    "bins": [
     [
      0,
@@ -14538,31 +14538,31 @@
     ],
     [
      10,
-     14
-    ],
-    [
-     20,
      13
     ],
     [
+     20,
+     14
+    ],
+    [
      30,
-     9
+     10
     ],
     [
      40,
-     21
+     23
     ],
     [
      50,
-     17
+     16
     ],
     [
      60,
-     17
+     22
     ],
     [
      70,
-     9
+     11
     ],
     [
      80,
@@ -14630,7 +14630,7 @@
      "BOS at ATL",
      "NBA",
      "",
-     83.4
+     81.1
     ],
     [
      "ALA at HOU",
@@ -18368,7 +18368,7 @@
     ],
     [
      "NBA",
-     1.073,
+     1.076,
      1
     ]
    ],
@@ -18393,7 +18393,7 @@
     ],
     [
      "NBA",
-     336
+     340
     ],
     [
      "NHL",
@@ -18405,7 +18405,7 @@
     ]
    ]
   },
-  "foot": "3,242 games this season · held out: NBA 2022-26, NFL 2021-25, CBB 2021-2026",
+  "foot": "3,246 games this season · held out: NBA 2022-26, NFL 2021-25, CBB 2021-2026",
   "x": 1
  },
  "Ship gate, placebo-calibrated": {
@@ -22507,14 +22507,6 @@
      "/img/nba/lal.png"
     ],
     [
-     "Giannis Antetokounmpo",
-     "F",
-     "MIA",
-     6.8,
-     "P20 4.6 · P80 8.8",
-     "/img/nba/mia.png"
-    ],
-    [
      "Jamal Murray",
      "G",
      "DEN",
@@ -22529,6 +22521,14 @@
      5.8,
      "P20 3.9 · P80 7.7",
      "/img/nba/hou.png"
+    ],
+    [
+     "Giannis Antetokounmpo",
+     "F",
+     "MIA",
+     5.7,
+     "P20 2.8 · P80 7.9",
+     "/img/nba/mia.png"
     ],
     [
      "Karl-Anthony Towns",
@@ -23139,11 +23139,27 @@
    "t": "highest projected PRA · NBA · 2026-12-08",
    "rows": [
     [
+     "Luka Doncic",
+     "G",
+     "LAL",
+     48.0,
+     "36 min",
+     "/img/nba/lal.png"
+    ],
+    [
+     "Nikola Jokic",
+     "C",
+     "DEN",
+     46.2,
+     "38 min",
+     "/img/nba/den.png"
+    ],
+    [
      "Giannis Antetokounmpo",
      "F",
      "MIA",
-     48.9,
-     "35 min",
+     45.9,
+     "33 min",
      "/img/nba/mia.png"
     ],
     [
@@ -23155,6 +23171,38 @@
      "/img/nba/sa.png"
     ],
     [
+     "Shai Gilgeous-Alexander",
+     "G",
+     "OKC",
+     41.3,
+     "36 min",
+     "/img/nba/okc.png"
+    ],
+    [
+     "Scottie Barnes",
+     "F",
+     "TOR",
+     40.3,
+     "36 min",
+     "/img/nba/tor.png"
+    ],
+    [
+     "Anthony Davis",
+     "F",
+     "WSH",
+     40.0,
+     "36 min",
+     "/img/nba/wsh.png"
+    ],
+    [
+     "Anthony Edwards",
+     "G",
+     "MIN",
+     38.4,
+     "34 min",
+     "/img/nba/min.png"
+    ],
+    [
      "Jayson Tatum",
      "F",
      "BOS",
@@ -23163,60 +23211,12 @@
      "/img/nba/bos.png"
     ],
     [
-     "Scottie Barnes",
+     "Cooper Flagg",
      "F",
-     "TOR",
-     37.1,
-     "37 min",
-     "/img/nba/tor.png"
-    ],
-    [
-     "Bam Adebayo",
-     "C",
-     "MIA",
-     36.7,
-     "37 min",
-     "/img/nba/mia.png"
-    ],
-    [
-     "Jalen Johnson",
-     "F",
-     "ATL",
-     35.4,
+     "DAL",
+     37.5,
      "36 min",
-     "/img/nba/atl.png"
-    ],
-    [
-     "Julius Randle",
-     "F",
-     "BKN",
-     34.1,
-     "36 min",
-     "/img/nba/bkn.png"
-    ],
-    [
-     "Michael Porter Jr.",
-     "F",
-     "BKN",
-     32.9,
-     "36 min",
-     "/img/nba/bkn.png"
-    ],
-    [
-     "Pascal Siakam",
-     "F",
-     "IND",
-     32.4,
-     "32 min",
-     "/img/nba/ind.png"
-    ],
-    [
-     "Zion Williamson",
-     "F",
-     "NO",
-     31.9,
-     "35 min",
-     "/img/nba/no.png"
+     "/img/nba/dal.png"
     ]
    ],
    "dec": 1
@@ -24657,7 +24657,7 @@
      "San Antonio Spurs",
      "NBA",
      "SA",
-     56.0,
+     54.0,
      "rank 1-4",
      "/img/nba/sa.png"
     ],
@@ -24665,8 +24665,8 @@
      "Boston Celtics",
      "NBA",
      "BOS",
-     19.0,
-     "rank 1-9",
+     21.0,
+     "rank 1-8",
      "/img/nba/bos.png"
     ],
     [
@@ -25375,7 +25375,7 @@
      "San Antonio Spurs",
      "19-5",
      "SA",
-     11.3,
+     11.2,
      "rank 1-4",
      "/img/nba/sa.png"
     ],
@@ -25383,8 +25383,8 @@
      "Boston Celtics",
      "15-8",
      "BOS",
-     8.1,
-     "rank 1-9",
+     8.3,
+     "rank 1-8",
      "/img/nba/bos.png"
     ],
     [
@@ -25399,7 +25399,7 @@
      "Los Angeles Lakers",
      "18-5",
      "LAL",
-     5.1,
+     5.0,
      "rank 2-15",
      "/img/nba/lal.png"
     ],
@@ -25416,7 +25416,7 @@
      "12-11",
      "NY",
      3.9,
-     "rank 3-17",
+     "rank 3-18",
      "/img/nba/ny.png"
     ],
     [
@@ -25431,7 +25431,7 @@
      "Denver Nuggets",
      "12-9",
      "DEN",
-     3.7,
+     3.6,
      "rank 3-18",
      "/img/nba/den.png"
     ],
@@ -25439,16 +25439,16 @@
      "Detroit Pistons",
      "14-8",
      "DET",
-     2.0,
-     "rank 4-21",
+     1.9,
+     "rank 5-21",
      "/img/nba/det.png"
     ],
     [
      "Philadelphia 76ers",
      "18-6",
      "PHI",
-     1.7,
-     "rank 5-21",
+     1.6,
+     "rank 5-22",
      "/img/nba/phi.png"
     ]
    ],
@@ -27897,16 +27897,16 @@
      "San Antonio Spurs",
      "NBA",
      "SA",
-     39.0,
-     "xW 62.7",
+     38.1,
+     "xW 62.6",
      "/img/nba/sa.png"
     ],
     [
      "Boston Celtics",
      "NBA",
      "BOS",
-     26.2,
-     "xW 58.1",
+     28.5,
+     "xW 58.3",
      "/img/nba/bos.png"
     ],
     [
@@ -28474,110 +28474,118 @@
    "pct": true,
    "xlo": 0,
    "ylo": 0,
-   "xhi": 0.39,
-   "yhi": 0.39,
+   "xhi": 0.381,
+   "yhi": 0.381,
    "series": [
     {
      "n": "teams",
      "pts": [
       [
-       0.2354,
-       0.39
+       0.2393,
+       0.381
       ],
       [
-       0.0817,
-       0.262
+       0.084,
+       0.285
       ],
       [
-       0.0668,
-       0.106
+       0.068,
+       0.096
       ],
       [
-       0.038,
-       0.056
+       0.0418,
+       0.054
       ],
       [
-       0.0788,
-       0.023
-      ],
-      [
-       0.0604,
-       0.037
-      ],
-      [
-       0.0322,
+       0.0816,
        0.022
       ],
       [
-       0.0191,
+       0.0576,
+       0.039
+      ],
+      [
+       0.0265,
        0.02
       ],
       [
-       0.0365,
-       0.026
+       0.0201,
+       0.019
       ],
       [
-       0.102,
-       0.008
+       0.0346,
+       0.029
       ],
       [
-       0.0113,
+       0.1031,
+       0.01
+      ],
+      [
+       0.0807,
+       0.007
+      ],
+      [
+       0.022,
+       0.006
+      ],
+      [
+       0.0107,
        0.009
       ],
       [
-       0.0801,
-       0.008
+       0.0398,
+       0.004
       ],
       [
-       0.0054,
-       0.005
-      ],
-      [
-       0.024,
-       0.001
+       0.0059,
+       0.006
       ],
       [
        0.0152,
-       0.005
+       0.006
       ],
       [
-       0.0072,
+       0.005,
        0.002
       ],
       [
-       0.0134,
+       0.0142,
+       0.002
+      ],
+      [
+       0.0063,
        0.001
       ],
       [
-       0.0083,
+       0.0029,
+       0.001
+      ],
+      [
+       0.0206,
        0.001
       ],
       [
        0.0025,
-       0.001
-      ],
-      [
-       0.0177,
        0.0
       ],
       [
-       0.0428,
-       0.017
+       0.0019,
+       0.0
+      ],
+      [
+       0.0027,
+       0.0
       ],
       [
        0.0022,
-       0.001
-      ],
-      [
-       0.0017,
        0.0
       ],
       [
-       0.0041,
+       0.0022,
        0.0
       ],
       [
-       0.0019,
+       0.0022,
        0.0
       ],
       [
@@ -28585,19 +28593,11 @@
        0.0
       ],
       [
+       0.0025,
+       0.0
+      ],
+      [
        0.0019,
-       0.0
-      ],
-      [
-       0.0017,
-       0.0
-      ],
-      [
-       0.0041,
-       0.0
-      ],
-      [
-       0.0017,
        0.0
       ],
       [
@@ -28735,40 +28735,40 @@
      "San Antonio Spurs",
      "NBA",
      "SA",
-     39.0,
-     "market 23.5%",
+     38.1,
+     "market 23.9%",
      "/img/nba/sa.png"
     ],
     [
      "Boston Celtics",
      "NBA",
      "BOS",
-     26.2,
-     "market 8.2%",
+     28.5,
+     "market 8.4%",
      "/img/nba/bos.png"
     ],
     [
      "Houston Rockets",
      "NBA",
      "HOU",
-     10.6,
-     "market 6.7%",
+     9.6,
+     "market 6.8%",
      "/img/nba/hou.png"
     ],
     [
      "Los Angeles Lakers",
      "NBA",
      "LAL",
-     5.6,
-     "market 3.8%",
+     5.4,
+     "market 4.2%",
      "/img/nba/lal.png"
     ],
     [
      "New York Knicks",
      "NBA",
      "NY",
-     3.7,
-     "market 6.0%",
+     3.9,
+     "market 5.8%",
      "/img/nba/ny.png"
     ],
     [
