@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-08T19:53:37Z",
+ "asof": "2026-12-08T19:58:54Z",
  "recenter": {
-  "2026-12-08": 0.82
+  "2026-12-08": 0.8
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-08T19:50:40Z",
-  "ageH": 0.0,
+  "ageH": 0.1,
   "stale": false
  },
  "picks": [
@@ -1965,7 +1965,7 @@
     "side": "over",
     "line": 134.5,
     "price": -116.0,
-    "ev": 0.09,
+    "ev": 0.091,
     "units": 0.5
    }
   }
@@ -1988,22 +1988,6 @@
    "why": "gap too big: a bad line",
    "m": 22.9,
    "tm": 146.5
-  },
-  {
-   "id": "401925951",
-   "sport": "cbb",
-   "kick": "2026-12-09T19:00:00Z",
-   "home": "Weber State",
-   "away": "Washington State",
-   "mk": "spread",
-   "side": "away",
-   "line": 11.5,
-   "price": -9900.0,
-   "edge": 16.5,
-   "x": 4.5,
-   "why": "gap too big: a bad line",
-   "m": -5.0,
-   "tm": 160.7
   },
   {
    "id": "401923318",
@@ -2174,7 +2158,7 @@
    "mk": "spread",
    "side": "home",
    "line": 1.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 4.0,
    "x": 5.0,
    "why": "edge under 5 (line: <4)",
@@ -2222,7 +2206,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 3.8,
    "x": 5.0,
    "why": "edge under 5 (line: <4)",
@@ -2372,6 +2356,22 @@
    "why": "edge under 4 (tier: power)",
    "m": 14.8,
    "tm": 157.3
+  },
+  {
+   "id": "401920079",
+   "sport": "cbb",
+   "kick": "2026-12-09T00:00:00Z",
+   "home": "George Mason",
+   "away": "Morgan State",
+   "mk": "total",
+   "side": "under",
+   "line": 141.5,
+   "price": -112.0,
+   "edge": 3.5,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: under)",
+   "m": 31.4,
+   "tm": 138.0
   }
  ],
  "games": {
@@ -2751,7 +2751,7 @@
    "mk": "spread",
    "side": "home",
    "line": 1.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 4.0,
    "ev": null,
    "units": 0.0,
@@ -2776,7 +2776,7 @@
    "side": "over",
    "line": 137.5,
    "price": 119,
-   "ev": 0.023,
+   "ev": 0.024,
    "edge": 6.0,
    "units": 0.75,
    "bk": "poly",
@@ -2797,11 +2797,11 @@
    "state": "under"
   },
   "401922034": {
-   "mk": "total",
-   "side": "over",
-   "line": 139.5,
-   "price": -126.0,
-   "edge": 3.2,
+   "mk": "spread",
+   "side": "home",
+   "line": 5.5,
+   "price": -107.0,
+   "edge": 2.6,
    "ev": null,
    "units": 0.0,
    "home": "Montana",
@@ -2884,7 +2884,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 3.8,
    "ev": null,
    "units": 0.0,
@@ -2906,10 +2906,10 @@
   },
   "401925951": {
    "mk": "spread",
-   "side": "away",
-   "line": 11.5,
-   "price": -9900.0,
-   "edge": 16.5,
+   "side": "home",
+   "line": -7.5,
+   "price": -126.0,
+   "edge": 2.5,
    "ev": null,
    "units": 0.0,
    "home": "Weber State",
@@ -2969,34 +2969,34 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37326,
+  "snapshots": 37333,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 1024,
-    "clvRet": 0.024,
-    "clvT": 3.03,
-    "clv": 1.42,
-    "beat": 0.43,
+    "clvN": 1025,
+    "clvRet": 0.0239,
+    "clvT": 3.02,
+    "clv": 1.41,
+    "beat": 0.429,
     "still": 0.227
    },
    {
     "when": "6-24h",
-    "clvN": 7896,
-    "clvRet": -0.014,
-    "clvT": -8.21,
+    "clvN": 7898,
+    "clvRet": -0.0139,
+    "clvT": -8.13,
     "clv": 0.52,
     "beat": 0.362,
     "still": 0.406
    },
    {
     "when": "1-6h",
-    "clvN": 2930,
+    "clvN": 2931,
     "clvRet": -0.0432,
-    "clvT": -40.57,
+    "clvT": -40.6,
     "clv": 0.04,
     "beat": 0.156,
-    "still": 0.704
+    "still": 0.705
    },
    {
     "when": "<1h",
@@ -22326,7 +22326,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-08T19:53:37Z",
+ "checked": "2026-12-08T19:58:54Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {

@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-08T18:31Z",
+ "asof": "2026-12-08T19:56Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,7 +10,7 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1091,
+   "players": 1092,
    "rows": 5300
   },
   "cfb": {
@@ -5707,7 +5707,7 @@
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
-     "flags": 0,
+     "flags": 1,
      "rows": 640
     },
     "static/data/lines/nhl.json": {
@@ -5728,6 +5728,24 @@
     }
    },
    "flags": [
+    {
+     "d": "2026-12-08",
+     "field": "depth",
+     "file": "static/data/depth/nhl.json",
+     "flag": "minors",
+     "head": "Loaned to AHL affiliate",
+     "kind": "down",
+     "move": {
+      "d": "2026-12-08",
+      "head": "Loaned to AHL affiliate",
+      "kind": "down"
+     },
+     "pid": "6942",
+     "player": "Calum Ritchie",
+     "pos": "RW",
+     "rotowire": "NYI",
+     "site": "NYI"
+    },
     {
      "d": "2026-12-07",
      "field": "tm",
@@ -6136,7 +6154,7 @@
     }
    ],
    "joined": 0,
-   "players": 1470,
+   "players": 1471,
    "rows": 3308
   }
  }
