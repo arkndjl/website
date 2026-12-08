@@ -715,6 +715,20 @@ def build():
             nb = [teams[j] for j in (at - 1, at + 1) if 0 <= j < len(teams) and teams[j].get("ark") is not None]
             teams[at]["ark"] = round(float(np.mean([t["ark"] for t in nb])), 4) if nb else None
             teams[at]["elo"] = round(float(np.mean([t["elo"] for t in nb]))) if nb else None
+        # fives seated past the last pro team have no pro team under them, so the neighbours' mean would give every one
+        # of them the last pro team's ARK and Elo (the pool shrinks when a new Valve snapshot moves the idle window, and
+        # the seats in data/esea_world.json are from the pool before it). Those read ARK and Elo off their own rating
+        # on the line of the pool's last 40 teams (`pl` is on the pool's scale).
+        last = max((i for i, t in enumerate(teams) if not t.get("esea") and t.get("ark") is not None), default=-1)
+        tail = [t for t in teams[:last + 1] if not t.get("esea") and t.get("ark") is not None and t.get("pl") is not None][-40:]
+        if len(tail) >= 10 and last + 1 < len(teams):
+            x = np.array([t["pl"] for t in tail], float)
+            if np.ptp(x) > 0:
+                la, le = np.polyfit(x, [t["ark"] for t in tail], 1), np.polyfit(x, [t["elo"] for t in tail], 1)
+                for t in teams[last + 1:]:
+                    if t.get("esea"):
+                        t["ark"] = round(float(max(0.0, np.polyval(la, t["pl"]))), 4)
+                        t["elo"] = int(round(np.polyval(le, t["pl"])))
         for i, t in enumerate(teams):
             t["rk"] = i + 1
     except (OSError, ValueError, KeyError) as ex:
