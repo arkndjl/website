@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-08T01:36:53Z",
+ "asof": "2026-12-08T01:43:45Z",
  "recenter": {
-  "2026-12-07": 0.76,
+  "2026-12-07": 0.77,
   "2026-12-08": 0.79
  },
  "monitor": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-07T22:26:23Z",
-  "ageH": 3.2,
+  "ageH": 3.3,
   "stale": false
  },
  "picks": [
@@ -1992,10 +1992,10 @@
    "mk": "total",
    "side": "over",
    "line": 159.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 3.2,
    "x": 2.5,
-   "why": "no edge at -121",
+   "why": "no edge at -126",
    "m": -14.5,
    "tm": 162.7
   },
@@ -2056,7 +2056,7 @@
    "mk": "spread",
    "side": "home",
    "line": 19.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 4.0,
    "x": 5.0,
    "why": "edge under 5 (tier: mixed)",
@@ -2136,7 +2136,7 @@
    "mk": "spread",
    "side": "home",
    "line": 5.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.3,
    "x": 5.0,
    "why": "edge under 5 (line: 4-9)",
@@ -2174,22 +2174,6 @@
    "why": "edge under 4.5 (line: 9-15)",
    "m": -13.0,
    "tm": 149.7
-  },
-  {
-   "id": "401911475",
-   "sport": "cbb",
-   "kick": "2026-12-09T03:00:00Z",
-   "home": "San Jos\u00e9 State",
-   "away": "Long Beach State",
-   "mk": "spread",
-   "side": "away",
-   "line": 10.5,
-   "price": -116.0,
-   "edge": 2.5,
-   "x": 4.5,
-   "why": "edge under 4.5 (line: 9-15)",
-   "m": 8.0,
-   "tm": 146.2
   },
   {
    "id": "401926870",
@@ -2248,7 +2232,7 @@
    "mk": "spread",
    "side": "away",
    "line": -7.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 1.9,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
@@ -2320,6 +2304,22 @@
    "tm": 139.3
   },
   {
+   "id": "401911475",
+   "sport": "cbb",
+   "kick": "2026-12-09T03:00:00Z",
+   "home": "San Jos\u00e9 State",
+   "away": "Long Beach State",
+   "mk": "spread",
+   "side": "away",
+   "line": 9.5,
+   "price": -121.0,
+   "edge": 1.5,
+   "x": 4.5,
+   "why": "edge under 4.5 (line: 9-15)",
+   "m": 8.0,
+   "tm": 146.2
+  },
+  {
    "id": "401921012",
    "sport": "cbb",
    "kick": "2026-12-08T23:30:00Z",
@@ -2344,7 +2344,7 @@
    "mk": "total",
    "side": "over",
    "line": 148.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.2,
    "x": 7.0,
    "why": "edge under 7",
@@ -2409,7 +2409,7 @@
    "mk": "total",
    "side": "over",
    "line": 159.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 3.2,
    "ev": null,
    "units": 0.0,
@@ -2445,7 +2445,7 @@
    "mk": "spread",
    "side": "away",
    "line": -7.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 1.9,
    "ev": null,
    "units": 0.0,
@@ -2481,7 +2481,7 @@
    "mk": "spread",
    "side": "home",
    "line": 19.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 4.0,
    "ev": null,
    "units": 0.0,
@@ -2517,7 +2517,7 @@
    "mk": "total",
    "side": "over",
    "line": 148.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.2,
    "ev": null,
    "units": 0.0,
@@ -2576,9 +2576,9 @@
   "401911475": {
    "mk": "spread",
    "side": "away",
-   "line": 10.5,
-   "price": -116.0,
-   "edge": 2.5,
+   "line": 9.5,
+   "price": -121.0,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "San Jos\u00e9 State",
@@ -2589,7 +2589,7 @@
    "mk": "spread",
    "side": "home",
    "line": 5.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -2722,7 +2722,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36738,
+  "snapshots": 36748,
   "buckets": [
    {
     "when": "24h+",
@@ -2735,9 +2735,9 @@
    },
    {
     "when": "6-24h",
-    "clvN": 7657,
-    "clvRet": -0.0132,
-    "clvT": -7.54,
+    "clvN": 7661,
+    "clvRet": -0.0133,
+    "clvT": -7.55,
     "clv": 0.53,
     "beat": 0.366,
     "still": 0.403
@@ -2753,12 +2753,12 @@
    },
    {
     "when": "<1h",
-    "clvN": 466,
+    "clvN": 467,
     "clvRet": -0.0483,
-    "clvT": -30.69,
+    "clvT": -30.75,
     "clv": -0.04,
     "beat": 0.069,
-    "still": 0.828
+    "still": 0.829
    }
   ]
  },
@@ -22043,7 +22043,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-08T01:36:53Z",
+ "checked": "2026-12-08T01:43:45Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
