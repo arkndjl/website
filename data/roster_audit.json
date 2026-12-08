@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-08T00:15Z",
+ "asof": "2026-12-08T00:42Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -652,19 +652,19 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 14,
+     "flags": 21,
      "rows": 2193
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 8,
+     "flags": 9,
      "rows": 626
     },
     "static/data/nfl-war.json": {
-     "flags": 96,
+     "flags": 104,
      "rows": 1908
     },
     "static/data/pctl-nfl.json": {
-     "flags": 94,
+     "flags": 102,
      "rows": 1835
     },
     "static/data/personnel/nfl.json": {
@@ -672,7 +672,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 46,
+     "flags": 49,
      "rows": 1650
     }
    },
@@ -732,6 +732,24 @@
      "site": "ATL"
     },
     {
+     "d": "2026-12-07",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Active against Cleveland",
+     "kind": null,
+     "move": {
+      "d": "2026-12-05",
+      "head": "Elevated for Week 13",
+      "kind": "up"
+     },
+     "pid": "17061",
+     "player": "Sean Clifford",
+     "pos": "QB",
+     "rotowire": "FA",
+     "site": "CIN"
+    },
+    {
      "d": "2026-09-16",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
@@ -748,6 +766,42 @@
      "pos": "WLB",
      "rotowire": "JAX",
      "site": "CIN"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Inactive for Week 13",
+     "kind": null,
+     "move": {
+      "d": "2026-12-05",
+      "head": "Elevated from practice squad",
+      "kind": "up"
+     },
+     "pid": "18569",
+     "player": "Jimmy Horn Jr.",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "CLE"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Back with practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Back with practice squad",
+      "kind": "practice"
+     },
+     "pid": "18454",
+     "player": "Josh Kelly",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "HOU"
     },
     {
      "d": "2026-09-14",
@@ -820,6 +874,42 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Reverts to New York's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Reverts to New York's practice squad",
+      "kind": "practice"
+     },
+     "pid": "18531",
+     "player": "Phil Mafah",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "NYG"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "14370",
+     "player": "AJ Dillon",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "PHI"
     },
     {
      "d": "2026-08-31",
@@ -928,6 +1018,42 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "SEA"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Reverts to Tennessee's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Reverts to Tennessee's practice squad",
+      "kind": "practice"
+     },
+     "pid": "14641",
+     "player": "K.J. Osborn",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "TEN"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "19677",
+     "player": "Nick DeGennaro",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "WAS"
     },
     {
      "d": "2026-11-29",
@@ -1360,6 +1486,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "DAL"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "14370",
+     "player": "AJ Dillon",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "PHI"
     },
     {
      "d": "2026-11-18",
@@ -2118,6 +2262,42 @@
      "site": "WAS"
     },
     {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Reverts to New York's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Reverts to New York's practice squad",
+      "kind": "practice"
+     },
+     "pid": "18531",
+     "player": "Phil Mafah",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "NYG"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "16530",
+     "player": "Zaire Mitchell-Paden",
+     "pos": "TE",
+     "rotowire": "FA",
+     "site": "CLE"
+    },
+    {
      "d": "2026-11-16",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2237,6 +2417,60 @@
       "head": "Back with practice squad",
       "kind": "practice"
      },
+     "pid": "18454",
+     "player": "Josh Kelly",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "HOU"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "18407",
+     "player": "Qadir Ismail",
+     "pos": "TE",
+     "rotowire": "FA",
+     "site": "CHI"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "18949",
+     "player": "Amar Johnson",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "LAC"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Back with practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Back with practice squad",
+      "kind": "practice"
+     },
      "pid": "10208",
      "player": "Phillip Dorsett",
      "pos": "WR",
@@ -2262,6 +2496,24 @@
      "site": "ARI"
     },
     {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "19677",
+     "player": "Nick DeGennaro",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "WAS"
+    },
+    {
      "d": "2026-11-28",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2278,6 +2530,24 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "IND"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Inactive for Week 13",
+     "kind": null,
+     "move": {
+      "d": "2026-12-05",
+      "head": "Elevated from practice squad",
+      "kind": "up"
+     },
+     "pid": "18569",
+     "player": "Jimmy Horn",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "CLE"
     },
     {
      "d": "2026-11-11",
@@ -3090,6 +3360,24 @@
      "site": "LAC"
     },
     {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "16530",
+     "player": "Zaire Mitchell-Paden",
+     "pos": "TE",
+     "rotowire": "FA",
+     "site": "CLE"
+    },
+    {
      "d": "2026-11-16",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3196,6 +3484,42 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "JAX"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "released",
+     "head": "Inactive for Week 13",
+     "kind": null,
+     "move": {
+      "d": "2026-12-05",
+      "head": "Elevated from practice squad",
+      "kind": "up"
+     },
+     "pid": "18569",
+     "player": "Jimmy Horn",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "CLE"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "14370",
+     "player": "AJ Dillon",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "PHI"
     },
     {
      "d": "2026-11-04",
@@ -3952,6 +4276,42 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "DAL"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Inactive for Week 13",
+     "kind": null,
+     "move": {
+      "d": "2026-12-05",
+      "head": "Elevated from practice squad",
+      "kind": "up"
+     },
+     "pid": "18569",
+     "player": "Jimmy Horn",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "CLE"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "14370",
+     "player": "AJ Dillon",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "PHI"
     },
     {
      "d": "2026-11-18",
@@ -4728,6 +5088,42 @@
      "site": "WAS"
     },
     {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Reverts to New York's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Reverts to New York's practice squad",
+      "kind": "practice"
+     },
+     "pid": "18531",
+     "player": "Phil Mafah",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "NYG"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "16530",
+     "player": "Zaire Mitchell-Paden",
+     "pos": "TE",
+     "rotowire": "FA",
+     "site": "CLE"
+    },
+    {
      "d": "2026-11-16",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4847,6 +5243,60 @@
       "head": "Back with practice squad",
       "kind": "practice"
      },
+     "pid": "18454",
+     "player": "Josh Kelly",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "HOU"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "18407",
+     "player": "Qadir Ismail",
+     "pos": "TE",
+     "rotowire": "FA",
+     "site": "CHI"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "18949",
+     "player": "Amar Johnson",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "LAC"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Back with practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Back with practice squad",
+      "kind": "practice"
+     },
      "pid": "10208",
      "player": "Phillip Dorsett",
      "pos": "WR",
@@ -4870,6 +5320,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "ARI"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "19677",
+     "player": "Nick DeGennaro",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "WAS"
     },
     {
      "d": "2026-11-28",
@@ -5320,6 +5788,24 @@
      "pos": "TE",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "16530",
+     "player": "Zaire Mitchell-Paden",
+     "pos": "TE",
+     "rotowire": "FA",
+     "site": "CLE"
     }
    ],
    "joined": 0,
