@@ -1,10 +1,9 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-08T00:55:27Z",
+ "asof": "2026-12-08T01:10:37Z",
  "recenter": {
-  "2026-12-07": 1.0,
-  "2026-12-08": 1.09
+  "2026-12-08": 1.05
  },
  "monitor": {
   "clocks": {
@@ -329,45 +328,13 @@
  },
  "model": {
   "asof": "2026-12-08T00:39:42Z",
-  "ageH": 0.3,
+  "ageH": 0.5,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401937106",
-   "sport": "nba",
-   "kick": "2026-12-08T01:00:00Z",
-   "home": "NO",
-   "away": "GS",
-   "mk": "total",
-   "side": "under",
-   "line": 234.5,
-   "price": -116.0,
-   "edge": 9.3,
-   "x": 6.0,
-   "why": "no edge at -116",
-   "m": -0.5,
-   "tm": 225.2
-  },
-  {
-   "id": "401937105",
-   "sport": "nba",
-   "kick": "2026-12-08T01:00:00Z",
-   "home": "CHI",
-   "away": "BKN",
-   "mk": "total",
-   "side": "over",
-   "line": 226.5,
-   "price": -112.0,
-   "edge": 4.1,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: over)",
-   "m": 0.9,
-   "tm": 230.6
-  },
   {
    "id": "401937080",
    "sport": "nba",
@@ -378,11 +345,11 @@
    "side": "over",
    "line": 218.5,
    "price": -121.0,
-   "edge": 3.0,
+   "edge": 3.1,
    "x": 6.5,
    "why": "edge under 6.5 (side: over)",
    "m": -9.1,
-   "tm": 221.5
+   "tm": 221.6
   },
   {
    "id": "401937079",
@@ -394,44 +361,20 @@
    "side": "over",
    "line": 216.5,
    "price": -112.0,
-   "edge": 0.7,
+   "edge": 0.8,
    "x": 6.5,
    "why": "edge under 6.5 (side: over)",
    "m": -4.8,
-   "tm": 217.2
+   "tm": 217.3
   }
  ],
  "games": {
-  "401937105": {
-   "mk": "total",
-   "side": "over",
-   "line": 226.5,
-   "price": -112.0,
-   "edge": 4.1,
-   "ev": null,
-   "units": 0.0,
-   "home": "CHI",
-   "away": "BKN",
-   "state": "under"
-  },
-  "401937106": {
-   "mk": "total",
-   "side": "under",
-   "line": 234.5,
-   "price": -116.0,
-   "edge": 9.3,
-   "ev": null,
-   "units": 0.0,
-   "home": "NO",
-   "away": "GS",
-   "state": "under"
-  },
   "401937079": {
    "mk": "total",
    "side": "over",
    "line": 216.5,
    "price": -112.0,
-   "edge": 0.7,
+   "edge": 0.8,
    "ev": null,
    "units": 0.0,
    "home": "ATL",
@@ -443,7 +386,7 @@
    "side": "over",
    "line": 218.5,
    "price": -121.0,
-   "edge": 3.0,
+   "edge": 3.1,
    "ev": null,
    "units": 0.0,
    "home": "MEM",
@@ -7178,7 +7121,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-08T00:55:27Z",
+ "checked": "2026-12-08T01:10:37Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
