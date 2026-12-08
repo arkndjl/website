@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-08T00:01Z",
+ "asof": "2026-12-08T00:11Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -652,7 +652,7 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 13,
+     "flags": 14,
      "rows": 2193
     },
     "static/data/nfl-fantasy.json": {
@@ -660,11 +660,11 @@
      "rows": 626
     },
     "static/data/nfl-war.json": {
-     "flags": 94,
+     "flags": 95,
      "rows": 1908
     },
     "static/data/pctl-nfl.json": {
-     "flags": 92,
+     "flags": 93,
      "rows": 1835
     },
     "static/data/personnel/nfl.json": {
@@ -677,6 +677,24 @@
     }
    },
    "flags": [
+    {
+     "d": "2026-12-07",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Back with practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Back with practice squad",
+      "kind": "practice"
+     },
+     "pid": "10208",
+     "player": "Phillip Dorsett II",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "ARI"
+    },
     {
      "d": "2026-10-24",
      "field": "depth",
@@ -2206,6 +2224,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "JAX"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Back with practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Back with practice squad",
+      "kind": "practice"
+     },
+     "pid": "10208",
+     "player": "Phillip Dorsett",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "ARI"
     },
     {
      "d": "2026-11-28",
@@ -4762,6 +4798,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "JAX"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Back with practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Back with practice squad",
+      "kind": "practice"
+     },
+     "pid": "10208",
+     "player": "Phillip Dorsett",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "ARI"
     },
     {
      "d": "2026-11-28",
