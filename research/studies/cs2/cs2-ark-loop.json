@@ -2,19 +2,19 @@
  "id": "cs2-ark-loop",
  "sport": "CS2",
  "question": "Does retuning the CS2 ARK rating every month beat keeping its settings fixed?",
- "answer": "The monthly retune passes, and retunes ship monthly: -0.0018 log loss per series, t by month -8.66 (bar -2.00), through 2026-10.",
+ "answer": "The monthly retune passes, and retunes ship monthly: -0.0015 log loss per series, t by month -7.17 (bar -2.28), through 2026-11.",
  "findings": [
-  "It won 16 of 16 months. On top-50 series, t = -0.06.",
-  "The calibration slope is 0.964 on 15,957 scored series.",
-  "Settings picked: span 0.3 (14 months), K 384 (2 months).",
-  "Shipped: span 0.3."
+  "It won 16 of 17 months. On top-50 series, t = -0.12.",
+  "The calibration slope is 0.975 on 16,754 scored series.",
+  "Settings picked: K 384 (12 months), n0 70 (5 months).",
+  "Shipped: K 384."
  ],
  "method": "Each month, the settings with the lowest log loss on all earlier series are picked from the shipped set and from one-step moves on K, K decay, map K, lower-tier K, region K, span and new-player start. They are then scored once on that month against the shipped settings.",
- "data": "Valve VRS series + bo3.gg maps, Aug 2024 to 2026-10, 15,957 walk-forward series.",
- "n": 15957,
+ "data": "Valve VRS series + bo3.gg maps, Aug 2024 to 2026-11, 16,754 walk-forward series.",
+ "n": 16754,
  "robust": true,
  "interest": 3,
- "split_check": "16/16 months better, top-50 t = -0.06.",
+ "split_check": "16/17 months better, top-50 t = -0.12.",
  "chart": {
   "type": "bar",
   "title": "Log loss, monthly retune minus fixed",
@@ -32,83 +32,88 @@
     "points": [
      {
       "x": "25-07",
-      "y": -0.57,
+      "y": -0.54,
       "n": 568
      },
      {
       "x": "25-08",
-      "y": -2.55,
+      "y": -1.68,
       "n": 831
      },
      {
       "x": "25-09",
-      "y": -2.43,
+      "y": -1.63,
       "n": 1007
      },
      {
       "x": "25-10",
-      "y": -2.14,
+      "y": -2.05,
       "n": 1122
      },
      {
       "x": "25-11",
-      "y": -1.6,
+      "y": -1.62,
       "n": 963
      },
      {
       "x": "25-12",
-      "y": -3.57,
+      "y": -1.71,
       "n": 412
      },
      {
       "x": "26-01",
-      "y": -2.74,
+      "y": -3.26,
       "n": 753
      },
      {
       "x": "26-02",
-      "y": -2.66,
+      "y": -1.32,
       "n": 1277
      },
      {
       "x": "26-03",
-      "y": -0.84,
+      "y": -0.71,
       "n": 1719
      },
      {
       "x": "26-04",
-      "y": -2.04,
+      "y": -1.97,
       "n": 1227
      },
      {
       "x": "26-05",
-      "y": -2.1,
+      "y": -2.43,
       "n": 1084
      },
      {
       "x": "26-06",
-      "y": -0.94,
-      "n": 601
+      "y": 0.77,
+      "n": 606
      },
      {
       "x": "26-07",
-      "y": -1.18,
-      "n": 740
+      "y": -2.44,
+      "n": 755
      },
      {
       "x": "26-08",
-      "y": -1.66,
-      "n": 1012
+      "y": -1.68,
+      "n": 1025
      },
      {
       "x": "26-09",
-      "y": -1.13,
-      "n": 1407
+      "y": -1.88,
+      "n": 1422
      },
      {
       "x": "26-10",
-      "y": -1.02,
-      "n": 1234
+      "y": -0.96,
+      "n": 1259
+     },
+     {
+      "x": "26-11",
+      "y": -1.24,
+      "n": 724
      }
     ]
    }
