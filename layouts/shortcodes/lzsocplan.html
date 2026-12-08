@@ -1,7 +1,7 @@
 {{- /* LAURSEN_111 social tab windows from data/laursen_socials.json .plan (scripts/laursen_social_plan.mjs).
        {{< lzsocplan part="plan|youtube|twitch|tiktok|instagram" class="desk__wide" >}}
-       Another account: src = data file, name = GFX title (about/contact: src="arkndjl_socials" name="ARKNDJL", parts x / youtube / plan,
-       scripts/arkndjl_socials.mjs). */ -}}
+       Another account: src = data file, name = GFX title (about/contact: src="arkndjl_socials" name="ARKNDJL", parts x / youtube / tiktok / plan,
+       scripts/arkndjl_socials.mjs; tt = TikTok handle for video links, default laursen_111). */ -}}
 {{- $src := .Get "src" | default "laursen_socials" }}{{ $s := index site.Data $src }}{{ $who := .Get "name" | default "LAURSEN_111" -}}{{- $p := $s.plan | default dict -}}{{- $part := .Get "part" | default "plan" -}}
 {{- $syncd := "" }}{{ with $s }}{{ with .asof }}{{ $syncd = (time.In "America/New_York" (time .)).Format "Jan 2 · 3:04 PM ET" }}{{ end }}{{ end -}}
 {{- $days := slice "Sun" "Mon" "Tue" "Wed" "Thu" "Fri" "Sat" }}{{ $blocks := slice "12a" "4a" "8a" "12p" "4p" "8p" -}}
@@ -194,7 +194,7 @@
     </div>
     {{- end }}
   {{- else }}<p class="esea__empty-line">no posts synced yet.</p>{{ end }}
-{{- else if eq $part "tiktok" }}
+{{- else if eq $part "tiktok" }}{{ $tth := $.Get "tt" | default "laursen_111" }}
   {{- with $p.tt }}{{ $y := . }}
     <ul class="esea__tiles lzf__tiles">
       <li><span class="esea__v">{{ with .hearts }}{{ lang.FormatNumber 0 (float .) }}{{ else }}—{{ end }}</span><span class="esea__k" title="total likes on the profile{{ with .newHearts }} · +{{ . }} since tracking began{{ end }}">likes</span></li>
@@ -213,7 +213,7 @@
       {{- range $i, $u := . }}{{ with $u.r5 }}<rect x="{{ mul $i $w }}" y="{{ math.Max (sub (sub $h (div (mul (float .) (sub $h 2)) $max)) 1) 0 }}" width="{{ $w }}" height="2" class="lzf__roll"><title>trailing 5 {{ lang.FormatNumber 0 (float .) }}</title></rect>{{ end }}{{ end }}
     </svg>
     <p class="esea-fc__axis lzf__axis"><span>older</span><span>views · <i class="lzp__key is-short"></i> video <i class="lzp__key is-long"></i> photo <i class="lzf__key"></i> 5-post</span><span>latest</span></p>
-    {{- with $p.roll_t }}{{ $pts := slice }}{{ range . }}{{ with index . 2 }}{{ $pts = $pts | append (float .) }}{{ end }}{{ end }}
+    {{- with $p.roll_t }}{{ $pts := slice }}{{ $ri := cond (eq $src "laursen_socials") 2 3 }}{{ range . }}{{ if gt (len .) $ri }}{{ with index . $ri }}{{ $pts = $pts | append (float .) }}{{ end }}{{ end }}{{ end }}
     {{- if gt (len $pts) 1 }}{{ $n := len $pts }}{{ $lo := index $pts 0 }}{{ $hi := index $pts 0 }}{{ range $pts }}{{ if lt . $lo }}{{ $lo = . }}{{ end }}{{ if gt . $hi }}{{ $hi = . }}{{ end }}{{ end }}{{ $span := math.Max (sub $hi $lo) 1.0 }}{{ $W := 200 }}{{ $H := 40.0 }}{{ $sw := div (float $W) (sub $n 1) }}
     <div class="lzf__tr lzp__roll"><p class="lzf__trh"><span class="esea__k">L10 views · TikTok</span> <b>{{ lang.FormatNumber 0 (index $pts (sub $n 1)) }}</b></p>
     <svg class="lzf__trc" viewBox="0 0 {{ $W }} {{ $H }}" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="last-10 views over time">
@@ -226,7 +226,7 @@
       <thead><tr><th>Posted</th><th>Video</th><th>Views</th></tr></thead>
       <tbody>{{ range collections.Reverse . }}<tr>
         <td class="cfb__dim">{{ (time.In "America/New_York" (time (int (div .pub 1000)))).Format "Jan 2 3PM" }}</td>
-        <td class="lzp__t"><a href="https://www.tiktok.com/@laursen_111/{{ if .photo }}photo{{ else }}video{{ end }}/{{ .id }}" rel="noopener" target="_blank">{{ .desc | default "—" }}</a></td>
+        <td class="lzp__t"><a href="https://www.tiktok.com/@{{ $tth }}/{{ if .photo }}photo{{ else }}video{{ end }}/{{ .id }}" rel="noopener" target="_blank">{{ .desc | default "—" }}</a></td>
         <td><b>{{ lang.FormatNumber 0 (float .views) }}</b></td>
       </tr>{{ end }}</tbody>
     </table>
