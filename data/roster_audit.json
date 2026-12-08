@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-08T20:18Z",
+ "asof": "2026-12-08T21:32Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -347,7 +347,7 @@
     }
    ],
    "joined": 0,
-   "players": 2714,
+   "players": 2715,
    "rows": 16746
   },
   "nba": {
@@ -5635,7 +5635,7 @@
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
-     "flags": 1,
+     "flags": 2,
      "rows": 640
     },
     "static/data/lines/nhl.json": {
@@ -5673,6 +5673,24 @@
      "pos": "RW",
      "rotowire": "NYI",
      "site": "NYI"
+    },
+    {
+     "d": "2026-12-08",
+     "field": "depth",
+     "file": "static/data/depth/nhl.json",
+     "flag": "minors",
+     "head": "Reassigned to minors",
+     "kind": "down",
+     "move": {
+      "d": "2026-12-08",
+      "head": "Reassigned to minors",
+      "kind": "down"
+     },
+     "pid": "6707",
+     "player": "Jani Nyman",
+     "pos": "LW",
+     "rotowire": "SEA",
+     "site": "SEA"
     },
     {
      "d": "2026-12-07",
@@ -6082,7 +6100,7 @@
     }
    ],
    "joined": 0,
-   "players": 1471,
+   "players": 1472,
    "rows": 3308
   }
  }
