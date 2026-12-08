@@ -1,10 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-08T01:43:45Z",
+ "asof": "2026-12-08T02:28:46Z",
  "recenter": {
-  "2026-12-07": 0.77,
-  "2026-12-08": 0.79
+  "2026-12-08": 0.83
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-07T22:26:23Z",
-  "ageH": 3.3,
+  "ageH": 4.0,
   "stale": false
  },
  "picks": [
@@ -1968,22 +1967,6 @@
  "withdrawn": [],
  "board": [
   {
-   "id": "401906810",
-   "sport": "cbb",
-   "kick": "2026-12-08T02:00:00Z",
-   "home": "Oklahoma",
-   "away": "Alabama State",
-   "mk": "spread",
-   "side": "home",
-   "line": 23.5,
-   "price": -107.0,
-   "edge": 6.5,
-   "x": 5.0,
-   "why": "no edge at -107",
-   "m": 30.0,
-   "tm": 138.4
-  },
-  {
    "id": "401921883",
    "sport": "cbb",
    "kick": "2026-12-09T00:00:00Z",
@@ -1991,11 +1974,11 @@
    "away": "Illinois",
    "mk": "total",
    "side": "over",
-   "line": 159.5,
-   "price": -126.0,
-   "edge": 3.2,
+   "line": 158.5,
+   "price": -121.0,
+   "edge": 4.2,
    "x": 2.5,
-   "why": "no edge at -126",
+   "why": "no edge at -121",
    "m": -14.5,
    "tm": 162.7
   },
@@ -2024,12 +2007,28 @@
    "mk": "spread",
    "side": "home",
    "line": 1.5,
-   "price": -116.0,
+   "price": -107.0,
    "edge": 5.5,
    "x": 5.0,
-   "why": "no edge at -116",
+   "why": "no edge at -107",
    "m": 7.0,
    "tm": 149.0
+  },
+  {
+   "id": "401918974",
+   "sport": "cbb",
+   "kick": "2026-12-09T01:00:00Z",
+   "home": "SMU",
+   "away": "UTSA",
+   "mk": "spread",
+   "side": "home",
+   "line": 18.5,
+   "price": -126.0,
+   "edge": 5.0,
+   "x": 5.0,
+   "why": "no edge at -126",
+   "m": 23.5,
+   "tm": 156.6
   },
   {
    "id": "401906786",
@@ -2046,22 +2045,6 @@
    "why": "edge under 4 (tier: power)",
    "m": 14.9,
    "tm": 157.2
-  },
-  {
-   "id": "401918974",
-   "sport": "cbb",
-   "kick": "2026-12-09T01:00:00Z",
-   "home": "SMU",
-   "away": "UTSA",
-   "mk": "spread",
-   "side": "home",
-   "line": 19.5,
-   "price": -112.0,
-   "edge": 4.0,
-   "x": 5.0,
-   "why": "edge under 5 (tier: mixed)",
-   "m": 23.5,
-   "tm": 156.6
   },
   {
    "id": "401927359",
@@ -2088,7 +2071,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -112.0,
+   "price": 101.0,
    "edge": 3.5,
    "x": 5.0,
    "why": "edge under 5 (line: 4-9)",
@@ -2168,7 +2151,7 @@
    "mk": "spread",
    "side": "away",
    "line": -10.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 2.5,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2200,7 +2183,7 @@
    "mk": "spread",
    "side": "home",
    "line": 23.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 1.7,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -2216,7 +2199,7 @@
    "mk": "total",
    "side": "under",
    "line": 140.5,
-   "price": -126.0,
+   "price": -116.0,
    "edge": 1.2,
    "x": 2.5,
    "why": "edge under 2.5 (conf: B10)",
@@ -2232,7 +2215,7 @@
    "mk": "spread",
    "side": "away",
    "line": -7.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 1.9,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
@@ -2360,7 +2343,7 @@
    "mk": "total",
    "side": "under",
    "line": 154.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 0.6,
    "x": 5.0,
    "why": "edge under 5 (tier: power)",
@@ -2369,23 +2352,11 @@
   }
  ],
  "games": {
-  "401906810": {
-   "mk": "spread",
-   "side": "home",
-   "line": 23.5,
-   "price": -107.0,
-   "edge": 6.5,
-   "ev": null,
-   "units": 0.0,
-   "home": "Oklahoma",
-   "away": "Alabama State",
-   "state": "under"
-  },
   "401906764": {
    "mk": "total",
    "side": "under",
    "line": 154.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 0.6,
    "ev": null,
    "units": 0.0,
@@ -2408,9 +2379,9 @@
   "401921883": {
    "mk": "total",
    "side": "over",
-   "line": 159.5,
-   "price": -126.0,
-   "edge": 3.2,
+   "line": 158.5,
+   "price": -121.0,
+   "edge": 4.2,
    "ev": null,
    "units": 0.0,
    "home": "Minnesota",
@@ -2421,7 +2392,7 @@
    "mk": "total",
    "side": "under",
    "line": 140.5,
-   "price": -126.0,
+   "price": -116.0,
    "edge": 1.2,
    "ev": null,
    "units": 0.0,
@@ -2433,7 +2404,7 @@
    "mk": "spread",
    "side": "away",
    "line": -10.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 2.5,
    "ev": null,
    "units": 0.0,
@@ -2445,7 +2416,7 @@
    "mk": "spread",
    "side": "away",
    "line": -7.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 1.9,
    "ev": null,
    "units": 0.0,
@@ -2480,9 +2451,9 @@
   "401918974": {
    "mk": "spread",
    "side": "home",
-   "line": 19.5,
-   "price": -112.0,
-   "edge": 4.0,
+   "line": 18.5,
+   "price": -126.0,
+   "edge": 5.0,
    "ev": null,
    "units": 0.0,
    "home": "SMU",
@@ -2505,7 +2476,7 @@
    "mk": "spread",
    "side": "home",
    "line": 23.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -2601,7 +2572,7 @@
    "mk": "spread",
    "side": "home",
    "line": 1.5,
-   "price": -116.0,
+   "price": -107.0,
    "edge": 5.5,
    "ev": null,
    "units": 0.0,
@@ -2625,7 +2596,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -112.0,
+   "price": 101.0,
    "edge": 3.5,
    "ev": null,
    "units": 0.0,
@@ -2722,22 +2693,22 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36748,
+  "snapshots": 36766,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 1020,
-    "clvRet": 0.0241,
-    "clvT": 3.03,
-    "clv": 1.42,
-    "beat": 0.42,
-    "still": 0.245
+    "clvN": 1024,
+    "clvRet": 0.0233,
+    "clvT": 2.94,
+    "clv": 1.41,
+    "beat": 0.418,
+    "still": 0.24
    },
    {
     "when": "6-24h",
-    "clvN": 7661,
+    "clvN": 7665,
     "clvRet": -0.0133,
-    "clvT": -7.55,
+    "clvT": -7.58,
     "clv": 0.53,
     "beat": 0.366,
     "still": 0.403
@@ -22043,7 +22014,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-08T01:43:45Z",
+ "checked": "2026-12-08T02:28:46Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
