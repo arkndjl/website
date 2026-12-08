@@ -491,8 +491,10 @@ def cs2_build(K=None):
                     'tier': p.get('tier'), 'age': r2(p.get('age'), 1), 'ovr': gi(p['rwa'], K), 'm': r2(p['rwa'], 2),
                     'x': r2(p.get('d90'), 2), 'smp': p.get('maps'), 'z': r2(p['rwa'], 3),
                     'xc': {'p6': r2(p.get('p6'), 2), 'rar': r2(p.get('rar'), 0), 'xtv': p.get('xtv')}})
-    return out, {'label': '', 'metric': 'RWA', 'desc': 'Δ90', 'sample': 'Maps', 'xcols': [
-        ['p6', '6M', 'projected RWA in six months if still active', '%+.2f'], ['rar', 'RAR', 'rounds above replacement over the last year', '%.0f']]}, K
+    # the 6M column only while the projection passes its own gate (data/cs2_proj_fit.json `keep`); no row carries p6 otherwise
+    six = [['p6', '6M', 'projected RWA in six months if still active', '%+.2f']] if any(p.get('p6') is not None for p in P) else []
+    return out, {'label': '', 'metric': 'RWA', 'desc': 'Δ90', 'sample': 'Maps', 'xcols': six + [
+        ['rar', 'RAR', 'rounds above replacement over the last year', '%.0f']]}, K
 
 
 

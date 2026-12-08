@@ -472,6 +472,8 @@
 - Tennis: the ATP headline is half the hurdle and half the tree blend (`TREE_TOURS`; registered retest `tennis_year_end`,
   t 3.09); WTA stays the hurdle alone. The trees are dumped into the fit file, so the live build needs numpy only.
 - CS2: the prospect, reach and aging lines are fit on the rating as it is run; after any change to the rating's settings
+  The six-month projection failed its gate on that refit (Dec 8: flat rating RMSE .430 against .449, t 5.48), so `keep` is null, no row carries
+  `p6` and the 6M column is drawn only when a row has it (cs2players.html, `six` in ovr.py; retest `cs2_proj_6m_32pass`).
   (`DEF` in scripts/cs2_players.py) run `python3 scripts/cs2_players.py --fit` and `scripts/cs2_proj_research.py` the same day.
 - A source that falls back to its cached pull has to say so somewhere a person reads: the CFB consensus page renamed two
   fields on Nov 16 and half of every ranked prospect's grade was three weeks old before the audit found it.
