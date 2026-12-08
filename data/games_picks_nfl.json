@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-08T18:18:04Z",
+ "asof": "2026-12-08T18:32:52Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-12-08T14:18:16Z",
-  "ageH": 4.0,
+  "ageH": 4.2,
   "stale": false
  },
  "picks": [],
@@ -180,28 +180,12 @@
    "mk": "total",
    "side": "over",
    "line": 36.5,
-   "price": -119.0,
+   "price": -103.0,
    "edge": 2.7,
    "x": null,
    "why": "total market off",
    "m": 3.0,
    "tm": 39.2
-  },
-  {
-   "id": "2026_14_IND_PHI",
-   "sport": "nfl",
-   "kick": "2026-12-13T18:00:00Z",
-   "home": "PHI",
-   "away": "IND",
-   "mk": "spread",
-   "side": "away",
-   "line": 3.5,
-   "price": -137.0,
-   "edge": 2.2,
-   "x": null,
-   "why": "spread market off",
-   "m": 1.3,
-   "tm": 41.6
   },
   {
    "id": "2026_14_NO_CAR",
@@ -268,6 +252,22 @@
    "tm": 44.6
   },
   {
+   "id": "2026_14_IND_PHI",
+   "sport": "nfl",
+   "kick": "2026-12-13T18:00:00Z",
+   "home": "PHI",
+   "away": "IND",
+   "mk": "spread",
+   "side": "away",
+   "line": 2.5,
+   "price": 107.0,
+   "edge": 1.2,
+   "x": null,
+   "why": "spread market off",
+   "m": 1.3,
+   "tm": 41.6
+  },
+  {
    "id": "2026_14_HOU_WAS",
    "sport": "nfl",
    "kick": "2026-12-13T18:00:00Z",
@@ -292,7 +292,7 @@
    "mk": "spread",
    "side": "home",
    "line": -16.5,
-   "price": -103.0,
+   "price": -101.0,
    "edge": 0.7,
    "x": null,
    "why": "spread market off",
@@ -317,7 +317,7 @@
    "mk": "total",
    "side": "over",
    "line": 36.5,
-   "price": -119.0,
+   "price": -103.0,
    "edge": 2.7,
    "ev": null,
    "units": 0.0,
@@ -329,7 +329,7 @@
    "mk": "spread",
    "side": "home",
    "line": -16.5,
-   "price": -103.0,
+   "price": -101.0,
    "edge": 0.7,
    "ev": null,
    "units": 0.0,
@@ -364,9 +364,9 @@
   "2026_14_IND_PHI": {
    "mk": "spread",
    "side": "away",
-   "line": 3.5,
-   "price": -137.0,
-   "edge": 2.2,
+   "line": 2.5,
+   "price": 107.0,
+   "edge": 1.2,
    "ev": null,
    "units": 0.0,
    "home": "PHI",
@@ -534,15 +534,15 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 8427,
+  "snapshots": 8429,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 3170,
+    "clvN": 3171,
     "clvRet": -0.0355,
-    "clvT": -24.48,
+    "clvT": -24.46,
     "clv": 0.26,
-    "beat": 0.317,
+    "beat": 0.318,
     "still": 0.535
    },
    {
@@ -2950,7 +2950,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-08T18:18:04Z",
+ "checked": "2026-12-08T18:32:52Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
