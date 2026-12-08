@@ -1,0 +1,78 @@
+{
+ "key": "cbb_nba_rung_two_way",
+ "date": "2026-12-08",
+ "what": "Noah's pick on the card: the 50-game floor with the shipped drivers, only the score-to-grade maps refit. ship.patch plus maps_only.patch (first version: the swap to the floored outcome after the model loop): drivers, penalties and weights came out identical to data/cbb_fit.json; emap, cuts, shrink, odds (fv_dist_fit --cbb) and the draft-day map were refit on the floored outcome. Rows: fv_audit_dec07/cbb_players/rows.py on each tree, preseason boards, headline against the floored whole-career outcome, top N by model score a board.",
+ "paired": "squared error of the refit maps minus the shipped maps, both scored on the floored outcome; t clustered by player (by board in brackets)",
+ "class_out_2010_16": {
+  "top300": {
+   "given_shipped": 28.01,
+   "given_refit": 26.5,
+   "became": 26.56,
+   "se2_shipped": 120.93,
+   "se2_refit": 119.93,
+   "t": -0.73,
+   "t_board": -1.23,
+   "boards_better": "5/7"
+  },
+  "rank_26_50": {
+   "given_shipped": 34.85,
+   "given_refit": 31.25,
+   "became": 31.24
+  },
+  "rank_51_100": {
+   "given_shipped": 28.69,
+   "given_refit": 26.18,
+   "became": 27.82
+  }
+ },
+ "forward_2017_20": {
+  "top300": {
+   "given_shipped": 27.72,
+   "given_refit": 26.21,
+   "became": 26.83,
+   "se2_shipped": 114.23,
+   "se2_refit": 116.23,
+   "t": 1.15,
+   "t_board": 1.47,
+   "boards_better": "1/4"
+  },
+  "rank_1_25": {
+   "given_shipped": 41.13,
+   "given_refit": 40.17,
+   "became": 38.54,
+   "se2_shipped": 226.25,
+   "se2_refit": 222.95,
+   "t": -0.96
+  },
+  "rank_26_50": {
+   "given_shipped": 33.69,
+   "given_refit": 29.36,
+   "became": 33.33,
+   "se2_shipped": 185.61,
+   "se2_refit": 203.46,
+   "t": 1.37
+  },
+  "rank_51_100": {
+   "given_shipped": 28.12,
+   "given_refit": 25.98,
+   "became": 28.61,
+   "se2_shipped": 163.09,
+   "se2_refit": 169.91,
+   "t": 1.51,
+   "t_board": 2.15,
+   "boards_better": "0/4"
+  },
+  "rank_101_300": {
+   "given_shipped": 25.19,
+   "given_refit": 24.13,
+   "became": 24.11
+  },
+  "odds_30_top100_refit": {
+   "given": 0.388,
+   "became": 0.502,
+   "t": 11.85
+  }
+ },
+ "verdict": "failed: the refit maps do not beat the shipped maps forward (gate t <= -2). The 2009-16 boards hold fewer 50-game careers a class than 2017-20 (44 against 54), so anything refit on them grades the later boards low. The shipped grades already sit on the floored outcome on the 2017-20 boards (top 300: 27.7 given, 26.8 became), so nothing was applied. The live board's two maps (data/cbb_live_cal.json) could not be refit at all: they need the 2010-20 game logs, which are not in the container.",
+ "patch_note": "maps_only.patch (on top of ship.patch without its recruit and international hunks) is the variant that keeps every fit on the one-game outcome and only reports the floored one. The tested variant adds one line after the model loop in cbb_fit.main: for r in rows: r['y'], r['yh'] = r['y1'], r['yh1']"
+}
