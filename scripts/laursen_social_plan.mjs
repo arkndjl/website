@@ -94,9 +94,9 @@ async function twitch(prev, now, get, follows) {
 }
 
 // TikTok creator embed (public, no key): latest ~10 videos with play counts. Post time from the id (top 32 bits = unix s).
-async function tiktok(prev, now, get) {
+export async function tiktok(prev, now, get, user = 'laursen_111') {
   const tt = { ...(prev.tt || {}) };
-  const h = await get('https://www.tiktok.com/embed/@laursen_111'); if (!h) return { tt, ok: false };
+  const h = await get(`https://www.tiktok.com/embed/@${user}`); if (!h) return { tt, ok: false };
   const i = h.indexOf('"videoList":['); if (i < 0) return { tt, ok: false };
   let list = []; try { let d = 0, j = i + 12; for (; j < h.length; j++) { if (h[j] === '[') d++; else if (h[j] === ']' && --d === 0) break; } list = JSON.parse(h.slice(i + 12, j + 1)); } catch { return { tt, ok: false }; }
   for (const v of list) { if (!v.id || v.playCount == null) continue;

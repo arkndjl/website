@@ -3,16 +3,17 @@
 // @ARKNDJL social data for the about/contact page (social_data.exe, x.exe, youtube.exe, insights.exe), the same
 // pattern as LAURSEN_111's (scripts/laursen_socials.mjs). X: followers + the latest ~20 posts with views and
 // engagement from api.fxtwitter.com (no key). YouTube: subscribers from the channel page, uploads from the channel
-// feed (no key; YOUTUBE_API_KEY adds the full upload list with likes, comments and length). One reading per run,
+// feed (no key; YOUTUBE_API_KEY adds the full upload list with likes, comments and length). TikTok: followers, likes
+// and videos from the public profile page, views on the latest ~10 from the creator embed (no key). One reading per run,
 // kept when a count moved plus one a day. Writes data/arkndjl_socials.json; a source that fails keeps its last value.
 // `node scripts/arkndjl_socials.mjs ytst` runs the same for another account in ACCTS (YouTube only when x is null).
 import fs from 'fs';
 import path from 'path';
 import { buildGoals } from './social_goals.mjs';
-import { youtube, et, median, r1, r2, DAYS, BLOCKS } from './laursen_social_plan.mjs';
+import { youtube, tiktok, et, median, r1, r2, DAYS, BLOCKS } from './laursen_social_plan.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const ACCTS = {   // opened = fxtwitter joined, YouTube about "Joined"
-  arkndjl: { out: 'arkndjl_socials.json', x: 'ARKNDJL', yt: 'ARKNDJL', ch: 'UCQycF-Vk740tEVkBthOgLdg', opened: { x: '2024-08-20', youtube: '2025-02-21' } },
+  arkndjl: { out: 'arkndjl_socials.json', x: 'ARKNDJL', yt: 'ARKNDJL', ch: 'UCQycF-Vk740tEVkBthOgLdg', tt: 'arkndjl', opened: { x: '2024-08-20', youtube: '2025-02-21', tiktok: '2026-05-06' } },   // TikTok createTime
   ytst: { out: 'ytst_socials.json', x: null, yt: 'YourTeamShouldTankPodcast', ch: 'UC1cQKw7VFWtKMjOORJNER3g', opened: { youtube: '2026-01-16' } },   // Your Team Should Tank (Noah + greg greg)
 };
 const A = ACCTS[process.argv[2] || 'arkndjl'];
@@ -33,11 +34,15 @@ const xu = X_USER && pj(await get(`https://api.fxtwitter.com/${X_USER}`, 'arkndj
 const x = xu?.followers ?? null, xn = xu?.tweets ?? null;
 const ytHtml = await get(`https://www.youtube.com/@${YT_HANDLE}`);
 const yts = ytHtml ? num((/([\d.,]+[KkMm]?) subscribers/.exec(ytHtml) || [])[1]) : null;
+const TT = A.tt || null, ttHtml = TT ? await get(`https://www.tiktok.com/@${TT}`) : null;
+const ttRe = k => ttHtml ? num((new RegExp(`"${k}":(\\d+)`).exec(ttHtml) || [])[1]) : null;
+const tik = ttRe('followerCount'), ttv = ttRe('videoCount'), tth = ttRe('heartCount');
 const last = prev.series[prev.series.length - 1] || {};
-const cur = { t: now, x: x ?? last.x ?? null, youtube: yts ?? last.youtube ?? null, xn: xn ?? last.xn ?? null };
-const moved = ['x', 'youtube', 'xn'].some(k => cur[k] !== (last[k] ?? null)), stale = !last.t || now - last.t > DAY;
-const status = { ...(X_USER ? { x: x != null } : {}), youtube: yts != null };
-console.log('socials:', JSON.stringify({ x, youtube: yts, xn }));
+const cur = { t: now, x: x ?? last.x ?? null, youtube: yts ?? last.youtube ?? null, xn: xn ?? last.xn ?? null,
+  ...(TT ? { tiktok: tik ?? last.tiktok ?? null, ttv: ttv ?? last.ttv ?? null, tth: tth ?? last.tth ?? null } : {}) };
+const moved = ['x', 'youtube', 'xn', 'tiktok', 'ttv', 'tth'].some(k => (cur[k] ?? null) !== (last[k] ?? null)), stale = !last.t || now - last.t > DAY;
+const status = { ...(X_USER ? { x: x != null } : {}), youtube: yts != null, ...(TT ? { tiktok: tik != null } : {}) };
+console.log('socials:', JSON.stringify({ x, youtube: yts, xn, tiktok: tik, ttv, tth }));
 const series = moved || stale ? [...prev.series, cur].slice(-3000) : prev.series;
 const { goals, hist } = buildGoals(series, prev.hist, OPENED);
 
@@ -59,6 +64,7 @@ for (const p of st?.results || []) {
 const xKeep = Object.entries(xp).sort((a, b) => b[1].pub - a[1].pub).slice(0, 600); for (const k of Object.keys(xp)) delete xp[k]; for (const [k, v] of xKeep) xp[k] = v;
 
 const { yt, src: ytSrc } = await youtube(prev, now, get, YT_CH);
+const { tt, ok: ttOk } = TT ? await tiktok(prev, now, get, TT) : { tt: null, ok: false };
 
 // ---- read helpers: slot strength = mean log views shrunk toward the account's (K posts of prior weight), shown as views
 const lg = v => Math.log(1 + v);
@@ -81,7 +87,7 @@ function velocity(rows, net) {
 }
 const rollOf = a => { const l = a.slice(-X10).map(u => u.views); return l.length ? { n: l.length, sum: sum(l), avg: Math.round(sum(l) / l.length), med: median(l) } : null; };
 const trail = (a, id) => { const i = a.findIndex(u => u.id === id); if (i < 0) return null; const w = a.slice(Math.max(0, i - 4), i + 1).map(u => u.views); return w.length >= 3 ? Math.round(sum(w) / w.length) : null; };
-const plan = { src: { x: xOk ? 'fxtwitter' : null, yt: ytSrc }, ideas: [] }, I = plan.ideas, pend = (k, d) => I.push({ k, v: null, d, n: null, wait: true });
+const plan = { src: { x: xOk ? 'fxtwitter' : null, yt: ytSrc, ...(TT ? { tt: ttOk ? 'embed' : null } : {}) }, ideas: [] }, I = plan.ideas, pend = (k, d) => I.push({ k, v: null, d, n: null, wait: true });
 
 // ---- X
 const posts = Object.entries(xp).map(([id, o]) => ({ id, ...o, views: o.v.length ? o.v[o.v.length - 1][1] : 0, age: (now - o.pub) / DAY })).sort((a, b) => a.pub - b.pub);
@@ -114,6 +120,22 @@ plan.yt = {
 for (const u of plan.yt.ups) u.r5 = trail(ups, u.id);
 plan.roll = { x: X10, xp: rollOf(top), yt: rollOf(ups), ytl: 'uploads' };
 
+// ---- TikTok: profile likes and videos, views on the videos the embed has listed (kept once seen)
+const tv = Object.entries(tt || {}).map(([id, o]) => ({ id, ...o, views: o.v.length ? o.v[o.v.length - 1][1] : 0, age: (now - o.pub) / DAY })).sort((a, b) => a.pub - b.pub);
+if (TT && (tv.length || cur.ttv != null)) {
+  const tts = series.filter(s => s.ttv != null && s.tth != null), a = tts[0] || {}, b = tts[tts.length - 1] || {};
+  const tOld = tv.filter(u => u.age >= MIN_AGE), tvv = velocity(tv, 'tiktok');
+  plan.tt = { videos: b.ttv ?? null, hearts: b.tth ?? null, hpv: b.ttv ? r1(b.tth / b.ttv) : null, newVideos: b.ttv != null ? b.ttv - a.ttv : null, newHearts: b.tth != null ? b.tth - a.tth : null,
+    fpv: r2(b.ttv ? (cur.tiktok || 0) / b.ttv : null), n: tv.length, views: sum(tv.map(u => u.views)), median: median(tOld.map(u => u.views)), vpd: r1(tvv.vpd),
+    hearts_t: tts.map(x => [x.t, x.tth]).slice(-400),
+    vids: tv.slice(-40).map(u => ({ id: u.id, desc: u.desc, pub: u.pub, photo: u.photo, views: u.views })) };
+  for (const u of plan.tt.vids) u.r5 = trail(tv, u.id);
+  plan.roll.tt = rollOf(tv);
+  if (plan.tt.hpv != null) I.push({ k: 'TikTok likes', v: `${plan.tt.hpv} / video`, d: `${plan.tt.videos} videos · ${r2(plan.tt.fpv)} followers / video`, n: plan.tt.videos });
+  if (tvv.perK != null) I.push({ k: 'TikTok follows / 1k views', v: `${r2(tvv.perK)}`, d: `${fmt(tvv.vpd)} views / day on tracked videos`, n: tv.length });
+  else pend('TikTok follows / 1k views', 'at 3 days of TikTok view history');
+}
+
 // ---- insights: data-backed calls with their sample size; pending ones say what they wait on
 if (xs.bd || xs.bb) I.push({ k: 'X post slot', v: [xs.bd && xs.bd.k, xs.bb && `${xs.bb.k} ET`].filter(Boolean).join(' · '), d: `${fmt((xs.bd || xs.bb).med)} expected views vs ${fmt(xs.base)}`, n: (xs.bd || xs.bb).n });
 else pend('X post slot', `at 2 posts in a slot, 1+ day old (${xOld.length} posts)`);
@@ -144,12 +166,12 @@ if (res.length >= 3) { const hit = res.filter(d => d.hit).length, exp = sum(res.
 else pend('Goal calibration', `at 3 dated goals resolved (${res.length})`);
 if (msHit.length) { const a = sum(msHit.map(m => m.ahead)) / msHit.length; I.push({ k: 'Milestones vs pace', v: `${a >= 0 ? '+' : ''}${Math.round(a)} days`, d: `mean over ${msHit.length} tracked milestone${msHit.length > 1 ? 's' : ''}`, n: msHit.length }); }
 else pend('Milestones vs pace', 'at the first tracked milestone');
-const rh = prev.plan?.roll_t || [], lr = rh[rh.length - 1], pt = [now, plan.roll.yt?.sum ?? null, plan.roll.xp?.sum ?? null];   // [t, YouTube L10, X L10]
-plan.roll_t = !lr || lr[1] !== pt[1] || lr[2] !== pt[2] || now - lr[0] > DAY ? [...rh, pt].slice(-1500) : rh;
+const rh = prev.plan?.roll_t || [], lr = rh[rh.length - 1], pt = [now, plan.roll.yt?.sum ?? null, plan.roll.xp?.sum ?? null, ...(TT ? [plan.roll.tt?.sum ?? null] : [])];   // [t, YouTube L10, X L10, TikTok L10]
+plan.roll_t = !lr || lr[1] !== pt[1] || lr[2] !== pt[2] || (lr[3] ?? null) !== (pt[3] ?? null) || now - lr[0] > DAY ? [...rh, pt].slice(-1500) : rh;
 
 if (!X_USER) { delete plan.x; delete plan.roll.xp; plan.ideas = I.filter(i => !/^X /.test(i.k)); }
 
-const body = { status, goals, hist, series, xp, yt, plan };
+const body = { status, goals, hist, series, xp, yt, ...(TT ? { tt } : {}), plan };
 const strip = o => JSON.stringify({ ...o, asof: undefined });
 if (strip(body) === strip(prev) && !stale) process.exit(0);
 fs.writeFileSync(OUT, JSON.stringify({ asof: new Date(now).toISOString(), ...body }, null, 1) + '\n');

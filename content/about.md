@@ -78,9 +78,10 @@ draft = false
 {{< /desk >}}
 
 {{< desk id="social" >}}
-{{< lzsocial src="arkndjl_socials" nets="x,youtube" name="ARKNDJL" icon="icon-twitter" class="desk__wide" >}}
+{{< lzsocial src="arkndjl_socials" nets="x,youtube,tiktok,tth" name="ARKNDJL" icon="icon-twitter" class="desk__wide" >}}
 {{< lzsocplan src="arkndjl_socials" name="ARKNDJL" part="x" class="desk__wide" >}}
 {{< lzsocplan src="arkndjl_socials" name="ARKNDJL" part="youtube" class="desk__wide" >}}
+{{< lzsocplan src="arkndjl_socials" name="ARKNDJL" part="tiktok" tt="arkndjl" class="desk__wide" >}}
 {{< lzsocplan src="arkndjl_socials" name="ARKNDJL" part="plan" class="desk__wide" >}}
 {{< lzsocial src="ytst_socials" nets="youtube" name="Your Team Should Tank" icon="icon-youtube" exe="ytst_social_data.exe" class="desk__wide" >}}
 {{< lzsocplan src="ytst_socials" name="Your Team Should Tank" part="youtube" exe="ytst_youtube.exe" class="desk__wide" >}}

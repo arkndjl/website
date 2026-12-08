@@ -76,6 +76,6 @@
   {{- else }}
   <p class="esea__empty-line">no social data yet.</p>
   {{- end }}
-  <div class="win__status"><span title="{{ if eq $src "laursen_socials" }}Twitch via decapi.me; YouTube and TikTok from the public profile pages; X via api.fxtwitter.com; Instagram via the Instagram API{{ else if in $want "x" }}X via api.fxtwitter.com; YouTube from the channel page{{ else }}YouTube from the channel page{{ end }}. Goals: daily gain ~ Gamma (prior = lifetime pace worth 30 days, updated by tracked gains), gain over t days negative binomial; dated goals = median count, % = chance of reaching it">{{ with $syncd }}synced {{ . }}{{ else }}not synced{{ end }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span title="{{ if eq $src "laursen_socials" }}Twitch via decapi.me; YouTube and TikTok from the public profile pages; X via api.fxtwitter.com; Instagram via the Instagram API{{ else if in $want "x" }}X via api.fxtwitter.com; YouTube from the channel page{{ if in $want "tiktok" }}; TikTok from the public profile page{{ end }}{{ else }}YouTube from the channel page{{ end }}. Goals: daily gain ~ Gamma (prior = lifetime pace worth 30 days, updated by tracked gains), gain over t days negative binomial; dated goals = median count, % = chance of reaching it">{{ with $syncd }}synced {{ . }}{{ else }}not synced{{ end }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 {{ partial "gfx.html" . }}
