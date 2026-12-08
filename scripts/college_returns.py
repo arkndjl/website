@@ -40,7 +40,7 @@ SPORT = {
 }
 # Google News search terms; {w} is the sport word, {y} next season's year
 QUERIES = [
-    '("re-signs" OR "re-signed" OR "re-signing") {w}',
+    '("re-signs" OR "re-signed" OR "re-signing" OR "re-sign with" OR "re-sign for") {w}',
     '("return for {y}" OR "returning for {y}" OR "return in {y}" OR "back for {y}") {w}',
     '("deal to return" OR "signs to return" OR "signed to return" OR "agrees to return") {w}',
     '("announces return" OR "will return to" OR "decision to return" OR "decides to return" OR "commits to return") {w}',
@@ -229,6 +229,16 @@ def collect(sport, items, target, ix, since=None):
         if not kind or PRO[sport].search(it['title']): continue
         hits = ix.find(it['title'])
         if it.get('_name'): hits = [r for r in hits if names.same(r['name'], it['_name'])][:1]
+        if len(hits) > 1 and kind == 'return' and not it.get('_name'):
+            hits = shared_verb(it['title'], hits)       # "Florida QB Aaron Philo, WR Bailey Stockon re-sign with Gators for 2027 season"
+            if len(hits) > 1:
+                for h in hits:
+                    k = (names.key(h['name']), kind, it['date'][:10])
+                    if k in seen: continue
+                    seen.add(k)
+                    out.append({'name': h['name'], 'team': h['team'], 'pos': h['pos'], 'kind': kind, 'pend': pend or None, 'amt': None, 'date': it['date'],
+                                'src': it['pub'] or None, 'title': it['title'][:200], 'url': it.get('url')})
+                continue
         if len(hits) != 1: continue     # a list story ("Four Gophers starters confirm...") or nobody on the board
         r = hits[0]
         # the report must be about him: the clause that names him carries the return (or out) reading. "Five-star QB
@@ -247,6 +257,15 @@ def collect(sport, items, target, ix, since=None):
     return out
 
 
+def shared_verb(title, hits):
+    """players named in a comma list before one return verb ("Aaron Philo, WR Bailey Stockton re-sign with Gators"): every hit when they
+    share a school and each surname comes before the verb, else none (two schools, or a name after the verb, is a list story)"""
+    m = RET.search(title)
+    if not m or len({names.team_key(h['team']) for h in hits}) != 1: return []
+    head = names.key(title[:m.start()]).split()
+    return hits if all(names.key(h['name']).split()[-1] in head for h in hits) else []
+
+
 def pull(sport, days, target, ix):
     since = (dt.datetime.now(dt.UTC).replace(tzinfo=None) - dt.timedelta(days=days)).strftime('%Y-%m-%dT%H:%MZ')
     items = []
@@ -255,7 +274,7 @@ def pull(sport, days, target, ix):
         time.sleep(0.6)
     # a search answers with 100 headlines at most and December brings more portal entries than that: the same two
     # searches over the last three days, and on the recruiting sites
-    for q in QUERIES[-2:]:
+    for q in QUERIES[:1] + QUERIES[-2:]:
         for tail in [' when:3d'] + [f' site:{s} when:{days}d' for s in SITES[:2]]:
             items += gnews(q.format(w=SPORT[sport]['word'], y=target) + tail)
             time.sleep(0.6)
