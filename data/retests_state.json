@@ -1,13 +1,13 @@
 {
 "asof":"2026-12-07",
-"n":245,
+"n":246,
 "count":{
 "watching":1,
 "done":2,
 "part shipped":2,
 "failed":2,
 "shipped":8,
-"waiting":230
+"waiting":231
 },
 "next":[
 "understat_return",
@@ -1328,6 +1328,22 @@
 "gate":"Same gate: t <= -2 over players, bias |t| < 2, top tenth not worse.",
 "due":"2027-03-01",
 "est":1,
+"state":"waiting"
+},
+{
+"key":"cs2_proj_6m_32pass",
+"t":"CS2 six-month projection on the 32-pass rating",
+"sp":[
+"CS2"
+],
+"ar":"proj",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 8 2026 refit on the rating as it is run (32 opponent passes): the rating alone read RMSE .430 six months on against .449 for rating and age (t 5.48 by player, 3 of 12 months), so the projection failed its own gate and the 6M column came down.",
+"trigger":"three more held months on the 32-pass rating, or a change to the rating settings",
+"gate":"scripts/cs2_proj_research.py: the form beats the flat rating at t <= -2 by player, wins over half the held months, slope .8 to 1.2",
+"due":"2027-03-01",
+"est":0,
 "state":"waiting"
 },
 {
