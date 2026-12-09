@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-09T00:27Z",
+ "asof": "2026-12-09T01:42Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,7 +10,7 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1093,
+   "players": 1094,
    "rows": 5300
   },
   "cfb": {
@@ -660,11 +660,11 @@
      "rows": 635
     },
     "static/data/nfl-war.json": {
-     "flags": 106,
+     "flags": 108,
      "rows": 1909
     },
     "static/data/pctl-nfl.json": {
-     "flags": 104,
+     "flags": 106,
      "rows": 1836
     },
     "static/data/personnel/nfl.json": {
@@ -672,7 +672,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 48,
+     "flags": 50,
      "rows": 1650
     }
    },
@@ -1324,6 +1324,24 @@
      "pos": "DL",
      "rotowire": "FA",
      "site": "TEN"
+    },
+    {
+     "d": "2026-12-08",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Cut by Atlanta",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-08",
+      "head": "Cut by Atlanta",
+      "kind": "waived"
+     },
+     "pid": "15270",
+     "player": "Charles Snowden",
+     "pos": "EDGE",
+     "rotowire": "FA",
+     "site": "ATL"
     },
     {
      "d": "2026-12-01",
@@ -2118,6 +2136,24 @@
      "site": "DET"
     },
     {
+     "d": "2026-12-08",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Waived by Green Bay",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-08",
+      "head": "Waived by Green Bay",
+      "kind": "waived"
+     },
+     "pid": "14391",
+     "player": "Mekhi Becton",
+     "pos": "OL",
+     "rotowire": "FA",
+     "site": "GB"
+    },
+    {
      "d": "2026-11-16",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2226,16 +2262,16 @@
      "site": "PHI"
     },
     {
-     "d": "2026-10-06",
+     "d": "2026-12-08",
      "field": "t",
      "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Catches on with Pittsburgh on PS",
-     "kind": "practice",
+     "flag": "released",
+     "head": "Waived by Pittsburgh",
+     "kind": "waived",
      "move": {
-      "d": "2026-10-06",
-      "head": "Catches on with Pittsburgh on PS",
-      "kind": "practice"
+      "d": "2026-12-08",
+      "head": "Waived by Pittsburgh",
+      "kind": "waived"
      },
      "pid": "16833",
      "player": "K.J. Henry",
@@ -2860,6 +2896,24 @@
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
      "flag": "released",
+     "head": "Waived by Green Bay",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-08",
+      "head": "Waived by Green Bay",
+      "kind": "waived"
+     },
+     "pid": "14391",
+     "player": "Mekhi Becton",
+     "pos": "OL",
+     "rotowire": "FA",
+     "site": "GB"
+    },
+    {
+     "d": "2026-12-08",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "released",
      "head": "Waived by Chicago",
      "kind": "waived",
      "move": {
@@ -2872,6 +2926,24 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "CHI"
+    },
+    {
+     "d": "2026-12-08",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "released",
+     "head": "Cut by Atlanta",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-08",
+      "head": "Cut by Atlanta",
+      "kind": "waived"
+     },
+     "pid": "15270",
+     "player": "Charles Snowden",
+     "pos": "EDGE",
+     "rotowire": "FA",
+     "site": "ATL"
     },
     {
      "d": "2026-10-26",
@@ -4134,6 +4206,24 @@
      "site": "TEN"
     },
     {
+     "d": "2026-12-08",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Cut by Atlanta",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-08",
+      "head": "Cut by Atlanta",
+      "kind": "waived"
+     },
+     "pid": "15270",
+     "player": "Charles Snowden",
+     "pos": "EDGE",
+     "rotowire": "FA",
+     "site": "ATL"
+    },
+    {
      "d": "2026-12-01",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4962,6 +5052,24 @@
      "site": "DET"
     },
     {
+     "d": "2026-12-08",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Waived by Green Bay",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-08",
+      "head": "Waived by Green Bay",
+      "kind": "waived"
+     },
+     "pid": "14391",
+     "player": "Mekhi Becton",
+     "pos": "OL",
+     "rotowire": "FA",
+     "site": "GB"
+    },
+    {
      "d": "2026-11-16",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -5070,16 +5178,16 @@
      "site": "PHI"
     },
     {
-     "d": "2026-10-06",
+     "d": "2026-12-08",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Catches on with Pittsburgh on PS",
-     "kind": "practice",
+     "flag": "released",
+     "head": "Waived by Pittsburgh",
+     "kind": "waived",
      "move": {
-      "d": "2026-10-06",
-      "head": "Catches on with Pittsburgh on PS",
-      "kind": "practice"
+      "d": "2026-12-08",
+      "head": "Waived by Pittsburgh",
+      "kind": "waived"
      },
      "pid": "16833",
      "player": "K.J. Henry",
@@ -5809,7 +5917,7 @@
     }
    ],
    "joined": 0,
-   "players": 2383,
+   "players": 2384,
    "rows": 8265
   },
   "nhl": {
