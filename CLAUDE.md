@@ -96,7 +96,7 @@
 - Priority (Noah, Dec 8): each one-pager keeps his order for its audience; a bullet's `drop` (higher = cut first) says what goes when a
   page runs over (finance: food service, service, misc, work, then Publishing; baseball R&D: food service, service, work, misc, then
   NIL contracts). Bullets with no `drop` are never cut. The fit tightens line spacing first, then cuts.
-- Live numbers are placeholders (`{x_followers}`, floored to 500s) filled from the site's files; process-refresh.yml rebuilds only
+- Live numbers are placeholders (`{x_followers}`, floored to the hundred) filled from the site's files; process-refresh.yml rebuilds only
   when a source or a number changed (`--need`), installing LibreOffice on those runs. New work goes in with each PROCESS #N refresh,
   only from Noah's own words and the live sites. `--test` in the build gate (no phone, page counts, every bullet in a version).
 

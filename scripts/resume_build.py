@@ -6,7 +6,7 @@ every resume detail (Noah, Dec 8: nothing is ever lost, even what no one-pager c
 and `in` names the versions that carry it, with that version's own wording, label or `drop` rank where they differ; each
 group's `order` lists its bullets by version and each item's `rank` its place. Three versions: finance and mlb_rd (one page
 each, his order for that audience) and full (every detail, as many pages as it takes). Nothing here is written by the script. Numbers that move are placeholders
-filled from the site's live files (VALUES below), floored so a resume only changes when a round number is passed.
+filled from the site's live files (VALUES below), floored to the hundred so a resume only changes when one is passed.
 
 Layout copies his originals: scripts/data/resume/template.docx is his file with the body emptied (styles,
 numbering, page and margins kept), and the body is written the way his was (Arial 9.5, bold label then text).
@@ -37,7 +37,7 @@ VERSION = 1  # bump when the layout code changes so both files rebuild
 def _x_followers():
     s = json.load(open(os.path.join(ROOT, 'data', 'arkndjl_socials.json')))['series']
     n = max((r.get('x') or 0) for r in s[-20:])
-    return n // 500 * 500 if n >= 1000 else n // 100 * 100
+    return n // 100 * 100 if n < 10000 else n // 500 * 500
 
 
 def _tests():
