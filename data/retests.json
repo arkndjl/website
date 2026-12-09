@@ -4305,7 +4305,12 @@
    "was": "Dec 9 2026: two CBB inputs were served on a different footing from the one their weights were fit on (the prior's roster FV, and ESPN's forecast after a refit with no forecast cache), and the second cost .49 a lined game in the backtest replay. The CBB build gate now compares each live prior input with its history and fails a fit with no forecasts. The other game models have no such check, and the NBA model also trails its backtest live.",
    "due": "2026-12-16",
    "trigger": "each sport's live inputs for this season set against the history rows its weights were fit on (mean and sd by input, stand-ins counted)",
-   "gate": "descriptive: any input off its history by half an sd or served through a stand-in the fit never saw is fixed and gated the way CBB's was"
+   "gate": "descriptive: any input off its history by half an sd or served through a stand-in the fit never saw is fixed and gated the way CBB's was",
+   "result": {
+    "d": "2026-12-09",
+    "v": "m",
+    "e": "NBA, NFL, CFB, NHL and CS2 inputs all inside half an sd of their history, no stand-in the fit never saw (NBA served against a fresh walk MAE 10.784 and 10.707, r .99 to 1.0 but lin .91; NFL served 8.996 against fit-built 9.172; CFB largest gap tz .26 sd, FPI coverage .935; NHL largest shift xg -.05 sd). Soccer failed: Understat down since Nov 1, so big-five xG is missing on every match since and the injury term reads 0 from about Dec 2; soccer_data.py --check now turns red on it (retest soccer_big5_fotmob_xg). CFB now writes report.inputDrift and check_build.py warns on it. Scripts in scripts/research/game_drift_dec09/."
+   }
   },
   {
    "key": "cbb_vs_kenpom_miya",
