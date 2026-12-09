@@ -477,6 +477,7 @@ def nba():
 
 # ---------------------------------------------------------------- NFL (OverTheCap via nflverse)
 OTC = 'https://github.com/nflverse/nflverse-data/releases/download/contracts/historical_contracts.parquet'
+NFL_PLAYERS = 'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv'
 NICK = {'49ers': 'SF', 'Bears': 'CHI', 'Bengals': 'CIN', 'Bills': 'BUF', 'Broncos': 'DEN', 'Browns': 'CLE', 'Buccaneers': 'TB',
         'Cardinals': 'ARI', 'Chargers': 'LAC', 'Chiefs': 'KC', 'Colts': 'IND', 'Commanders': 'WSH', 'Cowboys': 'DAL',
         'Dolphins': 'MIA', 'Eagles': 'PHI', 'Falcons': 'ATL', 'Giants': 'NYG', 'Jaguars': 'JAX', 'Jets': 'NYJ', 'Lions': 'DET',
@@ -506,6 +507,15 @@ def nfl():
         xa = json.load(open(os.path.join(ROOT, 'static', 'data', 'xaav-nfl.json')))['players']
     except OSError:
         xa = []
+    # birth dates by gsis id from nflverse's player file: OverTheCap's date_of_birth is empty on 2,041 of the 2,043 deals
+    # on a 2026 cap (Dec 9 audit), so every player off the WAR board (Watson, Richardson, rookies) had no age; the file
+    # fills only those (the WAR board's season age stays first for the rest)
+    try:
+        import csv
+        DOB = {r['gsis_id']: r['birth_date'] for r in csv.DictReader(io.StringIO(get(NFL_PLAYERS, 'nfl_players.csv', age_h=72)))
+               if r.get('gsis_id') and r.get('birth_date')}
+    except Exception as e:  # noqa: BLE001
+        print('payrolls nfl: player file unavailable:', e); DOB = {}
     XT = {'LA': 'LAR', 'WAS': 'WSH'}             # the board's team codes where they differ from the ones here
     X = NM.Matcher([dict(p, tm=XT.get(p['tm'], p['tm'])) for p in xa], name='n', team='tm', pos='pos', team_eq=lambda a, b: a == b)
     y0 = L['season']
@@ -533,13 +543,16 @@ def nfl():
         fa = thru == y0
         pos = OTC_POS.get(r['position'], r['position'])
         q = X.find(r['player'], tm, pos)[0] or {}      # a nickname (Matt / Matthew Stafford) only on his own team
-        age = None
-        if r.get('date_of_birth'):
-            try:
-                b = dt.datetime.strptime(str(r['date_of_birth']), '%B %d, %Y').date(); t = dt.date.today()
-                age = t.year - b.year - ((t.month, t.day) < (b.month, b.day))
-            except ValueError:
-                pass
+        age = None                            # OverTheCap's date, else the WAR board's age (what the age curve was fit on), else nflverse's
+        for raw, fmt, t in ((r.get('date_of_birth'), '%B %d, %Y', dt.date.today()),
+                            # the WAR board's age is his age on Sep 1 of the season (90% of its rows), so the fallback is too
+                            (None if q.get('age') else DOB.get(r.get('gsis_id') or ''), '%Y-%m-%d', dt.date(y0, 9, 1))):
+            if age is None and raw:
+                try:
+                    b = dt.datetime.strptime(str(raw), fmt).date()
+                    age = t.year - b.year - ((t.month, t.day) < (b.month, b.day))
+                except ValueError:
+                    pass
         players.append({'n': r['player'], 'id': r.get('gsis_id') or str(r['otc_id']), 'tm': tm, 'pos': pos, 'age': age or q.get('age'),
                         'h': h, 'aav': r2(r['apy']), 'len': r['years'], 'tot': r2(r['value'], 2), 'gtd': r2(r['guaranteed'], 2),
                         'ys': r['year_signed'], 'thru': str(thru), 'left': thru - y0 + 1, 'fa': fa,
