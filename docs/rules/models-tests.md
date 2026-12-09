@@ -64,6 +64,14 @@
   grades takes a provisional grade (20 FV, or a provisional model that passed held out, such as the CFB portal
   entrants' shrunk backup grade) with the provisional tag.
 
+## Fit and served on the same inputs (Dec 9 2026)
+
+- A model is served the inputs it was fit on. An input with a stand-in (ESPN's forecast, a cache that may be missing) or one
+  that reads another model's fit file is built the same way in the history and live; the fit records what it saw and stops
+  when a source it needs is missing, and the build gate compares each live input with its history. Found on the CBB game
+  model, where a refit without the forecast cache was served with real forecasts for 16 days (CLAUDE.md, "CBB game model:
+  served on the inputs it was fit on").
+
 ## Process numbers
 
 - Every number on Process, glossary cards and research cards is read from the live fit files by scripts and

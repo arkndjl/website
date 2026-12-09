@@ -983,6 +983,14 @@ def smoke():
     finally:
         C.BTLOG, C.bt_logs = saved
     print(f'cbb smoke: snapshot of {len(pids)} players (int and ESPN string ids), inj {A["inj"]["Duke"]}: ok')
+    # a bpi weight with no home weight is a fit that never saw a forecast (C.bpi_cover): live it would be served real ones
+    F = json.load(open(C.FIT))
+    assert 'bpi' not in F['feats'] or 'home' in F['feats'], 'cbb fit carries bpi without home: it was fit on the stand-in, not on ESPN forecasts'
+    assert F.get('bpiCover') is None or F['bpiCover'] >= C.BPI_MIN_COVER, f"cbb fit ran with {F['bpiCover']:.0%} forecast coverage"
+    # the live prior's roster inputs against the history the prior weights were fit on
+    bad = C.prior_drift(SEASON)
+    assert not bad, f'cbb prior inputs off their history (input, live mean, sd, history mean, sd): {bad}'
+    print(f'cbb smoke: {len(C.DRIFT_F)} live prior inputs inside their history: ok')
 
 
 def save_snap(snap):
