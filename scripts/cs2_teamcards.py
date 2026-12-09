@@ -311,7 +311,9 @@ def build():
     ev_name = lambda i: (T.get(str(i)) or [""])[0]  # noqa: E731
 
     # every rank on a card is the world rank (the ARK Ranking's one ladder), never Valve's (Noah, Nov 30)
-    wr = lambda k_: ((W.get("pro") or {}).get(k_) or {}).get("w")  # noqa: E731
+    # a pro row's `w` in data/cs2.json is its world rank on today's ARK order (cs2_model.world_ranks); esea_world.json's
+    # pro[k].w is from its weekly run and only the fallback
+    wr = lambda k_: (by.get(k_) or {}).get("w") or ((W.get("pro") or {}).get(k_) or {}).get("w")  # noqa: E731
 
     packs = {}
     for k, t in by.items():
@@ -638,12 +640,15 @@ def build():
     prk = sorted((v.get("prize") or 0 for v in pro.values()), reverse=True)
     for k, v in pro.items():
         if k in packs and packs[k]["kind"] == "ark":
-            if v.get("w"):
-                packs[k]["w"], packs[k]["wof"] = v["w"], wof
+            if wr(k):
+                packs[k]["w"], packs[k]["wof"] = wr(k), wof
             if v.get("prize"):
                 packs[k]["usd"]["y1"], packs[k]["usd"]["rk"], packs[k]["usd"]["of"] = v["prize"], 1 + prk.index(v["prize"]), len(prk)
             else:
                 packs[k]["usd"]["y1"] = 0
+    for k, P in packs.items():   # a pro team the weekly file has not seen yet still carries its world rank
+        if P["kind"] == "ark" and "w" not in P and wr(k):
+            P["w"], P["wof"] = wr(k), wof
     return packs, {"asof": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": len(packs), "ark": len(by), "esea": len(wt),
                    "events": len(T), "bo3": len(tid), "cat": B.get("asof")}
 
@@ -696,6 +701,9 @@ def selftest():
     assert v and v["kind"] == "ark" and v["ros"] and v["res"], "no Vitality pack"
     assert all(r["sub"] and not NOT_CUP.search(r["sub"]) for r in v["tro"])
     assert "1nt" in packs and packs["1nt"]["kind"] == "esea" and packs["1nt"]["ros"]
+    rows = json.loads((ROOT / "data" / "cs2.json").read_text())["teams"]
+    off = [t["k"] for t in rows if t.get("w") and t["k"] in packs and packs[t["k"]].get("w") != t["w"]]
+    assert not off, "card world rank differs from the board's: %s" % off[:5]   # the board and the card read one rank
     for p in packs.values():       # official matches only: every result names an event or a league stage, or comes from Valve's list
         assert all(("ev" in r) or p["kind"] == "ark" for r in p["res"])
     print(f"cs2_teamcards: ok ({meta['n']} packs, {meta['bo3']} of {meta['ark']} ARK teams on bo3.gg, {meta['events']} events)")
