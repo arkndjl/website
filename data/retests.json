@@ -4305,7 +4305,12 @@
    "was": "Dec 9 2026: two CBB inputs were served on a different footing from the one their weights were fit on (the prior's roster FV, and ESPN's forecast after a refit with no forecast cache), and the second cost .49 a lined game in the backtest replay. The CBB build gate now compares each live prior input with its history and fails a fit with no forecasts. The other game models have no such check, and the NBA model also trails its backtest live.",
    "due": "2026-12-16",
    "trigger": "each sport's live inputs for this season set against the history rows its weights were fit on (mean and sd by input, stand-ins counted)",
-   "gate": "descriptive: any input off its history by half an sd or served through a stand-in the fit never saw is fixed and gated the way CBB's was"
+   "gate": "descriptive: any input off its history by half an sd or served through a stand-in the fit never saw is fixed and gated the way CBB's was",
+   "result": {
+    "d": "2026-12-09",
+    "v": "m",
+    "e": "NBA, NFL, CFB, NHL and CS2 inputs all inside half an sd of their history, no stand-in the fit never saw (NBA served against a fresh walk MAE 10.784 and 10.707, r .99 to 1.0 but lin .91; NFL served 8.996 against fit-built 9.172; CFB largest gap tz .26 sd, FPI coverage .935; NHL largest shift xg -.05 sd). Soccer failed: Understat down since Nov 1, so big-five xG is missing on every match since and the injury term reads 0 from about Dec 2; soccer_data.py --check now turns red on it (retest soccer_big5_fotmob_xg). CFB now writes report.inputDrift and check_build.py warns on it. Scripts in scripts/research/game_drift_dec09/."
+   }
   },
   {
    "key": "cbb_vs_kenpom_miya",
@@ -4418,6 +4423,87 @@
    "t": "CBB game model: overtime as a regulation tie, holiday home court, letdown and lookahead spots, win-chance sd by pace",
    "was": "Dec 9 2026 (round2.py): overtime games as regulation ties in the efficiency solve passed held out (t -2.06) and not on 2016-20 (t -.17); home court from Dec 16 to Jan 5 (tune t -.23, held 2.26); the spots pair passed as first written (tune t -2.25, held -2.78) only because the lookahead column counted bracket games a team reaches by winning, and failed once it read scheduled campus games only (tune t .30, held 1.15; letdown alone tune t 1.00); the sd scaled by expected total (log loss tune t -.49).",
    "trigger": "the 2026-27 season on file"
+  },
+  {
+   "key": "nba_home_recency",
+   "t": "NBA game model: recent seasons weighted more in the margin fit",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 9 2026 (scripts/research/game_drift_dec09/home.py): the model's mean margin ran .3 to .5 points above the close in 2024-25, 2025-26 and this season, so seasons were weighted 0.5 ^ (age / h). h 5 picked on 2015-21 was worse there (9.896 to 9.8966, t 1.22) and 2022-26 went 10.7063 to 10.6997 (t -1.97): failed.",
+   "due": "2027-07-01",
+   "est": 1,
+   "trigger": "2026-27 in the history file (nba_games.py --hist); rerun with the home weight alone fit on the last three seasons",
+   "gate": "tune 2015-21 MAE better and held 2022-26 margin MAE t <= -2 paired by game",
+   "run_hint": "python3 scripts/research/game_drift_dec09/nba.py --all --rows rows.json.gz && python3 scripts/research/game_drift_dec09/home.py rows.json.gz"
+  },
+  {
+   "key": "nba_opening_weeks",
+   "t": "NBA game model: the first two weeks of a season against the close",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 9 2026 (scripts/research/game_drift_dec09/): this season's first 16 days ran .99 a game behind the close (107 lined games, t 3.87) against -.18 to .40 in 2015-26, then level with it from Nov 5 (-.004). Served and rebuilt margins agree (11.85 and 11.86), no input sat off its history, and the lineup term added nothing in those weeks (0 against .06 to .46 before). The October served fit was the one before the injury-history fix (lin .889), but today's fit trails the same.",
+   "due": "2027-07-01",
+   "est": 1,
+   "trigger": "2026-27 in the history file: the opening weeks' inputs (roster changes, prior minutes, rookies, ARC) tested one at a time against the close",
+   "gate": "descriptive first; a change ships on 2015-21 tune and held 2022-27 first-16-day MAE t <= -2",
+   "run_hint": "python3 scripts/research/game_drift_dec09/nba.py --all --rows rows.json.gz"
+  },
+  {
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "games",
+   "kind": "deferred",
+   "how": "hand",
+   "due": "2026-12-23",
+   "gate": "big five 2024-26 held out: FotMob team xG in Understat's place no worse than Understat (paired t by match day < 1) and better than no xG (t <= -2)",
+   "run_hint": "pull FotMob match pages for the big five 2021-26 (soccer_data.fm_xg with the big five added), then soccer_fmxg_research.py on BIG5 with the 'x' side rating",
+   "key": "soccer_big5_fotmob_xg",
+   "t": "Soccer game model: FotMob team xG for big-five matches Understat no longer covers",
+   "was": "Dec 9 2026 (audit): Understat has served a maintenance page since Nov 1 2026, so every big-five match since is rated without xG (every fit season had it on 100% of matches) and the injury term reads 0 once its line-ups are 30 days old. FotMob already stands in for player GAR; the game model's 'x' rating was never tested on FotMob xG in the big five. Not run: the FotMob big-five history is not cached here.",
+   "trigger": "Understat still down on the due date, or the FotMob big-five xG history pulled"
+  },
+  {
+   "key": "team_years_pback_footing",
+   "t": "Roster chain: the builder's P(back) in place of the class stay rates",
+   "sp": [
+    "CFB",
+    "CBB"
+   ],
+   "ar": "teams",
+   "kind": "forward",
+   "how": "hand",
+   "was": "fit on class stay rates, served on P(back): CFB Sr .14 against .34, CBB Fr .43 against .56; 4 CFB and 7 CBB verdicts move",
+   "due": "2028-04-20",
+   "est": 1,
+   "trigger": "the 2027-28 seasons are final, with the Dec 2026 builder rows (P(back) and class) kept from the board vintages",
+   "gate": "the chain on P(back) against the chain on class rates, origin 2026-27 frozen, next-season strength z squared error, t <= -2 clustered by team; until then the lead decides which the live chain serves",
+   "run_hint": "python3 scripts/research/team_years_nov28/test.py cfb|cbb"
+  },
+  {
+   "key": "builder_novalue_prior",
+   "t": "Pro team builder: a value prior for players with no last full season (rookies, a season out)",
+   "sp": [
+    "NBA",
+    "NFL",
+    "NHL"
+   ],
+   "ar": "teams",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Dec 9 2026 audit: season_value / develop in scripts/pro_builder.py count a player with no last full season as 0 value in all three seasons ahead, 5.9% of NBA pay, 8.1% of NFL pay and 4.3% of NHL pay, which leans teams with lottery rookies toward REBUILD. A draft-FV or age prior was not tested.",
+   "due": "2027-07-15",
+   "est": 1,
+   "trigger": "2026-27 seasons final for NBA and NHL, NFL after its season: rookies' second-season value scored point in time",
+   "gate": "held-out next-season team value r or verdict right calls, t <= -2 against the zero prior"
   }
  ]
 }

@@ -1019,6 +1019,12 @@ export function simulate(rows, predict, fbs, conf, ratingNow, sigma, N = 10000, 
   const ccgRows = season.filter(isCcg), ccgBy = {};
   for (const r of ccgRows) if (conf[r.h] || r.hconf) ccgBy[conf[r.h] || r.hconf] = r;
   const done = season.filter(r => r.done && !isCcg(r)), left = season.filter(r => !r.done && !isCcg(r));
+  // playoff games ESPN lists (both teams known): a played one keeps its result, one to play takes the game model's own
+  // margin for that game (its site and context) in place of the read-back gap (Dec 9: Miami - Texas Tech 9.5 in the sim
+  // against the model's 6, and played games were drawn again)
+  const post = rows.filter(r => r.S === S && r.w >= 20 && fbs.has(r.h) && fbs.has(r.a)), postBy = {};
+  for (const r of post) postBy[`${r.h}|${r.a}`] = postBy[`${r.a}|${r.h}`] = r;
+  const muPost = Object.fromEntries(post.filter(r => !r.done).map(r => [r.id, predict(r)]));
   const teams = [...fbs], base = {}, cbase = {};
   for (const t of teams) { base[t] = { w: 0, l: 0 }; cbase[t] = { w: 0, l: 0 }; }
   for (const r of done) for (const [t, won] of [[r.h, r.m > 0], [r.a, r.m < 0]]) if (base[t]) { base[t][won ? 'w' : 'l']++; if (r.conf) cbase[t][won ? 'w' : 'l']++; }
@@ -1101,7 +1107,12 @@ export function simulate(rows, predict, fbs, conf, ratingNow, sigma, N = 10000, 
       const seeds = [...field].sort((a, b) => rank[a] - rank[b]);
       seedOf = Object.fromEntries(seeds.map((t, i) => [t, i + 1]));
       // play it out: first round at the higher seed, then neutral sites
-      const play = (a, b, home) => str(a) - str(b) + (home ? hfa : 0) + gauss(R) * sigma > 0 ? a : b;
+      const play = (a, b, home) => {
+        const r = postBy[`${a}|${b}`];
+        if (r?.done) return r.m > 0 ? r.h : r.a;
+        if (r && isFinite(muPost[r.id])) return muPost[r.id] + str(r.h) - rOf(r.h) - str(r.a) + rOf(r.a) + gauss(R) * sigma > 0 ? r.h : r.a;
+        return str(a) - str(b) + (home ? hfa : 0) + gauss(R) * sigma > 0 ? a : b;
+      };
       const fr = [[5, 12], [6, 11], [7, 10], [8, 9]].map(([x, y]) => play(seeds[x - 1], seeds[y - 1], true));
       const qf = [[seeds[0], fr[3]], [seeds[1], fr[2]], [seeds[2], fr[1]], [seeds[3], fr[0]]].map(([a, b]) => play(a, b, false));
       const sf = [play(qf[0], qf[3], false), play(qf[1], qf[2], false)];
@@ -1135,7 +1146,12 @@ export function simulate(rows, predict, fbs, conf, ratingNow, sigma, N = 10000, 
       const sd = pick.map(j => cand[j]);
       const P = (t, k) => r3(acc[t][k] / N);
       // a game's percent = the sim's own game: rating gap (+ home field in the first round) over the game sd and both teams' season shocks; r = chance to reach it
-      const h2h = (a, b, k) => phi((rOf(a) - rOf(b) + (k === 'cfp' ? hfa : 0)) / Math.sqrt(sigma * sigma + (fbs.has(a) ? tu[a] ** 2 : 0) + (fbs.has(b) ? tu[b] ** 2 : 0)));
+      const h2h = (a, b, k) => {
+        const r = postBy[`${a}|${b}`], v = Math.sqrt(sigma * sigma + (fbs.has(a) ? tu[a] ** 2 : 0) + (fbs.has(b) ? tu[b] ** 2 : 0));
+        if (r?.done) return (r.m > 0 ? r.h : r.a) === a ? 1 : 0;
+        if (r && isFinite(muPost[r.id])) return phi((r.h === a ? 1 : -1) * muPost[r.id] / v);
+        return phi((rOf(a) - rOf(b) + (k === 'cfp' ? hfa : 0)) / v);
+      };
       const adv = (a, b, k) => (h2h(a, b, k) >= 0.5 ? a : b);
       const ent = (t, k, p) => ({ t, seed: sd.indexOf(t) + 1, p: r3(p), r: P(t, k) });
       const fr = [[5, 12], [6, 11], [7, 10], [8, 9]].map(([x, y]) => [sd[x - 1], sd[y - 1]]);
@@ -1547,7 +1563,37 @@ export async function runModel(data, SEASON, opts = {}) {
     const ld = ldOf(LD, r); if (ld) out.ld = r1(ld);
     const md = mdOf(r); if (md) out.mkt = r1(md);
     return out; };
+  // the inputs as served against the rows the margin weights were fit on (retest game_input_drift_gate, Dec 9 2026):
+  // this season's finished FBS v FBS regular-season rows beside the earlier seasons' rows through the same week, mean
+  // and sd by input; an input off its history by half an sd, or spread outside .6-1.6 of it, is named in `bad`. The
+  // inputs read from other files are checked for coverage: the game-control file (gc) and ESPN FPI (the stack) on this
+  // season's finished FBS games, each against 90% (a stale or missing file serves 0 or the unstacked margin)
+  const inputDrift = (() => {
+    const done = ps => ps.filter(p => p.r.done && p.r.fbsGame && p.r.hc === 'fbs' && p.r.ac === 'fbs' && p.r.w < 20);
+    const now = done(test), wk = Math.max(0, ...now.map(p => p.r.w)), past = done([...hist, ...train]).filter(p => p.r.w <= wk);
+    if (now.length < 50 || past.length < 500) return null;
+    const by = {}, bad = [];
+    FEATS.forEach((f, i) => {
+      const h = past.map(p => p.x[i]), l = now.map(p => p.x[i]), mh = mean(h), sh = Math.sqrt(mean(h.map(v => (v - mh) ** 2)));
+      const ml = mean(l), sl = Math.sqrt(mean(l.map(v => (v - ml) ** 2)));
+      if (!(sh > 1e-9)) return;
+      by[f] = { hist: [r3(mh), r3(sh)], now: [r3(ml), r3(sl)], d: r2((ml - mh) / sh), ratio: r2(sl / sh) };
+      if (Math.abs(ml - mh) > 0.5 * sh || sl < 0.6 * sh || sl > 1.6 * sh) bad.push(f);
+    });
+    const cover = {};
+    if (EXTRA.includes('gc')) { cover.gc = r3(mean(now.map(p => GC?.feat[String(p.r.id)] != null ? 1 : 0))); if (cover.gc < 0.9) bad.push('gc coverage'); }
+    if (FP) { cover.fpi = r3(mean(now.map(p => FP.gap(p.r) != null ? 1 : 0))); if (stackNow && cover.fpi < 0.9) bad.push('fpi coverage'); }
+    return { season: SEASON, week: wk, n: now.length, nHist: past.length, by, cover, bad };
+  })();
+  // ESPN FPI now (the latest run, FBS teams) and the market-disagreement state: the ranking's neutral-field rating is
+  // the stacked margin, a x model + b x FPI + MDIS.c x d (scripts/cfb_rank.mjs), the same number predict() prices with
+  let fpiNow = null;
+  if (stackNow && data.fpi?.[SEASON]?.length) {
+    const last = [...data.fpi[SEASON]].sort((x, y) => Date.parse(x[0]) - Date.parse(y[0])).filter(s => Date.parse(s[0]) <= Date.now()).at(-1);
+    if (last) fpiNow = { asof: last[0], fpi: Object.fromEntries([...fbs].filter(t => last[1][t] != null).map(t => [t, last[1][t]])) };
+  }
   const report = {
+    inputDrift,
     seasons: { train: S1, test: SEASON > S1 ? SEASON : null }, params: { ...P, sigma: r1(sigma), sigmaMargin: r1(fitAll.sigmaMargin), totalSigma: r1(totAll.sigma) },
     beta: Object.fromEntries(FEATS.map((f, i) => [f, r3(fitAll.beta[i + 1])])),
     prior: Object.fromEntries(Object.entries(W[S1]).map(([k, w]) => [k, w.map(r3)])), priorX: PRIOR_X.pts === PTS_ROSTER ? ['1', 'sp', 'talent247', 'returningSkill', 'returningQB', 'transfersIn'] : ['1', 'sp', 'talent', 'returning'],
@@ -1563,6 +1609,7 @@ export async function runModel(data, SEASON, opts = {}) {
   };
   return {
     report, sigma, rating, ratingPrev, situ, coach, sim, names, qb, elo, eff: st.eff, st: st.st, stBeta: beta[9], wf,
+    stack: stackNow && fpiNow ? { a: stackNow.a, b: stackNow.b, fpi: fpiNow.fpi, asof: fpiNow.asof } : null, mdis: mdNow ? { c: MDIS.c, d: mdNow } : null,
     units: stC ? stUnits(data.drives?.[SEASON], stC) : {}, _debug: { train, test, fitTr, fitAll, priors, finals, eTr },
     // one coming game (CFBD/ESPN id): margin (home), total, projected score, situational parts, weather
     predict(id) {

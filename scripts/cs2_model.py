@@ -510,6 +510,37 @@ def lower_tier(bo3, names, rank, teams, matches, mchance, back=48, ahead=72):
     return sorted(out, key=lambda r: (r["ts"] < now - 3 * 3600, r["ts"] if r["ts"] >= now - 3 * 3600 else -r["ts"]))[:240]
 
 
+def world_ranks(out, teams):
+    """World rank of every pro row on today's ARK order (`w`) and on the order the ± moves are read against (`wPrev`).
+    data/esea_world.json is rebuilt weekly, so its pro[k].w carried last Monday's ARK order while the ARK column moved daily
+    (Dec 9 audit: a day after the rebuild 178 of 256 pro teams sat at the wrong world rank, up to 51 places off). The ESEA
+    fives keep their seats (`a`, the ARK teams above their key) from that file: a pro team's world rank is its place among
+    pro teams plus the fives seated at or before it, the same arithmetic as esea_world.py."""
+    try:
+        ew = json.loads((ROOT / "data" / "esea_world.json").read_text())
+    except (OSError, ValueError):
+        return
+    seats = sorted(int(t["a"]) for t in (ew.get("teams") or {}).values() if t.get("on") and t.get("a"))
+    if not seats:
+        return
+
+    def wr(i):
+        return i + bisect.bisect_right(seats, i)
+    pro = [t for t in teams if not t.get("esea") and t.get("k") != "1nt"]
+    for i, t in enumerate(pro, 1):
+        t["w"] = wr(i)
+        t.pop("wPrev", None)
+    hist, frm = out.get("mvHist") or {}, out.get("mvFrom")
+    back = [d for d in hist if frm and d <= frm]
+    if back:
+        snap = hist[max(back)]
+        order = sorted((v[0], k) for k, v in snap.items() if not k.startswith("esea-") and k != "1nt")
+        was = {k: wr(j) for j, (_, k) in enumerate(order, 1)}
+        for t in pro:
+            if t["k"] in was:
+                t["wPrev"] = was[t["k"]]
+
+
 def build():
     H = json.load(gzip.open(HIST))
     fitj = json.loads(FIT.read_text())
@@ -941,6 +972,7 @@ def build():
         rank_moves.apply(out, teams, _old, lambda r: r["k"], lambda r: r["ark"], sport='cs2')
     except Exception as e:  # noqa: BLE001
         print("rank moves failed:", repr(e))
+    world_ranks(out, teams)
     out["pool"] = pool
     OUT.write_text(json.dumps(out, separators=(",", ":")))
     # the next Major's odds (scripts/cs2_events.py) from the same series chance

@@ -225,9 +225,18 @@ export function teamRankings({ model, teamList, coaches, talentZ = {}, late = fa
 
   // 4. the live ranking: the model's rating split into its inputs, plus any staff term that passed
   const B = rep.beta, E = model.eff?.ppa || { O: {}, D: {} };
+  // the game model prices a game on the stacked margin (scripts/cfb_model.mjs fpiStack, MDIS): a x its own margin + b x the
+  // ESPN FPI gap + the market-disagreement gap. The ranking is that same neutral-field number (Dec 9 2026 audit: it ranked
+  // on the model's margin alone, a rating the games are not priced on): each model input at a, FPI and the market gap
+  // as their own parts, each centred on the FBS teams ranked
+  const stk = model.stack || null, a = stk ? stk.a : 1, md = model.mdis || null;
+  const ids = teamList.map(t => String(t.tid)).filter(id => model.rating?.[id] != null);
+  const fpiM = stk ? mean(ids.filter(id => stk.fpi[id] != null).map(id => stk.fpi[id])) : 0, mdM = md ? mean(ids.map(id => md.d[id] || 0)) : 0;
   const rows = teamList.map(t => {
-    const id = String(t.tid), rating = model.rating?.[id];
-    if (rating == null) return null;
+    const id = String(t.tid), rating0 = model.rating?.[id];
+    if (rating0 == null) return null;
+    const fpi = stk && stk.fpi[id] != null ? stk.b * (stk.fpi[id] - fpiM) : 0, mkt = md ? md.c * ((md.d[id] || 0) - mdM) : 0;
+    const rating = a * rating0 + fpi + mkt;
     const parts = {
       elo: (B.elo || 0) * ((model.elo?.[id] ?? 1500) - 1500) / 25,
       eff: (B.net || 0) * 65 * ((E.O[id] ?? 0) - (E.D[id] ?? 0)),
@@ -238,17 +247,20 @@ export function teamRankings({ model, teamList, coaches, talentZ = {}, late = fa
       // game control (scripts/control_ratings.py): share of games spent in control, opponent-adjusted, long memory
       ctl: (B.gc || 0) * (CAND.gc?.team(rep.seasons.test ?? rep.seasons.train, id) ?? 0),
     };
-    parts.situ = rating - parts.elo - parts.eff - parts.talent - parts.st - parts.results - parts.conf - parts.ctl;
+    parts.situ = rating0 - parts.elo - parts.eff - parts.talent - parts.st - parts.results - parts.conf - parts.ctl;
+    for (const k of Object.keys(parts)) parts[k] *= a;
+    if (stk) parts.fpi = fpi;
+    if (md) parts.mkt = mkt;
     let staff = 0; for (const s of Object.values(staffIn)) staff += s.b * (s.Z[id] ?? 0);
     parts.staff = staff;
     // current injuries (scripts/cfb_teams.mjs gamesModel: the game model's charge for this week's report, recent
     // season-ending ones included); full = the score at full strength
     if (inj) parts.inj = inj[id] ?? 0;
     return { tid: id, team: t.team, abbr: t.abbr, logo: t.logo, color: t.color, conf: t.conf, rec: t.rec ? `${t.rec.w}-${t.rec.l}` : null,
-      score: r1(rating + staff + (parts.inj ?? 0)), full: r1(rating + staff), rating: r1(rating), parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, r1(v)])),
+      raw: rating + staff + (parts.inj ?? 0), score: r1(rating + staff + (parts.inj ?? 0)), full: r1(rating + staff), rating: r1(rating), parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, r1(v)])),
       elo: t.elo ?? null, talentRk: t.talentRk ?? null, hc: t.hc || null };
-  }).filter(Boolean).sort((a, b) => b.score - a.score);
-  rows.forEach((r, i) => { r.rk = i + 1; });
+  }).filter(Boolean).sort((x, y) => y.raw - x.raw);   // unrounded: a tie at one decimal goes to the better rating, not the list order
+  rows.forEach((r, i) => { r.rk = i + 1; delete r.raw; });
   rankOdds(rows);
 
   // movement: against the last ranking from an earlier week (carried until the next week's games are in)
@@ -269,7 +281,8 @@ export function teamRankings({ model, teamList, coaches, talentZ = {}, late = fa
   for (const p of Object.values(polls)) for (const r of p.ranks) { r.ours = ours[r.tid] ?? null; const t = rows.find(x => x.tid === r.tid); if (t) { r.logo = t.logo; r.team = t.team; } }
 
   const history = { ...(prev?.history || {}), [week]: ours };   // every week's final ranking, kept
-  return { week, prevRk, prevFrom, history, rk: ours, polls, teams: rows, staffUsed: Object.keys(staffIn), resultsUsed: RESULTS.filter(k => k in B), confUsed: 'p4' in B, ctlUsed: 'gc' in B, injUsed: !!inj, talentUsed: 'talent' in B, evidence: ev };
+  return { week, prevRk, prevFrom, history, rk: ours, polls, teams: rows, staffUsed: Object.keys(staffIn), resultsUsed: RESULTS.filter(k => k in B), confUsed: 'p4' in B, ctlUsed: 'gc' in B, injUsed: !!inj, talentUsed: 'talent' in B,
+    fpiUsed: !!stk, mktUsed: !!md, stack: stk ? { model: r3(stk.a), fpi: r3(stk.b), asof: stk.asof } : null, evidence: ev };
 }
 
 // rank odds (the JS port of scripts/rank_odds.py add()): every team's score plus a normal error, sd from

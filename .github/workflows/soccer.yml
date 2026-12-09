@@ -118,5 +118,5 @@ jobs:
           python3 scripts/data_push.py -m "Update the soccer matches ($(date -u +%Y-%m-%d))" -- $files
       # after the push, so what came back is kept: red when FotMob's match xG or player lists stopped moving or the
       # GAR stand-in is off while Understat trails (the continue-on-error steps above stay green on their own)
-      - name: Source check (FotMob outputs)
+      - name: Source check (FotMob outputs; the game model's xG and injury inputs)
         run: python3 scripts/soccer_data.py --check

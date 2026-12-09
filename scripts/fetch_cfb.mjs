@@ -2941,6 +2941,10 @@ try {
   if (model) {
     const t = model.report.test || model.report.train;
     console.log(`model: test ${model.report.seasons.test ?? model.report.seasons.train} log loss ${t.logLoss} · MAE ${t.mae} (market ${t.maeMarket}) · ATS ${t.ats.all.pct}`);
+    // inputs as served against the rows the weights were fit on (cfb_model.mjs inputDrift; check_build.py warns on it)
+    const dr = model.report.inputDrift;
+    if (dr) console.log(`model inputs: ${dr.n} rows this season through week ${dr.week} against ${dr.nHist} · coverage ${JSON.stringify(dr.cover)} · ` +
+      (dr.bad.length ? `OFF THEIR HISTORY: ${dr.bad.map(k => dr.by[k] ? `${k} (d ${dr.by[k].d} sd, sd x${dr.by[k].ratio})` : k).join(', ')}` : 'all inside their history'));
   }
 } catch (e) { console.log(`model: ${e.stack?.slice(0, 400)}`); }
 const pstats = await source('player_stats.json', () => cfbd(`stats/player/season?year=${SEASON}`));
