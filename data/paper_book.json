@@ -1,15 +1,14 @@
 {
- "asof": "2026-12-09T21:06:50Z",
+ "asof": "2026-12-09T23:01:21Z",
  "registered": "2026-10-28T15:35:00Z",
  "source": "picks",
  "bankroll": {
   "start": 100,
-  "now": 83.32,
+  "now": 83.45,
   "peak": 117.38,
-  "drawdown": 0.2902,
+  "drawdown": 0.2891,
   "open": 0.25,
   "path": [
-   105.85,
    103.99,
    101.86,
    102.35,
@@ -408,25 +407,26 @@
    84.3,
    84.09,
    85.02,
-   83.32
+   83.32,
+   83.45
   ]
  },
  "record": {
-  "n": 456,
+  "n": 457,
   "clvN": 456,
   "clvRet": -0.0082,
   "clvT": -1.71,
   "clv": 0.12,
   "beat": 0.341,
-  "settled": 455,
-  "w": 226,
+  "settled": 456,
+  "w": 227,
   "l": 229,
   "p": 0,
-  "roi": -0.0207,
-  "roiT": -0.44,
-  "profit": -15.06,
-  "risked": 424.75,
-  "yield": -0.0354
+  "roi": -0.0193,
+  "roiT": -0.41,
+  "profit": -14.9,
+  "risked": 425.0,
+  "yield": -0.0351
  },
  "tEff": -1.41,
  "corr": {
@@ -459,7 +459,7 @@
   },
   {
    "gate": "results within 2 SE of the close",
-   "value": "ROI -2.1% vs -0.8% (SE 4.7)",
+   "value": "ROI -1.9% vs -0.8% (SE 4.7)",
    "pass": true
   }
  ],
@@ -596,7 +596,7 @@
    "label": "CBB total",
    "sport": "cbb",
    "mk": "total",
-   "n": 95,
+   "n": 96,
    "clvN": 95,
    "clvRet": -0.0254,
    "clvT": -2.48,
@@ -686,15 +686,15 @@
    "clvT": -3.6,
    "clv": 0.09,
    "beat": 0.271,
-   "settled": 69,
-   "w": 37,
+   "settled": 70,
+   "w": 38,
    "l": 32,
    "p": 0,
-   "roi": 0.0989,
-   "roiT": 0.73,
-   "profit": 2.29,
-   "risked": 61.5,
-   "yield": 0.0373
+   "roi": 0.1064,
+   "roiT": 0.79,
+   "profit": 2.45,
+   "risked": 61.75,
+   "yield": 0.0397
   },
   {
    "id": "nflprops-prop",
@@ -720,6 +720,29 @@
  ],
  "open": [
   {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401921886",
+   "k": "2026-12-10T01:30:00Z",
+   "slate": "cbb:2026-12-09",
+   "h": "Maryland",
+   "a": "Michigan State",
+   "mk": "total",
+   "side": "over",
+   "line": 140.5,
+   "price": -148,
+   "bet": "over 140.5 -148",
+   "placed": "2026-12-09T23:01:01Z",
+   "stake": 0.25,
+   "edge": 3.8,
+   "ev": 0.0095,
+   "event": null,
+   "pass": false,
+   "close": 143.5
+  }
+ ],
+ "recent": [
+  {
    "rule": "tennis-ml",
    "sport": "tennis",
    "id": "187752",
@@ -741,10 +764,12 @@
    "clvRet": 0.0456,
    "clv": 4.5,
    "beat": 1,
-   "close": 0.645
-  }
- ],
- "recent": [
+   "close": 0.645,
+   "score": "1-4 2-4 2-4",
+   "res": "w",
+   "ret": 0.6211,
+   "profit": 0.1553
+  },
   {
    "rule": "tennis-ml",
    "sport": "tennis",
@@ -2499,37 +2524,6 @@
    "res": "l",
    "ret": -1.0,
    "profit": -2.0
-  },
-  {
-   "rule": "nba-total",
-   "sport": "nba",
-   "id": "401909958",
-   "k": "2026-11-10T02:00:00Z",
-   "slate": "nba:2026-11-09",
-   "h": "PHX",
-   "a": "SA",
-   "mk": "total",
-   "side": "under",
-   "line": 228.5,
-   "price": -100.0,
-   "bet": "under 228.5 -100",
-   "placed": "2026-11-09T03:07:10Z",
-   "stake": 3.5,
-   "edge": 4.7,
-   "ev": 0.0341,
-   "event": null,
-   "pass": false,
-   "clvRet": 0.1328,
-   "clv": 3.0,
-   "beat": 1,
-   "close": 225.5,
-   "score": [
-    122.0,
-    96.0
-   ],
-   "res": "w",
-   "ret": 1.0,
-   "profit": 3.5
   }
  ],
  "ledger": [
@@ -18214,8 +18208,33 @@
    "clvRet": 0.0456,
    "clv": 4.5,
    "beat": 1,
-   "close": 0.645
+   "close": 0.645,
+   "score": "1-4 2-4 2-4",
+   "res": "w",
+   "ret": 0.6211,
+   "profit": 0.1553
+  },
+  {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401921886",
+   "k": "2026-12-10T01:30:00Z",
+   "slate": "cbb:2026-12-09",
+   "h": "Maryland",
+   "a": "Michigan State",
+   "mk": "total",
+   "side": "over",
+   "line": 140.5,
+   "price": -148,
+   "bet": "over 140.5 -148",
+   "placed": "2026-12-09T23:01:01Z",
+   "stake": 0.25,
+   "edge": 3.8,
+   "ev": 0.0095,
+   "event": null,
+   "pass": false,
+   "close": 143.5
   }
  ],
- "checked": "2026-12-09T21:06:50Z"
+ "checked": "2026-12-09T23:01:21Z"
 }
