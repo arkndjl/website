@@ -609,6 +609,38 @@ def us_matches(S0, S1):
         list(ex.map(one, todo))
 
 
+XG_MIN, AVZ_MIN_N = 0.9, 20
+
+
+def model_inputs(g):
+    """the game model's live inputs against what its fit saw (soccer_games.input_cover, written on every run): a league
+    whose recent matches mostly lack team xG (every fit season had it on every match) or an injury term that reads 0 on
+    every scored match still to play is a stand-in the fit never saw. Problems listed."""
+    bad = []
+    cov = (g or {}).get('inputs')
+    if not cov:
+        return ['soccer game model: no input coverage on data/soccer_games.json']
+    for lg, (n, k, last) in sorted((cov.get('xg') or {}).items()):
+        if n >= 10 and k < XG_MIN * n:
+            src = 'Understat' if lg in US_LG else 'FotMob'
+            bad.append(f'soccer game model: {lg} xG on {k} of {n} matches in the last {cov.get("days")} days '
+                       f'({src}; last {last or "none"})')
+    av = cov.get('avz')
+    if av and av[1] >= AVZ_MIN_N and av[0] == 0:
+        bad.append(f'soccer game model: injury term 0 on all {av[1]} scored matches to play (Understat line-ups stale)')
+    return bad
+
+
+def _inputs_test():
+    ok = {'inputs': {'days': 30, 'xg': {'eng.1': [40, 40, '2026-12-08'], 'ned.1': [30, 29, '2026-12-07']}, 'avz': [12, 40]}}
+    assert model_inputs(ok) == []
+    down = {'inputs': {'days': 30, 'xg': {'eng.1': [40, 0, None], 'ned.1': [5, 0, None]}, 'avz': [0, 40]}}
+    b = model_inputs(down)
+    assert len(b) == 2 and 'eng.1' in b[0] and 'Understat' in b[0] and 'injury' in b[1], b
+    assert model_inputs({}) and model_inputs({'inputs': {'xg': {}, 'avz': None}}) == []
+    print('soccer_data model inputs ok')
+
+
 def check(max_h=30):
     """soccer.yml's last step: the run ends red when a FotMob-fed output did not move (FotMob's API went 401 on Dec 1
     2026 and every step stayed green for a week while writing nothing). Problems listed, exit 1 if any."""
@@ -634,6 +666,7 @@ def check(max_h=30):
     if w and w.get('stale') and not w.get('fmg'):
         bad.append('soccer GAR: Understat behind in ' + ', '.join(x['lg'] for x in w['stale'])
                    + ' and the FotMob stand-in is off')
+    bad += model_inputs(load(os.path.join(ROOT, 'data/soccer_games.json')) if os.path.exists(os.path.join(ROOT, 'data/soccer_games.json')) else None)
     for b in bad:
         print('::error::' + b)
     print('soccer sources:', 'ok' if not bad else f'{len(bad)} problem(s)')
@@ -641,6 +674,8 @@ def check(max_h=30):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--test-inputs']:
+        _inputs_test(); sys.exit(0)
     if sys.argv[1:] == ['--check']:
         sys.exit(0 if check() else 1)
     what, a, b = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
