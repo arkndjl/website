@@ -4482,6 +4482,23 @@
    "trigger": "the 2027-28 seasons are final, with the Dec 2026 builder rows (P(back) and class) kept from the board vintages",
    "gate": "the chain on P(back) against the chain on class rates, origin 2026-27 frozen, next-season strength z squared error, t <= -2 clustered by team; until then the lead decides which the live chain serves",
    "run_hint": "python3 scripts/research/team_years_nov28/test.py cfb|cbb"
+  },
+  {
+   "key": "builder_novalue_prior",
+   "t": "Pro team builder: a value prior for players with no last full season (rookies, a season out)",
+   "sp": [
+    "NBA",
+    "NFL",
+    "NHL"
+   ],
+   "ar": "teams",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Dec 9 2026 audit: season_value / develop in scripts/pro_builder.py count a player with no last full season as 0 value in all three seasons ahead, 5.9% of NBA pay, 8.1% of NFL pay and 4.3% of NHL pay, which leans teams with lottery rookies toward REBUILD. A draft-FV or age prior was not tested.",
+   "due": "2027-07-15",
+   "est": 1,
+   "trigger": "2026-27 seasons final for NBA and NHL, NFL after its season: rookies' second-season value scored point in time",
+   "gate": "held-out next-season team value r or verdict right calls, t <= -2 against the zero prior"
   }
  ]
 }
