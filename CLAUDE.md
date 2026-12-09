@@ -85,6 +85,18 @@
   + = he has him higher, like Δ IND) from the live board. Earlier boards are never compared (the model today is not the model then).
   Every column is sortable, filters only Pos / Team, no stat toggles, columns every row has.
 
+## Resumes (about / contact > resume.exe; Noah, Dec 8)
+
+- Two one-page resumes, finance and baseball R&D, as PDF and DOCX in `static/resume/`, built by `scripts/resume_build.py` from his own
+  text in `data/resume/finance.json` and `mlb_rd.json` (contact lines in `header.json`: no phone, Noah's call) on his own layout
+  (`scripts/data/resume/template.docx`). The resumes keep his original style: the one thing on the site allowed off-theme (Noah, Dec 8).
+- Order and priority are his: each file keeps his section and bullet order for its audience; a bullet's `drop` (higher = cut first)
+  says what goes when a page runs over (finance cuts food service, service, misc, work, then Publishing; baseball R&D cuts food service,
+  service, work, misc, then NIL contracts). Bullets with no `drop` are never cut. The fit tightens line spacing first, then cuts.
+- Live numbers are placeholders (`{x_followers}`, floored to 500s) filled from the site's files; process-refresh.yml rebuilds only
+  when a source or a number changed (`--need`), installing LibreOffice on those runs. New work goes in with each PROCESS #N refresh,
+  only from Noah's own words and the live sites, placed by audience priority. `--test` in the build gate.
+
 ## ARKLIBRARY (content/arklibrary.md)
 
 - Keep music artists and albums in sync: when an album is added to `albums.exe`, add its artist
