@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-09T21:06:28Z",
+ "asof": "2026-12-09T21:11:13Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-12-09T16:31:27Z",
-  "ageH": 4.6,
+  "ageH": 4.7,
   "stale": false
  },
  "picks": [],
@@ -220,6 +220,22 @@
    "tm": 39.2
   },
   {
+   "id": "2026_14_CHI_MIA",
+   "sport": "nfl",
+   "kick": "2026-12-13T18:00:00Z",
+   "home": "MIA",
+   "away": "CHI",
+   "mk": "total",
+   "side": "over",
+   "line": 40.5,
+   "price": -123.0,
+   "edge": 2.6,
+   "x": null,
+   "why": "total market off",
+   "m": -15.9,
+   "tm": 43.1
+  },
+  {
    "id": "2026_14_LA_SF",
    "sport": "nfl",
    "kick": "2026-12-13T21:25:00Z",
@@ -234,22 +250,6 @@
    "why": "spread market off",
    "m": 4.0,
    "tm": 48.7
-  },
-  {
-   "id": "2026_14_CHI_MIA",
-   "sport": "nfl",
-   "kick": "2026-12-13T18:00:00Z",
-   "home": "MIA",
-   "away": "CHI",
-   "mk": "total",
-   "side": "over",
-   "line": 41.5,
-   "price": -103.0,
-   "edge": 1.6,
-   "x": null,
-   "why": "total market off",
-   "m": -15.9,
-   "tm": 43.1
   },
   {
    "id": "2026_14_IND_PHI",
@@ -328,9 +328,9 @@
   "2026_14_CHI_MIA": {
    "mk": "total",
    "side": "over",
-   "line": 41.5,
-   "price": -103.0,
-   "edge": 1.6,
+   "line": 40.5,
+   "price": -123.0,
+   "edge": 2.6,
    "ev": null,
    "units": 0.0,
    "home": "MIA",
@@ -534,7 +534,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 8649,
+  "snapshots": 8650,
   "buckets": [
    {
     "when": "24h+",
@@ -2950,7 +2950,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-09T21:06:28Z",
+ "checked": "2026-12-09T21:11:13Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
