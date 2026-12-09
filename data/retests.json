@@ -4418,6 +4418,21 @@
    "t": "CBB game model: overtime as a regulation tie, holiday home court, letdown and lookahead spots, win-chance sd by pace",
    "was": "Dec 9 2026 (round2.py): overtime games as regulation ties in the efficiency solve passed held out (t -2.06) and not on 2016-20 (t -.17); home court from Dec 16 to Jan 5 (tune t -.23, held 2.26); the spots pair passed as first written (tune t -2.25, held -2.78) only because the lookahead column counted bracket games a team reaches by winning, and failed once it read scheduled campus games only (tune t .30, held 1.15; letdown alone tune t 1.00); the sd scaled by expected total (log loss tune t -.49).",
    "trigger": "the 2026-27 season on file"
+  },
+  {
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "games",
+   "kind": "deferred",
+   "how": "hand",
+   "due": "2026-12-23",
+   "gate": "big five 2024-26 held out: FotMob team xG in Understat's place no worse than Understat (paired t by match day < 1) and better than no xG (t <= -2)",
+   "run_hint": "pull FotMob match pages for the big five 2021-26 (soccer_data.fm_xg with the big five added), then soccer_fmxg_research.py on BIG5 with the 'x' side rating",
+   "key": "soccer_big5_fotmob_xg",
+   "t": "Soccer game model: FotMob team xG for big-five matches Understat no longer covers",
+   "was": "Dec 9 2026 (audit): Understat has served a maintenance page since Nov 1 2026, so every big-five match since is rated without xG (every fit season had it on 100% of matches) and the injury term reads 0 once its line-ups are 30 days old. FotMob already stands in for player GAR; the game model's 'x' rating was never tested on FotMob xG in the big five. Not run: the FotMob big-five history is not cached here.",
+   "trigger": "Understat still down on the due date, or the FotMob big-five xG history pulled"
   }
  ]
 }
