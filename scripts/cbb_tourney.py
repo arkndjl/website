@@ -206,7 +206,9 @@ def team_rating(net, T, tau, elo, gm, teams, coef, md=None, gc=None):
 
 
 def home_edge(coef, conf_game, h):
-    return coef.get('home', 3.0) + coef.get('bpi', 0.0) * C.BPI_HOME + coef.get('confh', 0.0) * conf_game + coef.get('alt', 0.0) * (h in C.ALT)
+    # no home weight next to a bpi weight: the stand-in (eff + BPI_HOME at home) carries the whole edge, so the default is 0
+    # there (a flat 3 on top made it 7.7 under the Nov 23 weights; Dec 9 2026)
+    return coef.get('home', 0.0 if coef.get('bpi') else 3.0) + coef.get('bpi', 0.0) * C.BPI_HOME + coef.get('confh', 0.0) * conf_game + coef.get('alt', 0.0) * (h in C.ALT)
 
 
 # quadrant cut lines on rank (the NCAA's NET quadrants): Q1 / Q2 upper bounds by site, from the team's side

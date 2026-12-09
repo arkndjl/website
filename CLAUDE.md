@@ -429,6 +429,25 @@
   `horizon_nfl`, `horizon_nba`, `horizon_nhl`, `horizon_soccer`). Study `scripts/research/horizon_dec02/` (`prereg.md` first; the held
   seasons take their own level and same-day miss, so a stale miss cannot pass as distance). Season sims already draw rating change.
 
+## CBB game model: served on the inputs it was fit on (Dec 9)
+
+- Two inputs had drifted from the footing their weights were fit on, found by setting this season's live inputs beside their
+  history (`scripts/research/cbb_prior_fv_dec09/`, `cbb_bpi_refit_dec09/`, `prereg.md` first in each). The prior's `fvtop` read the
+  board's FV models of the day while its weights were fit on the Oct 30 models: `cbb_games.player_fv` now reads a frozen copy
+  (`scripts/data/cbb_prior_fvfit.json`). A history rebuilt on newer models replaces that file and refits the prior in the same
+  change (the rebuild with every current driver lost held out, retest `cbb_prior_fv_full`).
+- The Nov 23 refit ran with no ESPN forecast cache (`scripts/.cache/cbb/bpi`, unpacked from the shared folder's
+  team-models/cbb_bpi_cache.tgz): `bpi` was its stand-in on every row, `home` dropped as collinear, and the weights (eff -.54, bpi
+  1.56) were served with real forecasts for 16 days. Replayed on past seasons that state cost .49 a lined game (t 22.6); the live
+  gap to the close was .45. Weights refit with the forecasts in and `home` back (eff .71, home 3.30, bpi .31; tune t -3.44, held
+  lined 9.040 to 9.026, t -3.29). That refit had no Barttorvik game logs: inj, pinj and the fit file's test blocks stay the Nov 23
+  fit's until the full refit (retest `cbb_bpi_input_full_data`; `bpiRefit` in data/cbb_games_fit.json says so).
+- Guards: `cbb_games.py --fit` stops under 90% forecast coverage (`bpi_cover`, `CBB_NO_BPI=1` fits with the forecast out), and
+  `--smoke` (build gate) fails a fit that carries `bpi` without `home` and any live prior input off its history by half an sd
+  (`prior_drift`). `cbb_tourney.home_edge` no longer adds a flat 3 when the fit has no home weight.
+- Rule (all sports): an input with a stand-in or a model it reads from another file is fit and served the same way, and the fit
+  records which it saw. The other game models are checked the same way under retest `game_input_drift_gate`.
+
 ## CBB live FV maps (Dec 2)
 
 - The live board's two score-to-grade maps are `data/cbb_live_cal.json` (`pre`, `end`), fit by hand by `scripts/cbb_live_cal.py` on

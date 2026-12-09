@@ -86,6 +86,8 @@ ATT_K, ATT_MID, EMPTY = 3.0, 1.43, {2021}
 # its time machine adds nothing (r .95 with eff; 2016-20 t +3.0)
 BPI = {}
 BPI_HOME = 3.0
+BPI_MIN_COVER = 0.9                       # fit() stops under this share of games with a forecast (bpi_cover)
+_BPI_COVER = None
 # gc (team model idea 8, scripts/control_ratings.py): the home-minus-away game-control rating before the game (the
 # time-weighted mean of each game's win probability from score and clock, opponent-adjusted by ridge, last season's
 # rating carried whole), filled by load_all from scripts/data/cbb_control_hist.json.gz and live by cbb_games_live;
@@ -97,6 +99,16 @@ BPI_HOME = 3.0
 # so most of the gain is the multi-season memory; control edges the margin twin on tuning. Forward selection from
 # scratch puts the rating in first and then drops bpi, which is worse on lined games
 GC = {'gc': {}, 'gm': {}}
+
+
+def bpi_cover(games):
+    """share of finished games that carry an ESPN forecast written before the tip. A fit run with the forecast cache
+    missing (scripts/.cache/cbb/bpi, not in the repo) reads the stand-in on every row: bpi turns into eff + 3 x home,
+    home comes out collinear and is dropped, and the weights no longer fit the real forecasts the live build serves.
+    The Nov 23 2026 refit did exactly that and ran live for 16 days (scripts/research/cbb_bpi_refit_dec09)"""
+    fin = [g for g in games if g.get('hs') is not None]
+    ok = sum(1 for g in fin if (v := BPI.get(str(g.get('id', '')))) and v[1] is not None and v[0] and v[0][:16] <= g['date'][:16])
+    return ok / len(fin) if fin else 0.0
 
 
 def bpi_x(g, x):
@@ -604,12 +616,18 @@ FV_CANDS = ['fvw', 'fvfr', 'fvtop', 'bpm3w', 'agew']
 
 
 def player_fv(feats, grp):
-    """E[FV] from the board's model (data/cbb_fit.json): the same continuation ladder fetch_cbb.py scores"""
+    """E[FV] for the prior's roster FV terms (fvtop, fvfrm), from the board's models as they stood when those terms'
+    history was built (scripts/data/cbb_prior_fvfit.json, Oct 30 2026), not the board's models of the day. Read from
+    data/cbb_fit.json it moved with every board refit while the history it was weighted on stayed put: after the
+    Nov 3 and Nov 26 returner refits (ht_g, splus, pxpm kept, none of them fed here) the live fvtop averaged .87
+    (sd 1.41) against the 2.16 (sd 3.30) the weights were fit on, and the rosters with the most FV started up to 4
+    points per 100 low all season (scripts/research/cbb_prior_fv_dec09, Dec 9 2026). A rebuild of the history on
+    newer models replaces this file and refits the prior in the same change (prior_drift() is the build gate's check)"""
     global _FVFIT
     try:
         _FVFIT
     except NameError:
-        _FVFIT = json.load(open(os.path.join(ROOT, 'data', 'cbb_fit.json')))['models']
+        _FVFIT = json.load(open(os.path.join(HERE, 'data', 'cbb_prior_fvfit.json')))['models']
     m = _FVFIT[grp]
     z = []
     for k, mu, sd in zip(m['kept'], m['mean'], m['sd']):
@@ -811,6 +829,30 @@ def team_fv_live(d, bt, season):
         out[t] = {'fvtop': round(sum(es) / len(es) - 20, 3) if es else 0.0, 'agew': round(f['agen'] / f['aged'] - 21, 3) if f['aged'] else 0.0,
                   'fvfrm': round(f['fvfrm'], 3)}
     return out
+
+
+DRIFT_F = ['retmin', 'tr', 'trmin', 'fvtop', 'agew', 'tenure', 'rret', 'fvfrm', 'trdn', 'cres']
+
+
+def prior_drift(season, live=None, mean_tol=0.5, sd_lo=0.6, sd_hi=1.6):
+    """the live prior's roster inputs against the last history season's (scripts/data/cbb_team_prior.json), the values
+    the prior weights were fit on: a list of (input, live mean, live sd, history mean, history sd) for every input
+    whose D-I mean sits over mean_tol history sds away or whose sd is outside sd_lo-sd_hi of the history's. An input
+    built one way in history and another way live fails here before it reaches a rating (python3 scripts/cbb_games.py
+    --smoke, the build gate)"""
+    if live is None:
+        live = team_prior_live(season, bt_map(load_hist()))[0]
+    H = json.load(open(TPRIOR))
+    ref = H[str(max(int(y) for y in H if int(y) < season and len(H[y]) > 300))]
+    bad = []
+    for k in DRIFT_F:
+        a = np.array([f[k] for f in live.values() if f.get(k) is not None], float)
+        b = np.array([f[k] for f in ref.values() if f.get(k) is not None], float)
+        if len(a) < 300 or len(b) < 300 or not b.std():
+            bad.append((k, None, None, None, None)); continue
+        if abs(a.mean() - b.mean()) > mean_tol * b.std() or not sd_lo <= a.std() / b.std() <= sd_hi:
+            bad.append((k, round(float(a.mean()), 3), round(float(a.std()), 3), round(float(b.mean()), 3), round(float(b.std()), 3)))
+    return bad
 
 
 # ---------------------------------------------------------------- ratings
@@ -1505,6 +1547,14 @@ def fit():
     t0 = time.time()
     games, btname, d1s, tprior, avs = load_all()
     print('loaded', len(games), f'{time.time() - t0:.0f}s', flush=True)
+    global _BPI_COVER
+    _BPI_COVER = bpi_cover(games)
+    if os.environ.get('CBB_NO_BPI') and 'bpi' in CANDS:
+        CANDS.remove('bpi')
+    if _BPI_COVER < BPI_MIN_COVER and not os.environ.get('CBB_NO_BPI'):
+        sys.exit(f'cbb fit: only {_BPI_COVER:.0%} of games carry an ESPN forecast (the cache, scripts/.cache/cbb/bpi, is missing or thin). '
+                 'A fit on the stand-in does not hold for the forecasts served live: unpack the cache '
+                 '(python3 scripts/public_ratings.py --cbb-bpi rebuilds it), or set CBB_NO_BPI=1 to fit with the forecast out')
 
     def score(P, feats):
         W, rows = run_walk(P, games, tprior, btname, d1s, avs)
@@ -1741,6 +1791,7 @@ def report():
            'prior': {k: round(float(v), 4) for k, v in pc.items()}, 'priorTest': pr_test,
            'test': test, 'bySeason': by_season, 'calib': cal, 'select': cand_log, 'drop': drop_log,
            'grid': log, 'seasons': [SCORE0, LAST], 'tune': [SCORE0, TUNE_END]}
+    out['bpiCover'] = None if _BPI_COVER is None else round(_BPI_COVER, 3)
     if os.path.exists(FIT):
         # the FV tests (--fv-test) run apart from the fit; keep their record
         out.update({k: v for k, v in json.load(open(FIT)).items() if k.startswith('fvTest')})

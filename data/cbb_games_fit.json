@@ -27,6 +27,7 @@
  "feats": [
   "eff",
   "elo",
+  "home",
   "gc",
   "inj",
   "confh",
@@ -36,26 +37,28 @@
   "mdis"
  ],
  "coef": {
-  "eff": -0.5435,
-  "elo": -0.0035,
-  "gc": 3.9673,
+  "eff": 0.7115,
+  "elo": -0.1033,
+  "home": 3.3008,
+  "gc": 3.5798,
   "inj": 0.4638,
-  "confh": -1.6364,
-  "hatt": 0.5004,
-  "bpi": 1.5554,
+  "confh": -1.5277,
+  "hatt": 0.3343,
+  "bpi": 0.3124,
   "pinj": 0.5281,
-  "mdis": 0.5552
+  "mdis": 0.6426
  },
  "t": {
-  "eff": -14.9,
-  "elo": -0.4,
-  "gc": 12.3,
+  "eff": 43.4,
+  "elo": -11.4,
+  "home": 29.1,
+  "gc": 10.8,
   "inj": 11.2,
-  "confh": -14.1,
-  "hatt": 6.9,
-  "bpi": 48.0,
+  "confh": -13.1,
+  "hatt": 4.6,
+  "bpi": 22.6,
   "pinj": 6.3,
-  "mdis": 22.1
+  "mdis": 25.2
  },
  "tcoef": {
   "efft": 1.0012,
@@ -72,13 +75,14 @@
   "tdis"
  ],
  "coef0": {
-  "eff": -0.6573,
-  "elo": -0.0014,
-  "gc": 3.654,
+  "eff": 0.7055,
+  "elo": -0.093,
+  "home": 3.6834,
+  "gc": 3.2105,
   "inj": 0.4807,
-  "confh": -1.9231,
-  "hatt": 0.4522,
-  "bpi": 1.6499,
+  "confh": -1.8517,
+  "hatt": 0.27,
+  "bpi": 0.2949,
   "pinj": 0.4728
  },
  "tcoef0": {
@@ -1228,5 +1232,65 @@
    "t": 1.7,
    "heldT": 0.93
   }
- ]
+ ],
+ "bpiRefit": {
+  "date": "2026-12-09",
+  "why": "the Nov 23 fit ran with no ESPN forecast cache (bpi was the stand-in on every row, home dropped as collinear) and was served with real forecasts",
+  "from": "scripts/research/cbb_bpi_refit_dec09/test.py (arm real): every weight but inj and pinj refit on 2015-26 with the forecasts in, no Barttorvik game logs; inj, pinj and the test blocks below are the Nov 23 fit's",
+  "cover": {
+   "2014": 0.998,
+   "2015": 0.999,
+   "2016": 0.999,
+   "2017": 0.999,
+   "2018": 0.999,
+   "2019": 0.985,
+   "2020": 1.0,
+   "2021": 0.984,
+   "2022": 0.995,
+   "2023": 1.0,
+   "2024": 1.0,
+   "2025": 0.926,
+   "2026": 0.993
+  },
+  "before": {
+   "feats": [
+    "eff",
+    "elo",
+    "gc",
+    "inj",
+    "confh",
+    "hatt",
+    "bpi",
+    "pinj",
+    "mdis"
+   ],
+   "coef": {
+    "eff": -0.5435,
+    "elo": -0.0035,
+    "gc": 3.9673,
+    "inj": 0.4638,
+    "confh": -1.6364,
+    "hatt": 0.5004,
+    "bpi": 1.5554,
+    "pinj": 0.5281,
+    "mdis": 0.5552
+   },
+   "coef0": {
+    "eff": -0.6573,
+    "elo": -0.0014,
+    "gc": 3.654,
+    "inj": 0.4807,
+    "confh": -1.9231,
+    "hatt": 0.4522,
+    "bpi": 1.6499,
+    "pinj": 0.4728
+   }
+  },
+  "heldLined": {
+   "standIn": 9.0396,
+   "servedAsLive": 9.5291,
+   "refit": 9.0263,
+   "t": -3.29
+  }
+ }
 }
