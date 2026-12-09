@@ -51,6 +51,15 @@ Run after the CFB result, so post hoc and held to both halves: the same arm on t
 2017-20, held 2021-25). FPI: tune t -.59, held -1.49. nfelo: tune t -1.23, held -2.00. Neither shipped (retest
 `nfl_rank_public_stack`).
 
+## After FPI: the market (cfb_market.py, Dec 9, Noah's ask to widen the margin over FPI)
+
+The live ranking is a x own rating + b x FPI + the market gap (MDIS, a running gap of the close over the game model's
+margin, k .2). In the ranking's margin at weights from the seasons before, lined games 2024-25: FPI alone 12.265, own +
+FPI 12.211, the live form 12.101 (t -3.52 on own + FPI, t -2.97 against FPI), the close 11.925. Arms, each picked on
+2018-21 beside the own rating and read on the later seasons: a ridge rating on the season's earlier closes in the
+running gap's place (lam .25 to 8; t .77 against it on 2024-25, t -1.20 on top of it) and the running gap at k .1, .3,
+.4, .5 (none better; .4 and .5 worse). Nothing shipped; retest `cfb_rank_market_form`.
+
 ## Files
 
     core.py              the curve, the tables, the baselines, the stack arm

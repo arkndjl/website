@@ -4559,6 +4559,21 @@
    "due": "2027-07-01",
    "trigger": "after the 2026-27 seasons; sooner with a dated public NBA or NHL rating history (a paid archive Noah buys, or Massey's CFB file past 2021)",
    "gate": "descriptive: the same tables with the new season"
+  },
+  {
+   "key": "cfb_rank_market_form",
+   "t": "CFB ARK Ranking: a ridge market rating or another speed for the market gap",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 9 2026: the live ranking (own + FPI + the running market gap) reads 12.101 on 2024-25 lined games against FPI 12.265 (t -2.97) and the close 11.925. A ridge rating on earlier closes in the gap's place t .77, on top of it t -1.20; k .1 to .5 none better than .2.",
+   "due": "2027-02-01",
+   "trigger": "after the 2026 CFB season",
+   "gate": "picked on tune, held lined MAE of the ranking's margin t <= -2 against the live form",
+   "run_hint": "scripts/research/rank_vs_public_dec09/cfb.mjs then cfb_market.py"
   }
  ]
 }

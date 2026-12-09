@@ -487,6 +487,9 @@
   12.338 to 12.208 (t -1.90), so retest `cfb_rank_fpi_confirm` reads it again with 2026. The study's ARK row is the ranking on its
   own inputs (`teamX` and the `HOOK` in cfb_model.mjs are its research hook, a no-op on a live run).
   The same arm on the NFL ranking failed (nfelo held t -2.00 with tune -1.23, FPI -1.49; retest `nfl_rank_public_stack`).
+- The live CFB form against FPI (`cfb_market.py`, `marketArm` in the research file): own + FPI + the running market gap reads 12.101
+  on 2024-25 lined games, FPI alone 12.265 (t -2.97), the close 11.925. A ridge rating on earlier closes and other speeds for the
+  gap (k .1 to .5) failed against it (retest `cfb_rank_market_form`).
 
 ## CBB live FV maps (Dec 2)
 
