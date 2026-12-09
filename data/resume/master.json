@@ -84,7 +84,7 @@
    "items": [
     {
      "org": "Agentiq Sports",
-     "sub": "Data Science Consultant",
+     "sub": "Data Scientist",
      "dates": "October 2026 – Present",
      "rank": {
       "finance": 0,
@@ -137,9 +137,14 @@
        "id": "playslugger-com",
        "label": "playslugger.com",
        "in": {
-        "finance": {}
+        "finance": {},
+        "mlb_rd": {
+         "text": "Conceived and designed a daily baseball trivia game for Agentiq that scores answers by rarity, with a 400-question bank and a minor league prospect set; 5,140 players in its first week.",
+         "drop": 5.5
+        },
+        "full": {}
        },
-       "text": "Lead product design for a daily baseball trivia game built to bring new users to Agentiq."
+       "text": "Conceived, designed and led the front end of a daily baseball trivia game that scores answers by rarity, built to bring new fans to Agentiq; 5,140 players and 285 shared box scores in its first week after the December 3, 2026 launch."
       },
       {
        "id": "audit",
@@ -148,6 +153,70 @@
         "mlb_rd": {}
        },
        "text": "Found calibration errors and target leakage in the legacy valuation model."
+      },
+      {
+       "id": "slugger-game-design",
+       "label": "Slugger game design",
+       "text": "Wrote the original outline, then led game design and the front end from the first prototypes through launch, alongside the engineers who built the Supabase game server.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "slugger-scoring",
+       "label": "Slugger scoring",
+       "text": "A swing's power comes only from how rare the answer is; runs accumulate over five at-bats with the bases carrying over, against Par, a simulated typical player, with ties going to total feet.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "slugger-questions",
+       "label": "Slugger questions",
+       "text": "Wrote the question rules and helped build a bank of about 400 questions and a prospect set limited to affiliated minor league clubs, refreshed each preseason, with year answers and genuinely hard questions kept out on purpose.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "slugger-look",
+       "label": "Slugger look",
+       "text": "Pixel art newspaper box score in a single typeface, all 30 MLB parks rotating one a day under live skies built from the real sun position and weather, and a rarity color ladder that escalates the effects and sound.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "slugger-announcer",
+       "label": "Slugger announcer",
+       "text": "Recorded about 80 takes of my own voice through a crunchy retro chain, so a base hit, a grand slam and a perfect inning each get their own call and no line plays twice in a row.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "slugger-workflow",
+       "label": "Slugger workflow",
+       "text": "Shipped front end changes through the team's pull request process, one topic a branch, with every review note folded in before merge.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "slugger-launch",
+       "label": "Slugger launch",
+       "text": "Cut the launch trailer, the social videos from captured gameplay and the week one numbers graphic; my own post on day two started the first real wave of players.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "slugger-first-week",
+       "label": "Slugger first week",
+       "text": "5,140 people played from December 3 to December 9, 3,310 of them finished an inning and 285 shared their box score.",
+       "in": {
+        "full": {}
+       }
       }
      ],
      "order": {
@@ -162,20 +231,29 @@
        "x-tar-expected-topend-athlete-revenue",
        "data",
        "model",
-       "audit"
+       "audit",
+       "playslugger-com"
       ],
       "full": [
        "x-tar-expected-topend-athlete-revenue",
        "data",
        "model",
        "audit-and-reporting",
-       "playslugger-com"
+       "playslugger-com",
+       "slugger-game-design",
+       "slugger-scoring",
+       "slugger-questions",
+       "slugger-look",
+       "slugger-announcer",
+       "slugger-workflow",
+       "slugger-launch",
+       "slugger-first-week"
       ]
      }
     },
     {
      "org": "Driveline Baseball",
-     "sub": "Baseball Operations Analyst",
+     "sub": "Baseball Operations, R&D",
      "dates": "October 2026 – Present",
      "rank": {
       "finance": 1,

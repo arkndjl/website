@@ -1,6 +1,6 @@
 +++
 title = "about me/contact"
-description = "about and contact for arkndjl (Noah Dengler), New York City: Baseball Operations Analyst at Driveline, Data Science Consultant at Agentiq Sports, NYU economics student, founder and lead developer of eephus.io, builder of arkndjl.net and ARKBOARD. Email, Instagram, X, LinkedIn and other links."
+description = "about and contact for arkndjl (Noah Dengler), New York City: Baseball Operations, R&D at Driveline, Data Scientist at Agentiq Sports, NYU economics student, founder and lead developer of eephus.io, builder of arkndjl.net and ARKBOARD. Email, Instagram, X, LinkedIn and other links."
 draft = false
 +++
 
@@ -9,11 +9,11 @@ draft = false
 {{< desk >}}
 
 {{< winpane title="experience.exe" icon="arkboard" status="current" >}}
-**Driveline** :: Baseball Operations Analyst :: october 2026 - present
+**Driveline** :: Baseball Operations, R&D :: october 2026 - present
 
 - projects: Alchemy Lab
 
-**Agentiq Sports** :: Data Science Consultant :: october 2026 - present
+**Agentiq Sports** :: Data Scientist :: october 2026 - present
 
 - projects: [playslugger.com](https://playslugger.com)
 {{< /winpane >}}
