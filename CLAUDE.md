@@ -469,6 +469,24 @@
   `cbb_spots_ot_break`). A column built from a team's next game counts only games on the schedule beforehand: inside a bracket
   the next game exists only for the winner, and the lookahead column passed on that leak until it was read without it.
 
+## ARK Rankings against the public ratings (NHL, NBA, NFL, CFB; Dec 9)
+
+- `scripts/research/rank_vs_public_dec09/` (`prereg.md` first; `core.py`, then `nhl.py`, `nba.py`, `nfl.py`, `cfb.mjs` + `cfb.py`) ->
+  `data/rank_vs_public_research.json`: the CBB rank comparison for the other four. Every system is read from its ranks alone on
+  one curve, ours rebuilt each morning from the game model's team parts at weights fit on the seasons before, scored on lined
+  games through 2025-26 (NFL and CFB 2025). NHL (log loss): ARK .6677, SRS .6765 (t 6.21); the game model .6610 against MoneyPuck
+  .6637. NBA: ARK 10.430, SRS 10.674; 2015-18 ARK 9.801, 538 CARM-Elo 9.883 (t 2.16). NFL: ARK 10.073, nfelo 10.076 (level),
+  ESPN FPI 10.190 (t 2.11). CFB 2017-21: FPI 12.844, Sagarin 12.896, ARK 12.902; 2017-18 SP+ 12.948 against 12.893; AP 14.5.
+  The NBA and NFL rankings hold a market rating (each also scored without it); NHL and CFB hold none.
+- A public system is in only with a history nobody rewrote after the games (the list and what is left out are in prereg.md).
+  Massey's CFB file (Kaggle masseyratings/rankings, `scripts/.cache/cfb/vs_public/massey/cf<year>.csv`), nfelo's csv and the 538
+  archives are never committed. Cards: `gfx.py <outdir> <tag> [sport]` (4:5 and 16:9, from the research file).
+- The CFB ARK Ranking reads ESPN FPI (Noah, Dec 9): rating = a x own rating + b x FPI of the latest run, a and b the game model's
+  stack weights (`stackRate` / `rankStack` in cfb_model.mjs; `ratingOwn` keeps the rating on its own inputs). cfb_rank.mjs scales
+  each part by a and adds the `fpi` part (FPI column, `fpiUsed`). Registered arm `cfb_rank_team_fpi`: held 2023-25 12.483 to 12.348
+  (t -2.30); the shipped form on 2024-25 12.338 to 12.208 (t -1.90), so retest `cfb_rank_fpi_confirm` reads it again with 2026.
+  The same arm on the NFL ranking failed (nfelo held t -2.00 with tune -1.23, FPI -1.49; retest `nfl_rank_public_stack`).
+
 ## CBB live FV maps (Dec 2)
 
 - The live board's two score-to-grade maps are `data/cbb_live_cal.json` (`pre`, `end`), fit by hand by `scripts/cbb_live_cal.py` on

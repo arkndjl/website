@@ -714,6 +714,15 @@ function features(r, st, fbs) {
     if (k === 'drv') return st.eff.ex?.drv ? driveMargin(st.eff.ex.drv, id(r.h), id(r.a), r.n ? 0 : 1) : 0;
     const m = st.eff.ex?.[k]; if (!m) return 0; const n = t => exNet(k, m, id(t)); return (n(r.h) - n(r.a)) * CAND[k].x; })];
 }
+// a team's own part of each input, in FEATS order (context inputs 0): the ranking's parts, as rateAll weights them.
+// HOOK (research only, scripts/research/rank_vs_public_dec09/cfb.mjs): week(S, w, st, fbs) from walk(), fit(S, beta)
+// from the walk-forward loop; null in every build
+let HOOK = null;
+function teamX(st, t, S) {
+  const x = [((st.elo[t] ?? 1500) - 1500) / 25, ((st.eff.ppa.O[t] ?? 0) - (st.eff.ppa.D[t] ?? 0)) * 65, 0, 0, 0, 0, 0, 0, st.st?.[t] ?? 0];
+  return [...x, ...EXTRA.map(k => { if (k === 'drv') return st.eff.ex?.drv ? driveMargin(st.eff.ex.drv, t, '-', 0) : 0;
+    if (CAND[k].team) return CAND[k].team(S, t) * CAND[k].x; const m = !CAND[k].ctx && st.eff.ex?.[k]; return m ? exNet(k, m, t) * CAND[k].x : 0; })];
+}
 function totalOf(r, st, fbs) {
   const id = t => fbs.has(t) ? t : FCS, { ppp, pace } = st.eff;
   const plays = (o, d, s) => pace.mu + (pace.O[id(o)] ?? 0) + (pace.D[id(d)] ?? 0) + pace.h * s;
@@ -737,6 +746,7 @@ function walk(rows, effBy, fbsBy, priors, P, seasons, finals, talBy = {}, stBy =
       const st = { elo, eff: ratingsAt(effBy[S], w, prior, P, EXTRA, finals[S - 1]?.eff), tal: talBy[S], st: stAt(stBy[S] || [], w, stPrior[S]),
         fcsm: EXTRA.includes('fcsm') ? fcsmAt(before, finals[S - 1], fbs) : null };
       const id = t => fbs.has(t) ? t : FCS;
+      HOOK?.week?.(S, w, st, fbs);
       for (const r of games.filter(r => r.w === w && r.fbsGame)) out.push({ r, x: features(r, st, fbs), t: totalOf(r, st, fbs),
         sim: SIMTEST && r.done && st.eff.ex?.drv ? simGame(st.eff.ex.drv, id(r.h), id(r.a), r.n ? 0 : 1, 1000, SIMR) : null });
     }
@@ -1471,6 +1481,7 @@ export async function runModel(data, SEASON, opts = {}) {
       if (!HI?.wf && S < FP.from) continue;
       const tr = Ss.filter(s => s < S).flatMap(s => byS[s]), f = fitBeta(tr, FO), tt = HI?.wf ? fitTotals(tr, wx) : null;
       const stk = FP ? fpiStack(wf.map(q => ({ r: q.r, m: q.m0 })), FP.gap, S, FP.from) : null;
+      HOOK?.fit?.(S, f.beta, FEATS);
       const out = [];
       for (const p of byS[S]) if (p.r.done && p.r.fbsGame) {
         const m0 = dot(f.beta, [1, ...p.x]), g = stk ? FP.gap(p.r) : null, ek = earlyK(p.r);
@@ -1508,7 +1519,21 @@ export async function runModel(data, SEASON, opts = {}) {
       + beta[9] * (st.st[t] ?? 0)
       + EXTRA.reduce((a, k, i) => { if (k === 'drv') return a + (st.eff.ex?.drv ? beta[10 + i] * driveMargin(st.eff.ex.drv, t, '-', 0) : 0); if (CAND[k].team) return a + beta[10 + i] * CAND[k].team(SEASON, t) * CAND[k].x; const m = !CAND[k].ctx && st.eff.ex?.[k]; return a + (m ? beta[10 + i] * exNet(k, m, t) * CAND[k].x : 0); }, 0);
     return out; };
-  const rating = rateAll(st, elo);
+  // the ranking reads ESPN FPI at the margin's stack weights (Dec 9 2026, scripts/research/rank_vs_public_dec09, retest
+  // cfb_rank_team_fpi: held 2024-25 lined MAE of the ranking's margin 12.338 -> 12.208, t -2.06): rating = a x own + b x FPI
+  // from the latest run (`before` ms, else the newest). A team the run leaves out takes the line of FPI on the own rating.
+  const fpiRuns = stackNow ? (data.fpi?.[SEASON] || []).map(([lu, r]) => [Date.parse(lu), r]).sort((a, b) => a[0] - b[0]) : [];
+  const stackRate = (own, before) => { let F = null; for (const [lu, r] of fpiRuns) if (before == null || lu <= before) F = r;
+    if (!F) return { rating: own, fpi: null };
+    const both = Object.keys(own).filter(t => F[t] != null);
+    if (both.length < 50) return { rating: own, fpi: null };
+    const mx = mean(both.map(t => own[t])), my = mean(both.map(t => F[t]));
+    const q = both.reduce((a, t) => a + (own[t] - mx) * (F[t] - my), 0) / (both.reduce((a, t) => a + (own[t] - mx) ** 2, 0) || 1);
+    const out = {}, fpi = {};
+    for (const t of Object.keys(own)) { fpi[t] = stackNow.b * (F[t] ?? my + q * (own[t] - mx)); out[t] = stackNow.a * own[t] + fpi[t]; }
+    return { rating: out, fpi }; };
+  const ratingOwn = rateAll(st, elo), stacked = stackRate(ratingOwn, null), rating = stacked.rating;
+  const rankStack = stacked.fpi ? { a: stackNow.a, b: stackNow.b, fpi: stacked.fpi } : null;
   // the same rating a week ago (every game before the latest played week, today's weights): rank movement when
   // there's no snapshot from last week
   const lastW = Math.max(0, ...cur.filter(r => r.done && r.w < 20).map(r => r.w));
@@ -1516,7 +1541,9 @@ export async function runModel(data, SEASON, opts = {}) {
   if (lastW > 1) {
     const eloP = eloRun(cur.filter(r => r.done && r.w < lastW), start, P); eloP.fcsMean = start.fcsMean;
     const stP = { elo: eloP, eff: ratingsAt(effBy[SEASON] || [], lastW, prior, P, EXTRA, finals[SEASON - 1]?.eff), st: stAt(stBy[SEASON] || [], lastW, stPrior[SEASON]) };
-    ratingPrev = { week: lastW - 1, rating: rateAll(stP, eloP) };
+    const k0 = Math.min(...cur.filter(r => r.w === lastW).map(r => Date.parse(r.date)).filter(isFinite)) - 6 * 3600e3;
+    const prevS = stackRate(rateAll(stP, eloP), isFinite(k0) ? k0 : null);
+    ratingPrev = { week: lastW - 1, rating: rankStack && !prevS.fpi ? stackRate(rateAll(stP, eloP), null).rating : prevS.rating };
   }
   // situational profile for the ratings table, in or out of the model: each candidate's opponent-adjusted offense
   // and defense (rates as fractions, red-zone points per trip as points), neutral field
@@ -1562,7 +1589,7 @@ export async function runModel(data, SEASON, opts = {}) {
     grid: grid.length,
   };
   return {
-    report, sigma, rating, ratingPrev, situ, coach, sim, names, qb, elo, eff: st.eff, st: st.st, stBeta: beta[9], wf,
+    report, sigma, rating, ratingOwn, rankStack, ratingPrev, situ, coach, sim, names, qb, elo, eff: st.eff, st: st.st, stBeta: beta[9], wf,
     units: stC ? stUnits(data.drives?.[SEASON], stC) : {}, _debug: { train, test, fitTr, fitAll, priors, finals, eTr },
     // one coming game (CFBD/ESPN id): margin (home), total, projected score, situational parts, weather
     predict(id) {
@@ -1582,6 +1609,6 @@ export async function runModel(data, SEASON, opts = {}) {
 }
 export { half };
 // the pieces runModel is built from, for the offline backtest (scripts/cfb_game_backtest.mjs)
-export const _internals = { letdowns, simulate, readback, places, prepare, effObs, rzByGame, decisions, stCurves, stObs, stAt, finalOf, priorFeatures, fitPrior, fitPriorPooled, applyPrior,
+export const _internals = { teamX, setHook: h => { HOOK = h; }, letdowns, simulate, readback, places, prepare, effObs, rzByGame, decisions, stCurves, stObs, stAt, finalOf, priorFeatures, fitPrior, fitPriorPooled, applyPrior,
   eloStart, eloRun, ratingsAt, adjust, massey, walk, score, fitTotals, totalOf, features, ols, dot, WX, BASE_FEATS, PRIOR_X,
   setExtra: k => { EXTRA = k; FEATS = [...BASE_FEATS, ...k]; }, setCtx: (wx, ret) => { WXM = wx; RET = ret; }, setHier: h => { HIER = h; } };

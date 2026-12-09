@@ -238,7 +238,10 @@ export function teamRankings({ model, teamList, coaches, talentZ = {}, late = fa
       // game control (scripts/control_ratings.py): share of games spent in control, opponent-adjusted, long memory
       ctl: (B.gc || 0) * (CAND.gc?.team(rep.seasons.test ?? rep.seasons.train, id) ?? 0),
     };
-    parts.situ = rating - parts.elo - parts.eff - parts.talent - parts.st - parts.results - parts.conf - parts.ctl;
+    // with the FPI stack (model.rankStack) each own input carries the stack's model weight and FPI is its own part
+    const RS = model.rankStack;
+    if (RS) { for (const k of Object.keys(parts)) parts[k] *= RS.a; parts.fpi = RS.fpi[id] ?? 0; }
+    parts.situ = rating - parts.elo - parts.eff - parts.talent - parts.st - parts.results - parts.conf - parts.ctl - (parts.fpi ?? 0);
     let staff = 0; for (const s of Object.values(staffIn)) staff += s.b * (s.Z[id] ?? 0);
     parts.staff = staff;
     // current injuries (scripts/cfb_teams.mjs gamesModel: the game model's charge for this week's report, recent
@@ -269,7 +272,7 @@ export function teamRankings({ model, teamList, coaches, talentZ = {}, late = fa
   for (const p of Object.values(polls)) for (const r of p.ranks) { r.ours = ours[r.tid] ?? null; const t = rows.find(x => x.tid === r.tid); if (t) { r.logo = t.logo; r.team = t.team; } }
 
   const history = { ...(prev?.history || {}), [week]: ours };   // every week's final ranking, kept
-  return { week, prevRk, prevFrom, history, rk: ours, polls, teams: rows, staffUsed: Object.keys(staffIn), resultsUsed: RESULTS.filter(k => k in B), confUsed: 'p4' in B, ctlUsed: 'gc' in B, injUsed: !!inj, talentUsed: 'talent' in B, evidence: ev };
+  return { week, prevRk, prevFrom, history, rk: ours, polls, teams: rows, staffUsed: Object.keys(staffIn), resultsUsed: RESULTS.filter(k => k in B), confUsed: 'p4' in B, ctlUsed: 'gc' in B, injUsed: !!inj, fpiUsed: !!model.rankStack, talentUsed: 'talent' in B, evidence: ev };
 }
 
 // rank odds (the JS port of scripts/rank_odds.py add()): every team's score plus a normal error, sd from

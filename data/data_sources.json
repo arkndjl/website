@@ -28,7 +28,8 @@
       { "n": "Wikipedia season infoboxes", "u": "https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season", "w": "offensive and defensive coordinators and scheme labels for each FBS team (scripts/cfb_coord_sync.py)" },
       { "n": "WalterFootball prospect meetings", "u": "https://walterfootball.com/ProspectMeetingsByTeam2026.php", "w": "pre-draft team meetings by NFL team (top-30 visits, private workouts, combine), logged with dates (scripts/nfl_meetings.py); research input, not yet in the mock" },
       { "n": "SportsDataverse ESPN player box and schedules", "u": "https://github.com/sportsdataverse/sportsdataverse-data", "w": "per-game player lines and schedules 2005-25 for the award races' as-of backtest (scripts/awards_asof.py cfb)" },
-      { "n": "Agency client pages and NIL reports", "u": "https://www.jordansportsgroup.co/college-athletes", "w": "which agency represents a player or recruit (agency client lists such as Jordan Sports Group; On3, ESPN, SI and Front Office Sports signing reports), one row a player with its source and date" }
+      { "n": "Agency client pages and NIL reports", "u": "https://www.jordansportsgroup.co/college-athletes", "w": "which agency represents a player or recruit (agency client lists such as Jordan Sports Group; On3, ESPN, SI and Front Office Sports signing reports), one row a player with its source and date" },
+      { "n": "Massey Ratings weekly ordinals (Kaggle)", "u": "https://www.kaggle.com/datasets/masseyratings/rankings", "w": "weekly ranks of SP+, FPI, Sagarin, Massey, FEI and the composite 2015-21, as public benchmarks for the ARK Ranking (Process only, never committed)" }
     ]},
     { "name": "NFL", "sources": [
       { "n": "RotoWire", "u": "https://www.rotowire.com/", "w": "injury news, injury status and estimated return, roster moves, transactions log (trades and the draft picks in them)" },
@@ -38,7 +39,9 @@
       { "n": "Wikipedia", "u": "https://en.wikipedia.org/", "w": "AP award winners (MVP, OPOY, DPOY, OROY, DROY); Pro Football Hall of Fame coaches (label for the all-time coaches title weights); future pick trades on the 2027 and 2028 draft pages (team builder picks)" },
       { "n": "NFL.com", "u": "https://www.nfl.com/", "w": "headshots" },
       { "n": "FiveThirtyEight", "u": "https://github.com/fivethirtyeight/nfl-elo-game", "w": "every NFL, AFL and AAFC score 1920-2019 for all-time team ratings" },
-      { "n": "Pro Football History", "u": "https://pro-football-history.com/", "w": "head coaches by team and season with their records, title and title-game seasons, coordinator seasons (all-time coaches)" }
+      { "n": "Pro Football History", "u": "https://pro-football-history.com/", "w": "head coaches by team and season with their records, title and title-game seasons, coordinator seasons (all-time coaches)" },
+      { "n": "nfelo", "u": "https://github.com/greerreNFL/nfelo", "w": "pregame team ratings by game, as a public benchmark for the ARK Ranking (Process only)" },
+      { "n": "FiveThirtyEight Elo archive (DataHub)", "u": "https://datahub.io/five-thirty-eight", "w": "NFL Elo through 2017 and NBA Elo and CARM-Elo through 2017-18, as public benchmarks for the ARK Ranking (Process only)" }
     ]},
     { "name": "college basketball", "sources": [
       { "n": "RotoWire", "u": "https://www.rotowire.com/", "w": "injury news, injury status and estimated return, program exits, transactions log" },
