@@ -1,15 +1,14 @@
 {
- "asof": "2026-12-09T16:46:53Z",
+ "asof": "2026-12-09T18:15:44Z",
  "registered": "2026-10-28T15:35:00Z",
  "source": "picks",
  "bankroll": {
   "start": 100,
-  "now": 85.02,
+  "now": 83.32,
   "peak": 117.38,
-  "drawdown": 0.2757,
-  "open": 2.25,
+  "drawdown": 0.2902,
+  "open": 0.25,
   "path": [
-   109.03,
    105.85,
    103.99,
    101.86,
@@ -408,7 +407,8 @@
    82.66,
    84.3,
    84.09,
-   85.02
+   85.02,
+   83.32
   ]
  },
  "record": {
@@ -418,15 +418,15 @@
   "clvT": -1.73,
   "clv": 0.1,
   "beat": 0.339,
-  "settled": 454,
+  "settled": 455,
   "w": 226,
-  "l": 228,
+  "l": 229,
   "p": 0,
-  "roi": -0.0185,
-  "roiT": -0.39,
-  "profit": -13.06,
-  "risked": 422.75,
-  "yield": -0.0309
+  "roi": -0.0207,
+  "roiT": -0.44,
+  "profit": -15.06,
+  "risked": 424.75,
+  "yield": -0.0354
  },
  "tEff": -1.43,
  "corr": {
@@ -459,7 +459,7 @@
   },
   {
    "gate": "results within 2 SE of the close",
-   "value": "ROI -1.8% vs -0.8% (SE 4.7)",
+   "value": "ROI -2.1% vs -0.8% (SE 4.7)",
    "pass": true
   }
  ],
@@ -686,15 +686,15 @@
    "clvT": -3.82,
    "clv": 0.03,
    "beat": 0.261,
-   "settled": 68,
+   "settled": 69,
    "w": 37,
-   "l": 31,
+   "l": 32,
    "p": 0,
-   "roi": 0.1151,
-   "roiT": 0.84,
-   "profit": 4.29,
-   "risked": 59.5,
-   "yield": 0.0722
+   "roi": 0.0989,
+   "roiT": 0.73,
+   "profit": 2.29,
+   "risked": 61.5,
+   "yield": 0.0373
   },
   {
    "id": "nflprops-prop",
@@ -722,30 +722,6 @@
   {
    "rule": "tennis-ml",
    "sport": "tennis",
-   "id": "187759",
-   "k": "2026-12-09T14:30:00Z",
-   "slate": "tennis:2026-12-09",
-   "h": "Sakamoto",
-   "a": "Kumstat",
-   "mk": "ml",
-   "side": "home",
-   "line": null,
-   "price": -148,
-   "bet": "Sakamoto ML -148",
-   "placed": "2026-12-08T15:51:25Z",
-   "stake": 2.0,
-   "edge": 16.0,
-   "ev": 0.1297,
-   "event": "Next Gen ATP Finals",
-   "pass": false,
-   "clvRet": 0.0138,
-   "clv": 2.5,
-   "beat": 1,
-   "close": 0.605
-  },
-  {
-   "rule": "tennis-ml",
-   "sport": "tennis",
    "id": "187752",
    "k": "2026-12-09T20:00:00Z",
    "slate": "tennis:2026-12-09",
@@ -765,6 +741,34 @@
   }
  ],
  "recent": [
+  {
+   "rule": "tennis-ml",
+   "sport": "tennis",
+   "id": "187759",
+   "k": "2026-12-09T14:30:00Z",
+   "slate": "tennis:2026-12-09",
+   "h": "Sakamoto",
+   "a": "Kumstat",
+   "mk": "ml",
+   "side": "home",
+   "line": null,
+   "price": -148,
+   "bet": "Sakamoto ML -148",
+   "placed": "2026-12-08T15:51:25Z",
+   "stake": 2.0,
+   "edge": 16.0,
+   "ev": 0.1297,
+   "event": "Next Gen ATP Finals",
+   "pass": false,
+   "clvRet": 0.0138,
+   "clv": 2.5,
+   "beat": 1,
+   "close": 0.605,
+   "score": "4-1 4-1 4-1",
+   "res": "l",
+   "ret": -1.0,
+   "profit": -2.0
+  },
   {
    "rule": "cbb-total",
    "sport": "cbb",
@@ -2522,36 +2526,6 @@
    "res": "w",
    "ret": 1.0,
    "profit": 3.5
-  },
-  {
-   "rule": "nba-ml",
-   "sport": "nba",
-   "id": "401909957",
-   "k": "2026-11-10T01:30:00Z",
-   "slate": "nba:2026-11-09",
-   "h": "HOU",
-   "a": "DEN",
-   "mk": "ml",
-   "side": "home",
-   "line": null,
-   "price": -163.0,
-   "bet": "HOU ML -163",
-   "placed": "2026-11-09T19:56:17Z",
-   "stake": 5.0,
-   "edge": 4.7,
-   "ev": 0.0718,
-   "event": null,
-   "pass": true,
-   "clvRet": 0.0191,
-   "beat": 1,
-   "close": 4.5,
-   "score": [
-    100.0,
-    110.0
-   ],
-   "res": "w",
-   "ret": 0.6135,
-   "profit": 3.0675
   }
  ],
  "ledger": [
@@ -18208,7 +18182,11 @@
    "clvRet": 0.0138,
    "clv": 2.5,
    "beat": 1,
-   "close": 0.605
+   "close": 0.605,
+   "score": "4-1 4-1 4-1",
+   "res": "l",
+   "ret": -1.0,
+   "profit": -2.0
   },
   {
    "rule": "tennis-ml",
@@ -18231,5 +18209,5 @@
    "pass": false
   }
  ],
- "checked": "2026-12-09T16:46:53Z"
+ "checked": "2026-12-09T18:15:44Z"
 }
