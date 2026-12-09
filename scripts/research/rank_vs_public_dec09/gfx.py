@@ -23,7 +23,7 @@ CARDS = {
         ('lined', '{a} TO {b}', None), ('to2017', '{a} TO {b}, WITH 538', None)],
         cols=[('ARKRANK', 'lined', 'ark'), ('nfelo', 'lined', 'nfelo'), ('No market', 'lined', 'arkNoMkt'), ('ESPN FPI', 'lined', 'fpi'), ('538 Elo', 'to2017', 'elo538'),
               ('SRS', 'lined', 'srs')]),
-    'cfb': dict(title='CFB ARKRANK', sub='lined games between two FBS teams · ARKRANK on its own inputs, no market', span=str, panels=[
+    'cfb': dict(title='CFB ARKRANK', sub='FBS games with a closing line · ARKRANK holds no market', span=str, panels=[
         ('to2021', '{a} TO {b}', ['ark', 'fpiM', 'sagarin', 'massey', 'composite', 'billingsley', 'ap', 'coaches', 'close']),
         ('from2023', '{a} TO {b}', ['arkFpi', 'ark', 'fpi', 'srs', 'ap', 'coaches', 'close'])],
         cols=[('ARKRANK', '*', 'ark'), ('ARK + FPI', 'from2023', 'arkFpi'), ('ESPN FPI', '*', 'fpiM|fpi'), ('SP+', 'sp', 'sp'), ('Sagarin', 'sp|to2021', 'sagarin'),
