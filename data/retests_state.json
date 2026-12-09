@@ -1,13 +1,13 @@
 {
-"asof":"2026-12-07",
-"n":246,
+"asof":"2026-12-08",
+"n":249,
 "count":{
 "watching":1,
 "done":2,
 "part shipped":2,
 "failed":2,
 "shipped":8,
-"waiting":231
+"waiting":234
 },
 "next":[
 "understat_return",
@@ -638,6 +638,22 @@
 "state":"waiting"
 },
 {
+"key":"cbb_bpi_input_full_data",
+"t":"ESPN per-game forecast input in the CBB game model, full caches",
+"sp":[
+"CBB"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 9 2026: on a run without the Barttorvik availability cache the shipped bpi column lost to its own fallback on held games (MAE 9.589 against 9.525, t 6.05), the opposite of its Oct 23 selection; the live model trails the close by .45 a game this season. Rerun with every cache before reading anything into it.",
+"trigger":"a run of scripts/research/cbb_rank_bpi_dec09/test.py with the Barttorvik availability and pinj caches",
+"gate":"lined-game margin MAE, tune t <= -1.5 and held t <= -1.5, fallback against the forecast",
+"due":"2027-01-15",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"h2h_cross_sport",
 "t":"Head to head beside the rating in every sport with a pairwise record (tennis, NBA, NHL, NFL, soccer, CBB, CFB)",
 "sp":[
@@ -858,6 +874,22 @@
 "trigger":"league-season goals a game for the CHL leagues, USHL, NCAA and the European leagues (HockeyTech standings feeds already used by hockey_provisional.py; league sites)",
 "gate":"draft model with NHLe over the league-season scoring level in place of NHLe: class-out t >= 2, 8 of 12, first 64 and forward not worse, and the 2016-19 residual closer to 0",
 "due":"2027-01-31",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cfb_rank_team_fpi",
+"t":"ESPN team FPI in the CFB ARK Ranking (cross-sport)",
+"sp":[
+"CFB"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 9 2026: the CBB team-BPI stand-in failed (cbb_rank_team_bpi); the CFB ranking's analogue is untested.",
+"trigger":"after the 2026 CFB season, FPI weekly history clean from 2023",
+"gate":"held margin MAE of the ranking's margin, t <= -2",
+"due":"2027-02-01",
 "est":0,
 "state":"waiting"
 },
@@ -1643,6 +1675,22 @@
 "was":"Nov 30: all failed held out against the shipped RWA (log loss .6021; t by match day: shrink 30 rounds -1.78, half-life 730 days -0.38, no outcome credit -0.57, opponent weight .8 +5.02, headshots +4.43, sniper kills +0.28, seasons 46-52 +5.31). The stat-by-stat shrink, 32 opponent passes and the low-sample shrink at the match shipped (.6021 to .5886, t -3.76)",
 "trigger":"season 60 in the archive",
 "gate":"scripts/research/rwa_ark_nov30/prereg.md Q2a: held log loss lower, t by match day <= -2, both held seasons, Main not worse at t >= 1",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_rank_team_bpi",
+"t":"ESPN team BPI in the CBB ARK Ranking",
+"sp":[
+"CBB"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 9 2026 (scripts/research/cbb_rank_bpi_dec09/test.py): the ranking reads its own efficiency where the game model reads ESPN's per-game forecast; ESPN's team ratings rebuilt from 21 days of its earlier forecasts made held games worse (MAE 9.525 to 9.611, t 10.14; tune t 10.84; worse in all 11 seasons), so the ranking stays on its own efficiency.",
+"trigger":"2026-27 scored at season end (lockbox), with ESPN's daily team BPI logged forward from Dec 2026",
+"gate":"held lined-game margin MAE of the ranking's margin, t <= -2 against the efficiency stand-in",
 "due":"2027-04-15",
 "est":1,
 "state":"waiting"
