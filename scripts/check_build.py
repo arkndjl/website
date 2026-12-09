@@ -89,6 +89,18 @@ def check_teams():
     return [] if built == names.TEAM_ALIAS else ['data/team_alias.json is behind scripts/names.py TEAM_ALIAS: run python3 scripts/names.py --teams']
 
 
+def check_game_drift():
+    """CFB game model: inputs as served against the history rows the weights were fit on (data/cfb_model.json
+    report.inputDrift, written by scripts/cfb_model.mjs every board run; retest game_input_drift_gate). A warning: the
+    weights are refit every run, so the remedy is the input's source, not a refit"""
+    try:
+        with open(os.path.join(ROOT, 'data', 'cfb_model.json'), encoding='utf-8') as fh:
+            dr = (json.load(fh).get('report') or {}).get('inputDrift') or {}
+    except (OSError, ValueError):
+        return []
+    return [f"CFB game model input off its history: {k} {dr.get('by', {}).get(k, dr.get('cover'))}" for k in dr.get('bad') or []]
+
+
 def check_terms():
     """data/terms.json (term hovers): a link to a glossary term that no longer exists is a warning, the hover just loses its link"""
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
@@ -287,7 +299,7 @@ if __name__ == '__main__':
     e2, warns = check_sizes(); errs += e2 + check_pairs() + check_cbb_mean() + check_awards() + check_article_gfx() + check_resume() + check_team_selects()
     e3, w3 = check_fv_scale(); errs += e3; warns += w3
     e4, w4 = check_1nt_sync(); errs += e4; warns += w4
-    warns += check_terms() + check_boards()
+    warns += check_terms() + check_boards() + check_game_drift()
     if '--hugo' in sys.argv[1:]: errs += check_teams() + check_moves()
     if '--hugo' in sys.argv[1:] and not errs: errs += check_hugo()
     for w in warns: print('warning:', w)

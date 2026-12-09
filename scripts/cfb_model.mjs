@@ -1547,7 +1547,37 @@ export async function runModel(data, SEASON, opts = {}) {
     const ld = ldOf(LD, r); if (ld) out.ld = r1(ld);
     const md = mdOf(r); if (md) out.mkt = r1(md);
     return out; };
+  // the inputs as served against the rows the margin weights were fit on (retest game_input_drift_gate, Dec 9 2026):
+  // this season's finished FBS v FBS regular-season rows beside the earlier seasons' rows through the same week, mean
+  // and sd by input; an input off its history by half an sd, or spread outside .6-1.6 of it, is named in `bad`. The
+  // inputs read from other files are checked for coverage: the game-control file (gc) and ESPN FPI (the stack) on this
+  // season's finished FBS games, each against 90% (a stale or missing file serves 0 or the unstacked margin)
+  const inputDrift = (() => {
+    const done = ps => ps.filter(p => p.r.done && p.r.fbsGame && p.r.hc === 'fbs' && p.r.ac === 'fbs' && p.r.w < 20);
+    const now = done(test), wk = Math.max(0, ...now.map(p => p.r.w)), past = done([...hist, ...train]).filter(p => p.r.w <= wk);
+    if (now.length < 50 || past.length < 500) return null;
+    const by = {}, bad = [];
+    FEATS.forEach((f, i) => {
+      const h = past.map(p => p.x[i]), l = now.map(p => p.x[i]), mh = mean(h), sh = Math.sqrt(mean(h.map(v => (v - mh) ** 2)));
+      const ml = mean(l), sl = Math.sqrt(mean(l.map(v => (v - ml) ** 2)));
+      if (!(sh > 1e-9)) return;
+      by[f] = { hist: [r3(mh), r3(sh)], now: [r3(ml), r3(sl)], d: r2((ml - mh) / sh), ratio: r2(sl / sh) };
+      if (Math.abs(ml - mh) > 0.5 * sh || sl < 0.6 * sh || sl > 1.6 * sh) bad.push(f);
+    });
+    const cover = {};
+    if (EXTRA.includes('gc')) { cover.gc = r3(mean(now.map(p => GC?.feat[String(p.r.id)] != null ? 1 : 0))); if (cover.gc < 0.9) bad.push('gc coverage'); }
+    if (FP) { cover.fpi = r3(mean(now.map(p => FP.gap(p.r) != null ? 1 : 0))); if (stackNow && cover.fpi < 0.9) bad.push('fpi coverage'); }
+    return { season: SEASON, week: wk, n: now.length, nHist: past.length, by, cover, bad };
+  })();
+  // ESPN FPI now (the latest run, FBS teams) and the market-disagreement state: the ranking's neutral-field rating is
+  // the stacked margin, a x model + b x FPI + MDIS.c x d (scripts/cfb_rank.mjs), the same number predict() prices with
+  let fpiNow = null;
+  if (stackNow && data.fpi?.[SEASON]?.length) {
+    const last = [...data.fpi[SEASON]].sort((x, y) => Date.parse(x[0]) - Date.parse(y[0])).filter(s => Date.parse(s[0]) <= Date.now()).at(-1);
+    if (last) fpiNow = { asof: last[0], fpi: Object.fromEntries([...fbs].filter(t => last[1][t] != null).map(t => [t, last[1][t]])) };
+  }
   const report = {
+    inputDrift,
     seasons: { train: S1, test: SEASON > S1 ? SEASON : null }, params: { ...P, sigma: r1(sigma), sigmaMargin: r1(fitAll.sigmaMargin), totalSigma: r1(totAll.sigma) },
     beta: Object.fromEntries(FEATS.map((f, i) => [f, r3(fitAll.beta[i + 1])])),
     prior: Object.fromEntries(Object.entries(W[S1]).map(([k, w]) => [k, w.map(r3)])), priorX: PRIOR_X.pts === PTS_ROSTER ? ['1', 'sp', 'talent247', 'returningSkill', 'returningQB', 'transfersIn'] : ['1', 'sp', 'talent', 'returning'],
@@ -1563,6 +1593,7 @@ export async function runModel(data, SEASON, opts = {}) {
   };
   return {
     report, sigma, rating, ratingPrev, situ, coach, sim, names, qb, elo, eff: st.eff, st: st.st, stBeta: beta[9], wf,
+    stack: stackNow && fpiNow ? { a: stackNow.a, b: stackNow.b, fpi: fpiNow.fpi, asof: fpiNow.asof } : null, mdis: mdNow ? { c: MDIS.c, d: mdNow } : null,
     units: stC ? stUnits(data.drives?.[SEASON], stC) : {}, _debug: { train, test, fitTr, fitAll, priors, finals, eTr },
     // one coming game (CFBD/ESPN id): margin (home), total, projected score, situational parts, weather
     predict(id) {

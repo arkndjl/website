@@ -79,7 +79,11 @@ def cfb(first, last):
             snaps.setdefault(s, {}).setdefault(lu, {})[tid] = v
     for s, by in snaps.items():
         # a snapshot with few teams is a straggler row of a run (one team updated late): fold it into nothing
-        old[str(s)] = sorted([[lu, r] for lu, r in by.items() if len(r) >= 60 and lu], key=lambda x: x[0])
+        # merged by run time, never replaced: ESPN's week pages are rewritten with later runs (2026's preseason run left
+        # week 1 by Sep 7, and 50 FBS games of weeks 0-1 lost their FPI when the season was pulled again; Dec 9 2026)
+        keep = {lu: r for lu, r in old.get(str(s), [])}
+        keep.update({lu: r for lu, r in by.items() if len(r) >= 60 and lu})
+        old[str(s)] = sorted([[lu, r] for lu, r in keep.items()], key=lambda x: x[0])
         print(s, len(old[str(s)]), 'snapshots', [x[0][:10] for x in old[str(s)]], flush=True)
     os.makedirs(OUT, exist_ok=True)
     with gzip.open(FPI_PATH, 'wt') as f:

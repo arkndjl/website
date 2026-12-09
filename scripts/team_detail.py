@@ -298,6 +298,9 @@ def cfb():
         return print('team breakdowns: no data/cfb_rank.json')
     hfa = (rep.get('beta') or {}).get('home', 2.0)
     sig = (rep.get('params') or {}).get('sigma', 14.2)
+    stk = rep.get('fpiStack')
+    if stk and rank.get('fpiUsed'):          # the ranking is the stacked margin (scripts/cfb_rank.mjs): its home edge and sd
+        hfa, sig = stk['model'] * hfa + stk.get('home', 0.0), stk.get('sigma', sig)
     score = {t['tid']: t['score'] for t in rank['teams']}
     season = int(rank['asof'][:4])
 
