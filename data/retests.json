@@ -4418,6 +4418,23 @@
    "t": "CBB game model: overtime as a regulation tie, holiday home court, letdown and lookahead spots, win-chance sd by pace",
    "was": "Dec 9 2026 (round2.py): overtime games as regulation ties in the efficiency solve passed held out (t -2.06) and not on 2016-20 (t -.17); home court from Dec 16 to Jan 5 (tune t -.23, held 2.26); the spots pair passed as first written (tune t -2.25, held -2.78) only because the lookahead column counted bracket games a team reaches by winning, and failed once it read scheduled campus games only (tune t .30, held 1.15; letdown alone tune t 1.00); the sd scaled by expected total (log loss tune t -.49).",
    "trigger": "the 2026-27 season on file"
+  },
+  {
+   "key": "team_years_pback_footing",
+   "t": "Roster chain: the builder's P(back) in place of the class stay rates",
+   "sp": [
+    "CFB",
+    "CBB"
+   ],
+   "ar": "teams",
+   "kind": "forward",
+   "how": "hand",
+   "was": "fit on class stay rates, served on P(back): CFB Sr .14 against .34, CBB Fr .43 against .56; 4 CFB and 7 CBB verdicts move",
+   "due": "2028-04-20",
+   "est": 1,
+   "trigger": "the 2027-28 seasons are final, with the Dec 2026 builder rows (P(back) and class) kept from the board vintages",
+   "gate": "the chain on P(back) against the chain on class rates, origin 2026-27 frozen, next-season strength z squared error, t <= -2 clustered by team; until then the lead decides which the live chain serves",
+   "run_hint": "python3 scripts/research/team_years_nov28/test.py cfb|cbb"
   }
  ]
 }
