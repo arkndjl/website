@@ -1,13 +1,13 @@
 {
 "asof":"2026-12-09",
-"n":264,
+"n":267,
 "count":{
 "watching":1,
 "done":2,
 "part shipped":3,
 "failed":2,
-"shipped":8,
-"waiting":248
+"shipped":9,
+"waiting":250
 },
 "next":[
 "understat_return",
@@ -935,6 +935,22 @@
 "state":"waiting"
 },
 {
+"key":"cfb_rank_fpi_confirm",
+"t":"CFB ARK Ranking with FPI: confirm on 2026",
+"sp":[
+"CFB"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 9 2026: the ranking reads the game model's FPI stack (PR 1702) and the registered arm passed (held 2023-25 t -2.30); in rating points at the stack weights it read 12.338 to 12.208 on 2024-25, t -1.90, short of -2 on the two seasons that form can be scored on. The market-disagreement term the ranking also carries was not part of this test.",
+"trigger":"after the 2026 CFB season",
+"gate":"2024-26 lined MAE of the ranking's margin with FPI against without, t <= -2; else the ranking goes back to its own inputs",
+"due":"2027-02-01",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"cfb_rank_team_fpi",
 "t":"ESPN team FPI in the CFB ARK Ranking (cross-sport)",
 "sp":[
@@ -948,7 +964,12 @@
 "gate":"held margin MAE of the ranking's margin, t <= -2",
 "due":"2027-02-01",
 "est":0,
-"state":"waiting"
+"result":{
+"d":"2026-12-09",
+"v":"s",
+"e":"passed: ESPN FPI beside the ranking's own rating, weights from the seasons before, held 2023-25 lined MAE of the ranking's margin 12.483 to 12.348 (t -2.30), tune 2018-21 12.941 to 12.859 (t -1.39). The ranking has read the game model's stack since PR 1702 the same day; in rating points at the stack weights 2024-25 reads 12.338 to 12.208 (t -1.90). scripts/research/rank_vs_public_dec09/cfb.py"
+},
+"state":"shipped"
 },
 {
 "key":"cfb_recruit_tail",
@@ -1367,6 +1388,22 @@
 "was":"2021-25 t -.8 to -2.3",
 "trigger":"after the 2026 season",
 "gate":"tune and held both",
+"due":"2027-02-28",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nfl_rank_public_stack",
+"t":"nfelo or ESPN FPI beside the NFL ARK Ranking (cross-sport from CFB)",
+"sp":[
+"NFL"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 9 2026, run after the CFB result: nfelo tune 2017-20 t -1.23, held 2021-25 10.277 to 10.227 (t -2.00); FPI tune t -.59, held t -1.49. Not shipped.",
+"trigger":"after the 2026 season",
+"gate":"tune and held lined MAE of the ranking's margin both t <= -2",
 "due":"2027-02-28",
 "est":1,
 "state":"waiting"
@@ -2531,6 +2568,25 @@
 "gate":"paired t <= -2, time split t <= -2",
 "due":"2027-06-29",
 "est":1,
+"state":"waiting"
+},
+{
+"key":"rank_vs_public_rerun",
+"t":"ARK Rankings against the public ratings, four sports: rerun with 2026-27",
+"sp":[
+"NHL",
+"NBA",
+"NFL",
+"CFB"
+],
+"ar":"teams",
+"kind":"deferred",
+"how":"hand",
+"was":"Dec 9 2026 (data/rank_vs_public_research.json): NHL log loss ARK .6677, SRS .6765; NBA MAE ARK 10.430, SRS 10.674, 2015-18 538 CARM-Elo 9.883 against 9.801; NFL ARK 10.073, nfelo 10.076, ESPN FPI 10.190; CFB 2017-21 FPI 12.844, Sagarin 12.896, ARK 12.902, 2023-25 FPI 12.420, ARK 12.502. NBA and NHL have no public rating with a clean history after 2018 to set beside ours.",
+"trigger":"after the 2026-27 seasons; sooner with a dated public NBA or NHL rating history (a paid archive Noah buys, or Massey's CFB file past 2021)",
+"gate":"descriptive: the same tables with the new season",
+"due":"2027-07-01",
+"est":0,
 "state":"waiting"
 },
 {
