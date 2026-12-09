@@ -1,6 +1,8 @@
 {{- /* about/contact page head (content/about.md): pixel New York skyline (partials/px/skyline.html, from
        brand/make-skyline.py) over a name card, then the contact tiles. Links come from [params.links] in hugo.toml;
-       handles are derived from the URLs. Styles are scoped under .ac. The resume windows follow in the markdown.
+       handles are derived from the URLs. resume.exe links the three resumes (two one-pagers and the holistic one) in static/resume/, built by
+       scripts/resume_build.py from data/resume/ (state.json gives the date). Styles are scoped under .ac. The resume
+       windows follow in the markdown.
        Usage: {{< aboutcontact >}} */ -}}
 {{- $l := site.Params.links | default dict -}}
 {{- $rows := slice -}}
@@ -56,6 +58,8 @@
 .ac-tile a:hover svg,.ac-tile a:focus-visible svg{--ic-face:#241a3a;--ic-hi:var(--ac-aq)}
 .ac-tile--wide{grid-column:span 2}
 .ac-tile a:active{border-color:#120c20 var(--ac-lil) var(--ac-lil) #120c20}
+.ac .ac-grid--cv{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.ac .ac-grid--cv .ac-tile:last-child{grid-column:auto}}
 @media (max-width:900px){.ac .ac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-tile:last-child{grid-column:span 2}}
 @media (max-width:684px){
   .ac-sky{height:96px}
@@ -88,4 +92,17 @@
       {{- end }}
     </ul>
   </section>
+  {{- with site.Data.resume.state }}
+  {{- $st := . }}
+  <section class="ac-card" id="resume" aria-labelledby="ac-resume">
+    {{- $d := "" }}{{ range $k, $v := $st }}{{ if gt $v.built $d }}{{ $d = $v.built }}{{ end }}{{ end }}
+    <h2 class="ac-head" id="ac-resume">resume.exe <small title="updated {{ $d }}">{{ (time $d).Format "Jan 2" | lower }}</small></h2>
+    <ul class="ac-grid ac-grid--cv">
+      {{- range $k := slice "finance" "mlb_rd" "full" }}{{ with index $st $k }}{{ $v := . }}
+      {{- range $ext := slice "pdf" "docx" }}
+      <li class="ac-tile"><a href="/resume/{{ $v.file }}.{{ $ext }}" download><svg aria-hidden="true"><use href="#icon-{{ index (dict "finance" "coin" "mlb_rd" "baseball" "full" "book") $k }}"/></svg><span class="ac-tile__label">{{ $v.title }}</span><span class="ac-tile__handle">{{ $ext }}</span></a></li>
+      {{- end }}{{ end }}{{ end }}
+    </ul>
+  </section>
+  {{- end }}
 </div>

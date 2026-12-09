@@ -38,3 +38,6 @@
 
 - Every page and tab must work on a phone: no page-level sideways scroll, a pinned label column on wide tables
   (`assets/js/mobile.js` does it), tap targets 24 px or more. Check phone width before merging a layout change.
+
+- Resumes (Noah, Dec 8): the downloadable resumes on /about/ keep Noah's own resume layout (black on white, Arial), the one thing on
+  the site allowed off-theme. Built by scripts/resume_build.py; see CLAUDE.md "Resumes".

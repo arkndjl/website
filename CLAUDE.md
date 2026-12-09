@@ -85,6 +85,21 @@
   + = he has him higher, like Δ IND) from the live board. Earlier boards are never compared (the model today is not the model then).
   Every column is sortable, filters only Pos / Team, no stat toggles, columns every row has.
 
+## Resumes (about / contact > resume.exe; Noah, Dec 8)
+
+- Three resumes as PDF and DOCX in `static/resume/`: finance and baseball R&D (one page each) and holistic (every detail, any length),
+  built by `scripts/resume_build.py` from one master, `data/resume/master.json`, on Noah's own layout (`scripts/data/resume/template.docx`;
+  contact lines in `header.json`, no phone, Noah's call). Nothing is ever lost (Noah, Dec 8): every detail lives in the master, also
+  what no one-pager carries; a bullet keeps its fullest text, `in` names the versions that carry it with their own wording, `order`
+  places it per version. New details go into the master first. The resumes keep his original style: the one thing on the site
+  allowed off-theme (Noah, Dec 8).
+- Priority (Noah, Dec 8): each one-pager keeps his order for its audience; a bullet's `drop` (higher = cut first) says what goes when a
+  page runs over (finance: food service, service, misc, work, then Publishing; baseball R&D: food service, service, work, misc, then
+  NIL contracts). Bullets with no `drop` are never cut. The fit tightens line spacing first, then cuts.
+- Live numbers are placeholders (`{x_followers}`, floored to 500s) filled from the site's files; process-refresh.yml rebuilds only
+  when a source or a number changed (`--need`), installing LibreOffice on those runs. New work goes in with each PROCESS #N refresh,
+  only from Noah's own words and the live sites. `--test` in the build gate (no phone, page counts, every bullet in a version).
+
 ## ARKLIBRARY (content/arklibrary.md)
 
 - Keep music artists and albums in sync: when an album is added to `albums.exe`, add its artist

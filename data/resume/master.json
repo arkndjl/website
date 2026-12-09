@@ -1,0 +1,725 @@
+{
+ "versions": {
+  "finance": {
+   "title": "finance",
+   "file": "Noah_Dengler_Resume_Finance",
+   "line": 257,
+   "pages": 1
+  },
+  "mlb_rd": {
+   "title": "baseball r&d",
+   "file": "Noah_Dengler_Resume_MLB_RD",
+   "line": 240,
+   "pages": 1
+  },
+  "full": {
+   "title": "holistic",
+   "file": "Noah_Dengler_Resume_Full",
+   "line": 257,
+   "pages": 0
+  }
+ },
+ "sections": [
+  {
+   "title": "EDUCATION",
+   "items": [
+    {
+     "org": "New York University, College of Arts and Science",
+     "sub": "New York, NY",
+     "dates": "Expected May 2028",
+     "rank": {
+      "finance": 0,
+      "mlb_rd": 0,
+      "full": 0
+     },
+     "lines": [
+      {
+       "text": "B.A. in Economics, Minor in Data Science | GPA 4.00",
+       "in": {
+        "finance": {},
+        "mlb_rd": {},
+        "full": {}
+       }
+      }
+     ],
+     "bullets": [
+      {
+       "id": "coursework",
+       "label": "Coursework",
+       "in": {
+        "finance": {},
+        "mlb_rd": {}
+       },
+       "text": "Econometrics, Microeconomics, Macroeconomics, Analytical Statistics, Linear Algebra, Nonlinear Optimization"
+      },
+      {
+       "id": "honors",
+       "label": "Honors",
+       "in": {
+        "finance": {},
+        "mlb_rd": {}
+       },
+       "text": "Distinguished Honor Roll, Honors College, President's List (University of Oklahoma)"
+      }
+     ],
+     "order": {
+      "finance": [
+       "coursework",
+       "honors"
+      ],
+      "mlb_rd": [
+       "coursework",
+       "honors"
+      ],
+      "full": [
+       "coursework",
+       "honors"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "EXPERIENCE",
+   "items": [
+    {
+     "org": "Agentiq Sports",
+     "sub": "Data Science Consultant",
+     "dates": "October 2026 – Present",
+     "rank": {
+      "finance": 0,
+      "mlb_rd": 1,
+      "full": 1
+     },
+     "bullets": [
+      {
+       "id": "x-tar-expected-topend-athlete-revenue",
+       "label": "x$TAR (Expected $ Topend Athlete Revenue)",
+       "in": {
+        "finance": {},
+        "mlb_rd": {
+         "text": "Bayesian model of prospects' upside earnings; prices player-revenue deals at a 10–15% IRR."
+        }
+       },
+       "text": "Bayesian model of right-tail career earnings for MLB prospects (P90, exceedance probability, star-contract odds), used to price player-revenue deals at a 10–15% target IRR."
+      },
+      {
+       "id": "data",
+       "label": "Data",
+       "in": {
+        "finance": {
+         "text": "Point-in-time 2013–2026 player-season panel (FanGraphs, MLB Pipeline, Spotrac) plus era-adjusted 1985–2012 careers."
+        },
+        "mlb_rd": {}
+       },
+       "text": "Point-in-time 2013–2026 player-season panel (FanGraphs, MLB Pipeline, Spotrac draft and international bonuses) plus era-adjusted 1985–2012 careers."
+      },
+      {
+       "id": "model",
+       "label": "Model",
+       "in": {
+        "finance": {
+         "text": "Season-hazard model of star-contract signing in R/Stan with censored careers; holdout AUC 0.968."
+        },
+        "mlb_rd": {}
+       },
+       "text": "Season-hazard model of star-contract signing in R/Stan (brms, cmdstanr) with censored careers; holdout AUC 0.968."
+      },
+      {
+       "id": "audit-and-reporting",
+       "label": "Audit and reporting",
+       "in": {
+        "finance": {}
+       },
+       "text": "Found calibration errors and target leakage in the legacy valuation model. Weekly methods reports to leadership; break-even and target pricing for portfolio players."
+      },
+      {
+       "id": "slugger-io",
+       "label": "slugger.io",
+       "in": {
+        "finance": {}
+       },
+       "text": "Lead product design for a daily baseball trivia game built to bring new users to Agentiq."
+      },
+      {
+       "id": "audit",
+       "label": "Audit",
+       "in": {
+        "mlb_rd": {}
+       },
+       "text": "Found calibration errors and target leakage in the legacy valuation model."
+      }
+     ],
+     "order": {
+      "finance": [
+       "x-tar-expected-topend-athlete-revenue",
+       "data",
+       "model",
+       "audit-and-reporting",
+       "slugger-io"
+      ],
+      "mlb_rd": [
+       "x-tar-expected-topend-athlete-revenue",
+       "data",
+       "model",
+       "audit"
+      ],
+      "full": [
+       "x-tar-expected-topend-athlete-revenue",
+       "data",
+       "model",
+       "audit-and-reporting",
+       "slugger-io"
+      ]
+     }
+    },
+    {
+     "org": "Driveline Baseball",
+     "sub": "Baseball Operations Analyst",
+     "dates": "October 2026 – Present",
+     "rank": {
+      "finance": 1,
+      "mlb_rd": 0,
+      "full": 0
+     },
+     "bullets": [
+      {
+       "id": "driveline-alchemy-lab",
+       "label": "Driveline Alchemy Lab",
+       "in": {
+        "finance": {
+         "text": "Valuation pipeline on the internal pro database (~15M pitches, 2021–2026) finding pitchers worth more in another role."
+        },
+        "mlb_rd": {
+         "text": "Python pipeline on the internal pro database (~15M pitches, MLB to Single-A, 2021–2026) estimating within-pitcher changes in stuff, velocity and outcomes between starting and relieving."
+        }
+       },
+       "text": "Python pipeline on the internal pro database (~15M pitches, MLB to Single-A, 2021–2026) estimating within-pitcher changes in stuff, velocity and outcomes between starting and relieving, to find pitchers worth more in another role."
+      },
+      {
+       "id": "role-simulator",
+       "label": "Role simulator",
+       "in": {
+        "finance": {
+         "text": "Monte Carlo SP and RP win projections with 80% intervals and opportunity cost against a #5 starter."
+        },
+        "mlb_rd": {
+         "text": "Monte Carlo SP and RP win projections with 80% intervals, accounting for the times-through-the-order penalty, opportunity cost, leverage, durability and injury risk."
+        }
+       },
+       "text": "Monte Carlo SP and RP win projections with 80% intervals, accounting for the times-through-the-order penalty, opportunity cost against a #5 starter, leverage, durability and injury risk."
+      },
+      {
+       "id": "workload",
+       "label": "Workload",
+       "in": {
+        "finance": {
+         "label": "Injury risk",
+         "text": "Validated a daily workload model (7M pitcher-days); acute:chronic ratio over 1.3 tied to 1.41x arm IL odds."
+        },
+        "mlb_rd": {
+         "text": "Validated a teammate's workload model (7M pitcher-days); acute:chronic ratio over 1.3 tied to 1.41x arm IL odds."
+        }
+       },
+       "text": "Validated a teammate's daily workload model (7M pitcher-days); acute:chronic ratio over 1.3 tied to 1.41x arm IL odds."
+      },
+      {
+       "id": "backtests",
+       "label": "Backtests",
+       "in": {
+        "finance": {},
+        "mlb_rd": {}
+       },
+       "text": "Role adjustment cut RP-to-SP xwOBA RMSE from .029 to .024; durability cap cut innings error by over 50%."
+      },
+      {
+       "id": "other",
+       "label": "Other",
+       "in": {
+        "finance": {},
+        "mlb_rd": {}
+       },
+       "text": "Player projection tools, offseason-change evaluation and analytical support for Driveline's NPB contract."
+      },
+      {
+       "id": "metrics",
+       "label": "Metrics",
+       "in": {
+        "mlb_rd": {}
+       },
+       "text": "Pitches per out, usable-pitch depth and velo fade where standard stats fell short; documented the ones that failed."
+      }
+     ],
+     "order": {
+      "finance": [
+       "driveline-alchemy-lab",
+       "role-simulator",
+       "workload",
+       "backtests",
+       "other"
+      ],
+      "mlb_rd": [
+       "driveline-alchemy-lab",
+       "role-simulator",
+       "backtests",
+       "workload",
+       "metrics",
+       "other"
+      ],
+      "full": [
+       "driveline-alchemy-lab",
+       "role-simulator",
+       "backtests",
+       "workload",
+       "metrics",
+       "other"
+      ]
+     }
+    },
+    {
+     "org": "eephus.io",
+     "sub": "Founder, Lead Developer",
+     "dates": "March 2026 – Present",
+     "rank": {
+      "finance": 2,
+      "mlb_rd": 2,
+      "full": 2
+     },
+     "lines": [
+      {
+       "text": "Scouting and sabermetric evaluation site. Lead a five-person dev team, prospect writers and a 100+ member Discord.",
+       "in": {
+        "finance": {
+         "text": "Baseball analytics site. Lead a five-person dev team, prospect writers and a 100+ member Discord."
+        },
+        "mlb_rd": {},
+        "full": {}
+       }
+      }
+     ],
+     "bullets": [
+      {
+       "id": "surplus-value",
+       "label": "Surplus value",
+       "in": {
+        "finance": {}
+       },
+       "text": "Mixture Monte Carlo valuation of prospects from tiered $/WAR, control years and outcome distributions, with isotonic calibration on resolved cohorts."
+      },
+      {
+       "id": "free-agency",
+       "label": "Free agency",
+       "in": {
+        "finance": {}
+       },
+       "text": "Contract model for years, guarantee and AAV with deferral NPV pricing, team-fit ranking scored by mean reciprocal rank, and an arbitration salary predictor."
+      },
+      {
+       "id": "trade-valuation",
+       "label": "Trade valuation",
+       "in": {
+        "finance": {}
+       },
+       "text": "Bayesian and Kalman trade valuation with a stability check over 250,000 snapshot rows."
+      },
+      {
+       "id": "projections",
+       "label": "Projections",
+       "in": {
+        "finance": {}
+       },
+       "text": "Marcel-style engine with LightGBM quantile heads, aging curves and a team-wins simulator."
+      },
+      {
+       "id": "prospx",
+       "label": "PROSPX",
+       "in": {
+        "finance": {
+         "text": "Future Value model trained on realized outcomes; survival-analysis censoring, 11-cohort forward-chained backtest.",
+         "drop": 3
+        },
+        "mlb_rd": {
+         "text": "Prospect tracker and eFV, a Future Value model trained on realized outcomes: translated MiLB stats, age-for-level, point-in-time scout grades, Kaplan-Meier censoring, ridge WAR projection over 11 cohorts."
+        }
+       },
+       "text": "Prospect tracker and eFV, a Future Value model trained on realized outcomes: translated MiLB stats, age-for-level, point-in-time scout grades, Kaplan-Meier survival-analysis censoring, ridge WAR projection, 11-cohort forward-chained backtest."
+      },
+      {
+       "id": "arkmetrics",
+       "label": "Arkmetrics",
+       "in": {
+        "mlb_rd": {}
+       },
+       "text": "REM+, SEM+, HEM+, xHEM+, DEM+, RIV+. Empirical-Bayes shrunk indexes for relievers, starters, hitters and defense, validated on next-season outcomes against their parent metrics. Win probability and leverage from play-by-play for 17,000 games."
+      },
+      {
+       "id": "projections-and-free-agency",
+       "label": "Projections and free agency",
+       "in": {
+        "mlb_rd": {}
+       },
+       "text": "Marcel-style engine with LightGBM quantile heads, aging curves and a team-wins simulator; free-agent model for years, AAV and deferral NPV; arbitration salary predictor."
+      },
+      {
+       "id": "trade-machine",
+       "label": "Trade Machine",
+       "in": {
+        "mlb_rd": {
+         "text": "Surplus value from tiered $/WAR and control years with isotonic calibration on resolved cohorts; Bayesian and Kalman trade valuation over 250,000 snapshot rows."
+        }
+       },
+       "text": "Surplus value from tiered $/WAR and control years with isotonic calibration on resolved cohorts; Bayesian and Kalman trade valuation with a stability check over 250,000 snapshot rows."
+      },
+      {
+       "id": "alchemy-lab",
+       "label": "Alchemy Lab",
+       "in": {
+        "mlb_rd": {}
+       },
+       "text": "Pitch-mix evaluator from arsenal gaps and platoon splits; reverse-platoon radar."
+      },
+      {
+       "id": "prospect-radar",
+       "label": "Prospect Radar",
+       "in": {
+        "mlb_rd": {
+         "drop": 3
+        }
+       },
+       "text": "Discord bot logging analyst FV grade changes into a point-in-time archive for leakage-free training."
+      }
+     ],
+     "order": {
+      "finance": [
+       "surplus-value",
+       "free-agency",
+       "trade-valuation",
+       "projections",
+       "prospx"
+      ],
+      "mlb_rd": [
+       "prospx",
+       "arkmetrics",
+       "projections-and-free-agency",
+       "trade-machine",
+       "alchemy-lab",
+       "prospect-radar"
+      ],
+      "full": [
+       "prospx",
+       "arkmetrics",
+       "surplus-value",
+       "trade-machine",
+       "projections",
+       "free-agency",
+       "alchemy-lab",
+       "prospect-radar"
+      ]
+     }
+    },
+    {
+     "org": "ARKNDJL.net",
+     "sub": "Founder, Lead Analyst",
+     "dates": "October 2025 – Present",
+     "rank": {
+      "finance": 3,
+      "mlb_rd": 3,
+      "full": 3
+     },
+     "lines": [
+      {
+       "text": "ARKBOARD: grades, game models, player valuations, projections and mock drafts for NFL, NBA, NHL, NCAAF, NCAAB, soccer, tennis, CS2.",
+       "in": {
+        "finance": {
+         "text": "ARKBOARD: game models, player valuations and projections for NFL, NBA, NHL, NCAAF, NCAAB, soccer, tennis, CS2."
+        },
+        "mlb_rd": {
+         "text": "ARKBOARD: grades, game models, projections and mock drafts for NFL, NBA, NHL, NCAAF, NCAAB, soccer, tennis, CS2."
+        },
+        "full": {}
+       }
+      }
+     ],
+     "bullets": [
+      {
+       "id": "betting-research",
+       "label": "Betting research",
+       "in": {
+        "finance": {}
+       },
+       "text": "Paper-traded calibrated edges with capped Kelly sizing, closing-line value tracking and drift auto-pause."
+      },
+      {
+       "id": "game-models",
+       "label": "Game models",
+       "in": {
+        "finance": {}
+       },
+       "text": "Spreads, totals and win probability from ratings adjusted for luck, schedule, rest, injuries and lineups."
+      },
+      {
+       "id": "mock-drafts",
+       "label": "Mock drafts",
+       "in": {
+        "finance": {},
+        "mlb_rd": {}
+       },
+       "text": "Probabilistic picks modeled on team tendencies, with trades priced on Massey-Thaler pick value."
+      },
+      {
+       "id": "contracts",
+       "label": "Contracts",
+       "in": {
+        "finance": {},
+        "mlb_rd": {
+         "text": "Expected vs. paid NIL; free-agent AAV for NBA, NFL and NHL.",
+         "drop": 5
+        }
+       },
+       "text": "Expected vs. paid NIL; free-agent AAV for NBA, NFL and NHL; multi-year projections with aging curves."
+      },
+      {
+       "id": "validation",
+       "label": "Validation",
+       "in": {
+        "finance": {},
+        "mlb_rd": {}
+       },
+       "text": "Every model change pre-registered and tested out of sample with Holm correction before shipping."
+      },
+      {
+       "id": "infrastructure",
+       "label": "Infrastructure",
+       "in": {
+        "finance": {
+         "drop": 4
+        }
+       },
+       "text": "Python data pipelines, GitHub Actions and Cloudflare, with leakage and data-freshness checks."
+      },
+      {
+       "id": "publishing",
+       "label": "Publishing",
+       "in": {
+        "finance": {
+         "drop": 5
+        },
+        "mlb_rd": {
+         "drop": 4
+        }
+       },
+       "text": "Valuation and metric work for {x_followers}+ followers as @ARKNDJL on X, Substack and the site."
+      },
+      {
+       "id": "player-grades",
+       "label": "Player grades",
+       "in": {
+        "mlb_rd": {}
+       },
+       "text": "Cross-sport FV calibrated to career outcomes, position-specific inputs, shrinkage for small samples."
+      },
+      {
+       "id": "value-metrics",
+       "label": "Value metrics",
+       "in": {
+        "mlb_rd": {}
+       },
+       "text": "Two-way NFL WAR with positional adjustment, NHL WAR/pWAR, NBA box plus-minus with shrinkage, college Stat+, CS2 round-win ratings."
+      },
+      {
+       "id": "projections",
+       "label": "Projections",
+       "in": {
+        "mlb_rd": {
+         "text": "Multi-year player projections with aging curves; spreads, totals and win probability from luck-adjusted ratings."
+        }
+       },
+       "text": "Multi-year player projections with aging curves."
+      }
+     ],
+     "order": {
+      "finance": [
+       "betting-research",
+       "game-models",
+       "mock-drafts",
+       "contracts",
+       "validation",
+       "infrastructure",
+       "publishing"
+      ],
+      "mlb_rd": [
+       "player-grades",
+       "value-metrics",
+       "mock-drafts",
+       "projections",
+       "contracts",
+       "validation",
+       "publishing"
+      ],
+      "full": [
+       "player-grades",
+       "value-metrics",
+       "game-models",
+       "betting-research",
+       "mock-drafts",
+       "contracts",
+       "validation",
+       "infrastructure",
+       "publishing"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "TECHNICAL",
+   "bullets": [
+    {
+     "id": "tools",
+     "label": "Tools",
+     "in": {
+      "finance": {
+       "text": "Python (pandas, numpy, scikit-learn, LightGBM, scipy, statsmodels), R/Stan (brms, cmdstanr), SQL/SQLite, Git, GitHub Actions, REST APIs/scraping, Excel"
+      },
+      "mlb_rd": {
+       "text": "Python (pandas, numpy, scikit-learn, LightGBM, scipy, statsmodels), R/Stan, SQL/SQLite, JavaScript, React, HTML/CSS, Streamlit, Git, GitHub Actions, Cloudflare, REST APIs/scraping, Claude Code, Codex, Copilot"
+      }
+     },
+     "text": "Python (pandas, numpy, scikit-learn, LightGBM, scipy, statsmodels), R/Stan (brms, cmdstanr), SQL/SQLite, JavaScript, React, HTML/CSS, Streamlit, Git, GitHub Actions, Cloudflare, REST APIs/scraping, Excel, Claude Code, Codex, Copilot"
+    },
+    {
+     "id": "methods",
+     "label": "Methods",
+     "in": {
+      "finance": {
+       "text": "Bayesian inference, survival and hazard models, Monte Carlo simulation, NPV/IRR pricing, Kelly sizing, empirical-Bayes shrinkage, calibration, out-of-sample backtesting, multiple-testing correction"
+      },
+      "mlb_rd": {
+       "text": "Ordered logit, survival analysis, Monte Carlo, Markov models, empirical-Bayes shrinkage, hurdle models, bootstrap, calibration, $/WAR, backtesting"
+      }
+     },
+     "text": "Bayesian inference, ordered logit, survival and hazard models, Monte Carlo simulation, Markov models, hurdle models, empirical-Bayes shrinkage, bootstrap, calibration, out-of-sample backtesting, multiple-testing correction, NPV/IRR pricing, Kelly sizing, $/WAR"
+    },
+    {
+     "id": "data",
+     "label": "Data",
+     "in": {
+      "finance": {
+       "text": "Point-in-time panel construction, leakage checks, API ingestion, schema design"
+      },
+      "mlb_rd": {
+       "text": "Statcast/pybaseball, MLB and MiLB sources, API ingestion, vintage capture, schema design"
+      }
+     },
+     "text": "Statcast/pybaseball, MLB and MiLB sources, point-in-time panel construction, leakage checks, API ingestion, vintage capture, schema design"
+    }
+   ],
+   "order": {
+    "finance": [
+     "tools",
+     "methods",
+     "data"
+    ],
+    "mlb_rd": [
+     "tools",
+     "methods",
+     "data"
+    ],
+    "full": [
+     "tools",
+     "methods",
+     "data"
+    ]
+   }
+  },
+  {
+   "title": "CREDENTIALS, WORK, SERVICE, MISC.",
+   "bullets": [
+    {
+     "id": "credentials",
+     "label": "Credentials",
+     "in": {
+      "finance": {},
+      "mlb_rd": {}
+     },
+     "text": "SABR Baseball Analytics Certification (Levels I–IV) | English, Spanish, Danish"
+    },
+    {
+     "id": "work",
+     "label": "Work",
+     "in": {
+      "finance": {
+       "drop": 6
+      },
+      "mlb_rd": {
+       "drop": 7
+      }
+     },
+     "text": "Project Threshold, University of Oklahoma (college-transition program for lower-income students)"
+    },
+    {
+     "id": "food-service",
+     "label": "Food service",
+     "in": {
+      "finance": {
+       "drop": 9
+      },
+      "mlb_rd": {
+       "drop": 9
+      }
+     },
+     "text": "Le Pain Quotidien | Outback Steakhouse | Qdoba | Panda Express"
+    },
+    {
+     "id": "service",
+     "label": "Service",
+     "in": {
+      "finance": {
+       "drop": 8
+      },
+      "mlb_rd": {
+       "drop": 8
+      }
+     },
+     "text": "St. Helen's Parish | Catholic Kolping Society of NY | Community FoodBank of New Jersey | Second Wind Volunteer Coffeehouse | The Big Event | Mission Norman"
+    },
+    {
+     "id": "misc",
+     "label": "Misc.",
+     "in": {
+      "finance": {
+       "drop": 7
+      },
+      "mlb_rd": {
+       "drop": 6
+      }
+     },
+     "text": "Twitch Partner | Musician (ST. CLAIR) | Top 1000 CS2 player"
+    }
+   ],
+   "order": {
+    "finance": [
+     "credentials",
+     "work",
+     "food-service",
+     "service",
+     "misc"
+    ],
+    "mlb_rd": [
+     "credentials",
+     "work",
+     "food-service",
+     "service",
+     "misc"
+    ],
+    "full": [
+     "credentials",
+     "work",
+     "food-service",
+     "service",
+     "misc"
+    ]
+   }
+  }
+ ]
+}
