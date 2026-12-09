@@ -171,7 +171,8 @@ def main(path):
            'from2022': table(['ark', 'kenpom', 'barttorvik', 'evanmiya', 'espnBpi', 'haslametrics', 'massey', 'arkEff', 'arkFull', 'model', 'close'], 2022)}
     R = json.load(open(OUT)) if os.path.exists(OUT) else {}
     R['ranks'] = res
-    json.dump(R, open(OUT, 'w'), indent=1)
+    R = json.loads(json.dumps(R), parse_constant=lambda c: None)      # no bare NaN in a data file (build gate)
+    json.dump(R, open(OUT, 'w'), indent=1, allow_nan=False)
     print('matched', len(tm), 'stale', res['arkStaleDays'], res['rankAgeDays'], res['coef'])
     for nm in ('from2016', 'from2022'):
         for bl in ('all', 'novDec', 'janOn'):

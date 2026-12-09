@@ -189,7 +189,8 @@ def main():
     print('sdpace pick', best[1], 'll tune', r['tune']['ll'], r['tune']['llBase'], r['tune']['llT'], 'held', r['held']['ll'], r['held']['llBase'], r['held']['llT'], 'heldLined', r['heldLined']['llT'])
     R = json.load(open(OUT)) if os.path.exists(OUT) else {}
     R['round2'] = res
-    json.dump(R, open(OUT, 'w'), indent=1)
+    R = json.loads(json.dumps(R), parse_constant=lambda c: None)      # no bare NaN in a data file (build gate)
+    json.dump(R, open(OUT, 'w'), indent=1, allow_nan=False)
 
 
 if __name__ == '__main__':
