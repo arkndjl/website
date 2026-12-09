@@ -1,13 +1,13 @@
 {
 "asof":"2026-12-09",
-"n":257,
+"n":259,
 "count":{
 "watching":1,
 "done":2,
 "part shipped":2,
 "failed":2,
 "shipped":8,
-"waiting":242
+"waiting":244
 },
 "next":[
 "understat_return",
@@ -271,22 +271,6 @@
 "was":"not run",
 "trigger":"Kalshi's daily history of the 2024-25 and 2025-26 award markets (public /historical endpoints, as scripts/research/futures_blend_dec01/kalshi_hist.py pulls futures) beside the Polymarket history the Nov 19 blend test used (scripts/research/sweep_nov19/markets/a1_award_market.py)",
 "gate":"winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus",
-"due":"2026-12-16",
-"est":0,
-"state":"waiting"
-},
-{
-"key":"cbb_vs_kenpom_miya",
-"t":"CBB ARK Ranking and game model against KenPom and EvanMiya, game by game",
-"sp":[
-"CBB"
-],
-"ar":"games",
-"kind":"deferred",
-"how":"hand",
-"was":"Dec 9 2026 (scripts/research/cbb_vs_public_dec09/compare.py): on 49,904 lined games between D-I teams 2015-16 to 2025-26, each system as it stood before the tip, the close missed by 8.880, the game model by 8.944, the ARK Ranking's own margin by 8.966 and ESPN's forecast by 9.162. KenPom and EvanMiya are not in it: both sit behind a paywall or a bot check, and neither was read around it.",
-"trigger":"a KenPom API key (ratings archive by date and archived FanMatch) or the Massey ordinals file from Kaggle, and whatever EvanMiya exports",
-"gate":"descriptive: MAE, log loss and the side of the close at 2+ points on the games every system has, paired t clustered by day; raw licensed numbers stay out of the repo",
 "due":"2026-12-16",
 "est":0,
 "state":"waiting"
@@ -1700,6 +1684,22 @@
 "state":"waiting"
 },
 {
+"key":"cbb_vs_kenpom_miya",
+"t":"CBB ARK Ranking and game model against KenPom's and EvanMiya's own margins (the rank comparison is done)",
+"sp":[
+"CBB"
+],
+"ar":"games",
+"kind":"deferred",
+"how":"hand",
+"was":"Dec 9 2026, the rank half (scripts/research/cbb_vs_public_dec09/massey.py, Massey ordinals file): every system read from its ranks alone on one curve, 43,209 lined D-I games 2015-16 to 2025-26: ARK Ranking 9.009, KenPom 9.074 (t 6.60), Barttorvik 9.118 (t 8.69), ESPN BPI 9.140, Massey 9.249; 22,752 games from 2021-22: ARK 9.069, EvanMiya 9.111 (t 2.93), KenPom 9.115 (t 3.47), Barttorvik 9.158, ESPN BPI 9.201, Haslametrics 9.246. Ahead of KenPom in 11 of 11 seasons. The efficiency part alone ties KenPom (9.066). The ratings half (their real margins, not ranks) still waits on a KenPom API key.",
+"trigger":"a KenPom API key (ratings archive by date and archived FanMatch) and whatever EvanMiya exports; rerun massey.py on the new ordinals file after the 2026-27 season",
+"gate":"descriptive: MAE, log loss and the side of the close at 2+ points on the games every system has, paired t clustered by day; raw licensed numbers stay out of the repo",
+"due":"2027-04-15",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"cbb_poll_inputs",
 "t":"CBB game model: AP poll votes, preseason and weekly",
 "sp":[
@@ -1745,6 +1745,38 @@
 "gate":"games between two D-I teams: tune t <= -1.5, held and held lined no worse",
 "due":"2027-04-15",
 "est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_market_memory_round2",
+"t":"CBB game model: more market memory beside the market gap (faster step, carry from last season, line moves, covers)",
+"sp":[
+"CBB"
+],
+"ar":"games",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 9 2026 (round2.py): a second market gap at .4 a game (tune t 1.06), the gap carried in at half of last season's (tune t -1.14, held lined t -1.05), each team's open-to-close move in earlier games (tune t -.92, held t 2.38) and its record against the close (tune t -.74) all missed the gate.",
+"trigger":"the 2026-27 season on file",
+"gate":"2016-20 paired t <= -1.5 by day, 2021-26 and 2021-26 lined no worse, Holm over the arms",
+"due":"2027-04-15",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cbb_spots_ot_break",
+"t":"CBB game model: overtime as a regulation tie, holiday home court, letdown and lookahead spots, win-chance sd by pace",
+"sp":[
+"CBB"
+],
+"ar":"games",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 9 2026 (round2.py): overtime games as regulation ties in the efficiency solve passed held out (t -2.06) and not on 2016-20 (t -.17); home court from Dec 16 to Jan 5 (tune t -.23, held 2.26); the spots pair passed as first written (tune t -2.25, held -2.78) only because the lookahead column counted bracket games a team reaches by winning, and failed once it read scheduled campus games only (tune t .30, held 1.15; letdown alone tune t 1.00); the sd scaled by expected total (log loss tune t -.49).",
+"trigger":"the 2026-27 season on file",
+"gate":"2016-20 paired t <= -1.5 by day, 2021-26 and 2021-26 lined no worse, Holm over the arms",
+"due":"2027-04-15",
+"est":0,
 "state":"waiting"
 },
 {
