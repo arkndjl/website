@@ -4216,6 +4216,49 @@
    "due": "2027-03-01",
    "trigger": "three more held months on the 32-pass rating, or a change to the rating settings",
    "gate": "scripts/cs2_proj_research.py: the form beats the flat rating at t <= -2 by player, wins over half the held months, slope .8 to 1.2"
+  },
+  {
+   "key": "cbb_rank_team_bpi",
+   "t": "ESPN team BPI in the CBB ARK Ranking",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 9 2026 (scripts/research/cbb_rank_bpi_dec09/test.py): the ranking reads its own efficiency where the game model reads ESPN's per-game forecast; ESPN's team ratings rebuilt from 21 days of its earlier forecasts made held games worse (MAE 9.525 to 9.611, t 10.14; tune t 10.84; worse in all 11 seasons), so the ranking stays on its own efficiency.",
+   "due": "2027-04-15",
+   "est": 1,
+   "trigger": "2026-27 scored at season end (lockbox), with ESPN's daily team BPI logged forward from Dec 2026",
+   "gate": "held lined-game margin MAE of the ranking's margin, t <= -2 against the efficiency stand-in"
+  },
+  {
+   "key": "cbb_bpi_input_full_data",
+   "t": "ESPN per-game forecast input in the CBB game model, full caches",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 9 2026: on a run without the Barttorvik availability cache the shipped bpi column lost to its own fallback on held games (MAE 9.589 against 9.525, t 6.05), the opposite of its Oct 23 selection; the live model trails the close by .45 a game this season. Rerun with every cache before reading anything into it.",
+   "due": "2027-01-15",
+   "trigger": "a run of scripts/research/cbb_rank_bpi_dec09/test.py with the Barttorvik availability and pinj caches",
+   "gate": "lined-game margin MAE, tune t <= -1.5 and held t <= -1.5, fallback against the forecast"
+  },
+  {
+   "key": "cfb_rank_team_fpi",
+   "t": "ESPN team FPI in the CFB ARK Ranking (cross-sport)",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 9 2026: the CBB team-BPI stand-in failed (cbb_rank_team_bpi); the CFB ranking's analogue is untested.",
+   "due": "2027-02-01",
+   "trigger": "after the 2026 CFB season, FPI weekly history clean from 2023",
+   "gate": "held margin MAE of the ranking's margin, t <= -2"
   }
  ]
 }
