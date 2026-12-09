@@ -4465,6 +4465,23 @@
    "t": "Soccer game model: FotMob team xG for big-five matches Understat no longer covers",
    "was": "Dec 9 2026 (audit): Understat has served a maintenance page since Nov 1 2026, so every big-five match since is rated without xG (every fit season had it on 100% of matches) and the injury term reads 0 once its line-ups are 30 days old. FotMob already stands in for player GAR; the game model's 'x' rating was never tested on FotMob xG in the big five. Not run: the FotMob big-five history is not cached here.",
    "trigger": "Understat still down on the due date, or the FotMob big-five xG history pulled"
+  },
+  {
+   "key": "team_years_pback_footing",
+   "t": "Roster chain: the builder's P(back) in place of the class stay rates",
+   "sp": [
+    "CFB",
+    "CBB"
+   ],
+   "ar": "teams",
+   "kind": "forward",
+   "how": "hand",
+   "was": "fit on class stay rates, served on P(back): CFB Sr .14 against .34, CBB Fr .43 against .56; 4 CFB and 7 CBB verdicts move",
+   "due": "2028-04-20",
+   "est": 1,
+   "trigger": "the 2027-28 seasons are final, with the Dec 2026 builder rows (P(back) and class) kept from the board vintages",
+   "gate": "the chain on P(back) against the chain on class rates, origin 2026-27 frozen, next-season strength z squared error, t <= -2 clustered by team; until then the lead decides which the live chain serves",
+   "run_hint": "python3 scripts/research/team_years_nov28/test.py cfb|cbb"
   }
  ]
 }
