@@ -87,15 +87,18 @@
 
 ## Resumes (about / contact > resume.exe; Noah, Dec 8)
 
-- Two one-page resumes, finance and baseball R&D, as PDF and DOCX in `static/resume/`, built by `scripts/resume_build.py` from his own
-  text in `data/resume/finance.json` and `mlb_rd.json` (contact lines in `header.json`: no phone, Noah's call) on his own layout
-  (`scripts/data/resume/template.docx`). The resumes keep his original style: the one thing on the site allowed off-theme (Noah, Dec 8).
-- Order and priority are his: each file keeps his section and bullet order for its audience; a bullet's `drop` (higher = cut first)
-  says what goes when a page runs over (finance cuts food service, service, misc, work, then Publishing; baseball R&D cuts food service,
-  service, work, misc, then NIL contracts). Bullets with no `drop` are never cut. The fit tightens line spacing first, then cuts.
+- Three resumes as PDF and DOCX in `static/resume/`: finance and baseball R&D (one page each) and holistic (every detail, any length),
+  built by `scripts/resume_build.py` from one master, `data/resume/master.json`, on Noah's own layout (`scripts/data/resume/template.docx`;
+  contact lines in `header.json`, no phone, Noah's call). Nothing is ever lost (Noah, Dec 8): every detail lives in the master, also
+  what no one-pager carries; a bullet keeps its fullest text, `in` names the versions that carry it with their own wording, `order`
+  places it per version. New details go into the master first. The resumes keep his original style: the one thing on the site
+  allowed off-theme (Noah, Dec 8).
+- Priority (Noah, Dec 8): each one-pager keeps his order for its audience; a bullet's `drop` (higher = cut first) says what goes when a
+  page runs over (finance: food service, service, misc, work, then Publishing; baseball R&D: food service, service, work, misc, then
+  NIL contracts). Bullets with no `drop` are never cut. The fit tightens line spacing first, then cuts.
 - Live numbers are placeholders (`{x_followers}`, floored to 500s) filled from the site's files; process-refresh.yml rebuilds only
   when a source or a number changed (`--need`), installing LibreOffice on those runs. New work goes in with each PROCESS #N refresh,
-  only from Noah's own words and the live sites, placed by audience priority. `--test` in the build gate.
+  only from Noah's own words and the live sites. `--test` in the build gate (no phone, page counts, every bullet in a version).
 
 ## ARKLIBRARY (content/arklibrary.md)
 
