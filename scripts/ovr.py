@@ -523,7 +523,17 @@ def team_value(sp, rows):
         elif sp == 'cs2':
             five = sorted(pl, key=lambda r: -(r.get('smp') or 0))[:5]
             if len(five) == 5: out[t] = sum(r['z'] for r in five) / 5
+    if sp == 'cs2':
+        # the player board holds the top 400 only, so five of a team's players are on it for about 40 of the ranked teams; the
+        # rest take data/cs2.json's team RWA (the same RWA, every rated player of the current roster, 3+ needed, summed: / 5 is
+        # the mean), which reads r .99 against the board five where both exist (Dec 9 audit)
+        for t in (jload(os.path.join(ROOT, 'data', 'cs2.json'), {}) or {}).get('teams') or []:
+            if t.get('k') and t.get('rwa') is not None and t['k'] not in out:
+                out[t['k']] = t['rwa'] / 5; T.setdefault(t['k'], []); CS2T[t['k']] = t
     return out, T
+
+
+CS2T = {}   # cs2.json team rows taken for team OVR (name, logo, tier when the board holds none of the five)
 
 
 def team_fit(P, K):
@@ -553,9 +563,11 @@ def team_fit(P, K):
 def team_rows(sp, rows, K):
     v, T = team_value(sp, rows); out = []
     for t, x in v.items():
-        pl = sorted(T[t], key=lambda r: -(r.get('ovr') or 0))
-        out.append({'tm': t, 'n': pl[0].get('tm') if sp == 'cs2' else t, 'ovr': gi(x, K, False), 'v': r2(x, 3), 'np': len(pl),
-                    'logo': pl[0].get('logo'), 'tier': min((r.get('tier') or 9) for r in pl) if sp == 'cs2' else None,
+        pl = sorted(T[t], key=lambda r: -(r.get('ovr') or 0)); c = CS2T.get(t) if sp == 'cs2' else None
+        out.append({'tm': t, 'n': (c or {}).get('n') or (pl[0].get('tm') if sp == 'cs2' and pl else t), 'ovr': gi(x, K, False), 'v': r2(x, 3),
+                    'np': sum(1 for q in c.get('ros') or []) if c and not pl else len(pl),
+                    'logo': bool(c.get('logo')) if c else pl[0].get('logo'),
+                    'tier': (c.get('tier') if c else min((r.get('tier') or 9) for r in pl)) if sp == 'cs2' else None,
                     'top': [[r['n'], r['ovr'], r.get('pos')] for r in pl[:3]]})
     out.sort(key=lambda r: -r['v'])
     for i, r in enumerate(out): r['rk'] = i + 1
