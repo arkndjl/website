@@ -93,3 +93,59 @@ market-disagreement or market-rating input (NBA, NFL, CFB, NHL).
 Result of amendment 2: picked k 1000, no decay. 2016-20 t -3.03; 2021-26 lined 9.017 to 9.027 (t 2.73), five of six held
 seasons worse. Failed. With ESPN's forecast inside the strength part the running slope sits at .89 to .99 every season,
 so the column mostly learns that the model is wider than the close, and the results side with the model.
+
+## Amendment 3 (Dec 9, before any of it was scored): eight more, the market gap first
+
+Base as above. Each arm against base on games between two D-I teams: ships if 2016-20 paired t <= -1.5 (clustered by
+day), 2021-26 and 2021-26 lined no worse, and its 2021-26 t passes Holm at .05 one-sided over the eight. A setting in
+braces is picked on 2016-20 lined MAE alone. Passing arms are then scored together and each kept only if dropping it
+costs at t >= 1.5 on 2016-20.
+
+    mfast    a second market gap beside mdis with a faster step {.4, .6} a game (mdis moves .2)
+    mcarry   mdis starting each season at {.25, .5} of the team's final gap the season before, in place of 0
+    lmv      line-move memory: each team's running gap between the close and the open of its EARLIER games (step
+             {.1, .2, .3} a game; opens from the walk-forward file, 2015-16 to 2020-21 and 2023-24 on, 0 where none),
+             home minus away
+    cov      cover memory: each team's running result against the close of its earlier games (step {.05, .1, .2})
+    otreg    an overtime game enters the efficiency solve as a regulation tie (both sides at half the points, points
+             and possessions scaled by 40 / (40 + 5 x overtimes)); a second walk
+    hbreak   home x 1 for games from Dec 16 to Jan 5
+    spots    two columns, home minus away: letdown (the team's last game, within 7 days, was a win as an underdog of
+             5+ by the close) and lookahead (its next game, within 5 days, is against a team with an AP share of .1 or
+             more and this opponent has none)
+    sdpace   win chance only: the sd times (expected total / the training seasons' mean)^{.5, 1}; judged on log loss
+             (tune t <= -1.5, held no worse), margin untouched
+
+## Amendment 4 (Dec 9, after the eight were scored): the lookahead column read the future
+
+`spots` passed as registered (tune t -2.25, held -2.78, held lined -2.71), but its lookahead column counted a team's
+next game whatever it was, and inside a bracket (a November event, a conference tournament, March) a team only has a
+next game against a ranked opponent when it wins this one, so the column held part of the result. Corrected before
+anything ships: `spots2` counts a next game only when it is a campus game with no event tag (on the schedule before
+this one tipped). Same gate, and the Holm count stays eight (spots2 takes the place of spots). `letdown` and
+`lookahead2` alone are printed beside it as a reading only.
+
+## Amendment 5 (Dec 9, before it was scored): KenPom, Barttorvik and EvanMiya by rank
+
+The Massey ordinals file (Kaggle) has each system's rank of every team about 19 days a season: POM and TRK for every
+season here, EMK from 2020-21 (five days that season, so it is scored from 2021-22). Descriptive, no gate. Every system
+is read from its ranks alone the same way (`massey.py`): rank to the normal quantile of its place among the teams
+ranked that day, margin = a x (home - away) + b x home court, a and b fit on every season but the one scored, the
+latest ranking day on or before the game. Ours: the published rating's parts (efficiency at the eff + forecast weight,
+Elo, game control, market gap, at the weights the seasons before gave) the morning of the first game day on or after
+each of KenPom's ranking days, ranked, then the same curve. Games: lined, both teams D-I, every system present.
+
+## Results, round 2 and the ranks (Dec 9)
+
+Round 2 (`round2` in the research file), tune t / held t / held lined t: mfast 1.06 / 1.17 / .90; mcarry -1.14 / -.83 /
+-1.05; lmv -.92 / 2.38 / 1.76; cov -.74 / -.47 / .24; hbreak -.23 / 2.26 / 2.32; otreg -.17 / -2.06 / -1.66; spots as
+written -2.25 / -2.78 / -2.71 and with the leak out (spots2) .30 / 1.15 / 1.14; sdpace log loss tune t -.49. Nothing
+ships.
+
+Ranks (`ranks`; ESPN BPI's rank, EBP in the file, added the same day, so the games are the ones it has too): 43,209
+games 2015-16 to 2025-26: ARK 9.009, KenPom 9.074 (t 6.60 against ARK), Barttorvik 9.118 (8.69), ESPN BPI 9.140
+(10.83), Massey 9.249; ARK's efficiency part alone 9.066. 22,752 games from 2021-22: ARK 9.069, EvanMiya 9.111 (2.93;
+log loss t 1.49), KenPom 9.115 (3.47), Barttorvik 9.158, ESPN BPI 9.201, Haslametrics 9.246, Massey 9.280. ARK ahead
+of KenPom in 11 of 11 seasons and of EvanMiya in 5 of 5. Side of the close at 2+ points: ARK 51.8%, KenPom 49.2%,
+Barttorvik 49.9%, ESPN BPI 50.9%. On the same games the ranking's full margin misses by 8.915, the game model 8.903, the close 8.824.
+The public systems hold no market input, ours does (the market gap).
