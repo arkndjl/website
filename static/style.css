@@ -154,6 +154,10 @@ a.link-card__title:focus-visible {
 .footer .copyright {
   row-gap: 4px;
 }
+/* phones: the copyright line (nowrap in the theme) ran 433 px wide and pushed every page 73 px past a 390 px screen */
+@media (max-width: 520px) {
+  .footer .copyright span:first-child { white-space: normal; }
+}
 
 @media (max-width: 684px) {
   .link-card {
