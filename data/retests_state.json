@@ -1,13 +1,13 @@
 {
-"asof":"2026-12-08",
-"n":249,
+"asof":"2026-12-09",
+"n":252,
 "count":{
 "watching":1,
 "done":2,
 "part shipped":2,
 "failed":2,
 "shipped":8,
-"waiting":234
+"waiting":237
 },
 "next":[
 "understat_return",
@@ -407,6 +407,26 @@
 "state":"waiting"
 },
 {
+"key":"game_input_drift_gate",
+"t":"Live inputs against their fitted distributions, every game model (cross-sport)",
+"sp":[
+"NBA",
+"NFL",
+"CFB",
+"NHL",
+"Soccer"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 9 2026: two CBB inputs were served on a different footing from the one their weights were fit on (the prior's roster FV, and ESPN's forecast after a refit with no forecast cache), and the second cost .49 a lined game in the backtest replay. The CBB build gate now compares each live prior input with its history and fails a fit with no forecasts. The other game models have no such check, and the NBA model also trails its backtest live.",
+"trigger":"each sport's live inputs for this season set against the history rows its weights were fit on (mean and sd by input, stand-ins counted)",
+"gate":"descriptive: any input off its history by half an sd or served through a stand-in the fit never saw is fixed and gated the way CBB's was",
+"due":"2026-12-16",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"cs2_prov_drivers",
 "t":"Provisional CS2 FV drivers (division, team results, promotion, FACEIT)",
 "sp":[
@@ -574,6 +594,22 @@
 "state":"waiting"
 },
 {
+"key":"cbb_prior_fv_full",
+"t":"CBB preseason prior: top-five roster FV rebuilt on the board's current FV models",
+"sp":[
+"CBB"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 9 2026 (scripts/research/cbb_prior_fv_dec09): the prior's fvtop term had been reading the board's FV models of the day while its weights were fit on the Oct 30 models; it now reads a frozen copy of those. Rebuilding the history on the current models with every driver they keep (pXPM point in time, height for role, Stat+) lost to the frozen copy: tune MAE +0.0003 (t 1.45), held +0.0006 (t 2.62).",
+"trigger":"the full CBB game refit with the Barttorvik game logs (cbb_bpi_input_full_data), or the next change to the board's returner model",
+"gate":"walk-forward margin MAE against the frozen models: tune t <= -1.5, held and held lined no worse; a pass replaces scripts/data/cbb_prior_fvfit.json and refits the prior in the same change",
+"due":"2027-01-15",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"cfb_dist_odds_form",
 "t":"CFB FV odds: the 40+ and 50+ chances at FV 40-54, an odds form apart from the location",
 "sp":[
@@ -646,9 +682,9 @@
 "ar":"games",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 9 2026: on a run without the Barttorvik availability cache the shipped bpi column lost to its own fallback on held games (MAE 9.589 against 9.525, t 6.05), the opposite of its Oct 23 selection; the live model trails the close by .45 a game this season. Rerun with every cache before reading anything into it.",
-"trigger":"a run of scripts/research/cbb_rank_bpi_dec09/test.py with the Barttorvik availability and pinj caches",
-"gate":"lined-game margin MAE, tune t <= -1.5 and held t <= -1.5, fallback against the forecast",
+"was":"Dec 9 2026: on a run without the Barttorvik availability cache the shipped bpi column lost to its own fallback on held games (MAE 9.589 against 9.525, t 6.05). Later that day the cause was found (scripts/research/cbb_bpi_refit_dec09): the Nov 23 fit had run with no forecast cache, dropped home, and its weights were served with real forecasts. With home back and the weights refit the forecast beats its stand-in (tune t -3.44, held lined 9.040 to 9.026, t -3.29) and shipped; that refit had no Barttorvik game logs, so inj, pinj and the fit file's test blocks are still the Nov 23 fit's.",
+"trigger":"python3 scripts/cbb_games.py --fit --keep-params with the forecast cache and the Barttorvik game logs for every season (the fit stops when the forecasts are missing)",
+"gate":"the full refit replaces the Dec 9 weights when its held lined margin MAE is no worse than theirs on the same rows",
 "due":"2027-01-15",
 "est":0,
 "state":"waiting"
@@ -1648,6 +1684,22 @@
 "state":"waiting"
 },
 {
+"key":"cbb_bpi_regime_2025",
+"t":"CBB game model: ESPN forecast weight from 2024-25 on",
+"sp":[
+"CBB"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 9 2026 (scripts/research/cbb_bpi_refit_dec09, arm real25): ESPN's forecast margins spread wider from 2024-25 (sd 12.4 and 13.0 against 10.5 to 11.8) and a within-season fit weights them .54 to .61 against .06 to .17 before. Own weights for eff, bpi and home from 2024-25 on, scored on 2025-26 from 2024-25: lined games worse, MAE +0.0055 (t 2.45); all games t 0.63.",
+"trigger":"2026-27 scored at season end (lockbox); its forecasts are stored with the time they were written, so three seasons of the wider forecast",
+"gate":"walk-forward lined margin MAE on 2025-26 and 2026-27, t <= -2 against one set of weights",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"plus_awp_variants",
 "t":"CS2 AWP+: sniper kills a round alone, an 80 / 20 weight, the share alone, and a 150-round shrink against the board form",
 "sp":[
@@ -1688,7 +1740,7 @@
 "ar":"teams",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 9 2026 (scripts/research/cbb_rank_bpi_dec09/test.py): the ranking reads its own efficiency where the game model reads ESPN's per-game forecast; ESPN's team ratings rebuilt from 21 days of its earlier forecasts made held games worse (MAE 9.525 to 9.611, t 10.14; tune t 10.84; worse in all 11 seasons), so the ranking stays on its own efficiency.",
+"was":"Dec 9 2026 (scripts/research/cbb_rank_bpi_dec09/test.py): the ranking reads its own efficiency where the game model reads ESPN's per-game forecast; ESPN's team ratings rebuilt from 21 days of its earlier forecasts made held games worse (MAE 9.525 to 9.611, t 10.14; tune t 10.84; worse in all 11 seasons), so the ranking stays on its own efficiency. Rerun the same day on the corrected inputs (home back in, scripts/research/cbb_bpi_refit_dec09/rank.py): still worse, held MAE 9.576 to 9.650 (t 8.26), tune t 5.83, all 6 held seasons.",
 "trigger":"2026-27 scored at season end (lockbox), with ESPN's daily team BPI logged forward from Dec 2026",
 "gate":"held lined-game margin MAE of the ranking's margin, t <= -2 against the efficiency stand-in",
 "due":"2027-04-15",
