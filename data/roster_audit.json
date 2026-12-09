@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-09T12:53Z",
+ "asof": "2026-12-09T16:43Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -16,7 +16,7 @@
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 18,
+     "flags": 19,
      "rows": 16746
     }
    },
@@ -146,6 +146,24 @@
      "pos": "QB",
      "rotowire": "Florida State",
      "site": "Florida State"
+    },
+    {
+     "d": "2026-12-09",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Set to enter portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-09",
+      "head": "Set to enter portal",
+      "kind": "exit"
+     },
+     "pid": "41744",
+     "player": "Jayce Brown",
+     "pos": "WR",
+     "rotowire": "LSU",
+     "site": "LSU"
     },
     {
      "d": "2026-12-01",
@@ -347,7 +365,7 @@
     }
    ],
    "joined": 0,
-   "players": 2717,
+   "players": 2718,
    "rows": 16746
   },
   "nba": {
@@ -653,7 +671,7 @@
    "by_file": {
     "static/data/depth/nfl.json": {
      "flags": 13,
-     "rows": 2171
+     "rows": 2172
     },
     "static/data/nfl-fantasy.json": {
      "flags": 13,
@@ -6434,7 +6452,7 @@
    ],
    "joined": 0,
    "players": 2384,
-   "rows": 8266
+   "rows": 8267
   },
   "nhl": {
    "by_file": {

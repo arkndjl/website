@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-09T04:50:36Z",
+ "asof": "2026-12-09T16:46:53Z",
  "registered": "2026-10-28T15:35:00Z",
  "source": "picks",
  "bankroll": {
@@ -413,11 +413,11 @@
  },
  "record": {
   "n": 456,
-  "clvN": 454,
+  "clvN": 455,
   "clvRet": -0.0083,
-  "clvT": -1.74,
+  "clvT": -1.73,
   "clv": 0.1,
-  "beat": 0.338,
+  "beat": 0.339,
   "settled": 454,
   "w": 226,
   "l": 228,
@@ -428,23 +428,23 @@
   "risked": 422.75,
   "yield": -0.0309
  },
- "tEff": -1.41,
+ "tEff": -1.43,
  "corr": {
-  "rho": 0.021,
-  "n": 454,
-  "slates": 56,
-  "nEff": 300.9,
-  "avgSlate": 8.11
+  "rho": 0.019,
+  "n": 455,
+  "slates": 57,
+  "nEff": 309.8,
+  "avgSlate": 7.98
  },
  "gates": [
   {
    "gate": "400+ picks judged by the close",
-   "value": 454,
+   "value": 455,
    "pass": true
   },
   {
    "gate": "close value +1%+ at t 2+ (effective n)",
-   "value": "-0.8% t -1.41",
+   "value": "-0.8% t -1.43",
    "pass": false
   },
   {
@@ -681,11 +681,11 @@
    "sport": "tennis",
    "mk": "ml",
    "n": 70,
-   "clvN": 68,
-   "clvRet": -0.0173,
-   "clvT": -3.89,
-   "clv": -0.01,
-   "beat": 0.25,
+   "clvN": 69,
+   "clvRet": -0.0169,
+   "clvT": -3.82,
+   "clv": 0.03,
+   "beat": 0.261,
    "settled": 68,
    "w": 37,
    "l": 31,
@@ -737,7 +737,11 @@
    "edge": 16.0,
    "ev": 0.1297,
    "event": "Next Gen ATP Finals",
-   "pass": false
+   "pass": false,
+   "clvRet": 0.0138,
+   "clv": 2.5,
+   "beat": 1,
+   "close": 0.605
   },
   {
    "rule": "tennis-ml",
@@ -18200,7 +18204,11 @@
    "edge": 16.0,
    "ev": 0.1297,
    "event": "Next Gen ATP Finals",
-   "pass": false
+   "pass": false,
+   "clvRet": 0.0138,
+   "clv": 2.5,
+   "beat": 1,
+   "close": 0.605
   },
   {
    "rule": "tennis-ml",
@@ -18223,5 +18231,5 @@
    "pass": false
   }
  ],
- "checked": "2026-12-09T04:50:36Z"
+ "checked": "2026-12-09T16:46:53Z"
 }
