@@ -92,7 +92,7 @@ def game_control(sport, recs=None, sd=None, kind='free'):
     return out
 
 
-def ratings(games, ctl, hl=None, carry=0.5, lam=3.0, form='probit', hca=True, minn=0, prev=None):
+def ratings(games, ctl, hl=None, carry=0.5, lam=3.0, form='probit', hca=True, minn=0, prev=None, snap=None):
     """games: [(id, date 'YYYY-MM-DD', season, home, away, neutral)] in date order. Returns {id: home minus away
     rating before the game} and the final ratings by season. Ridge on games before each date; weights
     0.5 ** (days ago / hl) (hl None: every game this season alike). minn: teams with fewer games than this in a
@@ -134,6 +134,8 @@ def ratings(games, ctl, hl=None, carry=0.5, lam=3.0, form='probit', hca=True, mi
             todays = []
             while k < len(gs) and gs[k][1] == day:
                 todays.append(gs[k]); k += 1
+            if snap is not None:                             # research: every team's rating the morning of each game day
+                snap[(S, day)] = {t: float(r[ix[t]]) for t in teams}
             for gid, _, _, h, a, neu in todays:
                 feat[gid] = float(r[ix[h]] - r[ix[a]])
             for gid, _, _, h, a, neu in todays:

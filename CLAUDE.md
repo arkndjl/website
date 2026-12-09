@@ -452,12 +452,22 @@
   close on the lined games between two D-I teams that all of them have (2015-16 to 2025-26: close 8.880, model 8.944, rank 8.966,
   ESPN 9.162) into `data/cbb_vs_public_research.json`. KenPom and EvanMiya are never read around their paywall or bot check: a
   system joins as one `{game id: margin}` file in `scripts/.cache/cbb/vs_public/systems/` (never committed, their numbers are
-  licensed), from KenPom's paid API or the Massey ordinals file (retest `cbb_vs_kenpom_miya`).
+  licensed), from KenPom's paid API (retest `cbb_vs_kenpom_miya`).
+- By rank (Dec 9; `walks.py snap` then `massey.py <MMasseyOrdinals.csv>`, the Kaggle file Noah downloads by hand with MTeams,
+  MSeasons and MTeamSpellings in `scripts/.cache/cbb/vs_public/massey/`, never committed): every system read from its ranks
+  alone on one curve (normal quantile, slope and home court fit on the other seasons), ours ranked on the same days from the
+  published rating's parts (`ranks` in the research file). 2015-16 to 2025-26: ARK 9.025, KenPom 9.091 (t 6.95), Barttorvik 9.129;
+  from 2021-22: ARK 9.079, EvanMiya 9.129 (t 3.42), KenPom 9.133. The efficiency part alone ties KenPom (9.078): the lead is the
+  market gap, Elo and game control. `control_ratings.ratings(snap=)` keeps each morning's team ratings for it.
 - The games this model calls D-I (`d1` in `matrices`) include every game Barttorvik lists against a non-D-I school (5% of rows,
   mean margin 34): an all-games gain is read beside the lined games before it is believed. Failed Dec 9: AP poll votes as a prior
   term or a game column (`scripts/cbb_polls_hist.py` keeps every poll), a second efficiency with the prior worth 2 games, weights
   fit on D-I against D-I games only, and a running slope of the season's closes on the model's spread (retests `cbb_poll_inputs`,
   `cbb_eff_light_prior`, `cbb_fit_d1_only`, `cbb_market_stretch`).
+- Round 2 (Dec 9, `round2.py`, eight more, all failed): a faster or carried market gap, line-move and cover memory, overtime
+  as a regulation tie, holiday home court, letdown / lookahead spots, sd by pace (retests `cbb_market_memory_round2`,
+  `cbb_spots_ot_break`). A column built from a team's next game counts only games on the schedule beforehand: inside a bracket
+  the next game exists only for the winner, and the lookahead column passed on that leak until it was read without it.
 
 ## CBB live FV maps (Dec 2)
 
