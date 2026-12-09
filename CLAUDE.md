@@ -447,6 +447,17 @@
   (`prior_drift`). `cbb_tourney.home_edge` no longer adds a flat 3 when the fit has no home weight.
 - Rule (all sports): an input with a stand-in or a model it reads from another file is fit and served the same way, and the fit
   records which it saw. The other game models are checked the same way under retest `game_input_drift_gate`.
+- Against the public ratings (Dec 9; `scripts/research/cbb_vs_public_dec09/`, `prereg.md` first): `walks.py base` then `compare.py`
+  scores the game model, the ARK Ranking's own margin (the efficiency stand-in in the forecast's place), ESPN's forecast and the
+  close on the lined games between two D-I teams that all of them have (2015-16 to 2025-26: close 8.880, model 8.944, rank 8.966,
+  ESPN 9.162) into `data/cbb_vs_public_research.json`. KenPom and EvanMiya are never read around their paywall or bot check: a
+  system joins as one `{game id: margin}` file in `scripts/.cache/cbb/vs_public/systems/` (never committed, their numbers are
+  licensed), from KenPom's paid API or the Massey ordinals file (retest `cbb_vs_kenpom_miya`).
+- The games this model calls D-I (`d1` in `matrices`) include every game Barttorvik lists against a non-D-I school (5% of rows,
+  mean margin 34): an all-games gain is read beside the lined games before it is believed. Failed Dec 9: AP poll votes as a prior
+  term or a game column (`scripts/cbb_polls_hist.py` keeps every poll), a second efficiency with the prior worth 2 games, weights
+  fit on D-I against D-I games only, and a running slope of the season's closes on the model's spread (retests `cbb_poll_inputs`,
+  `cbb_eff_light_prior`, `cbb_fit_d1_only`, `cbb_market_stretch`).
 
 ## CBB live FV maps (Dec 2)
 
