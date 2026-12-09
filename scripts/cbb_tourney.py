@@ -1052,13 +1052,50 @@ def live(rows, d1, confs, net, T, tau, elo, ng, coef, sd, season, nsim=5000, gm=
     return out, meta
 
 
+def field_lines(sd, field):
+    """{team index: seed line 1-16} for a projected field: line sizes from the field's own lines (each team's line split
+    given a bid, summed) rounded to the field, then the assignment with the most expected exact lines. Sizes from every
+    team's mass put two at-large teams on the 16 line (Dec 9): the low lines' mass sits spread over small-conference
+    teams who are not their conference's likeliest champion"""
+    import bracket as BK
+    fs = sd[field] / np.maximum(1e-9, sd[field].sum(1, keepdims=True))
+    cap = fs.sum(0)
+    size = np.floor(cap).astype(int)
+    for k in np.argsort(-(cap - size))[:len(field) - size.sum()]:
+        size[k] += 1
+    slots_l = [k for k in range(16) for _ in range(size[k])]
+    P = [[float(sd[i, k]) for i in field] for k in slots_l]
+    pick = BK.assign(P)
+    return {field[j]: slots_l[r] + 1 for r, j in enumerate(pick)}
+
+
+def _test():
+    """field_lines on a toy 76-team field: 44 at-large teams on lines 1-12, 32 automatic bids whose conferences spread
+    the 15 and 16 lines over members left out of the field. No team is put on a line the sims never gave it"""
+    sd, field = [], []
+    for i in range(44):                                # at-large: lines spread around their own
+        v = np.zeros(16); c = min(11, i // 4)
+        v[max(0, c - 1):c + 2] = 1.0
+        sd.append(v / v.sum() * 0.9); field.append(len(sd) - 1)
+    for i in range(32):                                # autos: line 12-16, the low ones half their conference's mass
+        v = np.zeros(16); c = 11 + min(4, i // 6)
+        v[c:min(16, c + 2)] = 1.0
+        sd.append(v / v.sum() * (0.5 if c >= 14 else 0.9)); field.append(len(sd) - 1)
+        if c >= 14:                                    # the conference's other members hold the rest of the low lines
+            w = np.zeros(16); w[14:] = 0.5 / 2 * 3
+            sd.append(w)
+    sd = np.array(sd)
+    line = field_lines(sd, field)
+    assert len(line) == 76 and all(sd[i, line[i] - 1] > 0 for i in field), [(i, line[i]) for i in field if sd[i, line[i] - 1] == 0]
+    print('cbb_tourney test ok')
+
+
 def project_bracket(SS, teams, o, ctinfo, confs, actual, sr, nsim, n_field=68):
     """the projected bracket (scripts/bracket.py): each conference's automatic bid to its likeliest champion, the
     at-large bids to the likeliest of the rest, seed lines by the assignment with the most expected exact lines
     (each line's size from the sims: 4, more on the opening-round lines), then the S-curve into regions and
     opening-round pairs as the sims do (bracket_slots). Once the bracket is out, the real one. -> {slots: [(team, partner)] x 64,
     seed: {team: line}, regions}"""
-    import bracket as BK
     if actual:
         seed = {t: sr[t][0] for t in sr}
         reg = []
@@ -1078,15 +1115,10 @@ def project_bracket(SS, teams, o, ctinfo, confs, actual, sr, nsim, n_field=68):
     pool = sorted([i for i in range(n) if i not in aset], key=lambda i: -(bid[i] - auto[i]))
     field = autos + pool[:n_at]
     al = set(pool[:n_at])
-    # line sizes from the sims (sum of P(line) over teams), rounded to the field
-    cap = sd.sum(0) * (len(field) / max(1e-9, sd.sum()))
-    size = np.floor(cap).astype(int)
-    for k in np.argsort(-(cap - size))[:len(field) - size.sum()]:
-        size[k] += 1
-    slots_l = [k for k in range(16) for _ in range(size[k])]
-    P = [[float(sd[i, k]) for i in field] for k in slots_l]
-    pick = BK.assign(P)
-    line = {field[j]: slots_l[r] + 1 for r, j in enumerate(pick)}
+    # line sizes from the projected field's own lines (each team's line split given a bid, summed), rounded to the
+    # field. Sizes from every team's mass put two at-large teams on the 16 line (Dec 9): the low lines' mass sits
+    # spread over small-conference teams who are not their conference's likeliest champion
+    line = field_lines(sd, field)
     # within a line: more P(this line or better) first, so the S-curve keeps the order the sims lean to
     ms = {i: float((np.arange(1, 17) * sd[i]).sum() / max(1e-9, sd[i].sum())) for i in field}
     z = {i: -(line[i] + 0.01 * ms[i]) for i in field}
@@ -1117,6 +1149,9 @@ def C_finite(x):
 
 
 if __name__ == '__main__':
+    if '--test' in sys.argv:
+        _test()
+        sys.exit(0)
     if '--walk' in sys.argv:
         walk()
     elif '--fit' in sys.argv:
