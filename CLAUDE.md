@@ -456,9 +456,9 @@
 - By rank (Dec 9; `walks.py snap` then `massey.py <MMasseyOrdinals.csv>`, the Kaggle file Noah downloads by hand with MTeams,
   MSeasons and MTeamSpellings in `scripts/.cache/cbb/vs_public/massey/`, never committed): every system read from its ranks
   alone on one curve (normal quantile, slope and home court fit on the other seasons), ours ranked on the same days from the
-  published rating's parts (`ranks` in the research file). 2015-16 to 2025-26: ARK 9.025, KenPom 9.091 (t 6.95), Barttorvik 9.129;
-  from 2021-22: ARK 9.079, EvanMiya 9.129 (t 3.42), KenPom 9.133. The efficiency part alone ties KenPom (9.078): the lead is the
-  market gap, Elo and game control. `control_ratings.ratings(snap=)` keeps each morning's team ratings for it.
+  published rating's parts (`ranks` in the research file). 2015-16 to 2025-26: ARK 9.009, KenPom 9.074 (t 6.60), Barttorvik 9.118,
+  ESPN BPI 9.140; from 2021-22: ARK 9.069, EvanMiya 9.111 (t 2.93), KenPom 9.115. The efficiency part alone ties KenPom (9.066): the
+  lead is the market gap, Elo and game control. Card: `gfx.py <outdir> <tag>` (4:5 and 16:9, from the research file). `control_ratings.ratings(snap=)` keeps each morning's team ratings for it.
 - The games this model calls D-I (`d1` in `matrices`) include every game Barttorvik lists against a non-D-I school (5% of rows,
   mean margin 34): an all-games gain is read beside the lined games before it is believed. Failed Dec 9: AP poll votes as a prior
   term or a game column (`scripts/cbb_polls_hist.py` keeps every poll), a second efficiency with the prior worth 2 games, weights

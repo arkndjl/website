@@ -142,9 +142,10 @@ Round 2 (`round2` in the research file), tune t / held t / held lined t: mfast 1
 written -2.25 / -2.78 / -2.71 and with the leak out (spots2) .30 / 1.15 / 1.14; sdpace log loss tune t -.49. Nothing
 ships.
 
-Ranks (`ranks`): 46,734 games 2015-16 to 2025-26: ARK 9.025, KenPom 9.091 (t 6.95 against ARK), Barttorvik 9.129
-(8.59), Massey 9.277; ARK's efficiency part alone 9.078 (KenPom against it t 1.28). 24,077 games from 2021-22: ARK
-9.079, EvanMiya 9.129 (3.42), KenPom 9.133 (4.20), Barttorvik 9.170, Haslametrics 9.258, Massey 9.309. ARK ahead of
-KenPom in 11 of 11 seasons and of EvanMiya in 5 of 5. Side of the close at 2+ points: ARK 51.9%, KenPom 49.2%,
-Barttorvik 50.0%. On the same games the ranking's full margin misses by 8.929, the game model 8.912, the close 8.839.
+Ranks (`ranks`; ESPN BPI's rank, EBP in the file, added the same day, so the games are the ones it has too): 43,209
+games 2015-16 to 2025-26: ARK 9.009, KenPom 9.074 (t 6.60 against ARK), Barttorvik 9.118 (8.69), ESPN BPI 9.140
+(10.83), Massey 9.249; ARK's efficiency part alone 9.066. 22,752 games from 2021-22: ARK 9.069, EvanMiya 9.111 (2.93;
+log loss t 1.49), KenPom 9.115 (3.47), Barttorvik 9.158, ESPN BPI 9.201, Haslametrics 9.246, Massey 9.280. ARK ahead
+of KenPom in 11 of 11 seasons and of EvanMiya in 5 of 5. Side of the close at 2+ points: ARK 51.8%, KenPom 49.2%,
+Barttorvik 49.9%, ESPN BPI 50.9%. On the same games the ranking's full margin misses by 8.915, the game model 8.903, the close 8.824.
 The public systems hold no market input, ours does (the market gap).

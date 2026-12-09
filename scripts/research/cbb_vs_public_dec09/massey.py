@@ -21,7 +21,7 @@ import cbb_games as C
 import test as T
 CA = os.path.join(ROOT, 'scripts', '.cache', 'cbb', 'vs_public'); MD = os.path.join(CA, 'massey')
 OUT = os.path.join(ROOT, 'data', 'cbb_vs_public_research.json')
-SYS = {'POM': 'kenpom', 'TRK': 'barttorvik', 'EMK': 'evanmiya', 'HAS': 'haslametrics', 'MAS': 'massey'}
+SYS = {'POM': 'kenpom', 'TRK': 'barttorvik', 'EMK': 'evanmiya', 'EBP': 'espnBpi', 'HAS': 'haslametrics', 'MAS': 'massey'}
 EDGE = 2.0; ND = NormalDist()
 
 
@@ -167,8 +167,8 @@ def main(path):
            'arkStaleDays': round(float(np.mean(stale)), 2),
            'rankAgeDays': {k: round(float(np.nanmean(v[both & (S >= C.SCORE0)])), 2) for k, v in age.items()},
            'coef': {k: v.get(2026) for k, v in coef.items()},
-           'from2016': table(['ark', 'kenpom', 'barttorvik', 'massey', 'arkEff', 'arkFull', 'model', 'close'], C.SCORE0),
-           'from2022': table(['ark', 'kenpom', 'barttorvik', 'evanmiya', 'haslametrics', 'massey', 'arkEff', 'arkFull', 'model', 'close'], 2022)}
+           'from2016': table(['ark', 'kenpom', 'barttorvik', 'espnBpi', 'massey', 'arkEff', 'arkFull', 'model', 'close'], C.SCORE0),
+           'from2022': table(['ark', 'kenpom', 'barttorvik', 'evanmiya', 'espnBpi', 'haslametrics', 'massey', 'arkEff', 'arkFull', 'model', 'close'], 2022)}
     R = json.load(open(OUT)) if os.path.exists(OUT) else {}
     R['ranks'] = res
     json.dump(R, open(OUT, 'w'), indent=1)
