@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-09T07:13:55Z",
+ "asof": "2026-12-09T07:17:12Z",
  "recenter": {
-  "2026-12-09": 0.73
+  "2026-12-09": 0.74
  },
  "monitor": {
   "clocks": {
@@ -2289,22 +2289,6 @@
    "tm": 144.6
   },
   {
-   "id": "401920956",
-   "sport": "cbb",
-   "kick": "2026-12-10T01:00:00Z",
-   "home": "Southern Illinois",
-   "away": "Southeast Missouri State",
-   "mk": "total",
-   "side": "under",
-   "line": 156.5,
-   "price": -126.0,
-   "edge": 1.8,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 11.0,
-   "tm": 154.7
-  },
-  {
    "id": "401925090",
    "sport": "cbb",
    "kick": "2026-12-10T00:30:00Z",
@@ -2335,6 +2319,22 @@
    "why": "edge under 6.5 (side: under)",
    "m": 12.8,
    "tm": 139.9
+  },
+  {
+   "id": "401923326",
+   "sport": "cbb",
+   "kick": "2026-12-09T16:00:00Z",
+   "home": "Sacred Heart",
+   "away": "UMass Lowell",
+   "mk": "spread",
+   "side": "home",
+   "line": -2.5,
+   "price": -107.0,
+   "edge": 1.1,
+   "x": 5.0,
+   "why": "edge under 5 (line: <4)",
+   "m": -1.4,
+   "tm": 149.5
   }
  ],
  "games": {
@@ -2629,9 +2629,9 @@
   "401920956": {
    "mk": "total",
    "side": "under",
-   "line": 156.5,
-   "price": -126.0,
-   "edge": 1.8,
+   "line": 155.5,
+   "price": -107.0,
+   "edge": 0.8,
    "ev": null,
    "units": 0.0,
    "home": "Southern Illinois",
@@ -2847,7 +2847,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37701,
+  "snapshots": 37702,
   "buckets": [
    {
     "when": "24h+",
@@ -22212,7 +22212,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-09T07:13:55Z",
+ "checked": "2026-12-09T07:17:12Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
