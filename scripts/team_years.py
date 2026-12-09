@@ -35,10 +35,14 @@ def curve_of(fit):
     return f
 
 
+# The chain was fit on class stay rates; the builder's P(back) was never in the fit (retest team_years_pback_footing).
+# Noah, Dec 9 2026: serve the fit footing until that test runs. True puts P(back) back on roster rows.
+LIVE_P0 = False
+
+
 def chain(rows, stay, dev, k, floor=0.0, curve=None, rep=0.0):
     """team -> talent in season y + k: sum of P(there) x max(floor, value then) x role.
-    A roster row (class c in season y) is there in y + 1 with p0 (live: the builder's P(back), from Ret%, Transfer% and
-    the draft) or stay[c], then stay[class] each season after; value + dev[class] each season. A recruit row
+    A roster row (class c in season y) is there in y + 1 with stay[c] (p0, the builder's P(back), only with LIVE_P0), then stay[class] each season after; value + dev[class] each season. A recruit row
     ('new': 1) arrives in y + 1 as a freshman with p0 (1 for a commit, P(signs here) for a target).
     curve: the player development curve in place of the class means (value = v + rep on the curve's scale; a row may
     carry 'age')."""
@@ -53,7 +57,7 @@ def chain(rows, stay, dev, k, floor=0.0, curve=None, rep=0.0):
             p = r.get('p0', 1.0)
             for _ in range(k - 1): p *= stay[c]; step()
         else:
-            p = r['p0'] if r.get('p0') is not None else stay[c]
+            p = r['p0'] if LIVE_P0 and r.get('p0') is not None else stay[c]
             step()
             for _ in range(k - 1): p *= stay[c]; step()
         T[r['t']] += p * max(floor, v) * r.get('m', 1.0)
