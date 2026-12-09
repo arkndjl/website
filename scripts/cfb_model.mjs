@@ -746,7 +746,7 @@ function walk(rows, effBy, fbsBy, priors, P, seasons, finals, talBy = {}, stBy =
       const st = { elo, eff: ratingsAt(effBy[S], w, prior, P, EXTRA, finals[S - 1]?.eff), tal: talBy[S], st: stAt(stBy[S] || [], w, stPrior[S]),
         fcsm: EXTRA.includes('fcsm') ? fcsmAt(before, finals[S - 1], fbs) : null };
       const id = t => fbs.has(t) ? t : FCS;
-      HOOK?.week?.(S, w, st, fbs);
+    HOOK?.week?.(S, w, st, fbs);
       for (const r of games.filter(r => r.w === w && r.fbsGame)) out.push({ r, x: features(r, st, fbs), t: totalOf(r, st, fbs),
         sim: SIMTEST && r.done && st.eff.ex?.drv ? simGame(st.eff.ex.drv, id(r.h), id(r.a), r.n ? 0 : 1, 1000, SIMR) : null });
     }
@@ -1029,6 +1029,12 @@ export function simulate(rows, predict, fbs, conf, ratingNow, sigma, N = 10000, 
   const ccgRows = season.filter(isCcg), ccgBy = {};
   for (const r of ccgRows) if (conf[r.h] || r.hconf) ccgBy[conf[r.h] || r.hconf] = r;
   const done = season.filter(r => r.done && !isCcg(r)), left = season.filter(r => !r.done && !isCcg(r));
+  // playoff games ESPN lists (both teams known): a played one keeps its result, one to play takes the game model's own
+  // margin for that game (its site and context) in place of the read-back gap (Dec 9: Miami - Texas Tech 9.5 in the sim
+  // against the model's 6, and played games were drawn again)
+  const post = rows.filter(r => r.S === S && r.w >= 20 && fbs.has(r.h) && fbs.has(r.a)), postBy = {};
+  for (const r of post) postBy[`${r.h}|${r.a}`] = postBy[`${r.a}|${r.h}`] = r;
+  const muPost = Object.fromEntries(post.filter(r => !r.done).map(r => [r.id, predict(r)]));
   const teams = [...fbs], base = {}, cbase = {};
   for (const t of teams) { base[t] = { w: 0, l: 0 }; cbase[t] = { w: 0, l: 0 }; }
   for (const r of done) for (const [t, won] of [[r.h, r.m > 0], [r.a, r.m < 0]]) if (base[t]) { base[t][won ? 'w' : 'l']++; if (r.conf) cbase[t][won ? 'w' : 'l']++; }
@@ -1111,7 +1117,12 @@ export function simulate(rows, predict, fbs, conf, ratingNow, sigma, N = 10000, 
       const seeds = [...field].sort((a, b) => rank[a] - rank[b]);
       seedOf = Object.fromEntries(seeds.map((t, i) => [t, i + 1]));
       // play it out: first round at the higher seed, then neutral sites
-      const play = (a, b, home) => str(a) - str(b) + (home ? hfa : 0) + gauss(R) * sigma > 0 ? a : b;
+      const play = (a, b, home) => {
+        const r = postBy[`${a}|${b}`];
+        if (r?.done) return r.m > 0 ? r.h : r.a;
+        if (r && isFinite(muPost[r.id])) return muPost[r.id] + str(r.h) - rOf(r.h) - str(r.a) + rOf(r.a) + gauss(R) * sigma > 0 ? r.h : r.a;
+        return str(a) - str(b) + (home ? hfa : 0) + gauss(R) * sigma > 0 ? a : b;
+      };
       const fr = [[5, 12], [6, 11], [7, 10], [8, 9]].map(([x, y]) => play(seeds[x - 1], seeds[y - 1], true));
       const qf = [[seeds[0], fr[3]], [seeds[1], fr[2]], [seeds[2], fr[1]], [seeds[3], fr[0]]].map(([a, b]) => play(a, b, false));
       const sf = [play(qf[0], qf[3], false), play(qf[1], qf[2], false)];
@@ -1145,7 +1156,12 @@ export function simulate(rows, predict, fbs, conf, ratingNow, sigma, N = 10000, 
       const sd = pick.map(j => cand[j]);
       const P = (t, k) => r3(acc[t][k] / N);
       // a game's percent = the sim's own game: rating gap (+ home field in the first round) over the game sd and both teams' season shocks; r = chance to reach it
-      const h2h = (a, b, k) => phi((rOf(a) - rOf(b) + (k === 'cfp' ? hfa : 0)) / Math.sqrt(sigma * sigma + (fbs.has(a) ? tu[a] ** 2 : 0) + (fbs.has(b) ? tu[b] ** 2 : 0)));
+      const h2h = (a, b, k) => {
+        const r = postBy[`${a}|${b}`], v = Math.sqrt(sigma * sigma + (fbs.has(a) ? tu[a] ** 2 : 0) + (fbs.has(b) ? tu[b] ** 2 : 0));
+        if (r?.done) return (r.m > 0 ? r.h : r.a) === a ? 1 : 0;
+        if (r && isFinite(muPost[r.id])) return phi((r.h === a ? 1 : -1) * muPost[r.id] / v);
+        return phi((rOf(a) - rOf(b) + (k === 'cfp' ? hfa : 0)) / v);
+      };
       const adv = (a, b, k) => (h2h(a, b, k) >= 0.5 ? a : b);
       const ent = (t, k, p) => ({ t, seed: sd.indexOf(t) + 1, p: r3(p), r: P(t, k) });
       const fr = [[5, 12], [6, 11], [7, 10], [8, 9]].map(([x, y]) => [sd[x - 1], sd[y - 1]]);
@@ -1519,21 +1535,7 @@ export async function runModel(data, SEASON, opts = {}) {
       + beta[9] * (st.st[t] ?? 0)
       + EXTRA.reduce((a, k, i) => { if (k === 'drv') return a + (st.eff.ex?.drv ? beta[10 + i] * driveMargin(st.eff.ex.drv, t, '-', 0) : 0); if (CAND[k].team) return a + beta[10 + i] * CAND[k].team(SEASON, t) * CAND[k].x; const m = !CAND[k].ctx && st.eff.ex?.[k]; return a + (m ? beta[10 + i] * exNet(k, m, t) * CAND[k].x : 0); }, 0);
     return out; };
-  // the ranking reads ESPN FPI at the margin's stack weights (Dec 9 2026, scripts/research/rank_vs_public_dec09, retest
-  // cfb_rank_team_fpi: held 2024-25 lined MAE of the ranking's margin 12.338 -> 12.208, t -2.06): rating = a x own + b x FPI
-  // from the latest run (`before` ms, else the newest). A team the run leaves out takes the line of FPI on the own rating.
-  const fpiRuns = stackNow ? (data.fpi?.[SEASON] || []).map(([lu, r]) => [Date.parse(lu), r]).sort((a, b) => a[0] - b[0]) : [];
-  const stackRate = (own, before) => { let F = null; for (const [lu, r] of fpiRuns) if (before == null || lu <= before) F = r;
-    if (!F) return { rating: own, fpi: null };
-    const both = Object.keys(own).filter(t => F[t] != null);
-    if (both.length < 50) return { rating: own, fpi: null };
-    const mx = mean(both.map(t => own[t])), my = mean(both.map(t => F[t]));
-    const q = both.reduce((a, t) => a + (own[t] - mx) * (F[t] - my), 0) / (both.reduce((a, t) => a + (own[t] - mx) ** 2, 0) || 1);
-    const out = {}, fpi = {};
-    for (const t of Object.keys(own)) { fpi[t] = stackNow.b * (F[t] ?? my + q * (own[t] - mx)); out[t] = stackNow.a * own[t] + fpi[t]; }
-    return { rating: out, fpi }; };
-  const ratingOwn = rateAll(st, elo), stacked = stackRate(ratingOwn, null), rating = stacked.rating;
-  const rankStack = stacked.fpi ? { a: stackNow.a, b: stackNow.b, fpi: stacked.fpi } : null;
+  const rating = rateAll(st, elo);
   // the same rating a week ago (every game before the latest played week, today's weights): rank movement when
   // there's no snapshot from last week
   const lastW = Math.max(0, ...cur.filter(r => r.done && r.w < 20).map(r => r.w));
@@ -1541,9 +1543,7 @@ export async function runModel(data, SEASON, opts = {}) {
   if (lastW > 1) {
     const eloP = eloRun(cur.filter(r => r.done && r.w < lastW), start, P); eloP.fcsMean = start.fcsMean;
     const stP = { elo: eloP, eff: ratingsAt(effBy[SEASON] || [], lastW, prior, P, EXTRA, finals[SEASON - 1]?.eff), st: stAt(stBy[SEASON] || [], lastW, stPrior[SEASON]) };
-    const k0 = Math.min(...cur.filter(r => r.w === lastW).map(r => Date.parse(r.date)).filter(isFinite)) - 6 * 3600e3;
-    const prevS = stackRate(rateAll(stP, eloP), isFinite(k0) ? k0 : null);
-    ratingPrev = { week: lastW - 1, rating: rankStack && !prevS.fpi ? stackRate(rateAll(stP, eloP), null).rating : prevS.rating };
+    ratingPrev = { week: lastW - 1, rating: rateAll(stP, eloP) };
   }
   // situational profile for the ratings table, in or out of the model: each candidate's opponent-adjusted offense
   // and defense (rates as fractions, red-zone points per trip as points), neutral field
@@ -1574,7 +1574,37 @@ export async function runModel(data, SEASON, opts = {}) {
     const ld = ldOf(LD, r); if (ld) out.ld = r1(ld);
     const md = mdOf(r); if (md) out.mkt = r1(md);
     return out; };
+  // the inputs as served against the rows the margin weights were fit on (retest game_input_drift_gate, Dec 9 2026):
+  // this season's finished FBS v FBS regular-season rows beside the earlier seasons' rows through the same week, mean
+  // and sd by input; an input off its history by half an sd, or spread outside .6-1.6 of it, is named in `bad`. The
+  // inputs read from other files are checked for coverage: the game-control file (gc) and ESPN FPI (the stack) on this
+  // season's finished FBS games, each against 90% (a stale or missing file serves 0 or the unstacked margin)
+  const inputDrift = (() => {
+    const done = ps => ps.filter(p => p.r.done && p.r.fbsGame && p.r.hc === 'fbs' && p.r.ac === 'fbs' && p.r.w < 20);
+    const now = done(test), wk = Math.max(0, ...now.map(p => p.r.w)), past = done([...hist, ...train]).filter(p => p.r.w <= wk);
+    if (now.length < 50 || past.length < 500) return null;
+    const by = {}, bad = [];
+    FEATS.forEach((f, i) => {
+      const h = past.map(p => p.x[i]), l = now.map(p => p.x[i]), mh = mean(h), sh = Math.sqrt(mean(h.map(v => (v - mh) ** 2)));
+      const ml = mean(l), sl = Math.sqrt(mean(l.map(v => (v - ml) ** 2)));
+      if (!(sh > 1e-9)) return;
+      by[f] = { hist: [r3(mh), r3(sh)], now: [r3(ml), r3(sl)], d: r2((ml - mh) / sh), ratio: r2(sl / sh) };
+      if (Math.abs(ml - mh) > 0.5 * sh || sl < 0.6 * sh || sl > 1.6 * sh) bad.push(f);
+    });
+    const cover = {};
+    if (EXTRA.includes('gc')) { cover.gc = r3(mean(now.map(p => GC?.feat[String(p.r.id)] != null ? 1 : 0))); if (cover.gc < 0.9) bad.push('gc coverage'); }
+    if (FP) { cover.fpi = r3(mean(now.map(p => FP.gap(p.r) != null ? 1 : 0))); if (stackNow && cover.fpi < 0.9) bad.push('fpi coverage'); }
+    return { season: SEASON, week: wk, n: now.length, nHist: past.length, by, cover, bad };
+  })();
+  // ESPN FPI now (the latest run, FBS teams) and the market-disagreement state: the ranking's neutral-field rating is
+  // the stacked margin, a x model + b x FPI + MDIS.c x d (scripts/cfb_rank.mjs), the same number predict() prices with
+  let fpiNow = null;
+  if (stackNow && data.fpi?.[SEASON]?.length) {
+    const last = [...data.fpi[SEASON]].sort((x, y) => Date.parse(x[0]) - Date.parse(y[0])).filter(s => Date.parse(s[0]) <= Date.now()).at(-1);
+    if (last) fpiNow = { asof: last[0], fpi: Object.fromEntries([...fbs].filter(t => last[1][t] != null).map(t => [t, last[1][t]])) };
+  }
   const report = {
+    inputDrift,
     seasons: { train: S1, test: SEASON > S1 ? SEASON : null }, params: { ...P, sigma: r1(sigma), sigmaMargin: r1(fitAll.sigmaMargin), totalSigma: r1(totAll.sigma) },
     beta: Object.fromEntries(FEATS.map((f, i) => [f, r3(fitAll.beta[i + 1])])),
     prior: Object.fromEntries(Object.entries(W[S1]).map(([k, w]) => [k, w.map(r3)])), priorX: PRIOR_X.pts === PTS_ROSTER ? ['1', 'sp', 'talent247', 'returningSkill', 'returningQB', 'transfersIn'] : ['1', 'sp', 'talent', 'returning'],
@@ -1589,7 +1619,8 @@ export async function runModel(data, SEASON, opts = {}) {
     grid: grid.length,
   };
   return {
-    report, sigma, rating, ratingOwn, rankStack, ratingPrev, situ, coach, sim, names, qb, elo, eff: st.eff, st: st.st, stBeta: beta[9], wf,
+    report, sigma, rating, ratingPrev, situ, coach, sim, names, qb, elo, eff: st.eff, st: st.st, stBeta: beta[9], wf,
+    stack: stackNow && fpiNow ? { a: stackNow.a, b: stackNow.b, fpi: fpiNow.fpi, asof: fpiNow.asof } : null, mdis: mdNow ? { c: MDIS.c, d: mdNow } : null,
     units: stC ? stUnits(data.drives?.[SEASON], stC) : {}, _debug: { train, test, fitTr, fitAll, priors, finals, eTr },
     // one coming game (CFBD/ESPN id): margin (home), total, projected score, situational parts, weather
     predict(id) {

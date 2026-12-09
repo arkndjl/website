@@ -29,14 +29,14 @@
   <tbody>
   {{- $ew := site.Data.esea_world | default dict }}{{ $pro := $ew.pro | default dict }}{{ $me := "a6e9c61b-de50-47d4-9fc8-3f03a13c4d4a" }}
   {{- $south := slice "br" "ar" "cl" "uy" "pe" "co" "py" "bo" "ec" "ve" }}{{ $oce := slice "au" "nz" }}{{ $north := slice "us" "ca" "mx" }}{{ $asia := slice "cn" "mn" "kr" "jp" "in" "id" "th" "vn" "my" "sg" "ph" "kz" "uz" "hk" "tw" "ae" "sa" "pk" }}
-  {{- /* one ladder (scripts/esea_world.py): ranked pro teams at their world rank and every active ESEA five */}}
+  {{- /* one ladder (scripts/esea_world.py): ranked pro teams at their world rank and every active ESEA five. A pro row's `w` (cs2_model.world_ranks) is its world rank on today's ARK order; esea_world.json's pro[k].w is last Monday's and only a fallback. ± is the world-rank move */}}
   {{- $rows := slice }}{{ $i := 0 }}
-  {{- range .teams }}{{ if and (not .esea) (lt $i $top) }}{{ $i = add $i 1 }}{{ $w := $i }}{{ with index $pro .k }}{{ $w = .w }}{{ end }}{{ $rows = $rows | append (dict "w" $w "p" .) }}{{ end }}{{ end }}
+  {{- range .teams }}{{ if and (not .esea) (lt $i $top) }}{{ $i = add $i 1 }}{{ $w := $i }}{{ with index $pro .k }}{{ $w = .w }}{{ end }}{{ with .w }}{{ $w = . }}{{ end }}{{ $rows = $rows | append (dict "w" $w "p" .) }}{{ end }}{{ end }}
   {{- range $id, $t := ($ew.teams | default dict) }}{{ if $t.on }}{{ $rows = $rows | append (dict "w" $t.w "e" $t "id" $id) }}{{ end }}{{ end }}
   {{- range $r := sort $rows "w" }}
   {{- with $r.p }}
   <tr data-tk="{{ .k }}">
-    <td class="cfb__rk">{{ $r.w }}</td>{{ partial "rkmove.html" (dict "r" . "from" $mvFrom "fmt" "%+.1f pts" "mul" 100) }}
+    <td class="cfb__rk">{{ $r.w }}</td>{{ partial "rkmove.html" (dict "r" (cond (isset . "w") (dict "rk" .w "prev" .wPrev "dR" .dR) .) "from" $mvFrom "fmt" "%+.1f pts" "mul" 100) }}
     <td class="cfb__name" data-v="{{ .n }}" style="white-space: nowrap">{{- /* the five's flag (cs2_players.team_flag); a mixed or unknown five outside Europe takes its Valve region's plate */ -}}{{ $rf := cond (eq .rg "Americas") "r-na" (cond (eq .rg "Asia") "r-asia" "eu") }}{{ partial "px/flag.html" (cond (or (not .fl) (eq .fl "eu")) $rf .fl) }}{{ if .logo }}<img class="cs__logo" src="/img/cs2/{{ .k }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}<b>{{ .n }}</b>{{ with .esea }} <span class="lzd__tag" title="ESEA {{ . }}: placed by its five's ESEA results on the pro scale (no Valve or bo3.gg series); ARK and Elo read off the teams either side">ESEA</span>{{ end }}</td>
     <td class="cs__tier" data-v="{{ .tier | default 4 }}" data-filter="Tier {{ .tier | default 4 }}"><span class="cs__t cs__t--{{ .tier | default 4 }}">T{{ .tier | default 4 }}</span>{{ with .ev }} <span class="cfb__dim" title="share of series at S-tier events, last 180 days">{{ partial "num.html" (slice "%.0f" (mul (index . 0) 100)) }}%</span>{{ end }}</td>
     <td class="cfb__num" data-v="{{ .ark }}"><b>{{ partial "num.html" (slice "%.1f" (mul .ark 100)) }}</b></td>
@@ -57,7 +57,7 @@
     <td class="cfb__num" data-v="{{ .last }}">{{ (time .last).Format "Jan 2" }}</td>
   </tr>
   {{- end }}
-  {{- with $r.e }}{{ $rg := cond (eq .rg "NA") "North America" (cond (eq .rg "EU") "Europe" .rg) }}
+  {{- with $r.e }}{{ $rg := index (dict "NA" "North America" "EU" "Europe" "SA" "South America" "OCE" "Oceania" "ASIA" "Asia" "SEA" "Asia") .rg | default .rg }}
   <tr data-tk="{{ $r.id }}"{{ if eq $r.id $me }} class="is-me"{{ end }}>
     <td class="cfb__rk">{{ .w }}</td><td></td>
     <td class="cfb__name" data-v="{{ .n }}" style="white-space: nowrap">{{ if index (site.Data.esea.tflags | default dict) $r.id }}{{ partial "esea/tflag.html" $r.id }}{{ else }}{{ partial "px/flag.html" (cond (eq .rg "NA") "r-na" (cond (eq .rg "SA") "r-sa" (cond (eq .rg "OCE") "r-oce" (cond (eq .rg "ASIA") "r-asia" "eu")))) }}{{ end }}{{ if eq $r.id $me }}<img class="cs__logo" src="/img/1nt/1nt-logo.webp" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}<b>{{ .n | default "?" }}</b> <span class="lzd__tag" title="ESEA {{ .d }}: placed by its five's ESEA results on the pro scale (no Valve or bo3.gg series)">ESEA {{ .d }}</span></td>

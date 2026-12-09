@@ -481,10 +481,11 @@
 - A public system is in only with a history nobody rewrote after the games (the list and what is left out are in prereg.md).
   Massey's CFB file (Kaggle masseyratings/rankings, `scripts/.cache/cfb/vs_public/massey/cf<year>.csv`), nfelo's csv and the 538
   archives are never committed. Cards: `gfx.py <outdir> <tag> [sport]` (4:5 and 16:9, from the research file).
-- The CFB ARK Ranking reads ESPN FPI (Noah, Dec 9): rating = a x own rating + b x FPI of the latest run, a and b the game model's
-  stack weights (`stackRate` / `rankStack` in cfb_model.mjs; `ratingOwn` keeps the rating on its own inputs). cfb_rank.mjs scales
-  each part by a and adds the `fpi` part (FPI column, `fpiUsed`). Registered arm `cfb_rank_team_fpi`: held 2023-25 12.483 to 12.348
-  (t -2.30); the shipped form on 2024-25 12.338 to 12.208 (t -1.90), so retest `cfb_rank_fpi_confirm` reads it again with 2026.
+- The CFB ARK Ranking reads ESPN FPI (Dec 9, the audit's PR 1702 and Noah's call here): it ranks on the game model's stacked
+  margin (`model.stack` in cfb_model.mjs, FPI and Mkt columns in cfb_rank.mjs). The held-out case for the FPI half is this study's
+  registered arm `cfb_rank_team_fpi`: held 2023-25 12.483 to 12.348 (t -2.30); in rating points at the stack weights 2024-25 reads
+  12.338 to 12.208 (t -1.90), so retest `cfb_rank_fpi_confirm` reads it again with 2026. The study's ARK row is the ranking on its
+  own inputs (`teamX` and the `HOOK` in cfb_model.mjs are its research hook, a no-op on a live run).
   The same arm on the NFL ranking failed (nfelo held t -2.00 with tune -1.23, FPI -1.49; retest `nfl_rank_public_stack`).
 
 ## CBB live FV maps (Dec 2)

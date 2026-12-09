@@ -58,7 +58,9 @@ def sd_of(sport, share):
         p = json.load(open(SD))[sport]
     except (OSError, KeyError, ValueError):
         return None
-    return max(p.get('floor', 0.0), math.sqrt(max(0.05, p['a'] + p['b'] * max(0.0, min(1.0, share)))))
+    # the variance is never let below zero; the measured floor is the only lower bound (a fixed 0.05 here was a points
+    # floor that held the NHL, measured in goals at .026, at sd .22 against its .16; Dec 9 audit)
+    return max(p.get('floor', 0.0), math.sqrt(max(0.0, p['a'] + p['b'] * max(0.0, min(1.0, share)))))
 
 
 def add(rows, sport, share, key='rating', seed=7):

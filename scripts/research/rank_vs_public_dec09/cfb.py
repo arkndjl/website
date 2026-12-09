@@ -176,7 +176,7 @@ def main():
                   'stack': (['ark', 'arkFpi', 'fpiAll', 'close'], 2018)},
           note={'teamParts': [f for f in feats if f in ('elo', 'net', 'st', 'p4', 'aggr', 'ret', 'gc')], 'market': False,
                 'weights': dict(zip(feats, [round(x, 4) for x in W['betas'][str(LAST)][1:]])),
-                'fpiInModel': 'the game model stacks ESPN FPI from 2023 (modelNoFpi is the margin before the stack); the ARK row is the ranking on its own inputs, as it stood through Dec 9 2026; arkFpi and fpiStack are the ranking with FPI in'})
+                'fpiInModel': 'the game model stacks ESPN FPI from 2023 (modelNoFpi is the margin before the stack); the ARK row is the ranking on its own inputs; arkFpi and fpiStack are the ranking with FPI in, as the live ranking has read it since Dec 9 2026'})
     stack['shipped'] = value_form(W, G, feats)
     print('shipped form', json.dumps(stack['shipped']))
     R = json.load(open(K.OUT)); R['cfb']['fpiStack'] = stack; json.dump(R, open(K.OUT, 'w'), indent=1)

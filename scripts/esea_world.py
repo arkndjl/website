@@ -376,7 +376,8 @@ def main():
     # North America's own ladder (Noah, Nov 30): the ARK-rated teams Valve lists in the Americas outside South America
     # (the board's flag) and the active NA ESEA fives; by week, 1NT's share of that week's NA ESEA fives above it (q)
     # is read off today's NA field, as the world rank is
-    SOUTH = {"br", "ar", "cl", "uy", "pe", "co", "py", "bo", "ec", "ve"}
+    # r-sa = the South America plate team_flag() gives a five of mixed South American nationalities (the board files it under South America)
+    SOUTH = {"br", "ar", "cl", "uy", "pe", "co", "py", "bo", "ec", "ve", "r-sa"}
     napro = sorted(W0 * t["pl"] / 400 + W1 * (t.get("vpts") or 400) / 400 for t in board_t
                    if t.get("rg") == "Americas" and t.get("fl") not in SOUTH and t.get("pl") is not None)
     nacur = sorted(val[tid] for tid in on if latest[tid][0] == "NA" and tid != ME)

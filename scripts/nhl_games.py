@@ -1667,9 +1667,11 @@ def build():
     try:
         import team_detail
         mc, hc = fit['mcoef'], fit['coef'].get('home', 0.0)
-        TD, base = {}, {}
+        mh = mc.get('home', 0.0)
+        TD, base, marg = {}, {}, {}
         for t in TEAMS:
             comp, base[t] = team_logit(m, fit, t)
+            marg[t] = team_margin(m, fit, t)       # the board's rating (goals), so a game's m is the two ratings' gap
             full = comps(m, t)
             TD[t] = {'parts': [[k, round(mc[k] * v, 3)] for k, v in full.items() if k in mc]}
         sch = []
@@ -1678,8 +1680,11 @@ def build():
             if g['final']:
                 row.update(hs=g['hs'], **{'as': g['as']})
             else:
-                z = base[g['h']] - base[g['a']] + hc * (0.0 if g.get('neutral') else 1.0)
-                row.update(p=float(sig(z)), m=z * 1.6)
+                hm = 0.0 if g.get('neutral') else 1.0
+                z = base[g['h']] - base[g['a']] + hc * hm
+                # the margin on the margin weights (mcoef), not the logit times a constant: z x 1.6 ran ~18% wide of
+                # the ratings' own gap (the logit-to-goals ratio is 1.1 for Elo, 1.5 for xG)
+                row.update(p=float(sig(z)), m=marg[g['h']] - marg[g['a']] + mh * hm)
             sch.append(row)
         for t, s in team_detail.schedules(sch, TEAMS).items():
             TD[t]['sch'] = s

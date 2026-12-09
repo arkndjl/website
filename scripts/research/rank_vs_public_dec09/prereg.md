@@ -40,11 +40,12 @@ DVOA and the paid NHL and NBA models, 2022 CFB (no clean public file).
                         the ranking's margin, weights from the seasons before; gate: held MAE of the ranking's
                         margin, t <= -2. Tune 2018-21, held 2023-25.
 
-Result: tune 12.941 to 12.859 (t -1.39), held 12.483 to 12.348 (t -2.30). Passed. What shipped is the same idea in
-rating points: rating = a x own rating + b x FPI at the game model's own stack weights (cfb_model.mjs `stackRate`),
-which can only be scored on 2024-25 (the stack needs 2023 to fit): 12.338 to 12.208, t -1.90 (`fpiStack.shipped`).
-Read as a ranking by ranks on 2023-25 it is 12.396 against FPI 12.420 and the old ranking 12.502. Confirm with 2026
-(retest `cfb_rank_fpi_confirm`).
+Result: tune 12.941 to 12.859 (t -1.39), held 12.483 to 12.348 (t -2.30). Passed. The live ranking took FPI the same day (the
+audit's PR 1702 ranks on the game model's stacked margin, a x own rating + b x FPI + the market-disagreement term). The
+FPI half of that in rating points at the game model's stack weights can only be scored on 2024-25 (the stack needs 2023
+to fit): 12.338 to 12.208, t -1.90 (`fpiStack.shipped`). Read as a ranking by ranks on 2023-25 it is 12.396 against FPI
+12.420 and the ranking on its own inputs 12.502. Confirm with 2026 (retest `cfb_rank_fpi_confirm`). The ARK row on
+every CFB table is the ranking on its own inputs, no FPI and no market.
 
 Run after the CFB result, so post hoc and held to both halves: the same arm on the NFL ranking (`stackArms`, tune
 2017-20, held 2021-25). FPI: tune t -.59, held -1.49. nfelo: tune t -1.23, held -2.00. Neither shipped (retest

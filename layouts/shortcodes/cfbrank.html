@@ -6,7 +6,7 @@
 {{- with site.Data.cfb_rank -}}
 {{- $R := . }}{{ $ev := .evidence }}
 {{- $staff := gt (len (.staffUsed | default slice)) 0 }}{{ $res := gt (len (.resultsUsed | default slice)) 0 }}
-{{- $tal := ne .talentUsed false }}{{ $keys := slice "elo" "eff" }}{{ if $tal }}{{ $keys = $keys | append "talent" }}{{ end }}{{ $keys = $keys | append "st" }}{{ if $res }}{{ $keys = $keys | append "results" }}{{ end }}{{ if .confUsed }}{{ $keys = $keys | append "conf" }}{{ end }}{{ if .ctlUsed }}{{ $keys = $keys | append "ctl" }}{{ end }}{{ $keys = $keys | append "situ" }}{{ if .fpiUsed }}{{ $keys = $keys | append "fpi" }}{{ end }}{{ if $staff }}{{ $keys = $keys | append "staff" }}{{ end }}{{ if .injUsed }}{{ $keys = $keys | append "inj" }}{{ end }}
+{{- $tal := ne .talentUsed false }}{{ $keys := slice "elo" "eff" }}{{ if $tal }}{{ $keys = $keys | append "talent" }}{{ end }}{{ $keys = $keys | append "st" }}{{ if $res }}{{ $keys = $keys | append "results" }}{{ end }}{{ if .confUsed }}{{ $keys = $keys | append "conf" }}{{ end }}{{ if .ctlUsed }}{{ $keys = $keys | append "ctl" }}{{ end }}{{ $keys = $keys | append "situ" }}{{ if .fpiUsed }}{{ $keys = $keys | append "fpi" }}{{ end }}{{ if .mktUsed }}{{ $keys = $keys | append "mkt" }}{{ end }}{{ if $staff }}{{ $keys = $keys | append "staff" }}{{ end }}{{ if .injUsed }}{{ $keys = $keys | append "inj" }}{{ end }}
 {{- $date := lower ((time .asof).Format "Jan 2, 2006") }}
 <div class="cfbr"{{ with $.Get "tab" }} data-tab="{{ . }}"{{ end }}>
   {{- /* the Top 25s side by side, ours first */}}
@@ -54,7 +54,7 @@
   <table class="cfb__table cfbr__t" data-td-kind="cfb" data-td-src="/data/teams/cfb.json" data-td-rows="{{ (resources.FromString "data/cfb-power-rows.json" (jsonify $rows)).RelPermalink }}">
     <thead><tr>
       <th title="ARK Ranking">RK</th><th title="change since last week{{ if eq .prevFrom "rebuilt" }} (last week rebuilt from the model as of week {{ sub .week 1 }}){{ end }}">±</th><th>Team</th><th title="conference">Conf</th>
-      <th data-vz title="rating = points vs an average FBS team, neutral field = sum of the Elo to Inj columns">Rating</th>
+      <th data-vz title="rating = the game model's margin vs an average FBS team, neutral field = sum of the Elo to Inj columns">Rating</th>
       {{- partial "rankodds-th.html" (dict "tops" (slice 4 25)) }}
       <th title="record (won-lost)">Rec</th>
       <th title="AP Top 25">AP</th><th title="AFCA Coaches Poll">Coaches</th>{{ if .polls.cfp }}<th title="CFP committee">CFP</th>{{ end }}
@@ -66,7 +66,8 @@
       {{- if .confUsed }}<th title="conference tier: Power 4 (+ Notre Dame) vs Group of 5; corrects Elo and efficiency (few games link the conferences), points">Tier</th>{{ end }}
       {{- if .ctlUsed }}<th title="game control: how much of each game a team spent with the win in hand (win chance from score and clock, averaged over the game), opponent-adjusted, carried across seasons, points">Control</th>{{ end }}
       <th title="other inputs kept by the game model (returning WAR, 4th-down aggressiveness, ...), points">Situ</th>
-      {{- if .fpiUsed }}<th title="ESPN FPI at the weight the game model gives it, points">FPI</th>{{ end }}
+      {{- if .fpiUsed }}<th title="ESPN FPI, at the game model's stack weight{{ with .stack }} ({{ .fpi }}; the inputs to its left at {{ .model }}){{ end }}, points">FPI</th>{{ end }}
+      {{- if .mktUsed }}<th title="market disagreement: this season's closing spreads against the model's margins, points">Mkt</th>{{ end }}
       {{- if $staff }}<th title="head coach / coordinator scores, points">Staff</th>{{ end }}
       {{- if .injUsed }}<th title="current injuries: starters on this week's report at their chance to miss, a season-ending injury until the team has played 3 games without him, points">Inj</th><th title="rating at full strength (no injuries)">Full</th>{{ end }}
     </tr></thead>

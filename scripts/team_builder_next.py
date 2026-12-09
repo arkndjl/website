@@ -270,7 +270,9 @@ import team_verdict as TV  # noqa: E402
 def team_verdicts(T, unit, sport):
     """the team verdict (scripts/team_verdict.py) on the roster chain's next three seasons; none without them"""
     if not all((t.get('nx') or {}).get('y3') for t in T): return None
-    return TV.apply(T, [lambda t, k=k: t['nx']['y%d' % k][unit] for k in (1, 2, 3)], sport)
+    # ranked by the shown rank of each season (put_years ranks the unrounded strength): the rounded strength tied
+    # teams and the verdict's ranks ran up to 6 off the page's in CBB (Dec 9)
+    return TV.apply(T, [lambda t, k=k: -t['nx']['y%d' % k]['rk'] for k in (1, 2, 3)], sport)
 
 
 import start_odds as SO  # noqa: E402

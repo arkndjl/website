@@ -2150,6 +2150,35 @@ def logo(tid):
         pass
 
 
+COVER_DAYS = 30
+
+
+def input_cover(rows, P, today=None):
+    """what the live run fed the model, for soccer_data.check(): per xG league, league matches played in the last
+    COVER_DAYS days and how many carry team xG (Understat in the big five, FotMob in D.FMX_LG; every such match in the
+    fit's seasons had it), the last day with xG; and the injury term (avz) on the scored matches still to play, how many
+    are nonzero. Understat went down on Nov 1 2026: big-five xG stopped and, once the last line-ups were 30 days old
+    (soccer_tm_injuries.STALE), every avz read 0, and no step said so."""
+    t = (today or dt.date.today()).isoformat()
+    lo = (dt.date.fromisoformat(t) - dt.timedelta(days=COVER_DAYS)).isoformat()
+    xg = {}
+    for r in rows:
+        lg = r['lg']
+        if lg not in D.US_LG and lg not in D.FMX_LG:
+            continue
+        if lg in D.FMX_LG and lg not in D.US_LG and D.season_of(r['day'], lg) < D.FMX_FROM.get(lg, 2020 if lg in D.CAL else 2021):
+            continue
+        if r.get('hs') is None or not lo <= r['day'] <= t:
+            continue
+        c = xg.setdefault(lg, [0, 0, None])
+        c[0] += 1
+        if r.get('hx') is not None:
+            c[1] += 1
+            c[2] = max(c[2] or '', r['day'])
+    up = [r for r in rows if r.get('hs') is None and r['day'] >= t and 'avz' in r]
+    return {'days': COVER_DAYS, 'xg': xg, 'avz': [sum(1 for r in up if r['avz']), len(up)] if P.get('av') else None}
+
+
 def build(days_ahead=4):
     P = params()
     rows = load_rows(live=True)
@@ -2169,6 +2198,7 @@ def build(days_ahead=4):
             add_inj(rows, live=True, until=(dt.date.today() + dt.timedelta(days=days_ahead + 1)).isoformat())
         except Exception as e:  # noqa: BLE001  (injuries are an extra: the page builds without them)
             print('injuries skipped:', e, flush=True)
+    cover = input_cover(rows, P)
     L = Live(P, rows)
     R = L.R
     today = dt.datetime.now(ET).date()            # slate days are US Eastern (ESPN's ?dates= too)
@@ -2346,7 +2376,7 @@ def build(days_ahead=4):
                               teams=[dict(id=t, n=L.names.get(t, ['?'])[0], ab=L.names.get(t, ['?', '?'])[1], lg=clubs.get(t, 'x'), **v)
                                      for t, v in sorted(u['teams'].items(), key=lambda kv: kv[1]['pos'])]) if u else None)
                     for lg, u in uefa.items()},
-           'home': hfa, 'leagueStrength': strength, 'baseGoals': round(mu, 3)}
+           'home': hfa, 'leagueStrength': strength, 'baseGoals': round(mu, 3), 'inputs': cover}
     try:                                       # ARK Ranking movement over the week (scripts/rank_moves.py)
         import rank_moves
         try:
