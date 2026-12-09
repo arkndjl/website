@@ -1,13 +1,13 @@
 {
 "asof":"2026-12-09",
-"n":267,
+"n":268,
 "count":{
 "watching":1,
 "done":2,
 "part shipped":3,
 "failed":2,
 "shipped":9,
-"waiting":250
+"waiting":251
 },
 "next":[
 "understat_return",
@@ -946,6 +946,22 @@
 "was":"Dec 9 2026: the ranking reads the game model's FPI stack (PR 1702) and the registered arm passed (held 2023-25 t -2.30); in rating points at the stack weights it read 12.338 to 12.208 on 2024-25, t -1.90, short of -2 on the two seasons that form can be scored on. The market-disagreement term the ranking also carries was not part of this test.",
 "trigger":"after the 2026 CFB season",
 "gate":"2024-26 lined MAE of the ranking's margin with FPI against without, t <= -2; else the ranking goes back to its own inputs",
+"due":"2027-02-01",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cfb_rank_market_form",
+"t":"CFB ARK Ranking: a ridge market rating or another speed for the market gap",
+"sp":[
+"CFB"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 9 2026: the live ranking (own + FPI + the running market gap) reads 12.101 on 2024-25 lined games against FPI 12.265 (t -2.97) and the close 11.925. A ridge rating on earlier closes in the gap's place t .77, on top of it t -1.20; k .1 to .5 none better than .2.",
+"trigger":"after the 2026 CFB season",
+"gate":"picked on tune, held lined MAE of the ranking's margin t <= -2 against the live form",
 "due":"2027-02-01",
 "est":0,
 "state":"waiting"
