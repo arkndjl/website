@@ -1,13 +1,13 @@
 {
 "asof":"2026-12-09",
-"n":252,
+"n":257,
 "count":{
 "watching":1,
 "done":2,
 "part shipped":2,
 "failed":2,
 "shipped":8,
-"waiting":237
+"waiting":242
 },
 "next":[
 "understat_return",
@@ -271,6 +271,22 @@
 "was":"not run",
 "trigger":"Kalshi's daily history of the 2024-25 and 2025-26 award markets (public /historical endpoints, as scripts/research/futures_blend_dec01/kalshi_hist.py pulls futures) beside the Polymarket history the Nov 19 blend test used (scripts/research/sweep_nov19/markets/a1_award_market.py)",
 "gate":"winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus",
+"due":"2026-12-16",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cbb_vs_kenpom_miya",
+"t":"CBB ARK Ranking and game model against KenPom and EvanMiya, game by game",
+"sp":[
+"CBB"
+],
+"ar":"games",
+"kind":"deferred",
+"how":"hand",
+"was":"Dec 9 2026 (scripts/research/cbb_vs_public_dec09/compare.py): on 49,904 lined games between D-I teams 2015-16 to 2025-26, each system as it stood before the tip, the close missed by 8.880, the game model by 8.944, the ARK Ranking's own margin by 8.966 and ESPN's forecast by 9.162. KenPom and EvanMiya are not in it: both sit behind a paywall or a bot check, and neither was read around it.",
+"trigger":"a KenPom API key (ratings archive by date and archived FanMatch) or the Massey ordinals file from Kaggle, and whatever EvanMiya exports",
+"gate":"descriptive: MAE, log loss and the side of the close at 2+ points on the games every system has, paired t clustered by day; raw licensed numbers stay out of the repo",
 "due":"2026-12-16",
 "est":0,
 "state":"waiting"
@@ -1684,6 +1700,22 @@
 "state":"waiting"
 },
 {
+"key":"cbb_poll_inputs",
+"t":"CBB game model: AP poll votes, preseason and weekly",
+"sp":[
+"CBB"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 9 2026 (scripts/research/cbb_vs_public_dec09/test.py): a team's share of the AP poll's points as a prior term (linear and square root), as a season-long game column and as a weekly one. All failed on 2016-20 (t -.98, -.65, -.41, -.15) and none moved 2021-26 lined MAE by more than .0003. The weights came out negative: a team with votes runs a little under what the model already has for it.",
+"trigger":"2026-27 scored at season end; polls for every season are in scripts/data/public_ratings/cbb_polls.json.gz (scripts/cbb_polls_hist.py)",
+"gate":"walk-forward margin MAE: tune t <= -1.5 clustered by day, held and held lined no worse, Holm over the arms",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"cbb_bpi_regime_2025",
 "t":"CBB game model: ESPN forecast weight from 2024-25 on",
 "sp":[
@@ -1695,6 +1727,58 @@
 "was":"Dec 9 2026 (scripts/research/cbb_bpi_refit_dec09, arm real25): ESPN's forecast margins spread wider from 2024-25 (sd 12.4 and 13.0 against 10.5 to 11.8) and a within-season fit weights them .54 to .61 against .06 to .17 before. Own weights for eff, bpi and home from 2024-25 on, scored on 2025-26 from 2024-25: lined games worse, MAE +0.0055 (t 2.45); all games t 0.63.",
 "trigger":"2026-27 scored at season end (lockbox); its forecasts are stored with the time they were written, so three seasons of the wider forecast",
 "gate":"walk-forward lined margin MAE on 2025-26 and 2026-27, t <= -2 against one set of weights",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_eff_light_prior",
+"t":"CBB game model: a second efficiency margin with the prior worth 2 games",
+"sp":[
+"CBB"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 9 2026 (test.py, arm efflt): beside the shipped efficiency (prior worth 8 games) it passed on every listed game (2016-20 t -3.96, 2021-26 9.559 to 9.537, t -4.49) and failed on lined games (2021-26 9.026 to 9.045, t 4.88). The whole gain was on the 2,918 unlined games against non-D-I schools, where the mean margin is 34 points; in a team's first three lined games the lighter prior cost .08.",
+"trigger":"2026-27 scored at season end, or preseason rosters as they stood in October for a past season (the history prior only knows players who logged minutes)",
+"gate":"games between two D-I teams: tune t <= -1.5, held and held lined no worse",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_market_stretch",
+"t":"CBB game model: the season's spread set to the market's from earlier closes",
+"sp":[
+"CBB",
+"NBA",
+"NFL",
+"CFB",
+"NHL"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 9 2026 (scripts/research/cbb_vs_public_dec09/mstr.py): the slope of the close on our efficiency margin in a team's first two games was .86 to 1.06 through 2024-25, 1.11 in 2025-26 and 1.15 this season, so the preseason prior has run narrow for two seasons. A running slope of this season's earlier closes on the model's strength part (k 1000 games, no decay, picked on 2016-20) passed on tune (t -3.03) and failed held out on lined games (9.017 to 9.027, t 2.73, five of six seasons worse): with ESPN's forecast in the strength part the slope sits under 1 all season and the results side with the model.",
+"trigger":"2026-27 scored at season end, with the slope taken on the efficiency margin alone and only over a team's first ten games",
+"gate":"games between two D-I teams: tune t <= -1.5 clustered by day, held and held lined no worse; a pass is run on every game model with a market input",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cbb_fit_d1_only",
+"t":"CBB game model: weights fit on games between two D-I teams only",
+"sp":[
+"CBB"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 9 2026 (prereg amendment 1): the games every fit and test of this model call D-I include 3,365 against non-D-I schools (5% of rows, mean margin 34, error 15 against 9). Dropping them from the training rows moved the weights (home 3.30 to 2.36, forecast .31 to .48) and lost on the games that are left: 2016-20 lined 8.848 to 8.857 (t 5.86), 2021-26 lined 9.017 to 9.030 (t 4.74), all six held seasons worse.",
+"trigger":"the full CBB refit with the Barttorvik game logs (cbb_bpi_input_full_data), with a ridge on the forecast weight tried beside it",
+"gate":"games between two D-I teams: tune t <= -1.5, held and held lined no worse",
 "due":"2027-04-15",
 "est":1,
 "state":"waiting"
