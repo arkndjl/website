@@ -1,15 +1,14 @@
 {
- "asof": "2026-12-09T00:03:27Z",
+ "asof": "2026-12-09T04:50:36Z",
  "registered": "2026-10-28T15:35:00Z",
  "source": "picks",
  "bankroll": {
   "start": 100,
-  "now": 84.09,
+  "now": 85.02,
   "peak": 117.38,
-  "drawdown": 0.2836,
-  "open": 3.25,
+  "drawdown": 0.2757,
+  "open": 2.25,
   "path": [
-   110.63,
    109.03,
    105.85,
    103.99,
@@ -408,43 +407,44 @@
    82.15,
    82.66,
    84.3,
-   84.09
+   84.09,
+   85.02
   ]
  },
  "record": {
   "n": 456,
-  "clvN": 453,
-  "clvRet": -0.0081,
-  "clvT": -1.69,
-  "clv": 0.11,
-  "beat": 0.339,
-  "settled": 453,
-  "w": 225,
+  "clvN": 454,
+  "clvRet": -0.0083,
+  "clvT": -1.74,
+  "clv": 0.1,
+  "beat": 0.338,
+  "settled": 454,
+  "w": 226,
   "l": 228,
   "p": 0,
-  "roi": -0.021,
-  "roiT": -0.44,
-  "profit": -14.16,
-  "risked": 421.75,
-  "yield": -0.0336
+  "roi": -0.0185,
+  "roiT": -0.39,
+  "profit": -13.06,
+  "risked": 422.75,
+  "yield": -0.0309
  },
- "tEff": -1.37,
+ "tEff": -1.41,
  "corr": {
   "rho": 0.021,
-  "n": 453,
-  "slates": 55,
-  "nEff": 298.8,
-  "avgSlate": 8.24
+  "n": 454,
+  "slates": 56,
+  "nEff": 300.9,
+  "avgSlate": 8.11
  },
  "gates": [
   {
    "gate": "400+ picks judged by the close",
-   "value": 453,
+   "value": 454,
    "pass": true
   },
   {
    "gate": "close value +1%+ at t 2+ (effective n)",
-   "value": "-0.8% t -1.37",
+   "value": "-0.8% t -1.41",
    "pass": false
   },
   {
@@ -459,7 +459,7 @@
   },
   {
    "gate": "results within 2 SE of the close",
-   "value": "ROI -2.1% vs -0.8% (SE 4.7)",
+   "value": "ROI -1.8% vs -0.8% (SE 4.7)",
    "pass": true
   }
  ],
@@ -597,20 +597,20 @@
    "sport": "cbb",
    "mk": "total",
    "n": 95,
-   "clvN": 94,
-   "clvRet": -0.0245,
-   "clvT": -2.38,
-   "clv": -0.14,
-   "beat": 0.319,
-   "settled": 94,
-   "w": 47,
+   "clvN": 95,
+   "clvRet": -0.0254,
+   "clvT": -2.48,
+   "clv": -0.17,
+   "beat": 0.316,
+   "settled": 95,
+   "w": 48,
    "l": 47,
    "p": 0,
-   "roi": -0.0209,
-   "roiT": -0.21,
-   "profit": -1.63,
-   "risked": 44.0,
-   "yield": -0.0371
+   "roi": -0.0091,
+   "roiT": -0.09,
+   "profit": -0.53,
+   "risked": 45.0,
+   "yield": -0.0119
   },
   {
    "id": "nba-ml",
@@ -720,27 +720,6 @@
  ],
  "open": [
   {
-   "rule": "cbb-total",
-   "sport": "cbb",
-   "id": "401926108",
-   "k": "2026-12-09T00:00:00Z",
-   "slate": "cbb:2026-12-08",
-   "h": "East Tennessee State",
-   "a": "Presbyterian",
-   "mk": "total",
-   "side": "over",
-   "line": 136.5,
-   "price": 110,
-   "bet": "over 136.5 +110",
-   "placed": "2026-12-08T18:18:08Z",
-   "stake": 1.0,
-   "edge": 5.9,
-   "ev": 0.0319,
-   "event": null,
-   "pass": false,
-   "close": 133.5
-  },
-  {
    "rule": "tennis-ml",
    "sport": "tennis",
    "id": "187759",
@@ -782,6 +761,37 @@
   }
  ],
  "recent": [
+  {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401926108",
+   "k": "2026-12-09T00:00:00Z",
+   "slate": "cbb:2026-12-08",
+   "h": "East Tennessee State",
+   "a": "Presbyterian",
+   "mk": "total",
+   "side": "over",
+   "line": 136.5,
+   "price": 110,
+   "bet": "over 136.5 +110",
+   "placed": "2026-12-08T18:18:08Z",
+   "stake": 1.0,
+   "edge": 5.9,
+   "ev": 0.0319,
+   "event": null,
+   "pass": false,
+   "clvRet": -0.1033,
+   "clv": -3.0,
+   "beat": -1,
+   "close": 133.5,
+   "score": [
+    82.0,
+    88.0
+   ],
+   "res": "w",
+   "ret": 1.1,
+   "profit": 1.1
+  },
   {
    "rule": "cbb-total",
    "sport": "cbb",
@@ -2538,37 +2548,6 @@
    "res": "w",
    "ret": 0.6135,
    "profit": 3.0675
-  },
-  {
-   "rule": "nba-total",
-   "sport": "nba",
-   "id": "401909957",
-   "k": "2026-11-10T01:30:00Z",
-   "slate": "nba:2026-11-09",
-   "h": "HOU",
-   "a": "DEN",
-   "mk": "total",
-   "side": "over",
-   "line": 217.5,
-   "price": -106.0,
-   "bet": "over 217.5 -106",
-   "placed": "2026-11-09T01:57:04Z",
-   "stake": 0.5,
-   "edge": 4.7,
-   "ev": 0.0049,
-   "event": null,
-   "pass": false,
-   "clvRet": 0.2262,
-   "clv": 6.0,
-   "beat": 1,
-   "close": 223.5,
-   "score": [
-    100.0,
-    110.0
-   ],
-   "res": "l",
-   "ret": -1.0,
-   "profit": -0.5
   }
  ],
  "ledger": [
@@ -18191,7 +18170,17 @@
    "ev": 0.0319,
    "event": null,
    "pass": false,
-   "close": 133.5
+   "clvRet": -0.1033,
+   "clv": -3.0,
+   "beat": -1,
+   "close": 133.5,
+   "score": [
+    82.0,
+    88.0
+   ],
+   "res": "w",
+   "ret": 1.1,
+   "profit": 1.1
   },
   {
    "rule": "tennis-ml",
@@ -18234,5 +18223,5 @@
    "pass": false
   }
  ],
- "checked": "2026-12-09T00:03:27Z"
+ "checked": "2026-12-09T04:50:36Z"
 }
