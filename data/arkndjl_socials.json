@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-09T12:57:09.118Z",
+ "asof": "2026-12-09T16:38:49.737Z",
  "status": {
   "x": true,
   "youtube": true,
@@ -9,7 +9,7 @@
   "x": {
    "rate": 99.7,
    "prior": 88.5,
-   "tracked": 20.4,
+   "tracked": 21,
    "d30": {
     "goal": 2508,
     "base": 2420,
@@ -17,8 +17,8 @@
     "due": 1797613245501,
     "p0": 51,
     "p": 100,
-    "f": 0.898,
-    "m": 0.68
+    "f": 0.92,
+    "m": 0.699
    },
    "d90": {
     "goal": 2684,
@@ -27,72 +27,72 @@
     "due": 1802797245501,
     "p0": 51,
     "p": 98,
-    "f": 0.299,
-    "m": 0.227
+    "f": 0.307,
+    "m": 0.233
    },
    "next": {
-    "goal": 2500,
-    "eta": "2026-12-10",
-    "p90": 100,
-    "from": 2000,
-    "base": 2420,
-    "set": 1795021245501,
-    "eta0": "2026-12-16",
-    "f": 0.998,
-    "m": 0.96
+    "goal": 5000,
+    "eta": "2029-01-01",
+    "p90": 0,
+    "from": 2500,
+    "base": 2501,
+    "set": 1796834329737,
+    "eta0": "2029-01-01",
+    "f": 0,
+    "m": 0
    },
    "opened": "2024-08-20"
   },
   "youtube": {
-   "rate": 10.6,
+   "rate": 11.1,
    "prior": 0.8,
-   "tracked": 20.4,
+   "tracked": 21,
    "d30": {
     "goal": 39,
     "base": 30,
     "set": 1796335014881,
     "due": 1798927014881,
     "p0": 53,
-    "p": 89,
-    "f": 0.444,
-    "m": 0.174
+    "p": 95,
+    "f": 0.556,
+    "m": 0.193
    },
    "d90": {
-    "goal": 35,
-    "base": 22,
-    "set": 1795745881086,
-    "due": 1803521881086,
-    "p0": 51,
-    "p": 100,
-    "f": 0.923,
-    "m": 0.134
+    "goal": 67,
+    "base": 35,
+    "set": 1796834329737,
+    "due": 1804610329737,
+    "p0": 54,
+    "p": 54,
+    "f": 0,
+    "m": 0
    },
    "next": {
     "goal": 50,
-    "eta": "2027-01-24",
-    "p90": 98,
+    "eta": "2027-01-19",
+    "p90": 99,
     "from": 25,
     "base": 25,
     "set": 1795866350123,
     "eta0": "2027-03-24",
-    "f": 0.36,
-    "m": 0.092
+    "f": 0.4,
+    "m": 0.097
    },
    "opened": "2025-02-21"
   },
   "tiktok": {
-   "rate": 1,
+   "rate": 0.9,
    "prior": 1,
-   "tracked": 0.6,
+   "tracked": 1.2,
    "d30": {
     "goal": 8,
     "base": 7,
     "set": 1796733779740,
     "due": 1799325779740,
     "p0": 49,
-    "p": 48,
+    "p": 47,
     "f": 0,
-    "m": 0.02
+    "m": 0.039
    },
    "d90": {
     "goal": 9,
@@ -102,11 +102,11 @@
     "p0": 55,
     "p": 54,
     "f": 0,
-    "m": 0.007
+    "m": 0.013
    },
    "next": {
     "goal": 25,
-    "eta": "2029-03-02",
+    "eta": "2029-03-17",
     "p90": 0,
     "from": 0,
     "base": 7,
@@ -213,7 +213,15 @@
      "goal": 2500,
      "set": 1795021245501,
      "base": 2420,
-     "eta0": "2026-12-16"
+     "eta0": "2026-12-16",
+     "hit": 1796834329737,
+     "ahead": 6
+    },
+    {
+     "goal": 5000,
+     "set": 1796834329737,
+     "base": 2501,
+     "eta0": "2029-01-01"
     }
    ]
   },
@@ -280,7 +288,10 @@
      "p": 51,
      "base": 22,
      "set": 1795745881086,
-     "due": 1803521881086
+     "due": 1803521881086,
+     "done": true,
+     "hit": 1796834329737,
+     "ahead": 77
     },
     {
      "T": 30,
@@ -300,6 +311,14 @@
      "base": 30,
      "set": 1796335014881,
      "due": 1798927014881
+    },
+    {
+     "T": 90,
+     "goal": 67,
+     "p": 54,
+     "base": 35,
+     "set": 1796834329737,
+     "due": 1804610329737
     }
    ],
    "ms": [
@@ -1542,6 +1561,15 @@
    "tiktok": 7,
    "ttv": 3,
    "tth": 18
+  },
+  {
+   "t": 1796834329737,
+   "x": 2501,
+   "youtube": 35,
+   "xn": 15007,
+   "tiktok": 7,
+   "ttv": 3,
+   "tth": 18
   }
  ],
  "xp": {
@@ -1578,6 +1606,10 @@
     [
      1796794955257,
      105
+    ],
+    [
+     1796834329737,
+     108
     ]
    ],
    "l": [
@@ -1646,6 +1678,10 @@
     [
      1796821029118,
      1487
+    ],
+    [
+     1796834329737,
+     1600
     ]
    ],
    "l": [
@@ -1685,7 +1721,7 @@
    "text": "UPDATED Top 30 College Basketball / International prospects on my converted 20-80 grade NBA Future Value model through Week 6 (12/8/26) -Que",
    "pub": 1796754259000,
    "kind": "photo",
-   "likes": 15,
+   "likes": 16,
    "reposts": 2,
    "replies": 1,
    "quotes": 0,
@@ -1734,6 +1770,10 @@
     [
      1796821029118,
      899
+    ],
+    [
+     1796834329737,
+     954
     ]
    ],
    "l": [
@@ -1760,6 +1800,10 @@
     [
      1796794955257,
      15
+    ],
+    [
+     1796834329737,
+     16
     ]
    ],
    "r": [
@@ -1785,7 +1829,7 @@
    "text": "Really proud of my deep pulls but I kind of choked on 3 and 5 today 💔💔💔 Slugger #6 · 3 runs vs Par 5 1 🟩 4% · 2B 391 ft 2 ⭐ <1% · HR 471",
    "pub": 1796731404000,
    "kind": "photo",
-   "likes": 23,
+   "likes": 24,
    "reposts": 0,
    "replies": 3,
    "quotes": 3,
@@ -1858,6 +1902,10 @@
     [
      1796821029118,
      17328
+    ],
+    [
+     1796834329737,
+     18406
     ]
    ],
    "l": [
@@ -1888,6 +1936,10 @@
     [
      1796814043479,
      23
+    ],
+    [
+     1796834329737,
+     24
     ]
    ],
    "r": [
@@ -2170,6 +2222,10 @@
     [
      1796814043479,
      1603
+    ],
+    [
+     1796834329737,
+     1604
     ]
    ],
    "l": [
@@ -18586,10 +18642,6 @@
      5
     ],
     [
-     1796585680639,
-     49573
-    ],
-    [
      1796587821434,
      49610
     ],
@@ -18740,12 +18792,16 @@
     [
      1796816854449,
      51423
+    ],
+    [
+     1796834329737,
+     51437
     ]
    ],
    "title": "DAVID GABRIEL GEORGES 5*+ RB HS Highlights (ARKMIX) - Best RB Recruit Ever?",
    "pub": 1795392571000,
    "short": false,
-   "likes": 263
+   "likes": 264
   }
  },
  "tt": {
@@ -18806,7 +18862,7 @@
    {
     "k": "X post slot",
     "v": "Tue · 4p ET",
-    "d": "1,286 expected views vs 1,099",
+    "d": "1,289 expected views vs 1,099",
     "n": 22
    },
    {
@@ -18817,7 +18873,7 @@
    },
    {
     "k": "X engagement",
-    "v": "1.27%",
+    "v": "1.26%",
     "d": "likes, reposts, replies, quotes, bookmarks per view",
     "n": 129
    },
@@ -18830,12 +18886,12 @@
    {
     "k": "X follows / 1k views",
     "v": "0.05",
-    "d": "72,039 views / day on tracked posts",
+    "d": "72,328 views / day on tracked posts",
     "n": 179
    },
    {
-    "k": "X 2,500",
-    "v": "18,613 views",
+    "k": "X 5,000",
+    "v": "46,826,803 views",
     "d": "0.05 follows / 1k views",
     "n": 179
    },
@@ -18847,14 +18903,14 @@
    },
    {
     "k": "YouTube 50",
-    "v": "50,060 views",
-    "d": "0.32 subs / 1k views",
+    "v": "45,581 views",
+    "d": "0.33 subs / 1k views",
     "n": 10
    },
    {
     "k": "X L10 trend",
-    "v": "+25%",
-    "d": "3,971 vs 3,170 avg, prior 10",
+    "v": "+29%",
+    "d": "4,096 vs 3,170 avg, prior 10",
     "n": 20
    },
    {
@@ -18866,27 +18922,27 @@
    },
    {
     "k": "X pace",
-    "v": "+27.7/mo vs lifetime",
-    "d": "116.2/mo tracked · 88.5/mo lifetime",
-    "n": 20
+    "v": "+27.2/mo vs lifetime",
+    "d": "115.7/mo tracked · 88.5/mo lifetime",
+    "n": 21
    },
    {
     "k": "YouTube pace",
-    "v": "+24.2/mo vs lifetime",
-    "d": "25/mo tracked · 0.8/mo lifetime",
-    "n": 20
+    "v": "+25/mo vs lifetime",
+    "d": "25.8/mo tracked · 0.8/mo lifetime",
+    "n": 21
    },
    {
     "k": "Goal calibration",
-    "v": "6 of 6 hit",
-    "d": "100% hit vs 58% forecast",
-    "n": 6
+    "v": "7 of 7 hit",
+    "d": "100% hit vs 57% forecast",
+    "n": 7
    },
    {
     "k": "Milestones vs pace",
-    "v": "+447 days",
-    "d": "mean over 1 tracked milestone",
-    "n": 1
+    "v": "+227 days",
+    "d": "mean over 2 tracked milestones",
+    "n": 2
    }
   ],
   "x": {
@@ -18894,11 +18950,11 @@
    "top": 131,
    "nOld": 129,
    "median": 952,
-   "er": 1.27,
+   "er": 1.26,
    "perDay": 6,
    "last30": 131,
    "gap": 0.2,
-   "vpd": 72039.2,
+   "vpd": 72328.4,
    "fpk": 0.05,
    "base": 1099,
    "kinds": {
@@ -18979,7 +19035,7 @@
      },
      {
       "n": 1,
-      "med": 17328
+      "med": 18406
      },
      {
       "n": 0,
@@ -19120,7 +19176,7 @@
      "d": "Tue",
      "n": 22,
      "med": 991.5,
-     "x": 1286
+     "x": 1289
     },
     {
      "d": "Wed",
@@ -19561,7 +19617,7 @@
      "text": "my favorite albums ever, limit 1 / artist (no order)",
      "pub": 1796687344000,
      "kind": "photo",
-     "views": 1603,
+     "views": 1604,
      "likes": 27,
      "reposts": 0,
      "replies": 7,
@@ -19585,47 +19641,47 @@
      "text": "Really proud of my deep pulls but I kind of choked on 3 and 5 today 💔💔💔 Slugger #6 · 3 runs vs Par 5 1 🟩 4% · 2B 391 ft 2 ⭐ <1% · HR 471",
      "pub": 1796731404000,
      "kind": "photo",
-     "views": 17328,
-     "likes": 23,
+     "views": 18406,
+     "likes": 24,
      "reposts": 0,
      "replies": 3,
      "er": 0.3,
-     "r5": 4637
+     "r5": 4853
     },
     {
      "id": "2130367887575855285",
      "text": "UPDATED Top 30 College Basketball / International prospects on my converted 20-80 grade NBA Future Value model through Week 6 (12/8/26) -Que",
      "pub": 1796754259000,
      "kind": "photo",
-     "views": 899,
-     "likes": 15,
+     "views": 954,
+     "likes": 16,
      "reposts": 2,
      "replies": 1,
      "er": 2.3,
-     "r5": 4376
+     "r5": 4603
     },
     {
      "id": "2130395142456479926",
      "text": "today's https://playslugger.com was having issues w/ certain prospect answers, so I fixed it ASAP! also added retro teams as acceptable answ",
      "pub": 1796760757000,
      "kind": "video",
-     "views": 1487,
+     "views": 1600,
      "likes": 19,
      "reposts": 3,
      "replies": 3,
-     "er": 2,
-     "r5": 4487
+     "er": 1.9,
+     "r5": 4736
     },
     {
      "id": "2130395260501053884",
      "text": "thank you to @kgriffinburner6 and @BelowAverageOPS for pointing this out <3",
      "pub": 1796760785000,
      "kind": "reply",
-     "views": 105,
+     "views": 108,
      "likes": 6,
      "reposts": 0,
      "replies": 0,
-     "er": 5.7,
+     "er": 5.6,
      "r5": null
     }
    ]
@@ -19644,8 +19700,8 @@
    },
    "last30": 1,
    "gap": 6,
-   "vpd": 2605.8,
-   "subsPerK": 0.32,
+   "vpd": 2606.5,
+   "subsPerK": 0.33,
    "likeRate": 0.57,
    "grid": [
     [
@@ -19667,7 +19723,7 @@
      },
      {
       "n": 2,
-      "med": 25804.5
+      "med": 25811.5
      },
      {
       "n": 0,
@@ -19885,7 +19941,7 @@
      "views": 57,
      "likes": 3,
      "comments": null,
-     "age": 287.7,
+     "age": 287.9,
      "et": {
       "d": 2,
       "h": 15,
@@ -19901,7 +19957,7 @@
      "views": 33,
      "likes": 3,
      "comments": null,
-     "age": 286.6,
+     "age": 286.8,
      "et": {
       "d": 3,
       "h": 17,
@@ -19917,7 +19973,7 @@
      "views": 20,
      "likes": 1,
      "comments": null,
-     "age": 283.4,
+     "age": 283.5,
      "et": {
       "d": 6,
       "h": 22,
@@ -19933,7 +19989,7 @@
      "views": 115,
      "likes": 5,
      "comments": null,
-     "age": 222.6,
+     "age": 222.8,
      "et": {
       "d": 4,
       "h": 18,
@@ -19949,7 +20005,7 @@
      "views": 70,
      "likes": 5,
      "comments": null,
-     "age": 216.7,
+     "age": 216.8,
      "et": {
       "d": 3,
       "h": 17,
@@ -19965,7 +20021,7 @@
      "views": 12,
      "likes": 1,
      "comments": null,
-     "age": 87.2,
+     "age": 87.4,
      "et": {
       "d": 0,
       "h": 3,
@@ -19981,7 +20037,7 @@
      "views": 359,
      "likes": 2,
      "comments": null,
-     "age": 74.8,
+     "age": 75,
      "et": {
       "d": 5,
       "h": 13,
@@ -19997,7 +20053,7 @@
      "views": 38,
      "likes": 2,
      "comments": null,
-     "age": 74.8,
+     "age": 74.9,
      "et": {
       "d": 5,
       "h": 14,
@@ -20013,7 +20069,7 @@
      "views": 186,
      "likes": 14,
      "comments": null,
-     "age": 72.6,
+     "age": 72.8,
      "et": {
       "d": 0,
       "h": 18,
@@ -20026,16 +20082,16 @@
      "title": "DAVID GABRIEL GEORGES 5*+ RB HS Highlights (ARKMIX) - Best RB Recruit Ever?",
      "pub": 1795392571000,
      "short": false,
-     "views": 51423,
-     "likes": 263,
+     "views": 51437,
+     "likes": 264,
      "comments": null,
-     "age": 16.5,
+     "age": 16.7,
      "et": {
       "d": 0,
       "h": 19,
       "b": 4
      },
-     "r5": 10404
+     "r5": 10406
     }
    ]
   },
@@ -20043,14 +20099,14 @@
    "x": 10,
    "xp": {
     "n": 10,
-    "sum": 39712,
-    "avg": 3971,
-    "med": 1545
+    "sum": 40959,
+    "avg": 4096,
+    "med": 1602
    },
    "yt": {
     "n": 10,
-    "sum": 52313,
-    "avg": 5231,
+    "sum": 52327,
+    "avg": 5233,
     "med": 63.5
    },
    "ytl": "uploads",
@@ -20111,6 +20167,10 @@
     ],
     [
      1796784803677,
+     18
+    ],
+    [
+     1796834329737,
      18
     ]
    ],
@@ -22285,6 +22345,12 @@
     1796821029118,
     52313,
     39712,
+    215
+   ],
+   [
+    1796834329737,
+    52327,
+    40959,
     215
    ]
   ]
