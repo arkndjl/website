@@ -714,6 +714,15 @@ function features(r, st, fbs) {
     if (k === 'drv') return st.eff.ex?.drv ? driveMargin(st.eff.ex.drv, id(r.h), id(r.a), r.n ? 0 : 1) : 0;
     const m = st.eff.ex?.[k]; if (!m) return 0; const n = t => exNet(k, m, id(t)); return (n(r.h) - n(r.a)) * CAND[k].x; })];
 }
+// a team's own part of each input, in FEATS order (context inputs 0): the ranking's parts, as rateAll weights them.
+// HOOK (research only, scripts/research/rank_vs_public_dec09/cfb.mjs): week(S, w, st, fbs) from walk(), fit(S, beta)
+// from the walk-forward loop; null in every build
+let HOOK = null;
+function teamX(st, t, S) {
+  const x = [((st.elo[t] ?? 1500) - 1500) / 25, ((st.eff.ppa.O[t] ?? 0) - (st.eff.ppa.D[t] ?? 0)) * 65, 0, 0, 0, 0, 0, 0, st.st?.[t] ?? 0];
+  return [...x, ...EXTRA.map(k => { if (k === 'drv') return st.eff.ex?.drv ? driveMargin(st.eff.ex.drv, t, '-', 0) : 0;
+    if (CAND[k].team) return CAND[k].team(S, t) * CAND[k].x; const m = !CAND[k].ctx && st.eff.ex?.[k]; return m ? exNet(k, m, t) * CAND[k].x : 0; })];
+}
 function totalOf(r, st, fbs) {
   const id = t => fbs.has(t) ? t : FCS, { ppp, pace } = st.eff;
   const plays = (o, d, s) => pace.mu + (pace.O[id(o)] ?? 0) + (pace.D[id(d)] ?? 0) + pace.h * s;
@@ -737,6 +746,7 @@ function walk(rows, effBy, fbsBy, priors, P, seasons, finals, talBy = {}, stBy =
       const st = { elo, eff: ratingsAt(effBy[S], w, prior, P, EXTRA, finals[S - 1]?.eff), tal: talBy[S], st: stAt(stBy[S] || [], w, stPrior[S]),
         fcsm: EXTRA.includes('fcsm') ? fcsmAt(before, finals[S - 1], fbs) : null };
       const id = t => fbs.has(t) ? t : FCS;
+    HOOK?.week?.(S, w, st, fbs);
       for (const r of games.filter(r => r.w === w && r.fbsGame)) out.push({ r, x: features(r, st, fbs), t: totalOf(r, st, fbs),
         sim: SIMTEST && r.done && st.eff.ex?.drv ? simGame(st.eff.ex.drv, id(r.h), id(r.a), r.n ? 0 : 1, 1000, SIMR) : null });
     }
@@ -1487,6 +1497,7 @@ export async function runModel(data, SEASON, opts = {}) {
       if (!HI?.wf && S < FP.from) continue;
       const tr = Ss.filter(s => s < S).flatMap(s => byS[s]), f = fitBeta(tr, FO), tt = HI?.wf ? fitTotals(tr, wx) : null;
       const stk = FP ? fpiStack(wf.map(q => ({ r: q.r, m: q.m0 })), FP.gap, S, FP.from) : null;
+      HOOK?.fit?.(S, f.beta, FEATS);
       const out = [];
       for (const p of byS[S]) if (p.r.done && p.r.fbsGame) {
         const m0 = dot(f.beta, [1, ...p.x]), g = stk ? FP.gap(p.r) : null, ek = earlyK(p.r);
@@ -1629,6 +1640,6 @@ export async function runModel(data, SEASON, opts = {}) {
 }
 export { half };
 // the pieces runModel is built from, for the offline backtest (scripts/cfb_game_backtest.mjs)
-export const _internals = { letdowns, simulate, readback, places, prepare, effObs, rzByGame, decisions, stCurves, stObs, stAt, finalOf, priorFeatures, fitPrior, fitPriorPooled, applyPrior,
+export const _internals = { teamX, setHook: h => { HOOK = h; }, letdowns, simulate, readback, places, prepare, effObs, rzByGame, decisions, stCurves, stObs, stAt, finalOf, priorFeatures, fitPrior, fitPriorPooled, applyPrior,
   eloStart, eloRun, ratingsAt, adjust, massey, walk, score, fitTotals, totalOf, features, ols, dot, WX, BASE_FEATS, PRIOR_X,
   setExtra: k => { EXTRA = k; FEATS = [...BASE_FEATS, ...k]; }, setCtx: (wx, ret) => { WXM = wx; RET = ret; }, setHier: h => { HIER = h; } };
