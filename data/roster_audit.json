@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-09T18:13Z",
+ "asof": "2026-12-09T21:04Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,13 +10,13 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1096,
+   "players": 1099,
    "rows": 5301
   },
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 19,
+     "flags": 21,
      "rows": 16746
     }
    },
@@ -256,6 +256,24 @@
      "site": "New Mexico State"
     },
     {
+     "d": "2026-12-09",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Set to enter portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-09",
+      "head": "Set to enter portal",
+      "kind": "exit"
+     },
+     "pid": "45242",
+     "player": "Makhi Frazier",
+     "pos": "RB",
+     "rotowire": "Mississippi",
+     "site": "Ole Miss"
+    },
+    {
      "d": "2026-12-03",
      "field": "depth",
      "file": "static/data/depth/cfb.json",
@@ -362,10 +380,28 @@
      "pos": "WR",
      "rotowire": "Central Florida",
      "site": "UCF"
+    },
+    {
+     "d": "2026-12-09",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Set to enter portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-09",
+      "head": "Set to enter portal",
+      "kind": "exit"
+     },
+     "pid": "50436",
+     "player": "Samuel Harris",
+     "pos": "RB",
+     "rotowire": "Wyoming",
+     "site": "Wyoming"
     }
    ],
    "joined": 0,
-   "players": 2720,
+   "players": 2724,
    "rows": 16746
   },
   "nba": {
@@ -678,11 +714,11 @@
      "rows": 636
     },
     "static/data/nfl-war.json": {
-     "flags": 142,
+     "flags": 141,
      "rows": 1909
     },
     "static/data/pctl-nfl.json": {
-     "flags": 107,
+     "flags": 106,
      "rows": 1836
     },
     "static/data/personnel/nfl.json": {
@@ -690,7 +726,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 46,
+     "flags": 45,
      "rows": 1650
     }
    },
@@ -1742,11 +1778,11 @@
      "site": "DAL"
     },
     {
-     "d": "2026-12-04",
+     "d": "2026-12-09",
      "field": "t",
      "file": "static/data/nfl-war.json",
      "flag": "moved",
-     "head": "Won't play against Denver",
+     "head": "Does not practice Wednesday",
      "kind": null,
      "move": {
       "d": "2026-10-13",
@@ -2118,24 +2154,6 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "DAL"
-    },
-    {
-     "d": "2026-11-25",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Back with Niners on practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-25",
-      "head": "Back with Niners on practice squad",
-      "kind": "practice"
-     },
-     "pid": "9260",
-     "player": "Brandin Cooks",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "SF"
     },
     {
      "d": "2026-10-27",
@@ -3550,24 +3568,6 @@
      "pos": "EDGE",
      "rotowire": "FA",
      "site": "ARI"
-    },
-    {
-     "d": "2026-11-25",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
-     "head": "Back with Niners on practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-25",
-      "head": "Back with Niners on practice squad",
-      "kind": "practice"
-     },
-     "pid": "9260",
-     "player": "Brandin Cooks",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "SF"
     },
     {
      "d": "2026-08-04",
@@ -5118,24 +5118,6 @@
      "site": "DAL"
     },
     {
-     "d": "2026-11-25",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Back with Niners on practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-25",
-      "head": "Back with Niners on practice squad",
-      "kind": "practice"
-     },
-     "pid": "9260",
-     "player": "Brandin Cooks",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "SF"
-    },
-    {
      "d": "2026-10-27",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -6451,7 +6433,7 @@
     }
    ],
    "joined": 0,
-   "players": 2384,
+   "players": 2385,
    "rows": 8267
   },
   "nhl": {
@@ -6886,7 +6868,7 @@
     }
    ],
    "joined": 0,
-   "players": 1474,
+   "players": 1475,
    "rows": 3308
   }
  }
