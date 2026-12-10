@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-10T01:58Z",
+ "asof": "2026-12-10T04:03Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,7 +10,7 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1108,
+   "players": 1109,
    "rows": 5301
   },
   "cfb": {
@@ -724,7 +724,7 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 14,
+     "flags": 13,
      "rows": 2175
     },
     "static/data/nfl-fantasy.json": {
@@ -732,11 +732,11 @@
      "rows": 635
     },
     "static/data/nfl-war.json": {
-     "flags": 108,
+     "flags": 107,
      "rows": 1909
     },
     "static/data/pctl-nfl.json": {
-     "flags": 106,
+     "flags": 105,
      "rows": 1836
     },
     "static/data/personnel/nfl.json": {
@@ -749,24 +749,6 @@
     }
    },
    "flags": [
-    {
-     "d": "2026-10-24",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Cut loose by Arizona",
-     "kind": "waived",
-     "move": {
-      "d": "2026-10-24",
-      "head": "Cut loose by Arizona",
-      "kind": "waived"
-     },
-     "pid": "19765",
-     "player": "Wydett Williams Jr.",
-     "pos": "FS",
-     "rotowire": "FA",
-     "site": "ARI"
-    },
     {
      "d": "2026-08-29",
      "field": "depth",
@@ -2890,24 +2872,6 @@
      "pos": "QB",
      "rotowire": "FA",
      "site": "ATL"
-    },
-    {
-     "d": "2026-10-24",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Cut loose by Arizona",
-     "kind": "waived",
-     "move": {
-      "d": "2026-10-24",
-      "head": "Cut loose by Arizona",
-      "kind": "waived"
-     },
-     "pid": "19765",
-     "player": "Wydett Williams",
-     "pos": "S",
-     "rotowire": "FA",
-     "site": "ARI"
     },
     {
      "d": "2026-12-01",
@@ -5610,24 +5574,6 @@
      "site": "ATL"
     },
     {
-     "d": "2026-10-24",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Cut loose by Arizona",
-     "kind": "waived",
-     "move": {
-      "d": "2026-10-24",
-      "head": "Cut loose by Arizona",
-      "kind": "waived"
-     },
-     "pid": "19765",
-     "player": "Wydett Williams",
-     "pos": "S",
-     "rotowire": "FA",
-     "site": "ARI"
-    },
-    {
      "d": "2026-12-01",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -5899,13 +5845,13 @@
     }
    ],
    "joined": 0,
-   "players": 2386,
+   "players": 2387,
    "rows": 8269
   },
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
-     "flags": 0,
+     "flags": 1,
      "rows": 637
     },
     "static/data/lines/nhl.json": {
@@ -5926,6 +5872,24 @@
     }
    },
    "flags": [
+    {
+     "d": "2026-12-09",
+     "field": "depth",
+     "file": "static/data/depth/nhl.json",
+     "flag": "minors",
+     "head": "Returns to AHL",
+     "kind": "down",
+     "move": {
+      "d": "2026-12-09",
+      "head": "Returns to AHL",
+      "kind": "down"
+     },
+     "pid": "6924",
+     "player": "Daniil But",
+     "pos": "RW",
+     "rotowire": "UTA",
+     "site": "UTA"
+    },
     {
      "d": "2026-12-07",
      "field": "tm",
@@ -6334,7 +6298,7 @@
     }
    ],
    "joined": 0,
-   "players": 1475,
+   "players": 1476,
    "rows": 3307
   }
  }
