@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-10T18:06:37Z",
+ "asof": "2026-12-10T18:12:06Z",
  "recenter": {
-  "2026-12-10": 0.48
+  "2026-12-10": 0.5
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-10T10:02:06Z",
-  "ageH": 8.1,
+  "ageH": 8.2,
   "stale": false
  },
  "picks": [],
@@ -2017,22 +2017,6 @@
    "tm": 154.6
   },
   {
-   "id": "401917565",
-   "sport": "cbb",
-   "kick": "2026-12-10T21:00:00Z",
-   "home": "Portland",
-   "away": "Lamar",
-   "mk": "total",
-   "side": "under",
-   "line": 164.5,
-   "price": -126.0,
-   "edge": 3.8,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 0.6,
-   "tm": 160.7
-  },
-  {
    "id": "401911206",
    "sport": "cbb",
    "kick": "2026-12-11T00:00:00Z",
@@ -2057,12 +2041,28 @@
    "mk": "total",
    "side": "under",
    "line": 166.5,
-   "price": -116.0,
+   "price": -107.0,
    "edge": 3.4,
    "x": 6.5,
    "why": "edge under 6.5 (side: under)",
    "m": 1.2,
    "tm": 163.1
+  },
+  {
+   "id": "401917565",
+   "sport": "cbb",
+   "kick": "2026-12-10T21:00:00Z",
+   "home": "Portland",
+   "away": "Lamar",
+   "mk": "spread",
+   "side": "home",
+   "line": -1.5,
+   "price": -112.0,
+   "edge": 2.1,
+   "x": 5.0,
+   "why": "edge under 5 (line: <4)",
+   "m": 0.6,
+   "tm": 160.7
   },
   {
    "id": "401927394",
@@ -2215,11 +2215,11 @@
    "state": "under"
   },
   "401917565": {
-   "mk": "total",
-   "side": "under",
-   "line": 164.5,
-   "price": -126.0,
-   "edge": 3.8,
+   "mk": "spread",
+   "side": "home",
+   "line": -1.5,
+   "price": -112.0,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Portland",
@@ -2314,7 +2314,7 @@
    "mk": "total",
    "side": "under",
    "line": 166.5,
-   "price": -116.0,
+   "price": -107.0,
    "edge": 3.4,
    "ev": null,
    "units": 0.0,
@@ -2411,7 +2411,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 38234,
+  "snapshots": 38236,
   "buckets": [
    {
     "when": "24h+",
@@ -2433,9 +2433,9 @@
    },
    {
     "when": "1-6h",
-    "clvN": 2989,
+    "clvN": 2990,
     "clvRet": -0.043,
-    "clvT": -41.1,
+    "clvT": -41.12,
     "clv": 0.04,
     "beat": 0.156,
     "still": 0.706
@@ -21812,7 +21812,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-10T18:06:37Z",
+ "checked": "2026-12-10T18:12:06Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
