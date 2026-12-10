@@ -477,7 +477,7 @@
       {
        "id": "eephus-scale",
        "label": "Scale",
-       "text": "About 800 Python files, 35,000 lines of hand-written JavaScript with no framework, 447 published data payloads, and more than 4,000 automated tests run on every push.",
+       "text": "About 800 Python files, 35,000 lines of hand-written JavaScript with no framework, 447 published data payloads, a glossary of 527 entries, and 14,816 test functions in 1,024 test files run on every push.",
        "in": {
         "full": {}
        }
@@ -569,7 +569,7 @@
       {
        "id": "eephus-mlb-validated",
        "label": "Arkmetric results",
-       "text": "HEM+ forward rank correlation .412 against raw wOBA's .409 on 3,372 pairs; REM+ .236 against FIP's .211 for next-year RA9, where a leverage-weighted version did worse, so skill and usage stay two numbers.",
+       "text": "HEM+ forward rank correlation .412 against raw wOBA's .409 on 3,372 pairs; REM+ .236 against FIP's .211 for next-year RA9, where a leverage-weighted version did worse, so skill and usage stay two numbers. HEM+ was later retired after a pre-registered re-test against Savant xwOBA (.4095 against .4535).",
        "in": {
         "full": {}
        }
@@ -605,12 +605,125 @@
        "in": {
         "full": {}
        }
+      },
+      {
+       "id": "eephus-par",
+       "label": "PAR",
+       "text": "Pitch Allocation Rate, a player's pitches per inning or per plate appearance against the league rate for his role, 100 = average, on the major league stat pages and for minor leaguers, beside P/AB, P/PA, P/IP and P/BF in the stat pages and box scores; Bat/600 and Pitch/200 give eWAR as a rate.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-dem",
+       "label": "DEM+",
+       "text": "Fielding plus framing runs per 1,000 innings, shrunk toward the position mean and scaled to 100 + 10z, which passed a pre-registered year-over-year stability test (.460 against .453 on 1,255 player pairs); team and three-season versions, a defense leaderboard section, and minor league fielding runs from 2021-2026 play-by-play so prospects sit on the same scale.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-ewar3",
+       "label": "eWAR v3",
+       "text": "Rebuilt the site's WAR in the FanGraphs frame with departures that sum to zero across the league, a fitted 10.63 runs per win, half of batting runs from xwOBA-priced contact from 2016 on, team-level accounting so player totals reconcile to team totals, and an 80% band on every player; moved the projection and prospect models' training label to fWAR on a frozen vintage of 48,900 player-seasons, where 312 candidate drivers were re-tested and none survived.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-ebr",
+       "label": "Baserunning and pitching",
+       "text": "eBR values steals, extra bases and double plays on an RE24 table (it lost its comparison to FanGraphs BsR, and the registry says so); eABS keeps the ledger of the 2026 automated ball-strike challenges (10,558 challenges, 1,042 runs won), a ledger and not a skill claim after its stability test came back null; Skill FIP shrinks each component toward the league rate.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-hitting2",
+       "label": "Hitting tools",
+       "text": "Per-hand HEM+ with a platoon flag, a BT Blend of xwOBA, HEM+ and bat tracking (stability .4595 against .4464 for xwOBA alone), pWOBA re-gated and live in October, and a lineup depth view of how production spreads through the order.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-etools",
+       "label": "eTools",
+       "text": "Data-derived 20-80 tool grades (hit, power, selection, bat, fastball, command, then field, arm and speed) with a composite, tool-implied production and Tool Above Grade against the scouting grade, a ridge arrival line for a prospect's first three MLB seasons with a P10-P90 band, and development share by organization.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-eta2",
+       "label": "ETA and eFV",
+       "text": "ETA blended with FanGraphs passed its gate (MAE .809 against 1.022 on 446 players) and organization multipliers were dropped; eFV against consensus stays a tie on the holdout (+.012, interval -.012 to +.034).",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-igm",
+       "label": "In-Game Management",
+       "text": "298,640 manager decisions over nine families and eight seasons, each with a decision value, an execution residual and realized win probability, plus steal break-evens and style scores for hooks, bullpen and bench use; sacrifice bunting cost the league about 100 wins over the sample, and the single manager metric failed its split-half reliability test, so it is shown as descriptive.",
+       "in": {
+        "full": {},
+        "mlb_rd": {
+         "text": "Scores 298,640 manager decisions over eight seasons by decision value and execution; sacrifice bunting cost the league about 100 wins, and the single manager metric failed its reliability test, so it stays descriptive.",
+         "drop": 4.6
+        }
+       }
+      },
+      {
+       "id": "eephus-club",
+       "label": "Club Ledger and F-SCORE",
+       "text": "Files for all 30 clubs on CBT payroll and the computed bill, controlled surplus, arbitration exposure, payroll horizon and 71 pending options; F-SCORE weighs results, strength, pipeline and operations over 2020-2026 with a three-season half-life.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-contract",
+       "label": "Contract value",
+       "text": "xM$ and Fair $ beat a null on held-out contracts (log-total MAE .736 against .899, interval coverage .853), on one $/WAR level of $17.14M with contracts past 2031 priced on the aging curve; downside WAR as the mean of a player's worst 10% of outcomes; an FA destination model at mean reciprocal rank .272 against .133.",
+       "in": {
+        "full": {},
+        "finance": {
+         "text": "xM$ and Fair $ contract value beat a null on held-out deals (log MAE .736 against .899, coverage .853); downside WAR as CVaR, the mean of a player's worst 10% of outcomes.",
+         "drop": 4.6
+        }
+       }
+      },
+      {
+       "id": "eephus-modules2",
+       "label": "More modules",
+       "text": "Hall of Fame and awards (the induction ledger repaired after 130 of 354 inductees were found missing; the merit model lost to the public HoF Monitor by .023 AUC, and the page says so), scores and standings with playoff odds from 20,000 simulations, league trends shrunk by local false discovery rate, fantasy and dynasty ranks.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-betting2",
+       "label": "Betting",
+       "text": "Benchmark ladder, shadow ledger and validation clocks with weather, bullpen availability and postseason pricing; on 777 games Brier .2427 against .2481 for a home-field constant, and two totals repairs that failed are on record.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-port",
+       "label": "Port and design",
+       "text": "Ported the site to git.eephus.io and checked the new build against the old one, 545 references, 19,221 payloads and 214 pages; a 107-symbol pixel icon system, WCAG AA contrast and reduced motion, a copy style guide with its own lint, and a null-comparator sweep that re-measured stale evaluations.",
+       "in": {
+        "full": {}
+       }
       }
      ],
      "order": {
       "finance": [
        "surplus-value",
        "eephus-greeks",
+       "eephus-contract",
        "free-agency",
        "trade-valuation",
        "projections",
@@ -624,6 +737,7 @@
        "trade-machine",
        "alchemy-lab",
        "prospect-radar",
+       "eephus-igm",
        "eephus-registry"
       ],
       "full": [
@@ -631,9 +745,15 @@
        "eephus-consensus",
        "arkmetrics",
        "eephus-mlb-validated",
+       "eephus-dem",
+       "eephus-hitting2",
+       "eephus-ebr",
+       "eephus-par",
        "eephus-dvm",
        "eephus-farm",
        "eephus-prospect-indexes",
+       "eephus-etools",
+       "eephus-eta2",
        "surplus-value",
        "eephus-valuation",
        "eephus-greeks",
@@ -641,16 +761,23 @@
        "projections",
        "free-agency",
        "eephus-fa-results",
+       "eephus-contract",
+       "eephus-club",
        "eephus-positional",
        "eephus-ewar",
+       "eephus-ewar3",
        "alchemy-lab",
        "eephus-alchemy-results",
        "eephus-features",
+       "eephus-igm",
+       "eephus-modules2",
+       "eephus-betting2",
        "eephus-shared",
        "prospect-radar",
        "eephus-platform",
        "eephus-scale",
-       "eephus-registry"
+       "eephus-registry",
+       "eephus-port"
       ]
      }
     },
