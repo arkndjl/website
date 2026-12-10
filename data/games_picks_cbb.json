@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-10T09:03:52Z",
+ "asof": "2026-12-10T09:34:04Z",
  "recenter": {
-  "2026-12-10": 0.51
+  "2026-12-10": 0.52
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-10T07:00:10Z",
-  "ageH": 2.1,
+  "ageH": 2.6,
   "stale": false
  },
  "picks": [],
@@ -1942,13 +1942,13 @@
    "kick": "2026-12-11T00:00:00Z",
    "home": "Coppin State",
    "away": "Mount St. Mary's",
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -131.0,
-   "edge": 5.3,
+   "mk": "total",
+   "side": "over",
+   "line": 132.5,
+   "price": -190.0,
+   "edge": 5.5,
    "x": 5.0,
-   "why": "no edge at -131",
+   "why": "no edge at -190",
    "m": 3.8,
    "tm": 138.0
   },
@@ -1961,7 +1961,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.7,
    "x": 5.0,
    "why": "edge under 5 (line: <4)",
@@ -1983,22 +1983,6 @@
    "why": "edge under 4.5 (line: 9-15)",
    "m": 14.7,
    "tm": 152.0
-  },
-  {
-   "id": "401920161",
-   "sport": "cbb",
-   "kick": "2026-12-11T02:00:00Z",
-   "home": "Idaho State",
-   "away": "Cal State Fullerton",
-   "mk": "total",
-   "side": "under",
-   "line": 167.5,
-   "price": -121.0,
-   "edge": 4.4,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 1.2,
-   "tm": 163.1
   },
   {
    "id": "401909778",
@@ -2033,20 +2017,36 @@
    "tm": 134.7
   },
   {
-   "id": "401925034",
+   "id": "401920161",
    "sport": "cbb",
-   "kick": "2026-12-11T00:30:00Z",
-   "home": "McNeese",
-   "away": "Southern Miss",
+   "kick": "2026-12-11T02:00:00Z",
+   "home": "Idaho State",
+   "away": "Cal State Fullerton",
    "mk": "total",
-   "side": "over",
-   "line": 151.5,
-   "price": -142.0,
-   "edge": 3.1,
-   "x": 7.0,
-   "why": "edge under 7",
-   "m": 13.1,
-   "tm": 154.6
+   "side": "under",
+   "line": 166.5,
+   "price": -107.0,
+   "edge": 3.4,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: under)",
+   "m": 1.2,
+   "tm": 163.1
+  },
+  {
+   "id": "401917565",
+   "sport": "cbb",
+   "kick": "2026-12-10T21:00:00Z",
+   "home": "Portland",
+   "away": "Lamar",
+   "mk": "spread",
+   "side": "home",
+   "line": -1.5,
+   "price": -131.0,
+   "edge": 2.2,
+   "x": 5.0,
+   "why": "edge under 5 (line: <4)",
+   "m": 0.7,
+   "tm": 160.7
   },
   {
    "id": "401927394",
@@ -2057,7 +2057,7 @@
    "mk": "total",
    "side": "under",
    "line": 145.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 2.6,
    "x": 6.5,
    "why": "edge under 6.5 (side: under)",
@@ -2081,6 +2081,22 @@
    "tm": 128.3
   },
   {
+   "id": "401925034",
+   "sport": "cbb",
+   "kick": "2026-12-11T00:30:00Z",
+   "home": "McNeese",
+   "away": "Southern Miss",
+   "mk": "total",
+   "side": "over",
+   "line": 152.5,
+   "price": -121.0,
+   "edge": 2.1,
+   "x": 7.0,
+   "why": "edge under 7",
+   "m": 13.1,
+   "tm": 154.6
+  },
+  {
    "id": "401918060",
    "sport": "cbb",
    "kick": "2026-12-11T03:00:00Z",
@@ -2095,22 +2111,6 @@
    "why": "edge under 6.5 (side: under)",
    "m": 19.0,
    "tm": 141.8
-  },
-  {
-   "id": "401920385",
-   "sport": "cbb",
-   "kick": "2026-12-11T00:00:00Z",
-   "home": "Virginia Tech",
-   "away": "Maryland Eastern Shore",
-   "mk": "spread",
-   "side": "away",
-   "line": 36.5,
-   "price": -121.0,
-   "edge": 1.2,
-   "x": 5.0,
-   "why": "edge under 5 (role: dog)",
-   "m": 35.3,
-   "tm": 132.0
   },
   {
    "id": "401921100",
@@ -2161,20 +2161,20 @@
    "tm": 167.7
   },
   {
-   "id": "401917565",
+   "id": "401920385",
    "sport": "cbb",
-   "kick": "2026-12-10T21:00:00Z",
-   "home": "Portland",
-   "away": "Lamar",
+   "kick": "2026-12-11T00:00:00Z",
+   "home": "Virginia Tech",
+   "away": "Maryland Eastern Shore",
    "mk": "spread",
-   "side": "away",
-   "line": 1.5,
-   "price": -137.0,
+   "side": "home",
+   "line": 34.5,
+   "price": -126.0,
    "edge": 0.8,
    "x": 5.0,
-   "why": "edge under 5 (line: <4)",
-   "m": 0.7,
-   "tm": 160.7
+   "why": "edge under 5 (tier: mixed)",
+   "m": 35.3,
+   "tm": 132.0
   }
  ],
  "games": {
@@ -2194,7 +2194,7 @@
    "mk": "total",
    "side": "under",
    "line": 145.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 2.6,
    "ev": null,
    "units": 0.0,
@@ -2216,10 +2216,10 @@
   },
   "401917565": {
    "mk": "spread",
-   "side": "away",
-   "line": 1.5,
-   "price": -137.0,
-   "edge": 0.8,
+   "side": "home",
+   "line": -1.5,
+   "price": -131.0,
+   "edge": 2.2,
    "ev": null,
    "units": 0.0,
    "home": "Portland",
@@ -2229,9 +2229,9 @@
   "401925034": {
    "mk": "total",
    "side": "over",
-   "line": 151.5,
-   "price": -142.0,
-   "edge": 3.1,
+   "line": 152.5,
+   "price": -121.0,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "McNeese",
@@ -2254,7 +2254,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.7,
    "ev": null,
    "units": 0.0,
@@ -2264,10 +2264,10 @@
   },
   "401920385": {
    "mk": "spread",
-   "side": "away",
-   "line": 36.5,
-   "price": -121.0,
-   "edge": 1.2,
+   "side": "home",
+   "line": 34.5,
+   "price": -126.0,
+   "edge": 0.8,
    "ev": null,
    "units": 0.0,
    "home": "Virginia Tech",
@@ -2313,9 +2313,9 @@
   "401920161": {
    "mk": "total",
    "side": "under",
-   "line": 167.5,
-   "price": -121.0,
-   "edge": 4.4,
+   "line": 166.5,
+   "price": -107.0,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "Idaho State",
@@ -2347,11 +2347,11 @@
    "state": "under"
   },
   "401920926": {
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -131.0,
-   "edge": 5.3,
+   "mk": "total",
+   "side": "over",
+   "line": 132.5,
+   "price": -190.0,
+   "edge": 5.5,
    "ev": null,
    "units": 0.0,
    "home": "Coppin State",
@@ -2411,7 +2411,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 38095,
+  "snapshots": 38104,
   "buckets": [
    {
     "when": "24h+",
@@ -2424,9 +2424,9 @@
    },
    {
     "when": "6-24h",
-    "clvN": 7925,
+    "clvN": 7927,
     "clvRet": -0.0143,
-    "clvT": -8.38,
+    "clvT": -8.39,
     "clv": 0.51,
     "beat": 0.361,
     "still": 0.407
@@ -21812,7 +21812,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-10T09:03:52Z",
+ "checked": "2026-12-10T09:34:04Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
