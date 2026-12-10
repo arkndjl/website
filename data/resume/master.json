@@ -440,7 +440,7 @@
       },
       {
        "id": "trade-machine",
-       "label": "Trade Machine",
+       "label": "Trade valuation",
        "in": {
         "mlb_rd": {
          "text": "Surplus value from tiered $/WAR and control years with isotonic calibration on resolved cohorts; Bayesian and Kalman trade valuation over 250,000 snapshot rows."
@@ -465,11 +465,152 @@
         }
        },
        "text": "Discord bot logging analyst FV grade changes into a point-in-time archive for leakage-free training."
+      },
+      {
+       "id": "eephus-platform",
+       "label": "Platform",
+       "text": "Python pipeline over SQLite that refreshes every night and regrades every month from about ten public sources (MLB Stats API, Baseball Savant, FanGraphs, MLB Pipeline, Baseball America and others), with every capture date-stamped so backtests only see what was knowable on the day, cross-source identity resolution, and parse-health gates that refuse to overwrite good data with a malformed pull.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-scale",
+       "label": "Scale",
+       "text": "About 800 Python files, 35,000 lines of hand-written JavaScript with no framework, 447 published data payloads, and more than 4,000 automated tests run on every push.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-registry",
+       "label": "Model registry",
+       "text": "Every model carries a registry row (280 in all) with what it predicts, the baseline it had to beat, its measured result and a verdict, failures kept on record; pass criteria written before the major tests were run, with forward-chained backtests, touched-once holdouts, clustered bootstraps, Holm correction and TOST equivalence tests.",
+       "in": {
+        "full": {},
+        "mlb_rd": {
+         "text": "Public registry of 280 models, each with the baseline it had to beat, its measured result and a verdict, failures included; pass criteria written before the major tests were run.",
+         "drop": 3.5
+        }
+       }
+      },
+      {
+       "id": "eephus-consensus",
+       "label": "Consensus FV",
+       "text": "Each outlet's FV quantile-mapped onto one scale and averaged with equal weights, single-source players shrunk toward 35; beats the best single source on AUC (.7254 against .7130). A source track record grades each publication's preseason FV against realized WAR.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-dvm",
+       "label": "DvM+",
+       "text": "Development vs Mean: how fast a farm system grows the value of the prospects it already holds against the other 29 organizations, crediting each later grade's change in FV-implied career WAR on a convex curve, with trades re-baselined for the buyer; seven-year window chosen because it best predicted realized graduate output in all four backtest vintages.",
+       "in": {
+        "full": {},
+        "mlb_rd": {
+         "text": "Development vs Mean, how fast a farm system grows the value of prospects it already holds, crediting each grade change in FV-implied career WAR; seven-year window chosen on realized graduate output.",
+         "drop": 4.5
+        }
+       }
+      },
+      {
+       "id": "eephus-farm",
+       "label": "Farm grades",
+       "text": "Organization grade tree led by risk-adjusted surplus, with production, development and acquisition branches; ranking orgs by vintage surplus mass predicted realized graduate WAR at Spearman .509 against .227 for a prospect-count baseline, in all five vintages from 2018 to 2022.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-prospect-indexes",
+       "label": "Prospect indexes",
+       "text": "Tool, O-Tool and D-Tool power-mean composites of scouting grades, HIT+ and POW+ blends that let stats take over from the grade as samples grow, an in-house LightGBM AAA Stuff+ trained on 1.19 million pitches, and an ETA model recalibrated with Kaplan-Meier (debut-year MAE 1.45 against 1.99 on 4,111 debuted players).",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-greeks",
+       "label": "Prospect Greeks",
+       "text": "PLUS% prices a grade as a call option on development through an absorbing Markov chain over FV tiers; delta, vega and theta give dollars per grade step, dollars implied by scout disagreement and surplus lost to each year of delay, beside a Sortino read of surplus against downside.",
+       "in": {
+        "full": {},
+        "finance": {
+         "text": "PLUS% prices a prospect's grade as a call option on development through an absorbing Markov chain; delta, vega and theta give dollars per grade step, per unit of scout disagreement and per year of delay.",
+         "drop": 4.5
+        }
+       }
+      },
+      {
+       "id": "eephus-valuation",
+       "label": "Valuation layer",
+       "text": "One framework from FV to an outcome mixture to WAR to surplus dollars on a tiered $/WAR curve, net of control-year salary and isotonically calibrated on resolved cohorts; the calibration objective moved from per-player MAE to the conditional mean because most low-grade prospects realize nothing. Draft slot curve fit on 2005-2014 drafts, and contracts priced at deferral-adjusted NPV.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-positional",
+       "label": "Positional ladder",
+       "text": "Positional adjustments recovered from Baseball-Reference player-seasons by least squares on a rolling six seasons, beating the standard table by .48 runs per 650 PA held out in four of four era splits.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-ewar",
+       "label": "eWAR",
+       "text": "The site's served WAR since September 2026: the Baseball-Reference run frame with pitching re-priced on FIP and replacement re-derived each season, extended back to 2011; a basis decision, measured at no accuracy gain against bWAR.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-mlb-validated",
+       "label": "Arkmetric results",
+       "text": "HEM+ forward rank correlation .412 against raw wOBA's .409 on 3,372 pairs; REM+ .236 against FIP's .211 for next-year RA9, where a leverage-weighted version did worse, so skill and usage stay two numbers.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-fa-results",
+       "label": "Market model results",
+       "text": "Free agent model forward-chained over nine winters beat a trend-inflated nearest-comps median on guarantee, AAV and years, and a LightGBM challenger lost all three ship criteria, so the transparent model stayed; first-year arbitration model median absolute percentage error .25 against .43; projection engine WAR MAE .627 against .728 naive, .557 with the LightGBM horizon heads.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-alchemy-results",
+       "label": "Alchemy Lab results",
+       "text": "Starter and reliever conversion screens backtested on detected role flips from 2018 to 2026: starter to reliever passed (rank correlation .29), reliever to starter failed and ships labeled as a structural screen.",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-features",
+       "label": "Site features",
+       "text": "Time Machine (the board at any past date, or the difference between two), a scatterplot and query builder with shareable URLs, card and list GFX export, a live Draft War Room pricing each pick's reach or steal in surplus dollars, and a mock draft (Spearman .741 on 70 matched 2026 picks).",
+       "in": {
+        "full": {}
+       }
+      },
+      {
+       "id": "eephus-shared",
+       "label": "Shared work",
+       "text": "Developer on CollegeSavant (CS+ and the college TrackMan translation to Single-A) and the Trade Machine (the surplus valuation under it); rebuilt a teammate's Advancement Pace+ method on the site's own minor league data and wired a teammate's Swing+ into the site.",
+       "in": {
+        "full": {}
+       }
       }
      ],
      "order": {
       "finance": [
        "surplus-value",
+       "eephus-greeks",
        "free-agency",
        "trade-valuation",
        "projections",
@@ -478,20 +619,38 @@
       "mlb_rd": [
        "prospx",
        "arkmetrics",
+       "eephus-dvm",
        "projections-and-free-agency",
        "trade-machine",
        "alchemy-lab",
-       "prospect-radar"
+       "prospect-radar",
+       "eephus-registry"
       ],
       "full": [
        "prospx",
+       "eephus-consensus",
        "arkmetrics",
+       "eephus-mlb-validated",
+       "eephus-dvm",
+       "eephus-farm",
+       "eephus-prospect-indexes",
        "surplus-value",
+       "eephus-valuation",
+       "eephus-greeks",
        "trade-machine",
        "projections",
        "free-agency",
+       "eephus-fa-results",
+       "eephus-positional",
+       "eephus-ewar",
        "alchemy-lab",
-       "prospect-radar"
+       "eephus-alchemy-results",
+       "eephus-features",
+       "eephus-shared",
+       "prospect-radar",
+       "eephus-platform",
+       "eephus-scale",
+       "eephus-registry"
       ]
      }
     },
