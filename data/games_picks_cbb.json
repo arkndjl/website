@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-10T11:07:15Z",
+ "asof": "2026-12-10T11:10:48Z",
  "recenter": {
-  "2026-12-10": 0.53
+  "2026-12-10": 0.52
  },
  "monitor": {
   "clocks": {
@@ -1977,7 +1977,7 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -120.0,
+   "price": -117.0,
    "edge": 3.2,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2041,7 +2041,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -115.0,
+   "price": -113.0,
    "edge": 2.1,
    "x": 5.0,
    "why": "edge under 5 (line: <4)",
@@ -2073,12 +2073,28 @@
    "mk": "total",
    "side": "over",
    "line": 152.5,
-   "price": -111.0,
+   "price": -113.0,
    "edge": 2.1,
    "x": 7.0,
    "why": "edge under 7",
    "m": 13.1,
    "tm": 154.6
+  },
+  {
+   "id": "401920385",
+   "sport": "cbb",
+   "kick": "2026-12-11T00:00:00Z",
+   "home": "Virginia Tech",
+   "away": "Maryland Eastern Shore",
+   "mk": "total",
+   "side": "under",
+   "line": 133.5,
+   "price": -122.0,
+   "edge": 1.5,
+   "x": 5.0,
+   "why": "edge under 5 (total: low)",
+   "m": 35.4,
+   "tm": 132.0
   },
   {
    "id": "401918060",
@@ -2159,22 +2175,6 @@
    "why": "edge under 7",
    "m": 8.1,
    "tm": 167.8
-  },
-  {
-   "id": "401920385",
-   "sport": "cbb",
-   "kick": "2026-12-11T00:00:00Z",
-   "home": "Virginia Tech",
-   "away": "Maryland Eastern Shore",
-   "mk": "total",
-   "side": "under",
-   "line": 132.5,
-   "price": 106.0,
-   "edge": 0.5,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": 35.4,
-   "tm": 132.0
   }
  ],
  "games": {
@@ -2218,7 +2218,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -115.0,
+   "price": -113.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2230,7 +2230,7 @@
    "mk": "total",
    "side": "over",
    "line": 152.5,
-   "price": -111.0,
+   "price": -113.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2265,9 +2265,9 @@
   "401920385": {
    "mk": "total",
    "side": "under",
-   "line": 132.5,
-   "price": 106.0,
-   "edge": 0.5,
+   "line": 133.5,
+   "price": -122.0,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "Virginia Tech",
@@ -2290,7 +2290,7 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -120.0,
+   "price": -117.0,
    "edge": 3.2,
    "ev": null,
    "units": 0.0,
@@ -2411,7 +2411,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 38159,
+  "snapshots": 38163,
   "buckets": [
    {
     "when": "24h+",
@@ -2424,12 +2424,12 @@
    },
    {
     "when": "6-24h",
-    "clvN": 7940,
+    "clvN": 7941,
     "clvRet": -0.0144,
     "clvT": -8.45,
     "clv": 0.51,
     "beat": 0.361,
-    "still": 0.408
+    "still": 0.409
    },
    {
     "when": "1-6h",
@@ -21812,7 +21812,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-10T11:07:15Z",
+ "checked": "2026-12-10T11:10:48Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
