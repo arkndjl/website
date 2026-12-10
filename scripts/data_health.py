@@ -224,6 +224,11 @@ def classify(text):
     if last and not any(n in last for n in NET):
         return 'code', last
     hit = next((t for t in NET_TEXT if any(t in ln for ln in lines)), None)
+    # a git error with no exception (Dec 10 2026: `git add` of a folder that was gone failed cbb recruits for two days,
+    # read as unknown, so nothing was labelled needs-fix): a fatal line that isn't a network or push race is code
+    fatal = next((ln.strip() for ln in reversed(lines) if ln.strip().startswith(('fatal:', 'error: pathspec'))), None)
+    if not last and fatal and not hit and 'unable to access' not in fatal:
+        return 'code', fatal[:120]
     if last or hit:
         return 'transient', last or hit
     return 'unknown', None
@@ -557,7 +562,8 @@ def cmd_run(name, conclusion, url, run_id=None, attempt=1, log=None):
             print(f'issue opened ({kind})')
         elif hours_since(i['updated_at']) >= 6:
             gh(f'/issues/{i["number"]}/comments', 'POST', {'body': f'{word.capitalize()} again: {url}\n\nCause: {what}.{excerpt}'})
-            if kind == 'code':
+            # code, or red for a day whatever the cause: a person (the daily fix task) has to look
+            if kind == 'code' or (i.get('created_at') and hours_since(i['created_at']) >= 24):
                 label_fix(i['number'])
             print('comment added')
     elif conclusion == 'success' and i:
@@ -699,6 +705,8 @@ def cmd_test():
               '2026-11-19T21:58:24.0257785Z Post job cleanup.\n2026-11-19T21:58:24.1 [command]/usr/bin/git version\n')
     assert classify(soccer) == ('code', 'TypeError'), classify(soccer)
     assert clean_log(soccer)[-1] == '##[error]Process completed with exit code 1.', clean_log(soccer)
+    assert classify("fatal: pathspec 'scripts/data/sanity' did not match any files\n##[error]Process completed with exit code 128.")[0] == 'code'
+    assert classify('fatal: unable to access https://github.com/x: Could not resolve host')[0] == 'transient'
     assert classify('Traceback\nurllib.error.URLError: <urlopen error timed out>')[0] == 'transient'
     assert classify('Traceback\nurllib.error.HTTPError: HTTP Error 503: Service Unavailable')[0] == 'transient'
     assert classify(' ! [rejected]        main -> main (fetch first)\nerror: failed to push some refs')[0] == 'transient'
