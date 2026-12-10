@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-10T11:00:32Z",
+ "asof": "2026-12-10T11:02:59Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -172,22 +172,6 @@
    "tm": 39.2
   },
   {
-   "id": "2026_14_CHI_MIA",
-   "sport": "nfl",
-   "kick": "2026-12-13T18:00:00Z",
-   "home": "MIA",
-   "away": "CHI",
-   "mk": "total",
-   "side": "over",
-   "line": 40.5,
-   "price": -126.0,
-   "edge": 2.6,
-   "x": null,
-   "why": "total market off",
-   "m": -16.6,
-   "tm": 43.1
-  },
-  {
    "id": "2026_14_PIT_JAX",
    "sport": "nfl",
    "kick": "2026-12-15T01:15:00Z",
@@ -234,6 +218,22 @@
    "why": "spread market off",
    "m": -6.1,
    "tm": 38.7
+  },
+  {
+   "id": "2026_14_CHI_MIA",
+   "sport": "nfl",
+   "kick": "2026-12-13T18:00:00Z",
+   "home": "MIA",
+   "away": "CHI",
+   "mk": "total",
+   "side": "over",
+   "line": 41.5,
+   "price": -105.0,
+   "edge": 1.6,
+   "x": null,
+   "why": "total market off",
+   "m": -16.6,
+   "tm": 43.1
   },
   {
    "id": "2026_14_TB_BAL",
@@ -328,9 +328,9 @@
   "2026_14_CHI_MIA": {
    "mk": "total",
    "side": "over",
-   "line": 40.5,
-   "price": -126.0,
-   "edge": 2.6,
+   "line": 41.5,
+   "price": -105.0,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "MIA",
@@ -534,12 +534,12 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 8746,
+  "snapshots": 8749,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 3363,
-    "clvRet": -0.0364,
+    "clvN": 3364,
+    "clvRet": -0.0363,
     "clvT": -26.19,
     "clv": 0.26,
     "beat": 0.309,
@@ -2950,7 +2950,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-10T11:00:32Z",
+ "checked": "2026-12-10T11:02:59Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
