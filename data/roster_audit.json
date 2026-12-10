@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-10T16:10Z",
+ "asof": "2026-12-10T18:04Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,13 +10,13 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1110,
+   "players": 1114,
    "rows": 5302
   },
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 23,
+     "flags": 25,
      "rows": 16746
     }
    },
@@ -130,6 +130,24 @@
      "site": "Bowling Green"
     },
     {
+     "d": "2026-12-10",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Plans to enter portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-10",
+      "head": "Plans to enter portal",
+      "kind": "exit"
+     },
+     "pid": "41186",
+     "player": "Christopher Vizzina",
+     "pos": "QB",
+     "rotowire": "Clemson",
+     "site": "Clemson"
+    },
+    {
      "d": "2026-11-30",
      "field": "depth",
      "file": "static/data/depth/cfb.json",
@@ -164,6 +182,24 @@
      "pos": "QB",
      "rotowire": "Florida State",
      "site": "Florida State"
+    },
+    {
+     "d": "2026-12-10",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "No longer with program",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-10",
+      "head": "No longer with program",
+      "kind": "exit"
+     },
+     "pid": "49196",
+     "player": "Michael Scott",
+     "pos": "WR",
+     "rotowire": "James Madison",
+     "site": "James Madison"
     },
     {
      "d": "2026-12-09",
@@ -743,7 +779,7 @@
    "by_file": {
     "static/data/depth/nfl.json": {
      "flags": 13,
-     "rows": 2175
+     "rows": 2176
     },
     "static/data/nfl-fantasy.json": {
      "flags": 13,
@@ -1330,7 +1366,7 @@
      "field": "t",
      "file": "static/data/nfl-war.json",
      "flag": "practice",
-     "head": "Gets healthy just as Montgomery goes down",
+     "head": "Gets healthy just as Montgomery goes to IR",
      "kind": null,
      "move": {
       "d": "2026-10-21",
@@ -3292,7 +3328,7 @@
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
      "flag": "practice",
-     "head": "Gets healthy just as Montgomery goes down",
+     "head": "Gets healthy just as Montgomery goes to IR",
      "kind": null,
      "move": {
       "d": "2026-10-21",
@@ -4102,7 +4138,7 @@
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
      "flag": "practice",
-     "head": "Gets healthy just as Montgomery goes down",
+     "head": "Gets healthy just as Montgomery goes to IR",
      "kind": null,
      "move": {
       "d": "2026-10-21",
@@ -5863,8 +5899,8 @@
     }
    ],
    "joined": 0,
-   "players": 2387,
-   "rows": 8270
+   "players": 2389,
+   "rows": 8271
   },
   "nhl": {
    "by_file": {
