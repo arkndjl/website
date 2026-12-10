@@ -75,20 +75,6 @@ jobs:
       - name: Commit if anything changed
         run: |
           files="scripts/data/sanity data/cbb_recruits.json data/recruit_pos.json static/data/classes/cbb.json data/class_offboard.json scripts/data/recruit_age_cbb.json scripts/data/recruit_wikidata_dob.json"
-          git add $files
-          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git config user.name "arkboard-bot"; git config user.email "actions@users.noreply.github.com"
-          base=$(git rev-parse HEAD)
-          python3 scripts/check_build.py || exit 1   # the build gate: strict JSON, file sizes (a bad file breaks every deploy)
-          git commit -m "Update the CBB recruit classes ($(date -u +%Y-%m-%d))"
-          data=$(git rev-parse HEAD); changed=$(git diff --name-only --diff-filter=d "$base" "$data")
-          for i in 1 2 3 4 5; do
-            git push && exit 0
-            sleep $((i * 5))
-            git fetch origin main && git reset -q --hard origin/main || exit 1
-            if [ -n "$changed" ]; then git checkout "$data" -- $changed; fi
-            git add $files
-            if git diff --cached --quiet; then echo "no changes on the new main"; exit 0; fi
-            git commit -q -m "Update the CBB recruit classes ($(date -u +%Y-%m-%d))"
-          done
-          exit 1
+          # scripts/data_push.py adds only the paths that exist or are tracked (a bare git add failed on the
+          # scripts/data/sanity folder once its last note was cleared, Dec 9), runs the build gate and pushes
+          python3 scripts/data_push.py -m "Update the CBB recruit classes ($(date -u +%Y-%m-%d))" -- $files
