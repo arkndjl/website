@@ -491,6 +491,16 @@
   on 2024-25 lined games, FPI alone 12.265 (t -2.97), the close 11.925. A ridge rating on earlier closes and other speeds for the
   gap (k .1 to .5) failed against it (retest `cfb_rank_market_form`).
 
+## Injuries and form in the ARK Rankings (Noah's questions, Dec 11)
+
+- A ranking ranks on the team's number for its next game, so it counts the injuries known today; season sims and later
+  games stay at full strength. Tonight's injury term passes in every sport that has one (NBA held t -5.06, NFL -1.57, CBB
+  -3.10); news two or more games old fails everywhere (`scripts/research/nba_form_dec11/`, `prereg.md` first). NBA and NFL
+  already ranked this way; the CBB ranking now does too (`injp` in cbb_games_live.py, Inj and Full columns; the status
+  from a team's last game passed, tune t -2.77, held -1.83). NHL has no injury term.
+- Short-window form (5 / 10 game ratings beside the shipped one, cover form against the close) failed in NBA, NHL, CBB
+  and NFL (retest `form_short_window`); the stale-injury horizon is retest `rank_injuries_stale`.
+
 ## CBB live FV maps (Dec 2)
 
 - The live board's two score-to-grade maps are `data/cbb_live_cal.json` (`pre`, `end`), fit by hand by `scripts/cbb_live_cal.py` on

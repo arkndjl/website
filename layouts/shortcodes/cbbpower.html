@@ -51,7 +51,9 @@
 <table class="cfb__table tstick2" data-td-kind="cbb" data-td-src="/data/teams/cbb.json" data-td-rows="{{ (resources.FromString "data/cbb-power-rows.json" (jsonify .power)).RelPermalink }}">
   <thead><tr>
     <th>RK</th><th title="change since {{ if eq .prevFrom "preseason" }}the preseason prior{{ else }}last week{{ end }}">±</th><th>Team</th><th title="conference">Conf</th>
-    <th data-vz title="rating = expected margin vs an average D-I team on a neutral floor: adjusted efficiency x possessions, Elo and market rating at the game model's weights">Rating</th>
+    <th data-vz title="rating = expected margin vs an average D-I team on a neutral floor: adjusted efficiency x possessions, Elo and market rating at the game model's weights, less today's injuries">Rating</th>
+    <th title="points today's injuries take off the rating: rotation players who sat the last game or are on the injury report, at the game model's weights">Inj</th>
+    <th title="rating with nobody out">Full</th>
     {{- partial "rankodds-th.html" (dict "tops" (slice 4 25)) }}
     <th title="record (won-lost)">Rec</th>
     {{- if $P }}<th title="AP Top 25">AP</th><th title="Coaches Poll">Coaches</th>{{ end }}
@@ -70,6 +72,9 @@
     <td data-v="{{ .t }}"><img class="cfb__logo" src="{{ .logo }}" alt="" width="20" height="20" loading="lazy"> <button type="button" class="cfb__who" aria-expanded="false" title="team breakdown">{{ .t }}</button></td>
     <td>{{ .conf }}</td>
     <td class="cfb__num" data-v="{{ .rating }}">{{ partial "num.html" (slice "%+.1f" (float .rating)) }}</td>
+    {{- $full := .full | default .rating }}
+    <td class="cfb__num" data-v="{{ .inj | default 0 }}">{{ with .inj }}{{ partial "num.html" (slice "%.1f" (float .)) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
+    <td class="cfb__num cfb__dim" data-v="{{ $full }}">{{ partial "num.html" (slice "%+.1f" (float $full)) }}</td>
     {{- partial "rankodds-td.html" (dict "r" . "tops" (slice 4 25)) }}
     <td class="cfb__num" data-v="{{ .g }}">{{ .rec }}{{ if ne .crec "0-0" }} <span class="cfb__dim">({{ .crec }})</span>{{ end }}</td>
     {{- if $P }}{{ $a := index $apk .id }}{{ $c := index $cok .id }}
