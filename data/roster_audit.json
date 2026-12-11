@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-11T11:14Z",
+ "asof": "2026-12-11T11:51Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -515,7 +515,7 @@
   "nba": {
    "by_file": {
     "static/data/depth/nba.json": {
-     "flags": 4,
+     "flags": 0,
      "rows": 597
     },
     "static/data/nba-proj.json": {
@@ -527,7 +527,7 @@
      "rows": 492
     },
     "static/data/pctl-nba.json": {
-     "flags": 9,
+     "flags": 5,
      "rows": 492
     },
     "static/data/xaav-nba.json": {
@@ -536,78 +536,6 @@
     }
    },
    "flags": [
-    {
-     "d": "2026-12-10",
-     "field": "depth",
-     "file": "static/data/depth/nba.json",
-     "flag": "moved",
-     "head": "Dealt to New Orleans",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-10",
-      "head": "Dealt to New Orleans",
-      "kind": "move"
-     },
-     "pid": "4375",
-     "player": "Michael Porter Jr.",
-     "pos": "SG",
-     "rotowire": "NOP",
-     "site": "BRK"
-    },
-    {
-     "d": "2026-12-10",
-     "field": "depth",
-     "file": "static/data/depth/nba.json",
-     "flag": "moved",
-     "head": "Moving to New Orleans",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-10",
-      "head": "Moving to New Orleans",
-      "kind": "move"
-     },
-     "pid": "4860",
-     "player": "Terance Mann",
-     "pos": "PF",
-     "rotowire": "NOP",
-     "site": "BRK"
-    },
-    {
-     "d": "2026-12-10",
-     "field": "depth",
-     "file": "static/data/depth/nba.json",
-     "flag": "moved",
-     "head": "Bound for Brooklyn",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-10",
-      "head": "Bound for Brooklyn",
-      "kind": "move"
-     },
-     "pid": "4791",
-     "player": "Jordan Poole",
-     "pos": "PG",
-     "rotowire": "BKN",
-     "site": "NOP"
-    },
-    {
-     "d": "2026-12-10",
-     "field": "depth",
-     "file": "static/data/depth/nba.json",
-     "flag": "moved",
-     "head": "Shipped to Brooklyn",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-10",
-      "head": "Shipped to Brooklyn",
-      "kind": "move"
-     },
-     "pid": "5401",
-     "player": "Trey Murphy III",
-     "pos": "SG",
-     "rotowire": "BKN",
-     "site": "NOP"
-    },
     {
      "d": "2026-11-06",
      "field": "tm",
@@ -933,60 +861,6 @@
      "site": "BRK"
     },
     {
-     "d": "2026-12-10",
-     "field": "tm",
-     "file": "static/data/pctl-nba.json",
-     "flag": "moved",
-     "head": "Dealt to New Orleans",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-10",
-      "head": "Dealt to New Orleans",
-      "kind": "move"
-     },
-     "pid": "4375",
-     "player": "Michael Porter Jr.",
-     "pos": "F",
-     "rotowire": "NOP",
-     "site": "BRK"
-    },
-    {
-     "d": "2026-12-10",
-     "field": "tm",
-     "file": "static/data/pctl-nba.json",
-     "flag": "moved",
-     "head": "Shipped to Brooklyn",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-10",
-      "head": "Shipped to Brooklyn",
-      "kind": "move"
-     },
-     "pid": "5401",
-     "player": "Trey Murphy III",
-     "pos": "F",
-     "rotowire": "BKN",
-     "site": "NOP"
-    },
-    {
-     "d": "2026-12-10",
-     "field": "tm",
-     "file": "static/data/pctl-nba.json",
-     "flag": "moved",
-     "head": "Bound for Brooklyn",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-10",
-      "head": "Bound for Brooklyn",
-      "kind": "move"
-     },
-     "pid": "4791",
-     "player": "Jordan Poole",
-     "pos": "G",
-     "rotowire": "BKN",
-     "site": "NOP"
-    },
-    {
      "d": "2026-10-17",
      "field": "tm",
      "file": "static/data/pctl-nba.json",
@@ -1075,24 +949,6 @@
      "pos": "F",
      "rotowire": "FA",
      "site": "CLE"
-    },
-    {
-     "d": "2026-12-10",
-     "field": "tm",
-     "file": "static/data/pctl-nba.json",
-     "flag": "moved",
-     "head": "Moving to New Orleans",
-     "kind": "move",
-     "move": {
-      "d": "2026-12-10",
-      "head": "Moving to New Orleans",
-      "kind": "move"
-     },
-     "pid": "4860",
-     "player": "Terance Mann",
-     "pos": "G",
-     "rotowire": "NOP",
-     "site": "BRK"
     }
    ],
    "joined": 0,
