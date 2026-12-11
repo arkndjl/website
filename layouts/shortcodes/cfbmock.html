@@ -23,6 +23,7 @@
     <th title="need rank of the position for the team; source: ESPN rosters, contracts; nflverse draft slots">Need</th><th title="industry consensus board rank; – = unranked">Cons</th><th title="ARK draft-eligible big board rank">BB</th><th title="what he has done about the draft: declared, or returning to school. blank = no report yet (data/cfb_declare_track.json)">Status</th>{{ range $others }}<th title="pick in the {{ index $names . }} mock; – = undrafted there">{{ index $short . }}</th>{{ end }}</tr></thead>
   <tbody>
   {{- range .picks }}
+  {{- $rd := index (site.Data.cfb_declare_track.by | default dict) (printf "%s|%s" .name .school) }}{{ if not (and $rd (eq (index $rd 0) "R")) }}
   {{- $p := . }}
   {{- $tier := printf "%d%s" (mul (div (int .fv) 5) 5) (cond .plus "+" "") }}
   <tr>
@@ -44,9 +45,9 @@
     <td class="cfb__num">{{ with .cons }}{{ . }}{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>
     <td class="cfb__num">{{ .bb }}</td>
     {{- $d := index (site.Data.cfb_declare_track.by | default dict) (printf "%s|%s" .name .school) }}
-    <td>{{ with $d }}<span class="cfb__dst cfb__dst--{{ lower (index . 0) }}" title="reported {{ index . 1 }}">{{ if eq (index . 0) "D" }}Declared{{ else }}Returning{{ end }}</span>{{ end }}</td>
+    <td>{{ with $d }}<span class="cfb__dst cfb__dst--{{ lower (index . 0) }}" title="reported {{ index . 1 }}">Declared</span>{{ end }}</td>
     {{- $sl := .slots }}{{ range $others }}<td class="cfb__num" data-v="{{ with (index $sl .) }}{{ . }}{{ end }}">{{ with index $sl . }}{{ . }}{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>{{ end }}
-  </tr>
+  </tr>{{ end }}
   {{- end }}
   </tbody>
 </table>

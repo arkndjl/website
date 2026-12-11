@@ -3535,6 +3535,8 @@ table.trophycase__hist td.trophycase__post {
 .cfb__dst--d { color: #8ff0e0; }
 .cfb__dst--r { color: #c9b6ff; }
 .cfb__dst--u { color: color-mix(in srgb, var(--foreground) 55%, transparent); }
+.cfb__chk { display: inline-block; width: 11px; height: 11px; border: 1px solid #8ff0e0; position: relative; vertical-align: middle; }
+.cfb__chk::after { content: ""; position: absolute; left: 2px; top: 2px; width: 5px; height: 5px; background: #8ff0e0; }
 .cfb__xhot { color: #ff9ec7; }
 .cfb__lockchip { display: inline-block; margin-left: 4px; padding: 0 3px; font-size: max(11px, 0.72em); line-height: 1.3; vertical-align: 1px; white-space: nowrap; color: var(--win-dark); background: #8ff0e0; }
 .cfb__lockchip.is-pend { background: #c9b8ff; }
