@@ -3270,6 +3270,16 @@
     });
     return F.canvas;
   }
+  // Charts (players > charts): the career chart or the scatter as it stands in the window, painted by the page's own
+  // painter (assets/js/charts.js, win.__chart) at card size; 4:5, or 16:9 from the "GFX 16:9" button
+  async function buildChart(win, btn) {
+    var K = win.__chart && win.__chart(); if (!K) return null;
+    var wide = btn.hasAttribute('data-gfx-wide'), F = await frame(wide ? 2400 : 2160, wide ? 1350 : 2700, txt(win.querySelector('.win__title-text')).replace(/_$/, ''), K.stamp, tabLink(win), K.tab);
+    var g = F.g; well(g, F.x, F.y, F.w, F.h);
+    K.paint(g, F.x + 24, F.y + 20, F.w - 48, F.h - 40, { s: wide ? 6 : 8, fs: wide ? 32 : 40, head: true });
+    g.textBaseline = 'middle'; g.textAlign = 'left';
+    F.canvas._name = K.name; return F.canvas;
+  }
   async function buildEseaBox(win, btn) {
     var box = btn.closest('.esea-m__box'); if (!box) return null;
     var tables = [].slice.call(box.querySelectorAll('table')); if (!tables.length) return null;
@@ -6779,6 +6789,7 @@
       if (mode === 'prodepth') { var pd = await buildProDepth(win, btn); if (pd) preview(pd, 'arkboard-depth-chart-' + (pd._name || 'team')); return; }
       if (mode === 'payroll') { var pc2 = await buildPayroll(win, btn); if (pc2) preview(pc2, 'arkboard-payroll-' + (pc2._name || 'team')); return; }
       if (mode === 'cs2-team') { var ct = await buildCsTeam(win, btn); if (ct) preview(ct, 'arkboard-cs2-team-' + (ct._name || 'team')); return; }
+      if (mode === 'chart') { var ch = await buildChart(win, btn); if (ch) preview(ch, 'arkboard-chart-' + String(ch._name || 'chart').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70) + (btn.hasAttribute('data-gfx-wide') ? '-wide' : '')); return; }
       if (mode === 'watch') { var wc = await buildWatch(win, btn); if (wc) preview(wc, 'arkboard-games-to-watch'); return; }
       var canvas = mode === 'term' ? await buildTerm(win, btn) : mode === 'pcard' ? await buildPCard(win, btn.closest('tr[class*="__detail"]').previousElementSibling) : mode === 'card' ? await buildCard(win, btn) : mode === 'team' ? await buildTeamCard(win, btn) : mode === 'class' ? await buildClassCard(win, btn) : mode === 'builder' ? await buildBuilder(win, btn) : mode === 'cbbplan' ? await buildCbbPlan(win, btn) : mode === 'coach' ? await buildCoach(win, btn) : mode === 'games' ? await buildGames(win, btn) : mode === 'game' ? await buildGame(win, btn) : mode === 'method' ? await buildMethod(win, btn) : mode === 'rank' ? await buildRank(win, btn) : mode === 'rq' ? await buildRQ(win, btn) : mode === 'bracket' ? await buildBracket(win, btn) : mode === 'pickem' ? await buildPickem(win, btn) : mode === 'perf' ? await buildPerf(win, btn) : mode === 'depth' ? await buildDepth(win, btn)
         : mode === 'lz-social' ? await buildSocial(win, btn) : mode === 'lz-daily' ? await buildDaily(win, btn) : mode === 'esea-box' ? await buildEseaBox(win, btn) : mode === 'esea-match' ? await buildEseaMatch(win, btn) : mode === 'esea-chart' ? await buildEseaChart(win, btn) : mode === 'esea-season' ? await buildEseaSeason(win, btn)

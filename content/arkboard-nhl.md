@@ -11,7 +11,7 @@ cover = "/og/nhl.png"
 
 {{< winpane title="nhl.exe :: 2026-27" icon="hockey" sprite="px/hero-hockey" status="NHL API · MoneyPuck xG · ESPN · Daily Faceoff" class="winpane--art" />}}
 
-{{< wintabs groups="players:leaders,projections,rookies,awards,ARKLIST|rosters:depth chart,lines,transactions|games:games,game table|teams:ARK Ranking,units,team builder|market:payrolls,free agents,contract value|history:all-time players,all-time" side="true" season="nhl" label="NHL views" >}}
+{{< wintabs groups="players:leaders,projections,rookies,awards,charts,ARKLIST|rosters:depth chart,lines,transactions|games:games,game table|teams:ARK Ranking,units,team builder|market:payrolls,free agents,contract value|history:all-time players,all-time" side="true" season="nhl" label="NHL views" >}}
 {{< nhlgames title="games" tab="games" >}}
 {{< nhlgametable title="game table" tab="game table" >}}
 {{< pctl sport="nhl" icon="hockey" title="projections" tab="projections" >}}
@@ -91,5 +91,9 @@ cover = "/og/nhl.png"
 {{< lazytab tab="careers" >}}
 {{< alltime sport="nhl" list="career" title="careers" tab="careers" >}}
 {{< /lazytab >}}
+{{< /wintabs >}}
+{{< wintabs tab="charts" tabs="career chart,scatter" sub="true" label="charts views" >}}
+{{< charts sport="nhl" view="career" tab="career chart" >}}
+{{< charts sport="nhl" view="scatter" tab="scatter" >}}
 {{< /wintabs >}}
 {{< /wintabs >}}

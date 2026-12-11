@@ -10,7 +10,7 @@ draft = false
 
 {{< winpane title="counter_strike.exe" icon="cs" sprite="px/hero-cs" status="Valve VRS · Liquipedia" class="winpane--art" />}}
 
-{{< wintabs groups="players:RWA leaders,prospects,ARKLIST|rosters:transactions|games:games,game table|teams:ARK Ranking,map pool,rounds,events|market:transfer values|history:all-time players,all-time teams|model:model,player model" side="true" season="cs2" label="Counter-Strike views" >}}
+{{< wintabs groups="players:RWA leaders,prospects,charts,ARKLIST|rosters:transactions|games:games,game table|teams:ARK Ranking,map pool,rounds,events|market:transfer values|history:all-time players,all-time teams|model:model,player model" side="true" season="cs2" label="Counter-Strike views" >}}
 {{< wintabs tab="RWA leaders" tabs="RWA leaders,overall" sub="true" label="RWA leaders views" >}}
 {{< cs2players title="RWA leaders" tab="RWA leaders" >}}
 {{< lazytab tab="overall" >}}{{< ovr sport="cs2" title="Counter-Strike :: overall" tab="overall" >}}{{< /lazytab >}}
@@ -53,4 +53,8 @@ draft = false
 {{< lazytab tab="all-time teams" >}}
 {{< alltime sport="cs2" list="teams" title="all-time teams" tab="all-time teams" >}}
 {{< /lazytab >}}
+{{< wintabs tab="charts" tabs="career chart,scatter" sub="true" label="charts views" >}}
+{{< charts sport="cs2" view="career" tab="career chart" >}}
+{{< charts sport="cs2" view="scatter" tab="scatter" >}}
+{{< /wintabs >}}
 {{< /wintabs >}}

@@ -6060,3 +6060,38 @@ button.pb__fit { cursor: pointer; text-decoration: underline dotted; }
   .pb__body .tbx__bridge .tbx__bar:nth-of-type(n + 8) i { animation-delay: .16s; }
 }
 @keyframes pb-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Charts (players > charts: layouts/shortcodes/charts.html, assets/js/charts.js). The plot is a canvas the script
+   paints at the window's own width; the bar wraps on phones and the canvas grows taller there. */
+.charts__plot { position: relative; margin: 10px 12px 12px; border: 2px solid; border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); background: #241a3a; line-height: 0; }
+.charts__plot canvas { display: block; width: 100%; image-rendering: pixelated; touch-action: pan-y; }
+.charts__tip { position: absolute; z-index: 3; max-width: min(92%, 420px); padding: 6px 8px; line-height: 1.35; font-size: 0.85em; color: #fff; background: rgba(36, 26, 58, 0.96); border: 2px solid var(--iris); pointer-events: none; }
+.charts__tr { display: grid; grid-template-columns: auto 1fr; column-gap: 6px; align-items: center; }
+.charts__tr + .charts__tr { margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(200, 199, 255, 0.25); }
+.charts__tr i { width: 8px; height: 8px; }
+.charts__tr b { font-weight: normal; color: #fff; }
+.charts__tr b:first-child { grid-column: 1 / -1; }
+.charts__tr span, .charts__tr em { grid-column: 1 / -1; font-style: normal; color: #c8c7ff; }
+.charts__tr em { color: #7fffd4; }
+.charts__chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; }
+.charts__chips:empty, .charts__key:empty { display: none; }
+.charts__key { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 12px 0; font-size: 0.85em; color: #c8c7ff; }
+.charts__key span { display: inline-flex; align-items: center; gap: 5px; }
+.charts__key i { width: 8px; height: 8px; }
+.charts__chip { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 2px 8px; font: inherit; color: #fff; background: var(--win-well); border: 2px solid; border-color: var(--win-light) var(--win-dark) var(--win-dark) var(--win-light); border-radius: 0; cursor: pointer; }
+.charts__chip i { width: 10px; height: 10px; }
+.charts__chip span { color: #c8c7ff; }
+.charts__chip:hover span, .charts__chip:focus-visible span { color: #ff9ec7; }
+.charts__find { position: relative; }
+.charts__sug { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 0; list-style: none; background: #241a3a; border: 2px solid var(--iris); max-height: 60vh; overflow: auto; }
+.charts__sug[hidden] { display: none; }
+.charts__sug li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin: 0; padding: 5px 8px; cursor: pointer; }
+.charts__sug li::before, .charts__sug li::marker { content: none; }
+.charts__sug li b { font-weight: normal; color: #fff; }
+.charts__sug li span { color: #c8c7ff; font-size: 0.85em; }
+.charts__sug li:hover, .charts__sug li.is-on { background: var(--iris); }
+.charts__bar .cfb__gfx + .cfb__gfx { margin-left: 0; }
+@media (max-width: 684px) {
+  .charts__plot { margin: 8px 6px 8px; }
+  .charts__bar .cfb__field select { max-width: 13ch; }
+}

@@ -118,6 +118,13 @@ def check_resume():
     return ['resume: ' + e for e in resume_build.test(quiet=True)]
 
 
+def check_charts():
+    """players > charts (scripts/charts_build.py): each sport's file has its default chart, seasons and qualified rows"""
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import charts_build
+    return ['charts: ' + e for e in charts_build.test()]
+
+
 def check_article_gfx():
     """articleGFX front matter: quotes and post text must be the article's own words (scripts/article_gfx.py)"""
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
@@ -296,7 +303,7 @@ def hold_implausible():
 if __name__ == '__main__':
     hold_implausible()
     errs, n = check_json()
-    e2, warns = check_sizes(); errs += e2 + check_pairs() + check_cbb_mean() + check_awards() + check_article_gfx() + check_resume() + check_team_selects()
+    e2, warns = check_sizes(); errs += e2 + check_pairs() + check_cbb_mean() + check_awards() + check_article_gfx() + check_resume() + check_team_selects() + check_charts()
     e3, w3 = check_fv_scale(); errs += e3; warns += w3
     e4, w4 = check_1nt_sync(); errs += e4; warns += w4
     warns += check_terms() + check_boards() + check_game_drift()

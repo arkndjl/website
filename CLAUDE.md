@@ -789,6 +789,21 @@
   or removed name needs an ALIAS entry in `layouts/shortcodes/wintabs.html`.
 - Phones show the groups in one row and the open group's tabs in the next. A lazytab that renders nothing hides its tab.
 
+## Charts (every sport page: players > charts; Noah, Dec 11)
+
+- Two subtabs on CFB, CBB, NFL, NBA, NHL, soccer, tennis and CS2: `career chart` (a metric by season or by age, a second
+  metric dashed, up to six players, found by name) and `scatter` (every player of a season on two metrics he picks;
+  filters only pick rows: season, qualified / all, position, league, team). `{{< charts sport="nba" view="career|scatter" >}}`
+  (`layouts/shortcodes/charts.html`), drawn by `assets/js/charts.js`: one painter for the page canvas and the cards
+  (`buildChart` in gfx.js, mode `chart`, 4:5 and 16:9 from the two GFX buttons; a click on a scatter point keeps his name
+  on the chart and the card). The scatter's dashed line is least squares on the points shown, with r and n as they come out.
+- Data: `scripts/charts_build.py` -> `static/data/charts/<sport>.json`, every player-season the site already holds, read
+  from the files the boards read (nothing fit, nothing typed); process-refresh.yml reruns it once a day a sport (`--stale`),
+  cs2.yml builds CS2 (it needs numpy and the rating code); `--test` in the build gate. A new metric = a line in that sport's
+  `M` and a value in its reader; `u` is the unit group (two metrics in one group share an axis, else the second takes the
+  right axis), `pair` names a metric's projection (XPM / pXPM, WAR / pWAR, GAR/90 / p/90), the default second line.
+  The qualified line is each board's own. Hockey, soccer and tennis prospects have no charts tab yet.
+
 ## Site search
 
 - Header bar on every page + `/search/` results page (`assets/js/search.js`, `layouts/partials/search-bar.html`,

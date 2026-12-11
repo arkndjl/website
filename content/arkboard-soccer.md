@@ -11,7 +11,7 @@ cover = "/og/soccer.png"
 
 {{< winpane title="soccer.exe :: 2026-27" icon="soccer" sprite="px/hero-soccer" status="ESPN · FotMob · Understat xG · football-data.co.uk" class="winpane--art" />}}
 
-{{< wintabs groups="players:leaders,rookies,awards,ARKLIST|rosters:depth chart,lineups,transactions|games:games,game table|teams:ARK Ranking,units,managers|leagues:big five,more leagues,MLS,UEFA cups,national teams|market:wages|history:all-time players,all-time" side="true" season="soccer" label="Soccer views" >}}
+{{< wintabs groups="players:leaders,rookies,awards,charts,ARKLIST|rosters:depth chart,lineups,transactions|games:games,game table|teams:ARK Ranking,units,managers|leagues:big five,more leagues,MLS,UEFA cups,national teams|market:wages|history:all-time players,all-time" side="true" season="soccer" label="Soccer views" >}}
 {{< soccergames title="games" tab="games" >}}
 {{< soccergametable title="game table" tab="game table" >}}
 {{< lazytab tab="ARK Ranking" >}}{{< soccerpower title="ARK Ranking" tab="ARK Ranking" >}}{{< /lazytab >}}
@@ -118,5 +118,9 @@ cover = "/og/soccer.png"
 {{< lazytab tab="careers" >}}
 {{< alltime sport="soccer" list="career" title="careers" tab="careers" >}}
 {{< /lazytab >}}
+{{< /wintabs >}}
+{{< wintabs tab="charts" tabs="career chart,scatter" sub="true" label="charts views" >}}
+{{< charts sport="soccer" view="career" tab="career chart" >}}
+{{< charts sport="soccer" view="scatter" tab="scatter" >}}
 {{< /wintabs >}}
 {{< /wintabs >}}

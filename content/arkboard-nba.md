@@ -11,7 +11,7 @@ cover = "/og/nba.png"
 
 {{< winpane title="nba.exe :: 2026-27" icon="basketball" sprite="px/hero-basketball" status="databallr DPM · Basketball-Reference BPM · LUMA ARC (CC BY 4.0) · ESPN · NBA injury report" class="winpane--art" />}}
 
-{{< wintabs groups="players:leaders,projections,rookies,awards,ARKLIST|rosters:depth chart,lineups,transactions|games:games,game table|teams:ARK Ranking,units,team builder|market:payrolls,free agents,contract value|history:all-time players,all-time" side="true" season="nba" label="NBA views" >}}
+{{< wintabs groups="players:leaders,projections,rookies,awards,charts,ARKLIST|rosters:depth chart,lineups,transactions|games:games,game table|teams:ARK Ranking,units,team builder|market:payrolls,free agents,contract value|history:all-time players,all-time" side="true" season="nba" label="NBA views" >}}
 {{< wintabs tab="leaders" tabs="VORX/XPM leaders,matchups,overall" sub="true" label="leaders views" >}}
 {{< nbaxpm title="NBA XPM" tab="VORX/XPM leaders" >}}
 {{< lazytab tab="matchups" >}}
@@ -89,5 +89,9 @@ cover = "/og/nba.png"
 {{< lazytab tab="careers" >}}
 {{< alltime sport="nba" list="career" title="careers" tab="careers" >}}
 {{< /lazytab >}}
+{{< /wintabs >}}
+{{< wintabs tab="charts" tabs="career chart,scatter" sub="true" label="charts views" >}}
+{{< charts sport="nba" view="career" tab="career chart" >}}
+{{< charts sport="nba" view="scatter" tab="scatter" >}}
 {{< /wintabs >}}
 {{< /wintabs >}}
