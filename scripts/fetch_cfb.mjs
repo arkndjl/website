@@ -2777,6 +2777,11 @@ let payK = null;      // school pay per market dollar from the last written rost
 const writeAll = () => {
   // a reported return for next season from Nov 20 on (the declare window scripts/return_news.py tested) keeps him in school
   if (tctx?.locks) for (const r of [...out.all, ...outFcs.all]) { const lk = tctx.locks.get(tctx.norm(r.name) + '|' + r.tid); r.retLock = lk && lk.date >= `${SEASON}-${RET_FROM}` ? 1 : null; }
+  // a player the declaration tracker reports as returning (headline, re-sign, Noah's word) is locked the same way (Dec 11)
+  try {
+    const dec = JSON.parse(fs.readFileSync(new URL('../static/data/cfb-declare.json', import.meta.url), 'utf8'));
+    if (dec.draft === SEASON + 1) for (const r of [...out.all, ...outFcs.all]) if (dec.by[`${r.name}|${r.team}`]?.[0] === 'R') r.retLock = 1;
+  } catch { /* no tracker file yet */ }
   draftOdds([...out.all, ...outFcs.all], { ...draftPriors(), asof: out.asof, draftYear: SEASON + 1, ...(payK ? { payK } : {}) });
   // FBS% can't exceed the chance he isn't drafted
   for (const r of outFcs.all) if (r.up != null) { r.upRaw ??= r.up; r.up = Math.min(r.upRaw, Math.round((1 - (r.draftP || 0)) * 100) / 100); r.moveUp = r.up >= FCS_UP.flag || null; }

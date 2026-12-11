@@ -201,6 +201,7 @@
       drk: td('cfb__num cfb__now', r.dRk == null ? dim : r.dRk > 0 ? '<span class="cfb__up">+' + r.dRk + '</span>' : r.dRk < 0 ? '<span class="cfb__down">−' + (-r.dRk) + '</span>' : '<span class="cfb__dim">0</span>'),
       draft: td('cfb__num cfb__now', r.draftP == null ? dim : r.draftP < 0.005 ? '<span class="cfb__dim">&lt;1%</span>' : Math.min(99, Math.round(r.draftP * 100)) + '%'),
       dst: td('cfb__now', r.dst == null ? dim : '<span class="cfb__dst cfb__dst--' + r.dst.toLowerCase() + '"' + (r.dstD ? ' title="reported ' + esc(r.dstD) + '"' : ' title="no report yet"') + '>' + (r.dst === 'D' ? 'Declared' : r.dst === 'R' ? 'Returning' : 'Undecided') + '</span>'),
+      decl: td('cfb__now', r.dst === 'D' ? '<span class="cfb__chk" title="declared ' + esc(r.dstD || '') + '"></span>' : dim),
       ret: td('cfb__num cfb__now', r.retP == null ? dim : r.retP < 0.005 ? '<span class="cfb__dim">&lt;1%</span>' : Math.min(99, Math.round(r.retP * 100)) + '%'),
       dect: td('cfb__num cfb__now', r.dect == null ? dim : (function (o) { var L = { D: 'Declare', E: 'Even', C: 'College', T: 'Transfer' }, m = function (v) { return '$' + Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0) + 'M'; }, l = o.dectL || 'E', s = o.dectT != null && o.dectT > 0 ? 'transfer' : 'college', t = []; if (l === 'E' && o.dectP) t.push('even: ' + o.dectP.split('').map(function (k) { return L[k].toLowerCase(); }).join(' / ')); t.push('risk-adjusted: ' + (o.dect > 0 ? s + ' +' : 'declare +') + m(o.dect) + (o.dect > 0 ? ' over declaring' : ' over ' + s)); if (o.dectM != null) t.push('on average: ' + (o.dectM > 0 ? s : 'declare') + ' +' + m(o.dectM)); if (o.dectT != null) t.push('transfer ' + (o.dectT >= 0 ? '+' : '-') + m(o.dectT) + ' on college'); if (o.dectD != null) t.push('declaring is worth ' + m(o.dectD) + ' for sure'); if (o.snapShare != null && o.snapShare < 0.5) t.push('plays ' + Math.round(o.snapShare * 100) + '% of snaps'); else if (o.dectS != null && o.dectS < 50) t.push('plays ' + o.dectS + '% of minutes'); return '<span class="cfb__dect cfb__dect--' + l.toLowerCase() + '" title="' + t.join(' · ') + '">' + L[l] + '</span>'; })(r)),
       up: td('cfb__num cfb__now', r.up != null ? '<span' + (r.moveUp ? ' class="cfb__upv"' : '') + '>' + Math.round(r.up * 100) + '%</span>' : dim),
@@ -298,7 +299,7 @@
     team: function (r) { return r.team; }, cls: function (r) { return r.elig; },
     age: function (r) { return r.age != null ? r.age : r.ageEst; }, ht: function (r) { return inches(r.ht) || null; }, mht: function (r) { return r.mz ? r.mz[0] : null; },
     cons: function (r) { return r.cons; }, drk: function (r) { return r.dRk; }, stat: statOf, xnil: function (r) { return r.xnil; }, ynil: function (r) { return r.ynil; }, znil: function (r) { return r.znil; },
-    up: function (r) { return r.up; }, draft: function (r) { return r.draftP; }, ret: function (r) { return r.retP; }, dst: function (r) { return r.dst === 'D' ? 3 : r.dst === 'R' ? 2 : r.dst === 'U' ? 1 : null; }, dect: function (r) { return r.dect; }, xfer: function (r) { return r.transferP; },
+    up: function (r) { return r.up; }, draft: function (r) { return r.draftP; }, ret: function (r) { return r.retP; }, dst: function (r) { return r.dst === 'D' ? 3 : r.dst === 'R' ? 2 : r.dst === 'U' ? 1 : null; }, decl: function (r) { return r.dst === 'D' ? 1 : 0; }, dect: function (r) { return r.dect; }, xfer: function (r) { return r.transferP; },
     snaps: function (r) { return r.snapShare != null ? r.snapShare : null; }, war: function (r) { return r.war; }, waa: function (r) { return r.waa; }, waafs: waaFs, xv: function (r) { return r.xv; },
   };
 
@@ -523,7 +524,7 @@
       }
       // draft status (scripts/cfb_declare_track.py): D declared, R returning to school, U still to decide (a choice, FV 40+)
       var by = decl && decl.by || {};
-      recs.forEach(function (r) { var b = by[r.name + '|' + r.team]; r.dst = b ? b[0] : (r.draft27 && r.retP != null && r.retP > 0 && r.retP < 1 && (r.fv || 0) >= 40 ? 'U' : null); r.dstD = b ? b[1] : null; });
+      recs.forEach(function (r) { var b = by[r.name + '|' + r.team]; r.dst = b ? b[0] : (r.draft27 && r.retP != null && r.retP > 0 && r.retP < 1 && (r.fv || 0) >= 40 ? 'U' : null); r.dstD = b ? b[1] : null; if (r.dst === 'R') r.draft27 = false; });
       window.__arkCfbRecs = recs;      // for the player-card graphic (gfx.html)
       return recs;
     });
