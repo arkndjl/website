@@ -45,7 +45,9 @@ LEDGER = os.path.join(ROOT, 'scripts', 'data', 'cfb_declare_ledger.json')
 MANUAL = os.path.join(ROOT, 'data', 'cfb_declare_manual.json')
 
 QUERIES = ['("declares for" OR "will declare for" OR "is declaring for" OR "declared for" OR "entering" OR "will enter" OR "enters") "NFL draft" college football',
-           '("forgo" OR "forgoes" OR "bypass" OR "bypasses" OR "pass on" OR "passes on" OR "return to school" OR "returning to school" OR "staying in school" OR "will return") "NFL draft" college football']
+           '("forgo" OR "forgoes" OR "bypass" OR "bypasses" OR "pass on" OR "passes on" OR "return to school" OR "returning to school" OR "staying in school" OR "will return") "NFL draft" college football',
+           # the broad search is cut at 100 headlines and missed On3's own report of Trey'Dez Green (Dec 11): exact phrase and outlet searches
+           '"declares for 2027 NFL Draft"', '"declares for" "NFL Draft" site:on3.com', '"declares for" "NFL Draft" site:247sports.com']
 
 DECL = re.compile(r"\b(declares?|declared|declaring|will declare|to declare|plans? to declare|set to declare|"
                   r"enters?|entered|entering|will enter|to enter|plans? to enter|set to enter|is entering|has entered)\b[\w ,'’.-]{0,30}?\b(20\d\d )?(nfl )?draft\b|"
