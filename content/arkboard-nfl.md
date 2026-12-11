@@ -11,7 +11,7 @@ cover = "/og/nfl.png"
 
 {{< winpane title="nfl.exe :: 2026" icon="football" sprite="px/hero-football" status="nflverse · PFR AV" class="winpane--art" />}}
 
-{{< wintabs groups="players:leaders,projections,standouts,awards,ARKLIST|rosters:depth chart,personnel,transactions|games:games,game table|teams:ARK Ranking,units,team builder|market:payrolls,free agents,contract value|history:all-time players,all-time" side="true" season="nfl" label="NFL views" >}}
+{{< wintabs groups="players:leaders,projections,standouts,awards,charts,ARKLIST|rosters:depth chart,personnel,transactions|games:games,game table|teams:ARK Ranking,units,team builder|market:payrolls,free agents,contract value|history:all-time players,all-time" side="true" season="nfl" label="NFL views" >}}
 {{< pctl sport="nfl" icon="football" title="projections" tab="projections" >}}
 {{< wintabs tab="payrolls" tabs="payrolls,cap space,contracts" sub="true" label="payrolls views" >}}
 {{< lazytab tab="payrolls" >}}{{< payrolls lg="nfl" view="teams" tab="payrolls" >}}{{< /lazytab >}}
@@ -99,5 +99,9 @@ cover = "/og/nfl.png"
 {{< lazytab tab="QB careers" >}}
 {{< alltime sport="nfl" list="career" group="qbs" title="QB careers" tab="QB careers" >}}
 {{< /lazytab >}}
+{{< /wintabs >}}
+{{< wintabs tab="charts" tabs="career chart,scatter" sub="true" label="charts views" >}}
+{{< charts sport="nfl" view="career" tab="career chart" >}}
+{{< charts sport="nfl" view="scatter" tab="scatter" >}}
 {{< /wintabs >}}
 {{< /wintabs >}}

@@ -1,0 +1,40 @@
+{{- /* Charts: {{< charts sport="nba" view="career|scatter" tab="career chart" >}} (players > charts on every sport page).
+       career: a metric by season or by age for up to six players, a second metric as a dashed line.
+       scatter: every player of a season on two metrics; filters pick rows only.
+       Data /data/charts/<sport>.json (scripts/charts_build.py); drawn by assets/js/charts.js, which also paints the GFX
+       cards (gfx.js buildChart, 4:5 and 16:9). The metric lists, seasons and filters are filled from the file. */ -}}
+{{- $sp := .Get "sport" }}{{ $view := .Get "view" | default "career" -}}
+{{- $name := index (dict "nba" "NBA" "nhl" "NHL" "nfl" "NFL" "soccer" "soccer" "cfb" "CFB" "cbb" "CBB" "tennis" "tennis" "cs2" "CS2") $sp -}}
+{{- $icon := index (dict "nba" "basketball" "nhl" "hockey" "nfl" "football" "soccer" "soccer" "cfb" "football" "cbb" "basketball" "tennis" "tennis" "cs2" "cs") $sp -}}
+{{- $flt := index (dict "soccer" (slice (slice "pos" "pos") (slice "lg" "league") (slice "tm" "club")) "tennis" (slice (slice "pos" "tour")) "cs2" (slice (slice "tm" "team"))) $sp | default (slice (slice "pos" "pos") (slice "tm" "team")) -}}
+{{- $career := eq $view "career" -}}
+{{- partial "js.html" "gfx" -}}{{- partial "js.html" "charts" -}}
+<div class="win cfb charts charts--{{ $view }}"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-charts="{{ $sp }}" data-view="{{ $view }}" data-src="{{ printf "data/charts/%s.json" $sp | relURL }}">
+  <div class="win__title">
+    <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-{{ $icon }}"/></svg>{{ $name }} :: {{ cond $career "career chart" "scatter" }}<span class="win__cursor" aria-hidden="true">_</span></span>
+    <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+  </div>
+  <form class="cfb__bar charts__bar" hidden onsubmit="return false" aria-label="{{ cond $career "career chart" "scatter" }}">
+    {{- if $career }}
+    <label class="cfb__field cfb__field--grow charts__find"><span>find</span><input type="search" name="q" placeholder="player" autocomplete="off" role="combobox" aria-autocomplete="list"><ul class="charts__sug" role="listbox" hidden></ul></label>
+    <label class="cfb__field"><span>metric</span><select name="a"></select></label>
+    <label class="cfb__field" title="a second metric, drawn dashed"><span>with</span><select name="b"></select></label>
+    <label class="cfb__field"><span>by</span><select name="by"><option value="season">season</option><option value="age">age</option></select></label>
+    {{- else }}
+    <label class="cfb__field"><span>x</span><select name="x"></select></label>
+    <label class="cfb__field"><span>y</span><select name="y"></select></label>
+    <label class="cfb__field"><span>season</span><select name="season"></select></label>
+    <label class="cfb__field" data-charts-qual><span>players</span><select name="qual"><option value="1">qualified</option><option value="0">all</option></select></label>
+    {{- range $flt }}
+    <label class="cfb__field"><span>{{ index . 1 }}</span><select name="f_{{ index . 0 }}"><option value="">any</option></select></label>
+    {{- end }}
+    <label class="cfb__field cfb__field--grow"><span>find</span><input type="search" name="q" placeholder="player" autocomplete="off"></label>
+    {{- end }}
+    <button type="reset" class="cfb__btn">reset</button>
+    <button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="chart" title="graphic, 4:5">GFX</button>
+    <button type="button" class="cfb__btn cfb__gfx" data-gfx data-gfx-mode="chart" data-gfx-wide title="graphic, 16:9">GFX 16:9</button>
+  </form>
+  {{- if $career }}<div class="charts__chips" aria-label="players on the chart"></div>{{ else }}<div class="charts__key" aria-hidden="true"></div>{{ end }}
+  <div class="charts__plot"><canvas aria-label="{{ $name }} {{ cond $career "career chart" "scatter" }}" role="img"></canvas><div class="charts__tip" hidden></div></div>
+  <div class="win__status"><span data-charts-count>loading…</span><span class="cfb__asof" data-charts-asof></span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+</div>

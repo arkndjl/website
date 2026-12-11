@@ -11,7 +11,7 @@ cover = "/og/college-basketball.png"
 
 {{< winpane title="basketball_prospects.exe :: CBB 2026-27" icon="basketball" sprite="px/hero-basketball" status="daily in season · Barttorvik · On3 · 247 · ESPN" class="winpane--art" />}}
 
-{{< wintabs groups="players:board,leaders,standouts,awards,ARKLIST|rosters:depth chart,lineups,returning,transactions|games:games,game table,top performers|teams:ARK Ranking,units,talent|market:portal,NIL,coaches|recruits:classes,class rankings,recruit transactions|draft:draft board,mock draft|history:all-time players,all-time,all-time FV|model:fv model,recruit model" side="true" season="cbb" label="College Basketball views" >}}
+{{< wintabs groups="players:board,leaders,standouts,awards,charts,ARKLIST|rosters:depth chart,lineups,returning,transactions|games:games,game table,top performers|teams:ARK Ranking,units,talent|market:portal,NIL,coaches|recruits:classes,class rankings,recruit transactions|draft:draft board,mock draft|history:all-time players,all-time,all-time FV|model:fv model,recruit model" side="true" season="cbb" label="College Basketball views" >}}
 {{< wintabs tab="board" tabs="all,international" sub="true" label="board views" >}}
 {{< cbbboard title="CBB 2026-27" tab="all" >}}
 {{< lazytab tab="international" >}}
@@ -188,5 +188,9 @@ cover = "/og/college-basketball.png"
 {{< lazytab tab="careers" >}}
 {{< alltime sport="cbb" list="career" title="careers" tab="careers" >}}
 {{< /lazytab >}}
+{{< /wintabs >}}
+{{< wintabs tab="charts" tabs="career chart,scatter" sub="true" label="charts views" >}}
+{{< charts sport="cbb" view="career" tab="career chart" >}}
+{{< charts sport="cbb" view="scatter" tab="scatter" >}}
 {{< /wintabs >}}
 {{< /wintabs >}}

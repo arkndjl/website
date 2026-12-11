@@ -45,6 +45,7 @@ jobs:
           python3 scripts/outfits_fit.py        # CATALOGUE > OUTFITS weights and piece-type pairs from the check / X votes (/api/fits)
           python3 scripts/philosophy_build.py   # Process > Philosophy figures and numbers
           python3 scripts/library_build.py
+          python3 scripts/charts_build.py --stale || echo "charts skipped"   # players > charts: every player-season, once a day a sport
       # the glossary GFX cards (scripts/glossary_gfx.py -> data/glossary_gfx.json): top 10s and distributions from the
       # season files, test numbers from the backtest files; stdlib, reads the repo only
       - name: Glossary GFX cards
@@ -72,7 +73,7 @@ jobs:
           fi
       - name: Commit if anything changed
         run: |
-          git add data/ovr data/ovr.json static/data/ovr data/agencies_board.json data/agency_pros.json static/data/agencies.json research/library.json data/library.json content/arkboard-process.md data/philosophy.json data/milestones.json data/glossary_gfx.json static/data/arklog.json data/arklog.json scripts/data/arklog_prs.json.gz data/retests_state.json scripts/data/snaps data/snapshots.json data/repl_levels.json scripts/data/nhl_ctx.json.gz data/outfits_fit.json data/outfits_tags.json data/catalogue_colors.json static/resume data/resume/state.json
+          git add data/ovr data/ovr.json static/data/ovr static/data/charts data/agencies_board.json data/agency_pros.json static/data/agencies.json research/library.json data/library.json content/arkboard-process.md data/philosophy.json data/milestones.json data/glossary_gfx.json static/data/arklog.json data/arklog.json scripts/data/arklog_prs.json.gz data/retests_state.json scripts/data/snaps data/snapshots.json data/repl_levels.json scripts/data/nhl_ctx.json.gz data/outfits_fit.json data/outfits_tags.json data/catalogue_colors.json static/resume data/resume/state.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git config user.name "arkboard-bot"; git config user.email "actions@users.noreply.github.com"
           python3 scripts/check_build.py || exit 1   # the build gate: strict JSON, file sizes

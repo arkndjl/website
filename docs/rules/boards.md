@@ -44,6 +44,9 @@
   bracket and bowls lead in the postseason, the portal and recruits in the offseason, the draft before the draft. The
   page order is the regular season. All-time tabs and past boards sit in a history group.
 
+- Charts (Noah, Dec 11 2026): every sport page has players > charts, with a career chart and a scatter. Choosing a
+  chart's metric or axis is the chart itself, so the no stat-toggle rule does not bar it; its filters still only pick rows.
+
 ## Odds and picks
 
 - Free price sources only. Predictions is the only place for picks; sport pages keep xWins, season odds and
