@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-11T11:12:14Z",
+ "asof": "2026-12-11T11:16:14Z",
  "recenter": {
   "2026-12-11": 0.53,
-  "2026-12-12": 0.32
+  "2026-12-12": 0.55
  },
  "monitor": {
   "clocks": {
@@ -1930,29 +1930,13 @@
  },
  "model": {
   "asof": "2026-12-11T11:10:26Z",
-  "ageH": 0.0,
+  "ageH": 0.1,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401918952",
-   "sport": "cbb",
-   "kick": "2026-12-12T21:00:00Z",
-   "home": "Kentucky",
-   "away": "Louisville",
-   "mk": "total",
-   "side": "under",
-   "line": 179.5,
-   "price": -4662.0,
-   "edge": 24.3,
-   "x": 5.0,
-   "why": "gap too big: a bad line",
-   "m": -1.6,
-   "tm": 155.2
-  },
   {
    "id": "401906872",
    "sport": "cbb",
@@ -1962,12 +1946,12 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -108.0,
+   "price": -117.0,
    "edge": 5.3,
    "x": 3.5,
-   "why": "no edge at -108",
+   "why": "no edge at -117",
    "m": -3.8,
-   "tm": 153.7
+   "tm": 153.5
   },
   {
    "id": "401909792",
@@ -1983,7 +1967,7 @@
    "x": 4.0,
    "why": "no edge at -102",
    "m": 7.4,
-   "tm": 148.8
+   "tm": 148.6
   },
   {
    "id": "401906856",
@@ -2018,22 +2002,6 @@
    "tm": 149.0
   },
   {
-   "id": "401912236",
-   "sport": "cbb",
-   "kick": "2026-12-12T00:00:00Z",
-   "home": "Columbia",
-   "away": "Army",
-   "mk": "spread",
-   "side": "home",
-   "line": 9.5,
-   "price": -120.0,
-   "edge": 3.1,
-   "x": 4.5,
-   "why": "edge under 4.5 (line: 9-15)",
-   "m": 12.6,
-   "tm": 139.4
-  },
-  {
    "id": "401925883",
    "sport": "cbb",
    "kick": "2026-12-12T03:00:00Z",
@@ -2048,22 +2016,6 @@
    "why": "edge under 5 (role: dog)",
    "m": 12.2,
    "tm": 148.0
-  },
-  {
-   "id": "401906765",
-   "sport": "cbb",
-   "kick": "2026-12-12T20:30:00Z",
-   "home": "Alabama",
-   "away": "St. John's",
-   "mk": "total",
-   "side": "over",
-   "line": 172.5,
-   "price": -111.0,
-   "edge": 3.1,
-   "x": 5.0,
-   "why": "edge under 5 (tier: power)",
-   "m": -3.3,
-   "tm": 175.6
   },
   {
    "id": "401925928",
@@ -2114,6 +2066,22 @@
    "tm": 148.6
   },
   {
+   "id": "401906765",
+   "sport": "cbb",
+   "kick": "2026-12-12T20:30:00Z",
+   "home": "Alabama",
+   "away": "St. John's",
+   "mk": "spread",
+   "side": "home",
+   "line": -5.5,
+   "price": -120.0,
+   "edge": 2.2,
+   "x": 4.0,
+   "why": "edge under 4 (tier: power)",
+   "m": -3.3,
+   "tm": 175.4
+  },
+  {
    "id": "401909498",
    "sport": "cbb",
    "kick": "2026-12-13T03:00:00Z",
@@ -2123,11 +2091,11 @@
    "side": "over",
    "line": 158.5,
    "price": -115.0,
-   "edge": 3.6,
+   "edge": 3.4,
    "x": 6.5,
    "why": "edge under 6.5 (tier: mixed)",
    "m": 0.2,
-   "tm": 162.1
+   "tm": 161.9
   },
   {
    "id": "401911402",
@@ -2160,6 +2128,22 @@
    "why": "edge under 6.5 (side: under)",
    "m": 12.3,
    "tm": 143.4
+  },
+  {
+   "id": "401912236",
+   "sport": "cbb",
+   "kick": "2026-12-12T00:00:00Z",
+   "home": "Columbia",
+   "away": "Army",
+   "mk": "spread",
+   "side": "home",
+   "line": 10.5,
+   "price": -111.0,
+   "edge": 2.0,
+   "x": 4.5,
+   "why": "edge under 4.5 (line: 9-15)",
+   "m": 12.5,
+   "tm": 139.4
   },
   {
    "id": "401917566",
@@ -2208,6 +2192,22 @@
    "why": "edge under 4.5 (line: 9-15)",
    "m": 12.8,
    "tm": 166.0
+  },
+  {
+   "id": "401918952",
+   "sport": "cbb",
+   "kick": "2026-12-12T21:00:00Z",
+   "home": "Kentucky",
+   "away": "Louisville",
+   "mk": "total",
+   "side": "over",
+   "line": 154.5,
+   "price": -110,
+   "edge": 0.5,
+   "x": 5.0,
+   "why": "edge under 5 (tier: power)",
+   "m": -1.6,
+   "tm": 155.0
   },
   {
    "id": "401909803",
@@ -2378,9 +2378,9 @@
   "401912236": {
    "mk": "spread",
    "side": "home",
-   "line": 9.5,
-   "price": -120.0,
-   "edge": 3.1,
+   "line": 10.5,
+   "price": -111.0,
+   "edge": 2.0,
    "ev": null,
    "units": 0.0,
    "home": "Columbia",
@@ -2427,7 +2427,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -108.0,
+   "price": -117.0,
    "edge": 5.3,
    "ev": null,
    "units": 0.0,
@@ -2436,11 +2436,11 @@
    "state": "under"
   },
   "401906765": {
-   "mk": "total",
-   "side": "over",
-   "line": 172.5,
-   "price": -111.0,
-   "edge": 3.1,
+   "mk": "spread",
+   "side": "home",
+   "line": -5.5,
+   "price": -120.0,
+   "edge": 2.2,
    "ev": null,
    "units": 0.0,
    "home": "Alabama",
@@ -2449,10 +2449,10 @@
   },
   "401918952": {
    "mk": "total",
-   "side": "under",
-   "line": 179.5,
-   "price": -4662.0,
-   "edge": 24.3,
+   "side": "over",
+   "line": 154.5,
+   "price": -110,
+   "edge": 0.5,
    "ev": null,
    "units": 0.0,
    "home": "Kentucky",
@@ -2464,7 +2464,7 @@
    "side": "over",
    "line": 158.5,
    "price": -115.0,
-   "edge": 3.6,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "Creighton",
@@ -2524,24 +2524,24 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 38411,
+  "snapshots": 38422,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 1049,
-    "clvRet": 0.0248,
-    "clvT": 3.13,
-    "clv": 1.45,
+    "clvN": 1050,
+    "clvRet": 0.0247,
+    "clvT": 3.12,
+    "clv": 1.44,
     "beat": 0.428,
-    "still": 0.227
+    "still": 0.228
    },
    {
     "when": "6-24h",
-    "clvN": 7969,
+    "clvN": 7971,
     "clvRet": -0.0145,
-    "clvT": -8.53,
+    "clvT": -8.51,
     "clv": 0.51,
-    "beat": 0.361,
+    "beat": 0.362,
     "still": 0.407
    },
    {
@@ -21925,7 +21925,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-11T11:12:14Z",
+ "checked": "2026-12-11T11:16:14Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
