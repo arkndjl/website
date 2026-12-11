@@ -1,13 +1,13 @@
 {
-"asof":"2026-12-09",
-"n":268,
+"asof":"2026-12-11",
+"n":270,
 "count":{
 "watching":1,
 "done":2,
 "part shipped":3,
 "failed":2,
 "shipped":9,
-"waiting":251
+"waiting":253
 },
 "next":[
 "understat_return",
@@ -3689,6 +3689,24 @@
 "state":"waiting"
 },
 {
+"key":"rank_injuries_stale",
+"t":"Injuries in the ARK Ranking: does the injury news known at the ranking's date price games past the next one (NBA, NFL; CBB beyond one game)",
+"sp":[
+"NBA",
+"NFL",
+"CBB"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 11 2026: tonight's injury term passes everywhere (NBA held t -5.06, NFL -1.57, CBB -3.10); the status from a team's last game passed in CBB (tune t -2.77, held -1.83) and shipped in the CBB ranking, NBA tune -2.46 but held -.61, NFL tune -.67 held .40; two or more games back failed in all three. NBA and NFL already rank on today's report.",
+"trigger":"the 2026-27 seasons on file",
+"gate":"s1 tune t <= -1.5 and held t <= -1.5",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"cbb_intl_era_drift",
 "t":"International draft-day FV: the 2015-20 classes against the 2009-14 line",
 "sp":[
@@ -3890,6 +3908,25 @@
 "pr":1398
 },
 "state":"shipped"
+},
+{
+"key":"form_short_window",
+"t":"Short-window form beside the long team ratings: a 5 / 10 game efficiency rating against the shipped one, and cover form against the close (NBA, NHL, CBB, NFL)",
+"sp":[
+"NBA",
+"NHL",
+"CBB",
+"NFL"
+],
+"ar":"games",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 11 2026 (scripts/research/nba_form_dec11/): picked on tune, none passed. NBA f5 tune t -.42, held -.86; NHL g10 tune t -.13 (x20 held -1.50 but worse on tune); CBB f5 tune t 1.17, held .79 (lined held -2.50, not the gate); NFL cover form tune t -.14, held .55.",
+"trigger":"the 2026-27 seasons on file",
+"gate":"picked on tune, tune paired t <= -1.5 and held-out error down at t <= -1.5",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
 },
 {
 "key":"payroll_wins_over_pay",

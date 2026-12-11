@@ -722,7 +722,17 @@ def build():
     # home side's crowd ('hatt')
     edge = lambda g: 0.0 if g['neutral'] else (cbb_tourney.home_edge(coef, 1.0 if g.get('conf') else 0.0, g['home'])
                                                 + coef.get('hatt', 0.0) * W.hatt(dict(g, season=SEASON)))
-    order = sorted(teams, key=lambda t: -rating[t])
+    # the ranking counts the injuries known today (the availability and injury-report inputs at the game model's
+    # weights, at the team's own tempo); the season sims and later games stay at full strength. Absences known at a
+    # team's last game still priced its next one held out (2016-20 t -2.77, 2021-26 -1.83; two games on they do not,
+    # -1.12): scripts/research/nba_form_dec11/cbb_form.py, data/cbb_form_research.json, Dec 11 2026
+    injp = {}
+    for t in teams:
+        b_ = btname.get(t)
+        v_ = coef.get('inj', 0.0) * av.get((b_, 'next'), 0.0) + coef.get('pinj', 0.0) * C.PINJ.get((b_, 'next'), 0.0)
+        injp[t] = -v_ * (R.tau + T_[t]) / 100
+    rnow = {t: rating[t] + injp[t] for t in teams}
+    order = sorted(teams, key=lambda t: -rnow[t])
     rk = {t: i + 1 for i, t in enumerate(order)}
     prior_rk = {t: i + 1 for i, t in enumerate(sorted(teams, key=lambda t: -pri.get(t, {}).get('net', -99)))}
 
@@ -789,7 +799,8 @@ def build():
         k = R.ix[t]
         s = sims.get(t, {})
         power.append({'rk': rk[t], 'id': t, 't': names.get(t, t), 'logo': logo(t), 'conf': confs.get(t, ''),
-                      'rating': round(rating[t], 1), 'off': round(float(R.mu + R.O[k]), 1), 'def': round(float(R.mu - R.D[k]), 1),
+                      'rating': round(rnow[t], 1), 'inj': round(-injp[t], 1) if abs(injp[t]) >= 0.05 else None,
+                      'full': round(rating[t], 1), 'off': round(float(R.mu + R.O[k]), 1), 'def': round(float(R.mu - R.D[k]), 1),
                       'tempo': round(float(R.tau + R.T[k]), 1), 'elo': round(W.elo[t]), 'mkt': round(W.mkt[t] - mkt_avg, 1),
                       'prior': round(pri.get(t, {}).get('net', 0.0), 1), 'priorRk': prior_rk.get(t), 'rec': recs(t),
                       'crec': f'{rec[t][2]}-{rec[t][3]}', 'xW': round(s['xW'], 1) if s else None, 'xL': round(s['xL'], 1) if s else None,
@@ -846,6 +857,8 @@ def build():
                 parts.append(['gc', round(coef['gc'] * (gc_t.get(t, 0.0) - gc_avg), 2)])
             if md_t:
                 parts.append(['market', round(coef['mdis'] * (md_t[t] - md_avg), 2)])
+            if abs(injp[t]) >= 0.05:
+                parts.append(['inj', round(injp[t], 2)])
             TD[t] = {'parts': parts, 'pparts': pp}
         sg = []
         for g in rows:
