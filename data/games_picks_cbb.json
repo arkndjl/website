@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-11T11:58:35Z",
+ "asof": "2026-12-11T12:03:01Z",
  "recenter": {
   "2026-12-11": 0.53,
-  "2026-12-12": 0.58
+  "2026-12-12": 0.56
  },
  "monitor": {
   "clocks": {
@@ -1930,29 +1930,13 @@
  },
  "model": {
   "asof": "2026-12-11T11:10:26Z",
-  "ageH": 0.8,
+  "ageH": 0.9,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401909792",
-   "sport": "cbb",
-   "kick": "2026-12-13T01:00:00Z",
-   "home": "UConn",
-   "away": "Kansas",
-   "mk": "spread",
-   "side": "home",
-   "line": -2.5,
-   "price": -190.0,
-   "edge": 9.9,
-   "x": 4.0,
-   "why": "no edge at -190",
-   "m": 7.4,
-   "tm": 148.5
-  },
   {
    "id": "401906872",
    "sport": "cbb",
@@ -1962,28 +1946,28 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 5.3,
    "x": 3.5,
-   "why": "no edge at -126",
+   "why": "no edge at -121",
    "m": -3.8,
    "tm": 153.4
   },
   {
-   "id": "401909498",
+   "id": "401909792",
    "sport": "cbb",
-   "kick": "2026-12-13T03:00:00Z",
-   "home": "Creighton",
-   "away": "Gonzaga",
-   "mk": "total",
-   "side": "over",
-   "line": 155.5,
-   "price": -199.0,
-   "edge": 6.3,
-   "x": 6.5,
-   "why": "edge under 6.5 (tier: mixed)",
-   "m": 0.2,
-   "tm": 161.8
+   "kick": "2026-12-13T01:00:00Z",
+   "home": "UConn",
+   "away": "Kansas",
+   "mk": "spread",
+   "side": "home",
+   "line": 1.5,
+   "price": -116.0,
+   "edge": 5.9,
+   "x": 4.0,
+   "why": "no edge at -116",
+   "m": 7.4,
+   "tm": 148.5
   },
   {
    "id": "401906856",
@@ -2034,6 +2018,38 @@
    "tm": 149.0
   },
   {
+   "id": "401912236",
+   "sport": "cbb",
+   "kick": "2026-12-12T00:00:00Z",
+   "home": "Columbia",
+   "away": "Army",
+   "mk": "spread",
+   "side": "home",
+   "line": 9.5,
+   "price": -121.0,
+   "edge": 3.0,
+   "x": 4.5,
+   "why": "edge under 4.5 (line: 9-15)",
+   "m": 12.5,
+   "tm": 139.4
+  },
+  {
+   "id": "401909498",
+   "sport": "cbb",
+   "kick": "2026-12-13T03:00:00Z",
+   "home": "Creighton",
+   "away": "Gonzaga",
+   "mk": "total",
+   "side": "over",
+   "line": 157.5,
+   "price": -142.0,
+   "edge": 4.3,
+   "x": 6.5,
+   "why": "edge under 6.5 (tier: mixed)",
+   "m": 0.2,
+   "tm": 161.8
+  },
+  {
    "id": "401925928",
    "sport": "cbb",
    "kick": "2026-12-12T00:00:00Z",
@@ -2058,7 +2074,7 @@
    "mk": "total",
    "side": "over",
    "line": 145.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 4.0,
    "x": 7.0,
    "why": "edge under 7",
@@ -2080,22 +2096,6 @@
    "why": "edge under 5 (tier: power)",
    "m": -3.3,
    "tm": 175.3
-  },
-  {
-   "id": "401925883",
-   "sport": "cbb",
-   "kick": "2026-12-12T03:00:00Z",
-   "home": "San Diego State",
-   "away": "Montana State",
-   "mk": "spread",
-   "side": "away",
-   "line": 14.5,
-   "price": -126.0,
-   "edge": 2.3,
-   "x": 4.5,
-   "why": "edge under 4.5 (line: 9-15)",
-   "m": 12.2,
-   "tm": 148.0
   },
   {
    "id": "401911402",
@@ -2130,22 +2130,6 @@
    "tm": 143.4
   },
   {
-   "id": "401912236",
-   "sport": "cbb",
-   "kick": "2026-12-12T00:00:00Z",
-   "home": "Columbia",
-   "away": "Army",
-   "mk": "spread",
-   "side": "home",
-   "line": 10.5,
-   "price": -126.0,
-   "edge": 2.0,
-   "x": 4.5,
-   "why": "edge under 4.5 (line: 9-15)",
-   "m": 12.5,
-   "tm": 139.4
-  },
-  {
    "id": "401917566",
    "sport": "cbb",
    "kick": "2026-12-12T02:30:00Z",
@@ -2176,6 +2160,22 @@
    "why": "edge under 6.5 (side: under)",
    "m": 16.0,
    "tm": 136.5
+  },
+  {
+   "id": "401925883",
+   "sport": "cbb",
+   "kick": "2026-12-12T03:00:00Z",
+   "home": "San Diego State",
+   "away": "Montana State",
+   "mk": "total",
+   "side": "over",
+   "line": 146.5,
+   "price": -112.0,
+   "edge": 1.5,
+   "x": 7.0,
+   "why": "edge under 7",
+   "m": 12.2,
+   "tm": 148.0
   },
   {
    "id": "401925016",
@@ -2268,11 +2268,11 @@
    "state": "under"
   },
   "401925883": {
-   "mk": "spread",
-   "side": "away",
-   "line": 14.5,
-   "price": -126.0,
-   "edge": 2.3,
+   "mk": "total",
+   "side": "over",
+   "line": 146.5,
+   "price": -112.0,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "San Diego State",
@@ -2355,7 +2355,7 @@
    "mk": "total",
    "side": "over",
    "line": 145.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 4.0,
    "ev": null,
    "units": 0.0,
@@ -2378,9 +2378,9 @@
   "401912236": {
    "mk": "spread",
    "side": "home",
-   "line": 10.5,
-   "price": -126.0,
-   "edge": 2.0,
+   "line": 9.5,
+   "price": -121.0,
+   "edge": 3.0,
    "ev": null,
    "units": 0.0,
    "home": "Columbia",
@@ -2414,9 +2414,9 @@
   "401909792": {
    "mk": "spread",
    "side": "home",
-   "line": -2.5,
-   "price": -190.0,
-   "edge": 9.9,
+   "line": 1.5,
+   "price": -116.0,
+   "edge": 5.9,
    "ev": null,
    "units": 0.0,
    "home": "UConn",
@@ -2427,7 +2427,7 @@
    "mk": "spread",
    "side": "away",
    "line": 1.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 5.3,
    "ev": null,
    "units": 0.0,
@@ -2462,9 +2462,9 @@
   "401909498": {
    "mk": "total",
    "side": "over",
-   "line": 155.5,
-   "price": -199.0,
-   "edge": 6.3,
+   "line": 157.5,
+   "price": -142.0,
+   "edge": 4.3,
    "ev": null,
    "units": 0.0,
    "home": "Creighton",
@@ -2524,25 +2524,25 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 38449,
+  "snapshots": 38457,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 1053,
-    "clvRet": 0.024,
-    "clvT": 3.04,
-    "clv": 1.43,
-    "beat": 0.429,
-    "still": 0.226
+    "clvN": 1055,
+    "clvRet": 0.0255,
+    "clvT": 3.23,
+    "clv": 1.45,
+    "beat": 0.432,
+    "still": 0.227
    },
    {
     "when": "6-24h",
     "clvN": 7975,
     "clvRet": -0.0145,
-    "clvT": -8.51,
+    "clvT": -8.52,
     "clv": 0.51,
-    "beat": 0.362,
-    "still": 0.407
+    "beat": 0.361,
+    "still": 0.408
    },
    {
     "when": "1-6h",
@@ -21925,7 +21925,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-11T11:58:35Z",
+ "checked": "2026-12-11T12:03:01Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
