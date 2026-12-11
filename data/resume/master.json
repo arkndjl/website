@@ -137,12 +137,16 @@
        "id": "playslugger-com",
        "label": "playslugger.com",
        "in": {
-        "finance": {},
+        "finance": {
+         "text": "Designed and led the front end of a daily baseball trivia game that scores answers by rarity, built to bring new fans to Agentiq; 5,140 players and 285 shared box scores in its first week."
+        },
         "mlb_rd": {
          "text": "Designed a daily baseball trivia game for Agentiq that scores answers by rarity, with a 400-question bank and a minor league prospect set; 5,140 players in its first week.",
          "drop": 5.5
         },
-        "full": {}
+        "full": {
+         "text": "Daily baseball trivia game that scores answers by rarity, built to bring new fans to Agentiq; launched December 3, 2026."
+        }
        },
        "text": "Designed and led the front end of a daily baseball trivia game that scores answers by rarity, built to bring new fans to Agentiq; 5,140 players and 285 shared box scores in its first week after the December 3, 2026 launch."
       },
@@ -175,7 +179,9 @@
        "label": "Slugger questions",
        "text": "Wrote the question rules and helped build a bank of about 400 questions and a prospect set limited to affiliated minor league clubs, refreshed each preseason, with year answers and genuinely hard questions kept out on purpose.",
        "in": {
-        "full": {}
+        "full": {
+         "text": "Wrote the question rules and helped build a bank of about 400 questions and a prospect set limited to affiliated minor league clubs, refreshed each preseason, with year answers and hard questions kept out."
+        }
        }
       },
       {
@@ -388,7 +394,10 @@
        "id": "free-agency",
        "label": "Free agency",
        "in": {
-        "finance": {}
+        "finance": {},
+        "full": {
+         "text": "Contract model for years, guarantee and AAV with deferral NPV pricing, a team-fit ranking, and an arbitration salary predictor."
+        }
        },
        "text": "Contract model for years, guarantee and AAV with deferral NPV pricing, team-fit ranking scored by mean reciprocal rank, and an arbitration salary predictor."
       },
@@ -418,6 +427,9 @@
         },
         "mlb_rd": {
          "text": "Prospect tracker and eFV, a Future Value model trained on realized outcomes: translated MiLB stats, age-for-level, point-in-time scout grades, Kaplan-Meier censoring, ridge WAR projection over 11 cohorts."
+        },
+        "full": {
+         "text": "Prospect tracker and eFV, a Future Value model trained on realized outcomes: translated MiLB stats, age-for-level, point-in-time scout grades, Kaplan-Meier censoring, ridge WAR projection, 11-cohort forward-chained backtest."
         }
        },
        "text": "Prospect tracker and eFV, a Future Value model trained on realized outcomes: translated MiLB stats, age-for-level, point-in-time scout grades, Kaplan-Meier survival-analysis censoring, ridge WAR projection, 11-cohort forward-chained backtest."
@@ -426,7 +438,10 @@
        "id": "arkmetrics",
        "label": "Arkmetrics",
        "in": {
-        "mlb_rd": {}
+        "mlb_rd": {},
+        "full": {
+         "text": "REM+, SEM+, HEM+ and xHEM+, empirical-Bayes shrunk indexes for relievers, starters and hitters, validated on next-season outcomes against their parent metrics; RIV+ for leverage-weighted relief value. Win probability and leverage from play-by-play for 17,000 games."
+        }
        },
        "text": "REM+, SEM+, HEM+ and xHEM+, empirical-Bayes shrunk indexes for relievers, starters and hitters, validated on next-season outcomes against their parent metrics; DEM+ for defense, RIV+ for leverage-weighted relief value and PAR for pitch allocation. Win probability and leverage from play-by-play for 17,000 games."
       },
@@ -444,6 +459,9 @@
        "in": {
         "mlb_rd": {
          "text": "Surplus value from tiered $/WAR and control years with isotonic calibration on resolved cohorts; Bayesian and Kalman trade valuation over 250,000 snapshot rows."
+        },
+        "full": {
+         "text": "Bayesian and Kalman trade valuation with a stability check over 250,000 snapshot rows."
         }
        },
        "text": "Surplus value from tiered $/WAR and control years with isotonic calibration on resolved cohorts; Bayesian and Kalman trade valuation with a stability check over 250,000 snapshot rows."
@@ -471,7 +489,9 @@
        "label": "Platform",
        "text": "Python pipeline over SQLite that refreshes every night and regrades every month from about ten public sources (MLB Stats API, Baseball Savant, FanGraphs, MLB Pipeline, Baseball America and others), with every capture date-stamped so backtests only see what was knowable on the day, cross-source identity resolution, and parse-health gates that refuse to overwrite good data with a malformed pull.",
        "in": {
-        "full": {}
+        "full": {
+         "text": "Python pipeline over SQLite, refreshed nightly and regraded monthly from about ten public sources (MLB Stats API, Baseball Savant, FanGraphs, MLB Pipeline, Baseball America and others), with date-stamped captures for point-in-time backtests, cross-source identity resolution, and parse-health gates that refuse to overwrite good data with a malformed pull."
+        }
        }
       },
       {
@@ -547,7 +567,9 @@
        "label": "Valuation layer",
        "text": "One framework from FV to an outcome mixture to WAR to surplus dollars on a tiered $/WAR curve, net of control-year salary and isotonically calibrated on resolved cohorts; the calibration objective moved from per-player MAE to the conditional mean because most low-grade prospects realize nothing. Draft slot curve fit on 2005-2014 drafts, and contracts priced at deferral-adjusted NPV.",
        "in": {
-        "full": {}
+        "full": {
+         "text": "One framework from FV to a Monte Carlo outcome mixture to WAR to surplus dollars on a tiered $/WAR curve, net of control-year salary and isotonically calibrated on resolved cohorts, the calibration target moved from per-player MAE to the conditional mean because most low-grade prospects realize nothing; draft slot curve fit on 2005-2014 drafts."
+        }
        }
       },
       {
@@ -571,7 +593,9 @@
        "label": "Arkmetric results",
        "text": "HEM+ forward rank correlation .412 against raw wOBA's .409 on 3,372 pairs; REM+ .236 against FIP's .211 for next-year RA9, where a leverage-weighted version did worse, so skill and usage stay two numbers. HEM+ was later retired after a pre-registered re-test against Savant xwOBA (.4095 against .4535).",
        "in": {
-        "full": {}
+        "full": {
+         "text": "HEM+ forward rank correlation .412 against raw wOBA's .409 on 3,372 pairs; REM+ .236 against FIP's .211 for next-year RA9, where a leverage-weighted version did worse. HEM+ was later retired after a pre-registered re-test against Savant xwOBA (.4095 against .4535)."
+        }
        }
       },
       {
@@ -579,7 +603,9 @@
        "label": "Market model results",
        "text": "Free agent model forward-chained over nine winters beat a trend-inflated nearest-comps median on guarantee, AAV and years, and a LightGBM challenger lost all three ship criteria, so the transparent model stayed; first-year arbitration model median absolute percentage error .25 against .43; projection engine WAR MAE .627 against .728 naive, .557 with the LightGBM horizon heads.",
        "in": {
-        "full": {}
+        "full": {
+         "text": "Free agent model forward-chained over nine winters beat a trend-inflated nearest-comps median on guarantee, AAV and years, and a LightGBM challenger lost all three ship criteria; first-year arbitration model median absolute percentage error .25 against .43; projection engine WAR MAE .627 against .728 naive, .557 with the LightGBM horizon heads."
+        }
        }
       },
       {
@@ -611,7 +637,9 @@
        "label": "PAR",
        "text": "Pitch Allocation Rate, a player's pitches per inning or per plate appearance against the league rate for his role, 100 = average, on the major league stat pages and for minor leaguers, beside P/AB, P/PA, P/IP and P/BF in the stat pages and box scores; Bat/600 and Pitch/200 give eWAR as a rate.",
        "in": {
-        "full": {}
+        "full": {
+         "text": "Pitch Allocation Rate, a player's pitches per inning or per plate appearance against the league rate for his role (100 = average), for major and minor leaguers, beside P/AB, P/PA, P/IP and P/BF on the stat pages and box scores; Bat/600 and Pitch/200 give eWAR as a rate."
+        }
        }
       },
       {
@@ -619,7 +647,9 @@
        "label": "DEM+",
        "text": "Fielding plus framing runs per 1,000 innings, shrunk toward the position mean and scaled to 100 + 10z, which passed a pre-registered year-over-year stability test (.460 against .453 on 1,255 player pairs); team and three-season versions, a defense leaderboard section, and minor league fielding runs from 2021-2026 play-by-play so prospects sit on the same scale.",
        "in": {
-        "full": {}
+        "full": {
+         "text": "Fielding plus framing runs per 1,000 innings, shrunk toward the position mean and scaled to 100 + 10z, which passed a pre-registered year-over-year stability test (.460 against .453 on 1,255 player pairs); team and three-season versions, a defense leaderboard section, and minor league fielding runs from 2021-2026 play-by-play on the same scale."
+        }
        }
       },
       {
@@ -635,7 +665,9 @@
        "label": "Baserunning and pitching",
        "text": "eBR values steals, extra bases and double plays on an RE24 table (it lost its comparison to FanGraphs BsR, and the registry says so); eABS keeps the ledger of the 2026 automated ball-strike challenges (10,558 challenges, 1,042 runs won), a ledger and not a skill claim after its stability test came back null; Skill FIP shrinks each component toward the league rate.",
        "in": {
-        "full": {}
+        "full": {
+         "text": "eBR values steals, extra bases and double plays on an RE24 table (it lost its comparison to FanGraphs BsR); eABS is a ledger of the 2026 automated ball-strike challenges (10,558 challenges, 1,042 runs won), kept as a ledger after its stability test came back null; Skill FIP shrinks each component toward the league rate."
+        }
        }
       },
       {
@@ -667,9 +699,11 @@
        "label": "In-Game Management",
        "text": "298,640 manager decisions over nine families and eight seasons, each with a decision value, an execution residual and realized win probability, plus steal break-evens and style scores for hooks, bullpen and bench use; sacrifice bunting cost the league about 100 wins over the sample, and the single manager metric failed its split-half reliability test, so it is shown as descriptive.",
        "in": {
-        "full": {},
+        "full": {
+         "text": "298,640 manager decisions over nine families and eight seasons, each with a decision value, an execution residual and realized win probability, plus steal break-evens and style scores for hooks, bullpen and bench use; sacrifice bunting cost the league about 100 wins over the sample, and the single manager metric failed its split-half reliability test."
+        },
         "mlb_rd": {
-         "text": "Scores 298,640 manager decisions over eight seasons by decision value and execution; sacrifice bunting cost the league about 100 wins, and the single manager metric failed its reliability test, so it stays descriptive.",
+         "text": "Scores 298,640 manager decisions over eight seasons by decision value and execution; sacrifice bunting cost the league about 100 wins, and the single manager metric failed its reliability test.",
          "drop": 4.6
         }
        }
@@ -689,7 +723,7 @@
        "in": {
         "full": {},
         "finance": {
-         "text": "xM$ and Fair $ contract value beat a null on held-out deals (log MAE .736 against .899, coverage .853); downside WAR as CVaR, the mean of a player's worst 10% of outcomes.",
+         "text": "xM$ and Fair $ contract value beat a null on held-out deals (log MAE .736 against .899, coverage .853); downside WAR as CVaR at 10%.",
          "drop": 4.6
         }
        }
@@ -699,7 +733,9 @@
        "label": "More modules",
        "text": "Hall of Fame and awards (the induction ledger repaired after 130 of 354 inductees were found missing; the merit model lost to the public HoF Monitor by .023 AUC, and the page says so), scores and standings with playoff odds from 20,000 simulations, league trends shrunk by local false discovery rate, fantasy and dynasty ranks.",
        "in": {
-        "full": {}
+        "full": {
+         "text": "Hall of Fame and awards (the induction ledger repaired after 130 of 354 inductees were found missing; the merit model lost to the public HoF Monitor by .023 AUC), scores and standings with playoff odds from 20,000 simulations, league trends shrunk by local false discovery rate, fantasy and dynasty ranks."
+        }
        }
       },
       {
@@ -754,7 +790,6 @@
        "eephus-prospect-indexes",
        "eephus-etools",
        "eephus-eta2",
-       "surplus-value",
        "eephus-valuation",
        "eephus-greeks",
        "trade-machine",

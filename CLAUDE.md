@@ -91,7 +91,8 @@
   built by `scripts/resume_build.py` from one master, `data/resume/master.json`, on Noah's own layout (`scripts/data/resume/template.docx`;
   contact lines in `header.json`, no phone, Noah's call). Nothing is ever lost (Noah, Dec 8): every detail lives in the master, also
   what no one-pager carries; a bullet keeps its fullest text, `in` names the versions that carry it with their own wording, `order`
-  places it per version. New details go into the master first. The resumes keep his original style: the one thing on the site
+  places it per version. New details go into the master first. Wording is kept tight (Noah, Dec 11): no clause that explains a result's consequence ("so it stays descriptive") and no fact twice on one version; the holistic
+  takes its tighter wording as `in.full.text` while `text` keeps the fullest. The resumes keep his original style: the one thing on the site
   allowed off-theme (Noah, Dec 8).
 - Priority (Noah, Dec 8): each one-pager keeps his order for its audience; a bullet's `drop` (higher = cut first) says what goes when a
   page runs over (finance: food service, service, misc, work, then Publishing; baseball R&D: food service, service, work, misc, then
