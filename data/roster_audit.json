@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-11T16:31Z",
+ "asof": "2026-12-11T19:29Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -16,7 +16,7 @@
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 27,
+     "flags": 28,
      "rows": 16746
     }
    },
@@ -346,6 +346,24 @@
      "site": "Ole Miss"
     },
     {
+     "d": "2026-12-11",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Decides to enter portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-11",
+      "head": "Decides to enter portal",
+      "kind": "exit"
+     },
+     "pid": "41457",
+     "player": "Kendrick Raphael",
+     "pos": "RB",
+     "rotowire": "SMU",
+     "site": "SMU"
+    },
+    {
      "d": "2026-12-03",
      "field": "depth",
      "file": "static/data/depth/cfb.json",
@@ -509,7 +527,7 @@
     }
    ],
    "joined": 0,
-   "players": 2731,
+   "players": 2732,
    "rows": 16746
   },
   "nba": {
@@ -959,7 +977,7 @@
    "by_file": {
     "static/data/depth/nfl.json": {
      "flags": 13,
-     "rows": 2178
+     "rows": 2180
     },
     "static/data/nfl-fantasy.json": {
      "flags": 13,
@@ -2154,12 +2172,12 @@
      "site": "BUF"
     },
     {
-     "d": "2026-11-09",
+     "d": "2026-12-11",
      "field": "t",
      "file": "static/data/nfl-war.json",
      "flag": "practice",
-     "head": "Back to practice squad",
-     "kind": "practice",
+     "head": "Could see playing time Sunday",
+     "kind": null,
      "move": {
       "d": "2026-11-09",
       "head": "Back to practice squad",
@@ -3144,12 +3162,12 @@
      "site": "ATL"
     },
     {
-     "d": "2026-12-02",
+     "d": "2026-12-11",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
-     "head": "Catches on with Detroit's practice squad",
-     "kind": "practice",
+     "flag": "moved",
+     "head": "Expected to make Lions debut Sunday",
+     "kind": null,
      "move": {
       "d": "2026-12-02",
       "head": "Catches on with Detroit's practice squad",
@@ -3158,7 +3176,7 @@
      "pid": "8208",
      "player": "Bobby Wagner",
      "pos": "LB",
-     "rotowire": "FA",
+     "rotowire": "DET",
      "site": "WAS"
     },
     {
@@ -4908,12 +4926,12 @@
      "site": "BUF"
     },
     {
-     "d": "2026-11-09",
+     "d": "2026-12-11",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
      "flag": "practice",
-     "head": "Back to practice squad",
-     "kind": "practice",
+     "head": "Could see playing time Sunday",
+     "kind": null,
      "move": {
       "d": "2026-11-09",
       "head": "Back to practice squad",
@@ -6044,7 +6062,7 @@
    ],
    "joined": 0,
    "players": 2391,
-   "rows": 8273
+   "rows": 8275
   },
   "nhl": {
    "by_file": {
