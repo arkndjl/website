@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-11T01:27Z",
+ "asof": "2026-12-11T02:46Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,13 +10,13 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1114,
+   "players": 1115,
    "rows": 5302
   },
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 26,
+     "flags": 27,
      "rows": 16746
     }
    },
@@ -200,6 +200,24 @@
      "pos": "WR",
      "rotowire": "James Madison",
      "site": "James Madison"
+    },
+    {
+     "d": "2026-12-10",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Entering transfer portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-10",
+      "head": "Entering transfer portal",
+      "kind": "exit"
+     },
+     "pid": "43616",
+     "player": "Will Anciaux",
+     "pos": "TE",
+     "rotowire": "Kansas State",
+     "site": "Kansas State"
     },
     {
      "d": "2026-12-09",
@@ -491,7 +509,7 @@
     }
    ],
    "joined": 0,
-   "players": 2725,
+   "players": 2730,
    "rows": 16746
   },
   "nba": {
@@ -816,7 +834,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 46,
+     "flags": 47,
      "rows": 1650
     }
    },
@@ -1128,21 +1146,21 @@
      "site": "NE"
     },
     {
-     "d": "2026-12-08",
+     "d": "2026-12-10",
      "field": "t",
      "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Waived by Chicago",
-     "kind": "waived",
+     "flag": "moved",
+     "head": "Bound for Miami",
+     "kind": "move",
      "move": {
-      "d": "2026-12-08",
-      "head": "Waived by Chicago",
-      "kind": "waived"
+      "d": "2026-12-10",
+      "head": "Bound for Miami",
+      "kind": "move"
      },
      "pid": "17120",
      "player": "Tyrique Stevenson",
      "pos": "CB",
-     "rotowire": "FA",
+     "rotowire": "MIA",
      "site": "CHI"
     },
     {
@@ -3054,6 +3072,24 @@
      "site": "WAS"
     },
     {
+     "d": "2026-12-10",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "moved",
+     "head": "Bound for Miami",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-10",
+      "head": "Bound for Miami",
+      "kind": "move"
+     },
+     "pid": "17120",
+     "player": "Tyrique Stevenson",
+     "pos": "CB",
+     "rotowire": "MIA",
+     "site": "FA"
+    },
+    {
      "d": "2026-10-26",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3900,21 +3936,21 @@
      "site": "NE"
     },
     {
-     "d": "2026-12-08",
+     "d": "2026-12-10",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Waived by Chicago",
-     "kind": "waived",
+     "flag": "moved",
+     "head": "Bound for Miami",
+     "kind": "move",
      "move": {
-      "d": "2026-12-08",
-      "head": "Waived by Chicago",
-      "kind": "waived"
+      "d": "2026-12-10",
+      "head": "Bound for Miami",
+      "kind": "move"
      },
      "pid": "17120",
      "player": "Tyrique Stevenson",
      "pos": "CB",
-     "rotowire": "FA",
+     "rotowire": "MIA",
      "site": "CHI"
     },
     {
@@ -6007,7 +6043,7 @@
     }
    ],
    "joined": 0,
-   "players": 2389,
+   "players": 2391,
    "rows": 8271
   },
   "nhl": {
