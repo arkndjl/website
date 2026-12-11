@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-11T02:53Z",
+ "asof": "2026-12-11T04:42Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -509,7 +509,7 @@
     }
    ],
    "joined": 0,
-   "players": 2730,
+   "players": 2731,
    "rows": 16746
   },
   "nba": {
@@ -814,7 +814,7 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 14,
+     "flags": 13,
      "rows": 2176
     },
     "static/data/nfl-fantasy.json": {
@@ -822,11 +822,11 @@
      "rows": 636
     },
     "static/data/nfl-war.json": {
-     "flags": 108,
+     "flags": 107,
      "rows": 1909
     },
     "static/data/pctl-nfl.json": {
-     "flags": 106,
+     "flags": 105,
      "rows": 1836
     },
     "static/data/personnel/nfl.json": {
@@ -1016,24 +1016,6 @@
      "pid": "16260",
      "player": "Chance Campbell",
      "pos": "ILB",
-     "rotowire": "FA",
-     "site": "PHI"
-    },
-    {
-     "d": "2026-08-31",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Waived by Eagles",
-     "kind": "waived",
-     "move": {
-      "d": "2026-08-31",
-      "head": "Waived by Eagles",
-      "kind": "waived"
-     },
-     "pid": "19641",
-     "player": "Cole Wisniewski",
-     "pos": "SS",
      "rotowire": "FA",
      "site": "PHI"
     },
@@ -2168,24 +2150,6 @@
      "pid": "17909",
      "player": "Carson Steele",
      "pos": "RB",
-     "rotowire": "FA",
-     "site": "PHI"
-    },
-    {
-     "d": "2026-08-31",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Waived by Eagles",
-     "kind": "waived",
-     "move": {
-      "d": "2026-08-31",
-      "head": "Waived by Eagles",
-      "kind": "waived"
-     },
-     "pid": "19641",
-     "player": "Cole Wisniewski",
-     "pos": "S",
      "rotowire": "FA",
      "site": "PHI"
     },
@@ -4998,24 +4962,6 @@
      "site": "PHI"
     },
     {
-     "d": "2026-08-31",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Waived by Eagles",
-     "kind": "waived",
-     "move": {
-      "d": "2026-08-31",
-      "head": "Waived by Eagles",
-      "kind": "waived"
-     },
-     "pid": "19641",
-     "player": "Cole Wisniewski",
-     "pos": "S",
-     "rotowire": "FA",
-     "site": "PHI"
-    },
-    {
      "d": "2026-11-17",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -6049,7 +5995,7 @@
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
-     "flags": 2,
+     "flags": 4,
      "rows": 638
     },
     "static/data/lines/nhl.json": {
@@ -6057,19 +6003,37 @@
      "rows": 32
     },
     "static/data/nhl-war/2027.json": {
-     "flags": 3,
+     "flags": 5,
      "rows": 897
     },
     "static/data/pctl-nhl.json": {
-     "flags": 3,
+     "flags": 5,
      "rows": 897
     },
     "static/data/xaav-nhl.json": {
-     "flags": 17,
+     "flags": 19,
      "rows": 850
     }
    },
    "flags": [
+    {
+     "d": "2026-12-10",
+     "field": "depth",
+     "file": "static/data/depth/nhl.json",
+     "flag": "moved",
+     "head": "Flipped to Blueshirts",
+     "kind": "trade",
+     "move": {
+      "d": "2026-12-10",
+      "head": "Flipped to Blueshirts",
+      "kind": "trade"
+     },
+     "pid": "5717",
+     "player": "Ryan McLeod",
+     "pos": "C",
+     "rotowire": "NYR",
+     "site": "BUF"
+    },
     {
      "d": "2026-12-10",
      "field": "depth",
@@ -6105,6 +6069,42 @@
      "pos": "LW",
      "rotowire": "NJD",
      "site": "NJD"
+    },
+    {
+     "d": "2026-12-10",
+     "field": "depth",
+     "file": "static/data/depth/nhl.json",
+     "flag": "moved",
+     "head": "Dealt to Sabres",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-10",
+      "head": "Dealt to Sabres",
+      "kind": "move"
+     },
+     "pid": "6208",
+     "player": "Braden Schneider",
+     "pos": "RD",
+     "rotowire": "BUF",
+     "site": "NYR"
+    },
+    {
+     "d": "2026-12-10",
+     "field": "tm",
+     "file": "static/data/nhl-war/2027.json",
+     "flag": "moved",
+     "head": "Flipped to Blueshirts",
+     "kind": "trade",
+     "move": {
+      "d": "2026-12-10",
+      "head": "Flipped to Blueshirts",
+      "kind": "trade"
+     },
+     "pid": "5717",
+     "player": "Ryan McLeod",
+     "pos": "C",
+     "rotowire": "NYR",
+     "site": "BUF"
     },
     {
      "d": "2026-12-07",
@@ -6143,6 +6143,24 @@
      "site": "NYR"
     },
     {
+     "d": "2026-12-10",
+     "field": "tm",
+     "file": "static/data/nhl-war/2027.json",
+     "flag": "moved",
+     "head": "Dealt to Sabres",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-10",
+      "head": "Dealt to Sabres",
+      "kind": "move"
+     },
+     "pid": "6208",
+     "player": "Braden Schneider",
+     "pos": "D",
+     "rotowire": "BUF",
+     "site": "NYR"
+    },
+    {
      "d": "2026-12-01",
      "field": "tm",
      "file": "static/data/nhl-war/2027.json",
@@ -6161,6 +6179,24 @@
      "site": "OTT"
     },
     {
+     "d": "2026-12-10",
+     "field": "tm",
+     "file": "static/data/xaav-nhl.json",
+     "flag": "moved",
+     "head": "Flipped to Blueshirts",
+     "kind": "trade",
+     "move": {
+      "d": "2026-12-10",
+      "head": "Flipped to Blueshirts",
+      "kind": "trade"
+     },
+     "pid": "5717",
+     "player": "Ryan McLeod",
+     "pos": "C",
+     "rotowire": "NYR",
+     "site": "BUF"
+    },
+    {
      "d": "2026-09-11",
      "field": "tm",
      "file": "static/data/xaav-nhl.json",
@@ -6177,6 +6213,24 @@
      "pos": "D",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-12-10",
+     "field": "tm",
+     "file": "static/data/xaav-nhl.json",
+     "flag": "moved",
+     "head": "Dealt to Sabres",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-10",
+      "head": "Dealt to Sabres",
+      "kind": "move"
+     },
+     "pid": "6208",
+     "player": "Braden Schneider",
+     "pos": "D",
+     "rotowire": "BUF",
+     "site": "NYR"
     },
     {
      "d": "2026-09-11",
@@ -6459,6 +6513,24 @@
      "site": "FA"
     },
     {
+     "d": "2026-12-10",
+     "field": "tm",
+     "file": "static/data/pctl-nhl.json",
+     "flag": "moved",
+     "head": "Flipped to Blueshirts",
+     "kind": "trade",
+     "move": {
+      "d": "2026-12-10",
+      "head": "Flipped to Blueshirts",
+      "kind": "trade"
+     },
+     "pid": "5717",
+     "player": "Ryan McLeod",
+     "pos": "C",
+     "rotowire": "NYR",
+     "site": "BUF"
+    },
+    {
      "d": "2026-12-07",
      "field": "tm",
      "file": "static/data/pctl-nhl.json",
@@ -6511,6 +6583,24 @@
      "pos": "G",
      "rotowire": "FA",
      "site": "OTT"
+    },
+    {
+     "d": "2026-12-10",
+     "field": "tm",
+     "file": "static/data/pctl-nhl.json",
+     "flag": "moved",
+     "head": "Dealt to Sabres",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-10",
+      "head": "Dealt to Sabres",
+      "kind": "move"
+     },
+     "pid": "6208",
+     "player": "Braden Schneider",
+     "pos": "D",
+     "rotowire": "BUF",
+     "site": "NYR"
     }
    ],
    "joined": 0,
