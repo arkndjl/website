@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-12T16:02Z",
+ "asof": "2026-12-12T18:05Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -16,7 +16,7 @@
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 29,
+     "flags": 30,
      "rows": 16746
     }
    },
@@ -292,6 +292,24 @@
      "site": "Mississippi State"
     },
     {
+     "d": "2026-12-12",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Set to enter transfer portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-12",
+      "head": "Set to enter transfer portal",
+      "kind": "exit"
+     },
+     "pid": "50066",
+     "player": "Toa Fa'avae",
+     "pos": "QB",
+     "rotowire": "New Mexico",
+     "site": "New Mexico"
+    },
+    {
      "d": "2026-12-03",
      "field": "depth",
      "file": "static/data/depth/cfb.json",
@@ -545,7 +563,7 @@
     }
    ],
    "joined": 0,
-   "players": 2733,
+   "players": 2734,
    "rows": 16746
   },
   "nba": {
@@ -850,19 +868,19 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 13,
-     "rows": 2179
+     "flags": 14,
+     "rows": 2180
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 13,
+     "flags": 12,
      "rows": 636
     },
     "static/data/nfl-war.json": {
-     "flags": 105,
+     "flags": 103,
      "rows": 1909
     },
     "static/data/pctl-nfl.json": {
-     "flags": 103,
+     "flags": 101,
      "rows": 1836
     },
     "static/data/personnel/nfl.json": {
@@ -870,7 +888,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 44,
+     "flags": 43,
      "rows": 1650
     }
    },
@@ -928,6 +946,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "CLE"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Back with practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Back with practice squad",
+      "kind": "practice"
+     },
+     "pid": "18454",
+     "player": "Josh Kelly",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "HOU"
     },
     {
      "d": "2026-09-14",
@@ -1396,24 +1432,6 @@
      "pos": "DL",
      "rotowire": "FA",
      "site": "ARI"
-    },
-    {
-     "d": "2026-12-10",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Gets healthy just as Montgomery goes to IR",
-     "kind": null,
-     "move": {
-      "d": "2026-10-21",
-      "head": "On practice squad injured list",
-      "kind": "practice"
-     },
-     "pid": "17916",
-     "player": "Jawhar Jordan",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "HOU"
     },
     {
      "d": "2026-12-01",
@@ -2440,24 +2458,6 @@
      "pos": "EDGE",
      "rotowire": "FA",
      "site": "PIT"
-    },
-    {
-     "d": "2026-11-30",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Returns to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-30",
-      "head": "Returns to practice squad",
-      "kind": "practice"
-     },
-     "pid": "19951",
-     "player": "Davon Booth",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "IND"
     },
     {
      "d": "2026-11-30",
@@ -3342,24 +3342,6 @@
      "site": "BAL"
     },
     {
-     "d": "2026-12-10",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
-     "head": "Gets healthy just as Montgomery goes to IR",
-     "kind": null,
-     "move": {
-      "d": "2026-10-21",
-      "head": "On practice squad injured list",
-      "kind": "practice"
-     },
-     "pid": "17916",
-     "player": "Jawhar Jordan",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "HOU"
-    },
-    {
      "d": "2026-10-28",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3396,21 +3378,21 @@
      "site": "LAC"
     },
     {
-     "d": "2026-11-16",
+     "d": "2026-12-12",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
-     "head": "Signs with practice squad",
-     "kind": "practice",
+     "flag": "moved",
+     "head": "Elevated for Week 14 game",
+     "kind": "up",
      "move": {
-      "d": "2026-11-16",
-      "head": "Signs with practice squad",
-      "kind": "practice"
+      "d": "2026-12-12",
+      "head": "Elevated for Week 14 game",
+      "kind": "up"
      },
      "pid": "14576",
      "player": "Harrison Bryant",
      "pos": "TE",
-     "rotowire": "FA",
+     "rotowire": "IND",
      "site": "HOU"
     },
     {
@@ -4114,24 +4096,6 @@
      "pos": "DL",
      "rotowire": "FA",
      "site": "ARI"
-    },
-    {
-     "d": "2026-12-10",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Gets healthy just as Montgomery goes to IR",
-     "kind": null,
-     "move": {
-      "d": "2026-10-21",
-      "head": "On practice squad injured list",
-      "kind": "practice"
-     },
-     "pid": "17916",
-     "player": "Jawhar Jordan",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "HOU"
     },
     {
      "d": "2026-12-01",
@@ -5200,24 +5164,6 @@
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
      "flag": "practice",
-     "head": "Returns to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-30",
-      "head": "Returns to practice squad",
-      "kind": "practice"
-     },
-     "pid": "19951",
-     "player": "Davon Booth",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "IND"
-    },
-    {
-     "d": "2026-11-30",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
      "head": "Back with practice squad",
      "kind": "practice",
      "move": {
@@ -5754,24 +5700,6 @@
      "site": "SEA"
     },
     {
-     "d": "2026-11-30",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Returns to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-30",
-      "head": "Returns to practice squad",
-      "kind": "practice"
-     },
-     "pid": "19951",
-     "player": "Davon Booth",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "IND"
-    },
-    {
      "d": "2026-12-07",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -5882,7 +5810,7 @@
    ],
    "joined": 0,
    "players": 2395,
-   "rows": 8274
+   "rows": 8275
   },
   "nhl": {
    "by_file": {
@@ -6316,7 +6244,7 @@
     }
    ],
    "joined": 0,
-   "players": 1480,
+   "players": 1481,
    "rows": 3332
   }
  }
