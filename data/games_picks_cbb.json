@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-12T12:07:08Z",
+ "asof": "2026-12-12T12:10:54Z",
  "recenter": {
-  "2026-12-12": 0.96
+  "2026-12-12": 0.97
  },
  "monitor": {
   "clocks": {
@@ -2033,22 +2033,6 @@
    "tm": 143.7
   },
   {
-   "id": "401920778",
-   "sport": "cbb",
-   "kick": "2026-12-13T00:00:00Z",
-   "home": "Iona",
-   "away": "Colgate",
-   "mk": "total",
-   "side": "over",
-   "line": 128.5,
-   "price": -126.0,
-   "edge": 5.0,
-   "x": 5.0,
-   "why": "no edge at -126",
-   "m": -0.2,
-   "tm": 133.5
-  },
-  {
    "id": "401919853",
    "sport": "cbb",
    "kick": "2026-12-12T19:00:00Z",
@@ -2079,6 +2063,38 @@
    "why": "edge under 4 (tier: power)",
    "m": 7.4,
    "tm": 148.2
+  },
+  {
+   "id": "401923319",
+   "sport": "cbb",
+   "kick": "2026-12-13T00:00:00Z",
+   "home": "UAlbany",
+   "away": "Siena",
+   "mk": "spread",
+   "side": "home",
+   "line": -10.5,
+   "price": -142.0,
+   "edge": 3.7,
+   "x": 4.5,
+   "why": "edge under 4.5 (line: 9-15)",
+   "m": -6.8,
+   "tm": 170.8
+  },
+  {
+   "id": "401920778",
+   "sport": "cbb",
+   "kick": "2026-12-13T00:00:00Z",
+   "home": "Iona",
+   "away": "Colgate",
+   "mk": "total",
+   "side": "over",
+   "line": 129.5,
+   "price": -131.0,
+   "edge": 4.0,
+   "x": 5.0,
+   "why": "edge under 5 (total: low)",
+   "m": -0.2,
+   "tm": 133.5
   },
   {
    "id": "401920313",
@@ -2169,28 +2185,12 @@
    "mk": "total",
    "side": "over",
    "line": 167.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 4.4,
    "x": 7.0,
    "why": "edge under 7",
    "m": 6.5,
    "tm": 171.9
-  },
-  {
-   "id": "401923319",
-   "sport": "cbb",
-   "kick": "2026-12-13T00:00:00Z",
-   "home": "UAlbany",
-   "away": "Siena",
-   "mk": "spread",
-   "side": "home",
-   "line": -9.5,
-   "price": -137.0,
-   "edge": 2.7,
-   "x": 4.5,
-   "why": "edge under 4.5 (line: 9-15)",
-   "m": -6.8,
-   "tm": 170.8
   },
   {
    "id": "401909559",
@@ -2378,7 +2378,7 @@
    "mk": "total",
    "side": "over",
    "line": 159.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2495,11 +2495,11 @@
    "state": "under"
   },
   "401916309": {
-   "mk": "total",
-   "side": "under",
-   "line": 146.5,
-   "price": -121.0,
-   "edge": 0.8,
+   "mk": "spread",
+   "side": "home",
+   "line": -1.5,
+   "price": -107.0,
+   "edge": 0.3,
    "ev": null,
    "units": 0.0,
    "home": "SMU",
@@ -2834,7 +2834,7 @@
    "mk": "total",
    "side": "over",
    "line": 167.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 4.4,
    "ev": null,
    "units": 0.0,
@@ -3193,9 +3193,9 @@
   "401920778": {
    "mk": "total",
    "side": "over",
-   "line": 128.5,
-   "price": -126.0,
-   "edge": 5.0,
+   "line": 129.5,
+   "price": -131.0,
+   "edge": 4.0,
    "ev": null,
    "units": 0.0,
    "home": "Iona",
@@ -3289,9 +3289,9 @@
   "401923319": {
    "mk": "spread",
    "side": "home",
-   "line": -9.5,
-   "price": -137.0,
-   "edge": 2.7,
+   "line": -10.5,
+   "price": -142.0,
+   "edge": 3.7,
    "ev": null,
    "units": 0.0,
    "home": "UAlbany",
@@ -3313,9 +3313,9 @@
   "401929415": {
    "mk": "total",
    "side": "over",
-   "line": 150.5,
-   "price": -137.0,
-   "edge": 1.8,
+   "line": 149.5,
+   "price": -131.0,
+   "edge": 2.8,
    "ev": null,
    "units": 0.0,
    "home": "Georgia State",
@@ -3483,7 +3483,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 39418,
+  "snapshots": 39435,
   "buckets": [
    {
     "when": "24h+",
@@ -3496,20 +3496,20 @@
    },
    {
     "when": "6-24h",
-    "clvN": 8095,
-    "clvRet": -0.0148,
-    "clvT": -8.86,
+    "clvN": 8096,
+    "clvRet": -0.0149,
+    "clvT": -8.88,
     "clv": 0.51,
     "beat": 0.359,
     "still": 0.411
    },
    {
     "when": "1-6h",
-    "clvN": 3003,
+    "clvN": 3004,
     "clvRet": -0.043,
-    "clvT": -41.31,
+    "clvT": -41.32,
     "clv": 0.04,
-    "beat": 0.156,
+    "beat": 0.155,
     "still": 0.707
    },
    {
@@ -22884,7 +22884,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-12T12:07:08Z",
+ "checked": "2026-12-12T12:10:54Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
