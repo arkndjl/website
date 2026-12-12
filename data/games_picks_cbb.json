@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-12T01:29:11Z",
+ "asof": "2026-12-12T01:36:55Z",
  "recenter": {
-  "2026-12-11": 0.56,
-  "2026-12-12": 0.98
+  "2026-12-11": 0.59,
+  "2026-12-12": 1.0
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-12T00:54:36Z",
-  "ageH": 0.6,
+  "ageH": 0.7,
   "stale": false
  },
  "picks": [],
@@ -2306,22 +2306,6 @@
    "tm": 131.5
   },
   {
-   "id": "401921035",
-   "sport": "cbb",
-   "kick": "2026-12-12T22:00:00Z",
-   "home": "Georgia Southern",
-   "away": "UNC Wilmington",
-   "mk": "spread",
-   "side": "home",
-   "line": -8.5,
-   "price": -148.0,
-   "edge": 2.9,
-   "x": 5.0,
-   "why": "edge under 5 (line: 4-9)",
-   "m": -5.6,
-   "tm": 162.9
-  },
-  {
    "id": "401920126",
    "sport": "cbb",
    "kick": "2026-12-12T22:30:00Z",
@@ -2336,21 +2320,25 @@
    "why": "edge under 5 (line: <4)",
    "m": 6.4,
    "tm": 152.1
+  },
+  {
+   "id": "401920891",
+   "sport": "cbb",
+   "kick": "2026-12-12T21:30:00Z",
+   "home": "Rutgers",
+   "away": "Seton Hall",
+   "mk": "spread",
+   "side": "home",
+   "line": 2.5,
+   "price": -112.0,
+   "edge": 2.3,
+   "x": 4.0,
+   "why": "edge under 4 (tier: power)",
+   "m": 4.8,
+   "tm": 142.2
   }
  ],
  "games": {
-  "401909803": {
-   "mk": "total",
-   "side": "over",
-   "line": 154.5,
-   "price": -112.0,
-   "edge": 1.4,
-   "ev": null,
-   "units": 0.0,
-   "home": "Kansas State",
-   "away": "Wichita State",
-   "state": "under"
-  },
   "401925883": {
    "mk": "total",
    "side": "over",
@@ -2391,7 +2379,7 @@
    "mk": "total",
    "side": "over",
    "line": 136.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2727,7 +2715,7 @@
    "mk": "total",
    "side": "over",
    "line": 147.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -2751,7 +2739,7 @@
    "mk": "total",
    "side": "under",
    "line": 167.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -2799,7 +2787,7 @@
    "mk": "spread",
    "side": "away",
    "line": 27.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -2871,7 +2859,7 @@
    "mk": "spread",
    "side": "away",
    "line": 19.5,
-   "price": -116.0,
+   "price": -103.0,
    "edge": 0.7,
    "ev": null,
    "units": 0.0,
@@ -2931,7 +2919,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -3002,9 +2990,9 @@
   "401921035": {
    "mk": "spread",
    "side": "home",
-   "line": -8.5,
-   "price": -148.0,
-   "edge": 2.9,
+   "line": -7.5,
+   "price": -137.0,
+   "edge": 1.9,
    "ev": null,
    "units": 0.0,
    "home": "Georgia Southern",
@@ -3063,7 +3051,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -3168,11 +3156,11 @@
    "state": "under"
   },
   "401920283": {
-   "mk": "total",
-   "side": "under",
-   "line": 136.5,
-   "price": -116.0,
-   "edge": 0.5,
+   "mk": "spread",
+   "side": "home",
+   "line": 21.5,
+   "price": -121.0,
+   "edge": 1.0,
    "ev": null,
    "units": 0.0,
    "home": "Duquesne",
@@ -3280,22 +3268,22 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 38782,
+  "snapshots": 38818,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 1072,
-    "clvRet": 0.0249,
-    "clvT": 3.2,
+    "clvN": 1074,
+    "clvRet": 0.0248,
+    "clvT": 3.19,
     "clv": 1.44,
-    "beat": 0.434,
-    "still": 0.228
+    "beat": 0.433,
+    "still": 0.229
    },
    {
     "when": "6-24h",
-    "clvN": 8007,
+    "clvN": 8012,
     "clvRet": -0.0146,
-    "clvT": -8.61,
+    "clvT": -8.63,
     "clv": 0.51,
     "beat": 0.361,
     "still": 0.407
@@ -22681,7 +22669,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-12T01:29:11Z",
+ "checked": "2026-12-12T01:36:55Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
