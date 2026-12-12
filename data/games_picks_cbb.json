@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-12T18:13:18Z",
+ "asof": "2026-12-12T18:16:52Z",
  "recenter": {
   "2026-12-12": 0.91
  },
@@ -2134,22 +2134,6 @@
    "tm": 149.5
   },
   {
-   "id": "401909792",
-   "sport": "cbb",
-   "kick": "2026-12-13T01:00:00Z",
-   "home": "UConn",
-   "away": "Kansas",
-   "mk": "spread",
-   "side": "home",
-   "line": 4.5,
-   "price": -116.0,
-   "edge": 2.9,
-   "x": 4.0,
-   "why": "edge under 4 (tier: power)",
-   "m": 7.4,
-   "tm": 148.3
-  },
-  {
    "id": "401926109",
    "sport": "cbb",
    "kick": "2026-12-12T22:00:00Z",
@@ -2190,7 +2174,7 @@
    "mk": "spread",
    "side": "home",
    "line": 10.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 3.0,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2206,7 +2190,7 @@
    "mk": "total",
    "side": "under",
    "line": 158.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 4.3,
    "x": 6.5,
    "why": "edge under 6.5 (side: under)",
@@ -2372,15 +2356,31 @@
    "why": "edge under 4 (game: conference)",
    "m": 19.6,
    "tm": 150.8
+  },
+  {
+   "id": "401918079",
+   "sport": "cbb",
+   "kick": "2026-12-12T21:30:00Z",
+   "home": "TCU",
+   "away": "Clemson",
+   "mk": "spread",
+   "side": "home",
+   "line": 9.5,
+   "price": -107.0,
+   "edge": 2.0,
+   "x": 4.0,
+   "why": "edge under 4 (tier: power)",
+   "m": 11.5,
+   "tm": 143.9
   }
  ],
  "games": {
   "401909792": {
    "mk": "spread",
    "side": "home",
-   "line": 4.5,
-   "price": -116.0,
-   "edge": 2.9,
+   "line": 5.5,
+   "price": -107.0,
+   "edge": 1.9,
    "ev": null,
    "units": 0.0,
    "home": "UConn",
@@ -2595,7 +2595,7 @@
    "mk": "spread",
    "side": "away",
    "line": 4.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.5,
    "ev": null,
    "units": 0.0,
@@ -2727,7 +2727,7 @@
    "mk": "spread",
    "side": "away",
    "line": 19.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
@@ -2883,7 +2883,7 @@
    "mk": "total",
    "side": "under",
    "line": 158.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 4.3,
    "ev": null,
    "units": 0.0,
@@ -3063,7 +3063,7 @@
    "mk": "spread",
    "side": "home",
    "line": 10.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 3.0,
    "ev": null,
    "units": 0.0,
@@ -3304,7 +3304,7 @@
    "mk": "total",
    "side": "over",
    "line": 141.5,
-   "price": -112.0,
+   "price": -121.0,
    "edge": 2.5,
    "ev": null,
    "units": 0.0,
@@ -3365,34 +3365,34 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 39931,
+  "snapshots": 39945,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 1076,
-    "clvRet": 0.0268,
-    "clvT": 3.45,
-    "clv": 1.46,
+    "clvRet": 0.0276,
+    "clvT": 3.55,
+    "clv": 1.48,
     "beat": 0.441,
     "still": 0.225
    },
    {
     "when": "6-24h",
     "clvN": 8128,
-    "clvRet": -0.0161,
-    "clvT": -9.42,
+    "clvRet": -0.016,
+    "clvT": -9.37,
     "clv": 0.48,
     "beat": 0.358,
     "still": 0.411
    },
    {
     "when": "1-6h",
-    "clvN": 3032,
+    "clvN": 3033,
     "clvRet": -0.043,
-    "clvT": -41.64,
+    "clvT": -41.65,
     "clv": 0.04,
     "beat": 0.155,
-    "still": 0.708
+    "still": 0.709
    },
    {
     "when": "<1h",
@@ -22794,7 +22794,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-12T18:13:18Z",
+ "checked": "2026-12-12T18:16:52Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
