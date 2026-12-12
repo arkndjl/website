@@ -70,7 +70,7 @@ draft = false
 {{< winpane title="music.exe" icon="note" status="ARKNDJL" >}}
 **[ST. CLAIRE](/stclaire/)** :: music, art and CATALOGUE.
 
-- tracks: Hollywood (demo), ambro_sia, PHOENiX, on [soundcloud](https://soundcloud.com/arkndjl) and [youtube](https://www.youtube.com/@arkndjl)
+- tracks: Hollywood (demo), ambro_sia, PHOENiX, on [soundcloud](https://soundcloud.com/stclairenyc) and [youtube](https://www.youtube.com/@arkndjl)
 - [CATALOGUE](/stclaire/catalogue/): every piece i own or want, 294 so far, with SHUFFLE outfits and CREED
 - [ARKLIBRARY](/arklibrary/): music, film, games, books and art i like
 {{< /winpane >}}
