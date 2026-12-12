@@ -88,7 +88,7 @@ DESC = (r"(?:(?:(?i:No\. ?\d+|\d+-star|five-star|four-star|three-star|top-?\d+|t
 NAME = r"((?:[A-Z][a-zA-Z'\.\-]+|[A-Z]\.[A-Z]\.)(?: (?:[A-Z][a-zA-Z'\.\-]+|Jr\.?|Sr\.?|II|III|IV)){1,3})"
 SCHOOL = r"([A-Z][A-Za-z&'\.\-]+(?: (?:[A-Z][A-Za-z&'\.\-]+|A&M|of))*)"
 PLAIN = [  # player-first and school-first headline shapes that name the player plainly
-    re.compile(rf"(?:^|[a-z0-9:,] ){DESC}{NAME},? (?:[^,]*?, )?(?:officially |verbally )?(?:commits|commits to|pledges to|flips to|flips from "
+    re.compile(rf"(?:^|[a-z0-9:,] ){DESC}{NAME},? (?:[^,]*?, )?(?:officially |verbally )?(?:commits|commits to|pledges to|flips to|flips (?:his |her )?(?:commitment |pledge )?from "
                rf"\S+(?: \S+)? to|decommits from|decommits|reclassifies|will reclassify|is reclassifying|reclassifying|enters the transfer portal|enters transfer portal|enters the portal|picks|chooses)\b"),
     re.compile(rf"\b{NAME}(?:'s)? (?:decommitment|de-commitment|decommits|flip|commitment)\b"),
     re.compile(rf"^(?:[^:]*: )?{SCHOOL} (?:lands|flips|adds|gets|secures|loses)(?: (?:commitment|commit|pledge) from)? {DESC}{NAME}\b"),
@@ -96,7 +96,8 @@ PLAIN = [  # player-first and school-first headline shapes that name the player 
 # the school that opens "Penn State flips Louisville linebacker commit Josiah Pouncy" is where he went: tried first
 TO_RE = [re.compile(rf"^(?:[^:]*: )?{SCHOOL} (?:lands|flips|adds|gets|secures|picks up)\b"),
          re.compile(rf"\b(?:commits?|commitment|pledges?|flips?|flipped|transfers?|signs?|chooses|picks|heads?) (?:back )?"
-                    rf"(?:to|with|from \S+(?: \S+)?(?: \S+)? to)? ?{SCHOOL}")]
+                    rf"(?:to|with|from \S+(?: \S+)?(?: \S+)? to)? ?{SCHOOL}"),
+      re.compile(rf"\bflips? (?:his |her )?(?:commitment|pledge) from \S+(?: \S+)?(?: \S+)? to {SCHOOL}")]
 FR_RE = [re.compile(rf"\b(?:decommits?|de-commits?|flips?|flipped|backs off|transfers?) from {SCHOOL}"),
          re.compile(rf"^(?:[^:]*: )?\S+(?: \S+){{0,2}} flips {SCHOOL} (?:[\w'-]+ ){{0,3}}commit\b"),
          re.compile(rf"\b(?:previously|formerly|once) committed to {SCHOOL}"),
@@ -108,7 +109,7 @@ STOP_SCHOOL = {'the', 'his', 'a', 'top', 'five', 'four', 'no', 'class', 'early',
 
 
 SHORT = {'FSU': 'Florida State', 'Bama': 'Alabama', 'UGA': 'Georgia', 'OU': 'Oklahoma', 'UK': 'Kentucky', 'UF': 'Florida',
-         'UT': 'Tennessee', 'Vandy': 'Vanderbilt', 'Cuse': 'Syracuse', 'ASU': 'Arizona State', 'KU': 'Kansas', 'UW': 'Washington'}
+         'UT': 'Tennessee', 'Vandy': 'Vanderbilt', 'Cuse': 'Syracuse', 'ASU': 'Arizona State', 'KU': 'Kansas', 'UW': 'Washington', 'Cal': 'California'}
 
 
 def gnews(q, timeout=25):
@@ -733,7 +734,7 @@ def _test():
             for t in ('Arkansas', 'Kentucky', 'Iowa State', 'Oklahoma', 'Maryland', 'North Carolina', 'Florida State',
                       'Alabama', 'Miami', 'Notre Dame', 'Texas A&M', 'Ohio State', 'LSU', 'Penn State', 'Tennessee',
                       'Michigan', 'Michigan State', 'Ole Miss', 'Kansas', 'SMU', 'Louisville', 'TCU', 'Boise State', 'Auburn',
-                      'James Madison'):
+                      'James Madison', 'California', 'Arizona State'):
                 self.team(t)
             self.add('Cayden Daughtry', 'WR', 2027, 'Arkansas', 3)
             self.add('Kaegan Morton', 'WR', 2027, 'Arkansas', 210)
@@ -768,6 +769,7 @@ def _test():
         ('Will Miami land five-star DJ Jacobs?', None),
         ('COMMITMENT: Michigan State lands 2028 De La Salle QB Grayson Thurston', None),
         ('Inside Notre Dame\'s rise for 2028 4-star DL Cayden Daughtry after the win', None),
+        ('Standout QB Jaden Jefferson flips commitment from Arizona State to Cal', ('Jaden Jefferson', 'flip', 'California', 'Arizona State')),
         ('Ole Miss flips Top247 CB Tavares Harrington from Michigan', ('Tavares Harrington', 'flip', 'Ole Miss', 'Michigan')),
         ('‘That’s my kind of place’: Linebacker Linkin Apana flips from TCU to Boise State', ('Linkin Apana', 'flip', 'Boise State', 'TCU')),
         ('Iron Bowl flip as LB James Branch shifts commitment from Auburn to Alabama', None),
