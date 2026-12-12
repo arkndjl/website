@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-12T18:21:17Z",
+ "asof": "2026-12-12T18:30:04Z",
  "recenter": {
-  "2026-12-12": 0.91
+  "2026-12-12": 0.93
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-12T11:33:21Z",
-  "ageH": 6.8,
+  "ageH": 6.9,
   "stale": false
  },
  "picks": [
@@ -1960,7 +1960,14 @@
    "flagged": "2026-12-12T18:07:06Z",
    "betTo": 140.0,
    "close": 140.5,
-   "now": null
+   "now": {
+    "mk": "total",
+    "side": "over",
+    "line": 140.5,
+    "price": -121.0,
+    "ev": 0.083,
+    "units": 0.25
+   }
   }
  ],
  "paperPicks": [],
@@ -1981,22 +1988,6 @@
    "why": "gap too big: a bad line",
    "m": -15.6,
    "tm": 155.9
-  },
-  {
-   "id": "401911049",
-   "sport": "cbb",
-   "kick": "2026-12-12T19:00:00Z",
-   "home": "Eastern Michigan",
-   "away": "Central Michigan",
-   "mk": "total",
-   "side": "over",
-   "line": 140.5,
-   "price": -126.0,
-   "edge": 5.9,
-   "x": 2.0,
-   "why": "no edge at -126",
-   "m": 7.2,
-   "tm": 146.4
   },
   {
    "id": "401906872",
@@ -2047,22 +2038,6 @@
    "tm": 138.1
   },
   {
-   "id": "401925860",
-   "sport": "cbb",
-   "kick": "2026-12-12T19:00:00Z",
-   "home": "Temple",
-   "away": "St. Bonaventure",
-   "mk": "total",
-   "side": "over",
-   "line": 141.5,
-   "price": -121.0,
-   "edge": 6.1,
-   "x": 7.0,
-   "why": "edge under 7",
-   "m": -0.3,
-   "tm": 147.6
-  },
-  {
    "id": "401929415",
    "sport": "cbb",
    "kick": "2026-12-12T20:00:00Z",
@@ -2071,7 +2046,7 @@
    "mk": "total",
    "side": "over",
    "line": 146.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 5.9,
    "x": 7.0,
    "why": "edge under 7",
@@ -2143,6 +2118,22 @@
    "tm": 149.5
   },
   {
+   "id": "401925860",
+   "sport": "cbb",
+   "kick": "2026-12-12T19:00:00Z",
+   "home": "Temple",
+   "away": "St. Bonaventure",
+   "mk": "total",
+   "side": "over",
+   "line": 142.5,
+   "price": -107.0,
+   "edge": 5.1,
+   "x": 7.0,
+   "why": "edge under 7",
+   "m": -0.3,
+   "tm": 147.6
+  },
+  {
    "id": "401926109",
    "sport": "cbb",
    "kick": "2026-12-12T22:00:00Z",
@@ -2183,7 +2174,7 @@
    "mk": "spread",
    "side": "home",
    "line": 10.5,
-   "price": -107.0,
+   "price": -116.0,
    "edge": 3.0,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2365,6 +2356,22 @@
    "why": "edge under 4 (game: conference)",
    "m": 19.6,
    "tm": 150.8
+  },
+  {
+   "id": "401918079",
+   "sport": "cbb",
+   "kick": "2026-12-12T21:30:00Z",
+   "home": "TCU",
+   "away": "Clemson",
+   "mk": "spread",
+   "side": "home",
+   "line": 9.5,
+   "price": -107.0,
+   "edge": 2.0,
+   "x": 4.0,
+   "why": "edge under 4 (tier: power)",
+   "m": 11.5,
+   "tm": 143.9
   }
  ],
  "games": {
@@ -2498,18 +2505,6 @@
    "units": 0.0,
    "home": "Oklahoma",
    "away": "Oklahoma State",
-   "state": "under"
-  },
-  "401916309": {
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -112.0,
-   "edge": 0.3,
-   "ev": null,
-   "units": 0.0,
-   "home": "SMU",
-   "away": "Minnesota",
    "state": "under"
   },
   "401909510": {
@@ -2671,9 +2666,9 @@
   "401925860": {
    "mk": "total",
    "side": "over",
-   "line": 141.5,
-   "price": -121.0,
-   "edge": 6.1,
+   "line": 142.5,
+   "price": -107.0,
+   "edge": 5.1,
    "ev": null,
    "units": 0.0,
    "home": "Temple",
@@ -2852,7 +2847,7 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.8,
    "ev": null,
    "units": 0.0,
@@ -2900,7 +2895,7 @@
    "mk": "total",
    "side": "over",
    "line": 143.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -2909,11 +2904,11 @@
    "state": "under"
   },
   "401917986": {
-   "mk": "total",
-   "side": "over",
-   "line": 149.5,
-   "price": -116.0,
-   "edge": 1.2,
+   "mk": "spread",
+   "side": "away",
+   "line": 30.5,
+   "price": -107.0,
+   "edge": 0.4,
    "ev": null,
    "units": 0.0,
    "home": "Ole Miss",
@@ -2960,7 +2955,7 @@
    "mk": "spread",
    "side": "home",
    "line": -3.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -3041,11 +3036,11 @@
    "state": "under"
   },
   "401920918": {
-   "mk": "spread",
-   "side": "home",
-   "line": -5.5,
-   "price": -107.0,
-   "edge": 2.3,
+   "mk": "total",
+   "side": "over",
+   "line": 143.5,
+   "price": -121.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "Lindenwood",
@@ -3056,7 +3051,7 @@
    "mk": "spread",
    "side": "home",
    "line": 10.5,
-   "price": -107.0,
+   "price": -116.0,
    "edge": 3.0,
    "ev": null,
    "units": 0.0,
@@ -3092,7 +3087,7 @@
    "mk": "total",
    "side": "under",
    "line": 146.5,
-   "price": -126.0,
+   "price": -116.0,
    "edge": 2.8,
    "ev": null,
    "units": 0.0,
@@ -3104,13 +3099,14 @@
    "mk": "total",
    "side": "over",
    "line": 140.5,
-   "price": -126.0,
+   "price": -121.0,
+   "ev": 0.083,
    "edge": 5.9,
-   "ev": null,
-   "units": 0.0,
+   "units": 0.25,
+   "bk": "poly",
    "home": "Eastern Michigan",
    "away": "Central Michigan",
-   "state": "under"
+   "state": "pick"
   },
   "401911476": {
    "mk": "total",
@@ -3140,7 +3136,7 @@
    "mk": "total",
    "side": "over",
    "line": 131.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -3236,7 +3232,7 @@
    "mk": "total",
    "side": "over",
    "line": 146.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 5.9,
    "ev": null,
    "units": 0.0,
@@ -3296,7 +3292,7 @@
    "mk": "total",
    "side": "over",
    "line": 141.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.5,
    "ev": null,
    "units": 0.0,
@@ -3357,7 +3353,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 39952,
+  "snapshots": 39969,
   "buckets": [
    {
     "when": "24h+",
@@ -3379,9 +3375,9 @@
    },
    {
     "when": "1-6h",
-    "clvN": 3033,
+    "clvN": 3035,
     "clvRet": -0.043,
-    "clvT": -41.65,
+    "clvT": -41.68,
     "clv": 0.04,
     "beat": 0.155,
     "still": 0.709
@@ -22786,12 +22782,12 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-12T18:21:17Z",
+ "checked": "2026-12-12T18:30:04Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-12": {
-    "raw": 1.25,
+    "raw": 0.25,
     "scale": 1.0
    }
   }
