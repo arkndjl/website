@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-12T18:16:52Z",
+ "asof": "2026-12-12T18:21:17Z",
  "recenter": {
   "2026-12-12": 0.91
  },
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-12T11:33:21Z",
-  "ageH": 6.7,
+  "ageH": 6.8,
   "stale": false
  },
  "picks": [
@@ -1960,14 +1960,7 @@
    "flagged": "2026-12-12T18:07:06Z",
    "betTo": 140.0,
    "close": 140.5,
-   "now": {
-    "mk": "total",
-    "side": "over",
-    "line": 140.5,
-    "price": -126.0,
-    "ev": 0.071,
-    "units": 0.25
-   }
+   "now": null
   }
  ],
  "paperPicks": [],
@@ -1988,6 +1981,22 @@
    "why": "gap too big: a bad line",
    "m": -15.6,
    "tm": 155.9
+  },
+  {
+   "id": "401911049",
+   "sport": "cbb",
+   "kick": "2026-12-12T19:00:00Z",
+   "home": "Eastern Michigan",
+   "away": "Central Michigan",
+   "mk": "total",
+   "side": "over",
+   "line": 140.5,
+   "price": -126.0,
+   "edge": 5.9,
+   "x": 2.0,
+   "why": "no edge at -126",
+   "m": 7.2,
+   "tm": 146.4
   },
   {
    "id": "401906872",
@@ -2356,22 +2365,6 @@
    "why": "edge under 4 (game: conference)",
    "m": 19.6,
    "tm": 150.8
-  },
-  {
-   "id": "401918079",
-   "sport": "cbb",
-   "kick": "2026-12-12T21:30:00Z",
-   "home": "TCU",
-   "away": "Clemson",
-   "mk": "spread",
-   "side": "home",
-   "line": 9.5,
-   "price": -107.0,
-   "edge": 2.0,
-   "x": 4.0,
-   "why": "edge under 4 (tier: power)",
-   "m": 11.5,
-   "tm": 143.9
   }
  ],
  "games": {
@@ -2511,7 +2504,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 0.3,
    "ev": null,
    "units": 0.0,
@@ -2858,9 +2851,9 @@
   "401911050": {
    "mk": "spread",
    "side": "home",
-   "line": 3.5,
-   "price": -103.0,
-   "edge": 0.8,
+   "line": 2.5,
+   "price": -126.0,
+   "edge": 1.8,
    "ev": null,
    "units": 0.0,
    "home": "Western Michigan",
@@ -3112,13 +3105,12 @@
    "side": "over",
    "line": 140.5,
    "price": -126.0,
-   "ev": 0.071,
    "edge": 5.9,
-   "units": 0.25,
-   "bk": "poly",
+   "ev": null,
+   "units": 0.0,
    "home": "Eastern Michigan",
    "away": "Central Michigan",
-   "state": "pick"
+   "state": "under"
   },
   "401911476": {
    "mk": "total",
@@ -3365,7 +3357,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 39945,
+  "snapshots": 39952,
   "buckets": [
    {
     "when": "24h+",
@@ -22794,12 +22786,12 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-12T18:16:52Z",
+ "checked": "2026-12-12T18:21:17Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-12": {
-    "raw": 0.25,
+    "raw": 1.25,
     "scale": 1.0
    }
   }
