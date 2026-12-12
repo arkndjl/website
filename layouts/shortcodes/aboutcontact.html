@@ -100,7 +100,7 @@
     <ul class="ac-grid ac-grid--cv">
       {{- range $k := slice "finance" "mlb_rd" "full" }}{{ with index $st $k }}{{ $v := . }}
       {{- range $ext := slice "pdf" "docx" }}
-      <li class="ac-tile"><a href="/resume/{{ $v.file }}.{{ $ext }}" download><svg aria-hidden="true"><use href="#icon-{{ index (dict "finance" "coin" "mlb_rd" "baseball" "full" "book") $k }}"/></svg><span class="ac-tile__label">{{ $v.title }}</span><span class="ac-tile__handle">{{ $ext }}</span></a></li>
+      <li class="ac-tile"><a href="/resume/{{ $v.file }}.{{ $ext }}"{{ if eq $ext "pdf" }} target="_blank" rel="noopener"{{ else }} download{{ end }}><svg aria-hidden="true"><use href="#icon-{{ index (dict "finance" "coin" "mlb_rd" "baseball" "full" "book") $k }}"/></svg><span class="ac-tile__label">{{ $v.title }}</span><span class="ac-tile__handle">{{ $ext }}</span></a></li>
       {{- end }}{{ end }}{{ end }}
     </ul>
   </section>
