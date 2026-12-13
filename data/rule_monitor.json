@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-13T22:03:56Z",
+ "asof": "2026-12-13T22:07:43Z",
  "pre": {
   "registered": "2026-10-21",
   "window": 300,
@@ -3631,37 +3631,37 @@
     "read": "below the backtest"
    },
    "check": {
-    "n": 3,
-    "window": 3,
-    "mean": -0.0831,
-    "t": -3.42,
+    "n": 4,
+    "window": 4,
+    "mean": -0.0881,
+    "t": -4.92,
     "p": null,
-    "days": 3,
+    "days": 4,
     "sd": 0.1575,
-    "cusum": 0.77,
-    "cusumMax": 0.77,
+    "cusum": 0.86,
+    "cusumMax": 0.86,
     "h": 10.0,
     "rho": 0.306,
     "edge": {
-     "cusum": 0.22,
-     "cusumMax": 0.22,
+     "cusum": 0.28,
+     "cusumMax": 0.28,
      "h": 4.595
     },
     "stop": false,
     "why": "",
     "drift": {
      "mu1": 0.0229,
-     "n": 3,
+     "n": 4,
      "sd": 0.1575,
      "rho": 0.306,
      "lo": -2.944,
      "hi": 2.944,
      "state": "watching",
      "at": null,
-     "llr": -0.223,
-     "info": 0.06,
-     "real": -3.009,
-     "realSe": 3.969,
+     "llr": -0.283,
+     "info": 0.08,
+     "real": -2.841,
+     "realSe": 3.437,
      "need": 278
     }
    },
