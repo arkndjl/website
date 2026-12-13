@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-13T01:27Z",
+ "asof": "2026-12-13T03:09Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -599,7 +599,7 @@
     }
    ],
    "joined": 0,
-   "players": 2734,
+   "players": 2735,
    "rows": 16746
   },
   "nba": {
@@ -904,8 +904,8 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 15,
-     "rows": 2180
+     "flags": 17,
+     "rows": 2201
     },
     "static/data/nfl-fantasy.json": {
      "flags": 9,
@@ -924,7 +924,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 43,
+     "flags": 41,
      "rows": 1650
     }
    },
@@ -946,6 +946,24 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "ATL"
+    },
+    {
+     "d": "2026-10-21",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Released by Pittsburgh",
+     "kind": "waived",
+     "move": {
+      "d": "2026-10-21",
+      "head": "Released by Pittsburgh",
+      "kind": "waived"
+     },
+     "pid": "11994",
+     "player": "Rayshawn Jenkins",
+     "pos": "FS",
+     "rotowire": "FA",
+     "site": "BAL"
     },
     {
      "d": "2026-09-16",
@@ -984,6 +1002,24 @@
      "site": "CLE"
     },
     {
+     "d": "2026-08-17",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "moved",
+     "head": "Signing with Washington",
+     "kind": "sign",
+     "move": {
+      "d": "2026-08-17",
+      "head": "Signing with Washington",
+      "kind": "sign"
+     },
+     "pid": "14572",
+     "player": "Krys Barnes",
+     "pos": "MLB",
+     "rotowire": "WAS",
+     "site": "CLE"
+    },
+    {
      "d": "2026-09-14",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
@@ -1018,24 +1054,6 @@
      "pos": "CB",
      "rotowire": "TEN",
      "site": "KC"
-    },
-    {
-     "d": "2026-12-12",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Gets waived Saturday",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-12",
-      "head": "Gets waived Saturday",
-      "kind": "waived"
-     },
-     "pid": "18645",
-     "player": "Theo Wease Jr.",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "LAC"
     },
     {
      "d": "2026-10-26",
@@ -1092,22 +1110,22 @@
      "site": "NO"
     },
     {
-     "d": "2026-12-12",
+     "d": "2026-10-13",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
      "flag": "released",
-     "head": "Cut loose by Giants",
+     "head": "Getting waived",
      "kind": "waived",
      "move": {
-      "d": "2026-12-12",
-      "head": "Cut loose by Giants",
+      "d": "2026-10-13",
+      "head": "Getting waived",
       "kind": "waived"
      },
-     "pid": "19655",
-     "player": "Greg Desrosiers Jr.",
-     "pos": "RB",
+     "pid": "18166",
+     "player": "Jayden Price",
+     "pos": "CB",
      "rotowire": "FA",
-     "site": "NYG"
+     "site": "NO"
     },
     {
      "d": "2026-08-31",
@@ -1142,6 +1160,24 @@
      "pid": "16260",
      "player": "Chance Campbell",
      "pos": "ILB",
+     "rotowire": "FA",
+     "site": "PHI"
+    },
+    {
+     "d": "2026-09-24",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Joins Philadelphia's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-09-24",
+      "head": "Joins Philadelphia's practice squad",
+      "kind": "practice"
+     },
+     "pid": "15193",
+     "player": "Shaun Wade",
+     "pos": "CB",
      "rotowire": "FA",
      "site": "PHI"
     },
@@ -3036,6 +3072,24 @@
      "site": "NO"
     },
     {
+     "d": "2026-12-12",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Rejoins practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-12",
+      "head": "Rejoins practice squad",
+      "kind": "practice"
+     },
+     "pid": "13565",
+     "player": "Lil'Jordan Humphrey",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "DEN"
+    },
+    {
      "d": "2026-11-16",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3252,24 +3306,6 @@
      "site": "BAL"
     },
     {
-     "d": "2026-12-12",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Gets waived Saturday",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-12",
-      "head": "Gets waived Saturday",
-      "kind": "waived"
-     },
-     "pid": "18645",
-     "player": "Theo Wease",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "LAC"
-    },
-    {
      "d": "2026-10-28",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3304,24 +3340,6 @@
      "pos": "OL",
      "rotowire": "FA",
      "site": "LAC"
-    },
-    {
-     "d": "2026-12-12",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "moved",
-     "head": "Elevated for Week 14 game",
-     "kind": "up",
-     "move": {
-      "d": "2026-12-12",
-      "head": "Elevated for Week 14 game",
-      "kind": "up"
-     },
-     "pid": "14576",
-     "player": "Harrison Bryant",
-     "pos": "TE",
-     "rotowire": "IND",
-     "site": "HOU"
     },
     {
      "d": "2026-09-03",
@@ -3412,24 +3430,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "PHI"
-    },
-    {
-     "d": "2026-12-12",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "moved",
-     "head": "Called up by Cleveland",
-     "kind": "up",
-     "move": {
-      "d": "2026-12-12",
-      "head": "Called up by Cleveland",
-      "kind": "up"
-     },
-     "pid": "15992",
-     "player": "Hassan Haskins",
-     "pos": "RB",
-     "rotowire": "CLE",
-     "site": "LAC"
     },
     {
      "d": "2026-10-08",
@@ -5523,19 +5523,19 @@
      "d": "2026-12-12",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
-     "flag": "released",
-     "head": "Gets waived Saturday",
-     "kind": "waived",
+     "flag": "practice",
+     "head": "Rejoins practice squad",
+     "kind": "practice",
      "move": {
       "d": "2026-12-12",
-      "head": "Gets waived Saturday",
-      "kind": "waived"
+      "head": "Rejoins practice squad",
+      "kind": "practice"
      },
-     "pid": "18645",
-     "player": "Theo Wease Jr.",
+     "pid": "13565",
+     "player": "Lil'Jordan Humphrey",
      "pos": "WR",
      "rotowire": "FA",
-     "site": "LAC"
+     "site": "DEN"
     },
     {
      "d": "2026-12-07",
@@ -5558,7 +5558,7 @@
    ],
    "joined": 0,
    "players": 2395,
-   "rows": 8275
+   "rows": 8296
   },
   "nhl": {
    "by_file": {
@@ -5992,7 +5992,7 @@
     }
    ],
    "joined": 0,
-   "players": 1484,
+   "players": 1488,
    "rows": 3332
   }
  }
