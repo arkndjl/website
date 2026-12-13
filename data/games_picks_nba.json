@@ -1,9 +1,9 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-13T09:14:36Z",
+ "asof": "2026-12-13T09:31:06Z",
  "recenter": {
-  "2026-12-13": 0.69
+  "2026-12-13": 0.71
  },
  "monitor": {
   "clocks": {
@@ -328,7 +328,7 @@
  },
  "model": {
   "asof": "2026-12-13T03:07:58Z",
-  "ageH": 6.1,
+  "ageH": 6.4,
   "stale": false
  },
  "picks": [],
@@ -352,22 +352,6 @@
    "tm": 220.2
   },
   {
-   "id": "401910099",
-   "sport": "nba",
-   "kick": "2026-12-13T20:30:00Z",
-   "home": "OKC",
-   "away": "TOR",
-   "mk": "total",
-   "side": "under",
-   "line": 223.5,
-   "price": -116.0,
-   "edge": 4.5,
-   "x": 6.5,
-   "why": "edge under 6.5 (total: mid)",
-   "m": 5.1,
-   "tm": 219.0
-  },
-  {
    "id": "401910098",
    "sport": "nba",
    "kick": "2026-12-13T20:00:00Z",
@@ -382,6 +366,22 @@
    "why": "edge under 5 (season: late)",
    "m": -11.2,
    "tm": 213.9
+  },
+  {
+   "id": "401910099",
+   "sport": "nba",
+   "kick": "2026-12-13T20:30:00Z",
+   "home": "OKC",
+   "away": "TOR",
+   "mk": "total",
+   "side": "under",
+   "line": 222.5,
+   "price": -107.0,
+   "edge": 3.5,
+   "x": 6.5,
+   "why": "edge under 6.5 (total: mid)",
+   "m": 5.1,
+   "tm": 219.0
   },
   {
    "id": "401910103",
@@ -448,9 +448,9 @@
   "401910099": {
    "mk": "total",
    "side": "under",
-   "line": 223.5,
-   "price": -116.0,
-   "edge": 4.5,
+   "line": 222.5,
+   "price": -107.0,
+   "edge": 3.5,
    "ev": null,
    "units": 0.0,
    "home": "OKC",
@@ -558,7 +558,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 7751,
+  "snapshots": 7754,
   "buckets": [
    {
     "when": "24h+",
@@ -571,12 +571,12 @@
    },
    {
     "when": "6-24h",
-    "clvN": 1613,
+    "clvN": 1614,
     "clvRet": -0.015,
-    "clvT": -5.01,
+    "clvT": -5.02,
     "clv": 0.5,
     "beat": 0.467,
-    "still": 0.368
+    "still": 0.369
    },
    {
     "when": "1-6h",
@@ -7233,7 +7233,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-13T09:14:36Z",
+ "checked": "2026-12-13T09:31:06Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
