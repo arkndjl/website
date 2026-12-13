@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-13T09:30:46Z",
+ "asof": "2026-12-13T09:50:21Z",
  "recenter": {
-  "week": 1.04
+  "week": 1.02
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-13",
-  "ageH": -14.5,
+  "ageH": -14.2,
   "stale": false
  },
  "picks": [],
@@ -309,6 +309,22 @@
    "tm": 57.6
   },
   {
+   "id": "401874298",
+   "sport": "cfb",
+   "kick": "2026-12-20T00:30:00.000Z",
+   "home": "Miami",
+   "away": "Texas Tech",
+   "mk": "total",
+   "side": "under",
+   "line": 64.5,
+   "price": -121.0,
+   "edge": 7.5,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": 5.9,
+   "tm": 57.0
+  },
+  {
    "id": "401874427",
    "sport": "cfb",
    "kick": "2026-12-30T16:30:00.000Z",
@@ -339,22 +355,6 @@
    "why": "edge under 8 (game: non-conference)",
    "m": -1.3,
    "tm": 39.1
-  },
-  {
-   "id": "401874298",
-   "sport": "cfb",
-   "kick": "2026-12-20T00:30:00.000Z",
-   "home": "Miami",
-   "away": "Texas Tech",
-   "mk": "total",
-   "side": "under",
-   "line": 64.5,
-   "price": -121.0,
-   "edge": 6.3,
-   "x": 8.0,
-   "why": "edge under 8 (game: non-conference)",
-   "m": 5.9,
-   "tm": 58.2
   },
   {
    "id": "401874296",
@@ -405,6 +405,22 @@
    "tm": 54.4
   },
   {
+   "id": "401874297",
+   "sport": "cfb",
+   "kick": "2026-12-19T20:30:00.000Z",
+   "home": "Texas",
+   "away": "Boise State",
+   "mk": "total",
+   "side": "under",
+   "line": 51.5,
+   "price": -116.0,
+   "edge": 2.6,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": 17.3,
+   "tm": 48.9
+  },
+  {
    "id": "401874417",
    "sport": "cfb",
    "kick": "2026-12-26T17:00:00.000Z",
@@ -445,7 +461,7 @@
    "mk": "total",
    "side": "under",
    "line": 55.5,
-   "price": -110,
+   "price": -108.0,
    "edge": 2.0,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -509,7 +525,7 @@
    "mk": "total",
    "side": "under",
    "line": 50.5,
-   "price": -110,
+   "price": -110.0,
    "edge": 0.5,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -579,22 +595,6 @@
    "why": "spread market off",
    "m": 5.2,
    "tm": 45.1
-  },
-  {
-   "id": "401874413",
-   "sport": "cfb",
-   "kick": "2026-12-23T22:30:00.000Z",
-   "home": "Air Force",
-   "away": "UTSA",
-   "mk": "spread",
-   "side": "away",
-   "line": 7.5,
-   "price": -104.0,
-   "edge": 8.2,
-   "x": null,
-   "why": "spread market off",
-   "m": -0.7,
-   "tm": 53.0
   },
   {
    "id": "401874395",
@@ -695,7 +695,7 @@
    "side": "under",
    "line": 64.5,
    "price": -121.0,
-   "edge": 6.3,
+   "edge": 7.5,
    "ev": null,
    "units": 0.0,
    "home": "Miami",
@@ -739,16 +739,16 @@
    "state": "off"
   },
   "401874297": {
-   "mk": "spread",
-   "side": "away",
-   "line": 19.5,
-   "price": -112.0,
-   "edge": 2.2,
+   "mk": "total",
+   "side": "under",
+   "line": 51.5,
+   "price": -116.0,
+   "edge": 2.6,
    "ev": null,
    "units": 0.0,
    "home": "Texas",
    "away": "Boise State",
-   "state": "off"
+   "state": "under"
   },
   "401874427": {
    "mk": "total",
@@ -904,18 +904,6 @@
    "units": 0.0,
    "home": "New Mexico",
    "away": "Liberty",
-   "state": "off"
-  },
-  "401874413": {
-   "mk": "spread",
-   "side": "away",
-   "line": 7.5,
-   "price": -104.0,
-   "edge": 8.2,
-   "ev": null,
-   "units": 0.0,
-   "home": "Air Force",
-   "away": "UTSA",
    "state": "off"
   },
   "401874418": {
@@ -1078,7 +1066,7 @@
    "mk": "total",
    "side": "under",
    "line": 50.5,
-   "price": -110,
+   "price": -110.0,
    "edge": 0.5,
    "ev": null,
    "units": 0.0,
@@ -1126,7 +1114,7 @@
    "mk": "total",
    "side": "under",
    "line": 55.5,
-   "price": -110,
+   "price": -108.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -1211,16 +1199,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 33334,
+  "snapshots": 33348,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 6682,
+    "clvN": 6691,
     "clvRet": -0.0134,
-    "clvT": -7.9,
+    "clvT": -7.94,
     "clv": 1.02,
     "beat": 0.464,
-    "still": 0.292
+    "still": 0.293
    },
    {
     "when": "6-24h",
@@ -5994,7 +5982,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-13T09:30:46Z",
+ "checked": "2026-12-13T09:50:21Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
