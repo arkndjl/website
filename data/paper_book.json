@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-12T22:17:16Z",
+ "asof": "2026-12-13T17:52:15Z",
  "registered": "2026-10-28T15:35:00Z",
  "source": "picks",
  "bankroll": {
@@ -7,7 +7,7 @@
   "now": 82.55,
   "peak": 117.38,
   "drawdown": 0.2968,
-  "open": 0,
+  "open": 0.75,
   "path": [
    102.35,
    102.82,
@@ -412,7 +412,7 @@
   ]
  },
  "record": {
-  "n": 458,
+  "n": 459,
   "clvN": 458,
   "clvRet": -0.0084,
   "clvT": -1.77,
@@ -596,7 +596,7 @@
    "label": "CBB total",
    "sport": "cbb",
    "mk": "total",
-   "n": 97,
+   "n": 98,
    "clvN": 97,
    "clvRet": -0.0262,
    "clvT": -2.61,
@@ -718,7 +718,29 @@
    "yield": 0.3882
   }
  ],
- "open": [],
+ "open": [
+  {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401920386",
+   "k": "2026-12-13T18:00:00Z",
+   "slate": "cbb:2026-12-13",
+   "h": "Virginia Tech",
+   "a": "Radford",
+   "mk": "total",
+   "side": "over",
+   "line": 139.5,
+   "price": -126.0,
+   "bet": "over 139.5 -126",
+   "placed": "2026-12-13T17:51:59Z",
+   "stake": 0.75,
+   "edge": 8.1,
+   "ev": 0.0171,
+   "event": null,
+   "pass": false,
+   "close": 139.5
+  }
+ ],
  "recent": [
   {
    "rule": "cbb-total",
@@ -18253,7 +18275,28 @@
    "res": "l",
    "ret": -1.0,
    "profit": -1.25
+  },
+  {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401920386",
+   "k": "2026-12-13T18:00:00Z",
+   "slate": "cbb:2026-12-13",
+   "h": "Virginia Tech",
+   "a": "Radford",
+   "mk": "total",
+   "side": "over",
+   "line": 139.5,
+   "price": -126.0,
+   "bet": "over 139.5 -126",
+   "placed": "2026-12-13T17:51:59Z",
+   "stake": 0.75,
+   "edge": 8.1,
+   "ev": 0.0171,
+   "event": null,
+   "pass": false,
+   "close": 139.5
   }
  ],
- "checked": "2026-12-13T10:22:07Z"
+ "checked": "2026-12-13T17:52:15Z"
 }

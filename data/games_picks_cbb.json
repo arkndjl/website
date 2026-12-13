@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-13T17:47:55Z",
+ "asof": "2026-12-13T17:51:59Z",
  "recenter": {
-  "2026-12-13": 1.14
+  "2026-12-13": 1.15
  },
  "monitor": {
   "clocks": {
@@ -1929,29 +1929,50 @@
  },
  "model": {
   "asof": "2026-12-13T09:22:26Z",
-  "ageH": 8.4,
+  "ageH": 8.5,
   "stale": false
  },
- "picks": [],
- "paperPicks": [],
- "withdrawn": [],
- "board": [
+ "picks": [
   {
    "id": "401920386",
+   "espn": "401920386",
    "sport": "cbb",
    "kick": "2026-12-13T18:00:00Z",
    "home": "Virginia Tech",
    "away": "Radford",
    "mk": "total",
    "side": "over",
-   "line": 141.5,
-   "price": -103.0,
-   "edge": 6.2,
+   "line": 139.5,
+   "price": -126.0,
+   "p": 0.598,
+   "ev": 0.073,
+   "units": 0.75,
+   "edge": 8.1,
    "x": 6.5,
-   "why": "edge under 6.5 (tier: mixed)",
+   "pDU": 0.5671,
+   "evDU": 0.0171,
+   "fair": 140.33,
+   "bk": "poly",
+   "seg": "tier: mixed",
    "m": 19.9,
-   "tm": 147.7
-  },
+   "tm": 147.6,
+   "tmRaw": 148.8,
+   "flagged": "2026-12-13T17:51:59Z",
+   "betTo": 141.0,
+   "close": 139.5,
+   "now": {
+    "mk": "total",
+    "side": "over",
+    "line": 139.5,
+    "price": -126.0,
+    "ev": 0.074,
+    "units": 0.75
+   }
+  }
+ ],
+ "paperPicks": [],
+ "withdrawn": [],
+ "board": [
   {
    "id": "401920873",
    "sport": "cbb",
@@ -1961,12 +1982,12 @@
    "mk": "spread",
    "side": "home",
    "line": -3.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.6,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
    "m": -0.9,
-   "tm": 135.9
+   "tm": 135.8
   },
   {
    "id": "401912218",
@@ -1982,7 +2003,7 @@
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
    "m": -10.3,
-   "tm": 129.2
+   "tm": 129.1
   },
   {
    "id": "401920712",
@@ -1998,7 +2019,7 @@
    "x": 5.0,
    "why": "edge under 5 (line: <4)",
    "m": 1.9,
-   "tm": 155.5
+   "tm": 155.4
   },
   {
    "id": "401917972",
@@ -2014,7 +2035,7 @@
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
    "m": 14.2,
-   "tm": 140.7
+   "tm": 140.6
   },
   {
    "id": "401921705",
@@ -2030,7 +2051,7 @@
    "x": 4.0,
    "why": "edge under 4 (tier: power)",
    "m": 12.9,
-   "tm": 143.2
+   "tm": 143.1
   },
   {
    "id": "401921421",
@@ -2042,11 +2063,11 @@
    "side": "over",
    "line": 134.5,
    "price": -116.0,
-   "edge": 3.0,
+   "edge": 2.9,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
    "m": -3.8,
-   "tm": 137.5
+   "tm": 137.4
   },
   {
    "id": "401918983",
@@ -2062,7 +2083,23 @@
    "x": 5.0,
    "why": "edge under 5 (line: 4-9)",
    "m": 8.2,
-   "tm": 138.1
+   "tm": 138.0
+  },
+  {
+   "id": "401909779",
+   "sport": "cbb",
+   "kick": "2026-12-13T23:00:00Z",
+   "home": "Iowa State",
+   "away": "North Carolina Central",
+   "mk": "total",
+   "side": "under",
+   "line": 137.5,
+   "price": -121.0,
+   "edge": 3.4,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: under)",
+   "m": 38.1,
+   "tm": 134.1
   },
   {
    "id": "401921246",
@@ -2078,7 +2115,7 @@
    "x": 5.0,
    "why": "edge under 5 (line: 4-9)",
    "m": 7.1,
-   "tm": 132.9
+   "tm": 132.8
   },
   {
    "id": "401925053",
@@ -2094,7 +2131,7 @@
    "x": 5.0,
    "why": "edge under 5 (line: 4-9)",
    "m": 7.1,
-   "tm": 147.7
+   "tm": 147.6
   },
   {
    "id": "401917572",
@@ -2106,27 +2143,11 @@
    "side": "over",
    "line": 156.5,
    "price": -126.0,
-   "edge": 3.6,
+   "edge": 3.5,
    "x": 7.0,
    "why": "edge under 7",
    "m": 5.7,
-   "tm": 160.1
-  },
-  {
-   "id": "401909779",
-   "sport": "cbb",
-   "kick": "2026-12-13T23:00:00Z",
-   "home": "Iowa State",
-   "away": "North Carolina Central",
-   "mk": "total",
-   "side": "under",
-   "line": 137.5,
-   "price": -121.0,
-   "edge": 3.3,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 38.1,
-   "tm": 134.2
+   "tm": 160.0
   },
   {
    "id": "401921769",
@@ -2142,7 +2163,7 @@
    "x": 5.0,
    "why": "edge under 5 (role: dog)",
    "m": 36.2,
-   "tm": 131.5
+   "tm": 131.4
   },
   {
    "id": "401920352",
@@ -2154,11 +2175,27 @@
    "side": "over",
    "line": 154.5,
    "price": -116.0,
-   "edge": 2.9,
+   "edge": 2.8,
    "x": 7.0,
    "why": "edge under 7",
    "m": -3.4,
-   "tm": 157.4
+   "tm": 157.3
+  },
+  {
+   "id": "401906787",
+   "sport": "cbb",
+   "kick": "2026-12-13T19:00:00Z",
+   "home": "Georgia",
+   "away": "Alabama A&M",
+   "mk": "total",
+   "side": "under",
+   "line": 151.5,
+   "price": -104.0,
+   "edge": 2.5,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: under)",
+   "m": 29.3,
+   "tm": 149.0
   },
   {
    "id": "401917571",
@@ -2174,23 +2211,7 @@
    "x": 4.0,
    "why": "edge under 4 (venue: neutral)",
    "m": 3.0,
-   "tm": 145.2
-  },
-  {
-   "id": "401906787",
-   "sport": "cbb",
-   "kick": "2026-12-13T19:00:00Z",
-   "home": "Georgia",
-   "away": "Alabama A&M",
-   "mk": "total",
-   "side": "under",
-   "line": 151.5,
-   "price": -104.0,
-   "edge": 2.4,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 29.3,
-   "tm": 149.1
+   "tm": 145.1
   },
   {
    "id": "401929360",
@@ -2202,11 +2223,11 @@
    "side": "under",
    "line": 156.5,
    "price": -121.0,
-   "edge": 2.3,
+   "edge": 2.4,
    "x": 6.5,
    "why": "edge under 6.5 (side: under)",
    "m": 25.4,
-   "tm": 154.2
+   "tm": 154.1
   },
   {
    "id": "401921270",
@@ -2218,11 +2239,11 @@
    "side": "under",
    "line": 130.5,
    "price": -107.0,
-   "edge": 1.6,
+   "edge": 1.7,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
    "m": -1.0,
-   "tm": 128.9
+   "tm": 128.8
   },
   {
    "id": "401921890",
@@ -2238,7 +2259,7 @@
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
    "m": -10.4,
-   "tm": 145.9
+   "tm": 145.8
   },
   {
    "id": "401926832",
@@ -2254,7 +2275,7 @@
    "x": 5.0,
    "why": "edge under 5 (line: <4)",
    "m": -0.4,
-   "tm": 136.9
+   "tm": 136.8
   },
   {
    "id": "401920801",
@@ -2266,27 +2287,11 @@
    "side": "under",
    "line": 142.5,
    "price": -116.0,
-   "edge": 1.3,
+   "edge": 1.4,
    "x": 6.5,
    "why": "edge under 6.5 (side: under)",
    "m": 36.9,
-   "tm": 141.2
-  },
-  {
-   "id": "401921136",
-   "sport": "cbb",
-   "kick": "2026-12-13T19:00:00Z",
-   "home": "Texas Tech",
-   "away": "USC",
-   "mk": "total",
-   "side": "over",
-   "line": 144.5,
-   "price": -107.0,
-   "edge": 0.8,
-   "x": 5.0,
-   "why": "edge under 5 (tier: power)",
-   "m": 6.1,
-   "tm": 145.3
+   "tm": 141.1
   },
   {
    "id": "401927376",
@@ -2298,11 +2303,11 @@
    "side": "under",
    "line": 147.5,
    "price": -121.0,
-   "edge": 1.0,
+   "edge": 1.1,
    "x": 6.5,
    "why": "edge under 6.5 (side: under)",
    "m": 14.3,
-   "tm": 146.5
+   "tm": 146.4
   },
   {
    "id": "401920698",
@@ -2310,15 +2315,31 @@
    "kick": "2026-12-13T21:00:00Z",
    "home": "Vermont",
    "away": "Northeastern",
+   "mk": "spread",
+   "side": "home",
+   "line": 3.5,
+   "price": -112.0,
+   "edge": 0.8,
+   "x": 5.0,
+   "why": "edge under 5 (line: <4)",
+   "m": 4.3,
+   "tm": 147.3
+  },
+  {
+   "id": "401921136",
+   "sport": "cbb",
+   "kick": "2026-12-13T19:00:00Z",
+   "home": "Texas Tech",
+   "away": "USC",
    "mk": "total",
    "side": "over",
-   "line": 146.5,
-   "price": -107.0,
-   "edge": 0.9,
-   "x": 7.0,
-   "why": "edge under 7",
-   "m": 4.3,
-   "tm": 147.4
+   "line": 144.5,
+   "price": -112.0,
+   "edge": 0.7,
+   "x": 5.0,
+   "why": "edge under 5 (tier: power)",
+   "m": 6.1,
+   "tm": 145.2
   },
   {
    "id": "401920729",
@@ -2334,7 +2355,23 @@
    "x": 5.0,
    "why": "edge under 5 (tier: mixed)",
    "m": 33.9,
-   "tm": 132.3
+   "tm": 132.2
+  },
+  {
+   "id": "401919789",
+   "sport": "cbb",
+   "kick": "2026-12-13T22:00:00Z",
+   "home": "Fairfield",
+   "away": "Le Moyne",
+   "mk": "total",
+   "side": "under",
+   "line": 141.5,
+   "price": -121.0,
+   "edge": 0.1,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: under)",
+   "m": 7.5,
+   "tm": 141.4
   }
  ],
  "games": {
@@ -2354,8 +2391,8 @@
    "mk": "total",
    "side": "over",
    "line": 144.5,
-   "price": -107.0,
-   "edge": 0.8,
+   "price": -112.0,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "Texas Tech",
@@ -2377,21 +2414,22 @@
   "401920386": {
    "mk": "total",
    "side": "over",
-   "line": 141.5,
-   "price": -103.0,
-   "edge": 6.2,
-   "ev": null,
-   "units": 0.0,
+   "line": 139.5,
+   "price": -126.0,
+   "ev": 0.074,
+   "edge": 8.1,
+   "units": 0.75,
+   "bk": "poly",
    "home": "Virginia Tech",
    "away": "Radford",
-   "state": "under"
+   "state": "pick"
   },
   "401921421": {
    "mk": "total",
    "side": "over",
    "line": 134.5,
    "price": -116.0,
-   "edge": 3.0,
+   "edge": 2.9,
    "ev": null,
    "units": 0.0,
    "home": "North Texas",
@@ -2403,7 +2441,7 @@
    "side": "under",
    "line": 156.5,
    "price": -121.0,
-   "edge": 2.3,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "Arkansas",
@@ -2427,7 +2465,7 @@
    "side": "under",
    "line": 147.5,
    "price": -121.0,
-   "edge": 1.0,
+   "edge": 1.1,
    "ev": null,
    "units": 0.0,
    "home": "Illinois State",
@@ -2439,7 +2477,7 @@
    "side": "under",
    "line": 137.5,
    "price": -121.0,
-   "edge": 3.3,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "Iowa State",
@@ -2463,7 +2501,7 @@
    "side": "under",
    "line": 151.5,
    "price": -104.0,
-   "edge": 2.4,
+   "edge": 2.5,
    "ev": null,
    "units": 0.0,
    "home": "Georgia",
@@ -2487,7 +2525,7 @@
    "side": "over",
    "line": 154.5,
    "price": -116.0,
-   "edge": 2.9,
+   "edge": 2.8,
    "ev": null,
    "units": 0.0,
    "home": "Sacramento State",
@@ -2499,7 +2537,7 @@
    "side": "under",
    "line": 142.5,
    "price": -116.0,
-   "edge": 1.3,
+   "edge": 1.4,
    "ev": null,
    "units": 0.0,
    "home": "Auburn",
@@ -2531,11 +2569,11 @@
    "state": "under"
   },
   "401920698": {
-   "mk": "total",
-   "side": "over",
-   "line": 146.5,
-   "price": -107.0,
-   "edge": 0.9,
+   "mk": "spread",
+   "side": "home",
+   "line": 3.5,
+   "price": -112.0,
+   "edge": 0.8,
    "ev": null,
    "units": 0.0,
    "home": "Vermont",
@@ -2547,7 +2585,7 @@
    "side": "over",
    "line": 156.5,
    "price": -126.0,
-   "edge": 3.6,
+   "edge": 3.5,
    "ev": null,
    "units": 0.0,
    "home": "Portland",
@@ -2618,7 +2656,7 @@
    "mk": "spread",
    "side": "home",
    "line": -3.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.6,
    "ev": null,
    "units": 0.0,
@@ -2627,11 +2665,11 @@
    "state": "under"
   },
   "401919789": {
-   "mk": "spread",
-   "side": "away",
-   "line": 7.5,
-   "price": -126.0,
-   "edge": 0.0,
+   "mk": "total",
+   "side": "under",
+   "line": 141.5,
+   "price": -121.0,
+   "edge": 0.1,
    "ev": null,
    "units": 0.0,
    "home": "Fairfield",
@@ -2643,7 +2681,7 @@
    "side": "under",
    "line": 130.5,
    "price": -107.0,
-   "edge": 1.6,
+   "edge": 1.7,
    "ev": null,
    "units": 0.0,
    "home": "Loyola Maryland",
@@ -2703,7 +2741,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 40374,
+  "snapshots": 40379,
   "buckets": [
    {
     "when": "24h+",
@@ -2725,9 +2763,9 @@
    },
    {
     "when": "1-6h",
-    "clvN": 3046,
+    "clvN": 3047,
     "clvRet": -0.043,
-    "clvT": -41.68,
+    "clvT": -41.7,
     "clv": 0.04,
     "beat": 0.155,
     "still": 0.709
@@ -20097,6 +20135,34 @@
    "clvRet": -0.0948,
    "clv": 2.0,
    "beat": 1
+  },
+  {
+   "id": "401920386",
+   "espn": "401920386",
+   "sport": "cbb",
+   "kick": "2026-12-13T18:00:00Z",
+   "home": "Virginia Tech",
+   "away": "Radford",
+   "mk": "total",
+   "side": "over",
+   "line": 139.5,
+   "price": -126.0,
+   "p": 0.598,
+   "ev": 0.073,
+   "units": 0.75,
+   "edge": 8.1,
+   "x": 6.5,
+   "pDU": 0.5671,
+   "evDU": 0.0171,
+   "fair": 140.33,
+   "bk": "poly",
+   "seg": "tier: mixed",
+   "m": 19.9,
+   "tm": 147.6,
+   "tmRaw": 148.8,
+   "flagged": "2026-12-13T17:51:59Z",
+   "betTo": 141.0,
+   "close": 139.5
   }
  ],
  "withdrawnLog": [
@@ -22140,9 +22206,14 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-13T17:47:55Z",
+ "checked": "2026-12-13T17:51:59Z",
  "nightCap": {
   "cap": 40.0,
-  "nights": {}
+  "nights": {
+   "2026-12-13": {
+    "raw": 0.75,
+    "scale": 1.0
+   }
+  }
  }
 }

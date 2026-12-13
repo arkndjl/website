@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-13T17:47:49Z",
+ "asof": "2026-12-13T17:51:53Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -172,22 +172,6 @@
    "tm": 39.2
   },
   {
-   "id": "2026_14_KC_CIN",
-   "sport": "nfl",
-   "kick": "2026-12-13T18:00:00Z",
-   "home": "CIN",
-   "away": "KC",
-   "mk": "spread",
-   "side": "home",
-   "line": -2.5,
-   "price": -119.0,
-   "edge": 2.2,
-   "x": null,
-   "why": "spread market off",
-   "m": -0.3,
-   "tm": 47.5
-  },
-  {
    "id": "2026_14_LA_SF",
    "sport": "nfl",
    "kick": "2026-12-13T21:25:00Z",
@@ -202,6 +186,22 @@
    "why": "total market off",
    "m": 4.1,
    "tm": 48.7
+  },
+  {
+   "id": "2026_14_KC_CIN",
+   "sport": "nfl",
+   "kick": "2026-12-13T18:00:00Z",
+   "home": "CIN",
+   "away": "KC",
+   "mk": "total",
+   "side": "under",
+   "line": 49.5,
+   "price": -107.0,
+   "edge": 2.0,
+   "x": null,
+   "why": "total market off",
+   "m": -0.3,
+   "tm": 47.5
   },
   {
    "id": "2026_14_HOU_WAS",
@@ -346,11 +346,11 @@
    "state": "off"
   },
   "2026_14_KC_CIN": {
-   "mk": "spread",
-   "side": "home",
-   "line": -2.5,
-   "price": -119.0,
-   "edge": 2.2,
+   "mk": "total",
+   "side": "under",
+   "line": 49.5,
+   "price": -107.0,
+   "edge": 2.0,
    "ev": null,
    "units": 0.0,
    "home": "CIN",
@@ -506,43 +506,43 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 9308,
+  "snapshots": 9312,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 3618,
-    "clvRet": -0.0329,
-    "clvT": -24.49,
-    "clv": 0.31,
-    "beat": 0.338,
-    "still": 0.533
+    "clvRet": -0.0323,
+    "clvT": -24.11,
+    "clv": 0.32,
+    "beat": 0.349,
+    "still": 0.523
    },
    {
     "when": "6-24h",
-    "clvN": 580,
-    "clvRet": -0.0399,
-    "clvT": -13.22,
-    "clv": 0.19,
-    "beat": 0.241,
-    "still": 0.679
+    "clvN": 581,
+    "clvRet": -0.0389,
+    "clvT": -12.98,
+    "clv": 0.21,
+    "beat": 0.256,
+    "still": 0.664
    },
    {
     "when": "1-6h",
     "clvN": 214,
-    "clvRet": -0.0451,
-    "clvT": -9.83,
-    "clv": 0.06,
-    "beat": 0.136,
-    "still": 0.799
+    "clvRet": -0.0448,
+    "clvT": -9.79,
+    "clv": 0.07,
+    "beat": 0.14,
+    "still": 0.794
    },
    {
     "when": "<1h",
-    "clvN": 58,
-    "clvRet": -0.0636,
-    "clvT": -8.9,
-    "clv": 0.02,
-    "beat": 0.017,
-    "still": 0.983
+    "clvN": 60,
+    "clvRet": -0.0628,
+    "clvT": -9.03,
+    "clv": 0.05,
+    "beat": 0.05,
+    "still": 0.95
    }
   ]
  },
@@ -2922,9 +2922,14 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-13T17:47:49Z",
+ "checked": "2026-12-13T17:51:53Z",
  "nightCap": {
   "cap": 40.0,
-  "nights": {}
+  "nights": {
+   "2026-12-13": {
+    "raw": 0.75,
+    "scale": 1.0
+   }
+  }
  }
 }
