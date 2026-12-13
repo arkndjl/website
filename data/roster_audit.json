@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-13T22:05Z",
+ "asof": "2026-12-13T22:11Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -610,11 +610,11 @@
     },
     "static/data/nba-proj.json": {
      "flags": 5,
-     "rows": 518
+     "rows": 519
     },
     "static/data/nba-xpm/2027.json": {
      "flags": 5,
-     "rows": 492
+     "rows": 493
     },
     "static/data/pctl-nba.json": {
      "flags": 5,
@@ -899,17 +899,17 @@
    ],
    "joined": 0,
    "players": 613,
-   "rows": 2100
+   "rows": 2102
   },
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
      "flags": 17,
-     "rows": 2204
+     "rows": 2207
     },
     "static/data/nfl-fantasy.json": {
      "flags": 9,
-     "rows": 636
+     "rows": 635
     },
     "static/data/nfl-war.json": {
      "flags": 96,
@@ -924,7 +924,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 42,
+     "flags": 41,
      "rows": 1650
     }
    },
@@ -1141,7 +1141,7 @@
      },
      "pid": "17142",
      "player": "John Ojukwu",
-     "pos": "RT",
+     "pos": "LT",
      "rotowire": "FA",
      "site": "PHI"
     },
@@ -1362,6 +1362,42 @@
      "site": "PHI"
     },
     {
+     "d": "2026-12-01",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Dumped by Jets",
+     "kind": null,
+     "move": {
+      "d": "2026-10-07",
+      "head": "Signs with active roster",
+      "kind": "sign"
+     },
+     "pid": "18339",
+     "player": "Nate Lynn",
+     "pos": "EDGE",
+     "rotowire": "FA",
+     "site": "NYJ"
+    },
+    {
+     "d": "2026-10-21",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Released by Pittsburgh",
+     "kind": "waived",
+     "move": {
+      "d": "2026-10-21",
+      "head": "Released by Pittsburgh",
+      "kind": "waived"
+     },
+     "pid": "11994",
+     "player": "Rayshawn Jenkins",
+     "pos": "S",
+     "rotowire": "FA",
+     "site": "BAL"
+    },
+    {
      "d": "2026-11-24",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -1452,6 +1488,24 @@
      "site": "SF"
     },
     {
+     "d": "2026-11-11",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Signs to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-11",
+      "head": "Signs to practice squad",
+      "kind": "practice"
+     },
+     "pid": "12216",
+     "player": "David Moore",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "CAR"
+    },
+    {
      "d": "2026-11-14",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -1522,24 +1576,6 @@
      "pos": "DL",
      "rotowire": "FA",
      "site": "ARI"
-    },
-    {
-     "d": "2026-12-01",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Dumped by Jets",
-     "kind": null,
-     "move": {
-      "d": "2026-10-07",
-      "head": "Signs with active roster",
-      "kind": "sign"
-     },
-     "pid": "18339",
-     "player": "Nate Lynn",
-     "pos": "EDGE",
-     "rotowire": "FA",
-     "site": "NYJ"
     },
     {
      "d": "2026-12-05",
@@ -1614,22 +1650,22 @@
      "site": "DAL"
     },
     {
-     "d": "2026-10-21",
+     "d": "2026-11-28",
      "field": "t",
      "file": "static/data/nfl-war.json",
      "flag": "released",
-     "head": "Released by Pittsburgh",
+     "head": "Cut by Indy",
      "kind": "waived",
      "move": {
-      "d": "2026-10-21",
-      "head": "Released by Pittsburgh",
+      "d": "2026-11-28",
+      "head": "Cut by Indy",
       "kind": "waived"
      },
-     "pid": "11994",
-     "player": "Rayshawn Jenkins",
-     "pos": "S",
+     "pid": "19831",
+     "player": "Kenneth Harris",
+     "pos": "CB",
      "rotowire": "FA",
-     "site": "BAL"
+     "site": "IND"
     },
     {
      "d": "2026-11-03",
@@ -1866,24 +1902,6 @@
      "site": "ATL"
     },
     {
-     "d": "2026-09-28",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Reverts to Houston's practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-09-28",
-      "head": "Reverts to Houston's practice squad",
-      "kind": "practice"
-     },
-     "pid": "19326",
-     "player": "Lewis Bond",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "HOU"
-    },
-    {
      "d": "2026-12-12",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -1916,24 +1934,6 @@
      "pid": "17759",
      "player": "Caelen Carson",
      "pos": "CB",
-     "rotowire": "FA",
-     "site": "CAR"
-    },
-    {
-     "d": "2026-11-11",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Signs to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-11",
-      "head": "Signs to practice squad",
-      "kind": "practice"
-     },
-     "pid": "12216",
-     "player": "David Moore",
-     "pos": "WR",
      "rotowire": "FA",
      "site": "CAR"
     },
@@ -2298,6 +2298,24 @@
      "site": "KC"
     },
     {
+     "d": "2026-09-14",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Cut loose by Indianapolis",
+     "kind": "waived",
+     "move": {
+      "d": "2026-09-14",
+      "head": "Cut loose by Indianapolis",
+      "kind": "waived"
+     },
+     "pid": "19078",
+     "player": "Johnathan Edwards",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "IND"
+    },
+    {
      "d": "2026-11-09",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2442,24 +2460,6 @@
      "site": "NYG"
     },
     {
-     "d": "2026-11-16",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Reverts to Miami's practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-16",
-      "head": "Reverts to Miami's practice squad",
-      "kind": "practice"
-     },
-     "pid": "14421",
-     "player": "Jalen Reagor",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "MIA"
-    },
-    {
      "d": "2026-10-19",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2586,24 +2586,6 @@
      "site": "WAS"
     },
     {
-     "d": "2026-11-28",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Cut by Indy",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-28",
-      "head": "Cut by Indy",
-      "kind": "waived"
-     },
-     "pid": "19831",
-     "player": "Kenneth Harris",
-     "pos": "CB",
-     "rotowire": "FA",
-     "site": "IND"
-    },
-    {
      "d": "2026-12-07",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2638,6 +2620,24 @@
      "pos": "TE",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-09-28",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Reverts to Houston's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-09-28",
+      "head": "Reverts to Houston's practice squad",
+      "kind": "practice"
+     },
+     "pid": "19326",
+     "player": "Lewis Bond",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "HOU"
     },
     {
      "d": "2026-10-17",
@@ -2730,22 +2730,40 @@
      "site": "TB"
     },
     {
-     "d": "2026-09-14",
+     "d": "2026-11-16",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Reverts to Miami's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-16",
+      "head": "Reverts to Miami's practice squad",
+      "kind": "practice"
+     },
+     "pid": "14421",
+     "player": "Jalen Reagor",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "MIA"
+    },
+    {
+     "d": "2026-12-09",
      "field": "t",
      "file": "static/data/nfl-war.json",
      "flag": "released",
-     "head": "Cut loose by Indianapolis",
-     "kind": "waived",
+     "head": "Gets look from New Orleans",
+     "kind": null,
      "move": {
-      "d": "2026-09-14",
-      "head": "Cut loose by Indianapolis",
+      "d": "2026-11-17",
+      "head": "Cut by Baltimore",
       "kind": "waived"
      },
-     "pid": "19078",
-     "player": "Johnathan Edwards",
-     "pos": "CB",
+     "pid": "17921",
+     "player": "Harrison Mevis",
+     "pos": "K",
      "rotowire": "FA",
-     "site": "IND"
+     "site": "BAL"
     },
     {
      "d": "2026-11-16",
@@ -2856,24 +2874,6 @@
      "site": "PIT"
     },
     {
-     "d": "2026-12-01",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Released from PS",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-01",
-      "head": "Released from PS",
-      "kind": "waived"
-     },
-     "pid": "15379",
-     "player": "Elijah Mitchell",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "PHI"
-    },
-    {
      "d": "2026-12-07",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2892,24 +2892,6 @@
      "site": "PHI"
     },
     {
-     "d": "2026-12-09",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Gets look from New Orleans",
-     "kind": null,
-     "move": {
-      "d": "2026-11-17",
-      "head": "Cut by Baltimore",
-      "kind": "waived"
-     },
-     "pid": "17921",
-     "player": "Harrison Mevis",
-     "pos": "K",
-     "rotowire": "FA",
-     "site": "BAL"
-    },
-    {
      "d": "2026-11-21",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2926,6 +2908,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "GB"
+    },
+    {
+     "d": "2026-12-01",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Released from PS",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-01",
+      "head": "Released from PS",
+      "kind": "waived"
+     },
+     "pid": "15379",
+     "player": "Elijah Mitchell",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "PHI"
     },
     {
      "d": "2026-12-01",
@@ -2962,20 +2962,6 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "NO"
-    },
-    {
-     "d": "2026-12-13",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "moved",
-     "head": "Inactive with illness",
-     "kind": null,
-     "move": null,
-     "pid": "18504",
-     "player": "Cameron Williams",
-     "pos": "OL",
-     "rotowire": "ATL",
-     "site": "PHI"
     },
     {
      "d": "2026-10-26",
@@ -3860,6 +3846,42 @@
      "site": "PHI"
     },
     {
+     "d": "2026-12-01",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Dumped by Jets",
+     "kind": null,
+     "move": {
+      "d": "2026-10-07",
+      "head": "Signs with active roster",
+      "kind": "sign"
+     },
+     "pid": "18339",
+     "player": "Nate Lynn",
+     "pos": "EDGE",
+     "rotowire": "FA",
+     "site": "NYJ"
+    },
+    {
+     "d": "2026-10-21",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Released by Pittsburgh",
+     "kind": "waived",
+     "move": {
+      "d": "2026-10-21",
+      "head": "Released by Pittsburgh",
+      "kind": "waived"
+     },
+     "pid": "11994",
+     "player": "Rayshawn Jenkins",
+     "pos": "S",
+     "rotowire": "FA",
+     "site": "BAL"
+    },
+    {
      "d": "2026-11-24",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4040,24 +4062,6 @@
      "site": "ARI"
     },
     {
-     "d": "2026-12-01",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Dumped by Jets",
-     "kind": null,
-     "move": {
-      "d": "2026-10-07",
-      "head": "Signs with active roster",
-      "kind": "sign"
-     },
-     "pid": "18339",
-     "player": "Nate Lynn",
-     "pos": "EDGE",
-     "rotowire": "FA",
-     "site": "NYJ"
-    },
-    {
      "d": "2026-12-05",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4130,22 +4134,22 @@
      "site": "DAL"
     },
     {
-     "d": "2026-10-21",
+     "d": "2026-11-28",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
      "flag": "released",
-     "head": "Released by Pittsburgh",
+     "head": "Cut by Indy",
      "kind": "waived",
      "move": {
-      "d": "2026-10-21",
-      "head": "Released by Pittsburgh",
+      "d": "2026-11-28",
+      "head": "Cut by Indy",
       "kind": "waived"
      },
-     "pid": "11994",
-     "player": "Rayshawn Jenkins",
-     "pos": "S",
+     "pid": "19831",
+     "player": "Kenneth Harris",
+     "pos": "CB",
      "rotowire": "FA",
-     "site": "BAL"
+     "site": "IND"
     },
     {
      "d": "2026-11-03",
@@ -4398,24 +4402,6 @@
      "pos": "LB",
      "rotowire": "FA",
      "site": "ATL"
-    },
-    {
-     "d": "2026-09-28",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Reverts to Houston's practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-09-28",
-      "head": "Reverts to Houston's practice squad",
-      "kind": "practice"
-     },
-     "pid": "19326",
-     "player": "Lewis Bond",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "HOU"
     },
     {
      "d": "2026-12-12",
@@ -4814,6 +4800,24 @@
      "site": "KC"
     },
     {
+     "d": "2026-09-14",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Cut loose by Indianapolis",
+     "kind": "waived",
+     "move": {
+      "d": "2026-09-14",
+      "head": "Cut loose by Indianapolis",
+      "kind": "waived"
+     },
+     "pid": "19078",
+     "player": "Johnathan Edwards",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "IND"
+    },
+    {
      "d": "2026-12-07",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4976,24 +4980,6 @@
      "site": "NYG"
     },
     {
-     "d": "2026-11-16",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Reverts to Miami's practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-16",
-      "head": "Reverts to Miami's practice squad",
-      "kind": "practice"
-     },
-     "pid": "14421",
-     "player": "Jalen Reagor",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "MIA"
-    },
-    {
      "d": "2026-10-19",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -5120,24 +5106,6 @@
      "site": "WAS"
     },
     {
-     "d": "2026-11-28",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Cut by Indy",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-28",
-      "head": "Cut by Indy",
-      "kind": "waived"
-     },
-     "pid": "19831",
-     "player": "Kenneth Harris",
-     "pos": "CB",
-     "rotowire": "FA",
-     "site": "IND"
-    },
-    {
      "d": "2026-11-30",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -5154,6 +5122,24 @@
      "pos": "TE",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-09-28",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Reverts to Houston's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-09-28",
+      "head": "Reverts to Houston's practice squad",
+      "kind": "practice"
+     },
+     "pid": "19326",
+     "player": "Lewis Bond",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "HOU"
     },
     {
      "d": "2026-10-17",
@@ -5246,22 +5232,22 @@
      "site": "TB"
     },
     {
-     "d": "2026-09-14",
+     "d": "2026-11-16",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Cut loose by Indianapolis",
-     "kind": "waived",
+     "flag": "practice",
+     "head": "Reverts to Miami's practice squad",
+     "kind": "practice",
      "move": {
-      "d": "2026-09-14",
-      "head": "Cut loose by Indianapolis",
-      "kind": "waived"
+      "d": "2026-11-16",
+      "head": "Reverts to Miami's practice squad",
+      "kind": "practice"
      },
-     "pid": "19078",
-     "player": "Johnathan Edwards",
-     "pos": "CB",
+     "pid": "14421",
+     "player": "Jalen Reagor",
+     "pos": "WR",
      "rotowire": "FA",
-     "site": "IND"
+     "site": "MIA"
     },
     {
      "d": "2026-10-26",
@@ -5408,24 +5394,6 @@
      "site": "NO"
     },
     {
-     "d": "2026-11-30",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Dumped by Tennessee",
-     "kind": null,
-     "move": {
-      "d": "2026-11-28",
-      "head": "Signed to PS, elevated for Week 12",
-      "kind": "practice"
-     },
-     "pid": "14189",
-     "player": "Matthew Wright",
-     "pos": "K",
-     "rotowire": "FA",
-     "site": "TEN"
-    },
-    {
      "d": "2026-12-07",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -5444,40 +5412,22 @@
      "site": "NYG"
     },
     {
-     "d": "2026-11-16",
+     "d": "2026-11-30",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
      "flag": "practice",
-     "head": "Reverts to Miami's practice squad",
-     "kind": "practice",
+     "head": "Dumped by Tennessee",
+     "kind": null,
      "move": {
-      "d": "2026-11-16",
-      "head": "Reverts to Miami's practice squad",
+      "d": "2026-11-28",
+      "head": "Signed to PS, elevated for Week 12",
       "kind": "practice"
      },
-     "pid": "14421",
-     "player": "Jalen Reagor",
-     "pos": "WR",
+     "pid": "14189",
+     "player": "Matthew Wright",
+     "pos": "K",
      "rotowire": "FA",
-     "site": "MIA"
-    },
-    {
-     "d": "2026-12-07",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "14370",
-     "player": "AJ Dillon",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "PHI"
+     "site": "TEN"
     },
     {
      "d": "2026-12-07",
@@ -5516,6 +5466,24 @@
      "site": "SEA"
     },
     {
+     "d": "2026-11-16",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Reverts to Miami's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-16",
+      "head": "Reverts to Miami's practice squad",
+      "kind": "practice"
+     },
+     "pid": "14421",
+     "player": "Jalen Reagor",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "MIA"
+    },
+    {
      "d": "2026-12-07",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -5532,6 +5500,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "ARI"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "14370",
+     "player": "AJ Dillon",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "PHI"
     },
     {
      "d": "2026-12-12",
@@ -5572,7 +5558,7 @@
    ],
    "joined": 0,
    "players": 2399,
-   "rows": 8299
+   "rows": 8301
   },
   "nhl": {
    "by_file": {
