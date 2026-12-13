@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-12T23:37Z",
+ "asof": "2026-12-12T23:59Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -904,7 +904,7 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 13,
+     "flags": 15,
      "rows": 2180
     },
     "static/data/nfl-fantasy.json": {
@@ -912,11 +912,11 @@
      "rows": 636
     },
     "static/data/nfl-war.json": {
-     "flags": 97,
+     "flags": 96,
      "rows": 1909
     },
     "static/data/pctl-nfl.json": {
-     "flags": 95,
+     "flags": 94,
      "rows": 1836
     },
     "static/data/personnel/nfl.json": {
@@ -924,7 +924,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 42,
+     "flags": 43,
      "rows": 1650
     }
    },
@@ -1020,6 +1020,24 @@
      "site": "KC"
     },
     {
+     "d": "2026-12-12",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Gets waived Saturday",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-12",
+      "head": "Gets waived Saturday",
+      "kind": "waived"
+     },
+     "pid": "18645",
+     "player": "Theo Wease Jr.",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "LAC"
+    },
+    {
      "d": "2026-10-26",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
@@ -1072,6 +1090,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-12-12",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Cut loose by Giants",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-12",
+      "head": "Cut loose by Giants",
+      "kind": "waived"
+     },
+     "pid": "19655",
+     "player": "Greg Desrosiers Jr.",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "NYG"
     },
     {
      "d": "2026-08-31",
@@ -2082,6 +2118,24 @@
      "site": "BUF"
     },
     {
+     "d": "2026-12-12",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Gets waived Saturday",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-12",
+      "head": "Gets waived Saturday",
+      "kind": "waived"
+     },
+     "pid": "18645",
+     "player": "Theo Wease",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "LAC"
+    },
+    {
      "d": "2026-10-26",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2098,24 +2152,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "TEN"
-    },
-    {
-     "d": "2026-10-12",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Returns to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-10-12",
-      "head": "Returns to practice squad",
-      "kind": "practice"
-     },
-     "pid": "16333",
-     "player": "Deven Thompkins",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "LV"
     },
     {
      "d": "2026-10-26",
@@ -2458,24 +2494,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "JAX"
-    },
-    {
-     "d": "2026-12-07",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "18949",
-     "player": "Amar Johnson",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "LAC"
     },
     {
      "d": "2026-12-07",
@@ -3232,6 +3250,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "BAL"
+    },
+    {
+     "d": "2026-12-12",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "released",
+     "head": "Gets waived Saturday",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-12",
+      "head": "Gets waived Saturday",
+      "kind": "waived"
+     },
+     "pid": "18645",
+     "player": "Theo Wease",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "LAC"
     },
     {
      "d": "2026-10-28",
@@ -4620,6 +4656,24 @@
      "site": "BUF"
     },
     {
+     "d": "2026-12-12",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Gets waived Saturday",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-12",
+      "head": "Gets waived Saturday",
+      "kind": "waived"
+     },
+     "pid": "18645",
+     "player": "Theo Wease",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "LAC"
+    },
+    {
      "d": "2026-10-26",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4636,24 +4690,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "TEN"
-    },
-    {
-     "d": "2026-10-12",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Returns to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-10-12",
-      "head": "Returns to practice squad",
-      "kind": "practice"
-     },
-     "pid": "16333",
-     "player": "Deven Thompkins",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "LV"
     },
     {
      "d": "2026-10-26",
@@ -5014,24 +5050,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "JAX"
-    },
-    {
-     "d": "2026-12-07",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "18949",
-     "player": "Amar Johnson",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "LAC"
     },
     {
      "d": "2026-12-07",
@@ -5488,24 +5506,6 @@
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
      "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "18949",
-     "player": "Amar Johnson",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "LAC"
-    },
-    {
-     "d": "2026-12-07",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
      "head": "Back to practice squad",
      "kind": "practice",
      "move": {
@@ -5518,6 +5518,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "ARI"
+    },
+    {
+     "d": "2026-12-12",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "released",
+     "head": "Gets waived Saturday",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-12",
+      "head": "Gets waived Saturday",
+      "kind": "waived"
+     },
+     "pid": "18645",
+     "player": "Theo Wease Jr.",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "LAC"
     },
     {
      "d": "2026-12-07",
