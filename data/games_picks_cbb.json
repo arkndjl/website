@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-13T23:45:11Z",
+ "asof": "2026-12-13T23:51:36Z",
  "recenter": {
   "2026-12-13": 1.17,
-  "2026-12-14": 1.47
+  "2026-12-14": 0.98
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-13T23:12:34Z",
-  "ageH": 0.5,
+  "ageH": 0.7,
   "stale": false
  },
  "picks": [],
@@ -1944,14 +1944,14 @@
    "home": "Cincinnati",
    "away": "Stetson",
    "mk": "total",
-   "side": "over",
-   "line": 126.5,
-   "price": -2133.0,
-   "edge": 20.1,
-   "x": 5.0,
+   "side": "under",
+   "line": 179.5,
+   "price": -9900.0,
+   "edge": 32.4,
+   "x": 6.0,
    "why": "gap too big: a bad line",
    "m": 29.7,
-   "tm": 146.6
+   "tm": 147.1
   },
   {
    "id": "401917571",
@@ -1962,10 +1962,10 @@
    "mk": "spread",
    "side": "home",
    "line": -3.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 6.5,
    "x": 4.0,
-   "why": "no edge at -107",
+   "why": "no edge at -103",
    "m": 3.0,
    "tm": 145.1
   },
@@ -1979,11 +1979,11 @@
    "side": "over",
    "line": 129.5,
    "price": -137.0,
-   "edge": 4.8,
+   "edge": 5.3,
    "x": 5.0,
-   "why": "edge under 5 (total: low)",
+   "why": "no edge at -137",
    "m": 11.8,
-   "tm": 134.3
+   "tm": 134.8
   },
   {
    "id": "401920764",
@@ -1999,7 +1999,7 @@
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
    "m": 1.2,
-   "tm": 153.8
+   "tm": 154.3
   },
   {
    "id": "401911527",
@@ -2015,7 +2015,7 @@
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
    "m": 5.0,
-   "tm": 139.2
+   "tm": 139.7
   },
   {
    "id": "401921737",
@@ -2026,12 +2026,12 @@
    "mk": "total",
    "side": "over",
    "line": 152.5,
-   "price": -154.0,
-   "edge": 2.4,
+   "price": -137.0,
+   "edge": 2.9,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
    "m": 0.3,
-   "tm": 154.9
+   "tm": 155.4
   },
   {
    "id": "401925945",
@@ -2043,43 +2043,11 @@
    "side": "over",
    "line": 145.5,
    "price": -131.0,
-   "edge": 2.4,
+   "edge": 2.9,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
    "m": 2.1,
-   "tm": 147.9
-  },
-  {
-   "id": "401924924",
-   "sport": "cbb",
-   "kick": "2026-12-15T01:30:00Z",
-   "home": "Wyoming",
-   "away": "Winthrop",
-   "mk": "total",
-   "side": "over",
-   "line": 159.5,
-   "price": -137.0,
-   "edge": 1.8,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 20.5,
-   "tm": 161.3
-  },
-  {
-   "id": "401921890",
-   "sport": "cbb",
-   "kick": "2026-12-14T01:00:00Z",
-   "home": "Washington",
-   "away": "UCLA",
-   "mk": "spread",
-   "side": "away",
-   "line": -9.5,
-   "price": -116.0,
-   "edge": 0.8,
-   "x": 4.0,
-   "why": "edge under 4 (game: conference)",
-   "m": -10.3,
-   "tm": 145.8
+   "tm": 148.4
   },
   {
    "id": "401917573",
@@ -2091,11 +2059,43 @@
    "side": "over",
    "line": 153.5,
    "price": -131.0,
-   "edge": 0.9,
+   "edge": 1.4,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
    "m": -4.5,
-   "tm": 154.4
+   "tm": 154.9
+  },
+  {
+   "id": "401924924",
+   "sport": "cbb",
+   "kick": "2026-12-15T01:30:00Z",
+   "home": "Wyoming",
+   "away": "Winthrop",
+   "mk": "total",
+   "side": "over",
+   "line": 160.5,
+   "price": -121.0,
+   "edge": 1.3,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 20.5,
+   "tm": 161.8
+  },
+  {
+   "id": "401921890",
+   "sport": "cbb",
+   "kick": "2026-12-14T01:00:00Z",
+   "home": "Washington",
+   "away": "UCLA",
+   "mk": "spread",
+   "side": "away",
+   "line": -9.5,
+   "price": -112.0,
+   "edge": 0.8,
+   "x": 4.0,
+   "why": "edge under 4 (game: conference)",
+   "m": -10.3,
+   "tm": 145.8
   },
   {
    "id": "401921730",
@@ -2103,15 +2103,15 @@
    "kick": "2026-12-15T03:00:00Z",
    "home": "Stanford",
    "away": "Northern Colorado",
-   "mk": "spread",
-   "side": "away",
-   "line": 22.5,
-   "price": -131.0,
-   "edge": 0.6,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
+   "mk": "total",
+   "side": "over",
+   "line": 139.5,
+   "price": -137.0,
+   "edge": 1.0,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
    "m": 21.9,
-   "tm": 140.0
+   "tm": 140.5
   },
   {
    "id": "401922235",
@@ -2123,11 +2123,11 @@
    "side": "over",
    "line": 166.5,
    "price": -121.0,
-   "edge": 0.2,
+   "edge": 0.7,
    "x": 7.0,
    "why": "edge under 7",
    "m": -4.4,
-   "tm": 166.7
+   "tm": 167.2
   }
  ],
  "games": {
@@ -2135,7 +2135,7 @@
    "mk": "spread",
    "side": "away",
    "line": -9.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -2147,7 +2147,7 @@
    "mk": "spread",
    "side": "home",
    "line": -3.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 6.5,
    "ev": null,
    "units": 0.0,
@@ -2159,8 +2159,8 @@
    "mk": "total",
    "side": "over",
    "line": 152.5,
-   "price": -154.0,
-   "edge": 2.4,
+   "price": -137.0,
+   "edge": 2.9,
    "ev": null,
    "units": 0.0,
    "home": "Oregon State",
@@ -2172,7 +2172,7 @@
    "side": "over",
    "line": 153.5,
    "price": -131.0,
-   "edge": 0.9,
+   "edge": 1.4,
    "ev": null,
    "units": 0.0,
    "home": "McNeese",
@@ -2193,10 +2193,10 @@
   },
   "401921750": {
    "mk": "total",
-   "side": "over",
-   "line": 126.5,
-   "price": -2133.0,
-   "edge": 20.1,
+   "side": "under",
+   "line": 179.5,
+   "price": -9900.0,
+   "edge": 32.4,
    "ev": null,
    "units": 0.0,
    "home": "Cincinnati",
@@ -2206,9 +2206,9 @@
   "401924924": {
    "mk": "total",
    "side": "over",
-   "line": 159.5,
-   "price": -137.0,
-   "edge": 1.8,
+   "line": 160.5,
+   "price": -121.0,
+   "edge": 1.3,
    "ev": null,
    "units": 0.0,
    "home": "Wyoming",
@@ -2216,11 +2216,11 @@
    "state": "under"
   },
   "401921730": {
-   "mk": "spread",
-   "side": "away",
-   "line": 22.5,
-   "price": -131.0,
-   "edge": 0.6,
+   "mk": "total",
+   "side": "over",
+   "line": 139.5,
+   "price": -137.0,
+   "edge": 1.0,
    "ev": null,
    "units": 0.0,
    "home": "Stanford",
@@ -2232,7 +2232,7 @@
    "side": "over",
    "line": 129.5,
    "price": -137.0,
-   "edge": 4.8,
+   "edge": 5.3,
    "ev": null,
    "units": 0.0,
    "home": "UT Martin",
@@ -2244,7 +2244,7 @@
    "side": "over",
    "line": 166.5,
    "price": -121.0,
-   "edge": 0.2,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "Sacred Heart",
@@ -2256,7 +2256,7 @@
    "side": "over",
    "line": 145.5,
    "price": -131.0,
-   "edge": 2.4,
+   "edge": 2.9,
    "ev": null,
    "units": 0.0,
    "home": "Utah Tech",
@@ -2328,7 +2328,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 40425,
+  "snapshots": 40432,
   "buckets": [
    {
     "when": "24h+",
@@ -2359,12 +2359,12 @@
    },
    {
     "when": "<1h",
-    "clvN": 483,
+    "clvN": 484,
     "clvRet": -0.0482,
-    "clvT": -31.39,
+    "clvT": -31.45,
     "clv": -0.04,
     "beat": 0.068,
-    "still": 0.83
+    "still": 0.831
    }
   ]
  },
@@ -21800,7 +21800,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-13T23:45:11Z",
+ "checked": "2026-12-13T23:51:36Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
