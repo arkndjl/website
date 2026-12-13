@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-13T05:10Z",
+ "asof": "2026-12-13T06:24Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -5563,7 +5563,7 @@
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
-     "flags": 0,
+     "flags": 1,
      "rows": 640
     },
     "static/data/lines/nhl.json": {
@@ -5584,6 +5584,24 @@
     }
    },
    "flags": [
+    {
+     "d": "2026-12-12",
+     "field": "depth",
+     "file": "static/data/depth/nhl.json",
+     "flag": "minors",
+     "head": "Returned to AHL",
+     "kind": "down",
+     "move": {
+      "d": "2026-12-12",
+      "head": "Returned to AHL",
+      "kind": "down"
+     },
+     "pid": "7048",
+     "player": "Maros Jedlicka",
+     "pos": "LW",
+     "rotowire": "COL",
+     "site": "COL"
+    },
     {
      "d": "2026-12-07",
      "field": "tm",
