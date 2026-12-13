@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-13T17:43:44Z",
+ "asof": "2026-12-13T17:47:55Z",
  "recenter": {
   "2026-12-13": 1.14
  },
@@ -1945,7 +1945,7 @@
    "mk": "total",
    "side": "over",
    "line": 141.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 6.2,
    "x": 6.5,
    "why": "edge under 6.5 (tier: mixed)",
@@ -1977,7 +1977,7 @@
    "mk": "spread",
    "side": "home",
    "line": -13.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 3.2,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2273,22 +2273,6 @@
    "tm": 141.2
   },
   {
-   "id": "401919789",
-   "sport": "cbb",
-   "kick": "2026-12-13T22:00:00Z",
-   "home": "Fairfield",
-   "away": "Le Moyne",
-   "mk": "spread",
-   "side": "home",
-   "line": 6.5,
-   "price": -126.0,
-   "edge": 1.0,
-   "x": 5.0,
-   "why": "edge under 5 (line: 4-9)",
-   "m": 7.5,
-   "tm": 141.5
-  },
-  {
    "id": "401921136",
    "sport": "cbb",
    "kick": "2026-12-13T19:00:00Z",
@@ -2335,6 +2319,22 @@
    "why": "edge under 7",
    "m": 4.3,
    "tm": 147.4
+  },
+  {
+   "id": "401920729",
+   "sport": "cbb",
+   "kick": "2026-12-13T23:00:00Z",
+   "home": "Iowa",
+   "away": "Western Illinois",
+   "mk": "spread",
+   "side": "home",
+   "line": 33.5,
+   "price": -112.0,
+   "edge": 0.4,
+   "x": 5.0,
+   "why": "edge under 5 (tier: mixed)",
+   "m": 33.9,
+   "tm": 132.3
   }
  ],
  "games": {
@@ -2378,7 +2378,7 @@
    "mk": "total",
    "side": "over",
    "line": 141.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 6.2,
    "ev": null,
    "units": 0.0,
@@ -2570,7 +2570,7 @@
    "mk": "spread",
    "side": "home",
    "line": -13.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 3.2,
    "ev": null,
    "units": 0.0,
@@ -2628,10 +2628,10 @@
   },
   "401919789": {
    "mk": "spread",
-   "side": "home",
-   "line": 6.5,
+   "side": "away",
+   "line": 7.5,
    "price": -126.0,
-   "edge": 1.0,
+   "edge": 0.0,
    "ev": null,
    "units": 0.0,
    "home": "Fairfield",
@@ -2703,7 +2703,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 40371,
+  "snapshots": 40374,
   "buckets": [
    {
     "when": "24h+",
@@ -2725,9 +2725,9 @@
    },
    {
     "when": "1-6h",
-    "clvN": 3045,
+    "clvN": 3046,
     "clvRet": -0.043,
-    "clvT": -41.67,
+    "clvT": -41.68,
     "clv": 0.04,
     "beat": 0.155,
     "still": 0.709
@@ -22140,7 +22140,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-13T17:43:44Z",
+ "checked": "2026-12-13T17:47:55Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
