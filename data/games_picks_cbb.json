@@ -1,9 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-13T22:13:37Z",
+ "asof": "2026-12-13T23:16:09Z",
  "recenter": {
-  "2026-12-13": 1.12
+  "2026-12-13": 1.17,
+  "2026-12-14": 1.46
  },
  "monitor": {
   "clocks": {
@@ -1928,45 +1929,125 @@
   }
  },
  "model": {
-  "asof": "2026-12-13T09:22:26Z",
-  "ageH": 12.9,
-  "stale": true
+  "asof": "2026-12-13T23:12:34Z",
+  "ageH": 0.1,
+  "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
   {
-   "id": "401920729",
+   "id": "401921750",
    "sport": "cbb",
-   "kick": "2026-12-13T23:00:00Z",
-   "home": "Iowa",
-   "away": "Western Illinois",
-   "mk": "spread",
-   "side": "home",
-   "line": 31.5,
-   "price": -107.0,
-   "edge": 2.4,
+   "kick": "2026-12-15T00:00:00Z",
+   "home": "Cincinnati",
+   "away": "Stetson",
+   "mk": "total",
+   "side": "over",
+   "line": 126.5,
+   "price": -2133.0,
+   "edge": 20.1,
    "x": 5.0,
-   "why": "edge under 5 (tier: mixed)",
-   "m": 33.9,
-   "tm": 132.3
+   "why": "gap too big: a bad line",
+   "m": 29.7,
+   "tm": 146.6
   },
   {
-   "id": "401909779",
+   "id": "401926737",
    "sport": "cbb",
-   "kick": "2026-12-13T23:00:00Z",
-   "home": "Iowa State",
-   "away": "North Carolina Central",
+   "kick": "2026-12-15T00:00:00Z",
+   "home": "UT Martin",
+   "away": "Northwestern State",
    "mk": "total",
-   "side": "under",
-   "line": 136.5,
-   "price": -116.0,
-   "edge": 2.3,
+   "side": "over",
+   "line": 129.5,
+   "price": -137.0,
+   "edge": 4.8,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
-   "m": 38.1,
-   "tm": 134.2
+   "m": 11.8,
+   "tm": 134.3
+  },
+  {
+   "id": "401920764",
+   "sport": "cbb",
+   "kick": "2026-12-15T00:30:00Z",
+   "home": "Belmont",
+   "away": "Charleston",
+   "mk": "spread",
+   "side": "home",
+   "line": -1.5,
+   "price": -154.0,
+   "edge": 2.7,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 1.2,
+   "tm": 153.8
+  },
+  {
+   "id": "401911527",
+   "sport": "cbb",
+   "kick": "2026-12-15T02:00:00Z",
+   "home": "UC Davis",
+   "away": "California Baptist",
+   "mk": "spread",
+   "side": "home",
+   "line": 2.5,
+   "price": -121.0,
+   "edge": 2.5,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 5.0,
+   "tm": 139.2
+  },
+  {
+   "id": "401921737",
+   "sport": "cbb",
+   "kick": "2026-12-15T03:00:00Z",
+   "home": "Oregon State",
+   "away": "Arizona State",
+   "mk": "total",
+   "side": "over",
+   "line": 152.5,
+   "price": -161.0,
+   "edge": 2.4,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 0.3,
+   "tm": 154.9
+  },
+  {
+   "id": "401924924",
+   "sport": "cbb",
+   "kick": "2026-12-15T01:30:00Z",
+   "home": "Wyoming",
+   "away": "Winthrop",
+   "mk": "total",
+   "side": "over",
+   "line": 159.5,
+   "price": -137.0,
+   "edge": 1.8,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 20.5,
+   "tm": 161.3
+  },
+  {
+   "id": "401925945",
+   "sport": "cbb",
+   "kick": "2026-12-15T02:00:00Z",
+   "home": "Utah Tech",
+   "away": "Denver",
+   "mk": "total",
+   "side": "over",
+   "line": 146.5,
+   "price": -116.0,
+   "edge": 1.4,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 2.1,
+   "tm": 147.9
   },
   {
    "id": "401921890",
@@ -1978,11 +2059,43 @@
    "side": "away",
    "line": -9.5,
    "price": -116.0,
-   "edge": 0.9,
+   "edge": 0.8,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
-   "m": -10.4,
-   "tm": 145.9
+   "m": -10.3,
+   "tm": 145.8
+  },
+  {
+   "id": "401917573",
+   "sport": "cbb",
+   "kick": "2026-12-15T02:00:00Z",
+   "home": "McNeese",
+   "away": "Santa Clara",
+   "mk": "total",
+   "side": "over",
+   "line": 153.5,
+   "price": -131.0,
+   "edge": 0.9,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": -4.5,
+   "tm": 154.4
+  },
+  {
+   "id": "401921730",
+   "sport": "cbb",
+   "kick": "2026-12-15T03:00:00Z",
+   "home": "Stanford",
+   "away": "Northern Colorado",
+   "mk": "spread",
+   "side": "away",
+   "line": 22.5,
+   "price": -131.0,
+   "edge": 0.6,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 21.9,
+   "tm": 140.0
   },
   {
    "id": "401917571",
@@ -1998,7 +2111,23 @@
    "x": 4.0,
    "why": "edge under 4 (venue: neutral)",
    "m": 3.0,
-   "tm": 145.2
+   "tm": 145.1
+  },
+  {
+   "id": "401922235",
+   "sport": "cbb",
+   "kick": "2026-12-14T16:00:00Z",
+   "home": "Sacred Heart",
+   "away": "Queens University",
+   "mk": "total",
+   "side": "over",
+   "line": 166.5,
+   "price": -121.0,
+   "edge": 0.2,
+   "x": 7.0,
+   "why": "edge under 7",
+   "m": -4.4,
+   "tm": 166.7
   }
  ],
  "games": {
@@ -2007,7 +2136,7 @@
    "side": "away",
    "line": -9.5,
    "price": -116.0,
-   "edge": 0.9,
+   "edge": 0.8,
    "ev": null,
    "units": 0.0,
    "home": "Washington",
@@ -2026,28 +2155,124 @@
    "away": "Loyola Marymount",
    "state": "under"
   },
-  "401909779": {
+  "401921737": {
    "mk": "total",
-   "side": "under",
-   "line": 136.5,
-   "price": -116.0,
-   "edge": 2.3,
-   "ev": null,
-   "units": 0.0,
-   "home": "Iowa State",
-   "away": "North Carolina Central",
-   "state": "under"
-  },
-  "401920729": {
-   "mk": "spread",
-   "side": "home",
-   "line": 31.5,
-   "price": -107.0,
+   "side": "over",
+   "line": 152.5,
+   "price": -161.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
-   "home": "Iowa",
-   "away": "Western Illinois",
+   "home": "Oregon State",
+   "away": "Arizona State",
+   "state": "under"
+  },
+  "401917573": {
+   "mk": "total",
+   "side": "over",
+   "line": 153.5,
+   "price": -131.0,
+   "edge": 0.9,
+   "ev": null,
+   "units": 0.0,
+   "home": "McNeese",
+   "away": "Santa Clara",
+   "state": "under"
+  },
+  "401920764": {
+   "mk": "spread",
+   "side": "home",
+   "line": -1.5,
+   "price": -154.0,
+   "edge": 2.7,
+   "ev": null,
+   "units": 0.0,
+   "home": "Belmont",
+   "away": "Charleston",
+   "state": "under"
+  },
+  "401921750": {
+   "mk": "total",
+   "side": "over",
+   "line": 126.5,
+   "price": -2133.0,
+   "edge": 20.1,
+   "ev": null,
+   "units": 0.0,
+   "home": "Cincinnati",
+   "away": "Stetson",
+   "state": "under"
+  },
+  "401924924": {
+   "mk": "total",
+   "side": "over",
+   "line": 159.5,
+   "price": -137.0,
+   "edge": 1.8,
+   "ev": null,
+   "units": 0.0,
+   "home": "Wyoming",
+   "away": "Winthrop",
+   "state": "under"
+  },
+  "401921730": {
+   "mk": "spread",
+   "side": "away",
+   "line": 22.5,
+   "price": -131.0,
+   "edge": 0.6,
+   "ev": null,
+   "units": 0.0,
+   "home": "Stanford",
+   "away": "Northern Colorado",
+   "state": "under"
+  },
+  "401926737": {
+   "mk": "total",
+   "side": "over",
+   "line": 129.5,
+   "price": -137.0,
+   "edge": 4.8,
+   "ev": null,
+   "units": 0.0,
+   "home": "UT Martin",
+   "away": "Northwestern State",
+   "state": "under"
+  },
+  "401922235": {
+   "mk": "total",
+   "side": "over",
+   "line": 166.5,
+   "price": -121.0,
+   "edge": 0.2,
+   "ev": null,
+   "units": 0.0,
+   "home": "Sacred Heart",
+   "away": "Queens University",
+   "state": "under"
+  },
+  "401925945": {
+   "mk": "total",
+   "side": "over",
+   "line": 146.5,
+   "price": -116.0,
+   "edge": 1.4,
+   "ev": null,
+   "units": 0.0,
+   "home": "Utah Tech",
+   "away": "Denver",
+   "state": "under"
+  },
+  "401911527": {
+   "mk": "spread",
+   "side": "home",
+   "line": 2.5,
+   "price": -121.0,
+   "edge": 2.5,
+   "ev": null,
+   "units": 0.0,
+   "home": "UC Davis",
+   "away": "California Baptist",
    "state": "under"
   }
  },
@@ -2103,7 +2328,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 40390,
+  "snapshots": 40401,
   "buckets": [
    {
     "when": "24h+",
@@ -21575,7 +21800,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-13T22:13:37Z",
+ "checked": "2026-12-13T23:16:09Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
