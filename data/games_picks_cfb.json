@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-13T21:45:14Z",
+ "asof": "2026-12-13T22:03:31Z",
  "recenter": {
-  "week": 1.08
+  "week": 1.09
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-13",
-  "ageH": -2.2,
+  "ageH": -1.9,
   "stale": false
  },
  "picks": [],
@@ -301,7 +301,7 @@
    "mk": "total",
    "side": "under",
    "line": 65.5,
-   "price": -108.0,
+   "price": -104.0,
    "edge": 8.0,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -525,7 +525,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -123.0,
+   "price": -119.0,
    "edge": 10.8,
    "x": null,
    "why": "spread market off",
@@ -613,6 +613,22 @@
    "tm": 50.4
   },
   {
+   "id": "401874409",
+   "sport": "cfb",
+   "kick": "2026-12-22T18:30:00.000Z",
+   "home": "Miami (OH)",
+   "away": "Delaware",
+   "mk": "spread",
+   "side": "home",
+   "line": -3.0,
+   "price": -118.0,
+   "edge": 6.2,
+   "x": null,
+   "why": "spread market off",
+   "m": 3.2,
+   "tm": 51.7
+  },
+  {
    "id": "401874428",
    "sport": "cfb",
    "kick": "2026-12-30T20:00:00.000Z",
@@ -627,22 +643,6 @@
    "why": "spread market off",
    "m": -2.8,
    "tm": 47.8
-  },
-  {
-   "id": "401874409",
-   "sport": "cfb",
-   "kick": "2026-12-22T18:30:00.000Z",
-   "home": "Miami (OH)",
-   "away": "Delaware",
-   "mk": "spread",
-   "side": "home",
-   "line": -2.5,
-   "price": -104.0,
-   "edge": 5.7,
-   "x": null,
-   "why": "spread market off",
-   "m": 3.2,
-   "tm": 51.7
   },
   {
    "id": "401874429",
@@ -874,7 +874,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -123.0,
+   "price": -119.0,
    "edge": 10.8,
    "ev": null,
    "units": 0.0,
@@ -981,9 +981,9 @@
   "401874404": {
    "mk": "spread",
    "side": "away",
-   "line": 10.5,
-   "price": -101.0,
-   "edge": 0.8,
+   "line": 13.5,
+   "price": -129.0,
+   "edge": 3.8,
    "ev": null,
    "units": 0.0,
    "home": "North Texas",
@@ -1006,7 +1006,7 @@
    "mk": "total",
    "side": "under",
    "line": 65.5,
-   "price": -108.0,
+   "price": -104.0,
    "edge": 8.0,
    "ev": null,
    "units": 0.0,
@@ -1101,9 +1101,9 @@
   "401874409": {
    "mk": "spread",
    "side": "home",
-   "line": -2.5,
-   "price": -104.0,
-   "edge": 5.7,
+   "line": -3.0,
+   "price": -118.0,
+   "edge": 6.2,
    "ev": null,
    "units": 0.0,
    "home": "Miami (OH)",
@@ -1199,16 +1199,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 33555,
+  "snapshots": 33565,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 6804,
-    "clvRet": -0.0136,
-    "clvT": -8.16,
+    "clvN": 6808,
+    "clvRet": -0.0138,
+    "clvT": -8.32,
     "clv": 1.0,
-    "beat": 0.46,
-    "still": 0.3
+    "beat": 0.457,
+    "still": 0.304
    },
    {
     "when": "6-24h",
@@ -5982,7 +5982,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-13T21:45:14Z",
+ "checked": "2026-12-13T22:03:31Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-13T21:45:26Z",
+ "asof": "2026-12-13T22:03:37Z",
  "recenter": {
-  "2026-12-13": 1.15
+  "2026-12-13": 1.12
  },
  "monitor": {
   "clocks": {
@@ -1829,37 +1829,37 @@
     }
    },
    "total | tier: mixed": {
-    "n": 3,
-    "window": 3,
-    "mean": -0.0831,
-    "t": -3.42,
+    "n": 4,
+    "window": 4,
+    "mean": -0.0881,
+    "t": -4.92,
     "p": null,
-    "days": 3,
+    "days": 4,
     "sd": 0.1575,
-    "cusum": 0.77,
-    "cusumMax": 0.77,
+    "cusum": 0.86,
+    "cusumMax": 0.86,
     "h": 10.0,
     "rho": 0.306,
     "edge": {
-     "cusum": 0.22,
-     "cusumMax": 0.22,
+     "cusum": 0.28,
+     "cusumMax": 0.28,
      "h": 4.595
     },
     "stop": false,
     "why": "",
     "drift": {
      "mu1": 0.0229,
-     "n": 3,
+     "n": 4,
      "sd": 0.1575,
      "rho": 0.306,
      "lo": -2.944,
      "hi": 2.944,
      "state": "watching",
      "at": null,
-     "llr": -0.223,
-     "info": 0.06,
-     "real": -3.009,
-     "realSe": 3.969,
+     "llr": -0.283,
+     "info": 0.08,
+     "real": -2.841,
+     "realSe": 3.437,
      "need": 278
     }
    },
@@ -1906,52 +1906,36 @@
   "since": "2026-11-11T20:00:00Z",
   "why": null,
   "pooled": {
-   "n": 442,
-   "days": 28,
-   "llr": -0.986,
+   "n": 443,
+   "days": 29,
+   "llr": -1.119,
    "lo": -2.944,
    "hi": 2.944,
    "state": "paused",
    "at": "2026-11-16",
    "sd": 0.12,
    "rho": 0.05,
-   "real": 0.166,
+   "real": 0.161,
    "realSe": 0.192,
-   "clvRet": -0.0017,
+   "clvRet": -0.0019,
    "evDU": 0.0227
   },
   "back": {
-   "n": 323,
-   "clvRet": 0.0117,
-   "t": 1.73,
-   "days": 25
+   "n": 324,
+   "clvRet": 0.0114,
+   "t": 1.7,
+   "days": 26
   }
  },
  "model": {
   "asof": "2026-12-13T09:22:26Z",
-  "ageH": 12.4,
+  "ageH": 12.7,
   "stale": true
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401921270",
-   "sport": "cbb",
-   "kick": "2026-12-13T22:00:00Z",
-   "home": "Loyola Maryland",
-   "away": "Central Connecticut",
-   "mk": "total",
-   "side": "under",
-   "line": 131.5,
-   "price": -116.0,
-   "edge": 2.6,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": -1.0,
-   "tm": 128.9
-  },
   {
    "id": "401920729",
    "sport": "cbb",
@@ -1977,44 +1961,12 @@
    "mk": "total",
    "side": "under",
    "line": 136.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.3,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
    "m": 38.1,
    "tm": 134.2
-  },
-  {
-   "id": "401917571",
-   "sport": "cbb",
-   "kick": "2026-12-14T00:00:00Z",
-   "home": "McNeese",
-   "away": "Loyola Marymount",
-   "mk": "spread",
-   "side": "away",
-   "line": 4.5,
-   "price": -121.0,
-   "edge": 1.5,
-   "x": 4.0,
-   "why": "edge under 4 (venue: neutral)",
-   "m": 3.0,
-   "tm": 145.2
-  },
-  {
-   "id": "401920352",
-   "sport": "cbb",
-   "kick": "2026-12-13T22:00:00Z",
-   "home": "Sacramento State",
-   "away": "Pepperdine",
-   "mk": "total",
-   "side": "over",
-   "line": 155.5,
-   "price": -112.0,
-   "edge": 1.9,
-   "x": 7.0,
-   "why": "edge under 7",
-   "m": -3.4,
-   "tm": 157.4
   },
   {
    "id": "401921890",
@@ -2033,52 +1985,20 @@
    "tm": 145.9
   },
   {
-   "id": "401919789",
+   "id": "401917571",
    "sport": "cbb",
-   "kick": "2026-12-13T22:00:00Z",
-   "home": "Fairfield",
-   "away": "Le Moyne",
+   "kick": "2026-12-14T00:00:00Z",
+   "home": "McNeese",
+   "away": "Loyola Marymount",
    "mk": "spread",
-   "side": "home",
-   "line": 6.5,
-   "price": -112.0,
-   "edge": 1.0,
-   "x": 5.0,
-   "why": "edge under 5 (line: 4-9)",
-   "m": 7.5,
-   "tm": 141.5
-  },
-  {
-   "id": "401929360",
-   "sport": "cbb",
-   "kick": "2026-12-13T22:00:00Z",
-   "home": "Arkansas",
-   "away": "UT Arlington",
-   "mk": "spread",
-   "side": "home",
-   "line": 24.5,
-   "price": -116.0,
-   "edge": 0.9,
-   "x": 5.0,
-   "why": "edge under 5 (tier: mixed)",
-   "m": 25.4,
-   "tm": 154.2
-  },
-  {
-   "id": "401927376",
-   "sport": "cbb",
-   "kick": "2026-12-13T22:00:00Z",
-   "home": "Illinois State",
-   "away": "North Dakota State",
-   "mk": "total",
-   "side": "under",
-   "line": 147.5,
-   "price": -121.0,
-   "edge": 1.0,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: under)",
-   "m": 14.3,
-   "tm": 146.5
+   "side": "away",
+   "line": 3.5,
+   "price": -107.0,
+   "edge": 0.5,
+   "x": 4.0,
+   "why": "edge under 4 (venue: neutral)",
+   "m": 3.0,
+   "tm": 145.2
   }
  ],
  "games": {
@@ -2094,64 +2014,28 @@
    "away": "UCLA",
    "state": "under"
   },
-  "401929360": {
-   "mk": "spread",
-   "side": "home",
-   "line": 24.5,
-   "price": -116.0,
-   "edge": 0.9,
-   "ev": null,
-   "units": 0.0,
-   "home": "Arkansas",
-   "away": "UT Arlington",
-   "state": "under"
-  },
   "401917571": {
    "mk": "spread",
    "side": "away",
-   "line": 4.5,
-   "price": -121.0,
-   "edge": 1.5,
+   "line": 3.5,
+   "price": -107.0,
+   "edge": 0.5,
    "ev": null,
    "units": 0.0,
    "home": "McNeese",
    "away": "Loyola Marymount",
    "state": "under"
   },
-  "401927376": {
-   "mk": "total",
-   "side": "under",
-   "line": 147.5,
-   "price": -121.0,
-   "edge": 1.0,
-   "ev": null,
-   "units": 0.0,
-   "home": "Illinois State",
-   "away": "North Dakota State",
-   "state": "under"
-  },
   "401909779": {
    "mk": "total",
    "side": "under",
    "line": 136.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
    "home": "Iowa State",
    "away": "North Carolina Central",
-   "state": "under"
-  },
-  "401920352": {
-   "mk": "total",
-   "side": "over",
-   "line": 155.5,
-   "price": -112.0,
-   "edge": 1.9,
-   "ev": null,
-   "units": 0.0,
-   "home": "Sacramento State",
-   "away": "Pepperdine",
    "state": "under"
   },
   "401920729": {
@@ -2164,30 +2048,6 @@
    "units": 0.0,
    "home": "Iowa",
    "away": "Western Illinois",
-   "state": "under"
-  },
-  "401919789": {
-   "mk": "spread",
-   "side": "home",
-   "line": 6.5,
-   "price": -112.0,
-   "edge": 1.0,
-   "ev": null,
-   "units": 0.0,
-   "home": "Fairfield",
-   "away": "Le Moyne",
-   "state": "under"
-  },
-  "401921270": {
-   "mk": "total",
-   "side": "under",
-   "line": 131.5,
-   "price": -116.0,
-   "edge": 2.6,
-   "ev": null,
-   "units": 0.0,
-   "home": "Loyola Maryland",
-   "away": "Central Connecticut",
    "state": "under"
   }
  },
@@ -2243,7 +2103,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 40388,
+  "snapshots": 40389,
   "buckets": [
    {
     "when": "24h+",
@@ -21715,7 +21575,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-13T21:45:26Z",
+ "checked": "2026-12-13T22:03:37Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
