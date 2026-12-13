@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-13T17:35:24Z",
+ "asof": "2026-12-13T17:40:15Z",
  "recenter": {
   "2026-12-13": 1.14
  },
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-13T09:22:26Z",
-  "ageH": 8.2,
+  "ageH": 8.3,
   "stale": false
  },
  "picks": [],
@@ -2169,7 +2169,7 @@
    "mk": "spread",
    "side": "away",
    "line": 4.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.5,
    "x": 4.0,
    "why": "edge under 4 (venue: neutral)",
@@ -2273,6 +2273,22 @@
    "tm": 141.2
   },
   {
+   "id": "401919789",
+   "sport": "cbb",
+   "kick": "2026-12-13T22:00:00Z",
+   "home": "Fairfield",
+   "away": "Le Moyne",
+   "mk": "spread",
+   "side": "home",
+   "line": 6.5,
+   "price": -126.0,
+   "edge": 1.0,
+   "x": 5.0,
+   "why": "edge under 5 (line: 4-9)",
+   "m": 7.5,
+   "tm": 141.5
+  },
+  {
    "id": "401921136",
    "sport": "cbb",
    "kick": "2026-12-13T19:00:00Z",
@@ -2319,22 +2335,6 @@
    "why": "edge under 7",
    "m": 4.3,
    "tm": 147.4
-  },
-  {
-   "id": "401920729",
-   "sport": "cbb",
-   "kick": "2026-12-13T23:00:00Z",
-   "home": "Iowa",
-   "away": "Western Illinois",
-   "mk": "spread",
-   "side": "home",
-   "line": 33.5,
-   "price": -112.0,
-   "edge": 0.4,
-   "x": 5.0,
-   "why": "edge under 5 (tier: mixed)",
-   "m": 33.9,
-   "tm": 132.3
   }
  ],
  "games": {
@@ -2414,7 +2414,7 @@
    "mk": "spread",
    "side": "away",
    "line": 4.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.5,
    "ev": null,
    "units": 0.0,
@@ -2628,10 +2628,10 @@
   },
   "401919789": {
    "mk": "spread",
-   "side": "away",
-   "line": 7.5,
+   "side": "home",
+   "line": 6.5,
    "price": -126.0,
-   "edge": 0.0,
+   "edge": 1.0,
    "ev": null,
    "units": 0.0,
    "home": "Fairfield",
@@ -2703,7 +2703,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 40364,
+  "snapshots": 40368,
   "buckets": [
    {
     "when": "24h+",
@@ -22140,7 +22140,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-13T17:35:24Z",
+ "checked": "2026-12-13T17:40:15Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
