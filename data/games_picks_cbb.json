@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-14T01:15:27Z",
+ "asof": "2026-12-14T02:41:33Z",
  "recenter": {
-  "2026-12-14": 1.31
+  "2026-12-14": 1.29
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-13T23:12:34Z",
-  "ageH": 2.0,
+  "ageH": 3.5,
   "stale": false
  },
  "picks": [],
@@ -1948,7 +1948,7 @@
    "price": -126.0,
    "edge": 5.0,
    "x": 5.0,
-   "why": "edge under 5 (total: low)",
+   "why": "no edge at -126",
    "m": 11.8,
    "tm": 134.5
   },
@@ -1961,7 +1961,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 2.7,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -1977,28 +1977,12 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -137.0,
+   "price": -131.0,
    "edge": 2.5,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
    "m": 5.0,
    "tm": 139.4
-  },
-  {
-   "id": "401925945",
-   "sport": "cbb",
-   "kick": "2026-12-15T02:00:00Z",
-   "home": "Utah Tech",
-   "away": "Denver",
-   "mk": "total",
-   "side": "over",
-   "line": 145.5,
-   "price": -131.0,
-   "edge": 2.6,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 2.1,
-   "tm": 148.1
   },
   {
    "id": "401921737",
@@ -2017,6 +2001,22 @@
    "tm": 155.1
   },
   {
+   "id": "401925945",
+   "sport": "cbb",
+   "kick": "2026-12-15T02:00:00Z",
+   "home": "Utah Tech",
+   "away": "Denver",
+   "mk": "total",
+   "side": "over",
+   "line": 146.5,
+   "price": -116.0,
+   "edge": 1.6,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 2.1,
+   "tm": 148.1
+  },
+  {
    "id": "401924924",
    "sport": "cbb",
    "kick": "2026-12-15T01:30:00Z",
@@ -2025,7 +2025,7 @@
    "mk": "spread",
    "side": "away",
    "line": 21.5,
-   "price": -112.0,
+   "price": -126.0,
    "edge": 1.0,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2126,7 +2126,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 2.7,
    "ev": null,
    "units": 0.0,
@@ -2150,7 +2150,7 @@
    "mk": "spread",
    "side": "away",
    "line": 21.5,
-   "price": -112.0,
+   "price": -126.0,
    "edge": 1.0,
    "ev": null,
    "units": 0.0,
@@ -2197,9 +2197,9 @@
   "401925945": {
    "mk": "total",
    "side": "over",
-   "line": 145.5,
-   "price": -131.0,
-   "edge": 2.6,
+   "line": 146.5,
+   "price": -116.0,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "Utah Tech",
@@ -2210,7 +2210,7 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -137.0,
+   "price": -131.0,
    "edge": 2.5,
    "ev": null,
    "units": 0.0,
@@ -2271,7 +2271,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 40449,
+  "snapshots": 40461,
   "buckets": [
    {
     "when": "24h+",
@@ -21743,7 +21743,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-14T01:15:27Z",
+ "checked": "2026-12-14T02:41:33Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
