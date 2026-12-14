@@ -46,6 +46,8 @@
 - The style guide is private and never on the public site.
 - CATALOGUE backgrounds are simple, dark and glitched (no gothic windows). Pieces Noah owns carry the lilac site glyph
   on PIECES and RATINGS. Outfit, cutout, CREED and ratings rules are in CLAUDE.md (CATALOGUE cutouts).
+- CATALOGUE sports apparel is New York teams only (Noah, Dec 7 2026): no pro team from outside New York in pieces,
+  outfits or ratings (`away()` in scripts/arkcatalog.py drops them on every run). College gear stays.
 
 ## MY BOARDS
 

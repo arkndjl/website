@@ -64,6 +64,11 @@
   grades takes a provisional grade (20 FV, or a provisional model that passed held out, such as the CFB portal
   entrants' shrunk backup grade) with the provisional tag.
 
+## Formats
+
+- The NCAA men's tournament field is 76 teams from 2027 (12 opening-round games, 44 at-large); through 2026 it stays 68
+  (Noah, Dec 7 2026; `FIELD` in scripts/cbb_tourney.py by season).
+
 ## Fit and served on the same inputs (Dec 9 2026)
 
 - A model is served the inputs it was fit on. An input with a stand-in (ESPN's forecast, a cache that may be missing) or one
