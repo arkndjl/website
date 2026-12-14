@@ -1,17 +1,17 @@
 {
- "asof": "2026-12-13T17:51:14Z",
+ "asof": "2026-12-14T01:02:01Z",
  "sport": "soccer",
  "season": 2027,
  "loss": "1X2 log loss",
- "n": 483,
+ "n": 493,
  "logged": 1146,
  "expectFrom": "walk-forward 2022-2026, same calendar month",
- "model": 0.9636,
- "expected": 0.9481,
- "z": -0.031,
- "line": 1.0244,
- "lineN": 205,
- "modelAtLine": 1.0351,
+ "model": 0.9658,
+ "expected": 0.9484,
+ "z": -0.035,
+ "line": 1.0206,
+ "lineN": 213,
+ "modelAtLine": 1.0334,
  "byMonth": [
   {
    "month": "oct",
@@ -27,25 +27,25 @@
   },
   {
    "month": "dec",
-   "n": 149,
-   "model": 1.0231,
+   "n": 159,
+   "model": 1.0263,
    "expected": 0.9614
   }
  ],
  "test": {
-  "n": 483,
+  "n": 493,
   "window": 300,
-  "mean": -0.1026,
-  "t": -1.49,
-  "p": 0.0753,
-  "days": 25,
+  "mean": -0.1009,
+  "t": -1.54,
+  "p": 0.0691,
+  "days": 23,
   "sd": 1.0,
-  "cusum": 5.24,
+  "cusum": 4.98,
   "cusumMax": 8.9,
   "h": 10.0,
   "stop": true,
-  "why": "last 300 worth t -1.49 at the close"
+  "why": "last 300 worth t -1.54 at the close"
  },
  "status": "alarm",
- "why": "last 300 worth t -1.49 at the close"
+ "why": "last 300 worth t -1.54 at the close"
 }
