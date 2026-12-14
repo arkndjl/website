@@ -222,12 +222,23 @@ def commits(led, items, teams):
     return n
 
 
-def build(led, brd, teams, locks, watch, past, k, today, prov=None):
+def drafted(p, dec):
+    """a declaration on file and no commitment: he is on the draft side. CFBD lists some declared seniors in the portal
+    a day or two after they declare, so a portal report up to 3 days after the declaration does not undo it"""
+    if p['st'] == 'done': return False
+    for q in dec.values():
+        if q.get('st') == 'D' and names.same(q.get('name') or '', p['name']) and names.same_team(q.get('team') or '', p['from']):
+            return (dt.date.fromisoformat(p['d']) - dt.date.fromisoformat(q['d'])).days <= 3
+    return False
+
+
+def build(led, brd, teams, locks, watch, past, k, today, prov=None, dec=None):
     bix = {pkey(r['name'], r['team']): r for r in brd}
     lean = {pkey(x['name'], x['team']): x.get('dest') or [] for x in (watch.get('entered') or []) + (watch.get('players') or [])}
     lk = {pkey(x['name'], x['team']): x for x in locks}
     players = []
     for key, p in led['players'].items():
+        if drafted(p, dec or {}): continue
         l = lk.get(key)
         if l and p['st'] != 'done' and l.get('date', '') > p['d']: p.update(st='back', bd=l['date'])       # a return report after his entry
         elif p['st'] == 'back' and not l: p['st'] = 'open'
@@ -333,7 +344,8 @@ def main():
         with open(os.path.join(ROOT, 'data', 'cfb_portal.json'), 'w') as f: json.dump(past, f, indent=1, ensure_ascii=False); f.write('\n')
     if past.get('season') == cy: past = {}          # the board's own file has caught up with the cycle
     res = build(led, brd, teams, ret.get('locks') or [], j('data', 'cfb_watch.json', default={}) or {}, past,
-                j('data', 'cfb_war_backtest.json')['constants']['cwarPerAv'], today, prov)
+                j('data', 'cfb_war_backtest.json')['constants']['cwarPerAv'], today, prov,
+                (j('scripts', 'data', 'cfb_declare_ledger.json', default={}) or {}).get('players') or {})
     with open(LEDGER, 'w') as f: json.dump(led, f, indent=0, ensure_ascii=False, sort_keys=True); f.write('\n')
     with open(OUT, 'w') as f: json.dump(res, f, indent=1, ensure_ascii=False); f.write('\n')
     c = res['counts']

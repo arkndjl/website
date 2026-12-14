@@ -948,6 +948,7 @@
   by `slope` in data/cfb_portal_prov.json (`Prov` in cfb_portal_track.py; 2016-19 signees who entered: MSE 24.42 to 23.27, t 2.74, post
   hoc after the unshrunk grade ran hot, retest `cfb_portal_prov_unshrunk`), with the prov tag. Last cycle's moves (data/cfb_portal.json)
   with no FV take the board row at the new school, else the old one, else the same grade (`fill_past`). Specialists stay at 20.
+- A player the declare ledger has as declared, with no commitment, is left off the portal (`drafted()` in cfb_portal_track.py): CFBD lists some declared seniors in the portal a day or two later (Eli Finley, Dec 14), so a portal report up to 3 days after the declaration does not undo it.
 - A false commitment or portal headline gets a case in `_test()` of cfb_portal_track.py (or college_returns.py's rules), never a
   hand fix in the data.
 
