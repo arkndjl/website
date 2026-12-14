@@ -1,14 +1,14 @@
 {
- "asof": "2026-12-07T17:49:41Z",
+ "asof": "2026-12-14T23:43:30Z",
  "sport": "tennis",
  "season": 2026,
  "loss": "win log loss",
- "n": 216,
- "logged": 255,
+ "n": 229,
+ "logged": 280,
  "expectFrom": "the model's own chances",
- "model": 0.5378,
- "expected": 0.5727,
- "z": 0.085,
+ "model": 0.5609,
+ "expected": 0.5672,
+ "z": 0.034,
  "line": 0.5534,
  "lineN": 151,
  "modelAtLine": 0.5626,
@@ -21,25 +21,25 @@
   },
   {
    "month": "dec",
-   "n": 7,
-   "model": 0.6235,
-   "expected": 0.6489
+   "n": 20,
+   "model": 0.8324,
+   "expected": 0.5371
   }
  ],
  "test": {
-  "n": 216,
-  "window": 216,
-  "mean": 0.0854,
-  "t": 1.37,
-  "p": 0.9089,
-  "days": 28,
+  "n": 229,
+  "window": 229,
+  "mean": 0.034,
+  "t": 0.52,
+  "p": 0.6954,
+  "days": 31,
   "sd": 1.0,
-  "cusum": 0.97,
-  "cusumMax": 5.16,
+  "cusum": 8.36,
+  "cusumMax": 8.36,
   "h": 10.0,
   "stop": false,
   "why": ""
  },
- "status": "ok",
+ "status": "watch",
  "why": ""
 }
