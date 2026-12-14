@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-14T21:21Z",
+ "asof": "2026-12-14T23:45Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -16,7 +16,7 @@
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 34,
+     "flags": 35,
      "rows": 16746
     }
    },
@@ -236,6 +236,24 @@
      "pos": "TE",
      "rotowire": "Kansas State",
      "site": "Kansas State"
+    },
+    {
+     "d": "2026-12-14",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Will enter portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-14",
+      "head": "Will enter portal",
+      "kind": "exit"
+     },
+     "pid": "45918",
+     "player": "Landen Clark",
+     "pos": "QB",
+     "rotowire": "LSU",
+     "site": "LSU"
     },
     {
      "d": "2026-12-09",
@@ -635,7 +653,7 @@
     }
    ],
    "joined": 0,
-   "players": 2736,
+   "players": 2739,
    "rows": 16746
   },
   "nba": {
@@ -948,11 +966,11 @@
      "rows": 636
     },
     "static/data/nfl-war.json": {
-     "flags": 97,
+     "flags": 96,
      "rows": 1910
     },
     "static/data/pctl-nfl.json": {
-     "flags": 94,
+     "flags": 93,
      "rows": 1836
     },
     "static/data/personnel/nfl.json": {
@@ -960,7 +978,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 41,
+     "flags": 40,
      "rows": 1650
     }
    },
@@ -2532,24 +2550,6 @@
      "site": "PIT"
     },
     {
-     "d": "2026-11-30",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Back with practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-30",
-      "head": "Back with practice squad",
-      "kind": "practice"
-     },
-     "pid": "15663",
-     "player": "Austin Trammell",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "JAX"
-    },
-    {
      "d": "2026-12-07",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -3448,24 +3448,6 @@
      "pos": "TE",
      "rotowire": "FA",
      "site": "TB"
-    },
-    {
-     "d": "2026-11-30",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
-     "head": "Back with practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-30",
-      "head": "Back with practice squad",
-      "kind": "practice"
-     },
-     "pid": "15663",
-     "player": "Austin Trammell",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "JAX"
     },
     {
      "d": "2026-12-07",
@@ -5070,24 +5052,6 @@
      "site": "PIT"
     },
     {
-     "d": "2026-11-30",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Back with practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-30",
-      "head": "Back with practice squad",
-      "kind": "practice"
-     },
-     "pid": "15663",
-     "player": "Austin Trammell",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "JAX"
-    },
-    {
      "d": "2026-12-07",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -5611,7 +5575,7 @@
     }
    ],
    "joined": 0,
-   "players": 2402,
+   "players": 2403,
    "rows": 8303
   },
   "nhl": {
