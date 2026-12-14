@@ -1,26 +1,26 @@
 {
- "asof": "2026-12-14T21:25:33.158Z",
+ "asof": "2026-12-14T23:48:59.992Z",
  "status": {
   "twitch": true,
   "youtube": true,
   "tiktok": true,
-  "x": true,
+  "x": false,
   "ig": false
  },
  "goals": {
   "twitch": {
-   "rate": 7.6,
+   "rate": 7.5,
    "prior": 7.4,
-   "tracked": 26.9,
+   "tracked": 27.7,
    "d30": {
     "goal": 289,
     "base": 281,
     "set": 1796760024845,
     "due": 1799352024845,
     "p0": 56,
-    "p": 31,
+    "p": 27,
     "f": 0,
-    "m": 0.178
+    "m": 0.205
    },
    "d90": {
     "goal": 295,
@@ -28,36 +28,36 @@
     "set": 1794899610245,
     "due": 1802675610245,
     "p0": 52,
-    "p": 64,
+    "p": 61,
     "f": 0.333,
-    "m": 0.299
+    "m": 0.308
    },
    "next": {
     "goal": 300,
-    "eta": "2027-02-28",
-    "p90": 69,
+    "eta": "2027-03-01",
+    "p90": 67,
     "from": 250,
     "base": 274,
     "set": 1794899610245,
     "eta0": "2027-03-07",
     "f": 0.62,
-    "m": 0.607
+    "m": 0.611
    },
    "opened": "2023-10-31"
   },
   "youtube": {
    "rate": 0.6,
    "prior": 1.1,
-   "tracked": 26.9,
+   "tracked": 27.7,
    "d30": {
     "goal": 43,
     "base": 42,
     "set": 1794899610245,
     "due": 1797491610245,
     "p0": 55,
-    "p": 6,
+    "p": 4,
     "f": 0,
-    "m": 0.896
+    "m": 0.923
    },
    "d90": {
     "goal": 44,
@@ -65,36 +65,36 @@
     "set": 1794899610245,
     "due": 1802675610245,
     "p0": 62,
-    "p": 32,
+    "p": 31,
     "f": 0,
-    "m": 0.299
+    "m": 0.308
    },
    "next": {
     "goal": 50,
-    "eta": "2028-05-22",
-    "p90": 3,
+    "eta": "2028-05-29",
+    "p90": 2,
     "from": 25,
     "base": 42,
     "set": 1794899610245,
     "eta0": "2027-08-21",
     "f": 0.68,
-    "m": 0.711
+    "m": 0.712
    },
    "opened": "2023-11-10"
   },
   "tiktok": {
-   "rate": 7.8,
+   "rate": 7.7,
    "prior": 2.7,
-   "tracked": 26.9,
+   "tracked": 27.7,
    "d30": {
     "goal": 114,
     "base": 106,
     "set": 1795033969428,
     "due": 1797625969428,
     "p0": 53,
-    "p": 34,
+    "p": 26,
     "f": 0.75,
-    "m": 0.844
+    "m": 0.871
    },
    "d90": {
     "goal": 133,
@@ -102,27 +102,27 @@
     "set": 1795100284580,
     "due": 1802876284580,
     "p0": 52,
-    "p": 26,
+    "p": 23,
     "f": 0.192,
-    "m": 0.273
+    "m": 0.282
    },
    "next": {
     "goal": 150,
-    "eta": "2027-05-12",
-    "p90": 5,
+    "eta": "2027-05-15",
+    "p90": 4,
     "from": 100,
     "base": 100,
     "set": 1794899610245,
     "eta0": "2028-08-01",
     "f": 0.24,
-    "m": 0.043
+    "m": 0.044
    },
    "opened": "2023-11-11"
   },
   "x": {
    "rate": 4.4,
    "prior": 1.4,
-   "tracked": 26.9,
+   "tracked": 27.7,
    "d30": {
     "goal": 51,
     "base": 45,
@@ -131,7 +131,7 @@
     "p0": 59,
     "p": 1,
     "f": 0,
-    "m": 0.637
+    "m": 0.664
    },
    "d90": {
     "goal": 52,
@@ -139,9 +139,9 @@
     "set": 1795022156543,
     "due": 1802798156543,
     "p0": 56,
-    "p": 73,
+    "p": 71,
     "f": 0.364,
-    "m": 0.283
+    "m": 0.292
    },
    "next": {
     "goal": 50,
@@ -152,7 +152,7 @@
     "set": 1794899610245,
     "eta0": "2027-10-13",
     "f": 0.8,
-    "m": 0.559
+    "m": 0.56
    },
    "opened": "2024-08-11"
   }
@@ -1565,6 +1565,15 @@
    "x": 45,
    "ttv": 91,
    "tth": 2180
+  },
+  {
+   "t": 1797292139992,
+   "twitch": 281,
+   "youtube": 42,
+   "tiktok": 112,
+   "x": 45,
+   "ttv": 91,
+   "tth": 2181
   }
  ],
  "yt": {
@@ -3564,7 +3573,7 @@
    {
     "k": "Follows / hour",
     "v": "0.18 live",
-    "d": "0.01 offline · 23.4x",
+    "d": "0.01 offline · 24.1x",
     "n": 11
    },
    {
@@ -3600,27 +3609,27 @@
    },
    {
     "k": "Twitch pace",
-    "v": "+0.4/mo vs lifetime",
-    "d": "7.8/mo tracked · 7.4/mo lifetime",
-    "n": 27
+    "v": "+0.2/mo vs lifetime",
+    "d": "7.6/mo tracked · 7.4/mo lifetime",
+    "n": 28
    },
    {
     "k": "YouTube pace",
-    "v": "-1.1/mo vs lifetime",
-    "d": "0/mo tracked · 1.1/mo lifetime",
-    "n": 27
+    "v": "-1/mo vs lifetime",
+    "d": "0.1/mo tracked · 1.1/mo lifetime",
+    "n": 28
    },
    {
     "k": "TikTok pace",
-    "v": "+10.8/mo vs lifetime",
-    "d": "13.5/mo tracked · 2.7/mo lifetime",
-    "n": 27
+    "v": "+10.4/mo vs lifetime",
+    "d": "13.1/mo tracked · 2.7/mo lifetime",
+    "n": 28
    },
    {
     "k": "X pace",
-    "v": "+6.3/mo vs lifetime",
-    "d": "7.7/mo tracked · 1.4/mo lifetime",
-    "n": 27
+    "v": "+6.2/mo vs lifetime",
+    "d": "7.6/mo tracked · 1.4/mo lifetime",
+    "n": 28
    },
    {
     "k": "Goal calibration",
@@ -3638,7 +3647,7 @@
    {
     "k": "TikTok follows / 1k views",
     "v": null,
-    "d": "at 7 days tracked (26.9)",
+    "d": "at 7 days tracked (27.7)",
     "n": null,
     "wait": true
    }
@@ -3944,7 +3953,7 @@
      "views": 996,
      "likes": 21,
      "comments": null,
-     "age": 128.9,
+     "age": 129,
      "et": {
       "d": 5,
       "h": 18,
@@ -3960,7 +3969,7 @@
      "views": 2953,
      "likes": 19,
      "comments": null,
-     "age": 124.8,
+     "age": 124.9,
      "et": {
       "d": 2,
       "h": 21,
@@ -3976,7 +3985,7 @@
      "views": 1266,
      "likes": 21,
      "comments": null,
-     "age": 115.8,
+     "age": 115.9,
      "et": {
       "d": 4,
       "h": 22,
@@ -3992,7 +4001,7 @@
      "views": 1473,
      "likes": 1,
      "comments": null,
-     "age": 115.7,
+     "age": 115.8,
      "et": {
       "d": 5,
       "h": 1,
@@ -4008,7 +4017,7 @@
      "views": 92,
      "likes": 1,
      "comments": null,
-     "age": 99.7,
+     "age": 99.8,
      "et": {
       "d": 0,
       "h": 1,
@@ -4024,7 +4033,7 @@
      "views": 1331,
      "likes": 10,
      "comments": null,
-     "age": 83.8,
+     "age": 83.9,
      "et": {
       "d": 1,
       "h": 21,
@@ -4040,7 +4049,7 @@
      "views": 506,
      "likes": 5,
      "comments": null,
-     "age": 83.8,
+     "age": 83.9,
      "et": {
       "d": 1,
       "h": 21,
@@ -4056,7 +4065,7 @@
      "views": 187,
      "likes": 10,
      "comments": null,
-     "age": 83.1,
+     "age": 83.2,
      "et": {
       "d": 2,
       "h": 15,
@@ -4072,7 +4081,7 @@
      "views": 522,
      "likes": 4,
      "comments": null,
-     "age": 75.9,
+     "age": 76,
      "et": {
       "d": 2,
       "h": 20,
@@ -4088,7 +4097,7 @@
      "views": 300,
      "likes": 4,
      "comments": null,
-     "age": 68.8,
+     "age": 68.9,
      "et": {
       "d": 2,
       "h": 22,
@@ -4104,7 +4113,7 @@
      "views": 312,
      "likes": 0,
      "comments": null,
-     "age": 68.8,
+     "age": 68.9,
      "et": {
       "d": 2,
       "h": 23,
@@ -4120,7 +4129,7 @@
      "views": 364,
      "likes": 0,
      "comments": null,
-     "age": 67.8,
+     "age": 67.9,
      "et": {
       "d": 3,
       "h": 23,
@@ -4136,7 +4145,7 @@
      "views": 1453,
      "likes": 19,
      "comments": null,
-     "age": 28.1,
+     "age": 28.2,
      "et": {
       "d": 1,
       "h": 14,
@@ -4152,7 +4161,7 @@
      "views": 12,
      "likes": 0,
      "comments": null,
-     "age": 28.1,
+     "age": 28.2,
      "et": {
       "d": 1,
       "h": 14,
@@ -4168,7 +4177,7 @@
      "views": 1014,
      "likes": 9,
      "comments": null,
-     "age": 28.1,
+     "age": 28.2,
      "et": {
       "d": 1,
       "h": 14,
@@ -4184,7 +4193,7 @@
      "views": 113,
      "likes": 1,
      "comments": null,
-     "age": 26.7,
+     "age": 26.8,
      "et": {
       "d": 3,
       "h": 0,
@@ -4200,7 +4209,7 @@
      "views": 554,
      "likes": 6,
      "comments": null,
-     "age": 26.2,
+     "age": 26.3,
      "et": {
       "d": 3,
       "h": 10,
@@ -4216,7 +4225,7 @@
      "views": 1254,
      "likes": 10,
      "comments": null,
-     "age": 26,
+     "age": 26.1,
      "et": {
       "d": 3,
       "h": 16,
@@ -4232,7 +4241,7 @@
      "views": 2407,
      "likes": 10,
      "comments": null,
-     "age": 25.1,
+     "age": 25.2,
      "et": {
       "d": 4,
       "h": 13,
@@ -4248,7 +4257,7 @@
      "views": 1250,
      "likes": 18,
      "comments": null,
-     "age": 25,
+     "age": 25.1,
      "et": {
       "d": 4,
       "h": 16,
@@ -4264,7 +4273,7 @@
      "views": 1188,
      "likes": 9,
      "comments": null,
-     "age": 24.6,
+     "age": 24.7,
      "et": {
       "d": 5,
       "h": 2,
@@ -4280,7 +4289,7 @@
      "views": 15,
      "likes": 0,
      "comments": null,
-     "age": 24.4,
+     "age": 24.5,
      "et": {
       "d": 5,
       "h": 6,
@@ -4296,7 +4305,7 @@
      "views": 340,
      "likes": 6,
      "comments": null,
-     "age": 21.8,
+     "age": 21.9,
      "et": {
       "d": 0,
       "h": 20,
@@ -4312,7 +4321,7 @@
      "views": 131,
      "likes": 2,
      "comments": null,
-     "age": 14.6,
+     "age": 14.7,
      "et": {
       "d": 1,
       "h": 2,
@@ -4328,7 +4337,7 @@
      "views": 4,
      "likes": 0,
      "comments": null,
-     "age": 13.8,
+     "age": 13.9,
      "et": {
       "d": 1,
       "h": 22,
@@ -4348,7 +4357,7 @@
    "lpH": 0.18,
    "opH": 0.01,
    "hLive": 10.9,
-   "hOff": 634.6,
+   "hOff": 654.4,
    "live": null,
    "grid": [
     [
@@ -4662,14 +4671,14 @@
   },
   "tt": {
    "videos": 91,
-   "hearts": 2180,
+   "hearts": 2181,
    "hpv": 24,
    "newVideos": 5,
-   "newHearts": 148,
+   "newHearts": 149,
    "fpv": 1.23,
    "n": 10,
-   "views": 3869,
-   "median": 394.5,
+   "views": 3871,
+   "median": 395,
    "vpd": null,
    "hearts_t": [
     [
@@ -5175,6 +5184,10 @@
     [
      1797220790113,
      2180
+    ],
+    [
+     1797292139992,
+     2181
     ]
    ],
    "grid": [
@@ -5201,7 +5214,7 @@
      },
      {
       "n": 1,
-      "med": 408
+      "med": 409
      }
     ],
     [
@@ -5301,7 +5314,7 @@
      },
      {
       "n": 1,
-      "med": 326
+      "med": 327
      },
      {
       "n": 0,
@@ -5365,8 +5378,8 @@
     {
      "d": "Sun",
      "n": 1,
-     "med": 408,
-     "x": 373
+     "med": 409,
+     "x": 374
     },
     {
      "d": "Mon",
@@ -5389,8 +5402,8 @@
     {
      "d": "Thu",
      "n": 2,
-     "med": 436,
-     "x": 385
+     "med": 436.5,
+     "x": 386
     },
     {
      "d": "Fri",
@@ -5467,8 +5480,8 @@
      "desc": "INSANE LAURSEN 1V4 CLUTCH IN PLAYOFFS #cs2 #csgo #fyp #valorant #eboy",
      "pub": 1795122457000,
      "photo": false,
-     "views": 326,
-     "r5": 399
+     "views": 327,
+     "r5": 400
     },
     {
      "id": "7710154811559267597",
@@ -5483,8 +5496,8 @@
      "desc": "INSANE M4A4 TURRET 4K SITE HOLD + ACE ON ANCIENT | #laursen_111 on #Twitch #fyp #cs2 #eboy",
      "pub": 1795398921000,
      "photo": false,
-     "views": 408,
-     "r5": 446
+     "views": 409,
+     "r5": 447
     }
    ]
   },
@@ -5498,9 +5511,9 @@
    },
    "tt": {
     "n": 10,
-    "sum": 3869,
+    "sum": 3871,
     "avg": 387,
-    "med": 394.5
+    "med": 395
    }
   },
   "roll_t": [
@@ -7068,6 +7081,11 @@
     1797275376960,
     9772,
     3869
+   ],
+   [
+    1797292139992,
+    9772,
+    3871
    ]
   ]
  }
