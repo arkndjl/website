@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-14T11:10:00Z",
+ "asof": "2026-12-14T13:44:08Z",
  "recenter": {
-  "week": 1.1
+  "week": 1.09
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-14",
-  "ageH": -12.8,
+  "ageH": -10.3,
   "stale": false
  },
  "picks": [],
@@ -285,10 +285,10 @@
    "mk": "total",
    "side": "over",
    "line": 41.5,
-   "price": -122.0,
+   "price": -125.0,
    "edge": 9.3,
    "x": 7.5,
-   "why": "no edge at -122",
+   "why": "no edge at -125",
    "m": 9,
    "tm": 50.8
   },
@@ -365,7 +365,7 @@
    "mk": "total",
    "side": "under",
    "line": 64.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 4.0,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -413,7 +413,7 @@
    "mk": "total",
    "side": "under",
    "line": 48.5,
-   "price": -111.0,
+   "price": -113.0,
    "edge": 2.6,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -509,7 +509,7 @@
    "mk": "total",
    "side": "over",
    "line": 49.5,
-   "price": -115.0,
+   "price": -113.0,
    "edge": 0.4,
    "x": 7.5,
    "why": "edge under 7.5 (side: over)",
@@ -645,22 +645,6 @@
    "tm": 47.8
   },
   {
-   "id": "401874429",
-   "sport": "cfb",
-   "kick": "2026-12-31T17:00:00.000Z",
-   "home": "Nebraska",
-   "away": "Florida",
-   "mk": "spread",
-   "side": "home",
-   "line": -3.0,
-   "price": -118.0,
-   "edge": 4.2,
-   "x": null,
-   "why": "spread market off",
-   "m": 1.2,
-   "tm": 50.1
-  },
-  {
    "id": "401874396",
    "sport": "cfb",
    "kick": "2026-12-31T19:00:00.000Z",
@@ -675,6 +659,22 @@
    "why": "spread market off",
    "m": 0.3,
    "tm": 51.8
+  },
+  {
+   "id": "401874426",
+   "sport": "cfb",
+   "kick": "2026-12-30T02:00:00.000Z",
+   "home": "Oregon",
+   "away": "Houston",
+   "mk": "spread",
+   "side": "home",
+   "line": 4.0,
+   "price": -110.0,
+   "edge": 3.9,
+   "x": null,
+   "why": "spread market off",
+   "m": 7.9,
+   "tm": 53.8
   }
  ],
  "games": {
@@ -694,7 +694,7 @@
    "mk": "total",
    "side": "under",
    "line": 64.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 4.0,
    "ev": null,
    "units": 0.0,
@@ -789,9 +789,9 @@
   "401874429": {
    "mk": "spread",
    "side": "home",
-   "line": -3.0,
-   "price": -118.0,
-   "edge": 4.2,
+   "line": -2.5,
+   "price": 104.0,
+   "edge": 3.7,
    "ev": null,
    "units": 0.0,
    "home": "Nebraska",
@@ -825,9 +825,9 @@
   "401874411": {
    "mk": "spread",
    "side": "home",
-   "line": 5.5,
-   "price": -130.0,
-   "edge": 2.8,
+   "line": 6.0,
+   "price": -110.0,
+   "edge": 2.3,
    "ev": null,
    "units": 0.0,
    "home": "Washington",
@@ -850,7 +850,7 @@
    "mk": "total",
    "side": "over",
    "line": 41.5,
-   "price": -122.0,
+   "price": -125.0,
    "edge": 9.3,
    "ev": null,
    "units": 0.0,
@@ -922,7 +922,7 @@
    "mk": "spread",
    "side": "home",
    "line": 7.5,
-   "price": -113.0,
+   "price": -122.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -934,7 +934,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -109.0,
+   "price": -107.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -982,7 +982,7 @@
    "mk": "spread",
    "side": "away",
    "line": 10.5,
-   "price": -101.0,
+   "price": -103.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -1030,7 +1030,7 @@
    "mk": "spread",
    "side": "home",
    "line": 12.5,
-   "price": -113.0,
+   "price": -117.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -1066,7 +1066,7 @@
    "mk": "total",
    "side": "over",
    "line": 49.5,
-   "price": -115.0,
+   "price": -113.0,
    "edge": 0.4,
    "ev": null,
    "units": 0.0,
@@ -1077,9 +1077,9 @@
   "401874403": {
    "mk": "spread",
    "side": "away",
-   "line": 6.5,
-   "price": -119.0,
-   "edge": 4.2,
+   "line": 5.5,
+   "price": -107.0,
+   "edge": 3.2,
    "ev": null,
    "units": 0.0,
    "home": "Tulsa",
@@ -1126,7 +1126,7 @@
    "mk": "total",
    "side": "under",
    "line": 48.5,
-   "price": -111.0,
+   "price": -113.0,
    "edge": 2.6,
    "ev": null,
    "units": 0.0,
@@ -1199,16 +1199,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 34110,
+  "snapshots": 34135,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7096,
-    "clvRet": -0.0146,
-    "clvT": -9.11,
+    "clvN": 7106,
+    "clvRet": -0.0143,
+    "clvT": -8.98,
     "clv": 0.97,
-    "beat": 0.441,
-    "still": 0.328
+    "beat": 0.449,
+    "still": 0.321
    },
    {
     "when": "6-24h",
@@ -5982,7 +5982,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-14T11:10:00Z",
+ "checked": "2026-12-14T13:44:08Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
