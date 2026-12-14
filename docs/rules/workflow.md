@@ -10,6 +10,13 @@
 - Cloudflare builds with Hugo 0.147.7: test layout or data changes with that version. A red `build gate` on main
   freezes the site.
 - Never write bare `NaN` to `data/*.json` (write null). Guard nullable fields with `with`/`if`, never `cond`.
+- Bot workflows commit through `scripts/data_push.py`, which adds only paths that exist or are tracked (Dec 10 2026).
+
+## Data sources
+
+- Never read a source around its paywall, bot check, Cloudflare challenge or robots.txt; where an API is barred, read the
+  source's public pages instead (FotMob, Dec 7 2026). Licensed numbers (KenPom, Massey files, 538 archives) are never committed.
+- A source that falls back to a cached pull says so somewhere a person reads.
 
 ## Posting schedule (mornings ET)
 
@@ -25,6 +32,7 @@
 CFB posts Monday from Dec 7 2026 through the bowls and goes back to Wednesday from the 2027 opener. In the CS2 and
 tennis pro offseasons Monday is soccer only. Weekly deltas baseline = the 10 AM ET posting-day snapshot. The calendar
 `post` key in `data/seasons/<sport>.json` is the source of truth.
+The day's posting schedule is sent to Noah each morning (Dec 10 2026).
 
 ## Effort
 
