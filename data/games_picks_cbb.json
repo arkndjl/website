@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-14T14:18:03Z",
+ "asof": "2026-12-14T15:47:54Z",
  "recenter": {
-  "2026-12-14": 1.28
+  "2026-12-14": 1.29
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-14T10:40:06Z",
-  "ageH": 3.6,
+  "ageH": 5.1,
   "stale": false
  },
  "picks": [],
@@ -1937,34 +1937,18 @@
  "withdrawn": [],
  "board": [
   {
-   "id": "401926860",
-   "sport": "cbb",
-   "kick": "2026-12-15T00:00:00Z",
-   "home": "Howard",
-   "away": "Towson",
-   "mk": "total",
-   "side": "over",
-   "line": 136.5,
-   "price": -126.0,
-   "edge": 4.1,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": 1.5,
-   "tm": 140.6
-  },
-  {
    "id": "401926737",
    "sport": "cbb",
    "kick": "2026-12-15T00:00:00Z",
    "home": "UT Martin",
    "away": "Northwestern State",
-   "mk": "total",
-   "side": "over",
-   "line": 130.5,
-   "price": -121.0,
-   "edge": 3.8,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
+   "mk": "spread",
+   "side": "home",
+   "line": 8.5,
+   "price": -126.0,
+   "edge": 3.3,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
    "m": 11.8,
    "tm": 134.3
   },
@@ -1985,6 +1969,22 @@
    "tm": 153.9
   },
   {
+   "id": "401926860",
+   "sport": "cbb",
+   "kick": "2026-12-15T00:00:00Z",
+   "home": "Howard",
+   "away": "Towson",
+   "mk": "total",
+   "side": "over",
+   "line": 137.5,
+   "price": -112.0,
+   "edge": 3.1,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 1.5,
+   "tm": 140.6
+  },
+  {
    "id": "401911527",
    "sport": "cbb",
    "kick": "2026-12-15T02:00:00Z",
@@ -1993,7 +1993,7 @@
    "mk": "total",
    "side": "under",
    "line": 142.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 3.0,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2009,7 +2009,7 @@
    "mk": "total",
    "side": "over",
    "line": 145.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 2.6,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2022,13 +2022,13 @@
    "kick": "2026-12-14T16:00:00Z",
    "home": "Sacred Heart",
    "away": "Queens University",
-   "mk": "spread",
-   "side": "home",
-   "line": -6.5,
+   "mk": "total",
+   "side": "over",
+   "line": 164.5,
    "price": -116.0,
-   "edge": 2.1,
-   "x": 5.0,
-   "why": "edge under 5 (line: 4-9)",
+   "edge": 2.5,
+   "x": 7.0,
+   "why": "edge under 7",
    "m": -4.4,
    "tm": 167.0
   },
@@ -2057,7 +2057,7 @@
    "mk": "spread",
    "side": "away",
    "line": 21.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 1.0,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2065,18 +2065,34 @@
    "tm": 161.5
   },
   {
+   "id": "401917573",
+   "sport": "cbb",
+   "kick": "2026-12-15T02:00:00Z",
+   "home": "McNeese",
+   "away": "Santa Clara",
+   "mk": "spread",
+   "side": "away",
+   "line": -3.5,
+   "price": -131.0,
+   "edge": 0.7,
+   "x": 4.0,
+   "why": "edge under 4 (venue: neutral)",
+   "m": -4.2,
+   "tm": 153.6
+  },
+  {
    "id": "401921750",
    "sport": "cbb",
    "kick": "2026-12-15T00:00:00Z",
    "home": "Cincinnati",
    "away": "Stetson",
-   "mk": "spread",
-   "side": "away",
-   "line": 30.5,
+   "mk": "total",
+   "side": "under",
+   "line": 147.5,
    "price": -121.0,
-   "edge": 0.8,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
+   "edge": 0.7,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
    "m": 29.7,
    "tm": 146.8
   },
@@ -2095,22 +2111,6 @@
    "why": "edge under 3.5 (inj: with)",
    "m": 21.8,
    "tm": 140.2
-  },
-  {
-   "id": "401917573",
-   "sport": "cbb",
-   "kick": "2026-12-15T02:00:00Z",
-   "home": "McNeese",
-   "away": "Santa Clara",
-   "mk": "spread",
-   "side": "home",
-   "line": -4.5,
-   "price": -126.0,
-   "edge": 0.3,
-   "x": 4.0,
-   "why": "edge under 4 (venue: neutral)",
-   "m": -4.2,
-   "tm": 153.6
   }
  ],
  "games": {
@@ -2128,10 +2128,10 @@
   },
   "401917573": {
    "mk": "spread",
-   "side": "home",
-   "line": -4.5,
-   "price": -126.0,
-   "edge": 0.3,
+   "side": "away",
+   "line": -3.5,
+   "price": -131.0,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "McNeese",
@@ -2151,11 +2151,11 @@
    "state": "under"
   },
   "401921750": {
-   "mk": "spread",
-   "side": "away",
-   "line": 30.5,
+   "mk": "total",
+   "side": "under",
+   "line": 147.5,
    "price": -121.0,
-   "edge": 0.8,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "Cincinnati",
@@ -2166,7 +2166,7 @@
    "mk": "spread",
    "side": "away",
    "line": 21.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 1.0,
    "ev": null,
    "units": 0.0,
@@ -2189,9 +2189,9 @@
   "401926860": {
    "mk": "total",
    "side": "over",
-   "line": 136.5,
-   "price": -126.0,
-   "edge": 4.1,
+   "line": 137.5,
+   "price": -112.0,
+   "edge": 3.1,
    "ev": null,
    "units": 0.0,
    "home": "Howard",
@@ -2199,11 +2199,11 @@
    "state": "under"
   },
   "401926737": {
-   "mk": "total",
-   "side": "over",
-   "line": 130.5,
-   "price": -121.0,
-   "edge": 3.8,
+   "mk": "spread",
+   "side": "home",
+   "line": 8.5,
+   "price": -126.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "UT Martin",
@@ -2211,11 +2211,11 @@
    "state": "under"
   },
   "401922235": {
-   "mk": "spread",
-   "side": "home",
-   "line": -6.5,
+   "mk": "total",
+   "side": "over",
+   "line": 164.5,
    "price": -116.0,
-   "edge": 2.1,
+   "edge": 2.5,
    "ev": null,
    "units": 0.0,
    "home": "Sacred Heart",
@@ -2226,7 +2226,7 @@
    "mk": "total",
    "side": "over",
    "line": 145.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 2.6,
    "ev": null,
    "units": 0.0,
@@ -2238,7 +2238,7 @@
    "mk": "total",
    "side": "under",
    "line": 142.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 3.0,
    "ev": null,
    "units": 0.0,
@@ -2299,7 +2299,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 40619,
+  "snapshots": 40629,
   "buckets": [
    {
     "when": "24h+",
@@ -2312,11 +2312,11 @@
    },
    {
     "when": "6-24h",
-    "clvN": 8168,
+    "clvN": 8170,
     "clvRet": -0.0156,
-    "clvT": -9.14,
+    "clvT": -9.15,
     "clv": 0.48,
-    "beat": 0.362,
+    "beat": 0.361,
     "still": 0.408
    },
    {
@@ -21771,7 +21771,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-14T14:18:03Z",
+ "checked": "2026-12-14T15:47:54Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
