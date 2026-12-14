@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-14T08:46:16Z",
+ "asof": "2026-12-14T08:51:58Z",
  "recenter": {
-  "week": 1.08
+  "week": 1.09
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-14",
-  "ageH": -15.2,
+  "ageH": -15.1,
   "stale": false
  },
  "picks": [],
@@ -301,7 +301,7 @@
    "mk": "total",
    "side": "under",
    "line": 65.5,
-   "price": -108.0,
+   "price": -104.0,
    "edge": 8.0,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -445,7 +445,7 @@
    "mk": "total",
    "side": "under",
    "line": 55.5,
-   "price": -108.0,
+   "price": -110,
    "edge": 2.1,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -572,29 +572,13 @@
    "away": "Liberty",
    "mk": "spread",
    "side": "home",
-   "line": -3.5,
-   "price": -133.0,
-   "edge": 8.7,
+   "line": -2.5,
+   "price": 108.0,
+   "edge": 7.7,
    "x": null,
    "why": "spread market off",
    "m": 5.2,
    "tm": 45.0
-  },
-  {
-   "id": "401874418",
-   "sport": "cfb",
-   "kick": "2026-12-26T19:00:00.000Z",
-   "home": "Pittsburgh",
-   "away": "James Madison",
-   "mk": "spread",
-   "side": "home",
-   "line": -4.5,
-   "price": -125.0,
-   "edge": 7.3,
-   "x": null,
-   "why": "spread market off",
-   "m": 2.8,
-   "tm": 52.7
   },
   {
    "id": "401874395",
@@ -611,6 +595,22 @@
    "why": "spread market off",
    "m": 13.7,
    "tm": 50.4
+  },
+  {
+   "id": "401874418",
+   "sport": "cfb",
+   "kick": "2026-12-26T19:00:00.000Z",
+   "home": "Pittsburgh",
+   "away": "James Madison",
+   "mk": "spread",
+   "side": "home",
+   "line": -3.5,
+   "price": -100.0,
+   "edge": 6.3,
+   "x": null,
+   "why": "spread market off",
+   "m": 2.8,
+   "tm": 52.7
   },
   {
    "id": "401874409",
@@ -897,9 +897,9 @@
   "401874414": {
    "mk": "spread",
    "side": "home",
-   "line": -3.5,
-   "price": -133.0,
-   "edge": 8.7,
+   "line": -2.5,
+   "price": 108.0,
+   "edge": 7.7,
    "ev": null,
    "units": 0.0,
    "home": "New Mexico",
@@ -909,9 +909,9 @@
   "401874418": {
    "mk": "spread",
    "side": "home",
-   "line": -4.5,
-   "price": -125.0,
-   "edge": 7.3,
+   "line": -3.5,
+   "price": -100.0,
+   "edge": 6.3,
    "ev": null,
    "units": 0.0,
    "home": "Pittsburgh",
@@ -1006,7 +1006,7 @@
    "mk": "total",
    "side": "under",
    "line": 65.5,
-   "price": -108.0,
+   "price": -104.0,
    "edge": 8.0,
    "ev": null,
    "units": 0.0,
@@ -1114,7 +1114,7 @@
    "mk": "total",
    "side": "under",
    "line": 55.5,
-   "price": -108.0,
+   "price": -110,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -1199,16 +1199,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 33915,
+  "snapshots": 33931,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 6990,
-    "clvRet": -0.0143,
-    "clvT": -8.81,
+    "clvN": 6999,
+    "clvRet": -0.0142,
+    "clvT": -8.75,
     "clv": 0.98,
-    "beat": 0.447,
-    "still": 0.318
+    "beat": 0.448,
+    "still": 0.32
    },
    {
     "when": "6-24h",
@@ -5982,7 +5982,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-14T08:46:16Z",
+ "checked": "2026-12-14T08:51:58Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
