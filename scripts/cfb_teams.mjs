@@ -1453,12 +1453,13 @@ export const dectOf = (p, xPick, asof = new Date(), year, fit = DECT, k = null) 
 };
 // the likely entrants for a mock: a prospect more likely to stay in school than declare sits out, except that the
 // group still sends its expected number (the sum of its odds), the best by xPick, so the class isn't drafted as if
-// every 40% junior went back (declareOdds stays the per-player chance for the probabilistic mocks)
+// every 40% junior went back (declareOdds stays the per-player chance for the probabilistic mocks); a reported return
+// (retLock) never fills one of those places, or the best of them by xPick took it (Dante Moore, Dec 15)
 export function entrants(pool, P = DEFAULT_PRIORS) {
   const asof = P.asof || new Date();
-  const unsure = pool.filter(p => p.draft27 && STARTERS[p.pos] && declareOdds(p, p._x, asof, P.draftYear) < 0.5).sort((a, b) => a._x - b._x);
+  const unsure = pool.filter(p => p.draft27 && STARTERS[p.pos] && !p.retLock && declareOdds(p, p._x, asof, P.draftYear) < 0.5).sort((a, b) => a._x - b._x);
   const n = Math.round(unsure.reduce((s, p) => s + declareOdds(p, p._x, asof, P.draftYear), 0));
-  const back = new Set(unsure.slice(n));
+  const back = new Set([...unsure.slice(n), ...pool.filter(p => p.draft27 && p.retLock && declareOdds(p, p._x, asof, P.draftYear) < 0.5)]);
   return back.size ? pool.filter(p => !back.has(p)) : pool;
 }
 // solve the log cutoff so sum p(lc) = n (p rising in lc)
