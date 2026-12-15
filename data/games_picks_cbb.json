@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-15T07:37:24Z",
+ "asof": "2026-12-15T07:41:13Z",
  "recenter": {
-  "2026-12-15": 0.79
+  "2026-12-15": 0.78
  },
  "monitor": {
   "clocks": {
@@ -2049,22 +2049,6 @@
    "tm": 167.0
   },
   {
-   "id": "401920375",
-   "sport": "cbb",
-   "kick": "2026-12-16T01:00:00Z",
-   "home": "St. Thomas",
-   "away": "UC San Diego",
-   "mk": "spread",
-   "side": "home",
-   "line": 5.5,
-   "price": -116.0,
-   "edge": 2.4,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
-   "m": 7.9,
-   "tm": 153.8
-  },
-  {
    "id": "401920909",
    "sport": "cbb",
    "kick": "2026-12-16T00:00:00Z",
@@ -2143,6 +2127,22 @@
    "why": "edge under 6 (season: late)",
    "m": 43.3,
    "tm": 136.7
+  },
+  {
+   "id": "401920375",
+   "sport": "cbb",
+   "kick": "2026-12-16T01:00:00Z",
+   "home": "St. Thomas",
+   "away": "UC San Diego",
+   "mk": "total",
+   "side": "under",
+   "line": 156.5,
+   "price": -121.0,
+   "edge": 2.7,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 7.9,
+   "tm": 153.8
   },
   {
    "id": "401909499",
@@ -2297,7 +2297,7 @@
    "mk": "total",
    "side": "under",
    "line": 135.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 1.3,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
@@ -2329,7 +2329,7 @@
    "mk": "total",
    "side": "under",
    "line": 138.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.3,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2486,7 +2486,7 @@
    "mk": "total",
    "side": "under",
    "line": 138.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -2507,11 +2507,11 @@
    "state": "under"
   },
   "401920375": {
-   "mk": "spread",
-   "side": "home",
-   "line": 5.5,
-   "price": -116.0,
-   "edge": 2.4,
+   "mk": "total",
+   "side": "under",
+   "line": 156.5,
+   "price": -121.0,
+   "edge": 2.7,
    "ev": null,
    "units": 0.0,
    "home": "St. Thomas",
@@ -2558,7 +2558,7 @@
    "mk": "total",
    "side": "under",
    "line": 135.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -2811,7 +2811,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 40806,
+  "snapshots": 40810,
   "buckets": [
    {
     "when": "24h+",
@@ -22283,7 +22283,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-15T07:37:24Z",
+ "checked": "2026-12-15T07:41:13Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
