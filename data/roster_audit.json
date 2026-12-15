@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-15T17:57Z",
+ "asof": "2026-12-15T19:19Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -976,19 +976,19 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 13,
+     "flags": 14,
      "rows": 2190
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 18,
+     "flags": 19,
      "rows": 644
     },
     "static/data/nfl-war.json": {
-     "flags": 111,
+     "flags": 112,
      "rows": 1934
     },
     "static/data/pctl-nfl.json": {
-     "flags": 108,
+     "flags": 109,
      "rows": 1860
     },
     "static/data/personnel/nfl.json": {
@@ -1108,6 +1108,24 @@
      "pos": "P",
      "rotowire": "FA",
      "site": "LA"
+    },
+    {
+     "d": "2026-12-15",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Cut loose by Miami",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-15",
+      "head": "Cut loose by Miami",
+      "kind": "waived"
+     },
+     "pid": "16847",
+     "player": "Jared Wayne",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "MIA"
     },
     {
      "d": "2026-11-16",
@@ -1666,6 +1684,24 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "IND"
+    },
+    {
+     "d": "2026-12-15",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Cut loose by Miami",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-15",
+      "head": "Cut loose by Miami",
+      "kind": "waived"
+     },
+     "pid": "16847",
+     "player": "Jared Wayne",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "MIA"
     },
     {
      "d": "2026-11-03",
@@ -4494,6 +4530,24 @@
      "site": "IND"
     },
     {
+     "d": "2026-12-15",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Cut loose by Miami",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-15",
+      "head": "Cut loose by Miami",
+      "kind": "waived"
+     },
+     "pid": "16847",
+     "player": "Jared Wayne",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "MIA"
+    },
+    {
      "d": "2026-11-03",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -6186,6 +6240,24 @@
      "site": "LAC"
     },
     {
+     "d": "2026-12-15",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "released",
+     "head": "Cut loose by Miami",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-15",
+      "head": "Cut loose by Miami",
+      "kind": "waived"
+     },
+     "pid": "16847",
+     "player": "Jared Wayne",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "MIA"
+    },
+    {
      "d": "2026-12-14",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6712,7 +6784,7 @@
     }
    ],
    "joined": 0,
-   "players": 1491,
+   "players": 1492,
    "rows": 3336
   }
  }
