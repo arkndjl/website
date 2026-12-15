@@ -13,7 +13,7 @@
   <tr>
     <td class="cfb__rk">{{ add $i 1 }}</td>
     <td><img class="cfb__logo cfb__logo--in" src="/img/nfl/{{ lower .t }}.png" alt="" width="16" height="16" loading="lazy" onerror="this.style.display='none'"> <b>{{ .t }}</b></td><td>{{ .dv }}</td>
-    <td class="cfb__num nflwar__war is-key">{{ partial "num.html" (slice "%.1f" (float .war)) }}</td><td class="cfb__num">{{ .rec }}</td>
+    <td class="cfb__num nflwar__war is-key">{{ partial "num.html" (slice "%.1f" (float .war)) }}</td><td class="cfb__num" data-v="{{ partial "recv.html" .rec }}">{{ .rec }}</td>
     {{- range $grp }}{{ $v := index $w . | default 0 }}<td class="cfb__num{{ if lt $v 0.0 }} cfb__dim{{ end }}">{{ partial "num.html" (slice "%.1f" (float $v)) }}</td>{{ end }}
   </tr>
   {{- end }}{{ end }}

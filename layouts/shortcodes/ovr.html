@@ -53,15 +53,15 @@
     <td class="cfb__name"><b>{{ .n }}</b>{{ if .rook }} <span class="nflwar__rook" data-term="R" title="rookie">R</span>{{ end }}{{ if .out }} <span class="nflwar__rook ovr__out" title="has not played this season and is on the injury list: OVR from last season's projection">OUT</span>{{ end }}</td>
     <td class="cfb__num is-key ovr__k cfb__g" data-v="{{ .sk | default .z }}"><b>{{ .ovr }}</b></td>
     <td class="cfb__num cfb__g" data-v="{{ .m }}">{{ with .m }}{{ printf $mf (float .) }}{{ else }}{{ if eq .m 0.0 }}{{ printf $mf 0.0 }}{{ end }}{{ end }}</td>
-    {{- $r := . }}{{ range $D.xcols }}{{ $v := index ($r.xc | default dict) (index . 0) }}<td class="cfb__num" data-v="{{ if ne $v nil }}{{ $v }}{{ else }}-1e9{{ end }}">{{ if ne $v nil }}{{ printf (index . 3) (float $v) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}
-    {{- if $ten }}<td>{{ upper (.nat | default "") }}</td>{{ end }}
+    {{- $r := . }}{{ range $D.xcols }}{{ $v := index ($r.xc | default dict) (index . 0) }}<td class="cfb__num" data-v="{{ if ne $v nil }}{{ $v }}{{ end }}">{{ if ne $v nil }}{{ printf (index . 3) (float $v) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}
+    {{- if $ten }}<td>{{ upper (.nat | default "–") }}</td>{{ end }}
     {{- if not $ten }}
     {{- if not $cs }}<td>{{ .pos }}</td>{{ end }}
     <td class="cfb__team">{{ if $logo }}{{ with .tm }}<img class="cfb__logo" src="{{ replace $logo "{}" (lower (index (split . "/") 0)) }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}{{ else if and $cs .logo }}<img class="cfb__logo" src="/img/cs2/{{ .tk }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ else if $soc }}{{ $e := index site.Data.soccer_logos.espn (.tm | default "") }}{{ $t := index site.Data.soccer_logos.tm (.tm | default "") }}{{ if $e }}<img class="cfb__logo" src="/img/soccer/{{ $e }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ else if $t }}<img class="cfb__logo" src="/img/soccer/tm/{{ $t }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}{{ end }}<span>{{ .tm }}</span></td>
     {{- end }}
-    {{- if $soc }}<td>{{ .lg }}</td>{{ end }}
+    {{- if $soc }}<td>{{ index (dict "eng.1" "EPL" "esp.1" "La Liga" "ger.1" "Bundesliga" "ita.1" "Serie A" "fra.1" "Ligue 1") .lg | default .lg }}</td>{{ end }}
     {{- if $cs }}<td class="cs__tier" data-v="{{ .tier }}" data-filter="Tier {{ .tier }}"><span class="cs__t cs__t--{{ .tier }}">T{{ .tier }}</span></td>{{ end }}
-    <td class="cfb__num">{{ with .age }}{{ if or $soc $ten }}{{ printf "%.0f" (math.Floor .) }}{{ else if $cs }}{{ printf "%.0f" (math.Floor .) }}{{ else }}{{ . }}{{ end }}{{ end }}</td>
+    <td class="cfb__num">{{ with .age }}{{ if or $soc $ten }}{{ printf "%.0f" (math.Floor .) }}{{ else if $cs }}{{ printf "%.0f" (math.Floor .) }}{{ else }}{{ . }}{{ end }}{{ else }}–{{ end }}</td>
     <td class="cfb__num" data-v="{{ .smp }}">{{ .smp }}</td>
     {{- if not (or $ten $cs (eq $sp "nfl")) }}<td class="cfb__num cfb__g" data-v="{{ .hi }}">{{ if and .lo .hi }}{{ .lo }}-{{ .hi }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}
     {{- if $nba }}<td class="cfb__num">{{ .o }}</td><td class="cfb__num">{{ .d }}</td>{{ end }}

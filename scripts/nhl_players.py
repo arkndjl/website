@@ -100,7 +100,35 @@ def bios():
     out = {}
     for r in csv.DictReader(open(fn)):
         out[r['playerId']] = r
+    fill_births(out)
     return out
+
+
+BIRTHS = os.path.join(D.CACHE, 'births.json')
+
+
+def fill_births(bio, cap=150):
+    """MoneyPuck's lookup leaves birthDate blank for some players (Alex Vlasic, Matt Roy, Mason Marchment, rookies
+    such as Ilya Nabokov; 110 of 3,456 on Dec 15 2026), so their age went missing on the board and in the age terms.
+    The league's player page fills the blank; dates found are cached (a birth date never changes), at most cap new
+    calls a run, and a failed call leaves the row as it was."""
+    try:
+        got = D.load(BIRTHS)
+    except (OSError, ValueError):
+        got = {}
+    new = 0
+    for pid, r in bio.items():
+        if r.get('birthDate'):
+            continue
+        if pid not in got and new < cap:
+            new += 1
+            j = D.get(f'https://api-web.nhle.com/v1/player/{pid}/landing', tries=2) or {}
+            if j.get('birthDate'):
+                got[pid] = j['birthDate']
+        if got.get(pid):
+            r['birthDate'] = got[pid]
+    if new:
+        D.save(BIRTHS, got)
 
 
 def f(r, k):

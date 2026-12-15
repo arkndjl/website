@@ -89,7 +89,8 @@ def run(sport):
     except Exception as e:  # noqa: BLE001
         return print(sport, 'source not read:', e)
     eq = (lambda a, b: a == b) if how == 'code' else names.same_team
-    M = names.Matcher(pool, name=nf, team=tf, pos=None, sport='football' if sport in ('nfl', 'cfb') else 'other', team_eq=eq)
+    fb = sport in ('nfl', 'cfb')      # football joins check the slot's position too: CLE's LB Justin Jefferson is not MIN's WR
+    M = names.Matcher(pool, name=nf, team=tf, pos='pos' if fb else None, sport='football' if fb else 'other', team_eq=eq)
     D = load(path)
     got, miss, memo, rows = 0, 0, {}, []
     for T in D['teams']:
@@ -97,11 +98,12 @@ def run(sport):
             for s in u['s']:
                 for p in s[1]:
                     k = (T['t'], p[0])
-                    if k not in memo:
-                        r, _ = M.find(p[0], team=T['t'])
-                        memo[k] = r
+                    mk = k + ((s[0],) if fb else ())
+                    if mk not in memo:
+                        r, _ = M.find(p[0], team=T['t'], pos=s[0] if fb else None)
+                        memo[mk] = r
                         got, miss = (got + 1, miss) if r else (got, miss + 1)
-                    r = memo[k]
+                    r = memo[mk]
                     vals = []
                     for st in stats:
                         v = None if r is None else (st[2](r) if callable(st[2]) else r.get(st[2]))

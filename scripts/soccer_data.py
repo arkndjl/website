@@ -478,7 +478,10 @@ def fm_xg(lg, S, fresh=False, budget=None):
     if not fid or S < FMX_FROM.get(lg, 2020 if lg in CAL else 2021):
         return []
     p = os.path.join(CACHE, 'fmx', f'season_{fid}_{S}.json.gz')
-    if os.path.exists(p) and not fresh and (S < current_season() or time.time() - os.path.getmtime(p) < 3 * 3600):
+    # a calendar league's season S is finished once its year is past, not against the European season: from Jul 1
+    # current_season() is next year's, which froze the cached MLS / Eliteserien / Allsvenskan match lists (no new xG)
+    done = S < (dt.date.today().year if lg in CAL else current_season())
+    if os.path.exists(p) and not fresh and (done or time.time() - os.path.getmtime(p) < 3 * 3600):
         ms = load(p)
     else:
         sea = str(S) if lg in CAL else f'{S - 1}%2F{S}'

@@ -659,7 +659,7 @@ async function fetchRosters(want, teams) {
       const hc = d.coach?.[0];
       if (hc && teams[id]) teams[id].coach = `${hc.firstName} ${hc.lastName}`.trim();
       rosters[id] = d.athletes.flatMap(g => g.items).map(a => ({
-        id: a.id, name: a.fullName, pos: a.position?.abbreviation, ht: a.displayHeight, wt: a.weight,
+        id: a.id, name: a.fullName, pos: a.position?.abbreviation, ht: a.displayHeight, wt: a.weight >= 120 && a.weight <= 450 ? a.weight : null,   // ESPN has listed 5 lb (Mikel Udengwu)
         cls: a.experience?.abbreviation, years: a.experience?.years, dob: a.dateOfBirth || null,
         headshot: a.headshot?.href || null, home: a.birthPlace ? [a.birthPlace.city || null, a.birthPlace.state || null, a.birthPlace.country || null] : null,
       }));
@@ -3038,7 +3038,7 @@ const kp = (() => {
     const fvx = Math.max(25, Math.min(50, 37 + 4.5 * s.score)), fv = Math.round(fvx);
     const line = s.pos === 'K' ? `${s.FGM ?? 0}/${s.FGA ?? 0} FG (long ${s.LONG ?? '—'}), ${s.XPM ?? 0}/${s.XPA ?? 0} XP · ${s.poe >= 0 ? '+' : ''}${r1(s.poe)} pts over expected`
       : `${s.NO} punts, ${r1(s.ypp)} avg, ${s['In 20'] ?? 0} inside the 20 · ${s.val >= 0 ? '+' : ''}${r1(s.val)} pts of field position${s.netc != null ? ` · career net ${s.netc >= 0 ? '+' : ''}${r1(s.netc)} yds over expected a punt` : ''}`;
-    const age = e.dob ? (Date.now() - Date.parse(e.dob)) / 31557600000 : null;
+    const age = e.dob && +e.dob.slice(0, 4) >= SEASON - 35 ? (Date.now() - Date.parse(e.dob)) / 31557600000 : null;   // the board's rule: ESPN's date unless impossible
     rows.push({ name: e.name || s.name, pos: s.pos, spot: null, team: t.name || s.team, tid: s.tid, logo: T[s.tid]?.logo || t.logo || null, color: t.color ? `#${t.color}` : null,
       conf: T[s.tid]?.conf || null, cls: years ? CLASS_NAMES[Math.min(years, 5) - 1] : null, elig: years, age: age ? Math.round(age * 100) / 100 : null, ageEst: !age && years ? r1(18.4 + years) : null,
       ht: e.ht?.replace(/[' "]+/g, '-').replace(/-$/, '') || null, wt: e.wt || null, bmi: bmiOf(inchesOf(e.ht), e.wt) ? r1(bmiOf(inchesOf(e.ht), e.wt)) : null, pfn: null, pfnLabel: line, snaps: null, on3: null, cons: null, xnil: null,

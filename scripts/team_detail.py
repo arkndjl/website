@@ -315,9 +315,10 @@ def cfb():
         return None
 
     def one(tid):
-        # ESPN's team schedule is the regular season only: bowls and playoff games are seasontype 3
+        # ESPN's team schedule with no seasontype is the current season type: from bowl season on that is the
+        # postseason alone (Dec 13 2026 every team lost its regular season), so ask for 2 and 3 by name
         url = f'https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/{tid}/schedule?season={season}'
-        reg = events_of(url)
+        reg = events_of(url + '&seasontype=2')
         return tid, None if reg is None else reg + (events_of(url + '&seasontype=3') or [])
     games, names, got = {}, {}, set()
     with ThreadPoolExecutor(12) as ex:

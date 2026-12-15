@@ -137,6 +137,10 @@ MAYBE = re.compile(r'\bbut\b|likely to remain|pushes back|consider|mulling|weigh
 # sentence case, so "Returning to practice" never reads as a place)
 PLACE = re.compile(r'\b(?i:sent|bound|headed|heading|returning|returns|moving|going|off|shipped|flipped|dealt|'
                    r'traded|trade|lands?|landing|on (?:his|the) way)(?i: (?:to|for|in|with) (?:the )?)([A-Z][a-z]+(?: [A-Z][a-z]+)?)')
+# a signing's club in the headline, read by dest() only (kind() reads PLACE): "Plans to sign with Philadelphia" over a
+# body that names the club he left first ("a buyout with the Grizzlies ... contract with the 76ers"; Jul 25 2026)
+SIGNED = re.compile(r'\b(?i:sign(?:s|ing|ed)?|(?:inks?|inking|signs?|agrees? to|lands?) (?:an? )?(?:[\w-]+ ){0,2}'
+                    r'(?:deal|pact|contract))(?i: with (?:the )?)([A-Z][a-z]+(?: [A-Z][a-z]+)?)')
 PRO = ('football', 'basketball', 'hockey')
 
 
@@ -252,6 +256,9 @@ def dest(sp, head, body):
     m = PLACE.search(head or '')
     if m:
         to = club_of(sp, m.group(1))
+    m = None if to else SIGNED.search(head or '')
+    if m:
+        to = club_of(sp, m.group(1))
     b = body or ''
     if not to:
         m = re.search(r'\b(?:to|by|with|for|joins?|joining) (?:the )?' + R.pattern, b)
@@ -328,8 +335,11 @@ def school(sp, m):
     t = (_data(sp).get('schools') or {}).get(m['pid']) or (byp.get(m['pid']) or (0, None))[1]
     if t:      # the board's spelling (RotoWire's "Louisiana State" is the boards' "LSU")
         return next((x for x in _SCH[sp][5] if NM.same_team(x, t)), t)
-    if R:
-        hit = set(R.findall((m.get('head') or '') + ' . ' + (m.get('body') or '').split(',')[0]))
+    if R:      # his own name never names his school ("Bryant plans to enter the portal": La'Don Bryant of Northern Illinois)
+        txt = (m.get('head') or '') + ' . ' + (m.get('body') or '').split(',')[0]
+        for w in sorted({m.get('player') or ''} | set((m.get('player') or '').split()), key=len, reverse=True):
+            if len(w) > 1: txt = re.sub(r"(?<![\w'-])" + re.escape(w) + r"(?![\w-])", ' ', txt)
+        hit = set(R.findall(txt))
         if len(hit) == 1:
             return next(iter(hit))
     k = NM.key(m['player'])
@@ -679,6 +689,10 @@ def drop_moved(sport, name, club, pos=None, R={}):
 
 def _test():
     """headlines from the Dec 1 2026 files: the ones that were read as moves and are not, and real moves beside them"""
+    kcp = ('Caldwell-Pope (finger) agreed to a buyout with the Grizzlies on Saturday and plans to sign a one-year, $3.9 '
+           'million contract with the 76ers, Shams Charania of ESPN reports.')
+    assert dest('basketball', 'Plans to sign with Philadelphia', kcp) == ('PHI', 'MEM'), dest('basketball', 'Plans to sign with Philadelphia', kcp)
+    assert dest('basketball', 'Inks deal with Brooklyn', '')[0] == 'BKN'
     F, B, H, C = 'football', 'basketball', 'hockey', 'cfootball'
     cases = [
         # not a departure: a player leaving a game, an international game, an injury list, a court case
@@ -733,6 +747,11 @@ def _test():
     bad = [(sp, h, kind(h, sp), want) for sp, h, want in cases if kind(h, sp) != want]
     assert not bad, bad
     assert school('cfootball', {'pid': '0', 'player': 'x', 'team': 'Tulsa'}) == 'Tulsa'
+    _SCH['cfootball'] = ({}, re.compile(r"(?<![\w'-])(Northern Illinois|Bryant|Brown)(?![\w-])"), {}, {}, __import__('names'), ['Northern Illinois', 'Bryant', 'Brown'])
+    _data('cfootball').setdefault('schools', {})
+    assert school('cfootball', {'pid': '-1', 'player': "La'Don Bryant", 'team': 'No Current School', 'head': 'Plans to enter portal', 'body': "Bryant plans to enter the NCAA's transfer portal, 247Sports reports."}) is None
+    assert school('cfootball', {'pid': '-1', 'player': 'Landan Brown', 'team': 'No Current School', 'head': "No longer on Northern Illinois' roster", 'body': 'Brown is planning to enter the transfer portal.'}) == 'Northern Illinois'
+    _SCH.pop('cfootball')
     print(f'rotowire moves ok: {len(cases)} headlines')
 
 

@@ -166,6 +166,7 @@
           rows.sort(function (a, b) {
             var x = key(a), y = key(b);
             if (isNum) { x = num(x, isHt); y = num(y, isHt); if (isNaN(x)) return 1; if (isNaN(y)) return -1; return (x - y) * dir || a.dataset.i - b.dataset.i; }
+            var ex = /^[-–—]?$/.test(x), ey = /^[-–—]?$/.test(y); if (ex !== ey) return ex ? 1 : -1;   // blanks and dashes last both ways
             return x.localeCompare(y) * dir || a.dataset.i - b.dataset.i;
           });
           if (WIN) { shown = WIN; paint(); } else rows.forEach(function (r) { body.appendChild(r); });

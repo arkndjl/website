@@ -1729,6 +1729,18 @@ def goalie_table(m, S):
         for p in ps[:4]:
             rows.append({'id': p, 'name': m.gk.name.get(p), 't': t, 'gsax': round(m.gk.rating(p), 3),
                          'share': round(s[p] / tot, 3), 'gp': round(m.gk.d[p], 1)})
+    # a goalie traded, waived or retired since his last game stays on his old club in the model's depth: the table
+    # puts him on RotoWire's club with no starts there yet, and drops him when he is released or retired
+    try:
+        import rotowire_moves
+        was = {r['id']: r['t'] for r in rows}
+        rotowire_moves.retag('nhl', rows, club='t', name='name', pos=None, released=True, label='goalies')
+        rows = [r for r in rows if r['t'] in TEAMS]
+        for r in rows:
+            if r['t'] != was[r['id']]:
+                r['share'] = 0.0
+    except ImportError:
+        pass
     rows.sort(key=lambda r: -r['gsax'])
     try:   # headshots (ESPN ids from the NHL WAR run's map, scripts/faces.py)
         import faces

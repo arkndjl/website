@@ -216,14 +216,15 @@ export function espnBackups(rows, rosters, { season, stars = new Set(), recById 
       const g = GROUP[a.pos]; if (!g || have.has(`${norm(a.name)}|${tid}`) || have.has(`id:${a.id}`)) continue;
       if (onBoard.find(a.name, { team: tid, pos: g, id: a.id, crossTeam: 'none' })[0]) continue;
       // size: ESPN's roster, else his recruiting profile's
-      const prof = recById[a.id], ht = inches(a.ht) || prof?.ht || null, wt = a.wt || prof?.wt || null;
+      const prof = recById[a.id], ht = inches(a.ht) || prof?.ht || null, wt = (a.wt >= 120 && a.wt <= 450 ? a.wt : null) || prof?.wt || null;   // ESPN has listed 5 lb
       const years = a.years ?? null, rc = r247(a.name, years, a.id);
       // age: his birth date when ESPN lists one, else approximate, on the board's rule (17.9 + years, ~18.9 for a
       // first-year in October) counted from his high school class when 247 has it (catches redshirts, gray shirts and
       // JUCO stops), else from his years in college. The fit already carries both (years, and age for class), so
       // the approximate age is what FV reads; this shows it
       const yrsHs = rc?.year ? season - rc.year + 1 : null;
-      const age = a.dob ? (now - Date.parse(a.dob)) / 31557600000 : (yrsHs ?? years) != null ? 17.9 + Math.max(1, yrsHs ?? years) : null;
+      const dob = a.dob && +a.dob.slice(0, 4) >= season - 35 ? a.dob : null;   // ESPN's date unless impossible (a 1984 birth year)
+      const age = dob ? (now - Date.parse(dob)) / 31557600000 : (yrsHs ?? years) != null ? 17.9 + Math.max(1, yrsHs ?? years) : null;
       // kickers and punters: no driver here grades a specialist, so a backup one sits at the floor
       const x = feats(g, ht, wt, years, div === 'FCS', rc), fr = Math.round(frOf(g, a.pos, ht, wt) * 10) / 10;
       // the NFL-outcome value (scripts/cfb_backup_fit.py): size from his recruiting listing when there is one (the
@@ -249,7 +250,7 @@ export function espnBackups(rows, rosters, { season, stars = new Set(), recById 
         recYear: prof?.year || null }, season);
       have.add(`${norm(a.name)}|${tid}`);
       out.push({ name: a.name, pos: g, team: t.name, logo: `/img/cfb/logos/${tid}.png`, conf: conf[tid], div, cls: CLS[a.cls] || null,
-        ht: ht ? `${Math.floor(ht / 12)}-${ht % 12}` : null, wt: wt || null, bmi: bmi ? Math.round(bmi * 10) / 10 : null, age: a.dob && age != null ? Math.round(age * 10) / 10 : null, ageEst: !a.dob && age != null ? Math.round(age * 10) / 10 : null,
+        ht: ht ? `${Math.floor(ht / 12)}-${ht % 12}` : null, wt: wt || null, bmi: bmi ? Math.round(bmi * 10) / 10 : null, age: dob && age != null ? Math.round(age * 10) / 10 : null, ageEst: !dob && age != null ? Math.round(age * 10) / 10 : null,
         photo: a.headshot || null, espnl: `https://www.espn.com/college-football/player/_/id/${a.id}`, fv: Math.round(fvx), fvx: Math.round(fvx * 10) / 10,
         report: rep.report, parts: rep.parts, fvs: special ? [['b', FLOOR]] : [['b', Math.round((fvx - rep.steps.reduce((s, z) => s + z[1], 0)) * 100) / 100], ...rep.steps], frameFV: fr, posRank: 0, draft27: (years ?? 0) >= 3, src: 'espn', mz: meas?.mz ?? null, noRec: !rc, years, star: stars.has(a.name) || stars.has(`${a.name}|${t.name}`) || null });
     }

@@ -172,7 +172,7 @@
         if (num) { if (x == null) return 1; if (y == null) return -1; return (x - y) * dir || a.rk - b.rk; }
         return String(x).localeCompare(String(y)) * dir || a.rk - b.rk;
       });
-    } else if (dir < 0) list = list.slice().reverse();
+    } else if (dir < 0) list = list.filter(function (p) { return p[key] != null; }).reverse().concat(list.filter(function (p) { return p[key] == null; }));   // flipped, dashes stay last
     if (sortKey !== 'rk') __rr(list, 'rk', dir, best, function (p) { return p[sortKey === 'age' ? 'ax' : sortKey]; });
     if (q) list = list.filter(function (p) { return (p.n + ' ' + p.tm + ' ' + p.col + ' ' + p.pos).toLowerCase().indexOf(q) >= 0; });
     var pages = Math.max(1, Math.ceil(list.length / PER)); page = Math.min(page, pages - 1);
@@ -189,7 +189,7 @@
         ovr: '<td class="cfb__num">' + (p.ovr == null ? '' : p.ovr) + '</td>',
         pace: '<td class="cfb__num nflwar__war">' + f2(p.pace) + '</td>',
         xvP: '<td class="cfb__num' + (key === 'xvP' ? ' nflwar__war is-key' : '') + '">' + f2(p.xvP) + '</td>',
-        xp: '<td class="cfb__num">' + (p.xp == null || p.sn < PACE_MIN ? '' : waa(p.xp)) + '</td>',
+        xp: '<td class="cfb__num">' + (p.xp == null ? '' : waa(p.xp)) + '</td>',
         p1: '<td class="cfb__num">' + f2(p.p1) + '</td>',
         p3: '<td class="cfb__num">' + f2(p.p3) + '</td>',
         pos: '<td' + (p.two ? ' title="two-way: ' + esc(p.two.so) + ' offense, ' + esc(p.two.sd) + ' defense snaps"' : '') + '>' + esc(p.pos) + (p.two ? '/' + esc(p.two.p2) : '') + '<span class="cfb__dim">' + p.pr + (p.sp ? '·' + esc(p.sp) : '') + '</span></td>',
@@ -243,7 +243,7 @@
     // per 17 games: XV x 17 / team games, team games read off WAR / WAR/17 (the largest |WAR| on the team, for precision)
     var T17 = {};
     d.players.forEach(function (p) { if (p.war && p.pace != null && Math.abs(p.war) > 0.1) { var t = p.tm.split('/').pop(), a = T17[t]; if (!a || Math.abs(p.war) > a[1]) T17[t] = [p.pace / p.war, Math.abs(p.war)]; } });
-    all.forEach(function (p) { var t = T17[p.tm.split('/').pop()]; p.xvP = p.xv == null || !t || p.sn < PACE_MIN && !ST[p.pos] ? null : Math.round(p.xv * t[0] * 100) / 100; }); loading.hidden = true; bar.hidden = false; readHash(); render();
+    all.forEach(function (p) { var t = T17[p.tm.split('/').pop()]; p.xvP = p.xv == null || !t || p.sn < PACE_MIN && !ST[p.pos] ? null : Math.round(p.xv * t[0] * 100) / 100; if (p.sn < PACE_MIN) p.xp = null; }); loading.hidden = true; bar.hidden = false; readHash(); render();
   }).catch(function () { loading.textContent = 'load failed.'; });
 })();
 </script>

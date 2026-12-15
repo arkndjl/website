@@ -212,9 +212,10 @@ def espn_age(league, aid):
     return AGES[(league, aid)]
 
 
-def depth_rows(charts, grade, team_of, skip=lambda chart, slot: False, slot_name=str.upper, need=0, league=None):
+def depth_rows(charts, grade, team_of, skip=lambda chart, slot: False, slot_name=str.upper, need=0, league=None, pos_of=None):
     """the shared ESPN-chart logic: (backups above their slot's starter, slots compared). grade(name, team) -> dict
-    with g (grade) and n (sample) or None"""
+    with g (grade) and n (sample) or None; with pos_of, grade(name, team, pos=pos_of(slot)) so a same-name player at
+    another position on another team is never joined"""
     starters = set()
     slots = []
     for tm, chart, slot, ath in charts:
@@ -225,14 +226,15 @@ def depth_rows(charts, grade, team_of, skip=lambda chart, slot: False, slot_name
         starters.add((t, NM.key(ath[0][0])))
     out, n = {}, 0
     for t, chart, slot, ath in slots:
-        s = grade(ath[0][0], t)
+        kw = {'pos': pos_of(slot)} if pos_of else {}
+        s = grade(ath[0][0], t, **kw)
         if s is None:
             continue
         n += 1
         for i, (nm, aid, _) in enumerate(ath[1:3], start=2):
             if (t, NM.key(nm)) in starters:
                 continue
-            b = grade(nm, t)
+            b = grade(nm, t, **kw)
             if b is None or b['n'] < need or b['g'] <= s['g']:
                 continue
             b = {**b, 'age': b.get('age') or espn_age(league, aid)}
@@ -334,8 +336,8 @@ def nfl():
     W = json.load(open(os.path.join(ROOT, 'static', 'data', 'nfl-war.json')))
     M = NM.Matcher(W['players'], name='n', team='t', pos='pos')
 
-    def grade(nm, t):
-        p, _ = M.find(nm, team=t)
+    def grade(nm, t, pos=None):
+        p, _ = M.find(nm, team=t, pos=pos)     # pos: the slot's group, so CLE's LB Justin Jefferson is not MIN's WR
         if p is None:
             return None
         sn = p.get('sn') or 0
@@ -345,11 +347,11 @@ def nfl():
     charts = espn_depth('football/nfl')
     rows, n = depth_rows(charts, grade, lambda a: NFL_TEAM.get(a, a), need=NFL_MIN,
                          skip=lambda chart, slot: slot in NFL_SKIP or slot not in NFL_SLOT or 'special' in chart.lower(),
-                         slot_name=lambda s: NFL_SLOT[s], league='football/nfl')
+                         slot_name=lambda s: NFL_SLOT[s], league='football/nfl', pos_of=NFL_GROUP.get)
     tm = lambda a: NFL_TEAM.get(a, a)
     write_depth('nfl', {'season': W['season'], 'week': W['week'], 'asof': time.strftime('%Y-%m-%d'), 'through': W['last'], 'grade': 'WAR/1k', 'use': 'snaps',
                         'fmt': 2, 'min': NFL_MIN, 'k': NFL_K},
-                espn_depth_teams(charts, lambda nm, t, slot: grade(nm, t), tm, NFL_LAYOUT, lambda slot: 3,
+                espn_depth_teams(charts, lambda nm, t, slot: grade(nm, t, NFL_GROUP.get(slot)), tm, NFL_LAYOUT, lambda slot: 3,
                                  lambda slot: NFL_GROUP.get(slot, 'ST'), NFL_MIN, lambda t: f'/img/nfl/{t.lower()}.png'))
     return {'season': W['season'], 'week': W['week'], 'asof': time.strftime('%Y-%m-%d'), 'through': W['last'], 'slots': n, 'k': NFL_K, 'min': NFL_MIN, 'rows': rows}
 

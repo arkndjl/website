@@ -208,6 +208,24 @@ def merge(led, ents, brd, teams, today):
     return led
 
 
+def twins(led, brd=()):
+    """a row whose school is a word of the player's own name: RotoWire's text named his school by his surname ("Bryant
+    plans to enter the portal", La'Don Bryant of Northern Illinois, read as Bryant). Dropped when the same player has a
+    row at another school, moved to his board school when the board holds one player of his name and position. The
+    ledger is never rebuilt, so the misread rows are mended here"""
+    P = led['players']; n = 0
+    for k, p in list(P.items()):
+        if p.get('bn') or p['st'] != 'open': continue
+        if names.team_key(p['from']) not in {names.team_key(w) for w in p['name'].split()}: continue
+        if any(q is not p and names.same(q['name'], p['name']) and not names.same_team(q['from'], p['from']) for q in P.values()):
+            del P[k]; n += 1; continue
+        rs = [r for r in brd if names.same(r['name'], p['name']) and (r.get('pos') == p.get('pos') or not p.get('pos'))]
+        if len(rs) == 1 and not names.same_team(rs[0]['team'], p['from']):
+            r = rs[0]; del P[k]; n += 1
+            P[pkey(r['name'], r['team'])] = dict(p, name=r['name'], **{'from': r['team']}, bn=r['name'], bt=r['team'], cls=r['cls'], fv0=r['fv'], tp0=r['tp'], xnil0=r['xnil'])
+    return n
+
+
 def commits(led, items, teams):
     """headlines -> commitments for open ledger rows"""
     rows = [{'name': p['name'], '_teams': [p['from']], 'fv': p.get('fv0'), '_k': k} for k, p in led['players'].items() if p['st'] == 'open']
@@ -329,6 +347,7 @@ def main():
     if not led or led.get('cycle') != cy: led = {'cycle': cy, 'players': {}}
     ents = entries(cy, ret.get('feed') or [], (j('data', 'transactions', 'cfb.json', default={}) or {}).get('rows') or [], j('scripts', 'data', 'cfb_portal_next.json', default=None))
     merge(led, ents, brd, teams, today)
+    twins(led, brd)
     if not a.no_news:
         items = []
         for q in QUERIES:
@@ -377,6 +396,10 @@ def _test():
     led = {'cycle': 2027, 'players': {}}
     merge(led, entries(2027, feed, tx, {'cycle': 2027, 'rows': [['Jamar Browder', 'WR', 'Michigan', 'Missouri', '2027-01-03', 3, .88]]}), brd, T, '2026-12-06')
     P = led['players']
+    P['x'] = {'name': 'Jamar Browder', 'from': 'Browder', 'st': 'open'}; P['y'] = {'name': 'Solo Brown', 'from': 'Brown', 'st': 'open'}
+    P['z'] = {'name': 'Al Stay', 'from': 'Stay', 'pos': 'LB', 'st': 'open', 'd': '2026-12-04'}
+    assert twins(led, brd) == 2 and 'x' not in P and 'y' in P and 'z' not in P and P[pkey('Al Stay', 'Missouri')]['fv0'] == 50
+    del P['y'], P[pkey('Al Stay', 'Missouri')]
     assert len(P) == 3, P.keys()                                    # Fox once (two spellings), Browder, Back; no draft, no dismissal, no old cycle
     fox = P[pkey('Scotty Fox Jr.', 'West Virginia')]
     assert fox['d'] == '2026-12-03' and fox['fv0'] == 44 and fox['st'] == 'open'

@@ -323,7 +323,11 @@ def fit():
     H = json.load(gzip.open(HIST))
     series = [r for r in H["series"] if r[6] == "vrs"]
     vrs = Vrs(H["vrs"])
-    p = dict(DEF)
+    # settings shipped by the retune loop (scripts/cs2_ark_loop.py writes params + loop) stay: a refit from DEF undid
+    # them and dropped `loop`, which refit.py's lost-keys guard failed on (Dec 15 2026)
+    prev = json.loads(FIT.read_text()) if FIT.exists() else {}
+    loop = prev.get("loop")
+    p = dict(DEF, **prev["params"]) if loop and prev.get("params") else dict(DEF)
     win = lambda rows, w: [r for r in rows if w[0] <= r["d"] <= w[1]]  # noqa: E731
     bo3 = cs2_bo3.Bo3()
     rows, _ = replay(series, vrs, p, bo3=bo3)
@@ -384,6 +388,8 @@ def fit():
                {"term": "experience shrink", "note": "held -.0005, t by month -2.3, top 50 worse; fails Holm"},
                {"term": "boosted-tree stack", "note": "held -.0018, t by month -2.5 (p .011), fails Holm over 8: lead"},
                {"term": "closing line", "note": "Thunderpick forward archive: the model's picks lose to the close, so no picks"}]}
+    if loop:
+        out["loop"] = loop
     FIT.write_text(json.dumps(out, indent=1))
     for sub, v in score.items():
         print(sub, v["n"])
@@ -983,6 +989,16 @@ def build():
             ev["asof"] = out["asof"]
             ev["logos"] = {t["k"]: (LOGOS / f"{t['k']}.png").exists() for t in ev["teams"]}
             cs2_events.OUT.write_text(json.dumps(ev, separators=(",", ":")))
+        elif not cs2_events.ready(cs2_events.current_major()):
+            # between Majors (the next one has no ids yet) the last Major's odds and picks are final: stamp
+            # `checked` (scripts/checked.py) so data health does not read the quiet stretch as a stale feed
+            import checked
+            import cs2_pickem
+            for f in (cs2_events.OUT, cs2_pickem.OUT):
+                old = json.loads(f.read_text()) if f.exists() else None
+                w = old and checked.stamp(old, old, dt.datetime.now(dt.timezone.utc))
+                if w:
+                    f.write_text(json.dumps(w, separators=(",", ":")))
     except Exception as ex:  # noqa: BLE001
         print("cs2 event odds skipped:", ex)
     # Major Pick'Em picks for that stage (scripts/cs2_pickem.py), same series chance

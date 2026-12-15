@@ -66,6 +66,7 @@ jobs:
             scripts/.cache/nhl/espn
             scripts/.cache/nhl/all_teams.csv
             scripts/.cache/nhl/bo
+            scripts/.cache/nhl/births.json
           key: nhl-espn-${{ github.run_id }}
           restore-keys: nhl-espn-
       - name: Player WAR this season (MoneyPuck) and backup watch (ESPN depth charts)

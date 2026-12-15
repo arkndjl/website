@@ -184,7 +184,7 @@
           if (x == null && y == null) return a.rk - b.rk; if (x == null) return 1; if (y == null) return -1;
           return (num ? (x - y) : String(x).localeCompare(String(y))) * dir || a.rk - b.rk;
         });
-      } else if (dir < 0) list = list.slice().reverse();
+      } else if (dir < 0) list = list.filter(function (r) { return r[key] != null; }).reverse().concat(list.filter(function (r) { return r[key] == null; }));   // flipped, dashes stay last
       if (sortKey !== 'rk') __rr(list, 'rk', dir, best, function (p) { return p[sortKey === 'hw' ? 'hi' : sortKey]; });
       if (q) list = list.filter(function (r) { return (r.n + ' ' + r.tm + ' ' + r.pos + ' ' + (r.sub || '')).toLowerCase().indexOf(q) >= 0; });
       var pages = Math.max(1, Math.ceil(list.length / PER)); page = Math.min(page, pages - 1);
