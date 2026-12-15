@@ -430,6 +430,15 @@
   `horizon_nfl`, `horizon_nba`, `horizon_nhl`, `horizon_soccer`). Study `scripts/research/horizon_dec02/` (`prereg.md` first; the held
   seasons take their own level and same-day miss, so a stale miss cannot pass as distance). Season sims already draw rating change.
 
+## Soccer while Understat is down (Noah, Dec 15)
+
+- Understat has served nothing since Nov 1 2026. Once it trails a big-five league by 9 finished matches (`US_BEHIND` in
+  soccer_games.py, the GAR stand-in's rule), the matches it lacks take FotMob's xG, line-ups and shots from the public
+  match pages (`fm_lineup` in soccer_data.py) in the game model, the injury term and the lineups tab, and Understat's rows
+  win again as soon as it posts them. The weights stay the Understat fit (`xgSource` in data/soccer_games_fit.json): held
+  out from Nov 1 of 2022-23 to 2025-26, log loss .9778 against .9793 frozen (t -2.17), and a refit on FotMob was no better
+  (t -.99; `scripts/research/soccer_fmb5_dec15/`).
+
 ## CBB game model: served on the inputs it was fit on (Dec 9)
 
 - Two inputs had drifted from the footing their weights were fit on, found by setting this season's live inputs beside their

@@ -2030,7 +2030,8 @@
      "body": [
       "An online Poisson attack and defence rating within each league, with league strength from cross-league matches only.",
       "The inputs are blended walk-forward: market-implied goals from earlier closes, xG (Understat, FotMob) and squad value.",
-      "Dixon-Coles rho is -.04. In the big five, held out, log loss is .972 compared to .967 for the close."
+      "Dixon-Coles rho is -.04. In the big five, held out, log loss is .972 compared to .967 for the close.",
+      "When Understat is a round behind a big-five league, the matches it has not posted take FotMob's xG, and FotMob's line-ups give the injury term its minutes. Held out from November 1 of 2022-23 to 2025-26 (5,099 matches), log loss is .9778 with FotMob's xG, .9793 with the xG ratings left where Understat stopped (t -2.17), and .9776 with Understat's own (t 1.13)."
      ],
      "where": "Soccer ARK Ranking, league tabs, UEFA cups, MLS",
      "sports": [

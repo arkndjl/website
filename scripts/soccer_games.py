@@ -6,6 +6,7 @@
     python3 scripts/soccer_games.py           # upcoming matches, power rankings, league and European cup odds (numpy)
     python3 scripts/soccer_games.py --hist    # join ESPN, football-data.co.uk and Understat into scripts/soccer_games_hist.json.gz
     python3 scripts/soccer_games.py --fmxg [lg]  # add FotMob xG (D.FMX_LG, or one league) to the frozen history in place
+    python3 scripts/soccer_games.py --xg-source  # record which xG the fit saw and which is served (xgSource in the fit)
     python3 scripts/soccer_games.py --fit     # tune, walk-forward backtest against the closing 1X2 price, refit
 
 Data: ESPN (every match since 2005 in 37 competitions: the big five leagues, their second tiers, the twelve other
@@ -1188,6 +1189,26 @@ def totals_test(rows, P):
     return out
 
 
+def xg_source(rows=None):
+    """which xG the fit saw and which is served (CLAUDE.md: an input with a stand-in is fit and served the same way,
+    and the fit records which it saw). rows: the fit's rows, to count the big-five matches by source; the stand-in's
+    held-out test is scripts/research/soccer_fmb5_dec15 (data/soccer_fmb5_research.json)"""
+    out = {'fit': 'Understat in the big five, FotMob in D.FMX_LG',
+           'served': f'the same; FotMob for the big-five matches Understat has not posted once it trails by {US_BEHIND}+ '
+                     'finished matches (attach)',
+           'weights': 'kept from the Understat fit: kx, wx refit with FotMob in the slot did not beat them held out'}
+    if rows is not None:
+        b5 = [r for r in rows if r['lg'] in D.US_LG and r.get('hx') is not None]
+        out['bigFive'] = {'understat': sum(1 for r in b5 if r.get('us')), 'fotmob': sum(1 for r in b5 if r.get('fmm'))}
+    try:
+        R = json.load(open(os.path.join(ROOT, 'data', 'soccer_fmb5_research.json')))
+        out['standinTest'] = {k: R['pooled'][k] for k in ('F vs N', 'F vs U', 'Fr vs F')}
+        out['standinTest']['overlap'] = {k: R['overlap']['all'][k] for k in ('n', 'r', 'meanU', 'meanF', 'seasonFor', 'seasonAgainst')}
+    except (OSError, KeyError, ValueError):
+        pass
+    return out
+
+
 def fit():
     rows = add_inj(add_mv(add_market(drop_alias_dups(D.load(HIST)))))
     P = params()
@@ -1252,7 +1273,7 @@ def fit():
     out = {'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'params': P, 'tune': list(TUNE),
            'holdFrom': HOLD_FROM, 'tests': tests, 'vsClose': vs, 'euro': euro, 'calibration': cal, 'seasonSd': sd,
            'totals': totals_test(rows, P),
-           'n': {'matches': len(rows), 'scored': len(wf)}}
+           'n': {'matches': len(rows), 'scored': len(wf)}, 'xgSource': xg_source(rows)}
     json.dump(out, open(FIT, 'w'), indent=1, allow_nan=False)
     print(json.dumps({k: out[k] for k in ('vsClose', 'euro', 'seasonSd')}, indent=1))
 
@@ -2525,6 +2546,11 @@ if __name__ == '__main__':
         patch_fmxg(sys.argv[sys.argv.index('--fmxg') + 1] if len(sys.argv) > sys.argv.index('--fmxg') + 1 else None)
     elif '--fit' in sys.argv:
         fit()
+    elif '--xg-source' in sys.argv:        # the xG source record alone, into the stored fit (the fit's own rows)
+        F = json.load(open(FIT))
+        F['xgSource'] = xg_source(drop_alias_dups(D.load(HIST)))
+        json.dump(F, open(FIT, 'w'), indent=1, allow_nan=False)
+        print(json.dumps(F['xgSource'], indent=1))
     elif '--totals' in sys.argv:           # the totals ratings' backtest alone, into the stored fit
         F = json.load(open(FIT))
         F['totals'] = totals_test(add_inj(add_mv(add_market(drop_alias_dups(D.load(HIST))))), params())

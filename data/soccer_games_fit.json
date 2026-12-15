@@ -461,5 +461,48 @@
  "n": {
   "matches": 182965,
   "scored": 33248
+ },
+ "xgSource": {
+  "fit": "Understat in the big five, FotMob in D.FMX_LG",
+  "served": "the same; FotMob for the big-five matches Understat has not posted once it trails by 9+ finished matches (attach)",
+  "weights": "kept from the Understat fit: kx, wx refit with FotMob in the slot did not beat them held out",
+  "bigFive": {
+   "understat": 21359,
+   "fotmob": 0
+  },
+  "standinTest": {
+   "F vs N": {
+    "n": 5099,
+    "F": 0.9778,
+    "N": 0.97927,
+    "diff": -0.00146,
+    "t": -2.17,
+    "better": 3
+   },
+   "F vs U": {
+    "n": 5099,
+    "F": 0.9778,
+    "U": 0.97762,
+    "diff": 0.00018,
+    "t": 1.13,
+    "better": 1
+   },
+   "Fr vs F": {
+    "n": 5099,
+    "Fr": 0.97746,
+    "F": 0.9778,
+    "diff": -0.00034,
+    "t": -0.99,
+    "better": 2
+   },
+   "overlap": {
+    "n": 10724,
+    "r": 0.939,
+    "meanU": 1.464,
+    "meanF": 1.382,
+    "seasonFor": 0.981,
+    "seasonAgainst": 0.973
+   }
+  }
  }
 }
