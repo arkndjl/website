@@ -49,7 +49,7 @@
       {{- else if eq $sport "cbb" }}{{ replace (.role | default "") "XPM -0.0" "XPM +0.0" }}
       {{- else if eq $sport "hockey" }}{{ with .gp }}{{ . }} GP{{ end }}{{ with .peak }} · {{ partial "num.html" (slice "%.1f" (float .)) }} WAR{{ end }}{{ with .gpeak }} · {{ partial "num.html" (slice "%+.0f" (float .)) }} GSAx{{ end }}
       {{- else if eq $sport "soccer" }}{{ .age }}
-      {{- else }}{{ with .pkr }}No. {{ . }}{{ end }}{{ end }}</td>
+      {{- else }}{{ with .pkr }}No. {{ . }}{{ else }}–{{ end }}{{ end }}</td>
   </tr>
   {{- end }}
   </tbody>
