@@ -59,7 +59,7 @@
     {{- if not $cs }}<td>{{ .pos }}</td>{{ end }}
     <td class="cfb__team">{{ if $logo }}{{ with .tm }}<img class="cfb__logo" src="{{ replace $logo "{}" (lower (index (split . "/") 0)) }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}{{ else if and $cs .logo }}<img class="cfb__logo" src="/img/cs2/{{ .tk }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ else if $soc }}{{ $e := index site.Data.soccer_logos.espn (.tm | default "") }}{{ $t := index site.Data.soccer_logos.tm (.tm | default "") }}{{ if $e }}<img class="cfb__logo" src="/img/soccer/{{ $e }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ else if $t }}<img class="cfb__logo" src="/img/soccer/tm/{{ $t }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}{{ end }}<span>{{ .tm }}</span></td>
     {{- end }}
-    {{- if $soc }}<td>{{ .lg }}</td>{{ end }}
+    {{- if $soc }}<td>{{ index (dict "eng.1" "EPL" "esp.1" "La Liga" "ger.1" "Bundesliga" "ita.1" "Serie A" "fra.1" "Ligue 1") .lg | default .lg }}</td>{{ end }}
     {{- if $cs }}<td class="cs__tier" data-v="{{ .tier }}" data-filter="Tier {{ .tier }}"><span class="cs__t cs__t--{{ .tier }}">T{{ .tier }}</span></td>{{ end }}
     <td class="cfb__num">{{ with .age }}{{ if or $soc $ten }}{{ printf "%.0f" (math.Floor .) }}{{ else if $cs }}{{ printf "%.0f" (math.Floor .) }}{{ else }}{{ . }}{{ end }}{{ else }}–{{ end }}</td>
     <td class="cfb__num" data-v="{{ .smp }}">{{ .smp }}</td>
