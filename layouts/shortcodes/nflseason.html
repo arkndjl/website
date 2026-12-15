@@ -62,13 +62,13 @@
     <td class="cfb__num">{{ partial "num.html" (slice "%+.2f" (float .p100)) }}</td>
   {{- end }}
   {{- if $xv }}
-    <td class="cfb__num">{{ with .xv }}{{ printf "%.2f" (float .) }}{{ end }}</td>
+    <td class="cfb__num">{{ if ne .xv nil }}{{ printf "%.2f" (float .xv) }}{{ end }}</td>
   {{- end }}
     {{- $o := partial "ovrof.html" (dict "m" $om "n" .n "t" .t) }}
     <td class="cfb__num">{{ with $o }}{{ . }}{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>
     <td class="cfb__num">{{ partial "num.html" (slice "%+.1f" (float .tot)) }}</td>
-    <td class="cfb__num">{{ with .svar }}{{ partial "num.html" (slice "%+.2f" (float .)) }}{{ end }}</td>
-    <td class="cfb__num">{{ with .war }}{{ printf "%.2f" (float .) }}{{ end }}</td>
+    <td class="cfb__num">{{ if ne .svar nil }}{{ partial "num.html" (slice "%+.2f" (float .svar)) }}{{ end }}</td>
+    <td class="cfb__num">{{ if ne .war nil }}{{ printf "%.2f" (float .war) }}{{ end }}</td>
   {{- if $sk }}
     <td class="cfb__num">{{ with .ra }}{{ partial "num.html" (slice "%+.3f" (float .)) }}{{ end }}</td>
     <td class="cfb__num">{{ with .ta }}{{ partial "num.html" (slice "%+.3f" (float .)) }}{{ end }}</td>

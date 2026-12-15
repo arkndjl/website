@@ -36,13 +36,13 @@
   {{- range $i, $q := $rows }}
   <tr>
     <td class="cfb__rk">{{ add $i 1 }}</td><td class="cfb__name">{{ partial "face.html" (dict "u" (.ph | default "")) }}<b>{{ .n }}</b></td>
-    <td class="cfb__num nflwar__war is-key">{{ with .xv }}{{ printf "%.2f" (float .) }}{{ end }}</td>
+    <td class="cfb__num nflwar__war is-key">{{ if ne .xv nil }}{{ printf "%.2f" (float .xv) }}{{ end }}</td>
     <td style="white-space: nowrap">{{ with .lo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}{{ .t }}</td>
     <td class="cfb__dim">{{ .conf }}</td><td>{{ .div }}</td><td>{{ .cls }}</td>
     <td class="cfb__num">{{ .g }}</td>
     <td class="cfb__num">{{ .att }}</td>
-    <td class="cfb__num">{{ with .waa }}{{ partial "num.html" (slice "%+.2f" (float .)) }}{{ end }}</td>
-    <td class="cfb__num">{{ with .war }}{{ printf "%.2f" (float .) }}{{ end }}</td>
+    <td class="cfb__num">{{ if ne .waa nil }}{{ partial "num.html" (slice "%+.2f" (float .waa)) }}{{ end }}</td>
+    <td class="cfb__num">{{ if ne .war nil }}{{ printf "%.2f" (float .war) }}{{ end }}</td>
     <td class="cfb__num">{{ .fv }}</td>
     <td class="cfb__num">{{ printf "%.1f" (float .cmp) }}</td>
     <td class="cfb__num">{{ printf "%.1f" (float .ya) }}</td>
