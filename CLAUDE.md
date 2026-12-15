@@ -73,6 +73,9 @@
 - Placement (Noah, Nov 28): an OVR column on every pro player board after the lead metrics (`ovrjs.html` for JS boards, `ovrmap.html`
   + `ovrof.html` for Hugo ones: the shared name key at the team, `ovrkey.html`; no OVR = a dash, sorted last) and team OVR on each ARK Ranking (`ovrteammap.html`); on player cards the OVR tile shows only in a predictive context
   (projection / OVR tab or a predictive sort, `pcPredCtx` in gfx.js). Explainer card: `ovr()` in `scripts/glossary_gfx.py`.
+  Since Dec 15 (Noah: whatever works mathematically) that takes in NBA matchups, NBA on/off, pro backup watch (OVR and the starter's,
+  St OVR) and the predictive awards in every pro sport (not on coach races). The conviction awards get none: they rank this
+  season's value alone, a descriptive board, and OVR is the forward read (predictive metric in predictive contexts only).
 
 ## MY BOARDS and writing (ARKBOARD > "ARKLIST / my boards+articles", boards and writing groups; Noah, Dec 7)
 
@@ -430,6 +433,15 @@
   `horizon_nfl`, `horizon_nba`, `horizon_nhl`, `horizon_soccer`). Study `scripts/research/horizon_dec02/` (`prereg.md` first; the held
   seasons take their own level and same-day miss, so a stale miss cannot pass as distance). Season sims already draw rating change.
 
+## Soccer while Understat is down (Noah, Dec 15)
+
+- Understat has served nothing since Nov 1 2026. Once it trails a big-five league by 9 finished matches (`US_BEHIND` in
+  soccer_games.py, the GAR stand-in's rule), the matches it lacks take FotMob's xG, line-ups and shots from the public
+  match pages (`fm_lineup` in soccer_data.py) in the game model, the injury term and the lineups tab, and Understat's rows
+  win again as soon as it posts them. The weights stay the Understat fit (`xgSource` in data/soccer_games_fit.json): held
+  out from Nov 1 of 2022-23 to 2025-26, log loss .9778 against .9793 frozen (t -2.17), and a refit on FotMob was no better
+  (t -.99; `scripts/research/soccer_fmb5_dec15/`).
+
 ## CBB game model: served on the inputs it was fit on (Dec 9)
 
 - Two inputs had drifted from the footing their weights were fit on, found by setting this season's live inputs beside their
@@ -544,7 +556,13 @@
   status, every report stays, and the FV, Ret% and DECT verdict at the first report are kept (point in time). A false headline gets a case in `_test()`.
 - Re-sign headlines (Noah, Dec 8, On3's "X, Y re-sign with Gators for 2027 season"): the return search reads "re-sign with" and "re-sign for" and runs on On3 and 247 too, and a
   comma list of players at one school before one return verb counts for each (`shared_verb()` in college_returns.py); a list over two schools still does not.
-- Status column (draft board, after DECT): Declared, Returning, Undecided (a draft-eligible FV 40+ player with a choice and no report); the mock has Declared / Returning.
+- Portal entrants (Noah, Dec 15: "If they entered the portal they're not going to the draft"): an entry in the portal tracker's ledger this cycle is a P report in the
+  declare ledger, dated the day he entered (any time since August). The newest report sets his status across declarations, returns, re-sign locks and portal entries
+  (Avery Johnson: back Dec 9, in the portal Dec 13, so P), except that an entry up to 3 days after a declaration leaves him declared (CFBD lists declared seniors,
+  the same rule as `drafted()`). fetch_cfb.mjs writeAll reads `by`: P sets `portLock` (declareOdds `PORTAL_LOCK` .02, before the eligibility check; out of
+  `entrants()`, so out of every mock), R sets `retLock`, D after either clears both. The rate: 2021-25 fall and winter entrants drafted that spring or the next, 2 of
+  148 went that spring (Laplace .020); no held-out test, retest `cfb_portal_declare_lock` after the 2027 draft. news.py posts D and R only (portal() posts entries).
+- Status column (draft board, after DECT): Declared, Returning, Transfer (P, in the portal), Undecided (a draft-eligible FV 40+ player with a choice and no report); the mock has Declared and leaves R and P out.
   Ticker items (`declarations()` in news.py, category move): FV 45+ 78, FV 40+ 62, else 42, a return 6 lower.
 - Score (`score` in the data file): DECT verdicts (Declare / College / Transfer; Even counted apart) against his reported choice, and Ret% log loss against the flat
   rate. Descriptive until the NFL's Jan 15 deadline (early reports are mostly players leaving); retest `dect_actual_choices` (due Jan 20 2027) reads the whole class

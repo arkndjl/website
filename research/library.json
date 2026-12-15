@@ -1724,8 +1724,8 @@
       "WAR if he plays is the 3Y form refit on the players who stayed.",
       "Leaving one season out 2010-23, skaters RMSE goes from 2.455 to 2.447 (t = -6.9 by season, 14 of 14) and goalies from 4.074 to 4.066 (t = -3.0, 9 of 14).",
       "It is kept at every season share from .1 to 1.",
-      "The IN 3Y column (skaters) is the chance he plays in season S+3. Its held-out error is under 3 points in every tenth.",
-      "Goalies fail that check (up to 9 points), so they get no column.",
+      "The IN 3Y column is the chance he plays in season S+3. For skaters its held-out error is under 3 points in every tenth.",
+      "At a full season goalies miss by 7 points in their worst tenth, where a column that is calibrated exactly misses by up to 12 by chance in 1,128 goalie-seasons, so the 5-point line kept them out on sample size alone. Since Dec 15 2026 the check takes the larger of 5 points and what chance alone gives, and goalies pass it at every season share from .1 to 1.",
       "In the NBA, 3Y XPM = stay × XPM given he plays + (1 - stay) × -2. The numbers are under 1Y / 3Y XPM."
      ],
      "where": "NHL value board (3Y, IN 3Y); NBA VORX/XPM leaders (3Y)",
@@ -2030,7 +2030,8 @@
      "body": [
       "An online Poisson attack and defence rating within each league, with league strength from cross-league matches only.",
       "The inputs are blended walk-forward: market-implied goals from earlier closes, xG (Understat, FotMob) and squad value.",
-      "Dixon-Coles rho is -.04. In the big five, held out, log loss is .972 compared to .967 for the close."
+      "Dixon-Coles rho is -.04. In the big five, held out, log loss is .972 compared to .967 for the close.",
+      "When Understat is a round behind a big-five league, the matches it has not posted take FotMob's xG, and FotMob's line-ups give the injury term its minutes. Held out from November 1 of 2022-23 to 2025-26 (5,099 matches), log loss is .9778 with FotMob's xG, .9793 with the xG ratings left where Understat stopped (t -2.17), and .9776 with Understat's own (t 1.13)."
      ],
      "where": "Soccer ARK Ranking, league tabs, UEFA cups, MLS",
      "sports": [

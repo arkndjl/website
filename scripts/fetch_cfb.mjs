@@ -2777,10 +2777,15 @@ let payK = null;      // school pay per market dollar from the last written rost
 const writeAll = () => {
   // a reported return for next season from Nov 20 on (the declare window scripts/return_news.py tested) keeps him in school
   if (tctx?.locks) for (const r of [...out.all, ...outFcs.all]) { const lk = tctx.locks.get(tctx.norm(r.name) + '|' + r.tid); r.retLock = lk && lk.date >= `${SEASON}-${RET_FROM}` ? 1 : null; }
-  // a player the declaration tracker reports as returning (headline, re-sign, Noah's word) is locked the same way (Dec 11)
+  // the declaration tracker's newest report rules (Noah, Dec 15): returning (headline, re-sign, Noah's word) locks him in school
+  // (Dec 11), in the transfer portal locks him out of the draft (portLock), declared after either clears both
   try {
     const dec = JSON.parse(fs.readFileSync(new URL('../static/data/cfb-declare.json', import.meta.url), 'utf8'));
-    if (dec.draft === SEASON + 1) for (const r of [...out.all, ...outFcs.all]) if (dec.by[`${r.name}|${r.team}`]?.[0] === 'R') r.retLock = 1;
+    if (dec.draft === SEASON + 1) for (const r of [...out.all, ...outFcs.all]) {
+      const st = dec.by[`${r.name}|${r.team}`]?.[0];
+      r.portLock = st === 'P' ? 1 : null;
+      if (st === 'R') r.retLock = 1; else if (st === 'D' || st === 'P') r.retLock = null;
+    }
   } catch { /* no tracker file yet */ }
   draftOdds([...out.all, ...outFcs.all], { ...draftPriors(), asof: out.asof, draftYear: SEASON + 1, ...(payK ? { payK } : {}) });
   // FBS% can't exceed the chance he isn't drafted

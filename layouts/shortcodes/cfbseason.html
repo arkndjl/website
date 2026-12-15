@@ -55,13 +55,13 @@
   {{- end }}
     <td class="cfb__num">{{ partial "num.html" (slice "%+.3f" (float .aepa)) }}</td>
     <td class="cfb__num">{{ partial "num.html" (slice "%+.1f" (float .tot)) }}</td>
-    <td class="cfb__num">{{ with .svar }}{{ partial "num.html" (slice "%+.2f" (float .)) }}{{ end }}</td>
+    <td class="cfb__num">{{ if ne .svar nil }}{{ partial "num.html" (slice "%+.2f" (float .svar)) }}{{ end }}</td>
   {{- if $xv }}
-    <td class="cfb__num">{{ with .xv }}{{ printf "%.2f" (float .) }}{{ end }}</td>
+    <td class="cfb__num">{{ if ne .xv nil }}{{ printf "%.2f" (float .xv) }}{{ end }}</td>
   {{- end }}
-    <td class="cfb__num">{{ with .war }}{{ printf "%.2f" (float .) }}{{ end }}</td>
+    <td class="cfb__num">{{ if ne .war nil }}{{ printf "%.2f" (float .war) }}{{ end }}</td>
   {{- if $qb }}
-    <td class="cfb__num">{{ with .psv }}{{ partial "num.html" (slice "%+.1f" (float .)) }}{{ end }}</td>
+    <td class="cfb__num">{{ if ne .psv nil }}{{ partial "num.html" (slice "%+.1f" (float .psv)) }}{{ end }}</td>
     <td class="cfb__num">{{ partial "num.html" (slice "%+.3f" (float .epa)) }}</td>
   {{- else }}
     <td class="cfb__num">{{ with .ra }}{{ partial "num.html" (slice "%+.3f" (float .)) }}{{ end }}</td>

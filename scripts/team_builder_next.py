@@ -474,7 +474,7 @@ def cbb_years(D, T, conf, pw):
         for pl in t.get('plan') or []:
             cl = min(4, TY.CLS.get(pl.get('cls') or '', 3) + 1)
             kp = pl.get('kind') == 'keep'
-            ros[t['t']].append([pl['name'], pl.get('pos'), pl.get('cls'), pl.get('fv'), 1.0, round(stay[cl], 2), round(stay[cl] * stay[min(4, cl + 1)], 2), 'keep' if kp else 'new', None,
+            ros[t['t']].append([pl['name'], pl.get('pos'), pl.get('cls'), pl.get('fv'), 1.0, round(stay[cl], 2), round(stay[cl] * stay[min(4, cl + 1)], 2), 'keep' if kp else 'new', (pl.get('dect') or [None])[0],
                                 *dev_path(pl.get('bpm'), cl, None, 0.5),
                                 {'a': 1, 'c': cl, 'room': pl.get('pos'), 'v': pl['bpm'] if pl.get('bpm') is not None else REP - 1, 'sc': 0.0, 'lst': 1,
                                  'inc': int(kp and (t['t'], pl['name']) in top5), 'tr': int(not kp), 'sh': mn.get(names.key(pl['name']), 0.0)}])
@@ -686,6 +686,9 @@ def cbb():
             for x in L:
                 v = dk.get((x['name'], t['t']))
                 if v: x['dect'] = v
+        for pl in t.get('plan') or []:          # a transfer target's own DECT, from the draft board row at the school he would leave
+            v = dk.get((pl['name'], pl.get('team')))
+            if v: pl['dect'] = v
     try: yrs = cbb_years(D, T, conf, pw)
     except (OSError, ValueError, KeyError) as e: print('cbb years', repr(e)); yrs = None
     D['nxFit'] = {'years': yrs, 'games': CBB_GAMES, 'poss': CBB_POSS, 'sd': CBB_SD, 'replQ': REPL_Q, 'pot': potfit}

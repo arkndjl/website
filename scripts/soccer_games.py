@@ -6,6 +6,7 @@
     python3 scripts/soccer_games.py           # upcoming matches, power rankings, league and European cup odds (numpy)
     python3 scripts/soccer_games.py --hist    # join ESPN, football-data.co.uk and Understat into scripts/soccer_games_hist.json.gz
     python3 scripts/soccer_games.py --fmxg [lg]  # add FotMob xG (D.FMX_LG, or one league) to the frozen history in place
+    python3 scripts/soccer_games.py --xg-source  # record which xG the fit saw and which is served (xgSource in the fit)
     python3 scripts/soccer_games.py --fit     # tune, walk-forward backtest against the closing 1X2 price, refit
 
 Data: ESPN (every match since 2005 in 37 competitions: the big five leagues, their second tiers, the twelve other
@@ -89,6 +90,8 @@ MVF = os.path.join(HERE, 'data', 'soccer_squad_mv.json.gz')
 TMAPI = 'https://tmapi-alpha.transfermarkt.technology'
 ET = ZoneInfo('America/New_York')
 FMX_BUDGET = 300          # seconds of new FotMob match pages a run may fetch, all leagues together
+US_BEHIND = 9             # finished big-five matches past Understat's newest before FotMob's xG stands in
+US_STANDIN = {}           # league -> {last Understat day, matches behind, FotMob rows joined} (this run)
 
 
 def lday(r):
@@ -255,7 +258,7 @@ def attach(rows, fresh=False):
     for r in rows:
         if r.get('hs') is not None:
             by[(r['lg'], D.season_of(r['day'], r['lg']))].append(r)
-    n_fd = n_us = n_fx = 0
+    n_fd = n_us = n_fx = n_fb = 0
     # one FotMob match-page budget for the whole run: 240 s for each of the 13 league seasons was up to 52 minutes,
     # past the workflow's 30 (the rest come on the next run, as before)
     fx_end = time.time() + FMX_BUDGET
@@ -286,9 +289,19 @@ def attach(rows, fresh=False):
                 em[mid]['hx'], em[mid]['ax'] = round(float(o['hx']), 3), round(float(o['ax']), 3)
                 em[mid]['us'] = o['id']
             n_us += len(j)
+            # Understat trailing the results (US_BEHIND+ finished matches after its newest, soccer_players.staleness's
+            # rule): the matches it lacks take FotMob's xG, line-ups and shots (Dec 15 2026, Noah's call;
+            # scripts/research/soccer_fmb5_dec15). Understat's own rows win again as soon as it serves them.
+            last = max((m['day'] for m in ms), default=None)
+            behind = [e for e in es if e.get('hx') is None and (last is None or e['day'] > last)]
+            if len(behind) >= US_BEHIND and S >= 2021:
+                k = fm_xg_join(behind, lg, S, fresh=fresh, budget=max(0.0, fx_end - time.time()))
+                US_STANDIN[lg] = {'last': last, 'behind': len(behind), 'fm': k}
+                n_fb += k
         if lg in D.FMX_LG and lg not in D.US_LG:
             n_fx += fm_xg_join(es, lg, S, fresh=fresh, budget=max(0.0, fx_end - time.time()))
-    print('joined', n_fd, 'football-data rows,', n_us, 'Understat rows,', n_fx, 'FotMob xG rows', flush=True)
+    print('joined', n_fd, 'football-data rows,', n_us, 'Understat rows,', n_fx, 'FotMob xG rows,', n_fb,
+          'FotMob big-five rows (Understat behind)', flush=True)
     return rows
 
 
@@ -302,6 +315,8 @@ def fm_xg_join(es, lg, S, fresh=False, budget=240):
     for mid, o in j.items():
         if em[mid].get('hx') is None:
             em[mid]['hx'], em[mid]['ax'] = round(o['hx'], 3), round(o['ax'], 3)
+            if lg in D.US_LG:
+                em[mid]['fmm'] = o['id']             # the FotMob match: line-ups for the injury term (soccer_tm_injuries)
     return len(j)
 
 
@@ -327,7 +342,7 @@ def patch_fmxg(only=None):
 
 
 KEEP = {'id', 'lg', 't', 'day', 'h', 'a', 'hs', 'as', 'st', 'neu', 'leg', 'ser', 'hp', 'ap', 'hw', 'pc', 'bc', 'ac', 'po',
-        'ao', 'bo', 'ouc', 'oubc', 'ouac', 'ouo', 'oua', 'hst', 'ast', 'hx', 'ax', 'us', 'hr', 'ar', 'nc', 'hxg', 'axg'}
+        'ao', 'bo', 'ouc', 'oubc', 'ouac', 'ouo', 'oua', 'hst', 'ast', 'hx', 'ax', 'us', 'fmm', 'hr', 'ar', 'nc', 'hxg', 'axg'}
 
 
 def make_hist():
@@ -1174,6 +1189,26 @@ def totals_test(rows, P):
     return out
 
 
+def xg_source(rows=None):
+    """which xG the fit saw and which is served (CLAUDE.md: an input with a stand-in is fit and served the same way,
+    and the fit records which it saw). rows: the fit's rows, to count the big-five matches by source; the stand-in's
+    held-out test is scripts/research/soccer_fmb5_dec15 (data/soccer_fmb5_research.json)"""
+    out = {'fit': 'Understat in the big five, FotMob in D.FMX_LG',
+           'served': f'the same; FotMob for the big-five matches Understat has not posted once it trails by {US_BEHIND}+ '
+                     'finished matches (attach)',
+           'weights': 'kept from the Understat fit: kx, wx refit with FotMob in the slot did not beat them held out'}
+    if rows is not None:
+        b5 = [r for r in rows if r['lg'] in D.US_LG and r.get('hx') is not None]
+        out['bigFive'] = {'understat': sum(1 for r in b5 if r.get('us')), 'fotmob': sum(1 for r in b5 if r.get('fmm'))}
+    try:
+        R = json.load(open(os.path.join(ROOT, 'data', 'soccer_fmb5_research.json')))
+        out['standinTest'] = {k: R['pooled'][k] for k in ('F vs N', 'F vs U', 'Fr vs F')}
+        out['standinTest']['overlap'] = {k: R['overlap']['all'][k] for k in ('n', 'r', 'meanU', 'meanF', 'seasonFor', 'seasonAgainst')}
+    except (OSError, KeyError, ValueError):
+        pass
+    return out
+
+
 def fit():
     rows = add_inj(add_mv(add_market(drop_alias_dups(D.load(HIST)))))
     P = params()
@@ -1238,7 +1273,7 @@ def fit():
     out = {'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'params': P, 'tune': list(TUNE),
            'holdFrom': HOLD_FROM, 'tests': tests, 'vsClose': vs, 'euro': euro, 'calibration': cal, 'seasonSd': sd,
            'totals': totals_test(rows, P),
-           'n': {'matches': len(rows), 'scored': len(wf)}}
+           'n': {'matches': len(rows), 'scored': len(wf)}, 'xgSource': xg_source(rows)}
     json.dump(out, open(FIT, 'w'), indent=1, allow_nan=False)
     print(json.dumps({k: out[k] for k in ('vsClose', 'euro', 'seasonSd')}, indent=1))
 
@@ -2176,7 +2211,8 @@ def input_cover(rows, P, today=None):
             c[1] += 1
             c[2] = max(c[2] or '', r['day'])
     up = [r for r in rows if r.get('hs') is None and r['day'] >= t and 'avz' in r]
-    return {'days': COVER_DAYS, 'xg': xg, 'avz': [sum(1 for r in up if r['avz']), len(up)] if P.get('av') else None}
+    return {'days': COVER_DAYS, 'xg': xg, 'avz': [sum(1 for r in up if r['avz']), len(up)] if P.get('av') else None,
+            'standin': dict(US_STANDIN) or None}
 
 
 def build(days_ahead=4):
@@ -2510,6 +2546,11 @@ if __name__ == '__main__':
         patch_fmxg(sys.argv[sys.argv.index('--fmxg') + 1] if len(sys.argv) > sys.argv.index('--fmxg') + 1 else None)
     elif '--fit' in sys.argv:
         fit()
+    elif '--xg-source' in sys.argv:        # the xG source record alone, into the stored fit (the fit's own rows)
+        F = json.load(open(FIT))
+        F['xgSource'] = xg_source(drop_alias_dups(D.load(HIST)))
+        json.dump(F, open(FIT, 'w'), indent=1, allow_nan=False)
+        print(json.dumps(F['xgSource'], indent=1))
     elif '--totals' in sys.argv:           # the totals ratings' backtest alone, into the stored fit
         F = json.load(open(FIT))
         F['totals'] = totals_test(add_inj(add_mv(add_market(drop_alias_dups(D.load(HIST))))), params())

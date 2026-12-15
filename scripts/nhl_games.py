@@ -369,6 +369,7 @@ class Goalies:
         self.starts = defaultdict(lambda: defaultdict(float))     # team -> goalie -> recent starts (decayed)
         self.last = {}                                           # goalie -> day of his last game
         self.lastst = {}                                         # team -> the goalie who started its last game
+        self.joined = {}                                         # goalie -> club he moved to with no start there yet
 
     def season(self):
         for p in self.n:
@@ -391,7 +392,7 @@ class Goalies:
                 continue
             x = gx.get(str(pid))
             self.n[pid] += (sh * xga if x is None else x) - ga; self.d[pid] += sh
-            self.name[pid] = nm; self.team[pid] = t; self.last[pid] = day
+            self.name[pid] = nm; self.team[pid] = t; self.last[pid] = day; self.joined.pop(pid, None)
             if st:
                 for q in self.starts[t]:
                     self.starts[t][q] *= 0.97
@@ -406,6 +407,18 @@ class Goalies:
         """the team's goalies by recent starts (decayed), only those whose last game was for this team"""
         s = self.starts.get(t, {})
         return sorted([p for p in s if self.team.get(p) == t and s[p] > 0.05], key=lambda p: -s[p])
+
+    def move(self, p, to, show=True):
+        """a goalie traded, claimed, waived, released or retired since his last game (live only: goalie_moves): off
+        his old club's depth and start chances, on the new club (to; None = no club) with no starts there yet, so he
+        enters its start chances with his first start there, the same as any goalie new to a club"""
+        old = self.team.get(p)
+        self.starts.get(old, {}).pop(p, None)
+        if self.lastst.get(old) == p:
+            del self.lastst[old]
+        self.team[p] = to or 'FA'
+        if to and show:
+            self.joined[p] = to          # goalie_table lists him there (show: he was in his old club's top four)
 
     def pstart(self, t, b2b=False, out=()):
         """each goalie's chance to start the team's next game from what is known before it (no starter news): recent
@@ -788,10 +801,57 @@ def live_moves(S, games):
     return moves
 
 
-def walk(games, P, upcoming=(), starters=None, moves=None, up_moves=None):
+def goalie_moves(today=None):
+    """the live goalie depth after RotoWire's moves (scripts/rotowire_moves.py): the game logs keep a goalie on the club
+    he last played for, so a goalie traded, claimed, waived or retired since then still took start chances there (Ingram
+    at EDM after he retired in September, Soderblom at CHI after the Nov 15 trade). Returns a callable on Goalies that
+    moves every rated goalie RotoWire has on another club or released since his last game (Goalies.move) and returns
+    {id: (old club, new club or None)}. Live only: the fit and the backtest read the game logs alone, which keep the
+    same lag point in time (no dated transactions back to 2016), so the fit does not change"""
+    today = today or dt.date.today().isoformat()
+    canon = {}
+    try:
+        import rotowire_moves as RW
+        for k, vs in RW.ALIAS.get('nhl', {}).items():
+            for v in vs:
+                canon[v] = next((x for x in sorted(vs) if x in TEAMS), k)
+        R = RW.Ref('nhl')
+    except Exception as e:  # noqa: BLE001   no RotoWire log: the depth stays as the game logs left it
+        print('nhl goalie moves skipped:', repr(e), file=sys.stderr)
+        R = None
+
+    def apply(gk):
+        done = {}
+        if R is None:
+            return done
+        for p, t in list(gk.team.items()):
+            if t not in TEAMS or p not in gk.last or _days(gk.last[p], today) > 400 or not gk.name.get(p):
+                continue
+            try:
+                c = R.check(gk.name[p], t)
+            except Exception:  # noqa: BLE001
+                continue
+            if not c or c['flag'] not in ('moved', 'released') or (c.get('d') or '') < gk.last[p]:
+                continue                      # a game for this club after RotoWire's item outranks it
+            to = canon.get(c['rotowire'], c['rotowire']) if c['flag'] == 'moved' else None
+            to = to if to in TEAMS else None
+            if to == t:
+                continue
+            k = NM.key(gk.name[p])
+            if to and any(gk.team.get(q) == to and NM.key(gk.name.get(q) or '') == k for q in gk.name if q != p):
+                continue                      # RotoWire's player is a namesake already on that club (two Matt Murrays)
+            gk.move(p, to, show=p in gk.depth(t)[:4])
+            done[p] = (t, to)
+        if done:
+            print('nhl goalie moves:', ', '.join(f'{gk.name.get(p)} {a}->{b or "out"}' for p, (a, b) in done.items()), flush=True)
+        return done
+    return apply
+
+
+def walk(games, P, upcoming=(), starters=None, moves=None, up_moves=None, gk_moves=None):
     """every final game's pre-game inputs, in order; then upcoming games' inputs from the final state. moves: the
     backtest's hist_moves callable for every game; up_moves: live_moves, for the upcoming games only (None: the
-    last lineup as dressed)"""
+    last lineup as dressed); gk_moves: goalie_moves, applied to the goalie depth after the last final (live only)"""
     m = Model(P)
     m.moves = moves
     rows = []
@@ -804,6 +864,8 @@ def walk(games, P, upcoming=(), starters=None, moves=None, up_moves=None):
     up = []
     if up_moves is not None:
         m.moves = up_moves
+    if gk_moves is not None:
+        gk_moves(m.gk)
     last0 = dict(m.lastday)
     for g in upcoming:
         m.advance(g['day'], g['S'])
@@ -1548,6 +1610,8 @@ def build():
         inj = injuries()
     except Exception as e:
         print('injuries:', e, file=sys.stderr); inj = {}
+    gkm = goalie_moves(today.isoformat())
+    gkm(m0.gk)
     starters, gsrc, shown = {}, {}, {}
     for d in days:
         df = starters_df(d)
@@ -1571,7 +1635,7 @@ def build():
         mv = live_moves(S, finals)
     except Exception as e:
         print('nhl moves:', e, file=sys.stderr); mv = None
-    m, _, ups = walk(hist + finals, P, pending, starters, up_moves=mv)
+    m, _, ups = walk(hist + finals, P, pending, starters, up_moves=mv, gk_moves=gkm)
     # market lines for the board (ESPN's current consensus)
     emap = D.espn_map([{'id': g['id'], 'day': g['day'], 'h': g['h'], 'a': g['a']} for g in up], fresh_after=today - dt.timedelta(days=1))
     # Polymarket US's main lines after its fee first (Novig only where Polymarket has no game); ESPN's DraftKings for the rest
@@ -1726,21 +1790,10 @@ def goalie_table(m, S):
         s = m.gk.starts.get(t, {})
         ps = m.gk.depth(t)
         tot = sum(s[p] for p in ps) or 1
-        for p in ps[:4]:
+        # a goalie traded or claimed since his last game (goalie_moves) is on the new club with no starts there yet
+        for p in ps[:4] + [q for q, to in m.gk.joined.items() if to == t]:
             rows.append({'id': p, 'name': m.gk.name.get(p), 't': t, 'gsax': round(m.gk.rating(p), 3),
-                         'share': round(s[p] / tot, 3), 'gp': round(m.gk.d[p], 1)})
-    # a goalie traded, waived or retired since his last game stays on his old club in the model's depth: the table
-    # puts him on RotoWire's club with no starts there yet, and drops him when he is released or retired
-    try:
-        import rotowire_moves
-        was = {r['id']: r['t'] for r in rows}
-        rotowire_moves.retag('nhl', rows, club='t', name='name', pos=None, released=True, label='goalies')
-        rows = [r for r in rows if r['t'] in TEAMS]
-        for r in rows:
-            if r['t'] != was[r['id']]:
-                r['share'] = 0.0
-    except ImportError:
-        pass
+                         'share': round(s.get(p, 0.0) / tot, 3), 'gp': round(m.gk.d[p], 1)})
     rows.sort(key=lambda r: -r['gsax'])
     try:   # headshots (ESPN ids from the NHL WAR run's map, scripts/faces.py)
         import faces

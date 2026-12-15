@@ -65,6 +65,16 @@ def board_rows():
     return out
 
 
+def board_val(b, k):
+    """XV, WAR or WAA from the board row. The board's own rule (fetch_cfb.mjs build()): a player with no PFN grade and no PFN
+    snaps has added nothing on its measure, so 0; the ESPN backup rows (src espn) carry no field, so the rule is applied here.
+    A row with a PFN grade and no snap share (a carried row) stays blank: WAR needs the share"""
+    v = b.get(k)
+    if v is None and b and b.get('pfn') is None and not b.get('snaps'):
+        return 0
+    return v
+
+
 def add_psv(qbs, y):
     """adds 'psv' (pSV/60) to each QB row in place; rows keep no field when the history file is missing"""
     import gzip
@@ -250,7 +260,7 @@ def main():
         b = board.get(i, {})
         gp = sum(1 for v in GP[i].values() if v >= (10 if g == 'QB' else 1)) or 1
         base = {'id': i, 'n': b.get('name') or n, 't': t, 'lo': b.get('logo') or (f'/img/cfb/logos/{tid[t]}.png' if tid.get(t) else None),
-                'conf': b.get('conf'), 'cls': b.get('cls'), 'xv': b.get('xv'), 'war': b.get('war'), 'waa': b.get('waa'),
+                'conf': b.get('conf'), 'cls': b.get('cls'), 'xv': board_val(b, 'xv'), 'war': board_val(b, 'war'), 'waa': board_val(b, 'waa'),
                 'ph': f'https://a.espncdn.com/combiner/i?img=/i/headshots/college-football/players/full/{i}.png&w=96&h=70&scale=crop&cquality=60' if b.get('photo') else None,
                 'pts': r1(X['par'] / gp), 'tot': r1(X['par']), 'svar': r1(X['par'] / PPW, 2), 'aepa': r1(X['a'] / X['n'], 3), 'g': gp, 'plays': int(X['n'])}
         if g == 'QB' and X['n'] >= MIN_QB:
@@ -284,7 +294,7 @@ if __name__ == '__main__':
         for r in d['qbs'] + d['skill']:
             b = board.get(str(r['id']), {})
             for k in ('xv', 'war', 'waa'):
-                r[k] = b.get(k)
+                r[k] = board_val(b, k)
         with open(OUT, 'w') as fh:
             json.dump(d, fh, separators=(',', ':'), allow_nan=False)
     else:

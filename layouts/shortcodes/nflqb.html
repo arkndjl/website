@@ -48,14 +48,14 @@
     <td class="cfb__num">{{ .plays }}</td>
     <td class="cfb__num">{{ .db }}</td>
     {{- if $xv }}
-    <td class="cfb__num">{{ with .xv }}{{ printf "%.2f" (float .) }}{{ end }}</td>
+    <td class="cfb__num">{{ if ne .xv nil }}{{ printf "%.2f" (float .xv) }}{{ end }}</td>
     {{- end }}
     <td class="cfb__num">{{ with .aepa }}{{ partial "num.html" (slice "%+.3f" (float .)) }}{{ end }}</td>
     <td class="cfb__num">{{ with .pts }}{{ partial "num.html" (slice "%+.1f" (float .)) }}{{ end }}</td>
     <td class="cfb__num">{{ with index $om (lower .n) }}{{ . }}{{ end }}</td>
-    <td class="cfb__num">{{ with .svar }}{{ partial "num.html" (slice "%+.2f" (float .)) }}{{ end }}</td>
-    <td class="cfb__num">{{ with .war }}{{ printf "%.2f" (float .) }}{{ end }}</td>
-    <td class="cfb__num">{{ with .waa }}{{ partial "num.html" (slice "%+.2f" (float .)) }}{{ end }}</td>
+    <td class="cfb__num">{{ if ne .svar nil }}{{ partial "num.html" (slice "%+.2f" (float .svar)) }}{{ end }}</td>
+    <td class="cfb__num">{{ if ne .war nil }}{{ printf "%.2f" (float .war) }}{{ end }}</td>
+    <td class="cfb__num">{{ if ne .waa nil }}{{ partial "num.html" (slice "%+.2f" (float .waa)) }}{{ end }}</td>
     <td class="cfb__num">{{ with .epa }}{{ partial "num.html" (slice "%+.3f" (float .)) }}{{ end }}</td>
     <td class="cfb__num">{{ with .cpoe }}{{ partial "num.html" (slice "%+.1f" (float .)) }}{{ end }}</td>
     <td class="cfb__num">{{ with .sr }}{{ printf "%.1f" (mul 100 (float .)) }}{{ end }}</td>

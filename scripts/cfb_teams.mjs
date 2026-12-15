@@ -1384,9 +1384,14 @@ export const draftSd = byDays(DRAFT_SD), draftCut = byDays(DRAFT_CUT);
 // a reported return for next season dated in the decision window (p.retLock, fetch_cfb.mjs writeAll) stays: declares at
 // the rate reported returners did (scripts/return_news.py, 2023-25 drafts: 0 of 18 declared, Laplace .026; their
 // held-out declare log loss 1.01 -> .05, t -3.9, 3 of 3 cycles; CBB 0 of 69, scripts/cbb_mock.py RET_LOCK). A reported
-// declaration failed (t -1.2): the model has it
-export const RET_LOCK = 0.026, RET_FROM = '11-20';
+// declaration failed (t -1.2): the model has it. A player in the transfer portal this cycle with no later declaration
+// (p.portLock, the declare tracker's P status: scripts/cfb_declare_track.py, newest report wins) is not going to the
+// draft (Noah, Dec 15): declares at the rate fall and winter portal entrants did (cfb_portal_hist, the 2021-25 cycles'
+// entrants Aug to Jan who were drafted that spring or the next: 2 of 148 went that spring, Laplace .020). Before the
+// eligibility check: a player in the portal has a season left to play
+export const RET_LOCK = 0.026, RET_FROM = '11-20', PORTAL_LOCK = 0.02;
 export const declareOdds = (p, xPick, asof = new Date(), year) => {
+  if (p.portLock) return PORTAL_LOCK;
   if (p.elig >= 5 || /^RS-Sr|Gr/.test(p.cls || '')) return 1;
   if (p.retLock) return RET_LOCK;
   const d = DECLARE[p.elig >= 4 ? 'sr' : 'under'], a = p.age ?? p.ageEst;
@@ -1454,12 +1459,12 @@ export const dectOf = (p, xPick, asof = new Date(), year, fit = DECT, k = null) 
 // the likely entrants for a mock: a prospect more likely to stay in school than declare sits out, except that the
 // group still sends its expected number (the sum of its odds), the best by xPick, so the class isn't drafted as if
 // every 40% junior went back (declareOdds stays the per-player chance for the probabilistic mocks); a reported return
-// (retLock) never fills one of those places, or the best of them by xPick took it (Dante Moore, Dec 15)
+// (retLock) or a portal entry (portLock) never fills one of those places, or the best of them by xPick took it (Dante Moore, Dec 15)
 export function entrants(pool, P = DEFAULT_PRIORS) {
   const asof = P.asof || new Date();
-  const unsure = pool.filter(p => p.draft27 && STARTERS[p.pos] && !p.retLock && declareOdds(p, p._x, asof, P.draftYear) < 0.5).sort((a, b) => a._x - b._x);
+  const unsure = pool.filter(p => p.draft27 && STARTERS[p.pos] && !p.retLock && !p.portLock && declareOdds(p, p._x, asof, P.draftYear) < 0.5).sort((a, b) => a._x - b._x);
   const n = Math.round(unsure.reduce((s, p) => s + declareOdds(p, p._x, asof, P.draftYear), 0));
-  const back = new Set([...unsure.slice(n), ...pool.filter(p => p.draft27 && p.retLock && declareOdds(p, p._x, asof, P.draftYear) < 0.5)]);
+  const back = new Set([...unsure.slice(n), ...pool.filter(p => p.draft27 && (p.retLock || p.portLock) && declareOdds(p, p._x, asof, P.draftYear) < 0.5)]);
   return back.size ? pool.filter(p => !back.has(p)) : pool;
 }
 // solve the log cutoff so sum p(lc) = n (p rising in lc)
@@ -1485,7 +1490,7 @@ export function draftOdds(rows, priors = DEFAULT_PRIORS) {
     odds(lcRest).forEach((x, i) => { rest[i].draftP = Math.round(x * 1000) / 1000; });
   }
   // Ret% = 1 - declareOdds: back in school instead of the draft (out of eligibility: 0; outside the pool: blank)
-  for (const p of rows) if (p.draft27) p.retP = p.elig >= 5 || /^RS-Sr|Gr/.test(p.cls || '') ? 0 : null;
+  for (const p of rows) if (p.draft27) p.retP = p.portLock ? 1 - PORTAL_LOCK : p.elig >= 5 || /^RS-Sr|Gr/.test(p.cls || '') ? 0 : null;
   for (const p of pool) p.retP = Math.round((1 - declareOdds(p, p._x, asof, P.draftYear)) * 1000) / 1000;
   // DECT (dectOf): for prospects with a year of eligibility left, the side worth most (certainty equivalents), its edge over declaring, the mean edge
   for (const p of rows) if (p.draft27) { p.dect = p.dectL = p.dectD = p.dectM = p.dectP = p.dectT = null; for (const k of ['dor', 'dorD', 'dec', 'decD', 'decM', 'decE']) delete p[k]; }

@@ -11,6 +11,11 @@
 {{- with index (site.Data.awards | default dict) $sport -}}
 {{- $d := . -}}
 {{- $races := cond $conv (.conv | default slice) .races -}}
+{{- /* OVR (predictive view, pro sports): the forward talent read beside the voter model, after P(win), Mkt and Conv.
+       Not on the conviction view, which ranks this season's value alone (a descriptive board), nor on coach races. */ -}}
+{{- $ovs := and (not $conv) (in (slice "nba" "nfl" "nhl" "soccer") $sport) -}}
+{{- $om := cond $ovs (partialCached "ovrmap.html" $sport $sport) (dict) -}}
+{{- $orate := index (dict "nba" "pXPM" "nfl" "pXP/60, one scale for every position" "nhl" "pWAR a 60" "soccer" "p/90") $sport | default "" -}}
 {{- $icon := cond (in (slice "nba" "cbb") $sport) "basketball" (cond (eq $sport "nhl") "hockey" (cond (eq $sport "soccer") "soccer" "football")) -}}
 {{- $date := lower ((time .asof).Format "Jan 2") -}}
 <div class="awards" data-tab="{{ $.Get "tab" | default "awards" }}" data-awards>
@@ -25,7 +30,8 @@
 {{- $ol := cond $conv "Pred" "Conv" }}
 {{- $ok := cond $conv "pp" "pc" }}
 {{- $other := false }}{{ range .rows }}{{ if ne (index . $ok) nil }}{{ $other = true }}{{ end }}{{ end }}
-{{- $cols := slice "RK" "Player" "Team" $pl }}{{ if .mkt }}{{ $cols = $cols | append "Mkt" }}{{ end }}{{ if $other }}{{ $cols = $cols | append $ol }}{{ end }}{{ range .show }}{{ $cols = $cols | append .l }}{{ end }}
+{{- $ov := and $ovs (ne .key "coy") }}
+{{- $cols := slice "RK" "Player" "Team" $pl }}{{ if .mkt }}{{ $cols = $cols | append "Mkt" }}{{ end }}{{ if $other }}{{ $cols = $cols | append $ol }}{{ end }}{{ if $ov }}{{ $cols = $cols | append "OVR" }}{{ end }}{{ range .show }}{{ $cols = $cols | append .l }}{{ end }}
 <div class="awards__panel" data-award-panel="{{ .key }}"{{ if gt $i 0 }} hidden{{ end }}>
 {{- partial "wintable-open.html" (dict "title" (printf "%s%s :: %s" (lower .label) (cond $conv " :: conviction" "") $d.season) "icon" $icon "filter" "Team" "rerank" true "gfxCols" (delimit $cols ",") "gfxDate" $date "gfxMax" "20") }}
 <table class="cfb__table awards__table">
@@ -34,6 +40,7 @@
     <th title="{{ $pl }}: {{ if $conv }}the share of {{ lang.FormatNumber 0 $d.sims }} simulated rests of the season in which he {{ with .k }}is in the top {{ . }}{{ else }}leads the pool{{ end }} on {{ .metric }}{{ else if .stat }}the share of {{ lang.FormatNumber 0 $d.sims }} simulated rests of the season in which he leads the league{{ else }}{{ with .blend }}the voter model blended with Polymarket ({{ mul . 100 | int }}% market, log-linear); the model alone in each cell's hover{{ else }}the voter model over {{ lang.FormatNumber 0 $d.sims }} simulated rests of the season{{ end }}{{ end }}">{{ $pl }}</th>
     {{- if .mkt }}<th title="Polymarket, no vig">Mkt</th>{{ end }}
     {{- if $other }}<th title="{{ if $conv }}the predictive view's {{ cond (isset . "k") "P(team)" "P(win)" }}{{ else }}the conviction view's {{ cond (isset . "k") "P(team)" "P(lead)" }}{{ end }}">{{ $ol }}</th>{{ end }}
+    {{- if $ov }}<th class="awards__x" title="OVR: overall 0-99 on {{ $orate }} (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90)">OVR</th>{{ end }}
     {{- range $k, $c := .show }}<th{{ if gt $k 0 }} class="awards__x"{{ end }} title="projected finish">{{ .l }}</th>{{ end }}
   </tr></thead>
   <tbody>
@@ -47,6 +54,7 @@
     <td class="cfb__num is-key" data-v="{{ .p }}"{{ with .pm }} title="model {{ math.Round (mul . 100) }}%"{{ end }}>{{ if lt .p 0.005 }}<span class="cfb__dim">&lt;1%</span>{{ else }}{{ partial "num.html" (slice "%.0f" (float (mul .p 100))) }}%{{ end }}</td>
     {{- if $r.mkt }}<td class="cfb__num" data-v="{{ .mkt | default -1 }}">{{ with .mkt }}{{ if lt . 0.005 }}<span class="cfb__dim">&lt;1%</span>{{ else }}{{ partial "num.html" (slice "%.0f" (float (mul . 100))) }}%{{ end }}{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>{{ end }}
     {{- if $other }}{{ $o := index . $ok }}<td class="cfb__num" data-v="{{ $o | default -1 }}">{{ if eq $o nil }}<span class="cfb__dim">–</span>{{ else if lt $o 0.005 }}<span class="cfb__dim">&lt;1%</span>{{ else }}{{ partial "num.html" (slice "%.0f" (float (mul $o 100))) }}%{{ end }}</td>{{ end }}
+    {{- if $ov }}<td class="cfb__num awards__x">{{ with partial "ovrof.html" (dict "m" $om "n" .n "t" .tm) }}{{ . }}{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>{{ end }}
     {{- $x := .x }}
     {{- range $k, $c := $r.show }}
     {{- $v := index $x .k }}

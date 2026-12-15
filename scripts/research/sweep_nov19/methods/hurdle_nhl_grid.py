@@ -1,7 +1,8 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """The NHL exit hurdle on the live season-share grid (PREREG.md M10 shipping check) and its fit file.
 
-    python3 scripts/research/sweep_nov19/methods/hurdle_nhl_grid.py [--write]   # --write: data/nhl_exit_fit.json
+    python3 scripts/research/sweep_nov19/methods/hurdle_nhl_grid.py [--write | --il]   # --write: data/nhl_exit_fit.json
+                                                                                  # --il: its in-league column only
 
 Partial seasons are simulated exactly as scripts/nhl_proj_research.py partial() (same noise model, draws and seed
 rule); at each share f the hurdle (stay chance x bfull refit on stayers) is scored against bfull, leave one season out.
@@ -102,7 +103,16 @@ def main():
             ps = H.paired(d, 0 * d, S1)
             sm = [d[S1 == s].mean() for s in sorted(set(S1))]
             o = np.argsort(p3)
-            cal = max(abs(p3[b].mean() - A['stay3'][b].mean()) for b in np.array_split(o, 10))
+            bins = np.array_split(o, 10)
+            cal = max(abs(p3[b].mean() - A['stay3'][b].mean()) for b in bins)
+            # the same check on outcomes drawn from the predictions (one draw a player-season, repeated across his
+            # partial-season draws as the real outcome is): how far a calibrated column's worst tenth misses by chance
+            first = np.arange(len(p3)) % n == 0
+            nul, rn = [], np.random.default_rng(1215)    # its own draws, so the fit's simulation is unchanged
+            for _ in range(1000):
+                yy = np.repeat((rn.random(first.sum()) < p3[first]).astype(float), n)
+                nul.append(max(abs(p3[b].mean() - yy[b].mean()) for b in bins))
+            null95 = float(np.quantile(nul, .95))
             # full-sample coefficients for the live column
             def lcoef(yv):
                 mu, sd = Xl.mean(0), Xl.std(0)
@@ -119,11 +129,14 @@ def main():
             st = A['stay'] > 0
             g = {'f': f, 'cc': [round(float(v), 5) for v in np.linalg.lstsq(Xb[st], y[st], rcond=None)[0]], 'stay': lcoef(A['stay']), 'il': lcoef(A['stay3']),
                  'rmse': [round(float(np.sqrt(((base - y) ** 2).mean())), 4), round(float(np.sqrt(((hur - y) ** 2).mean())), 4)],
-                 't': round(ps['t'], 2), 'won': int(sum(v < 0 for v in sm)), 'seasons': len(sm), 'ilMaxBinErr': round(float(cal), 3)}
+                 't': round(ps['t'], 2), 'won': int(sum(v < 0 for v in sm)), 'seasons': len(sm), 'ilMaxBinErr': round(float(cal), 3), 'ilNull95': round(null95, 3)}
             grid.append(g)
-            print(part, json.dumps({k: g[k] for k in ('f', 'rmse', 't', 'won', 'seasons', 'ilMaxBinErr')}), flush=True)
+            print(part, json.dumps({k: g[k] for k in ('f', 'rmse', 't', 'won', 'seasons', 'ilMaxBinErr', 'ilNull95')}), flush=True)
         passed = all(g['t'] <= -2 and g['won'] > g['seasons'] / 2 for g in grid)
-        il_ok = all(g['ilMaxBinErr'] <= .05 for g in grid)
+        # in-league column: the worst tenth within 5 points, or (Dec 15 2026) within what a calibrated column misses by
+        # in a sample this size (95th percentile of the drawn check): 1,128 goalie-seasons put a calibrated column's
+        # worst tenth 7 points off on average, so the 5-point line kept every goalie blank on sample size alone
+        il_ok = all(g['ilMaxBinErr'] <= max(.05, g['ilNull95']) for g in grid)
         out[part] = {'grps': grps, 'grid': grid, 'kept': bool(passed), 'il': bool(il_ok), 'n': len(rs)}
         ok_all &= passed
         print(part, 'hurdle kept' if passed else 'hurdle NOT kept', '| in-league column', 'kept' if il_ok else 'not kept', flush=True)
@@ -132,6 +145,17 @@ def main():
     if '--write' in sys.argv:
         json.dump(out, open(FITF, 'w'), separators=(',', ':'))
         print('wrote', FITF)
+    elif '--il' in sys.argv:
+        # the in-league column only: its coefficients, check and gate from this run; the p3 hurdle (cc, stay, kept)
+        # keeps the run it shipped on
+        cur = json.load(open(FITF))
+        for part in ('skaters', 'goalies'):
+            for g0, g1 in zip(cur[part]['grid'], out[part]['grid']):
+                assert g0['f'] == g1['f']
+                g0.update({k: g1[k] for k in ('il', 'ilMaxBinErr', 'ilNull95')})
+            cur[part]['il'] = out[part]['il']
+        json.dump(cur, open(FITF, 'w'), separators=(',', ':'))
+        print('wrote the in-league column to', FITF)
 
 
 if __name__ == '__main__':

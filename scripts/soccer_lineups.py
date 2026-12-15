@@ -11,6 +11,8 @@ run). Per club:
   pairs  the 8 outfield pairs with the most league minutes on the pitch together: [a, b, minutes, team xG for - against per 90
          while both were on]. Minutes come from Understat's minutes played (a starter from 0, a sub to 90), shots by
          minute, so stoppage time is folded into 90.
+While Understat trails the results, the matches since its newest come from FotMob's match pages (fm_matches; codes
+from FotMob's slots, soccer_data.fm_code), and 'fotmob' on the file says from when.
 Run after scripts/soccer_players.py in the soccer workflow (the cache is warm by then).
 Research on lineup continuity as a game-model term: scripts/soccer_lineup_research.py (failed, see its json)."""
 import datetime as dt
@@ -105,6 +107,68 @@ def club(matches):
             'm': sum(fm.values()), 'pairs': pairs}
 
 
+def fm_matches(fx, d, per):
+    """FotMob's big-five matches (soccer_data.fm_xg rows with their cached line-ups) onto per {Understat club id:
+    [(kickoff, roster, shots for, shots against)]} in Understat's shapes. Returns the newest day added."""
+    import names as NM
+    titles = {tid: t['title'] for tid, t in d['teams'].items()}
+    seen = defaultdict(dict)                             # Understat club id -> {name key: Understat player id}
+    for tid, ms in per.items():
+        for _, ro, _, _ in ms:
+            for p in ro:
+                seen[tid][NM.key(p['player'] or '')] = p['player_id']
+    # a FotMob club is the Understat club most of its players have played for this season (Bayern München /
+    # Bayern Munich), else the one scripts/names.py calls the same, else its own
+    votes = defaultdict(Counter)
+    for o in fx:
+        m = D.fm_cached(o['id'])
+        for s, n in (('h', o['hn']), ('a', o['an'])):
+            for x in ((m or {}).get('ro') or {}).get(s) or []:
+                k = NM.key(x[1] or '')
+                for tid, ks in seen.items():
+                    if k in ks:
+                        votes[n][tid] += 1
+    club = {n: v.most_common(1)[0][0] for n, v in votes.items() if v.most_common(1)[0][1] >= 5}
+
+    def tid_of(name):
+        if name not in club:
+            club[name] = next((tid for tid, t in titles.items() if NM.same_team(name, t)), 'fm:' + name)
+        return club[name]
+
+    def pid_of(tid, fid, name):
+        k = NM.key(name or '')
+        if k in seen[tid]:
+            return seen[tid][k]
+        c = [{'id': u, 'name': n} for n, u in seen[tid].items()]
+        row = NM.Matcher(c, name='name', team=None, pos=None, sport='soccer').find(name or '')[0] if c else None
+        seen[tid][k] = row['id'] if row else f'fm{fid}'
+        return seen[tid][k]
+    thru = ''
+    for o in fx:
+        m = D.fm_cached(o['id'])
+        if not m or not m.get('ro'):
+            continue
+        sides = {}
+        for s, n in (('h', o['hn']), ('a', o['an'])):
+            tid = tid_of(n)
+            ro = [{'id': f'f{fid}', 'player_id': pid_of(tid, fid, name), 'player': name, 'position': code,
+                   'time': (off if st else 90 - on), 'roster_in': None, '_on': on}
+                  for fid, name, code, st, on, off in m['ro'][s]]
+            # a keeper taken off: his replacement is the one substitute on at that minute (gk_sub reads roster_in)
+            for q in ro:
+                if q['position'] == 'GK' and q['time'] < 90:
+                    c = [x for x in ro if x['position'] == 'Sub' and x['_on'] == q['time']]
+                    if len(c) == 1:
+                        q['roster_in'] = c[0]['id']
+            sides[s] = (tid, ro)
+        sh = m.get('sh') or {'h': [], 'a': []}
+        for s, x in (('h', 'a'), ('a', 'h')):
+            tid, ro = sides[s]
+            per[tid].append((m.get('t') or o['day'], ro, sh[s], sh[x]))
+        thru = max(thru, o['day'])
+    return thru
+
+
 def espn_ids():
     """Understat club id -> ESPN club id (the logo file names): from matches joined in the frozen history
     (scripts/soccer_games_hist.json.gz 'us' = Understat match id), then by name within the league against the live
@@ -131,6 +195,7 @@ def main():
     S = D.current_season()
     out = []
     thru = ''                                            # the newest match read: Understat can trail the results
+    src = {}
     ids, by_name = espn_ids()
     for lg in D.BIG5:
         d = D.us_league(lg, S)
@@ -146,18 +211,27 @@ def main():
             for s, o, tid in (('h', 'a', mt['hid']), ('a', 'h', mt['aid'])):
                 per[tid].append((mt.get('t') or '', m['ro'][s], m['sh'][s], m['sh'][o]))
             thru = max(thru, str(mt.get('t') or '')[:10])
+        # Understat trailing the results (soccer_games.US_BEHIND+ finished matches after its newest): the matches
+        # since then from FotMob's match pages (cached by the soccer_games run, soccer_data.fm_lineup), each club and
+        # player named onto Understat's (scripts/names.py) so a season reads as one
+        last = max((str(mt.get('t') or '')[:10] for mt in d['matches'] if mt['res']), default='')
+        fx = [o for o in D.fm_xg(lg, S) if o['day'] > last]
+        if len(fx) >= 9:
+            fm_thru = fm_matches(fx, d, per)
+            thru = max(thru, fm_thru)
+            src[lg] = {'understat': last or None, 'fotmob': fm_thru or None}
         for tid, ms in per.items():
             ms.sort(key=lambda x: x[0])
             c = club(ms)
             if c:
-                title = d['teams'][tid]['title']
+                title = (d['teams'].get(tid) or {}).get('title') or str(tid)[3:]
                 eid = ids.get(str(tid)) or by_name(title, lg)
                 c.update({'t': title, 'logo': f'/img/soccer/{eid}.png' if eid else None, 'grp': D.NAME.get(lg, lg)})
                 out.append(c)
     out.sort(key=lambda c: c['t'])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump({'season': S, 'label': f'{S - 1}-{S % 100:02d}', 'asof': dt.date.today().isoformat(), 'thru': thru or None,
-               'teams': out},
+               'fotmob': src or None, 'teams': out},
               open(OUT, 'w'), separators=(',', ':'), allow_nan=False, ensure_ascii=False)
     print('lineups:', len(out), 'clubs')
 

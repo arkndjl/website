@@ -15,7 +15,7 @@ def _dig(d, path):
 
 
 _FMT = {'n': lambda x: f'{x:,}', 'd2': lambda x: f'{x:.2f}'.replace('0.', '.', 1), 'd3': lambda x: f'{x:.3f}'.replace('0.', '.', 1), 'f1': lambda x: f'{x:.1f}',
-        'f2': lambda x: f'{x:.2f}', 'f3': lambda x: f'{x:.3f}', 'pct': lambda x: f'{100 * x:.0f}', 'pct1': lambda x: f'{100 * x:.1f}', 'pts': lambda x: f'{math.ceil(100 * x)}',
+        'f2': lambda x: f'{x:.2f}', 'f3': lambda x: f'{x:.3f}', 'pct': lambda x: f'{100 * x:.0f}', 'pct1': lambda x: f'{100 * x:.1f}', 'pts': lambda x: f'{math.ceil(round(100 * x, 6))}',
         'yr2': lambda x: str(x)[2:], 's': str, 'd4': lambda x: f'{x:.4f}'.replace('0.', '.', 1), 'i': lambda x: f'{round(x):,}'}
 
 
@@ -424,6 +424,21 @@ ALLP = ['CFB', 'NFL', 'CBB', 'NBA', 'NHL', 'Hockey', 'Soccer', 'Tennis']
 
 def E(term, short, body, where, sports):
     return {'term': term, 'short': short, 'body': body, 'where': where, 'sports': sports}
+
+
+def _soccer_fmb5():
+    """the FotMob big-five xG stand-in's held-out line (data/soccer_fmb5_research.json), [] without the file"""
+    f4 = lambda x: f'{x:.4f}'.lstrip('0')
+    try:
+        R = json.load(open(os.path.join(ROOT, 'data', 'soccer_fmb5_research.json')))
+        fn, fu = R['pooled']['F vs N'], R['pooled']['F vs U']
+        return ['When Understat is a round behind a big-five league, the matches it has not posted take FotMob\'s xG, and FotMob\'s line-ups '
+                'give the injury term its minutes. Held out from November 1 of %d-%02d to %d-%02d (%s matches), log loss is %s with FotMob\'s xG, '
+                '%s with the xG ratings left where Understat stopped (t %.2f), and %s with Understat\'s own (t %.2f).'
+                % (R['hold'][0] - 1, R['hold'][0] % 100, R['hold'][-1] - 1, R['hold'][-1] % 100, f"{fn['n']:,}", f4(fn['F']), f4(fn['N']), fn['t'],
+                   f4(fu['U']), fu['t'])]
+    except (OSError, KeyError, ValueError, TypeError):
+        return []
 
 
 sections = []
@@ -1140,7 +1155,7 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
     E('Soccer rating', 'Goals a match against an average big-five club on neutral ground, on one scale for every league.',
       ['An online Poisson attack and defence rating within each league, with league strength from cross-league matches only.',
        'The inputs are blended walk-forward: market-implied goals from earlier closes, xG (Understat, FotMob) and squad value.',
-       'Dixon-Coles rho is -.04. In the big five, held out, log loss is .972 compared to .967 for the close.'],
+       'Dixon-Coles rho is -.04. In the big five, held out, log loss is .972 compared to .967 for the close.'] + _soccer_fmb5(),
       'Soccer ARK Ranking, league tabs, UEFA cups, MLS', ['Soccer']),
     E('Tennis ARK', 'Win chance against the average top-50 player in a best of three, over the tour\'s 52-week surface mix.',
       ['Surface Elo blended with a games-won rating and opponent-adjusted serve and return point ratings (Markov chain).',
