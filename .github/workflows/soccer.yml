@@ -60,8 +60,11 @@ jobs:
           python-version: "3.12"
       - run: pip install -q numpy pillow
       # ESPN's finished calendar years and football-data's finished seasons never change
-      # (and Transfermarkt profiles, refreshed weekly by scripts/soccer_mv.py)
-      - uses: actions/cache@v4
+      # (and Transfermarkt profiles, refreshed weekly by scripts/soccer_mv.py). Restore and save are two steps: the
+      # one-step cache saves only when the job passes, so while the source check was red (Dec 2026) every run started
+      # from a weeks-old cache and spent FotMob's page budget fetching the same matches again (some leagues then ran
+      # out of budget and read no xG at all)
+      - uses: actions/cache/restore@v4
         with:
           path: |
             scripts/.cache/soccer
@@ -79,7 +82,8 @@ jobs:
         run: |
           python3 scripts/soccer_players.py
           python3 scripts/depth_stats.py soccer || echo "depth chart stats not updated"   # key stats for the depth chart GFX card
-      # lineups tab (formations, most-used XI, pairs; static/data/lineups/soccer.json) from the warm Understat cache
+      # lineups tab (formations, most-used XI, pairs; static/data/lineups/soccer.json) from the warm Understat cache, and
+      # FotMob's match pages for the matches Understat has not posted
       - name: Lineups tab
         continue-on-error: true
         run: python3 scripts/soccer_lineups.py
@@ -116,7 +120,15 @@ jobs:
           files="scripts/data/sanity data/brackets scripts/data/moves data/units_soccer.json static/data/rookies/soccer.json static/data/rookies/soccer-ids.json static/data/next-up/soccer.json static/data/next-up/soccer-tab.json data/soccer_games.json static/img/soccer static/data/soccer-more static/img/flags scripts/data/soccer_faces.json.gz data/soccer_war.json data/backup_soccer.json static/data/depth/soccer.json static/data/lineups/soccer.json static/data/soccer-war scripts/data/soccer_mv_cur.json.gz data/model_monitor/soccer.json scripts/data/model_monitor/soccer.json static/data/teams/soccer.json data/team_badges scripts/data/soccer_groups_usa.1.json data/soccer_more.json"
           # the build gate, then the push; on a rejection this run's files are taken whole onto the new main (scripts/data_push.py)
           python3 scripts/data_push.py -m "Update the soccer matches ($(date -u +%Y-%m-%d))" -- $files
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: |
+            scripts/.cache/soccer
+            scripts/.cache/soccer_prospects/tm/players.json.gz
+          key: soccer-${{ github.run_id }}
       # after the push, so what came back is kept: red when FotMob's match xG or player lists stopped moving or the
-      # GAR stand-in is off while Understat trails (the continue-on-error steps above stay green on their own)
+      # GAR stand-in is off while Understat trails, or the game model's xG or injury inputs went stale on Understat
+      # and on FotMob's stand-in both (the continue-on-error steps above stay green on their own)
       - name: Source check (FotMob outputs; the game model's xG and injury inputs)
         run: python3 scripts/soccer_data.py --check

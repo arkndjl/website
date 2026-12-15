@@ -2,7 +2,7 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """Injuries in the soccer game model: Transfermarkt injury and absence (suspension, other) spells for big-five players
 (tmapi-alpha /player/<id>/injury and /player/<id>/absence, start and end dates back to the 2000s), each player's
-usual league minutes from Understat line-ups, and avz on each match row (soccer_games.add_inj).
+usual league minutes from Understat line-ups (FotMob's while Understat trails the results), and avz on each match row (soccer_games.add_inj).
 
     python3 scripts/soccer_tm_injuries.py [min_minutes]     # pull every linked player with min_minutes+ in a season
 
@@ -142,26 +142,62 @@ def add_avz(rows, live=False, until=None, e2t=None):
     seq = defaultdict(list)                          # club -> [(day, {Understat id: minutes}, comp)]
     nm = {}
     deadline = time.time() + BUDGET
-    played = [r for r in rows if r.get('us') and r.get('hs') is not None]
+    played = [r for r in rows if (r.get('us') or r.get('fmm')) and r.get('hs') is not None]
     if live:
         # only the line-ups the next matches need (the last LAST_N of each club), fetched within the budget
         since = (dt.date.today() - dt.timedelta(days=150)).isoformat()
         played = [r for r in played if r['day'] >= since]
 
         def fetch(r):
-            if time.time() < deadline:
+            if time.time() < deadline and r.get('us'):
                 D.us_match(r['us'])
         with ThreadPoolExecutor(4) as ex:
             list(ex.map(fetch, played))
-    for r in sorted(played, key=lambda r: r['day']):
+
+    def us_ro(r):
         p = os.path.join(D.CACHE, 'usm', str(r['us'])[-2:], f"{r['us']}.json.gz")
-        m = D.us_match(r['us']) if os.path.exists(p) else None
-        if not m:
+        return D.us_match(r['us']) if os.path.exists(p) else None
+    # while Understat trails the results the newer matches carry FotMob's line-ups (soccer_games.attach: fmm). A
+    # FotMob player is named onto the Understat id the club's own Understat line-ups use for him (scripts/names.py),
+    # so his minutes, GAR and Transfermarkt link carry over; one Understat never saw is 'fm' + FotMob id
+    us_rows = {r['id']: us_ro(r) for r in played if r.get('us')}
+    club_us = defaultdict(dict)
+    for r in played:
+        m = us_rows.get(r['id'])
+        for s, t in (('h', r['h']), ('a', r['a'])):
+            for x in (m or {}).get('ro', {}).get(s) or []:
+                club_us[t][str(x['player_id'])] = x.get('player') or ''
+    fm_names = {}
+
+    def fm_id(t, fid, name):
+        k = (t, fid)
+        if k not in fm_names:
+            c = [{'id': u, 'name': n} for u, n in club_us.get(t, {}).items()]
+            row = None
+            if c:
+                row, _ = NM.Matcher(c, name='name', team=None, pos=None, sport='soccer').find(name or '')
+            fm_names[k] = row['id'] if row else f'fm{fid}'
+        return fm_names[k]
+    for r in sorted(played, key=lambda r: r['day']):
+        if r.get('us'):
+            m = us_rows.get(r['id'])
+            if not m:
+                continue
+            for s, t in (('h', r['h']), ('a', r['a'])):
+                seq[t].append((r['day'], {str(x['player_id']): int(x['time'] or 0) for x in m['ro'][s]}, TMC[r['lg']]))
+                for x in m['ro'][s]:
+                    nm[str(x['player_id'])] = x.get('player') or ''
+            continue
+        m = D.fm_cached(r['fmm'])
+        if not m or not m.get('ro'):
             continue
         for s, t in (('h', r['h']), ('a', r['a'])):
-            seq[t].append((r['day'], {str(x['player_id']): int(x['time'] or 0) for x in m['ro'][s]}, TMC[r['lg']]))
-            for x in m['ro'][s]:
-                nm[str(x['player_id'])] = x.get('player') or ''
+            mins = {}
+            for fid, name, _, _, on, off in m['ro'][s]:
+                p = fm_id(t, fid, name)
+                mins[p] = max(0, int(off) - int(on))
+                nm.setdefault(p, name or '')
+            seq[t].append((r['day'], mins, TMC[r['lg']]))
     days = {t: [x[0] for x in L] for t, L in seq.items()}
     todo = [r for r in rows if r['lg'] in TMC and (not until or r['day'] <= until) and (not live or r.get('hs') is None)]
 

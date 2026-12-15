@@ -11,6 +11,7 @@ went 401 on Dec 1 2026, fm_page). Trimmed copies go to scripts/.cache/soccer/ so
     python3 scripts/soccer_data.py fd 2010 2027        # football-data seasons (end years)
     python3 scripts/soccer_data.py fm 2012 2027        # FotMob seasons (Swiss, Polish, Czech leagues; UEFA cups)
     python3 scripts/soccer_data.py fmx 2021 2027       # FotMob team xG, FMX_LG leagues (~3,000 match pages a season)
+    python3 scripts/soccer_data.py fmx-b5 2021 2027    # FotMob team xG, line-ups and shots, big five (~1,800 a season)
     python3 scripts/soccer_data.py us 2015 2027        # Understat league seasons (end years)
     python3 scripts/soccer_data.py usm 2015 2027       # Understat match rosters and shots (slow: ~1,800 a season)
     python3 scripts/soccer_data.py --check             # soccer.yml's last step: red when a FotMob-fed output stopped moving
@@ -81,6 +82,9 @@ NO_ESPN = {'pol.1', 'cze.1'}
 FMX_LG = {'eng.2': 48, 'ger.2': 146, 'por.1': 61, 'ned.1': 57, 'bel.1': 40, 'sco.1': 64, 'tur.1': 71, 'aut.1': 38,
           'sui.1': 69, 'den.1': 46, 'nor.1': 59, 'swe.1': 67, 'usa.1': 130}
 FMX_FROM = {'tur.1': 2023, 'ger.2': 2022, 'nor.1': 2020, 'swe.1': 2020, 'usa.1': 2020}
+# FotMob's big-five ids: its match pages carry team xG (2020-21 on), line-ups and shots, the stand-in while
+# Understat trails the results (Understat stopped on Nov 1 2026; soccer_games.us_stale)
+FMB5 = {'eng.1': 47, 'esp.1': 87, 'ger.1': 54, 'ita.1': 55, 'fra.1': 53}
 US_LG = {'eng.1': 'EPL', 'esp.1': 'La_liga', 'ger.1': 'Bundesliga', 'ita.1': 'Serie_A', 'fra.1': 'Ligue_1'}
 # calendar-year leagues (spring to autumn): their season is the calendar year
 CAL = {'nor.1', 'swe.1', 'usa.1'}
@@ -466,15 +470,86 @@ def fm_match_stats(lg, S, m):
                     o['st'][x['key']] = x['stats']
     except (KeyError, TypeError):
         pass
+    if lg in FMB5:
+        o.update(fm_lineup(d, o['h']))
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(o, open(p, 'w'))
     return o
 
 
+def fm_code(p):
+    """a FotMob starter's slot as an Understat position code (GK, DR / DC / DL, DMR / DML for wing-backs, DM*, M*, AM*,
+    FW*): the band from FotMob's positionId (11 keeper, 3x back line, 5x wing-back, 6x holding, 7x centre, 8x attacking
+    midfield, 9x and up attack), the side from its x on the vertical layout (FotMob draws the right side on the left)"""
+    pid = p.get('positionId') or 0
+    x = (p.get('verticalLayout') or {}).get('x', 0.5)
+    side = 'R' if x < 0.29 else 'L' if x > 0.71 else 'C'
+    b = pid // 10
+    if pid == 11 or b == 1:
+        return 'GK'
+    if b == 3:
+        return 'D' + side
+    if b == 5:
+        return 'DM' + (side if side != 'C' else 'C')
+    if b == 6:
+        return 'DM' + side
+    if b == 7:
+        return 'M' + side
+    if b == 8:
+        return 'AM' + side
+    return 'FW' + ('' if side == 'C' else side)
+
+
+def fm_lineup(d, hid):
+    """a big-five match page's line-ups and shots in the shape the Understat readers use: ro = {h, a: [[FotMob id, name,
+    code, started, minute on, minute off]]} (minutes capped at 90), fmn = FotMob's formations, sh = {h, a: [[minute,
+    xG]]}. {} when the page has no line-up."""
+    out = {}
+    try:
+        lu = d['content']['lineup']
+        ro, fmn = {}, {}
+        for s, k in (('h', 'homeTeam'), ('a', 'awayTeam')):
+            t = lu.get(k) or {}
+            rows = []
+            for st, grp in ((1, t.get('starters') or []), (0, t.get('subs') or [])):
+                for p in grp:
+                    ev = (p.get('performance') or {}).get('substitutionEvents') or []
+                    ins = [int(e.get('time') or 0) for e in ev if e.get('type') == 'subIn']
+                    if not st and not ins:
+                        continue                             # an unused substitute
+                    on = 0 if st else min(ins)
+                    off = min([int(e.get('time') or 90) for e in ev if e.get('type') == 'subOut'] or [90])
+                    rows.append([p.get('id'), p.get('name'), fm_code(p) if st else 'Sub', st, min(on, 90), min(off, 90)])
+            ro[s], fmn[s] = rows, t.get('formation')
+        if len([r for r in ro['h'] if r[3]]) >= 10 and len([r for r in ro['a'] if r[3]]) >= 10:
+            out['ro'], out['fmn'] = ro, fmn
+    except (KeyError, TypeError, AttributeError):
+        pass
+    try:
+        sh = {'h': [], 'a': []}
+        for x in d['content']['shotmap']['shots'] or []:
+            if x.get('isOwnGoal'):
+                continue
+            sh['h' if x.get('teamId') == hid else 'a'].append([int(x.get('min') or 0), round(float(x.get('expectedGoals') or 0), 4)])
+        out['sh'] = sh
+    except (KeyError, TypeError, AttributeError, ValueError):
+        pass
+    return out
+
+
+def fm_cached(mid):
+    """a big-five FotMob match as fm_match_stats cached it (ro / fmn / sh: fm_lineup), or None"""
+    p = os.path.join(CACHE, 'fmx', f'{mid}.json')
+    try:
+        return json.load(open(p))
+    except (OSError, ValueError):
+        return None
+
+
 def fm_xg(lg, S, fresh=False, budget=None):
     """FotMob team xG for league lg's season S: [{day, hn, an, hs, as, hx, ax}] for its finished matches that have it.
     budget: stop fetching new match pages after this many seconds (the rest come on the next run)"""
-    fid = FMX_LG.get(lg)
+    fid = FMX_LG.get(lg) or FMB5.get(lg)
     if not fid or S < FMX_FROM.get(lg, 2020 if lg in CAL else 2021):
         return []
     p = os.path.join(CACHE, 'fmx', f'season_{fid}_{S}.json.gz')
@@ -514,7 +589,7 @@ def fm_xg(lg, S, fresh=False, budget=None):
             hx, ax = float(xg[0]), float(xg[1])
         except (ValueError, AttributeError, TypeError):
             continue
-        out.append({'day': o['t'][:10], 'hn': o['hn'], 'an': o['an'], 'hs': hs, 'as': as_, 'hx': hx, 'ax': ax})
+        out.append({'id': o['id'], 'day': o['t'][:10], 'hn': o['hn'], 'an': o['an'], 'hs': hs, 'as': as_, 'hx': hx, 'ax': ax})
     return out
 
 
@@ -623,14 +698,16 @@ def model_inputs(g):
     cov = (g or {}).get('inputs')
     if not cov:
         return ['soccer game model: no input coverage on data/soccer_games.json']
+    fb = cov.get('standin') or {}
     for lg, (n, k, last) in sorted((cov.get('xg') or {}).items()):
         if n >= 10 and k < XG_MIN * n:
-            src = 'Understat' if lg in US_LG else 'FotMob'
+            src = 'FotMob, Understat behind' if lg in fb else 'Understat' if lg in US_LG else 'FotMob'
             bad.append(f'soccer game model: {lg} xG on {k} of {n} matches in the last {cov.get("days")} days '
                        f'({src}; last {last or "none"})')
     av = cov.get('avz')
     if av and av[1] >= AVZ_MIN_N and av[0] == 0:
-        bad.append(f'soccer game model: injury term 0 on all {av[1]} scored matches to play (Understat line-ups stale)')
+        bad.append(f'soccer game model: injury term 0 on all {av[1]} scored matches to play (line-ups stale: Understat'
+                   + (', and FotMob behind it' if fb else '') + ')')
     return bad
 
 
@@ -641,6 +718,13 @@ def _inputs_test():
     b = model_inputs(down)
     assert len(b) == 2 and 'eng.1' in b[0] and 'Understat' in b[0] and 'injury' in b[1], b
     assert model_inputs({}) and model_inputs({'inputs': {'xg': {}, 'avz': None}}) == []
+    # the FotMob stand-in serving: in step, no problem; FotMob behind too, named
+    fm = {'inputs': {'days': 30, 'xg': {'eng.1': [40, 40, '2026-12-14']}, 'avz': [9, 40],
+                     'standin': {'eng.1': {'last': '2026-10-24', 'behind': 80, 'fm': 80}}}}
+    assert model_inputs(fm) == []
+    fm['inputs']['xg']['eng.1'] = [40, 10, '2026-11-20']
+    b = model_inputs(fm)
+    assert len(b) == 1 and 'FotMob, Understat behind' in b[0], b
     print('soccer_data model inputs ok')
 
 
@@ -696,6 +780,10 @@ if __name__ == '__main__':
     elif what == 'fmx':
         for S in range(a, b + 1):
             for lg in FMX_LG:
+                print(lg, S, len(fm_xg(lg, S)), flush=True)
+    elif what == 'fmx-b5':
+        for S in range(a, b + 1):
+            for lg in FMB5:
                 print(lg, S, len(fm_xg(lg, S)), flush=True)
     elif what == 'us':
         for S in range(a, b + 1):

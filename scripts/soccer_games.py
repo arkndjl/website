@@ -89,6 +89,8 @@ MVF = os.path.join(HERE, 'data', 'soccer_squad_mv.json.gz')
 TMAPI = 'https://tmapi-alpha.transfermarkt.technology'
 ET = ZoneInfo('America/New_York')
 FMX_BUDGET = 300          # seconds of new FotMob match pages a run may fetch, all leagues together
+US_BEHIND = 9             # finished big-five matches past Understat's newest before FotMob's xG stands in
+US_STANDIN = {}           # league -> {last Understat day, matches behind, FotMob rows joined} (this run)
 
 
 def lday(r):
@@ -255,7 +257,7 @@ def attach(rows, fresh=False):
     for r in rows:
         if r.get('hs') is not None:
             by[(r['lg'], D.season_of(r['day'], r['lg']))].append(r)
-    n_fd = n_us = n_fx = 0
+    n_fd = n_us = n_fx = n_fb = 0
     # one FotMob match-page budget for the whole run: 240 s for each of the 13 league seasons was up to 52 minutes,
     # past the workflow's 30 (the rest come on the next run, as before)
     fx_end = time.time() + FMX_BUDGET
@@ -286,9 +288,19 @@ def attach(rows, fresh=False):
                 em[mid]['hx'], em[mid]['ax'] = round(float(o['hx']), 3), round(float(o['ax']), 3)
                 em[mid]['us'] = o['id']
             n_us += len(j)
+            # Understat trailing the results (US_BEHIND+ finished matches after its newest, soccer_players.staleness's
+            # rule): the matches it lacks take FotMob's xG, line-ups and shots (Dec 15 2026, Noah's call;
+            # scripts/research/soccer_fmb5_dec15). Understat's own rows win again as soon as it serves them.
+            last = max((m['day'] for m in ms), default=None)
+            behind = [e for e in es if e.get('hx') is None and (last is None or e['day'] > last)]
+            if len(behind) >= US_BEHIND and S >= 2021:
+                k = fm_xg_join(behind, lg, S, fresh=fresh, budget=max(0.0, fx_end - time.time()))
+                US_STANDIN[lg] = {'last': last, 'behind': len(behind), 'fm': k}
+                n_fb += k
         if lg in D.FMX_LG and lg not in D.US_LG:
             n_fx += fm_xg_join(es, lg, S, fresh=fresh, budget=max(0.0, fx_end - time.time()))
-    print('joined', n_fd, 'football-data rows,', n_us, 'Understat rows,', n_fx, 'FotMob xG rows', flush=True)
+    print('joined', n_fd, 'football-data rows,', n_us, 'Understat rows,', n_fx, 'FotMob xG rows,', n_fb,
+          'FotMob big-five rows (Understat behind)', flush=True)
     return rows
 
 
@@ -302,6 +314,8 @@ def fm_xg_join(es, lg, S, fresh=False, budget=240):
     for mid, o in j.items():
         if em[mid].get('hx') is None:
             em[mid]['hx'], em[mid]['ax'] = round(o['hx'], 3), round(o['ax'], 3)
+            if lg in D.US_LG:
+                em[mid]['fmm'] = o['id']             # the FotMob match: line-ups for the injury term (soccer_tm_injuries)
     return len(j)
 
 
@@ -327,7 +341,7 @@ def patch_fmxg(only=None):
 
 
 KEEP = {'id', 'lg', 't', 'day', 'h', 'a', 'hs', 'as', 'st', 'neu', 'leg', 'ser', 'hp', 'ap', 'hw', 'pc', 'bc', 'ac', 'po',
-        'ao', 'bo', 'ouc', 'oubc', 'ouac', 'ouo', 'oua', 'hst', 'ast', 'hx', 'ax', 'us', 'hr', 'ar', 'nc', 'hxg', 'axg'}
+        'ao', 'bo', 'ouc', 'oubc', 'ouac', 'ouo', 'oua', 'hst', 'ast', 'hx', 'ax', 'us', 'fmm', 'hr', 'ar', 'nc', 'hxg', 'axg'}
 
 
 def make_hist():
@@ -2176,7 +2190,8 @@ def input_cover(rows, P, today=None):
             c[1] += 1
             c[2] = max(c[2] or '', r['day'])
     up = [r for r in rows if r.get('hs') is None and r['day'] >= t and 'avz' in r]
-    return {'days': COVER_DAYS, 'xg': xg, 'avz': [sum(1 for r in up if r['avz']), len(up)] if P.get('av') else None}
+    return {'days': COVER_DAYS, 'xg': xg, 'avz': [sum(1 for r in up if r['avz']), len(up)] if P.get('av') else None,
+            'standin': dict(US_STANDIN) or None}
 
 
 def build(days_ahead=4):
