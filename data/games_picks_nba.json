@@ -1,9 +1,10 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-15T20:22:03Z",
+ "asof": "2026-12-15T20:27:06Z",
  "recenter": {
-  "2026-12-15": 0.77
+  "2026-12-15": 0.77,
+  "2026-12-16": 0.79
  },
  "monitor": {
   "clocks": {
@@ -327,8 +328,8 @@
   }
  },
  "model": {
-  "asof": "2026-12-15T17:05:10Z",
-  "ageH": 3.3,
+  "asof": "2026-12-15T20:21:57Z",
+  "ageH": 0.1,
   "stale": false
  },
  "picks": [],
@@ -352,6 +353,22 @@
    "tm": 233.0
   },
   {
+   "id": "401910117",
+   "sport": "nba",
+   "kick": "2026-12-17T00:00:00Z",
+   "home": "BOS",
+   "away": "WSH",
+   "mk": "total",
+   "side": "over",
+   "line": 214.5,
+   "price": -153.0,
+   "edge": 2.9,
+   "x": 6.5,
+   "why": "edge under 6.5 (side: over)",
+   "m": 13.9,
+   "tm": 217.4
+  },
+  {
    "id": "401910115",
    "sport": "nba",
    "kick": "2026-12-16T01:00:00Z",
@@ -361,11 +378,11 @@
    "side": "over",
    "line": 222.5,
    "price": -121.0,
-   "edge": 2.6,
+   "edge": 2.7,
    "x": 6.5,
    "why": "edge under 6.5 (side: over)",
-   "m": -5.3,
-   "tm": 225.1
+   "m": -5.8,
+   "tm": 225.2
   }
  ],
  "games": {
@@ -374,7 +391,7 @@
    "side": "over",
    "line": 222.5,
    "price": -121.0,
-   "edge": 2.6,
+   "edge": 2.7,
    "ev": null,
    "units": 0.0,
    "home": "CLE",
@@ -391,6 +408,18 @@
    "units": 0.0,
    "home": "POR",
    "away": "DEN",
+   "state": "under"
+  },
+  "401910117": {
+   "mk": "total",
+   "side": "over",
+   "line": 214.5,
+   "price": -153.0,
+   "edge": 2.9,
+   "ev": null,
+   "units": 0.0,
+   "home": "BOS",
+   "away": "WSH",
    "state": "under"
   }
  },
@@ -446,16 +475,16 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 7944,
+  "snapshots": 7948,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 437,
-    "clvRet": 0.043,
-    "clvT": 5.92,
+    "clvN": 438,
+    "clvRet": 0.0428,
+    "clvT": 5.91,
     "clv": 1.5,
-    "beat": 0.714,
-    "still": 0.16
+    "beat": 0.712,
+    "still": 0.162
    },
    {
     "when": "6-24h",
@@ -7121,7 +7150,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-15T20:22:03Z",
+ "checked": "2026-12-15T20:27:06Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
