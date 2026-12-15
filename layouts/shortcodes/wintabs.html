@@ -79,7 +79,19 @@
     var src = p.getAttribute('data-lazy'); if (!src) return;
     if (!p.offsetParent && p.closest('[data-tab]:not(.is-active)')) return;   // inside a closed tab: built when that tab opens
     p.removeAttribute('data-lazy');
-    p.__built = fetch(src).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (html) {
+    // a deploy since the page loaded renames the file (its hash): on a 404 read the new name from the page as it is now
+    var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.text(); }); };
+    p.__built = get(src).catch(function (e) {
+      if (e !== 404) throw e;
+      return fetch(location.pathname, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (page) {
+        var d = new DOMParser().parseFromString(page, 'text/html');
+        var same = function (root) { return [].filter.call(root.querySelectorAll('.lazytab[data-tab]'), function (x) { return x.getAttribute('data-tab') === p.getAttribute('data-tab'); }); };
+        var q = same(d)[same(document).indexOf(p)];
+        var nu = q && q.getAttribute('data-lazy');
+        if (!nu || nu === src) throw e;
+        src = nu; return get(nu);
+      });
+    }).then(function (html) {
       p.innerHTML = html;
       // the windows' own data-tab would hide them (.win[data-tab]:not(.is-active)): the panel is this wrapper now
       [].forEach.call(p.querySelectorAll('[data-tab]'), function (e) { var g = e.parentElement.closest('[data-wintabs]'); if (!(g && p.contains(g))) e.removeAttribute('data-tab'); });
