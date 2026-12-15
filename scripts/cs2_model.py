@@ -989,6 +989,16 @@ def build():
             ev["asof"] = out["asof"]
             ev["logos"] = {t["k"]: (LOGOS / f"{t['k']}.png").exists() for t in ev["teams"]}
             cs2_events.OUT.write_text(json.dumps(ev, separators=(",", ":")))
+        elif not cs2_events.ready(cs2_events.current_major()):
+            # between Majors (the next one has no ids yet) the last Major's odds and picks are final: stamp
+            # `checked` (scripts/checked.py) so data health does not read the quiet stretch as a stale feed
+            import checked
+            import cs2_pickem
+            for f in (cs2_events.OUT, cs2_pickem.OUT):
+                old = json.loads(f.read_text()) if f.exists() else None
+                w = old and checked.stamp(old, old, dt.datetime.now(dt.timezone.utc))
+                if w:
+                    f.write_text(json.dumps(w, separators=(",", ":")))
     except Exception as ex:  # noqa: BLE001
         print("cs2 event odds skipped:", ex)
     # Major Pick'Em picks for that stage (scripts/cs2_pickem.py), same series chance
