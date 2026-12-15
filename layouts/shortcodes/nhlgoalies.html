@@ -2,8 +2,13 @@
        goalie rating: goals saved above expected a game (MoneyPuck expected goals against at his share of each game,
        minus goals he allowed), carried across seasons at a fraction and shrunk toward a new goalie's level. */ -}}
 {{- $age := dict -}}
-{{- with site.Data.nhl_war -}}{{- $f := printf "static/data/nhl-war/%v.json" .current -}}{{- if fileExists $f -}}
-{{- range (transform.Unmarshal (os.ReadFile $f)).players -}}{{- if eq .pos "G" -}}{{- $age = merge $age (dict (string .id) .age) -}}{{- end -}}{{- end -}}
+{{- /* a goalie who has not played this season takes last season's age plus one */ -}}
+{{- with site.Data.nhl_war -}}{{- $cur := int .current -}}
+{{- $f0 := printf "static/data/nhl-war/%d.json" (sub $cur 1) -}}{{- if fileExists $f0 -}}
+{{- range (transform.Unmarshal (os.ReadFile $f0)).players -}}{{- if and (eq .pos "G") .age -}}{{- $age = merge $age (dict (string .id) (add (int .age) 1)) -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- $f := printf "static/data/nhl-war/%d.json" $cur -}}{{- if fileExists $f -}}
+{{- range (transform.Unmarshal (os.ReadFile $f)).players -}}{{- if and (eq .pos "G") .age -}}{{- $age = merge $age (dict (string .id) .age) -}}{{- end -}}{{- end -}}
 {{- end -}}{{- end -}}
 {{- $om := partialCached "ovrmap.html" "nhl" "nhl" -}}
 {{- with site.Data.nhl_games -}}
