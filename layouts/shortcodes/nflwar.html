@@ -172,7 +172,7 @@
         if (num) { if (x == null) return 1; if (y == null) return -1; return (x - y) * dir || a.rk - b.rk; }
         return String(x).localeCompare(String(y)) * dir || a.rk - b.rk;
       });
-    } else if (dir < 0) list = list.slice().reverse();
+    } else if (dir < 0) list = list.filter(function (p) { return p[key] != null; }).reverse().concat(list.filter(function (p) { return p[key] == null; }));   // flipped, dashes stay last
     if (sortKey !== 'rk') __rr(list, 'rk', dir, best, function (p) { return p[sortKey === 'age' ? 'ax' : sortKey]; });
     if (q) list = list.filter(function (p) { return (p.n + ' ' + p.tm + ' ' + p.col + ' ' + p.pos).toLowerCase().indexOf(q) >= 0; });
     var pages = Math.max(1, Math.ceil(list.length / PER)); page = Math.min(page, pages - 1);

@@ -53,7 +53,7 @@
     <td class="cfb__name"><b>{{ .n }}</b>{{ if .rook }} <span class="nflwar__rook" data-term="R" title="rookie">R</span>{{ end }}{{ if .out }} <span class="nflwar__rook ovr__out" title="has not played this season and is on the injury list: OVR from last season's projection">OUT</span>{{ end }}</td>
     <td class="cfb__num is-key ovr__k cfb__g" data-v="{{ .sk | default .z }}"><b>{{ .ovr }}</b></td>
     <td class="cfb__num cfb__g" data-v="{{ .m }}">{{ with .m }}{{ printf $mf (float .) }}{{ else }}{{ if eq .m 0.0 }}{{ printf $mf 0.0 }}{{ end }}{{ end }}</td>
-    {{- $r := . }}{{ range $D.xcols }}{{ $v := index ($r.xc | default dict) (index . 0) }}<td class="cfb__num" data-v="{{ if ne $v nil }}{{ $v }}{{ else }}-1e9{{ end }}">{{ if ne $v nil }}{{ printf (index . 3) (float $v) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}
+    {{- $r := . }}{{ range $D.xcols }}{{ $v := index ($r.xc | default dict) (index . 0) }}<td class="cfb__num" data-v="{{ if ne $v nil }}{{ $v }}{{ end }}">{{ if ne $v nil }}{{ printf (index . 3) (float $v) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}
     {{- if $ten }}<td>{{ upper (.nat | default "–") }}</td>{{ end }}
     {{- if not $ten }}
     {{- if not $cs }}<td>{{ .pos }}</td>{{ end }}
