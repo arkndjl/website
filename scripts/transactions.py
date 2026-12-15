@@ -138,7 +138,9 @@ def _positions(sport, sp):
             for f in sorted(glob.glob(os.path.join(ROOT, 'static', 'data', 'nhl-war', '20*.json'))):
                 for r in json.load(open(f)).get('players') or []:
                     add(r.get('n'), None, r.get('pos'))
-            for r in json.load(open(os.path.join(ROOT, 'data', 'hockey.json'))).get('board') or []:
+            hk = json.load(open(os.path.join(ROOT, 'data', 'hockey.json')))
+            # the draft class, then every drafted prospect short of the NHL (ELC signings, AHL moves)
+            for r in (hk.get('board') or []) + (hk.get('pipe') or []):
                 if NM.key(r.get('name') or '') not in byname:
                     add(r.get('name'), None, r.get('pos'))
         elif sport in ('cfb', 'cbb'):
