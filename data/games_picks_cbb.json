@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-15T17:55:16Z",
+ "asof": "2026-12-15T17:59:57Z",
  "recenter": {
   "2026-12-15": 0.75
  },
@@ -1945,10 +1945,10 @@
    "mk": "spread",
    "side": "home",
    "line": -7.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 6.1,
    "x": 4.5,
-   "why": "no edge at -121",
+   "why": "no edge at -116",
    "m": -1.4,
    "tm": 167.7
   },
@@ -2049,6 +2049,22 @@
    "tm": 167.0
   },
   {
+   "id": "401920375",
+   "sport": "cbb",
+   "kick": "2026-12-16T01:00:00Z",
+   "home": "St. Thomas",
+   "away": "UC San Diego",
+   "mk": "spread",
+   "side": "home",
+   "line": 5.5,
+   "price": -121.0,
+   "edge": 2.4,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 7.9,
+   "tm": 153.9
+  },
+  {
    "id": "401916322",
    "sport": "cbb",
    "kick": "2026-12-15T23:00:00Z",
@@ -2137,7 +2153,7 @@
    "mk": "total",
    "side": "over",
    "line": 143.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.3,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2319,22 +2335,6 @@
    "why": "edge under 6 (season: late)",
    "m": 29.2,
    "tm": 149.3
-  },
-  {
-   "id": "401921195",
-   "sport": "cbb",
-   "kick": "2026-12-16T00:00:00Z",
-   "home": "Charlotte",
-   "away": "Iona",
-   "mk": "total",
-   "side": "over",
-   "line": 134.5,
-   "price": -116.0,
-   "edge": 1.4,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": 14.1,
-   "tm": 135.9
   }
  ],
  "games": {
@@ -2462,7 +2462,7 @@
    "mk": "spread",
    "side": "away",
    "line": 14.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 0.0,
    "ev": null,
    "units": 0.0,
@@ -2507,11 +2507,11 @@
    "state": "under"
   },
   "401920375": {
-   "mk": "total",
-   "side": "under",
-   "line": 155.5,
-   "price": -112.0,
-   "edge": 1.6,
+   "mk": "spread",
+   "side": "home",
+   "line": 5.5,
+   "price": -121.0,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "St. Thomas",
@@ -2618,7 +2618,7 @@
    "mk": "spread",
    "side": "home",
    "line": -7.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 6.1,
    "ev": null,
    "units": 0.0,
@@ -2726,7 +2726,7 @@
    "mk": "total",
    "side": "over",
    "line": 143.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
@@ -2811,7 +2811,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 41058,
+  "snapshots": 41063,
   "buckets": [
    {
     "when": "24h+",
@@ -2833,9 +2833,9 @@
    },
    {
     "when": "1-6h",
-    "clvN": 3051,
+    "clvN": 3052,
     "clvRet": -0.043,
-    "clvT": -41.78,
+    "clvT": -41.8,
     "clv": 0.04,
     "beat": 0.155,
     "still": 0.709
@@ -22283,7 +22283,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-15T17:55:16Z",
+ "checked": "2026-12-15T17:59:57Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
