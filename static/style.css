@@ -4852,6 +4852,9 @@ a.tick__g:hover .tick__when, a.tick__g:hover .tick__note { color: #fff; }
   .arklog__rt td:nth-child(3) { white-space: normal; } .arklog__rt th:first-child { white-space: nowrap; } }
 .libfv tbody th { color: var(--foreground); white-space: nowrap; }
 @media (max-width: 684px) {
+  /* a Process table wider than the phone scrolls in its well with its label column (FV, month, date) pinned */
+  .libfv__wrap .libfv tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--win-well); box-shadow: 2px 0 0 var(--win-dark); }
+  .libfv__wrap .libfv thead tr > :first-child { z-index: 2; background: var(--win-title); }
   .libstudy__body, .libterm__body { margin: 8px; }
   .libstudy__meta { grid-template-columns: 1fr; }
   .libstudy__meta dt { margin-top: 4px; }
