@@ -6046,6 +6046,8 @@ td.tbx__pc { background: rgba(127, 255, 212, calc(var(--a) * .32)); }
 .pb__core { display: inline-block; padding: 0 3px; font-size: 0.68em; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; color: #241a3a; background: linear-gradient(135deg, #f4f2ff, #c9c6e6 55%, #ffffff); vertical-align: 1px; cursor: help; }
 .pb__table td.pb__win, .pb__table th.pb__win { background: color-mix(in srgb, #7fffd4 16%, transparent); }
 .pb__tl th[scope="row"] { text-align: left; font-weight: normal; color: #c0b0ff; white-space: nowrap; }
+/* phones: the row label stays in view while the seasons scroll */
+@media (max-width: 684px) { .pb__tl th[scope="row"], .pb__tl thead th:first-child { position: sticky; left: -2px; z-index: 2; background: var(--win-well); box-shadow: 2px 0 0 var(--win-dark); } }
 .pb__fit { display: inline-flex; align-items: center; gap: 2px; margin-right: 6px; font: inherit; font-size: 0.85em; color: inherit; background: none; border: 0; padding: 0; white-space: nowrap; }
 button.pb__fit { cursor: pointer; text-decoration: underline dotted; }
 .pb__fit .cfb__logo { width: 14px; height: 14px; }
