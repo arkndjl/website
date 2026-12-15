@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-15T20:28Z",
+ "asof": "2026-12-15T20:56Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,7 +10,7 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1148,
+   "players": 1149,
    "rows": 5301
   },
   "cfb": {
@@ -958,7 +958,7 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 14,
+     "flags": 13,
      "rows": 2188
     },
     "static/data/nfl-fantasy.json": {
@@ -966,11 +966,11 @@
      "rows": 643
     },
     "static/data/nfl-war.json": {
-     "flags": 112,
+     "flags": 111,
      "rows": 1935
     },
     "static/data/pctl-nfl.json": {
-     "flags": 109,
+     "flags": 108,
      "rows": 1861
     },
     "static/data/personnel/nfl.json": {
@@ -978,7 +978,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 43,
+     "flags": 44,
      "rows": 1650
     }
    },
@@ -1000,24 +1000,6 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "ATL"
-    },
-    {
-     "d": "2026-11-14",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Waived by Buffalo",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-14",
-      "head": "Waived by Buffalo",
-      "kind": "waived"
-     },
-     "pid": "18312",
-     "player": "Te'Cory Couch",
-     "pos": "NB",
-     "rotowire": "FA",
-     "site": "BUF"
     },
     {
      "d": "2026-09-16",
@@ -1308,6 +1290,24 @@
      "site": "NE"
     },
     {
+     "d": "2026-12-15",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Let go by Jets",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-15",
+      "head": "Let go by Jets",
+      "kind": "waived"
+     },
+     "pid": "17994",
+     "player": "Jarvis Brownlee",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "NYJ"
+    },
+    {
      "d": "2026-11-02",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -1468,24 +1468,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "SF"
-    },
-    {
-     "d": "2026-11-14",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Waived by Buffalo",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-14",
-      "head": "Waived by Buffalo",
-      "kind": "waived"
-     },
-     "pid": "18312",
-     "player": "Te'Cory Couch",
-     "pos": "CB",
-     "rotowire": "FA",
-     "site": "BUF"
     },
     {
      "d": "2026-12-11",
@@ -2224,24 +2206,6 @@
      "pos": "DL",
      "rotowire": "FA",
      "site": "BUF"
-    },
-    {
-     "d": "2026-12-12",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Gets waived Saturday",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-12",
-      "head": "Gets waived Saturday",
-      "kind": "waived"
-     },
-     "pid": "18645",
-     "player": "Theo Wease",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "LAC"
     },
     {
      "d": "2026-10-26",
@@ -3270,6 +3234,24 @@
      "site": "ATL"
     },
     {
+     "d": "2026-12-15",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "released",
+     "head": "Let go by Jets",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-15",
+      "head": "Let go by Jets",
+      "kind": "waived"
+     },
+     "pid": "17994",
+     "player": "Jarvis Brownlee",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "NYJ"
+    },
+    {
      "d": "2026-10-26",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -4098,6 +4080,24 @@
      "site": "NE"
     },
     {
+     "d": "2026-12-15",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Let go by Jets",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-15",
+      "head": "Let go by Jets",
+      "kind": "waived"
+     },
+     "pid": "17994",
+     "player": "Jarvis Brownlee",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "NYJ"
+    },
+    {
      "d": "2026-12-11",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4312,24 +4312,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "CAR"
-    },
-    {
-     "d": "2026-11-14",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Waived by Buffalo",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-14",
-      "head": "Waived by Buffalo",
-      "kind": "waived"
-     },
-     "pid": "18312",
-     "player": "Te'Cory Couch",
-     "pos": "CB",
-     "rotowire": "FA",
-     "site": "BUF"
     },
     {
      "d": "2026-12-01",
@@ -5068,24 +5050,6 @@
      "pos": "DL",
      "rotowire": "FA",
      "site": "BUF"
-    },
-    {
-     "d": "2026-12-12",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Gets waived Saturday",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-12",
-      "head": "Gets waived Saturday",
-      "kind": "waived"
-     },
-     "pid": "18645",
-     "player": "Theo Wease",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "LAC"
     },
     {
      "d": "2026-10-26",
