@@ -40,7 +40,7 @@
     <td class="cfb__num" data-v="{{ .xp }}">{{ partial "cs2money.html" .xp }}</td>
     <td class="cfb__num hk__x" data-v="{{ .m }}">{{ partial "cs2money.html" .m }}</td>
     <td class="cfb__num hk__x" data-v="{{ .paid | default 0 }}">{{ with .paid }}{{ partial "cs2money.html" . }}{{ else }}-{{ end }}</td>
-    <td class="cfb__num hk__x" data-v="{{ .since }}">{{ with .since }}{{ (time .).Format "Jan 06" }}{{ end }}</td>
+    <td class="cfb__num hk__x" data-v="{{ .since | default $d.jul0 }}">{{ with .since }}{{ (time .).Format "Jan 06" }}{{ else }}≤{{ (time $d.jul0).Format "Jan 06" }}{{ end }}</td>
   </tr>
   {{- end }}
   </tbody>
