@@ -1175,7 +1175,7 @@ NEWS_DAYS = 21
 
 
 def recent_news():
-    """latest commit / flip / decommit headline per player (247Sports, On3: data/recruit_news.json, scripts/recruit_news.py)
+    """latest commit / flip / decommit / signing headline per player (247Sports, On3: data/recruit_news.json, scripts/recruit_news.py)
     from the last NEWS_DAYS days, and the schools recent commit/flip stories took each player to"""
     import datetime as dt
     try:
@@ -1185,7 +1185,7 @@ def recent_news():
     cut = (dt.date.today() - dt.timedelta(days=NEWS_DAYS)).isoformat()
     last, toward = {}, {}
     for n in rows:
-        if n.get('k') not in ('commit', 'flip', 'decommit') or n.get('d', '') < cut: continue
+        if n.get('k') not in ('commit', 'flip', 'decommit', 'sign') or n.get('d', '') < cut: continue   # 'sign' as cfb_recruit.mjs applyNews
         k = N.key(n['n'])
         o = last.get(k)   # the latest move; on one day a commitment beats a decommitment (as cfb_recruit.mjs applyNews)
         if not o or n['d'] > o['d'] or (n['d'] == o['d'] and o['k'] == 'decommit' and n['k'] != 'decommit'): last[k] = n
@@ -1331,6 +1331,11 @@ def write():
                 tm = nt
                 if not tm: row['team'] = None
             if tm: row['college'] = {'team': tm, 'conf': bt[tm]['conf'], 'y1': c + 1}
+            # a signing in the news at the school he is listed with, before On3's table shows it (Payton Jones, Maryland):
+            # the SGN box and status only, the grade reads On3's flag as before
+            ns = news[0].get(N.key(row['name'])) if news else None
+            row['_nsg'] = bool(tm and ns and ns['k'] == 'sign' and ns.get('to') and (not ns.get('cls') or ns['cls'] == c)
+                               and team_of(ns['to'].lower().replace(' ', '-') + '-x', smap, bt) == tm)
             # flag from the hometown (the state is where he plays: a Canadian prep school, say)
             hm = (r.get('home') or '').split(',')[-1].strip()
             nat = 'au' if hm in ('NSW', 'VIC', 'QLD', 'Canberra', 'Australia') else 'ca' if hm in CA_PROV else None
@@ -1358,14 +1363,14 @@ def write():
                          'hs': r.get('hs'), 'rk': row['rk'], 'stars': row['stars'], 'fsp': bool(row['fsp']),
                          'svc': {k: v for k, v in row['svc'].items()}, 'age': r.get('age'), **(RA.fields('cbb', r.get('key'), row['name'], c, r.get('age')) if not r.get('fiba') else {}),
                          'team': tm, 'logo': bt[tm]['logo'] if tm else None, 'conf': bt[tm]['conf'] if tm else None,
-                         'school': ' '.join(row['team'].split('-')[:-1]).title() if row['team'] and not tm else None, 'signed': bool(r.get('signed')),
+                         'school': ' '.join(row['team'].split('-')[:-1]).title() if row['team'] and not tm else None, 'signed': bool(r.get('signed') or row.get('_nsg')),
                          'cdate': (r.get('commitDate') or '')[:10] or None,
                          'lead': [lead, rpm[1]] if lead and not row['team'] and not tm else None,
                          'nat': row['nat'], 'img': r.get('img'), 'on3': f"https://www.on3.com/db/{r['slug']}/" if r.get('slug') else None,
                          'nil': r.get('nil'), 'why': why(M, f, avg), **g,
                          'ark': ark_of(stars, g['fvx']), 'pct': int(min(99, np.searchsorted(bfv, g['fvx'], side='right') * 100 // len(bfv))),
                          'y1fv': round(float(np.clip(y1, 20, 80)), 1), 'path': pth, 'xnil': int(round(pth[0]['v'] * xnil_price(H, teams, tm, bt[tm]['conf'] if tm else None, f, ref), -3)),
-                         'status': 'signed' if r.get('signed') else 'committed' if tm or row['team'] else 'uncommitted'})
+                         'status': 'signed' if r.get('signed') or row.get('_nsg') else 'committed' if tm or row['team'] else 'uncommitted'})
             if r.get('fiba'):
                 recs[-1].update({'prov': True, 'cls': c, 's': r['s'], 'fiba': r['fiba'], 'dob': r.get('dob'), 'fibaUrl': r['url'], 'src': r.get('src')})
             d = round(g['fvx'] - fv_of(float(M.ets([f])[0])), 1)
