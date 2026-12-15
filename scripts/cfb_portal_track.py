@@ -208,6 +208,20 @@ def merge(led, ents, brd, teams, today):
     return led
 
 
+def twins(led):
+    """drop a row whose school is a word of the player's own name when the same player has a row at another school:
+    RotoWire's text named his school by his surname ("Bryant plans to enter the portal", La'Don Bryant of Northern
+    Illinois, read as Bryant). The ledger is never rebuilt, so the misread rows are taken out here"""
+    P = led['players']; out = []
+    for k, p in P.items():
+        if p.get('bn') or p['st'] != 'open': continue
+        words = {names.team_key(w) for w in p['name'].split()}
+        if names.team_key(p['from']) in words and any(q is not p and names.same(q['name'], p['name']) and not names.same_team(q['from'], p['from']) for q in P.values()):
+            out.append(k)
+    for k in out: del P[k]
+    return len(out)
+
+
 def commits(led, items, teams):
     """headlines -> commitments for open ledger rows"""
     rows = [{'name': p['name'], '_teams': [p['from']], 'fv': p.get('fv0'), '_k': k} for k, p in led['players'].items() if p['st'] == 'open']
@@ -329,6 +343,7 @@ def main():
     if not led or led.get('cycle') != cy: led = {'cycle': cy, 'players': {}}
     ents = entries(cy, ret.get('feed') or [], (j('data', 'transactions', 'cfb.json', default={}) or {}).get('rows') or [], j('scripts', 'data', 'cfb_portal_next.json', default=None))
     merge(led, ents, brd, teams, today)
+    twins(led)
     if not a.no_news:
         items = []
         for q in QUERIES:
@@ -377,6 +392,8 @@ def _test():
     led = {'cycle': 2027, 'players': {}}
     merge(led, entries(2027, feed, tx, {'cycle': 2027, 'rows': [['Jamar Browder', 'WR', 'Michigan', 'Missouri', '2027-01-03', 3, .88]]}), brd, T, '2026-12-06')
     P = led['players']
+    P['x'] = {'name': 'Jamar Browder', 'from': 'Browder', 'st': 'open'}; P['y'] = {'name': 'Solo Brown', 'from': 'Brown', 'st': 'open'}
+    assert twins(led) == 1 and 'x' not in P and 'y' in P; del P['y']
     assert len(P) == 3, P.keys()                                    # Fox once (two spellings), Browder, Back; no draft, no dismissal, no old cycle
     fox = P[pkey('Scotty Fox Jr.', 'West Virginia')]
     assert fox['d'] == '2026-12-03' and fox['fv0'] == 44 and fox['st'] == 'open'

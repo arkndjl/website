@@ -335,8 +335,11 @@ def school(sp, m):
     t = (_data(sp).get('schools') or {}).get(m['pid']) or (byp.get(m['pid']) or (0, None))[1]
     if t:      # the board's spelling (RotoWire's "Louisiana State" is the boards' "LSU")
         return next((x for x in _SCH[sp][5] if NM.same_team(x, t)), t)
-    if R:
-        hit = set(R.findall((m.get('head') or '') + ' . ' + (m.get('body') or '').split(',')[0]))
+    if R:      # his own name never names his school ("Bryant plans to enter the portal": La'Don Bryant of Northern Illinois)
+        txt = (m.get('head') or '') + ' . ' + (m.get('body') or '').split(',')[0]
+        for w in sorted({m.get('player') or ''} | set((m.get('player') or '').split()), key=len, reverse=True):
+            if len(w) > 1: txt = re.sub(r"(?<![\w'-])" + re.escape(w) + r"(?![\w-])", ' ', txt)
+        hit = set(R.findall(txt))
         if len(hit) == 1:
             return next(iter(hit))
     k = NM.key(m['player'])
@@ -744,6 +747,11 @@ def _test():
     bad = [(sp, h, kind(h, sp), want) for sp, h, want in cases if kind(h, sp) != want]
     assert not bad, bad
     assert school('cfootball', {'pid': '0', 'player': 'x', 'team': 'Tulsa'}) == 'Tulsa'
+    _SCH['cfootball'] = ({}, re.compile(r"(?<![\w'-])(Northern Illinois|Bryant|Brown)(?![\w-])"), {}, {}, __import__('names'), ['Northern Illinois', 'Bryant', 'Brown'])
+    _data('cfootball').setdefault('schools', {})
+    assert school('cfootball', {'pid': '-1', 'player': "La'Don Bryant", 'team': 'No Current School', 'head': 'Plans to enter portal', 'body': "Bryant plans to enter the NCAA's transfer portal, 247Sports reports."}) is None
+    assert school('cfootball', {'pid': '-1', 'player': 'Landan Brown', 'team': 'No Current School', 'head': "No longer on Northern Illinois' roster", 'body': 'Brown is planning to enter the transfer portal.'}) == 'Northern Illinois'
+    _SCH.pop('cfootball')
     print(f'rotowire moves ok: {len(cases)} headlines')
 
 
