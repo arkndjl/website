@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-07T19:02:27Z",
+ "asof": "2026-12-15T01:30:12Z",
  "jobs": {
   "close_model": {
    "last": "2026-12-03T17:17:10Z",
@@ -83,13 +83,11 @@
    "sport": "predictions"
   },
   "cs2_model": {
-   "last": "2026-11-02T22:35:08Z",
-   "status": "ok",
-   "secs": 45,
-   "note": "",
-   "changed": [
-    "data/cs2_fit.json"
-   ],
+   "last": "2026-12-15T01:22:20Z",
+   "status": "failed",
+   "secs": 31,
+   "note": "fit lost keys the committed one has: data/cs2_fit.json: /loop, /loop/from, /loop/sealed",
+   "changed": [],
    "lastOk": "2026-11-02T22:35:08Z",
    "cmd": "python3 scripts/cs2_model.py --fit",
    "months": [
