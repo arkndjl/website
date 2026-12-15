@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-15T15:53:57Z",
+ "asof": "2026-12-15T16:21:19Z",
  "recenter": {
-  "week": 1.08
+  "week": 1.09
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-15",
-  "ageH": -8.1,
+  "ageH": -7.6,
   "stale": false
  },
  "picks": [],
@@ -461,7 +461,7 @@
    "mk": "total",
    "side": "under",
    "line": 52.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 2.5,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -483,22 +483,6 @@
    "why": "edge under 7.5 (side: over)",
    "m": 1,
    "tm": 44.8
-  },
-  {
-   "id": "401932016",
-   "sport": "cfb",
-   "kick": "2026-12-17T00:30:00.000Z",
-   "home": "Fresno State",
-   "away": "South Alabama",
-   "mk": "total",
-   "side": "under",
-   "line": 55.5,
-   "price": -116.0,
-   "edge": 2.1,
-   "x": 8.0,
-   "why": "edge under 8 (game: non-conference)",
-   "m": 5.5,
-   "tm": 53.4
   },
   {
    "id": "401915453",
@@ -675,6 +659,22 @@
    "why": "spread market off",
    "m": 2.8,
    "tm": 52.7
+  },
+  {
+   "id": "401874409",
+   "sport": "cfb",
+   "kick": "2026-12-22T18:30:00.000Z",
+   "home": "Miami (OH)",
+   "away": "Delaware",
+   "mk": "spread",
+   "side": "home",
+   "line": -3.0,
+   "price": -118.0,
+   "edge": 6.2,
+   "x": null,
+   "why": "spread market off",
+   "m": 3.2,
+   "tm": 51.7
   }
  ],
  "games": {
@@ -1090,7 +1090,7 @@
    "mk": "total",
    "side": "under",
    "line": 52.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 2.5,
    "ev": null,
    "units": 0.0,
@@ -1123,16 +1123,16 @@
    "state": "off"
   },
   "401932016": {
-   "mk": "total",
-   "side": "under",
-   "line": 55.5,
+   "mk": "spread",
+   "side": "home",
+   "line": 3.5,
    "price": -116.0,
-   "edge": 2.1,
+   "edge": 2.0,
    "ev": null,
    "units": 0.0,
    "home": "Fresno State",
    "away": "South Alabama",
-   "state": "under"
+   "state": "off"
   },
   "401874420": {
    "mk": "total",
@@ -1211,7 +1211,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 34365,
+  "snapshots": 34368,
   "buckets": [
    {
     "when": "24h+",
@@ -5994,7 +5994,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-15T15:53:57Z",
+ "checked": "2026-12-15T16:21:19Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
