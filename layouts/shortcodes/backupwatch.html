@@ -5,11 +5,14 @@
        charts (NFL: WAR per 1,000 snaps, shrunk; NBA: pXPM, XPM shrunk to replacement). Ranks follow xGap (a backup
        younger than his starter ranks above a veteran): the gap projected over the next two seasons from today's gap
        and the age gap (college: class gap), data/backup_age.json from scripts/backup_age_fit.py; they recount within
-       the filters. Photos and team logos: scripts/photos.py, from each sport's board. */ -}}
+       the filters. Photos and team logos: scripts/photos.py, from each sport's board. Pro tabs: OVR and the
+       starter's OVR after the gaps (ovrmap.html; none = a dash, sorted last). */ -}}
 {{- $sport := .Get "sport" | default "cfb" -}}
 {{- $d := index site.Data (printf "backup_%s" $sport) -}}
 {{- with $d -}}
 {{- $college := in (slice "cfb" "cbb") $sport -}}
+{{- $om := cond $college (dict) (partialCached "ovrmap.html" $sport $sport) -}}
+{{- $orate := index (dict "nba" "pXPM" "nfl" "pXP/60, one scale for every position" "nhl" "pWAR a 60" "soccer" "p/90") $sport | default "" -}}
 {{- $fvg := false -}}
 {{- $g := cond (eq $sport "cfb") "WAA/FT" (cond (eq $sport "cbb") "pXPM" (cond (eq $sport "nfl") "WAR/1k" (cond (eq $sport "nhl") "HPM" (cond (eq $sport "soccer") "GAR/90" "pXPM")))) -}}
 {{- $use := cond (eq $sport "nfl") "Snaps" (cond (eq $sport "nba") "MP" (cond (eq $sport "cbb") "Min" (cond (eq $sport "nhl") "TOI" (cond (eq $sport "soccer") "Min" "Use")))) -}}
@@ -32,7 +35,7 @@
 {{- $T := index $A $sport | default dict -}}
 {{- $xfmt := cond (eq $sport "cbb") "%+.1f" (cond (eq $sport "nba") "%+.2f" "%+.3f") -}}
 {{- $date := cond (eq $sport "nfl") (printf "week %v · %s" .week (lower ((time .asof).Format "Jan 2"))) (lower ((time .asof).Format "Jan 2")) -}}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "backup watch") "icon" (cond (in (slice "cbb" "nba") $sport) "basketball" (cond (eq $sport "nhl") "hockey" (cond (eq $sport "soccer") "soccer" "football"))) "filter" $filter "rerank" true "tab" ($.Get "tab") "gfxCols" (printf "RK,Player,xGap,Pos,Team,%s,Starter,Gap" $g) "gfxDate" $date "gfxMax" "30") -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "backup watch") "icon" (cond (in (slice "cbb" "nba") $sport) "basketball" (cond (eq $sport "nhl") "hockey" (cond (eq $sport "soccer") "soccer" "football"))) "filter" $filter "rerank" true "tab" ($.Get "tab") "gfxCols" (printf "RK,Player,xGap,Pos,Team,%s,Starter,Gap%s" $g (cond $college "" ",OVR")) "gfxDate" $date "gfxMax" "30") -}}
 <table class="cfb__table bw">
   <thead><tr>
     <th>RK</th><th>Player</th><th title="the gap projected over the next two seasons, from today's gap and the {{ if $college }}class{{ else }}age{{ end }} gap to the starter (fit on past seasons); the rank">xGap</th><th>Pos</th><th>Team</th>{{ if $college }}<th class="bw__x">Conf</th>{{ end }}
@@ -41,6 +44,10 @@
     <th title="the starter he backs up{{ if $college }}: the lowest-graded starter at his position{{ else }}: first on the chart at his slot{{ end }}">Starter</th>
     <th title="the starter's {{ $g }}">St {{ $g }}</th>
     <th title="backup {{ $g }} - starter {{ $g }}">Gap</th>
+    {{- if not $college }}
+    <th title="OVR: overall 0-99 on {{ $orate }} (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90)">OVR</th>
+    <th class="bw__x" title="the starter's OVR">St OVR</th>
+    {{- end }}
     <th class="bw__x" title="{{ index $utitle $sport }}">{{ $use }}</th>
     <th class="bw__x" title="the starter's: {{ index $utitle $sport }}">St {{ $use }}</th>
   </tr></thead>
@@ -67,6 +74,10 @@
     <td>{{ $s.name }}{{ with $s.cls }} <span class="cfb__dim">{{ . }}</span>{{ end }}{{ with $s.age }} <span class="cfb__dim" title="age">{{ int . }}</span>{{ end }}</td>
     <td class="cfb__num" data-v="{{ $s.g }}">{{ partial "num.html" (slice (cond (in (slice "nfl" "nhl" "soccer" "cfb") $sport) "%+.2f" "%+.1f") (float $s.g)) }}</td>
     <td class="cfb__num" data-v="{{ .gap }}"><span class="cfb__up">{{ partial "num.html" (slice (cond (in (slice "nfl" "nhl" "soccer" "cfb") $sport) "+%.2f" "+%.1f") (float .gap)) }}</span></td>
+    {{- end }}
+    {{- if not $college }}
+    <td class="cfb__num">{{ with partial "ovrof.html" (dict "m" $om "n" .name "t" .team) }}{{ . }}{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>
+    <td class="cfb__num bw__x">{{ with partial "ovrof.html" (dict "m" $om "n" $s.name "t" .team) }}{{ . }}{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>
     {{- end }}
     <td class="cfb__num bw__x">{{ if $college }}{{ .use | default .mpg }}{{ with .unit }} <span class="cfb__dim">{{ . }}</span>{{ end }}{{ else }}{{ lang.FormatNumber 0 .use }}{{ end }}</td>
     <td class="cfb__num bw__x">{{ if $college }}{{ $s.use | default $s.mpg }}{{ else }}{{ lang.FormatNumber 0 $s.use }}{{ end }}</td>

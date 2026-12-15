@@ -73,6 +73,9 @@
 - Placement (Noah, Nov 28): an OVR column on every pro player board after the lead metrics (`ovrjs.html` for JS boards, `ovrmap.html`
   + `ovrof.html` for Hugo ones: the shared name key at the team, `ovrkey.html`; no OVR = a dash, sorted last) and team OVR on each ARK Ranking (`ovrteammap.html`); on player cards the OVR tile shows only in a predictive context
   (projection / OVR tab or a predictive sort, `pcPredCtx` in gfx.js). Explainer card: `ovr()` in `scripts/glossary_gfx.py`.
+  Since Dec 15 (Noah: whatever works mathematically) that takes in NBA matchups, NBA on/off, pro backup watch (OVR and the starter's,
+  St OVR) and the predictive awards in every pro sport (not on coach races). The conviction awards get none: they rank this
+  season's value alone, a descriptive board, and OVR is the forward read (predictive metric in predictive contexts only).
 
 ## MY BOARDS and writing (ARKBOARD > "ARKLIST / my boards+articles", boards and writing groups; Noah, Dec 7)
 

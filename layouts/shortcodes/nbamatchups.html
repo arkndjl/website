@@ -1,9 +1,10 @@
 {{- /* Defensive matchups (data/nba_matchups.json, scripts/nba_matchups.py; shufinskiy/nba_data, Apache-2.0): every
        defender with 1,000+ partial possessions last season, ranked by matchup difficulty. History only (the source
-       updates about once a year). Phones keep RK, Player, MD and PAOE. */ -}}
+       updates about once a year). Phones keep RK, Player, MD and PAOE. OVR after the lead metrics (ovrmap.html). */ -}}
 {{- with site.Data.nba_matchups -}}
 {{- $d := . }}{{ $rows := .players }}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "matchups") "icon" "basketball" "filter" "Team" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,Team,MD,Allowed,PAOE" "gfxDate" (printf "matchups · %v" $d.season) "gfxMax" "25") }}
+{{- $om := partialCached "ovrmap.html" "nba" "nba" }}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "matchups") "icon" "basketball" "filter" "Team" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,Team,MD,Allowed,PAOE,OVR" "gfxDate" (printf "matchups · %v" $d.season) "gfxMax" "25") }}
 <table class="cfb__table nbmu">
   <thead><tr>
     <th>RK</th><th>Player</th><th class="nbmu__x">Team</th>
@@ -11,6 +12,7 @@
     <th title="matchup difficulty: points per 100 matchup possessions his assignments scored against every defender, weighted by the possessions he guarded them (league {{ $d.lg }})">MD</th>
     <th title="points per 100 partial possessions his assignments scored against him">Allowed</th>
     <th title="Allowed - MD, shrunk toward 0 by poss / (poss + {{ $d.k }}); below 0 = held them under their usual">PAOE</th>
+    <th class="nbmu__x" title="OVR: overall 0-99 on pXPM (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90); today's, not the matchup season's">OVR</th>
   </tr></thead>
   <tbody>
   {{- range $i, $r := $rows }}
@@ -22,6 +24,7 @@
     <td class="cfb__num is-key" data-v="{{ .md }}">{{ partial "num.html" (slice "%.1f" (float .md)) }}</td>
     <td class="cfb__num" data-v="{{ .al }}">{{ partial "num.html" (slice "%.1f" (float .al)) }}</td>
     <td class="cfb__num" data-v="{{ .paoe }}"><span class="{{ if le (float .paoe) 0 }}cfb__up{{ else }}cfb__down{{ end }}">{{ partial "num.html" (slice "%+.1f" (float .paoe)) }}</span></td>
+    <td class="cfb__num nbmu__x">{{ with partial "ovrof.html" (dict "m" $om "n" .n "t" .ab) }}{{ . }}{{ else }}<span class="cfb__dim">–</span>{{ end }}</td>
   </tr>
   {{- end }}
   </tbody>

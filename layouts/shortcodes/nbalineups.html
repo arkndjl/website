@@ -7,7 +7,7 @@
        sNet / sOn-Off: shrunk toward 0 with the file's k / ko possessions (split-half fits, scripts/nba_lineups.py).
        Ranks follow the current sort and recount within the filters; headers sort. */ -}}
 {{- $view := .Get "view" | default "units" -}}
-<div class="win cfb nbaln" data-tab="{{ .Get "tab" | default "lineups" }}" data-nbaln="{{ $view }}" data-gfx-logo="/img/nba/{}.png" data-gfx-cols="{{ if eq $view "onoff" }}RK,Player,Team,MIN,sOn-Off,On,Off{{ else }}RK,Lineup,MIN,Poss,Net,sNet{{ end }}" data-src="{{ "data/nba-lineups.json" | relURL }}?v={{ now.Unix }}">
+<div class="win cfb nbaln" data-tab="{{ .Get "tab" | default "lineups" }}" data-nbaln="{{ $view }}" data-gfx-logo="/img/nba/{}.png" data-gfx-cols="{{ if eq $view "onoff" }}RK,Player,Team,MIN,sOn-Off,On,Off,OVR{{ else }}RK,Lineup,MIN,Poss,Net,sNet{{ end }}" data-src="{{ "data/nba-lineups.json" | relURL }}?v={{ now.Unix }}">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-basketball"/></svg>{{ .Get "title" | default "lineups" }}<span class="win__cursor" aria-hidden="true">_</span></span>
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
@@ -68,12 +68,14 @@
   function gdate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? 'updated ' + MON[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : ''; }
   function fold(s) { return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
   function cols(view, all) {
-    if (view === 'onoff') return [['rk', 'RK', 1], ['n', 'Player'], all ? ['t', 'Team'] : null, ['min', 'MIN', 1, 'nbaln__x'], ['soo', 'sOn-Off', 1, '', 'on-off shrunk toward 0 by possessions'], ['on', 'On', 1, '', 'team net per 100 with him on the floor'], ['off', 'Off', 1, '', 'team net per 100 with him off the floor'], ['oo', 'On-Off', 1, 'nbaln__x', 'on minus off, unshrunk']].filter(Boolean);
+    if (view === 'onoff') return [['rk', 'RK', 1], ['n', 'Player'], all ? ['t', 'Team'] : null, ['min', 'MIN', 1, 'nbaln__x'], ['soo', 'sOn-Off', 1, '', 'on-off shrunk toward 0 by possessions'], ['on', 'On', 1, '', 'team net per 100 with him on the floor'], ['off', 'Off', 1, '', 'team net per 100 with him off the floor'], ['oo', 'On-Off', 1, 'nbaln__x', 'on minus off, unshrunk'], ['ovr', 'OVR', 1, '', 'OVR: overall 0-99 on pXPM (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90)']].filter(Boolean);
     return [['rk', 'RK', 1], ['n', 'Lineup'], ['min', 'MIN', 1], ['poss', 'Poss', 1, 'nbaln__x'], ['or', 'ORtg', 1, 'nbaln__x', 'points scored per 100 possessions, opponent-adjusted'], ['dr', 'DRtg', 1, 'nbaln__x', 'points allowed per 100 possessions, opponent-adjusted'], ['net', 'Net', 1, 'nbaln__x', 'ORtg - DRtg'], ['sn', 'sNet', 1, '', 'Net shrunk toward 0 by possessions']];
   }
   function init(W) {
     if (W.__ln) return; W.__ln = true;
-    var view = W.getAttribute('data-nbaln'), bar = W.querySelector('[data-ln-bar]'), unit = '5', key = view === 'onoff' ? 'soo' : 'min', dir = -1, D = null;
+    var view = W.getAttribute('data-nbaln'), bar = W.querySelector('[data-ln-bar]'), unit = '5', key = view === 'onoff' ? 'soo' : 'min', dir = -1, D = null, og = null;
+    // OVR (ovrjs.html): the shared name key at the team; none = a dash, sorted last
+    if (view === 'onoff' && window.__arkOvr) window.__arkOvr('nba').then(function (g) { og = g; render(); });
     fetch(W.getAttribute('data-src')).then(function (r) { return r.json(); }).then(function (d) {
       D = d;
       var ts = Object.keys(D.teams).sort(function (a, b) { return (TEAMS[a] || a).localeCompare(TEAMS[b] || b); });
@@ -94,7 +96,8 @@
             if (r[1] < mn) return;
             if (q && fold((D.names[r[0]] || r[0]) + ' ' + tm + ' ' + (TEAMS[tm] || '')).indexOf(q) < 0) return;
             var on = per(r[3] - r[4], r[2]), off = per(r[6] - r[7], r[5]), oo = on != null && off != null ? on - off : null;
-            out.push({ n: D.names[r[0]] || r[0], t: tm, min: r[1], on: on, off: off, oo: oo, soo: oo == null ? null : oo * (1 / (1 / r[2] + 1 / r[5])) / (1 / (1 / r[2] + 1 / r[5]) + D.ko) });
+            var o = og ? og(D.names[r[0]] || r[0], tm) : null;
+            out.push({ n: D.names[r[0]] || r[0], t: tm, min: r[1], on: on, off: off, oo: oo, ovr: o ? o[0] : null, soo: oo == null ? null : oo * (1 / (1 / r[2] + 1 / r[5])) / (1 / (1 / r[2] + 1 / r[5]) + D.ko) });
           });
         });
         return out;
@@ -113,7 +116,8 @@
       list.sort(function (a, b) {
         var x = a[k], y = b[k];
         if (typeof x === 'string' || typeof y === 'string') return dir * String(x).localeCompare(String(y));
-        return dir * ((x == null ? -1e9 : x) - (y == null ? -1e9 : y)) || b.min - a.min;
+        if ((x == null) !== (y == null)) return x == null ? 1 : -1;      // blanks last both ways
+        return dir * ((x == null ? 0 : x) - (y == null ? 0 : y)) || b.min - a.min;
       });
       W.querySelector('[data-ln-head]').innerHTML = C.map(function (c) {
         return '<th data-k="' + c[0] + '"' + (c[2] ? ' data-num class="cfb__num' + (c[3] ? ' ' + c[3] : '') + '"' : '') + (c[4] ? ' title="' + esc(c[4]) + '"' : '') +
@@ -127,6 +131,7 @@
           if (c[0] === 'n') return '<td class="nbaln__who"' + (r.full ? ' title="' + esc(r.full) + '"' : '') + '>' + (all ? '' : glogo(bar.elements.team.value)) + '<b>' + esc(v) + '</b></td>';
           if (c[0] === 't') return '<td><span class="nbaln__tm">' + logo(v) + '<span class="nbaln__ab">' + esc(v) + '</span></span></td>';
           if (c[0] === 'min' || c[0] === 'poss') return '<td class="cfb__num' + x + '">' + Math.round(v).toLocaleString('en-US') + '</td>';
+          if (c[0] === 'ovr') return '<td class="cfb__num' + x + '">' + (v == null ? '<span class="cfb__dim">–</span>' : v) + '</td>';
           if (c[0] === 'or' || c[0] === 'dr') return '<td class="cfb__num' + x + '">' + (v == null ? '—' : v.toFixed(1)) + '</td>';
           return '<td class="cfb__num' + x + (c[0] === 'sn' || c[0] === 'soo' ? ' is-key' : '') + '"><span class="' + cls(v).trim() + '">' + sg(v) + '</span></td>';
         }).join('') + '</tr>';
@@ -159,4 +164,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
+{{- if eq $view "onoff" }}{{ partial "ovrjs.html" . }}{{ end -}}
 {{- partial "gfx.html" . -}}
