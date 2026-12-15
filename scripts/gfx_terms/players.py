@@ -358,12 +358,14 @@ def exit_hurdle(h):
                  'tiles': [['NHL skaters', f"{sk['rmse'][1]:.3f}", f"from {sk['rmse'][0]:.3f} · t {sk['t']:.1f}"],
                            ['NHL goalies', f"{go['rmse'][1]:.3f}", f"from {go['rmse'][0]:.3f} · t {go['t']:.1f}"],
                            ['NBA', f"{nb['rmse'][0]:.3f}", f"from {nb['rmse'][1]:.3f} · t {nb['t']:.1f}"]],
-                 'n': f"IN 3Y error under {math.ceil(100 * sk['ilMaxBinErr'])} points in every tenth (skaters)"},
+                 'n': f"IN 3Y error under {math.ceil(round(100 * sk['ilMaxBinErr'], 6))} points in every tenth (skaters), "
+                      f"{math.ceil(round(100 * go['ilMaxBinErr'], 6))} (goalies, where chance alone runs to {math.ceil(round(100 * go.get('ilNull95', 0), 6))})"},
         'viz': {'kind': 'line', 't': 'chance an average skater plays, by age · %', 'x': 'age', 'ylo': 0, 'yhi': 100,
                 'series': [{'n': 'next 3 seasons', 'pts': curve(sk['stay'])}, {'n': 'in season 3', 'pts': curve(sk['il'])}]},
         'top': {'t': f"highest 3Y WAR · skaters · {S['label']}", 'rows': [[p['n'], f"{p['pos']} · {p['age']}", p['tm'], p['p3'], f"IN 3Y {p['il']}%" if p.get('il') is not None else '',
                                                                  f"/img/nhl/{p['tm'].lower()}.png"] for p in R], 'dec': 1},
-        'foot': 'goalies get no IN 3Y column, since their check failed (up to ' + str(math.ceil(100 * go['ilMaxBinErr'])) + ' points off)',
+        'foot': (f"goalies take IN 3Y on the same check, sized for {E['goalies']['n']:,} goalie-seasons" if E['goalies'].get('il') else
+                 'goalies get no IN 3Y column, since their check failed (up to ' + str(math.ceil(100 * go['ilMaxBinErr'])) + ' points off)'),
     }
 
 

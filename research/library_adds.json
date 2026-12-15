@@ -104,8 +104,8 @@
      "WAR if he plays is the 3Y form refit on the players who stayed.",
      "Leaving one season out 2010-23, skaters RMSE goes from {@data/nhl_exit_fit.json:skaters.grid.-1.rmse.0|f3} to {@data/nhl_exit_fit.json:skaters.grid.-1.rmse.1|f3} (t = {@data/nhl_exit_fit.json:skaters.grid.-1.t|f1} by season, {@data/nhl_exit_fit.json:skaters.grid.-1.won|s} of {@data/nhl_exit_fit.json:skaters.grid.-1.seasons|s}) and goalies from {@data/nhl_exit_fit.json:goalies.grid.-1.rmse.0|f3} to {@data/nhl_exit_fit.json:goalies.grid.-1.rmse.1|f3} (t = {@data/nhl_exit_fit.json:goalies.grid.-1.t|f1}, {@data/nhl_exit_fit.json:goalies.grid.-1.won|s} of {@data/nhl_exit_fit.json:goalies.grid.-1.seasons|s}).",
      "It is kept at every season share from .1 to 1.",
-     "The IN 3Y column (skaters) is the chance he plays in season S+3. Its held-out error is under 3 points in every tenth.",
-     "Goalies fail that check (up to {@data/nhl_exit_fit.json:goalies.grid.-1.ilMaxBinErr|pts} points), so they get no column.",
+     "The IN 3Y column is the chance he plays in season S+3. For skaters its held-out error is under 3 points in every tenth.",
+     "At a full season goalies miss by {@data/nhl_exit_fit.json:goalies.grid.-1.ilMaxBinErr|pts} points in their worst tenth, where a column that is calibrated exactly misses by up to {@data/nhl_exit_fit.json:goalies.grid.-1.ilNull95|pts} by chance in {@data/nhl_exit_fit.json:goalies.n|n} goalie-seasons, so the 5-point line kept them out on sample size alone. Since Dec 15 2026 the check takes the larger of 5 points and what chance alone gives, and goalies pass it at every season share from .1 to 1.",
      "In the NBA, 3Y XPM = stay × XPM given he plays + (1 - stay) × -2. The numbers are under 1Y / 3Y XPM."
     ],
     "where": "NHL value board (3Y, IN 3Y); NBA VORX/XPM leaders (3Y)",

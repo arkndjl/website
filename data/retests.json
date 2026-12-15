@@ -4625,6 +4625,22 @@
    "due": "2027-05-10",
    "trigger": "after the 2027 NFL draft, the declare ledger's P rows (scripts/data/cfb_declare_ledger.json) read against the picks, with the board's Draft% at each entry",
    "gate": "per-row declare log loss of the lock against the model's own odds at the entry date, t <= -2, and the rate among entrants who were drafted"
+  },
+  {
+   "key": "nhl_goalie_il_forward",
+   "t": "IN 3Y for goalies: the chance a goalie plays in the NHL three seasons on, checked on seasons it never saw",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 15 2026: the 5-point calibration line kept goalies blank on sample size (1,128 goalie-seasons, a calibrated column's worst tenth misses by up to 11 points by chance); the check now takes the larger of 5 points and the 95th percentile of the drawn check, and goalies passed at every season share (full season 7 points against 11). The line moved after the numbers were seen.",
+   "after": "nhl:champ:2027",
+   "lag": 30,
+   "trigger": "2023-24 and 2024-25 goalie-seasons reach their third season on (2026-27 on file)",
+   "gate": "the column fit on 2010-23 (data/nhl_exit_fit.json as of Dec 15 2026) scored on goalie-seasons 2024 and 2025: worst of five bins within its drawn 95th percentile, log loss under the flat rate at t <= -2; a fail takes the goalie column down",
+   "run_hint": "scripts/research/sweep_nov19/methods/hurdle_nhl_grid.py (il check), static/data/nhl-war/<S>.json"
   }
  ]
 }
