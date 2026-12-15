@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-15T00:35:37Z",
+ "asof": "2026-12-15T01:50:39Z",
  "recenter": {
-  "2026-12-14": 1.27
+  "2026-12-14": 1.25
  },
  "monitor": {
   "clocks": {
@@ -1929,13 +1929,29 @@
  },
  "model": {
   "asof": "2026-12-14T10:40:06Z",
-  "ageH": 13.9,
+  "ageH": 15.2,
   "stale": true
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
+  {
+   "id": "401921730",
+   "sport": "cbb",
+   "kick": "2026-12-15T03:00:00Z",
+   "home": "Stanford",
+   "away": "Northern Colorado",
+   "mk": "total",
+   "side": "under",
+   "line": 144.5,
+   "price": -106.0,
+   "edge": 4.3,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 21.8,
+   "tm": 140.2
+  },
   {
    "id": "401911527",
    "sport": "cbb",
@@ -1945,60 +1961,12 @@
    "mk": "total",
    "side": "under",
    "line": 143.5,
-   "price": -112.0,
+   "price": 102.0,
    "edge": 4.0,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
    "m": 5.0,
    "tm": 139.5
-  },
-  {
-   "id": "401924924",
-   "sport": "cbb",
-   "kick": "2026-12-15T01:30:00Z",
-   "home": "Wyoming",
-   "away": "Winthrop",
-   "mk": "spread",
-   "side": "away",
-   "line": 22.5,
-   "price": -116.0,
-   "edge": 2.0,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
-   "m": 20.5,
-   "tm": 161.5
-  },
-  {
-   "id": "401921737",
-   "sport": "cbb",
-   "kick": "2026-12-15T03:00:00Z",
-   "home": "Oregon State",
-   "away": "Arizona State",
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -126.0,
-   "edge": 1.8,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
-   "m": 0.3,
-   "tm": 155.1
-  },
-  {
-   "id": "401921730",
-   "sport": "cbb",
-   "kick": "2026-12-15T03:00:00Z",
-   "home": "Stanford",
-   "away": "Northern Colorado",
-   "mk": "total",
-   "side": "under",
-   "line": 142.5,
-   "price": -107.0,
-   "edge": 2.3,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 21.8,
-   "tm": 140.2
   },
   {
    "id": "401917573",
@@ -2008,13 +1976,29 @@
    "away": "Santa Clara",
    "mk": "total",
    "side": "over",
-   "line": 151.5,
-   "price": -116.0,
-   "edge": 2.1,
+   "line": 150.5,
+   "price": -110.0,
+   "edge": 3.1,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
    "m": -4.2,
    "tm": 153.6
+  },
+  {
+   "id": "401921737",
+   "sport": "cbb",
+   "kick": "2026-12-15T03:00:00Z",
+   "home": "Oregon State",
+   "away": "Arizona State",
+   "mk": "total",
+   "side": "under",
+   "line": 157.5,
+   "price": -104.0,
+   "edge": 2.4,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 0.3,
+   "tm": 155.1
   },
   {
    "id": "401925945",
@@ -2023,9 +2007,9 @@
    "home": "Utah Tech",
    "away": "Denver",
    "mk": "spread",
-   "side": "home",
-   "line": 1.5,
-   "price": -121.0,
+   "side": "away",
+   "line": 2.5,
+   "price": -108.0,
    "edge": 0.5,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2035,11 +2019,11 @@
  ],
  "games": {
   "401921737": {
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -126.0,
-   "edge": 1.8,
+   "mk": "total",
+   "side": "under",
+   "line": 157.5,
+   "price": -104.0,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "Oregon State",
@@ -2049,33 +2033,21 @@
   "401917573": {
    "mk": "total",
    "side": "over",
-   "line": 151.5,
-   "price": -116.0,
-   "edge": 2.1,
+   "line": 150.5,
+   "price": -110.0,
+   "edge": 3.1,
    "ev": null,
    "units": 0.0,
    "home": "McNeese",
    "away": "Santa Clara",
    "state": "under"
   },
-  "401924924": {
-   "mk": "spread",
-   "side": "away",
-   "line": 22.5,
-   "price": -116.0,
-   "edge": 2.0,
-   "ev": null,
-   "units": 0.0,
-   "home": "Wyoming",
-   "away": "Winthrop",
-   "state": "under"
-  },
   "401921730": {
    "mk": "total",
    "side": "under",
-   "line": 142.5,
-   "price": -107.0,
-   "edge": 2.3,
+   "line": 144.5,
+   "price": -106.0,
+   "edge": 4.3,
    "ev": null,
    "units": 0.0,
    "home": "Stanford",
@@ -2084,9 +2056,9 @@
   },
   "401925945": {
    "mk": "spread",
-   "side": "home",
-   "line": 1.5,
-   "price": -121.0,
+   "side": "away",
+   "line": 2.5,
+   "price": -108.0,
    "edge": 0.5,
    "ev": null,
    "units": 0.0,
@@ -2098,7 +2070,7 @@
    "mk": "total",
    "side": "under",
    "line": 143.5,
-   "price": -112.0,
+   "price": 102.0,
    "edge": 4.0,
    "ev": null,
    "units": 0.0,
@@ -2159,7 +2131,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 40658,
+  "snapshots": 40663,
   "buckets": [
    {
     "when": "24h+",
@@ -21631,7 +21603,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-15T00:35:37Z",
+ "checked": "2026-12-15T01:50:39Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
