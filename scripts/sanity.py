@@ -15,7 +15,9 @@ A file's tables are its lists of objects (and objects of objects) with 8 or more
 field by field with the same table in the live copy. A file is flagged when
   rows     a table of 50+ rows loses three quarters of them, or one of 5+ rows goes empty
   flat     a number that varied (3+ values, no value on 90% of rows) is now one value on every row
-           (all records 0-0-0, every playoff chance 0, every FV 20); a W-L-T string counts as its games
+           (all records 0-0-0, every playoff chance 0, every FV 20); a W-L-T string counts as its games, its wins
+           after the point (13 games, 8 wins = 13.008), so a league whose teams have all played the same number
+           of games (the NFL once the byes are done) is not flat while the records differ
   pile     on 50+ rows, half of them now sit on one value that held at most a fifth of them before, where no value
            held half of them (FV 20 floods; a constant such as a pool size that moves is not one)
   nulls    a number present on 90%+ of 20+ rows is now missing or NaN on more than half
@@ -67,7 +69,7 @@ def watched(path):
 
 # ---------------------------------------------------------------- tables
 def num(v):
-    """a comparable number, None for missing / NaN; a W-L(-T) record string counts as its games"""
+    """a comparable number, None for missing / NaN; a W-L(-T) record string counts as its games, wins after the point"""
     if isinstance(v, bool):
         return None
     if isinstance(v, (int, float)):
@@ -75,7 +77,7 @@ def num(v):
     if isinstance(v, str):
         m = REC.match(v)
         if m:
-            return float(sum(int(x) for x in m.groups() if x))
+            return sum(int(x) for x in m.groups() if x) + int(m.group(1)) / 1000
     return None
 
 
@@ -419,7 +421,9 @@ def _test():
     assert compare('data/x.json', const(902), const(903)) == []   # a pool size that moves is not a pile
     grow = {'rows': [{'a': i} for i in range(30)] + [{'a': None} for i in range(60)]}
     assert compare('data/x.json', {'rows': [{'a': i} for i in range(30)]}, grow) == []
-    assert num('12-15-2') == 29 and num(True) is None and num(float('nan')) is None and num('2026-27') is None
+    nfl = {'rec': {f'T{i}': f'{i % 12}-{13 - i % 12}' for i in range(32)}}   # every team 13 games (NFL, byes done)
+    assert compare('data/x.json', {'rec': {f'T{i}': f'{i % 11}-{12 - i % 11 + i % 2}' for i in range(32)}}, nfl) == []
+    assert num('12-15-2') == 29.012 and num(True) is None and num(float('nan')) is None and num('2026-27') is None
     assert sport_of('data/nhl_games.json') == 'nhl' and sport_of('data/cfb.json') == 'cfb'
     print('sanity: tests ok')
 
