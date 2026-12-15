@@ -159,7 +159,7 @@
     <td class="cfb__rk">{{ add $i 1 }}</td>
     <td><b>{{ $p.n }}</b>{{ if $p.fa }} <span class="pay__tag" title="{{ $stt }}">{{ $st }}</span>{{ end }}{{ with $p.ct }}{{ if not (in (slice "Extension" "UFA" "Drafted" "SFA" "Waiver Claim" "Practice Squad" "RFA" "ERFA" "Franchise Tag" "Trade" "Other" "Rookie" "Undrafted") .) }} <span class="cfb__dim">{{ . }}</span>{{ end }}{{ end }}{{ if $p.ltir }} <span class="cfb__dim" title="long-term injured reserve">LTIR</span>{{ end }}{{ if $p.nr }} <span class="cfb__dim" title="in the minors: not on the NHL cap unless buried over the limit">minors</span>{{ end }}</td>
     {{- if and $fa (not $mls) }}<td class="cfb__num is-key pay__k" data-v="{{ $p.x }}">{{ with $p.x }}{{ printf "%.1f" . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td><td class="cfb__num" data-v="{{ $fx.y }}">{{ with $fx.y }}{{ printf "%.1f" . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}
-    <td class="cfb__num{{ if not $fa }} is-key pay__k{{ end }}" data-v="{{ $o.h0 }}">{{ with index $p.h 0 }}{{ printf "%.2f" . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
+    <td class="cfb__num{{ if not $fa }} is-key pay__k{{ end }}" data-v="{{ with index $p.h 0 }}{{ $o.h0 }}{{ end }}">{{ with index $p.h 0 }}{{ printf "%.2f" . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     <td>{{ $p.pos }}</td>
     <td class="cfb__team">{{ if $logo }}<img class="cfb__logo" src="/img/{{ $lg }}/{{ lower $p.tm }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}<span>{{ $p.tm }}</span></td>
     {{- if not $mls }}<td class="cfb__num">{{ $p.age }}</td>{{ end }}
