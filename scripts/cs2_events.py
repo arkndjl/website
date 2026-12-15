@@ -400,6 +400,22 @@ def current_major(today=None):
     return next((m for m in MAJORS if m["end"] >= d), None)
 
 
+SETTLE = 7   # days the last Major's odds keep running after its end, so the grand final reaches the event odds tab
+
+
+def odds_major(today=None):
+    """the Major the event odds tab shows: the current one when its ids are out, else one that ended in the last SETTLE
+    days (its final can finish after the last run on its end date; without this the tab kept the odds before the final)"""
+    m = current_major(today)
+    if ready(m):
+        return m
+    d = dt.date.fromisoformat(_day(today))
+    done = [x for x in MAJORS if x["end"] < d.isoformat() and ready(x)]
+    if done and (d - dt.date.fromisoformat(done[-1]["end"])).days <= SETTLE:
+        return done[-1]
+    return m
+
+
 def next_major_missing_ids(today=None, days=21):
     """the next (or current) Major starting within `days` that still lacks its ids, else None (the season runner alerts)"""
     d = _day(today)
@@ -488,7 +504,7 @@ def live(logit, names, rank, bo3, n=20000, sd=None):
     fj = json.loads(FIT.read_text()) if FIT.exists() else {}
     sd = fj.get("sd", 0.45) if sd is None else sd
     logit = memo(logit)
-    ev = current_major()
+    ev = odds_major()
     if not ready(ev):
         print("cs2 events: no Major with ids yet", (ev or {}).get("name"))
         return None
@@ -626,6 +642,8 @@ def _test():
     assert next_major_missing_ids("2027-06-20")["short"] == "Buenos Aires Major" and next_major_missing_ids("2027-06-21") is None
     assert next_major_missing_ids("2027-11-01")["short"] == "Shanghai Major" and next_major_missing_ids("2028-01-01") is None
     assert all(a["end"] < b["start"] for a, b in zip(MAJORS, MAJORS[1:]))
+    assert odds_major("2026-12-10")["short"] == "Singapore Major" and odds_major("2026-12-14")["short"] == "Singapore Major"
+    assert odds_major("2026-12-20")["short"] == "Singapore Major" and not ready(odds_major("2026-12-21"))
     keep = MAJORS
     try:                                    # a Major with no ids: live() stops cleanly, before any pull
         MAJORS = [dict(keep[1], start="2000-01-01", end="2100-01-01")]
