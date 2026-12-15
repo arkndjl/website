@@ -947,7 +947,8 @@ def write(rows, F, ts, all_seasons=False):
                    'repl': F['repl'], 'feats': F['feats'], 'w': F['w'],
                    'ptsPerGoal': F['ptsPerGoal'], 'players': out[:300]}
             json.dump(top, open(OUT, 'w'), separators=(',', ':'), allow_nan=False)
-            backup(rows, F, S)
+            # a league on the FotMob stand-in: the backup watch reads its minutes and blended value too
+            backup(rows, F, S, over={o['p']: o for o in out if o.get('fm')} if fmg else None)
     json.dump(F, open(FIT, 'w'), indent=1, allow_nan=False)
 
 
@@ -1116,18 +1117,27 @@ BW_K, BW_MIN, BW_GAP = 900, 270, 0.05
 BACKUP = os.path.join(ROOT, 'data', 'backup_soccer.json')
 
 
-def backup(rows, F, S):
+def backup(rows, F, S, over=None):
     """data/backup_soccer.json, the shape scripts/backup_watch.py writes: no depth charts for soccer, so the order is
     minutes this season within team and position (GK, D, M, F): the most-used are the starters, the next as many the
     2nd string, the next the 3rd. The grade is value a 90 above his position's fringe line (replFringe: the line the
     xGap fit was trained on) over this season and last (half weight), shrunk to it with BW_K minutes. A backup is listed when he beats the lowest-graded
-    starter at his position by BW_GAP goals a 90 and has BW_MIN minutes."""
+    starter at his position by BW_GAP goals a 90 and has BW_MIN minutes. over: {player: season-file row} for the leagues
+    on the FotMob stand-in (soccer_fm_gar.overlay): this season's minutes, club and value a 90 come from it, and its
+    players Understat never saw join their squads."""
+    if over:
+        one = Counter(r['p'] for r in rows if r['S'] == S)
+        rows = [dict(r, min=over[r['p']]['min'], team=over[r['p']]['team'], vfm=over[r['p']]['v90'])
+                if r['S'] == S and r['p'] in over and one[r['p']] == 1 else r for r in rows]
+        rows += [{'p': o['p'], 'n': o['n'], 'team': o['team'], 'lg': o['lg'], 'pos': o['pos'], 'S': S, 'min': o['min'],
+                  'vfm': o['v90']} for p, o in over.items() if p not in one]
     past = defaultdict(lambda: [0.0, 0.0])                # player -> [weighted value-above-repl x minutes, weighted minutes]
     LS = league_strength()
     for r in rows:
         w = {S: 1.0, S - 1: 0.5}.get(r['S'])
         if w:
-            past[r['p']][0] += w * (gar_of(r, F, LS)[0] - (F.get('replFringe') or F['repl'])[r['pos']]) * r['min']
+            v = r['vfm'] if 'vfm' in r else gar_of(r, F, LS)[0]
+            past[r['p']][0] += w * (v - (F.get('replFringe') or F['repl'])[r['pos']]) * r['min']
             past[r['p']][1] += w * r['min']
     grade = {p: a / (m + BW_K) for p, (a, m) in past.items()}
     squads = defaultdict(list)
