@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-15T20:21:49Z",
+ "asof": "2026-12-15T20:24:54Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -132,7 +132,7 @@
    "mk": "total",
    "side": "over",
    "line": 41.5,
-   "price": -119.0,
+   "price": -114.0,
    "edge": 3.9,
    "x": null,
    "why": "total market off",
@@ -268,6 +268,22 @@
    "tm": 49.4
   },
   {
+   "id": "2026_15_CLE_NYG",
+   "sport": "nfl",
+   "kick": "2026-12-20T18:00:00Z",
+   "home": "NYG",
+   "away": "CLE",
+   "mk": "total",
+   "side": "under",
+   "line": 41.5,
+   "price": -131.0,
+   "edge": 2.1,
+   "x": null,
+   "why": "total market off",
+   "m": 1.6,
+   "tm": 39.4
+  },
+  {
    "id": "2026_15_NYJ_ARI",
    "sport": "nfl",
    "kick": "2026-12-20T21:05:00Z",
@@ -298,22 +314,6 @@
    "why": "total market off",
    "m": -10.1,
    "tm": 38.4
-  },
-  {
-   "id": "2026_15_CLE_NYG",
-   "sport": "nfl",
-   "kick": "2026-12-20T18:00:00Z",
-   "home": "NYG",
-   "away": "CLE",
-   "mk": "total",
-   "side": "under",
-   "line": 40.5,
-   "price": -107.0,
-   "edge": 1.1,
-   "x": null,
-   "why": "total market off",
-   "m": 1.6,
-   "tm": 39.4
   }
  ],
  "games": {
@@ -357,7 +357,7 @@
    "mk": "total",
    "side": "over",
    "line": 41.5,
-   "price": -119.0,
+   "price": -114.0,
    "edge": 3.9,
    "ev": null,
    "units": 0.0,
@@ -392,9 +392,9 @@
   "2026_15_CLE_NYG": {
    "mk": "total",
    "side": "under",
-   "line": 40.5,
-   "price": -107.0,
-   "edge": 1.1,
+   "line": 41.5,
+   "price": -131.0,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "NYG",
@@ -562,7 +562,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 9545,
+  "snapshots": 9546,
   "buckets": [
    {
     "when": "24h+",
@@ -2978,7 +2978,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-15T20:21:49Z",
+ "checked": "2026-12-15T20:24:54Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
