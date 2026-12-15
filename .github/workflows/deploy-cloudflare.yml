@@ -1,8 +1,10 @@
 # Builds the site with Hugo and deploys it with wrangler from Actions (Cloudflare's own Git build is paused when the
 # account's free Workers Builds minutes run out: Nov 19 2026, 3,000/month used up).
-# Batched, not per commit: a run waits 10 minutes, then builds the newest main, and skips when the live site already
+# Batched, not per commit: a run waits 3 minutes, then builds the newest main, and skips when the live site already
 # serves it (/build.json). The concurrency group keeps one run going and one waiting, so a burst of bot commits makes
-# one deploy. Bot commits pushed with GITHUB_TOKEN don't fire `push`, so the half-hourly schedule picks those up.
+# one deploy (the wait was 10 minutes until Dec 15 2026, which put every change 15 to 20 minutes behind main).
+# GitHub drops most of this repo's scheduled runs, so a failed deploy is rarely picked up by the schedule: the deploy
+# step tries three times (Cloudflare's API answered code 10013 once on Dec 15 and the site sat on the last build). Bot commits pushed with GITHUB_TOKEN don't fire `push`, so the half-hourly schedule picks those up.
 # Needs repo secret CLOUDFLARE_API_TOKEN (README, Deploying; CLOUDFLARE_ACCOUNT_ID optional); without them the push and
 # schedule runs exit quietly and a manual run fails with the setup hint.
 name: deploy cloudflare
@@ -87,7 +89,7 @@ jobs:
           [ "${{ github.event_name }}" = "workflow_dispatch" ] && exit 1 || exit 0
       - name: Batch commits
         if: steps.sec.outputs.ok && (github.event_name == 'push' || github.event_name == 'workflow_run')
-        run: sleep 600
+        run: sleep 180
       - uses: actions/checkout@v4
         if: steps.sec.outputs.ok
         with:
@@ -119,4 +121,8 @@ jobs:
           # pasted secrets can carry a trailing newline or space, which wrangler rejects
           export CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')"
           export CLOUDFLARE_API_TOKEN="$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
-          npx --yes wrangler@4 deploy
+          for i in 1 2 3; do
+            npx --yes wrangler@4 deploy && exit 0
+            echo "deploy attempt $i failed"; sleep $((30 * i))
+          done
+          exit 1
