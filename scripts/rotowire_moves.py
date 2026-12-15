@@ -137,6 +137,10 @@ MAYBE = re.compile(r'\bbut\b|likely to remain|pushes back|consider|mulling|weigh
 # sentence case, so "Returning to practice" never reads as a place)
 PLACE = re.compile(r'\b(?i:sent|bound|headed|heading|returning|returns|moving|going|off|shipped|flipped|dealt|'
                    r'traded|trade|lands?|landing|on (?:his|the) way)(?i: (?:to|for|in|with) (?:the )?)([A-Z][a-z]+(?: [A-Z][a-z]+)?)')
+# a signing's club in the headline, read by dest() only (kind() reads PLACE): "Plans to sign with Philadelphia" over a
+# body that names the club he left first ("a buyout with the Grizzlies ... contract with the 76ers"; Jul 25 2026)
+SIGNED = re.compile(r'\b(?i:sign(?:s|ing|ed)?|(?:inks?|inking|signs?|agrees? to|lands?) (?:an? )?(?:[\w-]+ ){0,2}'
+                    r'(?:deal|pact|contract))(?i: with (?:the )?)([A-Z][a-z]+(?: [A-Z][a-z]+)?)')
 PRO = ('football', 'basketball', 'hockey')
 
 
@@ -250,6 +254,9 @@ def dest(sp, head, body):
         return None, None
     to = frm = None
     m = PLACE.search(head or '')
+    if m:
+        to = club_of(sp, m.group(1))
+    m = None if to else SIGNED.search(head or '')
     if m:
         to = club_of(sp, m.group(1))
     b = body or ''
@@ -679,6 +686,10 @@ def drop_moved(sport, name, club, pos=None, R={}):
 
 def _test():
     """headlines from the Dec 1 2026 files: the ones that were read as moves and are not, and real moves beside them"""
+    kcp = ('Caldwell-Pope (finger) agreed to a buyout with the Grizzlies on Saturday and plans to sign a one-year, $3.9 '
+           'million contract with the 76ers, Shams Charania of ESPN reports.')
+    assert dest('basketball', 'Plans to sign with Philadelphia', kcp) == ('PHI', 'MEM'), dest('basketball', 'Plans to sign with Philadelphia', kcp)
+    assert dest('basketball', 'Inks deal with Brooklyn', '')[0] == 'BKN'
     F, B, H, C = 'football', 'basketball', 'hockey', 'cfootball'
     cases = [
         # not a departure: a player leaving a game, an international game, an injury list, a court case
