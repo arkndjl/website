@@ -22,7 +22,7 @@
     <td class="cfb__rk">{{ add $i 1 }}</td>
     <td><img class="cfb__logo" src="/img/nba/{{ lower .t }}.png" alt="" width="20" height="20" loading="lazy"> <b>{{ .t }}</b></td>
     <td>{{ .cname }}</td>
-    <td class="cfb__num" data-v="{{ .wins }}">{{ .rec }}</td>
+    <td class="cfb__num" data-v="{{ partial "recv.html" .rec }}">{{ .rec }}</td>
     <td class="cfb__num">{{ partial "num.html" (slice "%.1f" (float .wins)) }}</td>
     {{- range $v := slice .top6 .playin .playoff .conf .title }}
     <td class="cfb__num" data-v="{{ $v }}">{{ if lt $v 0.005 }}<span class="cfb__dim">&lt;1%</span>{{ else if ge $v 0.995 }}&gt;99%{{ else }}{{ partial "num.html" (slice "%.0f" (float (mul $v 100))) }}%{{ end }}</td>

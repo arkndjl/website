@@ -1,0 +1,9 @@
+{{- /* a record's sort value: "21-5" or "10-3-1" -> win share (a tie half a win), then wins; "0-0" -> 0. Rec columns sort by
+       this, never by projected wins. (dict) -> float */ -}}
+{{- $p := split (string .) "-" -}}
+{{- $w := 0.0 }}{{ $l := 0.0 }}{{ $t := 0.0 -}}
+{{- if ge (len $p) 2 }}{{ $w = float (index $p 0) }}{{ $l = float (index $p 1) }}{{ end -}}
+{{- if ge (len $p) 3 }}{{ $t = float (index $p 2) }}{{ end -}}
+{{- $g := add (add $w $l) $t -}}
+{{- $v := 0.0 }}{{ if gt $g 0 }}{{ $v = add (div (add $w (div $t 2.0)) $g) (div $w 1000.0) }}{{ end -}}
+{{- return $v -}}

@@ -34,7 +34,7 @@
     {{- $full := add (float .rating) (float (.inj | default 0)) }}
     <td class="cfb__num" data-v="{{ .inj | default 0 }}">{{ with .inj }}{{ partial "num.html" (slice "%.1f" (float .)) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     <td class="cfb__num cfb__dim" data-v="{{ partial "num.html" (slice "%.1f" $full) }}">{{ partial "num.html" (slice "%+.1f" $full) }}</td>
-    <td class="cfb__num" data-v="{{ .wins }}">{{ .rec }}</td>
+    <td class="cfb__num" data-v="{{ partial "recv.html" .rec }}">{{ .rec }}</td>
     <td class="cfb__num">{{ partial "num.html" (slice "%+.3f" (float .off)) }}</td>
     <td class="cfb__num">{{ partial "num.html" (slice "%+.3f" (float .dfn)) }}</td>
     <td class="cfb__num">{{ .elo }}</td>
