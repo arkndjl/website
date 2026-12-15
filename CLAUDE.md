@@ -553,7 +553,13 @@
   status, every report stays, and the FV, Ret% and DECT verdict at the first report are kept (point in time). A false headline gets a case in `_test()`.
 - Re-sign headlines (Noah, Dec 8, On3's "X, Y re-sign with Gators for 2027 season"): the return search reads "re-sign with" and "re-sign for" and runs on On3 and 247 too, and a
   comma list of players at one school before one return verb counts for each (`shared_verb()` in college_returns.py); a list over two schools still does not.
-- Status column (draft board, after DECT): Declared, Returning, Undecided (a draft-eligible FV 40+ player with a choice and no report); the mock has Declared / Returning.
+- Portal entrants (Noah, Dec 15: "If they entered the portal they're not going to the draft"): an entry in the portal tracker's ledger this cycle is a P report in the
+  declare ledger, dated the day he entered (any time since August). The newest report sets his status across declarations, returns, re-sign locks and portal entries
+  (Avery Johnson: back Dec 9, in the portal Dec 13, so P), except that an entry up to 3 days after a declaration leaves him declared (CFBD lists declared seniors,
+  the same rule as `drafted()`). fetch_cfb.mjs writeAll reads `by`: P sets `portLock` (declareOdds `PORTAL_LOCK` .02, before the eligibility check; out of
+  `entrants()`, so out of every mock), R sets `retLock`, D after either clears both. The rate: 2021-25 fall and winter entrants drafted that spring or the next, 2 of
+  148 went that spring (Laplace .020); no held-out test, retest `cfb_portal_declare_lock` after the 2027 draft. news.py posts D and R only (portal() posts entries).
+- Status column (draft board, after DECT): Declared, Returning, Transfer (P, in the portal), Undecided (a draft-eligible FV 40+ player with a choice and no report); the mock has Declared and leaves R and P out.
   Ticker items (`declarations()` in news.py, category move): FV 45+ 78, FV 40+ 62, else 42, a return 6 lower.
 - Score (`score` in the data file): DECT verdicts (Declare / College / Transfer; Even counted apart) against his reported choice, and Ret% log loss against the flat
   rate. Descriptive until the NFL's Jan 15 deadline (early reports are mostly players leaving); retest `dect_actual_choices` (due Jan 20 2027) reads the whole class

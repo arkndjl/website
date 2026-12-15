@@ -13,18 +13,23 @@ Read, nothing typed except Noah's own word:
             searches a run, and RotoWire's college feed), dated inside the decision window (Nov 20 to the NFL's Jan 15 deadline)
   returning a headline that says he forgoes the draft or comes back for next season, and the re-sign locks of
             scripts/college_returns.py (data/college_returns.json) dated inside the window
+  portal    an entry in the portal tracker's ledger (scripts/data/cfb_portal_ledger.json, scripts/cfb_portal_track.py) this cycle,
+            dated the day he entered, at any time since August: a player in the portal is not going to the draft (Noah, Dec 15).
+            CFBD lists some declared seniors in the portal a day or two after they declare, so an entry up to 3 days after a
+            declaration does not undo it (the same rule as drafted() in cfb_portal_track.py)
   manual    data/cfb_declare_manual.json, {name, team, st: "declared" | "returning", d, url}: a report the feeds miss
             (Noah's word; an X post cannot be read by the pipeline)
 The ledger (scripts/data/cfb_declare_ledger.json) is added to, never rebuilt. A row is one player; the newest report
-sets his status and every report stays in `h`. The board's own numbers at the first report (FV, Ret%, the DECT verdict)
+(declared, returning or portal, whichever source it came from) sets his status and every report stays in `h`. The board's own numbers at the first report (FV, Ret%, the DECT verdict)
 are kept, so the score is point in time.
 
 Score (`score`): a DECT verdict of Declare, College or Transfer against his reported choice (Even is counted apart), and
 the log loss of Ret% against what happened. Descriptive until the deadline passes: early reports are a selected sample
 (the ones that are reported first are mostly the ones leaving), so the scheduled retest (data/retests.json
 `dect_actual_choices`) reads the whole class after Jan 15 and the NFL's early entry list.
-Status on the boards: static/data/cfb-declare.json (`by`: "name|school" -> D declared, R returning; the CFB draft board
-joins it in the browser), data/cfb_declare_track.json (the mock reads it, scripts/news.py posts it)."""
+Status on the boards: static/data/cfb-declare.json (`by`: "name|school" -> D declared, R returning, P in the portal (shown
+Transfer); the CFB draft board joins it in the browser, scripts/fetch_cfb.mjs locks R and P out of the draft odds and the
+mocks), data/cfb_declare_track.json (the mock reads it, scripts/news.py posts D and R; the portal tracker posts entries)."""
 import argparse
 import datetime as dt
 import json
@@ -43,6 +48,8 @@ OUT = os.path.join(ROOT, 'data', 'cfb_declare_track.json')
 STATIC = os.path.join(ROOT, 'static', 'data', 'cfb-declare.json')
 LEDGER = os.path.join(ROOT, 'scripts', 'data', 'cfb_declare_ledger.json')
 MANUAL = os.path.join(ROOT, 'data', 'cfb_declare_manual.json')
+PORTAL_LEDGER = os.path.join(ROOT, 'scripts', 'data', 'cfb_portal_ledger.json')
+PORTAL_GRACE = 3        # days: a portal entry this soon after a declaration is CFBD listing a declared senior
 
 QUERIES = ['("declares for" OR "will declare for" OR "is declaring for" OR "declared for" OR "entering" OR "will enter" OR "enters") "NFL draft" college football',
            '("forgo" OR "forgoes" OR "bypass" OR "bypasses" OR "pass on" OR "passes on" OR "return to school" OR "returning to school" OR "staying in school" OR "will return") "NFL draft" college football',
@@ -120,10 +127,24 @@ def reports(rows, ix, items, dy, lo):
     return out
 
 
-def merge(led, reps, locks, manual, rows, dy, lo, today):
+def status(h):
+    """the newest report rules, except that a portal entry within PORTAL_GRACE days of a declaration before it leaves him declared"""
+    last = h[-1]
+    if last[1] == 'P':
+        dd = [x for x in h if x[1] == 'D' and x[0] <= last[0]]
+        if dd and (dt.date.fromisoformat(last[0]) - dt.date.fromisoformat(dd[-1][0])).days <= PORTAL_GRACE:
+            return next(x for x in reversed(h) if x[1] == 'D')
+    return last
+
+
+def merge(led, reps, locks, manual, rows, dy, lo, today, portal=()):
     P = led['players']
     bix = {pkey(r['name'], r['team']): r for r in rows}
     allr = list(reps)
+    for x in portal:                                          # an entry in the portal this cycle: not going to the draft
+        r = bix.get(pkey(x.get('bn') or x['name'], x.get('bt') or x['from']))
+        if r and r['draft'] and x.get('d'):
+            allr.append({'r': r, 'st': 'P', 'd': x['d'], 'src': 'portal', 'url': x.get('url')})
     for x in locks:                                           # a re-sign report in the window: back for next season
         r = bix.get(pkey(x['name'], x['team']))
         if r and r['draft'] and (x.get('date') or '') >= lo:
@@ -141,8 +162,8 @@ def merge(led, reps, locks, manual, rows, dy, lo, today):
                         'dect0': r.get('dect'), 'dectL0': r.get('dectL'), 'dectD0': r.get('dectD'), 'h': []}
         if [e['d'], e['st']] not in [h[:2] for h in p['h']]:
             p['h'].append([e['d'], e['st'], e.get('src'), e.get('url'), e.get('t')])
-        p['h'].sort(key=lambda h: h[0])
-        last = p['h'][-1]
+        p['h'].sort(key=lambda h: (h[0], h[1] == 'P'))       # same day: the portal entry after a declaration (the grace rule reads it)
+        last = status(p['h'])
         p.update(st=last[1], d=last[0], src=last[2], url=last[3], t=last[4] if len(last) > 4 else None)
         if p.get('retP0') is None and r.get('retP') is not None:        # the board gave him a number after the report: keep the first one it gave
             p.update(retP0=r['retP'], dect0=r.get('dect'), dectL0=r.get('dectL'), dectD0=r.get('dectD'))
@@ -162,12 +183,12 @@ def score(players):
         v = p.get('dectL0')
         if not v: continue
         c = cells.setdefault(V.get(v, v), {'declared': 0, 'returning': 0})
-        c['declared' if p['st'] == 'D' else 'returning'] += 1
+        c['declared' if p['st'] == 'D' else 'returning'] += 1       # the portal is staying in college (a Transfer verdict counts as College too)
     left = cells.get('College', {'declared': 0, 'returning': 0}); tr = cells.get('Transfer', {'declared': 0, 'returning': 0}); de = cells.get('Declare', {'declared': 0, 'returning': 0})
     stay = {'declared': left['declared'] + tr['declared'], 'returning': left['returning'] + tr['returning']}
     n = de['declared'] + de['returning'] + stay['declared'] + stay['returning']
     hit = de['declared'] + stay['returning']
-    pr = [(p['retP0'], p['st'] == 'R') for p in players if p.get('retP0') is not None]
+    pr = [(p['retP0'], p['st'] != 'D') for p in players if p.get('retP0') is not None]
     base = sum(y for _, y in pr) / len(pr) if pr else None
     return {'n': len(players), 'withVerdict': sum(1 for p in players if p.get('dectL0')), 'cells': cells,
             'hit': {'n': n, 'right': hit, 'rate': round(hit / n, 3) if n else None},
@@ -187,7 +208,7 @@ def build(led, rows, today, dy):
     choice = [r for r in rows if r['draft'] and r.get('retP') is not None and 0 < r['retP'] < 1 and (r.get('fv') or 0) >= 40]
     n = lambda s: sum(1 for p in players if p['st'] == s)
     undecided = sum(1 for r in choice if f"{r['name']}|{r['team']}" not in by)
-    return {'asof': today, 'draft': dy, 'deadline': DEADLINE(dy).isoformat(), 'counts': {'declared': n('D'), 'returning': n('R'), 'undecided': undecided},
+    return {'asof': today, 'draft': dy, 'deadline': DEADLINE(dy).isoformat(), 'counts': {'declared': n('D'), 'returning': n('R'), 'portal': n('P'), 'undecided': undecided},
             'players': players, 'by': by, 'score': score(players)}
 
 
@@ -212,13 +233,15 @@ def main():
     ret = (j('data', 'college_returns.json', default={}).get('sports') or {}).get('cfb') or {}
     locks = ret.get('locks') or [] if ret.get('target') == dy else []
     manual = (j('data', 'cfb_declare_manual.json', default={}) or {}).get('entries') or []
-    merge(led, reps, locks, [m for m in manual if m.get('draft', dy) == dy], rows, dy, lo, today)
+    pl = j('scripts', 'data', 'cfb_portal_ledger.json', default={}) or {}
+    portal = list((pl.get('players') or {}).values()) if pl.get('cycle') == dy else []
+    merge(led, reps, locks, [m for m in manual if m.get('draft', dy) == dy], rows, dy, lo, today, portal)
     res = build(led, rows, today, dy)
     with open(LEDGER, 'w') as f: json.dump(led, f, indent=0, ensure_ascii=False, sort_keys=True); f.write('\n')
     with open(OUT, 'w') as f: json.dump(res, f, indent=1, ensure_ascii=False); f.write('\n')
     with open(STATIC, 'w') as f: json.dump({'draft': dy, 'asof': today, 'by': res['by']}, f, ensure_ascii=False, separators=(',', ':')); f.write('\n')
     c = res['counts']
-    print(f"draft {dy}: {c['declared']} declared, {c['returning']} returning, {c['undecided']} undecided; {len(items)} headlines")
+    print(f"draft {dy}: {c['declared']} declared, {c['returning']} returning, {c['portal']} in the portal, {c['undecided']} undecided; {len(items)} headlines")
 
 
 def _test():
@@ -252,11 +275,31 @@ def _test():
     assert P[pkey('Di Surprise', 'Rice')]['st'] == 'R' and len(P[pkey('Di Surprise', 'Rice')]['h']) == 2      # the newest report wins, both kept
     assert P[pkey('Cy Evan', 'Utah')]['src'] == 'Noah'
     res = build(led, rows, '2026-12-07', 2027)
-    assert res['counts'] == {'declared': 2, 'returning': 2, 'undecided': 0}, res['counts']
+    assert res['counts'] == {'declared': 2, 'returning': 2, 'portal': 0, 'undecided': 0}, res['counts']
     s = res['score']
     assert s['cells']['Declare'] == {'declared': 1, 'returning': 0} and s['cells']['College'] == {'declared': 0, 'returning': 2} and s['cells']['Even']['declared'] == 1
     assert s['hit'] == {'n': 3, 'right': 3, 'rate': 1.0}, s['hit']
     assert res['by']['Bo Go|Michigan'][0] == 'D' and res['by']['Al Stay|Missouri'][0] == 'R'
+    # the portal (Noah, Dec 15): Avery Johnson reported back Dec 9, in the portal Dec 13, so the newest report says portal;
+    # a declared senior CFBD lists in the portal two days later stays declared; a later declaration beats the portal entry
+    rows += [{'name': 'Avery Johnson', 'team': 'Kansas State', 'pos': 'QB', 'cls': 'Jr', 'fv': 46, 'draft': True, 'retP': .8, 'dect': 1, 'dectL': 'C', 'dectD': 1, 'logo': 'f', 'photo': None, '_teams': ['Kansas State']},
+             {'name': 'Gil Senior', 'team': 'Iowa', 'pos': 'DL', 'cls': 'Sr', 'fv': 44, 'draft': True, 'retP': .3, 'dect': -1, 'dectL': 'D', 'dectD': 2, 'logo': 'g', 'photo': None, '_teams': ['Iowa']},
+             {'name': 'Hal Late', 'team': 'Duke', 'pos': 'TE', 'cls': 'Jr', 'fv': 43, 'draft': True, 'retP': .6, 'dect': 1, 'dectL': 'C', 'dectD': 1, 'logo': 'h', 'photo': None, '_teams': ['Duke']},
+             {'name': 'Xavier Atkins', 'team': 'Auburn', 'pos': 'EDGE', 'cls': 'Jr', 'fv': 45, 'draft': True, 'retP': .5, 'dect': 1, 'dectL': 'T', 'dectD': 1, 'logo': 'x', 'photo': None, '_teams': ['Auburn']},
+             {'name': 'Ivo Young', 'team': 'Army', 'pos': 'S', 'cls': 'So', 'fv': 30, 'draft': False, 'retP': None, 'dect': None, 'dectL': None, 'dectD': None, 'logo': 'i', 'photo': None, '_teams': ['Army']}]
+    port = [{'name': 'Avery Johnson', 'from': 'Kansas State', 'bn': 'Avery Johnson', 'bt': 'Kansas State', 'd': '2026-12-13', 'st': 'open'},
+            {'name': 'Gil Senior', 'from': 'Iowa', 'd': '2026-12-12', 'st': 'open'},
+            {'name': 'Hal Late', 'from': 'Duke', 'd': '2026-11-25', 'st': 'open'},
+            {'name': 'Xavier Atkins', 'from': 'Auburn', 'd': '2026-10-20', 'st': 'open'},
+            {'name': 'Ivo Young', 'from': 'Army', 'd': '2026-12-01', 'st': 'open'}]
+    merge(led, [{'r': rows[6], 'st': 'D', 'd': '2026-12-10', 'src': 'x', 'url': None}, {'r': rows[7], 'st': 'D', 'd': '2026-12-11', 'src': 'x', 'url': None}],
+          [{'name': 'Avery Johnson', 'team': 'Kansas State', 'date': '2026-12-09'}], [], rows, 2027, '2026-11-20', '2026-12-14', port)
+    assert P[pkey('Avery Johnson', 'Kansas State')]['st'] == 'P' and [h[1] for h in P[pkey('Avery Johnson', 'Kansas State')]['h']] == ['R', 'P']
+    assert P[pkey('Gil Senior', 'Iowa')]['st'] == 'D' and P[pkey('Hal Late', 'Duke')]['st'] == 'D'
+    assert P[pkey('Xavier Atkins', 'Auburn')]['st'] == 'P' and P[pkey('Xavier Atkins', 'Auburn')]['d'] == '2026-10-20'
+    assert pkey('Ivo Young', 'Army') not in P            # not draft eligible: no row
+    res = build(led, rows, '2026-12-14', 2027)
+    assert res['by']['Avery Johnson|Kansas State'][0] == 'P' and res['counts']['portal'] == 2, res['counts']
     assert draft_year(dt.date(2026, 12, 7)) == 2027 and draft_year(dt.date(2027, 3, 1)) == 2027 and draft_year(dt.date(2027, 7, 1)) == 2028
     print('cfb_declare_track: ok')
 

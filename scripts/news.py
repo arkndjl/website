@@ -749,12 +749,13 @@ def portal(since, d=None):
 
 
 def declarations(since, d=None):
-    """the draft tracker's ledger (data/cfb_declare_track.json): one item a player at his newest report, a declaration or a return to school;
+    """the draft tracker's ledger (data/cfb_declare_track.json): one item a player at his newest report, a declaration or a return to school
+    (a portal entry is left to portal());
     FV 45+ 78, FV 40+ 62, else 42, a return 6 lower (it is the quieter news)"""
     d = d if d is not None else load('data/cfb_declare_track.json') or {}
     out = []
     for p in d.get('players') or []:
-        if not p.get('d') or p['d'] < since: continue
+        if not p.get('d') or p['d'] < since or p['st'] not in ('D', 'R'): continue      # a portal entry (P) is posted by portal()
         w = portal_w(p.get('fv'), None) - (6 if p['st'] == 'R' else 0)
         tail = ''.join(' · %s' % x for x in [p.get('pos'), 'FV %s' % num(p['fv']) if p.get('fv') is not None else None] if x)
         fr = ' (%s)' % p['team'] if p.get('team') else ''
@@ -789,7 +790,8 @@ def _test():
         ('back', 42, 'C D (Rice) withdraws from the portal', 'withdrew · WR')], pt
     dc = declarations('2026-12-01', {'draft': 2027, 'players': [{'name': 'A B', 'team': 'Troy', 'pos': 'LB', 'fv': 47, 'st': 'D', 'd': '2026-12-06'},
                                                                   {'name': 'C D', 'team': 'Rice', 'pos': 'WR', 'fv': 41, 'st': 'R', 'd': '2026-12-05'},
-                                                                  {'name': 'E F', 'team': 'Navy', 'st': 'D', 'd': '2026-11-01'}]})
+                                                                  {'name': 'E F', 'team': 'Navy', 'st': 'D', 'd': '2026-11-01'},
+                                                                  {'name': 'G H', 'team': 'Iowa', 'st': 'P', 'd': '2026-12-06'}]})
     assert [(i['w'], i['t']) for i in dc] == [(78, 'A B (Troy) declares for the NFL draft'), (56, 'C D (Rice) returns to school')], dc
     st = {}
     a = fv_moves(st, '2026-01-01', 0)

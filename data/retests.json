@@ -4611,6 +4611,20 @@
    "trigger": "the 2026-27 seasons on file",
    "gate": "s1 tune t <= -1.5 and held t <= -1.5",
    "run_hint": "scripts/research/nba_form_dec11/{nba,cbb,nfl}_form.py (health arms)"
+  },
+  {
+   "key": "cfb_portal_declare_lock",
+   "t": "CFB portal entrants locked out of the draft odds and the mocks",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "drafts",
+   "kind": "retest",
+   "how": "hand",
+   "was": "shipped on Noah's call Dec 15 2026 without a held-out test: a player in the portal this cycle with no later declaration declares at .02 (cfb_portal_hist 2021-25, fall and winter entrants drafted that spring or the next: 2 of 148 went that spring, Laplace .020); PORTAL_LOCK in scripts/cfb_teams.mjs",
+   "due": "2027-05-10",
+   "trigger": "after the 2027 NFL draft, the declare ledger's P rows (scripts/data/cfb_declare_ledger.json) read against the picks, with the board's Draft% at each entry",
+   "gate": "per-row declare log loss of the lock against the model's own odds at the entry date, t <= -2, and the rate among entrants who were drafted"
   }
  ]
 }

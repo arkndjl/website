@@ -20,10 +20,10 @@
 {{- with and (not $conv) .first }}{{ $pc := "%.0f%%" }}<p class="cfbm__first">#1 pick, {{ .sims }} simulated drafts{{ if not .orders }} (today's order){{ end }}: QB {{ partial "num.html" (slice $pc (mul .qb 100.0)) }}{{ range .top }} · {{ .name }} {{ .pos }} {{ partial "num.html" (slice $pc (mul .p 100.0)) }}{{ end }}</p>{{ end }}
 <table class="cfb__table cfbm">
   <thead><tr><th>Pick</th><th>Rd</th><th>Team</th><th>Player</th><th>Pos</th><th>School</th><th title="future value: projected peak on the 20-80 scale (50 = average regular)">FV</th>{{ if $conv }}<th title="model FV before the consensus blend; the conviction mock drafts on it">mFV</th>{{ end }}<th>Class</th><th>Age</th>
-    <th title="need rank of the position for the team; source: ESPN rosters, contracts; nflverse draft slots">Need</th><th title="industry consensus board rank; – = unranked">Cons</th><th title="ARK draft-eligible big board rank">BB</th><th title="what he has done about the draft: declared, or returning to school. blank = no report yet (data/cfb_declare_track.json)">Status</th>{{ range $others }}<th title="pick in the {{ index $names . }} mock; – = undrafted there">{{ index $short . }}</th>{{ end }}</tr></thead>
+    <th title="need rank of the position for the team; source: ESPN rosters, contracts; nflverse draft slots">Need</th><th title="industry consensus board rank; – = unranked">Cons</th><th title="ARK draft-eligible big board rank">BB</th><th title="what he has done about the draft: declared, returning to school, or in the transfer portal (left out of the mock). blank = no report yet (data/cfb_declare_track.json)">Status</th>{{ range $others }}<th title="pick in the {{ index $names . }} mock; – = undrafted there">{{ index $short . }}</th>{{ end }}</tr></thead>
   <tbody>
   {{- range .picks }}
-  {{- $rd := index (site.Data.cfb_declare_track.by | default dict) (printf "%s|%s" .name .school) }}{{ if not (and $rd (eq (index $rd 0) "R")) }}
+  {{- $rd := index (site.Data.cfb_declare_track.by | default dict) (printf "%s|%s" .name .school) }}{{ if not (and $rd (in (slice "R" "P") (index $rd 0))) }}
   {{- $p := . }}
   {{- $tier := printf "%d%s" (mul (div (int .fv) 5) 5) (cond .plus "+" "") }}
   <tr>
