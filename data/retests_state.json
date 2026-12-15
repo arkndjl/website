@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-15",
-"n":270,
+"n":272,
 "count":{
 "watching":1,
 "done":2,
@@ -9,7 +9,7 @@
 "shipped":9,
 "due":4,
 "data":1,
-"waiting":248
+"waiting":250
 },
 "next":[
 "understat_return",
@@ -190,6 +190,7 @@
 "gate":"No gate: store the params each block was fit on and stop build() when they differ from params.",
 "due":"2026-12-14",
 "est":0,
+"issue":1747,
 "state":"due"
 },
 {
@@ -206,6 +207,7 @@
 "gate":"next-season WAR error t <= -2 leaving one season out, worse on none past 1",
 "due":"2026-12-15",
 "est":0,
+"issue":1745,
 "state":"due"
 },
 {
@@ -222,6 +224,7 @@
 "gate":"soccer_players.py --fit with the rate in FEATS: held-out error lower with it than without (the fit's own rule), then every model that reads GAR through its own gate",
 "due":"2026-12-15",
 "est":0,
+"issue":1746,
 "state":"due"
 },
 {
@@ -239,6 +242,7 @@
 "gate":"walk-forward, held at real asks; no pick unless profit holds at the ask",
 "due":"2026-12-15",
 "est":1,
+"issue":1744,
 "state":"due"
 },
 {
@@ -2191,6 +2195,22 @@
 "state":"waiting"
 },
 {
+"key":"cfb_portal_declare_lock",
+"t":"CFB portal entrants locked out of the draft odds and the mocks",
+"sp":[
+"CFB"
+],
+"ar":"drafts",
+"kind":"retest",
+"how":"hand",
+"was":"shipped on Noah's call Dec 15 2026 without a held-out test: a player in the portal this cycle with no later declaration declares at .02 (cfb_portal_hist 2021-25, fall and winter entrants drafted that spring or the next: 2 of 148 went that spring, Laplace .020); PORTAL_LOCK in scripts/cfb_teams.mjs",
+"trigger":"after the 2027 NFL draft, the declare ledger's P rows (scripts/data/cfb_declare_ledger.json) read against the picks, with the board's Draft% at each entry",
+"gate":"per-row declare log loss of the lock against the model's own odds at the entry date, t <= -2, and the rate among entrants who were drafted",
+"due":"2027-05-10",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"agency_pipeline",
 "t":"Agency pipelines in transfer landing and recruit leans",
 "sp":[
@@ -3962,6 +3982,22 @@
 "trigger":"one more college season has three NBA seasons to show (realized FV through 2019-20)",
 "gate":"scripts/research/cbb_live_nov28/prereg.md test 2: held-out realized rung deviance, t <= -2 and better in 6+ of the seasons",
 "due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nhl_goalie_il_forward",
+"t":"IN 3Y for goalies: the chance a goalie plays in the NHL three seasons on, checked on seasons it never saw",
+"sp":[
+"NHL"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 15 2026: the 5-point calibration line kept goalies blank on sample size (1,128 goalie-seasons, a calibrated column's worst tenth misses by up to 11 points by chance); the check now takes the larger of 5 points and the 95th percentile of the drawn check, and goalies passed at every season share (full season 7 points against 11). The line moved after the numbers were seen.",
+"trigger":"2023-24 and 2024-25 goalie-seasons reach their third season on (2026-27 on file)",
+"gate":"the column fit on 2010-23 (data/nhl_exit_fit.json as of Dec 15 2026) scored on goalie-seasons 2024 and 2025: worst of five bins within its drawn 95th percentile, log loss under the flat rate at t <= -2; a fail takes the goalie column down",
+"due":"2027-07-23",
 "est":1,
 "state":"waiting"
 },
