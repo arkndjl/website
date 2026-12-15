@@ -328,6 +328,20 @@ def parse(pr):
     return row
 
 
+LOGEFF = re.compile(r'^(?P<m>[^·\d]*?[A-Za-z²][^·]*?)\s+(?P<a>' + NUM + r')\s*(?:to|->|→)\s*(?P<b>' + NUM + r')\b[^·]*$')
+
+
+def asis(rest):
+    """The ARKLOG line's own "<name> <before> to <after>" when effect() passes it over (equal numbers, a zero, a name it does not
+    know): the line is taken as written, so the name stays the author's and the direction is unknown."""
+    for seg in rest.split('·'):
+        m = LOGEFF.match(seg.strip())
+        if m and not TVAL.fullmatch(seg.strip()):
+            name = m.group('m').strip()
+            return [metric_name(name) if re.fullmatch(LOW + '|' + HIGH, name, re.I) else name, m.group('a'), m.group('b'), None]
+    return None
+
+
 def logline(pr, row):
     """A description's own "ARKLOG: shipped · R² .643 to .732 · t = 2.1" line is taken as written, over the reading above."""
     for raw in (pr.get('b') or '').split('\n'):
@@ -337,12 +351,14 @@ def logline(pr, row):
         row['v'] = {'shipped': 's', 'part shipped': 'm', 'failed': 'f'}[m.group('v').lower()]
         row.pop('e', None), row.pop('tt', None)
         e, end = effect(clean(m.group('rest')), True)
+        if not e:
+            e = asis(clean(m.group('rest')))
         if e:
             if row['v'] == 'f':
                 e[3] = None
             row['e'] = e
         t = tval(clean(m.group('rest')))
-        if t is not None and e:
+        if t is not None:
             row['tt'] = t
         row.setdefault('l', [])
     return row
@@ -687,6 +703,15 @@ def selftest():
     assert body_lines('Fit the class weight.\n\nARKLOG: failed · t = 0.75') == [('', 'Fit the class weight.')]
     assert clean('split `XNIL.k` 1.1 -> 1.375 (`scripts/x.py`)') == 'split XNIL.k 1.1 to 1.375'
     assert effect('seasons 2012 to 2018, r .41') is None
+    # the ARKLOG line is taken as written: a number effect() passes over (equal, a zero, an unknown name) and a t with no number
+    r = logline({'b': 'ARKLOG: failed · held lined MAE 9.017 to 9.017 · t = 1.14'}, {})
+    assert r['e'] == ['held lined MAE', '9.017', '9.017', None] and r['tt'] == 1.14, r
+    r = logline({'b': 'ARKLOG: part shipped · UDFA team log-lik gain 0 to .022 a signing · t = 5.98'}, {})
+    assert r['e'][1:] == ['0', '.022', None] and r['tt'] == 5.98, r
+    r = logline({'b': 'ARKLOG: failed · t = 0.15'}, {})
+    assert 'e' not in r and r['tt'] == .15, r
+    assert logline({'b': 'ARKLOG: shipped · MAE 9.040 to 9.026 · t = -3.29'}, {})['e'] == ['MAE', '9.040', '9.026', 1]
+    assert 'e' not in logline({'b': 'ARKLOG: part shipped · deferred, no model change'}, {})
     print('arklog: tests pass')
 
 
