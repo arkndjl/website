@@ -77,7 +77,7 @@ def main():
             print(f"[{int(time.time()-t0)}s] {state}", flush=True)
             last = state
         if time.time() - t0 + a.interval > a.timeout:
-            print(f"NOT LIVE after {a.timeout}s: wanted {a.sha[:9]}, site {state}. Read the Cloudflare build log (Workers & Pages > website > Builds).")
+            print(f"NOT LIVE after {a.timeout}s: wanted {a.sha[:9]}, site {state}. Read the last deploy cloudflare run in Actions (Cloudflare's own Git build is paused); dispatch that workflow to retry.")
             return 1
         time.sleep(a.interval)
 
