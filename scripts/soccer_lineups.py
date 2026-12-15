@@ -130,6 +130,7 @@ def espn_ids():
 def main():
     S = D.current_season()
     out = []
+    thru = ''                                            # the newest match read: Understat can trail the results
     ids, by_name = espn_ids()
     for lg in D.BIG5:
         d = D.us_league(lg, S)
@@ -144,6 +145,7 @@ def main():
                 continue
             for s, o, tid in (('h', 'a', mt['hid']), ('a', 'h', mt['aid'])):
                 per[tid].append((mt.get('t') or '', m['ro'][s], m['sh'][s], m['sh'][o]))
+            thru = max(thru, str(mt.get('t') or '')[:10])
         for tid, ms in per.items():
             ms.sort(key=lambda x: x[0])
             c = club(ms)
@@ -154,7 +156,8 @@ def main():
                 out.append(c)
     out.sort(key=lambda c: c['t'])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({'season': S, 'label': f'{S - 1}-{S % 100:02d}', 'asof': dt.date.today().isoformat(), 'teams': out},
+    json.dump({'season': S, 'label': f'{S - 1}-{S % 100:02d}', 'asof': dt.date.today().isoformat(), 'thru': thru or None,
+               'teams': out},
               open(OUT, 'w'), separators=(',', ':'), allow_nan=False, ensure_ascii=False)
     print('lineups:', len(out), 'clubs')
 

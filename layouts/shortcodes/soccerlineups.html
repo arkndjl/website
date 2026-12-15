@@ -77,7 +77,7 @@
       sel.addEventListener('change', function () { render(W, D, sel.value); });
       render(W, D, sel.value);
       W.querySelector('[data-sl-count]').textContent = D.teams.length + ' clubs';
-      W.querySelector('[data-sl-asof]').textContent = D.label + ' · updated ' + (D.asof || '').slice(0, 10);
+      W.querySelector('[data-sl-asof]').textContent = D.label + (D.thru ? ' · matches through ' + D.thru : ' · updated ' + (D.asof || '').slice(0, 10));
     }).catch(function () { W.querySelector('[data-sl-body]').innerHTML = '<p class="cfb__dim">lineups not available right now.</p>'; });
   }
   function init() {
