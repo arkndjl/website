@@ -58,10 +58,10 @@ QUERIES = ['("declares for" OR "will declare for" OR "is declaring for" OR "decl
 
 DECL = re.compile(r"\b(declares?|declared|declaring|will declare|to declare|plans? to declare|set to declare|"
                   r"enters?|entered|entering|will enter|to enter|plans? to enter|set to enter|is entering|has entered)\b[\w ,'’.-]{0,30}?\b(20\d\d )?(nfl )?draft\b|"
-                  r"\bopts? out\b[\w ,'’.-]{0,40}\b(prepare|preparing|focus|focusing)\b[\w ,'’.-]{0,20}\b(nfl )?draft\b|"
+                  r"\b(opts? out|skips?|skipping|sits? out)\b[\w ,'’.-]{0,40}\b(prepare|preparing|focus|focusing)\b[\w ,'’.-]{0,20}\b(nfl )?draft\b|"
                   r"\bforgo(es|ing)?\b[\w ,'’.-]{0,20}\beligibility\b", re.I)
 BACK = re.compile(r"\b(forgo(es|ing)?|bypass(es|ing)?|skip(s|ping)?|pass(es|ing)? on|turn(s|ing|ed)? down|withdraw(s|ing|n)?( his name)? from|"
-                  r"pull(s|ing|ed)? (out of|(his )?name (out of|from)))\b[\w ,'’.-]{0,30}\b(nfl )?draft\b|\breturn(s|ing)? to school\b|"
+                  r"pull(s|ing|ed)? (out of|(his )?name (out of|from)))\b(?:(?!\s?(bowl|game|eligibility|prepar|enter|declar))[\w ,'’.-]){0,30}\b(nfl )?draft\b|\breturn(s|ing)? to school\b|"
                   r"\bstay(s|ing)? in school\b|\bwill return to\b|\bnot (declar|enter)\w*[\w ,'’.-]{0,20}draft\b|\bwon'?t (declare|enter)\b", re.I)
 SPEC = re.compile(r"\?|\bcould\b|\bmight\b|\bmay\b|\bwould\b|\bif\b|\bwhether\b|\bexpected\b|\bconsider|\bweigh|\bundecided\b|\bwill he\b|\bshould\b|"
                   r"\brumou?r|\bchances?\b|\breasons?\b|\bpredict|\bmock\b|\bwatch\b|\btracker\b|\bodds\b|\bwho\b|\btop \d+\b|\bpotential|\bpossib|\bdecid(e|es|ing)\b.*\bsoon\b|"
@@ -261,6 +261,13 @@ def _test():
     assert CR.reading("Ohio State's Jeremiah Smith Has Not Decided on Returning to College in 2027", 2027) == (None, False)
     assert CR.reading("Jeremiah Smith hasn't decided on returning to Ohio State in 2027", 2027) == (None, False)
     assert CR.reading('Jeremiah Smith will return for 2027 season', 2027)[0] == 'return'
+    assert CR.reading('Iowa quarterback Hank Brown will return to familiar(ish) territory for the CFP', 2027) == (None, False)
+    assert CR.reading('Josiah Thompson working towards return in 2027', 2027) == (None, False)
+    assert CR.reading('The argument for Avery Johnson to stay at Kansas State | Daily Delivery', 2027) == (None, False)
+    # forgoing eligibility or skipping a bowl for the draft is a declaration, never a return
+    assert R('Alabama star WR Ryan Coleman-Williams to forgo eligibility, enter 2027 NFL draft', 'Ryan Coleman-Williams') == 'D'
+    assert R('Ryan Coleman-Williams Skips Alabama Bowl to Prepare for NFL Draft', 'Ryan Coleman-Williams') == 'D'
+    assert R('QB Dante Moore Passes On NFL Draft Again, Will Return To Oregon For Fifth Season', 'Dante Moore') == 'R'
     rows = [{'name': 'Al Stay', 'team': 'Missouri', 'pos': 'LB', 'cls': 'Jr', 'fv': 50, 'draft': True, 'retP': .6, 'dect': 1.2, 'dectL': 'C', 'dectD': 2, 'logo': 'a', 'photo': None, '_teams': ['Missouri']},
             {'name': 'Bo Go', 'team': 'Michigan', 'pos': 'WR', 'cls': 'Jr', 'fv': 60, 'draft': True, 'retP': .1, 'dect': -3, 'dectL': 'D', 'dectD': 9, 'logo': 'b', 'photo': None, '_teams': ['Michigan']},
             {'name': 'Cy Evan', 'team': 'Utah', 'pos': 'S', 'cls': 'Jr', 'fv': 45, 'draft': True, 'retP': .4, 'dect': .1, 'dectL': 'E', 'dectD': 3, 'logo': 'c', 'photo': None, '_teams': ['Utah']},
