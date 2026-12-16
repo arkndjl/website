@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-16T22:28:51Z",
+ "asof": "2026-12-16T22:32:37Z",
  "recenter": {
   "2026-12-16": 0.5,
   "2026-12-17": 0.49
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-16T18:28:17Z",
-  "ageH": 4.0,
+  "ageH": 4.1,
   "stale": false
  },
  "picks": [
@@ -1993,9 +1993,9 @@
     "mk": "total",
     "side": "over",
     "line": 146.5,
-    "price": -126.0,
-    "ev": 0.084,
-    "units": 0.25
+    "price": -121.0,
+    "ev": 0.101,
+    "units": 0.5
    }
   }
  ],
@@ -2123,7 +2123,7 @@
    "mk": "spread",
    "side": "home",
    "line": 7.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 2.9,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2227,6 +2227,22 @@
    "tm": 161.6
   },
   {
+   "id": "401921069",
+   "sport": "cbb",
+   "kick": "2026-12-17T01:30:00Z",
+   "home": "Texas State",
+   "away": "San Francisco",
+   "mk": "spread",
+   "side": "home",
+   "line": 8.5,
+   "price": -116.0,
+   "edge": 1.8,
+   "x": 3.5,
+   "why": "edge under 3.5 (inj: with)",
+   "m": 10.3,
+   "tm": 138.1
+  },
+  {
    "id": "401911945",
    "sport": "cbb",
    "kick": "2026-12-17T00:00:00Z",
@@ -2251,7 +2267,7 @@
    "mk": "total",
    "side": "under",
    "line": 158.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 3.0,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2385,22 +2401,6 @@
    "why": "edge under 6 (season: late)",
    "m": 2.2,
    "tm": 163.0
-  },
-  {
-   "id": "401911949",
-   "sport": "cbb",
-   "kick": "2026-12-17T01:00:00Z",
-   "home": "Louisiana",
-   "away": "UL Monroe",
-   "mk": "total",
-   "side": "over",
-   "line": 133.5,
-   "price": -112.0,
-   "edge": 1.9,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": 9.9,
-   "tm": 135.4
   }
  ],
  "games": {
@@ -2443,9 +2443,9 @@
   "401921069": {
    "mk": "spread",
    "side": "home",
-   "line": 9.5,
-   "price": -103.0,
-   "edge": 0.8,
+   "line": 8.5,
+   "price": -116.0,
+   "edge": 1.8,
    "ev": null,
    "units": 0.0,
    "home": "Texas State",
@@ -2468,7 +2468,7 @@
    "mk": "total",
    "side": "under",
    "line": 158.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 3.0,
    "ev": null,
    "units": 0.0,
@@ -2660,10 +2660,10 @@
    "mk": "total",
    "side": "over",
    "line": 146.5,
-   "price": -126.0,
-   "ev": 0.084,
+   "price": -121.0,
+   "ev": 0.101,
    "edge": 6.6,
-   "units": 0.25,
+   "units": 0.5,
    "bk": "poly",
    "home": "Temple",
    "away": "Dartmouth",
@@ -2781,7 +2781,7 @@
    "mk": "spread",
    "side": "home",
    "line": 7.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 2.9,
    "ev": null,
    "units": 0.0,
@@ -2877,7 +2877,7 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -103.0,
+   "price": -107.0,
    "edge": 0.8,
    "ev": null,
    "units": 0.0,
@@ -2998,7 +2998,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 42353,
+  "snapshots": 42358,
   "buckets": [
    {
     "when": "24h+",
@@ -3021,20 +3021,20 @@
    {
     "when": "1-6h",
     "clvN": 3068,
-    "clvRet": -0.043,
-    "clvT": -42.01,
+    "clvRet": -0.0429,
+    "clvT": -41.82,
     "clv": 0.04,
-    "beat": 0.154,
-    "still": 0.71
+    "beat": 0.156,
+    "still": 0.708
    },
    {
     "when": "<1h",
-    "clvN": 484,
-    "clvRet": -0.0482,
-    "clvT": -31.45,
+    "clvN": 485,
+    "clvRet": -0.0481,
+    "clvT": -31.27,
     "clv": -0.04,
-    "beat": 0.068,
-    "still": 0.831
+    "beat": 0.07,
+    "still": 0.829
    }
   ]
  },
@@ -22525,12 +22525,12 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-16T22:28:51Z",
+ "checked": "2026-12-16T22:32:37Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-16": {
-    "raw": 1.75,
+    "raw": 2.0,
     "scale": 1.0
    }
   }
