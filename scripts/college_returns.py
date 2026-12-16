@@ -78,6 +78,7 @@ NEG = re.compile(r"\?|\bpotential(ly)?\b|\bpossib(le|ly|ility)\b|\bchances?\b|\b
                  r"the lineup|play|injury|campus)|\bkick(off)? return|\bpunt return|\breturn (yards|touchdown|td|man|specialist)|"
                  r"\bbowl\b|\bcoach(es|ing)?\b(?! (says|confirms))|\bcoordinator\b|\bdeadline\b|\bwatch\b|\btracker\b|\bpredict|"
                  r"\bodds\b|\bmock\b|\bsigning day\b|\bcommits? to\b(?! return)|\bflip|\bwilling\b|\boffer(s|ed)?\b|\bpay for\b|"
+                 r"(\bnot|n't|\byet to)\s+decided?\b|\bundecided\b|\bweigh(s|ing)?\b|\bmull(s|ing)?\b|\bconsider(s|ing)?\b|\bnot (return|stay|remain|be back)|\bnot returning\b|\bwon'?t (return|stay|be back)\b|"
                  r"\bturn(s|ed)? down\b|\bbelieve|\bthink|\bconfident\b|\bI\b|\bI'm\b|\bshould\b|\bopinion\b|\b\d+(st|nd|rd|th) season\b", re.I)
 # pro clubs that share a word with a college headline (Vikings, Chiefs): a pro re-signing is not a college return
 PRO = {'cfb': re.compile(r"\b(nfl|vikings|packers|bears|lions|cowboys|giants|eagles|commanders|49ers|niners|seahawks|rams|cardinals|"
