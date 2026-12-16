@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-16T23:25:57Z",
+ "asof": "2026-12-16T23:43:06Z",
  "recenter": {
-  "week": 1.07
+  "week": 1.06
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-16",
-  "ageH": -0.6,
+  "ageH": -0.3,
   "stale": false
  },
  "picks": [],
@@ -419,6 +419,22 @@
    "why": "edge under 8 (game: non-conference)",
    "m": 0.5,
    "tm": 64.4
+  },
+  {
+   "id": "401932016",
+   "sport": "cfb",
+   "kick": "2026-12-17T00:30:00.000Z",
+   "home": "Fresno State",
+   "away": "South Alabama",
+   "mk": "total",
+   "side": "under",
+   "line": 56.5,
+   "price": -116.0,
+   "edge": 3.1,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": 5.5,
+   "tm": 53.4
   },
   {
    "id": "401874425",
@@ -653,28 +669,12 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -101.0,
+   "price": -103.0,
    "edge": 5.7,
    "x": null,
    "why": "spread market off",
    "m": 3.2,
    "tm": 51.7
-  },
-  {
-   "id": "401874428",
-   "sport": "cfb",
-   "kick": "2026-12-30T20:00:00.000Z",
-   "home": "Kentucky",
-   "away": "Penn State",
-   "mk": "spread",
-   "side": "away",
-   "line": 3.0,
-   "price": -115.0,
-   "edge": 5.2,
-   "x": null,
-   "why": "spread market off",
-   "m": -2.2,
-   "tm": 47.8
   }
  ],
  "games": {
@@ -1090,7 +1090,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -101.0,
+   "price": -103.0,
    "edge": 5.7,
    "ev": null,
    "units": 0.0,
@@ -1099,16 +1099,16 @@
    "state": "off"
   },
   "401932016": {
-   "mk": "spread",
-   "side": "home",
-   "line": 2.5,
-   "price": -123.0,
-   "edge": 3.0,
+   "mk": "total",
+   "side": "under",
+   "line": 56.5,
+   "price": -116.0,
+   "edge": 3.1,
    "ev": null,
    "units": 0.0,
    "home": "Fresno State",
    "away": "South Alabama",
-   "state": "off"
+   "state": "under"
   },
   "401874420": {
    "mk": "total",
@@ -1126,7 +1126,7 @@
    "mk": "spread",
    "side": "home",
    "line": -6.5,
-   "price": -109.0,
+   "price": -112.0,
    "edge": 4.2,
    "ev": null,
    "units": 0.0,
@@ -1187,13 +1187,13 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 34683,
+  "snapshots": 34688,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7275,
+    "clvN": 7277,
     "clvRet": -0.0154,
-    "clvT": -9.77,
+    "clvT": -9.78,
     "clv": 0.94,
     "beat": 0.455,
     "still": 0.303
@@ -1209,9 +1209,9 @@
    },
    {
     "when": "1-6h",
-    "clvN": 407,
-    "clvRet": -0.0592,
-    "clvT": -20.6,
+    "clvN": 408,
+    "clvRet": -0.0591,
+    "clvT": -20.59,
     "clv": 0.06,
     "beat": 0.174,
     "still": 0.703
@@ -5970,13 +5970,14 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-16T23:25:57Z",
+ "checked": "2026-12-16T23:43:06Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-16": {
-    "raw": 2.25,
-    "scale": 1.0
+    "raw": 1.5,
+    "scale": 1.0,
+    "down": 0.25
    }
   }
  }
