@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-16T19:39Z",
+ "asof": "2026-12-16T20:27Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -16,7 +16,7 @@
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 37,
+     "flags": 38,
      "rows": 16746
     }
    },
@@ -416,6 +416,24 @@
      "pos": "WR",
      "rotowire": "New Mexico State",
      "site": "New Mexico State"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Set to enter transfer portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Set to enter transfer portal",
+      "kind": "exit"
+     },
+     "pid": "50328",
+     "player": "Jaylen McGill",
+     "pos": "RB",
+     "rotowire": "North Carolina",
+     "site": "North Carolina"
     },
     {
      "d": "2026-12-15",
@@ -994,12 +1012,12 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 13,
+     "flags": 14,
      "rows": 2184
     },
     "static/data/nfl-fantasy.json": {
      "flags": 18,
-     "rows": 643
+     "rows": 644
     },
     "static/data/nfl-war.json": {
      "flags": 111,
@@ -1144,6 +1162,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "MIA"
+    },
+    {
+     "d": "2026-11-16",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-16",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "17965",
+     "player": "Devin Culp",
+     "pos": "TE",
+     "rotowire": "FA",
+     "site": "MIN"
     },
     {
      "d": "2026-10-26",
@@ -1344,24 +1380,6 @@
      "site": "NYJ"
     },
     {
-     "d": "2026-11-02",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Let go by Atlanta",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-02",
-      "head": "Let go by Atlanta",
-      "kind": "waived"
-     },
-     "pid": "18673",
-     "player": "Jared Ivey",
-     "pos": "EDGE",
-     "rotowire": "FA",
-     "site": "ATL"
-    },
-    {
      "d": "2026-12-05",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -1448,6 +1466,24 @@
      "pid": "11841",
      "player": "Cooper Rush",
      "pos": "QB",
+     "rotowire": "FA",
+     "site": "ATL"
+    },
+    {
+     "d": "2026-11-02",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Let go by Atlanta",
+     "kind": "waived",
+     "move": {
+      "d": "2026-11-02",
+      "head": "Let go by Atlanta",
+      "kind": "waived"
+     },
+     "pid": "18673",
+     "player": "Jared Ivey",
+     "pos": "EDGE",
      "rotowire": "FA",
      "site": "ATL"
     },
@@ -1540,6 +1576,24 @@
      "pos": "DL",
      "rotowire": "FA",
      "site": "ARI"
+    },
+    {
+     "d": "2026-08-30",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Released by Seattle",
+     "kind": "waived",
+     "move": {
+      "d": "2026-08-30",
+      "head": "Released by Seattle",
+      "kind": "waived"
+     },
+     "pid": "14389",
+     "player": "Trevon Diggs",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "SEA"
     },
     {
      "d": "2026-12-14",
@@ -2134,24 +2188,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "TB"
-    },
-    {
-     "d": "2026-08-30",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Released by Seattle",
-     "kind": "waived",
-     "move": {
-      "d": "2026-08-30",
-      "head": "Released by Seattle",
-      "kind": "waived"
-     },
-     "pid": "14389",
-     "player": "Trevon Diggs",
-     "pos": "CB",
-     "rotowire": "FA",
-     "site": "SEA"
     },
     {
      "d": "2026-11-04",
@@ -4152,24 +4188,6 @@
      "site": "NYG"
     },
     {
-     "d": "2026-11-02",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Let go by Atlanta",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-02",
-      "head": "Let go by Atlanta",
-      "kind": "waived"
-     },
-     "pid": "18673",
-     "player": "Jared Ivey",
-     "pos": "EDGE",
-     "rotowire": "FA",
-     "site": "ATL"
-    },
-    {
      "d": "2026-12-05",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4256,6 +4274,24 @@
      "pid": "11841",
      "player": "Cooper Rush",
      "pos": "QB",
+     "rotowire": "FA",
+     "site": "ATL"
+    },
+    {
+     "d": "2026-11-02",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Let go by Atlanta",
+     "kind": "waived",
+     "move": {
+      "d": "2026-11-02",
+      "head": "Let go by Atlanta",
+      "kind": "waived"
+     },
+     "pid": "18673",
+     "player": "Jared Ivey",
+     "pos": "EDGE",
      "rotowire": "FA",
      "site": "ATL"
     },
@@ -4366,6 +4402,24 @@
      "pos": "DL",
      "rotowire": "FA",
      "site": "ARI"
+    },
+    {
+     "d": "2026-08-30",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Released by Seattle",
+     "kind": "waived",
+     "move": {
+      "d": "2026-08-30",
+      "head": "Released by Seattle",
+      "kind": "waived"
+     },
+     "pid": "14389",
+     "player": "Trevon Diggs",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "SEA"
     },
     {
      "d": "2026-12-14",
@@ -4978,24 +5032,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "TB"
-    },
-    {
-     "d": "2026-08-30",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Released by Seattle",
-     "kind": "waived",
-     "move": {
-      "d": "2026-08-30",
-      "head": "Released by Seattle",
-      "kind": "waived"
-     },
-     "pid": "14389",
-     "player": "Trevon Diggs",
-     "pos": "CB",
-     "rotowire": "FA",
-     "site": "SEA"
     },
     {
      "d": "2026-11-04",
@@ -6078,24 +6114,6 @@
      "site": "SEA"
     },
     {
-     "d": "2026-12-07",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Back to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Back to practice squad",
-      "kind": "practice"
-     },
-     "pid": "15989",
-     "player": "Jerome Ford",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "ARI"
-    },
-    {
      "d": "2026-12-14",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6112,6 +6130,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "MIA"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Back to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Back to practice squad",
+      "kind": "practice"
+     },
+     "pid": "15989",
+     "player": "Jerome Ford",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "ARI"
     },
     {
      "d": "2026-12-14",
@@ -6314,7 +6350,7 @@
    ],
    "joined": 0,
    "players": 2408,
-   "rows": 8337
+   "rows": 8338
   },
   "nhl": {
    "by_file": {
@@ -6327,15 +6363,15 @@
      "rows": 32
     },
     "static/data/nhl-war/2027.json": {
-     "flags": 3,
+     "flags": 4,
      "rows": 908
     },
     "static/data/pctl-nhl.json": {
-     "flags": 3,
+     "flags": 4,
      "rows": 908
     },
     "static/data/xaav-nhl.json": {
-     "flags": 17,
+     "flags": 19,
      "rows": 850
     }
    },
@@ -6357,6 +6393,24 @@
      "pos": "D",
      "rotowire": "FA",
      "site": "NSH"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/nhl-war/2027.json",
+     "flag": "moved",
+     "head": "Traded to Blueshirts",
+     "kind": "trade",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Traded to Blueshirts",
+      "kind": "trade"
+     },
+     "pid": "7103",
+     "player": "Victor Mancini",
+     "pos": "D",
+     "rotowire": "NYR",
+     "site": "VAN"
     },
     {
      "d": "2026-11-07",
@@ -6589,6 +6643,24 @@
      "site": "FA"
     },
     {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/xaav-nhl.json",
+     "flag": "moved",
+     "head": "Acquired via trade",
+     "kind": "trade",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Acquired via trade",
+      "kind": "trade"
+     },
+     "pid": "6557",
+     "player": "Vincent Iorio",
+     "pos": "D",
+     "rotowire": "VAN",
+     "site": "NYR"
+    },
+    {
      "d": "2026-06-30",
      "field": "tm",
      "file": "static/data/xaav-nhl.json",
@@ -6601,6 +6673,24 @@
      "pos": "D",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/xaav-nhl.json",
+     "flag": "moved",
+     "head": "Traded to Blueshirts",
+     "kind": "trade",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Traded to Blueshirts",
+      "kind": "trade"
+     },
+     "pid": "7103",
+     "player": "Victor Mancini",
+     "pos": "D",
+     "rotowire": "NYR",
+     "site": "VAN"
     },
     {
      "d": "2026-07-03",
@@ -6709,6 +6799,24 @@
      "pos": "D",
      "rotowire": "FA",
      "site": "NSH"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/pctl-nhl.json",
+     "flag": "moved",
+     "head": "Traded to Blueshirts",
+     "kind": "trade",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Traded to Blueshirts",
+      "kind": "trade"
+     },
+     "pid": "7103",
+     "player": "Victor Mancini",
+     "pos": "D",
+     "rotowire": "NYR",
+     "site": "VAN"
     },
     {
      "d": "2026-11-07",
