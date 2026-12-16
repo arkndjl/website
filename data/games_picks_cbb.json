@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-16T14:21:55Z",
+ "asof": "2026-12-16T14:30:16Z",
  "recenter": {
-  "2026-12-16": 0.52
+  "2026-12-16": 0.53
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-16T10:21:00Z",
-  "ageH": 4.0,
+  "ageH": 4.2,
   "stale": false
  },
  "picks": [
@@ -1958,29 +1958,13 @@
    "tmRaw": 145.2,
    "flagged": "2026-12-15T22:04:53Z",
    "betTo": 151.0,
-   "close": 148.5,
+   "close": 147.5,
    "now": null
   }
  ],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401911054",
-   "sport": "cbb",
-   "kick": "2026-12-17T00:00:00Z",
-   "home": "Ball State",
-   "away": "Ohio",
-   "mk": "total",
-   "side": "under",
-   "line": 153.5,
-   "price": -126.0,
-   "edge": 3.4,
-   "x": 2.0,
-   "why": "no edge at -126",
-   "m": -3.7,
-   "tm": 150.1
-  },
   {
    "id": "401922256",
    "sport": "cbb",
@@ -2006,10 +1990,10 @@
    "mk": "spread",
    "side": "away",
    "line": 29.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 4.5,
    "x": 3.5,
-   "why": "no edge at -121",
+   "why": "no edge at -126",
    "m": 25.0,
    "tm": 154.2
   },
@@ -2028,6 +2012,22 @@
    "why": "no edge at -116",
    "m": -5.7,
    "tm": 143.9
+  },
+  {
+   "id": "401911054",
+   "sport": "cbb",
+   "kick": "2026-12-17T00:00:00Z",
+   "home": "Ball State",
+   "away": "Ohio",
+   "mk": "total",
+   "side": "under",
+   "line": 152.5,
+   "price": -126.0,
+   "edge": 2.4,
+   "x": 2.0,
+   "why": "no edge at -126",
+   "m": -3.7,
+   "tm": 150.1
   },
   {
    "id": "401921145",
@@ -2102,28 +2102,12 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 3.1,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
    "m": 0.6,
    "tm": 136.5
-  },
-  {
-   "id": "401921725",
-   "sport": "cbb",
-   "kick": "2026-12-17T00:00:00Z",
-   "home": "Miami",
-   "away": "Alcorn State",
-   "mk": "spread",
-   "side": "home",
-   "line": 45.5,
-   "price": -121.0,
-   "edge": 3.0,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
-   "m": 48.5,
-   "tm": 158.7
   },
   {
    "id": "401925834",
@@ -2174,22 +2158,6 @@
    "tm": 153.5
   },
   {
-   "id": "401916310",
-   "sport": "cbb",
-   "kick": "2026-12-17T01:30:00Z",
-   "home": "Minnesota",
-   "away": "Texas Southern",
-   "mk": "total",
-   "side": "under",
-   "line": 148.5,
-   "price": -116.0,
-   "edge": 3.6,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 31.5,
-   "tm": 144.9
-  },
-  {
    "id": "401920199",
    "sport": "cbb",
    "kick": "2026-12-17T00:00:00Z",
@@ -2198,7 +2166,7 @@
    "mk": "spread",
    "side": "home",
    "line": 26.5,
-   "price": -104.0,
+   "price": -113.0,
    "edge": 2.1,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -2302,6 +2270,38 @@
    "tm": 167.7
   },
   {
+   "id": "401921725",
+   "sport": "cbb",
+   "kick": "2026-12-17T00:00:00Z",
+   "home": "Miami",
+   "away": "Alcorn State",
+   "mk": "spread",
+   "side": "home",
+   "line": 46.5,
+   "price": -116.0,
+   "edge": 2.0,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 48.5,
+   "tm": 158.7
+  },
+  {
+   "id": "401916310",
+   "sport": "cbb",
+   "kick": "2026-12-17T01:30:00Z",
+   "home": "Minnesota",
+   "away": "Texas Southern",
+   "mk": "total",
+   "side": "under",
+   "line": 147.5,
+   "price": -126.0,
+   "edge": 2.6,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 31.5,
+   "tm": 144.9
+  },
+  {
    "id": "401911947",
    "sport": "cbb",
    "kick": "2026-12-17T00:00:00Z",
@@ -2380,11 +2380,11 @@
    "state": "under"
   },
   "401906766": {
-   "mk": "total",
-   "side": "under",
-   "line": 177.5,
-   "price": -116.0,
-   "edge": 1.4,
+   "mk": "spread",
+   "side": "away",
+   "line": -7.5,
+   "price": -121.0,
+   "edge": 1.2,
    "ev": null,
    "units": 0.0,
    "home": "South Florida",
@@ -2598,9 +2598,9 @@
   "401921725": {
    "mk": "spread",
    "side": "home",
-   "line": 45.5,
-   "price": -121.0,
-   "edge": 3.0,
+   "line": 46.5,
+   "price": -116.0,
+   "edge": 2.0,
    "ev": null,
    "units": 0.0,
    "home": "Miami",
@@ -2611,7 +2611,7 @@
    "mk": "spread",
    "side": "home",
    "line": 32.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 1.2,
    "ev": null,
    "units": 0.0,
@@ -2659,7 +2659,7 @@
    "mk": "spread",
    "side": "away",
    "line": 29.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 4.5,
    "ev": null,
    "units": 0.0,
@@ -2670,9 +2670,9 @@
   "401911054": {
    "mk": "total",
    "side": "under",
-   "line": 153.5,
+   "line": 152.5,
    "price": -126.0,
-   "edge": 3.4,
+   "edge": 2.4,
    "ev": null,
    "units": 0.0,
    "home": "Ball State",
@@ -2694,9 +2694,9 @@
   "401916310": {
    "mk": "total",
    "side": "under",
-   "line": 148.5,
-   "price": -116.0,
-   "edge": 3.6,
+   "line": 147.5,
+   "price": -126.0,
+   "edge": 2.6,
    "ev": null,
    "units": 0.0,
    "home": "Minnesota",
@@ -2716,11 +2716,11 @@
    "state": "under"
   },
   "401902285": {
-   "mk": "spread",
-   "side": "home",
-   "line": 22.5,
-   "price": -131.0,
-   "edge": 1.0,
+   "mk": "total",
+   "side": "under",
+   "line": 154.5,
+   "price": -112.0,
+   "edge": 0.3,
    "ev": null,
    "units": 0.0,
    "home": "Butler",
@@ -2743,7 +2743,7 @@
    "mk": "total",
    "side": "over",
    "line": 164.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -2803,7 +2803,7 @@
    "mk": "spread",
    "side": "home",
    "line": 26.5,
-   "price": -104.0,
+   "price": -113.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2827,7 +2827,7 @@
    "mk": "total",
    "side": "under",
    "line": 145.5,
-   "price": -116.0,
+   "price": -126.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2861,10 +2861,10 @@
   },
   "401911385": {
    "mk": "spread",
-   "side": "home",
-   "line": 1.5,
+   "side": "away",
+   "line": 3.5,
    "price": -137.0,
-   "edge": 0.7,
+   "edge": 1.3,
    "ev": null,
    "units": 0.0,
    "home": "North Florida",
@@ -2875,7 +2875,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -2948,25 +2948,25 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 41988,
+  "snapshots": 42011,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 1088,
     "clvRet": 0.0373,
     "clvT": 4.65,
-    "clv": 1.68,
+    "clv": 1.67,
     "beat": 0.456,
     "still": 0.213
    },
    {
     "when": "6-24h",
-    "clvN": 8254,
+    "clvN": 8259,
     "clvRet": -0.0154,
-    "clvT": -9.12,
+    "clvT": -9.11,
     "clv": 0.49,
-    "beat": 0.364,
-    "still": 0.406
+    "beat": 0.365,
+    "still": 0.405
    },
    {
     "when": "1-6h",
@@ -20403,7 +20403,7 @@
    "tmRaw": 145.2,
    "flagged": "2026-12-15T22:04:53Z",
    "betTo": 151.0,
-   "close": 148.5
+   "close": 147.5
   }
  ],
  "withdrawnLog": [
@@ -22447,7 +22447,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-16T14:21:55Z",
+ "checked": "2026-12-16T14:30:16Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
