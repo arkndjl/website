@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-16T03:37:24Z",
+ "asof": "2026-12-16T03:42:28Z",
  "recenter": {
-  "2026-12-16": 0.53
+  "2026-12-16": 0.54
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-16T03:19:12Z",
-  "ageH": 0.3,
+  "ageH": 0.4,
   "stale": false
  },
  "picks": [
@@ -1974,10 +1974,10 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 8.0,
    "x": 4.5,
-   "why": "no edge at -126",
+   "why": "no edge at -131",
    "m": 11.5,
    "tm": 140.5
   },
@@ -1996,6 +1996,22 @@
    "why": "no edge at -116",
    "m": -5.8,
    "tm": 143.9
+  },
+  {
+   "id": "401921725",
+   "sport": "cbb",
+   "kick": "2026-12-17T00:00:00Z",
+   "home": "Miami",
+   "away": "Alcorn State",
+   "mk": "spread",
+   "side": "home",
+   "line": 44.5,
+   "price": -137.0,
+   "edge": 4.0,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 48.5,
+   "tm": 158.7
   },
   {
    "id": "401922243",
@@ -2078,22 +2094,6 @@
    "tm": 150.2
   },
   {
-   "id": "401921725",
-   "sport": "cbb",
-   "kick": "2026-12-17T00:00:00Z",
-   "home": "Miami",
-   "away": "Alcorn State",
-   "mk": "spread",
-   "side": "home",
-   "line": 45.5,
-   "price": -112.0,
-   "edge": 3.0,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
-   "m": 48.5,
-   "tm": 158.7
-  },
-  {
    "id": "401928816",
    "sport": "cbb",
    "kick": "2026-12-17T00:00:00Z",
@@ -2118,7 +2118,7 @@
    "mk": "total",
    "side": "over",
    "line": 142.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.5,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2246,7 +2246,7 @@
    "mk": "spread",
    "side": "home",
    "line": 16.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 2.1,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2262,7 +2262,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.6,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -2358,7 +2358,7 @@
    "mk": "total",
    "side": "under",
    "line": 133.5,
-   "price": -108.0,
+   "price": -125.0,
    "edge": 2.0,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
@@ -2419,7 +2419,7 @@
    "mk": "spread",
    "side": "home",
    "line": 16.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2452,11 +2452,11 @@
    "state": "under"
   },
   "401909702": {
-   "mk": "total",
-   "side": "under",
-   "line": 158.5,
+   "mk": "spread",
+   "side": "away",
+   "line": 23.5,
    "price": -131.0,
-   "edge": 2.1,
+   "edge": 1.1,
    "ev": null,
    "units": 0.0,
    "home": "Florida State",
@@ -2610,9 +2610,9 @@
   "401921725": {
    "mk": "spread",
    "side": "home",
-   "line": 45.5,
-   "price": -112.0,
-   "edge": 3.0,
+   "line": 44.5,
+   "price": -137.0,
+   "edge": 4.0,
    "ev": null,
    "units": 0.0,
    "home": "Miami",
@@ -2647,7 +2647,7 @@
    "mk": "spread",
    "side": "home",
    "line": 21.5,
-   "price": -131.0,
+   "price": -137.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -2743,7 +2743,7 @@
    "mk": "spread",
    "side": "home",
    "line": 4.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.6,
    "ev": null,
    "units": 0.0,
@@ -2779,7 +2779,7 @@
    "mk": "total",
    "side": "over",
    "line": 142.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.5,
    "ev": null,
    "units": 0.0,
@@ -2803,7 +2803,7 @@
    "mk": "total",
    "side": "under",
    "line": 133.5,
-   "price": -108.0,
+   "price": -125.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2827,7 +2827,7 @@
    "mk": "total",
    "side": "under",
    "line": 145.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2887,7 +2887,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 8.0,
    "ev": null,
    "units": 0.0,
@@ -2948,7 +2948,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 41540,
+  "snapshots": 41553,
   "buckets": [
    {
     "when": "24h+",
@@ -2961,9 +2961,9 @@
    },
    {
     "when": "6-24h",
-    "clvN": 8204,
+    "clvN": 8206,
     "clvRet": -0.0155,
-    "clvT": -9.11,
+    "clvT": -9.12,
     "clv": 0.49,
     "beat": 0.364,
     "still": 0.405
@@ -22447,7 +22447,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-16T03:37:24Z",
+ "checked": "2026-12-16T03:42:28Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
