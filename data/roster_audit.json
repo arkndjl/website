@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-16T04:26Z",
+ "asof": "2026-12-16T05:11Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1002,11 +1002,11 @@
      "rows": 643
     },
     "static/data/nfl-war.json": {
-     "flags": 113,
+     "flags": 112,
      "rows": 1935
     },
     "static/data/pctl-nfl.json": {
-     "flags": 110,
+     "flags": 109,
      "rows": 1861
     },
     "static/data/personnel/nfl.json": {
@@ -1014,7 +1014,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 46,
+     "flags": 45,
      "rows": 1650
     }
    },
@@ -1252,20 +1252,6 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "SEA"
-    },
-    {
-     "d": "2026-12-15",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "moved",
-     "head": "Catches on with Houston",
-     "kind": null,
-     "move": null,
-     "pid": "15395",
-     "player": "Christian Barmore",
-     "pos": "DL",
-     "rotowire": "HOU",
-     "site": "NE"
     },
     {
      "d": "2026-11-29",
@@ -1715,7 +1701,7 @@
      "player": "Jared Wayne",
      "pos": "WR",
      "rotowire": "FA",
-     "site": "MIA"
+     "site": "HOU"
     },
     {
      "d": "2026-11-03",
@@ -3176,21 +3162,21 @@
      "site": "PIT"
     },
     {
-     "d": "2026-12-07",
+     "d": "2026-12-15",
      "field": "t",
      "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Cut from Eagles' practice squad Monday",
-     "kind": "waived",
+     "flag": "moved",
+     "head": "Lands in New Orleans",
+     "kind": "move",
      "move": {
-      "d": "2026-12-07",
-      "head": "Cut from Eagles' practice squad Monday",
-      "kind": "waived"
+      "d": "2026-12-15",
+      "head": "Lands in New Orleans",
+      "kind": "move"
      },
      "pid": "18499",
      "player": "Jaydon Blue",
      "pos": "RB",
-     "rotowire": "FA",
+     "rotowire": "NO",
      "site": "PHI"
     },
     {
@@ -3302,38 +3288,6 @@
      "site": "ATL"
     },
     {
-     "d": "2026-12-15",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "moved",
-     "head": "Catches on with Houston",
-     "kind": null,
-     "move": null,
-     "pid": "15395",
-     "player": "Christian Barmore",
-     "pos": "DL",
-     "rotowire": "HOU",
-     "site": "NE"
-    },
-    {
-     "d": "2026-12-15",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Let go by Jets",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-15",
-      "head": "Let go by Jets",
-      "kind": "waived"
-     },
-     "pid": "17994",
-     "player": "Jarvis Brownlee",
-     "pos": "CB",
-     "rotowire": "FA",
-     "site": "NYJ"
-    },
-    {
      "d": "2026-10-26",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3368,24 +3322,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "FA"
-    },
-    {
-     "d": "2026-12-15",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Let go by Patriots",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-15",
-      "head": "Let go by Patriots",
-      "kind": "waived"
-     },
-     "pid": "18149",
-     "player": "Dell Pettus",
-     "pos": "S",
-     "rotowire": "FA",
-     "site": "NE"
     },
     {
      "d": "2026-09-16",
@@ -3748,6 +3684,24 @@
      "site": "IND"
     },
     {
+     "d": "2026-12-15",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "moved",
+     "head": "Lands in New Orleans",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-15",
+      "head": "Lands in New Orleans",
+      "kind": "move"
+     },
+     "pid": "18499",
+     "player": "Jaydon Blue",
+     "pos": "RB",
+     "rotowire": "NO",
+     "site": "FA"
+    },
+    {
      "d": "2026-09-03",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -4000,6 +3954,24 @@
      "site": "BUF"
     },
     {
+     "d": "2026-12-15",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Signs to Detroit's PS",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-15",
+      "head": "Signs to Detroit's PS",
+      "kind": "practice"
+     },
+     "pid": "12773",
+     "player": "Cedrick Wilson Jr.",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "MIA"
+    },
+    {
      "d": "2026-11-11",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -4106,20 +4078,6 @@
      "pos": "EDGE",
      "rotowire": "CAR",
      "site": "FA"
-    },
-    {
-     "d": "2026-12-15",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "moved",
-     "head": "Catches on with Houston",
-     "kind": null,
-     "move": null,
-     "pid": "15395",
-     "player": "Christian Barmore",
-     "pos": "DL",
-     "rotowire": "HOU",
-     "site": "NE"
     },
     {
      "d": "2026-11-29",
@@ -4623,7 +4581,7 @@
      "player": "Jared Wayne",
      "pos": "WR",
      "rotowire": "FA",
-     "site": "MIA"
+     "site": "HOU"
     },
     {
      "d": "2026-11-03",
@@ -5328,21 +5286,21 @@
      "site": "IND"
     },
     {
-     "d": "2026-12-07",
+     "d": "2026-12-15",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Cut from Eagles' practice squad Monday",
-     "kind": "waived",
+     "flag": "moved",
+     "head": "Lands in New Orleans",
+     "kind": "move",
      "move": {
-      "d": "2026-12-07",
-      "head": "Cut from Eagles' practice squad Monday",
-      "kind": "waived"
+      "d": "2026-12-15",
+      "head": "Lands in New Orleans",
+      "kind": "move"
      },
      "pid": "18499",
      "player": "Jaydon Blue",
      "pos": "RB",
-     "rotowire": "FA",
+     "rotowire": "NO",
      "site": "PHI"
     },
     {
