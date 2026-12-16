@@ -257,6 +257,10 @@ def _test():
     assert R('Quarterback Cam Ward says he will not declare for the NFL draft', 'Cam Ward') == 'R'
     assert R('Texas drafts Arch Manning mock: Giants select him', 'Arch Manning') is None
     assert R('Ohio State star enters transfer portal as Jeremiah Smith declares for NFL draft', 'Jeremiah Smith') == 'D'
+    # a return headline with a negation is no return (Wisevoter, Dec 9: Smith was read as re-signed and left the mock)
+    assert CR.reading("Ohio State's Jeremiah Smith Has Not Decided on Returning to College in 2027", 2027) == (None, False)
+    assert CR.reading("Jeremiah Smith hasn't decided on returning to Ohio State in 2027", 2027) == (None, False)
+    assert CR.reading('Jeremiah Smith will return for 2027 season', 2027)[0] == 'return'
     rows = [{'name': 'Al Stay', 'team': 'Missouri', 'pos': 'LB', 'cls': 'Jr', 'fv': 50, 'draft': True, 'retP': .6, 'dect': 1.2, 'dectL': 'C', 'dectD': 2, 'logo': 'a', 'photo': None, '_teams': ['Missouri']},
             {'name': 'Bo Go', 'team': 'Michigan', 'pos': 'WR', 'cls': 'Jr', 'fv': 60, 'draft': True, 'retP': .1, 'dect': -3, 'dectL': 'D', 'dectD': 9, 'logo': 'b', 'photo': None, '_teams': ['Michigan']},
             {'name': 'Cy Evan', 'team': 'Utah', 'pos': 'S', 'cls': 'Jr', 'fv': 45, 'draft': True, 'retP': .4, 'dect': .1, 'dectL': 'E', 'dectD': 3, 'logo': 'c', 'photo': None, '_teams': ['Utah']},
