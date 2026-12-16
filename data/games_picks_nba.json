@@ -1,9 +1,9 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-16T20:37:03Z",
+ "asof": "2026-12-16T20:46:36Z",
  "recenter": {
-  "2026-12-16": 0.72
+  "2026-12-16": 0.71
  },
  "monitor": {
   "clocks": {
@@ -328,7 +328,7 @@
  },
  "model": {
   "asof": "2026-12-16T20:26:51Z",
-  "ageH": 0.2,
+  "ageH": 0.3,
   "stale": false
  },
  "picks": [],
@@ -533,13 +533,13 @@
    "kick": "2026-12-17T01:30:00Z",
    "home": "HOU",
    "away": "MIL",
-   "mk": "spread",
-   "side": "home",
-   "line": 15.5,
-   "price": -112.0,
-   "edge": 0.5,
-   "x": 5.0,
-   "why": "edge under 5 (season: late)",
+   "mk": "total",
+   "side": "under",
+   "line": 230.5,
+   "price": -126.0,
+   "edge": 1.4,
+   "x": 6.5,
+   "why": "edge under 6.5 (total: mid)",
    "m": 16.0,
    "tm": 229.1
   }
@@ -678,11 +678,11 @@
    "state": "under"
   },
   "401910128": {
-   "mk": "spread",
-   "side": "home",
-   "line": 15.5,
-   "price": -112.0,
-   "edge": 0.5,
+   "mk": "total",
+   "side": "under",
+   "line": 230.5,
+   "price": -126.0,
+   "edge": 1.4,
    "ev": null,
    "units": 0.0,
    "home": "HOU",
@@ -754,7 +754,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 8117,
+  "snapshots": 8118,
   "buckets": [
    {
     "when": "24h+",
@@ -7429,7 +7429,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-16T20:37:03Z",
+ "checked": "2026-12-16T20:46:36Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
