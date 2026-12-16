@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-16T12:33:10Z",
+ "asof": "2026-12-16T14:17:20Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -51,8 +51,8 @@
   }
  },
  "model": {
-  "asof": "2026-12-16T10:00:14Z",
-  "ageH": 2.5,
+  "asof": "2026-12-16T14:16:56Z",
+  "ageH": 0.0,
   "stale": false
  },
  "picks": [],
@@ -76,6 +76,22 @@
    "tm": 49.0
   },
   {
+   "id": "2026_15_NE_KC",
+   "sport": "nfl",
+   "kick": "2026-12-22T01:15:00Z",
+   "home": "KC",
+   "away": "NE",
+   "mk": "total",
+   "side": "over",
+   "line": 37.5,
+   "price": -123.0,
+   "edge": 5.6,
+   "x": null,
+   "why": "total market off",
+   "m": 13.2,
+   "tm": 43.1
+  },
+  {
    "id": "2026_15_CIN_CAR",
    "sport": "nfl",
    "kick": "2026-12-20T18:00:00Z",
@@ -90,22 +106,6 @@
    "why": "total market off",
    "m": -6.2,
    "tm": 51.5
-  },
-  {
-   "id": "2026_15_NE_KC",
-   "sport": "nfl",
-   "kick": "2026-12-22T01:15:00Z",
-   "home": "KC",
-   "away": "NE",
-   "mk": "total",
-   "side": "over",
-   "line": 38.5,
-   "price": -105.0,
-   "edge": 4.6,
-   "x": null,
-   "why": "total market off",
-   "m": 13.2,
-   "tm": 43.1
   },
   {
    "id": "2026_15_ATL_WAS",
@@ -140,6 +140,22 @@
    "tm": 45.4
   },
   {
+   "id": "2026_15_DET_MIN",
+   "sport": "nfl",
+   "kick": "2026-12-21T01:20:00Z",
+   "home": "MIN",
+   "away": "DET",
+   "mk": "total",
+   "side": "over",
+   "line": 44.5,
+   "price": -121.0,
+   "edge": 3.4,
+   "x": null,
+   "why": "total market off",
+   "m": 6.9,
+   "tm": 47.9
+  },
+  {
    "id": "2026_15_DAL_LA",
    "sport": "nfl",
    "kick": "2026-12-20T21:25:00Z",
@@ -148,7 +164,7 @@
    "mk": "total",
    "side": "over",
    "line": 51.5,
-   "price": -116.0,
+   "price": -114.0,
    "edge": 3.3,
    "x": null,
    "why": "total market off",
@@ -164,7 +180,7 @@
    "mk": "total",
    "side": "over",
    "line": 39.5,
-   "price": -109.0,
+   "price": -107.0,
    "edge": 3.2,
    "x": null,
    "why": "total market off",
@@ -180,7 +196,7 @@
    "mk": "total",
    "side": "under",
    "line": 48.5,
-   "price": -123.0,
+   "price": -121.0,
    "edge": 3.2,
    "x": null,
    "why": "total market off",
@@ -234,22 +250,6 @@
    "why": "spread market off",
    "m": 16.1,
    "tm": 44.1
-  },
-  {
-   "id": "2026_15_DET_MIN",
-   "sport": "nfl",
-   "kick": "2026-12-21T01:20:00Z",
-   "home": "MIN",
-   "away": "DET",
-   "mk": "spread",
-   "side": "home",
-   "line": 4.5,
-   "price": -112.0,
-   "edge": 2.4,
-   "x": null,
-   "why": "spread market off",
-   "m": 6.9,
-   "tm": 47.9
   },
   {
    "id": "2026_15_CLE_NYG",
@@ -369,7 +369,7 @@
    "mk": "total",
    "side": "over",
    "line": 39.5,
-   "price": -109.0,
+   "price": -107.0,
    "edge": 3.2,
    "ev": null,
    "units": 0.0,
@@ -405,7 +405,7 @@
    "mk": "total",
    "side": "under",
    "line": 48.5,
-   "price": -123.0,
+   "price": -121.0,
    "edge": 3.2,
    "ev": null,
    "units": 0.0,
@@ -465,7 +465,7 @@
    "mk": "total",
    "side": "over",
    "line": 51.5,
-   "price": -116.0,
+   "price": -114.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -486,11 +486,11 @@
    "state": "off"
   },
   "2026_15_DET_MIN": {
-   "mk": "spread",
-   "side": "home",
-   "line": 4.5,
-   "price": -112.0,
-   "edge": 2.4,
+   "mk": "total",
+   "side": "over",
+   "line": 44.5,
+   "price": -121.0,
+   "edge": 3.4,
    "ev": null,
    "units": 0.0,
    "home": "MIN",
@@ -500,9 +500,9 @@
   "2026_15_NE_KC": {
    "mk": "total",
    "side": "over",
-   "line": 38.5,
-   "price": -105.0,
-   "edge": 4.6,
+   "line": 37.5,
+   "price": -123.0,
+   "edge": 5.6,
    "ev": null,
    "units": 0.0,
    "home": "KC",
@@ -562,16 +562,16 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 9672,
+  "snapshots": 9684,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 3848,
-    "clvRet": -0.0321,
-    "clvT": -24.83,
+    "clvN": 3855,
+    "clvRet": -0.0322,
+    "clvT": -24.93,
     "clv": 0.32,
     "beat": 0.345,
-    "still": 0.532
+    "still": 0.533
    },
    {
     "when": "6-24h",
@@ -2978,7 +2978,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-16T12:33:10Z",
+ "checked": "2026-12-16T14:17:20Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
