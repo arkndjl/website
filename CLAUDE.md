@@ -626,6 +626,9 @@
 - Failed Dec 7, nothing shipped: who trades up (extra picks t 2.14, habit 2.04, short of Holm) and which picks are moved up to
   (retest `nfl_trade_who_where`); positional need in NBA and NHL round 1 picks (`nba_nhl_need_pick`). The mock's round 2 and round 7
   trade counts run short of real drafts over eight simulated orders (`nfl_mock_trade_counts_late`).
+- Free agent money (Dec 17, `scripts/research/fa_invest_dec17/`, `prereg.md` first): the need score already counts a room's pay, and new-club FA money
+  the offseason before failed as a term past it (rounds 1-3 t -0.52, the fitted sign positive; round 1 t -2.76; retest `nfl_mock_fa_investment`).
+  First-round picks land at a room that took such money as often as the draft mix or more (z 2.34 at the top cut).
 - `node scripts/gfx_terms/render.mjs` fills gfx.js's Hugo tags itself; a new tag in gfx.js needs a line there.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
