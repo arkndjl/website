@@ -1,0 +1,176 @@
+{
+ "asof": "2026-12-17",
+ "seasons": [
+  2016,
+  2025
+ ],
+ "tests": {
+  "D1": {
+   "what": "XV a 60 snaps over the average regular against rXP/60, qualified players",
+   "target": "weeks 1-9 rate x weeks 10+ snaps -> weeks 10+ team margin, held-out R2, 2018-25",
+   "before": 0.379,
+   "after": 0.508,
+   "t": -5.39,
+   "better": 8,
+   "of": 8,
+   "all": {
+    "before": 0.3763,
+    "after": 0.5812,
+    "t": -6.71,
+    "better": 8
+   },
+   "avRate": {
+    "qualified": 0.2517,
+    "all": 0.2279
+   },
+   "yearToYear": {
+    "rxp": 0.425,
+    "xv60": 0.349,
+    "av": 0.487,
+    "n": 3556,
+    "byGroup": {
+     "rxp": {
+      "QB": 0.504,
+      "RB": 0.366,
+      "WR": 0.514,
+      "TE": 0.566,
+      "OL": 0.338,
+      "DL": 0.523,
+      "LB": 0.301,
+      "DB": 0.22
+     },
+     "xv60": {
+      "QB": 0.467,
+      "RB": 0.198,
+      "WR": 0.387,
+      "TE": 0.367,
+      "OL": 0.24,
+      "DL": 0.499,
+      "LB": 0.223,
+      "DB": 0.143
+     }
+    }
+   },
+   "pHolm": 0.0,
+   "result": "pass"
+  },
+  "P1": {
+   "what": "pXP/60 by component (the shipped form on the AV part and the XV part, then .6 / .4)",
+   "target": "next season's rXP/60, weighted MSE, one target season out, 2016-24",
+   "before": 0.2451,
+   "after": 0.2438,
+   "t": -3.35,
+   "better": 9,
+   "of": 9,
+   "tQual": -2.0,
+   "byGroup": {
+    "QB": {
+     "base": 1.0869,
+     "after": 1.0885,
+     "t": 0.32
+    },
+    "RB": {
+     "base": 0.7844,
+     "after": 0.7643,
+     "t": -3.36
+    },
+    "WR": {
+     "base": 0.3002,
+     "after": 0.2987,
+     "t": -1.62
+    },
+    "TE": {
+     "base": 0.1772,
+     "after": 0.1731,
+     "t": -3.46
+    },
+    "OL": {
+     "base": 0.0313,
+     "after": 0.0312,
+     "t": -0.64
+    },
+    "DL": {
+     "base": 0.171,
+     "after": 0.1715,
+     "t": 1.39
+    },
+    "LB": {
+     "base": 0.1986,
+     "after": 0.1993,
+     "t": 1.12
+    },
+    "DB": {
+     "base": 0.2466,
+     "after": 0.2459,
+     "t": -2.53
+    }
+   },
+   "guard": {
+    "what": "predict team, held-out R2, 2018-24 pairs",
+    "before": 0.2436,
+    "after": 0.2446,
+    "t": -0.3,
+    "better": 3,
+    "of": 7
+   },
+   "served": {
+    "what": "the fit script's own step on the board's rows (XV on the shipped weights), data/nfl_rate_fit.json",
+    "before": 0.2149,
+    "after": 0.2143,
+    "t": -1.92,
+    "better": 8,
+    "of": 9,
+    "form": "marcelM"
+   },
+   "pHolm": 0.0012,
+   "result": "pass",
+   "shipped": false
+  },
+  "P2": {
+   "what": "pXP/60 season weights by group",
+   "target": "next season's rXP/60, weighted MSE, one target season out, 2016-24",
+   "before": 0.2451,
+   "after": 0.2455,
+   "t": 0.83,
+   "better": 3,
+   "of": 9,
+   "pHolm": 0.7967,
+   "result": "fail"
+  },
+  "P3": {
+   "what": "kickers and punters: three seasons at 1 / .7 / .5 against the one-season shrink",
+   "target": "next season's points over expected a play, weighted MSE, 30+ plays, 2016-24",
+   "before": 0.00896,
+   "after": 0.00886,
+   "zero": 0.00937,
+   "t": -1.04,
+   "better": 6,
+   "of": 9,
+   "pairs": 482,
+   "kick": {
+    "zero": 0.01367,
+    "shrink1": 0.01336,
+    "marcel3": 0.01332,
+    "tShrinkVsZero": -1.15,
+    "t": -0.21,
+    "r": {
+     "oneSeason": 0.113,
+     "threeSeasons": 0.145
+    }
+   },
+   "punt": {
+    "zero": 0.00448,
+    "shrink1": 0.00397,
+    "marcel3": 0.00378,
+    "tShrinkVsZero": -3.63,
+    "t": -1.62,
+    "r": {
+     "oneSeason": 0.269,
+     "threeSeasons": 0.235
+    }
+   },
+   "pHolm": 0.2983,
+   "result": "fail"
+  }
+ }
+}
