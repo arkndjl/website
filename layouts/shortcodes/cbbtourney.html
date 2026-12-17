@@ -8,6 +8,7 @@
 {{- range .power }}{{ if .nc }}{{ $rows = $rows | append . }}{{ end }}{{ end -}}
 {{- with $rows -}}
 {{- partial "wintable-open.html" (dict "title" (printf "%s :: %v simulated seasons" ($.Get "title" | default "tournament odds") $d.tourney.sims) "icon" "basketball" "filter" "Conf" "tab" ($.Get "tab") "gfxCols" "Team,Conf,Bid,Seed,S16,F4,Champ" "gfxDate" (lower ((time $d.asof).Format "Jan 2, 2006")) "gfxMax" "25") -}}
+{{- $wab := false }}{{ range $rows }}{{ if isset .nc "wab" }}{{ $wab = true }}{{ end }}{{ end -}}
 <table class="cfb__table tstick">
   <thead><tr>
     <th title="ARK Ranking">RK</th><th>Team</th><th title="conference">Conf</th>
@@ -16,6 +17,7 @@
     <th title="P(reach the Sweet 16)">S16</th>
     <th title="P(reach the Final Four)">F4</th>
     <th title="P(win the national title)">Champ</th>
+    {{- if $wab }}<th title="wins above bubble: wins so far minus the wins the 45th-rated team would expect against the same schedule">WAB</th><th title="Quadrant 1 wins so far: over the top 30 at home, the top 50 on a neutral floor, and the top 75 on the road, by ARK rank">Q1</th>{{ end }}
   </tr></thead>
   <tbody>
   {{- range sort (sort $rows "nc.champ" "desc") "nc.bid" "desc" }}
@@ -29,6 +31,8 @@
     {{- partial "inline/cbbt-pct.html" $n.s16 }}
     {{- partial "inline/cbbt-pct.html" $n.f4 }}
     {{- partial "inline/cbbt-pct.html" $n.champ }}
+    {{- if $wab }}{{ if isset $n "wab" }}
+    <td class="cfb__num" data-v="{{ $n.wab }}">{{ partial "num.html" (slice "%+.1f" (float $n.wab)) }}</td><td class="cfb__num" data-v="{{ $n.q1 }}">{{ $n.q1 }}</td>{{ else }}<td class="cfb__num" data-v=""><span class="cfb__dim">—</span></td><td class="cfb__num" data-v=""><span class="cfb__dim">—</span></td>{{ end }}{{ end }}
   </tr>
   {{- end }}
   </tbody>
