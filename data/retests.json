@@ -4658,6 +4658,42 @@
    "trigger": "2023-24 and 2024-25 goalie-seasons reach their third season on (2026-27 on file)",
    "gate": "the column fit on 2010-23 (data/nhl_exit_fit.json as of Dec 15 2026) scored on goalie-seasons 2024 and 2025: worst of five bins within its drawn 95th percentile, log loss under the flat rate at t <= -2; a fail takes the goalie column down",
    "run_hint": "scripts/research/sweep_nov19/methods/hurdle_nhl_grid.py (il check), static/data/nhl-war/<S>.json"
+  },
+  {
+   "key": "xps_nfl",
+   "t": "XPS: NFL points a 60 snaps over the position average, from per-snap advanced parts and the on-field ridge",
+   "sp": [
+    "NFL"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "failed Dec 17 2026 (scripts/research/xps_dec17/): held out 2022-25 against pXP/60, player next-season on-field read .253 to .255 x 10^4 (t -0.85), team next-season EPA margin R2 .218 to .172 (t +1.16); weights on next-season plays and a market part both worse; XPS added to pXP/60 t -1.92 player, +0.11 team",
+   "after": "nfl:champ:2027",
+   "lag": 30,
+   "due": "2027-03-15",
+   "est": 1,
+   "trigger": "nflverse posts the 2026 participation and PFR files: 2026 is a held-out season none of the three rounds read, and FTN charting parts (2022 on: catchable, contested, out of pocket, blitzers) can be tuned on 2023-25",
+   "gate": "prereg.md G1 and G2 on the 2026 pairs alone and pooled 2022-26: beats pXP/60 on either at t <= -2, worse on neither past +1",
+   "run_hint": "scripts/research/xps_dec17/build.py --lam, plays.py, fit.py (add 2026 to YEARS and HELD)"
+  },
+  {
+   "key": "xps_cfb",
+   "t": "XPS for CFB QBs, RBs, WRs and TEs (per-play parts, shrunk, weights on next-season team offense)",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17 2026: QB tied pSV/60 (t -0.02); RB beat raw EPA a carry (t -2.67) and tied a Marcel shrink of it (t -0.69); WR and TE not run (target ids complete only from 2025)",
+   "after": "cfb:champ:2028",
+   "lag": 30,
+   "due": "2028-02-20",
+   "est": 1,
+   "trigger": "three seasons of complete target ids (2025-27) for the receiver parts, and 2026-27 as held-out seasons for QB and RB",
+   "gate": "next-season EPA a play, QB against pSV/60, RB against the Marcel shrink on EPA a carry, WR and TE against the same shrink on EPA a target, t <= -2",
+   "run_hint": "scripts/research/xps_dec17/cfb.py"
   }
  ]
 }
