@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-17",
-"n":273,
+"n":276,
 "count":{
 "watching":3,
 "done":2,
@@ -9,7 +9,7 @@
 "shipped":9,
 "due":9,
 "data":1,
-"waiting":244
+"waiting":247
 },
 "next":[
 "understat_return",
@@ -190,6 +190,7 @@
 "gate":"No gate: store the params each block was fit on and stop build() when they differ from params.",
 "due":"2026-12-14",
 "est":0,
+"issue":1747,
 "state":"due"
 },
 {
@@ -206,6 +207,7 @@
 "gate":"next-season WAR error t <= -2 leaving one season out, worse on none past 1",
 "due":"2026-12-15",
 "est":0,
+"issue":1745,
 "state":"due"
 },
 {
@@ -222,6 +224,7 @@
 "gate":"soccer_players.py --fit with the rate in FEATS: held-out error lower with it than without (the fit's own rule), then every model that reads GAR through its own gate",
 "due":"2026-12-15",
 "est":0,
+"issue":1746,
 "state":"due"
 },
 {
@@ -239,6 +242,7 @@
 "gate":"walk-forward, held at real asks; no pick unless profit holds at the ask",
 "due":"2026-12-15",
 "est":1,
+"issue":1744,
 "state":"due"
 },
 {
@@ -275,6 +279,7 @@
 "gate":"winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus",
 "due":"2026-12-16",
 "est":0,
+"issue":1750,
 "state":"due"
 },
 {
@@ -291,6 +296,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -308,6 +314,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -364,6 +371,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across classes means the map is refit on the live arithmetic, which ships if the top-64 squared error is better at t <= -2 with the class held out and the forward classes (2016-19) agree in sign",
 "due":"2026-12-16",
 "est":0,
+"issue":1754,
 "state":"due"
 },
 {
@@ -406,6 +414,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -1630,6 +1639,38 @@
 "pr":1398
 },
 "state":"shipped"
+},
+{
+"key":"xps_nfl",
+"t":"XPS: NFL points a 60 snaps over the position average, from per-snap advanced parts and the on-field ridge",
+"sp":[
+"NFL"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"failed Dec 17 2026 (scripts/research/xps_dec17/): held out 2022-25 against pXP/60, player next-season on-field read .253 to .255 x 10^4 (t -0.85), team next-season EPA margin R2 .218 to .172 (t +1.16); weights on next-season plays and a market part both worse; XPS added to pXP/60 t -1.92 player, +0.11 team",
+"trigger":"nflverse posts the 2026 participation and PFR files: 2026 is a held-out season none of the three rounds read, and FTN charting parts (2022 on: catchable, contested, out of pocket, blitzers) can be tuned on 2023-25",
+"gate":"prereg.md G1 and G2 on the 2026 pairs alone and pooled 2022-26: beats pXP/60 on either at t <= -2, worse on neither past +1",
+"due":"2027-03-16",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"xps_pxp_merge",
+"t":"pXP/60 + XPS for WRs and OL (Noah's call to merge, then his call to wait, Dec 17 2026)",
+"sp":[
+"NFL"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"failed Dec 17 2026 (scripts/research/xps_dec17/merge.py, merge_g2.py): on pXP/60's own target, next-season rXP/60, WR .3414 to .3432 (t +0.62) with XPS of the same season and .3430 (t +1.06) with last season's, OL flat (t -0.19, -0.31); on next-season on-field read the same-season XPS helps (WR t -2.33, OL t -2.31) and last season's does not (WR t -0.43, OL t +1.83). A live in-season board only has last season's",
+"trigger":"nflverse posts the 2026 participation file: the offseason pXP/60 can read same-season XPS, and 2026 is a held-out season the merge never saw",
+"gate":"pXP/60 + c x XPS (c fit on earlier pairs) against pXP/60 on 2026 pairs and pooled 2022-26, on next-season rXP/60 and on next-season on-field read: t <= -2 on either, worse on neither past +1",
+"due":"2027-03-16",
+"est":1,
+"state":"waiting"
 },
 {
 "key":"esea_official_maps",
@@ -4370,6 +4411,22 @@
 "was":"untestable: no season-by-season FV before the 2025 board",
 "trigger":"two season-end FV vintages on file (2026 and 2027 boards, scripts/data/snaps board vintages)",
 "gate":"scripts/research/team_years_nov28/prereg.md D1 form on FV: squared error lower than the class means, t >= 2 clustered by team, every season but one; then the team chain no worse (t > -1)",
+"due":"2028-02-23",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"xps_cfb",
+"t":"XPS for CFB QBs, RBs, WRs and TEs (per-play parts, shrunk, weights on next-season team offense)",
+"sp":[
+"CFB"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026: QB tied pSV/60 (t -0.02); RB beat raw EPA a carry (t -2.67) and tied a Marcel shrink of it (t -0.69); WR and TE not run (target ids complete only from 2025)",
+"trigger":"three seasons of complete target ids (2025-27) for the receiver parts, and 2026-27 as held-out seasons for QB and RB",
+"gate":"next-season EPA a play, QB against pSV/60, RB against the Marcel shrink on EPA a carry, WR and TE against the same shrink on EPA a target, t <= -2",
 "due":"2028-02-23",
 "est":1,
 "state":"waiting"
