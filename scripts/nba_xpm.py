@@ -12,7 +12,7 @@ value on held-out seasons.
 
   python3 scripts/nba_xpm.py 2010 2026     # seasons from..to (end year: 2026 = 2025-26)
   python3 scripts/nba_xpm.py --current     # the season in progress, for the daily refresh
-  python3 scripts/nba_xpm.py --shrink      # recompute pXPM (sxpm, PXPM_*) and the Nov 4 shrink (sx0) in every published file
+  python3 scripts/nba_xpm.py --shrink      # recompute pXPM (sxpm, PXPM_*), its spread (sxsd) and the Nov 4 shrink (sx0) in every published file
   python3 scripts/nba_xpm.py --team [season ...] # add the team-adjusted rXPM (txpm) to published files
   python3 scripts/nba_xpm.py --badges      # recompute the predictive badges (bdg, scripts/nba_badges.py) in every published file
 
@@ -338,12 +338,27 @@ def dboard(p):
     return p['tdxpm'] if p.get('tdxpm') is not None else p['dxpm']
 
 
+_SD = []
+
+
+def pxpm_sd(w):
+    """the standard deviation of next season's XPM around pXPM for a player with w weighted minutes behind it
+    (data/nba_pxpm_interval.json, fit by scripts/nba_pxpm_interval.py: held out, a spread by sample beat one spread for
+    everyone on log loss, t -3.84, 14 of 15 pairs, and its 80% range covered .80 / .80 / .82 by band of w); None with no file"""
+    if not _SD:
+        fn = os.path.join(ROOT, 'data', 'nba_pxpm_interval.json')
+        _SD.append(json.load(open(fn)) if os.path.exists(fn) else None)
+    f = _SD[0]
+    return round(math.sqrt(f['c0'] + f['c1'] * f['K'] / (f['K'] + w)), 2) if f else None
+
+
 def pxpm(p, games, hist):
     """sets sxpm / soxpm / sdxpm (pXPM, next season's XPM) and sx0 / sdx0 (the Nov 4 shrink, what the award and
     breakout fits were trained on) on a player row. hist: (pxpm_hist(season), shrink_prior(season))"""
     (H, cv), pri = hist
     if p.get('pr') or p.get('xpm') is None or p.get('oxpm') is None:
         p['sxpm'], p['soxpm'], p['sdxpm'] = p.get('xpm'), p.get('oxpm'), p.get('dxpm'); p['sx0'], p['sdx0'] = p.get('xpm'), p.get('dxpm')
+        p.pop('sxsd', None)
         return p
     q = shrink(dict(p), games, pri); p['sx0'], p['sdx0'] = q['sxpm'], q['sdxpm']
     m = p['mp']; lm = math.log(1 + m * 82 / max(games, 1) / 100)
@@ -357,6 +372,8 @@ def pxpm(p, games, hist):
     ag = PXPM_AGE * cv(p['age'] + 1) if cv and p.get('age') else 0.0
     so, sd = out[0] + ag * .75, out[1] + ag * .25           # the research added aging to the total; split as the role mean
     p['soxpm'], p['sdxpm'] = r1(so), r1(sd); p['sxpm'] = r1(so + sd)
+    sx = pxpm_sd(sum(w * r[0] for w, r in rows))             # the spread of next season's XPM around it, by sample
+    if sx is not None: p['sxsd'] = sx
     return p
 
 
