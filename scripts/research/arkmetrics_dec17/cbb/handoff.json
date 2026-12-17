@@ -1,0 +1,1147 @@
+{
+ "sport": "CBB",
+ "metrics": [
+  {
+   "m": "XPM (rXPM)",
+   "g": "rXPM (CBB)",
+   "kind": "descriptive",
+   "unit": "rate",
+   "level": "player",
+   "test": "who sat out, net: game adjusted efficiency against who played, R2 held out a season at a time, 2017-2026",
+   "v": 0.0734,
+   "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.net",
+   "public": [
+    {
+     "name": "GBPM",
+     "v": 0.0717,
+     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.net.GBPM"
+    },
+    {
+     "name": "BPM (next-season team net R2, shrunk the same)",
+     "v": 0.6471,
+     "src": "data/cbb_side_research.json:ship.net.BPM.team"
+    }
+   ],
+   "note": "next-season team net R2 .6588 on the board form (data/cbb_side_research.json:ship.net.XPM.team); Nov 26 who sat out t 3.03 (data/cbb_xpm_research.json:rxpm3.sat.A.t)"
+  },
+  {
+   "m": "O-XPM",
+   "g": "O-XPM (CBB)",
+   "kind": "descriptive",
+   "unit": "rate",
+   "level": "player",
+   "test": "who sat out, offense, game-BPM half rated on the odd games and scored on the even games",
+   "v": 0.0367,
+   "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.offense",
+   "public": [
+    {
+     "name": "O-GBPM",
+     "v": 0.0288,
+     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.offense"
+    },
+    {
+     "name": "O-BPM shrunk (next-season team offense R2)",
+     "v": 0.565,
+     "src": "data/cbb_side_research.json:ship.o.BPM shrunk.team"
+    }
+   ],
+   "note": "trails O-BPM given the same shrink on next season's team offense, .547 against .565 (ship.o.XPM.team); that is a predictive test, where the pick is pXPM's offensive side (.636, data/cbb_pside_research.json:sides.o.pXPM.team)"
+  },
+  {
+   "m": "D-XPM",
+   "g": "D-XPM (CBB)",
+   "kind": "descriptive",
+   "unit": "rate",
+   "level": "player",
+   "test": "who sat out, defense, game-BPM half rated on the odd games and scored on the even games",
+   "v": 0.0303,
+   "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.defense",
+   "public": [
+    {
+     "name": "D-GBPM",
+     "v": 0.0287,
+     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.defense"
+    }
+   ],
+   "note": "on the full season the game-BPM half reads higher (.0379 against .0301, who_sat_out.defense) because a season game BPM has seen the game it is scored on; next-season team defense R2 .553 against BPM shrunk .551 (data/cbb_side_research.json:ship.d)"
+  },
+  {
+   "m": "VORX / WAA",
+   "g": "CBB VORX / WAA",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "player",
+   "test": "team wins from games and team VORX, leave one season out 2013-26, wins RMSE",
+   "v": 3.3478,
+   "src": "scripts/research/metric_audit_nov24/cbb/war_check.json:gbpm.heldRMSE",
+   "public": [
+    {
+     "name": "the same on BPM",
+     "v": 3.4412,
+     "src": "scripts/research/metric_audit_nov24/cbb/war_check.json:bpm.heldRMSE"
+    }
+   ],
+   "note": "scored on the game-BPM team totals rXPM carries; replacement by position since Nov 28 (retest cbb_vorx_level)"
+  },
+  {
+   "m": "Stat+",
+   "g": "Stat+ (CBB)",
+   "kind": "descriptive",
+   "unit": "grade",
+   "level": "player",
+   "test": "a rescale of XPM within position (100 + 25 z); no test of its own",
+   "v": null,
+   "src": "",
+   "public": [],
+   "note": "next-season team R2 of the BPM form .662 (scripts/research/metric_audit_nov24/cbb/results.json)"
+  },
+  {
+   "m": "Game Score",
+   "g": "Game Score",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "player",
+   "test": "team margin in the game from the sum of its players, slope fit on the other seasons, 2017-2026",
+   "v": 0.5817,
+   "src": "scripts/research/arkmetrics_dec17/cbb/results.json:S1.margin_r2",
+   "public": [
+    {
+     "name": "points",
+     "v": 0.3855,
+     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:S1.margin_r2.points"
+    }
+   ],
+   "note": "odd / even game reliability .869 (S1.reliability_odd_even); the game-BPM count (gVORX) tied it on margin (.580) and lost on the win (log loss .4627 against .4467)"
+  },
+  {
+   "m": "Standouts (XPM over x)",
+   "g": "Standouts (CBB)",
+   "kind": "descriptive",
+   "unit": "rate",
+   "level": "player",
+   "test": "a difference of two tested numbers (XPM to date minus preseason xXPM); no test of its own",
+   "v": null,
+   "src": "",
+   "public": [],
+   "note": ""
+  },
+  {
+   "m": "pXPM",
+   "g": "pXPM (CBB)",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "player",
+   "test": "next-season team rating from returners, walk-forward 2012-25, team R2",
+   "v": 0.7457,
+   "src": "data/cbb_xpm_research.json:pxpm2.teamR2",
+   "public": [
+    {
+     "name": "BPM",
+     "v": 0.6425,
+     "src": "data/cbb_xpm_research.json:pxpm2.bpm.teamR2"
+    }
+   ],
+   "note": "by side it leads every public half (data/cbb_pside_research.json:sides); a top-end term failed today (P1)"
+  },
+  {
+   "m": "xXPM",
+   "g": "xXPM",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "player",
+   "test": "whole-roster next-season team R2 (returners on pXPM, newcomers on the freshman and transfer lines)",
+   "v": 0.7348,
+   "src": "data/cbb_xpm_research.json:xbpm.teamR2",
+   "public": [
+    {
+     "name": "BPM",
+     "v": 0.6425,
+     "src": "data/cbb_xpm_research.json:pxpm.bpm.teamR2"
+    }
+   ],
+   "note": "the Nov 26 refit on the rXPM target read .7768 (scripts/research/xpm_swap_nov26/README.md)"
+  },
+  {
+   "m": "Next",
+   "g": "pXPM (CBB)",
+   "kind": "predictive",
+   "unit": "count",
+   "level": "player",
+   "test": "next-season VORX at 31 games, walk-forward 2016-26, RMSE (this season carried forward .5767, the roster row alone .5169)",
+   "v": 0.512,
+   "src": "data/cbb_next_fit.json:summary.M2.all.rmse",
+   "public": [
+    {
+     "name": "this season's VORX carried forward",
+     "v": 0.5767,
+     "src": "data/cbb_next_fit.json:summary.flat.all.rmse"
+    }
+   ],
+   "note": "the target is VORX on rXPM since Nov 26, so the Nov 24 open item is closed; the position lines wait on retest cbb_next_pos"
+  },
+  {
+   "m": "roster prior",
+   "g": "CBB rating",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "team",
+   "test": "next-season team rating, walk-forward, team R2 with pXPM for last season's BPM",
+   "v": 0.7647,
+   "src": "data/cbb_xpm_research.json:roster.teamR2",
+   "public": [
+    {
+     "name": "Barttorvik rating a season on",
+     "v": 0.684,
+     "src": "scripts/research/metric_audit_nov24/cbb/README.md"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "m": "ARK Ranking",
+   "g": "ARK Ranking",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "team",
+   "test": "lined-game margin MAE from ranks alone, 2015-16 to 2025-26",
+   "v": 9.0095,
+   "src": "data/cbb_vs_public_research.json:ranks.from2016.all.ark.mae",
+   "public": [
+    {
+     "name": "KenPom",
+     "v": 9.0741,
+     "src": "data/cbb_vs_public_research.json:ranks.from2016.all.kenpom.mae"
+    },
+    {
+     "name": "Barttorvik",
+     "v": 9.1183,
+     "src": "data/cbb_vs_public_research.json:ranks.from2016.all.barttorvik.mae"
+    },
+    {
+     "name": "ESPN BPI",
+     "v": 9.1404,
+     "src": "data/cbb_vs_public_research.json:ranks.from2016.all.espnBpi.mae"
+    }
+   ],
+   "note": "the closing line reads lower on the same games (data/cbb_vs_public_research.json:ranks.from2016.all.close.mae)"
+  },
+  {
+   "m": "WAB",
+   "g": "NCAA tournament odds",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "team",
+   "test": "held-out at-large log loss of the committee model on WAB alone, a season at a time, 2015-26",
+   "v": 0.056,
+   "src": "data/cbb_tourney_fit.json:selection.tests.WAB only.llTopk",
+   "public": [
+    {
+     "name": "the rating alone",
+     "v": 0.1043,
+     "src": "data/cbb_tourney_fit.json:selection.tests.rating only.llTopk"
+    }
+   ],
+   "note": "computed on our ratings (cbb_tourney.Season.resume); now a column beside the rating"
+  },
+  {
+   "m": "FV",
+   "g": "CBB FV model",
+   "kind": "predictive",
+   "unit": "grade",
+   "level": "player",
+   "test": "its own backtests (not touched: audited Dec 2, Dec 7, Dec 8)",
+   "v": null,
+   "src": "data/cbb_fit.json",
+   "public": [],
+   "note": "target Peak XPM (CBB scale)"
+  },
+  {
+   "m": "Returning / talent",
+   "g": "Returning / talent (CBB)",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "team",
+   "test": "talent = mean xXPM and FV of the top eight; returning = shares of last season's minutes and VORX",
+   "v": null,
+   "src": "",
+   "public": [],
+   "note": "returning minutes and VORX are descriptive facts shown on a predictive tab; no held-out number of their own"
+  }
+ ],
+ "contexts": [
+  {
+   "id": "season_total",
+   "pick": "VORX",
+   "g": "CBB VORX / WAA",
+   "also": [
+    "WAA"
+   ],
+   "test": "team wins from team VORX, leave one season out, RMSE 3.348 against 3.441 on BPM",
+   "v": 3.3478,
+   "src": "scripts/research/metric_audit_nov24/cbb/war_check.json:gbpm.heldRMSE",
+   "where": [
+    "college-basketball#VORX/XPM leaders (any minutes)",
+    "college-basketball#all-time players",
+    "conviction awards"
+   ]
+  },
+  {
+   "id": "season_rate",
+   "pick": "XPM",
+   "g": "rXPM (CBB)",
+   "also": [
+    "Stat+"
+   ],
+   "test": "who sat out, net, R2 .0734 against GBPM .0717 (10 of 10 seasons)",
+   "v": 0.0734,
+   "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.net",
+   "where": [
+    "college-basketball#VORX/XPM leaders (qualified)",
+    "college-basketball#stats",
+    "depth chart card"
+   ]
+  },
+  {
+   "id": "side_off",
+   "pick": "O-XPM",
+   "g": "O-XPM (CBB)",
+   "also": [],
+   "test": "who sat out, offense, even games on odd-game ratings, .0367 against O-GBPM .0288; trails O-BPM shrunk the same on next season's offense (.547 against .565)",
+   "v": 0.0367,
+   "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.offense",
+   "where": [
+    "college-basketball#VORX/XPM leaders",
+    "college-basketball#stats"
+   ]
+  },
+  {
+   "id": "side_def",
+   "pick": "D-XPM",
+   "g": "D-XPM (CBB)",
+   "also": [],
+   "test": "who sat out, defense, even games on odd-game ratings, .0303 against D-GBPM .0287",
+   "v": 0.0303,
+   "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.defense",
+   "where": [
+    "college-basketball#VORX/XPM leaders",
+    "college-basketball#stats"
+   ]
+  },
+  {
+   "id": "single_game",
+   "pick": "Game Score",
+   "g": "Game Score",
+   "also": [
+    "gBPM"
+   ],
+   "test": "team margin in the game from the sum of its players, held-out R2 .582 (the game-BPM count .580, points .386)",
+   "v": 0.5817,
+   "src": "scripts/research/arkmetrics_dec17/cbb/results.json:S1.margin_r2",
+   "where": [
+    "college-basketball#top performers"
+   ]
+  },
+  {
+   "id": "career",
+   "pick": "VORX",
+   "g": "CBB VORX / WAA",
+   "also": [],
+   "test": "as season_total",
+   "v": 3.3478,
+   "src": "scripts/research/metric_audit_nov24/cbb/war_check.json:gbpm.heldRMSE",
+   "where": [
+    "college-basketball#all-time players"
+   ]
+  },
+  {
+   "id": "rookies_now",
+   "pick": "XPM over x",
+   "g": "Standouts (CBB)",
+   "also": [
+    "XPM",
+    "FV"
+   ],
+   "test": "no test of its own (XPM to date minus the preseason xXPM)",
+   "v": null,
+   "src": "",
+   "where": [
+    "college-basketball#standouts",
+    "college-basketball#true freshmen (FV first, a board subset)"
+   ]
+  },
+  {
+   "id": "next_game",
+   "pick": "pXPM",
+   "g": "pXPM (CBB)",
+   "also": [
+    "xXPM for newcomers"
+   ],
+   "test": "rest-of-season game BPM, prior = preseason pXPM, MSE 7.347 to 6.540 (t 17.2)",
+   "v": 6.5401,
+   "src": "scripts/research/ctx_nov27/cbb/r1.json:mse_cand",
+   "where": [
+    "predictive awards (games left)",
+    "player game projections"
+   ]
+  },
+  {
+   "id": "next_season",
+   "pick": "pXPM",
+   "g": "pXPM (CBB)",
+   "also": [
+    "xXPM (whole roster)",
+    "Next (count)"
+   ],
+   "test": "next-season team R2 from returners, walk-forward, .7457 against BPM .6425",
+   "v": 0.7457,
+   "src": "data/cbb_xpm_research.json:pxpm2.teamR2",
+   "where": [
+    "college-basketball#pXPM",
+    "college-basketball#portal",
+    "college-basketball#board (xXPM)",
+    "transfer watch",
+    "team builder"
+   ]
+  },
+  {
+   "id": "multi_year",
+   "pick": "roster chain on pXPM",
+   "g": "team builder",
+   "also": [],
+   "test": "roster chain one to three seasons out, passed (t 5.88 at one season)",
+   "v": 5.88,
+   "src": "data/team_years_fit.json:cbb.h.1.t",
+   "where": [
+    "college-basketball#team builder"
+   ]
+  },
+  {
+   "id": "prospect",
+   "pick": "FV",
+   "g": "CBB FV model",
+   "also": [
+    "NBA%",
+    "xXPM"
+   ],
+   "test": "its own backtests, not rescored here",
+   "v": null,
+   "src": "data/cbb_fit.json",
+   "where": [
+    "college-basketball#board",
+    "college-basketball#draft board",
+    "college-basketball#mock draft",
+    "classes"
+   ]
+  },
+  {
+   "id": "depth",
+   "pick": "pXPM",
+   "g": "Backup watch / xGap",
+   "also": [],
+   "test": "backup grade on the pXPM board form, Nov 26 (t 45 to 64)",
+   "v": null,
+   "src": "scripts/research/xpm_swap_nov26/README.md",
+   "where": [
+    "college-basketball#depth chart",
+    "college-basketball#backup watch"
+   ]
+  },
+  {
+   "id": "award_odds",
+   "pick": "voter models on BPM, games left on pXPM",
+   "g": "Award odds",
+   "also": [],
+   "test": "the voter models stayed on BPM (rXPM t -1.5 to .4); the games-left rate on pXPM, MSE 7.347 to 6.345 at K 600",
+   "v": 6.3451,
+   "src": "scripts/research/ctx_nov27/cbb/r1.json:grid_cand.600",
+   "where": [
+    "college-basketball#predictive awards"
+   ]
+  },
+  {
+   "id": "market_value",
+   "pick": "xNIL on xXPM",
+   "g": "xNIL / yNIL / zNIL",
+   "also": [
+    "DECT"
+   ],
+   "test": "minutes x (xXPM + 3) at the position price; not rescored here",
+   "v": null,
+   "src": "data/cbb_market_fit.json",
+   "where": [
+    "college-basketball#NIL"
+   ]
+  },
+  {
+   "id": "team_resume",
+   "pick": "WAB",
+   "g": "NCAA tournament odds",
+   "also": [
+    "Rec",
+    "Q1 wins"
+   ],
+   "test": "held-out at-large log loss on WAB alone .056 against the rating alone .104 (t -11.9, 11 of 11 seasons)",
+   "v": 0.056,
+   "src": "data/cbb_tourney_fit.json:selection.tests.WAB only.llTopk",
+   "where": [
+    "college-basketball#ARK Ranking (WAB column)",
+    "college-basketball#tournament odds (WAB, Q1)",
+    "standings#CBB standings"
+   ]
+  },
+  {
+   "id": "team_units",
+   "pick": "adjusted offense and defense",
+   "g": "Rtg+ / Off+ / Def+",
+   "also": [],
+   "test": "not rescored here",
+   "v": null,
+   "src": "",
+   "where": [
+    "college-basketball#offense",
+    "college-basketball#defense"
+   ]
+  },
+  {
+   "id": "team_strength",
+   "pick": "ARK Ranking",
+   "g": "ARK Ranking",
+   "also": [
+    "CBB rating"
+   ],
+   "test": "lined-game margin MAE from ranks, 9.009 against KenPom 9.074 and Barttorvik 9.118; the close reads 8.824 on the same games",
+   "v": 9.0095,
+   "src": "data/cbb_vs_public_research.json:ranks.from2016.all.ark.mae",
+   "where": [
+    "college-basketball#ARK Ranking",
+    "college-basketball#games"
+   ]
+  },
+  {
+   "id": "team_season",
+   "pick": "season odds and tournament odds",
+   "g": "NCAA tournament odds",
+   "also": [
+    "Season odds"
+   ],
+   "test": "committee on rating + WAB, at-large log loss .0549",
+   "v": 0.0549,
+   "src": "data/cbb_tourney_fit.json:selection.tests.rating + WAB.llTopk",
+   "where": [
+    "college-basketball#season odds",
+    "college-basketball#tournament odds",
+    "college-basketball#bracket"
+   ]
+  },
+  {
+   "id": "team_future",
+   "pick": "roster prior",
+   "g": "CBB rating",
+   "also": [
+    "team talent",
+    "team builder"
+   ],
+   "test": "next-season team R2 .7647 with pXPM in the prior",
+   "v": 0.7647,
+   "src": "data/cbb_xpm_research.json:roster.teamR2",
+   "where": [
+    "college-basketball#team talent",
+    "college-basketball#returning",
+    "college-basketball#team builder",
+    "ARK Ranking Prior column"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "board (all)",
+   "ctx": "P",
+   "sort": "FV",
+   "lead": "FV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cbbboard.html",
+   "note": "FV key, xXPM and XPM beside it"
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "board (international)",
+   "ctx": "P",
+   "sort": "FV",
+   "lead": "FV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cbbintl.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "leaders > VORX/XPM leaders",
+   "ctx": "D",
+   "sort": "XPM (qualified) / VORX (any minutes)",
+   "lead": "XPM, O-XPM, D-XPM, VORX",
+   "verdict": "ok",
+   "file": "scripts/cbb_tabs.py:465",
+   "note": "flat board, qkey xpm"
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "leaders > pXPM",
+   "ctx": "P",
+   "sort": "pXPM",
+   "lead": "pXPM",
+   "verdict": "ok",
+   "file": "scripts/cbb_tabs.py:488",
+   "note": "Next (count), then last season's and this season's XPM after it"
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "leaders > stats",
+   "ctx": "D",
+   "sort": "XPM",
+   "lead": "XPM",
+   "verdict": "ok",
+   "file": "scripts/cbb_tabs.py:443",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "standouts",
+   "ctx": "D",
+   "sort": "XPM over x",
+   "lead": "XPM over x",
+   "verdict": "ok",
+   "file": "scripts/cbb_tabs.py:525",
+   "note": "the baseline is the preseason projection; a season-only lead (XPM up on last season) would leave out freshmen: Noah's open call from Nov 27 stands"
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "next up",
+   "ctx": "P",
+   "sort": "breakout odds",
+   "lead": "BO%",
+   "verdict": "ok",
+   "file": "scripts/next_up.py",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "true freshmen",
+   "ctx": "P",
+   "sort": "FV",
+   "lead": "FV",
+   "verdict": "ok",
+   "file": "scripts/rookies.py:516",
+   "note": "a board subset; XPM is a column"
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "awards > predictive",
+   "ctx": "P",
+   "sort": "award odds",
+   "lead": "odds",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/awards.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "awards > conviction",
+   "ctx": "D",
+   "sort": "season value",
+   "lead": "XPM / VORX season only",
+   "verdict": "ok",
+   "file": "scripts/awards.py",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "charts",
+   "ctx": "D/P",
+   "sort": "XPM with pXPM dashed",
+   "lead": "XPM",
+   "verdict": "ok",
+   "file": "scripts/charts_build.py:238",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "depth chart / backup watch",
+   "ctx": "P",
+   "sort": "depth order / xGap",
+   "lead": "pXPM grade",
+   "verdict": "ok",
+   "file": "scripts/backup_watch.py:454",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "lineups / on/off / lineup leaders",
+   "ctx": "D",
+   "sort": "net rating",
+   "lead": "net rating",
+   "verdict": "ok",
+   "file": "scripts/cbb_lineups.py",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "returning",
+   "ctx": "P",
+   "sort": "Ret Min%",
+   "lead": "Ret Min%",
+   "verdict": "ok",
+   "file": "scripts/cbb_tabs.py:703",
+   "note": "descriptive shares on a next-season tab"
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "top performers",
+   "ctx": "D",
+   "sort": "Game Score",
+   "lead": "Game Score",
+   "verdict": "ok",
+   "file": "scripts/cbb_tabs.py:563",
+   "note": "now backed by S1: the game-BPM count did not beat it"
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "ARK Ranking",
+   "ctx": "P",
+   "sort": "Rating",
+   "lead": "Rating",
+   "verdict": "fixed",
+   "file": "layouts/shortcodes/cbbpower.html:59",
+   "note": "WAB added after Rec (the descriptive team number beside the rating, never ahead of it); drawn once cbb_games_live has rerun"
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "season odds",
+   "ctx": "P",
+   "sort": "title odds",
+   "lead": "odds",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cbbsim.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "tournament odds",
+   "ctx": "P",
+   "sort": "Bid",
+   "lead": "Bid",
+   "verdict": "fixed",
+   "file": "layouts/shortcodes/cbbtourney.html:19",
+   "note": "WAB and Q1 wins added after Champ: the committee's own inputs"
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "units > offense / defense",
+   "ctx": "D",
+   "sort": "adjusted efficiency",
+   "lead": "Off / Def",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/teamunits.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "talent > team talent",
+   "ctx": "P",
+   "sort": "Talent (mean top-eight FV)",
+   "lead": "Talent",
+   "verdict": "ok",
+   "file": "scripts/cbb_tabs.py:713",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "portal",
+   "ctx": "P",
+   "sort": "pXPM",
+   "lead": "pXPM",
+   "verdict": "ok",
+   "file": "scripts/cbb_tabs.py:638",
+   "note": "last season's VORX and XPM after it"
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "team builder",
+   "ctx": "P",
+   "sort": "next-season strength",
+   "lead": "pXPM",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cbbbuilder.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "NIL",
+   "ctx": "P",
+   "sort": "xNIL",
+   "lead": "xNIL",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cbbnil.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "classes / class rankings",
+   "ctx": "P",
+   "sort": "FV / class score",
+   "lead": "FV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cbbrecruits.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "draft board / mock draft",
+   "ctx": "P",
+   "sort": "mock pick",
+   "lead": "Mock, Cons, FV",
+   "verdict": "ok",
+   "file": "scripts/cbb_tabs.py:603",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "all-time players",
+   "ctx": "D",
+   "sort": "VORX",
+   "lead": "VORX",
+   "verdict": "ok",
+   "file": "scripts/alltime.py",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-basketball",
+   "tab": "all-time FV / draft classes",
+   "ctx": "P at the time",
+   "sort": "FV",
+   "lead": "FV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/fvalltime.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-standings",
+   "tab": "CBB ranking / NCAA tourney",
+   "ctx": "P",
+   "sort": "Rating / Bid",
+   "lead": "Rating / Bid",
+   "verdict": "fixed",
+   "file": "content/arkboard-standings.md:49",
+   "note": "the same two shortcodes, so WAB shows there too"
+  }
+ ],
+ "gfx": [
+  {
+   "builder": "table GFX (rookies.html gfxCols)",
+   "mode": "VORX/XPM leaders",
+   "ctx": "D",
+   "lead": "XPM, then the ranked number, O-XPM, D-XPM",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "table GFX (rookies.html gfxCols)",
+   "mode": "pXPM",
+   "ctx": "P",
+   "lead": "pXPM, then XPM now",
+   "verdict": "ok",
+   "note": "the descriptive number sits beside the pick, not ahead"
+  },
+  {
+   "builder": "table GFX (rookies.html gfxCols)",
+   "mode": "top performers",
+   "ctx": "D",
+   "lead": "GmSc",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "table GFX (rookies.html gfxCols)",
+   "mode": "standouts",
+   "ctx": "D",
+   "lead": "XPM over x",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "table GFX (wintable)",
+   "mode": "ARK Ranking",
+   "ctx": "P",
+   "lead": "Rating, Rec, AP, Off, Def, Tempo",
+   "verdict": "ok",
+   "note": "WAB is on the page only; the card's gfxCols are unchanged (a shared 4:5 width)"
+  },
+  {
+   "builder": "table GFX (wintable)",
+   "mode": "tournament odds",
+   "ctx": "P",
+   "lead": "Bid, Seed, S16, F4, Champ",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "player card (pcPredCtx)",
+   "mode": "any CBB row",
+   "ctx": "D/P",
+   "lead": "FV plaque when the row has an FV column, the sorted number as the key tile",
+   "verdict": "open",
+   "note": "on the descriptive tabs (leaders, stats, standouts) the plaque is FV because the rows carry FV; top performers rows carry none, so Game Score takes the plaque. The plaque rule is the shared card's (CFB the same), so it is the lead's and Noah's call, not edited here"
+  },
+  {
+   "builder": "buildCbbPlan",
+   "mode": "team builder plan",
+   "ctx": "P",
+   "lead": "strength now and next season, rotation with P(on roster)",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "buildRCard",
+   "mode": "recruit card",
+   "ctx": "P",
+   "lead": "FV, IF NBA",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "buildDepth",
+   "mode": "depth chart",
+   "ctx": "D stats on a P order",
+   "lead": "VORX, Stat+",
+   "verdict": "ok",
+   "note": "fixed Nov 27"
+  },
+  {
+   "builder": "buildChart",
+   "mode": "chart",
+   "ctx": "D/P",
+   "lead": "XPM with pXPM dashed",
+   "verdict": "ok",
+   "note": ""
+  }
+ ],
+ "tests": [
+  {
+   "key": "S1",
+   "what": "single-game value from game BPM (gVORX) against Game Score",
+   "target": "team margin in the game from the sum of its players, R2",
+   "split": "leave one season out, 2017-2026",
+   "before": 0.5817,
+   "after": 0.5802,
+   "t": 0.17,
+   "k_n": "5/10",
+   "result": "fail",
+   "shipped": false
+  },
+  {
+   "key": "S2",
+   "what": "offensive team shift by usage in O-XPM",
+   "target": "who sat out, offense, R2",
+   "split": "leave one season out, 2017-2026",
+   "before": 0.0399,
+   "after": 0.0401,
+   "t": -4.89,
+   "k_n": "10/10",
+   "result": "pass",
+   "shipped": false
+  },
+  {
+   "key": "S3",
+   "what": "team shift by minutes a game, both sides, in rXPM",
+   "target": "who sat out, net, R2",
+   "split": "leave one season out, 2017-2026",
+   "before": 0.0734,
+   "after": 0.0737,
+   "t": -5.97,
+   "k_n": "10/10",
+   "result": "pass",
+   "shipped": false
+  },
+  {
+   "key": "P1",
+   "what": "top-end term (P x |P|) on pXPM board form",
+   "target": "next-season rXPM of 200+ minute returners, RMSE",
+   "split": "walk-forward, origins 2012-2025",
+   "before": 2.2143,
+   "after": 2.2144,
+   "t": 0.92,
+   "k_n": "8/14",
+   "result": "tie",
+   "shipped": false
+  }
+ ],
+ "retests": [
+  {
+   "key": "cbb_xpm_shift_minutes",
+   "t": "CBB rXPM: the team shift by minutes a game instead of the same for every player",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17: who sat out, net R2 .0734 to .0737 (t -5.97, 10 of 10 seasons), offense .0399 to .0403, defense level; next-season team net R2 .6147 to .6165; passed its gate and was not shipped (the point-in-time history and the five fits that train on it could not be rebuilt on the same form that day)",
+   "due": "2027-01-15",
+   "trigger": "a machine with Barttorvik's season files in scripts/.cache/cbb/bt (the cbb-board runner's cache), so cbb_xpm_hist.py can be rebuilt on the new form",
+   "gate": "scripts/research/arkmetrics_dec17/cbb/prereg.md S3 confirmed on the 19-season designs of scripts/research/cbb_xpm_nov26/rxpm10.py (who sat out t <= -2 on all / starters, WAB a game no worse), then each model that trains on scripts/data/cbb_xpm_hist.json.gz through its own gate (xXPM, Next, next up, Transfer%, landing)",
+   "run_hint": "python3 scripts/research/arkmetrics_dec17/cbb/run.py"
+  },
+  {
+   "key": "cbb_xpm_shift_usage",
+   "t": "CBB O-XPM: the offensive team shift by usage",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17: who sat out, offense R2 .0399 to .0401 (t -4.89, 10 of 10); smaller than the minutes form on the same side (.0403), so only one of the two can ship",
+   "due": "2027-01-15",
+   "trigger": "run with cbb_xpm_shift_minutes",
+   "gate": "who sat out, offense, above the minutes form at t <= -2 on the same seasons",
+   "run_hint": "python3 scripts/research/arkmetrics_dec17/cbb/run.py"
+  },
+  {
+   "key": "cbb_game_value",
+   "t": "CBB single-game value: a game-BPM count (gVORX) against Game Score on top performers",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17: team margin R2 .582 (Game Score) against .580, t .17, 5 of 10 seasons; win log loss .4467 against .4627 (t 4.33 the wrong way); odd / even reliability .869 against .746",
+   "after": "cbb:champ:2027",
+   "lag": 30,
+   "trigger": "2026-27 game logs in, or a single-game number with the game's own on / off in it (play-by-play lineups)",
+   "gate": "scripts/research/arkmetrics_dec17/cbb/prereg.md S1: held-out margin R2 above Game Score at t <= -2 and no worse on the win log loss",
+   "run_hint": "python3 scripts/research/arkmetrics_dec17/cbb/run.py"
+  },
+  {
+   "key": "cbb_pxpm_topend",
+   "t": "CBB pXPM: a top-end term (P x |P|), the OVR term that passed for the NBA and NHL defensemen",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17: next-season rXPM RMSE 2.2143 to 2.2144 (t .92, 8 of 14 origins), fitted b .0007",
+   "after": "cbb:champ:2027",
+   "lag": 30,
+   "trigger": "2026-27 finished (one more origin), before the October 2027 pXPM freeze",
+   "gate": "scripts/research/arkmetrics_dec17/cbb/prereg.md P1: walk-forward RMSE below pXPM at t <= -2, more origins better",
+   "run_hint": "python3 scripts/research/arkmetrics_dec17/cbb/run.py"
+  }
+ ],
+ "terms": {
+  "WAB": {
+   "n": "Wins Above Bubble",
+   "d": "A team's wins so far minus the wins a bubble team would expect against the same schedule.",
+   "g": "NCAA tournament odds",
+   "only": [
+    "college-basketball",
+    "standings"
+   ]
+  },
+  "Q1": {
+   "n": "Quadrant 1 wins",
+   "d": "Wins over the top 30 at home, the top 50 on a neutral floor, and the top 75 on the road, by ARK rank.",
+   "g": "NCAA tournament odds",
+   "only": [
+    "college-basketball",
+    "standings"
+   ],
+   "part": false
+  }
+ },
+ "bysport_links": [
+  "NCAA tournament odds",
+  "Game Score"
+ ],
+ "claude_md": [
+  "CBB context picks (Dec 17, `scripts/research/arkmetrics_dec17/cbb/`, `prereg.md` first): descriptive XPM (rate) and VORX (count), O-XPM / D-XPM by side, Game Score for one game, WAB for a team's resume; predictive pXPM (xXPM with newcomers, Next as its count), FV for prospects, the ARK Ranking and the roster prior for teams. WAB and Q1 wins are written by `cbb_tourney.live` into each team's `nc` (`wab`, `q1`) and drawn after Rec on the ARK Ranking and after Champ on tournament odds.",
+  "CBB tests of Dec 17: a game-BPM count against Game Score failed (team margin R2 .582 against .580, retest `cbb_game_value`); a top-end term on pXPM tied (retest `cbb_pxpm_topend`); the team shift by minutes a game passed on who sat out (net R2 .0734 to .0737, t -5.97, 10 of 10) and is not shipped until `cbb_xpm_hist.py` and the fits on it are rebuilt on that form (retests `cbb_xpm_shift_minutes`, `cbb_xpm_shift_usage`).",
+  "A season game BPM has seen the game it is scored on (it holds the team's result in the games he played): score a game-BPM split on who sat out only with ratings from other games (odd games rated, even games scored). On the full season D-GBPM read .0379 against D-XPM .0301; on the clean split .0287 against .0303.",
+  "Barttorvik's season csv (getadvstats.php) can answer with a human check; it is not read around. The static files ({year}_all_advgames.json.gz, {year}_team_results.json) and the committed history (scripts/data/cbb_xpm_hist.json.gz) cover research without it."
+ ],
+ "rules_md": [
+  "CBB: Game Score is the single-game number (top performers); a game-BPM count did not beat it held out (Dec 17 2026). WAB (wins above bubble, on our ratings) is the team resume number and sits beside the ARK rating, never ahead of it on a predictive table."
+ ],
+ "arklog": [
+  "ARKLOG: failed · game margin R² .582 to .580 · t = 0.17"
+ ],
+ "outline": [
+  "I went back through every college basketball number and asked what each one is for. XPM and VORX describe the season, pXPM and FV look ahead, Game Score is the single game, and the ARK Ranking is who wins tonight.",
+  "The ARK Ranking never had a number beside it for what a team has already done, so wins above bubble is on the table now. Held out, WAB alone picks the at-large field at a log loss of .056, and the rating alone reads .104 (t -11.9, 11 of 11 seasons), which is the whole difference between a resume and a forecast.",
+  "I tried to replace Game Score with a count built on game BPM and it didn't work. Game Score's team sum explained .582 of the game's margin and the new one .580, and Game Score was the steadier of the two from a player's odd games to his even ones (.87 against .75), so top performers stays as it is.",
+  "Giving more of the team shift to the players who play more passed on who sat out in all ten seasons (R2 .0734 to .0737, t -5.97). The gain is small and the history file that five models train on has to be rebuilt on the same form first, so it's registered and not live.",
+  "A top-end term on pXPM, the one that passed for NBA and NHL OVR, did nothing in college (RMSE 2.2143 to 2.2144).",
+  "One thing to remember from this pass is that a season game BPM has already seen the game you score it on. D-GBPM looked better than D-XPM on who sat out (.038 against .030) until I rated players on the odd games and scored the even ones, where D-XPM led (.0303 against .0287)."
+ ],
+ "analogues": [
+  {
+   "test": "S1 single-game count against Game Score",
+   "sports": [
+    "NBA",
+    "NHL",
+    "soccer"
+   ],
+   "how": "NBA top performers / box scores: a game-level XPM count against Game Score on the team's margin; NHL game score against a WAR-a-game count; soccer match rating against SV in the match"
+  },
+  {
+   "test": "S3 team adjustment by playing time instead of flat",
+   "sports": [
+    "NBA",
+    "NHL",
+    "soccer",
+    "CFB"
+   ],
+   "how": "NBA XPM's team adjustment (the team's sum set to its efficiency) is flat a player: spread it by minutes a game and score on who sat out; NHL WAR's team terms by TOI a game; soccer GAR's team shift by minutes an appearance"
+  },
+  {
+   "test": "who sat out with ratings from other games (the game-BPM leak)",
+   "sports": [
+    "NBA",
+    "NHL",
+    "soccer",
+    "CS2"
+   ],
+   "how": "any descriptive split test where a rating holds game-level team results (on / off, on-ice xG share, game ratings): rate on odd games and score on even games"
+  },
+  {
+   "test": "P1 top-end term on the projection",
+   "sports": [
+    "CFB",
+    "soccer"
+   ],
+   "how": "already passed for NBA and NHL D OVR and failed here; soccer p/90 and CFB cWAR projections are the untested ones"
+  },
+  {
+   "test": "team resume number beside the rating (WAB)",
+   "sports": [
+    "CFB",
+    "NBA",
+    "NHL",
+    "NFL"
+   ],
+   "how": "CFB: wins above a bubble (12th-rated) team on the ARK ratings against the committee's field; pro leagues: record against expectation of an average playoff team"
+  }
+ ],
+ "rerun": [
+  "python3 scripts/cbb_games_live.py (cbb-board.yml / the games workflow runs it): writes nc.wab and nc.q1 into data/cbb_games.json; the WAB and Q1 columns draw only once the rows carry them",
+  "python3 scripts/library_glossary.py && python3 scripts/library_build.py after the lead adds the WAB and Q1 terms to data/terms.json; python3 scripts/check_terms.py",
+  "bash: curl the ten {year}_all_advgames.json.gz (2017-2026) and nineteen {year}_team_results.json files into scripts/.cache/cbb/advgames and scripts/.cache/team_adj (tr{year}.json), then python3 scripts/research/arkmetrics_dec17/cbb/run.py to rebuild results.json"
+ ],
+ "for_noah": [
+  "The team shift by minutes a game passed its gate (who sat out, net R2 .0734 to .0737, t -5.97, 10 of 10; next-season net .6147 to .6165). It changes the XPM formula (BPM + shift x his minutes a game / the team's), moves a player by about three tenths at most, and needs cbb_xpm_hist.py and the fits on it rebuilt. Ship it at the retest, or leave XPM as published.",
+  "Proposed name if a single-game count is ever wanted: gVORX. It lost to Game Score today, so nothing is shown under it.",
+  "The column label WAB is the public name; it is computed on the ARK ratings, not Barttorvik's. Say if it should read ARK WAB.",
+  "Player cards on the descriptive CBB tabs still carry the FV plaque (the rows have an FV column) with the sorted number as the key tile. A descriptive plaque there is a change to the shared card, CFB included.",
+  "Standouts still ranks on XPM over the preseason projection (the Nov 27 call is open)."
+ ]
+}

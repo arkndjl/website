@@ -1,0 +1,205 @@
+{
+ "seasons": [
+  2017,
+  2026
+ ],
+ "note": "no 2026-27 outcome read; Barttorvik game logs and team results, committed pXPM history",
+ "S1": {
+  "what": "team margin in the game from the sum of its players, slope fit on the other seasons",
+  "margin_r2": {
+   "Game Score": 0.5817,
+   "gVORX": 0.5802,
+   "points": 0.3855
+  },
+  "win_logloss": {
+   "Game Score": 0.4467,
+   "gVORX": 0.4627,
+   "points": 0.5547
+  },
+  "bySeason": {
+   "2017": {
+    "Game Score": 0.5843,
+    "gVORX": 0.5737,
+    "points": 0.363
+   },
+   "2018": {
+    "Game Score": 0.5814,
+    "gVORX": 0.5906,
+    "points": 0.3731
+   },
+   "2019": {
+    "Game Score": 0.5783,
+    "gVORX": 0.5905,
+    "points": 0.3815
+   },
+   "2020": {
+    "Game Score": 0.5711,
+    "gVORX": 0.6052,
+    "points": 0.3797
+   },
+   "2021": {
+    "Game Score": 0.5815,
+    "gVORX": 0.5719,
+    "points": 0.3993
+   },
+   "2022": {
+    "Game Score": 0.5728,
+    "gVORX": 0.5969,
+    "points": 0.3793
+   },
+   "2023": {
+    "Game Score": 0.5817,
+    "gVORX": 0.5985,
+    "points": 0.3833
+   },
+   "2024": {
+    "Game Score": 0.5941,
+    "gVORX": 0.5786,
+    "points": 0.3997
+   },
+   "2025": {
+    "Game Score": 0.6019,
+    "gVORX": 0.556,
+    "points": 0.4113
+   },
+   "2026": {
+    "Game Score": 0.5683,
+    "gVORX": 0.5472,
+    "points": 0.385
+   }
+  },
+  "t_margin": 0.17,
+  "seasons_better": "5/10",
+  "t_win": 4.33,
+  "seasons_better_win": "1/10",
+  "teamGames": 108739,
+  "reliability_odd_even": {
+   "Game Score": {
+    "r": 0.8687,
+    "n": 15502
+   },
+   "gVORX": {
+    "r": 0.7461,
+    "n": 15502
+   },
+   "game BPM": {
+    "r": 0.6826,
+    "n": 15502
+   }
+  },
+  "pass": false
+ },
+ "who_sat_out": {
+  "what": "game adjusted efficiency minus the team season mean, on 5 x the sum of (game minutes share - season share) x rating; R2 held out a season at a time",
+  "rows": 108717,
+  "offense": {
+   "O-XPM (O-BPM split)": 0.0399,
+   "O-GBPM": 0.0353,
+   "t_xpm_vs_gbpm": -12.98,
+   "seasons_better": "10/10"
+  },
+  "defense": {
+   "D-XPM (D-BPM split)": 0.0301,
+   "D-GBPM": 0.0379,
+   "t_xpm_vs_gbpm": 17.19,
+   "seasons_better": "0/10"
+  },
+  "net": {
+   "XPM (BPM split)": 0.0734,
+   "GBPM": 0.0717,
+   "t_xpm_vs_gbpm": -7.29,
+   "seasons_better": "10/10"
+  },
+  "even_games_odd_ratings": {
+   "note": "not pre-registered; game-BPM halves from the odd games, scored on the even games",
+   "offense": {
+    "O-XPM (O-BPM split)": 0.0367,
+    "O-GBPM odd games": 0.0288,
+    "t_xpm_vs_gbpm": -9.72,
+    "seasons_better": "10/10"
+   },
+   "defense": {
+    "D-XPM (D-BPM split)": 0.0303,
+    "D-GBPM odd games": 0.0287,
+    "t_xpm_vs_gbpm": -6.19,
+    "seasons_better": "10/10"
+   }
+  }
+ },
+ "S2": {
+  "what": "offensive team shift by usage against the flat shift, who sat out on offense",
+  "before": 0.0399,
+  "after": 0.0401,
+  "t": -4.89,
+  "seasons_better": "10/10",
+  "guard_next_season_offense_r2": {
+   "flat": 0.5008,
+   "usage": 0.502,
+   "t": -5.63
+  },
+  "pass": true
+ },
+ "S3": {
+  "what": "team shift by minutes a game, both sides, against the flat shift, who sat out on the net",
+  "before": 0.0734,
+  "after": 0.0737,
+  "t": -5.97,
+  "seasons_better": "10/10",
+  "sides": {
+   "offense": [
+    0.0399,
+    0.0403
+   ],
+   "defense": [
+    0.0301,
+    0.0301
+   ]
+  },
+  "guard_next_season_net_r2": {
+   "flat": 0.6147,
+   "minutes": 0.6165,
+   "t": -4.78
+  },
+  "pass": true
+ },
+ "P1": {
+  "what": "pXPM board form + b x P x |P| against pXPM recalibrated the same way, next-season rXPM of 200+ minute returners, origins 2012-2025",
+  "before_rmse": 2.2143,
+  "after_rmse": 2.2144,
+  "t": 0.92,
+  "seasons_better": "8/14",
+  "b_mean": 0.0007,
+  "pairs": 25769,
+  "guard_team_returners_r2": {
+   "base": 0.7732,
+   "top": 0.7732,
+   "t": 1.01
+  },
+  "pass": false
+ },
+ "holm": {
+  "S1": {
+   "p": 0.56561,
+   "p_holm": 1.0
+  },
+  "S2": {
+   "p": 0.00043,
+   "p_holm": 0.00129
+  },
+  "S3": {
+   "p": 0.00011,
+   "p_holm": 0.00042
+  },
+  "P1": {
+   "p": 0.81284,
+   "p_holm": 1.0
+  }
+ },
+ "team_resume": {
+  "what": "held-out at-large log loss of the committee model, a season at a time (data/cbb_tourney_fit.json selection.tests)",
+  "WAB only": 0.056,
+  "rating only": 0.1043,
+  "t": -11.88,
+  "seasons_better": "11/11"
+ }
+}
