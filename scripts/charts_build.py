@@ -94,7 +94,7 @@ def pack(sport, book, M, seasons, cur, pair, dflt, qual, flt, asof):
 
 # ---------- NBA ----------
 def nba():
-    M = [m('xpm', 'XPM', 'expected plus-minus, a 100 possessions', 1, 'xpm'), m('sxpm', 'pXPM', 'projected XPM next season', 1, 'xpm', 1),
+    M = [m('xpm', 'XPM', 'Cross Plus-Minus, points a 100 possessions over an average player', 1, 'xpm'), m('sxpm', 'pXPM', 'projected XPM next season', 1, 'xpm', 1),
          m('oxpm', 'O-XPM', 'offensive XPM', 1, 'xpm'), m('soxpm', 'pO-XPM', 'projected offensive XPM', 1, 'xpm', 1),
          m('dxpm', 'D-XPM', 'defensive XPM', 1, 'xpm'), m('sdxpm', 'pD-XPM', 'projected defensive XPM', 1, 'xpm', 1),
          m('vorx', 'VORX', 'wins over replacement on XPM', 1), m('bpm', 'BPM', 'box plus-minus', 1, 'xpm'), m('dpm', 'DPM', 'daily plus-minus', 1, 'xpm'),

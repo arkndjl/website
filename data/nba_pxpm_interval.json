@@ -1,0 +1,52 @@
+{
+ "form": "sd^2 = c0 + c1 x K / (K + W), W = MP + .35 MP last season + .1 MP the season before",
+ "K": 500,
+ "c0": 1.2271,
+ "c1": 1.554,
+ "z80": 1.2816,
+ "pairs": [
+  2011,
+  2025
+ ],
+ "n": 5336,
+ "saw": "pXPM as nba_xpm.pxpm builds it (box-blend offense, board D-XPM, aging), error against next season box-blend XPM, 250+ MP",
+ "test": {
+  "logloss_one_sd": 1.6633,
+  "logloss": 1.6582,
+  "t": -3.84,
+  "k_n": "14/15",
+  "cover80": {
+   "under 800": {
+    "n": 798,
+    "by_sample": 0.796,
+    "one_sd": 0.729,
+    "sd": 1.46,
+    "rmse": 1.48
+   },
+   "800 to 2000": {
+    "n": 1841,
+    "by_sample": 0.803,
+    "one_sd": 0.799,
+    "sd": 1.28,
+    "rmse": 1.27
+   },
+   "over 2000": {
+    "n": 2697,
+    "by_sample": 0.822,
+    "one_sd": 0.843,
+    "sd": 1.21,
+    "rmse": 1.21
+   }
+  },
+  "r_sd_abs_err": 0.1,
+  "pass": true
+ },
+ "sd_at": {
+  "0": 1.67,
+  "250": 1.5,
+  "500": 1.42,
+  "1000": 1.32,
+  "2000": 1.24,
+  "3000": 1.2
+ }
+}
