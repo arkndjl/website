@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-16T23:43:06Z",
+ "asof": "2026-12-17T00:11:52Z",
  "recenter": {
-  "week": 1.06
+  "week": 1.07
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-16",
-  "ageH": -0.3,
+  "ageH": 0.2,
   "stale": false
  },
  "picks": [],
@@ -301,7 +301,7 @@
    "mk": "total",
    "side": "under",
    "line": 65.5,
-   "price": -110,
+   "price": -104.0,
    "edge": 7.9,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -413,28 +413,12 @@
    "mk": "total",
    "side": "under",
    "line": 67.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 3.1,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
    "m": 0.5,
    "tm": 64.4
-  },
-  {
-   "id": "401932016",
-   "sport": "cfb",
-   "kick": "2026-12-17T00:30:00.000Z",
-   "home": "Fresno State",
-   "away": "South Alabama",
-   "mk": "total",
-   "side": "under",
-   "line": 56.5,
-   "price": -116.0,
-   "edge": 3.1,
-   "x": 8.0,
-   "why": "edge under 8 (game: non-conference)",
-   "m": 5.5,
-   "tm": 53.4
   },
   {
    "id": "401874425",
@@ -573,7 +557,7 @@
    "mk": "spread",
    "side": "away",
    "line": 8.5,
-   "price": -115.0,
+   "price": -123.0,
    "edge": 9.9,
    "x": null,
    "why": "spread market off",
@@ -588,9 +572,9 @@
    "away": "Liberty",
    "mk": "spread",
    "side": "home",
-   "line": -3.0,
-   "price": -105.0,
-   "edge": 8.9,
+   "line": -3.5,
+   "price": -135.0,
+   "edge": 9.4,
    "x": null,
    "why": "spread market off",
    "m": 5.9,
@@ -669,12 +653,28 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -103.0,
+   "price": 103.0,
    "edge": 5.7,
    "x": null,
    "why": "spread market off",
    "m": 3.2,
    "tm": 51.7
+  },
+  {
+   "id": "401874428",
+   "sport": "cfb",
+   "kick": "2026-12-30T20:00:00.000Z",
+   "home": "Kentucky",
+   "away": "Penn State",
+   "mk": "spread",
+   "side": "away",
+   "line": 3.0,
+   "price": -115.0,
+   "edge": 5.2,
+   "x": null,
+   "why": "spread market off",
+   "m": -2.2,
+   "tm": 47.8
   }
  ],
  "games": {
@@ -909,9 +909,9 @@
   "401874414": {
    "mk": "spread",
    "side": "home",
-   "line": -3.0,
-   "price": -105.0,
-   "edge": 8.9,
+   "line": -3.5,
+   "price": -135.0,
+   "edge": 9.4,
    "ev": null,
    "units": 0.0,
    "home": "New Mexico",
@@ -934,7 +934,7 @@
    "mk": "spread",
    "side": "away",
    "line": 8.5,
-   "price": -115.0,
+   "price": -123.0,
    "edge": 9.9,
    "ev": null,
    "units": 0.0,
@@ -946,7 +946,7 @@
    "mk": "total",
    "side": "under",
    "line": 67.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -993,9 +993,9 @@
   "401874412": {
    "mk": "spread",
    "side": "home",
-   "line": -3.0,
-   "price": -115.0,
-   "edge": 3.8,
+   "line": -2.5,
+   "price": -109.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "Jacksonville State",
@@ -1006,7 +1006,7 @@
    "mk": "total",
    "side": "under",
    "line": 65.5,
-   "price": -110,
+   "price": -104.0,
    "edge": 7.9,
    "ev": null,
    "units": 0.0,
@@ -1090,7 +1090,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -103.0,
+   "price": 103.0,
    "edge": 5.7,
    "ev": null,
    "units": 0.0,
@@ -1099,16 +1099,16 @@
    "state": "off"
   },
   "401932016": {
-   "mk": "total",
-   "side": "under",
-   "line": 56.5,
-   "price": -116.0,
-   "edge": 3.1,
+   "mk": "spread",
+   "side": "home",
+   "line": 2.5,
+   "price": -119.0,
+   "edge": 3.0,
    "ev": null,
    "units": 0.0,
    "home": "Fresno State",
    "away": "South Alabama",
-   "state": "under"
+   "state": "off"
   },
   "401874420": {
    "mk": "total",
@@ -1187,16 +1187,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 34688,
+  "snapshots": 34700,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7277,
+    "clvN": 7284,
     "clvRet": -0.0154,
-    "clvT": -9.78,
+    "clvT": -9.8,
     "clv": 0.94,
-    "beat": 0.455,
-    "still": 0.303
+    "beat": 0.453,
+    "still": 0.307
    },
    {
     "when": "6-24h",
@@ -1218,12 +1218,12 @@
    },
    {
     "when": "<1h",
-    "clvN": 92,
-    "clvRet": -0.0721,
-    "clvT": -12.14,
+    "clvN": 93,
+    "clvRet": -0.0715,
+    "clvT": -12.08,
     "clv": -0.05,
     "beat": 0.022,
-    "still": 0.891
+    "still": 0.892
    }
   ]
  },
@@ -5970,7 +5970,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-16T23:43:06Z",
+ "checked": "2026-12-17T00:11:52Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
