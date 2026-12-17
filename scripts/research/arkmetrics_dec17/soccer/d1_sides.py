@@ -98,7 +98,7 @@ def main():
         print(side, json.dumps(o), flush=True)
     res['pass'] = all(v['t'] <= -2 and int(v['better'].split('/')[0]) * 2 > int(v['better'].split('/')[1]) for v in res['sides'].values())
     res['p'] = max(v['p'] for v in res['sides'].values())
-    put('D1', res)
+    put(sys.argv[1] if len(sys.argv) > 1 else 'D1', res)
 
 
 if __name__ == '__main__':
