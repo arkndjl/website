@@ -24,7 +24,7 @@ def rookie_fv():
 def rate(p, k='war'): return p[k] / p['toi'] * 60 if p.get('toi') and p.get(k) is not None else None
 
 
-def rows(grp, last=2026):
+def rows(grp, last=2025):      # 2025 = outcomes through 2025-26; the 2026-27 file is a lockbox (was 2026 until Dec 17 2026)
     fv = rookie_fv(); F = {}; REP = {}
     for s in range(2009, last + 2):
         d = season_file(s)

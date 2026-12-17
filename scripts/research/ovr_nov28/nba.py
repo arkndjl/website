@@ -31,7 +31,7 @@ def rookie_fv():
 def d_of(p): return p.get('txpm') if p.get('txpm') is not None else p.get('xpm')
 
 
-def rows(last=2026):
+def rows(last=2025):      # 2025 = outcomes through 2025-26; the 2026-27 file is a lockbox (was 2026 until Dec 17 2026)
     fv = rookie_fv(); F = {}
     for s in range(2010, last + 2):
         d = season_file(s)

@@ -22,13 +22,13 @@ def games(sport):
     g = {}
     if sport == 'nba':
         import nba
-        for s in range(2010, 2028):
+        for s in range(2010, 2027):
             d = nba.season_file(s)
             if d:
                 for p in d['players']: g[(s, p['id'])] = p.get('g')
     elif sport.startswith('nhl'):
         import nhl
-        for s in range(2009, 2028):
+        for s in range(2009, 2027):
             d = nhl.season_file(s)
             if d:
                 for p in d['players']: g[(s, p['id'])] = p.get('gp') or p.get('g')
