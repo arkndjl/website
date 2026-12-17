@@ -269,5 +269,99 @@
   "identityMaxGap": 0.0,
   "pass": false,
   "p": 0.00608
+ },
+ "map": {
+  "pairs": [
+   2015,
+   2025
+  ],
+  "metrics": {
+   "GAR/90": {
+    "describe": 0.8442,
+    "predictClub": 0.6292,
+    "pairs": 11,
+    "rNextSV": 0.68,
+    "n": 11551,
+    "rOwnNext": 0.815
+   },
+   "SV": {
+    "describe": 0.8732,
+    "predictClub": 0.6184,
+    "pairs": 11,
+    "rNextSV": 0.691,
+    "n": 11551,
+    "rOwnNext": 0.691
+   },
+   "G+A a 90": {
+    "describe": 0.7968,
+    "predictClub": 0.5132,
+    "pairs": 11,
+    "rNextSV": 0.533,
+    "n": 11551,
+    "rOwnNext": 0.783
+   },
+   "npxG+xA a 90": {
+    "describe": 0.7325,
+    "predictClub": 0.493,
+    "pairs": 11,
+    "rNextSV": 0.549,
+    "n": 11551,
+    "rOwnNext": 0.875
+   },
+   "on-pitch xGD": {
+    "describe": 0.8307,
+    "predictClub": 0.605,
+    "pairs": 11,
+    "rNextSV": 0.526,
+    "n": 11551,
+    "rOwnNext": 0.667
+   },
+   "market value": {
+    "describe": 0.7523,
+    "predictClub": 0.608,
+    "pairs": 11,
+    "rNextSV": 0.541,
+    "n": 11494,
+    "rOwnNext": 0.92
+   },
+   "p/90": {
+    "describe": 0.8396,
+    "predictClub": 0.6268,
+    "pairs": 11,
+    "rNextSV": 0.733,
+    "n": 11551,
+    "rOwnNext": 0.923
+   },
+   "xMV": {
+    "describe": 0.8421,
+    "predictClub": 0.6179,
+    "pairs": 11,
+    "rNextSV": 0.528,
+    "n": 11494,
+    "rOwnNext": 0.891
+   },
+   "aGAR/90": {
+    "describe": 0.8391,
+    "predictClub": 0.629,
+    "pairs": 11,
+    "rNextSV": 0.688,
+    "n": 11514,
+    "rOwnNext": 0.819
+   }
+  },
+  "keepers": {
+   "p/90": {
+    "rNextSV": 0.413,
+    "n": 861
+   },
+   "SV": {
+    "rNextSV": 0.419,
+    "n": 861
+   },
+   "GAR/90": {
+    "rNextSV": 0.378,
+    "n": 861
+   }
+  }
  }
 }
