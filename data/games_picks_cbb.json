@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-17T02:53:57Z",
+ "asof": "2026-12-17T02:58:02Z",
  "recenter": {
   "2026-12-16": 0.26,
-  "2026-12-17": 0.26
+  "2026-12-17": 0.27
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-17T02:03:03Z",
-  "ageH": 0.8,
+  "ageH": 0.9,
   "stale": false
  },
  "picks": [
@@ -2087,7 +2087,7 @@
    "mk": "spread",
    "side": "home",
    "line": 41.5,
-   "price": -126.0,
+   "price": -116.0,
    "edge": 1.6,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2159,6 +2159,22 @@
    "tm": 149.6
   },
   {
+   "id": "401925634",
+   "sport": "cbb",
+   "kick": "2026-12-18T00:00:00Z",
+   "home": "Liberty",
+   "away": "Coppin State",
+   "mk": "total",
+   "side": "over",
+   "line": 135.5,
+   "price": -126.0,
+   "edge": 0.9,
+   "x": 5.0,
+   "why": "edge under 5 (total: low)",
+   "m": 21.9,
+   "tm": 136.4
+  },
+  {
    "id": "401924957",
    "sport": "cbb",
    "kick": "2026-12-18T01:30:00Z",
@@ -2173,22 +2189,6 @@
    "why": "edge under 5.5 (game: conference)",
    "m": 8.0,
    "tm": 144.4
-  },
-  {
-   "id": "401925634",
-   "sport": "cbb",
-   "kick": "2026-12-18T00:00:00Z",
-   "home": "Liberty",
-   "away": "Coppin State",
-   "mk": "spread",
-   "side": "home",
-   "line": 21.5,
-   "price": -116.0,
-   "edge": 0.4,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
-   "m": 21.9,
-   "tm": 136.4
   },
   {
    "id": "401922513",
@@ -2284,7 +2284,7 @@
    "mk": "spread",
    "side": "home",
    "line": 41.5,
-   "price": -126.0,
+   "price": -116.0,
    "edge": 1.6,
    "ev": null,
    "units": 0.0,
@@ -2317,11 +2317,11 @@
    "state": "under"
   },
   "401925634": {
-   "mk": "spread",
-   "side": "home",
-   "line": 21.5,
-   "price": -116.0,
-   "edge": 0.4,
+   "mk": "total",
+   "side": "over",
+   "line": 135.5,
+   "price": -126.0,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "Liberty",
@@ -2441,7 +2441,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 42546,
+  "snapshots": 42551,
   "buckets": [
    {
     "when": "24h+",
@@ -21976,7 +21976,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-17T02:53:57Z",
+ "checked": "2026-12-17T02:58:02Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
