@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-17T20:44Z",
+ "asof": "2026-12-17T21:27Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1050,7 +1050,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 45,
+     "flags": 46,
      "rows": 1650
     }
    },
@@ -2824,24 +2824,6 @@
      "field": "t",
      "file": "static/data/nfl-war.json",
      "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-14",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "18838",
-     "player": "Luke Grimm",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "LAC"
-    },
-    {
-     "d": "2026-12-14",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
      "head": "Returns to practice squad",
      "kind": "practice",
      "move": {
@@ -2926,6 +2908,24 @@
      "pos": "TE",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-12-17",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Cut by Los Angeles",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-17",
+      "head": "Cut by Los Angeles",
+      "kind": "waived"
+     },
+     "pid": "17319",
+     "player": "Jaleel McLaughlin",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "LAC"
     },
     {
      "d": "2026-10-17",
@@ -3610,6 +3610,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "ATL"
+    },
+    {
+     "d": "2026-12-17",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "released",
+     "head": "Cut by Los Angeles",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-17",
+      "head": "Cut by Los Angeles",
+      "kind": "waived"
+     },
+     "pid": "17319",
+     "player": "Jaleel McLaughlin",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "LAC"
     },
     {
      "d": "2026-10-22",
@@ -5668,24 +5686,6 @@
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
      "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-14",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "18838",
-     "player": "Luke Grimm",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "LAC"
-    },
-    {
-     "d": "2026-12-14",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
      "head": "Returns to practice squad",
      "kind": "practice",
      "move": {
@@ -5734,6 +5734,24 @@
      "pos": "TE",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-12-17",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Cut by Los Angeles",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-17",
+      "head": "Cut by Los Angeles",
+      "kind": "waived"
+     },
+     "pid": "17319",
+     "player": "Jaleel McLaughlin",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "LAC"
     },
     {
      "d": "2026-10-17",
@@ -6240,20 +6258,20 @@
      "site": "IND"
     },
     {
-     "d": "2026-12-14",
+     "d": "2026-12-17",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
+     "flag": "released",
+     "head": "Cut by Los Angeles",
+     "kind": "waived",
      "move": {
-      "d": "2026-12-14",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
+      "d": "2026-12-17",
+      "head": "Cut by Los Angeles",
+      "kind": "waived"
      },
-     "pid": "18838",
-     "player": "Luke Grimm",
-     "pos": "WR",
+     "pid": "17319",
+     "player": "Jaleel McLaughlin",
+     "pos": "RB",
      "rotowire": "FA",
      "site": "LAC"
     },
