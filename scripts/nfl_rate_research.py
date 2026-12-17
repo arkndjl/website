@@ -205,7 +205,35 @@ def fit_age(D, ys, K, m, b, xb):
     return out
 
 
-FORMS = ['mean', 'raw', 'shrink1', 'marcel', 'marcelP', 'marcelA', 'marcelM']
+FORMS = ['mean', 'raw', 'shrink1', 'marcel', 'marcelP', 'marcelA', 'marcelM', 'marcelC']
+
+
+# marcelC (ARKMETRICS audit, Dec 17 2026; scripts/research/arkmetrics_dec17/nfl/): the rate is (1 - a) of an AV rate and a of
+# an XV rate (a = the board's XV weight) and the two carry forward at different speeds, so each part runs through marcelM
+# with its own K, means and market slopes, and the two are put back together at the board's weights.
+def xv_alpha():
+    try:
+        return float(json.load(open(os.path.join(ROOT, 'data', 'nfl_xv.json')))['model']['alpha'])
+    except (OSError, ValueError, KeyError):
+        return 0.4
+
+
+def comp_view(D, key):
+    return {y: {pid: {**r, 'pts': r[key]} for pid, r in d.items() if key in r} for y, d in D.items()}
+
+
+def fit_comp(V, ys):
+    out = {}
+    for key in ('pa', 'px'):
+        m, _, _ = means(V[key], ys)
+        mq = mslopes(V[key], ys, m)
+        out[key] = (fit_k(V[key], ys, 'marcelM', m, None, None, mq=mq), m, mq)
+    return out
+
+
+def pred_comp(V, y, pid, C, a):
+    return ((1 - a) * pred(V['pa'], y, pid, 'marcelM', C['pa'][0], C['pa'][1], None, None, mq=C['pa'][2])
+            + a * pred(V['px'], y, pid, 'marcelM', C['px'][0], C['px'][1], None, None, mq=C['px'][2]))
 
 
 def stability(D):
@@ -244,6 +272,9 @@ def corr(a, b):
 def main():
     D = load()
     targets = [y for y in YEARS[:-1]]
+    parts = all('pa' in r for d in D.values() for r in d.values())     # rows cut before Dec 17 2026 carry no parts: --prep again
+    V = {key: comp_view(D, key) for key in ('pa', 'px')} if parts else None
+    A_XV = xv_alpha()
     res = {f: {'err': [], 'by': {}} for f in FORMS}
     chosen = {}
     for ty in targets:
@@ -252,16 +283,19 @@ def main():
         mq = mslopes(D, tr, m)
         Ks = {}
         for f in FORMS:
-            K = fit_k(D, tr, f, m, b, xb, mq=mq) if f not in ('mean', 'raw') else {g: 0 for g in R.GROUPS}
+            K = fit_k(D, tr, f, m, b, xb, mq=mq) if f not in ('mean', 'raw', 'marcelC') else {g: 0 for g in R.GROUPS}
             if f == 'marcelA':
                 K = Ks['marcelP']
             Ks[f] = K
         age_c = fit_age(D, tr, Ks['marcelP'], m, b, xb)
-        chosen[ty] = {'K': Ks, 'age': age_c, 'mq': mq}
+        chosen[ty] = {'K': Ks, 'age': age_c, 'mq': mq, 'comp': fit_comp(V, tr) if parts else None}
         for f in FORMS:
             s, w = 0.0, 0.0
             for y, pid, t, sn in pairs(D, [ty]):
-                e = pred(D, y, pid, f, Ks[f], m, b, xb, age_c, mq=mq) - t
+                if f == 'marcelC':      # without the parts it is marcelM again, so it can never pass its step
+                    e = (pred_comp(V, y, pid, chosen[ty]['comp'], A_XV) if parts else pred(D, y, pid, 'marcelM', Ks['marcelM'], m, b, xb, mq=mq)) - t
+                else:
+                    e = pred(D, y, pid, f, Ks[f], m, b, xb, age_c, mq=mq) - t
                 res[f]['err'].append((sn, e * e, y, pid))
                 s += sn * e * e; w += sn
             res[f]['by'][ty] = s / w
@@ -282,7 +316,7 @@ def main():
     for f in FORMS:   # qualified this season (the rate view's players)
         e = [x for x in res[f]['err'] if D[x[2]][x[3]]['shr'] >= R.QUAL]
         summ[f]['wmseQual'] = round(sum(a * b_ for a, b_, *_ in e) / sum(a for a, *_ in e), 4)
-    cands = ['shrink1', 'marcel', 'marcelP', 'marcelA', 'marcelM']
+    cands = ['shrink1', 'marcel', 'marcelP', 'marcelA', 'marcelM', 'marcelC']
     # parsimony: each nested step (shrink1 -> marcel -> marcelP -> marcelA) must beat the one before at paired t <= -2
     best = 'shrink1'
     for f in ('marcel', 'marcelP', 'marcelA'):
@@ -290,6 +324,8 @@ def main():
             best = f
     if MK.load() and paired('marcelM', best)[0] <= -2 and paired('marcelM', best)[1] >= 7:   # the market prior, same bar
         best = 'marcelM'
+    if best == 'marcelM' and parts and paired('marcelC', 'marcelM')[0] <= -2 and paired('marcelC', 'marcelM')[1] >= 7:   # by component, same bar
+        best = 'marcelC'
     for f in cands:
         summ[f]['vsRaw'] = dict(zip(('t', 'wins'), paired(f, 'raw')))
         summ[f]['vsMean'] = dict(zip(('t', 'wins'), paired(f, 'mean')))
@@ -303,19 +339,21 @@ def main():
     # calibration slope of the best form, pooled held out
     m_all, b_all, xb_all = means(D, targets)
     mq_all = mslopes(D, targets, m_all)
-    K_all = fit_k(D, targets, best if best != 'marcelA' else 'marcelP', m_all, b_all, xb_all, mq=mq_all)
+    K_all = fit_k(D, targets, {'marcelA': 'marcelP', 'marcelC': 'marcelM'}.get(best, best), m_all, b_all, xb_all, mq=mq_all)
+    comp_all = fit_comp(V, targets) if best == 'marcelC' else None
     age_all = fit_age(D, targets, K_all, m_all, b_all, xb_all)
     P = []
     for ty in targets:
         tr = [y for y in targets if y != ty]
         m, b, xb = means(D, tr)
         for y, pid, t, sn in pairs(D, [ty]):
-            P.append((pred(D, y, pid, best, chosen[ty]['K'][best], m, b, xb, chosen[ty]['age'], mq=chosen[ty]['mq']), t, sn))
+            P.append((pred_comp(V, y, pid, chosen[ty]['comp'], A_XV) if best == 'marcelC' else
+                      pred(D, y, pid, best, chosen[ty]['K'][best], m, b, xb, chosen[ty]['age'], mq=chosen[ty]['mq']), t, sn))
     W = sum(p[2] for p in P)
     mx = sum(p[0] * p[2] for p in P) / W; my = sum(p[1] * p[2] for p in P) / W
     slope = sum(p[2] * (p[0] - mx) * (p[1] - my) for p in P) / sum(p[2] * (p[0] - mx) ** 2 for p in P)
     v = summ[best]['vsRaw']
-    for f, g in (('marcelP', 'marcel'), ('marcelA', 'marcel'), ('marcelA', 'marcelP'), ('marcelM', 'marcel')):
+    for f, g in (('marcelP', 'marcel'), ('marcelA', 'marcel'), ('marcelA', 'marcelP'), ('marcelM', 'marcel'), ('marcelC', 'marcelM')):
         summ[f]['vs_' + g] = dict(zip(('t', 'wins'), paired(f, g)))
     kept = summ[best]['vsRaw100'] <= -2 and summ[best]['vsMean']['t'] <= -2 and v['wins'] >= 7 and 0.8 <= slope <= 1.2
     stab = stability(D)
@@ -326,13 +364,18 @@ def main():
                      'xb': {k: round(v_, 4) for k, v_ in xb_all.items()},
                      'age': {k: [round(c, 4) for c in v_] for k, v_ in age_all.items()} if best == 'marcelA' else {},
                      'mq': {'xb': {f'{g}:{k}': round(v_, 4) for (g, k), v_ in mq_all[0].items()},
-                            'b': {f'{g}:{k}': round(v_, 4) for (g, k), v_ in mq_all[1].items()}} if best == 'marcelM' else {},
+                            'b': {f'{g}:{k}': round(v_, 4) for (g, k), v_ in mq_all[1].items()}} if best in ('marcelM', 'marcelC') else {},
+                     **({'comp': {'a': A_XV, **{nm: {'K': comp_all[key][0], 'm': {k: round(v_, 4) for k, v_ in comp_all[key][1].items()},
+                                                     'mq': {'xb': {f'{g}:{k}': round(v_, 4) for (g, k), v_ in comp_all[key][2][0].items()},
+                                                            'b': {f'{g}:{k}': round(v_, 4) for (g, k), v_ in comp_all[key][2][1].items()}}}
+                                                for nm, key in (('av', 'pa'), ('xv', 'px'))}}} if comp_all else {}),
                      'marcel': list(R.MARCEL), 'per': R.PER, 'qual': R.QUAL},
            'stability': stab}
     with open(OUT, 'w') as f:
         json.dump(fit, f, indent=1)
     # history the live build reads for the Marcel seasons (last three seasons)
-    H = {str(y): {pid: [r['sn'], round(r['pts'], 3), r['grp']] for pid, r in D[y].items()} for y in YEARS[-3:]}
+    H = {str(y): {pid: [r['sn'], round(r['pts'], 3), r['grp']] + ([round(r['pa'], 3), round(r['px'], 3)] if 'pa' in r else [])
+                  for pid, r in D[y].items()} for y in YEARS[-3:]}
     with gzip.open(os.path.join(HERE, 'data', 'nfl_rate_hist.json.gz'), 'wt') as f:
         json.dump(H, f, separators=(',', ':'))
     print(json.dumps({k: fit[k] for k in ('form', 'kept', 'slope', 'forms')}, indent=1))

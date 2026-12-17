@@ -711,7 +711,7 @@ def board(y, thru=None, fresh=False, st=True):
                     **({'stw': round(stw, 2), 'stl': st_line(sv)} if stw is not None and (abs(stw) >= 0.005 or st_line(sv)) else {}),
                     'pace': round(war * 17 / tg, 2), 'waaP': None if waa is None else round(waa * 17 / tg, 2), 'sh': round(a['sh'], 3), 'line': line, 'age': age(r.get('birth_date'), y), 'ax': age_x(r.get('birth_date'), y),
                     'exp': r.get('years_exp', ''), 'rook': r.get('rookie_year') == str(y) or r.get('years_exp') == '0', 'col': (r.get('college') or '').split(';')[0],
-                    '_st': dict(st), '_g': g, '_war': war, '_sub': sub, '_avg': a['avg'], '_tg': tg, **({'bdg': bdg[pfr]} if pfr in bdg else {}), **({'two': two} if two else {})})
+                    '_st': dict(st), '_g': g, '_war': war, '_wav': wav, '_xv': xv, '_sub': sub, '_avg': a['avg'], '_tg': tg, **({'bdg': bdg[pfr]} if pfr in bdg else {}), **({'two': two} if two else {})})
     out = [p for p in out if p['sn'] >= 1]
     out += st_rows(stv, y, gs2pfr, teamg, fresh, stb)
     for p in out:   # NFL.com headshot from the nflverse roster (scripts/faces.py)
