@@ -943,6 +943,9 @@ def build():
                 "tm": ti.get("n") or tname.get(tid) or "", "tk": tk if ti else None, "trk": ti.get("rk"),
                 "tier": ti.get("tier", 4), "logo": bool(ti.get("logo")),
                 "rwa": round(float(a / 2 * (th[i] - mu1)), 2), "p6": p6(i), "d90": round(float(a / 2 * (th[i] - th90[i])), 2),
+                # season RWA: the last year's maps alone (no decay, no shrink) on the board's zero and scale, the rate RAR is
+                # built on (the descriptive rate beside the rating; the charts' year RWA is the same form by calendar year)
+                "srwa": round(float(a / 2 * (s12[i] - mu1)), 2), "rd": int(round(float(r12[i]))),
                 # RAR: a descriptive total, so it reads the year's own lines (s12), not the decayed, shrunk rating
                 "rar": round(float(r12[i] * a * (s12[i] - repl12) / 200), 1), "maps": int(m12[i]), "sm": int(sm[i]),
                 "kpr": round(float(agg["k"][i]), 3), "dpr": round(float(agg["d"][i]), 3),
