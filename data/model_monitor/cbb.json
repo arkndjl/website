@@ -1,17 +1,17 @@
 {
- "asof": "2026-12-16T23:39:00Z",
+ "asof": "2026-12-17T02:08:24Z",
  "sport": "cbb",
  "season": 2027,
  "loss": "abs margin error",
- "n": 1885,
+ "n": 1900,
  "logged": 2439,
  "expectFrom": "walk-forward 2022-2026, same calendar month, lined games",
- "model": 9.6911,
- "expected": 9.2964,
- "z": -0.054,
- "line": 9.291,
- "lineN": 1885,
- "modelAtLine": 9.6911,
+ "model": 9.6807,
+ "expected": 9.2939,
+ "z": -0.053,
+ "line": 9.284,
+ "lineN": 1900,
+ "modelAtLine": 9.6807,
  "byMonth": [
   {
    "month": "nov",
@@ -21,17 +21,17 @@
   },
   {
    "month": "dec",
-   "n": 602,
-   "model": 9.0478,
+   "n": 617,
+   "model": 9.0314,
    "expected": 8.9819
   }
  ],
  "test": {
-  "n": 1885,
+  "n": 1900,
   "window": 300,
-  "mean": -0.0116,
-  "t": -0.17,
-  "p": 0.433,
+  "mean": 0.0235,
+  "t": 0.4,
+  "p": 0.652,
   "days": 10,
   "sd": 1.0,
   "cusum": 0.0,
@@ -40,6 +40,6 @@
   "stop": false,
   "why": ""
  },
- "status": "watch",
+ "status": "ok",
  "why": ""
 }
