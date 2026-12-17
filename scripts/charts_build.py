@@ -165,8 +165,8 @@ def soccer():
 def nfl():
     M = [m('war', 'WAR', 'wins above replacement, no special teams', 2, 'war'), m('xv', 'XV', 'WAR on the stat-line parts that track winning', 2, 'war'),
          m('av', 'AV', 'approximate value', 1), m('sv', 'SV', 'season value, points over replacement a game', 2),
-         m('svp', 'SV Pts', 'season value, points over replacement, total', 0), m('xp', 'rXP/60', 'points over replacement a 60 snaps', 2, 'xp'),
-         m('pxp', 'pXP/60', 'projected points over replacement a 60 snaps', 2, 'xp', 1), m('age', 'Age', 'age', 1), m('g', 'G', 'games', 0), m('sn', 'Snaps', 'snaps', 0)]
+         m('svp', 'SV Pts', 'season value, points over replacement, total', 0), m('xv60', 'XV/60', 'XV over an average regular a 60 snaps', 2, 'xp'), m('xp', 'rXP/60', 'points over an average regular a 60 snaps', 2, 'xp'),
+         m('pxp', 'pXP/60', 'projected points over an average regular a 60 snaps', 2, 'xp', 1), m('age', 'Age', 'age', 1), m('g', 'G', 'games', 0), m('sn', 'Snaps', 'snaps', 0)]
     B, S = Book(), {}
     src = L('scripts', 'data', 'alltime_src.json.gz')
     for r in src['nflpk']:
@@ -179,7 +179,7 @@ def nfl():
     d = L('static', 'data', 'nfl-war.json'); cur = d['season']; S[cur] = str(cur); byname = {}
     for p in d['players']:
         B.add(p['id'], cur, p['n'], p.get('ph'), tm=p.get('t') or p.get('tm'), pos=p['pos'], war=p.get('wav'), xv=p.get('xv'), av=p.get('av'),
-              xp=p.get('xp'), pxp=p.get('pxp'), age=p.get('ax') or p.get('age'), g=p.get('g'), sn=p.get('sn'), q=bool(p.get('q')))
+              xp=p.get('xp'), xv60=p.get('xv60') if (p.get('sn') or 0) >= 100 else None, pxp=p.get('pxp'), age=p.get('ax') or p.get('age'), g=p.get('g'), sn=p.get('sn'), q=bool(p.get('q')))
         byname[(names.key(p['n']), p.get('t') or p.get('tm'))] = p['id']
     # ages in his earlier seasons, from his age today
     age = {p['id']: p['ax'] for p in d['players'] if p.get('ax')}
@@ -190,7 +190,7 @@ def nfl():
     for r in qbs + sv.get('skill', []) + sv.get('defense', []):
         pid = byname.get((names.key(r['n']), r['t']))
         if pid and r.get('pts') is not None: B.add(pid, cur, sv=r['pts'], svp=r.get('tot'))
-    return pack('nfl', B, M, S, cur, {'xp': 'pxp'}, {'career': ['war', 'sv'], 'scatter': ['age', 'war']},
+    return pack('nfl', B, M, S, cur, {'xp': 'pxp', 'xv60': 'pxp'}, {'career': ['war', 'sv'], 'scatter': ['age', 'war']},
                 'qualified: 40% of team snaps this season; 8 games in past seasons with a games count', [['pos', 'pos'], ['tm', 'team']], d.get('last') or '')
 
 
