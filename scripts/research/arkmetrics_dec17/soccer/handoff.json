@@ -258,7 +258,7 @@
    "pick": "Off (GAR)",
    "g": "GAR (soccer, senior)",
    "also": [],
-   "test": "club goals for, same season, R2. The season-only attack part reads .903 and is not shown because the defence part failed",
+   "test": "club goals for, same season, R2. The season-only attack part reads .902 and is not shown because the defence part failed",
    "v": 0.8358,
    "src": "scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.attack.r2.garo",
    "where": [
@@ -782,7 +782,7 @@
    "k_n": "0/12",
    "result": "fail",
    "shipped": false,
-   "note": "Attack passed (.836 to .903, t -10.79, 12/12); defence failed (.806 to .736), and both had to pass. After D2 the defence part reads .798 (t 3.0, 3/12)."
+   "note": "Attack passed (.836 to .902, t -10.79, 12/12); defence failed (.806 to .736), and both had to pass. After D2 the defence part reads .798 (t 3.0, 3/12)."
   },
   {
    "key": "D2",
@@ -847,7 +847,7 @@
    "ar": "metrics",
    "kind": "retest",
    "how": "hand",
-   "was": "Dec 17 2026: the attack part beat GAR Off on club goals for (R2 .903 against .836, t -10.79, 12 of 12) and the defence part lost to GAR Def on goals against (.736 against .806, t 19.05; .798, t 3.0 once keepers' saves were read on shots on target). Both sides had to pass.",
+   "was": "Dec 17 2026: the attack part beat GAR Off on club goals for (R2 .902 against .836, t -10.79, 12 of 12) and the defence part lost to GAR Def on goals against (.736 against .806, t 19.05; .798, t 3.0 once keepers' saves were read on shots on target). Both sides had to pass.",
    "after": "soccer:champ:2027",
    "lag": 30,
    "est": 1,
@@ -959,7 +959,7 @@
  "outline": [
   "I went through every soccer metric and wrote down which one each board should lead with, and the answer did not change: SVAR for what a player has done this season, p/90 for what he will do next season, and GAR as the three-season number the models read.",
   "The keepers were the thin spot. Their saves were read against every shot they faced, so a shot that went wide still counted for them, and the measure repeated at r .064 from one half of a season to the other. On shots on target only it repeats at .102 (t = 3.33, 10 of 12 seasons), so that is what SV uses now, with k 8,000 minutes where it was 40,000, and SVAR's fit to club goal difference went from .890 to .902.",
-  "I tried to give SV its own attack and defence columns. The attack part beat GAR's (.903 against .836) and the defence part lost (.736 against .806), so the board keeps GAR's Off and Def.",
+  "I tried to give SV its own attack and defence columns. The attack part beat GAR's (.902 against .836) and the defence part lost (.736 against .806), so the board keeps GAR's Off and Def.",
   "Two ideas for p/90 failed: a memory of a keeper's saves (t = -1.30) and a discount on seasons he played at another club, which made the error worse (t = 5.0).",
   "On next season's club goal difference GAR a 90 reads .629 and p/90 reads .627, which is level, and market value reads .608. Player by player p/90 is ahead, r .733 with next season's SV a 90 against .680 for GAR a 90.",
   "The leaders board now shows SV right after SVAR, the charts open on SV with p/90 as the dashed line, and 1Y / 3Y has its own glossary entry.",
@@ -1027,5 +1027,12 @@
   "PAR came off the SVAR leaders card to make room for SV; it is still a column on the page.",
   "MLS has no ARK value metric (the MLS boards show American Soccer Analysis numbers). An ARK number for MLS was not tried.",
   "A keeper's p/90 is close to a constant. If keepers should be ranked on the overall board by more than minutes, the saves memory needs another season before it can pass."
+ ],
+ "library_adds_shared": [
+  {
+   "file": "research/library_adds.json",
+   "how": "add this line to the end of the body of the \"p/90 (soccer)\" entry there (an entry that is itself an add cannot take an append from another file, because appends run before adds)",
+   "line": "Two more terms failed on December 17 2026. A memory of a keeper's saves on target over his earlier seasons read t = {@scripts/research/arkmetrics_dec17/soccer/results.json:P1.sv.t|f2} on next season's SV a 90 and {@scripts/research/arkmetrics_dec17/soccer/results.json:P1.sv.split_t|f2} on the time split, and a discount on seasons he played at another club made the held-out error worse (t = {@scripts/research/arkmetrics_dec17/soccer/results.json:P2.t|f2})."
+  }
  ]
 }

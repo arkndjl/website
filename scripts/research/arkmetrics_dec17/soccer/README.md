@@ -40,7 +40,7 @@ Holm at .05 over D1, D2, P1 and P2.
 
 | Key | What | Target, split | Before | After | t | Seasons | Result |
 |---|---|---|---|---|---|---|---|
-| D1 | SV split into attack and defence against GAR's Off and Def | club goals for and against, same season, slope left one season out | attack .836, defence .806 | attack .903, defence .736 | -10.79 and +19.05 | 12/12 and 0/12 | fail (both sides had to pass) |
+| D1 | SV split into attack and defence against GAR's Off and Def | club goals for and against, same season, slope left one season out | attack .836, defence .806 | attack .902, defence .736 | -10.79 and +19.05 | 12/12 and 0/12 | fail (both sides had to pass) |
 | D2 | Keepers' saves on shots on target only | odd against even matches of a keeper season, variance of the other half explained | r .064, .0022 | r .102, .0106 | 3.33 (p .0033) | 10/12 | pass, shipped |
 | P1 | Keeper p/90 with a memory of saves on target | next-season SV a 90, walk forward 10 seasons | .002866 | .002841 | -1.30, split -0.04 | 6/10 | fail |
 | P2 | p/90 with seasons at another club discounted | next-season SV a 90, walk forward | .003438 | .003441 | +5.0, split +2.3 | 2/10 | fail |
