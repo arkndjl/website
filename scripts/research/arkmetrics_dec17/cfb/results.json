@@ -1,0 +1,132 @@
+{
+ "asof": "2026-12-17",
+ "lockbox": "nothing from 2026 is read by any test here",
+ "carried": {
+  "note": "Nov 24 harness numbers, rescored here only where A1 reran the cWAR base (it reproduced .2552)",
+  "describe": {
+   "xv": 0.6889,
+   "cwar": 0.6387,
+   "t": -5.39,
+   "seasons": "7/7",
+   "src": "scripts/research/metric_audit_nov24/cfb/player.json:candidates.D3_xv"
+  },
+  "predict": {
+   "cwar": 0.2552,
+   "playerRwithinPos": 0.461,
+   "pairs": 6,
+   "teamSeasons": 791
+  },
+  "qb_psv": {
+   "raw": 0.025847,
+   "marcel": 0.015862,
+   "t": -11.69,
+   "seasons": 10,
+   "src": "scripts/research/port_nov23/football/res_cfb_psv.json:wmse"
+  }
+ },
+ "tests": {
+  "A1": {
+   "what": "reliability weights by position in the predictive value",
+   "before": 0.2552,
+   "after": 0.2391,
+   "t": 2.07,
+   "p": 0.9808,
+   "k_n": "2/6",
+   "playerRwithinPos": [
+    0.461,
+    0.4394
+   ],
+   "result": "fail",
+   "shipped": false
+  },
+  "A2": {
+   "what": "recruiting pedigree in the returning player value",
+   "result": "not run",
+   "shipped": false,
+   "why": "the star grade of past classes is computed at run time by scripts/arkstars_hist.py (the pack holds the index, not the stars), and the join of 16,556 PFN rows to it did not fit the session"
+  },
+  "A3": {
+   "what": "recruiting pedigree for players with no graded season",
+   "result": "not run",
+   "shipped": false,
+   "why": "same join as A2"
+  },
+  "B1": {
+   "what": "rushing pSV for running backs (the QB form on RB rows alone)",
+   "before": 0.024135,
+   "after": 0.013425,
+   "t": -9.73,
+   "k_n": "10/10",
+   "slope": 0.885,
+   "K": 300,
+   "n": 849,
+   "rRawNext": 0.268,
+   "rMarcelNext": 0.296,
+   "oneSeasonShrink": 0.013806,
+   "marcelVsShrink1": {
+    "t": -2.9,
+    "seasons": "8/10"
+   },
+   "result": "pass",
+   "shipped": true
+  },
+  "C1a": {
+   "what": "WAB on the game model rating, one input, held final CFP release",
+   "after": -60.465,
+   "before": -70.933,
+   "t": -3.63,
+   "k_n": "3/4",
+   "result": "pass",
+   "shipped": false
+  },
+  "C1b": {
+   "what": "WAB on the season-only SRS, one input, held final CFP release",
+   "after": -55.231,
+   "before": -70.933,
+   "t": -9.31,
+   "k_n": "4/4",
+   "result": "pass",
+   "shipped": true
+  }
+ },
+ "resume": {
+  "heldFinalLL": {
+   "losses": -75.973,
+   "winsLosses": -76.335,
+   "winPct": -77.031,
+   "rating": -80.03,
+   "srs": -70.933,
+   "wabModel": -60.465,
+   "wab": -55.231
+  },
+  "heldTop25Share": {
+   "srs": 0.81,
+   "wab": 0.89,
+   "losses": 0.8,
+   "rating": 0.7
+  },
+  "heldRankR": {
+   "srs": 0.758,
+   "wab": 0.856
+  },
+  "splitHalfR": 0.598,
+  "tVsSrs": -9.31,
+  "seasonsVsSrs": 4,
+  "heldSeasons": 4,
+  "heldReleases": 24,
+  "note": "t is over the 24 held releases, six a season, which are not independent; 4 of 4 final releases is the cleaner read"
+ },
+ "rb_psv": {
+  "raw": 0.024135,
+  "psv": 0.013425,
+  "t": -9.73,
+  "seasons": 10,
+  "of": 10,
+  "slope": 0.885,
+  "K": 300,
+  "pairs": 849,
+  "r": 0.296,
+  "rRaw": 0.268
+ },
+ "holm": "six registered; B1, C1a and C1b pass at any order (p < .001); A1 fails; A2 and A3 not run"
+}
