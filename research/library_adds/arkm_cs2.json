@@ -1,0 +1,10 @@
+{
+ "append": [
+  {"term": "RWA (CS2)", "lines": [
+   "On Dec 17 2026 I tested whether pro CS2 should have its own descriptive rating on the form of the ESEA ARK Rating, which is the stat line plus half the team's round share over .500, with no opponent term. Each month's maps were cut in two, and the values from one half were asked to describe the other half's maps ({@scripts/research/arkmetrics_dec17/cs2/results.json:nMapsHeld|n} held maps, Jul 2025 to Oct 2026). Season RWA read an R² of {@scripts/research/arkmetrics_dec17/cs2/results.json:describe.d2_heldhalf.srwa.held|d3} and the ARK form read {@scripts/research/arkmetrics_dec17/cs2/results.json:describe.d2_heldhalf.ark.held|d3} (t = {@scripts/research/arkmetrics_dec17/cs2/results.json:tests.1.t|f2} by month), so season RWA stays the descriptive rate on the pro board, where players of every tier sit in one list.",
+   "The ARK form did follow a team's own year more closely. The rounds-weighted mean of a team's players against the team's round share that year read r {@scripts/research/arkmetrics_dec17/cs2/results.json:describe.d4_team_year.by.ark.raw|d3}, compared to {@scripts/research/arkmetrics_dec17/cs2/results.json:describe.d4_team_year.by.srwa.raw|d3} for season RWA ({@scripts/research/arkmetrics_dec17/cs2/results.json:describe.d4_team_year.n|n} team-years with 30+ maps), which is the same split the ESEA pages are built on, with ARK Rating for one team's box scores and tables and RWA for comparing players across levels.",
+   "Season RWA credits each map with the opposing five's rating, which is built on every map since 2024. Solving the opponents inside the window instead read {@scripts/research/arkmetrics_dec17/cs2/results.json:describe.d2_heldhalf.srwa_in.held|d3} on the same held-out half (t = {@scripts/research/arkmetrics_dec17/cs2/results.json:tests.3.t|f2}), so the opponent term was left as it is.",
+   "The player board shows season RWA as sRWA beside RAR, which is the same rate times the rounds he played."
+  ]}
+ ]
+}
