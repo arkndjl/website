@@ -261,11 +261,11 @@
    "kind": "predictive",
    "unit": "rate",
    "level": "team",
-   "test": "talent = mean xXPM and FV of the top eight; returning = shares of last season's minutes and VORX",
-   "v": null,
-   "src": "",
+   "test": "returning: next season's adjusted net rating from Ret + In VORX, leave one season out, R2 .706 (Ret VORX .648, Net .276, Ret Min% .027)",
+   "v": 0.7055,
+   "src": "scripts/research/arkmetrics_dec17/cbb/results.json:R1.next_rating.retin.r2",
    "public": [],
-   "note": "returning minutes and VORX are descriptive facts shown on a predictive tab; no held-out number of their own"
+   "note": "talent = mean FV of the top eight with xXPM 8 beside it; the returning tab now leads with Ret+In VORX"
   }
  ],
  "contexts": [
@@ -550,6 +550,21 @@
     "college-basketball#team builder",
     "ARK Ranking Prior column"
    ]
+  },
+  {
+   "id": "team_returning",
+   "pick": "Ret+In VORX",
+   "g": "Returning / talent (CBB)",
+   "also": [
+    "Net (for the change in rating, R2 .217)",
+    "Ret Min%"
+   ],
+   "test": "next season's adjusted net rating from the one column, leave one season out, R2 .706 against Ret Min% .027 (t -33.1, 18 of 18 seasons)",
+   "v": 0.7055,
+   "src": "scripts/research/arkmetrics_dec17/cbb/results.json:R1.next_rating.retin.r2",
+   "where": [
+    "college-basketball#returning"
+   ]
   }
  ],
  "boards": [
@@ -687,11 +702,11 @@
    "page": "arkboard-college-basketball",
    "tab": "returning",
    "ctx": "P",
-   "sort": "Ret Min%",
-   "lead": "Ret Min%",
-   "verdict": "ok",
+   "sort": "Ret+In VORX",
+   "lead": "Ret+In VORX",
+   "verdict": "fixed",
    "file": "scripts/cbb_tabs.py:703",
-   "note": "descriptive shares on a next-season tab"
+   "note": "was Ret Min% (next-season rating R2 .027); the sum of returning and incoming VORX reads .706 (R1). Shows after the next cbb_tabs.py run"
   },
   {
    "page": "arkboard-college-basketball",
@@ -972,6 +987,30 @@
    "k_n": "8/14",
    "result": "tie",
    "shipped": false
+  },
+  {
+   "key": "R1",
+   "what": "the returning tab's lead column: Ret Min% against Ret VORX, Ret + In VORX and Net",
+   "target": "next season's adjusted net rating from the one column, R2",
+   "split": "leave one season out, next seasons 2008-09 to 2025-26",
+   "before": 0.0268,
+   "after": 0.7055,
+   "t": -33.13,
+   "k_n": "18/18",
+   "result": "pass",
+   "shipped": true
+  },
+  {
+   "key": "P2",
+   "what": "availability (share of his team's games missed) on pXPM board form",
+   "target": "next-season rXPM of 200+ minute returners, RMSE",
+   "split": "walk-forward, origins 2019-2025 (fit from 2017)",
+   "before": 2.2441,
+   "after": 2.2446,
+   "t": 1.56,
+   "k_n": "1/7",
+   "result": "fail",
+   "shipped": false
   }
  ],
  "retests": [
@@ -1036,6 +1075,38 @@
    "trigger": "2026-27 finished (one more origin), before the October 2027 pXPM freeze",
    "gate": "scripts/research/arkmetrics_dec17/cbb/prereg.md P1: walk-forward RMSE below pXPM at t <= -2, more origins better",
    "run_hint": "python3 scripts/research/arkmetrics_dec17/cbb/run.py"
+  },
+  {
+   "key": "cbb_returning_lead_confirm",
+   "t": "CBB returning tab: Ret+In VORX as the lead, read on the live tab's own columns (VORX by position) against 2026-27's final ratings",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "boards",
+   "kind": "confirm",
+   "how": "hand",
+   "was": "Dec 17: next-season rating R2 .706 on Ret + In VORX against .027 on Ret Min% (t -33.1, 18 of 18), on the flat-line VORX of the committed history",
+   "after": "cbb:champ:2027",
+   "lag": 14,
+   "trigger": "2026-27 finished",
+   "gate": "scripts/research/arkmetrics_dec17/cbb/prereg.md R1: R2 above Ret Min%'s on the October 2026 tab's own rows; also read Net against the change in rating",
+   "run_hint": "python3 scripts/research/arkmetrics_dec17/cbb/run2.py"
+  },
+  {
+   "key": "cbb_pxpm_avail",
+   "t": "CBB pXPM: games missed last season as a term, the OVR availability term that passed for the NBA",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17: next-season rXPM RMSE 2.2441 to 2.2446 (t 1.56, 1 of 7 origins), the fitted sign positive",
+   "after": "cbb:champ:2027",
+   "lag": 30,
+   "trigger": "2026-27 finished (one more origin), before the October 2027 pXPM freeze",
+   "gate": "scripts/research/arkmetrics_dec17/cbb/prereg.md P2: walk-forward RMSE below pXPM at t <= -2, more origins better",
+   "run_hint": "python3 scripts/research/arkmetrics_dec17/cbb/run2.py"
   }
  ],
  "terms": {
@@ -1057,6 +1128,14 @@
     "standings"
    ],
    "part": false
+  },
+  "Ret+In VORX": {
+   "n": "Returning plus incoming VORX",
+   "d": "Last season's VORX from the players on this roster, returners and incoming transfers together.",
+   "g": "Returning / talent (CBB)",
+   "only": [
+    "college-basketball"
+   ]
   }
  },
  "bysport_links": [
@@ -1067,13 +1146,15 @@
   "CBB context picks (Dec 17, `scripts/research/arkmetrics_dec17/cbb/`, `prereg.md` first): descriptive XPM (rate) and VORX (count), O-XPM / D-XPM by side, Game Score for one game, WAB for a team's resume; predictive pXPM (xXPM with newcomers, Next as its count), FV for prospects, the ARK Ranking and the roster prior for teams. WAB and Q1 wins are written by `cbb_tourney.live` into each team's `nc` (`wab`, `q1`) and drawn after Rec on the ARK Ranking and after Champ on tournament odds.",
   "CBB tests of Dec 17: a game-BPM count against Game Score failed (team margin R2 .582 against .580, retest `cbb_game_value`); a top-end term on pXPM tied (retest `cbb_pxpm_topend`); the team shift by minutes a game passed on who sat out (net R2 .0734 to .0737, t -5.97, 10 of 10) and is not shipped until `cbb_xpm_hist.py` and the fits on it are rebuilt on that form (retests `cbb_xpm_shift_minutes`, `cbb_xpm_shift_usage`).",
   "A season game BPM has seen the game it is scored on (it holds the team's result in the games he played): score a game-BPM split on who sat out only with ratings from other games (odd games rated, even games scored). On the full season D-GBPM read .0379 against D-XPM .0301; on the clean split .0287 against .0303.",
-  "Barttorvik's season csv (getadvstats.php) can answer with a human check; it is not read around. The static files ({year}_all_advgames.json.gz, {year}_team_results.json) and the committed history (scripts/data/cbb_xpm_hist.json.gz) cover research without it."
+  "Barttorvik's season csv (getadvstats.php) can answer with a human check; it is not read around. The static files ({year}_all_advgames.json.gz, {year}_team_results.json) and the committed history (scripts/data/cbb_xpm_hist.json.gz) cover research without it.",
+  "CBB returning tab (Dec 17): leads with and ranks by Ret+In VORX (`rin` in cbb_tabs.py teams(), Ret VORX + In VORX). Next season's adjusted net rating from one column, a season held out at a time: Ret + In VORX R2 .706, Ret VORX .648, Net .276, Ret Min% .027 (t -33.1, 18 of 18; scripts/research/arkmetrics_dec17/cbb/run2.py). On the change in rating Net leads (.217). Retest `cbb_returning_lead_confirm`."
  ],
  "rules_md": [
   "CBB: Game Score is the single-game number (top performers); a game-BPM count did not beat it held out (Dec 17 2026). WAB (wins above bubble, on our ratings) is the team resume number and sits beside the ARK rating, never ahead of it on a predictive table."
  ],
  "arklog": [
-  "ARKLOG: failed · game margin R² .582 to .580 · t = 0.17"
+  "ARKLOG: failed · game margin R² .582 to .580 · t = 0.17",
+  "ARKLOG: shipped · next-season rating R² .027 to .706 · t = -33.1"
  ],
  "outline": [
   "I went back through every college basketball number and asked what each one is for. XPM and VORX describe the season, pXPM and FV look ahead, Game Score is the single game, and the ARK Ranking is who wins tonight.",
@@ -1081,7 +1162,8 @@
   "I tried to replace Game Score with a count built on game BPM and it didn't work. Game Score's team sum explained .582 of the game's margin and the new one .580, and Game Score was the steadier of the two from a player's odd games to his even ones (.87 against .75), so top performers stays as it is.",
   "Giving more of the team shift to the players who play more passed on who sat out in all ten seasons (R2 .0734 to .0737, t -5.97). The gain is small and the history file that five models train on has to be rebuilt on the same form first, so it's registered and not live.",
   "A top-end term on pXPM, the one that passed for NBA and NHL OVR, did nothing in college (RMSE 2.2143 to 2.2144).",
-  "One thing to remember from this pass is that a season game BPM has already seen the game you score it on. D-GBPM looked better than D-XPM on who sat out (.038 against .030) until I rated players on the odd games and scored the even ones, where D-XPM led (.0303 against .0287)."
+  "One thing to remember from this pass is that a season game BPM has already seen the game you score it on. D-GBPM looked better than D-XPM on who sat out (.038 against .030) until I rated players on the odd games and scored the even ones, where D-XPM led (.0303 against .0287).",
+  "The returning tab used to open on the share of minutes coming back, which says almost nothing about how good the team will be (R2 .03 on next season's rating). Last season's VORX on the roster, returners and transfers in together, reads .71, so the tab leads with that now and Ret Min% sits beside it."
  ],
  "analogues": [
   {
@@ -1130,18 +1212,29 @@
     "NFL"
    ],
    "how": "CFB: wins above a bubble (12th-rated) team on the ARK ratings against the committee's field; pro leagues: record against expectation of an average playoff team"
+  },
+  {
+   "test": "lead column of a returning production table (share of minutes back against production back plus transfers in)",
+   "sports": [
+    "CFB"
+   ],
+   "how": "CFB returning / team builder tables: next season's rating from returning share against returning WAR plus portal WAR in, leave one season out"
   }
  ],
  "rerun": [
   "python3 scripts/cbb_games_live.py (cbb-board.yml / the games workflow runs it): writes nc.wab and nc.q1 into data/cbb_games.json; the WAB and Q1 columns draw only once the rows carry them",
   "python3 scripts/library_glossary.py && python3 scripts/library_build.py after the lead adds the WAB and Q1 terms to data/terms.json; python3 scripts/check_terms.py",
-  "bash: curl the ten {year}_all_advgames.json.gz (2017-2026) and nineteen {year}_team_results.json files into scripts/.cache/cbb/advgames and scripts/.cache/team_adj (tr{year}.json), then python3 scripts/research/arkmetrics_dec17/cbb/run.py to rebuild results.json"
+  "bash: curl the ten {year}_all_advgames.json.gz (2017-2026) and nineteen {year}_team_results.json files into scripts/.cache/cbb/advgames and scripts/.cache/team_adj (tr{year}.json), then python3 scripts/research/arkmetrics_dec17/cbb/run.py to rebuild results.json",
+  "python3 scripts/cbb_tabs.py (cbb-board.yml) rewrites data/cbb_teamtabs.json with the `rin` column and the new sort; the returning tab keeps its old order until then",
+  "research/library_adds/arkm_cbb.json is new: python3 scripts/library_glossary.py && python3 scripts/glossary_gfx.py && python3 scripts/library_build.py && python3 scripts/check_terms.py (the lead's run; those outputs are shared files)"
  ],
  "for_noah": [
   "The team shift by minutes a game passed its gate (who sat out, net R2 .0734 to .0737, t -5.97, 10 of 10; next-season net .6147 to .6165). It changes the XPM formula (BPM + shift x his minutes a game / the team's), moves a player by about three tenths at most, and needs cbb_xpm_hist.py and the fits on it rebuilt. Ship it at the retest, or leave XPM as published.",
   "Proposed name if a single-game count is ever wanted: gVORX. It lost to Game Score today, so nothing is shown under it.",
   "The column label WAB is the public name; it is computed on the ARK ratings, not Barttorvik's. Say if it should read ARK WAB.",
   "Player cards on the descriptive CBB tabs still carry the FV plaque (the rows have an FV column) with the sorted number as the key tile. A descriptive plaque there is a change to the shared card, CFB included.",
-  "Standouts still ranks on XPM over the preseason projection (the Nov 27 call is open)."
+  "Standouts still ranks on XPM over the preseason projection (the Nov 27 call is open).",
+  "The returning tab now ranks by Ret+In VORX. If the tab should read who gained or lost the most instead of who has the most back, Net is the column (change in rating R2 .217 against .064 for Ret Min%).",
+  "Shared files with stale CBB lines, left for the merge: the Returning / talent card in scripts/gfx_terms/value_bk.py charts Ret Min%; the VORX entry in scripts/library_glossary.py still says a flat 1.4 replacement (it is by position now); the Stat+ entry's use line says WAR leaders."
  ]
 }

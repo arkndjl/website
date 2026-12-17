@@ -49,6 +49,18 @@ next up, Transfer%, landing) could not be rebuilt on the same form here, so ship
 fit on. Registered as retests `cbb_xpm_shift_minutes` and `cbb_xpm_shift_usage` with the confirm on the 19-season designs.
 The two are rivals on offense (minutes .0403, usage .0401); one of them ships at most.
 
+### Amendment 1 (registered after the first four were scored, before these two were run; Holm over all six in results.json `holm6`)
+
+| test | target | result | t | seasons better | p (Holm) | verdict |
+|---|---|---|---|---|---|---|
+| R1 the returning tab's lead column | next season's Barttorvik adjusted net rating from one column, leave one season out, 2008-09 to 2025-26 (6,217 team-seasons) | R2: Ret Min% 0.027, Ret VORX 0.647, Ret + In VORX 0.706, Net 0.276 | -33.13 | 18/18 | 0.0 | pass, shipped |
+| P2 availability on pXPM (share of his team's games missed) | next-season rXPM, 200+ minute returners, RMSE, walk-forward origins 2019-25 (13,395 pairs) | 2.2441 -> 2.2446, b 0.3087 | 1.56 | 1/7 | 1.0 | fail |
+
+R1 on the change in rating (secondary, reported): Ret Min% 0.064, Ret VORX 0.005, Ret + In VORX
+0.000, Net 0.217 (t -5.3, 18/18). Ret + In VORX is a level (how
+much production is on the roster), Net is a change (production gained or lost), and Ret Min% reads neither well. The
+test's VORX is the flat-line form on the committed history; the live tab's is by position.
+
 ## Who sat out by side (inventory, no gate)
 
 | side | XPM's split (BPM's) | game-BPM half | t | seasons |
@@ -75,8 +87,13 @@ predictive pick on offense is pXPM's offensive side (.636, data/cbb_pside_resear
   draw only when the rows carry the field (after the next `cbb_games_live.py` run). A display change on a number whose
   held-out test is already on file (at-large log loss .056 on WAB alone against .104 on the rating alone, t -11.88, 11 of
   11 seasons), so no new gate.
+- `scripts/cbb_tabs.py` teams(): the returning tab leads with and ranks by a new sum column, Ret+In VORX (`rin`, Ret VORX +
+  In VORX), with Ret Min% second (R1). `data/cbb_teamtabs.json` takes the column at the next `cbb_tabs.py` run (cbb-board.yml);
+  the generator could not be run here (Barttorvik's season csv answered with a human check), so the file is unchanged.
 
 ## Don't redo
 
 - A game-BPM count for Game Score (S1); a top-end term on pXPM (P1); reading a game-BPM split on who sat out with
   full-season ratings (it has seen the game).
+- Availability (games missed) on pXPM (P2: 1 of 7 origins better, the fitted sign positive); Ret Min% as the lead of the
+  returning tab (R1).

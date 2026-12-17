@@ -201,5 +201,88 @@
   "rating only": 0.1043,
   "t": -11.88,
   "seasons_better": "11/11"
+ },
+ "R1": {
+  "what": "one column of the returning tab against next season's Barttorvik adjusted net rating, slope fit on the other seasons, next seasons 2008-09 to 2025-26",
+  "team_seasons": 6217,
+  "next_rating": {
+   "retmin": {
+    "r2": 0.0268
+   },
+   "retv": {
+    "r2": 0.6475,
+    "t_vs_retmin": -46.04,
+    "seasons_better": "18/18"
+   },
+   "retin": {
+    "r2": 0.7055,
+    "t_vs_retmin": -33.13,
+    "seasons_better": "18/18"
+   },
+   "net": {
+    "r2": 0.2764,
+    "t_vs_retmin": -11.25,
+    "seasons_better": "18/18"
+   }
+  },
+  "rating_change": {
+   "retmin": {
+    "r2": 0.0636
+   },
+   "retv": {
+    "r2": 0.0047,
+    "t_vs_retmin": 3.07,
+    "seasons_better": "2/18"
+   },
+   "retin": {
+    "r2": 0.0002,
+    "t_vs_retmin": 3.5,
+    "seasons_better": "2/18"
+   },
+   "net": {
+    "r2": 0.2174,
+    "t_vs_retmin": -5.3,
+    "seasons_better": "18/18"
+   }
+  },
+  "best": "retin",
+  "pass": true
+ },
+ "P2": {
+  "what": "pXPM board form + b x share of his team's games missed, against pXPM recalibrated the same way, next-season rXPM of 200+ minute returners, origins 2019-2025 (fit on the origins before, from 2017)",
+  "before_rmse": 2.2441,
+  "after_rmse": 2.2446,
+  "t": 1.56,
+  "seasons_better": "1/7",
+  "b_mean": 0.3087,
+  "pairs": 13395,
+  "mean_missed": 0.0713,
+  "pass": false
+ },
+ "holm6": {
+  "S1": {
+   "p": 0.56561,
+   "p_holm": 1.0
+  },
+  "S2": {
+   "p": 0.00043,
+   "p_holm": 0.00172
+  },
+  "S3": {
+   "p": 0.00011,
+   "p_holm": 0.00055
+  },
+  "P1": {
+   "p": 0.81284,
+   "p_holm": 1.0
+  },
+  "R1": {
+   "p": 0.0,
+   "p_holm": 0.0
+  },
+  "P2": {
+   "p": 0.91511,
+   "p_holm": 1.0
+  }
  }
 }
