@@ -677,7 +677,7 @@ def teams(B, F, by_pid, pidof, bt, t2e, asof):
             l = last_by.get(pidof.get((r['name'], r['team'])))
             inwar += (l['s']['war'] or 0) if l else 0
         fr = [r for r in rs if r.get('cls') == 'Fr' and r.get('new')]
-        ret_rows.append({**base, 'rmin': round(100 * rmin / tot_min, 1), 'rwar': round(rwar, 1), 'lwar': round(tot_war - rwar, 1), 'inwar': round(inwar, 1),
+        ret_rows.append({**base, 'rin': round(rwar + inwar, 1), 'rmin': round(100 * rmin / tot_min, 1), 'rwar': round(rwar, 1), 'lwar': round(tot_war - rwar, 1), 'inwar': round(inwar, 1),
                          'net': round(rwar + inwar - tot_war, 1), 'ntr': len(tin), 'nfr': len(fr), 'frfv': max([r['fv'] for r in fr], default=None)})
         fvs = sorted([r['fv'] for r in rs if r.get('fv') is not None], reverse=True)
         top8 = fvs[:8]
@@ -694,13 +694,16 @@ def teams(B, F, by_pid, pidof, bt, t2e, asof):
         r['up'] = 1
     for r in ret_rows:
         r['up'] = 1 if r['rmin'] >= 50 else 0
-    ret_rows.sort(key=lambda r: -r['rmin'])
+    # the tab leads with last season's VORX on this roster (returners + transfers in): against the next season's adjusted net rating it
+    # read R2 .71, Ret VORX .65, Net .28 and Ret Min% .03, a season held out at a time (scripts/research/arkmetrics_dec17/cbb/, R1)
+    ret_rows.sort(key=lambda r: -r['rin'])
     tal_rows.sort(key=lambda r: -(r['tal'] or 0))
     for r in tal_rows: r.pop('trk', None); r.pop('rk', None)
     out = {'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'sport': 'cbb', 'season': SEASON, 'label': label(SEASON), 'src': 'Barttorvik',
            'views': {
                'returning': {'plain': 1, 'about': 'Returning: last season\'s (2025-26) minutes and VORX still on the roster, by Barttorvik player id; transfers in = incoming D-I transfers\' VORX at their old schools. VORX = wins over a replacement player at his position, (XPM - R) x minutes x .68 x wins a point; see the VORX leaders tab.',
-                             'cols': [{'k': 'rmin', 'h': 'Ret Min%', 't': 'share of last season\'s minutes returning', 'f': '.1f', 'key': 1},
+                             'cols': [{'k': 'rin', 'h': 'Ret+In VORX', 't': 'last season\'s VORX on this roster: Ret VORX + In VORX', 'f': '.1f', 'key': 1},
+                                      {'k': 'rmin', 'h': 'Ret Min%', 't': 'share of last season\'s minutes returning', 'f': '.1f'},
                                       {'k': 'rwar', 'h': 'Ret VORX', 't': 'last season\'s VORX returning', 'f': '.1f'},
                                       {'k': 'lwar', 'h': 'Lost VORX', 't': 'last season\'s VORX gone (graduated, pro, transferred out)', 'f': '.1f'},
                                       {'k': 'inwar', 'h': 'In VORX', 't': 'incoming D-I transfers\' VORX last season at their old schools', 'f': '.1f'},
@@ -708,7 +711,7 @@ def teams(B, F, by_pid, pidof, bt, t2e, asof):
                                       {'k': 'ntr', 'h': 'Trans', 't': 'incoming D-I transfers', 'f': '.0f', 'x': 1},
                                       {'k': 'nfr', 'h': 'Fr', 't': 'true freshmen on the roster', 'f': '.0f', 'x': 1},
                                       {'k': 'frfv', 'h': 'Top Fr FV', 't': 'highest FV among the freshmen', 'f': '.0f', 'x': 1}],
-                             'sort': 'rmin', 'rows': ret_rows},
+                             'sort': 'rin', 'rows': ret_rows},
                'talent': {'plain': 1, 'about': 'Talent: mean FV of the eight highest-graded players. xNBA = sum of NBA% on the roster (expected NBA players). xXPM 8 = mean projected XPM of the top eight. TvE = talent rank minus ARK Ranking rank (+ = rated above the talent).',
                           'cols': [{'k': 'tal', 'h': 'Talent', 't': 'mean FV of the eight highest-graded players', 'f': '.1f', 'key': 1},
                                    {'k': 'top', 'h': 'Top FV', 't': 'highest FV on the roster', 'f': '.0f'},

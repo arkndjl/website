@@ -1033,12 +1033,16 @@ def live(rows, d1, confs, net, T, tau, elo, ng, coef, sd, season, nsim=5000, gm=
     o = run(SS, played, left, ctinfo, n_at, mdl, nsim, np.random.default_rng(int(datetime.utcnow().strftime('%Y%m%d'))), tsd,
             actual=actual, done=fdone)
     out = {}
+    # the resume to date (what the team has done, beside the odds): wins above bubble and Quadrant 1 wins from the
+    # finished games, the committee model's own inputs (Dec 17 2026: the descriptive team number beside the rating)
+    _, wab_now, q1_now, _ = SS.resume(played)
     for i, t in enumerate(teams):
         b = float(o['bid'][i])
         sc = o['seed'][i]
         out[t] = {'bid': round(b, 3), 'auto': round(float(o['auto'][i]), 3),
                   'seed': round(float((np.arange(1, 17) * sc).sum() / sc.sum()), 1) if sc.sum() > 0 else None,
-                  **{k: round(float(o[k][i]), 3) for k in ('r32', 's16', 'e8', 'f4', 'final', 'champ')}}
+                  **{k: round(float(o[k][i]), 3) for k in ('r32', 's16', 'e8', 'f4', 'final', 'champ')},
+                  'wab': round(float(wab_now[i]), 2), 'q1': int(q1_now[i])}
         if actual:
             if t in sr:
                 out[t]['seed'] = sr[t][0]
