@@ -1,7 +1,7 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-17T02:50:19Z",
+ "asof": "2026-12-17T02:54:09Z",
  "recenter": {
   "2026-12-17": 0.71
  },
@@ -336,6 +336,22 @@
  "withdrawn": [],
  "board": [
   {
+   "id": "401910131",
+   "sport": "nba",
+   "kick": "2026-12-18T00:00:00Z",
+   "home": "PHI",
+   "away": "DAL",
+   "mk": "spread",
+   "side": "away",
+   "line": 7.5,
+   "price": -121.0,
+   "edge": 2.0,
+   "x": 5.0,
+   "why": "edge under 5 (role: dog)",
+   "m": 5.5,
+   "tm": 225.1
+  },
+  {
    "id": "401910132",
    "sport": "nba",
    "kick": "2026-12-18T02:00:00Z",
@@ -350,31 +366,15 @@
    "why": "edge under 6 (total: high)",
    "m": 5.8,
    "tm": 234.6
-  },
-  {
-   "id": "401910131",
-   "sport": "nba",
-   "kick": "2026-12-18T00:00:00Z",
-   "home": "PHI",
-   "away": "DAL",
-   "mk": "spread",
-   "side": "away",
-   "line": 6.5,
-   "price": -112.0,
-   "edge": 1.0,
-   "x": 5.0,
-   "why": "edge under 5 (role: dog)",
-   "m": 5.5,
-   "tm": 225.1
   }
  ],
  "games": {
   "401910131": {
    "mk": "spread",
    "side": "away",
-   "line": 6.5,
-   "price": -112.0,
-   "edge": 1.0,
+   "line": 7.5,
+   "price": -121.0,
+   "edge": 2.0,
    "ev": null,
    "units": 0.0,
    "home": "PHI",
@@ -446,7 +446,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 8177,
+  "snapshots": 8178,
   "buckets": [
    {
     "when": "24h+",
@@ -7121,7 +7121,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-17T02:50:19Z",
+ "checked": "2026-12-17T02:54:09Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

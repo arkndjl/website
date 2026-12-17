@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-17T02:47:31Z",
+ "asof": "2026-12-17T02:53:57Z",
  "recenter": {
   "2026-12-16": 0.26,
   "2026-12-17": 0.26
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-17T02:03:03Z",
-  "ageH": 0.7,
+  "ageH": 0.8,
   "stale": false
  },
  "picks": [
@@ -2007,7 +2007,7 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 3.3,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2023,7 +2023,7 @@
    "mk": "spread",
    "side": "home",
    "line": 5.5,
-   "price": -142.0,
+   "price": -137.0,
    "edge": 2.3,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -2045,22 +2045,6 @@
    "why": "edge under 4.5 (season: late)",
    "m": 24.8,
    "tm": 142.7
-  },
-  {
-   "id": "401919026",
-   "sport": "cbb",
-   "kick": "2026-12-18T00:30:00Z",
-   "home": "UAB",
-   "away": "Middle Tennessee",
-   "mk": "spread",
-   "side": "home",
-   "line": 4.5,
-   "price": -131.0,
-   "edge": 1.8,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
-   "m": 6.3,
-   "tm": 149.6
   },
   {
    "id": "401906812",
@@ -2157,6 +2141,22 @@
    "why": "edge under 6 (season: late)",
    "m": -0.4,
    "tm": 151.5
+  },
+  {
+   "id": "401919026",
+   "sport": "cbb",
+   "kick": "2026-12-18T00:30:00Z",
+   "home": "UAB",
+   "away": "Middle Tennessee",
+   "mk": "total",
+   "side": "over",
+   "line": 148.5,
+   "price": -126.0,
+   "edge": 1.1,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 6.3,
+   "tm": 149.6
   },
   {
    "id": "401924957",
@@ -2269,11 +2269,11 @@
    "state": "under"
   },
   "401919026": {
-   "mk": "spread",
-   "side": "home",
-   "line": 4.5,
-   "price": -131.0,
-   "edge": 1.8,
+   "mk": "total",
+   "side": "over",
+   "line": 148.5,
+   "price": -126.0,
+   "edge": 1.1,
    "ev": null,
    "units": 0.0,
    "home": "UAB",
@@ -2356,7 +2356,7 @@
    "mk": "spread",
    "side": "home",
    "line": 5.5,
-   "price": -142.0,
+   "price": -137.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
@@ -2380,7 +2380,7 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -2441,7 +2441,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 42539,
+  "snapshots": 42546,
   "buckets": [
    {
     "when": "24h+",
@@ -2454,11 +2454,11 @@
    },
    {
     "when": "6-24h",
-    "clvN": 8283,
+    "clvN": 8285,
     "clvRet": -0.0148,
     "clvT": -8.77,
     "clv": 0.5,
-    "beat": 0.369,
+    "beat": 0.368,
     "still": 0.402
    },
    {
@@ -21976,7 +21976,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-17T02:47:31Z",
+ "checked": "2026-12-17T02:53:57Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

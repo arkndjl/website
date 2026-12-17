@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-17T02:43Z",
+ "asof": "2026-12-17T02:49Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1030,7 +1030,7 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 13,
+     "flags": 14,
      "rows": 2184
     },
     "static/data/nfl-fantasy.json": {
@@ -1198,6 +1198,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Taking over as Giants kicker",
+     "kind": null,
+     "move": {
+      "d": "2026-08-30",
+      "head": "Waived after injury settlement",
+      "kind": "waived"
+     },
+     "pid": "18744",
+     "player": "Ben Sauls",
+     "pos": "K",
+     "rotowire": "FA",
+     "site": "NYG"
     },
     {
      "d": "2026-08-31",
@@ -6222,24 +6240,6 @@
      "site": "GB"
     },
     {
-     "d": "2026-12-14",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-14",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "18838",
-     "player": "Luke Grimm",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "LAC"
-    },
-    {
      "d": "2026-10-26",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6256,6 +6256,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-12-14",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-14",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "18838",
+     "player": "Luke Grimm",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "LAC"
     },
     {
      "d": "2026-12-14",
