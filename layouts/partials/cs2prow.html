@@ -1,5 +1,5 @@
 {{- /* One Counter-Strike player row (shortcodes/cs2players.html): dict "r" (a data/cs2_players.json row) "ctry" (country
-       names) "view" (board | prospects | values) "om" (ovrmap.html, board and values) "rk" (rank override for re-sorted views) "from" (wkFrom, for the weekly move cell: partials/wkrk.html, wkfv.html). */ -}}
+       names) "view" (board | prospects | values) "om" (ovrmap.html, board and values) "srwa" (bool: draw the season RWA cell, board) "rk" (rank override for re-sorted views) "from" (wkFrom, for the weekly move cell: partials/wkrk.html, wkfv.html). */ -}}
 {{- $r := .r -}}{{- $v := .view -}}
 <tr data-pk="{{ $r.id }}">
   <td class="cfb__rk">{{ .rk | default $r.rk }}</td>
@@ -13,6 +13,7 @@
   {{ if .p6 }}<td class="cfb__num" data-v="{{ $r.p6 | default 0 }}">{{ with $r.p6 }}{{ partial "num.html" (slice "%+.2f" (float .)) }}{{ else }}-{{ end }}</td>{{ end }}
   {{- $o := index (.om | default dict) (lower $r.n) }}<td class="cfb__num" data-v="{{ $o | default 0 }}">{{ with $o }}{{ . }}{{ else }}-{{ end }}</td>
   <td class="cfb__num" data-v="{{ $r.d90 }}">{{ partial "num.html" (slice "%+.2f" (float $r.d90)) }}</td>
+  {{ if .srwa }}<td class="cfb__num" data-v="{{ $r.srwa | default -99 }}"{{ with $r.rd }} title="{{ lang.FormatNumber 0 . }} rounds"{{ end }}>{{ if ne $r.srwa nil }}{{ partial "num.html" (slice "%+.2f" (float $r.srwa)) }}{{ else }}-{{ end }}</td>{{ end }}
   <td class="cfb__num" data-v="{{ $r.rar }}">{{ partial "num.html" (slice "%.0f" (float $r.rar)) }}</td>
   <td class="cfb__num hk__x">{{ partial "num.html" (slice "%.2f" (float $r.kpr)) }}</td>
   <td class="cfb__num hk__x">{{ partial "num.html" (slice "%.0f" (float $r.adr)) }}</td>
