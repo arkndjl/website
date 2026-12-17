@@ -191,7 +191,7 @@ def nfl():
         m, _ = M.find(p['n'], team=p.get('col') or None)
         pre = int(d['pick']) if d and d['pick'] else None
         rows.append({'n': p['n'], 'tm': p['tm'], 'pos': p['pos'], 'age': p.get('ax', p.get('age')), 'waa': p.get('waa'), 'waaP': p.get('waaP'), 'war': p['war'], 'xv': p.get('xv'),
-                     'pxp': p.get('pxp'), 'xp': p.get('xp') if (p.get('sn') or 0) >= 100 else None,
+                     'pxp': p.get('pxp'), 'xp': p.get('xp') if (p.get('sn') or 0) >= 100 else None, 'xv60': p.get('xv60') if (p.get('sn') or 0) >= 100 else None,
                      'wav': p.get('wav'), 'pace': p.get('pace'), 'g': p['g'], 'sn': p.get('sn'), 'spts': pts_of(SP, p['n'], p['tm']), 'svar': pts_of(SW, p['n'], p['tm']),
                      'pre': pre, 'preL': f"R{d['round']} #{d['pick']}" if pre else 'UDFA', 'pfv': m['fv'] if m else None,
                      'sub': p.get('col') or '', 'line': p.get('line') or '',
@@ -207,6 +207,7 @@ def nfl():
         'cols': [col('xv', 'XV', 'expected value: WAR from the stat line', '2'),
                  col('waa', 'WAA', 'wins over an average regular at the sub-position, same snaps', 's2'), col('war', 'WAR', 'wins above replacement this season', '2'),
                  col('pxp', 'pXP/60', 'predictive points over an average regular at the sub-position per 60 snaps: this season shrunk by K snaps (QB 900, RB 450, WR 900, TE 300, DL 900, LB 1300, OL 2600, DB 3600) to the sub-position mean moved by his draft slot', 's2'),
+                 col('xv60', 'XV/60', 'XV over an average regular at the sub-position per 60 snaps, this season (100+ snaps): the descriptive rate', 's2', 1),
                  col('xp', 'rXP/60', 'points over an average regular at the sub-position per 60 snaps, this season (100+ snaps)', 's2', 1),
                  col('wav', 'AV WAR', 'WAR from approximate value', '2', 1), col('pace', 'WAR/17', 'WAR on a 17-game pace', '2', 1), col('waaP', 'WAA/17', 'WAA on a 17-game pace', 's2', 1),
                  col('spts', 'SV', SPTS_T + ' (QB, RB, WR, TE, DL, LB, DB)', 's1', 1), col('svar', 'SVAR', SVAR_T + ' / 36 a win', 's2', 1),
