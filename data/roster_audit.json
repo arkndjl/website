@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-17T03:22Z",
+ "asof": "2026-12-17T03:40Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -713,20 +713,20 @@
   "nba": {
    "by_file": {
     "static/data/depth/nba.json": {
-     "flags": 0,
-     "rows": 597
+     "flags": 1,
+     "rows": 567
     },
     "static/data/nba-proj.json": {
-     "flags": 6,
+     "flags": 11,
      "rows": 524
     },
     "static/data/nba-xpm/2027.json": {
-     "flags": 5,
+     "flags": 10,
      "rows": 498
     },
     "static/data/pctl-nba.json": {
-     "flags": 5,
-     "rows": 498
+     "flags": 10,
+     "rows": 499
     },
     "static/data/xaav-nba.json": {
      "flags": 0,
@@ -734,6 +734,24 @@
     }
    },
    "flags": [
+    {
+     "d": "2026-12-16",
+     "field": "depth",
+     "file": "static/data/depth/nba.json",
+     "flag": "moved",
+     "head": "Traded to Denver",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Traded to Denver",
+      "kind": "move"
+     },
+     "pid": "3854",
+     "player": "Kris Dunn",
+     "pos": "SG",
+     "rotowire": "DEN",
+     "site": "LAC"
+    },
     {
      "d": "2026-11-06",
      "field": "tm",
@@ -751,6 +769,60 @@
      "pos": "C",
      "rotowire": "GSW",
      "site": "FA"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "moved",
+     "head": "Heading to Denver",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Heading to Denver",
+      "kind": "move"
+     },
+     "pid": "4083",
+     "player": "Derrick Jones Jr.",
+     "pos": "SF",
+     "rotowire": "DEN",
+     "site": "LAC"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "moved",
+     "head": "Traded to Clippers Wednesday",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Traded to Clippers Wednesday",
+      "kind": "move"
+     },
+     "pid": "3577",
+     "player": "Aaron Gordon",
+     "pos": "PF",
+     "rotowire": "LAC",
+     "site": "DEN"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "moved",
+     "head": "Traded to Denver",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Traded to Denver",
+      "kind": "move"
+     },
+     "pid": "3854",
+     "player": "Kris Dunn",
+     "pos": "SG",
+     "rotowire": "DEN",
+     "site": "LAC"
     },
     {
      "d": "2026-10-22",
@@ -811,6 +883,24 @@
      "field": "tm",
      "file": "static/data/nba-proj.json",
      "flag": "moved",
+     "head": "Traded to Denver Wednesday",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Traded to Denver Wednesday",
+      "kind": "move"
+     },
+     "pid": "4778",
+     "player": "Rui Hachimura",
+     "pos": "PF",
+     "rotowire": "DEN",
+     "site": "LAC"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "moved",
      "head": "Starting sans Pritchard, White",
      "kind": null,
      "move": {
@@ -823,6 +913,24 @@
      "pos": "PG",
      "rotowire": "BOS",
      "site": "ATL"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "moved",
+     "head": "Heading to the Clippers via trade",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Heading to the Clippers via trade",
+      "kind": "move"
+     },
+     "pid": "5123",
+     "player": "Zeke Nnaji",
+     "pos": "PF",
+     "rotowire": "LAC",
+     "site": "DEN"
     },
     {
      "d": "2026-09-14",
@@ -841,6 +949,96 @@
      "pos": "C",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/nba-xpm/2027.json",
+     "flag": "moved",
+     "head": "Heading to Denver",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Heading to Denver",
+      "kind": "move"
+     },
+     "pid": "4083",
+     "player": "Derrick Jones Jr.",
+     "pos": "SF",
+     "rotowire": "DEN",
+     "site": "LAC"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/nba-xpm/2027.json",
+     "flag": "moved",
+     "head": "Traded to Denver",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Traded to Denver",
+      "kind": "move"
+     },
+     "pid": "3854",
+     "player": "Kris Dunn",
+     "pos": "SG",
+     "rotowire": "DEN",
+     "site": "LAC"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/nba-xpm/2027.json",
+     "flag": "moved",
+     "head": "Traded to Clippers Wednesday",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Traded to Clippers Wednesday",
+      "kind": "move"
+     },
+     "pid": "3577",
+     "player": "Aaron Gordon",
+     "pos": "PF",
+     "rotowire": "LAC",
+     "site": "DEN"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/nba-xpm/2027.json",
+     "flag": "moved",
+     "head": "Traded to Denver Wednesday",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Traded to Denver Wednesday",
+      "kind": "move"
+     },
+     "pid": "4778",
+     "player": "Rui Hachimura",
+     "pos": "PF",
+     "rotowire": "DEN",
+     "site": "LAC"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/nba-xpm/2027.json",
+     "flag": "moved",
+     "head": "Heading to the Clippers via trade",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Heading to the Clippers via trade",
+      "kind": "move"
+     },
+     "pid": "5123",
+     "player": "Zeke Nnaji",
+     "pos": "PF",
+     "rotowire": "LAC",
+     "site": "DEN"
     },
     {
      "d": "2026-11-08",
@@ -931,6 +1129,96 @@
      "pos": "SF",
      "rotowire": "FA",
      "site": "CLE"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/pctl-nba.json",
+     "flag": "moved",
+     "head": "Heading to Denver",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Heading to Denver",
+      "kind": "move"
+     },
+     "pid": "4083",
+     "player": "Derrick Jones Jr.",
+     "pos": "F",
+     "rotowire": "DEN",
+     "site": "LAC"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/pctl-nba.json",
+     "flag": "moved",
+     "head": "Traded to Denver",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Traded to Denver",
+      "kind": "move"
+     },
+     "pid": "3854",
+     "player": "Kris Dunn",
+     "pos": "G",
+     "rotowire": "DEN",
+     "site": "LAC"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/pctl-nba.json",
+     "flag": "moved",
+     "head": "Traded to Clippers Wednesday",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Traded to Clippers Wednesday",
+      "kind": "move"
+     },
+     "pid": "3577",
+     "player": "Aaron Gordon",
+     "pos": "F",
+     "rotowire": "LAC",
+     "site": "DEN"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/pctl-nba.json",
+     "flag": "moved",
+     "head": "Traded to Denver Wednesday",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Traded to Denver Wednesday",
+      "kind": "move"
+     },
+     "pid": "4778",
+     "player": "Rui Hachimura",
+     "pos": "F",
+     "rotowire": "DEN",
+     "site": "LAC"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/pctl-nba.json",
+     "flag": "moved",
+     "head": "Heading to the Clippers via trade",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-16",
+      "head": "Heading to the Clippers via trade",
+      "kind": "move"
+     },
+     "pid": "5123",
+     "player": "Zeke Nnaji",
+     "pos": "F",
+     "rotowire": "LAC",
+     "site": "DEN"
     },
     {
      "d": "2026-10-17",
@@ -1025,7 +1313,7 @@
    ],
    "joined": 0,
    "players": 613,
-   "rows": 2117
+   "rows": 2088
   },
   "nfl": {
    "by_file": {
