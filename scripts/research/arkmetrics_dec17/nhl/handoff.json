@@ -1,0 +1,1150 @@
+{
+ "sport": "NHL",
+ "metrics": [
+  {
+   "m": "WAR",
+   "g": "NHL WAR",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "player",
+   "test": "team sums against the same season's goal differential, slope held out by season, 2009-26",
+   "v": 0.9782,
+   "src": "scripts/research/metric_audit_nov24/nhl/results.json:metrics.WAR (descriptive).describeHeld",
+   "public": [
+    {
+     "name": "points a 60",
+     "v": 0.6416,
+     "src": "scripts/research/metric_audit_nov24/nhl/results.json:metrics.points a 60.describeHeld"
+    },
+    {
+     "name": "MoneyPuck game score a 60",
+     "v": 0.6359,
+     "src": "scripts/research/metric_audit_nov24/nhl/results.json:metrics.MoneyPuck game score a 60.describeHeld"
+    }
+   ],
+   "note": "written by scripts/nhl_players.py; WAR/84 is its pace by team games, GAR/60 its rate"
+  },
+  {
+   "m": "Off / Def goals (go, gd)",
+   "g": "NHL WAR",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "player",
+   "test": "team sums of the offense part against goals for a game and of the defense part (goalies in it) against goals against, same season, slope held out",
+   "v": 0.9893,
+   "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.sideOff",
+   "public": [],
+   "note": "defense 0.9854 at scripts/research/arkmetrics_dec17/nhl/results.json:key.sideDef; the board's Off and Def columns are HPM's parts (predictive), the descriptive parts sit in the season files as go and gd"
+  },
+  {
+   "m": "pWAR (and pWAR/84)",
+   "g": "pWAR / HPM",
+   "kind": "predictive",
+   "unit": "count",
+   "level": "player",
+   "test": "skaters' pWAR a 60 against next season's WAR a 60, coefficients fit leaving the season out, 2010-25, 10,023 pairs",
+   "v": 0.591,
+   "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.skaterR.pwar",
+   "public": [
+    {
+     "name": "MoneyPuck game score a 60",
+     "v": 0.5298,
+     "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.skaterR.gameScore"
+    },
+    {
+     "name": "points a 60",
+     "v": 0.4939,
+     "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.skaterR.points"
+    }
+   ],
+   "note": "next-season team R2 0.4065 (scripts/research/arkmetrics_dec17/nhl/results.json:key.teamR2.pwar) against game score 0.372; goalies r 0.1512 and trail Marcel WAR 0.1954"
+  },
+  {
+   "m": "HPM",
+   "g": "pWAR / HPM",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "player",
+   "test": "season n HPM (weights known then) x season n+1 ice time against n+1 team goal differential",
+   "v": 0.4024,
+   "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.teamR2.rawHpm",
+   "public": [
+    {
+     "name": "MoneyPuck game score a 60",
+     "v": 0.372,
+     "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.teamR2.gameScore"
+    }
+   ],
+   "note": "the game model's lineup value and the backup grade read it; pWAR's calibration starts from it"
+  },
+  {
+   "m": "Marcel WAR (projections tab prior)",
+   "g": "mWAR/1k",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "player",
+   "test": "against next season's WAR a 60",
+   "v": 0.5415,
+   "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.skaterR.marcel",
+   "public": [],
+   "note": "led the raw pWAR on Nov 24 (.446 to .347); the calibrated pWAR now leads it for skaters, it still leads for goalies (0.1954 to 0.1512)"
+  },
+  {
+   "m": "mWAR/1k",
+   "g": "mWAR/1k",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "player",
+   "test": "current-level column on next up; its inputs are tested in data/nhl_breakout_fit.json",
+   "v": null,
+   "src": "data/nhl_breakout_fit.json",
+   "public": [],
+   "note": "no held-out number of its own on file"
+  },
+  {
+   "m": "GSAx (and GSAx a 60)",
+   "g": "GSAx",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "player",
+   "test": "goalie WAR is GSAx at 1; own next-season r",
+   "v": 0.1133,
+   "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.goalieR.war",
+   "public": [],
+   "note": "describes; carries little (r 0.1133 to next season)"
+  },
+  {
+   "m": "GSAx/GP (goalies tab)",
+   "g": "NHL rating",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "player",
+   "test": "the game model's goalie term (totals only), walked and shrunk",
+   "v": null,
+   "src": "data/nhl_games_fit.json",
+   "public": [],
+   "note": "no player-level held-out number on file"
+  },
+  {
+   "m": "3Y (and IN 3Y)",
+   "g": "Exit hurdle (NHL / NBA 3Y)",
+   "kind": "predictive",
+   "unit": "count",
+   "level": "player",
+   "test": "WAR over the next three seasons, leave one season out, RMSE (skaters)",
+   "v": 2.4554,
+   "src": "data/nhl_proj_fit.json:res.skaters:y3.loso.rmse.bfull",
+   "public": [],
+   "note": "2.6165 for pWAR + Marcel alone; reads pw0, so the Dec 17 change does not move it"
+  },
+  {
+   "m": "OVR",
+   "g": "OVR (overall)",
+   "kind": "predictive",
+   "unit": "grade",
+   "level": "player",
+   "test": "next-season value r (research/ovr_research.json)",
+   "v": 0.5578,
+   "src": "research/ovr_research.json:shared.nhl.shared.val",
+   "public": [],
+   "note": "fit on the Nov 28 pWAR; refit owed (rerun). Its NHL research rows read 2026-27 as the outcome of 2025-26 rows (see for_noah)"
+  },
+  {
+   "m": "team OVR",
+   "g": "OVR (overall)",
+   "kind": "predictive",
+   "unit": "grade",
+   "level": "team",
+   "test": "next-season team results R2, minutes weighted",
+   "v": 0.522,
+   "src": "research/ovr_research.json:team.nhl.mins.r2",
+   "public": [],
+   "note": ""
+  },
+  {
+   "m": "NHLe",
+   "g": "NHLe",
+   "kind": "descriptive",
+   "unit": "rate",
+   "level": "player",
+   "test": "league factors, data/hockey_nhle.json test",
+   "v": null,
+   "src": "data/hockey_nhle.json",
+   "public": [],
+   "note": "a translation of this season's points; the draft model's production input"
+  },
+  {
+   "m": "NHLe+",
+   "g": "NHLe+ (prospects)",
+   "kind": "descriptive",
+   "unit": "grade",
+   "level": "player",
+   "test": "a plus stat of NHLe by age and position, no gate",
+   "v": null,
+   "src": "data/hockey_nhle.json",
+   "public": [],
+   "note": ""
+  },
+  {
+   "m": "FV, NHL%, Reg%, Star%",
+   "g": "Hockey FV model",
+   "kind": "predictive",
+   "unit": "grade",
+   "level": "player",
+   "test": "class held out MSE against draft slot, classes 2008-19",
+   "v": 85.64,
+   "src": "data/hockey_fit.json:mse",
+   "public": [
+    {
+     "name": "draft slot",
+     "v": 89.72,
+     "src": "data/hockey_fit.json:mseSlot"
+    }
+   ],
+   "note": "not touched (audited Dec 7 and Dec 8); its outcome reads the shown pWAR, so a refit is owed after Dec 17 (rerun)"
+  },
+  {
+   "m": "xAAV / xTerm",
+   "g": "xAAV",
+   "kind": "predictive",
+   "unit": "dollars",
+   "level": "player",
+   "test": "forward test, mean miss in % of the cap (flat base 1.736)",
+   "v": 0.836,
+   "src": "data/xaav_fit.json:nhl.forward.maeA",
+   "public": [
+    {
+     "name": "AFP Analytics (109 summer 2026 signings, ours 1.03)",
+     "v": 0.77,
+     "src": "research/library_adds.json (xAAV entry text; no data file holds it)"
+    }
+   ],
+   "note": "ours 1.03% of the cap against AFP .77 on 109 summer 2026 signings: ours trails; reads pw0"
+  },
+  {
+   "m": "Surplus",
+   "g": "Surplus / Eff+",
+   "kind": "predictive",
+   "unit": "dollars",
+   "level": "team",
+   "test": "next-season win share MAE",
+   "v": 0.0662,
+   "src": "research/payroll_efficiency.json:nhl.surplus.mae",
+   "public": [],
+   "note": "base .0686, t -2.68"
+  },
+  {
+   "m": "ARK Ranking",
+   "g": "ARK Ranking",
+   "kind": "predictive",
+   "unit": "grade",
+   "level": "team",
+   "test": "win-chance log loss from ranks alone, lined games 2019-20 to 2025-26",
+   "v": 0.66766,
+   "src": "data/rank_vs_public_research.json:nhl.tables.lined.all.ark.ll",
+   "public": [
+    {
+     "name": "SRS",
+     "v": 0.67655,
+     "src": "data/rank_vs_public_research.json:nhl.tables.lined.all.srs.ll"
+    },
+    {
+     "name": "MoneyPuck forecast (against the game model .66103)",
+     "v": 0.66366,
+     "src": "data/rank_vs_public_research.json:nhl.forecast.all.moneypuck.ll"
+    }
+   ],
+   "note": "the close reads .65963: the market leads the game model"
+  }
+ ],
+ "contexts": [
+  {
+   "id": "season_total",
+   "pick": "WAR",
+   "g": "NHL WAR",
+   "also": [
+    "GAR",
+    "Pts / GSAx"
+   ],
+   "test": "same-season team goal differential, slope held out",
+   "v": 0.9782,
+   "src": "scripts/research/metric_audit_nov24/nhl/results.json:metrics.WAR (descriptive).describeHeld",
+   "where": [
+    "nhl#war-leaders",
+    "nhl#rookies",
+    "nhl#conviction-awards",
+    "nhl#transactions"
+   ]
+  },
+  {
+   "id": "season_rate",
+   "pick": "GAR/60",
+   "g": "NHL WAR",
+   "also": [
+    "WAR/84"
+   ],
+   "test": "the same test (WAR is the rate x ice time)",
+   "v": 0.9782,
+   "src": "scripts/research/metric_audit_nov24/nhl/results.json:metrics.WAR (descriptive).describeHeld",
+   "where": [
+    "nhl#war-leaders"
+   ]
+  },
+  {
+   "id": "side_off",
+   "pick": "WAR offense goals (go)",
+   "g": "NHL WAR",
+   "also": [],
+   "test": "team sums against goals for a game, same season, slope held out",
+   "v": 0.9893,
+   "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.sideOff",
+   "where": [
+    "nhl#offense"
+   ]
+  },
+  {
+   "id": "side_def",
+   "pick": "WAR defense goals (gd), GSAx for goalies",
+   "g": "NHL WAR",
+   "also": [
+    "GSAx"
+   ],
+   "test": "team sums (goalies in it) against goals against a game, same season, slope held out",
+   "v": 0.9854,
+   "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.sideDef",
+   "where": [
+    "nhl#defense"
+   ]
+  },
+  {
+   "id": "career",
+   "pick": "WAR per 82, era adjusted",
+   "g": "All-time teams and players",
+   "also": [],
+   "test": "the era gate of scripts/alltime.py",
+   "v": null,
+   "src": "",
+   "where": [
+    "nhl#peak-seasons",
+    "nhl#careers"
+   ]
+  },
+  {
+   "id": "rookies_now",
+   "pick": "WAR (NHL rookies), NHLe (CHL and AHL first-year)",
+   "g": "NHL WAR",
+   "also": [
+    "pWAR",
+    "OVR"
+   ],
+   "test": "as season_total",
+   "v": 0.9782,
+   "src": "scripts/research/metric_audit_nov24/nhl/results.json:metrics.WAR (descriptive).describeHeld",
+   "where": [
+    "nhl#rookies",
+    "nhl#first-year"
+   ]
+  },
+  {
+   "id": "next_game",
+   "pick": "HPM (lineup value in the game model)",
+   "g": "pWAR / HPM",
+   "also": [],
+   "test": "season n HPM x n+1 ice time against n+1 team goal differential",
+   "v": 0.4024,
+   "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.teamR2.rawHpm",
+   "where": [
+    "nhl#games",
+    "nhl#ark-ranking"
+   ]
+  },
+  {
+   "id": "next_season",
+   "pick": "pWAR (skaters); Marcel WAR for goalies",
+   "g": "pWAR / HPM",
+   "also": [
+    "Marcel WAR"
+   ],
+   "test": "skaters' rate against next season's WAR a 60, held-out coefficients; goalies pWAR 0.1512 against Marcel WAR 0.1954",
+   "v": 0.591,
+   "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.skaterR.pwar",
+   "where": [
+    "nhl#war-leaders",
+    "nhl#projections",
+    "nhl#next-up"
+   ]
+  },
+  {
+   "id": "multi_year",
+   "pick": "3Y",
+   "g": "Exit hurdle (NHL / NBA 3Y)",
+   "also": [
+    "IN 3Y",
+    "xTerm"
+   ],
+   "test": "three-season WAR RMSE, leave one season out",
+   "v": 2.4554,
+   "src": "data/nhl_proj_fit.json:res.skaters:y3.loso.rmse.bfull",
+   "where": [
+    "nhl#war-leaders",
+    "nhl#team-builder",
+    "nhl#contract-value"
+   ]
+  },
+  {
+   "id": "overall",
+   "pick": "OVR",
+   "g": "OVR (overall)",
+   "also": [],
+   "test": "next-season value r, NHL, on the shared scale",
+   "v": 0.5578,
+   "src": "research/ovr_research.json:shared.nhl.shared.val",
+   "where": [
+    "nhl#overall",
+    "nhl#team-ovr"
+   ]
+  },
+  {
+   "id": "prospect",
+   "pick": "FV",
+   "g": "Hockey FV model",
+   "also": [
+    "NHL%",
+    "Reg%",
+    "Star%",
+    "NHLe"
+   ],
+   "test": "class held out MSE of the outcome grade; draft slot reads 89.72 (data/hockey_fit.json:mseSlot)",
+   "v": 85.64,
+   "src": "data/hockey_fit.json:mse",
+   "where": [
+    "hockey-prospects#draft-board",
+    "hockey-prospects#drafted-prospects"
+   ]
+  },
+  {
+   "id": "depth",
+   "pick": "HPM (three seasons at 1 / .5 / .25, shrunk to replacement)",
+   "g": "Backup watch / xGap",
+   "also": [
+    "xGap",
+    "OVR"
+   ],
+   "test": "the backup passes the starter in ice time a game next season, log loss; Marcel GAR a 60 read .46557",
+   "v": 0.43705,
+   "src": "scripts/research/ctx_nov27/nhl/results.json:B_backup_watch_grade.all.overtake_logloss.before",
+   "where": [
+    "nhl#depth-chart",
+    "nhl#backup-watch"
+   ]
+  },
+  {
+   "id": "award_odds",
+   "pick": "Marcel WAR a minute for the games left",
+   "g": "Award odds",
+   "also": [
+    "pWAR"
+   ],
+   "test": "next-season WAR at known ice time, MSE, against the raw pWAR rate (1.811)",
+   "v": 1.4711,
+   "src": "scripts/research/ctx_nov27/nhl/results.json:A_awards_rest_of_season_war_rate.mse_after",
+   "where": [
+    "nhl#predictive-awards"
+   ]
+  },
+  {
+   "id": "market_value",
+   "pick": "xAAV",
+   "g": "xAAV",
+   "also": [
+    "xTerm",
+    "Surplus"
+   ],
+   "test": "forward test, mean miss in % of the cap (flat base 1.736); on 109 summer 2026 signings ours missed by 1.03 and AFP Analytics by .77",
+   "v": 0.836,
+   "src": "data/xaav_fit.json:nhl.forward.maeA",
+   "where": [
+    "nhl#contract-value",
+    "nhl#free-agents"
+   ]
+  },
+  {
+   "id": "team_resume",
+   "pick": "standings points and goal differential (team WAR adds up to it)",
+   "g": "NHL WAR",
+   "also": [],
+   "test": "team WAR sums against the same season's goal differential",
+   "v": 0.9782,
+   "src": "scripts/research/metric_audit_nov24/nhl/results.json:metrics.WAR (descriptive).describeHeld",
+   "where": [
+    "standings#nhl"
+   ]
+  },
+  {
+   "id": "team_units",
+   "pick": "units tabs (adjusted xGF and xGA a 60, power play, penalty kill)",
+   "g": "NHL rating",
+   "also": [],
+   "test": "no held-out number on file for the unit rates as descriptive numbers",
+   "v": null,
+   "src": "",
+   "where": [
+    "nhl#offense",
+    "nhl#defense",
+    "nhl#power-play",
+    "nhl#penalty-kill"
+   ]
+  },
+  {
+   "id": "team_strength",
+   "pick": "ARK Ranking (the game model's rating)",
+   "g": "ARK Ranking",
+   "also": [
+    "team OVR"
+   ],
+   "test": "log loss from ranks alone on lined games; SRS .67655; the game model .66103 against MoneyPuck .66366 and the close .65963",
+   "v": 0.66766,
+   "src": "data/rank_vs_public_research.json:nhl.tables.lined.all.ark.ll",
+   "where": [
+    "nhl#ark-ranking",
+    "nhl#games"
+   ]
+  },
+  {
+   "id": "team_season",
+   "pick": "season odds (10,000 simulated seasons on the rating)",
+   "g": "Season odds",
+   "also": [],
+   "test": "walk forward, data/nhl_sim_backtest.json",
+   "v": 0.2336,
+   "src": "data/nhl_sim_backtest.json:shipped.walkForward.scores.gate.new",
+   "where": [
+    "nhl#season-odds",
+    "nhl#bracket"
+   ]
+  },
+  {
+   "id": "team_future",
+   "pick": "value under contract by season (team builder), team OVR",
+   "g": "team verdict",
+   "also": [
+    "team OVR"
+   ],
+   "test": "team OVR, next-season team R2",
+   "v": 0.522,
+   "src": "research/ovr_research.json:team.nhl.mins.r2",
+   "where": [
+    "nhl#team-builder",
+    "nhl#team-ovr"
+   ]
+  },
+  {
+   "id": "single_game",
+   "pick": "none",
+   "g": "",
+   "also": [],
+   "test": "gap: no single-game value number; the lines tab shows on-ice xG by line",
+   "v": null,
+   "src": "",
+   "where": [
+    "nhl#lines"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "page": "arkboard-nhl",
+   "tab": "WAR leaders",
+   "ctx": "D",
+   "sort": "WAR",
+   "lead": "WAR",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/nhlwar.html:15",
+   "note": "WAR, WAR/84, then GAR/60, pWAR, pWAR/84, 3Y, OVR, HPM; a click on pWAR, 3Y or HPM ranks by it and the card follows. pWAR hover reworded for the new terms"
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "goalies",
+   "ctx": "P",
+   "sort": "GSAx/GP (the game model's rating)",
+   "lead": "GSAx/GP",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/nhlgoalies.html:17",
+   "note": "a predictive rating, labelled so; season GSAx sits on WAR leaders with the G chip"
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "overall",
+   "ctx": "P",
+   "sort": "OVR",
+   "lead": "OVR",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/ovr.html:30",
+   "note": ""
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "projections",
+   "ctx": "P",
+   "sort": "WAR P50",
+   "lead": "WAR percentiles",
+   "verdict": "open",
+   "file": "scripts/player_pctl.py:52",
+   "note": "its prior is the Marcel WAR, which the calibrated pWAR now leads for skaters (r .591 to .542); swapping the prior needs the tab's own gate (retest pctl_nhl_prior_pwar)"
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "rookies",
+   "ctx": "D",
+   "sort": "WAR",
+   "lead": "WAR",
+   "verdict": "ok",
+   "file": "scripts/rookies.py:355",
+   "note": "pWAR, OVR and HPM beside it"
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "first-year",
+   "ctx": "D",
+   "sort": "NHLe",
+   "lead": "NHLe",
+   "verdict": "ok",
+   "file": "scripts/rookies.py:617",
+   "note": "FV beside it"
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "next up",
+   "ctx": "P",
+   "sort": "BO%",
+   "lead": "BO%",
+   "verdict": "ok",
+   "file": "scripts/nhl_breakout.py",
+   "note": ""
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "predictive awards",
+   "ctx": "P",
+   "sort": "odds",
+   "lead": "odds",
+   "verdict": "open",
+   "file": "scripts/awards.py",
+   "note": "the games left run at Marcel WAR a minute (passed Nov 27 against the raw pWAR); the calibrated pWAR is untested there (retest awards_nhl_rate_pwar)"
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "conviction awards",
+   "ctx": "D",
+   "sort": "this season's value",
+   "lead": "WAR",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/awards.html:36",
+   "note": "no OVR"
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "charts",
+   "ctx": "D",
+   "sort": "WAR, pWAR dashed",
+   "lead": "WAR",
+   "verdict": "ok",
+   "file": "scripts/charts_build.py:137",
+   "note": ""
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "depth chart / backup watch",
+   "ctx": "P",
+   "sort": "xGap",
+   "lead": "HPM grade",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/backupwatch.html:38",
+   "note": "HPM beat Marcel GAR on who plays (.437 to .466); the calibrated pWAR as the grade is retest backup_grade_nhl_pwar"
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "lines",
+   "ctx": "D",
+   "sort": "minutes",
+   "lead": "xGF%",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/nhllines.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "ARK Ranking",
+   "ctx": "P",
+   "sort": "Rating",
+   "lead": "Rating",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/nhlpower.html:9",
+   "note": "record and points beside it"
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "team OVR",
+   "ctx": "P",
+   "sort": "OVR",
+   "lead": "OVR",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/ovrteams.html:14",
+   "note": ""
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "season odds / bracket",
+   "ctx": "P",
+   "sort": "Cup",
+   "lead": "xPts, Playoff, Cup",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/nhlsim.html:9",
+   "note": ""
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "units",
+   "ctx": "D",
+   "sort": "the unit's adjusted rate",
+   "lead": "adjusted rate",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/teamunits.html:30",
+   "note": ""
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "team builder",
+   "ctx": "P",
+   "sort": "value under contract",
+   "lead": "verdict, OVR",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/probuilder.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "payrolls / free agents / contract value",
+   "ctx": "P",
+   "sort": "xAAV",
+   "lead": "xAAV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/xaav.html:7",
+   "note": "WAR, pWAR and 3Y after the dollars"
+  },
+  {
+   "page": "arkboard-nhl",
+   "tab": "all-time players / all-time",
+   "ctx": "D",
+   "sort": "era-adjusted WAR",
+   "lead": "WAR",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/alltime.html:16",
+   "note": ""
+  },
+  {
+   "page": "arkboard-hockey-prospects",
+   "tab": "draft board / drafted prospects",
+   "ctx": "P",
+   "sort": "FV",
+   "lead": "FV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/hockeyboard.html:13",
+   "note": "NHL%, Reg%, Star%, then NHLe"
+  },
+  {
+   "page": "arkboard-hockey-prospects",
+   "tab": "past boards / peak seasons / all-time FV",
+   "ctx": "D",
+   "sort": "FV then outcome",
+   "lead": "FV, Out",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/hockeyboard.html:13",
+   "note": "the outcome column is cut on the shown pWAR, which moved a little on Dec 17 (refit under rerun)"
+  },
+  {
+   "page": "arkboard-hockey-prospects",
+   "tab": "mock draft",
+   "ctx": "P",
+   "sort": "pick",
+   "lead": "FV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/hockeymock.html:11",
+   "note": ""
+  }
+ ],
+ "gfx": [
+  {
+   "builder": "table GFX (nhlwar.html gfxCols)",
+   "mode": "table",
+   "ctx": "D",
+   "lead": "WAR (or the ranked column)",
+   "verdict": "ok",
+   "note": "RK, Player, the ranked column, Pos, TOI, then the rest"
+  },
+  {
+   "builder": "table GFX (nhlgoalies.html)",
+   "mode": "table",
+   "ctx": "P",
+   "lead": "GSAx/GP",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "player card (pc*, pcOvr)",
+   "mode": "player",
+   "ctx": "D or P by the tab",
+   "lead": "the row's ranked column; OVR tile only in a predictive context",
+   "verdict": "ok",
+   "note": "pcPredCtx unchanged"
+  },
+  {
+   "builder": "table GFX (rookies.html, mk)",
+   "mode": "table",
+   "ctx": "D",
+   "lead": "WAR, then TOI",
+   "verdict": "ok",
+   "note": "no OVR on the rookie card (Dec 8)"
+  },
+  {
+   "builder": "buildProBuilder / buildProWindow / buildProDepth",
+   "mode": "pro-builder",
+   "ctx": "P",
+   "lead": "verdict, OVR",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "buildPayroll",
+   "mode": "payroll",
+   "ctx": "P",
+   "lead": "cap, surplus",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "table GFX (hockeyboard.html, hockeymock.html)",
+   "mode": "table",
+   "ctx": "P",
+   "lead": "FV",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "buildChart",
+   "mode": "chart",
+   "ctx": "D",
+   "lead": "WAR, pWAR as the dashed pair",
+   "verdict": "ok",
+   "note": ""
+  }
+ ],
+ "tests": [
+  {
+   "key": "R1_player",
+   "what": "rescore: the board's pWAR against next season's WAR a 60 (skaters)",
+   "target": "next-season WAR a 60, r",
+   "split": "coefficients leave one season out, 2010-25",
+   "before": 0.5415,
+   "after": 0.5795,
+   "t": null,
+   "k_n": "",
+   "result": "pass",
+   "shipped": false,
+   "note": "before = Marcel WAR, after = the Nov 28 pWAR; no gate, a rescore"
+  },
+  {
+   "key": "S2_shot_share_F",
+   "what": "forwards: Marcel 5-on-5 relative on-ice shot attempt rates for and against in pWAR's calibration",
+   "target": "next-season WAR a 60, weighted MSE",
+   "split": "leave one season out; time split fit 2010-16, test 2017-25",
+   "before": 0.004201,
+   "after": 0.0041,
+   "t": -5.96,
+   "k_n": "14/16",
+   "result": "pass",
+   "shipped": true
+  },
+  {
+   "key": "S2_shot_share_D",
+   "what": "defencemen: the same on top of game score",
+   "target": "next-season WAR a 60, weighted MSE",
+   "split": "same",
+   "before": 0.002708,
+   "after": 0.002686,
+   "t": -2.45,
+   "k_n": "13/16",
+   "result": "fail",
+   "shipped": false,
+   "note": "time split t -1.47; alone it passed (t -2.73, split -2.34)"
+  },
+  {
+   "key": "S1_game_score_D",
+   "what": "defencemen: Marcel MoneyPuck game score a 60 in pWAR's calibration",
+   "target": "next-season WAR a 60, weighted MSE",
+   "split": "same",
+   "before": 0.002741,
+   "after": 0.002708,
+   "t": -3.15,
+   "k_n": "13/16",
+   "result": "pass",
+   "shipped": true
+  },
+  {
+   "key": "S1_game_score_F",
+   "what": "forwards: the same",
+   "target": "next-season WAR a 60, weighted MSE",
+   "split": "same",
+   "before": 0.004201,
+   "after": 0.004157,
+   "t": -3.92,
+   "k_n": "16/16",
+   "result": "fail",
+   "shipped": false,
+   "note": "time split t -0.84"
+  },
+  {
+   "key": "S3_own_team",
+   "what": "Marcel WAR split into his own credit and his team's leftover xG share",
+   "target": "next-season WAR a 60, weighted MSE",
+   "split": "same",
+   "before": 0.004201,
+   "after": 0.004199,
+   "t": -0.38,
+   "k_n": "10/16",
+   "result": "fail",
+   "shipped": false,
+   "note": "forwards; defencemen t -1.18, split -0.75"
+  },
+  {
+   "key": "guard_team",
+   "what": "the shipped form against the Nov 28 form on next season's teams",
+   "target": "n+1 team goal differential a game, R2",
+   "split": "calibration coefficients fit without the scored season, 17 season pairs",
+   "before": 0.3882,
+   "after": 0.4065,
+   "t": 3.11,
+   "k_n": "12/17",
+   "result": "pass",
+   "shipped": true
+  },
+  {
+   "key": "G1_long_window",
+   "what": "goalies: GSAx a 60 over every earlier season at .75^j, 8,000 minutes of shrink",
+   "target": "next-season WAR a 60, weighted MSE",
+   "split": "same",
+   "before": 0.003044,
+   "after": 0.002991,
+   "t": -1.88,
+   "k_n": "11/16",
+   "result": "fail",
+   "shipped": false,
+   "note": "split -1.93"
+  },
+  {
+   "key": "G2_danger",
+   "what": "goalies: Marcel GSAx a 60 by low, medium and high danger",
+   "target": "same",
+   "split": "same",
+   "before": 0.003044,
+   "after": 0.002997,
+   "t": -1.66,
+   "k_n": "13/16",
+   "result": "fail",
+   "shipped": false,
+   "note": "split -1.23"
+  },
+  {
+   "key": "G3_team_in_net",
+   "what": "goalies: the other goalies' GSAx a 60 on his team",
+   "target": "same",
+   "split": "same",
+   "before": 0.003044,
+   "after": 0.003029,
+   "t": -1.09,
+   "k_n": "11/16",
+   "result": "fail",
+   "shipped": false,
+   "note": "split -1.24"
+  },
+  {
+   "key": "G4_strength_state",
+   "what": "goalies: Marcel GSAx a 60 at 5-on-5 and on the penalty kill",
+   "target": "same",
+   "split": "same",
+   "before": 0.003044,
+   "after": 0.003003,
+   "t": -1.58,
+   "k_n": "12/16",
+   "result": "fail",
+   "shipped": false,
+   "note": "split -2.05"
+  }
+ ],
+ "retests": [
+  {
+   "key": "pwar_nhl_dec17_fail",
+   "t": "NHL pWAR: game score for forwards, shot share for defencemen on top of game score, and the Marcel WAR split into own credit and the team's leftover share",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17: F game score t -3.92 but time split -.84; D shot share on top of game score t -2.45, split -1.47; own / team split F t -.38, D t -1.18",
+   "after": "nhl:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "paired t <= -2 against the shipped form, time split t <= -2, most seasons won, slope .8 to 1.2",
+   "run_hint": "python3 scripts/research/arkmetrics_dec17/nhl/warm.py && python3 scripts/research/arkmetrics_dec17/nhl/score.py (LAST = 2027)"
+  },
+  {
+   "key": "pwar_nhl_goalie_dec17",
+   "t": "NHL goalie pWAR: a long GSAx window, GSAx by shot danger, the other goalies on his team, and GSAx by strength state",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17: long window t -1.88 (split -1.93, r .151 to .199), danger -1.66, strength state -1.58 (split -2.05), team in net -1.09; 1,076 goalie pairs",
+   "after": "nhl:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "trigger": "2026-27 finished (one more season of goalie pairs)",
+   "gate": "paired t <= -2 against goalies' pWAR, time split t <= -2, most seasons won, slope .8 to 1.2",
+   "run_hint": "python3 scripts/research/arkmetrics_dec17/nhl/score.py"
+  },
+  {
+   "key": "pctl_nhl_prior_pwar",
+   "t": "NHL projections tab: the board's pWAR a 60 as the WAR prior for skaters, in place of the Marcel WAR",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17: not run. On next season's WAR a 60 the calibrated pWAR reads r .591 for skaters and the Marcel WAR .542; for goalies the Marcel WAR leads (.195 to .151)",
+   "due": "2027-01-31",
+   "trigger": "by hand, any time (past seasons only)",
+   "gate": "the tab's own gate: pinball loss of the WAR percentiles, leave one season out, paired t <= -2, coverage held",
+   "run_hint": "python3 scripts/player_pctl.py --fit nhl (with the prior swapped for skaters)"
+  },
+  {
+   "key": "awards_nhl_rate_pwar",
+   "t": "NHL award odds: the games left at the calibrated pWAR rate for skaters, in place of Marcel WAR a minute",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17: not run. Marcel WAR beat the raw pWAR rate on Nov 27 (MSE 1.811 to 1.471, t 10.74), before pWAR was calibrated",
+   "due": "2027-01-31",
+   "trigger": "by hand, any time (past seasons only)",
+   "gate": "next-season WAR at known ice time, MSE by season, paired t >= 2, and the award pool's rank correlation not lower",
+   "run_hint": "python3 scripts/research/ctx_nov27/nhl/test.py (candidate = pwar / toi from the season files, coefficients leave one season out)"
+  },
+  {
+   "key": "backup_grade_nhl_pwar",
+   "t": "NHL backup watch and depth chart grade: the calibrated pWAR a 60 in place of HPM",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17: not run. HPM beat Marcel GAR a 60 on who passes the starter (log loss .437 to .466, Nov 27); the calibrated pWAR was never the candidate",
+   "due": "2027-01-31",
+   "trigger": "by hand, any time (past seasons only)",
+   "gate": "the backup passes the starter in ice time a game next season, log loss, paired t <= -2 by season",
+   "run_hint": "python3 scripts/research/ctx_nov27/nhl/test.py (test B with pwar / toi)"
+  },
+  {
+   "key": "ovr_nhl_refit_dec17",
+   "t": "NHL OVR refit on the Dec 17 pWAR, with the research rows capped at 2025-26 outcomes",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17: not run. OVR's NHL inputs were picked on the Nov 28 pWAR, and scripts/research/ovr_nov28/nhl.py rows() reads the 2026-27 file as the outcome of 2025-26 rows (seasons 2009-2026 in research/ovr_research.json)",
+   "due": "2026-12-24",
+   "trigger": "by hand, now",
+   "gate": "the OVR gate (next-season rate, value r, team R2: t >= 2 on one, worse on none past 1), rows(grp, last=2025)",
+   "run_hint": "python3 scripts/research/ovr_nov28/run.py nhlF nhlD && python3 scripts/research/ovr_nov28/round2.py nhlF nhlD && python3 scripts/research/ovr_nov28/round3.py nhlF nhlD && python3 scripts/research/ovr_nov28/round4.py nhlF nhlD && python3 scripts/ovr.py --fit"
+  }
+ ],
+ "terms": {},
+ "bysport_links": [
+  "mWAR/1k",
+  "GSAx"
+ ],
+ "claude_md": [
+  "- NHL pWAR (Dec 17, `scripts/research/arkmetrics_dec17/nhl/`, `prereg.md` first): the calibration reads forwards' 5-on-5 on-ice shot attempt rates relative to the team (`c_cf`, `c_ca`; t -5.96, split -5.12) and defencemen's MoneyPuck game score a 60 (`c_gs`; t -3.15, split -2.69), `XCOMPS` in nhl_players.py. Skaters' r on next season's WAR a 60 .580 to .591 (Marcel WAR .542, game score .530), next-season team R2 on held-out coefficients .388 to .407 (raw HPM .402), so pWAR is the predictive pick for a player and for a team; goalies stay on the raw form and trail Marcel WAR (.151 to .195). Failed: game score for F, shot share for D on top of game score, own credit / team share, four goalie terms (retests `pwar_nhl_dec17_fail`, `pwar_nhl_goalie_dec17`). After a change to the calibration: `python3 scripts/nhl_players.py --calibrate`, then the OVR and hockey FV refits.",
+  "- The NHL stats API takes only its own site's query form since Dec 17 (`_logs` in nhl_data.py: the date range, upper bound first, then the game type; the season is read off the game id). `player_names` and nhl_breakout.py's reports are still on the old form."
+ ],
+ "rules_md": [
+  "- **NHL**: WAR describes (team goal differential R2 .978 held out); pWAR predicts for skaters and for teams since Dec 17 (r .591 on next season's WAR a 60, team R2 .407); Marcel WAR stays the goalie read (.195 to .151) and neither carries much."
+ ],
+ "arklog": [
+  "ARKLOG: shipped \u00b7 next-season WAR a 60 r .580 to .591 \u00b7 t = -5.96"
+ ],
+ "outline": [
+  "NHL pWAR picked up two terms on Dec 17. Forwards now read how the shot attempts go with them on the ice against the team without them, and defencemen read MoneyPuck's game score. Against next season's WAR a 60 the skater number went from r .580 to .591, with Marcel WAR at .542 and game score at .530, and on next season's teams it went from R2 .388 to .407.",
+  "That closes the split I had on the Process page since November, where pWAR was the team number and Marcel WAR was the player number. The calibration I did on Nov 28 had already put pWAR ahead for skaters, and I had not rescored it.",
+  "Goalies did not move. I tried a long window, a split by shot danger, the other goalies on his team, and a split by strength state, and all four missed (t -1.9 to -1.1). A goalie's pWAR reads r .151 on his next season and his Marcel WAR .195, so for goalies the three-season WAR is still the better read and neither is strong.",
+  "The NHL's stats API stopped answering the game log query the site used, so traded players' seasons were sitting on their last team again. The query is fixed."
+ ],
+ "analogues": [
+  {
+   "test": "relative on-ice shot attempts beside relative xG in the projection",
+   "sports": [
+    "soccer"
+   ],
+   "how": "on-pitch shots or xG-chain share relative to the team with him off, Marcel, as a term in the p/90 calibration"
+  },
+  {
+   "test": "a public box-score composite (game score) as one term in the calibration where ours trails it at the player level",
+   "sports": [
+    "NBA",
+    "soccer",
+    "NFL"
+   ],
+   "how": "BPM or DPM a 100 beside the pXPM inputs for the position where pXPM trails; G+A or npxG+xA a 90 beside p/90 by position; a group ships alone when it alone passes"
+  },
+  {
+   "test": "rescore the board's projected metric on held-out coefficients at the player level and the team level",
+   "sports": [
+    "NBA",
+    "CBB",
+    "soccer",
+    "NFL"
+   ],
+   "how": "a calibration fit to next-season value is scored leaving the season out on both tests before the page calls the pick split by level"
+  },
+  {
+   "test": "goalie components (danger, strength state, long window, team in net)",
+   "sports": [
+    "soccer"
+   ],
+   "how": "keeper PSxG minus goals by shot zone and a long window; expect the same thin carry"
+  }
+ ],
+ "rerun": [
+  "nhl.yml (python3 scripts/nhl_players.py --current): the 2026-27 season file takes the new calibration on its next run; static/data/nhl-war/2027.json was left as it was on the branch.",
+  "python3 scripts/research/ovr_nov28/run.py nhlF nhlD, round2.py, round3.py, round4.py (each nhlF nhlD), then python3 scripts/ovr.py --fit: OVR's NHL inputs and anchors were fit on the Nov 28 pWAR. Cap the rows at 2025-26 outcomes first (rows(grp, last=2025) in scripts/research/ovr_nov28/nhl.py); needs scripts/.cache/nhl/mp (python3 scripts/research/arkmetrics_dec17/nhl/warm.py).",
+  "python3 scripts/hockey_prospects.py --fit --frozen && python3 scripts/fv_scale.py --fit --restate: the prospect outcome ladder is cut on the shown pWAR, which moved (season-level r .988 with the old one); then python3 scripts/hockey_provisional.py --fit when the CHL seasons are on disk.",
+  "python3 scripts/charts_build.py nhl, python3 scripts/rookies.py nhl, python3 scripts/glossary_gfx.py and scripts/library_glossary.py + library_build.py (the pWAR entry has three new lines in research/library_adds/arkm_nhl.json): process-refresh.yml does these."
+ ],
+ "for_noah": [
+  "Lockbox: scripts/research/ovr_nov28/nhl.py rows() loads the 2026-27 season file and uses it as the outcome of 2025-26 rows (research/ovr_research.json nhlF seasons 2009-2026, 18 pairs). The Nov 28 OVR tests for NHL read part of the lockbox season. I did not rerun them; the refit above should cap the rows at last=2025. The NBA loader may do the same.",
+  "The page can now say one thing for NHL skaters: WAR describes, pWAR predicts (player and team). The projections tab and the award odds still run on Marcel WAR, which was right against the raw pWAR; both swaps are registered and not run.",
+  "Goalies have no predictive number that carries. If a goalie column is wanted on projection surfaces, Marcel WAR (three seasons, 1,600 minutes) is the best of what I have (r .195), and pWAR for goalies could read it once it passes (it has missed at t -1.9 three times now).",
+  "No single-game value number exists for the NHL (the lines tab is on-ice xG). MoneyPuck's game score by game would need its per-player game files, a few thousand pulls a season.",
+  "The descriptive Off and Def goals (go, gd in the season files) are not columns on the WAR board; its Off and Def are HPM's parts. A descriptive side split would be two more sortable columns if you want them.",
+  "nhl_data.player_names and nhl_breakout.py's season reports still use the query form the stats API now refuses (names fall back to the cache; the breakout pull comes back empty). The site's own sort parameter is required on those reports."
+ ]
+}
