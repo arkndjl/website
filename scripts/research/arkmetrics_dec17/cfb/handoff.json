@@ -1,0 +1,1042 @@
+{
+ "sport": "CFB",
+ "metrics": [
+  {
+   "m": "XV",
+   "g": "XV",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "player",
+   "test": "team sums against same-season SRS, slope leave one season out, seven positions 2019-25",
+   "v": 0.689,
+   "src": "scripts/research/metric_audit_nov24/cfb/player.json:candidates.D3_xv.cand",
+   "public": [
+    {
+     "name": "PFSN impact score",
+     "v": 0.416,
+     "src": "scripts/research/metric_audit_nov24/cfb/README.md (metric table; not in a JSON key)"
+    }
+   ],
+   "note": "carried from Nov 24, not rescored; ahead of College WAR in 7 of 7 seasons"
+  },
+  {
+   "m": "College WAR (cWAR)",
+   "g": "College WAR",
+   "kind": "predictive",
+   "unit": "count",
+   "level": "player",
+   "test": "season n value x season n+1 exposure against next-season team SRS, slope on the other pairs",
+   "v": 0.2552,
+   "src": "scripts/research/arkmetrics_dec17/cfb/results.json:carried.predict.cwar",
+   "public": [
+    {
+     "name": "PFSN impact score",
+     "v": 0.202,
+     "src": "scripts/research/metric_audit_nov24/cfb/README.md (metric table)"
+    }
+   ],
+   "note": "rescored today by the A1 run (reproduced .2552); a tie with XV (.255); the weakest predictive pick of any sport; describe .639"
+  },
+  {
+   "m": "WAA",
+   "g": "WAA",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "player",
+   "test": "none of its own (College WAR against an average starter)",
+   "v": null,
+   "src": "",
+   "public": [],
+   "note": "gap: no held-out number of its own"
+  },
+  {
+   "m": "Stat+",
+   "g": "Stat+",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "player",
+   "test": "player repeat within position, n against n+1 (PFN z)",
+   "v": 0.511,
+   "src": "scripts/research/metric_audit_nov24/cfb/README.md (metric table)",
+   "public": [],
+   "note": "the best within-position repeat; a public grade on a plus scale; the next up and FV production input"
+  },
+  {
+   "m": "Season AV",
+   "g": "Season AV (college)",
+   "kind": "predictive",
+   "unit": "count",
+   "level": "player",
+   "test": "team sums against same-season SRS held out / next season",
+   "v": 0.656,
+   "src": "scripts/research/metric_audit_nov24/cfb/README.md (metric table)",
+   "public": [],
+   "note": "model internal (injury charge, builder); predict .245"
+  },
+  {
+   "m": "SV",
+   "g": "SV (CFB QBs, skill players)",
+   "kind": "descriptive",
+   "unit": "rate",
+   "level": "player",
+   "test": "QB SV a game x exposure against opponent-adjusted team offense, held out",
+   "v": 0.452,
+   "src": "scripts/research/metric_audit_nov24/cfb/qb_team.json:qb",
+   "public": [
+    {
+     "name": "NCAA passer efficiency",
+     "v": 0.56,
+     "src": "scripts/research/metric_audit_nov24/cfb/qb_team.json:qb"
+    }
+   ],
+   "note": "ours trails Stat+ QB z (.649) and passer efficiency (.560) on team offense; QB and RB opponent-adjusted; no defenders (public plays name no tacklers)"
+  },
+  {
+   "m": "SVAR",
+   "g": "SVAR",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "player",
+   "test": "SV in wins; picks the conviction awards",
+   "v": null,
+   "src": "",
+   "public": [],
+   "note": "no test of its own"
+  },
+  {
+   "m": "pSV/60 (QB)",
+   "g": "SV (CFB QBs, skill players)",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "player",
+   "test": "next season's SV rate, leave one season out 2016-25 (QB and RB pooled), weighted MSE",
+   "v": 0.015862,
+   "src": "scripts/research/port_nov23/football/res_cfb_psv.json:wmse.marcel",
+   "public": [],
+   "note": "raw .0258; on team offense it trails Stat+ QB z"
+  },
+  {
+   "m": "pSV/60 (RB)",
+   "g": "SV (CFB QBs, skill players)",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "player",
+   "test": "next season's rushing rate (100+ carries), leave one season out 2016-25, 849 pairs, weighted MSE",
+   "v": 0.013425,
+   "src": "scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.psv",
+   "public": [],
+   "note": "NEW Dec 17; raw .0241, t -9.73, 10 of 10; runs only; year-to-year r of the raw rate .268, of pSV .296"
+  },
+  {
+   "m": "FG+ / KO+",
+   "g": "FG+ / KO+ (kickers and punters)",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "player",
+   "test": "see special teams research (Nov 2)",
+   "v": null,
+   "src": "data/st_kickers_cfb.json",
+   "public": [],
+   "note": "mapped, not rescored"
+  },
+  {
+   "m": "Yds+ / YOE",
+   "g": "Yds+ / YOE (returners)",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "player",
+   "test": "see special teams research (Nov 2)",
+   "v": null,
+   "src": "data/st_returners_cfb.json",
+   "public": [],
+   "note": "mapped, not rescored; also leads the all-time lists (2004 on, where SV starts 2014)"
+  },
+  {
+   "m": "FV",
+   "g": "CFB FV model",
+   "kind": "predictive",
+   "unit": "grade",
+   "level": "player",
+   "test": "audited Dec 7 and Dec 8, not touched",
+   "v": null,
+   "src": "data/cfb_calibration.json",
+   "public": [],
+   "note": "the prospect metric"
+  },
+  {
+   "m": "Recruit FV / Y1 FV / ARK stars",
+   "g": "Recruit FV / xFV",
+   "kind": "predictive",
+   "unit": "grade",
+   "level": "player",
+   "test": "audited Dec 8, not touched",
+   "v": null,
+   "src": "data/cfb_recruit_headline.json",
+   "public": [],
+   "note": "mapped"
+  },
+  {
+   "m": "xNIL / yNIL / zNIL",
+   "g": "xNIL / yNIL / zNIL",
+   "kind": "predictive",
+   "unit": "dollars",
+   "level": "player",
+   "test": "retest nil_reported_deals",
+   "v": null,
+   "src": "",
+   "public": [],
+   "note": "mapped; the value basis (fv / sav / ev) is still re-picked every run (Nov 27 lead)"
+  },
+  {
+   "m": "ARK Ranking",
+   "g": "ARK Ranking",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "team",
+   "test": "lined games by rank, 2017-21 (rank_vs_public)",
+   "v": 12.902,
+   "src": "data/rank_vs_public_research.json",
+   "public": [
+    {
+     "name": "ESPN FPI",
+     "v": 12.844,
+     "src": "data/rank_vs_public_research.json"
+    },
+    {
+     "name": "Sagarin",
+     "v": 12.896,
+     "src": "data/rank_vs_public_research.json"
+    }
+   ],
+   "note": "ours trails FPI on its own inputs 2017-21; the live ranking stacks FPI (Dec 9)"
+  },
+  {
+   "m": "WAB",
+   "g": "WAB (CFB)",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "team",
+   "test": "one-input ranking model, fit on CFP releases 2017-21, log likelihood of the final release 2022-25",
+   "v": -55.231,
+   "src": "scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldFinalLL.wab",
+   "public": [],
+   "note": "NEW Dec 17 (display); SRS alone -70.9, losses -76.0, win % -77.0, the model rating -80.0; split-half r .60; ESPN's SOR is not on file, so no public comparison"
+  }
+ ],
+ "contexts": [
+  {
+   "id": "season_total",
+   "pick": "XV",
+   "g": "XV",
+   "also": [
+    "College WAR",
+    "WAA",
+    "SVAR"
+   ],
+   "test": "held-out same-season team R2",
+   "v": 0.689,
+   "src": "scripts/research/metric_audit_nov24/cfb/player.json:candidates.D3_xv.cand",
+   "where": [
+    "cfb#WAR leaders",
+    "cfb#QBs"
+   ]
+  },
+  {
+   "id": "season_rate",
+   "pick": "SV",
+   "g": "SV (CFB QBs, skill players)",
+   "also": [
+    "XV",
+    "Stat+"
+   ],
+   "test": "QB SV against team offense, held out (Stat+ QB z leads it, .649)",
+   "v": 0.452,
+   "src": "scripts/research/metric_audit_nov24/cfb/qb_team.json:qb",
+   "where": [
+    "cfb#QB SV",
+    "cfb#skill players"
+   ]
+  },
+  {
+   "id": "side_off",
+   "pick": "SV",
+   "g": "SV (CFB QBs, skill players)",
+   "also": [],
+   "test": "offense only; XV by side failed Nov 24",
+   "v": null,
+   "src": "",
+   "where": [
+    "cfb#QB SV",
+    "cfb#skill players"
+   ]
+  },
+  {
+   "id": "side_def",
+   "pick": "XV",
+   "g": "XV",
+   "also": [],
+   "test": "no defender SV (public plays name no tacklers); XV is the only defensive number",
+   "v": null,
+   "src": "",
+   "where": [
+    "cfb#WAR leaders"
+   ]
+  },
+  {
+   "id": "single_game",
+   "pick": "box score points",
+   "g": "",
+   "also": [],
+   "test": "none",
+   "v": null,
+   "src": "",
+   "where": [
+    "cfb#top performers"
+   ]
+  },
+  {
+   "id": "career",
+   "pick": "Yds+",
+   "g": "ANY/A+ / TAY/P+ / AY+",
+   "also": [
+    "SV",
+    "SVAR"
+   ],
+   "test": "era gate (alltime.py)",
+   "v": null,
+   "src": "",
+   "where": [
+    "cfb#all-time players"
+   ]
+  },
+  {
+   "id": "rookies_now",
+   "pick": "FV (open call: or XV)",
+   "g": "CFB FV model",
+   "also": [
+    "WAR",
+    "Stat+",
+    "SV"
+   ],
+   "test": "none; display question open since Nov 27",
+   "v": null,
+   "src": "",
+   "where": [
+    "cfb#true freshmen"
+   ]
+  },
+  {
+   "id": "next_season",
+   "pick": "College WAR",
+   "g": "College WAR",
+   "also": [
+    "XV",
+    "Stat+"
+   ],
+   "test": "next-season team SRS from returning value, held out",
+   "v": 0.2552,
+   "src": "scripts/research/arkmetrics_dec17/cfb/results.json:carried.predict.cwar",
+   "where": [
+    "cfb#returning",
+    "cfb#team builder",
+    "cfb#transfer classes"
+   ]
+  },
+  {
+   "id": "next_season_qb",
+   "q": "which quarterbacks will play best next season",
+   "pick": "pSV/60",
+   "g": "SV (CFB QBs, skill players)",
+   "also": [
+    "Stat+"
+   ],
+   "test": "next season's rate, weighted MSE",
+   "v": 0.015862,
+   "src": "scripts/research/port_nov23/football/res_cfb_psv.json:wmse.marcel",
+   "where": [
+    "cfb#QB SV"
+   ]
+  },
+  {
+   "id": "next_season_rb",
+   "q": "which running backs will run best next season",
+   "pick": "pSV/60 (RB)",
+   "g": "SV (CFB QBs, skill players)",
+   "also": [
+    "Stat+"
+   ],
+   "test": "next season's rushing rate, weighted MSE (raw .0241)",
+   "v": 0.013425,
+   "src": "scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.psv",
+   "where": [
+    "cfb#skill players"
+   ]
+  },
+  {
+   "id": "multi_year",
+   "pick": "FV",
+   "g": "CFB FV model",
+   "also": [],
+   "test": "roster chain (team_years_fit)",
+   "v": null,
+   "src": "data/team_years_fit.json",
+   "where": [
+    "cfb#team builder"
+   ]
+  },
+  {
+   "id": "prospect",
+   "pick": "FV",
+   "g": "CFB FV model",
+   "also": [
+    "Recruit FV / xFV",
+    "ARK stars"
+   ],
+   "test": "FV scorecard",
+   "v": null,
+   "src": "data/cfb_calibration.json",
+   "where": [
+    "cfb#board",
+    "cfb#draft board",
+    "cfb#classes"
+   ]
+  },
+  {
+   "id": "depth",
+   "pick": "WAA a full-time share (xGap)",
+   "g": "Backup watch / xGap",
+   "also": [
+    "FV"
+   ],
+   "test": "borrowed CBB terms (own fit blocked, Nov 27)",
+   "v": null,
+   "src": "data/backup_age.json",
+   "where": [
+    "cfb#backup watch",
+    "cfb#depth chart"
+   ]
+  },
+  {
+   "id": "award_odds",
+   "pick": "box line at pace + team record",
+   "g": "Award odds",
+   "also": [
+    "SVAR (conviction)"
+   ],
+   "test": "awards backtest",
+   "v": null,
+   "src": "data/awards_fit.json",
+   "where": [
+    "cfb#awards"
+   ]
+  },
+  {
+   "id": "market_value",
+   "pick": "xNIL",
+   "g": "xNIL / yNIL / zNIL",
+   "also": [
+    "yNIL",
+    "zNIL",
+    "DECT"
+   ],
+   "test": "retest nil_reported_deals",
+   "v": null,
+   "src": "",
+   "where": [
+    "cfb#NIL",
+    "cfb#portal"
+   ]
+  },
+  {
+   "id": "team_resume",
+   "pick": "WAB",
+   "g": "WAB (CFB)",
+   "also": [
+    "record",
+    "CFP / AP rank"
+   ],
+   "test": "held-out final CFP release, one-input model log likelihood (SRS -70.9)",
+   "v": -55.231,
+   "src": "scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldFinalLL.wab",
+   "where": [
+    "cfb#ARK Ranking"
+   ]
+  },
+  {
+   "id": "team_units",
+   "pick": "Adj (opponent-adjusted EPA a play)",
+   "g": "CFB rating",
+   "also": [
+    "ST Pts/G"
+   ],
+   "test": "none on file for the unit tables",
+   "v": null,
+   "src": "",
+   "where": [
+    "cfb#units"
+   ]
+  },
+  {
+   "id": "team_strength",
+   "pick": "ARK Ranking",
+   "g": "ARK Ranking",
+   "also": [
+    "Elo",
+    "FPI"
+   ],
+   "test": "lined games by rank 2017-21 (FPI 12.844 leads)",
+   "v": 12.902,
+   "src": "data/rank_vs_public_research.json",
+   "where": [
+    "cfb#ARK Ranking",
+    "cfb#games"
+   ]
+  },
+  {
+   "id": "team_season",
+   "pick": "season sim on the ARK rating",
+   "g": "Season odds",
+   "also": [
+    "CFP odds"
+   ],
+   "test": "sim backtest",
+   "v": null,
+   "src": "data/cfb_cfp.json:sim",
+   "where": [
+    "cfb#season odds",
+    "cfb#bracket"
+   ]
+  },
+  {
+   "id": "team_future",
+   "pick": "roster chain",
+   "g": "team builder",
+   "also": [
+    "Talent / TvE"
+   ],
+   "test": "1-3 seasons out",
+   "v": null,
+   "src": "data/team_years_fit.json",
+   "where": [
+    "cfb#team builder",
+    "cfb#team talent"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "page": "arkboard-college-football",
+   "tab": "board (all, all FBS, all FCS, draft board, ARKLIST)",
+   "ctx": "P",
+   "sort": "FV",
+   "lead": "FV",
+   "verdict": "ok",
+   "file": "assets/js/cfb.js:314",
+   "note": "Stat+ and WAR beside it"
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "WAR leaders",
+   "ctx": "D",
+   "sort": "XV",
+   "lead": "XV",
+   "verdict": "ok",
+   "file": "assets/js/cfb.js:321",
+   "note": "WAA, WAR after; FV further right"
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "QBs",
+   "ctx": "D",
+   "sort": "XV",
+   "lead": "XV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cfbqb.html:12",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "QB SV",
+   "ctx": "D",
+   "sort": "SV",
+   "lead": "SV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cfbseason.html",
+   "note": "SVAR, XV, WAR, then pSV/60 (the predictive one sits after)"
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "skill players",
+   "ctx": "D",
+   "sort": "SV",
+   "lead": "SV",
+   "verdict": "fixed",
+   "file": "layouts/shortcodes/cfbseason.html",
+   "note": "pSV/60 column added for RBs, after WAR"
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "specialists",
+   "ctx": "D",
+   "sort": "Adj",
+   "lead": "Adj",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/streturners.html",
+   "note": "Yds+ / YOE, FG+ / KO+ beside it; FV last"
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "standouts",
+   "ctx": "D",
+   "sort": "Jump",
+   "lead": "Jump",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cfbbreakout.html",
+   "note": "FV as the companion"
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "next up",
+   "ctx": "P",
+   "sort": "BO%",
+   "lead": "BO%",
+   "verdict": "ok",
+   "file": "scripts/next_up.py",
+   "note": "Snap% and Stat+ (best within-position repeat)"
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "true freshmen",
+   "ctx": "D?",
+   "sort": "FV",
+   "lead": "FV",
+   "verdict": "open",
+   "file": "scripts/rookies.py:505",
+   "note": "Noah's call since Nov 27: FV first (a prospect board) or the season stat (XV) as on pro rookies tabs. Its views list also has no XV. Not changed"
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "predictive awards",
+   "ctx": "P",
+   "sort": "P(win)",
+   "lead": "P(win)",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/awards.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "conviction awards",
+   "ctx": "D",
+   "sort": "P(lead)",
+   "lead": "P(lead) on SVAR",
+   "verdict": "ok",
+   "file": "scripts/awards.py:1153",
+   "note": "SVAR, SV shown"
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "charts",
+   "ctx": "both",
+   "sort": "FV / SV default",
+   "lead": "FV, SV",
+   "verdict": "ok",
+   "file": "scripts/charts_build.py:197",
+   "note": "lead: add pSV/60 as SV's pair once a history of it is built"
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "depth chart / backup watch",
+   "ctx": "P",
+   "sort": "xGap",
+   "lead": "FV / xGap",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/backupwatch.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "returning",
+   "ctx": "P",
+   "sort": "Pts",
+   "lead": "Pts (prior points)",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cfbreturning.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "ARK Ranking",
+   "ctx": "P",
+   "sort": "Rating",
+   "lead": "Rating",
+   "verdict": "fixed",
+   "file": "layouts/shortcodes/cfbrank.html",
+   "note": "WAB added after Rec: the descriptive number beside the rating, sortable"
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "season odds / bracket",
+   "ctx": "P",
+   "sort": "Rating / odds",
+   "lead": "Rating",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cfbsim.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "units (offense, defense, formations, special teams)",
+   "ctx": "D",
+   "sort": "Adj",
+   "lead": "Adj",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/teamunits.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "team talent / development",
+   "ctx": "P",
+   "sort": "Talent / Dev",
+   "lead": "Talent",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cfbteams.html",
+   "note": "WAR beside Talent"
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "portal / transfer classes / transfer watch / re-signed / team builder",
+   "ctx": "P",
+   "sort": "FV / class WAR / Xfer%",
+   "lead": "FV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cfbportalboard.html",
+   "note": "class WAR is AV at FV (predictive)"
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "NIL / team NIL / agencies",
+   "ctx": "P",
+   "sort": "xNIL",
+   "lead": "xNIL",
+   "verdict": "ok",
+   "file": "assets/js/cfb.js:323",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "classes / class rankings / redshirts",
+   "ctx": "P",
+   "sort": "FV",
+   "lead": "FV (ARK stars)",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cfbrecruits.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "mock draft / udfa",
+   "ctx": "P",
+   "sort": "Pick",
+   "lead": "FV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/cfbmock.html",
+   "note": ""
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "all-time players",
+   "ctx": "D",
+   "sort": "Yds+",
+   "lead": "Yds+",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/alltime.html",
+   "note": "SV / SVAR beside it from 2014"
+  },
+  {
+   "page": "arkboard-college-football",
+   "tab": "all-time teams / all-time FV",
+   "ctx": "D",
+   "sort": "Rtg+ / FV",
+   "lead": "Rtg+",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/alltime.html",
+   "note": ""
+  }
+ ],
+ "gfx": [
+  {
+   "builder": "table GFX (gfxCols)",
+   "mode": "WAR leaders",
+   "ctx": "D",
+   "lead": "XV",
+   "verdict": "ok",
+   "note": "RK, Player, XV, ..., WAA, WAR, FV"
+  },
+  {
+   "builder": "table GFX (gfxCols)",
+   "mode": "QBs / QB SV / skill players",
+   "ctx": "D",
+   "lead": "XV / SV then XV",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "table GFX (gfxCols)",
+   "mode": "specialists (returners)",
+   "ctx": "D",
+   "lead": "Adj",
+   "verdict": "fixed",
+   "note": "the CFB card asked for an OVR column the CFB table does not have; it now takes FV (layouts/shortcodes/streturners.html)"
+  },
+  {
+   "builder": "table GFX (gfxCols)",
+   "mode": "ARK Ranking",
+   "ctx": "P",
+   "lead": "Rating",
+   "verdict": "ok",
+   "note": "WAB left off the card (RK, Team, Rating, Rec, AP); add it if Noah wants the record read on the card"
+  },
+  {
+   "builder": "table GFX (gfxCols)",
+   "mode": "board, draft board, NIL, portal, classes, mocks",
+   "ctx": "P",
+   "lead": "FV / xNIL",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "buildRCard",
+   "mode": "recruit card",
+   "ctx": "P",
+   "lead": "FV, Y1 FV",
+   "verdict": "ok",
+   "note": "predictive numbers only, by rule"
+  },
+  {
+   "builder": "buildBuilder",
+   "mode": "CFB plan card",
+   "ctx": "P",
+   "lead": "strength band, WAR, FV",
+   "verdict": "ok",
+   "note": "not opened in a browser this pass"
+  },
+  {
+   "builder": "CFB player card",
+   "mode": "board row",
+   "ctx": "P",
+   "lead": "FV",
+   "verdict": "open",
+   "note": "not rendered this pass (no browser run); nothing in its code was touched"
+  }
+ ],
+ "tests": [
+  {
+   "key": "cfb_pred_reliability_pos",
+   "what": "A1 reliability weights by position in the predictive player value",
+   "target": "next-season team SRS R2, held out",
+   "split": "six season pairs 2019-25, slope on the other pairs",
+   "before": 0.2552,
+   "after": 0.2391,
+   "t": 2.07,
+   "k_n": "2/6",
+   "result": "fail",
+   "shipped": false
+  },
+  {
+   "key": "cfb_pred_pedigree",
+   "what": "A2 / A3 recruiting pedigree in the predictive value (returning players, and players with no graded season)",
+   "target": "next-season team SRS R2, held out",
+   "split": "six season pairs",
+   "before": 0.2552,
+   "after": null,
+   "t": null,
+   "k_n": "",
+   "result": "blocked",
+   "shipped": false
+  },
+  {
+   "key": "cfb_rb_psv",
+   "what": "B1 rushing pSV/60 for running backs",
+   "target": "next season's rushing rate, weighted MSE",
+   "split": "leave one target season out 2016-25, 849 pairs",
+   "before": 0.024135,
+   "after": 0.013425,
+   "t": -9.73,
+   "k_n": "10/10",
+   "result": "pass",
+   "shipped": true
+  },
+  {
+   "key": "cfb_wab_model",
+   "what": "C1a WAB on the game model rating as the one résumé number",
+   "target": "held-out final CFP release log likelihood (against the SRS alone)",
+   "split": "fit 2017-21, held 2022-25",
+   "before": -70.933,
+   "after": -60.465,
+   "t": -3.63,
+   "k_n": "3/4",
+   "result": "pass",
+   "shipped": false
+  },
+  {
+   "key": "cfb_wab_season",
+   "what": "C1b WAB on the season-only SRS as the one résumé number",
+   "target": "held-out final CFP release log likelihood (against the SRS alone)",
+   "split": "fit 2017-21, held 2022-25",
+   "before": -70.933,
+   "after": -55.231,
+   "t": -9.31,
+   "k_n": "4/4",
+   "result": "pass",
+   "shipped": true
+  }
+ ],
+ "retests": [
+  {
+   "key": "cfb_pred_reliability_pos",
+   "t": "Predictive CFB player value: position weights from each position's year-to-year repeat",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17 2026: next-season team R2 .2552 to .2391 (t 2.07, 2 of 6 pairs), player r within position .461 to .439",
+   "after": "cfb:champ:2028",
+   "lag": 30,
+   "est": 1,
+   "trigger": "two more season pairs (2025-26 and 2026-27) in the PFN history",
+   "gate": "next-season team SRS R2 held out against cWAR, t <= -2 and 5 of the pairs, player r within position not down by more than .01",
+   "run_hint": "node scripts/research/metric_audit_nov24/cfb/export.mjs && python3 scripts/research/arkmetrics_dec17/cfb/pred_value.py"
+  },
+  {
+   "key": "cfb_pred_pedigree",
+   "t": "Predictive CFB player value: HS ARK stars as a prior for returning players and for players with no graded season",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17 2026: registered (A2, A3) and not run; the join of PFN's 2019-25 rows to the star grades of past classes was not built",
+   "due": "2027-02-15",
+   "trigger": "a by-season star file for past classes (arkstars_hist.py score() on the pack, joined to PFN rows by the shared name key and school)",
+   "gate": "next-season team SRS R2 held out against cWAR (.2552), t <= -2 and 5 of 6 pairs, player r within position not down by more than .01",
+   "run_hint": "scripts/research/arkmetrics_dec17/cfb/prereg.md A2, A3; harness scripts/research/metric_audit_nov24/cfb/harness.py"
+  },
+  {
+   "key": "cfb_cfp_wab_season",
+   "t": "CFP committee model: WAB on the season-only SRS in place of WAB on the game model's rating",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17 2026: as the one input, the season-only form read the held final releases at -55.2 against -60.5 for the model-rating form; the full committee model (losses, wins, rating, WAB, champion, power conference) was not refit",
+   "after": "cfb:champ:2027",
+   "lag": 20,
+   "est": 1,
+   "trigger": "the January refit of scripts/cfb_cfp.py with the 2026 releases",
+   "gate": "held-out final-release log likelihood and field log loss of the full model with the input swapped, both better, t <= -2 on the field",
+   "run_hint": "scripts/research/arkmetrics_dec17/cfb/resume.py (srs(), wab on it) inside scripts/cfb_cfp.py release_rows"
+  },
+  {
+   "key": "cfb_psv_receivers",
+   "t": "pSV/60 for CFB receivers and tight ends, and RB targets",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17 2026: not run; target ids are complete in the cfbfastR release only from 2025, so the RB form shipped on runs alone",
+   "after": "cfb:champ:2028",
+   "lag": 30,
+   "est": 1,
+   "trigger": "three seasons of complete target ids (2025-27)",
+   "gate": "next season's rate a target against this season's rate alone, t <= -2, 7 of the target seasons, slope .8 to 1.2",
+   "run_hint": "scripts/research/arkmetrics_dec17/cfb/rb_psv.py on targets"
+  }
+ ],
+ "terms": {
+  "WAB": {
+   "n": "Wins Above Bubble",
+   "d": "His team's wins minus the wins a bubble team would expect against the same schedule, from this season's results alone.",
+   "g": "WAB (CFB)",
+   "only": [
+    "college-football",
+    "standings"
+   ]
+  },
+  "pSV/60": {
+   "n": "Predictive SV per 60",
+   "d": "His SV per 60 plays over three seasons, shrunk. The best read on next season. For running backs it counts runs only, per 60 carries.",
+   "g": "SV (CFB QBs, skill players)"
+  }
+ },
+ "bysport_links": [
+  "WAB (CFB)"
+ ],
+ "claude_md": [
+  "- CFB RB pSV/60 (Dec 17): `add_psv_rb` in scripts/cfb_season_value.py, the QB form on runs alone (carry weights 1 / .7 / .5, K 300, a 60 carries), skill players tab; next season's rushing rate 2016-25 MSE .0241 to .0134 (t -9.73, 10 of 10; `scripts/research/arkmetrics_dec17/cfb/rb_psv.py`). RB rows of sv_hist from 2025 carry run-only `rt` / `rp` (`python3 scripts/sv_history.py cfbruns` patches 2025 from one pull); receivers wait on target ids (retest `cfb_psv_receivers`).",
+  "- CFB WAB (Dec 17): `scripts/cfb_wab.py` -> `data/cfb_wab.json` (cfb-board.yml after the team files, `--test`), the WAB column beside Rec on the ARK Ranking: wins minus a bubble team's expected wins (12th-best FBS team, sd 15, home 2.5) on a season-only ridge SRS, the descriptive team number. One-input models on CFP releases (fit 2017-21, final release 2022-25): WAB -55.2, SRS -70.9, losses -76.0, the model rating -80.0 (`resume.py`). The committee model keeps its own WAB on the model rating (retest `cfb_cfp_wab_season`).",
+  "- CFB predictive player value (Dec 17): position weights from each position's repeat failed (.2552 to .2391, retest `cfb_pred_reliability_pos`); a recruiting-pedigree prior is registered and not run (`cfb_pred_pedigree`)."
+ ],
+ "rules_md": [
+  "- **WAB** (CFB): wins above a bubble team against the same schedule on this season's results alone; the descriptive team number beside the ARK Ranking (predictive).",
+  "- **pSV/60** (CFB): QBs per 60 plays, RBs per 60 carries on runs alone; predictive, shown after the season numbers on the SV tabs, never the sort."
+ ],
+ "arklog": [
+  "ARKLOG: shipped · MSE .0241 to .0134 · t = -9.73",
+  "ARKLOG: shipped · log likelihood -70.9 to -55.2 · t = -9.31",
+  "ARKLOG: failed · R² .255 to .239 · t = 2.07"
+ ],
+ "outline": [
+  "Running backs got their own pSV/60 on the CFB skill players tab, the quarterback form on runs alone, and held out over 849 pairs of seasons it cut the error on next season's rushing rate from .0241 to .0134 (t -9.73, 10 of 10 seasons), with receivers waiting until target data covers three seasons.",
+  "The ARK Ranking finally has a descriptive number next to it, WAB, wins above a bubble team on this season's results alone, and as the one number that reads the committee's final ranking it came out at -55.2 against -70.9 for the season's SRS, -76.0 for losses, and -80.0 for my own rating, which says the committee ranks what a team did and my rating ranks what a team is.",
+  "The season-only WAB read the committee better than the WAB built on the game model's rating (-55.2 against -60.5), which is a lead for the January refit of the committee model.",
+  "I tried to make College WAR a better predictor by weighting each position by how well its grade repeats, and it got worse (.255 to .239), so the weakest predictive pick of any sport is still a tie between WAR and XV."
+ ],
+ "analogues": [
+  {
+   "test": "cfb_rb_psv (the predictive rate form ported from QBs to another position on its own rows)",
+   "sports": [
+    "NFL"
+   ],
+   "how": "NFL RB / WR SV rate over three seasons against raw, where pXP/60 is the incumbent: only as a check that pXP/60 leads a Marcel SV rate by position"
+  },
+  {
+   "test": "cfb_wab_season (a season-only record-against-schedule number beside the predictive team rating)",
+   "sports": [
+    "CBB",
+    "NFL",
+    "NBA",
+    "NHL",
+    "soccer"
+   ],
+   "how": "CBB: WAB exists in cbb_tourney.py as a committee input; show it beside the ARK Ranking and test the season-only form on the selection committee's seed list. Pros: standings already are the descriptive number; a strength-of-record column only if it reads playoff seeding better than win %"
+  },
+  {
+   "test": "cfb_pred_reliability_pos",
+   "sports": [
+    "NFL"
+   ],
+   "how": "NFL pXP/60 already shrinks within position; no port"
+  }
+ ],
+ "rerun": [
+  "cfb-board.yml on its next run: scripts/cfb_season_value.py writes the exact run-only points (`rtot`) on RB rows (today's file has pSV/60 from EPA a run x carries, equal to the rounding), and the new step runs scripts/cfb_wab.py.",
+  "python3 scripts/library_glossary.py && python3 scripts/library_build.py && python3 scripts/glossary_gfx.py (lead): research/library_adds/arkm_cfb.json adds the entry `WAB (CFB)` and one paragraph on the RB pSV/60 to `SV (CFB QBs, skill players)`; the WAB term has no explainer card module yet.",
+  "scripts/check_build.py: add `python3 scripts/cfb_wab.py --test` to the gate's test list if the lead wants it there (not added: shared file)."
+ ],
+ "for_noah": [
+  "True freshmen tab: FV first (a prospect board, as now) or the season stat first (XV, as every pro rookies tab). Open since Nov 27, one line in scripts/rookies.py ('key'); the views list also lacks XV.",
+  "Name for the résumé number: shipped as WAB (wins above bubble), the name the committee model already used. ESPN calls its version strength of record.",
+  "RB pSV/60 is per 60 carries and shares the pSV/60 label with the QB column (per 60 plays). Say so if the RB one should read pSV/20 or carry its own name.",
+  "The ARK Ranking card (RK, Team, Rating, Rec, AP) does not show WAB. Add it to the card, or keep the card predictive only.",
+  "WAB puts an 11-2 UTSA 12th today; the committee's power-conference term is not in it by design."
+ ]
+}

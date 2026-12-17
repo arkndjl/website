@@ -5,6 +5,8 @@
 {{- $rows := cond $qb .qbs .skill -}}
 {{- /* XV, the season's most descriptive number (metric audit Nov 24), sits beside SV once the rows carry it (as nflseason.html) */ -}}
 {{- $xv := false }}{{ range $rows }}{{ if isset . "xv" }}{{ $xv = true }}{{ end }}{{ end -}}
+{{- /* pSV/60 for running backs (runs only, Dec 17 2026): the column is drawn once a row carries it */ -}}
+{{- $psv := false }}{{ if not $qb }}{{ range $rows }}{{ if isset . "psv" }}{{ $psv = true }}{{ end }}{{ end }}{{ end -}}
 {{- $gfx := cond $qb (cond $xv "RK,QB,SV,XV,Team,Class,Plays,aEPA,EPA/play" "RK,QB,SV,Team,Class,Plays,aEPA,EPA/play") (cond $xv "RK,Player,SV,XV,Pos,Team,Class,Plays,aEPA" "RK,Player,SV,Pos,Team,Class,Plays,aEPA") -}}
 {{- $o := dict "title" ($.Get "title" | default (cond $qb "QB SV" "skill players")) "rerank" true "tab" ($.Get "tab") "gfxCols" $gfx "gfxDate" (printf "%v · %s" .season (lower ((time .asof).Format "Jan 2, 2006"))) "gfxMax" "32" -}}
 {{- $o = merge $o (dict "filter" (cond $qb "Conf,Class" "Pos,Conf,Class")) -}}{{- /* the bar also runs the header sort */ -}}
@@ -37,6 +39,7 @@
     <th title="pSV/60 = predictive SV: points over replacement a 60 plays over this season and the two before (play weights 1 / .7 / .5), shrunk to the QB mean with 650 plays; predicts next season's rate better than this season's alone (2016-25, t -11.7, 10 of 10 seasons)">pSV/60</th>
     <th title="EPA a play before the opponent adjustment">EPA/play</th>
   {{- else }}
+    {{- if $psv }}<th title="pSV/60 = predictive SV for running backs: points over replacement a 60 carries over this season and the two before (carry weights 1 / .7 / .5), shrunk to the RB mean with 300 carries; predicts next season's rushing rate better than this season's alone (2016-25, t -9.7, 10 of 10 seasons). It counts runs only, and receivers have none until target data covers three seasons">pSV/60</th>{{ end }}
     <th title="EPA a run">EPA/run</th><th title="EPA a target">EPA/tgt</th>
   {{- end }}
   </tr></thead>
@@ -64,6 +67,7 @@
     <td class="cfb__num">{{ if ne .psv nil }}{{ partial "num.html" (slice "%+.1f" (float .psv)) }}{{ end }}</td>
     <td class="cfb__num">{{ partial "num.html" (slice "%+.3f" (float .epa)) }}</td>
   {{- else }}
+    {{- if $psv }}<td class="cfb__num">{{ if ne .psv nil }}{{ partial "num.html" (slice "%+.1f" (float .psv)) }}{{ end }}</td>{{ end }}
     <td class="cfb__num">{{ with .ra }}{{ partial "num.html" (slice "%+.3f" (float .)) }}{{ end }}</td>
     <td class="cfb__num">{{ with .ta }}{{ partial "num.html" (slice "%+.3f" (float .)) }}{{ end }}</td>
   {{- end }}

@@ -1,0 +1,200 @@
+{
+ "tune": "2017-21",
+ "held": "2022-25",
+ "heldReleases": 24,
+ "score": "Plackett-Luce log likelihood a release (higher is better)",
+ "models": {
+  "losses": {
+   "feats": [
+    "L"
+   ],
+   "beta": [
+    -1.1112
+   ],
+   "tuneFinalLL": -82.257,
+   "heldFinalLL": -75.973,
+   "heldAllLL": -79.013,
+   "heldFinalBySeason": {
+    "2022": -73.95,
+    "2023": -85.58,
+    "2024": -72.04,
+    "2025": -72.32
+   },
+   "heldTop25Share": 0.8,
+   "heldRankR": 0.754
+  },
+  "wins and losses": {
+   "feats": [
+    "L",
+    "W"
+   ],
+   "beta": [
+    -0.7128,
+    0.4618
+   ],
+   "tuneFinalLL": -78.067,
+   "heldFinalLL": -76.335,
+   "heldAllLL": -78.41,
+   "heldFinalBySeason": {
+    "2022": -73.41,
+    "2023": -89.72,
+    "2024": -69.82,
+    "2025": -72.39
+   },
+   "heldTop25Share": 0.81,
+   "heldRankR": 0.677
+  },
+  "win %": {
+   "feats": [
+    "winpct"
+   ],
+   "beta": [
+    11.0618
+   ],
+   "tuneFinalLL": -79.029,
+   "heldFinalLL": -77.031,
+   "heldAllLL": -79.046,
+   "heldFinalBySeason": {
+    "2022": -76.2,
+    "2023": -83.15,
+    "2024": -74.0,
+    "2025": -74.77
+   },
+   "heldTop25Share": 0.8,
+   "heldRankR": 0.677
+  },
+  "rating (game model)": {
+   "feats": [
+    "rating"
+   ],
+   "beta": [
+    0.2894
+   ],
+   "tuneFinalLL": -82.615,
+   "heldFinalLL": -80.03,
+   "heldAllLL": -78.534,
+   "heldFinalBySeason": {
+    "2022": -78.14,
+    "2023": -81.22,
+    "2024": -81.54,
+    "2025": -79.22
+   },
+   "heldTop25Share": 0.7,
+   "heldRankR": 0.71
+  },
+  "SRS (season only)": {
+   "feats": [
+    "srs"
+   ],
+   "beta": [
+    0.3498
+   ],
+   "tuneFinalLL": -71.787,
+   "heldFinalLL": -70.933,
+   "heldAllLL": -71.439,
+   "heldFinalBySeason": {
+    "2022": -65.35,
+    "2023": -71.18,
+    "2024": -73.02,
+    "2025": -74.18
+   },
+   "heldTop25Share": 0.81,
+   "heldRankR": 0.758
+  },
+  "WAB on the model rating": {
+   "feats": [
+    "wab_model"
+   ],
+   "beta": [
+    2.0556
+   ],
+   "tuneFinalLL": -60.215,
+   "heldFinalLL": -60.465,
+   "heldAllLL": -62.866,
+   "heldFinalBySeason": {
+    "2022": -53.22,
+    "2023": -80.68,
+    "2024": -53.11,
+    "2025": -54.85
+   },
+   "heldTop25Share": 0.87,
+   "heldRankR": 0.844
+  },
+  "WAB on the season-only SRS": {
+   "feats": [
+    "wab_season"
+   ],
+   "beta": [
+    1.8593
+   ],
+   "tuneFinalLL": -61.663,
+   "heldFinalLL": -55.231,
+   "heldAllLL": -60.337,
+   "heldFinalBySeason": {
+    "2022": -49.33,
+    "2023": -64.21,
+    "2024": -53.38,
+    "2025": -54.01
+   },
+   "heldTop25Share": 0.89,
+   "heldRankR": 0.856
+  }
+ },
+ "C1a": {
+  "vs": {
+   "losses": {
+    "t": -9.88,
+    "finalSeasonsBetter": "4/4"
+   },
+   "wins and losses": {
+    "t": -10.69,
+    "finalSeasonsBetter": "4/4"
+   },
+   "win %": {
+    "t": -9.5,
+    "finalSeasonsBetter": "4/4"
+   },
+   "rating (game model)": {
+    "t": -7.44,
+    "finalSeasonsBetter": "4/4"
+   },
+   "SRS (season only)": {
+    "t": -3.63,
+    "finalSeasonsBetter": "3/4"
+   }
+  },
+  "bestBaseline": "SRS (season only)",
+  "pass": true
+ },
+ "C1b": {
+  "vs": {
+   "losses": {
+    "t": -32.4,
+    "finalSeasonsBetter": "4/4"
+   },
+   "wins and losses": {
+    "t": -27.9,
+    "finalSeasonsBetter": "4/4"
+   },
+   "win %": {
+    "t": -28.5,
+    "finalSeasonsBetter": "4/4"
+   },
+   "rating (game model)": {
+    "t": -14.72,
+    "finalSeasonsBetter": "4/4"
+   },
+   "SRS (season only)": {
+    "t": -9.31,
+    "finalSeasonsBetter": "4/4"
+   }
+  },
+  "bestBaseline": "SRS (season only)",
+  "pass": true
+ },
+ "splitHalfR": {
+  "what": "WAB on the season-only SRS, odd against even games of each team, final releases 2017-25",
+  "r": 0.598,
+  "n": 9
+ }
+}
