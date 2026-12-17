@@ -132,5 +132,78 @@
    "onTarget": 0.9019
   },
   "pass": true
+ },
+ "P2": {
+  "t": 5.0,
+  "split_t": 2.3,
+  "won": 2,
+  "seasons": 10,
+  "slope": 0.998,
+  "wmse": 0.003441,
+  "base_wmse": 0.003438,
+  "pass": false,
+  "coef": 0.018,
+  "n": 13704,
+  "moved": 0.349,
+  "p": 0.0,
+  "withMainEffect": {
+   "t": 3.5,
+   "split_t": 2.21,
+   "won": 1
+  }
+ },
+ "P1": {
+  "n": 941,
+  "sv": {
+   "t": -1.3,
+   "split_t": -0.04,
+   "won": 6,
+   "seasons": 10,
+   "slope": 0.98,
+   "wmse": 0.002841,
+   "base_wmse": 0.002866,
+   "pass": false,
+   "K": [
+    5
+   ],
+   "p": 0.09696,
+   "coef": [
+    -0.0293,
+    2.0554,
+    -0.0615
+   ],
+   "r": {
+    "base": 0.37,
+    "cand": 0.374
+   }
+  },
+  "saves": {
+   "t": -0.13,
+   "split_t": 2.71,
+   "won": 6,
+   "seasons": 10,
+   "slope": 0.904,
+   "wmse": 0.027302,
+   "base_wmse": 0.027318,
+   "pass": false,
+   "K": [
+    80,
+    160
+   ],
+   "p": 0.448297,
+   "coef": [
+    -0.0535,
+    1.587,
+    0.533
+   ],
+   "r": {
+    "base": 0.144,
+    "cand": 0.161
+   }
+  },
+  "sdLivePg90": 0.0131,
+  "sdTarget": 0.0568,
+  "pass": false,
+  "p": 0.09696
  }
 }

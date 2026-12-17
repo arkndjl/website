@@ -197,6 +197,11 @@ def main():
            'pass': bool(N['r'] > L['r'] and t >= 2 and sum(1 for x in d if x > 0) * 2 > len(d) and new >= base - .002)}
     print(json.dumps(res, indent=1))
     put('D2', res)
+    if res['pass']:                                      # the k soccer_sv.py --gkt reads
+        fn = os.path.join(ROOT, 'research', 'soccer_sv_shrink.json'); R = json.load(open(fn))
+        R['gkt'] = {'k': N['k'], 'splitHalfR': N['r'], 'n': N['n'], 've': N['ve'], 'liveR': L['r'], 'liveVe': L['ve'], 't': t,
+                    'better': res['better'], 'seasons': res['seasons'], 'by': 'scripts/research/arkmetrics_dec17/soccer/d2_keepers.py'}
+        json.dump(R, open(fn, 'w'), indent=1, allow_nan=False)
 
 
 if __name__ == '__main__':
