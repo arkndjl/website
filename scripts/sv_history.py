@@ -3,6 +3,7 @@
 
     python3 scripts/sv_history.py nfl        # nflverse play-by-play 1999 on (snap counts, so defenders, 2013 on)
     python3 scripts/sv_history.py cfb        # cfbfastR release 2014 on (QBs; skill players 2025 on, see below)
+    python3 scripts/sv_history.py cfbruns    # add the run-only fields (rt, rp) to the 2025 RB rows on file, one pull
 
 Same SV as the season tabs (scripts/nfl_qb.py, scripts/nfl_season_value.py, scripts/cfb_season_value.py): points over
 replacement a game, opponent-adjusted where the split-half test kept it (NFL QB, RB, WR, DL, DB; CFB QB, RB), weather for
@@ -158,7 +159,7 @@ OLD = {'ARZ': 'ARI', 'BLT': 'BAL', 'CLV': 'CLE', 'HST': 'HOU', 'SL': 'LA'}     #
 
 
 # ---------------------------------------------------------------- CFB
-def cfb(years):
+def cfb(years, keep=False):
     import cfb_mirror
     import cfb_season_value as C
     rows = []
@@ -190,7 +191,7 @@ def cfb(years):
         def rel(t, gid, k):
             s, n = A[('d', t, k)]; sg, ng = A[('dg', gid, t, k)]; m = Ly[k]
             return ((s - sg) - m * (n - ng)) / (n - ng + C.K_DEF)
-        V_ = defaultdict(lambda: [0.0, Counter(), 0])
+        V_ = defaultdict(lambda: [0.0, Counter(), 0, 0.0, 0])
         for gid, ot, dt, db, epa, qb, qbn, ru, rup, run, rec, recp, recn in Pl:
             for i in {x for x in ((qb if db else None), ru, (rec if rec_ok else None)) if x}:
                 g = POS.get(i)
@@ -199,14 +200,19 @@ def cfb(years):
                 a = epa - (rel(dt, gid, db) if g in C.OPP else 0.0)
                 rp = C.REPL['QB'] if g == 'QB' else C.REPL[(g, db)]
                 V_[i][0] += a - rp; V_[i][1][gid] += 1; V_[i][2] += 1
+                if g == 'RB' and not db:      # his runs alone: the form every RB row before 2025 has (pSV/60 for RBs reads it)
+                    V_[i][3] += a - rp; V_[i][4] += 1
         rows.append(dict(y=y, lg=Ly))
-        for i, (par, gp, n) in V_.items():
+        for i, (par, gp, n, rpar, rn) in V_.items():
             g = POS[i]
             if nm.get(i, (0, 0))[1] not in fbs or n < (100 if g == 'QB' else 50):
                 continue
             g10 = sum(1 for v in gp.values() if v >= (10 if g == 'QB' else 1)) or 1
             rows.append(dict(y=y, id=i, g=g, n=nm[i][0], t=nm[i][1], sv=par / g10, tot=par, gp=g10, pl=n))
-        os.remove(p)
+            if g == 'RB' and rec_ok:          # from 2025 a RB row counts targets too: keep the runs apart (rt points, rp runs)
+                rows[-1].update(rt=rpar, rp=rn)
+        if not keep:
+            os.remove(p)
         print('cfb sv:', y, sum(1 for r in rows if r.get('y') == y), flush=True)
     # era: replacement moves with the league; CFB's REPL is set on 2025, so the shift is against 2025's league EPA a play
     ref = next((r['lg'] for r in rows if r.get('y') == 2025 and 'lg' in r), None)
@@ -220,7 +226,11 @@ def cfb(years):
             k = 1 if r['g'] in ('QB', 'WR', 'TE') else 0
             d = lg[r['y']][k] - ref[k]
             r['tot'] -= d * r['pl']; r['sv'] = r['tot'] / r['gp']
+            if 'rt' in r:
+                r['rt'] -= (lg[r['y']][0] - ref[0]) * r['rp']
         r['sv'], r['tot'] = round(r['sv'], 2), round(r['tot'], 1)
+        if 'rt' in r:
+            r['rt'] = round(r['rt'], 1)
         out.append(r)
     return out
 
@@ -233,6 +243,13 @@ def main():
         D['nfl'] = nfl_teams(D.get('nfl') or [])
     if 'cfb' in sys.argv:
         D['cfb'] = cfb(range(2014, 2026))
+    elif 'cfbruns' in sys.argv:
+        # the 2025 RB rows on file take their run-only fields (rt, rp) from one pull of that season, nothing else is touched
+        # (2025 is the era reference, so its shift is 0 whether or not the other seasons are read)
+        new = {r['id']: r for r in cfb([2025], keep='--keep' in sys.argv) if r['g'] == 'RB'}
+        for r in D.get('cfb') or []:
+            if r['y'] == 2025 and r['g'] == 'RB' and r['id'] in new:
+                r['rt'], r['rp'] = new[r['id']]['rt'], new[r['id']]['rp']
     save(D)
     for k, v in D.items():
         print('sv_hist', k, len(v), 'rows', min(r['y'] for r in v), '-', max(r['y'] for r in v))
