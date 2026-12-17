@@ -52,6 +52,11 @@ pWAR (projected, what it is worth going forward): HPM = the weighted components 
     last three seasons' WAR a 60 (1/.7/.5, 1,600 min at the group mean) + age, age^2 (t -13.9 and -10.0 against the raw
     pWAR, 16/16 seasons, time split t -10.1 and -8.2), G on pw0 alone (t -9.9; adding WAR a 60 t -1.9, a retest). It
     stays a count over his TOI this season, the same minutes as WAR.
+    Dec 17 2026 (scripts/research/arkmetrics_dec17/nhl/): forwards add their relative on-ice shot attempt rates and
+    defencemen MoneyPuck's game score to that calibration (calibrate()). Against next season's WAR a 60 the board's
+    pWAR reads r .592 for skaters, Marcel WAR .542 and game score .530, and on next season's teams R2 .407 against
+    .402 for the raw HPM and .364 for Marcel WAR, so one number leads at both levels. Goalies stay on the raw form:
+    four goalie terms (a long window, danger, the team in net, strength state) all missed the gate (t -1.9 to -1.1).
 3Y (p3, display only): projected WAR over the next three seasons, proj3() with data/nhl_proj_fit.json
     (scripts/nhl_proj_research.py: pWAR + the percentile tab's Marcel WAR + age by F / D / G + TOI82, coefficients per
     share of the season; held out by season RMSE 2.455 vs 2.617 for pWAR + Marcel, t -14.2, 14/14 seasons, skaters).
@@ -75,6 +80,7 @@ FIT = os.path.join(ROOT, 'data', 'nhl_war_fit.json')
 IDX = os.path.join(ROOT, 'data', 'nhl_war.json')
 OUTD = os.path.join(ROOT, 'static', 'data', 'nhl-war')
 FIRST, COMPS = 2009, ['evf', 'eva', 'g', 'ixg', 'a1', 'a2', 'pp', 'pk', 'pen']
+XCOMPS = ['cf', 'ca', 'gs']      # read by the pWAR calibration only (c_cf, c_ca, c_gs), never by HPM's team fit
 
 
 def mp_file(kind, S, fresh=False):
@@ -165,7 +171,8 @@ def skaters(S):
                'g': f(al, 'I_F_goals') / h, 'ixg': f(al, 'I_F_xGoals') / h, 'a1': f(al, 'I_F_primaryAssists') / h,
                'a2': f(al, 'I_F_secondaryAssists') / h, 'pen': (f(al, 'penaltiesDrawn') - f(al, 'penalties')) / h,
                'pts': f(al, 'I_F_points'), 'goals': f(al, 'I_F_goals'),
-               'fin': (f(al, 'I_F_goals') - f(al, 'I_F_xGoals')) / h, 'ixg_a': f(al, 'I_F_' + ADJ) / h}
+               'fin': (f(al, 'I_F_goals') - f(al, 'I_F_xGoals')) / h, 'ixg_a': f(al, 'I_F_' + ADJ) / h,
+               'gs': f(al, 'gameScore') / h}
         if e5 and f(e5, 'icetime') > 0 and f(e5, 'timeOnBench') > 0:
             i5, b5 = f(e5, 'icetime') / 3600, f(e5, 'timeOnBench') / 3600
             sh = f(e5, 'icetime') / toi
@@ -176,8 +183,11 @@ def skaters(S):
             ra = f(T, ADJ + 'Against') / f(T, 'xGoalsAgainst') if f(T, 'xGoalsAgainst') else 1.0
             row['evf_a'] = (f(e5, 'OnIce_F_' + ADJ) / i5 - f(e5, 'OffIce_F_xGoals') * rf / b5) * sh
             row['eva_a'] = -(f(e5, 'OnIce_A_' + ADJ) / i5 - f(e5, 'OffIce_A_xGoals') * ra / b5) * sh
+            # the same construction on shot attempts (cf, ca): pWAR's calibration reads them (XCOMPS, Dec 17 2026)
+            row['cf'] = (f(e5, 'OnIce_F_shotAttempts') / i5 - f(e5, 'OffIce_F_shotAttempts') / b5) * sh
+            row['ca'] = -(f(e5, 'OnIce_A_shotAttempts') / i5 - f(e5, 'OffIce_A_shotAttempts') / b5) * sh
         else:
-            row['evf'] = row['eva'] = row['evf_a'] = row['eva_a'] = 0.0
+            row['evf'] = row['eva'] = row['evf_a'] = row['eva_a'] = row['cf'] = row['ca'] = 0.0
         row['_pp'] = (f(pp, 'OnIce_F_xGoals'), f(pp, 'icetime')) if pp else (0, 0)
         row['_pk'] = (f(pk, 'OnIce_A_xGoals'), f(pk, 'icetime')) if pk else (0, 0)
         out.append(row)
@@ -196,6 +206,13 @@ def skaters(S):
         m = sum(r[k] * r['toi'] for r in out) / tt
         for r in out:
             r[k] -= m
+    # MoneyPuck's game score a 60, centred on forwards and on defencemen apart (ice-time weighted)
+    for g in 'FD':
+        grp = [r for r in out if r['pos'] == g]
+        tt = sum(r['toi'] for r in grp)
+        m = sum(r['gs'] * r['toi'] for r in grp) / tt if tt else 0.0
+        for r in grp:
+            r['gs'] -= m
     return out
 
 
@@ -662,7 +679,7 @@ def mc_index(S):
         fitd = json.load(open(FIT))
         wts = fitd.get('wts', [1])
         six = {S - j: {r['id']: r for r in skaters(S - j)} for j in range(len(wts))}
-        _MC[S] = {i: marcel(history(i, six, S + 1, wts), fitd['K'], COMPS) for i in six[S]}
+        _MC[S] = {i: marcel(history(i, six, S + 1, wts), fitd['K'], COMPS + XCOMPS) for i in six[S]}
     return _MC[S]
 
 
@@ -674,7 +691,11 @@ def calibrate(S, rows):
     the same minutes as WAR. The raw value stays as pw0 for the models fit on it (3Y, xAAV, badges, prospects, awards).
     Round 2 (Nov 28 2026, scripts/research/pwar_nov28/nhl.py): a group with 'cols' reads those terms instead: forwards
     every HPM component's Marcel rate as its own term (c_evf ... c_pen, sh = the shrink share) in place of pw (t -5.30,
-    time split -3.13, 14/16 seasons), defencemen the Marcel WAR at 3,200 minutes ('K', t -2.14, split -2.13)."""
+    time split -3.13, 14/16 seasons), defencemen the Marcel WAR at 3,200 minutes ('K', t -2.14, split -2.13).
+    Dec 17 2026 (scripts/research/arkmetrics_dec17/nhl/score.py, prereg.md first): forwards add the Marcel 5-on-5 on-ice
+    shot attempt rates for and against, relative to the team with him off the ice (c_cf, c_ca; t -5.96, time split
+    -5.12, 14/16 seasons), defencemen MoneyPuck's game score a 60 (c_gs; t -3.15, split -2.69, 13/16); XCOMPS, the
+    same Marcel weights and shrink as the HPM parts. Next-season team R2 on held-out coefficients .388 to .407 (t 3.11)."""
     try:
         cf = json.load(open(PCAL))
     except (OSError, ValueError):
@@ -707,7 +728,7 @@ def calibrate(S, rows):
                 if mc is None:
                     mc = mc_index(S)
                 m, sh = mc.get(r['id'], ({}, 1.0))
-                v.update({'c_' + c: m.get(c, 0.0) for c in COMPS}); v['sh'] = sh
+                v.update({'c_' + c: m.get(c, 0.0) for c in COMPS + XCOMPS}); v['sh'] = sh
             x = [1.0] + [v[c] for c in g['cols']]
         else:
             x = [1.0, pw] if g['form'] == 'cal' else [1.0, pw, pm] if g['form'] == 'both' else [1.0, pw, pm, A, A * A]
