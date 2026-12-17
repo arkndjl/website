@@ -290,6 +290,20 @@ def main():
         G[tour] = {'n': out['n'], 'tests': out['tests'], 'ship': out['ship'], 'beta': out['beta'], 'combo': out.get('combo')}
         print('guard top200', tour, out['n'], {a: (b.get('mse'), b.get('base'), b.get('t'), b.get('tR'), b.get('wins'), b.get('pass')) for a, b in out['tests'].items()}, out['ship'], out['beta'])
     res['O_guard_top200'] = G
+    # what scripts/ovr.py serves (research/ovr_tennis_research.json): the registered combination, on the registered pool's
+    # pooled beta, only where the board's 200 keep the same inputs
+    ship = {}
+    for tour in ('atp', 'wta'):
+        o = O[f'{tour}_sv']; reg = [v for v in o['ship'] if o['tests'][v].get('ship')]
+        same = set(reg) == set(G[tour]['ship'])
+        ship[tour] = {'ship': reg if (reg and same) else [], 'registered': reg, 'top200': G[tour]['ship'],
+                      'beta': o['beta'] if (reg and same) else None, 'consts': o['consts'], 'bands': o['bands'],
+                      'combo': o.get('combo'), 'n': o['n'], 'seasons': o['seasons'],
+                      'form': 'P = ARK as log-odds, D = rPA (52 weeks, shrunk by 300 points), age on the day; Dec 31 rows 2011-25; '
+                              "Y = next season's SV a match"}
+    res['O_ship'] = ship
+    json.dump(dict(asof=res['asof'], src='scripts/research/arkmetrics_dec17/tennis/score.py', **ship),
+              open(os.path.join(os.path.dirname(SCRIPTS), 'research', 'ovr_tennis_research.json'), 'w'), indent=1)
     for k, v in O.items():
         print(k, v['n'], {a: (b.get('mse'), b.get('base'), b.get('t'), b.get('tR'), b.get('wins'), b.get('pass'), b.get('holm_p')) for a, b in v['tests'].items()}, v['bands'])
     json.dump(res, open(os.path.join(HERE, 'results.json'), 'w'), indent=1)

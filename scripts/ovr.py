@@ -22,6 +22,7 @@ full seasons first (WAR a 60 x a starter's TOI), so one scale holds every positi
 median starter's (own-side next-season error t -21 O, -31 D against the total split).
 
     python3 scripts/ovr.py --fit    # anchors from the season files + the research params -> data/ovr_fit.json
+    python3 scripts/ovr.py --fit-tennis   # the ATP / WTA inputs (research/ovr_tennis_research.json) and anchors only
     python3 scripts/ovr.py [sports] # rows -> data/ovr/<sport>.json (Hugo) and data/ovr.json (summary for the GFX)
     python3 scripts/ovr.py --test
 Stdlib only."""
@@ -461,21 +462,49 @@ def nfl_build(K=None):
 def logit(p): p = min(max(p, 1e-4), 1 - 1e-4); return math.log(p / (1 - p))
 
 
-def tennis_build(tour, K=None):
+TEN_RES = os.path.join(ROOT, 'research', 'ovr_tennis_research.json')
+
+
+def tennis_par(tour):
+    """the tour's OVR inputs that passed the OVR gate (scripts/research/arkmetrics_dec17/tennis/score.py, the registered
+    retest ovr_tennis_cs2_ideas run Dec 17 2026 on Dec 31 rows 2011-25): ATP reads ARK with this season's rPA and age
+    (next season's SV a match, held-out squared error .01479 to .01346, t -4.95, 14/15 seasons; value r .747 to .758,
+    t 4.78; the same two inputs on the 200 best by ARK). WTA stays on ARK alone (the two readings kept different inputs)"""
+    o = (jload(TEN_RES, {}) or {}).get(tour) or {}
+    return {'beta': o['beta'], 'ship': o['ship'], 'consts': o['consts']} if o.get('ship') and o.get('beta') else None
+
+
+def tennis_build(tour, K=None, par=None):
     d = (jload(os.path.join(ROOT, 'data', 'tennis.json'), {}).get('tours') or {}).get(tour, {})
     P = [p for p in d.get('players', []) if p.get('ark') is not None]
-    zs = sorted((logit(p['ark']) for p in P), reverse=True)
+    if par:
+        # D is the board's rPA (over the top-100 mean: the fit's rows were not centred, which moves every z by one
+        # constant and no rank); a row with no statistics in the 52 weeks takes the rPA its ARK predicts on the board
+        have = [(logit(p['ark']), p['rpa']) for p in P if p.get('rpa') is not None]
+        if len(have) > 2:
+            mx, my = st.mean(x for x, _ in have), st.mean(y for _, y in have)
+            sl = sum((x - mx) * (y - my) for x, y in have) / (sum((x - mx) ** 2 for x, _ in have) or 1)
+        else: mx = my = sl = 0.0
+        zf = lambda p: zof(par, {'P': logit(p['ark']), 'D': p['rpa'] if p.get('rpa') is not None else my + sl * (logit(p['ark']) - mx),
+                                 'age': p.get('age'), 'n': (p.get('w') or 0) + (p.get('l') or 0),
+                                 'car': max((p.get('nm') or 0) - (p.get('w') or 0) - (p.get('l') or 0), 0)})
+    else: zf = lambda p: logit(p['ark'])
+    zs = sorted((zf(p) for p in P), reverse=True)
     if K is None:
-        K = {'r': round(zs[min(99, len(zs) - 1)], 4), 's': round(zs[min(PER_TEAM * TEAMS['tennis'], len(zs)) - 1], 4), 'a': round(zs[round(ASTAR * TEAMS['tennis']) - 1], 4), 't': round(st.mean(zs[:3]), 4), 'unit': 'ARK log-odds'}
+        K = {'r': round(zs[min(99, len(zs) - 1)], 4), 's': round(zs[min(PER_TEAM * TEAMS['tennis'], len(zs)) - 1], 4), 'a': round(zs[round(ASTAR * TEAMS['tennis']) - 1], 4), 't': round(st.mean(zs[:3]), 4),
+             'unit': "next season's SV a match" if par else 'ARK log-odds'}
     out = []
     for p in P:
-        z = logit(p['ark']); u = p.get('unc')
+        z = zf(p)
         out.append({'n': p['n'], 'id': p.get('id'), 'nat': p.get('nat'), 'age': p.get('age'), 'ovr': gi(z, K),
                     'm': r2(p['ark'] * 100, 1), 'x': p.get('rank'), 'smp': p.get('nm'), 'elo': p.get('elo'), 'z': r2(z, 4),
-                    'xc': {k: r2(p[k] * 100, 1) if p.get(k) is not None else None for k in ('pj12', 'pH', 'pC', 'pG')}})
-    return out, {'label': tour.upper(), 'metric': 'ARK', 'desc': 'Rank', 'sample': 'Matches', 'xcols': [
+                    'xc': dict({k: r2(p[k] * 100, 1) if p.get(k) is not None else None for k in ('pj12', 'pH', 'pC', 'pG')},
+                               **({'rpa': r2(p.get('rpa'), 1)} if par else {}))})
+    return out, {'label': tour.upper(), 'metric': 'ARK', 'desc': 'Rank', 'sample': 'Matches', 'xcols': (
+        [['rpa', 'rPA', 'points won a 100 points over the average top-100 player against the same opponents, last 52 weeks; with ARK and age, an OVR input', '%+.1f']] if par else []) + [
         ['pj12', '1Y', 'projected ARK in 12 months if still active', '%.1f'], ['pH', 'Hard', 'win chance against the average top-50 player on hard courts, %', '%.0f'],
-        ['pC', 'Clay', 'the same on clay, %', '%.0f'], ['pG', 'Grass', 'the same on grass, %', '%.0f']]}, K
+        ['pC', 'Clay', 'the same on clay, %', '%.0f'], ['pG', 'Grass', 'the same on grass, %', '%.0f']],
+        'inputs': (['ARK'] + [{'holistic': 'rPA', 'holisticN': 'rPA', 'shrink': 'matches', 'age': 'age'}.get(v, v) for v in par['ship']]) if par else ['ARK']}, K
 
 
 # ---------------------------------------------------------------- CS2
@@ -599,7 +628,7 @@ def fit():
            'nhl': {g: research_par(R, 'nhl' + g) for g in 'FDG'}}
     K = {'nba': nba_fit(par['nba']), 'nhl': nhl_fit(par['nhl']), 'soccer': soccer_fit(par['soccer'])}
     _, _, K['nfl'] = nfl_build()
-    for t in ('atp', 'wta'): _, _, K[t] = tennis_build(t)
+    for t in ('atp', 'wta'): par[t] = tennis_par(t); _, _, K[t] = tennis_build(t, None, par[t])
     _, _, K['cs2'] = cs2_build()
     K['team'] = team_fit(par, K)
     import datetime as dt
@@ -608,6 +637,20 @@ def fit():
     json.dump(out, open(FIT, 'w'), indent=1)
     print(json.dumps(K, indent=1))
     return out
+
+
+def fit_tennis():
+    """--fit-tennis: the two tours' inputs and anchors again, every other sport's left as fit (a tennis input that
+    ships or comes down changes the unit the tennis anchors are in)"""
+    Fd = jload(FIT)
+    if not Fd: return fit()
+    for t in ('atp', 'wta'):
+        par = tennis_par(t)
+        if par == Fd['par'].get(t) and Fd['anchors'].get(t): Fd['par'][t] = par; continue      # same inputs: the anchors stand
+        Fd['par'][t] = par; _, _, Fd['anchors'][t] = tennis_build(t, None, par)
+    json.dump(Fd, open(FIT, 'w'), indent=1)
+    print(json.dumps({t: Fd['anchors'][t] for t in ('atp', 'wta')}, indent=1))
+    return Fd
 
 
 def posrank(rows):
@@ -628,7 +671,7 @@ def build(sports):
         elif sp == 'nhl': rows, meta = nhl_build(P['nhl'], K['nhl'])
         elif sp == 'soccer': rows, meta = soccer_build(P['soccer'], K['soccer'])
         elif sp == 'nfl': rows, meta, _ = nfl_build(K['nfl'])
-        elif sp in ('atp', 'wta'): rows, meta, _ = tennis_build(sp, K[sp])
+        elif sp in ('atp', 'wta'): rows, meta, _ = tennis_build(sp, K[sp], P.get(sp))
         elif sp == 'cs2': rows, meta, _ = cs2_build(K['cs2'])
         else: continue
         rows = [r for r in rows if r.get('ovr') is not None]
@@ -666,5 +709,6 @@ def _test():
 if __name__ == '__main__':
     a = sys.argv[1:]
     if '--test' in a: _test()
+    elif '--fit-tennis' in a: fit_tennis(); build(['atp', 'wta'])
     elif '--fit' in a: fit(); build(SPORTS)
     else: build([s for s in a if s in SPORTS] or SPORTS)

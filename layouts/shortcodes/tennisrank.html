@@ -19,7 +19,8 @@
     <th title="plays right- or left-handed">Plays</th>
     <th title="won-lost, last 52 weeks, every level (tour level in brackets)">W-L</th>
     <th title="projected ARK in 12 months if still active: from ARK, age, matches in the last 52 weeks, career matches and official rank, fit on {{ $tl }} top-300 boards each quarter end 2006-25 (cell: 24 and 36 months, projected Elo)">1Y</th>
-    <th title="OVR: overall 0-99 on ARK as log-odds (median top-100 player 75, the best in a typical season 97)">OVR</th>
+    {{- $oi := (index (index site.Data.ovr $tour) "inputs") | default (slice "ARK") }}
+    <th title="OVR: overall 0-99 from {{ if gt (len $oi) 2 }}{{ delimit $oi ", " ", and " }}{{ else }}{{ delimit $oi " and " }}{{ end }}, where the tour's 128th player is 80">OVR</th>
     <th title="win chance against the average top-50 player on hard courts (best of three)">Hard</th>
     <th title="win chance against the average top-50 player on clay">Clay</th>
     <th title="win chance against the average top-50 player on grass">Grass</th>
