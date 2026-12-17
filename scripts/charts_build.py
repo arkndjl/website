@@ -140,8 +140,10 @@ def nhl():
 
 # ---------- soccer (big five) ----------
 def soccer():
-    M = [m('gar', 'GAR', 'goals above replacement', 1, 'gar'), m('svar', 'SVAR', 'season value above replacement', 1, 'gar'),
-         m('gar90', 'GAR/90', 'GAR a 90 minutes', 2, 'r90'), m('pg90', 'p/90', 'projected GAR a 90', 2, 'r90', 1), m('sv', 'SV', 'season value a 90', 2, 'r90'),
+    # season value first (SVAR, SV: the descriptive pick), then GAR and the projection (Dec 17 2026)
+    M = [m('svar', 'SVAR', 'season value above replacement', 1, 'gar'), m('sv', 'SV', 'season value a 90', 2, 'r90'),
+         m('gar', 'GAR', 'goals above replacement', 1, 'gar'), m('gar90', 'GAR/90', 'GAR a 90 minutes', 2, 'r90'),
+         m('pg90', 'p/90', "next season's SV a 90", 2, 'r90', 1),
          m('nx90', 'npxG+xA /90', 'non-penalty xG + xA a 90', 2, 'x90'), m('gl', 'G', 'goals', 0, 'gl'), m('xg', 'xG', 'expected goals', 1, 'gl'),
          m('a', 'A', 'assists', 0, 'gl'), m('xa', 'xA', 'expected assists', 1, 'gl'), m('mv', 'TM', 'Transfermarkt value, EUR m', 1, 'mv'),
          m('xmv', 'xMV', 'expected market value, EUR m', 1, 'mv', 1), m('age', 'Age', 'age', 1), m('mp', 'MP', 'matches', 0), m('min', 'Min', 'minutes', 0)]
@@ -157,7 +159,7 @@ def soccer():
                   gar=p.get('gar'), svar=p.get('svar'), gar90=p.get('gar90') if mn >= 90 else None, pg90=p.get('pg90'), sv=p.get('sv') if mn >= 90 else None,
                   nx90=((p.get('npxg') or 0) + (p.get('xa') or 0)) / mn * 90 if mn >= 90 and p.get('npxg') is not None else None,
                   gl=p.get('g'), xg=p.get('xg'), a=p.get('a'), xa=p.get('xa'), mv=p.get('mv'), xmv=p.get('xmv'), age=p.get('age'), mp=p.get('mp'), min=p.get('min'))
-    return pack('soccer', B, M, S, cur, {'gar90': 'pg90', 'mv': 'xmv', 'gl': 'xg', 'a': 'xa'}, {'career': ['gar90', 'pg90'], 'scatter': ['age', 'gar90']},
+    return pack('soccer', B, M, S, cur, {'sv': 'pg90', 'gar90': 'pg90', 'mv': 'xmv', 'gl': 'xg', 'a': 'xa'}, {'career': ['sv', 'pg90'], 'scatter': ['age', 'sv']},
                 'qualified: 900 minutes per 38 team matches', [['pos', 'pos'], ['lg', 'league'], ['tm', 'club']], asof)
 
 

@@ -95,9 +95,32 @@ def f(x):
 
 
 # ---------------------------------------------------------------- parse
+SOT_SIT = ('OpenPlay', 'FromCorner', 'SetPiece', 'DirectFreekick')
+_SOT = []
+
+
+def sot_curve():
+    """the on-target curve of the SV fit (data/soccer_sv_fit.json 'sot': intercept, slope on logit xG, a constant a
+    situation after open play), or None before it is fit"""
+    if not _SOT:
+        try:
+            _SOT.append((json.load(open(os.path.join(ROOT, 'data', 'soccer_sv_fit.json'))).get('sot') or {}).get('b'))
+        except (OSError, ValueError):
+            _SOT.append(None)
+    return _SOT[0]
+
+
+def sot_p(xg, sit, b):
+    """the chance that a non-penalty shot on target (Understat result Goal or SavedShot) is a goal"""
+    x = min(max(xg, .005), .98)
+    z = b[0] + b[1] * math.log(x / (1 - x)) + (b[1 + SOT_SIT.index(sit)] if sit in SOT_SIT[1:] else 0.0)
+    return 1 / (1 + math.exp(-z))
+
+
 def parse_match(m, lg, S, mid):
     """per player: minutes and on-pitch xG/goals for and against, own stats"""
     ro = m['ro']
+    sot = sot_curve()
     side_shots = {s: [(int(f(x[0])), f(x[1]), x[3], x[4]) for x in m['sh'].get(s, [])] for s in 'ha'}
     out = []
     for s in 'ha':
@@ -130,11 +153,16 @@ def parse_match(m, lg, S, mid):
             gf = sum(1 for x in side_shots[s] if x[2] == 'Goal' and on(x[0]))
             ga = sum(1 for x in side_shots[o] if x[2] == 'Goal' and on(x[0]))
             gk = sum(x[1] - (x[2] == 'Goal') for x in side_shots[o] if x[3] != 'Penalty' and on(x[0])) if r['position'] == 'GK' else 0.0
+            # keepers, shots on target only (Dec 17 2026): the on-target chance less the goal, missed and blocked shots out
+            gkt = (sum(sot_p(x[1], x[3], sot) - (x[2] == 'Goal') for x in side_shots[o]
+                       if x[3] != 'Penalty' and x[2] in ('Goal', 'SavedShot') and on(x[0])) if r['position'] == 'GK' else 0.0) if sot else None
             out.append({'p': r['player_id'], 'n': r['player'], 'team': r.get('team_id'), 'side': s, 'pos': r['position'],
                         'min': b - a if b > a else mins, 'xf': xf, 'xa': xa_, 'tf': tf, 'ta': ta, 'gf': gf, 'ga': ga,
                         'g': int(f(r['goals'])), 'as': int(f(r['assists'])), 'x': f(r['xG']), 'xA': f(r['xA']),
                         'bu': f(r['xGBuildup']), 'ch': f(r['xGChain']), 'kp': int(f(r['key_passes'])), 'gks': gk,
                         'sh': int(f(r['shots']))})
+            if gkt is not None:
+                out[-1]['gkt'] = gkt
     return out
 
 
@@ -276,6 +304,8 @@ def build_rows(S0, S1, before=None):
                                'xfA', 'xaA', 'buA', 'npA', 'xAA'):
                         a[kk] += r[kk]
                     a['pen'] += r['_pen']
+                    if 'gkt' in r:
+                        a['gkt'] = a.get('gkt', 0.0) + r['gkt']
                     if r['pos'] != 'Sub':
                         a['pos'][r['pos']] += 1; a['start'] += 1
                     else:
