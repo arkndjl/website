@@ -1,0 +1,1031 @@
+{
+ "sport": "Soccer",
+ "metrics": [
+  {
+   "m": "SV / SVAR",
+   "g": "SV / SVAR (soccer)",
+   "kind": "descriptive",
+   "unit": "rate|count",
+   "level": "player",
+   "test": "same-season big five club goal difference from players' SV on their own minutes, R2, pairs 2014-15 to 2025-26",
+   "v": 0.8732,
+   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.SV.describe",
+   "public": [
+    {
+     "name": "on-pitch xGD",
+     "v": 0.8307,
+     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.on-pitch xGD.describe"
+    },
+    {
+     "name": "G+A a 90",
+     "v": 0.7968,
+     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.G+A a 90.describe"
+    },
+    {
+     "name": "market value",
+     "v": 0.7523,
+     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.market value.describe"
+    },
+    {
+     "name": "npxG+xA a 90",
+     "v": 0.7325,
+     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.npxG+xA a 90.describe"
+    }
+   ],
+   "note": "The fit's own sum reads .902 over 1,170 club seasons (data/soccer_sv_fit.json:r2Gd; .890 before the keeper change). GAR a 90 reads .844 on the same test. Keepers' saves are on shots on target since Dec 17."
+  },
+  {
+   "m": "GAR, GAR/90",
+   "g": "GAR (soccer, senior)",
+   "kind": "descriptive",
+   "unit": "count|rate",
+   "level": "player",
+   "test": "next season's club goal difference from this season's rate on next season's minutes, R2, 11 season pairs",
+   "v": 0.6292,
+   "src": "data/soccer_public_research.json:metrics.GAR/90.team",
+   "public": [
+    {
+     "name": "market value",
+     "v": 0.608,
+     "src": "data/soccer_public_research.json:metrics.market value.team"
+    },
+    {
+     "name": "on-pitch xGD",
+     "v": 0.605,
+     "src": "data/soccer_public_research.json:metrics.on-pitch xGD.team"
+    },
+    {
+     "name": "G+A a 90",
+     "v": 0.5132,
+     "src": "data/soccer_public_research.json:metrics.G+A a 90.team"
+    },
+    {
+     "name": "npxG+xA a 90",
+     "v": 0.493,
+     "src": "data/soccer_public_research.json:metrics.npxG+xA a 90.team"
+    }
+   ],
+   "note": "A three-season value: it is the model input (xMV, 1Y / 3Y, backup watch grade, game model squad term) and neither the season's descriptive lead nor the player-level predictive lead. Same season it reads .844 against SV's .873; on a player's next-season SV a 90 r .680 against p/90's .733."
+  },
+  {
+   "m": "p/90",
+   "g": "p/90 (soccer)",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "player",
+   "test": "r with the player's own next-season SV a 90, 900+ minutes in both seasons, 11,551 pairs",
+   "v": 0.733,
+   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.p/90.rNextSV",
+   "public": [
+    {
+     "name": "npxG+xA a 90",
+     "v": 0.549,
+     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.npxG+xA a 90.rNextSV"
+    },
+    {
+     "name": "market value",
+     "v": 0.541,
+     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.market value.rNextSV"
+    },
+    {
+     "name": "G+A a 90",
+     "v": 0.533,
+     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.G+A a 90.rNextSV"
+    },
+    {
+     "name": "on-pitch xGD",
+     "v": 0.526,
+     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.on-pitch xGD.rNextSV"
+    }
+   ],
+   "note": "Walk-forward weighted error .003438 against .003555 for the plain three-season blend (research/pwar_round2.json:soccer.final, t -8.8, 10 of 10; refit Dec 17 on the new SV). On next season's club goal difference it reads .627, level with GAR a 90's .629 (results.json:map.metrics.p/90.predictClub). Keepers alone r .413, with SV .419: a keeper's p/90 is close to a constant."
+  },
+  {
+   "m": "1Y / 3Y, P20 / P80",
+   "g": "1Y / 3Y GAR (soccer)",
+   "kind": "predictive",
+   "unit": "count",
+   "level": "player",
+   "test": "GAR next season, one season left out, RMSE at the end of a season",
+   "v": 1.3059,
+   "src": "data/soccer_proj_fit.json:1y.grid.3.rmse.agepossv",
+   "public": [],
+   "note": "Against 1.3456 for this season's GAR regressed and 1.4494 flat (t -10.27). 3Y 3.4916 against 3.6685 and 4.4044 (data/soccer_proj_fit.json:3y.grid.3.rmse). Refit Dec 17 on the new SV. The glossary term is new (research/library_adds/arkm_soccer.json); the hover pointed at the NHL / NBA entry before."
+  },
+  {
+   "m": "OVR",
+   "g": "OVR (overall)",
+   "kind": "predictive",
+   "unit": "grade",
+   "level": "player",
+   "test": "next-season value r, 7 held seasons",
+   "v": 0.729,
+   "src": "research/ovr_research.json:soccer.combo.r",
+   "public": [],
+   "note": "Against .720 for p/90 on a full season alone (t 4.72). Anchors read pg90 of the 2015-2022 files, which moved for keepers: rerun ovr.py --fit."
+  },
+  {
+   "m": "aGAR/90",
+   "g": "aGAR/90 (soccer rookies)",
+   "kind": "descriptive",
+   "unit": "rate",
+   "level": "player",
+   "test": "rookies' next-season GAR a 90, leave one season out, MSE against raw GAR a 90",
+   "v": 0.00228,
+   "src": "scripts/research/port_nov23/soccer/agar.json:mse_agar",
+   "public": [],
+   "note": "Raw .00234, t -2.66, 7 of 8. An age-adjusted GAR a 90 for the rookies board; the rookies board itself sorts on SVAR."
+  },
+  {
+   "m": "xMV",
+   "g": "xMV",
+   "kind": "predictive",
+   "unit": "dollars",
+   "level": "player",
+   "test": "ln market value, seasons held out, R2 (Oct 24 model)",
+   "v": 0.733,
+   "src": "data/soccer_mv_fit.json:models.10-24.heldR2",
+   "public": [],
+   "note": "A price model. As a value read it trails every ARK rate (results.json:map.metrics.xMV)."
+  },
+  {
+   "m": "GAR / SVAR on FotMob",
+   "g": "GAR / SVAR on FotMob (soccer)",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "player",
+   "test": "r with the Understat number on seasons both have",
+   "v": 0.95,
+   "src": "data/soccer_fm_gar_fit.json:test.r.sv",
+   "public": [],
+   "note": "GAR r .928. Its SV target is the keeper form from before Dec 17 until `python3 scripts/soccer_fm_gar.py --fit` is rerun (needs the FotMob match cache)."
+  },
+  {
+   "m": "tGAR",
+   "g": "tGAR (soccer prospects)",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "player",
+   "test": "none of its own",
+   "v": null,
+   "src": "",
+   "public": [],
+   "note": "A team-share count in the 33 leagues with no xG. It is an FV input and a column, and it has no held-out number of its own."
+  },
+  {
+   "m": "FV (soccer prospects)",
+   "g": "Soccer FV model",
+   "kind": "predictive",
+   "unit": "grade",
+   "level": "player",
+   "test": "peak outcome on the FV scale, cohorts held out, MSE",
+   "v": 53.85,
+   "src": "data/soccer_prospects_fit.json:mse",
+   "public": [],
+   "note": "Not changed (audited Dec 7)."
+  },
+  {
+   "m": "ARK Ranking (clubs)",
+   "g": "Soccer rating",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "team",
+   "test": "three-way log loss on held matches with a closing line",
+   "v": 0.9709,
+   "src": "data/soccer_games_fit.json:vsClose.hold.model",
+   "public": [
+    {
+     "name": "closing line",
+     "v": 0.96631,
+     "src": "data/soccer_games_fit.json:vsClose.hold.close"
+    }
+   ],
+   "note": "No public rating comparison: the 538 club archive is gone and ClubElo answered 503 on Dec 17 (retest soccer_rank_vs_public)."
+  },
+  {
+   "m": "ARK Ranking (national teams)",
+   "g": "Soccer rating",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "team",
+   "test": "three-way log loss, held from 2016",
+   "v": 0.85946,
+   "src": "data/soccer_intl_fit.json:report.held.model",
+   "public": [
+    {
+     "name": "Elo",
+     "v": 0.87502,
+     "src": "data/soccer_intl_fit.json:report.held.elo"
+    }
+   ],
+   "note": ""
+  }
+ ],
+ "contexts": [
+  {
+   "id": "season_total",
+   "pick": "SVAR",
+   "g": "SV / SVAR (soccer)",
+   "also": [
+    "GAR"
+   ],
+   "test": "same-season club goal difference R2",
+   "v": 0.8732,
+   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.SV.describe",
+   "where": [
+    "soccer#SVAR leaders",
+    "soccer#conviction awards",
+    "soccer#all-time players"
+   ]
+  },
+  {
+   "id": "season_rate",
+   "pick": "SV",
+   "g": "SV / SVAR (soccer)",
+   "also": [
+    "GAR/90"
+   ],
+   "test": "same-season club goal difference R2 (GAR a 90 .844)",
+   "v": 0.8732,
+   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.SV.describe",
+   "where": [
+    "soccer#SVAR leaders",
+    "soccer#charts"
+   ]
+  },
+  {
+   "id": "side_off",
+   "pick": "Off (GAR)",
+   "g": "GAR (soccer, senior)",
+   "also": [],
+   "test": "club goals for, same season, R2. The season-only attack part reads .903 and is not shown because the defence part failed",
+   "v": 0.8358,
+   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.attack.r2.garo",
+   "where": [
+    "soccer#SVAR leaders"
+   ]
+  },
+  {
+   "id": "side_def",
+   "pick": "Def (GAR)",
+   "g": "GAR (soccer, senior)",
+   "also": [],
+   "test": "club goals against, same season, R2 (season-only defence part .736, .798 after the keeper change)",
+   "v": 0.8062,
+   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.defence.r2.gard",
+   "where": [
+    "soccer#SVAR leaders"
+   ]
+  },
+  {
+   "id": "single_game",
+   "pick": "none",
+   "g": "",
+   "also": [],
+   "test": "no single-match value metric; the games tab shows xG and the box score",
+   "v": null,
+   "src": "",
+   "where": [
+    "soccer#games"
+   ]
+  },
+  {
+   "id": "career",
+   "pick": "SVAR",
+   "g": "SV / SVAR (soccer)",
+   "also": [
+    "GAR"
+   ],
+   "test": "same as season_total",
+   "v": 0.8732,
+   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.SV.describe",
+   "where": [
+    "soccer#all-time players"
+   ]
+  },
+  {
+   "id": "rookies_now",
+   "pick": "SVAR",
+   "g": "SV / SVAR (soccer)",
+   "also": [
+    "aGAR/90"
+   ],
+   "test": "same as season_total",
+   "v": 0.8732,
+   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.SV.describe",
+   "where": [
+    "soccer#rookies"
+   ]
+  },
+  {
+   "id": "next_game",
+   "pick": "GAR/90 (two seasons, the game model's squad term)",
+   "g": "GAR (soccer, senior)",
+   "also": [
+    "p/90"
+   ],
+   "test": "next season's club goal difference R2 (p/90 .627, level)",
+   "v": 0.6292,
+   "src": "data/soccer_public_research.json:metrics.GAR/90.team",
+   "where": [
+    "soccer#depth chart",
+    "soccer#lineups"
+   ]
+  },
+  {
+   "id": "next_season",
+   "pick": "p/90",
+   "g": "p/90 (soccer)",
+   "also": [
+    "1Y"
+   ],
+   "test": "r with next-season SV a 90",
+   "v": 0.733,
+   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.p/90.rNextSV",
+   "where": [
+    "soccer#overall",
+    "soccer#next up",
+    "soccer#charts"
+   ]
+  },
+  {
+   "id": "multi_year",
+   "pick": "3Y",
+   "g": "1Y / 3Y GAR (soccer)",
+   "also": [
+    "1Y"
+   ],
+   "test": "GAR over three seasons, one season left out, RMSE (flat 4.404)",
+   "v": 3.4916,
+   "src": "data/soccer_proj_fit.json:3y.grid.3.rmse.agepossv",
+   "where": [
+    "soccer#SVAR leaders",
+    "soccer#overall"
+   ]
+  },
+  {
+   "id": "overall",
+   "pick": "OVR",
+   "g": "OVR (overall)",
+   "also": [
+    "p/90"
+   ],
+   "test": "next-season value r",
+   "v": 0.729,
+   "src": "research/ovr_research.json:soccer.combo.r",
+   "where": [
+    "soccer#overall"
+   ]
+  },
+  {
+   "id": "prospect",
+   "pick": "FV",
+   "g": "Soccer FV model",
+   "also": [
+    "tGAR"
+   ],
+   "test": "cohort-out MSE",
+   "v": 53.85,
+   "src": "data/soccer_prospects_fit.json:mse",
+   "where": [
+    "soccer-prospects#big board",
+    "soccer-prospects#first-year"
+   ]
+  },
+  {
+   "id": "depth",
+   "pick": "GAR/90 (two seasons)",
+   "g": "Backup watch / xGap",
+   "also": [
+    "p/90",
+    "OVR"
+   ],
+   "test": "the backup grade on p/90 failed on Nov 27, so the grade stays on GAR a 90",
+   "v": 0.6292,
+   "src": "data/soccer_public_research.json:metrics.GAR/90.team",
+   "where": [
+    "soccer#depth chart",
+    "soccer#backup watch"
+   ]
+  },
+  {
+   "id": "award_odds",
+   "pick": "market odds with OVR beside them",
+   "g": "OVR (overall)",
+   "also": [
+    "SVAR"
+   ],
+   "test": "voter models on SVAR failed on Nov 27; the conviction awards rank SVAR",
+   "v": null,
+   "src": "",
+   "where": [
+    "soccer#predictive awards"
+   ]
+  },
+  {
+   "id": "market_value",
+   "pick": "xMV",
+   "g": "xMV",
+   "also": [],
+   "test": "ln market value held out, R2",
+   "v": 0.733,
+   "src": "data/soccer_mv_fit.json:models.10-24.heldR2",
+   "where": [
+    "soccer#SVAR leaders",
+    "soccer#player wages"
+   ]
+  },
+  {
+   "id": "team_resume",
+   "pick": "league table (points, goal difference)",
+   "g": "",
+   "also": [],
+   "test": "the record itself",
+   "v": null,
+   "src": "",
+   "where": [
+    "soccer#Premier League",
+    "standings"
+   ]
+  },
+  {
+   "id": "team_units",
+   "pick": "units (xG for, xG against, set pieces)",
+   "g": "",
+   "also": [],
+   "test": "descriptive counts, no gate",
+   "v": null,
+   "src": "",
+   "where": [
+    "soccer#offense",
+    "soccer#defense",
+    "soccer#set pieces"
+   ]
+  },
+  {
+   "id": "team_strength",
+   "pick": "ARK Ranking",
+   "g": "Soccer rating",
+   "also": [],
+   "test": "held three-way log loss (close .9663)",
+   "v": 0.9709,
+   "src": "data/soccer_games_fit.json:vsClose.hold.model",
+   "where": [
+    "soccer#ARK Ranking",
+    "soccer#games"
+   ]
+  },
+  {
+   "id": "team_season",
+   "pick": "season odds (the sim on the ARK Ranking)",
+   "g": "Season odds",
+   "also": [],
+   "test": "same model",
+   "v": 0.9709,
+   "src": "data/soccer_games_fit.json:vsClose.hold.model",
+   "where": [
+    "soccer#Premier League",
+    "soccer#Champions League",
+    "soccer#MLS"
+   ]
+  },
+  {
+   "id": "team_future",
+   "pick": "none",
+   "g": "",
+   "also": [],
+   "test": "soccer has no team builder or seasons-ahead team number",
+   "v": null,
+   "src": "",
+   "where": []
+  }
+ ],
+ "boards": [
+  {
+   "page": "arkboard-soccer",
+   "tab": "SVAR leaders",
+   "ctx": "D",
+   "sort": "SVAR",
+   "lead": "SVAR, SV",
+   "verdict": "fixed",
+   "file": "layouts/shortcodes/soccerplayers.html:84",
+   "note": "SV now sits right after SVAR and ahead of GAR in the table and on the card (card columns RK, Player, SVAR, Pos, Min, SV, GAR, OVR, xMV, TM; PAR dropped from the card). 1Y, 3Y and xMV stay as columns."
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "player stats",
+   "ctx": "D",
+   "sort": "npxG+xA a 90",
+   "lead": "box and xG counts",
+   "verdict": "ok",
+   "file": "content/arkboard-soccer.md:35",
+   "note": ""
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "top speed",
+   "ctx": "D",
+   "sort": "top speed",
+   "lead": "top speed",
+   "verdict": "ok",
+   "file": "content/arkboard-soccer.md:36",
+   "note": "A list."
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "overall",
+   "ctx": "P",
+   "sort": "OVR",
+   "lead": "OVR, p/90",
+   "verdict": "fixed",
+   "file": "layouts/shortcodes/ovr.html:18",
+   "note": "The p/90 and SV hovers said what the columns were in the old wording; both now say next season's SV a 90 and this season alone."
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "rookies",
+   "ctx": "D",
+   "sort": "SVAR",
+   "lead": "SVAR",
+   "verdict": "ok",
+   "file": "content/arkboard-soccer.md:19",
+   "note": "aGAR/90 beside it."
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "next up",
+   "ctx": "P",
+   "sort": "breakout odds",
+   "lead": "BO%, p/90",
+   "verdict": "ok",
+   "file": "content/arkboard-soccer.md:21",
+   "note": ""
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "predictive awards",
+   "ctx": "P",
+   "sort": "odds",
+   "lead": "odds, OVR",
+   "verdict": "ok",
+   "file": "content/arkboard-soccer.md:25",
+   "note": ""
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "conviction awards",
+   "ctx": "D",
+   "sort": "SVAR",
+   "lead": "SVAR",
+   "verdict": "ok",
+   "file": "content/arkboard-soccer.md:26",
+   "note": "Keepers' SVAR moved with the on-target saves; no keeper is in the 2025-26 top 30."
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "charts",
+   "ctx": "D + P",
+   "sort": "",
+   "lead": "SV with p/90 dashed",
+   "verdict": "fixed",
+   "file": "scripts/charts_build.py:142",
+   "note": "The career chart opened on GAR a 90; it now opens on SV with p/90 as the second line, and the scatter opens on age against SV. static/data/charts/soccer.json is rebuilt by process-refresh.yml."
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "depth chart",
+   "ctx": "P",
+   "sort": "depth order",
+   "lead": "GAR a 90 over two seasons",
+   "verdict": "ok",
+   "file": "content/arkboard-soccer.md:40",
+   "note": "The grade on p/90 failed on Nov 27."
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "backup watch",
+   "ctx": "P",
+   "sort": "xGap",
+   "lead": "xGap, OVR and St OVR",
+   "verdict": "ok",
+   "file": "content/arkboard-soccer.md:41",
+   "note": ""
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "lineups",
+   "ctx": "P",
+   "sort": "",
+   "lead": "projected XI",
+   "verdict": "ok",
+   "file": "content/arkboard-soccer.md:29",
+   "note": ""
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "ARK Ranking",
+   "ctx": "P team",
+   "sort": "rating",
+   "lead": "rating",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/soccerpower.html:11",
+   "note": ""
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "offense / defense / set pieces",
+   "ctx": "D team",
+   "sort": "xG",
+   "lead": "xG for and against",
+   "verdict": "ok",
+   "file": "content/arkboard-soccer.md:43",
+   "note": ""
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "league tabs, UEFA cups, MLS",
+   "ctx": "D + P team",
+   "sort": "points, then odds",
+   "lead": "table, season odds",
+   "verdict": "ok",
+   "file": "content/arkboard-soccer.md:54",
+   "note": ""
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "MLS players / MLS keepers",
+   "ctx": "D",
+   "sort": "g+ / goals prevented",
+   "lead": "American Soccer Analysis numbers",
+   "verdict": "open",
+   "file": "content/arkboard-soccer.md:79",
+   "note": "MLS has no ARK value metric. The boards lead with public numbers and say so."
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "club wages / player wages",
+   "ctx": "market",
+   "sort": "wage",
+   "lead": "wage, OVR and SVAR beside it",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/soccerwages.html:9",
+   "note": ""
+  },
+  {
+   "page": "arkboard-soccer",
+   "tab": "managers",
+   "ctx": "D",
+   "sort": "Shrunk (goal difference over expected)",
+   "lead": "Shrunk, GD +/-",
+   "verdict": "ok",
+   "file": "content/arkboard-soccer.md:88",
+   "note": ""
+  },
+  {
+   "page": "arkboard-soccer-prospects",
+   "tab": "big board",
+   "ctx": "P",
+   "sort": "FV",
+   "lead": "FV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/soccerboard.html:13",
+   "note": "tGAR is a descriptive column beside it."
+  },
+  {
+   "page": "arkboard-soccer-prospects",
+   "tab": "first-year",
+   "ctx": "P",
+   "sort": "FV",
+   "lead": "FV, tGAR beside it",
+   "verdict": "ok",
+   "file": "scripts/rookies.py:632",
+   "note": ""
+  },
+  {
+   "page": "arkboard-soccer-prospects",
+   "tab": "past boards / all-time FV",
+   "ctx": "P record",
+   "sort": "FV",
+   "lead": "FV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/soccerboard.html:52",
+   "note": ""
+  }
+ ],
+ "gfx": [
+  {
+   "builder": "table card (gfxCols)",
+   "mode": "soccer SVAR leaders",
+   "ctx": "D",
+   "lead": "SVAR, then SV",
+   "verdict": "fixed",
+   "note": "Columns set in soccerplayers.html: SV ahead of GAR, PAR off the card."
+  },
+  {
+   "builder": "table card (gfxCols)",
+   "mode": "soccer overall",
+   "ctx": "P",
+   "lead": "OVR, then p/90",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "buildPCard",
+   "mode": "pcard",
+   "ctx": "D or P by the sorted column",
+   "lead": "the sorted stat; the OVR tile only in a predictive context",
+   "verdict": "ok",
+   "note": "No soccer-specific code changed in gfx.js."
+  },
+  {
+   "builder": "buildChart",
+   "mode": "chart",
+   "ctx": "D + P",
+   "lead": "SV, p/90 dashed",
+   "verdict": "fixed",
+   "note": "Through the defaults in charts_build.py."
+  },
+  {
+   "builder": "table card (rookies.html mk)",
+   "mode": "rookies / next up",
+   "ctx": "D / P",
+   "lead": "SVAR / BO%",
+   "verdict": "ok",
+   "note": "Minutes in the slot after the ranked number (Dec 8 rule)."
+  },
+  {
+   "builder": "buildRank",
+   "mode": "ARK Ranking",
+   "ctx": "P team",
+   "lead": "rating",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "buildExplain / buildWide",
+   "mode": "term: 1Y / 3Y GAR (soccer)",
+   "ctx": "P",
+   "lead": "RMSE against GAR regressed and flat",
+   "verdict": "open",
+   "note": "New card in scripts/gfx_terms/arkm_soccer.py. It is drawn once the glossary files are rebuilt; it was built once here and the page chain was run and put back."
+  }
+ ],
+ "tests": [
+  {
+   "key": "D1",
+   "what": "SV split into an attack part and a defence part against GAR's Off and Def",
+   "target": "club goals for and against a match, same season",
+   "split": "slope left one season out, 12 seasons, 1,170 club seasons",
+   "before": 0.8062,
+   "after": 0.7361,
+   "t": 19.05,
+   "k_n": "0/12",
+   "result": "fail",
+   "shipped": false,
+   "note": "Attack passed (.836 to .903, t -10.79, 12/12); defence failed (.806 to .736), and both had to pass. After D2 the defence part reads .798 (t 3.0, 3/12)."
+  },
+  {
+   "key": "D2",
+   "what": "Keepers' goals saved read on shots on target only, from one league curve on xG and situation",
+   "target": "the other half of a keeper's season (odd against even matches), variance explained by the shrunk half",
+   "split": "curve fit leaving the season out; 1,948 keeper seasons",
+   "before": 0.0022,
+   "after": 0.0106,
+   "t": 3.33,
+   "k_n": "10/12",
+   "result": "pass",
+   "shipped": true,
+   "note": "Split-half r .064 to .102, k 20,000 to 8,000 minutes, p .0033 (Holm cut .0125). SVAR's club goal difference R2 .890 to .902."
+  },
+  {
+   "key": "P1",
+   "what": "Keeper p/90 with a memory of his saves on target in earlier seasons",
+   "target": "next-season SV a 90",
+   "split": "walk forward, 10 seasons, 941 keeper rows",
+   "before": 0.002866,
+   "after": 0.002841,
+   "t": -1.3,
+   "k_n": "6/10",
+   "result": "fail",
+   "shipped": false,
+   "note": "Time split t -0.04."
+  },
+  {
+   "key": "P2",
+   "what": "p/90 with seasons played at another club discounted",
+   "target": "next-season SV a 90",
+   "split": "walk forward, 10 seasons, 13,704 rows",
+   "before": 0.003438,
+   "after": 0.003441,
+   "t": 5.0,
+   "k_n": "2/10",
+   "result": "fail",
+   "shipped": false,
+   "note": "35% of rows carry weight from another club; the fitted term is positive."
+  },
+  {
+   "key": "T1",
+   "what": "ARK Ranking against a public club rating read from its ranks",
+   "target": "match log loss",
+   "split": "",
+   "before": null,
+   "after": null,
+   "t": null,
+   "k_n": "",
+   "result": "blocked",
+   "shipped": false,
+   "note": "The 538 SPI archive is gone and ClubElo's dated API answered 503 on Dec 17."
+  }
+ ],
+ "retests": [
+  {
+   "key": "soccer_sv_sides",
+   "t": "Soccer SV by side: a season-only attack and defence split",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17 2026: the attack part beat GAR Off on club goals for (R2 .903 against .836, t -10.79, 12 of 12) and the defence part lost to GAR Def on goals against (.736 against .806, t 19.05; .798, t 3.0 once keepers' saves were read on shots on target). Both sides had to pass.",
+   "after": "soccer:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished, or a season-only defensive input beyond on-pitch xG against is on hand",
+   "gate": "both sides: club goals for and against, same season, slope left one season out, paired t <= -2 against GAR's Off and Def",
+   "run_hint": "python3 scripts/research/arkmetrics_dec17/soccer/d1_sides.py D1_retest"
+  },
+  {
+   "key": "soccer_p90_keeper_saves",
+   "t": "Soccer p/90 for keepers: a memory of saves on shots on target",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17 2026: on 941 keeper rows the term read t -1.30 on next-season SV a 90 and -0.04 on the time split (6 of 10 seasons, r .370 to .374). A keeper's p/90 stays close to a constant.",
+   "after": "soccer:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "paired t <= -2, time split t <= -2",
+   "run_hint": "python3 scripts/research/arkmetrics_dec17/soccer/p_tests.py"
+  },
+  {
+   "key": "soccer_p90_club_change",
+   "t": "Soccer p/90: seasons at another club discounted",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17 2026: the share of his weight from another club times his gap to the position mean made the held-out error worse (t 5.0, split 2.3, 2 of 10 seasons; fitted sign positive; 35% of rows moved).",
+   "after": "soccer:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished and a league-strength step for the club he left is in the term",
+   "gate": "paired t <= -2, time split t <= -2",
+   "run_hint": "python3 scripts/research/arkmetrics_dec17/soccer/p_tests.py"
+  },
+  {
+   "key": "soccer_rank_vs_public",
+   "t": "Soccer ARK Ranking against a public club rating",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "games",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Dec 17 2026: not run. The 538 SPI club archive no longer answers and ClubElo's dated API returned 503.",
+   "due": "2027-01-15",
+   "est": 1,
+   "trigger": "a dated public club rating nobody rewrote after the matches answers (ClubElo by date, or a saved copy of 538's spi_matches.csv in scripts/.cache/soccer/vs_public/)",
+   "gate": "scripts/research/rank_vs_public_dec09/prereg.md form: every system read from its ranks on one curve, three-way log loss on held big five matches, reported as it comes out",
+   "run_hint": "scripts/research/rank_vs_public_dec09/core.py with a soccer reader"
+  },
+  {
+   "key": "soccer_fm_gar_keeper_refit",
+   "t": "Soccer FotMob stand-in: refit on SV with keepers' saves on shots on target",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "metrics",
+   "kind": "data",
+   "how": "hand",
+   "was": "Dec 17 2026: SV's keeper term changed and the stand-in's SV target is still the form before it, so this season's keeper rows from FotMob are served on the old footing.",
+   "due": "2026-12-24",
+   "trigger": "the FotMob match cache is on the machine",
+   "gate": "no gate: fit and serve on the same form; report r against the Understat SV on shared seasons (was .95)",
+   "run_hint": "python3 scripts/soccer_fm_gar.py --fit"
+  }
+ ],
+ "retest_notes": [
+  "soccer_gar_role: checked Dec 17 2026, trigger not met (Understat still serves nothing; the Transfermarkt dump is not on hand). No result to add."
+ ],
+ "terms": {
+  "1Y": {
+   "by": {
+    "soccer": {
+     "d": "His projected GAR next season, if he plays in the big five.",
+     "g": "1Y / 3Y GAR (soccer)"
+    }
+   }
+  },
+  "3Y": {
+   "by": {
+    "soccer": {
+     "d": "His projected GAR over the next three seasons, with a season out of the big five counted as zero.",
+     "g": "1Y / 3Y GAR (soccer)"
+    }
+   }
+  }
+ },
+ "bysport_links": [
+  "1Y / 3Y GAR (soccer)"
+ ],
+ "claude_md": [
+  "Soccer SV keepers (Dec 17): goals saved are read on shots on target only (`sot_curve()` / `sot_p()` and `gkt` in soccer_players.py parse_match; curve `sot` and `kGkT` 8,000 in data/soccer_sv_fit.json; split-half r .064 to .102, t 3.33, `scripts/research/arkmetrics_dec17/soccer/`). `python3 scripts/soccer_sv.py --gkt` refits the curve on finished seasons and refills them (needs the Understat match cache); frozen keeper rows read `scripts/data/soccer_gkt.json`. A league-season where any keeper row lacks `gkt` falls back to xG faced at `kGk`. After a change to SV: rerun `scripts/research/pwar_nov28/soccer.py` (p/90 calibration), `scripts/soccer_proj_research.py` (1Y / 3Y), `scripts/soccer_public_research.py`, `scripts/soccer_fm_gar.py --fit`, and `scripts/ovr.py --fit` the same day.",
+  "Soccer contexts (Dec 17): SVAR and SV lead every descriptive soccer surface (leaders board and card, rookies, conviction awards, all-time, charts' first line), p/90 leads the player forecasts (overall, next up, charts' second line), and GAR is the three-season model input shown after SV. The board's Off and Def stay GAR's: a season-only split failed on defence (retest `soccer_sv_sides`). Failed Dec 17: a saves memory in keepers' p/90 and a club-change discount (retests `soccer_p90_keeper_saves`, `soccer_p90_club_change`). The ARK Ranking has no public comparison yet (retest `soccer_rank_vs_public`)."
+ ],
+ "rules_md": [
+  "Soccer: SV / SVAR is the descriptive pick (same-season club goal difference R2 .873 against .844 for GAR a 90), p/90 the predictive pick for a player (r .733 with next-season SV a 90 against .691 for SV and .680 for GAR a 90). On next season's club goal difference GAR a 90 (.629) and p/90 (.627) are level, so the game model's squad term and the backup grade keep GAR a 90.",
+  "Soccer keepers: SV counts goals saved on shots on target only, shrunk with k 8,000 minutes. A keeper's p/90 is close to a constant (K 320), so keeper rows on a predictive board are ordered mostly by minutes."
+ ],
+ "arklog": [
+  "ARKLOG: part shipped · split-half r .064 to .102 · t = 3.33"
+ ],
+ "outline": [
+  "I went through every soccer metric and wrote down which one each board should lead with, and the answer did not change: SVAR for what a player has done this season, p/90 for what he will do next season, and GAR as the three-season number the models read.",
+  "The keepers were the thin spot. Their saves were read against every shot they faced, so a shot that went wide still counted for them, and the measure repeated at r .064 from one half of a season to the other. On shots on target only it repeats at .102 (t = 3.33, 10 of 12 seasons), so that is what SV uses now, with k 8,000 minutes where it was 40,000, and SVAR's fit to club goal difference went from .890 to .902.",
+  "I tried to give SV its own attack and defence columns. The attack part beat GAR's (.903 against .836) and the defence part lost (.736 against .806), so the board keeps GAR's Off and Def.",
+  "Two ideas for p/90 failed: a memory of a keeper's saves (t = -1.30) and a discount on seasons he played at another club, which made the error worse (t = 5.0).",
+  "On next season's club goal difference GAR a 90 reads .629 and p/90 reads .627, which is level, and market value reads .608. Player by player p/90 is ahead, r .733 with next season's SV a 90 against .680 for GAR a 90.",
+  "The leaders board now shows SV right after SVAR, the charts open on SV with p/90 as the dashed line, and 1Y / 3Y has its own glossary entry.",
+  "I could not set the ARK Ranking beside a public club rating because the 538 archive is gone and ClubElo did not answer."
+ ],
+ "analogues": [
+  {
+   "test": "D2: saves read on shots on target only",
+   "sports": [
+    "NHL"
+   ],
+   "how": "Goalie value on shots on goal with a shot-quality curve fit on on-goal shots only (goals saved above expected), then split-half k by odd and even games; missed and blocked shots leave the goalie's number."
+  },
+  {
+   "test": "D1: a season-only split by side against the multi-season split",
+   "sports": [
+    "NHL",
+    "NBA",
+    "CBB"
+   ],
+   "how": "Score each side of the season-only number (WAR O / D, O-XPM / D-XPM as played) on team goals or points for and against in the same season; ship a side column only when both sides pass."
+  },
+  {
+   "test": "P1: a memory term for the position whose rate is close to a constant",
+   "sports": [
+    "NHL"
+   ],
+   "how": "Goalie pWAR: earlier seasons' saves above expected as its own Marcel term with its own K against next-season goalie WAR."
+  },
+  {
+   "test": "P2: seasons with another team discounted in the predictive rate",
+   "sports": [
+    "NBA",
+    "NHL",
+    "NFL"
+   ],
+   "how": "Share of the Marcel weight earned with another team times the gap to the position mean, in pXPM, pWAR and pXP/60. It made soccer worse, so expect a fail."
+  },
+  {
+   "test": "map: the predictive rate against the descriptive rate on both targets",
+   "sports": [
+    "NBA",
+    "NHL",
+    "NFL",
+    "CBB"
+   ],
+   "how": "Report the next-season team number and the player's own next-season rate side by side; in soccer the two disagree on which metric leads."
+  }
+ ],
+ "rerun": [
+  "soccer.yml (workflow): static/data/soccer-war/2027.json was left alone; the next run writes `gkt` on keeper rows through parse_match and reads the new data/soccer_pg90_cal.json and data/soccer_proj_fit.json. It needs the runner's Understat match cache for matches Understat served before Nov 1.",
+  "python3 scripts/soccer_fm_gar.py --fit: the stand-in's SV target is the keeper form before Dec 17 until it is refit (needs the FotMob match cache). Until then this season's keeper SV from FotMob is on the old footing.",
+  "python3 scripts/ovr.py --fit, then python3 scripts/ovr.py soccer: the soccer anchors read pg90 of the 2015-2022 files, which moved for keepers (outfield pg90 moved .0005 on average).",
+  "python3 scripts/charts_build.py soccer: new metric order and defaults (static/data/charts/soccer.json was not rebuilt here).",
+  "python3 scripts/alltime.py (its soccer snapshot), python3 scripts/rookies.py soccer, the search index workflow: they read SVAR from the refilled 2015-2026 files.",
+  "python3 scripts/library_glossary.py && python3 scripts/library_build.py && python3 scripts/glossary_gfx.py && python3 scripts/check_terms.py: the new term \"1Y / 3Y GAR (soccer)\", the added lines on SV / SVAR and p/90, and the new card. glossary_gfx.py asserts on the new card until data/library.json holds the term, so run them in this order.",
+  "scripts/library_glossary.py line 904-906 (shared, not edited): the SV / SVAR sentence reads F['kGk'] and R['gk0']['splitHalfR'] for saves. It should read F.get('kGkT', F['kGk']) and R.get('gkt', R['gk0'])['splitHalfR'], and say \"keepers' goals saved on shots on target\" where it says \"keepers' goals saved against xG faced\".",
+  "python3 scripts/research/port_nov23/soccer/pctl.py writes only its own pctl.json (rerun and committed, coverage .200 / .799). data/soccer_proj_pctl.json was not rewritten; its bands moved in the third decimal.",
+  "Merge: take main's static/data/soccer-war/2027.json and data/ovr/soccer.json if they conflict, then rerun soccer.yml."
+ ],
+ "for_noah": [
+  "Name for the new glossary term: \"1Y / 3Y GAR (soccer)\". The 1Y and 3Y hovers on the soccer page pointed at the NBA and NHL entries.",
+  "Keepers' SVAR is heavier now (mean move .43 goals, largest 3.04; Joan García 3.92 to 5.99 in 2025-26). No keeper is in the 2025-26 top 30 and three are in the top 100. Say if the conviction awards should cap or leave them.",
+  "The SVAR board still shows GAR's Off and Def, a three-season split, beside a season-only lead. The season-only split failed on defence, so the choice is to keep them, or to drop them from the descriptive board.",
+  "PAR came off the SVAR leaders card to make room for SV; it is still a column on the page.",
+  "MLS has no ARK value metric (the MLS boards show American Soccer Analysis numbers). An ARK number for MLS was not tried.",
+  "A keeper's p/90 is close to a constant. If keepers should be ranked on the overall board by more than minutes, the saves memory needs another season before it can pass."
+ ]
+}
