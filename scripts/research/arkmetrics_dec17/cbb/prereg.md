@@ -55,3 +55,28 @@ Family for Holm: S1, S2, S3, P1 (four tests).
 - Who sat out by side for the shipped O-XPM / D-XPM split (BPM's) against the game-BPM halves' split.
 - Team resume: the committee model's held-out at-large log loss on wins above bubble alone against the rating alone
   (already in data/cbb_tourney_fit.json selection.tests).
+
+## Amendment 1 (written after S1-P1 were scored, before either test below was run)
+
+Two more tests on the same data; Holm is then read over all six (S1, S2, S3, P1, R1, P2).
+
+### R1 the lead column of the returning tab (team, next season)
+
+- The returning tab opens on and ranks by Ret Min% (the share of last season's minutes still on the roster). Candidates
+  are the tab's own columns and one sum: Ret VORX, Ret VORX + In VORX, and Net (Ret + In - last season's VORX). VORX here
+  is the flat-line form on the committed history (XPM shrunk 100 minutes to the season mean, R -1.4); a returner is a
+  player with a line at the same team in both seasons, a transfer in one with a line at another team the season before.
+- Target: next season's Barttorvik adjusted net rating from the one column, slope and intercept fit on the other
+  seasons (leave one season out, 2008-09 ... 2025-26 as the next season). Secondary, reported: the change in rating.
+- Pass: held-out R2 above Ret Min%'s at paired t by season <= -2 on squared error, more seasons better. The best passing
+  column becomes the tab's key and its sort on load (a sort and order change, no new metric); a sum with no column of
+  its own gets one.
+
+### P2 availability on pXPM (predictive, next season)
+
+- The NBA OVR took the share of earlier-season games played. Candidate: pXPM board form + b x (1 - his games / his
+  team's games that season), b fit walking forward.
+- Target: next-season rXPM of returners with 200+ minutes both seasons, weighted by next-season minutes; origins
+  2017 ... 2025 (the game logs' span), scored from 2019 with the fit on the origins before.
+- Pass: RMSE below pXPM recalibrated the same way at paired t by season <= -2, more seasons better. As P1, a pass is
+  registered for the October 2027 freeze, not shipped today.
