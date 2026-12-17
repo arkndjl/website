@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-17T22:27:45Z",
+ "asof": "2026-12-17T23:36:00Z",
  "recenter": {
-  "week": 1.05
+  "week": 1.07
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-17",
-  "ageH": -1.5,
+  "ageH": -0.4,
   "stale": false
  },
  "picks": [],
@@ -381,7 +381,7 @@
    "mk": "total",
    "side": "under",
    "line": 62.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 3.7,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -539,12 +539,12 @@
    "home": "Washington",
    "away": "Arizona State",
    "mk": "total",
-   "side": "under",
-   "line": 50.5,
-   "price": -131.0,
-   "edge": 0.7,
-   "x": 8.0,
-   "why": "edge under 8 (game: non-conference)",
+   "side": "over",
+   "line": 49.5,
+   "price": -126.0,
+   "edge": 0.3,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
    "m": 8.4,
    "tm": 49.8
   },
@@ -589,7 +589,7 @@
    "mk": "spread",
    "side": "home",
    "line": 16.5,
-   "price": -114.0,
+   "price": -112.0,
    "edge": 8.4,
    "x": null,
    "why": "spread market off",
@@ -652,9 +652,9 @@
    "away": "Delaware",
    "mk": "spread",
    "side": "home",
-   "line": -3.5,
-   "price": -142.0,
-   "edge": 6.7,
+   "line": -2.5,
+   "price": 103.0,
+   "edge": 5.7,
    "x": null,
    "why": "spread market off",
    "m": 3.2,
@@ -694,7 +694,7 @@
    "mk": "total",
    "side": "under",
    "line": 62.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 3.7,
    "ev": null,
    "units": 0.0,
@@ -754,7 +754,7 @@
    "mk": "spread",
    "side": "home",
    "line": 17.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 0.6,
    "ev": null,
    "units": 0.0,
@@ -824,10 +824,10 @@
   },
   "401874411": {
    "mk": "total",
-   "side": "under",
-   "line": 50.5,
-   "price": -131.0,
-   "edge": 0.7,
+   "side": "over",
+   "line": 49.5,
+   "price": -126.0,
+   "edge": 0.3,
    "ev": null,
    "units": 0.0,
    "home": "Washington",
@@ -874,7 +874,7 @@
    "mk": "spread",
    "side": "home",
    "line": 16.5,
-   "price": -114.0,
+   "price": -112.0,
    "edge": 8.4,
    "ev": null,
    "units": 0.0,
@@ -982,7 +982,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -103.0,
+   "price": -105.0,
    "edge": 3.5,
    "ev": null,
    "units": 0.0,
@@ -1065,9 +1065,9 @@
   "401874409": {
    "mk": "spread",
    "side": "home",
-   "line": -3.5,
-   "price": -142.0,
-   "edge": 6.7,
+   "line": -2.5,
+   "price": 103.0,
+   "edge": 5.7,
    "ev": null,
    "units": 0.0,
    "home": "Miami (OH)",
@@ -1102,7 +1102,7 @@
    "mk": "spread",
    "side": "home",
    "line": -6.5,
-   "price": -109.0,
+   "price": -107.0,
    "edge": 4.3,
    "ev": null,
    "units": 0.0,
@@ -1163,25 +1163,25 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 34945,
+  "snapshots": 34958,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7392,
-    "clvRet": -0.0158,
-    "clvT": -10.17,
-    "clv": 0.93,
-    "beat": 0.455,
-    "still": 0.297
+    "clvN": 7396,
+    "clvRet": -0.0151,
+    "clvT": -9.79,
+    "clv": 0.94,
+    "beat": 0.462,
+    "still": 0.302
    },
    {
     "when": "6-24h",
-    "clvN": 859,
-    "clvRet": -0.0583,
-    "clvT": -25.44,
+    "clvN": 860,
+    "clvRet": -0.0582,
+    "clvT": -25.45,
     "clv": 0.12,
-    "beat": 0.203,
-    "still": 0.619
+    "beat": 0.202,
+    "still": 0.62
    },
    {
     "when": "1-6h",
@@ -5946,7 +5946,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-17T22:27:45Z",
+ "checked": "2026-12-17T23:36:00Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
