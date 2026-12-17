@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-16T23:40Z",
+ "asof": "2026-12-17T01:54Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,7 +10,7 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1159,
+   "players": 1164,
    "rows": 5302
   },
   "cfb": {
@@ -707,7 +707,7 @@
     }
    ],
    "joined": 0,
-   "players": 2751,
+   "players": 2753,
    "rows": 16746
   },
   "nba": {
@@ -717,7 +717,7 @@
      "rows": 597
     },
     "static/data/nba-proj.json": {
-     "flags": 5,
+     "flags": 6,
      "rows": 524
     },
     "static/data/nba-xpm/2027.json": {
@@ -805,6 +805,24 @@
      "pos": "PF",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-12-16",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "moved",
+     "head": "Starting sans Pritchard, White",
+     "kind": null,
+     "move": {
+      "d": "2026-09-11",
+      "head": "Cut loose by Atlanta",
+      "kind": "waived"
+     },
+     "pid": "6265",
+     "player": "Devin Carter",
+     "pos": "PG",
+     "rotowire": "BOS",
+     "site": "ATL"
     },
     {
      "d": "2026-09-14",
@@ -1012,7 +1030,7 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 14,
+     "flags": 13,
      "rows": 2184
     },
     "static/data/nfl-fantasy.json": {
@@ -1108,24 +1126,6 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "IND"
-    },
-    {
-     "d": "2026-08-31",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "moved",
-     "head": "Claimed off waivers by Tennessee",
-     "kind": "claim",
-     "move": {
-      "d": "2026-08-31",
-      "head": "Claimed off waivers by Tennessee",
-      "kind": "claim"
-     },
-     "pid": "19005",
-     "player": "Melvin Smith Jr.",
-     "pos": "CB",
-     "rotowire": "TEN",
-     "site": "KC"
     },
     {
      "d": "2026-10-26",
@@ -6355,7 +6355,7 @@
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
-     "flags": 1,
+     "flags": 0,
      "rows": 640
     },
     "static/data/lines/nhl.json": {
@@ -6371,29 +6371,11 @@
      "rows": 908
     },
     "static/data/xaav-nhl.json": {
-     "flags": 19,
+     "flags": 17,
      "rows": 850
     }
    },
    "flags": [
-    {
-     "d": "2026-12-16",
-     "field": "depth",
-     "file": "static/data/depth/nhl.json",
-     "flag": "minors",
-     "head": "Returns to minors",
-     "kind": "down",
-     "move": {
-      "d": "2026-12-16",
-      "head": "Returns to minors",
-      "kind": "down"
-     },
-     "pid": "7096",
-     "player": "Ben Steeves",
-     "pos": "LW",
-     "rotowire": "NJD",
-     "site": "NJD"
-    },
     {
      "d": "2026-12-07",
      "field": "tm",
@@ -6417,18 +6399,18 @@
      "field": "tm",
      "file": "static/data/nhl-war/2027.json",
      "flag": "moved",
-     "head": "Traded to Blueshirts",
-     "kind": "trade",
+     "head": "Sent to Edmonton",
+     "kind": "move",
      "move": {
       "d": "2026-12-16",
-      "head": "Traded to Blueshirts",
-      "kind": "trade"
+      "head": "Sent to Edmonton",
+      "kind": "move"
      },
-     "pid": "7103",
-     "player": "Victor Mancini",
-     "pos": "D",
-     "rotowire": "NYR",
-     "site": "VAN"
+     "pid": "5890",
+     "player": "Justin Brazeau",
+     "pos": "R",
+     "rotowire": "EDM",
+     "site": "PIT"
     },
     {
      "d": "2026-11-07",
@@ -6661,24 +6643,6 @@
      "site": "FA"
     },
     {
-     "d": "2026-12-16",
-     "field": "tm",
-     "file": "static/data/xaav-nhl.json",
-     "flag": "moved",
-     "head": "Acquired via trade",
-     "kind": "trade",
-     "move": {
-      "d": "2026-12-16",
-      "head": "Acquired via trade",
-      "kind": "trade"
-     },
-     "pid": "6557",
-     "player": "Vincent Iorio",
-     "pos": "D",
-     "rotowire": "VAN",
-     "site": "NYR"
-    },
-    {
      "d": "2026-06-30",
      "field": "tm",
      "file": "static/data/xaav-nhl.json",
@@ -6691,24 +6655,6 @@
      "pos": "D",
      "rotowire": "FA",
      "site": "FA"
-    },
-    {
-     "d": "2026-12-16",
-     "field": "tm",
-     "file": "static/data/xaav-nhl.json",
-     "flag": "moved",
-     "head": "Traded to Blueshirts",
-     "kind": "trade",
-     "move": {
-      "d": "2026-12-16",
-      "head": "Traded to Blueshirts",
-      "kind": "trade"
-     },
-     "pid": "7103",
-     "player": "Victor Mancini",
-     "pos": "D",
-     "rotowire": "NYR",
-     "site": "VAN"
     },
     {
      "d": "2026-07-03",
@@ -6823,18 +6769,18 @@
      "field": "tm",
      "file": "static/data/pctl-nhl.json",
      "flag": "moved",
-     "head": "Traded to Blueshirts",
-     "kind": "trade",
+     "head": "Sent to Edmonton",
+     "kind": "move",
      "move": {
       "d": "2026-12-16",
-      "head": "Traded to Blueshirts",
-      "kind": "trade"
+      "head": "Sent to Edmonton",
+      "kind": "move"
      },
-     "pid": "7103",
-     "player": "Victor Mancini",
-     "pos": "D",
-     "rotowire": "NYR",
-     "site": "VAN"
+     "pid": "5890",
+     "player": "Justin Brazeau",
+     "pos": "R",
+     "rotowire": "EDM",
+     "site": "PIT"
     },
     {
      "d": "2026-11-07",
@@ -6874,7 +6820,7 @@
     }
    ],
    "joined": 0,
-   "players": 1494,
+   "players": 1495,
    "rows": 3338
   }
  }
