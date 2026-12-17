@@ -72,3 +72,8 @@ archive answers; otherwise a lead with the command.
 ## Not tests (rule fixes, no gate)
 Board and card order by context (descriptive tab: SVAR, then SV, then the rest; predictive: p/90 or OVR first), stale
 hovers, and the context map.
+
+## Amendment 1 (written after D1 and D2 were scored, before P1 and P2)
+D1 failed on the defence side and D2 passed its gate, so SV's keeper term moves onto shots on target at its own k. P1's
+own target is therefore next season's SV a 90 as SV stands after that change (the season files are refilled first), with
+the saves measure D2 left standing (on target). P2 is scored on the same refilled files. Nothing else changes.
