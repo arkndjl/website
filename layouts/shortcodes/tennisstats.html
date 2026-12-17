@@ -1,7 +1,8 @@
-{{- /* Tennis serve + return (data/tennis.json tours.<tour>.players, scripts/tennis_model.py). The first four columns are
-       the model's opponent-adjusted ratings: serve points won and return points won over an average player against
-       an average opponent (percentage points, hard court), and the hold and break rates those give through the game
-       chain. The rest are the last 52 weeks' counting stats over every match with statistics (tour level,
+{{- /* Tennis serve + return (data/tennis.json tours.<tour>.players, scripts/tennis_model.py). PA and its 52-week form
+       rPA lead, then rPA's two sides (rSPW+ / rRPW+: serve and return points added a 100 points of the side, the
+       descriptive pair), then the two sides of PA weighted by recency (SPW+ / RPW+, the predictive pair) and the hold
+       and break rates those give through the game chain (scripts/research/arkmetrics_dec17/tennis: both pairs passed
+       held out). The rest are the last 52 weeks' counting stats over every match with statistics (tour level,
        qualifying, Challengers): serve and return points won, holds, breaks, dominance ratio (return points won over
        serve points lost), aces, double faults, first serves, break points saved and converted, and both against the
        player's own point rates (pressure over expected). Ranked by PA (ppa, points added: the most descriptive number,
@@ -13,7 +14,7 @@
 {{- $tl := cond (eq $tour "atp") "ATP" "WTA" -}}
 {{- $rows := sort $t.players "ppa" "desc" -}}
 {{- $om := partialCached "ovrmap.html" $tour $tour -}}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (printf "%s :: serve + return" $tl)) "icon" "tennis" "filter" "find" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,PA,OVR,SPW+,RPW+,xHold,xBreak,DR" "gfxDate" (lower ((time .asof).Format "Jan 2, 2006")) "gfxMax" "25") -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (printf "%s :: serve + return" $tl)) "icon" "tennis" "filter" "find" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,PA,rPA,rSPW+,rRPW+,SPW+,RPW+,xHold,xBreak" "gfxDate" (lower ((time .asof).Format "Jan 2, 2006")) "gfxMax" "25") -}}
 <table class="cfb__table tstick2 tennis__table">
   <thead><tr>
     <th title="rank by PA within the filters; hover: ARK Ranking">RK</th><th>Player</th>
@@ -21,11 +22,14 @@
     <th>Age</th>
     <th title="matches with statistics, last 52 weeks">M</th>
     <th title="rPA: points won a 100 points over the average top-100 player, last 52 weeks, shrunk by 300 points">rPA</th>
-    <th title="serve points won over the average top-100 player, percentage points, opponent-adjusted (hard court, against an average top-100 returner)">SPW+</th>
-    <th title="return points won over the average top-100 player, percentage points, opponent-adjusted (against an average top-100 server)">RPW+</th>
-    <th title="service games held against an average top-100 returner, from SPW+ through the game chain">xHold</th>
-    <th title="return games broken against an average top-100 server, from RPW+">xBreak</th>
-    <th title="OVR: overall 0-99 on ARK as log-odds (median top-100 player 75, the best in a typical season 97)">OVR</th>
+    <th title="rSPW+: serve points won a 100 serve points over the average top-100 player against the same returners, last 52 weeks, shrunk by 150 points (the serve side of rPA)">rSPW+</th>
+    <th title="rRPW+: return points won a 100 return points over the average top-100 player against the same servers, last 52 weeks, shrunk by 150 points (the return side of rPA)">rRPW+</th>
+    <th title="serve points won a 100 serve points over the average top-100 player against the same returners; each match weighted by recency (half-life a year), shrunk by 150 points (the serve side of PA)">SPW+</th>
+    <th title="return points won a 100 return points over the average top-100 player against the same servers; each match weighted by recency (half-life a year), shrunk by 150 points (the return side of PA)">RPW+</th>
+    <th title="service games held against an average top-100 returner on a hard court, from SPW+ through the game chain">xHold</th>
+    <th title="return games broken against an average top-100 server on a hard court, from RPW+">xBreak</th>
+    {{- $oi := (index (index site.Data.ovr $tour) "inputs") | default (slice "ARK") }}
+    <th title="OVR: overall 0-99 from {{ if gt (len $oi) 2 }}{{ delimit $oi ", " ", and " }}{{ else }}{{ delimit $oi " and " }}{{ end }}, where the tour's 128th player is 80">OVR</th>
     <th title="serve points won, last 52 weeks (raw)">SPW</th>
     <th title="return points won, last 52 weeks (raw)">RPW</th>
     <th title="service games held">Hold</th>
@@ -49,6 +53,9 @@
     <td class="cfb__num" data-v="{{ with .age }}{{ . }}{{ end }}">{{ with .age }}{{ partial "num.html" (slice "%.1f" (float .)) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     <td class="cfb__num">{{ .sm }}</td>
     <td class="cfb__num" data-v="{{ if ne .rpa nil }}{{ .rpa }}{{ end }}">{{ if eq .rpa nil }}<span class="cfb__dim">—</span>{{ else }}{{ partial "num.html" (slice "%+.1f" (float .rpa)) }}{{ end }}</td>
+    {{- range $v := slice (index $r "rspw") (index $r "rrpw") }}
+    <td class="cfb__num" data-v="{{ if ne $v nil }}{{ $v }}{{ end }}">{{ if eq $v nil }}<span class="cfb__dim">—</span>{{ else }}{{ partial "num.html" (slice "%+.1f" (float $v)) }}{{ end }}</td>
+    {{- end }}
     <td class="cfb__num" data-v="{{ .spwp }}">{{ partial "num.html" (slice "%+.1f" (float .spwp)) }}</td>
     <td class="cfb__num" data-v="{{ .rpwp }}">{{ partial "num.html" (slice "%+.1f" (float .rpwp)) }}</td>
     <td class="cfb__num" data-v="{{ .xhold }}">{{ partial "num.html" (slice "%.0f" (float .xhold)) }}%</td>
@@ -68,5 +75,5 @@
   {{- end }}
   </tbody>
 </table>
-{{- partial "wintable-close.html" (dict "fresh" "tennis" "rows" (len $rows) "about" "SPW+ / RPW+ = points over the average top-100 player, opponent-adjusted. SPW+ and RPW+ come from a rating of every player's serve and return in log-odds, updated point by point after each match with statistics against the strength of the opponent (a Kalman filter: new players and long layoffs move faster). Both are points over the average top-100 player; xHold and xBreak run them through the game chain against an average top-100 opponent. The raw columns are the last 52 weeks; the archive's Challenger statistics stop in June 2026, so those come from tour level and qualifying since. Pressure over expected: break points saved above the player's own serve-point rate, and converted above their return-point rate; the luck in these is large.") -}}
+{{- partial "wintable-close.html" (dict "fresh" "tennis" "rows" (len $rows) "about" "PA counts the points a player wins over what an average player wins against the same opponents, and it splits into a serve side and a return side. rSPW+ and rRPW+ are the two sides over the last 52 weeks, and SPW+ and RPW+ are the two sides with each match weighted by recency, all four against the average top-100 player. The opponent's strength comes from a rating of every player's serve and return, updated after each match with statistics. xHold and xBreak run SPW+ and RPW+ through the game chain against an average top-100 opponent. The raw columns are the last 52 weeks; the archive's Challenger statistics stop in June 2026, so those come from tour level and qualifying since. Pressure over expected: break points saved above the player's own serve-point rate, and converted above their return-point rate; the luck in these is large.") -}}
 {{- end -}}

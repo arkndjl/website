@@ -1,0 +1,1286 @@
+{
+ "asof": "2026-12-17",
+ "lock": 20261110,
+ "seasons": [
+  2011,
+  2025
+ ],
+ "picks": {
+  "ark": {
+   "predict": {
+    "r2": 0.1074,
+    "ll": 0.61869,
+    "n": 54400
+   },
+   "describe_held": {
+    "r2": 0.1368,
+    "ll": 0.59835,
+    "n": 27805
+   }
+  },
+  "elo": {
+   "predict": {
+    "r2": 0.1075,
+    "ll": 0.61862,
+    "n": 54400
+   },
+   "describe_held": {
+    "r2": 0.1306,
+    "ll": 0.60264,
+    "n": 27805
+   }
+  },
+  "ppa": {
+   "predict": {
+    "r2": 0.1028,
+    "ll": 0.6219,
+    "n": 54400
+   },
+   "describe_held": {
+    "r2": 0.1414,
+    "ll": 0.59511,
+    "n": 27805
+   }
+  },
+  "rpa": {
+   "predict": {
+    "r2": 0.0999,
+    "ll": 0.62387,
+    "n": 54400
+   },
+   "describe_held": {
+    "r2": 0.1353,
+    "ll": 0.59935,
+    "n": 27805
+   }
+  },
+  "sv": {
+   "predict": {
+    "r2": 0.0831,
+    "ll": 0.63557,
+    "n": 54400
+   },
+   "describe_held": {
+    "r2": 0.0988,
+    "ll": 0.62464,
+    "n": 27805
+   }
+  },
+  "war": {
+   "predict": {
+    "r2": 0.0852,
+    "ll": 0.63412,
+    "n": 54400
+   },
+   "describe_held": {
+    "r2": 0.0979,
+    "ll": 0.6253,
+    "n": 27805
+   }
+  },
+  "ppa_vs_rpa_describe": {
+   "base": "rpa",
+   "cand": "ppa",
+   "base_ll": 0.59935,
+   "cand_ll": 0.59511,
+   "base_r2": 0.1353,
+   "cand_r2": 0.1414,
+   "d_ll_1e4": -42.39,
+   "t": -4.58,
+   "p1": 2.338439438229596e-06,
+   "seasons_better": "12/15",
+   "n": 27805,
+   "clusters": 1579
+  },
+  "ark_vs_elo_predict": {
+   "base": "elo",
+   "cand": "ark",
+   "base_ll": 0.61862,
+   "cand_ll": 0.61869,
+   "base_r2": 0.1075,
+   "cand_r2": 0.1074,
+   "d_ll_1e4": 0.72,
+   "t": 0.16,
+   "p1": 0.5637584435017519,
+   "seasons_better": "5/15",
+   "n": 54400,
+   "clusters": 1564
+  }
+ },
+ "S": {
+  "S1": {
+   "d_ll_1e4": -4.89,
+   "t": -20.24,
+   "seasons_better": "15/15",
+   "base": "kalman",
+   "cand": "pa_decay",
+   "base_ll": 0.663362,
+   "cand_ll": 0.662873,
+   "base_r2": 0.003,
+   "cand_r2": 0.0038,
+   "base_r": 0.3834,
+   "cand_r": 0.4279,
+   "p1": 2.1758464092030483e-91,
+   "atp_t": -15.82,
+   "wta_t": -12.92,
+   "points": 8412905,
+   "rows": 107838,
+   "clusters": 1546,
+   "holm_p": 0.0,
+   "pass": true
+  },
+  "S1_table": {
+   "kalman": {
+    "ll": 0.663362,
+    "r2": 0.003,
+    "r": 0.3834,
+    "slopes": [
+     0.5454,
+     0.5417
+    ]
+   },
+   "pa_decay": {
+    "ll": 0.662873,
+    "r2": 0.0038,
+    "r": 0.4279,
+    "slopes": [
+     3.0407,
+     3.5843
+    ]
+   },
+   "pa_season": {
+    "ll": 0.662991,
+    "r2": 0.0036,
+    "r": 0.4175,
+    "slopes": [
+     2.8041,
+     3.2203
+    ]
+   },
+   "raw": {
+    "ll": 0.663676,
+    "r2": 0.0026,
+    "r": 0.3516,
+    "slopes": [
+     3.6766,
+     2.3234
+    ]
+   },
+   "none": {
+    "ll": 0.665376,
+    "r2": 0.0,
+    "r": null,
+    "slopes": []
+   }
+  },
+  "S2": {
+   "d_ll_1e4": -9.866,
+   "t": -20.63,
+   "seasons_better": "15/15",
+   "base": "raw",
+   "cand": "pa_season",
+   "base_ll": 0.663913,
+   "cand_ll": 0.662926,
+   "base_r2": 0.0028,
+   "cand_r2": 0.0043,
+   "base_r": 0.3658,
+   "cand_r": 0.4542,
+   "p1": 7.382504747065988e-95,
+   "atp_t": -15.82,
+   "wta_t": -13.81,
+   "points": 4259301,
+   "rows": 54684,
+   "clusters": 1547,
+   "holm_p": 0.0,
+   "pass": true
+  },
+  "S2_table": {
+   "kalman": {
+    "ll": 0.663502,
+    "r2": 0.0034,
+    "r": 0.4053,
+    "slopes": [
+     0.5794,
+     0.56
+    ]
+   },
+   "pa_decay": {
+    "ll": 0.662712,
+    "r2": 0.0046,
+    "r": 0.471,
+    "slopes": [
+     3.6172,
+     4.1779
+    ]
+   },
+   "pa_season": {
+    "ll": 0.662926,
+    "r2": 0.0043,
+    "r": 0.4542,
+    "slopes": [
+     3.2424,
+     3.5738
+    ]
+   },
+   "raw": {
+    "ll": 0.663913,
+    "r2": 0.0028,
+    "r": 0.3658,
+    "slopes": [
+     3.5755,
+     2.4408
+    ]
+   },
+   "none": {
+    "ll": 0.665772,
+    "r2": 0.0,
+    "r": null,
+    "slopes": []
+   }
+  },
+  "S2_vs_kalman": {
+   "d_ll_1e4": -5.761,
+   "t": -19.35,
+   "seasons_better": "15/15",
+   "base": "kalman",
+   "cand": "pa_season",
+   "base_ll": 0.663502,
+   "cand_ll": 0.662926,
+   "base_r2": 0.0034,
+   "cand_r2": 0.0043,
+   "base_r": 0.4053,
+   "cand_r": 0.4542,
+   "p1": 1.0192107856436244e-83,
+   "atp_t": -15.05,
+   "wta_t": -12.44,
+   "points": 4259301,
+   "rows": 54684,
+   "clusters": 1547
+  },
+  "S2_decay_vs_season": {
+   "d_ll_1e4": -2.145,
+   "t": -12.38,
+   "seasons_better": "15/15",
+   "base": "pa_season",
+   "cand": "pa_decay",
+   "base_ll": 0.662926,
+   "cand_ll": 0.662712,
+   "base_r2": 0.0043,
+   "cand_r2": 0.0046,
+   "base_r": 0.4542,
+   "cand_r": 0.471,
+   "p1": 1.676714016482082e-35,
+   "atp_t": -10.14,
+   "wta_t": -7.11,
+   "points": 4259301,
+   "rows": 54684,
+   "clusters": 1547
+  },
+  "S1_season_vs_kalman": {
+   "d_ll_1e4": -3.71,
+   "t": -18.0,
+   "seasons_better": "15/15",
+   "base": "kalman",
+   "cand": "pa_season",
+   "base_ll": 0.663362,
+   "cand_ll": 0.662991,
+   "base_r2": 0.003,
+   "cand_r2": 0.0036,
+   "base_r": 0.3834,
+   "cand_r": 0.4175,
+   "p1": 9.740948918936876e-73,
+   "atp_t": -14.99,
+   "wta_t": -10.06,
+   "points": 8412905,
+   "rows": 107838,
+   "clusters": 1546
+  },
+  "next_season_r": {
+   "ks": 0.7628,
+   "kr": 0.696,
+   "psa": 0.9106,
+   "pra": 0.8804,
+   "rsa": 0.8237,
+   "rra": 0.7572,
+   "spw": 0.6006,
+   "rpw": 0.4137
+  }
+ },
+ "X": {
+  "X1": {
+   "base": "ark",
+   "cand": "arkS",
+   "base_ll": 0.61869,
+   "cand_ll": 0.61565,
+   "base_r2": 0.1074,
+   "cand_r2": 0.1118,
+   "d_ll_1e4": -30.33,
+   "t": -12.3,
+   "p1": 4.395676508245081e-35,
+   "seasons_better": "15/15",
+   "n": 54400,
+   "clusters": 1564,
+   "holm_p": 0.0,
+   "pass": true
+  },
+  "X2": {
+   "base": "rpa",
+   "cand": "paS",
+   "base_ll": 0.59935,
+   "cand_ll": 0.6083,
+   "base_r2": 0.1353,
+   "cand_r2": 0.1224,
+   "d_ll_1e4": 89.42,
+   "t": 7.66,
+   "p1": 0.9999999999999908,
+   "seasons_better": "1/15",
+   "n": 27805,
+   "clusters": 1579,
+   "holm_p": 1.0,
+   "pass": false
+  },
+  "X1_by_surface": {
+   "H": {
+    "base": "ark",
+    "cand": "arkS",
+    "base_ll": 0.6143,
+    "cand_ll": 0.61309,
+    "base_r2": 0.1138,
+    "cand_r2": 0.1155,
+    "d_ll_1e4": -12.05,
+    "t": -5.84,
+    "p1": 2.6738532442792574e-09,
+    "seasons_better": "14/15",
+    "n": 32537,
+    "clusters": 937
+   },
+   "C": {
+    "base": "ark",
+    "cand": "arkS",
+    "base_ll": 0.62837,
+    "cand_ll": 0.62221,
+    "base_r2": 0.0935,
+    "cand_r2": 0.1023,
+    "d_ll_1e4": -61.57,
+    "t": -9.6,
+    "p1": 4.061277357150991e-22,
+    "seasons_better": "15/15",
+    "n": 15517,
+    "clusters": 460
+   },
+   "G": {
+    "base": "ark",
+    "cand": "arkS",
+    "base_ll": 0.61751,
+    "cand_ll": 0.61275,
+    "base_r2": 0.1091,
+    "cand_r2": 0.116,
+    "d_ll_1e4": -47.67,
+    "t": -5.89,
+    "p1": 1.9806924733213545e-09,
+    "seasons_better": "12/14",
+    "n": 6346,
+    "clusters": 167
+   }
+  },
+  "X2_by_surface": {
+   "H": {
+    "base": "rpa",
+    "cand": "paS",
+    "base_ll": 0.5949,
+    "cand_ll": 0.60236,
+    "base_r2": 0.1417,
+    "cand_r2": 0.131,
+    "d_ll_1e4": 74.56,
+    "t": 6.11,
+    "p1": 0.9999999994998187,
+    "seasons_better": "2/15",
+    "n": 16628,
+    "clusters": 949
+   },
+   "C": {
+    "base": "rpa",
+    "cand": "paS",
+    "base_ll": 0.61027,
+    "cand_ll": 0.61711,
+    "base_r2": 0.1196,
+    "cand_r2": 0.1097,
+    "d_ll_1e4": 68.43,
+    "t": 2.88,
+    "p1": 0.9980219040229562,
+    "seasons_better": "3/15",
+    "n": 7934,
+    "clusters": 466
+   },
+   "G": {
+    "base": "rpa",
+    "cand": "paS",
+    "base_ll": 0.59545,
+    "cand_ll": 0.61716,
+    "base_r2": 0.1409,
+    "cand_r2": 0.1096,
+    "d_ll_1e4": 217.01,
+    "t": 4.24,
+    "p1": 0.9999889888806097,
+    "seasons_better": "3/14",
+    "n": 3243,
+    "clusters": 164
+   }
+  },
+  "X2_ppa_vs_surface": {
+   "base": "ppa",
+   "cand": "paS",
+   "base_ll": 0.59511,
+   "cand_ll": 0.6083,
+   "base_r2": 0.1414,
+   "cand_r2": 0.1224,
+   "d_ll_1e4": 131.81,
+   "t": 9.03,
+   "p1": 1.0,
+   "seasons_better": "0/15",
+   "n": 27805,
+   "clusters": 1579
+  },
+  "X1_by_tour": {
+   "atp": {
+    "base": "ark",
+    "cand": "arkS",
+    "base_ll": 0.61276,
+    "cand_ll": 0.6093,
+    "base_r2": 0.116,
+    "cand_r2": 0.121,
+    "d_ll_1e4": -34.58,
+    "t": -10.13,
+    "p1": 1.9759120801272507e-24,
+    "seasons_better": "15/15",
+    "n": 32878,
+    "clusters": 958
+   },
+   "wta": {
+    "base": "ark",
+    "cand": "arkS",
+    "base_ll": 0.62775,
+    "cand_ll": 0.62536,
+    "base_r2": 0.0944,
+    "cand_r2": 0.0978,
+    "d_ll_1e4": -23.84,
+    "t": -7.0,
+    "p1": 1.2444661925539496e-12,
+    "seasons_better": "12/12",
+    "n": 21522,
+    "clusters": 606
+   }
+  }
+ },
+ "O": {
+  "atp_sv": {
+   "n": 11707,
+   "seasons": [
+    2011,
+    2025
+   ],
+   "nSeasons": 15,
+   "consts": {
+    "medn": 50,
+    "K": 239,
+    "age0": 26.0
+   },
+   "tests": {
+    "holistic": {
+     "vs": "base",
+     "mse": 0.014279,
+     "base": 0.014794,
+     "t": -1.96,
+     "wins": 10,
+     "of": 15,
+     "r": 0.75,
+     "rBase": 0.747,
+     "tR": 4.32,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true,
+     "p1": 0.00035285833561791996,
+     "holm_p": 0.00141,
+     "ship": true
+    },
+    "holisticN": {
+     "vs": "base",
+     "mse": 0.014378,
+     "base": 0.014794,
+     "t": -1.88,
+     "wins": 10,
+     "of": 15,
+     "r": 0.751,
+     "rBase": 0.747,
+     "tR": 5.12,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true,
+     "p1": 7.792557691534573e-05,
+     "holm_p": 0.00055,
+     "ship": true
+    },
+    "shrink": {
+     "vs": "base",
+     "mse": 0.014375,
+     "base": 0.014794,
+     "t": -2.5,
+     "wins": 11,
+     "of": 15,
+     "r": 0.769,
+     "rBase": 0.747,
+     "tR": 23.69,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true,
+     "p1": 5.356140692643791e-13,
+     "holm_p": 0.0,
+     "ship": true
+    },
+    "age": {
+     "vs": "base",
+     "mse": 0.014051,
+     "base": 0.014794,
+     "t": -3.54,
+     "wins": 11,
+     "of": 15,
+     "r": 0.756,
+     "rBase": 0.747,
+     "tR": 3.07,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true,
+     "p1": 0.0016325673861067682,
+     "holm_p": 0.0049,
+     "ship": true
+    },
+    "base": {
+     "mse": 0.014794,
+     "r": 0.747,
+     "team": null
+    }
+   },
+   "holisticBeta": [
+    0.11,
+    0.1,
+    0.009
+   ],
+   "ship": [
+    "holistic",
+    "age"
+   ],
+   "beta": [
+    0.10944,
+    0.10605,
+    0.00911,
+    -0.00713,
+    0.0003
+   ],
+   "bands": {
+    "cover80": 0.802,
+    "min": 0.74,
+    "max": 0.869,
+    "t0": 0.00309,
+    "t1": 0.4356,
+    "c0": 59.8,
+    "sig2": 0.373,
+    "ymin": 6.0
+   },
+   "combo": {
+    "vs": "base",
+    "mse": 0.013456,
+    "base": 0.014794,
+    "t": -4.95,
+    "wins": 14,
+    "of": 15,
+    "r": 0.758,
+    "rBase": 0.747,
+    "tR": 4.78,
+    "team": null,
+    "teamBase": null,
+    "tTeam": null,
+    "pass": true,
+    "feats": [
+     "holistic",
+     "age"
+    ]
+   }
+  },
+  "wta_sv": {
+   "n": 5027,
+   "seasons": [
+    2013,
+    2025
+   ],
+   "nSeasons": 12,
+   "consts": {
+    "medn": 48,
+    "K": 288,
+    "age0": 26.0
+   },
+   "tests": {
+    "holistic": {
+     "vs": "base",
+     "mse": 0.019755,
+     "base": 0.017981,
+     "t": 0.51,
+     "wins": 8,
+     "of": 12,
+     "r": 0.722,
+     "rBase": 0.726,
+     "tR": -1.38,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": false,
+     "p1": 0.6899357185866941,
+     "holm_p": 0.68994,
+     "ship": false
+    },
+    "holisticN": {
+     "vs": "base",
+     "mse": 0.01921,
+     "base": 0.017981,
+     "t": 0.45,
+     "wins": 8,
+     "of": 12,
+     "r": 0.727,
+     "rBase": 0.726,
+     "tR": 0.53,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": false,
+     "p1": 0.30332213453678875,
+     "holm_p": 0.60664,
+     "ship": false
+    },
+    "shrink": {
+     "vs": "base",
+     "mse": 0.01783,
+     "base": 0.017981,
+     "t": -1.33,
+     "wins": 8,
+     "of": 12,
+     "r": 0.731,
+     "rBase": 0.726,
+     "tR": 5.08,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true,
+     "p1": 0.0001774904184958027,
+     "holm_p": 0.00103,
+     "ship": true
+    },
+    "age": {
+     "vs": "base",
+     "mse": 0.017884,
+     "base": 0.017981,
+     "t": -0.62,
+     "wins": 9,
+     "of": 12,
+     "r": 0.731,
+     "rBase": 0.726,
+     "tR": 5.1,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true,
+     "p1": 0.00017202365923050405,
+     "holm_p": 0.00103,
+     "ship": true
+    },
+    "base": {
+     "mse": 0.017981,
+     "r": 0.726,
+     "team": null
+    }
+   },
+   "holisticBeta": [
+    0.169,
+    0.09,
+    0.013
+   ],
+   "ship": [
+    "shrink"
+   ],
+   "beta": [
+    0.29328,
+    0.11615,
+    0.02262
+   ],
+   "bands": {
+    "cover80": 0.803,
+    "min": 0.615,
+    "max": 1.0,
+    "t0": 0.00554,
+    "t1": 1.1655,
+    "c0": 72.0,
+    "sig2": 0.378,
+    "ymin": 6.0
+   },
+   "combo": {
+    "vs": "base",
+    "mse": 0.01783,
+    "base": 0.017981,
+    "t": -1.33,
+    "wins": 8,
+    "of": 12,
+    "r": 0.731,
+    "rBase": 0.726,
+    "tR": 5.08,
+    "team": null,
+    "teamBase": null,
+    "tTeam": null,
+    "pass": true,
+    "feats": [
+     "shrink"
+    ]
+   }
+  },
+  "atp_rpa": {
+   "n": 11707,
+   "seasons": [
+    2011,
+    2025
+   ],
+   "nSeasons": 15,
+   "consts": {
+    "medn": 50,
+    "K": 239,
+    "age0": 26.0
+   },
+   "tests": {
+    "holistic": {
+     "vs": "base",
+     "mse": 6.24517,
+     "base": 10.323868,
+     "t": -3.12,
+     "wins": 11,
+     "of": 15,
+     "r": 0.742,
+     "rBase": 0.746,
+     "tR": -1.61,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": false
+    },
+    "holisticN": {
+     "vs": "base",
+     "mse": 7.29637,
+     "base": 10.323868,
+     "t": -2.35,
+     "wins": 10,
+     "of": 15,
+     "r": 0.764,
+     "rBase": 0.746,
+     "tR": 4.75,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true
+    },
+    "shrink": {
+     "vs": "base",
+     "mse": 10.19121,
+     "base": 10.323868,
+     "t": -2.18,
+     "wins": 13,
+     "of": 15,
+     "r": 0.752,
+     "rBase": 0.746,
+     "tR": 4.7,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true
+    },
+    "age": {
+     "vs": "base",
+     "mse": 10.258018,
+     "base": 10.323868,
+     "t": -1.09,
+     "wins": 9,
+     "of": 15,
+     "r": 0.753,
+     "rBase": 0.746,
+     "tR": 7.41,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true
+    },
+    "base": {
+     "mse": 10.323868,
+     "r": 0.746,
+     "team": null
+    }
+   },
+   "holisticBeta": [
+    3.313,
+    0.362,
+    0.767
+   ],
+   "ship": [
+    "holisticN",
+    "shrink",
+    "age"
+   ],
+   "beta": [
+    5.54982,
+    0.79887,
+    1.17326,
+    0.28673,
+    -0.05528,
+    0.00996
+   ],
+   "bands": {
+    "cover80": 0.802,
+    "min": 0.574,
+    "max": 0.914,
+    "t0": 5.18255,
+    "t1": 303.2136,
+    "c0": 59.8,
+    "sig2": 26.044,
+    "ymin": 6.0
+   },
+   "combo": {
+    "vs": "base",
+    "mse": 7.15037,
+    "base": 10.323868,
+    "t": -2.52,
+    "wins": 10,
+    "of": 15,
+    "r": 0.769,
+    "rBase": 0.746,
+    "tR": 5.18,
+    "team": null,
+    "teamBase": null,
+    "tTeam": null,
+    "pass": true,
+    "feats": [
+     "holisticN",
+     "shrink",
+     "age"
+    ]
+   }
+  },
+  "wta_rpa": {
+   "n": 5027,
+   "seasons": [
+    2013,
+    2025
+   ],
+   "nSeasons": 12,
+   "consts": {
+    "medn": 48,
+    "K": 288,
+    "age0": 26.0
+   },
+   "tests": {
+    "holistic": {
+     "vs": "base",
+     "mse": 7.185623,
+     "base": 21.474472,
+     "t": -1.57,
+     "wins": 10,
+     "of": 12,
+     "r": 0.629,
+     "rBase": 0.65,
+     "tR": -2.58,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": false
+    },
+    "holisticN": {
+     "vs": "base",
+     "mse": 8.317218,
+     "base": 21.474472,
+     "t": -1.54,
+     "wins": 10,
+     "of": 12,
+     "r": 0.647,
+     "rBase": 0.65,
+     "tR": -0.44,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": false
+    },
+    "shrink": {
+     "vs": "base",
+     "mse": 21.748534,
+     "base": 21.474472,
+     "t": 1.05,
+     "wins": 7,
+     "of": 12,
+     "r": 0.653,
+     "rBase": 0.65,
+     "tR": 5.61,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": false
+    },
+    "age": {
+     "vs": "base",
+     "mse": 21.493222,
+     "base": 21.474472,
+     "t": 0.91,
+     "wins": 6,
+     "of": 12,
+     "r": 0.648,
+     "rBase": 0.65,
+     "tR": -2.53,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": false
+    },
+    "base": {
+     "mse": 21.474472,
+     "r": 0.65,
+     "team": null
+    }
+   },
+   "holisticBeta": [
+    2.625,
+    0.293,
+    0.764
+   ],
+   "ship": [],
+   "beta": [
+    9.71457,
+    2.33205
+   ],
+   "bands": {
+    "cover80": 0.738,
+    "min": 0.0,
+    "max": 0.942,
+    "t0": 12.70577,
+    "t1": 18.419,
+    "c0": 72.0,
+    "sig2": 0.0,
+    "ymin": 6.0
+   }
+  }
+ },
+ "O_guard_top200": {
+  "atp": {
+   "n": 3000,
+   "tests": {
+    "holistic": {
+     "vs": "base",
+     "mse": 0.011075,
+     "base": 0.012905,
+     "t": -3.18,
+     "wins": 13,
+     "of": 15,
+     "r": 0.723,
+     "rBase": 0.716,
+     "tR": 4.13,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true
+    },
+    "holisticN": {
+     "vs": "base",
+     "mse": 0.011807,
+     "base": 0.012905,
+     "t": -2.42,
+     "wins": 12,
+     "of": 15,
+     "r": 0.727,
+     "rBase": 0.716,
+     "tR": 2.61,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true
+    },
+    "shrink": {
+     "vs": "base",
+     "mse": 0.012574,
+     "base": 0.012905,
+     "t": -1.9,
+     "wins": 12,
+     "of": 15,
+     "r": 0.73,
+     "rBase": 0.716,
+     "tR": 5.9,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true
+    },
+    "age": {
+     "vs": "base",
+     "mse": 0.011698,
+     "base": 0.012905,
+     "t": -4.26,
+     "wins": 13,
+     "of": 15,
+     "r": 0.754,
+     "rBase": 0.716,
+     "tR": 5.69,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true
+    },
+    "base": {
+     "mse": 0.012905,
+     "r": 0.716,
+     "team": null
+    }
+   },
+   "ship": [
+    "holistic",
+    "age"
+   ],
+   "beta": [
+    0.05063,
+    0.12609,
+    0.01695,
+    -0.00853,
+    0.0002
+   ],
+   "combo": {
+    "vs": "base",
+    "mse": 0.009964,
+    "base": 0.012905,
+    "t": -5.36,
+    "wins": 15,
+    "of": 15,
+    "r": 0.758,
+    "rBase": 0.716,
+    "tR": 6.15,
+    "team": null,
+    "teamBase": null,
+    "tTeam": null,
+    "pass": true,
+    "feats": [
+     "holistic",
+     "age"
+    ]
+   }
+  },
+  "wta": {
+   "n": 2208,
+   "tests": {
+    "holistic": {
+     "vs": "base",
+     "mse": 0.016029,
+     "base": 0.015337,
+     "t": 0.24,
+     "wins": 9,
+     "of": 12,
+     "r": 0.613,
+     "rBase": 0.617,
+     "tR": -1.34,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": false
+    },
+    "holisticN": {
+     "vs": "base",
+     "mse": 0.015468,
+     "base": 0.015337,
+     "t": 0.07,
+     "wins": 9,
+     "of": 12,
+     "r": 0.619,
+     "rBase": 0.617,
+     "tR": 0.65,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": false
+    },
+    "shrink": {
+     "vs": "base",
+     "mse": 0.015219,
+     "base": 0.015337,
+     "t": -1.41,
+     "wins": 9,
+     "of": 12,
+     "r": 0.622,
+     "rBase": 0.617,
+     "tR": 2.87,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true
+    },
+    "age": {
+     "vs": "base",
+     "mse": 0.015059,
+     "base": 0.015337,
+     "t": -2.44,
+     "wins": 9,
+     "of": 12,
+     "r": 0.632,
+     "rBase": 0.617,
+     "tR": 5.91,
+     "team": null,
+     "teamBase": null,
+     "tTeam": null,
+     "pass": true
+    },
+    "base": {
+     "mse": 0.015337,
+     "r": 0.617,
+     "team": null
+    }
+   },
+   "ship": [
+    "age"
+   ],
+   "beta": [
+    0.3219,
+    0.16022,
+    -0.00427,
+    0.00032
+   ],
+   "combo": {
+    "vs": "base",
+    "mse": 0.015059,
+    "base": 0.015337,
+    "t": -2.44,
+    "wins": 9,
+    "of": 12,
+    "r": 0.632,
+    "rBase": 0.617,
+    "tR": 5.91,
+    "team": null,
+    "teamBase": null,
+    "tTeam": null,
+    "pass": true,
+    "feats": [
+     "age"
+    ]
+   }
+  }
+ },
+ "O_ship": {
+  "atp": {
+   "ship": [
+    "holistic",
+    "age"
+   ],
+   "registered": [
+    "holistic",
+    "age"
+   ],
+   "top200": [
+    "holistic",
+    "age"
+   ],
+   "beta": [
+    0.10944,
+    0.10605,
+    0.00911,
+    -0.00713,
+    0.0003
+   ],
+   "consts": {
+    "medn": 50,
+    "K": 239,
+    "age0": 26.0
+   },
+   "bands": {
+    "cover80": 0.802,
+    "min": 0.74,
+    "max": 0.869,
+    "t0": 0.00309,
+    "t1": 0.4356,
+    "c0": 59.8,
+    "sig2": 0.373,
+    "ymin": 6.0
+   },
+   "combo": {
+    "vs": "base",
+    "mse": 0.013456,
+    "base": 0.014794,
+    "t": -4.95,
+    "wins": 14,
+    "of": 15,
+    "r": 0.758,
+    "rBase": 0.747,
+    "tR": 4.78,
+    "team": null,
+    "teamBase": null,
+    "tTeam": null,
+    "pass": true,
+    "feats": [
+     "holistic",
+     "age"
+    ]
+   },
+   "n": 11707,
+   "seasons": [
+    2011,
+    2025
+   ],
+   "form": "P = ARK as log-odds, D = rPA (52 weeks, shrunk by 300 points), age on the day; Dec 31 rows 2011-25; Y = next season's SV a match"
+  },
+  "wta": {
+   "ship": [],
+   "registered": [
+    "shrink"
+   ],
+   "top200": [
+    "age"
+   ],
+   "beta": null,
+   "consts": {
+    "medn": 48,
+    "K": 288,
+    "age0": 26.0
+   },
+   "bands": {
+    "cover80": 0.803,
+    "min": 0.615,
+    "max": 1.0,
+    "t0": 0.00554,
+    "t1": 1.1655,
+    "c0": 72.0,
+    "sig2": 0.378,
+    "ymin": 6.0
+   },
+   "combo": {
+    "vs": "base",
+    "mse": 0.01783,
+    "base": 0.017981,
+    "t": -1.33,
+    "wins": 8,
+    "of": 12,
+    "r": 0.731,
+    "rBase": 0.726,
+    "tR": 5.08,
+    "team": null,
+    "teamBase": null,
+    "tTeam": null,
+    "pass": true,
+    "feats": [
+     "shrink"
+    ]
+   },
+   "n": 5027,
+   "seasons": [
+    2013,
+    2025
+   ],
+   "form": "P = ARK as log-odds, D = rPA (52 weeks, shrunk by 300 points), age on the day; Dec 31 rows 2011-25; Y = next season's SV a match"
+  }
+ }
+}

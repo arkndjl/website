@@ -863,7 +863,7 @@
   },
   "replOVR": 77,
   "sport": "nba",
-  "asof": "2026-12-17T23:42:48Z",
+  "asof": "2026-12-17T22:35:03Z",
   "n": 513,
   "anchors": {
    "r": -1.4,
@@ -2080,7 +2080,7 @@
   },
   "replOVR": 71,
   "sport": "nhl",
-  "asof": "2026-12-17T23:42:49Z",
+  "asof": "2026-12-17T22:35:04Z",
   "n": 916,
   "anchors": {
    "r": 0.0,
@@ -3270,7 +3270,7 @@
   },
   "replOVR": 75,
   "sport": "nfl",
-  "asof": "2026-12-17T23:42:49Z",
+  "asof": "2026-12-17T22:35:04Z",
   "n": 1861,
   "anchors": {
    "r": -0.187,
@@ -3584,7 +3584,7 @@
   ],
   "replOVR": 74,
   "sport": "soccer",
-  "asof": "2026-12-17T23:42:49Z",
+  "asof": "2026-12-17T22:35:04Z",
   "n": 300,
   "anchors": {
    "r": 0.0,
@@ -3877,6 +3877,12 @@
   "sample": "Matches",
   "xcols": [
    [
+    "rpa",
+    "rPA",
+    "points won a 100 points over the average top-100 player against the same opponents, last 52 weeks; with ARK and age, an OVR input",
+    "%+.1f"
+   ],
+   [
     "pj12",
     "1Y",
     "projected ARK in 12 months if still active",
@@ -3901,16 +3907,21 @@
     "%.0f"
    ]
   ],
+  "inputs": [
+   "ARK",
+   "rPA",
+   "age"
+  ],
   "replOVR": 81,
   "sport": "atp",
-  "asof": "2026-12-17T23:42:49Z",
+  "asof": "2026-12-17T23:12:54Z",
   "n": 200,
   "anchors": {
-   "r": -1.0512,
-   "s": -1.2885,
-   "a": -0.08,
-   "t": 1.7863,
-   "unit": "ARK log-odds"
+   "r": -0.0194,
+   "s": -0.0517,
+   "a": 0.1044,
+   "t": 0.3612,
+   "unit": "next season's SV a match"
   },
   "top": [
    {
@@ -3944,46 +3955,28 @@
     "n": "Novak Djokovic",
     "tm": null,
     "pos": null,
-    "ovr": 92,
+    "ovr": 90,
     "lo": null,
     "hi": null,
     "age": 39.6
    },
    {
+    "n": "Arthur Fils",
+    "tm": null,
+    "pos": null,
+    "ovr": 90,
+    "lo": null,
+    "hi": null,
+    "age": 22.5
+   },
+   {
     "n": "Taylor Fritz",
     "tm": null,
     "pos": null,
-    "ovr": 90,
+    "ovr": 89,
     "lo": null,
     "hi": null,
     "age": 29.1
-   },
-   {
-    "n": "Daniil Medvedev",
-    "tm": null,
-    "pos": null,
-    "ovr": 90,
-    "lo": null,
-    "hi": null,
-    "age": 30.8
-   },
-   {
-    "n": "Alex De Minaur",
-    "tm": null,
-    "pos": null,
-    "ovr": 89,
-    "lo": null,
-    "hi": null,
-    "age": 27.8
-   },
-   {
-    "n": "Tommy Paul",
-    "tm": null,
-    "pos": null,
-    "ovr": 89,
-    "lo": null,
-    "hi": null,
-    "age": 29.6
    },
    {
     "n": "Lorenzo Musetti",
@@ -3995,31 +3988,85 @@
     "age": 24.8
    },
    {
-    "n": "Arthur Fils",
+    "n": "Alex De Minaur",
     "tm": null,
     "pos": null,
-    "ovr": 88,
+    "ovr": 89,
     "lo": null,
     "hi": null,
-    "age": 22.5
+    "age": 27.8
    },
    {
-    "n": "Jiri Lehecka",
+    "n": "Rafael Jodar",
     "tm": null,
     "pos": null,
-    "ovr": 88,
+    "ovr": 89,
     "lo": null,
     "hi": null,
-    "age": 25.1
+    "age": 20.2
+   },
+   {
+    "n": "Daniil Medvedev",
+    "tm": null,
+    "pos": null,
+    "ovr": 89,
+    "lo": null,
+    "hi": null,
+    "age": 30.8
    },
    {
     "n": "Ben Shelton",
     "tm": null,
     "pos": null,
-    "ovr": 88,
+    "ovr": 89,
     "lo": null,
     "hi": null,
     "age": 24.2
+   },
+   {
+    "n": "Jiri Lehecka",
+    "tm": null,
+    "pos": null,
+    "ovr": 89,
+    "lo": null,
+    "hi": null,
+    "age": 25.1
+   },
+   {
+    "n": "Tommy Paul",
+    "tm": null,
+    "pos": null,
+    "ovr": 89,
+    "lo": null,
+    "hi": null,
+    "age": 29.6
+   },
+   {
+    "n": "Joao Fonseca",
+    "tm": null,
+    "pos": null,
+    "ovr": 89,
+    "lo": null,
+    "hi": null,
+    "age": 20.3
+   },
+   {
+    "n": "Alex Michelsen",
+    "tm": null,
+    "pos": null,
+    "ovr": 88,
+    "lo": null,
+    "hi": null,
+    "age": 22.3
+   },
+   {
+    "n": "Jakub Mensik",
+    "tm": null,
+    "pos": null,
+    "ovr": 88,
+    "lo": null,
+    "hi": null,
+    "age": 21.3
    },
    {
     "n": "Alejandro Davidovich Fokina",
@@ -4040,13 +4087,13 @@
     "age": 28.0
    },
    {
-    "n": "Hubert Hurkacz",
+    "n": "Learner Tien",
     "tm": null,
     "pos": null,
     "ovr": 87,
     "lo": null,
     "hi": null,
-    "age": 29.8
+    "age": 21.0
    },
    {
     "n": "Felix Auger Aliassime",
@@ -4056,6 +4103,15 @@
     "lo": null,
     "hi": null,
     "age": 26.3
+   },
+   {
+    "n": "Hubert Hurkacz",
+    "tm": null,
+    "pos": null,
+    "ovr": 87,
+    "lo": null,
+    "hi": null,
+    "age": 29.8
    },
    {
     "n": "Jack Draper",
@@ -4070,82 +4126,28 @@
     "n": "Stefanos Tsitsipas",
     "tm": null,
     "pos": null,
-    "ovr": 87,
+    "ovr": 86,
     "lo": null,
     "hi": null,
     "age": 28.3
    },
    {
-    "n": "Rafael Jodar",
-    "tm": null,
-    "pos": null,
-    "ovr": 87,
-    "lo": null,
-    "hi": null,
-    "age": 20.2
-   },
-   {
-    "n": "Joao Fonseca",
+    "n": "Alexander Blockx",
     "tm": null,
     "pos": null,
     "ovr": 86,
     "lo": null,
     "hi": null,
-    "age": 20.3
+    "age": 21.7
    },
    {
-    "n": "Karen Khachanov",
+    "n": "Brandon Nakashima",
     "tm": null,
     "pos": null,
     "ovr": 86,
     "lo": null,
     "hi": null,
-    "age": 30.6
-   },
-   {
-    "n": "Frances Tiafoe",
-    "tm": null,
-    "pos": null,
-    "ovr": 86,
-    "lo": null,
-    "hi": null,
-    "age": 28.9
-   },
-   {
-    "n": "Alex Michelsen",
-    "tm": null,
-    "pos": null,
-    "ovr": 86,
-    "lo": null,
-    "hi": null,
-    "age": 22.3
-   },
-   {
-    "n": "Alexander Bublik",
-    "tm": null,
-    "pos": null,
-    "ovr": 86,
-    "lo": null,
-    "hi": null,
-    "age": 29.5
-   },
-   {
-    "n": "Andrey Rublev",
-    "tm": null,
-    "pos": null,
-    "ovr": 86,
-    "lo": null,
-    "hi": null,
-    "age": 29.1
-   },
-   {
-    "n": "Matteo Berrettini",
-    "tm": null,
-    "pos": null,
-    "ovr": 86,
-    "lo": null,
-    "hi": null,
-    "age": 30.7
+    "age": 25.4
    },
    {
     "n": "Francisco Cerundolo",
@@ -4157,31 +4159,40 @@
     "age": 28.3
    },
    {
-    "n": "Holger Rune",
+    "n": "Frances Tiafoe",
     "tm": null,
     "pos": null,
     "ovr": 86,
     "lo": null,
     "hi": null,
-    "age": 23.6
+    "age": 28.9
    },
    {
-    "n": "Jakub Mensik",
+    "n": "Andrey Rublev",
     "tm": null,
     "pos": null,
     "ovr": 86,
     "lo": null,
     "hi": null,
-    "age": 21.3
+    "age": 29.1
    },
    {
-    "n": "Brandon Nakashima",
+    "n": "Alexander Bublik",
     "tm": null,
     "pos": null,
     "ovr": 85,
     "lo": null,
     "hi": null,
-    "age": 25.4
+    "age": 29.5
+   },
+   {
+    "n": "Karen Khachanov",
+    "tm": null,
+    "pos": null,
+    "ovr": 85,
+    "lo": null,
+    "hi": null,
+    "age": 30.6
    }
   ]
  },
@@ -4216,9 +4227,12 @@
     "%.0f"
    ]
   ],
+  "inputs": [
+   "ARK"
+  ],
   "replOVR": 81,
   "sport": "wta",
-  "asof": "2026-12-17T23:42:49Z",
+  "asof": "2026-12-17T23:12:54Z",
   "n": 200,
   "anchors": {
    "r": -1.1786,
@@ -10091,7 +10105,7 @@
   },
   "replOVR": 71,
   "sport": "cs2",
-  "asof": "2026-12-17T23:42:49Z",
+  "asof": "2026-12-17T22:35:04Z",
   "n": 400,
   "anchors": {
    "r": -2.92,
