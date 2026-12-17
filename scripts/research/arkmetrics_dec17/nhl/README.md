@@ -22,8 +22,8 @@ After `--ship` the season files 2009-2026 were recalibrated from their stored ra
 | WAR (WAR/84 its pace, GAR/60 its rate) | descriptive | player | scripts/nhl_players.py | static/data/nhl-war/&lt;season&gt;.json `war` | same-season team goal differential R2 .978 (metric_audit_nov24) |
 | Off / Def goals (`go`, `gd`) | descriptive | player | scripts/nhl_players.py | same files | team offense .989, team defense .985 (results.json `sides`) |
 | HPM (`hpm`, `ho`, `hd`) | predictive | player | scripts/nhl_players.py | same files | next-season team R2 .402 (`team`) |
-| pWAR (pWAR/84) | predictive | player | `calibrate()` in nhl_players.py, data/nhl_pwar_cal.json | same files `pwar` | skaters r .591 on next season's WAR a 60, team R2 .407; goalies r .151 |
-| Marcel WAR | predictive | player | scripts/player_pctl.py (projections tab prior) | static/data/pctl-nhl.json | skaters r .542, goalies .195 |
+| pWAR (pWAR/84) | predictive | player | `calibrate()` in nhl_players.py, data/nhl_pwar_cal.json | same files `pwar` | skaters r .591 on next season's WAR a 60, team R2 .406; goalies r .151 |
+| Marcel WAR | predictive | player | scripts/player_pctl.py (projections tab prior) | static/data/pctl-nhl.json | skaters r .541, goalies .195 |
 | mWAR/1k | predictive | player | scripts/nhl_breakout.py | static/data/next-up/nhl.json | none of its own |
 | GSAx, GSAx a 60 | descriptive | goalie | scripts/nhl_players.py | season files | carries r .113 to next season |
 | GSAx/GP (goalies tab) | predictive | goalie | scripts/nhl_games.py | data/nhl_games.json | inside the game model only |
@@ -40,15 +40,15 @@ Next-season WAR a 60, weighted by next-season minutes, calibration coefficients 
 
 | | skaters r | F | D | goalies | next-season team R2 |
 |---|---|---|---|---|---|
-| pWAR, Dec 17 form | .591 | .570 | .441 | .151 | .407 |
+| pWAR, Dec 17 form | .591 | .570 | .441 | .151 | .406 |
 | pWAR, Nov 28 form (the board before) | .580 | .555 | .430 | .151 | .388 |
 | raw HPM over replacement (`pw0`) | .498 | .445 | .363 | .157 | .402 |
-| Marcel WAR | .542 | .505 | .400 | .195 | .364 |
+| Marcel WAR | .541 | .505 | .400 | .195 | .364 |
 | MoneyPuck game score a 60 | .530 | .493 | .373 | | .372 |
 | points a 60 | .494 | .451 | .317 | | |
 | WAR a 60 | .475 | .424 | .300 | .113 | .266 |
 
-10,023 skater pairs, 1,076 goalie pairs, 524 team-seasons. The team lead of pWAR over raw HPM (.407 to .402) is inside the interval.
+10,023 skater pairs, 1,076 goalie pairs, 524 team-seasons. The team lead of pWAR over raw HPM (.406 to .402) is inside the interval.
 
 ## Tests (family of seven, Holm)
 
@@ -67,7 +67,7 @@ Pass rule: paired t <= -2 leaving a season out, t <= -2 on the time split (fit 2
 | G3 team in net | G | -1.09 | -1.24 | 11 of 16 | .003044 to .003029 | fail |
 | G4 strength state | G | -1.58 | -2.05 | 12 of 16 | .003044 to .003003 | fail |
 
-Guard: the shipped form against the Nov 28 form on next season's teams, R2 .388 to .407, t 3.11, 12 of 17 season pairs.
+Guard: the shipped form against the Nov 28 form on next season's teams, R2 .388 to .406, t 3.11, 12 of 17 season pairs.
 
 ## Shipped
 

@@ -590,7 +590,7 @@
    "lead": "WAR percentiles",
    "verdict": "open",
    "file": "scripts/player_pctl.py:52",
-   "note": "its prior is the Marcel WAR, which the calibrated pWAR now leads for skaters (r .591 to .542); swapping the prior needs the tab's own gate (retest pctl_nhl_prior_pwar)"
+   "note": "its prior is the Marcel WAR, which the calibrated pWAR now leads for skaters (r .591 to .541); swapping the prior needs the tab's own gate (retest pctl_nhl_prior_pwar)"
   },
   {
    "page": "arkboard-nhl",
@@ -1025,7 +1025,7 @@
    "ar": "players",
    "kind": "retest",
    "how": "hand",
-   "was": "Dec 17: not run. On next season's WAR a 60 the calibrated pWAR reads r .591 for skaters and the Marcel WAR .542; for goalies the Marcel WAR leads (.195 to .151)",
+   "was": "Dec 17: not run. On next season's WAR a 60 the calibrated pWAR reads r .591 for skaters and the Marcel WAR .541; for goalies the Marcel WAR leads (.195 to .151)",
    "due": "2027-01-31",
    "trigger": "by hand, any time (past seasons only)",
    "gate": "the tab's own gate: pinball loss of the WAR percentiles, leave one season out, paired t <= -2, coverage held",
@@ -1083,17 +1083,17 @@
   "GSAx"
  ],
  "claude_md": [
-  "- NHL pWAR (Dec 17, `scripts/research/arkmetrics_dec17/nhl/`, `prereg.md` first): the calibration reads forwards' 5-on-5 on-ice shot attempt rates relative to the team (`c_cf`, `c_ca`; t -5.96, split -5.12) and defencemen's MoneyPuck game score a 60 (`c_gs`; t -3.15, split -2.69), `XCOMPS` in nhl_players.py. Skaters' r on next season's WAR a 60 .580 to .591 (Marcel WAR .542, game score .530), next-season team R2 on held-out coefficients .388 to .407 (raw HPM .402), so pWAR is the predictive pick for a player and for a team; goalies stay on the raw form and trail Marcel WAR (.151 to .195). Failed: game score for F, shot share for D on top of game score, own credit / team share, four goalie terms (retests `pwar_nhl_dec17_fail`, `pwar_nhl_goalie_dec17`). After a change to the calibration: `python3 scripts/nhl_players.py --calibrate`, then the OVR and hockey FV refits.",
+  "- NHL pWAR (Dec 17, `scripts/research/arkmetrics_dec17/nhl/`, `prereg.md` first): the calibration reads forwards' 5-on-5 on-ice shot attempt rates relative to the team (`c_cf`, `c_ca`; t -5.96, split -5.12) and defencemen's MoneyPuck game score a 60 (`c_gs`; t -3.15, split -2.69), `XCOMPS` in nhl_players.py. Skaters' r on next season's WAR a 60 .580 to .591 (Marcel WAR .541, game score .530), next-season team R2 on held-out coefficients .388 to .406 (raw HPM .402), so pWAR is the predictive pick for a player and for a team; goalies stay on the raw form and trail Marcel WAR (.151 to .195). Failed: game score for F, shot share for D on top of game score, own credit / team share, four goalie terms (retests `pwar_nhl_dec17_fail`, `pwar_nhl_goalie_dec17`). After a change to the calibration: `python3 scripts/nhl_players.py --calibrate`, then the OVR and hockey FV refits.",
   "- The NHL stats API takes only its own site's query form since Dec 17 (`_logs` in nhl_data.py: the date range, upper bound first, then the game type; the season is read off the game id). `player_names` and nhl_breakout.py's reports are still on the old form."
  ],
  "rules_md": [
-  "- **NHL**: WAR describes (team goal differential R2 .978 held out); pWAR predicts for skaters and for teams since Dec 17 (r .591 on next season's WAR a 60, team R2 .407); Marcel WAR stays the goalie read (.195 to .151) and neither carries much."
+  "- **NHL**: WAR describes (team goal differential R2 .978 held out); pWAR predicts for skaters and for teams since Dec 17 (r .591 on next season's WAR a 60, team R2 .406); Marcel WAR stays the goalie read (.195 to .151) and neither carries much."
  ],
  "arklog": [
   "ARKLOG: shipped \u00b7 next-season WAR a 60 r .580 to .591 \u00b7 t = -5.96"
  ],
  "outline": [
-  "NHL pWAR picked up two terms on Dec 17. Forwards now read how the shot attempts go with them on the ice against the team without them, and defencemen read MoneyPuck's game score. Against next season's WAR a 60 the skater number went from r .580 to .591, with Marcel WAR at .542 and game score at .530, and on next season's teams it went from R2 .388 to .407.",
+  "NHL pWAR picked up two terms on Dec 17. Forwards now read how the shot attempts go with them on the ice against the team without them, and defencemen read MoneyPuck's game score. Against next season's WAR a 60 the skater number went from r .580 to .591, with Marcel WAR at .541 and game score at .530, and on next season's teams it went from R2 .388 to .406.",
   "That closes the split I had on the Process page since November, where pWAR was the team number and Marcel WAR was the player number. The calibration I did on Nov 28 had already put pWAR ahead for skaters, and I had not rescored it.",
   "Goalies did not move. I tried a long window, a split by shot danger, the other goalies on his team, and a split by strength state, and all four missed (t -1.9 to -1.1). A goalie's pWAR reads r .151 on his next season and his Marcel WAR .195, so for goalies the three-season WAR is still the better read and neither is strong.",
   "The NHL's stats API stopped answering the game log query the site used, so traded players' seasons were sitting on their last team again. The query is fixed."
