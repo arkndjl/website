@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-17T16:06:21Z",
+ "asof": "2026-12-17T17:24:23Z",
  "recenter": {
   "week": 1.05
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-17",
-  "ageH": -7.9,
+  "ageH": -6.6,
   "stale": false
  },
  "picks": [],
@@ -301,10 +301,10 @@
    "mk": "total",
    "side": "under",
    "line": 66.5,
-   "price": -137.0,
+   "price": -142.0,
    "edge": 8.9,
    "x": 8.0,
-   "why": "no edge at -137",
+   "why": "no edge at -142",
    "m": 2.6,
    "tm": 57.6
   },
@@ -333,7 +333,7 @@
    "mk": "total",
    "side": "over",
    "line": 36.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 5.0,
    "x": 7.5,
    "why": "edge under 7.5 (side: over)",
@@ -365,7 +365,7 @@
    "mk": "total",
    "side": "under",
    "line": 62.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 3.7,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -381,12 +381,28 @@
    "mk": "total",
    "side": "under",
    "line": 53.5,
-   "price": -121.0,
+   "price": -131.0,
    "edge": 3.3,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
    "m": 9.5,
    "tm": 50.2
+  },
+  {
+   "id": "401874405",
+   "sport": "cfb",
+   "kick": "2026-12-18T16:00:00.000Z",
+   "home": "Florida Atlantic",
+   "away": "UConn",
+   "mk": "total",
+   "side": "under",
+   "line": 68.5,
+   "price": -116.0,
+   "edge": 3.0,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": 0.5,
+   "tm": 65.5
   },
   {
    "id": "401874425",
@@ -557,7 +573,7 @@
    "mk": "spread",
    "side": "home",
    "line": 16.5,
-   "price": -112.0,
+   "price": -114.0,
    "edge": 8.4,
    "x": null,
    "why": "spread market off",
@@ -621,7 +637,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": 101.0,
+   "price": -103.0,
    "edge": 5.7,
    "x": null,
    "why": "spread market off",
@@ -659,22 +675,6 @@
    "why": "spread market off",
    "m": 7.9,
    "tm": 53.8
-  },
-  {
-   "id": "401874407",
-   "sport": "cfb",
-   "kick": "2026-12-21T16:00:00.000Z",
-   "home": "Middle Tennessee",
-   "away": "App State",
-   "mk": "spread",
-   "side": "home",
-   "line": -6.5,
-   "price": -119.0,
-   "edge": 4.3,
-   "x": null,
-   "why": "spread market off",
-   "m": -2.2,
-   "tm": 51.4
   }
  ],
  "games": {
@@ -694,7 +694,7 @@
    "mk": "total",
    "side": "under",
    "line": 62.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 3.7,
    "ev": null,
    "units": 0.0,
@@ -706,7 +706,7 @@
    "mk": "total",
    "side": "over",
    "line": 36.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 5.0,
    "ev": null,
    "units": 0.0,
@@ -754,7 +754,7 @@
    "mk": "spread",
    "side": "away",
    "line": 19.5,
-   "price": -119.0,
+   "price": -121.0,
    "edge": 1.4,
    "ev": null,
    "units": 0.0,
@@ -874,7 +874,7 @@
    "mk": "spread",
    "side": "home",
    "line": 16.5,
-   "price": -112.0,
+   "price": -114.0,
    "edge": 8.4,
    "ev": null,
    "units": 0.0,
@@ -910,7 +910,7 @@
    "mk": "total",
    "side": "under",
    "line": 53.5,
-   "price": -121.0,
+   "price": -131.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -931,16 +931,16 @@
    "state": "off"
   },
   "401874405": {
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -109.0,
-   "edge": 2.0,
+   "mk": "total",
+   "side": "under",
+   "line": 68.5,
+   "price": -116.0,
+   "edge": 3.0,
    "ev": null,
    "units": 0.0,
    "home": "Florida Atlantic",
    "away": "UConn",
-   "state": "off"
+   "state": "under"
   },
   "401874419": {
    "mk": "spread",
@@ -994,7 +994,7 @@
    "mk": "total",
    "side": "under",
    "line": 66.5,
-   "price": -137.0,
+   "price": -142.0,
    "edge": 8.9,
    "ev": null,
    "units": 0.0,
@@ -1066,7 +1066,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": 101.0,
+   "price": -103.0,
    "edge": 5.7,
    "ev": null,
    "units": 0.0,
@@ -1102,7 +1102,7 @@
    "mk": "spread",
    "side": "home",
    "line": -6.5,
-   "price": -119.0,
+   "price": -116.0,
    "edge": 4.3,
    "ev": null,
    "units": 0.0,
@@ -1163,15 +1163,15 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 34889,
+  "snapshots": 34900,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7372,
+    "clvN": 7376,
     "clvRet": -0.0151,
-    "clvT": -9.75,
+    "clvT": -9.77,
     "clv": 0.94,
-    "beat": 0.463,
+    "beat": 0.462,
     "still": 0.301
    },
    {
@@ -5946,7 +5946,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-17T16:06:21Z",
+ "checked": "2026-12-17T17:24:23Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

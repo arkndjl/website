@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-17T16:06:31Z",
+ "asof": "2026-12-17T17:24:35Z",
  "recenter": {
-  "2026-12-17": 0.2
+  "2026-12-17": 0.21
  },
  "monitor": {
   "clocks": {
@@ -1929,29 +1929,13 @@
  },
  "model": {
   "asof": "2026-12-17T14:46:23Z",
-  "ageH": 1.3,
+  "ageH": 2.6,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401924782",
-   "sport": "cbb",
-   "kick": "2026-12-18T00:00:00Z",
-   "home": "Wagner",
-   "away": "Manhattan",
-   "mk": "spread",
-   "side": "home",
-   "line": 1.5,
-   "price": -121.0,
-   "edge": 4.3,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
-   "m": 5.8,
-   "tm": 137.3
-  },
   {
    "id": "401924957",
    "sport": "cbb",
@@ -1961,7 +1945,7 @@
    "mk": "spread",
    "side": "away",
    "line": 9.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 1.4,
    "x": 1.5,
    "why": "edge under 1.5 (conf: Slnd)",
@@ -1985,6 +1969,38 @@
    "tm": 142.7
   },
   {
+   "id": "401924782",
+   "sport": "cbb",
+   "kick": "2026-12-18T00:00:00Z",
+   "home": "Wagner",
+   "away": "Manhattan",
+   "mk": "spread",
+   "side": "home",
+   "line": 2.5,
+   "price": -112.0,
+   "edge": 3.3,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 5.8,
+   "tm": 137.3
+  },
+  {
+   "id": "401920813",
+   "sport": "cbb",
+   "kick": "2026-12-18T00:00:00Z",
+   "home": "Texas A&M",
+   "away": "Holy Cross",
+   "mk": "total",
+   "side": "under",
+   "line": 164.5,
+   "price": -116.0,
+   "edge": 2.9,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 43.2,
+   "tm": 161.6
+  },
+  {
    "id": "401922513",
    "sport": "cbb",
    "kick": "2026-12-17T23:00:00Z",
@@ -1999,22 +2015,6 @@
    "why": "edge under 5.5 (game: conference)",
    "m": 8.5,
    "tm": 151.3
-  },
-  {
-   "id": "401925634",
-   "sport": "cbb",
-   "kick": "2026-12-18T00:00:00Z",
-   "home": "Liberty",
-   "away": "Coppin State",
-   "mk": "total",
-   "side": "over",
-   "line": 134.5,
-   "price": -121.0,
-   "edge": 2.0,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": 22.0,
-   "tm": 136.5
   },
   {
    "id": "401920730",
@@ -2041,7 +2041,7 @@
    "mk": "total",
    "side": "over",
    "line": 149.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 2.3,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2065,20 +2065,36 @@
    "tm": 145.6
   },
   {
-   "id": "401920813",
+   "id": "401906812",
+   "sport": "cbb",
+   "kick": "2026-12-18T02:00:00Z",
+   "home": "Oklahoma",
+   "away": "Jackson State",
+   "mk": "spread",
+   "side": "home",
+   "line": 25.5,
+   "price": -112.0,
+   "edge": 1.5,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 27.0,
+   "tm": 142.6
+  },
+  {
+   "id": "401925634",
    "sport": "cbb",
    "kick": "2026-12-18T00:00:00Z",
-   "home": "Texas A&M",
-   "away": "Holy Cross",
-   "mk": "total",
-   "side": "under",
-   "line": 163.5,
-   "price": -107.0,
-   "edge": 1.9,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 43.2,
-   "tm": 161.6
+   "home": "Liberty",
+   "away": "Coppin State",
+   "mk": "spread",
+   "side": "home",
+   "line": 20.5,
+   "price": -121.0,
+   "edge": 1.5,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 22.0,
+   "tm": 136.5
   },
   {
    "id": "401921172",
@@ -2102,15 +2118,31 @@
    "kick": "2026-12-18T00:30:00Z",
    "home": "UAB",
    "away": "Middle Tennessee",
+   "mk": "total",
+   "side": "over",
+   "line": 148.5,
+   "price": -121.0,
+   "edge": 1.3,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 6.4,
+   "tm": 149.8
+  },
+  {
+   "id": "401920927",
+   "sport": "cbb",
+   "kick": "2026-12-18T00:00:00Z",
+   "home": "Nebraska",
+   "away": "Mount St. Mary's",
    "mk": "spread",
    "side": "home",
-   "line": 5.5,
-   "price": -107.0,
+   "line": 34.5,
+   "price": -116.0,
    "edge": 0.9,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
-   "m": 6.4,
-   "tm": 149.8
+   "m": 35.4,
+   "tm": 143.5
   },
   {
    "id": "401911528",
@@ -2127,38 +2159,6 @@
    "why": "edge under 6 (season: late)",
    "m": 6.1,
    "tm": 147.6
-  },
-  {
-   "id": "401920927",
-   "sport": "cbb",
-   "kick": "2026-12-18T00:00:00Z",
-   "home": "Nebraska",
-   "away": "Mount St. Mary's",
-   "mk": "total",
-   "side": "under",
-   "line": 144.5,
-   "price": -112.0,
-   "edge": 1.0,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 35.4,
-   "tm": 143.5
-  },
-  {
-   "id": "401906812",
-   "sport": "cbb",
-   "kick": "2026-12-18T02:00:00Z",
-   "home": "Oklahoma",
-   "away": "Jackson State",
-   "mk": "total",
-   "side": "under",
-   "line": 143.5,
-   "price": -116.0,
-   "edge": 0.9,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 27.0,
-   "tm": 142.6
   }
  ],
  "games": {
@@ -2199,11 +2199,11 @@
    "state": "under"
   },
   "401920927": {
-   "mk": "total",
-   "side": "under",
-   "line": 144.5,
-   "price": -112.0,
-   "edge": 1.0,
+   "mk": "spread",
+   "side": "home",
+   "line": 34.5,
+   "price": -116.0,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "Nebraska",
@@ -2211,11 +2211,11 @@
    "state": "under"
   },
   "401919026": {
-   "mk": "spread",
-   "side": "home",
-   "line": 5.5,
-   "price": -107.0,
-   "edge": 0.9,
+   "mk": "total",
+   "side": "over",
+   "line": 148.5,
+   "price": -121.0,
+   "edge": 1.3,
    "ev": null,
    "units": 0.0,
    "home": "UAB",
@@ -2225,9 +2225,9 @@
   "401920813": {
    "mk": "total",
    "side": "under",
-   "line": 163.5,
-   "price": -107.0,
-   "edge": 1.9,
+   "line": 164.5,
+   "price": -116.0,
+   "edge": 2.9,
    "ev": null,
    "units": 0.0,
    "home": "Texas A&M",
@@ -2247,11 +2247,11 @@
    "state": "under"
   },
   "401906812": {
-   "mk": "total",
-   "side": "under",
-   "line": 143.5,
-   "price": -116.0,
-   "edge": 0.9,
+   "mk": "spread",
+   "side": "home",
+   "line": 25.5,
+   "price": -112.0,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "Oklahoma",
@@ -2262,7 +2262,7 @@
    "mk": "total",
    "side": "over",
    "line": 149.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
@@ -2271,11 +2271,11 @@
    "state": "under"
   },
   "401925634": {
-   "mk": "total",
-   "side": "over",
-   "line": 134.5,
+   "mk": "spread",
+   "side": "home",
+   "line": 20.5,
    "price": -121.0,
-   "edge": 2.0,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "Liberty",
@@ -2286,7 +2286,7 @@
    "mk": "spread",
    "side": "away",
    "line": 9.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 1.4,
    "ev": null,
    "units": 0.0,
@@ -2321,9 +2321,9 @@
   "401924782": {
    "mk": "spread",
    "side": "home",
-   "line": 1.5,
-   "price": -121.0,
-   "edge": 4.3,
+   "line": 2.5,
+   "price": -112.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "Wagner",
@@ -2383,7 +2383,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 42715,
+  "snapshots": 42726,
   "buckets": [
    {
     "when": "24h+",
@@ -2396,12 +2396,12 @@
    },
    {
     "when": "6-24h",
-    "clvN": 8312,
-    "clvRet": -0.0149,
-    "clvT": -8.84,
-    "clv": 0.49,
-    "beat": 0.369,
-    "still": 0.401
+    "clvN": 8313,
+    "clvRet": -0.0147,
+    "clvT": -8.73,
+    "clv": 0.5,
+    "beat": 0.37,
+    "still": 0.402
    },
    {
     "when": "1-6h",
@@ -21926,7 +21926,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-17T16:06:31Z",
+ "checked": "2026-12-17T17:24:35Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
