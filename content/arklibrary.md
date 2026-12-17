@@ -227,6 +227,7 @@ alt = "From The Eros Series, 1907, by Hilma af Klint: the word oskuld written ar
 - Frank Herbert | | 1920–1986 | /img/covers/p-herbert.jpg
 - Sylvia Plath | | 1932–1963 | /img/covers/p-plath.jpg
 - Søren Kierkegaard | | 1813–1855 | /img/covers/p-kierkegaard.jpg
+- Vladimir Nabokov | | 1899–1977 | /img/covers/p-nabokov.jpg
 {{< /winlist >}}
 {{< /desk >}}
 {{< desk tab="architecture" >}}

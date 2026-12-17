@@ -92,6 +92,7 @@ COVERS = {
     "p-wright":         ("url", "https://covers.openlibrary.org/a/id/5541052-L.jpg|https://openlibrary.org/authors/OL86573A|photo via Open Library"),
     "p-kierkegaard":    ("url", "https://covers.openlibrary.org/a/id/12727588-L.jpg|https://openlibrary.org/authors/OL20509A|sketch by N. C. Kierkegaard, via Open Library"),
     "p-plath":          ("url", "https://covers.openlibrary.org/a/id/15226387-L.jpg|https://openlibrary.org/authors/OL4327652A|photo via Open Library"),
+    "p-nabokov":       ("wiki", "Vladimir Nabokov"),
     "p-herbert":        ("url", "https://covers.openlibrary.org/a/id/14852808-L.jpg|https://openlibrary.org/authors/OL79034A|photo via Open Library"),
     "p-chalamet":       ("tvperson", "1047"),
     "p-stanfield":      ("tvperson", "142534"),
