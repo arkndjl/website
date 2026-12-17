@@ -998,12 +998,13 @@
     <p class="esea__k">{{ $o.name }} roster{{ if $o.watch }} · S{{ $season }} ARK Rating{{ end }}</p>
     <div class="wintable__scroll">
     <table class="esea-box esea-pv__ro">
-      <thead><tr><th>Player</th><th title="role, from official maps in the last 90 days">Role</th><th title="his own job against the players who do it, 100 = the average one">Role+</th><th>Lvl</th><th title="FACEIT elo">FACEIT</th><th>Rating</th><th title="kills per death">K/D</th><th title="average damage a round">ADR</th><th>Maps</th></tr></thead>
+      <thead><tr><th>Player</th><th title="role, from official maps in the last 90 days">Role</th><th title="his own job against the players who do it, 100 = the average one">Role+</th><th>Lvl</th><th title="FACEIT elo">FACEIT</th><th title="ARK Rating this season: 1.00 = league average player">Rating</th><th title="RWA career: round win % added per round, career ESEA league maps, opponent- and division-adjusted; 0 = average Main player">RWA</th><th title="kills per death">K/D</th><th title="average damage a round">ADR</th><th>Maps</th></tr></thead>
       <tbody>
       {{- $w := dict }}{{ range $o.watch }}{{ $w = merge $w (dict (lower .name) .) }}{{ end }}
       {{- range sort $o.roster "elo" "desc" }}{{ $x := index $w (lower .nickname) }}
       <tr><td>{{ with .country }}{{ partial "px/flag.html" (lower .) }}{{ end }}{{ .nickname }}</td><td>{{ with .role }}<span class="esea-role" data-role="{{ index (split . " ") 0 }}">{{ . }}</span>{{ else }}<span class="cfb__dim">—</span>{{ end }}</td><td>{{ with .rolePlus }}{{ . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td><td>{{ .level }}</td><td>{{ with .elo }}{{ lang.FormatNumber 0 . }}{{ end }}</td>
         <td class="esea-rt" data-r="{{ with $x }}{{ if ge (float (.rating | default 0)) 1.1 }}hi{{ else if lt (float (.rating | default 0)) 0.9 }}lo{{ end }}{{ end }}"><b>{{ with $x }}{{ with .rating }}{{ partial "num.html" (slice "%.2f" (float .)) }}{{ end }}{{ else }}—{{ end }}</b></td>
+        <td>{{ $rr := partial "esea/rwa.html" (dict "id" (.player_id | default .id | default "") "name" .nickname) }}{{ if $rr.ok }}{{ partial "num.html" (slice "%+.1f" $rr.v) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
         <td>{{ with $x }}{{ .kd }}{{ end }}</td><td>{{ with $x }}{{ .adr }}{{ end }}</td><td>{{ with $x }}{{ .maps }}{{ end }}</td></tr>
       {{- end }}
       </tbody>
