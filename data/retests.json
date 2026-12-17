@@ -4678,6 +4678,24 @@
    "run_hint": "scripts/research/xps_dec17/build.py --lam, plays.py, fit.py (add 2026 to YEARS and HELD)"
   },
   {
+   "key": "xps_pxp_merge",
+   "t": "pXP/60 + XPS for WRs and OL (Noah's call to merge, then his call to wait, Dec 17 2026)",
+   "sp": [
+    "NFL"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "failed Dec 17 2026 (scripts/research/xps_dec17/merge.py, merge_g2.py): on pXP/60's own target, next-season rXP/60, WR .3414 to .3432 (t +0.62) with XPS of the same season and .3430 (t +1.06) with last season's, OL flat (t -0.19, -0.31); on next-season on-field read the same-season XPS helps (WR t -2.33, OL t -2.31) and last season's does not (WR t -0.43, OL t +1.83). A live in-season board only has last season's",
+   "after": "nfl:champ:2027",
+   "lag": 30,
+   "due": "2027-03-15",
+   "est": 1,
+   "trigger": "nflverse posts the 2026 participation file: the offseason pXP/60 can read same-season XPS, and 2026 is a held-out season the merge never saw",
+   "gate": "pXP/60 + c x XPS (c fit on earlier pairs) against pXP/60 on 2026 pairs and pooled 2022-26, on next-season rXP/60 and on next-season on-field read: t <= -2 on either, worse on neither past +1",
+   "run_hint": "scripts/research/xps_dec17/merge.py and merge_g2.py after build.py and fit.py take 2026; merge.py --live writes scripts/data/nfl_xps.json"
+  },
+  {
    "key": "xps_cfb",
    "t": "XPS for CFB QBs, RBs, WRs and TEs (per-play parts, shrunk, weights on next-season team offense)",
    "sp": [

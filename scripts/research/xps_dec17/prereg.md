@@ -91,3 +91,18 @@ Held out 2022-25, walk forward, 4,289 player pairs and 128 team-seasons. Lower i
   were not run: target ids are on every college pass only from 2025.
 
 Nothing ships on the gate. Retests `xps_nfl` and `xps_cfb` in data/retests.json.
+
+## The merge into pXP/60 (Dec 17, after the result)
+
+Noah asked for XPS to go into pXP/60 for WRs and OL, the two positions where it helped beside pXP/60 in round 3.
+Before anything went live, `merge.py` scored pXP/60 + c x XPS (c fit on earlier pairs, no intercept) on pXP/60's own
+target, next-season rXP/60 with 100+ snaps, and `merge_g2.py` on this study's target, with XPS from the same season
+(lag 0) and from the season before (lag 1, the only form a board has during a season, since nflverse posts the
+participation file after it).
+
+- rXP/60 (`merge.json`): WR .3414 to .3432 at lag 0 (t +0.62) and .3430 at lag 1 (t +1.06), OL .0258 flat at both
+  (t -0.19, -0.31). The fitted c at lag 1 is about zero for WRs (-.016) and negative for OL (-.081).
+- On-field read (`merge_g2.json`, x 10^4): WR .304 to .287 at lag 0 (t -2.33) and .303 at lag 1 (t -0.43), OL .336 to
+  .330 at lag 0 (t -2.31) and .337 at lag 1 (t +1.83).
+
+Noah kept pXP/60 as it is. Retest `xps_pxp_merge` reads both targets again once the 2026 participation file posts.
