@@ -1,7 +1,7 @@
 {{- /* Soccer players: every big-five player in a season (static/data/soccer-war/<season>.json, built by
        scripts/soccer_players.py), fetched and rendered by the browser 50 to a page.
        view="value" (default): ranked by SVAR (the season's most descriptive number, metric audit Nov 24 2026: it beats GAR
-       held out), GAR next. GAR = goals above replacement, (value a 90 - replacement at his position: the regulars
+       held out), SV (its rate a 90) next, then GAR. GAR = goals above replacement, (value a 90 - replacement at his position: the regulars
        of bottom-three sides) x 90s played; value a 90 = his shrunk per-90 rates (team xG against with him on, on minus off, his own npxG, xA,
        xGBuildup; keepers: goals saved vs xG faced) at the weights that best carry last season's players to this
        season's team goal difference (data/soccer_war_fit.json), plus his league's strength x a scale measured on
@@ -21,7 +21,7 @@
        address (#season=2026&lg=eng.1&pos=F). */ -}}
 {{- $idx := site.Data.soccer_war -}}
 {{- $view := .Get "view" | default "value" -}}
-<div class="win cfb nbaxpm soccerpl"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-soccerpl data-view="{{ $view }}" data-src="{{ "data/soccer-war/" | relURL }}" data-more="{{ "data/soccer-more/" | relURL }}" data-cur="{{ with $idx }}{{ .current }}{{ end }}" data-gfx-cols="{{ if eq $view "stats" }}RK,Player,npxG+xA /90,Pos,Min,G,xG,A,xA,OVR{{ else }}RK,Player,SVAR,Pos,Min,GAR,OVR,PAR,xMV,TM{{ end }}">
+<div class="win cfb nbaxpm soccerpl"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-soccerpl data-view="{{ $view }}" data-src="{{ "data/soccer-war/" | relURL }}" data-more="{{ "data/soccer-more/" | relURL }}" data-cur="{{ with $idx }}{{ .current }}{{ end }}" data-gfx-cols="{{ if eq $view "stats" }}RK,Player,npxG+xA /90,Pos,Min,G,xG,A,xA,OVR{{ else }}RK,Player,SVAR,Pos,Min,SV,GAR,OVR,xMV,TM{{ end }}">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-soccer"/></svg>{{ .Get "title" | default "players" }}<span class="win__cursor" aria-hidden="true">_</span></span>
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
@@ -75,8 +75,8 @@
         <th data-sort="bu" data-num title="xGBuildup: xGChain without his shots and key passes">xGBuild</th>
         <th data-sort="ovr" data-num title="OVR: overall 0-99 on p/90 put on a full season (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season, big five">OVR</th>
         {{- else }}
-        <th data-sort="gar" data-num class="cfb__g" title="goals above replacement (the regulars of bottom-three sides at his position, less sides that collapsed), on one scale across the big five: his league's strength counts">GAR</th>
-        <th data-sort="sv" data-num title="SV (season value) = this season's goals over replacement a 90: team xG for and against with him on, xGBuildup, keepers' goals saved vs xG faced and finishing (goals less npxG), both shrunk by split-half reliability, and a this-season xG plus-minus, at GAR's weights; league strength in; replacement = bottom-three regulars. this season only">SV</th>
+        <th data-sort="sv" data-num class="cfb__g" title="SV (season value) = this season's goals over replacement a 90: team xG for and against with him on, xGBuildup, keepers' goals saved on shots on target and finishing (goals less npxG), both shrunk by split-half reliability, and a this-season xG plus-minus, at GAR's weights; league strength in; replacement = bottom-three regulars. this season only">SV</th>
+        <th data-sort="gar" data-num title="goals above replacement (the regulars of bottom-three sides at his position, less sides that collapsed), on one scale across the big five: his league's strength counts">GAR</th>
         <th data-sort="off" data-num title="attack part of GAR before replacement: his npxG, xA and xGBuildup at their weights">Off</th>
         <th data-sort="def" data-num title="defence part before replacement: team xG against with him on (keepers: goals saved vs xG faced)">Def</th>
         <th data-sort="gar90" data-num title="goals above replacement a 90 minutes">/90</th>
@@ -250,7 +250,7 @@
         var mid = stats
           ? '<td class="cfb__num cfb__g">' + p.g + '</td><td class="cfb__num">' + fx(p.xg, 1) + '</td><td class="cfb__num">' + fx(p.npxg, 1) + '</td><td class="cfb__num">' + p.a + '</td><td class="cfb__num">' + fx(p.xa, 1) + '</td>' +
             '<td class="cfb__num">' + sg(p.gx) + '</td><td class="cfb__num">' + p.sh + '</td><td class="cfb__num">' + p.kp + '</td><td class="cfb__num">' + fx(p.ch, 1) + '</td><td class="cfb__num">' + fx(p.bu, 1) + '</td><td class="cfb__num">' + ovc(p) + '</td>'
-          : '<td class="cfb__num cfb__g">' + sg(p.gar) + '</td><td class="cfb__num">' + sg(p.sv, 2) + '</td><td class="cfb__num">' + sg(p.off) + '</td><td class="cfb__num">' + sg(p.def) + '</td><td class="cfb__num">' + sg(p.gar90, 2) + '</td><td class="cfb__num">' + sg(p.pg90, 2) + '</td><td class="cfb__num">' + sg(p.pj) + '</td><td class="cfb__num nbaxpm__ph">' + (p.pjl != null ? sg(p.pjl) + ' to ' + sg(p.pjh) : sg(null)) + '</td><td class="cfb__num">' + sg(p.p3) + '</td>' +
+          : '<td class="cfb__num cfb__g">' + sg(p.sv, 2) + '</td><td class="cfb__num">' + sg(p.gar) + '</td><td class="cfb__num">' + sg(p.off) + '</td><td class="cfb__num">' + sg(p.def) + '</td><td class="cfb__num">' + sg(p.gar90, 2) + '</td><td class="cfb__num">' + sg(p.pg90, 2) + '</td><td class="cfb__num">' + sg(p.pj) + '</td><td class="cfb__num nbaxpm__ph">' + (p.pjl != null ? sg(p.pjl) + ' to ' + sg(p.pjh) : sg(null)) + '</td><td class="cfb__num">' + sg(p.p3) + '</td>' +
             '<td class="cfb__num">' + ovc(p) + '</td><td class="cfb__num">' + sg(p.par) + '</td><td class="cfb__num nbaxpm__ph">' + sg(p.onxgd, 2) + '</td><td class="cfb__num">' + eur(p.xmv) + '</td><td class="cfb__num">' + eur(p.mv) + '</td><td class="cfb__num">' + gapc(p) + '</td>';
         var fv = '<td class="cfb__num">' + (p.fv ? '<b>' + p.fv + '</b>' + (p.prov ? '<span class="cfb__dim" title="provisional grade">*</span>' : '') : '<span class="cfb__dim">–</span>') + '</td>';
         return head + key + ctx + mid + fv + '</tr>';

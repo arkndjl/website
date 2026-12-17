@@ -1,0 +1,18 @@
+{
+ "append": [
+  {
+   "term": "SV / SVAR (soccer)",
+   "lines": [
+    "Since December 17 2026 a keeper's saves are read on shots on target only. Each shot on target carries the chance that an on-target shot of its xG and situation is a goal, from one league curve, and goals saved is that chance less the goal, so a shot that missed or was blocked no longer counts for the keeper or against him.",
+    "On odd against even matches of a keeper's season the on-target measure repeats at r {@research/soccer_sv_shrink.json:gkt.splitHalfR|d3}, compared to {@research/soccer_sv_shrink.json:gkt.liveR|d3} for every shot faced, so its k is {@data/soccer_sv_fit.json:kGkT|n} minutes. It explained the half it had not seen better in {@research/soccer_sv_shrink.json:gkt.better|s} seasons (t = {@research/soccer_sv_shrink.json:gkt.t|f2}).",
+    "The same split of SV into an attack part and a defence part was tried against GAR's Off and Def on the club's goals for and against. The attack part read R² {@scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.attack.r2.svo|d3} compared to {@scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.attack.r2.garo|d3}, and the defence part read {@scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.defence.r2.svd|d3} compared to {@scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.defence.r2.gard|d3}, so the board keeps GAR's Off and Def."
+   ]
+  },
+  {
+   "term": "p/90 (soccer)",
+   "lines": [
+    "Two more terms failed on December 17 2026. A memory of a keeper's saves on target over his earlier seasons read t = {@scripts/research/arkmetrics_dec17/soccer/results.json:P1.sv.t|f2} on next season's SV a 90 and {@scripts/research/arkmetrics_dec17/soccer/results.json:P1.sv.split_t|f2} on the time split, and a discount on seasons he played at another club made the held-out error worse (t = {@scripts/research/arkmetrics_dec17/soccer/results.json:P2.t|f2})."
+   ]
+  }
+ ]
+}
