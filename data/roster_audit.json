@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-17T23:34Z",
+ "asof": "2026-12-17T23:39Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,17 +10,35 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1166,
+   "players": 1167,
    "rows": 5302
   },
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 38,
+     "flags": 39,
      "rows": 16746
     }
    },
    "flags": [
+    {
+     "d": "2026-12-17",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Enters transfer portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-17",
+      "head": "Enters transfer portal",
+      "kind": "exit"
+     },
+     "pid": "43900",
+     "player": "Brandon Hills",
+     "pos": "WR",
+     "rotowire": "Akron",
+     "site": "Akron"
+    },
     {
      "d": "2026-12-01",
      "field": "depth",
@@ -1031,10 +1049,10 @@
    "by_file": {
     "static/data/depth/nfl.json": {
      "flags": 14,
-     "rows": 2188
+     "rows": 2189
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 18,
+     "flags": 17,
      "rows": 643
     },
     "static/data/nfl-war.json": {
@@ -6240,42 +6258,6 @@
      "site": "WAS"
     },
     {
-     "d": "2026-12-14",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Back to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-14",
-      "head": "Back to practice squad",
-      "kind": "practice"
-     },
-     "pid": "19951",
-     "player": "Davon Booth",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "IND"
-    },
-    {
-     "d": "2026-12-17",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "released",
-     "head": "Cut by Los Angeles",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-17",
-      "head": "Cut by Los Angeles",
-      "kind": "waived"
-     },
-     "pid": "17319",
-     "player": "Jaleel McLaughlin",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "LAC"
-    },
-    {
      "d": "2026-10-26",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6292,6 +6274,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-12-14",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Back to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-14",
+      "head": "Back to practice squad",
+      "kind": "practice"
+     },
+     "pid": "19951",
+     "player": "Davon Booth",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "IND"
     },
     {
      "d": "2026-12-14",
@@ -6404,7 +6404,7 @@
    ],
    "joined": 0,
    "players": 2413,
-   "rows": 8341
+   "rows": 8342
   },
   "nhl": {
    "by_file": {
