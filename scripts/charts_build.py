@@ -277,6 +277,8 @@ def cbb():
 def tennis():
     M = [m('sv', 'SV', 'season value, wins over a replacement player', 1), m('pk', 'Peak Elo', 'best Elo of the year', 0, 'elo'),
          m('elo', 'Elo', 'Elo today', 0, 'elo', 1), m('ark', 'ARK', 'chance to beat an average tour player', 3, 'ark', 1),
+         m('pa', 'PA', 'points won a 100 points over the average top-100 player against the same opponents', 2, 'pa'),
+         m('rpa', 'rPA', 'PA over the last 52 weeks', 2, 'pa'),
          m('hold', 'Hold%', 'service games held', 1, 'pct'), m('brk', 'Break%', 'return games won', 1, 'pct'), m('spw', 'SPW%', 'service points won', 1, 'pct'),
          m('rpw', 'RPW%', 'return points won', 1, 'pct'), m('age', 'Age', 'age', 1), m('rank', 'Rank', 'official ranking', 0, 'rank', 0, 1)]
     B, S = Book(), {}
@@ -289,7 +291,7 @@ def tennis():
     for tour, pre in (('atp', 'a'), ('wta', 'w')):
         for p in T['tours'][tour]['players']:       # this year reads the board first, so its SV is the board's
             B.add(p['id'], cur, p['n'], tm=(p.get('nat') or '').upper(), pos=tour.upper(), elo=p.get('elo'), ark=p.get('ark'), hold=p.get('hold'), brk=p.get('brk'),
-                  spw=p.get('spw'), rpw=p.get('rpw'), rank=p.get('rank'), sv=p.get('sv'), age=p.get('age'), q=True)
+                  spw=p.get('spw'), rpw=p.get('rpw'), rank=p.get('rank'), sv=p.get('sv'), age=p.get('age'), pa=p.get('ppa'), rpa=p.get('rpa'), q=True)
             S[cur] = str(cur)
         for r in src[tour]:
             pid = pre + str(r['id']); b = birth(pid)
