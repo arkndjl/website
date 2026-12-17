@@ -21,7 +21,7 @@
   {{- $v := index $d $kind }}{{ $rows := $v.rows | default slice }}{{ $h := $v.h }}
   {{- $lbl := cond (eq $kind "kr") "kick returns" "punt returns" }}
   <div data-brk-pane="{{ $kind }}"{{ if ne $kind "kr" }} style="display:none"{{ end }}>
-  {{- partial "wintable-open.html" (dict "title" (printf "%s · %s" ($.Get "title" | default "special teams") $lbl) "icon" "football" "filter" (cond $col "Pos,Team,Yr" "Pos,Team") "rerank" true "gfxCols" "RK,Player,Adj,Pos,Team,Ret,Avg,OVR" "gfxDate" (printf "%s · %v" $lbl $d.season) "gfxMax" "25") }}
+  {{- partial "wintable-open.html" (dict "title" (printf "%s · %s" ($.Get "title" | default "special teams") $lbl) "icon" "football" "filter" (cond $col "Pos,Team,Yr" "Pos,Team") "rerank" true "gfxCols" (cond $col "RK,Player,Adj,Pos,Team,Ret,Avg,FV" "RK,Player,Adj,Pos,Team,Ret,Avg,OVR") "gfxDate" (printf "%s · %v" $lbl $d.season) "gfxMax" "25") }}
 <table class="cfb__table bw brk__table">
   <thead><tr>
     {{- /* Adj (the rank) first, then position, team, class, the sample (returns), Adj's companions (Yds+, YOE, Pts), FV, the return line */}}
