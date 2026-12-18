@@ -1,26 +1,26 @@
 {
- "asof": "2026-12-18T09:34:37.247Z",
+ "asof": "2026-12-18T12:52:46.211Z",
  "status": {
   "twitch": true,
   "youtube": true,
   "tiktok": true,
-  "x": true,
+  "x": false,
   "ig": false
  },
  "goals": {
   "twitch": {
-   "rate": 7.1,
+   "rate": 7,
    "prior": 7.4,
-   "tracked": 30.5,
+   "tracked": 31.3,
    "d30": {
     "goal": 289,
     "base": 281,
     "set": 1796760024845,
     "due": 1799352024845,
     "p0": 56,
-    "p": 16,
+    "p": 14,
     "f": 0,
-    "m": 0.296
+    "m": 0.323
    },
    "d90": {
     "goal": 295,
@@ -28,36 +28,36 @@
     "set": 1794899610245,
     "due": 1802675610245,
     "p0": 52,
-    "p": 51,
+    "p": 49,
     "f": 0.333,
-    "m": 0.338
+    "m": 0.347
    },
    "next": {
     "goal": 300,
-    "eta": "2027-03-08",
-    "p90": 63,
+    "eta": "2027-03-10",
+    "p90": 61,
     "from": 250,
     "base": 274,
     "set": 1794899610245,
     "eta0": "2027-03-07",
     "f": 0.62,
-    "m": 0.624
+    "m": 0.628
    },
    "opened": "2023-10-31"
   },
   "youtube": {
    "rate": 0.6,
    "prior": 1.1,
-   "tracked": 30.5,
+   "tracked": 31.3,
    "d30": {
     "goal": 43,
     "base": 42,
     "set": 1797528379514,
     "due": 1800120379514,
     "p0": 37,
-    "p": 37,
+    "p": 36,
     "f": 0,
-    "m": 0
+    "m": 0.027
    },
    "d90": {
     "goal": 44,
@@ -67,25 +67,25 @@
     "p0": 62,
     "p": 28,
     "f": 0,
-    "m": 0.338
+    "m": 0.347
    },
    "next": {
     "goal": 50,
-    "eta": "2028-06-27",
+    "eta": "2028-07-05",
     "p90": 2,
     "from": 25,
     "base": 42,
     "set": 1794899610245,
     "eta0": "2027-08-21",
     "f": 0.68,
-    "m": 0.715
+    "m": 0.716
    },
    "opened": "2023-11-10"
   },
   "tiktok": {
-   "rate": 6.8,
+   "rate": 6.7,
    "prior": 2.7,
-   "tracked": 30.5,
+   "tracked": 31.3,
    "d30": {
     "goal": 114,
     "base": 106,
@@ -94,7 +94,7 @@
     "p0": 53,
     "p": 0,
     "f": 0.625,
-    "m": 0.962
+    "m": 0.989
    },
    "d90": {
     "goal": 133,
@@ -102,27 +102,27 @@
     "set": 1795100284580,
     "due": 1802876284580,
     "p0": 52,
-    "p": 9,
+    "p": 8,
     "f": 0.154,
-    "m": 0.312
+    "m": 0.321
    },
    "next": {
     "goal": 150,
-    "eta": "2027-06-10",
+    "eta": "2027-06-13",
     "p90": 1,
     "from": 100,
     "base": 100,
     "set": 1794899610245,
     "eta0": "2028-08-01",
     "f": 0.22,
-    "m": 0.049
+    "m": 0.05
    },
    "opened": "2023-11-11"
   },
   "x": {
-   "rate": 4.2,
+   "rate": 4.1,
    "prior": 1.4,
-   "tracked": 30.5,
+   "tracked": 31.3,
    "d30": {
     "goal": 51,
     "base": 45,
@@ -131,7 +131,7 @@
     "p0": 59,
     "p": 0,
     "f": 0,
-    "m": 0.755
+    "m": 0.782
    },
    "d90": {
     "goal": 52,
@@ -139,20 +139,20 @@
     "set": 1795022156543,
     "due": 1802798156543,
     "p0": 56,
-    "p": 65,
+    "p": 63,
     "f": 0.364,
-    "m": 0.322
+    "m": 0.331
    },
    "next": {
     "goal": 50,
-    "eta": "2027-01-22",
+    "eta": "2027-01-23",
     "p90": 95,
     "from": 25,
     "base": 38,
     "set": 1794899610245,
     "eta0": "2027-10-13",
     "f": 0.8,
-    "m": 0.564
+    "m": 0.565
    },
    "opened": "2024-08-11"
   }
@@ -1629,6 +1629,15 @@
    "x": 45,
    "ttv": 91,
    "tth": 2183
+  },
+  {
+   "t": 1797598366211,
+   "twitch": 281,
+   "youtube": 42,
+   "tiktok": 111,
+   "x": 45,
+   "ttv": 91,
+   "tth": 2184
   }
  ],
  "yt": {
@@ -3752,7 +3761,7 @@
    {
     "k": "Follows / hour",
     "v": "0.18 live",
-    "d": "0.01 offline · 26.5x",
+    "d": "0.01 offline · 27.2x",
     "n": 11
    },
    {
@@ -3788,8 +3797,8 @@
    },
    {
     "k": "Twitch pace",
-    "v": "-0.6/mo vs lifetime",
-    "d": "6.8/mo tracked · 7.4/mo lifetime",
+    "v": "-0.8/mo vs lifetime",
+    "d": "6.6/mo tracked · 7.4/mo lifetime",
     "n": 31
    },
    {
@@ -3800,14 +3809,14 @@
    },
    {
     "k": "TikTok pace",
-    "v": "+8.1/mo vs lifetime",
-    "d": "10.8/mo tracked · 2.7/mo lifetime",
+    "v": "+7.8/mo vs lifetime",
+    "d": "10.5/mo tracked · 2.7/mo lifetime",
     "n": 31
    },
    {
     "k": "X pace",
-    "v": "+5.6/mo vs lifetime",
-    "d": "7/mo tracked · 1.4/mo lifetime",
+    "v": "+5.3/mo vs lifetime",
+    "d": "6.7/mo tracked · 1.4/mo lifetime",
     "n": 31
    },
    {
@@ -3826,7 +3835,7 @@
    {
     "k": "TikTok follows / 1k views",
     "v": null,
-    "d": "at 7 days tracked (30.5)",
+    "d": "at 7 days tracked (31.3)",
     "n": null,
     "wait": true
    }
@@ -4132,7 +4141,7 @@
      "views": 996,
      "likes": 21,
      "comments": null,
-     "age": 132.4,
+     "age": 132.6,
      "et": {
       "d": 5,
       "h": 18,
@@ -4148,7 +4157,7 @@
      "views": 2953,
      "likes": 19,
      "comments": null,
-     "age": 128.4,
+     "age": 128.5,
      "et": {
       "d": 2,
       "h": 21,
@@ -4164,7 +4173,7 @@
      "views": 1266,
      "likes": 21,
      "comments": null,
-     "age": 119.3,
+     "age": 119.4,
      "et": {
       "d": 4,
       "h": 22,
@@ -4180,7 +4189,7 @@
      "views": 1473,
      "likes": 1,
      "comments": null,
-     "age": 119.2,
+     "age": 119.3,
      "et": {
       "d": 5,
       "h": 1,
@@ -4196,7 +4205,7 @@
      "views": 92,
      "likes": 1,
      "comments": null,
-     "age": 103.2,
+     "age": 103.3,
      "et": {
       "d": 0,
       "h": 1,
@@ -4212,7 +4221,7 @@
      "views": 1331,
      "likes": 10,
      "comments": null,
-     "age": 87.3,
+     "age": 87.5,
      "et": {
       "d": 1,
       "h": 21,
@@ -4228,7 +4237,7 @@
      "views": 506,
      "likes": 5,
      "comments": null,
-     "age": 87.3,
+     "age": 87.5,
      "et": {
       "d": 1,
       "h": 21,
@@ -4244,7 +4253,7 @@
      "views": 187,
      "likes": 10,
      "comments": null,
-     "age": 86.6,
+     "age": 86.7,
      "et": {
       "d": 2,
       "h": 15,
@@ -4260,7 +4269,7 @@
      "views": 522,
      "likes": 4,
      "comments": null,
-     "age": 79.4,
+     "age": 79.5,
      "et": {
       "d": 2,
       "h": 20,
@@ -4276,7 +4285,7 @@
      "views": 300,
      "likes": 4,
      "comments": null,
-     "age": 72.3,
+     "age": 72.4,
      "et": {
       "d": 2,
       "h": 22,
@@ -4292,7 +4301,7 @@
      "views": 312,
      "likes": 0,
      "comments": null,
-     "age": 72.3,
+     "age": 72.4,
      "et": {
       "d": 2,
       "h": 23,
@@ -4308,7 +4317,7 @@
      "views": 364,
      "likes": 0,
      "comments": null,
-     "age": 71.3,
+     "age": 71.4,
      "et": {
       "d": 3,
       "h": 23,
@@ -4324,7 +4333,7 @@
      "views": 1453,
      "likes": 19,
      "comments": null,
-     "age": 31.6,
+     "age": 31.7,
      "et": {
       "d": 1,
       "h": 14,
@@ -4340,7 +4349,7 @@
      "views": 12,
      "likes": 0,
      "comments": null,
-     "age": 31.6,
+     "age": 31.7,
      "et": {
       "d": 1,
       "h": 14,
@@ -4356,7 +4365,7 @@
      "views": 1014,
      "likes": 9,
      "comments": null,
-     "age": 31.6,
+     "age": 31.7,
      "et": {
       "d": 1,
       "h": 14,
@@ -4372,7 +4381,7 @@
      "views": 113,
      "likes": 1,
      "comments": null,
-     "age": 30.2,
+     "age": 30.3,
      "et": {
       "d": 3,
       "h": 0,
@@ -4388,7 +4397,7 @@
      "views": 554,
      "likes": 6,
      "comments": null,
-     "age": 29.7,
+     "age": 29.9,
      "et": {
       "d": 3,
       "h": 10,
@@ -4404,7 +4413,7 @@
      "views": 1254,
      "likes": 10,
      "comments": null,
-     "age": 29.5,
+     "age": 29.6,
      "et": {
       "d": 3,
       "h": 16,
@@ -4420,7 +4429,7 @@
      "views": 2407,
      "likes": 10,
      "comments": null,
-     "age": 28.6,
+     "age": 28.8,
      "et": {
       "d": 4,
       "h": 13,
@@ -4436,7 +4445,7 @@
      "views": 1250,
      "likes": 18,
      "comments": null,
-     "age": 28.5,
+     "age": 28.7,
      "et": {
       "d": 4,
       "h": 16,
@@ -4452,7 +4461,7 @@
      "views": 1188,
      "likes": 9,
      "comments": null,
-     "age": 28.1,
+     "age": 28.2,
      "et": {
       "d": 5,
       "h": 2,
@@ -4468,7 +4477,7 @@
      "views": 15,
      "likes": 0,
      "comments": null,
-     "age": 27.9,
+     "age": 28.1,
      "et": {
       "d": 5,
       "h": 6,
@@ -4484,7 +4493,7 @@
      "views": 340,
      "likes": 6,
      "comments": null,
-     "age": 25.3,
+     "age": 25.5,
      "et": {
       "d": 0,
       "h": 20,
@@ -4500,7 +4509,7 @@
      "views": 131,
      "likes": 2,
      "comments": null,
-     "age": 18.1,
+     "age": 18.2,
      "et": {
       "d": 1,
       "h": 2,
@@ -4516,7 +4525,7 @@
      "views": 5,
      "likes": 0,
      "comments": null,
-     "age": 17.3,
+     "age": 17.4,
      "et": {
       "d": 1,
       "h": 22,
@@ -4536,7 +4545,7 @@
    "lpH": 0.18,
    "opH": 0.01,
    "hLive": 10.9,
-   "hOff": 720,
+   "hOff": 739.5,
    "live": null,
    "grid": [
     [
@@ -4850,10 +4859,10 @@
   },
   "tt": {
    "videos": 91,
-   "hearts": 2183,
+   "hearts": 2184,
    "hpv": 24,
    "newVideos": 5,
-   "newHearts": 151,
+   "newHearts": 152,
    "fpv": 1.22,
    "n": 10,
    "views": 3888,
@@ -5387,6 +5396,10 @@
     [
      1797528379514,
      2183
+    ],
+    [
+     1797598366211,
+     2184
     ]
    ],
    "grid": [
