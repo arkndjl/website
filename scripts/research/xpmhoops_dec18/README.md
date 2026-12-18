@@ -19,3 +19,7 @@ leaves out reads .476.
 Games, 2026-27 (lockbox, read only): 172 games with a forecast time, MAE xpmhoops 10.311, our game model 10.317, the close
 10.192 (t -.04); all 201, 10.565 / 10.605 / 10.485. Their forecast is a full game model, as ours is, so this is not a read
 on either player metric. Retest `xpmhoops_compare_2027` scores 2026-27 whole.
+
+LEBRON (BBall Index, nbarapm.com's public table in scripts/nba_lebron.json.gz), added Dec 18 on the same players: team net
+.629 (offense .611, defense .372); our XPM ahead by .034 (t 2.36, 5 of 9 pairs), pXPM .665. Player r with next season's BPM
+and DPM halves .763.
