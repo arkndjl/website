@@ -32,8 +32,26 @@ def theirs():
     return out, miss
 
 
+def lebron():
+    """BBall Index's LEBRON by season (scripts/nba_lebron.json.gz, nbarapm.com's public table) -> {year: {pid: {xpm, o, d}}}"""
+    import gzip
+    L = json.load(gzip.open(os.path.join(ROOT, 'scripts', 'nba_lebron.json.gz')))['seasons']; out = {}
+    for y, rows in L.items():
+        y = int(y)
+        if y not in R.S: continue
+        idx = {}
+        for pid, p in R.S[y]['p'].items(): idx.setdefault(names.key(p['n']), []).append(pid)
+        o = {}
+        for n_, net, of, df, mp, _ in rows:
+            c = idx.get(names.key(n_), [])
+            if len(c) > 1: c = sorted(c, key=lambda q: abs(R.S[y]['p'][q]['mp'] - mp))[:1]
+            if len(c) == 1: o[c[0]] = {'xpm': net, 'o': of, 'd': df}
+        out[y] = o
+    return out
+
+
 def main():
-    Hx, miss = theirs()
+    Hx, miss = theirs(); LB = lebron()
     for y in sorted(miss): print(y, 'unmatched', miss[y])
     rng = np.random.default_rng(0); pk = [rng.choice(R.TEAMPAIRS, len(R.TEAMPAIRS)) for _ in range(2000)]
     boot = lambda q: np.array([R.r2(sum((q[n] for n in p), [])) for p in pk])
@@ -49,14 +67,17 @@ def main():
         """Basketball-Reference's WS/48 and PER as published, on the same players; the rest take the common value"""
         if n not in B: B[n] = bbref(n)
         return {**common(n, 'txpm'), **{pid: v[k] for pid, v in B[n].items() if pid in Hx[n] and v[k] is not None}}
+    # LEBRON on the same players (those in the xpmhoops file); one of them LEBRON lacks takes the same common value
+    lbr = lambda n, k: {**common(n, CK[k]), **{pid: v[k] for pid, v in LB.get(n, {}).items() if pid in Hx[n]}}
     CK = {'xpm': 'txpm', 'o': 'toxpm', 'd': 'tdxpm', 'txpm': 'txpm', 'sxpm': 'txpm', 'bpm': 'txpm', 'dpm': 'txpm',
           'toxpm': 'toxpm', 'soxpm': 'toxpm', 'tdxpm': 'tdxpm', 'sdxpm': 'tdxpm'}
     sub = lambda n, k: {**common(n, CK[k]), **{pid: v[k] for pid, v in Hx[n].items()}}
     ours = lambda n, k: {**common(n, CK[k]), **{pid: p[k] for pid, p in R.S[n]['p'].items() if pid in Hx[n] and p.get(k) is not None}}
     M = {'net': {'xpmhoops XPM': lambda n: sub(n, 'xpm'), 'our XPM': lambda n: ours(n, 'txpm'), 'our pXPM': lambda n: ours(n, 'sxpm'),
-                 'BPM': lambda n: ours(n, 'bpm'), 'DPM': lambda n: ours(n, 'dpm'), 'WS/48': lambda n: pub(n, 'ws48'), 'PER': lambda n: pub(n, 'per')},
-         'o': {'xpmhoops O': lambda n: sub(n, 'o'), 'our O-XPM': lambda n: ours(n, 'toxpm'), 'our pO-XPM': lambda n: ours(n, 'soxpm')},
-         'd': {'xpmhoops D': lambda n: sub(n, 'd'), 'our D-XPM': lambda n: ours(n, 'tdxpm'), 'our pD-XPM': lambda n: ours(n, 'sdxpm')}}
+                 'BPM': lambda n: ours(n, 'bpm'), 'DPM': lambda n: ours(n, 'dpm'), 'WS/48': lambda n: pub(n, 'ws48'), 'PER': lambda n: pub(n, 'per'),
+                 'LEBRON': lambda n: lbr(n, 'xpm')},
+         'o': {'xpmhoops O': lambda n: sub(n, 'o'), 'O-LEBRON': lambda n: lbr(n, 'o'), 'our O-XPM': lambda n: ours(n, 'toxpm'), 'our pO-XPM': lambda n: ours(n, 'soxpm')},
+         'd': {'xpmhoops D': lambda n: sub(n, 'd'), 'D-LEBRON': lambda n: lbr(n, 'd'), 'our D-XPM': lambda n: ours(n, 'tdxpm'), 'our pD-XPM': lambda n: ours(n, 'sdxpm')}}
     res = {'pairs': R.TEAMPAIRS, 'unmatched': {str(y): v for y, v in miss.items()}, 'team': {}, 'player': {}, 'describe': {}}
     for side, mm in M.items():
         rows = (lambda v, n: R.team_rows(v, n)) if side == 'net' else (lambda v, n, s=side: side_rows(v, n, SIDE[s]))
@@ -70,8 +91,13 @@ def main():
                                't': round(float(d.mean() / d.std()), 2), 'pairsTheirsBetter': int(sum(R.r2(Q[lead][n]) > R.r2(Q[m][n]) for n in R.TEAMPAIRS))})
             print(side, m, {k: v for k, v in out[m].items() if k != 'byPair'}, flush=True)
         res['team'][side] = out
+        if side == 'net':                       # our XPM against LEBRON, the same draws
+            a2, b2 = boot(Q['our XPM']), boot(Q['LEBRON']); d2 = a2 - b2
+            res['xpmVsLebron'] = {'gap': round(float(d2.mean()), 4), 't': round(float(d2.mean() / d2.std()), 2),
+                                  'pairsBetter': int(sum(R.r2(Q['our XPM'][n]) > R.r2(Q['LEBRON'][n]) for n in R.TEAMPAIRS))}
+            print('xpm vs lebron', res['xpmVsLebron'])
     # player r against next season's BPM and DPM, players in both (each metric's own rows, same players)
-    for m in ('xpmhoops XPM', 'our XPM', 'our pXPM'):
+    for m in ('xpmhoops XPM', 'our XPM', 'our pXPM', 'LEBRON'):
         f = M['net'][m]; rr = {}
         for tk in ('bpm', 'dpm'):
             pl = []
