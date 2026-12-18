@@ -93,8 +93,8 @@ def nba():
         'test': (lambda P: {'t': "next season's team net rating · R²", 'lo': False, 'unit': '',
                             'rows': [[{'our XPM': 'ARKPM', 'our pXPM': 'pARKPM'}.get(k, k), v['r2'], 1 if k == 'our XPM' else 0]
                                      for k, v in sorted(P['team']['net'].items(), key=lambda kv: -kv[1]['r2'])],
-                            'n': f"same players · ahead of xpmhoops in {len(P['pairs']) - P['team']['net']['our XPM']['pairsTheirsBetter']} "
-                                 f"of {len(P['pairs'])} season pairs"})(J('data/xpmhoops_research.json')),
+                            'n': f"same players · ahead of xpmhoops in {len(P['pairs']) - P['team']['net']['our XPM']['pairsTheirsBetter']}, "
+                                 f"LEBRON in {P['xpmVsLebron']['pairsBetter']} of {len(P['pairs'])} season pairs"})(J('data/xpmhoops_research.json')),
         'viz': {'kind': 'dist', 't': f"qualified players {S[-1]['label']}", 'unit': '',
                 'bins': hist([p['xpm'] for p in last], -6, 10, 1), 'mark': 0, 'marks': [[REP, 'repl'], [0, 'avg']]},
         'top': {'t': f'best qualified season per player · {yrs}', 'rows': top('xpm'), 'dec': 1, 'sign': True},
