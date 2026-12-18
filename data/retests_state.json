@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-18",
-"n":320,
+"n":321,
 "count":{
 "watching":3,
 "done":2,
@@ -9,7 +9,7 @@
 "shipped":9,
 "due":9,
 "data":1,
-"waiting":291
+"waiting":292
 },
 "next":[
 "understat_return",
@@ -2679,6 +2679,23 @@
 "was":"Dec 17 2026, real picks of rounds 1-3 2020-25 among the 60 best left on the DraftTek final board (544 picks), on top of the live need (.45): new-club FA money the offseason before per starting spot t -0.52 (3 of 6, fitted sign positive), a starter-money signing t -2.21 (0 of 6), two offseasons back t 0.28; round 1 alone the money term t -2.76. Since 2012 first-round picks land at a room that took such money as often as the draft mix or more (cut .45: 56 against 42.7, z 2.34); CB rooms at .3 or more took a first-round corner 4 of 33 times against 14% of all team drafts. The need score already counts the pay, so nothing ships",
 "trigger":"DraftTek final boards for 2026 and 2027 added (eight drafts)",
 "gate":"scripts/research/fa_invest_dec17/prereg.md: held-out gain above zero at t by draft >= 2 after Holm over the three terms, 4 of 6 drafts (then more than half)",
+"due":"2027-05-22",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"nfl_mock_qb_trades",
+"t":"NFL mock: teams trade up into the top five for a QB, and a top-five holder with a set QB trades down",
+"sp":[
+"NFL",
+"CFB"
+],
+"ar":"draft",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 18 2026 (Noah), picks 2010-26, base round, ln pick in the round and a top-five dummy, leave one draft out. Draft-day deals: a QB taken at a top-five pick t -0.78, the holder with no QB need t -2.16, both t 0.13, the QB-needy team as the one moving up into picks 1-10 t -2.06. Every trade from Jan 1 to the draft: QB taken t -0.43 (coef +.67), holder with no QB need t -0.67 (coef +.58). Plain counts: 7 of 26 top-five QB picks were traded up to (6 of them in March or April) against 9 of 59 other top-five picks, and 5 of the 6 QBs taken at a pick held on Jan 1 by a team with a set QB came by trade. Sixteen trades in seventeen drafts are too few to beat the base held out. Shipped on Noah's call the same day (QB_TRADE .45 in cfb_teams.mjs, sized on simulated orders: QBs in the top five a draft .98 to 1.45 against 1.53 in history), so the retest decides whether it stays",
+"trigger":"the 2027 draft and its offseason trades added",
+"gate":"scripts/research/qb_higher_dec18/prereg.md parts 2-3: draft-clustered t >= 2 after Holm, more than half the drafts better",
 "due":"2027-05-22",
 "est":0,
 "state":"waiting"
