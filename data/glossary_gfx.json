@@ -2128,27 +2128,27 @@
    "bins": [
     [
      -0.3,
-     202
+     201
     ],
     [
      -0.25,
-     161
+     158
     ],
     [
      -0.2,
-     302
+     305
     ],
     [
      -0.15,
-     459
+     455
     ],
     [
      -0.1,
-     771
+     773
     ],
     [
      -0.05,
-     923
+     924
     ],
     [
      0.0,
@@ -2286,7 +2286,7 @@
    "dec": 2,
    "sign": true
   },
-  "foot": "3,857 players in the picture",
+  "foot": "3,855 players in the picture",
   "x": 1
  },
  "XV": {
@@ -4017,7 +4017,7 @@
      "Julian Sayin",
      "QB",
      "Ohio State",
-     7.43,
+     7.42,
      "paid 9.8",
      "/img/cfb/logos/194.png"
     ],
@@ -4049,7 +4049,7 @@
      "Drew Mestemaker",
      "QB",
      "Oklahoma State",
-     5.17,
+     5.16,
      "paid 2.9",
      "/img/cfb/logos/197.png"
     ],
@@ -4420,7 +4420,7 @@
   ],
   "viz": {
    "kind": "dist",
-   "t": "CFB Elo · 138 FBS teams · 2026-12-17",
+   "t": "CFB Elo · 138 FBS teams · 2026-12-18",
    "bins": [
     [
      1000,
@@ -5946,7 +5946,7 @@
    "dots": 1
   },
   "top": {
-   "t": "lowest xPick · predictive mock · 2026-12-17",
+   "t": "lowest xPick · predictive mock · 2026-12-18",
    "dec": 0,
    "rows": [
     [
@@ -6024,10 +6024,10 @@
     [
      "Jordan Seaton",
      "OL · LSU",
-     "LV",
+     "WSH",
      11,
      "cons 7",
-     "/img/nfl/lv.png"
+     "/img/nfl/wsh.png"
     ]
    ]
   },
@@ -6936,7 +6936,7 @@
    ]
   },
   "top": {
-   "t": "best in each league · OVR at rank · 2026-12-17",
+   "t": "best in each league · OVR at rank · 2026-12-18",
    "rows": [
     [
      "Victor Wembanyama",
@@ -7018,37 +7018,37 @@
    "sd 15 points, home field 2.5"
   ],
   "test": {
-   "t": "the committee's final ranking from one number · log likelihood",
-   "lo": false,
+   "t": "the committee's final ranking from one number · negative log likelihood",
+   "lo": true,
    "unit": "",
    "rows": [
     [
      "WAB",
-     -55.231,
+     55.231,
      1
     ],
     [
      "SRS, season only",
-     -70.933,
+     70.933,
      0
     ],
     [
      "losses",
-     -75.973,
+     75.973,
      0
     ],
     [
      "win %",
-     -77.031,
+     77.031,
      0
     ],
     [
      "model rating",
-     -80.03,
+     80.03,
      0
     ]
    ],
-   "n": "fit on the 2017-21 releases · final release of 4 later seasons · ahead of SRS in 4"
+   "n": "fit on 2017-21 · the final release of 4 later seasons"
   },
   "viz": {
    "kind": "line",
@@ -7984,7 +7984,7 @@
    "dots": 1
   },
   "top": {
-   "t": "blended NFL mock · picks 1-10 · FV · 2026-12-17",
+   "t": "blended NFL mock · picks 1-10 · FV · 2026-12-18",
    "rows": [
     [
      "Jeremiah Smith",
@@ -8007,7 +8007,7 @@
      "CB · Notre Dame",
      "LAC",
      67,
-     "pred 2 · conv 10",
+     "pred 2 · conv 11",
      "/img/nfl/lac.png"
     ],
     [
@@ -8015,7 +8015,7 @@
      "QB · Notre Dame",
      "NO",
      57,
-     "pred 9 · conv 12",
+     "pred 10 · conv 12",
      "/img/nfl/no.png"
     ],
     [
@@ -8023,48 +8023,48 @@
      "DT · Tennessee",
      "PHI",
      62,
-     "pred 10 · conv 5",
+     "pred 11 · conv 5",
      "/img/nfl/phi.png"
-    ],
-    [
-     "Ashton Hampton",
-     "CB · Clemson",
-     "CLE",
-     58,
-     "pred 7 · conv 9",
-     "/img/nfl/cle.png"
     ],
     [
      "Charlie Becker",
      "WR · Indiana",
-     "MIA",
+     "ATL",
      62,
      "pred 6 · conv 13",
-     "/img/nfl/mia.png"
+     "/img/nfl/atl.png"
     ],
     [
      "Dylan Stewart",
      "EDGE · South Carolina",
-     "BAL",
+     "MIA",
      57,
-     "pred 4 · conv 30",
-     "/img/nfl/bal.png"
+     "pred 4 · conv 31",
+     "/img/nfl/mia.png"
     ],
     [
-     "Drew Mestemaker",
-     "QB · Oklahoma State",
-     "ARI",
-     52,
-     "pred 5 · conv 32",
-     "/img/nfl/ari.png"
+     "Ashton Hampton",
+     "CB · Clemson",
+     "BAL",
+     58,
+     "pred 7 · conv 9",
+     "/img/nfl/bal.png"
     ],
     [
      "David Stone",
      "DT · Oklahoma",
      "NYJ",
      53,
-     "pred 33 · conv 3",
+     "pred 34 · conv 4",
      "/img/nfl/nyj.png"
+    ],
+    [
+     "Drew Mestemaker",
+     "QB · Oklahoma State",
+     "ARI",
+     52,
+     "pred 5 · conv 36",
+     "/img/nfl/ari.png"
     ]
    ],
    "dec": 0
@@ -8122,36 +8122,36 @@
   },
   "viz": {
    "kind": "bars",
-   "t": "mock picks at a listed need · 2026-12-17",
+   "t": "mock picks at a listed need · 2026-12-18",
    "unit": "%",
    "rows": [
     [
      "round 1",
-     62
+     66
     ],
     [
      "round 2",
-     66
+     62
     ],
     [
      "round 3",
-     66
+     56
     ],
     [
      "round 4",
-     41
+     56
     ],
     [
      "round 5",
-     47
+     44
     ],
     [
      "round 6",
-     31
+     38
     ],
     [
      "round 7",
-     34
+     31
     ]
    ]
   },
@@ -8254,7 +8254,7 @@
    "trade when the gain beats the price, pay ≥ 1.05 × the gap"
   ],
   "test": {
-   "t": "the predictive NFL mock · 2026-12-17",
+   "t": "the predictive NFL mock · 2026-12-18",
    "tiles": [
     [
      "trade-ups",
@@ -8316,8 +8316,8 @@
      "#4 Cleveland Browns",
      "Dylan Stewart",
      "CLE",
-     1.0426351258423876,
-     "sends #18 + #20 + #52",
+     1.0640902214275891,
+     "sends #17 + #20 + #52",
      "/img/nfl/cle.png"
     ],
     [
@@ -8337,59 +8337,59 @@
      "/img/nfl/tb.png"
     ],
     [
-     "#13 Miami Dolphins",
+     "#9 Washington Commanders",
+     "Jordan Seaton",
+     "WSH",
+     1.0451467268623025,
+     "sends #15 + #47 + #79",
+     "/img/nfl/wsh.png"
+    ],
+    [
+     "#13 Pittsburgh Steelers",
      "Austin Simmons",
-     "MIA",
-     1.0303030303030303,
-     "sends #33 + future",
-     "/img/nfl/mia.png"
+     "PIT",
+     1.0872079574369649,
+     "sends #22 + #54 + #76 + #86",
+     "/img/nfl/pit.png"
     ],
     [
-     "#22 Tennessee Titans",
-     "Greg Johnson",
-     "TEN",
-     1.3905386740331491,
-     "sends #29 + #34",
-     "/img/nfl/ten.png"
+     "#19 Cincinnati Bengals",
+     "Zereoue Williams",
+     "CIN",
+     1.0413877054169203,
+     "sends #25 + #57",
+     "/img/nfl/cin.png"
     ],
     [
-     "#42 New York Giants",
-     "A'Mauri Washington",
-     "NYG",
-     1.0375451263537905,
-     "sends #51 + #83",
-     "/img/nfl/nyg.png"
-    ],
-    [
-     "#43 Los Angeles Rams",
+     "#41 New England Patriots",
      "Sammy Omosigho",
-     "LAR",
-     1.0216579536967887,
-     "sends #50 + future",
-     "/img/nfl/lar.png"
+     "NE",
+     1.0997906489881366,
+     "sends #48 + #80",
+     "/img/nfl/ne.png"
     ],
     [
-     "#48 Chicago Bears",
-     "Devan Thompkins",
+     "#50 Chicago Bears",
+     "Clev Lubin",
      "CHI",
-     1.038732394366197,
-     "sends #61 + #93 + #134",
+     1.0318949343339587,
+     "sends #60 + #92",
      "/img/nfl/chi.png"
     ],
     [
-     "#49 Kansas City Chiefs",
-     "Kingston Lopa",
-     "KC",
-     1.029090909090909,
-     "sends #59 + #91",
-     "/img/nfl/kc.png"
+     "#55 San Francisco 49ers",
+     "Guerby Lambert",
+     "SF",
+     1.0757409440175631,
+     "sends #64 + #96",
+     "/img/nfl/sf.png"
     ],
     [
-     "#53 Denver Broncos",
-     "Cayden Green",
+     "#56 Denver Broncos",
+     "Carter Smith",
      "DEN",
-     1.1351909184726523,
-     "sends #60 + #92",
+     1.0158550396375992,
+     "sends #61 + #125",
      "/img/nfl/den.png"
     ]
    ],
@@ -9758,39 +9758,47 @@
   },
   "foot": "nflverse contracts (OverTheCap) · the need rule before it named the right team 2.8% of the time, against 3.1% by chance",
   "top": {
-   "t": "best left after the last pick · predictive mock · 2026-12-17",
+   "t": "best left after the last pick · predictive mock · 2026-12-18",
    "unit": "%",
    "dec": 1,
    "rows": [
     [
-     "Tony Diaz",
-     "WR · Iowa",
-     "MIN",
+     "Darren Agu",
+     "EDGE · New Mexico",
+     "KC",
      3.8,
-     "no WR drafted",
-     "/img/nfl/min.png"
+     "no EDGE drafted",
+     "/img/nfl/kc.png"
     ],
     [
-     "Umari Hatcher",
-     "WR · Syracuse",
-     "BUF",
-     6.1,
-     "136 miles from campus, 1 WR drafted",
-     "/img/nfl/buf.png"
+     "Dominick McKinley",
+     "DT · LSU",
+     "NO",
+     5.9,
+     "73 miles from campus, 1 DT drafted",
+     "/img/nfl/no.png"
+    ],
+    [
+     "Jacob Ponton",
+     "OL · Texas Tech",
+     "CHI",
+     3.9,
+     "no OL drafted",
+     "/img/nfl/chi.png"
     ],
     [
      "Cayden Lee",
      "WR · Missouri",
      "KC",
-     6.1,
-     "116 miles from campus, 1 WR drafted",
+     5.0,
+     "116 miles from campus, 2 WR drafted",
      "/img/nfl/kc.png"
     ],
     [
      "Carlos Hernandez",
      "WR · Wake Forest",
      "CAR",
-     6.2,
+     6.1,
      "71 miles from campus, 1 WR drafted",
      "/img/nfl/car.png"
     ],
@@ -9811,20 +9819,12 @@
      "/img/nfl/lar.png"
     ],
     [
-     "Aidan Chiles",
-     "QB · Northwestern",
-     "CHI",
-     6.6,
-     "14 miles from campus, no QB drafted",
-     "/img/nfl/chi.png"
-    ],
-    [
      "Trey Lubin",
      "CB · Rhode Island",
-     "WSH",
+     "PIT",
      3.6,
      "no CB drafted",
-     "/img/nfl/wsh.png"
+     "/img/nfl/pit.png"
     ],
     [
      "Justice Haynes",
@@ -9837,10 +9837,10 @@
     [
      "Jordan Norman",
      "EDGE · Tennessee",
-     "JAX",
+     "CIN",
      3.8,
      "no EDGE drafted",
-     "/img/nfl/jax.png"
+     "/img/nfl/cin.png"
     ]
    ]
   },
@@ -9857,7 +9857,7 @@
    "undrafted in the other mock counts as pick 290"
   ],
   "test": {
-   "t": "the predictive NFL mock · 2026-12-17",
+   "t": "the predictive NFL mock · 2026-12-18",
    "tiles": [
     [
      "reach chips",
@@ -9866,13 +9866,13 @@
     ],
     [
      "value chips",
-     "22",
+     "19",
      "taken earlier"
     ],
     [
      "picks graded",
      "224",
-     "26% with a chip"
+     "25% with a chip"
     ]
    ]
   },
@@ -9891,27 +9891,27 @@
     ],
     [
      "R2 reach",
-     7
+     8
     ],
     [
      "R2 value",
-     -6
+     -5
     ],
     [
      "R3 reach",
-     10
+     7
     ],
     [
      "R3 value",
-     -1
+     -2
     ],
     [
      "R4 reach",
-     6
+     8
     ],
     [
      "R4 value",
-     -3
+     -2
     ],
     [
      "R5 value",
@@ -9923,7 +9923,7 @@
     ],
     [
      "R7 value",
-     -4
+     -2
     ]
    ]
   },
@@ -9931,84 +9931,84 @@
    "t": "widest gaps between the two mocks · picks apart",
    "rows": [
     [
-     "Xavier Lewis",
-     "DT · North Carolina",
-     "ARI",
-     180,
-     "value · #201, other mock #21",
-     "/img/nfl/ari.png"
-    ],
-    [
-     "Jacob Ponton",
-     "OL · Texas Tech",
-     "ARI",
-     179,
-     "value · #224, other mock #45",
-     "/img/nfl/ari.png"
-    ],
-    [
      "Santana Hopper",
      "DT · Colorado",
-     "PIT",
-     174,
-     "value · #193, other mock #19",
-     "/img/nfl/pit.png"
+     "DEN",
+     179,
+     "value · #196, other mock #17",
+     "/img/nfl/den.png"
+    ],
+    [
+     "Xavier Lewis",
+     "DT · North Carolina",
+     "SEA",
+     175,
+     "value · #198, other mock #23",
+     "/img/nfl/sea.png"
     ],
     [
      "Jordan Seaton",
      "OL · LSU",
-     "LV",
-     168,
-     "reach · #11, other mock #179",
-     "/img/nfl/lv.png"
-    ],
-    [
-     "Junior Sherrill",
-     "WR · Vanderbilt",
      "WSH",
-     143,
-     "reach · #74, other mock #217",
+     163,
+     "reach · #9, other mock #172",
      "/img/nfl/wsh.png"
-    ],
-    [
-     "Deuce Alexander",
-     "WR · Ole Miss",
-     "LAC",
-     138,
-     "reach · #67, other mock #205",
-     "/img/nfl/lac.png"
-    ],
-    [
-     "Kelley Jones",
-     "CB · Mississippi State",
-     "CIN",
-     136,
-     "reach · #25, other mock #161",
-     "/img/nfl/cin.png"
     ],
     [
      "Amare Ferrell",
      "S · Indiana",
-     "TEN",
-     133,
-     "value · #162, other mock #29",
-     "/img/nfl/ten.png"
+     "NO",
+     135,
+     "value · #163, other mock #28",
+     "/img/nfl/no.png"
     ],
     [
-     "Eli Finley",
-     "TE · Louisiana Tech",
-     "MIA",
+     "Kelley Jones",
+     "CB · Mississippi State",
+     "MIN",
      133,
-     "value · #185, other mock #52",
-     "/img/nfl/mia.png"
+     "reach · #30, other mock #163",
+     "/img/nfl/min.png"
+    ],
+    [
+     "Nick James",
+     "DT · Pittsburgh",
+     "KC",
+     132,
+     "value · #166, other mock #34",
+     "/img/nfl/kc.png"
     ],
     [
      "Reed Harris",
      "WR · Arizona State",
      "KC",
-     130,
-     "reach · #27, other mock #157",
+     129,
+     "reach · #27, other mock #156",
      "/img/nfl/kc.png"
+    ],
+    [
+     "Deuce Alexander",
+     "WR · Ole Miss",
+     "IND",
+     129,
+     "reach · #67, other mock #196",
+     "/img/nfl/ind.png"
+    ],
+    [
+     "Junior Sherrill",
+     "WR · Vanderbilt",
+     "LV",
+     129,
+     "reach · #72, other mock #201",
+     "/img/nfl/lv.png"
+    ],
+    [
+     "Eli Finley",
+     "TE · Louisiana Tech",
+     "IND",
+     126,
+     "value · #177, other mock #51",
+     "/img/nfl/ind.png"
     ]
    ],
    "dec": 0
@@ -10083,7 +10083,7 @@
    ]
   },
   "top": {
-   "t": "P(#1 overall) · 200 simulated NFL drafts · 2026-12-17",
+   "t": "P(#1 overall) · 200 simulated NFL drafts · 2026-12-18",
    "unit": "%",
    "dec": 0,
    "rows": [
@@ -10091,71 +10091,71 @@
      "Jeremiah Smith",
      "WR · Ohio State",
      "",
-     32,
-     "range 1-7"
-    ],
-    [
-     "Drew Mestemaker",
-     "QB · Oklahoma State",
-     "",
-     17,
-     "range 1-46"
-    ],
-    [
-     "Colin Simmons",
-     "EDGE · Texas",
-     "",
-     11,
-     "range 1-16"
+     39,
+     "range 1-6"
     ],
     [
      "Leonard Moore",
      "CB · Notre Dame",
      "",
+     14,
+     "range 1-8"
+    ],
+    [
+     "Drew Mestemaker",
+     "QB · Oklahoma State",
+     "",
+     13,
+     "range 1-39"
+    ],
+    [
+     "Colin Simmons",
+     "EDGE · Texas",
+     "",
      10,
-     "range 2-10"
+     "range 1-13"
     ],
     [
      "CJ Carr",
      "QB · Notre Dame",
      "",
-     9,
-     "range 2-61"
-    ],
-    [
-     "Charlie Becker",
-     "WR · Indiana",
-     "",
-     4,
-     "range 3-26"
+     8,
+     "range 3-52"
     ],
     [
      "Dylan Stewart",
      "EDGE · South Carolina",
      "",
      4,
-     "range 2-19"
+     "range 3-19"
     ],
     [
      "Austin Simmons",
      "QB · Missouri",
      "",
-     4,
-     "range 4-81"
+     3,
+     "range 4-98"
     ],
     [
-     "Chris Cole",
-     "LB · Georgia",
+     "Charlie Becker",
+     "WR · Indiana",
      "",
      2,
-     "range 5-41"
+     "range 3-31"
+    ],
+    [
+     "Xavier Gilliam",
+     "DT · Tennessee",
+     "",
+     2,
+     "range 5-47"
     ],
     [
      "Darian Mensah",
      "QB · Miami",
      "",
      2,
-     "range 7-119"
+     "range 7-126"
     ]
    ]
   },
@@ -10340,7 +10340,7 @@
     ]
    ]
   },
-  "foot": "NFL P(#1 pick) now: MIA 74%, LAC 15%, TEN 11%",
+  "foot": "NFL P(#1 pick) now: MIA 73%, LAC 15%, TEN 12%",
   "x": 1
  },
  "CBB mock inputs": {
@@ -11178,7 +11178,7 @@
    "counted from the schedules in .github/workflows"
   ],
   "test": {
-   "t": "the week to Dec 18 2026",
+   "t": "the week to Dec 19 2026",
    "tiles": [
     [
      "workflows",
@@ -11324,7 +11324,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Dec 17 2026 23:46 UTC",
+   "t": "every feed at the last build · Dec 18 2026 00:09 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -11338,7 +11338,7 @@
     ],
     [
      "median age",
-     "0.2 h",
+     "0.6 h",
      "since its stamp"
     ]
    ]
@@ -11349,7 +11349,7 @@
    "bins": [
     [
      0,
-     79
+     87
     ],
     [
      6,
@@ -11357,11 +11357,11 @@
     ],
     [
      12,
-     12
+     6
     ],
     [
      18,
-     2
+     0
     ],
     [
      24,
@@ -11377,11 +11377,11 @@
     ],
     [
      42,
-     1
+     0
     ],
     [
      48,
-     0
+     1
     ],
     [
      54,
@@ -11461,25 +11461,25 @@
      "limit 216 h"
     ],
     [
-     "season value",
-     "college football",
-     "",
-     25,
-     "limit 36 h"
-    ],
-    [
-     "coaching staffs",
-     "college football",
-     "",
-     24,
-     "limit 192 h"
-    ],
-    [
      "refits",
      "model refits",
      "",
      24,
      "limit 216 h"
+    ],
+    [
+     "board",
+     "hockey prospects",
+     "",
+     15,
+     "limit 36 h"
+    ],
+    [
+     "games",
+     "NHL",
+     "",
+     15,
+     "limit 36 h"
     ]
    ]
   },
@@ -21315,7 +21315,7 @@
      "John Henry Daley",
      "EDGE · #110",
      "Michigan",
-     82.8,
+     82.9,
      null,
      "/img/cfb/logos/130.png"
     ],
@@ -21331,7 +21331,7 @@
      "Tobi Osunsanmi",
      "EDGE · #124",
      "Indiana",
-     80.5,
+     80.6,
      null,
      "/img/cfb/logos/84.png"
     ],
@@ -21347,7 +21347,7 @@
      "Howard Sampson",
      "OL · #123",
      "Texas Tech",
-     78.9,
+     79.0,
      null,
      "/img/cfb/logos/2641.png"
     ],
@@ -21363,7 +21363,7 @@
      "Jamari Sharpe",
      "CB · #131",
      "Indiana",
-     76.3,
+     76.4,
      null,
      "/img/cfb/logos/84.png"
     ],
@@ -21371,7 +21371,7 @@
      "Mateen Ibirogba",
      "DL · #153",
      "Texas Tech",
-     76.0,
+     75.9,
      null,
      "/img/cfb/logos/2641.png"
     ],
@@ -21387,7 +21387,7 @@
      "Ryan Wingo",
      "WR · #107",
      "Texas",
-     74.9,
+     75.0,
      null,
      "/img/cfb/logos/251.png"
     ]
@@ -21527,31 +21527,31 @@
      "Amare Thomas",
      "WR · #86",
      "Houston",
-     71.1,
+     71.2,
      null,
      "/img/cfb/logos/248.png"
-    ],
-    [
-     "Andrew Marshall",
-     "CB · #96",
-     "Nebraska",
-     69.2,
-     null,
-     "/img/cfb/logos/158.png"
     ],
     [
      "Rasheem Biles",
      "LB · #92",
      "Texas",
-     68.8,
+     68.9,
      null,
      "/img/cfb/logos/251.png"
+    ],
+    [
+     "Andrew Marshall",
+     "CB · #96",
+     "Nebraska",
+     68.8,
+     null,
+     "/img/cfb/logos/158.png"
     ],
     [
      "Jyaire Hill",
      "CB · #89",
      "Michigan",
-     61.3,
+     61.4,
      null,
      "/img/cfb/logos/130.png"
     ],
@@ -21559,7 +21559,7 @@
      "Junior Sherrill",
      "WR · #70",
      "Vanderbilt",
-     49.1,
+     49.3,
      null,
      "/img/cfb/logos/238.png"
     ],
@@ -21567,7 +21567,7 @@
      "Ty Benefield",
      "S · #38",
      "LSU",
-     46.5,
+     46.6,
      null,
      "/img/cfb/logos/99.png"
     ],
@@ -21575,7 +21575,7 @@
      "Matayo Uiagalelei",
      "EDGE · #66",
      "Oregon",
-     43.8,
+     44.0,
      null,
      "/img/cfb/logos/2483.png"
     ]
@@ -21858,7 +21858,7 @@
      "Julian Sayin",
      "QB",
      "Ohio State",
-     11.44,
+     11.43,
      "College",
      "/img/cfb/logos/194.png"
     ],
@@ -21930,7 +21930,7 @@
      "Gio Lopez",
      "QB",
      "Wake Forest",
-     3.27,
+     3.28,
      "College",
      "/img/cfb/logos/154.png"
     ]
@@ -22090,7 +22090,7 @@
      "Andrew Zock",
      "EDGE · Jr",
      "Toledo",
-     15.1,
+     14.7,
      null,
      "/img/cfb/logos/2649.png"
     ],
@@ -22793,7 +22793,7 @@
      "Alabama",
      "SEC",
      "ALA",
-     1897,
+     1899,
      "xW 8.4",
      "/img/cfb/logos/333.png"
     ],
@@ -22810,16 +22810,8 @@
      "ACC",
      "MIA",
      1845,
-     "xW 9.0",
+     "xW 9.1",
      "/img/cfb/logos/2390.png"
-    ],
-    [
-     "Ohio State",
-     "Big Ten",
-     "OSU",
-     1831,
-     "xW 8.1",
-     "/img/cfb/logos/194.png"
     ],
     [
      "Notre Dame",
@@ -22830,6 +22822,14 @@
      "/img/cfb/logos/87.png"
     ],
     [
+     "Ohio State",
+     "Big Ten",
+     "OSU",
+     1828,
+     "xW 8.1",
+     "/img/cfb/logos/194.png"
+    ],
+    [
      "Missouri",
      "SEC",
      "MIZ",
@@ -22838,20 +22838,20 @@
      "/img/cfb/logos/142.png"
     ],
     [
-     "USC",
-     "Big Ten",
-     "USC",
-     1811,
-     "xW 7.8",
-     "/img/cfb/logos/30.png"
-    ],
-    [
      "Tennessee",
      "SEC",
      "TENN",
      1794,
      "xW 6.7",
      "/img/cfb/logos/2633.png"
+    ],
+    [
+     "USC",
+     "Big Ten",
+     "USC",
+     1791,
+     "xW 7.5",
+     "/img/cfb/logos/30.png"
     ],
     [
      "Auburn",
@@ -24450,7 +24450,7 @@
   ],
   "viz": {
    "kind": "bars",
-   "t": "on the list by position · 2026-12-17",
+   "t": "on the list by position · 2026-12-18",
    "unit": "",
    "rows": [
     [
@@ -27380,7 +27380,7 @@
   "viz": {
    "kind": "line",
    "dots": 2,
-   "t": "Talent and Elo · 138 FBS teams · 2026-12-17",
+   "t": "Talent and Elo · 138 FBS teams · 2026-12-18",
    "x": "Talent",
    "y": "Elo",
    "ylo": 1000,
@@ -27474,7 +27474,7 @@
        1648
       ],
       [
-       25.1,
+       25.2,
        1617
       ],
       [
@@ -27570,7 +27570,7 @@
        1514
       ],
       [
-       15.1,
+       15.2,
        1450
       ],
       [
@@ -27611,15 +27611,15 @@
       ],
       [
        12,
+       1568
+      ],
+      [
+       12,
        1475
       ],
       [
        11.9,
        1726
-      ],
-      [
-       11.9,
-       1568
       ],
       [
        11.9,
@@ -27859,10 +27859,6 @@
       ],
       [
        3.3,
-       1376
-      ],
-      [
-       3.3,
        1239
       ],
       [
@@ -27872,6 +27868,10 @@
       [
        3.3,
        1291
+      ],
+      [
+       3.2,
+       1376
       ],
       [
        3.2,
@@ -28031,7 +28031,7 @@
        1689
       ],
       [
-       25.1,
+       25.2,
        1700
       ],
       [
@@ -28127,7 +28127,7 @@
        1625
       ],
       [
-       15.1,
+       15.2,
        1639
       ],
       [
@@ -28168,15 +28168,15 @@
       ],
       [
        12,
+       1514
+      ],
+      [
+       12,
        1550
       ],
       [
        11.9,
        1569
-      ],
-      [
-       11.9,
-       1514
       ],
       [
        11.9,
@@ -28416,10 +28416,6 @@
       ],
       [
        3.3,
-       1366
-      ],
-      [
-       3.3,
        1307
       ],
       [
@@ -28429,6 +28425,10 @@
       [
        3.3,
        1299
+      ],
+      [
+       3.2,
+       1366
       ],
       [
        3.2,
@@ -28566,7 +28566,7 @@
      "9-3",
      "ARIZ",
      1.64,
-     "talent rank 57",
+     "talent rank 58",
      "/img/cfb/logos/12.png"
     ],
     [
@@ -28893,7 +28893,7 @@
    ]
   },
   "top": {
-   "t": "national title odds · 2026-12-17",
+   "t": "national title odds · 2026-12-18",
    "rows": [
     [
      "Notre Dame",
@@ -31121,7 +31121,7 @@
    ]
   },
   "top": {
-   "t": "highest Leave% · 2026-12-17",
+   "t": "highest Leave% · 2026-12-18",
    "rows": [
     [
      "Ron Rivera",
@@ -35973,320 +35973,352 @@
      "n": "QB",
      "pts": [
       [
-       20.1,
+       20.0,
        18.6
       ],
       [
-       17.2,
-       15.4
+       17.4,
+       15.5
+      ],
+      [
+       17.3,
+       15.3
       ],
       [
        17.1,
+       16.4
+      ],
+      [
+       17.0,
        15.4
       ],
       [
-       16.8,
-       15.1
+       17.0,
+       12.5
       ],
       [
-       16.5,
-       12.3
+       15.9,
+       12.2
       ],
       [
-       15.5,
-       15.8
+       15.8,
+       14.7
       ],
       [
-       15.4,
-       13.9
-      ],
-      [
-       15.2,
+       15.3,
        15.2
       ],
       [
+       15.2,
+       13.8
+      ],
+      [
+       15.2,
+       17.9
+      ],
+      [
        15.0,
-       14.3
+       12.2
       ],
       [
        14.9,
-       13.0
+       12.8
+      ],
+      [
+       14.9,
+       14.5
       ],
       [
        14.7,
-       12.7
-      ],
-      [
-       14.6,
-       14.3
-      ],
-      [
-       14.5,
-       17.6
-      ],
-      [
-       14.4,
-       11.8
-      ],
-      [
-       14.3,
-       11.5
-      ],
-      [
-       14.2,
-       12.4
-      ],
-      [
-       13.9,
-       10.3
-      ],
-      [
-       13.8,
-       13.2
-      ],
-      [
-       13.7,
-       11.7
-      ],
-      [
-       13.0,
-       11.0
-      ],
-      [
-       12.9,
-       14.0
-      ],
-      [
-       12.8,
-       14.1
-      ],
-      [
-       12.6,
        13.5
       ],
       [
-       12.4,
-       14.3
-      ],
-      [
-       12.4,
-       14.4
-      ],
-      [
-       12.4,
+       14.5,
        12.9
       ],
       [
-       12.3,
-       10.9
+       14.3,
+       11.8
+      ],
+      [
+       14.1,
+       14.6
+      ],
+      [
+       14.0,
+       14.4
+      ],
+      [
+       13.6,
+       10.2
+      ],
+      [
+       13.4,
+       11.2
+      ],
+      [
+       13.2,
+       11.1
+      ],
+      [
+       13.1,
+       14.7
+      ],
+      [
+       12.9,
+       13.1
+      ],
+      [
+       12.7,
+       14.5
+      ],
+      [
+       12.6,
+       14.0
+      ],
+      [
+       12.5,
+       11.9
       ],
       [
        12.2,
+       13.2
+      ],
+      [
+       12.2,
+       13.2
+      ],
+      [
+       12.1,
        13.0
       ],
       [
        12.1,
-       12.7
-      ],
-      [
-       11.8,
-       13.0
-      ],
-      [
-       11.5,
-       11.4
-      ],
-      [
-       11.4,
-       12.8
-      ],
-      [
-       11.3,
-       13.9
-      ],
-      [
-       11.3,
-       11.8
-      ],
-      [
-       11.2,
-       12.6
-      ],
-      [
-       10.9,
-       12.3
-      ],
-      [
-       10.9,
-       13.4
-      ],
-      [
-       10.9,
-       10.7
-      ],
-      [
-       10.5,
        12.9
       ],
       [
+       11.8,
+       12.5
+      ],
+      [
+       11.5,
+       11.0
+      ],
+      [
+       11.2,
+       11.8
+      ],
+      [
+       10.9,
+       13.7
+      ],
+      [
+       10.9,
+       10.3
+      ],
+      [
+       10.9,
+       12.5
+      ],
+      [
+       10.8,
+       13.4
+      ],
+      [
+       10.7,
+       12.5
+      ],
+      [
+       10.7,
+       11.4
+      ],
+      [
+       10.3,
+       12.8
+      ],
+      [
+       10.3,
+       12.2
+      ],
+      [
        10.0,
-       12.1
+       10.2
       ],
       [
        9.9,
-       9.9
+       11.5
       ],
       [
-       9.8,
-       12.1
+       9.9,
+       13.3
       ],
       [
-       9.8,
-       11.7
-      ],
-      [
-       9.7,
-       11.4
+       9.6,
+       10.6
       ],
       [
        9.5,
        11.7
       ],
       [
-       9.2,
-       13.0
-      ],
-      [
-       9.2,
-       9.1
-      ],
-      [
-       9.1,
-       10.4
-      ],
-      [
-       9.1,
-       9.9
-      ],
-      [
-       8.7,
-       10.6
-      ],
-      [
-       8.4,
-       10.9
-      ],
-      [
-       8.3,
-       8.2
-      ],
-      [
-       8.3,
-       10.6
-      ],
-      [
-       8.3,
-       11.8
-      ],
-      [
-       8.2,
-       10.2
-      ],
-      [
-       8.1,
-       12.3
-      ],
-      [
-       8.1,
-       9.1
-      ],
-      [
-       8.0,
-       10.0
-      ],
-      [
-       8.0,
-       8.2
-      ],
-      [
-       7.9,
-       10.6
-      ],
-      [
-       7.8,
-       14.6
-      ],
-      [
-       7.8,
-       11.2
-      ],
-      [
-       7.8,
-       10.1
-      ],
-      [
-       7.7,
+       9.5,
        11.6
       ],
       [
-       7.5,
-       9.9
+       9.2,
+       10.8
       ],
       [
-       7.4,
-       10.3
+       9.2,
+       8.7
       ],
       [
-       7.0,
-       10.5
+       9.1,
+       8.6
       ],
       [
-       6.9,
-       10.4
+       9.1,
+       12.2
       ],
       [
-       6.9,
-       9.4
+       9.1,
+       9.1
       ],
       [
-       6.8,
+       8.9,
        10.7
       ],
       [
+       8.9,
+       9.7
+      ],
+      [
+       8.8,
+       12.6
+      ],
+      [
+       8.7,
+       11.1
+      ],
+      [
+       8.5,
+       11.0
+      ],
+      [
+       8.5,
+       11.6
+      ],
+      [
+       8.5,
+       9.2
+      ],
+      [
+       8.4,
+       10.3
+      ],
+      [
+       8.3,
+       10.6
+      ],
+      [
+       8.3,
+       10.3
+      ],
+      [
+       8.0,
+       11.7
+      ],
+      [
+       7.9,
+       10.9
+      ],
+      [
+       7.8,
+       9.9
+      ],
+      [
+       7.8,
+       10.6
+      ],
+      [
+       7.8,
+       10.0
+      ],
+      [
+       7.6,
+       14.5
+      ],
+      [
+       7.6,
+       10.6
+      ],
+      [
+       7.5,
+       10.4
+      ],
+      [
+       7.4,
+       11.0
+      ],
+      [
+       7.3,
+       8.8
+      ],
+      [
+       7.2,
+       7.9
+      ],
+      [
+       7.2,
+       10.6
+      ],
+      [
+       7.0,
+       7.8
+      ],
+      [
+       7.0,
+       9.6
+      ],
+      [
        6.7,
+       10.3
+      ],
+      [
+       6.7,
+       7.8
+      ],
+      [
+       6.6,
+       8.0
+      ],
+      [
+       6.6,
        10.0
       ],
       [
        6.5,
-       10.1
+       10.0
       ],
       [
-       6.4,
-       9.9
+       6.5,
+       8.7
       ],
       [
-       6.3,
-       8.3
-      ],
-      [
-       6.3,
-       9.1
+       6.5,
+       9.2
       ],
       [
        6.3,
-       8.0
+       9.5
       ],
       [
        6.2,
-       7.5
+       8.0
       ],
       [
        6.1,
-       7.3
-      ],
-      [
-       6.1,
-       9.0
+       9.2
       ],
       [
        6.0,
@@ -36294,355 +36326,323 @@
       ],
       [
        6.0,
+       9.7
+      ],
+      [
+       5.9,
+       9.8
+      ],
+      [
+       5.7,
        9.6
       ],
       [
-       5.8,
-       9.5
-      ],
-      [
-       5.8,
-       7.4
-      ],
-      [
        5.7,
-       9.2
-      ],
-      [
-       5.7,
-       9.5
+       10.9
       ],
       [
        5.6,
-       8.1
+       9.8
       ],
       [
-       5.3,
-       9.0
+       5.6,
+       8.5
+      ],
+      [
+       5.5,
+       8.7
+      ],
+      [
+       5.4,
+       6.4
+      ],
+      [
+       5.4,
+       9.1
       ],
       [
        5.2,
-       8.3
+       7.0
       ],
       [
-       5.1,
-       8.6
+       5.2,
+       8.8
+      ],
+      [
+       5.0,
+       8.8
+      ],
+      [
+       5.0,
+       9.1
+      ],
+      [
+       5.0,
+       8.4
       ],
       [
        4.9,
-       9.3
+       9.0
       ],
       [
        4.7,
-       10.4
-      ],
-      [
-       4.6,
-       7.1
-      ],
-      [
-       4.5,
        8.8
       ],
       [
        4.5,
-       6.7
-      ],
-      [
-       4.5,
-       8.9
-      ],
-      [
-       4.4,
        7.7
       ],
       [
+       4.5,
+       8.3
+      ],
+      [
+       4.4,
+       8.6
+      ],
+      [
        4.3,
-       7.9
+       8.8
+      ],
+      [
+       4.3,
+       6.6
+      ],
+      [
+       4.2,
+       8.0
+      ],
+      [
+       4.2,
+       8.0
       ],
       [
        4.1,
-       8.2
+       7.7
       ],
       [
        4.1,
+       7.1
+      ],
+      [
+       4.0,
+       8.8
+      ],
+      [
+       3.9,
        8.5
       ],
       [
-       4.0,
-       5.8
-      ],
-      [
-       4.0,
-       8.1
-      ],
-      [
        3.9,
-       7.6
+       7.7
       ],
       [
-       3.9,
+       3.8,
        8.6
       ],
       [
        3.8,
-       6.4
+       8.1
       ],
       [
-       3.8,
-       8.7
+       3.7,
+       6.0
+      ],
+      [
+       3.7,
+       8.0
       ],
       [
        3.6,
-       7.5
+       8.1
       ],
       [
-       3.6,
+       3.5,
+       8.8
+      ],
+      [
+       3.4,
        8.2
       ],
       [
        3.4,
-       8.0
+       8.3
       ],
       [
-       3.4,
+       3.3,
        8.6
       ],
       [
        3.3,
+       8.0
+      ],
+      [
+       3.2,
        7.9
       ],
       [
-       3.2,
-       8.8
-      ],
-      [
-       3.2,
-       7.3
-      ],
-      [
-       3.1,
-       8.2
-      ],
-      [
-       3.1,
-       7.3
-      ],
-      [
-       3.1,
-       8.2
-      ],
-      [
-       3.1,
-       7.6
-      ],
-      [
        3.0,
        8.3
       ],
       [
        3.0,
-       8.8
+       6.3
       ],
       [
-       3.0,
-       7.6
-      ],
-      [
-       2.8,
+       2.9,
        7.2
       ],
       [
-       2.8,
-       8.1
-      ],
-      [
-       2.8,
-       7.6
-      ],
-      [
        2.7,
-       8.4
-      ],
-      [
-       2.7,
-       5.7
-      ],
-      [
-       2.6,
-       8.3
+       6.9
       ],
       [
        2.5,
-       6.4
+       8.0
       ],
       [
        2.4,
-       7.1
+       8.3
       ],
       [
-       2.4,
-       7.6
+       2.1,
+       7.9
       ],
       [
-       2.2,
-       6.7
-      ],
-      [
-       2.2,
-       6.0
+       2.0,
+       7.3
       ],
       [
        1.9,
+       6.5
+      ],
+      [
+       1.8,
        7.2
       ],
       [
-       1.9,
-       7.7
+       1.8,
+       7.1
       ],
       [
        1.8,
        7.4
       ],
       [
+       1.7,
+       8.2
+      ],
+      [
+       1.7,
+       7.8
+      ],
+      [
+       1.6,
+       6.7
+      ],
+      [
        1.5,
-       6.7
-      ],
-      [
-       1.3,
-       6.9
-      ],
-      [
-       1.1,
-       7.1
-      ],
-      [
-       1.1,
-       7.2
-      ],
-      [
-       1.1,
-       7.5
-      ],
-      [
-       0.8,
-       6.7
-      ],
-      [
-       0.5,
-       7.1
-      ],
-      [
-       0.5,
        7.4
       ],
       [
-       0.3,
-       5.7
+       1.0,
+       7.0
       ],
       [
-       0.3,
-       6.6
-      ],
-      [
-       0.2,
-       5.4
-      ],
-      [
-       -0.1,
-       6.4
-      ],
-      [
-       -0.2,
-       3.9
-      ],
-      [
-       -0.3,
-       5.7
-      ],
-      [
-       -0.7,
-       6.5
-      ],
-      [
-       -0.7,
-       4.0
-      ],
-      [
-       -0.7,
-       6.9
-      ],
-      [
-       -0.9,
+       0.9,
        6.3
       ],
       [
-       -1.0,
-       5.9
+       0.6,
+       7.2
       ],
       [
-       -1.3,
-       7.5
+       0.4,
+       5.5
+      ],
+      [
+       0.2,
+       7.3
+      ],
+      [
+       0.2,
+       4.1
+      ],
+      [
+       0.1,
+       8.7
+      ],
+      [
+       0.1,
+       4.4
+      ],
+      [
+       0.0,
+       6.8
+      ],
+      [
+       -0.0,
+       6.6
+      ],
+      [
+       0.0,
+       6.6
+      ],
+      [
+       -0.1,
+       6.8
+      ],
+      [
+       -1.0,
+       5.6
       ],
       [
        -1.3,
        6.6
       ],
       [
-       -1.8,
-       7.9
+       -1.5,
+       6.2
+      ],
+      [
+       -1.5,
+       5.6
+      ],
+      [
+       -1.6,
+       4.3
+      ],
+      [
+       -1.7,
+       5.3
       ],
       [
        -1.8,
-       5.1
+       6.2
+      ],
+      [
+       -1.8,
+       6.2
       ],
       [
        -2.0,
-       6.0
+       5.6
       ],
       [
        -2.1,
-       5.9
+       5.8
       ],
       [
-       -2.2,
-       5.1
+       -2.1,
+       6.2
       ],
       [
        -2.4,
-       4.0
+       3.8
       ],
       [
-       -2.6,
-       5.3
-      ],
-      [
-       -2.7,
-       6.0
-      ],
-      [
-       -3.0,
+       -4.0,
        4.9
-      ],
-      [
-       -3.1,
-       3.3
-      ],
-      [
-       -3.1,
-       5.3
-      ],
-      [
-       -3.3,
-       5.7
-      ],
-      [
-       -3.9,
-       5.3
-      ],
-      [
-       -5.8,
-       4.1
       ]
      ]
     }
@@ -36655,7 +36655,7 @@
      "Darian Mensah",
      "476 plays",
      "Miami",
-     20.1,
+     20.0,
      "pSV/60 18.6",
      "/img/cfb/logos/2390.png"
     ],
@@ -36663,15 +36663,15 @@
      "David McComb",
      "121 plays",
      "Miami (OH)",
-     17.7,
-     "pSV/60 13.0",
+     19.2,
+     "pSV/60 13.5",
      "/img/cfb/logos/193.png"
     ],
     [
      "Maalik Murphy",
      "120 plays",
      "Oregon State",
-     17.4,
+     17.6,
      "pSV/60 11.7",
      "/img/cfb/logos/204.png"
     ],
@@ -36679,63 +36679,63 @@
      "Hauss Hejny",
      "331 plays",
      "Colorado State",
-     17.2,
-     "pSV/60 15.4",
+     17.4,
+     "pSV/60 15.5",
      "/img/cfb/logos/36.png"
-    ],
-    [
-     "Gio Lopez",
-     "422 plays",
-     "Wake Forest",
-     17.1,
-     "pSV/60 15.4",
-     "/img/cfb/logos/154.png"
     ],
     [
      "Brad Jackson",
      "474 plays",
      "Texas State",
-     16.8,
-     "pSV/60 15.1",
+     17.3,
+     "pSV/60 15.3",
      "/img/cfb/logos/326.png"
-    ],
-    [
-     "Luke Fahey",
-     "221 plays",
-     "Ohio State",
-     16.5,
-     "pSV/60 12.3",
-     "/img/cfb/logos/194.png"
     ],
     [
      "Julian Sayin",
      "228 plays",
      "Ohio State",
-     15.5,
-     "pSV/60 15.8",
+     17.1,
+     "pSV/60 16.4",
      "/img/cfb/logos/194.png"
     ],
     [
-     "Aidan Chiles",
-     "283 plays",
-     "Northwestern",
-     15.4,
-     "pSV/60 13.9",
-     "/img/cfb/logos/77.png"
+     "Gio Lopez",
+     "422 plays",
+     "Wake Forest",
+     17.0,
+     "pSV/60 15.4",
+     "/img/cfb/logos/154.png"
     ],
     [
-     "Devon Dampier",
-     "528 plays",
-     "Utah",
-     15.2,
-     "pSV/60 15.2",
-     "/img/cfb/logos/254.png"
+     "Luke Fahey",
+     "221 plays",
+     "Ohio State",
+     17.0,
+     "pSV/60 12.5",
+     "/img/cfb/logos/194.png"
+    ],
+    [
+     "Caden Veltkamp",
+     "533 plays",
+     "Florida Atlantic",
+     15.9,
+     "pSV/60 12.2",
+     "/img/cfb/logos/2226.png"
+    ],
+    [
+     "Tayven Jackson",
+     "395 plays",
+     "North Texas",
+     15.8,
+     "pSV/60 14.7",
+     "/img/cfb/logos/249.png"
     ]
    ],
    "dec": 1,
    "sign": true
   },
-  "foot": "193 quarterbacks and 936 skill players on the tabs · defenders left out",
+  "foot": "193 quarterbacks and 937 skill players on the tabs · defenders left out",
   "x": 1
  },
  "SVAR": {
@@ -39557,7 +39557,7 @@
      1
     ],
     [
-     "serve and return ratings",
+     "Kalman ratings",
      0.3834,
      0
     ],

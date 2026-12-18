@@ -238,7 +238,7 @@ def spw(h):
         'use': 'The tennis serve and return tabs. xHold and xBreak turn the same ratings into games held and broken.',
         'f': ['SPW+ = serve side of PA − top-100 mean', 'xHold = P(hold) at base + SPW+, game chain'],
         'test': {'t': "next season's serve points won · r", 'lo': False, 'unit': '',
-                 'rows': [['SPW+ / RPW+', S1['pa_decay']['r'], 1], ['serve and return ratings', S1['kalman']['r'], 0], ['SPW and RPW raw', S1['raw']['r'], 0]],
+                 'rows': [['SPW+ / RPW+', S1['pa_decay']['r'], 1], ['Kalman ratings', S1['kalman']['r'], 0], ['SPW and RPW raw', S1['raw']['r'], 0]],
                  'n': f"Dec 31 of each season · {TR['seasons'][0]}-{str(TR['seasons'][-1])[2:]} · log loss a point {S1['kalman']['ll']:.4f} to {S1['pa_decay']['ll']:.4f}"},
         'viz': {'kind': 'line', 't': 'ARK top 100, each tour', 'x': 'SPW+', 'y': 'RPW+', 'series': ser, 'dots': 2, 'ref': 0},
         'top': {'t': 'highest SPW+ in the ARK top 100, five a tour', 'rows': [[p['n'], f"xHold {p['xhold']:.1f}%", p['tour'], p['spwp'], f"RPW+ {p['rpwp']:+.1f}"] for p in top], 'dec': 1, 'sign': True},
