@@ -1,0 +1,19 @@
+# Result (Dec 18 2026)
+
+`python3 scripts/research/xpmhoops_dec18/test.py` -> `data/xpmhoops_research.json`. Their file lists players with 1,000+
+possessions, so every player it leaves out takes one value for every metric, and the test only reads how each metric rates
+the same players. Nine season pairs, 2014-15 to 2025-26 without the bubble seasons, 2,000 bootstrap draws by pair.
+
+| next season's team rating, R2 | xpmhoops | our XPM | our pXPM | BPM | DPM |
+|---|---|---|---|---|---|
+| net | .567 | .663 (t -3.95, theirs ahead 2 of 9) | .665 (t -3.81, 0 of 9) | .638 | .626 |
+| offense | .559 | .650 (t -3.00) | .654 (t -3.80) | | |
+| defense | .334 | .429 (t -1.98) | .453 (t -2.50) | | |
+
+Player r with next season's BPM and DPM halves (2,790 player seasons, 250+ minutes): xpmhoops .670, XPM .809, pXPM .832.
+Same-season team net R2: xpmhoops .702, ours .994 (ours is team-adjusted). Their file with its own fill for the players it
+leaves out reads .476.
+
+Games, 2026-27 (lockbox, read only): 172 games with a forecast time, MAE xpmhoops 10.311, our game model 10.317, the close
+10.192 (t -.04); all 201, 10.565 / 10.605 / 10.485. Their forecast is a full game model, as ours is, so this is not a read
+on either player metric. Retest `xpmhoops_compare_2027` scores 2026-27 whole.
