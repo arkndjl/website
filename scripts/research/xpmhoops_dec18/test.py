@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import names
 import nba_pxpm_research as R
 from nba_rxpm_research import wcorr
-from nba_side_research import team_rows as side_rows, SIDE
+from nba_side_research import team_rows as side_rows, SIDE, bbref
 
 C = os.path.join(ROOT, 'scripts', '.cache', 'xpmhoops')
 TM = {'BKN': 'BRK', 'CHA': 'CHO', 'PHX': 'PHO', 'NOP': 'NOP'}
@@ -43,12 +43,18 @@ def main():
         out = {pid: p for pid, p in R.S[n]['p'].items() if pid not in Hx[n] and p.get(k) is not None}
         w = np.array([p['mp'] for p in out.values()], float); v = np.array([p[k] for p in out.values()], float)
         c = float((w * v).sum() / w.sum()); return {pid: c for pid in out}
+    B = {}
+
+    def pub(n, k):
+        """Basketball-Reference's WS/48 and PER as published, on the same players; the rest take the common value"""
+        if n not in B: B[n] = bbref(n)
+        return {**common(n, 'txpm'), **{pid: v[k] for pid, v in B[n].items() if pid in Hx[n] and v[k] is not None}}
     CK = {'xpm': 'txpm', 'o': 'toxpm', 'd': 'tdxpm', 'txpm': 'txpm', 'sxpm': 'txpm', 'bpm': 'txpm', 'dpm': 'txpm',
           'toxpm': 'toxpm', 'soxpm': 'toxpm', 'tdxpm': 'tdxpm', 'sdxpm': 'tdxpm'}
     sub = lambda n, k: {**common(n, CK[k]), **{pid: v[k] for pid, v in Hx[n].items()}}
     ours = lambda n, k: {**common(n, CK[k]), **{pid: p[k] for pid, p in R.S[n]['p'].items() if pid in Hx[n] and p.get(k) is not None}}
     M = {'net': {'xpmhoops XPM': lambda n: sub(n, 'xpm'), 'our XPM': lambda n: ours(n, 'txpm'), 'our pXPM': lambda n: ours(n, 'sxpm'),
-                 'BPM': lambda n: ours(n, 'bpm'), 'DPM': lambda n: ours(n, 'dpm')},
+                 'BPM': lambda n: ours(n, 'bpm'), 'DPM': lambda n: ours(n, 'dpm'), 'WS/48': lambda n: pub(n, 'ws48'), 'PER': lambda n: pub(n, 'per')},
          'o': {'xpmhoops O': lambda n: sub(n, 'o'), 'our O-XPM': lambda n: ours(n, 'toxpm'), 'our pO-XPM': lambda n: ours(n, 'soxpm')},
          'd': {'xpmhoops D': lambda n: sub(n, 'd'), 'our D-XPM': lambda n: ours(n, 'tdxpm'), 'our pD-XPM': lambda n: ours(n, 'sdxpm')}}
     res = {'pairs': R.TEAMPAIRS, 'unmatched': {str(y): v for y, v in miss.items()}, 'team': {}, 'player': {}, 'describe': {}}

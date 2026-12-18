@@ -88,9 +88,13 @@ def nba():
         'use': 'It is the headline number on every NBA board, and it feeds VORX, the game models, and the CBB FV target.',
         'f': ['XPM = .5 DPM + .5 BPM + team adjustment', 'O-XPM, D-XPM: same blend each side', 'defense adds .4 × z(minutes a game)'],
         'parts': [['databallr DPM', .5], ['Basketball-Reference BPM', .5]],
+        # against xpmhoops.com's XPM and the published metrics on the same players (scripts/research/xpmhoops_dec18/test.py:
+        # their file lists 1,000+ possessions, so everyone else takes one value for every metric)
         'test': (lambda P: {'t': "next season's team net rating · R²", 'lo': False, 'unit': '',
-                            'rows': [[k, v['team'], 1 if k == 'XPM' else 0] for k, v in sorted(P['public']['net'].items(), key=lambda kv: -kv[1]['team'])],
-                            'n': f"{len(P['pairs'])} season pairs · every metric as published, on next season's minutes"})(J('data/nba_side_research.json')),
+                            'rows': [[{'our XPM': 'XPM', 'our pXPM': 'pXPM'}.get(k, k), v['r2'], 1 if k == 'our XPM' else 0]
+                                     for k, v in sorted(P['team']['net'].items(), key=lambda kv: -kv[1]['r2'])],
+                            'n': f"same players · ahead of xpmhoops in {len(P['pairs']) - P['team']['net']['our XPM']['pairsTheirsBetter']} "
+                                 f"of {len(P['pairs'])} season pairs"})(J('data/xpmhoops_research.json')),
         'viz': {'kind': 'dist', 't': f"qualified players {S[-1]['label']}", 'unit': '',
                 'bins': hist([p['xpm'] for p in last], -6, 10, 1), 'mark': 0, 'marks': [[REP, 'repl'], [0, 'avg']]},
         'top': {'t': f'best qualified season per player · {yrs}', 'rows': top('xpm'), 'dec': 1, 'sign': True},
