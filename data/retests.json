@@ -5362,9 +5362,26 @@
    "after": "nba:champ:2027",
    "lag": 30,
    "est": 1,
-   "trigger": "2026-27 finished; or possession-level lineups parsed, which would open EPM's other half (a decayed ridge with the skills number as its prior, home court and the rubber band effect controlled); the same term on college pARKPM waits on the same run",
+   "trigger": "2026-27 finished; the same term on college pARKPM waits on the same run",
    "gate": "scripts/research/arkpm_epm_dec18/prereg.md: held-out player t <= -2 (Holm over the three) and team net R2 P(better) >= .9 with the 2025-26 to 2026-27 pair added",
    "run_hint": "python3 scripts/research/arkpm_epm_dec18/test.py"
+  },
+  {
+   "key": "arkpm_rapm_prior",
+   "t": "Our own decayed RAPM on ESPN lineup stints, shrunk to pARKPM, with home court and the score margin controlled",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Dec 18 2026 (scripts/research/arkpm_rapm_dec18/): picked on players every fold took live pARKPM; picked on teams, held-out next-season team net R2 .6765 to .6711 (P(better) .18, 0 of 9 pairs), player RMSE 1.1943 to 1.2205 (t 1.04); no point of the grid (half-life 180 to 730 days, penalty 2,000 to 50,000 possessions) beat live on either test, the best being the heaviest penalty and shortest memory (.6764, 1.2068)",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished, or counted possessions and tracking stats from a source the runner can read",
+   "gate": "scripts/research/arkpm_rapm_dec18/prereg.md: arm A the Nov 24 gate, arm B team net R2 P(better) >= .9 with the player RMSE no worse, Noah's call",
+   "run_hint": "python3 scripts/nba_lineups.py --pull 2013 2027, then python3 scripts/research/arkpm_rapm_dec18/test.py"
   },
   {
    "key": "nhl_pwar_aging_res",
