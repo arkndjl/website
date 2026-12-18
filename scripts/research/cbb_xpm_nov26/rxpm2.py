@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CBB rXPM round 2 (prereg.md, "rXPM round 2"): descriptive candidates from Barttorvik player game logs against GBPM.
+"""CBB rARKPM round 2 (prereg.md, "rARKPM round 2"): descriptive candidates from Barttorvik player game logs against GBPM.
 Data: scripts/.cache/cbb/games_bt/{y}.json.gz (2013-2026), scripts/.cache/team_adj adv/tr files. No 2026-27.
     python3 rxpm2.py -> rxpm2.json"""
 import gzip, json, math, os, sys

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Lead check: the board's xBPM (walk-forward: value for season y fit on target seasons <= y-1) in place of last-season
-BPM in the roster prior (as roster.py 'swap' does with pXPM), same harness.  -> roster_xbpm.json"""
+BPM in the roster prior (as roster.py 'swap' does with pARKPM), same harness.  -> roster_xbpm.json"""
 import json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -32,5 +32,5 @@ _, _, sc = A.predict(lambda n: vn[n]); base = json.load(open(os.path.join(HERE, 
 b = base['base']; px = base['swap']
 d = [sc['byPair'][n] - b['byPair'][str(n)] for n in A.PAIRS]; t, p = A.paired_t(d)
 out = {'xBPM swap': {'teamR2': [b['teamR2'], sc['teamR2']], 'playerR_vsBPM': [b['playerR_vsBPM'], sc['playerR_vsBPM']], 'pairsBetter': int(sum(x > 0 for x in d)), 't': t},
-       'pXPM swap (roster.json)': px}
+       'pARKPM swap (roster.json)': px}
 print(json.dumps(out)); json.dump(out, open(os.path.join(HERE, 'roster_xbpm.json'), 'w'), indent=1)

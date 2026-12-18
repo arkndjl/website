@@ -20,14 +20,14 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
 
 ## Basketball
 
-- **NBA XPM** = rXPM (same thing): team-adjusted, the #1 descriptive metric. **pXPM** = 3-season weighted, 200-minute
-  shrink to role mean plus aging (predictive). **VORX** = value over replacement on team-adjusted rXPM.
+- **NBA ARKPM** = rARKPM (same thing): team-adjusted, the #1 descriptive metric. **pARKPM** = 3-season weighted, 200-minute
+  shrink to role mean plus aging (predictive). **VORX** = value over replacement on team-adjusted rARKPM.
   **ARC** (.25) is a game-model input only.
-- **CBB XPM** = rXPM: BPM + team mean (GBPM - BPM), per side. **CBB pXPM**: predictive; the box form stays in FV
-  and the game prior. **xXPM**: next-season projection. **CBB VORX** (was WAR) =
-  (shrunk XPM - R) x min/40 x .68 x .0187, R by position (G, F, C): -1.4 + the position's offset among the 9th-12th men,
+- **CBB ARKPM** = rARKPM: BPM + team mean (GBPM - BPM), per side. **CBB pARKPM**: predictive; the box form stays in FV
+  and the game prior. **xARKPM**: next-season projection. **CBB VORX** (was WAR) =
+  (shrunk ARKPM - R) x min/40 x .68 x .0187, R by position (G, F, C): -1.4 + the position's offset among the 9th-12th men,
   last three finished seasons (Nov 28 2026).
-- Qualified NBA and CBB boards sort by XPM, all-player and value boards by VORX; XPM sits before VORX (Noah, Nov 28).
+- Qualified NBA and CBB boards sort by ARKPM, all-player and value boards by VORX; ARKPM sits before VORX (Noah, Nov 28).
 
 ## Replacement levels (Noah, Nov 28 2026)
 
@@ -74,10 +74,10 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
 - Noah asked on Dec 17 for every sport's metrics to be stated by context, descriptive and predictive, on a page of its own. The registry is
   `research/arkmetrics.json`, drawn on Process > Applying ARKMETRICS with each pick's held-out number read from its file. A pick changes
   only through a held-out test, and a new board takes the pick of its context.
-- **NBA**: season value VORX, season rate XPM (O-XPM / D-XPM by side), next season pXPM with its 80% range, three seasons 3Y, overall OVR,
+- **NBA**: season value VORX, season rate ARKPM (O-ARKPM / D-ARKPM by side), next season pARKPM with its 80% range, three seasons 3Y, overall OVR,
   dollars Surplus / xAAV, teams the ARK Ranking; record and the adjusted unit ratings for a team so far.
-- **CBB**: XPM (rate) and VORX (count), Game Score for one game, WAB for a team's resume (beside the ARK rating, never ahead of it on a
-  predictive table); predictive pXPM (xXPM with newcomers), FV for prospects, the ARK Ranking and the roster prior for teams; the
+- **CBB**: ARKPM (rate) and VORX (count), Game Score for one game, WAB for a team's resume (beside the ARK rating, never ahead of it on a
+  predictive table); predictive pARKPM (xARKPM with newcomers), FV for prospects, the ARK Ranking and the roster prior for teams; the
   returning tab by Ret+In VORX.
 - **NFL**: XV (count) and **XV/60** (rate: XV over an average regular at the sub-position a 60 snaps, working label) describe; pXP/60
   within a position predicts and rXP/60 stays its target; teams read the ARK Ranking.

@@ -1,4 +1,4 @@
-"""T3: XPM (proj) prior (nba_xpm.prior_xpm) vs last season's pXPM, on season XPM; guard = held-out 80% cover after refit"""
+"""T3: ARKPM (proj) prior (nba_xpm.prior_xpm) vs last season's pARKPM, on season ARKPM; guard = held-out 80% cover after refit"""
 import json, math, os
 import numpy as np
 import common as C

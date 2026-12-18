@@ -5,9 +5,9 @@ data/post_charts.json {id: {svg, legend}} and placed with {{< postchart "<id>" >
 
     python3 scripts/post_charts.py
 
-xpm-*: the XPM stabilization post, from data/nba_xpm_stability_research.json and the pXPM shrink fits
-(old k 600 = nba_xpm.SHRINK_K; next-season RMSEs and the new pXPM from scripts/nba_pxpm_research.py).
-cbb-*: the college XPM post, from data/cbb_xpm_research.json.
+xpm-*: the ARKPM stabilization post, from data/nba_xpm_stability_research.json and the pARKPM shrink fits
+(old k 600 = nba_xpm.SHRINK_K; next-season RMSEs and the new pARKPM from scripts/nba_pxpm_research.py).
+cbb-*: the college ARKPM post, from data/cbb_xpm_research.json.
 p1-*: Process #1, from the ARKLOG, site stats and the LAURSEN_111 and ARKNDJL social files."""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -19,12 +19,12 @@ def xpm_charts():
     d = json.load(open(os.path.join(ROOT, 'data', 'nba_xpm_stability_research.json')))
     out = {}
     ks = sorted(d['byK'], key=int)
-    out['xpm-splithalf'] = {'legend': ['box XPM', 'on-court +/-'], 'svg': LB.chart_svg({
+    out['xpm-splithalf'] = {'legend': ['box ARKPM', 'on-court +/-'], 'svg': LB.chart_svg({
         'title': 'Split-half r by games per half', 'y_fmt': 'num', 'x_label': 'games per half', 'y_label': 'split-half r',
         'ref': {'y': 0.5, 'label': 'r = .50'},
-        'series': [{'points': [{'x': int(k), 'y': d['byK'][k][n]} for k in ks]} for n in ('box XPM', 'on-court +/-')]})}
+        'series': [{'points': [{'x': int(k), 'y': d['byK'][k][n]} for k in ks]} for n in ('box ARKPM', 'on-court +/-')]})}
     short = {'3PA rate': '3PA', 'AST/48': 'AST', 'PTS/48': 'PTS', 'OREB/48': 'ORB', 'DREB/48': 'DRB', 'BLK/48': 'BLK',
-             'TOV/48': 'TOV', 'PF/48': 'PF', 'box XPM': 'XPM', 'STL/48': 'STL', 'on-court +/-': '+/-', 'TS%': 'TS%'}
+             'TOV/48': 'TOV', 'PF/48': 'PF', 'box ARKPM': 'ARKPM', 'STL/48': 'STL', 'on-court +/-': '+/-', 'TS%': 'TS%'}
     st = sorted(d['stab'].items(), key=lambda t: t[1]['g50x'])
     w0 = LB.W; LB.W = 420
     out['xpm-stats'] = {'legend': ['games to r = .50 (90% CI)'], 'svg': LB.chart_svg({
@@ -35,16 +35,16 @@ def xpm_charts():
     mps = list(range(0, 3001, 250))
     px = json.load(open(os.path.join(ROOT, 'data', 'nba_pxpm_research.json')))    # scripts/nba_pxpm_research.py
     k2 = px['ship'][0]
-    out['xpm-shrink'] = {'legend': ['one-dial shrink, k 600', f'{rho} x MP / (MP + {pad})', f'MP / (MP + {pad})', f'pXPM, k {k2} (one season)'], 'svg': LB.chart_svg({
-        'title': 'Shrink weight on rXPM by minutes', 'x_label': 'minutes', 'y_label': 'weight on rXPM', 'y_fmt': 'pct',
+    out['xpm-shrink'] = {'legend': ['one-dial shrink, k 600', f'{rho} x MP / (MP + {pad})', f'MP / (MP + {pad})', f'pARKPM, k {k2} (one season)'], 'svg': LB.chart_svg({
+        'title': 'Shrink weight on rARKPM by minutes', 'x_label': 'minutes', 'y_label': 'weight on rARKPM', 'y_fmt': 'pct',
         'series': [{'points': [{'x': m, 'y': round(f(m), 3)} for m in mps]} for f in
                    (lambda m: m / (m + k), lambda m: rho * m / (m + pad), lambda m: m / (m + pad), lambda m: m / (m + k2))]})}
     b = px['base']
     out['xpm-rmse'] = {'legend': ['next-season RMSE'], 'svg': LB.chart_svg({
-        'title': 'Next-season XPM error', 'type': 'bar', 'x_label': '', 'y_label': 'RMSE',
-        'series': [{'points': [{'x': 'BPM', 'y': b['BPM']['player']}, {'x': 'box XPM', 'y': b['rXPM']['player']},
-                               {'x': 'DPM', 'y': b['DPM']['player']}, {'x': 'k 600', 'y': b['pXPM (live)']['player']},
-                               {'x': 'pXPM', 'y': px['loo']['player']}]}]})}
+        'title': 'Next-season ARKPM error', 'type': 'bar', 'x_label': '', 'y_label': 'RMSE',
+        'series': [{'points': [{'x': 'BPM', 'y': b['BPM']['player']}, {'x': 'box ARKPM', 'y': b['rARKPM']['player']},
+                               {'x': 'DPM', 'y': b['DPM']['player']}, {'x': 'k 600', 'y': b['pARKPM (live)']['player']},
+                               {'x': 'pARKPM', 'y': px['loo']['player']}]}]})}
     pr = json.load(open(os.path.join(ROOT, 'data', 'nba_xpm_predictive_research.json')))['all']
     order = sorted(pr.items(), key=lambda t: -t[1]['predict'])
     lab = {'on-court +/-': '+/-', 'RAPM (1-yr)': 'RAPM', 'HAPM (1-yr)': 'HAPM', 'LEBRON': 'LEBR'}
@@ -57,14 +57,14 @@ def xpm_charts():
 
 
 def cbb_xpm_charts():
-    """cbb-*: the college XPM post, from data/cbb_xpm_research.json (pxpm2, rxpm3: scripts/research/cbb_xpm_nov26)"""
+    """cbb-*: the college ARKPM post, from data/cbb_xpm_research.json (pxpm2, rxpm3: scripts/research/cbb_xpm_nov26)"""
     d = json.load(open(os.path.join(ROOT, 'data', 'cbb_xpm_research.json'))); P, H = d['pxpm2']['byPair'], d['rxpm3']
     out = {}
-    out['cbb-pxpm-pairs'] = {'legend': ['pXPM', 'BPM'], 'svg': LB.chart_svg({
+    out['cbb-pxpm-pairs'] = {'legend': ['pARKPM', 'BPM'], 'svg': LB.chart_svg({
         'title': 'Next-season team strength R2 by season projected', 'y_fmt': 'num', 'x_label': 'season projected (spring year)', 'y_label': 'R2',
         'series': [{'points': [{'x': int(k) + 1, 'y': P[n][k]} for k in sorted(P[n])]} for n in ('pxpm', 'bpm')]})}
     W = H['team']['wab_g']['bySeason']
-    out['cbb-rxpm-wab'] = {'legend': ['XPM', 'BPM'], 'svg': LB.chart_svg({
+    out['cbb-rxpm-wab'] = {'legend': ['ARKPM', 'BPM'], 'svg': LB.chart_svg({
         'title': 'Team wins above bubble R2 by season', 'y_fmt': 'num', 'x_label': 'season (spring year)', 'y_label': 'R2',
         'series': [{'points': [{'x': int(k), 'y': W[n][k]} for k in sorted(W[n])]} for n in ('h', 'bpm')]})}
     return out

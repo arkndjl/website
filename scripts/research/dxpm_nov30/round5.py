@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""NBA pXPM by side (Nov 30 2026): pO-XPM, pD-XPM and pXPM against the public halves and the descriptive XPM, on next
+"""NBA pARKPM by side (Nov 30 2026): pO-ARKPM, pD-ARKPM and pARKPM against the public halves and the descriptive ARKPM, on next
 season's team offense, defense and net rating (the test of scripts/nba_side_research.py, nine pairs), and the ideas
 that came out of rounds 2 to 4 tried on the projection:
-  role   pD-XPM (and pO-XPM) + b x z(minutes a game) x mp / (mp + 250), b picked on the other eight pairs
-  teamd  pD-XPM + c x (team-adjusted D-XPM less its box blend), the team adjustment the projection leaves out
+  role   pD-ARKPM (and pO-ARKPM) + b x z(minutes a game) x mp / (mp + 250), b picked on the other eight pairs
+  teamd  pD-ARKPM + c x (team-adjusted D-ARKPM less its box blend), the team adjustment the projection leaves out
 Pass: P(better than live) >= .9 over 2,000 resamples of the pairs and more pairs won than lost.
 python3 scripts/research/dxpm_nov30/round5.py -> round5.json"""
 import json, os, sys
@@ -15,8 +15,8 @@ R2 = R4.R2; R = R2.R
 T = R.T.copy(); T['d'] = R2.num(T.def_rtg); T['o'] = R2.num(T.off_rtg); LG = T.groupby('year')[['o', 'd']].mean()
 TG = {'o': {(r.year, r.tm): r.o - LG.o[r.year] for r in T.itertuples()}, 'd': {(r.year, r.tm): LG.d[r.year] - r.d for r in T.itertuples()}}
 TG['net'] = {k: TG['o'][k] + TG['d'][k] for k in TG['o']}
-KEYS = {'o': {'pO-XPM': 'soxpm', 'O-XPM': 'toxpm', 'O-DPM': 'odpm', 'O-BPM': 'obpm'}, 'd': {'pD-XPM': 'sdxpm', 'D-XPM': 'tdxpm', 'D-DPM': 'ddpm', 'D-BPM': 'dbpm'},
-        'net': {'pXPM': 'sxpm', 'XPM': 'txpm', 'DPM': 'dpm', 'BPM': 'bpm'}}
+KEYS = {'o': {'pO-ARKPM': 'soxpm', 'O-ARKPM': 'toxpm', 'O-DPM': 'odpm', 'O-BPM': 'obpm'}, 'd': {'pD-ARKPM': 'sdxpm', 'D-ARKPM': 'tdxpm', 'D-DPM': 'ddpm', 'D-BPM': 'dbpm'},
+        'net': {'pARKPM': 'sxpm', 'ARKPM': 'txpm', 'DPM': 'dpm', 'BPM': 'bpm'}}
 
 
 def field(n, k): return {pid: p[k] for pid, p in R.S[n]['p'].items() if p.get(k) is not None}

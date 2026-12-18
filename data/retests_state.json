@@ -291,7 +291,7 @@
 "ar":"fv",
 "kind":"retest",
 "how":"hand",
-"was":"data/cbb_live_fit.json is dated Nov 3 2026 (k 63 newcomers, 128 returners, the reconstruction and the xXPM weights), before the Nov 26 refit put pXPM into the returner drivers and took last-season BPM out; the Dec 2 live maps were fit on top of it (data/cbb_live_cal.json fit stamps cbb_fit Nov 26, cbb_live_fit Nov 3). Not rerun Dec 7: no game logs in the audit container",
+"was":"data/cbb_live_fit.json is dated Nov 3 2026 (k 63 newcomers, 128 returners, the reconstruction and the xARKPM weights), before the Nov 26 refit put pARKPM into the returner drivers and took last-season BPM out; the Dec 2 live maps were fit on top of it (data/cbb_live_cal.json fit stamps cbb_fit Nov 26, cbb_live_fit Nov 3). Not rerun Dec 7: no game logs in the audit container",
 "trigger":"python3 scripts/cbb_live_backtest.py on the current cbb_fit.json, with cbb_odds_minutes_spread (same rows)",
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
@@ -627,7 +627,7 @@
 },
 {
 "key":"cbb_xpm_shift_usage",
-"t":"CBB O-XPM: the offensive team shift by usage",
+"t":"CBB O-ARKPM: the offensive team shift by usage",
 "sp":[
 "CBB"
 ],
@@ -666,7 +666,7 @@
 "ar":"games",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 9 2026 (scripts/research/cbb_prior_fv_dec09): the prior's fvtop term had been reading the board's FV models of the day while its weights were fit on the Oct 30 models; it now reads a frozen copy of those. Rebuilding the history on the current models with every driver they keep (pXPM point in time, height for role, Stat+) lost to the frozen copy: tune MAE +0.0003 (t 1.45), held +0.0006 (t 2.62).",
+"was":"Dec 9 2026 (scripts/research/cbb_prior_fv_dec09): the prior's fvtop term had been reading the board's FV models of the day while its weights were fit on the Oct 30 models; it now reads a frozen copy of those. Rebuilding the history on the current models with every driver they keep (pARKPM point in time, height for role, Stat+) lost to the frozen copy: tune MAE +0.0003 (t 1.45), held +0.0006 (t 2.62).",
 "trigger":"the full CBB game refit with the Barttorvik game logs (cbb_bpi_input_full_data), or the next change to the board's returner model",
 "gate":"walk-forward margin MAE against the frozen models: tune t <= -1.5, held and held lined no worse; a pass replaces scripts/data/cbb_prior_fvfit.json and refits the prior in the same change",
 "due":"2027-01-15",
@@ -675,7 +675,7 @@
 },
 {
 "key":"cbb_xpm_shift_minutes",
-"t":"CBB rXPM: the team shift by minutes a game instead of the same for every player",
+"t":"CBB rARKPM: the team shift by minutes a game instead of the same for every player",
 "sp":[
 "CBB"
 ],
@@ -684,7 +684,7 @@
 "how":"hand",
 "was":"Dec 17: who sat out, net R2 .0734 to .0737 (t -5.97, 10 of 10 seasons), offense .0399 to .0403, defense level; next-season team net R2 .6147 to .6165; passed its gate and was not shipped (the point-in-time history and the five fits that train on it could not be rebuilt on the same form that day)",
 "trigger":"a machine with Barttorvik's season files in scripts/.cache/cbb/bt (the cbb-board runner's cache), so cbb_xpm_hist.py can be rebuilt on the new form",
-"gate":"scripts/research/arkmetrics_dec17/cbb/prereg.md S3 confirmed on the 19-season designs of scripts/research/cbb_xpm_nov26/rxpm10.py (who sat out t <= -2 on all / starters, WAB a game no worse), then each model that trains on scripts/data/cbb_xpm_hist.json.gz through its own gate (xXPM, Next, next up, Transfer%, landing)",
+"gate":"scripts/research/arkmetrics_dec17/cbb/prereg.md S3 confirmed on the 19-season designs of scripts/research/cbb_xpm_nov26/rxpm10.py (who sat out t <= -2 on all / starters, WAB a game no worse), then each model that trains on scripts/data/cbb_xpm_hist.json.gz through its own gate (xARKPM, Next, next up, Transfer%, landing)",
 "due":"2027-01-15",
 "est":0,
 "state":"waiting"
@@ -1364,7 +1364,7 @@
 "ar":"teams",
 "kind":"deferred",
 "how":"hand",
-"was":"untestable: no point in time FV or NIL before the Nov 28 2026 forward logs; the base uses 247 composite + PFN score (CFB) and pXPM (CBB)",
+"was":"untestable: no point in time FV or NIL before the Nov 28 2026 forward logs; the base uses 247 composite + PFN score (CFB) and pARKPM (CBB)",
 "trigger":"2027 starters on file (PFN 2027 season) with the Nov 2026 to Aug 2027 board vintages and On3 NIL snaps (scripts/data/snaps)",
 "gate":"scripts/research/start_odds_nov28/prereg.md: held-out log loss against the shipped model, t >= 2 clustered by team (one season: two-fold team split)",
 "due":"2027-02-24",
@@ -1683,7 +1683,7 @@
 "ar":"metrics",
 "kind":"deferred",
 "how":"hand",
-"was":"Dec 17: its season mean tracks season XPM at r 0.9533 against 0.8533 for Game Score and 0.6288 for plus-minus (8 of 8 seasons); odd / even reliability at 20 games 0.7078 against 0.828; not built into a page",
+"was":"Dec 17: its season mean tracks season ARKPM at r 0.9533 against 0.8533 for Game Score and 0.6288 for plus-minus (8 of 8 seasons); odd / even reliability at 20 games 0.7078 against 0.828; not built into a page",
 "trigger":"a page that shows NBA player game lines (box scores) is built",
 "gate":"ships with the first page that shows NBA game lines; the anchor weight is tested then (a part anchor may keep more of the reliability)",
 "due":"2027-03-01",
@@ -2440,14 +2440,14 @@
 },
 {
 "key":"cbb_xpm_side_lead",
-"t":"CBB O-XPM and D-XPM against BPM and game BPM given the same minutes shrink",
+"t":"CBB O-ARKPM and D-ARKPM against BPM and game BPM given the same minutes shrink",
 "sp":[
 "CBB"
 ],
 "ar":"metrics",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 30: with the shrink XPM leads the published halves (offense .547 against .537, defense .553 against .522), but BPM shrunk the same reads .565 on offense and .551 on defense, so the team shift still costs next season on offense",
+"was":"Nov 30: with the shrink ARKPM leads the published halves (offense .547 against .537, defense .553 against .522), but BPM shrunk the same reads .565 on offense and .551 on defense, so the team shift still costs next season on offense",
 "trigger":"2026-27 finished",
 "gate":"next-season team rating on that side above both public halves with the same shrink, bootstrap p >= .9",
 "due":"2027-05-05",
@@ -2456,7 +2456,7 @@
 },
 {
 "key":"cbb_xpm_side_ideas",
-"t":"CBB XPM: the NBA team adjustment and box terms on each side",
+"t":"CBB ARKPM: the NBA team adjustment and box terms on each side",
 "sp":[
 "CBB"
 ],
@@ -2465,7 +2465,7 @@
 "how":"hand",
 "was":"Nov 30: the team's sum set to its adjusted efficiency lost to the game BPM shift (offense .502 against .516, defense .504 against .521); box terms on top lost on both sides (.496, .499)",
 "trigger":"2026-27 finished",
-"gate":"next-season team rating on that side above live XPM, leave one pair out, bootstrap p >= .9",
+"gate":"next-season team rating on that side above live ARKPM, leave one pair out, bootstrap p >= .9",
 "due":"2027-05-05",
 "est":0,
 "state":"waiting"
@@ -2488,32 +2488,32 @@
 },
 {
 "key":"cbb_pxpm_topend",
-"t":"CBB pXPM: a top-end term (P x |P|), the OVR term that passed for the NBA and NHL defensemen",
+"t":"CBB pARKPM: a top-end term (P x |P|), the OVR term that passed for the NBA and NHL defensemen",
 "sp":[
 "CBB"
 ],
 "ar":"metrics",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 17: next-season rXPM RMSE 2.2143 to 2.2144 (t .92, 8 of 14 origins), fitted b .0007",
-"trigger":"2026-27 finished (one more origin), before the October 2027 pXPM freeze",
-"gate":"scripts/research/arkmetrics_dec17/cbb/prereg.md P1: walk-forward RMSE below pXPM at t <= -2, more origins better",
+"was":"Dec 17: next-season rARKPM RMSE 2.2143 to 2.2144 (t .92, 8 of 14 origins), fitted b .0007",
+"trigger":"2026-27 finished (one more origin), before the October 2027 pARKPM freeze",
+"gate":"scripts/research/arkmetrics_dec17/cbb/prereg.md P1: walk-forward RMSE below pARKPM at t <= -2, more origins better",
 "due":"2027-05-05",
 "est":0,
 "state":"waiting"
 },
 {
 "key":"cbb_pxpm_avail",
-"t":"CBB pXPM: games missed last season as a term, the OVR availability term that passed for the NBA",
+"t":"CBB pARKPM: games missed last season as a term, the OVR availability term that passed for the NBA",
 "sp":[
 "CBB"
 ],
 "ar":"metrics",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 17: next-season rXPM RMSE 2.2441 to 2.2446 (t 1.56, 1 of 7 origins), the fitted sign positive",
-"trigger":"2026-27 finished (one more origin), before the October 2027 pXPM freeze",
-"gate":"scripts/research/arkmetrics_dec17/cbb/prereg.md P2: walk-forward RMSE below pXPM at t <= -2, more origins better",
+"was":"Dec 17: next-season rARKPM RMSE 2.2441 to 2.2446 (t 1.56, 1 of 7 origins), the fitted sign positive",
+"trigger":"2026-27 finished (one more origin), before the October 2027 pARKPM freeze",
+"gate":"scripts/research/arkmetrics_dec17/cbb/prereg.md P2: walk-forward RMSE below pARKPM at t <= -2, more origins better",
 "due":"2027-05-05",
 "est":0,
 "state":"waiting"
@@ -3405,7 +3405,7 @@
 },
 {
 "key":"pwar_nba_side_posage",
-"t":"NBA pXPM: separate shrink for offense and defense, age by position (G / F / C)",
+"t":"NBA pARKPM: separate shrink for offense and defense, age by position (G / F / C)",
 "sp":[
 "NBA"
 ],
@@ -3414,7 +3414,7 @@
 "how":"hand",
 "was":"Nov 28: every fold picked ko = kd = 200 (no change); position aging t -1.3, 8/15",
 "trigger":"2026-27 finished",
-"gate":"per-season paired t <= -2 on next-season XPM RMSE",
+"gate":"per-season paired t <= -2 on next-season ARKPM RMSE",
 "due":"2027-07-04",
 "est":1,
 "state":"waiting"
@@ -3516,7 +3516,7 @@
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 28: failed in every sport against the offset (NBA t .66 k 1000 best, NHL F t .54, NHL D, G, soccer t 3.33); NBA draft FV r .14 with first-season XPM",
+"was":"Nov 28: failed in every sport against the offset (NBA t .66 k 1000 best, NHL F t .54, NHL D, G, soccer t 3.33); NBA draft FV r .14 with first-season ARKPM",
 "trigger":"2026-27 finished: one more season of rookie pairs in every sport",
 "gate":"scripts/research/ovr_nov28/run.py rookie grid: FV term beats the offset alone (passes the OVR gate: better on next-season rate, value r or team R2 at t >= 2, worse on none past 1)",
 "due":"2027-07-04",
@@ -3854,7 +3854,7 @@
 "ar":"teams",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 28: NBA R2 0.6991 to 0.6992 (t 0.25; OVR is a straight line in pXPM there, so nothing to add), NHL 0.5172 to 0.5216 (t 0.92, 6 of 13 seasons); Nov 28 rerun on the round 3 OVR: NBA 0.6991 to 0.7022 (t 1.17), NHL 0.5172 to 0.5233 (t 1.18), still short; Nov 28 after the round 4 context: NHL 0.5172 to 0.5343 (t 2.19, 9 of 13 seasons) and on last season's minutes 0.4433 to 0.4687 (t 3.44), so NHL passes (team OVR already reads OVR); NBA unchanged (t 1.17); Nov 28: NHL passed after round 4 (t 2.19); NBA still short",
+"was":"Nov 28: NBA R2 0.6991 to 0.6992 (t 0.25; OVR is a straight line in pARKPM there, so nothing to add), NHL 0.5172 to 0.5216 (t 0.92, 6 of 13 seasons); Nov 28 rerun on the round 3 OVR: NBA 0.6991 to 0.7022 (t 1.17), NHL 0.5172 to 0.5233 (t 1.18), still short; Nov 28 after the round 4 context: NHL 0.5172 to 0.5343 (t 2.19, 9 of 13 seasons) and on last season's minutes 0.4433 to 0.4687 (t 3.44), so NHL passes (team OVR already reads OVR); NBA unchanged (t 1.17); Nov 28: NHL passed after round 4 (t 2.19); NBA still short",
 "trigger":"2026-27 NHL finished: one more team-season pair",
 "gate":"paired t >= 2 on per-season R2 over the plain rate",
 "due":"2027-07-07",
@@ -4078,14 +4078,14 @@
 },
 {
 "key":"cbb_pxpm_age",
-"t":"CBB returner FV: pXPM over the age curve (pXPM - 1.5 a year past 20.5)",
+"t":"CBB returner FV: pARKPM over the age curve (pARKPM - 1.5 a year past 20.5)",
 "sp":[
 "CBB"
 ],
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"passed the driver bar (OOS deviance +.83 / +.97, 5/5 folds, t 3.3 / 3.5) and cbb_fit's selection kept it (returner OOS pseudo-R2 .176 to .183), then failed forward on the 2017-20 boards: RMSE of E[FV] 3.682 to 3.669 (t -.95), realized FV of each board's top 50 34.80 to 34.73, returners 23 and older residual +.145 to +.147; pXPM x age and a flatter age penalty past 23 failed the driver bar (t .46, -1.46)",
+"was":"passed the driver bar (OOS deviance +.83 / +.97, 5/5 folds, t 3.3 / 3.5) and cbb_fit's selection kept it (returner OOS pseudo-R2 .176 to .183), then failed forward on the 2017-20 boards: RMSE of E[FV] 3.682 to 3.669 (t -.95), realized FV of each board's top 50 34.80 to 34.73, returners 23 and older residual +.145 to +.147; pARKPM x age and a flatter age penalty past 23 failed the driver bar (t .46, -1.46)",
 "pr":1674,
 "trigger":"rerun scripts/research/cbb_pxpm_age_dec07/forward.py once the 2021 boards' careers reach the six-season horizon, or when cbb_fit.py is refit with new training boards (cbb_pre_group_drift)",
 "gate":"prereg.md in scripts/research/cbb_pxpm_age_dec07: driver bar, then forward RMSE lower, each board's top 50 realized no lower, and returners 23+ residual no further from 0",
@@ -4095,7 +4095,7 @@
 },
 {
 "key":"cfb_prod_age",
-"t":"CFB FV: production x age (the CBB pXPM x age test carried across)",
+"t":"CFB FV: production x age (the CBB pARKPM x age test carried across)",
 "sp":[
 "CFB"
 ],
@@ -4231,7 +4231,7 @@
 },
 {
 "key":"xpm_role_d",
-"t":"NBA D-XPM: the minutes-a-game term, its size and whether it holds with 2026-27 added",
+"t":"NBA D-ARKPM: the minutes-a-game term, its size and whether it holds with 2026-27 added",
 "sp":[
 "NBA"
 ],
@@ -4240,37 +4240,37 @@
 "how":"hand",
 "was":"Nov 30: next-season team defense R² .411 to .448 at b = .4 (7 of 9 pairs), team net .668 to .676; picked on the other pairs b came out .7 to 1.0 (.458) and half of it shipped",
 "trigger":"2026-27 finished",
-"gate":"next-season team defense above D-XPM without the term, leave one pair out, bootstrap p >= .9, with the 2026-27 to 2027-28 pair in",
+"gate":"next-season team defense above D-ARKPM without the term, leave one pair out, bootstrap p >= .9, with the 2026-27 to 2027-28 pair in",
 "due":"2027-07-20",
 "est":1,
 "state":"waiting"
 },
 {
 "key":"awards_dpoy_after_dxpm",
-"t":"NBA DPOY voter model against D-XPM alone, now that D-XPM carries minutes a game",
+"t":"NBA DPOY voter model against D-ARKPM alone, now that D-ARKPM carries minutes a game",
 "sp":[
 "NBA"
 ],
 "ar":"models",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 30: refit on the new D-XPM the voter model's held-out log P(winner) is -1.920 against -2.361 for D-XPM alone, gain .44 (t 1.45, p .083, 11 of 17 seasons), short of the gate; before the change the gain was .72 (t 2.33). The race stays up on the refit weights on Noah's call (`CALL` in awards_research.py); MVP refit and passed (gain .64 to .67, t 3.18)",
+"was":"Nov 30: refit on the new D-ARKPM the voter model's held-out log P(winner) is -1.920 against -2.361 for D-ARKPM alone, gain .44 (t 1.45, p .083, 11 of 17 seasons), short of the gate; before the change the gain was .72 (t 2.33). The race stays up on the refit weights on Noah's call (`CALL` in awards_research.py); MVP refit and passed (gain .64 to .67, t 3.18)",
 "trigger":"2026-27 awards announced",
-"gate":"held-out log P(winner) above D-XPM alone, one-sided paired t, Holm at .05, most seasons won",
+"gate":"held-out log P(winner) above D-ARKPM alone, one-sided paired t, Holm at .05, most seasons won",
 "due":"2027-07-20",
 "est":1,
 "state":"waiting"
 },
 {
 "key":"xpm_side_lead",
-"t":"NBA O-XPM and D-XPM against O/D-DPM and O/D-BPM with 2026-27 added",
+"t":"NBA O-ARKPM and D-ARKPM against O/D-DPM and O/D-BPM with 2026-27 added",
 "sp":[
 "NBA"
 ],
 "ar":"metrics",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 30: with the minutes-a-game term D-XPM .447 against .396 (D-DPM) and .377 (D-BPM); O-XPM .645 against .643 and .617, level with O-DPM",
+"was":"Nov 30: with the minutes-a-game term D-ARKPM .447 against .396 (D-DPM) and .377 (D-BPM); O-ARKPM .645 against .643 and .617, level with O-DPM",
 "trigger":"2026-27 finished",
 "gate":"next-season team rating on that side above both public halves, bootstrap p >= .95",
 "due":"2027-07-20",
@@ -4279,7 +4279,7 @@
 },
 {
 "key":"xpm_onoff_side",
-"t":"NBA O-XPM and D-XPM: on-off by side and box terms on top of the blend",
+"t":"NBA O-ARKPM and D-ARKPM: on-off by side and box terms on top of the blend",
 "sp":[
 "NBA"
 ],
@@ -4295,7 +4295,7 @@
 },
 {
 "key":"oxpm_usage_adj",
-"t":"NBA O-XPM: the team adjustment handed out by usage, or part of it kept",
+"t":"NBA O-ARKPM: the team adjustment handed out by usage, or part of it kept",
 "sp":[
 "NBA"
 ],
@@ -4304,21 +4304,21 @@
 "how":"hand",
 "was":"Dec 17: by usage next-season team offense R2 0.6454 to 0.6447 (t -1.23, 4/9); the blend with no adjustment reads 0.6581 (t 1.14, 4/9)",
 "trigger":"2026-27 finished",
-"gate":"next-season team offense R2 above the live O-XPM, t >= 2 and 6 of the pairs, with 2026-27 in",
+"gate":"next-season team offense R2 above the live O-ARKPM, t >= 2 and 6 of the pairs, with 2026-27 in",
 "due":"2027-07-20",
 "est":1,
 "state":"waiting"
 },
 {
 "key":"ovr_role_after_dxpm",
-"t":"NBA OVR: minutes a game (role) and the top-end term (conv) now that D-XPM carries minutes a game itself",
+"t":"NBA OVR: minutes a game (role) and the top-end term (conv) now that D-ARKPM carries minutes a game itself",
 "sp":[
 "NBA"
 ],
 "ar":"metrics",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 30, on the new pXPM: role against the form without it, rate error t 1.43, value r t -2.43, team R2 t 2.90, so it would not pass as a new input; the OVR rounds rerun from the start pick age x rate, teammates, availability and age by position only; that four-input form lost to the six-input form on value r (.804 against .807, t -12.74), so the six stay with weights refit; Dec 17: role left out again fails as a new input (see ovr_inputs_dec17)",
+"was":"Nov 30, on the new pARKPM: role against the form without it, rate error t 1.43, value r t -2.43, team R2 t 2.90, so it would not pass as a new input; the OVR rounds rerun from the start pick age x rate, teammates, availability and age by position only; that four-input form lost to the six-input form on value r (.804 against .807, t -12.74), so the six stay with weights refit; Dec 17: role left out again fails as a new input (see ovr_inputs_dec17)",
 "trigger":"2026-27 finished",
 "gate":"the OVR gate (scripts/research/ovr_nov28): the form without role, or without conv, better on rate, value r or team R2 at t >= 2 and worse on none past 1",
 "due":"2027-07-20",
@@ -4327,7 +4327,7 @@
 },
 {
 "key":"xpm_side_weights",
-"t":"NBA XPM: a separate BPM / DPM weight for offense and defense",
+"t":"NBA ARKPM: a separate BPM / DPM weight for offense and defense",
 "sp":[
 "NBA"
 ],
@@ -4343,14 +4343,14 @@
 },
 {
 "key":"pxpm_d_board",
-"t":"NBA pXPM: pD-XPM on the board's D-XPM, and the same swap for offense",
+"t":"NBA pARKPM: pD-ARKPM on the board's D-ARKPM, and the same swap for offense",
 "sp":[
 "NBA"
 ],
 "ar":"metrics",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 30: pD-XPM on next season's team defense .423 to .468 (8 of 9 pairs), pXPM on team net .657 to .674, player RMSE on next season's XPM 1.31 to 1.29; offense on its team-adjusted number lost (.652 to .646); pXPM (.674) is level with XPM (.677) on teams. OVR refit on it the same day (value r .798 to .807, t 8.69)",
+"was":"Nov 30: pD-ARKPM on next season's team defense .423 to .468 (8 of 9 pairs), pARKPM on team net .657 to .674, player RMSE on next season's ARKPM 1.31 to 1.29; offense on its team-adjusted number lost (.652 to .646); pARKPM (.674) is level with ARKPM (.677) on teams. OVR refit on it the same day (value r .798 to .807, t 8.69)",
 "trigger":"2026-27 finished",
 "gate":"next-season team rating above the box-blend projection, bootstrap p >= .9, with 2026-27 in",
 "due":"2027-07-20",
@@ -4359,7 +4359,7 @@
 },
 {
 "key":"pxpm_opp3_luck",
-"t":"NBA pXPM: the opponents' three-point luck out of the defensive read",
+"t":"NBA pARKPM: the opponents' three-point luck out of the defensive read",
 "sp":[
 "NBA"
 ],
@@ -4375,7 +4375,7 @@
 },
 {
 "key":"pxpm_3p_luck",
-"t":"NBA pXPM: three-point luck out of the offensive read",
+"t":"NBA pARKPM: three-point luck out of the offensive read",
 "sp":[
 "NBA"
 ],
@@ -4400,7 +4400,7 @@
 "ar":"metrics",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 17 2026 (scripts/research/arkmetrics_dec17/ovr/refit.py, rule in prereg.md): every group kept its inputs with weights refit on the changed pXPM interval rows, pWAR and p/90. Left out one at a time, these no longer pass the OVR gate: NBA role (t 0.86, value r t -2.23, team R2 t 3.4), NHL F trend (t 0.61, value r t -2.01, team R2 t 0.55), NHL D shrink, conv and sys each on its own, soccer holistic (t 0.9, value r t -0.62, team R2 t -0.15). The rounds rerun from the start picked another form in NBA, NHL F, NHL D and soccer; against the kept form only soccer passed the gate (age, pos, trend, tmq: t 0.48, value r t 2.36, team R2 t 0.62) and its p of 0.0281 did not survive Holm over the five groups (0.1405)",
+"was":"Dec 17 2026 (scripts/research/arkmetrics_dec17/ovr/refit.py, rule in prereg.md): every group kept its inputs with weights refit on the changed pARKPM interval rows, pWAR and p/90. Left out one at a time, these no longer pass the OVR gate: NBA role (t 0.86, value r t -2.23, team R2 t 3.4), NHL F trend (t 0.61, value r t -2.01, team R2 t 0.55), NHL D shrink, conv and sys each on its own, soccer holistic (t 0.9, value r t -0.62, team R2 t -0.15). The rounds rerun from the start picked another form in NBA, NHL F, NHL D and soccer; against the kept form only soccer passed the gate (age, pos, trend, tmq: t 0.48, value r t 2.36, team R2 t 0.62) and its p of 0.0281 did not survive Holm over the five groups (0.1405)",
 "trigger":"2026-27 finished in the NBA, NHL and the big five: one more season of pairs the picks never saw",
 "gate":"the OVR gate (scripts/research/ovr_nov28) for the rounds' form against the kept form in each group, Holm over the groups; an input that still fails when left out is dropped only if the form without it passes",
 "due":"2027-07-20",
@@ -4426,14 +4426,14 @@
 },
 {
 "key":"xpmhoops_compare_2027",
-"t":"Our NBA XPM and pXPM against xpmhoops.com's XPM, scored on 2026-27 whole",
+"t":"Our NBA ARKPM and pARKPM against xpmhoops.com's XPM, scored on 2026-27 whole",
 "sp":[
 "NBA"
 ],
 "ar":"value",
 "kind":"lockbox",
 "how":"hand",
-"was":"Dec 18 2026: on the nine held-out season pairs (same players rated, 1,000+ possessions) next-season team net R2 xpmhoops .567, our XPM .663 (t -3.95, theirs better in 2 of 9 pairs), pXPM .665 (t -3.81, 0 of 9); their 2026-27 game forecasts tied ours on 172 timed games (MAE 10.31 against 10.32), a lockbox read only",
+"was":"Dec 18 2026: on the nine held-out season pairs (same players rated, 1,000+ possessions) next-season team net R2 xpmhoops .567, our ARKPM .663 (t -3.95, theirs better in 2 of 9 pairs), pARKPM .665 (t -3.81, 0 of 9); their 2026-27 game forecasts tied ours on 172 timed games (MAE 10.31 against 10.32), a lockbox read only",
 "trigger":"2026-27 finished and xpmhoops posts its 2026-27 season values",
 "gate":"the same team test on the 2025-26 to 2026-27 pair and the season's game forecasts, reported; nothing ships from it",
 "due":"2027-07-20",
@@ -4555,7 +4555,7 @@
 },
 {
 "key":"cbb_live_xpm",
-"t":"rXPM in place of BPM in the CBB in-season line (FV now grade)",
+"t":"rARKPM in place of BPM in the CBB in-season line (FV now grade)",
 "sp":[
 "CBB"
 ],
@@ -5220,7 +5220,7 @@
 },
 {
 "key":"builder_dev_projection",
-"t":"Pro team builder: the board's projection (NHL pWAR, NBA pXPM, NFL projected WAR) as a development input to the verdict read, beside last season and the price",
+"t":"Pro team builder: the board's projection (NHL pWAR, NBA pARKPM, NFL projected WAR) as a development input to the verdict read, beside last season and the price",
 "sp":[
 "NHL",
 "NBA",

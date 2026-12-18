@@ -143,7 +143,7 @@ def cbb(today):
         for r in d['rows']:
             v = lambda k: r[c[k]] if k in c else None
             now = v('now') or {}
-            s.player(v('name'), v('team'), chips(('FV', v('fv')), ('XPM', num(v('xpm'), 1, True)), ('PPG', num(now.get('ppg'))),
+            s.player(v('name'), v('team'), chips(('FV', v('fv')), ('ARKPM', num(v('xpm'), 1, True)), ('PPG', num(now.get('ppg'))),
                                                   ('RPG', num(now.get('rpg'))), ('APG', num(now.get('apg'))), ('NBA%', pct(v('nbaP')))), slug(v('team')))
     return s
 
@@ -169,7 +169,7 @@ def pro(sp, today):
     for p in (d or {}).get('players') or []:
         tm = p.get('t') or p.get('tm')
         if sp == 'nfl': cs = chips(('WAR', num(p.get('war'))), (p.get('pos'), p.get('line')), ('age', p.get('age')))
-        elif sp == 'nba': cs = chips(('XPM', num(p.get('xpm'), 1, True)), ('VORX', num(p.get('vorx'))), ('MPG', num(p['mp'] / p['g']) if p.get('g') and p.get('mp') else None), ('age', p.get('age')))
+        elif sp == 'nba': cs = chips(('ARKPM', num(p.get('xpm'), 1, True)), ('VORX', num(p.get('vorx'))), ('MPG', num(p['mp'] / p['g']) if p.get('g') and p.get('mp') else None), ('age', p.get('age')))
         else: cs = chips(('WAR', num(p.get('war'), 2)), ('G', p.get('g')), ('PTS', p.get('pts')), ('pWAR', num(p.get('pwar'), 2)))
         s.player(p.get('n'), tm, cs, slug(nm.get(BBREF.get(tm, tm)) or tm))
     return s

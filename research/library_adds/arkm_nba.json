@@ -1,9 +1,9 @@
 {
  "append": [
   {
-   "term": "pXPM (predictive XPM)",
+   "term": "pARKPM (predictive ARKPM)",
    "lines": [
-    "The board shows an 80% range for next season's XPM under each pXPM. The range is wider for a player with fewer minutes behind the number: the spread is {@data/nba_pxpm_interval.json:sd_at.250|f2} points at 250 weighted minutes, {@data/nba_pxpm_interval.json:sd_at.1000|f2} at 1,000, and {@data/nba_pxpm_interval.json:sd_at.3000|f2} at 3,000, where the weighted minutes are this season's plus .35 of last season's and .1 of the season before.",
+    "The board shows an 80% range for next season's ARKPM under each pARKPM. The range is wider for a player with fewer minutes behind the number: the spread is {@data/nba_pxpm_interval.json:sd_at.250|f2} points at 250 weighted minutes, {@data/nba_pxpm_interval.json:sd_at.1000|f2} at 1,000, and {@data/nba_pxpm_interval.json:sd_at.3000|f2} at 3,000, where the weighted minutes are this season's plus .35 of last season's and .1 of the season before.",
     "Held out over fifteen season pairs, the spread by sample had a log loss of {@data/nba_pxpm_interval.json:test.logloss|f3}, compared to {@data/nba_pxpm_interval.json:test.logloss_one_sd|f3} for one spread for every player (t = {@data/nba_pxpm_interval.json:test.t|f2}). For players under 800 weighted minutes its 80% range held {@data/nba_pxpm_interval.json:test.cover80.under 800.by_sample|pct}% of next seasons, and the single spread held {@data/nba_pxpm_interval.json:test.cover80.under 800.one_sd|pct}%."
    ]
   }

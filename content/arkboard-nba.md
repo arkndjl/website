@@ -1,7 +1,7 @@
 +++
 title = "NBA :: ARKBOARD"
 url = "/arkboard/nba/"
-description = "NBA game projections and XPM leaderboard. games: model line, win probability and projected score, with tonight's injuries; ARK Ranking (power rankings) and season odds. XPM leaderboard: XPM, the ARKBOARD's NBA impact metric (50/50 databallr DPM + Basketball-Reference BPM), ranked by VORX, wins over replacement fit to NBA team wins, with offense and defense splits, and XPM (proj), the season to date blended with a preseason prior. contract value: projected wins x the market $ per win against salary, this season and over the contract. every season since 2009-10, filter by minutes, position, team and age. projections: 20th, 50th and 80th percentile VORX, points, rebounds, assists, 3s, steals and blocks, full season and rest of season."
+description = "NBA game projections and ARKPM leaderboard. games: model line, win probability and projected score, with tonight's injuries; ARK Ranking (power rankings) and season odds. ARKPM leaderboard: ARKPM, the ARKBOARD's NBA impact metric (50/50 databallr DPM + Basketball-Reference BPM), ranked by VORX, wins over replacement fit to NBA team wins, with offense and defense splits, and ARKPM (proj), the season to date blended with a preseason prior. contract value: projected wins x the market $ per win against salary, this season and over the contract. every season since 2009-10, filter by minutes, position, team and age. projections: 20th, 50th and 80th percentile VORX, points, rebounds, assists, 3s, steals and blocks, full season and rest of season."
 keywords = ["arkboard", "ark ranking", "nba", "nba game projections", "nba model", "nba power rankings", "nba playoff odds", "xpm", "dpm", "bpm", "nba leaderboard", "plus minus", "vorp", "nba impact metric", "g league", "g league call-ups", "two-way contracts"]
 draft = false
 cover = "/og/nba.png"
@@ -12,8 +12,8 @@ cover = "/og/nba.png"
 {{< winpane title="nba.exe :: 2026-27" icon="basketball" sprite="px/hero-basketball" status="databallr DPM · Basketball-Reference BPM · LUMA ARC (CC BY 4.0) · ESPN · NBA injury report" class="winpane--art" />}}
 
 {{< wintabs groups="players:leaders,projections,rookies,awards,charts,ARKLIST|rosters:depth chart,lineups,transactions|games:games,game table|teams:ARK Ranking,units,team builder|market:payrolls,free agents,contract value|history:all-time players,all-time" side="true" season="nba" label="NBA views" >}}
-{{< wintabs tab="leaders" tabs="VORX/XPM leaders,matchups,overall" sub="true" label="leaders views" >}}
-{{< nbaxpm title="NBA XPM" tab="VORX/XPM leaders" >}}
+{{< wintabs tab="leaders" tabs="VORX/ARKPM leaders,matchups,overall" sub="true" label="leaders views" >}}
+{{< nbaxpm title="NBA ARKPM" tab="VORX/ARKPM leaders" >}}
 {{< lazytab tab="matchups" >}}
 {{< nbamatchups title="matchups" tab="matchups" >}}
 {{< /lazytab >}}

@@ -76,18 +76,18 @@ def scatter_svg(c):
 
 
 def context_figs(V):
-    """describe against predict, one chart a sport, from the Nov 24 metric audit and the NBA XPM test"""
+    """describe against predict, one chart a sport, from the Nov 24 metric audit and the NBA ARKPM test"""
     figs = {}
     nba = load('data/nba_xpm_predictive_research.json')['all']
-    own = {'rXPM', 'pXPM'}
+    own = {'rARKPM', 'pARKPM'}
     lab = {'on-court +/-': '+/-', 'RAPM (1-yr)': 'RAPM', 'HAPM (1-yr)': 'HAPM'}
     figs['ctx-nba'] = {'svg': scatter_svg({
         'title': 'NBA metrics: describe against predict', 'x_label': 'same-season team net rating R²',
         'y_label': 'next-season team net rating R²',
         'points': [{'x': v['describe'], 'y': v['predict'], 'label': lab.get(k, k), 'own': k in own} for k, v in nba.items()]}),
-        'legend': ['site metric', 'other metric'], 'keys': [1, 3], 'note': f'{nba["rXPM"]["pairs"]} season pairs, held out'}
-    V.update({'nba_rxpm_d': nba['rXPM']['describe'], 'nba_rxpm_p': nba['rXPM']['predict'], 'nba_pxpm_d': nba['pXPM']['describe'],
-              'nba_pxpm_p': nba['pXPM']['predict'], 'nba_onoff_d': nba['on/off']['describe'], 'nba_onoff_p': nba['on/off']['predict'],
+        'legend': ['site metric', 'other metric'], 'keys': [1, 3], 'note': f'{nba["rARKPM"]["pairs"]} season pairs, held out'}
+    V.update({'nba_rxpm_d': nba['rARKPM']['describe'], 'nba_rxpm_p': nba['rARKPM']['predict'], 'nba_pxpm_d': nba['pARKPM']['describe'],
+              'nba_pxpm_p': nba['pARKPM']['predict'], 'nba_onoff_d': nba['on/off']['describe'], 'nba_onoff_p': nba['on/off']['predict'],
               'nba_pm_d': nba['on-court +/-']['describe'], 'nba_pm_p': nba['on-court +/-']['predict']})
     nhl = json.loads((AUDIT / 'nhl/results.json').read_text())['metrics']
     keep = {'WAR (descriptive)': 'WAR', 'pWAR / HPM (board weights)': 'pWAR', 'Marcel WAR (projections tab)': 'Marcel WAR',
@@ -111,19 +111,19 @@ def context_figs(V):
 
 
 def count_rate_figs(V):
-    """VORX (count) and XPM (rate) on last season's NBA board, and how fast a rate settles"""
+    """VORX (count) and ARKPM (rate) on last season's NBA board, and how fast a rate settles"""
     figs = {}
     d = load('static/data/nba-xpm/2026.json')
     P = d['players']
     pts = [{'x': r['mp'], 'y': r['xpm']} for r in P if r.get('xpm') is not None]
     figs['cr-scatter'] = {'svg': scatter_svg({
-        'title': f'{d["label"]} XPM by minutes', 'x_label': 'minutes', 'y_label': 'XPM', 'points': pts}),
+        'title': f'{d["label"]} ARKPM by minutes', 'x_label': 'minutes', 'y_label': 'ARKPM', 'points': pts}),
         'legend': [f'{len(pts)} players'], 'keys': [3], 'note': d['label']}
     top_r = sorted(P, key=lambda r: -r['xpm'])[:10]
     top_c = sorted(P, key=lambda r: -r['vorx'])[:10]
     rows = [[i + 1, a['n'], f'{a["xpm"]:+.1f}', f'{a["mp"]:,}', b['n'], f'{b["vorx"]:.1f}', f'{b["mp"]:,}']
             for i, (a, b) in enumerate(zip(top_r, top_c))]
-    figs['cr-top'] = {'table': {'head': ['RK', 'by XPM', 'XPM', 'MP', 'by VORX', 'VORX', 'MP'], 'rows': rows,
+    figs['cr-top'] = {'table': {'head': ['RK', 'by ARKPM', 'ARKPM', 'MP', 'by VORX', 'VORX', 'MP'], 'rows': rows,
                                 'group': [[1, 3], [4, 6]]}, 'note': d['label']}
     small = [r for r in top_r if r['mp'] < 500]
     V.update({'cr_label': d['label'], 'cr_n': len(pts), 'cr_small': len(small),
@@ -131,7 +131,7 @@ def count_rate_figs(V):
               'cr_small_mp': small[0]['mp'] if small else ''})
     st = load('data/nba_xpm_stability_research.json')['stab']
     short = {'3PA rate': '3PA', 'AST/48': 'AST', 'PTS/48': 'PTS', 'OREB/48': 'ORB', 'DREB/48': 'DRB', 'BLK/48': 'BLK',
-             'TOV/48': 'TOV', 'PF/48': 'PF', 'box XPM': 'XPM', 'STL/48': 'STL', 'on-court +/-': '+/-', 'TS%': 'TS%'}
+             'TOV/48': 'TOV', 'PF/48': 'PF', 'box ARKPM': 'ARKPM', 'STL/48': 'STL', 'on-court +/-': '+/-', 'TS%': 'TS%'}
     rows = sorted(st.items(), key=lambda t: t[1]['g50x'])
     w0 = LB.W
     LB.W = 420
@@ -140,7 +140,7 @@ def count_rate_figs(V):
         'series': [{'points': [{'x': short.get(n, n), 'y': v['g50x'], 'lo': v['g50_90'][0], 'hi': v['g50_90'][1]} for n, v in rows]}]}),
         'legend': ['games to r = .50 (90% CI)'], 'keys': [0], 'note': 'split-half, 2010-26'}
     LB.W = w0
-    V.update({'stab_xpm': st['box XPM']['g50'], 'stab_pm': st['on-court +/-']['g50'], 'stab_pts': st['PTS/48']['g50']})
+    V.update({'stab_xpm': st['box ARKPM']['g50'], 'stab_pm': st['on-court +/-']['g50'], 'stab_pts': st['PTS/48']['g50']})
     return figs
 
 

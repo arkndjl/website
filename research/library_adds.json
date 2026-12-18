@@ -106,9 +106,9 @@
      "It is kept at every season share from .1 to 1.",
      "The IN 3Y column is the chance he plays in season S+3. For skaters its held-out error is under 3 points in every tenth.",
      "At a full season goalies miss by {@data/nhl_exit_fit.json:goalies.grid.-1.ilMaxBinErr|pts} points in their worst tenth, where a column that is calibrated exactly misses by up to {@data/nhl_exit_fit.json:goalies.grid.-1.ilNull95|pts} by chance in {@data/nhl_exit_fit.json:goalies.n|n} goalie-seasons, so the 5-point line kept them out on sample size alone. Since Dec 15 2026 the check takes the larger of 5 points and what chance alone gives, and goalies pass it at every season share from .1 to 1.",
-     "In the NBA, 3Y XPM = stay × XPM given he plays + (1 - stay) × -2. The numbers are under 1Y / 3Y XPM."
+     "In the NBA, 3Y ARKPM = stay × ARKPM given he plays + (1 - stay) × -2. The numbers are under 1Y / 3Y ARKPM."
     ],
-    "where": "NHL value board (3Y, IN 3Y); NBA VORX/XPM leaders (3Y)",
+    "where": "NHL value board (3Y, IN 3Y); NBA VORX/ARKPM leaders (3Y)",
     "sports": [
      "NHL",
      "NBA"
@@ -196,7 +196,7 @@
      "Defenders need 1,000+ partial possessions. The odd/even game reliability of PAOE at 1,000+ possessions is r .82 (2017-18 to 2025-26).",
      "As a prior-season team-defence input, PAOE did not help (team net RMSE 3.528 compared to 3.525, held 2023-26 t = +0.13), so it is display only."
     ],
-    "where": "NBA VORX/XPM leaders > matchups",
+    "where": "NBA VORX/ARKPM leaders > matchups",
     "sports": [
      "NBA"
     ]
@@ -270,7 +270,7 @@
      "The cell hover keeps the model number, and the weekly ledger scores the model alone against the market.",
      "In the conviction view, P(lead) is the share of simulations in which he leads the award's pool on this season's value alone.",
      "The games left run at this season's own rate, with no last season, no shrunk or predictive rate, no voter model and no market.",
-     "NFL and CFB use SVAR by position (no SV for OL, K, P or CFB defence). NBA uses VORX, and D-XPM for DPOY. NHL uses WAR, and GSAx for the Vezina. CBB uses BPM.",
+     "NFL and CFB use SVAR by position (no SV for OL, K, P or CFB defence). NBA uses VORX, and D-ARKPM for DPOY. NHL uses WAR, and GSAx for the Vezina. CBB uses BPM.",
      "Soccer uses SVAR (GAR rebuilt from this season alone: a one-season xG plus-minus, with finishing and keeper saves at face value)."
     ],
     "where": "Awards tabs (predictive awards, conviction awards): NBA, NFL, NHL, CFB, CBB, soccer",
@@ -301,7 +301,7 @@
      "First half to second half, with ratings solved apart on each side: pairs r .41 to .44 (t = -6.3), on court .46 to .50 (t = -4.4).",
      "It failed for NHL goalie GSAx against opposing finishing (P .18 to .60), NHL lines, pairs and on-ice xG (P .02 to .77),",
      "and NBA box value (+.003, too small to move a rank).",
-     "XPM, college BPM, tennis SPW+ / RPW+, CS2 and 1NT RWA, team units, and every game model are already adjusted at the source.",
+     "ARKPM, college BPM, tennis SPW+ / RPW+, CS2 and 1NT RWA, team units, and every game model are already adjusted at the source.",
      "I tested weather (airport hourly observations nearest the venue), and none of it is used.",
      "In soccer, over 24,926 matches 2013-26, wet was +2% goals, cold -0.7% per F under 40, and wind -0.3% per mph over 10. Walk-forward totals",
      "deviance was t = +.1 to -1.5, and xG totals were worse. In tennis, over 1,125 outdoor events, it was +.37 serve points won and +.50 aces per 100",
@@ -405,8 +405,8 @@
     "body": [
      "The describe test is season value × season minutes summed for each team, on that season's results, held out. The predict test is season n value ×",
      "season n+1 minutes, on n+1 results, and a player's value against his next season. Tennis and CS2 use held-out matches and maps.",
-     "The NBA is described by rXPM (.999) and predicted by pXPM (.657). The NFL is described by XV (.604) and predicted by pXP/60 within position, AV for teams (.317).",
-     "CFB is described by XV (.689) and predicted by cWAR (.256, tie XV). CBB is described by VORX on rXPM and predicted by pXPM in board form.",
+     "The NBA is described by rARKPM (.999) and predicted by pARKPM (.657). The NFL is described by XV (.604) and predicted by pXP/60 within position, AV for teams (.317).",
+     "CFB is described by XV (.689) and predicted by cWAR (.256, tie XV). CBB is described by VORX on rARKPM and predicted by pARKPM in board form.",
      "The NHL is described by WAR (.978) and predicted by pWAR ({@scripts/research/arkmetrics_dec17/nhl/results.json:key.teamR2.pwar|d3} for teams, r {@scripts/research/arkmetrics_dec17/nhl/results.json:key.skaterR.pwar|d3} for a skater since Dec 17 2026). Soccer is described by SVAR (.894)",
      "and predicted by p/90 (.650, r .718). Tennis is described by PA (.141) and predicted by ARK (.107, tie Elo). CS2 is described by season RWA and predicted by the RWA rating",
      "(next month team R² .124, player r .820), ARK for teams. The public metrics scored were nflverse EPA, PFN impact, Barttorvik PRPG,",
@@ -499,9 +499,9 @@
   {
    "term": "G League NBA% / 500% / xVORX",
    "lines": [
-    "xXPM = ridge E[NBA XPM over his NBA minutes, next 3 seasons | plays], weighted by those minutes (lambda 300).",
-    "xVORX counts 0 for a season out of the NBA (75% of G League seasons), so it sits near 0 for most players. xXPM is the rate alone.",
-    "Held out against no G League stats, xXPM minute-weighted RMSE is 1.44 compared to 1.60 (t = -3.6, 11/15 seasons, Holm), with a bias of .01."
+    "xARKPM = ridge E[NBA ARKPM over his NBA minutes, next 3 seasons | plays], weighted by those minutes (lambda 300).",
+    "xVORX counts 0 for a season out of the NBA (75% of G League seasons), so it sits near 0 for most players. xARKPM is the rate alone.",
+    "Held out against no G League stats, xARKPM minute-weighted RMSE is 1.44 compared to 1.60 (t = -3.6, 11/15 seasons, Holm), with a bias of .01."
    ]
   },
   {

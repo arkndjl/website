@@ -26,7 +26,7 @@
 
 ## OVR (pro players, 0-99; Nov 28)
 
-- The pro counterpart of FV: `scripts/ovr.py` reads each sport's most predictive rate (NBA pXPM, NHL pWAR a 60 on a full season by
+- The pro counterpart of FV: `scripts/ovr.py` reads each sport's most predictive rate (NBA pARKPM, NHL pWAR a 60 on a full season by
   F / D / G starter TOI, NFL pXP/60, soccer p/90 on a full season, tennis ARK log-odds by tour, CS2 RWA) and maps it on one
   shared scale (below), floor 20
   (Noah, Nov 28: the line beat two slopes on next-season value, `topend.py`, NBA r .69 to .79; team OVR keeps two slopes). Anchors and weights in
@@ -42,7 +42,7 @@
   weights held out (`scripts/research/ovr_nov28/team.py`, NBA R2 .699, NHL .522).
 - Cards: `static/data/ovr/<sport>.json` (written by ovr.py) puts an OVR tile on pro player cards in a predictive context (`pcOvr` in gfx.js) and team
   OVR in the team card's line, with OVR beside each key player (`teamOvr`; ESPN short keys in its AL map).
-- OVR as a team-model input failed (NBA identical to pXPM, NHL t .92; `team.py --input`) and as an FV anchor (draft FV ranks
+- OVR as a team-model input failed (NBA identical to pARKPM, NHL t .92; `team.py --input`) and as an FV anchor (draft FV ranks
   third-season OVR below the pre-draft rank, t -3.94; `fv_anchor.py`): retests `ovr_team_input`, `ovr_fv_anchor`, `ovr_nhl_shrink_pwar`.
 - Scale (Noah, Nov 28): one scale for every league, set by rank and teams (`PER_TEAM`, `TEAMS`, `ASTAR`, `ASTEP` in ovr.py): the 4th-best
   player on an average team (rank 4 x teams; tennis 128, a Slam draw) is 80, rank 0.8 x teams (NBA 24) is 86, soft cap above 90 (`KNEE`);
@@ -69,7 +69,7 @@
   (`fyadj` in ovr.py, centred on the first-year average; retest `ovr_firstyear_fv_nhl` checks it with 2026-27).
 - Ties (Noah, Nov 28): equal OVR is ordered by this season's minutes / TOI (NHL against the group median), then the unrounded grade
   (`tiebreak()` in ovr.py, `sk` = the board's sort key). Minutes passed among tied pairs on next-season value (NBA t 3.61, NHL F 6.88, D
-  4.17, soccer 6.75); the current descriptive rate lost (NBA XPM t -6.70); NFL snaps t 1.88, so NFL ties go by the unrounded grade
+  4.17, soccer 6.75); the current descriptive rate lost (NBA ARKPM t -6.70); NFL snaps t 1.88, so NFL ties go by the unrounded grade
   (retest `ovr_tiebreak_nfl`).
 - Rookie GFX (Noah, Dec 8): no OVR on the rookies / first-year / next up table GFX; its slot after the ranked number holds playing time (NBA MP, NHL TOI, soccer Min, NFL snaps, first-year GP; `mk` in rookies.html). The page keeps its OVR column.
 - Placement (Noah, Nov 28): an OVR column on every pro player board after the lead metrics (`ovrjs.html` for JS boards, `ovrmap.html`
@@ -90,7 +90,7 @@
   `#applying-arkmetrics` ALIASed). Nothing on it is typed. A pick changes only through a held-out test; a new board or a changed default
   sort gets its row in `boards` in the same PR.
 - The sport passes: `scripts/research/arkmetrics_dec17/<sport>/` (`prereg.md` first, `results.json`, `handoff.json` = the audit of every
-  metric, context, board and card). Shipped: NBA pXPM's 80% range (`sxsd`, `pxpm_sd()` in nba_xpm.py, fit by hand in
+  metric, context, board and card). Shipped: NBA pARKPM's 80% range (`sxsd`, `pxpm_sd()` in nba_xpm.py, fit by hand in
   `scripts/nba_pxpm_interval.py --fit`; log loss 1.663 to 1.658, t -3.84); CBB WAB and Q1 on the ranking and tournament tables
   (`cbb_tourney.live`) and the returning tab led by Ret+In VORX (`rin`; next-season rating R2 .706 against .027 for Ret Min%); NFL XV/60
   (`xv60` in nfl_rate.py, the descriptive rate: R2 .508 against .379 for rXP/60, t -5.39); CFB RB pSV/60 (`add_psv_rb`, K 300 carries, t
@@ -99,7 +99,7 @@
   the predictive pick for a skater and a team, goalies stay on Marcel WAR); soccer keepers' SV on shots on target only (`gkt`, `kGkT`;
   split-half r .064 to .102) with p/90, 1Y / 3Y and the public comparison refit on it; tennis SPW+ / RPW+ on the two sides of pPA and
   rSPW+ / rRPW+ over 52 weeks (`Model.pside` / `rside`), ATP OVR = ARK + rPA + age (`tennis_par()` in ovr.py); CS2 sRWA beside RAR.
-- Failed or waiting (all in data/retests.json): NBA three-point luck in pXPM (passed on players, failed its team guard), O-XPM by usage,
+- Failed or waiting (all in data/retests.json): NBA three-point luck in pARKPM (passed on players, failed its team guard), O-ARKPM by usage,
   a single-game value (passed, no page shows game lines yet); CBB game-BPM count against Game Score, the team shift by minutes a game
   (passed, waits on a rebuild of cbb_xpm_hist); NFL pXP/60 by component (t -1.92 on the board's rows, the fit script adopts `marcelC` by
   itself at t <= -2), kicker rates; CFB position weights by repeat; NHL goalie terms; soccer SV by side, keeper memory and club change
@@ -726,23 +726,23 @@
   `research/library_adds*.json` reads one with `{@data/file.json:dotted.key|format}`, formats in `_FMT`), and
   `.github/workflows/process-refresh.yml` reruns the scripts after every board/refit workflow (Noah, Nov 19: always auto-refresh).
 - Public metrics (Noah, Nov 29): a value metric's card shows it against the public metrics of its kind on the same held-out
-  test (D-XPM against D-BPM and D-DPM: `scripts/nba_side_research.py` -> `data/nba_side_research.json`, `versus()` in
+  test (D-ARKPM against D-BPM and D-DPM: `scripts/nba_side_research.py` -> `data/nba_side_research.json`, `versus()` in
   `scripts/gfx_terms/value_bk.py`), reported as it comes out. Where ours trails, it is worked on until it leads, and where it
-  leads, the margin is worked on; every change still ships only through its held-out gate. NBA XPM: a row with no DPM line and
+  leads, the margin is worked on; every change still ships only through its held-out gate. NBA ARKPM: a row with no DPM line and
   under 500 minutes is BPM shrunk toward the low-minute mean by 250 minutes (`nodpm()` in nba_xpm.py; team net R2 .640 to .663);
-  a weight by side failed (retest `xpm_side_weights`). D-XPM takes .4 x z(minutes a game) x MP / (MP + 250) before the team
+  a weight by side failed (retest `xpm_side_weights`). D-ARKPM takes .4 x z(minutes a game) x MP / (MP + 250) before the team
   adjustment (`role_d()` in nba_xpm.py, `scripts/research/dxpm_nov30/round4.py`: team defense R2 .411 to .448, net .668 to .676; half the
-  fitted size, retest `xpm_role_d`); on-off by side and box terms failed, nothing passed for offense (`xpm_onoff_side`). pXPM's defensive side reads the board's D-XPM (`dboard()` in nba_xpm.py,
-  round5 / round6: pD-XPM .423 to .468, pXPM .657 to .674; retest `pxpm_d_board`); college pXPM by side leads every public half
-  (`scripts/cbb_pside_research.py`). A changed pXPM goes to the models that read it the same day: OVR refit on it (`scripts/research/dxpm_nov30/ovr_refit.py`,
+  fitted size, retest `xpm_role_d`); on-off by side and box terms failed, nothing passed for offense (`xpm_onoff_side`). pARKPM's defensive side reads the board's D-ARKPM (`dboard()` in nba_xpm.py,
+  round5 / round6: pD-ARKPM .423 to .468, pARKPM .657 to .674; retest `pxpm_d_board`); college pARKPM by side leads every public half
+  (`scripts/cbb_pside_research.py`). A changed pARKPM goes to the models that read it the same day: OVR refit on it (`scripts/research/dxpm_nov30/ovr_refit.py`,
   value r .798 to .807, t 8.69; six inputs kept, retest `ovr_role_after_dxpm`), the backup watch grade line refit (`data/backup_age.json`), and the award
-  draw takes the team adjustment off pXPM before adding it back (`tad_` in awards.py). The DPOY voter model missed its gate on the new
-  D-XPM (gain over D-XPM alone .72 to .44, t 1.45) and stays up on the refit weights on Noah's call (Nov 30; `CALL` in awards_research.py,
+  draw takes the team adjustment off pARKPM before adding it back (`tad_` in awards.py). The DPOY voter model missed its gate on the new
+  D-ARKPM (gain over D-ARKPM alone .72 to .44, t 1.45) and stays up on the refit weights on Noah's call (Nov 30; `CALL` in awards_research.py,
   retest `awards_dpoy_after_dxpm`). Soccer GAR a 90 against market value, on-pitch xGD, G+A and npxG+xA a 90:
   `scripts/soccer_public_research.py` -> `data/soccer_public_research.json` (rerun by hand after a season). NHL WAR against points and goals a 60:
   `scripts/nhl_public_research.py` -> `data/nhl_public_research.json` (same season on the WAR card, next season in its note). College WAR against the PFSN grade,
   same season only: `scripts/cfb_public_research.py` -> `data/cfb_public_research.json`. Basketball's shrink and minutes term tried on soccer GAR and NHL WAR / pWAR
-  (`scripts/research/public_nov30/`): soccer minutes an appearance passed but waits on GAR's own fit (retest `soccer_gar_role`), NHL failed (`nhl_war_role`). CBB XPM (`scripts/cbb_side_research.py` -> `data/cbb_side_research.json`): every board row carries 100
+  (`scripts/research/public_nov30/`): soccer minutes an appearance passed but waits on GAR's own fit (retest `soccer_gar_role`), NHL failed (`nhl_war_role`). CBB ARKPM (`scripts/cbb_side_research.py` -> `data/cbb_side_research.json`): every board row carries 100
   minutes of the low-minute mean a side (`rxpm_stab` in cbb_xpm.py; next-season team offense R2 .516 to .547, defense .521 to .553);
   VORX and the fitted models read the unshrunk number (`xpm0`, cbb_xpm_hist.py untouched).
 - Glossary GFX cards (Noah, Nov 29: every metric and term has an entry and a card with a chart): every term window has a GFX
@@ -755,7 +755,7 @@
   the term exactly as in `data/library.json`. Every number on a card is read from a file at build time, never typed; test numbers
   come from backtest files only, reported as they are even when ours does not win. A metric a board shows with its own formula
   gets its own entry (`research/library_adds/<section>.json`: add / append / replace) and its hover in `data/terms.json` points
-  at it (O-XPM and D-XPM no longer share the XPM entry). Render check: `node scripts/gfx_terms/render.mjs <outdir> ["term" ...]
+  at it (O-ARKPM and D-ARKPM no longer share the ARKPM entry). Render check: `node scripts/gfx_terms/render.mjs <outdir> ["term" ...]
   [--wide]`, then look at the PNGs.
 - Data Sources tab: `{{< datasources >}}` reads `data/data_sources.json`. A new fetcher that pulls from a new outside
   source adds the source there (name, link, what the site takes from it).
@@ -812,7 +812,7 @@
 - One popover, one dictionary: `assets/js/terms.js` (loaded in the footer on every page) reads `data/terms.json` and shows what
   a label stands for, one plain line on what it is, the header's own `title` note, and a link to its Process glossary entry.
   Hover or focus on desktop, tap on phones. Never write a per-page tooltip or a second glossary of labels.
-- It finds terms by itself: any `<th>` whose text is a key (case-insensitive; "XPM NOW" falls back to the one known word),
+- It finds terms by itself: any `<th>` whose text is a key (case-insensitive; "ARKPM NOW" falls back to the one known word),
   any element with `data-term="KEY"`, metric chips (`.cfb__chip` with a title), and known site metrics in running text inside `.tick__g`, `.nws__main` or `[data-terms]`
   (keys with `"inline": true`).
 - A new column label or metric: add it to `data/terms.json` `terms` (`n` stands for, `d` one short sentence in Noah's voice, then
@@ -862,7 +862,7 @@
   from the files the boards read (nothing fit, nothing typed); process-refresh.yml reruns it once a day a sport (`--stale`),
   cs2.yml builds CS2 (it needs numpy and the rating code); `--test` in the build gate. A new metric = a line in that sport's
   `M` and a value in its reader; `u` is the unit group (two metrics in one group share an axis, else the second takes the
-  right axis), `pair` names a metric's projection (XPM / pXPM, WAR / pWAR, GAR/90 / p/90), the default second line.
+  right axis), `pair` names a metric's projection (ARKPM / pARKPM, WAR / pWAR, GAR/90 / p/90), the default second line.
   The qualified line is each board's own. Hockey, soccer and tennis prospects have no charts tab yet.
 
 ## Site search
@@ -922,7 +922,7 @@
   CALL, ASCENDING, HOLDING, REBUILD from the projected rank over three seasons (college roster chain y1-y3, pro value under contract
   seasons 0-2) against the league's top seed group (`LINES`: CFB 12, CBB 16, pros 8) and the bottom third. A label on tested
   projections, no gate; Process entry "team verdict" (`_tv_body` in library_glossary.py). `--test` after a change.
-- CBB development curve (`dev.py` -> `data/team_years_dev.json`, class, age, level, minutes) shows pXPM by season; it is not in the
+- CBB development curve (`dev.py` -> `data/team_years_dev.json`, class, age, level, minutes) shows pARKPM by season; it is not in the
   team chain (failed there next season) and CFB has none yet: both in data/retests.json.
 
 ## Recruit GFX card and MOVES strip

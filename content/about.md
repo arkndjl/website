@@ -38,7 +38,7 @@ draft = false
 **arkndjl.net** :: my site. i build and run all of it: Hugo, Python and Node data pipelines, and GitHub workflows that refresh the boards, odds and news on a schedule.
 
 - [ARKBOARD](/arkboard/): player boards for college football, college basketball, the NFL, NBA, NHL, hockey prospects, soccer, soccer prospects, tennis, Counter-Strike 2 and baseball. Future Value on the 20-80 scale is the mean outcome of past players with the same profile, with outcome odds in each player's card.
-- pro models: NFL WAR, NBA and college XPM, NHL WAR and pWAR and goalie GSAx, soccer GAR, OVR (a 0-99 grade for every pro player on one scale across leagues), ARK Ranking power ratings, game models and season odds from simulated seasons in every sport.
+- pro models: NFL WAR, NBA and college ARKPM, NHL WAR and pWAR and goalie GSAx, soccer GAR, OVR (a 0-99 grade for every pro player on one scale across leagues), ARK Ranking power ratings, game models and season odds from simulated seasons in every sport.
 - team builders: college builders that project three seasons ahead on a roster chain, pro builders for the NFL, NBA and NHL with every contract and a verdict, and payrolls with surplus where it passed held out.
 - college market: xNIL (what a player is worth), yNIL (what he is paid, from reported school budgets), a ledger of confirmed NIL deals, an agencies board ranking NIL agencies on their clients, the transfer portal with Transfer%, Ret%, and DECT, which puts declare, college and transfer in dollars for every draft prospect.
 - recruits: ARK stars and FV for every recruit, class rankings with their own GFX, and high school ARK stars graded back to the 2008 class for 27,937 college football and 5,561 college basketball players.
@@ -46,7 +46,7 @@ draft = false
 - [predictions](/arkboard-predictions/): every game model against the market, picks sized by Kelly on calibrated edge, each judged against the closing line.
 - method: every model change is tested out of sample and ships only if it beats the current model held out. [ARKLOG](/process/#log) has every change since May 2026: 1,543 changes and 494 tests, 205 shipped, 190 part shipped, 99 failed. [Process](/process/) holds the method, a glossary of every metric with its numbers read from the live fits, and the research.
 - also on the site: [1NT](/1nt/) and [LAURSEN_111](/laursen_111/) (my Counter-Strike team and stream), [ST. CLAIRE](/stclaire/) (music, art, CATALOGUE), [ARKLIBRARY](/arklibrary/), a news feed written from the site's data, and site search.
-- [writing](/posts/): sabermetrics, prospects, the Mets and economics, including [PROCESS #0](/posts/process-0-design-philosophy/), [PROCESS #1](/posts/process-1-november-2026/), [introducing XPM](/posts/introducing-xpm/), [introducing college XPM](/posts/introducing-cbb-xpm/), [aWOBA](/posts/awoba-intro/) and [The State Of Analytics Across Team Sports](/posts/state-of-analytics-across-team-sports/).
+- [writing](/posts/): sabermetrics, prospects, the Mets and economics, including [PROCESS #0](/posts/process-0-design-philosophy/), [PROCESS #1](/posts/process-1-november-2026/), [introducing ARKPM](/posts/introducing-xpm/), [introducing college ARKPM](/posts/introducing-cbb-xpm/), [aWOBA](/posts/awoba-intro/) and [The State Of Analytics Across Team Sports](/posts/state-of-analytics-across-team-sports/).
 {{< /winpane >}}
 
 {{< winpane title="skills.exe" icon="note" status="" >}}

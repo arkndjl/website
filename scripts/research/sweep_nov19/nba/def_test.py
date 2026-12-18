@@ -1,6 +1,6 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Leads 2 and 3 (PREREG.md): a hustle index and matchup points-allowed-over-expected as additions to D-XPM, on the
-XPM test's team-season frame.
+"""Leads 2 and 3 (PREREG.md): a hustle index and matchup points-allowed-over-expected as additions to D-ARKPM, on the
+ARKPM test's team-season frame.
 
     python3 def_test.py HUSTLE.csv MATCHUP_DIR   # -> impl/nba/def_test.json
 
@@ -85,7 +85,7 @@ def main():
         if d is None or o is None: continue
         w = mp / (mp + K)
         dv[(y, pid)] = (-0.5 + (d + 0.5) * w, -0.5 + (o + 0.5) * w, d, mp)
-    # residualise the extras on raw D-XPM per training window, then shrink by minutes (hustle) / possessions (matchups)
+    # residualise the extras on raw D-ARKPM per training window, then shrink by minutes (hustle) / possessions (matchups)
     def resid(src, upto, kk, sign):
         ks = [k for k in src if k[0] < upto and k in dv and src[k][1] >= 300]
         if len(ks) < 50: return {}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""H1 (prereg.md): the team builder's next-season player value. Now = season-end xXPM + class change; candidate = pXPM
-board form after the season. Target next-season rXPM, weighted by next-season minutes.  -> h1.json"""
+"""H1 (prereg.md): the team builder's next-season player value. Now = season-end xARKPM + class change; candidate = pARKPM
+board form after the season. Target next-season rARKPM, weighted by next-season minutes.  -> h1.json"""
 import csv, json, os, sys
 from collections import defaultdict
 import numpy as np
@@ -26,7 +26,7 @@ def load():
 
 
 def xx_end(H, pid, y, new_mu):
-    """the board's xXPM at season end (cbb_live's blend with no games left)"""
+    """the board's xARKPM at season end (cbb_live's blend with no games left)"""
     q = H[(pid, y)]; n = q['e']; p = H.get((pid, y - 1))
     kb = KB['ret' if p else 'new']; xb0 = p['px2'] if p else new_mu
     rate = (xb0 * kb + q['xpm'] * n) / (kb + n)

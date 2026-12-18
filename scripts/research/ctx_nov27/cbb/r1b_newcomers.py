@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """R1b (not pre-registered; a bug check found while shipping R1): the awards draw's newcomer prior read a board part
 labelled 'BPM' that no longer exists, so a newcomer's prior was his own BPM to date (no shrink). Floor for the fix
-(prior = preseason xXPM, K 300): a flat prior, the earlier seasons' mean rest-of-season game BPM of the same pool, K 300,
+(prior = preseason xARKPM, K 300): a flat prior, the earlier seasons' mean rest-of-season game BPM of the same pool, K 300,
 against no shrink. Players with no line the season before, same pool and checkpoints as R1 (importing it reruns R1).
  -> r1b.json"""
 import gzip, json, os, sys

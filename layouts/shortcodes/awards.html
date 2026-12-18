@@ -15,7 +15,7 @@
        Not on the conviction view, which ranks this season's value alone (a descriptive board), nor on coach races. */ -}}
 {{- $ovs := and (not $conv) (in (slice "nba" "nfl" "nhl" "soccer") $sport) -}}
 {{- $om := cond $ovs (partialCached "ovrmap.html" $sport $sport) (dict) -}}
-{{- $orate := index (dict "nba" "pXPM" "nfl" "pXP/60, one scale for every position" "nhl" "pWAR a 60" "soccer" "p/90") $sport | default "" -}}
+{{- $orate := index (dict "nba" "pARKPM" "nfl" "pXP/60, one scale for every position" "nhl" "pWAR a 60" "soccer" "p/90") $sport | default "" -}}
 {{- $icon := cond (in (slice "nba" "cbb") $sport) "basketball" (cond (eq $sport "nhl") "hockey" (cond (eq $sport "soccer") "soccer" "football")) -}}
 {{- $date := lower ((time .asof).Format "Jan 2") -}}
 <div class="awards" data-tab="{{ $.Get "tab" | default "awards" }}" data-awards>

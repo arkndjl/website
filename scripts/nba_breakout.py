@@ -253,7 +253,7 @@ def season_rows(season, fresh=False):
 
 
 def ceiling(cf, sx, a):
-    """80th percentile next-season XPM with usage up cf['scen'] points (capped at cf['ucap'])"""
+    """80th percentile next-season ARKPM with usage up cf['scen'] points (capped at cf['ucap'])"""
     f = cf['fit']
     du = max(0.0, min(cf['scen'], cf['ucap'] - a['usage_pct']))
     age = a['age'] or 25.0
@@ -335,7 +335,7 @@ def main():
     CB = json.load(open(BEST))
     tiers = [20.0, 25.0, 30.0]
     cf = json.load(open(CEIL))
-    XS, PX = {}, {}        # sx0: the Nov 4 shrink the ceiling fit was trained on; PX: the board's pXPM (sxpm), the column shown
+    XS, PX = {}, {}        # sx0: the Nov 4 shrink the ceiling fit was trained on; PX: the board's pARKPM (sxpm), the column shown
     for y in (bs, cur):
         try:
             xr = json.load(open(os.path.join(ROOT, 'static', 'data', 'nba-xpm', f'{y}.json')))['players']
@@ -387,7 +387,7 @@ def main():
         rows.append({'id': pid, 'n': now['n'], 'x': sxc if sxc is not None else sxb0, 'xc': xc, 'tm': X.TEAM.get(now['tm'], now['tm']), 'pos': now['pos'],
                      'age': now['age'], 'ph': None, 'p': round(p, 3), 'best': round(best, 1),
                      'u': round(now['usage_pct'] if now['mp'] >= 60 else a['usage_pct'], 1), 't': t, 'sig': sig})
-    # headshots from the XPM board file (ESPN ids)
+    # headshots from the ARKPM board file (ESPN ids)
     try:
         xp = {r['id']: r.get('ph') for r in json.load(open(os.path.join(ROOT, 'static', 'data', 'nba-xpm', f'{cur}.json')))['players']}
         for r in rows:
@@ -403,8 +403,8 @@ def main():
            'base': lab(bs), 'u': {'lab': 'USG', 'dec': 1},
            'tiers': [{'k': u, 'lab': 'USG %d' % u} for u in tiers],
            'stat': {'lab': 'PTS/36', 'eff': 'TS%', 'dec': 1, 'edec': 1},
-           'cur': {'lab': 'pXPM', 't': 'pXPM: predictive XPM, next season from this season and the two before, aged (XPM board)', 'dec': 1},
-           'ceil': {'lab': 'CEIL', 't': 'ceiling XPM: 80th percentile season if usage rises %g points' % cf['scen'],
+           'cur': {'lab': 'pARKPM', 't': 'pARKPM: predictive ARKPM, next season from this season and the two before, aged (ARKPM board)', 'dec': 1},
+           'ceil': {'lab': 'CEIL', 't': 'ceiling ARKPM: 80th percentile season if usage rises %g points' % cf['scen'],
                     'dec': 1},
            'about': (f'players not yet at the bar (best shrunk BPM so far under +{BAR:g}, BPM shrunk to -2 by MP, k 600, about the '
                      f'80th percentile of 1,000+ MP seasons; this season to date counts); breakout = next season 1,000+ MP at +{BAR:g} '
@@ -414,8 +414,8 @@ def main():
                      'tiers: next-season TS+ and TOV% at that usage from players whose usage changed, shot profile '
                      '(2P%+, FT%+, FTr, 3PAr) sets how fast efficiency falls; PTS/36 = 2 x TS x (1 - TOV%) x USG x plays; '
                      'usage jumps past 9 points are beyond the data; '
-                     f'CEIL = 80th percentile of next-season XPM with usage +{cf["scen"]:g} (cap {cf["ucap"]:g}): ridge on base-season shrunk XPM, '
-                     'age, ln MP + usage change x age, usage, 2P%+, 3PAr+, XPM, held-out 80th-percentile loss '
+                     f'CEIL = 80th percentile of next-season ARKPM with usage +{cf["scen"]:g} (cap {cf["ucap"]:g}): ridge on base-season shrunk ARKPM, '
+                     'age, ln MP + usage change x age, usage, 2P%+, 3PAr+, ARKPM, held-out 80th-percentile loss '
                      f'(t {cf["final"]["t"]}, {cf["final"]["won"]}/{cf["final"]["seasons"]} seasons; '
                      f'{round(100 * cf["coverage"]["up"])}% of usage-up seasons under it)'
                      + (f'; rookies: odds of a rookie season at the bar from the draft slot (-ln pick, drafts 1990-2025, held-out t '

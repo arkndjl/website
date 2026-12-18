@@ -1,19 +1,19 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""NBA XPM leaderboard for the NBA ARKBOARD (static/data/nba-xpm/<season>.json, data/nba_xpm.json).
+"""NBA ARKPM leaderboard for the NBA ARKBOARD (static/data/nba-xpm/<season>.json, data/nba_xpm.json).
 
-XPM is the board's NBA impact metric: 50/50 databallr DPM + Basketball-Reference BPM, offense and defense blended
-the same way (O-XPM = .5 ODPM + .5 OBPM, D-XPM = .5 DDPM + .5 DBPM; BPM alone where a player has no DPM row). The
-College Basketball ARKBOARD grades prospects on peak XPM, and the XPM test (project files cbb/xpm/README.md: 480
+ARKPM is the board's NBA impact metric: 50/50 databallr DPM + Basketball-Reference BPM, offense and defense blended
+the same way (O-ARKPM = .5 ODPM + .5 OBPM, D-ARKPM = .5 DDPM + .5 DBPM; BPM alone where a player has no DPM row). The
+College Basketball ARKBOARD grades prospects on peak ARKPM, and the ARKPM test (project files cbb/xpm/README.md: 480
 team-seasons 2011-26, forward + leave-one-season-out) found nothing that tracks team margin or wins better.
-VORX is wins over replacement on XPM: .030 x (XPM + 1.4) x MP / 48. Both constants are fit to NBA wins (project files
+VORX is wins over replacement on ARKPM: .030 x (ARKPM + 1.4) x MP / 48. Both constants are fit to NBA wins (project files
 cbb/vorx/README.md, 480 team-seasons 2011-26): replacement is what freely available players produce (-1.4, not
-bbref's -2.0) and a point of XPM over a season's minutes is worth 2.46 wins per 82 games (not 2.7); each beat the old
+bbref's -2.0) and a point of ARKPM over a season's minutes is worth 2.46 wins per 82 games (not 2.7); each beat the old
 value on held-out seasons.
 
   python3 scripts/nba_xpm.py 2010 2026     # seasons from..to (end year: 2026 = 2025-26)
   python3 scripts/nba_xpm.py --current     # the season in progress, for the daily refresh
-  python3 scripts/nba_xpm.py --shrink      # recompute pXPM (sxpm, PXPM_*), its spread (sxsd) and the Nov 4 shrink (sx0) in every published file
-  python3 scripts/nba_xpm.py --team [season ...] # add the team-adjusted rXPM (txpm) to published files
+  python3 scripts/nba_xpm.py --shrink      # recompute pARKPM (sxpm, PXPM_*), its spread (sxsd) and the Nov 4 shrink (sx0) in every published file
+  python3 scripts/nba_xpm.py --team [season ...] # add the team-adjusted rARKPM (txpm) to published files
   python3 scripts/nba_xpm.py --badges      # recompute the predictive badges (bdg, scripts/nba_badges.py) in every published file
 
 Inputs: bbref's advanced and totals tables, fetched into scripts/.cache/nba/adv_<season>.html and tot_<season>.html (refetched for the current
@@ -28,23 +28,23 @@ CACHE = os.path.join(ROOT, 'scripts', '.cache', 'nba')
 DPM = os.path.join(ROOT, 'scripts', '.cache', 'cbb', 'dpm')
 OUT = os.path.join(ROOT, 'static', 'data', 'nba-xpm')
 INDEX = os.path.join(ROOT, 'data', 'nba_xpm.json')
-VORX_K, VORX_REP = 0.030, -1.4                   # win% per point of team net; replacement-level XPM
-# shrunk XPM (the board's XPM column): raw XPM pulled toward a role mean by minutes, w = MP / (MP + SHRINK_K), the
+VORX_K, VORX_REP = 0.030, -1.4                   # win% per point of team net; replacement-level ARKPM
+# shrunk ARKPM (the board's ARKPM column): raw ARKPM pulled toward a role mean by minutes, w = MP / (MP + SHRINK_K), the
 # role mean = MU0 + MU1 x ln(1 + MP82 / 100) per side (MP82: minutes on an 82-game pace). Fit Oct 31 2026 on next-season
-# XPM 2011-26 (players with 250+ MP next season, weighted by those minutes), the same values picked in all 15
+# ARKPM 2011-26 (players with 250+ MP next season, weighted by those minutes), the same values picked in all 15
 # leave-one-season-out folds: held-out RMSE 1.26 vs 1.59 raw (under 100 MP 1.7 vs 7.3). An odd/even-game split of
-# box XPM 2014-26 agrees (k 200-300, mean near -1). Display only: game models and the CBB board read raw xpm.
+# box ARKPM 2014-26 agrees (k 200-300, mean near -1). Display only: game models and the CBB board read raw xpm.
 # Nov 4 2026 (scripts/nba_xpm_wave2_research.py): the mean moves toward the player's Marcel prior (prior_xpm) by
 # r = H / (H + SHRINK_H0), H = MP the season before + .5 x MP two before; k 600. Every fold picks (1000, 600): held-out
 # RMSE 1.235 vs 1.259 (t -4.6, 12/15 seasons), better at every minutes band and on the top 25.
 SHRINK_K = 600                                  # the Nov 4 shrink (shrink()): awards and breakout read it as sx0 / sdx0
 SHRINK_H0 = 1000
 SHRINK_MU = {'o': (-0.75, 0.375), 'd': (-0.25, 0.125)}
-# pXPM (Nov 24 2026, scripts/nba_pxpm_research.py -> data/nba_pxpm_research.json): next season's XPM, per side
+# pARKPM (Nov 24 2026, scripts/nba_pxpm_research.py -> data/nba_pxpm_research.json): next season's ARKPM, per side
 #   (PXPM_K x role mean + sum_j w_j MP_j x XPM_j) / (PXPM_K + sum_j w_j MP_j) + aging curve to next season's age,
 #   j = this season and the two before, w = 1 / .35 / .1; role mean = a + b ln(1 + MP82 / 100) (-2 + 1 x ln, split 3:1 O/D).
 #   Picked by next-season player RMSE, leave one season out (2011-26): 1.187 vs 1.238 for the Nov 4 shrink (t -7.3,
-#   14/15); team net n+1 R2 .654 held out vs .619 (rXPM .640, BPM .644).
+#   14/15); team net n+1 R2 .654 held out vs .619 (rARKPM .640, BPM .644).
 PXPM_K, PXPM_W, PXPM_AGE = 200, (1.0, 0.35, 0.1), 1.0
 PXPM_MU = {'o': (-1.5, 0.75), 'd': (-0.5, 0.25)}
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36'
@@ -60,7 +60,7 @@ def current_season(today=None):
 
 
 def fetch(season, fresh, table='advanced'):
-    """bbref's season table: advanced (XPM's BPM) or totals (the badges' shooting lines)"""
+    """bbref's season table: advanced (ARKPM's BPM) or totals (the badges' shooting lines)"""
     os.makedirs(CACHE, exist_ok=True)
     fn = os.path.join(CACHE, f"{ {'advanced': 'adv', 'totals': 'tot', '': 'lg'}[table]}_{season}.html")
     if not fresh and os.path.exists(fn) and os.path.getsize(fn) > 50000:
@@ -182,7 +182,7 @@ def nodpm(players):
         p['vorx'] = round(VORX_K * (p['xpm'] - VORX_REP) * p['mp'] / 48, 2)
 
 
-ROLE_B, ROLE_K = 0.4, 250                        # D-XPM's minutes-a-game term (role_d())
+ROLE_B, ROLE_K = 0.4, 250                        # D-ARKPM's minutes-a-game term (role_d())
 
 
 def role_d(players):
@@ -191,7 +191,7 @@ def role_d(players):
     team adjustment, next-season team defense R2 .411 -> .448 over the nine pairs (7 of 9) and team net .668 -> .676
     (scripts/research/dxpm_nov30/round4.py, Nov 30 2026). Picked on the other eight pairs b came out .7 to 1.0 (.458); .4 ships,
     half of it, which keeps most of the gain and leaves the defensive leaders a list of defenders. His own defensive
-    on-off did nothing (round3.py) and the same term on offense did nothing, so offense has none. pXPM reads the blend
+    on-off did nothing (round3.py) and the same term on offense did nothing, so offense has none. pARKPM reads the blend
     without it."""
     q = [p for p in players if not p.get('pr') and p.get('dxpm') is not None and p.get('mp')]
     w = sum(p['mp'] for p in q)
@@ -202,9 +202,9 @@ def role_d(players):
 
 
 def team_adj(players, stints, rat):
-    """rXPM's team adjustment (as BPM's): every player on a team moves by the same amount per side so the team's
-    minutes-weighted O-XPM x 5 equals its ORtg over the league's and D-XPM x 5 the league's DRtg less its own; a
-    mover takes his stints' adjustments weighted by minutes. Adds txpm / toxpm / tdxpm (the board's rXPM). Research:
+    """rARKPM's team adjustment (as BPM's): every player on a team moves by the same amount per side so the team's
+    minutes-weighted O-ARKPM x 5 equals its ORtg over the league's and D-ARKPM x 5 the league's DRtg less its own; a
+    mover takes his stints' adjustments weighted by minutes. Adds txpm / toxpm / tdxpm (the board's rARKPM). Research:
     scripts/nba_rxpm_research.py (same-season team net R2 .963 -> 1.000 by construction; next-season .640 -> .648)"""
     if not rat: return
     lo = sum(o for o, d in rat.values()) / len(rat); ld = sum(d for o, d in rat.values()) / len(rat)
@@ -223,7 +223,7 @@ def team_adj(players, stints, rat):
 
 
 def vorx(p):
-    """VORX on the team-adjusted rXPM (txpm; the box blend where there is none), vorx0 on the box blend (what the award,
+    """VORX on the team-adjusted rARKPM (txpm; the box blend where there is none), vorx0 on the box blend (what the award,
     xAAV and G League call-up fits were trained on). Nov 24 2026 (scripts/nba_vorx_research.py): same-season team W% R2
     .927 -> .938, next-season W% .682 -> .679 (per season t -.25, 5/12: a tie); slope .0296 a point (K .030 holds),
     fringe players' adjustment -.05 (replacement -1.4 holds)"""
@@ -234,7 +234,7 @@ def vorx(p):
 
 
 def reteam(seasons=None):
-    """add the team-adjusted rXPM to published season files (refetches bbref's advanced + season pages if not cached)"""
+    """add the team-adjusted rARKPM to published season files (refetches bbref's advanced + season pages if not cached)"""
     for f in sorted(os.listdir(OUT)):
         if not f.endswith('.json'): continue
         fn = os.path.join(OUT, f); d = json.load(open(fn))
@@ -295,7 +295,7 @@ def shrink_prior(season):
 
 
 def role_sxpm(p, games, k=300):
-    """the Oct 31 shrink (role mean, k 300): what the rookie 3Y / aXPM and xAAV fits were trained on"""
+    """the Oct 31 shrink (role mean, k 300): what the rookie 3Y / aARKPM and xAAV fits were trained on"""
     if p.get('pr') or p.get('xpm') is None or p.get('oxpm') is None: return p.get('xpm')
     m = p['mp']; lm = math.log(1 + m * 82 / max(games, 1) / 100)
     so, sd = ((a + b * lm) + (p[s] - (a + b * lm)) * m / (m + k) for s, (a, b) in (('oxpm', SHRINK_MU['o']), ('dxpm', SHRINK_MU['d'])))
@@ -330,9 +330,9 @@ def pxpm_hist(season):
 
 
 def dboard(p):
-    """the defensive number pXPM reads: D-XPM as the board shows it (role term and team adjustment in), the box blend
-    where a row has none. On the box blend pD-XPM explained .423 of next season's team defense and on this .468 (8 of 9
-    pairs, P(better) .999), pXPM on team net .657 -> .674, and the player error against next season's XPM fell from
+    """the defensive number pARKPM reads: D-ARKPM as the board shows it (role term and team adjustment in), the box blend
+    where a row has none. On the box blend pD-ARKPM explained .423 of next season's team defense and on this .468 (8 of 9
+    pairs, P(better) .999), pARKPM on team net .657 -> .674, and the player error against next season's ARKPM fell from
     1.31 to 1.29; offense on its team-adjusted number lost (.652 -> .646) and stays on the blend
     (scripts/research/dxpm_nov30/round6.py, Nov 30 2026)."""
     return p['tdxpm'] if p.get('tdxpm') is not None else p['dxpm']
@@ -342,7 +342,7 @@ _SD = []
 
 
 def pxpm_sd(w):
-    """the standard deviation of next season's XPM around pXPM for a player with w weighted minutes behind it
+    """the standard deviation of next season's ARKPM around pARKPM for a player with w weighted minutes behind it
     (data/nba_pxpm_interval.json, fit by scripts/nba_pxpm_interval.py: held out, a spread by sample beat one spread for
     everyone on log loss, t -3.84, 14 of 15 pairs, and its 80% range covered .80 / .80 / .82 by band of w); None with no file"""
     if not _SD:
@@ -353,7 +353,7 @@ def pxpm_sd(w):
 
 
 def pxpm(p, games, hist):
-    """sets sxpm / soxpm / sdxpm (pXPM, next season's XPM) and sx0 / sdx0 (the Nov 4 shrink, what the award and
+    """sets sxpm / soxpm / sdxpm (pARKPM, next season's ARKPM) and sx0 / sdx0 (the Nov 4 shrink, what the award and
     breakout fits were trained on) on a player row. hist: (pxpm_hist(season), shrink_prior(season))"""
     (H, cv), pri = hist
     if p.get('pr') or p.get('xpm') is None or p.get('oxpm') is None:
@@ -372,7 +372,7 @@ def pxpm(p, games, hist):
     ag = PXPM_AGE * cv(p['age'] + 1) if cv and p.get('age') else 0.0
     so, sd = out[0] + ag * .75, out[1] + ag * .25           # the research added aging to the total; split as the role mean
     p['soxpm'], p['sdxpm'] = r1(so), r1(sd); p['sxpm'] = r1(so + sd)
-    sx = pxpm_sd(sum(w * r[0] for w, r in rows))             # the spread of next season's XPM around it, by sample
+    sx = pxpm_sd(sum(w * r[0] for w, r in rows))             # the spread of next season's ARKPM around it, by sample
     if sx is not None: p['sxsd'] = sx
     return p
 
@@ -420,7 +420,7 @@ def build(season, fresh=False):
         print(season, 'faces skipped', e)
     gmax = min(82, max(p['g'] for p in players))    # a traded player's TOT can pass 82
     hist = (pxpm_hist(season), shrink_prior(season))
-    team_adj(players, {r['id']: r['st'] for r in rows}, team_ratings(season, fresh))      # before pXPM: pD-XPM reads the board's D-XPM
+    team_adj(players, {r['id']: r['st'] for r in rows}, team_ratings(season, fresh))      # before pARKPM: pD-ARKPM reads the board's D-ARKPM
     for p in players: pxpm(p, gmax, hist)
     badges(players, h, fetch(season, fresh, 'totals'), gmax)
     if fresh:
@@ -442,7 +442,7 @@ def build(season, fresh=False):
 
 
 def badges(players, adv, tot, games):
-    """bdg on each row: the predictive badges (scripts/nba_badges.py; only those that beat this season's XPM on next
+    """bdg on each row: the predictive badges (scripts/nba_badges.py; only those that beat this season's ARKPM on next
     season's, held out), positional percentiles among 500+ MP players, pro-rated to the games so far"""
     try:
         import nba_badges

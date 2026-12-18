@@ -4,11 +4,11 @@
 
     python3 scripts/fv_lowsample_research.py nba      # player level, NBA years 2-4 -> data/fv_lowsample_research.json
 
-NBA. Rookies already enter at slot + final college BPM, and the board's FV adds nothing to that on rookie-season XPM
-(data/fv_mean_games.json). The untested group is years 2-4: their prior is the last two seasons' XPM shrunk toward
+NBA. Rookies already enter at slot + final college BPM, and the board's FV adds nothing to that on rookie-season ARKPM
+(data/fv_mean_games.json). The untested group is years 2-4: their prior is the last two seasons' ARKPM shrunk toward
 -1.0 with 600 minutes, so a 2nd-year player with 300 minutes sits two thirds of the way to a newcomer. Candidates
 shrink them instead toward an entry prior (the slot + college BPM curve, fit on earlier classes) plus the board's
-draft-season grade. Target: season-S XPM weighted by season-S minutes; walk-forward by season (fit only on seasons
+draft-season grade. Target: season-S ARKPM weighted by season-S minutes; walk-forward by season (fit only on seasons
 before S). Kept by the usual rule: paired t <= -1.5 on 2015-21, 2022-26 no worse.
 
     python3 scripts/fv_lowsample_research.py nbagames # game level: nba_games ypf (fitted years 2-4 prior), ~1.5 min/walk
@@ -17,7 +17,7 @@ before S). Kept by the usual rule: paired t <= -1.5 on 2015-21, 2022-26 no worse
 
 Results (Oct 29 2026), nothing shipped:
 - NBA players, years 2-4 (1,589 player seasons): FV on top of the slot + college BPM entry prior t +0.0 / -1.0 (k 600);
-  FV alone worse than the entry prior. The fitted entry prior itself (intercept ~+1 XPM development, shrink k 600)
+  FV alone worse than the entry prior. The fitted entry prior itself (intercept ~+1 ARKPM development, shrink k 600)
   beats the shipped -1.0 shrink t -2.4 / -4.3, but in the game model (ypf 1) t +0.9 / +0.7 worse, and without the
   development level (ypf 2) no better: the ratings and lineup baseline already carry it (as with ypk, age, in-season).
 - CBB: absent freshmen / everyone shrunk to FV-implied BPM (pk 150/400) in place of -1: tune t -1.0..+1.4, held worse.

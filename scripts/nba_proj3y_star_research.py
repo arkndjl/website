@@ -6,7 +6,7 @@ forms, each F4 plus extra terms, on the same harness (leave one season out with 
 each season share f, same draws for every form):
 
     H1 hinge     + max(0, proj - 3)
-    H2 Marcel    + d1 + d2, dj = (XPM in S-j + 2) x MP / (MP + 1000), 0 off the board
+    H2 Marcel    + d1 + d2, dj = (ARKPM in S-j + 2) x MP / (MP + 1000), 0 off the board
     H3 reliab.   + proj x (ln(1 + C3) - 8), C3 = minutes in S (to date), S-1, S-2
     H4 all       H1 + H2 + H3
 

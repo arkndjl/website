@@ -260,7 +260,7 @@ def cbb():
     peaks = best_per_player(R, lambda r: r['name'] + '|' + r['pos'] + '|' + str(r['season']))
     groups = ['G', 'F', 'C']
     return {'label': 'CBB', 'seasons': [min(r['season'] for r in R), max(r['season'] for r in R)], 'groups': groups, 'n': len(R), 'players': len(peaks),
-            'outcome': 'peak NBA value (XPM and role) on the FV scale', 'rows': listed(peaks, groups, lambda r: r['pos'], GONE),
+            'outcome': 'peak NBA value (ARKPM and role) on the FV scale', 'rows': listed(peaks, groups, lambda r: r['pos'], GONE),
             'check': check(R, peaks, groups, lambda r: r['pos']), 'basis': 'draft'}
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""H3 (prereg.md): the low-division arrival value (FV above 20 from a first D-I season) on shrunk rXPM in place of shrunk
+"""H3 (prereg.md): the low-division arrival value (FV above 20 from a first D-I season) on shrunk rARKPM in place of shrunk
 BPM. The kit's 2009-16 arrivals from below D-I, leave one first-season year out, shipped fit (arrive_map, shipped keep).
  -> h3.json"""
 import csv, json, os, sys

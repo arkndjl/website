@@ -4,8 +4,8 @@ replacement level constantly, by position). Writes data/repl_levels.json; proces
 most once a week (--force to refit now). Stdlib only.
 
 What each sport reads, and how it was tested (scripts/research/repl_nov28/, Nov 28 2026):
-  cbb   VORX lines by position (G, F, C on Barttorvik's role): the fixed level (-1.4, the 9th man's shrunk rXPM) moved
-        by each position's offset in the 9th-12th men by team minutes (shrunk rXPM, minutes-weighted) over the last three
+  cbb   VORX lines by position (G, F, C on Barttorvik's role): the fixed level (-1.4, the 9th man's shrunk rARKPM) moved
+        by each position's offset in the 9th-12th men by team minutes (shrunk rARKPM, minutes-weighted) over the last three
         finished seasons. Against one flat line, held out (leave one season out, 2012-26): same-season team W% t 6.15
         (14/15 seasons), with season fixed effects t 3.37; next season's W% on returning VORX t 4.31, fixed effects t 2.42.
         scripts/cbb_tabs.py, cbb_next.py and alltime.py read 'cbb'. A refit flat level failed same-season W% (t -2.8 to
@@ -35,7 +35,7 @@ sys.path.insert(0, HERE)
 OUT = os.path.join(ROOT, 'data', 'repl_levels.json')
 CBB_LEVEL, NBA_LEVEL = -1.4, -1.4
 POSMAP = {'Pure PG': 'G', 'Scoring PG': 'G', 'Combo G': 'G', 'Wing G': 'G', 'Wing F': 'F', 'Stretch 4': 'F', 'PF/C': 'C', 'C': 'C'}
-SHRINK_K = 100.0          # cbb_tabs GBPM_K: VORX's input is rXPM shrunk 100 minutes toward the season's mean
+SHRINK_K = 100.0          # cbb_tabs GBPM_K: VORX's input is rARKPM shrunk 100 minutes toward the season's mean
 WINDOW = 3                # finished seasons in the position offsets (trailing 3 passed; the expanding mean passed too)
 CBB_SEASON = 2027         # the season in progress (cbb_tabs SEASON); a bump in data/seasons/cbb.json
 
@@ -50,7 +50,7 @@ def load():
 
 # ---------------------------------------------------------------- CBB
 def cbb_bench(year):
-    """season `year`: {pool: (sum x m, sum m)} for the 9th-12th men by team minutes, flat and by position; x = rXPM
+    """season `year`: {pool: (sum x m, sum m)} for the 9th-12th men by team minutes, flat and by position; x = rARKPM
     (BPM + the team's minutes-weighted mean GBPM - BPM per side, scripts/cbb_xpm.py) shrunk SHRINK_K toward the mean"""
     import cbb_data as D
     ls = [l for l in D.load_bt(year) if (l.get('gp') or 0) and (l.get('mp') or 0) and l.get('obpm') is not None and l.get('dbpm') is not None]
@@ -88,7 +88,7 @@ def cbb_lines(pools, target):
 
 # ---------------------------------------------------------------- NBA (tracked)
 def nba_track():
-    """freely available players' minutes-weighted rXPM (24+, under 250 MP the season before), by season and position"""
+    """freely available players' minutes-weighted rARKPM (24+, under 250 MP the season before), by season and position"""
     d = os.path.join(ROOT, 'static', 'data', 'nba-xpm'); S = {}
     for f in sorted(os.listdir(d)):
         if f[:4].isdigit() and f.endswith('.json'):
@@ -144,7 +144,7 @@ def main():
            'cbb': {'level': CBB_LEVEL, 'season': CBB_SEASON, 'lines': {k: cur[k] for k in 'GFC'} if cur else {'G': CBB_LEVEL, 'F': CBB_LEVEL, 'C': CBB_LEVEL},
                    'from': cur.get('from') if cur else None, 'pool': cur.get('pool') if cur else None,
                    'bySeason': dict(sorted(seasons.items())), 'pools': {str(k): pools[k] for k in sorted(pools)},
-                   'how': 'level -1.4 + position offset of the 9th-12th men (shrunk rXPM), last 3 finished seasons'},
+                   'how': 'level -1.4 + position offset of the 9th-12th men (shrunk rARKPM), last 3 finished seasons'},
            'nba': nba_track(), **other()}
     # dated, change-only history of every sport's lines
     hist = list(old.get('history') or [])

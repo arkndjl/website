@@ -1,4 +1,4 @@
-"""T1: the game model's player value (nba_games.values: two seasons, n0 300 to -2) vs pXPM of the season before
+"""T1: the game model's player value (nba_games.values: two seasons, n0 300 to -2) vs pARKPM of the season before
 (A: with aging, B: without). The fit's own walk-forward on the live feature list; rule t <= -1.5 on 2015-21 and
 2022-26 no worse.  -> t1_game.json"""
 import json, os, sys, time
@@ -56,7 +56,7 @@ t0 = time.time()
 ref, y, S = design(LIVE); print('live walk', round(time.time() - t0), 's', flush=True)
 k1 = (S >= N.SCORE_FROM) & (S < N.HOLD_FROM); k2 = S >= N.HOLD_FROM
 res = {'live': {nm: round(float(np.abs(ref[k] - y[k]).mean()), 4) for nm, k in (('2015_21', k1), ('2022_26', k2))}}
-for lab, ag in (('A pXPM', True), ('B pXPM no aging', False)):
+for lab, ag in (('A pARKPM', True), ('B pARKPM no aging', False)):
     pr, _, _ = design(make(ag)); r = {}
     for nm, k in (('2015_21', k1), ('2022_26', k2)):
         e, e0 = np.abs(pr[k] - y[k]), np.abs(ref[k] - y[k])

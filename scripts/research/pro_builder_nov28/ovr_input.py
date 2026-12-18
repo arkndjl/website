@@ -4,7 +4,7 @@
 
 The live verdict reads the priced projection (three seasons' value = c0 + c1 v + c2 cost, by age group, walk-forward) against
 the replacement line at his position (replace.py, the live line per league). The variant adds his OVR rate z at the end of
-season s (scripts/ovr.py zof on that season's file: NBA pXPM form, NHL pWAR on a full season by F / D / G) and a flag for
+season s (scripts/ovr.py zof on that season's file: NBA pARKPM form, NHL pWAR on a full season by F / D / G) and a flag for
 players with no rate. Scored the same way: right call (projection >= line, against what three seasons returned) on every
 held-out season, paired t on the right-call indicator, seasons won. NFL has no past pXP/60 files before 2023, so no verdict row
 (s + 3 <= 2025) has a rate: not run.

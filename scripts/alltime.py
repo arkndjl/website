@@ -18,7 +18,7 @@ Era adjustment (every sport, teams and players): a season's value is set against
            CS2 Valve VRS points (peak a calendar year, 2024-).
   Players  peak = best season, career = sum of seasons, each season's value measured against replacement in its league:
            NBA VORP (Basketball Reference; before 1974 from WS / 48 and minutes at the 1974-85 fit), per 82 games;
-           NHL point shares (Hockey Reference), per 82 games; CBB VORX (XPM x minutes over replacement, Barttorvik 2008-);
+           NHL point shares (Hockey Reference), per 82 games; CBB VORX (ARKPM x minutes over replacement, Barttorvik 2008-);
            tennis season SV (wins over replacement on an own Elo fit, Sackmann archive 1968-) over the year's #20;
            soccer GAR seasons where the site has them; CS2 HLTV-style rating where the site has it.
   Era check (about in each table): decade share of the top 100 against the decade's share of rows; KL divergence
@@ -320,9 +320,9 @@ def tennis_players(tour):
 
 
 def cbb_players():
-    """site CBB VORX (scripts/cbb_tabs.py: (shrunk rXPM - REPL) x minutes / 40 x .68 x wins a point; rXPM shrunk GBPM_K
+    """site CBB VORX (scripts/cbb_tabs.py: (shrunk rARKPM - REPL) x minutes / 40 x .68 x wins a point; rARKPM shrunk GBPM_K
     minutes toward that season's minutes-weighted mean, Nov 24 2026 port round) on every Barttorvik season 2008-.
-    raw = the season's rXPM (XPM), the rate the era adjustment reads. `--snap --cbb` puts these rows in the snapshot."""
+    raw = the season's rARKPM (ARKPM), the rate the era adjustment reads. `--snap --cbb` puts these rows in the snapshot."""
     import cbb_data, cbb_tabs
     wpp = json.load(gzip.open(os.path.join(HERE, 'data', f'cbb_tabs_2026.json.gz')))['wfit']['wpp']
     C = cbb_data.BT_COLS; rows = []
@@ -339,7 +339,7 @@ def cbb_players():
         num[y] += gb * m; den[y] += m; q = sh[(r['team'], y)]; q[0] += (gb - bpm) * m; q[1] += m
     out = []
     for r, bpm, gb, m, y in rows:
-        q = sh[(r['team'], y)]     # rXPM (Nov 26 2026): BPM plus the team's minutes-weighted mean (GBPM - BPM), scripts/cbb_xpm.py
+        q = sh[(r['team'], y)]     # rARKPM (Nov 26 2026): BPM plus the team's minutes-weighted mean (GBPM - BPM), scripts/cbb_xpm.py
         rx = bpm + (q[0] / q[1] if q[1] else 0.0)
         x = cbb_tabs.wx({'xpm': rx}, m, num[y] / den[y] if den[y] else None)
         # replacement by position (G, F, C on Barttorvik's role), that season's line (scripts/repl_levels.py, Nov 28 2026)
@@ -783,8 +783,8 @@ def nba():
     fit = [p for p in P if 1974 <= p['y'] <= 1985 and p['bpm'] is not None and p['ws48'] is not None and p['per'] is not None and (p['mp'] or 0) >= 500]
     X = np.array([[1, p['ws48'], p['per']] for p in fit]); b = np.linalg.lstsq(X, np.array([p['bpm'] for p in fit]), rcond=None)[0]
     r = float(np.corrcoef(X @ b, [p['bpm'] for p in fit])[0, 1])
-    # VORX (scripts/nba_xpm.py): .030 x (XPM + 1.4) x MP / 48, per 82 games. The published XPM files (2009-10 on: DPM + BPM
-    # blend) as they are; before them XPM = BPM (the XPM rule for a player with no DPM row), and before 1973-74 BPM from
+    # VORX (scripts/nba_xpm.py): .030 x (ARKPM + 1.4) x MP / 48, per 82 games. The published ARKPM files (2009-10 on: DPM + BPM
+    # blend) as they are; before them ARKPM = BPM (the ARKPM rule for a player with no DPM row), and before 1973-74 BPM from
     # WS / 48 and PER
     import nba_xpm
     pub = nba_published()
@@ -808,7 +808,7 @@ def nba():
 
 
 def nba_published():
-    """{(bbref id, season): (VORX, XPM, O-XPM, D-XPM)} from the published XPM files (rXPM: team-adjusted), past seasons"""
+    """{(bbref id, season): (VORX, ARKPM, O-ARKPM, D-ARKPM)} from the published ARKPM files (rARKPM: team-adjusted), past seasons"""
     import nba_xpm
     pub = {}
     for f in glob.glob(os.path.join(ROOT, 'static', 'data', 'nba-xpm', '*.json')):
@@ -1181,7 +1181,7 @@ def main():
             src['cfbqb'] = cfb_qb_pull()
             src['cfbsk'] = cfb_skill_pull()
             json.dump(src, gzip.open(SNAP, 'wt'), separators=(',', ':'))
-        if '--cbb' in sys.argv:  # CBB player seasons again from the Barttorvik cache (alltime_pull.py cbbp): VORX on rXPM
+        if '--cbb' in sys.argv:  # CBB player seasons again from the Barttorvik cache (alltime_pull.py cbbp): VORX on rARKPM
             src['cbbS'] = cbb_players()
             json.dump(src, gzip.open(SNAP, 'wt'), separators=(',', ':'))
         if '--tennis' in sys.argv:   # tennis seasons again from the Sackmann cache (alltime_pull.py tennis): season SV
@@ -1189,7 +1189,7 @@ def main():
             src['atp'], src['wta'] = r3(tennis_players('atp')), r3(tennis_players('wta'))
             json.dump(src, gzip.open(SNAP, 'wt'), separators=(',', ':'))
         src['soccerS'] = soccer_players()      # local season files: SV / SVAR (scripts/soccer_sv.py) without a re-pull
-        nba_pub(src)                   # the published XPM files (rXPM, VORX on rXPM) over the snapshot's 2010-26 rows
+        nba_pub(src)                   # the published ARKPM files (rARKPM, VORX on rARKPM) over the snapshot's 2010-26 rows
     else:
         nT, nS, nfit = nba(); hT, hS = nhl()
         nflpk, nflcar = nfl_players()
@@ -1217,8 +1217,8 @@ def main():
     # CS2: each snapshot's top 50 are the pool
     res['cs2'] = {'teams': teams_out('cs2', src['cs2T'], keys=('r',))}
     nf = src['nbafit']
-    # era adjustment (era_scale): NBA XPM vs the season's regulars + minutes per 82 vs the season's 90th pct load;
-    # NHL WAR per 82 vs the season, skaters and goalies apart (no minutes before 2008-09); CBB XPM + minutes; soccer GAR/90 + minutes
+    # era adjustment (era_scale): NBA ARKPM vs the season's regulars + minutes per 82 vs the season's 90th pct load;
+    # NHL WAR per 82 vs the season, skaters and goalies apart (no minutes before 2008-09); CBB ARKPM + minutes; soccer GAR/90 + minutes
     import nba_xpm
     gsn = defaultdict(int)
     for r in src['nbaT']: gsn[r['y']] = max(gsn[r['y']], sum(r['wl'][:2]))
@@ -1244,17 +1244,17 @@ def main():
     nba_nom = [x for x in src['nbaS'] if not x['m82']]
     for x in nba_nom: x['v'] = None
     hf = src['nhlfit']
-    res['nba']['players'] = players_out(src['nbaS'], dict(l='VORX', t='wins over replacement on XPM: .030 x (XPM + 1.4) x MP / 48, per 82 games, in today\'s units', f='%.1f', rl='XPM', rt='XPM (DPM + BPM blend from 2009-10; BPM alone before)', rf='%.1f'),
+    res['nba']['players'] = players_out(src['nbaS'], dict(l='VORX', t='wins over replacement on ARKPM: .030 x (ARKPM + 1.4) x MP / 48, per 82 games, in today\'s units', f='%.1f', rl='ARKPM', rt='ARKPM (DPM + BPM blend from 2009-10; BPM alone before)', rf='%.1f'),
                                         dict(l='VORX', t='career VORX, each season per 82 games in today\'s units', f='%.0f', s=1, pl='Peak', pt='best season VORX per 82'),
-                                        'Basketball Reference + databallr', est=f'before 1973-74 (no BPM): XPM from WS/48 and PER, fit on 1974-85 (r {nf["r"]:.2f})',
-                                        abouts=('Regular season. XPM = DPM + BPM blend from 2009-10, BPM alone 1973-74 to 2008-09.', 'Regular season, 1951-52 on (minutes).'))
+                                        'Basketball Reference + databallr', est=f'before 1973-74 (no BPM): ARKPM from WS/48 and PER, fit on 1974-85 (r {nf["r"]:.2f})',
+                                        abouts=('Regular season. ARKPM = DPM + BPM blend from 2009-10, BPM alone 1973-74 to 2008-09.', 'Regular season, 1951-52 on (minutes).'))
     res['nba']['players']['fit_r'] = nf['r']
     res['nhl']['players'] = players_out(src['nhlS'], dict(l='WAR', t='NHL WAR (2008-09 on), per 82 games, in today\'s units', f='%.1f', rl='Raw', rt='NHL WAR as played', rf='%.1f'),
                                         dict(l='WAR', t='career WAR, each season per 82 games in today\'s units', f='%.0f', s=1, pl='Peak', pt='best season WAR per 82'),
                                         'MoneyPuck + Hockey Reference', est=f"before {hf['first'] - 1}-{str(hf['first'])[2:]}: WAR from point shares (skaters r {hf['S']['r']:.2f}, goalies r {hf['G']['r']:.2f} on the seasons both have)",
                                         abouts=(f"NHL WAR from {hf['first'] - 1}-{str(hf['first'])[2:]}; earlier seasons est from point shares.", ''))
     res['nhl']['players']['fit'] = hf
-    res['cbb']['players'] = players_out(src['cbbS'], dict(l='VORX', t='wins over a replacement player at his position: (XPM - R) x minutes / 40 x .68 x wins a point (CBB VORX; R by position and season)', f='%.1f', rl='XPM', rt='XPM (rXPM): box plus-minus on team totals that track wins', rf='%.1f'),
+    res['cbb']['players'] = players_out(src['cbbS'], dict(l='VORX', t='wins over a replacement player at his position: (ARKPM - R) x minutes / 40 x .68 x wins a point (CBB VORX; R by position and season)', f='%.1f', rl='ARKPM', rt='ARKPM (rARKPM): box plus-minus on team totals that track wins', rf='%.1f'),
                                         dict(l='VORX', t='career VORX, D-I seasons 2007-08 on', f='%.1f', s=1, pl='Peak', pt='best season VORX'),
                                         'Barttorvik', pos=False)
     car, nfit = nfl_career(src['nflpk'], src['nflwav'])
@@ -1325,9 +1325,9 @@ def main():
     res['hkp']['players'].update(tmL='Lg', age=True, career=[])
     def _e(sp, k='all'):
         e = ERA[sp][k]; return f"{e['ref'][0]}-{e['ref'][1]}"
-    ET = {'nba': f"Era: XPM against that season's regulars (mean, SD), minutes per 82 against that season's 90th pct load, both in {_e('nba')} units; BPM is per 100 possessions, so pace is already out.",
+    ET = {'nba': f"Era: ARKPM against that season's regulars (mean, SD), minutes per 82 against that season's 90th pct load, both in {_e('nba')} units; BPM is per 100 possessions, so pace is already out.",
           'nhl': f"Era: WAR per 82 against that season's regulars (mean, SD), skaters and goalies apart, in {_e('nhl', 'S')} units.",
-          'cbb': f"Era: XPM against that season's regulars (400+ min), minutes against that season's 90th pct, in {_e('cbb')} units.",
+          'cbb': f"Era: ARKPM against that season's regulars (400+ min), minutes against that season's 90th pct, in {_e('cbb')} units.",
           'soccer': f"Era: GAR per 90 against that season's regulars (900+ min), minutes against that season's 90th pct, in {_e('soccer')} units.",
           'cs2': f"Era: RWA against that year's regulars (1,000+ rounds), rounds against that year's 90th pct, in {_e('cs2')} units.",
           'hkp': 'Era: log NHLe against drafted skaters of the same age and position that season (SD pooled +- 2 seasons).'}

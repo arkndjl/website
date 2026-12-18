@@ -2,12 +2,12 @@
 """NBA award races (MVP, DPOY, ROY): candidate pools and features for scripts/awards_research.py and scripts/awards.py.
 
 History: Basketball-Reference award voting, per-game stats and standings (scripts/.cache/awards/nba_*_<season>.html,
-fetched by fetch()), joined by bbref id to the board's XPM files (static/data/nba-xpm/<season>.json)."""
+fetched by fetch()), joined by bbref id to the board's ARKPM files (static/data/nba-xpm/<season>.json)."""
 import html, json, os, re, time, urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 CACHE = os.path.join(ROOT, 'scripts', '.cache', 'awards')
-XPM = os.path.join(ROOT, 'static', 'data', 'nba-xpm')
+ARKPM = os.path.join(ROOT, 'static', 'data', 'nba-xpm')
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36'
 FIRST, LAST = 2010, 2026
 
@@ -97,7 +97,7 @@ def per_game(season, fresh=False):
 
 
 def xpm(season):
-    p = os.path.join(XPM, f'{season}.json')
+    p = os.path.join(ARKPM, f'{season}.json')
     return {r['id']: r for r in json.load(open(p))['players']} if os.path.exists(p) else {}
 
 
@@ -135,7 +135,7 @@ def seasons_data():
             row = {'id': pid, 'n': r['n'], 'tm': r['tm'], 'pos': r.get('pos', ''), 'g': p['games'], 'mp': r['mp'],
                    'gs': p.get('games_started', 0), 'age': r.get('age') or 0, 'sxpm': r.get('sx0', r.get('xpm', 0)) or 0,
                    'vorx': r.get('vorx0', r.get('vorx', 0)) or 0, 'xpm': r.get('xpm', 0) or 0, 'dxpm': r.get('dxpm', 0) or 0,
-                   # team-adjusted XPM / VORX (Nov 24 2026: MVP and DPOY pass on them held out; the other races stay on the box blend)
+                   # team-adjusted ARKPM / VORX (Nov 24 2026: MVP and DPOY pass on them held out; the other races stay on the box blend)
                    'rvorx': r.get('vorx', 0) or 0, 'rxpm': r.get('txpm', r.get('xpm', 0)) or 0, 'rdxpm': r.get('tdxpm', r.get('dxpm', 0)) or 0,
                    'ppg': p['pts_per_g'], 'rpg': p['trb_per_g'], 'apg': p['ast_per_g'],
                    'stocks': p['stl_per_g'] + p['blk_per_g'], 'mpg': p['mp_per_g'],
@@ -204,7 +204,7 @@ def _order(pool, ids):
 
 def annotate(s, rows):
     """last season's line on each row (the driver tests' preseason terms and MIP's baseline): pre_vorx, pre_sxpm,
-    pre_dxpm from last season's published XPM file, d_vorx / d_ppg / d_mpg, last season's vote shares"""
+    pre_dxpm from last season's published ARKPM file, d_vorx / d_ppg / d_mpg, last season's vote shares"""
     last = xpm(s - 1)
     pg0 = per_game(s - 1)
     sh0 = VOTES.get(s - 1) or votes(s - 1)

@@ -127,11 +127,11 @@
    "mark": 100
   }
  },
- "XPM": {
-  "ab": "XPM",
+ "ARKPM": {
+  "ab": "ARKPM",
   "name": "raw · pts / 100 poss",
   "f": [
-   "XPM = .5 DPM + .5 BPM"
+   "ARKPM = .5 DPM + .5 BPM"
   ],
   "parts": [
    [
@@ -171,9 +171,9 @@
    "mark": 0
   }
  },
- "pXPM (predictive XPM)": {
-  "ab": "pXPM",
-  "name": "predictive XPM",
+ "pARKPM (predictive ARKPM)": {
+  "ab": "pARKPM",
+  "name": "predictive ARKPM",
   "f": [
    "raw × MP / (MP + 600)",
    "+ mean × 600 / (MP + 600)"
@@ -199,16 +199,16 @@
   "unit": "%",
   "bl": "weight on raw"
  },
- "XPM (proj)": {
-  "ab": "XPM",
+ "ARKPM (proj)": {
+  "ab": "ARKPM",
   "name": "projected",
   "f": [
-   "season XPM + preseason prior, by minutes"
+   "season ARKPM + preseason prior, by minutes"
   ]
  },
- "1Y / 3Y XPM": {
+ "1Y / 3Y ARKPM": {
   "ab": "1Y / 3Y",
-  "name": "projected XPM",
+  "name": "projected ARKPM",
   "f": [
    "minutes-weighted, given he plays"
   ]
@@ -217,28 +217,28 @@
   "ab": "VORX",
   "name": "NBA wins over replacement",
   "f": [
-   ".030 × (XPM + 1.4)",
+   ".030 × (ARKPM + 1.4)",
    "× MP / 48"
   ],
   "bars": [
    [
-    "XPM -1.4",
+    "ARKPM -1.4",
     0
    ],
    [
-    "XPM 0",
+    "ARKPM 0",
     1.75
    ],
    [
-    "XPM +2",
+    "ARKPM +2",
     4.25
    ],
    [
-    "XPM +4",
+    "ARKPM +4",
     6.75
    ],
    [
-    "XPM +6",
+    "ARKPM +6",
     9.25
    ]
   ],
@@ -264,11 +264,11 @@
   "unit": "%",
   "bl": "base rates"
  },
- "Peak XPM (CBB scale)": {
-  "ab": "Peak XPM",
+ "Peak ARKPM (CBB scale)": {
+  "ab": "Peak ARKPM",
   "name": "CBB FV target",
   "f": [
-   "mean of best 3 NBA XPM seasons",
+   "mean of best 3 NBA ARKPM seasons",
    "each shrunk to -2 by 500 MP"
   ]
  },
@@ -380,7 +380,7 @@
   "ab": "VORX",
   "name": "CBB value over replacement",
   "f": [
-   "(XPM − R) × MIN / 40 × .68 × .0187"
+   "(ARKPM − R) × MIN / 40 × .68 × .0187"
   ],
   "n": "-1.4",
   "nl": "replacement level · by position G -1.95 F -1.22 C -.74"
@@ -682,15 +682,15 @@
    "share of the game with the win in hand"
   ]
  },
- "rXPM (CBB)": {
-  "ab": "XPM",
-  "name": "CBB XPM (rXPM)",
+ "rARKPM (CBB)": {
+  "ab": "ARKPM",
+  "name": "CBB ARKPM (rARKPM)",
   "f": [
    "BPM + team mean of (GBPM − BPM)"
   ],
   "bars": [
    [
-    "XPM",
+    "ARKPM",
     0.888
    ],
    [
@@ -700,16 +700,16 @@
   ],
   "bl": "team wins above bubble R²"
  },
- "pXPM (CBB)": {
-  "ab": "pXPM",
-  "name": "CBB predictive XPM",
+ "pARKPM (CBB)": {
+  "ab": "pARKPM",
+  "name": "CBB predictive ARKPM",
   "f": [
    "3-season BPM, shrunk, + box profile",
    "+ team context + recruit rating"
   ],
   "bars": [
    [
-    "pXPM",
+    "pARKPM",
     0.746
    ],
    [

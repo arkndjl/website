@@ -2,7 +2,7 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """CBB VORX replacement level, Nov 28 2026: flat vs by position, fixed vs refit, and the shrink target.
 
-VORX = (x - R) x minutes / 40 x .68 x WPP, x = rXPM shrunk 100 minutes toward the season's minutes-weighted mean.
+VORX = (x - R) x minutes / 40 x .68 x WPP, x = rARKPM shrunk 100 minutes toward the season's minutes-weighted mean.
 Barttorvik season files 2010-26 (scripts/.cache/cbb/bt) and team records (scripts/.cache/awards/bt_<y>.json).
 Pools, per season: q9 = the 9th man in team minutes (the live definition), bench = the 9th-12th men, newcomers = lines with
 no D-I line (by Barttorvik pid) the season before. Positions: Barttorvik role (cbb_tabs POSMAP: G, F, C).
@@ -124,7 +124,7 @@ for nxt in (False, True):
             t = float(d.mean() / (d.std(ddof=1) / np.sqrt(len(d)))) if f != 'fixed' and d.std() > 0 else 0.0
             row[f] = {'rmse_wins31': round(float(np.sqrt(np.mean(list(P_[f].values())))) * 31, 4), 't': round(t, 2), 'better': int((d > 0).sum()), 'of': len(d)}
         res[k] = row; print(k, {f: (r['rmse_wins31'], r['t'], r['better']) for f, r in row.items()}, flush=True)
-# nested flat-R grid on the next-season test (the C2 test of Nov 3, now on shrunk rXPM)
+# nested flat-R grid on the next-season test (the C2 test of Nov 3, now on shrunk rARKPM)
 grid = [round(-0.5 * i, 1) for i in range(0, 13)]
 G = {r: loso(f'R={r}', True, False) for r in grid}; base = loso('fixed', True, False)
 d, picks = [], {}

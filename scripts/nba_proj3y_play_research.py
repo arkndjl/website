@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Research + fit: the 1Y / 3Y XPM as XPM given he plays (the first half of a two-part projection).
+"""Research + fit: the 1Y / 3Y ARKPM as ARKPM given he plays (the first half of a two-part projection).
 
 The shipped targets (scripts/nba_proj3y_research.py) add 500 / 1,000 minutes of -2 to every player, so the column sits
-below XPM for everyone who plays (XPM 6+ with 1,500 minutes: the next three seasons 6.68, the target 5.47). Here the
-target is the minutes-weighted XPM over the window on rows with minutes in it, weighted by those minutes; the form is
+below ARKPM for everyone who plays (ARKPM 6+ with 1,500 minutes: the next three seasons 6.68, the target 5.47). Here the
+target is the minutes-weighted ARKPM over the window on rows with minutes in it, weighted by those minutes; the form is
 the live one (H4, scripts/nba_proj3y_star_research.py), on the same season-share grid, the same simulated partial
 seasons and draws, leave one season out with the same buffer (1 season for 1Y, 3 for 3Y).
 
     python3 scripts/nba_proj3y_play_research.py [--write]   # --write: coefficients into data/nba_proj3y_fit.json ('cp')
 
-Test (stated before the run): actual = minutes-weighted XPM over S+1 (1Y, S 2012-2025) and S+1..S+3 (3Y, S 2012-2023),
+Test (stated before the run): actual = minutes-weighted ARKPM over S+1 (1Y, S 2012-2025) and S+1..S+3 (3Y, S 2012-2023),
 players with 1,000+ minutes in the window, every score weighted by those minutes. At every season share f, both windows:
     bias    mean (prediction - actual) within +/-.25 in each bin (below 0, 0-2, 2-4, 4+), bins taken on the new
-            prediction and again on XPM (proj)
+            prediction and again on ARKPM (proj)
     rmse    no worse than the shrunk-target H4 against the same actual: paired t <= 0 on weighted squared error,
             players as units
 Ships only if both hold everywhere.
@@ -114,8 +114,8 @@ def main():
         fit = json.load(open(R.OUT))
         assert fit.get('form') == FORM, 'run nba_proj3y_star_research.py --write first'
         fit['play'] = {'kept': kept, 'form': FORM, 'minW': MINW, 'tol': TOL,
-                       'note': 'cp: the same form fit to the minutes-weighted XPM over the window on rows with minutes, weighted by '
-                               'them (XPM given he plays); scored on 1,000+ minutes in the window against the shrunk-target fit',
+                       'note': 'cp: the same form fit to the minutes-weighted ARKPM over the window on rows with minutes, weighted by '
+                               'them (ARKPM given he plays); scored on 1,000+ minutes in the window against the shrunk-target fit',
                        'bins': [list(b) for b in BINS],
                        'res': {str(g['f']): {tn: {k: v for k, v in o.items() if k not in ('byPred', 'byProj')} |
                                              {k: [b['play'] for b in o[k]] for k in ('byPred', 'byProj')}

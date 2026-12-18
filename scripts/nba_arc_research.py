@@ -4,8 +4,8 @@
 
     python3 scripts/nba_arc_research.py [--only 0,2]   # -> data/nba_arc_research.json
 
-The lineup term values each player at his XPM (.5 DPM + .5 BPM) of the two seasons before. ARC is a Bayesian RAPM
-with a box-score prior, built from play-by-play stints, so it carries lineup evidence XPM lacks. Variants mix it into
+The lineup term values each player at his ARKPM (.5 DPM + .5 BPM) of the two seasons before. ARC is a Bayesian RAPM
+with a box-score prior, built from play-by-play stints, so it carries lineup evidence ARKPM lacks. Variants mix it into
 each player's opening value at weight arcw (nba_games.arc_blend). Walk-forward refit of the shipped margin
 coefficients (as nba_returners_research.py); kept: paired clustered t <= -1.5 on 2015-21 (choice of arcw) and 2022-26
 no worse. Totals and win log loss reported alongside.

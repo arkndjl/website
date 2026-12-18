@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Strict walk-forward version of roster.py 'swap': for pair n every pXPM value (training rows and the scored season) comes
-from the pXPM model fit on pairs m <= n-1 only (targets <= n), so no coefficient has seen season n+1.  -> roster_wf.json"""
+"""Strict walk-forward version of roster.py 'swap': for pair n every pARKPM value (training rows and the scored season) comes
+from the pARKPM model fit on pairs m <= n-1 only (targets <= n), so no coefficient has seen season n+1.  -> roster_wf.json"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import xpm as X

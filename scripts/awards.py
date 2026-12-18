@@ -7,7 +7,7 @@
 Each race simulates the rest of the season SIMS times and scores every simulated finish with the sport's voter model
 (data/awards_fit.json from scripts/awards_research.py; only awards that passed their held-out test are run):
 - team finish: the board's season odds (projected wins / points and their spread), drawn once a simulation per team
-- player rates over the games left: the board's predictive value (NBA shrunk XPM, NHL Marcel WAR a minute) and box rates
+- player rates over the games left: the board's predictive value (NBA shrunk ARKPM, NHL Marcel WAR a minute) and box rates
   blended with last season, each with its talent and sampling noise; games left from his share of games so far
 - eligibility: the NBA's 65 games for MVP and DPOY
 A candidate's P(win) is the voter model's softmax averaged over the simulations. Where Polymarket has an open, liquid
@@ -387,12 +387,12 @@ def nba(fit, rng):
         if tm not in teams: continue
         w, g, _, _, _ = teams[tm]
         q = pg0.get(pid, {})
-        # pXPM's defensive side is on the board's D-XPM (Nov 30 2026), which carries the team adjustment the draw adds back
+        # pARKPM's defensive side is on the board's D-ARKPM (Nov 30 2026), which carries the team adjustment the draw adds back
         # as 'tad': taken off here so the rest of the season is not adjusted twice
         tad_ = lambda r: r.get('tdxpm', r['dxpm']) - r['dxpm']
         cands.append({'id': pid, 'n': r['n'], 'tm': tm, 'ph': r.get('ph'), 'g': p['games'], 'tg': g, 'mp': r['mp'],
                       'xpm': r['xpm'], 'dxpm': r['dxpm'], 'ta': r.get('txpm', r['xpm']) - r['xpm'], 'tad': r.get('tdxpm', r['dxpm']) - r['dxpm'],
-                      'pre_rvorx': (X0.get(pid) or {}).get('vorx') or 0.0, 'sx': r.get('sxpm', r['xpm'] + tad_(r)) - tad_(r), 'sdx': r.get('sdxpm', r['dxpm'] + tad_(r)) - tad_(r),   # games left at pXPM (Nov 27 2026: rest-of-season rate RMSE 1.457 -> 1.397, t 7.6, 8/8 vs the Nov 4 shrink)
+                      'pre_rvorx': (X0.get(pid) or {}).get('vorx') or 0.0, 'sx': r.get('sxpm', r['xpm'] + tad_(r)) - tad_(r), 'sdx': r.get('sdxpm', r['dxpm'] + tad_(r)) - tad_(r),   # games left at pARKPM (Nov 27 2026: rest-of-season rate RMSE 1.457 -> 1.397, t 7.6, 8/8 vs the Nov 4 shrink)
                       'ppg': p['pts_per_g'], 'ppg0': q.get('pts_per_g'), 'rpg': p['trb_per_g'], 'rpg0': q.get('trb_per_g'),
                       'apg': p['ast_per_g'], 'apg0': q.get('ast_per_g'), 'st': p['stl_per_g'] + p['blk_per_g'],
                       'st0': (q.get('stl_per_g', 0) + q.get('blk_per_g', 0)) if q else None,
@@ -417,7 +417,7 @@ def nba_coy_teams(S, teams):
              'ou': ou[t] / 82 if t in ou else st0.get(t, {}).get('wp', .5)} for t in teams]
 
 
-SHOWN = {'vorx': 'rvorx', 'dxpm': 'rdxpm', 'd_vorx': 'rd_vorx'}   # conviction + shown stats: the team-adjusted XPM the site shows
+SHOWN = {'vorx': 'rvorx', 'dxpm': 'rdxpm', 'd_vorx': 'rd_vorx'}   # conviction + shown stats: the team-adjusted ARKPM the site shows
 
 
 def nba_races(fit, rng, cands, teams, conf, G=82, min_g=65, sims=SIMS, coy=()):
@@ -458,7 +458,7 @@ def nba_races(fit, rng, cands, teams, conf, G=82, min_g=65, sims=SIMS, coy=()):
         rp = (c['rpg'] * c['g'] + gauss(rng, blend(c['rpg'], c['g'], c['rpg0']), .8) * gr) / max(gf, 1)
         st = (c['st'] * c['g'] + gauss(rng, blend(c['st'], c['g'], c['st0']), .3) * gr) / max(gf, 1)
         ap = (c['apg'] * c['g'] + blend(c['apg'], c['g'], c.get('apg0')) * gr) / max(gf, 1) if 'apg' in c else 0.0
-        # rxpm / rdxpm / rvorx: the team-adjusted XPM (the to-date team adjustment carried over the rest) the site shows;
+        # rxpm / rdxpm / rvorx: the team-adjusted ARKPM (the to-date team adjustment carried over the rest) the site shows;
         # MVP and DPOY are fit on them, the other races on the box blend (xpm / dxpm / vorx)
         rx, rdx = xpm + c.get('ta', 0.0), dx + c.get('tad', 0.0)
         rv = .030 * (rx + 1.4) * mp / 48
@@ -474,7 +474,7 @@ def nba_races(fit, rng, cands, teams, conf, G=82, min_g=65, sims=SIMS, coy=()):
 
     for aw, pool_f, elig, show in (
             ('mvp', lambda c: c['mpg'] >= 20, True, [('rvorx', 'VORX', '%.1f'), ('ppg', 'PPG', '%.1f'), ('wp', 'W%', 'pct'), ('gfrac', 'G', 'g82')]),
-            ('dpoy', lambda c: c['mpg'] >= 20, True, [('rdxpm', 'D-XPM', '%+.1f'), ('stocks', 'STL+BLK', '%.1f'), ('rpg', 'RPG', '%.1f'), ('wp', 'W%', 'pct')]),
+            ('dpoy', lambda c: c['mpg'] >= 20, True, [('rdxpm', 'D-ARKPM', '%+.1f'), ('stocks', 'STL+BLK', '%.1f'), ('rpg', 'RPG', '%.1f'), ('wp', 'W%', 'pct')]),
             ('roy', lambda c: c['rookie'] and c['mpg'] >= 10, False, [('rvorx', 'VORX', '%.1f'), ('ppg', 'PPG', '%.1f'), ('mpg', 'MPG', '%.1f'), ('wp', 'W%', 'pct')])):
         spec = fit.get(aw)
         if not spec or not spec['test'].get('pass'): continue
@@ -506,7 +506,7 @@ def nba_races(fit, rng, cands, teams, conf, G=82, min_g=65, sims=SIMS, coy=()):
             ('mip', lambda c: c['has_pre'] and c['mpg'] >= 20, False, 'rd_vorx',
              [('rd_vorx', '+VORX', '%+.1f'), ('rvorx', 'VORX', '%.1f'), ('d_ppg', '+PPG', '%+.1f'), ('ppg', 'PPG', '%.1f')]),
             ('alldef', lambda c: c['mpg'] >= 20, True, 'rdxpm',
-             [('rdxpm', 'D-XPM', '%+.1f'), ('stocks', 'STL+BLK', '%.1f'), ('rpg', 'RPG', '%.1f'), ('gfrac', 'G', 'g82')]),
+             [('rdxpm', 'D-ARKPM', '%+.1f'), ('stocks', 'STL+BLK', '%.1f'), ('rpg', 'RPG', '%.1f'), ('gfrac', 'G', 'g82')]),
             ('allrookie', lambda c: c['rookie'] and c['mpg'] >= 10, False, 'rvorx',
              [('rvorx', 'VORX', '%.1f'), ('ppg', 'PPG', '%.1f'), ('mpg', 'MPG', '%.1f'), ('wp', 'W%', 'pct')])):
         spec = fit.get(aw)
@@ -784,8 +784,8 @@ def cbb(fit, rng):
         cbb_ap = {k: 26.0 - v for k, v in AC.ap_pre(S).items()}        # the team's preseason AP rank (Erving's term)
     except Exception as e:
         print('cbb preseason AP', e); cbb_ap = {}
-    # XPM (rXPM) = BPM + the team's shift per side (scripts/cbb_tabs.py writes this season's from the game logs): the value
-    # the conviction race and the shown stats use. The voter models stay on BPM: with rXPM in its place every race's
+    # ARKPM (rARKPM) = BPM + the team's shift per side (scripts/cbb_tabs.py writes this season's from the game logs): the value
+    # the conviction race and the shown stats use. The voter models stay on BPM: with rARKPM in its place every race's
     # held-out log P(winner) was level or worse (scripts/research/xpm_swap_nov26/awards.py, t -1.5 to .4)
     try:
         sh = json.load(open(os.path.join(ROOT, 'scripts', 'data', 'cbb_xpm_shift.json')))
@@ -798,17 +798,17 @@ def cbb(fit, rng):
         if not now.get('gp') or r['team'] not in teams: continue
         last = r.get('last') or {}
         xo, xd = xshift.get(r['team'], (0.0, 0.0))
-        # priors: his preseason pXPM (the board's frozen column: the predictive pick, on the voter value's BPM scale) with
+        # priors: his preseason pARKPM (the board's frozen column: the predictive pick, on the voter value's BPM scale) with
         # KPX minutes; without one, last season's line (any team) or the board's projected BPM for newcomers with K.
         # scripts/research/ctx_nov27/cbb/r1_awards_rate.py, game logs 2017-26, rest-of-season game BPM of 20+ minute
-        # players at the 5th to 20th team game: last season's BPM at K 300 MSE 7.35 -> pXPM at K 300 6.54 (t 17.2, 10/10
+        # players at the 5th to 20th team game: last season's BPM at K 300 MSE 7.35 -> pARKPM at K 300 6.54 (t 17.2, 10/10
         # seasons), at K 600 (the walk's pick every season) 6.35; the top 100 by BPM to date 7.35 -> 6.11 (t 8.6, 10/10)
         prior = last['bpm'] if last.get('bpm') is not None and (last.get('gp') or 0) >= 8 else \
             next((x[2] for x in (r.get('parts') or []) if x[0] == 'BPM'), now['bpm'])
         pk = K
         if r.get('pxpm') is not None: prior, pk = r['pxpm'], KPX
         elif not (last.get('bpm') is not None and (last.get('gp') or 0) >= 8) and r.get('xb0') is not None:
-            # a newcomer: his preseason xXPM. The board part this line looked for ('BPM') is gone, so his prior had been
+            # a newcomer: his preseason xARKPM. The board part this line looked for ('BPM') is gone, so his prior had been
             # his own BPM to date, no shrink at all (r1b_newcomers.py: no shrink MSE 12.52, a flat prior at K 300 8.92, 9/9)
             prior = r['xb0']
         pp0 = last['ppg'] if last.get('ppg') is not None and (last.get('gp') or 0) >= 8 else None
@@ -854,8 +854,8 @@ def cbb(fit, rng):
     dsp = fit.get('dpoy') or {}
     DRB_MU = dsp['mu'][dsp['cols'].index('drb')] if 'drb' in dsp.get('cols', []) else 0.0
     if not fit.get('wooden', {}).get('test', {}).get('pass'): return None
-    show = [('xpm', 'XPM', '%+.1f'), ('ppg', 'PPG', '%.1f'), ('wp', 'W%', 'pct')]
-    dshow = [('dxpm', 'D-XPM', '%+.1f'), ('blk', 'BLK%', '%.1f'), ('stl', 'STL%', '%.1f'), ('wp', 'W%', 'pct')]
+    show = [('xpm', 'ARKPM', '%+.1f'), ('ppg', 'PPG', '%.1f'), ('wp', 'W%', 'pct')]
+    dshow = [('dxpm', 'D-ARKPM', '%+.1f'), ('blk', 'BLK%', '%.1f'), ('stl', 'STL%', '%.1f'), ('wp', 'W%', 'pct')]
     CSHOWN = {'bpm': 'xpm', 'dbpm': 'dxpm'}
     import awards_cbb as AC
     role = lambda aw: (lambda c: c['mpg'] >= 20 and c['role'] in AC.ROLE_POOL[aw])
@@ -1446,11 +1446,11 @@ def SO_WAR():
 
 # ---------------------------------------------------------------- output
 
-NULL_LABEL = {'svar': 'SVAR', 'vorx': 'VORX', 'dxpm': 'D-XPM', 'war': 'WAR', 'gsax': 'GSAx', 'bpm': 'BPM', 'yds': 'yards',
+NULL_LABEL = {'svar': 'SVAR', 'vorx': 'VORX', 'dxpm': 'D-ARKPM', 'war': 'WAR', 'gsax': 'GSAx', 'bpm': 'BPM', 'yds': 'yards',
               'td': 'TDs', 'sacks': 'sacks', 'dint': 'INTs', 'pass_y': 'pass yards', 'ptd': 'pass TDs', 'gross': 'gross average',
               'rush_y': 'rush yards', 'rtd': 'rush TDs', 'rec_y': 'receiving yards', 'ctd': 'receiving TDs', 'tackles': 'tackles',
               'fgm': 'FGs', 'fgpct': 'FG%', 'pd': 'PDs', 'gar': 'GAR', 'pts': 'points', 'g': 'goals', 'gd': 'defensive goals (WAR)'}
-NULL_LABEL.update({'d_vorx': 'VORX gain', 'dbpm': 'DBPM', 'rvorx': 'VORX', 'rdxpm': 'D-XPM', 'rd_vorx': 'VORX gain', 'xpm': 'XPM'})     # NBA / CBB races added Nov 23 2026
+NULL_LABEL.update({'d_vorx': 'VORX gain', 'dbpm': 'DBPM', 'rvorx': 'VORX', 'rdxpm': 'D-ARKPM', 'rd_vorx': 'VORX gain', 'xpm': 'ARKPM'})     # NBA / CBB races added Nov 23 2026
 POLY[('cbb', 'naismith')] = POLY[('cbb', 'wooden')]              # the market is on the Naismith
 BUILD = {'nba': nba, 'nhl': nhl, 'cbb': cbb, 'cfb': cfb, 'nfl': nfl, 'soccer': soccer}
 

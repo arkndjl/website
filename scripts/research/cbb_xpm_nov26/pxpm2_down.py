@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pXPM round 2 downstream gates (prereg.md): v2 (v1 + team context + recruit rating) vs v1 inside the roster prior
+"""pARKPM round 2 downstream gates (prereg.md): v2 (v1 + team context + recruit rating) vs v1 inside the roster prior
 (strict walk-forward, roster_wf protocol) and as the FV returner driver (fv.py protocol, leave-one-pair-out values).
     python3 pxpm2_down.py -> pxpm2_down.json"""
 import hashlib, json, math, os, sys

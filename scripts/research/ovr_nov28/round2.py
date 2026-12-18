@@ -3,7 +3,7 @@
 live OVR form (the shipped inputs) through the same gate, leaving one season out:
   role     playing time a game this season (minutes or TOI a game): what coaches show they think of him
   trend    this season's rate minus last season's (0 and a flag when he has no last season)
-  split    the defensive part of the rate on its own weight (NBA pD-XPM; NHL the defensive half of WAR), so offense and
+  split    the defensive part of the rate on its own weight (NBA pD-ARKPM; NHL the defensive half of WAR), so offense and
            defense can carry forward at different rates
   ageP     age x rate: young players' good rates carry forward differently from veterans'
   hpm      (NHL) HPM over replacement beside pWAR

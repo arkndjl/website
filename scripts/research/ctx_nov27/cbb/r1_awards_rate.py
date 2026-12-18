@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """R1 (prereg.md, round 2): the CBB awards draw's rest-of-season rate. Prior = last season's BPM (now) against his
-preseason pXPM board form (candidate), K 300. Barttorvik game logs (BTLOG dir: <year>.json.gz, {year}_all_advgames).
+preseason pARKPM board form (candidate), K 300. Barttorvik game logs (BTLOG dir: <year>.json.gz, {year}_all_advgames).
  -> r1.json"""
 import csv, gzip, json, os, sys
 from collections import defaultdict

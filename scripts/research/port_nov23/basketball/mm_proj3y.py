@@ -56,7 +56,7 @@ print('rows', len(rows), 'team margin missing', miss)
 tmx, mx = np.array(tmx), np.array(mx)
 G = np.array([1.0 if x == 'G' else 0.0 for x in pg]); C = np.array([1.0 if x == 'C' else 0.0 for x in pg])
 base = R.design('F4', proj, prior, age, lm)
-cands = {'MM1 team margin': [tmx], 'MM2 position (Stat+)': [G, C], 'MM3 mates XPM': [mx]}
+cands = {'MM1 team margin': [tmx], 'MM2 position (Stat+)': [G, C], 'MM3 mates ARKPM': [mx]}
 
 
 def loso(X):

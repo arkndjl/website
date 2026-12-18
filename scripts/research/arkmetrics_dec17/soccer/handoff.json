@@ -980,7 +980,7 @@
     "NBA",
     "CBB"
    ],
-   "how": "Score each side of the season-only number (WAR O / D, O-XPM / D-XPM as played) on team goals or points for and against in the same season; ship a side column only when both sides pass."
+   "how": "Score each side of the season-only number (WAR O / D, O-ARKPM / D-ARKPM as played) on team goals or points for and against in the same season; ship a side column only when both sides pass."
   },
   {
    "test": "P1: a memory term for the position whose rate is close to a constant",
@@ -996,7 +996,7 @@
     "NHL",
     "NFL"
    ],
-   "how": "Share of the Marcel weight earned with another team times the gap to the position mean, in pXPM, pWAR and pXP/60. It made soccer worse, so expect a fail."
+   "how": "Share of the Marcel weight earned with another team times the gap to the position mean, in pARKPM, pWAR and pXP/60. It made soccer worse, so expect a fail."
   },
   {
    "test": "map: the predictive rate against the descriptive rate on both targets",

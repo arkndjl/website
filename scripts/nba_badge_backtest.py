@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Backtest: do NBA trait badges (scripts/nba_badges.py) predict next season's XPM beyond this season's XPM?
+"""Backtest: do NBA trait badges (scripts/nba_badges.py) predict next season's ARKPM beyond this season's ARKPM?
 
     python3 scripts/nba_xpm.py 2010 2026         # caches bbref's advanced + totals tables (scripts/.cache/nba)
     python3 scripts/nba_badge_backtest.py        # -> data/nba_badge_backtest.json (numpy)
 
 Universe: player-seasons 2010-25 with 500+ MP (a badge's pool) and 250+ MP the next season, joined on the bbref id.
-Outcome: next season's raw XPM, weighted by his minutes that season (as the XPM shrink fit, nba_xpm.SHRINK_K).
-Control (held fixed): this season's shrunk XPM (the board's XPM, sxpm) by position group (dummies and sxpm x group),
+Outcome: next season's raw ARKPM, weighted by his minutes that season (as the ARKPM shrink fit, nba_xpm.SHRINK_K).
+Control (held fixed): this season's shrunk ARKPM (the board's ARKPM, sxpm) by position group (dummies and sxpm x group),
 ln MP, age, age^2. Badge value: the rate regressed by volume with its own k (year-to-year r, consecutive 500+ MP
 seasons), z'd within position group and season. Tests, per badge:
   t         the badge's coefficient over its cluster-robust SE, clustered by player (CR1, weighted)
@@ -17,12 +17,12 @@ seasons), z'd within position group and season. Tests, per badge:
 Results (Nov 1 2026, 4,912 rows): four of 12 ship. Shot Creator (usage %, t +6.1), Playmaker (assist %, t +7.0), Foul
 Drawer (FTA a shot, t +3.9), Disruptor (steal %, t +3.1); jointly t 3.7 / 4.1 / 2.9 / 3.3, OOS +.47 R^2 points.
 Rebounder (DRB %) passed alone (t +2.4) and dropped in the joint fit (t < 2). Shooter (3P%, t -7.6), Efficient Scorer
-(TS%, t -6.8) and Ball Security (t -6.3) are negative: XPM already pays for efficiency and it regresses. Rim Protector,
+(TS%, t -6.8) and Ball Security (t -6.3) are negative: ARKPM already pays for efficiency and it regresses. Rim Protector,
 Touch, Offensive Rebounder flat.
 Nov 2 2026 rerun with role candidates: Workhorse (minutes a game, r .75, t +5.3), Starter (games started share, t +4.1)
 and Two-Way Disruptor (steal % + block %, t +2.0) pass alone. Joint (oos +.58, was +.47): Playmaker 4.8, Two-Way
 Disruptor 4.1, Workhorse 3.4, Foul Drawer 2.5, Shot Creator 2.4 ship; Disruptor (steal % alone) and Starter drop out
-next to them (the same traits). Minutes a game carries the coaches' read beyond the season's total minutes. No hook into XPM (proj): its prior also feeds the game model (nba_games), so a change
+next to them (the same traits). Minutes a game carries the coaches' read beyond the season's total minutes. No hook into ARKPM (proj): its prior also feeds the game model (nba_games), so a change
 there needs that model's own backtest; the badges are display only.
 """
 import datetime
@@ -152,7 +152,7 @@ def main():
     for v in res.values():
         v['pass'] = v.pop('pass_')
     d = {'asof': datetime.date.today().isoformat(), 'method': 'see scripts/nba_badge_backtest.py', 'years': [BASE[0], BASE[-1]],
-         'outcome': "next season's XPM (raw, minutes-weighted, 250+ MP)", 'control': "this season's shrunk XPM by position group, ln MP, age, age^2",
+         'outcome': "next season's ARKPM (raw, minutes-weighted, 250+ MP)", 'control': "this season's shrunk ARKPM by position group, ln MP, age, age^2",
          'badges': res, 'joint': joint}
     with open(B.BT, 'w') as f:
         json.dump(d, f, indent=1)

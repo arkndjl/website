@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """ARKMETRICS audit, CBB (Dec 17 2026), amendment 1 of prereg.md: R1 (which column should lead the returning tab) and P2
-(availability on pXPM). Reads the committed history files and the cached Barttorvik team results and game logs
+(availability on pARKPM). Reads the committed history files and the cached Barttorvik team results and game logs
 (nothing from 2026-27), and adds its blocks to results.json.        python3 scripts/research/arkmetrics_dec17/cbb/run2.py"""
 import json, math, os
 from collections import defaultdict
@@ -57,7 +57,7 @@ def main():
                  'pass': bool(bt['t_vs_retmin'] <= -2 and w > m - w and bt['r2'] > out['next_rating']['retmin']['r2'])}
     print('R1', json.dumps(res['R1']), flush=True)
 
-    # ---- P2: availability (share of his team's games missed) on pXPM board form, walking forward
+    # ---- P2: availability (share of his team's games missed) on pARKPM board form, walking forward
     miss = {}
     for y in range(2017, 2026):
         gp, tg = defaultdict(set), defaultdict(set)
@@ -80,7 +80,7 @@ def main():
             sse[a][n] = float((te[:, 3] * (te[:, 2] - Xh @ b) ** 2).sum() / te[:, 3].sum())
             if a: bs.append(float(b[2]))
     t, k, n_ = paired([sse[1][n] - sse[0][n] for n in sse[0]])
-    res['P2'] = {'what': 'pXPM board form + b x share of his team\'s games missed, against pXPM recalibrated the same way, next-season rXPM of 200+ minute returners, origins 2019-2025 (fit on the origins before, from 2017)',
+    res['P2'] = {'what': 'pARKPM board form + b x share of his team\'s games missed, against pARKPM recalibrated the same way, next-season rARKPM of 200+ minute returners, origins 2019-2025 (fit on the origins before, from 2017)',
                  'before_rmse': round(math.sqrt(np.mean(list(sse[0].values()))), 4), 'after_rmse': round(math.sqrt(np.mean(list(sse[1].values()))), 4),
                  't': t, 'seasons_better': f'{k}/{n_}', 'b_mean': round(float(np.mean(bs)), 4), 'pairs': int(sum(len(rows[n]) for n in range(2019, 2026))),
                  'mean_missed': round(float(np.mean([r[1] for n in rows for r in rows[n]])), 4), 'pass': bool(t <= -2 and k > n_ - k)}

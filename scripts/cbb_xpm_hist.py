@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""CBB XPM history, point in time: every Barttorvik player season 2008-2026 with its rXPM and the pXPM a model fit only
-on earlier seasons would have given after it. The fits that take XPM as an input (Next, breakout odds, Transfer%, landing,
-xXPM) train on this file, so a past season never sees coefficients learned from its own future.
+"""CBB ARKPM history, point in time: every Barttorvik player season 2008-2026 with its rARKPM and the pARKPM a model fit only
+on earlier seasons would have given after it. The fits that take ARKPM as an input (Next, breakout odds, Transfer%, landing,
+xARKPM) train on this file, so a past season never sees coefficients learned from its own future.
 
     python3 scripts/cbb_xpm_hist.py     # -> scripts/data/cbb_xpm_hist.json.gz  {"pid|year": [...COLS]}
 
-  xpm, oxpm, dxpm   rXPM of the season (scripts/cbb_xpm.py rxpm_lines), a player's stints minutes weighted
-  px, pxo, pxd      pXPM, core form, after the season (projects the next one)
-  px2, px2o, px2d   pXPM, board form (team context and recruit rating added)
+  xpm, oxpm, dxpm   rARKPM of the season (scripts/cbb_xpm.py rxpm_lines), a player's stints minutes weighted
+  px, pxo, pxd      pARKPM, core form, after the season (projects the next one)
+  px2, px2o, px2d   pARKPM, board form (team context and recruit rating added)
   e                 minutes
-pXPM coefficients for a season-y line are refit on the pairs (n, n + 1) with n + 1 <= y (expanding walk-forward, the
+pARKPM coefficients for a season-y line are refit on the pairs (n, n + 1) with n + 1 <= y (expanding walk-forward, the
 ridge and design of scripts/cbb_xpm.py). A 2008-2010 line has under three pairs behind it and takes the pairs through
 2010-11 less its own. The z norms are the line's own season's."""
 import gzip, json, os, sys

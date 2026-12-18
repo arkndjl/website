@@ -3,7 +3,7 @@
   2017,
   2026
  ],
- "note": "no 2026-27 outcome read; Barttorvik game logs and team results, committed pXPM history",
+ "note": "no 2026-27 outcome read; Barttorvik game logs and team results, committed pARKPM history",
  "S1": {
   "what": "team margin in the game from the sum of its players, slope fit on the other seasons",
   "margin_r2": {
@@ -93,19 +93,19 @@
   "what": "game adjusted efficiency minus the team season mean, on 5 x the sum of (game minutes share - season share) x rating; R2 held out a season at a time",
   "rows": 108717,
   "offense": {
-   "O-XPM (O-BPM split)": 0.0399,
+   "O-ARKPM (O-BPM split)": 0.0399,
    "O-GBPM": 0.0353,
    "t_xpm_vs_gbpm": -12.98,
    "seasons_better": "10/10"
   },
   "defense": {
-   "D-XPM (D-BPM split)": 0.0301,
+   "D-ARKPM (D-BPM split)": 0.0301,
    "D-GBPM": 0.0379,
    "t_xpm_vs_gbpm": 17.19,
    "seasons_better": "0/10"
   },
   "net": {
-   "XPM (BPM split)": 0.0734,
+   "ARKPM (BPM split)": 0.0734,
    "GBPM": 0.0717,
    "t_xpm_vs_gbpm": -7.29,
    "seasons_better": "10/10"
@@ -113,13 +113,13 @@
   "even_games_odd_ratings": {
    "note": "not pre-registered; game-BPM halves from the odd games, scored on the even games",
    "offense": {
-    "O-XPM (O-BPM split)": 0.0367,
+    "O-ARKPM (O-BPM split)": 0.0367,
     "O-GBPM odd games": 0.0288,
     "t_xpm_vs_gbpm": -9.72,
     "seasons_better": "10/10"
    },
    "defense": {
-    "D-XPM (D-BPM split)": 0.0303,
+    "D-ARKPM (D-BPM split)": 0.0303,
     "D-GBPM odd games": 0.0287,
     "t_xpm_vs_gbpm": -6.19,
     "seasons_better": "10/10"
@@ -163,7 +163,7 @@
   "pass": true
  },
  "P1": {
-  "what": "pXPM board form + b x P x |P| against pXPM recalibrated the same way, next-season rXPM of 200+ minute returners, origins 2012-2025",
+  "what": "pARKPM board form + b x P x |P| against pARKPM recalibrated the same way, next-season rARKPM of 200+ minute returners, origins 2012-2025",
   "before_rmse": 2.2143,
   "after_rmse": 2.2144,
   "t": 0.92,
@@ -249,7 +249,7 @@
   "pass": true
  },
  "P2": {
-  "what": "pXPM board form + b x share of his team's games missed, against pXPM recalibrated the same way, next-season rXPM of 200+ minute returners, origins 2019-2025 (fit on the origins before, from 2017)",
+  "what": "pARKPM board form + b x share of his team's games missed, against pARKPM recalibrated the same way, next-season rARKPM of 200+ minute returners, origins 2019-2025 (fit on the origins before, from 2017)",
   "before_rmse": 2.2441,
   "after_rmse": 2.2446,
   "t": 1.56,

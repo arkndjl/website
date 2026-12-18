@@ -2,7 +2,7 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """Research harness for the College Basketball FV core refit (audit items #20, #26, #16; Oct 25 2026).
 
-    python3 scripts/cbb_careers_kit.py            # once: scripts/.cache/cbb/careers.json (with each NBA season's XPM)
+    python3 scripts/cbb_careers_kit.py            # once: scripts/.cache/cbb/careers.json (with each NBA season's ARKPM)
     python3 scripts/cbb_fv_core.py window         # #20: outcome horizon and training window, rolling origin (fixed drivers)
     python3 scripts/cbb_fv_core.py newage         # #16: newcomer age candidates on the shipped newcomer drivers
     python3 scripts/cbb_fv_core.py grid           # configs A-F through one nested protocol (~1 h; cached in .cache/cbb)
@@ -11,7 +11,7 @@
 
 Common protocol (grid): outer folds hold out whole college classes (2009-23 exits); each config selects its drivers
 inside (cbb_fit.select) on its own boards, outcome and inner folds; every 2009-19 board row is then scored out of fold.
-Outcomes: whole-career peak-XPM FV, and the common-horizon FV (best 3 of the first six NBA seasons, fewer but >= 3 for
+Outcomes: whole-career peak-ARKPM FV, and the common-horizon FV (best 3 of the first six NBA seasons, fewer but >= 3 for
 recent classes, each horizon on its own rarity-matched scale: cbb_fit.horizon_fv).
 
 Results (Oct 25 2026; top-300 corr / top-50 realized FV per board, 2009-16 boards | held-out 2017-19 boards, 6-season FV):
@@ -38,7 +38,7 @@ NBA_LAST = 2026
 
 
 def peak_h(c, H):
-    """best 3 of the career's first H NBA seasons after college (shrunk XPM, padded at -2.5); None if no NBA games"""
+    """best 3 of the career's first H NBA seasons after college (shrunk ARKPM, padded at -2.5); None if no NBA games"""
     if c['nba']['games'] < 1: return None
     v = sorted((x for y, x in c['nba'].get('xs', []) if c['last'] < y <= c['last'] + H), reverse=True) + [-2.5] * 3
     return round(sum(v[:3]) / 3, 2)

@@ -6,7 +6,7 @@ OVR is predictive: it reads each sport's most predictive player rate, recalibrat
 the extra inputs that passed held out (scripts/research/ovr_nov28/run.py -> research/ovr_research.json; leave one season
 out, scored on next-season rate error, next-season value r and team results, a pass needs |t| >= 2 on one and no loss
 past t = 1 on the others):
-    NBA     pXPM (sxpm)                                              nothing else passed
+    NBA     pARKPM (sxpm)                                              nothing else passed
     NHL     pWAR a 60 (PR #1395), F / D + its slope on career TOI     G: + age, age^2
     soccer  p/90 + SV x min / (min + median) + age, age^2 + position
     NFL     pXP/60 (already within sub-position, three seasons)       not tested here (history files hold 2023-25 only)
@@ -73,7 +73,7 @@ def tiebreak(sp, rows):
     """order within one OVR (Noah, Nov 28 2026): this season's minutes / TOI first where it passed held out against the unrounded
     grade among tied pairs (scripts/research/ovr_nov28/tiebreak.py: share of tied pairs ordered right on next-season value, NBA
     .556 to .586 t 3.61, NHL F .520 to .576 t 6.88, NHL D t 4.17, soccer t 6.75); the current descriptive rate lost everywhere (NBA
-    XPM t -6.70). NHL TOI is read against his group's median so goalies and skaters compare. NFL snaps failed (t 1.88): the
+    ARKPM t -6.70). NHL TOI is read against his group's median so goalies and skaters compare. NFL snaps failed (t 1.88): the
     unrounded grade. Then the unrounded grade (z, NFL ou)"""
     if sp in ('nba', 'soccer', 'nhl'):
         med = {}
@@ -193,13 +193,13 @@ def nba_fit(par):
         T.append(max(r['z'] for r in rows if r['n'] >= 1000))
     rep = (jload(os.path.join(ROOT, 'data', 'repl_levels.json'), {}).get('nba') or {}).get('level', -1.4)
     return {'r': round(rep, 3), 's': round(st.mean(S), 3), 'a': round(st.mean(A), 3), 't': round(st.mean(T), 3), 'dMed': round(st.mean(D), 3),
-            'from': [2016, max(F) - 1], 'unit': 'pXPM'}
+            'from': [2016, max(F) - 1], 'unit': 'pARKPM'}
 
 
 def nba_build(par, K):
     F = nba_files(); cur = max(F); rows = nba_rows(cur, F); out = []
     have = {r['id'] for r in rows}
-    if cur - 1 in F:   # out all season (injured, unsigned): last season's pXPM is his projection for this one
+    if cur - 1 in F:   # out all season (injured, unsigned): last season's pARKPM is his projection for this one
         inj = injured('nba')
         rows += [dict(r, out=1, age=(r['age'] + 1) if r.get('age') is not None else None) for r in nba_rows(cur - 1, F)
                  if r['id'] not in have and r['n'] >= 500 and nkey(r['p']['n']) in inj]
@@ -219,10 +219,10 @@ def nba_build(par, K):
                     'xc': {'mpg': r2(p['mp'] / p['g'], 1) if p.get('g') else None, 'po': r2(p.get('soxpm'), 1), 'pd': r2(p.get('sdxpm'), 1),
                            'pr': r2((pj.get(p['id']) or {}).get('pxpm'), 1), 'p1': r2((pj.get(p['id']) or {}).get('p1'), 1),
                            'p3': r2((pj.get(p['id']) or {}).get('p3'), 1)}})
-    return out, {'season': cur, 'label': f'{cur - 1}-{str(cur)[2:]}', 'metric': 'pXPM', 'desc': 'XPM', 'sample': 'MP', 'xcols': [
-        ['mpg', 'MPG', 'minutes a game this season (the role input)', '%.1f'], ['po', 'pO-XPM', 'projected offensive XPM next season', '%+.1f'],
-        ['pd', 'pD-XPM', 'projected defensive XPM next season', '%+.1f'], ['pr', 'Proj', 'XPM to date blended with his preseason prior', '%+.1f'],
-        ['p1', '1Y', 'projected XPM next season when he plays', '%+.1f'], ['p3', '3Y', 'projected XPM over the next three seasons x the chance he plays', '%+.1f']]}
+    return out, {'season': cur, 'label': f'{cur - 1}-{str(cur)[2:]}', 'metric': 'pARKPM', 'desc': 'ARKPM', 'sample': 'MP', 'xcols': [
+        ['mpg', 'MPG', 'minutes a game this season (the role input)', '%.1f'], ['po', 'pO-ARKPM', 'projected offensive ARKPM next season', '%+.1f'],
+        ['pd', 'pD-ARKPM', 'projected defensive ARKPM next season', '%+.1f'], ['pr', 'Proj', 'ARKPM to date blended with his preseason prior', '%+.1f'],
+        ['p1', '1Y', 'projected ARKPM next season when he plays', '%+.1f'], ['p3', '3Y', 'projected ARKPM over the next three seasons x the chance he plays', '%+.1f']]}
 
 
 # ---------------------------------------------------------------- NHL

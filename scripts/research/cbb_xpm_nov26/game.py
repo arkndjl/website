@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Downstream test 2 (prereg): the CBB game model's walk (cbb_games.run_walk, shipped params and PRIOR_F) with the roster
-prior's returner projection on pXPM (roster.py 'swap') against the shipped roster prior. Margin MAE, tune 2016-20 and
+prior's returner projection on pARKPM (roster.py 'swap') against the shipped roster prior. Margin MAE, tune 2016-20 and
 held out 2021-26, paired t (cbb_roster.main's cmp). Needs scripts/.cache/cbb/bpi (public_ratings.py --cbb-bpi).
 -> game.json"""
 import copy, json, os, sys

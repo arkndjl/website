@@ -5,7 +5,7 @@
 
   cfb cbb      FV: the board's headline FV (static/data/cfb-all.json, cbb-all.json)
   nfl          WAR (static/data/nfl-war.json) + SVAR (data/nfl_qb.json, data/nfl_season_value.json; QBs, skill, defense)
-  nba          XPM + VORX (static/data/nba-xpm/<latest season>.json)
+  nba          ARKPM + VORX (static/data/nba-xpm/<latest season>.json)
   nhl          WAR + pWAR (static/data/nhl-war/<latest>.json)
   soccer       GAR, SVAR (static/data/soccer-war/<latest>.json)
   recruits     ARK stars + FV (CFB: the index score, rounded; the year-1 xFV in a file from before Dec 8 2026) from static/data/cfb-recruits.json (full class, future classes) and

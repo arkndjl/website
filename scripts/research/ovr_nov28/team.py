@@ -2,7 +2,7 @@
 """Team OVR research (Nov 28 2026): how to weight a roster's player OVR inputs (z, the rate OVR is read from) into a team
 rating, scored leave one season out on the team's realised result next season.
 
-  NBA  target: next season's team rating, sum(rXPM x MP) / sum(MP) x 5 (it tracks net rating at r2 .999)
+  NBA  target: next season's team rating, sum(rARKPM x MP) / sum(MP) x 5 (it tracks net rating at r2 .999)
   NHL  target: next season's team WAR (it sums to goal differential at r2 .978)
 Players on next season's roster carry this season's z (a newcomer: the mean next-season rate of newcomers in the training
 seasons). Weightings:
@@ -78,7 +78,7 @@ def run(sport):
                     if x['z'] is None:
                         nz.setdefault(x['grp'], []).append((x['y'] / x['w1'] * (1 if not nba else 1)) if x['w1'] else 0)
                         nw.setdefault(x['grp'], []).append(x['w1'])
-        # newcomer value: mean next-season rate (NBA rXPM; NHL WAR a 60 = y / toi x 60)
+        # newcomer value: mean next-season rate (NBA rARKPM; NHL WAR a 60 = y / toi x 60)
         nzv = {g: (st.mean(v) if nba else st.mean(v) * 60) for g, v in nz.items()}
         nwv = {g: st.median(v) for g, v in nw.items()}
         def zz(x): return x['z'] if x['z'] is not None else nzv.get(x['grp'], 0.0)

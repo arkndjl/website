@@ -83,15 +83,15 @@ def nba():
     K, REP = const('scripts/nba_xpm.py', 'VORX_K'), const('scripts/nba_xpm.py', 'VORX_REP')
     va = A['vorx_audit']
     xpm = {
-        'stands': 'Cross Plus-Minus · NBA',
+        'stands': 'ARK Plus-Minus (formerly XPM) · NBA',
         'what': 'The points a player adds per 100 possessions over an average player, as played.',
         'use': 'It is the headline number on every NBA board, and it feeds VORX, the game models, and the CBB FV target.',
-        'f': ['XPM = .5 DPM + .5 BPM + team adjustment', 'O-XPM, D-XPM: same blend each side', 'defense adds .4 × z(minutes a game)'],
+        'f': ['ARKPM = .5 DPM + .5 BPM + team adjustment', 'O-ARKPM, D-ARKPM: same blend each side', 'defense adds .4 × z(minutes a game)'],
         'parts': [['databallr DPM', .5], ['Basketball-Reference BPM', .5]],
         # against xpmhoops.com's XPM and the published metrics on the same players (scripts/research/xpmhoops_dec18/test.py:
         # their file lists 1,000+ possessions, so everyone else takes one value for every metric)
         'test': (lambda P: {'t': "next season's team net rating · R²", 'lo': False, 'unit': '',
-                            'rows': [[{'our XPM': 'XPM', 'our pXPM': 'pXPM'}.get(k, k), v['r2'], 1 if k == 'our XPM' else 0]
+                            'rows': [[{'our XPM': 'ARKPM', 'our pXPM': 'pARKPM'}.get(k, k), v['r2'], 1 if k == 'our XPM' else 0]
                                      for k, v in sorted(P['team']['net'].items(), key=lambda kv: -kv[1]['r2'])],
                             'n': f"same players · ahead of xpmhoops in {len(P['pairs']) - P['team']['net']['our XPM']['pairsTheirsBetter']} "
                                  f"of {len(P['pairs'])} season pairs"})(J('data/xpmhoops_research.json')),
@@ -101,32 +101,32 @@ def nba():
         'foot': 'qualified = 1,000 MP a 82 games · BPM only where no DPM row',
     }
     vorx = {
-        'stands': 'Value Over Replacement XPM · NBA',
+        'stands': 'Value Over Replacement ARKPM · NBA',
         'what': 'The wins a player adds over a replacement player across his minutes.',
-        'use': 'The XPM and rookie boards sort by it by default, and contract value converts it to dollars.',
-        'f': [f'VORX = {d3(K)} × (XPM + {-REP:g}) × MP / 48', f'replacement XPM {REP:g} · {d3(K)} wins a point'],
+        'use': 'The ARKPM and rookie boards sort by it by default, and contract value converts it to dollars.',
+        'f': [f'VORX = {d3(K)} × (ARKPM + {-REP:g}) × MP / 48', f'replacement ARKPM {REP:g} · {d3(K)} wins a point'],
         'test': {'t': 'team wins from summed value · RMSE in wins', 'lo': True, 'unit': '',
-                 'rows': [['on XPM', va['xpm']['loso_rmse_wins'], 1], ['on shrunk XPM', va['sxpm']['loso_rmse_wins'], 0]],
+                 'rows': [['on ARKPM', va['xpm']['loso_rmse_wins'], 1], ['on shrunk ARKPM', va['sxpm']['loso_rmse_wins'], 0]],
                  'n': f"leave one season out · {ts} · fitted slope {d3(va['xpm']['k_all'], 4)}"},
         'viz': {'kind': 'bars', 't': 'VORX at 2,000 MP', 'unit': '',
-                'rows': [[f'XPM {REP:g}', 0]] + [[f'XPM +{x}' if x else 'XPM 0', round(K * (x - REP) * 2000 / 48, 2)] for x in (0, 2, 4, 6)]},
+                'rows': [[f'ARKPM {REP:g}', 0]] + [[f'ARKPM +{x}' if x else 'ARKPM 0', round(K * (x - REP) * 2000 / 48, 2)] for x in (0, 2, 4, 6)]},
         'top': {'t': f'best season per player · {yrs}', 'rows': top('vorx'), 'dec': 1},
         'foot': f'constants fit to team wins, {ts}',
     }
     px = J('data/nba_pxpm_research.json'); k = px['ship'][0]
     p5 = J('scripts/research/dxpm_nov30/round5.json')['sides']; p6 = J('scripts/research/dxpm_nov30/round6.json')
     pxpm = {
-        'stands': 'predictive XPM · NBA',
-        'what': "Next season's XPM from three seasons weighted by minutes, shrunk to a role mean and aged.",
+        'stands': 'predictive ARKPM · NBA',
+        'what': "Next season's ARKPM from three seasons weighted by minutes, shrunk to a role mean and aged.",
         'use': "It is the read on small samples and on next season's level, since a short hot stretch is shrunk toward the role mean.",
-        'f': [f'({k} × role mean + Σ w MP × XPM)', f'/ ({k} + Σ w MP)  · w 1 / {px["ship"][1]:g} / {px["ship"][2]:g}', '+ aging to next season · defense reads D-XPM as shown'],
+        'f': [f'({k} × role mean + Σ w MP × ARKPM)', f'/ ({k} + Σ w MP)  · w 1 / {px["ship"][1]:g} / {px["ship"][2]:g}', '+ aging to next season · defense reads D-ARKPM as shown'],
         'test': {'t': "next season's team net rating · R²", 'lo': False, 'unit': '',
-                 'rows': [['pXPM', p5['net']['pXPM']['team'], 1], ['XPM', p5['net']['XPM']['team'], 0], ['BPM', p5['net']['BPM']['team'], 0],
-                          ['DPM', p5['net']['DPM']['team'], 0], ['pXPM before', p6['d']['net']['live'], 0]],
-                 'n': f"9 season pairs · player RMSE on next season's XPM {p6['d']['rmse']['board']:.2f}, before {p6['live']['rmse']['board']:.2f}"},
+                 'rows': [['pARKPM', p5['net']['pARKPM']['team'], 1], ['ARKPM', p5['net']['ARKPM']['team'], 0], ['BPM', p5['net']['BPM']['team'], 0],
+                          ['DPM', p5['net']['DPM']['team'], 0], ['pARKPM before', p6['d']['net']['live'], 0]],
+                 'n': f"9 season pairs · player RMSE on next season's ARKPM {p6['d']['rmse']['board']:.2f}, before {p6['live']['rmse']['board']:.2f}"},
         'viz': {'kind': 'bars', 't': "next season's team offense and defense · R²", 'unit': '',
-                'rows': [['pO-XPM', p5['o']['pO-XPM']['team'], 1], ['O-DPM', p5['o']['O-DPM']['team'], 0], ['O-BPM', p5['o']['O-BPM']['team'], 0],
-                         ['pD-XPM', p5['d']['pD-XPM']['team'], 1], ['D-DPM', p5['d']['D-DPM']['team'], 0], ['D-BPM', p5['d']['D-BPM']['team'], 0]]},
+                'rows': [['pO-ARKPM', p5['o']['pO-ARKPM']['team'], 1], ['O-DPM', p5['o']['O-DPM']['team'], 0], ['O-BPM', p5['o']['O-BPM']['team'], 0],
+                         ['pD-ARKPM', p5['d']['pD-ARKPM']['team'], 1], ['D-DPM', p5['d']['D-DPM']['team'], 0], ['D-BPM', p5['d']['D-BPM']['team'], 0]]},
         'top': {'t': f'best qualified season per player · {yrs}', 'rows': top('sxpm'), 'dec': 1, 'sign': True},
     }
     return xpm, vorx, pxpm
@@ -224,7 +224,7 @@ def fv():
                 'rows': [[b['given'], b['became'], b['n']] for b in c['bands']]},
         'top': {'t': f"highest CBB grades · {d['seasons'][0]}-{d['seasons'][1]}",
                 'rows': [[r['name'], str(r['season']), r['team'], r['fv']] + ([f"became {r['out']}"] if r.get('out') else ['']) for r in rows], 'dec': 0},
-        'foot': 'outcome = peak NBA value (XPM and role) on the FV scale',
+        'foot': 'outcome = peak NBA value (ARKPM and role) on the FV scale',
     }
 
 
@@ -348,7 +348,7 @@ def main():
     out = J('research/glossary_gfx_base.json')
     xpm, vorx, pxpm = nba()
     war, pwar = nhl()
-    full = {'XPM': xpm, 'VORX': vorx, 'pXPM (predictive XPM)': pxpm, 'NHL WAR': war, 'pWAR / HPM': pwar,
+    full = {'ARKPM': xpm, 'VORX': vorx, 'pARKPM (predictive ARKPM)': pxpm, 'NHL WAR': war, 'pWAR / HPM': pwar,
             'GAR (soccer, senior)': soccer(), 'NFL WAR': nfl(), 'FV (future value)': fv(), 'RWA (CS2)': cs2(),
             'G League NBA% / 500% / xVORX': gleague(), 'Next up (breakout odds)': nextup(), 'Stat+': statplus(), 'OVR (overall)': ovr()}
     ab = {'G League NBA% / 500% / xVORX': 'NBA%', 'Next up (breakout odds)': 'BO%', 'pWAR / HPM': 'pWAR', 'OVR (overall)': 'OVR'}

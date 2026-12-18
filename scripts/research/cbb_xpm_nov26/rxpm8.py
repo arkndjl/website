@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rXPM round 3 report card for the shipped form: rXPM = BPM + d . z, zero-sum within team, d fit on starter absences
+"""rARKPM round 3 report card for the shipped form: rARKPM = BPM + d . z, zero-sum within team, d fit on starter absences
 (rxpm7 'fit on R1', leave-one-season-out here; all seasons in the shipped fit). python3 rxpm8.py -> rxpm8.json, rxpm_fit.json"""
 import json, os, pickle, sys
 import numpy as np
@@ -13,7 +13,7 @@ RW = R7.RW
 
 
 def vs(k, col):
-    """rXPM vs a baseline column on design k (slopes refit on the other seasons)"""
+    """rARKPM vs a baseline column on design k (slopes refit on the other seasons)"""
     s0, s1 = {}, {}
     for y in YEARS:
         tr = [s for s in YEARS if s != y]; d = SETS[y]; yy = np.concatenate([RW[k][s][:, 0] for s in tr])
@@ -27,7 +27,7 @@ def vs(k, col):
 
 
 if __name__ == '__main__':
-    out = {'form': 'rXPM = BPM + d.z - team minutes-weighted mean of d.z (x2 key below = rXPM, x1 = BPM)',
+    out = {'form': 'rARKPM = BPM + d.z - team minutes-weighted mean of d.z (x2 key below = rARKPM, x1 = BPM)',
            'weights LOSO mean (rating points per SD of the rate x reliability)': {c: round(float(v), 3) for c, v in zip(CNT, np.mean([SETS[y] for y in YEARS], axis=0))},
            'weights LOSO sd': {c: round(float(v), 3) for c, v in zip(CNT, np.std([SETS[y] for y in YEARS], axis=0))}}
     out['absence designs'] = {k: {'vsBPM': vs(k, 'bpm'), 'vsGBPM': vs(k, 'gbpm')} for k in RW}

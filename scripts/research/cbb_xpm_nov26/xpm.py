@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""CBB XPM research (Nov 26 2026, prereg.md): rXPM (descriptive) and pXPM (predictive) against Barttorvik BPM on the
+"""CBB ARKPM research (Nov 26 2026, prereg.md): rARKPM (descriptive) and pARKPM (predictive) against Barttorvik BPM on the
 Nov 24 metric-audit harness (scripts/research/metric_audit_nov24/cbb/audit.py). Data: scripts/.cache/team_adj/adv<y>.csv +
-tr<y>.json, 2008-2026 (no 2026-27).   python3 xpm.py -> results.json (+ pxpm_rows.json.gz: walk-forward pXPM by season)"""
+tr<y>.json, 2008-2026 (no 2026-27).   python3 xpm.py -> results.json (+ pxpm_rows.json.gz: walk-forward pARKPM by season)"""
 import csv, gzip, itertools, json, math, os, sys
 from collections import defaultdict
 import numpy as np
@@ -111,7 +111,7 @@ def sse(G, m, beta): return G[m][2] - 2 * beta @ G[m][1] + beta @ G[m][0] @ beta
 
 
 def pxpm_walk(box):
-    """n -> {pid: pXPM} for each pair n (fit on pairs m <= n-1, i.e. targets <= n), chosen params, O/D"""
+    """n -> {pid: pARKPM} for each pair n (fit on pairs m <= n-1, i.e. targets <= n), chosen params, O/D"""
     GG = {(s, prm): grams(s, prm, box) for s in ('o', 'd') for prm in GRID}
     out, ch, side = {}, {}, {}
     for n in PAIRS + [2026]:
@@ -155,7 +155,7 @@ def holm(cand):
         cand[k]['pass'] = bool(ok); cand[k]['p'] = round(cand[k]['p'], 5)
 
 
-# ---------------------------------------------------------------- rXPM (descriptive)
+# ---------------------------------------------------------------- rARKPM (descriptive)
 def side_vals(y, a, c):
     out = {}
     for pid, v in L[y].items():
@@ -213,7 +213,7 @@ def describe_tuned(ys, grid, make):
 
 def main():
     out = {'prereg': 'prereg.md', 'pairs': PAIRS}
-    # ---- rXPM
+    # ---- rARKPM
     ys = PAIRS + [2026]
     RG = {y: A.drows(y, A.vals(y, 'gbpm'), 'wp') for y in ys}; LG = A.loso_sse(RG, ys)
     RB = {y: A.drows(y, A.vals(y, 'bpm'), 'wp') for y in ys}; LB = A.loso_sse(RB, ys)
@@ -237,7 +237,7 @@ def main():
         print(name, rc[name]['bpm'], rc[name]['before'], rc[name]['after'], t, dem['heldOut'], flush=True)
     holm(rc); out['rxpm'] = rc
 
-    # ---- pXPM
+    # ---- pARKPM
     _, _, base = A.predict(lambda n: A.vals(n, 'bpm'))
     RP = A.roster_prior()
     rpv = {n: {pid: v for pid, (v, k) in RP[n].items() if k in ('ret', 'tr', 'back')} for n in PAIRS}

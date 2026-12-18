@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Depth chart / backup watch grade (scripts/backup_watch.py cbb_grade: BPM this season and last at half weight, by minutes,
-shrunk to replacement). Candidate: last season's line carries pXPM (board form, point in time) in place of its BPM; nothing
+shrunk to replacement). Candidate: last season's line carries pARKPM (board form, point in time) in place of its BPM; nothing
 is fit. Test: at season share f of each team's games (Barttorvik game logs 2015-26), the grade against the same player's
 minutes-weighted game BPM over the rest of the season (100+ minutes left), squared error weighted by those minutes.  -> backup.json"""
 import gzip, json, os, sys

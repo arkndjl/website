@@ -690,7 +690,7 @@ def selftest():
     assert r['v'] == 'm' and r['e'] == ['log loss', '.8862', '.8831', 1] and 'tt' not in r and r['sp'] == ['CBB'], r
     assert r['ar'] == 'players' and len(r['l']) == 2, r
     r = parse({'n': 2, 't': 'NBA: RAPM / LEBRON / RAPTOR test (research only, all failed)', 'at': '2026-10-29T00:00:00Z',
-               'b': 'Held out 2015-23, none beats XPM: RMSE 2.93 to 2.97 (t 1.4).'})
+               'b': 'Held out 2015-23, none beats ARKPM: RMSE 2.93 to 2.97 (t 1.4).'})
     assert r['v'] == 'f' and r['e'][0] == 'RMSE' and r['e'][3] == 0 and r['sp'] == ['NBA'], r
     r = parse({'n': 3, 't': 'Add Awake NY to Wave brands', 'at': '2026-11-27T00:00:00Z', 'b': ''})
     assert r['sec'] == 'ST. CLAIRE' and r['v'] == '' and r['sp'] == [], r

@@ -38,7 +38,7 @@ def gid(term):
 
 
 def dig(o, key):
-    """a dotted key, where a key of the file may itself hold dots or spaces ("metrics.rXPM (team-adjusted).predict")"""
+    """a dotted key, where a key of the file may itself hold dots or spaces ("metrics.rARKPM (team-adjusted).predict")"""
     if key == '':
         return o
     if isinstance(o, dict):
@@ -155,7 +155,7 @@ def build():
             errs.append(f"{s['sport']}: no row for {sorted(miss)}")
         boards = []
         for b in s.get('boards') or []:
-            # "leaders > pXPM" opens the subtab; "depth chart / backup watch" its first tab; "on/off" is one tab's own name
+            # "leaders > pARKPM" opens the subtab; "depth chart / backup watch" its first tab; "on/off" is one tab's own name
             segs = [re.sub(r'\(.*?\)', '', x).strip() for x in b['tab'].split('>')]
             cands = [segs[-1]] + [x.strip() for x in segs[-1].split(' / ')] + [x.strip() for x in segs[-1].split('/')] + segs[:-1]
             href = next((l['href'] for l in (link(f"{b['page']}#{t}", []) for t in cands if t) if l.get('href')), None)
@@ -182,7 +182,7 @@ def test(quiet=False):
     out, errs, warns = build()
     assert dig({'a.b': {'c d': [1, {'e': 2}]}}, 'a.b.c d.1.e') == 2
     assert fmt(0.6768, 'R²') == '.677' and fmt(0.662926, 'log loss') == '.6629' and fmt(10.4304, 'MAE') == '10.43' and fmt(-55.231, 'log likelihood') == '-55.2'
-    assert slug('VORX/XPM leaders') == 'vorx-xpm-leaders' and gid('pXPM (predictive XPM)') == 'g-pxpm-predictive-xpm'
+    assert slug('VORX/ARKPM leaders') == 'vorx-arkpm-leaders' and gid('pARKPM (predictive ARKPM)') == 'g-parkpm-predictive-arkpm'
     if not quiet:
         print('\n'.join(errs + ['warning: ' + w for w in warns]) if errs or warns else 'arkmetrics: tests pass')
     return errs, warns

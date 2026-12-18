@@ -6,7 +6,7 @@
     python3 scripts/cbb_badge_backtest.py   # -> data/cbb_badge_backtest.json
 
 Universe: the board's training boards (preseason 2009-16, returners: a badge reads last season's line), careers that
-ended by 2020, as scripts/cbb_fit.py builds them. Outcome: realized FV on peak XPM (the board's own target).
+ended by 2020, as scripts/cbb_fit.py builds them. Outcome: realized FV on peak ARKPM (the board's own target).
 FV held fixed: the returner model's E[FV] out of fold (its kept drivers and penalties from data/cbb_fit.json, refit
 with whole college classes held out, the board's nested outer folds).
 

@@ -13,7 +13,7 @@ Variants, each against the shipped model (arcw .25 on one-season boards S-1 and 
   (trailing windows: `season` = last season pooled, so no look-ahead).
 - 'lineups +w': ARC's lineups part (net = skill + lineups, the stint evidence the box prior doesn't explain) added on
   top of each player's opening value at weight w, possession-weighted over S-1 and S-2 (half), shrunk toward 0 with
-  n0 1250 possessions. XPM is box-based, so this is the part of ARC it can't already see.
+  n0 1250 possessions. ARKPM is box-based, so this is the part of ARC it can't already see.
 Kept as nba_arc_research.py: walk-forward refit, paired clustered t <= -1.5 on 2015-21 and 2022-26 no worse.
 """
 import csv

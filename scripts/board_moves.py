@@ -56,7 +56,7 @@ BOARDS = {
     # the soccer stats view's other rows: the 13 other leagues and FotMob's big-five rows (shown while Understat trails)
     'soccerm': ('static/data/soccer-more/20*.json', [(('players',), 'p', '_nx90')]),
     'soccerb': ('static/data/soccer-more/b20*.json', [(('players',), 'p', '_nx90')]),
-    'nbaproj': ('static/data/nba-proj.json', [(('players',), 'id', 'pxpm')]),    # the NBA board's XPM (proj) and 3Y views
+    'nbaproj': ('static/data/nba-proj.json', [(('players',), 'id', 'pxpm')]),    # the NBA board's ARKPM (proj) and 3Y views
     'soccer': ('static/data/soccer-war/20*.json', [(('players',), ('p', 'team'), 'svar')]),   # by club too: a player who moved has a row a club   # the board's lead (SVAR; GAR until Nov 26 2026)
     'hockey': ('data/hockey.json', [(('board',), 'name', 'fv'), (('pipe',), 'id', 'fv')]),
     'soccerp': ('data/soccer_prospects.json', [(('board',), 'id', 'fv')]),
@@ -65,12 +65,12 @@ BOARDS = {
 }
 
 
-# the boards' other views (the side buttons: pXPM, XPM, O / D ...): board -> (list path, [value fields]). Each row gets
+# the boards' other views (the side buttons: pARKPM, ARKPM, O / D ...): board -> (list path, [value fields]). Each row gets
 # `wx`, {field: value as of the base}, beside `w0`, so the page shows the move in whichever view is open
 EXTRA = {
     'nfl': (('players',), ['pxp', '_xvP']),
     'soccer': (('players',), ['_nx90']),
-    'nba': (('players',), ['txpm', 'sxpm', 'toxpm', 'tdxpm']),     # the board shows the team-adjusted XPM (txpm) as XPM
+    'nba': (('players',), ['txpm', 'sxpm', 'toxpm', 'tdxpm']),     # the board shows the team-adjusted ARKPM (txpm) as ARKPM
     'nbaproj': (('players',), ['p3']),
     'nhl': (('players',), ['pwar', 'p3', 'hpm', 'o', 'd']),
 }

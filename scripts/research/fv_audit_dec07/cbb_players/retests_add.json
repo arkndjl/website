@@ -85,7 +85,7 @@
   "ar": "fv",
   "kind": "retest",
   "how": "hand",
-  "was": "data/cbb_live_fit.json is dated Nov 3 2026 (k 63 newcomers, 128 returners, the reconstruction and the xXPM weights), before the Nov 26 refit put pXPM into the returner drivers and took last-season BPM out; the Dec 2 live maps were fit on top of it (data/cbb_live_cal.json fit stamps cbb_fit Nov 26, cbb_live_fit Nov 3). Not rerun Dec 7: no game logs in the audit container",
+  "was": "data/cbb_live_fit.json is dated Nov 3 2026 (k 63 newcomers, 128 returners, the reconstruction and the xARKPM weights), before the Nov 26 refit put pARKPM into the returner drivers and took last-season BPM out; the Dec 2 live maps were fit on top of it (data/cbb_live_cal.json fit stamps cbb_fit Nov 26, cbb_live_fit Nov 3). Not rerun Dec 7: no game logs in the audit container",
   "due": "2026-12-16",
   "trigger": "python3 scripts/cbb_live_backtest.py on the current cbb_fit.json, with cbb_odds_minutes_spread (same rows)",
   "gate": "k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",

@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """Research: college basketball on/off, pairs, trios and lineups ("test on/off as an FV driver for
-college basketball and test incorporating it into XPM/VORX"; "test lineup/pair/trio FV drivers as well for CBB").
+college basketball and test incorporating it into ARKPM/VORX"; "test lineup/pair/trio FV drivers as well for CBB").
 
 Data: scripts/cbb_lineups.py stints (NCAA play-by-play substitutions, cache scripts/.cache/cbb/lineups; 2025 = 2024-25
 about half the games, 2026 = 2025-26 nearly all; nothing older), Barttorvik game logs (game BPM, minutes), the CBB kit
 (/mnt/project-files/cbb/kit/college_seasons_nba.csv: Barttorvik pid -> draft, Basketball-Reference id) and the NBA
-XPM pages (static/data/nba-xpm/<season>.json).
+ARKPM pages (static/data/nba-xpm/<season>.json).
 
   OMP_NUM_THREADS=1 python3 scripts/cbb_onoff_research.py        # data/cbb_onoff_research.json
 
-A. College XPM (a rating per player in points per 100 possessions, team-net units):
+A. College ARKPM (a rating per player in points per 100 possessions, team-net units):
    box   = a x Barttorvik BPM (minutes-weighted game BPM over the training games, shrunk to b0 by m0 minutes) + HCA,
            a and HCA fit on the training stints (weighted least squares, weight = possessions)
    rapm  = box + delta, delta a ridge fit of the stint residuals (lambda in possessions): RAPM with the box prior
@@ -31,11 +31,11 @@ B. FV drivers (full-season values per player-season, 200+ minutes):
            team net; unitbest the shrunk net of his most-used unit minus the team net
    Outcomes the data reach: (1) drafted that June (2025, 2026 drafts) and the pick (-ln pick) given a box baseline
    (BPM, PRPG, age, recruit rank, height, steals, usage, power conference), fit on one season and scored on the other;
-   (2) the 2025 class's NBA rookie season (2025-26 XPM shrunk to -2 by 500 MP) given -ln pick and college BPM,
+   (2) the 2025 class's NBA rookie season (2025-26 ARKPM shrunk to -2 by 500 MP) given -ln pick and college BPM,
    leave-one-out. The board's gate is NBA FV, so (1) alone is a lead, not a driver.
 
 Result (Nov 3 2026; D-I vs D-I games: 2025 3,130 games / 106k stints, 2026 5,653 / 199k): nothing passes, nothing shipped.
-  XPM   game-margin MSE vs box (122.6 2025, 132.0 2026, 5-fold): RAPM lambda 250 -> 64000 is worse at every lambda in
+  ARKPM   game-margin MSE vs box (122.6 2025, 132.0 2026, 5-fold): RAPM lambda 250 -> 64000 is worse at every lambda in
         both seasons, k-fold and forward (2026 lambda 2000 +4.0 t 7.3, 8000 +1.2 t 4.9, 64000 +.13 t 2.9; forward
         8000 +2.2 t 6.0): the error falls toward the box as lambda grows, so the best weight on on-off is zero.
         Raw on-off at c .25 / .5 / 1: +2.4 to +35 (t 5-12). Pair / trio interactions on top: worse again (pair 8000

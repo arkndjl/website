@@ -1,10 +1,10 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Lead 1b (PREREG.md): DARKO first-week DPM next to the board's preseason prior for season XPM.
+"""Lead 1b (PREREG.md): DARKO first-week DPM next to the board's preseason prior for season ARKPM.
 
     python3 darko_prior_test.py DARKO_DIR     # -> impl/nba/darko_prior.json
 
 Rows: 500+ MP player-seasons 2016-2026 matched in the first-week snapshot. a + b prior vs a + b prior + c DPM, leave
-one season out; squared error against the season's XPM, paired, clustered by season. XPM is half DPM: upper bound."""
+one season out; squared error against the season's ARKPM, paired, clustered by season. ARKPM is half DPM: upper bound."""
 import json, os, sys
 import numpy as np
 import common as C

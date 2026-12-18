@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""xXPM: the board's xBPM (cbb_fit.xbpm_fit ridge) rebuilt on XPM. Walk-forward (fit on target seasons <= n, score pair n -> n + 1,
+"""xARKPM: the board's xBPM (cbb_fit.xbpm_fit ridge) rebuilt on ARKPM. Walk-forward (fit on target seasons <= n, score pair n -> n + 1,
 pairs 2012-25) on the metric-audit team harness (next-season team adjEM R2 from minutes actually played) + player r / RMSE.
-  target: next-season BPM (xBPM) | next-season rXPM
-  inputs: XB_RET | + pXPM board form (point in time) | + pXPM core
-Newcomers (no pXPM): XB_NEW on BPM | on rXPM, scored on first-season players.   -> xxpm.json"""
+  target: next-season BPM (xBPM) | next-season rARKPM
+  inputs: XB_RET | + pARKPM board form (point in time) | + pARKPM core
+Newcomers (no pARKPM): XB_NEW on BPM | on rARKPM, scored on first-season players.   -> xxpm.json"""
 import json, os, sys
 import numpy as np
 import common as C
@@ -46,8 +46,8 @@ def prm(vn, R, key):
     return round((se / w) ** .5, 4)
 
 
-V = {'xBPM': (F.XB_RET, 'bpm_now'), 'xBPM + pXPM board': (F.XB_RET + ['px2'], 'bpm_now'), 'xBPM + pXPM core': (F.XB_RET + ['pxc'], 'bpm_now'),
-     'rXPM target': (F.XB_RET, 'xpm_now'), 'rXPM target + pXPM board': (F.XB_RET + ['px2'], 'xpm_now')}
+V = {'xBPM': (F.XB_RET, 'bpm_now'), 'xBPM + pARKPM board': (F.XB_RET + ['px2'], 'bpm_now'), 'xBPM + pARKPM core': (F.XB_RET + ['pxc'], 'bpm_now'),
+     'rARKPM target': (F.XB_RET, 'xpm_now'), 'rARKPM target + pARKPM board': (F.XB_RET + ['px2'], 'xpm_now')}
 res, out = {}, {}
 for nm, (cands, tgt) in V.items():
     vn = wf(rows, cands, tgt); _, _, sc = A.predict(lambda n: vn[n]); res[nm] = sc
@@ -70,11 +70,11 @@ for key in ('bpm_now', 'xpm_now'):
 print(out['newcomers'])
 json.dump(out, open(os.path.join(C.HERE, 'xxpm.json'), 'w'), indent=1)
 
-# whole roster (returners + newcomers on one harness): today's xBPM against xXPM (rXPM target, pXPM board in the returner inputs)
+# whole roster (returners + newcomers on one harness): today's xBPM against xARKPM (rARKPM target, pARKPM board in the returner inputs)
 def both(rc, tgt):
     a, b = wf(rows, rc, tgt), wf(new, F.XB_NEW, tgt, False)
     return {n: {**b[n], **a[n]} for n in A.PAIRS}
-W = {'xBPM (both groups)': both(F.XB_RET, 'bpm_now'), 'BPM target + pXPM board': both(F.XB_RET + ['px2'], 'bpm_now'), 'xXPM (rXPM target + pXPM board)': both(F.XB_RET + ['px2'], 'xpm_now')}
+W = {'xBPM (both groups)': both(F.XB_RET, 'bpm_now'), 'BPM target + pARKPM board': both(F.XB_RET + ['px2'], 'bpm_now'), 'xARKPM (rARKPM target + pARKPM board)': both(F.XB_RET + ['px2'], 'xpm_now')}
 sc = {k: A.predict(lambda n: v[n])[2] for k, v in W.items()}; out['whole roster'] = {}
 for k in W:
     out['whole roster'][k] = {'teamR2': sc[k]['teamR2'], 'playerR_vsBPM': sc[k]['playerR_vsBPM']}

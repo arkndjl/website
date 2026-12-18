@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The fuller pXPM (box form + team context + recruit rating; cbb_xpm.CORE = False) against the box form (CORE = True)
+"""The fuller pARKPM (box form + team context + recruit rating; cbb_xpm.CORE = False) against the box form (CORE = True)
 where the fitted models read it: the roster-prior harness (audit.roster_prior, walk-forward) and the game walk with the
-shipped params (prod_check.py's protocol). Pre-registered in prereg.md "pXPM round 3".  -> pxpm3.json"""
+shipped params (prod_check.py's protocol). Pre-registered in prereg.md "pARKPM round 3".  -> pxpm3.json"""
 import copy, json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))

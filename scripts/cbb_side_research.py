@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""College basketball O-XPM and D-XPM against the public halves (Nov 30 2026), the NBA test (scripts/nba_side_research.py)
+"""College basketball O-ARKPM and D-ARKPM against the public halves (Nov 30 2026), the NBA test (scripts/nba_side_research.py)
 on Barttorvik's season files.
 
-Each side of rXPM (O-BPM / D-BPM plus the team's game-BPM shift, scripts/cbb_xpm.py rxpm_lines), O-BPM / D-BPM and the game
+Each side of rARKPM (O-BPM / D-BPM plus the team's game-BPM shift, scripts/cbb_xpm.py rxpm_lines), O-BPM / D-BPM and the game
 BPM halves, three ways: (1) this season's team adjusted offense / defense from the
 minutes-weighted sum x 5, (2) next season's from this season's value x next season's share of team minutes (a player
 with no line last season takes the under-200-minute mean), (3) player r with next season's public halves (200+ minutes).
@@ -44,7 +44,7 @@ for y in YEARS:
 TM = {y: defaultdict(float) for y in YEARS}
 for y in YEARS:
     for r in S[y].values(): TM[y][r['team']] += r['e']
-M = {'o': {'O-XPM': 'oxpm', 'O-BPM': 'obpm', 'O-GBPM': 'ogbpm'}, 'd': {'D-XPM': 'dxpm', 'D-BPM': 'dbpm', 'D-GBPM': 'dgbpm'}}
+M = {'o': {'O-ARKPM': 'oxpm', 'O-BPM': 'obpm', 'O-GBPM': 'ogbpm'}, 'd': {'D-ARKPM': 'dxpm', 'D-BPM': 'dbpm', 'D-GBPM': 'dgbpm'}}
 
 
 def field(n, k): return {pid: r[k] for pid, r in S[n].items() if r.get(k) is not None and np.isfinite(r[k])}
@@ -146,13 +146,13 @@ def main():
     for sd, keys in (('o', ('oxpm', 'obpm', 'ogbpm')), ('d', ('dxpm', 'dbpm', 'dgbpm')), ('net', ('xpm', 'bpm', 'gbpm'))):
         tg = lambda vals, n, at=1: rows(vals, n, sd, at) if sd != 'net' else [(a[0], a[1] + b[1]) for a, b in zip(rows(vals, n, 'o', at), rows(vals, n, 'd', at))]
         Q = {}; o = {}
-        for nm, k_, k in (('XPM', keys[0], X.STAB_K), ('XPM before', keys[0], 0), ('BPM', keys[1], 0), ('GBPM', keys[2], 0), ('BPM shrunk', keys[1], X.STAB_K), ('GBPM shrunk', keys[2], X.STAB_K)):
+        for nm, k_, k in (('ARKPM', keys[0], X.STAB_K), ('ARKPM before', keys[0], 0), ('BPM', keys[1], 0), ('GBPM', keys[2], 0), ('BPM shrunk', keys[1], X.STAB_K), ('GBPM shrunk', keys[2], X.STAB_K)):
             V = {n: shrunk(n, k_, k, None) if k else field(n, k_) for n in YEARS}; Q[nm] = {n: tg(V[n], n) for n in PAIRS}
             b, g = player(V, keys[1]), player(V, keys[2])
             o[nm] = {'team': round(r2(sum(Q[nm].values(), [])), 4), 'describe': round(r2(sum((tg(V[n], n, 0) for n in YEARS), [])), 4), 'avg': round((b + g) / 2, 4)}
-        a = sc(Q['XPM'])
+        a = sc(Q['ARKPM'])
         for nm in o:
-            if nm != 'XPM': o[nm].update(p_better=round(float((a > sc(Q[nm])).mean()), 3), pairsBetter=int(sum(r2(Q['XPM'][n]) > r2(Q[nm][n]) for n in PAIRS)))
+            if nm != 'ARKPM': o[nm].update(p_better=round(float((a > sc(Q[nm])).mean()), 3), pairsBetter=int(sum(r2(Q['ARKPM'][n]) > r2(Q[nm][n]) for n in PAIRS)))
         res['ship'][sd] = o; print('ship', sd, o, flush=True)
     json.dump(res, open(os.path.join(ROOT, 'data', 'cbb_side_research.json'), 'w'), indent=1)
 

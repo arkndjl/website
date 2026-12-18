@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cbb_fit.py's own driver selection and nested protocol with pXPM offered as a returner candidate (research; production
+"""cbb_fit.py's own driver selection and nested protocol with pARKPM offered as a returner candidate (research; production
 uses scripts/cbb_xpm.py).  python3 fit_pxpm.py base|pxpm OUT.json ;  python3 fit_pxpm.py forward a.json b.json"""
 import gzip, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))

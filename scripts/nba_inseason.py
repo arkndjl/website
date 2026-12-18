@@ -2,19 +2,19 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """In-season player values for the NBA game model (team model idea 4, Oct 23 2026).
 
-nba_games.values() freezes every player at his XPM from the two seasons before. Here each player's value moves
-through the season: a box-score estimate of his XPM from this season's games to date (games before tip only) is
+nba_games.values() freezes every player at his ARKPM from the two seasons before. Here each player's value moves
+through the season: a box-score estimate of his ARKPM from this season's games to date (games before tip only) is
 the data, his opening value the prior, and the posterior is a minutes-weighted blend
 
-    value = (prior x k + box XPM to date x minutes) / (k + minutes)
+    value = (prior x k + box ARKPM to date x minutes) / (k + minutes)
 
 with k (prior minutes) tuned on 2015-21 and a separate kr for players with no NBA seasons behind them (rookies,
-newcomers: a weak prior). The box XPM: season XPM regressed on per-48 box rates (points, shots, free throws,
+newcomers: a weak prior). The box ARKPM: season ARKPM regressed on per-48 box rates (points, shots, free throws,
 threes, rebounds, assists, steals, blocks, turnovers, fouls, on-court plus-minus), minutes-weighted, fit each
 season only on the seasons before it.
 
     python3 scripts/nba_inseason.py --pull          # ESPN box lines for every game in nba_games_hist -> BOX
-    python3 scripts/nba_inseason.py --players       # player level: prior vs posterior on rest-of-season box XPM
+    python3 scripts/nba_inseason.py --players       # player level: prior vs posterior on rest-of-season box ARKPM
     python3 scripts/nba_inseason.py --games [--only i,j]   # game model walks with ik / ikr, paired t on margin error
 
 Results -> data/nba_inseason_research.json. BOX (4 MB, 2013-26) is not in the repo: --pull rebuilds it from ESPN in
@@ -26,7 +26,7 @@ Result (Oct 23 2026): FAILED for the game model, not shipped (ik/ikr/ib stay off
 - Games: every k from 1,000 to 5,000, newcomers only (kr 300/800), and with the lineup baseline at today's values
   (ib) is flat or worse: tune t -0.5 to +0.7, held out +0.002 to +0.010 MAE. Early season (first fifth) it hurts
   (+.02), mid/late it is zero.
-- Ceiling: season-end XPM (or season-end box XPM) leaked in as the value helps .03-.04 (t -4/-3.5), but the gain is
+- Ceiling: season-end ARKPM (or season-end box ARKPM) leaked in as the value helps .03-.04 (t -4/-3.5), but the gain is
   almost all in the first fifth of the season: knowledge of how players will play, which no to-date estimate has.
   Mid-season, team ratings and the closing spread already carry what this season's box scores say.
 """
@@ -168,7 +168,7 @@ def _hist():
 
 
 def coef(S, ridge=50.0, mn=250):
-    """box -> XPM weights fit on the seasons before S (minutes-weighted ridge, intercept free); None before 2014"""
+    """box -> ARKPM weights fit on the seasons before S (minutes-weighted ridge, intercept free); None before 2014"""
     if S in _CF:
         return _CF[S]
     import nba_games as N
@@ -213,7 +213,7 @@ def save(key, rows):
 
 
 def players():
-    """player level: at each player's 10th/20th/40th game, prior and posterior (grid of k) against the box XPM of
+    """player level: at each player's 10th/20th/40th game, prior and posterior (grid of k) against the box ARKPM of
     the rest of his regular season (minutes-weighted squared error; the rest-of-season estimate is noisy but not
     biased toward either side)"""
     import nba_games as N
@@ -221,7 +221,7 @@ def players():
     bx = load_box()
     F = json.load(open(N.FIT))
     out = {'fit': {}, 'cut': []}
-    # how well the box regression fits season XPM, out of sample
+    # how well the box regression fits season ARKPM, out of sample
     for S in range(2014, 2027):
         b = coef(S)
         sl = season_lines(S); lg = league(sl)

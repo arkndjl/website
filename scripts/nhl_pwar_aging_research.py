@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Cross-sport port of the Nov 24 2026 pXPM change (scripts/nba_pxpm_research.py): does an aging term help NHL pWAR?
+"""Cross-sport port of the Nov 24 2026 pARKPM change (scripts/nba_pxpm_research.py): does an aging term help NHL pWAR?
 pWAR's HPM already has the other two pieces (Marcel weights over three seasons, an ice-time shrink toward a learned
 target that sits below average for short histories). The new piece is the aging curve.
 

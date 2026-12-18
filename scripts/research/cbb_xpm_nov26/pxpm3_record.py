@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""pXPM round 3 record: the board form as the input of the roster prior / game model and of FV (prereg.md
-"pXPM round 3"). Reads pxpm3.json and pxpm3b_*.json; the FV arm numbers are the cbb_fit.py / fv_dist_fit.py --cbb
+"""pARKPM round 3 record: the board form as the input of the roster prior / game model and of FV (prereg.md
+"pARKPM round 3"). Reads pxpm3.json and pxpm3b_*.json; the FV arm numbers are the cbb_fit.py / fv_dist_fit.py --cbb
 runs with cbb_xpm.CORE True (box) and False (board). Writes data/cbb_xpm_research.json 'pxpm3'."""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, '..', '..', '..', 'data', 'cbb_xpm_research.json')

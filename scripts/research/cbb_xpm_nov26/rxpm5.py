@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rXPM round 3, tests B, C, guards G / N / R1 / R2 and S0 (prereg.md). Needs rxpm4.py's pickles.
+"""rARKPM round 3, tests B, C, guards G / N / R1 / R2 and S0 (prereg.md). Needs rxpm4.py's pickles.
     python3 rxpm5.py -> rxpm5.json"""
 import json, math, os, pickle, sys
 from collections import defaultdict

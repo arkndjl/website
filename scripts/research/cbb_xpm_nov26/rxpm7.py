@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rXPM round 3 amendment 3: cross-design check of the college box weights (base BPM). python3 rxpm7.py -> rxpm7.json"""
+"""rARKPM round 3 amendment 3: cross-design check of the college box weights (base BPM). python3 rxpm7.py -> rxpm7.json"""
 import json, os, pickle, sys
 from collections import defaultdict
 import numpy as np

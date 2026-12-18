@@ -10,7 +10,7 @@ tipped off: past college seasons (Barttorvik) for returners, recruiting grades (
 Barttorvik's recruit score) for everyone, height, and age for returners (newcomers have no date of birth in our live
 sources, so the newcomer model doesn't use it either).
 
-Outcome: the realized FV of the career on peak XPM (50/50 BPM and DPM, best three NBA seasons; see xpm_scale: each FV
+Outcome: the realized FV of the career on peak ARKPM (50/50 BPM and DPM, best three NBA seasons; see xpm_scale: each FV
 starts where as many careers reached as reached the matching cbb_link.py TIERS role; 20 = non-NBA). Training boards are
 2009-2016, whose players all finished college by 2020 and have six or more NBA seasons to show their role.
 Model, two parts (a hurdle): P(NBA) = P(realized FV >= 30), logistic; FV if NBA, linear. E[FV] = 20 + P x (FV if
@@ -180,13 +180,13 @@ def features(c, i):
             m = (r['mp'] or 0) * (r['gp'] or 0)
             if r['bpm'] is not None: num += w[j] * m * r['bpm']; den += w[j] * m
         f['bpm3'] = shrink(num / den if den else None, den / 5, -4.0, 300)
-        # pXPM through last season (scripts/cbb_xpm.py; Nov 26 2026, scripts/research/cbb_xpm_nov26/fv.py): added to the
+        # pARKPM through last season (scripts/cbb_xpm.py; Nov 26 2026, scripts/research/cbb_xpm_nov26/fv.py): added to the
         # shipped drivers OOS +.57 / +.62 (t 3.4 / 3.7, 5/5 folds both splits); in place of bpm3 +.28 / +.36 (t 2.5 / 3.1).
         # Selection keeps it over last-season BPM: nested pseudo-R2 .105 -> .107, FV range RPS .0802 -> .0789
         f['pxpm'] = XP.pxpm_lines(prev)
-        # Dec 7 2026 research flag (scripts/research/cbb_pxpm_age_dec07): pXPM over the age curve, off unless CBB_PXPM_AGE=1
+        # Dec 7 2026 research flag (scripts/research/cbb_pxpm_age_dec07): pARKPM over the age curve, off unless CBB_PXPM_AGE=1
         if os.environ.get('CBB_PXPM_AGE') == '1' and f['pxpm'] is not None: f['pxpm_age'] = f['pxpm'] - 1.5 * (f['age'] - 20.5)
-        # pXPM board form (team context + recruit rating): an xXPM input only (xbpm_fit), the FV drivers keep the box form
+        # pARKPM board form (team context + recruit rating): an xARKPM input only (xbpm_fit), the FV drivers keep the box form
         try: _p2 = XP.pxpm2_parts(prev)
         except (OSError, ValueError, KeyError): _p2 = None
         f['pxpm2'] = _p2[0] if _p2 else f['pxpm']
@@ -226,9 +226,9 @@ NEW_CANDS = ['lrank', 'rg_lrk', 'unranked2', 'top', 'top5', 'rated', 'grade', 'o
 RET_CANDS = ['lrank', 'rg_lrk', 'unranked2', 'prpg', 'dprpg', 'age2', 'top', 'top5', 'grade', 'on3', 'r247', 'btrec', 'bpm', 'bpm3', 'obpm', 'dbpm', 'bpm_rel', 'obpm_rel', 'dbpm_rel', 'bpm_x_age', 'trend', 'min_per', 'usg', 'ast', 'to', 'stl', 'blk',
              'orb', 'drb', 'ft', 'tp', 'tpa100', 'ftr', 'rim', 'ortg', 'porpag', 'dporpag', 'power', 'age', 'young',
              'bpm_x_young', 'ht', 'ht_g', 'guard', 'big', 'yr', 'nprev', 'transfer', 'splus', 'pxpm'] + (['pxpm_age'] if os.environ.get('CBB_PXPM_AGE') == '1' else [])
-# the xBPM ridge's inputs: the FV candidates (less Stat+, which failed the xBPM forward test, and pXPM: walk-forward next-season
+# the xBPM ridge's inputs: the FV candidates (less Stat+, which failed the xBPM forward test, and pARKPM: walk-forward next-season
 # team R2 .7348 -> .7353, player r flat, Nov 26 2026) plus the terms that passed it
-# pxpm2 (Nov 26 2026, scripts/research/xpm_swap_nov26/xxpm.py): with the target moved to rXPM, walk-forward 2012-25 next-season
+# pxpm2 (Nov 26 2026, scripts/research/xpm_swap_nov26/xxpm.py): with the target moved to rARKPM, walk-forward 2012-25 next-season
 # team R2 .7718 -> .7768 over the whole roster (t 7.8, 14/14); the box form alone was a tie (t 1.7)
 XB_RET = [k for k in RET_CANDS if k not in ('splus', 'pxpm')] + ['waa', 'mates_war', 'tal_team', 'tr_up', 'tr_down', 'pxpm2']
 XB_NEW = NEW_CANDS + ['mates_war', 'tal_team']
@@ -469,8 +469,8 @@ def model_json(sel, m):
 
 
 def xbpm_fit(rows, cands):
-    """xXPM, projected college XPM (rXPM) this season: ridge on the same inputs, rows weighted by minutes (capped at 600).
-    The target was BPM (xBPM) until Nov 26 2026; rows without an rXPM (no game logs) fall back on BPM."""
+    """xARKPM, projected college ARKPM (rARKPM) this season: ridge on the same inputs, rows weighted by minutes (capped at 600).
+    The target was BPM (xBPM) until Nov 26 2026; rows without an rARKPM (no game logs) fall back on BPM."""
     rr = [r for r in rows if r['bpm_now'] is not None and r['mpt_now'] >= 100]
     X = matrix(rr, cands); std = Std(X); Z = std(X)
     y = np.array([r['xpm_now'] if r.get('xpm_now') is not None else r['bpm_now'] for r in rr]); w = np.array([min(600, r['mpt_now']) for r in rr]) / 600
@@ -485,7 +485,7 @@ def xbpm_fit(rows, cands):
 def xb_block(rows):
     xb = {grp: xbpm_fit([r for r in rows if r['year'] in range(2010, 2027) and r['f']['newcomer'] == (grp == 'newcomer')], cands)
           for grp, cands in (('newcomer', XB_NEW), ('returner', XB_RET))}
-    print('xXPM r:', {g: v['r'] for g, v in xb.items()})
+    print('xARKPM r:', {g: v['r'] for g, v in xb.items()})
     return xb
 
 
@@ -666,9 +666,9 @@ SCALE_CLASSES = range(2008, 2017)   # careers whose college ended 2008-2016: ten
 
 
 def xpm_scale(careers):
-    """the 20-80 scale on NBA impact: FV t starts at the peak XPM that as many careers reached as reached role tier t
+    """the 20-80 scale on NBA impact: FV t starts at the peak ARKPM that as many careers reached as reached role tier t
     (cbb_link TIERS: as many 80s as 3x All-NBA careers, as many 45s as two-year starters). The scarcity of each grade
-    stays the role ladder's, the order inside it is XPM. Between cut points the FV runs linear in XPM; 20 = non-NBA."""
+    stays the role ladder's, the order inside it is ARKPM. Between cut points the FV runs linear in ARKPM; 20 = non-NBA."""
     cs = [c for c in careers if c['last'] in SCALE_CLASSES]
     nba = sorted((c['nba']['peakXpm'] for c in cs if c['nba']['games'] >= 1 and c['nba']['peakXpm'] is not None), reverse=True)
     thr = {}
@@ -680,7 +680,7 @@ def xpm_scale(careers):
 
 
 def peak_h(c, H):
-    """best 3 of the career's first H NBA seasons after college (each season's XPM shrunk to -2 by 500 MP, padded at
+    """best 3 of the career's first H NBA seasons after college (each season's ARKPM shrunk to -2 by 500 MP, padded at
     -2.5), None for no NBA games"""
     if c['nba']['games'] < 1: return None
     v = sorted((x for y, x in c['nba'].get('xs', []) if c['last'] < y <= c['last'] + H), reverse=True) + [-2.5] * 3
@@ -719,7 +719,7 @@ def tier_of(y):
 
 
 def fv_table(careers, cuts, thr):
-    """the measured FV scale: each FV band's peak XPM range, the NBA roles inside it, peak BPM / DPM, counts, draft slot."""
+    """the measured FV scale: each FV band's peak ARKPM range, the NBA roles inside it, peak BPM / DPM, counts, draft slot."""
     classes = SCALE_CLASSES
     old = {80: 7.2, 70: 5.6, 60: 2.9, 55: 1.8, 50: 1.2, 45: 0.9}
     ts = sorted(thr)
@@ -1089,10 +1089,10 @@ def ledger(rows, sel, grp, held_rows):
 def main():
     careers = json.load(open(os.path.join(D.CACHE, 'careers.json')))
     thr = xpm_scale(careers)
-    print('peak XPM where each FV starts:', thr)
+    print('peak ARKPM where each FV starts:', thr)
     for c in careers: c['nba']['fvx'] = xpm_fv(c, thr)
     hsc = horizon_fv(careers)
-    print(f'peak XPM where each FV starts, first {HORIZON} NBA seasons:', hsc[HORIZON])
+    print(f'peak ARKPM where each FV starts, first {HORIZON} NBA seasons:', hsc[HORIZON])
     set_context(careers)
     by_pid = {c['pid']: c for c in careers}
     rows = []
@@ -1103,14 +1103,14 @@ def main():
                          'year': s['year'], 'last': c['last'], 'y': c['nba']['fvx'], 'yh': c['nba']['fvh'], 'yfull': c['nba']['fvx'], 'role': c['nba']['role'], 'peak': c['nba']['peak'], 'xpm': c['nba']['peakXpm'],
                          'pick': c['nba']['pick'], 'draft': c['nba']['draft'], 'f': features(c, i),
                          'bpm_now': s['bpm'], 'xpm_now': XH.get(c['pid'], s['year'], 'xpm', s['bpm']), 'mpt_now': (s['mp'] or 0) * (s['gp'] or 0)})
-    # the fit rows read pXPM point in time (the walking refit in scripts/cbb_xpm_hist.py), as the held-out test did: the
+    # the fit rows read pARKPM point in time (the walking refit in scripts/cbb_xpm_hist.py), as the held-out test did: the
     # frozen coefficients have seen each row's next season, which would overweight the term
     for r in rows:
         if r['f'].get('pxpm2') is not None and not r['f']['newcomer']:
             c = by_pid[r['pid']]; pv = [s['year'] for s in c['seasons'] if s['year'] < r['year']]
             v = XH.get(r['pid'], pv[-1], 'px2') if pv else None
             if v is not None: r['f']['pxpm2'] = v
-    if '--xbpm' in sys.argv:   # refit the xXPM block alone, everything else in the fit file as it is
+    if '--xbpm' in sys.argv:   # refit the xARKPM block alone, everything else in the fit file as it is
         fj = json.load(open(OUT))   # not `fit`: that name is the function main() calls below
         fj['xbpm'] = xb_block(rows)
         json.dump(fj, open(OUT, 'w'), indent=1)
@@ -1215,7 +1215,7 @@ def main():
             r = ix[i]
             past.append([yr, k, r['name'], r['team'], r['conf'], r['yr'], r['ht'], int(fv[i]), bool(plus[i]), round(float(fvx[i]), 2),
                          round(r['p'], 4), int(r['yfull']) if r['last'] <= 2020 or r['yfull'] > 20 else None,
-                         (('peak XPM %+.1f, ' % (round(r['xpm'], 1) + 0.0) if r['yfull'] > 20 and r['xpm'] is not None else '') + r['role']) if r['last'] <= 2020 or r['yfull'] > 20 else None,
+                         (('peak ARKPM %+.1f, ' % (round(r['xpm'], 1) + 0.0) if r['yfull'] > 20 and r['xpm'] is not None else '') + r['role']) if r['last'] <= 2020 or r['yfull'] > 20 else None,
                          r['draft'], r['pick'], 1 if r['f']['newcomer'] else 0, POS3.get(r['brole'], 'F'), r['brole']])
     # calibration: on the training boards (out of fold), what the players graded at each FV went on to do
     cal = defaultdict(list)

@@ -2,7 +2,7 @@
 // Term hovers: one popover for every acronym and metric label on the site (data/terms.json: what it stands for, one
 // line on what it is, the Process glossary entry it links to). Hover or keyboard focus on desktop, tap on phones.
 // Looked up on the fly, so tables built later (lazy tabs, boards drawn by script) need nothing:
-//   <th>           its text is the term ("XPM", "TS%"; "O XPM" falls back to the one known word in it)
+//   <th>           its text is the term ("ARKPM", "TS%"; "O ARKPM" falls back to the one known word in it)
 //   [data-term]    names the term for any other element (data-term="FV"); metric chips and legend keys (SEL) by their text
 //   .tick, .nws…   running text: known site metrics are wrapped as they appear (INLINE below)
 // A header's own title="" (the table's note on that column) is shown under the definition, and on phones too.
@@ -22,7 +22,7 @@
     if (!s || s.length > 28) return null;
     var k = one(s); if (k) return k;
     var at = /^(.+?)@\d+$/.exec(s); if (at) return one(at[1]);   // "TS%@25": the stat at a workload tier
-    // "XPM NOW", "St WAR/1k", "GSAx/G": the one known word in the label (words first, then the parts of a rate)
+    // "ARKPM NOW", "St WAR/1k", "GSAx/G": the one known word in the label (words first, then the parts of a rate)
     var seps = [/[\s·]+/, /[\s·\/]+/];
     for (var i = 0; i < seps.length; i++) {
       var hit = null, n = 0;

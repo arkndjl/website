@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """R3 (prereg.md, round 2): the CBB backup watch's xGap terms (data/backup_age.json cbb) were fit on Nov 11 on pairs
-graded by BPM; since Nov 26 the live grade carries pXPM in last season's slot. Pairs graded as live (backup_age_fit
+graded by BPM; since Nov 26 the live grade carries pARKPM in last season's slot. Pairs graded as live (backup_age_fit
 cbb_pairs px=True); the shipped a, b, c against a walk-forward refit on these pairs.  -> r3.json"""
 import json, math, os, sys
 import numpy as np

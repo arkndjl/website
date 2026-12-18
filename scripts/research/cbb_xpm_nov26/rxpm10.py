@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rXPM round 3 amendment 5: H = BPM's within-team split on GBPM's team totals. python3 rxpm10.py -> rxpm10.json"""
+"""rARKPM round 3 amendment 5: H = BPM's within-team split on GBPM's team totals. python3 rxpm10.py -> rxpm10.json"""
 import json, math, os, pickle, sys
 from collections import defaultdict
 import numpy as np

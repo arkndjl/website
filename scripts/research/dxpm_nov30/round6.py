@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""NBA pXPM round 6 (Nov 30 2026): the projection rebuilt (nba_xpm.py pxpm(): weights, shrink, role mean, aging as shipped)
+"""NBA pARKPM round 6 (Nov 30 2026): the projection rebuilt (nba_xpm.py pxpm(): weights, shrink, role mean, aging as shipped)
 on the board's team-adjusted numbers in place of the box blend, for defense alone and for both sides. Test and gate of
 round5.py: next season's team offense, defense and net rating over nine pairs, P(better than live) >= .9, and the
-player error against next season's XPM (250+ minutes). python3 scripts/research/dxpm_nov30/round6.py -> round6.json"""
+player error against next season's ARKPM (250+ minutes). python3 scripts/research/dxpm_nov30/round6.py -> round6.json"""
 import os
 import sys, json, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)

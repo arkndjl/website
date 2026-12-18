@@ -6,7 +6,7 @@
 
 Same walk-forward as the fit (scripts/nba_games_fit.py). Variants of the live model, each judged on all games and on
 season openers (games before both teams' 15th), 2015-21 for selection and 2022-26 held out:
-    rk       rookies drafted last summer join their team's lineup at their draft slot's rookie XPM and minutes
+    rk       rookies drafted last summer join their team's lineup at their draft slot's rookie ARKPM and minutes
              (a + b ln(pick), fit only on earlier drafts) until they play
     ypk      second- and third-year players shrink toward their slot's value instead of a newcomer's
     rosterE  the two lineups' value difference, fading over each team's first 20 games
@@ -18,7 +18,7 @@ season openers (games before both teams' 15th), 2015-21 for selection and 2022-2
     x1.25    the report part of the lineup (tonight's lineup minus the healthy one) scaled by .89/.71, refit
     --priors (data/nba_roster_research_priors.json):
     rkc      college draftees at slot + final college BPM (scripts/nba_prior_research.py) instead of slot alone
-    age      veterans' prior plus the XPM aging curve at their age
+    age      veterans' prior plus the ARKPM aging curve at their age
 Kept by the fit's rule: paired t <= -1.5 on 2015-21 and 2022-26 no worse.
 """
 import json

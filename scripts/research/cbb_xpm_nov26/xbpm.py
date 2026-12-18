@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""pXPM vs the board's xBPM (cbb_fit.xbpm_fit: projected BPM this season, ridge on XB_RET, returners) on the audit
+"""pARKPM vs the board's xBPM (cbb_fit.xbpm_fit: projected BPM this season, ridge on XB_RET, returners) on the audit
 harness, both walk-forward (xBPM refit on target seasons <= n for pair n; the shipped one is fit 2010-26 in sample).
-Also xBPM with pXPM as one more input (cross-sport rule).  -> xbpm.json"""
+Also xBPM with pARKPM as one more input (cross-sport rule).  -> xbpm.json"""
 import gzip, json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -36,11 +36,11 @@ def wf(cands):
 res = {}
 _, _, base = A.predict(lambda n: A.vals(n, 'bpm'))
 px = {n: {pid: v[0] + v[1] for pid, v in PX[n].items()} for n in A.PAIRS}
-for nm, vn in (('xBPM (walk-forward)', wf(F.XB_RET)), ('xBPM + pXPM input', wf(F.XB_RET + ['pxpm'])), ('pXPM (LOSO file)', px)):
+for nm, vn in (('xBPM (walk-forward)', wf(F.XB_RET)), ('xBPM + pARKPM input', wf(F.XB_RET + ['pxpm'])), ('pARKPM (LOSO file)', px)):
     _, _, sc = A.predict(lambda n: vn[n]); res[nm] = sc; res[nm + ' vn'] = vn
     print(nm, sc['teamR2'], sc['playerR_vsBPM'], flush=True)
 out = {}
-for a, b in (('pXPM (LOSO file)', 'xBPM (walk-forward)'), ('xBPM + pXPM input', 'xBPM (walk-forward)')):
+for a, b in (('pARKPM (LOSO file)', 'xBPM (walk-forward)'), ('xBPM + pARKPM input', 'xBPM (walk-forward)')):
     d = [res[a]['byPair'][n] - res[b]['byPair'][n] for n in A.PAIRS]; t, p = A.paired_t(d)
     out[f'{a} vs {b}'] = {'teamR2': [res[b]['teamR2'], res[a]['teamR2']], 'playerR_vsBPM': [res[b]['playerR_vsBPM'], res[a]['playerR_vsBPM']],
                           'pairsBetter': int(sum(x > 0 for x in d)), 't': t, 'p': round(p, 5)}
@@ -51,7 +51,7 @@ def rm(vn):
         P1 = A.S[n + 1]['pl']
         for pid, x in vn[n].items():
             q = P1.get(pid)
-            if q and q['e'] >= A.MINN and all(pid in res[k + ' vn'][n] for k in ('xBPM (walk-forward)', 'pXPM (LOSO file)')): se += q['e'] * (x - q['bpm']) ** 2; w += q['e']
+            if q and q['e'] >= A.MINN and all(pid in res[k + ' vn'][n] for k in ('xBPM (walk-forward)', 'pARKPM (LOSO file)')): se += q['e'] * (x - q['bpm']) ** 2; w += q['e']
     return round((se / w) ** .5, 4)
-out['playerRMSE_common'] = {k: rm(res[k + ' vn']) for k in ('xBPM (walk-forward)', 'xBPM + pXPM input', 'pXPM (LOSO file)')}
+out['playerRMSE_common'] = {k: rm(res[k + ' vn']) for k in ('xBPM (walk-forward)', 'xBPM + pARKPM input', 'pARKPM (LOSO file)')}
 print(json.dumps(out, indent=1)); json.dump(out, open(os.path.join(HERE, 'xbpm.json'), 'w'), indent=1)

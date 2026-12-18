@@ -269,7 +269,7 @@ def group(lg, p):
 
 
 def heads(lg, T):
-    """headshot ids: NBA from the XPM season files (ESPN), NHL and NFL from the payroll rows"""
+    """headshot ids: NBA from the ARKPM season files (ESPN), NHL and NFL from the payroll rows"""
     if lg != 'nba':
         return {p.get('id'): p.get('ph') for p in T['players'] if p.get('ph')}
     d = os.path.join(ROOT, 'static', 'data', 'nba-xpm')

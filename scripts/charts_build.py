@@ -94,10 +94,10 @@ def pack(sport, book, M, seasons, cur, pair, dflt, qual, flt, asof):
 
 # ---------- NBA ----------
 def nba():
-    M = [m('xpm', 'XPM', 'Cross Plus-Minus, points a 100 possessions over an average player', 1, 'xpm'), m('sxpm', 'pXPM', 'projected XPM next season', 1, 'xpm', 1),
-         m('oxpm', 'O-XPM', 'offensive XPM', 1, 'xpm'), m('soxpm', 'pO-XPM', 'projected offensive XPM', 1, 'xpm', 1),
-         m('dxpm', 'D-XPM', 'defensive XPM', 1, 'xpm'), m('sdxpm', 'pD-XPM', 'projected defensive XPM', 1, 'xpm', 1),
-         m('vorx', 'VORX', 'wins over replacement on XPM', 1), m('bpm', 'BPM', 'box plus-minus', 1, 'xpm'), m('dpm', 'DPM', 'daily plus-minus', 1, 'xpm'),
+    M = [m('xpm', 'ARKPM', 'ARK Plus-Minus, points a 100 possessions over an average player', 1, 'xpm'), m('sxpm', 'pARKPM', 'projected ARKPM next season', 1, 'xpm', 1),
+         m('oxpm', 'O-ARKPM', 'offensive ARKPM', 1, 'xpm'), m('soxpm', 'pO-ARKPM', 'projected offensive ARKPM', 1, 'xpm', 1),
+         m('dxpm', 'D-ARKPM', 'defensive ARKPM', 1, 'xpm'), m('sdxpm', 'pD-ARKPM', 'projected defensive ARKPM', 1, 'xpm', 1),
+         m('vorx', 'VORX', 'wins over replacement on ARKPM', 1), m('bpm', 'BPM', 'box plus-minus', 1, 'xpm'), m('dpm', 'DPM', 'daily plus-minus', 1, 'xpm'),
          m('age', 'Age', 'age', 1), m('g', 'G', 'games', 0, 'g'), m('mp', 'MP', 'minutes', 0), m('mpg', 'MPG', 'minutes a game', 1)]
     B, S, asof, cur = Book(), {}, '', 0
     for f in sorted(glob.glob(os.path.join(ROOT, 'static', 'data', 'nba-xpm', '[12]*.json'))):
@@ -240,9 +240,9 @@ CBB_FROM, CBB_MIN = 2015, 300
 
 
 def cbb():
-    M = [m('xpm', 'XPM', 'Cross Plus-Minus, points a 100 possessions over an average player', 1, 'xpm'), m('pxpm', 'pXPM', 'projected XPM', 1, 'xpm', 1),
-         m('oxpm', 'O-XPM', 'offensive XPM', 1, 'xpm'), m('dxpm', 'D-XPM', 'defensive XPM', 1, 'xpm'), m('bpm', 'BPM', 'box plus-minus', 1, 'xpm'),
-         m('vorx', 'VORX', 'wins over replacement on XPM', 2), m('fv', 'FV', 'future value, 20-80', 0, 'fv', 1), m('age', 'Age', 'age', 1), m('mp', 'Min', 'minutes', 0)]
+    M = [m('xpm', 'ARKPM', 'ARK Plus-Minus, points a 100 possessions over an average player', 1, 'xpm'), m('pxpm', 'pARKPM', 'projected ARKPM', 1, 'xpm', 1),
+         m('oxpm', 'O-ARKPM', 'offensive ARKPM', 1, 'xpm'), m('dxpm', 'D-ARKPM', 'defensive ARKPM', 1, 'xpm'), m('bpm', 'BPM', 'box plus-minus', 1, 'xpm'),
+         m('vorx', 'VORX', 'wins over replacement on ARKPM', 2), m('fv', 'FV', 'future value, 20-80', 0, 'fv', 1), m('age', 'Age', 'age', 1), m('mp', 'Min', 'minutes', 0)]
     B, S = Book(), {}
     h = L('scripts', 'data', 'cbb_xpm_hist.json.gz'); hc = {k: j for j, k in enumerate(h['cols'])}
     who = {}

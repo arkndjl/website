@@ -10,13 +10,13 @@ by the NBA picks backtest tab. The game model is not changed here.
 
 Data (all free): the NBA's official injury reports (hourly from 2021-22, three a day before), ESPN opening and closing
 spreads 2023-24 on (scripts/nba_games_hist.json.gz), SportsbookReviews' archive for 2019-20 to 2022-23, box-score
-minutes for who actually played, and the game model's lineup term (scripts/nba_games.py: recent minutes x XPM x
+minutes for who actually played, and the game model's lineup term (scripts/nba_games.py: recent minutes x ARKPM x
 P(play), filled to 240 at replacement).
 
 Snapshots per game: the open = the report at 8:30 PM ET the day before (teams file next-day statuses by 5 PM local;
 second nights of back-to-backs file by 1 PM game day, so those fall back to the 1:30 PM report); the final report =
 the last one stamped at least 15 minutes before tip; actual = who logged minutes.
-News, in lineup points (XPM x minutes / 48, home minus away): rep = final report vs open, both priced at the model's
+News, in lineup points (ARKPM x minutes / 48, home minus away): rep = final report vs open, both priced at the model's
 play chances; late = actual vs final report. The market's move is close - open.
 
 Findings (Oct 21 2026, 6,855 games): the close moves .89 per lineup point of report news and results (vs the open)
@@ -242,7 +242,7 @@ def write_reports(games):
 
 
 # ---------------------------------------------------------------- the study
-STAR = 3.0          # a player's full value (lineup points he adds over his replacement-filled absence); ~ +4.5 XPM at 32 min
+STAR = 3.0          # a player's full value (lineup points he adds over his replacement-filled absence); ~ +4.5 ARKPM at 32 min
 ROT = 15.0          # rotation player: 15+ recent minutes a game
 
 

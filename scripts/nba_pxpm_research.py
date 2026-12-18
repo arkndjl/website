@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Can pXPM be the most predictive NBA metric? (Nov 24 2026)
+"""Can pARKPM be the most predictive NBA metric? (Nov 24 2026)
 
 Season-n value of each candidate -> (a) team season-(n+1) net rating R2 (scripts/nba_xpm_predictive_research.py:
 value x n+1 share of team minutes x5, players with no season-n value take the metric's under-500-MP mean; the nine
-pairs) and (b) player next-season XPM RMSE (250+ MP next season, weighted by those minutes, 2011-26 pairs).
+pairs) and (b) player next-season ARKPM RMSE (250+ MP next season, weighted by those minutes, 2011-26 pairs).
 Candidates use only seasons <= n (aging curve: nba_games.aging_curve(n+1), fit on pairs ending <= n).
 Family 'proj' (per side o, d): (k x mu_role + sum_j w_j MP_{n-j} x_{n-j}) / (k + sum_j w_j MP_{n-j}) + a x cv(age+1),
 w_0 = 1. Leave-one-pair-out: params picked on the other pairs, scored on the held-out pair, predictions pooled.
@@ -90,10 +90,10 @@ def season_rmse(rows): return {n: rmse(r) for n, r in rows.items()}
 
 def main():
     """Primary (fixed before scoring the team test): each fold picks the grid point with the lowest player RMSE on the
-    other seasons (pXPM's own target, next-season XPM); that pick's held-out values are then scored on both tests.
-    Pass: held-out player RMSE below live pXPM in a paired per-season t-test (t <= -2) and team R2 above rXPM and BPM
+    other seasons (pARKPM's own target, next-season ARKPM); that pick's held-out values are then scored on both tests.
+    Pass: held-out player RMSE below live pARKPM in a paired per-season t-test (t <= -2) and team R2 above rARKPM and BPM
     on the nine pairs (paired resample of pairs, P(better) >= .9)."""
-    base = {'rXPM': lambda n: field(n, 'xpm'), 'pXPM (live)': lambda n: field(n, 'sxpm'), 'BPM': lambda n: field(n, 'bpm'),
+    base = {'rARKPM': lambda n: field(n, 'xpm'), 'pARKPM (live)': lambda n: field(n, 'sxpm'), 'BPM': lambda n: field(n, 'bpm'),
             'DPM': lambda n: field(n, 'dpm')}
     grid = list(itertools.product((100, 150, 200, 300, 450, 600), (0, .25, .35, .5), (0, .1, .2), (0, .75, 1.0, 1.25),
                                   (-1.5, -1, -.5, 0), (1, 1.5, 2, 2.5, 3)))
@@ -110,12 +110,12 @@ def main():
         best = min(grid, key=lambda g: rmse(sum((L_[g][n] for n in PLPAIRS if n != h), [])))
         picks[h] = list(best); ph[h] = L_[best][h]
         if h in TEAMPAIRS: th[h] = team_rows(proj(h, *best), h)
-    TR['pXPM (new)'], PR['pXPM (new)'] = th, ph
+    TR['pARKPM (new)'], PR['pARKPM (new)'] = th, ph
     full = min(grid, key=lambda g: rmse(sum(L_[g].values(), [])))
     res['ship'] = list(full)
     res['loo'] = {'picks': picks, 'team': round(r2(sum(th.values(), [])), 4), 'player': round(rmse(sum(ph.values(), [])), 4)}
     print('held out', res['loo'], 'full-sample pick', full, flush=True)
-    a, b = season_rmse(PR['pXPM (new)']), season_rmse(PR['pXPM (live)'])
+    a, b = season_rmse(PR['pARKPM (new)']), season_rmse(PR['pARKPM (live)'])
     d = np.array([a[n] - b[n] for n in PLPAIRS])
     res['playerTest'] = {'diff': round(float(d.mean()), 4), 't': round(float(d.mean() / (d.std(ddof=1) / math.sqrt(len(d)))), 2),
                          'better': int((d < 0).sum()), 'of': len(d),
@@ -123,7 +123,7 @@ def main():
     rng = np.random.default_rng(0); pk = [rng.choice(TEAMPAIRS, len(TEAMPAIRS)) for _ in range(2000)]
     new = np.array([r2(sum((th[n] for n in p), [])) for p in pk])
     res['teamTest'] = {}
-    for m in ('rXPM', 'BPM', 'pXPM (live)', 'DPM'):
+    for m in ('rARKPM', 'BPM', 'pARKPM (live)', 'DPM'):
         o = np.array([r2(sum((TR[m][n] for n in p), [])) for p in pk])
         res['teamTest'][m] = {'diff': round(float(np.median(new - o)), 4), 'p_better': round(float((new > o).mean()), 3),
                               'pairsBetter': int(sum(r2(th[n]) > r2(TR[m][n]) for n in TEAMPAIRS))}

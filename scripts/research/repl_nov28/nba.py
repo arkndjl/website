@@ -2,7 +2,7 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """NBA VORX replacement level, Nov 28 2026: flat vs by position, fixed vs refit each season.
 
-VORX = .030 x (rXPM - R) x MP / 48. A flat R cannot be fit on same-season team results (every team plays the same
+VORX = .030 x (rARKPM - R) x MP / 48. A flat R cannot be fit on same-season team results (every team plays the same
 minutes, so R only moves the intercept); it shows up where minutes are not fixed:
   T1  pool: R from seasons < n scored on season n's freely available players (age 24+, under 250 MP the season
       before; the Oct 18 pool), minutes-weighted, flat and by position. The qualified-minutes form (the 10th-13th man by

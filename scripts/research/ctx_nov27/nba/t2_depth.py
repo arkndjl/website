@@ -1,4 +1,4 @@
-"""T2: depth chart / backup grade (backup_watch.nba: 1/.5/.25, k 500 to -1.4) vs pXPM, on next-season box XPM"""
+"""T2: depth chart / backup grade (backup_watch.nba: 1/.5/.25, k 500 to -1.4) vs pARKPM, on next-season box ARKPM"""
 import json, os
 import numpy as np
 import common as C

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The shipped form (scripts/cbb_xpm.py, BPM-only D side, full-history fit) re-scored on the roster-prior harness and the
-game walk against the roster prior without pXPM.  -> prod_check.json"""
+game walk against the roster prior without pARKPM.  -> prod_check.json"""
 import copy, json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))

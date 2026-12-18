@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""International prospects on the College Basketball ARKBOARD: graded on the same 20-80 FV scale (peak XPM) as the
+"""International prospects on the College Basketball ARKBOARD: graded on the same 20-80 FV scale (peak ARKPM) as the
 D-I players, from where the draft boards rank them and what they produce in pro leagues, adjusted for league
 strength and minutes played.
 
@@ -11,7 +11,7 @@ strength and minutes played.
 
 Population: the non-college prospects on the big boards. Training: every international on ESPN's final board or
 NBADraft.net's final board for the 2009-2020 drafts (no D-I season that year or the one before, not G League), each
-scored on the FV his NBA career earned (peak XPM: best three seasons of .5 BPM + .5 DPM, shrunk to -2 by 500 minutes;
+scored on the FV his NBA career earned (peak ARKPM: best three seasons of .5 BPM + .5 DPM, shrunk to -2 by 500 minutes;
 the cuts are the college board's, data/cbb_fit.json xpmCuts; 20 = never played in the NBA). Live: the internationals
 on the current 2027 boards (scripts/data/cbb_boards/).
 

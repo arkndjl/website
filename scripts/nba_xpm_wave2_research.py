@@ -3,9 +3,9 @@
 """Research (Nov 4 2026, wave 2; pre-registered in fv/sweep-nov04/nba/prereg2.md), Holm over 2 tests:
 
 T1  3Y / 1Y: H5 = live H4 + max(0, proj - 3) x (age - 27), against H4 on the nba_proj3y_star_research.py harness.
-T2  XPM board shrink toward a reliability-weighted Marcel prior: mu = mu_role(MP) + r (prior - mu_role(MP)),
+T2  ARKPM board shrink toward a reliability-weighted Marcel prior: mu = mu_role(MP) + r (prior - mu_role(MP)),
     r = H / (H + h0), H = MP(S-1) + .5 MP(S-2); (h0, k) chosen on training seasons (nested leave one season out),
-    target = next-season raw XPM (250+ MP, weight min(MP, 2000)), as the Oct 31 shrink fit. Against shipped sxpm.
+    target = next-season raw ARKPM (250+ MP, weight min(MP, 2000)), as the Oct 31 shrink fit. Against shipped sxpm.
 
     python3 scripts/nba_xpm_wave2_research.py        # writes data/nba_xpm_wave2_research.json
 

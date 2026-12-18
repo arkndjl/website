@@ -1,5 +1,5 @@
 """P2 guard: winner log loss of the as-of award races (scripts/awards_asof.py nba_build, in-repo boxes 2019-2026, 'box'
-arm, same seeds) with the games-left rate on the Nov 4 shrink (live) and on the pXPM form.  -> p2b_awards_ll.json"""
+arm, same seeds) with the games-left rate on the Nov 4 shrink (live) and on the pARKPM form.  -> p2b_awards_ll.json"""
 import json, math, os, sys
 import numpy as np
 import common as C

@@ -132,7 +132,7 @@
         return c;
       }
       var kc = D.cols.filter(function (x) { return x.k === key; })[0];
-      // before: a column that sits ahead of the view's own (CBB: XPM before VORX, Noah Nov 28 2026)
+      // before: a column that sits ahead of the view's own (CBB: ARKPM before VORX, Noah Nov 28 2026)
       var bk = D.before && D.before[key], bc = bk && has(bk) ? D.cols.filter(function (x) { return x.k === bk; })[0] : null;
       if (bc) c.push(vc(bc));
       if (kc) c.push(vc(kc));
@@ -223,10 +223,10 @@
       count.textContent = (q ? list.length + ' of ' : '') + shown + ' players';
       pager.hidden = pages < 2; pageEl.textContent = page + 1; pagesEl.textContent = pages;
       var kl = (D.cols.filter(function (c) { return c.k === key; })[0] || {}).l || key;
-      var rx = has('xpm') && D.cols.filter(function (c) { return c.k === 'xpm'; })[0];   // NBA: XPM, O-XPM and D-XPM stand in for the pick on the GFX (only when the column is drawn: CBB true freshmen carry none before games)
+      var rx = has('xpm') && D.cols.filter(function (c) { return c.k === 'xpm'; })[0];   // NBA: ARKPM, O-ARKPM and D-ARKPM stand in for the pick on the GFX (only when the column is drawn: CBB true freshmen carry none before games)
       var lab = function (k) { return (D.cols.filter(function (c) { return c.k === k; })[0] || {}).l; };
-      var kx = key === 'xpm' ? [] : [kl];   // flat boards keep XPM ahead of the ranked number on the card too (Noah, Nov 28 2026: XPM before VORX)
-      var gc = rx ? ['RK', 'Player'].concat(D.flat ? [rx.l + '=XPM'].concat(kx) : kx.concat([rx.l + '=XPM']), [['oxpm', 'O-XPM'], ['dxpm', 'D-XPM']].filter(function (o) { return lab(o[0]) && o[0] !== key; }).map(function (o) { return lab(o[0]) + '=' + o[1]; })) : ['RK', 'Player', kl, 'Pos', 'Age'].concat(D.pre ? [D.pre.l, 'Δ'] : D.pfv ? [D.pfv.l] : []);
+      var kx = key === 'xpm' ? [] : [kl];   // flat boards keep ARKPM ahead of the ranked number on the card too (Noah, Nov 28 2026: ARKPM before VORX)
+      var gc = rx ? ['RK', 'Player'].concat(D.flat ? [rx.l + '=ARKPM'].concat(kx) : kx.concat([rx.l + '=ARKPM']), [['oxpm', 'O-ARKPM'], ['dxpm', 'D-ARKPM']].filter(function (o) { return lab(o[0]) && o[0] !== key; }).map(function (o) { return lab(o[0]) + '=' + o[1]; })) : ['RK', 'Player', kl, 'Pos', 'Age'].concat(D.pre ? [D.pre.l, 'Δ'] : D.pfv ? [D.pfv.l] : []);
       // gfx: the file names the GFX's columns after the view (CFB true freshmen: Stat+, xNIL), a dash where a row has none
       if (D.gfx) gc = ['RK', 'Player', kl].concat(D.gfx.filter(function (k) { return k !== key && has(k); }).map(lab).filter(Boolean));
       if (D.title === 'next up') {   // next up: age, best so far, then the current value and its ceiling (or the workload)
@@ -276,7 +276,7 @@
     // OVR on a pro board whose file has none (Noah, Nov 28 2026: an OVR column on every pro player board): the newest
     // season's rows through window.__arkOvr (ovrjs.html, the shared name key at the team), first among the columns after
     // the lead and its context; a player with no OVR shows a dash and sorts last
-    var OVRT = { nfl: 'pXP/60, one scale for every position', nba: 'pXPM', nhl: 'pWAR a 60 at starter TOI by F / D / G', soccer: 'p/90 put on a full season, big five' };
+    var OVRT = { nfl: 'pXP/60, one scale for every position', nba: 'pARKPM', nhl: 'pWAR a 60 at starter TOI by F / D / G', soccer: 'p/90 put on a full season, big five' };
     function ovrJoin() {
       var sp = win.dataset.sport;
       if (!OVRT[sp] || !window.__arkOvr || D.cols.some(function (c) { return c.k === 'ovr'; })) return;
@@ -290,7 +290,7 @@
     }
     // the minutes floor: a season can carry its own default (mdef: low early in a season, higher for a full one)
     function minDef() { if (D.min) { var m = season().mdef; bar.elements.min.value = String(m != null ? m : (D.min.def || 0)); } }
-    // qkey: with the qualified floor (min 'q') and no view picked, the board ranks by qkey (CBB: XPM), else by its key (VORX)
+    // qkey: with the qualified floor (min 'q') and no view picked, the board ranks by qkey (CBB: ARKPM), else by its key (VORX)
     function qView() { if (!D.qkey || picked) return; var q = bar.elements.min && bar.elements.min.value === 'q'; var v = q ? D.qkey : D.key; if (has(v) && v !== view) { view = v; sortKey = 'rk'; dir = 1; chips(); } }
     function update(ev) { page = 0; if (ev && ev.target === bar.elements.season) { if (season().key || D.seasons.some(function (x) { return x.key; })) view = season().key || D.key; fixView(); teams(); chips(); minDef(); } qView(); render(); }
     bar.addEventListener('input', update); bar.addEventListener('change', update);

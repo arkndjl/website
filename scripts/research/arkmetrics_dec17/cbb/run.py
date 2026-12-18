@@ -158,7 +158,7 @@ def main():
     B = {}
     for y in YEARS:
         B[y] = build(y); print(y, 'team-games', len(B[y]['S1']), 'who-sat-out rows', len(B[y]['W']), flush=True)
-    res = {'seasons': [YEARS[0], YEARS[-1]], 'note': 'no 2026-27 outcome read; Barttorvik game logs and team results, committed pXPM history'}
+    res = {'seasons': [YEARS[0], YEARS[-1]], 'note': 'no 2026-27 outcome read; Barttorvik game logs and team results, committed pARKPM history'}
 
     # ---- S1: single-game value against Game Score
     D1 = {y: B[y]['S1'] for y in YEARS}; cols = {'Game Score': 1, 'gVORX': 2, 'points': 3}
@@ -201,17 +201,17 @@ def main():
     res['who_sat_out'] = {
         'what': 'game adjusted efficiency minus the team season mean, on 5 x the sum of (game minutes share - season share) x rating; R2 held out a season at a time',
         'rows': int(sum(len(DW[y]) for y in YEARS)),
-        'offense': {'O-XPM (O-BPM split)': r2of(so['obpm']), 'O-GBPM': r2of(so['ogbpm']), 't_xpm_vs_gbpm': versus(so['obpm'], so['ogbpm'])[0], 'seasons_better': '%d/%d' % versus(so['obpm'], so['ogbpm'])[1:]},
-        'defense': {'D-XPM (D-BPM split)': r2of(sd['dbpm']), 'D-GBPM': r2of(sd['dgbpm']), 't_xpm_vs_gbpm': versus(sd['dbpm'], sd['dgbpm'])[0], 'seasons_better': '%d/%d' % versus(sd['dbpm'], sd['dgbpm'])[1:]},
-        'net': {'XPM (BPM split)': r2of(sn['flat']), 'GBPM': r2of(sn['gbpm']), 't_xpm_vs_gbpm': versus(sn['flat'], sn['gbpm'])[0], 'seasons_better': '%d/%d' % versus(sn['flat'], sn['gbpm'])[1:]}}
+        'offense': {'O-ARKPM (O-BPM split)': r2of(so['obpm']), 'O-GBPM': r2of(so['ogbpm']), 't_xpm_vs_gbpm': versus(so['obpm'], so['ogbpm'])[0], 'seasons_better': '%d/%d' % versus(so['obpm'], so['ogbpm'])[1:]},
+        'defense': {'D-ARKPM (D-BPM split)': r2of(sd['dbpm']), 'D-GBPM': r2of(sd['dgbpm']), 't_xpm_vs_gbpm': versus(sd['dbpm'], sd['dgbpm'])[0], 'seasons_better': '%d/%d' % versus(sd['dbpm'], sd['dgbpm'])[1:]},
+        'net': {'ARKPM (BPM split)': r2of(sn['flat']), 'GBPM': r2of(sn['gbpm']), 't_xpm_vs_gbpm': versus(sn['flat'], sn['gbpm'])[0], 'seasons_better': '%d/%d' % versus(sn['flat'], sn['gbpm'])[1:]}}
     # the same on each team's even games with the game-BPM halves rated on its odd games only (not pre-registered): a
     # season game BPM holds the team's result in the games he played, so on the full season it has seen the game it is scored on
     DE = {y: DW[y][DW[y][:, EV] > 0] for y in YEARS}
     eo = {m: loso(DE, 0, C[m], (2,)) for m in ('obpm', 'og_h')}; ed = {m: loso(DE, 1, C[m], (2,)) for m in ('dbpm', 'dg_h')}
     res['who_sat_out']['even_games_odd_ratings'] = {
         'note': 'not pre-registered; game-BPM halves from the odd games, scored on the even games',
-        'offense': {'O-XPM (O-BPM split)': r2of(eo['obpm']), 'O-GBPM odd games': r2of(eo['og_h']), 't_xpm_vs_gbpm': versus(eo['obpm'], eo['og_h'])[0], 'seasons_better': '%d/%d' % versus(eo['obpm'], eo['og_h'])[1:]},
-        'defense': {'D-XPM (D-BPM split)': r2of(ed['dbpm']), 'D-GBPM odd games': r2of(ed['dg_h']), 't_xpm_vs_gbpm': versus(ed['dbpm'], ed['dg_h'])[0], 'seasons_better': '%d/%d' % versus(ed['dbpm'], ed['dg_h'])[1:]}}
+        'offense': {'O-ARKPM (O-BPM split)': r2of(eo['obpm']), 'O-GBPM odd games': r2of(eo['og_h']), 't_xpm_vs_gbpm': versus(eo['obpm'], eo['og_h'])[0], 'seasons_better': '%d/%d' % versus(eo['obpm'], eo['og_h'])[1:]},
+        'defense': {'D-ARKPM (D-BPM split)': r2of(ed['dbpm']), 'D-GBPM odd games': r2of(ed['dg_h']), 't_xpm_vs_gbpm': versus(ed['dbpm'], ed['dg_h'])[0], 'seasons_better': '%d/%d' % versus(ed['dbpm'], ed['dg_h'])[1:]}}
     print('who sat out', json.dumps(res['who_sat_out']), flush=True)
 
     # guard: next-season team side from this season's value x next season's minutes share
@@ -250,7 +250,7 @@ def main():
                  'guard_next_season_net_r2': {'flat': r2n(Qf, 'n'), 'minutes': r2n(Qm, 'n'), 't': gt[0]}, 'pass': bool(t <= -2 and k > n - k)}
     print('S2', json.dumps(res['S2'])); print('S3', json.dumps(res['S3']), flush=True)
 
-    # ---- P1: a top-end term on pXPM (board form), walking forward on the committed history
+    # ---- P1: a top-end term on pARKPM (board form), walking forward on the committed history
     rows = defaultdict(list)
     for key, v in H['rows'].items():
         pid, y = key.split('|'); y = int(y); nx = H['rows'].get(f'{pid}|{y + 1}')
@@ -266,14 +266,14 @@ def main():
             b = fit(top); Xh = np.column_stack([np.ones(len(te)), te[:, 0]] + ([te[:, 0] * np.abs(te[:, 0])] if top else [])); p = Xh @ b
             sse[nm][n] = float((te[:, 2] * (te[:, 1] - p) ** 2).sum() / te[:, 2].sum())
             if top: bs.append(float(b[2]))
-            num, den = defaultdict(float), defaultdict(float)      # guard: the team's returners, minutes weighted, against their rXPM next season
+            num, den = defaultdict(float), defaultdict(float)      # guard: the team's returners, minutes weighted, against their rARKPM next season
             for (px, yv, e, pid), ph in zip(rows[n], p):
                 t = WHO.get((pid, n + 1))
                 if t: num[t] += e * ph; den[t] += e; num[('y', t)] += e * yv
             ts = [t for t in den if den[t] >= 1000]
             team[nm].append(float(np.corrcoef([num[t] / den[t] for t in ts], [num[('y', t)] / den[t] for t in ts])[0, 1] ** 2))
     d = [sse['top'][n] - sse['base'][n] for n in sse['base']]; t, k, n_ = paired(d); gt = paired([a - b for a, b in zip(team['base'], team['top'])])
-    res['P1'] = {'what': 'pXPM board form + b x P x |P| against pXPM recalibrated the same way, next-season rXPM of 200+ minute returners, origins 2012-2025',
+    res['P1'] = {'what': 'pARKPM board form + b x P x |P| against pARKPM recalibrated the same way, next-season rARKPM of 200+ minute returners, origins 2012-2025',
                  'before_rmse': round(math.sqrt(np.mean(list(sse['base'].values()))), 4), 'after_rmse': round(math.sqrt(np.mean(list(sse['top'].values()))), 4),
                  't': t, 'seasons_better': f'{k}/{n_}', 'b_mean': round(float(np.mean(bs)), 4), 'pairs': int(sum(len(rows[n]) for n in range(2012, 2026))),
                  'guard_team_returners_r2': {'base': round(float(np.mean(team['base'])), 4), 'top': round(float(np.mean(team['top'])), 4), 't': gt[0]},

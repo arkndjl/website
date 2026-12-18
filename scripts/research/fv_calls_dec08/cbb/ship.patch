@@ -49,10 +49,10 @@
  
  def team_key(s):
 @@ -154,6 +159,8 @@
-         # each NBA season's shrunk XPM by year, for a common-horizon outcome (cbb_fit: best 3 of the first six seasons)
+         # each NBA season's shrunk ARKPM by year, for a common-horizon outcome (cbb_fit: best 3 of the first six seasons)
          o['xs'] = [[s['year'], round((s['mp'] * (0.5 * s['bpm'] + 0.5 * dy_[s['year']] if s['year'] in dy_ else s['bpm']) + 500 * -2.0) / (s['mp'] + 500), 2)]
                     for s in sorted(ss, key=lambda s: s['year']) if s['bpm'] is not None]
-+        # games by NBA season, so the games floor can be read on the same horizon as the XPM peak (cbb_fit.games_h)
++        # games by NBA season, so the games floor can be read on the same horizon as the ARKPM peak (cbb_fit.games_h)
 +        o['gy'] = [[s['year'], int(s['g'] or 0)] for s in sorted(ss, key=lambda s: s['year'])]
          o['fv'], o['role'] = tier(o)
          c['nba'] = o
@@ -72,7 +72,7 @@
 @@ -11,9 +11,10 @@
  sources, so the newcomer model doesn't use it either).
  
- Outcome: the realized FV of the career on peak XPM (50/50 BPM and DPM, best three NBA seasons; see xpm_scale: each FV
+ Outcome: the realized FV of the career on peak ARKPM (50/50 BPM and DPM, best three NBA seasons; see xpm_scale: each FV
 -starts where as many careers reached as reached the matching cbb_link.py TIERS role; 20 = non-NBA). Training boards are
 +starts where as many careers reached as reached the matching cbb_link.py TIERS role; 20 = non-NBA or under 50 NBA
 +games, the floor of Dec 8 2026, cbb_link.NBA_MIN_G). Training boards are
@@ -101,11 +101,11 @@
 +
 +
  def xpm_scale(careers):
-     """the 20-80 scale on NBA impact: FV t starts at the peak XPM that as many careers reached as reached role tier t
+     """the 20-80 scale on NBA impact: FV t starts at the peak ARKPM that as many careers reached as reached role tier t
      (cbb_link TIERS: as many 80s as 3x All-NBA careers, as many 45s as two-year starters). The scarcity of each grade
--    stays the role ladder's, the order inside it is XPM. Between cut points the FV runs linear in XPM; 20 = non-NBA."""
-+    stays the role ladder's, the order inside it is XPM. Between cut points the FV runs linear in XPM; 20 = non-NBA or
-+    a career under the games floor (in_nba), whose XPM is not ranked."""
+-    stays the role ladder's, the order inside it is ARKPM. Between cut points the FV runs linear in ARKPM; 20 = non-NBA."""
++    stays the role ladder's, the order inside it is ARKPM. Between cut points the FV runs linear in ARKPM; 20 = non-NBA or
++    a career under the games floor (in_nba), whose ARKPM is not ranked."""
      cs = [c for c in careers if c['last'] in SCALE_CLASSES]
 -    nba = sorted((c['nba']['peakXpm'] for c in cs if c['nba']['games'] >= 1 and c['nba']['peakXpm'] is not None), reverse=True)
 +    nba = sorted((c['nba']['peakXpm'] for c in cs if in_nba(c) and c['nba']['peakXpm'] is not None), reverse=True)
@@ -123,7 +123,7 @@
 +
 +
 +def floor_h(careers, H):
-+    """the games floor on an H-season horizon, by the rule scale_h uses for the XPM cuts: the games count that as many
++    """the games floor on an H-season horizon, by the rule scale_h uses for the ARKPM cuts: the games count that as many
 +    2008-16 exits reached in their first H NBA seasons as reached NBA_MIN_G over the whole career (the largest such
 +    count), so a career that has had three seasons is held to the three-season equivalent of the floor, not to games
 +    it has not had time to play"""
@@ -134,7 +134,7 @@
 +
 +
 +def peak_h(c, H, G=None):
-     """best 3 of the career's first H NBA seasons after college (each season's XPM shrunk to -2 by 500 MP, padded at
+     """best 3 of the career's first H NBA seasons after college (each season's ARKPM shrunk to -2 by 500 MP, padded at
 -    -2.5), None for no NBA games"""
 -    if c['nba']['games'] < 1: return None
 +    -2.5), None for a career under the games floor on that horizon (G = floor_h; the whole-career floor without it)"""
@@ -259,7 +259,7 @@
          by[(D.norm(r['name']), r['pid'])].append((int(r['year']), mp, v))
      ts = sorted(int(k) for k in cuts)
 +    # the bottom rung's games floor (Noah, Dec 8 2026; cbb_link.NBA_MIN_G): a career under 50 NBA games is a 20, as on
-+    # the college board. Games come from the kit's Basketball-Reference season table (same ids as the XPM set)
++    # the college board. Games come from the kit's Basketball-Reference season table (same ids as the ARKPM set)
 +    gm = defaultdict(float)
 +    for s in json.load(open(NBA_GAMES)): gm[s['bref']] += s['g'] or 0
      out = {}
@@ -273,7 +273,7 @@
 @@ -39,7 +39,7 @@
  
  def peak_h(c, H):
-     """best 3 of the career's first H NBA seasons after college (shrunk XPM, padded at -2.5); None if no NBA games"""
+     """best 3 of the career's first H NBA seasons after college (shrunk ARKPM, padded at -2.5); None if no NBA games"""
 -    if c['nba']['games'] < 1: return None
 +    if not F.in_nba(c): return None   # the games floor of Dec 8 2026 (cbb_fit.in_nba; the live outcome reads it by horizon, cbb_fit.floor_h)
      v = sorted((x for y, x in c['nba'].get('xs', []) if c['last'] < y <= c['last'] + H), reverse=True) + [-2.5] * 3
@@ -383,8 +383,8 @@
    };
    var TIP = {
      cfb: 'Outcome tiers on the FV scale by NFL AV a season over his first NFL years (30 = 0.4, 40 = 1.7, 50 = 3.7, 60+ = 5.0 or more). Odds from the 2020-24 drafts: what players graded like him became, with a wider spread a year or more before the draft, for walk-ons and for prospects on the consensus boards. The FV is the mean of these odds, stretched above the board\'s top few a season so an 80 comes about once every five seasons. Held out by draft class.',
--    cbb: 'Outcome tiers on the FV scale by peak NBA XPM (30 = reached the NBA, 40 = rotation, 50 = 4+ seasons as a starter, 60 = 2+ All-Star). Odds from the 2010-16 preseason boards: what players graded like him became, a little tighter for seniors. The FV is the mean of these odds, stretched above the board\'s top few a season so an 80 comes about once every five seasons. Held out by player.'
-+    cbb: 'Outcome tiers on the FV scale by peak NBA XPM (30 = 50+ NBA games, 40 = rotation, 50 = 4+ seasons as a starter, 60 = 2+ All-Star). Odds from the 2010-16 preseason boards: what players graded like him became, a little tighter for seniors. The FV is the mean of these odds, stretched above the board\'s top few a season so an 80 comes about once every five seasons. Held out by player.'
+-    cbb: 'Outcome tiers on the FV scale by peak NBA ARKPM (30 = reached the NBA, 40 = rotation, 50 = 4+ seasons as a starter, 60 = 2+ All-Star). Odds from the 2010-16 preseason boards: what players graded like him became, a little tighter for seniors. The FV is the mean of these odds, stretched above the board\'s top few a season so an 80 comes about once every five seasons. Held out by player.'
++    cbb: 'Outcome tiers on the FV scale by peak NBA ARKPM (30 = 50+ NBA games, 40 = rotation, 50 = 4+ seasons as a starter, 60 = 2+ All-Star). Odds from the 2010-16 preseason boards: what players graded like him became, a little tighter for seniors. The FV is the mean of these odds, stretched above the board\'s top few a season so an 80 comes about once every five seasons. Held out by player.'
    };
    function pc(x) { return x < 0.005 ? '&lt;1%' : x > 0.995 ? '&gt;99%' : Math.round(x * 100) + '%'; }
    return function (d, sport) {

@@ -1,8 +1,8 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """FV against OVR (Nov 28 2026): does a rookie's draft-year FV line up with the OVR he reaches as a pro, and does an OVR
 target say anything the FV outcome ladder does not? NBA only: the one league with FV on file for past rookies
-(static/data/rookies/nba.json pfv, the draft-year CBB board) and OVR for past seasons (pXPM by season).
-  outcome  OVR at the end of his third NBA season (pXPM -> OVR on today's points); out of the league = below every OVR
+(static/data/rookies/nba.json pfv, the draft-year CBB board) and OVR for past seasons (pARKPM by season).
+  outcome  OVR at the end of his third NBA season (pARKPM -> OVR on today's points); out of the league = below every OVR
   tests    Spearman r of FV with the outcome; mean outcome by FV band; FV vs the pre-draft rank (preL) on the same rows
 python3 scripts/research/ovr_nov28/fv_anchor.py -> research/ovr_research.json 'fvAnchor'"""
 import json, os, statistics as st, sys

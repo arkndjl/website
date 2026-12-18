@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rXPM round 3 amendment 4: team anchors W1 (wins mix) and W2 (capped game margins) on BPM. python3 rxpm9.py -> rxpm9.json"""
+"""rARKPM round 3 amendment 4: team anchors W1 (wins mix) and W2 (capped game margins) on BPM. python3 rxpm9.py -> rxpm9.json"""
 import json, math, os, pickle, sys
 from collections import defaultdict
 import numpy as np

@@ -1,9 +1,9 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""OVR tiebreakers (Nov 28 2026, Noah: "better tiebreakers for players at the same overall (current XPM, maybe?)"). Within a
+"""OVR tiebreakers (Nov 28 2026, Noah: "better tiebreakers for players at the same overall (current ARKPM, maybe?)"). Within a
 season, players one OVR point or less apart (P gap under (a - s) / 6, the scale's anchors drawn in P units that season) are a
 tie on the board. For each tied pair, which order names the player with more value next season ((Y - repl) x Yn)?
   ovr      the unrounded grade (P, the predictive rate)
-  now      this season's descriptive rate (NBA XPM, NHL WAR a 60, soccer SV a 90)
+  now      this season's descriptive rate (NBA ARKPM, NHL WAR a 60, soccer SV a 90)
   sample   this season's minutes / TOI
 Share of tied pairs each orders right, by season; paired t of now and sample against ovr. Top 4 x teams + 50 players a season,
 qualified only (round3's minimums). python3 scripts/research/ovr_nov28/tiebreak.py -> research/ovr_research.json 'tiebreak'"""

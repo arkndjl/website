@@ -431,7 +431,7 @@ function candRaw(r, by, hist, rc, rl, n, sch, s, h0, tg) {
   o.hsLrk = rc?.rank ? -Math.log(rc.rank) : -Math.log(4000);
   o.hsXprod = (rc ? (rc.rating - 0.86) / 0.04 : -1.5) * r._z;
   o.young1 = rc && s - rc.y + 1 <= 2 ? r._z : 0;
-  // Dec 7 2026 (scripts/research/cbb_pxpm_age_dec07, the CBB pXPM x age test carried across): production x years under
+  // Dec 7 2026 (scripts/research/cbb_pxpm_age_dec07, the CBB pARKPM x age test carried across): production x years under
   // the age pivot on the board's own age estimate (17.9 + years on campus), and production x years past the third
   const yrs = rc ? s - rc.y + 1 : hist.length;
   o.zXage = r._z * (21.0 - (17.9 + yrs));

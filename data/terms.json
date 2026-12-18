@@ -61,7 +61,7 @@
   "RATING": "RTG",
   "Rating": "RTG",
   "D-I%": "D-1%",
-  "XPM 3Y": "3Y XPM",
+  "ARKPM 3Y": "3Y ARKPM",
   "VORX 3Y": "VORX",
   "G-XG": "G-xG",
   "Kelly%": "Kelly %",
@@ -85,7 +85,22 @@
   "Entry %": "Entry%",
   "Clutch %": "Clutch%",
   "UD/R": "UDR",
-  "Δ Rk": "Δ IND"
+  "Δ Rk": "Δ IND",
+  "XPM": "ARKPM",
+  "rXPM": "rARKPM",
+  "pXPM": "pARKPM",
+  "xXPM": "xARKPM",
+  "O-XPM": "O-ARKPM",
+  "D-XPM": "D-ARKPM",
+  "pO-XPM": "pO-ARKPM",
+  "pD-XPM": "pD-ARKPM",
+  "O-PXPM": "O-PARKPM",
+  "D-PXPM": "D-PARKPM",
+  "AXPM": "AARKPM",
+  "1Y XPM": "1Y ARKPM",
+  "3Y XPM": "3Y ARKPM",
+  "XPM (proj)": "ARKPM (proj)",
+  "XPM 3Y": "3Y ARKPM"
  },
  "terms": {
   "FV": {
@@ -272,7 +287,7 @@
    "inline": true,
    "by": {
     "college-basketball": {
-     "d": "His XPM against his position. 100 is average and 25 points is one standard deviation.",
+     "d": "His ARKPM against his position. 100 is average and 25 points is one standard deviation.",
      "g": "Stat+ (CBB)"
     }
    }
@@ -295,117 +310,117 @@
    "g": "xNIL / yNIL / zNIL",
    "inline": true
   },
-  "XPM": {
-   "n": "Cross Plus-Minus",
+  "ARKPM": {
+   "n": "ARK Plus-Minus",
    "d": "Points per 100 possessions he adds over an average player.",
-   "g": "XPM",
+   "g": "ARKPM",
    "inline": true,
    "by": {
     "college-basketball": {
      "d": "Points per 100 possessions he adds over an average D-I player.",
-     "g": "rXPM (CBB)"
+     "g": "rARKPM (CBB)"
     }
    }
   },
-  "rXPM": {
-   "n": "Cross Plus-Minus",
-   "d": "XPM for the season as played. It is the same number as XPM.",
-   "g": "XPM",
+  "rARKPM": {
+   "n": "ARK Plus-Minus",
+   "d": "ARKPM for the season as played. It is the same number as ARKPM.",
+   "g": "ARKPM",
    "inline": true,
    "by": {
     "college-basketball": {
-     "g": "rXPM (CBB)"
+     "g": "rARKPM (CBB)"
     }
    }
   },
-  "pXPM": {
-   "n": "Predictive XPM",
-   "d": "His projected XPM for next season, from three seasons shrunk and aged. The NBA board shows an 80% range for next season under it.",
-   "g": "pXPM (predictive XPM)",
+  "pARKPM": {
+   "n": "Predictive ARKPM",
+   "d": "His projected ARKPM for next season, from three seasons shrunk and aged. The NBA board shows an 80% range for next season under it.",
+   "g": "pARKPM (predictive ARKPM)",
    "inline": true,
    "by": {
     "college-basketball": {
-     "d": "His projected XPM, from three seasons of box lines plus team and recruit rating.",
-     "g": "pXPM (CBB)"
+     "d": "His projected ARKPM, from three seasons of box lines plus team and recruit rating.",
+     "g": "pARKPM (CBB)"
     }
    }
   },
-  "xXPM": {
-   "n": "Expected XPM",
-   "d": "The XPM I project for him, freshmen and transfers included.",
-   "g": "xXPM",
+  "xARKPM": {
+   "n": "Expected ARKPM",
+   "d": "The ARKPM I project for him, freshmen and transfers included.",
+   "g": "xARKPM",
    "inline": true,
    "by": {
     "nba": {
-     "d": "The NBA XPM I expect from him over the next three seasons if he plays.",
+     "d": "The NBA ARKPM I expect from him over the next three seasons if he plays.",
      "g": "G League NBA% / 500% / xVORX"
     }
    }
   },
-  "O-XPM": {
-   "n": "Offensive XPM",
-   "d": "The offensive half of his XPM.",
-   "g": "O-XPM (NBA)",
+  "O-ARKPM": {
+   "n": "Offensive ARKPM",
+   "d": "The offensive half of his ARKPM.",
+   "g": "O-ARKPM (NBA)",
    "by": {
     "college-basketball": {
-     "g": "O-XPM (CBB)"
+     "g": "O-ARKPM (CBB)"
     }
    }
   },
-  "D-XPM": {
-   "n": "Defensive XPM",
-   "d": "The defensive half of his XPM.",
-   "g": "D-XPM (NBA)",
+  "D-ARKPM": {
+   "n": "Defensive ARKPM",
+   "d": "The defensive half of his ARKPM.",
+   "g": "D-ARKPM (NBA)",
    "by": {
     "college-basketball": {
-     "g": "D-XPM (CBB)"
+     "g": "D-ARKPM (CBB)"
     }
    }
   },
-  "pO-XPM": {
-   "n": "Predictive offensive XPM",
-   "d": "The offensive half of his projected XPM for next season.",
-   "g": "pXPM (predictive XPM)"
+  "pO-ARKPM": {
+   "n": "Predictive offensive ARKPM",
+   "d": "The offensive half of his projected ARKPM for next season.",
+   "g": "pARKPM (predictive ARKPM)"
   },
-  "pD-XPM": {
-   "n": "Predictive defensive XPM",
-   "d": "The defensive half of his projected XPM for next season.",
-   "g": "pXPM (predictive XPM)"
+  "pD-ARKPM": {
+   "n": "Predictive defensive ARKPM",
+   "d": "The defensive half of his projected ARKPM for next season.",
+   "g": "pARKPM (predictive ARKPM)"
   },
   "XV/17": {
    "n": "XV per 17 games",
    "d": "His XV at a full-season pace.",
    "g": "XV"
   },
-  "O-PXPM": {
-   "n": "Offensive pXPM",
-   "d": "The offensive half of his projected XPM.",
-   "g": "pXPM (CBB)"
+  "O-PARKPM": {
+   "n": "Offensive pARKPM",
+   "d": "The offensive half of his projected ARKPM.",
+   "g": "pARKPM (CBB)"
   },
-  "D-PXPM": {
-   "n": "Defensive pXPM",
-   "d": "The defensive half of his projected XPM.",
-   "g": "pXPM (CBB)"
+  "D-PARKPM": {
+   "n": "Defensive pARKPM",
+   "d": "The defensive half of his projected ARKPM.",
+   "g": "pARKPM (CBB)"
   },
-  "AXPM": {
-   "n": "Age-adjusted XPM",
-   "d": "XPM with a credit for being young, since young players keep improving.",
-   "g": "aXPM (NBA rookies)"
+  "AARKPM": {
+   "n": "Age-adjusted ARKPM",
+   "d": "ARKPM with a credit for being young, since young players keep improving.",
+   "g": "aARKPM (NBA rookies)"
   },
-  "1Y XPM": {
-   "n": "One-year XPM",
-   "d": "His projected XPM next season, given he plays.",
-   "g": "1Y / 3Y XPM"
+  "1Y ARKPM": {
+   "n": "One-year ARKPM",
+   "d": "His projected ARKPM next season, given he plays.",
+   "g": "1Y / 3Y ARKPM"
   },
-  "3Y XPM": {
-   "n": "Three-year XPM",
-   "d": "His projected XPM over the next three seasons.",
-   "g": "1Y / 3Y XPM"
+  "3Y ARKPM": {
+   "n": "Three-year ARKPM",
+   "d": "His projected ARKPM over the next three seasons.",
+   "g": "1Y / 3Y ARKPM"
   },
-  "XPM (proj)": {
-   "n": "Projected XPM",
-   "d": "His XPM to date blended with his preseason prior by minutes.",
-   "g": "XPM (proj)"
+  "ARKPM (proj)": {
+   "n": "Projected ARKPM",
+   "d": "His ARKPM to date blended with his preseason prior by minutes.",
+   "g": "ARKPM (proj)"
   },
   "1Y": {
    "n": "One-year projection",
@@ -413,7 +428,7 @@
    "g": "P20 / P50 / P80 projections",
    "by": {
     "nba": {
-     "g": "1Y / 3Y XPM"
+     "g": "1Y / 3Y ARKPM"
     },
     "nhl": {
      "g": "Exit hurdle (NHL / NBA 3Y)"
@@ -437,7 +452,7 @@
    "g": "Exit hurdle (NHL / NBA 3Y)",
    "by": {
     "nba": {
-     "g": "1Y / 3Y XPM"
+     "g": "1Y / 3Y ARKPM"
     },
     "nfl": {
      "g": "NFL WAR"
@@ -449,13 +464,13 @@
    }
   },
   "VORX": {
-   "n": "Value Over Replacement XPM",
-   "d": "The wins he adds over a replacement player, from XPM and minutes.",
+   "n": "Value Over Replacement ARKPM",
+   "d": "The wins he adds over a replacement player, from ARKPM and minutes.",
    "g": "VORX",
    "inline": true,
    "by": {
     "college-basketball": {
-     "d": "The wins he adds over a replacement D-I player, from XPM and minutes.",
+     "d": "The wins he adds over a replacement D-I player, from ARKPM and minutes.",
      "g": "CBB VORX / WAA"
     }
    }
@@ -468,22 +483,22 @@
   "BPM": {
    "n": "Box Plus-Minus",
    "d": "Points per 100 possessions over an average player, estimated from the box score.",
-   "g": "XPM",
+   "g": "ARKPM",
    "by": {
     "college-basketball": {
-     "g": "rXPM (CBB)"
+     "g": "rARKPM (CBB)"
     }
    }
   },
   "GBPM": {
    "n": "Game BPM",
    "d": "Barttorvik's BPM for a single game.",
-   "g": "rXPM (CBB)"
+   "g": "rARKPM (CBB)"
   },
   "DPM": {
    "n": "Daily Plus-Minus",
-   "d": "databallr's plus-minus, one of the two halves of XPM.",
-   "g": "XPM"
+   "d": "databallr's plus-minus, one of the two halves of ARKPM.",
+   "g": "ARKPM"
   },
   "MD": {
    "n": "Matchup Difficulty",
@@ -1449,9 +1464,9 @@
     },
     {
      "m": "xpm",
-     "n": "Projected XPM",
-     "d": "His XPM to date blended with his preseason prior by minutes.",
-     "g": "XPM (proj)"
+     "n": "Projected ARKPM",
+     "d": "His ARKPM to date blended with his preseason prior by minutes.",
+     "g": "ARKPM (proj)"
     },
     {
      "m": "score|goals",

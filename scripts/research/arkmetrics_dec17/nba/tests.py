@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""ARKMETRICS audit, NBA (Dec 17 2026): T1-T4 of prereg.md on the pXPM harness (scripts/nba_pxpm_research.py).
+"""ARKMETRICS audit, NBA (Dec 17 2026): T1-T4 of prereg.md on the pARKPM harness (scripts/nba_pxpm_research.py).
 
-  T1  pXPM with three-point luck taken out of the offensive read
-  T2  pXPM's defensive read with the opponents' three-point luck taken out of the team anchor
-  T3  O-XPM's team adjustment handed out by usage (and, beside it, a share of the adjustment kept)
-  T4  pXPM interval: a spread by sample against one spread for everyone
+  T1  pARKPM with three-point luck taken out of the offensive read
+  T2  pARKPM's defensive read with the opponents' three-point luck taken out of the team anchor
+  T3  O-ARKPM's team adjustment handed out by usage (and, beside it, a share of the adjustment kept)
+  T4  pARKPM interval: a spread by sample against one spread for everyone
 Every setting is picked leaving one season pair out. No 2026-27 file is read (R.S stops at 2026).
   python3 scripts/research/arkmetrics_dec17/nba/tests.py [/mnt/project-files] -> t1_t4.json"""
 import json, math, os, re, sys
@@ -49,9 +49,9 @@ def side_rows(vals, n, sd):
     return [(rows[t], SIDE[sd][(n + 1, t)]) for t in rows if (n + 1, t) in SIDE[sd]]
 
 
-# ---- pXPM rebuilt from the season files (nba_xpm.pxpm), with a hook on each season's offensive and defensive read
+# ---- pARKPM rebuilt from the season files (nba_xpm.pxpm), with a hook on each season's offensive and defensive read
 def pxpm(n, fo=None, fd=None, sides=False):
-    """pid -> pXPM of season n, unrounded. fo / fd(season, pid, row) -> the O / D read of that season's row"""
+    """pid -> pARKPM of season n, unrounded. fo / fd(season, pid, row) -> the O / D read of that season's row"""
     fo = fo or (lambda y, pid, p: p['oxpm']); fd = fd or (lambda y, pid, p: X.dboard(p))
     g = R.S[n]['g']; cv = R.CV[n]; out = {}
     for pid, p in R.S[n]['p'].items():
@@ -201,9 +201,9 @@ def t2():
     return res
 
 
-# ---- T3: O-XPM's team adjustment by usage
+# ---- T3: O-ARKPM's team adjustment by usage
 def oxpm_adj(y, g=0.0, s=1.0):
-    """pid -> O-XPM of season y with the team adjustment handed out by (usage / team mean)^g, a share s of it kept"""
+    """pid -> O-ARKPM of season y with the team adjustment handed out by (usage / team mean)^g, a share s of it kept"""
     P = R.S[y]['p']; d = ST[ST.year == y]; lo = LG.o[y]
     usg = {}; st = {}
     for r in d.itertuples():
@@ -259,7 +259,7 @@ def t3():
     return res
 
 
-# ---- T4: pXPM interval by sample
+# ---- T4: pARKPM interval by sample
 def t4():
     V = {n: pxpm(n) for n in PAIRS}; D = {}
     for n in PAIRS:

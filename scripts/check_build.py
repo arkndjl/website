@@ -127,7 +127,7 @@ def check_charts():
 
 def check_arkmetrics():
     """Process > Applying ARKMETRICS (scripts/arkmetrics.py) and the two tests added with it on Dec 17 2026: the registry's
-    shape, the pXPM range file (scripts/nba_pxpm_interval.py) and CFB WAB (scripts/cfb_wab.py)"""
+    shape, the pARKPM range file (scripts/nba_pxpm_interval.py) and CFB WAB (scripts/cfb_wab.py)"""
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
     errs, warns = [], []
     try:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""School development (scripts/school_dev.py, CBB): the college outcomes on rXPM in place of BPM.
+"""School development (scripts/school_dev.py, CBB): the college outcomes on rARKPM in place of BPM.
   col: peak minutes share x (rate + 3)+ over his first four seasons;  rate: minutes-weighted rate over those seasons.
 Same out-of-sample tests (rolling: effects from earlier classes scored on class t; odd / even class reliability).
 A descriptive outcome passes when a school's past effect predicts its next classes better: rolling held-out MSE gain, slope t,
@@ -21,9 +21,9 @@ for r in D['recruits']:
     for y, v in (r.get('col') or {}).items():
         x = X.get((r['cls'], r['rk'], int(y), v[2])); tot += 1; miss += x is None
         v.append(x if x is not None else v[2])
-print('college seasons', tot, 'without rXPM', miss)
+print('college seasons', tot, 'without rARKPM', miss)
 out = {}
-for lab, ix in (('BPM', 2), ('rXPM', 3)):
+for lab, ix in (('BPM', 2), ('rARKPM', 3)):
     import io
     _gz = SD.gzip.open
     class F:

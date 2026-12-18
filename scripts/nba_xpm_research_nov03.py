@@ -1,8 +1,8 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""NBA XPM / VORX staple audit (Nov 3 2026) -> data/nba_xpm_research_nov03.json. Research only.
+"""NBA ARKPM / VORX staple audit (Nov 3 2026) -> data/nba_xpm_research_nov03.json. Research only.
 
 Pre-registered (written before any run):
-  C1  one DPM weight w (XPM = w DPM + (1-w) BPM, both sides), grid 0..1 by .1, picked on training seasons only
+  C1  one DPM weight w (ARKPM = w DPM + (1-w) BPM, both sides), grid 0..1 by .1, picked on training seasons only
       (inner leave-one-season-out inside each outer training set).
   C2  separate O and D DPM weights (wo, wd), same grid and nesting.
   C3  shrunk sxpm (board column) in place of raw xpm as the prior-season value.
@@ -191,7 +191,7 @@ for k, v in res['candidates'].items():
     v['holm_p'] = holm[k]; v['pass'] = bool(holm[k] < .05 and maj and v['fwd']['t'] < 0 and v['loso']['t'] < 0)
 
 # Audit: VORX constants, same season (VORX is descriptive): W% = a + k x team sum((xpm - r) x mp) / team mp x 5 ... fit
-# k as W% per point of minutes-weighted team XPM; r from the intercept (a = .5 at league-average team).
+# k as W% per point of minutes-weighted team ARKPM; r from the intercept (a = .5 at league-average team).
 A = V.merge(ST[['year', 'pid', 'tm', 'mp']].rename(columns={'mp': 'smp'}), on=['year', 'pid'])
 A = A[A.xpm.notna()]
 A['wx'] = A.xpm * A.smp

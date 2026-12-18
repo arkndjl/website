@@ -57,7 +57,7 @@ jobs:
           python3 scripts/rotowire_moves.py --calls 20
           python3 scripts/roster_audit.py
           python3 scripts/transactions.py
-          python3 scripts/transaction_values.py   # each row's FV / WAR / XPM / GAR, recruit ARK stars
+          python3 scripts/transaction_values.py   # each row's FV / WAR / ARKPM / GAR, recruit ARK stars
       # NBA and NFL player props (Novig, DraftKings through ESPN), NFL first-half lines and team totals, and the paper
       # books (scripts/props_snap.py, scripts/props_paper.py, scripts/nfl_props_paper.py)
       - name: Props snapshot and paper book

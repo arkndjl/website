@@ -9,9 +9,9 @@
 Every test is walk-forward: an input for game g uses only stints of games before g (in-season) or of earlier seasons.
 (a) prior on/off: each player's on-off net per 100 (on court minus off court, his team, garbage time out) over the two
     seasons before (older at half weight), possession-weighted and shrunk to 0 with n0 possessions, then mixed into the
-    shipped player value (XPM two seasons + ARC .25) at weight oow on the XPM prior's scale (as arc_blend).
+    shipped player value (ARKPM two seasons + ARC .25) at weight oow on the ARKPM prior's scale (as arc_blend).
 (b) in-season on/off: after each game a player's value is (opening value x K + m(on-off to date) x possessions) /
-    (K + possessions); m maps on-off to the value scale by last season's regression of XPM on on-off.
+    (K + possessions); m maps on-off to the value scale by last season's regression of ARKPM on on-off.
 (c) lineup familiarity: tonight's expected minutes (role minutes x play chance, as 'lin') weighted by how much each pair
     has played together (shared minutes this season and last at half, capped at 150) and the share from players with
     fewer than 5 games for this team this season ('newrot'), home minus away, as margin terms.
@@ -125,7 +125,7 @@ def onoff_blend(S, names, val, w, n0=3000.0, skip=()):
 
 # ------------------------------------------------------------------ team-season forward test
 def team_test():
-    """prior values x actual minutes -> team net per 100 (season), base (shipped XPM two seasons + ARC .25) vs + on/off"""
+    """prior values x actual minutes -> team net per 100 (season), base (shipped ARKPM two seasons + ARC .25) vs + on/off"""
     import harness as H
     G, names = N.load_hist()
     F = json.load(open(N.FIT))
@@ -220,7 +220,7 @@ class LModel(N.Model):
         if self.iok:
             self.val0 = dict(self.val)
             self.ion, self.tot = {}, defaultdict(lambda: [0.0, 0.0])
-            # m(on-off): last season's XPM on its on/off, players with 1,000+ possessions (descriptive, S-1 only)
+            # m(on-off): last season's ARKPM on its on/off, players with 1,000+ possessions (descriptive, S-1 only)
             oo = onoff_season(S - 1)
             xs, ys = [], []
             for pid, nm in self.names.items():

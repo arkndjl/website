@@ -150,7 +150,7 @@ def cbb(ix):
 
 
 PRO = {'nfl': ('arkboard-nfl', 'WAR leaders', 'static/data/nfl-war.json', 't', 'war'),
-       'nba': ('arkboard-nba', 'VORX/XPM leaders', None, 'tm', 'vorx'),
+       'nba': ('arkboard-nba', 'VORX/ARKPM leaders', None, 'tm', 'vorx'),
        'nhl': ('arkboard-nhl', 'WAR leaders', None, 'tm', 'war')}
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Next, in-season grid (scripts/cbb_next_research.py partial: leave one season out at each season share f, seasons 2015-25).
-Target = next-season value on rXPM, (rXPM + 1.4) x min%. History input: last season's 3-year BPM (shipped) | last season's
-pXPM board form (point in time).  -> next_inseason.json"""
+Target = next-season value on rARKPM, (rARKPM + 1.4) x min%. History input: last season's 3-year BPM (shipped) | last season's
+pARKPM board form (point in time).  -> next_inseason.json"""
 import gzip, json, os, sys
 import numpy as np
 import common as C

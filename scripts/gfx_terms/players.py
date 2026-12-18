@@ -353,7 +353,7 @@ def exit_hurdle(h):
         'ab': '3Y', 'stands': 'exit hurdle · NHL, NBA three-year value',
         'what': 'The three-year projection is the chance he plays in the next three seasons times his value if he does.',
         'use': 'The 3Y and IN 3Y columns on the NHL value board, and 3Y on the NBA leaders.',
-        'f': ['3Y WAR = stay × WAR if he plays', 'stay: logistic on pWAR pace, age, age², ln TOI, games share', 'NBA: stay × XPM if he plays + (1 − stay) × −2'],
+        'f': ['3Y WAR = stay × WAR if he plays', 'stay: logistic on pWAR pace, age, age², ln TOI, games share', 'NBA: stay × ARKPM if he plays + (1 − stay) × −2'],
         'test': {'t': 'three-year value, one season left out · RMSE',
                  'tiles': [['NHL skaters', f"{sk['rmse'][1]:.3f}", f"from {sk['rmse'][0]:.3f} · t {sk['t']:.1f}"],
                            ['NHL goalies', f"{go['rmse'][1]:.3f}", f"from {go['rmse'][0]:.3f} · t {go['t']:.1f}"],
@@ -476,7 +476,7 @@ def tiers(h):
                  'rows': [[L, F[k]['final']['t'], 1] for k, L in lab],
                  'n': ' · '.join(f"{L} {F[k]['final']['won']}/{F[k]['final']['seasons']}" for k, L in lab) + ' seasons won'},
         'viz': {'kind': 'bars', 't': 'workload-up seasons under CEIL · aim 80%', 'unit': '%', 'rows': [[L, _pc(F[k]['coverage']['up'], 1)] for k, L in lab]},
-        'top': {'t': f"highest CEIL · NBA next up · {d['season']}", 'rows': [[p['n'], f"{p['pos']} · {p['age']:.0f}", p['tm'], p['xc'], f"pXPM {p['x']:+.1f}", f"/img/nba/{p['tm'].lower()}.png"] for p in R],
+        'top': {'t': f"highest CEIL · NBA next up · {d['season']}", 'rows': [[p['n'], f"{p['pos']} · {p['age']:.0f}", p['tm'], p['xc'], f"pARKPM {p['x']:+.1f}", f"/img/nba/{p['tm'].lower()}.png"] for p in R],
                 'dec': 1, 'sign': True},
         'foot': f"NBA and CBB tier = usage +{F['nba']['scen']:g} · soccer SI% +{F['soccer']['scen']:g} · CFB has no tiers, since every test failed",
     }

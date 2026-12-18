@@ -141,7 +141,7 @@ def compact(r, cls):
 
 
 def nba_careers():
-    """bref id -> name, seasons [(year, age, share of a team's VORX)] from the kit (XPM blend by season, bbref ages)"""
+    """bref id -> name, seasons [(year, age, share of a team's VORX)] from the kit (ARKPM blend by season, bbref ages)"""
     ages = {(r['bref'], r['year']): r['age'] for r in json.load(open(os.path.join(KIT, 'kit', 'bbref_nba_seasons.json')))}
     rows = list(csv.DictReader(open(os.path.join(KIT, 'xpm', 'nba_player_seasons.csv'))))
     tot = defaultdict(float)

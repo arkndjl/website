@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Predictive trait badges for the NBA ARKBOARD's XPM board (the CFB board's medals, scripts/cfb_badges.mjs).
+"""Predictive trait badges for the NBA ARKBOARD's ARKPM board (the CFB board's medals, scripts/cfb_badges.mjs).
 
 A badge is one trait measured by one rate on Basketball-Reference's season line (the advanced table nba_xpm.py already
 reads, plus the totals table for shooting). Each rate is regressed toward the position mean by its volume,
@@ -9,7 +9,7 @@ both seasons). Rates with r < .15 are dropped as noise. Tier = percentile of v' 
 MP (pro-rated to the games played so far in season): bronze 75th, silver 90th, gold 97th, platinum 99th. Positions:
 guards (PG, SG), forwards (SF, PF), centers.
 
-Only the badges that passed scripts/nba_badge_backtest.py ship (next season's XPM on this season's shrunk XPM, minutes
+Only the badges that passed scripts/nba_badge_backtest.py ship (next season's ARKPM on this season's shrunk ARKPM, minutes
 and age; partial t clustered by player >= 2, positive, and a leave-one-season-out gain). The list and k come from
 data/nba_badge_backtest.json, so a rerun of the backtest changes what the board shows. Stdlib only.
 """

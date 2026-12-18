@@ -53,8 +53,8 @@ def rows_cbb():
 # sport: source rows, name/team fields, team match (pro codes exact), stats [label, fmt, getter, tip]
 SPORTS = {
     'nba': (lambda: load(latest('nba-xpm'))['players'], 'n', 'tm', 'code',
-            [['XPM', 's1', lambda p: p.get('txpm', p.get('xpm')), 'XPM this season: points a 100 possessions over average'],
-             ['VORX', 's1', 'vorx', 'value over replacement on XPM, this season']]),
+            [['ARKPM', 's1', lambda p: p.get('txpm', p.get('xpm')), 'ARKPM this season: points a 100 possessions over average'],
+             ['VORX', 's1', 'vorx', 'value over replacement on ARKPM, this season']]),
     'nfl': (lambda: load(os.path.join(DATA, 'nfl-war.json'))['players'], 'n', 't', 'code',
             [['WAR', 's2', 'war', 'wins above replacement this season'],
              ['pXP/60', 's2', 'pxp', 'predictive rate: expected points a 60 snaps, shrunk']]),
@@ -66,8 +66,8 @@ SPORTS = {
                 ['p/90', 's2', 'pg90', 'predictive value a 90: SV and GAR offense and defense over three seasons, age by position']]),
     'cbb': (rows_cbb, 'name', 'team', 'club',
             [['FV', 'i', 'fv', 'FV now'],
-             ['VORX', 's2', 'war', 'wins over a replacement player this season, on XPM'],
-             ['Stat+', 'i', 'splus', 'XPM against his position, 100 + 25 z']]),
+             ['VORX', 's2', 'war', 'wins over a replacement player this season, on ARKPM'],
+             ['Stat+', 'i', 'splus', 'ARKPM against his position, 100 + 25 z']]),
     'cfb': (rows_cfb, 'name', 'team', 'club',
             [['FV', 'i', 'fv', 'FV now'],
              ['WAR', 's2', 'war', 'wins above replacement this season'],

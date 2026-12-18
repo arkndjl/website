@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Can rXPM be the most descriptive NBA metric? (Nov 24 2026)
+"""Can rARKPM be the most descriptive NBA metric? (Nov 24 2026)
 
-Candidate: BPM's team adjustment applied to XPM (scripts/nba_xpm.py team_adj, txpm): each team's players move by one
-amount per side so minutes-weighted O-XPM x 5 = ORtg - league and D-XPM x 5 = league - DRtg.
+Candidate: BPM's team adjustment applied to ARKPM (scripts/nba_xpm.py team_adj, txpm): each team's players move by one
+amount per side so minutes-weighted O-ARKPM x 5 = ORtg - league and D-ARKPM x 5 = league - DRtg.
 Describe (same-season team net R2) goes to ~1 by construction, as it does for BPM and on-court +/-, so the out-of-sample
 checks decide: next-season team net R2 (scripts/nba_xpm_predictive_research.py test, nine pairs) must not fall, and
-next-season player XPM r (250+ MP, weighted) must not fall by more than .01. The BPM/DPM blend weight was also scanned
+next-season player ARKPM r (250+ MP, weighted) must not fall by more than .01. The BPM/DPM blend weight was also scanned
 on next-season player BPM and DPM (avg r): .4-.5 BPM best, so the 50/50 blend stays.
 -> data/nba_rxpm_research.json"""
 import json, os, sys
@@ -41,7 +41,7 @@ def blend(n, c):
 
 
 def main():
-    M = {'rXPM (team-adjusted)': 'txpm', 'XPM box blend': 'xpm', 'BPM': 'bpm', 'DPM': 'dpm'}
+    M = {'rARKPM (team-adjusted)': 'txpm', 'ARKPM box blend': 'xpm', 'BPM': 'bpm', 'DPM': 'dpm'}
     res = {'metrics': {}}
     Q = {}
     for m, k in M.items():
@@ -53,10 +53,10 @@ def main():
         print(m, res['metrics'][m], flush=True)
     rng = np.random.default_rng(0); pk = [rng.choice(R.TEAMPAIRS, len(R.TEAMPAIRS)) for _ in range(2000)]
     f = lambda q: np.array([R.r2(sum((q[n] for n in p), [])) for p in pk])
-    a = f(Q['rXPM (team-adjusted)'])
+    a = f(Q['rARKPM (team-adjusted)'])
     res['vs'] = {m: {'p_better': round(float((a > f(Q[m])).mean()), 3),
-                     'pairsBetter': int(sum(R.r2(Q['rXPM (team-adjusted)'][n]) > R.r2(Q[m][n]) for n in R.TEAMPAIRS))}
-                 for m in M if m != 'rXPM (team-adjusted)'}
+                     'pairsBetter': int(sum(R.r2(Q['rARKPM (team-adjusted)'][n]) > R.r2(Q[m][n]) for n in R.TEAMPAIRS))}
+                 for m in M if m != 'rARKPM (team-adjusted)'}
     res['blend'] = {}
     for c in (0, .2, .3, .4, .5, .6, .7, .8, 1.0):
         V = {n: blend(n, c) for n in range(2011, 2026)}
@@ -64,7 +64,7 @@ def main():
                         for n in R.PLPAIRS), [])) for k in ('bpm', 'dpm')]
         res['blend'][c] = {'rNextBPM': round(r[0], 4), 'rNextDPM': round(r[1], 4), 'avg': round(sum(r) / 2, 4),
                            'team': round(R.r2(sum((R.team_rows(V[n], n) for n in R.TEAMPAIRS), [])), 4)}
-    t, b = res['metrics']['rXPM (team-adjusted)'], res['metrics']['XPM box blend']
+    t, b = res['metrics']['rARKPM (team-adjusted)'], res['metrics']['ARKPM box blend']
     res['pass'] = t['predict'] >= b['predict'] and t['playerR'] >= b['playerR'] - .01
     print(json.dumps({k: res[k] for k in ('vs', 'blend', 'pass')}, indent=1))
     json.dump(res, open(os.path.join(ROOT, 'data', 'nba_rxpm_research.json'), 'w'), indent=1)

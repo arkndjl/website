@@ -1,6 +1,6 @@
-"""P5: the next up ceiling (scripts/nba_ceiling_research.py) reads `sxpm`, which became the new pXPM on Nov 24, while
+"""P5: the next up ceiling (scripts/nba_ceiling_research.py) reads `sxpm`, which became the new pARKPM on Nov 24, while
 the live build feeds it sx0 (the Nov 4 shrink, what the shipped fit was trained on). (1) does a refit on sx0 reproduce
-the shipped coefficients, (2) the final model on pXPM against the same model on sx0: pinball loss at .80, held out by
+the shipped coefficients, (2) the final model on pARKPM against the same model on sx0: pinball loss at .80, held out by
 season.  -> p5_ceiling.json"""
 import json, os
 import numpy as np
@@ -38,7 +38,7 @@ def run(Xm):
 
 a, ca = run(design('sx0')); b, cb = run(design('sxpm'))
 live = json.load(open(CR.OUT))['fit']; f0 = L.ceiling_fit(design('sx0'), y, w, None)
-res = {'n': len(rows), 'pXPM vs sx0 (final model, pinball .80)': L.compare(a, b), 'coverage': {'sx0': ca, 'pXPM': cb},
+res = {'n': len(rows), 'pARKPM vs sx0 (final model, pinball .80)': L.compare(a, b), 'coverage': {'sx0': ca, 'pARKPM': cb},
        'refit on sx0 vs shipped': {'max |coef diff|': round(float(np.max(np.abs(np.array(f0['b']) - np.array(live['b'])))), 4),
                                     'b0': [round(live['b0'], 3), round(f0['b0'], 3)], 'q': [round(live['q'], 3), round(f0['q'], 3)]}}
 print(json.dumps(res, indent=1)); json.dump(res, open(os.path.join(C.HERE, 'p5_ceiling.json'), 'w'), indent=1)

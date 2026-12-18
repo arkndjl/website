@@ -2,7 +2,7 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """Censoring check for the conviction mock (scripts/cbb_mock.py fit_conv), audit item #18 (Oct 25 2026).
 
-fit_conv regresses peak NBA XPM (best three seasons) on the slot, 3-season BPM and age over the 2009-23 drafts. The
+fit_conv regresses peak NBA ARKPM (best three seasons) on the slot, 3-season BPM and age over the 2009-23 drafts. The
 2021-23 picks have had 3-5 NBA seasons, so their "peak" is a partial career, and a partial career punishes the young
 (they peak later): the age penalty is fit on a target that is short for exactly the players it penalises.
 
@@ -11,7 +11,7 @@ Candidates, each fit leave-one-draft-out and scored on the drafts whose careers 
   all        2009-23 drafts, career peak to date (the live fit)
   drop       2009-20 drafts only (6+ seasons), career peak
   horizon H  2009-(2026-H) drafts, best three of NBA seasons 1..H (a common horizon: every draft observed as long)
-Scores: RMSE of peak XPM centred within the draft, and the redraft slot error, mean |ln conviction slot - ln redraft
+Scores: RMSE of peak ARKPM centred within the draft, and the redraft slot error, mean |ln conviction slot - ln redraft
 slot| within each held-out draft (redraft = order of realized peak; the conviction slot = order of the prediction).
 Standard errors clustered by draft (players in one draft share its depth and its era).
 
@@ -31,7 +31,7 @@ SCORE = range(2009, 2019)
 
 
 def xpm_seasons():
-    """bref id -> {NBA season: shrunk XPM}, built as cbb_careers_kit.py builds peakXpm (.5 BPM + .5 DPM, BPM alone
+    """bref id -> {NBA season: shrunk ARKPM}, built as cbb_careers_kit.py builds peakXpm (.5 BPM + .5 DPM, BPM alone
     with no DPM row, shrunk to -2 by 500 minutes)."""
     nba = defaultdict(list)
     for s in json.load(open(f'{KIT}/bbref_nba_seasons.json')): nba[s['bref']].append(s)

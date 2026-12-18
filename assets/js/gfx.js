@@ -194,7 +194,7 @@
   }
 
   // index (in hcells) of the column the rows are ordered by, or -1 for the board's own order. A sort on RK means the board's
-  // order, unless a "rank by" view drives it: then the view's column, marked is-key in the rows (VORX, XPM, WAR ...).
+  // order, unless a "rank by" view drives it: then the view's column, marked is-key in the rows (VORX, ARKPM, WAR ...).
   function sortedCol(table, hcells) {
     var th = hcells.find(function (h) { return h.hasAttribute('aria-sort'); }) || hcells.find(function (h) { return h.matches('.is-sorted, [data-sorted]'); });
     var i = th ? hcells.indexOf(th) : -1;
@@ -234,7 +234,7 @@
     var table = win.querySelector('table'); if (!table) return null;
     if (table.querySelector('tbody tr[data-cr]')) return buildClassRank(win, btn);
     var hcells = [].slice.call(table.tHead.rows[0].cells), vis = hcells.filter(function (h) { return !h.hidden; });
-    // a board that renders only its shown columns (the basketball board swaps xXPM/Age for Outcome on past seasons): headers by what's shown
+    // a board that renders only its shown columns (the basketball board swaps xARKPM/Age for Outcome on past seasons): headers by what's shown
     var row0 = [].slice.call(table.tBodies[0].rows).find(function (r) { return !r.classList.contains('cfb__detail') && r.cells.length > 2; });
     if (row0 && vis.length < hcells.length && row0.cells.length === vis.length) hcells = vis;
     var heads = hcells.map(txt);
@@ -963,7 +963,7 @@
     var left = T.budget - T.spend;
     var bTitle = 'NIL ' + SY + ' ' + money(T.budget) + (T.bud ? ' · reported ' + money(T.bud[0]) + '-' + money(T.bud[1]).slice(1) : '');
     y = tbBudget(g, x, y + 16, w, bTitle, [[T.spend, C.teal, 'targets'], [Math.max(0, left), C.lilac, left < 0 ? 'over' : 'left']], Math.max(T.budget, T.spend)) + 32;
-    // left: the rotation (returners and the class only, best pXPM first); right: targets, leaving, recruits
+    // left: the rotation (returners and the class only, best pARKPM first); right: targets, leaving, recruits
     var bottom = F.y + F.h - 24, lw = Math.round(w * 0.5), rx = x + lw + 24, rw = w - lw - 24;
     // P(on this roster) in each of the next three seasons from the roster chain (static/data/cbb-builder-ros.json)
     var RS = {}, rsrc = win && win.closest('[data-tb-ros]') ? win.closest('[data-tb-ros]').getAttribute('data-tb-ros') : (document.querySelector('[data-cbbtb]') || { getAttribute: function () { return null; } }).getAttribute('data-tb-ros');
@@ -981,7 +981,7 @@
       var cy = cy0 + RH / 2;
       if (o.hd) {
         g.fillStyle = 'rgba(127,255,212,0.14)'; g.fillRect(cx + CX[5] - 10, cy0 + 4, CX[7] + 92 - CX[5], RH - 8);
-        g.font = '24px ' + FONT; g.fillStyle = C.lilac; [['POS', 2], ['FV', 3], ['pXPM', 4]].forEach(function (h) { g.fillText(h[0], cx + CX[h[1]], cy); });
+        g.font = '24px ' + FONT; g.fillStyle = C.lilac; [['POS', 2], ['FV', 3], ['pARKPM', 4]].forEach(function (h) { g.fillText(h[0], cx + CX[h[1]], cy); });
         g.fillStyle = C.teal; [0, 1, 2].forEach(function (j) { g.fillText(tbYr('cbb', D.season + j).slice(2), cx + CX[5 + j], cy - 12); });
         g.font = '20px ' + FONT; g.fillText('P(ON ROSTER)', cx + CX[5], cy + 16); return;
       }
@@ -1012,7 +1012,7 @@
       g.font = '32px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, s.pos + ' ' + s.name, cw - 52 - cwid - 200), cx + 52 + cwid + 12, cy);
       g.fillStyle = C.teal; var od = s.kind === 'keep' ? '' : 'P ' + tbPct(s.odds); g.fillText(od, cx + cw - g.measureText(od).width, cy);
       g.font = '24px ' + FONT; g.fillStyle = C.lilac;
-      g.fillText(fit(g, [s.kind === 'keep' ? 'kept at market' : s.team, s.cls, 'pXPM ' + tbSg(s.bpm), '+' + s.gain.toFixed(1) + ' rating', money(s.cost), 'Xfer ' + tbPct(s.tp)].filter(Boolean).join(' · '), cw - 52), cx + 52, cy + 34);
+      g.fillText(fit(g, [s.kind === 'keep' ? 'kept at market' : s.team, s.cls, 'pARKPM ' + tbSg(s.bpm), '+' + s.gain.toFixed(1) + ' rating', money(s.cost), 'Xfer ' + tbPct(s.tp)].filter(Boolean).join(' · '), cw - 52), cx + 52, cy + 34);
     });
     y2 += hPlan + 16;
     var hL = bottom - y - hRot - 16, RL = Math.max(R1, Math.min(108, Math.floor((hL - 64) / Math.max(1, lv.length))));   // a short list takes taller rows, its two lines centred in each
@@ -1023,7 +1023,7 @@
       tags = g.measureText(wt).width + 14 + (dw ? dw + 8 : 0);
       g.font = '30px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, p.pos + ' ' + p.name, cw - cwid - tags - 30), cx + cwid + 12, cy);
       var tx = cx + cw - tags; tx += tbTag(g, wt, tx, cy, TB_WHY[p.why] || C.lilac, 20) + 8; if (dw) tbDect(g, p.dect, tx, cy, 20);
-      if (two) { g.font = '24px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, [p.cls, 'back ' + tbPct(p.back), 'Xfer ' + tbPct(p.tp), p.bpm != null ? 'pXPM ' + tbSg(p.bpm) : '', p.x ? money(p.x) + ' xNIL' : '', p.dect && p.dect[1] != null ? 'staying edge ' + (p.dect[1] < 0 ? '−' : '+') + '$' + Math.abs(p.dect[1]).toFixed(1) + 'M' : ''].filter(Boolean).join(' · '), cw), cx, cy + 34); }
+      if (two) { g.font = '24px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, [p.cls, 'back ' + tbPct(p.back), 'Xfer ' + tbPct(p.tp), p.bpm != null ? 'pARKPM ' + tbSg(p.bpm) : '', p.x ? money(p.x) + ' xNIL' : '', p.dect && p.dect[1] != null ? 'staying edge ' + (p.dect[1] < 0 ? '−' : '+') + '$' + Math.abs(p.dect[1]).toFixed(1) + 'M' : ''].filter(Boolean).join(' · '), cw), cx, cy + 34); }
     });
     var nC = (T.commits || []).length, nTg = (po.next || []).length + (po.later || []).length;
     var RR = Math.max(R1, Math.min(108, Math.floor((bottom - y2 - 64) / Math.max(1, rec.length))));
@@ -1034,7 +1034,7 @@
       g.fillStyle = o.k === 'commit' ? C.teal : C.lilac; g.fillText(right, cx + cw - rwid, cy);
       var tw = tbTag(g, o.k === 'commit' ? 'IN' : 'TGT', cx + cwid + 10, cy, o.k === 'commit' ? C.teal : C.lilac, 20);
       g.font = '30px ' + FONT; g.fillStyle = C.white; g.fillText(fit(g, (c.pos || '') + ' ' + c.name + (c.ark ? '  ARK ' + c.ark : ''), cw - cwid - tw - rwid - 40), cx + cwid + tw + 20, cy);
-      if (two) { g.font = '24px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, [c.rk ? 'No. ' + c.rk : '', c.stars ? c.stars + '-star industry' : '', o.k === 'commit' ? '' : 'Y1 ' + (c.y1 == null ? '—' : Math.round(c.y1)), c.bpm != null ? 'pXPM ' + tbSg(c.bpm) : '', c.x ? money(c.x) + ' xNIL' : '', c.lean != null ? 'lean ' + c.lean + '%' : '', c.rpm != null ? 'RPM ' + c.rpm + '%' : '', c.ov ? 'official visit' : c.uv ? 'unofficial visit' : ''].filter(Boolean).join(' · '), cw), cx, cy + 34); }
+      if (two) { g.font = '24px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, [c.rk ? 'No. ' + c.rk : '', c.stars ? c.stars + '-star industry' : '', o.k === 'commit' ? '' : 'Y1 ' + (c.y1 == null ? '—' : Math.round(c.y1)), c.bpm != null ? 'pARKPM ' + tbSg(c.bpm) : '', c.x ? money(c.x) + ' xNIL' : '', c.lean != null ? 'lean ' + c.lean + '%' : '', c.rpm != null ? 'RPM ' + c.rpm + '%' : '', c.ov ? 'official visit' : c.uv ? 'unofficial visit' : ''].filter(Boolean).join(' · '), cw), cx, cy + 34); }
     });
     return F.canvas;
   }
@@ -1394,7 +1394,7 @@
   function pcPosTrim(c) { c.querySelectorAll('.cfb__dim').forEach(function (e) { e.remove(); }); c.querySelectorAll('span').forEach(function (e) { if (!/[a-z]/i.test(e.textContent)) e.remove(); }); }
   // a team table's QB or Goalie column is a team number or the team's starter, never a player row: no player card from it
   function pcNameAt(heads) { return isTeamTable(heads.filter(function (h) { return h !== "±"; })) ? -1 : heads.findIndex(function (h) { return /^(player|goalie|qb|recruit|prospect|name)$/i.test(h); }); }
-  // a cell's main text and its small print (the dim splits: raw XPM, 80% range, position rank)
+  // a cell's main text and its small print (the dim splits: raw ARKPM, 80% range, position rank)
   function pcCell(c) {
     if (!c) return { t: '', sub: '' };
     var cc = c.cloneNode(true); cc.querySelectorAll(PC_MARKS).forEach(function (e) { e.remove(); });
@@ -2050,7 +2050,7 @@
       var good = pct == null || PD_NEUTRAL.test(h) ? null : PD_LOWER.test(h) ? 100 - pct : pct;
       tiles.push(pcProb({ i: i, h: h, t: c.t, sub: c.sub, color: c.color, pct: pct, good: good, tip: hcells[i] ? hcells[i].getAttribute('title') : '' }));
     });
-    // NBA: every player card carries VORX; tables without the column borrow it from the XPM board's current season
+    // NBA: every player card carries VORX; tables without the column borrow it from the ARKPM board's current season
     var xw = document.querySelector('[data-nbaxpm][data-src][data-cur]');
     if (xw && !heads.some(function (h) { return /^vorx$/i.test(h); })) {
       var xd = await nbaXpm(xw), nm = pdNorm(name), tmU = (team.split('/').pop() || '').trim().toUpperCase();
@@ -2060,12 +2060,12 @@
         var vs = xd.players.filter(function (p) { return p.mp >= 100 && p.vorx != null; }).map(function (p) { return p.vorx; });
         var vp = vs.length >= 5 ? pcPct(vs, xp.vorx) : null;
         // a descriptive count: first on a descriptive card, after the lead tiles on a predictive one (Dec 17 2026)
-        var vt = { i: -1, h: 'VORX', t: xp.vorx.toFixed(1), pct: vp, good: vp, tip: 'wins over replacement on XPM, ' + xd.label };
+        var vt = { i: -1, h: 'VORX', t: xp.vorx.toFixed(1), pct: vp, good: vp, tip: 'wins over replacement on ARKPM, ' + xd.label };
         if (pcPredCtx(win, sortI >= 0 ? heads[sortI] : '')) tiles.splice(Math.min(tiles.length, 2), 0, vt); else tiles.unshift(vt);
       }
     }
     // OVR shows only in a predictive context (Noah, Nov 28 2026): a projections or OVR tab, or the card sorted by a predictive
-    // number (pXPM, Proj, 3Y, xFoo, FV, OVR, a rating); on a descriptive sort (XPM, WAR, SVAR) its tile comes off
+    // number (pARKPM, Proj, 3Y, xFoo, FV, OVR, a rating); on a descriptive sort (ARKPM, WAR, SVAR) its tile comes off
     var predCtx = pcPredCtx(win, sortI >= 0 ? heads[sortI] : '');
     if (!predCtx) tiles = tiles.filter(function (t) { return !/^(pos )?ovr$/i.test(t.h); });
     // a predictive card on a table without the column borrows it from the sport's OVR board, after the lead tiles
@@ -2146,7 +2146,7 @@
     bands.forEach(function (b) { b.items.forEach(function (it) { shown[String(it.h).toLowerCase()] = 1; }); });
     pcXGroups(table, name, team, posT, shown).sort(function (a, b) { return b.pri - a.pri; }).forEach(function (gp) { bands.push({ title: capHead(gp.title), items: gp.items.map(pcProb), wgt: 0.78, compact: true }); });
     // a band's cell that an earlier band already shows (same label and value, or the same value under a longer label:
-    // "XPM (proj)" beside "Proj") goes; games, minutes and age from another table join the fact strip
+    // "ARKPM (proj)" beside "Proj") goes; games, minutes and age from another table join the fact strip
     var had = {}, words = function (h) { return String(h).toLowerCase().replace(/[()]/g, ' ').split(/\s+/).filter(Boolean); };
     if (feat) had[feat.h.toLowerCase() + '|' + feat.t] = 1;
     bands.forEach(function (b, bi) {
@@ -5636,6 +5636,7 @@
   // a #rq-<id> (research) or #g-<term> (glossary) link: open the tabs around it, then scroll to it
   function rqFromHash() {
     var h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) {} if (!/^(rq|g|sheet)-/.test(h)) return;
+    if (/^g-/.test(h) && /xpm/.test(h) && !/xpmhoops/.test(h)) h = h.replace(/xpm/g, 'arkpm');   // XPM was renamed ARKPM (Noah, Dec 18): old glossary links
     var el = document.getElementById(h);
     if (!el) {   // a glossary term, study or sport sheet in a closed lazy tab: open that tab (below), scroll once it has loaded
       var ix = document.getElementById('libgidx'), tab; try { tab = /^sheet-/.test(h) ? ({ nhl: 'hockey' }[h.slice(6)] || h.slice(6)) : /^rq-/.test(h) ? 'all studies' : JSON.parse(ix.textContent)[h]; } catch (e) { tab = null; }

@@ -8,7 +8,7 @@ Lockbox (2026-27) not read. Holm within each sport's family.
 | sport | untried cells tested | passed | shipped |
 |---|---|---|---|
 | NFL + CFB | 7 | 1 | CFB pSV/60 (QB predictive SV rate), t -11.7, display |
-| NBA + CBB | 10 | 0 | none (NBA XPM+ built, left for the board key-stats thread) |
+| NBA + CBB | 10 | 0 | none (NBA ARKPM+ built, left for the board key-stats thread) |
 | NHL + hockey prospects | 9 | 0 | none |
 | soccer | 9 + 1 metric | 2 | aGAR/90 on rookies (t -2.66), 1Y P20/P80 range on player board |
 | tennis, CS2, 1NT | 8 + 1 metric | 1 | tennis SV (season WAR) column on ARK Ranking |
@@ -35,15 +35,15 @@ Lockbox (2026-27) not read. Holm within each sport's family.
 | G16 public-rating stack | d | S | f | S | f | x | f | S |
 | G17 starter out (QB, goalie, keeper) | S | S | x | x | S | F keeper | x | f |
 | G18 roster turnover prior | S | S | f | S | F | d | x | f |
-| M1 age-adjusted rate | F aXP/60 | x | S aXPM | f | F aHPM | P aGAR/90 | f | S |
+| M1 age-adjusted rate | F aXP/60 | x | S aARKPM | f | F aHPM | P aGAR/90 | f | S |
 | M2 raw / predictive pair | S | P pSV/60 | S | S | S | f | S | S |
-| M3 Stat+ | x | S | built XPM+ | S | x | x | S | not run |
+| M3 Stat+ | x | S | built ARKPM+ | S | x | x | S | not run |
 | M4 SV / SVAR | S | S | x (season) | x (season) | x (season) | S | P SV | x |
 | M5 over expected | f | S | d | d | S | f | S | S |
 | M9 percentiles | S | not run | S | d | S | P 1Y P20/P80 | not run | not run |
 
 ## Model-to-model (passing input -> another model)
-Tested today, all failed: NBA team margin -> NBA 3Y (t -1.80, lead), CBB-style teammates XPM -> NBA 3Y (t -1.59, lead), XPM+ -> 3Y (-.27);
+Tested today, all failed: NBA team margin -> NBA 3Y (t -1.80, lead), CBB-style teammates ARKPM -> NBA 3Y (t -1.59, lead), ARKPM+ -> 3Y (-.27);
 NFL SV -> pXP/60 prior (-.42); NHL b2b -> totals (-.84, tune +1.43), NHL rv -> totals (+.12); soccer prior SV/90 -> injury term (+.59),
 soccer pg90 -> injury term (-.28); CS2 series player Elo -> CS2 prospect FV (-1.62, gate -2).
 Tested before (fail unless noted): FV -> game models every sport (CBB fvtop/fvfrm shipped), pXP/60 and SV -> NFL game, QB SV -> CFB/NFL game,

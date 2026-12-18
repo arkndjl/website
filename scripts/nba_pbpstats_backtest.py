@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """Round-2 research harness (Oct 24 2026): do pbpstats player fields (shot-zone mix, assisted share, fouls drawn, shot
-quality, on/off) improve next-season per-minute NBA player stats over this season's rates?  Also an XPM sanity check.
+quality, on/off) improve next-season per-minute NBA player stats over this season's rates?  Also an ARKPM sanity check.
 
     python3 scripts/nba_pbpstats_backtest.py --pull DIR        # api.pbpstats.com/get-totals/nba Type=Player, 2000-01..2025-26
     python3 scripts/nba_pbpstats_backtest.py DIR               # backtest (needs static/data/nba-xpm for age/position)
@@ -9,7 +9,7 @@ quality, on/off) improve next-season per-minute NBA player stats over this seaso
 Test (a): target = season s+1 per-36 PTS / REB / AST of players with 500+ minutes in both seasons, baseline = ridge on
 this season's rate, last season's rate (when there), age, minutes; candidate blocks add pbpstats fields. Walk-forward
 by target season (train on earlier pairs), error weighted by next-season minutes. Tune = targets 2014-20, held 2021-26.
-Test (b): XPM against pbpstats on/off and shot-quality fields."""
+Test (b): ARKPM against pbpstats on/off and shot-quality fields."""
 import json, math, os, subprocess, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -166,7 +166,7 @@ if '--b' not in sys.argv:
                 '+'.join(bl) if len(bl) < 5 else 'ALL', wmae(e, TUNE) - wmae(base, TUNE), tstat(base, e, TUNE),
                 wmae(e, HELD) - wmae(base, HELD), tstat(base, e, HELD), sum(d < 0 for d in ds), ' '.join('%+.3f' % d for d in ds)))
 else:
-    # (b) XPM sanity: season-level correlations of XPM / BPM / DPM with pbpstats on/off and shot-quality fields
+    # (b) ARKPM sanity: season-level correlations of ARKPM / BPM / DPM with pbpstats on/off and shot-quality fields
     for fld in ['OnOffRtg', 'OnDefRtg', 'ShotQualityAvg', 'Usage', 'TsPct']:
         rs = []
         for (y, e), r in P.items():
@@ -176,7 +176,7 @@ else:
         a = np.array(rs, float)
         ok = ~np.isnan(a).any(1)
         print('%-15s n %d  r(xpm)=%.2f r(bpm)=%.2f r(dpm)=%.2f' % (fld, ok.sum(), np.corrcoef(a[ok, 0], a[ok, 3])[0, 1], np.corrcoef(a[ok, 1], a[ok, 3])[0, 1], np.corrcoef(a[ok, 2], a[ok, 3])[0, 1]))
-    # does pbpstats on/off add to XPM in predicting next season's XPM (min 1000 both seasons, walk-forward, mp-weighted)?
+    # does pbpstats on/off add to ARKPM in predicting next season's ARKPM (min 1000 both seasons, walk-forward, mp-weighted)?
     R = []
     for (y, e), r in P.items():
         n = P.get((y + 1, e))
@@ -198,6 +198,6 @@ else:
             base = errs
         d = lambda ys: np.concatenate([errs[y] - base[y] for y in ys if y in errs])
         tune, held = d(range(2014, 2021)), d(range(2021, 2027))
-        print('XPM next-season %-14s MAE tune %.3f held %.3f | d tune %+.4f held %+.4f (t %+.1f)' % (
+        print('ARKPM next-season %-14s MAE tune %.3f held %.3f | d tune %+.4f held %+.4f (t %+.1f)' % (
             name, np.concatenate([errs[y] for y in range(2014, 2021)]).mean(), np.concatenate([errs[y] for y in range(2021, 2027)]).mean(),
             tune.mean(), held.mean(), held.mean() / (held.std(ddof=1) / math.sqrt(len(held))) if len(held) > 2 and held.std() > 0 else 0))

@@ -1064,46 +1064,46 @@
      "src": "scripts/research/metric_audit_nov24/cbb/war_check.json:gbpm.heldRMSE",
      "u": "RMSE",
      "where": [
-      "college-basketball#VORX/XPM leaders",
+      "college-basketball#VORX/ARKPM leaders",
       "college-basketball#all-time players"
      ]
     },
     {
      "c": "season_rate",
-     "pick": "XPM",
-     "g": "rXPM (CBB)",
+     "pick": "ARKPM",
+     "g": "rARKPM (CBB)",
      "also": [
       "Stat+"
      ],
      "test": "team net rating in the games he sat out",
-     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.net.XPM (BPM split)",
+     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.net.ARKPM (BPM split)",
      "u": "R²",
      "where": [
-      "college-basketball#VORX/XPM leaders",
+      "college-basketball#VORX/ARKPM leaders",
       "college-basketball#stats"
      ]
     },
     {
      "c": "side_off",
-     "pick": "O-XPM",
-     "g": "O-XPM (CBB)",
+     "pick": "O-ARKPM",
+     "g": "O-ARKPM (CBB)",
      "test": "team offense in the games he sat out",
-     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.offense.O-XPM (O-BPM split)",
+     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.offense.O-ARKPM (O-BPM split)",
      "u": "R²",
      "where": [
-      "college-basketball#VORX/XPM leaders",
+      "college-basketball#VORX/ARKPM leaders",
       "college-basketball#stats"
      ]
     },
     {
      "c": "side_def",
-     "pick": "D-XPM",
-     "g": "D-XPM (CBB)",
+     "pick": "D-ARKPM",
+     "g": "D-ARKPM (CBB)",
      "test": "team defense in the games he sat out",
-     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.defense.D-XPM (D-BPM split)",
+     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.defense.D-ARKPM (D-BPM split)",
      "u": "R²",
      "where": [
-      "college-basketball#VORX/XPM leaders",
+      "college-basketball#VORX/ARKPM leaders",
       "college-basketball#stats"
      ]
     },
@@ -1134,10 +1134,10 @@
     },
     {
      "c": "rookies_now",
-     "pick": "XPM over x",
+     "pick": "ARKPM over x",
      "g": "Standouts (CBB)",
      "also": [
-      "XPM",
+      "ARKPM",
       "FV"
      ],
      "where": [
@@ -1147,10 +1147,10 @@
     },
     {
      "c": "next_game",
-     "pick": "pXPM",
-     "g": "pXPM (CBB)",
+     "pick": "pARKPM",
+     "g": "pARKPM (CBB)",
      "also": [
-      "xXPM for newcomers"
+      "xARKPM for newcomers"
      ],
      "test": "his game BPM over the rest of the season",
      "src": "scripts/research/ctx_nov27/cbb/r1.json:mse_cand",
@@ -1158,24 +1158,24 @@
     },
     {
      "c": "next_season",
-     "pick": "pXPM",
-     "g": "pXPM (CBB)",
+     "pick": "pARKPM",
+     "g": "pARKPM (CBB)",
      "also": [
-      "xXPM",
+      "xARKPM",
       "Next"
      ],
      "test": "next season's team rating from returners, walk forward",
      "src": "data/cbb_xpm_research.json:pxpm2.teamR2",
      "u": "R²",
      "where": [
-      "college-basketball#pXPM",
+      "college-basketball#pARKPM",
       "college-basketball#portal",
       "college-basketball#board"
      ]
     },
     {
      "c": "multi_year",
-     "pick": "roster chain on pXPM",
+     "pick": "roster chain on pARKPM",
      "p": "roster chain",
      "g": "team builder",
      "test": "one season out",
@@ -1191,7 +1191,7 @@
      "g": "CBB FV model",
      "also": [
       "NBA%",
-      "xXPM"
+      "xARKPM"
      ],
      "where": [
       "college-basketball#board",
@@ -1201,7 +1201,7 @@
     },
     {
      "c": "depth",
-     "pick": "pXPM",
+     "pick": "pARKPM",
      "g": "Backup watch / xGap",
      "where": [
       "college-basketball#depth chart",
@@ -1210,7 +1210,7 @@
     },
     {
      "c": "award_odds",
-     "pick": "voter models, the games left on pXPM",
+     "pick": "voter models, the games left on pARKPM",
      "p": "voter models",
      "g": "Award odds",
      "test": "his game BPM over the games left",
@@ -1340,31 +1340,31 @@
     },
     {
      "page": "college-basketball",
-     "tab": "leaders > VORX/XPM leaders",
+     "tab": "leaders > VORX/ARKPM leaders",
      "k": "D",
-     "sort": "XPM (qualified) / VORX (any minutes)",
-     "lead": "XPM, O-XPM, D-XPM, VORX"
+     "sort": "ARKPM (qualified) / VORX (any minutes)",
+     "lead": "ARKPM, O-ARKPM, D-ARKPM, VORX"
     },
     {
      "page": "college-basketball",
-     "tab": "leaders > pXPM",
+     "tab": "leaders > pARKPM",
      "k": "P",
-     "sort": "pXPM",
-     "lead": "pXPM"
+     "sort": "pARKPM",
+     "lead": "pARKPM"
     },
     {
      "page": "college-basketball",
      "tab": "leaders > stats",
      "k": "D",
-     "sort": "XPM",
-     "lead": "XPM"
+     "sort": "ARKPM",
+     "lead": "ARKPM"
     },
     {
      "page": "college-basketball",
      "tab": "standouts",
      "k": "D",
-     "sort": "XPM over x",
-     "lead": "XPM over x"
+     "sort": "ARKPM over x",
+     "lead": "ARKPM over x"
     },
     {
      "page": "college-basketball",
@@ -1392,21 +1392,21 @@
      "tab": "awards > conviction",
      "k": "D",
      "sort": "season value",
-     "lead": "XPM / VORX season only"
+     "lead": "ARKPM / VORX season only"
     },
     {
      "page": "college-basketball",
      "tab": "charts",
      "k": "D P",
-     "sort": "XPM with pXPM dashed",
-     "lead": "XPM"
+     "sort": "ARKPM with pARKPM dashed",
+     "lead": "ARKPM"
     },
     {
      "page": "college-basketball",
      "tab": "depth chart / backup watch",
      "k": "P",
      "sort": "depth order / xGap",
-     "lead": "pXPM grade"
+     "lead": "pARKPM grade"
     },
     {
      "page": "college-basketball",
@@ -1468,15 +1468,15 @@
      "page": "college-basketball",
      "tab": "portal",
      "k": "P",
-     "sort": "pXPM",
-     "lead": "pXPM"
+     "sort": "pARKPM",
+     "lead": "pARKPM"
     },
     {
      "page": "college-basketball",
      "tab": "team builder",
      "k": "P",
      "sort": "next-season strength",
-     "lead": "pXPM"
+     "lead": "pARKPM"
     },
     {
      "page": "college-basketball",
@@ -1531,10 +1531,10 @@
      "pick": "VORX",
      "g": "VORX",
      "also": [
-      "XPM"
+      "ARKPM"
      ],
      "test": "team win % from summed value, same season",
-     "src": "data/nba_vorx_research.json:metrics.rXPM.same.r2",
+     "src": "data/nba_vorx_research.json:metrics.rARKPM.same.r2",
      "u": "R²",
      "where": [
       "nba#leaders",
@@ -1545,14 +1545,14 @@
     },
     {
      "c": "season_rate",
-     "pick": "XPM",
-     "g": "XPM",
+     "pick": "ARKPM",
+     "g": "ARKPM",
      "also": [
-      "O-XPM",
-      "D-XPM"
+      "O-ARKPM",
+      "D-ARKPM"
      ],
      "test": "next season's team net rating",
-     "src": "data/nba_rxpm_research.json:metrics.rXPM (team-adjusted).predict",
+     "src": "data/nba_rxpm_research.json:metrics.rARKPM (team-adjusted).predict",
      "u": "R²",
      "where": [
       "nba#leaders",
@@ -1561,10 +1561,10 @@
     },
     {
      "c": "side_off",
-     "pick": "O-XPM",
-     "g": "O-XPM (NBA)",
+     "pick": "O-ARKPM",
+     "g": "O-ARKPM (NBA)",
      "test": "next season's team offense",
-     "src": "data/nba_side_research.json:sides.o.metrics.O-XPM.team",
+     "src": "data/nba_side_research.json:sides.o.metrics.O-ARKPM.team",
      "u": "R²",
      "where": [
       "nba#leaders"
@@ -1572,13 +1572,13 @@
     },
     {
      "c": "side_def",
-     "pick": "D-XPM",
-     "g": "D-XPM (NBA)",
+     "pick": "D-ARKPM",
+     "g": "D-ARKPM (NBA)",
      "also": [
       "MD / PAOE"
      ],
      "test": "next season's team defense",
-     "src": "data/nba_side_research.json:sides.d.metrics.D-XPM.team",
+     "src": "data/nba_side_research.json:sides.d.metrics.D-ARKPM.team",
      "u": "R²",
      "where": [
       "nba#leaders",
@@ -1597,10 +1597,10 @@
      "pick": "VORX",
      "g": "VORX",
      "also": [
-      "XPM"
+      "ARKPM"
      ],
      "test": "team win % from summed value, same season",
-     "src": "data/nba_vorx_research.json:metrics.rXPM.same.r2",
+     "src": "data/nba_vorx_research.json:metrics.rARKPM.same.r2",
      "u": "R²",
      "where": [
       "nba#peak-seasons",
@@ -1612,7 +1612,7 @@
      "pick": "VORX",
      "g": "VORX",
      "also": [
-      "XPM"
+      "ARKPM"
      ],
      "test": "rookies, rank against the next three seasons' VORX",
      "src": "data/nba_rookie_measure_research.json:targets.fv.vorx.all.rho",
@@ -1624,9 +1624,9 @@
     {
      "c": "next_game",
      "pick": "Proj",
-     "g": "XPM (proj)",
+     "g": "ARKPM (proj)",
      "also": [
-      "pXPM"
+      "pARKPM"
      ],
      "test": "cover of the 80% range",
      "src": "data/nba_proj_fit.json:vet.cover80",
@@ -1639,13 +1639,13 @@
     },
     {
      "c": "next_season",
-     "pick": "pXPM",
-     "g": "pXPM (predictive XPM)",
+     "pick": "pARKPM",
+     "g": "pARKPM (predictive ARKPM)",
      "also": [
       "1Y",
       "OVR"
      ],
-     "test": "next season's XPM",
+     "test": "next season's ARKPM",
      "src": "scripts/research/arkmetrics_dec17/nba/results.json:harness.pxpm_rebuilt.rmse",
      "u": "RMSE",
      "where": [
@@ -1657,7 +1657,7 @@
     {
      "c": "multi_year",
      "pick": "3Y",
-     "g": "1Y / 3Y XPM",
+     "g": "1Y / 3Y ARKPM",
      "also": [
       "xAAV",
       "Surplus"
@@ -1676,7 +1676,7 @@
      "pick": "OVR",
      "g": "OVR (overall)",
      "also": [
-      "pXPM"
+      "pARKPM"
      ],
      "test": "next season's value",
      "src": "scripts/research/dxpm_nov30/ovr_refit.json:live.r",
@@ -1688,9 +1688,9 @@
     {
      "c": "prospect",
      "pick": "3Y",
-     "g": "1Y / 3Y XPM",
+     "g": "1Y / 3Y ARKPM",
      "also": [
-      "aXPM"
+      "aARKPM"
      ],
      "test": "qualified rookies, rank against the next three seasons' VORX",
      "src": "data/nba_rookie_measure_research.json:targets.fv.r3.qual.rho",
@@ -1701,13 +1701,13 @@
     },
     {
      "c": "depth",
-     "pick": "pXPM",
+     "pick": "pARKPM",
      "g": "Backup watch / xGap",
      "also": [
       "xGap",
       "OVR"
      ],
-     "test": "next season's XPM",
+     "test": "next season's ARKPM",
      "src": "scripts/research/arkmetrics_dec17/nba/results.json:carried.depth_grade_pxpm.after",
      "u": "RMSE",
      "where": [
@@ -1717,10 +1717,10 @@
     },
     {
      "c": "award_odds",
-     "pick": "voter models, the games left on pXPM",
+     "pick": "voter models, the games left on pARKPM",
      "p": "voter models",
      "g": "Award odds",
-     "test": "XPM over the rest of the season",
+     "test": "ARKPM over the rest of the season",
      "src": "scripts/research/arkmetrics_dec17/nba/results.json:carried.award_left_rate_pxpm.after",
      "u": "RMSE",
      "where": [
@@ -1821,10 +1821,10 @@
    "boards": [
     {
      "page": "nba",
-     "tab": "VORX/XPM leaders",
+     "tab": "VORX/ARKPM leaders",
      "k": "D",
-     "sort": "XPM on the qualified default, VORX under 1,000 MP",
-     "lead": "the ranked number (VORX or XPM), then XPM, O-XPM, D-XPM, pXPM, Proj, 3Y, OVR"
+     "sort": "ARKPM on the qualified default, VORX under 1,000 MP",
+     "lead": "the ranked number (VORX or ARKPM), then ARKPM, O-ARKPM, D-ARKPM, pARKPM, Proj, 3Y, OVR"
     },
     {
      "page": "nba",
@@ -1838,7 +1838,7 @@
      "tab": "overall",
      "k": "P",
      "sort": "OVR",
-     "lead": "OVR, then pXPM and the OVR inputs"
+     "lead": "OVR, then pARKPM and the OVR inputs"
     },
     {
      "page": "nba",
@@ -1851,22 +1851,22 @@
      "page": "nba",
      "tab": "rookies",
      "k": "D",
-     "sort": "VORX (XPM on the qualified view)",
-     "lead": "VORX, XPM, then pXPM, 3Y, aXPM, Proj"
+     "sort": "VORX (ARKPM on the qualified view)",
+     "lead": "VORX, ARKPM, then pARKPM, 3Y, aARKPM, Proj"
     },
     {
      "page": "nba",
      "tab": "next up",
      "k": "P",
      "sort": "EDGE",
-     "lead": "EDGE, BO%, signals, usage, MPG, XPM, pXPM, CEIL"
+     "lead": "EDGE, BO%, signals, usage, MPG, ARKPM, pARKPM, CEIL"
     },
     {
      "page": "nba",
      "tab": "G League",
      "k": "P",
      "sort": "the view (NBA%)",
-     "lead": "NBA%, REG%, xVORX, xXPM, OVR after the box line"
+     "lead": "NBA%, REG%, xVORX, xARKPM, OVR after the box line"
     },
     {
      "page": "nba",
@@ -1886,29 +1886,29 @@
      "page": "nba",
      "tab": "charts",
      "k": "D",
-     "sort": "career XPM with pXPM dashed; scatter age x XPM",
-     "lead": "XPM"
+     "sort": "career ARKPM with pARKPM dashed; scatter age x ARKPM",
+     "lead": "ARKPM"
     },
     {
      "page": "nba",
      "tab": "ARKLIST",
      "k": "D",
-     "sort": "XPM as played",
-     "lead": "XPM"
+     "sort": "ARKPM as played",
+     "lead": "ARKPM"
     },
     {
      "page": "nba",
      "tab": "depth chart",
      "k": "P",
      "sort": "depth order",
-     "lead": "pXPM grade"
+     "lead": "pARKPM grade"
     },
     {
      "page": "nba",
      "tab": "backup watch",
      "k": "P",
      "sort": "xGap",
-     "lead": "xGap, pXPM grades, OVR, St OVR"
+     "lead": "xGap, pARKPM grades, OVR, St OVR"
     },
     {
      "page": "nba",

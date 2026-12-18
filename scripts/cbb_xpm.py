@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""CBB pXPM: projected (next-season) box plus-minus per 100 possessions, O and D, from Barttorvik player seasons.
+"""CBB pARKPM: projected (next-season) box plus-minus per 100 possessions, O and D, from Barttorvik player seasons.
 
 Per side s (O, D), a player's season n line and the two before it:
   h_s   = sum_k w_k e_k BPM_s,k / sum_k w_k e_k   (k = n, n-1, n-2; e = minutes)
   sh_s  = (E h_s + K mu_s) / (E + K)              (E = sum_k w_k e_k; mu_s = season n mean BPM_s of players under 200 minutes)
   pXPM_s = b . [1, sh_s, ln(1 + e_n/100), So, Jr, Sr, z(12 box rates) x e_n/(e_n + 200)]
-  pXPM  = pXPM_O + pXPM_D
+  pARKPM  = pXPM_O + pXPM_D
 Box rates (steal, block, OREB, DREB, assist, turnover, FT rate, 3PA/100, rim share of shots, usage, TS, height) are
 z-scored on the season's own norms (300+ minute players, minutes weighted, stored in the fit; a season after the fit
 uses the last stored one), capped at 3 SD. b is fit on next-season side BPM weighted by next-season minutes, ridge 10 on
@@ -16,14 +16,14 @@ Research and the backtests against BPM: scripts/research/cbb_xpm_nov26/ (the D s
 every line source, and BPM alone costs .4% of the D side's next-season squared error).
 
 The form above is the core the fitted models read (the FV returner driver and the roster prior were fit on it, and both
-carry recruiting rank and team terms of their own). The pXPM shown on the boards (pxpm2_*, beta2 in the fit file; Nov 26
+carry recruiting rank and team terms of their own). The pARKPM shown on the boards (pxpm2_*, beta2 in the fit file; Nov 26
 2026, scripts/research/cbb_xpm_nov26/pxpm2.py) adds, per side, ridge 10:
   team context  = 5 x the minutes-weighted mean side BPM of his season-n team's lines / 10, and that x Fr
   recruit rating = Barttorvik rec / 100 x (Fr, So, Jr+), and a has-rating flag x (Fr, So, Jr+)
 Walk-forward next-season team R2 .7325 -> .7457 (13/14 pairs, t 7.9), player r .770 -> .780, RMSE 2.359 -> 2.316; inside the
 roster prior .7649 -> .7677 (t 3.7), as the FV driver a tie (t .9, 1.0), so the fitted models move at their next refit.
 
-rXPM (descriptive, season only; rxpm_lines): BPM's split between teammates on GBPM's team totals, per side:
+rARKPM (descriptive, season only; rxpm_lines): BPM's split between teammates on GBPM's team totals, per side:
   rXPM_s = BPM_s + team minutes-weighted mean of (GBPM_s - BPM_s)
 scripts/research/cbb_xpm_nov26/rxpm10.py: against GBPM the who-sat-out test is better in all three designs (t 3.0, 4.9, 1.9)
 and next-season team R2 .611 -> .624 (12/14) on identical team totals; against BPM schedule-adjusted wins (WAB a game) R2
@@ -32,7 +32,7 @@ The board's rows then carry STAB_K minutes of the low-minute mean on each side (
 
     python3 scripts/cbb_xpm.py --fit      # data/cbb_xpm_fit.json from the 2008-09 ... 2025-26 pairs (no 2026-27 outcome)
     python3 scripts/cbb_xpm.py --fit2     # adds beta2 (the board form) to that file; the core beta is left as it is
-    python3 scripts/cbb_xpm.py --freeze   # scripts/data/cbb_pxpm_2026.json: board-form pXPM by Barttorvik pid after 2025-26
+    python3 scripts/cbb_xpm.py --freeze   # scripts/data/cbb_pxpm_2026.json: board-form pARKPM by Barttorvik pid after 2025-26
 """
 import json, math, os, sys
 from collections import defaultdict
@@ -122,7 +122,7 @@ def row(seasons, NM):
 
 
 def pxpm_parts(seasons):
-    """(pXPM, O, D) after a career's last line (seasons in order, each a Barttorvik-style line); None without minutes"""
+    """(pARKPM, O, D) after a career's last line (seasons in order, each a Barttorvik-style line); None without minutes"""
     if not seasons or not mins(seasons[-1]) or seasons[-1].get('obpm') is None or seasons[-1].get('dbpm') is None: return None
     F = _fit(); y = seasons[-1].get('year')
     NM = F['norms'].get(str(y)) or F['norms'][max(F['norms'], key=int)]
@@ -135,7 +135,7 @@ CORE = True       # True: the fitted models read the box form (pxpm_parts), as b
 
 
 def pxpm_lines(seasons):
-    """the FV driver: pXPM after a career's last line (cbb_fit.features passes the seasons before the board season).
+    """the FV driver: pARKPM after a career's last line (cbb_fit.features passes the seasons before the board season).
     The fuller form (pxpm2_parts: + team context + recruit rating) since Nov 26 2026 (pxpm3.py); team context from
     scripts/data/cbb_team_ctx.json, a season not in it from set_ctx or Barttorvik's file"""
     try: p = pxpm_parts(seasons) if CORE else pxpm2_parts(seasons)
@@ -145,7 +145,7 @@ def pxpm_lines(seasons):
 
 _V = {}
 def values(y):
-    """season y -> {pid: (pXPM, O, D, minutes)} from Barttorvik's files"""
+    """season y -> {pid: (pARKPM, O, D, minutes)} from Barttorvik's files"""
     if y in _V: return _V[y]
     S = {k: season_lines(k) for k in (y - 2, y - 1, y)}
     res = {}
@@ -157,7 +157,7 @@ def values(y):
 
 
 def pxpm_of(pid, year):
-    """one player season's pXPM from Barttorvik's files (None without a line): the roster prior's input"""
+    """one player season's pARKPM from Barttorvik's files (None without a line): the roster prior's input"""
     try: v = (values if CORE else values2)(int(year)).get(str(pid))
     except (OSError, ValueError, TypeError, KeyError): return None
     return v[0] if v else None
@@ -238,7 +238,7 @@ def extra(n, ctx):
 
 
 def pxpm2_parts(seasons, ctx=None):
-    """(pXPM, O, D), board form, after a career's last line; ctx = that line's team (O, D) context (looked up when None)"""
+    """(pARKPM, O, D), board form, after a career's last line; ctx = that line's team (O, D) context (looked up when None)"""
     if not seasons or not mins(seasons[-1]) or seasons[-1].get('obpm') is None or seasons[-1].get('dbpm') is None: return None
     F = _fit(); n = seasons[-1]; y = n.get('year')
     if 'beta2' not in F: return pxpm_parts(seasons)
@@ -250,7 +250,7 @@ def pxpm2_parts(seasons, ctx=None):
 
 _V2 = {}
 def values2(y):
-    """season y -> {pid: (pXPM, O, D, minutes)}, board form, from Barttorvik's files"""
+    """season y -> {pid: (pARKPM, O, D, minutes)}, board form, from Barttorvik's files"""
     if y in _V2: return _V2[y]
     S = {k: season_lines(k) for k in (y - 2, y - 1, y)}; C = team_ctx(S[y].values()); res = {}
     for pid, n in S[y].items():
@@ -284,7 +284,7 @@ def fit2():
 
 
 def freeze():
-    """board-form pXPM by pid after LAST_TARGET's lines (a player whose last line is the season before carries that one),
+    """board-form pARKPM by pid after LAST_TARGET's lines (a player whose last line is the season before carries that one),
     read by the boards so no workflow needs Barttorvik's season files"""
     out = {}
     for y in (LAST_TARGET - 1, LAST_TARGET):
@@ -299,7 +299,7 @@ def freeze():
 
 _FZ = None
 def frozen():
-    """pid -> [pXPM, O, D, line season, name, team] (scripts/data/cbb_pxpm_<season>.json); {} when the file is missing"""
+    """pid -> [pARKPM, O, D, line season, name, team] (scripts/data/cbb_pxpm_<season>.json); {} when the file is missing"""
     global _FZ
     if _FZ is None:
         try: _FZ = json.load(open(FROZEN))['players']
@@ -307,7 +307,7 @@ def frozen():
     return _FZ
 
 
-# ---------------------------------------------------------------- rXPM (descriptive)
+# ---------------------------------------------------------------- rARKPM (descriptive)
 def rxpm_shift(lines, team=lambda l: l.get('team'), m=mins):
     """team -> (O, D) shift = minutes-weighted mean of (GBPM_s - BPM_s) over a season's lines that carry both"""
     a = defaultdict(lambda: [0.0, 0.0, 0.0])
@@ -319,7 +319,7 @@ def rxpm_shift(lines, team=lambda l: l.get('team'), m=mins):
 
 
 def rxpm_lines(lines, team=lambda l: l.get('team'), m=mins, shift=None):
-    """sets xpm / oxpm / dxpm (rXPM) on each line of one season; a team with no game BPM keeps BPM"""
+    """sets xpm / oxpm / dxpm (rARKPM) on each line of one season; a team with no game BPM keeps BPM"""
     sh = shift if shift is not None else rxpm_shift(lines, team, m)
     for l in lines:
         if l.get('obpm') is None or l.get('dbpm') is None: continue
@@ -327,11 +327,11 @@ def rxpm_lines(lines, team=lambda l: l.get('team'), m=mins, shift=None):
     return lines
 
 
-STAB_K = 100                                     # minutes of the low-minute mean every rXPM row carries (rxpm_stab())
+STAB_K = 100                                     # minutes of the low-minute mean every rARKPM row carries (rxpm_stab())
 
 
 def rxpm_stab(pairs, k=None):
-    """pairs = [(line, minutes)] of one season, after rxpm_lines. A 40-minute BPM can read +/-20, so each side of rXPM is
+    """pairs = [(line, minutes)] of one season, after rxpm_lines. A 40-minute BPM can read +/-20, so each side of rARKPM is
     shrunk toward the mean of the lines under 200 minutes by STAB_K minutes (a 1,000-minute regular moves a tenth of the
     way, a 60-minute line most of it). The unshrunk values stay in xpm0 / oxpm0 / dxpm0 (VORX has its own shrink and reads
     those). scripts/cbb_side_research.py (Nov 30 2026): next-season team offense R2 .516 -> .547 and defense .521 -> .553,

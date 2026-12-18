@@ -1,10 +1,10 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""NBA: opponent adjustment of the per-game box value (box XPM, scripts/nba_inseason.py), Nov 20 2026.
+"""NBA: opponent adjustment of the per-game box value (box ARKPM, scripts/nba_inseason.py), Nov 20 2026.
 
     python3 scripts/research/oppwx_nov20/nba_test.py      # needs scripts/nba_box_hist.json.gz (nba_inseason.py --pull)
 
-Game value = the box-XPM weights (fit on the seasons before) on the game's box line over the league's rates, so a
-player's season rate is his box XPM. Two forms: with the on-court plus-minus term (the in-season value) and box only.
+Game value = the box-ARKPM weights (fit on the seasons before) on the game's box line over the league's rates, so a
+player's season rate is his box ARKPM. Two forms: with the on-court plus-minus term (the in-season value) and box only.
 Opponent = what that team allowed opposing players per minute in its other games (oppadj.py). Tune 2015-21, held 2022-26.
 """
 import json, os, sys

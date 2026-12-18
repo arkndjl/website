@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Noah Nov 26: pXPM vs BPM as a CBB FV driver. cbb_fv_drivers.py's protocol (shipped returner drivers and rung penalties
-from data/cbb_fit.json, boards 2009-16, outcome = realized FV on peak NBA XPM, out-of-fold rung deviance / null, two
-5-fold player splits, player-clustered paired t; bar: gain in both splits, >= 4/5 folds each, t >= 2). pXPM = last college
-season's pXPM (pxpm_loso.json.gz: coefficients never fit on that season's own next-season BPM, no NBA data).
-  add   : pXPM (and O / D) added to the shipped set
-  swap  : pXPM in place of bpm3, of bpm, of both (head to head with BPM)
+"""Noah Nov 26: pARKPM vs BPM as a CBB FV driver. cbb_fv_drivers.py's protocol (shipped returner drivers and rung penalties
+from data/cbb_fit.json, boards 2009-16, outcome = realized FV on peak NBA ARKPM, out-of-fold rung deviance / null, two
+5-fold player splits, player-clustered paired t; bar: gain in both splits, >= 4/5 folds each, t >= 2). pARKPM = last college
+season's pARKPM (pxpm_loso.json.gz: coefficients never fit on that season's own next-season BPM, no NBA data).
+  add   : pARKPM (and O / D) added to the shipped set
+  swap  : pARKPM in place of bpm3, of bpm, of both (head to head with BPM)
 -> fv.json"""
 import gzip, hashlib, json, math, os, sys
 from collections import defaultdict
@@ -31,7 +31,7 @@ def rows_for(years, last_max):
             q = PX.get(int(p['year']), {}).get(str(c['pid'])); n += 1
             if q: hit += 1; f['pxpm'], f['pxpm_o'], f['pxpm_d'] = q[0] + q[1], q[0], q[1]
             rows.append({'pid': c['pid'], 'name': c['name'], 'year': s['year'], 'y': c['nba']['fvx'], 'f': f})
-    print('pXPM join', hit, '/', n, flush=True)
+    print('pARKPM join', hit, '/', n, flush=True)
     return rows, careers
 
 
@@ -67,9 +67,9 @@ def main():
     rr = [r for r in rows if not r['f']['newcomer']]
     out = {'kept': kept, 'n': len(rr)}
     out['add'] = V.run(rr, kept, ['pxpm', 'pxpm_o', 'pxpm_d'], lam, 'add to the shipped returner set')
-    S = {'pXPM for bpm3': [k if k != 'bpm3' else 'pxpm' for k in kept],
-         'pXPM for bpm': [k if k != 'bpm' else 'pxpm' for k in kept],
-         'pXPM for bpm + bpm3': [k for k in kept if k not in ('bpm', 'bpm3')] + ['pxpm'],
+    S = {'pARKPM for bpm3': [k if k != 'bpm3' else 'pxpm' for k in kept],
+         'pARKPM for bpm': [k if k != 'bpm' else 'pxpm' for k in kept],
+         'pARKPM for bpm + bpm3': [k for k in kept if k not in ('bpm', 'bpm3')] + ['pxpm'],
          'bpm3 dropped (reference)': [k for k in kept if k != 'bpm3']}
     out['swap'] = {}
     for nm, alt in S.items():

@@ -1,7 +1,7 @@
 {{- /* team -> summed P50 rest-of-season value (NFL/NHL WAR, NBA VORX) from the projections tab's file
        (static/data/pctl-<sport>.json, scripts/player_pctl.py). Display only: not part of the rating. */ -}}
 {{- $s := newScratch }}
-{{- /* the NBA file carries Basketball-Reference codes (the XPM board's); the power table keys by ESPN's */ -}}
+{{- /* the NBA file carries Basketball-Reference codes (the ARKPM board's); the power table keys by ESPN's */ -}}
 {{- $espn := dict "GSW" "GS" "NOP" "NO" "SAS" "SA" "NYK" "NY" "UTA" "UTAH" "WAS" "WSH" "PHO" "PHX" "BRK" "BKN" "CHO" "CHA" }}
 {{- $fn := printf "static/data/pctl-%s.json" .sport }}
 {{- if fileExists $fn }}

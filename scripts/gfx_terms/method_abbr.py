@@ -157,10 +157,10 @@ def best_metric(h):
     nba = h.J('data/nba_xpm_predictive_research.json')['all']
     nfl, cfb, nhl, soc, tn, cs = R('nfl')['metrics'], R('cfb')['player'], R('nhl'), R('soccer'), R('tennis'), R('cs2')['player']
     first = lambda d, pre: next(v for k, v in d.items() if k.startswith(pre))
-    desc = [['NBA rXPM', nba['rXPM']['describe']], ['NHL WAR', nhl['metrics']['WAR (descriptive)']['describeHeld']],
+    desc = [['NBA rARKPM', nba['rARKPM']['describe']], ['NHL WAR', nhl['metrics']['WAR (descriptive)']['describeHeld']],
             ['Soccer SVAR', soc['metrics']['SV/SVAR']['describeHeld']], ['CFB XV', cfb['xv']['describe7']['oos']],
             ['NFL XV', nfl['xv']['describe']['heldR2']], ['CS2 RWA', cs['RWA rating']['describeHeld']], ['Tennis PA', tn['metrics']['ppa']['describe_held']['r2']]]
-    pred = [['NBA pXPM', nba['pXPM']['predict']], ['Soccer p/90', first(soc['candidates'], 'P4')['after']['predictTeam']],
+    pred = [['NBA pARKPM', nba['pARKPM']['predict']], ['Soccer p/90', first(soc['candidates'], 'P4')['after']['predictTeam']],
             ['NHL pWAR', first(nhl['candidates'], 'P3')['test']['predictTeam'][1]], ['NFL AV', nfl['av']['predict']['teamR2']],
             ['CFB cWAR', cfb['cwar']['predict7']['team']], ['CS2 RWA', cs['RWA rating']['predictTeamMonth']],
             ['Tennis ARK', first(tn['candidates'], 'P1')['cand_r2']]]

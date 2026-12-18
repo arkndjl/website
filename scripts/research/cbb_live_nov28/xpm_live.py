@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Test 2 (prereg.md): rXPM in place of BPM in the in-season line the "now" grade reads, the FV model unchanged.
+"""Test 2 (prereg.md): rARKPM in place of BPM in the in-season line the "now" grade reads, the FV model unchanged.
 
 cbb_live_backtest's design on 2009-10 to 2018-19 (careers with an outcome): each player's line rebuilt at the nine
 checkpoints, his games projected to a full season (the board's reading, data/cbb_live_fit.json "now"). Arm BPM = the
-line as the board reads it; arm XPM = each side's BPM plus his team's minutes-weighted mean of (side GBPM - side BPM)
+line as the board reads it; arm ARKPM = each side's BPM plus his team's minutes-weighted mean of (side GBPM - side BPM)
 over every line to date at that team (scripts/cbb_xpm.py rxpm_shift on lines to date), BPM = O + D. The in-season
 blend (1 - w) pre + w now, w = n / (n + k); k per arm and group picked with the season held out on realized rung
 deviance, scored on the held-out season (cbb_live_backtest's kRealized arithmetic).

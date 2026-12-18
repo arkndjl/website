@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""NBA D-XPM round 2 (Nov 30 2026): can the defensive half lead D-DPM and D-BPM by more?
+"""NBA D-ARKPM round 2 (Nov 30 2026): can the defensive half lead D-DPM and D-BPM by more?
 
-Test (as scripts/nba_side_research.py): season-n D-XPM x share of season-(n+1) team minutes x 5 against the team's
+Test (as scripts/nba_side_research.py): season-n D-ARKPM x share of season-(n+1) team minutes x 5 against the team's
 season-(n+1) defense, nine pairs. Every candidate changes the box blend and is then team-adjusted again, so the
 same-season fit stays whole. Leave one pair out: parameters are picked on the other eight, the held-out pair is scored,
-predictions pooled. Pass: P(better than live D-XPM) >= .9 over 2,000 resamples of the pairs and more pairs won than lost.
+predictions pooled. Pass: P(better than live D-ARKPM) >= .9 over 2,000 resamples of the pairs and more pairs won than lost.
   A  box terms: the blend plus b x (steal %, block %, defensive rebound %, fouls, on-court plus-minus, on-off, centre
      share), each centred on the team, b by ridge on next season's team defense
   B  minutes shrink of every row's defensive blend toward the low-minute mean (k minutes)

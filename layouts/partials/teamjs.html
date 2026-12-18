@@ -62,7 +62,7 @@
       logo: function (k) { return '/img/nba/' + k.toLowerCase() + '.png'; }, head: function (r) { return [r.cname, r.rec, 'ORtg ' + sgn(r.off), 'DRtg ' + sgn(r.dfn), 'pace ' + f1(r.pace)]; },
       lab: { elo: 'Elo', eff: 'net rating', mkt: 'market', lin: 'lineup', roster: 'roster value', inj: 'injuries' },
       say: { elo: ['Elo: wins and margins', 'Elo: wins and margins'], eff: ['opponent-adjusted net rating', 'opponent-adjusted net rating'], mkt: ['priced well by earlier closing spreads', 'priced low by earlier closing spreads'],
-        lin: ['lineup above its usual one', 'lineup below its usual one'], roster: ['roster value by player (XPM x minutes)', 'roster value by player (XPM x minutes)'],
+        lin: ['lineup above its usual one', 'lineup below its usual one'], roster: ['roster value by player (ARKPM x minutes)', 'roster value by player (ARKPM x minutes)'],
         inj: ['healthier than the league today', 'today\'s injury report'] },
       odds: function (r) { return [['xW', f1(r.wins)], ['playoff', pc(r.playoff)], ['top 6', pc(r.top6)], ['conf title', pc(r.conf)], ['NBA title', pc(r.title)], ['#1 pick', r.pick1 ? pc(r.pick1) : null]]; } },
     nhl: { key: 't', name: function (r) { return r.t; }, unit: 'goals', d: 2, scale: 0.6, thr: 0.04, vs: 'an average team on neutral ice',

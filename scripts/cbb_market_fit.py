@@ -78,7 +78,7 @@ def player_rows(write=False):
     by = defaultdict(list)
     for r in out:
         r['year'] = int(r['year']); r['pid'] = int(r['pid'])
-        # pXPM after the season (board form, coefficients fit on earlier seasons only): the production input of Transfer%
+        # pARKPM after the season (board form, coefficients fit on earlier seasons only): the production input of Transfer%
         # and landing since Nov 26 2026 (rate()); a row the history file lacks keeps its BPM
         r['px'] = XH.get(r['pid'], r['year'], 'px2')
         by[r['year']].append(r)
@@ -86,10 +86,10 @@ def player_rows(write=False):
 
 
 def rate(r):
-    """the player's level in the move and landing inputs: pXPM (what he projects to be next season: 'px' on a history
+    """the player's level in the move and landing inputs: pARKPM (what he projects to be next season: 'px' on a history
     row, the board's live projection on a live row, which passes it as 'bpm'), else the season's BPM.
     scripts/research/xpm_swap_nov26/market.py, 2025->26 held out: Transfer% log loss .8999 -> .8862 (t 6.5, AUC .710 -> .725),
-    landing log P(school) -5.470 -> -5.419 (t 6.0, top 10 15.1% -> 16.4%); rXPM in the same slot was worse (t -5.1)"""
+    landing log P(school) -5.470 -> -5.419 (t 6.0, top 10 15.1% -> 16.4%); rARKPM in the same slot was worse (t -5.1)"""
     v = r.get('px')
     return v if v is not None else (r.get('bpm') or 0.0)
 
