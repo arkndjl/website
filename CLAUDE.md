@@ -110,6 +110,10 @@
   tests for NBA and NHL had read the unfinished 2026-27 file as the outcome of 2025-26 rows: `rows(last=2025)` in
   `scripts/research/ovr_nov28/nba.py` / `nhl.py` now stops at 2025-26 (retest `ovr_nov28_lockbox_rows`). A research loader that globs
   season files names its last season, never "the newest file".
+- Calls after the audit (Noah, Dec 18): true freshmen tabs lead with FV (CFB and CBB, a prospect board, never the season stat). The
+  tennis serve + return tabs lead with and rank by rARKPA, his call left to the context: the tab is the last 52 weeks, so its lead is
+  the 52-week number with rSPW+ / rRPW+, and ARKPA (every earlier match, half-life a year) sits with SPW+ / RPW+, the forecast pair;
+  on the held-out half of a season ARKPA read R2 .141 against .135 (t -4.58), the cost of the season-only lead.
 - A metric's board file can trail its code: a column or chart metric that reads a new key is drawn only once the rows carry it
   (`xv60` in charts_build.py, `srwa`, `rin`, `wab`), so a merge never waits on a board run.
 - Glossary adds: lines appended to a term that is itself an add are applied after the adds (`_late` in library_glossary.py).
