@@ -26,3 +26,7 @@ and DPM halves .763.
 
 VORA (was VORX) against Basketball-Reference's totals (`vora.py`): next season's team wins from the season-n totals of each
 next-season roster, VORA .569, VORP .547 (t 3.14, VORA ahead in 7 of 9 pairs), WS .482 (t 5.30, 9 of 9).
+
+Same-season team net R2 on the same players (`describe`): XPM .994, BPM .980, LEBRON .897, DPM .870, xpmhoops .702, PER .690,
+WS/48 .249; XPM before its team adjustment .955, pXPM .937. XPM and BPM are adjusted to the team's rating, so both sit near 1
+by construction (scripts/nba_rxpm_research.py).

@@ -106,11 +106,16 @@ def main():
                 pl += [(v[pid], q[tk], q['mp']) for pid, q in R.S[n + 1]['p'].items() if q['mp'] >= 250 and pid in both and pid in v and q.get(tk) is not None]
             rr[tk] = round(wcorr(pl), 4); rr['n'] = len(pl)
         rr['avg'] = round((rr['bpm'] + rr['dpm']) / 2, 4); res['player'][m] = rr; print('player', m, rr)
-    for m in ('xpmhoops XPM', 'our XPM'):
+    # same-season team net rating from this season's values and minutes, the same players; ARKPM and BPM are adjusted to
+    # their team's rating, so both sit near 1 by construction (scripts/nba_rxpm_research.py)
+    for m in M['net']:
         res['describe'][m] = round(R.r2(sum((_desc(M['net'][m](n), n) for n in R.TEAMPAIRS), [])), 4)
+    res['describe']['our XPM box blend'] = round(R.r2(sum((_desc(ours(n, 'xpm'), n) for n in R.TEAMPAIRS), [])), 4)
     print('describe', res['describe'])
     res['games'] = {'all': games(), 'stamped': games(True)}; print('games', res['games'])
-    json.dump(res, open(os.path.join(ROOT, 'data', 'xpmhoops_research.json'), 'w'), indent=1)
+    fn = os.path.join(ROOT, 'data', 'xpmhoops_research.json')
+    if os.path.exists(fn) and 'vora' in json.load(open(fn)): res['vora'] = json.load(open(fn))['vora']   # vora.py's block
+    json.dump(res, open(fn, 'w'), indent=1)
 
 
 def _desc(vals, n):
