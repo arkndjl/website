@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-17",
-"n":276,
+"n":313,
 "count":{
 "watching":3,
 "done":2,
@@ -9,7 +9,7 @@
 "shipped":9,
 "due":9,
 "data":1,
-"waiting":247
+"waiting":284
 },
 "next":[
 "understat_return",
@@ -190,6 +190,7 @@
 "gate":"No gate: store the params each block was fit on and stop build() when they differ from params.",
 "due":"2026-12-14",
 "est":0,
+"issue":1747,
 "state":"due"
 },
 {
@@ -206,6 +207,7 @@
 "gate":"next-season WAR error t <= -2 leaving one season out, worse on none past 1",
 "due":"2026-12-15",
 "est":0,
+"issue":1745,
 "state":"due"
 },
 {
@@ -222,6 +224,7 @@
 "gate":"soccer_players.py --fit with the rate in FEATS: held-out error lower with it than without (the fit's own rule), then every model that reads GAR through its own gate",
 "due":"2026-12-15",
 "est":0,
+"issue":1746,
 "state":"due"
 },
 {
@@ -239,6 +242,7 @@
 "gate":"walk-forward, held at real asks; no pick unless profit holds at the ask",
 "due":"2026-12-15",
 "est":1,
+"issue":1744,
 "state":"due"
 },
 {
@@ -275,6 +279,7 @@
 "gate":"winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus",
 "due":"2026-12-16",
 "est":0,
+"issue":1750,
 "state":"due"
 },
 {
@@ -291,6 +296,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -308,6 +314,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -364,6 +371,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across classes means the map is refit on the live arithmetic, which ships if the top-64 squared error is better at t <= -2 with the class held out and the forward classes (2016-19) agree in sign",
 "due":"2026-12-16",
 "est":0,
+"issue":1754,
 "state":"due"
 },
 {
@@ -406,6 +414,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -553,6 +562,22 @@
 "state":"waiting"
 },
 {
+"key":"soccer_fm_gar_keeper_refit",
+"t":"Soccer FotMob stand-in: refit on SV with keepers' saves on shots on target",
+"sp":[
+"Soccer"
+],
+"ar":"metrics",
+"kind":"data",
+"how":"hand",
+"was":"Dec 17 2026: SV's keeper term changed and the stand-in's SV target is still the form before it, so this season's keeper rows from FotMob are served on the old footing.",
+"trigger":"the FotMob match cache is on the machine",
+"gate":"no gate: fit and serve on the same form; report r against the Understat SV on shared seasons (was .95)",
+"due":"2026-12-24",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"cs2_reach_centred",
 "t":"CS2 prospects: T1% on a centred rating",
 "sp":[
@@ -601,6 +626,22 @@
 "state":"waiting"
 },
 {
+"key":"cbb_xpm_shift_usage",
+"t":"CBB O-XPM: the offensive team shift by usage",
+"sp":[
+"CBB"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: who sat out, offense R2 .0399 to .0401 (t -4.89, 10 of 10); smaller than the minutes form on the same side (.0403), so only one of the two can ship",
+"trigger":"run with cbb_xpm_shift_minutes",
+"gate":"who sat out, offense, above the minutes form at t <= -2 on the same seasons",
+"due":"2027-01-15",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"cbb_dob_exact_top300",
 "t":"CBB board: day-precise birth dates for the top 300",
 "sp":[
@@ -633,6 +674,22 @@
 "state":"waiting"
 },
 {
+"key":"cbb_xpm_shift_minutes",
+"t":"CBB rXPM: the team shift by minutes a game instead of the same for every player",
+"sp":[
+"CBB"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: who sat out, net R2 .0734 to .0737 (t -5.97, 10 of 10 seasons), offense .0399 to .0403, defense level; next-season team net R2 .6147 to .6165; passed its gate and was not shipped (the point-in-time history and the five fits that train on it could not be rebuilt on the same form that day)",
+"trigger":"a machine with Barttorvik's season files in scripts/.cache/cbb/bt (the cbb-board runner's cache), so cbb_xpm_hist.py can be rebuilt on the new form",
+"gate":"scripts/research/arkmetrics_dec17/cbb/prereg.md S3 confirmed on the 19-season designs of scripts/research/cbb_xpm_nov26/rxpm10.py (who sat out t <= -2 on all / starters, WAB a game no worse), then each model that trains on scripts/data/cbb_xpm_hist.json.gz through its own gate (xXPM, Next, next up, Transfer%, landing)",
+"due":"2027-01-15",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"cfb_dist_odds_form",
 "t":"CFB FV odds: the 40+ and 50+ chances at FV 40-54, an odds form apart from the location",
 "sp":[
@@ -644,6 +701,22 @@
 "was":"deferred Dec 7 2026: the scorecard still runs hot (class held out, 5,769 rows: FV 40-44 40+ .531 given .450 became; 45-49 .640 and .581; 50-54 50+ .537 and .375, mean 51.8 and 48.5; FV 25-29 cold, 40+ .154 and .189). A third location hinge at 35 failed Oct 26 (top 64 lower in 4 of 5 classes). The rows with the consensus grade are not in the repo and the all-time rows have none, so nothing was fit",
 "trigger":"the distribution rows are rebuilt (node scripts/cfb_fv_refit.mjs --dist=scripts/.cache/fvdist/cfb_rows.json, about 40 minutes with the PFN and DraftTek pulls)",
 "gate":"one logit slope and intercept a tier (30, 40, 50, 60) on the model's own odds, fit with the class held out inside each outer fold; pooled log loss on the four tiers better with class-clustered t >= 2, most classes, FV 55+ rows not worse; the headline mean is not touched. Cut the same run by consensus-lifted against model-only rows first",
+"due":"2027-01-15",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"ovr_tennis_cs2_ideas",
+"t":"CS2 OVR (the tennis half ran Dec 17): season RWA, sample shrink, age, a talent band and teammates' rating",
+"sp":[
+"CS2"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 28: not run; OVR reads ARK and the RWA rating as tested, anchors from the current board; Nov 28 round 3: still no dated rating history to test on, teammates' rating added to the list; Dec 17: the tennis half was run (ATP rPA and age shipped, WTA nothing; scripts/research/arkmetrics_dec17/tennis), the CS2 half is still open",
+"trigger":"a month-by-month pro player rating file (cs2 player ratings by month)",
+"gate":"the OVR gate on next-six-months results",
 "due":"2027-01-15",
 "est":0,
 "state":"waiting"
@@ -818,6 +891,22 @@
 "state":"waiting"
 },
 {
+"key":"soccer_rank_vs_public",
+"t":"Soccer ARK Ranking against a public club rating",
+"sp":[
+"Soccer"
+],
+"ar":"games",
+"kind":"deferred",
+"how":"hand",
+"was":"Dec 17 2026: not run. The 538 SPI club archive no longer answers and ClubElo's dated API returned 503.",
+"trigger":"a dated public club rating nobody rewrote after the matches answers (ClubElo by date, or a saved copy of 538's spi_matches.csv in scripts/.cache/soccer/vs_public/)",
+"gate":"scripts/research/rank_vs_public_dec09/prereg.md form: every system read from its ranks on one curve, three-way log loss on held big five matches, reported as it comes out",
+"due":"2027-01-15",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"soccer_odds_spread",
 "t":"Soccer prospect outcome odds at 50+ and 60+: a spread term on this season's minutes share",
 "sp":[
@@ -829,23 +918,6 @@
 "was":"not run (Dec 7 2026 scorecard read: 50+ odds 2.0 to 3.5 points low at FV 30-39 and 5.1 to 9.7 high at 45-54 on 49,247 held-out rows, 40% of bands inside the interval; hinges at 50+ and 60+ failed Oct 26 at t 1.8 and .9)",
 "trigger":"the next soccer prospects rebuild with the Transfermarkt dump on disk (the same run as soccer_lg_unrated)",
 "gate":"ranked probability score over the 40+ / 50+ / 60+ tiers, cohort held out, better at clustered t <= -2 and in 6 of 8 cohorts, the top 50 by grade not worse; the headline mean does not change",
-"due":"2027-01-15",
-"est":0,
-"state":"waiting"
-},
-{
-"key":"ovr_tennis_cs2_ideas",
-"t":"Tennis and CS2 OVR: this season's descriptive rate (PA, season RWA), sample shrink, age, a talent band and (CS2) teammates' rating, the round 3 input that passed in NBA, NHL F and soccer",
-"sp":[
-"Tennis",
-"CS2"
-],
-"ar":"players",
-"kind":"retest",
-"how":"hand",
-"was":"Nov 28: not run; OVR reads ARK and the RWA rating as tested, anchors from the current board; Nov 28 round 3: still no dated rating history to test on, teammates' rating added to the list",
-"trigger":"a season-by-season player file for each (tennis_ratings history by year, cs2 player ratings by month)",
-"gate":"the OVR gate on next-season (tennis) or next-six-months (CS2) results",
 "due":"2027-01-15",
 "est":0,
 "state":"waiting"
@@ -932,6 +1004,54 @@
 "was":"Dec 7: not run (needs league goals a game by season; the HockeyTech season cache is not in the repo). Class-out draft grades of 2016-19 reached .76 under given (t -3.12; stages 1 and 2 -1.1, t -4.5), picks 101+ worst (-.74, t -2.78); the CHL points a game of picks 33+ rose from .65 in 2008 to .80 in 2019-21, and the factors are one number a league for all seasons. Class strength reads 4.55 (2023) and 4.36 (2024) against a 2008-19 range of -3.49 to 2.45",
 "trigger":"league-season goals a game for the CHL leagues, USHL, NCAA and the European leagues (HockeyTech standings feeds already used by hockey_provisional.py; league sites)",
 "gate":"draft model with NHLe over the league-season scoring level in place of NHLe: class-out t >= 2, 8 of 12, first 64 and forward not worse, and the 2016-19 residual closer to 0",
+"due":"2027-01-31",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"awards_nhl_rate_pwar",
+"t":"NHL award odds: the games left at the calibrated pWAR rate for skaters, in place of Marcel WAR a minute",
+"sp":[
+"NHL"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: not run. Marcel WAR beat the raw pWAR rate on Nov 27 (MSE 1.811 to 1.471, t 10.74), before pWAR was calibrated",
+"trigger":"by hand, any time (past seasons only)",
+"gate":"next-season WAR at known ice time, MSE by season, paired t >= 2, and the award pool's rank correlation not lower",
+"due":"2027-01-31",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"backup_grade_nhl_pwar",
+"t":"NHL backup watch and depth chart grade: the calibrated pWAR a 60 in place of HPM",
+"sp":[
+"NHL"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: not run. HPM beat Marcel GAR a 60 on who passes the starter (log loss .437 to .466, Nov 27); the calibrated pWAR was never the candidate",
+"trigger":"by hand, any time (past seasons only)",
+"gate":"the backup passes the starter in ice time a game next season, log loss, paired t <= -2 by season",
+"due":"2027-01-31",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"pctl_nhl_prior_pwar",
+"t":"NHL projections tab: the board's pWAR a 60 as the WAR prior for skaters, in place of the Marcel WAR",
+"sp":[
+"NHL"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: not run. On next season's WAR a 60 the calibrated pWAR reads r .591 for skaters and the Marcel WAR .541; for goalies the Marcel WAR leads (.195 to .151)",
+"trigger":"by hand, any time (past seasons only)",
+"gate":"the tab's own gate: pinball loss of the WAR percentiles, leave one season out, paired t <= -2, coverage held",
 "due":"2027-01-31",
 "est":0,
 "state":"waiting"
@@ -1115,6 +1235,22 @@
 "state":"waiting"
 },
 {
+"key":"cfb_cfp_wab_season",
+"t":"CFP committee model: WAB on the season-only SRS in place of WAB on the game model's rating",
+"sp":[
+"CFB"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026: as the one input, the season-only form read the held final releases at -55.2 against -60.5 for the model-rating form; the full committee model (losses, wins, rating, WAB, champion, power conference) was not refit",
+"trigger":"the January refit of scripts/cfb_cfp.py with the 2026 releases",
+"gate":"held-out final-release log likelihood and field log loss of the full model with the input swapped, both better, t <= -2 on the field",
+"due":"2027-02-14",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"outfits_types",
 "t":"CATALOGUE outfits: piece-type pairs on top of colour",
 "sp":[
@@ -1187,6 +1323,22 @@
 "state":"waiting"
 },
 {
+"key":"cfb_pred_pedigree",
+"t":"Predictive CFB player value: HS ARK stars as a prior for returning players and for players with no graded season",
+"sp":[
+"CFB"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026: registered (A2, A3) and not run; the join of PFN's 2019-25 rows to the star grades of past classes was not built",
+"trigger":"a by-season star file for past classes (arkstars_hist.py score() on the pack, joined to PFN rows by the shared name key and school)",
+"gate":"next-season team SRS R2 held out against cWAR (.2552), t <= -2 and 5 of 6 pairs, player r within position not down by more than .01",
+"due":"2027-02-15",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"cfb_war_public_next",
 "t":"College WAR against the public PFSN grade on next season's teams",
 "sp":[
@@ -1234,6 +1386,22 @@
 "gate":"prereg.md spot test: driver x spot against the pooled driver, t >= 2, every season but one",
 "due":"2027-02-24",
 "est":0,
+"state":"waiting"
+},
+{
+"key":"nfl_specialist_rate",
+"t":"A predictive rate for NFL kickers and punters: three seasons at 1 / .7 / .5 against the one-season shrink",
+"sp":[
+"NFL"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026: next season's points over expected a play, kickers and punters pooled, MSE .00896 to .00886 (t -1.04, 6 of 9 seasons); punters t -1.62, kickers t -0.21; for kickers the one-season shrink does not beat zero (t -1.15)",
+"trigger":"2026 season finished: one more target season",
+"gate":"three seasons beat the one-season shrink at t <= -2 and in 6 of 10 seasons, and beat zero",
+"due":"2027-02-28",
+"est":1,
 "state":"waiting"
 },
 {
@@ -1379,6 +1547,22 @@
 "state":"waiting"
 },
 {
+"key":"ovr_team_nfl",
+"t":"NFL team OVR: a held-out number for the snap-weighted pXP/60 roster value",
+"sp":[
+"NFL"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026: not run; NBA and NHL team OVR carry a held-out R2 (.699, .522), the NFL none, and the repo holds three seasons of rate history",
+"trigger":"a pXP/60 file a past season (2016-25 from scripts/nfl_rate_research.py --prep), the same trigger as ovr_nfl_ideas",
+"gate":"snaps this season against last season's snaps, depth slots and equal weights on team results, as scripts/research/ovr_nov28/team.py",
+"due":"2027-02-28",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"payroll_surplus_nfl",
 "t":"Payroll Surplus and Eff+ against next-season wins, NFL",
 "sp":[
@@ -1422,6 +1606,22 @@
 "was":"Dec 9 2026, run after the CFB result: nfelo tune 2017-20 t -1.23, held 2021-25 10.277 to 10.227 (t -2.00); FPI tune t -.59, held t -1.49. Not shipped.",
 "trigger":"after the 2026 season",
 "gate":"tune and held lined MAE of the ranking's margin both t <= -2",
+"due":"2027-02-28",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"pxp_by_component",
+"t":"pXP/60 by component: the AV part and the XV part of the rate each on its own K, then the board's weights",
+"sp":[
+"NFL"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026 (scripts/research/arkmetrics_dec17/nfl/): with XV on weights fit without the season, next-season rXP/60 MSE .2451 to .2438 (t -3.35, 9 of 9 seasons), team guard .2436 to .2446; on the board's own rows (the fit script's step) .2149 to .2143, t -1.92, 8 of 9, short of the bar, so the live form stays marcelM",
+"trigger":"2026 season finished: one more target season in scripts/nfl_rate_research.py (YEARS to 2026)",
+"gate":"the fit script's own step: marcelC against marcelM at paired t <= -2 and 7 or more seasons; it adopts the form by itself",
 "due":"2027-02-28",
 "est":1,
 "state":"waiting"
@@ -1475,6 +1675,22 @@
 "state":"waiting"
 },
 {
+"key":"nba_single_game",
+"t":"NBA single-game number (a ridge box value anchored to the game margin) as a box score column",
+"sp":[
+"NBA"
+],
+"ar":"metrics",
+"kind":"deferred",
+"how":"hand",
+"was":"Dec 17: its season mean tracks season XPM at r 0.9533 against 0.8533 for Game Score and 0.6288 for plus-minus (8 of 8 seasons); odd / even reliability at 20 games 0.7078 against 0.828; not built into a page",
+"trigger":"a page that shows NBA player game lines (box scores) is built",
+"gate":"ships with the first page that shows NBA game lines; the anchor weight is tested then (a part anchor may keep more of the reliability)",
+"due":"2027-03-01",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"horizon_nfl",
 "t":"NFL games priced by days ahead (the gap kept and the miss by distance)",
 "sp":[
@@ -1507,6 +1723,38 @@
 "state":"waiting"
 },
 {
+"key":"tennis_match_pa",
+"t":"Tennis: a descriptive single-match number (match PA) on the game table",
+"sp":[
+"Tennis"
+],
+"ar":"players",
+"kind":"deferred",
+"how":"hand",
+"was":"Dec 17 2026: not built. The site shows no number for how a player played in one match. The season mean of match PA already describes the held-out half of a season far better than the raw box numbers (R2 .128 unshrunk against .042 for the dominance ratio and .028 for games won, Nov 24), but a match's serve statistics reach the pipeline only with the weekly feed, and point-by-point data to split a match is not on file.",
+"trigger":"the game table rows carry the feed's serve statistics (a join in tennis_model.build), or a point-by-point source is added",
+"gate":"descriptive, no gate to show it; as a lead column it has to explain the match's games share at least as well as the dominance ratio and repeat match to match better (t >= 2)",
+"due":"2027-03-01",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"tennis_xhold_scale",
+"t":"Tennis: xHold and xBreak on the forecast scale",
+"sp":[
+"Tennis"
+],
+"ar":"players",
+"kind":"deferred",
+"how":"hand",
+"was":"Dec 17 2026: SPW+ / RPW+ moved to the two sides of pPA (S1). Their slopes on next season's serve points are 3.04 and 3.58 on the log-odds scale, about .7 and .8 of a point next season a point shown, so xHold and xBreak still run wide of what a player goes on to hold and break. Not tested: no file scores xHold against next season's hold rate.",
+"trigger":"none",
+"gate":"next season's hold and break rates (500+ service games): squared error of xHold / xBreak with the fitted slope against the columns as shown, t <= -2 by season, 9+ of 15",
+"due":"2027-03-01",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"cbb_declare_tracker",
 "t":"CBB version of the declaration and return tracker (declares, withdraws before the NCAA date)",
 "sp":[
@@ -1533,6 +1781,22 @@
 "how":"hand",
 "trigger":"2026 participation data published",
 "gate":"walk-forward",
+"due":"2027-03-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"sv_nfl_season_shrink",
+"t":"NFL SV shrunk within the season by plays (QBs, skill players, defenders)",
+"sp":[
+"NFL"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026: registered, not run. Inside its own tabs SV's held-out describe is .284 (QB), .073 (skill) and .045 (defenders) against XV's .537, .444 and .267; the SV replay keeps sums and no play counts",
+"trigger":"play counts added to scripts/research/metric_audit_nov24/nfl/sv_prep.py (n a player and scope)",
+"gate":"describe held out inside each tab up at paired t <= -2 and 6 of 8 seasons, the season total not lower in sample by more than .02",
 "due":"2027-03-15",
 "est":1,
 "state":"waiting"
@@ -2051,6 +2315,22 @@
 "state":"waiting"
 },
 {
+"key":"cbb_returning_lead_confirm",
+"t":"CBB returning tab: Ret+In VORX as the lead, read on the live tab's own columns (VORX by position) against 2026-27's final ratings",
+"sp":[
+"CBB"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: next-season rating R2 .706 on Ret + In VORX against .027 on Ret Min% (t -33.1, 18 of 18), on the flat-line VORX of the committed history",
+"trigger":"2026-27 finished",
+"gate":"scripts/research/arkmetrics_dec17/cbb/prereg.md R1: R2 above Ret Min%'s on the October 2026 tab's own rows; also read Net against the change in rating",
+"due":"2027-04-19",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"rematch_cbb",
 "t":"CBB second and third meetings: the first loser against the game model",
 "sp":[
@@ -2202,6 +2482,54 @@
 "was":"player level passed (k=1 t 6.04, k=2 t 4.75); in the team chain t -1.76 next season, 2.44 and 1.48 at 2 and 3 seasons",
 "trigger":"the 2026-27 season is out of the lockbox (one more origin)",
 "gate":"team chain with the curve against the class-mean chain: t > -1 at every horizon and t >= 2 at one",
+"due":"2027-05-05",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cbb_pxpm_topend",
+"t":"CBB pXPM: a top-end term (P x |P|), the OVR term that passed for the NBA and NHL defensemen",
+"sp":[
+"CBB"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: next-season rXPM RMSE 2.2143 to 2.2144 (t .92, 8 of 14 origins), fitted b .0007",
+"trigger":"2026-27 finished (one more origin), before the October 2027 pXPM freeze",
+"gate":"scripts/research/arkmetrics_dec17/cbb/prereg.md P1: walk-forward RMSE below pXPM at t <= -2, more origins better",
+"due":"2027-05-05",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cbb_pxpm_avail",
+"t":"CBB pXPM: games missed last season as a term, the OVR availability term that passed for the NBA",
+"sp":[
+"CBB"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: next-season rXPM RMSE 2.2441 to 2.2446 (t 1.56, 1 of 7 origins), the fitted sign positive",
+"trigger":"2026-27 finished (one more origin), before the October 2027 pXPM freeze",
+"gate":"scripts/research/arkmetrics_dec17/cbb/prereg.md P2: walk-forward RMSE below pXPM at t <= -2, more origins better",
+"due":"2027-05-05",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cbb_game_value",
+"t":"CBB single-game value: a game-BPM count (gVORX) against Game Score on top performers",
+"sp":[
+"CBB"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: team margin R2 .582 (Game Score) against .580, t .17, 5 of 10 seasons; win log loss .4467 against .4627 (t 4.33 the wrong way); odd / even reliability .869 against .746",
+"trigger":"2026-27 game logs in, or a single-game number with the game's own on / off in it (play-by-play lineups)",
+"gate":"scripts/research/arkmetrics_dec17/cbb/prereg.md S1: held-out margin R2 above Game Score at t <= -2 and no worse on the win log loss",
 "due":"2027-05-05",
 "est":0,
 "state":"waiting"
@@ -2520,6 +2848,22 @@
 "state":"waiting"
 },
 {
+"key":"cs2_ark_pro_surface",
+"t":"Pro CS2: the ARK Rating's form (stat line + outcome credit, no opponents) as the number on a one-team surface",
+"sp":[
+"CS2"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: on 857 team-years the players' mean read r .936 against the team's round share, compared to .565 for season RWA (schedule adjusted .939 against .688); on the held-out half of a month's maps it read R2 .044 against .113 (t -12.91), and the stat line on one map tied the map RWA (.925 against .928, t -1.79). No pro page shows a map or a one-team season line, so nothing shipped",
+"trigger":"a pro box score, series line, or one-team season table is built",
+"gate":"scripts/research/arkmetrics_dec17/cs2/prereg.md family D, test 1 on that surface's rows: higher one-map R2 than the map RWA at t by month >= 2",
+"due":"2027-06-01",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"horizon_soccer",
 "t":"Soccer and CS2 matches priced by days ahead",
 "sp":[
@@ -2638,6 +2982,54 @@
 "state":"waiting"
 },
 {
+"key":"soccer_sv_sides",
+"t":"Soccer SV by side: a season-only attack and defence split",
+"sp":[
+"Soccer"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026: the attack part beat GAR Off on club goals for (R2 .902 against .836, t -10.79, 12 of 12) and the defence part lost to GAR Def on goals against (.736 against .806, t 19.05; .798, t 3.0 once keepers' saves were read on shots on target). Both sides had to pass.",
+"trigger":"2026-27 finished, or a season-only defensive input beyond on-pitch xG against is on hand",
+"gate":"both sides: club goals for and against, same season, slope left one season out, paired t <= -2 against GAR's Off and Def",
+"due":"2027-06-29",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"soccer_p90_keeper_saves",
+"t":"Soccer p/90 for keepers: a memory of saves on shots on target",
+"sp":[
+"Soccer"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026: on 941 keeper rows the term read t -1.30 on next-season SV a 90 and -0.04 on the time split (6 of 10 seasons, r .370 to .374). A keeper's p/90 stays close to a constant.",
+"trigger":"2026-27 finished",
+"gate":"paired t <= -2, time split t <= -2",
+"due":"2027-06-29",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"soccer_p90_club_change",
+"t":"Soccer p/90: seasons at another club discounted",
+"sp":[
+"Soccer"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026: the share of his weight from another club times his gap to the position mean made the held-out error worse (t 5.0, split 2.3, 2 of 10 seasons; fitted sign positive; 35% of rows moved).",
+"trigger":"2026-27 finished and a league-strength step for the club he left is in the term",
+"gate":"paired t <= -2, time split t <= -2",
+"due":"2027-06-29",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"pwar_soccer_role",
 "t":"Soccer p/90: share of the season's minutes as a term",
 "sp":[
@@ -2748,6 +3140,22 @@
 "was":"Nov 30: both failed on the tune window (Jul 2024 - Jun 2025), so neither had a held read",
 "trigger":"a year more of pro maps",
 "gate":"scripts/research/rwa_ark_nov30/prereg.md cross test: held squared error lower at t by month <= -2, then the series model check",
+"due":"2027-07-01",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cs2_srwa_in_window",
+"t":"Pro CS2 season RWA with the opposing five's credit solved inside the window",
+"sp":[
+"CS2"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: the season number credits opponents at their rating, which reads every map since 2024. Solved inside the window it lost on the held-out half (R2 .1125 to .0997, t -3.85, 2 of 16 months) and gained in sample (.3228 to .3278, t 2.98) and on team-years (r +.027, t 5.94); without the tier lift .0828 (t -7.54). Players with 1,000 rounds in 2025 move .22 on average (r .995)",
+"trigger":"a year more of pro maps",
+"gate":"prereg.md family D, test 4: held-out-half R2 not lower at t <= -2, in sample and team-year not worse",
 "due":"2027-07-01",
 "est":1,
 "state":"waiting"
@@ -3373,6 +3781,22 @@
 "state":"waiting"
 },
 {
+"key":"pwar_nhl_goalie_dec17",
+"t":"NHL goalie pWAR: a long GSAx window, GSAx by shot danger, the other goalies on his team, and GSAx by strength state",
+"sp":[
+"NHL"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: long window t -1.88 (split -1.93, r .151 to .199), danger -1.66, strength state -1.58 (split -2.05), team in net -1.09; 1,076 goalie pairs",
+"trigger":"2026-27 finished (one more season of goalie pairs)",
+"gate":"paired t <= -2 against goalies' pWAR, time split t <= -2, most seasons won, slope .8 to 1.2",
+"due":"2027-07-07",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"fwd_nhl_pwar_ros",
 "t":"NHL pWAR in season: the calibrated rate against rest-of-season WAR a 60, from the weekly board vintages",
 "sp":[
@@ -3400,6 +3824,22 @@
 "was":"Nov 28: on top of the components form role t -1.51, off / def t -.85, EV / ST t 1.58; centre aging t -1.63 alone; age x pWAR -.43; weights 1/.5/.25 +3.27",
 "trigger":"2026-27 finished (one more season of pairs)",
 "gate":"paired t <= -2 against shipped pWAR, time split t <= -2, most seasons won, slope .8-1.2",
+"due":"2027-07-07",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"pwar_nhl_dec17_fail",
+"t":"NHL pWAR: game score for forwards, shot share for defencemen on top of game score, and the Marcel WAR split into own credit and the team's leftover share",
+"sp":[
+"NHL"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: F game score t -3.92 but time split -.84; D shot share on top of game score t -2.45, split -1.47; own / team split F t -.38, D t -1.18",
+"trigger":"2026-27 finished",
+"gate":"paired t <= -2 against the shipped form, time split t <= -2, most seasons won, slope .8 to 1.2",
 "due":"2027-07-07",
 "est":1,
 "state":"waiting"
@@ -3854,6 +4294,22 @@
 "state":"waiting"
 },
 {
+"key":"oxpm_usage_adj",
+"t":"NBA O-XPM: the team adjustment handed out by usage, or part of it kept",
+"sp":[
+"NBA"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: by usage next-season team offense R2 0.6454 to 0.6447 (t -1.23, 4/9); the blend with no adjustment reads 0.6581 (t 1.14, 4/9)",
+"trigger":"2026-27 finished",
+"gate":"next-season team offense R2 above the live O-XPM, t >= 2 and 6 of the pairs, with 2026-27 in",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"ovr_role_after_dxpm",
 "t":"NBA OVR: minutes a game (role) and the top-end term (conv) now that D-XPM carries minutes a game itself",
 "sp":[
@@ -3862,7 +4318,7 @@
 "ar":"metrics",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 30, on the new pXPM: role against the form without it, rate error t 1.43, value r t -2.43, team R2 t 2.90, so it would not pass as a new input; the OVR rounds rerun from the start pick age x rate, teammates, availability and age by position only; that four-input form lost to the six-input form on value r (.804 against .807, t -12.74), so the six stay with weights refit",
+"was":"Nov 30, on the new pXPM: role against the form without it, rate error t 1.43, value r t -2.43, team R2 t 2.90, so it would not pass as a new input; the OVR rounds rerun from the start pick age x rate, teammates, availability and age by position only; that four-input form lost to the six-input form on value r (.804 against .807, t -12.74), so the six stay with weights refit; Dec 17: role left out again fails as a new input (see ovr_inputs_dec17)",
 "trigger":"2026-27 finished",
 "gate":"the OVR gate (scripts/research/ovr_nov28): the form without role, or without conv, better on rate, value r or team R2 at t >= 2 and worse on none past 1",
 "due":"2027-07-20",
@@ -3897,6 +4353,73 @@
 "was":"Nov 30: pD-XPM on next season's team defense .423 to .468 (8 of 9 pairs), pXPM on team net .657 to .674, player RMSE on next season's XPM 1.31 to 1.29; offense on its team-adjusted number lost (.652 to .646); pXPM (.674) is level with XPM (.677) on teams. OVR refit on it the same day (value r .798 to .807, t 8.69)",
 "trigger":"2026-27 finished",
 "gate":"next-season team rating above the box-blend projection, bootstrap p >= .9, with 2026-27 in",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"pxpm_opp3_luck",
+"t":"NBA pXPM: the opponents' three-point luck out of the defensive read",
+"sp":[
+"NBA"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: the registered primary failed (next-season team defense R2 0.4683 to 0.4687, t 0.07); read after the fact the player RMSE went 1.2105 to 1.2045 (t -2.90, 13 of 15 pairs) with team net level",
+"trigger":"2026-27 finished",
+"gate":"player RMSE as the primary this time, lam picked leaving a pair out: t <= -2 with 2026-27 in, team defense and net R2 not lower",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"pxpm_3p_luck",
+"t":"NBA pXPM: three-point luck out of the offensive read",
+"sp":[
+"NBA"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17: next-season player RMSE 1.2105 to 1.2031 (t -4.03, 14/15) at the picked lam .5, k 150, but team net R2 0.6745 to 0.6712, past the .003 guard; at lam .25 both held (post hoc)",
+"trigger":"2026-27 finished",
+"gate":"frozen at lam .25, k 300: player RMSE t <= -2 with the 2026-27 to 2027-28 pair in and team net R2 not lower by more than .003",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"ovr_inputs_dec17",
+"t":"OVR inputs after the Dec 17 metric changes (NBA role, NHL F trend, NHL D shrink / conv / sys, soccer holistic and trend)",
+"sp":[
+"NBA",
+"NHL",
+"Soccer"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026 (scripts/research/arkmetrics_dec17/ovr/refit.py, rule in prereg.md): every group kept its inputs with weights refit on the changed pXPM interval rows, pWAR and p/90. Left out one at a time, these no longer pass the OVR gate: NBA role (t 0.86, value r t -2.23, team R2 t 3.4), NHL F trend (t 0.61, value r t -2.01, team R2 t 0.55), NHL D shrink, conv and sys each on its own, soccer holistic (t 0.9, value r t -0.62, team R2 t -0.15). The rounds rerun from the start picked another form in NBA, NHL F, NHL D and soccer; against the kept form only soccer passed the gate (age, pos, trend, tmq: t 0.48, value r t 2.36, team R2 t 0.62) and its p of 0.0281 did not survive Holm over the five groups (0.1405)",
+"trigger":"2026-27 finished in the NBA, NHL and the big five: one more season of pairs the picks never saw",
+"gate":"the OVR gate (scripts/research/ovr_nov28) for the rounds' form against the kept form in each group, Holm over the groups; an input that still fails when left out is dropped only if the form without it passes",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"ovr_nov28_lockbox_rows",
+"t":"OVR rounds 1-4 for NBA and NHL: the Nov 28 and Nov 30 tests scored 2025-26 rows on the unfinished 2026-27 file",
+"sp":[
+"NBA",
+"NHL"
+],
+"ar":"method",
+"kind":"lockbox",
+"how":"hand",
+"was":"found Dec 17 2026: rows() in scripts/research/ovr_nov28/nba.py and nhl.py read the 2026-27 season file as the outcome of 2025-26 rows, so the shipped picks saw part of the lockbox season. Capped at 2025-26 outcomes on Dec 17 and every weight refit on the capped rows; the picks were kept (ovr_inputs_dec17)",
+"trigger":"2026-27 finished: the season can be scored whole and once",
+"gate":"the OVR gate on the 2025-26 to 2026-27 pair alone for each shipped input, reported; no input is added from it",
 "due":"2027-07-20",
 "est":1,
 "state":"waiting"
@@ -4314,6 +4837,38 @@
 "state":"waiting"
 },
 {
+"key":"tennis_pa_surface",
+"t":"Tennis: PA split by surface as a descriptive column",
+"sp":[
+"Tennis"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026: the season's points added on one surface, shrunk toward his own all-surface rate by 300 points, described the held-out half of matches on that surface worse than rPA (McFadden R2 .1353 to .1224, t 7.66 by tournament, 1 of 15 seasons; hard t 6.11, clay 2.88, grass 4.24). 300 points is about two matches, so the split is mostly noise at that shrink.",
+"trigger":"the 2027 season is over, with a shrink registered before scoring (1,000 or 3,000 points toward his own rate, picked leaving seasons out)",
+"gate":"held-out half of the season on that surface: Holm p < .05 against rPA, better in 9+ of the seasons, and not worse than PA",
+"due":"2027-12-12",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"ovr_wta_inputs",
+"t":"WTA OVR: a career-sample shrink or age beside ARK",
+"sp":[
+"Tennis"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026 (the tennis half of ovr_tennis_cs2_ideas): on every pool player the shrink passed the gate on value r alone (next season's SV a match squared error .017981 to .017830, t -1.33; value r t 5.08) and age the same way (t -.62, value r t 5.10); on the 200 best by ARK the suite kept age (t -2.44, value r t 5.91) and not the shrink. The two readings kept different inputs, so WTA OVR stays on ARK alone. This season's rPA failed for WTA (t .51).",
+"trigger":"the 2027 season is over (Dec 31 2026 rows scored on 2027)",
+"gate":"the OVR gate, with the same inputs kept on the full pool and on the 200 best by ARK",
+"due":"2027-12-12",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"fwd_offer_momentum",
 "t":"Offer momentum, CFB recruits",
 "sp":[
@@ -4407,6 +4962,22 @@
 "state":"waiting"
 },
 {
+"key":"cfb_pred_reliability_pos",
+"t":"Predictive CFB player value: position weights from each position's year-to-year repeat",
+"sp":[
+"CFB"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026: next-season team R2 .2552 to .2391 (t 2.07, 2 of 6 pairs), player r within position .461 to .439",
+"trigger":"two more season pairs (2025-26 and 2026-27) in the PFN history",
+"gate":"next-season team SRS R2 held out against cWAR, t <= -2 and 5 of the pairs, player r within position not down by more than .01",
+"due":"2028-02-23",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"xps_cfb",
 "t":"XPS for CFB QBs, RBs, WRs and TEs (per-play parts, shrunk, weights on next-season team offense)",
 "sp":[
@@ -4418,6 +4989,22 @@
 "was":"Dec 17 2026: QB tied pSV/60 (t -0.02); RB beat raw EPA a carry (t -2.67) and tied a Marcel shrink of it (t -0.69); WR and TE not run (target ids complete only from 2025)",
 "trigger":"three seasons of complete target ids (2025-27) for the receiver parts, and 2026-27 as held-out seasons for QB and RB",
 "gate":"next-season EPA a play, QB against pSV/60, RB against the Marcel shrink on EPA a carry, WR and TE against the same shrink on EPA a target, t <= -2",
+"due":"2028-02-23",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cfb_psv_receivers",
+"t":"pSV/60 for CFB receivers and tight ends, and RB targets",
+"sp":[
+"CFB"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026: not run; target ids are complete in the cfbfastR release only from 2025, so the RB form shipped on runs alone",
+"trigger":"three seasons of complete target ids (2025-27)",
+"gate":"next season's rate a target against this season's rate alone, t <= -2, 7 of the target seasons, slope .8 to 1.2",
 "due":"2028-02-23",
 "est":1,
 "state":"waiting"
@@ -4531,6 +5118,22 @@
 "gate":"as registered; confirm on the 2028 class after 2028-29",
 "ledger":"cbb_eybl_prior",
 "due":"2028-03-10",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"pxp_season_weights",
+"t":"pXP/60 season weights by position group in place of 1 / .7 / .5",
+"sp":[
+"NFL"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 17 2026: failed, next-season rXP/60 MSE .2451 to .2455 (t +0.83, 3 of 9 seasons); the picks drift toward faster decay (QB, OL, DB at .35 / .1 or .5 / .25) without gaining held out",
+"trigger":"two more target seasons",
+"gate":"paired t <= -2 against the shipped form, 7 or more seasons",
+"due":"2028-03-15",
 "est":1,
 "state":"waiting"
 },
