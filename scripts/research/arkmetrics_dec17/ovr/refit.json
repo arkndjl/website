@@ -1,0 +1,760 @@
+{
+ "nba": {
+  "n": 6569,
+  "seasons": [
+   2010,
+   2025
+  ],
+  "kept": [
+   "role",
+   "ageP",
+   "tmq",
+   "conv",
+   "avail",
+   "posAge"
+  ],
+  "chain": [
+   "age",
+   "trend",
+   "ageP",
+   "conv",
+   "avail"
+  ],
+  "keptScore": {
+   "mse": 1.704492,
+   "r": 0.81,
+   "team": 0.608
+  },
+  "chainScore": {
+   "mse": 1.696815,
+   "r": 0.81,
+   "team": 0.609
+  },
+  "bareScore": {
+   "mse": 1.726899,
+   "r": 0.805,
+   "team": 0.6
+  },
+  "keptVsBare": {
+   "vs": "bare",
+   "mse": 1.704492,
+   "base": 1.726899,
+   "t": -3.53,
+   "wins": 13,
+   "of": 16,
+   "r": 0.81,
+   "rBase": 0.805,
+   "tR": 10.33,
+   "team": 0.608,
+   "teamBase": 0.6,
+   "tTeam": 3.09,
+   "pass": true
+  },
+  "chainVsKept": {
+   "vs": "kept",
+   "mse": 1.696815,
+   "base": 1.704492,
+   "t": -1.73,
+   "wins": 11,
+   "of": 16,
+   "r": 0.81,
+   "rBase": 0.81,
+   "tR": -1.17,
+   "team": 0.609,
+   "teamBase": 0.608,
+   "tTeam": 0.25,
+   "pass": false
+  },
+  "out": {
+   "role": {
+    "vs": "without role",
+    "mse": 1.704492,
+    "base": 1.703889,
+    "t": 0.86,
+    "wins": 7,
+    "of": 16,
+    "r": 0.81,
+    "rBase": 0.811,
+    "tR": -2.23,
+    "team": 0.608,
+    "teamBase": 0.607,
+    "tTeam": 3.4,
+    "pass": false
+   },
+   "ageP": {
+    "vs": "without ageP",
+    "mse": 1.704492,
+    "base": 1.706952,
+    "t": -1.8,
+    "wins": 10,
+    "of": 16,
+    "r": 0.81,
+    "rBase": 0.809,
+    "tR": 5.39,
+    "team": 0.608,
+    "teamBase": 0.609,
+    "tTeam": -0.47,
+    "pass": true
+   },
+   "tmq": {
+    "vs": "without tmq",
+    "mse": 1.704492,
+    "base": 1.704342,
+    "t": 0.12,
+    "wins": 8,
+    "of": 16,
+    "r": 0.81,
+    "rBase": 0.81,
+    "tR": 2.03,
+    "team": 0.608,
+    "teamBase": 0.608,
+    "tTeam": 0.62,
+    "pass": true
+   },
+   "conv": {
+    "vs": "without conv",
+    "mse": 1.704492,
+    "base": 1.709068,
+    "t": -2.22,
+    "wins": 11,
+    "of": 16,
+    "r": 0.81,
+    "rBase": 0.807,
+    "tR": 12.67,
+    "team": 0.608,
+    "teamBase": 0.606,
+    "tTeam": 2.09,
+    "pass": true
+   },
+   "avail": {
+    "vs": "without avail",
+    "mse": 1.704492,
+    "base": 1.708717,
+    "t": -1.47,
+    "wins": 12,
+    "of": 16,
+    "r": 0.81,
+    "rBase": 0.81,
+    "tR": 1.47,
+    "team": 0.608,
+    "teamBase": 0.605,
+    "tTeam": 4.36,
+    "pass": true
+   },
+   "posAge": {
+    "vs": "without posAge",
+    "mse": 1.704492,
+    "base": 1.719099,
+    "t": -2.04,
+    "wins": 11,
+    "of": 16,
+    "r": 0.81,
+    "rBase": 0.809,
+    "tR": 3.1,
+    "team": 0.608,
+    "teamBase": 0.607,
+    "tTeam": 0.69,
+    "pass": true
+   }
+  },
+  "p": 0.0521,
+  "pHolm": 0.2084,
+  "decision": "kept, weights refit",
+  "ship": [
+   "role",
+   "ageP",
+   "tmq",
+   "conv",
+   "avail",
+   "posAge"
+  ],
+  "beta": [
+   -0.55188,
+   0.9257,
+   0.06043,
+   -0.00642,
+   -0.03377,
+   0.01511,
+   0.27454,
+   0.26206,
+   -0.02454,
+   -0.04594
+  ],
+  "consts": {
+   "medn": 1307,
+   "K": 4236,
+   "pos": [
+    "C",
+    "F",
+    "G"
+   ],
+   "age0": 27.0,
+   "mpg": 21.983,
+   "vmed": 0.8976,
+   "tqm": 0.2854
+  }
+ },
+ "nhlF": {
+  "n": 8313,
+  "seasons": [
+   2009,
+   2025
+  ],
+  "kept": [
+   "holisticN",
+   "role",
+   "trend",
+   "sys"
+  ],
+  "chain": [
+   "holisticN",
+   "role",
+   "tmq",
+   "sys"
+  ],
+  "keptScore": {
+   "mse": 0.004541,
+   "r": 0.645,
+   "team": 0.308
+  },
+  "chainScore": {
+   "mse": 0.004541,
+   "r": 0.646,
+   "team": 0.306
+  },
+  "bareScore": {
+   "mse": 0.004549,
+   "r": 0.637,
+   "team": 0.281
+  },
+  "keptVsBare": {
+   "vs": "bare",
+   "mse": 0.004541,
+   "base": 0.004549,
+   "t": -2.0,
+   "wins": 12,
+   "of": 17,
+   "r": 0.645,
+   "rBase": 0.637,
+   "tR": 13.68,
+   "team": 0.308,
+   "teamBase": 0.281,
+   "tTeam": 6.34,
+   "pass": true
+  },
+  "chainVsKept": {
+   "vs": "kept",
+   "mse": 0.004541,
+   "base": 0.004541,
+   "t": 0.03,
+   "wins": 8,
+   "of": 17,
+   "r": 0.646,
+   "rBase": 0.645,
+   "tR": 1.72,
+   "team": 0.306,
+   "teamBase": 0.308,
+   "tTeam": -1.35,
+   "pass": false
+  },
+  "out": {
+   "holisticN": {
+    "vs": "without holisticN",
+    "mse": 0.004541,
+    "base": 0.004543,
+    "t": -1.16,
+    "wins": 10,
+    "of": 17,
+    "r": 0.645,
+    "rBase": 0.643,
+    "tR": 9.38,
+    "team": 0.308,
+    "teamBase": 0.3,
+    "tTeam": 4.81,
+    "pass": true
+   },
+   "role": {
+    "vs": "without role",
+    "mse": 0.004541,
+    "base": 0.004546,
+    "t": -1.31,
+    "wins": 9,
+    "of": 17,
+    "r": 0.645,
+    "rBase": 0.641,
+    "tR": 8.7,
+    "team": 0.308,
+    "teamBase": 0.302,
+    "tTeam": 2.31,
+    "pass": true
+   },
+   "trend": {
+    "vs": "without trend",
+    "mse": 0.004541,
+    "base": 0.004539,
+    "t": 0.61,
+    "wins": 9,
+    "of": 17,
+    "r": 0.645,
+    "rBase": 0.646,
+    "tR": -2.01,
+    "team": 0.308,
+    "teamBase": 0.307,
+    "tTeam": 0.55,
+    "pass": false
+   },
+   "sys": {
+    "vs": "without sys",
+    "mse": 0.004541,
+    "base": 0.004543,
+    "t": -2.23,
+    "wins": 12,
+    "of": 17,
+    "r": 0.645,
+    "rBase": 0.644,
+    "tR": 5.37,
+    "team": 0.308,
+    "teamBase": 0.293,
+    "tTeam": 7.44,
+    "pass": true
+   }
+  },
+  "p": 0.0524,
+  "pHolm": 0.1572,
+  "decision": "kept, weights refit",
+  "ship": [
+   "holisticN",
+   "role",
+   "trend",
+   "sys"
+  ],
+  "beta": [
+   0.00334,
+   0.91504,
+   0.07658,
+   0.01403,
+   -0.0676,
+   -0.00299,
+   0.04237,
+   0.0
+  ],
+  "consts": {
+   "medn": 869,
+   "K": 2659,
+   "pos": [
+    "C",
+    "L",
+    "R"
+   ],
+   "age0": 27.0,
+   "mpg": 14.258,
+   "vmed": 0.0446,
+   "tqm": 0.0618,
+   "ctx": {
+    "dz": 0.4277,
+    "pp": 0.0819,
+    "pk": 0.0231,
+    "sys": 0.5
+   }
+  }
+ },
+ "nhlD": {
+  "n": 4361,
+  "seasons": [
+   2009,
+   2025
+  ],
+  "kept": [
+   "shrink",
+   "conv",
+   "sys"
+  ],
+  "chain": [
+   "holistic",
+   "role"
+  ],
+  "keptScore": {
+   "mse": 0.003065,
+   "r": 0.472,
+   "team": 0.239
+  },
+  "chainScore": {
+   "mse": 0.003062,
+   "r": 0.473,
+   "team": 0.238
+  },
+  "bareScore": {
+   "mse": 0.003061,
+   "r": 0.47,
+   "team": 0.237
+  },
+  "keptVsBare": {
+   "vs": "bare",
+   "mse": 0.003065,
+   "base": 0.003061,
+   "t": 2.07,
+   "wins": 5,
+   "of": 17,
+   "r": 0.472,
+   "rBase": 0.47,
+   "tR": 5.85,
+   "team": 0.239,
+   "teamBase": 0.237,
+   "tTeam": 0.83,
+   "pass": false
+  },
+  "chainVsKept": {
+   "vs": "kept",
+   "mse": 0.003062,
+   "base": 0.003065,
+   "t": -0.86,
+   "wins": 11,
+   "of": 17,
+   "r": 0.473,
+   "rBase": 0.472,
+   "tR": 0.93,
+   "team": 0.238,
+   "teamBase": 0.239,
+   "tTeam": -0.44,
+   "pass": false
+  },
+  "out": {
+   "shrink": {
+    "vs": "without shrink",
+    "mse": 0.003065,
+    "base": 0.003064,
+    "t": 1.2,
+    "wins": 10,
+    "of": 17,
+    "r": 0.472,
+    "rBase": 0.472,
+    "tR": 3.38,
+    "team": 0.239,
+    "teamBase": 0.239,
+    "tTeam": -0.09,
+    "pass": false
+   },
+   "conv": {
+    "vs": "without conv",
+    "mse": 0.003065,
+    "base": 0.003063,
+    "t": 1.18,
+    "wins": 7,
+    "of": 17,
+    "r": 0.472,
+    "rBase": 0.471,
+    "tR": 2.93,
+    "team": 0.239,
+    "teamBase": 0.241,
+    "tTeam": -1.0,
+    "pass": false
+   },
+   "sys": {
+    "vs": "without sys",
+    "mse": 0.003065,
+    "base": 0.003063,
+    "t": 1.81,
+    "wins": 9,
+    "of": 17,
+    "r": 0.472,
+    "rBase": 0.473,
+    "tR": -1.43,
+    "team": 0.239,
+    "teamBase": 0.234,
+    "tTeam": 2.36,
+    "pass": false
+   }
+  },
+  "p": 0.1831,
+  "pHolm": 0.3662,
+  "decision": "kept, weights refit",
+  "ship": [
+   "shrink",
+   "conv",
+   "sys"
+  ],
+  "beta": [
+   0.00055,
+   0.87658,
+   0.06427,
+   0.97237,
+   0.01112,
+   0.0
+  ],
+  "consts": {
+   "medn": 1093,
+   "K": 3478,
+   "pos": [
+    "D"
+   ],
+   "age0": 27.0,
+   "mpg": 18.74,
+   "vmed": 0.0358,
+   "tqm": 0.0198,
+   "ctx": {
+    "dz": 0.5429,
+    "pp": 0.0259,
+    "pk": 0.0785,
+    "sys": 0.5
+   }
+  }
+ },
+ "nhlG": {
+  "n": 1264,
+  "seasons": [
+   2009,
+   2025
+  ],
+  "kept": [
+   "age"
+  ],
+  "chain": [
+   "age"
+  ],
+  "keptScore": {
+   "mse": 0.003246,
+   "r": 0.391,
+   "team": 0.086
+  },
+  "chainScore": {
+   "mse": 0.003246,
+   "r": 0.391,
+   "team": 0.086
+  },
+  "bareScore": {
+   "mse": 0.003313,
+   "r": 0.375,
+   "team": 0.092
+  },
+  "keptVsBare": {
+   "vs": "bare",
+   "mse": 0.003246,
+   "base": 0.003313,
+   "t": -2.44,
+   "wins": 11,
+   "of": 17,
+   "r": 0.391,
+   "rBase": 0.375,
+   "tR": 0.82,
+   "team": 0.086,
+   "teamBase": 0.092,
+   "tTeam": -0.35,
+   "pass": true
+  },
+  "chainVsKept": {
+   "vs": "kept",
+   "mse": 0.003246,
+   "base": 0.003246,
+   "t": 0.0,
+   "wins": 0,
+   "of": 17,
+   "r": 0.391,
+   "rBase": 0.391,
+   "tR": 0.0,
+   "team": 0.086,
+   "teamBase": 0.086,
+   "tTeam": 0.0,
+   "pass": false
+  },
+  "out": {
+   "age": {
+    "vs": "without age",
+    "mse": 0.003246,
+    "base": 0.003313,
+    "t": -2.44,
+    "wins": 11,
+    "of": 17,
+    "r": 0.391,
+    "rBase": 0.375,
+    "tR": 0.82,
+    "team": 0.086,
+    "teamBase": 0.092,
+    "tTeam": -0.35,
+    "pass": true
+   }
+  },
+  "p": 0.5,
+  "pHolm": 0.5,
+  "decision": "kept, weights refit",
+  "ship": [
+   "age"
+  ],
+  "beta": [
+   -0.00051,
+   1.06222,
+   -0.00177,
+   -9e-05
+  ],
+  "consts": {
+   "medn": 1703.0,
+   "K": 5767.0,
+   "pos": [
+    "G"
+   ],
+   "age0": 27.0,
+   "mpg": 56.391,
+   "vmed": 0.0357,
+   "tqm": 0.0452
+  }
+ },
+ "soccer": {
+  "n": 11835,
+  "seasons": [
+   2015,
+   2021
+  ],
+  "kept": [
+   "holistic",
+   "age",
+   "pos",
+   "tmq"
+  ],
+  "chain": [
+   "age",
+   "pos",
+   "trend",
+   "tmq"
+  ],
+  "keptScore": {
+   "mse": 0.002228,
+   "r": 0.73,
+   "team": 0.815
+  },
+  "chainScore": {
+   "mse": 0.002231,
+   "r": 0.73,
+   "team": 0.816
+  },
+  "bareScore": {
+   "mse": 0.002362,
+   "r": 0.721,
+   "team": 0.818
+  },
+  "keptVsBare": {
+   "vs": "bare",
+   "mse": 0.002228,
+   "base": 0.002362,
+   "t": -5.93,
+   "wins": 7,
+   "of": 7,
+   "r": 0.73,
+   "rBase": 0.721,
+   "tR": 5.02,
+   "team": 0.815,
+   "teamBase": 0.818,
+   "tTeam": -0.8,
+   "pass": true
+  },
+  "chainVsKept": {
+   "vs": "kept",
+   "mse": 0.002231,
+   "base": 0.002228,
+   "t": 0.48,
+   "wins": 4,
+   "of": 7,
+   "r": 0.73,
+   "rBase": 0.73,
+   "tR": 2.36,
+   "team": 0.816,
+   "teamBase": 0.815,
+   "tTeam": 0.62,
+   "pass": true
+  },
+  "out": {
+   "holistic": {
+    "vs": "without holistic",
+    "mse": 0.002228,
+    "base": 0.002226,
+    "t": 0.9,
+    "wins": 4,
+    "of": 7,
+    "r": 0.73,
+    "rBase": 0.73,
+    "tR": -0.62,
+    "team": 0.815,
+    "teamBase": 0.815,
+    "tTeam": -0.15,
+    "pass": false
+   },
+   "age": {
+    "vs": "without age",
+    "mse": 0.002228,
+    "base": 0.00224,
+    "t": -4.81,
+    "wins": 7,
+    "of": 7,
+    "r": 0.73,
+    "rBase": 0.728,
+    "tR": 5.39,
+    "team": 0.815,
+    "teamBase": 0.816,
+    "tTeam": -1.03,
+    "pass": false
+   },
+   "pos": {
+    "vs": "without pos",
+    "mse": 0.002228,
+    "base": 0.00224,
+    "t": -0.95,
+    "wins": 6,
+    "of": 7,
+    "r": 0.73,
+    "rBase": 0.727,
+    "tR": 3.02,
+    "team": 0.815,
+    "teamBase": 0.815,
+    "tTeam": 0.04,
+    "pass": true
+   },
+   "tmq": {
+    "vs": "without tmq",
+    "mse": 0.002228,
+    "base": 0.002299,
+    "t": -17.12,
+    "wins": 7,
+    "of": 7,
+    "r": 0.73,
+    "rBase": 0.73,
+    "tR": -0.56,
+    "team": 0.815,
+    "teamBase": 0.816,
+    "tTeam": -0.58,
+    "pass": true
+   }
+  },
+  "p": 0.0281,
+  "pHolm": 0.1405,
+  "decision": "kept, weights refit",
+  "ship": [
+   "holistic",
+   "age",
+   "pos",
+   "tmq"
+  ],
+  "beta": [
+   -0.01694,
+   1.05331,
+   0.01388,
+   0.00097,
+   -4e-05,
+   -0.00284,
+   0.01361,
+   -0.00293,
+   0.26184
+  ],
+  "consts": {
+   "medn": 1715,
+   "K": 3816,
+   "pos": [
+    "D",
+    "F",
+    "GK",
+    "M"
+   ],
+   "age0": 27.0,
+   "mpg": 1.0,
+   "vmed": 0.0285,
+   "tqm": 0.051
+  }
+ }
+}
