@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-18",
-"n":317,
+"n":318,
 "count":{
 "watching":3,
 "done":2,
@@ -9,7 +9,7 @@
 "shipped":9,
 "due":9,
 "data":1,
-"waiting":288
+"waiting":289
 },
 "next":[
 "understat_return",
@@ -190,6 +190,7 @@
 "gate":"No gate: store the params each block was fit on and stop build() when they differ from params.",
 "due":"2026-12-14",
 "est":0,
+"issue":1747,
 "state":"due"
 },
 {
@@ -206,6 +207,7 @@
 "gate":"next-season WAR error t <= -2 leaving one season out, worse on none past 1",
 "due":"2026-12-15",
 "est":0,
+"issue":1745,
 "state":"due"
 },
 {
@@ -222,6 +224,7 @@
 "gate":"soccer_players.py --fit with the rate in FEATS: held-out error lower with it than without (the fit's own rule), then every model that reads GAR through its own gate",
 "due":"2026-12-15",
 "est":0,
+"issue":1746,
 "state":"due"
 },
 {
@@ -239,6 +242,7 @@
 "gate":"walk-forward, held at real asks; no pick unless profit holds at the ask",
 "due":"2026-12-15",
 "est":1,
+"issue":1744,
 "state":"due"
 },
 {
@@ -275,6 +279,7 @@
 "gate":"winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus",
 "due":"2026-12-16",
 "est":0,
+"issue":1750,
 "state":"due"
 },
 {
@@ -291,6 +296,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -308,6 +314,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -364,6 +371,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across classes means the map is refit on the live arithmetic, which ships if the top-64 squared error is better at t <= -2 with the class held out and the forward classes (2016-19) agree in sign",
 "due":"2026-12-16",
 "est":0,
+"issue":1754,
 "state":"due"
 },
 {
@@ -406,6 +414,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -4214,6 +4223,22 @@
 "was":"Dec 7 2026: freshman exits graded 45+ on draft day became 1.8 under with the class held out (53.3 given, 51.5 became, n 47, t -1.9) and 3.0 under forward on the six-season outcome (52.2, 49.2, n 45, t -5.4); a map of their own lost (t .60, 1 of 5 folds) and a shrink above 45 (b .94) tied held out (t .44) and won forward (t -2.04, 3 of 4)",
 "trigger":"the 2021 exits reach six NBA seasons (a fifth forward class)",
 "gate":"the shrink above 45 for freshman exits, fit on 2009-16 finals: squared error on finals graded 30+ in the 2017-21 exits t <= -2 by class and 4 of 5, the 45+ band not worse",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"arkpm_epm_skills",
+"t":"EPM's stat-by-stat skills (each box stat its own memory and padding, then a plus-minus formula) as a term on pARKPM",
+"sp":[
+"NBA"
+],
+"ar":"value",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 18 2026 (scripts/research/arkpm_epm_dec18/): the term at .25 to .5 on offense, 0 on defense, read held-out player RMSE 1.2039 to 1.2016 (t -1.17, 10 of 15) and next-season team net R2 .6765 to .6730 (P(better) .06); with age in the percentages t -1.32, team .6732 (P .12); the straight blend at .1 offense / .2 defense cut player RMSE to 1.1939 (t -3.56, 12 of 15) and lowered team R2 to .6634 (P .02). Each stat does keep its own memory (three-point percentage: last season at .85 of this one and 210 attempts of padding, against .2 and 100 minutes for three-point attempts)",
+"trigger":"2026-27 finished; or possession-level lineups parsed, which would open EPM's other half (a decayed ridge with the skills number as its prior, home court and the rubber band effect controlled); the same term on college pARKPM waits on the same run",
+"gate":"scripts/research/arkpm_epm_dec18/prereg.md: held-out player t <= -2 (Holm over the three) and team net R2 P(better) >= .9 with the 2025-26 to 2026-27 pair added",
 "due":"2027-07-20",
 "est":1,
 "state":"waiting"
