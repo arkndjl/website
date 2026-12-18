@@ -10,7 +10,7 @@ draft = false
 
 {{< glossfind tabs="fv=FV|value=player value|players=player odds|teams=team ratings|games=game models|drafts=drafts and mocks|method=testing|data=data and names|abbr=abbreviations" >}}
 
-{{< wintabs groups="Overview:overview|By sport:cfb,nfl,cbb,nba,hockey,soccer,tennis,cs2|Philosophy:predict and describe,count and rate,projection,one framework,shipping,friction,human,skin in the game|ARKLOG:log,updates,calendar,retests,milestones,scoreboard,traffic,build,data|Metrics:FV,FV scales,player value,player odds|Models:team ratings,game models,drafts and mocks,testing|Research:all studies,football studies,basketball studies,hockey studies,baseball studies,soccer studies,tennis studies,esports studies|Data:data sources,data and names,abbreviations" side="true" class="libtabs" label="Process views" >}}
+{{< wintabs groups="Overview:overview|By sport:cfb,nfl,cbb,nba,hockey,soccer,tennis,cs2|Applying ARKMETRICS:all sports,cfb metrics,nfl metrics,cbb metrics,nba metrics,nhl metrics,soccer metrics,tennis metrics,cs2 metrics|Philosophy:predict and describe,count and rate,projection,one framework,shipping,friction,human,skin in the game|ARKLOG:log,updates,calendar,retests,milestones,scoreboard,traffic,build,data|Metrics:FV,FV scales,player value,player odds|Models:team ratings,game models,drafts and mocks,testing|Research:all studies,football studies,basketball studies,hockey studies,baseball studies,soccer studies,tennis studies,esports studies|Data:data sources,data and names,abbreviations" side="true" class="libtabs" label="Process views" >}}
 {{< procover tab="overview" >}}
 {{< lazytab tab="cfb" >}}{{< procsport tab="cfb" >}}{{< /lazytab >}}
 {{< lazytab tab="nfl" >}}{{< procsport tab="nfl" >}}{{< /lazytab >}}
@@ -20,6 +20,15 @@ draft = false
 {{< lazytab tab="soccer" >}}{{< procsport tab="soccer" >}}{{< /lazytab >}}
 {{< lazytab tab="tennis" >}}{{< procsport tab="tennis" >}}{{< /lazytab >}}
 {{< lazytab tab="cs2" >}}{{< procsport tab="cs2" >}}{{< /lazytab >}}
+{{< lazytab tab="all sports" >}}{{< procapply tab="all sports" >}}{{< /lazytab >}}
+{{< lazytab tab="cfb metrics" >}}{{< procapply tab="cfb metrics" >}}{{< /lazytab >}}
+{{< lazytab tab="nfl metrics" >}}{{< procapply tab="nfl metrics" >}}{{< /lazytab >}}
+{{< lazytab tab="cbb metrics" >}}{{< procapply tab="cbb metrics" >}}{{< /lazytab >}}
+{{< lazytab tab="nba metrics" >}}{{< procapply tab="nba metrics" >}}{{< /lazytab >}}
+{{< lazytab tab="nhl metrics" >}}{{< procapply tab="nhl metrics" >}}{{< /lazytab >}}
+{{< lazytab tab="soccer metrics" >}}{{< procapply tab="soccer metrics" >}}{{< /lazytab >}}
+{{< lazytab tab="tennis metrics" >}}{{< procapply tab="tennis metrics" >}}{{< /lazytab >}}
+{{< lazytab tab="cs2 metrics" >}}{{< procapply tab="cs2 metrics" >}}{{< /lazytab >}}
 {{< lazytab tab="predict and describe" >}}{{< procphil tab="predict and describe" >}}{{< /lazytab >}}
 {{< lazytab tab="count and rate" >}}{{< procphil tab="count and rate" >}}{{< /lazytab >}}
 {{< lazytab tab="projection" >}}{{< procphil tab="projection" >}}{{< /lazytab >}}

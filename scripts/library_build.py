@@ -224,7 +224,7 @@ def regroup(sections):
 
 def write_page(studies, sections, fv_tables, bysport):
     """content/arkboard-process.md (the Process page, /process/; was Reference, before that Library): hero, glossary search,
-    then the side strip: Overview, By sport (one tab a sport), Philosophy, ARKLOG, Metrics, Models, Research, Data."""
+    then the side strip: Overview, By sport (one tab a sport), Applying ARKMETRICS (all sports, then one tab a sport), Philosophy, ARKLOG, Metrics, Models, Research, Data."""
     page = ROOT / 'content/arkboard-process.md'
     head = page.read_text().split('{{< glossfind', 1)[0].split('{{< wintabs', 1)[0]
     groups = [g for g in GROUP_ORDER if any(s['group'] == g for s in studies)]
@@ -238,7 +238,11 @@ def write_page(studies, sections, fv_tables, bysport):
     side[0][1].extend(x['id'] for x in sections if x['id'] not in placed)   # a section added later lands under Metrics
     phil = [t['tab'] for t in json.loads((ROOT / 'data/philosophy.json').read_text())['tabs']] \
         if (ROOT / 'data/philosophy.json').exists() else []        # scripts/philosophy_build.py
-    strip = (['Overview:overview'] + (['By sport:' + ','.join(sports)] if sports else []) + (['Philosophy:' + ','.join(phil)] if phil else []) + ['ARKLOG:' + ','.join(ARKLOG)] + [f'{lab}:' + ','.join(tab[i] for i in ids) for lab, ids in side[:2]]
+    try:      # Applying ARKMETRICS (scripts/arkmetrics.py): the all-sports tab, then one a sport, from the registry
+        apply = ['all sports'] + [s['tab'] for s in json.loads((ROOT / 'research/arkmetrics.json').read_text())['sports']]
+    except (OSError, ValueError, KeyError):
+        apply = []
+    strip = (['Overview:overview'] + (['By sport:' + ','.join(sports)] if sports else []) + (['Applying ARKMETRICS:' + ','.join(apply)] if apply else []) + (['Philosophy:' + ','.join(phil)] if phil else []) + ['ARKLOG:' + ','.join(ARKLOG)] + [f'{lab}:' + ','.join(tab[i] for i in ids) for lab, ids in side[:2]]
              + ['Research:' + ','.join(rtabs)] + [f'{lab}:' + ','.join(tab[i] for i in ids) for lab, ids in side[2:]])
     gidx = '|'.join(f'{x["id"]}={tab[x["id"]]}' for x in sections)
     lines = ['{{< glossfind tabs="' + gidx + '" >}}', '',   # glossary search (layouts/shortcodes/glossfind.html)
@@ -246,6 +250,7 @@ def write_page(studies, sections, fv_tables, bysport):
              '{{< procover tab="overview" >}}']
     lazy = lambda t, sc: f'{{{{< lazytab tab="{t}" >}}}}{sc}{{{{< /lazytab >}}}}'   # later tabs load on first open
     lines += [lazy(t, f'{{{{< procsport tab="{t}" >}}}}') for t in sports]
+    lines += [lazy(t, f'{{{{< procapply tab="{t}" >}}}}') for t in apply]
     lines += [lazy(t, f'{{{{< procphil tab="{t}" >}}}}') for t in phil]
     lines += [ARKLOG[t] for t in ARKLOG]
 

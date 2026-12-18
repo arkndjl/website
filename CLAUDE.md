@@ -15,6 +15,8 @@
 - Models ([docs/rules/models-tests.md](docs/rules/models-tests.md)): ship only what passes out-of-sample tests, point
   in time; 2026-27 is a lockbox; everyone shown gets an FV (provisional with the tag when no model grades him); every failed or deferred test with a later look goes in data/retests.json; cross-sport rule; predictive metric in predictive contexts, descriptive in
   descriptive; FV is absolute 20-80 true talent, mean headline, never class-relative or a shared cross-sport scale. Replacement levels are refit on a schedule and by position (`scripts/repl_levels.py`, weekly; a split ships only after it passes).
+- Contexts: the metric a board, card, or post leads with in each context is listed on Process > Applying ARKMETRICS
+  (`research/arkmetrics.json`, section below); a new board follows it and adds its row there.
 - Boards: no stat-toggle tables; every stat is a sortable column (header click ranks by it), phones scroll with the
   name pinned, filters only for row subsets; new boards follow this (Noah, Nov 28).
 - Boards ([docs/rules/boards.md](docs/rules/boards.md)), metric definitions ([docs/rules/metrics.md](docs/rules/metrics.md)),
@@ -76,6 +78,43 @@
   Since Dec 15 (Noah: whatever works mathematically) that takes in NBA matchups, NBA on/off, pro backup watch (OVR and the starter's,
   St OVR) and the predictive awards in every pro sport (not on coach races). The conviction awards get none: they rank this
   season's value alone, a descriptive board, and OVR is the forward read (predictive metric in predictive contexts only).
+
+## Applying ARKMETRICS and the metric audit of Dec 17 (Process > Applying ARKMETRICS, /process/#all-sports; Noah, Dec 17)
+
+- The page: which metric leads in which context, a sport at a time. `research/arkmetrics.json` is the registry, edited by hand: one row a
+  sport and context (`c` from its `contexts` list, D descriptive or P predictive; `pick`, `g` = its glossary term, `also`, `test`, `src` =
+  file:dotted.key of the held-out number, `u` = the measure, `where` = page#tab) and `boards` (every tab with its context, default sort and
+  lead column). `scripts/arkmetrics.py` reads each number from its file into `data/arkmetrics.json` (process-refresh.yml after
+  library_build.py; `--test` in the build gate: the registry's shape is an error, a dead glossary link, tab or source number a warning),
+  `layouts/shortcodes/procapply.html` draws it, and library_build.py puts the tabs on the page (`all sports`, then `<sport> metrics`;
+  `#applying-arkmetrics` ALIASed). Nothing on it is typed. A pick changes only through a held-out test; a new board or a changed default
+  sort gets its row in `boards` in the same PR.
+- The sport passes: `scripts/research/arkmetrics_dec17/<sport>/` (`prereg.md` first, `results.json`, `handoff.json` = the audit of every
+  metric, context, board and card). Shipped: NBA pXPM's 80% range (`sxsd`, `pxpm_sd()` in nba_xpm.py, fit by hand in
+  `scripts/nba_pxpm_interval.py --fit`; log loss 1.663 to 1.658, t -3.84); CBB WAB and Q1 on the ranking and tournament tables
+  (`cbb_tourney.live`) and the returning tab led by Ret+In VORX (`rin`; next-season rating R2 .706 against .027 for Ret Min%); NFL XV/60
+  (`xv60` in nfl_rate.py, the descriptive rate: R2 .508 against .379 for rXP/60, t -5.39); CFB RB pSV/60 (`add_psv_rb`, K 300 carries, t
+  -9.73) and WAB (`scripts/cfb_wab.py`, season-only SRS, bubble = 12th-best FBS team); NHL pWAR's calibration reads forwards' relative
+  on-ice shot attempts and defencemen's game score (`XCOMPS` in nhl_players.py; skaters r .580 to .591, team R2 .388 to .406, so pWAR is
+  the predictive pick for a skater and a team, goalies stay on Marcel WAR); soccer keepers' SV on shots on target only (`gkt`, `kGkT`;
+  split-half r .064 to .102) with p/90, 1Y / 3Y and the public comparison refit on it; tennis SPW+ / RPW+ on the two sides of pPA and
+  rSPW+ / rRPW+ over 52 weeks (`Model.pside` / `rside`), ATP OVR = ARK + rPA + age (`tennis_par()` in ovr.py); CS2 sRWA beside RAR.
+- Failed or waiting (all in data/retests.json): NBA three-point luck in pXPM (passed on players, failed its team guard), O-XPM by usage,
+  a single-game value (passed, no page shows game lines yet); CBB game-BPM count against Game Score, the team shift by minutes a game
+  (passed, waits on a rebuild of cbb_xpm_hist); NFL pXP/60 by component (t -1.92 on the board's rows, the fit script adopts `marcelC` by
+  itself at t <= -2), kicker rates; CFB position weights by repeat; NHL goalie terms; soccer SV by side, keeper memory and club change
+  in p/90; tennis PA by surface, WTA OVR inputs; pro CS2 on the ARK Rating's form (lost to season RWA, t -12.9).
+- OVR after the audit (`scripts/research/arkmetrics_dec17/ovr/`, `prereg.md` first): every group kept its inputs with weights refit on the
+  changed metrics (`refit.py --ship`, then `ovr.py --fit`). The rounds rerun from the start picked other forms; only soccer's passed the
+  gate against the kept form and its p did not survive Holm over the five groups (retest `ovr_inputs_dec17`). The Nov 28 and Nov 30 OVR
+  tests for NBA and NHL had read the unfinished 2026-27 file as the outcome of 2025-26 rows: `rows(last=2025)` in
+  `scripts/research/ovr_nov28/nba.py` / `nhl.py` now stops at 2025-26 (retest `ovr_nov28_lockbox_rows`). A research loader that globs
+  season files names its last season, never "the newest file".
+- A metric's board file can trail its code: a column or chart metric that reads a new key is drawn only once the rows carry it
+  (`xv60` in charts_build.py, `srwa`, `rin`, `wab`), so a merge never waits on a board run.
+- Glossary adds: lines appended to a term that is itself an add are applied after the adds (`_late` in library_glossary.py).
+- A season game BPM has seen the game it is scored on, so a who-sat-out test rates on odd games and scores on even ones. Barttorvik's
+  season csv and the NHL stats API's old query form are not read around (`_logs` in nhl_data.py uses the site's own form).
 
 ## MY BOARDS and writing (ARKBOARD > "ARKLIST / my boards+articles", boards and writing groups; Noah, Dec 7)
 

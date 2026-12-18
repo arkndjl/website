@@ -68,3 +68,26 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
   t 2.47), so it came down Dec 1. `scripts/research/rwa_ark_nov30/`.
   Noah's call (Nov 30): ARK Rating is the headline on every table and card and picks the MVPs, RWA sits beside it as support and
   feeds the forecasts.
+
+## Which metric leads where (Applying ARKMETRICS; Noah, Dec 17 2026)
+
+- Noah asked on Dec 17 for every sport's metrics to be stated by context, descriptive and predictive, on a page of its own. The registry is
+  `research/arkmetrics.json`, drawn on Process > Applying ARKMETRICS with each pick's held-out number read from its file. A pick changes
+  only through a held-out test, and a new board takes the pick of its context.
+- **NBA**: season value VORX, season rate XPM (O-XPM / D-XPM by side), next season pXPM with its 80% range, three seasons 3Y, overall OVR,
+  dollars Surplus / xAAV, teams the ARK Ranking; record and the adjusted unit ratings for a team so far.
+- **CBB**: XPM (rate) and VORX (count), Game Score for one game, WAB for a team's resume (beside the ARK rating, never ahead of it on a
+  predictive table); predictive pXPM (xXPM with newcomers), FV for prospects, the ARK Ranking and the roster prior for teams; the
+  returning tab by Ret+In VORX.
+- **NFL**: XV (count) and **XV/60** (rate: XV over an average regular at the sub-position a 60 snaps, working label) describe; pXP/60
+  within a position predicts and rXP/60 stays its target; teams read the ARK Ranking.
+- **CFB**: XV and SV describe, **WAB** is the descriptive team number (wins above a bubble team on this season's results alone); College
+  WAR predicts a team's next season, **pSV/60** a QB's and a RB's (per 60 carries on runs alone; shown after the season numbers, never the sort).
+- **NHL**: WAR describes; pWAR predicts for skaters and for teams since Dec 17; Marcel WAR stays the goalie read and neither carries much.
+- **Soccer**: SV / SVAR describes, p/90 predicts a player; GAR a 90 stays the game model's squad term and the backup grade (level with p/90
+  on next season's club goal difference). Keepers' SV counts goals saved on shots on target only.
+- **Tennis**: PA (rate; rPA its 52-week form), SV (count), rSPW+ / rRPW+ (sides) describe; ARK, the surface's own ARK column, SPW+ / RPW+,
+  OVR (ATP: ARK + rPA + age), 1Y and FV predict. No single-match number and no doubles yet.
+- **CS2 pro**: season RWA (sRWA) and RAR describe, the RWA rating predicts, teams read the ARK Ranking; the ARK Rating's form is the pick
+  only where one team is described on its own (the ESEA pages).
+

@@ -299,6 +299,7 @@ def development(h):
 def rate(h):
     f, w = h.J('data/nfl_rate_fit.json'), h.J('static/data/nfl-war.json')
     F, st = f['forms'], f['stability']
+    FM = F[f.get('form') or 'marcelM']      # the form the fit kept
     P = sorted((p for p in w['players'] if p.get('pxp') is not None and p.get('q')), key=lambda p: -p['pxp'])[:10]
     return {
         'stands': 'points over average per 60 · NFL',
@@ -307,8 +308,8 @@ def rate(h):
         'use': 'rXP/60 is this season as played, and pXP/60 is the rate NFL OVR and backup watch read.',
         'f': ['rXP/60 = (WAA − ST WAR) × 35.5 / snaps × 60', 'pXP/60: three seasons at 1 / .7 / .5 by snaps,', 'shrunk to a prior the market moves'],
         'test': {'t': 'next-season rate · weighted MSE', 'lo': True, 'unit': '',
-                 'rows': [['pXP/60', F['marcelM']['wmse'], 1], ['plain prior', F['marcel']['wmse'], 0], ['one season', F['shrink1']['wmse'], 0], ['position mean', F['mean']['wmse'], 0]],
-                 'n': f"held out {f['years'][0]}-{str(f['years'][1])[2:]} · t = {F['marcelM']['vs_marcel']['t']} vs the plain prior"},
+                 'rows': [['pXP/60', FM['wmse'], 1], ['plain prior', F['marcel']['wmse'], 0], ['one season', F['shrink1']['wmse'], 0], ['position mean', F['mean']['wmse'], 0]],
+                 'n': f"held out {f['years'][0]}-{str(f['years'][1])[2:]} · t = {(FM.get('vs_marcel') or FM.get('vs_marcelM'))['t']} vs {'the plain prior' if FM.get('vs_marcel') else 'one K a player'}"},
         'viz': {'kind': 'bars', 't': 'year-to-year r of the raw rate', 'unit': '',
                 'rows': [[g, st[g]['r']] for g in sorted(st, key=lambda g: -st[g]['r'])]},
         'top': {'t': f"pXP/60 · qualified · {w['season']} through week {w['week']}",

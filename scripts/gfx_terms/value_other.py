@@ -231,15 +231,15 @@ def spw(h):
     R = [p for p in P if p.get('spwp') is not None and p.get('rpwp') is not None and (p.get('rk') or 999) <= 100]
     ser = [{'n': t, 'pts': [[p['spwp'], p['rpwp']] for p in R if p['tour'] == t]} for t in ('ATP', 'WTA')]
     top = sorted((p for p in R if p['tour'] == 'ATP'), key=lambda p: -p['spwp'])[:5] + sorted((p for p in R if p['tour'] == 'WTA'), key=lambda p: -p['spwp'])[:5]
-    pr = lambda k: A[k]['predict']['r2']
+    TR = h.J('scripts/research/arkmetrics_dec17/tennis/results.json'); S1 = TR['S']['S1_table']
     return {
         'stands': 'serve points won plus · tennis', 'ab': 'SPW+',
         'what': 'Serve and return points won over an average top-100 player, in points a 100, adjusted for the opponent.',
         'use': 'The tennis serve and return tabs. xHold and xBreak turn the same ratings into games held and broken.',
-        'f': ['SPW+ = 100 × (serve rating − top-100 mean)', 'xHold = P(hold) at his serve rating, game chain'],
-        'test': {'t': "next season's tour matches · McFadden R²", 'lo': False, 'unit': '',
-                 'rows': [['serve + return ratings', pr('pts'), 1], ['dominance ratio', pr('dr'), 0], ['SPW raw', pr('spw'), 0], ['RPW raw', pr('rpw'), 0]],
-                 'n': f"Dec 31 rating · {A['pts']['predict']['n']:,} matches 2012-26"},
+        'f': ['SPW+ = serve side of PA − top-100 mean', 'xHold = P(hold) at base + SPW+, game chain'],
+        'test': {'t': "next season's serve points won · r", 'lo': False, 'unit': '',
+                 'rows': [['SPW+ / RPW+', S1['pa_decay']['r'], 1], ['serve and return ratings', S1['kalman']['r'], 0], ['SPW and RPW raw', S1['raw']['r'], 0]],
+                 'n': f"Dec 31 of each season · {TR['seasons'][0]}-{str(TR['seasons'][-1])[2:]} · log loss a point {S1['kalman']['ll']:.4f} to {S1['pa_decay']['ll']:.4f}"},
         'viz': {'kind': 'line', 't': 'ARK top 100, each tour', 'x': 'SPW+', 'y': 'RPW+', 'series': ser, 'dots': 2, 'ref': 0},
         'top': {'t': 'highest SPW+ in the ARK top 100, five a tour', 'rows': [[p['n'], f"xHold {p['xhold']:.1f}%", p['tour'], p['spwp'], f"RPW+ {p['rpwp']:+.1f}"] for p in top], 'dec': 1, 'sign': True},
         'foot': 'hard court · against an average top-100 opponent',

@@ -179,6 +179,8 @@ def nfl():
         row = B.add(r['pfr'], r['y'], r['n'], tm=r['t'], pos=GP.get(r['g'], r['g']), sv=r['sv'], svp=r['tot'], g=r['gp'])
         row['q'] = (r['gp'] or 0) >= 8; S[r['y']] = str(r['y'])
     d = L('static', 'data', 'nfl-war.json'); cur = d['season']; S[cur] = str(cur); byname = {}
+    if not any(p.get('xv60') is not None for p in d['players']):      # a board file written before XV/60: the metric waits for the next board run
+        M = [x for x in M if x['k'] != 'xv60']
     for p in d['players']:
         B.add(p['id'], cur, p['n'], p.get('ph'), tm=p.get('t') or p.get('tm'), pos=p['pos'], war=p.get('wav'), xv=p.get('xv'), av=p.get('av'),
               xp=p.get('xp'), xv60=p.get('xv60') if (p.get('sn') or 0) >= 100 else None, pxp=p.get('pxp'), age=p.get('ax') or p.get('age'), g=p.get('g'), sn=p.get('sn'), q=bool(p.get('q')))
@@ -192,7 +194,7 @@ def nfl():
     for r in qbs + sv.get('skill', []) + sv.get('defense', []):
         pid = byname.get((names.key(r['n']), r['t']))
         if pid and r.get('pts') is not None: B.add(pid, cur, sv=r['pts'], svp=r.get('tot'))
-    return pack('nfl', B, M, S, cur, {'xp': 'pxp', 'xv60': 'pxp'}, {'career': ['war', 'sv'], 'scatter': ['age', 'war']},
+    return pack('nfl', B, M, S, cur, {k: v for k, v in {'xp': 'pxp', 'xv60': 'pxp'}.items() if any(x['k'] == k for x in M)}, {'career': ['war', 'sv'], 'scatter': ['age', 'war']},
                 'qualified: 40% of team snaps this season; 8 games in past seasons with a games count', [['pos', 'pos'], ['tm', 'team']], d.get('last') or '')
 
 
@@ -238,7 +240,7 @@ CBB_FROM, CBB_MIN = 2015, 300
 
 
 def cbb():
-    M = [m('xpm', 'XPM', 'expected plus-minus, a 100 possessions', 1, 'xpm'), m('pxpm', 'pXPM', 'projected XPM', 1, 'xpm', 1),
+    M = [m('xpm', 'XPM', 'Cross Plus-Minus, points a 100 possessions over an average player', 1, 'xpm'), m('pxpm', 'pXPM', 'projected XPM', 1, 'xpm', 1),
          m('oxpm', 'O-XPM', 'offensive XPM', 1, 'xpm'), m('dxpm', 'D-XPM', 'defensive XPM', 1, 'xpm'), m('bpm', 'BPM', 'box plus-minus', 1, 'xpm'),
          m('vorx', 'VORX', 'wins over replacement on XPM', 2), m('fv', 'FV', 'future value, 20-80', 0, 'fv', 1), m('age', 'Age', 'age', 1), m('mp', 'Min', 'minutes', 0)]
     B, S = Book(), {}

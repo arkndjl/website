@@ -1,0 +1,5275 @@
+{
+ "asof": "2026-12-18",
+ "all": "all sports",
+ "sports": [
+  {
+   "sport": "CFB",
+   "tab": "cfb metrics",
+   "D": [
+    {
+     "c": "season_total",
+     "t": "season value",
+     "n": "what he has been worth this season, as a count",
+     "pick": "XV",
+     "g": "g-xv",
+     "also": [
+      "College WAR",
+      "WAA",
+      "SVAR"
+     ],
+     "test": "team results from summed value, same season, held out",
+     "v": ".689",
+     "u": "R²",
+     "where": [
+      {
+       "t": "WAR leaders",
+       "href": "/arkboard/college-football/#war-leaders"
+      },
+      {
+       "t": "QBs",
+       "href": "/arkboard/college-football/#qbs"
+      }
+     ]
+    },
+    {
+     "c": "season_rate",
+     "t": "season rate",
+     "n": "how good he has been this season, a minute, snap, or point",
+     "pick": "SV",
+     "g": "g-sv-cfb-qbs-skill-players",
+     "also": [
+      "XV",
+      "Stat+"
+     ],
+     "test": "team offense from QB SV, same season, held out",
+     "v": ".452",
+     "u": "R²",
+     "where": [
+      {
+       "t": "QB SV",
+       "href": "/arkboard/college-football/#qb-sv"
+      },
+      {
+       "t": "skill players",
+       "href": "/arkboard/college-football/#skill-players"
+      }
+     ]
+    },
+    {
+     "c": "side_off",
+     "t": "offense",
+     "n": "this season on offense (tennis: on serve)",
+     "pick": "SV",
+     "g": "g-sv-cfb-qbs-skill-players",
+     "where": [
+      {
+       "t": "QB SV",
+       "href": "/arkboard/college-football/#qb-sv"
+      },
+      {
+       "t": "skill players",
+       "href": "/arkboard/college-football/#skill-players"
+      }
+     ]
+    },
+    {
+     "c": "side_def",
+     "t": "defense",
+     "n": "this season on defense (tennis: on return)",
+     "pick": "XV",
+     "g": "g-xv",
+     "where": [
+      {
+       "t": "WAR leaders",
+       "href": "/arkboard/college-football/#war-leaders"
+      }
+     ]
+    },
+    {
+     "c": "single_game",
+     "t": "one game",
+     "n": "one game, match, or map",
+     "pick": "none",
+     "where": [
+      {
+       "t": "top performers",
+       "href": "/arkboard/college-football/#top-performers"
+      }
+     ]
+    },
+    {
+     "c": "rookies_now",
+     "t": "rookies",
+     "n": "first-year players this season",
+     "pick": "FV",
+     "g": "g-cfb-fv-model",
+     "also": [
+      "WAR",
+      "Stat+",
+      "SV"
+     ],
+     "where": [
+      {
+       "t": "true freshmen",
+       "href": "/arkboard/college-football/#true-freshmen"
+      }
+     ]
+    },
+    {
+     "c": "career",
+     "t": "career and all-time",
+     "n": "seasons and careers across eras",
+     "pick": "Yds+",
+     "g": "g-any-a-tay-p-ay",
+     "also": [
+      "SV",
+      "SVAR"
+     ],
+     "where": [
+      {
+       "t": "all time players",
+       "href": "/arkboard/college-football/#all-time-players"
+      }
+     ]
+    },
+    {
+     "c": "team_resume",
+     "t": "team so far",
+     "n": "what a team has done this season",
+     "pick": "WAB",
+     "g": "g-wab-cfb",
+     "also": [
+      "record",
+      "CFP / AP rank"
+     ],
+     "test": "the committee's final ranking from one number, held out",
+     "v": "-55.2",
+     "u": "log likelihood",
+     "where": [
+      {
+       "t": "ARK Ranking",
+       "href": "/arkboard/college-football/#ark-ranking"
+      }
+     ]
+    },
+    {
+     "c": "team_units",
+     "t": "team units",
+     "n": "a team's offense, defense, and other units this season",
+     "pick": "Adj (opponent-adjusted EPA a play)",
+     "g": "g-cfb-rating",
+     "also": [
+      "ST Pts/G"
+     ],
+     "where": [
+      {
+       "t": "units",
+       "href": "/arkboard/college-football/#units"
+      }
+     ]
+    }
+   ],
+   "P": [
+    {
+     "c": "next_season",
+     "t": "next season",
+     "n": "how good he will be next season",
+     "pick": "College WAR",
+     "g": "g-college-war",
+     "also": [
+      "XV",
+      "Stat+"
+     ],
+     "test": "next season's team SRS from returning value, held out",
+     "v": ".255",
+     "u": "R²",
+     "where": [
+      {
+       "t": "returning",
+       "href": "/arkboard/college-football/#returning"
+      },
+      {
+       "t": "team builder",
+       "href": "/arkboard/college-football/#team-builder"
+      },
+      {
+       "t": "transfer classes",
+       "href": "/arkboard/college-football/#transfer-classes"
+      }
+     ]
+    },
+    {
+     "c": "next_season_qb",
+     "t": "next season, QBs",
+     "n": "a quarterback's next season",
+     "pick": "pSV/60",
+     "g": "g-sv-cfb-qbs-skill-players",
+     "also": [
+      "Stat+"
+     ],
+     "test": "next season's SV a 60",
+     "v": ".0159",
+     "u": "MSE",
+     "where": [
+      {
+       "t": "QB SV",
+       "href": "/arkboard/college-football/#qb-sv"
+      }
+     ]
+    },
+    {
+     "c": "next_season_rb",
+     "t": "next season, RBs",
+     "n": "a running back's next season",
+     "pick": "pSV/60",
+     "g": "g-sv-cfb-qbs-skill-players",
+     "also": [
+      "Stat+"
+     ],
+     "test": "next season's rushing SV a 60",
+     "v": ".0134",
+     "u": "MSE",
+     "where": [
+      {
+       "t": "skill players",
+       "href": "/arkboard/college-football/#skill-players"
+      }
+     ]
+    },
+    {
+     "c": "multi_year",
+     "t": "two to three seasons",
+     "n": "his value over the next two to three seasons",
+     "pick": "FV",
+     "g": "g-cfb-fv-model",
+     "where": [
+      {
+       "t": "team builder",
+       "href": "/arkboard/college-football/#team-builder"
+      }
+     ]
+    },
+    {
+     "c": "prospect",
+     "t": "prospects",
+     "n": "what a prospect becomes",
+     "pick": "FV",
+     "g": "g-cfb-fv-model",
+     "also": [
+      "Recruit FV / xFV",
+      "ARK stars"
+     ],
+     "where": [
+      {
+       "t": "board",
+       "href": "/arkboard/college-football/#board"
+      },
+      {
+       "t": "draft board",
+       "href": "/arkboard/college-football/#draft-board"
+      },
+      {
+       "t": "classes",
+       "href": "/arkboard/college-football/#classes"
+      }
+     ]
+    },
+    {
+     "c": "depth",
+     "t": "depth and backups",
+     "n": "who should play, and the gap from a starter to his backup",
+     "pick": "xGap",
+     "g": "g-backup-watch-xgap",
+     "also": [
+      "FV"
+     ],
+     "where": [
+      {
+       "t": "backup watch",
+       "href": "/arkboard/college-football/#backup-watch"
+      },
+      {
+       "t": "depth chart",
+       "href": "/arkboard/college-football/#depth-chart"
+      }
+     ]
+    },
+    {
+     "c": "award_odds",
+     "t": "award odds",
+     "n": "who wins the award",
+     "pick": "box line at pace and team record",
+     "g": "g-award-odds",
+     "also": [
+      "SVAR"
+     ],
+     "where": [
+      {
+       "t": "awards",
+       "href": "/arkboard/college-football/#awards"
+      }
+     ]
+    },
+    {
+     "c": "market_value",
+     "t": "contracts and market",
+     "n": "what he is worth in dollars",
+     "pick": "xNIL",
+     "g": "g-xnil-ynil-znil",
+     "also": [
+      "yNIL",
+      "zNIL",
+      "DECT"
+     ],
+     "where": [
+      {
+       "t": "NIL",
+       "href": "/arkboard/college-football/#nil"
+      },
+      {
+       "t": "portal",
+       "href": "/arkboard/college-football/#portal"
+      }
+     ]
+    },
+    {
+     "c": "team_strength",
+     "t": "ranking",
+     "n": "how strong a team or player is today",
+     "pick": "ARK Ranking",
+     "g": "g-ark-ranking",
+     "also": [
+      "Elo",
+      "FPI"
+     ],
+     "test": "margin on lined games from ranks alone",
+     "v": "12.90",
+     "u": "MAE",
+     "where": [
+      {
+       "t": "ARK Ranking",
+       "href": "/arkboard/college-football/#ark-ranking"
+      },
+      {
+       "t": "games",
+       "href": "/arkboard/college-football/#games"
+      }
+     ]
+    },
+    {
+     "c": "team_season",
+     "t": "season odds",
+     "n": "how the season ends",
+     "pick": "season odds",
+     "g": "g-season-odds",
+     "also": [
+      "CFP odds"
+     ],
+     "where": [
+      {
+       "t": "season odds",
+       "href": "/arkboard/college-football/#season-odds"
+      },
+      {
+       "t": "bracket",
+       "href": "/arkboard/college-football/#bracket"
+      }
+     ]
+    },
+    {
+     "c": "team_future",
+     "t": "team, seasons ahead",
+     "n": "a team's next one to three seasons",
+     "pick": "roster chain",
+     "g": "g-team-builder",
+     "also": [
+      "Talent / TvE"
+     ],
+     "where": [
+      {
+       "t": "team builder",
+       "href": "/arkboard/college-football/#team-builder"
+      },
+      {
+       "t": "team talent",
+       "href": "/arkboard/college-football/#team-talent"
+      }
+     ]
+    }
+   ],
+   "boards": [
+    {
+     "t": "board (all, all FBS, all FCS, draft board, ARKLIST)",
+     "href": "/arkboard/college-football/#board",
+     "k": "P",
+     "sort": "FV",
+     "lead": "FV"
+    },
+    {
+     "t": "WAR leaders",
+     "href": "/arkboard/college-football/#war-leaders",
+     "k": "D",
+     "sort": "XV",
+     "lead": "XV"
+    },
+    {
+     "t": "QBs",
+     "href": "/arkboard/college-football/#qbs",
+     "k": "D",
+     "sort": "XV",
+     "lead": "XV"
+    },
+    {
+     "t": "QB SV",
+     "href": "/arkboard/college-football/#qb-sv",
+     "k": "D",
+     "sort": "SV",
+     "lead": "SV"
+    },
+    {
+     "t": "skill players",
+     "href": "/arkboard/college-football/#skill-players",
+     "k": "D",
+     "sort": "SV",
+     "lead": "SV"
+    },
+    {
+     "t": "specialists",
+     "href": "/arkboard/college-football/#specialists",
+     "k": "D",
+     "sort": "Adj",
+     "lead": "Adj"
+    },
+    {
+     "t": "standouts",
+     "href": "/arkboard/college-football/#standouts",
+     "k": "D",
+     "sort": "Jump",
+     "lead": "Jump"
+    },
+    {
+     "t": "next up",
+     "href": "/arkboard/college-football/#next-up",
+     "k": "P",
+     "sort": "BO%",
+     "lead": "BO%"
+    },
+    {
+     "t": "true freshmen",
+     "href": "/arkboard/college-football/#true-freshmen",
+     "k": "D",
+     "sort": "FV",
+     "lead": "FV"
+    },
+    {
+     "t": "predictive awards",
+     "href": "/arkboard/college-football/#predictive-awards",
+     "k": "P",
+     "sort": "P(win)",
+     "lead": "P(win)"
+    },
+    {
+     "t": "conviction awards",
+     "href": "/arkboard/college-football/#conviction-awards",
+     "k": "D",
+     "sort": "P(lead)",
+     "lead": "P(lead) on SVAR"
+    },
+    {
+     "t": "charts",
+     "href": "/arkboard/college-football/#charts",
+     "k": "D P",
+     "sort": "FV / SV default",
+     "lead": "FV, SV"
+    },
+    {
+     "t": "depth chart / backup watch",
+     "href": "/arkboard/college-football/#depth-chart",
+     "k": "P",
+     "sort": "xGap",
+     "lead": "FV / xGap"
+    },
+    {
+     "t": "returning",
+     "href": "/arkboard/college-football/#returning",
+     "k": "P",
+     "sort": "Pts",
+     "lead": "Pts (prior points)"
+    },
+    {
+     "t": "ARK Ranking",
+     "href": "/arkboard/college-football/#ark-ranking",
+     "k": "P",
+     "sort": "Rating",
+     "lead": "Rating"
+    },
+    {
+     "t": "season odds / bracket",
+     "href": "/arkboard/college-football/#season-odds",
+     "k": "P",
+     "sort": "Rating / odds",
+     "lead": "Rating"
+    },
+    {
+     "t": "units (offense, defense, formations, special teams)",
+     "href": "/arkboard/college-football/#units",
+     "k": "D",
+     "sort": "Adj",
+     "lead": "Adj"
+    },
+    {
+     "t": "team talent / development",
+     "href": "/arkboard/college-football/#team-talent",
+     "k": "P",
+     "sort": "Talent / Dev",
+     "lead": "Talent"
+    },
+    {
+     "t": "portal / transfer classes / transfer watch / re-signed / team builder",
+     "href": "/arkboard/college-football/#portal",
+     "k": "P",
+     "sort": "FV / class WAR / Xfer%",
+     "lead": "FV"
+    },
+    {
+     "t": "NIL / team NIL / agencies",
+     "href": "/arkboard/college-football/#nil",
+     "k": "P",
+     "sort": "xNIL",
+     "lead": "xNIL"
+    },
+    {
+     "t": "classes / class rankings / redshirts",
+     "href": "/arkboard/college-football/#classes",
+     "k": "P",
+     "sort": "FV",
+     "lead": "FV (ARK stars)"
+    },
+    {
+     "t": "mock draft / udfa",
+     "href": "/arkboard/college-football/#mock-draft",
+     "k": "P",
+     "sort": "Pick",
+     "lead": "FV"
+    },
+    {
+     "t": "all-time players",
+     "href": "/arkboard/college-football/#all-time-players",
+     "k": "D",
+     "sort": "Yds+",
+     "lead": "Yds+"
+    },
+    {
+     "t": "all-time teams / all-time FV",
+     "href": "/arkboard/college-football/#all-time-teams",
+     "k": "D",
+     "sort": "Rtg+ / FV",
+     "lead": "Rtg+"
+    }
+   ]
+  },
+  {
+   "sport": "NFL",
+   "tab": "nfl metrics",
+   "D": [
+    {
+     "c": "season_total",
+     "t": "season value",
+     "n": "what he has been worth this season, as a count",
+     "pick": "XV",
+     "g": "g-xv",
+     "also": [
+      "WAR",
+      "WAA"
+     ],
+     "test": "team margin from summed value, same season, held out",
+     "v": ".604",
+     "u": "R²",
+     "where": [
+      {
+       "t": "WAR leaders",
+       "href": "/arkboard/nfl/#war-leaders"
+      },
+      {
+       "t": "rookies",
+       "href": "/arkboard/nfl/#rookies"
+      }
+     ]
+    },
+    {
+     "c": "season_rate",
+     "t": "season rate",
+     "n": "how good he has been this season, a minute, snap, or point",
+     "pick": "XV/60",
+     "g": "g-rxp-60-pxp-60-nfl",
+     "also": [
+      "rXP/60",
+      "XV/17"
+     ],
+     "test": "the weeks left from the weeks played, qualified players",
+     "v": ".508",
+     "u": "R²",
+     "where": [
+      {
+       "t": "WAR leaders",
+       "href": "/arkboard/nfl/#war-leaders"
+      },
+      {
+       "t": "rookies",
+       "href": "/arkboard/nfl/#rookies"
+      }
+     ]
+    },
+    {
+     "c": "side_off",
+     "t": "offense",
+     "n": "this season on offense (tennis: on serve)",
+     "pick": "XV",
+     "g": "g-xv",
+     "also": [
+      "SV"
+     ],
+     "test": "points scored from the offense's summed value, same season, held out",
+     "v": ".583",
+     "u": "R²",
+     "where": [
+      {
+       "t": "QBs",
+       "href": "/arkboard/nfl/#qbs"
+      },
+      {
+       "t": "skill players",
+       "href": "/arkboard/nfl/#skill-players"
+      }
+     ]
+    },
+    {
+     "c": "side_def",
+     "t": "defense",
+     "n": "this season on defense (tennis: on return)",
+     "pick": "XV",
+     "g": "g-xv",
+     "also": [
+      "SV"
+     ],
+     "test": "points allowed from the defense's summed value, same season, held out",
+     "v": ".267",
+     "u": "R²",
+     "where": [
+      {
+       "t": "defenders",
+       "href": "/arkboard/nfl/#defenders"
+      }
+     ]
+    },
+    {
+     "c": "single_game",
+     "t": "one game",
+     "n": "one game, match, or map",
+     "pick": "+WAR",
+     "g": "g-standouts-nfl",
+     "where": [
+      {
+       "t": "standouts",
+       "href": "/arkboard/nfl/#standouts"
+      }
+     ]
+    },
+    {
+     "c": "rookies_now",
+     "t": "rookies",
+     "n": "first-year players this season",
+     "pick": "XV",
+     "g": "g-xv",
+     "also": [
+      "SV",
+      "XV/60"
+     ],
+     "test": "team margin from summed value, same season, held out",
+     "v": ".604",
+     "u": "R²",
+     "where": [
+      {
+       "t": "rookies",
+       "href": "/arkboard/nfl/#rookies"
+      }
+     ]
+    },
+    {
+     "c": "specialists_now",
+     "t": "kickers and punters",
+     "n": "specialists this season",
+     "pick": "Adj",
+     "g": "g-fg-ko-kickers-and-punters",
+     "also": [
+      "Yds+ / YOE"
+     ],
+     "test": "punters' next-season rate, against zero",
+     "v": "-3.63",
+     "u": "t",
+     "where": [
+      {
+       "t": "specialists",
+       "href": "/arkboard/nfl/#specialists"
+      }
+     ]
+    },
+    {
+     "c": "career",
+     "t": "career and all-time",
+     "n": "seasons and careers across eras",
+     "pick": "AV WAR a season",
+     "g": "g-all-time-teams-and-players",
+     "also": [
+      "ANY/A+ / TAY/P+ / AY+"
+     ],
+     "where": [
+      {
+       "t": "all time players",
+       "href": "/arkboard/nfl/#all-time-players"
+      }
+     ]
+    },
+    {
+     "c": "team_resume",
+     "t": "team so far",
+     "n": "what a team has done this season",
+     "pick": "team WAR",
+     "g": "g-nfl-war",
+     "where": [
+      {
+       "t": "team WAR",
+       "href": "/arkboard/nfl/#team-war"
+      }
+     ]
+    },
+    {
+     "c": "team_units",
+     "t": "team units",
+     "n": "a team's offense, defense, and other units this season",
+     "pick": "EPA a play",
+     "g": "g-rtg-off-def",
+     "also": [
+      "special teams rating"
+     ],
+     "where": [
+      {
+       "t": "offense",
+       "href": "/arkboard/nfl/#offense"
+      },
+      {
+       "t": "defense",
+       "href": "/arkboard/nfl/#defense"
+      },
+      {
+       "t": "special teams",
+       "href": "/arkboard/nfl/#special-teams"
+      }
+     ]
+    }
+   ],
+   "P": [
+    {
+     "c": "next_game",
+     "t": "next game",
+     "n": "how good he is tonight, or over the games left",
+     "pick": "WAR a snap, shrunk",
+     "g": "g-backup-watch-xgap",
+     "also": [
+      "pXP/60"
+     ],
+     "test": "week 10 on from the first nine weeks",
+     "v": ".438",
+     "u": "R²",
+     "where": [
+      {
+       "t": "depth chart",
+       "href": "/arkboard/nfl/#depth-chart"
+      },
+      {
+       "t": "backup watch",
+       "href": "/arkboard/nfl/#backup-watch"
+      }
+     ]
+    },
+    {
+     "c": "next_season",
+     "t": "next season",
+     "n": "how good he will be next season",
+     "pick": "pXP/60",
+     "g": "g-rxp-60-pxp-60-nfl",
+     "also": [
+      "1Y"
+     ],
+     "test": "next season's rXP/60",
+     "v": ".2149",
+     "u": "MSE",
+     "where": [
+      {
+       "t": "WAR leaders",
+       "href": "/arkboard/nfl/#war-leaders"
+      },
+      {
+       "t": "next up",
+       "href": "/arkboard/nfl/#next-up"
+      },
+      {
+       "t": "projections",
+       "href": "/arkboard/nfl/#projections"
+      }
+     ]
+    },
+    {
+     "c": "multi_year",
+     "t": "two to three seasons",
+     "n": "his value over the next two to three seasons",
+     "pick": "3Y",
+     "g": "g-nfl-war",
+     "also": [
+      "xAAV term"
+     ],
+     "where": [
+      {
+       "t": "WAR leaders",
+       "href": "/arkboard/nfl/#war-leaders"
+      },
+      {
+       "t": "team builder",
+       "href": "/arkboard/nfl/#team-builder"
+      }
+     ]
+    },
+    {
+     "c": "overall",
+     "t": "overall",
+     "n": "one number for how good a pro is now",
+     "pick": "OVR",
+     "g": "g-ovr-overall",
+     "also": [
+      "pXP/60"
+     ],
+     "test": "next season's value",
+     "v": ".387",
+     "u": "r",
+     "where": [
+      {
+       "t": "overall",
+       "href": "/arkboard/nfl/#overall"
+      }
+     ]
+    },
+    {
+     "c": "depth",
+     "t": "depth and backups",
+     "n": "who should play, and the gap from a starter to his backup",
+     "pick": "xGap",
+     "g": "g-backup-watch-xgap",
+     "test": "two-season gap in value",
+     "v": ".0369",
+     "u": "MSE",
+     "where": [
+      {
+       "t": "backup watch",
+       "href": "/arkboard/nfl/#backup-watch"
+      }
+     ]
+    },
+    {
+     "c": "award_odds",
+     "t": "award odds",
+     "n": "who wins the award",
+     "pick": "voter models",
+     "g": "g-award-odds",
+     "also": [
+      "SVAR"
+     ],
+     "where": [
+      {
+       "t": "predictive awards",
+       "href": "/arkboard/nfl/#predictive-awards"
+      },
+      {
+       "t": "conviction awards",
+       "href": "/arkboard/nfl/#conviction-awards"
+      }
+     ]
+    },
+    {
+     "c": "market_value",
+     "t": "contracts and market",
+     "n": "what he is worth in dollars",
+     "pick": "xAAV",
+     "g": "g-xaav",
+     "test": "AAV as a share of the cap",
+     "v": ".860",
+     "u": "MAE",
+     "where": [
+      {
+       "t": "contract value",
+       "href": "/arkboard/nfl/#contract-value"
+      },
+      {
+       "t": "free agents",
+       "href": "/arkboard/nfl/#free-agents"
+      }
+     ]
+    },
+    {
+     "c": "team_strength",
+     "t": "ranking",
+     "n": "how strong a team or player is today",
+     "pick": "ARK Ranking",
+     "g": "g-ark-ranking",
+     "also": [
+      "team OVR"
+     ],
+     "test": "margin on lined games from ranks alone",
+     "v": "10.07",
+     "u": "MAE",
+     "where": [
+      {
+       "t": "ARK Ranking",
+       "href": "/arkboard/nfl/#ark-ranking"
+      }
+     ]
+    },
+    {
+     "c": "team_season",
+     "t": "season odds",
+     "n": "how the season ends",
+     "pick": "season odds",
+     "g": "g-season-odds",
+     "also": [
+      "Futures"
+     ],
+     "where": [
+      {
+       "t": "season odds",
+       "href": "/arkboard/nfl/#season-odds"
+      },
+      {
+       "t": "bracket",
+       "href": "/arkboard/nfl/#bracket"
+      }
+     ]
+    },
+    {
+     "c": "team_future",
+     "t": "team, seasons ahead",
+     "n": "a team's next one to three seasons",
+     "pick": "value under contract",
+     "g": "g-pro-team-builder",
+     "test": "next season's team results from returning value",
+     "v": ".317",
+     "u": "R²",
+     "where": [
+      {
+       "t": "team builder",
+       "href": "/arkboard/nfl/#team-builder"
+      }
+     ]
+    }
+   ],
+   "boards": [
+    {
+     "t": "WAR leaders",
+     "href": "/arkboard/nfl/#war-leaders",
+     "k": "D",
+     "sort": "XV",
+     "lead": "XV"
+    },
+    {
+     "t": "WAR leaders (#view=rate, key=pxp)",
+     "href": "/arkboard/nfl/#war-leaders",
+     "k": "P",
+     "sort": "pXP/60",
+     "lead": "pXP/60"
+    },
+    {
+     "t": "QBs",
+     "href": "/arkboard/nfl/#qbs",
+     "k": "D",
+     "sort": "SV",
+     "lead": "SV"
+    },
+    {
+     "t": "skill players",
+     "href": "/arkboard/nfl/#skill-players",
+     "k": "D",
+     "sort": "SV",
+     "lead": "SV"
+    },
+    {
+     "t": "defenders",
+     "href": "/arkboard/nfl/#defenders",
+     "k": "D",
+     "sort": "SV",
+     "lead": "SV"
+    },
+    {
+     "t": "specialists",
+     "href": "/arkboard/nfl/#specialists",
+     "k": "D",
+     "sort": "Adj",
+     "lead": "Adj"
+    },
+    {
+     "t": "overall",
+     "href": "/arkboard/nfl/#overall",
+     "k": "P",
+     "sort": "OVR",
+     "lead": "OVR"
+    },
+    {
+     "t": "projections",
+     "href": "/arkboard/nfl/#projections",
+     "k": "P",
+     "sort": "P50 WAR",
+     "lead": "P50"
+    },
+    {
+     "t": "standouts",
+     "href": "/arkboard/nfl/#standouts",
+     "k": "D",
+     "sort": "+WAR",
+     "lead": "+WAR"
+    },
+    {
+     "t": "next up",
+     "href": "/arkboard/nfl/#next-up",
+     "k": "P",
+     "sort": "BO%",
+     "lead": "BO%"
+    },
+    {
+     "t": "rookies",
+     "href": "/arkboard/nfl/#rookies",
+     "k": "D",
+     "sort": "XV",
+     "lead": "XV"
+    },
+    {
+     "t": "predictive awards",
+     "href": "/arkboard/nfl/#predictive-awards",
+     "k": "P",
+     "sort": "odds",
+     "lead": "odds"
+    },
+    {
+     "t": "conviction awards",
+     "href": "/arkboard/nfl/#conviction-awards",
+     "k": "D",
+     "sort": "SVAR pace",
+     "lead": "SVAR"
+    },
+    {
+     "t": "charts",
+     "href": "/arkboard/nfl/#charts",
+     "k": "D P",
+     "sort": "",
+     "lead": "WAR, SV"
+    },
+    {
+     "t": "depth chart / backup watch",
+     "href": "/arkboard/nfl/#depth-chart",
+     "k": "P",
+     "sort": "xGap",
+     "lead": "xGap"
+    },
+    {
+     "t": "ARK Ranking",
+     "href": "/arkboard/nfl/#ark-ranking",
+     "k": "P",
+     "sort": "Rating",
+     "lead": "Rating"
+    },
+    {
+     "t": "team OVR",
+     "href": "/arkboard/nfl/#team-ovr",
+     "k": "P",
+     "sort": "OVR",
+     "lead": "OVR"
+    },
+    {
+     "t": "season odds / bracket",
+     "href": "/arkboard/nfl/#season-odds",
+     "k": "P",
+     "sort": "SB",
+     "lead": "xW, Playoff"
+    },
+    {
+     "t": "units (offense, defense, formations, special teams)",
+     "href": "/arkboard/nfl/#units",
+     "k": "D",
+     "sort": "EPA a play",
+     "lead": "EPA a play"
+    },
+    {
+     "t": "team WAR",
+     "href": "/arkboard/nfl/#team-war",
+     "k": "D",
+     "sort": "WAR",
+     "lead": "WAR"
+    },
+    {
+     "t": "team builder",
+     "href": "/arkboard/nfl/#team-builder",
+     "k": "P",
+     "sort": "verdict",
+     "lead": "value under contract, OVR"
+    },
+    {
+     "t": "payrolls / free agents / contract value",
+     "href": "/arkboard/nfl/#payrolls",
+     "k": "P",
+     "sort": "xAAV",
+     "lead": "xAAV"
+    },
+    {
+     "t": "all-time players / all-time",
+     "href": "/arkboard/nfl/#all-time-players",
+     "k": "D",
+     "sort": "SVAR / Rtg+",
+     "lead": "season value, era-adjusted"
+    }
+   ]
+  },
+  {
+   "sport": "CBB",
+   "tab": "cbb metrics",
+   "D": [
+    {
+     "c": "season_total",
+     "t": "season value",
+     "n": "what he has been worth this season, as a count",
+     "pick": "VORX",
+     "g": "g-cbb-vorx-waa",
+     "also": [
+      "WAA"
+     ],
+     "test": "team wins from team VORX, a season held out",
+     "v": "3.35",
+     "u": "RMSE",
+     "where": [
+      {
+       "t": "VORX/XPM leaders",
+       "href": "/arkboard/college-basketball/#vorx-xpm-leaders"
+      },
+      {
+       "t": "all time players",
+       "href": "/arkboard/college-basketball/#all-time-players"
+      }
+     ]
+    },
+    {
+     "c": "season_rate",
+     "t": "season rate",
+     "n": "how good he has been this season, a minute, snap, or point",
+     "pick": "XPM",
+     "g": "g-rxpm-cbb",
+     "also": [
+      "Stat+"
+     ],
+     "test": "team net rating in the games he sat out",
+     "v": ".073",
+     "u": "R²",
+     "where": [
+      {
+       "t": "VORX/XPM leaders",
+       "href": "/arkboard/college-basketball/#vorx-xpm-leaders"
+      },
+      {
+       "t": "stats",
+       "href": "/arkboard/college-basketball/#stats"
+      }
+     ]
+    },
+    {
+     "c": "side_off",
+     "t": "offense",
+     "n": "this season on offense (tennis: on serve)",
+     "pick": "O-XPM",
+     "g": "g-o-xpm-cbb",
+     "test": "team offense in the games he sat out",
+     "v": ".037",
+     "u": "R²",
+     "where": [
+      {
+       "t": "VORX/XPM leaders",
+       "href": "/arkboard/college-basketball/#vorx-xpm-leaders"
+      },
+      {
+       "t": "stats",
+       "href": "/arkboard/college-basketball/#stats"
+      }
+     ]
+    },
+    {
+     "c": "side_def",
+     "t": "defense",
+     "n": "this season on defense (tennis: on return)",
+     "pick": "D-XPM",
+     "g": "g-d-xpm-cbb",
+     "test": "team defense in the games he sat out",
+     "v": ".030",
+     "u": "R²",
+     "where": [
+      {
+       "t": "VORX/XPM leaders",
+       "href": "/arkboard/college-basketball/#vorx-xpm-leaders"
+      },
+      {
+       "t": "stats",
+       "href": "/arkboard/college-basketball/#stats"
+      }
+     ]
+    },
+    {
+     "c": "single_game",
+     "t": "one game",
+     "n": "one game, match, or map",
+     "pick": "Game Score",
+     "g": "g-game-score",
+     "also": [
+      "gBPM"
+     ],
+     "test": "the game's margin from the sum of a team's players, held out",
+     "v": ".582",
+     "u": "R²",
+     "where": [
+      {
+       "t": "top performers",
+       "href": "/arkboard/college-basketball/#top-performers"
+      }
+     ]
+    },
+    {
+     "c": "rookies_now",
+     "t": "rookies",
+     "n": "first-year players this season",
+     "pick": "XPM over x",
+     "g": "g-standouts-cbb",
+     "also": [
+      "XPM",
+      "FV"
+     ],
+     "where": [
+      {
+       "t": "standouts",
+       "href": "/arkboard/college-basketball/#standouts"
+      },
+      {
+       "t": "true freshmen",
+       "href": "/arkboard/college-basketball/#true-freshmen"
+      }
+     ]
+    },
+    {
+     "c": "career",
+     "t": "career and all-time",
+     "n": "seasons and careers across eras",
+     "pick": "VORX",
+     "g": "g-cbb-vorx-waa",
+     "test": "team wins from team VORX, a season held out",
+     "v": "3.35",
+     "u": "RMSE",
+     "where": [
+      {
+       "t": "all time players",
+       "href": "/arkboard/college-basketball/#all-time-players"
+      }
+     ]
+    },
+    {
+     "c": "team_resume",
+     "t": "team so far",
+     "n": "what a team has done this season",
+     "pick": "WAB",
+     "g": "g-ncaa-tournament-odds",
+     "also": [
+      "Rec",
+      "Q1 wins"
+     ],
+     "test": "the at-large field from one number, a season held out",
+     "v": ".0560",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "ARK Ranking",
+       "href": "/arkboard/college-basketball/#ark-ranking"
+      },
+      {
+       "t": "tournament odds",
+       "href": "/arkboard/college-basketball/#tournament-odds"
+      },
+      {
+       "t": "CBB standings",
+       "href": "/arkboard/standings/#cbb-standings"
+      }
+     ]
+    },
+    {
+     "c": "team_units",
+     "t": "team units",
+     "n": "a team's offense, defense, and other units this season",
+     "pick": "adjusted offense and defense",
+     "g": "g-rtg-off-def",
+     "where": [
+      {
+       "t": "offense",
+       "href": "/arkboard/college-basketball/#offense"
+      },
+      {
+       "t": "defense",
+       "href": "/arkboard/college-basketball/#defense"
+      }
+     ]
+    }
+   ],
+   "P": [
+    {
+     "c": "next_game",
+     "t": "next game",
+     "n": "how good he is tonight, or over the games left",
+     "pick": "pXPM",
+     "g": "g-pxpm-cbb",
+     "also": [
+      "xXPM for newcomers"
+     ],
+     "test": "his game BPM over the rest of the season",
+     "v": "6.54",
+     "u": "MSE"
+    },
+    {
+     "c": "next_season",
+     "t": "next season",
+     "n": "how good he will be next season",
+     "pick": "pXPM",
+     "g": "g-pxpm-cbb",
+     "also": [
+      "xXPM",
+      "Next"
+     ],
+     "test": "next season's team rating from returners, walk forward",
+     "v": ".746",
+     "u": "R²",
+     "where": [
+      {
+       "t": "pXPM",
+       "href": "/arkboard/college-basketball/#pxpm"
+      },
+      {
+       "t": "portal",
+       "href": "/arkboard/college-basketball/#portal"
+      },
+      {
+       "t": "board",
+       "href": "/arkboard/college-basketball/#board"
+      }
+     ]
+    },
+    {
+     "c": "multi_year",
+     "t": "two to three seasons",
+     "n": "his value over the next two to three seasons",
+     "pick": "roster chain on pXPM",
+     "g": "g-team-builder",
+     "test": "one season out",
+     "v": "5.88",
+     "u": "t",
+     "where": [
+      {
+       "t": "team builder",
+       "href": "/arkboard/college-basketball/#team-builder"
+      }
+     ]
+    },
+    {
+     "c": "prospect",
+     "t": "prospects",
+     "n": "what a prospect becomes",
+     "pick": "FV",
+     "g": "g-cbb-fv-model",
+     "also": [
+      "NBA%",
+      "xXPM"
+     ],
+     "where": [
+      {
+       "t": "board",
+       "href": "/arkboard/college-basketball/#board"
+      },
+      {
+       "t": "draft board",
+       "href": "/arkboard/college-basketball/#draft-board"
+      },
+      {
+       "t": "mock draft",
+       "href": "/arkboard/college-basketball/#mock-draft"
+      }
+     ]
+    },
+    {
+     "c": "depth",
+     "t": "depth and backups",
+     "n": "who should play, and the gap from a starter to his backup",
+     "pick": "pXPM",
+     "g": "g-backup-watch-xgap",
+     "where": [
+      {
+       "t": "depth chart",
+       "href": "/arkboard/college-basketball/#depth-chart"
+      },
+      {
+       "t": "backup watch",
+       "href": "/arkboard/college-basketball/#backup-watch"
+      }
+     ]
+    },
+    {
+     "c": "award_odds",
+     "t": "award odds",
+     "n": "who wins the award",
+     "pick": "voter models, the games left on pXPM",
+     "g": "g-award-odds",
+     "test": "his game BPM over the games left",
+     "v": "6.35",
+     "u": "MSE",
+     "where": [
+      {
+       "t": "predictive awards",
+       "href": "/arkboard/college-basketball/#predictive-awards"
+      }
+     ]
+    },
+    {
+     "c": "market_value",
+     "t": "contracts and market",
+     "n": "what he is worth in dollars",
+     "pick": "xNIL",
+     "g": "g-xnil-ynil-znil",
+     "also": [
+      "DECT"
+     ],
+     "where": [
+      {
+       "t": "NIL",
+       "href": "/arkboard/college-basketball/#nil"
+      }
+     ]
+    },
+    {
+     "c": "team_strength",
+     "t": "ranking",
+     "n": "how strong a team or player is today",
+     "pick": "ARK Ranking",
+     "g": "g-ark-ranking",
+     "also": [
+      "CBB rating"
+     ],
+     "test": "margin on lined games from ranks alone",
+     "v": "9.01",
+     "u": "MAE",
+     "where": [
+      {
+       "t": "ARK Ranking",
+       "href": "/arkboard/college-basketball/#ark-ranking"
+      },
+      {
+       "t": "games",
+       "href": "/arkboard/college-basketball/#games"
+      }
+     ]
+    },
+    {
+     "c": "team_returning",
+     "t": "returning roster",
+     "n": "next season's team from who is back",
+     "pick": "Ret+In VORX",
+     "g": "g-returning-talent-cbb",
+     "also": [
+      "Net",
+      "Ret Min%"
+     ],
+     "test": "next season's adjusted net rating from one column, a season held out",
+     "v": ".706",
+     "u": "R²",
+     "where": [
+      {
+       "t": "returning",
+       "href": "/arkboard/college-basketball/#returning"
+      }
+     ]
+    },
+    {
+     "c": "team_season",
+     "t": "season odds",
+     "n": "how the season ends",
+     "pick": "season odds and tournament odds",
+     "g": "g-ncaa-tournament-odds",
+     "also": [
+      "Season odds"
+     ],
+     "test": "the at-large field, a season held out",
+     "v": ".0549",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "season odds",
+       "href": "/arkboard/college-basketball/#season-odds"
+      },
+      {
+       "t": "tournament odds",
+       "href": "/arkboard/college-basketball/#tournament-odds"
+      },
+      {
+       "t": "bracket",
+       "href": "/arkboard/college-basketball/#bracket"
+      }
+     ]
+    },
+    {
+     "c": "team_future",
+     "t": "team, seasons ahead",
+     "n": "a team's next one to three seasons",
+     "pick": "roster prior",
+     "g": "g-cbb-rating",
+     "also": [
+      "team talent",
+      "team builder"
+     ],
+     "test": "next season's team rating",
+     "v": ".765",
+     "u": "R²",
+     "where": [
+      {
+       "t": "team talent",
+       "href": "/arkboard/college-basketball/#team-talent"
+      },
+      {
+       "t": "returning",
+       "href": "/arkboard/college-basketball/#returning"
+      },
+      {
+       "t": "team builder",
+       "href": "/arkboard/college-basketball/#team-builder"
+      }
+     ]
+    }
+   ],
+   "boards": [
+    {
+     "t": "board (all)",
+     "href": "/arkboard/college-basketball/#board",
+     "k": "P",
+     "sort": "FV",
+     "lead": "FV"
+    },
+    {
+     "t": "board (international)",
+     "href": "/arkboard/college-basketball/#board",
+     "k": "P",
+     "sort": "FV",
+     "lead": "FV"
+    },
+    {
+     "t": "leaders > VORX/XPM leaders",
+     "href": "/arkboard/college-basketball/#vorx-xpm-leaders",
+     "k": "D",
+     "sort": "XPM (qualified) / VORX (any minutes)",
+     "lead": "XPM, O-XPM, D-XPM, VORX"
+    },
+    {
+     "t": "leaders > pXPM",
+     "href": "/arkboard/college-basketball/#pxpm",
+     "k": "P",
+     "sort": "pXPM",
+     "lead": "pXPM"
+    },
+    {
+     "t": "leaders > stats",
+     "href": "/arkboard/college-basketball/#stats",
+     "k": "D",
+     "sort": "XPM",
+     "lead": "XPM"
+    },
+    {
+     "t": "standouts",
+     "href": "/arkboard/college-basketball/#standouts",
+     "k": "D",
+     "sort": "XPM over x",
+     "lead": "XPM over x"
+    },
+    {
+     "t": "next up",
+     "href": "/arkboard/college-basketball/#next-up",
+     "k": "P",
+     "sort": "breakout odds",
+     "lead": "BO%"
+    },
+    {
+     "t": "true freshmen",
+     "href": "/arkboard/college-basketball/#true-freshmen",
+     "k": "P",
+     "sort": "FV",
+     "lead": "FV"
+    },
+    {
+     "t": "awards > predictive",
+     "href": "/arkboard/college-basketball/#awards",
+     "k": "P",
+     "sort": "award odds",
+     "lead": "odds"
+    },
+    {
+     "t": "awards > conviction",
+     "href": "/arkboard/college-basketball/#awards",
+     "k": "D",
+     "sort": "season value",
+     "lead": "XPM / VORX season only"
+    },
+    {
+     "t": "charts",
+     "href": "/arkboard/college-basketball/#charts",
+     "k": "D P",
+     "sort": "XPM with pXPM dashed",
+     "lead": "XPM"
+    },
+    {
+     "t": "depth chart / backup watch",
+     "href": "/arkboard/college-basketball/#depth-chart",
+     "k": "P",
+     "sort": "depth order / xGap",
+     "lead": "pXPM grade"
+    },
+    {
+     "t": "lineups / on/off / lineup leaders",
+     "href": "/arkboard/college-basketball/#lineups",
+     "k": "D",
+     "sort": "net rating",
+     "lead": "net rating"
+    },
+    {
+     "t": "returning",
+     "href": "/arkboard/college-basketball/#returning",
+     "k": "P",
+     "sort": "Ret+In VORX",
+     "lead": "Ret+In VORX"
+    },
+    {
+     "t": "top performers",
+     "href": "/arkboard/college-basketball/#top-performers",
+     "k": "D",
+     "sort": "Game Score",
+     "lead": "Game Score"
+    },
+    {
+     "t": "ARK Ranking",
+     "href": "/arkboard/college-basketball/#ark-ranking",
+     "k": "P",
+     "sort": "Rating",
+     "lead": "Rating"
+    },
+    {
+     "t": "season odds",
+     "href": "/arkboard/college-basketball/#season-odds",
+     "k": "P",
+     "sort": "title odds",
+     "lead": "odds"
+    },
+    {
+     "t": "tournament odds",
+     "href": "/arkboard/college-basketball/#tournament-odds",
+     "k": "P",
+     "sort": "Bid",
+     "lead": "Bid"
+    },
+    {
+     "t": "units > offense / defense",
+     "href": "/arkboard/college-basketball/#offense",
+     "k": "D",
+     "sort": "adjusted efficiency",
+     "lead": "Off / Def"
+    },
+    {
+     "t": "talent > team talent",
+     "href": "/arkboard/college-basketball/#team-talent",
+     "k": "P",
+     "sort": "Talent (mean top-eight FV)",
+     "lead": "Talent"
+    },
+    {
+     "t": "portal",
+     "href": "/arkboard/college-basketball/#portal",
+     "k": "P",
+     "sort": "pXPM",
+     "lead": "pXPM"
+    },
+    {
+     "t": "team builder",
+     "href": "/arkboard/college-basketball/#team-builder",
+     "k": "P",
+     "sort": "next-season strength",
+     "lead": "pXPM"
+    },
+    {
+     "t": "NIL",
+     "href": "/arkboard/college-basketball/#nil",
+     "k": "P",
+     "sort": "xNIL",
+     "lead": "xNIL"
+    },
+    {
+     "t": "classes / class rankings",
+     "href": "/arkboard/college-basketball/#classes",
+     "k": "P",
+     "sort": "FV / class score",
+     "lead": "FV"
+    },
+    {
+     "t": "draft board / mock draft",
+     "href": "/arkboard/college-basketball/#draft-board",
+     "k": "P",
+     "sort": "mock pick",
+     "lead": "Mock, Cons, FV"
+    },
+    {
+     "t": "all-time players",
+     "href": "/arkboard/college-basketball/#all-time-players",
+     "k": "D",
+     "sort": "VORX",
+     "lead": "VORX"
+    },
+    {
+     "t": "all-time FV / draft classes",
+     "href": "/arkboard/college-basketball/#all-time-fv",
+     "k": "P",
+     "sort": "FV",
+     "lead": "FV"
+    },
+    {
+     "t": "CBB ranking / NCAA tourney",
+     "href": "/arkboard/standings/#cbb-ranking",
+     "k": "P",
+     "sort": "Rating / Bid",
+     "lead": "Rating / Bid"
+    }
+   ]
+  },
+  {
+   "sport": "NBA",
+   "tab": "nba metrics",
+   "D": [
+    {
+     "c": "season_total",
+     "t": "season value",
+     "n": "what he has been worth this season, as a count",
+     "pick": "VORX",
+     "g": "g-vorx",
+     "also": [
+      "XPM"
+     ],
+     "test": "team win % from summed value, same season",
+     "v": ".938",
+     "u": "R²",
+     "where": [
+      {
+       "t": "leaders",
+       "href": "/arkboard/nba/#leaders"
+      },
+      {
+       "t": "rookies",
+       "href": "/arkboard/nba/#rookies"
+      },
+      {
+       "t": "conviction awards",
+       "href": "/arkboard/nba/#conviction-awards"
+      },
+      {
+       "t": "ARKLIST",
+       "href": "/arkboard/nba/#arklist"
+      }
+     ]
+    },
+    {
+     "c": "season_rate",
+     "t": "season rate",
+     "n": "how good he has been this season, a minute, snap, or point",
+     "pick": "XPM",
+     "g": "g-xpm",
+     "also": [
+      "O-XPM",
+      "D-XPM"
+     ],
+     "test": "next season's team net rating",
+     "v": ".677",
+     "u": "R²",
+     "where": [
+      {
+       "t": "leaders",
+       "href": "/arkboard/nba/#leaders"
+      },
+      {
+       "t": "charts",
+       "href": "/arkboard/nba/#charts"
+      }
+     ]
+    },
+    {
+     "c": "side_off",
+     "t": "offense",
+     "n": "this season on offense (tennis: on serve)",
+     "pick": "O-XPM",
+     "g": "g-o-xpm-nba",
+     "test": "next season's team offense",
+     "v": ".645",
+     "u": "R²",
+     "where": [
+      {
+       "t": "leaders",
+       "href": "/arkboard/nba/#leaders"
+      }
+     ]
+    },
+    {
+     "c": "side_def",
+     "t": "defense",
+     "n": "this season on defense (tennis: on return)",
+     "pick": "D-XPM",
+     "g": "g-d-xpm-nba",
+     "also": [
+      "MD / PAOE"
+     ],
+     "test": "next season's team defense",
+     "v": ".447",
+     "u": "R²",
+     "where": [
+      {
+       "t": "leaders",
+       "href": "/arkboard/nba/#leaders"
+      },
+      {
+       "t": "matchups",
+       "href": "/arkboard/nba/#matchups"
+      }
+     ]
+    },
+    {
+     "c": "single_game",
+     "t": "one game",
+     "n": "one game, match, or map",
+     "pick": "none",
+     "also": [
+      "Game Score"
+     ]
+    },
+    {
+     "c": "rookies_now",
+     "t": "rookies",
+     "n": "first-year players this season",
+     "pick": "VORX",
+     "g": "g-vorx",
+     "also": [
+      "XPM"
+     ],
+     "test": "rookies, rank against the next three seasons' VORX",
+     "v": ".398",
+     "u": "rank r",
+     "where": [
+      {
+       "t": "rookies",
+       "href": "/arkboard/nba/#rookies"
+      }
+     ]
+    },
+    {
+     "c": "career",
+     "t": "career and all-time",
+     "n": "seasons and careers across eras",
+     "pick": "VORX",
+     "g": "g-vorx",
+     "also": [
+      "XPM"
+     ],
+     "test": "team win % from summed value, same season",
+     "v": ".938",
+     "u": "R²",
+     "where": [
+      {
+       "t": "peak seasons",
+       "href": "/arkboard/nba/#peak-seasons"
+      },
+      {
+       "t": "careers",
+       "href": "/arkboard/nba/#careers"
+      }
+     ]
+    },
+    {
+     "c": "team_resume",
+     "t": "team so far",
+     "n": "what a team has done this season",
+     "pick": "record and net rating",
+     "g": "g-nba-rating",
+     "also": [
+      "team VORX"
+     ],
+     "test": "the next game's margin from standings rank",
+     "v": "10.74",
+     "u": "MAE",
+     "where": [
+      {
+       "t": "nba",
+       "href": "/arkboard/standings/#nba"
+      },
+      {
+       "t": "ARK Ranking",
+       "href": "/arkboard/nba/#ark-ranking"
+      }
+     ]
+    },
+    {
+     "c": "team_units",
+     "t": "team units",
+     "n": "a team's offense, defense, and other units this season",
+     "pick": "adjusted offense and defense",
+     "g": "g-opponent-adjustment-player-and-lineup-rates",
+     "also": [
+      "Rtg"
+     ],
+     "test": "odd games against even games",
+     "v": ".777",
+     "u": "r",
+     "where": [
+      {
+       "t": "offense",
+       "href": "/arkboard/nba/#offense"
+      },
+      {
+       "t": "defense",
+       "href": "/arkboard/nba/#defense"
+      }
+     ]
+    }
+   ],
+   "P": [
+    {
+     "c": "next_game",
+     "t": "next game",
+     "n": "how good he is tonight, or over the games left",
+     "pick": "Proj",
+     "g": "g-xpm-proj",
+     "also": [
+      "pXPM"
+     ],
+     "test": "cover of the 80% range",
+     "v": ".806",
+     "u": "cover",
+     "where": [
+      {
+       "t": "leaders",
+       "href": "/arkboard/nba/#leaders"
+      },
+      {
+       "t": "projections",
+       "href": "/arkboard/nba/#projections"
+      },
+      {
+       "t": "games",
+       "href": "/arkboard/nba/#games"
+      }
+     ]
+    },
+    {
+     "c": "next_season",
+     "t": "next season",
+     "n": "how good he will be next season",
+     "pick": "pXPM",
+     "g": "g-pxpm-predictive-xpm",
+     "also": [
+      "1Y",
+      "OVR"
+     ],
+     "test": "next season's XPM",
+     "v": "1.210",
+     "u": "RMSE",
+     "where": [
+      {
+       "t": "leaders",
+       "href": "/arkboard/nba/#leaders"
+      },
+      {
+       "t": "next up",
+       "href": "/arkboard/nba/#next-up"
+      },
+      {
+       "t": "depth chart",
+       "href": "/arkboard/nba/#depth-chart"
+      }
+     ]
+    },
+    {
+     "c": "multi_year",
+     "t": "two to three seasons",
+     "n": "his value over the next two to three seasons",
+     "pick": "3Y",
+     "g": "g-1y-3y-xpm",
+     "also": [
+      "xAAV",
+      "Surplus"
+     ],
+     "test": "the next three seasons",
+     "v": "1.168",
+     "u": "RMSE",
+     "where": [
+      {
+       "t": "leaders",
+       "href": "/arkboard/nba/#leaders"
+      },
+      {
+       "t": "team builder",
+       "href": "/arkboard/nba/#team-builder"
+      },
+      {
+       "t": "contract value",
+       "href": "/arkboard/nba/#contract-value"
+      }
+     ]
+    },
+    {
+     "c": "overall",
+     "t": "overall",
+     "n": "one number for how good a pro is now",
+     "pick": "OVR",
+     "g": "g-ovr-overall",
+     "also": [
+      "pXPM"
+     ],
+     "test": "next season's value",
+     "v": ".807",
+     "u": "r",
+     "where": [
+      {
+       "t": "overall",
+       "href": "/arkboard/nba/#overall"
+      }
+     ]
+    },
+    {
+     "c": "prospect",
+     "t": "prospects",
+     "n": "what a prospect becomes",
+     "pick": "3Y",
+     "g": "g-1y-3y-xpm",
+     "also": [
+      "aXPM"
+     ],
+     "test": "qualified rookies, rank against the next three seasons' VORX",
+     "v": ".633",
+     "u": "rank r",
+     "where": [
+      {
+       "t": "rookies",
+       "href": "/arkboard/nba/#rookies"
+      }
+     ]
+    },
+    {
+     "c": "depth",
+     "t": "depth and backups",
+     "n": "who should play, and the gap from a starter to his backup",
+     "pick": "pXPM",
+     "g": "g-backup-watch-xgap",
+     "also": [
+      "xGap",
+      "OVR"
+     ],
+     "test": "next season's XPM",
+     "v": "1.185",
+     "u": "RMSE",
+     "where": [
+      {
+       "t": "depth chart",
+       "href": "/arkboard/nba/#depth-chart"
+      },
+      {
+       "t": "backup watch",
+       "href": "/arkboard/nba/#backup-watch"
+      }
+     ]
+    },
+    {
+     "c": "award_odds",
+     "t": "award odds",
+     "n": "who wins the award",
+     "pick": "voter models, the games left on pXPM",
+     "g": "g-award-odds",
+     "test": "XPM over the rest of the season",
+     "v": "1.397",
+     "u": "RMSE",
+     "where": [
+      {
+       "t": "predictive awards",
+       "href": "/arkboard/nba/#predictive-awards"
+      }
+     ]
+    },
+    {
+     "c": "market_value",
+     "t": "contracts and market",
+     "n": "what he is worth in dollars",
+     "pick": "Surplus",
+     "g": "g-contract-value-surplus",
+     "also": [
+      "xAAV"
+     ],
+     "test": "next season's win share from team surplus",
+     "v": ".083",
+     "u": "MAE",
+     "where": [
+      {
+       "t": "contract value",
+       "href": "/arkboard/nba/#contract-value"
+      },
+      {
+       "t": "payrolls",
+       "href": "/arkboard/nba/#payrolls"
+      },
+      {
+       "t": "free agents",
+       "href": "/arkboard/nba/#free-agents"
+      }
+     ]
+    },
+    {
+     "c": "team_strength",
+     "t": "ranking",
+     "n": "how strong a team or player is today",
+     "pick": "ARK Ranking",
+     "g": "g-ark-ranking",
+     "also": [
+      "team OVR"
+     ],
+     "test": "margin on lined games from ranks alone",
+     "v": "10.43",
+     "u": "MAE",
+     "where": [
+      {
+       "t": "ARK Ranking",
+       "href": "/arkboard/nba/#ark-ranking"
+      },
+      {
+       "t": "games",
+       "href": "/arkboard/nba/#games"
+      }
+     ]
+    },
+    {
+     "c": "team_season",
+     "t": "season odds",
+     "n": "how the season ends",
+     "pick": "season odds",
+     "g": "g-season-odds",
+     "test": "playoff series",
+     "v": ".5764",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "season odds",
+       "href": "/arkboard/nba/#season-odds"
+      },
+      {
+       "t": "bracket",
+       "href": "/arkboard/nba/#bracket"
+      }
+     ]
+    },
+    {
+     "c": "team_future",
+     "t": "team, seasons ahead",
+     "n": "a team's next one to three seasons",
+     "pick": "team OVR",
+     "g": "g-ovr-overall",
+     "also": [
+      "team builder verdict"
+     ],
+     "test": "next season's team results from rates by minutes",
+     "v": ".699",
+     "u": "R²",
+     "where": [
+      {
+       "t": "team OVR",
+       "href": "/arkboard/nba/#team-ovr"
+      },
+      {
+       "t": "team builder",
+       "href": "/arkboard/nba/#team-builder"
+      }
+     ]
+    }
+   ],
+   "boards": [
+    {
+     "t": "VORX/XPM leaders",
+     "href": "/arkboard/nba/#vorx-xpm-leaders",
+     "k": "D",
+     "sort": "XPM on the qualified default, VORX under 1,000 MP",
+     "lead": "the ranked number (VORX or XPM), then XPM, O-XPM, D-XPM, pXPM, Proj, 3Y, OVR"
+    },
+    {
+     "t": "matchups",
+     "href": "/arkboard/nba/#matchups",
+     "k": "D",
+     "sort": "MD",
+     "lead": "MD, Allowed, PAOE, OVR"
+    },
+    {
+     "t": "overall",
+     "href": "/arkboard/nba/#overall",
+     "k": "P",
+     "sort": "OVR",
+     "lead": "OVR, then pXPM and the OVR inputs"
+    },
+    {
+     "t": "projections",
+     "href": "/arkboard/nba/#projections",
+     "k": "P",
+     "sort": "P50 VORX",
+     "lead": "percentile projections"
+    },
+    {
+     "t": "rookies",
+     "href": "/arkboard/nba/#rookies",
+     "k": "D",
+     "sort": "VORX (XPM on the qualified view)",
+     "lead": "VORX, XPM, then pXPM, 3Y, aXPM, Proj"
+    },
+    {
+     "t": "next up",
+     "href": "/arkboard/nba/#next-up",
+     "k": "P",
+     "sort": "EDGE",
+     "lead": "EDGE, BO%, signals, usage, MPG, XPM, pXPM, CEIL"
+    },
+    {
+     "t": "G League",
+     "href": "/arkboard/nba/#g-league",
+     "k": "P",
+     "sort": "the view (NBA%)",
+     "lead": "NBA%, REG%, xVORX, xXPM, OVR after the box line"
+    },
+    {
+     "t": "predictive awards",
+     "href": "/arkboard/nba/#predictive-awards",
+     "k": "P",
+     "sort": "P(win)",
+     "lead": "P(win), Mkt, OVR"
+    },
+    {
+     "t": "conviction awards",
+     "href": "/arkboard/nba/#conviction-awards",
+     "k": "D",
+     "sort": "the award score on this season",
+     "lead": "score, no OVR"
+    },
+    {
+     "t": "charts",
+     "href": "/arkboard/nba/#charts",
+     "k": "D",
+     "sort": "career XPM with pXPM dashed; scatter age x XPM",
+     "lead": "XPM"
+    },
+    {
+     "t": "ARKLIST",
+     "href": "/arkboard/nba/#arklist",
+     "k": "D",
+     "sort": "XPM as played",
+     "lead": "XPM"
+    },
+    {
+     "t": "depth chart",
+     "href": "/arkboard/nba/#depth-chart",
+     "k": "P",
+     "sort": "depth order",
+     "lead": "pXPM grade"
+    },
+    {
+     "t": "backup watch",
+     "href": "/arkboard/nba/#backup-watch",
+     "k": "P",
+     "sort": "xGap",
+     "lead": "xGap, pXPM grades, OVR, St OVR"
+    },
+    {
+     "t": "lineups",
+     "href": "/arkboard/nba/#lineups",
+     "k": "D",
+     "sort": "minutes",
+     "lead": "MIN, then sNet (the key column)"
+    },
+    {
+     "t": "on/off",
+     "href": "/arkboard/nba/#on-off",
+     "k": "D",
+     "sort": "shrunk on-off",
+     "lead": "sOn-Off"
+    },
+    {
+     "t": "lineup leaders",
+     "href": "/arkboard/nba/#lineup-leaders",
+     "k": "D",
+     "sort": "sNet",
+     "lead": "sNet"
+    },
+    {
+     "t": "transactions",
+     "href": "/arkboard/nba/#transactions",
+     "k": "D",
+     "sort": "date",
+     "lead": "date"
+    },
+    {
+     "t": "games / game table",
+     "href": "/arkboard/nba/#games",
+     "k": "P",
+     "sort": "tip time",
+     "lead": "model line and win chance"
+    },
+    {
+     "t": "ARK Ranking",
+     "href": "/arkboard/nba/#ark-ranking",
+     "k": "P",
+     "sort": "Rating",
+     "lead": "Rating, Inj, Full, then Rec, Off, Def"
+    },
+    {
+     "t": "team OVR",
+     "href": "/arkboard/nba/#team-ovr",
+     "k": "P",
+     "sort": "OVR",
+     "lead": "OVR"
+    },
+    {
+     "t": "season odds / bracket",
+     "href": "/arkboard/nba/#season-odds",
+     "k": "P",
+     "sort": "title odds",
+     "lead": "xW, playoff, title"
+    },
+    {
+     "t": "units (offense, defense)",
+     "href": "/arkboard/nba/#units",
+     "k": "D",
+     "sort": "Adj rating",
+     "lead": "G, Adj, Rtg"
+    },
+    {
+     "t": "team builder",
+     "href": "/arkboard/nba/#team-builder",
+     "k": "P",
+     "sort": "verdict order",
+     "lead": "verdict, vs Repl, xAAV, OVR"
+    },
+    {
+     "t": "payrolls / cap space / contracts / free agents",
+     "href": "/arkboard/nba/#payrolls",
+     "k": "P",
+     "sort": "Eff+ (teams), the deal (contracts)",
+     "lead": "Eff+, Surplus"
+    },
+    {
+     "t": "contract value",
+     "href": "/arkboard/nba/#contract-value",
+     "k": "P",
+     "sort": "Contract (surplus over the deal)",
+     "lead": "Contract, Surplus, xAAV, Proj, VORX, OVR"
+    },
+    {
+     "t": "all-time players (peak seasons, careers)",
+     "href": "/arkboard/nba/#all-time-players",
+     "k": "D",
+     "sort": "era-adjusted season value",
+     "lead": "SV / SVAR, then the unadjusted number"
+    },
+    {
+     "t": "all-time (teams, offenses, defenses, coaches)",
+     "href": "/arkboard/nba/#all-time",
+     "k": "D",
+     "sort": "Rtg+",
+     "lead": "Rtg+, Off+, Def+"
+    }
+   ]
+  },
+  {
+   "sport": "NHL",
+   "tab": "nhl metrics",
+   "D": [
+    {
+     "c": "season_total",
+     "t": "season value",
+     "n": "what he has been worth this season, as a count",
+     "pick": "WAR",
+     "g": "g-nhl-war",
+     "also": [
+      "GAR",
+      "Pts / GSAx"
+     ],
+     "test": "team goal differential from summed WAR, same season, held out",
+     "v": ".978",
+     "u": "R²",
+     "where": [
+      {
+       "t": "war leaders",
+       "href": "/arkboard/nhl/#war-leaders"
+      },
+      {
+       "t": "rookies",
+       "href": "/arkboard/nhl/#rookies"
+      },
+      {
+       "t": "conviction awards",
+       "href": "/arkboard/nhl/#conviction-awards"
+      },
+      {
+       "t": "transactions",
+       "href": "/arkboard/nhl/#transactions"
+      }
+     ]
+    },
+    {
+     "c": "season_rate",
+     "t": "season rate",
+     "n": "how good he has been this season, a minute, snap, or point",
+     "pick": "GAR/60",
+     "g": "g-nhl-war",
+     "also": [
+      "WAR/84"
+     ],
+     "test": "team goal differential from summed WAR, same season, held out",
+     "v": ".978",
+     "u": "R²",
+     "where": [
+      {
+       "t": "war leaders",
+       "href": "/arkboard/nhl/#war-leaders"
+      }
+     ]
+    },
+    {
+     "c": "side_off",
+     "t": "offense",
+     "n": "this season on offense (tennis: on serve)",
+     "pick": "WAR's offense goals",
+     "g": "g-nhl-war",
+     "test": "goals for a game from team sums, same season, held out",
+     "v": ".989",
+     "u": "R²",
+     "where": [
+      {
+       "t": "offense",
+       "href": "/arkboard/nhl/#offense"
+      }
+     ]
+    },
+    {
+     "c": "side_def",
+     "t": "defense",
+     "n": "this season on defense (tennis: on return)",
+     "pick": "WAR's defense goals, GSAx for goalies",
+     "g": "g-nhl-war",
+     "also": [
+      "GSAx"
+     ],
+     "test": "goals against a game from team sums, same season, held out",
+     "v": ".985",
+     "u": "R²",
+     "where": [
+      {
+       "t": "defense",
+       "href": "/arkboard/nhl/#defense"
+      }
+     ]
+    },
+    {
+     "c": "single_game",
+     "t": "one game",
+     "n": "one game, match, or map",
+     "pick": "none",
+     "where": [
+      {
+       "t": "lines",
+       "href": "/arkboard/nhl/#lines"
+      }
+     ]
+    },
+    {
+     "c": "rookies_now",
+     "t": "rookies",
+     "n": "first-year players this season",
+     "pick": "WAR",
+     "g": "g-nhl-war",
+     "also": [
+      "NHLe",
+      "pWAR",
+      "OVR"
+     ],
+     "test": "team goal differential from summed WAR, same season, held out",
+     "v": ".978",
+     "u": "R²",
+     "where": [
+      {
+       "t": "rookies",
+       "href": "/arkboard/nhl/#rookies"
+      },
+      {
+       "t": "first year",
+       "href": "/arkboard/nhl/#first-year"
+      }
+     ]
+    },
+    {
+     "c": "career",
+     "t": "career and all-time",
+     "n": "seasons and careers across eras",
+     "pick": "WAR per 82, era adjusted",
+     "g": "g-all-time-teams-and-players",
+     "where": [
+      {
+       "t": "peak seasons",
+       "href": "/arkboard/nhl/#peak-seasons"
+      },
+      {
+       "t": "careers",
+       "href": "/arkboard/nhl/#careers"
+      }
+     ]
+    },
+    {
+     "c": "team_resume",
+     "t": "team so far",
+     "n": "what a team has done this season",
+     "pick": "standings points and goal differential",
+     "g": "g-nhl-war",
+     "test": "goal differential from summed WAR, same season, held out",
+     "v": ".978",
+     "u": "R²",
+     "where": [
+      {
+       "t": "nhl",
+       "href": "/arkboard/standings/#nhl"
+      }
+     ]
+    },
+    {
+     "c": "team_units",
+     "t": "team units",
+     "n": "a team's offense, defense, and other units this season",
+     "pick": "adjusted xGF and xGA a 60",
+     "g": "g-nhl-rating",
+     "where": [
+      {
+       "t": "offense",
+       "href": "/arkboard/nhl/#offense"
+      },
+      {
+       "t": "defense",
+       "href": "/arkboard/nhl/#defense"
+      },
+      {
+       "t": "power play",
+       "href": "/arkboard/nhl/#power-play"
+      },
+      {
+       "t": "penalty kill",
+       "href": "/arkboard/nhl/#penalty-kill"
+      }
+     ]
+    }
+   ],
+   "P": [
+    {
+     "c": "next_game",
+     "t": "next game",
+     "n": "how good he is tonight, or over the games left",
+     "pick": "HPM",
+     "g": "g-pwar-hpm",
+     "test": "next season's team goal differential from this season's HPM",
+     "v": ".402",
+     "u": "R²",
+     "where": [
+      {
+       "t": "games",
+       "href": "/arkboard/nhl/#games"
+      },
+      {
+       "t": "ark ranking",
+       "href": "/arkboard/nhl/#ark-ranking"
+      }
+     ]
+    },
+    {
+     "c": "next_season",
+     "t": "next season",
+     "n": "how good he will be next season",
+     "pick": "pWAR",
+     "g": "g-pwar-hpm",
+     "also": [
+      "Marcel WAR"
+     ],
+     "test": "skaters, next season's WAR a 60",
+     "v": ".591",
+     "u": "r",
+     "where": [
+      {
+       "t": "war leaders",
+       "href": "/arkboard/nhl/#war-leaders"
+      },
+      {
+       "t": "projections",
+       "href": "/arkboard/nhl/#projections"
+      },
+      {
+       "t": "next up",
+       "href": "/arkboard/nhl/#next-up"
+      }
+     ]
+    },
+    {
+     "c": "multi_year",
+     "t": "two to three seasons",
+     "n": "his value over the next two to three seasons",
+     "pick": "3Y",
+     "g": "g-exit-hurdle-nhl-nba-3y",
+     "also": [
+      "IN 3Y",
+      "xTerm"
+     ],
+     "test": "WAR over three seasons, a season held out",
+     "v": "2.46",
+     "u": "RMSE",
+     "where": [
+      {
+       "t": "war leaders",
+       "href": "/arkboard/nhl/#war-leaders"
+      },
+      {
+       "t": "team builder",
+       "href": "/arkboard/nhl/#team-builder"
+      },
+      {
+       "t": "contract value",
+       "href": "/arkboard/nhl/#contract-value"
+      }
+     ]
+    },
+    {
+     "c": "overall",
+     "t": "overall",
+     "n": "one number for how good a pro is now",
+     "pick": "OVR",
+     "g": "g-ovr-overall",
+     "test": "next season's value",
+     "v": ".558",
+     "u": "r",
+     "where": [
+      {
+       "t": "overall",
+       "href": "/arkboard/nhl/#overall"
+      },
+      {
+       "t": "team ovr",
+       "href": "/arkboard/nhl/#team-ovr"
+      }
+     ]
+    },
+    {
+     "c": "prospect",
+     "t": "prospects",
+     "n": "what a prospect becomes",
+     "pick": "FV",
+     "g": "g-hockey-fv-model",
+     "also": [
+      "NHL%",
+      "Reg%",
+      "Star%",
+      "NHLe"
+     ],
+     "test": "the outcome grade, a class held out",
+     "v": "85.5",
+     "u": "MSE",
+     "where": [
+      {
+       "t": "draft board",
+       "href": "/arkboard/hockey-prospects/#draft-board"
+      },
+      {
+       "t": "drafted prospects",
+       "href": "/arkboard/hockey-prospects/#drafted-prospects"
+      }
+     ]
+    },
+    {
+     "c": "depth",
+     "t": "depth and backups",
+     "n": "who should play, and the gap from a starter to his backup",
+     "pick": "HPM",
+     "g": "g-backup-watch-xgap",
+     "also": [
+      "xGap",
+      "OVR"
+     ],
+     "test": "the backup passing the starter in ice time next season",
+     "v": ".4370",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "depth chart",
+       "href": "/arkboard/nhl/#depth-chart"
+      },
+      {
+       "t": "backup watch",
+       "href": "/arkboard/nhl/#backup-watch"
+      }
+     ]
+    },
+    {
+     "c": "award_odds",
+     "t": "award odds",
+     "n": "who wins the award",
+     "pick": "Marcel WAR",
+     "g": "g-award-odds",
+     "also": [
+      "pWAR"
+     ],
+     "test": "next season's WAR at known ice time",
+     "v": "1.471",
+     "u": "MSE",
+     "where": [
+      {
+       "t": "predictive awards",
+       "href": "/arkboard/nhl/#predictive-awards"
+      }
+     ]
+    },
+    {
+     "c": "market_value",
+     "t": "contracts and market",
+     "n": "what he is worth in dollars",
+     "pick": "xAAV",
+     "g": "g-xaav",
+     "also": [
+      "xTerm",
+      "Surplus"
+     ],
+     "test": "new deals, miss in % of the cap",
+     "v": ".836",
+     "u": "MAE",
+     "where": [
+      {
+       "t": "contract value",
+       "href": "/arkboard/nhl/#contract-value"
+      },
+      {
+       "t": "free agents",
+       "href": "/arkboard/nhl/#free-agents"
+      }
+     ]
+    },
+    {
+     "c": "team_strength",
+     "t": "ranking",
+     "n": "how strong a team or player is today",
+     "pick": "ARK Ranking",
+     "g": "g-ark-ranking",
+     "also": [
+      "team OVR"
+     ],
+     "test": "lined games from ranks alone",
+     "v": ".6677",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "ark ranking",
+       "href": "/arkboard/nhl/#ark-ranking"
+      },
+      {
+       "t": "games",
+       "href": "/arkboard/nhl/#games"
+      }
+     ]
+    },
+    {
+     "c": "team_season",
+     "t": "season odds",
+     "n": "how the season ends",
+     "pick": "season odds",
+     "g": "g-season-odds",
+     "where": [
+      {
+       "t": "season odds",
+       "href": "/arkboard/nhl/#season-odds"
+      },
+      {
+       "t": "bracket",
+       "href": "/arkboard/nhl/#bracket"
+      }
+     ]
+    },
+    {
+     "c": "team_future",
+     "t": "team, seasons ahead",
+     "n": "a team's next one to three seasons",
+     "pick": "value under contract, team OVR",
+     "g": "g-team-verdict",
+     "also": [
+      "team OVR"
+     ],
+     "test": "next season's team results from team OVR",
+     "v": ".522",
+     "u": "R²",
+     "where": [
+      {
+       "t": "team builder",
+       "href": "/arkboard/nhl/#team-builder"
+      },
+      {
+       "t": "team ovr",
+       "href": "/arkboard/nhl/#team-ovr"
+      }
+     ]
+    }
+   ],
+   "boards": [
+    {
+     "t": "WAR leaders",
+     "href": "/arkboard/nhl/#war-leaders",
+     "k": "D",
+     "sort": "WAR",
+     "lead": "WAR"
+    },
+    {
+     "t": "goalies",
+     "href": "/arkboard/nhl/#goalies",
+     "k": "P",
+     "sort": "GSAx/GP (the game model's rating)",
+     "lead": "GSAx/GP"
+    },
+    {
+     "t": "overall",
+     "href": "/arkboard/nhl/#overall",
+     "k": "P",
+     "sort": "OVR",
+     "lead": "OVR"
+    },
+    {
+     "t": "projections",
+     "href": "/arkboard/nhl/#projections",
+     "k": "P",
+     "sort": "WAR P50",
+     "lead": "WAR percentiles"
+    },
+    {
+     "t": "rookies",
+     "href": "/arkboard/nhl/#rookies",
+     "k": "D",
+     "sort": "WAR",
+     "lead": "WAR"
+    },
+    {
+     "t": "first-year",
+     "href": "/arkboard/nhl/#first-year",
+     "k": "D",
+     "sort": "NHLe",
+     "lead": "NHLe"
+    },
+    {
+     "t": "next up",
+     "href": "/arkboard/nhl/#next-up",
+     "k": "P",
+     "sort": "BO%",
+     "lead": "BO%"
+    },
+    {
+     "t": "predictive awards",
+     "href": "/arkboard/nhl/#predictive-awards",
+     "k": "P",
+     "sort": "odds",
+     "lead": "odds"
+    },
+    {
+     "t": "conviction awards",
+     "href": "/arkboard/nhl/#conviction-awards",
+     "k": "D",
+     "sort": "this season's value",
+     "lead": "WAR"
+    },
+    {
+     "t": "charts",
+     "href": "/arkboard/nhl/#charts",
+     "k": "D",
+     "sort": "WAR, pWAR dashed",
+     "lead": "WAR"
+    },
+    {
+     "t": "depth chart / backup watch",
+     "href": "/arkboard/nhl/#depth-chart",
+     "k": "P",
+     "sort": "xGap",
+     "lead": "HPM grade"
+    },
+    {
+     "t": "lines",
+     "href": "/arkboard/nhl/#lines",
+     "k": "D",
+     "sort": "minutes",
+     "lead": "xGF%"
+    },
+    {
+     "t": "ARK Ranking",
+     "href": "/arkboard/nhl/#ark-ranking",
+     "k": "P",
+     "sort": "Rating",
+     "lead": "Rating"
+    },
+    {
+     "t": "team OVR",
+     "href": "/arkboard/nhl/#team-ovr",
+     "k": "P",
+     "sort": "OVR",
+     "lead": "OVR"
+    },
+    {
+     "t": "season odds / bracket",
+     "href": "/arkboard/nhl/#season-odds",
+     "k": "P",
+     "sort": "Cup",
+     "lead": "xPts, Playoff, Cup"
+    },
+    {
+     "t": "units",
+     "href": "/arkboard/nhl/#units",
+     "k": "D",
+     "sort": "the unit's adjusted rate",
+     "lead": "adjusted rate"
+    },
+    {
+     "t": "team builder",
+     "href": "/arkboard/nhl/#team-builder",
+     "k": "P",
+     "sort": "value under contract",
+     "lead": "verdict, OVR"
+    },
+    {
+     "t": "payrolls / free agents / contract value",
+     "href": "/arkboard/nhl/#payrolls",
+     "k": "P",
+     "sort": "xAAV",
+     "lead": "xAAV"
+    },
+    {
+     "t": "all-time players / all-time",
+     "href": "/arkboard/nhl/#all-time-players",
+     "k": "D",
+     "sort": "era-adjusted WAR",
+     "lead": "WAR"
+    },
+    {
+     "t": "draft board / drafted prospects",
+     "href": "/arkboard/hockey-prospects/#draft-board",
+     "k": "P",
+     "sort": "FV",
+     "lead": "FV"
+    },
+    {
+     "t": "past boards / peak seasons / all-time FV",
+     "href": "/arkboard/hockey-prospects/#past-boards",
+     "k": "D",
+     "sort": "FV then outcome",
+     "lead": "FV, Out"
+    },
+    {
+     "t": "mock draft",
+     "href": "/arkboard/hockey-prospects/#mock-draft",
+     "k": "P",
+     "sort": "pick",
+     "lead": "FV"
+    }
+   ]
+  },
+  {
+   "sport": "Soccer",
+   "tab": "soccer metrics",
+   "D": [
+    {
+     "c": "season_total",
+     "t": "season value",
+     "n": "what he has been worth this season, as a count",
+     "pick": "SVAR",
+     "g": "g-sv-svar-soccer",
+     "also": [
+      "GAR"
+     ],
+     "test": "club goal difference from summed value, same season",
+     "v": ".873",
+     "u": "R²",
+     "where": [
+      {
+       "t": "SVAR leaders",
+       "href": "/arkboard/soccer/#svar-leaders"
+      },
+      {
+       "t": "conviction awards",
+       "href": "/arkboard/soccer/#conviction-awards"
+      },
+      {
+       "t": "all time players",
+       "href": "/arkboard/soccer/#all-time-players"
+      }
+     ]
+    },
+    {
+     "c": "season_rate",
+     "t": "season rate",
+     "n": "how good he has been this season, a minute, snap, or point",
+     "pick": "SV",
+     "g": "g-sv-svar-soccer",
+     "also": [
+      "GAR/90"
+     ],
+     "test": "club goal difference from summed value, same season",
+     "v": ".873",
+     "u": "R²",
+     "where": [
+      {
+       "t": "SVAR leaders",
+       "href": "/arkboard/soccer/#svar-leaders"
+      },
+      {
+       "t": "charts",
+       "href": "/arkboard/soccer/#charts"
+      }
+     ]
+    },
+    {
+     "c": "side_off",
+     "t": "offense",
+     "n": "this season on offense (tennis: on serve)",
+     "pick": "Off",
+     "g": "g-gar-soccer-senior",
+     "test": "club goals for, same season",
+     "v": ".836",
+     "u": "R²",
+     "where": [
+      {
+       "t": "SVAR leaders",
+       "href": "/arkboard/soccer/#svar-leaders"
+      }
+     ]
+    },
+    {
+     "c": "side_def",
+     "t": "defense",
+     "n": "this season on defense (tennis: on return)",
+     "pick": "Def",
+     "g": "g-gar-soccer-senior",
+     "test": "club goals against, same season",
+     "v": ".806",
+     "u": "R²",
+     "where": [
+      {
+       "t": "SVAR leaders",
+       "href": "/arkboard/soccer/#svar-leaders"
+      }
+     ]
+    },
+    {
+     "c": "single_game",
+     "t": "one game",
+     "n": "one game, match, or map",
+     "pick": "none",
+     "where": [
+      {
+       "t": "games",
+       "href": "/arkboard/soccer/#games"
+      }
+     ]
+    },
+    {
+     "c": "rookies_now",
+     "t": "rookies",
+     "n": "first-year players this season",
+     "pick": "SVAR",
+     "g": "g-sv-svar-soccer",
+     "also": [
+      "aGAR/90"
+     ],
+     "test": "club goal difference from summed value, same season",
+     "v": ".873",
+     "u": "R²",
+     "where": [
+      {
+       "t": "rookies",
+       "href": "/arkboard/soccer/#rookies"
+      }
+     ]
+    },
+    {
+     "c": "career",
+     "t": "career and all-time",
+     "n": "seasons and careers across eras",
+     "pick": "SVAR",
+     "g": "g-sv-svar-soccer",
+     "also": [
+      "GAR"
+     ],
+     "test": "club goal difference from summed value, same season",
+     "v": ".873",
+     "u": "R²",
+     "where": [
+      {
+       "t": "all time players",
+       "href": "/arkboard/soccer/#all-time-players"
+      }
+     ]
+    },
+    {
+     "c": "team_resume",
+     "t": "team so far",
+     "n": "what a team has done this season",
+     "pick": "league table",
+     "where": [
+      {
+       "t": "Premier League",
+       "href": "/arkboard/soccer/#premier-league"
+      }
+     ]
+    },
+    {
+     "c": "team_units",
+     "t": "team units",
+     "n": "a team's offense, defense, and other units this season",
+     "pick": "xG for and against",
+     "where": [
+      {
+       "t": "offense",
+       "href": "/arkboard/soccer/#offense"
+      },
+      {
+       "t": "defense",
+       "href": "/arkboard/soccer/#defense"
+      },
+      {
+       "t": "set pieces",
+       "href": "/arkboard/soccer/#set-pieces"
+      }
+     ]
+    }
+   ],
+   "P": [
+    {
+     "c": "next_game",
+     "t": "next game",
+     "n": "how good he is tonight, or over the games left",
+     "pick": "GAR/90",
+     "g": "g-gar-soccer-senior",
+     "also": [
+      "p/90"
+     ],
+     "test": "next season's club goal difference",
+     "v": ".629",
+     "u": "R²",
+     "where": [
+      {
+       "t": "depth chart",
+       "href": "/arkboard/soccer/#depth-chart"
+      },
+      {
+       "t": "lineups",
+       "href": "/arkboard/soccer/#lineups"
+      }
+     ]
+    },
+    {
+     "c": "next_season",
+     "t": "next season",
+     "n": "how good he will be next season",
+     "pick": "p/90",
+     "g": "g-p-90-soccer",
+     "also": [
+      "1Y"
+     ],
+     "test": "next season's SV a 90",
+     "v": ".733",
+     "u": "r",
+     "where": [
+      {
+       "t": "overall",
+       "href": "/arkboard/soccer/#overall"
+      },
+      {
+       "t": "next up",
+       "href": "/arkboard/soccer/#next-up"
+      },
+      {
+       "t": "charts",
+       "href": "/arkboard/soccer/#charts"
+      }
+     ]
+    },
+    {
+     "c": "multi_year",
+     "t": "two to three seasons",
+     "n": "his value over the next two to three seasons",
+     "pick": "3Y",
+     "g": "g-1y-3y-gar-soccer",
+     "also": [
+      "1Y"
+     ],
+     "test": "GAR over three seasons, a season held out",
+     "v": "3.49",
+     "u": "RMSE",
+     "where": [
+      {
+       "t": "SVAR leaders",
+       "href": "/arkboard/soccer/#svar-leaders"
+      },
+      {
+       "t": "overall",
+       "href": "/arkboard/soccer/#overall"
+      }
+     ]
+    },
+    {
+     "c": "overall",
+     "t": "overall",
+     "n": "one number for how good a pro is now",
+     "pick": "OVR",
+     "g": "g-ovr-overall",
+     "also": [
+      "p/90"
+     ],
+     "test": "next season's value",
+     "v": ".729",
+     "u": "r",
+     "where": [
+      {
+       "t": "overall",
+       "href": "/arkboard/soccer/#overall"
+      }
+     ]
+    },
+    {
+     "c": "prospect",
+     "t": "prospects",
+     "n": "what a prospect becomes",
+     "pick": "FV",
+     "g": "g-soccer-fv-model",
+     "also": [
+      "tGAR"
+     ],
+     "test": "the outcome grade, a cohort held out",
+     "v": "53.9",
+     "u": "MSE",
+     "where": [
+      {
+       "t": "big board",
+       "href": "/arkboard/soccer-prospects/#big-board"
+      },
+      {
+       "t": "first year",
+       "href": "/arkboard/soccer-prospects/#first-year"
+      }
+     ]
+    },
+    {
+     "c": "depth",
+     "t": "depth and backups",
+     "n": "who should play, and the gap from a starter to his backup",
+     "pick": "GAR/90",
+     "g": "g-backup-watch-xgap",
+     "also": [
+      "p/90",
+      "OVR"
+     ],
+     "test": "next season's club goal difference",
+     "v": ".629",
+     "u": "R²",
+     "where": [
+      {
+       "t": "depth chart",
+       "href": "/arkboard/soccer/#depth-chart"
+      },
+      {
+       "t": "backup watch",
+       "href": "/arkboard/soccer/#backup-watch"
+      }
+     ]
+    },
+    {
+     "c": "award_odds",
+     "t": "award odds",
+     "n": "who wins the award",
+     "pick": "market odds",
+     "g": "g-award-odds",
+     "also": [
+      "SVAR"
+     ],
+     "where": [
+      {
+       "t": "predictive awards",
+       "href": "/arkboard/soccer/#predictive-awards"
+      }
+     ]
+    },
+    {
+     "c": "market_value",
+     "t": "contracts and market",
+     "n": "what he is worth in dollars",
+     "pick": "xMV",
+     "g": "g-xmv",
+     "test": "market value, held out",
+     "v": ".733",
+     "u": "R²",
+     "where": [
+      {
+       "t": "SVAR leaders",
+       "href": "/arkboard/soccer/#svar-leaders"
+      },
+      {
+       "t": "player wages",
+       "href": "/arkboard/soccer/#player-wages"
+      }
+     ]
+    },
+    {
+     "c": "team_strength",
+     "t": "ranking",
+     "n": "how strong a team or player is today",
+     "pick": "ARK Ranking",
+     "g": "g-soccer-rating",
+     "test": "three-way result, held out",
+     "v": ".9709",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "ARK Ranking",
+       "href": "/arkboard/soccer/#ark-ranking"
+      },
+      {
+       "t": "games",
+       "href": "/arkboard/soccer/#games"
+      }
+     ]
+    },
+    {
+     "c": "team_season",
+     "t": "season odds",
+     "n": "how the season ends",
+     "pick": "season odds",
+     "g": "g-season-odds",
+     "test": "three-way result, held out",
+     "v": ".9709",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "Premier League",
+       "href": "/arkboard/soccer/#premier-league"
+      },
+      {
+       "t": "Champions League",
+       "href": "/arkboard/soccer/#champions-league"
+      },
+      {
+       "t": "MLS",
+       "href": "/arkboard/soccer/#mls"
+      }
+     ]
+    },
+    {
+     "c": "team_future",
+     "t": "team, seasons ahead",
+     "n": "a team's next one to three seasons",
+     "pick": "none"
+    }
+   ],
+   "boards": [
+    {
+     "t": "SVAR leaders",
+     "href": "/arkboard/soccer/#svar-leaders",
+     "k": "D",
+     "sort": "SVAR",
+     "lead": "SVAR, SV"
+    },
+    {
+     "t": "player stats",
+     "href": "/arkboard/soccer/#player-stats",
+     "k": "D",
+     "sort": "npxG+xA a 90",
+     "lead": "box and xG counts"
+    },
+    {
+     "t": "top speed",
+     "href": "/arkboard/soccer/#top-speed",
+     "k": "D",
+     "sort": "top speed",
+     "lead": "top speed"
+    },
+    {
+     "t": "overall",
+     "href": "/arkboard/soccer/#overall",
+     "k": "P",
+     "sort": "OVR",
+     "lead": "OVR, p/90"
+    },
+    {
+     "t": "rookies",
+     "href": "/arkboard/soccer/#rookies",
+     "k": "D",
+     "sort": "SVAR",
+     "lead": "SVAR"
+    },
+    {
+     "t": "next up",
+     "href": "/arkboard/soccer/#next-up",
+     "k": "P",
+     "sort": "breakout odds",
+     "lead": "BO%, p/90"
+    },
+    {
+     "t": "predictive awards",
+     "href": "/arkboard/soccer/#predictive-awards",
+     "k": "P",
+     "sort": "odds",
+     "lead": "odds, OVR"
+    },
+    {
+     "t": "conviction awards",
+     "href": "/arkboard/soccer/#conviction-awards",
+     "k": "D",
+     "sort": "SVAR",
+     "lead": "SVAR"
+    },
+    {
+     "t": "charts",
+     "href": "/arkboard/soccer/#charts",
+     "k": "D P",
+     "sort": "",
+     "lead": "SV with p/90 dashed"
+    },
+    {
+     "t": "depth chart",
+     "href": "/arkboard/soccer/#depth-chart",
+     "k": "P",
+     "sort": "depth order",
+     "lead": "GAR a 90 over two seasons"
+    },
+    {
+     "t": "backup watch",
+     "href": "/arkboard/soccer/#backup-watch",
+     "k": "P",
+     "sort": "xGap",
+     "lead": "xGap, OVR and St OVR"
+    },
+    {
+     "t": "lineups",
+     "href": "/arkboard/soccer/#lineups",
+     "k": "P",
+     "sort": "",
+     "lead": "projected XI"
+    },
+    {
+     "t": "ARK Ranking",
+     "href": "/arkboard/soccer/#ark-ranking",
+     "k": "P",
+     "sort": "rating",
+     "lead": "rating"
+    },
+    {
+     "t": "offense / defense / set pieces",
+     "href": "/arkboard/soccer/#offense",
+     "k": "D",
+     "sort": "xG",
+     "lead": "xG for and against"
+    },
+    {
+     "t": "league tabs, UEFA cups, MLS",
+     "href": null,
+     "k": "D P",
+     "sort": "points, then odds",
+     "lead": "table, season odds"
+    },
+    {
+     "t": "MLS players / MLS keepers",
+     "href": "/arkboard/soccer/#mls-players",
+     "k": "D",
+     "sort": "g+ / goals prevented",
+     "lead": "American Soccer Analysis numbers"
+    },
+    {
+     "t": "club wages / player wages",
+     "href": "/arkboard/soccer/#club-wages",
+     "k": "P",
+     "sort": "wage",
+     "lead": "wage, OVR and SVAR beside it"
+    },
+    {
+     "t": "managers",
+     "href": "/arkboard/soccer/#managers",
+     "k": "D",
+     "sort": "Shrunk (goal difference over expected)",
+     "lead": "Shrunk, GD +/-"
+    },
+    {
+     "t": "big board",
+     "href": "/arkboard/soccer-prospects/#big-board",
+     "k": "P",
+     "sort": "FV",
+     "lead": "FV"
+    },
+    {
+     "t": "first-year",
+     "href": "/arkboard/soccer-prospects/#first-year",
+     "k": "P",
+     "sort": "FV",
+     "lead": "FV, tGAR beside it"
+    },
+    {
+     "t": "past boards / all-time FV",
+     "href": "/arkboard/soccer-prospects/#past-boards",
+     "k": "D P",
+     "sort": "FV",
+     "lead": "FV"
+    }
+   ]
+  },
+  {
+   "sport": "Tennis",
+   "tab": "tennis metrics",
+   "D": [
+    {
+     "c": "season_total",
+     "t": "season value",
+     "n": "what he has been worth this season, as a count",
+     "pick": "SV",
+     "g": "g-sv-tennis",
+     "also": [
+      "WAR"
+     ],
+     "test": "the held-out half of the season",
+     "v": ".099",
+     "u": "R²",
+     "where": [
+      {
+       "t": "ATP ARK Ranking",
+       "href": "/arkboard/tennis/#atp-ark-ranking"
+      },
+      {
+       "t": "WTA ARK Ranking",
+       "href": "/arkboard/tennis/#wta-ark-ranking"
+      },
+      {
+       "t": "all time",
+       "href": "/arkboard/tennis/#all-time"
+      }
+     ]
+    },
+    {
+     "c": "season_rate",
+     "t": "season rate",
+     "n": "how good he has been this season, a minute, snap, or point",
+     "pick": "PA",
+     "g": "g-pa-rpa-tennis",
+     "also": [
+      "rPA"
+     ],
+     "test": "the held-out half of the season",
+     "v": ".141",
+     "u": "R²",
+     "where": [
+      {
+       "t": "ATP serve + return",
+       "href": "/arkboard/tennis/#atp-serve-return"
+      },
+      {
+       "t": "WTA serve + return",
+       "href": "/arkboard/tennis/#wta-serve-return"
+      }
+     ]
+    },
+    {
+     "c": "side_off",
+     "t": "offense",
+     "n": "this season on offense (tennis: on serve)",
+     "pick": "rSPW+",
+     "g": "g-spw-rpw-xhold-xbreak",
+     "also": [
+      "SPW",
+      "Hold",
+      "Ace"
+     ],
+     "test": "serve points in the held-out half of the season",
+     "v": ".6629",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "ATP serve + return",
+       "href": "/arkboard/tennis/#atp-serve-return"
+      },
+      {
+       "t": "WTA serve + return",
+       "href": "/arkboard/tennis/#wta-serve-return"
+      }
+     ]
+    },
+    {
+     "c": "side_def",
+     "t": "defense",
+     "n": "this season on defense (tennis: on return)",
+     "pick": "rRPW+",
+     "g": "g-spw-rpw-xhold-xbreak",
+     "also": [
+      "RPW",
+      "Break"
+     ],
+     "test": "serve points in the held-out half of the season",
+     "v": ".6629",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "ATP serve + return",
+       "href": "/arkboard/tennis/#atp-serve-return"
+      },
+      {
+       "t": "WTA serve + return",
+       "href": "/arkboard/tennis/#wta-serve-return"
+      }
+     ]
+    },
+    {
+     "c": "single_game",
+     "t": "one game",
+     "n": "one game, match, or map",
+     "pick": "none"
+    },
+    {
+     "c": "career",
+     "t": "career and all-time",
+     "n": "seasons and careers across eras",
+     "pick": "SV+",
+     "g": "g-sv-tennis",
+     "also": [
+      "SV"
+     ],
+     "where": [
+      {
+       "t": "ATP peaks",
+       "href": "/arkboard/tennis/#atp-peaks"
+      },
+      {
+       "t": "ATP careers",
+       "href": "/arkboard/tennis/#atp-careers"
+      },
+      {
+       "t": "WTA peaks",
+       "href": "/arkboard/tennis/#wta-peaks"
+      },
+      {
+       "t": "WTA careers",
+       "href": "/arkboard/tennis/#wta-careers"
+      }
+     ]
+    }
+   ],
+   "P": [
+    {
+     "c": "next_game",
+     "t": "next game",
+     "n": "how good he is tonight, or over the games left",
+     "pick": "match chance",
+     "g": "g-tennis-ark",
+     "test": "walk forward",
+     "v": ".5927",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "games",
+       "href": "/arkboard/tennis/#games"
+      },
+      {
+       "t": "game table",
+       "href": "/arkboard/tennis/#game-table"
+      },
+      {
+       "t": "event odds",
+       "href": "/arkboard/tennis/#event-odds"
+      }
+     ]
+    },
+    {
+     "c": "next_season",
+     "t": "next season",
+     "n": "how good he will be next season",
+     "pick": "ARK",
+     "g": "g-tennis-ark",
+     "also": [
+      "Elo",
+      "1Y"
+     ],
+     "test": "next season's tour matches",
+     "v": ".107",
+     "u": "R²",
+     "where": [
+      {
+       "t": "ATP ARK Ranking",
+       "href": "/arkboard/tennis/#atp-ark-ranking"
+      },
+      {
+       "t": "WTA ARK Ranking",
+       "href": "/arkboard/tennis/#wta-ark-ranking"
+      },
+      {
+       "t": "ATP ARK Ranking",
+       "href": "/arkboard/standings/#atp-ark-ranking"
+      }
+     ]
+    },
+    {
+     "c": "side_next",
+     "t": "serve and return ahead",
+     "n": "serve and return next season",
+     "pick": "SPW+ / RPW+",
+     "g": "g-spw-rpw-xhold-xbreak",
+     "also": [
+      "xHold",
+      "xBreak"
+     ],
+     "test": "next season's serve points",
+     "v": ".6629",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "ATP serve + return",
+       "href": "/arkboard/tennis/#atp-serve-return"
+      },
+      {
+       "t": "ATP ARK Ranking",
+       "href": "/arkboard/tennis/#atp-ark-ranking"
+      }
+     ]
+    },
+    {
+     "c": "surface",
+     "t": "one surface",
+     "n": "next season on one surface",
+     "pick": "Hard / Clay / Grass",
+     "g": "g-tennis-ark",
+     "test": "next season's matches on that surface",
+     "v": ".112",
+     "u": "R²",
+     "where": [
+      {
+       "t": "ATP ARK Ranking",
+       "href": "/arkboard/tennis/#atp-ark-ranking"
+      },
+      {
+       "t": "ATP overall",
+       "href": "/arkboard/tennis/#atp-overall"
+      }
+     ]
+    },
+    {
+     "c": "multi_year",
+     "t": "two to three seasons",
+     "n": "his value over the next two to three seasons",
+     "pick": "1Y",
+     "g": "g-tennis-ark",
+     "test": "ARK twelve months on, a year held out",
+     "v": ".415",
+     "u": "RMSE",
+     "where": [
+      {
+       "t": "ATP ARK Ranking",
+       "href": "/arkboard/tennis/#atp-ark-ranking"
+      },
+      {
+       "t": "ATP overall",
+       "href": "/arkboard/tennis/#atp-overall"
+      }
+     ]
+    },
+    {
+     "c": "overall",
+     "t": "overall",
+     "n": "one number for how good a pro is now",
+     "pick": "OVR",
+     "g": "g-ovr-overall",
+     "also": [
+      "ARK"
+     ],
+     "test": "ATP, next season's SV a match",
+     "v": ".0135",
+     "u": "MSE",
+     "where": [
+      {
+       "t": "ATP overall",
+       "href": "/arkboard/tennis/#atp-overall"
+      },
+      {
+       "t": "WTA overall",
+       "href": "/arkboard/tennis/#wta-overall"
+      }
+     ]
+    },
+    {
+     "c": "prospect",
+     "t": "prospects",
+     "n": "what a prospect becomes",
+     "pick": "FV",
+     "g": "g-tennis-fv-model",
+     "also": [
+      "Elo+",
+      "T100%"
+     ],
+     "where": [
+      {
+       "t": "ATP big board",
+       "href": "/arkboard/tennis-prospects/#atp-big-board"
+      },
+      {
+       "t": "WTA big board",
+       "href": "/arkboard/tennis-prospects/#wta-big-board"
+      }
+     ]
+    },
+    {
+     "c": "team_strength",
+     "t": "ranking",
+     "n": "how strong a team or player is today",
+     "pick": "ARK Ranking",
+     "g": "g-tennis-ark",
+     "also": [
+      "official ranking"
+     ],
+     "test": "next season's tour matches",
+     "v": ".107",
+     "u": "R²",
+     "where": [
+      {
+       "t": "ATP ARK Ranking",
+       "href": "/arkboard/standings/#atp-ark-ranking"
+      },
+      {
+       "t": "ATP ranking",
+       "href": "/arkboard/standings/#atp-ranking"
+      }
+     ]
+    }
+   ],
+   "boards": [
+    {
+     "t": "ATP ARK Ranking / WTA ARK Ranking",
+     "href": "/arkboard/tennis/#atp-ark-ranking",
+     "k": "P",
+     "sort": "ARK",
+     "lead": "ARK"
+    },
+    {
+     "t": "ATP overall / WTA overall",
+     "href": "/arkboard/tennis/#atp-overall",
+     "k": "P",
+     "sort": "OVR",
+     "lead": "OVR"
+    },
+    {
+     "t": "ATP serve + return / WTA serve + return",
+     "href": "/arkboard/tennis/#atp-serve-return",
+     "k": "D",
+     "sort": "PA",
+     "lead": "PA"
+    },
+    {
+     "t": "ATP peaks / ATP careers / WTA peaks / WTA careers",
+     "href": "/arkboard/tennis/#atp-peaks",
+     "k": "D",
+     "sort": "SV+",
+     "lead": "SV+"
+    },
+    {
+     "t": "career chart / scatter",
+     "href": "/arkboard/tennis/#career-chart",
+     "k": "D",
+     "sort": "SV (career), age and Elo (scatter)",
+     "lead": "SV"
+    },
+    {
+     "t": "games / game table / event odds",
+     "href": "/arkboard/tennis/#games",
+     "k": "P",
+     "sort": "start time / title chance",
+     "lead": "match chance"
+    },
+    {
+     "t": "model",
+     "href": "/arkboard/tennis/#model",
+     "k": "P",
+     "sort": "",
+     "lead": "log loss against Elo and the close"
+    },
+    {
+     "t": "ATP big board / WTA big board",
+     "href": "/arkboard/tennis-prospects/#atp-big-board",
+     "k": "P",
+     "sort": "FV",
+     "lead": "FV"
+    },
+    {
+     "t": "past boards / all-time FV / fv model",
+     "href": "/arkboard/tennis-prospects/#past-boards",
+     "k": "P",
+     "sort": "FV",
+     "lead": "FV"
+    },
+    {
+     "t": "ATP / WTA (ARK Ranking, official ranking)",
+     "href": "/arkboard/standings/#atp",
+     "k": "P",
+     "sort": "ARK",
+     "lead": "ARK"
+    }
+   ]
+  },
+  {
+   "sport": "CS2",
+   "tab": "cs2 metrics",
+   "D": [
+    {
+     "c": "season_total",
+     "t": "season value",
+     "n": "what he has been worth this season, as a count",
+     "pick": "RAR",
+     "g": "g-raa-rar-cs2",
+     "where": [
+      {
+       "t": "RWA leaders",
+       "href": "/arkboard/counter-strike/#rwa-leaders"
+      },
+      {
+       "t": "careers",
+       "href": "/arkboard/counter-strike/#careers"
+      }
+     ]
+    },
+    {
+     "c": "season_rate",
+     "t": "season rate",
+     "n": "how good he has been this season, a minute, snap, or point",
+     "pick": "sRWA",
+     "g": "g-rwa-cs2",
+     "also": [
+      "RWA"
+     ],
+     "test": "the held-out half of a month's maps",
+     "v": ".113",
+     "u": "R²",
+     "where": [
+      {
+       "t": "RWA leaders",
+       "href": "/arkboard/counter-strike/#rwa-leaders"
+      },
+      {
+       "t": "career chart",
+       "href": "/arkboard/counter-strike/#career-chart"
+      },
+      {
+       "t": "peak seasons",
+       "href": "/arkboard/counter-strike/#peak-seasons"
+      }
+     ]
+    },
+    {
+     "c": "single_game",
+     "t": "one game",
+     "n": "one game, match, or map",
+     "pick": "map RWA",
+     "g": "g-rwa-cs2",
+     "test": "one map from the two fives",
+     "v": ".928",
+     "u": "R²"
+    },
+    {
+     "c": "career",
+     "t": "career and all-time",
+     "n": "seasons and careers across eras",
+     "pick": "RAR",
+     "g": "g-raa-rar-cs2",
+     "where": [
+      {
+       "t": "peak seasons",
+       "href": "/arkboard/counter-strike/#peak-seasons"
+      },
+      {
+       "t": "careers",
+       "href": "/arkboard/counter-strike/#careers"
+      }
+     ]
+    },
+    {
+     "c": "team_units",
+     "t": "team units",
+     "n": "a team's offense, defense, and other units this season",
+     "pick": "round share by side and buy",
+     "g": "g-cs2-ark",
+     "where": [
+      {
+       "t": "rounds",
+       "href": "/arkboard/counter-strike/#rounds"
+      },
+      {
+       "t": "economy",
+       "href": "/arkboard/counter-strike/#economy"
+      },
+      {
+       "t": "map pool",
+       "href": "/arkboard/counter-strike/#map-pool"
+      }
+     ]
+    },
+    {
+     "c": "esea_season_rate",
+     "t": "ESEA season",
+     "n": "a 1NT or league player's season",
+     "pick": "ARK Rating",
+     "g": "g-ark-rating-esea",
+     "also": [
+      "RWA",
+      "plus stats"
+     ],
+     "test": "a team's season round share",
+     "v": ".959",
+     "u": "r",
+     "where": [
+      {
+       "t": "stats",
+       "href": "/1nt/#stats"
+      },
+      {
+       "t": "standings",
+       "href": "/1nt/#standings"
+      },
+      {
+       "t": "seasons",
+       "href": "/1nt/#seasons"
+      },
+      {
+       "t": "with 1NT",
+       "href": "/laursen_111/#with-1nt"
+      }
+     ]
+    },
+    {
+     "c": "esea_single_game",
+     "t": "ESEA map",
+     "n": "one league map",
+     "pick": "ARK Rating",
+     "g": "g-ark-rating-esea",
+     "also": [
+      "RWA"
+     ],
+     "test": "one held map",
+     "v": ".910",
+     "u": "R²",
+     "where": [
+      {
+       "t": "results",
+       "href": "/1nt/#results"
+      },
+      {
+       "t": "mvps",
+       "href": "/1nt/#mvps"
+      },
+      {
+       "t": "daily",
+       "href": "/laursen_111/#daily"
+      },
+      {
+       "t": "caster",
+       "href": "/1nt/#caster"
+      }
+     ]
+    }
+   ],
+   "P": [
+    {
+     "c": "next_game",
+     "t": "next game",
+     "n": "how good he is tonight, or over the games left",
+     "pick": "RWA",
+     "g": "g-rwa-cs2",
+     "also": [
+      "map offsets"
+     ],
+     "test": "next month's maps",
+     "v": ".124",
+     "u": "R²",
+     "where": [
+      {
+       "t": "RWA leaders",
+       "href": "/arkboard/counter-strike/#rwa-leaders"
+      },
+      {
+       "t": "games",
+       "href": "/arkboard/counter-strike/#games"
+      },
+      {
+       "t": "ARK Ranking",
+       "href": "/arkboard/counter-strike/#ark-ranking"
+      }
+     ]
+    },
+    {
+     "c": "next_season",
+     "t": "next season",
+     "n": "how good he will be next season",
+     "pick": "RWA",
+     "g": "g-rwa-cs2",
+     "test": "his box value next month",
+     "v": ".820",
+     "u": "r",
+     "where": [
+      {
+       "t": "RWA leaders",
+       "href": "/arkboard/counter-strike/#rwa-leaders"
+      }
+     ]
+    },
+    {
+     "c": "overall",
+     "t": "overall",
+     "n": "one number for how good a pro is now",
+     "pick": "OVR",
+     "g": "g-ovr-overall",
+     "also": [
+      "RWA"
+     ],
+     "test": "next month's maps",
+     "v": ".124",
+     "u": "R²",
+     "where": [
+      {
+       "t": "overall",
+       "href": "/arkboard/counter-strike/#overall"
+      },
+      {
+       "t": "team OVR",
+       "href": "/arkboard/counter-strike/#team-ovr"
+      }
+     ]
+    },
+    {
+     "c": "prospect",
+     "t": "prospects",
+     "n": "what a prospect becomes",
+     "pick": "FV",
+     "g": "g-cs2-prospect-fv",
+     "also": [
+      "T1%"
+     ],
+     "test": "next year's rating",
+     "v": ".7559",
+     "u": "MSE",
+     "where": [
+      {
+       "t": "prospects",
+       "href": "/arkboard/counter-strike/#prospects"
+      }
+     ]
+    },
+    {
+     "c": "market_value",
+     "t": "contracts and market",
+     "n": "what he is worth in dollars",
+     "pick": "xTV",
+     "g": "g-xmv-xtv-team-value-cs2",
+     "also": [
+      "xMV"
+     ],
+     "test": "prize money over the next 182 days",
+     "v": ".790",
+     "u": "D²",
+     "where": [
+      {
+       "t": "transfer values",
+       "href": "/arkboard/counter-strike/#transfer-values"
+      },
+      {
+       "t": "team values",
+       "href": "/arkboard/counter-strike/#team-values"
+      },
+      {
+       "t": "signings",
+       "href": "/arkboard/counter-strike/#signings"
+      },
+      {
+       "t": "transactions",
+       "href": "/arkboard/counter-strike/#transactions"
+      }
+     ]
+    },
+    {
+     "c": "team_strength",
+     "t": "ranking",
+     "n": "how strong a team or player is today",
+     "pick": "ARK Ranking",
+     "g": "g-cs2-ark",
+     "also": [
+      "team RWA",
+      "world rank"
+     ],
+     "test": "held series",
+     "v": ".6057",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "ARK Ranking",
+       "href": "/arkboard/counter-strike/#ark-ranking"
+      },
+      {
+       "t": "games",
+       "href": "/arkboard/counter-strike/#games"
+      },
+      {
+       "t": "event odds",
+       "href": "/arkboard/counter-strike/#event-odds"
+      },
+      {
+       "t": "cs2",
+       "href": "/arkboard/standings/#cs2"
+      }
+     ]
+    },
+    {
+     "c": "team_season",
+     "t": "season odds",
+     "n": "how the season ends",
+     "pick": "event odds",
+     "g": "g-cs2-ark",
+     "test": "held series",
+     "v": ".6057",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "event odds",
+       "href": "/arkboard/counter-strike/#event-odds"
+      },
+      {
+       "t": "pick'em",
+       "href": "/arkboard/counter-strike/#pick-em"
+      }
+     ]
+    },
+    {
+     "c": "esea_next_game",
+     "t": "ESEA next match",
+     "n": "a league match before it is played",
+     "pick": "RWA",
+     "g": "g-rwa-esea",
+     "also": [
+      "FACEIT elo",
+      "world rank"
+     ],
+     "test": "next match",
+     "v": ".6021",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "match",
+       "href": "/1nt/#match"
+      },
+      {
+       "t": "scouting",
+       "href": "/1nt/#scouting"
+      },
+      {
+       "t": "bracket",
+       "href": "/1nt/#bracket"
+      },
+      {
+       "t": "stakes",
+       "href": "/1nt/#stakes"
+      },
+      {
+       "t": "caster",
+       "href": "/1nt/#caster"
+      }
+     ]
+    },
+    {
+     "c": "esea_next_season",
+     "t": "ESEA next season",
+     "n": "a league player's next season",
+     "pick": "RWA",
+     "g": "g-rwa-esea",
+     "test": "next season",
+     "v": ".679",
+     "u": "r",
+     "where": [
+      {
+       "t": "1NTERLYTICS",
+       "href": "/1nt/#1nterlytics"
+      }
+     ]
+    },
+    {
+     "c": "esea_team_strength",
+     "t": "ESEA ranking",
+     "n": "how strong a league five is today",
+     "pick": "World rank",
+     "g": "g-world-rank",
+     "also": [
+      "RWA gap"
+     ],
+     "test": "held league matches, North America",
+     "v": ".6425",
+     "u": "log loss",
+     "where": [
+      {
+       "t": "world rank",
+       "href": "/1nt/#world-rank"
+      },
+      {
+       "t": "standings",
+       "href": "/1nt/#standings"
+      },
+      {
+       "t": "ARK Ranking",
+       "href": "/arkboard/counter-strike/#ark-ranking"
+      }
+     ]
+    }
+   ],
+   "boards": [
+    {
+     "t": "RWA leaders",
+     "href": "/arkboard/counter-strike/#rwa-leaders",
+     "k": "P",
+     "sort": "RWA",
+     "lead": "RWA"
+    },
+    {
+     "t": "overall",
+     "href": "/arkboard/counter-strike/#overall",
+     "k": "P",
+     "sort": "OVR",
+     "lead": "OVR"
+    },
+    {
+     "t": "prospects",
+     "href": "/arkboard/counter-strike/#prospects",
+     "k": "P",
+     "sort": "FV (projected rating)",
+     "lead": "FV"
+    },
+    {
+     "t": "career chart / scatter",
+     "href": "/arkboard/counter-strike/#career-chart",
+     "k": "D",
+     "sort": "",
+     "lead": "RWA (year), rating dashed"
+    },
+    {
+     "t": "transactions",
+     "href": "/arkboard/counter-strike/#transactions",
+     "k": "P",
+     "sort": "date",
+     "lead": "xTV"
+    },
+    {
+     "t": "ARK Ranking",
+     "href": "/arkboard/counter-strike/#ark-ranking",
+     "k": "P",
+     "sort": "world rank",
+     "lead": "Tier, ARK, team RWA"
+    },
+    {
+     "t": "team OVR",
+     "href": "/arkboard/counter-strike/#team-ovr",
+     "k": "P",
+     "sort": "team OVR",
+     "lead": "team OVR"
+    },
+    {
+     "t": "map pool",
+     "href": "/arkboard/counter-strike/#map-pool",
+     "k": "P",
+     "sort": "ARK rank",
+     "lead": "map win % against the top 20"
+    },
+    {
+     "t": "rounds / economy",
+     "href": "/arkboard/counter-strike/#rounds",
+     "k": "D",
+     "sort": "round share",
+     "lead": "Rd%, CT%, T%"
+    },
+    {
+     "t": "games / game table",
+     "href": "/arkboard/counter-strike/#games",
+     "k": "P",
+     "sort": "start time",
+     "lead": "win chance"
+    },
+    {
+     "t": "event odds / pick'em",
+     "href": "/arkboard/counter-strike/#event-odds",
+     "k": "P",
+     "sort": "title odds",
+     "lead": "Title"
+    },
+    {
+     "t": "transfer values / team values / signings",
+     "href": "/arkboard/counter-strike/#transfer-values",
+     "k": "P",
+     "sort": "xTV",
+     "lead": "xTV, xMV"
+    },
+    {
+     "t": "peak seasons / careers / all-time teams",
+     "href": "/arkboard/counter-strike/#peak-seasons",
+     "k": "D",
+     "sort": "all-time value (alltime.py)",
+     "lead": "the year's RWA over that year's replacement, and rounds"
+    },
+    {
+     "t": "match (preview, opponent roster)",
+     "href": "/1nt/#match",
+     "k": "P",
+     "sort": "FACEIT elo",
+     "lead": "Role+, FACEIT, ARK Rating"
+    },
+    {
+     "t": "match (win chance, matchups)",
+     "href": "/1nt/#match",
+     "k": "P",
+     "sort": "",
+     "lead": "win chance on FACEIT logit + RWA gap"
+    },
+    {
+     "t": "results (box scores, season card)",
+     "href": "/1nt/#results",
+     "k": "D",
+     "sort": "ARK Rating",
+     "lead": "ARK Rating, RWA"
+    },
+    {
+     "t": "standings (rankings, player rankings)",
+     "href": "/1nt/#standings",
+     "k": "D",
+     "sort": "world rank; season ARK Rating",
+     "lead": "ARK, season RWA"
+    },
+    {
+     "t": "scouting",
+     "href": "/1nt/#scouting",
+     "k": "P",
+     "sort": "date",
+     "lead": "World, Std, FACEIT, ARK, RWA, 1NT win %"
+    },
+    {
+     "t": "players (roster, cards)",
+     "href": "/1nt/#players",
+     "k": "D",
+     "sort": "",
+     "lead": "player cards, FACEIT elo"
+    },
+    {
+     "t": "stats (form, season stats, trends)",
+     "href": "/1nt/#stats",
+     "k": "D",
+     "sort": "ARK Rating",
+     "lead": "ARK, RWA, plus stats"
+    },
+    {
+     "t": "stats (1nt_all_time.exe)",
+     "href": "/1nt/#stats",
+     "k": "D",
+     "sort": "maps",
+     "lead": "Rating 1.0"
+    },
+    {
+     "t": "seasons / form / milestones",
+     "href": "/1nt/#seasons",
+     "k": "D",
+     "sort": "season",
+     "lead": "ARK, RWA, RAA"
+    },
+    {
+     "t": "accolades (trophy case, mvps, division ranks)",
+     "href": "/1nt/#accolades",
+     "k": "D",
+     "sort": "date",
+     "lead": "MVP on ARK Rating, ARK then RWA"
+    },
+    {
+     "t": "1NTERLYTICS (maps, economy, model)",
+     "href": "/1nt/#1nterlytics",
+     "k": "P",
+     "sort": "",
+     "lead": "career RWA, labelled"
+    },
+    {
+     "t": "caster",
+     "href": "/1nt/#caster",
+     "k": "P",
+     "sort": "",
+     "lead": "ARK first, RWA beside it; win chance on RWA"
+    },
+    {
+     "t": "stats > daily / pugs / splits / with 1NT",
+     "href": "/laursen_111/#daily",
+     "k": "D",
+     "sort": "day",
+     "lead": "Rating (ARK), RWA"
+    },
+    {
+     "t": "stats > profile",
+     "href": "/laursen_111/#profile",
+     "k": "D",
+     "sort": "",
+     "lead": "FACEIT elo, counts"
+    }
+   ]
+  }
+ ],
+ "matrix": {
+  "D": [
+   {
+    "t": "season value",
+    "n": "what he has been worth this season, as a count",
+    "cells": [
+     {
+      "p": "XV",
+      "g": "g-xv"
+     },
+     {
+      "p": "XV",
+      "g": "g-xv"
+     },
+     {
+      "p": "VORX",
+      "g": "g-cbb-vorx-waa"
+     },
+     {
+      "p": "VORX",
+      "g": "g-vorx"
+     },
+     {
+      "p": "WAR",
+      "g": "g-nhl-war"
+     },
+     {
+      "p": "SVAR",
+      "g": "g-sv-svar-soccer"
+     },
+     {
+      "p": "SV",
+      "g": "g-sv-tennis"
+     },
+     {
+      "p": "RAR",
+      "g": "g-raa-rar-cs2"
+     }
+    ]
+   },
+   {
+    "t": "season rate",
+    "n": "how good he has been this season, a minute, snap, or point",
+    "cells": [
+     {
+      "p": "SV",
+      "g": "g-sv-cfb-qbs-skill-players"
+     },
+     {
+      "p": "XV/60",
+      "g": "g-rxp-60-pxp-60-nfl"
+     },
+     {
+      "p": "XPM",
+      "g": "g-rxpm-cbb"
+     },
+     {
+      "p": "XPM",
+      "g": "g-xpm"
+     },
+     {
+      "p": "GAR/60",
+      "g": "g-nhl-war"
+     },
+     {
+      "p": "SV",
+      "g": "g-sv-svar-soccer"
+     },
+     {
+      "p": "PA",
+      "g": "g-pa-rpa-tennis"
+     },
+     {
+      "p": "sRWA",
+      "g": "g-rwa-cs2"
+     }
+    ]
+   },
+   {
+    "t": "offense",
+    "n": "this season on offense (tennis: on serve)",
+    "cells": [
+     {
+      "p": "SV",
+      "g": "g-sv-cfb-qbs-skill-players"
+     },
+     {
+      "p": "XV",
+      "g": "g-xv"
+     },
+     {
+      "p": "O-XPM",
+      "g": "g-o-xpm-cbb"
+     },
+     {
+      "p": "O-XPM",
+      "g": "g-o-xpm-nba"
+     },
+     {
+      "p": "WAR Off",
+      "g": "g-nhl-war"
+     },
+     {
+      "p": "Off",
+      "g": "g-gar-soccer-senior"
+     },
+     {
+      "p": "rSPW+",
+      "g": "g-spw-rpw-xhold-xbreak"
+     },
+     null
+    ]
+   },
+   {
+    "t": "defense",
+    "n": "this season on defense (tennis: on return)",
+    "cells": [
+     {
+      "p": "XV",
+      "g": "g-xv"
+     },
+     {
+      "p": "XV",
+      "g": "g-xv"
+     },
+     {
+      "p": "D-XPM",
+      "g": "g-d-xpm-cbb"
+     },
+     {
+      "p": "D-XPM",
+      "g": "g-d-xpm-nba"
+     },
+     {
+      "p": "WAR Def, GSAx",
+      "g": "g-nhl-war"
+     },
+     {
+      "p": "Def",
+      "g": "g-gar-soccer-senior"
+     },
+     {
+      "p": "rRPW+",
+      "g": "g-spw-rpw-xhold-xbreak"
+     },
+     null
+    ]
+   },
+   {
+    "t": "one game",
+    "n": "one game, match, or map",
+    "cells": [
+     {
+      "p": "none"
+     },
+     {
+      "p": "+WAR",
+      "g": "g-standouts-nfl"
+     },
+     {
+      "p": "Game Score",
+      "g": "g-game-score"
+     },
+     {
+      "p": "none"
+     },
+     {
+      "p": "none"
+     },
+     {
+      "p": "none"
+     },
+     {
+      "p": "none"
+     },
+     {
+      "p": "map RWA",
+      "g": "g-rwa-cs2"
+     }
+    ]
+   },
+   {
+    "t": "rookies",
+    "n": "first-year players this season",
+    "cells": [
+     {
+      "p": "FV",
+      "g": "g-cfb-fv-model"
+     },
+     {
+      "p": "XV",
+      "g": "g-xv"
+     },
+     {
+      "p": "XPM over x",
+      "g": "g-standouts-cbb"
+     },
+     {
+      "p": "VORX",
+      "g": "g-vorx"
+     },
+     {
+      "p": "WAR",
+      "g": "g-nhl-war"
+     },
+     {
+      "p": "SVAR",
+      "g": "g-sv-svar-soccer"
+     },
+     null,
+     null
+    ]
+   },
+   {
+    "t": "career and all-time",
+    "n": "seasons and careers across eras",
+    "cells": [
+     {
+      "p": "Yds+",
+      "g": "g-any-a-tay-p-ay"
+     },
+     {
+      "p": "AV WAR",
+      "g": "g-all-time-teams-and-players"
+     },
+     {
+      "p": "VORX",
+      "g": "g-cbb-vorx-waa"
+     },
+     {
+      "p": "VORX",
+      "g": "g-vorx"
+     },
+     {
+      "p": "WAR per 82",
+      "g": "g-all-time-teams-and-players"
+     },
+     {
+      "p": "SVAR",
+      "g": "g-sv-svar-soccer"
+     },
+     {
+      "p": "SV+",
+      "g": "g-sv-tennis"
+     },
+     {
+      "p": "RAR",
+      "g": "g-raa-rar-cs2"
+     }
+    ]
+   },
+   {
+    "t": "team so far",
+    "n": "what a team has done this season",
+    "cells": [
+     {
+      "p": "WAB",
+      "g": "g-wab-cfb"
+     },
+     {
+      "p": "team WAR",
+      "g": "g-nfl-war"
+     },
+     {
+      "p": "WAB",
+      "g": "g-ncaa-tournament-odds"
+     },
+     {
+      "p": "record, net rating",
+      "g": "g-nba-rating"
+     },
+     {
+      "p": "points, goal diff",
+      "g": "g-nhl-war"
+     },
+     {
+      "p": "league table"
+     },
+     null,
+     null
+    ]
+   },
+   {
+    "t": "team units",
+    "n": "a team's offense, defense, and other units this season",
+    "cells": [
+     {
+      "p": "Adj EPA a play",
+      "g": "g-cfb-rating"
+     },
+     {
+      "p": "EPA a play",
+      "g": "g-rtg-off-def"
+     },
+     {
+      "p": "Adj O / Adj D",
+      "g": "g-rtg-off-def"
+     },
+     {
+      "p": "Adj O / Adj D",
+      "g": "g-opponent-adjustment-player-and-lineup-rates"
+     },
+     {
+      "p": "xGF / xGA a 60",
+      "g": "g-nhl-rating"
+     },
+     {
+      "p": "xG for and against"
+     },
+     null,
+     {
+      "p": "round share",
+      "g": "g-cs2-ark"
+     }
+    ]
+   }
+  ],
+  "P": [
+   {
+    "t": "next game",
+    "n": "how good he is tonight, or over the games left",
+    "cells": [
+     null,
+     {
+      "p": "WAR a snap",
+      "g": "g-backup-watch-xgap"
+     },
+     {
+      "p": "pXPM",
+      "g": "g-pxpm-cbb"
+     },
+     {
+      "p": "Proj",
+      "g": "g-xpm-proj"
+     },
+     {
+      "p": "HPM",
+      "g": "g-pwar-hpm"
+     },
+     {
+      "p": "GAR/90",
+      "g": "g-gar-soccer-senior"
+     },
+     {
+      "p": "match chance",
+      "g": "g-tennis-ark"
+     },
+     {
+      "p": "RWA",
+      "g": "g-rwa-cs2"
+     }
+    ]
+   },
+   {
+    "t": "next season",
+    "n": "how good he will be next season",
+    "cells": [
+     {
+      "p": "College WAR",
+      "g": "g-college-war"
+     },
+     {
+      "p": "pXP/60",
+      "g": "g-rxp-60-pxp-60-nfl"
+     },
+     {
+      "p": "pXPM",
+      "g": "g-pxpm-cbb"
+     },
+     {
+      "p": "pXPM",
+      "g": "g-pxpm-predictive-xpm"
+     },
+     {
+      "p": "pWAR",
+      "g": "g-pwar-hpm"
+     },
+     {
+      "p": "p/90",
+      "g": "g-p-90-soccer"
+     },
+     {
+      "p": "ARK",
+      "g": "g-tennis-ark"
+     },
+     {
+      "p": "RWA",
+      "g": "g-rwa-cs2"
+     }
+    ]
+   },
+   {
+    "t": "two to three seasons",
+    "n": "his value over the next two to three seasons",
+    "cells": [
+     {
+      "p": "FV",
+      "g": "g-cfb-fv-model"
+     },
+     {
+      "p": "3Y",
+      "g": "g-nfl-war"
+     },
+     {
+      "p": "roster chain",
+      "g": "g-team-builder"
+     },
+     {
+      "p": "3Y",
+      "g": "g-1y-3y-xpm"
+     },
+     {
+      "p": "3Y",
+      "g": "g-exit-hurdle-nhl-nba-3y"
+     },
+     {
+      "p": "3Y",
+      "g": "g-1y-3y-gar-soccer"
+     },
+     {
+      "p": "1Y",
+      "g": "g-tennis-ark"
+     },
+     null
+    ]
+   },
+   {
+    "t": "overall",
+    "n": "one number for how good a pro is now",
+    "cells": [
+     null,
+     {
+      "p": "OVR",
+      "g": "g-ovr-overall"
+     },
+     null,
+     {
+      "p": "OVR",
+      "g": "g-ovr-overall"
+     },
+     {
+      "p": "OVR",
+      "g": "g-ovr-overall"
+     },
+     {
+      "p": "OVR",
+      "g": "g-ovr-overall"
+     },
+     {
+      "p": "OVR",
+      "g": "g-ovr-overall"
+     },
+     {
+      "p": "OVR",
+      "g": "g-ovr-overall"
+     }
+    ]
+   },
+   {
+    "t": "prospects",
+    "n": "what a prospect becomes",
+    "cells": [
+     {
+      "p": "FV",
+      "g": "g-cfb-fv-model"
+     },
+     null,
+     {
+      "p": "FV",
+      "g": "g-cbb-fv-model"
+     },
+     {
+      "p": "3Y",
+      "g": "g-1y-3y-xpm"
+     },
+     {
+      "p": "FV",
+      "g": "g-hockey-fv-model"
+     },
+     {
+      "p": "FV",
+      "g": "g-soccer-fv-model"
+     },
+     {
+      "p": "FV",
+      "g": "g-tennis-fv-model"
+     },
+     {
+      "p": "FV",
+      "g": "g-cs2-prospect-fv"
+     }
+    ]
+   },
+   {
+    "t": "depth and backups",
+    "n": "who should play, and the gap from a starter to his backup",
+    "cells": [
+     {
+      "p": "xGap",
+      "g": "g-backup-watch-xgap"
+     },
+     {
+      "p": "xGap",
+      "g": "g-backup-watch-xgap"
+     },
+     {
+      "p": "pXPM",
+      "g": "g-backup-watch-xgap"
+     },
+     {
+      "p": "pXPM",
+      "g": "g-backup-watch-xgap"
+     },
+     {
+      "p": "HPM",
+      "g": "g-backup-watch-xgap"
+     },
+     {
+      "p": "GAR/90",
+      "g": "g-backup-watch-xgap"
+     },
+     null,
+     null
+    ]
+   },
+   {
+    "t": "award odds",
+    "n": "who wins the award",
+    "cells": [
+     {
+      "p": "voter models",
+      "g": "g-award-odds"
+     },
+     {
+      "p": "voter models",
+      "g": "g-award-odds"
+     },
+     {
+      "p": "voter models",
+      "g": "g-award-odds"
+     },
+     {
+      "p": "voter models",
+      "g": "g-award-odds"
+     },
+     {
+      "p": "Marcel WAR",
+      "g": "g-award-odds"
+     },
+     {
+      "p": "market odds",
+      "g": "g-award-odds"
+     },
+     null,
+     null
+    ]
+   },
+   {
+    "t": "contracts and market",
+    "n": "what he is worth in dollars",
+    "cells": [
+     {
+      "p": "xNIL",
+      "g": "g-xnil-ynil-znil"
+     },
+     {
+      "p": "xAAV",
+      "g": "g-xaav"
+     },
+     {
+      "p": "xNIL",
+      "g": "g-xnil-ynil-znil"
+     },
+     {
+      "p": "Surplus",
+      "g": "g-contract-value-surplus"
+     },
+     {
+      "p": "xAAV",
+      "g": "g-xaav"
+     },
+     {
+      "p": "xMV",
+      "g": "g-xmv"
+     },
+     null,
+     {
+      "p": "xTV",
+      "g": "g-xmv-xtv-team-value-cs2"
+     }
+    ]
+   },
+   {
+    "t": "ranking",
+    "n": "how strong a team or player is today",
+    "cells": [
+     {
+      "p": "ARK Ranking",
+      "g": "g-ark-ranking"
+     },
+     {
+      "p": "ARK Ranking",
+      "g": "g-ark-ranking"
+     },
+     {
+      "p": "ARK Ranking",
+      "g": "g-ark-ranking"
+     },
+     {
+      "p": "ARK Ranking",
+      "g": "g-ark-ranking"
+     },
+     {
+      "p": "ARK Ranking",
+      "g": "g-ark-ranking"
+     },
+     {
+      "p": "ARK Ranking",
+      "g": "g-soccer-rating"
+     },
+     {
+      "p": "ARK Ranking",
+      "g": "g-tennis-ark"
+     },
+     {
+      "p": "ARK Ranking",
+      "g": "g-cs2-ark"
+     }
+    ]
+   },
+   {
+    "t": "season odds",
+    "n": "how the season ends",
+    "cells": [
+     {
+      "p": "season odds",
+      "g": "g-season-odds"
+     },
+     {
+      "p": "season odds",
+      "g": "g-season-odds"
+     },
+     {
+      "p": "season odds",
+      "g": "g-ncaa-tournament-odds"
+     },
+     {
+      "p": "season odds",
+      "g": "g-season-odds"
+     },
+     {
+      "p": "season odds",
+      "g": "g-season-odds"
+     },
+     {
+      "p": "season odds",
+      "g": "g-season-odds"
+     },
+     null,
+     {
+      "p": "event odds",
+      "g": "g-cs2-ark"
+     }
+    ]
+   },
+   {
+    "t": "team, seasons ahead",
+    "n": "a team's next one to three seasons",
+    "cells": [
+     {
+      "p": "roster chain",
+      "g": "g-team-builder"
+     },
+     {
+      "p": "value under contract",
+      "g": "g-pro-team-builder"
+     },
+     {
+      "p": "roster prior",
+      "g": "g-cbb-rating"
+     },
+     {
+      "p": "team OVR",
+      "g": "g-ovr-overall"
+     },
+     {
+      "p": "value under contract",
+      "g": "g-team-verdict"
+     },
+     {
+      "p": "none"
+     },
+     null,
+     null
+    ]
+   }
+  ]
+ },
+ "cols": [
+  {
+   "sport": "CFB",
+   "tab": "cfb metrics"
+  },
+  {
+   "sport": "NFL",
+   "tab": "nfl metrics"
+  },
+  {
+   "sport": "CBB",
+   "tab": "cbb metrics"
+  },
+  {
+   "sport": "NBA",
+   "tab": "nba metrics"
+  },
+  {
+   "sport": "NHL",
+   "tab": "nhl metrics"
+  },
+  {
+   "sport": "Soccer",
+   "tab": "soccer metrics"
+  },
+  {
+   "sport": "Tennis",
+   "tab": "tennis metrics"
+  },
+  {
+   "sport": "CS2",
+   "tab": "cs2 metrics"
+  }
+ ]
+}
