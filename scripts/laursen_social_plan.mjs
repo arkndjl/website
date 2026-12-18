@@ -235,5 +235,5 @@ export async function build({ prev, now, series, goals, cur, get, hist = {} }) {
   if (subsPerK == null) pend('Subs / 1k views', 'at 3 days of YouTube view history');
   const rh = prev.plan?.roll_t || [], lr = rh[rh.length - 1], pt = [now, plan.roll.yt?.sum ?? null, plan.roll.tt?.sum ?? null];
   plan.roll_t = !lr || lr[1] !== pt[1] || lr[2] !== pt[2] || now - lr[0] > DAY ? [...rh, pt].slice(-1500) : rh;
-  return { yt, tw, plan };
+  return { yt, tw, tt, plan };
 }
