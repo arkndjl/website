@@ -220,11 +220,20 @@ def team_lists(rows, keys=('r', 'o', 'd')):
             if r.get('z' + k) is not None: r['p' + k] = plus(r['z' + k])
     out = {}
     names = {'r': 'teams', 'o': 'offense', 'd': 'defense'}
+    # one table, three sorts (Noah, Dec 18): every list holds the top seasons of all three ratings, so a header sort by
+    # Rtg+, Off+ or Def+ ranks the real leaders on any of the tabs; each tab opens sorted by its own
+    U, seen = [], set()
     for k in keys:
         if not any(r.get('p' + k) is not None for r in rows): continue
-        L = pick(rows, 'p' + k)
-        out[names[k]] = [{**{f: r.get(f) for f in ('t', 'y', 'wl', 'lg', 'nt', 'c')}, 'pr': r.get('pr'), 'po': r.get('po'), 'pd': r.get('pd'),
-                          'raw': round(r[k], 2)} for r in L]
+        for r in pick(rows, 'p' + k):
+            if id(r) not in seen: seen.add(id(r)); U.append(r)
+    rd = lambda v: None if v is None else round(v, 2)
+    # the rows once (`all`), and each list as its order over them
+    out['all'] = [{**{f: r.get(f) for f in ('t', 'y', 'wl', 'lg', 'nt', 'c')}, 'pr': r.get('pr'), 'po': r.get('po'), 'pd': r.get('pd'),
+                   'rr': rd(r.get('r')), 'ro': rd(r.get('o')), 'rd': rd(r.get('d'))} for r in U]
+    for k in keys:
+        if not any(r.get('p' + k) is not None for r in rows): continue
+        out[names[k]] = sorted(range(len(U)), key=lambda i: (U[i].get('p' + k) is None, -(U[i].get('p' + k) or 0)))
         out[names[k] + '_check'] = era_check(rows, 'z' + k, k)
     out['n'] = len(rows); out['from'] = min(r['y'] for r in rows); out['to'] = max(r['y'] for r in rows)
     return out
@@ -1253,8 +1262,7 @@ def face(sp, ph):
 def teams_out(sp, rows, keys=('r', 'o', 'd')):
     for r in rows: r['t'] = fixenc(r['t'])
     T = team_lists(rows, keys)
-    for k in ('teams', 'offense', 'defense'):
-        for r in T.get(k, []): r['lo'] = logo(sp, r.pop('c', None))
+    for r in T['all']: r['lo'] = logo(sp, r.pop('c', None))
     T['units'] = dict(zip(['teams', 'offense', 'defense'], UNITS[sp])); T['src'] = SRC[sp]
     T['wl'] = any(r.get('wl') for r in rows); T['lg'] = any(r.get('lg') for r in rows)
     return T
@@ -1505,7 +1513,7 @@ def main():
         if T:
             print(s, T['n'], T['from'], T['to'], {k: T[k] for k in T if k.endswith('_check')})
             for k in ('teams', 'offense', 'defense'):
-                if k in T: print('  ', k, [(r['t'], r['y'], r['p' + ('r' if k == 'teams' else k[0])]) for r in T[k][:6]])
+                if k in T: print('  ', k, [(T['all'][i]['t'], T['all'][i]['y'], T['all'][i]['p' + ('r' if k == 'teams' else k[0])]) for i in T[k][:6]])
         P = v.get('players')
         if P:
             print('  peak', [(r['n'], r['y'], r['v']) for r in P['peak'][:6]]); print('  career', [(r['n'], r['v']) for r in P['career'][:6]])

@@ -1,7 +1,8 @@
 {{- /* All-time team-seasons and players (scripts/alltime.py, data/alltime.json). sport="cfb|cbb|nfl|nba|nhl|hkp|soccer|cs2|atp|wta"
        list="teams|offense|defense" (team-seasons, era-adjusted: 100 + 25 SD over that season's league) or "peak|career" (players);
        group="qbs" (NFL, CFB: the QB lists, with QB columns; NFL's default players lists then hold everyone else).
-       Method on Process. Mobile: team-seasons are cfbp cards; the players tables scroll sideways with the name pinned (tstick2), every header sorts. */ -}}
+       Method on Process. Mobile: every table scrolls sideways with the name pinned (tstick2), every header sorts. The three team lists are one
+       table (the top seasons by Rtg+, Off+ and Def+), each tab sorted by its own. */ -}}
 {{- $sp := $.Get "sport" -}}{{- $L := $.Get "list" | default "teams" -}}
 {{- $D := index site.Data.alltime $sp -}}
 {{- $asof := lower ((time site.Data.alltime.asof).Format "Jan 2, 2006") -}}
@@ -9,38 +10,48 @@
 {{- $split := in (slice "cbb" "nba" "nhl" "soccer" "hkp") $sp -}}
 {{- $lgN := dict "eng.1" "EPL" "esp.1" "LaLiga" "ger.1" "BL" "ita.1" "Serie A" "fra.1" "L1" "AFL" "AFL" "AAFC" "AAFC" -}}
 {{- if and $D (in (slice "teams" "offense" "defense") $L) -}}{{- with $D.teams -}}
-{{- $T := . -}}{{- $rows := index . $L -}}
+{{- $T := . -}}{{- $rows := index . $L -}}{{- $all := .all -}}
 {{- $chk := index . (printf "%s_check" $L) -}}
 {{- $hasOD := isset . "offense" -}}
 {{- $rawL := cond (eq $L "teams") "Rtg" (cond (eq $L "offense") "Off" "Def") -}}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (printf "all-time %s" $L)) "filter" "Era" "rerank" true "tab" ($.Get "tab") "icon" $icon "gfxCols" (cond $hasOD (printf "RK,Team,Season,%sRtg+,Off+,Def+,%s" (cond .wl "W-L," "") $rawL) "RK,Team,Season,Rtg+,Rtg") "gfxDate" $asof "gfxMax" "25") -}}
-<table class="cfb__table cfbp alltime">
-  <thead><tr><th>RK</th><th>Team</th><th>Season</th>
-    {{- if .wl }}<th title="regular-season record">W-L</th>{{ end }}
-    <th class="cfb__g" title="overall rating against that season's league: 100 = average, +25 = one SD (SD pooled over the season and two either side)">Rtg+</th>
-    {{- if $hasOD }}<th title="offense against that season's league, same scale">Off+</th><th title="defense against that season's league, same scale">Def+</th>{{ end }}
-    <th class="cfb__g" title="{{ index .units $L }}">{{ $rawL }}</th>
+{{- $key := index (dict "teams" "pr" "offense" "po" "defense" "pd") $L -}}
+{{- $plus := cond $hasOD (slice "pr" "po" "pd") (slice "pr") -}}
+{{- $raws := cond $hasOD (slice "rr" "ro" "rd") (slice "rr") -}}
+{{- $pl := dict "pr" "Rtg+" "po" "Off+" "pd" "Def+" -}}{{- $rl := dict "rr" "Rtg" "ro" "Off" "rd" "Def" -}}
+{{- $ui := dict "rr" "teams" "ro" "offense" "rd" "defense" -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (printf "all-time %s" $L)) "filter" (printf "Era%s" (cond .lg ",Lg" "")) "rerank" true "tab" ($.Get "tab") "icon" $icon "gfxCols" (cond $hasOD (printf "RK,Team,Season,%sRtg+,Off+,Def+,%s" (cond .wl "W-L," "") $rawL) "RK,Team,Season,Rtg+,Rtg") "gfxDate" $asof "gfxMax" "25") -}}
+<table class="cfb__table tstick2 alltime alltime--p">
+  <thead><tr><th>RK</th><th>Team</th>
+    {{- range $plus }}<th class="{{ if eq . "pr" }}cfb__g{{ end }}" title="{{ index (dict "pr" "overall rating" "po" "offense" "pd" "defense") . }} against that season's league: 100 = average, +25 = one SD (SD pooled over the season and two either side)">{{ index $pl . }}</th>{{ end }}
+    <th class="cfb__g">Season</th>
+    {{- if .wl }}<th title="regular-season record">W-L</th><th title="win %, ties as half">Win%</th>{{ end }}
+    {{- range $raws }}<th class="{{ if eq . "rr" }}cfb__g{{ end }}" title="{{ index $T.units (index $ui .) }}">{{ index $rl . }}</th>{{ end }}
+    {{- if .lg }}<th title="league">Lg</th>{{ end }}
     <th class="cfb__g" title="decade">Era</th>
   </tr></thead>
   <tbody>
-  {{- range $i, $r := $rows }}
+  {{- range $i, $ix := $rows }}{{ $r := index $all (int $ix) }}{{ with $r }}
   <tr>
     <td class="cfb__rk">{{ add $i 1 }}</td>
-    <td class="cfbp__name"><span class="cfb__team">{{ with .lo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}<span><b>{{ .t }}</b>{{ with .lg }} <span class="cfb__dim">{{ index $lgN . | default . }}</span>{{ end }}{{ if .nt }} <span class="cfb__dim" title="champion">CH</span>{{ end }}</span></span></td>
-    <td class="cfbp__role">{{ if $split }}{{ sub .y 1 }}-{{ substr (string .y) 2 2 }}{{ else }}{{ .y }}{{ end }}</td>
-    {{- if $T.wl }}<td class="cfb__num at-first" data-l="W-L">{{ with .wl }}{{ index . 0 }}-{{ index . 1 }}{{ if gt (index . 2) 0 }}-{{ index . 2 }}{{ end }}{{ else }}-{{ end }}</td>{{ end }}
-    {{- range $k := (cond $hasOD (slice "pr" "po" "pd") (slice "pr")) }}
-    {{- $on := eq $k (index (dict "teams" "pr" "offense" "po" "defense" "pd") $L) }}{{ $v := index $r $k }}
-    <td class="cfb__num{{ if eq $k "pr" }} cfb__g{{ end }}{{ if $on }} cfbp__surplus is-key{{ end }}" data-l="{{ index (dict "pr" "Rtg+" "po" "Off+" "pd" "Def+") $k }}" data-v="{{ $v }}">{{ with $v }}{{ if $on }}<b>{{ partial "num.html" (slice "%.0f" .) }}</b>{{ else }}{{ partial "num.html" (slice "%.0f" .) }}{{ end }}{{ else }}-{{ end }}</td>
+    <td class="cfbp__name"><span class="cfb__team">{{ with .lo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}<span><b>{{ .t }}</b>{{ if .nt }} <span class="cfb__dim" title="champion">CH</span>{{ end }}</span></span></td>
+    {{- range $k := $plus }}{{ $on := eq $k $key }}{{ $v := index $r $k }}
+    <td class="cfb__num{{ if eq $k "pr" }} cfb__g{{ end }}{{ if $on }} cfbp__surplus is-key{{ end }}" data-l="{{ index $pl $k }}" data-v="{{ $v }}">{{ with $v }}{{ if $on }}<b>{{ partial "num.html" (slice "%.0f" .) }}</b>{{ else }}{{ partial "num.html" (slice "%.0f" .) }}{{ end }}{{ else }}-{{ end }}</td>
     {{- end }}
-    <td class="cfb__num cfb__g{{ if not $T.wl }} at-first{{ end }}" data-l="{{ $rawL }}" data-v="{{ .raw }}">{{ if ge .raw 0.0 }}+{{ end }}{{ partial "num.html" (slice (cond (lt (math.Abs .raw) 10.0) "%.2f" "%.1f") .raw) }}</td>
+    <td class="cfbp__role cfb__g" data-v="{{ .y }}">{{ if $split }}{{ sub .y 1 }}-{{ substr (string .y) 2 2 }}{{ else }}{{ .y }}{{ end }}</td>
+    {{- if $T.wl }}{{ with .wl }}{{ $g := add (add (index . 0) (index . 1)) (index . 2) }}{{ $pct := cond (gt $g 0) (div (add (float (index . 0)) (mul 0.5 (float (index . 2)))) (float $g)) 0.0 }}
+    <td class="cfb__num" data-l="W-L" data-v="{{ index . 0 }}">{{ index . 0 }}-{{ index . 1 }}{{ if gt (index . 2) 0 }}-{{ index . 2 }}{{ end }}</td><td class="cfb__num" data-l="Win%" data-v="{{ printf "%.4f" $pct }}">{{ if gt $g 0 }}{{ strings.TrimPrefix "0" (printf "%.3f" $pct) }}{{ else }}-{{ end }}</td>
+    {{- else }}<td class="cfb__num" data-l="W-L">-</td><td class="cfb__num" data-l="Win%">-</td>{{ end }}{{ end }}
+    {{- range $k := $raws }}{{ $v := index $r $k }}
+    <td class="cfb__num{{ if eq $k "rr" }} cfb__g{{ end }}" data-l="{{ index $rl $k }}" data-v="{{ $v }}">{{ if ne $v nil }}{{ if ge $v 0.0 }}+{{ end }}{{ partial "num.html" (slice (cond (lt (math.Abs $v) 10.0) "%.2f" "%.1f") $v) }}{{ else }}-{{ end }}</td>
+    {{- end }}
+    {{- if $T.lg }}<td class="cfbp__conf">{{ with .lg }}{{ index $lgN . | default . }}{{ else }}{{ cond (eq $sp "nfl") "NFL" "-" }}{{ end }}</td>{{ end }}
     <td class="cfbp__conf cfb__g">{{ mul (int (div .y 10)) 10 }}s</td>
   </tr>
-  {{- end }}
+  {{- end }}{{ end }}
   </tbody>
 </table>
 {{- $line := "" -}}{{- if gt (len $chk) 2 }}{{ $line = printf ", era-blind 95%% line %.3f" (index $chk 2) }}{{ end -}}
-{{- $about := printf "%s team-seasons %v-%v (%v rows: top %v plus the top %v of each decade). Era check, top 100 by decade vs all team-seasons (KL, lower = no era favoured): %.3f adjusted, %.3f raw%s." (string .n) .from .to (len $rows) site.Data.alltime.top site.Data.alltime.perDec (index $chk 0) (index $chk 1) $line -}}
+{{- $about := printf "%s team-seasons %v-%v (%v rows: the top %v by Rtg+, Off+ and Def+, plus the top %v of each decade by each). Era check, top 100 by decade vs all team-seasons (KL, lower = no era favoured): %.3f adjusted, %.3f raw%s." (string .n) .from .to (len $rows) site.Data.alltime.top site.Data.alltime.perDec (index $chk 0) (index $chk 1) $line -}}
 {{- partial "wintable-close.html" (dict "rows" (len $rows) "note" (printf "%s · updated %s" .src $asof) "about" $about) -}}
 {{- end -}}
 {{- else if $D -}}{{- with index $D ($.Get "group" | default "players") -}}
