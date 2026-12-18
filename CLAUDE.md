@@ -675,6 +675,9 @@
 - QBs higher (Dec 18, Bengal's point; `scripts/research/qb_higher_dec18/`, `prereg.md` first): past the shipped QB premium, a flat QB shift
   (t -5.53) and QB x need with no decay (-3.84) lost held out on round 1 of the four board sets; QB at the top for every team, need or
   not, gained on all four but read t 1.58, short of 2 (retest `nfl_mock_qb_higher`). Nothing ships.
+  Trades into the top five (Noah, same day; `trades_top5.py`): 7 of 26 top-five QB picks since 2010 were traded up to, 6 of them before
+  draft day, against 9 of 59 other top-five picks, but a QB term and a set-QB holder term both read t under 0 held out on 16 trades
+  (retest `nfl_mock_qb_trades`).
 - `node scripts/gfx_terms/render.mjs` fills gfx.js's Hugo tags itself; a new tag in gfx.js needs a line there.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)

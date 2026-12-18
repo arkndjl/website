@@ -5433,6 +5433,23 @@
    "trigger": "the 2027 draft added to the four board sets",
    "gate": "scripts/research/qb_higher_dec18/prereg.md: pick-pooled held-out t >= 2 after Holm over the three terms, better on three of four sets, no set worse past t -1",
    "run_hint": "python3 scripts/draft_backtest.py && python3 scripts/research/qb_higher_dec18/test.py"
+  },
+  {
+   "key": "nfl_mock_qb_trades",
+   "t": "NFL mock: teams trade up into the top five for a QB, and a top-five holder with a set QB trades down",
+   "sp": [
+    "NFL",
+    "CFB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 18 2026 (Noah), picks 2010-26, base round, ln pick in the round and a top-five dummy, leave one draft out. Draft-day deals: a QB taken at a top-five pick t -0.78, the holder with no QB need t -2.16, both t 0.13, the QB-needy team as the one moving up into picks 1-10 t -2.06. Every trade from Jan 1 to the draft: QB taken t -0.43 (coef +.67), holder with no QB need t -0.67 (coef +.58). Plain counts: 7 of 26 top-five QB picks were traded up to (6 of them in March or April) against 9 of 59 other top-five picks, and 5 of the 6 QBs taken at a pick held on Jan 1 by a team with a set QB came by trade. Sixteen trades in seventeen drafts are too few to beat the base held out",
+   "after": "nfl:draft:2027",
+   "lag": 21,
+   "trigger": "the 2027 draft and its offseason trades added",
+   "gate": "scripts/research/qb_higher_dec18/prereg.md parts 2-3: draft-clustered t >= 2 after Holm, more than half the drafts better",
+   "run_hint": "python3 scripts/research/qb_higher_dec18/trades_top5.py"
   }
  ]
 }
