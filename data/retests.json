@@ -3385,12 +3385,12 @@
    "ar": "draft",
    "kind": "retest",
    "how": "hand",
-   "was": "Dec 7 2026, draft-day trade-ups 2010-26: who moves up, beside ln gap and division (368 trade-ups): extra picks in the next two rounds t 2.14, 10 of 16 drafts, trade-ups in the three drafts before t 2.04, 11 of 16 drafts, picks held t 1.46, 8 of 16 drafts, a first-year head coach t -3.08, 3 of 16 drafts. Which pick, beside round and place in the round: a QB taken t 0.51, 8 of 17 drafts (27% of round 1-2 QB picks were moved up to against 17% of the rest), a premium position t -3.41, 3 of 17 drafts, the first four picks of rounds 2 and 4 t 0.07, 10 of 17 drafts, picks 27-32 t -3.79, 4 of 17 drafts. None passed Holm over the eight",
+   "was": "Dec 7 2026, draft-day trade-ups 2010-26: who moves up, beside ln gap and division (368 trade-ups): extra picks in the next two rounds t 2.14, 10 of 16 drafts, trade-ups in the three drafts before t 2.04, 11 of 16 drafts, picks held t 1.46, 8 of 16 drafts, a first-year head coach t -3.08, 3 of 16 drafts. Which pick, beside round and place in the round: a QB taken t 0.51, 8 of 17 drafts (27% of round 1-2 QB picks were moved up to against 17% of the rest), a premium position t -3.41, 3 of 17 drafts, the first four picks of rounds 2 and 4 t 0.07, 10 of 17 drafts, picks 27-32 t -3.79, 4 of 17 drafts. None passed Holm over the eight. Dec 18 2026, with the trade-ups made from January 1 to the draft added (trades.py --pre, 379 trade-ups): extra picks t 2.38, 10 of 16 drafts, the habit 1.98, a QB taken t 1.40, 11 of 17 drafts (36% of round 1-2 QB picks moved up to against 17% of the rest); none passed",
    "after": "nfl:draft:2027",
    "lag": 21,
    "trigger": "the 2027 draft in nflverse trades (an 18th draft); extra picks and the habit were the two near the line",
    "gate": "scripts/research/mocks_dec07/prereg.md family T: t by draft >= 2, more than half the drafts, Holm at .05; a pass is sized on scripts/mock_trade_calib.mjs until the mock's share matches history",
-   "run_hint": "python3 scripts/research/mocks_dec07/trades.py"
+   "run_hint": "python3 scripts/research/mocks_dec07/trades.py --pre"
   },
   {
    "key": "nfl_need_weight",

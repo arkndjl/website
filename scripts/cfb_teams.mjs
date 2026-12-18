@@ -1913,13 +1913,25 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
 // close together on any board, and teams still move up for the one they want, overpaying on the chart as Massey and
 // Thaler found), so the count tracks history however the board shifts.
 const TRADE_PER_ROUND = [5, 7, 6, 5, 5, 2, 1], TRADE_FLOOR = -0.33;
+// Trade-ups made before draft day (Dec 18 2026; scripts/nfl_trade_ups.py, `pre` in data/nfl_trade_shapes.json): the counts
+// above are the draft's three days alone, and since 2015 another .91 a year in round 1 came in March and April (the Rams
+// to 1 and the Eagles to 2 in 2016, the Jets to 3 in 2018, the 49ers to 3 in 2021, the Panthers to 1 in 2023), next to
+// none in rounds 2-7. A mock made before those deals has to project them too, so a round's count adds its pre-draft
+// trade-ups a year times the share of them that came closer to the draft than today is (`daysOut`); by draft week it
+// is the draft-day count again, the real deals by then being in the order (applyNflTrades).
+const TRADE_PRE = (() => { try { const S = JSON.parse(fs.readFileSync(new URL('../data/nfl_trade_shapes.json', import.meta.url))); return [1, 2, 3, 4, 5, 6, 7].map(r => S['R' + r]?.pre || null); } catch { return []; } })();
+export const tradeCounts = (asof = new Date(), year) => {
+  const t = new Date(asof), y = year ?? (t.getUTCMonth() >= 4 ? t.getUTCFullYear() + 1 : t.getUTCFullYear());
+  const days = Math.max(0, (draftDay(y) - t) / 864e5);
+  return TRADE_PER_ROUND.map((n, i) => { const p = TRADE_PRE[i]; return n + (p?.daysOut?.length ? Math.round(p.perYear * p.daysOut.filter(d => d < days).length / p.daysOut.length) : 0); });
+};
 export function mockDraft(rows, tank, rounds = 7, priors = DEFAULT_PRIORS, mode = 'pred') {
-  const margins = {}, lo = {}, hi = {};
+  const margins = {}, lo = {}, hi = {}, PER = tradeCounts(priors.asof || new Date(), priors.draftYear);
   let out;
   for (let it = 0; it < 10; it++) {
     out = mockDraftOnce(rows, structuredClone(tank), rounds, priors, margins, mode);
     let again = false;
-    TRADE_PER_ROUND.slice(0, rounds).forEach((n, ri) => {
+    PER.slice(0, rounds).forEach((n, ri) => {
       const r = ri + 1, nets = out.deals.filter(d => d.round === r).map(d => d.net).sort((a, b) => b - a), m = margins[r] ?? TRADE_MARGIN;
       if (nets.length > n + 1 || (nets.length > n && margins[r] == null)) {
         lo[r] = m; margins[r] = hi[r] != null ? (m + hi[r]) / 2 : (nets[n - 1] + nets[n]) / 2; again = true;

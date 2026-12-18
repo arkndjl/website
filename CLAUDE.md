@@ -681,6 +681,15 @@
   moves up to a top-five pick for a QB past a team that would not take one (predictive in full, blend at half, conviction none), sized on
   simulated orders by `node scripts/mock_qb_trade_calib.mjs 40 pred 0 .45`: QBs in the top five a draft .98 to 1.45 (history 1.53), other
   top-five picks traded up to 22% to 14% (history 15%). Resize after each draft.
+- Trades before draft day (Noah, Dec 18): the trade backtests read the draft's three days alone and so left out the picks moved up to in March
+  and April. `scripts/nfl_trade_ups.py` is the one reader now (`ups()`, each deal `when` = day / pre, January 1 to the draft; before the draft
+  a deal with a veteran counts only in round 1 and only when the team moving up sends him with at least as many picks as it gets, the rest
+  being players sold for picks): 2015-25 round 1 had 5.0 trade-ups a draft on draft day and .91 before it (10, six for a QB at a top-three
+  pick), rounds 2-7 one in all. `scripts/mock_trade_history.py` writes `pre` and `all` beside each round's draft-day shape,
+  `scripts/nfl_trade_history.py` the division rows with them in, and `tradeCounts()` in cfb_teams.mjs adds a round's pre-draft trade-ups
+  still to come to the count the mock aims for (round 1: 6 until about five weeks out, then 5). The Dec 7 who / where tests rerun with
+  them (`trades.py --pre` -> trades_pre.json) still failed: a QB taken t .51 to 1.40 (36% of round 1-2 QB picks moved up to against 17%
+  of the rest), extra picks 2.14 to 2.38. A new trade test reads `nfl_trade_ups.ups()`, never its own three-day filter.
 - `node scripts/gfx_terms/render.mjs` fills gfx.js's Hugo tags itself; a new tag in gfx.js needs a line there.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
