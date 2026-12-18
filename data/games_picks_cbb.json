@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-18T02:02:50Z",
+ "asof": "2026-12-18T02:06:26Z",
  "recenter": {
   "2026-12-17": 0.1,
-  "2026-12-18": 0.22
+  "2026-12-18": 0.2
  },
  "monitor": {
   "clocks": {
@@ -1930,7 +1930,7 @@
  },
  "model": {
   "asof": "2026-12-18T01:02:07Z",
-  "ageH": 1.0,
+  "ageH": 1.1,
   "stale": false
  },
  "picks": [],
@@ -1946,7 +1946,7 @@
    "mk": "total",
    "side": "under",
    "line": 155.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 4.3,
    "x": 5.5,
    "why": "edge under 5.5 (game: conference)",
@@ -1968,22 +1968,6 @@
    "why": "edge under 6 (season: late)",
    "m": 9.0,
    "tm": 158.4
-  },
-  {
-   "id": "401920562",
-   "sport": "cbb",
-   "kick": "2026-12-19T00:00:00Z",
-   "home": "Charleston",
-   "away": "Northern Colorado",
-   "mk": "total",
-   "side": "over",
-   "line": 162.5,
-   "price": -137.0,
-   "edge": 3.9,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 14.0,
-   "tm": 166.4
   },
   {
    "id": "401925825",
@@ -2010,7 +1994,7 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.6,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2026,7 +2010,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 2.5,
    "x": 4.5,
    "why": "edge under 4.5 (line: 9-15)",
@@ -2066,22 +2050,6 @@
    "tm": 154.6
   },
   {
-   "id": "401909714",
-   "sport": "cbb",
-   "kick": "2026-12-19T00:00:00Z",
-   "home": "Pittsburgh",
-   "away": "Georgia State",
-   "mk": "spread",
-   "side": "home",
-   "line": 19.5,
-   "price": 106.0,
-   "edge": 1.8,
-   "x": 3.5,
-   "why": "edge under 3.5 (inj: with)",
-   "m": 21.3,
-   "tm": 147.4
-  },
-  {
    "id": "401921828",
    "sport": "cbb",
    "kick": "2026-12-18T22:00:00Z",
@@ -2090,7 +2058,7 @@
    "mk": "spread",
    "side": "home",
    "line": 38.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 2.3,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2106,12 +2074,28 @@
    "mk": "spread",
    "side": "home",
    "line": -4.5,
-   "price": -142.0,
+   "price": -126.0,
    "edge": 2.2,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
    "m": -2.3,
    "tm": 139.6
+  },
+  {
+   "id": "401920562",
+   "sport": "cbb",
+   "kick": "2026-12-19T00:00:00Z",
+   "home": "Charleston",
+   "away": "Northern Colorado",
+   "mk": "total",
+   "side": "over",
+   "line": 163.5,
+   "price": -112.0,
+   "edge": 2.9,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 14.0,
+   "tm": 166.4
   },
   {
    "id": "401918984",
@@ -2170,12 +2154,28 @@
    "mk": "total",
    "side": "under",
    "line": 162.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.2,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
    "m": 8.5,
    "tm": 160.3
+  },
+  {
+   "id": "401909714",
+   "sport": "cbb",
+   "kick": "2026-12-19T00:00:00Z",
+   "home": "Pittsburgh",
+   "away": "Georgia State",
+   "mk": "total",
+   "side": "under",
+   "line": 149.5,
+   "price": -104.0,
+   "edge": 2.1,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 21.3,
+   "tm": 147.4
   },
   {
    "id": "401929388",
@@ -2218,7 +2218,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -131.0,
+   "price": -121.0,
    "edge": 0.9,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
@@ -2439,7 +2439,7 @@
    "mk": "spread",
    "side": "home",
    "line": 11.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.6,
    "ev": null,
    "units": 0.0,
@@ -2448,11 +2448,11 @@
    "state": "under"
   },
   "401909714": {
-   "mk": "spread",
-   "side": "home",
-   "line": 19.5,
-   "price": 106.0,
-   "edge": 1.8,
+   "mk": "total",
+   "side": "under",
+   "line": 149.5,
+   "price": -104.0,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Pittsburgh",
@@ -2463,7 +2463,7 @@
    "mk": "total",
    "side": "under",
    "line": 162.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.2,
    "ev": null,
    "units": 0.0,
@@ -2499,7 +2499,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 2.5,
    "ev": null,
    "units": 0.0,
@@ -2523,7 +2523,7 @@
    "mk": "spread",
    "side": "home",
    "line": 38.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
@@ -2559,7 +2559,7 @@
    "mk": "spread",
    "side": "home",
    "line": -4.5,
-   "price": -142.0,
+   "price": -126.0,
    "edge": 2.2,
    "ev": null,
    "units": 0.0,
@@ -2571,7 +2571,7 @@
    "mk": "total",
    "side": "under",
    "line": 155.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 4.3,
    "ev": null,
    "units": 0.0,
@@ -2583,7 +2583,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -131.0,
+   "price": -121.0,
    "edge": 0.9,
    "ev": null,
    "units": 0.0,
@@ -2594,9 +2594,9 @@
   "401920562": {
    "mk": "total",
    "side": "over",
-   "line": 162.5,
-   "price": -137.0,
-   "edge": 3.9,
+   "line": 163.5,
+   "price": -112.0,
+   "edge": 2.9,
    "ev": null,
    "units": 0.0,
    "home": "Charleston",
@@ -2692,7 +2692,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 43041,
+  "snapshots": 43056,
   "buckets": [
    {
     "when": "24h+",
@@ -22235,7 +22235,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-18T02:02:50Z",
+ "checked": "2026-12-18T02:06:26Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
