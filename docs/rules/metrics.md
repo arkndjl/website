@@ -86,7 +86,8 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
 - **NHL**: WAR describes; pWAR predicts for skaters and for teams since Dec 17; Marcel WAR stays the goalie read and neither carries much.
 - **Soccer**: ARKSV / ARKSVAR describes, p/90 predicts a player; GAR a 90 stays the game model's squad term and the backup grade (level with p/90
   on next season's club goal difference). Keepers' ARKSV counts goals saved on shots on target only.
-- **Tennis**: ARKPA (rate; rARKPA its 52-week form), ARKSV (count), rSPW+ / rRPW+ (sides) describe; ARK, the surface's own ARK column, SPW+ / RPW+,
+- **Tennis**: rARKPA (rate, the last 52 weeks; ARKPA carries every earlier match and sits with the forecast pair, Noah left the lead to the
+  context, Dec 18), ARKSV (count), rSPW+ / rRPW+ (sides) describe; ARK, the surface's own ARK column, SPW+ / RPW+,
   OVR (ATP: ARK + rARKPA + age), 1Y and FV predict. No single-match number and no doubles yet.
 - **CS2 pro**: season ARKRWA (sARKRWA) and RAR describe, the ARKRWA rating predicts, teams read the ARK Ranking; the ARK Rating's form is the pick
   only where one team is described on its own (the ESEA pages).
