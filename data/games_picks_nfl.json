@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-18T01:44:40Z",
+ "asof": "2026-12-18T01:50:20Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -51,8 +51,8 @@
   }
  },
  "model": {
-  "asof": "2026-12-18T00:41:59Z",
-  "ageH": 1.0,
+  "asof": "2026-12-18T01:50:10Z",
+  "ageH": 0.0,
   "stale": false
  },
  "picks": [],
@@ -97,14 +97,14 @@
    "kick": "2026-12-20T18:00:00Z",
    "home": "CAR",
    "away": "CIN",
-   "mk": "total",
-   "side": "under",
-   "line": 55.5,
+   "mk": "spread",
+   "side": "away",
+   "line": -3.5,
    "price": -105.0,
-   "edge": 4.0,
+   "edge": 4.2,
    "x": null,
-   "why": "total market off",
-   "m": -6.2,
+   "why": "spread market off",
+   "m": -7.7,
    "tm": 51.5
   },
   {
@@ -177,14 +177,14 @@
    "kick": "2026-12-21T01:20:00Z",
    "home": "MIN",
    "away": "DET",
-   "mk": "spread",
-   "side": "home",
-   "line": 4.5,
-   "price": -103.0,
+   "mk": "total",
+   "side": "over",
+   "line": 44.5,
+   "price": -116.0,
    "edge": 3.4,
    "x": null,
-   "why": "spread market off",
-   "m": 7.9,
+   "why": "total market off",
+   "m": 7.0,
    "tm": 47.9
   },
   {
@@ -216,7 +216,7 @@
    "edge": 3.2,
    "x": null,
    "why": "total market off",
-   "m": -1.9,
+   "m": -1.8,
    "tm": 45.3
   },
   {
@@ -293,10 +293,10 @@
    "side": "home",
    "line": -10.5,
    "price": -101.0,
-   "edge": 0.7,
+   "edge": 0.9,
    "x": null,
    "why": "spread market off",
-   "m": -9.8,
+   "m": -9.6,
    "tm": 38.4
   }
  ],
@@ -306,7 +306,7 @@
    "side": "home",
    "line": -10.5,
    "price": -101.0,
-   "edge": 0.7,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "PHI",
@@ -350,11 +350,11 @@
    "state": "off"
   },
   "2026_15_CIN_CAR": {
-   "mk": "total",
-   "side": "under",
-   "line": 55.5,
+   "mk": "spread",
+   "side": "away",
+   "line": -3.5,
    "price": -105.0,
-   "edge": 4.0,
+   "edge": 4.2,
    "ev": null,
    "units": 0.0,
    "home": "CAR",
@@ -458,10 +458,10 @@
    "state": "off"
   },
   "2026_15_DET_MIN": {
-   "mk": "spread",
-   "side": "home",
-   "line": 4.5,
-   "price": -103.0,
+   "mk": "total",
+   "side": "over",
+   "line": 44.5,
+   "price": -116.0,
    "edge": 3.4,
    "ev": null,
    "units": 0.0,
@@ -534,13 +534,13 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 10119,
+  "snapshots": 10123,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 4100,
-    "clvRet": -0.0334,
-    "clvT": -26.66,
+    "clvN": 4102,
+    "clvRet": -0.0335,
+    "clvT": -26.69,
     "clv": 0.31,
     "beat": 0.341,
     "still": 0.537
@@ -2950,7 +2950,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-18T01:44:40Z",
+ "checked": "2026-12-18T01:50:20Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
