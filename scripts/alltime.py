@@ -231,9 +231,14 @@ def team_lists(rows, keys=('r', 'o', 'd')):
 
 
 # ---------------------------------------------------------------- players
-def player_lists(seasons, key_v, minv=None, per=None, every=False):
+XKEYS = ('rp', 'vol', 'tr')     # extra peak columns a sport lists in P['xc'] (players_out callers): rate+, volume, team rating+
+
+
+def player_lists(seasons, key_v, minv=None, per=None, every=False, also=()):
     """seasons: dicts id, n, y, v (value, era-adjusted already), (+ tm, pos). -> peak and career (sum).
-    every: the peak list ranks every player-season (a player can appear more than once); else his best season only"""
+    every: the peak list ranks every player-season (a player can appear more than once); else his best season only.
+    also: other keys whose top seasons join the peak list, so a header sort by them ranks the real leaders (ARKPM).
+    cf: a season's share counted in its career sum (a season in progress per 82 games counts to date)"""
     peak = sorted([s for s in seasons if s['v'] is not None], key=lambda s: -s['v'])
     best = {}
     for s in peak:
@@ -242,24 +247,34 @@ def player_lists(seasons, key_v, minv=None, per=None, every=False):
     car = defaultdict(lambda: dict(v=0.0, n=0))
     for s in seasons:
         if s['v'] is None: continue
-        c = car[s['id']]; c['v'] += max(0.0, s['v']) if s.get('pos_only') else s['v']; c['n'] += 1
+        c = car[s['id']]; c['v'] += (max(0.0, s['v']) if s.get('pos_only') else s['v']) * s.get('cf', 1); c['n'] += 1
         c['y0'] = min(c.get('y0', 9999), s['y']); c['y1'] = max(c.get('y1', 0), s['y'])
         c['nm'] = s['n']; c['tm'] = c.get('tms', Counter()); c.setdefault('tms', Counter())[s.get('tm') or ''] += max(1.0, s.get('w', 1))
         c['pos'] = s.get('pos'); c['est'] = c.get('est', False) or bool(s.get('est'))
         c['bestv'] = max(c.get('bestv', -99), s['v'])
         if s.get('ph') and s['y'] >= c.get('phy', 0): c['ph'], c['phy'] = s['ph'], s['y']
+        if s.get('cw') and s.get('cr') is not None:    # career rate (minutes-weighted) and volume, as played
+            c['rw'] = c.get('rw', 0) + s['cr'] * s['cw']; c['ww'] = c.get('ww', 0) + s['cw']
+            if s.get('xr') is not None: c['bx'] = max(c.get('bx', -99), s['xr'])
         if s.get('ox') is not None and s.get('mp'):
             c['om'] = c.get('om', 0) + s['ox'] * s['mp']; c['dm'] = c.get('dm', 0) + s['dx'] * s['mp']; c['xm'] = c.get('xm', 0) + s['mp']
     C = sorted(car.items(), key=lambda kv: -kv[1]['v'])
     def prow(s):
-        return dict(n=s['n'], y=s['y'], tm=s.get('tm'), pos=s.get('pos'), v=round(s['v'], 2), raw=s.get('raw'), est=s.get('est') or None,
-                    ph=s.get('ph'), ox=s.get('ox'), dx=s.get('dx'), u=None if s.get('v0') is None else round(s['v0'], 2))
+        return dict(**{k: s[k] for k in XKEYS if s.get(k) is not None}, **dict(n=s['n'], y=s['y'], tm=s.get('tm'), pos=s.get('pos'), v=round(s['v'], 2), raw=s.get('raw'), est=s.get('est') or None,
+                    ph=s.get('ph'), ox=s.get('ox'), dx=s.get('dx'), u=None if s.get('v0') is None else round(s['v0'], 2), live=s.get('live')))
     def crow(pid, c):
         return dict(n=c['nm'], y0=c['y0'], y1=c['y1'], tm=c['tms'].most_common(1)[0][0], pos=c['pos'], v=round(c['v'], 1), s=c['n'],
                     pk=round(c['bestv'], 2), est=c['est'] or None, ph=c.get('ph'),
-                    ox=round(c['om'] / c['xm'], 1) if c.get('xm') else None, dx=round(c['dm'] / c['xm'], 1) if c.get('xm') else None)
+                    ox=round(c['om'] / c['xm'], 1) if c.get('xm') else None, dx=round(c['dm'] / c['xm'], 1) if c.get('xm') else None,
+                    cr=round(c['rw'] / c['ww'], 2) if c.get('ww') else None, cw=round(c['ww']) if c.get('ww') else None, bx=c.get('bx'))
     for p in P: p['y'] = p['y']
     peaks = pick([dict(p) for p in P], 'v')
+    if also:
+        have = {(p['id'], p['y'], p.get('tm')) for p in peaks}
+        for k in also:
+            for p in pick([dict(p) for p in P], k):
+                if (p['id'], p['y'], p.get('tm')) not in have: have.add((p['id'], p['y'], p.get('tm'))); peaks.append(p)
+        peaks.sort(key=lambda r: -r['v'])
     cars = [crow(pid, c) for pid, c in C[:TOP]]
     return dict(peak=[prow(s) for s in peaks], career=cars, peak_check=era_check(P, 'v', 'v0' if P and 'v0' in P[0] else 'v'),
                 n=len(seasons), from_=min(s['y'] for s in seasons), to=max(s['y'] for s in seasons))
@@ -832,6 +847,88 @@ def nba_pub(src):
         if q[2] is not None: x['ox'], x['dx'] = round(q[2], 1), round(q[3], 1)
 
 
+def nba_live(src):
+    """the season in progress from the published ARKPM file (static/data/nba-xpm/<current>.json: rARKPM, VORA to date) as
+    rows like the finished seasons'; regulars on the same rule (half the games so far, 12 minutes a game). -> (season, games)"""
+    import nba_xpm
+    y = nba_xpm.current_season(); f = os.path.join(ROOT, 'static', 'data', 'nba-xpm', f'{y}.json')
+    src['nbaS'] = [x for x in src['nbaS'] if x['y'] < y]
+    if not os.path.exists(f): return None
+    d = json.load(open(f)); gs = d.get('games') or 0
+    if gs < 5: return None
+    for q in d['players']:
+        x = q.get('txpm', q.get('xpm')); mp = q.get('mp') or 0
+        if x is None or not mp or q.get('vorx') is None: continue
+        src['nbaS'].append(dict(id=q['id'], n=q['n'], y=y, tm=q.get('tm'), pos=(q.get('pos') or '').split('-')[0], v=q['vorx'] * 82 / gs, raw=round(x, 1),
+                                est=False, ox=q.get('toxpm', q.get('oxpm')), dx=q.get('tdxpm', q.get('dxpm')), mp=mp, ph=q.get('ph'),
+                                reg=(q.get('g') or 0) >= gs / 2 and mp >= 12 * gs, pub=True, live=1, cf=gs / 82))
+    return y, gs
+
+
+def cbb_live(src):
+    """the season in progress from the board (static/data/cbb/war.json): VORA to date and rARKPM. The board's ARKPM carries
+    100 minutes of the low-minute mean (cbb_xpm.rxpm_stab); the finished seasons read it unshrunk, so the shrink is taken back
+    off (the mean solved from the rows under 200 minutes, the same lines it was taken from). Ids by name and school from the
+    season before (else the name alone when one player has it); regulars = the board's qualified minutes. -> (season, line)"""
+    import names as NM
+    f = os.path.join(ROOT, 'static', 'data', 'cbb', 'war.json')
+    if not os.path.exists(f): return None
+    d = json.load(open(f)); S = next((x for x in d['seasons'] if x and x.get('rows')), None)
+    if not S: return None
+    y = S['s']; src['cbbS'] = [x for x in src['cbbS'] if x['y'] < y]
+    R = [r for r in S['rows'] if r.get('xpm') is not None and r.get('mp')]
+    low = [r for r in R if r['mp'] < 200]
+    if len(low) < 20: return None
+    A = np.mean([r['xpm'] * (r['mp'] + 100) / r['mp'] for r in low]); B = np.mean([1 / r['mp'] for r in low]); mu = A / (1 + 100 * B)
+    byk, byn = {}, defaultdict(set)
+    for x in src['cbbS']:
+        if x['y'] >= y - 2: byk[(NM.key(x['n']), NM.team_key(x['tm']))] = x['id']; byn[NM.key(x['n'])].add(x['id'])
+    qual = S.get('qual') or 400
+    for r in R:
+        k = NM.key(r['n']); pid = byk.get((k, NM.team_key(r['tm']))) or (next(iter(byn[k])) if len(byn.get(k, ())) == 1 else f"live:{r['n']}|{r['tm']}")
+        x0 = (r['xpm'] * (r['mp'] + 100) - 100 * mu) / r['mp']
+        src['cbbS'].append(dict(id=pid, n=r['n'], y=y, tm=r['tm'], pos=r.get('pos'), v=r.get('war'), raw=round(float(x0), 1), w=r['mp'],
+                                reg=r['mp'] >= qual, live=1))
+    return y, qual
+
+
+def nhl_live(src):
+    """the season in progress from the site's NHL WAR file, per 82 games at the pace so far; ids from the earlier seasons by
+    name key and skater / goalie (else the NHL id). -> (season, games)"""
+    import names as NM
+    fs = sorted(glob.glob(os.path.join(ROOT, 'static', 'data', 'nhl-war', '*.json')))
+    if not fs: return None
+    d = json.load(open(fs[-1])); y = d['season']; gs = d.get('games') or 0
+    if y <= max(x['y'] for x in src['nhlS'] if not x.get('live')) or gs < 5: return None
+    src['nhlS'] = [x for x in src['nhlS'] if x['y'] < y]
+    ids = defaultdict(set)
+    for x in src['nhlS']:
+        if x['y'] >= y - 3: ids[(NM.key(x['n']), x['pos'] == 'G')].add(x['id'])
+    for q in d['players']:
+        if q.get('war') is None: continue
+        pos = 'G' if q.get('grp') == 'G' or q.get('pos') == 'G' else (q.get('grp') or q.get('pos') or '')[:1]
+        i = ids.get((NM.key(q['n']), pos == 'G'), ())
+        src['nhlS'].append(dict(id=next(iter(i)) if len(i) == 1 else 'nhl' + q['id'], n=q['n'], y=y, tm=q.get('tm'), pos=pos, v=q['war'] * 82 / gs, raw=q['war'],
+                                ph=q.get('ph'), reg=(q.get('gp') or 0) >= gs / 2, live=1, cf=gs / 82))
+    return y, gs
+
+
+def soccer_live(src):
+    """the season in progress from the site's GAR file (soccer_players() stops before it); regulars at 900 minutes scaled to
+    the season so far. -> (season, minutes line)"""
+    y = json.load(open(os.path.join(ROOT, 'data', 'soccer_war.json')))['current']
+    f = os.path.join(ROOT, 'static', 'data', 'soccer-war', f'{y}.json')
+    src['soccerS'] = [x for x in src['soccerS'] if x['y'] < y]
+    if not os.path.exists(f): return None
+    d = json.load(open(f)); P = [p for p in d['players'] if p.get('gar') is not None and p.get('min')]
+    if len(P) < 200: return None
+    line = round(900 * max(p['min'] for p in P) / 3420)
+    for p in P:
+        src['soccerS'].append(dict(id=p['p'], n=p['n'], y=y, tm=p['team'], pos=p['pos'], v=p['gar'], raw=p['min'], w=p['min'], ph=p.get('ph'),
+                                   sv=p.get('sv'), svar=p.get('svar'), reg=p['min'] >= line, live=1))
+    return y, line
+
+
 def nhl():
     cap = _sr(); T, S = [], []
     for y in range(1918, 2027):
@@ -949,13 +1046,15 @@ def player_era(S, ref=(2012, 2026)):
     return dict(mu=round(m0, 3), sd=round(s0, 3))
 
 
-def era_scale(S, rate, vol, value, reg, grp=lambda s: '', ref=10, vq=.9, row=False):
+def era_scale(S, rate, vol, value, reg, grp=lambda s: '', ref=10, vq=.9, row=False, live=None):
     """Era adjustment, every sport (Noah Nov 20): a season's rate against that season's league, its volume against
     that season's volume, both put in the units of the last `ref` seasons, then the sport's own value formula.
       rate'  = mu_ref + sd_ref x (rate - season mean) / season SD   (regulars; SD pooled over the season +- WIN)
       vol'   = vol x q_ref / season q                                (q = the vq quantile of the regulars' volume)
       v      = value(rate', vol')
     grp splits the pool (NHL skaters / goalies). vol None: rate only. Keeps v0 (as played). row: value also gets the row.
+    live: the season in progress, measured against its own regulars but kept out of the reference seasons and out of
+    the other seasons' SD pools (a part season's spread is wider and would move the finished seasons).
     -> {group: dict(mu, sd, q)} for the reference seasons and the per-season terms"""
     out = {}
     for g in sorted({grp(x) for x in S}):
@@ -968,10 +1067,10 @@ def era_scale(S, rate, vol, value, reg, grp=lambda s: '', ref=10, vq=.9, row=Fal
         mu = {y: float(np.mean(L)) for y, L in R.items() if len(L) >= 5}
         sd = {}
         for y in mu:
-            pool = [v - mu[t] for t in range(y - WIN, y + WIN + 1) if t in mu for v in R[t]]
+            pool = [v - mu[t] for t in range(y - WIN, y + WIN + 1) if t in mu and (t != live or y == live) for v in R[t]]
             sd[y] = spread(pool, upper=False) or 1.0
         q = {y: float(np.quantile(V[y], vq)) for y in mu} if vol else {}
-        ys = sorted(mu)[-ref:]
+        ys = sorted(y for y in mu if y != live)[-ref:]
         m0 = float(np.mean([mu[y] for y in ys])); s0 = float(np.mean([sd[y] for y in ys]))
         q0 = float(np.mean([q[y] for y in ys])) if vol else None
         for x in G:
@@ -979,6 +1078,7 @@ def era_scale(S, rate, vol, value, reg, grp=lambda s: '', ref=10, vq=.9, row=Fal
             r = rate(x)
             if x['y'] not in mu or r is None: x['v'] = None; continue
             r2 = m0 + s0 * (r - mu[x['y']]) / sd[x['y']]
+            x['rp'] = round(100 + 25 * (r - mu[x['y']]) / sd[x['y']])     # the rate against that season's regulars, 100 + 25 SD
             x['v'] = (value(r2, vol(x) * q0 / q[x['y']], x) if row else value(r2, vol(x) * q0 / q[x['y']])) if vol else r2
         out[g or 'all'] = dict(mu=round(m0, 3), sd=round(s0, 3), q=None if q0 is None else round(q0, 1), ref=[ys[0], ys[-1]],
                                by={y: [round(mu[y], 3), round(sd[y], 3), round(q[y], 1) if vol else None] for y in sorted(mu)})
@@ -1160,8 +1260,8 @@ def teams_out(sp, rows, keys=('r', 'o', 'd')):
     return T
 
 
-def players_out(seasons, pk, car, src, pos=True, tm=True, est=None, career=None, abouts=('', ''), every=False):
-    P = player_lists(seasons, 'v', every=every)
+def players_out(seasons, pk, car, src, pos=True, tm=True, est=None, career=None, abouts=('', ''), every=False, also=()):
+    P = player_lists(seasons, 'v', every=every, also=also)
     if career is not None: P['career'] = career
     for L in (P['peak'], P['career']):
         for r in L: r['n'] = fixenc(r['n'])
@@ -1173,6 +1273,10 @@ def players_out(seasons, pk, car, src, pos=True, tm=True, est=None, career=None,
 def main():
     import datetime as dt
     snap = '--snap' in sys.argv
+    if '--stale' in sys.argv:    # the daily run (nba-xpm.yml): the seasons in progress move, so once a day is enough
+        try:
+            if json.load(open(OUT)).get('asof') == dt.date.today().isoformat(): print('all-time lists built today'); return
+        except (OSError, ValueError): pass
     res = {'asof': dt.date.today().isoformat(), 'top': TOP, 'perDec': PER_DEC}
     if snap:
         src = json.load(gzip.open(SNAP))
@@ -1222,17 +1326,26 @@ def main():
     import nba_xpm
     gsn = defaultdict(int)
     for r in src['nbaT']: gsn[r['y']] = max(gsn[r['y']], sum(r['wl'][:2]))
+    # the seasons in progress (Noah, Dec 18): on the peak lists beside the finished seasons, careers counting them to date
+    LV = dict(nba=nba_live(src), cbb=cbb_live(src), nhl=nhl_live(src), soccer=soccer_live(src))
+    if LV['nba']: gsn[LV['nba'][0]] = LV['nba'][1]
     for x in src['nbaS']: x['m82'] = x['mp'] * 82 / gsn[x['y']] if gsn.get(x['y']) else None
     ERA = {}
     ERA['nba'] = era_scale([x for x in src['nbaS'] if x['m82']], lambda x: x['raw'], lambda x: x['m82'],
-                           lambda r, m: nba_xpm.VORX_K * (r - nba_xpm.VORX_REP) * m / 48, reg=lambda x: x.get('reg'))
-    ERA['nhl'] = era_scale(src['nhlS'], lambda x: x['v'], None, None, reg=lambda x: x.get('reg'), grp=lambda x: 'G' if x.get('pos') == 'G' else 'S')
+                           lambda r, m: nba_xpm.VORX_K * (r - nba_xpm.VORX_REP) * m / 48, reg=lambda x: x.get('reg'),
+                           live=LV['nba'] and LV['nba'][0])
+    ERA['nhl'] = era_scale(src['nhlS'], lambda x: x['v'], None, None, reg=lambda x: x.get('reg'), grp=lambda x: 'G' if x.get('pos') == 'G' else 'S', live=LV['nhl'] and LV['nhl'][0])
     wpp = json.load(gzip.open(os.path.join(HERE, 'data', 'cbb_tabs_2026.json.gz')))['wfit']['wpp']
     import repl_levels as RL   # today's units: today's replacement line at his position (Nov 28 2026)
     ERA['cbb'] = era_scale(src['cbbS'], lambda x: x['raw'], lambda x: x['w'], lambda r, m, x: (r - RL.cbb_line(x.get('pos') or 'F')) * m / 40 * .68 * wpp,
-                           reg=lambda x: x['w'] >= 400, row=True)
+                           reg=lambda x: x['reg'] if 'reg' in x else x['w'] >= 400, row=True, live=LV['cbb'] and LV['cbb'][0])
     ERA['soccer'] = era_scale(src['soccerS'], lambda x: x['v'] / x['raw'] * 90 if x.get('raw') else None, lambda x: x['raw'] or 0,
-                              lambda r, m: r * m / 90, reg=lambda x: (x.get('raw') or 0) >= 900)
+                              lambda r, m: r * m / 90, reg=lambda x: x['reg'] if 'reg' in x else (x.get('raw') or 0) >= 900, live=LV['soccer'] and LV['soccer'][0])
+    for sp_, k_ in (('cbb', 'cbbS'), ('soccer', 'soccerS')):   # a live season's volume is scaled to a full one (a pace): careers count it to date
+        if LV[sp_]:
+            e = ERA[sp_]['all']; cf = e['by'][LV[sp_][0]][2] / e['q']
+            for x in src[k_]:
+                if x.get('live'): x['cf'] = min(1.0, cf)
     cs = cs2_players()
     ERA['cs2'] = era_scale(cs, lambda x: x['rate'], lambda x: x['w'], lambda r, m: r * m / 100, reg=lambda x: x['reg'])
     hk = hockey_prospect_seasons()
@@ -1244,7 +1357,7 @@ def main():
     nba_nom = [x for x in src['nbaS'] if not x['m82']]
     for x in nba_nom: x['v'] = None
     hf = src['nhlfit']
-    res['nba']['players'] = players_out(src['nbaS'], dict(l='VORA', t='wins over replacement on ARKPM: .030 x (ARKPM + 1.4) x MP / 48, per 82 games, in today\'s units', f='%.1f', rl='ARKPM', rt='ARKPM (DPM + BPM blend from 2009-10; BPM alone before)', rf='%.1f'),
+    res['nba']['players'] = players_out(src['nbaS'], dict(l='VORA', t='wins over replacement on ARKPM: .030 x (ARKPM + 1.4) x MP / 48, per 82 games, in today\'s units', f='%.1f', rl='ARKPM', rt='ARKPM (DPM + BPM blend from 2009-10; BPM alone before), as played; the list holds the top seasons by ARKPM among regulars (half the games, 12 minutes a game)', rf='%.1f'),
                                         dict(l='VORA', t='career VORA, each season per 82 games in today\'s units', f='%.0f', s=1, pl='Peak', pt='best season VORA per 82'),
                                         'Basketball Reference + databallr', est=f'before 1973-74 (no BPM): ARKPM from WS/48 and PER, fit on 1974-85 (r {nf["r"]:.2f})',
                                         abouts=('Regular season. ARKPM = DPM + BPM blend from 2009-10, BPM alone 1973-74 to 2008-09.', 'Regular season, 1951-52 on (minutes).'))
@@ -1254,7 +1367,7 @@ def main():
                                         'MoneyPuck + Hockey Reference', est=f"before {hf['first'] - 1}-{str(hf['first'])[2:]}: WAR from point shares (skaters r {hf['S']['r']:.2f}, goalies r {hf['G']['r']:.2f} on the seasons both have)",
                                         abouts=(f"NHL WAR from {hf['first'] - 1}-{str(hf['first'])[2:]}; earlier seasons est from point shares.", ''))
     res['nhl']['players']['fit'] = hf
-    res['cbb']['players'] = players_out(src['cbbS'], dict(l='VORA', t='wins over a replacement player at his position: (ARKPM - R) x minutes / 40 x .68 x wins a point (CBB VORA; R by position and season)', f='%.1f', rl='ARKPM', rt='ARKPM (rARKPM): box plus-minus on team totals that track wins', rf='%.1f'),
+    res['cbb']['players'] = players_out(src['cbbS'], dict(l='VORA', t='wins over a replacement player at his position: (ARKPM - R) x minutes / 40 x .68 x wins a point (CBB VORA; R by position and season)', f='%.1f', rl='ARKPM', rt='ARKPM (rARKPM): box plus-minus on team totals that track wins, as played; the list holds the top seasons by ARKPM among regulars (400+ minutes)', rf='%.1f'),
                                         dict(l='VORA', t='career VORA, D-I seasons 2007-08 on', f='%.1f', s=1, pl='Peak', pt='best season VORA'),
                                         'Barttorvik', pos=False)
     car, nfit = nfl_career(src['nflpk'], src['nflwav'])
@@ -1303,12 +1416,35 @@ def main():
     res['soccer']['players'] = players_out(src['soccerS'], dict(l='GAR', t='goals above replacement (soccer GAR), big-five leagues', f='%.1f', rl='Min', rt='minutes', rf='%.0f'),
                                            dict(l='GAR', t='career GAR, big-five seasons 2014-15 on', f='%.0f', s=1, pl='Peak', pt='best season GAR'), 'ESPN + FotMob',
                                            abouts=('Big-five league seasons 2014-15 on.', ''))
+    TRN = {(r.get('c'), r['y']): round(r['pr']) for r in src['nbaT'] if r.get('pr') is not None}
+    RP = lambda l, w: dict(k='rp', l=l, t=f"{w} against that season's regulars: 100 = average, +25 = one SD", f='%.0f')
+    XC = {'nba': ([RP('ARKPM+', 'ARKPM'), dict(k='vol', l='MP', t='minutes played', f='%.0f'), dict(k='tr', l='Tm Rtg+', t="his team's rating (SRS) against that season's league: 100 = average, +25 = one SD", f='%.0f')],
+                  [dict(k='cr', l='ARKPM', t='career ARKPM, minutes-weighted, as played', f='%+.1f'), dict(k='bx', l='Best', t='best season ARKPM among regulars', f='%+.1f'), dict(k='cw', l='MP', t='career minutes', f='%.0f')]),
+          'cbb': ([RP('ARKPM+', 'ARKPM'), dict(k='vol', l='Min', t='minutes played', f='%.0f')],
+                  [dict(k='cr', l='ARKPM', t='career ARKPM, minutes-weighted, as played', f='%+.1f'), dict(k='bx', l='Best', t='best season ARKPM, 400+ minutes', f='%+.1f'), dict(k='cw', l='Min', t='career minutes', f='%.0f')]),
+          'nhl': ([RP('WAR+', 'WAR per 82 (skaters and goalies apart)')], []),
+          'soccer': ([RP('GAR/90+', 'GAR a 90')], [dict(k='cr', l='GAR/90', t='career GAR a 90, as played', f='%+.2f'), dict(k='cw', l='Min', t='career minutes', f='%.0f')])}
     for sp_, k_ in (('nba', 'nbaS'), ('nhl', 'nhlS'), ('cbb', 'cbbS'), ('soccer', 'soccerS')):
         old_ = res[sp_]['players']
-        P_ = players_out(src[k_], old_['pk'], old_['car'], old_['src'], pos=old_['pos'], est=old_['estT'], abouts=(old_['peak_about'], old_['career_about']), every=True)
+        also = ()
+        for x in src[k_]:   # extra columns (Noah, Dec 18: a sortable table, more columns)
+            if sp_ == 'nba':
+                x['vol'] = x.get('mp'); x['cr'], x['cw'] = x.get('raw'), x.get('mp')
+                x['tr'] = TRN.get((x.get('tm'), x['y']))
+            elif sp_ == 'cbb': x['vol'] = round(x['w']) if x.get('w') else None; x['cr'], x['cw'] = x.get('raw'), x.get('w')
+            elif sp_ == 'soccer': x['cw'] = x.get('raw'); x['cr'] = x['v0'] / x['raw'] * 90 if x.get('raw') and x.get('v0') is not None else None
+        if sp_ in ('nba', 'cbb'):   # ARKPM: the top seasons among regulars join the list, so a sort by ARKPM ranks the real leaders
+            for x in src[k_]: x['xr'] = x['raw'] if x.get('v') is not None and (x['reg'] if 'reg' in x else x['w'] >= 400) else None
+            also = ('xr',)
+        P_ = players_out(src[k_], old_['pk'], old_['car'], old_['src'], pos=old_['pos'], est=old_['estT'], abouts=(old_['peak_about'], old_['career_about']), every=True, also=also)
         for kk in old_:
             if kk not in P_: P_[kk] = old_[kk]
         P_['era'] = ERA[sp_]; P_['drift'] = era_drift(src[k_]); P_['u'] = True
+        P_['xc'], P_['cc'] = XC[sp_]
+        if LV.get(sp_):
+            P_['to'] = max(P_['to'], LV[sp_][0])
+            P_['liveT'] = f"{LV[sp_][0] - 1}-{str(LV[sp_][0])[2:]} to date: {old_['pk']['l']} at his pace so far over a full season, the career sum counts the season to date"
+            P_['peak_about'] = (P_['peak_about'] + ' The season in progress is on the list at its pace so far.').strip()
         res[sp_]['players'] = P_
     soccer_sv_attach(res['soccer']['players'], src['soccerS'])
     res['cs2']['players'] = players_out(cs, dict(l='RAR', t="rounds won over a replacement player: ARKRWA over replacement x rounds / 100, in today's units (ARKRWA vs that year's players, rounds vs that year's load)", f='%.1f', rl='ARKRWA', rt="round win % added per round over that year's replacement level", rf='%+.2f'),

@@ -5128,13 +5128,20 @@ code, pre, kbd, samp, pre code, .highlight, .highlight pre, .highlight code {
 .lzf__body > .lzp__wait { grid-column: 1 / -1; }
 
 /* all-time tables (shortcode alltime.html): an empty cell drops out of the phone card */
-@media (max-width: 684px) { .alltime td.at-na { display: none !important; } .alltime td.at-first[data-l] { grid-column: 2; grid-row: 2; } }
+@media (max-width: 684px) { .alltime.cfbp td.at-na { display: none !important; } .alltime.cfbp td.at-first[data-l] { grid-column: 2; grid-row: 2; } }
 /* phone card: the key number's value bar sits under the digits (the card strips cell padding, so it ran through them),
    and a list with no team line (tennis) puts its first stat on the year's row instead of leaving that row empty */
 @media (max-width: 684px) {
-  .alltime td.cfbp__surplus.vz { padding-bottom: 7px !important; }
-  .alltime td.cfbp__surplus.vz::after { left: auto; right: 0; bottom: 0; width: calc(100% * var(--vz, 0)); width: round(up, calc(100% * var(--vz, 0)), 6px); min-width: 6px; }
-  .alltime td.cfbp__role + td[data-l]:not(.at-na) { grid-column: 2; grid-row: 2; align-self: end; }
+  .alltime.cfbp td.cfbp__surplus.vz { padding-bottom: 7px !important; }
+  .alltime.cfbp td.cfbp__surplus.vz::after { left: auto; right: 0; bottom: 0; width: calc(100% * var(--vz, 0)); width: round(up, calc(100% * var(--vz, 0)), 6px); min-width: 6px; }
+  .alltime.cfbp td.cfbp__role + td[data-l]:not(.at-na) { grid-column: 2; grid-row: 2; align-self: end; }
+}
+
+/* all-time players (Noah, Dec 18 2026): a scrolling table, every header sorts, the name pinned on phones in a compact cell */
+@media (max-width: 684px) {
+  .alltime--p td:nth-child(2) { white-space: normal; min-width: 34vw; max-width: 40vw; font-size: 0.85em; line-height: 1.15; }
+  .alltime--p td:nth-child(2) .pxframe--row { display: none; }
+  .alltime--p td { padding-top: 3px; padding-bottom: 3px; }
 }
 
 /* ------------------------------------------------------------------
