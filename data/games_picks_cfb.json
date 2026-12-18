@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-18T18:58:24Z",
+ "asof": "2026-12-18T19:23:16Z",
  "recenter": {
-  "week": 1.07
+  "week": 1.06
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-18",
-  "ageH": -5.0,
+  "ageH": -4.6,
   "stale": false
  },
  "picks": [],
@@ -300,11 +300,11 @@
    "away": "Stanford",
    "mk": "total",
    "side": "under",
-   "line": 66.5,
-   "price": -116.0,
-   "edge": 8.9,
+   "line": 67.5,
+   "price": -126.0,
+   "edge": 9.9,
    "x": 8.0,
-   "why": "no edge at -116",
+   "why": "no edge at -126",
    "m": 2.6,
    "tm": 57.6
   },
@@ -421,6 +421,22 @@
    "tm": 59.0
   },
   {
+   "id": "401874295",
+   "sport": "cfb",
+   "kick": "2026-12-19T01:00:00.000Z",
+   "home": "BYU",
+   "away": "Indiana",
+   "mk": "total",
+   "side": "over",
+   "line": 43.5,
+   "price": -121.0,
+   "edge": 1.5,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
+   "m": -1.3,
+   "tm": 45.0
+  },
+  {
    "id": "401915453",
    "sport": "cfb",
    "kick": "2026-12-28T22:00:00.000Z",
@@ -485,22 +501,6 @@
    "tm": 45.7
   },
   {
-   "id": "401874295",
-   "sport": "cfb",
-   "kick": "2026-12-19T01:00:00.000Z",
-   "home": "BYU",
-   "away": "Indiana",
-   "mk": "total",
-   "side": "over",
-   "line": 44.5,
-   "price": -121.0,
-   "edge": 0.5,
-   "x": 7.5,
-   "why": "edge under 7.5 (side: over)",
-   "m": -1.3,
-   "tm": 45.0
-  },
-  {
    "id": "401874433",
    "sport": "cfb",
    "kick": "2027-01-02T20:30:00.000Z",
@@ -525,7 +525,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -126.0,
+   "price": -123.0,
    "edge": 11.7,
    "x": null,
    "why": "spread market off",
@@ -681,9 +681,9 @@
   "401874295": {
    "mk": "total",
    "side": "over",
-   "line": 44.5,
+   "line": 43.5,
    "price": -121.0,
-   "edge": 0.5,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "BYU",
@@ -754,7 +754,7 @@
    "mk": "spread",
    "side": "home",
    "line": 17.5,
-   "price": -112.0,
+   "price": -109.0,
    "edge": 0.6,
    "ev": null,
    "units": 0.0,
@@ -874,7 +874,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -126.0,
+   "price": -123.0,
    "edge": 11.7,
    "ev": null,
    "units": 0.0,
@@ -981,9 +981,9 @@
   "401915245": {
    "mk": "total",
    "side": "under",
-   "line": 66.5,
-   "price": -116.0,
-   "edge": 8.9,
+   "line": 67.5,
+   "price": -126.0,
+   "edge": 9.9,
    "ev": null,
    "units": 0.0,
    "home": "Oregon State",
@@ -1151,7 +1151,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 35180,
+  "snapshots": 35185,
   "buckets": [
    {
     "when": "24h+",
@@ -1182,12 +1182,12 @@
    },
    {
     "when": "<1h",
-    "clvN": 93,
-    "clvRet": -0.0715,
-    "clvT": -12.08,
+    "clvN": 94,
+    "clvRet": -0.0713,
+    "clvT": -12.17,
     "clv": -0.05,
-    "beat": 0.022,
-    "still": 0.892
+    "beat": 0.021,
+    "still": 0.894
    }
   ]
  },
@@ -5934,7 +5934,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-18T18:58:24Z",
+ "checked": "2026-12-18T19:23:16Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
