@@ -53,8 +53,8 @@ M_tp: the forward Thunderpick archive (`scripts/data/odds_tp`, since Oct 28 2026
 
 ## 1NT / ESEA
 
-Conditional: only if C_tprior or P1_tp passes, the same teammate prior is tested once on the ESEA RWA (tune S54-S57, held S58-S59 match log loss, t by match day, .025).
+Conditional: only if C_tprior or P1_tp passes, the same teammate prior is tested once on the ESEA ARKRWA (tune S54-S57, held S58-S59 match log loss, t by match day, .025).
 
 ## Not retested (failed before)
 
-Team-name Elo, roster continuity, inactivity decay, staleness terms, temperatures, top-50 fixed slope, expanding or trailing refits, roster-change shrink, LAN terms, Kalman, map-scale, lineup-unit RWA, tier weights and decay grids in the player rating, badges, per-stat FV drivers, two-part prospect target.
+Team-name Elo, roster continuity, inactivity decay, staleness terms, temperatures, top-50 fixed slope, expanding or trailing refits, roster-change shrink, LAN terms, Kalman, map-scale, lineup-unit ARKRWA, tier weights and decay grids in the player rating, badges, per-stat FV drivers, two-part prospect target.

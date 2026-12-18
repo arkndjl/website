@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R2 (prereg.md, round 2): last season's rARKPM and VORX (season-only value) beside the model prior in a returner
+"""R2 (prereg.md, round 2): last season's rARKPM and VORA (season-only value) beside the model prior in a returner
 projection of next-season rARKPM. Reduced harness on scripts/data/cbb_xpm_hist.json.gz + the kit's teams and minute shares.
 Downstream score: next-season team R2 of the returners' minutes-weighted projection.  -> r2.json"""
 import csv, json, math, os, sys

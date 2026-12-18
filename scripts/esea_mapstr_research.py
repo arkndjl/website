@@ -6,13 +6,13 @@ current-season opponent map pool vs the 90-day habit counts. Walk-forward on ESE
     python3 scripts/esea_mapstr_research.py      # research/esea_matches.json.gz -> data/esea_mapstr_research.json (~5 min)
 
 Target A, map win: every league map played (Bo1 + Bo3 maps), both sides priced by the page's live five rule.
-  base     logit = b0 x RWA gap (shipped weekly walk-forward RWA, the page's match model)
+  base     logit = b0 x ARKRWA gap (shipped weekly walk-forward ARKRWA, the page's match model)
   life     + the shipped map term: five-man mean lifetime FACEIT map deviation (later league maps taken back out), x 1.18
   team     + the team's map residual: decayed mean of (won - base p) on this map, shrunk by k maps, minus its all-map
            residual; current-season maps weigh S times older ones; half-life h days
   teamrd   the same on round share (round differential) residuals
-  rwa      + the five's RWA by map: each player's decayed rounds-weighted RWA on this map shrunk by k rounds toward
-           his all-map RWA, minus it; summed over the five (same h, S grid)
+  rwa      + the five's ARKRWA by map: each player's decayed rounds-weighted ARKRWA on this map shrunk by k rounds toward
+           his all-map ARKRWA, minus it; summed over the five (same h, S grid)
   Coefficients and (h, S, k) are fit on S54-S57; S58-S59 held; log loss of the played map, paired by match day.
 Target B, decider (Bo1): the played map among the pool. Shipped = tree mix (HABIT_W .9 on 90-day counts, minimax on
   lifetime edges) + .85 softmax on 90-day shares (scripts/esea_veto_research.py E3). Candidate swaps the shares and
@@ -111,7 +111,7 @@ def main():
     d, ms = SR.load()
     SR.predicted_fives(ms)
     PM = d['playerMaps']
-    # ---- base: the shipped RWA gap (weekly walk-forward)
+    # ---- base: the shipped ARKRWA gap (weekly walk-forward)
     M = R.Maps(ms)
     fitp = json.load(open(R.OUT))['params']
     tune_g = (M.gseason >= 53) & (M.gseason <= R.TUNE[1])

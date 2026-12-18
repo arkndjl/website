@@ -10,7 +10,7 @@ Rookies = the rookie board's rows (scripts/rookies.py: first season on the ARKPM
 season age (Feb 1).
 Targets, seasons +1..+3:
     fx    minutes-weighted ARKPM, shrunk toward -2 (the rookie prior) with 1,000 minutes, so washouts sit near -2
-    fv    VORX summed (0 in a season off the board)
+    fv    VORA summed (0 in a season off the board)
 Forms (fit leave-one-class-out, scored on the held-out class):
     raw     T ~ a + b x
     lin     T ~ a + b x + c age          ->  aARKPM = x + (c / b)(age - 21)
@@ -65,7 +65,7 @@ def load():
             mp = sum(f['mp'] for f in fut if f and f.get('xpm') is not None)
             num = sum(f['xpm'] * f['mp'] for f in fut if f and f.get('xpm') is not None)
             fx = (num - 2.0 * 1000) / (mp + 1000)
-            fv = sum(f.get('vorx0', f['vorx']) for f in fut if f and f.get('vorx') is not None)   # box-blend VORX, the target the fit was made on
+            fv = sum(f.get('vorx0', f['vorx']) for f in fut if f and f.get('vorx') is not None)   # box-blend VORA, the target the fit was made on
             import nba_xpm as XP    # the Oct 31 role shrink the build feeds the fit (rookies.py role_sxpm); the file's sxpm is pARKPM since Nov 24
             rows.append((S, XP.role_sxpm(p, D[S]['games']), p['age'], p['mp'], fx, fv, pid, p['xpm'], D[S]['games']))
     return rows

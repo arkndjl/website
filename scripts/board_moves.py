@@ -50,14 +50,14 @@ def _num(v):
 # `wr`, their rank by w0 among the board's rows (the rank change = wr - rk)
 BOARDS = {
     'cbb': ('static/data/cbb-all.json', [((), ('name', 'team'), 'fv')]),
-    'nfl': ('static/data/nfl-war.json', [(('players',), 'id', 'xv')]),          # the board's lead (XV; WAA until Nov 26 2026)
+    'nfl': ('static/data/nfl-war.json', [(('players',), 'id', 'xv')]),          # the board's lead (ARKV; WAA until Nov 26 2026)
     'nba': ('static/data/nba-xpm/20*.json', [(('players',), 'id', 'vorx')]),
     'nhl': ('static/data/nhl-war/20*.json', [(('players',), 'id', 'war')]),
     # the soccer stats view's other rows: the 13 other leagues and FotMob's big-five rows (shown while Understat trails)
     'soccerm': ('static/data/soccer-more/20*.json', [(('players',), 'p', '_nx90')]),
     'soccerb': ('static/data/soccer-more/b20*.json', [(('players',), 'p', '_nx90')]),
     'nbaproj': ('static/data/nba-proj.json', [(('players',), 'id', 'pxpm')]),    # the NBA board's ARKPM (proj) and 3Y views
-    'soccer': ('static/data/soccer-war/20*.json', [(('players',), ('p', 'team'), 'svar')]),   # by club too: a player who moved has a row a club   # the board's lead (SVAR; GAR until Nov 26 2026)
+    'soccer': ('static/data/soccer-war/20*.json', [(('players',), ('p', 'team'), 'svar')]),   # by club too: a player who moved has a row a club   # the board's lead (ARKSVAR; GAR until Nov 26 2026)
     'hockey': ('data/hockey.json', [(('board',), 'name', 'fv'), (('pipe',), 'id', 'fv')]),
     'soccerp': ('data/soccer_prospects.json', [(('board',), 'id', 'fv')]),
     'tennisp': ('data/tennis_prospects.json', [(('atp', 'board'), 'id', 'fv'), (('wta', 'board'), 'id', 'fv')]),
@@ -89,7 +89,7 @@ def _positions(board, d):
 
 
 def _nfl_xvp(d):
-    """XV per 17 team games as the page works it out (nflwar.html): XV x the team's WAR/17 over WAR ratio"""
+    """ARKV per 17 team games as the page works it out (nflwar.html): ARKV x the team's WAR/17 over WAR ratio"""
     t17 = {}
     for r in d.get('players') or []:
         if r.get('war') and r.get('pace') is not None and abs(r['war']) > .1:

@@ -15,7 +15,7 @@ season is predicted by pairs whose two-season target was complete before it; sco
 errors, t). Coefficients shipped are the full-sample fit.
 
   nba     static/data/nba-xpm/ (the grade is pARKPM, the target ARKPM; age in years)
-  nhl     static/data/nhl-war/ (HPM; age in years)
+  nhl     static/data/nhl-war/ (ARKHPM; age in years)
   soccer  static/data/soccer-war/ (GAR a 90; age from the Transfermarkt birth dates, scripts/data/soccer_mv_link)
   cbb     the CBB research seasons (BPM, which the history has; the age gap is the class gap, Fr 1 .. Sr 4, the
           only age the college boards carry for everyone). Departures dominate: a senior starter is gone next season.

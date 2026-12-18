@@ -18,7 +18,7 @@ NBA     ESPN's depth charts (PG, SG, SF, PF, C). Starter = first at each slot; a
         (NBA_W) shrunk to NBA_REPL with NBA_K minutes. A backup needs NBA_MIN minutes (over the three seasons).
 NHL     ESPN's depth charts, even strength only (C, LW, RW, LD, RD, G; the power-play and penalty-kill units are
         skipped). Starter = first at each slot (the first-line player, the starting goalie); 2nd and 3rd names are the
-        second and third lines and the backup goalie. The grade is HPM (static/data/nhl-war/, goals a 60 above average):
+        second and third lines and the backup goalie. The grade is ARKHPM (static/data/nhl-war/, goals a 60 above average):
         this season's minutes, last season's at half weight and the one before at a quarter, shrunk to the position's
         replacement level with NHL_K weighted minutes (goalies NHL_KG). A backup needs NHL_MIN minutes.
 CBB     No college depth charts, so the order is minutes: this season's minutes a game once a player has a line
@@ -47,7 +47,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import names as NM
-from nba_xpm import VORX_REP  # replacement ARKPM (VORX), the NBA shrink target
+from nba_xpm import VORX_REP  # replacement ARKPM (VORA), the NBA shrink target
 
 PROJ_MIN = os.path.join(HERE, 'data', 'cbb_proj_min.json')
 ESPN = 'https://site.api.espn.com/apis/site/v2/sports'
@@ -56,7 +56,7 @@ NFL_K, NFL_MIN = 300, 50
 NBA_K, NBA_REPL, NBA_MIN, NBA_W = 500, VORX_REP, 50, (1.0, 0.5, 0.25)
 NHL_K, NHL_KG, NHL_MIN, NHL_W = 600, 1500, 100, (1.0, 0.5, 0.25)
 # xGap's second gap (scripts/backup_age_fit.py, Nov 27 2026): Marcel GAR a 60, seasons at 1 / .7 / .5, shrunk to
-# replacement (0) with 1,600 minutes. The grade stays HPM (HPM says who plays; Marcel WAR adds what he produced)
+# replacement (0) with 1,600 minutes. The grade stays ARKHPM (ARKHPM says who plays; Marcel WAR adds what he produced)
 NHL_MW, NHL_MK = (1.0, 0.7, 0.5), 1600.0
 CBB_K, CBB_REPL, CBB_MIN, CBB_GAP, CBB_W = 240, -6.0, 60, 1.0, (1.0, 0.5)
 NFL_SKIP = {'pk', 'p', 'h', 'pr', 'kr', 'ls'}
@@ -431,7 +431,7 @@ def nhl():
     for r in rows:
         r['logo'] = f"/img/nhl/{r['team'].lower()}.png"
     grp_of = lambda slot: 'G' if slot == 'g' else 'D' if slot in ('ld', 'rd') else 'F'
-    write_depth('nhl', {'season': cur['season'], 'label': cur['label'], 'asof': cur['asof'][:10], 'grade': 'HPM', 'use': 'TOI',
+    write_depth('nhl', {'season': cur['season'], 'label': cur['label'], 'asof': cur['asof'][:10], 'grade': 'ARKHPM', 'use': 'TOI',
                         'fmt': 2, 'min': NHL_MIN, 'k': NHL_K},
                 espn_depth_teams(charts, lambda nm, t, slot: grade(nm, t, grp_of(slot)), N.team,
                                  [('forwards', [('lw', 'LW'), ('c', 'C'), ('rw', 'RW')]), ('defense', [('ld', 'LD'), ('rd', 'RD')]),

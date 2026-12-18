@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""The ESEA RWA changes of Nov 30 2026 on the pro rating (prereg.md, cross test) -> data/rwa_ark_research.json "cs2"."""
+"""The ESEA ARKRWA changes of Nov 30 2026 on the pro rating (prereg.md, cross test) -> data/rwa_ark_research.json "cs2"."""
 import json
 import math
 import os

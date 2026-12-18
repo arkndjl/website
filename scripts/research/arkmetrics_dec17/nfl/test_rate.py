@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ARKMETRICS NFL (Dec 17 2026), D1, P1 and P2 of prereg.md, on the Nov 24 audit's harness and board replays.
-    D1  XV a 60 snaps over the average regular against rXP/60: held-out describe (weeks 1-9 -> weeks 10+ team points)
-    P1  pXP/60 by component: the shipped form on the AV part and on the XV part, then .6 / .4
+    D1  ARKV a 60 snaps over the average regular against rXP/60: held-out describe (weeks 1-9 -> weeks 10+ team points)
+    P1  pXP/60 by component: the shipped form on the AV part and on the ARKV part, then .6 / .4
     P2  pXP/60 season weights by group
 Needs: python3 scripts/nfl_xv.py --prep; scripts/research/metric_audit_nov24/nfl/prep.py and sv_prep.py (scripts/.cache/nfl).
     python3 scripts/research/arkmetrics_dec17/nfl/test_rate.py   -> results_rate.json"""
@@ -27,7 +27,7 @@ def tstat(d, w=None):
 
 # ------------------------------------------------------------------ D1
 def with_parts(U, teams=None):
-    """adds xvr (XV over the average regular) and avr (AV WAR over it); the *_q twins only on rows qualified in the capture"""
+    """adds xvr (ARKV over the average regular) and avr (AV WAR over it); the *_q twins only on rows qualified in the capture"""
     for pid, t, sh, m, g, sub, sn in U:
         if g == 'ST':
             continue
@@ -74,7 +74,7 @@ def d1():
 
 # ------------------------------------------------------------------ component rate rows
 def comp_rows(y):
-    """{pfr: row} for the AV part and the XV part of season y's rate (XV on weights fit without y; no XV = the AV part)"""
+    """{pfr: row} for the AV part and the ARKV part of season y's rate (ARKV on weights fit without y; no ARKV = the AV part)"""
     acc = {}
     for pid, t, sh, m, g, sub, sn in A.units(y, 'full', (y,)):
         if g == 'ST':
@@ -122,7 +122,7 @@ def p12():
     DA, DX = {}, {}
     for y in HIST:
         DA[y], DX[y] = comp_rows(y)
-    # the identity the candidate rests on: rXP = .6 AV part + .4 XV part
+    # the identity the candidate rests on: rXP = .6 AV part + .4 ARKV part
     chk = max(abs(DB[y][p]['pts'] - (.6 * DA[y][p]['pts'] + (.4 * DX[y][p]['pts'] if y >= 2018 else .4 * DA[y][p]['pts']))) for y in HIST for p in DB[y])
     print('identity max abs diff (points)', round(chk, 6), flush=True)
     T = HIST[:-1]
@@ -155,9 +155,9 @@ def p12():
                 'bySeason': {str(y): [round(wm(e0, ssn == y), 4), round(wm(e, ssn == y), 4)] for y in T}}
     out = {'n': len(rows), 'identity': round(chk, 6), 'P1': summ(e1), 'P2': summ(e2),
            'picks': {k: {str(y): v for y, v in d.items()} for k, d in picks.items()}}
-    # year-to-year reliability of each rate, players qualified in both seasons (2018 on: the XV seasons)
+    # year-to-year reliability of each rate, players qualified in both seasons (2018 on: the ARKV seasons)
     rel = {}
-    for name, D in (('rXP/60', DB), ('XV rate', DX), ('AV rate', DA)):
+    for name, D in (('rXP/60', DB), ('ARKV rate', DX), ('AV rate', DA)):
         xs, ys_, ws, byg = [], [], [], defaultdict(lambda: ([], [], []))
         for y in range(2018, 2025):
             for pid, r in D[y].items():

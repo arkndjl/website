@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""1NT RWA (Nov 3 2026): round win % added per round for ESEA league players, the pro CS2 rating
+"""1NT ARKRWA (Nov 3 2026): round win % added per round for ESEA league players, the pro CS2 rating
 (scripts/cs2_players.py) ported to FACEIT box lines, and its test against the shipped player Elo.
 
     python3 scripts/esea_rwa_research.py           # reads research/esea_matches.json.gz -> data/esea_rwa_fit.json (~15 min)
@@ -9,7 +9,7 @@
                                                    # esea_standin_research.py; actual = the five who played)
     --out FILE                                     # write somewhere else
 
-RWA:
+ARKRWA:
   1. Stat weights: a team's round share on a map regressed on the sum of its five per-round lines (kills, deaths,
      assists, ADR, multi-kill rounds, opening kills, opening deaths, clutch wins, utility damage, enemies flashed),
      fit on the tune seasons. FACEIT has no KAST, trades or round-by-round data; MVPs are left out (they go to
@@ -345,7 +345,7 @@ def main():
         ok = (out[0][1] >= 300) & (out[1][1] >= 300)
         rel[name] = {'r': round(float(np.corrcoef(out[0][0][ok], out[1][0][ok])[0, 1]), 3), 'players': int(ok.sum())}
     res['split_half'] = rel
-    # the page's own S59 preview inputs (data/esea.json history, as in the C2 test): does RWA add to elo/talent + pelo?
+    # the page's own S59 preview inputs (data/esea.json history, as in the C2 test): does ARKRWA add to elo/talent + pelo?
     snaps = SR.snapshots()
     live = []
     for m in ms:

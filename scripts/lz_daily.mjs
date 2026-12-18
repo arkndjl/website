@@ -6,7 +6,7 @@
 //
 // Per day:
 //   games  one line a map: the box score line plus 3K / 4K / ace rounds, opening duels won-lost, clutches won
-//   avg    K, D, A, HS%, RWA and Rating as plain means a game; ADR and KPR by rounds; K/D from the totals
+//   avg    K, D, A, HS%, ARKRWA and Rating as plain means a game; ADR and KPR by rounds; K/D from the totals
 //   base   the same numbers over the BASE_N games before the day's first one (point in time; under BASE_MIN = none)
 //   vs     day minus base, and z = the gap over the base's game-to-game SD / sqrt(games that day)
 //   plus   Entry+, Duel+, Multi+, Clutch+, Util+ and Surv+ on the day's rounds against the league baseline
@@ -16,7 +16,7 @@
 //          kept each run the number moves), on days with a FACEIT game; pr = Premier rating the same way
 //   lg     his league maps of the day against his league maps before, and each series as one result (opponent, W/L, score)
 //   pug    his PUGs of the day against his PUGs before
-//   maps   the day by map, with his RWA on that map over the games before the day (3 or more)
+//   maps   the day by map, with his ARKRWA on that map over the games before the day (3 or more)
 //   hl     counts for the chips: aces, 4Ks, 3Ks, clutches, opening duels, team MVPs (best ARK Rating on his five), best game
 //
 // node scripts/lz_daily.mjs          writes data/lz_daily.json
@@ -160,7 +160,7 @@ function test() {
   assert(o.days[0].day === '2026-11-11' && o.days[1].day === '2026-11-10', 'newest day first');
   const x = D['2026-11-10'];
   assert(x && x.n === 2 && x.w === 1 && x.l === 1, 'a 2 AM game stays on the evening before');
-  assert(x.avg.kd === 1 && x.avg.rwa === 0 && x.avg.kpr === r2(30 / 41), 'K/D and KPR from totals, RWA a plain mean');
+  assert(x.avg.kd === 1 && x.avg.rwa === 0 && x.avg.kpr === r2(30 / 41), 'K/D and KPR from totals, ARKRWA a plain mean');
   assert(x.avg.adr === r1((100 * 20 + 60 * 21) / 41), 'ADR by rounds');
   assert(x.base && x.base.n === 8 && x.base.rwa === 0 && x.base.adr === 80, 'baseline = the games before the day');
   assert(x.vs.adr.d === r1(x.avg.adr - 80) && x.vs.rwa.d === 0 && x.vs.rwa.z === 0, 'day minus baseline');

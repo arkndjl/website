@@ -71,15 +71,15 @@ DEFAULT = {'START': 1500.0, 'KC': 250.0, 'KO': 5.0, 'KS': 0.4, 'SW': 0.5, 'RET':
 # (meetings + 4)), CN matches in the last 30 days / 5 (match play and form). CM market memory: the mean of the player's
 # last 8 closing lines minus the model's chance (logits, 120 days, shrunk by 3) from the feed's no-vig closes (2025+);
 # it predicts the open-to-close move beside the model (2026 held out t 5.8) and lifts held-out pick CLV
-# CP points added (pPA gap / 10) and CW WAR a match (52 weeks, shrunk by 10 matches), A minus B: player value terms
+# CP points added (pARKPA gap / 10) and CW WAR a match (52 weeks, shrunk by 10 matches), A minus B: player value terms
 # (scripts/tennis_value_research.py, pre-registered, Holm over 5): each alone held 2023-26 log loss -3.5e-4 (t -2.5 /
 # -2.3 by tournament), tune 2012-22 -1.2 / -1.7e-4. Only CP is in the blend (ALL)
 CTX = ('CR', 'CA', 'CH', 'CN', 'CM', 'CP', 'CW')
 # player value (Nov 14 2026, scripts/tennis_value_research.py):
-#   PA   points won over what an average player (serve and return ratings 0) wins against the same opponent, both
-#        sides of the ball. rPA = 100 x sum PA / points, last 52 weeks; pPA = the same with each match weighted
+#   ARKPA   points won over what an average player (serve and return ratings 0) wins against the same opponent, both
+#        sides of the ball. rARKPA = 100 x sum ARKPA / points, last 52 weeks; pARKPA = the same with each match weighted
 #        .5 ** (days ago / PA_H), shrunk by PA_K points (H, K picked leaving each year out 2011-26, 16/16 the same).
-#        Next 52 weeks' rPA (1,000+ points), held out by year: MSE 3.76 vs raw 4.37 (t -12.5) and the Kalman serve +
+#        Next 52 weeks' rARKPA (1,000+ points), held out by year: MSE 3.76 vs raw 4.37 (t -12.5) and the Kalman serve +
 #        return ratings 4.80 (t -19.1), 16/16 years
 #   WAR  wins minus P(a replacement player beats the same opponents): Elo with the surface blend, replacement = the
 #        median pre-match Elo of players ranked 101-150 at their matches since 2005 (repl_elo; REPL_ATP / REPL_WTA in
@@ -294,10 +294,10 @@ class Model:
         self.h2h = {}          # (a, b) -> a's wins over b
         self.mres = {}         # pid -> last 8 (day, close minus model in logits, the player's side)
         self.born = {}         # pid -> birth day number, from the bios
-        self.pa = {}           # pid -> [decayed points added, decayed points, day] (pPA)
+        self.pa = {}           # pid -> [decayed points added, decayed points, day] (pARKPA)
         self.wq = {}           # pid -> [(day, won - replacement chance, level weight)] for 52 weeks (WAR)
         self.pq = {}           # pid -> [(day, points added, points, serve side, serve points, return side, return points)]
-                               # for 52 weeks (rPA and its two sides)
+                               # for 52 weeks (rARKPA and its two sides)
         self.pas = {}          # pid -> [serve points added, serve points, return points added, return points, day], decayed
         self.set_bios()
 
@@ -336,7 +336,7 @@ class Model:
         return x
 
     def ppa(self, pid, day):
-        """pPA: points added a 100 points, decayed and shrunk (0 = serve and return ratings 0)"""
+        """pARKPA: points added a 100 points, decayed and shrunk (0 = serve and return ratings 0)"""
         x = self._pa(pid, day)
         return 100 * x[0] / (x[1] + PA_K)
 
@@ -348,7 +348,7 @@ class Model:
         return q
 
     def rpa(self, pid, day, k=PA_K):
-        """rPA: points added a 100 points, the 52 weeks to day, shrunk by k points (None without statistics).
+        """rARKPA: points added a 100 points, the 52 weeks to day, shrunk by k points (None without statistics).
         Shrunk by PA_K (Nov 24 2026, scripts/research/metric_audit_nov24/tennis, pre-registered): same-season held-out
         half of tour matches, McFadden R2 .128 -> .135 (log loss -50e-4, t -9.8 by tournament, 15/15 seasons, Holm
         p < .001); next-season r .72 -> .83. k=0 is the raw rate"""
@@ -359,8 +359,8 @@ class Model:
         return 100 * sum(x[1] for x in a) / (n + k) if n else None
 
     def pside(self, pid, day):
-        """the two sides of pPA: (serve points added a 100 serve points, return points added a 100 return points), each
-        match weighted like pPA (half-life PA_H) and each side shrunk by half of PA_K. SPW+ / RPW+ / xHold / xBreak read
+        """the two sides of pARKPA: (serve points added a 100 serve points, return points added a 100 return points), each
+        match weighted like pARKPA (half-life PA_H) and each side shrunk by half of PA_K. SPW+ / RPW+ / xHold / xBreak read
         these (Dec 17 2026, scripts/research/arkmetrics_dec17/tennis, pre-registered): Dec 31 sides -> next season's serve
         points in tour-level matches, log loss a point .66336 (the Kalman serve and return ratings, which they read
         before) -> .66287, t -20.2 by tournament, 15/15 seasons; next-season r .76 / .70 -> .91 / .88"""
@@ -370,7 +370,7 @@ class Model:
         return 100 * x[0] * f / (x[1] * f + PA_K / 2), 100 * x[2] * f / (x[3] * f + PA_K / 2)
 
     def rside(self, pid, day):
-        """the two sides of rPA: serve and return points added a 100 points of the side, the 52 weeks to day, each
+        """the two sides of rARKPA: serve and return points added a 100 points of the side, the 52 weeks to day, each
         shrunk by half of PA_K (None without statistics). Same-season held-out half of tour matches (same study): log
         loss a serve point .66391 (raw SPW and RPW) -> .66293, t -20.6 by tournament, 15/15 seasons"""
         a = [x for x in self.pq.get(pid, []) if x[0] >= day - 364]
@@ -382,12 +382,12 @@ class Model:
         """wins above replacement, the 52 weeks to day, each match's credit weighted by level (lvw: Futures / ITF x0.5,
         Challenger / WTA 125, qualifying and team events x0.85). Nov 24 2026 (scripts/research/metric_audit_nov24/tennis,
         pre-registered): Dec 31 WAR -> next season's tour-level matches, McFadden R2 .083 -> .085 (log loss -14e-4, t -6.9
-        by tournament, 13/15 seasons, Holm p < .001), next-season r .808 -> .814. SV keeps the unweighted credit (the same
+        by tournament, 13/15 seasons, Holm p < .001), next-season r .808 -> .814. ARKSV keeps the unweighted credit (the same
         weights made it less descriptive of the same season held out: t +2.7)"""
         return sum(v * w for _, v, w in self._wq(pid, day))
 
     def sv(self, pid, day, d0):
-        """SV: season WAR, the calendar year to date (d0 = Jan 1's day number). Split-half r .81 ATP / .82 WTA (odd vs
+        """ARKSV: season WAR, the calendar year to date (d0 = Jan 1's day number). Split-half r .81 ATP / .82 WTA (odd vs
         even matches, 30+ in a season, 2015-25), next season r .85 / .84 (scripts/research/port_nov23/tennis_cs/)"""
         return sum(v for d, v, _ in self._wq(pid, day) if d >= d0)
 
@@ -396,7 +396,7 @@ class Model:
         return sum(v for _, v, _ in q) / (len(q) + 10)
 
     def value_update(self, r, day):
-        """PA and WAR from a finished match, before the ratings move"""
+        """ARKPA and WAR from a finished match, before the ratings move"""
         d, tour, lv, sf, rd, bo, tid, w, l, score, ws, ls = r[:12]
         sw = self.P['SW']
         ew, el = self._e(w), self._e(l)
@@ -523,7 +523,7 @@ class Model:
         pp = self.pts_p(a, b, tour, sf, day, bo)
         gx = self.games_x(a, b, sf)
         if not match:
-            # the player's own terms only: the match blend's ratings and its points-added term CP (pPA, a player rating),
+            # the player's own terms only: the match blend's ratings and its points-added term CP (pARKPA, a player rating),
             # the match-context terms left out. Nov 24 2026 (scripts/research/metric_audit_nov24/tennis, pre-registered):
             # Dec 31 ARK -> next season's tour-level matches, McFadden R2 .105 -> .107 (log loss -14e-4, t -8.7 by
             # tournament, 14/15 seasons, Holm p < .001), next-season r .880 -> .898. Before: ratings alone at their own
@@ -545,7 +545,7 @@ class Model:
         self.elo[ref] = [sum(self.elo[p][0] for p in top) / n, 999, {s: [sum(self.elo[p][2][s][0] for p in top) / n, 999] for s in SURFS}]
         self.pt[ref] = [sum(self._pt(p, day)[0] for p in top) / n, 0.0, sum(self._pt(p, day)[2] for p in top) / n, 0.0, day]
         self.gr[ref] = [sum(self._g(p)[0] for p in top) / n, 999, {s: [sum(self._g(p)[2][s][0] for p in top) / n, 999] for s in SURFS}]
-        mp = sum(self.ppa(p, day) for p in top) / n       # pPA of the reference: the top 50's mean (decay keeps the ratio)
+        mp = sum(self.ppa(p, day) for p in top) / n       # pARKPA of the reference: the top 50's mean (decay keeps the ratio)
         self.pa[ref] = [mp / 100 * 1e9, 1e9 - PA_K, day]
         return ref
 
@@ -1166,7 +1166,7 @@ def build(rows, players, tn):
         bdg = TB.assign(bv, bn, [d for d in TB.passed('pro', tour) if d['key'] in bv], np.arange(len(rowsout)) < 300)
         for r, b in zip(rowsout, bdg):
             if b: r['bdg'] = b
-        # serve / return against the average top-100 player: the two sides of pPA (Model.pside), each over the top
+        # serve / return against the average top-100 player: the two sides of pARKPA (Model.pside), each over the top
         # 100's mean. The level they sit on is the ratings' serve point between two average top-100 players on a hard
         # court (the Kalman serve and return means), and xHold / xBreak run base + SPW+ and base - RPW+ through the game
         # chain. rspw / rrpw: the same two sides over the last 52 weeks only (Model.rside), for the descriptive columns
@@ -1185,7 +1185,7 @@ def build(rows, players, tn):
             r['xbrk'] = round(100 * (1 - p_game(min(max(base - (ps[1] - cr_) / 100, 0.01), 0.99))), 1)
             r['rspw'] = round(v[0] - ds, 1) if v is not None and r['sm'] else None
             r['rrpw'] = round(v[1] - dr_, 1) if v is not None and r['sm'] else None
-        # PA (points added a 100 points) against the average top-100 player by ARK, like serve / return above
+        # ARKPA (points added a 100 points) against the average top-100 player by ARK, like serve / return above
         cp = sum(r['_pp'] for r in t100) / len(t100)
         rr_ = [r['_rp'] for r in t100 if r['_rp'] is not None]
         cr = sum(rr_) / len(rr_) if rr_ else 0.0

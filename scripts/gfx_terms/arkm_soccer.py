@@ -15,7 +15,7 @@ def proj(h):
         'stands': 'one-year and three-year projected GAR · soccer',
         'what': 'His projected GAR next season if he plays in the big five, and over the next three seasons with a season out of the big five counted as zero.',
         'use': 'They are the 1Y and 3Y columns on the soccer leaders and overall boards, and they are display only.',
-        'f': ['GAR and minutes at full-season pace,', f"two seasons before (GAR and SVAR, K {F['K']:,} min),", f"age against {F['A0']} by position"],
+        'f': ['GAR and minutes at full-season pace,', f"two seasons before (GAR and ARKSVAR, K {F['K']:,} min),", f"age against {F['A0']} by position"],
         'test': {'t': 'GAR next season and over three, at the end of a season · RMSE', 'lo': True, 'unit': '',
                  'rows': [['1Y', e1['rmse'][f1], 1], ['1Y, GAR regressed', e1['rmse']['flatFit'], 0], ['1Y, GAR flat', e1['rmse']['flat'], 0],
                           ['3Y', e3['rmse'][f3], 1], ['3Y, GAR regressed', e3['rmse']['flatFit'], 0], ['3Y, GAR flat', e3['rmse']['flat'], 0]],

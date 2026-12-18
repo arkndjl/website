@@ -6,7 +6,7 @@ live OVR form (the shipped inputs) through the same gate, leaving one season out
   split    the defensive part of the rate on its own weight (NBA pD-ARKPM; NHL the defensive half of WAR), so offense and
            defense can carry forward at different rates
   ageP     age x rate: young players' good rates carry forward differently from veterans'
-  hpm      (NHL) HPM over replacement beside pWAR
+  hpm      (NHL) ARKHPM over replacement beside pWAR
 python3 scripts/research/ovr_nov28/round2.py [nba nhlF nhlD nhlG soccer] -> research/ovr_research.json 'round2'"""
 import json, math, os, sys, itertools
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))

@@ -13,7 +13,7 @@ Weight `w` ranks an item; MAJOR (w >= 60) is what the ticker and the daily GFX d
   song / art        new ST. CLAIRE track or piece 90 / 85; play-count milestone (PLAYS steps) 60-80
   1NT               ESEA match result 80 (playoff 88)
   LAURSEN_111       social milestone hit 75, dated goal hit 65, new upload 62, log entry 55,
-                    PUG day report 50 (60 when the day's RWA is +/-4 or the day is 3+ games unbeaten)
+                    PUG day report 50 (60 when the day's ARKRWA is +/-4 or the day is 3+ games unbeaten)
   trade             a player at or above the sport's 90th value percentile 88; 75th 72; other players 52; picks only 45
   move              sign / release / claim / call-up only for a 75th+ percentile player: 56 (90th: 68); one call-up a
                     player in UP_DAYS days (a G League rehab stint or a weekly practice squad elevation is one item)
@@ -41,7 +41,7 @@ school's logo; a portal entry whose source shows no school takes his last one (r
 `at` is the source's own time where it gives one (injuries, games, a move RotoWire's news store also holds), else the
 build that first saw the item, and an FV move's is the board build that made it.
 
-Value percentile: NFL WAR, NBA VORX, NHL WAR among the players on the site's boards; college = FV. Names join through
+Value percentile: NFL WAR, NBA VORA, NHL WAR among the players on the site's boards; college = FV. Names join through
 scripts/names.py. Items are kept KEEP_DAYS days; a past day is frozen (only today's FV moves are recomputed).
 """
 import datetime as dt
@@ -536,7 +536,7 @@ def nt_and_laursen(state, since, now):
         a = d.get('avg') or {}
         rwa = a.get('rwa')
         w = 60 if (isinstance(rwa, (int, float)) and abs(rwa) >= 4) or (d['n'] >= 3 and not d.get('l')) else 50
-        s = ' · '.join(x for x in ['RWA %s%s' % ('+' if (rwa or 0) > 0 else '', num(rwa)) if isinstance(rwa, (int, float)) else None,
+        s = ' · '.join(x for x in ['ARKRWA %s%s' % ('+' if (rwa or 0) > 0 else '', num(rwa)) if isinstance(rwa, (int, float)) else None,
                                    'rating %.2f' % a['rating'] if isinstance(a.get('rating'), (int, float)) else None,
                                    '%d MVP' % d['mvps'] if d.get('mvps') else None] if x)
         at = max([g.get('at') or 0 for g in d.get('games', [])] or [0]) or day_ms(d['day'], 23)

@@ -319,7 +319,7 @@
    ""
   ],
   [
-   "M2 raw/predictive pair pSV/60",
+   "M2 raw/predictive pair pARKSV/60",
    "CFB",
    "pass-shipped",
    "wMSE .0258 -> .0159, t -11.7, 10/10, slope .96, next-season r .32 (raw YoY .29), K QB 650",
@@ -347,7 +347,7 @@
    ""
   ],
   [
-   "M4 SV/SVAR",
+   "M4 ARKSV/ARKSVAR",
    "NFL/CFB",
    "tested-before",
    "shipped Nov 20",
@@ -440,8 +440,8 @@
  ],
  "modelToModel": [
   [
-   "SV (season value)",
-   "NFL SV",
+   "ARKSV (season value)",
+   "NFL ARKSV",
    "pXP/60 projection",
    "fail",
    "N5 wMSE .2438 -> .2436, t -0.42, 6/9 seasons"
@@ -454,15 +454,15 @@
    "Nov 12 rr terms fail"
   ],
   [
-   "QB SV",
-   "NFL SV",
+   "QB ARKSV",
+   "NFL ARKSV",
    "game QB term",
    "tested-before",
    "Nov 20 held MAE 10.010 -> 10.027/10.034"
   ],
   [
-   "non-QB SV",
-   "NFL SV",
+   "non-QB ARKSV",
+   "NFL ARKSV",
    "injury term",
    "tested-before",
    "Nov 20 fail"
@@ -496,14 +496,14 @@
    "lead; circularity ok (prior season ratings)"
   ],
   [
-   "WAR / SV / SVAR",
+   "WAR / ARKSV / ARKSVAR",
    "NFL board",
    "awards",
    "owned-elsewhere",
    "candidate"
   ],
   [
-   "CFB FV / SV / pSV",
+   "CFB FV / ARKSV / pARKSV",
    "CFB board",
    "mock draft",
    "owned-elsewhere",
@@ -524,18 +524,18 @@
    "Oct 21/30 fail"
   ],
   [
-   "QB EPA (SV family) / pSV",
-   "CFB SV",
+   "QB EPA (ARKSV family) / pARKSV",
+   "CFB ARKSV",
    "CFB FV",
    "tested-before",
    "Nov 3 QB EPA drivers fail Holm"
   ],
   [
-   "QB SV / pSV",
-   "CFB SV",
+   "QB ARKSV / pARKSV",
+   "CFB ARKSV",
    "game QB term",
-   "tested-before (SV), pSV not tested",
-   "Nov 20 adjusted=raw t +0.5; pSV needs starter ids (cfbfastR parquet, no pyarrow)"
+   "tested-before (ARKSV), pARKSV not tested",
+   "Nov 20 adjusted=raw t +0.5; pARKSV needs starter ids (cfbfastR parquet, no pyarrow)"
   ],
   [
    "school development effect",

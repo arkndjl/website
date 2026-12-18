@@ -37,7 +37,7 @@
   "ab": "FV",
   "name": "CS2 prospect",
   "f": [
-   "projected RWA vs tier-1 starters, next year"
+   "projected ARKRWA vs tier-1 starters, next year"
   ],
   "scale": {
    "lo": 20,
@@ -213,8 +213,8 @@
    "minutes-weighted, given he plays"
   ]
  },
- "VORX": {
-  "ab": "VORX",
+ "VORA": {
+  "ab": "VORA",
   "name": "NBA wins over replacement",
   "f": [
    ".030 × (ARKPM + 1.4)",
@@ -242,14 +242,14 @@
     9.25
    ]
   ],
-  "bl": "VORX at 2,000 MP"
+  "bl": "VORA at 2,000 MP"
  },
- "G League NBA% / 500% / xVORX": {
-  "ab": "xVORX",
+ "G League NBA% / 500% / xVORA": {
+  "ab": "xVORA",
   "name": "G League · NBA% · 500%",
   "f": [
    "P(NBA game, 3 seasons)",
-   "× E[3-season VORX | plays]"
+   "× E[3-season VORA | plays]"
   ],
   "bars": [
    [
@@ -276,7 +276,7 @@
   "ab": "WAR",
   "name": "NFL wins above replacement",
   "f": [
-   ".6 × AV WAR + .4 × XV",
+   ".6 × AV WAR + .4 × ARKV",
    "AV WAR = (AV − repl AV × snaps) × .091"
   ],
   "parts": [
@@ -285,7 +285,7 @@
     0.6
    ],
    [
-    "XV",
+    "ARKV",
     0.4
    ]
   ]
@@ -358,15 +358,15 @@
    "mark": 0
   }
  },
- "XV": {
-  "ab": "XV",
+ "ARKV": {
+  "ab": "ARKV",
   "name": "stat-line WAR",
   "f": [
    "WAR, quality from the parts that track winning"
   ],
   "bars": [
    [
-    "XV",
+    "ARKV",
     0.88
    ],
    [
@@ -376,8 +376,8 @@
   ],
   "bl": "held-out team r"
  },
- "CBB VORX / WAA": {
-  "ab": "VORX",
+ "CBB VORA / WAA": {
+  "ab": "VORA",
   "name": "CBB value over replacement",
   "f": [
    "(ARKPM − R) × MIN / 40 × .68 × .0187"
@@ -395,11 +395,11 @@
   "n": ".991",
   "nl": "R² to team goal diff"
  },
- "pWAR / HPM": {
+ "pWAR / ARKHPM": {
   "ab": "pWAR",
-  "name": "projected WAR · HPM",
+  "name": "projected WAR · ARKHPM",
   "f": [
-   "(HPM − repl) × TOI / 60 ÷ goals per win"
+   "(ARKHPM − repl) × TOI / 60 ÷ goals per win"
   ],
   "bars": [
    [
@@ -516,8 +516,8 @@
    "share of the cap: position, age, last season"
   ]
  },
- "RWA (CS2)": {
-  "ab": "RWA",
+ "ARKRWA (CS2)": {
+  "ab": "ARKRWA",
   "name": "round win % added",
   "f": [
    "box + ½ plus-minus residual",

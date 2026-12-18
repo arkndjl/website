@@ -18,8 +18,8 @@ Era adjustment (every sport, teams and players): a season's value is set against
            CS2 Valve VRS points (peak a calendar year, 2024-).
   Players  peak = best season, career = sum of seasons, each season's value measured against replacement in its league:
            NBA VORP (Basketball Reference; before 1974 from WS / 48 and minutes at the 1974-85 fit), per 82 games;
-           NHL point shares (Hockey Reference), per 82 games; CBB VORX (ARKPM x minutes over replacement, Barttorvik 2008-);
-           tennis season SV (wins over replacement on an own Elo fit, Sackmann archive 1968-) over the year's #20;
+           NHL point shares (Hockey Reference), per 82 games; CBB VORA (ARKPM x minutes over replacement, Barttorvik 2008-);
+           tennis season ARKSV (wins over replacement on an own Elo fit, Sackmann archive 1968-) over the year's #20;
            soccer GAR seasons where the site has them; CS2 HLTV-style rating where the site has it.
   Era check (about in each table): decade share of the top 100 against the decade's share of rows; KL divergence
   of the adjusted list vs the raw one (lower = no era favoured) and the era-blind 95% line (null95); every list passes
@@ -108,7 +108,7 @@ def pick(rows, key, top=TOP, per=PER_DEC):
 
 
 def sv_hist(sp):
-    """SV (season value) rows for past seasons (scripts/sv_history.py -> scripts/data/sv_hist.json.gz), [] when missing"""
+    """ARKSV (season value) rows for past seasons (scripts/sv_history.py -> scripts/data/sv_hist.json.gz), [] when missing"""
     try:
         return json.load(gzip.open(os.path.join(HERE, 'data', 'sv_hist.json.gz'), 'rt')).get(sp) or []
     except (OSError, ValueError):
@@ -116,7 +116,7 @@ def sv_hist(sp):
 
 
 def pick_sv(rows, key='v'):
-    """the peak list by the main key plus the top by SV (so a header sort by SV ranks the real SV leaders); rows without
+    """the peak list by the main key plus the top by ARKSV (so a header sort by ARKSV ranks the real ARKSV leaders); rows without
     the main key last"""
     keep, out = set(), []
     for r in pick(rows, key) + pick(rows, 'sv') + pick(rows, 'svar'):
@@ -126,19 +126,19 @@ def pick_sv(rows, key='v'):
 
 
 def svar(r, sp):
-    """SVAR: the season's SV points over replacement in wins (NFL / 36 a win, on 17 games; CFB / 1 / .0189 = 52.9 a win)"""
+    """ARKSVAR: the season's ARKSV points over replacement in wins (NFL / 36 a win, on 17 games; CFB / 1 / .0189 = 52.9 a win)"""
     if r.get('tot') is None: return None
     return round(r['tot'] * 17 / (16 if r['y'] <= 2020 else 17) / 36, 2) if sp == 'nfl' else round(r['tot'] * 0.0189, 2)
 
 
-SV_T = ('SV (season value): points over replacement a game that season, EPA a play (QB dropbacks + runs; runs + targets; '
+SV_T = ('ARKSV (season value): points over replacement a game that season, EPA a play (QB dropbacks + runs; runs + targets; '
         'defenders: credited EPA on negative plays) less the opponent\'s rate where it helped, replacement moved with that '
         "season's league EPA (era)")
 
 
 def soccer_sv_attach(P, S):
-    """SV (goals over replacement a 90) and SVAR (season total) on the soccer peak list, as played (scripts/soccer_sv.py);
-    the list also takes the top seasons by SVAR, so a sort by SVAR ranks the real leaders"""
+    """ARKSV (goals over replacement a 90) and ARKSVAR (season total) on the soccer peak list, as played (scripts/soccer_sv.py);
+    the list also takes the top seasons by ARKSVAR, so a sort by ARKSVAR ranks the real leaders"""
     if not any(x.get('svar') is not None for x in S): return
     k = lambda n, y, tm: (fixenc(n), y, tm)
     m = {k(x['n'], x['y'], x.get('tm')): x for x in S}
@@ -152,9 +152,9 @@ def soccer_sv_attach(P, S):
         r['sv'], r['svar'] = x.get('sv'), x.get('svar')
     P['peak'].sort(key=lambda r: (r.get('v') is None, -(r.get('v') or 0)))
     P['sv'], P['svf'], P['svarf'] = True, '%+.2f', '%+.1f'
-    P['svT'] = ("SV (season value): goals over replacement a 90 that season from that season alone (GAR's weights on its "
+    P['svT'] = ("ARKSV (season value): goals over replacement a 90 that season from that season alone (GAR's weights on its "
                 "inputs with a one-season xG plus-minus, plus finishing and keeper saves shrunk by split-half reliability), as played; 2014-15 on")
-    P['svarT'] = 'SVAR = SV x 90s played: the season total in goals, GAR scale, as played'
+    P['svarT'] = 'ARKSVAR = ARKSV x 90s played: the season total in goals, GAR scale, as played'
 
 
 # ---------------------------------------------------------------- ridge ratings from scores (NFL)
@@ -268,9 +268,9 @@ def player_lists(seasons, key_v, minv=None, per=None, every=False):
 def tennis_players(tour):
     """Elo on every tour-level singles match (FiveThirtyEight K = 250 / (matches + 5)^.4, Slams x1.1), 1968 on.
     Season value (Nov 27 2026 context audit: a descriptive list reads the season alone, and a year-end Elo carries
-    every earlier season) = SV, the year's wins over what a replacement player would have won against the same
+    every earlier season) = ARKSV, the year's wins over what a replacement player would have won against the same
     opponents (opponent Elo before the match; replacement = that year's median year-end Elo of the players ranked
-    101-150, the lowest third of a thinner year), over that year's 20th best SV in SDs of the year's top 100 (v);
+    101-150, the lowest third of a thinner year), over that year's 20th best ARKSV in SDs of the year's top 100 (v);
     career = sum of positive season values (cv). The old Elo forms stay on the row as ev / ecv (research A/B) and
     raw = peak Elo that year"""
     import csv as _csv
@@ -320,7 +320,7 @@ def tennis_players(tour):
 
 
 def cbb_players():
-    """site CBB VORX (scripts/cbb_tabs.py: (shrunk rARKPM - REPL) x minutes / 40 x .68 x wins a point; rARKPM shrunk GBPM_K
+    """site CBB VORA (scripts/cbb_tabs.py: (shrunk rARKPM - REPL) x minutes / 40 x .68 x wins a point; rARKPM shrunk GBPM_K
     minutes toward that season's minutes-weighted mean, Nov 24 2026 port round) on every Barttorvik season 2008-.
     raw = the season's rARKPM (ARKPM), the rate the era adjustment reads. `--snap --cbb` puts these rows in the snapshot."""
     import cbb_data, cbb_tabs
@@ -783,7 +783,7 @@ def nba():
     fit = [p for p in P if 1974 <= p['y'] <= 1985 and p['bpm'] is not None and p['ws48'] is not None and p['per'] is not None and (p['mp'] or 0) >= 500]
     X = np.array([[1, p['ws48'], p['per']] for p in fit]); b = np.linalg.lstsq(X, np.array([p['bpm'] for p in fit]), rcond=None)[0]
     r = float(np.corrcoef(X @ b, [p['bpm'] for p in fit])[0, 1])
-    # VORX (scripts/nba_xpm.py): .030 x (ARKPM + 1.4) x MP / 48, per 82 games. The published ARKPM files (2009-10 on: DPM + BPM
+    # VORA (scripts/nba_xpm.py): .030 x (ARKPM + 1.4) x MP / 48, per 82 games. The published ARKPM files (2009-10 on: DPM + BPM
     # blend) as they are; before them ARKPM = BPM (the ARKPM rule for a player with no DPM row), and before 1973-74 BPM from
     # WS / 48 and PER
     import nba_xpm
@@ -808,7 +808,7 @@ def nba():
 
 
 def nba_published():
-    """{(bbref id, season): (VORX, ARKPM, O-ARKPM, D-ARKPM)} from the published ARKPM files (rARKPM: team-adjusted), past seasons"""
+    """{(bbref id, season): (VORA, ARKPM, O-ARKPM, D-ARKPM)} from the published ARKPM files (rARKPM: team-adjusted), past seasons"""
     import nba_xpm
     pub = {}
     for f in glob.glob(os.path.join(ROOT, 'static', 'data', 'nba-xpm', '*.json')):
@@ -820,7 +820,7 @@ def nba_published():
 
 
 def nba_pub(src):
-    """snapshot rows -> the published files' values (VORX per 82 games, as nba() writes them)"""
+    """snapshot rows -> the published files' values (VORA per 82 games, as nba() writes them)"""
     pub = nba_published()
     gsn = defaultdict(int)
     for r in src['nbaT']: gsn[r['y']] = max(gsn[r['y']], sum(r['wl'][:2]))
@@ -998,7 +998,7 @@ def era_drift(rows, n=25):
 
 
 def cs2_players():
-    """CS2 player-seasons (calendar years, bo3.gg per-map lines 2024-, scripts/cs2_players.py): that year's RWA (round win %
+    """CS2 player-seasons (calendar years, bo3.gg per-map lines 2024-, scripts/cs2_players.py): that year's ARKRWA (round win %
     added per round, opponents credited at their year-end ratings, the board's S/A-tier lift) over the year's replacement
     level (median of players with 1,000+ rounds), and rounds played. Built from the repo's per-map files, not the snapshot"""
     import datetime as dt, cs2_players as CP, cs2_bo3
@@ -1181,15 +1181,15 @@ def main():
             src['cfbqb'] = cfb_qb_pull()
             src['cfbsk'] = cfb_skill_pull()
             json.dump(src, gzip.open(SNAP, 'wt'), separators=(',', ':'))
-        if '--cbb' in sys.argv:  # CBB player seasons again from the Barttorvik cache (alltime_pull.py cbbp): VORX on rARKPM
+        if '--cbb' in sys.argv:  # CBB player seasons again from the Barttorvik cache (alltime_pull.py cbbp): VORA on rARKPM
             src['cbbS'] = cbb_players()
             json.dump(src, gzip.open(SNAP, 'wt'), separators=(',', ':'))
-        if '--tennis' in sys.argv:   # tennis seasons again from the Sackmann cache (alltime_pull.py tennis): season SV
+        if '--tennis' in sys.argv:   # tennis seasons again from the Sackmann cache (alltime_pull.py tennis): season ARKSV
             r3 = lambda L: [{k: round(v, 3) if isinstance(v, float) else v for k, v in r.items()} for r in L]
             src['atp'], src['wta'] = r3(tennis_players('atp')), r3(tennis_players('wta'))
             json.dump(src, gzip.open(SNAP, 'wt'), separators=(',', ':'))
-        src['soccerS'] = soccer_players()      # local season files: SV / SVAR (scripts/soccer_sv.py) without a re-pull
-        nba_pub(src)                   # the published ARKPM files (rARKPM, VORX on rARKPM) over the snapshot's 2010-26 rows
+        src['soccerS'] = soccer_players()      # local season files: ARKSV / ARKSVAR (scripts/soccer_sv.py) without a re-pull
+        nba_pub(src)                   # the published ARKPM files (rARKPM, VORA on rARKPM) over the snapshot's 2010-26 rows
     else:
         nT, nS, nfit = nba(); hT, hS = nhl()
         nflpk, nflcar = nfl_players()
@@ -1208,7 +1208,7 @@ def main():
         P_ = res['cfb'].get(g_)
         if P_ and any(r.get('sv') is not None for r in P_['peak']):
             P_['sv'], P_['svT'] = True, SV_T + '; ' + t_
-            P_['svarT'] = 'SVAR = SV points over replacement that season, in wins: points x .0189 (FBS: win % rises .0189 a point of margin a game, 12 games)'
+            P_['svarT'] = 'ARKSVAR = ARKSV points over replacement that season, in wins: points x .0189 (FBS: win % rises .0189 a point of margin a game, 12 games)'
     res['nfl'] = {'teams': teams_out('nfl', src['nfl'])}
     res['cbb'] = {'teams': teams_out('cbb', src['cbb'])}
     res['nba'] = {'teams': teams_out('nba', src['nbaT'])}
@@ -1244,8 +1244,8 @@ def main():
     nba_nom = [x for x in src['nbaS'] if not x['m82']]
     for x in nba_nom: x['v'] = None
     hf = src['nhlfit']
-    res['nba']['players'] = players_out(src['nbaS'], dict(l='VORX', t='wins over replacement on ARKPM: .030 x (ARKPM + 1.4) x MP / 48, per 82 games, in today\'s units', f='%.1f', rl='ARKPM', rt='ARKPM (DPM + BPM blend from 2009-10; BPM alone before)', rf='%.1f'),
-                                        dict(l='VORX', t='career VORX, each season per 82 games in today\'s units', f='%.0f', s=1, pl='Peak', pt='best season VORX per 82'),
+    res['nba']['players'] = players_out(src['nbaS'], dict(l='VORA', t='wins over replacement on ARKPM: .030 x (ARKPM + 1.4) x MP / 48, per 82 games, in today\'s units', f='%.1f', rl='ARKPM', rt='ARKPM (DPM + BPM blend from 2009-10; BPM alone before)', rf='%.1f'),
+                                        dict(l='VORA', t='career VORA, each season per 82 games in today\'s units', f='%.0f', s=1, pl='Peak', pt='best season VORA per 82'),
                                         'Basketball Reference + databallr', est=f'before 1973-74 (no BPM): ARKPM from WS/48 and PER, fit on 1974-85 (r {nf["r"]:.2f})',
                                         abouts=('Regular season. ARKPM = DPM + BPM blend from 2009-10, BPM alone 1973-74 to 2008-09.', 'Regular season, 1951-52 on (minutes).'))
     res['nba']['players']['fit_r'] = nf['r']
@@ -1254,8 +1254,8 @@ def main():
                                         'MoneyPuck + Hockey Reference', est=f"before {hf['first'] - 1}-{str(hf['first'])[2:]}: WAR from point shares (skaters r {hf['S']['r']:.2f}, goalies r {hf['G']['r']:.2f} on the seasons both have)",
                                         abouts=(f"NHL WAR from {hf['first'] - 1}-{str(hf['first'])[2:]}; earlier seasons est from point shares.", ''))
     res['nhl']['players']['fit'] = hf
-    res['cbb']['players'] = players_out(src['cbbS'], dict(l='VORX', t='wins over a replacement player at his position: (ARKPM - R) x minutes / 40 x .68 x wins a point (CBB VORX; R by position and season)', f='%.1f', rl='ARKPM', rt='ARKPM (rARKPM): box plus-minus on team totals that track wins', rf='%.1f'),
-                                        dict(l='VORX', t='career VORX, D-I seasons 2007-08 on', f='%.1f', s=1, pl='Peak', pt='best season VORX'),
+    res['cbb']['players'] = players_out(src['cbbS'], dict(l='VORA', t='wins over a replacement player at his position: (ARKPM - R) x minutes / 40 x .68 x wins a point (CBB VORA; R by position and season)', f='%.1f', rl='ARKPM', rt='ARKPM (rARKPM): box plus-minus on team totals that track wins', rf='%.1f'),
+                                        dict(l='VORA', t='career VORA, D-I seasons 2007-08 on', f='%.1f', s=1, pl='Peak', pt='best season VORA'),
                                         'Barttorvik', pos=False)
     car, nfit = nfl_career(src['nflpk'], src['nflwav'])
     res['nfl']['players'] = players_out(src['nflpk'], dict(l='WAR', t='NFL WAR (AV WAR, no special teams), 2012 on (snap counts)', f='%.2f', rl='AV', rt='approximate value, rebuilt from nflverse', rf='%.1f'),
@@ -1278,9 +1278,9 @@ def main():
             S_ = [s_ for s_ in pk17 if keep(s_.get('pos'))]
             P = players_out(S_, pkm, base['car'], base['src'],
                             career=[r for r in allc if keep(r.get('pos'))][:TOP], est=base['estT'],
-                            abouts=('WAR seasons 2012 on, on 17 games; every player-season ranks on its own. SV seasons 1999 on (defenders 2013 on): the list holds the top by WAR and the top by SV.', base['career_about']))
-            # SV (scripts/sv_history.py) by pfr id + season; seasons with SV and no WAR row (1999-2012, before snap counts)
-            # join the list with WAR blank, so a sort by SV covers every season the play-by-play reaches
+                            abouts=('WAR seasons 2012 on, on 17 games; every player-season ranks on its own. ARKSV seasons 1999 on (defenders 2013 on): the list holds the top by WAR and the top by ARKSV.', base['career_about']))
+            # ARKSV (scripts/sv_history.py) by pfr id + season; seasons with ARKSV and no WAR row (1999-2012, before snap counts)
+            # join the list with WAR blank, so a sort by ARKSV covers every season the play-by-play reaches
             svr = [r for r in SVN if (r['g'] == 'QB') == (g == 'qbs')]
             svm = {(r['pfr'], r['y']): r for r in svr if r.get('pfr')}
             for x in S_:
@@ -1294,7 +1294,7 @@ def main():
                          for x in (pick_sv([dict(x) for x in S_ + extra]) if SVN else pick([dict(x) for x in S_], 'v'))]
             if SVN:
                 P['sv'], P['svT'] = True, SV_T + '; NFL 1999 on (defenders 2013 on, snap counts); WAR 2012 on'
-                P['svarT'] = 'SVAR = SV points over replacement that season, in wins: points / 36 a win (the game model), on 17 games (1999-2020 x 17 / 16)'
+                P['svarT'] = 'ARKSVAR = ARKSV points over replacement that season, in wins: points / 36 a win (the game model), on 17 games (1999-2020 x 17 / 16)'
                 P['from'] = min(P['from'], min(r['y'] for r in svr))
             P['fit'] = nfit
             res['nfl'][g] = P
@@ -1311,7 +1311,7 @@ def main():
         P_['era'] = ERA[sp_]; P_['drift'] = era_drift(src[k_]); P_['u'] = True
         res[sp_]['players'] = P_
     soccer_sv_attach(res['soccer']['players'], src['soccerS'])
-    res['cs2']['players'] = players_out(cs, dict(l='RAR', t="rounds won over a replacement player: RWA over replacement x rounds / 100, in today's units (RWA vs that year's players, rounds vs that year's load)", f='%.1f', rl='RWA', rt="round win % added per round over that year's replacement level", rf='%+.2f'),
+    res['cs2']['players'] = players_out(cs, dict(l='RAR', t="rounds won over a replacement player: ARKRWA over replacement x rounds / 100, in today's units (ARKRWA vs that year's players, rounds vs that year's load)", f='%.1f', rl='ARKRWA', rt="round win % added per round over that year's replacement level", rf='%+.2f'),
                                         dict(l='RAR', t='career RAR, each year in today\'s units', f='%.0f', s=1, pl='Peak', pt='best year RAR'),
                                         'bo3.gg', pos=False, abouts=('Calendar years, 2024 on; current year to date.', ''), every=True)
     res['cs2']['players'].update(era=ERA['cs2'], drift=era_drift(cs), u=True)
@@ -1329,22 +1329,22 @@ def main():
           'nhl': f"Era: WAR per 82 against that season's regulars (mean, SD), skaters and goalies apart, in {_e('nhl', 'S')} units.",
           'cbb': f"Era: ARKPM against that season's regulars (400+ min), minutes against that season's 90th pct, in {_e('cbb')} units.",
           'soccer': f"Era: GAR per 90 against that season's regulars (900+ min), minutes against that season's 90th pct, in {_e('soccer')} units.",
-          'cs2': f"Era: RWA against that year's regulars (1,000+ rounds), rounds against that year's 90th pct, in {_e('cs2')} units.",
+          'cs2': f"Era: ARKRWA against that year's regulars (1,000+ rounds), rounds against that year's 90th pct, in {_e('cs2')} units.",
           'hkp': 'Era: log NHLe against drafted skaters of the same age and position that season (SD pooled +- 2 seasons).'}
     for sp_, t_ in ET.items(): res[sp_]['players']['eraT'] = t_
     for t in ('atp', 'wta'):
         S = src[t]
-        # season SV (Nov 27 2026): the year's own wins over replacement, not a year-end Elo that carries earlier seasons
+        # season ARKSV (Nov 27 2026): the year's own wins over replacement, not a year-end Elo that carries earlier seasons
         pk = players_out([dict(s, v=100 + 25 * s['v'], raw=s['sv']) for s in S if s['v'] is not None],
-                         dict(l='SV+', t="season SV against the year's #20 (100) in SDs of the year's top 100 (x25)", f='%.0f', rl='SV',
-                              rt='SV: wins that year over what a replacement player (ranked 101-150) would win against the same opponents', rf='%.1f'),
+                         dict(l='ARKSV+', t="season ARKSV against the year's #20 (100) in SDs of the year's top 100 (x25)", f='%.0f', rl='ARKSV',
+                              rt='ARKSV: wins that year over what a replacement player (ranked 101-150) would win against the same opponents', rf='%.1f'),
                          {}, 'Sackmann archive', pos=False, tm=False, every=True)
         drift = era_drift([dict(s, v=s['v'], v0=s['sv']) for s in S if s['v'] is not None])
-        cr = players_out([dict(s, v=s['cv']) for s in S], {}, dict(l='Career', t="sum of season SV over the year's #20, in SDs of the year's top 100", f='%.1f', s=1, pl='', pt=''),
+        cr = players_out([dict(s, v=s['cv']) for s in S], {}, dict(l='Career', t="sum of season ARKSV over the year's #20, in SDs of the year's top 100", f='%.1f', s=1, pl='', pt=''),
                          'Sackmann archive', pos=False, tm=False)
         pk['career'] = cr['career']; pk['car'] = cr['car']
         pk['peak_about'] = 'Tour-level singles; years with 20+ matches.'; pk['career_about'] = 'Years with 20+ tour-level matches.'
-        pk['drift'] = drift; pk['eraT'] = "Era: season SV against that year's #20, in SDs of that year's top 100."
+        pk['drift'] = drift; pk['eraT'] = "Era: season ARKSV against that year's #20, in SDs of that year's top 100."
         res[t] = {'players': pk}
     snm = {}
     import names as NM

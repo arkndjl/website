@@ -131,8 +131,8 @@ def write_ids(sport, ids):
 
 
 def season_pts(fn, groups):
-    """(name, team) -> this season's SV over replacement (data/nfl_qb.json spts, data/nfl_season_value.json pts,
-    data/cfb_season_value.json pts); id -> SV where the file carries ids."""
+    """(name, team) -> this season's ARKSV over replacement (data/nfl_qb.json spts, data/nfl_season_value.json pts,
+    data/cfb_season_value.json pts); id -> ARKSV where the file carries ids."""
     try:
         d = J('data', fn)
     except (OSError, ValueError):
@@ -154,10 +154,10 @@ def pts_of(L, n, t):
     return m[0] if len(m) == 1 else None
 
 
-SPTS_T = ('SV (season value): this season\'s points over replacement a game, opponent-adjusted EPA (QBs: dropbacks + runs; skill: runs + '
+SPTS_T = ('ARKSV (season value): this season\'s points over replacement a game, opponent-adjusted EPA (QBs: dropbacks + runs; skill: runs + '
           'targets; defenders: credited EPA on negative plays), as on the QBs / skill players / defenders tabs')
 
-SVAR_T = 'SVAR: SV over replacement, season total, in wins: points'
+SVAR_T = 'ARKSVAR: ARKSV over replacement, season total, in wins: points'
 
 
 # ---------------------------------------------------------------- NFL
@@ -197,20 +197,20 @@ def nfl():
                      'sub': p.get('col') or '', 'line': p.get('line') or '',
                      'ph': NFL_FACE.format(p['ph']) if p.get('ph') else None, 'lo': logo(f"/img/nfl/{p['tm'].lower()}.png")})
     write('nfl', {
-        'asof': b.get('last'), 'title': f'{y} rookies', 'key': 'xv',      # a season board: XV, the most descriptive (metric audit Nov 24)
+        'asof': b.get('last'), 'title': f'{y} rookies', 'key': 'xv',      # a season board: ARKV, the most descriptive (metric audit Nov 24)
         'def': 'rookies: first NFL season (nflverse rookie flag). slot = overall pick. pre-draft FV fills from the draft ledger from the 2027 class on.',
-        'views': [['xv', 'XV', 'XV: WAR on the stat-line parts that track team margin'],
+        'views': [['xv', 'ARKV', 'ARKV: WAR on the stat-line parts that track team margin'],
                   ['waa', 'WAA', 'WAA this season: wins over an average regular at the sub-position, same snaps'],
-                  ['war', 'WAR', 'WAR this season: .6 x AV WAR + .4 x XV'],
+                  ['war', 'WAR', 'WAR this season: .6 x AV WAR + .4 x ARKV'],
                   ['pxp', 'pXP/60', 'pXP/60: predictive points over an average regular per 60 snaps (a rookie has no past seasons, so this season alone, shrunk by K snaps to the sub-position mean moved by his draft slot)'], 
-                  ['pace', 'WAR/17', 'WAR on a 17-game pace'], ['waaP', 'WAA/17', 'WAA on a 17-game pace'], ['spts', 'SV', SPTS_T], ['svar', 'SVAR', SVAR_T + ' / 36 a win']],
-        'cols': [col('xv', 'XV', 'expected value: WAR from the stat line', '2'),
+                  ['pace', 'WAR/17', 'WAR on a 17-game pace'], ['waaP', 'WAA/17', 'WAA on a 17-game pace'], ['spts', 'ARKSV', SPTS_T], ['svar', 'ARKSVAR', SVAR_T + ' / 36 a win']],
+        'cols': [col('xv', 'ARKV', 'expected value: WAR from the stat line', '2'),
                  col('waa', 'WAA', 'wins over an average regular at the sub-position, same snaps', 's2'), col('war', 'WAR', 'wins above replacement this season', '2'),
                  col('pxp', 'pXP/60', 'predictive points over an average regular at the sub-position per 60 snaps: this season shrunk by K snaps (QB 900, RB 450, WR 900, TE 300, DL 900, LB 1300, OL 2600, DB 3600) to the sub-position mean moved by his draft slot', 's2'),
-                 col('xv60', 'XV/60', 'XV over an average regular at the sub-position per 60 snaps, this season (100+ snaps): the descriptive rate', 's2', 1),
+                 col('xv60', 'ARKV/60', 'ARKV over an average regular at the sub-position per 60 snaps, this season (100+ snaps): the descriptive rate', 's2', 1),
                  col('xp', 'rXP/60', 'points over an average regular at the sub-position per 60 snaps, this season (100+ snaps)', 's2', 1),
                  col('wav', 'AV WAR', 'WAR from approximate value', '2', 1), col('pace', 'WAR/17', 'WAR on a 17-game pace', '2', 1), col('waaP', 'WAA/17', 'WAA on a 17-game pace', 's2', 1),
-                 col('spts', 'SV', SPTS_T + ' (QB, RB, WR, TE, DL, LB, DB)', 's1', 1), col('svar', 'SVAR', SVAR_T + ' / 36 a win', 's2', 1),
+                 col('spts', 'ARKSV', SPTS_T + ' (QB, RB, WR, TE, DL, LB, DB)', 's1', 1), col('svar', 'ARKSVAR', SVAR_T + ' / 36 a win', 's2', 1),
                  col('g', 'G', 'games', 'i', 1), col('sn', 'Snaps', 'snaps', 'i', 1), col('line', 'Line', 'season line', 's', 1, 0)],
         'pre': {'l': 'Pick', 't': 'overall pick in the draft (UDFA: undrafted)'}, 'pfv': {'l': 'Pre FV', 't': 'CFB board FV on the eve of the draft (draft ledger, 2027 class on), mean outcome'},
         'pos': ['QB', 'RB', 'WR', 'TE', 'OL', 'DL', 'EDGE', 'LB', 'CB', 'S', 'K', 'P'], 'posGroup': 1,
@@ -288,15 +288,15 @@ def nba():
     write('nba', {
         'asof': json.load(open(os.path.join(SD, 'nba-xpm', f'{files[-1]}.json'))).get('asof'), 'title': 'rookies', 'key': 'vorx',
         'def': 'rookies: first season on the ARKPM board. pre-draft FV = the CBB board\'s draft-year FV (college players only); slot = overall pick.',
-        # Noah, Nov 28 / Dec 1 2026: one flat table, ARKPM before VORX; the qualified board (the default) ranks by ARKPM, an all-player one by VORX (qkey)
+        # Noah, Nov 28 / Dec 1 2026: one flat table, ARKPM before VORA; the qualified board (the default) ranks by ARKPM, an all-player one by VORA (qkey)
         'qkey': 'xpm', 'flat': 1,
-        'views': [['xpm', 'ARKPM', 'ARKPM: ARK Plus-Minus, points per 100 over average'], ['vorx', 'VORX', 'VORX: wins over replacement, .030 x (ARKPM + 1.4) x MP / 48'],
+        'views': [['xpm', 'ARKPM', 'ARKPM: ARK Plus-Minus, points per 100 over average'], ['vorx', 'VORA', 'VORA: wins over replacement, .030 x (ARKPM + 1.4) x MP / 48'],
                   ['sx', 'pARKPM', 'pARKPM: predictive ARKPM, next season from this season and the two before, aged'],
                   ['r3', '3Y', 'rookie projection: ARKPM over the next three seasons when he plays, from ARKPM, age and minutes per 82 games'],
                   ['axpm', 'aARKPM', f"age-adjusted ARKPM: ARKPM {'-' if ak < 0 else '+'} {abs(ak):.2f} x (age - {a0})"],
                   ['pxpm', 'Proj', 'ARKPM (proj): this season blended with the preseason prior by minutes (current season)'],
-                  ['sur', 'Surplus', 'contract surplus this season: projected VORX x $ per win - salary, $M (current season)']],
-        'cols': [col('xpm', 'ARKPM', 'ARKPM: ARK Plus-Minus, points per 100 over average', 's1'), col('vorx', 'VORX', 'wins over replacement', '1'),
+                  ['sur', 'Surplus', 'contract surplus this season: projected VORA x $ per win - salary, $M (current season)']],
+        'cols': [col('xpm', 'ARKPM', 'ARKPM: ARK Plus-Minus, points per 100 over average', 's1'), col('vorx', 'VORA', 'wins over replacement', '1'),
                  col('sx', 'pARKPM', 'pARKPM: predictive ARKPM, next season from this season and the two before, aged', 's1', 1),
                  col('r3', '3Y', 'rookie projection: ARKPM over the next three seasons when he plays, from ARKPM, age and minutes per 82 games', 's1', 1),
                  col('axpm', 'aARKPM', f"age-adjusted ARKPM: ARKPM {'-' if ak < 0 else '+'} {abs(ak):.2f} x (age - {a0}), fit on 2010-23 rookies' next three seasons", 's1', 1),
@@ -356,10 +356,10 @@ def nhl():
         'asof': json.load(open(os.path.join(SD, 'nhl-war', f'{files[-1]}.json'))).get('asof'), 'title': 'rookies', 'key': 'war',
         'def': 'rookies: the Calder rule (under 25 NHL games in any prior season, not 6+ in two, under 26 on Sep 15). draft FV = the hockey prospects board\'s grade at the draft.',
         'views': [['war', 'WAR', 'WAR: wins over replacement this season, what happened'], ['pwar', 'pWAR', 'projected WAR: what this play is worth going forward'],
-                  ['hpm', 'HPM', 'HPM: projected goals a 60 over an average player']],
+                  ['hpm', 'ARKHPM', 'ARKHPM: projected goals a 60 over an average player']],
         'cols': [col('war', 'WAR', 'wins over replacement this season', '1'), col('pwar', 'pWAR', 'projected WAR', '1'),
                  col('ovr', 'OVR', 'OVR, 0-99 on the shared scale (this season; the 4th-best player on an average team 80)', 'i'),
-                 col('hpm', 'HPM', 'projected goals a 60 over average', 's2', 1), col('gp', 'GP', 'games', 'i', 1),
+                 col('hpm', 'ARKHPM', 'projected goals a 60 over average', 's2', 1), col('gp', 'GP', 'games', 'i', 1),
                  col('toi', 'TOI', 'minutes on ice', 'i', 1), col('pts', 'Pts', 'points', 'i', 1)],
         'pre': {'l': 'Pick', 't': 'draft class and overall pick'}, 'pfv': {'l': 'Pre FV', 't': 'FV at the draft on the hockey prospects board, mean outcome'},
         'pos': ['C', 'L', 'R', 'D', 'G'],
@@ -371,9 +371,9 @@ def nhl():
 LG = {'eng.1': 'EPL', 'esp.1': 'LaLiga', 'ger.1': 'BuLi', 'ita.1': 'Serie A', 'fra.1': 'Ligue 1'}
 
 
-SO_SV_T = ("SV (season value): this season's goals over replacement a 90, from this season alone (GAR's weights on its inputs "
+SO_SV_T = ("ARKSV (season value): this season's goals over replacement a 90, from this season alone (GAR's weights on its inputs "
            "with a one-season xG plus-minus, plus finishing and keeper saves shrunk by split-half reliability)")
-SO_SVAR_T = 'SVAR = SV x 90s played: season total in goals (GAR scale)'
+SO_SVAR_T = 'ARKSVAR = ARKSV x 90s played: season total in goals (GAR scale)'
 
 
 # aGAR/90 (Nov 23 2026, scripts/research/port_nov23/soccer/agar.py): the NBA aARKPM form on big-five first seasons. b fit
@@ -428,12 +428,12 @@ def soccer():
     seasons.reverse()
     write_ids('soccer', ids)
     write('soccer', {
-        'asof': json.load(open(os.path.join(SD, 'soccer-war', f'{cur}.json'))).get('asof'), 'title': 'rookies', 'key': 'svar',      # a season board: SVAR, the most descriptive (metric audit Nov 24)
+        'asof': json.load(open(os.path.join(SD, 'soccer-war', f'{cur}.json'))).get('asof'), 'title': 'rookies', 'key': 'svar',      # a season board: ARKSVAR, the most descriptive (metric audit Nov 24)
         'def': 'rookies: first big-five league season (Understat, 2015-16 on). prospect FV = the soccer prospects board (U22) where the player was graded.',
-        'views': [['svar', 'SVAR', SO_SVAR_T], ['gar', 'GAR', 'goals above replacement this season'], ['gar90', 'GAR/90', 'GAR per 90 minutes'],
-                  ['xmv', 'xMV', 'estimated market value, EUR M'], ['sv', 'SV', SO_SV_T]],
-        'cols': [col('svar', 'SVAR', SO_SVAR_T, 's1'), col('gar', 'GAR', 'goals above replacement', 's1', 1),
-                 col('sv', 'SV', SO_SV_T, 's2', 1), col('xmv', 'xMV', 'estimated market value, EUR M', 'e'),
+        'views': [['svar', 'ARKSVAR', SO_SVAR_T], ['gar', 'GAR', 'goals above replacement this season'], ['gar90', 'GAR/90', 'GAR per 90 minutes'],
+                  ['xmv', 'xMV', 'estimated market value, EUR M'], ['sv', 'ARKSV', SO_SV_T]],
+        'cols': [col('svar', 'ARKSVAR', SO_SVAR_T, 's1'), col('gar', 'GAR', 'goals above replacement', 's1', 1),
+                 col('sv', 'ARKSV', SO_SV_T, 's2', 1), col('xmv', 'xMV', 'estimated market value, EUR M', 'e'),
                  col('mv', 'TM', 'Transfermarkt market value, EUR M', 'e', 1), col('gar90', 'GAR/90', 'GAR per 90', 's2', 1),
                  col('agar90', 'aGAR/90', SO_AGAR_T, 's2', 1),
                  col('par', 'PAR', 'points above replacement', '2', 1), col('min', 'Min', 'minutes', 'i', 1),
@@ -509,11 +509,11 @@ def cfb():
                'the rest stay graded on the main board. Rec = 247 composite national rank.',
         'views': [['fv', 'FV', 'FV: mean outcome grade'], ['war', 'WAR', 'college WAR this season'], ['pfn', 'Stat+', 'Stat+: position all-in-one, 100 = average'],
                   ['xnil', 'xNIL', 'expected NIL market worth, $M'],
-                  ['spts', 'SV', 'SV (season value): this season\'s points over replacement a game from EPA a play (QBs: dropbacks + runs, opponent-adjusted; skill: runs + targets, RB opponent-adjusted), FBS games, as on the QB SV / skill players tabs'], ['svar', 'SVAR', SVAR_T + ' / 53 a win (FBS)']],
+                  ['spts', 'ARKSV', 'ARKSV (season value): this season\'s points over replacement a game from EPA a play (QBs: dropbacks + runs, opponent-adjusted; skill: runs + targets, RB opponent-adjusted), FBS games, as on the QB ARKSV / skill players tabs'], ['svar', 'ARKSVAR', SVAR_T + ' / 53 a win (FBS)']],
         'cols': [col('fv', 'FV', 'FV, mean outcome', 'i'), col('war', 'WAR', 'college WAR this season', '2'),
-                 col('pfn', 'Stat+', 'position Stat+, 100 average, 25 per SD', 'i', 1), col('xv', 'XV', 'WAR from the stat line', '2', 1),
-                 col('spts', 'SV', 'this season\'s points over replacement a game (QB, RB, WR, TE; FBS games)', 's1', 1),
-                 col('svar', 'SVAR', SVAR_T + ' / 53 a win (FBS)', 's2', 1),
+                 col('pfn', 'Stat+', 'position Stat+, 100 average, 25 per SD', 'i', 1), col('xv', 'ARKV', 'WAR from the stat line', '2', 1),
+                 col('spts', 'ARKSV', 'this season\'s points over replacement a game (QB, RB, WR, TE; FBS games)', 's1', 1),
+                 col('svar', 'ARKSVAR', SVAR_T + ' / 53 a win (FBS)', 's2', 1),
                  col('sn', 'Snaps', 'snaps', 'i', 1), col('xnil', 'xNIL', 'expected NIL worth, $M', 'm', 1)],
         'pre': {'l': 'Rec', 't': '247 composite national rank in the high school class'},
         'gfx': ['pfn', 'xnil'],      # GFX columns after the view (Noah, Nov 18): Stat+ and xNIL in place of Rec and its Δ

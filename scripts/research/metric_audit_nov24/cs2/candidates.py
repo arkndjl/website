@@ -104,7 +104,7 @@ for nm, (c, p, km) in cands.items():
 
 
 def dvals(mo, h, pm=0.5, X=None, kpri=0):
-    """season RWA from the month's maps outside hash half h (as harness.values), variants"""
+    """season ARKRWA from the month's maps outside hash half h (as harness.values), variants"""
     Ta, Tb = C.T0(mo), C.T1(mo)
     gmo = (M.gd >= Ta) & (M.gd < Tb); rmo = (M.d >= Ta) & (M.d < Tb)
     eg, er = gmo & (M.half == h), rmo & (M.half[M.g] == h)
@@ -139,7 +139,7 @@ g4 = {}
 for k in (50, 100, 200, 400):
     g4[k] = float(np.mean([dr2(mo, kpri=k) for mo in tm])); print('kpri', k, g4[k], flush=True)
 k4 = max(g4, key=g4.get)
-dc = {'D1 season RWA pm 1.0': dict(pm=1.0), 'D2 season RWA pm 0 (box only)': dict(pm=0.0),
+dc = {'D1 season ARKRWA pm 1.0': dict(pm=1.0), 'D2 season ARKRWA pm 0 (box only)': dict(pm=0.0),
       'D3 bo3.gg rating as a 14th stat': dict(X=XR), f'D4 shrink toward rating at month start (k {k4})': dict(kpri=k4)}
 drows = []
 for nm, kw in dc.items():

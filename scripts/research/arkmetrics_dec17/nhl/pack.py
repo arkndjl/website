@@ -18,7 +18,7 @@ out = {
         'skaterR': {'pwar': sk[N]['r'], 'pwarBefore': sk[B]['r'], 'marcel': sk[MW]['r'], 'gameScore': sk[GS]['r'], 'war': sk['WAR a 60']['r'],
                     'points': sk['points a 60']['r'], 'raw': sk['pWAR raw (pw0)']['r'], 'n': sk[N]['n']},
         'goalieR': {'pwar': P['R1']['G'][B]['r'], 'marcel': P['R1']['G'][MW]['r'], 'war': P['R1']['G']['WAR a 60']['r'], 'n': P['R1']['G']['n']},
-        'teamR2': {'pwar': T['R2'][N]['predictTeam'], 'pwarBefore': T['R2'][B]['predictTeam'], 'rawHpm': T['R2']['pWAR raw HPM (nested weights)']['predictTeam'],
+        'teamR2': {'pwar': T['R2'][N]['predictTeam'], 'pwarBefore': T['R2'][B]['predictTeam'], 'rawHpm': T['R2']['pWAR raw ARKHPM (nested weights)']['predictTeam'],
                    'marcel': T['R2'][MW]['predictTeam'], 'gameScore': T['R2'][GS]['predictTeam'], 'war': T['R2']['WAR (descriptive)']['predictTeam'],
                    't': T['guard']['t'], 'pairsBetter': T['guard']['pairsBetter'], 'pairs': T['guard']['pairs'], 'teamSeasons': T['R2'][N]['teamSeasons']},
         'shotShareF': {k: P['groups']['F']['cands']['S2 shot share'][k] for k in ('t', 'split_t', 'won', 'seasons', 'wmse', 'base_wmse', 'r')},

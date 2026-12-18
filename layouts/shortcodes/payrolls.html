@@ -11,7 +11,7 @@
 {{- $nhl := eq $lg "nhl" }}{{ $nba := eq $lg "nba" }}{{ $nfl := eq $lg "nfl" }}{{ $mls := eq $lg "mls" -}}
 {{- $logo := not $mls -}}
 {{- $date := lower ((time $D.asof).Format "Jan 2, 2006") -}}
-{{- $vl := index (dict "nhl" "WAR" "nba" "VORX" "nfl" "WAR" "mls" "g+") $lg -}}
+{{- $vl := index (dict "nhl" "WAR" "nba" "VORA" "nfl" "WAR" "mls" "g+") $lg -}}
 {{- $vlast := index (dict "nhl" "2025-26" "nba" "2025-26" "nfl" "2025" "mls" "2026") $lg -}}
 {{- $pay := cond $nfl "Active" (cond $mls "Gtd comp" "Payroll") -}}
 {{- $y := $D.years -}}

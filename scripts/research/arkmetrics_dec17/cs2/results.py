@@ -20,10 +20,10 @@ def dig(d, path):
 
 D = json.loads((HERE / 'describe.json').read_text())
 CARRY = {   # name -> [file, dotted key]: numbers scored before today, carried as they sit in their own files
-    'pro_rating_next_month_r2': ['scripts/research/metric_audit_nov24/cs2/harness.json', 'metrics.RWA rating.predictTeamBoard'],
-    'pro_rating_player_r': ['scripts/research/metric_audit_nov24/cs2/harness.json', 'metrics.RWA rating.playerRValue'],
-    'pro_srwa_next_month_r2': ['scripts/research/metric_audit_nov24/cs2/harness.json', 'metrics.season RWA.predictTeamBoard'],
-    'pro_srwa_player_r': ['scripts/research/metric_audit_nov24/cs2/harness.json', 'metrics.season RWA.playerRValue'],
+    'pro_rating_next_month_r2': ['scripts/research/metric_audit_nov24/cs2/harness.json', 'metrics.ARKRWA rating.predictTeamBoard'],
+    'pro_rating_player_r': ['scripts/research/metric_audit_nov24/cs2/harness.json', 'metrics.ARKRWA rating.playerRValue'],
+    'pro_srwa_next_month_r2': ['scripts/research/metric_audit_nov24/cs2/harness.json', 'metrics.season ARKRWA.predictTeamBoard'],
+    'pro_srwa_player_r': ['scripts/research/metric_audit_nov24/cs2/harness.json', 'metrics.season ARKRWA.playerRValue'],
     'pro_kd_next_month_r2': ['scripts/research/metric_audit_nov24/cs2/harness.json', 'metrics.K-D per round.predictTeamBoard'],
     'pro_hltv2_next_month_r2': ['scripts/research/metric_audit_nov24/cs2/harness.json', ['metrics', 'HLTV 2.0 (approx.)', 'predictTeamBoard']],
     'pro_bo3_next_month_r2': ['scripts/research/metric_audit_nov24/cs2/harness.json', ['metrics', 'bo3.gg rating', 'predictTeamBoard']],
@@ -62,14 +62,14 @@ for k, (f, key) in CARRY.items():
         carry[k] = {'v': None, 'src': f'{f}:{key}', 'missing': str(e)}
 T2, T3, T4 = D['d2_tests'], D['d3_tests'], D['d4_team_year']
 tests = [
-    {'key': 'cs2_pro_stats_one_map', 'what': 'stat line against the map RWA on one map', 'target': 'R2 of a map round share from the two fives, by month',
+    {'key': 'cs2_pro_stats_one_map', 'what': 'stat line against the map ARKRWA on one map', 'target': 'R2 of a map round share from the two fives, by month',
      'before': D['d1_tests']['stats_vs_mapRWA']['held']['before'], 'after': D['d1_tests']['stats_vs_mapRWA']['held']['after'],
      't': D['d1_tests']['stats_vs_mapRWA']['held']['t'], 'k_n': D['d1_tests']['stats_vs_mapRWA']['held']['k_n'], 'result': 'fail'},
 ]
 for k, lab in (('ark', 'ARK form (stat line + outcome credit, no opponents)'), ('stats', 'stat line alone'),
-               ('srwa_in', 'season RWA with opponents solved inside the window'), ('srwa_in0', 'the same without the tier lift')):
+               ('srwa_in', 'season ARKRWA with opponents solved inside the window'), ('srwa_in0', 'the same without the tier lift')):
     h = T2[k + '_vs_srwa']['held']
-    tests.append({'key': 'cs2_pro_' + k + '_heldhalf', 'what': lab + ' against season RWA', 'target': 'held-out-half describe R2 by month',
+    tests.append({'key': 'cs2_pro_' + k + '_heldhalf', 'what': lab + ' against season ARKRWA', 'target': 'held-out-half describe R2 by month',
                   'before': h['before'], 'after': h['after'], 't': h['t'], 'k_n': h['k_n'], 'tune_t': T2[k + '_vs_srwa']['tune']['t'],
                   'in_sample': T3[k + '_vs_srwa']['held'], 'team_year_raw': T4['tests'][k + '_vs_srwa_raw'], 'team_year_adj': T4['tests'][k + '_vs_srwa_adj'],
                   'result': 'fail'})

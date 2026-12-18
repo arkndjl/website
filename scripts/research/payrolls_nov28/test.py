@@ -6,7 +6,7 @@ tell us more about next season's wins than last season's record and next season'
 
 Per team-season s (panel_<lg>.json.gz, PANEL.md):
   above  = sum over players of max(pay - min, 0)                        what he costs beyond a minimum player
-  value  = sum of value over replacement (WAR, VORX, g+ above replacement)
+  value  = sum of value over replacement (WAR, VORA, g+ above replacement)
   rate_s = league above / league value                                 the league's $ a win that season
   surplus_s = rate_s x value - above                                    sums to 0 over the league
 Forms, each predicting win% in s+1 (MLS: points a match), fit on earlier seasons only (walk-forward, first 4 seasons fit only):

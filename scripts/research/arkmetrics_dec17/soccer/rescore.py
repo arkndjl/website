@@ -3,7 +3,7 @@
 """The context map's numbers on the season files as they stand after the keeper change (Dec 17 2026), on the public
 comparison harness (scripts/soccer_public_research.py: a rate x minute shares x 11 by club against the club's goal
 difference a match, same season = describe, next season = predict; finished seasons only) and player by player
-(900+ minutes in both seasons, r against next season's SV a 90).
+(900+ minutes in both seasons, r against next season's ARKSV a 90).
     python3 scripts/research/arkmetrics_dec17/soccer/rescore.py -> results.json 'map'"""
 import json, math, os, sys
 import numpy as np
@@ -41,7 +41,7 @@ def main():
         o['rNextSV'], o['n'] = player_r(f, sv)
         o['rOwnNext'], _ = player_r(f, f)
         out['metrics'][m] = o; print(m, o, flush=True)
-    out['keepers'] = {m: dict(zip(('rNextSV', 'n'), player_r(M[m], sv, 'GK'))) for m in ('p/90', 'SV', 'GAR/90')}
+    out['keepers'] = {m: dict(zip(('rNextSV', 'n'), player_r(M[m], sv, 'GK'))) for m in ('p/90', 'ARKSV', 'GAR/90')}
     print(out['keepers'])
     put('map', out)
 

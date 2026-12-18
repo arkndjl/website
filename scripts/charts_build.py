@@ -97,7 +97,7 @@ def nba():
     M = [m('xpm', 'ARKPM', 'ARK Plus-Minus, points a 100 possessions over an average player', 1, 'xpm'), m('sxpm', 'pARKPM', 'projected ARKPM next season', 1, 'xpm', 1),
          m('oxpm', 'O-ARKPM', 'offensive ARKPM', 1, 'xpm'), m('soxpm', 'pO-ARKPM', 'projected offensive ARKPM', 1, 'xpm', 1),
          m('dxpm', 'D-ARKPM', 'defensive ARKPM', 1, 'xpm'), m('sdxpm', 'pD-ARKPM', 'projected defensive ARKPM', 1, 'xpm', 1),
-         m('vorx', 'VORX', 'wins over replacement on ARKPM', 1), m('bpm', 'BPM', 'box plus-minus', 1, 'xpm'), m('dpm', 'DPM', 'daily plus-minus', 1, 'xpm'),
+         m('vorx', 'VORA', 'wins over replacement on ARKPM', 1), m('bpm', 'BPM', 'box plus-minus', 1, 'xpm'), m('dpm', 'DPM', 'daily plus-minus', 1, 'xpm'),
          m('age', 'Age', 'age', 1), m('g', 'G', 'games', 0, 'g'), m('mp', 'MP', 'minutes', 0), m('mpg', 'MPG', 'minutes a game', 1)]
     B, S, asof, cur = Book(), {}, '', 0
     for f in sorted(glob.glob(os.path.join(ROOT, 'static', 'data', 'nba-xpm', '[12]*.json'))):
@@ -120,7 +120,7 @@ def nba():
 def nhl():
     M = [m('war', 'WAR', 'wins above replacement', 2, 'war'), m('pwar', 'pWAR', 'projected WAR, next season', 2, 'war', 1),
          m('w84', 'WAR/84', 'WAR a full season of his games', 2, 'war'), m('gar', 'GAR', 'goals above replacement', 1),
-         m('hpm', 'HPM', 'hockey plus-minus, goals a 60', 2, 'hpm'), m('o', 'Off', 'offense part of HPM', 2, 'hpm'), m('d', 'Def', 'defense part of HPM', 2, 'hpm'),
+         m('hpm', 'ARKHPM', 'hockey plus-minus, goals a 60', 2, 'hpm'), m('o', 'Off', 'offense part of ARKHPM', 2, 'hpm'), m('d', 'Def', 'defense part of ARKHPM', 2, 'hpm'),
          m('pts', 'Pts', 'points', 0, 'pts'), m('gl', 'G', 'goals', 0, 'pts'), m('gsax', 'GSAx', 'goals saved above expected', 1),
          m('age', 'Age', 'age', 1), m('gp', 'GP', 'games', 0), m('toi', 'TOI', 'minutes on ice', 0)]
     B, S, asof, cur = Book(), {}, '', 0
@@ -140,10 +140,10 @@ def nhl():
 
 # ---------- soccer (big five) ----------
 def soccer():
-    # season value first (SVAR, SV: the descriptive pick), then GAR and the projection (Dec 17 2026)
-    M = [m('svar', 'SVAR', 'season value above replacement', 1, 'gar'), m('sv', 'SV', 'season value a 90', 2, 'r90'),
+    # season value first (ARKSVAR, ARKSV: the descriptive pick), then GAR and the projection (Dec 17 2026)
+    M = [m('svar', 'ARKSVAR', 'season value above replacement', 1, 'gar'), m('sv', 'ARKSV', 'season value a 90', 2, 'r90'),
          m('gar', 'GAR', 'goals above replacement', 1, 'gar'), m('gar90', 'GAR/90', 'GAR a 90 minutes', 2, 'r90'),
-         m('pg90', 'p/90', "next season's SV a 90", 2, 'r90', 1),
+         m('pg90', 'p/90', "next season's ARKSV a 90", 2, 'r90', 1),
          m('nx90', 'npxG+xA /90', 'non-penalty xG + xA a 90', 2, 'x90'), m('gl', 'G', 'goals', 0, 'gl'), m('xg', 'xG', 'expected goals', 1, 'gl'),
          m('a', 'A', 'assists', 0, 'gl'), m('xa', 'xA', 'expected assists', 1, 'gl'), m('mv', 'TM', 'Transfermarkt value, EUR m', 1, 'mv'),
          m('xmv', 'xMV', 'expected market value, EUR m', 1, 'mv', 1), m('age', 'Age', 'age', 1), m('mp', 'MP', 'matches', 0), m('min', 'Min', 'minutes', 0)]
@@ -165,9 +165,9 @@ def soccer():
 
 # ---------- NFL ----------
 def nfl():
-    M = [m('war', 'WAR', 'wins above replacement, no special teams', 2, 'war'), m('xv', 'XV', 'WAR on the stat-line parts that track winning', 2, 'war'),
-         m('av', 'AV', 'approximate value', 1), m('sv', 'SV', 'season value, points over replacement a game', 2),
-         m('svp', 'SV Pts', 'season value, points over replacement, total', 0), m('xv60', 'XV/60', 'XV over an average regular a 60 snaps', 2, 'xp'), m('xp', 'rXP/60', 'points over an average regular a 60 snaps', 2, 'xp'),
+    M = [m('war', 'WAR', 'wins above replacement, no special teams', 2, 'war'), m('xv', 'ARKV', 'WAR on the stat-line parts that track winning', 2, 'war'),
+         m('av', 'AV', 'approximate value', 1), m('sv', 'ARKSV', 'season value, points over replacement a game', 2),
+         m('svp', 'SV Pts', 'season value, points over replacement, total', 0), m('xv60', 'ARKV/60', 'ARKV over an average regular a 60 snaps', 2, 'xp'), m('xp', 'rXP/60', 'points over an average regular a 60 snaps', 2, 'xp'),
          m('pxp', 'pXP/60', 'projected points over an average regular a 60 snaps', 2, 'xp', 1), m('age', 'Age', 'age', 1), m('g', 'G', 'games', 0), m('sn', 'Snaps', 'snaps', 0)]
     B, S = Book(), {}
     src = L('scripts', 'data', 'alltime_src.json.gz')
@@ -179,7 +179,7 @@ def nfl():
         row = B.add(r['pfr'], r['y'], r['n'], tm=r['t'], pos=GP.get(r['g'], r['g']), sv=r['sv'], svp=r['tot'], g=r['gp'])
         row['q'] = (r['gp'] or 0) >= 8; S[r['y']] = str(r['y'])
     d = L('static', 'data', 'nfl-war.json'); cur = d['season']; S[cur] = str(cur); byname = {}
-    if not any(p.get('xv60') is not None for p in d['players']):      # a board file written before XV/60: the metric waits for the next board run
+    if not any(p.get('xv60') is not None for p in d['players']):      # a board file written before ARKV/60: the metric waits for the next board run
         M = [x for x in M if x['k'] != 'xv60']
     for p in d['players']:
         B.add(p['id'], cur, p['n'], p.get('ph'), tm=p.get('t') or p.get('tm'), pos=p['pos'], war=p.get('wav'), xv=p.get('xv'), av=p.get('av'),
@@ -201,7 +201,7 @@ def nfl():
 # ---------- CFB ----------
 def cfb():
     M = [m('fv', 'FV', 'future value, 20-80', 0, 'fv', 1), m('war', 'WAR', 'college wins above replacement', 2, 'war'),
-         m('xv', 'XV', 'WAR on the stat-line parts that track winning', 2, 'war'), m('sv', 'SV', 'season value, points over replacement a game', 2),
+         m('xv', 'ARKV', 'WAR on the stat-line parts that track winning', 2, 'war'), m('sv', 'ARKSV', 'season value, points over replacement a game', 2),
          m('svp', 'SV Pts', 'season value, points over replacement, total', 0), m('age', 'Age', 'age', 1), m('share', 'Snap%', 'share of team snaps, %', 0),
          m('xnil', 'xNIL', 'expected NIL value, $', 0, 'nil', 1), m('ynil', 'yNIL', 'NIL pay from the school budget, $', 0, 'nil')]
     B, S = Book(), {}
@@ -242,7 +242,7 @@ CBB_FROM, CBB_MIN = 2015, 300
 def cbb():
     M = [m('xpm', 'ARKPM', 'ARK Plus-Minus, points a 100 possessions over an average player', 1, 'xpm'), m('pxpm', 'pARKPM', 'projected ARKPM', 1, 'xpm', 1),
          m('oxpm', 'O-ARKPM', 'offensive ARKPM', 1, 'xpm'), m('dxpm', 'D-ARKPM', 'defensive ARKPM', 1, 'xpm'), m('bpm', 'BPM', 'box plus-minus', 1, 'xpm'),
-         m('vorx', 'VORX', 'wins over replacement on ARKPM', 2), m('fv', 'FV', 'future value, 20-80', 0, 'fv', 1), m('age', 'Age', 'age', 1), m('mp', 'Min', 'minutes', 0)]
+         m('vorx', 'VORA', 'wins over replacement on ARKPM', 2), m('fv', 'FV', 'future value, 20-80', 0, 'fv', 1), m('age', 'Age', 'age', 1), m('mp', 'Min', 'minutes', 0)]
     B, S = Book(), {}
     h = L('scripts', 'data', 'cbb_xpm_hist.json.gz'); hc = {k: j for j, k in enumerate(h['cols'])}
     who = {}
@@ -279,7 +279,7 @@ def cbb():
 
 # ---------- tennis ----------
 def tennis():
-    M = [m('sv', 'SV', 'season value, wins over a replacement player', 1), m('pk', 'Peak Elo', 'best Elo of the year', 0, 'elo'),
+    M = [m('sv', 'ARKSV', 'season value, wins over a replacement player', 1), m('pk', 'Peak Elo', 'best Elo of the year', 0, 'elo'),
          m('elo', 'Elo', 'Elo today', 0, 'elo', 1), m('ark', 'ARK', 'chance to beat an average tour player', 3, 'ark', 1),
          m('pa', 'PA', 'points won a 100 points over the average top-100 player against the same opponents', 2, 'pa'),
          m('rpa', 'rPA', 'PA over the last 52 weeks', 2, 'pa'),
@@ -293,7 +293,7 @@ def tennis():
         b = (R.get(pid) or {}).get('dob')
         return dt.date(b // 10000, max(1, b // 100 % 100), max(1, b % 100)) if b else None
     for tour, pre in (('atp', 'a'), ('wta', 'w')):
-        for p in T['tours'][tour]['players']:       # this year reads the board first, so its SV is the board's
+        for p in T['tours'][tour]['players']:       # this year reads the board first, so its ARKSV is the board's
             B.add(p['id'], cur, p['n'], tm=(p.get('nat') or '').upper(), pos=tour.upper(), elo=p.get('elo'), ark=p.get('ark'), hold=p.get('hold'), brk=p.get('brk'),
                   spw=p.get('spw'), rpw=p.get('rpw'), rank=p.get('rank'), sv=p.get('sv'), age=p.get('age'), pa=p.get('ppa'), rpa=p.get('rpa'), q=True)
             S[cur] = str(cur)
@@ -310,8 +310,8 @@ def tennis():
 def cs2():
     import numpy as np
     import cs2_players as cp
-    M = [m('rwa', 'RWA', 'round win added at the end of the year, against an average Tier-1 player', 2, 'rwa', 1),
-         m('srwa', 'RWA (year)', 'the year alone: no decay, no shrink', 2, 'rwa'), m('kpr', 'KPR', 'kills a round', 3, 'kpr'), m('dpr', 'DPR', 'deaths a round', 3, 'kpr', 0, 1),
+    M = [m('rwa', 'ARKRWA', 'round win added at the end of the year, against an average Tier-1 player', 2, 'rwa', 1),
+         m('srwa', 'ARKRWA (year)', 'the year alone: no decay, no shrink', 2, 'rwa'), m('kpr', 'KPR', 'kills a round', 3, 'kpr'), m('dpr', 'DPR', 'deaths a round', 3, 'kpr', 0, 1),
          m('adr', 'ADR', 'damage a round', 1), m('kast', 'KAST', 'rounds with a kill, assist, survival or trade, %', 1), m('age', 'Age', 'age', 1),
          m('maps', 'Maps', 'maps', 0), m('rounds', 'Rounds', 'rounds', 0)]
     board = L('data', 'cs2_players.json'); fitj = json.loads(cp.FIT.read_text()); p = fitj['params']

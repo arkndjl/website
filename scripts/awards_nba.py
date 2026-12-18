@@ -135,7 +135,7 @@ def seasons_data():
             row = {'id': pid, 'n': r['n'], 'tm': r['tm'], 'pos': r.get('pos', ''), 'g': p['games'], 'mp': r['mp'],
                    'gs': p.get('games_started', 0), 'age': r.get('age') or 0, 'sxpm': r.get('sx0', r.get('xpm', 0)) or 0,
                    'vorx': r.get('vorx0', r.get('vorx', 0)) or 0, 'xpm': r.get('xpm', 0) or 0, 'dxpm': r.get('dxpm', 0) or 0,
-                   # team-adjusted ARKPM / VORX (Nov 24 2026: MVP and DPOY pass on them held out; the other races stay on the box blend)
+                   # team-adjusted ARKPM / VORA (Nov 24 2026: MVP and DPOY pass on them held out; the other races stay on the box blend)
                    'rvorx': r.get('vorx', 0) or 0, 'rxpm': r.get('txpm', r.get('xpm', 0)) or 0, 'rdxpm': r.get('tdxpm', r.get('dxpm', 0)) or 0,
                    'ppg': p['pts_per_g'], 'rpg': p['trb_per_g'], 'apg': p['ast_per_g'],
                    'stocks': p['stl_per_g'] + p['blk_per_g'], 'mpg': p['mp_per_g'],

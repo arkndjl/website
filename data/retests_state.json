@@ -30,7 +30,7 @@
 "kind":"data",
 "how":"watch",
 "pr":1254,
-"trigger":"checked on every soccer run; GAR and SVAR move back from the FotMob stand-in by themselves",
+"trigger":"checked on every soccer run; GAR and ARKSVAR move back from the FotMob stand-in by themselves",
 "gate":"no league trails the results",
 "due":"2026-11-01",
 "est":0,
@@ -109,7 +109,7 @@
 },
 {
 "key":"esea_rwa_confirm",
-"t":"ESEA RWA (Nov 30 form): the read on matches played after every fit, and on the forward log",
+"t":"ESEA ARKRWA (Nov 30 form): the read on matches played after every fit, and on the forward log",
 "sp":[
 "CS2"
 ],
@@ -124,7 +124,7 @@
 "result":{
 "d":"2026-12-01",
 "v":"f",
-"e":"forward log loss .6067 to .6235; the Nov 30 RWA form taken down",
+"e":"forward log loss .6067 to .6235; the Nov 30 ARKRWA form taken down",
 "tt":2.47,
 "pr":1605
 },
@@ -132,7 +132,7 @@
 },
 {
 "key":"cs2_rwa_iters",
-"t":"Pro CS2 RWA: 32 opponent passes in place of six",
+"t":"Pro CS2 ARKRWA: 32 opponent passes in place of six",
 "sp":[
 "CS2"
 ],
@@ -522,7 +522,7 @@
 "ar":"teams",
 "kind":"deferred",
 "how":"hand",
-"was":"Nov 30: head to head over the trailing year passed on the three-term model (-0.00097 log loss, t -3.86, 17 of 17 months, top 50 -0.00087) and moves the ARK order only. The live series chance also reads the five's RWA term and was not retested with it",
+"was":"Nov 30: head to head over the trailing year passed on the three-term model (-0.00097 log loss, t -3.86, 17 of 17 months, top 50 -0.00087) and moves the ARK order only. The live series chance also reads the five's ARKRWA term and was not retested with it",
 "trigger":"none: run from the cs2_players game_test rows",
 "gate":"on the four-term model held out: log loss falls with t by month <= -2 and top-50 pairs not worse",
 "due":"2026-12-21",
@@ -563,14 +563,14 @@
 },
 {
 "key":"soccer_fm_gar_keeper_refit",
-"t":"Soccer FotMob stand-in: refit on SV with keepers' saves on shots on target",
+"t":"Soccer FotMob stand-in: refit on ARKSV with keepers' saves on shots on target",
 "sp":[
 "Soccer"
 ],
 "ar":"metrics",
 "kind":"data",
 "how":"hand",
-"was":"Dec 17 2026: SV's keeper term changed and the stand-in's SV target is still the form before it, so this season's keeper rows from FotMob are served on the old footing.",
+"was":"Dec 17 2026: ARKSV's keeper term changed and the stand-in's ARKSV target is still the form before it, so this season's keeper rows from FotMob are served on the old footing.",
 "trigger":"the FotMob match cache is on the machine",
 "gate":"no gate: fit and serve on the same form; report r against the Understat SV on shared seasons (was .95)",
 "due":"2026-12-24",
@@ -707,14 +707,14 @@
 },
 {
 "key":"ovr_tennis_cs2_ideas",
-"t":"CS2 OVR (the tennis half ran Dec 17): season RWA, sample shrink, age, a talent band and teammates' rating",
+"t":"CS2 OVR (the tennis half ran Dec 17): season ARKRWA, sample shrink, age, a talent band and teammates' rating",
 "sp":[
 "CS2"
 ],
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 28: not run; OVR reads ARK and the RWA rating as tested, anchors from the current board; Nov 28 round 3: still no dated rating history to test on, teammates' rating added to the list; Dec 17: the tennis half was run (ATP rPA and age shipped, WTA nothing; scripts/research/arkmetrics_dec17/tennis), the CS2 half is still open",
+"was":"Nov 28: not run; OVR reads ARK and the ARKRWA rating as tested, anchors from the current board; Nov 28 round 3: still no dated rating history to test on, teammates' rating added to the list; Dec 17: the tennis half was run (ATP rPA and age shipped, WTA nothing; scripts/research/arkmetrics_dec17/tennis), the CS2 half is still open",
 "trigger":"a month-by-month pro player rating file (cs2 player ratings by month)",
 "gate":"the OVR gate on next-six-months results",
 "due":"2027-01-15",
@@ -1026,14 +1026,14 @@
 },
 {
 "key":"backup_grade_nhl_pwar",
-"t":"NHL backup watch and depth chart grade: the calibrated pWAR a 60 in place of HPM",
+"t":"NHL backup watch and depth chart grade: the calibrated pWAR a 60 in place of ARKHPM",
 "sp":[
 "NHL"
 ],
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 17: not run. HPM beat Marcel GAR a 60 on who passes the starter (log loss .437 to .466, Nov 27); the calibrated pWAR was never the candidate",
+"was":"Dec 17: not run. ARKHPM beat Marcel GAR a 60 on who passes the starter (log loss .437 to .466, Nov 27); the calibrated pWAR was never the candidate",
 "trigger":"by hand, any time (past seasons only)",
 "gate":"the backup passes the starter in ice time a game next season, log loss, paired t <= -2 by season",
 "due":"2027-01-31",
@@ -1612,14 +1612,14 @@
 },
 {
 "key":"pxp_by_component",
-"t":"pXP/60 by component: the AV part and the XV part of the rate each on its own K, then the board's weights",
+"t":"pXP/60 by component: the AV part and the ARKV part of the rate each on its own K, then the board's weights",
 "sp":[
 "NFL"
 ],
 "ar":"metrics",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 17 2026 (scripts/research/arkmetrics_dec17/nfl/): with XV on weights fit without the season, next-season rXP/60 MSE .2451 to .2438 (t -3.35, 9 of 9 seasons), team guard .2436 to .2446; on the board's own rows (the fit script's step) .2149 to .2143, t -1.92, 8 of 9, short of the bar, so the live form stays marcelM",
+"was":"Dec 17 2026 (scripts/research/arkmetrics_dec17/nfl/): with ARKV on weights fit without the season, next-season rXP/60 MSE .2451 to .2438 (t -3.35, 9 of 9 seasons), team guard .2436 to .2446; on the board's own rows (the fit script's step) .2149 to .2143, t -1.92, 8 of 9, short of the bar, so the live form stays marcelM",
 "trigger":"2026 season finished: one more target season in scripts/nfl_rate_research.py (YEARS to 2026)",
 "gate":"the fit script's own step: marcelC against marcelM at paired t <= -2 and 7 or more seasons; it adopts the form by itself",
 "due":"2027-02-28",
@@ -1637,7 +1637,7 @@
 "how":"hand",
 "was":"Nov 30: the pug-based grade left the win chance (FACEIT elo alone 0.6075 against 0.6068 with it on the forward log, t 0.46, 111 matches). The official-only grade could not be tested: the archive holds no rolling form and the league pricer holds official grades only for 1NT and its next opponent",
 "trigger":"official grades for every Main team in the rankings pull",
-"gate":"logged before each match for 300 lines, then added beside FACEIT elo and RWA: forward-log loss lower at t by day <= -2",
+"gate":"logged before each match for 300 lines, then added beside FACEIT elo and ARKRWA: forward-log loss lower at t by day <= -2",
 "due":"2027-03-01",
 "est":1,
 "state":"waiting"
@@ -1708,7 +1708,7 @@
 },
 {
 "key":"esea_rwa_form_s60",
-"t":"RWA: stat by stat shrink, 32 opponent passes and the low-sample gap shrink, again",
+"t":"ARKRWA: stat by stat shrink, 32 opponent passes and the low-sample gap shrink, again",
 "sp":[
 "CS2"
 ],
@@ -1787,14 +1787,14 @@
 },
 {
 "key":"sv_nfl_season_shrink",
-"t":"NFL SV shrunk within the season by plays (QBs, skill players, defenders)",
+"t":"NFL ARKSV shrunk within the season by plays (QBs, skill players, defenders)",
 "sp":[
 "NFL"
 ],
 "ar":"metrics",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 17 2026: registered, not run. Inside its own tabs SV's held-out describe is .284 (QB), .073 (skill) and .045 (defenders) against XV's .537, .444 and .267; the SV replay keeps sums and no play counts",
+"was":"Dec 17 2026: registered, not run. Inside its own tabs ARKSV's held-out describe is .284 (QB), .073 (skill) and .045 (defenders) against ARKV's .537, .444 and .267; the ARKSV replay keeps sums and no play counts",
 "trigger":"play counts added to scripts/research/metric_audit_nov24/nfl/sv_prep.py (n a player and scope)",
 "gate":"describe held out inside each tab up at paired t <= -2 and 6 of 8 seasons, the season total not lower in sample by more than .02",
 "due":"2027-03-15",
@@ -1945,14 +1945,14 @@
 },
 {
 "key":"esea_game_inputs",
-"t":"1NT preview inputs beside RWA: world rank, form, team Elo, record, head to head, continuity, rest",
+"t":"1NT preview inputs beside ARKRWA: world rank, form, team Elo, record, head to head, continuity, rest",
 "sp":[
 "CS2"
 ],
 "ar":"games",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 30: all failed held out beside the RWA gap and FACEIT level (t by day: world rating -0.37, 60-day form +1.04, last five +1.19, season residual +1.09, record +1.68, team Elo +0.78, head to head +1.02, continuity -0.67, rest +1.17)",
+"was":"Nov 30: all failed held out beside the ARKRWA gap and FACEIT level (t by day: world rating -0.37, 60-day form +1.04, last five +1.19, season residual +1.09, record +1.68, team Elo +0.78, head to head +1.02, continuity -0.67, rest +1.17)",
 "trigger":"season 60 in the archive",
 "gate":"scripts/research/esea_game_nov30/prereg.md B as amended: held log loss lower, t by day <= -2, most months, Main not worse at t >= 1, and ahead of the live model in Main at t <= -2",
 "due":"2027-04-15",
@@ -1961,7 +1961,7 @@
 },
 {
 "key":"esea_top_curve",
-"t":"1NT preview: a curve on the RWA gap (big gaps worth less than the line says)",
+"t":"1NT preview: a curve on the ARKRWA gap (big gaps worth less than the line says)",
 "sp":[
 "CS2"
 ],
@@ -1977,7 +1977,7 @@
 },
 {
 "key":"esea_rwa_slope",
-"t":"1NT preview: the RWA slope refit by division on earlier seasons",
+"t":"1NT preview: the ARKRWA slope refit by division on earlier seasons",
 "sp":[
 "CS2"
 ],
@@ -2000,7 +2000,7 @@
 "ar":"games",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 30: failed. Each pool map's five-man split term weighted by how often both teams play it (the three most likely) added nothing beside the RWA gap (log loss 0.5947 to 0.5955, t 0.73, 0 of 4 months). The term still prices each map once the veto is known",
+"was":"Nov 30: failed. Each pool map's five-man split term weighted by how often both teams play it (the three most likely) added nothing beside the ARKRWA gap (log loss 0.5947 to 0.5955, t 0.73, 0 of 4 months). The term still prices each map once the veto is known",
 "trigger":"season 60 in the archive, or veto logs (who banned what) from the match rooms",
 "gate":"scripts/research/esea_game_nov30/prereg.md C: held log loss lower, t by day <= -2, most months, Main not worse at t >= 1, ahead of the live model in Main",
 "due":"2027-04-15",
@@ -2032,23 +2032,23 @@
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 30: every refit beat the shipped weights on the held map (R2 .910 to .917 ridge, .923 least squares, .930 with added stats; t -6.25) and none shipped: a fit on team sums puts damage and opening duels at zero, and the ridge weights as RWA row values predicted the next match worse (t 2.46)",
+"was":"Nov 30: every refit beat the shipped weights on the held map (R2 .910 to .917 ridge, .923 least squares, .930 with added stats; t -6.25) and none shipped: a fit on team sums puts damage and opening duels at zero, and the ridge weights as ARKRWA row values predicted the next match worse (t 2.46)",
 "trigger":"round-by-round data on file (FACEIT Downloads API or .dem files): a win probability added by round splits credit inside a five",
-"gate":"scripts/research/rwa_ark_nov30/prereg.md Q2b as amended: better on the held map at t <= -2 and not worse as RWA row values at t >= 2",
+"gate":"scripts/research/rwa_ark_nov30/prereg.md Q2b as amended: better on the held map at t <= -2 and not worse as ARKRWA row values at t >= 2",
 "due":"2027-04-15",
 "est":1,
 "state":"waiting"
 },
 {
 "key":"arkrank_rwa_input",
-"t":"ARKRANK world rank: the RWA gap beside the world rating",
+"t":"ARKRANK world rank: the ARKRWA gap beside the world rating",
 "sp":[
 "CS2"
 ],
 "ar":"teams",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 30: on North America held matches the RWA gap beside the world rating passed (log loss .6425 to .5953, t -4.79 by match day, both seasons, 1,444 matches) and the world rating beside RWA added nothing (t -0.17). It cannot ship: the regions file has no box lines, so RWA does not exist for the other regions",
+"was":"Nov 30: on North America held matches the ARKRWA gap beside the world rating passed (log loss .6425 to .5953, t -4.79 by match day, both seasons, 1,444 matches) and the world rating beside ARKRWA added nothing (t -0.17). It cannot ship: the regions file has no box lines, so ARKRWA does not exist for the other regions",
 "trigger":"box lines pulled for every region",
 "gate":"held log loss beside the world rating lower at t by match day <= -2, both seasons, every region rated",
 "due":"2027-04-15",
@@ -2205,14 +2205,14 @@
 },
 {
 "key":"esea_rwa_settings",
-"t":"ESEA RWA settings: one larger shrink, decay, outcome credit weight, opponent weight, headshots, sniper kills, seasons 46-52",
+"t":"ESEA ARKRWA settings: one larger shrink, decay, outcome credit weight, opponent weight, headshots, sniper kills, seasons 46-52",
 "sp":[
 "CS2"
 ],
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 30: all failed held out against the shipped RWA (log loss .6021; t by match day: shrink 30 rounds -1.78, half-life 730 days -0.38, no outcome credit -0.57, opponent weight .8 +5.02, headshots +4.43, sniper kills +0.28, seasons 46-52 +5.31). The stat-by-stat shrink, 32 opponent passes and the low-sample shrink at the match shipped (.6021 to .5886, t -3.76)",
+"was":"Nov 30: all failed held out against the shipped ARKRWA (log loss .6021; t by match day: shrink 30 rounds -1.78, half-life 730 days -0.38, no outcome credit -0.57, opponent weight .8 +5.02, headshots +4.43, sniper kills +0.28, seasons 46-52 +5.31). The stat-by-stat shrink, 32 opponent passes and the low-sample shrink at the match shipped (.6021 to .5886, t -3.76)",
 "trigger":"season 60 in the archive",
 "gate":"scripts/research/rwa_ark_nov30/prereg.md Q2a: held log loss lower, t by match day <= -2, both held seasons, Main not worse at t >= 1",
 "due":"2027-04-15",
@@ -2285,7 +2285,7 @@
 },
 {
 "key":"cbb_vorx_level",
-"t":"CBB VORX replacement level refit each season",
+"t":"CBB VORA replacement level refit each season",
 "sp":[
 "CBB"
 ],
@@ -2316,14 +2316,14 @@
 },
 {
 "key":"cbb_returning_lead_confirm",
-"t":"CBB returning tab: Ret+In VORX as the lead, read on the live tab's own columns (VORX by position) against 2026-27's final ratings",
+"t":"CBB returning tab: Ret+In VORA as the lead, read on the live tab's own columns (VORA by position) against 2026-27's final ratings",
 "sp":[
 "CBB"
 ],
 "ar":"teams",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 17: next-season rating R2 .706 on Ret + In VORX against .027 on Ret Min% (t -33.1, 18 of 18), on the flat-line VORX of the committed history",
+"was":"Dec 17: next-season rating R2 .706 on Ret + In VORA against .027 on Ret Min% (t -33.1, 18 of 18), on the flat-line VORA of the committed history",
 "trigger":"2026-27 finished",
 "gate":"scripts/research/arkmetrics_dec17/cbb/prereg.md R1: R2 above Ret Min%'s on the October 2026 tab's own rows; also read Net against the change in rating",
 "due":"2027-04-19",
@@ -2425,14 +2425,14 @@
 },
 {
 "key":"cbb_next_pos",
-"t":"CBB Next (next-season VORX) refit on the position lines",
+"t":"CBB Next (next-season VORA) refit on the position lines",
 "sp":[
 "CBB"
 ],
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"trigger":"Next's target is still VORX on the flat -1.4 line (data/cbb_next_fit.json); refit it on the position lines with the 2026-27 season in",
+"trigger":"Next's target is still VORA on the flat -1.4 line (data/cbb_next_fit.json); refit it on the position lines with the 2026-27 season in",
 "gate":"scripts/cbb_next_research.py with the target on scripts/repl_levels.py cbb_line: walk-forward RMSE no worse (t > -2) than the flat-line fit on the same target",
 "due":"2027-05-05",
 "est":0,
@@ -2856,9 +2856,9 @@
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 17: on 857 team-years the players' mean read r .936 against the team's round share, compared to .565 for season RWA (schedule adjusted .939 against .688); on the held-out half of a month's maps it read R2 .044 against .113 (t -12.91), and the stat line on one map tied the map RWA (.925 against .928, t -1.79). No pro page shows a map or a one-team season line, so nothing shipped",
+"was":"Dec 17: on 857 team-years the players' mean read r .936 against the team's round share, compared to .565 for season ARKRWA (schedule adjusted .939 against .688); on the held-out half of a month's maps it read R2 .044 against .113 (t -12.91), and the stat line on one map tied the map ARKRWA (.925 against .928, t -1.79). No pro page shows a map or a one-team season line, so nothing shipped",
 "trigger":"a pro box score, series line, or one-team season table is built",
-"gate":"scripts/research/arkmetrics_dec17/cs2/prereg.md family D, test 1 on that surface's rows: higher one-map R2 than the map RWA at t by month >= 2",
+"gate":"scripts/research/arkmetrics_dec17/cs2/prereg.md family D, test 1 on that surface's rows: higher one-map R2 than the map ARKRWA at t by month >= 2",
 "due":"2027-06-01",
 "est":1,
 "state":"waiting"
@@ -2974,7 +2974,7 @@
 "ar":"metrics",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 30: GAR a 90 .629 on next season's club goal difference against .608 (market value, 6 of 11 pairs, p .80), .605 (on-pitch xGD), .513 (G+A a 90), .493 (npxG+xA a 90); SV read .616, under GAR a 90",
+"was":"Nov 30: GAR a 90 .629 on next season's club goal difference against .608 (market value, 6 of 11 pairs, p .80), .605 (on-pitch xGD), .513 (G+A a 90), .493 (npxG+xA a 90); ARKSV read .616, under GAR a 90",
 "trigger":"2026-27 finished",
 "gate":"GAR a 90 above market value with bootstrap p >= .9",
 "due":"2027-06-29",
@@ -3006,7 +3006,7 @@
 "ar":"metrics",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 17 2026: on 941 keeper rows the term read t -1.30 on next-season SV a 90 and -0.04 on the time split (6 of 10 seasons, r .370 to .374). A keeper's p/90 stays close to a constant.",
+"was":"Dec 17 2026: on 941 keeper rows the term read t -1.30 on next-season ARKSV a 90 and -0.04 on the time split (6 of 10 seasons, r .370 to .374). A keeper's p/90 stays close to a constant.",
 "trigger":"2026-27 finished",
 "gate":"paired t <= -2, time split t <= -2",
 "due":"2027-06-29",
@@ -3130,7 +3130,7 @@
 },
 {
 "key":"cs2_rwa_stab_unc",
-"t":"Pro CS2 RWA: stat-by-stat shrink and the low-sample shrink at the match",
+"t":"Pro CS2 ARKRWA: stat-by-stat shrink and the low-sample shrink at the match",
 "sp":[
 "CS2"
 ],
@@ -3146,7 +3146,7 @@
 },
 {
 "key":"cs2_srwa_in_window",
-"t":"Pro CS2 season RWA with the opposing five's credit solved inside the window",
+"t":"Pro CS2 season ARKRWA with the opposing five's credit solved inside the window",
 "sp":[
 "CS2"
 ],
@@ -3358,7 +3358,7 @@
 },
 {
 "key":"nba_vorx_level",
-"t":"NBA VORX replacement level refit each season",
+"t":"NBA VORA replacement level refit each season",
 "sp":[
 "NBA"
 ],
@@ -3374,7 +3374,7 @@
 },
 {
 "key":"nba_vorx_pos",
-"t":"NBA VORX replacement lines by position",
+"t":"NBA VORA replacement lines by position",
 "sp":[
 "NBA"
 ],
@@ -3471,7 +3471,7 @@
 },
 {
 "key":"ovr_round2_ideas",
-"t":"OVR round 2 ideas that failed: last season's trend, a separate defense weight, HPM beside pWAR, and minutes a game for NHL D, G and soccer",
+"t":"OVR round 2 ideas that failed: last season's trend, a separate defense weight, ARKHPM beside pWAR, and minutes a game for NHL D, G and soccer",
 "sp":[
 "NBA",
 "NHL",
@@ -3718,7 +3718,7 @@
 },
 {
 "key":"pwar_nhl_d_comps",
-"t":"NHL defencemen pWAR: every HPM component as its own term (shipped for forwards)",
+"t":"NHL defencemen pWAR: every ARKHPM component as its own term (shipped for forwards)",
 "sp":[
 "NHL"
 ],
@@ -3734,14 +3734,14 @@
 },
 {
 "key":"ovr_game_rv_nhl",
-"t":"NHL game model: each returning skater's projected HPM in the lineup value (rv) replaced by a line in his OVR rate (or plain pWAR a 60), fit on last season's skaters",
+"t":"NHL game model: each returning skater's projected ARKHPM in the lineup value (rv) replaced by a line in his OVR rate (or plain pWAR a 60), fit on last season's skaters",
 "sp":[
 "NHL"
 ],
 "ar":"teams",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 28: OVR held-out log loss worse, lined t -1.98 / all t -2.29 (round 3 form), -2.20 / -2.69 after round 4; plain pWAR -1.75 / -1.94; HPM stays",
+"was":"Nov 28: OVR held-out log loss worse, lined t -1.98 / all t -2.29 (round 3 form), -2.20 / -2.69 after round 4; plain pWAR -1.75 / -1.94; ARKHPM stays",
 "trigger":"2026-27 finished; or point-in-time OVR coefficients (fit only on seasons before each game season)",
 "gate":"nhl_games gate: tune t >= 1.5, held > -1, lined and all games",
 "due":"2027-07-07",
@@ -3750,7 +3750,7 @@
 },
 {
 "key":"nhl_pwar_goalie_form",
-"t":"NHL goalie pWAR with the last three seasons' WAR a 60 (and age) beside HPM",
+"t":"NHL goalie pWAR with the last three seasons' WAR a 60 (and age) beside ARKHPM",
 "sp":[
 "NHL"
 ],
@@ -4877,7 +4877,7 @@
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 17 2026 (the tennis half of ovr_tennis_cs2_ideas): on every pool player the shrink passed the gate on value r alone (next season's SV a match squared error .017981 to .017830, t -1.33; value r t 5.08) and age the same way (t -.62, value r t 5.10); on the 200 best by ARK the suite kept age (t -2.44, value r t 5.91) and not the shrink. The two readings kept different inputs, so WTA OVR stays on ARK alone. This season's rPA failed for WTA (t .51).",
+"was":"Dec 17 2026 (the tennis half of ovr_tennis_cs2_ideas): on every pool player the shrink passed the gate on value r alone (next season's ARKSV a match squared error .017981 to .017830, t -1.33; value r t 5.08) and age the same way (t -.62, value r t 5.10); on the 200 best by ARK the suite kept age (t -2.44, value r t 5.91) and not the shrink. The two readings kept different inputs, so WTA OVR stays on ARK alone. This season's rPA failed for WTA (t .51).",
 "trigger":"the 2027 season is over (Dec 31 2026 rows scored on 2027)",
 "gate":"the OVR gate, with the same inputs kept on the full pool and on the 200 best by ARK",
 "due":"2027-12-12",
@@ -5002,16 +5002,16 @@
 "ar":"metrics",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 17 2026: QB tied pSV/60 (t -0.02); RB beat raw EPA a carry (t -2.67) and tied a Marcel shrink of it (t -0.69); WR and TE not run (target ids complete only from 2025)",
+"was":"Dec 17 2026: QB tied pARKSV/60 (t -0.02); RB beat raw EPA a carry (t -2.67) and tied a Marcel shrink of it (t -0.69); WR and TE not run (target ids complete only from 2025)",
 "trigger":"three seasons of complete target ids (2025-27) for the receiver parts, and 2026-27 as held-out seasons for QB and RB",
-"gate":"next-season EPA a play, QB against pSV/60, RB against the Marcel shrink on EPA a carry, WR and TE against the same shrink on EPA a target, t <= -2",
+"gate":"next-season EPA a play, QB against pARKSV/60, RB against the Marcel shrink on EPA a carry, WR and TE against the same shrink on EPA a target, t <= -2",
 "due":"2028-02-23",
 "est":1,
 "state":"waiting"
 },
 {
 "key":"cfb_psv_receivers",
-"t":"pSV/60 for CFB receivers and tight ends, and RB targets",
+"t":"pARKSV/60 for CFB receivers and tight ends, and RB targets",
 "sp":[
 "CFB"
 ],

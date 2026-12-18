@@ -1,7 +1,7 @@
 // Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 // Research (Oct 29 2026, Noah: "players who haven't played enough snaps to qualify should still have the snaps they
 // have played feed FV, regressed"). The board's production term already takes every snap (Marcel blend, FV_K 3000
-// weighted snaps). The stat terms on top of it, the FV badges (FV_BADGE) and XV parts (FV_XV), are each regressed by
+// weighted snaps). The stat terms on top of it, the FV badges (FV_BADGE) and ARKV parts (FV_XV), are each regressed by
 // their own volume k but only computed for players with 100+ snaps: below that the term is 0 (the qualifier mean).
 // Test: give the sub-100 players the same regressed z (their rate pulled toward the qualifier mean by n / (n + k),
 // standardized on the qualifiers so nobody else moves) and score both on NFL AV a season, leave one final season out.

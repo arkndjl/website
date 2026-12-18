@@ -102,7 +102,7 @@ def season_rows(S):
     for r in d['players']:
         x = out.setdefault(r['p'], {'id': r['p'], 'n': r['n'], 'gar': 0.0, 'svar': None, 'g': 0, 'a': 0, 'min': 0, '_m': -1})
         x['gar'] += r.get('gar') or 0; x['g'] += r.get('g') or 0; x['a'] += r.get('a') or 0; x['min'] += r.get('min') or 0
-        if r.get('svar') is not None: x['svar'] = (x['svar'] or 0.0) + r['svar']      # SV over replacement (soccer_sv.py)
+        if r.get('svar') is not None: x['svar'] = (x['svar'] or 0.0) + r['svar']      # ARKSV over replacement (soccer_sv.py)
         if (r.get('min') or 0) > x['_m']:
             x['_m'] = r.get('min') or 0
             x.update(team=r['team'], lg=r['lg'], tid=esp.get(r['team']), pos=r.get('pos'))

@@ -1,7 +1,7 @@
 {{- /* 1NT MVP tracker and player form (data/esea_mvps.json, scripts/esea_mvps.py; official maps only: league, cups, qualifiers).
        part="count": one row a player, map MVPs and Bo3 series MVPs kept apart (every header sorts).
        part="log":   every MVP, newest first, stamped by map or series; filters are row subsets (kind, player).
-       part="form":  a player's RWA and ARK Rating map by map, a 10-map rolling line, season bands; drawn in the browser. */ -}}
+       part="form":  a player's ARKRWA and ARK Rating map by map, a 10-map rolling line, season bands; drawn in the browser. */ -}}
 {{- $D := site.Data.esea_mvps -}}
 {{- $part := .Get "part" | default "count" -}}
 {{- $ny := "America/New_York" -}}
@@ -73,7 +73,7 @@
   </ul>
   <div class="n1v__tbl">
   <table class="cfb__table">
-    <thead><tr><th data-k="0">Player</th><th data-k="1" data-num title="official maps for 1NT">Maps</th><th data-k="2" data-num title="map MVPs: best ARK Rating on 1NT's side of a map">Map MVPs</th><th data-k="3" data-num title="map MVPs a map played">Map MVP %</th><th data-k="4" data-num title="Bo3 series played (2+ maps)">Series</th><th data-k="5" data-num title="series MVPs: best round-weighted RWA over a Bo3, among players in half its rounds">Series MVPs</th><th data-k="6" data-num title="last map MVP">Last map</th><th data-k="7" data-num title="last series MVP">Last series</th></tr></thead>
+    <thead><tr><th data-k="0">Player</th><th data-k="1" data-num title="official maps for 1NT">Maps</th><th data-k="2" data-num title="map MVPs: best ARK Rating on 1NT's side of a map">Map MVPs</th><th data-k="3" data-num title="map MVPs a map played">Map MVP %</th><th data-k="4" data-num title="Bo3 series played (2+ maps)">Series</th><th data-k="5" data-num title="series MVPs: best round-weighted ARKRWA over a Bo3, among players in half its rounds">Series MVPs</th><th data-k="6" data-num title="last map MVP">Last map</th><th data-k="7" data-num title="last series MVP">Last series</th></tr></thead>
     <tbody>
     {{- range $D.count }}
     <tr><td>{{ with .country }}{{ partial "px/flag.html" . }}{{ end }}{{ .name }}</td><td class="cfb__num">{{ .maps }}</td><td class="cfb__num"><b>{{ .mapMvps }}</b></td><td class="cfb__num">{{ if .maps }}{{ printf "%.0f" (mul 100.0 (div (float .mapMvps) .maps)) }}%{{ end }}</td><td class="cfb__num">{{ .series }}</td><td class="cfb__num"><b>{{ .seriesMvps }}</b></td>
@@ -101,7 +101,7 @@
   </div>
   <div class="n1v__tbl n1v__scroll">
   <table class="cfb__table">
-    <thead><tr><th>Date</th><th title="map = one map's MVP; series = a Bo3's MVP">MVP</th><th>Player</th><th>Event</th><th>Opponent</th><th title="the map, or the series">Map</th><th title="map score, or series score in maps">Score</th><th title="ARK Rating, that map or series">ARK</th><th title="round win % added per round, that map or series">RWA</th></tr></thead>
+    <thead><tr><th>Date</th><th title="map = one map's MVP; series = a Bo3's MVP">MVP</th><th>Player</th><th>Event</th><th>Opponent</th><th title="the map, or the series">Map</th><th title="map score, or series score in maps">Score</th><th title="ARK Rating, that map or series">ARK</th><th title="round win % added per round, that map or series">ARKRWA</th></tr></thead>
     <tbody>
     {{- range $D.log }}
     <tr class="is-{{ .k }}" data-k="{{ .k }}" data-p="{{ .name }}">
@@ -119,7 +119,7 @@
     </tbody>
   </table>
   </div>
-  <div class="win__status"><span title="every MVP on an official 1NT map, newest first; a Bo3's series MVP sits above its maps. Map MVP = best ARK Rating on 1NT's side of the map. Series MVP = best round-weighted RWA over the series among players in half its rounds (ties to more kills).">MVP tracker · <span data-n1v-n>{{ len $D.log }}</span> MVPs</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span title="every MVP on an official 1NT map, newest first; a Bo3's series MVP sits above its maps. Map MVP = best ARK Rating on 1NT's side of the map. Series MVP = best round-weighted ARKRWA over the series among players in half its rounds (ties to more kills).">MVP tracker · <span data-n1v-n>{{ len $D.log }}</span> MVPs</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 <script>document.querySelectorAll('.n1v--log').forEach(function (w) {
   var k = '', p = '', rows = [].slice.call(w.querySelectorAll('tbody tr')), n = w.querySelector('[data-n1v-n]');
@@ -147,10 +147,10 @@
   <div class="n1v__strip wintabs__strip" role="tablist" aria-label="player">
     {{- range $i, $n := $names }}<button type="button" class="wintabs__tab{{ if eq $i 0 }} is-active{{ end }}" role="tab" data-n1v-f="{{ $n }}">{{ $n }}</button>{{ end }}
   </div>
-  <div class="n1v__key"><span><i style="background:var(--n1v-teal)"></i>ARK Rating, 10-map rolling</span><span><i style="background:var(--n1v-map)"></i>RWA, 10-map rolling</span><span><i style="background:var(--foreground);opacity:.35"></i>one map</span><span><i style="background:var(--n1v-iris)"></i>ESEA season</span></div>
+  <div class="n1v__key"><span><i style="background:var(--n1v-teal)"></i>ARK Rating, 10-map rolling</span><span><i style="background:var(--n1v-map)"></i>ARKRWA, 10-map rolling</span><span><i style="background:var(--foreground);opacity:.35"></i>one map</span><span><i style="background:var(--n1v-iris)"></i>ESEA season</span></div>
   <div class="n1v__chart" data-n1v-chart></div>
   <div class="n1v__read" data-n1v-read></div>
-  <div class="win__status"><span title="every official map for 1NT (league, cups, qualifiers), in order; RWA = round win % added per round on that map, ARK Rating = that map's rating; the line is the mean of the last 10 maps, weighted by rounds">player form · map by map</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span title="every official map for 1NT (league, cups, qualifiers), in order; ARKRWA = round win % added per round on that map, ARK Rating = that map's rating; the line is the mean of the last 10 maps, weighted by rounds">player form · map by map</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
   <script type="application/json" data-n1v-json>{{ $ss := last 5 $D.seasons }}{{ $t0 := index (index $ss 0) 1 }}{{/* last five seasons only (Noah, Dec 1) */}}
 {{- $f := dict }}{{ range $names }}{{ $all := index $D.form . }}{{ $n := 0 }}{{ range $all }}{{ if lt (index . 0) $t0 }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ $pts := after $n $all }}{{ if ge (len $pts) 10 }}{{ $f = merge $f (dict . $pts) }}{{ end }}{{ end }}{{ dict "form" $f "seasons" $ss | jsonify | safeJS }}</script>
 </div>
@@ -163,14 +163,14 @@
   function draw(name) {
     var L = D.form[name] || []; box.textContent = ''; rd.textContent = '';
     var W = Math.max(300, Math.round(box.clientWidth || 600)), ph = W < 500 ? 110 : 140, gap = 22, H = ph * 2 + gap + 22, l = 34, r = 8, t = 6;
-    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'shape-rendering': 'crispEdges', role: 'img', 'aria-label': name + ' RWA and ARK Rating by map' }, box);
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'shape-rendering': 'crispEdges', role: 'img', 'aria-label': name + ' ARKRWA and ARK Rating by map' }, box);
     var n = L.length, X = function (i) { return l + (n < 2 ? 0 : i * (W - l - r) / (n - 1)); };
     // season bands: alternate iris tint between season starts
     var ss = D.seasons || [], idx = function (at) { for (var i = 0; i < n; i++) if (L[i][0] >= at) return i; return n; };
     ss.forEach(function (s, k) { var a = idx(s[1]), b = k + 1 < ss.length ? idx(ss[k + 1][1]) : n; if (b <= a) return;
       el('rect', { x: X(a) - 2, y: t, width: Math.max(2, X(b - 1) - X(a) + 4), height: H - t - 18, fill: 'var(--n1v-iris)', opacity: k % 2 ? .10 : .22 }, svg);
       var tx = el('text', { x: (X(a) + X(b - 1)) / 2, y: H - 5, 'text-anchor': 'middle', opacity: .8 }, svg); tx.textContent = 'S' + s[0]; });
-    [[3, 'ARK', 'var(--n1v-teal)', 1, function (v) { return v.toFixed(2); }], [2, 'RWA', 'var(--n1v-map)', 0, function (v) { return (v > 0 ? '+' : '') + v.toFixed(1); }]].forEach(function (c, k) {
+    [[3, 'ARK', 'var(--n1v-teal)', 1, function (v) { return v.toFixed(2); }], [2, 'ARKRWA', 'var(--n1v-map)', 0, function (v) { return (v > 0 ? '+' : '') + v.toFixed(1); }]].forEach(function (c, k) {
       var j = c[0], y0 = t + k * (ph + gap), vals = L.map(function (q) { return q[j]; }).filter(function (v) { return v != null; });
       if (!vals.length) return;
       var lo = Math.min.apply(null, vals.concat([c[3]])), hi = Math.max.apply(null, vals.concat([c[3]])), pad = (hi - lo) * .06 || .5; lo -= pad; hi += pad;
@@ -190,11 +190,11 @@
       i = Math.max(0, Math.min(n - 1, i)); var q = L[i]; if (!q) return;
       cur.setAttribute('x1', X(i)); cur.setAttribute('x2', X(i)); cur.setAttribute('opacity', .5);
       var r10 = roll(L.slice(0, i + 1), 2).pop(), a10 = roll(L.slice(0, i + 1), 3).pop();
-      rd.textContent = day(q[0]) + (q[1] ? ' · S' + q[1] : '') + ' · map ' + (i + 1) + ' of ' + n + ' · ARK ' + (q[3] == null ? '–' : q[3].toFixed(2)) + ' · RWA ' + (q[2] == null ? '–' : (q[2] > 0 ? '+' : '') + q[2].toFixed(1)) +
+      rd.textContent = day(q[0]) + (q[1] ? ' · S' + q[1] : '') + ' · map ' + (i + 1) + ' of ' + n + ' · ARK ' + (q[3] == null ? '–' : q[3].toFixed(2)) + ' · ARKRWA ' + (q[2] == null ? '–' : (q[2] > 0 ? '+' : '') + q[2].toFixed(1)) +
         ' · last 10: ' + (a10 == null ? '–' : a10.toFixed(2)) + ' / ' + (r10 == null ? '–' : (r10 > 0 ? '+' : '') + r10.toFixed(1));
     }
     svg.addEventListener('pointermove', show); svg.addEventListener('pointerdown', show);
-    var last = L[n - 1]; if (last) { var r10 = roll(L, 2).pop(), a10 = roll(L, 3).pop(); rd.textContent = n + ' maps · last 10: ARK ' + (a10 == null ? '–' : a10.toFixed(2)) + ' · RWA ' + (r10 == null ? '–' : (r10 > 0 ? '+' : '') + r10.toFixed(1)); }
+    var last = L[n - 1]; if (last) { var r10 = roll(L, 2).pop(), a10 = roll(L, 3).pop(); rd.textContent = n + ' maps · last 10: ARK ' + (a10 == null ? '–' : a10.toFixed(2)) + ' · ARKRWA ' + (r10 == null ? '–' : (r10 > 0 ? '+' : '') + r10.toFixed(1)); }
   }
   var on = (w.querySelector('[data-n1v-f].is-active') || {}).getAttribute ? w.querySelector('[data-n1v-f].is-active').getAttribute('data-n1v-f') : null;
   w.addEventListener('click', function (e) { var b = e.target.closest('[data-n1v-f]'); if (!b) return; on = b.getAttribute('data-n1v-f');

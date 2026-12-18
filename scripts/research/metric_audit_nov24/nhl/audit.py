@@ -54,7 +54,7 @@ print('desc done', flush=True)
 
 
 def hpm(S, kind='raw', w=None, pp=0.0):
-    """Marcel HPM through season S on weights w (nested through S by default), centred per skaters / goalies"""
+    """Marcel ARKHPM through season S on weights w (nested through S by default), centred per skaters / goalies"""
     fitd = dict(FIT, w=w or NEST[str(S)]['w']); wts = tuple(FIT['wts'])
     six = {Y: {r['id']: r for r in SK[kind][Y]} for Y in range(S - len(wts) + 1, S + 1) if Y in SK[kind]}
     gix = {Y: {r['id']: r for r in GK[Y]} for Y in range(S - len(wts) + 1, S + 1) if Y in GK}
@@ -93,8 +93,8 @@ def simple(S, f):
 print('metrics', flush=True)
 M = {}
 M['WAR (descriptive)'] = {S: base[S]['dr'] for S in SEAS}
-M['pWAR / HPM (nested weights)'] = {S: hpm(S) for S in SEAS}
-M['pWAR / HPM (board weights)'] = {S: hpm(S, w=FIT['w']) for S in SEAS}
+M['pWAR / ARKHPM (nested weights)'] = {S: hpm(S) for S in SEAS}
+M['pWAR / ARKHPM (board weights)'] = {S: hpm(S, w=FIT['w']) for S in SEAS}
 M['Marcel WAR (projections tab)'] = {S: marcel_war(S) for S in SEAS}
 M['GSAx a 60 (goalies)'] = {S: dict({r['id']: 0.0 for r in base[S]['sk']}, **{r['id']: r['gsax60'] for r in base[S]['gk']}) for S in SEAS}
 M['points a 60'] = {S: simple(S, lambda r: r['g'] + r['a1'] + r['a2']) for S in SEAS}
@@ -196,7 +196,7 @@ def pairdiff(a, b):
     p = 1 - 0.5 * (1 + erf(t / math.sqrt(2)))
     return t, p, int((d > 0).sum())
 
-base_k = 'pWAR / HPM (nested weights)'
+base_k = 'pWAR / ARKHPM (nested weights)'
 tests = []
 for k in C:
     t, p, won = pairdiff(k, base_k)

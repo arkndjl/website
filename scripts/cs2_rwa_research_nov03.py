@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""CS2 RWA staple audit (Nov 3 2026) -> data/cs2_rwa_research_nov03.json.
+"""CS2 ARKRWA staple audit (Nov 3 2026) -> data/cs2_rwa_research_nov03.json.
 
 Pre-registered (before results):
   leak  : which settings touch HELD (Jul 2025+): stat weights, a scale, grid h/k/pm, tier lift.

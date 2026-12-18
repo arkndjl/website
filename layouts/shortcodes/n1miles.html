@@ -1,7 +1,7 @@
 {{- /* 1NT milestones (data/esea_milestones.json, scripts/esea_milestones.py).
        part="finishes": career tiles + one row per ESEA season (division, record, final standing, playoffs).
        part="log": dated milestone log (debut, division moves, playoff firsts, division top ranks, world-rank firsts).
-       part="ranks": per season, each 1NT player's rank in the division on RWA, ARK, ADR, K/D, KPR, HS%.
+       part="ranks": per season, each 1NT player's rank in the division on ARKRWA, ARK, ADR, K/D, KPR, HS%.
        Season buttons use data-n1m, not data-wintab, so they don't share hash names with other tabs. */ -}}
 {{- $D := site.Data.esea_milestones -}}
 {{- $part := .Get "part" | default "finishes" -}}
@@ -90,7 +90,7 @@
     <li><span class="cfb__num">{{ (time.In "America/New_York" (time (int (div .at 1000)))).Format "Jan 2 2006" }}</span><span class="esea__k">{{ with .s }}S{{ . }}{{ end }}</span>{{ if or (eq .k "up") (eq .k "down") }}{{ partial "px/mv.html" (dict "up" (eq .k "up")) }}{{ else }}<i class="n1m__dot is-{{ .k }}" aria-hidden="true"></i>{{ end }}<span>{{ .t }}</span></li>
     {{- end }}
   </ol>
-  <div class="win__status"><span title="debut, division moves, playoff firsts, division top 3 on any stat (top 10 on RWA/ARK), world-rank firsts">{{ len . }} milestones · {{ (time $D.asof).Format "Jan 2" }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span title="debut, division moves, playoff firsts, division top 3 on any stat (top 10 on ARKRWA/ARK), world-rank firsts">{{ len . }} milestones · {{ (time $D.asof).Format "Jan 2" }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 {{- end }}
 
@@ -98,7 +98,7 @@
 {{- /* one player's division ranks after each finished regular season (LAURSEN_111 stats tab): top 10 or top 5% on
        any stat is an honor; rows for every season he made the division's eligible pool */ -}}
 {{- $who := .Get "name" | default $me }}
-{{- $cols := slice (slice "ark" "ARK") (slice "rwa" "RWA") (slice "adr" "ADR") (slice "kd" "K/D") (slice "kpr" "KPR") (slice "hs" "HS%") }}
+{{- $cols := slice (slice "ark" "ARK") (slice "rwa" "ARKRWA") (slice "adr" "ADR") (slice "kd" "K/D") (slice "kpr" "KPR") (slice "hs" "HS%") }}
 {{- $rows := slice }}{{ $hon := slice }}{{ $lead := 0 }}{{ $best := 0 }}
 {{- range $D.seasons }}{{ $s := . }}{{ if .rsDone }}{{ range .players }}{{ if and (eq .name $who) .rwaR }}{{ $p := . }}
   {{- $rows = $rows | append (dict "s" $s "p" $p) }}
@@ -115,7 +115,7 @@
   <ul class="esea__tiles n1m__tiles">
     <li><span class="esea__v">{{ len $rows }}</span><span class="esea__k">seasons</span></li>
     <li><span class="esea__v">#{{ $best }}</span><span class="esea__k" title="best ARK Rating rank in the division">best ARK</span></li>
-    <li><span class="esea__v">{{ len $hon }}</span><span class="esea__k" title="division top 10 or top 5% on RWA, ARK, ADR, K/D, KPR or HS%">top finishes</span></li>
+    <li><span class="esea__v">{{ len $hon }}</span><span class="esea__k" title="division top 10 or top 5% on ARKRWA, ARK, ADR, K/D, KPR or HS%">top finishes</span></li>
     <li><span class="esea__v">{{ $lead }}</span><span class="esea__k">stat titles</span></li>
   </ul>
   <div class="n1m__tbl">
@@ -143,7 +143,7 @@
 {{- end }}
 
 {{- else if eq $part "ranks" }}
-{{- $cols := slice (slice "ark" "ARK" "ARK Rating, that season") (slice "rwa" "RWA" "round win % added per round, that season's league maps; 0 = average Main player") (slice "adr" "ADR" "average damage a round") (slice "kd" "K/D" "kills per death") (slice "kpr" "KPR" "kills a round") (slice "hs" "HS%" "headshot share of kills") }}
+{{- $cols := slice (slice "ark" "ARK" "ARK Rating, that season") (slice "rwa" "ARKRWA" "round win % added per round, that season's league maps; 0 = average Main player") (slice "adr" "ADR" "average damage a round") (slice "kd" "K/D" "kills per death") (slice "kpr" "KPR" "kills a round") (slice "hs" "HS%" "headshot share of kills") }}
 <div class="win n1m n1m--ranks{{ with .Get "class" }} {{ . }}{{ end }}">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-crosshair"/></svg><span class="n1m__ttl">division_ranks_s{{ (index $D.seasons 0).season }}.exe</span><span class="win__cursor" aria-hidden="true">_</span></span>
@@ -170,7 +170,7 @@
     </div>
   </div>
   {{- end }}
-  <div class="win__status"><span title="rank among every player in 1NT's regular-season division with 40% of its most-played player's maps; RWA/ARK over the season's league maps, box stats over the regular season; top 10% highlighted">ranks vs division · FACEIT</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span title="rank among every player in 1NT's regular-season division with 40% of its most-played player's maps; ARKRWA/ARK over the season's league maps, box stats over the regular season; top 10% highlighted">ranks vs division · FACEIT</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 <script>document.querySelectorAll('.n1m--ranks').forEach(function (w) {
   var t = w.querySelector('.n1m__ttl');

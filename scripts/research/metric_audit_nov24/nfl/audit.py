@@ -19,13 +19,13 @@ ALPHA = .4
 rng = np.random.default_rng(0)
 
 C = {(y, h): json.load(open(os.path.join(CACHE, f'audit_{y}_{h}.json'))) for y in HIST for h in ('full', 'h1')}
-SV = {y: json.load(open(os.path.join(CACHE, f'audit_sv_{y}.json'))) for y in HIST}
+ARKSV = {y: json.load(open(os.path.join(CACHE, f'audit_sv_{y}.json'))) for y in HIST}
 S = X.load(); X.zscore(S)
 MK.load()
 X.SIDE_FIT = False    # baseline = the margin fit as shipped before C3; C3 uses fit_side below
 
 
-# ------------------------------------------------------------------ XV weights (point in time)
+# ------------------------------------------------------------------ ARKV weights (point in time)
 def fit_side(Sx, ys, lam=20):
     """C3: offense columns fit on points scored a game, defense columns on points allowed (negated), centred per season"""
     w = np.zeros(len(X.COLS))
@@ -62,7 +62,7 @@ def weights(excl, side=False):
 
 
 def xv_rows(y, h, excl, side=False):
-    """{(pfr, team, side): XV} for capture (y, h) on weights fit without seasons excl"""
+    """{(pfr, team, side): ARKV} for capture (y, h) on weights fit without seasons excl"""
     xr = C[(y, h)]['xrows']
     if not xr: return {}
     Sx = {y: {'players': [dict(p) for p in xr]}}
@@ -79,7 +79,7 @@ def units(y, h, excl, side=False):
     """rows: (pid, team key, sh, {metric: value}) for capture (y, h); pid = pfr|side, ST:gsis for special teams"""
     d = C[(y, h)]; xv = xv_rows(y, h, excl, side) if y >= 2018 else {}
     g2p = {g: p for p, g in d['gsis'].items()}
-    sv = SV[y][h]
+    sv = ARKSV[y][h]
     out = []
     for r in d['rows']:
         k = (r['pfr'], r['t'], r['side'])
@@ -123,7 +123,7 @@ def board_rate_rows(y, h='full', U=None):
     return out
 
 
-# in-sample board rate rows for the pXP hyper-parameters (XV in them uses weights fit on all seasons but the season)
+# in-sample board rate rows for the pXP hyper-parameters (ARKV in them uses weights fit on all seasons but the season)
 DB_ = {y: board_rate_rows(y, U=units(y, 'full', (y,))) for y in HIST}
 _PX = {}
 
@@ -138,7 +138,7 @@ def pxp_params(excl_target):
 
 
 def pxp_of(y, h, excl, target_pair):
-    """{pfr: pXP/60} for season y (capture h) with history y-1, y-2, XV on weights without excl, params without target pair"""
+    """{pfr: pXP/60} for season y (capture h) with history y-1, y-2, ARKV on weights without excl, params without target pair"""
     D = {s: board_rate_rows(s, 'full', units(s, 'full', excl)) for s in (y - 2, y - 1) if s >= 2016}
     D[y] = board_rate_rows(y, h, units(y, h, excl))
     K, m, b, xb, mq = pxp_params(target_pair)
@@ -243,7 +243,7 @@ def describe(metric, DF, DH, off=False):
 
 
 def main():
-    # describe: full season (XV without its own season); held out: weeks 1-9 values, weeks 10+ exposure and results
+    # describe: full season (ARKV without its own season); held out: weeks 1-9 values, weeks 10+ exposure and results
     U_full, U_h1, EXPO2, T2, U_full_s, U_h1_s = {}, {}, {}, {}, {}, {}
     for y in YS:
         U_full[y] = units(y, 'full', (y,)); U_h1[y] = units(y, 'h1', (y,))
@@ -261,7 +261,7 @@ def main():
     DH = {y: (lambda m, y=y: season_D(U_h1[y], T2[y], m, EXPO2[y])) for y in YS}
     DFs = {y: (lambda m, y=y: season_D(U_full_s[y], C[(y, 'full')]['teams'], m)) for y in YS}
     DHs = {y: (lambda m, y=y: season_D(U_h1_s[y], T2[y], m, EXPO2[y])) for y in YS}
-    # predict: pair n, XV without n and n+1
+    # predict: pair n, ARKV without n and n+1
     P = {}
     for n in PAIRS:
         Un, U1 = units(n, 'full', (n, n + 1)), units(n + 1, 'full', (n, n + 1))
@@ -325,7 +325,7 @@ def main():
                                                       'R2before': p0['teamR2'], 'R2after': p2['teamR2'], 'stat': paired(e2, e0, PAIRS), 'need': 5, 'of': len(PAIRS),
                                                       'playerR': [res['playerVsBoard']['pxp'], res['playerVsBoard']['pwar']], 'playerRvsRxp': [res['playerVsRxp']['pxp'], res['playerVsRxp']['pwar']]}
     d3, e3 = describe('xv', DFs, DHs); d0, e0d = describe('xv', DF, DH)
-    cand['C3 XV fit per side'] = {'target': 'describe held out', 'before': d0['heldR2'], 'after': d3['heldR2'], 'R2before': d0['R2'], 'R2after': d3['R2'],
+    cand['C3 ARKV fit per side'] = {'target': 'describe held out', 'before': d0['heldR2'], 'after': d3['heldR2'], 'R2before': d0['R2'], 'R2after': d3['R2'],
                                   'stat': paired(e3, e0d, YS), 'need': 6, 'of': len(YS)}
     Ps = {n: ((lambda m, U=units(n, 'full', (n, n + 1), side=True), n=n: season_D(U, C[(n, 'full')]['teams'], m)),
               (lambda m, U=units(n + 1, 'full', (n, n + 1), side=True), n=n: season_D(U, C[(n + 1, 'full')]['teams'], m))) for n in PAIRS}
@@ -335,7 +335,7 @@ def main():
         da, _ = describe(mt, DF, DH); db, _ = describe(mt, DFs, DHs)
         side_side[mt] = {'predictTeam': [a['teamR2'], b['teamR2']], 'playerR': [a['playerR'], b['playerR']],
                          'describe': [da['R2'], db['R2']], 'describeHeld': [da['heldR2'], db['heldR2']]}
-    cand['C3 XV fit per side']['sideEffects'] = side_side
+    cand['C3 ARKV fit per side']['sideEffects'] = side_side
     dB, eB = describe('board', DF, DH); dN, eN = describe('boardNoST', DF, DH)
     cand['C4 board WAR with special teams (vs without)'] = {'target': 'describe held out', 'before': dN['heldR2'], 'after': dB['heldR2'], 'R2before': dN['R2'],
                                                              'R2after': dB['R2'], 'stat': paired(eB, eN, YS), 'need': 6, 'of': len(YS)}

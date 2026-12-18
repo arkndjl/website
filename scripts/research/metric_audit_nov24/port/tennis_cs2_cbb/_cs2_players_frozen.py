@@ -8,7 +8,7 @@
 Data: per-map player stats from bo3.gg (scripts/cs2_pstats.py, since Jan 2024), map results and event tiers
 (scripts/cs2_bo3.py), bo3.gg's player directory (birthdays, photos).
 
-Rating (RWA, round win % added per round, opponent-adjusted):
+Rating (ARKRWA, round win % added per round, opponent-adjusted):
   1. Stat weights: a team's round share on a map regressed on the sum of its five players' per-round stats (kills,
      deaths, assists, damage, KAST, opening kills/deaths, trade kills, traded deaths, multi-kill rounds, clutches).
      A player's map line times the weights, minus the average line's, is his share of the team's round share: the five
@@ -796,7 +796,7 @@ def build():
     _, r12 = window_stats(M, c, th, T - 365, T, p)
     m12 = np.bincount(M.p, M.d >= T - 365, len(M.pids))
     sm = s_maps(M, T)
-    # per-map RWA offsets (metric audit Nov 24 2026, P2): shown for maps with 100+ rounds in the last year
+    # per-map ARKRWA offsets (metric audit Nov 24 2026, P2): shown for maps with 100+ rounds in the last year
     moff, mnames = map_offsets(M, c, th, T, p)
     mcode = {x: j for j, x in enumerate(mnames)}
     mrow = np.array([mcode[map_key(g)] for g in M.games])[M.g]
@@ -825,7 +825,7 @@ def build():
     v = fitj.get("value")
     t1 = [i for i in np.where(act)[0] if tinfo.get(bo3.k(int(M.team[lastrow[i]])), {}).get("tier") == 1]
     mu1, sd1 = float(np.mean(th[t1])), float(np.std(th[t1]) or 1)
-    # team RWA: the five's RWA summed (5 x the mean of those with stats, 3+ needed) = round win % above 50 against a
+    # team ARKRWA: the five's ARKRWA summed (5 x the mean of those with stats, 3+ needed) = round win % above 50 against a
     # five of average Tier-1 players. The same five-mean is the model's player term (Live), so this is display only.
     nk, nkt = nick_index(M, bo3)
     for t in cs["teams"]:

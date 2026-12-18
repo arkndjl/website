@@ -51,7 +51,7 @@ _HKN = {'ls': 'log slot (board rank as slot)', 'nhle': 'draft-year NHLe', 'D': '
 _HKEPT = ', '.join(dict.fromkeys(_HKN.get(k, k) for k in _HKF['kept'] if k != 'ls2'))
 
 _NX = ld('data/nba_proj3y_fit.json')['exit']['res']['1.0']
-_XVM = ld('data/nfl_xv.json')['backtest']['missed']             # NFL XV on missed games (scripts/nfl_xv.py)
+_XVM = ld('data/nfl_xv.json')['backtest']['missed']             # NFL ARKV on missed games (scripts/nfl_xv.py)
 _SPM, _SPF = ld('data/soccer_prospects.json')['model'], ld('data/soccer_prospects.json')['fit']
 _PKF = ld('data/cs2_pickem_fit.json')                           # Major Pick'Em held-out stages and brackets
 _PKS, _PKE, _PKB = _PKF['score']['held/swiss'], _PKF['score']['held/se'], ld('data/cs2_pickem.json')['bt']
@@ -62,7 +62,7 @@ _ND = ld('data/nil_deals.json')['deals']                       # reported deals 
 _NM = ld('data/cbb_market.json')['nilFit']['budget']           # basketball budget levels without a report
 _NPOS = ', '.join(f'{g} {round((math.exp(v) - 1) * 100):+d}%' for g, v in ld('data/cfb.json')['nilFit'].get('pos', {}).items()) or 'none yet'
 _nbm = lambda k: sum((lo + hi) / 2 for lo, hi in _NB[k]['teams'].values()) / len(_NB[k]['teams'])
-_VX = ld('data/nba_vorx_research.json')                         # VORX on rARKPM (scripts/nba_vorx_research.py)             # rARKPM team adjustment (scripts/nba_rxpm_research.py)
+_VX = ld('data/nba_vorx_research.json')                         # VORA on rARKPM (scripts/nba_vorx_research.py)             # rARKPM team adjustment (scripts/nba_rxpm_research.py)
 _NT = ld('data/nba_trade_fit.json')                         # NBA draft-night trades (scripts/nba_draft_trades.py)
 _AGY = ld('data/agencies_board.json')['sports']
 _AGTR = ld('research/agency_tendency.json')
@@ -88,8 +88,8 @@ def _ovr():
     c = R['soccer'].get('combo') or {}
     out = [
         'The grade is one scale for every league, set by rank and the number of teams. The 4th-best player on an average team (rank 4 times the teams: 120 in the NBA, 128 in the NHL and the NFL, 384 across the big five, and 128 in tennis, a Slam draw) is 80, the player at 0.8 times the teams (the 24th in the NBA, about the all-stars) is 86, and the line through those two goes on, bent above 90 so the best land in the high 90s and nothing passes 99. It stops at a floor of 20. Replacement level lands where the line puts it: %d in the NBA, %d for NHL forwards, %d in the NFL and %d in soccer. The points are set on past seasons (NBA %d-%d, NHL %d-%d, soccer %d-%d) so the scale holds still through a season.' % ((_ln(K['nba']), _ln(K['nhl']), _ln(K['nfl']), _ln(K['soccer'])) + tuple(K['nba']['from']) + tuple(K['nhl']['from']) + tuple(K['soccer']['from'])),
-        'The NBA reads pARKPM, the NHL pWAR a 60 put on a full season at a starter\'s TOI for his position (F %d, D %d, G %d minutes), the NFL pXP/60, soccer p/90 put on a full season, tennis ARK as log-odds by tour, and CS2 the RWA rating. Putting the NHL and soccer on full seasons first keeps a defenseman and a forward on one scale of wins. Goalies have their own range (replacement 60, the median starting goalie 75, the best goalie in a typical season 97), because on the shared scale every starter sat at 86 to 89. The order is the same either way, and it is a weak one: held out, the goalie grade ranks next season\'s goalie WAR a 60 at a Spearman r of .17 (17 seasons, 1,500 minutes both years), against .48 for forwards and .43 for defensemen.' % (K['nhl']['toi']['F'], K['nhl']['toi']['D'], K['nhl']['toi']['G']),
-        'Each idea was tested leaving one season out and scored three ways: next season\'s rate, next season\'s value (rate times playing time), and team results. It was kept only when it was better on one of the three with t of 2 or more and worse on none past 1. In the NBA nothing beat pARKPM alone: this season\'s ARKPM t = %.2f, age t = %.2f, position t = %.2f, and a slope that grows with career minutes lost on team results (t = %.2f). Defensemen take that slope (value r t = %.2f, team R\u00b2 t = %.2f). Forwards, whose pWAR is now built from its parts, take this season\'s WAR weighted by his minutes instead (value r t = %.2f, team R\u00b2 t = %.2f). Goalies take age (t = %.2f). Soccer takes this season\'s SV, age and position: next-season error t = %.2f, team R\u00b2 %.3f to %.3f (t = %.2f), %d of %d seasons.' % (
+        'The NBA reads pARKPM, the NHL pWAR a 60 put on a full season at a starter\'s TOI for his position (F %d, D %d, G %d minutes), the NFL pXP/60, soccer p/90 put on a full season, tennis ARK as log-odds by tour, and CS2 the ARKRWA rating. Putting the NHL and soccer on full seasons first keeps a defenseman and a forward on one scale of wins. Goalies have their own range (replacement 60, the median starting goalie 75, the best goalie in a typical season 97), because on the shared scale every starter sat at 86 to 89. The order is the same either way, and it is a weak one: held out, the goalie grade ranks next season\'s goalie WAR a 60 at a Spearman r of .17 (17 seasons, 1,500 minutes both years), against .48 for forwards and .43 for defensemen.' % (K['nhl']['toi']['F'], K['nhl']['toi']['D'], K['nhl']['toi']['G']),
+        'Each idea was tested leaving one season out and scored three ways: next season\'s rate, next season\'s value (rate times playing time), and team results. It was kept only when it was better on one of the three with t of 2 or more and worse on none past 1. In the NBA nothing beat pARKPM alone: this season\'s ARKPM t = %.2f, age t = %.2f, position t = %.2f, and a slope that grows with career minutes lost on team results (t = %.2f). Defensemen take that slope (value r t = %.2f, team R\u00b2 t = %.2f). Forwards, whose pWAR is now built from its parts, take this season\'s WAR weighted by his minutes instead (value r t = %.2f, team R\u00b2 t = %.2f). Goalies take age (t = %.2f). Soccer takes this season\'s ARKSV, age and position: next-season error t = %.2f, team R\u00b2 %.3f to %.3f (t = %.2f), %d of %d seasons.' % (
             t('nba', 'holistic'), t('nba', 'age'), t('nba', 'pos'), t('nba', 'shrink', 'tTeam'), t('nhlD', 'shrink', 'tR'), t('nhlD', 'shrink', 'tTeam'), t('nhlF', 'holisticN', 'tR'), t('nhlF', 'holisticN', 'tTeam'), t('nhlG', 'age'),
             c.get('t', 0), c.get('teamBase', 0), c.get('team', 0), c.get('tTeam', 0), c.get('wins', 0), c.get('of', 0)),
         'Starting rookies from their final draft FV, with its weight fading as pro minutes come in, failed in every sport against a plain rookie offset that fades the same way: NBA t = %.2f on next season\'s rate, NHL forwards t = %.2f, soccer t = %.2f. Draft FV explains little of an NBA rookie\'s first season (r = %.2f with his ARKPM). It is in the retests ledger.' % (
@@ -115,7 +115,7 @@ def _ovr():
     R2 = R.get('round2') or {}
     if R2.get('nba') and R2.get('nhlF'):
         a, b = R2['nba']['tests'], R2['nhlF']['tests']
-        out.append('A second round tried five more inputs against the live grade. Minutes a game (what his coaches think of him) passed in the NBA on team results (t = %.2f) and for NHL forwards on next season\'s rate (t = %.2f) and value (t = %.2f). Age times the rate passed in the NBA (t = %.2f), because a veteran\'s good rate carries forward less than a young player\'s. On the new pWAR, last season\'s trend passed for forwards too (value t = %.2f, team R\u00b2 t = %.2f). A separate weight on defense and HPM beside pWAR did not pass, and nothing passed for defensemen, goalies or soccer.' % (
+        out.append('A second round tried five more inputs against the live grade. Minutes a game (what his coaches think of him) passed in the NBA on team results (t = %.2f) and for NHL forwards on next season\'s rate (t = %.2f) and value (t = %.2f). Age times the rate passed in the NBA (t = %.2f), because a veteran\'s good rate carries forward less than a young player\'s. On the new pWAR, last season\'s trend passed for forwards too (value t = %.2f, team R\u00b2 t = %.2f). A separate weight on defense and ARKHPM beside pWAR did not pass, and nothing passed for defensemen, goalies or soccer.' % (
             a['role']['tTeam'], b['role']['t'], b['role']['tR'], a['ageP']['t'], b['trend']['tR'], b['trend']['tTeam']))
     R3 = R.get('round3') or {}
     if R3.get('nba') and R3.get('nhlF') and R3.get('nhlD') and R3.get('soccer'):
@@ -453,7 +453,7 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
        'A strong class gets more high grades. Age and the drivers that pass held out move the grade.'],
       'Every prospect board: CFB, CBB, hockey prospects, soccer prospects, tennis prospects; recruit tabs; MLB boards',
       ['CFB', 'CBB', 'Hockey', 'Soccer', 'Tennis', 'MLB']),
-    E('OVR (overall)', 'OVR is a 0-99 grade of a pro player\'s overall skill, read from his sport\'s most predictive rate. It is the pro counterpart of FV.',
+    E('ARK OVR (overall)', 'OVR is a 0-99 grade of a pro player\'s overall skill, read from his sport\'s most predictive rate. It is the pro counterpart of FV.',
       _ovr(), 'leaders > overall on NBA, NFL, NHL, soccer and Counter-Strike; tennis ATP / WTA overall',
       ['NBA', 'NFL', 'NHL', 'Soccer', 'Tennis', 'CS2']),
     E('Outcome ladder', 'The outcome ladder is the realized result each FV tier stands for, set by how rare it is on each board.',
@@ -503,7 +503,7 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
        'In CFB the multipliers are refit leaving one draft class out, and a driver stays only if the within-position r with NFL AV improves.'],
       'fv model tabs (drivers kept, out-of-sample evidence)', ['CFB', 'CBB', 'Hockey', 'Soccer', 'Tennis']),
     E('CFB FV model', 'The CFB model grades every FBS and FCS player on his NFL outcome.',
-      ['The composite is production (Stat+, Marcel 5/4/3, regressed), On3 talent, age, frame, combine, badges and the XV parts.',
+      ['The composite is production (Stat+, Marcel 5/4/3, regressed), On3 talent, age, frame, combine, badges and the ARKV parts.',
        'A player\'s composite rank in his class maps to FV through measured NFL outcome counts at each position (drafts 2012-18).',
        'The scouting consensus (9 boards and the Kiper top 25) is blended in at a weight of .5 at full coverage.',
        'Then comes the outcome step (ordered probit), the mean headline and the stretched top. Positional value scales elite RB, LB, DL, TE and S.'],
@@ -538,7 +538,7 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
        'The ATP fit also trains on unfinished careers (later births at imputed targets): as-of 2011-18 error goes from 21.45 to 20.24, t = 7.8, 8 of 8.',
        "An ATP tree blend (the mean with a boosted-tree grade) went from 20.24 to 19.86 as of, t = 2.7, 7 of 8, p .015. It was a second form after the first failed, so it counts in the sweep's Holm family of 15 and misses the cut (p <= .005). It isn't used. The WTA trees failed going forward."],
       'Tennis prospects ATP and WTA boards, fv model tab', ['Tennis']),
-    E('CS2 prospect FV', 'Projected RWA over the next year against tier-1 starters, on the 20-80 scale (50 = an average tier-1 starter).',
+    E('CS2 prospect FV', 'Projected ARKRWA over the next year against tier-1 starters, on the 20-80 scale (50 = an average tier-1 starter).',
       ['A prospect is a player under 20 with maps at S-tier events. The projection uses rating, age and the share of last year\'s rounds at S/A-tier events.',
        'The S/A share is negative on top of the rating\'s tier lift (held t = -4.9). Rise and every stat line failed.',
        'Cutoffs are quarterly, fit on 2024-25 and held out from Jul 2025. A term ships only if it clears the Bonferroni cut for its batch.',
@@ -639,13 +639,13 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
     E('WAA', 'WAR minus snap share × line, which is wins over an average starter at the position.',
       ['It compares across positions, and a below-average starter is below 0.'],
       'CFB WAR leaders tab', ['CFB', 'NFL']),
-    E('XV', 'WAR with quality taken from the parts of the stat line that track winning.',
+    E('ARKV', 'WAR with quality taken from the parts of the stat line that track winning.',
       ['In college, quality is the PFN score plus position parts (QB cmp %, yds/att and INT rate, OL pressure rate, DT splash, CB yds/target).',
        'It is fit on 2024-25 team margin. Held out, team r is .88 compared to .86 for WAR quality, and win% r is .73 compared to .68.',
        f'The NFL version is the same idea, fit to team margin a game. On {_XVM["games"]:,} missed games it is t = {_XVM["xv"]["t"]}, compared to {_XVM["war"]["t"]} for AV WAR.',
        'Next-season forecasts tie with WAR, so the projections and the game models stay on WAR.'],
-      'CFB and NFL WAR leaders tabs (XV column)', ['CFB', 'NFL']),
-    E('NFL WAR', 'Wins over replacement, .6 × AV WAR + .4 × XV, season to date.',
+      'CFB and NFL WAR leaders tabs (ARKV column)', ['CFB', 'NFL']),
+    E('NFL WAR', 'Wins over replacement, .6 × AV WAR + .4 × ARKV, season to date.',
       ['AV WAR = (AV - replacement AV at the sub-position × snap share) × .091 wins per AV.',
        'The .091 comes from team wins on team AV (160 team seasons 2021-25, r .86). A replacement team wins 3 of 17.',
        'Defensive AV is rebuilt from pressures, stops and plays on the ball. Two-way players earn WAR on each side.'],
@@ -688,8 +688,8 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        (lambda P: f"Against the public all-in-one numbers, each as published and put on next season's minutes over {len(ld('data/nba_side_research.json')['pairs'])} season pairs, ARKPM explains {_f2(P['ARKPM']['team'])} of next season's team net rating, compared to " + _ox(f"{_f2(v['team'])} for {k}" for k, v in sorted(P.items(), key=lambda kv: -kv[1]['team']) if k != 'ARKPM') + '.')(ld('data/nba_side_research.json')['public']['net']),
        (lambda r: f"On defense the blend takes a term for minutes a game before the adjustment, .4 points per standard deviation damped by MP / (MP + 250), which took D-ARKPM on next season's team defense from {_f2(r['d']['live'])} to {_f2(r['d']['team'])} and ARKPM on next season's team net rating from {_f2(r['net']['live'])} to {_f2(r['net']['team'])} ({r['net']['pairsBetter']} of 9 season pairs). The same term on offense did nothing, and neither did on-off by side or box terms on either side.")(ld('scripts/research/dxpm_nov30/round4.json')['shipped']),
        'The box blend before the adjustment feeds pARKPM, the game models (which shrink it themselves) and the CBB board target. A player with no DPM row uses BPM alone (*), shrunk toward the low-minute mean by 250 minutes when he has played under 500.',
-       'The ARKPM and rookie boards default to qualified players, 1,000 MP per 82 team games. For qualified rookies 2010-23, ARKPM orders next-three-season VORX at .607 (VORX .604), and .330 for all rookies.'],
-      'NBA VORX/ARKPM leaders, rookies, team pages, ARKLIST', ['NBA']),
+       'The ARKPM and rookie boards default to qualified players, 1,000 MP per 82 team games. For qualified rookies 2010-23, ARKPM orders next-three-season VORA at .607 (VORA .604), and .330 for all rookies.'],
+      'NBA VORA/ARKPM leaders, rookies, team pages, ARKLIST', ['NBA']),
     E('pARKPM (predictive ARKPM)', 'Projected ARKPM for next season: ARKPM over three seasons by minutes, shrunk toward a role mean and aged. On the depth charts and backup watch it shrinks toward replacement.',
       ['Boards: (k × role mean + MP × ARKPM + w1 × MP-1 × ARKPM-1 + w2 × MP-2 × ARKPM-2) / (k + MP + w1 MP-1 + w2 MP-2) + the aging curve to next season.',
        f'k {_PX["ship"][0]} MP, w1 {_PX["ship"][1]}, w2 {_PX["ship"][2]}, role mean = {-2 + _PX["ship"][4]:g} + {_PX["ship"][5] * .5:g} ln(1 + MP82 / 100). Aging is the next-season change in ARKPM by age, fit on earlier seasons only.',
@@ -697,32 +697,32 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        f'Next-season team net rating, nine pairs, held out: R² {_PX["loo"]["team"]:.3f}, against rARKPM {_PX["base"]["rARKPM"]["team"]:.3f}, BPM {_PX["base"]["BPM"]["team"]:.3f}, DPM {_PX["base"]["DPM"]["team"]:.3f} and the k 600 shrink {_PX["base"]["pARKPM (live)"]["team"]:.3f}.',
        (lambda r, s5: f"Those two tests were run on the box blend of both sides. Since Nov 30 the defensive side reads D-ARKPM as the board shows it, with the minutes term and the team adjustment in, and offense stays on the blend, where its team-adjusted number lost ({_f2(r['both']['o']['team'])} against {_f2(r['both']['o']['live'])}). On next season's team defense pD-ARKPM went from {_f2(r['d']['d']['live'])} to {_f2(r['d']['d']['team'])} ({r['d']['d']['pairsBetter']} of 9 pairs) and pARKPM on team net rating from {_f2(r['d']['net']['live'])} to {_f2(r['d']['net']['team'])}, and the player error against next season's ARKPM fell from {r['live']['rmse']['board']:.3f} to {r['d']['rmse']['board']:.3f}. Against the public numbers on the same test pARKPM reads {_f2(s5['net']['pARKPM']['team'])}, compared to {_f2(s5['net']['BPM']['team'])} for BPM and {_f2(s5['net']['DPM']['team'])} for DPM, with ARKPM itself at {_f2(s5['net']['ARKPM']['team'])}, so the projection and the descriptive number are level on teams. By side, pO-ARKPM is {_f2(s5['o']['pO-ARKPM']['team'])} against {_f2(s5['o']['O-DPM']['team'])} for O-DPM and {_f2(s5['o']['O-BPM']['team'])} for O-BPM, and pD-ARKPM is {_f2(s5['d']['pD-ARKPM']['team'])} against {_f2(s5['d']['D-DPM']['team'])} for D-DPM and {_f2(s5['d']['D-BPM']['team'])} for D-BPM.")(ld('scripts/research/dxpm_nov30/round6.json'), ld('scripts/research/dxpm_nov30/round5.json')['sides']),
        'Depth chart and backup watch: ARKPM over three seasons (minutes weighted 1, .5, .25) × M / (M + 500) + replacement (-1.4) × 500 / (M + 500).'],
-      'NBA VORX/ARKPM leaders (pARKPM chip), rookies, depth chart, backup watch', ['NBA']),
-    E('VORX', 'VORX (Value Over Replacement ARKPM) is NBA wins over replacement: .030 × (ARKPM + 1.4) × MP / 48.',
+      'NBA VORA/ARKPM leaders (pARKPM chip), rookies, depth chart, backup watch', ['NBA']),
+    E('VORA', 'VORA (Value Over Replacement ARKPM) is NBA wins over replacement: .030 × (ARKPM + 1.4) × MP / 48.',
       ['Replacement is -1.4 ARKPM. Both constants are fit to team wins (480 team seasons 2011-26). It is the default sort on the ARKPM and rookie boards.',
        f'Team W% from minutes-weighted value, 2011-26: same-season R² is {_VX["metrics"]["rARKPM"]["same"]["r2"]:.3f} on ARKPM, compared to {_VX["metrics"]["ARKPM box blend"]["same"]["r2"]:.3f} on the box blend before the team adjustment (t = {_VX["test"]["same"]["t"]}, {_VX["test"]["same"]["better"]}/{_VX["test"]["same"]["of"]} seasons). Next season it is {_VX["metrics"]["rARKPM"]["next"]["r2"]:.3f} compared to {_VX["metrics"]["ARKPM box blend"]["next"]["r2"]:.3f} (t = {_VX["test"]["next"]["t"]}).',
-       'For rookies 2010-23, held out, VORX orders next-three-season VORX best (Spearman .398; pARKPM .395, aARKPM .379, ARKPM .330).',
-       'For next-three-season ARKPM, the rookie 3Y orders it best (.481; aARKPM .413, ARKPM .417, VORX .351).'],
-      'NBA VORX/ARKPM leaders, projections, contract value', ['NBA']),
+       'For rookies 2010-23, held out, VORA orders next-three-season VORA best (Spearman .398; pARKPM .395, aARKPM .379, ARKPM .330).',
+       'For next-three-season ARKPM, the rookie 3Y orders it best (.481; aARKPM .413, ARKPM .417, VORA .351).'],
+      'NBA VORA/ARKPM leaders, projections, contract value', ['NBA']),
     E('1Y / 3Y ARKPM', 'Projected ARKPM next season (given he plays) and over the next three (× the chance he plays in them).',
       ['It is built from ARKPM (proj), age, projected minutes, a hinge above +3 and the two seasons before, with coefficients by the share of the season played.',
        'Given he plays, it is fit on seasons with minutes, weighted by them. Held out 2012-23 at 1,000+ minutes, 3Y RMSE is 1.13 and 1Y is 1.14.',
        '3Y = stay × ARKPM given he plays + (1 - stay) × -2. Stay is the chance he plays in the next three seasons (ARKPM, age, minutes, games).',
        _NBAEX, 'It is display only.'],
-      'NBA VORX/ARKPM leaders (3Y chip), projections', ['NBA']),
+      'NBA VORA/ARKPM leaders (3Y chip), projections', ['NBA']),
     E('ARKPM (proj)', 'Season-to-date ARKPM blended with a preseason prior by minutes.',
       ['prior + (ARKPM - prior) × MP / (k + MP), with k 509 for veterans and 809 for newcomers (7,269 player seasons 2012-26).',
        'The 80% range covers .806 / .799 held out. It is display only.'],
       'NBA contract value, proj chip', ['NBA']),
-    E('Contract value (surplus)', 'Minimum salary + projected VORX × the market price of a win, minus salary, for every year left on the deal.',
-      ['The price of a win is payroll above the minimum divided by the league\'s projected VORX, refit on every update, rising 7% a year (an assumption).',
+    E('Contract value (surplus)', 'Minimum salary + projected VORA × the market price of a win, minus salary, for every year left on the deal.',
+      ['The price of a win is payroll above the minimum divided by the league\'s projected VORA, refit on every update, rising 7% a year (an assumption).',
        'A player option counts only when it pays the player, and a team option only when it pays the team.'],
       'NBA contract value tab', ['NBA']),
     E('xAAV', 'The AAV a player would sign for as a free agent now, as a share of the cap from position, age and his last full season.',
       ['It is fit on real signings and held out a signing year at a time against the mean by position × age. The forms were pre-registered, and the live form is the lowest held-out MAE whose top end is calibrated (players priced at 7%+ of the cap signed for 85-115% of it). It models the square root of the cap share, smeared back, and is clipped to the league minimum and maximum.',
        'The NHL version is fit on 3,241 CapWages deals 2010-26 (standard, 35+ and two-way, no ELCs or extensions), on WAR, pWAR, 3Y, points and TOI a game, games and age, by F/D/G. MAE is .83% of the cap compared to 1.70 (t = -40, 17/17 seasons, forward 11/11). Points and TOI alone tie it (t = -1.4), so the market pays for points.',
        'The NFL version is fit on 12,192 OverTheCap veteran contracts 2014-26 (3+ years after the draft), on WAR the last two seasons, snaps, games and age, by position. MAE is .86% compared to 1.50 (t = -52, 13/13, forward 9/9). WAR adds over snaps alone (t = -18). The ceiling is the record 24.5% (Burrow 2023).',
-       'The NBA version is fit on 1,334 Basketball-Reference offseason signings 2011-26 (free agent, multi-year or plain contracts, with next season\'s salary on the signing team), on ARKPM the last two seasons, VORX, minutes, points and minutes a game, games, age and years in the league. MAE is 2.60% compared to 5.04 (t = -19, 16/16, forward 11/11). ARKPM and VORX add over points and minutes alone (t = -6, 14/16). The max is 25/30/35% by years in the league, and the 2026-27 cap is $165M (projected).',
+       'The NBA version is fit on 1,334 Basketball-Reference offseason signings 2011-26 (free agent, multi-year or plain contracts, with next season\'s salary on the signing team), on ARKPM the last two seasons, VORA, minutes, points and minutes a game, games, age and years in the league. MAE is 2.60% compared to 5.04 (t = -19, 16/16, forward 11/11). ARKPM and VORA add over points and minutes alone (t = -6, 14/16). The max is 25/30/35% by years in the league, and the 2026-27 cap is $165M (projected).',
        'Soccer isn\'t built. The only wage source I can reach is Salary Sport\'s estimates, with no signing dates, and xMV is the transfer-market equivalent.'],
       'NBA, NFL, NHL contract value tabs', ['NBA', 'NFL', 'NHL']),
     E('Payroll', 'Every contract on a pro team: its cap hit this season and the next four, with the team\'s total, space and dead money.',
@@ -731,7 +731,7 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        'A tag marks a contract that ends this season, with its status in the hover (UFA, RFA, ERFA, or a player, team or early-termination option). NHL and MLS status comes from the source, NFL status is read from his seasons in the league (two or fewer ERFA, three RFA, more UFA), and the NBA source has no RFA flag.'],
       'NBA, NFL, NHL payrolls, cap space, contracts and free agents; soccer wages (club wages, player wages, MLS payrolls, MLS salaries)', ['NBA', 'NFL', 'NHL', 'Soccer']),
     E('Surplus / Eff+', 'Surplus is what a roster\'s play is worth at the league\'s price of a win, minus what it costs above a roster of minimum players. Eff+ puts it on the plus scale.',
-      ['For each player, value = his WAR (NHL), VORX (NBA), WAR (NFL) or g+ above replacement (MLS) from the last full season, and cost = his cap hit this season minus the league minimum. The price of a win is the league\'s pay above the minimum divided by its value that season. Surplus is the sum over the roster, dead money counted as cost, and Eff+ = 100 + 25 × (Surplus - the league mean) / SD.',
+      ['For each player, value = his WAR (NHL), VORA (NBA), WAR (NFL) or g+ above replacement (MLS) from the last full season, and cost = his cap hit this season minus the league minimum. The price of a win is the league\'s pay above the minimum divided by its value that season. Surplus is the sum over the roster, dead money counted as cost, and Eff+ = 100 + 25 × (Surplus - the league mean) / SD.',
        _PAYTEST,
        _PAYAGE,
        'It shows only for the NBA and NHL, the two leagues where it passed. In both, the roster\'s value alone predicts next season a little better than Surplus does, so what carries the number forward is the talent, and the pay side is the judgement of how cheaply it was bought.'],
@@ -750,7 +750,7 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
       'NBA, NFL, NHL team builder', ['NBA', 'NFL', 'NHL']),
     E('xARKPM', 'Projected ARKPM this season, the board\'s projection for every player, freshmen and transfers included.',
       [re.sub(r'(?<![\d.])0\.(\d)', r'.\1', _t) for _t in ['A ridge on last season, recruiting, age and size, with rARKPM (CBB) as the target. Returners also take pARKPM (CBB), board form. In season it blends in ARKPM to date.',
-       'Team context: returning teammates\' VORX, teammates\' recruiting (top 8, -ln rank), WAA and transferring up or down.',
+       'Team context: returning teammates\' VORA, teammates\' recruiting (top 8, -ln rank), WAA and transferring up or down.',
        f'It was xBPM, the same ridge with BPM as the target and no pARKPM. Walk-forward 2012-13 to 2025-26, next-season team R² over the whole roster goes from {_XX["whole roster"]["xBPM (both groups)"]["teamR2"]:.4f} to {_XX["whole roster"]["xARKPM (rARKPM target + pARKPM board)"]["teamR2"]:.4f} ({_XX["whole roster"]["xARKPM (rARKPM target + pARKPM board)"]["vs xBPM (both groups)"]["pairsBetter"]}, t = {_XX["whole roster"]["xARKPM (rARKPM target + pARKPM board)"]["vs xBPM (both groups)"]["t"]}).',
        f'For returners, pARKPM added moves it from {_XX["xBPM"]["teamR2"]:.4f} to {_XX["xBPM + pARKPM board"]["teamR2"]:.4f} (t = {_XX["xBPM + pARKPM board"]["t"]}). The box form of pARKPM alone is t = {_XX["xBPM + pARKPM core"]["t"]}, and the rARKPM target alone is t = {_XX["rARKPM target"]["t"]}. For newcomers the target swap is a tie (t = {_XX["newcomers"]["scored on xpm_now"]["t_rXPM_target_better"]} scored on ARKPM).',
        'The fit rows read pARKPM point in time, from a refit that walks forward a season at a time.',
@@ -766,7 +766,7 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        f'Its SD is {_CR["sd"]["h"]:.2f} (BPM {_CR["sd"]["bpm"]:.2f}), its r with BPM is {_CR["rBPM"]:.3f}, and the mean gap between the two is {_CR["absBPM"]:.2f}.',
        'O/D blends of BPM and GBPM, college box weights fit to who sat out, wins or capped-margin anchors, and GBPM moved toward raw net rating (a schedule artifact) all failed held out.',
        f'As a model input in place of BPM it failed held out: the ten award voter models (t = {min(v["t"] for v in _SW["awards"].values())} to {max(v["t"] for v in _SW["awards"].values())}), Transfer% (t = {_SW["market"]["rARKPM for BPM"]["move_t"]}), Ret% (t = {_SW["declare"]["rARKPM for BPM"]["t"]}) and the school development outcome (rolling gain {_SW["school_dev"]["BPM"]["bpm"]["rolling"]["mseGainPct"]:.2f}% on BPM, {_SW["school_dev"]["rARKPM"]["bpm"]["rolling"]["mseGainPct"]:.2f}% on rARKPM). Those stay on BPM. Award conviction and the stats shown beside the awards use ARKPM.']],
-      'CBB board (ARKPM), VORX/ARKPM leaders, stats, portal, award conviction, all-time list', ['CBB']),
+      'CBB board (ARKPM), VORA/ARKPM leaders, stats, portal, award conviction, all-time list', ['CBB']),
     E('pARKPM (CBB)', 'Projected ARKPM next season on offense and defense, from three seasons of box lines plus team and recruit ratings.',
       [re.sub(r'(?<![\d.])0\.(\d)', r'.\1', _t) for _t in ['For each side: (K × mean of sub-200-minute players + minutes × BPM, with the last three seasons weighted 1 / w1 / w2) / (K + weighted minutes),',
        'then a fit on next-season BPM from that history, ln minutes, class, and twelve box rates z-scored within the season × minutes / (minutes + 200)',
@@ -790,17 +790,17 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        (lambda P, n: f"By side, on next season's minutes over {n} season pairs and with every past season's projection fit only on the seasons before it, pO-ARKPM explains {_f2(P['o']['pARKPM']['team'])} of next season's team adjusted offense, compared to {_f2(P['o']['ARKPM']['team'])} for O-ARKPM, {_f2(P['o']['BPM']['team'])} for O-BPM, and {_f2(P['o']['BPM shrunk']['team'])} for O-BPM given ARKPM's minutes shrink. pD-ARKPM explains {_f2(P['d']['pARKPM']['team'])} of team defense, compared to {_f2(P['d']['ARKPM']['team'])} for D-ARKPM, {_f2(P['d']['BPM']['team'])} for D-BPM, and {_f2(P['d']['GBPM']['team'])} for the game BPM half. Together pARKPM reads {_f2(P['net']['pARKPM']['team'])} against {_f2(P['net']['BPM']['team'])} for BPM, and it was ahead of every one of them in at least {min(v['pairsBetter'] for sd in P.values() for k, v in sd.items() if k != 'pARKPM')} of the {n} pairs, so the ideas that went into ARKPM on Nov 30 found nothing to add here.")(ld('data/cbb_pside_research.json')['sides'], ld('data/cbb_pside_research.json')['nPairs']),
        'The descriptive counterpart is rARKPM (CBB).']],
       'CBB pARKPM leaders, portal, board hover; box form: FV (returners), roster prior / game model', ['CBB']),
-    E('CBB VORX / WAA', 'Wins over a replacement or an average D-I player.',
-      [re.sub(r'(?<![\d.])0\.(\d)', r'.\1', _t) for _t in [f'VORX = (sARKPM + 1.4) × minutes / 40 × 68 possessions a 40 / 100 × {_CW["wfit"]["wpp"]:.4f} wins a point. WAA uses sARKPM alone.',
+    E('CBB VORA / WAA', 'Wins over a replacement or an average D-I player.',
+      [re.sub(r'(?<![\d.])0\.(\d)', r'.\1', _t) for _t in [f'VORA = (sARKPM + 1.4) × minutes / 40 × 68 possessions a 40 / 100 × {_CW["wfit"]["wpp"]:.4f} wins a point. WAA uses sARKPM alone.',
        'ARKPM is rARKPM (CBB), and sARKPM = (ARKPM × min + 100 × season mean) / (min + 100).',
        f'Replacement is 1.4 below average, the 9th man\'s sARKPM in 2025-26. Wins a point is fit on {_CW["wfit"]["teams"]:,} team seasons 2017-26:',
-       f'wins = {_CW["wfit"]["a"]:.2f} × games + team VORX (r {_CW["wfit"]["r"]:.2f}). It is season only, so no earlier season enters a season\'s VORX.',
+       f'wins = {_CW["wfit"]["a"]:.2f} × games + team VORA (r {_CW["wfit"]["r"]:.2f}). It is season only, so no earlier season enters a season\'s VORA.',
        'GBPM over season BPM moved held-out team win% R² from .633 to .658, 15 of 15 seasons. The shrink cut half-B GBPM MSE from 16.2 to 11.4',
        '(10 of 10) and held-out team wins RMSE from 3.348 to 3.331 (14 of 14). rARKPM then replaced GBPM, with the same team totals and BPM\'s split inside the team.',
        'The textbook slope (.0347 at a margin sd of 11.5) overstates it, since schedules pair strong teams with strong teams and win odds flatten at the ends.',
-       'In the FV test, VORX, WAA, career VORX and 5/4/3 VORX all fail.',
-       'It is the same value over replacement as NBA VORX, on the college scale. It was called WAR here before.']],
-      'CBB VORX/ARKPM leaders, stats, portal, returning', ['CBB']),
+       'In the FV test, VORA, WAA, career VORA and 5/4/3 VORA all fail.',
+       'It is the same value over replacement as NBA VORA, on the college scale. It was called WAR here before.']],
+      'CBB VORA/ARKPM leaders, stats, portal, returning', ['CBB']),
     E('Stat+ (CBB)', 'ARKPM against the position, 100 + 25 × z.',
       [re.sub(r'(?<![\d.])0\.(\d)', r'.\1', _t) for _t in [f'z = (ARKPM - position mean) / position sd. The tabs use last season\'s norms (G {_CW["norms"]["G"][0]:.2f} / {_CW["norms"]["G"][1]:.2f}, F {_CW["norms"]["F"][0]:.2f} / {_CW["norms"]["F"][1]:.2f}, C {_CW["norms"]["C"][0]:.2f} / {_CW["norms"]["C"][1]:.2f}),',
        'then this season\'s own once 40 players at a position qualify. The FV driver is on BPM, with norms G .10 / 3.85, F .50 / 4.05, C .52 / 4.31 (2008-16).',
@@ -812,13 +812,13 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
       'CBB top performers', ['CBB']),
     E('Standouts (CBB)', 'First and second-year players playing above their preseason projection.',
       ['xARKPM up = live xARKPM - preseason xARKPM (minutes-blended). The tab also shows ARKPM over x, minutes, usage and FV gains.',
-       'The last season view puts second-years against their freshman line (VORX, ARKPM, minutes and usage gains).',
-       'In the FV tests, VORX gain, minutes gain, usage gain and BPM × (1 - minutes share) all fail. Low-minute BPM passes the folds, but not at the top of the board.'],
+       'The last season view puts second-years against their freshman line (VORA, ARKPM, minutes and usage gains).',
+       'In the FV tests, VORA gain, minutes gain, usage gain and BPM × (1 - minutes share) all fail. Low-minute BPM passes the folds, but not at the top of the board.'],
       'CBB standouts tab', ['CBB']),
-    E('Returning / talent (CBB)', 'Team tables for how much of last season\'s minutes and VORX is back, and roster grades.',
-      ['Ret Min% is the share of last season\'s minutes still on the roster (Barttorvik ids). In VORX is the VORX of incoming transfers.',
+    E('Returning / talent (CBB)', 'Team tables for how much of last season\'s minutes and VORA is back, and roster grades.',
+      ['Ret Min% is the share of last season\'s minutes still on the roster (Barttorvik ids). In VORA is the VORA of incoming transfers.',
        'Talent is the mean FV of the top 8. xNBA is the sum of NBA%. TvE is talent rank minus ARK rank.',
-       'In the FV tests, vacated minutes (opportunity), returning teammates\' VORX and teammates\' recruiting fail. The last two pass for xARKPM.'],
+       'In the FV tests, vacated minutes (opportunity), returning teammates\' VORA and teammates\' recruiting fail. The last two pass for xARKPM.'],
       'CBB returning, team talent', ['CBB']),
     E('Peak ARKPM (CBB scale)', 'The CBB FV target, the mean of a career\'s best three NBA ARKPM seasons, each shrunk toward -2 by 500 minutes.',
       ['Each FV band starts at the ARKPM that as many careers reached as reached the matching NBA role. See the CBB chart.'],
@@ -829,10 +829,10 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
        'Replacement is the level of players outside each team\'s top 13 F, 7 D and 2 G.',
        (lambda P, n: f"Against the public numbers on the same page, a season's WAR on its own ice time explains {_f2(P['WAR']['describe'])} of the team's goal differential that season, compared to {_f2(P['points a 60']['describe'])} for points a 60 and {_f2(P['goals a 60']['describe'])} for goals a 60, which is the job of a descriptive number. On next season's ice time over {n} season pairs it is the other way, as skater WAR explains {_f2(P['WAR, skaters']['team'])} of next season's goal differential and points a 60 explain {_f2(P['points a 60']['team'])}, since points carry over and a season's finishing and on-ice results do less, and that is the job of pWAR, which reads {_f2(P['pWAR']['team'])} on the same test.")(ld('data/nhl_public_research.json')['metrics'], ld('data/nhl_public_research.json')['nPairs'])],
       'NHL WAR leaders, rookies', ['NHL']),
-    E('pWAR / HPM', 'Projected WAR, and projected goals per 60 over an average player.',
-      ['HPM is Marcel-weighted (1 / .5 / .25) shrunk rates, with each component weighted by how well it carries to the next season.',
-       'pWAR = (HPM - replacement) × TOI / 60 / goals per win. Leave one season out, R² is .37 compared to .26 before (t = 4.24, 15/17 seasons).',
-       'Since Nov 28 pWAR is put on the scale of next season\'s WAR. Its rate a 60 is fit, leaving each season out, on that rate (HPM over replacement, the last three seasons\' WAR a 60 and age for skaters, HPM alone for goalies) and multiplied by his TOI this season, so it covers the same minutes as WAR.',
+    E('pWAR / ARKHPM', 'Projected WAR, and projected goals per 60 over an average player.',
+      ['ARKHPM is Marcel-weighted (1 / .5 / .25) shrunk rates, with each component weighted by how well it carries to the next season.',
+       'pWAR = (ARKHPM - replacement) × TOI / 60 / goals per win. Leave one season out, R² is .37 compared to .26 before (t = 4.24, 15/17 seasons).',
+       'Since Nov 28 pWAR is put on the scale of next season\'s WAR. Its rate a 60 is fit, leaving each season out, on that rate (ARKHPM over replacement, the last three seasons\' WAR a 60 and age for skaters, ARKHPM alone for goalies) and multiplied by his TOI this season, so it covers the same minutes as WAR.',
        'Error on next season\'s WAR fell for forwards (t = ' + _NPC('F') + '), defencemen (t = ' + _NPC('D') + ') and goalies (t = ' + _NPC('G') + '), 16 of 16 seasons. Goalie pWAR had sat at about a quarter of the next season\'s goalie WAR.'],
       'NHL WAR leaders, backup watch, rookies; hockey prospect outcome (skaters)', ['NHL', 'Hockey']),
     E('GSAx', 'Goals saved above expected (MoneyPuck xG).',
@@ -860,7 +860,7 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
     E('Elo / Elo+ (tennis)', 'Elo on every pro match since 1991 at every level, and Elo+ against players the same age.',
       ['K is 250 / (matches + 5)^0.4, with Slams at ×1.1, and every player starts at 1500. Elo+ = 100 + 25 per SD against same-age players with 20+ matches.'],
       'Tennis prospects board, tennis ARK Ranking', ['Tennis']),
-    E('RWA (CS2)', 'The round win % a Counter-Strike player adds per round, opponent-adjusted, where 0 is an average tier-1 starter.',
+    E('ARKRWA (CS2)', 'The round win % a Counter-Strike player adds per round, opponent-adjusted, where 0 is an average tier-1 starter.',
       ['The box part is the team\'s round share on its five players\' per-round stat lines (kills, deaths, assists, ADR, KAST, openings, trades,',
        'multi-kills, clutches, headshots, damage taken). The plus-minus part is half the round share the box misses, split across the five.',
        'There is no utility measure, since bo3.gg has no flash or utility damage data. Utility $ bought failed (t = -2.5), and accuracy hurt.',
@@ -870,34 +870,34 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
     E('SPW+ / RPW+ / xHold / xBreak', 'Serve and return points won over an average top-100 player, opponent-adjusted.',
       ['Both are in percentage points on hard court. xHold and xBreak are games held or broken against an average top-100 opponent, through the game chain.'],
       'Tennis serve + return tabs', ['Tennis']),
-    E('SV (NFL QBs)', 'SV (season value) is this season\'s points a game over a replacement QB (-0.12 EPA a play), opponent-adjusted. Proj is the game model\'s QB term.',
-      ['SV takes each dropback and QB run, minus how much EPA a play the defense allowed over the league\'s (in its other games, shrunk with 300 plays): '
+    E('ARKSV (NFL QBs)', 'ARKSV (season value) is this season\'s points a game over a replacement QB (-0.12 EPA a play), opponent-adjusted. Proj is the game model\'s QB term.',
+      ['ARKSV takes each dropback and QB run, minus how much EPA a play the defense allowed over the league\'s (in its other games, shrunk with 300 plays): '
        'sum(aEPA + 0.12) / games with 10+ plays. Split-half r is .512 raw and .528 adjusted (QB-seasons with 250+ plays, 2021-26). Wind, cold and rain added nothing.',
        'Proj is weighted career EPA/play shrunk toward replacement with %d pseudo-plays (fit), × the game model\'s QB coefficient. '
-       'SV in the game model, as a swap or as an extra term, failed held out 2021-25 (margin MAE from 10.010 to 10.034 / 10.027).'
+       'ARKSV in the game model, as a swap or as an extra term, failed held out 2021-25 (margin MAE from 10.010 to 10.034 / 10.027).'
        % round(json.load(open(os.path.join(ROOT, 'data', 'nfl_games_fit.json')))['params']['qb_n0'])],
       'NFL QBs tab', ['NFL']),
-    E('SV (NFL skill players, defenders)', 'SV (season value) is this season\'s points a game over replacement. Skill players are scored on EPA a run or target, and defenders on credited EPA on plays with negative EPA.',
+    E('ARKSV (NFL skill players, defenders)', 'ARKSV (season value) is this season\'s points a game over replacement. Skill players are scored on EPA a run or target, and defenders on credited EPA on plays with negative EPA.',
       ['For skill players (RB, WR, TE) it is EPA minus the defense\'s EPA allowed on that play type over the league\'s (other games, shrunk 300 plays) for RB and WR, and minus the play\'s weather for RB. '
        'Replacement is the level of players past the starters (RB 48, WR 96, TE 48 by volume, 2016-25).',
        'Defenders (DL, LB, DB) split -(EPA minus the offense\'s rate over the league\'s; DL, DB) on a sack, INT, pass defensed, forced fumble, TFL, QB hit or a tackle on a failed play. Replacement is the credit a snap past the starters (DL 128, LB 80, DB 160) × snaps.',
        'An adjustment is kept only where split-half r rose (P >= .9): opponent for RB .199 to .217, WR .172 to .190, DL .308 to .315 and DB .147 to .149. TE and LB stay raw. Weather is used only for RB (.217 to .220).',
        'In place of WAR a game in the game model\'s injury term, it failed held out 2021-25 (MAE from 10.010 to 10.070, 0/5 seasons), so WAR stays.'],
       'NFL skill players + defenders tabs', ['NFL']),
-    E('SV (CFB QBs, skill players)', 'SV (season value) is this season\'s points a game over replacement from EPA a play (dropbacks and runs for a QB, runs and targets for a skill player), in FBS games.',
+    E('ARKSV (CFB QBs, skill players)', 'ARKSV (season value) is this season\'s points a game over replacement from EPA a play (dropbacks and runs for a QB, runs and targets for a skill player), in FBS games.',
       ['QB and RB are opponent-adjusted (the defense\'s EPA allowed on that play type over the league\'s, other games, shrunk 300 plays): split-half r goes from .360 to .403 for QB and from .179 to .199 for RB. '
        'WR and TE stay raw (P .84 / .88 on 2025-26, when target ids are complete). Weather (Open-Meteo at the stadium) added nothing.',
        'Replacement is the level of players past the starters by volume in 2025 (QB 134, RB 268, WR 402, TE 134).',
        'Defenders are left out, since the public plays carry no tackles or snaps and splash credits had no split-half reliability.',
        'In the game model, the starter\'s adjusted season value scored the same as raw season EPA (t = +0.5), so the QB charge stays.'],
-      'CFB QB SV + skill players tabs', ['CFB']),
-    E('SVAR', 'SVAR is SV points over replacement for the season, in wins. It is shown next to WAR, and the models keep WAR.',
+      'CFB QB ARKSV + skill players tabs', ['CFB']),
+    E('ARKSVAR', 'ARKSVAR is ARKSV points over replacement for the season, in wins. It is shown next to WAR, and the models keep WAR.',
       ['In the NFL a win is 36 points, the game model\'s points a win. All-time seasons are put on 17 games (1999-2020 × 17 / 16).',
        'In college a win is 53 points (FBS win % rises .0189 a point of margin a game over 12 games, from the cfb_war_backtest college fit).',
-       'The all-time SV history runs from 1999 in the NFL (defenders from 2013, with snap counts) and from 2014 in college (cfbfastR play-by-play), with college WR/TE and RB targets from 2025 (target ids). Replacement moves with each season\'s league EPA a play, for era.',
+       'The all-time ARKSV history runs from 1999 in the NFL (defenders from 2013, with snap counts) and from 2014 in college (cfbfastR play-by-play), with college WR/TE and RB targets from 2025 (target ids). Replacement moves with each season\'s league EPA a play, for era.',
        'Every SV test in the game model failed against WAR (NFL QB MAE from 10.010 to 10.034, the NFL non-QB injury term 0/5 seasons, CFB QB = raw), so WAR stays the model input.'],
-      'NFL QBs, skill players, defenders; CFB QB SV, skill players; rookie boards; all-time peak seasons', ['NFL', 'CFB']),
-    E('SV / SVAR (soccer)', 'SV (season value) is this season\'s goals over replacement a 90, from this season alone. SVAR = SV × 90s, the season total in goals. It is shown next to GAR, and the models keep GAR.',
+      'NFL QBs, skill players, defenders; CFB QB ARKSV, skill players; rookie boards; all-time peak seasons', ['NFL', 'CFB']),
+    E('ARKSV / ARKSVAR (soccer)', 'ARKSV (season value) is this season\'s goals over replacement a 90, from this season alone. ARKSVAR = ARKSV × 90s, the season total in goals. It is shown next to GAR, and the models keep GAR.',
       (lambda F, R: ['It uses GAR\'s weights on this season\'s inputs only: on-pitch xG for and against, on minus off, npxG, xGBuildup, and an xG plus-minus over this season\'s spells alone '
                   '(GAR\'s spans three seasons). The xG part is scaled ×%.3f so a side\'s players add up to its xG difference (R² %.2f).' % (F['scale'], F['r2XgPart']),
                   'Finishing (goals minus npxG) and keepers\' goals saved on shots on target are shrunk toward the league average by min / (min + k), with k %s minutes for saves and %s for finishing, '
@@ -909,25 +909,25 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
                   'Weights fit on the same season (team goal difference, or first half to second half) could not split a side\'s xG between its players. '
                   'The team totals are the same either way, so GAR\'s split is kept.'])(json.load(open(os.path.join(ROOT, 'data', 'soccer_sv_fit.json'))),
                                                          json.load(open(os.path.join(ROOT, 'research', 'soccer_sv_shrink.json')))),
-      'soccer SVAR leaders, rookies, all-time players, transactions; conviction awards (Ballon d\'Or pool by SVAR)', ['Soccer']),
-    E('GAR / SVAR on FotMob (soccer)', 'The stand-in for soccer GAR and SVAR in a league where Understat is behind the results.',
+      'soccer ARKSVAR leaders, rookies, all-time players, transactions; conviction awards (Ballon d\'Or pool by ARKSVAR)', ['Soccer']),
+    E('GAR / ARKSVAR on FotMob (soccer)', 'The stand-in for soccer GAR and ARKSVAR in a league where Understat is behind the results.',
       (lambda G, q, h, z: ['GAR is built on Understat\'s on-pitch data. When its match files trail a league by a round, that league\'s rows move to FotMob\'s season lists, and move back when Understat is in step.',
                   'A ridge fit per position maps FotMob\'s rates a 90 (npxG, xA, finishing, chances created, shots, passing, defensive actions, match rating, keepers\' goals prevented) and the side\'s xG for and against '
-                  'to the player\'s Understat value a 90. The GAR fit also reads his Understat value from the season before. Held out by season %d-%d, r is %.2f for GAR and %.2f for SV.'
+                  'to the player\'s Understat value a 90. The GAR fit also reads his Understat value from the season before. Held out by season %d-%d, r is %.2f for GAR and %.2f for ARKSV.'
                   % (G['seasons'][0] - 1, G['seasons'][1], G['test']['r']['gar'], G['test']['r']['sv']),
                   'Rate = w × the frozen Understat rate + (1 - w) × the FotMob estimate, and the total is the rate × FotMob\'s minutes. w = a × min / (min + k) on his frozen minutes. '
-                  'With three quarters of the matches seen, a is %.1f for GAR and %.1f for SV. With a quarter seen, %.1f and %.1f. A player Understat never saw gets the FotMob estimate.'
+                  'With three quarters of the matches seen, a is %.1f for GAR and %.1f for ARKSV. With a quarter seen, %.1f and %.1f. A player Understat never saw gets the FotMob estimate.'
                   % (G['blend']['gar']['0.75'][0], G['blend']['sv']['0.75'][0], G['blend']['gar']['0.25'][0], G['blend']['sv']['0.25'][0]),
-                  'The test froze Understat at a quarter, half and three quarters of each season and scored on the full-season totals of %s player-seasons. Frozen at three quarters, RMSE of SVAR is %.2f for the frozen total, '
+                  'The test froze Understat at a quarter, half and three quarters of each season and scored on the full-season totals of %s player-seasons. Frozen at three quarters, RMSE of ARKSVAR is %.2f for the frozen total, '
                   '%.2f for the frozen rate on current minutes and %.2f for the blend (t %.1f, %d of %d seasons). For GAR the same three are %.2f, %.2f and %.2f (t %.1f).'
                   % (f"{q['n']:,}", q['rmse']['C0'], q['rmse']['C1'], q['rmse']['C3'], q['t_C3_vs_C1'], q['won_C3_vs_C1'], len(G['test']['seasons']),
                      h['rmse']['C0'], h['rmse']['C1'], h['rmse']['C3'], h['t_C3_vs_C1']),
-                  'Frozen at a quarter, SVAR RMSE goes from %.2f to %.2f, and the top 150\'s rank correlation with the final order from %.2f to %.2f.'
+                  'Frozen at a quarter, ARKSVAR RMSE goes from %.2f to %.2f, and the top 150\'s rank correlation with the final order from %.2f to %.2f.'
                   % (z['rmse']['C0'], z['rmse']['C3'], z['top150']['C0'], z['top150']['C3']),
                   'Blended into GAR while Understat is up, it adds nothing to next season (team R² %.3f against %.3f, t %.1f), so it is only the fallback.'
                   % (G['test']['blendUp']['r2Blend'], G['test']['blendUp']['r2Understat'], -G['test']['blendUp']['t'])])(
           *(lambda G: (G, G['test']['freeze']['sv_0.75'], G['test']['freeze']['gar_0.75'], G['test']['freeze']['sv_0.25']))(json.load(open(os.path.join(ROOT, 'data', 'soccer_fm_gar_fit.json'))))),
-      'Soccer SVAR leaders, rookies, awards, xMV and projections in a league Understat trails', ['Soccer']),
+      'Soccer ARKSVAR leaders, rookies, awards, xMV and projections in a league Understat trails', ['Soccer']),
     E('Yds+ / YOE (returners)', 'Kick and punt return yards over expected, shrunk.',
       ['YOE is return yards minus the mean return from the same spot (5-yard bins, this season). It uses yards instead of EPA, since EPA doesn\'t repeat.'],
       'special teams tab on NFL and CFB pages', ['NFL', 'CFB']),
@@ -1066,7 +1066,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
     E('Dec%', 'The chance a college player leaves school for this NBA draft.',
       ['It reads recruit rank, minutes-shrunk BPM, class and era, with the midseason board rank on top. Seniors and internationals are 100%.'],
       'CBB mocks', ['CBB']),
-    E('P20 / P50 / P80 projections', 'The 20th, 50th and 80th percentile of WAR, VORX and stats, for the full season and the rest of the season.',
+    E('P20 / P50 / P80 projections', 'The 20th, 50th and 80th percentile of WAR, VORA and stats, for the full season and the rest of the season.',
       ['Rest of season = rate × exposure (minutes, TOI, snaps), where the rate is a Marcel 1 / .7 / .5 with a fitted shrink.',
        'It is recalibrated for each season-left bin, and checked by PIT on held-out seasons (+/- .03 overall).'],
       'projections tab on NFL, NBA, NHL pages', ['NFL', 'NBA', 'NHL']),
@@ -1103,7 +1103,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
        'Held out on pinball loss at .80, CEIL has t = 3.9 in the NBA, 6.1 in CBB, 6.0 in the NHL and 9.3 in soccer. Coverage is 79-80% of workload-up seasons.'],
       'next up tab', ['NBA', 'CBB', 'NHL', 'Soccer', 'NFL']),
     E('Backup watch / xGap', 'Second and third-string players who grade above a starter.',
-      ['Gap = backup value - starter value (WAA and BPM with pARKPM in college; WAR, pARKPM, HPM or GAR in the pros).',
+      ['Gap = backup value - starter value (WAA and BPM with pARKPM in college; WAR, pARKPM, ARKHPM or GAR in the pros).',
        'They are ranked by xGap, the gap projected over two seasons with the age (or class) gap added. Held out t = -3.0 to -15.6.',
        'NFL xGap projects from the pXP/60 gap on its own fit of 2,457 pairs, where held-out squared error goes from .0429 to .0375 (t = 5.1, 5 of 5).',
        'NHL adds the Marcel GAR a 60 gap (t -2.4, 9 of 10) and soccer the p/90 gap (t -5.9, 7 of 7) beside the grade gap.',
@@ -1112,11 +1112,11 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
     E('Comps', 'The nearest historical profiles, shown in the player dropdown.',
       [(lambda c: f"CFB uses the nearest {c[0]}-{str(c[-1])[2:]} profiles.")(ld('data/cfb_comps.json')['pool']['classes']) + ' Hockey stage 3-4 comps also feed FV (they passed held out). Everywhere else they are display only.'],
       'Player dropdowns', ['CFB', 'Hockey']),
-    E('G League NBA% / 500% / xVORX', 'A G League player\'s chance of NBA minutes next season, his chance of 500+ NBA minutes (per 82 games), and his expected NBA VORX over the next 3 seasons.',
+    E('G League NBA% / 500% / xVORA', 'A G League player\'s chance of NBA minutes next season, his chance of 500+ NBA minutes (per 82 games), and his expected NBA VORA over the next 3 seasons.',
       ['A ridge logistic (L2 1) on 8,036 G League seasons 2008-25, regular season + Showcase Cup, 50+ minutes. Showcase-only seasons 2022-25 are pooled in with a part-season flag.',
        'Inputs: age, age^2, log minutes, games, the per-36 box (pts reb ast stl blk tov 3PA FTA, Game Score, +/-), TS%, usage, AST%, OREB%, DREB%, net rating and PIE; NBA minutes and ARKPM (shrunk to -2 with 500 MP) through last season; draft round, log pick and years since the draft.',
-       'xVORX = P(any NBA game in 3 seasons) × ridge E[3-season VORX | plays].',
-       'Leaving one season out, against the same model without G League stats: NBA% log loss is .338 compared to .378 (t = -6.2, 16/18 seasons) and AUC .883 compared to .846 (.912 and .872 for players with no NBA minutes yet). 500% is .191 compared to .207 (t = -4.3), AUC .897 compared to .862. xVORX RMSE is .921 compared to .981 (t = -3.1). All of them pass Holm.',
+       'xVORA = P(any NBA game in 3 seasons) × ridge E[3-season VORA | plays].',
+       'Leaving one season out, against the same model without G League stats: NBA% log loss is .338 compared to .378 (t = -6.2, 16/18 seasons) and AUC .883 compared to .846 (.912 and .872 for players with no NBA minutes yet). 500% is .191 compared to .207 (t = -4.3), AUC .897 compared to .862. xVORA RMSE is .921 compared to .981 (t = -3.1). All of them pass Holm.',
        'It is calibrated by decile held out (the top NBA% decile was .87 predicted and .86 observed). The base rates are 23% / 8%.',
        'A two-way to standard contract isn\'t modelled, since there is no contract-type history.'],
       'NBA G League tab', ['NBA']),
@@ -1146,7 +1146,7 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
       'CBB ARK Ranking, games, season odds, tournament odds', ['CBB']),
     E('NBA rating', 'Expected margin against an average team on a neutral floor, with the current roster and today\'s injury report.',
       ['The fitted terms are Elo, net rating, market rating, home, lineup value (ARKPM × minutes × chance to play), playoff Elo and rest.',
-       '25% of three-point luck is taken out. The Proj column (rest-of-season VORX) is display only.'],
+       '25% of three-point luck is taken out. The Proj column (rest-of-season VORA) is display only.'],
       'NBA ARK Ranking, games, season odds', ['NBA']),
     E('NHL rating', 'Win chance from a logistic on Elo, an expected-goals rating, back-to-backs, home and lineup value.',
       ['The xG rating is an opponent-adjusted ridge with a half-life of 120 days, and .7 of it carries over a season. Lineup value follows trades.',
@@ -1163,7 +1163,7 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
       'Tennis ATP / WTA ARK Ranking', ['Tennis']),
     E('CS2 ARK', 'Series win chance against the average top-20 team.',
       ['A player Elo that follows players between rosters (per map, on round share), the bo3.gg team map rating with veto,',
-       'region offsets, Valve VRS points and the five players\' mean RWA. Held out log loss is .553, compared to .667 for VRS. There are no picks, since there is no free closing odds history.'],
+       'region offsets, Valve VRS points and the five players\' mean ARKRWA. Held out log loss is .553, compared to .667 for VRS. There are no picks, since there is no free closing odds history.'],
       'Counter-Strike ARK Ranking, matches, model', ['CS2']),
     E('Elo', 'A rating from results and margin, where 1500 is average.',
       ['CFB Elo starts from a preseason prior. In CS2 Elo, +400 is 10 to 1 odds. Tennis Elo is on wins, at every level.'],

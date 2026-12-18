@@ -81,8 +81,8 @@
    "note": "role_d() in nba_xpm.py"
   },
   {
-   "m": "VORX",
-   "g": "VORX",
+   "m": "VORA",
+   "g": "VORA",
    "kind": "descriptive",
    "unit": "count",
    "level": "player",
@@ -91,7 +91,7 @@
    "src": "data/nba_vorx_research.json:metrics.rARKPM.same.r2",
    "public": [
     {
-     "name": "VORX on the box blend",
+     "name": "VORA on the box blend",
      "v": 0.9265,
      "src": "data/nba_vorx_research.json:metrics.ARKPM box blend.same.r2"
     }
@@ -146,7 +146,7 @@
   },
   {
    "m": "OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "kind": "predictive",
    "unit": "grade",
    "level": "player",
@@ -164,7 +164,7 @@
   },
   {
    "m": "team OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "kind": "predictive",
    "unit": "grade",
    "level": "team",
@@ -210,17 +210,17 @@
    "kind": "predictive",
    "unit": "rate",
    "level": "player",
-   "test": "rookies, Spearman with next-three-season VORX",
+   "test": "rookies, Spearman with next-three-season VORA",
    "v": 0.3785,
    "src": "data/nba_rookie_measure_research.json:targets.fv.axpm.all.rho",
    "public": [
     {
-     "name": "VORX",
+     "name": "VORA",
      "v": 0.3978,
      "src": "data/nba_rookie_measure_research.json:targets.fv.vorx.all.rho"
     }
    ],
-   "note": "VORX measures a rookie season at least as well; aARKPM and 3Y lead among qualified rookies"
+   "note": "VORA measures a rookie season at least as well; aARKPM and 3Y lead among qualified rookies"
   },
   {
    "m": "Surplus (contract value)",
@@ -277,8 +277,8 @@
    "note": "gap: sNet has no glossary term of its own (hover SNET points at an abbreviation group); lineup terms failed as game inputs (data/nba_lineups_research.json)"
   },
   {
-   "m": "G League NBA% / xVORX",
-   "g": "G League NBA% / 500% / xVORX",
+   "m": "G League NBA% / xVORA",
+   "g": "G League NBA% / 500% / xVORA",
    "kind": "predictive",
    "unit": "odds",
    "level": "player",
@@ -349,8 +349,8 @@
  "contexts": [
   {
    "id": "season_total",
-   "pick": "VORX",
-   "g": "VORX",
+   "pick": "VORA",
+   "g": "VORA",
    "also": [
     "ARKPM"
    ],
@@ -421,8 +421,8 @@
   },
   {
    "id": "career",
-   "pick": "VORX (era-adjusted SV / SVAR on the all-time lists)",
-   "g": "VORX",
+   "pick": "VORA (era-adjusted ARKSV / ARKSVAR on the all-time lists)",
+   "g": "VORA",
    "also": [
     "ARKPM"
    ],
@@ -436,12 +436,12 @@
   },
   {
    "id": "rookies_now",
-   "pick": "VORX",
-   "g": "VORX",
+   "pick": "VORA",
+   "g": "VORA",
    "also": [
     "ARKPM (qualified view)"
    ],
-   "test": "rookies 2010-23, Spearman with next-three-season VORX (ARKPM as played .330)",
+   "test": "rookies 2010-23, Spearman with next-three-season VORA (ARKPM as played .330)",
    "v": 0.3978,
    "src": "data/nba_rookie_measure_research.json:targets.fv.vorx.all.rho",
    "where": [
@@ -501,7 +501,7 @@
   {
    "id": "overall",
    "pick": "OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "also": [
     "pARKPM"
    ],
@@ -521,7 +521,7 @@
    "also": [
     "aARKPM"
    ],
-   "test": "qualified rookies, Spearman with next-three-season VORX (VORX .604, aARKPM .630)",
+   "test": "qualified rookies, Spearman with next-three-season VORA (VORA .604, aARKPM .630)",
    "v": 0.6331,
    "src": "data/nba_rookie_measure_research.json:targets.fv.r3.qual.rho",
    "where": [
@@ -546,7 +546,7 @@
   },
   {
    "id": "award_odds",
-   "pick": "voter models on VORX / ARKPM / D-ARKPM, games left on the pARKPM form",
+   "pick": "voter models on VORA / ARKPM / D-ARKPM, games left on the pARKPM form",
    "g": "Award odds",
    "also": [],
    "test": "rest-of-season ARKPM RMSE of the games-left rate against the Nov 4 shrink 1.457 (carried from Nov 27)",
@@ -577,9 +577,9 @@
    "pick": "record and net rating (Rec, Off, Def on the ARK Ranking table; standings)",
    "g": "NBA rating",
    "also": [
-    "team VORX"
+    "team VORA"
    ],
-   "test": "no fitted metric: summed VORX reproduces win% at R2 .938; by rank, standings price the next game at 10.737 and SRS at 10.674, behind the ARK Ranking",
+   "test": "no fitted metric: summed VORA reproduces win% at R2 .938; by rank, standings price the next game at 10.737 and SRS at 10.674, behind the ARK Ranking",
    "v": 10.7365,
    "src": "data/rank_vs_public_research.json:nba.tables.lined.all.standings.mae",
    "where": [
@@ -633,7 +633,7 @@
   {
    "id": "team_future",
    "pick": "team OVR and value under contract",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "also": [
     "team builder verdict"
    ],
@@ -649,10 +649,10 @@
  "boards": [
   {
    "page": "arkboard-nba",
-   "tab": "VORX/ARKPM leaders",
+   "tab": "VORA/ARKPM leaders",
    "ctx": "D",
-   "sort": "ARKPM on the qualified default, VORX under 1,000 MP",
-   "lead": "the ranked number (VORX or ARKPM), then ARKPM, O-ARKPM, D-ARKPM, pARKPM, Proj, 3Y, OVR",
+   "sort": "ARKPM on the qualified default, VORA under 1,000 MP",
+   "lead": "the ranked number (VORA or ARKPM), then ARKPM, O-ARKPM, D-ARKPM, pARKPM, Proj, 3Y, OVR",
    "verdict": "fixed",
    "file": "layouts/shortcodes/nbaxpm.html:181",
    "note": "sort and lead were right; pARKPM now carries its 80% range under it"
@@ -681,7 +681,7 @@
    "page": "arkboard-nba",
    "tab": "projections",
    "ctx": "P",
-   "sort": "P50 VORX",
+   "sort": "P50 VORA",
    "lead": "percentile projections",
    "verdict": "ok",
    "file": "layouts/shortcodes/pctl.html:49",
@@ -691,8 +691,8 @@
    "page": "arkboard-nba",
    "tab": "rookies",
    "ctx": "D",
-   "sort": "VORX (ARKPM on the qualified view)",
-   "lead": "VORX, ARKPM, then pARKPM, 3Y, aARKPM, Proj",
+   "sort": "VORA (ARKPM on the qualified view)",
+   "lead": "VORA, ARKPM, then pARKPM, 3Y, aARKPM, Proj",
    "verdict": "ok",
    "file": "static/data/rookies/nba.json:key",
    "note": "key vorx, qkey xpm (scripts/rookies.py)"
@@ -712,7 +712,7 @@
    "tab": "G League",
    "ctx": "P",
    "sort": "the view (NBA%)",
-   "lead": "NBA%, REG%, xVORX, xARKPM, OVR after the box line",
+   "lead": "NBA%, REG%, xVORA, xARKPM, OVR after the box line",
    "verdict": "ok",
    "file": "layouts/shortcodes/gleague.html:96",
    "note": ""
@@ -892,7 +892,7 @@
    "tab": "contract value",
    "ctx": "P",
    "sort": "Contract (surplus over the deal)",
-   "lead": "Contract, Surplus, xAAV, Proj, VORX, OVR",
+   "lead": "Contract, Surplus, xAAV, Proj, VORA, OVR",
    "verdict": "ok",
    "file": "layouts/shortcodes/nbasurplus.html:92",
    "note": ""
@@ -902,7 +902,7 @@
    "tab": "all-time players (peak seasons, careers)",
    "ctx": "D",
    "sort": "era-adjusted season value",
-   "lead": "SV / SVAR, then the unadjusted number",
+   "lead": "ARKSV / ARKSVAR, then the unadjusted number",
    "verdict": "ok",
    "file": "layouts/shortcodes/alltime.html:1",
    "note": ""
@@ -931,9 +931,9 @@
    "builder": "player card (pcTiles block, gfx.js about line 2054)",
    "mode": "player",
    "ctx": "D or P by tab and sort",
-   "lead": "VORX first on a descriptive card; after the lead tiles on a predictive one",
+   "lead": "VORA first on a descriptive card; after the lead tiles on a predictive one",
    "verdict": "fixed",
-   "note": "VORX was put first on every NBA card, ahead of BO%, NBA% or the pARKPM grade on next up, G League, depth and projections"
+   "note": "VORA was put first on every NBA card, ahead of BO%, NBA% or the pARKPM grade on next up, G League, depth and projections"
   },
   {
    "builder": "pcOvr / teamOvr",
@@ -1123,10 +1123,10 @@
  "claude_md": [
   "- pARKPM range (Dec 17): `sxsd` on every ARKPM season row = the sd of next season's ARKPM around pARKPM, sd^2 = c0 + c1 x K / (K + W), W = pARKPM's weighted minutes (`pxpm_sd()` in nba_xpm.py, fit by hand in `scripts/nba_pxpm_interval.py --fit` -> `data/nba_pxpm_interval.json`; held out log loss 1.663 to 1.658, t -3.84, 14 of 15 pairs, 80% cover .80 / .80 / .82 by band where one spread gave .73 / .80 / .84). The board draws the 80% range under pARKPM. `--test` belongs in the build gate.",
   "- NBA audit of Dec 17 (`scripts/research/arkmetrics_dec17/nba/`, `prereg.md` first): three-point luck out of pARKPM's offense passed on players (1.2105 to 1.2031, t -4.03) and failed its team guard; the opponents' three-point luck out of pD-ARKPM failed its team primary (player RMSE t -2.90 after the fact); O-ARKPM's adjustment by usage failed (retests `pxpm_3p_luck`, `pxpm_opp3_luck`, `oxpm_usage_adj`). A single-game value (ridge box value anchored to the margin) tracks season ARKPM at r .953 against .853 for Game Score and waits on a page with game lines (`nba_single_game`).",
-  "- NBA player cards: VORX leads a descriptive card and sits after the lead tiles on a predictive one (gfx.js, the NBA block of the player card)."
+  "- NBA player cards: VORA leads a descriptive card and sits after the lead tiles on a predictive one (gfx.js, the NBA block of the player card)."
  ],
  "rules_md": [
-  "NBA contexts (Dec 17): season value VORX, season rate ARKPM (O-ARKPM / D-ARKPM by side), next season pARKPM with its 80% range, three seasons 3Y, overall OVR, tonight the game model's own value, dollars Surplus / xAAV, team strength the ARK Ranking, team so far record and the adjusted unit ratings."
+  "NBA contexts (Dec 17): season value VORA, season rate ARKPM (O-ARKPM / D-ARKPM by side), next season pARKPM with its 80% range, three seasons 3Y, overall OVR, tonight the game model's own value, dollars Surplus / xAAV, team strength the ARK Ranking, team so far record and the adjusted unit ratings."
  ],
  "arklog": [
   "ARKLOG: part shipped \u00b7 log loss 1.663 to 1.658 \u00b7 t = -3.84"
@@ -1136,7 +1136,7 @@
   "I tried taking three-point luck out of pARKPM twice. On a player's own shooting the player error fell from 1.2105 to 1.2031 (t = -4.03), but the team test went from .6745 to .6712, which was past the guard I had set, so it did not ship. On the opponents' shooting, the team defense test I registered did not move (.4683 to .4687), although the player error fell to 1.2045 when I looked afterwards, so that one is registered to be tested again on the player error.",
   "O-ARKPM still trails its own box blend on next season's team offense (.645 against .658), and handing the team adjustment out by usage made it slightly worse (.6454 to .6447).",
   "A single-game version of ARKPM, a box score value moved so that a team's five add up to the game's margin, tracks a player's season ARKPM at r = .953, compared to .853 for Game Score and .629 for plus-minus, though it is less repeatable from game to game (.708 against .828 over 20 games). The site has no NBA box score page yet, so it is not shown anywhere.",
-  "On NBA player cards, VORX had been the first tile on every card, including the predictive ones. It now leads only the descriptive cards."
+  "On NBA player cards, VORA had been the first tile on every card, including the predictive ones. It now leads only the descriptive cards."
  ],
  "analogues": [
   {

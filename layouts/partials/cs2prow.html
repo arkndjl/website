@@ -1,10 +1,10 @@
 {{- /* One Counter-Strike player row (shortcodes/cs2players.html): dict "r" (a data/cs2_players.json row) "ctry" (country
-       names) "view" (board | prospects | values) "om" (ovrmap.html, board and values) "srwa" (bool: draw the season RWA cell, board) "rk" (rank override for re-sorted views) "from" (wkFrom, for the weekly move cell: partials/wkrk.html, wkfv.html). */ -}}
+       names) "view" (board | prospects | values) "om" (ovrmap.html, board and values) "srwa" (bool: draw the season ARKRWA cell, board) "rk" (rank override for re-sorted views) "from" (wkFrom, for the weekly move cell: partials/wkrk.html, wkfv.html). */ -}}
 {{- $r := .r -}}{{- $v := .view -}}
 <tr data-pk="{{ $r.id }}">
   <td class="cfb__rk">{{ .rk | default $r.rk }}</td>
   <td class="cfb__name" style="white-space: nowrap">{{ partial "face.html" (dict "u" ($r.ph | default "")) }}{{ with $r.nat }}{{ if eq (len .) 2 }}<img class="flag" src="/img/flags/{{ . }}.png" alt="{{ . }}" title="{{ index $.ctry . | default (upper .) }}" width="16" height="11" loading="lazy" onerror="this.remove()">{{ end }}{{ end }}<b>{{ $r.n }}</b></td>
-  {{- if eq $v "board" }}{{ partial "wkrk.html" (dict "r" $r "from" .from "v" "rwa" "label" "RWA" "fmt" "%+.2f") }}
+  {{- if eq $v "board" }}{{ partial "wkrk.html" (dict "r" $r "from" .from "v" "rwa" "label" "ARKRWA" "fmt" "%+.2f") }}
   <td class="cfb__num" data-v="{{ $r.rwa }}"><b>{{ partial "num.html" (slice "%+.2f" (float $r.rwa)) }}</b></td>
   <td style="white-space: nowrap">{{ if and $r.tk $r.logo }}<img class="cs__logo" src="/img/cs2/{{ $r.tk }}.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()"> {{ end }}{{ $r.tm }}{{ with $r.trk }} <span class="cfb__dim">#{{ . }}</span>{{ end }}</td>
   <td class="cs__tier" data-v="{{ $r.tier }}" data-filter="Tier {{ $r.tier }}"><span class="cs__t cs__t--{{ $r.tier }}">T{{ $r.tier }}</span></td>

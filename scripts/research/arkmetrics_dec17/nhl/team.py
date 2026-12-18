@@ -56,7 +56,7 @@ def main():
     print('desc done', flush=True)
 
     def hpm(S):
-        """raw HPM through season S on the weights known then (the Nov 24 audit's pWAR row)"""
+        """raw ARKHPM through season S on the weights known then (the Nov 24 audit's pWAR row)"""
         fitd = dict(FIT, w=NEST[str(S)]['w']); wts = tuple(FIT['wts'])
         six = {Y: {r['id']: r for r in SK[Y]} for Y in range(S - len(wts) + 1, S + 1) if Y in SK}
         gix = {Y: {r['id']: r for r in GK[Y]} for Y in range(S - len(wts) + 1, S + 1) if Y in GK}
@@ -93,7 +93,7 @@ def main():
         return out
 
     M = {'WAR (descriptive)': {S: base[S]['dr'] for S in SEAS},
-         'pWAR raw HPM (nested weights)': {S: hpm(S) for S in SEAS},
+         'pWAR raw ARKHPM (nested weights)': {S: hpm(S) for S in SEAS},
          'pWAR (board, LOSO coefficients)': cal(BASE),
          'pWAR (new form, LOSO coefficients)': cal(dict(BASE, **SHIP)),
          'Marcel WAR': {S: marcel_war(S) for S in SEAS},
@@ -132,7 +132,7 @@ def main():
     bk, nk = 'pWAR (board, LOSO coefficients)', 'pWAR (new form, LOSO coefficients)'
     res['guard'] = dict(pairdiff(nk, bk), before=res['R2'][bk]['predictTeam'], after=res['R2'][nk]['predictTeam'])
     res['guard']['ok'] = bool(res['guard']['after'] >= res['guard']['before'] - .005)
-    res['boardVsRaw'] = dict(pairdiff(bk, 'pWAR raw HPM (nested weights)'), before=res['R2']['pWAR raw HPM (nested weights)']['predictTeam'], after=res['R2'][bk]['predictTeam'])
+    res['boardVsRaw'] = dict(pairdiff(bk, 'pWAR raw ARKHPM (nested weights)'), before=res['R2']['pWAR raw ARKHPM (nested weights)']['predictTeam'], after=res['R2'][bk]['predictTeam'])
     res['boardVsMarcel'] = dict(pairdiff(bk, 'Marcel WAR'), before=res['R2']['Marcel WAR']['predictTeam'], after=res['R2'][bk]['predictTeam'])
     print('guard', res['guard'], 'board vs raw', res['boardVsRaw'], 'board vs Marcel', res['boardVsMarcel'], flush=True)
     # ---- R3: sides, same season, slope held out by season

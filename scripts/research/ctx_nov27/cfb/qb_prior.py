@@ -1,4 +1,4 @@
-"""Returning QB quality (preseason pSV form) in the CFB roster prior: prereg.md C1 / C2.
+"""Returning QB quality (preseason pARKSV form) in the CFB roster prior: prereg.md C1 / C2.
     python3 scripts/research/ctx_nov27/cfb/qb_prior.py      -> results.json (repo files only, ~1 min)"""
 import gzip
 import json
@@ -16,7 +16,7 @@ FCS = 'FCS'
 
 G = json.load(gzip.open(os.path.join(ROOT, 'scripts', 'data', 'games_wf', 'cfb.json.gz'), 'rt'))
 G = [g for g in G if g.get('res') is not None and not (g['S'] == 2026 and g['wk'] >= 11)]       # lockbox
-SV = [r for r in json.load(gzip.open(os.path.join(ROOT, 'scripts', 'data', 'sv_hist.json.gz'), 'rt'))['cfb'] if r['g'] == 'QB']
+ARKSV = [r for r in json.load(gzip.open(os.path.join(ROOT, 'scripts', 'data', 'sv_hist.json.gz'), 'rt'))['cfb'] if r['g'] == 'QB']
 FE = json.load(open(os.path.join(ROOT, 'scripts', 'data', 'cfb_roster_feats.json')))['feats']
 TID = {t['team']: t['tid'] for t in json.load(open(os.path.join(ROOT, 'data', 'cfb_rank.json')))['teams']}
 NAME = {v: k for k, v in TID.items()}
@@ -60,14 +60,14 @@ FIN = {S: massey(S, by[S]) for S in SEASONS}
 # ---- preseason QB quality ------------------------------------------------------------------------------------
 qrow = defaultdict(dict)            # id -> season -> (tot, pl)   (a QB with two teams in a season: summed)
 tq = defaultdict(lambda: defaultdict(list))
-for r in SV:
+for r in ARKSV:
     a = qrow[r['id']].get(r['y'], (0.0, 0))
     qrow[r['id']][r['y']] = (a[0] + r['tot'], a[1] + r['pl'])
     tq[r['y']][r['t']].append(r)
 
 
 def psv_pre(qid, S):
-    rows = [r for r in SV if r['y'] == S - 1]
+    rows = [r for r in ARKSV if r['y'] == S - 1]
     m = sum(r['tot'] for r in rows) / max(1, sum(r['pl'] for r in rows))
     P = n = 0.0
     for i, w in enumerate(W, 1):

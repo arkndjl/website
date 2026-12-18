@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""NHL player value for the NHL ARKBOARD: HPM (goals per 60 over an average player) and WAR (wins over replacement),
+"""NHL player value for the NHL ARKBOARD: ARKHPM (goals per 60 over an average player) and WAR (wins over replacement),
 every skater and goalie since 2008-09, from MoneyPuck's season summaries.
 
     python3 scripts/nhl_players.py --fit     # fit pWAR's weights to team results out of sample, WAR's levels (numpy)
-    python3 scripts/nhl_players.py --nested  # past seasons' HPM on weights known at the time (--fit runs it too)
+    python3 scripts/nhl_players.py --nested  # past seasons' ARKHPM on weights known at the time (--fit runs it too)
     python3 scripts/nhl_players.py --calibrate   # pWAR on WAR's scale again from each file's raw pw0 (data/nhl_pwar_cal.json)
     python3 scripts/nhl_players.py           # write static/data/nhl-war/<season>.json and data/nhl_war.json
 
@@ -25,7 +25,7 @@ WAR (descriptive, what happened): goals over replacement at goal value, / goals 
     traded player's whole season sat on his last team: MoneyPuck's summary is one row a player under his last team, so
     every season is now split over his teams by stats-API game-log ice time). Replacement: the descriptive
     rate of the players outside each team's top 13 forwards / 7 defencemen / 2 goalies by ice time, pooled over seasons.
-pWAR (projected, what it is worth going forward): HPM = the weighted components over this season and the two before
+pWAR (projected, what it is worth going forward): ARKHPM = the weighted components over this season and the two before
     (Marcel weights, tuned), shrunk by ice time toward a learned target (newcomers and short histories sit below
     average, not at it), centred on the average skater / goalie. The weights are fit so that the seasons before predict
     each team's goal differential a game (players weighted by their share of the team's ice time), every season held
@@ -44,7 +44,7 @@ pWAR (projected, what it is worth going forward): HPM = the weighted components 
     Nov 24 2026 (scripts/research/metric_audit_nov24/nhl): pWAR's evf, eva and ixg come from MoneyPuck's flurry +
     score + venue adjusted xG (WAR keeps raw xG, which adds up to goals): next-season team R2 .384 -> .387 on fixed
     weights (t 2.88, Holm p .006, 13/17 pairs); refit LOSO .373 -> .376 (t -2.82, 15/17), walk forward t -3.59, 14/15.
-    pWAR = (HPM - replacement) x TOI / 60 / goals a win, replacement as above on HPM; goals a win from team points
+    pWAR = (ARKHPM - replacement) x TOI / 60 / goals a win, replacement as above on ARKHPM; goals a win from team points
     against goal differential.
     Nov 28 2026 (scripts/research/nhl_pwar_nov28/test.py): that raw pWAR (pw0) was fit to team goal differential, not to
     WAR, and sat off WAR's scale: goalies at about a quarter of their next-season WAR a 60 (.012 vs .048), defencemen
@@ -55,7 +55,7 @@ pWAR (projected, what it is worth going forward): HPM = the weighted components 
     Dec 17 2026 (scripts/research/arkmetrics_dec17/nhl/): forwards add their relative on-ice shot attempt rates and
     defencemen MoneyPuck's game score to that calibration (calibrate()). Against next season's WAR a 60 the board's
     pWAR reads r .592 for skaters, Marcel WAR .542 and game score .530, and on next season's teams R2 .407 against
-    .402 for the raw HPM and .364 for Marcel WAR, so one number leads at both levels. Goalies stay on the raw form:
+    .402 for the raw ARKHPM and .364 for Marcel WAR, so one number leads at both levels. Goalies stay on the raw form:
     four goalie terms (a long window, danger, the team in net, strength state) all missed the gate (t -1.9 to -1.1).
 3Y (p3, display only): projected WAR over the next three seasons, proj3() with data/nhl_proj_fit.json
     (scripts/nhl_proj_research.py: pWAR + the percentile tab's Marcel WAR + age by F / D / G + TOI82, coefficients per
@@ -80,7 +80,7 @@ FIT = os.path.join(ROOT, 'data', 'nhl_war_fit.json')
 IDX = os.path.join(ROOT, 'data', 'nhl_war.json')
 OUTD = os.path.join(ROOT, 'static', 'data', 'nhl-war')
 FIRST, COMPS = 2009, ['evf', 'eva', 'g', 'ixg', 'a1', 'a2', 'pp', 'pk', 'pen']
-XCOMPS = ['cf', 'ca', 'gs']      # read by the pWAR calibration only (c_cf, c_ca, c_gs), never by HPM's team fit
+XCOMPS = ['cf', 'ca', 'gs']      # read by the pWAR calibration only (c_cf, c_ca, c_gs), never by ARKHPM's team fit
 
 
 def mp_file(kind, S, fresh=False):
@@ -479,7 +479,7 @@ NEST_FROM = 2015
 
 
 def nested(fd=None):
-    """each past season's HPM as it stood when the season ended: the kept inputs' weights refit on the team-seasons
+    """each past season's ARKHPM as it stood when the season ended: the kept inputs' weights refit on the team-seasons
     up to it (never later ones; the first seasons share the weights known after NEST_FROM), the Marcel settings and
     the kept inputs as stored. The game model's history prices lineups from these (scripts/nhl_games.py _war_file),
     so a past game's lineup value never reads weights fit on later seasons; the season files stay on the stored fit"""
@@ -602,7 +602,7 @@ def fit():
 
 
 def rate(r, hist, fitd):
-    """HPM, projected goals a 60 over an average player (before centring): the Marcel rates of this season and the
+    """ARKHPM, projected goals a 60 over an average player (before centring): the Marcel rates of this season and the
     ones before, weighted, plus the shrink target's share; offense and defense parts of the components"""
     w = fitd['w']
     if r['pos'] == 'G':
@@ -622,7 +622,7 @@ def season_table(S, fitd, bio):
     gix = {S - j: {r['id']: r for r in (gk if j == 0 else goalies(S - j))} for j in range(len(wts))}
     for r in rows:
         r['hpm'], r['o'], r['d'] = rate(r, history(r['id'], gix if r['pos'] == 'G' else six, S + 1, wts), fitd)
-    # centre HPM on the average skater / goalie, ice-time weighted
+    # centre ARKHPM on the average skater / goalie, ice-time weighted
     for grp in (sk, gk):
         tt = sum(r['toi'] for r in grp)
         m = sum(r['hpm'] * r['toi'] for r in grp) / tt if tt else 0.0
@@ -631,7 +631,7 @@ def season_table(S, fitd, bio):
     de = fitd['desc']
     pv = de['penValue'].get(str(S)) or de['penValue'][max(de['penValue'], key=int)]
     describe_split(S, sk, gk, pv)
-    # pWAR's replacement (repl, HPM): skaters outside each team's top 13 forwards / 7 defencemen by ice time; goalies
+    # pWAR's replacement (repl, ARKHPM): skaters outside each team's top 13 forwards / 7 defencemen by ice time; goalies
     # outside the top 2. WAR's replacement: the same players' descriptive rate, pooled over every season
     repl = {}
     for pos, top in (('F', 13), ('D', 7), ('G', 2)):
@@ -673,7 +673,7 @@ _MC = {}
 
 
 def mc_index(S):
-    """{skater id: (Marcel components, shrink share)} over S, S-1, S-2 at the HPM's shrink and weights, the same numbers
+    """{skater id: (Marcel components, shrink share)} over S, S-1, S-2 at the ARKHPM's shrink and weights, the same numbers
     rate() reads (MoneyPuck files, cached)"""
     if S not in _MC:
         fitd = json.load(open(FIT))
@@ -685,17 +685,17 @@ def mc_index(S):
 
 def calibrate(S, rows):
     """pWAR on WAR's scale (Nov 28 2026, scripts/research/nhl_pwar_nov28/test.py -> data/nhl_pwar_cal.json): the raw
-    (HPM - replacement) rate was fit to team goal differential, so it sat off WAR's scale (goalies at a quarter of their
+    (ARKHPM - replacement) rate was fit to team goal differential, so it sat off WAR's scale (goalies at a quarter of their
     next-season WAR, defencemen high). pWAR a 60 = c . [1, pw, pm, A, A^2] (F, D) or c . [1, pw] (G), pw = the raw rate,
     pm = WAR a 60 over S, S-1, S-2 (1/.7/.5) with 1,600 minutes at the group mean, A = age - 27; x TOI / 60, so it sits on
     the same minutes as WAR. The raw value stays as pw0 for the models fit on it (3Y, xAAV, badges, prospects, awards).
     Round 2 (Nov 28 2026, scripts/research/pwar_nov28/nhl.py): a group with 'cols' reads those terms instead: forwards
-    every HPM component's Marcel rate as its own term (c_evf ... c_pen, sh = the shrink share) in place of pw (t -5.30,
+    every ARKHPM component's Marcel rate as its own term (c_evf ... c_pen, sh = the shrink share) in place of pw (t -5.30,
     time split -3.13, 14/16 seasons), defencemen the Marcel WAR at 3,200 minutes ('K', t -2.14, split -2.13).
     Dec 17 2026 (scripts/research/arkmetrics_dec17/nhl/score.py, prereg.md first): forwards add the Marcel 5-on-5 on-ice
     shot attempt rates for and against, relative to the team with him off the ice (c_cf, c_ca; t -5.96, time split
     -5.12, 14/16 seasons), defencemen MoneyPuck's game score a 60 (c_gs; t -3.15, split -2.69, 13/16); XCOMPS, the
-    same Marcel weights and shrink as the HPM parts. Next-season team R2 on held-out coefficients .388 to .407 (t 3.11)."""
+    same Marcel weights and shrink as the ARKHPM parts. Next-season team R2 on held-out coefficients .388 to .407 (t 3.11)."""
     try:
         cf = json.load(open(PCAL))
     except (OSError, ValueError):
@@ -762,7 +762,7 @@ def exit_at(ef, part, f):
 
 def proj3(S, rows, repl, f, gS):
     """p3: projected WAR over the next three seasons (82-game pace), data/nhl_proj_fit.json (scripts/nhl_proj_research.py):
-    c . [1, pw, pm, age terms by group, pw x (age - 27), HPM - replacement, ln(1 + TOI82 / 100)], pw = pWAR at an 82-game
+    c . [1, pw, pm, age terms by group, pw x (age - 27), ARKHPM - replacement, ln(1 + TOI82 / 100)], pw = pWAR at an 82-game
     pace, pm = Marcel WAR a minute (S, S-1, S-2 at 1/.7/.5, 1,600 minutes toward the group mean) x TOI82, TOI82 = TOI x
     82 / gS (team games); coefficients at season share f, linear between the grid's shares"""
     try:

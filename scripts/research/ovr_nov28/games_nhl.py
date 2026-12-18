@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """OVR in the NHL game model (Nov 28 2026, Noah: "And yes run it", the NHL roster-value lead from the payroll test). The game
-model's lineup value (rv in scripts/nhl_games.py) prices each dressed skater at last season's projected HPM. Here each
-returning skater's HPM is replaced by a line in his rate from last season's file, the line fit on that season's skaters only
+model's lineup value (rv in scripts/nhl_games.py) prices each dressed skater at last season's projected ARKHPM. Here each
+returning skater's ARKHPM is replaced by a line in his rate from last season's file, the line fit on that season's skaters only
 (TOI-weighted, so the scale and the newcomer level stay the game model's):
   ovr    OVR's rate (scripts/ovr.py zof: pWAR a 60 plus the shipped extra terms)
   pwar   the plain pWAR a 60 OVR is read from (to see whether any gain is OVR's own terms or pWAR's)

@@ -9,7 +9,7 @@
 Data: per-map player stats from bo3.gg (scripts/cs2_pstats.py, since Jan 2024), map results and event tiers
 (scripts/cs2_bo3.py), bo3.gg's player directory (birthdays, photos).
 
-Rating (RWA, round win % added per round, opponent-adjusted):
+Rating (ARKRWA, round win % added per round, opponent-adjusted):
   1. Stat weights: a team's round share on a map regressed on the sum of its five players' per-round stats (kills,
      deaths, assists, damage, KAST, opening kills/deaths, trade kills, traded deaths, multi-kill rounds, clutches).
      A player's map line times the weights, minus the average line's, is his share of the team's round share: the five
@@ -867,12 +867,12 @@ def build():
     th90, _ = ratings(M, c, T - 90, p)
     th6, _ = ratings(M, c, T - 182, p)
     w12m, r12 = window_stats(M, c, th, T - 365, T, p)
-    # the last year's RWA with no decay and no shrink (+ the board's tier lift): the season-only number RAR is built on,
+    # the last year's ARKRWA with no decay and no shrink (+ the board's tier lift): the season-only number RAR is built on,
     # the same form as the all-time player-seasons (scripts/alltime.py cs2_players)
     s12 = w12m + (p.get("ssg", 0.0) * sa_share(M, T) if p.get("ssg") else 0.0)
     m12 = np.bincount(M.p, M.d >= T - 365, len(M.pids))
     sm = s_maps(M, T)
-    # per-map RWA offsets (metric audit Nov 24 2026, P2): shown for maps with 100+ rounds in the last year
+    # per-map ARKRWA offsets (metric audit Nov 24 2026, P2): shown for maps with 100+ rounds in the last year
     moff, mnames = map_offsets(M, c, th, T, p)
     mcode = {x: j for j, x in enumerate(mnames)}
     mrow = np.array([mcode[map_key(g)] for g in M.games])[M.g]
@@ -902,7 +902,7 @@ def build():
     v = fitj.get("value")
     t1 = [i for i in np.where(act)[0] if tinfo.get(bo3.k(int(M.team[lastrow[i]])), {}).get("tier") == 1]
     mu1, sd1 = float(np.mean(th[t1])), float(np.std(th[t1]) or 1)
-    # team RWA: the five's RWA summed (5 x the mean of those with stats, 3+ needed) = round win % above 50 against a
+    # team ARKRWA: the five's ARKRWA summed (5 x the mean of those with stats, 3+ needed) = round win % above 50 against a
     # five of average Tier-1 players. The same five-mean is the model's player term (Live), so this is display only.
     nk, nkt = nick_index(M, bo3)
     for t in cs["teams"]:
@@ -943,8 +943,8 @@ def build():
                 "tm": ti.get("n") or tname.get(tid) or "", "tk": tk if ti else None, "trk": ti.get("rk"),
                 "tier": ti.get("tier", 4), "logo": bool(ti.get("logo")),
                 "rwa": round(float(a / 2 * (th[i] - mu1)), 2), "p6": p6(i), "d90": round(float(a / 2 * (th[i] - th90[i])), 2),
-                # season RWA: the last year's maps alone (no decay, no shrink) on the board's zero and scale, the rate RAR is
-                # built on (the descriptive rate beside the rating; the charts' year RWA is the same form by calendar year)
+                # season ARKRWA: the last year's maps alone (no decay, no shrink) on the board's zero and scale, the rate RAR is
+                # built on (the descriptive rate beside the rating; the charts' year ARKRWA is the same form by calendar year)
                 "srwa": round(float(a / 2 * (s12[i] - mu1)), 2), "rd": int(round(float(r12[i]))),
                 # RAR: a descriptive total, so it reads the year's own lines (s12), not the decayed, shrunk rating
                 "rar": round(float(r12[i] * a * (s12[i] - repl12) / 200), 1), "maps": int(m12[i]), "sm": int(sm[i]),

@@ -3,16 +3,16 @@
        WAR = what happened: goals over replacement at goal value (5-on-5 on-ice xG relative to teammates, finishing,
        power play / penalty kill split among the skaters, penalties, a share a minute of the team's xG; goalies GSAx at 1)
        / goals a win. It adds up to each team's goal differential the same season.
-       Projected: HPM = goals a 60 over an average player, MoneyPuck components weighted by how well each carries to
-       next season's team goal differential (data/nhl_war_fit.json); pWAR = (HPM - replacement) x TOI / 60 / goals a win.
+       Projected: ARKHPM = goals a 60 over an average player, MoneyPuck components weighted by how well each carries to
+       next season's team goal differential (data/nhl_war_fit.json); pWAR = (ARKHPM - replacement) x TOI / 60 / goals a win.
        3Y (p3): projected WAR over the next three seasons from pWAR, the Marcel WAR, age by F / D / G and TOI
-       (data/nhl_proj_fit.json, scripts/nhl_proj_research.py). Every number is a column; a header click on WAR, pWAR, 3Y, HPM, Off or Def ranks the board by it (RK, ± and the position rank follow), WAR by default. Filters: season, ice time (qualified = 400 min per 82 team games),
+       (data/nhl_proj_fit.json, scripts/nhl_proj_research.py). Every number is a column; a header click on WAR, pWAR, 3Y, ARKHPM, Off or Def ranks the board by it (RK, ± and the position rank follow), WAR by default. Filters: season, ice time (qualified = 400 min per 82 team games),
        position, team, age, search. Filters ride in the address (#season=2025&pos=D&side=x, side = the ranked column).
        Badges (bdg, scripts/nhl_badges.py): medals by the name, only traits that predicted next season's WAR beyond this
-       season's WAR, pWAR and HPM (scripts/nhl_badge_backtest.py). */ -}}
+       season's WAR, pWAR and ARKHPM (scripts/nhl_badge_backtest.py). */ -}}
 {{- $idx := site.Data.nhl_war -}}
 {{- $pos := slice "C" "L" "R" "D" "G" -}}
-<div class="win cfb nbaxpm nhlwar"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-nhlwar data-gfx-logo="/img/nhl/{}.png" data-src="{{ "data/nhl-war/" | relURL }}" data-rook="{{ "data/rookies/nhl-ids.json" | relURL }}" data-cur="{{ with $idx }}{{ .current }}{{ end }}" data-gfx-cols="RK,Player,WAR,Pos,TOI,pWAR,3Y,HPM,Off,Def">
+<div class="win cfb nbaxpm nhlwar"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-nhlwar data-gfx-logo="/img/nhl/{}.png" data-src="{{ "data/nhl-war/" | relURL }}" data-rook="{{ "data/rookies/nhl-ids.json" | relURL }}" data-cur="{{ with $idx }}{{ .current }}{{ end }}" data-gfx-cols="RK,Player,WAR,Pos,TOI,pWAR,3Y,ARKHPM,Off,Def">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-hockey"/></svg>{{ .Get "title" | default "nhl_war.exe" }}<span class="win__cursor" aria-hidden="true">_</span></span>
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
@@ -42,7 +42,7 @@
       <thead><tr>
         <th data-sort="rk" data-num aria-sort="ascending" title="rank within the filters, by the ranked column (WAR unless another is clicked)">RK</th>
         <th data-sort="n">Player</th>
-        <th data-sort="wk" data-num title="± = rank change in the ranked column (WAR, pWAR, HPM ...) since the last Saturday post, within the filters; hover for the rank and the value then. current season">±</th>
+        <th data-sort="wk" data-num title="± = rank change in the ranked column (WAR, pWAR, ARKHPM ...) since the last Saturday post, within the filters; hover for the rank and the value then. current season">±</th>
         <th data-sort="war" data-num class="c-vorx" title="WAR: wins over replacement this season, at goal value: on-ice xG relative to teammates, finishing, power play and penalty kill, penalties, a share of the team's xG; goalies GSAx at 1. Adds up to team goal differential. Replacement = the players outside each team's top 13 forwards / 7 defencemen / 2 goalies">WAR</th>
         <th data-sort="w84" data-num class="c-vorx" title="WAR/84: WAR at his pace over an 84-game season, WAR x 84 / his team's games played">WAR/84</th>
         <th data-sort="pos" class="cfb__g" title="position, rank at position within the filters by the ranked column">Pos</th>
@@ -51,14 +51,14 @@
         <th data-sort="gp" data-num class="nbaxpm__ph">GP</th>
         <th data-sort="toi" data-num class="nbaxpm__ph" title="minutes on ice">TOI</th>
         <th data-sort="g60" data-num title="GAR/60: goals above replacement a 60 this season (WAR's goals over ice time)">GAR/60</th>
-        <th data-sort="pwar" data-num class="c-vorx" title="projected WAR over the same minutes as WAR: his projected WAR a 60 going forward x his TOI this season, on the scale of next season's WAR (forwards: each HPM part and his on-ice shot attempts over three seasons, his last three seasons' WAR, and age; defencemen: HPM over replacement, WAR, game score, and age; goalies: HPM over replacement)">pWAR</th>
+        <th data-sort="pwar" data-num class="c-vorx" title="projected WAR over the same minutes as WAR: his projected WAR a 60 going forward x his TOI this season, on the scale of next season's WAR (forwards: each ARKHPM part and his on-ice shot attempts over three seasons, his last three seasons' WAR, and age; defencemen: ARKHPM over replacement, WAR, game score, and age; goalies: ARKHPM over replacement)">pWAR</th>
         <th data-sort="p84" data-num class="c-vorx" title="pWAR/84: pWAR at his pace over an 84-game season, pWAR x 84 / his games played (goalies: / his team's games)">pWAR/84</th>
         <th data-sort="p3" data-num class="c-pxpm" title="3Y: projected WAR over the next three seasons (82-game pace): the chance he plays in them x his WAR if he does, from pWAR, Marcel WAR (last three seasons, shrunk), age by F / D / G and TOI per 82 games; fit on 2010-23 players' next three seasons">3Y</th>
         <th data-sort="il" data-num class="nbaxpm__ph" title="chance he plays in the NHL three seasons from now, from pWAR, age, TOI and share of team games played; held-out calibration within 3 points in every tenth for skaters, 2010-23, and for goalies within what chance alone misses by in 1,128 goalie-seasons">IN 3Y</th>
         <th data-sort="ovr" data-num class="cfb__g" title="OVR: overall 0-99 on calibrated pWAR a 60 at starter TOI by F / D / G (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season only">OVR</th>
-        <th data-sort="hpm" data-num title="HPM: projected goals a 60 over an average player (goalies: GSAx a 60, at its predictive weight)">HPM</th>
-        <th data-sort="o" data-num class="c-oxpm" title="offense part of HPM">Off</th>
-        <th data-sort="d" data-num class="c-dxpm" title="defense part of HPM">Def</th>
+        <th data-sort="hpm" data-num title="ARKHPM: projected goals a 60 over an average player (goalies: GSAx a 60, at its predictive weight)">ARKHPM</th>
+        <th data-sort="o" data-num class="c-oxpm" title="offense part of ARKHPM">Off</th>
+        <th data-sort="d" data-num class="c-dxpm" title="defense part of ARKHPM">Def</th>
         <th data-sort="pts" data-num class="cfb__g nbaxpm__src" title="points (skaters) / goals saved above expected (goalies)">Pts / GSAx</th>
       </tr></thead>
       <tbody></tbody>
@@ -99,7 +99,7 @@
   function tl(t) { t = String(t || '').split('/').pop(); return t ? '<img class="cfb__logo cfb__logo--in" src="/img/nhl/' + esc(t.toLowerCase()) + '.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()"> ' : ''; }
   function face(p) { return '<span class="pxframe pxframe--row"><img src="' + esc(p.ph ? 'https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/' + p.ph + '.png&w=96&h=70&scale=crop' : '/img/face.svg') + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'/img/face.svg\'"></span>'; }
   // predictive badges (scripts/nhl_badges.py, the CFB board's medals): [name, tier letter, percentile, stat], best first;
-  // only traits that predicted next season's WAR beyond this season's WAR, pWAR and HPM (scripts/nhl_badge_backtest.py)
+  // only traits that predicted next season's WAR beyond this season's WAR, pWAR and ARKHPM (scripts/nhl_badge_backtest.py)
   var TIER = { p: 'Platinum', g: 'Gold', s: 'Silver', b: 'Bronze' };
   function nth(n) { return n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); }
   // drawn twice: after the name (desktop) and on the team line under it (phones, so the name column stays narrow)
@@ -113,7 +113,7 @@
   function readHash() {
     var h = __hp(win), s = h.get('season');
     bar.elements.season.value = s && bar.querySelector('option[value="' + s.replace(/\D/g, '') + '"]') ? s : win.dataset.cur;
-    pos = h.get('pos') || ''; side = h.get('side') || ''; if (side === 'v' || !KEY[side]) side = '';   // side=v: old VORX links
+    pos = h.get('pos') || ''; side = h.get('side') || ''; if (side === 'v' || !KEY[side]) side = '';   // side=v: old VORA links
     bar.elements.team.value = h.get('team') || ''; bar.elements.q.value = h.get('q') || ''; bar.elements.age.value = h.get('age') || '';
     bar.elements.mp.value = h.get('mp') || (h.get('q') ? '0' : ''); chips();   // a link to a named player (the search) shows him at any minutes
   }
@@ -142,7 +142,7 @@
     }).sort(function (a, b) { return (b[key] == null ? -1e9 : b[key]) - (a[key] == null ? -1e9 : a[key]) || b.toi - a.toi; });
     var pr = {};
     list.forEach(function (p, i) { p.rk = i + 1; p.pr = (pr[p.pos] = (pr[p.pos] || 0) + 1); });
-    var wkf = data.wkFrom, WL = { war: 'WAR', pwar: 'pWAR', p3: '3Y', hpm: 'HPM', o: 'O', d: 'D' };   // ± follows the view's key
+    var wkf = data.wkFrom, WL = { war: 'WAR', pwar: 'pWAR', p3: '3Y', hpm: 'ARKHPM', o: 'O', d: 'D' };   // ± follows the view's key
     __wk.rank(list, 'rk', key === 'war' ? null : key); if (!list.some(function (p) { return p.wb != null; })) wkf = null;   // a view with no base yet: no column
     __wk.show(win, wkf);
     var shown = list.length;
@@ -163,7 +163,7 @@
     // one fixed column order (no stat toggles, Nov 28 2026): WAR right after ±, then Pos, Team, Age, GP, TOI, then the rest
     var ord = ['rk', 'n', 'wk', 'war', 'w84', 'pos', 'tm', 'age', 'gp', 'toi', 'g60', 'pwar', 'p84', 'p3', 'il', 'ovr', 'hpm', 'o', 'd', 'pts'];
     // the GFX follows the ranked column: its key after the player (pWAR view: pWAR leads; 3Y view: 3Y), the others after TOI
-    var GL = { war: 'WAR', pwar: 'pWAR', p3: '3Y', hpm: 'HPM', o: 'Off', d: 'Def' };
+    var GL = { war: 'WAR', pwar: 'pWAR', p3: '3Y', hpm: 'ARKHPM', o: 'Off', d: 'Def' };
     win.dataset.gfxCols = ['RK', 'Player', GL[key], 'Pos', 'TOI'].concat(['war', 'pwar', 'p3', 'hpm', 'o', 'd'].filter(function (c) { return c !== key; }).map(function (c) { return GL[c]; })).join(',');
     var gfxRow = function (p) {
       var c = {
@@ -238,7 +238,7 @@
     th.tabIndex = 0;
     function go() {
       var k = th.dataset.sort, asc = !th.hasAttribute('data-num') || k === 'rk' || k === 'age';
-      // a ranked column (WAR, pWAR, 3Y, HPM, Off, Def): the board ranks by it, RK, ± and the position rank with it; again flips it
+      // a ranked column (WAR, pWAR, 3Y, ARKHPM, Off, Def): the board ranks by it, RK, ± and the position rank with it; again flips it
       if (k in SIDE) { if (side === SIDE[k] && sortKey === 'rk') dir = -dir; else { side = SIDE[k]; sortKey = 'rk'; dir = 1; } page = 0; writeHash(); render(); return; }
       best = k === sortKey ? best : asc ? 1 : -1; dir = k === sortKey ? -dir : (asc ? 1 : -1); sortKey = k; render();
     }

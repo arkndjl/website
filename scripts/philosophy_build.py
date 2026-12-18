@@ -90,28 +90,28 @@ def context_figs(V):
               'nba_pxpm_p': nba['pARKPM']['predict'], 'nba_onoff_d': nba['on/off']['describe'], 'nba_onoff_p': nba['on/off']['predict'],
               'nba_pm_d': nba['on-court +/-']['describe'], 'nba_pm_p': nba['on-court +/-']['predict']})
     nhl = json.loads((AUDIT / 'nhl/results.json').read_text())['metrics']
-    keep = {'WAR (descriptive)': 'WAR', 'pWAR / HPM (board weights)': 'pWAR', 'Marcel WAR (projections tab)': 'Marcel WAR',
+    keep = {'WAR (descriptive)': 'WAR', 'pWAR / ARKHPM (board weights)': 'pWAR', 'Marcel WAR (projections tab)': 'Marcel WAR',
             'points a 60': 'points/60', 'MoneyPuck game score a 60': 'game score/60'}
     figs['ctx-nhl'] = {'svg': scatter_svg({
         'title': 'NHL metrics: describe against predict', 'x_label': 'same-season team R², held out', 'y_label': 'next-season team R²',
         'points': [{'x': nhl[k]['describeHeld'], 'y': nhl[k]['predictTeam'], 'label': n, 'own': n in ('WAR', 'pWAR', 'Marcel WAR')}
                    for k, n in keep.items()]}), 'legend': ['site metric', 'other metric'], 'keys': [1, 3], 'note': '2009-26'}
-    w, p = nhl['WAR (descriptive)'], nhl['pWAR / HPM (board weights)']
+    w, p = nhl['WAR (descriptive)'], nhl['pWAR / ARKHPM (board weights)']
     V.update({'nhl_war_d': w['describeHeld'], 'nhl_war_p': w['predictTeam'], 'nhl_pwar_d': p['describeHeld'], 'nhl_pwar_p': p['predictTeam']})
     soc = json.loads((AUDIT / 'soccer/results.json').read_text())['metrics']
-    keep = {'SV/SVAR': 'SVAR', 'GAR': 'GAR', 'p/90': 'p/90', 'xMV': 'xMV', 'TM value': 'TM value', 'G+A/90': 'G+A/90',
+    keep = {'ARKSV/ARKSVAR': 'ARKSVAR', 'GAR': 'GAR', 'p/90': 'p/90', 'xMV': 'xMV', 'TM value': 'TM value', 'G+A/90': 'G+A/90',
             'npxG+xA/90': 'npxG+xA/90', 'FotMob rating': 'FotMob'}
     figs['ctx-soccer'] = {'svg': scatter_svg({
         'title': 'Soccer metrics: describe against predict', 'x_label': 'same-season team R², held out', 'y_label': 'next-season team R²',
-        'points': [{'x': soc[k]['describeHeld'], 'y': soc[k]['predictTeam'], 'label': n, 'own': n in ('SVAR', 'GAR', 'p/90', 'xMV')}
+        'points': [{'x': soc[k]['describeHeld'], 'y': soc[k]['predictTeam'], 'label': n, 'own': n in ('ARKSVAR', 'GAR', 'p/90', 'xMV')}
                    for k, n in keep.items()]}), 'legend': ['site metric', 'other metric'], 'keys': [1, 3], 'note': '2015-26'}
-    V.update({'soc_svar_d': soc['SV/SVAR']['describeHeld'], 'soc_p90_p': soc['p/90']['predictTeam'],
+    V.update({'soc_svar_d': soc['ARKSV/ARKSVAR']['describeHeld'], 'soc_p90_p': soc['p/90']['predictTeam'],
               'soc_fm_d': soc['FotMob rating']['describeHeld']})
     return figs
 
 
 def count_rate_figs(V):
-    """VORX (count) and ARKPM (rate) on last season's NBA board, and how fast a rate settles"""
+    """VORA (count) and ARKPM (rate) on last season's NBA board, and how fast a rate settles"""
     figs = {}
     d = load('static/data/nba-xpm/2026.json')
     P = d['players']
@@ -123,7 +123,7 @@ def count_rate_figs(V):
     top_c = sorted(P, key=lambda r: -r['vorx'])[:10]
     rows = [[i + 1, a['n'], f'{a["xpm"]:+.1f}', f'{a["mp"]:,}', b['n'], f'{b["vorx"]:.1f}', f'{b["mp"]:,}']
             for i, (a, b) in enumerate(zip(top_r, top_c))]
-    figs['cr-top'] = {'table': {'head': ['RK', 'by ARKPM', 'ARKPM', 'MP', 'by VORX', 'VORX', 'MP'], 'rows': rows,
+    figs['cr-top'] = {'table': {'head': ['RK', 'by ARKPM', 'ARKPM', 'MP', 'by VORA', 'VORA', 'MP'], 'rows': rows,
                                 'group': [[1, 3], [4, 6]]}, 'note': d['label']}
     small = [r for r in top_r if r['mp'] < 500]
     V.update({'cr_label': d['label'], 'cr_n': len(pts), 'cr_small': len(small),

@@ -390,7 +390,7 @@
     },
     "guard": true
    },
-   "S3b SV/SVAR + uncovered minutes at c": {
+   "S3b ARKSV/ARKSVAR + uncovered minutes at c": {
     "target": "held-out describe R2 (same season GD a match)",
     "before": 0.89418,
     "after": 0.89352,
@@ -618,7 +618,7 @@
  },
  "notTestable": {
   "a soccer game-state xG": "no shot-level data with minutes / score state cached (Understat usm, FotMob shot maps absent)",
-  "b soccer SV/SVAR match-level": "no per-match player values cached (usm absent)",
+  "b soccer ARKSV/ARKSVAR match-level": "no per-match player values cached (usm absent)",
   "b NHL game-level WAR": "stats-API game logs have no player-game xG; MoneyPuck player game files not cached",
   "f NHL home-rink offsets": "skipped (prereg): 41/41 home-away split sums any home offset to ~0 on the season target"
  }

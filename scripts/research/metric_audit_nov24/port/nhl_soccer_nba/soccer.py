@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Port round, soccer (prereg.md): S3 / S3b uncovered team minutes (red cards, data gaps) at a fitted line c in team
-GAR / SVAR sums (held-out describe), the idea 6 diagnostic (p/90 vs p/90 centred by position, predict team), and the
+GAR / ARKSVAR sums (held-out describe), the idea 6 diagnostic (p/90 vs p/90 centred by position, predict team), and the
 duplicate match check. Harness = round 1 (../../soccer/audit.py). Seasons 2015..2026; 2027 never read.
     python3 scripts/research/metric_audit_nov24/port/nhl_soccer_nba/soccer.py -> soccer.json"""
 import gzip, json, math, os, sys
@@ -44,7 +44,7 @@ def load(S):
         a['pg90'] += (r.get('pg90') or 0.0) * e
         if r['min'] >= mx[r['p']]: mx[r['p']] = r['min']; pos[r['p']] = r['pos']
     unc = {t: max(0.0, 11 * team[t][1] - cov[t]) for t in team}
-    val = {'GAR': {p: a['gar'] / E[p] for p, a in A.items()}, 'SVAR': {p: a['svar'] / E[p] for p, a in A.items()},
+    val = {'GAR': {p: a['gar'] / E[p] for p, a in A.items()}, 'ARKSVAR': {p: a['svar'] / E[p] for p, a in A.items()},
            'p/90': {p: a['pg90'] / E[p] for p, a in A.items()}}
     return {'parts': parts, 'team': team, 'cg': cg, 'grp': pos, 'E': dict(E), 'val': val, 'unc': unc}
 
@@ -97,7 +97,7 @@ OUT = {'asof': '2026-11-24', 'seasons': [SEASONS[0], SEASONS[-1]], 'candidates':
 u = [D[S]['unc'][t] / D[S]['team'][t][1] for S in SEASONS for t in D[S]['team']]
 OUT['uncovered90sAMatch'] = {'mean': round(float(np.mean(u)), 4), 'sd': round(float(np.std(u)), 4),
                              'bySeason': {S: round(float(np.mean([D[S]['unc'][t] / D[S]['team'][t][1] for t in D[S]['team']])), 4) for S in SEASONS}}
-for name, key in (('S3 GAR + uncovered minutes at c', 'GAR'), ('S3b SV/SVAR + uncovered minutes at c', 'SVAR')):
+for name, key in (('S3 GAR + uncovered minutes at c', 'GAR'), ('S3b ARKSV/ARKSVAR + uncovered minutes at c', 'ARKSVAR')):
     res = {}
     for lab, ss in (('all', SEASONS), ('no2020_21', [S for S in SEASONS if S not in (2020, 2021)])):
         H0 = held(key, ss, lambda S: 0.0); H1 = held(key, ss, lambda S: pick_c(key, ss, S))

@@ -5,16 +5,16 @@
     python3 scripts/nba_rookie_measure_research.py     # writes data/nba_rookie_measure_research.json (numpy)
 
 Rookies, classes and targets as scripts/nba_rookie_age_research.py (1,222 rookies, 2010-11 .. 2022-23):
-    fv    VORX summed over seasons +1..+3 (0 off the board): later value, wins
+    fv    VORA summed over seasons +1..+3 (0 off the board): later value, wins
     fx    seasons +1..+3 minutes-weighted ARKPM, shrunk to -2 with 1,000 MP: later rate
 Measures (rookie season):
-    vorx  VORX (on raw ARKPM)                 rxpm  raw ARKPM                pxpm  the board's shrunk ARKPM (sxpm, k 600)
+    vorx  VORA (on raw ARKPM)                 rxpm  raw ARKPM                pxpm  the board's shrunk ARKPM (sxpm, k 600)
     axpm  role_sxpm + k (age - 21)          r3    a + b role_sxpm + c (age - 21) + d ln(1 + MP82)
-    vage  a + b VORX + c (age - 21)
+    vage  a + b VORA + c (age - 21)
 axpm, r3 and vage are fit leave one class out on the target being scored; the others need no fit.
 Score: Spearman rho within each held-out class (the board sorts), mean over classes, all rookies, 500+ MP and qualified
 (1,000 MP per 82 team games, the ARKPM board's line);
-classes won vs VORX; held-out RMSE after a leave-one-class-out linear calibration; paired squared-error t vs VORX.
+classes won vs VORA; held-out RMSE after a leave-one-class-out linear calibration; paired squared-error t vs VORA.
 Pre-registered: the rookie board's default sort = the plain measure (vorx, rxpm, pxpm, axpm) with the highest mean
 rho on fv at all minutes; a fitted measure replaces it only if it beats it in 10+ of 13 classes on fv AND fx.
 """

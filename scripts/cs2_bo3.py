@@ -271,7 +271,7 @@ def lowtier(bo3, series, tiers):
     """bo3.gg matches that join no Valve series, as extra series rows for the player Elo (scripts/cs2_model.replay):
     tier in `tiers`, since 2024, 1+ finished map, both sides with 4+ players in the map stats (each side's five = most
     maps in the match), nicks in Valve's spelling where names.key agrees. Row source "bo3" (updated, never scored).
-    scripts/cs2_lowtier_research.py, Nov 23 2026: held t by month -4.2 with the RWA term, 14/17 months, top 50 even."""
+    scripts/cs2_lowtier_research.py, Nov 23 2026: held t by month -4.2 with the ARKRWA term, 14/17 months, top 50 even."""
     import names
     ros = map_rosters()
     vn = defaultdict(int)

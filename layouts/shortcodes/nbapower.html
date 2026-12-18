@@ -20,7 +20,7 @@
     <th title="possessions a game, expected against an average opponent">Pace</th>
     <th title="Elo ({{ $es := 0.0 }}{{ $en := 0 }}{{ range site.Data.nba_games.power }}{{ $es = add $es (float .elo) }}{{ $en = add $en 1 }}{{ end }}{{ if $en }}{{ partial "num.html" (slice "%.0f" (div $es $en)) }} league average today{{ end }})">Elo</th>
     <th title="market rating: points vs average as earlier closing spreads priced the team">Mkt</th>
-    <th title="display only, not part of the rating: the team's players' rest-of-season VORX, median projection (projections tab), summed">Proj</th>
+    <th title="display only, not part of the rating: the team's players' rest-of-season VORA, median projection (projections tab), summed">Proj</th>
     <th title="team OVR: the players' OVR weighted by minutes, replacement roster 60, median team 75, best team 97 (ARK Ranking > team OVR)">OVR</th>
     <th title="xW = wins so far + mean simulated wins, games left">xW</th>
     <th title="P(playoffs, through the play-in), simulated seasons">Playoff</th>

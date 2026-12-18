@@ -7,7 +7,7 @@ club's goal difference a match in n + 1 (ESPN results), both centred within the 
 or under 300 minutes in season n takes the mean of the season's under-900-minute players, the same rule for every
 metric. Big five leagues, pairs 2014-15 -> 2015-16 on. R2 pooled over the pairs, and P(GAR better) over 2,000
 resamples of the pairs.
-  GAR/90 and SV (ours), goals + assists a 90, non-penalty xG + xA a 90, on-pitch xG difference a 90, market value
+  GAR/90 and ARKSV (ours), goals + assists a 90, non-penalty xG + xA a 90, on-pitch xG difference a 90, market value
   (ln EUR m, Transfermarkt, where the season file carries it)
 Same season: the same sum on season n's own minutes against season n's goal difference.
 -> data/soccer_public_research.json      python3 scripts/soccer_public_research.py"""
@@ -22,7 +22,7 @@ S = {int(f[:4]): json.load(open(os.path.join(W, f)))['players'] for f in sorted(
 LAST = max(S) - 1                                             # the season in progress is not scored
 YEARS = [y for y in sorted(S) if y <= LAST]; PAIRS = YEARS[:-1]
 per90 = lambda p, v: v / p['min'] * 90 if p.get('min') else None
-M = {'GAR/90': lambda p: p.get('gar90'), 'SV': lambda p: p.get('sv'),
+M = {'GAR/90': lambda p: p.get('gar90'), 'ARKSV': lambda p: p.get('sv'),
      'G+A a 90': lambda p: per90(p, (p.get('g') or 0) + (p.get('a') or 0)),
      'npxG+xA a 90': lambda p: per90(p, (p.get('npxg') or 0) + (p.get('xa') or 0)) if p.get('npxg') is not None else None,
      'on-pitch xGD': lambda p: p.get('onxgd'), 'market value': lambda p: math.log(p['mv']) if p.get('mv') else None}
@@ -77,7 +77,7 @@ def main():
         Q[m] = {n: rows(n, f) for n in ok}
         res['metrics'][m] = {'team': round(r2(sum(Q[m].values(), [])), 4), 'describe': round(r2(sum((rows(n, f, 0) for n in ok), [])), 4),
                              'pairs': len(ok), 'n': sum(len(v) for v in Q[m].values())}
-    for lead in ('GAR/90', 'SV'):
+    for lead in ('GAR/90', 'ARKSV'):
         for m in M:
             if m == lead: continue
             ok = [n for n in PAIRS if n in Q[m]]; pk2 = [[n for n in p if n in ok] for p in pk]

@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""NFL WAR staple audit (Nov 3 2026): the .6 AV WAR / .4 XV blend and the .091 wins-per-AV scale, out of sample.
+"""NFL WAR staple audit (Nov 3 2026): the .6 AV WAR / .4 ARKV blend and the .091 wins-per-AV scale, out of sample.
 
     python3 scripts/nfl_xv.py --prep          # once: scripts/.cache/nfl/xv_<y>.json (2018-25)
     python3 scripts/nfl_war_research_nov03.py # -> data/nfl_war_research_nov03.json
 
 Pre-registered (written before any run):
-  N1  XV weight alpha on NEXT-season team margin: team value = sum over season-y players of last season's value rate
-      (value / (share + .2), shrunk to replacement) x his actual season-y share; XV weights fit with y-1 and y left out.
+  N1  ARKV weight alpha on NEXT-season team margin: team value = sum over season-y players of last season's value rate
+      (value / (share + .2), shrunk to replacement) x his actual season-y share; ARKV weights fit with y-1 and y left out.
       margin a game = c0 + c1 x value, c fit leaving the target season out. alpha* picked on the other target seasons'
       SSE (nested), against alpha .4: paired t over target seasons 2019-25 on team SSE.
-  N2  XV weight alpha on missed games with LAST season's values (the same-season test is circular for AV, whose team
+  N2  ARKV weight alpha on missed games with LAST season's values (the same-season test is circular for AV, whose team
       pool includes the games a player missed): absent regulars' value a game = rate(y-1) x his snap share when he
       plays / 17 x 35.5 points; no prior season = his sub-position's mean. Game margin ~ team-season effects + home +
       absent counts by sub-position + value. Score: per-season SSE drop over the counts-only model; nested alpha* vs .4.

@@ -91,13 +91,13 @@ def t2():
     import soccer_players as SP
     import soccer_proj_research as R
     SF = R.season_files()
-    SV = {}
+    ARKSV = {}
     for fn in sorted(os.listdir(SP.SDIR)):
         S_ = int(fn[:4])
         m = defaultdict(float)
         for o in json.load(open(os.path.join(SP.SDIR, fn)))['players']:
             m[o['p']] += o.get('svar') or 0.0
-        SV[S_] = m
+        ARKSV[S_] = m
     snap = R.D.load(R.SNAPS)
     assert snap.get('garLine') == 'bottom3'
     dob = SP.proj_dobs()
@@ -124,7 +124,7 @@ def t2():
                     pr = [(x1 or [0, 0.0])[0], (x1 or [0, 0.0])[1], (x2 or [0, 0.0])[0], (x2 or [0, 0.0])[1]]
                     fx = max(fl[lg], 0.05)
                     X.append(SP.proj_x(mn, g, pos, SP.age_on(S, dob[p]), pr, fx)); Y.append(y); SS.append(S); PID.append(p)
-                    sv = (SV[S - 1].get(p, 0.0) if x1 else 0.0) + (SV[S - 2].get(p, 0.0) if x2 else 0.0)
+                    sv = (ARKSV[S - 1].get(p, 0.0) if x1 else 0.0) + (ARKSV[S - 2].get(p, 0.0) if x2 else 0.0)
                     PS.append(sv / (pr[0] + pr[2] + SP.PROJ_K) * (mn / fx))
             X, Y, SS, PID, PS = np.array(X, float)[:, base_ix], np.array(Y), np.array(SS), np.array(PID), np.array(PS)
             forms = {'control': X, 'T2a_add': np.c_[X, PS], 'T2b_swap': np.c_[np.delete(X, p1, 1), PS]}

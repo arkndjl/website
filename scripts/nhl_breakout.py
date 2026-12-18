@@ -221,7 +221,7 @@ def tier(fit, a, hist, k):
 # ---------- breakout odds ----------
 K_SHR, ROLE_MIN, ROW_MIN = 600.0, 900.0, 200.0
 BO_CANDS = ('age curve', 'low-TOI efficiency', 'vacated TOI', 'shooting luck', 'projection gap', 'TOI room',
-            'TOI scaling', 'draft capital', 'site HPM', 'shot share', 'production')
+            'TOI scaling', 'draft capital', 'site ARKHPM', 'shot share', 'production')
 BO_NEW = ('development curve', 'depth opportunity', 'departures ahead', 'coaching change', 'within-season trend',
           'experience', 'offence / defence split')
 BO_LABEL = {'development curve': 'dev curve', 'depth opportunity': 'depth', 'departures ahead': 'open spot',
@@ -229,7 +229,7 @@ BO_LABEL = {'development curve': 'dev curve', 'depth opportunity': 'depth', 'dep
             'offence / defence split': 'off/def',
             'age curve': 'age', 'low-TOI efficiency': 'low-TOI eff', 'vacated TOI': 'open TOI', 'shooting luck': 'shot luck',
             'projection gap': 'proj gap', 'TOI room': 'TOI room', 'TOI scaling': 'scales', 'draft capital': 'pedigree',
-            'site HPM': 'HPM', 'shot share': 'shot share', 'production': 'points'}
+            'site ARKHPM': 'ARKHPM', 'shot share': 'shot share', 'production': 'points'}
 
 
 def rate(o):
@@ -423,7 +423,7 @@ def bo_feats(a, hist, vac, ctx=None):
             'TOI room': [lm * s0, low * p60c],
             'TOI scaling': [a['sh60'] * low, a['pp'] / toi * low],
             'draft capital': [ped, ped * max(0.0, 25 - age)],
-            'site HPM': [hpm, hpm * low],
+            'site ARKHPM': [hpm, hpm * low],
             'shot share': [a['satrel'], a['satrel'] * low],
             'production': [p60c, evc],
             'development curve': [ped * (age - 24), ped * (age - 24) ** 2, age * a['d'], age * age * a['d']],

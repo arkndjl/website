@@ -12,9 +12,9 @@ veterans (500+ MP in the two seasons before) and newcomers. Held out one season 
 season's ARKPM covers 80% (see --fit). Display only: the same posterior failed as a game model input (Oct 23,
 scripts/nba_inseason.py), where team ratings and the line already carry it.
 
-Contract surplus: the minimum salary + projected VORX x $ per win, minus salary (Basketball-Reference contracts, y1 = this season).
-  season VORX = VORX to date + rest of season at ARKPM (proj) x his minutes per game x his share of games played
-  $ per win   = league payroll above the minimum / league projected VORX (the market's going rate this season)
+Contract surplus: the minimum salary + projected VORA x $ per win, minus salary (Basketball-Reference contracts, y1 = this season).
+  season VORA = VORA to date + rest of season at ARKPM (proj) x his minutes per game x his share of games played
+  $ per win   = league payroll above the minimum / league projected VORA (the market's going rate this season)
   later years = ARKPM (proj) aged on the game model's aging curve (nba_games.aging_curve), same minutes and games share,
                 $ per win grown CAP_G a year with the cap. A player option is a year he takes only when it pays him more
                 than he is worth (team surplus min(0, value - salary)); a team option one the team takes only when he
@@ -27,7 +27,7 @@ Contract surplus: the minimum salary + projected VORX x $ per win, minus salary 
   plus (form H4) a hinge max(0, proj - 3), the two seasons before reliability-weighted, and proj x ln(minutes over
   three seasons) (data/nba_proj3y_fit.json 'cp', scripts/nba_proj3y_play_research.py; without 'cp' the older
   coefficients 'c', whose target pulls every player toward -2 with 500 / 1,000 minutes). Display only;
-  the contract years below still age ARKPM (proj) on the curve (the 3Y form did not beat that on VORX early in a season).
+  the contract years below still age ARKPM (proj) on the curve (the 3Y form did not beat that on VORA early in a season).
 
   python3 scripts/nba_proj.py --fit     # refit tau / sigma (data/nba_proj_fit.json) with the held-out coverage check
   python3 scripts/nba_proj.py           # this season's projections and surplus (refetches the contracts page)

@@ -11,7 +11,7 @@ Reads data/esea.json `mapLog` (fetch_esea.mjs): every official 1NT map, newest f
   series MVP  a Bo3 with 2+ maps played: series_mvp.mjs's pick (round-weighted series ARK Rating among players in at least
               half the series' rounds), carried on the mapLog row as `smvp`
 Output: `count` = one row a player (maps, series, map MVPs, series MVPs, last of each), `log` = one row an MVP,
-newest first (a series row first, then its maps, last map first), `form` = each player's maps in order [at, season, RWA, ARK, rounds]
+newest first (a series row first, then its maps, last map first), `form` = each player's maps in order [at, season, ARKRWA, ARK, rounds]
 for the charts; `seasons` = season start times for the chart bands.
 """
 import json

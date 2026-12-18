@@ -29,12 +29,12 @@ Goal margin (home minus away) and the home team's chance to win are linear in:
             goals allowed), shrunk toward a new goalie's level, carried across seasons at a fraction, home minus away
     rest    days of rest (0-3) home minus away, and back-to-backs
     rv      lineup value: the skaters each team dressed in its previous game this season, each at his projected
-            impact (HPM from the NHL WAR run's previous season, scripts/nhl_players.py: data through last season only)
+            impact (ARKHPM from the NHL WAR run's previous season, scripts/nhl_players.py: data through last season only)
             times his usual ice time last season, newcomers at replacement; home minus away, 0 until both teams have
-            played. Each skater's HPM is moved by an age line (age_line(): season rate minus projected HPM on age,
+            played. Each skater's ARKHPM is moved by an age line (age_line(): season rate minus projected ARKHPM on age,
             fit on the seasons before; ~-.024 goals a 60 a year from 27, so young players are priced up and old ones
             down: Oct 30 2026, lined tune t 2.2 / held 2.7, every game 2.6 / 3.0, 8 of 10 seasons; the draft grade
-            adds nothing on top, scripts/fv_games_research.py). A past season's HPM carries the weights known when
+            adds nothing on top, scripts/fv_games_research.py). A past season's ARKHPM carries the weights known when
             that season ended (scripts/data/nhl_hpm_nested.json.gz, nhl_players.py nested(): with weights fit on
             every season the held-out gain read 1.75 mil, with these 1.24). A bottom-up roster rating beside the team-level ones, after HockeyStats.com's game model
             (TopDownHockey: player impacts summed over the lineup); 2012-26 skater logs frozen in
@@ -448,7 +448,7 @@ class Goalies:
 
 # ---------------------------------------------------------------- lineups
 _LN = {}      # season -> {gameId: {team: ['<player id><F|D>' for each skater dressed]}}
-_LV = {}      # season -> (prior-season players, replacement HPM, usual TOI by group)
+_LV = {}      # season -> (prior-season players, replacement ARKHPM, usual TOI by group)
 
 
 def make_lineups():
@@ -489,7 +489,7 @@ _NEST = []
 
 
 def _nested():
-    """past seasons' skaters with HPM on the weights known when each season ended (scripts/nhl_players.py nested())"""
+    """past seasons' skaters with ARKHPM on the weights known when each season ended (scripts/nhl_players.py nested())"""
     if not _NEST:
         try:
             _NEST.append(D.load(NESTED))
@@ -500,7 +500,7 @@ def _nested():
 
 def _war_file(S):
     """the WAR run's season S skaters by id, and its replacement levels; (None, None) without the file. A season in
-    the nested store is read from there: its HPM carries weights fit on the seasons up to it, so a past game's
+    the nested store is read from there: its ARKHPM carries weights fit on the seasons up to it, so a past game's
     lineup value never sees later seasons (the season files are all on the latest fit)"""
     if S not in _WF:
         n = _nested().get(str(S))
@@ -520,8 +520,8 @@ AGE0, AGE_LO, AGE_HI = 27, 18, 36
 
 
 def age_line(S):
-    """(intercept, slope) moving a returning skater's projected HPM by his age: TOI-weighted fit of season s's rate
-    (go + gd a 60) minus the s-1 file's HPM on age (as listed in the s-1 file, clipped 18-36, centred at 27), seasons
+    """(intercept, slope) moving a returning skater's projected ARKHPM by his age: TOI-weighted fit of season s's rate
+    (go + gd a 60) minus the s-1 file's ARKHPM on age (as listed in the s-1 file, clipped 18-36, centred at 27), seasons
     2010..S-1 only, net of the overall mean so the average skater keeps his value"""
     X, y, w = [], [], []
     for s in range(2010, S):
@@ -543,8 +543,8 @@ def age_line(S):
 
 
 def _war(S):
-    """season S's lineup pricing from the WAR run's season S-1 file: projected HPM (goals a 60 over average) moved
-    by the age line, usual ice time a game, replacement HPM for newcomers"""
+    """season S's lineup pricing from the WAR run's season S-1 file: projected ARKHPM (goals a 60 over average) moved
+    by the age line, usual ice time a game, replacement ARKHPM for newcomers"""
     if S not in _LV:
         f, repl = _war_file(S - 1)
         if f is None:

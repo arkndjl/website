@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""College basketball production tabs (Nov 3 2026): the CBB page's equivalents of the CFB stats, VORX, breakout, top
+"""College basketball production tabs (Nov 3 2026): the CBB page's equivalents of the CFB stats, VORA, breakout, top
 performer, draft board, portal, returning and team talent views. Display only: every number is a season line, a
 game line or an existing model output (FV, xARKPM, NBA%, the mocks); nothing here feeds the FV model.
 
@@ -13,17 +13,17 @@ Outputs
     data/cbb_teamtabs.json                                          team tables (returning, talent), drawn by teamunits.html (feed=)
 
 Definitions
-    VORX   wins over a replacement player on ARKPM (rARKPM) = (ARKPM - R) x minutes / 40 x 68 / 100 x wins a point. Called WAR
-           until Nov 26 2026 (Noah: one name with the NBA's VORX, .030 x (ARKPM + 1.4) x MP / 48; same replacement, -1.4);
+    VORA   wins over a replacement player on ARKPM (rARKPM) = (ARKPM - R) x minutes / 40 x 68 / 100 x wins a point. Called WAR
+           until Nov 26 2026 (Noah: one name with the NBA's VORA, .030 x (ARKPM + 1.4) x MP / 48; same replacement, -1.4);
            the json keys stay war / waa / rwar / lwar / inwar. History of the input, oldest first:
            GBPM = Barttorvik's game BPM, the minutes-weighted mean of his games' BPM (the live line sums the game logs the
            same way; BPM when a line has none). Nov 24 2026 (scripts/research/metric_audit_nov24/cbb): GBPM in place of
-           season BPM tracks team wins better held out (win% R2 .633 -> .658, 15/15 seasons; VORX form 14/14, t 28.7);
+           season BPM tracks team wins better held out (win% R2 .633 -> .658, 15/15 seasons; VORA form 14/14, t 28.7);
            season BPM stays the predictive input (next-season team R2 .643 against GBPM's .612), so Next is BPM based.
            Nov 24 2026 port round (scripts/research/metric_audit_nov24/port/tennis_cs2_cbb, pre-registered): GBPM is
            shrunk GBPM_K = 100 minutes toward the season's minutes-weighted mean GBPM, (GBPM x min + 100 x mean) / (min
            + 100). Half-A games' rate vs the same players' half-B GBPM: minutes-weighted MSE 16.2 -> 11.4 (10/10 seasons,
-           t 8.5); VORX form held-out team wins RMSE 3.348 -> 3.331 (14/14, t 8.2). Season-only (no prior-season input).
+           t 8.5); VORA form held-out team wins RMSE 3.348 -> 3.331 (14/14, t 8.2). Season-only (no prior-season input).
            R = -1.6: the minutes-weighted shrunk GBPM of the 9th man in team minutes, 2025-26 (raw GBPM's was -2.3,
            BPM's -2.0).
            wins a point = fit on 2016-17 to 2025-26 team-seasons (FIT_YEARS): wins = a x games + b x team sum of
@@ -47,7 +47,7 @@ Definitions
            position, -1.4 + each position's offset in the 9th-12th men by team minutes (shrunk rARKPM) over the last three
            finished seasons (scripts/repl_levels.py -> data/repl_levels.json, weekly; 2026-27: G -1.95, F -1.22, C -.74).
            Against the flat -1.4, leave one season out 2012-26: same-season team W% t 5.8 (14/15), with season fixed
-           effects t 3.3; next season's W% on returning VORX t 4.3 (12/13), fixed effects t 2.4. A refit flat level failed
+           effects t 3.3; next season's W% on returning VORA t 4.3 (12/13), fixed effects t 2.4. A refit flat level failed
            the same-season test (t -2.8 to -5.2), so the level stays -1.4. The frozen 2025-26 file is moved onto the lines
            (rewar) until the next --freeze.
     WAA    the same over an average player (R = 0).
@@ -56,7 +56,7 @@ Definitions
            norms (same pool, LIVE_MIN players a position or the 2025-26 norms): early-season BPM spreads wider (sd
            4.4-5.5 through 8 games against 3.5-4.4 a full season), and its own norms cut the error against the
            full-season Stat+ by about a third (10 of 10 seasons, scripts/cbb_war_research_nov03.py).
-    Next   next season's VORX at 31 games (scripts/cbb_next.py; fit by scripts/cbb_next_research.py): 2025-26 rows from
+    Next   next season's VORA at 31 games (scripts/cbb_next.py; fit by scripts/cbb_next_research.py): 2025-26 rows from
            the 2025-26 line (scripts/data/cbb_next_2027.json), this season's from the line to date on the in-season grid.
     Game Score   Hollinger: PTS + .4 FGM - .7 FGA - .4 (FTA - FTM) + .7 ORB + .3 DRB + STL + .7 AST + .7 BLK - .4 PF - TOV.
 """
@@ -82,11 +82,11 @@ TEAM_OUT = os.path.join(ROOT, 'data', 'cbb_teamtabs.json')
 FROZEN = os.path.join(HERE, 'data', f'cbb_tabs_{LAST}.json.gz')
 PRIOR = os.path.join(HERE, 'cbb_prior.json.gz')
 SHIFT = os.path.join(HERE, 'data', 'cbb_xpm_shift.json')   # this season's team rARKPM shifts, kept for runs with no game logs (--cols)
-REPL = -1.4         # the level: 9th man's shrunk rARKPM, 2025-26 (VORX's input; see VORX above; GBPM's was -1.6); by position below
-import repl_levels as RL   # VORX's lines by position (G, F, C): REPL + each position's offset, data/repl_levels.json (see VORX above)
-GBPM_K = 100.0      # minutes of shrink toward the season's mean GBPM (VORX's input; see VORX above)
-QUAL = 0.4          # qualified: 40% of team minutes (the VORX/ARKPM leaders' 'qualified' floor)
-PACE = 68.0        # possessions a 40 for every team (not the team's own pace: see VORX above)
+REPL = -1.4         # the level: 9th man's shrunk rARKPM, 2025-26 (VORA's input; see VORA above; GBPM's was -1.6); by position below
+import repl_levels as RL   # VORA's lines by position (G, F, C): REPL + each position's offset, data/repl_levels.json (see VORA above)
+GBPM_K = 100.0      # minutes of shrink toward the season's mean GBPM (VORA's input; see VORA above)
+QUAL = 0.4          # qualified: 40% of team minutes (the VORA/ARKPM leaders' 'qualified' floor)
+PACE = 68.0        # possessions a 40 for every team (not the team's own pace: see VORA above)
 WPP = 1.0          # wins a point of margin: fit in freeze() and read from the frozen file
 FIT_YEARS = range(2017, LAST + 1)   # team-seasons the wins-a-point slope is fit on (Barttorvik season files + game logs)
 LIVE_MIN = 40      # 10%+ minute players a position before this season's Stat+ uses its own norms
@@ -126,8 +126,8 @@ def label(s):
 
 
 def wx(L, mins=None, mu=None):
-    """VORX's box input: rARKPM (ARKPM), else GBPM, else BPM (a line with neither); with mins and the season's mean mu, shrunk GBPM_K
-    minutes toward mu (see VORX above)"""
+    """VORA's box input: rARKPM (ARKPM), else GBPM, else BPM (a line with neither); with mins and the season's mean mu, shrunk GBPM_K
+    minutes toward mu (see VORA above)"""
     x = L.get('xpm0') if L.get('xpm0') is not None else L.get('xpm') if L.get('xpm') is not None else L.get('gbpm') if L.get('gbpm') is not None else L.get('bpm')
     if x is None or mins is None or mu is None:
         return x
@@ -142,7 +142,7 @@ def gmu(lines, mins_of=lambda l: (l.get('mp') or 0) * (l.get('gp') or 0)):
 
 
 def war(bpm, minutes, repl=None, pos=None, season=None):
-    """VORX; repl None = the position's line (G, F, C; F when unknown) that season, 0 = WAA"""
+    """VORA; repl None = the position's line (G, F, C; F when unknown) that season, 0 = WAA"""
     if bpm is None or not minutes: return None
     if repl is None: repl = RL.cbb_line(pos, season)
     return (bpm - repl) * minutes / 40 * PACE / 100 * WPP
@@ -153,7 +153,7 @@ def pos_of(L, fallback='F'):
 
 
 def rewar(w, minutes, pos, season=None):
-    """a VORX worked out on the flat -1.4 line (the frozen file's), moved onto the position's line"""
+    """a VORA worked out on the flat -1.4 line (the frozen file's), moved onto the position's line"""
     if w is None or not minutes: return w
     return r1(w + (REPL - RL.cbb_line(pos, season)) * minutes / 40 * PACE / 100 * WPP, 2)
 
@@ -273,7 +273,7 @@ def pos_norms(lines, key='role'):
 
 
 def stat_line(L, mu=None):
-    """a Barttorvik season row -> the stats-tab numbers (mu: the season's mean GBPM, VORX's shrink target)"""
+    """a Barttorvik season row -> the stats-tab numbers (mu: the season's mean GBPM, VORA's shrink target)"""
     mins = (L['mp'] or 0) * (L['gp'] or 0)
     return {'gp': int(L['gp'] or 0), 'mp': round(mins), 'mpg': r1(L['mp']), 'pts': r1(L['pts_g']), 'reb': r1(L['treb_g']), 'ast_g': r1(L['ast_g']),
             'xpm': r1(L.get('xpm')), 'oxpm': r1(L.get('oxpm')), 'dxpm': r1(L.get('dxpm')), 'bpm': r1(L['bpm']), 'gbpm': r1(L.get('gbpm')), 'obpm': r1(L['obpm']), 'dbpm': r1(L['dbpm']), 'ortg': r1(L['ortg']), 'usg': r1(L['usg']), 'ts': r1(L['ts']),
@@ -312,7 +312,7 @@ def freeze():
     with gzip.open(FROZEN, 'wt') as fh:
         json.dump({'season': LAST, 'asof': now(), 'replPos': 1, 'norms': norms, 'wfit': fit, 'mu': mu_last, 'tempo': {k: round(v, 2) for k, v in tempo.items()}, 'lines': out, 'top': tg},
                   fh, separators=(',', ':'))
-    print(f'{FROZEN}: {len(out)} lines, {len(tg)} top games, Stat+ norms {norms}, VORX fit {fit}')
+    print(f'{FROZEN}: {len(out)} lines, {len(tg)} top games, Stat+ norms {norms}, VORA fit {fit}')
 
 
 def gline(g):
@@ -331,7 +331,7 @@ def main():
     global WPP
     WPP = F['wfit']['wpp']
     wf = F['wfit']
-    if not F.get('replPos'):   # frozen on the flat -1.4 line: move last season's VORX onto the position lines
+    if not F.get('replPos'):   # frozen on the flat -1.4 line: move last season's VORA onto the position lines
         for l in F['lines']:
             l['s']['war'] = rewar(l['s'].get('war'), l['s'].get('mp'), l['pos'], LAST)
             if l.get('prev'): l['prev']['war'] = rewar(l['prev'].get('war'), l['prev'].get('mp'), l['pos'], LAST - 1)
@@ -345,7 +345,7 @@ def main():
     tg = defaultdict(set)
     for g in games: tg[g[GC['team']]].add(g[GC['muid']])
     gnow = statistics.median([len(v) for v in tg.values()]) if tg else 0     # median team games so far
-    # next season's VORX (scripts/cbb_next.py): last season's rows from the 2025-26 line, this season's from the line to date
+    # next season's VORA (scripts/cbb_next.py): last season's rows from the 2025-26 line, this season's from the line to date
     nx_last = json.load(open(os.path.join(HERE, 'data', f'cbb_next_{SEASON}.json')))['war']
     nx_now = NXT.live(games, json.load(gzip.open(PRIOR)), SEASON, GC)
     t2e = {k: v[0] for k, v in bt.items()}
@@ -449,23 +449,23 @@ def main():
         'seasons': [{'s': SEASON, 'l': label(SEASON), 'rows': now_rows, 'mdef': mdef(SOPT, 20 * gnow)},
                     {'s': LAST, 'l': label(LAST), 'rows': last_rows, 'mdef': 400}]})
 
-    # ---- VORX leaders
+    # ---- VORA leaders
     tg_last = defaultdict(int)
     for l in F['lines']: tg_last[l['bt']] = max(tg_last[l['bt']], l['s'].get('gp') or 0)
     g_last = statistics.median(tg_last.values()) if tg_last else 31
     wcols = [col('xpm', 'ARKPM', XT, 's1'), col('oxpm', 'O-ARKPM', 'offensive ARKPM', 's1'), col('dxpm', 'D-ARKPM', 'defensive ARKPM', 's1'),
-             col('war', 'VORX', f"wins over a replacement player at his position: (ARKPM - R) x minutes / 40 x {PACE / 100:.2f} x {WPP:.4f} wins a point; the slope that makes team VORX + {wf['a']} x games track wins ({wf['teams']:,} team-seasons {label(wf['years'][0])} to {label(wf['years'][1])}, r {wf['r']}); ARKPM shrunk {GBPM_K:.0f} minutes toward the season's mean; R = the 9th-12th men's ARKPM at his position, last three seasons (G {RL.cbb_line('G'):.2f}, F {RL.cbb_line('F'):.2f}, C {RL.cbb_line('C'):.2f}); a team of replacement players wins about {wf['a'] * 100:.1f}% of its games", 's2'),
+             col('war', 'VORA', f"wins over a replacement player at his position: (ARKPM - R) x minutes / 40 x {PACE / 100:.2f} x {WPP:.4f} wins a point; the slope that makes team VORA + {wf['a']} x games track wins ({wf['teams']:,} team-seasons {label(wf['years'][0])} to {label(wf['years'][1])}, r {wf['r']}); ARKPM shrunk {GBPM_K:.0f} minutes toward the season's mean; R = the 9th-12th men's ARKPM at his position, last three seasons (G {RL.cbb_line('G'):.2f}, F {RL.cbb_line('F'):.2f}, C {RL.cbb_line('C'):.2f}); a team of replacement players wins about {wf['a'] * 100:.1f}% of its games", 's2'),
              col('waa', 'WAA', 'wins over an average D-I player: ARKPM x the same minutes and pace', 's2'),
              col('splus', 'Stat+', 'ARKPM against his position, 100 + 25 z', '0'),
              col('mpg', 'MPG', 'minutes a game'), col('gp', 'G', 'games', 'i'), col('fv', 'FV', 'FV now', 'i')]
-    # Next (next season's VORX, a projection) sits on the pARKPM subtab: the leaders tab is this season only (Nov 27 2026, context rule)
+    # Next (next season's VORA, a projection) sits on the pARKPM subtab: the leaders tab is this season only (Nov 27 2026, context rule)
     WK = ('n', 'tm', 'pos', 'age', 'sub', 'ph', 'lo', 'war', 'waa', 'xpm', 'oxpm', 'dxpm', 'splus', 'mpg', 'gp', 'fv', 'mp')
     slim = lambda rows: [{k: r.get(k) for k in WK} for r in rows]
     write('war', {
-        'title': 'VORX/ARKPM leaders', 'key': 'war', 'def': '',
-        'views': [['war', 'VORX', 'wins over replacement'], ['waa', 'WAA', 'wins over average'], ['xpm', 'ARKPM', 'ARKPM'], ['oxpm', 'O-ARKPM', 'offensive ARKPM'], ['dxpm', 'D-ARKPM', 'defensive ARKPM']],
+        'title': 'VORA/ARKPM leaders', 'key': 'war', 'def': '',
+        'views': [['war', 'VORA', 'wins over replacement'], ['waa', 'WAA', 'wins over average'], ['xpm', 'ARKPM', 'ARKPM'], ['oxpm', 'O-ARKPM', 'offensive ARKPM'], ['dxpm', 'D-ARKPM', 'defensive ARKPM']],
         # Noah, Nov 28 2026: one table with every number a column (flat: no view buttons, a header ranks by it), ARKPM before
-        # VORX; a qualified board (40% of team minutes) ranks by ARKPM, the all-player board by VORX (qkey)
+        # VORA; a qualified board (40% of team minutes) ranks by ARKPM, the all-player board by VORA (qkey)
         'qkey': 'xpm', 'flat': 1,
         'cols': wcols, 'pos': ['G', 'F', 'C'],
         'min': {'k': 'mp', 'l': 'min ≥', 'def': 0, 'opts': [['q', 'qualified'], [0, 'any'], [100, '100'], [300, '300'], [600, '600']]},
@@ -486,9 +486,9 @@ def main():
                       'xpm': r1(L.get('xpm')) if m >= 50 else None, 'fv': r['fv'], 'mp': round(m), 'nx': r1(nx_now.get((r['name'], r['team'])), 2)})
     write('pxpm', {
         'title': 'pARKPM', 'key': 'pxpm', 'def': '',
-        'views': [['pxpm', 'pARKPM', 'projected ARKPM'], ['opx', 'O-pARKPM', 'projected offensive ARKPM'], ['dpx', 'D-pARKPM', 'projected defensive ARKPM'], ['nx', 'Next', "next season's VORX"]],
+        'views': [['pxpm', 'pARKPM', 'projected ARKPM'], ['opx', 'O-pARKPM', 'projected offensive ARKPM'], ['dpx', 'D-pARKPM', 'projected defensive ARKPM'], ['nx', 'Next', "next season's VORA"]],
         'cols': [col('pxpm', 'pARKPM', PT, 's1'), col('opx', 'O-pARKPM', 'offensive pARKPM', 's1'), col('dpx', 'D-pARKPM', 'defensive pARKPM', 's1'),
-                 col('nx', 'Next', "next season's VORX at 31 games, if he plays D-I: from this line (to date: by share of games played), his pARKPM, minutes share, class, age, seasons, recruit rank, usage and height", 's2'),
+                 col('nx', 'Next', "next season's VORA at 31 games, if he plays D-I: from this line (to date: by share of games played), his pARKPM, minutes share, class, age, seasons, recruit rank, usage and height", 's2'),
                  col('lxpm', 'ARKPM 25-26', 'ARKPM last season', 's1'), col('xpm', 'ARKPM now', 'ARKPM this season (50+ minutes)', 's1'), col('fv', 'FV', 'FV now', 'i')],
         'pos': ['G', 'F', 'C'], 'seasons': [{'s': SEASON, 'l': label(SEASON), 'rows': prows}]})
 
@@ -525,11 +525,11 @@ def main():
         'title': 'breakouts', 'key': 'over', 'def': '',
         'views': [['over', 'ARKPM over x', 'ARKPM minus preseason xARKPM'], ['xup', 'xARKPM up', 'live xARKPM minus preseason xARKPM'],
                   ['minup', 'MPG up', 'minutes a game over last season'], ['usgup', 'USG up', 'usage over last season'], ['fvup', 'FV up', 'FV now minus preseason FV'],
-                  ['warup', 'VORX up', 'VORX over the season before (2025-26)'], ['bup', 'ARKPM up', 'ARKPM over the season before (2025-26)']],
+                  ['warup', 'VORA up', 'VORA over the season before (2025-26)'], ['bup', 'ARKPM up', 'ARKPM over the season before (2025-26)']],
         'cols': [col('xup', 'xARKPM up', 'projected ARKPM now (this season blended in by minutes) minus the preseason projection', 's1'),
                  col('over', 'ARKPM over x', 'ARKPM to date minus the preseason xARKPM', 's1'), col('bpm', 'ARKPM', 'ARKPM this season', 's1'),
                  col('xb0', 'xARKPM pre', 'preseason projected ARKPM', 's1'), col('minup', 'MPG up', 'minutes a game over last season (2nd-years)', 's1'),
-                 col('usgup', 'USG up', 'usage % over last season (2nd-years)', 's1'), col('warup', 'VORX up', 'VORX over the season before', 's2'),
+                 col('usgup', 'USG up', 'usage % over last season (2nd-years)', 's1'), col('warup', 'VORA up', 'VORA over the season before', 's2'),
                  col('bup', 'ARKPM up', 'ARKPM over the season before', 's1'), col('fvup', 'FV up', 'FV now minus preseason FV', 's0'),
                  col('fv', 'FV', 'FV now', 'i'), col('mp', 'Min', 'minutes played', 'i')],
         'pre': {'l': 'Pre', 't': 'preseason board rank (FV)'}, 'pos': ['G', 'F', 'C'],
@@ -636,8 +636,8 @@ def main():
                      'splus': splus(s['xpm'] if s and s.get('xpm') is not None else L['bpm'], spos(r, L)), 'fv': r['fv']})
     write('portal', {
         'title': 'portal', 'key': 'pxpm', 'def': '',
-        'views': [['pxpm', 'pARKPM', 'projected ARKPM at the new school'], ['war', 'VORX', 'VORX last season'], ['fv', 'FV', 'FV now'], ['xpm', 'ARKPM', 'ARKPM last season']],
-        'cols': [col('pxpm', 'pARKPM', PT, 's1'), col('war', 'VORX', 'wins over replacement last season (2025-26) at his old school', 's2'),
+        'views': [['pxpm', 'pARKPM', 'projected ARKPM at the new school'], ['war', 'VORA', 'VORA last season'], ['fv', 'FV', 'FV now'], ['xpm', 'ARKPM', 'ARKPM last season']],
+        'cols': [col('pxpm', 'pARKPM', PT, 's1'), col('war', 'VORA', 'wins over replacement last season (2025-26) at his old school', 's2'),
                  col('xpm', 'ARKPM', 'ARKPM last season', 's1'),
                  col('splus', 'Stat+', 'last season\'s ARKPM against his position, 100 + 25 z', '0'), col('ppg', 'PTS', 'points a game last season'),
                  col('mpg', 'MPG', 'minutes a game last season'),
@@ -694,20 +694,20 @@ def teams(B, F, by_pid, pidof, bt, t2e, asof):
         r['up'] = 1
     for r in ret_rows:
         r['up'] = 1 if r['rmin'] >= 50 else 0
-    # the tab leads with last season's VORX on this roster (returners + transfers in): against the next season's adjusted net rating it
-    # read R2 .71, Ret VORX .65, Net .28 and Ret Min% .03, a season held out at a time (scripts/research/arkmetrics_dec17/cbb/, R1)
+    # the tab leads with last season's VORA on this roster (returners + transfers in): against the next season's adjusted net rating it
+    # read R2 .71, Ret VORA .65, Net .28 and Ret Min% .03, a season held out at a time (scripts/research/arkmetrics_dec17/cbb/, R1)
     ret_rows.sort(key=lambda r: -r['rin'])
     tal_rows.sort(key=lambda r: -(r['tal'] or 0))
     for r in tal_rows: r.pop('trk', None); r.pop('rk', None)
     out = {'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'sport': 'cbb', 'season': SEASON, 'label': label(SEASON), 'src': 'Barttorvik',
            'views': {
-               'returning': {'plain': 1, 'about': 'Returning: last season\'s (2025-26) minutes and VORX still on the roster, by Barttorvik player id; transfers in = incoming D-I transfers\' VORX at their old schools. VORX = wins over a replacement player at his position, (ARKPM - R) x minutes x .68 x wins a point; see the VORX leaders tab.',
-                             'cols': [{'k': 'rin', 'h': 'Ret+In VORX', 't': 'last season\'s VORX on this roster: Ret VORX + In VORX', 'f': '.1f', 'key': 1},
+               'returning': {'plain': 1, 'about': 'Returning: last season\'s (2025-26) minutes and VORA still on the roster, by Barttorvik player id; transfers in = incoming D-I transfers\' VORA at their old schools. VORA = wins over a replacement player at his position, (ARKPM - R) x minutes x .68 x wins a point; see the VORA leaders tab.',
+                             'cols': [{'k': 'rin', 'h': 'Ret+In VORA', 't': 'last season\'s VORA on this roster: Ret VORA + In VORA', 'f': '.1f', 'key': 1},
                                       {'k': 'rmin', 'h': 'Ret Min%', 't': 'share of last season\'s minutes returning', 'f': '.1f'},
-                                      {'k': 'rwar', 'h': 'Ret VORX', 't': 'last season\'s VORX returning', 'f': '.1f'},
-                                      {'k': 'lwar', 'h': 'Lost VORX', 't': 'last season\'s VORX gone (graduated, pro, transferred out)', 'f': '.1f'},
-                                      {'k': 'inwar', 'h': 'In VORX', 't': 'incoming D-I transfers\' VORX last season at their old schools', 'f': '.1f'},
-                                      {'k': 'net', 'h': 'Net', 't': 'Ret VORX + In VORX - last season\'s VORX: production gained or lost before freshmen', 'f': '+.1f'},
+                                      {'k': 'rwar', 'h': 'Ret VORA', 't': 'last season\'s VORA returning', 'f': '.1f'},
+                                      {'k': 'lwar', 'h': 'Lost VORA', 't': 'last season\'s VORA gone (graduated, pro, transferred out)', 'f': '.1f'},
+                                      {'k': 'inwar', 'h': 'In VORA', 't': 'incoming D-I transfers\' VORA last season at their old schools', 'f': '.1f'},
+                                      {'k': 'net', 'h': 'Net', 't': 'Ret VORA + In VORA - last season\'s VORA: production gained or lost before freshmen', 'f': '+.1f'},
                                       {'k': 'ntr', 'h': 'Trans', 't': 'incoming D-I transfers', 'f': '.0f', 'x': 1},
                                       {'k': 'nfr', 'h': 'Fr', 't': 'true freshmen on the roster', 'f': '.0f', 'x': 1},
                                       {'k': 'frfv', 'h': 'Top Fr FV', 't': 'highest FV among the freshmen', 'f': '.0f', 'x': 1}],

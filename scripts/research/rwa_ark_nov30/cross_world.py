@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""The new RWA gap beside the ARKRANK world rating's chance on NA matches (prereg.md, cross tests; reported, cannot
+"""The new ARKRWA gap beside the ARKRANK world rating's chance on NA matches (prereg.md, cross tests; reported, cannot
 ship until the other regions' box lines are on file) -> data/rwa_ark_research.json "world"."""
 import json
 import os

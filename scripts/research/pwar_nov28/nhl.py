@@ -15,8 +15,8 @@ and S+1, target WAR a 60 in S+1 weighted by S+1 minutes, leave one season out. T
     wts      Marcel weights 1 / .5 / .25 instead of 1 / .7 / .5
     od       Marcel offense and defense goals a 60 (go, gd) as their own terms (regression by component)
     evst     the raw pWAR split into even strength and special teams parts (MoneyPuck 5-on-5 relative on-ice xG, and
-             5-on-4 / 4-on-5 on-ice xG; each Marcel at the HPM's shrink), each with its own coefficient
-    comps    every HPM component as its own term (evf, eva, a1, a2, g, ixg, pp, pk, pen, shrink share)
+             5-on-4 / 4-on-5 on-ice xG; each Marcel at the ARKHPM's shrink), each with its own coefficient
+    comps    every ARKHPM component as its own term (evf, eva, a1, a2, g, ixg, pp, pk, pen, shrink share)
     G only   gk: goalie Marcel at 4,000 / 8,000 / 16,000 minutes; load: share of the team's minutes in net; gage: age
 
 Gate (as test.py): paired t <= -2 on squared error x minutes against the base, the time split (fit 2010-16, test 2017-25)
@@ -49,7 +49,7 @@ def load():
 
 
 def mp_parts(seasons):
-    """MoneyPuck components by season and player (HPM_IN adjusted xG), the inputs pWAR's HPM reads"""
+    """MoneyPuck components by season and player (HPM_IN adjusted xG), the inputs pWAR's ARKHPM reads"""
     import nhl_data as D
     import nhl_players as NP
     D.player_names = lambda S, max_age_h=24: {}

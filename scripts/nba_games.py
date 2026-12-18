@@ -68,7 +68,7 @@ FEATS = ['elo', 'eff', 'mkt', 'lin', 'rest', 'b2b', 'home']
 # without): 'watch', held out is worse without it, so it stays
 TFEATS = ['pts', 'tmkt', 'po', 'one', 'tpri', 'tlin', 'absm']
 NOT_BOOKS = ('Live',)             # in-game prices
-REPL = -1.4                       # replacement-level ARKPM (VORX's, fit to NBA wins)
+REPL = -1.4                       # replacement-level ARKPM (VORA's, fit to NBA wins)
 
 # arenas: latitude, longitude, Eastern offset hours, altitude m
 ARENA = {'ATL': (33.757, -84.396, 0, 320), 'BOS': (42.366, -71.062, 0, 6), 'BKN': (40.683, -73.976, 0, 10),

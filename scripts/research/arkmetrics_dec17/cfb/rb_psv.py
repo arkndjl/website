@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""B1 (prereg.md): rushing pSV for CFB running backs, the shipped QB form on the RB rows alone, leave one target season out.
+"""B1 (prereg.md): rushing pARKSV for CFB running backs, the shipped QB form on the RB rows alone, leave one target season out.
 
     python3 scripts/research/arkmetrics_dec17/cfb/rb_psv.py            -> res_rb_psv.json
 Rows: scripts/data/sv_hist.json.gz (RB, runs only through 2024). The 2025 row there counts targets too, so 2025 is read

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CFB port tests (prereg.md): (a) XV fit per side, (b) pXR form of the predictive value, (d) G5 level weighting.
+"""CFB port tests (prereg.md): (a) ARKV fit per side, (b) pXR form of the predictive value, (d) G5 level weighting.
 Rows/harness: ../../cfb/harness.py (2019-25, seven positions; no 2026).   -> cfb_port.json"""
 import json, os, sys
 from collections import defaultdict
@@ -55,7 +55,7 @@ def od(y):
 OD = {y: od(y) for y in YEARS}
 TGT = {y: {'srs': H.SRS[y], 'off': OD[y][0], 'dfn': OD[y][1]} for y in YEARS}
 
-# ---- team XV features ---------------------------------------------------------------------------------------------------
+# ---- team ARKV features ---------------------------------------------------------------------------------------------------
 TF = {}
 for y in YEARS:
     S, C = defaultdict(lambda: np.zeros(len(P7))), defaultdict(lambda: np.zeros(len(COLS)))
@@ -104,7 +104,7 @@ def run_a():
         w, c = xv_rows(YEARS, side)[1]
         out['side' if side else 'margin'] = (o, sq, dict(zip(P7, np.round(w, 3).tolist())), {f'{g}.{k}': round(float(x), 3) for (g, k), x in zip(COLS, c) if x})
     (ob, sb, wb, cb), (oc, sc, wc, cc) = out['margin'], out['side']
-    # side effects: next-season team predict of returning XV (weights fit without n, n+1) is not scored here (XV is descriptive)
+    # side effects: next-season team predict of returning ARKV (weights fit without n, n+1) is not scored here (ARKV is descriptive)
     return dict(target='describe held out', base=ob['oos'], cand=oc['oos'], baseIns=ob['ins'], candIns=oc['ins'],
                 bySeasonBase=ob['bySeason'], bySeasonCand=oc['bySeason'], weightsMargin=[wb, cb], weightsSide=[wc, cc], **H.paired(sb, sc))
 

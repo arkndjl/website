@@ -80,9 +80,9 @@ cover = "/og/college-basketball.png"
 {{< lazytab tab="transactions" >}}
 {{< transactions sport="cbb" title="transactions" tab="transactions" >}}
 {{< /lazytab >}}
-{{< wintabs tab="leaders" tabs="VORX/ARKPM leaders,pARKPM,stats" sub="true" label="leaders views" >}}
-{{< lazytab tab="VORX/ARKPM leaders" >}}
-{{< rookies sport="cbb" src="data/cbb/war.json" icon="basketball" title="VORX/ARKPM leaders" tab="VORX/ARKPM leaders" >}}
+{{< wintabs tab="leaders" tabs="VORA/ARKPM leaders,pARKPM,stats" sub="true" label="leaders views" >}}
+{{< lazytab tab="VORA/ARKPM leaders" >}}
+{{< rookies sport="cbb" src="data/cbb/war.json" icon="basketball" title="VORA/ARKPM leaders" tab="VORA/ARKPM leaders" >}}
 {{< /lazytab >}}
 {{< lazytab tab="pARKPM" >}}
 {{< rookies sport="cbb" src="data/cbb/pxpm.json" icon="basketball" title="pARKPM" tab="pARKPM" >}}

@@ -19,7 +19,7 @@ Sources
        static/data/nhl-war/<season>.json of the last full season before the signing year (WAR, pWAR, 3Y, TOI).
   NBA  Basketball-Reference transactions (signed to a multi-year or plain contract in the offseason, not two-way,
        10-day, Exhibit 10 or extensions) joined to the signing team's salary the next season (team salary tables) /
-       that season's cap. Metrics from static/data/nba-xpm/<season>.json (ARKPM, VORX, minutes) of the season before.
+       that season's cap. Metrics from static/data/nba-xpm/<season>.json (ARKPM, VORA, minutes) of the season before.
        Ceiling: the max by years in the league (25 / 30 / 35% of the cap); floor: the minimum.
   NFL  OverTheCap via nflverse (historical_contracts.parquet): veteran contracts (3+ years after the draft, or
        undrafted), APY / cap that year. Metrics from the NFL WAR board (scripts/nfl_war.py board) of the season

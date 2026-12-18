@@ -5,7 +5,7 @@
    "lines": [
     "Held out a season at a time over 2016-17 to 2025-26, the sum of a team's Game Scores explains {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.margin_r2.Game Score|d3} of its margin in that game, compared to {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.margin_r2.gVORX|d3} for a count built on game BPM and {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.margin_r2.points|d3} for points alone.",
     "A player's Game Score in his odd games matches his even games at r = {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.reliability_odd_even.Game Score.r|d3}, compared to {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.reliability_odd_even.gVORX.r|d3} for the game BPM count and {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.reliability_odd_even.game BPM.r|d3} for game BPM itself.",
-    "The game BPM count, the VORX formula on one game, was tried as the top performers number on Dec 17 2026 and it didn't beat Game Score (t = {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.t_margin|f2}, {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.seasons_better|s} seasons), so the tab stays on Game Score."
+    "The game BPM count, the VORA formula on one game, was tried as the top performers number on Dec 17 2026 and it didn't beat Game Score (t = {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.t_margin|f2}, {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.seasons_better|s} seasons), so the tab stays on Game Score."
    ]
   },
   {
@@ -34,7 +34,7 @@
    ]
   },
   {
-   "term": "CBB VORX / WAA",
+   "term": "CBB VORA / WAA",
    "lines": [
     "Since Nov 28 2026 the replacement line is set by position from the 9th to 12th men of the last three seasons: guards {@data/repl_levels.json:cbb.lines.G|f2}, forwards {@data/repl_levels.json:cbb.lines.F|f2}, and centers {@data/repl_levels.json:cbb.lines.C|f2}."
    ]
@@ -55,7 +55,7 @@
   {
    "term": "Returning / talent (CBB)",
    "lines": [
-    "The returning tab ranks by Ret+In VORX, last season's VORX from the players on this roster, returners and incoming transfers together. From that one column next season's adjusted net rating reads R² {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.next_rating.retin.r2|d3}, a season held out at a time from 2008-09 to 2025-26, against {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.next_rating.retv.r2|d3} on Ret VORX, {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.next_rating.net.r2|d3} on Net, and {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.next_rating.retmin.r2|d3} on Ret Min%. On the change in rating from one season to the next Net reads {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.rating_change.net.r2|d3} and Ret Min% {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.rating_change.retmin.r2|d3}."
+    "The returning tab ranks by Ret+In VORA, last season's VORA from the players on this roster, returners and incoming transfers together. From that one column next season's adjusted net rating reads R² {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.next_rating.retin.r2|d3}, a season held out at a time from 2008-09 to 2025-26, against {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.next_rating.retv.r2|d3} on Ret VORA, {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.next_rating.net.r2|d3} on Net, and {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.next_rating.retmin.r2|d3} on Ret Min%. On the change in rating from one season to the next Net reads {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.rating_change.net.r2|d3} and Ret Min% {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.rating_change.retmin.r2|d3}."
    ]
   }
  ]

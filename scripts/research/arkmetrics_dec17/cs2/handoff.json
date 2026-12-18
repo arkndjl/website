@@ -2,8 +2,8 @@
  "sport": "CS2",
  "metrics": [
   {
-   "m": "RWA (pro rating)",
-   "g": "RWA (CS2)",
+   "m": "ARKRWA (pro rating)",
+   "g": "ARKRWA (CS2)",
    "kind": "predictive",
    "unit": "rate",
    "level": "player",
@@ -30,8 +30,8 @@
    "note": "scripts/cs2_players.py ratings(); 32 opponent passes since Dec 1. Player r .820. The live fit file scores it at R2 .162 on later maps (data/cs2_players_fit.json:score.0.r2), a window that runs past Nov 11."
   },
   {
-   "m": "season RWA (sRWA, the year's maps alone)",
-   "g": "RWA (CS2)",
+   "m": "season ARKRWA (sARKRWA, the year's maps alone)",
+   "g": "ARKRWA (CS2)",
    "kind": "descriptive",
    "unit": "rate",
    "level": "player",
@@ -50,7 +50,7 @@
      "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.pro_bo3_describe_in.v"
     }
    ],
-   "note": "In sample season RWA reads .317 (results.json:describe.d3_insample.srwa.all). The RWA rating itself reads .181 on the held-out half (describe.d2_heldhalf.rating.held), above season RWA; the season-only rule keeps season RWA as the descriptive pick (settled Nov 24). window_stats() in scripts/cs2_players.py."
+   "note": "In sample season ARKRWA reads .317 (results.json:describe.d3_insample.srwa.all). The ARKRWA rating itself reads .181 on the held-out half (describe.d2_heldhalf.rating.held), above season ARKRWA; the season-only rule keeps season ARKRWA as the descriptive pick (settled Nov 24). window_stats() in scripts/cs2_players.py."
   },
   {
    "m": "RAR",
@@ -58,7 +58,7 @@
    "kind": "descriptive",
    "unit": "count",
    "level": "player",
-   "test": "season RWA over replacement times rounds; no test of its own",
+   "test": "season ARKRWA over replacement times rounds; no test of its own",
    "v": null,
    "src": "",
    "public": [],
@@ -66,7 +66,7 @@
   },
   {
    "m": "ARK form for pro (stat line + outcome credit; tested, not shipped)",
-   "g": "RWA (CS2)",
+   "g": "ARKRWA (CS2)",
    "kind": "descriptive",
    "unit": "rate",
    "level": "player",
@@ -74,7 +74,7 @@
    "v": 0.9356,
    "src": "scripts/research/arkmetrics_dec17/cs2/results.json:describe.d4_team_year.by.ark.raw",
    "public": [],
-   "note": "Season RWA reads .565 on the same test, and .113 against .044 on the held-out half, which decided it."
+   "note": "Season ARKRWA reads .565 on the same test, and .113 against .044 on the held-out half, which decided it."
   },
   {
    "m": "CS2 prospect FV",
@@ -90,11 +90,11 @@
   },
   {
    "m": "OVR (CS2)",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "kind": "predictive",
    "unit": "grade",
    "level": "player",
-   "test": "none of its own: a map of the RWA rating on the shared scale",
+   "test": "none of its own: a map of the ARKRWA rating on the shared scale",
    "v": null,
    "src": "",
    "public": [],
@@ -134,7 +134,7 @@
      "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.vrs_series_ll.v"
     }
    ],
-   "note": "The fit file's held window runs to Dec 7 (retest cs2_lockbox_cutoffs). The five's mean RWA as the player term: 0.6058 to 0.5899, t -12.39."
+   "note": "The fit file's held window runs to Dec 7 (retest cs2_lockbox_cutoffs). The five's mean ARKRWA as the player term: 0.6058 to 0.5899, t -12.39."
   },
   {
    "m": "World rank",
@@ -146,7 +146,7 @@
    "v": 0.6425,
    "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.world_alone_ll.v",
    "public": [],
-   "note": "On NA the RWA gap beside it reads 0.5953 (retest arkrank_rwa_input, waits on every region's box lines)."
+   "note": "On NA the ARKRWA gap beside it reads 0.5953 (retest arkrank_rwa_input, waits on every region's box lines)."
   },
   {
    "m": "ARK Rating (ESEA)",
@@ -158,11 +158,11 @@
    "v": 0.9105,
    "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.esea_ark_map_r2.v",
    "public": [],
-   "note": "Map RWA 0.5127; season round share r 0.959 against 0.809. Picks map MVP and series MVP."
+   "note": "Map ARKRWA 0.5127; season round share r 0.959 against 0.809. Picks map MVP and series MVP."
   },
   {
-   "m": "RWA (ESEA)",
-   "g": "RWA (ESEA)",
+   "m": "ARKRWA (ESEA)",
+   "g": "ARKRWA (ESEA)",
    "kind": "predictive",
    "unit": "rate",
    "level": "player",
@@ -200,16 +200,16 @@
  "contexts": [
   {
    "id": "season_rate",
-   "pick": "season RWA (sRWA)",
-   "g": "RWA (CS2)",
+   "pick": "season ARKRWA (sARKRWA)",
+   "g": "ARKRWA (CS2)",
    "also": [
-    "RWA"
+    "ARKRWA"
    ],
    "test": "held-out half of a month's maps, R2; the ARK form reads .044",
    "v": 0.1125,
    "src": "scripts/research/arkmetrics_dec17/cs2/results.json:describe.d2_heldhalf.srwa.held",
    "where": [
-    "counter-strike#RWA leaders",
+    "counter-strike#ARKRWA leaders",
     "counter-strike#career chart",
     "counter-strike#peak seasons"
    ]
@@ -219,27 +219,27 @@
    "pick": "RAR",
    "g": "RAA / RAR (CS2)",
    "also": [],
-   "test": "season RWA over replacement times rounds; the rate's in-sample R2",
+   "test": "season ARKRWA over replacement times rounds; the rate's in-sample R2",
    "v": 0.3166,
    "src": "scripts/research/arkmetrics_dec17/cs2/results.json:describe.d3_insample.srwa.all",
    "where": [
-    "counter-strike#RWA leaders",
+    "counter-strike#ARKRWA leaders",
     "counter-strike#careers"
    ]
   },
   {
    "id": "single_game",
-   "pick": "map RWA (no pro surface shows one)",
-   "g": "RWA (CS2)",
+   "pick": "map ARKRWA (no pro surface shows one)",
+   "g": "ARKRWA (CS2)",
    "also": [],
    "test": "one map, R2 from the two fives; the stat line alone reads .925 (t -1.79)",
    "v": 0.9281,
-   "src": "scripts/research/arkmetrics_dec17/cs2/results.json:describe.d1_map.map RWA.held",
+   "src": "scripts/research/arkmetrics_dec17/cs2/results.json:describe.d1_map.map ARKRWA.held",
    "where": []
   },
   {
    "id": "career",
-   "pick": "RAR by year, season RWA",
+   "pick": "RAR by year, season ARKRWA",
    "g": "RAA / RAR (CS2)",
    "also": [],
    "test": "carried from season_rate",
@@ -252,8 +252,8 @@
   },
   {
    "id": "next_game",
-   "pick": "RWA",
-   "g": "RWA (CS2)",
+   "pick": "ARKRWA",
+   "g": "ARKRWA (CS2)",
    "also": [
     "map offsets"
    ],
@@ -261,31 +261,31 @@
    "v": 0.1239,
    "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.pro_rating_next_month_r2.v",
    "where": [
-    "counter-strike#RWA leaders",
+    "counter-strike#ARKRWA leaders",
     "counter-strike#games",
     "counter-strike#ARK Ranking"
    ]
   },
   {
    "id": "next_season",
-   "pick": "RWA",
-   "g": "RWA (CS2)",
+   "pick": "ARKRWA",
+   "g": "ARKRWA (CS2)",
    "also": [],
    "test": "player r against his next-month box value; the six-month projection failed its gate on Dec 8",
    "v": 0.8201,
    "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.pro_rating_player_r.v",
    "where": [
-    "counter-strike#RWA leaders"
+    "counter-strike#ARKRWA leaders"
    ]
   },
   {
    "id": "overall",
    "pick": "OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "also": [
-    "RWA"
+    "ARKRWA"
    ],
-   "test": "a map of the RWA rating, same number as next_game",
+   "test": "a map of the ARKRWA rating, same number as next_game",
    "v": 0.1239,
    "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.pro_rating_next_month_r2.v",
    "where": [
@@ -329,7 +329,7 @@
    "pick": "ARK Ranking",
    "g": "CS2 ARK",
    "also": [
-    "team RWA",
+    "team ARKRWA",
     "world rank"
    ],
    "test": "held series log loss; VRS points .666",
@@ -375,9 +375,9 @@
    "pick": "ARK Rating",
    "g": "ARK Rating (ESEA)",
    "also": [
-    "RWA"
+    "ARKRWA"
    ],
-   "test": "one held map R2; map RWA .513",
+   "test": "one held map R2; map ARKRWA .513",
    "v": 0.9105,
    "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.esea_ark_map_r2.v",
    "where": [
@@ -393,10 +393,10 @@
    "pick": "ARK Rating",
    "g": "ARK Rating (ESEA)",
    "also": [
-    "RWA",
+    "ARKRWA",
     "plus stats"
    ],
-   "test": "team season round share r; season RWA .809",
+   "test": "team season round share r; season ARKRWA .809",
    "v": 0.959,
    "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.esea_ark_season_r.v",
    "where": [
@@ -409,8 +409,8 @@
   {
    "id": "esea_next_game",
    "q": "Who wins the next ESEA match",
-   "pick": "RWA (career)",
-   "g": "RWA (ESEA)",
+   "pick": "ARKRWA (career)",
+   "g": "ARKRWA (ESEA)",
    "also": [
     "FACEIT elo",
     "world rank"
@@ -429,8 +429,8 @@
   {
    "id": "esea_next_season",
    "q": "Who will play well next ESEA season",
-   "pick": "RWA (career)",
-   "g": "RWA (ESEA)",
+   "pick": "ARKRWA (career)",
+   "g": "ARKRWA (ESEA)",
    "also": [],
    "test": "next season r on the raw line; ARK Rating .630",
    "v": 0.679,
@@ -445,9 +445,9 @@
    "pick": "World rank",
    "g": "World rank",
    "also": [
-    "RWA gap"
+    "ARKRWA gap"
    ],
-   "test": "NA held log loss; the RWA gap beside it .595, waiting on every region's box lines",
+   "test": "NA held log loss; the ARKRWA gap beside it .595, waiting on every region's box lines",
    "v": 0.6425,
    "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.world_alone_ll.v",
    "where": [
@@ -460,13 +460,13 @@
  "boards": [
   {
    "page": "arkboard-counter-strike",
-   "tab": "RWA leaders",
+   "tab": "ARKRWA leaders",
    "ctx": "P",
-   "sort": "RWA",
-   "lead": "RWA",
+   "sort": "ARKRWA",
+   "lead": "ARKRWA",
    "verdict": "fixed",
    "file": "layouts/shortcodes/cs2players.html:14",
-   "note": "A ratings board, sorted and led by the rating. RAR (the season count) had no rate beside it: sRWA added as a sortable column before RAR, drawn once the rows carry srwa."
+   "note": "A ratings board, sorted and led by the rating. RAR (the season count) had no rate beside it: sARKRWA added as a sortable column before RAR, drawn once the rows carry srwa."
   },
   {
    "page": "arkboard-counter-strike",
@@ -486,17 +486,17 @@
    "lead": "FV",
    "verdict": "ok",
    "file": "layouts/shortcodes/cs2players.html:39",
-   "note": "1Y and T1% beside it; RWA now sits last."
+   "note": "1Y and T1% beside it; ARKRWA now sits last."
   },
   {
    "page": "arkboard-counter-strike",
    "tab": "career chart / scatter",
    "ctx": "D",
    "sort": "",
-   "lead": "RWA (year), rating dashed",
+   "lead": "ARKRWA (year), rating dashed",
    "verdict": "ok",
    "file": "scripts/charts_build.py:348",
-   "note": "The career chart opens on the year's RWA with the rating as the second line."
+   "note": "The career chart opens on the year's ARKRWA with the rating as the second line."
   },
   {
    "page": "arkboard-counter-strike",
@@ -513,7 +513,7 @@
    "tab": "ARK Ranking",
    "ctx": "P",
    "sort": "world rank",
-   "lead": "Tier, ARK, team RWA",
+   "lead": "Tier, ARK, team ARKRWA",
    "verdict": "ok",
    "file": "layouts/shortcodes/cs2rank.html:36",
    "note": "Prize and Titles are descriptive columns beside it."
@@ -576,17 +576,17 @@
    "lead": "xTV, xMV",
    "verdict": "ok",
    "file": "layouts/shortcodes/cs2players.html:62",
-   "note": "RWA, RAR and OVR beside it."
+   "note": "ARKRWA, RAR and OVR beside it."
   },
   {
    "page": "arkboard-counter-strike",
    "tab": "peak seasons / careers / all-time teams",
    "ctx": "D",
    "sort": "all-time value (alltime.py)",
-   "lead": "the year's RWA over that year's replacement, and rounds",
+   "lead": "the year's ARKRWA over that year's replacement, and rounds",
    "verdict": "ok",
    "file": "scripts/alltime.py:1000",
-   "note": "Reads window_stats, the same season form as sRWA. Not rerun here (needs the all-time caches)."
+   "note": "Reads window_stats, the same season form as sARKRWA. Not rerun here (needs the all-time caches)."
   },
   {
    "page": "1nt",
@@ -596,14 +596,14 @@
    "lead": "Role+, FACEIT, ARK Rating",
    "verdict": "fixed",
    "file": "layouts/shortcodes/esea.html:1001",
-   "note": "The scouting roster showed the season ARK Rating with no forecast number: career RWA added right after it, the owner's order."
+   "note": "The scouting roster showed the season ARK Rating with no forecast number: career ARKRWA added right after it, the owner's order."
   },
   {
    "page": "1nt",
    "tab": "match (win chance, matchups)",
    "ctx": "P",
    "sort": "",
-   "lead": "win chance on FACEIT logit + RWA gap",
+   "lead": "win chance on FACEIT logit + ARKRWA gap",
    "verdict": "ok",
    "file": "layouts/shortcodes/esea.html:817",
    "note": ""
@@ -613,7 +613,7 @@
    "tab": "results (box scores, season card)",
    "ctx": "D",
    "sort": "ARK Rating",
-   "lead": "ARK Rating, RWA",
+   "lead": "ARK Rating, ARKRWA",
    "verdict": "ok",
    "file": "layouts/shortcodes/n1season.html:104",
    "note": ""
@@ -623,7 +623,7 @@
    "tab": "standings (rankings, player rankings)",
    "ctx": "D",
    "sort": "world rank; season ARK Rating",
-   "lead": "ARK, season RWA",
+   "lead": "ARK, season ARKRWA",
    "verdict": "ok",
    "file": "layouts/shortcodes/esea.html:1307",
    "note": "headSeason in data/esea_rwa.json is ark."
@@ -633,10 +633,10 @@
    "tab": "scouting",
    "ctx": "P",
    "sort": "date",
-   "lead": "World, Std, FACEIT, ARK, RWA, 1NT win %",
+   "lead": "World, Std, FACEIT, ARK, ARKRWA, 1NT win %",
    "verdict": "ok",
    "file": "layouts/shortcodes/n1.html:254",
-   "note": "ARK ahead of RWA on a forecast table is the owner's settled order."
+   "note": "ARK ahead of ARKRWA on a forecast table is the owner's settled order."
   },
   {
    "page": "1nt",
@@ -646,14 +646,14 @@
    "lead": "player cards, FACEIT elo",
    "verdict": "ok",
    "file": "layouts/shortcodes/esea.html:1407",
-   "note": "Read for stars and lead labels only (no stars; ARK ahead of RWA on the cards, gfx.js:4062)."
+   "note": "Read for stars and lead labels only (no stars; ARK ahead of ARKRWA on the cards, gfx.js:4062)."
   },
   {
    "page": "1nt",
    "tab": "stats (form, season stats, trends)",
    "ctx": "D",
    "sort": "ARK Rating",
-   "lead": "ARK, RWA, plus stats",
+   "lead": "ARK, ARKRWA, plus stats",
    "verdict": "ok",
    "file": "layouts/shortcodes/esea.html:344",
    "note": ""
@@ -673,17 +673,17 @@
    "tab": "seasons / form / milestones",
    "ctx": "D",
    "sort": "season",
-   "lead": "ARK, RWA, RAA",
+   "lead": "ARK, ARKRWA, RAA",
    "verdict": "ok",
    "file": "layouts/shortcodes/n1.html:339",
-   "note": "RAA, the count, is built on season RWA while the rate that leads is ARK Rating; there is no count on ARK Rating."
+   "note": "RAA, the count, is built on season ARKRWA while the rate that leads is ARK Rating; there is no count on ARK Rating."
   },
   {
    "page": "1nt",
    "tab": "accolades (trophy case, mvps, division ranks)",
    "ctx": "D",
    "sort": "date",
-   "lead": "MVP on ARK Rating, ARK then RWA",
+   "lead": "MVP on ARK Rating, ARK then ARKRWA",
    "verdict": "ok",
    "file": "layouts/shortcodes/n1mvp.html:104",
    "note": ""
@@ -693,7 +693,7 @@
    "tab": "1NTERLYTICS (maps, economy, model)",
    "ctx": "P",
    "sort": "",
-   "lead": "career RWA, labelled",
+   "lead": "career ARKRWA, labelled",
    "verdict": "ok",
    "file": "layouts/shortcodes/esea.html:974",
    "note": ""
@@ -703,7 +703,7 @@
    "tab": "caster",
    "ctx": "P",
    "sort": "",
-   "lead": "ARK first, RWA beside it; win chance on RWA",
+   "lead": "ARK first, ARKRWA beside it; win chance on ARKRWA",
    "verdict": "ok",
    "file": "assets/js/cast.js",
    "note": "Owner's settled order."
@@ -713,7 +713,7 @@
    "tab": "stats > daily / pugs / splits / with 1NT",
    "ctx": "D",
    "sort": "day",
-   "lead": "Rating (ARK), RWA",
+   "lead": "Rating (ARK), ARKRWA",
    "verdict": "ok",
    "file": "layouts/shortcodes/esea.html:456",
    "note": "Counts pugs, as settled."
@@ -732,11 +732,11 @@
  "gfx": [
   {
    "builder": "build (table card)",
-   "mode": "RWA leaders",
+   "mode": "ARKRWA leaders",
    "ctx": "P",
-   "lead": "RWA, then Team, Age, Maps, RAR, xTV",
+   "lead": "ARKRWA, then Team, Age, Maps, RAR, xTV",
    "verdict": "ok",
-   "note": "sRWA is not on the card: eight columns already."
+   "note": "sARKRWA is not on the card: eight columns already."
   },
   {
    "builder": "build (table card)",
@@ -750,7 +750,7 @@
    "builder": "build (table card)",
    "mode": "transfer values",
    "ctx": "P",
-   "lead": "xTV, then RWA, OVR",
+   "lead": "xTV, then ARKRWA, OVR",
    "verdict": "ok",
    "note": ""
   },
@@ -758,7 +758,7 @@
    "builder": "build (table card)",
    "mode": "ARK Ranking",
    "ctx": "P",
-   "lead": "Tier, ARK, RWA, Elo, VRS",
+   "lead": "Tier, ARK, ARKRWA, Elo, VRS",
    "verdict": "ok",
    "note": ""
   },
@@ -766,7 +766,7 @@
    "builder": "buildCsTeam",
    "mode": "cs2-team",
    "ctx": "P",
-   "lead": "world rank plaque, ELO / ARK, team RWA, roster RWA or FACEIT elo",
+   "lead": "world rank plaque, ELO / ARK, team ARKRWA, roster ARKRWA or FACEIT elo",
    "verdict": "ok",
    "note": ""
   },
@@ -774,7 +774,7 @@
    "builder": "buildChart",
    "mode": "chart",
    "ctx": "D",
-   "lead": "RWA (year), rating dashed",
+   "lead": "ARKRWA (year), rating dashed",
    "verdict": "ok",
    "note": ""
   },
@@ -790,7 +790,7 @@
    "builder": "buildEseaBox / buildEseaMatch",
    "mode": "esea-box / esea-match",
    "ctx": "D",
-   "lead": "ARK Rating, RWA beside it",
+   "lead": "ARK Rating, ARKRWA beside it",
    "verdict": "ok",
    "note": "gfx.js:3433."
   },
@@ -798,7 +798,7 @@
    "builder": "buildDaily",
    "mode": "lz-daily",
    "ctx": "D",
-   "lead": "RATING (ARK), RWA",
+   "lead": "RATING (ARK), ARKRWA",
    "verdict": "ok",
    "note": "gfx.js:3670."
   },
@@ -806,7 +806,7 @@
    "builder": "buildEseaSeason / buildEseaSummary",
    "mode": "esea-summary",
    "ctx": "D",
-   "lead": "ARK, RWA",
+   "lead": "ARK, ARKRWA",
    "verdict": "ok",
    "note": "gfx.js:4002."
   },
@@ -814,7 +814,7 @@
    "builder": "buildFan",
    "mode": "esea-fan",
    "ctx": "P",
-   "lead": "FACEIT, ARK, career RWA",
+   "lead": "FACEIT, ARK, career ARKRWA",
    "verdict": "ok",
    "note": "Owner's order on the match day card."
   },
@@ -830,7 +830,7 @@
  "tests": [
   {
    "key": "cs2_pro_stats_one_map",
-   "what": "stat line against the map RWA on one map",
+   "what": "stat line against the map ARKRWA on one map",
    "target": "R2 of a map round share from the two fives, by month",
    "split": "tune Jul 2024 - Jun 2025, held Jul 2025 - Oct 2026, t by month",
    "before": 0.9281,
@@ -842,7 +842,7 @@
   },
   {
    "key": "cs2_pro_ark_heldhalf",
-   "what": "ARK form (stat line + outcome credit, no opponents) against season RWA",
+   "what": "ARK form (stat line + outcome credit, no opponents) against season ARKRWA",
    "target": "held-out-half describe R2 by month",
    "split": "tune Jul 2024 - Jun 2025, held Jul 2025 - Oct 2026, t by month",
    "before": 0.1125,
@@ -854,7 +854,7 @@
   },
   {
    "key": "cs2_pro_stats_heldhalf",
-   "what": "stat line alone against season RWA",
+   "what": "stat line alone against season ARKRWA",
    "target": "held-out-half describe R2 by month",
    "split": "tune Jul 2024 - Jun 2025, held Jul 2025 - Oct 2026, t by month",
    "before": 0.1125,
@@ -866,7 +866,7 @@
   },
   {
    "key": "cs2_pro_srwa_in_heldhalf",
-   "what": "season RWA with opponents solved inside the window against season RWA",
+   "what": "season ARKRWA with opponents solved inside the window against season ARKRWA",
    "target": "held-out-half describe R2 by month",
    "split": "tune Jul 2024 - Jun 2025, held Jul 2025 - Oct 2026, t by month",
    "before": 0.1125,
@@ -878,7 +878,7 @@
   },
   {
    "key": "cs2_pro_srwa_in0_heldhalf",
-   "what": "the same without the tier lift against season RWA",
+   "what": "the same without the tier lift against season ARKRWA",
    "target": "held-out-half describe R2 by month",
    "split": "tune Jul 2024 - Jun 2025, held Jul 2025 - Oct 2026, t by month",
    "before": 0.1125,
@@ -890,7 +890,7 @@
   },
   {
    "key": "cs2_pro_ark_team_year",
-   "what": "ARK form against season RWA on team-years (reported with test 2, not a pass rule on its own)",
+   "what": "ARK form against season ARKRWA on team-years (reported with test 2, not a pass rule on its own)",
    "target": "r of a team's players' mean with its year round share, 857 team-years",
    "split": "2024, 2025, 2026 to Nov 10; bootstrap over teams",
    "before": 0.5653,
@@ -902,7 +902,7 @@
   },
   {
    "key": "ovr_tennis_cs2_ideas (CS2 half)",
-   "what": "season RWA, sample shrink, age, S / A share, and teammates' rating beside the RWA rating in OVR",
+   "what": "season ARKRWA, sample shrink, age, S / A share, and teammates' rating beside the ARKRWA rating in OVR",
    "target": "next 182 days' value",
    "split": "registered in prereg.md family P",
    "before": null,
@@ -923,16 +923,16 @@
    "ar": "players",
    "kind": "retest",
    "how": "hand",
-   "was": "Dec 17: on 857 team-years the players' mean read r .936 against the team's round share, compared to .565 for season RWA (schedule adjusted .939 against .688); on the held-out half of a month's maps it read R2 .044 against .113 (t -12.91), and the stat line on one map tied the map RWA (.925 against .928, t -1.79). No pro page shows a map or a one-team season line, so nothing shipped",
+   "was": "Dec 17: on 857 team-years the players' mean read r .936 against the team's round share, compared to .565 for season ARKRWA (schedule adjusted .939 against .688); on the held-out half of a month's maps it read R2 .044 against .113 (t -12.91), and the stat line on one map tied the map ARKRWA (.925 against .928, t -1.79). No pro page shows a map or a one-team season line, so nothing shipped",
    "due": "2027-06-01",
    "est": 1,
    "trigger": "a pro box score, series line, or one-team season table is built",
-   "gate": "scripts/research/arkmetrics_dec17/cs2/prereg.md family D, test 1 on that surface's rows: higher one-map R2 than the map RWA at t by month >= 2",
+   "gate": "scripts/research/arkmetrics_dec17/cs2/prereg.md family D, test 1 on that surface's rows: higher one-map R2 than the map ARKRWA at t by month >= 2",
    "run_hint": "python3 scripts/research/arkmetrics_dec17/cs2/describe.py"
   },
   {
    "key": "cs2_srwa_in_window",
-   "t": "Pro CS2 season RWA with the opposing five's credit solved inside the window",
+   "t": "Pro CS2 season ARKRWA with the opposing five's credit solved inside the window",
    "sp": [
     "CS2"
    ],
@@ -948,30 +948,30 @@
   }
  ],
  "terms": {
-  "sRWA": {
-   "n": "Season RWA",
-   "d": "His RWA over the last year's maps alone, with no recency weight and no shrink.",
+  "sARKRWA": {
+   "n": "Season ARKRWA",
+   "d": "His ARKRWA over the last year's maps alone, with no recency weight and no shrink.",
    "only": [
     "counter-strike"
    ],
-   "g": "RWA (CS2)"
+   "g": "ARKRWA (CS2)"
   }
  },
  "bysport_links": [],
  "claude_md": [
-  "- Pro CS2 descriptive rating (Dec 17, `scripts/research/arkmetrics_dec17/cs2/`, `prereg.md` first): the ESEA ARK Rating's form on pro box lines (stat line + outcome credit, no opponents) lost to season RWA on the board's test (held-out half R2 .113 against .044, t -12.9) and won on team-years (r .936 against .565), so season RWA stays the pro descriptive rate and the ARK form waits on a one-team surface (retest `cs2_ark_pro_surface`). Opponents solved inside the window failed (.1125 to .0997, t -3.85; retest `cs2_srwa_in_window`).",
-  "- RWA leaders shows season RWA as `sRWA` beside RAR (`srwa` / `rd` on the rows of data/cs2_players.json, drawn only when the rows carry it); the 1NT preview's opponent roster shows career RWA right after the ARK Rating."
+  "- Pro CS2 descriptive rating (Dec 17, `scripts/research/arkmetrics_dec17/cs2/`, `prereg.md` first): the ESEA ARK Rating's form on pro box lines (stat line + outcome credit, no opponents) lost to season ARKRWA on the board's test (held-out half R2 .113 against .044, t -12.9) and won on team-years (r .936 against .565), so season ARKRWA stays the pro descriptive rate and the ARK form waits on a one-team surface (retest `cs2_ark_pro_surface`). Opponents solved inside the window failed (.1125 to .0997, t -3.85; retest `cs2_srwa_in_window`).",
+  "- ARKRWA leaders shows season ARKRWA as `sARKRWA` beside RAR (`srwa` / `rd` on the rows of data/cs2_players.json, drawn only when the rows carry it); the 1NT preview's opponent roster shows career ARKRWA right after the ARK Rating."
  ],
  "rules_md": [
-  "CS2 pro: describe = season RWA (sRWA, the year's maps alone) and RAR, predict = the RWA rating, teams = ARK Ranking; the ARK Rating's form is the pick only where one team is described on its own (ESEA pages; no pro surface yet)."
+  "CS2 pro: describe = season ARKRWA (sARKRWA, the year's maps alone) and RAR, predict = the ARKRWA rating, teams = ARK Ranking; the ARK Rating's form is the pick only where one team is described on its own (ESEA pages; no pro surface yet)."
  ],
  "arklog": [
   "ARKLOG: failed · held-out-half R² .113 to .044 · t = -12.9"
  ],
  "outline": [
-  "I asked whether pro CS2 should get its own descriptive rating like the ARK Rating on the ESEA pages, and the answer depended on the test. On a team's own year the stat line plus the outcome credit followed its round share at r .936, compared to .565 for season RWA, but on the test the pro board needs, where one half of a month's maps has to describe the other half across every tier, it read .044 against .113 (t = -12.9).",
-  "Season RWA stays, and the player board now shows it as sRWA beside RAR, so the count has its rate on the same table.",
-  "Season RWA still reads its opponents through the rating, which is built on every map since 2024. Solving the opponents inside the year lost on the held-out half (.1125 to .0997, t = -3.85), so I left it."
+  "I asked whether pro CS2 should get its own descriptive rating like the ARK Rating on the ESEA pages, and the answer depended on the test. On a team's own year the stat line plus the outcome credit followed its round share at r .936, compared to .565 for season ARKRWA, but on the test the pro board needs, where one half of a month's maps has to describe the other half across every tier, it read .044 against .113 (t = -12.9).",
+  "Season ARKRWA stays, and the player board now shows it as sARKRWA beside RAR, so the count has its rate on the same table.",
+  "Season ARKRWA still reads its opponents through the rating, which is built on every map since 2024. Solving the opponents inside the year lost on the held-out half (.1125 to .0997, t = -3.85), so I left it."
  ],
  "analogues": [
   {
@@ -981,7 +981,7 @@
     "soccer",
     "CBB"
    ],
-   "how": "Tennis rPA against PA and SV across tour levels, soccer SVAR across leagues, and CBB VORX across conference levels: score a season number on one half of the schedule against the other half, and on the team's own season, before it leads a board that mixes levels."
+   "how": "Tennis rPA against PA and ARKSV across tour levels, soccer ARKSVAR across leagues, and CBB VORA across conference levels: score a season number on one half of the schedule against the other half, and on the team's own season, before it leads a board that mixes levels."
   },
   {
    "test": "opponent credit solved inside the season instead of read from a multi-season rating",
@@ -990,20 +990,20 @@
     "NHL",
     "soccer"
    ],
-   "how": "Any season value that credits opponents at a rating built on earlier seasons (tennis SV by level, soccer league strength): solve the opponents on the season's own results and run the held-out-half test."
+   "how": "Any season value that credits opponents at a rating built on earlier seasons (tennis ARKSV by level, soccer league strength): solve the opponents on the season's own results and run the held-out-half test."
   }
  ],
  "rerun": [
-  "python3 scripts/cs2_players.py && python3 scripts/board_moves.py cs2 (cs2.yml runs both): writes srwa and rd on the board rows; the sRWA column appears with that run. data/cs2_players.json was not committed here.",
-  "python3 scripts/library_glossary.py && python3 scripts/library_build.py: reads research/library_adds/arkm_cs2.json (four lines appended to RWA (CS2)); then python3 scripts/check_terms.py after the sRWA term is in data/terms.json."
+  "python3 scripts/cs2_players.py && python3 scripts/board_moves.py cs2 (cs2.yml runs both): writes srwa and rd on the board rows; the sARKRWA column appears with that run. data/cs2_players.json was not committed here.",
+  "python3 scripts/library_glossary.py && python3 scripts/library_build.py: reads research/library_adds/arkm_cs2.json (four lines appended to ARKRWA (CS2)); then python3 scripts/check_terms.py after the sARKRWA term is in data/terms.json."
  ],
  "for_noah": [
-  "Name: the new column is labelled sRWA (season RWA, the glossary's own phrase); the charts call the same number RWA (year).",
-  "RWA leaders is sorted by the rating, and its only sibling tab (overall) is a map of the same rating, so pro CS2 has no board that opens on the season number. One line makes the board open on sRWA (sort .board \"srwa\" \"desc\" and the bold cell in cs2prow.html), but the weekly ± column and rk are built on the rating, so I left the order as it is.",
-  "Season RWA credits opponents at their rating, which reads every map since 2024. The season-only form costs R2 .1125 to .0997 on the held-out half and moves a 1,000-round player .22 on average. It failed its registered rule, so it did not ship; the season-only rule may still want it.",
+  "Name: the new column is labelled sARKRWA (season ARKRWA, the glossary's own phrase); the charts call the same number ARKRWA (year).",
+  "ARKRWA leaders is sorted by the rating, and its only sibling tab (overall) is a map of the same rating, so pro CS2 has no board that opens on the season number. One line makes the board open on sARKRWA (sort .board \"srwa\" \"desc\" and the bold cell in cs2prow.html), but the weekly ± column and rk are built on the rating, so I left the order as it is.",
+  "Season ARKRWA credits opponents at their rating, which reads every map since 2024. The season-only form costs R2 .1125 to .0997 on the held-out half and moves a 1,000-round player .22 on average. It failed its registered rule, so it did not ship; the season-only rule may still want it.",
   "A pro ARK Rating would lead a pro box score or team-season table if one is ever built (team-year r .936 against .565). Proposed label: ARK Rating, the same as ESEA.",
   "1nt_all_time.exe leads with Rating 1.0 because FACEIT lifetime stats lack the ARK inputs. A league-career ARK Rating from data/esea_rwa.json could sit ahead of it.",
-  "On 1NT the season count (RAA) is built on RWA while the rate that leads is ARK Rating.",
+  "On 1NT the season count (RAA) is built on ARKRWA while the rate that leads is ARK Rating.",
   "The CS2 half of retest ovr_tennis_cs2_ideas is written up as family P in prereg.md and was not run for time.",
   "No T side / CT side split exists for players: bo3.gg's box lines are whole-map. The rounds tab has it for teams."
  ]

@@ -54,7 +54,7 @@ def nhl_draft():
 
 def nhl_players(K):
     """returning skaters (a line in season S-1): season S descriptive goals a 60 over average (go + gd) against the
-    S-1 file's projected HPM, the rate rv prices them at. Young = drafted within K seasons"""
+    S-1 file's projected ARKHPM, the rate rv prices them at. Young = drafted within K seasons"""
     D = nhl_draft()
     W = {}
     for S in range(2009, 2027):
@@ -77,7 +77,7 @@ def nhl_players(K):
 
 
 def nhl_offsets(K, form):
-    """walk forward: residual (season S rate - projected HPM) on young / young x grade (or slot), TOI-weighted, fit on
+    """walk forward: residual (season S rate - projected ARKHPM) on young / young x grade (or slot), TOI-weighted, fit on
     seasons before S. Returns the player test and S -> {id: offset} for every graded player drafted within K"""
     A, ids = nhl_players(K)
     S, res, w, yg, gfv, gsl, gk, age, low = (A[:, j] for j in range(9))
@@ -137,7 +137,7 @@ def nhl_offsets(K, form):
 
 
 def nhl_games_test(off, label):
-    """rv with each returning young skater's projected HPM moved by his offset; LL on nhl_games' walk, gate as
+    """rv with each returning young skater's projected ARKHPM moved by his offset; LL on nhl_games' walk, gate as
     nhl_games.passes (tune t >= 1.5, held > -1, lined and all games)"""
     import nhl_games as G
     F = json.load(open(G.FIT))
@@ -196,9 +196,9 @@ def nhl(only=None):
             res['games'][lab] = nhl_games_test(off, lab)
             save('nhl', res)
         return
-    res = {'note': 'NHL rv (lineup value): returning skaters priced at the S-1 projected HPM, which has no age or '
+    res = {'note': 'NHL rv (lineup value): returning skaters priced at the S-1 projected ARKHPM, which has no age or '
                    'development term. Young = drafted within K seasons; offset = walk-forward fit of (season rate - '
-                   'projected HPM) on young / young x draft grade (or -log pick). Player t: TOI-weighted paired squared '
+                   'projected ARKHPM) on young / young x draft grade (or -log pick). Player t: TOI-weighted paired squared '
                    'error vs intercept only (negative helps). Games: tHelps > 0 helps (nhl_games gate: tune >= 1.5, held > -1)',
            'players': {}, 'games': {}}
     for K in (3, 5):

@@ -1,4 +1,4 @@
-"""VORX on the box blend (xpm) vs on rARKPM (txpm, team-adjusted). Team VORX share = sum of value x 5 x MP / team MP;
+"""VORA on the box blend (xpm) vs on rARKPM (txpm, team-adjusted). Team VORA share = sum of value x 5 x MP / team MP;
 target team W% same season and next season (minutes of the next season's roster, as nba_pxpm_research team test).
 Writes data/nba_vorx_research.json. Nov 24 2026: ships txpm (same-season R2 up, next season a tie)."""
 import sys, json, numpy as np

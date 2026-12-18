@@ -2,7 +2,7 @@
  "nba": {
   "n": 838,
   "drafts": "2009-2022",
-  "unit": "VORX, the four seasons after the draft",
+  "unit": "VORA, the four seasons after the draft",
   "maeCurve": 2.955,
   "maeRound": 3.137,
   "t": -3.32,
@@ -591,5 +591,5 @@
    0.447
   ]
  },
- "note": "Draft pick value by slot for the pro team builder: what a pick at overall slot p has returned in the league's value unit\nover the player's cheap years (NBA VORX over the four seasons after the draft, NFL WAR over his first four seasons, NHL WAR\nover the seven seasons after the draft), 0 for a player who never played.\n\n    python3 scripts/research/pro_builder_nov28/pick_value.py [nba nfl nhl]   -> research/pro_pick_value.json\n\n  curve   v = a + b ln p + c (ln p)^2   (one fit across every slot)\n  round   the mean of the pick's round  (the baseline)\nHeld out one draft at a time: the curve ships when it beats the round mean on MAE with paired t <= -2. The table holds the\ncurve at every slot (the live builder prices it at the league's $ a win, less the slot's rookie pay above the minimum).\n\nSources: picks = scripts/nba_draft_picks.json (Basketball-Reference ids), nflverse draft_picks.csv (gsis ids), the NHL\nrecords draft API (NHL ids); values = static/data/nba-xpm, the NFL payroll panel (scripts/research/payrolls_nov28), static/data/nhl-war."
+ "note": "Draft pick value by slot for the pro team builder: what a pick at overall slot p has returned in the league's value unit\nover the player's cheap years (NBA VORA over the four seasons after the draft, NFL WAR over his first four seasons, NHL WAR\nover the seven seasons after the draft), 0 for a player who never played.\n\n    python3 scripts/research/pro_builder_nov28/pick_value.py [nba nfl nhl]   -> research/pro_pick_value.json\n\n  curve   v = a + b ln p + c (ln p)^2   (one fit across every slot)\n  round   the mean of the pick's round  (the baseline)\nHeld out one draft at a time: the curve ships when it beats the round mean on MAE with paired t <= -2. The table holds the\ncurve at every slot (the live builder prices it at the league's $ a win, less the slot's rookie pay above the minimum).\n\nSources: picks = scripts/nba_draft_picks.json (Basketball-Reference ids), nflverse draft_picks.csv (gsis ids), the NHL\nrecords draft API (NHL ids); values = static/data/nba-xpm, the NFL payroll panel (scripts/research/payrolls_nov28), static/data/nhl-war."
 }

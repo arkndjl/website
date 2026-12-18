@@ -59,7 +59,7 @@ AI_LINE = re.compile(r'\bA\.?I\b|\bLLMs?\b|\bClaude\b|Anthropic|ChatGPT|\bGPT\b|
 # the site section a row belongs to, by its title; first match wins, ARKBOARD when the title names a sport or a board
 SECTIONS = [
     ('LAURSEN_111', r'LAURSEN|\b111\b|laurlog|chat-box|mfplug|Valorant|Twitch'),
-    ('1NT', r'\b1NT\b|sticker|jersey|\bkits?\b|Road to Pro|Path to Pro|\bESEA\b(?!.*(ARK|RWA|prospect|board))'),
+    ('1NT', r'\b1NT\b|sticker|jersey|\bkits?\b|Road to Pro|Path to Pro|\bESEA\b(?!.*(ARK|ARKRWA|prospect|board))'),
     ('ST. CLAIRE', r'ST\. ?CLAIRE|\b(?-i:WAVE|Wave)\b|\bmusic\b|play count|SoundCloud'),
     ('ARKLIBRARY', r'ARKLIBRARY|\balbums?\b|Altarpiece'),
     ('site', r'tip/donate|Ko-fi|about/contact|\babout\b|main menu|\bmenu\b|social icons|\bhome ?page\b|\bhome\b|site search|'
@@ -78,7 +78,7 @@ def section_of(title, sports):
     board =bool(sports) or bool(re.search(r'ARKBOARD|ARKLIST|ARKRANKING|ARK Ranking|Predictions|Process|\bFV\b|\bpicks?\b|standings|'
                                              r'prospects?|recruit|mock|\bGFX\b', title, re.I))
     for k, p in SECTIONS:
-        if re.search(p, title, re.I) and not (k == 'site' and board) and not (k == '1NT' and re.search(r'\bCS2\b.*(ARK|RWA|prospect)', title)):
+        if re.search(p, title, re.I) and not (k == 'site' and board) and not (k == '1NT' and re.search(r'\bCS2\b.*(ARK|ARKRWA|prospect)', title)):
             return k
     return 'ARKBOARD'
 
@@ -93,7 +93,7 @@ AREAS = [  # (id = Process tab group, pattern); first match wins, title first
               r'playoff|futures|game control|coach pay|staff score|manager|all-time'),
     ('players', r'Draft%|Ret%|Return%|Transfer%|Xfer|breakout|next up|award|standouts?|backup|\bxGap\b|comps?\b|projection|'
                 r'\bDec%|D-1%|FBS%|G League|depth chart|lineups?|injur|landing|\blean'),
-    ('value', r'\bXPM\b|\bWAR\b|\bGAR\b|\bRWA\b|Stat\+|\bXV\b|\bNIL\b|\bSV\b|\bSVAR\b|VORX|\bxMV\b|\bxAAV\b|\bAV\b|value|'
+    ('value', r'\bXPM\b|\bWAR\b|\bGAR\b|\bRWA\b|Stat\+|\bXV\b|\bNIL\b|\bSV\b|\bSVAR\b|VORA|\bxMV\b|\bxAAV\b|\bAV\b|value|'
               r'\bBPM\b|\bEPA\b|replacement|\bWAA\b|NHLe|GSAx|p/90|metric'),
     ('data', r'fetch|source|workflow|cron|pipeline|refresh|quota|backup feed|name match|alias|freshness|stale|snapshot|'
              r'schedule|auto-update|deploy|build gate|search index|data sources'),

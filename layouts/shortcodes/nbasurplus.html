@@ -1,7 +1,7 @@
 {{- /* NBA contract value: every player under contract (static/data/nba-proj.json, built by scripts/nba_proj.py),
        rendered by the browser 50 to a page.
        {{< nbasurplus title="..." tab="..." >}}
-       Value = the minimum salary + projected VORX x the season's $ per win (league payroll above the minimum over league projected VORX);
+       Value = the minimum salary + projected VORA x the season's $ per win (league payroll above the minimum over league projected VORA);
        surplus = value - salary. Contract surplus sums every year left: ARKPM (proj) aged on the game model's curve, the
        same minutes, $ per win grown with the cap; a player option counts only when it costs the team (he opts in when
        paid over his value), a team option only when it pays. Every number is a column; a header click on Contract or Surplus ranks the board by it (RK follows; Contract again = most overpaid first), Contract by default (no stat toggles, Nov 28 2026). Filters ride
@@ -33,10 +33,10 @@
         <th data-sort="sur" data-num class="c-sur" title="surplus this season, $M: value minus salary">Surplus</th>
         <th data-sort="ny" data-num class="nbaxpm__ph" title="years left including this one; P = player option, T = team option">Yrs</th>
         <th data-sort="sal" data-num class="cfb__g nbaxpm__ph" title="salary this season, $M (Basketball-Reference)">Salary</th>
-        <th data-sort="val" data-num class="nbaxpm__ph" title="value this season, $M: minimum salary + projected VORX x $ per win">Value</th>
-        <th data-sort="xa" data-num class="nbaxpm__ph" title="xAAV, $M: the AAV he would sign for as a free agent now, from position, age, years in the league and last full season's ARKPM, VORX, minutes and points, at this season's cap (25/30/35% max by years in the league)">xAAV</th>
+        <th data-sort="val" data-num class="nbaxpm__ph" title="value this season, $M: minimum salary + projected VORA x $ per win">Value</th>
+        <th data-sort="xa" data-num class="nbaxpm__ph" title="xAAV, $M: the AAV he would sign for as a free agent now, from position, age, years in the league and last full season's ARKPM, VORA, minutes and points, at this season's cap (25/30/35% max by years in the league)">xAAV</th>
         <th data-sort="pxpm" data-num class="nbaxpm__ph" title="ARKPM (proj): ARKPM to date blended with his preseason prior by minutes; below, the 80% range for his true level">ARKPM (proj)</th>
-        <th data-sort="pvorx" data-num class="nbaxpm__ph" title="projected VORX this season: VORX to date plus the rest of the season at ARKPM (proj), his minutes per game and his share of games last season">VORX</th>
+        <th data-sort="pvorx" data-num class="nbaxpm__ph" title="projected VORA this season: VORA to date plus the rest of the season at ARKPM (proj), his minutes per game and his share of games last season">VORA</th>
         <th data-sort="ovr" data-num class="nbaxpm__ph" title="OVR: overall 0-99 on pARKPM (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season">OVR</th>
       </tr></thead>
       <tbody></tbody>
@@ -113,7 +113,7 @@
     table.dataset.key = key;
     function k(c) { return c === key ? ' is-key' : ''; }
     // one fixed column order (no stat toggles, Nov 28 2026): contract surplus right after the name, then Pos, Team, Age, MP,
-    // this season's surplus, the contract, salary and value, then ARKPM (proj) and VORX (the board standard, Nov 23 2026)
+    // this season's surplus, the contract, salary and value, then ARKPM (proj) and VORA (the board standard, Nov 23 2026)
     var order = ['csur', 'pos', 'tm', 'age', 'mp', 'sur', 'ny', 'sal', 'val', 'xa', 'pxpm', 'pvorx', 'ovr'];
     var CELL = {
       pxpm: function (p) { return '<td class="cfb__num nbaxpm__ph">' + sg(p.pxpm) + '<span class="cfb__dim nbaxpm__od" title="80% range">' + p.lo.toFixed(1) + '–' + p.hi.toFixed(1) + '</span></td>'; },

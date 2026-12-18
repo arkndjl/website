@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""fGAR / fSV: soccer GAR and SV rebuilt from FotMob's season stat lists, the stand-in while Understat is down
+"""fGAR / fSV: soccer GAR and ARKSV rebuilt from FotMob's season stat lists, the stand-in while Understat is down
 (Understat's league endpoint has served a "come back soon" page since Nov 1 2026). data/soccer_fm_gar_fit.json.
 
     python3 scripts/soccer_fm_gar.py --fit      # fit on the finished seasons both sources cover (2020-21 on), write the fit
@@ -14,9 +14,9 @@ per team (xG for and against, goals for and against). What it does not have: who
 no on/off, no xG plus-minus and no xGBuildup, the part of GAR that splits a side's xG between its players.
 The stand-in: a ridge regression per position from FotMob's rates (a 90, relative to the league-season, shrunk toward
 the position mean by minutes like GAR's own rates) and the side's xG for and against a match to the player's Understat
-value a 90 (GAR's league-relative value, and SV's), fit on the seasons both sources cover. GAR's fit also reads the
+value a 90 (GAR's league-relative value, and ARKSV's), fit on the seasons both sources cover. GAR's fit also reads the
 player's own Understat value a 90 from the season before (GAR's plus-minus spans three seasons; the earlier seasons
-are complete on file). League strength and the replacement line are GAR's and SV's own.
+are complete on file). League strength and the replacement line are GAR's and ARKSV's own.
 Live (overlay): for a league whose Understat files trail the results (soccer_players.staleness), each player's rate
 is rate = w x his frozen Understat rate + (1 - w) x the FotMob estimate, w from the share of his minutes Understat saw
 (the fit's blend table, measured on past seasons frozen at a quarter, half and three quarters); totals = rate x
@@ -203,10 +203,10 @@ def features(tab, shrink=900):
 # ---------------------------------------------------------------- Understat side
 def us_season(S, F=None, FS=None, LS=None):
     """Understat's season file S as one row per (league, player): minutes, the league-relative GAR value a 90 (gv) and
-    SV value a 90 (sv_), and the lines to put back (league strength, replacement)"""
+    ARKSV value a 90 (sv_), and the lines to put back (league strength, replacement)"""
     import soccer_players as P
-    import soccer_sv as SV
-    F = F or P._fit(); FS = FS or SV._fit(); LS = LS or P.league_strength()
+    import soccer_sv as ARKSV
+    F = F or P._fit(); FS = FS or ARKSV._fit(); LS = LS or P.league_strength()
     d = json.load(open(os.path.join(P.SDIR, f'{S}.json')))
     agg = {}
     for o in d['players']:
@@ -307,8 +307,8 @@ def prior_of(us_prev, p, k=900):
 def dataset(seasons, raws=None, shrink=900):
     """training rows: FotMob features of season S joined to the Understat row (gv, sv_) and the prior (pv, pn)"""
     import soccer_players as P
-    import soccer_sv as SV
-    F, FS, LS = P._fit(), SV._fit(), P.league_strength()
+    import soccer_sv as ARKSV
+    F, FS, LS = P._fit(), ARKSV._fit(), P.league_strength()
     US = {S: us_season(S, F, FS, LS) for S in sorted(set(seasons) | {S - 1 for S in seasons})}
     out = []
     for S in seasons:
@@ -403,7 +403,7 @@ def _spread(o, delta):
 
 def overlay(S, out, stale, F, FS, LS):
     """the season file's rows (Understat's, as far as it got) moved onto FotMob for each league in `stale`
-    (soccer_players.staleness): minutes and counting stats to date, GAR and SV at the blended rate. Players Understat
+    (soccer_players.staleness): minutes and counting stats to date, GAR and ARKSV at the blended rate. Players Understat
     never saw are added (p = 'fm' + FotMob id). Returns {lg: {us, fm, n, new}} for the leagues moved; a league FotMob
     cannot serve stays as it was."""
     G = _fit()
@@ -506,14 +506,14 @@ def preview(S=None):
     """--overlay: the committed season file moved onto FotMob in place (a file already moved is left alone; the live
     run rebuilds from Understat's rows each time)"""
     import soccer_players as P
-    import soccer_sv as SV
+    import soccer_sv as ARKSV
     S = S or D.current_season()
     path = os.path.join(P.SDIR, f'{S}.json')
     d = json.load(open(path))
     if d.get('fmg') or not d.get('stale'):
         print('nothing to do:', 'already on FotMob' if d.get('fmg') else 'Understat in step')
         return
-    F, FS, LS = P._fit(), SV._fit(), P.league_strength()
+    F, FS, LS = P._fit(), ARKSV._fit(), P.league_strength()
     d['fmg'] = overlay(S, d['players'], d['stale'], F, FS, LS)
     P.finish(S, d['players'], S)
     d['games'] = max(o['mp'] for o in d['players'])

@@ -7,7 +7,7 @@
 Rows: every player-season S 2010-25 in static/data/nhl-war/<S>.json with 100+ minutes in S and in S+1.
 Target: WAR a 60 in S+1, weighted by S+1 minutes (the error is then WAR at his next-season minutes).
 Inputs at the end of S, by group (F / D / G):
-    pw   the live pWAR a 60: (HPM - replacement) / goals a win
+    pw   the live pWAR a 60: (ARKHPM - replacement) / goals a win
     pm   descriptive WAR a 60, Marcel over S, S-1, S-2 (1/.7/.5) with 1,600 minutes at the group mean (the 3Y input)
     A    age - 27, A^2
 Forms (pre-registered): live (pw as is), cal (a + b pw), both (a + b pw + c pm), bage (both + A + A^2).

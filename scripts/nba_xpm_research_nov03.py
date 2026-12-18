@@ -1,5 +1,5 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""NBA ARKPM / VORX staple audit (Nov 3 2026) -> data/nba_xpm_research_nov03.json. Research only.
+"""NBA ARKPM / VORA staple audit (Nov 3 2026) -> data/nba_xpm_research_nov03.json. Research only.
 
 Pre-registered (written before any run):
   C1  one DPM weight w (ARKPM = w DPM + (1-w) BPM, both sides), grid 0..1 by .1, picked on training seasons only
@@ -12,7 +12,7 @@ Pre-registered (written before any run):
   Score: per-season MSE of net (and of W% for C3), paired t over seasons new - base, seasons improved.
   Pass: t < 0 in both splits, Holm-corrected one-sided p < .05 over the 3 candidates (worse split), and a majority
   of seasons improved.
-  Audit (not a candidate): VORX constants (k, replacement r) refit same-season LOSO on the published files.
+  Audit (not a candidate): VORA constants (k, replacement r) refit same-season LOSO on the published files.
 
 Inputs: static/data/nba-xpm/<S>.json (values by bbref id), project files cbb/xpm players.csv (stints) + teams.csv.
   python3 scripts/nba_xpm_research_nov03.py
@@ -190,7 +190,7 @@ for k, v in res['candidates'].items():
     maj = all(int(v[sp]['improved'].split('/')[0]) * 2 > int(v[sp]['improved'].split('/')[1]) for sp in ('fwd', 'loso'))
     v['holm_p'] = holm[k]; v['pass'] = bool(holm[k] < .05 and maj and v['fwd']['t'] < 0 and v['loso']['t'] < 0)
 
-# Audit: VORX constants, same season (VORX is descriptive): W% = a + k x team sum((xpm - r) x mp) / team mp x 5 ... fit
+# Audit: VORA constants, same season (VORA is descriptive): W% = a + k x team sum((xpm - r) x mp) / team mp x 5 ... fit
 # k as W% per point of minutes-weighted team ARKPM; r from the intercept (a = .5 at league-average team).
 A = V.merge(ST[['year', 'pid', 'tm', 'mp']].rename(columns={'mp': 'smp'}), on=['year', 'pid'])
 A = A[A.xpm.notna()]

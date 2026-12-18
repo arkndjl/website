@@ -3,22 +3,22 @@
 {{- $qb := eq ($.Get "group") "qbs" -}}
 {{- with site.Data.cfb_season_value -}}
 {{- $rows := cond $qb .qbs .skill -}}
-{{- /* XV, the season's most descriptive number (metric audit Nov 24), sits beside SV once the rows carry it (as nflseason.html) */ -}}
+{{- /* ARKV, the season's most descriptive number (metric audit Nov 24), sits beside ARKSV once the rows carry it (as nflseason.html) */ -}}
 {{- $xv := false }}{{ range $rows }}{{ if isset . "xv" }}{{ $xv = true }}{{ end }}{{ end -}}
-{{- /* pSV/60 for running backs (runs only, Dec 17 2026): the column is drawn once a row carries it */ -}}
+{{- /* pARKSV/60 for running backs (runs only, Dec 17 2026): the column is drawn once a row carries it */ -}}
 {{- $psv := false }}{{ if not $qb }}{{ range $rows }}{{ if isset . "psv" }}{{ $psv = true }}{{ end }}{{ end }}{{ end -}}
-{{- $gfx := cond $qb (cond $xv "RK,QB,SV,XV,Team,Class,Plays,aEPA,EPA/play" "RK,QB,SV,Team,Class,Plays,aEPA,EPA/play") (cond $xv "RK,Player,SV,XV,Pos,Team,Class,Plays,aEPA" "RK,Player,SV,Pos,Team,Class,Plays,aEPA") -}}
-{{- $o := dict "title" ($.Get "title" | default (cond $qb "QB SV" "skill players")) "rerank" true "tab" ($.Get "tab") "gfxCols" $gfx "gfxDate" (printf "%v · %s" .season (lower ((time .asof).Format "Jan 2, 2006"))) "gfxMax" "32" -}}
+{{- $gfx := cond $qb (cond $xv "RK,QB,ARKSV,ARKV,Team,Class,Plays,aEPA,EPA/play" "RK,QB,ARKSV,Team,Class,Plays,aEPA,EPA/play") (cond $xv "RK,Player,ARKSV,ARKV,Pos,Team,Class,Plays,aEPA" "RK,Player,ARKSV,Pos,Team,Class,Plays,aEPA") -}}
+{{- $o := dict "title" ($.Get "title" | default (cond $qb "QB ARKSV" "skill players")) "rerank" true "tab" ($.Get "tab") "gfxCols" $gfx "gfxDate" (printf "%v · %s" .season (lower ((time .asof).Format "Jan 2, 2006"))) "gfxMax" "32" -}}
 {{- $o = merge $o (dict "filter" (cond $qb "Conf,Class" "Pos,Conf,Class")) -}}{{- /* the bar also runs the header sort */ -}}
 {{- partial "wintable-open.html" $o -}}
 <table class="cfb__table">
   <thead><tr>
-    {{- /* key first (SV), then team, conf, class, the sample (games, plays), the key's companions (aEPA, Pts, SVAR), WAR, the EPA line */}}
-    <th title="rank by SV within the filter">RK</th><th>{{ cond $qb "QB" "Player" }}</th>
+    {{- /* key first (ARKSV), then team, conf, class, the sample (games, plays), the key's companions (aEPA, Pts, ARKSVAR), WAR, the EPA line */}}
+    <th title="rank by ARKSV within the filter">RK</th><th>{{ cond $qb "QB" "Player" }}</th>
   {{- if $qb }}
-    <th title="SV (season value) = this season's points over replacement a game with 10+ plays: every dropback and QB run, EPA less the defense's EPA allowed a play of that kind over the league's (its other games, shrunk 300 plays), minus replacement (-0.074 a play: QBs past the 134 starters by volume, 2025). FBS games, this season only">SV</th>
+    <th title="ARKSV (season value) = this season's points over replacement a game with 10+ plays: every dropback and QB run, EPA less the defense's EPA allowed a play of that kind over the league's (its other games, shrunk 300 plays), minus replacement (-0.074 a play: QBs past the 134 starters by volume, 2025). FBS games, this season only">ARKSV</th>
   {{- else }}
-    <th title="SV (season value) = this season's points over replacement a game with a play: every run and target, EPA less the defense's EPA allowed a run / pass over the league's (RB; its other games, shrunk 300 plays), minus replacement (players past the starters by volume, 2025: RB 268, WR 402, TE 134). FBS games, this season only">SV</th>
+    <th title="ARKSV (season value) = this season's points over replacement a game with a play: every run and target, EPA less the defense's EPA allowed a run / pass over the league's (RB; its other games, shrunk 300 plays), minus replacement (players past the starters by volume, 2025: RB 268, WR 402, TE 134). FBS games, this season only">ARKSV</th>
     <th title="position group">Pos</th>
   {{- end }}
     <th>Team</th><th>Conf</th><th>Class</th>
@@ -30,16 +30,16 @@
     <th title="EPA a play (runs + targets), opponent-adjusted for RB">aEPA</th>
   {{- end }}
     <th title="this season's points over replacement, total">Pts</th>
-    <th title="SVAR = SV over replacement, season total, in wins: points / 53 a win (FBS: win % rises .0189 a point of margin a game, 12 games). FBS games, this season only">SVAR</th>
+    <th title="ARKSVAR = ARKSV over replacement, season total, in wins: points / 53 a win (FBS: win % rises .0189 a point of margin a game, 12 games). FBS games, this season only">ARKSVAR</th>
   {{- if $xv }}
-    <th title="XV = WAR with quality measured by the parts of the stat line that track winning, season to date (WAR leaders board). Held out, the season number that tracks team rating best">XV</th>
+    <th title="ARKV = WAR with quality measured by the parts of the stat line that track winning, season to date (WAR leaders board). Held out, the season number that tracks team rating best">ARKV</th>
   {{- end }}
     <th title="WAR, season to date (board)">WAR</th>
   {{- if $qb }}
-    <th title="pSV/60 = predictive SV: points over replacement a 60 plays over this season and the two before (play weights 1 / .7 / .5), shrunk to the QB mean with 650 plays; predicts next season's rate better than this season's alone (2016-25, t -11.7, 10 of 10 seasons)">pSV/60</th>
+    <th title="pARKSV/60 = predictive ARKSV: points over replacement a 60 plays over this season and the two before (play weights 1 / .7 / .5), shrunk to the QB mean with 650 plays; predicts next season's rate better than this season's alone (2016-25, t -11.7, 10 of 10 seasons)">pARKSV/60</th>
     <th title="EPA a play before the opponent adjustment">EPA/play</th>
   {{- else }}
-    {{- if $psv }}<th title="pSV/60 = predictive SV for running backs: points over replacement a 60 carries over this season and the two before (carry weights 1 / .7 / .5), shrunk to the RB mean with 300 carries; predicts next season's rushing rate better than this season's alone (2016-25, t -9.7, 10 of 10 seasons). It counts runs only, and receivers have none until target data covers three seasons">pSV/60</th>{{ end }}
+    {{- if $psv }}<th title="pARKSV/60 = predictive ARKSV for running backs: points over replacement a 60 carries over this season and the two before (carry weights 1 / .7 / .5), shrunk to the RB mean with 300 carries; predicts next season's rushing rate better than this season's alone (2016-25, t -9.7, 10 of 10 seasons). It counts runs only, and receivers have none until target data covers three seasons">pARKSV/60</th>{{ end }}
     <th title="EPA a run">EPA/run</th><th title="EPA a target">EPA/tgt</th>
   {{- end }}
   </tr></thead>

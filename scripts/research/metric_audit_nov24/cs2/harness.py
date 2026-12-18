@@ -31,18 +31,18 @@ def values(mo, excl_half=None):
     yr = (M.d >= Tb - 365) & (M.d < Tb)
     if er is not None: yr = yr & ~er
     out, rr = {}, None
-    v, rr = C.wmean(M, c5 + p['opp'] * opp, win); out['season RWA'] = v + lift
-    v, _ = C.wmean(M, c0 + p['opp'] * opp, win); out['box RWA (pm 0)'] = v + lift
-    out['RWA rating'] = th
-    board = {'RWA rating': th}
+    v, rr = C.wmean(M, c5 + p['opp'] * opp, win); out['season ARKRWA'] = v + lift
+    v, _ = C.wmean(M, c0 + p['opp'] * opp, win); out['box ARKRWA (pm 0)'] = v + lift
+    out['ARKRWA rating'] = th
+    board = {'ARKRWA rating': th}
     for k in PUB:
         out[k], _ = C.wmean(M, M.pub[k], win)
         board[k], _ = C.wmean(M, M.pub[k], yr, lo=300)
-    board['season RWA'] = out['season RWA']; board['box RWA (pm 0)'] = out['box RWA (pm 0)']
+    board['season ARKRWA'] = out['season ARKRWA']; board['box ARKRWA (pm 0)'] = out['box ARKRWA (pm 0)']
     return out, board, rr
 
 
-METRICS = ['RWA rating', 'season RWA', 'box RWA (pm 0)'] + PUB
+METRICS = ['ARKRWA rating', 'season ARKRWA', 'box ARKRWA (pm 0)'] + PUB
 desc_in, desc_ho = defaultdict(dict), defaultdict(dict)   # metric -> month -> (x, y)
 V, B, RR = {}, {}, {}
 for mo in MO:
@@ -57,11 +57,11 @@ for mo in MO:
         for k in METRICS:
             x, y = C.mapxy(M, vh[k], gh); hx[k][0].append(x); hx[k][1].append(y)
     for k in METRICS: desc_ho[k][mo] = (np.concatenate(hx[k][0]), np.concatenate(hx[k][1]))
-    print(mo, len(gi), {k: round(C.r2(*desc_ho[k][mo]), 3) for k in ('season RWA', 'RWA rating', 'bo3.gg rating')}, flush=True)
+    print(mo, len(gi), {k: round(C.r2(*desc_ho[k][mo]), 3) for k in ('season ARKRWA', 'ARKRWA rating', 'bo3.gg rating')}, flush=True)
 
 pairs = MO[:-1]
 pred_m, pred_b, pr_own, pr_val = defaultdict(dict), defaultdict(dict), defaultdict(dict), defaultdict(dict)
-FAM = {'RWA rating': 'season RWA'}
+FAM = {'ARKRWA rating': 'season ARKRWA'}
 for mo, mo1 in zip(MO[:-1], MO[1:]):
     gi = np.where((M.gd >= C.T0(mo1)) & (M.gd < C.T1(mo1)))[0]
     r0, r1 = RR[mo], RR[mo1]; ok = (r0 >= 100) & (r1 >= 100)
@@ -69,7 +69,7 @@ for mo, mo1 in zip(MO[:-1], MO[1:]):
         pred_m[k][mo] = C.mapxy(M, V[mo][k], gi)
         pred_b[k][mo] = C.mapxy(M, B[mo][k], gi)
         pr_own[k][mo] = (B[mo][k][ok], V[mo1][FAM.get(k, k)][ok], r1[ok])
-        pr_val[k][mo] = (B[mo][k][ok], V[mo1]['box RWA (pm 0)'][ok], r1[ok])
+        pr_val[k][mo] = (B[mo][k][ok], V[mo1]['box ARKRWA (pm 0)'][ok], r1[ok])
 
 rng = np.random.default_rng(0)
 
@@ -87,8 +87,8 @@ def ci(f, d, keys, B_=1000):
     return [round(float(np.percentile(s, 5)), 3), round(float(np.percentile(s, 95)), 3)]
 
 
-res = {'months': MO, 'pairs': pairs, 'nMapsDescribe': int(sum(len(desc_in['season RWA'][m][0]) for m in MO)),
-       'nMapsPredict': int(sum(len(pred_b['season RWA'][m][0]) for m in pairs)), 'metrics': {}}
+res = {'months': MO, 'pairs': pairs, 'nMapsDescribe': int(sum(len(desc_in['season ARKRWA'][m][0]) for m in MO)),
+       'nMapsPredict': int(sum(len(pred_b['season ARKRWA'][m][0]) for m in pairs)), 'metrics': {}}
 for k in METRICS:
     res['metrics'][k] = {
         'describeIn': round(pooled(desc_in[k], MO), 4), 'describeInCI': ci(pooled, desc_in[k], MO),
@@ -109,8 +109,8 @@ def bym(d, keys): return np.array([C.r2(*d[m]) for m in keys])
 
 cmp = {}
 for k in METRICS:
-    cmp[k] = {'describeHeld_vs_seasonRWA_t': round(C.tby(bym(desc_ho[k], MO) - bym(desc_ho['season RWA'], MO)), 2),
-              'predictBoard_vs_RWArating_t': round(C.tby(bym(pred_b[k], pairs) - bym(pred_b['RWA rating'], pairs)), 2)}
+    cmp[k] = {'describeHeld_vs_seasonRWA_t': round(C.tby(bym(desc_ho[k], MO) - bym(desc_ho['season ARKRWA'], MO)), 2),
+              'predictBoard_vs_RWArating_t': round(C.tby(bym(pred_b[k], pairs) - bym(pred_b['ARKRWA rating'], pairs)), 2)}
 res['vsOurs'] = cmp
 print(json.dumps(cmp, indent=0))
 Path(__file__).with_name('harness.json').write_text(json.dumps(res, indent=1))

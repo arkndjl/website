@@ -19,8 +19,8 @@ from tennis_data import is_qual  # noqa: E402
 import passes as B  # noqa: E402  (the Nov 24 pass: load_rows, half_of, scorable, snapshot)
 
 OUT = os.path.join(SCRIPTS, '.cache', 'tennis', 'arkm_dec17')
-H = M.PA_H               # the side numbers decay like pPA
-KS = M.PA_K / 2          # a side's shrink: half of pPA's 300 points (a match is about half serve points)
+H = M.PA_H               # the side numbers decay like pARKPA
+KS = M.PA_K / 2          # a side's shrink: half of pARKPA's 300 points (a match is about half serve points)
 
 
 def side_snapshot(m, side, sq, year, snap):
@@ -57,7 +57,7 @@ def run(mode):
     e538 = {}
     snaps, matches = {}, []
     cur, ss = None, {}
-    side, sq = {}, {}          # pid -> [serve PA, serve pts, return PA, return pts, day] decayed; pid -> 52-week queue
+    side, sq = {}, {}          # pid -> [serve ARKPA, serve pts, return ARKPA, return pts, day] decayed; pid -> 52-week queue
     t0 = time.time()
     for i, r in enumerate(rows):
         y = r[0] // 10000

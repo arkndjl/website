@@ -18,10 +18,10 @@ the market's (mkt, no vig) beside it.
 
 Two views a sport (Noah, Nov 20 2026): "races" = predictive (who the voters will pick, above); "conv" = conviction (who
 leads the award's pool on this season's value alone: P(lead), no voter model and no market; lead()). Noah, Nov 20:
-conviction rests on SV / SVAR, nothing that leans on other seasons. So its draws run the games left at this season's
-own rates (SEASON_ONLY: no last-season blend, no shrunk or predictive rate), and football's pools are the SV boards
-(war_lead: SVAR by position; covers awards whose voter model failed, leaves out positions with no SV). Soccer's pool
-is the season's best by SVAR (scripts/soccer_sv.py: GAR rebuilt from this season alone), run out at this season's rate
+conviction rests on ARKSV / ARKSVAR, nothing that leans on other seasons. So its draws run the games left at this season's
+own rates (SEASON_ONLY: no last-season blend, no shrunk or predictive rate), and football's pools are the ARKSV boards
+(war_lead: ARKSVAR by position; covers awards whose voter model failed, leaves out positions with no ARKSV). Soccer's pool
+is the season's best by ARKSVAR (scripts/soccer_sv.py: GAR rebuilt from this season alone), run out at this season's rate
 a match. Stdlib only."""
 import datetime as dt, json, math, os, random, re, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -473,9 +473,9 @@ def nba_races(fit, rng, cands, teams, conf, G=82, min_g=65, sims=SIMS, coy=()):
                 'd_mpg': mp / max(gf, 1) - c.get('mpg0', 0)}
 
     for aw, pool_f, elig, show in (
-            ('mvp', lambda c: c['mpg'] >= 20, True, [('rvorx', 'VORX', '%.1f'), ('ppg', 'PPG', '%.1f'), ('wp', 'W%', 'pct'), ('gfrac', 'G', 'g82')]),
+            ('mvp', lambda c: c['mpg'] >= 20, True, [('rvorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('wp', 'W%', 'pct'), ('gfrac', 'G', 'g82')]),
             ('dpoy', lambda c: c['mpg'] >= 20, True, [('rdxpm', 'D-ARKPM', '%+.1f'), ('stocks', 'STL+BLK', '%.1f'), ('rpg', 'RPG', '%.1f'), ('wp', 'W%', 'pct')]),
-            ('roy', lambda c: c['rookie'] and c['mpg'] >= 10, False, [('rvorx', 'VORX', '%.1f'), ('ppg', 'PPG', '%.1f'), ('mpg', 'MPG', '%.1f'), ('wp', 'W%', 'pct')])):
+            ('roy', lambda c: c['rookie'] and c['mpg'] >= 10, False, [('rvorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('mpg', 'MPG', '%.1f'), ('wp', 'W%', 'pct')])):
         spec = fit.get(aw)
         if not spec or not spec['test'].get('pass'): continue
         pool = [c for c in cands if pool_f(c)]
@@ -492,23 +492,23 @@ def nba_races(fit, rng, cands, teams, conf, G=82, min_g=65, sims=SIMS, coy=()):
     if spec and spec['test'].get('pass'):
         dr = lambda c, td, rng: draw(c, td, rng, True)
         dr.teams = teams_draw
-        show = [('rvorx', 'VORX', '%.1f'), ('ppg', 'PPG', '%.1f'), ('wp', 'W%', 'pct'), ('gfrac', 'G', 'g82')]
+        show = [('rvorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('wp', 'W%', 'pct'), ('gfrac', 'G', 'g82')]
         lead('allnba', [c for c in cands if c['mpg'] >= 20], dr, SHOWN.get(spec['null'][0], spec['null'][0]), show, rng, k=spec.get('k', 15))
         pool = prune([c for c in cands if c['mpg'] >= 20], spec, dr, rng, keep=60)
         dm = lambda c, td, rng: draw(c, td, rng, False)
         dm.teams = teams_draw
         yield 'allnba', pool, race_k(pool, spec, dr, rng, spec.get('k', 15), sims), dm, show
-    # Nov 23 2026: Sixth Man (bench: started under half his games, bbref's rule), Most Improved (VORX gain on last
-    # season's published VORX), All-Defensive and All-Rookie (10 named), Coach of the Year (a team's coach)
+    # Nov 23 2026: Sixth Man (bench: started under half his games, bbref's rule), Most Improved (VORA gain on last
+    # season's published VORA), All-Defensive and All-Rookie (10 named), Coach of the Year (a team's coach)
     for aw, pool_f, elig, metric, show in (
             ('smoy', lambda c: c['gs'] < c['g'] / 2 and c['mpg'] >= 12, False, 'rvorx',
-             [('rvorx', 'VORX', '%.1f'), ('ppg', 'PPG', '%.1f'), ('mpg', 'MPG', '%.1f'), ('wp', 'W%', 'pct')]),
+             [('rvorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('mpg', 'MPG', '%.1f'), ('wp', 'W%', 'pct')]),
             ('mip', lambda c: c['has_pre'] and c['mpg'] >= 20, False, 'rd_vorx',
-             [('rd_vorx', '+VORX', '%+.1f'), ('rvorx', 'VORX', '%.1f'), ('d_ppg', '+PPG', '%+.1f'), ('ppg', 'PPG', '%.1f')]),
+             [('rd_vorx', '+VORA', '%+.1f'), ('rvorx', 'VORA', '%.1f'), ('d_ppg', '+PPG', '%+.1f'), ('ppg', 'PPG', '%.1f')]),
             ('alldef', lambda c: c['mpg'] >= 20, True, 'rdxpm',
              [('rdxpm', 'D-ARKPM', '%+.1f'), ('stocks', 'STL+BLK', '%.1f'), ('rpg', 'RPG', '%.1f'), ('gfrac', 'G', 'g82')]),
             ('allrookie', lambda c: c['rookie'] and c['mpg'] >= 10, False, 'rvorx',
-             [('rvorx', 'VORX', '%.1f'), ('ppg', 'PPG', '%.1f'), ('mpg', 'MPG', '%.1f'), ('wp', 'W%', 'pct')])):
+             [('rvorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('mpg', 'MPG', '%.1f'), ('wp', 'W%', 'pct')])):
         spec = fit.get(aw)
         if not spec or not spec['test'].get('pass'): continue
         pool = [c for c in cands if pool_f(c)]
@@ -1193,9 +1193,9 @@ def nfl_more(fit, rng, cands, teams, tmap, S, sims=SIMS):
 
 NFLV_TEAM = {'LA': 'LAR', 'WAS': 'WSH'}
 OFF, DEF = ('QB', 'RB', 'WR', 'TE'), ('DL', 'LB', 'DB')
-SV_SHOW = [('svar', 'SVAR', '%.2f'), ('sv', 'SV', '%.1f')]
-# football's conviction pools: the season value boards (SV / SVAR: this season only) by the award's position rule,
-# every award a position with SV can win, voter model or not. No SV: OL, K, P (NFL); OL, defence, K, P (CFB).
+SV_SHOW = [('svar', 'ARKSVAR', '%.2f'), ('sv', 'ARKSV', '%.1f')]
+# football's conviction pools: the season value boards (ARKSV / ARKSVAR: this season only) by the award's position rule,
+# every award a position with ARKSV can win, voter model or not. No SV: OL, K, P (NFL); OL, defence, K, P (CFB).
 NFL_CONV = [('mvp', lambda c: True), ('opoy', lambda c: c['pos'] in OFF), ('dpoy', lambda c: c['pos'] in DEF),
             ('oroy', lambda c: c['rookie'] and c['pos'] in OFF), ('droy', lambda c: c['rookie'] and c['pos'] in DEF)]
 CFB_CONV = [('heisman', lambda c: True), ('obrien', lambda c: c['pos'] == 'QB'), ('doak', lambda c: c['pos'] == 'RB'),
@@ -1205,7 +1205,7 @@ UNITAS_CLS = {'Sr', 'RS-Sr', 'Gr', 'RS-Gr', 'RS-Jr'}      # Unitas Golden Arm: s
 
 
 def war_lead(sport, teams, rng):
-    """football's conviction races: SVAR to date (scripts/nfl_qb.py, nfl_season_value.py, cfb_season_value.py) run
+    """football's conviction races: ARKSVAR to date (scripts/nfl_qb.py, nfl_season_value.py, cfb_season_value.py) run
     out over the team's games left at its pace so far (the box stats' own draw: spread 30% of the rest), P(lead) by
     pool. teams: {tid: (wins, games, mean final wins, sd, G)}."""
     if CONV is None: return
@@ -1233,8 +1233,8 @@ def war_lead(sport, teams, rng):
     if sport == 'nfl': nfl_conv_more(cands, rook, draw, rng)
 
 
-# Nov 23 2026: Comeback Player of the Year = SV players (not rookies) with fewer than CPOY_GP games last season (nflverse
-# weekly lines of the finished season); All-Pro = the AP first team's position groups, top k on SVAR (k = the fewest
+# Nov 23 2026: Comeback Player of the Year = ARKSV players (not rookies) with fewer than CPOY_GP games last season (nflverse
+# weekly lines of the finished season); All-Pro = the AP first team's position groups, top k on ARKSVAR (k = the fewest
 # the AP named in a season 2005-25, scripts/awards_football_more.py)
 CPOY_GP = 9
 ALLPRO_CONV = [('allpro_qb', 'All-Pro QB', ('QB',), 1), ('allpro_rb', 'All-Pro RB', ('RB',), 1),
@@ -1344,7 +1344,7 @@ def soccer(fit, rng):
                 'logo': f"/img/soccer/{r['tid']}.png", 'gar': r['gar'], 'svar': r.get('svar') or 0.0, 'ga': r['g'] + r['a'],
                 'prev': prev.get(NM.key(r['n']), 0)}
     cands = [cand(r) for r in sorted(rows, key=lambda r: -r['gar'])[:SO.POOL_N] if r['tid'] in tinfo]
-    # conviction pool: the season's best by SVAR (season value over replacement, scripts/soccer_sv.py)
+    # conviction pool: the season's best by ARKSVAR (season value over replacement, scripts/soccer_sv.py)
     conv = [cand(r) for r in sorted((r for r in rows if r.get('svar') is not None), key=lambda r: -r['svar'])[:SO.POOL_N] if r['tid'] in tinfo]
     ph = {r['p']: r.get('ph') for r in (jload(os.path.join(SO.WAR, f'{S}.json'), {}) or {}).get('players', [])}
     for c in cands + conv:
@@ -1369,7 +1369,7 @@ def soccer(fit, rng):
 
     draw.teams = teams_draw
     show = [('gar', 'GAR', '%.1f'), ('ga', 'G+A', '%.0f'), ('lgw', 'LG', 'pct'), ('uclw', 'UCL', 'pct')]
-    lead('ballon', conv, draw, 'svar', [('svar', 'SVAR', '%.1f'), ('ga', 'G+A', '%.0f'), ('lgw', 'LG', 'pct'), ('uclw', 'UCL', 'pct')], rng)
+    lead('ballon', conv, draw, 'svar', [('svar', 'ARKSVAR', '%.1f'), ('ga', 'G+A', '%.0f'), ('lgw', 'LG', 'pct'), ('uclw', 'UCL', 'pct')], rng)
     pool = prune(cands, spec, draw, rng)
     p = race(pool, spec, draw, rng)
     out = [('ballon', rows_out(pool, p, draw, show, rng), show)]
@@ -1379,7 +1379,7 @@ def soccer(fit, rng):
 
 def soccer_more(fit, rng, S, rows, G, tinfo, ph, teams_draw):
     """the league player-of-the-season awards, Golden Boy, Kopa, Yashin (scripts/awards_soccer_more.py) and each league's
-    Golden Boot. Predictive where the voter model passed; conviction (P(lead) on SVAR, Golden Boot on goals, the games
+    Golden Boot. Predictive where the voter model passed; conviction (P(lead) on ARKSVAR, Golden Boot on goals, the games
     left at this season's own rate) for every one"""
     import awards_soccer_more as SM
     xp = {}
@@ -1423,7 +1423,7 @@ def soccer_more(fit, rng, S, rows, G, tinfo, ph, teams_draw):
         else: P = [c for c in (cand(r, aw) for r in live) if c['age'] < 20.5]
         if not P: continue
         top = sorted(P, key=lambda c: -c['svar'])[:80]
-        cshow = [('svar', 'SVAR', '%.1f'), ('ga', 'G+A', '%.0f'), ('lgw', 'LG', 'pct')]
+        cshow = [('svar', 'ARKSVAR', '%.1f'), ('ga', 'G+A', '%.0f'), ('lgw', 'LG', 'pct')]
         lead(aw, top, draw, 'svar', cshow, rng)
         if not spec['test'].get('pass'): continue
         show = [('gar', 'GAR', '%.1f'), ('ga', 'G+A', '%.0f'), ('lgw', 'LG', 'pct'), ('tppg', 'PTS%', 'pct')]
@@ -1446,11 +1446,11 @@ def SO_WAR():
 
 # ---------------------------------------------------------------- output
 
-NULL_LABEL = {'svar': 'SVAR', 'vorx': 'VORX', 'dxpm': 'D-ARKPM', 'war': 'WAR', 'gsax': 'GSAx', 'bpm': 'BPM', 'yds': 'yards',
+NULL_LABEL = {'svar': 'ARKSVAR', 'vorx': 'VORA', 'dxpm': 'D-ARKPM', 'war': 'WAR', 'gsax': 'GSAx', 'bpm': 'BPM', 'yds': 'yards',
               'td': 'TDs', 'sacks': 'sacks', 'dint': 'INTs', 'pass_y': 'pass yards', 'ptd': 'pass TDs', 'gross': 'gross average',
               'rush_y': 'rush yards', 'rtd': 'rush TDs', 'rec_y': 'receiving yards', 'ctd': 'receiving TDs', 'tackles': 'tackles',
               'fgm': 'FGs', 'fgpct': 'FG%', 'pd': 'PDs', 'gar': 'GAR', 'pts': 'points', 'g': 'goals', 'gd': 'defensive goals (WAR)'}
-NULL_LABEL.update({'d_vorx': 'VORX gain', 'dbpm': 'DBPM', 'rvorx': 'VORX', 'rdxpm': 'D-ARKPM', 'rd_vorx': 'VORX gain', 'xpm': 'ARKPM'})     # NBA / CBB races added Nov 23 2026
+NULL_LABEL.update({'d_vorx': 'VORA gain', 'dbpm': 'DBPM', 'rvorx': 'VORA', 'rdxpm': 'D-ARKPM', 'rd_vorx': 'VORA gain', 'xpm': 'ARKPM'})     # NBA / CBB races added Nov 23 2026
 POLY[('cbb', 'naismith')] = POLY[('cbb', 'wooden')]              # the market is on the Naismith
 BUILD = {'nba': nba, 'nhl': nhl, 'cbb': cbb, 'cfb': cfb, 'nfl': nfl, 'soccer': soccer}
 

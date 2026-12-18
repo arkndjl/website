@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FotMob GAR / SV stand-in against the Understat version (prereg.md). Needs the caches: Understat match files
+"""FotMob GAR / ARKSV stand-in against the Understat version (prereg.md). Needs the caches: Understat match files
 (untar /mnt/project-files/soccer/understat_cache.tgz into scripts/.cache/soccer), FotMob's season lists for
 2021..2026 (pull.py -> scripts/.cache/soccer/fmg_raw) and the freezes (snaps.py).
     python3 scripts/research/soccer_fotmob_nov26/test.py     -> results.json"""
@@ -8,12 +8,12 @@ from collections import defaultdict
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
-import soccer_data as D, soccer_players as P, soccer_sv as SV, soccer_fm_gar as FG  # noqa: E402
+import soccer_data as D, soccer_players as P, soccer_sv as ARKSV, soccer_fm_gar as FG  # noqa: E402
 
 SEASONS = list(range(2021, 2027)); FS = ['0.25', '0.5', '0.75']
 LAMS, SHRINKS = [.003, .03, .3, 3], [450, 900, 1800]
 RAW = {(lg, S): D.load(os.path.join(D.CACHE, 'fmg_raw', f'{lg}_{S}.json.gz')) for lg in FG.FMB5 for S in SEASONS}
-F, FSV, LS = P._fit(), SV._fit(), P.league_strength()
+F, FSV, LS = P._fit(), ARKSV._fit(), P.league_strength()
 TARGETS = {'gar': ('gv', True), 'sv': ('sv_', False)}
 
 

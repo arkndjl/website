@@ -511,7 +511,7 @@ def build(lg):
         t['pvRk'] = rk
     lgAge = team_views(lg, teams, players, cap)
     teams.sort(key=lambda t: t['name'] or t['tm'])
-    out = {'lg': lg, 'vl': {'nba': 'VORX', 'nfl': 'WAR', 'nhl': 'WAR'}[lg], 'season': T['season'], 'label': T['label'], 'asof': T['asof'], 'years': T['years'], 'cap': cap,
+    out = {'lg': lg, 'vl': {'nba': 'VORA', 'nfl': 'WAR', 'nhl': 'WAR'}[lg], 'season': T['season'], 'label': T['label'], 'asof': T['asof'], 'years': T['years'], 'cap': cap,
            'min': T['min'], 'rate': r2(rate, 2), 'read': read, 'tax': T.get('tax'), 'apron1': T.get('apron1'), 'apron2': T.get('apron2'),
            'groups': GROUPS[lg], 'window': WINDOW, 'lgAge': lgAge, 'tv': TVM[0], 'posLines': bool(R.get('posPass')), 'line': R.get('line'),
            'test': {k: V.get(k) for k in ('n', 'years', 'acc', 'pass', 'realized')} if V else None,

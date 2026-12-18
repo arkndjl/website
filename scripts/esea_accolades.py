@@ -27,7 +27,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'esea_accolades.json')
 STATS = ('rwa', 'ark', 'adr', 'kd', 'kpr', 'hs')
-LABEL = {'rwa': 'RWA', 'ark': 'ARK Rating', 'adr': 'ADR', 'kd': 'K/D', 'kpr': 'KPR', 'hs': 'HS%'}
+LABEL = {'rwa': 'ARKRWA', 'ark': 'ARK Rating', 'adr': 'ADR', 'kd': 'K/D', 'kpr': 'KPR', 'hs': 'HS%'}
 TOPS = (1, 3, 5, 10, 25, 50, 100, 250)
 
 

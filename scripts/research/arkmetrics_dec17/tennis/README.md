@@ -16,7 +16,7 @@ The run reproduces the Nov 24 picks to the fourth decimal (results.json `picks`)
 | Hard / Clay / Grass | Tennis ARK | predictive | win chance | tennis_model.py `ark_board` | own-surface next-season R2 .1118 against ARK .1074 (`X.X1`), new |
 | 1Y (24, 36 mo) | Tennis ARK | predictive | win chance | tennis_proj_research.py | RMSE .4152 against .4415 (data/tennis_proj_fit.json) |
 | match chance | Tennis ARK | predictive | odds | tennis_model.py `predict` | log loss .5927 held; the close leads it, .5903 against .5977 on 2025-26 |
-| OVR | OVR (overall) | predictive | 0-99 | ovr.py `tennis_build` | ATP ARK + rPA + age: `O.atp_sv.combo`, new; WTA ARK alone |
+| OVR | ARK OVR (overall) | predictive | 0-99 | ovr.py `tennis_build` | ATP ARK + rPA + age: `O.atp_sv.combo`, new; WTA ARK alone |
 | WAR (52 wk, level weighted) | PA / rPA (tennis) | predictive | count | tennis_model.py `war` | next-season R2 .0852 |
 | SPW+ / RPW+ | SPW+ / RPW+ / xHold / xBreak | predictive | rate, a side | tennis_model.py `pside` | next-season serve points, log loss .66287 (`S.S1`), new form |
 | xHold / xBreak | same | predictive | rate | tennis_model.py build | none of its own (gap, retest `tennis_xhold_scale`) |

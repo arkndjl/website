@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Port pass Nov 23 (prereg.md T1-T5, SV): tennis match-model terms against the live walk-forward blend.
+"""Port pass Nov 23 (prereg.md T1-T5, ARKSV): tennis match-model terms against the live walk-forward blend.
     python3 scripts/research/port_nov23/tennis_cs/tennis_port.py   -> tennis_results.json beside this file
 Reuses scripts/research/tennis_nov13 (base.py cached pass, mtests.py wf_logit / compare); lockbox cut 20261110."""
 import os, sys, re, json, math
@@ -38,7 +38,7 @@ def bp_luck(mine, theirs):
 
 
 def features(rows):
-    """key -> dict of T1-T5 inputs (winner first) for every scored row, read before the row; also SV rows"""
+    """key -> dict of T1-T5 inputs (winner first) for every scored row, read before the row; also ARKSV rows"""
     tbq, bpq = defaultdict(deque), defaultdict(deque)
     last = {}            # pid -> (day, tid, rd, won)
     out = {}

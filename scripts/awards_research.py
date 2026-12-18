@@ -6,7 +6,7 @@
 
 Each award has one pre-registered voter model (its COLS in the sport module: the board's value metric plus box
 stats, team success and narrative terms) and a null: the board's value metric alone where the board has one in every
-past season (NBA VORX / D-ARKPM, NHL WAR / GSAx, CBB BPM), else box production alone (football yards + touchdowns).
+past season (NBA VORA / D-ARKPM, NHL WAR / GSAx, CBB BPM), else box production alone (football yards + touchdowns).
 Test: leave one season out, score log P(actual winner); the voter model passes when it beats the null on held-out
 seasons (one-sided paired t, Holm across the sport's awards at .05) and wins most seasons. Only passing awards are
 published. numpy."""

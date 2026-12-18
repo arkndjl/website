@@ -228,7 +228,7 @@ def curve_fit(C):
 
 
 def prize_yr(cv, x):
-    """Expected prize money a year (USD) for a five whose mean rating is x RWA over the tier-1 starter mean."""
+    """Expected prize money a year (USD) for a five whose mean rating is x ARKRWA over the tier-1 starter mean."""
     x = min(x, cv["xmax"])
     b = cv["b"]
     return 365 / H * math.exp(b[0] + b[1] * x + b[2] * x * x)
@@ -236,7 +236,7 @@ def prize_yr(cv, x):
 
 def mrp(cv, th, age, mu1, repl, a, ag):
     """Prize money added over a replacement-level player (rating repl) in a team of four average tier-1 starters
-    (mu1), two seasons (aged, discounted). Gaps in RWA (a/2 x rating units); a five's mean moves by a fifth of the gap."""
+    (mu1), two seasons (aged, discounted). Gaps in ARKRWA (a/2 x rating units); a five's mean moves by a fifth of the gap."""
     r = (repl - mu1) * a / 2
     tot = 0.0
     for y, x in enumerate(P.project(th, age, ag)):
@@ -389,7 +389,7 @@ def transactions(C, price, T, days=183, min_maps=20, standin=5):
     skipped), out = a player's last stint ended 45+ days ago while that team kept playing (benched, released or
     inactive: the maps can't tell which), rebrand = a bo3 team id whose name key changed, core = 3+ players from one
     team joining one team within 30 days (drop when the new "team" is ex-<org>: the org released the five), exit = a team with 50+ maps in the year before its last map, none in 60
-    days. price(pi, day) -> (xTV, RWA) at that day. Loans and contract terms are not in the data."""
+    days. price(pi, day) -> (xTV, ARKRWA) at that day. Loans and contract terms are not in the data."""
     M, bo3 = C.M, C.bo3
     t0 = T - days
     name = {}

@@ -90,8 +90,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # RWA: round win % added per round for every recent league player (archive + this season's cached maps)
-      - name: 1NT RWA
+      # ARKRWA: round win % added per round for every recent league player (archive + this season's cached maps)
+      - name: 1NT ARKRWA
         continue-on-error: true
         run: pip install -q numpy && python3 scripts/esea_rwa.py
       # season summary windows + GFX (record, W/L by match, round diff, players by season)

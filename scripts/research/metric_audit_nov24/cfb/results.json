@@ -528,7 +528,7 @@
   "pfn_z": "Stat+ z (PFN score z, equal position weights)",
   "sav": "Season AV (sav, q = PFN z)",
   "cwar": "cWAR (board war)",
-  "xv": "XV (board xv)"
+  "xv": "ARKV (board xv)"
  },
  "candidates": {
   "P1_marcel": {
@@ -915,18 +915,18 @@
   }
  },
  "best": {
-  "descriptive": "XV (held-out describe .689 vs cWAR .639, 7/7 seasons incl. 2019-23 where its weights were not fit)",
-  "predictive": "tie: cWAR .255 / XV .253 OOS team (intervals overlap); our own cWAR named. Player repeat within position: Stat+ z .511 best",
-  "qb_descriptive": "Stat+ QB z .649 ~ XV QB .643 (tie)",
-  "qb_predictive": "XV QB / Stat+ QB tie on team (.12); XV QB player r .455",
+  "descriptive": "ARKV (held-out describe .689 vs cWAR .639, 7/7 seasons incl. 2019-23 where its weights were not fit)",
+  "predictive": "tie: cWAR .255 / ARKV .253 OOS team (intervals overlap); our own cWAR named. Player repeat within position: Stat+ z .511 best",
+  "qb_descriptive": "Stat+ QB z .649 ~ ARKV QB .643 (tie)",
+  "qb_predictive": "ARKV QB / Stat+ QB tie on team (.12); ARKV QB player r .455",
   "team_predictive": "ESPN FPI final .460 next-season SRS vs our SRS .411 (FPI public; Elo/ARK Ranking history not scored offline)"
  },
  "shipped": [
   "D4 teamWar ungraded starter time at SAV_REPL (scripts/cfb_av.mjs)"
  ],
  "not_implemented": {
-  "D1": "passes but XV beats it (t -2.99, 6/7) and the refit weights cut predict (.255 -> .241, player r .576 -> .496)",
-  "D3": "display choice for the lead: WAR leaders tab and GFX lead with XV"
+  "D1": "passes but ARKV beats it (t -2.99, 6/7) and the refit weights cut predict (.255 -> .241, player r .576 -> .496)",
+  "D3": "display choice for the lead: WAR leaders tab and GFX lead with ARKV"
  },
  "retests": {
   "qb_topend": {

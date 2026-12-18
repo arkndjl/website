@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """Research: college basketball on/off, pairs, trios and lineups ("test on/off as an FV driver for
-college basketball and test incorporating it into ARKPM/VORX"; "test lineup/pair/trio FV drivers as well for CBB").
+college basketball and test incorporating it into ARKPM/VORA"; "test lineup/pair/trio FV drivers as well for CBB").
 
 Data: scripts/cbb_lineups.py stints (NCAA play-by-play substitutions, cache scripts/.cache/cbb/lineups; 2025 = 2024-25
 about half the games, 2026 = 2025-26 nearly all; nothing older), Barttorvik game logs (game BPM, minutes), the CBB kit
@@ -20,7 +20,7 @@ A. College ARKPM (a rating per player in points per 100 possessions, team-net un
    how long), against the real margin; MSE, paired t clustered by date. Splits: 5 random game folds inside a season,
    forward by date (train before Jan 10 -> test Jan 10 - Feb 9; before Feb 10 -> Feb 10 on), and next season
    (2025 ratings -> 2026 games; a and the newcomer level fit on half the 2026 games, scored on the other half).
-   Lambda is picked on 2025 and judged on 2026. VORX (wins over replacement) is a linear map of the rating x minutes,
+   Lambda is picked on 2025 and judged on 2026. VORA (wins over replacement) is a linear map of the rating x minutes,
    so it passes or fails with the rating.
 B. FV drivers (full-season values per player-season, 200+ minutes):
    oo      shrunk on-off (k 600 poss)
@@ -42,7 +42,7 @@ Result (Nov 3 2026; D-I vs D-I games: 2025 3,130 games / 106k stints, 2026 5,653
         +3.0, trio 8000 +2.3 over box, 2026 k-fold). Next season (2025 ratings -> 2026 games): RAPM -0.18 t -0.8,
         on-off -0.04 t -0.3: flat. With all games (CBB_DI_ONLY=0, data/cbb_onoff_research_alld.json) 2026 RAPM looked
         better (-15, t -6.6) only because non-D-I opponents have no Barttorvik box prior; D-I only, the gain is gone.
-        VORX is a linear map of the rating x minutes, so it fails with it.
+        VORA is a linear map of the rating x minutes, so it fails with it.
   FV    corr with BPM: oo .25, rapm .01, pair .04, trio .02, unit .15. Drafted that June (fit one season, score the
         other): no driver lowers log loss both ways (oo +.0003 / +.0010, rapm -.0001 / +.0004). -ln pick: unitbest
         lower MSE both ways (-.038 t -2.1, -.039 t -1.1) with a negative sign (a better top unit, a later pick); the

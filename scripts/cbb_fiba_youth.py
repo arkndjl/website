@@ -47,7 +47,7 @@ TEAM = {'NZL': 'new-zealand', 'PUR': 'puerto-rico', 'CIV': 'cote-divoire', 'DOM'
         'GRE': 'greece', 'DEN': 'denmark', 'ESP': 'spain', 'BUL': 'bulgaria', 'GER': 'germany', 'AUT': 'austria', 'EST': 'estonia',
         'LAT': 'latvia', 'BEL': 'belgium', 'ROU': 'romania', 'CZE': 'czechia', 'POL': 'poland', 'GEO': 'georgia', 'MEX': 'mexico',
         'BRA': 'brazil', 'ARG': 'argentina', 'MAD': 'madagascar', 'MAR': 'morocco', 'CHA': 'chad', 'GAB': 'gabon', 'NGR': 'nigeria',
-        'RWA': 'rwanda', 'EGY': 'egypt', 'TUN': 'tunisia', 'MLI': 'mali', 'SEN': 'senegal', 'QAT': 'qatar', 'BRN': 'bahrain',
+        'ARKRWA': 'rwanda', 'EGY': 'egypt', 'TUN': 'tunisia', 'MLI': 'mali', 'SEN': 'senegal', 'QAT': 'qatar', 'BRN': 'bahrain',
         'KOR': 'korea', 'IRI': 'iran', 'IND': 'india', 'SYR': 'syria', 'PHI': 'philippines', 'FIN': 'finland', 'SUI': 'switzerland',
         'CRO': 'croatia', 'MNE': 'montenegro', 'BIH': 'bosnia-and-herzegovina', 'NED': 'netherlands', 'POR': 'portugal',
         'ISL': 'iceland', 'SWE': 'sweden', 'UKR': 'ukraine', 'HUN': 'hungary', 'MKD': 'north-macedonia', 'GBR': 'great-britain',

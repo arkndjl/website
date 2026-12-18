@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""1NT RWA: shrink toward the teammates' mean instead of the division prior alone (the pro CS2 rating's teammate
+"""1NT ARKRWA: shrink toward the teammates' mean instead of the division prior alone (the pro CS2 rating's teammate
 prior, scripts/cs2_nov13_research.py P1; pre-registered in research/cs2_nov13_prereg.md as conditional on it).
 
     python3 scripts/esea_tprior_research.py   -> data/esea_tprior_research.json (~3 min)
 
 Shrink target = prior + tp x (rounds-weighted mean rating of the player's teammates - prior), tp picked on S54-S57
-match log loss, then one held pass on S58-S59 against the shipped RWA: paired log loss, t over match days.
+match log loss, then one held pass on S58-S59 against the shipped ARKRWA: paired log loss, t over match days.
 """
 import json
 import math

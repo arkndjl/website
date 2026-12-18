@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """G League call-up odds for the NBA ARKBOARD: every G League player this season with his chance of NBA minutes next
-season, of being an NBA regular next season (1,000+ minutes), his expected NBA VORX per season over the next three,
+season, of being an NBA regular next season (1,000+ minutes), his expected NBA VORA per season over the next three,
 and his expected NBA ARKPM over the minutes he plays in those three (xARKPM).
 
     python3 scripts/gleague_callup.py --research   # fetch every season, fit, backtest -> data/gleague_callup_fit.json
@@ -19,9 +19,9 @@ rating, PIE; NBA history through LAST season only (log career minutes, career AR
 round 1 / 2, log pick, years since the draft; `part` = 1 while only the Showcase Cup is played, falling to 0 as the
 34-game regular season fills. Training pools full seasons 2009-25 (2008-09 on) with Showcase-only rows 2022-25 (part 1).
 Targets: NBA 1 = any NBA minutes next season; REG = 1,000+ minutes (per 82 games; the league's 270th player, nine a team, plays about
-1,000 every season, and that line splits later VORX best: Nov 17 2026, was 500); xVORX 3Y = P(any NBA game in the
-next 3 seasons) x E[3-season VORX | he plays] (ridge, lambda POS_LAM, on those who played), shown per season (/ 3); a season out
-of the NBA counts 0, so xVORX sits near 0 for most of the league. xARKPM = E[minute-weighted ARKPM, next 3 seasons | he plays]
+1,000 every season, and that line splits later VORA best: Nov 17 2026, was 500); xVORA 3Y = P(any NBA game in the
+next 3 seasons) x E[3-season VORA | he plays] (ridge, lambda POS_LAM, on those who played), shown per season (/ 3); a season out
+of the NBA counts 0, so xVORA sits near 0 for most of the league. xARKPM = E[minute-weighted ARKPM, next 3 seasons | he plays]
 (ridge, lambda XX_LAM, weighted by those minutes): the rate, without the chance or the minutes.
 Ridge logistic (lambda 1), standardized. Draft slot counts only drafts held before the G League season.
 Backtest: leave one season out, scored per season against the same model without G League production.
@@ -272,7 +272,7 @@ def logit_fit(X, y, lam=1.0):
     return b
 
 
-# E[3-season VORX | plays] ridge. Lambda 3 -> 300 (Nov 17 2026): early-season boards (3 / 6 / 10 games in, DateTo
+# E[3-season VORA | plays] ridge. Lambda 3 -> 300 (Nov 17 2026): early-season boards (3 / 6 / 10 games in, DateTo
 # snapshots 2009-10..2022-23) overshot, held-out slope of actual on predicted .56 (.43 at 3 games). Leave one season out
 # on snapshot rows, lambda nested from {3, 30, 100, 300}: MSE .7205 -> .6976, t -3.20, 11/13 seasons, passes Holm over
 # 4; full seasons .8736 -> .8800, t +0.71. Minute shrinkage of rates, training on snapshots, a global calibration slope
@@ -348,7 +348,7 @@ def research():
     seasons = {}
     # from 2008-09: a 2007-08 row's label is the 2008-09 NBA season, before the ARKPM boards (2009-10 on), so every one
     # read 'no NBA'. Dropping them (Nov 16 2026), leave one season out: NBA% LL .3345 -> .3338 (t -0.7, 10/17), REG% (500 MP)
-    # .1886 -> .1885 (t -0.4, 11/17), xVORX MSE .881 -> .880 (t -1.8, 11/15); shipped as a label fix
+    # .1886 -> .1885 (t -0.4, 11/17), xVORA MSE .881 -> .880 (t -1.8, 11/15); shipped as a label fix
     for y in range(2009, LAST1 + 1):
         seasons[y] = (gl_season(y), [gl_season(y, ('SC',))] if y >= 2022 else [])
     births = collections.defaultdict(list); nm = {}
@@ -474,9 +474,9 @@ def build():
 
 def past():
     """each past season's board as it read the day that G League season ended: the same features, fit walk forward on
-    the seasons whose outcome was known by then (NBA% and REG%: seasons through s-1; xVORX: through s-3, shown once four
+    the seasons whose outcome was known by then (NBA% and REG%: seasons through s-1; xVORA: through s-3, shown once four
     seasons are in). Training starts with 2008-09 (the ARKPM boards begin 2009-10, so 2007-08 has no next-season label).
-    Each row carries what happened next: NBA minutes the next season (per 82) and NBA VORX per season over the next three."""
+    Each row carries what happened next: NBA minutes the next season (per 82) and NBA VORA per season over the next three."""
     W = World(); last = current_season() - 1
     seasons = {y: (gl_season(y), [gl_season(y, ('SC',))] if y >= 2022 else []) for y in range(2009, last + 1)}
     births = collections.defaultdict(list); nm = {}

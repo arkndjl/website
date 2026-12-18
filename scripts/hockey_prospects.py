@@ -452,9 +452,9 @@ def load_rows(W):
 
 
 SHORT = {2013: 48, 2020: 71, 2021: 57}   # team games in the shortened seasons, as the season files count them (static/data/nhl-war/<S>.json `games`)
-# The outcome's season value (Noah, Nov 11 2026): projected WAR (pWAR: the season file's HPM, a Marcel rate through that
+# The outcome's season value (Noah, Nov 11 2026): projected WAR (pWAR: the season file's ARKHPM, a Marcel rate through that
 # season, over replacement x that season's ice time), not descriptive WAR. Descriptive WAR hands each skater the whole
-# 5-on-5 on-ice differential and travels with teammates; priced as the NHL game model's lineup value it loses to HPM
+# 5-on-5 on-ice differential and travels with teammates; priced as the NHL game model's lineup value it loses to ARKHPM
 # (walk-forward win log loss t -2.4 tune / -2.8 held, 1 of 10 seasons). Stage inputs read the same column.
 # Dec 8 2026 (Noah's call; scripts/research/fv_calls_dec08/hockey/): the column is the pWAR the site shows, the
 # calibrated one (`pwar`, on next season's WAR a 60 since Nov 28). From Nov 28 to Dec 8 the ladder was still cut on the

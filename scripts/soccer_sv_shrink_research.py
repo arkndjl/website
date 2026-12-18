@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Shrink for SV's face-value terms (Noah, Nov 23 2026: "make saves count have shrinkage"), season-only: a player's
+"""Shrink for ARKSV's face-value terms (Noah, Nov 23 2026: "make saves count have shrinkage"), season-only: a player's
 keeper goals saved vs xG a 90 (gk0) and finishing (goals less npxG a 90, fin) are shrunk toward the league average
 (0) by k minutes, w = min / (min + k); no player-specific prior. k from split-half reliability within a season: odd
 vs even league matches of each player-season (big five, 2015-26), the odd half's rate shrunk at k predicting the

@@ -147,17 +147,17 @@ def sv_soccer(h):
     rows = [dict(p, lab=d['label']) for d in S for p in d['players'] if p.get('svar') is not None]
     last = [p['svar'] for p in S[-1]['players'] if (p.get('min') or 0) >= 900 and p.get('svar') is not None]
     return {
-        'stands': 'season value above replacement · soccer', 'ab': 'SVAR',
-        'what': "This season's goals over replacement from this season alone. SV is the rate a 90, SVAR the total.",
+        'stands': 'ARK season value above replacement (formerly SVAR) · soccer', 'ab': 'ARKSVAR',
+        'what': "This season's goals over replacement from this season alone. ARKSV is the rate a 90, ARKSVAR the total.",
         'use': 'The descriptive value on the soccer leaders, rookies, all-time and conviction awards. The models keep GAR.',
-        'f': ['SV = xG part + finishing + saves − repl, a 90', 'SVAR = SV × MIN / 90',
+        'f': ['ARKSV = xG part + finishing + saves − repl, a 90', 'ARKSVAR = ARKSV × MIN / 90',
               f"finishing × min / (min + {f['kFin']:,}) · saves × min / (min + {f['kGk']:,})"],
         'test': {'t': "players summed to the side's goal difference, same season · R²", 'lo': False, 'unit': '',
-                 'rows': [['SVAR', f['r2Gd'], 1], ['GAR', f['r2GarGd'], 0]],
+                 'rows': [['ARKSVAR', f['r2Gd'], 1], ['GAR', f['r2GarGd'], 0]],
                  'n': f"{f['teamSeasons']:,} team seasons · {f['seasons'][0] - 1}-{f['seasons'][1]}"},
         'viz': {'kind': 'dist', 't': f"900+ minutes · {S[-1]['label']}", 'unit': '', 'bins': h.hist(last, -4, 14, 1), 'mark': 0, 'marks': [[0, 'repl']]},
-        'top': {'t': f"best SVAR season per player · {h.span(rows[0]['lab'], S[-1]['label'])}",
-                'rows': [[p['n'], p['team'].replace('Manchester ', 'Man '), p['lab'], p['svar'], f"SV {p['sv']:.2f}"] for p in h.best(rows, 'svar')], 'dec': 1},
+        'top': {'t': f"best ARKSVAR season per player · {h.span(rows[0]['lab'], S[-1]['label'])}",
+                'rows': [[p['n'], p['team'].replace('Manchester ', 'Man '), p['lab'], p['svar'], f"ARKSV {p['sv']:.2f}"] for p in h.best(rows, 'svar')], 'dec': 1},
         'foot': f"xG part scaled × {f['scale']:.3f} so a side's players add up to its xG difference",
     }
 
@@ -169,14 +169,14 @@ def fotmob(h):
            for c, n in (('C0', 'total'), ('C1', 'rate'), ('C2', 'FotMob'), ('C3', 'blend'))]
     q = fr['sv_0.75']
     return {
-        'stands': 'the FotMob stand-in · soccer', 'ab': 'GAR · SVAR',
-        'what': "A player's GAR and SVAR estimated from FotMob's season lists while Understat trails a league's results.",
+        'stands': 'the FotMob stand-in · soccer', 'ab': 'GAR · ARKSVAR',
+        'what': "A player's GAR and ARKSVAR estimated from FotMob's season lists while Understat trails a league's results.",
         'use': 'The soccer value columns, awards, xMV and projections in a league where Understat is a round behind.',
         'f': ['rate = w × frozen Understat + (1 − w) × FotMob', 'w = a × min / (min + k) · total = rate × FotMob minutes'],
         'test': {'t': 'FotMob estimate against the Understat value a 90, season left out',
-                 'tiles': [['GAR', _f3(T['r']['gar']), 'r'], ['SV', _f3(T['r']['sv']), 'r'], ['blend t', f"{q['t_C3_vs_C1']:.1f}", 'vs frozen rate']],
+                 'tiles': [['GAR', _f3(T['r']['gar']), 'r'], ['ARKSV', _f3(T['r']['sv']), 'r'], ['blend t', f"{q['t_C3_vs_C1']:.1f}", 'vs frozen rate']],
                  'n': f"{q['n']:,} player seasons · {T['seasons'][0] - 1}-{T['seasons'][-1]}"},
-        'viz': {'kind': 'line', 't': 'SVAR RMSE, Understat frozen', 'x': 'share of season seen', 'y': 'RMSE',
+        'viz': {'kind': 'line', 't': 'ARKSVAR RMSE, Understat frozen', 'x': 'share of season seen', 'y': 'RMSE',
                 'series': ser, 'dots': 1, 'ylo': 0, 'yhi': 2, 'xlo': .2, 'xhi': .8},
         'foot': f"blended in while Understat is up it adds nothing: team R² {_f3(T['blendUp']['r2Blend'])} against {_f3(T['blendUp']['r2Understat'])}",
     }
@@ -236,7 +236,7 @@ def spw(h):
         'stands': 'serve points won plus · tennis', 'ab': 'SPW+',
         'what': 'Serve and return points won over an average top-100 player, in points a 100, adjusted for the opponent.',
         'use': 'The tennis serve and return tabs. xHold and xBreak turn the same ratings into games held and broken.',
-        'f': ['SPW+ = serve side of PA − top-100 mean', 'xHold = P(hold) at base + SPW+, game chain'],
+        'f': ['SPW+ = serve side of ARKPA − top-100 mean', 'xHold = P(hold) at base + SPW+, game chain'],
         'test': {'t': "next season's serve points won · r", 'lo': False, 'unit': '',
                  'rows': [['SPW+ / RPW+', S1['pa_decay']['r'], 1], ['Kalman ratings', S1['kalman']['r'], 0], ['SPW and RPW raw', S1['raw']['r'], 0]],
                  'n': f"Dec 31 of each season · {TR['seasons'][0]}-{str(TR['seasons'][-1])[2:]} · log loss a point {S1['kalman']['ll']:.4f} to {S1['pa_decay']['ll']:.4f}"},
@@ -251,15 +251,15 @@ def pa_tennis(h):
     top = sorted((p for p in P if p['tour'] == 'ATP'), key=lambda p: -p['rpa'])[:5] + sorted((p for p in P if p['tour'] == 'WTA'), key=lambda p: -p['rpa'])[:5]
     dh = lambda k: A[k]['describe_held']['r2']
     return {
-        'stands': 'points added · tennis', 'ab': 'PA / rPA',
+        'stands': 'ARK points added (formerly PA) · tennis', 'ab': 'ARKPA / rARKPA',
         'what': 'The points a 100 a player wins over an average top-100 player against the same opponents.',
-        'use': 'The points columns on the tennis ARK Ranking and stats tabs, and pPA is the points term inside ARK.',
-        'f': ['PA = serve points won − expected', '+ return points won − expected', 'rPA = 100 × PA / (points + 300), last 52 weeks'],
+        'use': 'The points columns on the tennis ARK Ranking and stats tabs, and pARKPA is the points term inside ARK.',
+        'f': ['ARKPA = serve points won − expected', '+ return points won − expected', 'rARKPA = 100 × ARKPA / (points + 300), last 52 weeks'],
         'test': {'t': "held-out half of the same season's matches · McFadden R²", 'lo': False, 'unit': '',
-                 'rows': [['pPA', dh('ppa'), 1], ['ARK', dh('ark'), 0], ['rPA', dh('rpa'), 0], ['Elo', dh('elo'), 0], ['WAR', dh('war'), 0]],
+                 'rows': [['pARKPA', dh('ppa'), 1], ['ARK', dh('ark'), 0], ['rARKPA', dh('rpa'), 0], ['Elo', dh('elo'), 0], ['WAR', dh('war'), 0]],
                  'n': f"{A['ppa']['describe_held']['n']:,} matches 2012-26"},
-        'viz': {'kind': 'dist', 't': 'rPA · ARK top 100, both tours', 'unit': '', 'bins': h.hist([p['rpa'] for p in P], -4, 10, 1), 'mark': 0, 'marks': [[0, 'top-100 avg']]},
-        'top': {'t': 'highest rPA in the ARK top 100, five a tour', 'rows': [[p['n'], f"pPA {p['ppa']:+.1f}", p['tour'], p['rpa']] for p in top], 'dec': 1, 'sign': True},
+        'viz': {'kind': 'dist', 't': 'rARKPA · ARK top 100, both tours', 'unit': '', 'bins': h.hist([p['rpa'] for p in P], -4, 10, 1), 'mark': 0, 'marks': [[0, 'top-100 avg']]},
+        'top': {'t': 'highest rARKPA in the ARK top 100, five a tour', 'rows': [[p['n'], f"pARKPA {p['ppa']:+.1f}", p['tour'], p['rpa']] for p in top], 'dec': 1, 'sign': True},
         'foot': 'expected = what an average server or returner wins against that opponent\'s rating',
     }
 
@@ -269,12 +269,12 @@ def svplus(h):
     pk = sorted([dict(p, tour=k.upper()) for k in ('atp', 'wta') for p in at[k]['players']['peak']], key=lambda p: -p['v'])
     a = at['atp']['players']
     return {
-        'stands': 'season value plus · tennis', 'ab': 'SV+',
-        'what': "A season's SV against its own year. 100 is that year's #20 and 25 points is one SD of the year's top 100.",
+        'stands': 'ARK season value plus (formerly SV+) · tennis', 'ab': 'ARKSV+',
+        'what': "A season's ARKSV against its own year. 100 is that year's #20 and 25 points is one SD of the year's top 100.",
         'use': 'The tennis all-time seasons and careers, so a 1977 season and a 2025 season read on one scale.',
-        'f': ["SV+ = 100 + 25 × (SV − the year's #20) / SD", "SD of the year's top 100 · years with 20+ matches"],
+        'f': ["ARKSV+ = 100 + 25 × (ARKSV − the year's #20) / SD", "SD of the year's top 100 · years with 20+ matches"],
         'viz': {'kind': 'dist', 't': f"the {len(pk)} best seasons on the all-time lists", 'unit': '', 'bins': h.hist([p['v'] for p in pk], 110, 230, 10), 'mark': 100},
-        'top': {'t': f"best SV+ seasons, both tours · {a['from']}-{a['to']}", 'rows': [[p['n'], str(p['y']), p['tour'], p['v'], f"SV {p['raw']:.1f}"] for p in pk[:10]], 'dec': 0},
+        'top': {'t': f"best ARKSV+ seasons, both tours · {a['from']}-{a['to']}", 'rows': [[p['n'], str(p['y']), p['tour'], p['v'], f"ARKSV {p['raw']:.1f}"] for p in pk[:10]], 'dec': 0},
         'foot': "replacement = the year's 101st to 150th by year-end Elo",
     }
 
@@ -282,20 +282,20 @@ def svplus(h):
 # ---------------------------------------------------------------- Counter-Strike
 def cs_value(h):
     v = h.J('data/cs2_value.json'); f = v['fit']; c = f['curve']; fe = f['fees']
-    nm = {"five's rating (live)": "five's RWA", 'VRS points': 'VRS points', 'rating + VRS points': 'both'}
+    nm = {"five's rating (live)": "five's ARKRWA", 'VRS points': 'VRS points', 'rating + VRS points': 'both'}
     B = sorted((p for p in h.J('data/cs2_players.json')['board'] if p.get('xtv')), key=lambda p: -p['xtv'])[:10]
     py = sorted((float(k), u / 1e6) for k, u in f['prizeYr'].items())
     return {
         'stands': 'expected market and transfer value · CS2', 'ab': 'xMV · xTV',
         'what': 'xMV is the prize money a player adds over a replacement for two seasons. xTV prices it on reported buyouts.',
         'use': 'The Counter-Strike transfer values, team values and signings tabs. Team value sums the five.',
-        'f': ["prize a year = Poisson(five's mean RWA, squared)", f"xTV = {fe['A']:.2f} × xMV · repl = tier-1 mean − {fe['q']:g} SD"],
+        'f': ["prize a year = Poisson(five's mean ARKRWA, squared)", f"xTV = {fe['A']:.2f} × xMV · repl = tier-1 mean − {fe['q']:g} SD"],
         'test': {'t': "a roster's prize money over the next 182 days · deviance explained", 'lo': False, 'unit': '',
                  'rows': [[nm.get(t['name'], t['name']), t['d2'], 1 if 'live' in t['name'] else 0] for t in c['tests']],
                  'n': f"held out {c['held'][0][:7]} on · {c['nTest']:,} roster snapshots"},
-        'viz': {'kind': 'line', 't': 'prize money a year · $ millions', 'x': "five's RWA over tier-1 mean", 'y': '$M',
+        'viz': {'kind': 'line', 't': 'prize money a year · $ millions', 'x': "five's ARKRWA over tier-1 mean", 'y': '$M',
                 'series': [{'n': 'prize curve', 'pts': [[a, round(b, 3)] for a, b in py]}], 'dots': 1, 'ylo': 0},
-        'top': {'t': f"highest xTV · $ millions · {v['asof'][:10]}", 'rows': [[p['n'], f"RWA {p['rwa']:+.2f}", p['tm'], p['xtv'] / 1e6, f"xMV {p['xmv'] / 1e6:.2f}"] for p in B], 'dec': 2},
+        'top': {'t': f"highest xTV · $ millions · {v['asof'][:10]}", 'rows': [[p['n'], f"ARKRWA {p['rwa']:+.2f}", p['tm'], p['xtv'] / 1e6, f"xMV {p['xmv'] / 1e6:.2f}"] for p in B], 'dec': 2},
         'foot': f"priced on {fe['n']} reported buyouts · leaving one out the typical miss is × {fe['loo'][0]['fx']:.2f}",
     }
 
@@ -307,9 +307,9 @@ def rar(h):
         'stands': 'rounds above replacement · CS2', 'ab': 'RAR',
         'what': 'The rounds a player won over a replacement pro across the last year, from that year\'s maps alone.',
         'use': 'The season total on the CS2 player board and all-time list. RAA is the same count against average on 1NT.',
-        'f': ['RAR = (season RWA − repl) × rounds / 100', 'RAA = season RWA × rounds / 100'],
+        'f': ['RAR = (season ARKRWA − repl) × rounds / 100', 'RAA = season ARKRWA × rounds / 100'],
         'viz': {'kind': 'dist', 't': f"player board · last year to {d['asof'][:10]}", 'unit': '', 'bins': h.hist([p['rar'] for p in B], 0, 300, 25), 'mark': 0, 'marks': [[0, 'repl']]},
-        'top': {'t': 'most rounds above replacement · last year', 'rows': [[p['n'], f"{p['maps']} maps", p['tm'], p['rar'], f"RWA {p['rwa']:+.2f}"] for p in top], 'dec': 1},
+        'top': {'t': 'most rounds above replacement · last year', 'rows': [[p['n'], f"{p['maps']} maps", p['tm'], p['rar'], f"ARKRWA {p['rwa']:+.2f}"] for p in top], 'dec': 1},
         'foot': 'replacement = the median active pro with 1,000+ rounds · no recency weight, no shrink',
     }
 
@@ -362,7 +362,7 @@ def mvp_cs(h):
                  'n': 'descriptive awards, with no held-out test of their own'},
         'viz': {'kind': 'bars', 't': f"map MVPs · season {d['season']}", 'unit': '', 'rows': [[p['name'], p.get('mapMvps') or 0] for p in P[:8]]},
         'top': {'t': 'series MVPs · latest first · series ARK Rating', 'rows': rows[:10], 'dec': 2},
-        'foot': 'ties go to more kills · RWA stands in when a map has no rating',
+        'foot': 'ties go to more kills · ARKRWA stands in when a map has no rating',
     }
 
 
@@ -376,15 +376,15 @@ def rwa_esea(h):
     P = sorted(d['p'].items(), key=lambda kv: -kv[1][0])
     pl = [[d['names'].get(k, k[:8]), f'{v[1]:,} rounds', '', v[0]] for k, v in P if v[1] >= 600][:10]
     return {
-        'stands': 'round win % added · ESEA', 'ab': 'RWA',
+        'stands': 'ARK round win % added (formerly RWA) · ESEA', 'ab': 'ARKRWA',
         'what': 'The round win % a league player adds per round, credited with the fives he played, where 0 is an average Main player.',
-        'use': 'The forecast number: the 1NT preview, scouting, team RWA and the league pricer.',
+        'use': 'The forecast number: the 1NT preview, scouting, team ARKRWA and the league pricer.',
         'f': ['box line on ARK weights + outcome credit', '+ the opposing five', 'shrunk 15 rounds toward the division'],
         'test': {'t': 'next match · log loss', 'lo': True, 'unit': '',
-                 'rows': [['RWA', t['new'], 1], ['RWA before Nov 30', t['base'], 0], ['ARK Rating', q['base'], 0]],
+                 'rows': [['ARKRWA', t['new'], 1], ['ARKRWA before Nov 30', t['base'], 0], ['ARK Rating', q['base'], 0]],
                  'n': f"held out seasons 58-59 · {t['n']:,} matches · t {t['t']:.2f} by match day"},
         'viz': {'kind': 'dist', 't': 'active league players', 'unit': '', 'bins': h.hist([v[0] for v in d['p'].values()], -10, 8, 1), 'mark': 0, 'marks': [[0, 'avg Main']]},
-        'top': {'t': 'top RWA · 600+ rounds', 'rows': pl, 'dec': 2, 'sign': True},
+        'top': {'t': 'top ARKRWA · 600+ rounds', 'rows': pl, 'dec': 2, 'sign': True},
     }
 
 
@@ -398,7 +398,7 @@ def ark_esea(h):
         'use': 'The descriptive number: box scores, the daily recap, MVPs, form charts and season tables.',
         'f': ['kills, deaths, damage, multi-kills, opening duels,', 'clutches, assists on fitted weights + outcome credit', 'no opponent credit'],
         'test': {'t': "team round share over a season · r", 'lo': False, 'unit': '',
-                 'rows': [['ARK Rating', s['round_share']['ark'], 1], ['RWA', s['round_share']['rwa'], 0]],
+                 'rows': [['ARK Rating', s['round_share']['ark'], 1], ['ARKRWA', s['round_share']['rwa'], 0]],
                  'n': f"seasons 58-59 · {s['round_share']['n']:,} team seasons · one map R² {q['d1_map']['ark_stats']['r2_as_is']:.2f} against {q['d1_map']['rwa_map']['r2_as_is']:.2f}"},
         'viz': {'kind': 'dist', 't': f"season {d['season']} division", 'unit': '', 'bins': h.hist([p['ark'] for p in d['rankings']['players']], .5, 1.6, .05), 'mark': 1, 'marks': [[1, 'average']]},
         'top': {'t': f"top ARK Rating · season {d['season']}", 'rows': pl, 'dec': 2},
@@ -406,10 +406,10 @@ def ark_esea(h):
 
 
 CARDS = [('GSAx', gsax), ('NHLe', nhle), ('NHLe+ (prospects)', nhle_plus), ('mWAR/1k', mwar),
-         ('tGAR (soccer prospects)', tgar), ('xMV', xmv), ('SV / SVAR (soccer)', sv_soccer), ('GAR / SVAR on FotMob (soccer)', fotmob), ('aGAR/90 (soccer rookies)', agar),
-         ('Elo / Elo+ (tennis)', elo), ('SPW+ / RPW+ / xHold / xBreak', spw), ('PA / rPA (tennis)', pa_tennis), ('SV+ (tennis)', svplus),
+         ('tGAR (soccer prospects)', tgar), ('xMV', xmv), ('ARKSV / ARKSVAR (soccer)', sv_soccer), ('GAR / ARKSVAR on FotMob (soccer)', fotmob), ('aGAR/90 (soccer rookies)', agar),
+         ('Elo / Elo+ (tennis)', elo), ('SPW+ / RPW+ / xHold / xBreak', spw), ('ARKPA / rARKPA (tennis)', pa_tennis), ('ARKSV+ (tennis)', svplus),
          ('xMV / xTV / team value (CS2)', cs_value), ('RAA / RAR (CS2)', rar), ('Plus stats (CS2)', plus_cs), ('Map MVP / series MVP (1NT)', mvp_cs),
-         ('RWA (ESEA)', rwa_esea), ('ARK Rating (ESEA)', ark_esea)]
+         ('ARKRWA (ESEA)', rwa_esea), ('ARK Rating (ESEA)', ark_esea)]
 
 
 def cards(h):

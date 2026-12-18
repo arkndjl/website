@@ -15,7 +15,7 @@
      "The rounds that gave D-ARKPM its minutes term found nothing for offense. Usage, assist rate, true shooting, offensive rebounds, turnovers, threes, and free throw rate on top of the blend ({@scripts/research/dxpm_nov30/round2_o.json:A.all.team|d3} against {@scripts/research/dxpm_nov30/round2_o.json:live|d3}), his own offensive on-off ({@scripts/research/dxpm_nov30/round3_o.json:terms.o.team|d3}), minutes a game, and a minutes shrink on every row all failed held out, so O-ARKPM is unchanged.",
      "pO-ARKPM is the offensive side of pARKPM, the projection for next season. It is the same three-season weighting on O-ARKPM before the team adjustment, shrunk toward its own role mean, -1.5 + .75 ln(1 + MP82 / 100), and it takes three quarters of the aging curve. On next season's team offense it reads {@scripts/research/dxpm_nov30/round5.json:sides.o.pO-ARKPM.team|d3} against {@scripts/research/dxpm_nov30/round5.json:sides.o.O-ARKPM.team|d3} for O-ARKPM, {@scripts/research/dxpm_nov30/round5.json:sides.o.O-DPM.team|d3} for O-DPM, and {@scripts/research/dxpm_nov30/round5.json:sides.o.O-BPM.team|d3} for O-BPM, and on its team-adjusted number it lost, so it stays on the blend."
     ],
-    "where": "NBA VORX/ARKPM leaders, rookies, team pages",
+    "where": "NBA VORA/ARKPM leaders, rookies, team pages",
     "sports": [
      "NBA"
     ]
@@ -36,7 +36,7 @@
      "pD-ARKPM is the defensive side of pARKPM, the projection for next season. It is the same three-season weighting on D-ARKPM as the board shows it, with the minutes term and the team adjustment in, shrunk toward its own role mean, -.5 + .25 ln(1 + MP82 / 100), and it takes one quarter of the aging curve. On the box blend it explained {@scripts/research/dxpm_nov30/round6.json:d.d.live|d3} of next season's team defense and on the board's number {@scripts/research/dxpm_nov30/round6.json:d.d.team|d3}, and it now reads {@scripts/research/dxpm_nov30/round5.json:sides.d.pD-ARKPM.team|d3} against {@scripts/research/dxpm_nov30/round5.json:sides.d.D-ARKPM.team|d3} for D-ARKPM, {@scripts/research/dxpm_nov30/round5.json:sides.d.D-DPM.team|d3} for D-DPM, and {@scripts/research/dxpm_nov30/round5.json:sides.d.D-BPM.team|d3} for D-BPM.",
      "MD and PAOE on the matchups view are a separate read on defense from the matchup data, and they are not in D-ARKPM."
     ],
-    "where": "NBA VORX/ARKPM leaders, rookies, team pages",
+    "where": "NBA VORA/ARKPM leaders, rookies, team pages",
     "sports": [
      "NBA"
     ]
@@ -44,7 +44,7 @@
   },
   {
    "section": "value",
-   "after": "VORX",
+   "after": "VORA",
    "entry": {
     "term": "aARKPM (NBA rookies)",
     "short": "aARKPM is a rookie's ARKPM with a credit for his age, ARKPM - .20 × (age - 21).",
@@ -52,7 +52,7 @@
      "ARKPM here is the rookie board's ARKPM shrunk by minutes toward a role mean (k 300), and age is his Basketball-Reference season age on Feb 1.",
      "The slope comes from a fit of rookies' ARKPM over their next three seasons on rookie ARKPM and age, on the 1,222 rookies of 2010-11 to 2022-23. The three-season ARKPM is weighted by minutes and shrunk toward -2 by 1,000 minutes, so a rookie who washes out sits near -2.",
      "Leaving one class out, RMSE goes from .977 to .942 (t = -4.74) and the Spearman order from .382 to .413 (11/14 classes). At 500+ rookie minutes RMSE goes from 1.167 to 1.105 (t = -4.82) and the order from .573 to .593.",
-     "On next-three-season VORX the RMSE also falls, from 3.584 to 3.472 (t = -4.10), but the order gets worse (.397 to .379).",
+     "On next-three-season VORA the RMSE also falls, from 3.584 to 3.472 (t = -4.10), but the order gets worse (.397 to .379).",
      "In this test the form with minutes added had the lowest RMSE (.876), and the rookie 3Y is built on those inputs. aARKPM is display only."
     ],
     "where": "NBA rookies (aARKPM view)",
@@ -73,9 +73,9 @@
      "Before the shrink it read {@data/cbb_side_research.json:ship.o.ARKPM before.team|d3}, and the shrink, picked on the other pairs each time, won all 18. The public halves given the same shrink read {@data/cbb_side_research.json:ship.o.BPM shrunk.team|d3} for O-BPM and {@data/cbb_side_research.json:ship.o.GBPM shrunk.team|d3} for game BPM, so most of the lead over the published numbers comes from the low-minute rows, which the published numbers leave as they are.",
      "This season's team adjusted offense from the minutes-weighted sum is {@data/cbb_side_research.json:ship.o.ARKPM.describe|d3}, compared to {@data/cbb_side_research.json:ship.o.BPM.describe|d3} for O-BPM, whose team totals are set on adjusted efficiency itself. A player's O-ARKPM against the mean of his next season's O-BPM and game BPM half is r = {@data/cbb_side_research.json:ship.o.ARKPM.avg|d3}, compared to {@data/cbb_side_research.json:ship.o.BPM.avg|d3} for O-BPM.",
      "The NBA team adjustment, where the team's sum is set equal to its adjusted offense, lost to the game BPM shift next season ({@data/cbb_side_research.json:ideas.o.team.grid.xpm|d3} to {@data/cbb_side_research.json:ideas.o.team.grid.live|d3}), and box terms on top (assist rate, usage, true shooting, offensive rebounds, turnovers, free throw rate, and threes) failed held out as well ({@data/cbb_side_research.json:ideas.o.box.team|d3}).",
-     "O-ARKPM and D-ARKPM add up to ARKPM. VORX reads the unshrunk number, since it has its own shrink of the same size."
+     "O-ARKPM and D-ARKPM add up to ARKPM. VORA reads the unshrunk number, since it has its own shrink of the same size."
     ],
-    "where": "CBB stats, VORX/ARKPM leaders, board hover",
+    "where": "CBB stats, VORA/ARKPM leaders, board hover",
     "sports": [
      "CBB"
     ]
@@ -93,9 +93,9 @@
      "Before the shrink it read {@data/cbb_side_research.json:ship.d.ARKPM before.team|d3}, and the shrink, picked on the other pairs each time, won all 18. The public halves given the same shrink read {@data/cbb_side_research.json:ship.d.BPM shrunk.team|d3} for D-BPM and {@data/cbb_side_research.json:ship.d.GBPM shrunk.team|d3} for game BPM, so most of the lead over the published numbers comes from the low-minute rows, which the published numbers leave as they are.",
      "This season's team adjusted defense from the minutes-weighted sum is {@data/cbb_side_research.json:ship.d.ARKPM.describe|d3}, compared to {@data/cbb_side_research.json:ship.d.BPM.describe|d3} for D-BPM, whose team totals are set on adjusted efficiency itself. A player's D-ARKPM against the mean of his next season's D-BPM and game BPM half is r = {@data/cbb_side_research.json:ship.d.ARKPM.avg|d3}, compared to {@data/cbb_side_research.json:ship.d.BPM.avg|d3} for D-BPM.",
      "The NBA team adjustment, where the team's sum is set equal to its adjusted defense, lost to the game BPM shift next season ({@data/cbb_side_research.json:ideas.d.team.grid.xpm|d3} to {@data/cbb_side_research.json:ideas.d.team.grid.live|d3}), and box terms on top (steal rate, block rate, defensive rebounds, fouls, and height) failed held out as well ({@data/cbb_side_research.json:ideas.d.box.team|d3}).",
-     "Positive is good on both sides, and O-ARKPM and D-ARKPM add up to ARKPM. VORX reads the unshrunk number, since it has its own shrink of the same size."
+     "Positive is good on both sides, and O-ARKPM and D-ARKPM add up to ARKPM. VORA reads the unshrunk number, since it has its own shrink of the same size."
     ],
-    "where": "CBB stats, VORX/ARKPM leaders, board hover",
+    "where": "CBB stats, VORA/ARKPM leaders, board hover",
     "sports": [
      "CBB"
     ]

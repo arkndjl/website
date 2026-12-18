@@ -671,11 +671,11 @@ def logos():
     # white edge, blue rim, silver band, NEW YORK on the arch, KNICKS with a blue drop shadow,
     # and the ball sitting in the point of the triangle.
     g = Grid(48, 48)
-    WH, BL, DB, OR, SV, SEAM = "#ffffff", "#006bb6", "#00438a", "#f58426", "#bec0c2", "#1d1d1b"
+    WH, BL, DB, OR, ARKSV, SEAM = "#ffffff", "#006bb6", "#00438a", "#f58426", "#bec0c2", "#1d1d1b"
     g.poly([(8, 3), (40, 3), (43, 6), (44, 12), (4, 12), (5, 6)], WH)  # the arch behind NEW YORK
     g.poly([(0, 11), (48, 11), (24, 46)], WH)                       # the triangle
     g.poly([(2.5, 12.5), (45.5, 12.5), (24, 43.5)], BL)              # blue rim
-    g.poly([(6.5, 14.5), (41.5, 14.5), (24, 39.5)], SV)              # silver band
+    g.poly([(6.5, 14.5), (41.5, 14.5), (24, 39.5)], ARKSV)              # silver band
     for k in range(4):                                              # blue shadow stripes in the band
         g.poly([(9 + 9 * k, 14.5), (11 + 9 * k, 14.5), (17 + 4 * k, 27), (15 + 4 * k, 27)], BL)
     x = 8

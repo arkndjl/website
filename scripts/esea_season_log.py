@@ -2,7 +2,7 @@
 """1NT ESEA season log: one entry per league season (S53 on) for the season summary window and its GFX cards.
 
 Per season: record (matches, maps, rounds), every league match in order (regular season then playoffs) with its
-maps and round diff, round diff by map, and each player's line for that season only (RWA from data/esea_rwa.json
+maps and round diff, round diff by map, and each player's line for that season only (ARKRWA from data/esea_rwa.json
 'seasons', joined by FACEIT id -> current nick exactly like the players_sNN.exe cards; the rest from data/esea.json
 'players' (current season) and 'seasons' (past)).
 
@@ -151,7 +151,7 @@ def main():
     for k, s in old.items():
         if cur and int(k) < cur and len((out.get(k) or {}).get('matches') or []) < len(s.get('matches') or []):
             out[k] = {kk: v for kk, v in s.items() if kk != 'current'}
-    for s in out.values():   # RWA first (it beat ARK Rating held out), ARK Rating when a season has no RWA line
+    for s in out.values():   # ARKRWA first (it beat ARK Rating held out), ARK Rating when a season has no ARKRWA line
         s['players'].sort(key=lambda p: (p.get('rwa') is None, -(p.get('rwa') if p.get('rwa') is not None else p.get('rating') or 0)))
     res = {'asof': D.get('asof'), 'current': cur, 'seasons': dict(sorted(out.items(), key=lambda kv: -int(kv[0])))}
     with open(os.path.join(ROOT, 'data', 'esea_seasons.json'), 'w') as f:

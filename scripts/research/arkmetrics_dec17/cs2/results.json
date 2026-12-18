@@ -21,11 +21,11 @@
     "all": 0.9659,
     "held": 0.9672
    },
-   "map RWA": {
+   "map ARKRWA": {
     "all": 0.9287,
     "held": 0.9281
    },
-   "map RWA, no plus-minus": {
+   "map ARKRWA, no plus-minus": {
     "all": 0.8687,
     "held": 0.8703
    }
@@ -184,7 +184,7 @@
  "tests": [
   {
    "key": "cs2_pro_stats_one_map",
-   "what": "stat line against the map RWA on one map",
+   "what": "stat line against the map ARKRWA on one map",
    "target": "R2 of a map round share from the two fives, by month",
    "before": 0.9281,
    "after": 0.9247,
@@ -196,7 +196,7 @@
   },
   {
    "key": "cs2_pro_ark_heldhalf",
-   "what": "ARK form (stat line + outcome credit, no opponents) against season RWA",
+   "what": "ARK form (stat line + outcome credit, no opponents) against season ARKRWA",
    "target": "held-out-half describe R2 by month",
    "before": 0.1125,
    "after": 0.0441,
@@ -223,7 +223,7 @@
   },
   {
    "key": "cs2_pro_stats_heldhalf",
-   "what": "stat line alone against season RWA",
+   "what": "stat line alone against season ARKRWA",
    "target": "held-out-half describe R2 by month",
    "before": 0.1125,
    "after": 0.0441,
@@ -250,7 +250,7 @@
   },
   {
    "key": "cs2_pro_srwa_in_heldhalf",
-   "what": "season RWA with opponents solved inside the window against season RWA",
+   "what": "season ARKRWA with opponents solved inside the window against season ARKRWA",
    "target": "held-out-half describe R2 by month",
    "before": 0.1125,
    "after": 0.0997,
@@ -277,7 +277,7 @@
   },
   {
    "key": "cs2_pro_srwa_in0_heldhalf",
-   "what": "the same without the tier lift against season RWA",
+   "what": "the same without the tier lift against season ARKRWA",
    "target": "held-out-half describe R2 by month",
    "before": 0.1125,
    "after": 0.0828,
@@ -306,19 +306,19 @@
  "carried": {
   "pro_rating_next_month_r2": {
    "v": 0.1239,
-   "src": "scripts/research/metric_audit_nov24/cs2/harness.json:metrics.RWA rating.predictTeamBoard"
+   "src": "scripts/research/metric_audit_nov24/cs2/harness.json:metrics.ARKRWA rating.predictTeamBoard"
   },
   "pro_rating_player_r": {
    "v": 0.8201,
-   "src": "scripts/research/metric_audit_nov24/cs2/harness.json:metrics.RWA rating.playerRValue"
+   "src": "scripts/research/metric_audit_nov24/cs2/harness.json:metrics.ARKRWA rating.playerRValue"
   },
   "pro_srwa_next_month_r2": {
    "v": 0.0689,
-   "src": "scripts/research/metric_audit_nov24/cs2/harness.json:metrics.season RWA.predictTeamBoard"
+   "src": "scripts/research/metric_audit_nov24/cs2/harness.json:metrics.season ARKRWA.predictTeamBoard"
   },
   "pro_srwa_player_r": {
    "v": 0.7299,
-   "src": "scripts/research/metric_audit_nov24/cs2/harness.json:metrics.season RWA.playerRValue"
+   "src": "scripts/research/metric_audit_nov24/cs2/harness.json:metrics.season ARKRWA.playerRValue"
   },
   "pro_kd_next_month_r2": {
    "v": 0.0754,

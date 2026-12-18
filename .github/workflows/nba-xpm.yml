@@ -197,7 +197,7 @@ jobs:
       - name: Player projections
         continue-on-error: true
         run: python3 scripts/nba_preseason.py && python3 scripts/nba_players.py
-      # 20th / 50th / 80th percentile VORX and box-score stats, season and rest of season (scripts/player_pctl.py)
+      # 20th / 50th / 80th percentile VORA and box-score stats, season and rest of season (scripts/player_pctl.py)
       - name: Percentile projections
         continue-on-error: true
         run: python3 scripts/player_pctl.py nba

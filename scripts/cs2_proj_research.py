@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Research + fit (Nov 3 2026): a 6-month RWA projection for the Counter-Strike players board (scripts/cs2_players.py).
+"""Research + fit (Nov 3 2026): a 6-month ARKRWA projection for the Counter-Strike players board (scripts/cs2_players.py).
 
     python3 scripts/cs2_proj_research.py      # numpy; writes data/cs2_proj_fit.json (~2 min)
 
 Rows: the board pool at the first of every month 2024-07 on (1,000+ rounds in the last year, a map in the last 120 days,
 the board's own rule), each player's rating th at that day (cs2_players.ratings with the live fit settings, so a row
-is exactly the RWA the board showed then, before the a / 2 scale) minus the pool mean that day.
+is exactly the ARKRWA the board showed then, before the a / 2 scale) minus the pool mean that day.
 Target: the same player's rating 182 days later minus that day's pool mean, players still in the pool (survivors).
 Nothing after the cut enters a row; the target's ratings use only maps before T + 182.
 Forms (4 tried):
@@ -19,7 +19,7 @@ the cuts from HELD on. Paired t of squared error with PLAYERS as units (a player
 held calibration slope. Kept: the simplest form that beats flat with t <= -2, most months and slope .8-1.2; a richer
 form replaces it only if it beats the simpler one the same way.
 Results (Nov 3 2026; 23 cuts Jul 2024 - May 2026, 4,771 train rows, 9,685 held rows, 1,255 held players), held RMSE on
-the board's RWA scale: flat .507, rate .496 (t -.06 vs flat), age .485 (t -2.41, 9/11 months, slope 1.02; vs rate t
+the board's ARKRWA scale: flat .507, rate .496 (t -.06 vs flat), age .485 (t -2.41, 9/11 months, slope 1.02; vs rate t
 -7.4, 11/11), proj .492 (vs age t +5.0, 0/11: maps and S/A share hurt, the ratings already carry the tier lift).
 Kept: age. The live board's 6M column uses cLive (the age form refit on every row with a target). The monthly
 cs2.yml refit reruns this with the same held start, so the gate keeps scoring new months.
@@ -113,7 +113,7 @@ def main():
         coef[f] = [round(float(v), 5) for v in b]
     yt, pid, Tt = y[te], A["pid"][te], A["T"][te]
     e = {f: (pr[f] - yt) ** 2 for f in FORMS}
-    a = p["a"] / 2                                  # board scale: RWA = a / 2 x rating
+    a = p["a"] / 2                                  # board scale: ARKRWA = a / 2 x rating
     res = {"h": H, "held": HELD, "cuts": [dt.date.fromordinal(cuts[0]).isoformat(), dt.date.fromordinal(cuts[-1]).isoformat()],
            "nTrain": int(tr.sum()), "nHeld": int(te.sum()), "playersHeld": int(len(set(pid))),
            "rmseRWA": {f: round(float(a * np.sqrt(e[f].mean())), 4) for f in FORMS},

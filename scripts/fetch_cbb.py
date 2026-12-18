@@ -42,7 +42,7 @@ LABEL = {   # driver names for the scouting report
     'nprev': 'seasons played', 'transfer': 'transfer', 'bpm_rel': 'BPM vs role', 'obpm_rel': 'offensive BPM vs role',
     'dbpm_rel': 'defensive BPM vs role', 'bpm_x_age': 'production for age', 'rg_lrk': 'recruiting rank (On3, 247, Barttorvik)',
     'unranked2': 'unranked', 'boards': 'draft boards (consensus)', 'prpg': 'PRPG!', 'dprpg': 'D-PRPG', 'age2': 'age curve', 'dunk_rel': 'dunk rate for role',
-    'combine': 'combine testing', 'splus': 'Stat+ (BPM vs position)', 'waa': 'WAA', 'mates_war': "returning teammates' VORX", 'tal_team': "teammates' recruiting",
+    'combine': 'combine testing', 'splus': 'Stat+ (BPM vs position)', 'waa': 'WAA', 'mates_war': "returning teammates' VORA", 'tal_team': "teammates' recruiting",
     'tr_up': 'transfer up', 'tr_down': 'transfer down'}
 
 

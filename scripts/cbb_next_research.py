@@ -2,7 +2,7 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """CBB next-season player value (Nov 3 2026): research for a "next" WAR column on the CBB WAR / stats tabs.
 
-Target: next season's CBB VORX at a 31-game season, (ARKPM + 1.4) x min% / 100 x 31 x .68 x WPP (scripts/cbb_tabs.py VORX,
+Target: next season's CBB VORA at a 31-game season, (ARKPM + 1.4) x min% / 100 x 31 x .68 x WPP (scripts/cbb_tabs.py VORA,
 pace 68, replacement -1.4; ARKPM = rARKPM, scripts/cbb_xpm_hist.py; BPM + 2 before Nov 26 2026), for returners and D-I transfers
 who play D-I the next season (Barttorvik research seasons). Every ARKPM input is point in time (scripts/cbb_xpm_hist.py): last
 season's pARKPM (board form) is the roster row's rate and the grid's history input, the value held flat and the position /
@@ -204,7 +204,7 @@ def main():
     nxt = live2027(by, ts, pm, cfull)
     json.dump({'built': 'scripts/cbb_next_research.py', 'season': LAST + 1, 'war': nxt}, open(NEXT, 'w'), separators=(',', ':'))
     print(NEXT, len(nxt), 'players')
-    json.dump({'built': 'scripts/cbb_next_research.py', 'target': 'next-season VORX at 31 games, (ARKPM + 1.4) x min% / 100 x 31 x .68 x .01872',
+    json.dump({'built': 'scripts/cbb_next_research.py', 'target': 'next-season VORA at 31 games, (ARKPM + 1.4) x min% / 100 x 31 x .68 x .01872',
                'units': 'returners + D-I transfers who play D-I next season', 'walk_forward': [FIRST, LAST], 'forms_tried': 4,
                'summary': summ, 'M2': [round(float(v), 5) for v in cfull], 'n_fit': len(trr),
                'posmean': {str(LAST): pm[LAST]}, 'inseason': out}, open(OUT, 'w'), indent=1)

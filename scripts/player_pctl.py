@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""20th / 50th / 80th percentile projections for the NFL, NBA and NHL ARKBOARDs: each player's value (NFL WAR, NBA VORX,
+"""20th / 50th / 80th percentile projections for the NFL, NBA and NHL ARKBOARDs: each player's value (NFL WAR, NBA VORA,
 NHL WAR) and box-score stats, rest of season and full season (to date + rest of season).
 
     python3 scripts/player_pctl.py --frames nhl     # backtest frames from game logs (NHL stats API), scripts/.cache/pctl
@@ -15,7 +15,7 @@ Model, the same for every sport and stat. Rest of season = rate x exposure (NBA 
   rate      prior = his last three seasons (Marcel 1 / .7 / .5) shrunk toward his group's rate with K exposure, K fit;
             spread of true rates around the prior and noise per unit of exposure fit on season-level errors
             (e^2 = a m^2 + b + phi m / e for counting stats, tau^2 + sigma^2 / e for value), then updated with the season
-            to date (normal-normal); NBA VORX uses ARKPM (proj)'s prior and fit (scripts/nba_proj.py) on .030 (ARKPM + 1.4) MP / 48
+            to date (normal-normal); NBA VORA uses ARKPM (proj)'s prior and fit (scripts/nba_proj.py) on .030 (ARKPM + 1.4) MP / 48
   outcome   counting stats: gamma with variance phi x mean around rate x exposure; value: normal, sigma^2 x exposure
 2,000 draws a player give the 20th, 50th and 80th percentiles. The test: every season held out in turn, are 20% / 50% /
 80% of held-out outcomes below p20 / p50 / p80, overall and by how much of the season was left. Only what passes is
@@ -46,7 +46,7 @@ MARCEL = (1.0, 0.7, 0.5)
 SPEC = {
     'nba': {'unit': 'min', 'cps': (5, 10, 20, 35, 50, 65), 'A': 10.0, 'B': 5.0, 'gs_new': 0.7,
             'role': {'G': 20, 'F': 20, 'C': 20},
-            'targets': [('vorx', 'VORX', 'xpm', None, 1), ('pts', 'PTS', 'count', None, 0), ('reb', 'REB', 'count', None, 0),
+            'targets': [('vorx', 'VORA', 'xpm', None, 1), ('pts', 'PTS', 'count', None, 0), ('reb', 'REB', 'count', None, 0),
                         ('ast', 'AST', 'count', None, 0), ('fg3', '3PM', 'count', None, 0), ('stl', 'STL', 'count', None, 0),
                         ('blk', 'BLK', 'count', None, 0)]},
     'nhl': {'unit': 'toi', 'cps': (5, 10, 20, 35, 50, 65), 'A': 10.0, 'B': 5.0, 'gs_new': 0.7,
@@ -800,7 +800,7 @@ def _fit_target(sport, spec, F, H, seasons, ex, pools_by, k, kind, grps, dec, rn
 
 # ---------------------------------------------------------------- NBA: ARKPM (proj) model on the season files
 def _nba_xpm_tables(F):
-    """season VORX / ARKPM / MP by ESPN id (matched by name and team from bbref ids), the prior, vet flags"""
+    """season VORA / ARKPM / MP by ESPN id (matched by name and team from bbref ids), the prior, vet flags"""
     import nba_xpm as XM
     import nba_proj as NP
     import names as NM
@@ -943,7 +943,7 @@ def project(sport, S, cur, tlen, value_td, X=None):
 
 
 DEF = {
-    'nba': 'Rest of season = rate x minutes. Rate: his last three seasons blended with this one (VORX on ARKPM (proj)); '
+    'nba': 'Rest of season = rate x minutes. Rate: his last three seasons blended with this one (VORA on ARKPM (proj)); '
            'minutes: games left x share played x minutes a game, with the misses seen in past seasons.',
     'nhl': 'Rest of season = rate x ice time. Rate: his last three seasons blended with this one; ice time: games left x '
            'share played x minutes a game, with the misses seen in past seasons.',

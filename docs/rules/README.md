@@ -9,7 +9,7 @@ CLAUDE.md at the repo root carries the short form and the per-feature rules; the
 | [copy-voice.md](copy-voice.md) | Noah's voice, no LLM phrasing, no blurbs, ARKLOG no-AI rule, PROCESS articles, articleGFX |
 | [models-tests.md](models-tests.md) | held-out backtests, lockbox, cross-sport rule, context metric rule, ship gate |
 | [boards.md](boards.md) | column order, FV display, recruits, next up, standouts, tabs |
-| [metrics.md](metrics.md) | metric definitions (FV, ARKPM family, VORX, WAR, NIL, DECT, Ret%, stars) |
+| [metrics.md](metrics.md) | metric definitions (FV, ARKPM family, VORA, WAR, NIL, DECT, Ret%, stars) |
 | [sections.md](sections.md) | 1NT, LAURSEN_111, ST. CLAIRE, ARKLIBRARY, Predictions, hidden pages |
 | [workflow.md](workflow.md) | posting schedule, merge and check_live, deploy gotchas, effort, threads |
 

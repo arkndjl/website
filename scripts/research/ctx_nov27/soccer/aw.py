@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""T6: soccer award voter models with SVAR in place of GAR (prereg.md). Shipped voter models only (test.pass in
+"""T6: soccer award voter models with ARKSVAR in place of GAR (prereg.md). Shipped voter models only (test.pass in
 data/awards_fit.json): Ballon d'Or, Serie A MVP, UNFP. Votes from Wikipedia (the awards cache), seasons 2015-2026.
 
     python3 scripts/research/ctx_nov27/soccer/aw.py     # -> aw.json here

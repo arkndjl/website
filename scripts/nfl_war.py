@@ -7,7 +7,7 @@
     python3 scripts/nfl_war.py --calibrate  # refit the WAR scale on 2021-25 team seasons: data/nfl_war_calib.json
     python3 scripts/nfl_war.py --positions  # refit the replacement line for each sub-position: data/nfl_war_pos.json
 
-The board's WAR is .6 x this AV WAR + .4 x XV (scripts/nfl_xv.py, data/nfl_xv.json): XV measures quality by the stat-line
+The board's WAR is .6 x this AV WAR + .4 x ARKV (scripts/nfl_xv.py, data/nfl_xv.json): ARKV measures quality by the stat-line
 parts that track team margin, and the blend is where a point of value lost to an absence costs a point of margin
 (missed games 2018-25, held-out seasons; AV WAR alone explains less than half as much, next season and contracts tie).
 war_ledger (the game model's injury costs) stays on AV WAR. Rows carry wav (AV WAR) and xv.
@@ -582,7 +582,7 @@ def build():
 
 
 def board(y, thru=None, fresh=False, st=True):
-    """the board's rows for season y before week thru (whole season if None): (players, replacement lines, XV alpha);
+    """the board's rows for season y before week thru (whole season if None): (players, replacement lines, ARKV alpha);
     scripts/player_pctl.py walks past seasons week by week through it. st: special teams (nfl_st_war.py) in WAR, with
     kicker and punter rows"""
     with open(FIT) as f:
@@ -636,14 +636,14 @@ def board(y, thru=None, fresh=False, st=True):
         if sd.get('adv'):
             a['st']['prss'] += sd['adv'].get((pfr, t), {}).get('prss', 0)
     teamg = {t: v['g'] for t, v in sd['team'].items()}
-    # XV (scripts/nfl_xv.py): WAR on the stat-line parts that track team margin; the board's WAR blends it with AV's
+    # ARKV (scripts/nfl_xv.py): WAR on the stat-line parts that track team margin; the board's WAR blends it with AV's
     try:
         import nfl_xv
         prow = []
         xside = {}
         xvs, alpha = nfl_xv.board_xv(y, sd, ros, b, rows_out=prow, sides=xside)
     except Exception as e:   # the board still builds on AV alone
-        print(f'nfl war: XV skipped ({e!r})')
+        print(f'nfl war: ARKV skipped ({e!r})')
         xvs, alpha, prow, xside = None, None, [], {}
     # predictive badges (scripts/nfl_badges.py: only those that beat this season's WAR on next season's, held out)
     try:
@@ -694,7 +694,7 @@ def board(y, thru=None, fresh=False, st=True):
         sub = a['sub'].most_common(1)[0][0]
         # waa: wins over an average regular at his sub-position for the same snaps
         waa = war - a['avg'] if value else None    # special teams are over average already
-        # two-way: each side's WAR (AV WAR and XV blended the same way) and snaps, and the other side's position
+        # two-way: each side's WAR (AV WAR and ARKV blended the same way) and snaps, and the other side's position
         two = None
         if min(a['ss']) >= TWO_WAY_MIN:
             ws = [a['ws'][i] if xv is None else alpha * xside.get((pfr, i), 0.0) + (1 - alpha) * a['ws'][i] for i in (0, 1)]

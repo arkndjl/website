@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Soccer GAR and SVAR (goals over replacement) with the team adjustment to actual goal difference, big five 2014-15 ..
+"""Soccer GAR and ARKSVAR (goals over replacement) with the team adjustment to actual goal difference, big five 2014-15 ..
 2025-26. Exposure = matches of minutes (min / 90) per club stint (static/data/soccer-war rows); result = league goal
 difference from ESPN's game log (scripts/soccer_games_hist.json.gz, Understat is down), names via data/soccer_logos.json.
 Teams centred within league-season (as soccer_players.py's fit), so the league-strength term stays in every value."""
@@ -39,7 +39,7 @@ def season(S, key):
 
 
 out = {}
-for key, nm in (('gar', 'GAR'), ('svar', 'SVAR')):
+for key, nm in (('gar', 'GAR'), ('svar', 'ARKSVAR')):
     D = {S: season(S, key) for S in range(2015, 2027)}
     for S in D: print(S, key, len(D[S]['team']), 'teams', sum(e for _, _, e in D[S]['parts']) / max(1, sum(g for _, g in D[S]['team'].values())), 'player-matches a team-match', flush=True)
     out[nm] = core.run(D, list(range(2015, 2026)), 10, 10, nm)

@@ -77,7 +77,7 @@ def nba():
     yrs = span(S[0]['label'], S[-1]['label'])
     top = lambda k: [[p['n'], p['lab'], p['tm'], p[k]] for p in best(rows, k)]
     last = [p for p in S[-1]['players'] if (p.get('mp') or 0) >= 1000 * S[-1]['games'] / 82]
-    A = J('data/nba_xpm_research_nov03.json')            # the blend grid (weight on DPM, leave one season out) and the VORX audit
+    A = J('data/nba_xpm_research_nov03.json')            # the blend grid (weight on DPM, leave one season out) and the VORA audit
     g, lo = A['fixed_grid'], A['candidates']['C1_one_weight']['loso']
     ts = f"{lo['n']} team seasons {yr2(min(lo['picks']), max(lo['picks']))}"
     K, REP = const('scripts/nba_xpm.py', 'VORX_K'), const('scripts/nba_xpm.py', 'VORX_REP')
@@ -85,7 +85,7 @@ def nba():
     xpm = {
         'stands': 'ARK Plus-Minus (formerly XPM) · NBA',
         'what': 'The points a player adds per 100 possessions over an average player, as played.',
-        'use': 'It is the headline number on every NBA board, and it feeds VORX, the game models, and the CBB FV target.',
+        'use': 'It is the headline number on every NBA board, and it feeds VORA, the game models, and the CBB FV target.',
         'f': ['ARKPM = .5 DPM + .5 BPM + team adjustment', 'O-ARKPM, D-ARKPM: same blend each side', 'defense adds .4 × z(minutes a game)'],
         'parts': [['databallr DPM', .5], ['Basketball-Reference BPM', .5]],
         # against xpmhoops.com's XPM and the published metrics on the same players (scripts/research/xpmhoops_dec18/test.py:
@@ -101,14 +101,14 @@ def nba():
         'foot': 'qualified = 1,000 MP a 82 games · BPM only where no DPM row',
     }
     vorx = {
-        'stands': 'Value Over Replacement ARKPM · NBA',
+        'stands': 'Value Over Replacement ARKPM (formerly VORX) · NBA',
         'what': 'The wins a player adds over a replacement player across his minutes.',
         'use': 'The ARKPM and rookie boards sort by it by default, and contract value converts it to dollars.',
-        'f': [f'VORX = {d3(K)} × (ARKPM + {-REP:g}) × MP / 48', f'replacement ARKPM {REP:g} · {d3(K)} wins a point'],
+        'f': [f'VORA = {d3(K)} × (ARKPM + {-REP:g}) × MP / 48', f'replacement ARKPM {REP:g} · {d3(K)} wins a point'],
         'test': {'t': 'team wins from summed value · RMSE in wins', 'lo': True, 'unit': '',
                  'rows': [['on ARKPM', va['xpm']['loso_rmse_wins'], 1], ['on shrunk ARKPM', va['sxpm']['loso_rmse_wins'], 0]],
                  'n': f"leave one season out · {ts} · fitted slope {d3(va['xpm']['k_all'], 4)}"},
-        'viz': {'kind': 'bars', 't': 'VORX at 2,000 MP', 'unit': '',
+        'viz': {'kind': 'bars', 't': 'VORA at 2,000 MP', 'unit': '',
                 'rows': [[f'ARKPM {REP:g}', 0]] + [[f'ARKPM +{x}' if x else 'ARKPM 0', round(K * (x - REP) * 2000 / 48, 2)] for x in (0, 2, 4, 6)]},
         'top': {'t': f'best season per player · {yrs}', 'rows': top('vorx'), 'dec': 1},
         'foot': f'constants fit to team wins, {ts}',
@@ -157,7 +157,7 @@ def nhl():
         'stands': 'projected WAR · NHL',
         'what': 'Expected WAR next season, from shrunk and weighted rates and projected ice time.',
         'use': 'It is the forward-looking value behind rosters, trades, backups, and the game model.',
-        'f': ['HPM = Marcel rates (' + ' / '.join(d3(w, 2).rstrip('0').rstrip('.') if w < 1 else f'{w:g}' for w in wts) + '), shrunk', 'pWAR = (HPM − repl) × TOI / 60 ÷ goals a win'],
+        'f': ['ARKHPM = Marcel rates (' + ' / '.join(d3(w, 2).rstrip('0').rstrip('.') if w < 1 else f'{w:g}' for w in wts) + '), shrunk', 'pWAR = (ARKHPM − repl) × TOI / 60 ÷ goals a win'],
         'test': {'t': 'next-season team goal diff · R²', 'lo': False, 'unit': '',
                  'rows': [['pWAR', fit['r2'], 1], ['points only', fit['r2Points'], 0], ['on-ice xG only', fit['r2OnIceXg'], 0]],
                  'n': f"leave one season out · {fit['teamSeasons']} team seasons"},
@@ -199,10 +199,10 @@ def nfl():
         'stands': 'wins above replacement · NFL',
         'what': 'The wins a player added over a replacement player at his position, on both sides of the ball.',
         'use': 'It is season value on the NFL board, and it feeds team WAR, rookies, and standouts.',
-        'f': [f"WAR = {d3(1 - a, 1)} × AV WAR + {d3(a, 1)} × XV", f"AV WAR = (AV − repl AV × snaps) × {d3(W['warPerAv'])}"],
-        'parts': [['AV WAR', round(1 - a, 2)], ['XV (stat lines)', a]],
+        'f': [f"WAR = {d3(1 - a, 1)} × AV WAR + {d3(a, 1)} × ARKV", f"AV WAR = (AV − repl AV × snaps) × {d3(W['warPerAv'])}"],
+        'parts': [['AV WAR', round(1 - a, 2)], ['ARKV (stat lines)', a]],
         'test': {'t': 'margin lost on missed games · t', 'lo': False, 'unit': '',
-                 'rows': [['XV', m['xv']['t'], 1], ['AV WAR', m['war']['t'], 0]], 'n': f"{m['games']:,} missed games · {yr2(*X['years'])}"},
+                 'rows': [['ARKV', m['xv']['t'], 1], ['AV WAR', m['war']['t'], 0]], 'n': f"{m['games']:,} missed games · {yr2(*X['years'])}"},
         'viz': {'kind': 'dist', 't': f"200+ snaps · {d['season']} through week {d['week']}", 'unit': '',
                 'bins': hist([p['war'] for p in P if (p.get('sn') or 0) >= 200], -0.25, 1.25, .125), 'mark': 0, 'marks': [[0, 'repl']]},
         'top': {'t': f"{d['season']} season to date", 'rows': [[p['n'], p['pos'], p['tm'], p['war']] for p in sorted(P, key=lambda p: -p['war'])[:10]], 'dec': 2},
@@ -233,16 +233,16 @@ def cs2():
     sc = {s['name']: s['r2'] for s in d['fit']['score']}
     b = sorted(d['board'], key=lambda r: -r['rwa'])
     return {
-        'stands': 'round win % added · CS2',
+        'stands': 'ARK round win % added (formerly RWA) · CS2',
         'what': 'The round win % a player adds per round, adjusted for opponents, where 0 is an average tier-1 starter.',
         'use': 'It drives the player board, prospect FV, and the player term in series odds.',
         'f': ['box: round share on per-round stat lines', '+ ½ plus-minus residual', '+ tier lift · opponents credited'],
         'test': {'t': 'next-map round share · R²', 'lo': False, 'unit': '',
-                 'rows': [[lab, sc[k], own] for lab, k, own in (('RWA', 'ARK player rating', 1), ('Nov 2 RWA', 'Nov 2 rating (no headshots, damage taken, plus-minus or tier lift)', 0),
+                 'rows': [[lab, sc[k], own] for lab, k, own in (('ARKRWA', 'ARK player rating', 1), ('Nov 2 ARKRWA', 'Nov 2 rating (no headshots, damage taken, plus-minus or tier lift)', 0),
                                                               ('no opponent credit', 'no opponent credit', 0), ('K-D per round', 'kills minus deaths per round', 0)) if k in sc],
                  'n': f"held out {d['fit']['held'][0][:7]} on · {d['fit']['score'][0]['n']:,} player-maps"},
         'viz': {'kind': 'dist', 't': 'board', 'unit': '', 'bins': hist([p['rwa'] for p in b], -4, 4, .5), 'mark': 0, 'marks': [[0, 'avg tier-1']]},
-        'top': {'t': f"top RWA · maps since {d['first'][:4]}", 'rows': [[p['n'], f"{p['maps']} maps", p['tm'], p['rwa']] for p in b[:10]], 'dec': 2, 'sign': True},
+        'top': {'t': f"top ARKRWA · maps since {d['first'][:4]}", 'rows': [[p['n'], f"{p['maps']} maps", p['tm'], p['rwa']] for p in b[:10]], 'dec': 2, 'sign': True},
     }
 
 
@@ -252,7 +252,7 @@ def gleague():
     rows = [dict(p, lab=str(s['season'] - 1) + '-' + str(s['season'])[2:]) for s in S for p in s['players'] if p.get('p1') is not None]
     return {
         'stands': 'chance of NBA minutes · G League',
-        'what': 'The chance a G League player plays NBA minutes next season, with 500% and xVORX covering bigger roles.',
+        'what': 'The chance a G League player plays NBA minutes next season, with 500% and xVORA covering bigger roles.',
         'use': 'The G League tab uses it to order who is next up.',
         'f': ['ridge logistic: age, minutes, per-36 box,', 'efficiency, NBA history, draft slot'],
         'test': {'t': 'next season NBA minutes · AUC', 'lo': False, 'unit': '',
@@ -260,7 +260,7 @@ def gleague():
                  'n': f"leave one season out · {g['n']:,} player seasons · {g['wins']}/{g['seasons']} seasons won"},
         'viz': {'kind': 'cal', 't': 'predicted vs observed, by decile', 'lo': 0, 'hi': 1, 'pct': True,
                 'rows': [[c[0], c[1], c[2]] for c in g['calibration']]},
-        'top': {'t': f"highest xVORX (next 3 seasons) · {S[-1]['season'] - 1}-{str(S[0]['season'])[2:]}", 'rows': [[p['n'], p['lab'], p['tm'], p['xv']] for p in best(rows, 'xv')], 'dec': 2},
+        'top': {'t': f"highest xVORA (next 3 seasons) · {S[-1]['season'] - 1}-{str(S[0]['season'])[2:]}", 'rows': [[p['n'], p['lab'], p['tm'], p['xv']] for p in best(rows, 'xv')], 'dec': 2},
         'foot': f"base rate {round(g['rate'] * 100)}%",
     }
 
@@ -328,7 +328,7 @@ def ovr():
         logo = (f"/img/soccer/{esp[tm]}.png" if tm in esp else f"/img/soccer/tm/{crest[tm]}.png" if tm in crest else None) if sp == 'soccer' else (f"/img/{sp}/{tm.split('/')[0].lower()}.png" if tm else None)
         rows.append([p['n'], lab[sp], tm, p['ovr'], None, logo, [q[k - 1]['ovr'] for k in (10, 50, 100)] + [d['replOVR']]])
     return {
-        'stands': 'overall · 0-99 · pro players',
+        'stands': 'ARK overall · 0-99 · pro players',
         'sp': ['NBA', 'NFL', 'NHL', 'Soccer'],
         'what': "A grade of a pro player's skill from his sport's most predictive rate, on one scale for every pro sport.",
         'use': 'It is on the OVR boards, in team OVR, and on the OVR tile of pro player and team cards.',
@@ -348,10 +348,10 @@ def main():
     out = J('research/glossary_gfx_base.json')
     xpm, vorx, pxpm = nba()
     war, pwar = nhl()
-    full = {'ARKPM': xpm, 'VORX': vorx, 'pARKPM (predictive ARKPM)': pxpm, 'NHL WAR': war, 'pWAR / HPM': pwar,
-            'GAR (soccer, senior)': soccer(), 'NFL WAR': nfl(), 'FV (future value)': fv(), 'RWA (CS2)': cs2(),
-            'G League NBA% / 500% / xVORX': gleague(), 'Next up (breakout odds)': nextup(), 'Stat+': statplus(), 'OVR (overall)': ovr()}
-    ab = {'G League NBA% / 500% / xVORX': 'NBA%', 'Next up (breakout odds)': 'BO%', 'pWAR / HPM': 'pWAR', 'OVR (overall)': 'OVR'}
+    full = {'ARKPM': xpm, 'VORA': vorx, 'pARKPM (predictive ARKPM)': pxpm, 'NHL WAR': war, 'pWAR / ARKHPM': pwar,
+            'GAR (soccer, senior)': soccer(), 'NFL WAR': nfl(), 'FV (future value)': fv(), 'ARKRWA (CS2)': cs2(),
+            'G League NBA% / 500% / xVORA': gleague(), 'Next up (breakout odds)': nextup(), 'Stat+': statplus(), 'ARK OVR (overall)': ovr()}
+    ab = {'G League NBA% / 500% / xVORA': 'NBA%', 'Next up (breakout odds)': 'BO%', 'pWAR / ARKHPM': 'pWAR', 'ARK OVR (overall)': 'ARK OVR'}
     terms = {e['term'] for s in J('data/library.json')['sections'] for e in s['entries']}
     # every other explainer: one module a glossary section in scripts/gfx_terms/ (cards(h) -> {term: card}, h = this module's helpers)
     import importlib.util, sys

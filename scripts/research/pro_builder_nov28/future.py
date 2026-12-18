@@ -6,7 +6,7 @@ against the wins it went on to get.
     python3 scripts/research/pro_builder_nov28/future.py [nba nhl nfl]   -> research/pro_builder_future.json
 
 Team rows are the payroll panels (scripts/research/payrolls_nov28/panel_<lg>.json.gz): a team at the end of season s, its
-players with value v (VORX, WAR) and age. Target = its mean win share over s + 1 .. s + 3 (s + 3 <= the last full season).
+players with value v (VORA, WAR) and age. Target = its mean win share over s + 1 .. s + 3 (s + 3 <= the last full season).
 
   roster    sum over his players of E_k(v, age) x P_k(stay), k = 1 .. 3: the age curve (a_k + b_k v by age group) and the
             share of players in his age group and value third still on the team k seasons on, both fit on seasons whose

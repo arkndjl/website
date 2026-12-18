@@ -4,14 +4,14 @@
    "section": "teams",
    "after": "CFP odds",
    "entry": {
-    "term": "WAB (CFB)",
+    "term": "ARK WAB (CFB)",
     "short": "Wins above bubble is a team's record measured against its schedule, from this season's results alone.",
     "body": [
-     "For every finished game a team gets 1 for a win or 0 for a loss, minus the chance a bubble team would have won that game, and WAB is the sum over the season. The bubble team is the 12th-best FBS team, the last one into a 12-team playoff, and its chance comes from a normal curve with a 15-point standard deviation and 2.5 points of home field.",
-     "The rating behind it is season only. It is a ridge SRS on this season's margins, capped at 35 points, with no preseason prior and nothing carried from last season, so WAB is descriptive where the ARK Ranking is predictive.",
-     "The test asks which one number reads the committee's ranking best. Each candidate is a one-input ranking model fit on the 2017-21 CFP releases and scored on the final release of 2022-25. The log likelihood a release is {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldFinalLL.wab|f1} for WAB, {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldFinalLL.srs|f1} for the season's SRS alone, {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldFinalLL.losses|f1} for losses, {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldFinalLL.winPct|f1} for win %, and {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldFinalLL.rating|f1} for the game model's rating, and WAB was ahead of the SRS in {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.seasonsVsSrs|i} of {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldSeasons|i} seasons.",
-     "WAB built on the game model's rating instead reads {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldFinalLL.wabModel|f1}, so the season-only form is the one the table shows. Odd games against even games of the same team, WAB repeats at r {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.splitHalfR|d2}.",
-     "The committee model in CFP odds keeps its own WAB input and is unchanged."
+     "For every finished game a team gets 1 for a win or 0 for a loss, minus the chance a bubble team would have won that game, and ARK WAB is the sum over the season. The bubble team is the 12th-best FBS team, the last one into a 12-team playoff, and its chance comes from a normal curve with a 15-point standard deviation and 2.5 points of home field.",
+     "The rating behind it is season only. It is a ridge SRS on this season's margins, capped at 35 points, with no preseason prior and nothing carried from last season, so ARK WAB is descriptive where the ARK Ranking is predictive.",
+     "The test asks which one number reads the committee's ranking best. Each candidate is a one-input ranking model fit on the 2017-21 CFP releases and scored on the final release of 2022-25. The log likelihood a release is {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldFinalLL.wab|f1} for ARK WAB, {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldFinalLL.srs|f1} for the season's SRS alone, {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldFinalLL.losses|f1} for losses, {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldFinalLL.winPct|f1} for win %, and {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldFinalLL.rating|f1} for the game model's rating, and ARK WAB was ahead of the SRS in {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.seasonsVsSrs|i} of {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldSeasons|i} seasons.",
+     "ARK WAB built on the game model's rating instead reads {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.heldFinalLL.wabModel|f1}, so the season-only form is the one the table shows. Odd games against even games of the same team, ARK WAB repeats at r {@scripts/research/arkmetrics_dec17/cfb/results.json:resume.splitHalfR|d2}.",
+     "The committee model in CFP odds keeps its own ARK WAB input and is unchanged."
     ],
     "where": "CFB ARK Ranking table, beside the record",
     "sports": [
@@ -22,9 +22,9 @@
  ],
  "append": [
   {
-   "term": "SV (CFB QBs, skill players)",
+   "term": "ARKSV (CFB QBs, skill players)",
    "lines": [
-    "Running backs have their own pSV/60 on the skill players tab. It is the quarterback form on his runs alone, points over replacement a 60 carries over this season and the two before, shrunk to the RB mean with {@scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.K|i} carries. Held out on {@scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.pairs|i} pairs of seasons from 2016 to 2025, it predicts next season's rushing rate with a weighted squared error of {@scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.psv|d4} against {@scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.raw|d4} for this season's rate alone, better in {@scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.seasons|i} of {@scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.of|i} seasons. It counts runs only because targets are complete in the play-by-play only from 2025, and receivers and tight ends wait on that too."
+    "Running backs have their own pARKSV/60 on the skill players tab. It is the quarterback form on his runs alone, points over replacement a 60 carries over this season and the two before, shrunk to the RB mean with {@scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.K|i} carries. Held out on {@scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.pairs|i} pairs of seasons from 2016 to 2025, it predicts next season's rushing rate with a weighted squared error of {@scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.psv|d4} against {@scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.raw|d4} for this season's rate alone, better in {@scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.seasons|i} of {@scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.of|i} seasons. It counts runs only because targets are complete in the play-by-play only from 2025, and receivers and tight ends wait on that too."
    ]
   }
  ]

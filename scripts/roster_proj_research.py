@@ -10,7 +10,7 @@ NHL candidates, each beside the shipped inputs (elo, xg, b2b, home, rv) and in p
 t clustered by day (the game model's own evidence(), the same gate: tune t >= 1.5 and held t > -1):
     pv      last dressed skaters at the projection's rate (WAR a minute, Marcel of the three seasons before, shrunk with
             K toward his group; newcomers at the group's newcomer rate) x his usual ice time: rv with the projection's
-            rate in place of last season's projected HPM
+            rate in place of last season's projected ARKHPM
     pvr     the season's roster instead of the last lineup: every skater who has dressed for the team this season at the
             projection's rate x his share of the team's games (to date, blended with last season's, A = 10) x usual
             ice time, so a player out for weeks fades out and comes back when he dresses again
@@ -51,12 +51,12 @@ def nhl():
     import player_pctl as PP
     fit = json.load(open(PP.FIT.format('nhl')))['rates']['war']
     R = PP.Rate('value', fit['K'], fit['mu'], fit['var'])
-    SV = {}
+    ARKSV = {}
 
     def sv(S):
-        if S not in SV:
-            SV[S] = PP.season_values('nhl', S)
-        return SV[S]
+        if S not in ARKSV:
+            ARKSV[S] = PP.season_values('nhl', S)
+        return ARKSV[S]
 
     RATES = {}
 

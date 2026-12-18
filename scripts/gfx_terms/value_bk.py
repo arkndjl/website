@@ -181,7 +181,7 @@ def contract(h):
         'stands': 'value over salary · NBA',
         'what': "What a player's projected play is worth at the market price of a win, minus what he is paid.",
         'use': 'The contract value tab on the NBA page, for this season and every year left on the deal.',
-        'f': ['value = minimum + projected VORX × $ a win', 'surplus = value − salary, summed over the deal'],
+        'f': ['value = minimum + projected VORA × $ a win', 'surplus = value − salary, summed over the deal'],
         'viz': {'kind': 'dist', 't': f"surplus this season, $M · {len(P)} contracts · {d['label']}", 'unit': '',
                 'bins': h.hist([p['sur'] for p in P], -40, 60, 5), 'mark': 0, 'marks': [[0, 'paid his value']]},
         'top': {'t': 'largest surplus over the deal, $M', 'rows': [[p['n'], p['pos'], p['tm'], p['csur'], f"{len(p['yrs'])} seasons"] for p in b], 'dec': 1},
@@ -358,7 +358,7 @@ def cbb_sides(h):
                     'rows': [[f'{X}-{n_} · this season', M[m]['describe'], w] for n_, m, w in (('ARKPM', 'ARKPM', 1), ('BPM', 'BPM', 0), ('GBPM', 'GBPM', 0))] +
                             [[f'{X}-{n_} · next season', M[m]['avg'], w] for n_, m, w in (('ARKPM', 'ARKPM', 1), ('BPM', 'BPM', 0), ('GBPM', 'GBPM', 0))]},
             'top': {'t': f"highest {X}-ARKPM · {s.get('qual')}+ minutes · {s['l']}", 'rows': [[p['n'], p['pos'], p['tm'], p[key], f"ARKPM {sg(p['xpm'])}", p.get('lo')] for p in top], 'dec': 1, 'sign': True},
-            'foot': f"sd {sd([p[key] for p in q]):.2f} among qualified players · VORX reads the unshrunk number",
+            'foot': f"sd {sd([p[key] for p in q]):.2f} among qualified players · VORA reads the unshrunk number",
         }
     return out
 
@@ -372,7 +372,7 @@ def rxpm(h):
         'ab': 'ARKPM',
         'stands': 'ARK Plus-Minus (formerly XPM) · CBB',
         'what': "A college season's points per 100 over an average D-I player, labelled ARKPM on the site.",
-        'use': 'Every CBB board and stats table, VORX, Stat+ and award conviction. pARKPM is the projection.',
+        'use': 'Every CBB board and stats table, VORA, Stat+ and award conviction. pARKPM is the projection.',
         'f': ['rARKPM = BPM + team mean of (GBPM − BPM)', 'each side · team totals from game BPM', 'gaps between teammates from season BPM', '100 minutes of the low-minute mean on every row'],
         'test': {'t': 'team totals vs wins above bubble a game · R²', 'lo': False, 'unit': '',
                  'rows': [['rARKPM', T['wab_g']['h'], 1], ['BPM', T['wab_g']['bpm'], 0], ['rARKPM · win%', T['wp']['h'], 1], ['BPM · win%', T['wp']['bpm'], 0]],
@@ -413,17 +413,17 @@ def vorx(h):
     d, s = cbb_season(h, 'static/data/cbb/war.json')
     q = [p for p in s['rows'] if p.get('war') is not None and (p.get('mp') or 0) >= (s.get('qual') or 0)]
     top = sorted(q, key=lambda p: -p['war'])[:10]
-    return {'CBB VORX / WAA': {
-        'ab': 'VORX / WAA',
+    return {'CBB VORA / WAA': {
+        'ab': 'VORA / WAA',
         'stands': 'wins over replacement · wins above average · CBB',
-        'what': 'The wins a college player adds over a replacement D-I player (VORX) or an average one (WAA).',
-        'use': 'The CBB VORX leaders, stats, portal and returning tables. It is season only.',
-        'f': [f"VORX = (sARKPM + 1.4) × min / 40 × .68 × {f3(wf['wpp'], 4)}", 'WAA: the same on sARKPM alone', 'sARKPM = (ARKPM × min + 100 × mean) / (min + 100)'],
-        'test': {'t': f"team wins = {f3(wf['a'], 2)} × games + team VORX",
+        'what': 'The wins a college player adds over a replacement D-I player (VORA) or an average one (WAA).',
+        'use': 'The CBB VORA leaders, stats, portal and returning tables. It is season only.',
+        'f': [f"VORA = (sARKPM + 1.4) × min / 40 × .68 × {f3(wf['wpp'], 4)}", 'WAA: the same on sARKPM alone', 'sARKPM = (ARKPM × min + 100 × mean) / (min + 100)'],
+        'test': {'t': f"team wins = {f3(wf['a'], 2)} × games + team VORA",
                  'tiles': [['fit r', f3(wf['r'], 2), 'team wins'], ['team seasons', f"{wf['teams']:,}", f"{wf['years'][0]}-{str(wf['years'][1])[2:]}"]],
                  'n': f"{f3(wf['wpp'], 4)} wins a point, fit on team wins"},
         'viz': {'kind': 'dist', 't': f"{s.get('qual')}+ minutes · {s['l']}", 'unit': '', 'bins': h.hist([p['war'] for p in q], -1.5, 6, .5), 'mark': 0, 'marks': [[0, 'repl']]},
-        'top': {'t': f"highest VORX · {s['l']}", 'rows': [[p['n'], p['pos'], p['tm'], p['war'], f"WAA {p['waa']:.1f}", p.get('lo')] for p in top], 'dec': 1},
+        'top': {'t': f"highest VORA · {s['l']}", 'rows': [[p['n'], p['pos'], p['tm'], p['war'], f"WAA {p['waa']:.1f}", p.get('lo')] for p in top], 'dec': 1},
         'foot': 'replacement = 1.4 below average, the 9th man · 68 possessions a 40',
     }}
 
@@ -437,7 +437,7 @@ def statplus(h):
         'ab': 'Stat+',
         'stands': 'ARKPM against the position · CBB',
         'what': "A player's ARKPM against his position. 100 is average and 25 points is one standard deviation.",
-        'use': 'The CBB stats, VORX leaders and portal tables. The BPM version is an FV input.',
+        'use': 'The CBB stats, VORA leaders and portal tables. The BPM version is an FV input.',
         'f': ['Stat+ = 100 + 25 × (ARKPM − position mean) / sd', ' · '.join(f"{g} {f3(N[g][0], 2)} / {N[g][1]:.2f}" for g in ('G', 'F', 'C')) + ' (mean / sd)'],
         'viz': {'kind': 'dist', 't': f"{s.get('qual')}+ minutes · {s['l']}", 'unit': '', 'bins': h.hist([p['splus'] for p in q], 25, 175, 12.5), 'mark': 100,
                 'marks': [[75, '−1 sd'], [100, 'avg'], [125, '+1 sd'], [150, '+2 sd']]},
@@ -476,7 +476,7 @@ def standouts(h):
         'viz': {'kind': 'dist', 't': f"xARKPM up · 100+ minutes · {len(q)} players · {s['l']}", 'unit': '', 'bins': h.hist([p['xup'] for p in q], -4, 8, .5), 'mark': 0,
                 'marks': [[0, 'as projected']]},
         'top': {'t': f"largest xARKPM up · 100+ minutes · {s['l']}", 'rows': [[p['n'], p.get('sub') or '', p['tm'], p['xup'], f"{p['mp']} min", p.get('lo')] for p in top], 'dec': 1, 'sign': True},
-        'foot': 'in the FV tests the VORX, minutes and usage gains all fail',
+        'foot': 'in the FV tests the VORA, minutes and usage gains all fail',
     }}
 
 
@@ -487,12 +487,12 @@ def returning(h):
     return {'Returning / talent (CBB)': {
         'ab': 'Returning / talent',
         'stands': 'returning production and roster talent · CBB',
-        'what': "Team tables for how much of last season's minutes and VORX is back, and how the roster grades.",
+        'what': "Team tables for how much of last season's minutes and VORA is back, and how the roster grades.",
         'use': 'The CBB returning and team talent tabs.',
         'f': ['Ret Min% = last season\'s minutes still on the roster', 'Talent = mean FV of the top 8 · xNBA = Σ NBA%', 'TvE = talent rank − ARK rank'],
         'viz': {'kind': 'dist', 't': f"Ret Min% · {len(v)} teams · {d['label']} · median {sorted(v)[len(v) // 2]:.0f}%", 'unit': '', 'bins': h.hist(v, 0, 100, 10), 'mark': 50, 'marks': [[50, 'half back']]},
         'top': {'t': f"highest Talent · {d['label']}", 'rows': [[t['t'], t.get('cf') or '', t['ab'], t['tal'], f"xNBA {t['xnba']:.1f}", t.get('lg')] for t in top], 'dec': 1},
-        'foot': "returning teammates' VORX and teammates' recruiting pass for xARKPM and fail for FV",
+        'foot': "returning teammates' VORA and teammates' recruiting pass for xARKPM and fail for FV",
     }}
 
 

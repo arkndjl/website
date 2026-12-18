@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Round-2 research harness for NFL XV parts (results: data/nfl_xv_round2.json, note research/round2-nfl-xv.md).
+"""Round-2 research harness for NFL ARKV parts (results: data/nfl_xv_round2.json, note research/round2-nfl-xv.md).
 
     python3 scripts/nfl_xv_round2.py --extract DIR   # compact plays from pbp + pbp_participation (+ FTN) in DIR
     python3 scripts/nfl_xv_round2.py --rapm          # idea 1: OL RAPM, forward team test
-    python3 scripts/nfl_xv_round2.py --xv DIR        # ideas 1-3 as XV parts in nfl_xv's own fit
+    python3 scripts/nfl_xv_round2.py --xv DIR        # ideas 1-3 as ARKV parts in nfl_xv's own fit
     python3 scripts/nfl_xv_round2.py --proj DIR      # idea 2 for projections: next-season per-game PPR / yards
 
 DIR holds the downloaded nflverse files: part_<y>.csv (pbp_participation 2016-25), ngs_{passing,rushing,receiving}.csv.gz,
@@ -16,14 +16,14 @@ Gates, set before any result was seen:
     Forward: next season's team pressure / sack rate / EPA per dropback from last season's team rate, with and without
     the new season's OL (dropback-weighted ratings through last season). Leave one season pair out; pass = paired t >= 2
     on squared error, most pairs better, and 2021-25 targets not worse; lambda / decay tuned on 2017-20 targets only.
-    XV: an OL part from the rating (z, shrunk) must be kept (positive) by nfl_xv's NNLS and raise leave-one-season-out
-    team r without lowering the missed-games XV SSE drop.
+    ARKV: an OL part from the rating (z, shrunk) must be kept (positive) by nfl_xv's NNLS and raise leave-one-season-out
+    team r without lowering the missed-games ARKV SSE drop.
   2 NGS parts (RYOE/att RB; separation, cushion, YAC over expected WR/TE; time to throw, aggressiveness, CPOE QB) as
-    XV parts, same XV gate. Projections: next-season PPR a game and yards a game, players with 6+ games both seasons,
+    ARKV parts, same ARKV gate. Projections: next-season PPR a game and yards a game, players with 6+ games both seasons,
     ridge on last season's line (ppg, volume, efficiency) with and without the NGS rates; leave one season pair out,
     t >= 2 on absolute error, most folds better.
   3 FTN (drops, catchable, contested, play action, created receptions, interception-worthy, QB-fault sacks), 2022-25:
-    XV fit on 2022-25 only, leave one season out, base parts vs base + FTN parts, same XV gate.
+    ARKV fit on 2022-25 only, leave one season out, base parts vs base + FTN parts, same ARKV gate.
 """
 import csv
 import gzip
@@ -217,7 +217,7 @@ if __name__ == '__main__' and '--rapm' in sys.argv:
     json.dump(d, open(OUT, 'w'), indent=1)
 
 
-# ---------------------------------------------------------------- XV parts
+# ---------------------------------------------------------------- ARKV parts
 def ngs(D):
     """{(gsis, season): {part: [sum of value x n, n]}} from NGS weekly rows (weeks 1+, volume-weighted; the week-0
     season rows only carry qualified players)."""
@@ -287,7 +287,7 @@ def set_parts(extra, K_extra):
 
 def xv_eval(S, ys=None, lams=(5, 20, 50, 150)):
     """what nfl_xv.backtest judges a part by: leave-one-season-out team r by lambda (and each held-out season's team
-    predictions), weights kept on all seasons, the missed-games test and the forward test on held-out XV."""
+    predictions), weights kept on all seasons, the missed-games test and the forward test on held-out ARKV."""
     X.zscore(S)
     _, value, _ = W.sub_lines()
     ys = ys or sorted(S)

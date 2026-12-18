@@ -973,20 +973,20 @@ for (const m of matches) for (const x of m.maps) for (const side of ['players', 
     if (q && !(p.pid in elos)) elos[p.pid] = q.games?.cs2?.faceit_elo ?? null;
   }
 }
-// RWA ratings from the previous run's build step (scripts/esea_rwa.py)
-const RWA = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'esea_rwa.json'), 'utf8')); } catch { return null; } })();
-// map RWA: the line's round win % added (ARK swing) + the opposing five's mean RWA (opponent credit, data/esea_rwa.json)
-const rwaOf = q => (RWA?.p?.[q] ? RWA.p[q][0] : (RWA?.new ?? 0));
+// ARKRWA ratings from the previous run's build step (scripts/esea_rwa.py)
+const ARKRWA = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'esea_rwa.json'), 'utf8')); } catch { return null; } })();
+// map ARKRWA: the line's round win % added (ARK swing) + the opposing five's mean ARKRWA (opponent credit, data/esea_rwa.json)
+const rwaOf = q => (ARKRWA?.p?.[q] ? ARKRWA.p[q][0] : (ARKRWA?.new ?? 0));
 for (const m of matches) for (const x of m.maps) {
   const oppMean = {};
-  for (const [side, other] of [['players', 'opp'], ['opp', 'players']]) { const o = (x[other] || []).map(p => p.pid).filter(Boolean); oppMean[side] = RWA?.p && o.length ? o.reduce((a, q) => a + rwaOf(q), 0) / o.length : null; }
+  for (const [side, other] of [['players', 'opp'], ['opp', 'players']]) { const o = (x[other] || []).map(p => p.pid).filter(Boolean); oppMean[side] = ARKRWA?.p && o.length ? o.reduce((a, q) => a + rwaOf(q), 0) / o.length : null; }
   for (const side of ['players', 'opp']) if (x[side]) {
     x[side] = x[side].map(({ pid, ...p }) => { const a = ark(p) || {}; return { ...p, country: countries[pid] || null, ...(elos[pid] ? { elo: elos[pid] } : {}), ...a, rwa: a.swing != null && oppMean[side] != null ? Math.round((a.swing + oppMean[side]) * 10) / 10 : null }; })
       .sort((a, b) => (b.rating ?? -9) - (a.rating ?? -9) || (b.rwa ?? -99) - (a.rwa ?? -99) || (b.k ?? 0) - (a.k ?? 0));
   }
 }
-// map MVP: the best map ARK Rating on 1NT's side (Noah, Nov 30: an award describes, so ARK Rating picks it and RWA sits
-// beside it; RWA when a map has no rating; ties: more kills)
+// map MVP: the best map ARK Rating on 1NT's side (Noah, Nov 30: an award describes, so ARK Rating picks it and ARKRWA sits
+// beside it; ARKRWA when a map has no rating; ties: more kills)
 for (const m of matches) for (const x of m.maps) {
   const all = [...(x.players || [])].filter(p => (p.rating ?? p.rwa) != null).sort((a, b) => (b.rating ?? -9) - (a.rating ?? -9) || (b.rwa ?? -99) - (a.rwa ?? -99) || (b.k ?? 0) - (a.k ?? 0));
   if (all[0]) { all[0].mapMvp = true; x.mvp = all[0].name; }
@@ -997,8 +997,8 @@ for (const m of matches) { const s = seriesMvp(m); if (s) m.smvp = s; }
 // ---- PUG box scores (FACEIT matchmaking + Premier) -------------------------------------------------
 // FACEIT: his last PUG_N queue/hub matches (split() labels them; league matches excluded), both
 // fives from the cached box scores. Premier / competitive matchmaking: Leetify's public API (no key) by his
-// Steam id, when he has a Leetify profile. Each line gets ARK Rating and RWA the same way as the ESEA box
-// scores (ARK swing + team-result credit + the opposing five's mean RWA; unknown players at data/esea_rwa.json
+// Steam id, when he has a Leetify profile. Each line gets ARK Rating and ARKRWA the same way as the ESEA box
+// scores (ARK swing + team-result credit + the opposing five's mean ARKRWA; unknown players at data/esea_rwa.json
 // 'new'). Leetify carries no opening duels, clutches or utility successes: those count as average there.
 const PUG_N = 30, LEET_N = 30, LEET_MISS = ['entry', 'clutch', 'fsr', 'usr', 'udr'];
 const LEET = 'https://api-public.cs-prod.leetify.com', PUG_ME = new Set();
@@ -1008,7 +1008,7 @@ function pugMap(sides, R, S, mineIdx, names) {
   us.forEach((p, i) => { p.resid = ct[i]; }); them.forEach((p, i) => { p.resid = co[i]; });
   const om = t => t.reduce((a, p) => a + rwaOf(p.pid), 0) / (t.length || 1);
   const fin = (t, oppMean) => t.map(({ miss, refs, ...p }) => { const pid = p.pid, a = ark({ ...p, miss }) || {};
-    return { ...p, ...(PUG_ME.has(pid) ? { isMe: true } : {}), country: countries[pid] || countries['s:' + pid] || null, rating: a.rating ?? null, swing: a.swing ?? null, rwa: a.swing != null && RWA?.p ? Math.round((a.swing + oppMean) * 10) / 10 : null }; })
+    return { ...p, ...(PUG_ME.has(pid) ? { isMe: true } : {}), country: countries[pid] || countries['s:' + pid] || null, rating: a.rating ?? null, swing: a.swing ?? null, rwa: a.swing != null && ARKRWA?.p ? Math.round((a.swing + oppMean) * 10) / 10 : null }; })
     .sort((a, b) => (b.rating ?? -9) - (a.rating ?? -9) || (b.rwa ?? -99) - (a.rwa ?? -99) || (b.k ?? 0) - (a.k ?? 0));
   const players = fin(us, om(them)), opp = fin(them, om(us));
   const top = players.filter(p => (p.rating ?? p.rwa) != null)[0]; if (top) top.mapMvp = true;
@@ -1065,7 +1065,7 @@ async function leetifyPugs(steam) {
   fs.mkdirSync(path.dirname(LC), { recursive: true }); fs.writeFileSync(LC, JSON.stringify(keep));
   return { status, rows, premier: prof?.ranks?.premier ?? null, leetify: prof?.ranks?.leetify ?? null };
 }
-// PUG form: last 10, streak, every match oldest -> newest with a rolling 5-match RWA, per-map and per-source splits
+// PUG form: last 10, streak, every match oldest -> newest with a rolling 5-match ARKRWA, per-map and per-source splits
 function pugForm(rows) {
   const r1 = x => Math.round(x * 10) / 10, r2 = x => Math.round(x * 100) / 100;
   const sum = rs => { const m = rs.map(r => r.me).filter(Boolean), k = m.reduce((a, x) => a + (x.k || 0), 0), d = m.reduce((a, x) => a + (x.d || 0), 0);
@@ -1084,9 +1084,9 @@ function pugForm(rows) {
     src: ['faceit', 'premier', 'comp'].map(k => ({ src: k, ...sum(newest.filter(r => r.src === k)) })).filter(x => x.n) };
 }
 // daily report: his PUGs grouped by ET day, a day running to 6 AM (late sessions stay on the evening they started),
-// each game's line plus the day's averages (per game; RWA and Rating as plain means)
+// each game's line plus the day's averages (per game; ARKRWA and Rating as plain means)
 function pugDays(rows, nDays = 14) {
-  // ESEA League maps he played (1NT's own matches, same RWA/Rating lines) join the day, tagged src 'esea' with the opponent
+  // ESEA League maps he played (1NT's own matches, same ARKRWA/Rating lines) join the day, tagged src 'esea' with the opponent
   const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
   const tfmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
   const D = new Map();
@@ -1205,7 +1205,7 @@ const pastSeasons = (() => {
 // ---- map log (1NT > MVP tracker and player charts): every official 1NT map, newest first ------------------
 // Past seasons, cups and qualifiers from the history file (no "Normal Competitive" queue rooms: pugs never count), this
 // season from its matches. Each map: score, the map MVP (best ARK Rating on 1NT's side, the same rule as the box scores) and
-// every 1NT player's [name, RWA, ARK Rating, rounds]. A series of 2+ maps carries its series MVP when series_mvp.mjs
+// every 1NT player's [name, ARKRWA, ARK Rating, rounds]. A series of 2+ maps carries its series MVP when series_mvp.mjs
 // is on file (same rule the box scores use; Bo1 rows have none).
 let seriesMvpFn = null;
 try { seriesMvpFn = (await import('./series_mvp.mjs')).seriesMvp || null; } catch {}
@@ -1480,24 +1480,24 @@ function fiveElo(ids, dr = null) {
 // pugs): the forward log scored the line with FACEIT elo alone at .6075 against .6068 with the grade (t .46, 111 matches;
 // scripts/research/esea_game_nov30/test_d.py). It is still shown beside the fives.
 const PREVIEW_W = { elo: 1, rating: 0, map: 0, matchup: 0 };
-// RWA (round win % added per round, scripts/esea_rwa_research.py, Nov 3 2026): ARK 2 weights + outcome credit,
+// ARKRWA (round win % added per round, scripts/esea_rwa_research.py, Nov 3 2026): ARK 2 weights + outcome credit,
 // opponent-credited, division prior, career league maps; data/esea_rwa.json from the previous run's build step.
 // Held S58-S59 match log loss .5972 vs player Elo .6205 (t -6.0) and ARK Rating .6532 (t -12.9), 2/2 seasons; on
-// the page's S59 inputs (n 154, leave-one-day-out) elo/talent + RWA .516 vs elo/talent + player Elo .558
-// (t -1.7). Player Elo adds nothing beside it there (coef < 0), so RWA replaces it in the blend.
+// the page's S59 inputs (n 154, leave-one-day-out) elo/talent + ARKRWA .516 vs elo/talent + player Elo .558
+// (t -1.7). Player Elo adds nothing beside it there (coef < 0), so ARKRWA replaces it in the blend.
 // Those numbers price the five who played. Priced as the page has to (a predicted five) the held loss is .6216
-// for RWA and .6317 for player Elo (t -3.7); the expected five of scripts/esea_five.mjs gets back .009 of the gap.
+// for ARKRWA and .6317 for player Elo (t -3.7); the expected five of scripts/esea_five.mjs gets back .009 of the gap.
 // Nov 30 2026 (scripts/research/rwa_ark_nov30): the rating shrinks stat by stat with 32 opponent passes, and the gap is
 // shrunk at the match by n / (n + unc), n = the lower of the two fives' mean rated rounds (held log loss .6021 to
-// .5886, t -3.76). The slope is carried to the new gaps by ship.py and read from the RWA file; 14.2 stands without it.
-const RWA_UNC = RWA?.unc > 0 ? RWA.unc : 0;
-const RWA_W = { a: 0.316, b: RWA_UNC && RWA?.slope > 0 ? RWA.slope : 14.2, unc: RWA_UNC };
+// .5886, t -3.76). The slope is carried to the new gaps by ship.py and read from the ARKRWA file; 14.2 stands without it.
+const RWA_UNC = ARKRWA?.unc > 0 ? ARKRWA.unc : 0;
+const RWA_W = { a: 0.316, b: RWA_UNC && ARKRWA?.slope > 0 ? ARKRWA.slope : 14.2, unc: RWA_UNC };
 const rwaUnc = (a, b) => { if (!RWA_UNC || !a || !b) return 1; const n = Math.min(a.n ?? 0, b.n ?? 0); return n / (n + RWA_UNC); };
 function fiveRwa(ids, lift = 0) {
-  if (!RWA?.p || !ids.length) return null;
-  const dflt = (RWA.new ?? -3) + lift;   // no league maps: the division prior
-  const ws = asW(ids), of = q => (RWA.p[q] ? RWA.p[q][0] : dflt);
-  return { sum: wmean(ws, of) * 5, n: wmean(ws, q => RWA.p[q]?.[1] ?? 0), known: ws.reduce((a, [q, w]) => a + (RWA.p[q] ? w : 0), 0), each: Object.fromEntries(ws.map(([q, w]) => [q, { rwa: of(q), rounds: RWA.p[q]?.[1] ?? 0, w }])) };
+  if (!ARKRWA?.p || !ids.length) return null;
+  const dflt = (ARKRWA.new ?? -3) + lift;   // no league maps: the division prior
+  const ws = asW(ids), of = q => (ARKRWA.p[q] ? ARKRWA.p[q][0] : dflt);
+  return { sum: wmean(ws, of) * 5, n: wmean(ws, q => ARKRWA.p[q]?.[1] ?? 0), known: ws.reduce((a, [q, w]) => a + (ARKRWA.p[q] ? w : 0), 0), each: Object.fromEntries(ws.map(([q, w]) => [q, { rwa: of(q), rounds: ARKRWA.p[q]?.[1] ?? 0, w }])) };
 }
 async function preview(nx) {
   if (!nx?.opp?.id) return null;
@@ -1936,14 +1936,14 @@ function simulate(N = 10000) {
 
 // ---- league-wide forward log -----------------------------------------------------------------------
 // Every division match still ahead is priced with the preview logit on team-level inputs (ranking elo and
-// talent, the priced five's RWA) and logged before it starts (scripts/esea_league_log.mjs). Main needs no API
+// talent, the priced five's ARKRWA) and logged before it starts (scripts/esea_league_log.mjs). Main needs no API
 // call beyond what the page already made. Advanced is extra and capped per run: its match list (hourly), box
 // scores of finished matches (for who plays) and team elo (daily), all kept in .cache/esea/rounds.json. Ratings
 // of Advanced players are only as fresh as the archive, so those lines carry their own version tag.
 // Logging only: nothing here reaches the page.
 const LEAGUE_W = { a: RWA_W.a, b: RWA_W.b, unc: RWA_W.unc, elo: PREVIEW_W.elo, rating: PREVIEW_W.rating, star: 0.48, eloScale: ELO_SCALE };
 const LEAGUE_V = `pv4/rwa${RWA_W.a}-${RWA_W.b}${RWA_W.unc ? '-u' + RWA_W.unc : ''}/${FIVE_V}`;
-const LEAGUE_KNOWN = 0.6;   // share of a priced side's weight that must have an RWA rating
+const LEAGUE_KNOWN = 0.6;   // share of a priced side's weight that must have an ARKRWA rating
 const ADV = { calls: 80, stats: 30, elos: 4, listEvery: 55 * 60e3, findEvery: 6 * 3600e3, findV: 2 };
 async function advancedFeed() {
   if (process.env.ESEA_LEAGUE_ADV === '0' || !/main/i.test(myDiv || '')) return { list: [], games: [] };
@@ -2018,7 +2018,7 @@ async function leagueLog() {
   const adv = await advancedFeed().catch(e => (console.log('league log advanced:', e.message), { list: [], games: [] }));
   const hist = adv.games.length ? teamHistory([...P.games, ...adv.games]) : P.hist;
   const rk = new Map((RANKINGS?.teams || []).map(r => [r.id, r]));
-  const mainDr = P.dr, g = RWA?.params?.g ?? 4;
+  const mainDr = P.dr, g = ARKRWA?.params?.g ?? 4;
   const seenM = new Set(), feed = [];
   const row = (m, div) => {
     if (!m?.match_id || seenM.has(m.match_id)) return; seenM.add(m.match_id);
@@ -2039,7 +2039,7 @@ async function leagueLog() {
       // a roster on the match room drops players who have left; too few left = the room's roster is not the team's
       if (m.ros[i].size >= 5) ws = restrict(ws, m.ros[i], 4) || ws;
       if (ws.length < 4) return null;
-      const rw = fiveRwa(ws, g * (dr - mainDr)), pe = fiveElo(ws, dr); if (!rw || rw.known < LEAGUE_KNOWN) return null;   // the model is the RWA gap: no rating, no price
+      const rw = fiveRwa(ws, g * (dr - mainDr)), pe = fiveElo(ws, dr); if (!rw || rw.known < LEAGUE_KNOWN) return null;   // the model is the ARKRWA gap: no rating, no price
       const r = rk.get(tid), elo = r?.elo || rcache.elo[tid]?.elo || null;
       sides.push({ ws, elo, tal: r?.talent?.exact ?? null, rwa: rw.sum, n: rw.n, known: rw.known, pelo: pe?.exact ?? null });
     }

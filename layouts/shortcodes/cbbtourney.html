@@ -17,7 +17,7 @@
     <th title="P(reach the Sweet 16)">S16</th>
     <th title="P(reach the Final Four)">F4</th>
     <th title="P(win the national title)">Champ</th>
-    {{- if $wab }}<th title="wins above bubble: wins so far minus the wins the 45th-rated team would expect against the same schedule">WAB</th><th title="Quadrant 1 wins so far: over the top 30 at home, the top 50 on a neutral floor, and the top 75 on the road, by ARK rank">Q1</th>{{ end }}
+    {{- if $wab }}<th title="wins above bubble: wins so far minus the wins the 45th-rated team would expect against the same schedule">ARK WAB</th><th title="Quadrant 1 wins so far: over the top 30 at home, the top 50 on a neutral floor, and the top 75 on the road, by ARK rank">Q1</th>{{ end }}
   </tr></thead>
   <tbody>
   {{- range sort (sort $rows "nc.champ" "desc") "nc.bid" "desc" }}

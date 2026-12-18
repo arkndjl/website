@@ -3,7 +3,7 @@
        table, a column per value or stat (no stat toggles, Nov 28 2026): the full-season median (to date + rest of season)
        with its 20th to 80th percentile range under it, to date and the rest-of-season percentiles in the cell's hover.
        A stat shows only when every row in the filters has it (NFL: a position chip opens that position's stats). The
-       first column (VORX / WAR) ranks the board; a header click on another stat ranks by it. NFL PPR/G has its own
+       first column (VORA / WAR) ranks the board; a header click on another stat ranks by it. NFL PPR/G has its own
        season quantiles (ssn: a ratio's percentiles aren't to date + rest of season). */ -}}
 {{- $sport := .Get "sport" -}}
 <div class="win cfb nbaxpm pctl"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-pctl {{ if in (slice "nhl" "nba" "nfl") $sport }}data-gfx-logo="/img/{{ $sport }}/{}.png" {{ end }}data-src="{{ printf "data/pctl-%s.json" $sport | relURL }}" {{ if eq $sport "nba" }}data-xsrc="{{ "data/nba-proj.json" | relURL }}" {{ end }}data-gfx-cols="RK,Player">
@@ -106,7 +106,7 @@
         return (!pos || (pos === 'SK' ? r.pos !== 'G' : r.pos === pos)) && (!team || r.tm === team) && (!who || (who === 'r') === !!r.r) &&
           (!ag || (r.age != null && r.age >= ag[0] && r.age < ag[1] + 1));
       });
-      // the lead value (VORX / WAR) always, then only the stats every row in the filters has (board rule: no column some players lack)
+      // the lead value (VORA / WAR) always, then only the stats every row in the filters has (board rule: no column some players lack)
       var S = D.targets.filter(function (t, i) { return !i || list.length && list.every(function (r) { return has(r, t.k); }); });
       if (!S.some(function (t) { return t.k === stat; })) stat = S[0].k;
       var num = function (r, k, i) { var v = q(r, k, i, 'ssn'); return v == null ? -1e9 : v; };

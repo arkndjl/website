@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """Cross-sport port of the Nov 24 2026 pARKPM change (scripts/nba_pxpm_research.py): does an aging term help NHL pWAR?
-pWAR's HPM already has the other two pieces (Marcel weights over three seasons, an ice-time shrink toward a learned
+pWAR's ARKHPM already has the other two pieces (Marcel weights over three seasons, an ice-time shrink toward a learned
 target that sits below average for short histories). The new piece is the aging curve.
 
 Candidate: skater HPM_S + a x cv_grp(age + 1), cv = next-season change in descriptive goals above average a 60
@@ -11,10 +11,10 @@ Tests (season S -> S+1, S 2011-25; rates and shares, so short seasons stay in):
   team    sum over S+1 skaters + goalies of value x S+1 share of team ice time (5 skaters / 1 goalie) -> team S+1 goals
           above average a game (sum of go + gd / games), R2 pooled.
   player  next-season goals above average a 60, skaters with 300+ minutes next season, weighted by them, RMSE after a
-          per-fold linear calibration (HPM is a projected rate on its own scale).
+          per-fold linear calibration (ARKHPM is a projected rate on its own scale).
 a picked leave one season out on the other seasons (grid 0 .. 2), per target. Pass: team R2 up on held-out
 predictions with season-paired t >= 2 (squared-error gain) and player RMSE down (t <= -2).
-Caveat: the season files' HPM uses the stored pWAR weights (fit on all seasons); both arms share it.
+Caveat: the season files' ARKHPM uses the stored pWAR weights (fit on all seasons); both arms share it.
 -> data/nhl_pwar_aging_research.json"""
 import json, math, os, sys
 import numpy as np

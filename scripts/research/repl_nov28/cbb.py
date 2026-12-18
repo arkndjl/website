@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""CBB VORX replacement level, Nov 28 2026: flat vs by position, fixed vs refit, and the shrink target.
+"""CBB VORA replacement level, Nov 28 2026: flat vs by position, fixed vs refit, and the shrink target.
 
-VORX = (x - R) x minutes / 40 x .68 x WPP, x = rARKPM shrunk 100 minutes toward the season's minutes-weighted mean.
+VORA = (x - R) x minutes / 40 x .68 x WPP, x = rARKPM shrunk 100 minutes toward the season's minutes-weighted mean.
 Barttorvik season files 2010-26 (scripts/.cache/cbb/bt) and team records (scripts/.cache/awards/bt_<y>.json).
 Pools, per season: q9 = the 9th man in team minutes (the live definition), bench = the 9th-12th men, newcomers = lines with
 no D-I line (by Barttorvik pid) the season before. Positions: Barttorvik role (cbb_tabs POSMAP: G, F, C).
   T1  each pool's level forecast from earlier seasons (fixed -1.4, expanding, trailing 3), scored on the next season.
-  T2  same-season team W% on team VORX, LOSO, with and without season fixed effects (a flat R drops out under FE).
-  T3  next-season W% on returning VORX (season-n VORX of players on the n+1 roster, newcomers 0), LOSO; a nested R grid.
+  T2  same-season team W% on team VORA, LOSO, with and without season fixed effects (a flat R drops out under FE).
+  T3  next-season W% on returning VORA (season-n VORA of players on the n+1 roster, newcomers 0), LOSO; a nested R grid.
   S   shrink target: season mean (live) vs the replacement line vs a minutes role mean, on next-season x of returners
       (a held-out check of how far the shrink lifts low-minute players). Writes research/repl_nov28/cbb.json."""
 import json, os, sys

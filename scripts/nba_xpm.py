@@ -5,7 +5,7 @@ ARKPM is the board's NBA impact metric: 50/50 databallr DPM + Basketball-Referen
 the same way (O-ARKPM = .5 ODPM + .5 OBPM, D-ARKPM = .5 DDPM + .5 DBPM; BPM alone where a player has no DPM row). The
 College Basketball ARKBOARD grades prospects on peak ARKPM, and the ARKPM test (project files cbb/xpm/README.md: 480
 team-seasons 2011-26, forward + leave-one-season-out) found nothing that tracks team margin or wins better.
-VORX is wins over replacement on ARKPM: .030 x (ARKPM + 1.4) x MP / 48. Both constants are fit to NBA wins (project files
+VORA is wins over replacement on ARKPM: .030 x (ARKPM + 1.4) x MP / 48. Both constants are fit to NBA wins (project files
 cbb/vorx/README.md, 480 team-seasons 2011-26): replacement is what freely available players produce (-1.4, not
 bbref's -2.0) and a point of ARKPM over a season's minutes is worth 2.46 wins per 82 games (not 2.7); each beat the old
 value on held-out seasons.
@@ -223,7 +223,7 @@ def team_adj(players, stints, rat):
 
 
 def vorx(p):
-    """VORX on the team-adjusted rARKPM (txpm; the box blend where there is none), vorx0 on the box blend (what the award,
+    """VORA on the team-adjusted rARKPM (txpm; the box blend where there is none), vorx0 on the box blend (what the award,
     xAAV and G League call-up fits were trained on). Nov 24 2026 (scripts/nba_vorx_research.py): same-season team W% R2
     .927 -> .938, next-season W% .682 -> .679 (per season t -.25, 5/12: a tie); slope .0296 a point (K .030 holds),
     fringe players' adjustment -.05 (replacement -1.4 holds)"""

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CFB QB metrics -> team offense, and team ratings (prereg.md), 2019-25 only (lockbox).
 QB: value a full share x QB exposure (starter slot, games share) -> offensive rating (ridge on points scored, opponent
-defense and home), describe (LOSO slope) / predict (n value x n+1 exposure) / player r. SV rows: scripts/data/sv_hist.json.gz
+defense and home), describe (LOSO slope) / predict (n value x n+1 exposure) / player r. ARKSV rows: scripts/data/sv_hist.json.gz
 joined by scripts/names.py. Teams: SRS, margin a game, win %, ESPN FPI (final snapshot) on held-out half of games
 (odd/even game id) and next-season SRS.   -> qb_team.json"""
 import gzip, json, math, os, sys
@@ -40,9 +40,9 @@ def ratings(G, fbs, kind='srs'):
 OFF = {y: ratings(GAMES[y], J['SRS'][str(y)], 'off') for y in YEARS}
 
 # ---- QB rows ---------------------------------------------------------------------------------------------------------
-SV = json.load(gzip.open(os.path.join(ROOT, 'scripts', 'data', 'sv_hist.json.gz'), 'rt'))['cfb']
+ARKSV = json.load(gzip.open(os.path.join(ROOT, 'scripts', 'data', 'sv_hist.json.gz'), 'rt'))['cfb']
 SVQ = defaultdict(list)
-for r in SV:
+for r in ARKSV:
     if r['g'] == 'QB' and r['y'] in YEARS: SVQ[r['y']].append(r)
 MATCH = {y: names.Matcher(SVQ[y], name='n', team='t', pos='g') for y in YEARS}
 TNAME = {}
@@ -78,13 +78,13 @@ for y in YEARS:
 
 
 def psv(y, pid):
-    """pSV/60 as shipped (cfb_season_value.py): seasons y, y-1, y-2 plays 1/.7/.5, shrunk to the QB mean a play by 650"""
+    """pARKSV/60 as shipped (cfb_season_value.py): seasons y, y-1, y-2 plays 1/.7/.5, shrunk to the QB mean a play by 650"""
     m = svq.get((y, pid))
     if not m: return None
     P = S = 0.0
     for i, w in enumerate((1, .7, .5)):
         yy = y - i
-        h = m if i == 0 else next((r for r in SV if r['y'] == yy and r['g'] == 'QB' and r['id'] == m['id']), None)
+        h = m if i == 0 else next((r for r in ARKSV if r['y'] == yy and r['g'] == 'QB' and r['id'] == m['id']), None)
         if h: P += w * h['tot']; S += w * h['pl']
     mu = np.mean([QB_MEAN[x] for x in YEARS if x <= y])
     return 60 * (P + 650 * mu) / (S + 650)

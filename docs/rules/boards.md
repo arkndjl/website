@@ -9,7 +9,7 @@
   Mock drafts lead with PICK, transactions with DATE.
 - No name suffixes that duplicate a column.
 - No stat-toggle tables (Noah, Nov 28 2026): never buttons, chips or selects that swap which stats a table shows or
-  ranks by (VORX / ARKPM / offense, this week / rest of season, per 17 / per 60, a percentile span). Every stat is a
+  ranks by (VORA / ARKPM / offense, this week / rest of season, per 17 / per 60, a percentile span). Every stat is a
   sortable column in one fixed order; a header click ranks the board by that column (RK, ± and the position rank
   follow, a second click flips it). Phones scroll sideways with the name column pinned. Filters are only for row
   subsets (position, team, age, minutes, qualified, season). A stat some rows lack shows only when a filter leaves
@@ -37,7 +37,7 @@
 
 - "Standouts" tabs for season standouts. "Next up" = young players only (underclassmen; pro age cutoffs from
   `data/next_up_young.json`), leading with the breakout edge (CFB/NHL BO%), plus position, class, age and FV.
-- SV = season-only value; SVAR boards.
+- ARKSV = season-only value; ARKSVAR boards.
 - Group order and subtab rules are in CLAUDE.md ("ARKBOARD tabs").
 - ARKRANKING and Standings are one page, Rank / Standings (Noah, Dec 7 2026); Predictions stays apart.
 - Tab order follows the season state (Noah, Dec 7 2026): `data/tab_seasons.json` against the season calendars, so the

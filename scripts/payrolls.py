@@ -19,7 +19,7 @@ Sources (one request every 1.2 s, Basketball-Reference 3.5 s; cached under scrip
        pulled at most once a week by scripts/soccer_wages.py. Estimates, labelled so; no cap, no efficiency numbers.
 
 Value and efficiency (research/payroll_efficiency.json, scripts/research/payrolls_nov28/test.py): each player's value over
-replacement in the last full season (NHL WAR, NBA VORX, NFL WAR, MLS g+ above replacement) is priced at that season's
+replacement in the last full season (NHL WAR, NBA VORA, NFL WAR, MLS g+ above replacement) is priced at that season's
 league rate ($ above the minimum the league paid a win), less what he costs above a minimum player now. Summed over the
 roster that is Surplus; Eff+ puts it on the plus scale (100 = average, 25 = one SD). Both show only for a league whose
 roster surplus beat last season's record and payroll on next season's wins, held out (`eff.ship`).
@@ -472,7 +472,7 @@ def nba():
         teams.append({'tm': code, 'name': NBA_NAMES.get(code, code), 'pay': r2(pay, 2), 'dead': r2(dead, 2), 'space': r2(L['cap'] - pay, 2), 'tax': r2(L['tax'] - pay, 2),
                       'apron1': r2(L['apron1'] - pay, 2), 'apron2': r2(L['apron2'] - pay, 2), 'cap': L['cap'],
                       'n': sum(1 for p in players if p['tm'] == code and not p.get('dead'))})
-    finish('nba', L, teams, players, 'Basketball-Reference contract pages; VORX and xAAV from the NBA board')
+    finish('nba', L, teams, players, 'Basketball-Reference contract pages; VORA and xAAV from the NBA board')
 
 
 # ---------------------------------------------------------------- NFL (OverTheCap via nflverse)
@@ -661,7 +661,7 @@ SOC_TOP = 30          # players a club on the player table (the highest paid); t
 
 
 def soccer():
-    """Salary Sport's basic-wage estimates (GBP, at its own 1.2 EUR rate), pulled at most once a week; SVAR 2025-26 by name"""
+    """Salary Sport's basic-wage estimates (GBP, at its own 1.2 EUR rate), pulled at most once a week; ARKSVAR 2025-26 by name"""
     import soccer_wages
     fn = os.path.join(soccer_wages.OUT, 'wages_2027.json')
     if not os.path.exists(fn) or time.time() - os.path.getmtime(fn) > 6 * 86400:
@@ -671,18 +671,18 @@ def soccer():
         sv = json.load(open(os.path.join(ROOT, 'static', 'data', 'soccer-war', '2026.json')))['players']
     except OSError:
         sv = []
-    one = {}                  # a season split between two clubs is two rows with one id: his SVAR is their sum
+    one = {}                  # a season split between two clubs is two rows with one id: his ARKSVAR is their sum
     for p in sv:
         q = one.setdefault(p['p'], {'n': p['n'], 'lg': p['lg'], 'age': p.get('age'), 'svar': 0.0, 'min': 0})
         q['svar'] += p.get('svar') or 0
         if (p.get('min') or 0) >= q['min']:
             q['lg'], q['min'] = p['lg'], p.get('min') or 0
-    SV = NM.Matcher(one.values(), name='n', team='lg', pos=None, sport='soccer', team_eq=lambda a, b: a == b)
+    ARKSV = NM.Matcher(one.values(), name='n', team='lg', pos=None, sport='soccer', team_eq=lambda a, b: a == b)
 
     def svar(r, lg):
-        """his 2025-26 SVAR: the same name (or a spelling the matcher reads as his) in his league, else the same name in
+        """his 2025-26 ARKSVAR: the same name (or a spelling the matcher reads as his) in his league, else the same name in
         another big-five league (he moved) at his age"""
-        q, how = SV.find(r['n'], lg)
+        q, how = ARKSV.find(r['n'], lg)
         if q and how == 'name' and q.get('age') and r.get('age') and abs(q["age"] - r["age"]) > 2:
             return None
         return q['svar'] if q else None

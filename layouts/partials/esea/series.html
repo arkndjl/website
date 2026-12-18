@@ -1,5 +1,5 @@
 {{- /* series box score: one line per player summed over the maps of a multi-map match (Bo3 etc.).
-       Counts are summed; ADR, RWA and Rating are round-weighted means over the maps played; HS% is
+       Counts are summed; ADR, ARKRWA and Rating are round-weighted means over the maps played; HS% is
        kill-weighted. Series MVP = data/esea.json smvp (scripts/series_mvp.mjs: best round-weighted series ARK Rating on 1NT among the
        players in half its rounds), flagged "seriesMvp"; "mapMvps" counts each line's map MVPs in the series. Returns dict "players" "opp" "rf" "ra"
        "w" "l" (map wins / losses) "rounds". Context: one data/esea.json match row. */ -}}

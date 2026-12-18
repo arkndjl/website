@@ -10,18 +10,18 @@ One replay of every match (scripts/tennis_model.py Model on the fit params). Per
   rp   P(a replacement-level player beats this opponent): Elo (surface blend), replacement = the median pre-match
        Elo of players ranked 101-150 at the match, by tour
 Metrics at a date T:
-  rPA  raw rate: 100 x sum pa / sum n, the 52 weeks before T
-  pPA  predictive rate: 100 x sum w pa / (sum w n + K), w = .5 ** (days before T / H), all history
+  rARKPA  raw rate: 100 x sum pa / sum n, the 52 weeks before T
+  pARKPA  predictive rate: 100 x sum w pa / (sum w n + K), w = .5 ** (days before T / H), all history
   WAR  wins - sum rp, the 52 weeks before T, every level
 
 Pre-registered (Nov 14 2026; Holm over the batch at .05):
-  R1  pPA forecasts the next 52 weeks' rPA (players 1,000+ points then, weighted by points) better than rPA and
+  R1  pARKPA forecasts the next 52 weeks' rARKPA (players 1,000+ points then, weighted by points) better than rARKPA and
       than the points filter's own serve + return ratings (Model.pt). H, K picked leaving each target year out.
-      Paired t by player (negative = pPA better), years better.
+      Paired t by player (negative = pARKPA better), years better.
   C1  WAR at Dec 31 tracks the year-end ranking (rank at the player's first match of the next year) better than
       52-week wins and than W - L (Spearman, players with 20+ matches): paired difference of Spearman by year.
   C2  WAR at Dec 31 forecasts the next year-end ranking better than 52-week wins (same form).
-  G1  game model: pPA gap (A - B, / 10) as an extra blend term, tune 2012-22, held 2023-26 log loss on tour-level
+  G1  game model: pARKPA gap (A - B, / 10) as an extra blend term, tune 2012-22, held 2023-26 log loss on tour-level
       main draws, t by tournament (negative = better); pass = held t < -1.96 after Holm and tune not worse. The
       H / K variant is the one best on tune; the others are reported, not tested.
   G2  game model: WAR a match (52 weeks) gap as an extra blend term, same gate.
@@ -47,13 +47,13 @@ def sig(x):
 
 
 def replay(rows, P):
-    """per-player match records and the game-model records (tour main draws 2012+) with the pPA / WAR state"""
+    """per-player match records and the game-model records (tour main draws 2012+) with the pARKPA / WAR state"""
     m = M.Model(P, M.CM_LAG)
     M.mark_two_week(rows)
     recs = defaultdict(list)       # pid -> [(day, yyyymmdd, tour, lv, won, ro, bo, pa, n, s, r)]
     band = defaultdict(list)       # tour -> pre-match Elo of players ranked 101-150
     game = []
-    # online pPA state per H: pid -> [num, den, day]
+    # online pARKPA state per H: pid -> [num, den, day]
     st = {h: {} for h in HS}
 
     def decay(h, pid, day):
@@ -134,7 +134,7 @@ def ymd_day(y, mth=1, dd=1):
 
 
 def snapshot(recs, rr, T):
-    """per player at day T: rPA (52w), the pPA sums per H, WAR and wins (52w, every level), last s / r, matches"""
+    """per player at day T: rARKPA (52w), the pARKPA sums per H, WAR and wins (52w, every level), last s / r, matches"""
     out = {}
     for pid, xs in recs.items():
         a = [x for x in xs if T - 364 <= x[0] < T]
@@ -176,7 +176,7 @@ def main():
     res = {'replacementElo': rr}
     years = list(range(2010, 2027))
     snaps = {y: snapshot(recs, rr, ymd_day(y)) for y in years}
-    # R1: forecast next-52-week rPA from the snapshot at Jan 1 of year y (target = snapshot at Jan 1 of y+1)
+    # R1: forecast next-52-week rARKPA from the snapshot at Jan 1 of year y (target = snapshot at Jan 1 of y+1)
     cases = []
     for y in years[:-1]:
         a, b = snaps[y], snaps[y + 1]

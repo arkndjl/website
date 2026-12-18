@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Defender on-field RAPM as a last-season XV part (PREREG.md lead 9): X1 pressure for EDGE/DT, X2 dropback EPA for DB.
+"""Defender on-field RAPM as a last-season ARKV part (PREREG.md lead 9): X1 pressure for EDGE/DT, X2 dropback EPA for DB.
 
     python3 def_rapm_test.py --extract <dir of part_<y>.csv>     # dropbacks with the defenders on the field (cache)
     python3 def_rapm_test.py --test <out json>

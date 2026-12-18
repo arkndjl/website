@@ -194,7 +194,7 @@
   }
 
   // index (in hcells) of the column the rows are ordered by, or -1 for the board's own order. A sort on RK means the board's
-  // order, unless a "rank by" view drives it: then the view's column, marked is-key in the rows (VORX, ARKPM, WAR ...).
+  // order, unless a "rank by" view drives it: then the view's column, marked is-key in the rows (VORA, ARKPM, WAR ...).
   function sortedCol(table, hcells) {
     var th = hcells.find(function (h) { return h.hasAttribute('aria-sort'); }) || hcells.find(function (h) { return h.matches('.is-sorted, [data-sorted]'); });
     var i = th ? hcells.indexOf(th) : -1;
@@ -1298,7 +1298,7 @@
     var sg = function (n, dgt) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(dgt); }, pc = function (p) { return Math.round(p * 100) + '%'; };
     var zm = function (n) { return (n < 0 ? '−' : '+') + money(Math.abs(n)); };
     var bands = [
-      ['VALUE', [r.xv != null && cell('XV', (+r.xv).toFixed(2), 'xv', r.xv), r.statPlus != null && cell('Stat+', String(r.statPlus), 'statPlus', r.statPlus, r.pfn != null ? (r.pfnLabel || 'PFN') + ' ' + r.pfn.toFixed(1) : ''),
+      ['VALUE', [r.xv != null && cell('ARKV', (+r.xv).toFixed(2), 'xv', r.xv), r.statPlus != null && cell('Stat+', String(r.statPlus), 'statPlus', r.statPlus, r.pfn != null ? (r.pfnLabel || 'PFN') + ' ' + r.pfn.toFixed(1) : ''),
                  r.war != null && cell('WAR', (+r.war).toFixed(2), 'war', r.war), r.waa != null && cell('WAA', sg(+r.waa, 2), 'waa', r.waa)]],
       ['OUTLOOK', [r.on3 != null && cell('On3', String(r.on3), 'on3', r.on3), r.cons != null && cell('Consensus', '#' + r.consRk, null, null, 'avg ' + r.cons.toFixed(1) + ' · ' + r.consN + ' of 10'),
                    r.draftP != null && pcProb(cell('Draft%', pc(r.draftP))), r.transferP != null && pcProb(cell('Xfer%', pc(r.transferP)))]],
@@ -1458,7 +1458,7 @@
   function ovrSports() { var m = location.pathname.match(/\/arkboard\/(nba|nhl|nfl|soccer|tennis|counter-strike)\//); if (!m) return []; return m[1] === 'tennis' ? ['atp', 'wta'] : [m[1] === 'counter-strike' ? 'cs2' : m[1]]; }
   function ovrData(sp) { return OVRD[sp] || (OVRD[sp] = fetch('/data/ovr/' + sp + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })); }
   // a predictive card: the tab is a projection or OVR view, or the sorted header is a predictive number
-  var PRED_TAB = /(projection|ovr|overall|prospect|next up|mock)/i, PRED_HEAD = /^(p[A-Z0-9]|x[A-Z]|Proj|3Y|1Y|OVR|Pos OVR|FV|Y1 FV|ARK|Elo|Rating|RWA|BO%|EDGE|P\d\d)/;
+  var PRED_TAB = /(projection|ovr|overall|prospect|next up|mock)/i, PRED_HEAD = /^(p[A-Z0-9]|x[A-Z]|Proj|3Y|1Y|OVR|Pos OVR|FV|Y1 FV|ARK|Elo|Rating|ARKRWA|BO%|EDGE|P\d\d)/;
   function pcPredCtx(win, head) {
     var tab = win.getAttribute('data-tab') || (win.closest('[data-tab]') || { getAttribute: function () { return ''; } }).getAttribute('data-tab') || '';
     return PRED_TAB.test(tab) || PRED_HEAD.test(String(head || '').trim());
@@ -2050,7 +2050,7 @@
       var good = pct == null || PD_NEUTRAL.test(h) ? null : PD_LOWER.test(h) ? 100 - pct : pct;
       tiles.push(pcProb({ i: i, h: h, t: c.t, sub: c.sub, color: c.color, pct: pct, good: good, tip: hcells[i] ? hcells[i].getAttribute('title') : '' }));
     });
-    // NBA: every player card carries VORX; tables without the column borrow it from the ARKPM board's current season
+    // NBA: every player card carries VORA; tables without the column borrow it from the ARKPM board's current season
     var xw = document.querySelector('[data-nbaxpm][data-src][data-cur]');
     if (xw && !heads.some(function (h) { return /^vorx$/i.test(h); })) {
       var xd = await nbaXpm(xw), nm = pdNorm(name), tmU = (team.split('/').pop() || '').trim().toUpperCase();
@@ -2060,12 +2060,12 @@
         var vs = xd.players.filter(function (p) { return p.mp >= 100 && p.vorx != null; }).map(function (p) { return p.vorx; });
         var vp = vs.length >= 5 ? pcPct(vs, xp.vorx) : null;
         // a descriptive count: first on a descriptive card, after the lead tiles on a predictive one (Dec 17 2026)
-        var vt = { i: -1, h: 'VORX', t: xp.vorx.toFixed(1), pct: vp, good: vp, tip: 'wins over replacement on ARKPM, ' + xd.label };
+        var vt = { i: -1, h: 'VORA', t: xp.vorx.toFixed(1), pct: vp, good: vp, tip: 'wins over replacement on ARKPM, ' + xd.label };
         if (pcPredCtx(win, sortI >= 0 ? heads[sortI] : '')) tiles.splice(Math.min(tiles.length, 2), 0, vt); else tiles.unshift(vt);
       }
     }
     // OVR shows only in a predictive context (Noah, Nov 28 2026): a projections or OVR tab, or the card sorted by a predictive
-    // number (pARKPM, Proj, 3Y, xFoo, FV, OVR, a rating); on a descriptive sort (ARKPM, WAR, SVAR) its tile comes off
+    // number (pARKPM, Proj, 3Y, xFoo, FV, OVR, a rating); on a descriptive sort (ARKPM, WAR, ARKSVAR) its tile comes off
     var predCtx = pcPredCtx(win, sortI >= 0 ? heads[sortI] : '');
     if (!predCtx) tiles = tiles.filter(function (t) { return !/^(pos )?ovr$/i.test(t.h); });
     // a predictive card on a table without the column borrows it from the sport's OVR board, after the lead tiles
@@ -3432,8 +3432,8 @@
     var sgi = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v); };
     var tone = function (v) { return v > 0 ? C.teal : v < 0 ? C.down : C.white; };
     var cols = [
-      ['RATING', function (r) { return r.rt == null ? '—' : r.rt.toFixed(2); }, function (r) { return r.rt == null ? C.lilac : r.rt >= 1.15 ? C.teal : r.rt < 0.85 ? C.down : C.white; }, 1],   // a box score describes: ARK Rating leads, RWA beside it (Noah, Nov 30)
-      ['RWA', function (r) { return sg1(r.rwa); }],
+      ['RATING', function (r) { return r.rt == null ? '—' : r.rt.toFixed(2); }, function (r) { return r.rt == null ? C.lilac : r.rt >= 1.15 ? C.teal : r.rt < 0.85 ? C.down : C.white; }, 1],   // a box score describes: ARK Rating leads, ARKRWA beside it (Noah, Nov 30)
+      ['ARKRWA', function (r) { return sg1(r.rwa); }],
       ['K', function (r) { return r.k; }], ['D', function (r) { return r.d; }], ['A', function (r) { return r.a; }],
       ['+/−', function (r) { return sgi(r.k - r.d); }, function (r) { return tone(r.k - r.d); }],
       ['ADR', function (r) { return r.adr; }], ['HS%', function (r) { return r.hs; }],
@@ -3568,7 +3568,7 @@
 
     // MVPs: the card's own MVP on top (series, or the map's), then every map with its MVP
     var mx0 = tx0 + tmW + gp; panel(mx0, mvW, 'MVP');
-    function line(r) { var rtg = r ? (r.rt != null ? r.rt : r.rating) : null; return r ? [rtg != null ? ['ARK ' + Number(rtg).toFixed(2), rtg >= 1 ? C.teal : C.down] : null, r.rwa != null ? ['RWA ' + sg1(r.rwa), C.lilac] : null, [r.k + '–' + r.d + (r.a != null ? '–' + r.a : ''), C.white], [Math.round(r.adr) + ' ADR', C.lilac]].filter(Boolean) : []; }
+    function line(r) { var rtg = r ? (r.rt != null ? r.rt : r.rating) : null; return r ? [rtg != null ? ['ARK ' + Number(rtg).toFixed(2), rtg >= 1 ? C.teal : C.down] : null, r.rwa != null ? ['ARKRWA ' + sg1(r.rwa), C.lilac] : null, [r.k + '–' + r.d + (r.a != null ? '–' + r.a : ''), C.white], [Math.round(r.adr) + ' ADR', C.lilac]].filter(Boolean) : []; }
     var topR = null, topLab = '';
     if (series && D.smvp) { topR = D.rows[0].filter(function (r) { return r.n === D.smvp.name; })[0] || D.smvp; topLab = 'SERIES MVP'; }
     else if (!series) { topR = D.rows[0].filter(function (r) { return r.mvp; })[0] || null; topLab = D.maps.length > 1 ? 'MAP MVP' : 'MVP'; }
@@ -3618,8 +3618,8 @@
   }
 
   // ---- LAURSEN_111 daily recap (4:5): data-gfx-daily = one day of data/lz_daily.json (scripts/lz_daily.mjs) ----
-  // date, record and FACEIT elo; six numbers against the games before the day; chips; RWA by game against that baseline;
-  // plus stats when the day has them; every game's line; the day by map; mean RWA a day over the window
+  // date, record and FACEIT elo; six numbers against the games before the day; chips; ARKRWA by game against that baseline;
+  // plus stats when the day has them; every game's line; the day by map; mean ARKRWA a day over the window
   var LZ_MAP = { mirage: '#ffd28a', inferno: '#ffab7a', nuke: '#9ee7ff', ancient: '#9eeadf', anubis: '#f2e59a', dust2: '#e8c89e', train: '#c8c7ff', overpass: '#b0ffe3', vertigo: '#d9c3ff' };
   async function buildDaily(win, btn) {
     var o; try { o = JSON.parse(btn.getAttribute('data-gfx-daily')); } catch (e) { return null; }
@@ -3669,7 +3669,7 @@
     y += hh + GAP;
 
     // six numbers, each over its gap to the games before the day
-    var T = [['RATING', a.rating, 2, 'rating'], ['RWA', a.rwa, 1, 'rwa', true], ['K/D', a.kd, 2, 'kd'], ['ADR', a.adr, 1, 'adr'], ['HS%', a.hs, 0, 'hs'], ['KPR', a.kpr, 2, 'kpr']];
+    var T = [['RATING', a.rating, 2, 'rating'], ['ARKRWA', a.rwa, 1, 'rwa', true], ['K/D', a.kd, 2, 'kd'], ['ADR', a.adr, 1, 'adr'], ['HS%', a.hs, 0, 'hs'], ['KPR', a.kpr, 2, 'kpr']];
     var th = 252, tw6 = (w - GAP * 5) / 6;
     T.forEach(function (t, i) {
       var tx = x + i * (tw6 + GAP), v = t[1], dv = vs[t[3]];
@@ -3711,7 +3711,7 @@
     var rowH = Math.min(92, Math.floor((rest - 500 - GAP) / rowsN)), tabH = rowH * rowsN + 8, chH = rest - tabH - GAP;
     if (chH > 620) { rowH = Math.min(104, Math.floor((rest - 620 - GAP) / rowsN)); tabH = rowH * rowsN + 8; chH = rest - tabH - GAP; }
 
-    // ARK Rating by game, in order, around 1.00, against the baseline (a recap is a description: the rating leads, RWA sits in the table)
+    // ARK Rating by game, in order, around 1.00, against the baseline (a recap is a description: the rating leads, ARKRWA sits in the table)
     well(g, x, y, w, chH);
     var rt = function (q) { return q && q.rating != null ? q.rating - 1 : null; }, r2s = function (v) { return Number(v).toFixed(2); };
     f(48); left('RATING BY GAME', x + 32, y + 52, C.lilac);
@@ -3758,7 +3758,7 @@
     // every game's line, the day's line and the baseline
     well(g, x, y, w, tabH);
     var size = rowH >= 80 ? 48 : rowH >= 62 ? 40 : 32; f(size);
-    var COLS = [['GAME', 384, 'l'], ['MAP', 196, 'l'], ['W/L', 190, 'l'], ['K', 116], ['D', 116], ['A', 96], ['ADR', 141], ['HS%', 98], ['KPR', 112], ['3K+', 104], ['OPEN', 140], ['CL', 72], ['RTG', 112], ['RWA', 112]];   // widths by the widest value at 48 px
+    var COLS = [['GAME', 384, 'l'], ['MAP', 196, 'l'], ['W/L', 190, 'l'], ['K', 116], ['D', 116], ['A', 96], ['ADR', 141], ['HS%', 98], ['KPR', 112], ['3K+', 104], ['OPEN', 140], ['CL', 72], ['RTG', 112], ['ARKRWA', 112]];   // widths by the widest value at 48 px
     var tx0 = x + 20, tW = w - 40, sumw = COLS.reduce(function (s, c) { return s + c[1]; }, 0), ty = y + 4;
     function row(cells, cols, bold, bg, opt) {
       opt = opt || {};
@@ -3792,7 +3792,7 @@
     // the day by map (left) and mean ARK Rating a day over the window (right)
     var lw = Math.round(w * 0.46), rx = x + lw + GAP, rw = w - lw - GAP;
     well(g, x, y, lw, botH); well(g, rx, y, rw, botH);
-    f(48); left('MAPS', x + 32, y + 52, C.lilac); f(32); right((d.maps || []).some(function (m) { return m.rating != null; }) ? 'RATING' : 'RWA', x + lw - 250, y + 54, C.lilac); right('BEFORE', x + lw - 32, y + 54, C.lilac);
+    f(48); left('MAPS', x + 32, y + 52, C.lilac); f(32); right((d.maps || []).some(function (m) { return m.rating != null; }) ? 'RATING' : 'ARKRWA', x + lw - 250, y + 54, C.lilac); right('BEFORE', x + lw - 32, y + 54, C.lilac);
     var ms = (d.maps || []).slice(0, 4), mrh = Math.min(84, (botH - 100 - 12) / Math.max(1, ms.length)), my0 = y + 100;
     ms.forEach(function (m, i) {
       var cy = my0 + mrh * (i + 0.5);
@@ -4001,7 +4001,7 @@
     // 4. players, this season only
     var ph2 = F.y + F.h - y0; well(g, F.x, y0, F.w, ph2);
     var bx = F.x + 40, bw = F.w - 80, by = y0 + 44;
-    var cols2 = [['PLAYER', 0, 'l'], ['MAPS', 0.36, 'r'], ['ARK', 0.47, 'r'], ['RWA', 0.57, 'r'], ['RATING', 0.68, 'r'], ['K/D', 0.77, 'r'], ['ADR', 0.86, 'r'], ['HS%', 0.95, 'r']];
+    var cols2 = [['PLAYER', 0, 'l'], ['MAPS', 0.36, 'r'], ['ARK', 0.47, 'r'], ['ARKRWA', 0.57, 'r'], ['RATING', 0.68, 'r'], ['K/D', 0.77, 'r'], ['ADR', 0.86, 'r'], ['HS%', 0.95, 'r']];
     var colX = function (c) { return bx + bw * (c[2] === 'r' ? c[1] + 0.05 : c[1]); };
     g.font = '30px ' + FONT; g.fillStyle = C.lilac;
     cols2.forEach(function (c) { var cx = colX(c); g.fillText(c[0], c[2] === 'r' ? cx - g.measureText(c[0]).width : cx, by); });
@@ -4047,7 +4047,7 @@
     return true;
   }
   function pvData(btn) { try { return JSON.parse(btn.getAttribute('data-gfx-pv')); } catch (e) { return null; } }
-  async function teamRow(g, x, cy, w, p, size, right) {   // flag, name, role, FACEIT elo, RWA, ARK on official maps
+  async function teamRow(g, x, cy, w, p, size, right) {   // flag, name, role, FACEIT elo, ARKRWA, ARK on official maps
     if (!p) return;
     var img = p.country ? await flagImg(String(p.country).toLowerCase()) : null, tx = x;
     if (img) { g.drawImage(img, tx, cy - size * 0.36, size * 1.1, size * 0.76); tx += size * 1.1 + 14; }
@@ -4061,7 +4061,7 @@
     var cx = x + w * 0.74;
     if (p.elo != null) cx += drawElo(g, cx, cy, p.elo, Math.round(size * 0.76)) + 22;
     g.font = Math.round(size * 0.76) + 'px ' + FONT;
-    // ARK Rating headlines, RWA beside it smaller (Noah, Nov 30: ARK Rating is the headline number, RWA the support metric)
+    // ARK Rating headlines, ARKRWA beside it smaller (Noah, Nov 30: ARK Rating is the headline number, ARKRWA the support metric)
     var big = Math.round(size * 0.76), small = Math.round(size * 0.6);
     if (p.form != null) {
       var fv = p.form.toFixed(2); g.fillStyle = p.form >= 1 ? C.teal : C.down; g.fillText(fv, cx, cy); cx += g.measureText(fv).width + 18;
@@ -4142,7 +4142,7 @@
     for (var k = 0; k < 2; k++) {
       var L = k ? d.theirFive : d.five, label = (k ? d.opp : '1NT').toUpperCase() + ' · PROJECTED FIVE';
       g.font = '48px ' + FONT; g.fillStyle = k ? C.down : C.teal; g.fillText(label, bx, ly);
-      g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText('ROLE', bx + 12 + (bw - 24) * 0.5, ly); var hd = L.some(function (q) { return q.rwa != null; }) ? 'FACEIT · ARK · CAREER RWA' : 'FACEIT · ARK', hf = 32;   // preview RWA = career league maps
+      g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText('ROLE', bx + 12 + (bw - 24) * 0.5, ly); var hd = L.some(function (q) { return q.rwa != null; }) ? 'FACEIT · ARK · CAREER ARKRWA' : 'FACEIT · ARK', hf = 32;   // preview ARKRWA = career league maps
       while (hf > 20 && g.measureText(hd).width > (bw - 24) * 0.26) { hf--; g.font = hf + 'px ' + FONT; }
       g.fillText(hd, bx + 12 + (bw - 24) * 0.74, ly);
       ly += 90;
@@ -4242,7 +4242,7 @@
     var T = [];
     if (world && d.rk) T.push([esea && !d.ark ? 'ARK EQUIV.' : 'ARK RANK', '#' + d.rk, 'of ' + d.of]);
     if (d.rr) T.push([String(d.rr[2]).toUpperCase(), '#' + d.rr[0], 'of ' + d.rr[1]]);
-    if (!esea) { T.push(['ELO', String(d.elo), 'ARK ' + (d.ark * 100).toFixed(1)]); if (d.rwa != null) T.push(['TEAM RWA', (d.rwa >= 0 ? '+' : '−') + Math.abs(d.rwa).toFixed(1), 'round win % added']); }
+    if (!esea) { T.push(['ELO', String(d.elo), 'ARK ' + (d.ark * 100).toFixed(1)]); if (d.rwa != null) T.push(['TEAM ARKRWA', (d.rwa >= 0 ? '+' : '−') + Math.abs(d.rwa).toFixed(1), 'round win % added']); }
     else { T.push(['DIVISION', String(d.div || '—'), 'ESEA ' + (d.rg || '')]); var lv = (d.ros || []).filter(function (p) { return p.elo; }); if (lv.length >= 3) T.push(['FACEIT ELO', String(Math.round(lv.reduce(function (s, p) { return s + p.elo; }, 0) / lv.length)), 'mean of ' + lv.length]); }
     if (d.rec && d.rec[0] != null && d.rec[0] + d.rec[1] > 0) T.push(['90 DAYS', d.rec[0] + '-' + d.rec[1], esea ? 'league matches' : 'series']);
     var cur = (d.fin || [])[0];
@@ -4357,7 +4357,7 @@
     // right: the five
     var yR = y; rh = PR.rh;
     var rr = ros.slice(0, PR.ns[0]), rH = boxH(rr.length, rh);
-    tbCol(g, xR, yR, cwR, rH, 'ROSTER', esea ? 'FACEIT' : 'RWA', C.well, rr, rh, function (p, rx, ry, rw) {
+    tbCol(g, xR, yR, cwR, rH, 'ROSTER', esea ? 'FACEIT' : 'ARKRWA', C.well, rr, rh, function (p, rx, ry, rw) {
       var cy = ry + rh / 2, nx = rx; if (p.nat && nf[p.nat]) { teamFlag(g, nf[p.nat], rx, cy, 3); nx += 64; }
       g.font = txt34(rh); g.fillStyle = C.white; g.fillText(fit(g, p.n, rw - 300), nx, cy);
       if (p.rwa != null) { g.fillStyle = p.rwa >= 0 ? C.teal : C.down; csRight(g, (p.rwa >= 0 ? '+' : '−') + Math.abs(p.rwa).toFixed(2), rx + rw, cy); }
@@ -5636,7 +5636,13 @@
   // a #rq-<id> (research) or #g-<term> (glossary) link: open the tabs around it, then scroll to it
   function rqFromHash() {
     var h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) {} if (!/^(rq|g|sheet)-/.test(h)) return;
-    if (/^g-/.test(h) && /xpm/.test(h) && !/xpmhoops/.test(h)) h = h.replace(/xpm/g, 'arkpm');   // XPM was renamed ARKPM (Noah, Dec 18): old glossary links
+    if (/^g-/.test(h) && !document.getElementById(h)) {   // renamed metrics (Noah, Dec 18): an old glossary link lands on the new name
+      var RN = { xpm: 'arkpm', pxpm: 'parkpm', rxpm: 'rarkpm', xxpm: 'xarkpm', axpm: 'aarkpm', vorx: 'vora', xvorx: 'xvora', xv: 'arkv', sv: 'arksv', svar: 'arksvar', psv: 'parksv',
+        hpm: 'arkhpm', pa: 'arkpa', rpa: 'rarkpa', ppa: 'parkpa', rwa: 'arkrwa', srwa: 'sarkrwa', wab: 'ark-wab' };
+      var h2 = h === 'g-ovr-overall' ? 'g-ark-ovr-overall' : h.split('-').map(function (w, i) { return i && RN[w] || w; }).join('-');
+      var gi = {}; try { gi = JSON.parse(document.getElementById('libgidx').textContent); } catch (e) {}
+      if (h2 !== h && (document.getElementById(h2) || gi[h2])) h = h2;
+    }
     var el = document.getElementById(h);
     if (!el) {   // a glossary term, study or sport sheet in a closed lazy tab: open that tab (below), scroll once it has loaded
       var ix = document.getElementById('libgidx'), tab; try { tab = /^sheet-/.test(h) ? ({ nhl: 'hockey' }[h.slice(6)] || h.slice(6)) : /^rq-/.test(h) ? 'all studies' : JSON.parse(ix.textContent)[h]; } catch (e) { tab = null; }

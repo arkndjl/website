@@ -9,7 +9,7 @@ measures them). The tier is the percentile of v' among the position's pool that 
 skaters with 200+ minutes, goalies 600+, both scaled to the season's games so far):
     Bronze 75th, Silver 90th, Gold 97th, Platinum 99th.
 CANDS lists every candidate the backtest measures; SHIP the ones that predicted next season's WAR beyond this season's
-WAR, pWAR and HPM (clustered t >= 2, a leave-one-season-out gain, positive sign, alone and next to the other passers;
+WAR, pWAR and ARKHPM (clustered t >= 2, a leave-one-season-out gain, positive sign, alone and next to the other passers;
 data/nhl_badge_backtest.json). Only SHIP badges reach the board, as display: pWAR is fit to team goal differential
 (scripts/nhl_players.py) and the badges are not added to it.
 """
@@ -93,7 +93,7 @@ CANDS = [
 ]
 BY = {c[0]: c for c in CANDS}
 # shipped: passed the backtest alone AND next to the other passers (group -> key -> k, the volume at which the stat is
-# half signal). Nov 2 2026 rerun with role/specialist candidates, next-season WAR per 82 games on WAR + pWAR + HPM, t
+# half signal). Nov 2 2026 rerun with role/specialist candidates, next-season WAR per 82 games on WAR + pWAR + ARKHPM, t
 # clustered by player, 17 seasons held out one at a time (oos = R^2 gain x100; joint = next to the group's other ships):
 #   F  Shooter r .76 t 12.5 joint 7.4   Takeaways r .55 t 9.4 joint 9.1   Power Play Unit (5v4 min a game) r .88 t 10.6
 #      joint 7.5   Penalty Drawer (drawn - taken a 60) r .44 t 8.5 joint 6.6   Power Play r .30 t 4.2 joint 3.0

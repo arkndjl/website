@@ -182,7 +182,7 @@ def test(quiet=False):
     out, errs, warns = build()
     assert dig({'a.b': {'c d': [1, {'e': 2}]}}, 'a.b.c d.1.e') == 2
     assert fmt(0.6768, 'R²') == '.677' and fmt(0.662926, 'log loss') == '.6629' and fmt(10.4304, 'MAE') == '10.43' and fmt(-55.231, 'log likelihood') == '-55.2'
-    assert slug('VORX/ARKPM leaders') == 'vorx-arkpm-leaders' and gid('pARKPM (predictive ARKPM)') == 'g-parkpm-predictive-arkpm'
+    assert slug('VORA/ARKPM leaders') == 'vora-arkpm-leaders' and gid('pARKPM (predictive ARKPM)') == 'g-parkpm-predictive-arkpm'
     if not quiet:
         print('\n'.join(errs + ['warning: ' + w for w in warns]) if errs or warns else 'arkmetrics: tests pass')
     return errs, warns

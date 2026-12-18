@@ -62,7 +62,7 @@
   "Rating": "RTG",
   "D-I%": "D-1%",
   "ARKPM 3Y": "3Y ARKPM",
-  "VORX 3Y": "VORX",
+  "VORA 3Y": "VORA",
   "G-XG": "G-xG",
   "Kelly%": "Kelly %",
   "XFV": "xFV",
@@ -75,7 +75,7 @@
   "Save %": "SV%",
   "PXP/60": "pXP/60",
   "RXP/60": "rXP/60",
-  "PSV/60": "pSV/60",
+  "PSV/60": "pARKSV/60",
   "P/90": "p/90",
   "EPA/db": "EPA/DB",
   "RECTD": "RecTD",
@@ -100,7 +100,26 @@
   "1Y XPM": "1Y ARKPM",
   "3Y XPM": "3Y ARKPM",
   "XPM (proj)": "ARKPM (proj)",
-  "XPM 3Y": "3Y ARKPM"
+  "XPM 3Y": "3Y ARKPM",
+  "XV": "ARKV",
+  "XV/17": "ARKV/17",
+  "VORX": "VORA",
+  "xVORX": "xVORA",
+  "HPM": "ARKHPM",
+  "SV+": "ARKSV+",
+  "RWA": "ARKRWA",
+  "SV": "ARKSV",
+  "SVAR": "ARKSVAR",
+  "pSV/60": "pARKSV/60",
+  "SV/100": "ARKSV/100",
+  "rPA": "rARKPA",
+  "+VORX": "+VORA",
+  "RWA0": "ARKRWA0",
+  "WAB": "ARK WAB",
+  "Ret+In VORX": "Ret+In VORA",
+  "XV/60": "ARKV/60",
+  "sRWA": "sARKRWA",
+  "PA": "ARKPA"
  },
  "terms": {
   "FV": {
@@ -241,14 +260,14 @@
    "by": {
     "college-basketball": {
      "d": "The wins he adds over an average D-I player.",
-     "g": "CBB VORX / WAA"
+     "g": "CBB VORA / WAA"
     }
    }
   },
-  "XV": {
-   "n": "Cross Value",
+  "ARKV": {
+   "n": "ARK Value",
    "d": "WAR with his quality read from the parts of the stat line that track winning.",
-   "g": "XV",
+   "g": "ARKV",
    "inline": true
   },
   "AV": {
@@ -353,7 +372,7 @@
    "by": {
     "nba": {
      "d": "The NBA ARKPM I expect from him over the next three seasons if he plays.",
-     "g": "G League NBA% / 500% / xVORX"
+     "g": "G League NBA% / 500% / xVORA"
     }
    }
   },
@@ -387,10 +406,10 @@
    "d": "The defensive half of his projected ARKPM for next season.",
    "g": "pARKPM (predictive ARKPM)"
   },
-  "XV/17": {
-   "n": "XV per 17 games",
-   "d": "His XV at a full-season pace.",
-   "g": "XV"
+  "ARKV/17": {
+   "n": "ARKV per 17 games",
+   "d": "His ARKV at a full-season pace.",
+   "g": "ARKV"
   },
   "O-PARKPM": {
    "n": "Offensive pARKPM",
@@ -463,22 +482,22 @@
     }
    }
   },
-  "VORX": {
+  "VORA": {
    "n": "Value Over Replacement ARKPM",
    "d": "The wins he adds over a replacement player, from ARKPM and minutes.",
-   "g": "VORX",
+   "g": "VORA",
    "inline": true,
    "by": {
     "college-basketball": {
      "d": "The wins he adds over a replacement D-I player, from ARKPM and minutes.",
-     "g": "CBB VORX / WAA"
+     "g": "CBB VORA / WAA"
     }
    }
   },
-  "xVORX": {
-   "n": "Expected VORX",
+  "xVORA": {
+   "n": "Expected VORA",
    "d": "The NBA wins over replacement a season I expect from him over the next three.",
-   "g": "G League NBA% / 500% / xVORX"
+   "g": "G League NBA% / 500% / xVORA"
   },
   "BPM": {
    "n": "Box Plus-Minus",
@@ -546,23 +565,23 @@
   "pWAR": {
    "n": "Projected WAR",
    "d": "The WAR I project for him over the same minutes as his WAR, on the scale of next season's WAR.",
-   "g": "pWAR / HPM",
+   "g": "pWAR / ARKHPM",
    "inline": true
   },
   "pWAR/84": {
    "n": "Projected WAR per 84 games",
    "d": "His projected WAR at a full-season pace, by the games he played.",
-   "g": "pWAR / HPM"
+   "g": "pWAR / ARKHPM"
   },
   "WAR/84": {
    "n": "WAR per 84 games",
    "d": "His WAR at a full-season pace, by his team's games.",
    "g": "NHL WAR"
   },
-  "HPM": {
-   "n": "Hockey Plus-Minus",
+  "ARKHPM": {
+   "n": "ARK Hockey Plus-Minus",
    "d": "Projected goals per 60 minutes he adds over an average player.",
-   "g": "pWAR / HPM",
+   "g": "pWAR / ARKHPM",
    "inline": true
   },
   "GSAx": {
@@ -649,13 +668,13 @@
    "d": "His Elo against players his own age. 100 is average and 25 points is one standard deviation.",
    "g": "Elo / Elo+ (tennis)"
   },
-  "SV+": {
-   "n": "Season Value plus",
-   "d": "His season SV against that year's #20. 100 is the line and 25 points is one standard deviation of the top 100.",
+  "ARKSV+": {
+   "n": "ARK Season Value plus",
+   "d": "His season ARKSV against that year's #20. 100 is the line and 25 points is one standard deviation of the top 100.",
    "only": [
     "tennis"
    ],
-   "g": "SV+ (tennis)"
+   "g": "ARKSV+ (tennis)"
   },
   "SPW+": {
    "n": "Serve Points Won plus",
@@ -677,39 +696,39 @@
    "d": "How often he would break an average top-100 server.",
    "g": "SPW+ / RPW+ / xHold / xBreak"
   },
-  "RWA": {
-   "n": "Round Win Added",
+  "ARKRWA": {
+   "n": "ARK Round Win Added",
    "d": "The round win % he adds per round. Zero is an average tier-1 starter.",
-   "g": "RWA (CS2)",
+   "g": "ARKRWA (CS2)",
    "inline": true,
    "by": {
     "1nt": {
      "d": "The round win % he adds per round, credited with the fives he played. Zero is an average Main player.",
-     "g": "RWA (ESEA)"
+     "g": "ARKRWA (ESEA)"
     },
     "laursen_111": {
      "d": "The round win % he adds per round, credited with the fives he played. Zero is an average Main player.",
-     "g": "RWA (ESEA)"
+     "g": "ARKRWA (ESEA)"
     }
    }
   },
-  "SV": {
-   "n": "Season Value",
+  "ARKSV": {
+   "n": "ARK Season Value",
    "d": "What he has been worth this season alone, over a replacement player. Points a game in football, goals a 90 in soccer.",
-   "g": "SV (NFL QBs)",
+   "g": "ARKSV (NFL QBs)",
    "inline": true,
    "by": {
     "nfl": {
      "d": "His points a game over a replacement player, from this season alone.",
-     "g": "SV (NFL QBs)"
+     "g": "ARKSV (NFL QBs)"
     },
     "college-football": {
      "d": "His points a game over a replacement player, from this season alone.",
-     "g": "SV (CFB QBs, skill players)"
+     "g": "ARKSV (CFB QBs, skill players)"
     },
     "soccer": {
      "d": "His goals a 90 over a replacement player, from this season alone.",
-     "g": "SV / SVAR (soccer)"
+     "g": "ARKSV / ARKSVAR (soccer)"
     },
     "tennis": {
      "d": "His WAR for this calendar year alone.",
@@ -717,22 +736,22 @@
     }
    }
   },
-  "SVAR": {
-   "n": "Season Value Above Replacement",
-   "d": "SV added up over the season and turned into wins.",
-   "g": "SVAR",
+  "ARKSVAR": {
+   "n": "ARK Season Value Above Replacement",
+   "d": "ARKSV added up over the season and turned into wins.",
+   "g": "ARKSVAR",
    "inline": true,
    "by": {
     "soccer": {
-     "d": "SV added up over his minutes: the season's goals over replacement.",
-     "g": "SV / SVAR (soccer)"
+     "d": "ARKSV added up over his minutes: the season's goals over replacement.",
+     "g": "ARKSV / ARKSVAR (soccer)"
     }
    }
   },
-  "pSV/60": {
+  "pARKSV/60": {
    "n": "Predictive SV per 60",
    "d": "His SV per 60 plays over three seasons, shrunk. The best read on next season. For running backs it counts runs only, per 60 carries.",
-   "g": "SV (CFB QBs, skill players)"
+   "g": "ARKSV (CFB QBs, skill players)"
   },
   "rXP/60": {
    "n": "Points over average per 60",
@@ -935,7 +954,7 @@
    "g": "Tier chances (NBA%, NHL%, Top%, Reg%, Star%)",
    "by": {
     "nba": {
-     "g": "G League NBA% / 500% / xVORX"
+     "g": "G League NBA% / 500% / xVORA"
     }
    }
   },
@@ -950,7 +969,7 @@
    "g": "Tier chances (NBA%, NHL%, Top%, Reg%, Star%)",
    "by": {
     "nba": {
-     "g": "G League NBA% / 500% / xVORX"
+     "g": "G League NBA% / 500% / xVORA"
     }
    }
   },
@@ -2085,10 +2104,10 @@
    "d": "WAR built from approximate value.",
    "g": "NFL WAR"
   },
-  "SV/100": {
-   "n": "SV per 100 snaps",
+  "ARKSV/100": {
+   "n": "ARKSV per 100 snaps",
    "d": "A defender's points over replacement per 100 snaps.",
-   "g": "SV (NFL skill players, defenders)"
+   "g": "ARKSV (NFL skill players, defenders)"
   },
   "PPG": {
    "n": "Points Per Game",
@@ -2588,20 +2607,20 @@
    "d": "The share of return points he wins.",
    "a": "tn"
   },
-  "PA": {
-   "n": "Points Added",
+  "ARKPA": {
+   "n": "ARK Points Added",
    "d": "Points won per 100 over an average top-100 player against the same opponents.",
-   "g": "PA / rPA (tennis)",
+   "g": "ARKPA / rARKPA (tennis)",
    "part": false,
    "only": [
     "tennis",
     "tennis-prospects"
    ]
   },
-  "rPA": {
-   "n": "Regressed Points Added",
+  "rARKPA": {
+   "n": "Regressed ARK Points Added",
    "d": "PA over the last 52 weeks, shrunk for sample.",
-   "g": "PA / rPA (tennis)"
+   "g": "ARKPA / rARKPA (tennis)"
   },
   "DR": {
    "n": "Dominance Ratio",
@@ -3128,10 +3147,10 @@
    "d": "The chance he is picked in the simulated drafts.",
    "g": "Mock sims"
   },
-  "+VORX": {
-   "n": "VORX added",
-   "d": "The VORX over what was expected.",
-   "g": "VORX"
+  "+VORA": {
+   "n": "VORA added",
+   "d": "The VORA over what was expected.",
+   "g": "VORA"
   },
   "P/60": {
    "n": "Points per 60",
@@ -3319,7 +3338,7 @@
   },
   "RAA": {
    "n": "Rounds Above Average",
-   "d": "Rounds won over an average player at his level across the season: RWA times rounds over 100.",
+   "d": "Rounds won over an average player at his level across the season: ARKRWA times rounds over 100.",
    "only": [
     "counter-strike",
     "1nt",
@@ -3330,7 +3349,7 @@
   },
   "RAR": {
    "n": "Rounds Above Replacement",
-   "d": "Rounds won over a replacement player: RWA over replacement times rounds over 100.",
+   "d": "Rounds won over a replacement player: ARKRWA over replacement times rounds over 100.",
    "only": [
     "counter-strike",
     "1nt",
@@ -3449,10 +3468,10 @@
     "home"
    ]
   },
-  "RWA0": {
-   "n": "RWA at the move",
-   "d": "His RWA on the day he joined. Zero is an average tier-1 starter.",
-   "g": "RWA (CS2)",
+  "ARKRWA0": {
+   "n": "ARKRWA at the move",
+   "d": "His ARKRWA on the day he joined. Zero is an average tier-1 starter.",
+   "g": "ARKRWA (CS2)",
    "only": [
     "counter-strike",
     "1nt",
@@ -3683,22 +3702,22 @@
   "OVR": {
    "n": "Overall",
    "d": "A 0-99 grade of his overall skill from his sport's most predictive rate. The 4th-best player on an average team is 80 in every league.",
-   "g": "OVR (overall)"
+   "g": "ARK OVR (overall)"
   },
   "O-OVR": {
    "n": "Offensive OVR",
    "d": "His OVR with his defense set to a median starter's.",
-   "g": "OVR (overall)"
+   "g": "ARK OVR (overall)"
   },
   "D-OVR": {
    "n": "Defensive OVR",
    "d": "His OVR with his offense set to a median starter's.",
-   "g": "OVR (overall)"
+   "g": "ARK OVR (overall)"
   },
   "pWAR/82": {
    "n": "Projected WAR a full season",
    "d": "His projected WAR a 60 times a starter's TOI at his position over a full season.",
-   "g": "pWAR / HPM"
+   "g": "pWAR / ARKHPM"
   },
   "DZS%": {
    "n": "Defensive-zone start share",
@@ -3746,8 +3765,8 @@
    "d": "ESPN's own team rating, in points against an average team.",
    "a": "gen"
   },
-  "WAB": {
-   "n": "Wins Above Bubble",
+  "ARK WAB": {
+   "n": "ARK Wins Above Bubble",
    "d": "A team's wins so far minus the wins a bubble team would expect against the same schedule.",
    "g": "NCAA tournament odds",
    "only": [
@@ -3758,14 +3777,14 @@
    "by": {
     "college-football": {
      "d": "A team's wins minus the wins a bubble team would expect against the same schedule, from this season's results alone.",
-     "g": "WAB (CFB)"
+     "g": "ARK WAB (CFB)"
     }
    },
    "when": [
     {
      "m": "FBS",
      "d": "A team's wins minus the wins a bubble team would expect against the same schedule, from this season's results alone.",
-     "g": "WAB (CFB)"
+     "g": "ARK WAB (CFB)"
     }
    ]
   },
@@ -3779,17 +3798,17 @@
    ],
    "part": false
   },
-  "Ret+In VORX": {
-   "n": "Returning plus incoming VORX",
-   "d": "Last season's VORX from the players on this roster, returners and incoming transfers together.",
+  "Ret+In VORA": {
+   "n": "Returning plus incoming VORA",
+   "d": "Last season's VORA from the players on this roster, returners and incoming transfers together.",
    "g": "Returning / talent (CBB)",
    "only": [
     "college-basketball"
    ]
   },
-  "XV/60": {
-   "n": "XV per 60 snaps",
-   "d": "His XV over an average regular at his spot, in points of margin per 60 snaps this season.",
+  "ARKV/60": {
+   "n": "ARKV per 60 snaps",
+   "d": "His ARKV over an average regular at his spot, in points of margin per 60 snaps this season.",
    "g": "rXP/60 / pXP/60 (NFL)"
   },
   "rSPW+": {
@@ -3802,13 +3821,13 @@
    "d": "Return points won per 100 over an average top-100 player against the same servers, over the last 52 weeks.",
    "g": "SPW+ / RPW+ / xHold / xBreak"
   },
-  "sRWA": {
-   "n": "Season RWA",
-   "d": "His RWA over the last year's maps alone, with no recency weight and no shrink.",
+  "sARKRWA": {
+   "n": "Season ARKRWA",
+   "d": "His ARKRWA over the last year's maps alone, with no recency weight and no shrink.",
    "only": [
     "counter-strike"
    ],
-   "g": "RWA (CS2)"
+   "g": "ARKRWA (CS2)"
   }
  }
 }

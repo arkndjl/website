@@ -34,11 +34,11 @@
    "v": 0.9893,
    "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.sideOff",
    "public": [],
-   "note": "defense 0.9854 at scripts/research/arkmetrics_dec17/nhl/results.json:key.sideDef; the board's Off and Def columns are HPM's parts (predictive), the descriptive parts sit in the season files as go and gd"
+   "note": "defense 0.9854 at scripts/research/arkmetrics_dec17/nhl/results.json:key.sideDef; the board's Off and Def columns are ARKHPM's parts (predictive), the descriptive parts sit in the season files as go and gd"
   },
   {
    "m": "pWAR (and pWAR/84)",
-   "g": "pWAR / HPM",
+   "g": "pWAR / ARKHPM",
    "kind": "predictive",
    "unit": "count",
    "level": "player",
@@ -60,12 +60,12 @@
    "note": "next-season team R2 0.4065 (scripts/research/arkmetrics_dec17/nhl/results.json:key.teamR2.pwar) against game score 0.372; goalies r 0.1512 and trail Marcel WAR 0.1954"
   },
   {
-   "m": "HPM",
-   "g": "pWAR / HPM",
+   "m": "ARKHPM",
+   "g": "pWAR / ARKHPM",
    "kind": "predictive",
    "unit": "rate",
    "level": "player",
-   "test": "season n HPM (weights known then) x season n+1 ice time against n+1 team goal differential",
+   "test": "season n ARKHPM (weights known then) x season n+1 ice time against n+1 team goal differential",
    "v": 0.4024,
    "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.teamR2.rawHpm",
    "public": [
@@ -139,7 +139,7 @@
   },
   {
    "m": "OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "kind": "predictive",
    "unit": "grade",
    "level": "player",
@@ -151,7 +151,7 @@
   },
   {
    "m": "team OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "kind": "predictive",
    "unit": "grade",
    "level": "team",
@@ -347,10 +347,10 @@
   },
   {
    "id": "next_game",
-   "pick": "HPM (lineup value in the game model)",
-   "g": "pWAR / HPM",
+   "pick": "ARKHPM (lineup value in the game model)",
+   "g": "pWAR / ARKHPM",
    "also": [],
-   "test": "season n HPM x n+1 ice time against n+1 team goal differential",
+   "test": "season n ARKHPM x n+1 ice time against n+1 team goal differential",
    "v": 0.4024,
    "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.teamR2.rawHpm",
    "where": [
@@ -361,7 +361,7 @@
   {
    "id": "next_season",
    "pick": "pWAR (skaters); Marcel WAR for goalies",
-   "g": "pWAR / HPM",
+   "g": "pWAR / ARKHPM",
    "also": [
     "Marcel WAR"
    ],
@@ -394,7 +394,7 @@
   {
    "id": "overall",
    "pick": "OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "also": [],
    "test": "next-season value r, NHL, on the shared scale",
    "v": 0.5578,
@@ -424,7 +424,7 @@
   },
   {
    "id": "depth",
-   "pick": "HPM (three seasons at 1 / .5 / .25, shrunk to replacement)",
+   "pick": "ARKHPM (three seasons at 1 / .5 / .25, shrunk to replacement)",
    "g": "Backup watch / xGap",
    "also": [
     "xGap",
@@ -560,7 +560,7 @@
    "lead": "WAR",
    "verdict": "ok",
    "file": "layouts/shortcodes/nhlwar.html:15",
-   "note": "WAR, WAR/84, then GAR/60, pWAR, pWAR/84, 3Y, OVR, HPM; a click on pWAR, 3Y or HPM ranks by it and the card follows. pWAR hover reworded for the new terms"
+   "note": "WAR, WAR/84, then GAR/60, pWAR, pWAR/84, 3Y, OVR, ARKHPM; a click on pWAR, 3Y or ARKHPM ranks by it and the card follows. pWAR hover reworded for the new terms"
   },
   {
    "page": "arkboard-nhl",
@@ -600,7 +600,7 @@
    "lead": "WAR",
    "verdict": "ok",
    "file": "scripts/rookies.py:355",
-   "note": "pWAR, OVR and HPM beside it"
+   "note": "pWAR, OVR and ARKHPM beside it"
   },
   {
    "page": "arkboard-nhl",
@@ -657,10 +657,10 @@
    "tab": "depth chart / backup watch",
    "ctx": "P",
    "sort": "xGap",
-   "lead": "HPM grade",
+   "lead": "ARKHPM grade",
    "verdict": "ok",
    "file": "layouts/shortcodes/backupwatch.html:38",
-   "note": "HPM beat Marcel GAR on who plays (.437 to .466); the calibrated pWAR as the grade is retest backup_grade_nhl_pwar"
+   "note": "ARKHPM beat Marcel GAR on who plays (.437 to .466); the calibrated pWAR as the grade is retest backup_grade_nhl_pwar"
   },
   {
    "page": "arkboard-nhl",
@@ -1048,14 +1048,14 @@
   },
   {
    "key": "backup_grade_nhl_pwar",
-   "t": "NHL backup watch and depth chart grade: the calibrated pWAR a 60 in place of HPM",
+   "t": "NHL backup watch and depth chart grade: the calibrated pWAR a 60 in place of ARKHPM",
    "sp": [
     "NHL"
    ],
    "ar": "players",
    "kind": "retest",
    "how": "hand",
-   "was": "Dec 17: not run. HPM beat Marcel GAR a 60 on who passes the starter (log loss .437 to .466, Nov 27); the calibrated pWAR was never the candidate",
+   "was": "Dec 17: not run. ARKHPM beat Marcel GAR a 60 on who passes the starter (log loss .437 to .466, Nov 27); the calibrated pWAR was never the candidate",
    "due": "2027-01-31",
    "trigger": "by hand, any time (past seasons only)",
    "gate": "the backup passes the starter in ice time a game next season, log loss, paired t <= -2 by season",
@@ -1083,7 +1083,7 @@
   "GSAx"
  ],
  "claude_md": [
-  "- NHL pWAR (Dec 17, `scripts/research/arkmetrics_dec17/nhl/`, `prereg.md` first): the calibration reads forwards' 5-on-5 on-ice shot attempt rates relative to the team (`c_cf`, `c_ca`; t -5.96, split -5.12) and defencemen's MoneyPuck game score a 60 (`c_gs`; t -3.15, split -2.69), `XCOMPS` in nhl_players.py. Skaters' r on next season's WAR a 60 .580 to .591 (Marcel WAR .541, game score .530), next-season team R2 on held-out coefficients .388 to .406 (raw HPM .402), so pWAR is the predictive pick for a player and for a team; goalies stay on the raw form and trail Marcel WAR (.151 to .195). Failed: game score for F, shot share for D on top of game score, own credit / team share, four goalie terms (retests `pwar_nhl_dec17_fail`, `pwar_nhl_goalie_dec17`). After a change to the calibration: `python3 scripts/nhl_players.py --calibrate`, then the OVR and hockey FV refits.",
+  "- NHL pWAR (Dec 17, `scripts/research/arkmetrics_dec17/nhl/`, `prereg.md` first): the calibration reads forwards' 5-on-5 on-ice shot attempt rates relative to the team (`c_cf`, `c_ca`; t -5.96, split -5.12) and defencemen's MoneyPuck game score a 60 (`c_gs`; t -3.15, split -2.69), `XCOMPS` in nhl_players.py. Skaters' r on next season's WAR a 60 .580 to .591 (Marcel WAR .541, game score .530), next-season team R2 on held-out coefficients .388 to .406 (raw ARKHPM .402), so pWAR is the predictive pick for a player and for a team; goalies stay on the raw form and trail Marcel WAR (.151 to .195). Failed: game score for F, shot share for D on top of game score, own credit / team share, four goalie terms (retests `pwar_nhl_dec17_fail`, `pwar_nhl_goalie_dec17`). After a change to the calibration: `python3 scripts/nhl_players.py --calibrate`, then the OVR and hockey FV refits.",
   "- The NHL stats API takes only its own site's query form since Dec 17 (`_logs` in nhl_data.py: the date range, upper bound first, then the game type; the season is read off the game id). `player_names` and nhl_breakout.py's reports are still on the old form."
  ],
  "rules_md": [
@@ -1144,7 +1144,7 @@
   "The page can now say one thing for NHL skaters: WAR describes, pWAR predicts (player and team). The projections tab and the award odds still run on Marcel WAR, which was right against the raw pWAR; both swaps are registered and not run.",
   "Goalies have no predictive number that carries. If a goalie column is wanted on projection surfaces, Marcel WAR (three seasons, 1,600 minutes) is the best of what I have (r .195), and pWAR for goalies could read it once it passes (it has missed at t -1.9 three times now).",
   "No single-game value number exists for the NHL (the lines tab is on-ice xG). MoneyPuck's game score by game would need its per-player game files, a few thousand pulls a season.",
-  "The descriptive Off and Def goals (go, gd in the season files) are not columns on the WAR board; its Off and Def are HPM's parts. A descriptive side split would be two more sortable columns if you want them.",
+  "The descriptive Off and Def goals (go, gd in the season files) are not columns on the WAR board; its Off and Def are ARKHPM's parts. A descriptive side split would be two more sortable columns if you want them.",
   "nhl_data.player_names and nhl_breakout.py's season reports still use the query form the stats API now refuses (names fall back to the cache; the breakout pull comes back empty). The site's own sort parameter is required on those reports."
  ]
 }

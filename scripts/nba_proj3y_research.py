@@ -14,7 +14,7 @@ end of season S. Inputs, all known then:
 Targets (minutes-weighted ARKPM, shrunk toward -2, so a player who leaves the league sits near -2):
     y1     season S+1, shrunk with 500 MP;   y2, y3 the same for S+2, S+3 (per-year, for the contract tab)
     y3y    seasons S+1..S+3 pooled, shrunk with 1,000 MP (the rookie 3Y target)
-    v3     VORX summed over S+1..S+3 (0 in a season off the board)
+    v3     VORA summed over S+1..S+3 (0 in a season off the board)
 Baselines (the site's own):
     flat   proj held flat
     aged   proj + the delta-method aging curve summed to each year (nba_games.aging_curve(S + 1): pairs ending by S), the
@@ -27,14 +27,14 @@ Forms (pre-registered, 3; linear least squares):
   added after the first run (F1-F3 ran ~1 point low on proj 6+ players), 5 forms in all:
     F4     F3 + c6 proj x (ln(1 + M) - 7)         <- picked (lowest held-out RMSE of the forms that beat F1, t <= -2)
     F5     F1 + c5 proj x (ln(1 + M) - 7)
-  plus F3c (contract only): year-j ARKPM given he plays (rows with minutes in S+j, weighted by them), times M, for VORX.
+  plus F3c (contract only): year-j ARKPM given he plays (rows with minutes in S+j, weighted by them), times M, for VORA.
 Held out: leave one season out, training seasons within 3 of it dropped (1 for y1) so no training target overlaps the
 held-out season's inputs or targets. Paired t on squared error, players as units (a player's seasons summed).
 Kept: F1 unless a later form beats F1 with t <= -2 (lowest RMSE among those). Ships if it beats `aged` AND `cal` on y1
 and y3y with t <= -2 at every f, wins most seasons, slope .8-1.2. Contract tab switch: a per-year form beats the aged
-VORX (minutes M held flat) with t <= -2 at every f.
+VORA (minutes M held flat) with t <= -2 at every f.
 Result (Nov 3 2026): F4 ships (3Y held out at season end RMSE .843 vs cal .897 / aged 1.031 / flat 1.160, t -8.2 vs
-cal, 12/12 seasons). Contract switch fails: shrunk forms lose on VORX late in a season, F3c loses early (f .1 t +7).
+cal, 12/12 seasons). Contract switch fails: shrunk forms lose on VORA late in a season, F3c loses early (f .1 t +7).
 Stars still run low (proj 4+: 3.80 vs actual 4.44 over three seasons; aged 5.43).
 Nov 4 2026: superseded live by H4 (F4 + hinge max(0, proj - 3) + the two seasons before + proj x ln(3-season minutes),
 scripts/nba_proj3y_star_research.py): rerun that with --write after this script, or the live form falls back to F4.
@@ -181,7 +181,7 @@ def evaluate(rows, f, rng):
         out['top4'] = {k: round(float(v[top].mean()), 2) for k, v in P_.items()} | {'actual': round(float(T[top].mean()), 2)}
         res[tn] = out
         preds[tn] = (P_, ok)
-    # VORX over the three seasons at the contract tab's minutes (M held flat): baseline aged vs per-year F
+    # VORA over the three seasons at the contract tab's minutes (M held flat): baseline aged vs per-year F
     ok = ~np.isnan(v3)
     vb = sum(0.030 * (proj + AG[:, j] - X.VORX_REP) * M / 48 for j in range(3))
     vres = {'rmse': {}}
@@ -193,8 +193,8 @@ def evaluate(rows, f, rng):
         vres[form] = {'t': round(tstat((e - e0)[ok], ids[ok]), 2),
                       'won': int(sum(np.sqrt(e[ok & (S == c)].mean()) < np.sqrt(e0[ok & (S == c)].mean()) for c in sea)), 'of': len(sea)}
     vres['rmse']['aged'] = round(float(np.sqrt(((vb - v3) ** 2)[ok].mean())), 3)
-    # contract form (added after the shrunk per-year targets lost on VORX: a shrunk-to--2 ARKPM times full minutes counts
-    # a washout twice): year-j ARKPM given he plays, fit on rows with minutes in S+j weighted by them; VORX at M held flat
+    # contract form (added after the shrunk per-year targets lost on VORA: a shrunk-to--2 ARKPM times full minutes counts
+    # a washout twice): year-j ARKPM given he plays, fit on rows with minutes in S+j weighted by them; VORA at M held flat
     FM = np.repeat(np.array([r['fmp'] for r in rows], float), n, axis=0)
     FX = np.repeat(np.array([r['fx'] for r in rows], float), n, axis=0)
     sea = sorted(set(S[ok].astype(int)))
@@ -284,7 +284,7 @@ def main():
         g['c'] = {tn: g[f'c{pick}'][tn] for tn in ('y1', 'y3y')}
     out['kept'] = all(g['res'][tn][pick][b]['t'] <= -2 and 2 * g['res'][tn][pick][b]['won'] > g['res'][tn][pick][b]['of']
                       and 0.8 <= g['res'][tn][pick]['slope'] <= 1.2 for g in G for tn in ('y1', 'y3y') for b in ('aged', 'cal'))
-    # contract tab's later years: one per-year form must beat its aged VORX (minutes held flat) with t <= -2 at every f
+    # contract tab's later years: one per-year form must beat its aged VORA (minutes held flat) with t <= -2 at every f
     out['contract'] = {k: all(g['res']['v3'][k]['t'] <= -2 for g in G) for k in FORMS + ('F3c',)}
     json.dump(out, open(OUT, 'w'), indent=1)
     print('form', pick, 'kept', out['kept'], 'contract', out['contract'])

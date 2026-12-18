@@ -158,11 +158,11 @@ def best_metric(h):
     nfl, cfb, nhl, soc, tn, cs = R('nfl')['metrics'], R('cfb')['player'], R('nhl'), R('soccer'), R('tennis'), R('cs2')['player']
     first = lambda d, pre: next(v for k, v in d.items() if k.startswith(pre))
     desc = [['NBA rARKPM', nba['rARKPM']['describe']], ['NHL WAR', nhl['metrics']['WAR (descriptive)']['describeHeld']],
-            ['Soccer SVAR', soc['metrics']['SV/SVAR']['describeHeld']], ['CFB XV', cfb['xv']['describe7']['oos']],
-            ['NFL XV', nfl['xv']['describe']['heldR2']], ['CS2 RWA', cs['RWA rating']['describeHeld']], ['Tennis PA', tn['metrics']['ppa']['describe_held']['r2']]]
+            ['Soccer ARKSVAR', soc['metrics']['ARKSV/ARKSVAR']['describeHeld']], ['CFB ARKV', cfb['xv']['describe7']['oos']],
+            ['NFL ARKV', nfl['xv']['describe']['heldR2']], ['CS2 ARKRWA', cs['ARKRWA rating']['describeHeld']], ['Tennis ARKPA', tn['metrics']['ppa']['describe_held']['r2']]]
     pred = [['NBA pARKPM', nba['pARKPM']['predict']], ['Soccer p/90', first(soc['candidates'], 'P4')['after']['predictTeam']],
             ['NHL pWAR', first(nhl['candidates'], 'P3')['test']['predictTeam'][1]], ['NFL AV', nfl['av']['predict']['teamR2']],
-            ['CFB cWAR', cfb['cwar']['predict7']['team']], ['CS2 RWA', cs['RWA rating']['predictTeamMonth']],
+            ['CFB cWAR', cfb['cwar']['predict7']['team']], ['CS2 ARKRWA', cs['ARKRWA rating']['predictTeamMonth']],
             ['Tennis ARK', first(tn['candidates'], 'P1')['cand_r2']]]
     return {
         'ab': 'Predict | describe', 'stands': 'the lead metric of each sport, by test',
@@ -170,7 +170,7 @@ def best_metric(h):
         'use': 'Descriptive tabs on every ARKBOARD lead with the describe pick, and predictive tabs lead with the predict pick.',
         'f': ['describe = season value × season minutes, on that season', 'predict = season n value × season n+1 minutes, on n+1', 'tennis and CS2 use held-out matches and maps'],
         'test': {'t': 'describe pick · same-season R², held out', 'lo': False, 'unit': '', 'rows': [[a, round(b, 3), 1] for a, b in desc],
-                 'n': 'CS2 is the held-out rating, the pick in sample is season RWA'},
+                 'n': 'CS2 is the held-out rating, the pick in sample is season ARKRWA'},
         'viz': {'kind': 'bars', 't': 'predict pick · next-season R²', 'unit': '', 'rows': [[a, round(b, 3)] for a, b in pred]},
         'foot': 'teams for the team sports, matches for tennis, next month for CS2 · none of the public metrics scored leads',
     }

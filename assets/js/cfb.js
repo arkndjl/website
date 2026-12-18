@@ -9,7 +9,7 @@
   // is not in the composite: it is added to the grade in FV and shows with the steps below)
   var PARTS = [['talent', 'On3 order at the position as a normal score (unranked: ordered by production and recruiting, spread through their band)'], ['production', 'Stat+ (PFN position score), 3 seasons, regressed; weight by position fit to NFL careers; counts 25% less for non-blue-chips'],
                ['age + class', 'age on a curve (youth bonus gated by production or talent), class runway, first-year bonus, young for the class'], ['breakout', 'class year of first top-15% production season'],
-               ['stats', 'badge stats predictive of NFL careers beyond production, XV stat parts (FV_XV), QBR, play-by-play rates stable season to season, snap share'], ['pedigree', '247 composite recruiting rating'],
+               ['stats', 'badge stats predictive of NFL careers beyond production, ARKV stat parts (FV_XV), QBR, play-by-play rates stable season to season, snap share'], ['pedigree', '247 composite recruiting rating'],
                ['context', 'schedule strength; team strength (SRS); supporting cast (QB, RB, WR, TE: teammate talent); actual vs expected (play-by-play: targets, QB, down and distance, opponent)']];
   // the steps from the composite to the headline (fetch_cfb.mjs fvSteps), in FV
   var STEPS = { g: ['scarcity grade', 'the composite as a z within the position (fixed reference pool) x its reliability, read as an expected NFL rank per class, graded on the position\'s NFL outcome tiers'],
@@ -74,11 +74,11 @@
     if (r.waa == null) return dim;
     return '<span title="wins over an average ' + (r.pos === 'K' ? 'kicker' : r.pos === 'P' ? 'punter' : r.pos + ' starter') + ', same snaps"' + (r.waa < 0 ? ' class="cfb__down"' : r.waa === 0 ? ' class="cfb__dim"' : '') + '>' + (r.waa > 0 ? '+' : '') + (+r.waa).toFixed(2) + '</span>';
   }
-  // XV: WAR with quality from the parts of the stat line that track winning (scripts/cfb_av.mjs XV_W)
+  // ARKV: WAR with quality from the parts of the stat line that track winning (scripts/cfb_av.mjs XV_W)
   function xvCell(r) {
     if (r.xv == null) return dim;
     var d = r.war != null ? r.xv - r.war : null;
-    return '<span title="XV ' + (+r.xv).toFixed(2) + (d != null ? ' · ' + (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(2) + ' vs WAR' : '') + '"' + (r.xv === 0 ? ' class="cfb__dim"' : '') + '>' + (+r.xv).toFixed(2) + '</span>';
+    return '<span title="ARKV ' + (+r.xv).toFixed(2) + (d != null ? ' · ' + (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(2) + ' vs WAR' : '') + '"' + (r.xv === 0 ? ' class="cfb__dim"' : '') + '>' + (+r.xv).toFixed(2) + '</span>';
   }
   // past-season grades (static/data/cfb-past.json, scripts/cfb_fv_refit.mjs --past): each FBS season graded the way
   // the FV backtest rebuilds a past board (production blend, pedigree, age and class, team, frame), today's scale, no
@@ -180,7 +180,7 @@
   function rowCells(r, rk, opt, prk, fv, tier, yx, ynote, delta) {
     var td = function (c, h, a) { return [c, h, a || '']; }, key = opt.cols[2];
     var C = {
-      rk: td('cfb__rk', rk || r.ovr, opt.rankBy === 'war' ? ' title="XV rank among the players in view · #' + r.ovr + ' overall by FV"' : opt.rankBy === 'nil' ? ' title="xNIL rank among the players in view · #' + r.ovr + ' overall by FV"' : rk && rk !== r.ovr ? ' title="#' + r.ovr + ' overall"' : ''),
+      rk: td('cfb__rk', rk || r.ovr, opt.rankBy === 'war' ? ' title="ARKV rank among the players in view · #' + r.ovr + ' overall by FV"' : opt.rankBy === 'nil' ? ' title="xNIL rank among the players in view · #' + r.ovr + ' overall by FV"' : rk && rk !== r.ovr ? ' title="#' + r.ovr + ' overall"' : ''),
       name: td('cfb__name', faceHtml(r.photo, 'pxframe--row', 96) +
         '<button type="button" class="cfb__who" aria-expanded="false">' + esc(r.name) + '</button>' +
         (r.star ? '<span class="cfb__star" title="ARKLIST">★</span>' : '') + (r.carried ? ' <span class="cfb__carried" title="PFN stopped listing him after ' + esc(r.carried) + ': his last grade is kept">carried</span>' : '') + (r.src === 'espn' ? ' ' + prov('on the ESPN roster, not on PFN: graded up from the 20 floor on position, size, NFL frame and BMI, class, age for class, division and recruiting') : '') +
@@ -191,7 +191,7 @@
         (multiOf(r).length ? '<span class="cfb__multichip" title="multi-position: ' + esc(multiLine(r)) + '">+' + esc(multiOf(r).map(function (m) { return m.pos; }).join('/')) + '</span>' : '')),
       waa: td('cfb__num', waaCell(r)), war: td('cfb__num cfb__now', warCell(r)), waafs: td('cfb__num', fsCell(r)), xv: td('cfb__num', xvCell(r)),
       pos: yx ? td('cfb__pos-cell', yx[2] + (prk ? '<span title="rank at position in ' + opt.yr + ', players in view">' + prk + '</span>' : ''), ' title="' + opt.yr + ' position (graded on PFN\'s ' + yx[2] + ' board)' + (yx[2] !== r.pos ? ' · now ' + r.pos : '') + '"') :
-        td('cfb__pos-cell', r.pos + (prk ? '<span title="rank at position, players in view, by ' + (opt.rankBy === 'war' ? 'XV' : opt.rankBy === 'nil' ? 'xNIL' : 'FV') + (prk !== r.posRank && r.posRank ? ' · ' + r.pos + r.posRank + ' overall' : '') + '">' + prk + '</span>' : '') + (r.spot ? '<span class="cfb__dim">·' + esc(r.pos === 'OL' && OL_SPOT[r.spot] && OL_SPOT[r.spot] !== 'IOL' ? OL_SPOT[r.spot] : r.spot) + '</span>' : '') + (ROLES[r.rbRole] ? '<span class="cfb__rbrole" title="' + esc(roleTitle(r)) + '">' + ROLES[r.rbRole][0] + '</span>' : '') + medals(r), r.arch ? ' title="' + esc(r.arch) + (ROLES[r.rbRole] ? ' · ' + ROLES[r.rbRole][1] : '') + '"' : ''),
+        td('cfb__pos-cell', r.pos + (prk ? '<span title="rank at position, players in view, by ' + (opt.rankBy === 'war' ? 'ARKV' : opt.rankBy === 'nil' ? 'xNIL' : 'FV') + (prk !== r.posRank && r.posRank ? ' · ' + r.pos + r.posRank + ' overall' : '') + '">' + prk + '</span>' : '') + (r.spot ? '<span class="cfb__dim">·' + esc(r.pos === 'OL' && OL_SPOT[r.spot] && OL_SPOT[r.spot] !== 'IOL' ? OL_SPOT[r.spot] : r.spot) + '</span>' : '') + (ROLES[r.rbRole] ? '<span class="cfb__rbrole" title="' + esc(roleTitle(r)) + '">' + ROLES[r.rbRole][0] + '</span>' : '') + medals(r), r.arch ? ' title="' + esc(r.arch) + (ROLES[r.rbRole] ? ' · ' + ROLES[r.rbRole][1] : '') + '"' : ''),
       team: td('cfb__team', (r.logo ? '<img class="cfb__logo" src="' + esc(r.logo) + '" alt="" width="20" height="20" loading="lazy">' : '') + '<span>' + esc(r.team) + (opt.div && r.div === 'FCS' ? '<span class="cfb__divtag" title="FCS: graded vs FCS players, translated to the FBS scale">FCS</span>' : '') + (ynote ? '<span class="cfb__pastnote">' + opt.yr + ': ' + esc(ynote) + '</span>' : '') + '</span>'),
       fv: td('fv', yx ? chipOf(yx[1], opt.yr + ' FV ' + yx[1] + ' (backtest model: production, pedigree, age, team; no On3 or consensus) · FV now ' + (r.fv == null ? '—' : fv)) :
         fv ? '<span class="fv-chip" data-fv="' + tier + '"' + (r.fvx != null ? ' title="mean outcome ' + (+r.fvx).toFixed(2) + '"' : '') + '>' + fv + '</span>' : dim),
@@ -315,9 +315,9 @@
       yr: 0, cols: [].map.call(w.querySelectorAll('thead th'), function (h) { return h.getAttribute('data-sort'); }), g: {} };
     [].forEach.call(w.querySelectorAll('thead th.cfb__g'), function (h) { opt.g[h.getAttribute('data-sort')] = 1; });
     var gfxCols = w.getAttribute('data-gfx-cols') || '';
-    // the WAR leaderboard (a season, descriptive): ranks (and the default order) by XV, the WAR whose quality comes from the
+    // the WAR leaderboard (a season, descriptive): ranks (and the default order) by ARKV, the WAR whose quality comes from the
     // stat-line parts that track winning (held out it tracks team margin better than WAR's quality, Nov 24 2026); QBs live on
-    // their own tab. WAA, then FV, break ties; a row with no XV ranks on WAA, then WAR
+    // their own tab. WAA, then FV, break ties; a row with no ARKV ranks on WAA, then WAR
     var wa = function (r) { return r.xv != null ? r.xv : r.waa != null ? r.waa : r.war != null ? r.war : -99; };
     var byWar = function (a, b) { return wa(b) - wa(a) || (b.waa == null ? -99 : b.waa) - (a.waa == null ? -99 : a.waa) || a.ovr - b.ovr; };
     // the NIL board (Nov 5 2026, as CBB's NIL tab): ranks by xNIL, FV breaks ties

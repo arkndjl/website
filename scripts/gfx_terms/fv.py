@@ -296,11 +296,11 @@ def cs2m(h):
     top = sorted(P, key=lambda r: (-r['fv'], -r['proj']))[:10]
     r = f['rmseRWA']
     return {
-        'ab': 'CS2 FV', 'stands': 'CS2 prospect FV · projected RWA',
-        'what': 'Projected RWA over the next year against tier-1 starters, on the 20-80 scale.',
+        'ab': 'CS2 FV', 'stands': 'CS2 prospect FV · projected ARKRWA',
+        'what': 'Projected ARKRWA over the next year against tier-1 starters, on the 20-80 scale.',
         'use': 'It ranks the Counter-Strike prospects board, where 50 is an average tier-1 starter.',
-        'f': ['FV = 50 + 10 × (projected RWA − tier-1 mean) / SD', 'projection: rating, age, share of rounds at S/A-tier events'],
-        'test': {'t': f"RWA over the next {f['h']} days · RMSE", 'lo': True, 'unit': '',
+        'f': ['FV = 50 + 10 × (projected ARKRWA − tier-1 mean) / SD', 'projection: rating, age, share of rounds at S/A-tier events'],
+        'test': {'t': f"ARKRWA over the next {f['h']} days · RMSE", 'lo': True, 'unit': '',
                  'rows': [['rating + age', r['age'], 1], ['rating regressed', r['rate'], 0], ['rating as is', r['flat'], 0]],
                  'n': f"held out from {f['held'][:7]} · {f['playersHeld']:,} players · t = {abs(f['vs']['age-rate']['t'])} on the regressed rating"},
         'viz': {'kind': 'dist', 't': f"prospects board ({len(P)})", 'bins': h.hist([p['fv'] for p in P], 20, 60, 5), 'mark': 50, 'marks': [[50, 'tier-1 avg']]},

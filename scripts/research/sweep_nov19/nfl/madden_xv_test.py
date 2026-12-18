@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Madden launch overall as an OL quality part in XV (PREREG.md M5): the missed-games test and leave-one-season-out
+"""Madden launch overall as an OL quality part in ARKV (PREREG.md M5): the missed-games test and leave-one-season-out
 team r, live parts against live parts + the OL part.
 
     python3 scripts/nfl_xv.py --prep

@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""XV for the NFL: WAR with each player's quality measured by the parts of his stat line that track team margin, in
-place of AV's split of his team's points. The NFL twin of the college XV (scripts/cfb_xv_backtest.py).
+"""ARKV for the NFL: WAR with each player's quality measured by the parts of his stat line that track team margin, in
+place of AV's split of his team's points. The NFL twin of the college ARKV (scripts/cfb_xv_backtest.py).
 
     python3 scripts/nfl_xv.py --prep     # per player-season stat lines and missed games, 2018-25 (scripts/.cache/nfl/xv_<y>.json)
     python3 scripts/nfl_xv.py --fit      # fit and backtest: data/nfl_xv.json
 
 Why it can differ from AV: the board's AV (scripts/nfl_war.py) is top-down. Each team's points scored and allowed set
 an offense and a defense pool, and players split them by snaps and production, so a team's AV adds up to its points by
-construction and the only thing AV can get right or wrong is the split inside a team. XV is bottom-up: a player's
+construction and the only thing AV can get right or wrong is the split inside a team. ARKV is bottom-up: a player's
 rates (per snap, per carry, per target), z-scored inside his sub-position, are weighted by how much they move team
-margin, and nothing ties a team's XV to its scoreboard.
+margin, and nothing ties a team's ARKV to its scoreboard.
 
   parts      per position group, rates oriented so up is good (PARTS below), from nflverse stats_player_week (EPA,
              CPOE, sacks, first downs, penalties), PFR's advanced stats via nflverse pfr_advstats (pressures, missed
@@ -19,12 +19,12 @@ margin, and nothing ties a team's XV to its scoreboard.
              each rate shrunk toward the mean by its sample (z x n / (n + K)), capped at 3 SD
   fit        team margin a game on each part's team sum of season share x z, ridge (lambda LAM on standardized sums),
              a part is kept only with the sign football says (non-negative least squares on the oriented parts)
-  value      XV = what an average regular at his sub-position adds (data/nfl_war_pos.json value, the same line WAR uses)
+  value      ARKV = what an average regular at his sub-position adds (data/nfl_war_pos.json value, the same line WAR uses)
              x share + share x quality, quality = sum of w x z in points a game at a full share, over 35.5 points a win
-  tests      every season's XV is built from weights fit with that season left out (and the next one for the forward test)
+  tests      every season's ARKV is built from weights fit with that season left out (and the next one for the forward test)
     team       held-out team margin r (AV adds up to points by construction, so its r is a ceiling, not a rival)
     missed     the split inside a team: game margin on team-season ratings, home field, and each side's absent regulars'
-               value a game (in points), XV against WAR, alone and together (which one survives the other)
+               value a game (in points), ARKV against WAR, alone and together (which one survives the other)
     forward    next season's margin a game from returning players' value summed at their new team, alone and with
                last season's margin, leave one season pair out
     market     rank of the season's value against the rank of the next veteran contract (cap %), as nfl_war.py checks WAR
@@ -282,12 +282,12 @@ def nnls(A, b, iters=None):
 
 
 SIDE_FIT = True    # offense parts on points scored, defense parts on points allowed (metric audit Nov 24 2026, C3)
-ALPHA_PIN = 0.4    # the board blend stays .4 XV / .6 AV WAR until its retest after the 2026 season (audit Nov 3 2026)
+ALPHA_PIN = 0.4    # the board blend stays .4 ARKV / .6 AV WAR until its retest after the 2026 season (audit Nov 3 2026)
 
 
 def fit_side(S, ys, lam):
     """Per side: offense columns on points scored a game, defense columns on points allowed a game (negated), each centred
-    within its season, same ridge and signs. Scripts/research/metric_audit_nov24/nfl (C3): XV from weeks 1-9 on weeks 10+
+    within its season, same ridge and signs. Scripts/research/metric_audit_nov24/nfl (C3): ARKV from weeks 1-9 on weeks 10+
     margin, held-out R2 .604 -> .622 (paired t -2.19, Holm p .043, 7 of 8 seasons); next-season team R2 .235 -> .258."""
     import numpy as np
     w = np.zeros(len(COLS))
@@ -344,7 +344,7 @@ def q_means(S, w):
 
 
 def xv_of(S, y, w, value, qm=None):
-    """XV for each player-team row of season y on weights w ({'QB.epa': ...}): share x (value + quality in wins)."""
+    """ARKV for each player-team row of season y on weights w ({'QB.epa': ...}): share x (value + quality in wins)."""
     if not isinstance(w, dict):
         w = {f'{g}.{part}': float(v) for (g, part), v in zip(COLS, w)}
     qm = qm if qm is not None else q_means(S, w)
@@ -514,7 +514,7 @@ def backtest(lams=(5, 20, 50, 150, 400)):
             pr += list(X @ w); ac += list(Y)
         cv[lam] = round(corr(pr, ac), 4)
     lam = max(cv, key=cv.get)
-    # held-out XV (season left out) and the forward set (next season left out too)
+    # held-out ARKV (season left out) and the forward set (next season left out too)
     xv, xvf, war, av = {}, {}, {}, {}
     team = {'xv': [], 'war': [], 'margin': []}
     for y in ys:
@@ -530,7 +530,7 @@ def backtest(lams=(5, 20, 50, 150, 400)):
         for t, tm in S[y]['teams'].items():
             team['xv'].append(T[t][0]); team['war'].append(T[t][1]); team['margin'].append((tm['pf'] - tm['pa']) / tm['g'])
     wall = fit_w(S, ys, lam)
-    # the board's WAR: a blend of AV's WAR and XV, alpha on XV; the missed-games slope is 1 when a point of value is a
+    # the board's WAR: a blend of AV's WAR and ARKV, alpha on ARKV; the missed-games slope is 1 when a point of value is a
     # point of margin, so the blend is read off where it lands near 1 without giving up the forward or market tests
     blends = {}
     for a in ALPHAS:
@@ -567,10 +567,10 @@ ALPHAS = (0, 0.25, 0.4, 0.5, 0.6, 0.75, 1)
 
 
 def board_xv(y, sd, ros, b, fresh=False, rows_out=None, sides=None):
-    """{pfr id: XV} for this season (nfl_war.py build), on the weights in data/nfl_xv.json; None without the file.
+    """{pfr id: ARKV} for this season (nfl_war.py build), on the weights in data/nfl_xv.json; None without the file.
     z pools are this season's regulars (40%+ of the snaps so far), so mid-season rates shrink more (smaller samples).
     rows_out: a list that gets the season's player-team rows (the badges read their counts, scripts/nfl_badges.py).
-    sides: a dict that gets {(pfr id, 0 offense / 1 defense): XV}, a two-way player's split."""
+    sides: a dict that gets {(pfr id, 0 offense / 1 defense): ARKV}, a two-way player's split."""
     try:
         with open(OUT) as f:
             M = json.load(f)['model']

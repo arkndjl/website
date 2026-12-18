@@ -333,7 +333,7 @@ STAB_K = 100                                     # minutes of the low-minute mea
 def rxpm_stab(pairs, k=None):
     """pairs = [(line, minutes)] of one season, after rxpm_lines. A 40-minute BPM can read +/-20, so each side of rARKPM is
     shrunk toward the mean of the lines under 200 minutes by STAB_K minutes (a 1,000-minute regular moves a tenth of the
-    way, a 60-minute line most of it). The unshrunk values stay in xpm0 / oxpm0 / dxpm0 (VORX has its own shrink and reads
+    way, a 60-minute line most of it). The unshrunk values stay in xpm0 / oxpm0 / dxpm0 (VORA has its own shrink and reads
     those). scripts/cbb_side_research.py (Nov 30 2026): next-season team offense R2 .516 -> .547 and defense .521 -> .553,
     18 of 18 pairs each, picked on the other pairs."""
     k = STAB_K if k is None else k

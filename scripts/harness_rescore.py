@@ -508,7 +508,7 @@ def cs2():
                      d_held=sc['ARK + VRS without the team map term']['ll'] - sc['ARK + VRS']['ll'],
                      note=f"bo3 map Elo with map offsets; top 50 t {-sc50['ARK + VRS without the team map term']['tArk']}"),
             H.from_t('player term', None, g['all']['t'], n_held=g['all']['n'], d_held=round(g['all']['ll0'] - g['all']['ll1'], 5),
-                     note=f"RWA player rating in the series logit (PR #721); top 50 t {g['top50']['t']}")]
+                     note=f"ARKRWA player rating in the series logit (PR #721); top 50 t {g['top50']['t']}")]
     for lab, term in (('no headshots', 'headshots'), ('no plus-minus', 'plus-minus'), ('no tier lift', 'tier lift'), ('no damage taken', 'damage taken')):
         r = v[lab]
         rows.append(H.from_t(term, None, r['t'], n_held=GD['n'], d_held=round(r['ll'] - v['shipped']['ll'], 5),

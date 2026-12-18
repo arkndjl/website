@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """The two reads prereg.md holds back for matches played after every fit (run after the archive is pulled past Oct 26):
-  confirm   season 59 league matches after the old archive's last day, shipped RWA against the Nov 30 form, slopes
+  confirm   season 59 league matches after the old archive's last day, shipped ARKRWA against the Nov 30 form, slopes
             fit walk forward on the two seasons before (as the held test)
   forward   the page's own forward log (scripts/data/esea_league_log.jsonl): the logged chance against the Nov 30
             preview (slope and low-sample shrink from data/esea_rwa_fit.json, series shrink from

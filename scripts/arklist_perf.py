@@ -152,8 +152,8 @@ def line_bb(s):
 
 
 def line_hk(s):
-    if s.get('SV') is not None or s.get('GA') is not None:
-        out = [['SV', s.get('SV')], ['GA', s.get('GA')]]
+    if s.get('ARKSV') is not None or s.get('GA') is not None:
+        out = [['ARKSV', s.get('ARKSV')], ['GA', s.get('GA')]]
         if s.get('SV%'): out.append(['SV%', s.get('SV%')])
     else:
         g, a = num(s.get('G')) or 0, num(s.get('A')) or 0
@@ -212,7 +212,7 @@ def gamelog_stats(d, stats):
         k = (cats[j] + '.' + lab) if j < len(cats) and cats else lab
         if k not in out: out[k] = stats[j]
     if 'passing.CMP' in out and 'passing.ATT' in out: out['passing.C/ATT'] = f"{out['passing.CMP']}/{out['passing.ATT']}"
-    if 'SV' not in out and 'SAVES' in out: out['SV'] = out['SAVES']
+    if 'ARKSV' not in out and 'SAVES' in out: out['ARKSV'] = out['SAVES']
     return out
 
 

@@ -9,7 +9,7 @@ from collections import defaultdict
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
-import soccer_data as D, soccer_players as P, soccer_sv as SV
+import soccer_data as D, soccer_players as P, soccer_sv as ARKSV
 from common import put, tstat
 
 S1 = 2026
@@ -154,19 +154,19 @@ def split_half(pairs):
 
 
 def describe(recs, sot, k):
-    """SVAR's same-season club goal difference R2 with the live keeper term and with the on-target one at its own k"""
+    """ARKSVAR's same-season club goal difference R2 with the live keeper term and with the on-target one at its own k"""
     tot = defaultdict(float)
     for r, v in zip(recs, sot):
         tot[(r[0], r[1], r[2])] += v
     rows = [r for r in D.load(P.ROWS) if r['S'] <= S1]
-    F = json.load(open(SV.FIT)); ts = P.team_seasons(P.FIRST, S1)
+    F = json.load(open(ARKSV.FIT)); ts = P.team_seasons(P.FIRST, S1)
 
     def r2(rs, F_):
         A = defaultdict(float)
-        for r in SV.sv_rows(rs, F_['shrink'], F_):
+        for r in ARKSV.sv_rows(rs, F_['shrink'], F_):
             kk = (r['lg'], r['S'], r['tid'])
             if kk in ts:
-                A[kk] += r['min'] / (90 * ts[kk]['mp']) * SV.value(r, F_)
+                A[kk] += r['min'] / (90 * ts[kk]['mp']) * ARKSV.value(r, F_)
         ks = sorted(A); x = np.array([A[q] for q in ks]); y = np.array([ts[q]['gd'] / ts[q]['mp'] for q in ks])
         g = defaultdict(list)
         for i, q in enumerate(ks):

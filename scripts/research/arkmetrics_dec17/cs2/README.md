@@ -14,7 +14,7 @@ Tune months Jul 2024 - Jun 2025, held months Jul 2025 - Oct 2026 (31,169 held ma
 | RAR | RAA / RAR (CS2) | descriptive | count | player | cs2_players.py `build()` | none of its own (rate x rounds) |
 | map offsets | RWA (CS2) | predictive | rate | player x map | cs2_players.py `map_offsets()` | next month map MSE .027816 to .027691, t -7.02 (metric_audit_nov24/cs2/results.json) |
 | CS2 prospect FV, 1Y, T1% | CS2 prospect FV | predictive | grade, odds | player | cs2_players.py `prospect_fit()` | MSE .839 to .756, t -6.51; T1% log loss .155 against .215 (data/cs2_players_fit.json prospects) |
-| OVR, team OVR | OVR (overall) | predictive | grade | player, team | ovr.py `cs2_build()` | none of its own (a map of the rating; retest ovr_tennis_cs2_ideas) |
+| OVR, team OVR | ARK OVR (overall) | predictive | grade | player, team | ovr.py `cs2_build()` | none of its own (a map of the rating; retest ovr_tennis_cs2_ideas) |
 | xMV / xTV / team value | xMV / xTV / team value (CS2) | predictive | dollars | player, team | cs2_value.py | prize D2 .79 against VRS .755; fees x1.6 on four (data/cs2_value.json fit) |
 | ARK Ranking, team RWA | CS2 ARK | predictive | rate | team | cs2_model.py, cs2_ark_loop | series log loss .606 against VRS .666 (data/cs2_fit.json score) |
 | World rank | World rank | predictive | rate | team | esea_world.py, esea_rate.py | held log loss .687 to .652 (data/esea_rate_fit.json) |

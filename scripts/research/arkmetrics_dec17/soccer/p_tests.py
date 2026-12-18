@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """P1 and P2 (prereg.md, Amendment 1) on the p/90 round 2 harness (scripts/research/pwar_nov28/nhl.py: wfit, evaluate,
-gate): player-seasons S 2016-25 with 450+ minutes in S and S+1, target SV a 90 in S+1 weighted by its minutes, leave one
+gate): player-seasons S 2016-25 with 450+ minutes in S and S+1, target ARKSV a 90 in S+1 weighted by its minutes, leave one
 season out and the time split at 2020. Season files 2015..2026 only.
     P1  keepers: a Marcel of goals saved on target a 90 over every season to date (1, .5, .25, .25 ...), shrunk to 0 by K
         90s (K picked inside each fit fold), beside the live p/90

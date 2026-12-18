@@ -28,7 +28,7 @@ ROOT = W.ROOT
 BT = os.path.join(ROOT, 'data', 'nfl_badge_backtest.json')
 MIN_SNAPS = 300                     # a 17-game season's snaps on his side for the position pool
 TIERS = [('p', 0.99), ('g', 0.97), ('s', 0.90), ('b', 0.75)]
-# board position from the XV sub-position (nfl_xv.GROUPS splits)
+# board position from the ARKV sub-position (nfl_xv.GROUPS splits)
 POS = {'QB': 'QB', 'RB': 'RB', 'WR': 'WR', 'SWR': 'WR', 'TE': 'TE', 'EDGE': 'EDGE', 'DT': 'DL', 'LB': 'LB', 'CB': 'CB', 'NCB': 'CB', 'S': 'S'}
 
 

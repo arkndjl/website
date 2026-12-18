@@ -40,10 +40,10 @@ per goal of difference (a team-season regression). The line before it (replFring
 season) sat at about the league median; the fits trained on it still read GAR on it through gar_fringe() until they
 are refit (backup watch, the game model's injury term; the projections were refit on the Nov 27 line, xMV on the
 Nov 9 bottom-three line: rerun soccer_mv.py --snaps and --fit with the Transfermarkt dump to move it onto Nov 27's).
-SV / SVAR (scripts/soccer_sv.py, data/soccer_sv_fit.json): the season-only value, GAR's weights on this season's inputs
+ARKSV / ARKSVAR (scripts/soccer_sv.py, data/soccer_sv_fit.json): the season-only value, GAR's weights on this season's inputs
 alone (an xG plus-minus over this season's spells, rapm_window span 0) plus finishing and keeper saves shrunk to the league average (split-half k).
 Projections (pj = GAR next season, p3 = GAR over the next three, 0 for a season out of the big five): OLS on the season
-so far at full-season pace, the two seasons before pooled per 90 (GAR, and SVAR beside it: Nov 27 2026), minutes, age
+so far at full-season pace, the two seasons before pooled per 90 (GAR, and ARKSVAR beside it: Nov 27 2026), minutes, age
 and position, per share of the season played (scripts/soccer_proj_research.py -> data/soccer_proj_fit.json).
 """
 import datetime as dt
@@ -100,7 +100,7 @@ _SOT = []
 
 
 def sot_curve():
-    """the on-target curve of the SV fit (data/soccer_sv_fit.json 'sot': intercept, slope on logit xG, a constant a
+    """the on-target curve of the ARKSV fit (data/soccer_sv_fit.json 'sot': intercept, slope on logit xG, a constant a
     situation after open play), or None before it is fit"""
     if not _SOT:
         try:
@@ -413,7 +413,7 @@ def _pcg(mv, b, diag, iters=3000, tol=1e-8):
 
 
 def rapm_window(segs, rows, S, lam=RAPM_LAM, span=2):
-    """player id -> (offence, defence) xG plus-minus a 90 over seasons S-span..S (span 0: season S alone, for SV): weighted ridge of each spell's npxG a
+    """player id -> (offence, defence) xG plus-minus a 90 over seasons S-span..S (span 0: season S alone, for ARKSV): weighted ridge of each spell's npxG a
     90 on the attacking side's players (offence), the defending side's (defence), a league-season level and the home
     side; shrunk toward a box prior (his non-penalty xG + xA a 90 over the window, less its average, with 450
     minutes of regression) for offence and 0 for defence. Defence is returned with fewer against = higher"""
@@ -732,8 +732,8 @@ def fit():
            'seasons': [FIRST, S1 - 1]}
     json.dump(out, open(FIT, 'w'), indent=1, allow_nan=False)
     print(json.dumps(out, indent=1))
-    import soccer_sv as SV                                # SV keeps GAR's weights: refit it on the new ones
-    SV.fit()
+    import soccer_sv as ARKSV                                # ARKSV keeps GAR's weights: refit it on the new ones
+    ARKSV.fit()
     write(rows, out, ts, all_seasons=True)
 
 
@@ -897,7 +897,7 @@ def finish(S, out, cur):
     import soccer_mv as MV                               # estimated market value next to GAR (scripts/soccer_mv.py)
     MV.attach(S, out)
     proj_attach(S, out, league_share(S, out) if S == cur else None)   # pj / p3: data/soccer_proj_fit.json
-    rate_attach(S, out)                                  # pg90 reads SVAR and age (proj_attach)
+    rate_attach(S, out)                                  # pg90 reads ARKSVAR and age (proj_attach)
 
 
 def write(rows, F, ts, all_seasons=False):
@@ -949,16 +949,16 @@ def write(rows, F, ts, all_seasons=False):
         for o in out:
             if o['p'] in bd:
                 o['bdg'] = bd[o['p']]
-        import soccer_sv as SV                           # SV / SVAR: the season-only value (scripts/soccer_sv.py)
-        SV.attach(S, rows, out, LS)
-        # a league Understat trails moves onto FotMob (scripts/soccer_fm_gar.py: minutes to date, GAR and SV at the
+        import soccer_sv as ARKSV                           # ARKSV / ARKSVAR: the season-only value (scripts/soccer_sv.py)
+        ARKSV.attach(S, rows, out, LS)
+        # a league Understat trails moves onto FotMob (scripts/soccer_fm_gar.py: minutes to date, GAR and ARKSV at the
         # frozen rate blended with FotMob's estimate); nothing moves once Understat is back in step
         stale = staleness(S) if S == cur else []
         fmg = {}
         if stale:
             try:
                 import soccer_fm_gar as FG
-                fmg = FG.overlay(S, out, stale, F, SV._fit(), LS)
+                fmg = FG.overlay(S, out, stale, F, ARKSV._fit(), LS)
             except Exception as e:                       # the stand-in never stops the build
                 print(f'fotmob stand-in skipped: {e!r}', file=sys.stderr)
             games = max([games] + [o['mp'] for o in out])
@@ -1010,7 +1010,7 @@ def proj_dobs():
 
 def proj_x(mn, g, pos, age, prior, f, sv=0.0):
     """projection inputs: minutes and GAR so far in the season, position, age, prior = [min, GAR] of S-1 then S-2,
-    f = share of the league's season played, sv = SVAR of S-1 and S-2 summed (ps1: the season-only value of the two
+    f = share of the league's season played, sv = ARKSVAR of S-1 and S-2 summed (ps1: the season-only value of the two
     seasons before, pooled and shrunk like the GAR prior; scripts/research/ctx_nov27/soccer T2a)"""
     m0, g0 = mn / f, g / f
     P = (prior[1] + prior[3]) / (prior[0] + prior[2] + PROJ_K) * 90
@@ -1299,11 +1299,11 @@ def roles_backfill():
 
 
 def sv_rapm(rows, segs, seasons):
-    """the season-only xG plus-minus (sorp / sdrp) that SV reads (scripts/soccer_sv.py)"""
-    import soccer_sv as SV
-    F = SV._fit()
+    """the season-only xG plus-minus (sorp / sdrp) that ARKSV reads (scripts/soccer_sv.py)"""
+    import soccer_sv as ARKSV
+    F = ARKSV._fit()
     if F:
-        SV.season_rapm(rows, segs, seasons, F['rapmLam'])
+        ARKSV.season_rapm(rows, segs, seasons, F['rapmLam'])
 
 
 def inject_badges():
@@ -1329,14 +1329,14 @@ def inject_badges():
 
 
 # predictive value a 90 (pg90, the board's p/90): Marcel over this season and the two before (weights RATE_W, minutes / 90
-# as exposure) of SV (season-only value, soccer_sv.py, GAR scale) rather than GAR (GAR's xG plus-minus already spans
-# S-2..S, so pooling GAR counted old seasons twice), shrunk toward the position's SV mean of regulars by RATE_K 90s, less
+# as exposure) of ARKSV (season-only value, soccer_sv.py, GAR scale) rather than GAR (GAR's xG plus-minus already spans
+# S-2..S, so pooling GAR counted old seasons twice), shrunk toward the position's ARKSV mean of regulars by RATE_K 90s, less
 # RATE_AGE a year over 29. Metric audit Nov 24 2026 (scripts/research/metric_audit_nov24/soccer/audit.py, P4): season n
 # value x n+1 minutes -> n+1 team GD a match, every grid value chosen leave-one-pair-out (11 pairs 2015-26, same pick in
-# every fold), pooled R2 .634 -> .650 (t 5.7, 11/11 pairs), player r vs next season's SV a 90 .690 -> .718.
+# every fold), pooled R2 .634 -> .650 (t 5.7, 11/11 pairs), player r vs next season's ARKSV a 90 .690 -> .718.
 # Before: GAR, K F5 M5 D10 GK640, no age term (scripts/rate_metrics_research.py)
 RATE_W, RATE_K = (1, .5, .25), {'F': 2.5, 'M': 2.5, 'D': 5, 'GK': 320}
-RATE_MU = {'F': .0944, 'M': .063, 'D': .0462, 'GK': .0379}     # SV a 90 of regulars (900+ min), 2014-15 .. 2025-26
+RATE_MU = {'F': .0944, 'M': .063, 'D': .0462, 'GK': .0379}     # ARKSV a 90 of regulars (900+ min), 2014-15 .. 2025-26
 RATE_AGE, RATE_AGE0 = .008, 29
 _RATE_PRIOR = {}
 
@@ -1345,7 +1345,7 @@ PG_CAL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 
 def _season_rate(S):
-    """{player: [SVAR, 90s, GAR offense, GAR defense]} from a written season file (both clubs pooled)"""
+    """{player: [ARKSVAR, 90s, GAR offense, GAR defense]} from a written season file (both clubs pooled)"""
     if S not in _RATE_PRIOR:
         acc = {}
         try:
@@ -1360,10 +1360,10 @@ def _season_rate(S):
 
 
 def rate_attach(S, out):
-    """pg90 on a season's players: this season (as written in out, SV attached) plus the S-1 and S-2 files.
+    """pg90 on a season's players: this season (as written in out, ARKSV attached) plus the S-1 and S-2 files.
     Round 2 (Nov 28 2026, scripts/research/pwar_nov28/soccer.py -> data/soccer_pg90_cal.json): the Marcel SV rate (kept as
-    pg0) is put on next season's SV a 90 with the Marcel GAR offense and defense a 90 (1 / .5 / .25, 5 90s at 0) as their
-    own terms and age hinges at 29 by position: next-season SV a 90 error t -9.56 against pg0 alone, time split -6.81,
+    pg0) is put on next season's ARKSV a 90 with the Marcel GAR offense and defense a 90 (1 / .5 / .25, 5 90s at 0) as their
+    own terms and age hinges at 29 by position: next-season ARKSV a 90 error t -9.56 against pg0 alone, time split -6.81,
     10 of 10 seasons (positional aging alone t -7.19, the components alone -7.68; minutes share failed the split, -1.28)"""
     try:
         cal = json.load(open(PG_CAL))
