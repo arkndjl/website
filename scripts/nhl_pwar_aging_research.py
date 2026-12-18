@@ -54,7 +54,27 @@ def curve(S):
     return out
 
 
-CV = {S: curve(S) for S in SEAS}
+def curve_res(S):
+    """grp -> age -> points of ARKHPM: the miss of ARKHPM by age, fit on pARKHPM's own next season (Dec 18 2026, the
+    pARKPM rework): next-season goals above average a 60 ~ c0 + c1 ARKHPM + quadratic in next season's age, weighted by
+    next season's ice time, pairs (s-1, s) with s <= S; the age part divided by c1 so it adds in ARKHPM units"""
+    out = {}
+    for grp in ('F', 'D'):
+        X, y, w = [], [], []
+        for s in range(min(F) + 1, S + 1):
+            A = {p['id']: p for p in F[s - 1]['players'] if p['grp'] == grp and p.get('hpm') is not None and p.get('age')}
+            for p in F[s]['players']:
+                q = A.get(p['id'])
+                if not q or p['grp'] != grp or p['toi'] < 300: continue
+                x = min(max(q['age'] + 1, 20), 38) - 27
+                X.append([1.0, q['hpm'], x, x * x]); y.append(gaa(p) / p['toi'] * 60); w.append(p['toi'])
+        X, y, w = np.array(X), np.array(y), np.array(w)
+        c = np.linalg.solve(X.T @ (X * w[:, None]), X.T @ (w * y))
+        out[grp] = lambda ag, c=c: float((c[2] * (min(max(ag, 20), 38) - 27) + c[3] * (min(max(ag, 20), 38) - 27) ** 2) / c[1])
+    return out
+
+
+CV = {S: (curve_res if os.environ.get('RES') else curve)(S) for S in SEAS}
 
 
 def values(S, a):
@@ -132,7 +152,7 @@ def main():
                      't': round(tstat(dp), 2), 'better': int((dp < 0).sum()), 'of': len(dp)}
     res['pass'] = res['team']['t'] >= 2 and res['player']['t'] <= -2
     print(json.dumps({k: res[k] for k in ('team', 'player', 'pass')}, indent=1))
-    json.dump(res, open(os.path.join(ROOT, 'data', 'nhl_pwar_aging_research.json'), 'w'), indent=1)
+    json.dump(res, open(os.path.join(ROOT, 'data', 'nhl_pwar_aging_res_research.json' if os.environ.get('RES') else 'nhl_pwar_aging_research.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':

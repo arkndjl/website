@@ -346,7 +346,7 @@ def nba_build(sims):
         Lf, Tf = full[S]
         Gs = min(82, int(sorted(v[1] for v in Tf.values())[len(Tf) // 2]))
         import nba_games as NG
-        hist = ((XP.pxpm_hist(S)[0], NG.aging_curve(S)), XP.shrink_prior(S))    # pARKPM as the board had it in season: the curve from pairs ending before S
+        hist = ((XP.pxpm_hist(S)[0], XP.pxpm_age(S - 1)), XP.shrink_prior(S))    # pARKPM as the board had it in season: the curve from seasons ending before S
         pg0 = A.per_game(S - 1)
         seen = set()
         for s in range(2010, S): seen |= set(xpm[s])
