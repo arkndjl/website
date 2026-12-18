@@ -857,6 +857,17 @@
   or removed name needs an ALIAS entry in `layouts/shortcodes/wintabs.html`.
 - Phones show the groups in one row and the open group's tabs in the next. A lazytab that renders nothing hides its tab.
 
+## All-time players (history > all-time players; Noah, Dec 18)
+
+- `scripts/alltime.py --snap` -> `data/alltime.json`, `layouts/shortcodes/alltime.html`. The players tables (peak seasons, careers) are
+  scrolling tables, every header sorts, the name pinned on phones (`alltime--p tstick2`; team-seasons keep the phone cards). The
+  season in progress is on the NBA, CBB, NHL and soccer peak lists at its pace so far, tagged "to date" (`nba_live`, `cbb_live`,
+  `nhl_live`, `soccer_live`: read from the boards' own files, measured against its own regulars, kept out of the era reference
+  seasons and the other seasons' SD pools, `live` in `era_scale`; a career counts it to date, `cf`). The NBA and CBB lists also hold
+  the top seasons by ARKPM among regulars (`also` in `player_lists`), so a sort by ARKPM ranks the real leaders. Extra columns are a
+  list a sport (`XC` in main: `xc` peak, `cc` career; rate+ = 100 + 25 SD against that season's regulars); a new column = a row there.
+  nba-xpm.yml rebuilds the lists once a day (`--stale`).
+
 ## Charts (every sport page: players > charts; Noah, Dec 11)
 
 - Two subtabs on CFB, CBB, NFL, NBA, NHL, soccer, tennis and CS2: `career chart` (a metric by season or by age, a second

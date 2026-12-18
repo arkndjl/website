@@ -1,7 +1,7 @@
 {{- /* All-time team-seasons and players (scripts/alltime.py, data/alltime.json). sport="cfb|cbb|nfl|nba|nhl|hkp|soccer|cs2|atp|wta"
        list="teams|offense|defense" (team-seasons, era-adjusted: 100 + 25 SD over that season's league) or "peak|career" (players);
        group="qbs" (NFL, CFB: the QB lists, with QB columns; NFL's default players lists then hold everyone else).
-       Method on Process. Mobile: the cfbp cards (name + key number, season under it, the rest labelled). */ -}}
+       Method on Process. Mobile: team-seasons are cfbp cards; the players tables scroll sideways with the name pinned (tstick2), every header sorts. */ -}}
 {{- $sp := $.Get "sport" -}}{{- $L := $.Get "list" | default "teams" -}}
 {{- $D := index site.Data.alltime $sp -}}
 {{- $asof := lower ((time site.Data.alltime.asof).Format "Jan 2, 2006") -}}
@@ -50,15 +50,15 @@
 {{- $od := and .od true -}}
 {{- $qb := and .qb true -}}{{- $sk := and .skill true -}}{{- $posOn := and .pos (not $qb) -}}
 {{- $gfx := printf "RK,Player,%[3]s,%[1]s%[2]s%[4]s%[5]s" (cond $peak "Season" "Years") (cond .tm (printf ",%s" (.tmL | default "Team")) "") $M.l (cond $od ",O-ARKPM,D-ARKPM" "") (cond $qb (cond (eq $sp "cfb") ",QBR,ANY/A" (cond $peak ",EPA/db,ANY/A" ",Yds,TD")) (cond $sk ",Pos,Scrim" "")) -}}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (cond $peak "all-time peak seasons" "all-time careers")) "filter" (cond $posOn "Era,Pos" "Era") "rerank" true "tab" ($.Get "tab") "icon" $icon "gfxCols" $gfx "gfxDate" $asof "gfxMax" "25") -}}
-<table class="cfb__table cfbp alltime">
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default (cond $peak "all-time peak seasons" "all-time careers")) "filter" (printf "Era%s%s" (cond $posOn ",Pos" "") (cond (and .tm true) (printf ",%s" (.tmL | default "Team")) "")) "rerank" true "tab" ($.Get "tab") "icon" $icon "gfxCols" $gfx "gfxDate" $asof "gfxMax" "25") -}}
+<table class="cfb__table tstick2 alltime alltime--p">
   <thead><tr><th>RK</th><th>Player</th><th class="cfb__g" title="{{ $M.t }}">{{ $M.l }}</th><th>{{ if $peak }}Season{{ else }}Years{{ end }}</th>
-    {{- if .tm }}<th>{{ .tmL | default "Team" }}</th>{{ end }}{{ if $posOn }}<th>Pos</th>{{ end }}{{ if and $peak .age }}<th title="age on Dec 31 of the season">Age</th>{{ end }}
+    {{- if .tm }}<th>{{ .tmL | default "Team" }}</th>{{ end }}{{ if $posOn }}<th>Pos</th>{{ end }}{{ if and $peak .age }}<th title="age on Dec 31 of the season">Age</th>{{ end }}{{ if $peak }}{{ with .pk.rl }}<th title="{{ $P.pk.rt }}">{{ . }}</th>{{ end }}{{ end }}
     {{- if and $peak .sv }}<th title="{{ .svT }}">ARKSV</th><th title="{{ .svarT }}">ARKSVAR</th>{{ end }}
-    {{- if and $peak .u }}<th title="{{ .ut | default "as played, before the era adjustment" }}">{{ .ul | default "Unadj" }}</th>{{ end }}
+    {{- range (cond $peak (.xc | default slice) slice) }}<th title="{{ .t }}">{{ .l }}</th>{{ end }}
     {{- if $od }}<th title="{{ if $peak }}offensive ARKPM that season{{ else }}career offensive ARKPM, minutes-weighted{{ end }} (.5 ODPM + .5 OBPM from 2009-10, OBPM before; - before 1973-74)">O-ARKPM</th><th title="{{ if $peak }}defensive ARKPM that season{{ else }}career defensive ARKPM, minutes-weighted{{ end }} (.5 DDPM + .5 DBPM from 2009-10, DBPM before; - before 1973-74)">D-ARKPM</th>{{ end }}
-    {{- if $peak }}{{ with .pk.rl }}<th title="{{ $P.pk.rt }}">{{ . }}</th>{{ end }}
-    {{- else }}{{ if .car.s }}<th title="seasons">Seasons</th>{{ end }}{{ with .car.pl }}<th title="{{ $P.car.pt }}">{{ . }}</th>{{ end }}{{ end }}
+    {{- if and $peak .u }}<th title="{{ .ut | default "as played, before the era adjustment" }}">{{ .ul | default "Unadj" }}</th>{{ end }}
+    {{- if not $peak }}{{ if .car.s }}<th title="seasons">Seasons</th>{{ end }}{{ with .car.pl }}<th title="{{ $P.car.pt }}">{{ . }}</th>{{ end }}{{ range (.cc | default slice) }}<th title="{{ .t }}">{{ .l }}</th>{{ end }}{{ end }}
     {{- if $sk }}{{ if $peak }}<th title="AY+ = 100 + 25 SD against that season's average starters at the position">AY+</th>{{ end }}<th title="scrimmage yards">Scrim</th><th title="rushes">Car</th><th title="rushing yards">Rush</th><th title="yards a carry (20+ carries)">Y/C</th><th title="rushing TD">RTD</th><th title="receptions">Rec</th><th title="receiving yards">RecYds</th><th title="yards a catch (10+ catches)">Y/R</th><th title="receiving TD">RecTD</th>
     {{- else if and $qb (eq $sp "cfb") }}{{ if $peak }}<th title="TAY/P+ = 100 + 25 SD against that season's FBS QBs (150+ attempts)">TAY/P+</th>{{ end }}<th title="ESPN adjusted QBR (opponent-adjusted, 0-100){{ if not $peak }}, attempt-weighted{{ end }}">QBR</th><th title="completion %">Cmp%</th><th title="pass yards / attempt">Y/A</th><th title="ANY/A = (pass yds + 20 x TD - 45 x INT - sack yds) / (attempts + sacks)">ANY/A</th><th title="pass yards">Yds</th><th title="TD passes">TD</th><th title="interceptions">INT</th><th title="rushing yards, sacks included (college scoring)">Rush</th><th title="rushing TD">RTD</th><th title="plays: attempts + rushes (sacks count as rushes)">Plays</th>
     {{- else if and $qb $peak }}<th title="EPA per dropback: pass EPA / (attempts + sacks), regular season">EPA/db</th><th title="completion % over expected (nflverse)">CPOE</th><th title="ANY/A = (pass yds + 20 x TD - 45 x INT - sack yds) / (attempts + sacks)">ANY/A</th><th title="ANY/A+ = 100 + 25 SD against that season's QBs with 200+ attempts">ANY/A+</th><th title="sacks / (attempts + sacks)">Sack%</th><th title="aDOT = air yards per attempt">aDOT</th><th title="interceptions / attempts">INT%</th><th title="EPA on runs, season total">Rush EPA</th><th title="dropbacks: attempts + sacks">DB</th>
@@ -69,7 +69,7 @@
   {{- range $i, $r := $rows }}
   <tr>
     <td class="cfb__rk">{{ add $i 1 }}</td>
-    <td class="cfbp__name"><span class="cfb__team">{{ if $P.ph }}{{ partial "face.html" (dict "u" (.ph | default "")) }}{{ end }}<span><b>{{ .n }}</b>{{ if .est }} <span class="cfb__dim" title="{{ $P.estT }}">est</span>{{ end }}{{ if .hof }} <span class="cfb__dim" title="Hall of Fame">HOF</span>{{ end }}</span></span></td>
+    <td class="cfbp__name"><span class="cfb__team">{{ if $P.ph }}{{ partial "face.html" (dict "u" (.ph | default "")) }}{{ end }}<span><b>{{ .n }}</b>{{ if .est }} <span class="cfb__dim" title="{{ $P.estT }}">est</span>{{ end }}{{ if .hof }} <span class="cfb__dim" title="Hall of Fame">HOF</span>{{ end }}{{ if .live }} <span class="cfb__dim" title="{{ $P.liveT }}">to date</span>{{ end }}</span></span></td>
     <td class="cfb__num cfb__g cfbp__surplus is-key{{ if eq .v nil }} at-na{{ end }}" data-l="{{ $M.l }}" data-v="{{ .v }}">{{ if ne .v nil }}<b>{{ partial "num.html" (slice $M.f .v) }}</b>{{ else }}-{{ end }}</td>
     {{- if $peak }}
     <td class="cfbp__role">{{ if $split }}{{ sub .y 1 }}-{{ substr (string .y) 2 2 }}{{ else }}{{ .y }}{{ end }}</td>
@@ -78,17 +78,18 @@
     {{- end }}
     {{- if $P.tm }}<td class="cfb__team">{{ with .lo }}<img class="cfb__logo" src="{{ . }}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">{{ end }}<span>{{ .tm }}</span></td>{{ end }}
     {{- if $posOn }}<td class="cfbp__conf">{{ .pos | default "-" }}</td>{{ end }}{{ if and $peak $P.age }}<td class="cfb__num" data-l="Age" data-v="{{ .age }}">{{ .age | default "-" }}</td>{{ end }}
+    {{- if and $peak $P.pk.rl }}<td class="cfb__num{{ if not .raw }} at-na{{ end }}" data-l="{{ $P.pk.rl }}" data-v="{{ .raw }}">{{ with .raw }}{{ partial "num.html" (slice $P.pk.rf .) }}{{ else }}-{{ end }}</td>{{ end }}
     {{- if and $peak $P.sv }}<td class="cfb__num{{ if eq .sv nil }} at-na{{ end }}" data-l="ARKSV" data-v="{{ .sv }}">{{ with .sv }}{{ partial "num.html" (slice ($P.svf | default "%+.1f") .) }}{{ else }}-{{ end }}</td><td class="cfb__num{{ if eq .svar nil }} at-na{{ end }}" data-l="ARKSVAR" data-v="{{ .svar }}">{{ with .svar }}{{ partial "num.html" (slice ($P.svarf | default "%+.2f") .) }}{{ else }}-{{ end }}</td>{{ end }}
-    {{- if and $peak $P.u }}<td class="cfb__num{{ if eq .u nil }} at-na{{ end }}" data-l="{{ $P.ul | default "Unadj" }}" data-v="{{ .u }}">{{ with .u }}{{ partial "num.html" (slice $P.pk.f .) }}{{ else }}-{{ end }}</td>{{ end }}
+    {{- if $peak }}{{ range ($P.xc | default slice) }}{{ $v := index $r .k }}<td class="cfb__num" data-l="{{ .l }}" data-v="{{ $v }}">{{ if ne $v nil }}{{ partial "num.html" (slice .f $v) }}{{ else }}-{{ end }}</td>{{ end }}{{ end }}
     {{- if $od }}
     <td class="cfb__num{{ if eq .ox nil }} at-na{{ end }}" data-l="O-ARKPM" data-v="{{ .ox }}">{{ with .ox }}{{ if ge . 0.0 }}+{{ end }}{{ partial "num.html" (slice "%.1f" .) }}{{ else }}-{{ end }}</td>
     <td class="cfb__num{{ if eq .dx nil }} at-na{{ end }}" data-l="D-ARKPM" data-v="{{ .dx }}">{{ with .dx }}{{ if ge . 0.0 }}+{{ end }}{{ partial "num.html" (slice "%.1f" .) }}{{ else }}-{{ end }}</td>
     {{- end }}
-    {{- if $peak }}
-    {{- if $P.pk.rl }}<td class="cfb__num{{ if not .raw }} at-na{{ end }}" data-l="{{ $P.pk.rl }}" data-v="{{ .raw }}">{{ with .raw }}{{ partial "num.html" (slice $P.pk.rf .) }}{{ else }}-{{ end }}</td>{{ end }}
-    {{- else }}
+    {{- if and $peak $P.u }}<td class="cfb__num{{ if eq .u nil }} at-na{{ end }}" data-l="{{ $P.ul | default "Unadj" }}" data-v="{{ .u }}">{{ with .u }}{{ partial "num.html" (slice $P.pk.f .) }}{{ else }}-{{ end }}</td>{{ end }}
+    {{- if not $peak }}
     {{- if $P.car.s }}<td class="cfb__num" data-l="Seasons" data-v="{{ .s }}">{{ .s | default "-" }}</td>{{ end }}
     {{- if $P.car.pl }}<td class="cfb__num" data-l="{{ $P.car.pl }}" data-v="{{ .pk }}">{{ with .pk }}{{ partial "num.html" (slice $P.pk.f .) }}{{ else }}-{{ end }}</td>{{ end }}
+    {{- range ($P.cc | default slice) }}{{ $v := index $r .k }}<td class="cfb__num" data-l="{{ .l }}" data-v="{{ $v }}">{{ if ne $v nil }}{{ partial "num.html" (slice .f $v) }}{{ else }}-{{ end }}</td>{{ end }}
     {{- end }}
     {{- if $sk }}{{ with .q }}
     {{- if $peak }}<td class="cfb__num" data-l="AY+" data-v="{{ .ix }}">{{ printf "%.0f" .ix }}</td>{{ end }}
