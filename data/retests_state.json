@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-18",
-"n":319,
+"n":320,
 "count":{
 "watching":3,
 "done":2,
@@ -9,7 +9,7 @@
 "shipped":9,
 "due":9,
 "data":1,
-"waiting":290
+"waiting":291
 },
 "next":[
 "understat_return",
@@ -2645,6 +2645,23 @@
 "was":"Dec 7 2026, real picks 2020-25 among the 60 best left on the DraftTek final board (1037 picks), needs rebuilt for all six drafts now that the contracts file runs past 2022: need against none t 3.35 (5 of 6), the live .45 against none t 6.2 (6 of 6); the fitted weight 0.922 against .45 t 1.32, short of the gate. The argmax replay leans the other way (weight .2 gave teams their real positions more often than .45 in 5 of 6 drafts), so the weight stays",
 "trigger":"DraftTek final boards for 2026 and 2027 added to the replay (eight drafts)",
 "gate":"prereg.md family W: the fitted weight's held-out log-lik over the live weight's at t by draft >= 2 and more than half the drafts, and the replay's team7 not worse",
+"due":"2027-05-22",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"nfl_mock_qb_higher",
+"t":"NFL mock: QBs go higher than the mock has them, a QB term past the shipped QB premium at the top",
+"sp":[
+"NFL",
+"CFB"
+],
+"ar":"draft",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 18 2026 (Bengal's point), real round 1 picks on PFF fall, winter, final and DraftTek final boards 2020-26 (707 picks), each term added to the live QB premium and fit leaving one draft out: a flat QB shift t -5.53 (worse on all four sets), QB x need with no decay t -3.84 (worse on all four), QB at the top for every team, need or not, t 1.58 (better on all four, short of 2 and of Holm 2.13). Nothing ships",
+"trigger":"the 2027 draft added to the four board sets",
+"gate":"scripts/research/qb_higher_dec18/prereg.md: pick-pooled held-out t >= 2 after Holm over the three terms, better on three of four sets, no set worse past t -1",
 "due":"2027-05-22",
 "est":0,
 "state":"waiting"
