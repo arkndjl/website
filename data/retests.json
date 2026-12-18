@@ -5331,6 +5331,23 @@
    "trigger": "2026-27 finished and xpmhoops posts its 2026-27 season values",
    "gate": "the same team test on the 2025-26 to 2026-27 pair and the season's game forecasts, reported; nothing ships from it",
    "run_hint": "python3 scripts/research/xpmhoops_dec18/test.py (download their csvs into scripts/.cache/xpmhoops/ first)"
+  },
+  {
+   "key": "arkpm_lebron_xpmhoops_blend",
+   "t": "LEBRON or xpmhoops XPM blended into pARKPM, and an aging term past 34",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Dec 18 2026 (scripts/research/arkpm_ideas_dec18/): LEBRON at .1 offense / .2 defense cut held-out player RMSE 1.2115 to 1.2018 (t -4.72, 14 of 15) and left next-season team net R2 level (.6742 to .6745, P(better) .58); xpmhoops at .1 / .1 cut player RMSE to 1.2085 (t -2.32) and lowered team R2 to .6712 (P .09); max(0, age - 33) at -.12 a year read t -1.49, team P .58 (live pARKPM misses players 34 and over by -.32 a season); a draft-slot and experience prior and a role mean by position chased our own target and cost team R2 (P 0)",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished, LEBRON's and xpmhoops' 2026-27 values posted",
+   "gate": "the same held-out player t <= -2 (Holm over the five) and team net R2 P(better) >= .9 with the 2025-26 to 2026-27 pair added",
+   "run_hint": "python3 scripts/research/arkpm_ideas_dec18/test.py (their csvs in scripts/.cache/xpmhoops/)"
   }
  ]
 }
