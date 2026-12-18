@@ -508,7 +508,7 @@
     {
      "page": "college-football",
      "tab": "true freshmen",
-     "k": "D",
+     "k": "P",
      "sort": "FV",
      "lead": "FV"
     },
@@ -2874,13 +2874,13 @@
     },
     {
      "c": "season_rate",
-     "pick": "PA",
+     "pick": "rARKPA",
      "g": "ARKPA / rARKPA (tennis)",
      "also": [
-      "rARKPA"
+      "ARKPA"
      ],
      "test": "the held-out half of the season",
-     "src": "scripts/research/arkmetrics_dec17/tennis/results.json:picks.ppa.describe_held.r2",
+     "src": "scripts/research/arkmetrics_dec17/tennis/results.json:picks.rpa.describe_held.r2",
      "u": "R²",
      "where": [
       "tennis#ATP serve + return",
@@ -3071,8 +3071,8 @@
      "page": "tennis",
      "tab": "ATP serve + return / WTA serve + return",
      "k": "D",
-     "sort": "PA",
-     "lead": "PA"
+     "sort": "rARKPA",
+     "lead": "rARKPA"
     },
     {
      "page": "tennis",
