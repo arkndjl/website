@@ -5350,6 +5350,23 @@
    "run_hint": "python3 scripts/research/arkpm_ideas_dec18/test.py (their csvs in scripts/.cache/xpmhoops/)"
   },
   {
+   "key": "arkpm_epm_skills",
+   "t": "EPM's stat-by-stat skills (each box stat its own memory and padding, then a plus-minus formula) as a term on pARKPM",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Dec 18 2026 (scripts/research/arkpm_epm_dec18/): the term at .25 to .5 on offense, 0 on defense, read held-out player RMSE 1.2039 to 1.2016 (t -1.17, 10 of 15) and next-season team net R2 .6765 to .6730 (P(better) .06); with age in the percentages t -1.32, team .6732 (P .12); the straight blend at .1 offense / .2 defense cut player RMSE to 1.1939 (t -3.56, 12 of 15) and lowered team R2 to .6634 (P .02). Each stat does keep its own memory (three-point percentage: last season at .85 of this one and 210 attempts of padding, against .2 and 100 minutes for three-point attempts)",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished; or possession-level lineups parsed, which would open EPM's other half (a decayed ridge with the skills number as its prior, home court and the rubber band effect controlled); the same term on college pARKPM waits on the same run",
+   "gate": "scripts/research/arkpm_epm_dec18/prereg.md: held-out player t <= -2 (Holm over the three) and team net R2 P(better) >= .9 with the 2025-26 to 2026-27 pair added",
+   "run_hint": "python3 scripts/research/arkpm_epm_dec18/test.py"
+  },
+  {
    "key": "nhl_pwar_aging_res",
    "t": "NHL pARKHPM with an aging curve fit on its own next-season miss",
    "sp": [
