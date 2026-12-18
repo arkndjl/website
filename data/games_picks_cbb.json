@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-18T07:27:43Z",
+ "asof": "2026-12-18T07:31:28Z",
  "recenter": {
-  "2026-12-18": 0.16
+  "2026-12-18": 0.17
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-18T01:02:07Z",
-  "ageH": 6.4,
+  "ageH": 6.5,
   "stale": false
  },
  "picks": [],
@@ -1977,7 +1977,7 @@
    "mk": "total",
    "side": "over",
    "line": 162.5,
-   "price": -112.0,
+   "price": -121.0,
    "edge": 3.9,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2137,7 +2137,7 @@
    "mk": "spread",
    "side": "home",
    "line": 19.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 1.7,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2153,7 +2153,7 @@
    "mk": "total",
    "side": "under",
    "line": 162.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 2.2,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2209,6 +2209,22 @@
    "tm": 151.2
   },
   {
+   "id": "401925777",
+   "sport": "cbb",
+   "kick": "2026-12-19T00:00:00Z",
+   "home": "Davidson",
+   "away": "Drake",
+   "mk": "spread",
+   "side": "home",
+   "line": 3.5,
+   "price": -131.0,
+   "edge": 0.9,
+   "x": 4.0,
+   "why": "edge under 4 (venue: neutral)",
+   "m": 4.4,
+   "tm": 136.4
+  },
+  {
    "id": "401922514",
    "sport": "cbb",
    "kick": "2026-12-19T01:00:00Z",
@@ -2255,22 +2271,6 @@
    "why": "edge under 6 (season: late)",
    "m": 0.6,
    "tm": 149.7
-  },
-  {
-   "id": "401925777",
-   "sport": "cbb",
-   "kick": "2026-12-19T00:00:00Z",
-   "home": "Davidson",
-   "away": "Drake",
-   "mk": "total",
-   "side": "under",
-   "line": 137.5,
-   "price": -126.0,
-   "edge": 1.1,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 4.4,
-   "tm": 136.4
   },
   {
    "id": "401925946",
@@ -2395,11 +2395,11 @@
    "state": "under"
   },
   "401925777": {
-   "mk": "total",
-   "side": "under",
-   "line": 137.5,
-   "price": -126.0,
-   "edge": 1.1,
+   "mk": "spread",
+   "side": "home",
+   "line": 3.5,
+   "price": -131.0,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "Davidson",
@@ -2434,7 +2434,7 @@
    "mk": "total",
    "side": "under",
    "line": 162.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 2.2,
    "ev": null,
    "units": 0.0,
@@ -2566,7 +2566,7 @@
    "mk": "total",
    "side": "over",
    "line": 162.5,
-   "price": -112.0,
+   "price": -121.0,
    "edge": 3.9,
    "ev": null,
    "units": 0.0,
@@ -2578,7 +2578,7 @@
    "mk": "spread",
    "side": "home",
    "line": 19.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -2663,7 +2663,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 43198,
+  "snapshots": 43204,
   "buckets": [
    {
     "when": "24h+",
@@ -22206,7 +22206,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-18T07:27:43Z",
+ "checked": "2026-12-18T07:31:28Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
