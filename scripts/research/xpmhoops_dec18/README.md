@@ -7,6 +7,8 @@ the same players. Nine season pairs, 2014-15 to 2025-26 without the bubble seaso
 | next season's team rating, R2 | xpmhoops | our XPM | our pXPM | BPM | DPM |
 |---|---|---|---|---|---|
 | net | .567 | .663 (t -3.95, theirs ahead 2 of 9) | .665 (t -3.81, 0 of 9) | .638 | .626 |
+
+On the same players PER reads .529 and WS/48 .389. The XPM glossary card shows the net row (`glossary_gfx.py`).
 | offense | .559 | .650 (t -3.00) | .654 (t -3.80) | | |
 | defense | .334 | .429 (t -1.98) | .453 (t -2.50) | | |
 
