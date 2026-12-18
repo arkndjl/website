@@ -1,6 +1,6 @@
 {
-"asof":"2026-12-17",
-"n":313,
+"asof":"2026-12-18",
+"n":314,
 "count":{
 "watching":3,
 "done":2,
@@ -9,7 +9,7 @@
 "shipped":9,
 "due":9,
 "data":1,
-"waiting":284
+"waiting":285
 },
 "next":[
 "understat_return",
@@ -190,6 +190,7 @@
 "gate":"No gate: store the params each block was fit on and stop build() when they differ from params.",
 "due":"2026-12-14",
 "est":0,
+"issue":1747,
 "state":"due"
 },
 {
@@ -206,6 +207,7 @@
 "gate":"next-season WAR error t <= -2 leaving one season out, worse on none past 1",
 "due":"2026-12-15",
 "est":0,
+"issue":1745,
 "state":"due"
 },
 {
@@ -222,6 +224,7 @@
 "gate":"soccer_players.py --fit with the rate in FEATS: held-out error lower with it than without (the fit's own rule), then every model that reads GAR through its own gate",
 "due":"2026-12-15",
 "est":0,
+"issue":1746,
 "state":"due"
 },
 {
@@ -239,6 +242,7 @@
 "gate":"walk-forward, held at real asks; no pick unless profit holds at the ask",
 "due":"2026-12-15",
 "est":1,
+"issue":1744,
 "state":"due"
 },
 {
@@ -275,6 +279,7 @@
 "gate":"winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus",
 "due":"2026-12-16",
 "est":0,
+"issue":1750,
 "state":"due"
 },
 {
@@ -291,6 +296,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -308,6 +314,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -364,6 +371,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across classes means the map is refit on the live arithmetic, which ships if the top-64 squared error is better at t <= -2 with the class held out and the forward classes (2016-19) agree in sign",
 "due":"2026-12-16",
 "est":0,
+"issue":1754,
 "state":"due"
 },
 {
@@ -406,6 +414,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -4411,6 +4420,22 @@
 "was":"found Dec 17 2026: rows() in scripts/research/ovr_nov28/nba.py and nhl.py read the 2026-27 season file as the outcome of 2025-26 rows, so the shipped picks saw part of the lockbox season. Capped at 2025-26 outcomes on Dec 17 and every weight refit on the capped rows; the picks were kept (ovr_inputs_dec17)",
 "trigger":"2026-27 finished: the season can be scored whole and once",
 "gate":"the OVR gate on the 2025-26 to 2026-27 pair alone for each shipped input, reported; no input is added from it",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"xpmhoops_compare_2027",
+"t":"Our NBA XPM and pXPM against xpmhoops.com's XPM, scored on 2026-27 whole",
+"sp":[
+"NBA"
+],
+"ar":"value",
+"kind":"lockbox",
+"how":"hand",
+"was":"Dec 18 2026: on the nine held-out season pairs (same players rated, 1,000+ possessions) next-season team net R2 xpmhoops .567, our XPM .663 (t -3.95, theirs better in 2 of 9 pairs), pXPM .665 (t -3.81, 0 of 9); their 2026-27 game forecasts tied ours on 172 timed games (MAE 10.31 against 10.32), a lockbox read only",
+"trigger":"2026-27 finished and xpmhoops posts its 2026-27 season values",
+"gate":"the same team test on the 2025-26 to 2026-27 pair and the season's game forecasts, reported; nothing ships from it",
 "due":"2027-07-20",
 "est":1,
 "state":"waiting"
