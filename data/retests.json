@@ -5348,6 +5348,40 @@
    "trigger": "2026-27 finished, LEBRON's and xpmhoops' 2026-27 values posted",
    "gate": "the same held-out player t <= -2 (Holm over the five) and team net R2 P(better) >= .9 with the 2025-26 to 2026-27 pair added",
    "run_hint": "python3 scripts/research/arkpm_ideas_dec18/test.py (their csvs in scripts/.cache/xpmhoops/)"
+  },
+  {
+   "key": "nhl_pwar_aging_res",
+   "t": "NHL pARKHPM with an aging curve fit on its own next-season miss",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "metrics",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Dec 18 2026 (the pARKPM aging rework, scripts/nhl_pwar_aging_research.py with RES=1): player error t -10.1 (15 of 15) but next-season team goals R2 fell at every weight (.428 none, .412 at .25), every fold picked no aging",
+   "after": "nhl:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "team R2 up on held-out seasons with t >= 2 and player RMSE t <= -2",
+   "run_hint": "RES=1 python3 scripts/nhl_pwar_aging_research.py"
+  },
+  {
+   "key": "ovr_nba_role_after_aging",
+   "t": "NBA OVR's minutes a game input (role) on pARKPM with the new aging curve",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "metrics",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 18 2026: with the six inputs refit on the new pARKPM, role's own check read rate t .97, value r t -2.26, team t 3.13 (no longer passes); kept until the OVR rounds are rerun",
+   "after": "nba:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "trigger": "2026-27 finished, or the next OVR rounds rerun",
+   "gate": "the OVR gate: better on next-season rate, value r or team R2 at t >= 2, worse on none past 1",
+   "run_hint": "python3 scripts/research/arkpm_aging_dec18/ovr_refit.py"
   }
  ]
 }

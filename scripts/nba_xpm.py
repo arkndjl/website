@@ -315,10 +315,28 @@ def shrink(p, games, pri=None):
     return p
 
 
+_AGEF = []
+
+
+def pxpm_age(season):
+    """pARKPM's aging curve for a season's rows: age next season -> points, from data/nba_pxpm_aging.json (fit by hand by
+    scripts/nba_pxpm_aging.py on pARKPM's own miss, seasons that ended by this one; the season in progress takes the
+    curve through the last finished season). None with no file or no curve that early."""
+    if not _AGEF:
+        fn = os.path.join(ROOT, 'data', 'nba_pxpm_aging.json')
+        _AGEF.append(json.load(open(fn))['c'] if os.path.exists(fn) else None)
+    C = _AGEF[0]
+    if not C: return None
+    k = min(season, current_season() - 1, max(int(x) for x in C))
+    c = C.get(str(k))
+    if c is None: return None
+    return lambda ag: c[0] + c[1] * (min(max(ag, 20), 36) - 27) + c[2] * (min(max(ag, 20), 36) - 27) ** 2
+
+
 def pxpm_hist(season):
     """pid -> [(mp, oxpm, dxpm) the season before, two before] from the published files, and the aging curve to next
-    season (nba_games.aging_curve, pairs ending <= this season; the season in progress uses completed pairs only)"""
-    import nba_games as N
+    season (pxpm_age: fit on pARKPM's own miss through this season; the season in progress uses finished seasons only).
+    Before Dec 18 2026 the curve was the delta method (nba_games.aging_curve), which ran .15 to .30 high past 30."""
     H = {}
     for j in (1, 2):
         fn = os.path.join(OUT, f'{season - j}.json')
@@ -326,7 +344,7 @@ def pxpm_hist(season):
         for p in json.load(open(fn))['players']:
             if p.get('pr') or p.get('oxpm') is None: continue
             H.setdefault(p['id'], [None, None])[j - 1] = (p['mp'], p['oxpm'], dboard(p))
-    return H, N.aging_curve(min(season + 1, current_season()))
+    return H, pxpm_age(season)
 
 
 def dboard(p):
@@ -358,7 +376,7 @@ def pxpm(p, games, hist):
     (H, cv), pri = hist
     if p.get('pr') or p.get('xpm') is None or p.get('oxpm') is None:
         p['sxpm'], p['soxpm'], p['sdxpm'] = p.get('xpm'), p.get('oxpm'), p.get('dxpm'); p['sx0'], p['sdx0'] = p.get('xpm'), p.get('dxpm')
-        p.pop('sxsd', None)
+        p.pop('sxsd', None); p.pop('sxn', None)
         return p
     q = shrink(dict(p), games, pri); p['sx0'], p['sdx0'] = q['sxpm'], q['sdxpm']
     m = p['mp']; lm = math.log(1 + m * 82 / max(games, 1) / 100)
@@ -370,6 +388,7 @@ def pxpm(p, games, hist):
         for w, r in rows: num += w * r[0] * r[i]; den += w * r[0]
         out.append(num / den)
     ag = PXPM_AGE * cv(p['age'] + 1) if cv and p.get('age') else 0.0
+    p['sxn'] = round(out[0] + out[1], 2)                    # before aging: what scripts/nba_pxpm_aging.py fits the curve on
     so, sd = out[0] + ag * .75, out[1] + ag * .25           # the research added aging to the total; split as the role mean
     p['soxpm'], p['sdxpm'] = r1(so), r1(sd); p['sxpm'] = r1(so + sd)
     sx = pxpm_sd(sum(w * r[0] for w, r in rows))             # the spread of next season's ARKPM around it, by sample

@@ -736,7 +736,10 @@
   round5 / round6: pD-ARKPM .423 to .468, pARKPM .657 to .674; retest `pxpm_d_board`); college pARKPM by side leads every public half
   (`scripts/cbb_pside_research.py`). A changed pARKPM goes to the models that read it the same day: OVR refit on it (`scripts/research/dxpm_nov30/ovr_refit.py`,
   value r .798 to .807, t 8.69; six inputs kept, retest `ovr_role_after_dxpm`), the backup watch grade line refit (`data/backup_age.json`), and the award
-  draw takes the team adjustment off pARKPM before adding it back (`tad_` in awards.py). The DPOY voter model missed its gate on the new
+  draw takes the team adjustment off pARKPM before adding it back (`tad_` in awards.py). pARKPM's aging curve (Dec 18, Noah) is fit on its own
+  next-season miss (`scripts/nba_pxpm_aging.py` -> data/nba_pxpm_aging.json, `pxpm_age()`, `sxn` = pARKPM before aging; rerun it and
+  `nba_xpm.py --shrink` after any pARKPM change), not the delta method, which ran .14 high at 31-33 and .30 at 34+ (t -3.06, team R2 .675
+  to .677; `scripts/research/arkpm_aging_dec18/`). nba_games.aging_curve stays for the game model and the contract years. The DPOY voter model missed its gate on the new
   D-ARKPM (gain over D-ARKPM alone .72 to .44, t 1.45) and stays up on the refit weights on Noah's call (Nov 30; `CALL` in awards_research.py,
   retest `awards_dpoy_after_dxpm`). Soccer GAR a 90 against market value, on-pitch xGD, G+A and npxG+xA a 90:
   `scripts/soccer_public_research.py` -> `data/soccer_public_research.json` (rerun by hand after a season). NHL WAR against points and goals a 60:
