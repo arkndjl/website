@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-18",
-"n":314,
+"n":315,
 "count":{
 "watching":3,
 "done":2,
@@ -9,7 +9,7 @@
 "shipped":9,
 "due":9,
 "data":1,
-"waiting":285
+"waiting":286
 },
 "next":[
 "understat_return",
@@ -4225,6 +4225,22 @@
 "was":"diagnostic, Dec 7 2026: the outcome line fit on the 2009-14 internationals (b 1.465) graded the 2015-20 classes' 30+ group 40.0 and they became 35.3 (n 53, under in 6 of 6 classes, t -4.6); against the shipped pooled line (b 1.338) the same era is 3.0 over (n 49, t -2.9) where D-I draft-day grades of the same exits are within 1; June top-30 internationals became 47.5 in 2009-14 (n 19) and 41.8 in 2015-20 (n 27). No point-in-time test is possible on two halves",
 "trigger":"the 2021 international class reaches six NBA seasons: refit cbb_intl.py with the folds cut by draft class instead of by player, and the line (beta, omap) on the latest eight mature classes against all of them",
 "gate":"walk forward (line from classes that ended six seasons before the scored one) squared error on internationals graded 30+ in the 2018-21 classes t <= -2 by class and the top 15 by June rank not worse; a pass moves the live international grades and the all-time rows together",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"arkpm_lebron_xpmhoops_blend",
+"t":"LEBRON or xpmhoops XPM blended into pARKPM, and an aging term past 34",
+"sp":[
+"NBA"
+],
+"ar":"value",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 18 2026 (scripts/research/arkpm_ideas_dec18/): LEBRON at .1 offense / .2 defense cut held-out player RMSE 1.2115 to 1.2018 (t -4.72, 14 of 15) and left next-season team net R2 level (.6742 to .6745, P(better) .58); xpmhoops at .1 / .1 cut player RMSE to 1.2085 (t -2.32) and lowered team R2 to .6712 (P .09); max(0, age - 33) at -.12 a year read t -1.49, team P .58 (live pARKPM misses players 34 and over by -.32 a season); a draft-slot and experience prior and a role mean by position chased our own target and cost team R2 (P 0)",
+"trigger":"2026-27 finished, LEBRON's and xpmhoops' 2026-27 values posted",
+"gate":"the same held-out player t <= -2 (Holm over the five) and team net R2 P(better) >= .9 with the 2025-26 to 2026-27 pair added",
 "due":"2027-07-20",
 "est":1,
 "state":"waiting"
