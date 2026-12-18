@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-18T18:05:34Z",
+ "asof": "2026-12-18T18:25:22Z",
  "recenter": {
-  "2026-12-18": 0.12
+  "2026-12-18": 0.11
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-18T14:28:55Z",
-  "ageH": 3.6,
+  "ageH": 3.9,
   "stale": false
  },
  "picks": [],
@@ -1945,7 +1945,7 @@
    "mk": "total",
    "side": "over",
    "line": 149.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 5.0,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -1983,6 +1983,22 @@
    "why": "edge under 6 (season: late)",
    "m": 9.0,
    "tm": 158.8
+  },
+  {
+   "id": "401911463",
+   "sport": "cbb",
+   "kick": "2026-12-18T21:30:00Z",
+   "home": "Nevada",
+   "away": "Colorado State",
+   "mk": "total",
+   "side": "over",
+   "line": 148.5,
+   "price": -121.0,
+   "edge": 3.7,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 3.8,
+   "tm": 152.2
   },
   {
    "id": "401926837",
@@ -2073,7 +2089,7 @@
    "mk": "spread",
    "side": "home",
    "line": 38.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 2.2,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2097,20 +2113,20 @@
    "tm": 160.6
   },
   {
-   "id": "401911463",
+   "id": "401911342",
    "sport": "cbb",
-   "kick": "2026-12-18T21:30:00Z",
-   "home": "Nevada",
-   "away": "Colorado State",
+   "kick": "2026-12-19T01:30:00Z",
+   "home": "Air Force",
+   "away": "Alabama State",
    "mk": "total",
-   "side": "over",
-   "line": 149.5,
-   "price": -116.0,
-   "edge": 2.7,
+   "side": "under",
+   "line": 157.5,
+   "price": -121.0,
+   "edge": 2.9,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
-   "m": 3.8,
-   "tm": 152.2
+   "m": 10.3,
+   "tm": 154.6
   },
   {
    "id": "401918984",
@@ -2193,22 +2209,6 @@
    "tm": 144.5
   },
   {
-   "id": "401911342",
-   "sport": "cbb",
-   "kick": "2026-12-19T01:30:00Z",
-   "home": "Air Force",
-   "away": "Alabama State",
-   "mk": "total",
-   "side": "under",
-   "line": 156.5,
-   "price": -107.0,
-   "edge": 1.9,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 10.3,
-   "tm": 154.6
-  },
-  {
    "id": "401926150",
    "sport": "cbb",
    "kick": "2026-12-19T00:00:00Z",
@@ -2217,7 +2217,7 @@
    "mk": "total",
    "side": "under",
    "line": 139.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.8,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2378,7 +2378,7 @@
    "mk": "total",
    "side": "over",
    "line": 149.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 5.0,
    "ev": null,
    "units": 0.0,
@@ -2389,9 +2389,9 @@
   "401911463": {
    "mk": "total",
    "side": "over",
-   "line": 149.5,
-   "price": -116.0,
-   "edge": 2.7,
+   "line": 148.5,
+   "price": -121.0,
+   "edge": 3.7,
    "ev": null,
    "units": 0.0,
    "home": "Nevada",
@@ -2402,7 +2402,7 @@
    "mk": "total",
    "side": "under",
    "line": 137.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.0,
    "ev": null,
    "units": 0.0,
@@ -2498,7 +2498,7 @@
    "mk": "spread",
    "side": "home",
    "line": 38.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 2.2,
    "ev": null,
    "units": 0.0,
@@ -2510,7 +2510,7 @@
    "mk": "total",
    "side": "under",
    "line": 139.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.8,
    "ev": null,
    "units": 0.0,
@@ -2665,9 +2665,9 @@
   "401911342": {
    "mk": "total",
    "side": "under",
-   "line": 156.5,
-   "price": -107.0,
-   "edge": 1.9,
+   "line": 157.5,
+   "price": -121.0,
+   "edge": 2.9,
    "ev": null,
    "units": 0.0,
    "home": "Air Force",
@@ -2763,7 +2763,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 43464,
+  "snapshots": 43476,
   "buckets": [
    {
     "when": "24h+",
@@ -22306,7 +22306,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-18T18:05:34Z",
+ "checked": "2026-12-18T18:25:22Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
