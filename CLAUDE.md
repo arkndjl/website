@@ -672,6 +672,9 @@
 - Free agent money (Dec 17, `scripts/research/fa_invest_dec17/`, `prereg.md` first): the need score already counts a room's pay, and new-club FA money
   the offseason before failed as a term past it (rounds 1-3 t -0.52, the fitted sign positive; round 1 t -2.76; retest `nfl_mock_fa_investment`).
   First-round picks land at a room that took such money as often as the draft mix or more (z 2.34 at the top cut).
+- QBs higher (Dec 18, Bengal's point; `scripts/research/qb_higher_dec18/`, `prereg.md` first): past the shipped QB premium, a flat QB shift
+  (t -5.53) and QB x need with no decay (-3.84) lost held out on round 1 of the four board sets; QB at the top for every team, need or
+  not, gained on all four but read t 1.58, short of 2 (retest `nfl_mock_qb_higher`). Nothing ships.
 - `node scripts/gfx_terms/render.mjs` fills gfx.js's Hugo tags itself; a new tag in gfx.js needs a line there.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
