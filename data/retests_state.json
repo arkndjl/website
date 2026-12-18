@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-18",
-"n":315,
+"n":317,
 "count":{
 "watching":3,
 "done":2,
@@ -9,7 +9,7 @@
 "shipped":9,
 "due":9,
 "data":1,
-"waiting":286
+"waiting":288
 },
 "next":[
 "understat_return",
@@ -3357,6 +3357,22 @@
 "state":"waiting"
 },
 {
+"key":"ovr_nba_role_after_aging",
+"t":"NBA OVR's minutes a game input (role) on pARKPM with the new aging curve",
+"sp":[
+"NBA"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 18 2026: with the six inputs refit on the new pARKPM, role's own check read rate t .97, value r t -2.26, team t 3.13 (no longer passes); kept until the OVR rounds are rerun",
+"trigger":"2026-27 finished, or the next OVR rounds rerun",
+"gate":"the OVR gate: better on next-season rate, value r or team R2 at t >= 2, worse on none past 1",
+"due":"2027-07-04",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"nba_vorx_level",
 "t":"NBA VORA replacement level refit each season",
 "sp":[
@@ -3792,6 +3808,22 @@
 "was":"Dec 17: long window t -1.88 (split -1.93, r .151 to .199), danger -1.66, strength state -1.58 (split -2.05), team in net -1.09; 1,076 goalie pairs",
 "trigger":"2026-27 finished (one more season of goalie pairs)",
 "gate":"paired t <= -2 against goalies' pWAR, time split t <= -2, most seasons won, slope .8 to 1.2",
+"due":"2027-07-07",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nhl_pwar_aging_res",
+"t":"NHL pARKHPM with an aging curve fit on its own next-season miss",
+"sp":[
+"NHL"
+],
+"ar":"metrics",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 18 2026 (the pARKPM aging rework, scripts/nhl_pwar_aging_research.py with RES=1): player error t -10.1 (15 of 15) but next-season team goals R2 fell at every weight (.428 none, .412 at .25), every fold picked no aging",
+"trigger":"2026-27 finished",
+"gate":"team R2 up on held-out seasons with t >= 2 and player RMSE t <= -2",
 "due":"2027-07-07",
 "est":1,
 "state":"waiting"
