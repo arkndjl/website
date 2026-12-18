@@ -30,3 +30,16 @@ next-season roster, VORA .569, VORP .547 (t 3.14, VORA ahead in 7 of 9 pairs), W
 Same-season team net R2 on the same players (`describe`): XPM .994, BPM .980, LEBRON .897, DPM .870, xpmhoops .702, PER .690,
 WS/48 .249; XPM before its team adjustment .955, pXPM .937. XPM and BPM are adjusted to the team's rating, so both sit near 1
 by construction (scripts/nba_rxpm_research.py).
+
+## Time-decay RAPM (Dec 18, `tdrapm.py`)
+
+nbarapm.com publishes one TD RAPM table (as of 2026-08-21, the end of 2025-26, half life 550 days, no prior) and no season
+history, so the nine-pair test cannot be run on it. Two reads, same players, nothing shipped:
+
+- Same season, 2025-26 team net R2: ARKPM .997 and BPM .988 (both adjusted to team ratings), pARKPM .964, TD RAPM .934, DARKO DPM
+  .877, LEBRON .876, xpmhoops .685. ARKPM over TD RAPM t 2.79 by team bootstrap. The TD table also carries earlier seasons at a
+  decayed weight, so it is a little more than a 2025-26 number.
+- 2026-27 so far (the lockbox season, read only; 2025-26 values on 2026-27 minutes against point differential a game, 30 teams,
+  about 27 games each): BPM .408, ARKPM .390, pARKPM .389, DARKO DPM .361, TD RAPM .344, LEBRON .304, xpmhoops .221. pARKPM over TD
+  RAPM t .63, inside the noise of one partial season. The retest `xpmhoops_compare_2027` takes TD RAPM in when the season is whole,
+  from the table kept in `scripts/data/nba_tdrapm_2026.json.gz`.
