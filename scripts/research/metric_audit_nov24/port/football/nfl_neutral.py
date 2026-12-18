@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""(e1) NFL neutral EPA in the predictive chain. Loads the round-1 audit (../../nfl/audit.py) with a hook that moves XV's
-EPA inputs to neutral-play EPA (nfl_neutral_prep.py deltas) in the full-season captures and the XV fit rows, then scores
-predict for pXR/60 (pwar), pXP/60 and XV.  NEUTRAL=0|1 python3 nfl_neutral.py -> nfl_neutral_<0|1>.json"""
+"""(e1) NFL neutral EPA in the predictive chain. Loads the round-1 audit (../../nfl/audit.py) with a hook that moves ARKV's
+EPA inputs to neutral-play EPA (nfl_neutral_prep.py deltas) in the full-season captures and the ARKV fit rows, then scores
+predict for pXR/60 (pwar), pXP/60 and ARKV.  NEUTRAL=0|1 python3 nfl_neutral.py -> nfl_neutral_<0|1>.json"""
 import json, os, sys, types
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..'))
 AUD = os.path.join(ROOT, 'scripts', 'research', 'metric_audit_nov24', 'nfl', 'audit.py')

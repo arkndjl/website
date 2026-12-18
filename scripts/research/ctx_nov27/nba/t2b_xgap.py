@@ -1,5 +1,5 @@
 """T2 guard: the backup watch's xGap fit (scripts/backup_age_fit.py: two-season future gap on today's gap + age gap,
-walk-forward) with the old grade (1 / .5 / .25, k 500 to -1.4) and with pXPM. Also the same pairs scored both ways:
+walk-forward) with the old grade (1 / .5 / .25, k 500 to -1.4) and with pARKPM. Also the same pairs scored both ways:
 on the OLD grade's pairs, which gap predicts the future gap better.  -> t2b_xgap.json"""
 import json, os
 import numpy as np
@@ -12,7 +12,7 @@ kw = dict(key=lambda p: p['id'], team=lambda p: p['tm'],
           val=lambda p: p.get('xpm'), use=lambda p: p['mp'], age=lambda p, y: p.get('age'),
           k=lambda g: 500, repl=lambda y, g: B.VORX_REP, w=(1, .5, .25), mn=50)
 res = {}
-for lab, g in (('old grade', None), ('pXPM grade', lambda p: p.get('sxpm'))):
+for lab, g in (('old grade', None), ('pARKPM grade', lambda p: p.get('sxpm'))):
     f = B.fit(B.pro_pairs(nba, grade=g, **kw))
     res[lab] = {k: f[k] for k in ('n', 'held', 'mse_gap', 'mse_age', 't', 'a', 'b', 'c')}
     print(lab, res[lab])

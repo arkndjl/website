@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""SV (prereg.md): tennis season WAR, calendar year to date. Split-half r (odd vs even matches inside a season, players
-with 30+ matches, seasons 2015-25), and r of SV with next season's SV and with the 52-week WAR at year end.
+"""ARKSV (prereg.md): tennis season WAR, calendar year to date. Split-half r (odd vs even matches inside a season, players
+with 30+ matches, seasons 2015-25), and r of ARKSV with next season's ARKSV and with the 52-week WAR at year end.
     python3 scripts/research/port_nov23/tennis_cs/tennis_sv.py  -> sv_results.json beside this file"""
 import os, sys, json
 from collections import defaultdict

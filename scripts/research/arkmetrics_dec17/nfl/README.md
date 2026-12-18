@@ -18,8 +18,8 @@ Seasons 2016-25 only (no 2026 file read). Pre-registration: `prereg.md` (committ
 | pXP/60, Pct | rXP/60 / pXP/60 (NFL) | predictive | rate | player | scripts/nfl_rate.py, fit nfl_rate_research.py | next-season MSE .2149 against .2791 position mean (data/nfl_rate_fit.json forms) |
 | 1Y / 3Y | NFL WAR | predictive | count | player | scripts/nfl_war_proj.py | data/nfl_war_proj_fit.json |
 | P20 / P50 / P80 | P20 / P50 / P80 projections | predictive | count | player | scripts/player_pctl.py | data/pctl_fit_nfl.json report |
-| OVR | OVR (overall) | predictive | grade | player | scripts/ovr.py | value r .387 half blend, .395 one scale (research/nfl_poscredit.json blend.r) |
-| team OVR | OVR (overall) | predictive | grade | team | scripts/ovr.py | none for the NFL (gap) |
+| OVR | ARK OVR (overall) | predictive | grade | player | scripts/ovr.py | value r .387 half blend, .395 one scale (research/nfl_poscredit.json blend.r) |
+| team OVR | ARK OVR (overall) | predictive | grade | team | scripts/ovr.py | none for the NFL (gap) |
 | SV, SVAR (QB) | SV (NFL QBs) | descriptive | rate a game, count | player | scripts/nfl_qb.py | inside the QB tab .284 against XV .537 (byGroup.QB) |
 | SV, SVAR, SV/100 (skill, defenders) | SV (NFL skill players, defenders) | descriptive | rate, count | player | scripts/nfl_season_value.py | .073 skill, .045 defense against XV .444, .267 |
 | ANY/A+ / TAY/P+ / AY+ | ANY/A+ / TAY/P+ / AY+ | descriptive | plus | player | scripts/alltime.py | era gate only |

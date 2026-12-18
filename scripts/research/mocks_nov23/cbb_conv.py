@@ -1,5 +1,5 @@
 """F4 (prereg.md): add-ons to the CBB conviction fit (scripts/cbb_mock.py fit_conv: lnpick, bpm3, age on career peak
-XPM, 2017-23 imputed), leave one draft out with the script's own functions.
+ARKPM, 2017-23 imputed), leave one draft out with the script's own functions.
 
     python3 scripts/research/mocks_nov23/cbb_conv.py   -> scripts/research/mocks_nov23/cbb_conv.json"""
 import json, math, os

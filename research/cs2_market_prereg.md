@@ -5,7 +5,7 @@ seen time, result) and match pages (per-book opening price), Sep 19 2026 on. Scr
 -> data/cs2_market_research.json. Lockbox: nothing dated Nov 11 2026 or later is read (Valve series rows already end
 ~Nov 1 through the snapshot lag).
 
-Base = the live four-term series model (player Elo, VRS points, team map rating, five's RWA), weights by tier fit on
+Base = the live four-term series model (player Elo, VRS points, team map rating, five's ARKRWA), weights by tier fit on
 the tune window (Aug 2024 - Jun 2025), as in scripts/cs2_nov13_research.py. Consensus close = mean de-vigged logit
 over books seen <= 2 h before the start. Market features use only series on earlier UTC days.
 
@@ -27,7 +27,7 @@ Family (Holm over 5):
   both prices; pass = k > 0 with t over days >= 2 (equivalently one-sided .025 after Holm). A pass only opens paper
   picks work; a fail keeps CS2 picks off.
 
-Not tested, and why: player ratings / RWA (a team-level price cannot be split across players without a lineup-level
+Not tested, and why: player ratings / ARKRWA (a team-level price cannot be split across players without a lineup-level
 market); map and round totals (the site shows no CS2 totals; one market, two books); ARK Ranking itself is the base
 model's rating and changes only if H1/H2 ship.
 

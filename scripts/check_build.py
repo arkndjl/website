@@ -127,7 +127,7 @@ def check_charts():
 
 def check_arkmetrics():
     """Process > Applying ARKMETRICS (scripts/arkmetrics.py) and the two tests added with it on Dec 17 2026: the registry's
-    shape, the pXPM range file (scripts/nba_pxpm_interval.py) and CFB WAB (scripts/cfb_wab.py)"""
+    shape, the pARKPM range file (scripts/nba_pxpm_interval.py) and CFB WAB (scripts/cfb_wab.py)"""
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
     errs, warns = [], []
     try:
@@ -180,9 +180,9 @@ def check_awards():
 
 
 def check_1nt_sync():
-    """1NT + LAURSEN_111 numbers agree everywhere (Noah, Nov 23): season RWA/ARK in the season windows and the
+    """1NT + LAURSEN_111 numbers agree everywhere (Noah, Nov 23): season ARKRWA/ARK in the season windows and the
     milestones = data/esea_rwa.json 'seasons'; the milestones' regular-season W-L = the season log's. A milestones
-    file older than the RWA file (its step failed) only warns."""
+    file older than the ARKRWA file (its step failed) only warns."""
     L = lambda f: json.load(open(os.path.join(ROOT, 'data', f)))
     try: rw, ss, mi = L('esea_rwa.json'), L('esea_seasons.json'), L('esea_milestones.json')
     except Exception: return [], []
@@ -192,13 +192,13 @@ def check_1nt_sync():
         for p in s.get('players') or []:
             v = (one.get(p.get('name')) or {}).get(sn)
             if v and p.get('rwa') != v[0]:
-                errs.append(f'data/esea_seasons.json S{sn} {p["name"]} RWA {p.get("rwa")} but esea_rwa.json has {v[0]}')
+                errs.append(f'data/esea_seasons.json S{sn} {p["name"]} ARKRWA {p.get("rwa")} but esea_rwa.json has {v[0]}')
     for s in mi.get('seasons') or []:
         sn = str(s['season'])
         for p in s.get('players') or []:
             v = (one.get(p.get('name')) or {}).get(sn)
             if v and (p.get('rwa'), p.get('ark')) != (v[0], v[1]):
-                errs.append(f'data/esea_milestones.json S{sn} {p["name"]} RWA/ARK {p.get("rwa")}/{p.get("ark")} but esea_rwa.json has {v[0]}/{v[1]}')
+                errs.append(f'data/esea_milestones.json S{sn} {p["name"]} ARKRWA/ARK {p.get("rwa")}/{p.get("ark")} but esea_rwa.json has {v[0]}/{v[1]}')
         x = (ss.get('seasons') or {}).get(sn) or {}
         if x and not s.get('current'):
             w = sum(1 for m in x.get('matches') or [] if not m.get('po') and m.get('res') == 'W')
@@ -206,7 +206,7 @@ def check_1nt_sync():
             if (w, l) != (s.get('w'), s.get('l')):
                 errs.append(f'S{sn} regular season {w}-{l} in esea_seasons.json but {s.get("w")}-{s.get("l")} in esea_milestones.json')
     if errs and (mi.get('asof') or '')[:16] < (rw.get('asof') or '')[:16]:
-        return [], ['1NT numbers out of sync (milestones older than RWA: its step failed?): ' + e for e in errs]
+        return [], ['1NT numbers out of sync (milestones older than ARKRWA: its step failed?): ' + e for e in errs]
     return errs, []
 
 

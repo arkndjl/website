@@ -2,14 +2,14 @@
  "sport": "NBA",
  "metrics": [
   {
-   "m": "XPM (rXPM)",
-   "g": "XPM",
+   "m": "ARKPM (rARKPM)",
+   "g": "ARKPM",
    "kind": "descriptive",
    "unit": "rate",
    "level": "player",
    "test": "next-season team net R2, nine pairs (same season is 1 by construction)",
    "v": 0.6768,
-   "src": "data/nba_rxpm_research.json:metrics.rXPM (team-adjusted).predict",
+   "src": "data/nba_rxpm_research.json:metrics.rARKPM (team-adjusted).predict",
    "public": [
     {
      "name": "BPM",
@@ -32,17 +32,17 @@
      "src": "data/nba_side_research.json:public.net.PER.team"
     }
    ],
-   "note": "scripts/nba_xpm.py build() / team_adj(); half of it is DPM, which databallr builds with a prior, so XPM is not strictly season-only (for_noah)"
+   "note": "scripts/nba_xpm.py build() / team_adj(); half of it is DPM, which databallr builds with a prior, so ARKPM is not strictly season-only (for_noah)"
   },
   {
-   "m": "O-XPM",
-   "g": "O-XPM (NBA)",
+   "m": "O-ARKPM",
+   "g": "O-ARKPM (NBA)",
    "kind": "descriptive",
    "unit": "rate",
    "level": "player",
    "test": "next-season team offense R2, nine pairs",
    "v": 0.6451,
-   "src": "data/nba_side_research.json:sides.o.metrics.O-XPM.team",
+   "src": "data/nba_side_research.json:sides.o.metrics.O-ARKPM.team",
    "public": [
     {
      "name": "O-BPM",
@@ -58,14 +58,14 @@
    "note": "level with O-DPM (P better .56) and behind its own box blend (.658): the even team adjustment costs offense; T3 here failed"
   },
   {
-   "m": "D-XPM",
-   "g": "D-XPM (NBA)",
+   "m": "D-ARKPM",
+   "g": "D-ARKPM (NBA)",
    "kind": "descriptive",
    "unit": "rate",
    "level": "player",
    "test": "next-season team defense R2, nine pairs",
    "v": 0.4471,
-   "src": "data/nba_side_research.json:sides.d.metrics.D-XPM.team",
+   "src": "data/nba_side_research.json:sides.d.metrics.D-ARKPM.team",
    "public": [
     {
      "name": "D-BPM",
@@ -81,35 +81,35 @@
    "note": "role_d() in nba_xpm.py"
   },
   {
-   "m": "VORX",
-   "g": "VORX",
+   "m": "VORA",
+   "g": "VORA",
    "kind": "descriptive",
    "unit": "count",
    "level": "player",
    "test": "same-season team win% R2 from summed value",
    "v": 0.9378,
-   "src": "data/nba_vorx_research.json:metrics.rXPM.same.r2",
+   "src": "data/nba_vorx_research.json:metrics.rARKPM.same.r2",
    "public": [
     {
-     "name": "VORX on the box blend",
+     "name": "VORA on the box blend",
      "v": 0.9265,
-     "src": "data/nba_vorx_research.json:metrics.XPM box blend.same.r2"
+     "src": "data/nba_vorx_research.json:metrics.ARKPM box blend.same.r2"
     }
    ],
    "note": "no public wins-over-replacement number (VORP, win shares) on the same test: a gap"
   },
   {
-   "m": "pXPM",
-   "g": "pXPM (predictive XPM)",
+   "m": "pARKPM",
+   "g": "pARKPM (predictive ARKPM)",
    "kind": "predictive",
    "unit": "rate",
    "level": "player",
-   "test": "next-season player XPM RMSE, 250+ MP, fifteen pairs (rebuilt Dec 17)",
+   "test": "next-season player ARKPM RMSE, 250+ MP, fifteen pairs (rebuilt Dec 17)",
    "v": 1.2105,
    "src": "scripts/research/arkmetrics_dec17/nba/results.json:harness.pxpm_rebuilt.rmse",
    "public": [
     {
-     "name": "XPM as played",
+     "name": "ARKPM as played",
      "v": 1.4569,
      "src": "scripts/research/arkmetrics_dec17/nba/results.json:harness.rxpm_file.rmse"
     },
@@ -124,15 +124,15 @@
      "src": "data/nba_pxpm_research.json:base.DPM.player"
     }
    ],
-   "note": "on team sums pXPM (.6745) is level with XPM (.6768); data/nba_pxpm_research.json is the Nov 24 run and predates the D-XPM and no-DPM changes"
+   "note": "on team sums pARKPM (.6745) is level with ARKPM (.6768); data/nba_pxpm_research.json is the Nov 24 run and predates the D-ARKPM and no-DPM changes"
   },
   {
-   "m": "pXPM 80% range",
-   "g": "pXPM (predictive XPM)",
+   "m": "pARKPM 80% range",
+   "g": "pARKPM (predictive ARKPM)",
    "kind": "predictive",
    "unit": "rate",
    "level": "player",
-   "test": "log loss of next-season XPM against one spread for everyone, leave one pair out",
+   "test": "log loss of next-season ARKPM against one spread for everyone, leave one pair out",
    "v": 1.6582,
    "src": "data/nba_pxpm_interval.json:test.logloss",
    "public": [
@@ -146,7 +146,7 @@
   },
   {
    "m": "OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "kind": "predictive",
    "unit": "grade",
    "level": "player",
@@ -155,7 +155,7 @@
    "src": "scripts/research/dxpm_nov30/ovr_refit.json:live.r",
    "public": [
     {
-     "name": "pXPM alone",
+     "name": "pARKPM alone",
      "v": 0.801,
      "src": "scripts/research/dxpm_nov30/ovr_refit.json:bare.r"
     }
@@ -164,7 +164,7 @@
   },
   {
    "m": "team OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "kind": "predictive",
    "unit": "grade",
    "level": "team",
@@ -175,8 +175,8 @@
    "note": ""
   },
   {
-   "m": "XPM (proj) / Proj",
-   "g": "XPM (proj)",
+   "m": "ARKPM (proj) / Proj",
+   "g": "ARKPM (proj)",
    "kind": "predictive",
    "unit": "rate",
    "level": "player",
@@ -184,11 +184,11 @@
    "v": 0.806,
    "src": "data/nba_proj_fit.json:vet.cover80",
    "public": [],
-   "note": "scripts/nba_proj.py; on the pXPM prior it is better through mid-season and failed its registered rule (Nov 27 lead)"
+   "note": "scripts/nba_proj.py; on the pARKPM prior it is better through mid-season and failed its registered rule (Nov 27 lead)"
   },
   {
    "m": "1Y / 3Y",
-   "g": "1Y / 3Y XPM",
+   "g": "1Y / 3Y ARKPM",
    "kind": "predictive",
    "unit": "rate",
    "level": "player",
@@ -205,22 +205,22 @@
    "note": ""
   },
   {
-   "m": "aXPM",
-   "g": "aXPM (NBA rookies)",
+   "m": "aARKPM",
+   "g": "aARKPM (NBA rookies)",
    "kind": "predictive",
    "unit": "rate",
    "level": "player",
-   "test": "rookies, Spearman with next-three-season VORX",
+   "test": "rookies, Spearman with next-three-season VORA",
    "v": 0.3785,
    "src": "data/nba_rookie_measure_research.json:targets.fv.axpm.all.rho",
    "public": [
     {
-     "name": "VORX",
+     "name": "VORA",
      "v": 0.3978,
      "src": "data/nba_rookie_measure_research.json:targets.fv.vorx.all.rho"
     }
    ],
-   "note": "VORX measures a rookie season at least as well; aXPM and 3Y lead among qualified rookies"
+   "note": "VORA measures a rookie season at least as well; aARKPM and 3Y lead among qualified rookies"
   },
   {
    "m": "Surplus (contract value)",
@@ -277,8 +277,8 @@
    "note": "gap: sNet has no glossary term of its own (hover SNET points at an abbreviation group); lineup terms failed as game inputs (data/nba_lineups_research.json)"
   },
   {
-   "m": "G League NBA% / xVORX",
-   "g": "G League NBA% / 500% / xVORX",
+   "m": "G League NBA% / xVORA",
+   "g": "G League NBA% / 500% / xVORA",
    "kind": "predictive",
    "unit": "odds",
    "level": "player",
@@ -323,12 +323,12 @@
    "note": "trails the close, as every public rating does"
   },
   {
-   "m": "gXPM-b (working label, one game)",
+   "m": "gARKPM-b (working label, one game)",
    "g": "",
    "kind": "descriptive",
    "unit": "rate",
    "level": "player",
-   "test": "r between the mean single-game value and season XPM, 500+ MP, eight seasons",
+   "test": "r between the mean single-game value and season ARKPM, 500+ MP, eight seasons",
    "v": 0.9533,
    "src": "scripts/research/arkmetrics_dec17/nba/results.json:T5.mean_r.gxpmb",
    "public": [
@@ -349,14 +349,14 @@
  "contexts": [
   {
    "id": "season_total",
-   "pick": "VORX",
-   "g": "VORX",
+   "pick": "VORA",
+   "g": "VORA",
    "also": [
-    "XPM"
+    "ARKPM"
    ],
    "test": "same-season team win% R2 from summed value",
    "v": 0.9378,
-   "src": "data/nba_vorx_research.json:metrics.rXPM.same.r2",
+   "src": "data/nba_vorx_research.json:metrics.rARKPM.same.r2",
    "where": [
     "nba#leaders (any-minutes view)",
     "nba#rookies",
@@ -366,15 +366,15 @@
   },
   {
    "id": "season_rate",
-   "pick": "XPM",
-   "g": "XPM",
+   "pick": "ARKPM",
+   "g": "ARKPM",
    "also": [
-    "O-XPM",
-    "D-XPM"
+    "O-ARKPM",
+    "D-ARKPM"
    ],
    "test": "next-season team net R2 against BPM .644 and DPM .623 (same season is 1 by construction)",
    "v": 0.6768,
-   "src": "data/nba_rxpm_research.json:metrics.rXPM (team-adjusted).predict",
+   "src": "data/nba_rxpm_research.json:metrics.rARKPM (team-adjusted).predict",
    "where": [
     "nba#leaders (qualified view)",
     "nba#charts"
@@ -382,26 +382,26 @@
   },
   {
    "id": "side_off",
-   "pick": "O-XPM",
-   "g": "O-XPM (NBA)",
+   "pick": "O-ARKPM",
+   "g": "O-ARKPM (NBA)",
    "also": [],
    "test": "next-season team offense R2; level with O-DPM (.643), ahead of O-BPM (.617), behind its own box blend (.658)",
    "v": 0.6451,
-   "src": "data/nba_side_research.json:sides.o.metrics.O-XPM.team",
+   "src": "data/nba_side_research.json:sides.o.metrics.O-ARKPM.team",
    "where": [
     "nba#leaders"
    ]
   },
   {
    "id": "side_def",
-   "pick": "D-XPM",
-   "g": "D-XPM (NBA)",
+   "pick": "D-ARKPM",
+   "g": "D-ARKPM (NBA)",
    "also": [
     "MD / PAOE"
    ],
    "test": "next-season team defense R2 against D-DPM .396 and D-BPM .377",
    "v": 0.4471,
-   "src": "data/nba_side_research.json:sides.d.metrics.D-XPM.team",
+   "src": "data/nba_side_research.json:sides.d.metrics.D-ARKPM.team",
    "where": [
     "nba#leaders",
     "nba#matchups"
@@ -409,26 +409,26 @@
   },
   {
    "id": "single_game",
-   "pick": "gXPM-b (working label; not on the site yet)",
+   "pick": "gARKPM-b (working label; not on the site yet)",
    "g": "",
    "also": [
     "Game Score"
    ],
-   "test": "r between the mean single-game value and season XPM (Game Score .853, plus-minus .629)",
+   "test": "r between the mean single-game value and season ARKPM (Game Score .853, plus-minus .629)",
    "v": 0.9533,
    "src": "scripts/research/arkmetrics_dec17/nba/results.json:T5.mean_r.gxpmb",
    "where": []
   },
   {
    "id": "career",
-   "pick": "VORX (era-adjusted SV / SVAR on the all-time lists)",
-   "g": "VORX",
+   "pick": "VORA (era-adjusted ARKSV / ARKSVAR on the all-time lists)",
+   "g": "VORA",
    "also": [
-    "XPM"
+    "ARKPM"
    ],
    "test": "same-season team win% R2",
    "v": 0.9378,
-   "src": "data/nba_vorx_research.json:metrics.rXPM.same.r2",
+   "src": "data/nba_vorx_research.json:metrics.rARKPM.same.r2",
    "where": [
     "nba#peak-seasons",
     "nba#careers"
@@ -436,12 +436,12 @@
   },
   {
    "id": "rookies_now",
-   "pick": "VORX",
-   "g": "VORX",
+   "pick": "VORA",
+   "g": "VORA",
    "also": [
-    "XPM (qualified view)"
+    "ARKPM (qualified view)"
    ],
-   "test": "rookies 2010-23, Spearman with next-three-season VORX (XPM as played .330)",
+   "test": "rookies 2010-23, Spearman with next-three-season VORA (ARKPM as played .330)",
    "v": 0.3978,
    "src": "data/nba_rookie_measure_research.json:targets.fv.vorx.all.rho",
    "where": [
@@ -450,12 +450,12 @@
   },
   {
    "id": "next_game",
-   "pick": "Proj (XPM (proj)) on the boards; the game model keeps its own two-season value + ARC",
-   "g": "XPM (proj)",
+   "pick": "Proj (ARKPM (proj)) on the boards; the game model keeps its own two-season value + ARC",
+   "g": "ARKPM (proj)",
    "also": [
-    "pXPM"
+    "pARKPM"
    ],
-   "test": "cover of the 80% range; pXPM as the game-model value failed Nov 27 (t 1.66 / -0.71)",
+   "test": "cover of the 80% range; pARKPM as the game-model value failed Nov 27 (t 1.66 / -0.71)",
    "v": 0.806,
    "src": "data/nba_proj_fit.json:vet.cover80",
    "where": [
@@ -466,17 +466,17 @@
   },
   {
    "id": "next_season",
-   "pick": "pXPM",
-   "g": "pXPM (predictive XPM)",
+   "pick": "pARKPM",
+   "g": "pARKPM (predictive ARKPM)",
    "also": [
     "1Y",
     "OVR"
    ],
-   "test": "next-season player XPM RMSE (XPM as played 1.457); on team sums pXPM .6745 is level with XPM .6768",
+   "test": "next-season player ARKPM RMSE (ARKPM as played 1.457); on team sums pARKPM .6745 is level with ARKPM .6768",
    "v": 1.2105,
    "src": "scripts/research/arkmetrics_dec17/nba/results.json:harness.pxpm_rebuilt.rmse",
    "where": [
-    "nba#leaders (pXPM view)",
+    "nba#leaders (pARKPM view)",
     "nba#next-up",
     "nba#depth-chart"
    ]
@@ -484,7 +484,7 @@
   {
    "id": "multi_year",
    "pick": "3Y",
-   "g": "1Y / 3Y XPM",
+   "g": "1Y / 3Y ARKPM",
    "also": [
     "xAAV",
     "Surplus"
@@ -501,11 +501,11 @@
   {
    "id": "overall",
    "pick": "OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "also": [
-    "pXPM"
+    "pARKPM"
    ],
-   "test": "next-season value r (pXPM alone .801)",
+   "test": "next-season value r (pARKPM alone .801)",
    "v": 0.807,
    "src": "scripts/research/dxpm_nov30/ovr_refit.json:live.r",
    "where": [
@@ -517,26 +517,26 @@
    "id": "prospect",
    "q": "which rookie will be good (the NBA page has no FV; draft FV is the college board)",
    "pick": "3Y (rookie projection)",
-   "g": "1Y / 3Y XPM",
+   "g": "1Y / 3Y ARKPM",
    "also": [
-    "aXPM"
+    "aARKPM"
    ],
-   "test": "qualified rookies, Spearman with next-three-season VORX (VORX .604, aXPM .630)",
+   "test": "qualified rookies, Spearman with next-three-season VORA (VORA .604, aARKPM .630)",
    "v": 0.6331,
    "src": "data/nba_rookie_measure_research.json:targets.fv.r3.qual.rho",
    "where": [
-    "nba#rookies (3Y, aXPM columns)"
+    "nba#rookies (3Y, aARKPM columns)"
    ]
   },
   {
    "id": "depth",
-   "pick": "pXPM",
+   "pick": "pARKPM",
    "g": "Backup watch / xGap",
    "also": [
     "xGap",
     "OVR"
    ],
-   "test": "next-season XPM RMSE, grade on pXPM against weighted seasons 1.301 (carried from Nov 27)",
+   "test": "next-season ARKPM RMSE, grade on pARKPM against weighted seasons 1.301 (carried from Nov 27)",
    "v": 1.185,
    "src": "scripts/research/arkmetrics_dec17/nba/results.json:carried.depth_grade_pxpm.after",
    "where": [
@@ -546,10 +546,10 @@
   },
   {
    "id": "award_odds",
-   "pick": "voter models on VORX / XPM / D-XPM, games left on the pXPM form",
+   "pick": "voter models on VORA / ARKPM / D-ARKPM, games left on the pARKPM form",
    "g": "Award odds",
    "also": [],
-   "test": "rest-of-season XPM RMSE of the games-left rate against the Nov 4 shrink 1.457 (carried from Nov 27)",
+   "test": "rest-of-season ARKPM RMSE of the games-left rate against the Nov 4 shrink 1.457 (carried from Nov 27)",
    "v": 1.3967,
    "src": "scripts/research/arkmetrics_dec17/nba/results.json:carried.award_left_rate_pxpm.after",
    "where": [
@@ -577,9 +577,9 @@
    "pick": "record and net rating (Rec, Off, Def on the ARK Ranking table; standings)",
    "g": "NBA rating",
    "also": [
-    "team VORX"
+    "team VORA"
    ],
-   "test": "no fitted metric: summed VORX reproduces win% at R2 .938; by rank, standings price the next game at 10.737 and SRS at 10.674, behind the ARK Ranking",
+   "test": "no fitted metric: summed VORA reproduces win% at R2 .938; by rank, standings price the next game at 10.737 and SRS at 10.674, behind the ARK Ranking",
    "v": 10.7365,
    "src": "data/rank_vs_public_research.json:nba.tables.lined.all.standings.mae",
    "where": [
@@ -633,7 +633,7 @@
   {
    "id": "team_future",
    "pick": "team OVR and value under contract",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "also": [
     "team builder verdict"
    ],
@@ -649,13 +649,13 @@
  "boards": [
   {
    "page": "arkboard-nba",
-   "tab": "VORX/XPM leaders",
+   "tab": "VORA/ARKPM leaders",
    "ctx": "D",
-   "sort": "XPM on the qualified default, VORX under 1,000 MP",
-   "lead": "the ranked number (VORX or XPM), then XPM, O-XPM, D-XPM, pXPM, Proj, 3Y, OVR",
+   "sort": "ARKPM on the qualified default, VORA under 1,000 MP",
+   "lead": "the ranked number (VORA or ARKPM), then ARKPM, O-ARKPM, D-ARKPM, pARKPM, Proj, 3Y, OVR",
    "verdict": "fixed",
    "file": "layouts/shortcodes/nbaxpm.html:181",
-   "note": "sort and lead were right; pXPM now carries its 80% range under it"
+   "note": "sort and lead were right; pARKPM now carries its 80% range under it"
   },
   {
    "page": "arkboard-nba",
@@ -672,7 +672,7 @@
    "tab": "overall",
    "ctx": "P",
    "sort": "OVR",
-   "lead": "OVR, then pXPM and the OVR inputs",
+   "lead": "OVR, then pARKPM and the OVR inputs",
    "verdict": "ok",
    "file": "layouts/shortcodes/ovr.html:1",
    "note": ""
@@ -681,7 +681,7 @@
    "page": "arkboard-nba",
    "tab": "projections",
    "ctx": "P",
-   "sort": "P50 VORX",
+   "sort": "P50 VORA",
    "lead": "percentile projections",
    "verdict": "ok",
    "file": "layouts/shortcodes/pctl.html:49",
@@ -691,8 +691,8 @@
    "page": "arkboard-nba",
    "tab": "rookies",
    "ctx": "D",
-   "sort": "VORX (XPM on the qualified view)",
-   "lead": "VORX, XPM, then pXPM, 3Y, aXPM, Proj",
+   "sort": "VORA (ARKPM on the qualified view)",
+   "lead": "VORA, ARKPM, then pARKPM, 3Y, aARKPM, Proj",
    "verdict": "ok",
    "file": "static/data/rookies/nba.json:key",
    "note": "key vorx, qkey xpm (scripts/rookies.py)"
@@ -702,7 +702,7 @@
    "tab": "next up",
    "ctx": "P",
    "sort": "EDGE",
-   "lead": "EDGE, BO%, signals, usage, MPG, XPM, pXPM, CEIL",
+   "lead": "EDGE, BO%, signals, usage, MPG, ARKPM, pARKPM, CEIL",
    "verdict": "ok",
    "file": "static/data/next-up/nba-tab.json:key",
    "note": ""
@@ -712,7 +712,7 @@
    "tab": "G League",
    "ctx": "P",
    "sort": "the view (NBA%)",
-   "lead": "NBA%, REG%, xVORX, xXPM, OVR after the box line",
+   "lead": "NBA%, REG%, xVORA, xARKPM, OVR after the box line",
    "verdict": "ok",
    "file": "layouts/shortcodes/gleague.html:96",
    "note": ""
@@ -741,18 +741,18 @@
    "page": "arkboard-nba",
    "tab": "charts",
    "ctx": "D",
-   "sort": "career XPM with pXPM dashed; scatter age x XPM",
-   "lead": "XPM",
+   "sort": "career ARKPM with pARKPM dashed; scatter age x ARKPM",
+   "lead": "ARKPM",
    "verdict": "fixed",
    "file": "scripts/charts_build.py:97",
-   "note": "the XPM line read \"expected plus-minus\"; it is Cross Plus-Minus (file refreshes on the next charts run)"
+   "note": "the ARKPM line read \"expected plus-minus\"; it is ARK Plus-Minus (file refreshes on the next charts run)"
   },
   {
    "page": "arkboard-nba",
    "tab": "ARKLIST",
    "ctx": "D",
-   "sort": "XPM as played",
-   "lead": "XPM",
+   "sort": "ARKPM as played",
+   "lead": "ARKPM",
    "verdict": "ok",
    "file": "layouts/shortcodes/arklist.html:1",
    "note": ""
@@ -762,17 +762,17 @@
    "tab": "depth chart",
    "ctx": "P",
    "sort": "depth order",
-   "lead": "pXPM grade",
+   "lead": "pARKPM grade",
    "verdict": "ok",
    "file": "layouts/shortcodes/depthchart.html:1",
-   "note": "grade = pXPM since Nov 27"
+   "note": "grade = pARKPM since Nov 27"
   },
   {
    "page": "arkboard-nba",
    "tab": "backup watch",
    "ctx": "P",
    "sort": "xGap",
-   "lead": "xGap, pXPM grades, OVR, St OVR",
+   "lead": "xGap, pARKPM grades, OVR, St OVR",
    "verdict": "ok",
    "file": "layouts/shortcodes/backupwatch.html:1",
    "note": ""
@@ -892,7 +892,7 @@
    "tab": "contract value",
    "ctx": "P",
    "sort": "Contract (surplus over the deal)",
-   "lead": "Contract, Surplus, xAAV, Proj, VORX, OVR",
+   "lead": "Contract, Surplus, xAAV, Proj, VORA, OVR",
    "verdict": "ok",
    "file": "layouts/shortcodes/nbasurplus.html:92",
    "note": ""
@@ -902,7 +902,7 @@
    "tab": "all-time players (peak seasons, careers)",
    "ctx": "D",
    "sort": "era-adjusted season value",
-   "lead": "SV / SVAR, then the unadjusted number",
+   "lead": "ARKSV / ARKSVAR, then the unadjusted number",
    "verdict": "ok",
    "file": "layouts/shortcodes/alltime.html:1",
    "note": ""
@@ -925,15 +925,15 @@
    "ctx": "follows the tab",
    "lead": "the view key after the player (gfxCols set in nbaxpm.html, ovr.html, rookies.html)",
    "verdict": "ok",
-   "note": "the new range under pXPM is dropped from the table card with the other sub-lines (.nbaxpm__od)"
+   "note": "the new range under pARKPM is dropped from the table card with the other sub-lines (.nbaxpm__od)"
   },
   {
    "builder": "player card (pcTiles block, gfx.js about line 2054)",
    "mode": "player",
    "ctx": "D or P by tab and sort",
-   "lead": "VORX first on a descriptive card; after the lead tiles on a predictive one",
+   "lead": "VORA first on a descriptive card; after the lead tiles on a predictive one",
    "verdict": "fixed",
-   "note": "VORX was put first on every NBA card, ahead of BO%, NBA% or the pXPM grade on next up, G League, depth and projections"
+   "note": "VORA was put first on every NBA card, ahead of BO%, NBA% or the pARKPM grade on next up, G League, depth and projections"
   },
   {
    "builder": "pcOvr / teamOvr",
@@ -947,7 +947,7 @@
    "builder": "buildChart",
    "mode": "chart",
    "ctx": "D",
-   "lead": "XPM, pXPM dashed",
+   "lead": "ARKPM, pARKPM dashed",
    "verdict": "ok",
    "note": "label fixed in charts_build.py"
   },
@@ -973,14 +973,14 @@
    "ctx": "",
    "lead": "",
    "verdict": "open",
-   "note": "the pXPM card needs glossary_gfx.py rerun to pick up the new lines; no new card module added"
+   "note": "the pARKPM card needs glossary_gfx.py rerun to pick up the new lines; no new card module added"
   }
  ],
  "tests": [
   {
    "key": "pxpm_3p_luck",
-   "what": "pXPM with three-point luck out of the offensive read",
-   "target": "next-season player XPM RMSE (guard: team net R2)",
+   "what": "pARKPM with three-point luck out of the offensive read",
+   "target": "next-season player ARKPM RMSE (guard: team net R2)",
    "split": "leave one season pair out, 15 pairs",
    "before": 1.2105,
    "after": 1.2031,
@@ -992,7 +992,7 @@
   },
   {
    "key": "pxpm_opp3_luck",
-   "what": "pXPM's defensive read with the opponents' three-point luck out of the team anchor",
+   "what": "pARKPM's defensive read with the opponents' three-point luck out of the team anchor",
    "target": "next-season team defense R2",
    "split": "leave one pair out, 9 pairs",
    "before": 0.4683,
@@ -1005,7 +1005,7 @@
   },
   {
    "key": "oxpm_usage_adj",
-   "what": "O-XPM's team adjustment handed out by usage",
+   "what": "O-ARKPM's team adjustment handed out by usage",
    "target": "next-season team offense R2",
    "split": "leave one pair out, 9 pairs",
    "before": 0.6454,
@@ -1018,8 +1018,8 @@
   },
   {
    "key": "pxpm_interval",
-   "what": "pXPM spread by sample against one spread",
-   "target": "Gaussian log loss of next-season XPM, 80% cover by band",
+   "what": "pARKPM spread by sample against one spread",
+   "target": "Gaussian log loss of next-season ARKPM, 80% cover by band",
    "split": "leave one pair out, 15 pairs",
    "before": 1.6633,
    "after": 1.6582,
@@ -1032,7 +1032,7 @@
   {
    "key": "nba_single_game",
    "what": "a single-game number: ridge box value anchored to the game margin",
-   "target": "r between mean game value and season XPM, against Game Score and plus-minus",
+   "target": "r between mean game value and season ARKPM, against Game Score and plus-minus",
    "split": "weights walk forward, 8 seasons",
    "before": 0.8533,
    "after": 0.9533,
@@ -1046,7 +1046,7 @@
  "retests": [
   {
    "key": "pxpm_3p_luck",
-   "t": "NBA pXPM: three-point luck out of the offensive read",
+   "t": "NBA pARKPM: three-point luck out of the offensive read",
    "was": "Dec 17: next-season player RMSE 1.2105 to 1.2031 (t -4.03, 14/15) at the picked lam .5, k 150, but team net R2 0.6745 to 0.6712, past the .003 guard; at lam .25 both held (post hoc)",
    "gate": "frozen at lam .25, k 300: player RMSE t <= -2 with the 2026-27 to 2027-28 pair in and team net R2 not lower by more than .003",
    "run_hint": "python3 scripts/research/arkmetrics_dec17/nba/tests.py /mnt/project-files T1",
@@ -1063,7 +1063,7 @@
   },
   {
    "key": "pxpm_opp3_luck",
-   "t": "NBA pXPM: the opponents' three-point luck out of the defensive read",
+   "t": "NBA pARKPM: the opponents' three-point luck out of the defensive read",
    "was": "Dec 17: the registered primary failed (next-season team defense R2 0.4683 to 0.4687, t 0.07); read after the fact the player RMSE went 1.2105 to 1.2045 (t -2.90, 13 of 15 pairs) with team net level",
    "gate": "player RMSE as the primary this time, lam picked leaving a pair out: t <= -2 with 2026-27 in, team defense and net R2 not lower",
    "run_hint": "python3 scripts/research/arkmetrics_dec17/nba/tests.py /mnt/project-files posthoc",
@@ -1080,9 +1080,9 @@
   },
   {
    "key": "oxpm_usage_adj",
-   "t": "NBA O-XPM: the team adjustment handed out by usage, or part of it kept",
+   "t": "NBA O-ARKPM: the team adjustment handed out by usage, or part of it kept",
    "was": "Dec 17: by usage next-season team offense R2 0.6454 to 0.6447 (t -1.23, 4/9); the blend with no adjustment reads 0.6581 (t 1.14, 4/9)",
-   "gate": "next-season team offense R2 above the live O-XPM, t >= 2 and 6 of the pairs, with 2026-27 in",
+   "gate": "next-season team offense R2 above the live O-ARKPM, t >= 2 and 6 of the pairs, with 2026-27 in",
    "run_hint": "python3 scripts/research/arkmetrics_dec17/nba/tests.py /mnt/project-files T3",
    "sp": [
     "NBA"
@@ -1098,7 +1098,7 @@
   {
    "key": "nba_single_game",
    "t": "NBA single-game number (a ridge box value anchored to the game margin) as a box score column",
-   "was": "Dec 17: its season mean tracks season XPM at r 0.9533 against 0.8533 for Game Score and 0.6288 for plus-minus (8 of 8 seasons); odd / even reliability at 20 games 0.7078 against 0.828; not built into a page",
+   "was": "Dec 17: its season mean tracks season ARKPM at r 0.9533 against 0.8533 for Game Score and 0.6288 for plus-minus (8 of 8 seasons); odd / even reliability at 20 games 0.7078 against 0.828; not built into a page",
    "gate": "ships with the first page that shows NBA game lines; the anchor weight is tested then (a part anchor may keep more of the reliability)",
    "run_hint": "python3 scripts/research/arkmetrics_dec17/nba/t5_game.py /mnt/project-files",
    "sp": [
@@ -1112,7 +1112,7 @@
   }
  ],
  "terms": {
-  "pXPM": {
+  "pARKPM": {
    "append_d": " The board shows an 80% range for next season under it."
   },
   "SNET": {
@@ -1121,33 +1121,33 @@
  },
  "bysport_links": [],
  "claude_md": [
-  "- pXPM range (Dec 17): `sxsd` on every XPM season row = the sd of next season's XPM around pXPM, sd^2 = c0 + c1 x K / (K + W), W = pXPM's weighted minutes (`pxpm_sd()` in nba_xpm.py, fit by hand in `scripts/nba_pxpm_interval.py --fit` -> `data/nba_pxpm_interval.json`; held out log loss 1.663 to 1.658, t -3.84, 14 of 15 pairs, 80% cover .80 / .80 / .82 by band where one spread gave .73 / .80 / .84). The board draws the 80% range under pXPM. `--test` belongs in the build gate.",
-  "- NBA audit of Dec 17 (`scripts/research/arkmetrics_dec17/nba/`, `prereg.md` first): three-point luck out of pXPM's offense passed on players (1.2105 to 1.2031, t -4.03) and failed its team guard; the opponents' three-point luck out of pD-XPM failed its team primary (player RMSE t -2.90 after the fact); O-XPM's adjustment by usage failed (retests `pxpm_3p_luck`, `pxpm_opp3_luck`, `oxpm_usage_adj`). A single-game value (ridge box value anchored to the margin) tracks season XPM at r .953 against .853 for Game Score and waits on a page with game lines (`nba_single_game`).",
-  "- NBA player cards: VORX leads a descriptive card and sits after the lead tiles on a predictive one (gfx.js, the NBA block of the player card)."
+  "- pARKPM range (Dec 17): `sxsd` on every ARKPM season row = the sd of next season's ARKPM around pARKPM, sd^2 = c0 + c1 x K / (K + W), W = pARKPM's weighted minutes (`pxpm_sd()` in nba_xpm.py, fit by hand in `scripts/nba_pxpm_interval.py --fit` -> `data/nba_pxpm_interval.json`; held out log loss 1.663 to 1.658, t -3.84, 14 of 15 pairs, 80% cover .80 / .80 / .82 by band where one spread gave .73 / .80 / .84). The board draws the 80% range under pARKPM. `--test` belongs in the build gate.",
+  "- NBA audit of Dec 17 (`scripts/research/arkmetrics_dec17/nba/`, `prereg.md` first): three-point luck out of pARKPM's offense passed on players (1.2105 to 1.2031, t -4.03) and failed its team guard; the opponents' three-point luck out of pD-ARKPM failed its team primary (player RMSE t -2.90 after the fact); O-ARKPM's adjustment by usage failed (retests `pxpm_3p_luck`, `pxpm_opp3_luck`, `oxpm_usage_adj`). A single-game value (ridge box value anchored to the margin) tracks season ARKPM at r .953 against .853 for Game Score and waits on a page with game lines (`nba_single_game`).",
+  "- NBA player cards: VORA leads a descriptive card and sits after the lead tiles on a predictive one (gfx.js, the NBA block of the player card)."
  ],
  "rules_md": [
-  "NBA contexts (Dec 17): season value VORX, season rate XPM (O-XPM / D-XPM by side), next season pXPM with its 80% range, three seasons 3Y, overall OVR, tonight the game model's own value, dollars Surplus / xAAV, team strength the ARK Ranking, team so far record and the adjusted unit ratings."
+  "NBA contexts (Dec 17): season value VORA, season rate ARKPM (O-ARKPM / D-ARKPM by side), next season pARKPM with its 80% range, three seasons 3Y, overall OVR, tonight the game model's own value, dollars Surplus / xAAV, team strength the ARK Ranking, team so far record and the adjusted unit ratings."
  ],
  "arklog": [
   "ARKLOG: part shipped \u00b7 log loss 1.663 to 1.658 \u00b7 t = -3.84"
  ],
  "outline": [
-  "I added an 80% range under pXPM on the NBA board. The spread around next season's XPM is 1.50 points for a player with 250 weighted minutes behind his number and 1.20 at 3,000, and held out it beat one spread for everyone (log loss 1.663 to 1.658, t = -3.84, 14 of 15 season pairs). One spread covered only 73% of the low-minute players inside its 80% range, and the new one covers 80%.",
-  "I tried taking three-point luck out of pXPM twice. On a player's own shooting the player error fell from 1.2105 to 1.2031 (t = -4.03), but the team test went from .6745 to .6712, which was past the guard I had set, so it did not ship. On the opponents' shooting, the team defense test I registered did not move (.4683 to .4687), although the player error fell to 1.2045 when I looked afterwards, so that one is registered to be tested again on the player error.",
-  "O-XPM still trails its own box blend on next season's team offense (.645 against .658), and handing the team adjustment out by usage made it slightly worse (.6454 to .6447).",
-  "A single-game version of XPM, a box score value moved so that a team's five add up to the game's margin, tracks a player's season XPM at r = .953, compared to .853 for Game Score and .629 for plus-minus, though it is less repeatable from game to game (.708 against .828 over 20 games). The site has no NBA box score page yet, so it is not shown anywhere.",
-  "On NBA player cards, VORX had been the first tile on every card, including the predictive ones. It now leads only the descriptive cards."
+  "I added an 80% range under pARKPM on the NBA board. The spread around next season's ARKPM is 1.50 points for a player with 250 weighted minutes behind his number and 1.20 at 3,000, and held out it beat one spread for everyone (log loss 1.663 to 1.658, t = -3.84, 14 of 15 season pairs). One spread covered only 73% of the low-minute players inside its 80% range, and the new one covers 80%.",
+  "I tried taking three-point luck out of pARKPM twice. On a player's own shooting the player error fell from 1.2105 to 1.2031 (t = -4.03), but the team test went from .6745 to .6712, which was past the guard I had set, so it did not ship. On the opponents' shooting, the team defense test I registered did not move (.4683 to .4687), although the player error fell to 1.2045 when I looked afterwards, so that one is registered to be tested again on the player error.",
+  "O-ARKPM still trails its own box blend on next season's team offense (.645 against .658), and handing the team adjustment out by usage made it slightly worse (.6454 to .6447).",
+  "A single-game version of ARKPM, a box score value moved so that a team's five add up to the game's margin, tracks a player's season ARKPM at r = .953, compared to .853 for Game Score and .629 for plus-minus, though it is less repeatable from game to game (.708 against .828 over 20 games). The site has no NBA box score page yet, so it is not shown anywhere.",
+  "On NBA player cards, VORA had been the first tile on every card, including the predictive ones. It now leads only the descriptive cards."
  ],
  "analogues": [
   {
-   "test": "pXPM interval by sample (T4)",
+   "test": "pARKPM interval by sample (T4)",
    "sports": [
     "CBB",
     "NHL",
     "NFL",
     "soccer"
    ],
-   "how": "the spread of next season around pXPM (CBB), pWAR a 60, pXP/60 and p/90 as c0 + c1 K / (K + weighted sample), scored on log loss against one spread and on 80% cover by sample band"
+   "how": "the spread of next season around pARKPM (CBB), pWAR a 60, pXP/60 and p/90 as c0 + c1 K / (K + weighted sample), scored on log loss against one spread and on 80% cover by sample band"
   },
   {
    "test": "shooting luck out of the predictive read (T1, T2)",
@@ -1156,14 +1156,14 @@
     "NHL",
     "soccer"
    ],
-   "how": "CBB pXPM with three-point and opponent three-point luck out; NHL pWAR with on-ice shooting and save percentage regressed (PDO); soccer p/90 with finishing over xG regressed. Register the player error and a team guard, and expect the two to pull apart"
+   "how": "CBB pARKPM with three-point and opponent three-point luck out; NHL pWAR with on-ice shooting and save percentage regressed (PDO); soccer p/90 with finishing over xG regressed. Register the player error and a team guard, and expect the two to pull apart"
   },
   {
    "test": "team adjustment by usage (T3)",
    "sports": [
     "CBB"
    ],
-   "how": "CBB rXPM hands its team adjustment out evenly; the same usage arm and the no-adjustment arm on next-season team offense"
+   "how": "CBB rARKPM hands its team adjustment out evenly; the same usage arm and the no-adjustment arm on next-season team offense"
   },
   {
    "test": "single-game value anchored to the margin (T5)",
@@ -1177,18 +1177,18 @@
  ],
  "rerun": [
   "python3 scripts/nba_xpm.py --current   (nba-xpm.yml does it): adds sxsd to static/data/nba-xpm/2027.json, which this branch left untouched to keep the merge clean",
-  "python3 scripts/charts_build.py nba   (process-refresh.yml does it daily): picks up the corrected XPM label",
-  "python3 scripts/library_glossary.py && python3 scripts/library_build.py && python3 scripts/glossary_gfx.py: research/library_adds/arkm_nba.json appends two lines to \"pXPM (predictive XPM)\"",
+  "python3 scripts/charts_build.py nba   (process-refresh.yml does it daily): picks up the corrected ARKPM label",
+  "python3 scripts/library_glossary.py && python3 scripts/library_build.py && python3 scripts/glossary_gfx.py: research/library_adds/arkm_nba.json appends two lines to \"pARKPM (predictive ARKPM)\"",
   "add to scripts/check_build.py: python3 scripts/nba_pxpm_interval.py --test",
   "python3 scripts/nba_pxpm_interval.py --fit /mnt/project-files   by hand after each season (needs the project files player table)",
-  "scripts/charts_build.py:239 (CBB) carries the same \"expected plus-minus\" label for XPM; left for the CBB owner"
+  "scripts/charts_build.py:239 (CBB) carries the same \"expected plus-minus\" label for ARKPM; left for the CBB owner"
  ],
  "for_noah": [
-  "Name for the single-game number: working label gXPM (game XPM). It would be the lead column of an NBA box score page if one is built.",
-  "Label for the pXPM range: the board shows it as a second line under pXPM with no label of its own, as Proj does.",
-  "XPM is half DPM, and databallr builds DPM with a prior from earlier seasons, so XPM is not strictly a season-only number. BPM alone is season-only and trails XPM on every test on file. Keep XPM as the descriptive pick, or show BPM-only as the strict season number: your call.",
-  "pXPM three-point luck at a quarter weight held both the player and the team number after the fact (1.2105 to about 1.204, team .6745 to .673). It is registered as a retest, not shipped.",
+  "Name for the single-game number: working label gARKPM (game ARKPM). It would be the lead column of an NBA box score page if one is built.",
+  "Label for the pARKPM range: the board shows it as a second line under pARKPM with no label of its own, as Proj does.",
+  "ARKPM is half DPM, and databallr builds DPM with a prior from earlier seasons, so ARKPM is not strictly a season-only number. BPM alone is season-only and trails ARKPM on every test on file. Keep ARKPM as the descriptive pick, or show BPM-only as the strict season number: your call.",
+  "pARKPM three-point luck at a quarter weight held both the player and the team number after the fact (1.2105 to about 1.204, team .6745 to .673). It is registered as a retest, not shipped.",
   "matchups ranks by MD (assignment difficulty). PAOE is the performance number and has no reliability test on file, since the source posts one season a year.",
-  "Proj on the pXPM prior (Nov 27 lead) is still open: better through mid-season, a tie late."
+  "Proj on the pARKPM prior (Nov 27 lead) is still open: better through mid-season, a tie late."
  ]
 }

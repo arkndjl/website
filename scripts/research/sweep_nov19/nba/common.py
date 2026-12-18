@@ -1,5 +1,5 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Shared pieces for the sweep tests: the XPM test's team-season frame, id crosswalks by name (scripts/names.py),
+"""Shared pieces for the sweep tests: the ARKPM test's team-season frame, id crosswalks by name (scripts/names.py),
 paired clustered t, Holm."""
 import csv, math, os, sys
 

@@ -18,7 +18,7 @@
     },
     {
      "fig": "ctx-nba",
-     "cap": "rXPM explains a season's team net rating at {nba_rxpm_d} and pXPM predicts the next season at {nba_pxpm_p}. On-court plus-minus explains {nba_pm_d} and predicts {nba_pm_p}."
+     "cap": "rARKPM explains a season's team net rating at {nba_rxpm_d} and pARKPM predicts the next season at {nba_pxpm_p}. On-court plus-minus explains {nba_pm_d} and predicts {nba_pm_p}."
     },
     {
      "fig": "ctx-nhl",
@@ -35,7 +35,7 @@
     },
     {
      "fig": "ctx-soccer",
-     "cap": "SVAR explains a season at {soc_svar_d}. The FotMob rating explains {soc_fm_d}."
+     "cap": "ARKSVAR explains a season at {soc_svar_d}. The FotMob rating explains {soc_fm_d}."
     },
     {
      "link": "g-most-predictive-and-most-descriptive-metric-by-sport",
@@ -49,21 +49,21 @@
    "title": "count_rate.txt",
    "blocks": [
     {
-     "p": "Both kinds of metrics get misused all the time. A rate metric like XPM measures how much impact a player has while he is on the floor. A cumulative metric like VORX measures how much value he actually added, so it counts how long he was on the floor too. Every sport on the site has one of each: VORX and XPM in the NBA, WAR and pXP/60 in the NFL, WAR and HPM in the NHL, GAR and GAR/90 in soccer, RAR and RWA in Counter-Strike."
+     "p": "Both kinds of metrics get misused all the time. A rate metric like ARKPM measures how much impact a player has while he is on the floor. A cumulative metric like VORA measures how much value he actually added, so it counts how long he was on the floor too. Every sport on the site has one of each: VORA and ARKPM in the NBA, WAR and pXP/60 in the NFL, WAR and ARKHPM in the NHL, GAR and GAR/90 in soccer, RAR and ARKRWA in Counter-Strike."
     },
     {
      "p": "Rate metrics matter more when small samples are what count: the playoffs, a career peak, a best season, a single great stretch. Cumulative metrics matter more over large samples: a regular season, a career. Ranking a regular season by a rate rewards players who barely played, and ranking a playoff run by a count rewards whoever played the most games."
     },
     {
      "fig": "cr-top",
-     "cap": "{cr_label}, top 10 by XPM with no minutes floor and top 10 by VORX. {cr_small_name}: {cr_small_xpm} XPM in {cr_small_mp} minutes."
+     "cap": "{cr_label}, top 10 by ARKPM with no minutes floor and top 10 by VORA. {cr_small_name}: {cr_small_xpm} ARKPM in {cr_small_mp} minutes."
     },
     {
      "fig": "cr-scatter",
-     "cap": "{cr_label}, every player's XPM by minutes."
+     "cap": "{cr_label}, every player's ARKPM by minutes."
     },
     {
-     "p": "A rate also needs time before it means anything. Box score XPM takes about {stab_xpm} games to be half signal, on-court plus-minus takes about {stab_pm}, and points per 48 minutes takes {stab_pts}. That is why the predictive versions of the rates shrink toward a prior by minutes and the boards show the sample beside the number."
+     "p": "A rate also needs time before it means anything. Box score ARKPM takes about {stab_xpm} games to be half signal, on-court plus-minus takes about {stab_pm}, and points per 48 minutes takes {stab_pts}. That is why the predictive versions of the rates shrink toward a prior by minutes and the boards show the sample beside the number."
     },
     {
      "fig": "cr-stab"

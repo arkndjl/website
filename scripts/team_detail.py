@@ -87,7 +87,7 @@ def players(sport):
             if (p.get('mp') or 0) >= 30:
                 tm = p['tm'].split('/')[-1]                 # a traded player's teams in order ("LAC/POR"): list him on his current one
                 by[NBA_BR.get(tm, tm)].append((p.get('vorx') or 0, [p['n'], p['pos'], p.get('txpm', p['xpm']), f"{p['g']} G, {p['mp']} min"]))
-        return 'XPM', _top(by)
+        return 'ARKPM', _top(by)
     if sport == 'nhl':
         for p in (_latest('nhl-war') or {}).get('players', []):
             note = f"{p['gp']} GP" + (f", {p['pts']} pts" if p.get('grp') != 'G' else (f", {p['gsax']:+.1f} GSAx" if p.get('gsax') is not None else ''))
@@ -97,15 +97,15 @@ def players(sport):
         ids = (_load(os.path.join(ROOT, 'data', 'soccer_logos.json')) or {}).get('espn', {})
         for p in (_latest('soccer-war') or {}).get('players', []):
             t = ids.get(p['team'])
-            if t and p.get('svar') is not None:            # a season list: SVAR, the season-only value (not GAR's three-season plus-minus)
+            if t and p.get('svar') is not None:            # a season list: ARKSVAR, the season-only value (not GAR's three-season plus-minus)
                 by[t].append((p['svar'], [p['n'], p['pos'], round(p['svar'], 2), f"{p['g']} G, {p['a']} A in {p['min']} min"]))
-        return 'SVAR', _top(by)
+        return 'ARKSVAR', _top(by)
     return '', {}
 
 
 # elite young talent: per sport, who counts as young and the metric they are ordered by
 YOUNG = {'cbb': ('FV', 'Fr/So by FV'), 'cfb': ('FV', 'Fr/So by FV'), 'nfl': ('WAR', 'age 24 and under by WAR'),
-         'nba': ('XPM', 'age 23 and under by VORX'), 'nhl': ('FV', 'drafted prospects by FV'), 'soccer': ('FV', 'under-22 by FV')}
+         'nba': ('ARKPM', 'age 23 and under by VORA'), 'nhl': ('FV', 'drafted prospects by FV'), 'soccer': ('FV', 'under-22 by FV')}
 
 
 def young(sport, n=3):

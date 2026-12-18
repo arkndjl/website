@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Research + fit: the rookie 3Y as XPM given he plays, the same change as scripts/nba_proj3y_play_research.py.
+"""Research + fit: the rookie 3Y as ARKPM given he plays, the same change as scripts/nba_proj3y_play_research.py.
 
-The rookie 3Y (scripts/nba_rookie_proj_research.py) is fit to seasons +1..+3 minutes-weighted XPM with 1,000 minutes
-of -2 added to every rookie. Here the target is the minutes-weighted XPM over those seasons for rookies with minutes
-in them, weighted by those minutes; same form (XPM, age, ln(1 + MP82)), same season-share grid, simulated partial
+The rookie 3Y (scripts/nba_rookie_proj_research.py) is fit to seasons +1..+3 minutes-weighted ARKPM with 1,000 minutes
+of -2 added to every rookie. Here the target is the minutes-weighted ARKPM over those seasons for rookies with minutes
+in them, weighted by those minutes; same form (ARKPM, age, ln(1 + MP82)), same season-share grid, simulated partial
 seasons and draws, leave one class out.
 
     python3 scripts/nba_rookie_proj_play_research.py [--write]   # --write: 'cp' per grid point in data/nba_rookie_proj_fit.json
 
-Test (stated before the run): actual = minutes-weighted XPM over seasons +1..+3, rookies with 1,000+ minutes there,
+Test (stated before the run): actual = minutes-weighted ARKPM over seasons +1..+3, rookies with 1,000+ minutes there,
 scores weighted by those minutes, classes 2010-2023. At every season share f:
     bias    mean (prediction - actual) within +/-.25 in each bin (below 0, 0-2, 2-4, 4+) of the new prediction and of
-            the board XPM; a bin with fewer than 30 rookies is reported and does not bind
+            the board ARKPM; a bin with fewer than 30 rookies is reported and does not bind
     rmse    no worse than the shrunk-target fit against the same actual (paired t <= 0, rookies as units)
 Result: passes at every f (season end RMSE 1.304 vs 1.509, t -5.7; bias -.09 below 0, +.06 at 0-2). The 2-4 bin
 holds 0-16 rookies and still runs .5 to 1.2 low (the shrunk fit 1.9 to 2.8 low).
@@ -35,11 +35,11 @@ BINS = ((-99, 0), (0, 2), (2, 4), (4, 99))
 
 
 def future(rows):
-    """(minutes, minutes-weighted XPM) over seasons +1..+3 for each row, as AR.load counts them"""
+    """(minutes, minutes-weighted ARKPM) over seasons +1..+3 for each row, as AR.load counts them"""
     F = {}
-    for f in os.listdir(AR.XPM):
+    for f in os.listdir(AR.ARKPM):
         if f.endswith('.json'):
-            F[int(f[:-5])] = {p['id']: p for p in json.load(open(os.path.join(AR.XPM, f)))['players']}
+            F[int(f[:-5])] = {p['id']: p for p in json.load(open(os.path.join(AR.ARKPM, f)))['players']}
     w, a = [], []
     for r in rows:
         fut = [F[r[0] + k].get(r[6]) for k in (1, 2, 3)]

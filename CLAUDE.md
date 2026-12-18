@@ -26,8 +26,8 @@
 
 ## OVR (pro players, 0-99; Nov 28)
 
-- The pro counterpart of FV: `scripts/ovr.py` reads each sport's most predictive rate (NBA pXPM, NHL pWAR a 60 on a full season by
-  F / D / G starter TOI, NFL pXP/60, soccer p/90 on a full season, tennis ARK log-odds by tour, CS2 RWA) and maps it on one
+- The pro counterpart of FV: `scripts/ovr.py` reads each sport's most predictive rate (NBA pARKPM, NHL pWAR a 60 on a full season by
+  F / D / G starter TOI, NFL pXP/60, soccer p/90 on a full season, tennis ARK log-odds by tour, CS2 ARKRWA) and maps it on one
   shared scale (below), floor 20
   (Noah, Nov 28: the line beat two slopes on next-season value, `topend.py`, NBA r .69 to .79; team OVR keeps two slopes). Anchors and weights in
   `data/ovr_fit.json` (`--fit`, from past seasons and `research/ovr_research.json`); rows in `data/ovr/<sport>.json`, board
@@ -42,7 +42,7 @@
   weights held out (`scripts/research/ovr_nov28/team.py`, NBA R2 .699, NHL .522).
 - Cards: `static/data/ovr/<sport>.json` (written by ovr.py) puts an OVR tile on pro player cards in a predictive context (`pcOvr` in gfx.js) and team
   OVR in the team card's line, with OVR beside each key player (`teamOvr`; ESPN short keys in its AL map).
-- OVR as a team-model input failed (NBA identical to pXPM, NHL t .92; `team.py --input`) and as an FV anchor (draft FV ranks
+- OVR as a team-model input failed (NBA identical to pARKPM, NHL t .92; `team.py --input`) and as an FV anchor (draft FV ranks
   third-season OVR below the pre-draft rank, t -3.94; `fv_anchor.py`): retests `ovr_team_input`, `ovr_fv_anchor`, `ovr_nhl_shrink_pwar`.
 - Scale (Noah, Nov 28): one scale for every league, set by rank and teams (`PER_TEAM`, `TEAMS`, `ASTAR`, `ASTEP` in ovr.py): the 4th-best
   player on an average team (rank 4 x teams; tennis 128, a Slam draw) is 80, rank 0.8 x teams (NBA 24) is 86, soft cap above 90 (`KNEE`);
@@ -69,7 +69,7 @@
   (`fyadj` in ovr.py, centred on the first-year average; retest `ovr_firstyear_fv_nhl` checks it with 2026-27).
 - Ties (Noah, Nov 28): equal OVR is ordered by this season's minutes / TOI (NHL against the group median), then the unrounded grade
   (`tiebreak()` in ovr.py, `sk` = the board's sort key). Minutes passed among tied pairs on next-season value (NBA t 3.61, NHL F 6.88, D
-  4.17, soccer 6.75); the current descriptive rate lost (NBA XPM t -6.70); NFL snaps t 1.88, so NFL ties go by the unrounded grade
+  4.17, soccer 6.75); the current descriptive rate lost (NBA ARKPM t -6.70); NFL snaps t 1.88, so NFL ties go by the unrounded grade
   (retest `ovr_tiebreak_nfl`).
 - Rookie GFX (Noah, Dec 8): no OVR on the rookies / first-year / next up table GFX; its slot after the ranked number holds playing time (NBA MP, NHL TOI, soccer Min, NFL snaps, first-year GP; `mk` in rookies.html). The page keeps its OVR column.
 - Placement (Noah, Nov 28): an OVR column on every pro player board after the lead metrics (`ovrjs.html` for JS boards, `ovrmap.html`
@@ -90,20 +90,20 @@
   `#applying-arkmetrics` ALIASed). Nothing on it is typed. A pick changes only through a held-out test; a new board or a changed default
   sort gets its row in `boards` in the same PR.
 - The sport passes: `scripts/research/arkmetrics_dec17/<sport>/` (`prereg.md` first, `results.json`, `handoff.json` = the audit of every
-  metric, context, board and card). Shipped: NBA pXPM's 80% range (`sxsd`, `pxpm_sd()` in nba_xpm.py, fit by hand in
-  `scripts/nba_pxpm_interval.py --fit`; log loss 1.663 to 1.658, t -3.84); CBB WAB and Q1 on the ranking and tournament tables
-  (`cbb_tourney.live`) and the returning tab led by Ret+In VORX (`rin`; next-season rating R2 .706 against .027 for Ret Min%); NFL XV/60
-  (`xv60` in nfl_rate.py, the descriptive rate: R2 .508 against .379 for rXP/60, t -5.39); CFB RB pSV/60 (`add_psv_rb`, K 300 carries, t
-  -9.73) and WAB (`scripts/cfb_wab.py`, season-only SRS, bubble = 12th-best FBS team); NHL pWAR's calibration reads forwards' relative
+  metric, context, board and card). Shipped: NBA pARKPM's 80% range (`sxsd`, `pxpm_sd()` in nba_xpm.py, fit by hand in
+  `scripts/nba_pxpm_interval.py --fit`; log loss 1.663 to 1.658, t -3.84); CBB ARK WAB and Q1 on the ranking and tournament tables
+  (`cbb_tourney.live`) and the returning tab led by Ret+In VORA (`rin`; next-season rating R2 .706 against .027 for Ret Min%); NFL ARKV/60
+  (`xv60` in nfl_rate.py, the descriptive rate: R2 .508 against .379 for rXP/60, t -5.39); CFB RB pARKSV/60 (`add_psv_rb`, K 300 carries, t
+  -9.73) and ARK WAB (`scripts/cfb_wab.py`, season-only SRS, bubble = 12th-best FBS team); NHL pWAR's calibration reads forwards' relative
   on-ice shot attempts and defencemen's game score (`XCOMPS` in nhl_players.py; skaters r .580 to .591, team R2 .388 to .406, so pWAR is
-  the predictive pick for a skater and a team, goalies stay on Marcel WAR); soccer keepers' SV on shots on target only (`gkt`, `kGkT`;
-  split-half r .064 to .102) with p/90, 1Y / 3Y and the public comparison refit on it; tennis SPW+ / RPW+ on the two sides of pPA and
-  rSPW+ / rRPW+ over 52 weeks (`Model.pside` / `rside`), ATP OVR = ARK + rPA + age (`tennis_par()` in ovr.py); CS2 sRWA beside RAR.
-- Failed or waiting (all in data/retests.json): NBA three-point luck in pXPM (passed on players, failed its team guard), O-XPM by usage,
+  the predictive pick for a skater and a team, goalies stay on Marcel WAR); soccer keepers' ARKSV on shots on target only (`gkt`, `kGkT`;
+  split-half r .064 to .102) with p/90, 1Y / 3Y and the public comparison refit on it; tennis SPW+ / RPW+ on the two sides of pARKPA and
+  rSPW+ / rRPW+ over 52 weeks (`Model.pside` / `rside`), ATP OVR = ARK + rARKPA + age (`tennis_par()` in ovr.py); CS2 sARKRWA beside RAR.
+- Failed or waiting (all in data/retests.json): NBA three-point luck in pARKPM (passed on players, failed its team guard), O-ARKPM by usage,
   a single-game value (passed, no page shows game lines yet); CBB game-BPM count against Game Score, the team shift by minutes a game
   (passed, waits on a rebuild of cbb_xpm_hist); NFL pXP/60 by component (t -1.92 on the board's rows, the fit script adopts `marcelC` by
-  itself at t <= -2), kicker rates; CFB position weights by repeat; NHL goalie terms; soccer SV by side, keeper memory and club change
-  in p/90; tennis PA by surface, WTA OVR inputs; pro CS2 on the ARK Rating's form (lost to season RWA, t -12.9).
+  itself at t <= -2), kicker rates; CFB position weights by repeat; NHL goalie terms; soccer ARKSV by side, keeper memory and club change
+  in p/90; tennis ARKPA by surface, WTA OVR inputs; pro CS2 on the ARK Rating's form (lost to season ARKRWA, t -12.9).
 - OVR after the audit (`scripts/research/arkmetrics_dec17/ovr/`, `prereg.md` first): every group kept its inputs with weights refit on the
   changed metrics (`refit.py --ship`, then `ovr.py --fit`). The rounds rerun from the start picked other forms; only soccer's passed the
   gate against the kept form and its p did not survive Holm over the five groups (retest `ovr_inputs_dec17`). The Nov 28 and Nov 30 OVR
@@ -271,15 +271,15 @@
 
 - `scripts/lz_daily.mjs` cuts `data/lz_daily.json` from data/esea.json (esea.yml reruns it; nothing fetched): his PUGs and the ESEA
   maps he played by ET day (a day runs to 6 AM), last 14 days played. Unlike the 1NT pages and the caster hub, his own recap counts
-  pugs. Each day: six numbers (RWA, Rating, K/D, ADR, HS%, KPR) against his 20 games before the day (point in time, `base` / `vs`,
+  pugs. Each day: six numbers (ARKRWA, Rating, K/D, ADR, HS%, KPR) against his 20 games before the day (point in time, `base` / `vs`,
   z in standard errors), FACEIT elo change from `pugs.trend` (FACEIT icon, never stars), Role+ and the plus stats on the day's rounds
   (`plusOf()`, the same formulas as `plus()` in fetch_esea.mjs on `plusBase.B` / `.S`; keep the two equal; no Clutch+ on a pug day, pug rows carry no clutch kills), chips (ace, 4K, 3K, opening
-  duels, clutches, team MVPs, best game), RWA by game against the baseline, the day by map. Descriptive, no gate.
+  duels, clutches, team MVPs, best game), ARKRWA by game against the baseline, the day by map. Descriptive, no gate.
   `node scripts/lz_daily.mjs --test` after a change.
 - League and PUGs apart (Noah, Nov 30): never one record for the day. Each league series is one result with the ESEA mark
   (`static/img/1nt/esea-mark.svg`, the league's own logo in its green #0E9648; `partials/esea/lgmark.html`, chips `esea/lzrec.html`), the PUG record
   beside it ("W 2-1" and "pugs 0-1"); `lg` / `pug` on each day hold each kind's line against his games of that kind before. The table and
-  the card group league maps and PUGs under their own lines, and league columns on the RWA chart are tinted with the mark under them.
+  the card group league maps and PUGs under their own lines, and league columns on the ARKRWA chart are tinted with the mark under them.
 - Page: `esea part="daily"` in layouts/shortcodes/esea.html (`lzd__` styles). GFX: `buildDaily` in gfx.js (mode `lz-daily`, 4:5),
   drawn from the day's own JSON on the button. A new stat = a field in lz_daily.mjs, a cell on the page and on the card.
 
@@ -311,12 +311,12 @@
 - `scripts/esea_accolades.py` -> `data/esea_accolades.json` (esea.yml after milestones; `--test`), drawn by `layouts/shortcodes/n1acc.html`
   (trophy case shelf, player awards, league finishes, cups) with pixel trophies `layouts/partials/px/trophy.html`. Nothing typed: finishes,
   playoffs and division ranks from data/esea_milestones.json, cups from the FACEIT history under the 1NT name, prize money from FACEIT's
-  Season Finals table. A player honor = top 10 or top 10% of the division pool on RWA, ARK, ADR, K/D, KPR or HS%. MVP counts live in the
+  Season Finals table. A player honor = top 10 or top 10% of the division pool on ARKRWA, ARK, ADR, K/D, KPR or HS%. MVP counts live in the
   MVP tracker, not here. The playoff seed = the final regular-season standing (Seed column, shelf cups).
 - MVP tracker (1NT > accolades, one tab with the trophy case since Dec 1, Noah; old `#mvps` ALIASed): `mapLog` in data/esea.json (fetch_esea.mjs: every official 1NT map from the history file and
-  this season, map MVP and each player's [name, RWA, ARK, rounds], `smvp` from `scripts/series_mvp.mjs` on 2+ map series) ->
+  this season, map MVP and each player's [name, ARKRWA, ARK, rounds], `smvp` from `scripts/series_mvp.mjs` on 2+ map series) ->
   `scripts/esea_mvps.py` -> `data/esea_mvps.json` -> `layouts/shortcodes/n1mvp.html` (mvp_count.exe, mvp_tracker.exe; player_form.exe
-  on the history tab: RWA and ARK map by map, 10-map rolling line by rounds). Map MVPs and series MVPs are separate awards, never summed.
+  on the history tab: ARKRWA and ARK map by map, 10-map rolling line by rounds). Map MVPs and series MVPs are separate awards, never summed.
 
 ## 1NT next events (1NT > next events, /1nt/#next-events; Noah, Nov 30)
 
@@ -334,7 +334,7 @@
 
 ## 1NT game model (preview win chance, league pricer, bracket odds; Nov 30)
 
-- Map chance = sig(.316 x FACEIT logit + 14.2 x RWA gap) in `scripts/fetch_esea.mjs` (`RWA_W`), a Bo3 compounded, then the series
+- Map chance = sig(.316 x FACEIT logit + 14.2 x ARKRWA gap) in `scripts/fetch_esea.mjs` (`RWA_W`), a Bo3 compounded, then the series
   shrink (Noah's call, Nov 30): series logit x c, c read from `data/esea_game_research.json` temperature.bo3.c_now (`SERIES_T`,
   `seriesT()`; preview, `quote()` and so the bracket sim). Held Main series said at 80%+ won 79% of 70; the out-of-sample fit missed
   the gate in Main (t -0.34), retest `esea_series_shrink`.
@@ -356,28 +356,28 @@
   loss takes, each target's odds and series wins, win / lose this series, the finish split, the Season Finals prizes, all read from
   `bracket.odds.po`, `bracket.gfx` and `format`; a new stakes number = a field in the button's JSON and a block on the card.
 
-## RWA and ARK Rating (ESEA; Noah's question, Nov 30)
+## ARKRWA and ARK Rating (ESEA; Noah's question, Nov 30)
 
 - Which leads (`scripts/research/rwa_ark_nov30/`, `prereg.md` first -> `data/rwa_ark_research.json`): ARK Rating leads every
   descriptive 1NT and LAURSEN_111 surface (box scores, daily recap and its card, the MVP tracker's columns, form charts, season tables
-  and cards, milestones; one map R2 .91 against .51, season round share r .959 against .809), RWA leads every forecast (preview,
-  scouting, team RWA, league pricer, caster matchup; next match log loss .6021 against .6564, next season r .679 against .630).
-  The pro CS2 board has only RWA. A new 1NT table or card picks its lead column by this rule; `headSeason` in data/esea_rwa.json.
+  and cards, milestones; one map R2 .91 against .51, season round share r .959 against .809), ARKRWA leads every forecast (preview,
+  scouting, team ARKRWA, league pricer, caster matchup; next match log loss .6021 against .6564, next season r .679 against .630).
+  The pro CS2 board has only ARKRWA. A new 1NT table or card picks its lead column by this rule; `headSeason` in data/esea_rwa.json.
   Noah's call (Nov 30): ARK Rating is the default and the headline number on every table and card, the match day card and the
-  caster hub included (ARK first, RWA right after it, smaller on a card), and picks every award (map MVP, series MVP:
-  `scripts/series_mvp.mjs`, the map sort in fetch_esea.mjs). RWA is always shown beside it as the support number and drives the
-  forecasts as a model input (win chance, team RWA), never as the headline of a player row.
-- RWA form (shipped Nov 30, taken down Dec 1): each stat shrunk on its own (`s` .25), 32 opponent passes (`it`) and the match
+  caster hub included (ARK first, ARKRWA right after it, smaller on a card), and picks every award (map MVP, series MVP:
+  `scripts/series_mvp.mjs`, the map sort in fetch_esea.mjs). ARKRWA is always shown beside it as the support number and drives the
+  forecasts as a model input (win chance, team ARKRWA), never as the headline of a player row.
+- ARKRWA form (shipped Nov 30, taken down Dec 1): each stat shrunk on its own (`s` .25), 32 opponent passes (`it`) and the match
   gap x n / (n + `unc` 100) passed held out (.6021 to .5886, t -3.76) and then failed the registered confirm on matches after
   every fit (`confirm.py`: 335 season 59 matches .6448 to .6498, t 1.17; the page's forward log .6067 to .6235, t 2.47). The
   form before it stands: one shrink k 15, preview slope 14.2, Bo3 shrink c .536. The code paths stay behind the settings
   (`s`, `it`, `unc`, `slope` in data/esea_rwa_fit.json, written only by `ship.py`); retest `esea_rwa_form_s60`. The league
   archive is added to, never replaced: a fresh pull dropped 2,644 earlier matches, so new matches are merged in by id.
-- ARK Rating keeps its weights: refits on team sums passed on the held map and failed as RWA row values (t 2.46); the credit split
-  inside a five waits on round data from demos (retest `esea_ark_weights_split`). Failed RWA settings: retest `esea_rwa_settings`.
-- Pro CS2 RWA (`cross_cs2.py`): 32 opponent passes shipped Dec 1 (`"it": 32` in `DEF` of scripts/cs2_players.py; the rating's own
+- ARK Rating keeps its weights: refits on team sums passed on the held map and failed as ARKRWA row values (t 2.46); the credit split
+  inside a five waits on round data from demos (retest `esea_ark_weights_split`). Failed ARKRWA settings: retest `esea_rwa_settings`.
+- Pro CS2 ARKRWA (`cross_cs2.py`): 32 opponent passes shipped Dec 1 (`"it": 32` in `DEF` of scripts/cs2_players.py; the rating's own
   test t -6.62, the series model check `cross_cs2_game.py` all series log loss .5946 to .5905, top 50 .6486 to .6478); the
-  stat-by-stat and match shrinks failed on tune (retest `cs2_rwa_stab_unc`). RWA beside the world rating passed on NA (t -4.79) and needs every
+  stat-by-stat and match shrinks failed on tune (retest `cs2_rwa_stab_unc`). ARKRWA beside the world rating passed on NA (t -4.79) and needs every
   region's box lines to ship (retest `arkrank_rwa_input`).
 
 ## ARKRANK world (1NT's world rank, CS2 Tiers 5 and 6; Nov 30)
@@ -428,7 +428,7 @@
   mode `cs2-team`, `data-gfx-tk`. The 1NT page has the same button beside the season GFX and in the preview (key `1nt`); the
   old pick/ban teamGFX is gone. Card: rank plaque (world rank when the pack has one, else ARK rank), tiles, trend (1NT world rank by week, else series win
   share by month) and last ten, trophy case (pixel cups by event tier: S gold, A platinum, B lilac, else teal; medals and arrows for ESEA playoff runs
-  and promotions), finishes, accolades, roster (RWA, or FACEIT elo / level with the px-faceit10 badge, never stars), roster
+  and promotions), finishes, accolades, roster (ARKRWA, or FACEIT elo / level with the px-faceit10 badge, never stars), roster
   moves, map pool, results, upcoming. A roster flag is the player board's, else bo3.gg's player directory (`nat_of`). Every rank on the card and dropdown is the world rank, pro teams too, never Valve's (Noah, Nov 30). A new box = a list in the pack and a `tbCol` in buildCsTeam and a `box()` in the partial.
 - Data: `scripts/cs2_teamcards.py` -> `static/data/cs2teams/<0-f>.json` (shard = the key's character codes summed, mod 16;
   the same in gfx.js `csShard` and the partial) and `data/cs2_teamcards.json`; cs2.yml reruns it after a `--pull` of bo3.gg's
@@ -726,25 +726,25 @@
   `research/library_adds*.json` reads one with `{@data/file.json:dotted.key|format}`, formats in `_FMT`), and
   `.github/workflows/process-refresh.yml` reruns the scripts after every board/refit workflow (Noah, Nov 19: always auto-refresh).
 - Public metrics (Noah, Nov 29): a value metric's card shows it against the public metrics of its kind on the same held-out
-  test (D-XPM against D-BPM and D-DPM: `scripts/nba_side_research.py` -> `data/nba_side_research.json`, `versus()` in
+  test (D-ARKPM against D-BPM and D-DPM: `scripts/nba_side_research.py` -> `data/nba_side_research.json`, `versus()` in
   `scripts/gfx_terms/value_bk.py`), reported as it comes out. Where ours trails, it is worked on until it leads, and where it
-  leads, the margin is worked on; every change still ships only through its held-out gate. NBA XPM: a row with no DPM line and
+  leads, the margin is worked on; every change still ships only through its held-out gate. NBA ARKPM: a row with no DPM line and
   under 500 minutes is BPM shrunk toward the low-minute mean by 250 minutes (`nodpm()` in nba_xpm.py; team net R2 .640 to .663);
-  a weight by side failed (retest `xpm_side_weights`). D-XPM takes .4 x z(minutes a game) x MP / (MP + 250) before the team
+  a weight by side failed (retest `xpm_side_weights`). D-ARKPM takes .4 x z(minutes a game) x MP / (MP + 250) before the team
   adjustment (`role_d()` in nba_xpm.py, `scripts/research/dxpm_nov30/round4.py`: team defense R2 .411 to .448, net .668 to .676; half the
-  fitted size, retest `xpm_role_d`); on-off by side and box terms failed, nothing passed for offense (`xpm_onoff_side`). pXPM's defensive side reads the board's D-XPM (`dboard()` in nba_xpm.py,
-  round5 / round6: pD-XPM .423 to .468, pXPM .657 to .674; retest `pxpm_d_board`); college pXPM by side leads every public half
-  (`scripts/cbb_pside_research.py`). A changed pXPM goes to the models that read it the same day: OVR refit on it (`scripts/research/dxpm_nov30/ovr_refit.py`,
+  fitted size, retest `xpm_role_d`); on-off by side and box terms failed, nothing passed for offense (`xpm_onoff_side`). pARKPM's defensive side reads the board's D-ARKPM (`dboard()` in nba_xpm.py,
+  round5 / round6: pD-ARKPM .423 to .468, pARKPM .657 to .674; retest `pxpm_d_board`); college pARKPM by side leads every public half
+  (`scripts/cbb_pside_research.py`). A changed pARKPM goes to the models that read it the same day: OVR refit on it (`scripts/research/dxpm_nov30/ovr_refit.py`,
   value r .798 to .807, t 8.69; six inputs kept, retest `ovr_role_after_dxpm`), the backup watch grade line refit (`data/backup_age.json`), and the award
-  draw takes the team adjustment off pXPM before adding it back (`tad_` in awards.py). The DPOY voter model missed its gate on the new
-  D-XPM (gain over D-XPM alone .72 to .44, t 1.45) and stays up on the refit weights on Noah's call (Nov 30; `CALL` in awards_research.py,
+  draw takes the team adjustment off pARKPM before adding it back (`tad_` in awards.py). The DPOY voter model missed its gate on the new
+  D-ARKPM (gain over D-ARKPM alone .72 to .44, t 1.45) and stays up on the refit weights on Noah's call (Nov 30; `CALL` in awards_research.py,
   retest `awards_dpoy_after_dxpm`). Soccer GAR a 90 against market value, on-pitch xGD, G+A and npxG+xA a 90:
   `scripts/soccer_public_research.py` -> `data/soccer_public_research.json` (rerun by hand after a season). NHL WAR against points and goals a 60:
   `scripts/nhl_public_research.py` -> `data/nhl_public_research.json` (same season on the WAR card, next season in its note). College WAR against the PFSN grade,
   same season only: `scripts/cfb_public_research.py` -> `data/cfb_public_research.json`. Basketball's shrink and minutes term tried on soccer GAR and NHL WAR / pWAR
-  (`scripts/research/public_nov30/`): soccer minutes an appearance passed but waits on GAR's own fit (retest `soccer_gar_role`), NHL failed (`nhl_war_role`). CBB XPM (`scripts/cbb_side_research.py` -> `data/cbb_side_research.json`): every board row carries 100
+  (`scripts/research/public_nov30/`): soccer minutes an appearance passed but waits on GAR's own fit (retest `soccer_gar_role`), NHL failed (`nhl_war_role`). CBB ARKPM (`scripts/cbb_side_research.py` -> `data/cbb_side_research.json`): every board row carries 100
   minutes of the low-minute mean a side (`rxpm_stab` in cbb_xpm.py; next-season team offense R2 .516 to .547, defense .521 to .553);
-  VORX and the fitted models read the unshrunk number (`xpm0`, cbb_xpm_hist.py untouched).
+  VORA and the fitted models read the unshrunk number (`xpm0`, cbb_xpm_hist.py untouched).
 - Glossary GFX cards (Noah, Nov 29: every metric and term has an entry and a card with a chart): every term window has a GFX
   card button (`assets/js/gfx.js` buildTerm, link `arkndjl.net/process#g-<term>`). `data/glossary_gfx.json` is written by
   `scripts/glossary_gfx.py` (rerun after a season file or refit; it prints any term with no explainer, which should be none):
@@ -755,7 +755,7 @@
   the term exactly as in `data/library.json`. Every number on a card is read from a file at build time, never typed; test numbers
   come from backtest files only, reported as they are even when ours does not win. A metric a board shows with its own formula
   gets its own entry (`research/library_adds/<section>.json`: add / append / replace) and its hover in `data/terms.json` points
-  at it (O-XPM and D-XPM no longer share the XPM entry). Render check: `node scripts/gfx_terms/render.mjs <outdir> ["term" ...]
+  at it (O-ARKPM and D-ARKPM no longer share the ARKPM entry). Render check: `node scripts/gfx_terms/render.mjs <outdir> ["term" ...]
   [--wide]`, then look at the PNGs.
 - Data Sources tab: `{{< datasources >}}` reads `data/data_sources.json`. A new fetcher that pulls from a new outside
   source adds the source there (name, link, what the site takes from it).
@@ -812,7 +812,7 @@
 - One popover, one dictionary: `assets/js/terms.js` (loaded in the footer on every page) reads `data/terms.json` and shows what
   a label stands for, one plain line on what it is, the header's own `title` note, and a link to its Process glossary entry.
   Hover or focus on desktop, tap on phones. Never write a per-page tooltip or a second glossary of labels.
-- It finds terms by itself: any `<th>` whose text is a key (case-insensitive; "XPM NOW" falls back to the one known word),
+- It finds terms by itself: any `<th>` whose text is a key (case-insensitive; "ARKPM NOW" falls back to the one known word),
   any element with `data-term="KEY"`, metric chips (`.cfb__chip` with a title), and known site metrics in running text inside `.tick__g`, `.nws__main` or `[data-terms]`
   (keys with `"inline": true`).
 - A new column label or metric: add it to `data/terms.json` `terms` (`n` stands for, `d` one short sentence in Noah's voice, then
@@ -862,7 +862,7 @@
   from the files the boards read (nothing fit, nothing typed); process-refresh.yml reruns it once a day a sport (`--stale`),
   cs2.yml builds CS2 (it needs numpy and the rating code); `--test` in the build gate. A new metric = a line in that sport's
   `M` and a value in its reader; `u` is the unit group (two metrics in one group share an axis, else the second takes the
-  right axis), `pair` names a metric's projection (XPM / pXPM, WAR / pWAR, GAR/90 / p/90), the default second line.
+  right axis), `pair` names a metric's projection (ARKPM / pARKPM, WAR / pWAR, GAR/90 / p/90), the default second line.
   The qualified line is each board's own. Hockey, soccer and tennis prospects have no charts tab yet.
 
 ## Site search
@@ -922,7 +922,7 @@
   CALL, ASCENDING, HOLDING, REBUILD from the projected rank over three seasons (college roster chain y1-y3, pro value under contract
   seasons 0-2) against the league's top seed group (`LINES`: CFB 12, CBB 16, pros 8) and the bottom third. A label on tested
   projections, no gate; Process entry "team verdict" (`_tv_body` in library_glossary.py). `--test` after a change.
-- CBB development curve (`dev.py` -> `data/team_years_dev.json`, class, age, level, minutes) shows pXPM by season; it is not in the
+- CBB development curve (`dev.py` -> `data/team_years_dev.json`, class, age, level, minutes) shows pARKPM by season; it is not in the
   team chain (failed there next season) and CFB has none yet: both in data/retests.json.
 
 ## Recruit GFX card and MOVES strip

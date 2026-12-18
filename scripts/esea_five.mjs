@@ -5,7 +5,7 @@
 //   live      top 5 by the team's league maps in the prior 90 days, last 30 double, equal weights
 //   expected  top 7 by the same counts, weighted by share
 //   sharp     top 7 by same-season maps, the team's latest map x3, weighted by share (under 5 players: expected)
-// Held S58-S59 on the RWA gap (n 2,066, by match day): expected vs live -.0029 (t -2.7), sharp vs expected
+// Held S58-S59 on the ARKRWA gap (n 2,066, by match day): expected vs live -.0029 (t -2.7), sharp vs expected
 // -.0062 (t -3.2); the five who actually played still beats sharp by .012, which no preview can have.
 //   node scripts/esea_five.mjs --test      # self-test on a toy history
 //   node scripts/esea_five.mjs --parity N  # the last N archive matches as JSON (fives, weighted player Elo gap)

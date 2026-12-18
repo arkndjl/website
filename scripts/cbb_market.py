@@ -12,7 +12,7 @@ NIL, per player (CFB definitions, Noah):
         preseason value^k. The index uses only what was known before the season (last season's college value, else
         the freshman projection from recruiting rank; FV). Frozen per season on first run (scripts/data/cbb_ynil.json).
   xNIL  what he is worth on the open market now: on-field value (college value this season = minutes share x BPM over
-        -3, plus a x NBA value at his FV, the XPM over replacement (-1.4, VORX) at the board's cuts) at his market's price; each level's
+        -3, plus a x NBA value at his FV, the ARKPM over replacement (-1.4, VORA) at the board's cuts) at his market's price; each level's
         pool is its programs' total yNIL; a player at a higher level's rotation standard is priced in that market.
   zNIL  xNIL - yNIL.
   k and a are chosen by fit to On3's valuations (log RMSE; On3 values only the top ~60 players, so a diagnostic).
@@ -48,7 +48,7 @@ OUT = os.path.join(ROOT, 'data', 'cbb_market.json')
 BUILD = os.path.join(ROOT, 'static', 'data', 'cbb-builder.json')
 HM = LEVELS['HM']
 ROSTER = 15            # men's basketball roster limit (House settlement, 2025-26 on)
-NBA_REPL = VORX_REP    # replacement XPM, the VORX line
+NBA_REPL = VORX_REP    # replacement ARKPM, the VORA line
 FLOOR = 0.3            # value floor: a 10% minutes player at BPM 0 (depth is worth something)
 LEVEL_FIT = os.environ.get('CBB_NIL_LEVEL', '0') == '1'   # off: the level is the reported budgets (data/nil_budgets.json), not On3's tail
 SOFT = 0.25            # the NIL budget is a soft target: P(over) cost rises over 25% of budget (as the CFB builder)
@@ -97,10 +97,10 @@ def xpm_of(fv, cuts):
 
 
 def px_next(p):
-    """what he projects to be next season, the level Transfer%, landing and the team builder read: pXPM after this
+    """what he projects to be next season, the level Transfer%, landing and the team builder read: pARKPM after this
     season (the board's pxn, scripts/cbb_live.py pxn_of: the form those fits were trained on, cbb_market_fit.rate), else
-    his frozen pXPM (the same form through last season), else xXPM. None when the row has none of the three.
-    scripts/research/ctx_nov27/cbb: served xXPM, which is mostly raw XPM by March, the held-out Transfer% log loss was
+    his frozen pARKPM (the same form through last season), else xARKPM. None when the row has none of the three.
+    scripts/research/ctx_nov27/cbb: served xARKPM, which is mostly raw ARKPM by March, the held-out Transfer% log loss was
     .8988 against .8862 on this form (t 6.4) and the builder's next-season RMSE 2.570 against 2.443 (11/11 pairs)"""
     for k in ('pxn', 'pxpm', 'xbpm'):
         if p.get(k) is not None:
@@ -550,8 +550,8 @@ def main():
     dev = fit['dev']
 
     def nxt(p, to=None):
-        """next-season value: pXPM after this season (px_next; fit to next season, so the class step is inside it), and
-        for a row with neither pXPM, xXPM + the NIL-era change by class. No level step for a transfer: Barttorvik's BPM
+        """next-season value: pARKPM after this season (px_next; fit to next season, so the class step is inside it), and
+        for a row with neither pARKPM, xARKPM + the NIL-era change by class. No level step for a transfer: Barttorvik's BPM
         is schedule-adjusted and credits team strength (movers gain ~1.0 BPM per 10 points of SRS stepped up, fit 'step'),
         so a step would count the new team's strength twice in the rotation sum"""
         if p.get('pxn') is not None or p.get('pxpm') is not None:

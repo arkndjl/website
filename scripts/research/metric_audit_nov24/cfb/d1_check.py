@@ -1,4 +1,4 @@
-"""D1 follow-up: full-sample refit weights, XV vs D1 paired, D1 weights on the predict test (not a new candidate)."""
+"""D1 follow-up: full-sample refit weights, ARKV vs D1 paired, D1 weights on the predict test (not a new candidate)."""
 import json, os, numpy as np, harness as H
 line = lambda y, t: np.array([sum(H.CWAR_V[H.g_(p)] * e for p, tt, e in H.PARTS[(y, 7)] if tt == t)])
 o1, sq1 = H.describe(H.M['pfn_z'], 7, H.YEARS, by_pos=True, lam=1.0, extra=line)

@@ -94,36 +94,36 @@ export const subOf = (g, rank, spot) => g === 'WR' ? (rank < 2 ? 'WR' : 'SWR') :
   : g === 'OL' ? (!spot ? null : /T$/.test(spot) ? 'OT' : 'IOL') : g;
 const subV = (g, rank, spot) => CWAR_SUB_V[subOf(g, rank, spot)] ?? CWAR_V[g];
 export const CWAR_QB_OWN = 1.25;
-// XV: college WAR (same lines, win rate and QB split) with quality measured by what tracks winning, in place of PFN's
+// ARKV: college WAR (same lines, win rate and QB split) with quality measured by what tracks winning, in place of PFN's
 // all-in-one score alone (and of badges and FV, which only exist this season). quality = XV_W x score z + the sum of
 // XV_C x each part's z (points of margin a game per SD, full-time starter), z on the position's starter pool (the top
 // STARTERS x teams by score), capped at 3 SD, a missing part at the pool's mean. Parts are rates up = good
 // (xvParts). Fit on 2024-25 team SRS (ridge on the parts, a part dropped if its sign runs against football), backtest
 // scripts/cfb_xv_backtest.py -> data/cfb_xv_backtest.json. On held-out seasons (2025 fit -> 2024, 2024 -> 2025,
-// 2024-25 -> 2026 so far) team XV tracks margin at r .877 a season on average, against .856 for season AV as shipped
+// 2024-25 -> 2026 so far) team ARKV tracks margin at r .877 a season on average, against .856 for season AV as shipped
 // (whose weights were fit on two of those three seasons) and .844 refit the same way; win% .73 against .67-.68, and
 // defense against points prevented .73 against .67-.69. It is ahead in every season held out, and on the seven
 // positions graded since 2019 (each of 2019 and 2021-25 held out) by .003 to .036. It gains where grades miss
 // margin: an SD of quality is worth, in points a game, OL .46 (season AV .17), DT .75 (.23), LB 1.10 (.40), TE .45
 // (.28); DT value comes almost all from splash plays a snap, LB from passer rating allowed and pressures, OL from
 // run blocking and pressure rate allowed. It describes this season's winning better but does not predict next
-// season better (returning players' XV against season AV, R^2 .418 vs .387 in 2025, .387 vs .397 in 2026), so the
-// models that project (team builder, xNIL, game model) stay on AV and WAR. A WAR on XV's quality as the projection
+// season better (returning players' ARKV against season AV, R^2 .418 vs .387 in 2025, .387 vs .397 in 2026), so the
+// models that project (team builder, xNIL, game model) stay on AV and WAR. A WAR on ARKV's quality as the projection
 // measure (2026-10-16) failed too: returning players' WAR at their new team plus last season's SRS, fit on the other
 // seasons, predicts next season's SRS at out-of-sample R^2 .465 vs .457 for WAR (2025-26, all ten positions; paired
 // t 1.3) and .461 vs .462 over 2021-26 on the seven positions graded since 2019 (t -.3). Regressing quality to the
 // mean by snap share (k .5, 1) lowered both; a prior season at .3-.6 weight added .001 (ten) and .003-.006 (seven,
-// to WAR as much as XV); a 50/50 blend fell between; weights fit to next season directly did worse (.42)
-// As a player projection input it fails too: a player's XV quality repeats worse than his PFN grade (next season's
-// score z from this season's XV quality vs score z: DT r .38 vs .56, LB .29 vs .45, OL .48 vs .53), and this season's
-// grade predicts next season's XV quality as well or better. Two of its parts do predict NFL careers beyond production
+// to WAR as much as ARKV); a 50/50 blend fell between; weights fit to next season directly did worse (.42)
+// As a player projection input it fails too: a player's ARKV quality repeats worse than his PFN grade (next season's
+// score z from this season's ARKV quality vs score z: DT r .38 vs .56, LB .29 vs .45, OL .48 vs .53), and this season's
+// grade predicts next season's ARKV quality as well or better. Two of its parts do predict NFL careers beyond production
 // and feed FV (scripts/fetch_cfb.mjs FV_XV: LB coverage, EDGE sack rate). As the game model's preseason input it
 // fails (cfb_xv_backtest.py gameTest): a prior of last SRS plus returning players' value, ratings updated week by week,
 // every FBS game called before kickoff. Returning value of either kind beats last SRS alone (log loss -.009, t -3.2;
-// first 4 weeks -.030), but XV trails season AV: log loss +.0004 (t .4, 1,144 games 2025-26, ten positions) and
-// +.0005 (t 1.6, 4,280 games 2021-26, seven), first 4 weeks +.0036 and +.0017. In-season XV can't be tested: PFN
+// first 4 weeks -.030), but ARKV trails season AV: log loss +.0004 (t .4, 1,144 games 2025-26, ten positions) and
+// +.0005 (t 1.6, 4,280 games 2021-26, seven), first 4 weeks +.0036 and +.0017. In-season ARKV can't be tested: PFN
 // publishes season-to-date lines only (the web archive holds one preseason page), so past seasons hold no
-// week-by-week XV; the board commits p.xv with every run from 2026-10-16, which is the history that test needs
+// week-by-week ARKV; the board commits p.xv with every run from 2026-10-16, which is the history that test needs
 // OL (2026-11-01, scripts/cfb_ol_backtest.py): PFN sacks and pressures allowed a snap, block scores alone, or the score
 // alone all land within .01 r of these parts on held-out seasons and next season's offense, so OL stays as is
 export const XV_W = { QB: 2.1, RB: 0.49, WR: 0.52, TE: 0.34, OL: 0.2, EDGE: 0.73, DL: 0.08, LB: 0.32, CB: 0.29, S: 0.67 };
@@ -187,11 +187,11 @@ function poolZ(rows, f, nTeams, posOf = p => p.pos) {
 }
 
 // sets p.sav (AV a season, college), p.war (college WAR a season, over the CWAR_V line), p.waa (over an average starter at
-// his position), p.xv (XV: college WAR on the XV quality; parts from the PFN row, opts.rowOf, default p.row) and p.savQ
+// his position), p.xv (ARKV: college WAR on the ARKV quality; parts from the PFN row, opts.rowOf, default p.row) and p.savQ
 // (quality, SD of the starter pool) on every row with a PFN score and a snap share; the rest get null. rows: one division's graded players; posOf: the position field
 // (board rows: p.pos; fetch_cfb.mjs build() players: p.g). opts.warOnly (FCS): set p.war only, leaving p.sav and
 // p.savQ null, so the FCS xNIL block keeps pricing on FV. FCS WAR is wins over an FCS replacement starter, on the
-// FBS position weights and win rate (no FCS fit of its own); FCS XV likewise
+// FBS position weights and win rate (no FCS fit of its own); FCS ARKV likewise
 export function seasonAv(rows, posOf = p => p.pos, opts = {}) {
   const spotOf = opts.spotOf || (p => p.pfnPos ?? p.spot);
   const nTeams = new Set(rows.map(p => p.tid).filter(Boolean)).size || 1;
@@ -199,7 +199,7 @@ export function seasonAv(rows, posOf = p => p.pos, opts = {}) {
   const zs = poolZ(live, p => p.pfn, nTeams, posOf), zb = poolZ(live, badgePoints, nTeams, posOf), zf = poolZ(live, p => p.fv, nTeams, posOf);
   const q = poolZ(live, p => zs.get(p) + SAV_Q.badge * (zb.get(p) ?? 0) + SAV_Q.fv * (zf.get(p) ?? 0), nTeams, posOf);
   for (const p of rows) { p.sav = null; p.savQ = null; p.war = null; p.waa = null; p.xv = null; }
-  // XV quality (points a game per full-time snap share over an average starter): score and parts z on the pool of the
+  // ARKV quality (points a game per full-time snap share over an average starter): score and parts z on the pool of the
   // top STARTERS x teams by score
   const rowOf = opts.rowOf || (p => p.row), xq = new Map(), byPos = {};
   for (const p of live) (byPos[posOf(p)] ||= []).push(p);
@@ -214,7 +214,7 @@ export function seasonAv(rows, posOf = p => p.pos, opts = {}) {
   const order = {}, line = new Map();
   for (const p of live) (order[p.tid + '|' + posOf(p)] ||= []).push(p);
   for (const ps of Object.values(order)) ps.sort((a, b) => b.snapShare - a.snapShare).forEach((p, i) => line.set(p, subV(posOf(p), i, spotOf(p))));
-  // XV keeps WAR's QB split: his own share of his quality is CWAR_QB_OWN / SAV_W.QB, the rest goes to his offense
+  // ARKV keeps WAR's QB split: his own share of his quality is CWAR_QB_OWN / SAV_W.QB, the rest goes to his offense
   const pts = new Map(), shared = {}, xpts = new Map(), xshared = {}, qbOwn = CWAR_QB_OWN / SAV_W.QB;
   for (const p of live) {
     const g = posOf(p), s = Math.min(1, p.snapShare);

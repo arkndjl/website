@@ -1,6 +1,6 @@
 {
  "tests": {
-  "a CFB XV per side": {
+  "a CFB ARKV per side": {
    "target": "describe held out",
    "before": 0.7137,
    "after": 0.7144,
@@ -84,7 +84,7 @@
    "pass": false,
    "playerGuard": true
   },
-  "e2 CFB neutral EPA -> pSV/60": {
+  "e2 CFB neutral EPA -> pARKSV/60": {
    "target": "predict team (QB block) held out",
    "before": 0.0734,
    "after": 0.0654,
@@ -154,7 +154,7 @@
    "under": 1
   }
  },
- "c": "void as a change: NFL WAR is over replacement, so time no WAR row covers already counts at replacement (0); the coverage check found a data bug instead: 2020 snap counts list two spots (C/G, G/T, G/C, WR/R, FB/D, DE/L, DT/D), nfl_war.group_of maps none of them, so ~60 player-team seasons (3.1% of 2020 scrimmage snaps; BAL offense 7.5 of 11 slots) have no AV, WAR or XV row. Other seasons (2016-26): only K/P/LS unmapped (by design). Fix: map a two-spot label by its first spot. Team sides below 10.95 slots: 17 (16 in 2020, TEN 2025 D 10.92)",
+ "c": "void as a change: NFL WAR is over replacement, so time no WAR row covers already counts at replacement (0); the coverage check found a data bug instead: 2020 snap counts list two spots (C/G, G/T, G/C, WR/R, FB/D, DE/L, DT/D), nfl_war.group_of maps none of them, so ~60 player-team seasons (3.1% of 2020 scrimmage snaps; BAL offense 7.5 of 11 slots) have no AV, WAR or ARKV row. Other seasons (2016-26): only K/P/LS unmapped (by design). Fix: map a two-spot label by its first spot. Team sides below 10.95 slots: 17 (16 in 2020, TEN 2025 D 10.92)",
  "g5Diag": {
   "base": {
    "same tier": {

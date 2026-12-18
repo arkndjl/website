@@ -9,7 +9,7 @@
 
 Data: ESPN (scores, box-score minutes, team counting stats, every listed book's spread, total and moneyline, the
 injury report and rosters; scripts/nba_espn.py), the NBA's official injury reports 2019-20 on (scripts/nba_inj_hist.py,
-for play chances by status), and the board's XPM (static/data/nba-xpm, scripts/nba_xpm.py) for player value. Every
+for play chances by status), and the board's ARKPM (static/data/nba-xpm, scripts/nba_xpm.py) for player value. Every
 input is known before tip.
 
 Margin (home minus away, points) is a linear model on:
@@ -22,15 +22,15 @@ Margin (home minus away, points) is a linear model on:
             game's own line), each spread net of half that game's expected lineup term (lk_mkt: the close already
             prices the night's injuries, so they don't move the team's rating)
     lin     lineup: tonight's expected lineup value against the lineups the ratings were built on. A player's value is
-            his XPM from the two seasons before (minutes-weighted, shrunk toward a newcomer's level); tonight's
+            his ARKPM from the two seasons before (minutes-weighted, shrunk toward a newcomer's level); tonight's
             minutes are his recent minutes when he plays x his chance to play (by injury status and the games he
             has missed in a row, measured on 2019-20 to 2025-26 reports), filled to 240 at replacement level; the
             baseline is the same value of the minutes actually played, weighted like the ratings
-            Rookies drafted last summer count from opening night at their draft slot's rookie XPM and minutes
+            Rookies drafted last summer count from opening night at their draft slot's rookie ARKPM and minutes
             (a + b ln(pick), fit on earlier drafts), until their own minutes take over
             No age term: the delta-method curve (age=1, Oct 21) and the NHL-style age line on the prior's own miss
             (age=2-4: line, quadratic, per G/F/C; Oct 30, scripts/nba_aging_research.py) both sharpen next-season
-            XPM (t -5 to -7) but make game margins worse on 2015-21 (t +1.5 to +1.7)
+            ARKPM (t -5 to -7) but make game margins worse on 2015-21 (t +1.5 to +1.7)
     roster  tonight's lineup value itself, home minus away (with rookies in, it earns its place)
     rest    days of rest (0-3) and back-to-backs, home minus away
     home    1 at a home arena, 0 neutral (the 2020 bubble, NBA Cup finals, international games)
@@ -58,17 +58,17 @@ ROOT = os.path.dirname(HERE)
 HIST = os.path.join(HERE, 'nba_games_hist.json.gz')     # outside data/: Hugo would load it on every build
 FIT = os.path.join(ROOT, 'data', 'nba_games_fit.json')
 OUT = os.path.join(ROOT, 'data', 'nba_games.json')
-XPM = os.path.join(ROOT, 'static', 'data', 'nba-xpm')
+ARKPM = os.path.join(ROOT, 'static', 'data', 'nba-xpm')
 INJ_HIST = os.path.join(HERE, 'data', 'nba_inj_hist.json.gz')     # official reports 2019-20 on (nba_inj_hist.py)
 INJ_PREV = os.path.join(HERE, 'data', 'nba_inj_prev.json.gz')     # each game's last report of the day before (nba_inj_hist.py --prev)
-FIRST = 2013                      # 2012-13: XPM from 2010-11 on; ratings warm up two seasons before scoring
+FIRST = 2013                      # 2012-13: ARKPM from 2010-11 on; ratings warm up two seasons before scoring
 SCORE_FROM, HOLD_FROM = 2015, 2022
 FEATS = ['elo', 'eff', 'mkt', 'lin', 'rest', 'b2b', 'home']
 # elo re-scored Nov 3 2026 (harness_rescore.py): tune t +1.15, held 2022-26 t -1.12 (held MAE 10.8742 vs 10.8763
 # without): 'watch', held out is worse without it, so it stays
 TFEATS = ['pts', 'tmkt', 'po', 'one', 'tpri', 'tlin', 'absm']
 NOT_BOOKS = ('Live',)             # in-game prices
-REPL = -1.4                       # replacement-level XPM (VORX's, fit to NBA wins)
+REPL = -1.4                       # replacement-level ARKPM (VORA's, fit to NBA wins)
 
 # arenas: latitude, longitude, Eastern offset hours, altitude m
 ARENA = {'ATL': (33.757, -84.396, 0, 320), 'BOS': (42.366, -71.062, 0, 6), 'BKN': (40.683, -73.976, 0, 10),
@@ -246,7 +246,7 @@ def xpm_season(S):
     """the board's file for season S: {name key: (xpm, minutes, first team)} (the most minutes on a name clash) and a
     matcher over the same rows for spellings that differ (Rondae Hollis Jefferson / Hollis-Jefferson, Omer Asik)"""
     if S not in _XP:
-        fn = os.path.join(XPM, f'{S}.json')
+        fn = os.path.join(ARKPM, f'{S}.json')
         d, rows = {}, []
         if os.path.exists(fn):
             for p in json.load(open(fn))['players']:
@@ -304,14 +304,14 @@ _RD = {}
 
 
 def returner_disc(S, n0=600.0, rook=-1.0, rl=RET_MIN):
-    """the return discount: returners' XPM minus their prior (ret_value without it), weighted by return-season
+    """the return discount: returners' ARKPM minus their prior (ret_value without it), weighted by return-season
     minutes, over return seasons before S (scripts/nba_returners_research.py: -.25 for 2013-21, -.13 after)"""
     if (S, n0, rook, rl) not in _RD:
         F = {}
 
         def f(y):
             if y not in F:
-                fn = os.path.join(XPM, f'{y}.json')
+                fn = os.path.join(ARKPM, f'{y}.json')
                 F[y] = {p['id']: (p['xpm'], p['mp'], None, p.get('age')) for p in json.load(open(fn))['players']
                         if p.get('xpm') is not None and not p.get('pr')} if os.path.exists(fn) else {}
             return F[y]
@@ -338,9 +338,9 @@ def _pgrp(pos):
 
 def age_line(S, n0=600.0, rook=-1.0, w2=0.5, form='lin'):
     """research (scripts/nba_aging_research.py): the NHL form of an age term. Minutes-weighted fit of each season s's
-    XPM minus his prior for s (last season + the one before at w2, shrunk toward rook with n0) on his age in s (clipped
+    ARKPM minus his prior for s (last season + the one before at w2, shrunk toward rook with n0) on his age in s (clipped
     20-36, centred 27), season pairs before S only, net of the overall mean so the average player keeps his value.
-    form: 'lin', 'quad' or 'pos' (a line per G/F/C). Returns f(age, pos) -> XPM to add"""
+    form: 'lin', 'quad' or 'pos' (a line per G/F/C). Returns f(age, pos) -> ARKPM to add"""
     key = (S, n0, rook, w2, form)
     if key in _AL:
         return _AL[key]
@@ -348,7 +348,7 @@ def age_line(S, n0=600.0, rook=-1.0, w2=0.5, form='lin'):
 
     def f(y):
         if y not in F:
-            fn = os.path.join(XPM, f'{y}.json')
+            fn = os.path.join(ARKPM, f'{y}.json')
             F[y] = {p['id']: p for p in json.load(open(fn))['players']
                     if p.get('xpm') is not None and not p.get('pr')} if os.path.exists(fn) else {}
         return F[y]
@@ -387,7 +387,7 @@ def age_line(S, n0=600.0, rook=-1.0, w2=0.5, form='lin'):
 
 
 def values(S, names, n0=600.0, rook=-2.0, w2=0.5, age=0, ret=0):
-    """each player's value for season S: XPM of the two seasons before, minutes-weighted (the older at w2), shrunk
+    """each player's value for season S: ARKPM of the two seasons before, minutes-weighted (the older at w2), shrunk
     toward rook with n0 minutes; nobody known = rook. age: plus the aging curve's change at his age this season,
     scaled by how much of the prior is last season's own minutes (last-season minutes / (minutes + n0)).
     ret: a player back from a lost season (under ret minutes last season) at ret_value: his healthy seasons, aged,
@@ -456,7 +456,7 @@ def loki_season(S):
 
 
 def loki_blend(S, names, val, w, skip=()):
-    """val with LOKI mixed in at weight w, put on the XPM prior's scale by matching the mean and sd of the players
+    """val with LOKI mixed in at weight w, put on the ARKPM prior's scale by matching the mean and sd of the players
     who have both (unweighted; no outcome in the map); players without a LOKI row keep val"""
     d, m = loki_season(S)
     lv = {}
@@ -483,7 +483,7 @@ def loki_blend(S, names, val, w, skip=()):
 
 def arc_blend(S, names, val, w, n0=1250.0, rook=-1.5, skip=()):
     """val with ARC mixed in at weight w: the two seasons before (older at half weight), possession-weighted and
-    shrunk toward rook with n0 possessions (~600 minutes), then put on the XPM prior's scale by matching the
+    shrunk toward rook with n0 possessions (~600 minutes), then put on the ARKPM prior's scale by matching the
     possession-weighted mean and sd of the players who have both (no outcome in the map). Players with no ARC
     line in either season, or in skip (returners), keep val."""
     av, wt = {}, {}
@@ -539,7 +539,7 @@ def lebron_lookup(S, name):
 
 def lebron_blend(S, names, val, w, side='d', n0=600.0, rook=(-0.5, -0.5), skip=()):
     """val with LEBRON mixed in at weight w. side 'd': each player's D-LEBRON prior (two seasons before, older at half
-    weight, shrunk to rook with n0 minutes) put on his defensive XPM prior's scale (od_values; minutes-weighted mean and
+    weight, shrunk to rook with n0 minutes) put on his defensive ARKPM prior's scale (od_values; minutes-weighted mean and
     sd of the players who have both, no outcome in the map) replaces w of that defensive part. side 'n': net LEBRON
     against the whole value, as arc_blend. Players with no LEBRON line in either season, or in skip, keep val."""
     vo, vd = od_values(S, names, n0=n0, rook=rook)
@@ -612,7 +612,7 @@ def od_values(S, names, src='xpm', n0=600.0, rook=(-0.5, -0.5)):
                 if r[3] is not None and (norm(r[0]) not in d or d[norm(r[0])][2] < r[5]):
                     d[norm(r[0])] = (r[3], r[4], r[5])
         else:
-            fn = os.path.join(XPM, f'{S - k}.json')
+            fn = os.path.join(ARKPM, f'{S - k}.json')
             d = {}
             for p in (json.load(open(fn))['players'] if os.path.exists(fn) else []):
                 if p.get('oxpm') is None or p.get('pr'):
@@ -637,14 +637,14 @@ _AG = {}
 
 
 def aging_curve(S):
-    """XPM change from one season to the next by age (age in the later season), delta method: every player with
+    """ARKPM change from one season to the next by age (age in the later season), delta method: every player with
     minutes in both seasons, weighted by the harmonic mean of the two minutes, a quadratic in age (20-36, clipped),
     fit only on season pairs ending before S. Research: scripts/nba_prior_research.py"""
     if S in _AG:
         return _AG[S]
     xs, ds, ws = [], [], []
     for s in range(2011, S):
-        a, b = (os.path.join(XPM, f'{y}.json') for y in (s - 1, s))
+        a, b = (os.path.join(ARKPM, f'{y}.json') for y in (s - 1, s))
         if not (os.path.exists(a) and os.path.exists(b)):
             continue
         A = {p['id']: p for p in json.load(open(a))['players'] if p.get('xpm') is not None}
@@ -726,7 +726,7 @@ _PC = {}
 
 
 def pick_curves(S):
-    """rookie-season XPM and minutes a game by draft slot, a + b ln(pick), fit on the drafts whose rookie seasons
+    """rookie-season ARKPM and minutes a game by draft slot, a + b ln(pick), fit on the drafts whose rookie seasons
     came before season S (so a backtest season never sees its own rookies)"""
     if S in _PC:
         return _PC[S]
@@ -734,7 +734,7 @@ def pick_curves(S):
     for d, rows in draft().items():
         if not (2010 <= d + 1 < S):
             continue
-        fn = os.path.join(XPM, f'{d + 1}.json')
+        fn = os.path.join(ARKPM, f'{d + 1}.json')
         if not os.path.exists(fn):
             continue
         by = {p['id']: p for p in json.load(open(fn))['players']}
@@ -761,14 +761,14 @@ _NL = {}
 
 
 def newcomer_level(S):
-    """provisional XPM for a player with no NBA line in the two seasons before who wasn't drafted last summer (undrafted
-    rookies, two-way and 10-day call-ups, players back from overseas): the minutes-weighted XPM such players posted in
+    """provisional ARKPM for a player with no NBA line in the two seasons before who wasn't drafted last summer (undrafted
+    rookies, two-way and 10-day call-ups, players back from overseas): the minutes-weighted ARKPM such players posted in
     their first season back, over the seasons before S (2013 on)"""
     if S not in _NL:
         last = {d: {bid for _, bid, _, _ in rows} for d, rows in draft().items()}
         ids = {}
         for y in range(2010, S):
-            fn = os.path.join(XPM, f'{y}.json')
+            fn = os.path.join(ARKPM, f'{y}.json')
             if os.path.exists(fn):
                 ids[y] = {p['id']: p for p in json.load(open(fn))['players'] if p.get('xpm') is not None and not p.get('pr')}
         num = den = 0.0
@@ -791,14 +791,14 @@ def rookie_college():
 
 
 def college_curve(S):
-    """rookie-season XPM of drafted college players from slot and final college BPM, a + b ln(pick) + c BPM,
+    """rookie-season ARKPM of drafted college players from slot and final college BPM, a + b ln(pick) + c BPM,
     minutes-weighted, fit on rookie classes before S (research: scripts/nba_prior_research.py)"""
     cb = rookie_college()
     rows = []
     for d, picks in draft().items():
         if not (2010 <= d + 1 < S):
             continue
-        fn = os.path.join(XPM, f'{d + 1}.json')
+        fn = os.path.join(ARKPM, f'{d + 1}.json')
         if not os.path.exists(fn):
             continue
         by = {p['id']: p for p in json.load(open(fn))['players']}
@@ -821,7 +821,7 @@ def college_curve(S):
 
 
 def young_value(c, a, b, pv, n0):
-    """years 2-4: c0 + c1 x shrink x NBA XPM (last season, the one before at half weight) + (1 - shrink) x (c2 + c3 x
+    """years 2-4: c0 + c1 x shrink x NBA ARKPM (last season, the one before at half weight) + (1 - shrink) x (c2 + c3 x
     entry value); shrink = minutes / (minutes + n0)"""
     m = (a[1] if a else 0.0) + (0.5 * b[1] if b else 0.0)
     xb = ((a[0] * a[1] if a else 0.0) + (0.5 * b[0] * b[1] if b else 0.0)) / m if m else 0.0
@@ -840,7 +840,7 @@ def young_coef(S, n0=600.0, icpt=True):
     cb = rookie_college()
     X, y, w = [], [], []
     for s in range(2013, S):
-        fn = os.path.join(XPM, f'{s}.json')
+        fn = os.path.join(ARKPM, f'{s}.json')
         pc = pick_curves(s)
         if not os.path.exists(fn) or not pc:
             continue
@@ -991,7 +991,7 @@ class Model:
         # market rating update allows the closing spread (the close prices tonight's injuries)
         self.lk_own, self.lk_opp, self.lk_mkt = lk_own, lk_opp, lk_mkt
         # in-season values (scripts/nba_inseason.py): after each game a player's value is his opening value with ik
-        # minutes' weight (ikr for one with no NBA seasons behind him) blended with his box-score XPM to date
+        # minutes' weight (ikr for one with no NBA seasons behind him) blended with his box-score ARKPM to date
         self.ik, self.ikr = ik, (ikr if ikr is not None else ik)
         self.val0, self.bxs, self.known, self.icoef = {}, {}, set(), None
         self.lgb = None
@@ -1025,7 +1025,7 @@ class Model:
         self.wl = {}
         self.tm0 = {}
         self.night2 = set()                             # teams on the second night tonight
-        self.ages = {}                                  # pid -> age this season (last season's XPM file + 1)
+        self.ages = {}                                  # pid -> age this season (last season's ARKPM file + 1)
         self.inj = inj or {}                            # game id -> {name key: status}
         self.elo = defaultdict(lambda: 1505.0)
         self.pelo = defaultdict(float)                  # points Elo: points over average, stepped on margin vs expected
@@ -1135,8 +1135,8 @@ class Model:
         self.season = S
 
     def draft_priors(self, S):
-        """rookies: drafted last summer, valued at their slot's rookie XPM and expected at its minutes until they
-        play (rkw games' weight); rkc: a college player's XPM from his slot and final college BPM instead; second- and third-year players: shrunk toward their slot's value, not a newcomer's"""
+        """rookies: drafted last summer, valued at their slot's rookie ARKPM and expected at its minutes until they
+        play (rkw games' weight); rkc: a college player's ARKPM from his slot and final college BPM instead; second- and third-year players: shrunk toward their slot's value, not a newcomer's"""
         pc = pick_curves(S)
         if not pc:
             return
@@ -1517,7 +1517,7 @@ class Model:
 
     def in_season(self, bx):
         """this game's box lines into each player's line to date, then his value: the opening value with ik (ikr)
-        minutes' weight, blended with his box XPM to date"""
+        minutes' weight, blended with his box ARKPM to date"""
         import numpy as np
         import nba_inseason as IS
         rows = [r for t in bx.values() for r in t]

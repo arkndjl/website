@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""XPM vs other player metrics, describe and predict (Nov 24 2026, XPM stabilization post). LumaHoops Table 4 style.
+"""ARKPM vs other player metrics, describe and predict (Nov 24 2026, ARKPM stabilization post). LumaHoops Table 4 style.
 
 Describe: season-n value x season-n share of team minutes (x5) -> team season-n net rating, R2.
 Predict:  season-n value x season-(n+1) share of team minutes (x5) -> team season-(n+1) net rating, R2. Players with
@@ -9,9 +9,9 @@ Pairs: 2013-14 -> 14-15 .. 2025-26, skipping 2019-20 and 2020-21 (the paper's ni
 2022-23, so a common window 2014-23 (five pairs) is also scored. 90% intervals: 2,000 resamples of season pairs.
 Inputs outside the repo (project files): cbb/xpm/players.csv + teams.csv (bbref minutes, on-court, on/off, team net),
 nba-metrics/raw (LEBRON, RAPM), nba-metrics/hapm-nov18/hapm_bbref.csv (HAPM 1/3 = one season), nba-metrics/xrapm-nov05/xrapm_bbref.csv (xRAPM).
-EPM (Dunks & Threes) is not included: its history is behind a paywall and its terms bar scraping. XPM files from the repo.
-LEBRON/HAPM/xRAPM history were fit with later seasons available (look-ahead in priors/weights); XPM/BPM/DPM have none.
-rXPM = the team-adjusted blend (txpm, Nov 24 2026); pXPM is built on the box blend (xpm).
+EPM (Dunks & Threes) is not included: its history is behind a paywall and its terms bar scraping. ARKPM files from the repo.
+LEBRON/HAPM/xRAPM history were fit with later seasons available (look-ahead in priors/weights); ARKPM/BPM/DPM have none.
+rARKPM = the team-adjusted blend (txpm, Nov 24 2026); pARKPM is built on the box blend (xpm).
 -> data/nba_xpm_predictive_research.json"""
 import csv, json, os, sys
 import numpy as np, pandas as pd
@@ -35,7 +35,7 @@ for y in range(2010, 2027):
     if not os.path.exists(fn): continue
     for p in json.load(open(fn))['players']:
         if p.get('pr'): continue
-        for m, k in (('rXPM', 'txpm'), ('pXPM', 'sxpm'), ('BPM', 'bpm'), ('DPM', 'dpm')): put(m, y, p['id'], p.get(k), p['mp'])
+        for m, k in (('rARKPM', 'txpm'), ('pARKPM', 'sxpm'), ('BPM', 'bpm'), ('DPM', 'dpm')): put(m, y, p['id'], p.get(k), p['mp'])
 tot = P.groupby(['year', 'pid']).mp.sum().to_dict()
 g = P.dropna(subset=['plus_minus_on']).assign(w1=lambda d: d.plus_minus_on * d.mp, w2=lambda d: d.plus_minus_net * d.mp)
 for (y, pid), d in g.groupby(['year', 'pid']):
@@ -88,8 +88,8 @@ def main():
     for m in V: res['common'][m] = score(m, common, np.random.default_rng(0))
     rng = np.random.default_rng(1); picks = [rng.choice(PAIRS, len(PAIRS)) for _ in range(2000)]
     Q = {m: {n: team_rows(m, n, True) for n in PAIRS if any(y == n for y, _ in V[m])} for m in V}
-    base = [r2(sum((Q['rXPM'][n] for n in pk), [])) for pk in picks]
-    for m in V:                                            # paired vs rXPM on the same resampled pairs (all-window metrics)
+    base = [r2(sum((Q['rARKPM'][n] for n in pk), [])) for pk in picks]
+    for m in V:                                            # paired vs rARKPM on the same resampled pairs (all-window metrics)
         if len(Q[m]) < len(PAIRS): continue
         d = np.array([r2(sum((Q[m][n] for n in pk), [])) for pk in picks]) - np.array(base)
         res['all'][m]['vsXPM'] = {'diff': round(float(np.median(d)), 3), 'p_better': round(float((d > 0).mean()), 3)}

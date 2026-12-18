@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Barttorvik player game logs -> per-season tables for rXPM round 3 (prereg.md).
+"""Barttorvik player game logs -> per-season tables for rARKPM round 3 (prereg.md).
 Cache: scripts/.cache/cbb/games_bt/{y}.json.gz ({y}_all_advgames.json.gz), scripts/.cache/team_adj/adv{y}.csv, tr{y}.json.
     season(y) -> dict(tg=team-games, pg=player-games (numpy), players, teams)   (pickled beside the cache)"""
 import csv, gzip, json, os, pickle, sys

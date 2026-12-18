@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Downstream test 1 (prereg): pXPM inside the roster prior's returner/transfer projection (scripts/cbb_roster.py xrow),
+"""Downstream test 1 (prereg): pARKPM inside the roster prior's returner/transfer projection (scripts/cbb_roster.py xrow),
 scored on the audit harness (next-season team adjEM R2, returners + transfers + back, same fill) against the shipped
-roster prior. Variants: swap = pXPM in place of last-season BPM (b, and b in b x min%, tr x b); add = pXPM as one more
-input; swap3 = pXPM in place of b and bpm3.   python3 roster.py -> roster.json"""
+roster prior. Variants: swap = pARKPM in place of last-season BPM (b, and b in b x min%, tr x b); add = pARKPM as one more
+input; swap3 = pARKPM in place of b and bpm3.   python3 roster.py -> roster.json"""
 import gzip, json, os, sys
 from collections import defaultdict
 import numpy as np

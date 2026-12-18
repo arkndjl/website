@@ -1,4 +1,4 @@
-"""shared: season files and the unrounded pXPM (scripts/nba_xpm.py pxpm), point in time"""
+"""shared: season files and the unrounded pARKPM (scripts/nba_xpm.py pxpm), point in time"""
 import json, math, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -15,7 +15,7 @@ for y in range(2010, LAST + 1):
 
 
 def pxpm_row(p, games, hist, y, aging=True):
-    """pXPM from a season row p, his rows the two seasons before (hist: [row or None, row or None]) -> projects y + 1"""
+    """pARKPM from a season row p, his rows the two seasons before (hist: [row or None, row or None]) -> projects y + 1"""
     m = p['mp']; lm = math.log(1 + m * 82 / max(games, 1) / 100)
     rows = [(1.0, p)] + [(w, r) for w, r in zip(X.PXPM_W[1:], hist) if r]
     tot = 0.0
@@ -29,7 +29,7 @@ def pxpm_row(p, games, hist, y, aging=True):
 
 
 def pxpm(pid, y, aging=True):
-    """pXPM of season y (projects y + 1) from seasons <= y; None with no line in y"""
+    """pARKPM of season y (projects y + 1) from seasons <= y; None with no line in y"""
     p = F.get(y, {}).get('p', {}).get(pid)
     if not p: return None
     return pxpm_row(p, F[y]['g'], [F.get(y - j, {}).get('p', {}).get(pid) for j in (1, 2)], y, aging)

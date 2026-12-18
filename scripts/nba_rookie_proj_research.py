@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Research + fit (Nov 3 2026): a rookie projection for the NBA rookie board, XPM + age + rookie minutes.
+"""Research + fit (Nov 3 2026): a rookie projection for the NBA rookie board, ARKPM + age + rookie minutes.
 
     python3 scripts/nba_rookie_proj_research.py     # writes data/nba_rookie_proj_fit.json (numpy)
 
-Lead from scripts/nba_rookie_age_research.py: adding log(1 + MP) to XPM + age cut held-out RMSE .942 -> .876 on the
-next three seasons' XPM. Same rookies (1,222, classes 2010-23) and target (fx: seasons +1..+3 minutes-weighted XPM,
+Lead from scripts/nba_rookie_age_research.py: adding log(1 + MP) to ARKPM + age cut held-out RMSE .942 -> .876 on the
+next three seasons' ARKPM. Same rookies (1,222, classes 2010-23) and target (fx: seasons +1..+3 minutes-weighted ARKPM,
 shrunk to -2 with 1,000 MP).
 
 Live use guard. During a season the board has only part of the minutes, so
     minutes enter as MP82 = MP x 82 / team games played (full-season pace, so lockout years and a partial season sit
     on the same scale), and
     the fit is done per share of the season f (team games / 82). A partial season is simulated from the full one:
-    MP_f = MP x f; raw XPM_f = XPM + N(0, s2 (1 / MP_f - 1 / MP)), s2 797 = newcomers' per-minute noise
+    MP_f = MP x f; raw XPM_f = ARKPM + N(0, s2 (1 / MP_f - 1 / MP)), s2 797 = newcomers' per-minute noise
     (data/nba_proj_fit.json); then shrunk the board's way (role mean -1 + .5 ln(1 + MP82 / 100), MP / (MP + 300));
     log MP82 gets N(0, .25 sqrt((1 - f) / f)) for role changes (an assumption: no partial-season minutes on file).
     20 draws per rookie. Coefficients per f on a grid, linear in between (the board reads f from the season file).
 Forms per f, leave one class out: raw (x), age (x + age), proj (x + age + log1p(MP82)).
 Kept: proj beats age on held-out RMSE with paired t <= -2 at every f, and held-out calibration slope .8-1.2.
-The board shows XPM given he plays: run scripts/nba_rookie_proj_play_research.py --write after this ('cp').
+The board shows ARKPM given he plays: run scripts/nba_rookie_proj_play_research.py --write after this ('cp').
 """
 import json
 import math
@@ -60,7 +60,7 @@ def main():
     rng = np.random.default_rng(20261103)
     classes = sorted(set(S.astype(int)))
     out = {'n': len(rows), 'classes': [int(classes[0]), int(classes[-1])], 'A0': A0, 'boardCheckMAE': round(float(np.abs(chk - sx).mean()), 3),
-           'grid': [], 'note': 'pred = c0 + c1 XPM + c2 (age - 21) + c3 ln(1 + MP82); interpolate on f = min(1, team games / 82)'}
+           'grid': [], 'note': 'pred = c0 + c1 ARKPM + c2 (age - 21) + c3 ln(1 + MP82); interpolate on f = min(1, team games / 82)'}
     for f in FS:
         if f < 1:
             n = DRAWS

@@ -11,8 +11,8 @@ from passes import OUT, RANKD  # noqa: E402
 
 MET = ['ark', 'elo', 'elo538', 'pts', 'ppa', 'rpa', 'war', 'sv', 'war_rate', 'wins', 'wl', 'winpct', 'gwp',
        'spw', 'rpw', 'dr', 'rank', 'rankpts', 'ark_pa', 'rpa_k', 'pipe_war']      # last three: after the shipped changes
-CAND = {'D1 SV-L': ('sv', 'sv_l', 'describe_held'), 'D2 rPA-K': ('rpa', 'rpa_k', 'describe_held'),
-        'P1 ARK-PA': ('ark', 'ark_pa', 'predict'), 'P2 WAR-L': ('war', 'pipe_war', 'predict')}   # pipe_war = tennis_model Model.war as shipped (level weights)
+CAND = {'D1 ARKSV-L': ('sv', 'sv_l', 'describe_held'), 'D2 rARKPA-K': ('rpa', 'rpa_k', 'describe_held'),
+        'P1 ARK-ARKPA': ('ark', 'ark_pa', 'predict'), 'P2 WAR-L': ('war', 'pipe_war', 'predict')}   # pipe_war = tennis_model Model.war as shipped (level weights)
 NEED = ('rpa', 'spw', 'rpw', 'dr')
 LEAK = {'rank', 'rankpts'}            # need the held half: no held-out describe
 Y0, Y1 = 2011, 2025

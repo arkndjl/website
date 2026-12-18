@@ -21,7 +21,7 @@ Ships when agedp beats carry with paired t >= 2 on the right-call indicator and 
 'moved' fits only the new deals that came with a new team (free agents and trades, the market a team can buy; Nov 28, the
 Knicks read made the full set look too rich), 'new' every new deal including extensions with his own team. The live line
 is 'moved' where it passes, else 'new'. Positions: NBA
-G / F / C (the XPM files), NHL F / D / G, NFL QB, RB, WR, TE, OL, DL, ED, LB, DB, ST (OverTheCap's position, nflverse).
+G / F / C (the ARKPM files), NHL F / D / G, NFL QB, RB, WR, TE, OL, DL, ED, LB, DB, ST (OverTheCap's position, nflverse).
 
 Core: a player whose projected value over the next three seasons is among his team's top two and in the league's top 15%,
 age 31 or under. Test: among rows whose agedp read says trade or let walk, did core players beat their replacement more

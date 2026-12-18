@@ -2,8 +2,8 @@
  "sport": "NFL",
  "metrics": [
   {
-   "m": "XV",
-   "g": "XV",
+   "m": "ARKV",
+   "g": "ARKV",
    "kind": "descriptive",
    "unit": "count",
    "level": "player",
@@ -22,10 +22,10 @@
      "src": "scripts/research/metric_audit_nov24/nfl/results.json:metrics.av.describe.heldR2"
     }
    ],
-   "note": "leads WAR (.401), SV and EPA overall and inside each family"
+   "note": "leads WAR (.401), ARKSV and EPA overall and inside each family"
   },
   {
-   "m": "XV/60",
+   "m": "ARKV/60",
    "g": "rXP/60 / pXP/60 (NFL)",
    "kind": "descriptive",
    "unit": "rate",
@@ -58,7 +58,7 @@
    "v": 0.379,
    "src": "scripts/research/arkmetrics_dec17/nfl/results.json:tests.D1.before",
    "public": [],
-   "note": "stays as pXP/60's target and input; XV/60 is the descriptive rate"
+   "note": "stays as pXP/60's target and input; ARKV/60 is the descriptive rate"
   },
   {
    "m": "pXP/60",
@@ -82,11 +82,11 @@
    "v": null,
    "src": "data/nfl_war_proj_fit.json:forms",
    "public": [],
-   "note": "own fitted form D; pXP/60 and XV as inputs failed Nov 27"
+   "note": "own fitted form D; pXP/60 and ARKV as inputs failed Nov 27"
   },
   {
    "m": "OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "kind": "predictive",
    "unit": "grade",
    "level": "player",
@@ -98,7 +98,7 @@
   },
   {
    "m": "team OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "kind": "predictive",
    "unit": "grade",
    "level": "team",
@@ -109,8 +109,8 @@
    "note": "gap: NBA and NHL have a held-out R2, the NFL has none (three seasons of rate history in the repo)"
   },
   {
-   "m": "SV / SVAR (QBs)",
-   "g": "SV (NFL QBs)",
+   "m": "ARKSV / ARKSVAR (QBs)",
+   "g": "ARKSV (NFL QBs)",
    "kind": "descriptive",
    "unit": "rate",
    "level": "player",
@@ -129,11 +129,11 @@
      "src": "scripts/research/metric_audit_nov24/nfl/results.json:byGroup.QB.cpoe.describeHeld"
     }
    ],
-   "note": "XV .537 on the same test; SV leads the tab on Noah's call (Nov 20, Dec 1)"
+   "note": "ARKV .537 on the same test; ARKSV leads the tab on Noah's call (Nov 20, Dec 1)"
   },
   {
-   "m": "SV / SVAR (skill, defenders)",
-   "g": "SV (NFL skill players, defenders)",
+   "m": "ARKSV / ARKSVAR (skill, defenders)",
+   "g": "ARKSV (NFL skill players, defenders)",
    "kind": "descriptive",
    "unit": "rate",
    "level": "player",
@@ -147,7 +147,7 @@
      "src": "scripts/research/metric_audit_nov24/nfl/results.json:byGroup.skill.epa.describeHeld"
     }
    ],
-   "note": "defenders .045; XV .444 and .267. A within-season shrink is registered (sv_nfl_season_shrink)"
+   "note": "defenders .045; ARKV .444 and .267. A within-season shrink is registered (sv_nfl_season_shrink)"
   },
   {
    "m": "FG+ / KO+",
@@ -195,7 +195,7 @@
    "v": 0.86,
    "src": "data/xaav_fit.json:nfl.vsBox.maeA",
    "public": [],
-   "note": "pXP/60 as an input failed Nov 27; fit predates the XV per-side refit (rerun)"
+   "note": "pXP/60 as an input failed Nov 27; fit predates the ARKV per-side refit (rerun)"
   },
   {
    "m": "Surplus / Eff+",
@@ -236,8 +236,8 @@
  "contexts": [
   {
    "id": "season_total",
-   "pick": "XV",
-   "g": "XV",
+   "pick": "ARKV",
+   "g": "ARKV",
    "also": [
     "WAR",
     "WAA"
@@ -252,26 +252,26 @@
   },
   {
    "id": "season_rate",
-   "pick": "XV/60",
+   "pick": "ARKV/60",
    "g": "rXP/60 / pXP/60 (NFL)",
    "also": [
     "rXP/60",
-    "XV/17"
+    "ARKV/17"
    ],
    "test": "describe held out, qualified players",
    "v": 0.508,
    "src": "scripts/research/arkmetrics_dec17/nfl/results.json:tests.D1.after",
    "where": [
-    "nfl#WAR leaders (qualified box, XV/60 header)",
+    "nfl#WAR leaders (qualified box, ARKV/60 header)",
     "nfl#rookies"
    ]
   },
   {
    "id": "side_off",
-   "pick": "XV",
-   "g": "XV",
+   "pick": "ARKV",
+   "g": "ARKV",
    "also": [
-    "SV (QBs, skill players, on Noah's call the tab's key)"
+    "ARKSV (QBs, skill players, on Noah's call the tab's key)"
    ],
    "test": "offense rows -> points scored, describe held out",
    "v": 0.583,
@@ -283,10 +283,10 @@
   },
   {
    "id": "side_def",
-   "pick": "XV",
-   "g": "XV",
+   "pick": "ARKV",
+   "g": "ARKV",
    "also": [
-    "SV (defenders, the tab's key)"
+    "ARKSV (defenders, the tab's key)"
    ],
    "test": "defense rows, describe held out inside the tab",
    "v": 0.267,
@@ -309,7 +309,7 @@
   },
   {
    "id": "career",
-   "pick": "AV WAR a season (XV starts 2018)",
+   "pick": "AV WAR a season (ARKV starts 2018)",
    "g": "All-time teams and players",
    "also": [
     "ANY/A+ / TAY/P+ / AY+"
@@ -323,11 +323,11 @@
   },
   {
    "id": "rookies_now",
-   "pick": "XV",
-   "g": "XV",
+   "pick": "ARKV",
+   "g": "ARKV",
    "also": [
-    "SV (posts rank by SV, Noah Dec 1)",
-    "XV/60"
+    "ARKSV (posts rank by ARKSV, Noah Dec 1)",
+    "ARKV/60"
    ],
    "test": "describe held out",
    "v": 0.604,
@@ -400,7 +400,7 @@
   {
    "id": "overall",
    "pick": "OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "also": [
     "pXP/60"
    ],
@@ -428,7 +428,7 @@
    "pick": "voter models on box stats and team wins, games left at a blend with last season",
    "g": "Award odds",
    "also": [
-    "SVAR (conviction awards)"
+    "ARKSVAR (conviction awards)"
    ],
    "test": "weeks 10+ rate, MSE 1.166 to .907 (README only)",
    "v": null,
@@ -528,11 +528,11 @@
    "page": "arkboard-nfl",
    "tab": "WAR leaders",
    "ctx": "D",
-   "sort": "XV",
-   "lead": "XV",
+   "sort": "ARKV",
+   "lead": "ARKV",
    "verdict": "fixed",
    "file": "layouts/shortcodes/nflwar.html:69",
-   "note": "XV/60 column added after XV/17 (descriptive rate, 100+ snaps, sortable); pXP/60 hover now reads K and the held-out numbers from data/nfl_rate_fit.json (it said WR 900 and MSE .244, the file said 650 and .2166)"
+   "note": "ARKV/60 column added after ARKV/17 (descriptive rate, 100+ snaps, sortable); pXP/60 hover now reads K and the held-out numbers from data/nfl_rate_fit.json (it said WR 900 and MSE .244, the file said 650 and .2166)"
   },
   {
    "page": "arkboard-nfl",
@@ -548,18 +548,18 @@
    "page": "arkboard-nfl",
    "tab": "QBs",
    "ctx": "D",
-   "sort": "SV",
-   "lead": "SV",
+   "sort": "ARKSV",
+   "lead": "ARKSV",
    "verdict": "ok",
    "file": "layouts/shortcodes/nflqb.html:11",
-   "note": "SV on Noah's call (Nov 20, Dec 1); XV first after the sample; Proj and OVR labelled"
+   "note": "ARKSV on Noah's call (Nov 20, Dec 1); ARKV first after the sample; Proj and OVR labelled"
   },
   {
    "page": "arkboard-nfl",
    "tab": "skill players",
    "ctx": "D",
-   "sort": "SV",
-   "lead": "SV",
+   "sort": "ARKSV",
+   "lead": "ARKSV",
    "verdict": "ok",
    "file": "layouts/shortcodes/nflseason.html:15",
    "note": "same call"
@@ -568,11 +568,11 @@
    "page": "arkboard-nfl",
    "tab": "defenders",
    "ctx": "D",
-   "sort": "SV",
-   "lead": "SV",
+   "sort": "ARKSV",
+   "lead": "ARKSV",
    "verdict": "ok",
    "file": "layouts/shortcodes/nflseason.html:15",
-   "note": "SV/100 is its rate"
+   "note": "ARKSV/100 is its rate"
   },
   {
    "page": "arkboard-nfl",
@@ -628,11 +628,11 @@
    "page": "arkboard-nfl",
    "tab": "rookies",
    "ctx": "D",
-   "sort": "XV",
-   "lead": "XV",
+   "sort": "ARKV",
+   "lead": "ARKV",
    "verdict": "fixed",
    "file": "scripts/rookies.py:200",
-   "note": "XV/60 column added; open call below: the tab opens on XV while posts rank by SV"
+   "note": "ARKV/60 column added; open call below: the tab opens on ARKV while posts rank by ARKSV"
   },
   {
    "page": "arkboard-nfl",
@@ -648,8 +648,8 @@
    "page": "arkboard-nfl",
    "tab": "conviction awards",
    "ctx": "D",
-   "sort": "SVAR pace",
-   "lead": "SVAR",
+   "sort": "ARKSVAR pace",
+   "lead": "ARKSVAR",
    "verdict": "ok",
    "file": "layouts/shortcodes/awards.html",
    "note": "no OVR, by rule"
@@ -659,10 +659,10 @@
    "tab": "charts",
    "ctx": "D/P",
    "sort": "",
-   "lead": "WAR, SV",
+   "lead": "WAR, ARKSV",
    "verdict": "fixed",
    "file": "scripts/charts_build.py:166",
-   "note": "XV/60 added (pair pXP/60); rXP/60 and pXP/60 labels said over replacement, they are over the average regular"
+   "note": "ARKV/60 added (pair pXP/60); rXP/60 and pXP/60 labels said over replacement, they are over the average regular"
   },
   {
    "page": "arkboard-nfl",
@@ -722,7 +722,7 @@
    "lead": "WAR",
    "verdict": "ok",
    "file": "layouts/shortcodes/nflteamwar.html",
-   "note": "a team XV sum is not on the page (open call)"
+   "note": "a team ARKV sum is not on the page (open call)"
   },
   {
    "page": "arkboard-nfl",
@@ -748,7 +748,7 @@
    "page": "arkboard-nfl",
    "tab": "all-time players / all-time",
    "ctx": "D",
-   "sort": "SVAR / Rtg+",
+   "sort": "ARKSVAR / Rtg+",
    "lead": "season value, era-adjusted",
    "verdict": "ok",
    "file": "layouts/shortcodes/alltime.html",
@@ -760,15 +760,15 @@
    "builder": "table GFX (data-gfx-cols)",
    "mode": "nflwar",
    "ctx": "D",
-   "lead": "XV, then WAA, WAR, WAR/17, AV (pXP/60, Pct on the rate view)",
+   "lead": "ARKV, then WAA, WAR, WAR/17, AV (pXP/60, Pct on the rate view)",
    "verdict": "ok",
-   "note": "the card follows the ranked column; XV/60 is a plain sortable column and is not on the card"
+   "note": "the card follows the ranked column; ARKV/60 is a plain sortable column and is not on the card"
   },
   {
    "builder": "table GFX",
    "mode": "QBs / skill players / defenders",
    "ctx": "D",
-   "lead": "SV, XV",
+   "lead": "ARKSV, ARKV",
    "verdict": "ok",
    "note": ""
   },
@@ -786,7 +786,7 @@
    "ctx": "D / P",
    "lead": "the row's ranked column; OVR tile only on a predictive tab or sort",
    "verdict": "ok",
-   "note": "PRED_HEAD reads a header that starts with p or a lower-case x as predictive; XV/60 starts with a capital and stays descriptive"
+   "note": "PRED_HEAD reads a header that starts with p or a lower-case x as predictive; ARKV/60 starts with a capital and stays descriptive"
   },
   {
    "builder": "buildProBuilder / buildProWindow / buildProDepth",
@@ -810,13 +810,13 @@
    "ctx": "D / P",
    "lead": "the metric picked",
    "verdict": "ok",
-   "note": "XV/60 available after the next charts_build run"
+   "note": "ARKV/60 available after the next charts_build run"
   }
  ],
  "tests": [
   {
    "key": "D1",
-   "what": "XV a 60 snaps over the average regular against rXP/60, qualified players",
+   "what": "ARKV a 60 snaps over the average regular against rXP/60, qualified players",
    "target": "weeks 1-9 rate x weeks 10+ snaps -> weeks 10+ team margin, held-out R2, 2018-25",
    "split": "slope fit without the season, 2018-25",
    "before": 0.379,
@@ -828,7 +828,7 @@
   },
   {
    "key": "P1",
-   "what": "pXP/60 by component (the shipped form on the AV part and the XV part, then .6 / .4)",
+   "what": "pXP/60 by component (the shipped form on the AV part and the ARKV part, then .6 / .4)",
    "target": "next season's rXP/60, weighted MSE, one target season out, 2016-24",
    "split": "one target season left out, 2016-24",
    "before": 0.2451,
@@ -840,7 +840,7 @@
   },
   {
    "key": "P1 served rows",
-   "what": "the same step in the fit script, on the board's rows (XV on the shipped weights)",
+   "what": "the same step in the fit script, on the board's rows (ARKV on the shipped weights)",
    "target": "next season's rXP/60, weighted MSE, one target season out, 2016-24",
    "split": "one target season left out, 2016-24",
    "before": 0.2149,
@@ -878,14 +878,14 @@
  "retests": [
   {
    "key": "pxp_by_component",
-   "t": "pXP/60 by component: the AV part and the XV part of the rate each on its own K, then the board's weights",
+   "t": "pXP/60 by component: the AV part and the ARKV part of the rate each on its own K, then the board's weights",
    "sp": [
     "NFL"
    ],
    "ar": "metrics",
    "kind": "retest",
    "how": "hand",
-   "was": "Dec 17 2026 (scripts/research/arkmetrics_dec17/nfl/): with XV on weights fit without the season, next-season rXP/60 MSE .2451 to .2438 (t -3.35, 9 of 9 seasons), team guard .2436 to .2446; on the board's own rows (the fit script's step) .2149 to .2143, t -1.92, 8 of 9, short of the bar, so the live form stays marcelM",
+   "was": "Dec 17 2026 (scripts/research/arkmetrics_dec17/nfl/): with ARKV on weights fit without the season, next-season rXP/60 MSE .2451 to .2438 (t -3.35, 9 of 9 seasons), team guard .2436 to .2446; on the board's own rows (the fit script's step) .2149 to .2143, t -1.92, 8 of 9, short of the bar, so the live form stays marcelM",
    "after": "nfl:champ:2027",
    "lag": 14,
    "est": 1,
@@ -929,14 +929,14 @@
   },
   {
    "key": "sv_nfl_season_shrink",
-   "t": "NFL SV shrunk within the season by plays (QBs, skill players, defenders)",
+   "t": "NFL ARKSV shrunk within the season by plays (QBs, skill players, defenders)",
    "sp": [
     "NFL"
    ],
    "ar": "metrics",
    "kind": "retest",
    "how": "hand",
-   "was": "Dec 17 2026: registered, not run. Inside its own tabs SV's held-out describe is .284 (QB), .073 (skill) and .045 (defenders) against XV's .537, .444 and .267; the SV replay keeps sums and no play counts",
+   "was": "Dec 17 2026: registered, not run. Inside its own tabs ARKSV's held-out describe is .284 (QB), .073 (skill) and .045 (defenders) against ARKV's .537, .444 and .267; the ARKSV replay keeps sums and no play counts",
    "due": "2027-03-15",
    "est": 1,
    "trigger": "play counts added to scripts/research/metric_audit_nov24/nfl/sv_prep.py (n a player and scope)",
@@ -962,28 +962,28 @@
   }
  ],
  "terms": {
-  "XV/60": {
-   "n": "XV per 60 snaps",
-   "d": "His XV over an average regular at his spot, in points of margin per 60 snaps this season.",
+  "ARKV/60": {
+   "n": "ARKV per 60 snaps",
+   "d": "His ARKV over an average regular at his spot, in points of margin per 60 snaps this season.",
    "g": "rXP/60 / pXP/60 (NFL)"
   }
  },
  "bysport_links": [],
  "claude_md": [
-  "- NFL rates (Dec 17): XV/60 (`xv60` in scripts/nfl_rate.py: (XV - the average regular's value at his snaps) x 35.5 / snaps x 60) is the descriptive rate on the WAR board, rookies and charts; held out among qualified players it tracks the weeks left at R2 .508 against .379 for rXP/60 (t -5.39, 8 of 8; `scripts/research/arkmetrics_dec17/nfl/`). rXP/60 stays pXP/60's target and input.",
-  "- pXP/60 by component (`marcelC` in nfl_rate.py / nfl_rate_research.py: the AV part and the XV part each on its own K, then the board's weights) passed with XV on held-out weights (t -3.35) and reads t -1.92 on the board's own rows, so the fit script keeps marcelM and adopts marcelC by itself when the step clears t <= -2 (retest `pxp_by_component`). History rows carry both parts. Season weights by group failed (`pxp_season_weights`); a three-season rate for kickers and punters failed, and no kicker rate beats average (`nfl_specialist_rate`).",
+  "- NFL rates (Dec 17): ARKV/60 (`xv60` in scripts/nfl_rate.py: (ARKV - the average regular's value at his snaps) x 35.5 / snaps x 60) is the descriptive rate on the WAR board, rookies and charts; held out among qualified players it tracks the weeks left at R2 .508 against .379 for rXP/60 (t -5.39, 8 of 8; `scripts/research/arkmetrics_dec17/nfl/`). rXP/60 stays pXP/60's target and input.",
+  "- pXP/60 by component (`marcelC` in nfl_rate.py / nfl_rate_research.py: the AV part and the ARKV part each on its own K, then the board's weights) passed with ARKV on held-out weights (t -3.35) and reads t -1.92 on the board's own rows, so the fit script keeps marcelM and adopts marcelC by itself when the step clears t <= -2 (retest `pxp_by_component`). History rows carry both parts. Season weights by group failed (`pxp_season_weights`); a three-season rate for kickers and punters failed, and no kicker rate beats average (`nfl_specialist_rate`).",
   "- The pXP/60 hover on the WAR board reads its K and held-out numbers from data/nfl_rate_fit.json, never typed."
  ],
  "rules_md": [
-  "- **XV/60** (NFL, working label, Dec 17 2026): XV over an average regular at the sub-position per 60 snaps, the descriptive rate; rXP/60 (the rate of WAA) is pXP/60's target. NFL contexts: describe XV (count) and XV/60 (rate), predict pXP/60 within a position; teams read the ARK Ranking."
+  "- **ARKV/60** (NFL, working label, Dec 17 2026): ARKV over an average regular at the sub-position per 60 snaps, the descriptive rate; rXP/60 (the rate of WAA) is pXP/60's target. NFL contexts: describe ARKV (count) and ARKV/60 (rate), predict pXP/60 within a position; teams read the ARK Ranking."
  ],
  "arklog": [
   "ARKLOG: part shipped \u00b7 R\u00b2 .379 to .508 \u00b7 t = -5.39"
  ],
  "outline": [
-  "The NFL board had no per-snap rate built from XV alone, so I added XV/60. Among qualified players the rate through week 9 explained .508 of team margin in the weeks left, compared to .379 for rXP/60 (t = -5.39, 8 of 8 seasons).",
-  "XV/60 repeats less from one season to the next than rXP/60 (r .349 compared to .425), which is the AV part carrying a team's scoring with it. The AV rate alone repeats best (.487) and describes the weeks left worst (.252).",
-  "I ran pXP/60 on the AV part and the XV part separately. It passed with XV on held-out weights (.2451 to .2438, t = -3.35, 9 of 9) and came up short on the board's own rows (t = -1.92), so it waits for the 2026 season.",
+  "The NFL board had no per-snap rate built from ARKV alone, so I added ARKV/60. Among qualified players the rate through week 9 explained .508 of team margin in the weeks left, compared to .379 for rXP/60 (t = -5.39, 8 of 8 seasons).",
+  "ARKV/60 repeats less from one season to the next than rXP/60 (r .349 compared to .425), which is the AV part carrying a team's scoring with it. The AV rate alone repeats best (.487) and describes the weeks left worst (.252).",
+  "I ran pXP/60 on the AV part and the ARKV part separately. It passed with ARKV on held-out weights (.2451 to .2438, t = -3.35, 9 of 9) and came up short on the board's own rows (t = -1.92), so it waits for the 2026 season.",
   "A three-season rate for kickers and punters did not beat the one-season shrink (t = -1.04). For kickers nothing beat calling every kicker average.",
   "Season weights by position group did not beat 1 / .7 / .5 (t = +.83)."
  ],
@@ -993,7 +993,7 @@
    "sports": [
     "CFB"
    ],
-   "how": "CFB XV a snap over the position line against the WAR rate on the same weeks 1-7 -> weeks 8+ describe test"
+   "how": "CFB ARKV a snap over the position line against the WAR rate on the same weeks 1-7 -> weeks 8+ describe test"
   },
   {
    "test": "P1 predictive rate by component",
@@ -1003,7 +1003,7 @@
     "NHL",
     "soccer"
    ],
-   "how": "shrink each part of the blended rate on its own K before the blend: NBA pXPM's BPM and DPM parts, CBB pXPM's box and team-adjustment parts, soccer p/90's SV parts; NHL pWAR already shrinks by parts"
+   "how": "shrink each part of the blended rate on its own K before the blend: NBA pARKPM's BPM and DPM parts, CBB pARKPM's box and team-adjustment parts, soccer p/90's ARKSV parts; NHL pWAR already shrinks by parts"
   },
   {
    "test": "P2 season weights by group",
@@ -1031,10 +1031,10 @@
   "python3 scripts/xaav.py --fit nfl after rebuilding scripts/.cache/xaav/nfl_boards.json (stale since Nov 4, carried from the Nov 27 audit)."
  ],
  "for_noah": [
-  "Name for the new rate: it ships as XV/60 (the XV/17 pattern). rXV/60 or dXP/60 would also fit.",
-  "Should a qualified WAR board open on XV/60? Today the board opens on XV for everyone and XV/60 is a column a click ranks by.",
-  "The rookies tab opens on XV while the Dec 1 rule ranks rookie and QB posts by SV. SV has no linemen, kickers or punters, so I left the tab on XV.",
-  "SV describes the weeks left much less well than XV inside its own tabs (QB .284 against .537, skill .073 against .444, defenders .045 against .267). It stays the key on your call; a within-season shrink is registered as sv_nfl_season_shrink.",
+  "Name for the new rate: it ships as ARKV/60 (the ARKV/17 pattern). rARKV/60 or dXP/60 would also fit.",
+  "Should a qualified WAR board open on ARKV/60? Today the board opens on ARKV for everyone and ARKV/60 is a column a click ranks by.",
+  "The rookies tab opens on ARKV while the Dec 1 rule ranks rookie and QB posts by ARKSV. ARKSV has no linemen, kickers or punters, so I left the tab on ARKV.",
+  "ARKSV describes the weeks left much less well than ARKV inside its own tabs (QB .284 against .537, skill .073 against .444, defenders .045 against .267). It stays the key on your call; a within-season shrink is registered as sv_nfl_season_shrink.",
   "pXP/60 by component passed as registered and is one season short on the board's rows. Say so if it should ship on the registered result.",
   "Kickers and punters still have no predictive rate and no OVR. For kickers nothing beat average held out.",
   "scripts/gfx_terms/value_fb.py rate() reads forms.marcelM by name; when marcelC is adopted it should read forms[form]."

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T3 (prereg.md): tennis all-time season value, year-end Elo margin vs season-only SV (wins over what a replacement
+"""T3 (prereg.md): tennis all-time season value, year-end Elo margin vs season-only ARKSV (wins over what a replacement
 player would win against the same opponents that year). Needs scripts/.cache/alltime/tennis (alltime_pull.py tennis).
 
     python3 scripts/research/ctx_nov27/cross/t3_tennis_alltime.py"""

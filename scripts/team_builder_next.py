@@ -404,7 +404,7 @@ DEVC = TY.curve_of(J('data', 'team_years_dev.json').get('cbb'))
 
 
 def dev_path(v1, c1, age1, m):
-    """pXPM in each of the next three seasons: next season's projection, then the development curve (class, age,
+    """pARKPM in each of the next three seasons: next season's projection, then the development curve (class, age,
     level, role; data/team_years_dev.json, passed held out) a season at a time"""
     if v1 is None or not DEVC: return [v1, None, None]
     out, v, c, a = [round(v1, 1)], v1, min(4, c1), age1
@@ -488,7 +488,7 @@ def cbb_years(D, T, conf, pw):
                                                                                    o['bpm'] if o.get('bpm') is not None else fb[0] + fb[1] * -math.log(250), 'cbb')])
     SO_add('cbb', ros, 4, lambda t, m: t)
     out = {tm: sorted(L, key=lambda x: -(x[3] or 0)) for tm, L in ros.items()}
-    json.dump({'cols': ['name', 'pos', 'cls', 'fv', 'p1', 'p2', 'p3', 'kind', 'dect', 'v1', 'v2', 'v3', 'ps1', 'ps2', 'ps3'], 'next': nx, 'teams': out, 'vLab': 'pXPM'},
+    json.dump({'cols': ['name', 'pos', 'cls', 'fv', 'p1', 'p2', 'p3', 'kind', 'dect', 'v1', 'v2', 'v3', 'ps1', 'ps2', 'ps3'], 'next': nx, 'teams': out, 'vLab': 'pARKPM'},
               open(os.path.join(SD, 'cbb-builder-ros.json'), 'w'), separators=(',', ':'), allow_nan=False)
     return {'stay': fit['live']['stay'], 'h': {k: {x: v[x] for x in ('pass', 't', 'r2_0', 'r2_1', 'n')} for k, v in fit['h'].items()}}
 

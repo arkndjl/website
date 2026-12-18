@@ -16,8 +16,8 @@ T2 needs the Basketball-Reference season pages in `scripts/.cache/nba/lg_<S>.htm
 | VORX | VORX | descriptive | count | player | 0.9378 (same-season team win% R2 from summed value) | `data/nba_vorx_research.json:metrics.rXPM.same.r2` | VORX on the box blend 0.9265 |
 | pXPM | pXPM (predictive XPM) | predictive | rate | player | 1.2105 (next-season player XPM RMSE, 250+ MP, fifteen pairs (rebuilt Dec 17)) | `scripts/research/arkmetrics_dec17/nba/results.json:harness.pxpm_rebuilt.rmse` | XPM as played 1.4569, BPM 1.9498, DPM 1.3788 |
 | pXPM 80% range | pXPM (predictive XPM) | predictive | rate | player | 1.6582 (log loss of next-season XPM against one spread for everyone, leave one pair out) | `data/nba_pxpm_interval.json:test.logloss` | one spread 1.6633 |
-| OVR | OVR (overall) | predictive | grade | player | 0.807 (next-season value r, after the Nov 30 refit) | `scripts/research/dxpm_nov30/ovr_refit.json:live.r` | pXPM alone 0.801 |
-| team OVR | OVR (overall) | predictive | grade | team | 0.699 (next-season team R2, rates weighted by minutes) | `research/ovr_research.json:team.nba.mins.r2` | none |
+| OVR | ARK OVR (overall) | predictive | grade | player | 0.807 (next-season value r, after the Nov 30 refit) | `scripts/research/dxpm_nov30/ovr_refit.json:live.r` | pXPM alone 0.801 |
+| team OVR | ARK OVR (overall) | predictive | grade | team | 0.699 (next-season team R2, rates weighted by minutes) | `research/ovr_research.json:team.nba.mins.r2` | none |
 | XPM (proj) / Proj | XPM (proj) | predictive | rate | player | 0.806 (cover of the 80% range, veterans) | `data/nba_proj_fit.json:vet.cover80` | none |
 | 1Y / 3Y | 1Y / 3Y XPM | predictive | rate | player | 1.1681 (next three seasons RMSE, shipped form against the aged projection) | `data/nba_proj3y_fit.json:rawCheck.rmse.F4` | aged projection 1.1949 |
 | aXPM | aXPM (NBA rookies) | predictive | rate | player | 0.3785 (rookies, Spearman with next-three-season VORX) | `data/nba_rookie_measure_research.json:targets.fv.axpm.all.rho` | VORX 0.3978 |

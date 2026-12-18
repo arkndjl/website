@@ -8,7 +8,7 @@
     python3 scripts/cs2_teamcards.py --test
 
 Sources, all official matches (league, cup and qualifier series under a team name; no pugs, no scrims):
-  ARK teams   data/cs2.json (rank, ARK, Elo, RWA, map ratings, form), scripts/data/cs2_history.json.gz (Valve's series
+  ARK teams   data/cs2.json (rank, ARK, Elo, ARKRWA, map ratings, form), scripts/data/cs2_history.json.gz (Valve's series
               lists and Liquipedia's ticker: every series with both fives, and Valve's standings by snapshot),
               scripts/data/cs2_tourn.json.gz (bo3.gg: each event's tier, prize pool and placements with prize money;
               matches with their event, 240 days back and what is scheduled), data/cs2_value.json (transactions).
@@ -371,7 +371,7 @@ def build():
         if P["usd"]["all"]:
             acc.append({"v": money(P["usd"]["all"]), "l": "prize money since " + min(r[0] for r in rows)[:4] + " · " + str(P["usd"]["n"]) + " finishes"})
         P["acc"] = acc[:8]
-        # the five: the board's roster with each player's RWA
+        # the five: the board's roster with each player's ARKRWA
         P["ros"] = []
         for n in t.get("ros") or []:
             p = prw.get((k, n.lower())) or {}

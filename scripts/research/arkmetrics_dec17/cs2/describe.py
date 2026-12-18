@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ARKMETRICS audit, CS2 (Dec 17 2026), family D of prereg.md: a descriptive rating for pro CS2. -> describe.json
     python3 scripts/research/arkmetrics_dec17/cs2/describe.py     (~10 min; maps before 2026-11-11 only)
-Candidates: stats (stat line), ark (stat line + outcome credit), srwa (shipped season RWA), srwa_in (opponents solved
+Candidates: stats (stat line), ark (stat line + outcome credit), srwa (shipped season ARKRWA), srwa_in (opponents solved
 inside the window), srwa_in0 (the same, no tier lift). Targets D1 one map, D2 held-out half, D3 in sample, D4 team-year."""
 import json, math, sys
 from collections import defaultdict
@@ -104,8 +104,8 @@ for mo in ([] if DONE else MO):
     th0, _ = ratings(c5, Ta)
     d1['stats'][mo] = mapxy_rows(c0, gi)
     d1['ark'][mo] = mapxy_rows(c0 + OUT_W * 100 * (M.y - 0.5) / 5, gi)
-    d1['map RWA'][mo] = mapxy_rows(c5 + p['opp'] * th0[OPP].mean(1), gi)
-    d1['map RWA, no plus-minus'][mo] = mapxy_rows(c0 + p['opp'] * th0[OPP].mean(1), gi)
+    d1['map ARKRWA'][mo] = mapxy_rows(c5 + p['opp'] * th0[OPP].mean(1), gi)
+    d1['map ARKRWA, no plus-minus'][mo] = mapxy_rows(c0 + p['opp'] * th0[OPP].mean(1), gi)
     # D3 in sample, D2 held-out half
     V[mo], _ = values(Ta, Tb)
     for k in CAND + ['rating']: d3[k][mo] = C.mapxy(M, V[mo][k], gi)
@@ -141,7 +141,7 @@ res = {'lock': C.LOCK, 'months': [MO[0], MO[-1]], 'held': [HELD[0], HELD[-1]], '
        'params': p, 'nMaps': int(sum(len(d3['srwa'][m][0]) for m in MO)),
        'nMapsHeld': int(sum(len(d3['srwa'][m][0]) for m in HELD))}
 res['d1_map'] = {k: {'all': round(pooled(d1[k], MO), 4), 'held': round(pooled(d1[k], HELD), 4)} for k in d1}
-res['d1_tests'] = {'stats_vs_mapRWA': {'held': versus(d1, 'stats', 'map RWA', HELD), 'tune': versus(d1, 'stats', 'map RWA', TUNE)}}
+res['d1_tests'] = {'stats_vs_mapRWA': {'held': versus(d1, 'stats', 'map ARKRWA', HELD), 'tune': versus(d1, 'stats', 'map ARKRWA', TUNE)}}
 res['d2_heldhalf'] = {k: {'all': round(pooled(d2[k], MO), 4), 'held': round(pooled(d2[k], HELD), 4),
                           'tune': round(pooled(d2[k], TUNE), 4)} for k in CAND + ['rating']}
 res['d3_insample'] = {k: {'all': round(pooled(d3[k], MO), 4), 'held': round(pooled(d3[k], HELD), 4)} for k in CAND + ['rating']}

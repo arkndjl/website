@@ -85,7 +85,7 @@ def fillv(val, expo, grp, lo):
 
 def run(D, pairs, lo_fill, min_next, label='', pk=0.0, PD=None):
     """D[n] = dict(parts, val, team, grp?, cg?, net?); pairs = n with n and n+1 in D. PD (optional) = {n: (Dn, Dn1)}: a
-    season's data as seen by pair n (NFL: XV weights fit without n and n+1), else (D[n], D[n+1])."""
+    season's data as seen by pair n (NFL: ARKV weights fit without n and n+1), else (D[n], D[n+1])."""
     PD = PD or {n: (D[n], D[n + 1]) for n in pairs}
     a, b = fit_line(D)
     out = {'line': {'b': round(b, 4)}, 'pairs': pairs}

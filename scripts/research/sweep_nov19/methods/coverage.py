@@ -95,7 +95,7 @@ def nba_3y():
     grp = np.where(proj < 0, '<0', np.where(proj < 2, '0-2', '2+'))
     lo, hi, ok = walk_signed(f, y, S, grp, 3)
     new = CF.coverage(lo[ok], hi[ok], y[ok], grp[ok])
-    return {'label': 'NBA 3Y XPM (shrunk target)', 'outcome': 'XPM over the next three seasons, shrunk to -2', 'scored': sorted(set(S[ok].tolist())),
+    return {'label': 'NBA 3Y ARKPM (shrunk target)', 'outcome': 'ARKPM over the next three seasons, shrunk to -2', 'scored': sorted(set(S[ok].tolist())),
             'top': '2+', 'current': None, 'conformal': new, 'pass': verdict(new)}
 
 

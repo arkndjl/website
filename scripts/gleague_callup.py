@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """G League call-up odds for the NBA ARKBOARD: every G League player this season with his chance of NBA minutes next
-season, of being an NBA regular next season (1,000+ minutes), his expected NBA VORX per season over the next three,
-and his expected NBA XPM over the minutes he plays in those three (xXPM).
+season, of being an NBA regular next season (1,000+ minutes), his expected NBA VORA per season over the next three,
+and his expected NBA ARKPM over the minutes he plays in those three (xARKPM).
 
     python3 scripts/gleague_callup.py --research   # fetch every season, fit, backtest -> data/gleague_callup_fit.json
     python3 scripts/gleague_callup.py              # this season -> static/data/gleague.json (uses the fit file)
@@ -10,18 +10,18 @@ and his expected NBA XPM over the minutes he plays in those three (xXPM).
 
 Source: stats.gleague.nba.com leaguedashplayerstats (LeagueID 20), Base + Advanced totals, regular season and
 Showcase Cup (its own season type since 2021-22), cached in scripts/.cache/gleague/<YYYY-YY>_<Base|Advanced>_<0|SC>.json.
-PLAYER_ID is the NBA person id; the NBA side is the XPM board (static/data/nba-xpm/<season>.json, bbref ids), joined
+PLAYER_ID is the NBA person id; the NBA side is the ARKPM board (static/data/nba-xpm/<season>.json, bbref ids), joined
 by scripts/names.py (key + surname) and birth year from both sides' ages (within 1.6 years).
 
 Rows: a player's G League season (both season types summed, 50+ minutes). Features: age (and squared), log G League
 minutes, games, per-36 box (pts reb ast stl blk tov 3PA FTA, Game Score, +/-), TS%, usage, AST%, OREB%, DREB%, net
-rating, PIE; NBA history through LAST season only (log career minutes, career XPM shrunk to -2 with 500 MP), draft
+rating, PIE; NBA history through LAST season only (log career minutes, career ARKPM shrunk to -2 with 500 MP), draft
 round 1 / 2, log pick, years since the draft; `part` = 1 while only the Showcase Cup is played, falling to 0 as the
 34-game regular season fills. Training pools full seasons 2009-25 (2008-09 on) with Showcase-only rows 2022-25 (part 1).
 Targets: NBA 1 = any NBA minutes next season; REG = 1,000+ minutes (per 82 games; the league's 270th player, nine a team, plays about
-1,000 every season, and that line splits later VORX best: Nov 17 2026, was 500); xVORX 3Y = P(any NBA game in the
-next 3 seasons) x E[3-season VORX | he plays] (ridge, lambda POS_LAM, on those who played), shown per season (/ 3); a season out
-of the NBA counts 0, so xVORX sits near 0 for most of the league. xXPM = E[minute-weighted XPM, next 3 seasons | he plays]
+1,000 every season, and that line splits later VORA best: Nov 17 2026, was 500); xVORA 3Y = P(any NBA game in the
+next 3 seasons) x E[3-season VORA | he plays] (ridge, lambda POS_LAM, on those who played), shown per season (/ 3); a season out
+of the NBA counts 0, so xVORA sits near 0 for most of the league. xARKPM = E[minute-weighted ARKPM, next 3 seasons | he plays]
 (ridge, lambda XX_LAM, weighted by those minutes): the rate, without the chance or the minutes.
 Ridge logistic (lambda 1), standardized. Draft slot counts only drafts held before the G League season.
 Backtest: leave one season out, scored per season against the same model without G League production.
@@ -37,7 +37,7 @@ sys.path.insert(0, HERE)
 import names
 
 CACHE = os.path.join(HERE, '.cache', 'gleague')
-XPM = os.path.join(ROOT, 'static', 'data', 'nba-xpm')
+ARKPM = os.path.join(ROOT, 'static', 'data', 'nba-xpm')
 DRAFT = os.path.join(HERE, 'nba_draft.json')
 FIT = os.path.join(ROOT, 'data', 'gleague_callup_fit.json')
 OUT = os.path.join(ROOT, 'static', 'data', 'gleague.json')
@@ -178,7 +178,7 @@ def gl_season(y, tags=('0', 'SC')):
 
 def load_nba():
     by, games = {}, {}
-    for f in sorted(glob.glob(os.path.join(XPM, '*.json'))):
+    for f in sorted(glob.glob(os.path.join(ARKPM, '*.json'))):
         y = int(os.path.basename(f)[:4]); d = json.load(open(f))
         by[y] = {p['id']: p for p in d['players']}; games[y] = d.get('games') or 82
     return by, games
@@ -248,7 +248,7 @@ class World:
         t = {'nba1': 1.0 if mp(y + 1) > 0 else 0.0, 'stick': 1.0 if mp(y + 1) >= REG_MP else 0.0,
              'any3': 1.0 if b and any(self.NB.get(z, {}).get(b) for z in (y + 1, y + 2, y + 3)) else 0.0,
              'xv3': sum(vx(z) for z in (y + 1, y + 2, y + 3)), 'mp3': 0.0, 'xpm3': 0.0}
-        for z in (y + 1, y + 2, y + 3):     # NBA minutes and minute-weighted XPM over the next three seasons (xXPM target)
+        for z in (y + 1, y + 2, y + 3):     # NBA minutes and minute-weighted ARKPM over the next three seasons (xARKPM target)
             q = self.NB.get(z, {}).get(b) if b else None
             if q and q.get('xpm') is not None and (q.get('mp') or 0) > 0: t['mp3'] += q['mp']; t['xpm3'] += q['xpm'] * q['mp']
         if t['mp3'] > 0: t['xpm3'] /= t['mp3']
@@ -272,7 +272,7 @@ def logit_fit(X, y, lam=1.0):
     return b
 
 
-# E[3-season VORX | plays] ridge. Lambda 3 -> 300 (Nov 17 2026): early-season boards (3 / 6 / 10 games in, DateTo
+# E[3-season VORA | plays] ridge. Lambda 3 -> 300 (Nov 17 2026): early-season boards (3 / 6 / 10 games in, DateTo
 # snapshots 2009-10..2022-23) overshot, held-out slope of actual on predicted .56 (.43 at 3 games). Leave one season out
 # on snapshot rows, lambda nested from {3, 30, 100, 300}: MSE .7205 -> .6976, t -3.20, 11/13 seasons, passes Holm over
 # 4; full seasons .8736 -> .8800, t +0.71. Minute shrinkage of rates, training on snapshots, a global calibration slope
@@ -286,7 +286,7 @@ def ridge_fit(X, y, lam=3.0, w=None):
     return np.linalg.solve(Xb.T @ (Xb * w[:, None]) + P, Xb.T @ (w * y))
 
 
-# xXPM = E[NBA XPM over his NBA minutes, next 3 seasons | he plays]: ridge (lambda XX_LAM) on the rows that played, weighted
+# xARKPM = E[NBA ARKPM over his NBA minutes, next 3 seasons | he plays]: ridge (lambda XX_LAM) on the rows that played, weighted
 # by those minutes (Nov 23 2026). Leave one season out, minute-weighted MSE vs the same model without G League stats:
 # full seasons 2.23 vs 2.62, t -3.6, 11/15 (lambda 30 / 300 / 3000 and weight caps 250 / 1,000 / 3,000 / none all pass;
 # uncapped = unbiased on the minute-weighted target, bias .00 vs +.43 capped at 1,000). Boards 3 / 6 / 10 games in: 2.04 vs
@@ -346,9 +346,9 @@ def research():
     for y in range(2008, current_season() + 1): fetch(y, fresh=(y >= current_season() - 1))
     rows = []      # (season, features, targets, sc flag)
     seasons = {}
-    # from 2008-09: a 2007-08 row's label is the 2008-09 NBA season, before the XPM boards (2009-10 on), so every one
+    # from 2008-09: a 2007-08 row's label is the 2008-09 NBA season, before the ARKPM boards (2009-10 on), so every one
     # read 'no NBA'. Dropping them (Nov 16 2026), leave one season out: NBA% LL .3345 -> .3338 (t -0.7, 10/17), REG% (500 MP)
-    # .1886 -> .1885 (t -0.4, 11/17), xVORX MSE .881 -> .880 (t -1.8, 11/15); shipped as a label fix
+    # .1886 -> .1885 (t -0.4, 11/17), xVORA MSE .881 -> .880 (t -1.8, 11/15); shipped as a label fix
     for y in range(2009, LAST1 + 1):
         seasons[y] = (gl_season(y), [gl_season(y, ('SC',))] if y >= 2022 else [])
     births = collections.defaultdict(list); nm = {}
@@ -458,7 +458,7 @@ def build():
     NBADOB = json.load(open(os.path.join(HERE, 'data', 'nba_dob.json'))) if os.path.exists(os.path.join(HERE, 'data', 'nba_dob.json')) else {}
     for r in players:
         dob = stt['dob'].get(str(r['id'])) or (NBADOB.get(r['bb']) if r.get('bb') else None)
-        if dob: r['ax'] = round((datetime.date(y, 2, 1) - datetime.date.fromisoformat(dob)).days / 365.25, 1)    # Feb 1, like the XPM board
+        if dob: r['ax'] = round((datetime.date(y, 2, 1) - datetime.date.fromisoformat(dob)).days / 365.25, 1)    # Feb 1, like the ARKPM board
         if r['id'] in tw: r['ct'] = 'TW'
         elif r['id'] in nb: r['ct'] = 'NBA'
     print('ages', sum('ax' in r for r in players), 'two-way', sum(r.get('ct') == 'TW' for r in players), 'NBA', sum(r.get('ct') == 'NBA' for r in players))
@@ -474,9 +474,9 @@ def build():
 
 def past():
     """each past season's board as it read the day that G League season ended: the same features, fit walk forward on
-    the seasons whose outcome was known by then (NBA% and REG%: seasons through s-1; xVORX: through s-3, shown once four
-    seasons are in). Training starts with 2008-09 (the XPM boards begin 2009-10, so 2007-08 has no next-season label).
-    Each row carries what happened next: NBA minutes the next season (per 82) and NBA VORX per season over the next three."""
+    the seasons whose outcome was known by then (NBA% and REG%: seasons through s-1; xVORA: through s-3, shown once four
+    seasons are in). Training starts with 2008-09 (the ARKPM boards begin 2009-10, so 2007-08 has no next-season label).
+    Each row carries what happened next: NBA minutes the next season (per 82) and NBA VORA per season over the next three."""
     W = World(); last = current_season() - 1
     seasons = {y: (gl_season(y), [gl_season(y, ('SC',))] if y >= 2022 else []) for y in range(2009, last + 1)}
     births = collections.defaultdict(list); nm = {}
@@ -493,7 +493,7 @@ def past():
                 if (o['MIN'] or 0) < MIN_ROW or not o['n']: continue
                 f, t, info = W.row(y, o, part)
                 rows.append((y, f, t, part, info, o))
-    have = max(W.NB)            # the latest NBA season on the XPM board (may be running)
+    have = max(W.NB)            # the latest NBA season on the ARKPM board (may be running)
     out, score = [], collections.defaultdict(list)
     for s in range(2011, last + 1):
         tr1 = [r for r in rows if r[0] <= s - 1]; tr3 = [r for r in rows if r[0] <= s - 3]

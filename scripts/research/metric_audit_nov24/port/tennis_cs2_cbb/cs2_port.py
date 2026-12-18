@@ -136,10 +136,10 @@ def drow(name, base, cand):
 rows, tg = [], {}
 for nm, base in (('D1', 'base'), ('D3', ('D3', 'base')), ('D4', ('D4', 'base'))):
     g = {k: float(np.mean([DR[m][(nm, k)] for m in tm])) for k in KG}; tg[nm] = g; k = max(g, key=g.get)
-    label = {'D1': f'C-D1 season RWA shrunk toward 0 (k {k} rounds)', 'D3': f'C-D3 K-D per round shrunk to the mean (k {k})',
+    label = {'D1': f'C-D1 season ARKRWA shrunk toward 0 (k {k} rounds)', 'D3': f'C-D3 K-D per round shrunk to the mean (k {k})',
              'D4': f'C-D4 ADR shrunk to the mean (k {k})'}[nm]
     rows.append(drow(label, base, (nm, k)))
-rows.insert(1, drow('C-D2 season RWA as per-map mean', 'base', 'D2'))
+rows.insert(1, drow('C-D2 season ARKRWA as per-map mean', 'base', 'D2'))
 o = sorted(range(len(rows)), key=lambda i: rows[i]['p']); stop = False
 for j, i in enumerate(o):
     r = rows[i]; r['pHolm'] = min(1.0, r['p'] * (len(rows) - j))

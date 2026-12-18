@@ -37,7 +37,7 @@ def parts(g, r):
     return {}
 
 
-# ---- rows: z, XV quality, sos z, history ------------------------------------------------------------------------------
+# ---- rows: z, ARKV quality, sos z, history ------------------------------------------------------------------------------
 R = defaultdict(dict)          # R[y][pid] = row (pid = id|pos)
 for y in YEARS:
     nT = len(J['SRS'][str(y)])
@@ -93,7 +93,7 @@ M = {
     'xv': lambda y, p: CWAR_V[g_(p)] + R[y][p]['xq'],
 }
 LABEL = {'pfn_raw': 'PFN impact score (public, score - 50)', 'pfn_z': 'Stat+ z (PFN score z, equal position weights)',
-         'sav': 'Season AV (sav, q = PFN z)', 'cwar': 'cWAR (board war)', 'xv': 'XV (board xv)'}
+         'sav': 'Season AV (sav, q = PFN z)', 'cwar': 'cWAR (board war)', 'xv': 'ARKV (board xv)'}
 
 
 def r2(x, y): return core.r2(list(x), list(y))
@@ -273,7 +273,7 @@ def run_candidates():
     chooseD2.c = {}
     o, sq = score_rows(rowsC[0], 0.0, chooseD2)
     C['D2_sos'] = dict(target='describe', base=base_d['oos'], cand=o['oos'], c=chooseD2.c, **paired(sqD, sq))
-    # D3 XV in place of cWAR
+    # D3 ARKV in place of cWAR
     o, sq = describe(M['xv'], 7, YEARS)
     C['D3_xv'] = dict(target='describe', base=base_d['oos'], cand=o['oos'], bySeason=o['bySeason'], baseBy=base_d['bySeason'], **paired(sqD, sq))
     # D4 ungraded starter time at CWAR_V + SAV_W c

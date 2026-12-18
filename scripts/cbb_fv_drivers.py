@@ -12,7 +12,7 @@ and a salted one), and a player-clustered paired t on the per-row deviance chang
 gain in both splits, >= 4/5 folds in each, clustered t >= 2. The candidates are draft-analytics staples the board had
 not tried: age-adjusted and peak production, development slope, skill for size (passing, shooting, blocks by a guard),
 team context (team strength, share of the team's production, conference strength), availability (games missed),
-transfer level, pedigree x production and pedigree decay. The outcome is cbb_fit's: realized FV on peak NBA XPM.
+transfer level, pedigree x production and pedigree decay. The outcome is cbb_fit's: realized FV on peak NBA ARKPM.
     python3 scripts/cbb_fv_drivers.py --hurdle +bpm3_age     # phase 2: drivers limited to the P(NBA) rung (*@1, *@2)
     python3 scripts/cbb_fv_drivers.py --forward a.json b.json   # two cbb_fit.json fits on the 2017-20 boards
 
@@ -119,7 +119,7 @@ def extra(c, i, f):
     # age-adjusted production: BPM over the age curve (about +1.5 BPM a year of age among college players)
     f['bpm_age'] = f['bpm'] - 1.5 * (f['age'] - 20.5)
     f['bpm3_age'] = f['bpm3'] - 1.5 * (f['age'] - 20.5)
-    # Dec 7 2026 (scripts/research/cbb_pxpm_age_dec07/prereg.md): pXPM against age, and a flattening of the age penalty past 23
+    # Dec 7 2026 (scripts/research/cbb_pxpm_age_dec07/prereg.md): pARKPM against age, and a flattening of the age penalty past 23
     f['pxpm_x_age'] = f['pxpm'] * (f['age'] - 20.5) if f.get('pxpm') is not None else None
     f['pxpm_age'] = f['pxpm'] - 1.5 * (f['age'] - 20.5) if f.get('pxpm') is not None else None
     f['age_old'] = max(0.0, f['age'] - 23.0)

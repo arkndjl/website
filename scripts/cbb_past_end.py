@@ -65,7 +65,7 @@ def main():
             draft = nb.get('draft'); pick = nb.get('pick')
             rows.append([Y, k, c['name'], s['team'], s['conf'], cls, s.get('ht'), fv_scale.fv_of('cbb', float(h[i])), False, round(float(h[i]), 2),
                          round(1 - d['tiers'][0], 4) if d else None, int(y) if scored else None,
-                         ((('peak XPM %+.1f, ' % (round(nb['peakXpm'], 1) + 0.0)) if y > 20 and nb.get('peakXpm') is not None else '') + (nb.get('role') or '')) if scored else None,
+                         ((('peak ARKPM %+.1f, ' % (round(nb['peakXpm'], 1) + 0.0)) if y > 20 and nb.get('peakXpm') is not None else '') + (nb.get('role') or '')) if scored else None,
                          draft, pick, 1 if new else 0, pos, s.get('role'), round(float(g[i]), 2),
                          fv_scale.fv_of('cbb', float(hp[i])), prk[int(i)]])
     # internationals of each draft class at their draft-day grade (cbb_draftday.intl_rows: the international model's

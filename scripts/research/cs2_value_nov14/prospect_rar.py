@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """CS2 prospects, pre-registered with the player value batch (Holm over 2): does the cumulative metric add to the
-prospect projection (next 12 months' RWA, scripts/cs2_players.py prospect_fit) beside rating + age + S/A share?
-  rar   RWA x last year's rounds / 1000 (rounds above average, the board's RAR before its replacement shift)
+prospect projection (next 12 months' ARKRWA, scripts/cs2_players.py prospect_fit) beside rating + age + S/A share?
+  rar   ARKRWA x last year's rounds / 1000 (rounds above average, the board's RAR before its replacement shift)
   lr12  log of last year's rounds (volume alone)
 Tune cutoffs before HELD, held cutoffs scored; paired t on round-weighted squared error (negative = better).
     python3 scripts/research/cs2_value_nov14/prospect_rar.py -> prospect_rar.json beside it"""

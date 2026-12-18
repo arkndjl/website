@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""1NT preview blend under the priced five: a x logit(elo/talent) + b x RWA gap / 100.
+"""1NT preview blend under the priced five: a x logit(elo/talent) + b x ARKRWA gap / 100.
 
     python3 scripts/esea_blend_research.py [--out FILE]   # research/esea_matches.json.gz -> data/esea_blend_research.json (~2 min)
 
 The elo/talent term exists only where the page saved its rankings (S59), so the tune seasons (S54-S57) cannot
-refit the pair. They can say how the RWA slope moves when a side is priced as the expected (sharp) five instead
+refit the pair. They can say how the ARKRWA slope moves when a side is priced as the expected (sharp) five instead
 of the five who played: b = shipped b x (tune slope, sharp five) / (tune slope, actual five). That b is scored
 against the shipped one on the held rows that have the page's inputs, paired by match, clustered by match day."""
 import json

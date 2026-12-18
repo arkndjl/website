@@ -3,13 +3,13 @@
 {{- with site.Data.payrolls.soccer -}}
 {{- $D := . -}}
 {{- $date := lower ((time $D.asof).Format "Jan 2, 2006") -}}
-{{- $about := "Salary Sport's basic-wage estimates (bonuses out), published in pounds and shown in euros at its own 1.2 rate. Estimates, not club figures. SVAR = the player's 2025-26 season value over replacement in goals." -}}
+{{- $about := "Salary Sport's basic-wage estimates (bonuses out), published in pounds and shown in euros at its own 1.2 rate. Estimates, not club figures. ARKSVAR = the player's 2025-26 season value over replacement in goals." -}}
 {{- if eq ($.Get "view") "players" -}}
 {{- $om := partialCached "ovrmap.html" "soccer" "soccer" -}}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "player wages") "icon" "soccer" "filter" "League,Team,Pos" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,Wage,OVR,Pos,Team,Age,Thru,SVAR" "gfxDate" $date "gfxMax" "25" "class" "pay") -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "player wages") "icon" "soccer" "filter" "League,Team,Pos" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Player,Wage,OVR,Pos,Team,Age,Thru,ARKSVAR" "gfxDate" $date "gfxMax" "25" "class" "pay") -}}
 <table class="cfb__table pay__table pay__table--pl">
   <thead><tr><th>RK</th><th>Player</th><th class="pay__k" title="estimated basic wage, 2026-27, €M a year">Wage</th><th>Pos</th><th>Team</th><th title="the club's league, 2026-27">League</th><th>Age</th>
-    <th title="estimated basic wage, €K a week">€K/wk</th><th title="month the contract ends">Thru</th><th title="OVR: overall 0-99 on p/90 put on a full season (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season, big five">OVR</th><th class="cfb__g" data-term="SVAR" title="SVAR, 2025-26 (big five only)">SVAR</th></tr></thead>
+    <th title="estimated basic wage, €K a week">€K/wk</th><th title="month the contract ends">Thru</th><th title="OVR: overall 0-99 on p/90 put on a full season (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season, big five">OVR</th><th class="cfb__g" data-term="ARKSVAR" title="ARKSVAR, 2025-26 (big five only)">ARKSVAR</th></tr></thead>
   <tbody>
   {{- range $i, $p := sort $D.players "w" "desc" }}
   <tr><td class="cfb__rk">{{ add $i 1 }}</td>
@@ -26,11 +26,11 @@
 </table>
 {{- partial "wintable-close.html" (dict "rows" (len $D.players) "note" (printf "%s · estimates · updated %s" $D.label $date) "about" $about) -}}
 {{- else -}}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "club wages") "icon" "soccer" "filter" "League" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Team,Wages,League,Top,Off,FA,SVAR" "gfxDate" $date "gfxMax" "25" "class" "pay") -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "club wages") "icon" "soccer" "filter" "League" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,Team,Wages,League,Top,Off,FA,ARKSVAR" "gfxDate" $date "gfxMax" "25" "class" "pay") -}}
 <table class="cfb__table pay__table">
   <thead><tr><th title="rank by estimated wage bill">RK</th><th>Team</th><th class="pay__k" title="estimated basic wage bill, 2026-27, €M a year (every listed player)">Wages</th><th title="the club's league, 2026-27">League</th>
     <th title="highest estimated wage at the club, €M a year">Top</th><th title="estimated wages of the contracts that end by June 2027, €M">Off</th><th title="contracts that end by June 2027">FA</th>
-    <th title="players listed">N</th><th class="cfb__g" data-term="SVAR" title="the listed players' SVAR, 2025-26 (big five only)">SVAR</th></tr></thead>
+    <th title="players listed">N</th><th class="cfb__g" data-term="ARKSVAR" title="the listed players' ARKSVAR, 2025-26 (big five only)">ARKSVAR</th></tr></thead>
   <tbody>
   {{- range $i, $t := $D.teams }}
   <tr><td class="cfb__rk">{{ add $i 1 }}</td>

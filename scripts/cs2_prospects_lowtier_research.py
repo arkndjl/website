@@ -13,7 +13,7 @@ A. bo3.gg lower tiers. The live prospect pool needs 1,000+ rounds in the last ye
    significant (|t| < 2); otherwise a band-term refit is tried (fit on tune, scored on held, must not hurt the
    live pool's rows).
 B. ESEA (NA, FACEIT box lines). ESEA players found on bo3.gg (nickname key + 2 of the same five on one bo3.gg team,
-   or the team name) with 600+ bo3.gg rounds in the year after a cutoff: their ESEA RWA and division at the cutoff
+   or the team name) with 600+ bo3.gg rounds in the year after a cutoff: their ESEA ARKRWA and division at the cutoff
    (scripts/esea_rwa_research.py ratings) against that later pro-scale rating. Scored against the band constant
    (ESEA-only players' mean later rating) on the held cutoffs. Too few rows (<60 held) = not gradable.
 Outcome target and cutoffs as prospect_fit: rating over the next 12 months, opponent-credited, 600+ rounds.
@@ -206,7 +206,7 @@ def part_b(M, c, p, pdir):
     ids = esea_ids(M)
     res = {"matched": len(ids)}
     ms = json.load(gzip.open(R.SR.ARCHIVE if hasattr(R.SR, "ARCHIVE") else ROOT / "research" / "esea_matches.json.gz"))
-    # ESEA rating at each cutoff: rounds-weighted mean of the player's FACEIT RWA lines over the prior year
+    # ESEA rating at each cutoff: rounds-weighted mean of the player's FACEIT ARKRWA lines over the prior year
     # (fit's stat weights), plus his rounds-weighted division level (Open -2 .. Advanced +1)
     fitp = json.load(open(ROOT / "data" / "esea_rwa_fit.json"))
     beta = fitp.get("beta") or fitp.get("weights")

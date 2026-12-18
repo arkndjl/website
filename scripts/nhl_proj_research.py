@@ -11,11 +11,11 @@ traded-player split and the refit pWAR: 1/.5/.25, K 5 h, KG 200 h).
 Targets: y1 = WAR in S+1, y3 = WAR summed over S+1..S+3 (S <= 2023), each season at an 82-game pace (2013 48,
 2020 70, 2021 56 games); a season out of the league counts 0 (replacement).
 Inputs at the end of season S:
-    pw   pWAR at an 82-game pace (pWAR x 82 / games): HPM over replacement x TOI82
+    pw   pWAR at an 82-game pace (pWAR x 82 / games): ARKHPM over replacement x TOI82
     pm   the percentile tab's Marcel value (scripts/player_pctl.py): descriptive WAR a minute over S, S-1, S-2
          (1/.7/.5), shrunk with 1,600 minutes toward the group mean, x TOI82
     A    age - 27 (age on Sep 15 of the season's start year), by group
-    r    HPM - replacement (goals a 60), lt = ln(1 + TOI82 / 100)
+    r    ARKHPM - replacement (goals a 60), lt = ln(1 + TOI82 / 100)
 Forms, pre-registered (7, both targets, skaters and goalies apart), leave one season out:
     flat   y1 = pw, y3 = 3 pw                                    (the live pWAR held flat)
     cal    a + b pw                                              (baseline: pWAR, calibrated)
@@ -172,7 +172,7 @@ def arr(rs, keys=('S', 'age', 'pw', 'pm', 'r', 'lt', 'y1', 'y3')):
 
 
 def h1_tables(fitd):
-    """{S: {key: (h1, toi s)}}: one season's HPM-weighted rate (goals a 60, uncentred, before the shrink), from the
+    """{S: {key: (h1, toi s)}}: one season's ARKHPM-weighted rate (goals a 60, uncentred, before the shrink), from the
     MoneyPuck summaries (scripts/.cache/nhl/mp): skaters sum w_c x component, goalies w_gsax x GSAx a 60"""
     import nhl_players as P
     w = fitd['w']
@@ -208,7 +208,7 @@ DRAWS, TSD = 10, 0.25
 def partial(rs, grps, fitd, H, rng):
     """the season in progress: features from a share f of season S, simulated from the full one. h1_S and WAR an hour
     get correlated sampling noise (noise()), scaled 1 / (h f) - 1 / h; TOI82 gets ln noise N(0, .25 sqrt((1 - f) / f))
-    (role changes: an assumption, as on the NBA rookie board); HPM moves by the change in its Marcel mean (K and the
+    (role changes: an assumption, as on the NBA rookie board); ARKHPM moves by the change in its Marcel mean (K and the
     shrink target as the live fit), and pWAR, the Marcel WAR, r and lt follow. bfull vs both per f, leave one season
     out; t by player (draws averaged)."""
     G = grps == ['G']

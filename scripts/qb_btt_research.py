@@ -16,7 +16,7 @@ paywalled; no free per-throw or per-season source exists. Proxies, fixed before 
     btt    completions gaining 25+ yards, a dropback (attempts + sacks)
 Talent test (the FV-driver question):
   NFL  QB season t -> t+1 (250+ dropbacks both, regular season 2014-25): next-season EPA a dropback on this season's
-       EPA a dropback, CPOE, sack rate and INT rate (the XV QB parts the play-by-play has), plus the proxy. One season
+       EPA a dropback, CPOE, sack rate and INT rate (the ARKV QB parts the play-by-play has), plus the proxy. One season
        out; pass = coefficient t >= 2 (+), held-out squared error below the base at paired t <= -1.5, most seasons won.
   CFB  the proxy as a candidate FV driver in the wide FV harness (scripts/cfb_fv_refit.mjs --wide --stage=cand
        --gates, cand key bttQ|QB, from scripts/.cache/fvrefit/btt.json written here with --cfb-fv).

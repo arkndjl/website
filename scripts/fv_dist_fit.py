@@ -8,7 +8,7 @@ CFB and college basketball boards (data/fv_dist.json, read by fetch_cfb.mjs, cfb
 
 Outcome: the realized FV on each board's own scale. CFB: NFL AV a season (drafts 2020-23, AV through 2025, undrafted
 0) read back through the board's AV map (cfb_teams.mjs AV_BY_FV), so 50 = 3.7 AV a season, 60 = 5.0, and an outcome
-below 0.4 AV a season sits under 30. Basketball: the career's peak-XPM FV (cbb_fit.py; 20 = never reached the NBA).
+below 0.4 AV a season sits under 30. Basketball: the career's peak-ARKPM FV (cbb_fit.py; 20 = never reached the NBA).
 
 Model: a location-scale ordered probit on the outcome ladder (bins cut at 30, 35, ... 70). The location is the
 player's graded FV (piecewise linear: CFB hinges at 45 and 60, basketball one hinge picked held out), the same for everyone with that grade, so the headline FV
@@ -574,7 +574,7 @@ def scorecard_cbb(out):
     terms = [t for t in base + extra if t[0] in names]
     folds = np.array([int(hashlib.md5(r['name'].encode()).hexdigest(), 16) % 5 for r in rows])
     out['cbb']['scorecard'] = scorecard('cbb', rows, folds, terms,
-                                        f'{len(rows):,} board rows, the top 300 of each 2009-10 to 2015-16 preseason board, graded out of fold and held out a fifth of the players at a time; outcome: the FV the NBA career earned on peak XPM')
+                                        f'{len(rows):,} board rows, the top 300 of each 2009-10 to 2015-16 preseason board, graded out of fold and held out a fifth of the players at a time; outcome: the FV the NBA career earned on peak ARKPM')
     HINGES = (45, 60)
 
 

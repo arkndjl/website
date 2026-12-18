@@ -19,7 +19,7 @@ Sources
        static/data/nhl-war/<season>.json of the last full season before the signing year (WAR, pWAR, 3Y, TOI).
   NBA  Basketball-Reference transactions (signed to a multi-year or plain contract in the offseason, not two-way,
        10-day, Exhibit 10 or extensions) joined to the signing team's salary the next season (team salary tables) /
-       that season's cap. Metrics from static/data/nba-xpm/<season>.json (XPM, VORX, minutes) of the season before.
+       that season's cap. Metrics from static/data/nba-xpm/<season>.json (ARKPM, VORA, minutes) of the season before.
        Ceiling: the max by years in the league (25 / 30 / 35% of the cap); floor: the minimum.
   NFL  OverTheCap via nflverse (historical_contracts.parquet): veteran contracts (3+ years after the draft, or
        undrafted), APY / cap that year. Metrics from the NFL WAR board (scripts/nfl_war.py board) of the season
@@ -378,7 +378,7 @@ def nba_signings(y):
 
 
 def nba_service(files, pid, y):
-    """seasons in the league before y: seasons on the XPM files, or for a player already on the first (2010) file,
+    """seasons in the league before y: seasons on the ARKPM files, or for a player already on the first (2010) file,
     his age then less 20"""
     ys = [k for k in files if k < y and pid in files[k][1]]
     if not ys:
@@ -404,7 +404,7 @@ def nba_files():
 
 
 def _role_sxpm(p, games):
-    """the board XPM as the fit was trained on it (Oct 31 shrink: role mean, k 300; nba_xpm.role_sxpm)"""
+    """the board ARKPM as the fit was trained on it (Oct 31 shrink: role mean, k 300; nba_xpm.role_sxpm)"""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import nba_xpm
     v = nba_xpm.role_sxpm(p, games) if p.get('mp') else None

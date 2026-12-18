@@ -4,15 +4,15 @@
 
     python3 scripts/nba_prior_research.py     # writes data/nba_prior_research.json (numpy)
 
-1. Rookies. The model now values last summer's draftees at their slot's rookie XPM and minutes (a + b ln(pick)). Do
+1. Rookies. The model now values last summer's draftees at their slot's rookie ARKPM and minutes (a + b ln(pick)). Do
    college numbers add to the slot? Candidates, all known on draft night: the college basketball board's preseason
    grade for the draft season (fvx, its expected FV; boards before 2017 graded out of fold), its P(NBA), the final
    college season's Barttorvik BPM and minutes share, career minutes-weighted BPM, height, power conference, age,
    international (no college line). Walk-forward by rookie season, fit only on earlier rookie classes.
    python3 scripts/nba_prior_research.py --write-college   # scripts/nba_rookie_college.json from the CBB kit
-2. Aging. A veteran's prior is his last two seasons' XPM, minutes-weighted and shrunk; it has no age term. Delta
+2. Aging. A veteran's prior is his last two seasons' ARKPM, minutes-weighted and shrunk; it has no age term. Delta
    method on players who logged minutes in back-to-back seasons (weight = harmonic mean of the two minutes): the
-   change in XPM by age, fit only on earlier season pairs, added to the prior. Scored on next-season XPM, weighted
+   change in ARKPM by age, fit only on earlier season pairs, added to the prior. Scored on next-season ARKPM, weighted
    by next-season minutes.
 Kept by the fit's rule: paired t <= -1.5 on 2015-21 and 2022-26 no worse.
 """
@@ -35,7 +35,7 @@ POWER = {'ACC', 'B10', 'B12', 'SEC', 'BE', 'P12'}
 
 
 def xfile(S):
-    fn = os.path.join(N.XPM, f'{S}.json')
+    fn = os.path.join(N.ARKPM, f'{S}.json')
     return {p['id']: p for p in json.load(open(fn))['players'] if p.get('xpm') is not None} if os.path.exists(fn) else {}
 
 
@@ -222,7 +222,7 @@ def aging():
     pairs = np.array(pairs, float)
 
     def curve(S):
-        """mean XPM change by age (S-1 age +1), harmonic-minutes weighted, pairs ending before S; ages <=20 and >=36
+        """mean ARKPM change by age (S-1 age +1), harmonic-minutes weighted, pairs ending before S; ages <=20 and >=36
         pooled, each age shrunk to a quadratic fit of the curve"""
         k = pairs[:, 0] < S
         a, d, w = np.clip(pairs[k, 1], 20, 36), pairs[k, 2], pairs[k, 3]

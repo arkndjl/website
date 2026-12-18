@@ -6,12 +6,12 @@ OVR is predictive: it reads each sport's most predictive player rate, recalibrat
 the extra inputs that passed held out (scripts/research/ovr_nov28/run.py -> research/ovr_research.json; leave one season
 out, scored on next-season rate error, next-season value r and team results, a pass needs |t| >= 2 on one and no loss
 past t = 1 on the others):
-    NBA     pXPM (sxpm)                                              nothing else passed
+    NBA     pARKPM (sxpm)                                              nothing else passed
     NHL     pWAR a 60 (PR #1395), F / D + its slope on career TOI     G: + age, age^2
-    soccer  p/90 + SV x min / (min + median) + age, age^2 + position
+    soccer  p/90 + ARKSV x min / (min + median) + age, age^2 + position
     NFL     pXP/60 (already within sub-position, three seasons)       not tested here (history files hold 2023-25 only)
     tennis  ARK (log-odds of the win chance against the average top-50 player), per tour
-    CS2     RWA rating
+    CS2     ARKRWA rating
 The rate z then maps onto one scale shared by every league (players, LINE): the 4th-best player on an average team (rank
 4 x teams) is 80, rank 0.8 x teams is 86, soft cap above 90, floor 20; teams keep two slopes, replacement 60, the median team 75, the best 97.
 Starters: NBA the top 150 in minutes a season, NHL the top 12 F / 6 D / 1 G a team in TOI, soccer 1,800+ minutes,
@@ -73,7 +73,7 @@ def tiebreak(sp, rows):
     """order within one OVR (Noah, Nov 28 2026): this season's minutes / TOI first where it passed held out against the unrounded
     grade among tied pairs (scripts/research/ovr_nov28/tiebreak.py: share of tied pairs ordered right on next-season value, NBA
     .556 to .586 t 3.61, NHL F .520 to .576 t 6.88, NHL D t 4.17, soccer t 6.75); the current descriptive rate lost everywhere (NBA
-    XPM t -6.70). NHL TOI is read against his group's median so goalies and skaters compare. NFL snaps failed (t 1.88): the
+    ARKPM t -6.70). NHL TOI is read against his group's median so goalies and skaters compare. NFL snaps failed (t 1.88): the
     unrounded grade. Then the unrounded grade (z, NFL ou)"""
     if sp in ('nba', 'soccer', 'nhl'):
         med = {}
@@ -193,13 +193,13 @@ def nba_fit(par):
         T.append(max(r['z'] for r in rows if r['n'] >= 1000))
     rep = (jload(os.path.join(ROOT, 'data', 'repl_levels.json'), {}).get('nba') or {}).get('level', -1.4)
     return {'r': round(rep, 3), 's': round(st.mean(S), 3), 'a': round(st.mean(A), 3), 't': round(st.mean(T), 3), 'dMed': round(st.mean(D), 3),
-            'from': [2016, max(F) - 1], 'unit': 'pXPM'}
+            'from': [2016, max(F) - 1], 'unit': 'pARKPM'}
 
 
 def nba_build(par, K):
     F = nba_files(); cur = max(F); rows = nba_rows(cur, F); out = []
     have = {r['id'] for r in rows}
-    if cur - 1 in F:   # out all season (injured, unsigned): last season's pXPM is his projection for this one
+    if cur - 1 in F:   # out all season (injured, unsigned): last season's pARKPM is his projection for this one
         inj = injured('nba')
         rows += [dict(r, out=1, age=(r['age'] + 1) if r.get('age') is not None else None) for r in nba_rows(cur - 1, F)
                  if r['id'] not in have and r['n'] >= 500 and nkey(r['p']['n']) in inj]
@@ -219,10 +219,10 @@ def nba_build(par, K):
                     'xc': {'mpg': r2(p['mp'] / p['g'], 1) if p.get('g') else None, 'po': r2(p.get('soxpm'), 1), 'pd': r2(p.get('sdxpm'), 1),
                            'pr': r2((pj.get(p['id']) or {}).get('pxpm'), 1), 'p1': r2((pj.get(p['id']) or {}).get('p1'), 1),
                            'p3': r2((pj.get(p['id']) or {}).get('p3'), 1)}})
-    return out, {'season': cur, 'label': f'{cur - 1}-{str(cur)[2:]}', 'metric': 'pXPM', 'desc': 'XPM', 'sample': 'MP', 'xcols': [
-        ['mpg', 'MPG', 'minutes a game this season (the role input)', '%.1f'], ['po', 'pO-XPM', 'projected offensive XPM next season', '%+.1f'],
-        ['pd', 'pD-XPM', 'projected defensive XPM next season', '%+.1f'], ['pr', 'Proj', 'XPM to date blended with his preseason prior', '%+.1f'],
-        ['p1', '1Y', 'projected XPM next season when he plays', '%+.1f'], ['p3', '3Y', 'projected XPM over the next three seasons x the chance he plays', '%+.1f']]}
+    return out, {'season': cur, 'label': f'{cur - 1}-{str(cur)[2:]}', 'metric': 'pARKPM', 'desc': 'ARKPM', 'sample': 'MP', 'xcols': [
+        ['mpg', 'MPG', 'minutes a game this season (the role input)', '%.1f'], ['po', 'pO-ARKPM', 'projected offensive ARKPM next season', '%+.1f'],
+        ['pd', 'pD-ARKPM', 'projected defensive ARKPM next season', '%+.1f'], ['pr', 'Proj', 'ARKPM to date blended with his preseason prior', '%+.1f'],
+        ['p1', '1Y', 'projected ARKPM next season when he plays', '%+.1f'], ['p3', '3Y', 'projected ARKPM over the next three seasons x the chance he plays', '%+.1f']]}
 
 
 # ---------------------------------------------------------------- NHL
@@ -374,7 +374,7 @@ def nhl_build(pars, K):
         ['r60', 'pWAR/60', 'projected WAR a 60 minutes, shrunk by career TOI (the rate OVR reads)', '%.3f'], ['tpg', 'TOI/GP', 'minutes a game this season (the role input, forwards)', '%.1f'],
         ['pw', 'pWAR', 'projected WAR over his minutes this season', '%.1f'],
         ['tr', 'TREND', "this season's pWAR a 60 less last season's (the trend input, forwards)", '%+.3f'],
-        ['sys', 'OFF xG%', "his team's 5-on-5 expected-goal share with him off the ice (team and system input, skaters)", '%.1f'], ['hpm', 'HPM', 'projected goals a 60 over an average player', '%+.2f'],
+        ['sys', 'OFF xG%', "his team's 5-on-5 expected-goal share with him off the ice (team and system input, skaters)", '%.1f'], ['hpm', 'ARKHPM', 'projected goals a 60 over an average player', '%+.2f'],
         ['p3', '3Y', 'projected WAR over the next three seasons', '%.1f'], ['il', 'IN 3Y', 'chance he plays in the NHL three seasons from now, %', '%.0f']]}
 
 
@@ -415,7 +415,7 @@ def soccer_build(par, K):
                     'm': r2(p['pg90'], 3), 'x': None if r.get('out') else r2(r['D'], 3), 'smp': 0 if r.get('out') else p['min'],
                     'g': 0 if r.get('out') else p.get('mp'), 'z': r2(z * SOC_FULL, 3),
                     'xc': {'pj': r2(p.get('pj'), 1), 'p3': r2(p.get('p3'), 1), 'xmv': r2(p.get('xmv'), 1)}})
-    return out, {'season': cur, 'label': f'{cur - 1}-{str(cur)[2:]}' if cur else '', 'metric': 'p/90', 'desc': 'SV', 'sample': 'Min', 'xcols': [
+    return out, {'season': cur, 'label': f'{cur - 1}-{str(cur)[2:]}' if cur else '', 'metric': 'p/90', 'desc': 'ARKSV', 'sample': 'Min', 'xcols': [
         ['pj', '1Y', 'projected GAR next season if he plays in the big five', '%.1f'], ['p3', '3Y', 'projected GAR over the next three seasons', '%.1f'],
         ['xmv', 'xMV', 'estimated market value, EUR millions', '%.1f']]}
 
@@ -467,8 +467,8 @@ TEN_RES = os.path.join(ROOT, 'research', 'ovr_tennis_research.json')
 
 def tennis_par(tour):
     """the tour's OVR inputs that passed the OVR gate (scripts/research/arkmetrics_dec17/tennis/score.py, the registered
-    retest ovr_tennis_cs2_ideas run Dec 17 2026 on Dec 31 rows 2011-25): ATP reads ARK with this season's rPA and age
-    (next season's SV a match, held-out squared error .01479 to .01346, t -4.95, 14/15 seasons; value r .747 to .758,
+    retest ovr_tennis_cs2_ideas run Dec 17 2026 on Dec 31 rows 2011-25): ATP reads ARK with this season's rARKPA and age
+    (next season's ARKSV a match, held-out squared error .01479 to .01346, t -4.95, 14/15 seasons; value r .747 to .758,
     t 4.78; the same two inputs on the 200 best by ARK). WTA stays on ARK alone (the two readings kept different inputs)"""
     o = (jload(TEN_RES, {}) or {}).get(tour) or {}
     return {'beta': o['beta'], 'ship': o['ship'], 'consts': o['consts']} if o.get('ship') and o.get('beta') else None
@@ -478,8 +478,8 @@ def tennis_build(tour, K=None, par=None):
     d = (jload(os.path.join(ROOT, 'data', 'tennis.json'), {}).get('tours') or {}).get(tour, {})
     P = [p for p in d.get('players', []) if p.get('ark') is not None]
     if par:
-        # D is the board's rPA (over the top-100 mean: the fit's rows were not centred, which moves every z by one
-        # constant and no rank); a row with no statistics in the 52 weeks takes the rPA its ARK predicts on the board
+        # D is the board's rARKPA (over the top-100 mean: the fit's rows were not centred, which moves every z by one
+        # constant and no rank); a row with no statistics in the 52 weeks takes the rARKPA its ARK predicts on the board
         have = [(logit(p['ark']), p['rpa']) for p in P if p.get('rpa') is not None]
         if len(have) > 2:
             mx, my = st.mean(x for x, _ in have), st.mean(y for _, y in have)
@@ -492,7 +492,7 @@ def tennis_build(tour, K=None, par=None):
     zs = sorted((zf(p) for p in P), reverse=True)
     if K is None:
         K = {'r': round(zs[min(99, len(zs) - 1)], 4), 's': round(zs[min(PER_TEAM * TEAMS['tennis'], len(zs)) - 1], 4), 'a': round(zs[round(ASTAR * TEAMS['tennis']) - 1], 4), 't': round(st.mean(zs[:3]), 4),
-             'unit': "next season's SV a match" if par else 'ARK log-odds'}
+             'unit': "next season's ARKSV a match" if par else 'ARK log-odds'}
     out = []
     for p in P:
         z = zf(p)
@@ -501,10 +501,10 @@ def tennis_build(tour, K=None, par=None):
                     'xc': dict({k: r2(p[k] * 100, 1) if p.get(k) is not None else None for k in ('pj12', 'pH', 'pC', 'pG')},
                                **({'rpa': r2(p.get('rpa'), 1)} if par else {}))})
     return out, {'label': tour.upper(), 'metric': 'ARK', 'desc': 'Rank', 'sample': 'Matches', 'xcols': (
-        [['rpa', 'rPA', 'points won a 100 points over the average top-100 player against the same opponents, last 52 weeks; with ARK and age, an OVR input', '%+.1f']] if par else []) + [
+        [['rpa', 'rARKPA', 'points won a 100 points over the average top-100 player against the same opponents, last 52 weeks; with ARK and age, an OVR input', '%+.1f']] if par else []) + [
         ['pj12', '1Y', 'projected ARK in 12 months if still active', '%.1f'], ['pH', 'Hard', 'win chance against the average top-50 player on hard courts, %', '%.0f'],
         ['pC', 'Clay', 'the same on clay, %', '%.0f'], ['pG', 'Grass', 'the same on grass, %', '%.0f']],
-        'inputs': (['ARK'] + [{'holistic': 'rPA', 'holisticN': 'rPA', 'shrink': 'matches', 'age': 'age'}.get(v, v) for v in par['ship']]) if par else ['ARK']}, K
+        'inputs': (['ARK'] + [{'holistic': 'rARKPA', 'holisticN': 'rARKPA', 'shrink': 'matches', 'age': 'age'}.get(v, v) for v in par['ship']]) if par else ['ARK']}, K
 
 
 # ---------------------------------------------------------------- CS2
@@ -513,7 +513,7 @@ def cs2_build(K=None):
     if K is None:
         t1 = [p['rwa'] for p in P if p.get('tier') == 1]
         top = sorted((p['rwa'] for p in P), reverse=True)[:3]
-        K = {'r': d.get('repl', -2.91), 's': round(sorted((p['rwa'] for p in P), reverse=True)[PER_TEAM * TEAMS['cs2'] - 1], 3), 'a': round(sorted((p['rwa'] for p in P), reverse=True)[round(ASTAR * TEAMS['cs2']) - 1], 3), 't': round(st.mean(top), 3), 'unit': 'RWA'}
+        K = {'r': d.get('repl', -2.91), 's': round(sorted((p['rwa'] for p in P), reverse=True)[PER_TEAM * TEAMS['cs2'] - 1], 3), 'a': round(sorted((p['rwa'] for p in P), reverse=True)[round(ASTAR * TEAMS['cs2']) - 1], 3), 't': round(st.mean(top), 3), 'unit': 'ARKRWA'}
     out = []
     for p in P:
         out.append({'n': p['n'], 'id': p.get('id'), 'tm': p.get('tm'), 'tk': p.get('tk'), 'logo': p.get('logo'), 'nat': p.get('nat'),
@@ -521,8 +521,8 @@ def cs2_build(K=None):
                     'x': r2(p.get('d90'), 2), 'smp': p.get('maps'), 'z': r2(p['rwa'], 3),
                     'xc': {'p6': r2(p.get('p6'), 2), 'rar': r2(p.get('rar'), 0), 'xtv': p.get('xtv')}})
     # the 6M column only while the projection passes its own gate (data/cs2_proj_fit.json `keep`); no row carries p6 otherwise
-    six = [['p6', '6M', 'projected RWA in six months if still active', '%+.2f']] if any(p.get('p6') is not None for p in P) else []
-    return out, {'label': '', 'metric': 'RWA', 'desc': 'Δ90', 'sample': 'Maps', 'xcols': six + [
+    six = [['p6', '6M', 'projected ARKRWA in six months if still active', '%+.2f']] if any(p.get('p6') is not None for p in P) else []
+    return out, {'label': '', 'metric': 'ARKRWA', 'desc': 'Δ90', 'sample': 'Maps', 'xcols': six + [
         ['rar', 'RAR', 'rounds above replacement over the last year', '%.0f']]}, K
 
 
@@ -532,7 +532,7 @@ def cs2_build(K=None):
 # season's team rating from the minutes they went on to play R2 .699 NBA / .522 NHL, against .579 / .451 on last season's
 # minutes, .585 / .364 on depth slots fit by rank and .584 / .383 on the top players equally). In season the minutes so far.
 #   NBA  sum(z x MP) / sum(MP) x 5 (team rating, points a 100 over average)    NHL  sum(WAR a 60 x TOI / 60) x 82 / games
-#   NFL  sum(pXP/60 x snaps / 60) / games                                     CS2  mean RWA of the five with the most maps
+#   NFL  sum(pXP/60 x snaps / 60) / games                                     CS2  mean ARKRWA of the five with the most maps
 def team_value(sp, rows):
     T = {}
     for r in rows:
@@ -554,7 +554,7 @@ def team_value(sp, rows):
             if len(five) == 5: out[t] = sum(r['z'] for r in five) / 5
     if sp == 'cs2':
         # the player board holds the top 400 only, so five of a team's players are on it for about 40 of the ranked teams; the
-        # rest take data/cs2.json's team RWA (the same RWA, every rated player of the current roster, 3+ needed, summed: / 5 is
+        # rest take data/cs2.json's team ARKRWA (the same ARKRWA, every rated player of the current roster, 3+ needed, summed: / 5 is
         # the mean), which reads r .99 against the board five where both exist (Dec 9 audit)
         for t in (jload(os.path.join(ROOT, 'data', 'cs2.json'), {}) or {}).get('teams') or []:
             if t.get('k') and t.get('rwa') is not None and t['k'] not in out:
@@ -585,7 +585,7 @@ def team_fit(P, K):
     TK['nfl'] = {'r': round(rep, 3), 's': round(st.median(v.values()), 3), 't': round(max(v.values()), 3), 'unit': 'pXP a game over average regulars'}
     rows, _, _ = cs2_build(K['cs2']); v, T = team_value('cs2', rows)
     t1 = [x for t, x in v.items() if any(r.get('tier') == 1 for r in T[t])]
-    TK['cs2'] = {'r': K['cs2']['r'], 's': round(st.median(t1), 3), 't': round(max(v.values()), 3), 'unit': 'mean RWA of the five'}
+    TK['cs2'] = {'r': K['cs2']['r'], 's': round(st.median(t1), 3), 't': round(max(v.values()), 3), 'unit': 'mean ARKRWA of the five'}
     return TK
 
 

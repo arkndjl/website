@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Test A of prereg.md: the RWA map slope. -> data/esea_game_research.json "slope"
+"""Test A of prereg.md: the ARKRWA map slope. -> data/esea_game_research.json "slope"
     python3 scripts/research/esea_game_nov30/test_a.py"""
 import json
 import math

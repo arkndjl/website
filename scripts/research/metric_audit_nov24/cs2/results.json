@@ -3,7 +3,7 @@
  "lockbox": "maps and series before 2026-11-11 only; months 2024-07..2026-10",
  "prereg_sha256": "d3515dc6405a998c0567e5ff8bd0caa0c91872ebe295f8516f5e62ef2050e947",
  "player": {
-  "RWA rating": {
+  "ARKRWA rating": {
    "describeIn": 0.2347,
    "describeInCI": [
     0.225,
@@ -32,7 +32,7 @@
    ],
    "nPlayerPairs": 18560
   },
-  "season RWA": {
+  "season ARKRWA": {
    "describeIn": 0.3165,
    "describeInCI": [
     0.308,
@@ -61,7 +61,7 @@
    ],
    "nPlayerPairs": 18560
   },
-  "box RWA (pm 0)": {
+  "box ARKRWA (pm 0)": {
    "describeIn": 0.2998,
    "describeInCI": [
     0.291,
@@ -269,15 +269,15 @@
  "mapsDescribe": 51430,
  "mapsPredict": 49738,
  "vsOurs": {
-  "RWA rating": {
+  "ARKRWA rating": {
    "describeHeld_vs_seasonRWA_t": 18.03,
    "predictBoard_vs_RWArating_t": 0.0
   },
-  "season RWA": {
+  "season ARKRWA": {
    "describeHeld_vs_seasonRWA_t": 0.0,
    "predictBoard_vs_RWArating_t": -10.02
   },
-  "box RWA (pm 0)": {
+  "box ARKRWA (pm 0)": {
    "describeHeld_vs_seasonRWA_t": 0.59,
    "predictBoard_vs_RWArating_t": -10.4
   },
@@ -449,7 +449,7 @@
       0.6757
      ]
     },
-    "team RWA, month start": {
+    "team ARKRWA, month start": {
      "ll": 0.6267,
      "llHeld": 0.6262,
      "r2": 0.1216,
@@ -474,7 +474,7 @@
     "VRS, month end": {
      "r2In": 0.0625
     },
-    "team RWA, month end": {
+    "team ARKRWA, month end": {
      "r2In": 0.1754
     }
    }
@@ -591,7 +591,7 @@
       0.6736
      ]
     },
-    "team RWA, month start": {
+    "team ARKRWA, month start": {
      "ll": 0.6263,
      "llHeld": 0.6245,
      "r2": 0.1218,
@@ -616,7 +616,7 @@
     "VRS, month end": {
      "r2In": 0.0683
     },
-    "team RWA, month end": {
+    "team ARKRWA, month end": {
      "r2In": 0.1712
     }
    }
@@ -721,7 +721,7 @@
    },
    "rows": [
     {
-     "name": "D1 season RWA pm 1.0",
+     "name": "D1 season ARKRWA pm 1.0",
      "base": 0.097,
      "cand": 0.0933,
      "t": -4.99,
@@ -732,7 +732,7 @@
      "pass": false
     },
     {
-     "name": "D2 season RWA pm 0 (box only)",
+     "name": "D2 season ARKRWA pm 0 (box only)",
      "base": 0.097,
      "cand": 0.097,
      "t": -0.06,
@@ -768,19 +768,19 @@
   }
  },
  "bestPredictive": {
-  "player": "RWA rating",
+  "player": "ARKRWA rating",
   "team": "ARK Ranking live blend (still best with duplicates dropped)"
  },
  "bestDescriptive": {
-  "player in sample": "season RWA",
-  "player held out": "RWA rating .151 vs season RWA with D4 .147 (intervals overlap)",
+  "player in sample": "season ARKRWA",
+  "player held out": "ARKRWA rating .151 vs season ARKRWA with D4 .147 (intervals overlap)",
   "team": "ARK player Elo at month end"
  },
  "passed": [
   "P2 player x map offsets (kmap 1000): shipped",
-  "D4 season RWA shrink: passed held out, reverted (season-only rule)"
+  "D4 season ARKRWA shrink: passed held out, reverted (season-only rule)"
  ],
- "esea_existing": "data/esea_rwa_fit.json held S58-S59: ESEA RWA ll .6216 vs player Elo .6317 vs 1NT ARK .6683 (not rescored here)",
+ "esea_existing": "data/esea_rwa_fit.json held S58-S59: ESEA ARKRWA ll .6216 vs player Elo .6317 vs 1NT ARK .6683 (not rescored here)",
  "dedupFix": {
   "heldLL_ARKplusVRS": {
    "before_leaky": 0.554,

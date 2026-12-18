@@ -8,7 +8,7 @@ A positional adjustment can move either part. This scores variants on held-out t
   level   L_s scales value[s] (the other spots rescaled so a team's level total is unchanged, team WAR = wins - 3)
   spread  M_s scales the part over an average regular
 
-Tests (board value = .4 XV + .6 AV WAR, XV on weights fit with the season left out):
+Tests (board value = .4 ARKV + .6 AV WAR, ARKV on weights fit with the season left out):
   missedPrior  game margin on team-season ratings + home field + each side's absent regulars, valued at LAST season's
                pace (points a game), no sub-position dummies: one slope for every position, then the residual drop per
                absence by group (0 = the positional level is right). Last season's value, so not read off the same games.

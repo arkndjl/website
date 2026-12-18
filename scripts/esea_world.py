@@ -50,7 +50,7 @@ def ts(m):
 def ark_pool(rows, st, vrs, p, raw, today):
     """ARK Ranking's pool and sort key, as cs2_model.build() has it: every team with 15+ series and one in the last 120
     days (Valve series and lower-tier bo3.gg matches), ordered on W_top . (five's player Elo + region offset, VRS points or the 400 floor) / 400. The top 150 are
-    re-sorted on the Bo3 chance against the top 20 (team map and RWA terms too), so a rank beyond ~150 is this order."""
+    re-sorted on the Bo3 chance against the top 20 (team map and ARKRWA terms too), so a rank beyond ~150 is this order."""
     global W0, W1
     try:   # the pool cs2_model.build() ranked (rebrands merged, same weights): data/cs2.json arkPool
         ap = json.loads((ROOT / "data" / "cs2.json").read_text())["arkPool"]
@@ -69,7 +69,7 @@ def ark_pool(rows, st, vrs, p, raw, today):
             if live.w:
                 w = live.w["top"]
         except Exception as ex:  # noqa: BLE001
-            print("RWA weights skipped:", ex)
+            print("ARKRWA weights skipped:", ex)
     W0, W1 = float(w[0]), float(w[1])
     vt = vrs.tab[vrs.dates[-1]]
     cut = (min(today, dt.date.fromisoformat(LASTV or today.isoformat())) - dt.timedelta(days=AF["idlePro"])).isoformat()

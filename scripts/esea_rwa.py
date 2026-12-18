@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""1NT RWA build: every recent ESEA league player's round win % added per round (data/esea_rwa.json).
+"""1NT ARKRWA build: every recent ESEA league player's round win % added per round (data/esea_rwa.json).
 
     python3 scripts/esea_rwa.py     # after fetch_esea.mjs (esea.yml); reads research/esea_matches.json.gz, the
                                     # run's .cache/esea/rounds.json (this season's maps) and data/esea_rwa_fit.json
@@ -67,7 +67,7 @@ ARK_STAB, ARK_STAB_TEAM = R.STAB, R.STAB_TEAM   # fetch_esea.mjs ARK_STAB (round
 
 
 def season_lines(M, c, th, p, es, center, cn, who=None):
-    """1NT members' league seasons: season RWA (that season's lines, opponents at their current RWA, shrunk k rounds
+    """1NT members' league seasons: season ARKRWA (that season's lines, opponents at their current ARKRWA, shrunk k rounds
     toward the division prior) and season ARK Rating (the page's stabilised ARK on the season's totals)
     -> {nick: {season: [rwa, ark, rounds]}}. who: other players ([{id, nick}], scripts/esea_milestones.py)"""
     import re
@@ -105,7 +105,7 @@ def season_lines(M, c, th, p, es, center, cn, who=None):
 
 
 def team_rwa(ms, th, M, center, cn, new_v):
-    """team RWA this season: the sum of its five most-used players' RWA (most rounds for the team this season), the
+    """team ARKRWA this season: the sum of its five most-used players' ARKRWA (most rounds for the team this season), the
     number the match preview compares -> {team id: [sum, players with league maps]}"""
     import re
     cur = int((re.search(r'S(\d{2})', cn) or [0, 0])[1] or 0)
@@ -180,8 +180,8 @@ def main():
     rk = sorted(pl.items(), key=lambda kv: -kv[1][0])
     seasons = season_lines(M, c, th, p, es, center, cn)
     # the division's season board (data/esea.json rankings.players, the S59 player rankings table): the same season
-    # line for every listed player, by FACEIT id -> [season RWA, rounds]. A season board reads the season's maps only
-    # (career RWA stays the model input: preview, team RWA, opponent credit)
+    # line for every listed player, by FACEIT id -> [season ARKRWA, rounds]. A season board reads the season's maps only
+    # (career ARKRWA stays the model input: preview, team ARKRWA, opponent credit)
     import re
     cur = str(int((re.search(r'S(\d{2})', cn) or [0, 0])[1] or 0))
     rkp = [{'id': x['id'], 'nick': x['id']} for x in (es.get('rankings') or {}).get('players') or [] if x.get('id')]

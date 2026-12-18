@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""CBB next-season VORX (Nov 3 2026; on XPM since Nov 26 2026): the inputs and the live projection shared by
-scripts/cbb_next_research.py (fit) and scripts/cbb_tabs.py (the VORX tab's Next column). Coefficients in data/cbb_next_fit.json.
+"""CBB next-season VORA (Nov 3 2026; on ARKPM since Nov 26 2026): the inputs and the live projection shared by
+scripts/cbb_next_research.py (fit) and scripts/cbb_tabs.py (the VORA tab's Next column). Coefficients in data/cbb_next_fit.json.
 
-    VORX (31 games) = (XPM + 1.4) x min% / 100 x 31 x .68 x .01872     (scripts/cbb_tabs.py VORX at a 31-game season; XPM = rXPM)
-    last season's view: M2 = OLS on last season's line (pXPM, 3-year BPM, min%, class, transfer and team strength,
-                        recruit rank, VORX, age, seasons, XPM over position, O-XPM, usage, height)
+    VORA (31 games) = (ARKPM + 1.4) x min% / 100 x 31 x .68 x .01872     (scripts/cbb_tabs.py VORA at a 31-game season; ARKPM = rARKPM)
+    last season's view: M2 = OLS on last season's line (pARKPM, 3-year BPM, min%, class, transfer and team strength,
+                        recruit rank, VORA, age, seasons, ARKPM over position, O-ARKPM, usage, height)
     this season's view: the in-season grid, coefficients by season share f = team games / 31 (linear between points);
-                        its history input is last season's pXPM (board form, scripts/cbb_xpm.py)
-Nov 26 2026 (scripts/research/xpm_swap_nov26/next.py, next_inseason.py): pXPM in the roster row for last-season BPM, walk-forward
-2016-26 RMSE t 22 (11/11 seasons); pXPM for the 3-year BPM in the grid, t 13 to 26 at every season share (11/11).
+                        its history input is last season's pARKPM (board form, scripts/cbb_xpm.py)
+Nov 26 2026 (scripts/research/xpm_swap_nov26/next.py, next_inseason.py): pARKPM in the roster row for last-season BPM, walk-forward
+2016-26 RMSE t 22 (11/11 seasons); pARKPM for the 3-year BPM in the grid, t 13 to 26 at every season share (11/11).
 """
 import datetime as dt
 import json
@@ -34,7 +34,7 @@ def f(x, d=None):
 
 
 def war(bpm, mp):
-    """VORX at a 31-game season from a rate (XPM; game BPM for a line to date) and min% (share of team minutes)"""
+    """VORA at a 31-game season from a rate (ARKPM; game BPM for a line to date) and min% (share of team minutes)"""
     return (bpm - REPL) * mp / 100 * K
 
 
@@ -45,8 +45,8 @@ def line(gbpm, obpm, usg, mins, team_games):
 
 def pxrow(r, td, prev, pm):
     """in-season inputs: r = the season in progress (yr, rg_lrk, unranked, age, seasons, hti, role; its BPM and minutes
-    are not read), td = to-date line (None at f 0), prev = the season before ({px: pXPM after it, min_per} or None), pm =
-    position -> minutes-weighted XPM mean of the season before"""
+    are not read), td = to-date line (None at f 0), prev = the season before ({px: pARKPM after it, min_per} or None), pm =
+    position -> minutes-weighted ARKPM mean of the season before"""
     lr = f(r.get('rg_lrk'))
     lr = lr if lr is not None and f(r.get('unranked'), 1) == 0 else -math.log(600)
     c = CLS.get(r['yr'], 3)
@@ -88,7 +88,7 @@ def bpm3(seasons, upto):
 
 
 def live(games, prior, season, gl):
-    """the season in progress -> {(board name, board team): next season's VORX}. prior = scripts/cbb_prior.json.gz (the
+    """the season in progress -> {(board name, board team): next season's VORA}. prior = scripts/cbb_prior.json.gz (the
     frozen preseason board: rows, careers, keep); games = this season's Barttorvik-shaped game rows; gl = column index
     (min, usg, obpm, gbpm, team, pid, muid, name). A career without a Barttorvik pid (freshmen) joins its game rows by
     name key + Barttorvik team, as scripts/cbb_live.py does."""

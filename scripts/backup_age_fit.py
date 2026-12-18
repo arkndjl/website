@@ -14,8 +14,8 @@ leaves the league or the team's data counts at replacement). Model: target = a +
 season is predicted by pairs whose two-season target was complete before it; scored against gap alone (paired squared
 errors, t). Coefficients shipped are the full-sample fit.
 
-  nba     static/data/nba-xpm/ (the grade is pXPM, the target XPM; age in years)
-  nhl     static/data/nhl-war/ (HPM; age in years)
+  nba     static/data/nba-xpm/ (the grade is pARKPM, the target ARKPM; age in years)
+  nhl     static/data/nhl-war/ (ARKHPM; age in years)
   soccer  static/data/soccer-war/ (GAR a 90; age from the Transfermarkt birth dates, scripts/data/soccer_mv_link)
   cbb     the CBB research seasons (BPM, which the history has; the age gap is the class gap, Fr 1 .. Sr 4, the
           only age the college boards carry for everyone). Departures dominate: a senior starter is gone next season.
@@ -41,7 +41,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from nba_xpm import VORX_REP  # noqa: E402  replacement XPM, the backup watch's NBA shrink target
+from nba_xpm import VORX_REP  # noqa: E402  replacement ARKPM, the backup watch's NBA shrink target
 OUT = os.path.join(ROOT, 'data', 'backup_age.json')
 RESEARCH = '/mnt/project-files/cbb/backtest/research_seasons.csv'
 H = 2                                                        # target horizon, seasons
@@ -63,7 +63,7 @@ def rate(by, pid, ys, w, val, use, k, r):
 
 def pro_pairs(S, key, team, grp, shape, nxt, val, use, age, k, repl, w, mn, grade=None, extra=None):
     """[(season, gap, age gap, two-season future gap)] for one sport's seasons S. grade(row): the backup watch's own
-    grade where it is not the weighted seasons (NBA: the board's pXPM, point in time in each season's file);
+    grade where it is not the weighted seasons (NBA: the board's pARKPM, point in time in each season's file);
     extra(by, pid, y) adds a fifth column, the pair's gap on a second rate (the d term)"""
     by = {y: {key(p): p for p in d['players']} for y, d in S.items()}
     gof = {}
@@ -168,7 +168,7 @@ def soccer_fit(S, sage):
 def cbb_pairs(path, px=False):
     """the live CBB grade (scripts/backup_watch.py cbb_grade): BPM this season and last at half weight, by minutes,
     shrunk to -6 with 240 minutes; backup and starter need 60 minutes, a gap of 1 BPM. px: last season's slot carries
-    his pXPM after that season (board form, point in time: scripts/cbb_xpm_hist.py), as the live grade has since Nov 26
+    his pARKPM after that season (board form, point in time: scripts/cbb_xpm_hist.py), as the live grade has since Nov 26
     2026; the target stays BPM. Off: scripts/research/ctx_nov27/cbb/r3_xgap.py, the terms refit on those pairs come out the
     same (b .481 -> .500, c 1.279 -> 1.265) and do not beat the shipped ones held out"""
     import pandas as pd
@@ -235,7 +235,7 @@ def fit(P, start_after=4):
     d = np.array(e1) - np.array(e0)
     X = np.c_[np.ones(len(P)), P[:, 1:3]]
     b = np.linalg.lstsq(X, P[:, 3], rcond=None)[0]
-    if np.mean(e1) > np.mean(e0):          # the age gap makes the held-out seasons worse (NBA on pXPM, which is already aged): gap alone
+    if np.mean(e1) > np.mean(e0):          # the age gap makes the held-out seasons worse (NBA on pARKPM, which is already aged): gap alone
         b = np.r_[np.linalg.lstsq(X[:, :2], P[:, 3], rcond=None)[0], 0.0]
     sd = float(P[:, 1].std())
     more, b3 = {}, b                  # z (the borrowed terms' units) stays on the gap + age fit
@@ -402,7 +402,7 @@ def main():
                              shape={'G': 2, 'F': 2, 'C': 1}, nxt={'G': ['G', 'F'], 'F': ['F', 'C', 'G'], 'C': ['C', 'F']},
                              val=lambda p: p.get('xpm'), use=lambda p: p['mp'], age=lambda p, y: p.get('age'),
                              k=lambda g: 500, repl=lambda y, g: VORX_REP, w=(1, .5, .25), mn=50,
-                             grade=lambda p: p.get('sxpm')))     # the backup watch grades by pXPM (Nov 27 2026)
+                             grade=lambda p: p.get('sxpm')))     # the backup watch grades by pARKPM (Nov 27 2026)
     F['nhl'] = nhl_fit()
     link = json.load(gzip.open(os.path.join(HERE, 'data', 'soccer_mv_link.json.gz'), 'rt'))
     dob = {u: link['dob'].get(str(t)) for u, t in link['p'].items()}

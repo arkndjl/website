@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rXPM round 3, amendment 2 (prereg.md): base share a profile, starters-only refit, half-split who-sat-out test.
+"""rARKPM round 3, amendment 2 (prereg.md): base share a profile, starters-only refit, half-split who-sat-out test.
     python3 rxpm6.py -> rxpm6.json"""
 import json, os, pickle, sys
 from collections import defaultdict

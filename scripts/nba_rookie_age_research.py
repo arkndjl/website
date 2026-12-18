@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Research (Nov 3 2026): an age-adjusted XPM for the NBA rookie board, built from data and kept only if it predicts
-a rookie's later XPM better than his raw (shrunk) rookie XPM.
+"""Research (Nov 3 2026): an age-adjusted ARKPM for the NBA rookie board, built from data and kept only if it predicts
+a rookie's later ARKPM better than his raw (shrunk) rookie ARKPM.
 
     python3 scripts/nba_rookie_age_research.py     # writes data/nba_rookie_age_research.json (numpy)
 
-Rookies = the rookie board's rows (scripts/rookies.py: first season on the XPM board), classes 2010-11 .. 2022-23
-(three later seasons on the board). Predictor x = the board's XPM (sxpm, shrunk by minutes, k 300); age = bbref
+Rookies = the rookie board's rows (scripts/rookies.py: first season on the ARKPM board), classes 2010-11 .. 2022-23
+(three later seasons on the board). Predictor x = the board's ARKPM (sxpm, shrunk by minutes, k 300); age = bbref
 season age (Feb 1).
 Targets, seasons +1..+3:
-    fx    minutes-weighted XPM, shrunk toward -2 (the rookie prior) with 1,000 minutes, so washouts sit near -2
-    fv    VORX summed (0 in a season off the board)
+    fx    minutes-weighted ARKPM, shrunk toward -2 (the rookie prior) with 1,000 minutes, so washouts sit near -2
+    fv    VORA summed (0 in a season off the board)
 Forms (fit leave-one-class-out, scored on the held-out class):
     raw     T ~ a + b x
-    lin     T ~ a + b x + c age          ->  aXPM = x + (c / b)(age - 21)
+    lin     T ~ a + b x + c age          ->  aARKPM = x + (c / b)(age - 21)
     quad    T ~ a + b x + c age + d age^2
     mp      T ~ a + b x + c age + e log(1 + MP)
     curve   x + the delta-method aging curve (nba_games.aging_curve, pairs before the class; 2014's before 2014) summed over 3 seasons
@@ -32,14 +32,14 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import nba_games as N
 
-XPM = os.path.join(ROOT, 'static', 'data', 'nba-xpm')
+ARKPM = os.path.join(ROOT, 'static', 'data', 'nba-xpm')
 OUT = os.path.join(ROOT, 'data', 'nba_rookie_age_research.json')
 A0 = 21
 
 
 def load():
-    files = sorted(int(f[:-5]) for f in os.listdir(XPM) if f.endswith('.json'))
-    D = {S: json.load(open(os.path.join(XPM, f'{S}.json'))) for S in files}
+    files = sorted(int(f[:-5]) for f in os.listdir(ARKPM) if f.endswith('.json'))
+    D = {S: json.load(open(os.path.join(ARKPM, f'{S}.json'))) for S in files}
     F = {S: {p['id']: p for p in D[S]['players']} for S in files}
     draft = {}
     for yr, lst in json.load(open(os.path.join(HERE, 'nba_draft.json'))).items():
@@ -65,8 +65,8 @@ def load():
             mp = sum(f['mp'] for f in fut if f and f.get('xpm') is not None)
             num = sum(f['xpm'] * f['mp'] for f in fut if f and f.get('xpm') is not None)
             fx = (num - 2.0 * 1000) / (mp + 1000)
-            fv = sum(f.get('vorx0', f['vorx']) for f in fut if f and f.get('vorx') is not None)   # box-blend VORX, the target the fit was made on
-            import nba_xpm as XP    # the Oct 31 role shrink the build feeds the fit (rookies.py role_sxpm); the file's sxpm is pXPM since Nov 24
+            fv = sum(f.get('vorx0', f['vorx']) for f in fut if f and f.get('vorx') is not None)   # box-blend VORA, the target the fit was made on
+            import nba_xpm as XP    # the Oct 31 role shrink the build feeds the fit (rookies.py role_sxpm); the file's sxpm is pARKPM since Nov 24
             rows.append((S, XP.role_sxpm(p, D[S]['games']), p['age'], p['mp'], fx, fv, pid, p['xpm'], D[S]['games']))
     return rows
 
@@ -120,7 +120,7 @@ def main():
                                     't': round(t, 2), 'rho': round(float(np.mean(rho)), 4), 'rhoRaw': round(float(np.mean(rho0)), 4),
                                     'rhoClassesWon': int(sum(a > b + 1e-12 for a, b in zip(rho, rho0))), 'nClasses': len(rho)}
         out['forms'][form] = f
-    # full-sample line for the board (fx target): aXPM = x + k (age - A0), k = c / b
+    # full-sample line for the board (fx target): aARKPM = x + k (age - A0), k = c / b
     X = design('lin', x, age, mp)
     b = np.linalg.lstsq(X, fx, rcond=None)[0]
     kb = []

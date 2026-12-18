@@ -58,7 +58,7 @@ FORWARD = [2017, 2018]
 LIVE = [2027, 2028, 2029]
 NOW_CLASS = 2026                     # this season's freshmen: the board grades them, the recruit model is checked on them
 NBA_LAST = 2026
-VORX_K, VORX_REP = 0.030, -1.4        # VORX (cbb/vorx, NBA thread Oct 18)
+VORX_K, VORX_REP = 0.030, -1.4        # VORA (cbb/vorx, NBA thread Oct 18)
 C_TS = 1 / 280                        # the value map (fv-value-scale)
 AGES = (22, 28)
 RANK_CAP = 400
@@ -141,7 +141,7 @@ def compact(r, cls):
 
 
 def nba_careers():
-    """bref id -> name, seasons [(year, age, share of a team's VORX)] from the kit (XPM blend by season, bbref ages)"""
+    """bref id -> name, seasons [(year, age, share of a team's VORA)] from the kit (ARKPM blend by season, bbref ages)"""
     ages = {(r['bref'], r['year']): r['age'] for r in json.load(open(os.path.join(KIT, 'kit', 'bbref_nba_seasons.json')))}
     rows = list(csv.DictReader(open(os.path.join(KIT, 'xpm', 'nba_player_seasons.csv'))))
     tot = defaultdict(float)

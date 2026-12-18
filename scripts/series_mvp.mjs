@@ -2,7 +2,7 @@
 //
 // Series MVP: one a series of two or more played maps, beside each map's MVP. A player's series ARK Rating is his map
 // rating weighted by each map's rounds, over the maps he played; the MVP is the best series rating on 1NT among the
-// players in at least half of the series' rounds (a one-map stand-in can't take it). His series RWA is carried beside
+// players in at least half of the series' rounds (a one-map stand-in can't take it). His series ARKRWA is carried beside
 // it and stands in when no map has a rating; ties go to more kills. Descriptive (Noah, Nov 30: ARK Rating picks every
 // award), the same rule as the map MVP, no gate.
 //
@@ -40,7 +40,7 @@ export function seriesMvp(m) {
   const played = (m?.maps || []).filter(x => x.players?.length && (x.rf ?? 0) + (x.ra ?? 0) > 0);
   if (played.length < 2) return null;
   const { total, lines } = seriesLines(played);
-  const useRat = lines.some(q => q.ratN > 0);   // ARK Rating picks the award (Noah, Nov 30); RWA stands in when no map has a rating
+  const useRat = lines.some(q => q.ratN > 0);   // ARK Rating picks the award (Noah, Nov 30); ARKRWA stands in when no map has a rating
   const val = q => (useRat ? (q.ratN ? q.ratR / q.ratN : null) : (q.rwaN ? q.rwaR / q.rwaN : null));
   const ok = lines.filter(q => q.rounds * 2 >= total && val(q) != null).sort((a, b) => val(b) - val(a) || b.k - a.k);
   const t = ok[0]; if (!t) return null;
@@ -86,7 +86,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
     const nr = seriesMvp({ maps: [{ rf: 13, ra: 5, players: [{ name: 'a', rating: 1.1, k: 9 }, { name: 'b', rating: 1.3, k: 8 }] }, { rf: 13, ra: 5, players: [{ name: 'a', rating: 1.2, k: 9 }, { name: 'b', rating: 1.2, k: 8 }] }] });
     A.equal(nr.name, 'b'); A.equal(nr.rwa, undefined); A.equal(nr.rating, 1.25);
     const both = seriesMvp({ maps: [{ rf: 13, ra: 5, players: [{ name: 'a', rating: 1.3, rwa: 1, k: 9 }, { name: 'b', rating: 1.1, rwa: 5, k: 8 }] }, { rf: 13, ra: 5, players: [{ name: 'a', rating: 1.3, rwa: 1, k: 9 }, { name: 'b', rating: 1.1, rwa: 5, k: 8 }] }] });
-    A.equal(both.name, 'a'); A.equal(both.rating, 1.3); A.equal(both.rwa, 1);   // ARK Rating picks, RWA rides along
+    A.equal(both.name, 'a'); A.equal(both.rating, 1.3); A.equal(both.rwa, 1);   // ARK Rating picks, ARKRWA rides along
     A.deepEqual(halves({ 'First Half Score': '8', 'Second Half Score': '5', 'Overtime score': '0', 'Final Score': '13' }, { 'First Half Score': '4', 'Second Half Score': '3', 'Overtime score': '0', 'Final Score': '7' }), [[8, 4], [5, 3]]);
     A.deepEqual(halves({ 'First Half Score': '6', 'Second Half Score': '6', 'Overtime score': '2', 'Final Score': '14' }, { 'First Half Score': '6', 'Second Half Score': '6', 'Overtime score': '4', 'Final Score': '16' }), [[6, 6], [6, 6], [2, 4]]);
     A.equal(halves({ 'First Half Score': '8', 'Second Half Score': '4', 'Final Score': '13' }, { 'First Half Score': '4', 'Second Half Score': '3', 'Final Score': '7' }), null);   // does not add up

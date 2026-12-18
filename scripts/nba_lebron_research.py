@@ -5,8 +5,8 @@
     python3 scripts/nba_lebron_research.py [--only 0,2]   # -> data/nba_lebron_research.json
 
 Team-season test first (prior-season values x actual minutes -> team ORtg/DRtg, 2011-26): net LEBRON alone is worse
-than XPM, single-season RAPM and LAKER are worse, RAPTOR (2014-22 only) helps a little but stopped updating after
-2022; D-LEBRON at .2-.4 of the defensive part beats XPM on points allowed (nested forward-chaining P .998, 12 of 14
+than ARKPM, single-season RAPM and LAKER are worse, RAPTOR (2014-22 only) helps a little but stopped updating after
+2022; D-LEBRON at .2-.4 of the defensive part beats ARKPM on points allowed (nested forward-chaining P .998, 12 of 14
 seasons) but not net margin once the weight is picked out of sample (P .86). Variants here put it into each player's opening value on top of the shipped arcw .25 (nba_games.lebron_blend).
 
 Walk-forward refit of the shipped margin coefficients (as nba_arc_research.py); kept: paired clustered t <= -1.5

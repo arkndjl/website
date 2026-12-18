@@ -147,20 +147,20 @@
    ],
    "dec": 0
   },
-  "foot": "outcome = peak NBA value (XPM and role) on the FV scale",
+  "foot": "outcome = peak NBA value (ARKPM and role) on the FV scale",
   "x": 1
  },
  "CS2 prospect FV": {
   "ab": "CS2 FV",
-  "stands": "CS2 prospect FV · projected RWA",
-  "what": "Projected RWA over the next year against tier-1 starters, on the 20-80 scale.",
+  "stands": "CS2 prospect FV · projected ARKRWA",
+  "what": "Projected ARKRWA over the next year against tier-1 starters, on the 20-80 scale.",
   "use": "It ranks the Counter-Strike prospects board, where 50 is an average tier-1 starter.",
   "f": [
-   "FV = 50 + 10 × (projected RWA − tier-1 mean) / SD",
+   "FV = 50 + 10 × (projected ARKRWA − tier-1 mean) / SD",
    "projection: rating, age, share of rounds at S/A-tier events"
   ],
   "test": {
-   "t": "RWA over the next 182 days · RMSE",
+   "t": "ARKRWA over the next 182 days · RMSE",
    "lo": true,
    "unit": "",
    "rows": [
@@ -391,11 +391,11 @@
  },
  "Stat+ (CBB)": {
   "ab": "Stat+",
-  "stands": "XPM against the position · CBB",
-  "what": "A player's XPM against his position. 100 is average and 25 points is one standard deviation.",
-  "use": "The CBB stats, VORX leaders and portal tables. The BPM version is an FV input.",
+  "stands": "ARKPM against the position · CBB",
+  "what": "A player's ARKPM against his position. 100 is average and 25 points is one standard deviation.",
+  "use": "The CBB stats, VORA leaders and portal tables. The BPM version is an FV input.",
   "f": [
-   "Stat+ = 100 + 25 × (XPM − position mean) / sd",
+   "Stat+ = 100 + 25 × (ARKPM − position mean) / sd",
    "G -.25 / 3.62 · F .53 / 3.90 · C 1.64 / 4.34 (mean / sd)"
   ],
   "viz": {
@@ -480,7 +480,7 @@
      "F",
      "Duke",
      195,
-     "XPM +15.4",
+     "ARKPM +15.4",
      "/img/cfb/logos/150.png"
     ],
     [
@@ -488,7 +488,7 @@
      "F",
      "Michigan",
      191,
-     "XPM +14.7",
+     "ARKPM +14.7",
      "/img/cfb/logos/130.png"
     ],
     [
@@ -496,7 +496,7 @@
      "F",
      "Santa Clara",
      183,
-     "XPM +13.5",
+     "ARKPM +13.5",
      "/img/cfb/logos/2541.png"
     ],
     [
@@ -504,7 +504,7 @@
      "F",
      "Duke",
      181,
-     "XPM +13.2",
+     "ARKPM +13.2",
      "/img/cfb/logos/150.png"
     ],
     [
@@ -512,7 +512,7 @@
      "F",
      "Houston",
      179,
-     "XPM +12.8",
+     "ARKPM +12.8",
      "/img/cfb/logos/248.png"
     ],
     [
@@ -520,7 +520,7 @@
      "G",
      "Illinois",
      174,
-     "XPM +10.4",
+     "ARKPM +10.4",
      "/img/cfb/logos/356.png"
     ],
     [
@@ -528,7 +528,7 @@
      "G",
      "Ohio State",
      172,
-     "XPM +10.2",
+     "ARKPM +10.2",
      "/img/cfb/logos/194.png"
     ],
     [
@@ -536,7 +536,7 @@
      "C",
      "Michigan",
      170,
-     "XPM +13.8",
+     "ARKPM +13.8",
      "/img/cfb/logos/130.png"
     ],
     [
@@ -544,7 +544,7 @@
      "G",
      "Vanderbilt",
      169,
-     "XPM +9.7",
+     "ARKPM +9.7",
      "/img/cfb/logos/238.png"
     ],
     [
@@ -552,7 +552,7 @@
      "C",
      "St. John's",
      168,
-     "XPM +13.5",
+     "ARKPM +13.5",
      "/img/cfb/logos/2599.png"
     ]
    ],
@@ -561,14 +561,14 @@
   "foot": "the tabs use last season's norms until 40 players at a position qualify",
   "x": 1
  },
- "XPM": {
-  "ab": "XPM",
-  "stands": "Cross Plus-Minus · NBA",
+ "ARKPM": {
+  "ab": "ARKPM",
+  "stands": "ARK Plus-Minus (formerly XPM) · NBA",
   "what": "The points a player adds per 100 possessions over an average player, as played.",
-  "use": "It is the headline number on every NBA board, and it feeds VORX, the game models, and the CBB FV target.",
+  "use": "It is the headline number on every NBA board, and it feeds VORA, the game models, and the CBB FV target.",
   "f": [
-   "XPM = .5 DPM + .5 BPM + team adjustment",
-   "O-XPM, D-XPM: same blend each side",
+   "ARKPM = .5 DPM + .5 BPM + team adjustment",
+   "O-ARKPM, D-ARKPM: same blend each side",
    "defense adds .4 × z(minutes a game)"
   ],
   "parts": [
@@ -587,12 +587,12 @@
    "unit": "",
    "rows": [
     [
-     "pXPM",
+     "pARKPM",
      0.6652,
      0
     ],
     [
-     "XPM",
+     "ARKPM",
      0.6627,
      1
     ],
@@ -781,15 +781,15 @@
   "foot": "qualified = 1,000 MP a 82 games · BPM only where no DPM row",
   "x": 1
  },
- "pXPM (predictive XPM)": {
-  "ab": "pXPM",
-  "stands": "predictive XPM · NBA",
-  "what": "Next season's XPM from three seasons weighted by minutes, shrunk to a role mean and aged.",
+ "pARKPM (predictive ARKPM)": {
+  "ab": "pARKPM",
+  "stands": "predictive ARKPM · NBA",
+  "what": "Next season's ARKPM from three seasons weighted by minutes, shrunk to a role mean and aged.",
   "use": "It is the read on small samples and on next season's level, since a short hot stretch is shrunk toward the role mean.",
   "f": [
-   "(200 × role mean + Σ w MP × XPM)",
+   "(200 × role mean + Σ w MP × ARKPM)",
    "/ (200 + Σ w MP)  · w 1 / 0.35 / 0.1",
-   "+ aging to next season · defense reads D-XPM as shown"
+   "+ aging to next season · defense reads D-ARKPM as shown"
   ],
   "test": {
    "t": "next season's team net rating · R²",
@@ -797,12 +797,12 @@
    "unit": "",
    "rows": [
     [
-     "pXPM",
+     "pARKPM",
      0.6741,
      1
     ],
     [
-     "XPM",
+     "ARKPM",
      0.6767,
      0
     ],
@@ -817,12 +817,12 @@
      0
     ],
     [
-     "pXPM before",
+     "pARKPM before",
      0.6571,
      0
     ]
    ],
-   "n": "9 season pairs · player RMSE on next season's XPM 1.29, before 1.31"
+   "n": "9 season pairs · player RMSE on next season's ARKPM 1.29, before 1.31"
   },
   "viz": {
    "kind": "bars",
@@ -830,7 +830,7 @@
    "unit": "",
    "rows": [
     [
-     "pO-XPM",
+     "pO-ARKPM",
      0.6514,
      1
     ],
@@ -845,7 +845,7 @@
      0
     ],
     [
-     "pD-XPM",
+     "pD-ARKPM",
      0.4697,
      1
     ],
@@ -930,17 +930,17 @@
   },
   "x": 1
  },
- "XPM (proj)": {
+ "ARKPM (proj)": {
   "ab": "Proj",
-  "stands": "projected XPM · NBA",
-  "what": "His XPM to date blended with his preseason prior by minutes.",
-  "use": "The Proj column on the XPM board, and the XPM that contract value prices. It is display only.",
+  "stands": "projected ARKPM · NBA",
+  "what": "His ARKPM to date blended with his preseason prior by minutes.",
+  "use": "The Proj column on the ARKPM board, and the ARKPM that contract value prices. It is display only.",
   "f": [
-   "Proj = prior + (XPM − prior) × MP / (k + MP)",
+   "Proj = prior + (ARKPM − prior) × MP / (k + MP)",
    "k 509 veterans · 809 newcomers"
   ],
   "test": {
-   "t": "the 80% range: share of season-end XPM inside it, held out",
+   "t": "the 80% range: share of season-end ARKPM inside it, held out",
    "tiles": [
     [
      "veterans",
@@ -1159,18 +1159,18 @@
   },
   "x": 1
  },
- "1Y / 3Y XPM": {
+ "1Y / 3Y ARKPM": {
   "ab": "1Y / 3Y",
-  "stands": "one-year and three-year projected XPM · NBA",
-  "what": "His projected XPM next season if he plays, and over the next three with the chance he is out of the league counted.",
-  "use": "The 3Y column on the XPM board and the projections tab. It is display only.",
+  "stands": "one-year and three-year projected ARKPM · NBA",
+  "what": "His projected ARKPM next season if he plays, and over the next three with the chance he is out of the league counted.",
+  "use": "The 3Y column on the ARKPM board and the projections tab. It is display only.",
   "f": [
-   "if he plays: XPM (proj), age, minutes,",
+   "if he plays: ARKPM (proj), age, minutes,",
    "a hinge above +3, the two seasons before",
    "3Y = stay × that + (1 − stay) × -2"
   ],
   "test": {
-   "t": "XPM at 1,000+ minutes, given he plays · RMSE",
+   "t": "ARKPM at 1,000+ minutes, given he plays · RMSE",
    "lo": true,
    "unit": "",
    "rows": [
@@ -1346,14 +1346,14 @@
   "foot": "stay: 6,165 player seasons, 18% out of the league · RMSE 2.81 to 2.78 (t = -4.41)",
   "x": 1
  },
- "VORX": {
-  "ab": "VORX",
-  "stands": "Value Over Replacement XPM · NBA",
+ "VORA": {
+  "ab": "VORA",
+  "stands": "Value Over Replacement ARKPM (formerly VORX) · NBA",
   "what": "The wins a player adds over a replacement player across his minutes.",
-  "use": "The XPM and rookie boards sort by it by default, and contract value converts it to dollars.",
+  "use": "The ARKPM and rookie boards sort by it by default, and contract value converts it to dollars.",
   "f": [
-   "VORX = .030 × (XPM + 1.4) × MP / 48",
-   "replacement XPM -1.4 · .030 wins a point"
+   "VORA = .030 × (ARKPM + 1.4) × MP / 48",
+   "replacement ARKPM -1.4 · .030 wins a point"
   ],
   "test": {
    "t": "team wins from summed value · RMSE in wins",
@@ -1361,12 +1361,12 @@
    "unit": "",
    "rows": [
     [
-     "on XPM",
+     "on ARKPM",
      3.47,
      1
     ],
     [
-     "on shrunk XPM",
+     "on shrunk ARKPM",
      3.537,
      0
     ]
@@ -1375,27 +1375,27 @@
   },
   "viz": {
    "kind": "bars",
-   "t": "VORX at 2,000 MP",
+   "t": "VORA at 2,000 MP",
    "unit": "",
    "rows": [
     [
-     "XPM -1.4",
+     "ARKPM -1.4",
      0
     ],
     [
-     "XPM 0",
+     "ARKPM 0",
      1.75
     ],
     [
-     "XPM +2",
+     "ARKPM +2",
      4.25
     ],
     [
-     "XPM +4",
+     "ARKPM +4",
      6.75
     ],
     [
-     "XPM +6",
+     "ARKPM +6",
      9.25
     ]
    ]
@@ -1469,10 +1469,10 @@
   "foot": "constants fit to team wins, 480 team seasons 2011-26",
   "x": 1
  },
- "G League NBA% / 500% / xVORX": {
+ "G League NBA% / 500% / xVORA": {
   "ab": "NBA%",
   "stands": "chance of NBA minutes · G League",
-  "what": "The chance a G League player plays NBA minutes next season, with 500% and xVORX covering bigger roles.",
+  "what": "The chance a G League player plays NBA minutes next season, with 500% and xVORA covering bigger roles.",
   "use": "The G League tab uses it to order who is next up.",
   "f": [
    "ridge logistic: age, minutes, per-36 box,",
@@ -1556,7 +1556,7 @@
    ]
   },
   "top": {
-   "t": "highest xVORX (next 3 seasons) · 2010-26",
+   "t": "highest xVORA (next 3 seasons) · 2010-26",
    "rows": [
     [
      "Goga Bitadze",
@@ -1624,21 +1624,21 @@
   "foot": "base rate 24%",
   "x": 1
  },
- "Peak XPM (CBB scale)": {
-  "ab": "Peak XPM",
-  "stands": "the CBB FV target · NBA XPM",
-  "what": "The mean of a career's best three NBA XPM seasons, each shrunk toward −2 by 500 minutes.",
-  "use": "The outcome the CBB FV model is fit to, and the XPM column of the CBB FV chart.",
+ "Peak ARKPM (CBB scale)": {
+  "ab": "Peak ARKPM",
+  "stands": "the CBB FV target · NBA ARKPM",
+  "what": "The mean of a career's best three NBA ARKPM seasons, each shrunk toward −2 by 500 minutes.",
+  "use": "The outcome the CBB FV model is fit to, and the ARKPM column of the CBB FV chart.",
   "f": [
-   "peak XPM = mean of his best three NBA seasons",
-   "each season = (XPM × MP − 2 × 500) / (MP + 500)",
-   "a band starts where as many careers reached the XPM as the role"
+   "peak ARKPM = mean of his best three NBA seasons",
+   "each season = (ARKPM × MP − 2 × 500) / (MP + 500)",
+   "a band starts where as many careers reached the ARKPM as the role"
   ],
   "viz": {
    "kind": "line",
    "t": "where each FV band starts",
    "x": "FV",
-   "y": "peak XPM",
+   "y": "peak ARKPM",
    "dots": 1,
    "ref": 0,
    "series": [
@@ -1700,7 +1700,7 @@
    ]
   },
   "top": {
-   "t": "highest peak XPM · college seasons 2010 on",
+   "t": "highest peak ARKPM · college seasons 2010 on",
    "rows": [
     [
      "Shai Gilgeous-Alexander",
@@ -1785,7 +1785,7 @@
   "what": "The wins a player added over a replacement player at his position, on both sides of the ball.",
   "use": "It is season value on the NFL board, and it feeds team WAR, rookies, and standouts.",
   "f": [
-   "WAR = .6 × AV WAR + .4 × XV",
+   "WAR = .6 × AV WAR + .4 × ARKV",
    "AV WAR = (AV − repl AV × snaps) × .091"
   ],
   "parts": [
@@ -1794,7 +1794,7 @@
     0.6
    ],
    [
-    "XV (stat lines)",
+    "ARKV (stat lines)",
     0.4
    ]
   ],
@@ -1804,7 +1804,7 @@
    "unit": "",
    "rows": [
     [
-     "XV",
+     "ARKV",
      4.48,
      1
     ],
@@ -2304,13 +2304,13 @@
   "foot": "3,855 players in the picture",
   "x": 1
  },
- "XV": {
-  "ab": "XV",
-  "stands": "cross value · CFB, NFL",
+ "ARKV": {
+  "ab": "ARKV",
+  "stands": "ARK value (formerly XV) · CFB, NFL",
   "what": "WAR with quality read from the parts of the stat line that track winning.",
-  "use": "The XV column on the WAR leaders tabs, and 40% of NFL WAR.",
+  "use": "The ARKV column on the WAR leaders tabs, and 40% of NFL WAR.",
   "f": [
-   "XV = snap share × (line + fitted quality)",
+   "ARKV = snap share × (line + fitted quality)",
    "quality: stat-line parts fit to team margin"
   ],
   "test": {
@@ -2319,7 +2319,7 @@
    "unit": "",
    "rows": [
     [
-     "XV",
+     "ARKV",
      0.877,
      1
     ],
@@ -2344,7 +2344,7 @@
    "dots": 1,
    "series": [
     {
-     "n": "XV",
+     "n": "ARKV",
      "pts": [
       [
        19,
@@ -2491,21 +2491,21 @@
    ],
    "dec": 2
   },
-  "foot": "NFL margin lost on 2,127 missed games: XV t = 4.48, WAR t = 2.19",
+  "foot": "NFL margin lost on 2,127 missed games: ARKV t = 4.48, WAR t = 2.19",
   "x": 1
  },
- "CBB VORX / WAA": {
-  "ab": "VORX / WAA",
+ "CBB VORA / WAA": {
+  "ab": "VORA / WAA",
   "stands": "wins over replacement · wins above average · CBB",
-  "what": "The wins a college player adds over a replacement D-I player (VORX) or an average one (WAA).",
-  "use": "The CBB VORX leaders, stats, portal and returning tables. It is season only.",
+  "what": "The wins a college player adds over a replacement D-I player (VORA) or an average one (WAA).",
+  "use": "The CBB VORA leaders, stats, portal and returning tables. It is season only.",
   "f": [
-   "VORX = (sXPM + 1.4) × min / 40 × .68 × .0187",
-   "WAA: the same on sXPM alone",
-   "sXPM = (XPM × min + 100 × mean) / (min + 100)"
+   "VORA = (sARKPM + 1.4) × min / 40 × .68 × .0187",
+   "WAA: the same on sARKPM alone",
+   "sARKPM = (ARKPM × min + 100 × mean) / (min + 100)"
   ],
   "test": {
-   "t": "team wins = .39 × games + team VORX",
+   "t": "team wins = .39 × games + team VORA",
    "tiles": [
     [
      "fit r",
@@ -2595,7 +2595,7 @@
    ]
   },
   "top": {
-   "t": "highest VORX · 2025-26",
+   "t": "highest VORA · 2025-26",
    "rows": [
     [
      "Cameron Boozer",
@@ -2864,14 +2864,14 @@
   "foot": "replacement = outside each team's top 13 F / 7 D / 2 G · goalies: GSAx",
   "x": 1
  },
- "pWAR / HPM": {
+ "pWAR / ARKHPM": {
   "ab": "pWAR",
   "stands": "projected WAR · NHL",
   "what": "Expected WAR next season, from shrunk and weighted rates and projected ice time.",
   "use": "It is the forward-looking value behind rosters, trades, backups, and the game model.",
   "f": [
-   "HPM = Marcel rates (1 / .5 / .25), shrunk",
-   "pWAR = (HPM − repl) × TOI / 60 ÷ goals a win"
+   "ARKHPM = Marcel rates (1 / .5 / .25), shrunk",
+   "pWAR = (ARKHPM − repl) × TOI / 60 ÷ goals a win"
   ],
   "test": {
    "t": "next-season team goal diff · R²",
@@ -4239,9 +4239,9 @@
   "foot": "one signing year left out: NHL 3,241 deals t = -40 (17/17) · NFL 12,192 deals t = -52 (13/13) · NBA 1,334 deals t = -19 (16/16)",
   "x": 1
  },
- "RWA (CS2)": {
-  "ab": "RWA",
-  "stands": "round win % added · CS2",
+ "ARKRWA (CS2)": {
+  "ab": "ARKRWA",
+  "stands": "ARK round win % added (formerly RWA) · CS2",
   "what": "The round win % a player adds per round, adjusted for opponents, where 0 is an average tier-1 starter.",
   "use": "It drives the player board, prospect FV, and the player term in series odds.",
   "f": [
@@ -4255,12 +4255,12 @@
    "unit": "",
    "rows": [
     [
-     "RWA",
+     "ARKRWA",
      0.1626,
      1
     ],
     [
-     "Nov 2 RWA",
+     "Nov 2 ARKRWA",
      0.14,
      0
     ],
@@ -4356,7 +4356,7 @@
    ]
   },
   "top": {
-   "t": "top RWA · maps since 2024",
+   "t": "top ARKRWA · maps since 2024",
    "rows": [
     [
      "ZywOo",
@@ -5202,7 +5202,7 @@
   "ab": "GmSc",
   "stands": "Hollinger's game score · CBB",
   "what": "One number for a player's box score in a single game.",
-  "use": "The CBB top performers tab. It is not in any model, since every FV and xXPM test of it failed.",
+  "use": "The CBB top performers tab. It is not in any model, since every FV and xARKPM test of it failed.",
   "f": [
    "PTS + .4 FGM − .7 FGA − .4 (FTA − FTM)",
    "+ .7 ORB + .3 DRB + STL + .7 AST + .7 BLK − .4 PF − TOV"
@@ -6409,13 +6409,13 @@
   },
   "x": 1
  },
- "rXPM (CBB)": {
-  "ab": "XPM",
-  "stands": "Cross Plus-Minus · CBB",
-  "what": "A college season's points per 100 over an average D-I player, labelled XPM on the site.",
-  "use": "Every CBB board and stats table, VORX, Stat+ and award conviction. pXPM is the projection.",
+ "rARKPM (CBB)": {
+  "ab": "ARKPM",
+  "stands": "ARK Plus-Minus (formerly XPM) · CBB",
+  "what": "A college season's points per 100 over an average D-I player, labelled ARKPM on the site.",
+  "use": "Every CBB board and stats table, VORA, Stat+ and award conviction. pARKPM is the projection.",
   "f": [
-   "rXPM = BPM + team mean of (GBPM − BPM)",
+   "rARKPM = BPM + team mean of (GBPM − BPM)",
    "each side · team totals from game BPM",
    "gaps between teammates from season BPM",
    "100 minutes of the low-minute mean on every row"
@@ -6426,7 +6426,7 @@
    "unit": "",
    "rows": [
     [
-     "rXPM",
+     "rARKPM",
      0.8882,
      1
     ],
@@ -6436,7 +6436,7 @@
      0
     ],
     [
-     "rXPM · win%",
+     "rARKPM · win%",
      0.6763,
      1
     ],
@@ -6543,7 +6543,7 @@
    ]
   },
   "top": {
-   "t": "highest XPM · 496+ minutes · 2025-26",
+   "t": "highest ARKPM · 496+ minutes · 2025-26",
    "rows": [
     [
      "Cameron Boozer",
@@ -6632,11 +6632,11 @@
   "foot": "who sat out, against GBPM: rotation t = 3.03, starters t = 4.85 · next season team R² .659, BPM .647, GBPM .614",
   "x": 1
  },
- "pXPM (CBB)": {
-  "ab": "pXPM",
-  "stands": "predictive XPM · CBB",
-  "what": "Projected XPM next season on offense and defense, from three seasons of box lines plus team and recruit ratings.",
-  "use": "The pXPM leaders, portal and board hover. The box form feeds FV, the roster prior and the game model.",
+ "pARKPM (CBB)": {
+  "ab": "pARKPM",
+  "stands": "predictive ARKPM · CBB",
+  "what": "Projected ARKPM next season on offense and defense, from three seasons of box lines plus team and recruit ratings.",
+  "use": "The pARKPM leaders, portal and board hover. The box form feeds FV, the roster prior and the game model.",
   "f": [
    "(K × low-minute mean + Σ w min × BPM) / (K + Σ w min)",
    "then a fit on next-season BPM: minutes, class,",
@@ -6648,12 +6648,12 @@
    "unit": "",
    "rows": [
     [
-     "pXPM, board form",
+     "pARKPM, board form",
      0.7457,
      1
     ],
     [
-     "pXPM, box form",
+     "pARKPM, box form",
      0.7325,
      0
     ],
@@ -6675,7 +6675,7 @@
    "yhi": 0.85,
    "series": [
     {
-     "n": "pXPM",
+     "n": "pARKPM",
      "pts": [
       [
        12,
@@ -6799,7 +6799,7 @@
    ]
   },
   "top": {
-   "t": "highest pXPM · 2026-27",
+   "t": "highest pARKPM · 2026-27",
    "rows": [
     [
      "Joseph Tugler",
@@ -6885,11 +6885,11 @@
    "dec": 1,
    "sign": true
   },
-  "foot": "pO-XPM .636 on team offense, O-BPM .525 · pD-XPM .584 on team defense, D-BPM .524 · player r .780",
+  "foot": "pO-ARKPM .636 on team offense, O-BPM .525 · pD-ARKPM .584 on team defense, D-BPM .524 · player r .780",
   "x": 1
  },
- "OVR (overall)": {
-  "stands": "overall · 0-99 · pro players",
+ "ARK OVR (overall)": {
+  "stands": "ARK overall · 0-99 · pro players",
   "sp": [
    "NBA",
    "NFL",
@@ -7032,15 +7032,15 @@
   },
   "foot": "80 = the 4th-best player on an average team in every league · repl = replacement level",
   "x": 1,
-  "ab": "OVR"
+  "ab": "ARK OVR"
  },
- "WAB (CFB)": {
-  "ab": "WAB",
-  "stands": "wins above bubble · college football",
+ "ARK WAB (CFB)": {
+  "ab": "ARK WAB",
+  "stands": "ARK wins above bubble (formerly WAB) · college football",
   "what": "A team's wins minus the wins a bubble team would expect against the same schedule, from this season's results alone.",
-  "use": "The WAB column beside the record on the CFB ARK Ranking, the descriptive number next to the rating.",
+  "use": "The ARK WAB column beside the record on the CFB ARK Ranking, the descriptive number next to the rating.",
   "f": [
-   "WAB = Σ (won − P(bubble team wins))",
+   "ARK WAB = Σ (won − P(bubble team wins))",
    "bubble = 12th-best FBS team, season-only SRS",
    "sd 15 points, home field 2.5"
   ],
@@ -7050,7 +7050,7 @@
    "unit": "",
    "rows": [
     [
-     "WAB",
+     "ARK WAB",
      55.231,
      1
     ],
@@ -7079,9 +7079,9 @@
   },
   "viz": {
    "kind": "line",
-   "t": "WAB against the ARK rating, FBS",
+   "t": "ARK WAB against the ARK rating, FBS",
    "x": "ARK rating",
-   "y": "WAB",
+   "y": "ARK WAB",
    "series": [
     {
      "n": "FBS teams",
@@ -7645,7 +7645,7 @@
    "ref": 0
   },
   "top": {
-   "t": "highest WAB this season",
+   "t": "highest ARK WAB this season",
    "rows": [
     [
      "Utah",
@@ -7741,7 +7741,7 @@
   "use": "They are the 1Y and 3Y columns on the soccer leaders and overall boards, and they are display only.",
   "f": [
    "GAR and minutes at full-season pace,",
-   "two seasons before (GAR and SVAR, K 900 min),",
+   "two seasons before (GAR and ARKSVAR, K 900 min),",
    "age against 26 by position"
   ],
   "test": {
@@ -10374,14 +10374,14 @@
   "stands": "consensus + conviction · NBA mock",
   "ab": "CBB mock",
   "what": "The NBA mock reads a consensus of public boards, and its conviction side reads slot plus the college line.",
-  "use": "The Cons and xXPM columns of the CBB mocks, and the pool of entrants drawn from Dec%.",
+  "use": "The Cons and xARKPM columns of the CBB mocks, and the pool of entrants drawn from Dec%.",
   "f": [
    "cons = .5 median rank + .5 mean rank",
-   "xXPM = E[NBA peak XPM | slot, college line] − average pick",
+   "xARKPM = E[NBA peak ARKPM | slot, college line] − average pick",
    "pool: Dec% draws, FV 40+"
   ],
   "test": {
-   "t": "xXPM · NBA peak XPM · RMSE · drafts 2009-2023",
+   "t": "xARKPM · NBA peak ARKPM · RMSE · drafts 2009-2023",
    "lo": true,
    "unit": "",
    "rows": [
@@ -10446,7 +10446,7 @@
    ]
   },
   "top": {
-   "t": "predictive mock · picks 1-10 · xXPM · 2026-12-18",
+   "t": "predictive mock · picks 1-10 · xARKPM · 2026-12-18",
    "dec": 2,
    "sign": true,
    "rows": [
@@ -19909,7 +19909,7 @@
    "unit": "",
    "rows": [
     [
-     "NBA rXPM",
+     "NBA rARKPM",
      0.999,
      1
     ],
@@ -19919,32 +19919,32 @@
      1
     ],
     [
-     "Soccer SVAR",
+     "Soccer ARKSVAR",
      0.894,
      1
     ],
     [
-     "CFB XV",
+     "CFB ARKV",
      0.689,
      1
     ],
     [
-     "NFL XV",
+     "NFL ARKV",
      0.604,
      1
     ],
     [
-     "CS2 RWA",
+     "CS2 ARKRWA",
      0.151,
      1
     ],
     [
-     "Tennis PA",
+     "Tennis ARKPA",
      0.141,
      1
     ]
    ],
-   "n": "CS2 is the held-out rating, the pick in sample is season RWA"
+   "n": "CS2 is the held-out rating, the pick in sample is season ARKRWA"
   },
   "viz": {
    "kind": "bars",
@@ -19952,7 +19952,7 @@
    "unit": "",
    "rows": [
     [
-     "NBA pXPM",
+     "NBA pARKPM",
      0.657
     ],
     [
@@ -19972,7 +19972,7 @@
      0.256
     ],
     [
-     "CS2 RWA",
+     "CS2 ARKRWA",
      0.124
     ],
     [
@@ -20252,7 +20252,7 @@
      "metrics"
     ]
    ],
-   "n": "own entry = a metric with its own glossary entry · 35 other spellings"
+   "n": "own entry = a metric with its own glossary entry · 69 other spellings"
   },
   "viz": {
    "kind": "bars",
@@ -22988,7 +22988,7 @@
    "t": "share of held-out outcomes under P20 / P50 / P80, in %",
    "tiles": [
     [
-     "NBA VORX",
+     "NBA VORA",
      "20 / 51 / 80",
      "2021-26 · 17,699 player dates"
     ],
@@ -23405,7 +23405,7 @@
    ]
   },
   "top": {
-   "t": "NBA rest of season VORX · P50 · 29 team games in",
+   "t": "NBA rest of season VORA · P50 · 29 team games in",
    "rows": [
     [
      "Nikola Jokić",
@@ -23682,7 +23682,7 @@
   "f": [
    "3Y WAR = stay × WAR if he plays",
    "stay: logistic on pWAR pace, age, age², ln TOI, games share",
-   "NBA: stay × XPM if he plays + (1 − stay) × −2"
+   "NBA: stay × ARKPM if he plays + (1 − stay) × −2"
   ],
   "test": {
    "t": "three-year value, one season left out · RMSE",
@@ -24656,7 +24656,7 @@
      "SG · 20",
      "SAS",
      3.2,
-     "pXPM +2.6",
+     "pARKPM +2.6",
      "/img/nba/sas.png"
     ],
     [
@@ -24664,7 +24664,7 @@
      "SG · 23",
      "OKC",
      2.8,
-     "pXPM +1.4",
+     "pARKPM +1.4",
      "/img/nba/okc.png"
     ],
     [
@@ -24672,7 +24672,7 @@
      "SG · 24",
      "OKC",
      2.7,
-     "pXPM +1.2",
+     "pARKPM +1.2",
      "/img/nba/okc.png"
     ],
     [
@@ -24680,7 +24680,7 @@
      "SF · 25",
      "SAS",
      2.7,
-     "pXPM +1.3",
+     "pARKPM +1.3",
      "/img/nba/sas.png"
     ],
     [
@@ -24688,7 +24688,7 @@
      "SF · 24",
      "BKN",
      2.6,
-     "pXPM +0.6",
+     "pARKPM +0.6",
      "/img/nba/bkn.png"
     ],
     [
@@ -24696,7 +24696,7 @@
      "SF · 24",
      "CHA",
      2.6,
-     "pXPM +0.8",
+     "pARKPM +0.8",
      "/img/nba/cha.png"
     ],
     [
@@ -24704,7 +24704,7 @@
      "SG · 26",
      "ORL",
      2.6,
-     "pXPM +0.7",
+     "pARKPM +0.7",
      "/img/nba/orl.png"
     ],
     [
@@ -24712,7 +24712,7 @@
      "SG · 28",
      "ATL",
      2.6,
-     "pXPM +1.0",
+     "pARKPM +1.0",
      "/img/nba/atl.png"
     ],
     [
@@ -24720,7 +24720,7 @@
      "SF · 29",
      "LAL",
      2.6,
-     "pXPM +1.1",
+     "pARKPM +1.1",
      "/img/nba/lal.png"
     ],
     [
@@ -24728,7 +24728,7 @@
      "SG · 31",
      "CHA",
      2.6,
-     "pXPM +0.5",
+     "pARKPM +0.5",
      "/img/nba/cha.png"
     ]
    ],
@@ -25053,11 +25053,11 @@
  },
  "p/90 (soccer)": {
   "ab": "p/90",
-  "stands": "predictive SV a 90 · soccer",
-  "what": "The predictive SV rate, from this season and the two before, shrunk toward his position and aged.",
+  "stands": "predictive ARKSV a 90 · soccer",
+  "what": "The predictive ARKSV rate, from this season and the two before, shrunk toward his position and aged.",
   "use": "The soccer leaders, depth chart, next up and backup watch. It is the most predictive soccer metric on players.",
   "f": [
-   "SV a 90 at weights 1 / .5 / .25",
+   "ARKSV a 90 at weights 1 / .5 / .25",
    "shrunk toward the position mean of regulars",
    "less an age term past 29"
   ],
@@ -25139,7 +25139,7 @@
      "F · 19",
      "Barcelona",
      0.381,
-     "SV 0.51",
+     "ARKSV 0.51",
      "/img/soccer/83.png"
     ],
     [
@@ -25147,7 +25147,7 @@
      "F · 30",
      "Barcelona",
      0.334,
-     "SV 0.49",
+     "ARKSV 0.49",
      "/img/soccer/83.png"
     ],
     [
@@ -25155,7 +25155,7 @@
      "F · 28",
      "Real Madrid",
      0.298,
-     "SV 0.34",
+     "ARKSV 0.34",
      "/img/soccer/86.png"
     ],
     [
@@ -25163,7 +25163,7 @@
      "M · 24",
      "Barcelona",
      0.295,
-     "SV 0.41",
+     "ARKSV 0.41",
      "/img/soccer/83.png"
     ],
     [
@@ -25171,7 +25171,7 @@
      "F · 22",
      "Real Madrid",
      0.28,
-     "SV 0.44",
+     "ARKSV 0.44",
      "/img/soccer/86.png"
     ],
     [
@@ -25179,7 +25179,7 @@
      "F · 26",
      "Manchester City",
      0.242,
-     "SV 0.25",
+     "ARKSV 0.25",
      "/img/soccer/382.png"
     ],
     [
@@ -25187,7 +25187,7 @@
      "M · 32",
      "Manchester United",
      0.233,
-     "SV 0.20",
+     "ARKSV 0.20",
      "/img/soccer/360.png"
     ],
     [
@@ -25195,7 +25195,7 @@
      "M · 29",
      "Inter",
      0.228,
-     "SV 0.17",
+     "ARKSV 0.17",
      "/img/soccer/110.png"
     ],
     [
@@ -25203,7 +25203,7 @@
      "M · 25",
      "Atletico Madrid",
      0.226,
-     "SV 0.30",
+     "ARKSV 0.30",
      "/img/soccer/1068.png"
     ],
     [
@@ -25211,7 +25211,7 @@
      "M · 28",
      "Arsenal",
      0.214,
-     "SV 0.26",
+     "ARKSV 0.26",
      "/img/soccer/359.png"
     ]
    ],
@@ -25219,7 +25219,7 @@
    "sign": true
   },
   "test": {
-   "t": "next-season SV a 90 · weighted squared error",
+   "t": "next-season ARKSV a 90 · weighted squared error",
    "lo": true,
    "unit": "",
    "rows": [
@@ -26207,7 +26207,7 @@
   "f": [
    "margin = Elo + net rating + market rating",
    "+ home + lineup value + playoff Elo + rest",
-   "lineup value = XPM × minutes × chance to play"
+   "lineup value = ARKPM × minutes × chance to play"
   ],
   "test": {
    "t": "margin error · MAE, 2022-26 held out",
@@ -26898,7 +26898,7 @@
   "f": [
    "surface Elo + games-won rating",
    "+ serve and return point ratings (Markov chain)",
-   "+ CP × pPA gap / 10 (points added)"
+   "+ CP × pARKPA gap / 10 (points added)"
   ],
   "test": {
    "t": "match winner · log loss, held out 2023-26",
@@ -27059,7 +27059,7 @@
   "f": [
    "player Elo that follows players between rosters",
    "+ team map rating with veto + region offsets",
-   "+ Valve VRS points + mean RWA of the five"
+   "+ Valve VRS points + mean ARKRWA of the five"
   ],
   "test": {
    "t": "series winner · log loss, held out",
@@ -28872,7 +28872,7 @@
   "f": [
    "committee: Plackett-Luce on losses, wins,",
    "rating, wins above bubble and P4",
-   "final = c × model + a × (26 − rank) / 25 + d × ΔWAB"
+   "final = c × model + a × (26 − rank) / 25 + d × ΔARK WAB"
   ],
   "test": {
    "t": "who makes the field · log loss, held out",
@@ -29024,12 +29024,12 @@
    "unit": "",
    "rows": [
     [
-     "rating + WAB",
+     "rating + ARK WAB",
      0.0549,
      1
     ],
     [
-     "WAB only",
+     "ARK WAB only",
      0.056,
      0
     ],
@@ -30670,7 +30670,7 @@
    "rows": [
     [
      "NBA",
-     "LeBron James 2009 · VORX 22.5"
+     "LeBron James 2009 · VORA 22.5"
     ],
     [
      "NHL",
@@ -30682,7 +30682,7 @@
     ],
     [
      "CBB",
-     "Anthony Davis 2012 · VORX 6.8"
+     "Anthony Davis 2012 · VORA 6.8"
     ],
     [
      "Soccer",
@@ -30690,11 +30690,11 @@
     ],
     [
      "ATP",
-     "John McEnroe 1984 · SV+ 211.3"
+     "John McEnroe 1984 · ARKSV+ 211.3"
     ],
     [
      "WTA",
-     "Chris Evert 1975 · SV+ 221.7"
+     "Chris Evert 1975 · ARKSV+ 221.7"
     ],
     [
      "CS2",
@@ -31237,13 +31237,13 @@
   "foot": "fit on 2,041 public school seasons · rates: stay 79%, moved 6%, out 15%",
   "x": 1
  },
- "O-XPM (NBA)": {
-  "stands": "offensive XPM · NBA",
+ "O-ARKPM (NBA)": {
+  "stands": "offensive ARKPM · NBA",
   "what": "The points a player adds on offense per 100 possessions over an average player, as played.",
-  "use": "The offense column on every NBA board. O-XPM and D-XPM add up to XPM.",
+  "use": "The offense column on every NBA board. O-ARKPM and D-ARKPM add up to ARKPM.",
   "f": [
-   "O-XPM = .5 ODPM + .5 OBPM + team adjustment",
-   "team O-XPM by minutes × 5 = ORtg − league"
+   "O-ARKPM = .5 ODPM + .5 OBPM + team adjustment",
+   "team O-ARKPM by minutes × 5 = ORtg − league"
   ],
   "parts": [
    [
@@ -31261,7 +31261,7 @@
    "unit": "",
    "rows": [
     [
-     "O-XPM",
+     "O-ARKPM",
      0.6451,
      1
     ],
@@ -31289,7 +31289,7 @@
    "unit": "",
    "rows": [
     [
-     "O-XPM · this season",
+     "O-ARKPM · this season",
      0.9982,
      1
     ],
@@ -31304,7 +31304,7 @@
      0
     ],
     [
-     "O-XPM · next season",
+     "O-ARKPM · next season",
      0.8104,
      1
     ],
@@ -31390,14 +31390,14 @@
   "foot": "sd 1.9 offense, 1.1 defense among qualified players · same player, next qualified season: r .84 offense, .82 defense · 3,244 pairs 2009-10 to 2025-26",
   "x": 1
  },
- "D-XPM (NBA)": {
-  "stands": "defensive XPM · NBA",
+ "D-ARKPM (NBA)": {
+  "stands": "defensive ARKPM · NBA",
   "what": "The points a player saves on defense per 100 possessions over an average player, as played.",
-  "use": "The defense column on every NBA board. Positive is good, and O-XPM and D-XPM add up to XPM.",
+  "use": "The defense column on every NBA board. Positive is good, and O-ARKPM and D-ARKPM add up to ARKPM.",
   "f": [
-   "D-XPM = .5 DDPM + .5 DBPM + role + team adjustment",
+   "D-ARKPM = .5 DDPM + .5 DBPM + role + team adjustment",
    "role = .4 × z(minutes a game) × MP / (MP + 250)",
-   "team D-XPM by minutes × 5 = league − DRtg"
+   "team D-ARKPM by minutes × 5 = league − DRtg"
   ],
   "parts": [
    [
@@ -31415,7 +31415,7 @@
    "unit": "",
    "rows": [
     [
-     "D-XPM",
+     "D-ARKPM",
      0.4471,
      1
     ],
@@ -31443,7 +31443,7 @@
    "unit": "",
    "rows": [
     [
-     "D-XPM · this season",
+     "D-ARKPM · this season",
      0.9993,
      1
     ],
@@ -31458,7 +31458,7 @@
      0
     ],
     [
-     "D-XPM · next season",
+     "D-ARKPM · next season",
      0.729,
      1
     ],
@@ -31544,36 +31544,36 @@
   "foot": "sd 1.9 offense, 1.1 defense among qualified players · same player, next qualified season: r .84 offense, .82 defense · 3,244 pairs 2009-10 to 2025-26",
   "x": 1
  },
- "aXPM (NBA rookies)": {
-  "stands": "age-adjusted XPM · NBA rookies",
-  "what": "A rookie's XPM with a credit for being young, because a younger rookie has more improvement ahead.",
+ "aARKPM (NBA rookies)": {
+  "stands": "age-adjusted ARKPM · NBA rookies",
+  "what": "A rookie's ARKPM with a credit for being young, because a younger rookie has more improvement ahead.",
   "use": "A view on the NBA rookies tab. It is display only.",
   "f": [
-   "aXPM = XPM − .20 × (age − 21)",
-   "XPM here is shrunk by minutes toward a role mean"
+   "aARKPM = ARKPM − .20 × (age − 21)",
+   "ARKPM here is shrunk by minutes toward a role mean"
   ],
   "test": {
-   "t": "order of XPM over the next three seasons · Spearman",
+   "t": "order of ARKPM over the next three seasons · Spearman",
    "lo": false,
    "unit": "",
    "rows": [
     [
-     "aXPM",
+     "aARKPM",
      0.4128,
      1
     ],
     [
-     "XPM",
+     "ARKPM",
      0.3818,
      0
     ],
     [
-     "aXPM, 500+ MP",
+     "aARKPM, 500+ MP",
      0.593,
      1
     ],
     [
-     "XPM, 500+ MP",
+     "ARKPM, 500+ MP",
      0.5725,
      0
     ]
@@ -31584,7 +31584,7 @@
    "kind": "line",
    "t": "the age credit · none at 21",
    "x": "age",
-   "y": "XPM added",
+   "y": "ARKPM added",
    "dots": 1,
    "ref": 0,
    "ylo": -1.5,
@@ -31713,7 +31713,7 @@
   "ab": "MD / PAOE",
   "stands": "defender matchup metrics · NBA",
   "what": "MD is what a defender's assignments score per 100 against everyone, and PAOE is what they scored on him over that.",
-  "use": "The matchups view on the NBA XPM board. It is display only, since it failed as a team-defence input.",
+  "use": "The matchups view on the NBA ARKPM board. It is display only, since it failed as a team-defence input.",
   "f": [
    "MD = his assignments' points per 100, by possessions",
    "PAOE = (allowed − MD) × poss / (poss + 300)"
@@ -33355,7 +33355,7 @@
   "what": "What a player's projected play is worth at the market price of a win, minus what he is paid.",
   "use": "The contract value tab on the NBA page, for this season and every year left on the deal.",
   "f": [
-   "value = minimum + projected VORX × $ a win",
+   "value = minimum + projected VORA × $ a win",
    "surplus = value − salary, summed over the deal"
   ],
   "viz": {
@@ -34601,14 +34601,14 @@
   "foot": "carried = last season carried forward · core players are never Trade or Let walk",
   "x": 1
  },
- "xXPM": {
-  "stands": "expected XPM · CBB",
-  "what": "Projected XPM this season for every player on the board, freshmen and transfers included.",
+ "xARKPM": {
+  "stands": "expected ARKPM · CBB",
+  "what": "Projected ARKPM this season for every player on the board, freshmen and transfers included.",
   "use": "The CBB board hover, true freshmen, standouts, team talent and the team builder. It is not an FV input.",
   "f": [
    "ridge: last season, recruiting, age, size, team context",
-   "target rXPM · returners also take pXPM",
-   "in season it blends in XPM to date"
+   "target rARKPM · returners also take pARKPM",
+   "in season it blends in ARKPM to date"
   ],
   "test": {
    "t": "next-season team R², whole roster",
@@ -34616,12 +34616,12 @@
    "unit": "",
    "rows": [
     [
-     "xXPM",
+     "xARKPM",
      0.7768,
      1
     ],
     [
-     "BPM target + pXPM",
+     "BPM target + pARKPM",
      0.776,
      0
     ],
@@ -34720,7 +34720,7 @@
    ]
   },
   "top": {
-   "t": "highest xXPM on the board",
+   "t": "highest xARKPM on the board",
    "rows": [
     [
      "Motiejus Krivas",
@@ -34808,13 +34808,13 @@
   },
   "x": 1
  },
- "O-XPM (CBB)": {
-  "ab": "O-XPM",
-  "stands": "offensive XPM · CBB",
+ "O-ARKPM (CBB)": {
+  "ab": "O-ARKPM",
+  "stands": "offensive ARKPM · CBB",
   "what": "The points a college player adds on offense per 100 possessions over an average D-I player, as played.",
-  "use": "The offense column on the CBB stats and leaders tables. O-XPM and D-XPM add up to XPM.",
+  "use": "The offense column on the CBB stats and leaders tables. O-ARKPM and D-ARKPM add up to ARKPM.",
   "f": [
-   "O-XPM = O-BPM + team mean of (O-GBPM − O-BPM)",
+   "O-ARKPM = O-BPM + team mean of (O-GBPM − O-BPM)",
    "then 100 minutes of the low-minute mean on every row"
   ],
   "test": {
@@ -34823,7 +34823,7 @@
    "unit": "",
    "rows": [
     [
-     "O-XPM",
+     "O-ARKPM",
      0.5466,
      1
     ],
@@ -34851,7 +34851,7 @@
    "unit": "",
    "rows": [
     [
-     "O-XPM · this season",
+     "O-ARKPM · this season",
      0.9898,
      1
     ],
@@ -34866,7 +34866,7 @@
      0
     ],
     [
-     "O-XPM · next season",
+     "O-ARKPM · next season",
      0.647,
      1
     ],
@@ -34883,14 +34883,14 @@
    ]
   },
   "top": {
-   "t": "highest O-XPM · 496+ minutes · 2025-26",
+   "t": "highest O-ARKPM · 496+ minutes · 2025-26",
    "rows": [
     [
      "Cameron Boozer",
      "F",
      "Duke",
      9.7,
-     "XPM +15.4",
+     "ARKPM +15.4",
      "/img/cfb/logos/150.png"
     ],
     [
@@ -34898,7 +34898,7 @@
      "F",
      "Michigan",
      8.5,
-     "XPM +14.7",
+     "ARKPM +14.7",
      "/img/cfb/logos/130.png"
     ],
     [
@@ -34906,7 +34906,7 @@
      "G",
      "Ohio State",
      8.1,
-     "XPM +10.2",
+     "ARKPM +10.2",
      "/img/cfb/logos/194.png"
     ],
     [
@@ -34914,7 +34914,7 @@
      "F",
      "Santa Clara",
      8.0,
-     "XPM +13.5",
+     "ARKPM +13.5",
      "/img/cfb/logos/2541.png"
     ],
     [
@@ -34922,7 +34922,7 @@
      "G",
      "Illinois",
      8.0,
-     "XPM +10.4",
+     "ARKPM +10.4",
      "/img/cfb/logos/356.png"
     ],
     [
@@ -34930,7 +34930,7 @@
      "C",
      "Purdue",
      7.7,
-     "XPM +12.4",
+     "ARKPM +12.4",
      "/img/cfb/logos/2509.png"
     ],
     [
@@ -34938,7 +34938,7 @@
      "G",
      "Alabama",
      7.5,
-     "XPM +7.6",
+     "ARKPM +7.6",
      "/img/cfb/logos/333.png"
     ],
     [
@@ -34946,7 +34946,7 @@
      "G",
      "BYU",
      7.4,
-     "XPM +8.9",
+     "ARKPM +8.9",
      "/img/cfb/logos/252.png"
     ],
     [
@@ -34954,7 +34954,7 @@
      "G",
      "Michigan State",
      7.2,
-     "XPM +7.7",
+     "ARKPM +7.7",
      "/img/cfb/logos/127.png"
     ],
     [
@@ -34962,23 +34962,23 @@
      "G",
      "Arkansas",
      7.2,
-     "XPM +6.0",
+     "ARKPM +6.0",
      "/img/cfb/logos/8.png"
     ]
    ],
    "dec": 1,
    "sign": true
   },
-  "foot": "sd 2.31 among qualified players · VORX reads the unshrunk number",
+  "foot": "sd 2.31 among qualified players · VORA reads the unshrunk number",
   "x": 1
  },
- "D-XPM (CBB)": {
-  "ab": "D-XPM",
-  "stands": "defensive XPM · CBB",
+ "D-ARKPM (CBB)": {
+  "ab": "D-ARKPM",
+  "stands": "defensive ARKPM · CBB",
   "what": "The points a college player saves on defense per 100 possessions over an average D-I player, as played.",
-  "use": "The defense column on the CBB stats and leaders tables. O-XPM and D-XPM add up to XPM.",
+  "use": "The defense column on the CBB stats and leaders tables. O-ARKPM and D-ARKPM add up to ARKPM.",
   "f": [
-   "D-XPM = D-BPM + team mean of (D-GBPM − D-BPM)",
+   "D-ARKPM = D-BPM + team mean of (D-GBPM − D-BPM)",
    "then 100 minutes of the low-minute mean on every row"
   ],
   "test": {
@@ -34987,7 +34987,7 @@
    "unit": "",
    "rows": [
     [
-     "D-XPM",
+     "D-ARKPM",
      0.553,
      1
     ],
@@ -35015,7 +35015,7 @@
    "unit": "",
    "rows": [
     [
-     "D-XPM · this season",
+     "D-ARKPM · this season",
      0.9869,
      1
     ],
@@ -35030,7 +35030,7 @@
      0
     ],
     [
-     "D-XPM · next season",
+     "D-ARKPM · next season",
      0.7156,
      1
     ],
@@ -35047,14 +35047,14 @@
    ]
   },
   "top": {
-   "t": "highest D-XPM · 496+ minutes · 2025-26",
+   "t": "highest D-ARKPM · 496+ minutes · 2025-26",
    "rows": [
     [
      "Ugonna Onyenso",
      "C",
      "Virginia",
      11.3,
-     "XPM +13.3",
+     "ARKPM +13.3",
      "/img/cfb/logos/258.png"
     ],
     [
@@ -35062,7 +35062,7 @@
      "C",
      "Michigan",
      10.1,
-     "XPM +13.8",
+     "ARKPM +13.8",
      "/img/cfb/logos/130.png"
     ],
     [
@@ -35070,7 +35070,7 @@
      "C",
      "Seton Hall",
      9.4,
-     "XPM +10.6",
+     "ARKPM +10.6",
      "/img/cfb/logos/2550.png"
     ],
     [
@@ -35078,7 +35078,7 @@
      "F",
      "Houston",
      9.3,
-     "XPM +12.8",
+     "ARKPM +12.8",
      "/img/cfb/logos/248.png"
     ],
     [
@@ -35086,7 +35086,7 @@
      "F",
      "Duke",
      9.2,
-     "XPM +13.2",
+     "ARKPM +13.2",
      "/img/cfb/logos/150.png"
     ],
     [
@@ -35094,7 +35094,7 @@
      "F",
      "Stephen F. Austin",
      8.3,
-     "XPM +7.9",
+     "ARKPM +7.9",
      "/img/cfb/logos/2617.png"
     ],
     [
@@ -35102,7 +35102,7 @@
      "C",
      "UConn",
      7.9,
-     "XPM +12.2",
+     "ARKPM +12.2",
      "/img/cfb/logos/41.png"
     ],
     [
@@ -35110,7 +35110,7 @@
      "F",
      "Kansas",
      7.7,
-     "XPM +11.0",
+     "ARKPM +11.0",
      "/img/cfb/logos/2305.png"
     ],
     [
@@ -35118,7 +35118,7 @@
      "F",
      "Seattle U",
      7.5,
-     "XPM +3.4",
+     "ARKPM +3.4",
      "/img/cfb/logos/2547.png"
     ],
     [
@@ -35126,28 +35126,28 @@
      "F",
      "Illinois",
      7.5,
-     "XPM +9.6",
+     "ARKPM +9.6",
      "/img/cfb/logos/356.png"
     ]
    ],
    "dec": 1,
    "sign": true
   },
-  "foot": "sd 2.28 among qualified players · VORX reads the unshrunk number",
+  "foot": "sd 2.28 among qualified players · VORA reads the unshrunk number",
   "x": 1
  },
  "Standouts (CBB)": {
   "ab": "Standouts",
   "stands": "first and second-year players over projection · CBB",
   "what": "First and second-year players who are playing above their preseason projection.",
-  "use": "The CBB standouts tab, with XPM over x, minutes, usage and FV gains beside it.",
+  "use": "The CBB standouts tab, with ARKPM over x, minutes, usage and FV gains beside it.",
   "f": [
-   "xXPM up = live xXPM − preseason xXPM",
-   "XPM over x = XPM to date − preseason xXPM"
+   "xARKPM up = live xARKPM − preseason xARKPM",
+   "ARKPM over x = ARKPM to date − preseason xARKPM"
   ],
   "viz": {
    "kind": "dist",
-   "t": "xXPM up · 100+ minutes · 1127 players · 2026-27",
+   "t": "xARKPM up · 100+ minutes · 1127 players · 2026-27",
    "unit": "",
    "bins": [
     [
@@ -35256,7 +35256,7 @@
    ]
   },
   "top": {
-   "t": "largest xXPM up · 100+ minutes · 2026-27",
+   "t": "largest xARKPM up · 100+ minutes · 2026-27",
    "rows": [
     [
      "Michael Ruzic",
@@ -35342,13 +35342,13 @@
    "dec": 1,
    "sign": true
   },
-  "foot": "in the FV tests the VORX, minutes and usage gains all fail",
+  "foot": "in the FV tests the VORA, minutes and usage gains all fail",
   "x": 1
  },
  "Returning / talent (CBB)": {
   "ab": "Returning / talent",
   "stands": "returning production and roster talent · CBB",
-  "what": "Team tables for how much of last season's minutes and VORX is back, and how the roster grades.",
+  "what": "Team tables for how much of last season's minutes and VORA is back, and how the roster grades.",
   "use": "The CBB returning and team talent tabs.",
   "f": [
    "Ret Min% = last season's minutes still on the roster",
@@ -35495,7 +35495,7 @@
    ],
    "dec": 1
   },
-  "foot": "returning teammates' VORX and teammates' recruiting pass for xXPM and fail for FV",
+  "foot": "returning teammates' VORA and teammates' recruiting pass for xARKPM and fail for FV",
   "x": 1
  },
  "NIL agencies": {
@@ -35641,13 +35641,13 @@
   "foot": "225 football and 35 basketball clients on file · rank check on 61 agencies",
   "x": 1
  },
- "SV (NFL QBs)": {
-  "stands": "season value · NFL quarterbacks",
-  "ab": "SV",
+ "ARKSV (NFL QBs)": {
+  "stands": "ARK season value (formerly SV) · NFL quarterbacks",
+  "ab": "ARKSV",
   "what": "A quarterback's points a game over a replacement quarterback, from this season alone.",
   "use": "The NFL QBs tab, next to WAR, with Proj as the game model's quarterback term.",
   "f": [
-   "SV = Σ (aEPA + 0.12) / games",
+   "ARKSV = Σ (aEPA + 0.12) / games",
    "aEPA = EPA a play less what the defense allows",
    "replacement = −0.12 EPA a play"
   ],
@@ -35758,7 +35758,7 @@
    ]
   },
   "top": {
-   "t": "SV · 2026 through week 15",
+   "t": "ARKSV · 2026 through week 15",
    "rows": [
     [
      "Brock Purdy",
@@ -35847,9 +35847,9 @@
   "foot": "917 quarterback seasons in the picture · plays are dropbacks and QB runs",
   "x": 1
  },
- "SV (NFL skill players, defenders)": {
-  "stands": "season value · NFL skill, defense",
-  "ab": "SV",
+ "ARKSV (NFL skill players, defenders)": {
+  "stands": "ARK season value (formerly SV) · NFL skill, defense",
+  "ab": "ARKSV",
   "what": "A skill player's or defender's points a game over replacement, from this season alone.",
   "use": "The NFL skill players and defenders tabs, next to WAR.",
   "f": [
@@ -35859,7 +35859,7 @@
   ],
   "viz": {
    "kind": "bars",
-   "t": "SV of the 10th best at each position · 2026",
+   "t": "ARKSV of the 10th best at each position · 2026",
    "unit": "",
    "rows": [
     [
@@ -35889,14 +35889,14 @@
    ]
   },
   "top": {
-   "t": "SV · 2026 through week 15",
+   "t": "ARKSV · 2026 through week 15",
    "rows": [
     [
      "Chuba Hubbard",
      "RB",
      "CAR",
      6.1,
-     "SVAR 2.19",
+     "ARKSVAR 2.19",
      "/img/nfl/car.png"
     ],
     [
@@ -35904,7 +35904,7 @@
      "WR",
      "SEA",
      5.5,
-     "SVAR 2.00",
+     "ARKSVAR 2.00",
      "/img/nfl/sea.png"
     ],
     [
@@ -35912,7 +35912,7 @@
      "RB",
      "DET",
      4.8,
-     "SVAR 1.60",
+     "ARKSVAR 1.60",
      "/img/nfl/det.png"
     ],
     [
@@ -35920,7 +35920,7 @@
      "WR",
      "CIN",
      4.6,
-     "SVAR 1.41",
+     "ARKSVAR 1.41",
      "/img/nfl/cin.png"
     ],
     [
@@ -35928,7 +35928,7 @@
      "RB",
      "SF",
      4.4,
-     "SVAR 1.70",
+     "ARKSVAR 1.70",
      "/img/nfl/sf.png"
     ],
     [
@@ -35936,7 +35936,7 @@
      "WR",
      "SF",
      4.2,
-     "SVAR 1.27",
+     "ARKSVAR 1.27",
      "/img/nfl/sf.png"
     ],
     [
@@ -35944,7 +35944,7 @@
      "RB",
      "BUF",
      4.1,
-     "SVAR 1.49",
+     "ARKSVAR 1.49",
      "/img/nfl/buf.png"
     ],
     [
@@ -35952,7 +35952,7 @@
      "RB",
      "KC",
      3.8,
-     "SVAR 1.06",
+     "ARKSVAR 1.06",
      "/img/nfl/kc.png"
     ],
     [
@@ -35960,7 +35960,7 @@
      "RB",
      "LA",
      3.4,
-     "SVAR 1.21",
+     "ARKSVAR 1.21",
      "/img/nfl/la.png"
     ],
     [
@@ -35968,7 +35968,7 @@
      "TE",
      "LV",
      3.2,
-     "SVAR 0.80",
+     "ARKSVAR 0.80",
      "/img/nfl/lv.png"
     ]
    ],
@@ -35978,21 +35978,21 @@
   "foot": "223 skill players and 606 defenders on the tabs",
   "x": 1
  },
- "SV (CFB QBs, skill players)": {
-  "stands": "season value · college football",
-  "ab": "SV",
+ "ARKSV (CFB QBs, skill players)": {
+  "stands": "ARK season value (formerly SV) · college football",
+  "ab": "ARKSV",
   "what": "A college player's points a game over replacement from EPA a play, from this season alone.",
-  "use": "The CFB QB SV and skill players tabs, with pSV/60 as the read on next season.",
+  "use": "The CFB QB ARKSV and skill players tabs, with pARKSV/60 as the read on next season.",
   "f": [
-   "SV = Σ (aEPA − replacement) / games",
+   "ARKSV = Σ (aEPA − replacement) / games",
    "QB and RB adjusted for the defense faced",
-   "pSV/60: three seasons at 1 / .7 / .5, shrunk"
+   "pARKSV/60: three seasons at 1 / .7 / .5, shrunk"
   ],
   "viz": {
    "kind": "line",
    "t": "QBs with 150+ plays · 2026",
-   "x": "SV",
-   "y": "pSV/60",
+   "x": "ARKSV",
+   "y": "pARKSV/60",
    "dots": 2,
    "ref": 0,
    "series": [
@@ -36676,14 +36676,14 @@
    ]
   },
   "top": {
-   "t": "QB SV · 2026 FBS games",
+   "t": "QB ARKSV · 2026 FBS games",
    "rows": [
     [
      "Darian Mensah",
      "476 plays",
      "Miami",
      20.0,
-     "pSV/60 18.6",
+     "pARKSV/60 18.6",
      "/img/cfb/logos/2390.png"
     ],
     [
@@ -36691,7 +36691,7 @@
      "121 plays",
      "Miami (OH)",
      19.2,
-     "pSV/60 13.5",
+     "pARKSV/60 13.5",
      "/img/cfb/logos/193.png"
     ],
     [
@@ -36699,7 +36699,7 @@
      "120 plays",
      "Oregon State",
      17.6,
-     "pSV/60 11.7",
+     "pARKSV/60 11.7",
      "/img/cfb/logos/204.png"
     ],
     [
@@ -36707,7 +36707,7 @@
      "331 plays",
      "Colorado State",
      17.4,
-     "pSV/60 15.5",
+     "pARKSV/60 15.5",
      "/img/cfb/logos/36.png"
     ],
     [
@@ -36715,7 +36715,7 @@
      "474 plays",
      "Texas State",
      17.3,
-     "pSV/60 15.3",
+     "pARKSV/60 15.3",
      "/img/cfb/logos/326.png"
     ],
     [
@@ -36723,7 +36723,7 @@
      "228 plays",
      "Ohio State",
      17.1,
-     "pSV/60 16.4",
+     "pARKSV/60 16.4",
      "/img/cfb/logos/194.png"
     ],
     [
@@ -36731,7 +36731,7 @@
      "422 plays",
      "Wake Forest",
      17.0,
-     "pSV/60 15.4",
+     "pARKSV/60 15.4",
      "/img/cfb/logos/154.png"
     ],
     [
@@ -36739,7 +36739,7 @@
      "221 plays",
      "Ohio State",
      17.0,
-     "pSV/60 12.5",
+     "pARKSV/60 12.5",
      "/img/cfb/logos/194.png"
     ],
     [
@@ -36747,7 +36747,7 @@
      "533 plays",
      "Florida Atlantic",
      15.9,
-     "pSV/60 12.2",
+     "pARKSV/60 12.2",
      "/img/cfb/logos/2226.png"
     ],
     [
@@ -36755,7 +36755,7 @@
      "395 plays",
      "North Texas",
      15.8,
-     "pSV/60 14.7",
+     "pARKSV/60 14.7",
      "/img/cfb/logos/249.png"
     ]
    ],
@@ -36765,19 +36765,19 @@
   "foot": "193 quarterbacks and 937 skill players on the tabs · defenders left out",
   "x": 1
  },
- "SVAR": {
-  "stands": "season value above replacement",
-  "what": "SV's points over replacement for the whole season, turned into wins.",
-  "use": "It sits next to WAR on the SV tabs, the rookie boards, and the all-time peak seasons.",
+ "ARKSVAR": {
+  "stands": "ARK season value above replacement (formerly SVAR)",
+  "what": "ARKSV's points over replacement for the whole season, turned into wins.",
+  "use": "It sits next to WAR on the ARKSV tabs, the rookie boards, and the all-time peak seasons.",
   "f": [
-   "SVAR = SV points over replacement / points a win",
+   "ARKSVAR = ARKSV points over replacement / points a win",
    "NFL 35.5 points a win · CFB 53"
   ],
   "viz": {
    "kind": "line",
-   "t": "NFL 2026 · SVAR against WAR",
+   "t": "NFL 2026 · ARKSVAR against WAR",
    "x": "WAR",
-   "y": "SVAR",
+   "y": "ARKSVAR",
    "dots": 2,
    "ref": 0,
    "series": [
@@ -37850,7 +37850,7 @@
    ]
   },
   "top": {
-   "t": "best NFL seasons by SVAR · 1999 on",
+   "t": "best NFL seasons by ARKSVAR · 1999 on",
    "rows": [
     [
      "Tom Brady",
@@ -37935,7 +37935,7 @@
    ],
    "dec": 2
   },
-  "foot": "every SV test in the game models failed against WAR, so the models keep WAR",
+  "foot": "every ARKSV test in the game models failed against WAR, so the models keep WAR",
   "x": 1
  },
  "Yds+ / YOE (returners)": {
@@ -39117,14 +39117,14 @@
   "foot": "next up lists skaters who have never had a season over the bar",
   "x": 1
  },
- "SV / SVAR (soccer)": {
-  "stands": "season value above replacement · soccer",
-  "ab": "SVAR",
-  "what": "This season's goals over replacement from this season alone. SV is the rate a 90, SVAR the total.",
+ "ARKSV / ARKSVAR (soccer)": {
+  "stands": "ARK season value above replacement (formerly SVAR) · soccer",
+  "ab": "ARKSVAR",
+  "what": "This season's goals over replacement from this season alone. ARKSV is the rate a 90, ARKSVAR the total.",
   "use": "The descriptive value on the soccer leaders, rookies, all-time and conviction awards. The models keep GAR.",
   "f": [
-   "SV = xG part + finishing + saves − repl, a 90",
-   "SVAR = SV × MIN / 90",
+   "ARKSV = xG part + finishing + saves − repl, a 90",
+   "ARKSVAR = ARKSV × MIN / 90",
    "finishing × min / (min + 6,000) · saves × min / (min + 40,000)"
   ],
   "test": {
@@ -39133,7 +39133,7 @@
    "unit": "",
    "rows": [
     [
-     "SVAR",
+     "ARKSVAR",
      0.902,
      1
     ],
@@ -39232,77 +39232,77 @@
    ]
   },
   "top": {
-   "t": "best SVAR season per player · 2014-15 to 2025-26",
+   "t": "best ARKSVAR season per player · 2014-15 to 2025-26",
    "rows": [
     [
      "Lionel Messi",
      "Barcelona",
      "2014-15",
      24.57,
-     "SV 0.66"
+     "ARKSV 0.66"
     ],
     [
      "Cristiano Ronaldo",
      "Real Madrid",
      "2014-15",
      21.62,
-     "SV 0.63"
+     "ARKSV 0.63"
     ],
     [
      "Neymar",
      "Barcelona",
      "2015-16",
      18.97,
-     "SV 0.56"
+     "ARKSV 0.56"
     ],
     [
      "Kevin De Bruyne",
      "Man City",
      "2019-20",
      18.77,
-     "SV 0.60"
+     "ARKSV 0.60"
     ],
     [
      "Luis Suárez",
      "Barcelona",
      "2015-16",
      18.68,
-     "SV 0.53"
+     "ARKSV 0.53"
     ],
     [
      "Mohamed Salah",
      "Liverpool",
      "2024-25",
      17.72,
-     "SV 0.47"
+     "ARKSV 0.47"
     ],
     [
      "Zlatan Ibrahimovic",
      "Paris Saint Germain",
      "2015-16",
      15.91,
-     "SV 0.56"
+     "ARKSV 0.56"
     ],
     [
      "Harry Kane",
      "Bayern Munich",
      "2023-24",
      15.46,
-     "SV 0.49"
+     "ARKSV 0.49"
     ],
     [
      "Bruno Fernandes",
      "Man United",
      "2020-21",
      14.15,
-     "SV 0.41"
+     "ARKSV 0.41"
     ],
     [
      "Kylian Mbappe-Lottin",
      "Paris Saint Germain",
      "2021-22",
      14.15,
-     "SV 0.42"
+     "ARKSV 0.42"
     ]
    ],
    "dec": 1
@@ -39310,10 +39310,10 @@
   "foot": "xG part scaled × 0.943 so a side's players add up to its xG difference",
   "x": 1
  },
- "GAR / SVAR on FotMob (soccer)": {
+ "GAR / ARKSVAR on FotMob (soccer)": {
   "stands": "the FotMob stand-in · soccer",
-  "ab": "GAR · SVAR",
-  "what": "A player's GAR and SVAR estimated from FotMob's season lists while Understat trails a league's results.",
+  "ab": "GAR · ARKSVAR",
+  "what": "A player's GAR and ARKSVAR estimated from FotMob's season lists while Understat trails a league's results.",
   "use": "The soccer value columns, awards, xMV and projections in a league where Understat is a round behind.",
   "f": [
    "rate = w × frozen Understat + (1 − w) × FotMob",
@@ -39328,7 +39328,7 @@
      "r"
     ],
     [
-     "SV",
+     "ARKSV",
      ".950",
      "r"
     ],
@@ -39342,7 +39342,7 @@
   },
   "viz": {
    "kind": "line",
-   "t": "SVAR RMSE, Understat frozen",
+   "t": "ARKSVAR RMSE, Understat frozen",
    "x": "share of season seen",
    "y": "RMSE",
    "series": [
@@ -39574,7 +39574,7 @@
   "what": "Serve and return points won over an average top-100 player, in points a 100, adjusted for the opponent.",
   "use": "The tennis serve and return tabs. xHold and xBreak turn the same ratings into games held and broken.",
   "f": [
-   "SPW+ = serve side of PA − top-100 mean",
+   "SPW+ = serve side of ARKPA − top-100 mean",
    "xHold = P(hold) at base + SPW+, game chain"
   ],
   "test": {
@@ -40500,15 +40500,15 @@
   "foot": "hard court · against an average top-100 opponent",
   "x": 1
  },
- "PA / rPA (tennis)": {
-  "stands": "points added · tennis",
-  "ab": "PA / rPA",
+ "ARKPA / rARKPA (tennis)": {
+  "stands": "ARK points added (formerly PA) · tennis",
+  "ab": "ARKPA / rARKPA",
   "what": "The points a 100 a player wins over an average top-100 player against the same opponents.",
-  "use": "The points columns on the tennis ARK Ranking and stats tabs, and pPA is the points term inside ARK.",
+  "use": "The points columns on the tennis ARK Ranking and stats tabs, and pARKPA is the points term inside ARK.",
   "f": [
-   "PA = serve points won − expected",
+   "ARKPA = serve points won − expected",
    "+ return points won − expected",
-   "rPA = 100 × PA / (points + 300), last 52 weeks"
+   "rARKPA = 100 × ARKPA / (points + 300), last 52 weeks"
   ],
   "test": {
    "t": "held-out half of the same season's matches · McFadden R²",
@@ -40516,7 +40516,7 @@
    "unit": "",
    "rows": [
     [
-     "pPA",
+     "pARKPA",
      0.1414,
      1
     ],
@@ -40526,7 +40526,7 @@
      0
     ],
     [
-     "rPA",
+     "rARKPA",
      0.1281,
      0
     ],
@@ -40545,7 +40545,7 @@
   },
   "viz": {
    "kind": "dist",
-   "t": "rPA · ARK top 100, both tours",
+   "t": "rARKPA · ARK top 100, both tours",
    "unit": "",
    "bins": [
     [
@@ -40614,65 +40614,65 @@
    ]
   },
   "top": {
-   "t": "highest rPA in the ARK top 100, five a tour",
+   "t": "highest rARKPA in the ARK top 100, five a tour",
    "rows": [
     [
      "Jannik Sinner",
-     "pPA +8.0",
+     "pARKPA +8.0",
      "ATP",
      8.27
     ],
     [
      "Carlos Alcaraz",
-     "pPA +6.5",
+     "pARKPA +6.5",
      "ATP",
      6.75
     ],
     [
      "Alexander Zverev",
-     "pPA +4.6",
+     "pARKPA +4.6",
      "ATP",
      5.12
     ],
     [
      "Daniil Medvedev",
-     "pPA +3.7",
+     "pARKPA +3.7",
      "ATP",
      3.84
     ],
     [
      "Taylor Fritz",
-     "pPA +3.5",
+     "pARKPA +3.5",
      "ATP",
      3.19
     ],
     [
      "Iga Swiatek",
-     "pPA +6.4",
+     "pARKPA +6.4",
      "WTA",
      5.99
     ],
     [
      "Aryna Sabalenka",
-     "pPA +5.4",
+     "pARKPA +5.4",
      "WTA",
      5.39
     ],
     [
      "Elena Rybakina",
-     "pPA +5.1",
+     "pARKPA +5.1",
      "WTA",
      5.23
     ],
     [
      "Jessica Pegula",
-     "pPA +4.7",
+     "pARKPA +4.7",
      "WTA",
      5.21
     ],
     [
      "Coco Gauff",
-     "pPA +5.2",
+     "pARKPA +5.2",
      "WTA",
      5.05
     ]
@@ -40683,13 +40683,13 @@
   "foot": "expected = what an average server or returner wins against that opponent's rating",
   "x": 1
  },
- "SV+ (tennis)": {
-  "stands": "season value plus · tennis",
-  "ab": "SV+",
-  "what": "A season's SV against its own year. 100 is that year's #20 and 25 points is one SD of the year's top 100.",
+ "ARKSV+ (tennis)": {
+  "stands": "ARK season value plus (formerly SV+) · tennis",
+  "ab": "ARKSV+",
+  "what": "A season's ARKSV against its own year. 100 is that year's #20 and 25 points is one SD of the year's top 100.",
   "use": "The tennis all-time seasons and careers, so a 1977 season and a 2025 season read on one scale.",
   "f": [
-   "SV+ = 100 + 25 × (SV − the year's #20) / SD",
+   "ARKSV+ = 100 + 25 × (ARKSV − the year's #20) / SD",
    "SD of the year's top 100 · years with 20+ matches"
   ],
   "viz": {
@@ -40749,77 +40749,77 @@
    "mark": 100
   },
   "top": {
-   "t": "best SV+ seasons, both tours · 1968-2026",
+   "t": "best ARKSV+ seasons, both tours · 1968-2026",
    "rows": [
     [
      "Chris Evert",
      "1975",
      "WTA",
      221.65,
-     "SV 86.2"
+     "ARKSV 86.2"
     ],
     [
      "Steffi Graf",
      "1989",
      "WTA",
      217.78,
-     "SV 68.2"
+     "ARKSV 68.2"
     ],
     [
      "Martina Navratilova",
      "1983",
      "WTA",
      213.07,
-     "SV 81.1"
+     "ARKSV 81.1"
     ],
     [
      "Martina Navratilova",
      "1986",
      "WTA",
      212.45,
-     "SV 78.6"
+     "ARKSV 78.6"
     ],
     [
      "Kim Clijsters",
      "2003",
      "WTA",
      211.5,
-     "SV 74.5"
+     "ARKSV 74.5"
     ],
     [
      "John McEnroe",
      "1984",
      "ATP",
      211.27,
-     "SV 62.3"
+     "ARKSV 62.3"
     ],
     [
      "Martina Navratilova",
      "1982",
      "WTA",
      208.6,
-     "SV 80.8"
+     "ARKSV 80.8"
     ],
     [
      "Chris Evert",
      "1974",
      "WTA",
      208.4,
-     "SV 79.6"
+     "ARKSV 79.6"
     ],
     [
      "Roger Federer",
      "2006",
      "ATP",
      208.2,
-     "SV 74.4"
+     "ARKSV 74.4"
     ],
     [
      "Guillermo Vilas",
      "1977",
      "ATP",
      207.65,
-     "SV 90.0"
+     "ARKSV 90.0"
     ]
    ],
    "dec": 0
@@ -40833,7 +40833,7 @@
   "what": "xMV is the prize money a player adds over a replacement for two seasons. xTV prices it on reported buyouts.",
   "use": "The Counter-Strike transfer values, team values and signings tabs. Team value sums the five.",
   "f": [
-   "prize a year = Poisson(five's mean RWA, squared)",
+   "prize a year = Poisson(five's mean ARKRWA, squared)",
    "xTV = 1.61 × xMV · repl = tier-1 mean − 4 SD"
   ],
   "test": {
@@ -40842,7 +40842,7 @@
    "unit": "",
    "rows": [
     [
-     "five's RWA",
+     "five's ARKRWA",
      0.786,
      1
     ],
@@ -40862,7 +40862,7 @@
   "viz": {
    "kind": "line",
    "t": "prize money a year · $ millions",
-   "x": "five's RWA over tier-1 mean",
+   "x": "five's ARKRWA over tier-1 mean",
    "y": "$M",
    "series": [
     {
@@ -40895,70 +40895,70 @@
    "rows": [
     [
      "donk",
-     "RWA +3.01",
+     "ARKRWA +3.01",
      "Spirit",
      2.213,
      "xMV 1.37"
     ],
     [
      "m0NESY",
-     "RWA +2.70",
+     "ARKRWA +2.70",
      "Falcons",
      1.999,
      "xMV 1.24"
     ],
     [
      "ZywOo",
-     "RWA +3.12",
+     "ARKRWA +3.12",
      "Vitality",
      1.954,
      "xMV 1.21"
     ],
     [
      "molodoy",
-     "RWA +1.98",
+     "ARKRWA +1.98",
      "FURIA",
      1.739,
      "xMV 1.08"
     ],
     [
      "w0nderful",
-     "RWA +1.69",
+     "ARKRWA +1.69",
      "Natus Vincere",
      1.641,
      "xMV 1.02"
     ],
     [
      "kyousuke",
-     "RWA +0.89",
+     "ARKRWA +0.89",
      "Falcons",
      1.551,
      "xMV 0.96"
     ],
     [
      "sh1ro",
-     "RWA +1.74",
+     "ARKRWA +1.74",
      "Spirit",
      1.527,
      "xMV 0.95"
     ],
     [
      "makazze",
-     "RWA +0.92",
+     "ARKRWA +0.92",
      "Natus Vincere",
      1.501,
      "xMV 0.93"
     ],
     [
      "xertioN",
-     "RWA +1.24",
+     "ARKRWA +1.24",
      "MOUZ",
      1.485,
      "xMV 0.92"
     ],
     [
      "flameZ",
-     "RWA +1.28",
+     "ARKRWA +1.28",
      "Vitality",
      1.452,
      "xMV 0.90"
@@ -40975,8 +40975,8 @@
   "what": "The rounds a player won over a replacement pro across the last year, from that year's maps alone.",
   "use": "The season total on the CS2 player board and all-time list. RAA is the same count against average on 1NT.",
   "f": [
-   "RAR = (season RWA − repl) × rounds / 100",
-   "RAA = season RWA × rounds / 100"
+   "RAR = (season ARKRWA − repl) × rounds / 100",
+   "RAA = season ARKRWA × rounds / 100"
   ],
   "viz": {
    "kind": "dist",
@@ -41048,70 +41048,70 @@
      "244 maps",
      "FURIA",
      288.6,
-     "RWA +1.98"
+     "ARKRWA +1.98"
     ],
     [
      "ZywOo",
      "190 maps",
      "Vitality",
      286.9,
-     "RWA +3.12"
+     "ARKRWA +3.12"
     ],
     [
      "KSCERATO",
      "244 maps",
      "FURIA",
      269.8,
-     "RWA +1.61"
+     "ARKRWA +1.61"
     ],
     [
      "donk",
      "185 maps",
      "Spirit",
      265.9,
-     "RWA +3.01"
+     "ARKRWA +3.01"
     ],
     [
      "m0NESY",
      "182 maps",
      "Falcons",
      253.2,
-     "RWA +2.70"
+     "ARKRWA +2.70"
     ],
     [
      "YEKINDAR",
      "244 maps",
      "FURIA",
      250.0,
-     "RWA +1.22"
+     "ARKRWA +1.22"
     ],
     [
      "w0nderful",
      "206 maps",
      "Natus Vincere",
      235.7,
-     "RWA +1.69"
+     "ARKRWA +1.69"
     ],
     [
      "xertioN",
      "212 maps",
      "MOUZ",
      217.2,
-     "RWA +1.24"
+     "ARKRWA +1.24"
     ],
     [
      "sh1ro",
      "185 maps",
      "Spirit",
      214.7,
-     "RWA +1.74"
+     "ARKRWA +1.74"
     ],
     [
      "makazze",
      "206 maps",
      "Natus Vincere",
      213.9,
-     "RWA +0.92"
+     "ARKRWA +0.92"
     ]
    ],
    "dec": 1
@@ -41324,14 +41324,14 @@
    ],
    "dec": 2
   },
-  "foot": "ties go to more kills · RWA stands in when a map has no rating",
+  "foot": "ties go to more kills · ARKRWA stands in when a map has no rating",
   "x": 1
  },
- "RWA (ESEA)": {
-  "stands": "round win % added · ESEA",
-  "ab": "RWA",
+ "ARKRWA (ESEA)": {
+  "stands": "ARK round win % added (formerly RWA) · ESEA",
+  "ab": "ARKRWA",
   "what": "The round win % a league player adds per round, credited with the fives he played, where 0 is an average Main player.",
-  "use": "The forecast number: the 1NT preview, scouting, team RWA and the league pricer.",
+  "use": "The forecast number: the 1NT preview, scouting, team ARKRWA and the league pricer.",
   "f": [
    "box line on ARK weights + outcome credit",
    "+ the opposing five",
@@ -41343,12 +41343,12 @@
    "unit": "",
    "rows": [
     [
-     "RWA",
+     "ARKRWA",
      0.5886,
      1
     ],
     [
-     "RWA before Nov 30",
+     "ARKRWA before Nov 30",
      0.6021,
      0
     ],
@@ -41447,7 +41447,7 @@
    ]
   },
   "top": {
-   "t": "top RWA · 600+ rounds",
+   "t": "top ARKRWA · 600+ rounds",
    "rows": [
     [
      "22d48f05",
@@ -41536,7 +41536,7 @@
      1
     ],
     [
-     "RWA",
+     "ARKRWA",
      0.809,
      0
     ]

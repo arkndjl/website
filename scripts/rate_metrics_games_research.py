@@ -3,7 +3,7 @@
 """NHL game model, pre-registered (Nov 14 2026; part of the rate-metric batch, Holm in data/rate_metrics_research.json):
 
   G3  lineup value rv priced by a Marcel GAR a 60 (last three seasons 1 / .8 / .6, shrunk toward the F / D mean by
-      20 / 80 hours of ice time, as a rate over the group's average) instead of projected HPM. Season S's games read
+      20 / 80 hours of ice time, as a rate over the group's average) instead of projected ARKHPM. Season S's games read
       seasons up to S-1 only. Same kept inputs (data/nhl_games_fit.json feats), walk-forward log loss on win, t
       clustered by day; tune 2021-23, held 2024-26 (negative = the GAR form is better).
 

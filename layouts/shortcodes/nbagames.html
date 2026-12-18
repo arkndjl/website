@@ -1,6 +1,6 @@
 {{- /* NBA games: the next two slates (data/nba_games.json, scripts/nba_games.py), one card per game in tip order.
        Model margin = Elo + opponent-adjusted net rating x pace + market rating (earlier closing spreads) + tonight's
-       lineup against the lineups the ratings were built on (XPM with a quarter LUMA ARC, x expected minutes x chance
+       lineup against the lineups the ratings were built on (ARKPM with a quarter LUMA ARC, x expected minutes x chance
        to play by injury status) + rest + home court, each input kept on out-of-sample evidence; total from pace and
        both teams' offense and defense, a market total rating and both lineups' offense minus defense against their
        baselines. The market line is the median of ESPN's books at build time. */ -}}
@@ -51,7 +51,7 @@
       <p class="games__why cfb__dim" title="model margin by input, home side, points; |x| &gt;= 0.5 shown">
         {{- $first := true }}{{ range $k, $v := .parts }}{{ if or (ge $v 0.5) (le $v -0.5) }}{{ if not $first }} · {{ end }}{{ $first = false }}{{ index $names $k | default $k }} {{ if gt $v 0.0 }}+{{ end }}{{ $v }}{{ end }}{{ end }}</p>
       {{- range $side := slice "away" "home" }}{{ $t := index $g $side }}
-      {{- with $g.inj }}{{ $lst := where (index . $side | default slice) "pts" "ge" 0.1 }}{{ with $lst }}<p class="games__out" title="pts = lineup weight x (1 - chance to play) x minutes x (XPM - replacement) / 48. chance to play by status and games missed in a row, measured on the NBA's reports 2019-20 to 2025-26">{{ $t }} injuries, pts: {{ range $i, $p := first 5 . }}{{ if $i }} · {{ end }}{{ $p.name }} <span class="cfb__dim">({{ lower $p.status }}{{ if and (gt (float $p.p) 0.02) (lt (float $p.p) 0.98) }}, {{ partial "num.html" (slice "%.0f" (mul (float $p.p) 100)) }}% to play{{ end }})</span> {{ partial "num.html" (slice "%.1f" (float $p.pts)) }}{{ end }}</p>{{ end }}{{ end }}
+      {{- with $g.inj }}{{ $lst := where (index . $side | default slice) "pts" "ge" 0.1 }}{{ with $lst }}<p class="games__out" title="pts = lineup weight x (1 - chance to play) x minutes x (ARKPM - replacement) / 48. chance to play by status and games missed in a row, measured on the NBA's reports 2019-20 to 2025-26">{{ $t }} injuries, pts: {{ range $i, $p := first 5 . }}{{ if $i }} · {{ end }}{{ $p.name }} <span class="cfb__dim">({{ lower $p.status }}{{ if and (gt (float $p.p) 0.02) (lt (float $p.p) 0.98) }}, {{ partial "num.html" (slice "%.0f" (mul (float $p.p) 100)) }}% to play{{ end }})</span> {{ partial "num.html" (slice "%.1f" (float $p.pts)) }}{{ end }}</p>{{ end }}{{ end }}
       {{- end }}
     </div>
   </article>

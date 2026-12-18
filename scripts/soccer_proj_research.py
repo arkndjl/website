@@ -21,7 +21,7 @@ Baselines: flat (1Y G0, 3Y 3 G0), pooled prior alone (S, S-1, S-2 GAR per 90 poo
 flatFit (OLS on [1, G0]: flat with its regression to the mean); the gate uses the best of the three held out.
 Forms (3, pre-registered, OLS): pool [1, G0, P1, lnM0]; age = pool + [a, a^2, a M0/90]; agepos = pool + position
 dummies + [a x position, a^2, a M0/90]. A fourth since Nov 27 2026 (scripts/research/ctx_nov27/soccer, T2a: 1Y t -2.4
-to -3.8 at every share, 3Y RMSE lower at every share): agepossv = agepos + PS1, the S-1 and S-2 seasons' SVAR pooled
+to -3.8 at every share, 3Y RMSE lower at every share): agepossv = agepos + PS1, the S-1 and S-2 seasons' ARKSVAR pooled
 per 90 and shrunk like P (the season-only value of the same two seasons; soccer_players.proj_x sv).
 Leave one season out, prediction seasons 2017-2025 (1Y) / 2017-2023 (3Y). Paired t on squared error with players as
 units (a player's seasons averaged), seasons won, held-out calibration slope (target on prediction).
@@ -129,7 +129,7 @@ def season_files():
 
 
 def season_sv():
-    """S -> {p: SVAR} from the season files (stints summed)"""
+    """S -> {p: ARKSVAR} from the season files (stints summed)"""
     out = {}
     for fn in sorted(os.listdir(SP.SDIR)):
         m = defaultdict(float)
@@ -156,7 +156,7 @@ def spearman(a, b):
 
 def main():
     SF = season_files()
-    SV = season_sv()
+    ARKSV = season_sv()
     snap = D.load(SNAPS)
     # the season files carry GAR on the bottom-three line: snapshots taken on the fringe line would mix two scales
     assert snap.get('garLine') == 'bottom3', 'rerun --snaps: the snapshots are on the old replacement line'
@@ -182,7 +182,7 @@ def main():
                     pr = [(x1 or [0, 0.0])[0], (x1 or [0, 0.0])[1], (x2 or [0, 0.0])[0], (x2 or [0, 0.0])[1]]
                     age = SP.age_on(S, dob[p])
                     fx = max(fl[lg], 0.05)
-                    sv = (SV[S - 1].get(p, 0.0) if x1 else 0.0) + (SV[S - 2].get(p, 0.0) if x2 else 0.0)
+                    sv = (ARKSV[S - 1].get(p, 0.0) if x1 else 0.0) + (ARKSV[S - 2].get(p, 0.0) if x2 else 0.0)
                     X.append(SP.proj_x(mn, g, pos, age, pr, fx, sv)); Y.append(y); SS.append(S); PID.append(p)
                     m0, g0 = mn / fx, g / fx
                     pool = (g + pr[1] + pr[3]) / max(mn + pr[0] + pr[2], 1) * m0     # pooled GAR a minute x paced minutes

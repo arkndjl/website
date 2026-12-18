@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pXPM (X2, history + box) for every season 2008-2026 with leave-one-pair-out coefficients (season n's value never fit
+"""pARKPM (X2, history + box) for every season 2008-2026 with leave-one-pair-out coefficients (season n's value never fit
 on its own next-season target), fixed at the walk-forward's modal pick (O 0.35/0.2/K200/g0, D 0.6/0.4/K100/g.25), for the
 downstream tests (FV driver, roster prior, mock). -> pxpm_loso.json.gz {year: {pid: [O, D, minutes]}}"""
 import gzip, json, os, sys

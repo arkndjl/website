@@ -14,7 +14,7 @@ on the field.
   weights next-season team offensive EPA a play on the sum over his group of next-season touch share x his season-S
           parts (QB dropbacks, RB carries), a count of touches by players with no season-S read (free), weights >= 0
   gate    next-season EPA a play (QB every dropback and run, RB carries; QB 100+ plays, RB 50+ carries next season),
-          weighted by plays, each metric calibrated inside the position on earlier pairs; QB against pSV/60 (opponent
+          weighted by plays, each metric calibrated inside the position on earlier pairs; QB against pARKSV/60 (opponent
           adjusted, Marcel 1 / .7 / .5, K 650 as shipped), RB against raw EPA a carry and the same Marcel shrink on it
 
     python3 scripts/research/xps_dec17/cfb.py   -> results_cfb.json
@@ -95,7 +95,7 @@ def season(y):
 
 
 def tally(P, y):
-    """player-season rows ('all' and alternate-game halves), opponent-adjusted EPA for pSV, team offense EPA a play"""
+    """player-season rows ('all' and alternate-game halves), opponent-adjusted EPA for pARKSV, team offense EPA a play"""
     A = defaultdict(lambda: [0.0, 0])
     for gid, wk, ot, dt, db, epa, *_ in P:
         for k in (('d', dt, db), ('dg', gid, dt, db), ('l', db)):

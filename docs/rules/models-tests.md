@@ -44,8 +44,8 @@
 ## Context metric rule
 
 - Predictive contexts (projections, FV, next up, mocks, game models) lead with and feed on the sport's most
-  predictive metric; descriptive contexts (season boards, standouts, awards, SV) use the most descriptive one.
-- NFL leaderboard posts (rookies, QBs) rank by SV (Noah, Dec 1 2026).
+  predictive metric; descriptive contexts (season boards, standouts, awards, ARKSV) use the most descriptive one.
+- NFL leaderboard posts (rookies, QBs) rank by ARKSV (Noah, Dec 1 2026).
 - Conviction and awards use season-only stats (shrinking toward league average within the season is fine).
 
 ## Eras

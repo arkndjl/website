@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pXPM round 2 (prereg.md): feature blocks on top of v1, walk-forward. python3 pxpm2.py -> pxpm2.json"""
+"""pARKPM round 2 (prereg.md): feature blocks on top of v1, walk-forward. python3 pxpm2.py -> pxpm2.json"""
 import csv, json, math, os, sys
 from collections import defaultdict
 import numpy as np

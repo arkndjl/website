@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Next (scripts/cbb_next_research.py M2: next-season value at 31 games, returners + D-I transfers, walk-forward 2016-26).
-Targets: T0 = (BPM + 2) x min% (the shipped one), T1 = (rXPM + 1.4) x min% (the value the board shows since Nov 26).
-Inputs: last-season rate in the roster row = BPM | pXPM core | pXPM board (point in time, common.py); this-season value and
-BPM-over-position / OBPM = BPM based | rXPM based.  -> next.json"""
+Targets: T0 = (BPM + 2) x min% (the shipped one), T1 = (rARKPM + 1.4) x min% (the value the board shows since Nov 26).
+Inputs: last-season rate in the roster row = BPM | pARKPM core | pARKPM board (point in time, common.py); this-season value and
+BPM-over-position / OBPM = BPM based | rARKPM based.  -> next.json"""
 import json, math, os, sys
 from collections import defaultdict
 import numpy as np
@@ -12,7 +12,7 @@ import cbb_roster as R, cbb_next_research as NR
 from cbb_next import POSMAP
 f = R.f; K = 31 * .68
 by = R.load_seasons(); ts = R.team_strength(by)
-R.XPM.pxpm_of = lambda pid, year: None
+R.ARKPM.pxpm_of = lambda pid, year: None
 val = lambda rate, mp, rep: (rate - rep) * mp / 100 * K
 G = lambda r, pid, y, k: C.get(pid, y, k, f(r['bpm'], -2.0))
 
@@ -59,8 +59,8 @@ def walk(rows, tgt, fit_tgt=None):
     return out
 
 
-V = {'base (BPM row, BPM value)': (None, 'bpm'), 'pXPM core row': ('px', 'bpm'), 'pXPM board row': ('px2', 'bpm'), 'rXPM value inputs': (None, 'xpm'),
-     'pXPM core row + rXPM value': ('px', 'xpm'), 'pXPM board row + rXPM value': ('px2', 'xpm')}
+V = {'base (BPM row, BPM value)': (None, 'bpm'), 'pARKPM core row': ('px', 'bpm'), 'pARKPM board row': ('px2', 'bpm'), 'rARKPM value inputs': (None, 'xpm'),
+     'pARKPM core row + rARKPM value': ('px', 'xpm'), 'pARKPM board row + rARKPM value': ('px2', 'xpm')}
 RW = {n: rows_for(*v) for n, v in V.items()}
 out = {}
 for tgt in ('T0', 'T1'):

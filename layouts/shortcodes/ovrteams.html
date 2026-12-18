@@ -9,8 +9,8 @@
 {{- $cs := eq $sp "cs2" -}}
 {{- $K := $D.teamAnchors -}}
 {{- $date := lower ((time $D.asof).Format "Jan 2") -}}
-{{- $vl := index (dict "nba" "Rating" "nhl" "pWAR" "nfl" "pXP/G" "cs2" "RWA") $sp -}}
-{{- $vt := index (dict "nba" "the players' pXPM weighted by minutes, x 5: points a 100 possessions over an average team" "nhl" "the players' pWAR a 60 x their TOI, put on 82 games" "nfl" "the players' pXP/60 x their snaps / 60, a game: points of margin over a roster of average regulars" "cs2" "mean RWA rating of the five with the most maps") $sp -}}
+{{- $vl := index (dict "nba" "Rating" "nhl" "pWAR" "nfl" "pXP/G" "cs2" "ARKRWA") $sp -}}
+{{- $vt := index (dict "nba" "the players' pARKPM weighted by minutes, x 5: points a 100 possessions over an average team" "nhl" "the players' pWAR a 60 x their TOI, put on 82 games" "nfl" "the players' pXP/60 x their snaps / 60, a game: points of margin over a roster of average regulars" "cs2" "mean ARKRWA rating of the five with the most maps") $sp -}}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "team OVR") "icon" $icon "filter" (cond $cs "Tier" "Team") "tab" ($.Get "tab") "gfxCols" (printf "RK,Team,OVR,%s,Top" $vl) "gfxDate" $date "gfxMax" "32" "class" "ovrt") -}}
 <table class="cfb__table tstick2 ovr__table">
   <thead><tr>

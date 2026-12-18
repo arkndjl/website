@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Test B of prereg.md (as amended): inputs beside the RWA gap. -> data/esea_game_research.json "inputs"
+"""Test B of prereg.md (as amended): inputs beside the ARKRWA gap. -> data/esea_game_research.json "inputs"
     python3 scripts/research/esea_game_nov30/test_b.py"""
 import json
 import os

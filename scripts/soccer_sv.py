@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Soccer SV (season value) and SVAR: GAR rebuilt from this season alone (Noah, Nov 20 2026: season-only metrics are
-SV, conviction rests on them). data/soccer_sv_fit.json; sv / svar on every row of static/data/soccer-war/<season>.json.
+"""Soccer SV (season value) and ARKSVAR: GAR rebuilt from this season alone (Noah, Nov 20 2026: season-only metrics are
+ARKSV, conviction rests on them). data/soccer_sv_fit.json; sv / svar on every row of static/data/soccer-war/<season>.json.
 
     python3 scripts/soccer_sv.py --fit      # fit on every finished big-five season, write the fit, refill the files
     python3 scripts/soccer_sv.py --inject   # refill sv / svar in the season files from the cached rows
@@ -9,8 +9,8 @@ SV, conviction rests on them). data/soccer_sv_fit.json; sv / svar on every row o
                                             # refill the finished seasons (needs the Understat match cache)
     (the live run: scripts/soccer_players.py write() calls attach() for each season it writes)
 
-What GAR leans on that SV drops: GAR's xG plus-minus is a three-season ridge (S-2..S) and its display rates (p/90,
-1Y, 3Y) pool earlier seasons. SV reads one season:
+What GAR leans on that ARKSV drops: GAR's xG plus-minus is a three-season ridge (S-2..S) and its display rates (p/90,
+1Y, 3Y) pool earlier seasons. ARKSV reads one season:
 - the xG part: GAR's rates and weights (data/soccer_war_fit.json: team xG for / against with him on, on minus off, own
   npxG, xGBuildup; opponent- and home-adjusted inside the season) with the xG plus-minus over this season's spells
   alone (rapm_window span 0; offence prior = his own npxG + xA this season), scaled so a side's players add up to its
@@ -25,9 +25,9 @@ What GAR leans on that SV drops: GAR's xG plus-minus is a three-season ridge (S-
   situation is a goal (one league curve, `sot` in the fit, fit on the finished seasons), and goals saved = the sum of
   chance less goal, so missed and blocked shots no longer count for or against the keeper. Split-half r .064 to .102,
   its k 8,000 minutes (`kGkT`; odd half to even half variance explained .002 to .011, t 3.33, 10 of 12 seasons), and
-  the club goal difference R2 of SVAR .890 to .902. A row carries it as `gkt` (soccer_players.parse_match); the frozen
+  the club goal difference R2 of ARKSVAR .890 to .902. A row carries it as `gkt` (soccer_players.parse_match); the frozen
   rows of finished seasons take it from scripts/data/soccer_gkt.json (`--gkt`) until the next soccer_players.py --fit.
-- league strength as GAR (one scale across the big five; a league constant), its scale re-measured on SV;
+- league strength as GAR (one scale across the big five; a league constant), its scale re-measured on ARKSV;
   replacement = the xG part of the regulars on each finished league-season's bottom three sides, finishing and saves
   at the league average (bottom-three sides are picked by goal difference, so their finishing and saves are
   unlucky by selection).
@@ -35,7 +35,7 @@ Tried first (Nov 23 2026): weights fit on the same season's team goal difference
 second half's goal difference. Team totals cannot tell how a side's xG splits between its players (shooter's npxG and
 the on-pitch share add up to the same team total), so those fits gave all the attack to shooters or spread it evenly
 (split-half held R2 .608 vs .603 for even shares) and put keepers at the top. GAR's split is kept instead.
-SV = goals over replacement a 90 this season; SVAR = SV x 90s played, season total on the GAR scale (goals).
+ARKSV = goals over replacement a 90 this season; ARKSVAR = ARKSV x 90s played, season total on the GAR scale (goals).
 """
 import datetime as dt
 import json

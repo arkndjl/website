@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """Soccer p/90 round 2 (Nov 28 2026, the cross-sport pass of scripts/research/pwar_nov28/nhl.py). Rows: player-seasons S
-2016-25 in static/data/soccer-war with 450+ minutes in S and S+1 (one club row a season, the larger); target SV a 90 in S+1
+2016-25 in static/data/soccer-war with 450+ minutes in S and S+1 (one club row a season, the larger); target ARKSV a 90 in S+1
 weighted by S+1 minutes; leave one season out. Base: a + b x the live pg90 (Marcel SV, age over 29). On top:
     posage   age hinges at 29 by position (F, M, D, GK) in place of the one pooled slope
     role     share of the season's minutes this season (min / (games x 90))

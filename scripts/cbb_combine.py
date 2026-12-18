@@ -11,7 +11,7 @@ vertical reach (standing reach + max vert). The board doesn't control for the pi
 consensus (cbb_fit.board_stage: the model's E[FV] and the June consensus rank). This re-tests both against that.
 
 Sample: combine invitees whose last Barttorvik season is the combine year (they stayed in the draft), drafts 2009-19
-(7+ NBA seasons). Outcome: realized FV on the board's own scale (peak XPM, cbb_fit.xpm_fv). Controls:
+(7+ NBA seasons). Outcome: realized FV on the board's own scale (peak ARKPM, cbb_fit.xpm_fv). Controls:
   A      production: final-season BPM, OBPM-DBPM, usage, minutes %, recruit score, age at the draft, height, group
   board  A + the June consensus (-ln rank, ESPN + NBADraft.net finals, cbb_fit.june_ranks) and an on-a-board flag:
          the board stage's two inputs, with A standing in for the model's E[FV]
@@ -121,7 +121,7 @@ def main():
     d0 = load()
     d, norms = zcols(d0)
     print(f'sample {len(d)} ({d.grp.value_counts().to_dict()}), on a June board {int(d.on.sum())}, guards tested {int(((d.grp == "G") & d.ath.notna()).sum())}, bigs with reach {int(((d.grp == "B") & d.z_MAXREACH.notna()).sum())}')
-    res = {'sample': int(len(d)), 'drafts': f'{Y0}-{Y1}', 'outcome': 'realized FV (peak XPM scale)', 'tests': []}
+    res = {'sample': int(len(d)), 'drafts': f'{Y0}-{Y1}', 'outcome': 'realized FV (peak ARKPM scale)', 'tests': []}
     for ctl, base in CTL.items():
         e0, f0, w0 = oos(d, base)
         for drv in (['G_ath'], ['B_reach'], ['G_ath', 'B_reach']):

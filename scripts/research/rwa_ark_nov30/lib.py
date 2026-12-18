@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""RWA and ARK Rating research, Nov 30 2026 (prereg.md): the shared pieces. Rows, the general rating (one shrink or
+"""ARKRWA and ARK Rating research, Nov 30 2026 (prereg.md): the shared pieces. Rows, the general rating (one shrink or
 stat by stat), walk-forward match gaps, and the scoring rule (slope walk forward on the two seasons before, t by day).
 """
 import gzip

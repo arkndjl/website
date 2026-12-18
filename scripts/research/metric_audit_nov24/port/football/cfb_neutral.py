@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""(e2) CFB pSV/60 on neutral plays (0.10 <= wp_before <= 0.90). QB points over replacement a play, opponent-adjusted as
+"""(e2) CFB pARKSV/60 on neutral plays (0.10 <= wp_before <= 0.90). QB points over replacement a play, opponent-adjusted as
 scripts/cfb_season_value.py (same play filter, duplicate guard, K_DEF, REPL), from the cfbfastR release parquets
 (scripts/.cache/cfb/fastr/pbp_<y>.parquet, 2017-25; no 2026, no CFBD). Raw arm = the same recompute on all plays.
-Scored on the round-1 QB block (../../cfb/qb_team.py): pSV/60 x n+1 QB exposure -> n+1 team offense, LOSO slope.
+Scored on the round-1 QB block (../../cfb/qb_team.py): pARKSV/60 x n+1 QB exposure -> n+1 team offense, LOSO slope.
     python3 cfb_neutral.py  -> cfb_neutral.json"""
 import json, math, os, sys
 from collections import Counter, defaultdict

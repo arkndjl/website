@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Replay the NFL WAR board for 2016-25 (full season and weeks 1-9) and keep what the audit harness needs:
-player-team-side rows (AV, AV WAR, share on a 17-game scale), the XV stat-line rows (so XV can be rebuilt on weights fit
+player-team-side rows (AV, AV WAR, share on a 17-game scale), the ARKV stat-line rows (so ARKV can be rebuilt on weights fit
 without the scored seasons), special teams credit, the board rows, and team points by week.
     python3 scripts/research/metric_audit_nov24/nfl/prep.py [years]      -> scripts/.cache/nfl/audit_<y>_<full|h1>.json
 """

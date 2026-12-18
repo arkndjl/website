@@ -101,7 +101,7 @@
     <p class="esea__k n1s__h">players · S{{ $k }}</p>
     <div class="n1s__tbl">
     <table class="cfb__table esea-season">
-      <thead><tr><th>Player</th><th>Maps</th><th title="ARK Rating: rounds added per round, 1.00 = average">ARK</th><th title="round win % added per round, that season's league maps; 0 = average Main player">RWA</th><th title="HLTV Rating 1.0 formula">Rating 1.0</th><th title="kills per death">K/D</th><th title="average damage a round">ADR</th><th title="headshot share of kills">HS%</th><th title="opening duels won minus lost">Entry ±</th><th title="clutch rounds won">Clutch</th><th title="map MVPs">MVP</th></tr></thead>
+      <thead><tr><th>Player</th><th>Maps</th><th title="ARK Rating: rounds added per round, 1.00 = average">ARK</th><th title="round win % added per round, that season's league maps; 0 = average Main player">ARKRWA</th><th title="HLTV Rating 1.0 formula">Rating 1.0</th><th title="kills per death">K/D</th><th title="average damage a round">ADR</th><th title="headshot share of kills">HS%</th><th title="opening duels won minus lost">Entry ±</th><th title="clutch rounds won">Clutch</th><th title="map MVPs">MVP</th></tr></thead>
       <tbody>
       {{- range . }}
       <tr{{ if eq .name $me }} class="is-me"{{ end }}><td>{{ with .country }}{{ partial "px/flag.html" . }}{{ end }}{{ .name }}</td><td class="cfb__num">{{ .maps }}</td>

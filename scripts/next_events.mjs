@@ -72,7 +72,7 @@ export function readDesc(desc = '') {
 }
 
 // North American countries (FACEIT's NA region), for server flags and the signed-up field
-const NA = new Set(['US', 'CA', 'MX', 'PR', 'VI', 'BS', 'BB', 'JM', 'TT', 'DO', 'CR', 'PA', 'GT', 'HN', 'SV', 'NI', 'BZ', 'HT', 'CU', 'KY', 'BM']);
+const NA = new Set(['US', 'CA', 'MX', 'PR', 'VI', 'BS', 'BB', 'JM', 'TT', 'DO', 'CR', 'PA', 'GT', 'HN', 'ARKSV', 'NI', 'BZ', 'HT', 'CU', 'KY', 'BM']);
 // the countries of the game server locations an event offers (each location carries its flag image)
 export function servers(web) {
   const v = web?.matchConfiguration?.tree?.location?.values?.value;

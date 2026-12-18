@@ -3,13 +3,13 @@
 
     python3 scripts/research/sweep_nov19/methods/hurdle_nba_grid.py [--write]   # --write: data/nba_proj3y_fit.json 'exit'
 
-3Y = stay x (XPM given he plays, the live 'cp' form) + (1 - stay) x WASH (-2, the replacement value the shrunk target
-uses). stay = the chance he plays in S+1..S+3: logistic on [1, XPM (proj), age - 27, (age - 27)^2, ln(1 + minutes per 82),
+3Y = stay x (ARKPM given he plays, the live 'cp' form) + (1 - stay) x WASH (-2, the replacement value the shrunk target
+uses). stay = the chance he plays in S+1..S+3: logistic on [1, ARKPM (proj), age - 27, (age - 27)^2, ln(1 + minutes per 82),
 share of team games played], the M10 hazard. Same simulated partial seasons, draws and seed as
 scripts/nba_proj3y_play_research.py; leave one season out with seasons within 3 dropped, S 2012-23.
 
 Scored at every share f on two targets, squared error, season clusters:
-    exit    minutes-weighted XPM over the window if he played, else -2      (the column's own definition)
+    exit    minutes-weighted ARKPM over the window if he played, else -2      (the column's own definition)
     shrunk  the M10 target (y3y: pooled with 1,000 minutes of -2)
 against the live column alone (cp) and, on the shrunk target, against the shrunk-target form (the M10 baseline).
 Kept when the hurdle beats cp on the exit target at every f (t <= -2). Run after nba_proj3y_play_research.py --write
@@ -96,7 +96,7 @@ def main():
     if '--write' in sys.argv:
         fit = json.load(open(R.OUT))
         assert all('cp' in g for g in fit['grid']), 'run nba_proj3y_play_research.py --write first'
-        fit['exit'] = {'kept': ok, 'wash': R.WASH, 'haz': ['1', 'XPM (proj)', 'age-27', '(age-27)^2', 'ln(1+M)', 'share of team games'],
+        fit['exit'] = {'kept': ok, 'wash': R.WASH, 'haz': ['1', 'ARKPM (proj)', 'age-27', '(age-27)^2', 'ln(1+M)', 'share of team games'],
                        'note': '3Y = stay x cp + (1 - stay) x wash; stay = logistic(((x - mu) / sd) . b), the chance he plays in S+1..S+3',
                        'res': {str(g['f']): g['res'] for g in grid}}
         for g, gg in zip(fit['grid'], grid):

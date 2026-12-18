@@ -9,16 +9,16 @@ r, g, s, fit = J(HERE, 'results_rate.json'), J(HERE, 'results_p1_guard.json'), J
 d1, p1, p2, p3 = r['D1'], r['P1'], r['P2'], s['pooled']
 pv = lambda t: .5 * (1 + math.erf(t / math.sqrt(2)))  # noqa: E731   one-sided, lower error
 tests = {
-    'D1': {'what': 'XV a 60 snaps over the average regular against rXP/60, qualified players', 'target': 'weeks 1-9 rate x weeks 10+ snaps -> weeks 10+ team margin, held-out R2, 2018-25',
+    'D1': {'what': 'ARKV a 60 snaps over the average regular against rXP/60, qualified players', 'target': 'weeks 1-9 rate x weeks 10+ snaps -> weeks 10+ team margin, held-out R2, 2018-25',
            'before': d1['rxp_q']['heldR2'], 'after': d1['xvr_q']['heldR2'], 't': d1['xvr_q vs rxp_q']['t'], 'better': d1['xvr_q vs rxp_q']['better'], 'of': d1['xvr_q vs rxp_q']['of'],
            'all': {'before': d1['rxp']['heldR2'], 'after': d1['xvr']['heldR2'], 't': d1['xvr vs rxp']['t'], 'better': d1['xvr vs rxp']['better']},
            'avRate': {'qualified': d1['avr_q']['heldR2'], 'all': d1['avr']['heldR2']},
-           'yearToYear': {'rxp': r['reliability']['rXP/60']['r'], 'xv60': r['reliability']['XV rate']['r'], 'av': r['reliability']['AV rate']['r'], 'n': r['reliability']['rXP/60']['n'],
-                          'byGroup': {'rxp': r['reliability']['rXP/60']['byGroup'], 'xv60': r['reliability']['XV rate']['byGroup']}}},
-    'P1': {'what': 'pXP/60 by component (the shipped form on the AV part and the XV part, then .6 / .4)', 'target': "next season's rXP/60, weighted MSE, one target season out, 2016-24",
+           'yearToYear': {'rxp': r['reliability']['rXP/60']['r'], 'xv60': r['reliability']['ARKV rate']['r'], 'av': r['reliability']['AV rate']['r'], 'n': r['reliability']['rXP/60']['n'],
+                          'byGroup': {'rxp': r['reliability']['rXP/60']['byGroup'], 'xv60': r['reliability']['ARKV rate']['byGroup']}}},
+    'P1': {'what': 'pXP/60 by component (the shipped form on the AV part and the ARKV part, then .6 / .4)', 'target': "next season's rXP/60, weighted MSE, one target season out, 2016-24",
            'before': p1['base'], 'after': p1['wmse'], 't': p1['t'], 'better': p1['wins'], 'of': p1['of'], 'tQual': p1['tQual'], 'byGroup': p1['byGroup'],
            'guard': {'what': 'predict team, held-out R2, 2018-24 pairs', 'before': g['base']['teamHeldR2'], 'after': g['byComponent']['teamHeldR2'], 't': g['t'], 'better': g['better'], 'of': g['of']},
-           'served': {'what': "the fit script's own step on the board's rows (XV on the shipped weights), data/nfl_rate_fit.json", 'before': fit['forms']['marcelM']['wmse'],
+           'served': {'what': "the fit script's own step on the board's rows (ARKV on the shipped weights), data/nfl_rate_fit.json", 'before': fit['forms']['marcelM']['wmse'],
                       'after': fit['forms']['marcelC']['wmse'], 't': fit['forms']['marcelC']['vs_marcelM']['t'], 'better': fit['forms']['marcelC']['vs_marcelM']['wins'], 'of': 9, 'form': fit['form']}},
     'P2': {'what': 'pXP/60 season weights by group', 'target': "next season's rXP/60, weighted MSE, one target season out, 2016-24", 'before': p2['base'], 'after': p2['wmse'], 't': p2['t'],
            'better': p2['wins'], 'of': p2['of']},

@@ -1,7 +1,7 @@
 +++
 title = "Basketball Prospects / CBB :: ARKBOARD"
 url = "/arkboard/college-basketball/"
-description = "Basketball Prospects (CBB) ARKBOARD: game projections (model line, win probability, projected score), ARK Ranking (power rankings), season odds and NCAA tournament odds (bids, seeds, Final Four, title) for every D-I team; every 2026-27 D-I player, the international prospects and NCAA D-II and D-III players (with D-1%, the chance of a D-I roster next season) graded on the 20-80 FV scale (peak NBA XPM), updated daily in season; 2027 NBA mock drafts (predictive, blended, conviction); HS recruit boards for the 2027-2029 classes on the FV value scale, with class rankings; FV drivers backtested against NBA careers (On3, 247, Barttorvik); past preseason boards with outcomes; ARKBOARD NBA 2026 final top 30."
+description = "Basketball Prospects (CBB) ARKBOARD: game projections (model line, win probability, projected score), ARK Ranking (power rankings), season odds and NCAA tournament odds (bids, seeds, Final Four, title) for every D-I team; every 2026-27 D-I player, the international prospects and NCAA D-II and D-III players (with D-1%, the chance of a D-I roster next season) graded on the 20-80 FV scale (peak NBA ARKPM), updated daily in season; 2027 NBA mock drafts (predictive, blended, conviction); HS recruit boards for the 2027-2029 classes on the FV value scale, with class rankings; FV drivers backtested against NBA careers (On3, 247, Barttorvik); past preseason boards with outcomes; ARKBOARD NBA 2026 final top 30."
 keywords = ["arkboard", "ark ranking", "college basketball", "college basketball model", "ARK Ranking", "nba draft", "2027 nba draft", "future value", "20-80 scale", "big board", "barttorvik", "on3"]
 draft = false
 cover = "/og/college-basketball.png"
@@ -80,12 +80,12 @@ cover = "/og/college-basketball.png"
 {{< lazytab tab="transactions" >}}
 {{< transactions sport="cbb" title="transactions" tab="transactions" >}}
 {{< /lazytab >}}
-{{< wintabs tab="leaders" tabs="VORX/XPM leaders,pXPM,stats" sub="true" label="leaders views" >}}
-{{< lazytab tab="VORX/XPM leaders" >}}
-{{< rookies sport="cbb" src="data/cbb/war.json" icon="basketball" title="VORX/XPM leaders" tab="VORX/XPM leaders" >}}
+{{< wintabs tab="leaders" tabs="VORA/ARKPM leaders,pARKPM,stats" sub="true" label="leaders views" >}}
+{{< lazytab tab="VORA/ARKPM leaders" >}}
+{{< rookies sport="cbb" src="data/cbb/war.json" icon="basketball" title="VORA/ARKPM leaders" tab="VORA/ARKPM leaders" >}}
 {{< /lazytab >}}
-{{< lazytab tab="pXPM" >}}
-{{< rookies sport="cbb" src="data/cbb/pxpm.json" icon="basketball" title="pXPM" tab="pXPM" >}}
+{{< lazytab tab="pARKPM" >}}
+{{< rookies sport="cbb" src="data/cbb/pxpm.json" icon="basketball" title="pARKPM" tab="pARKPM" >}}
 {{< /lazytab >}}
 {{< lazytab tab="stats" >}}
 {{< rookies sport="cbb" src="data/cbb/stats.json" icon="basketball" title="stats" tab="stats" >}}

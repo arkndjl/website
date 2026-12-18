@@ -1,5 +1,5 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""CFB season value (layouts/shortcodes/cfbseason.html: leaders > QB SV, skill players) -> data/cfb_season_value.json.
+"""CFB season value (layouts/shortcodes/cfbseason.html: leaders > QB ARKSV, skill players) -> data/cfb_season_value.json.
 Descriptive, this season only; nothing here feeds a model. No CFBD call.
 
     python3 scripts/cfb_season_value.py [--force]     # skips when the release's ETag is the one on file
@@ -10,7 +10,7 @@ postseason, ESPN athlete ids. Dropbacks go to the passer (completion / incomplet
 passes to the receiver or target.
   aEPA   EPA a play less the defense's EPA allowed a play of that kind (run / pass) over the league's, from its other
          games, shrunk with K_DEF = 300 plays (QB, RB); WR and TE stay raw
-  SV  sum(aEPA - replacement) / games with a play (QB: 10+); replacement = the mean a play (QB) or a run / target
+  ARKSV  sum(aEPA - replacement) / games with a play (QB: 10+); replacement = the mean a play (QB) or a run / target
          (skill) of the players past the starters by volume in 2025 (QB 134, RB 268, WR 402, TE 134), REPL below
 Kept only where split-half reliability rose (alternate games, P >= .9 of 1,000 boots; 2021-26 player-seasons: QB 250+
 plays, RB 100+, WR 60+, TE 40+; target ids are complete only from 2025, so receiving was rechecked on 2025-26):
@@ -23,8 +23,8 @@ Game model (scripts/data/games_wf/cfb.json.gz margins, 2022-26 scored, coefficie
 season value against his team's, opponent-adjusted, scored the same as raw season EPA (MAE 12.061 vs 12.059, t +0.5);
 absent skill players at season value added nothing (t +0.9). The model keeps its QB charge
 (/mnt/project-files/qb-season-metric/nonqb/).
-Board join by ESPN id (static/data/cfb-all.json): photo, conference, class, XV (the season's most descriptive number,
-metric audit Nov 24; the tabs show it beside SV), WAR.
+Board join by ESPN id (static/data/cfb-all.json): photo, conference, class, ARKV (the season's most descriptive number,
+metric audit Nov 24; the tabs show it beside ARKSV), WAR.
     python3 scripts/cfb_season_value.py --board       # refresh the board fields on the file on hand (no release pull)"""
 import email.utils
 import json
@@ -46,12 +46,12 @@ OPP = {'QB', 'RB'}
 REPL = {'QB': -0.0741, ('RB', 0): -0.0862, ('RB', 1): 0.0828, ('WR', 0): -0.0251, ('WR', 1): 0.3377, ('TE', 0): 0.4468,
         ('TE', 1): 0.4082}
 MIN_QB, MIN_SKILL = 100, 30
-# pSV/60 (QBs): the predictive pair of SV, as NFL pXP/60 is of rXP/60. Points over replacement a play over seasons S, S-1,
+# pARKSV/60 (QBs): the predictive pair of ARKSV, as NFL pXP/60 is of rXP/60. Points over replacement a play over seasons S, S-1,
 # S-2 (play weights 1 / .7 / .5; past seasons from scripts/data/sv_hist.json.gz), shrunk to the QB mean a play with K plays,
 # x 60. Pre-registered (scripts/research/port_nov23/football/prereg.md C1), next season's rate, 2016-25 leave one season
 # out, 1,714 QB/RB pairs: weighted MSE .0258 raw -> .0159 (paired t -11.7, 10 of 10 seasons), slope .96, K QB 650.
 PSV_K, PSV_W = 650, (1.0, 0.7, 0.5)
-# pSV/60 (RBs, Dec 17 2026): the same form on his runs alone, a 60 carries, K 300 carries. Runs alone because every RB
+# pARKSV/60 (RBs, Dec 17 2026): the same form on his runs alone, a 60 carries, K 300 carries. Runs alone because every RB
 # row before 2025 in the history file counts runs only (target ids), so it is fit and served on one form: the 2025 on
 # rows carry rt / rp (scripts/sv_history.py), this season's row rtot / car. scripts/research/arkmetrics_dec17/cfb/
 # rb_psv.py, next season's rate with 100+ carries, 2016-25 leave one season out, 849 pairs: weighted MSE .0241 raw ->
@@ -72,7 +72,7 @@ def board_rows():
 
 
 def board_val(b, k):
-    """XV, WAR or WAA from the board row. The board's own rule (fetch_cfb.mjs build()): a player with no PFN grade and no PFN
+    """ARKV, WAR or WAA from the board row. The board's own rule (fetch_cfb.mjs build()): a player with no PFN grade and no PFN
     snaps has added nothing on its measure, so 0; the ESPN backup rows (src espn) carry no field, so the rule is applied here.
     A row with a PFN grade and no snap share (a carried row) stays blank: WAR needs the share"""
     v = b.get(k)
@@ -82,7 +82,7 @@ def board_val(b, k):
 
 
 def add_psv(qbs, y):
-    """adds 'psv' (pSV/60) to each QB row in place; rows keep no field when the history file is missing"""
+    """adds 'psv' (pARKSV/60) to each QB row in place; rows keep no field when the history file is missing"""
     import gzip
     try:
         H = [r for r in json.load(gzip.open(os.path.join(ROOT, 'scripts', 'data', 'sv_hist.json.gz'), 'rt'))['cfb'] if r['g'] == 'QB']
@@ -103,7 +103,7 @@ def add_psv(qbs, y):
 
 
 def add_psv_rb(skill, y):
-    """adds 'psv' (pSV/60 on runs) to each RB row in place; a row with no carry keeps no field"""
+    """adds 'psv' (pARKSV/60 on runs) to each RB row in place; a row with no carry keeps no field"""
     import gzip
     try:
         H = [r for r in json.load(gzip.open(os.path.join(ROOT, 'scripts', 'data', 'sv_hist.json.gz'), 'rt'))['cfb'] if r['g'] == 'RB']
@@ -320,13 +320,13 @@ def main():
 
 
 if __name__ == '__main__':
-    if '--psv' in sys.argv:          # add pSV/60 to the file on hand (no release pull)
+    if '--psv' in sys.argv:          # add pARKSV/60 to the file on hand (no release pull)
         d = json.load(open(OUT))
         add_psv(d['qbs'], d['season'])
         add_psv_rb(d['skill'], d['season'])
         with open(OUT, 'w') as fh:
             json.dump(d, fh, separators=(',', ':'), allow_nan=False)
-    elif '--board' in sys.argv:      # this season's XV / WAR / WAA from the board onto the file on hand
+    elif '--board' in sys.argv:      # this season's ARKV / WAR / WAA from the board onto the file on hand
         d = json.load(open(OUT))
         board = board_rows()
         for r in d['qbs'] + d['skill']:

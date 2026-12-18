@@ -1,4 +1,4 @@
-"""VORX on the box blend (xpm) vs on rXPM (txpm, team-adjusted). Team VORX share = sum of value x 5 x MP / team MP;
+"""VORA on the box blend (xpm) vs on rARKPM (txpm, team-adjusted). Team VORA share = sum of value x 5 x MP / team MP;
 target team W% same season and next season (minutes of the next season's roster, as nba_pxpm_research team test).
 Writes data/nba_vorx_research.json. Nov 24 2026: ships txpm (same-season R2 up, next season a tie)."""
 import sys, json, numpy as np
@@ -22,7 +22,7 @@ def r2(a): return float(np.corrcoef(a[:, 0], a[:, 1])[0, 1] ** 2)
 
 
 out = {}
-for key, lab in (('xpm', 'XPM box blend'), ('txpm', 'rXPM')):
+for key, lab in (('xpm', 'ARKPM box blend'), ('txpm', 'rARKPM')):
     o = {}
     for nxt in (False, True):
         ps = [n for n in YRS if not nxt or n + 1 not in (2020, 2021)]
@@ -38,7 +38,7 @@ for key, lab in (('xpm', 'XPM box blend'), ('txpm', 'rXPM')):
     out[lab] = o
 test = {}
 for k in ('same', 'next'):
-    d = np.array([out['rXPM']['per_' + k][n] - out['XPM box blend']['per_' + k][n] for n in out['rXPM']['per_' + k]])
+    d = np.array([out['rARKPM']['per_' + k][n] - out['ARKPM box blend']['per_' + k][n] for n in out['rARKPM']['per_' + k]])
     test[k] = {'mean': round(float(d.mean()), 4), 't': round(float(d.mean() / (d.std(ddof=1) / np.sqrt(len(d)))), 2),
                'better': int((d > 0).sum()), 'of': len(d)}
 for o in out.values(): o.pop('per_same'); o.pop('per_next')

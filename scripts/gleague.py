@@ -7,9 +7,9 @@
 
 Index: Hollinger Game Score per 36 over the season's G League minutes, minus the minutes-weighted league mean,
 shrunk  idx = (GS36 - mean) x MIN / (MIN + 400);  gl = 1 when G League MIN >= 200 (both fixed before any test).
-Linked to the XPM board's ids by the shared name key (scripts/names.py), unique key only, age within 1.5.
+Linked to the ARKPM board's ids by the shared name key (scripts/names.py), unique key only, age within 1.5.
 
-Term: 1Y / 3Y (XPM given he plays) += a + b x idx for a player with gl = 1 this season; a, b fit on the residuals of
+Term: 1Y / 3Y (ARKPM given he plays) += a + b x idx for a player with gl = 1 this season; a, b fit on the residuals of
 the live H4 form at season end, minutes weighted. a < 0: a season in the G League is itself a signal (the box score
 he posts there counts for less than the NBA board's minutes say). The same a, b at every season share; idx shrinks
 partial seasons by itself.

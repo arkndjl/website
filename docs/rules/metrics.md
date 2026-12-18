@@ -20,14 +20,14 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
 
 ## Basketball
 
-- **NBA XPM** = rXPM (same thing): team-adjusted, the #1 descriptive metric. **pXPM** = 3-season weighted, 200-minute
-  shrink to role mean plus aging (predictive). **VORX** = value over replacement on team-adjusted rXPM.
+- **NBA ARKPM** = rARKPM (same thing): team-adjusted, the #1 descriptive metric. **pARKPM** = 3-season weighted, 200-minute
+  shrink to role mean plus aging (predictive). **VORA** = value over replacement on team-adjusted rARKPM.
   **ARC** (.25) is a game-model input only.
-- **CBB XPM** = rXPM: BPM + team mean (GBPM - BPM), per side. **CBB pXPM**: predictive; the box form stays in FV
-  and the game prior. **xXPM**: next-season projection. **CBB VORX** (was WAR) =
-  (shrunk XPM - R) x min/40 x .68 x .0187, R by position (G, F, C): -1.4 + the position's offset among the 9th-12th men,
+- **CBB ARKPM** = rARKPM: BPM + team mean (GBPM - BPM), per side. **CBB pARKPM**: predictive; the box form stays in FV
+  and the game prior. **xARKPM**: next-season projection. **CBB VORA** (was WAR) =
+  (shrunk ARKPM - R) x min/40 x .68 x .0187, R by position (G, F, C): -1.4 + the position's offset among the 9th-12th men,
   last three finished seasons (Nov 28 2026).
-- Qualified NBA and CBB boards sort by XPM, all-player and value boards by VORX; XPM sits before VORX (Noah, Nov 28).
+- Qualified NBA and CBB boards sort by ARKPM, all-player and value boards by VORA; ARKPM sits before VORA (Noah, Nov 28).
 
 ## Replacement levels (Noah, Nov 28 2026)
 
@@ -36,22 +36,22 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
   `data/repl_levels.json` (every sport's lines and a change-only history), weekly inside process-refresh.yml; never a
   new workflow.
 - A position split or a refit level ships only after it passes held out (models-tests.md); a failed one is registered in
-  `data/retests.json`. Nov 28: CBB VORX by position passed; NBA VORX by position and a refit level failed (NBA keeps
+  `data/retests.json`. Nov 28: CBB VORA by position passed; NBA VORA by position and a refit level failed (NBA keeps
   -1.4, tracked); NHL, NFL and soccer WAR were already by position and refit in their own runs; NHL's lines pooled over every season beat the last three seasons on next season's line (F RMSE .051 vs .060, D .085 vs .082, G .173 vs .178), so they stay pooled.
 
 ## Football
 
-- **NFL WAR**: two-way, including K, P, KR, PR. **XV**: Noah's own AV for CFB (WAR on stat-line parts that track
+- **NFL WAR**: two-way, including K, P, KR, PR. **ARKV**: Noah's own AV for CFB (WAR on stat-line parts that track
   winning). CFB RB/WR FV carry a return term; CFB punters use net yards.
 
 ## Hockey and soccer
 
 - **NHL WAR** descriptive, **pWAR** projection.
-- **Soccer SV / SVAR**: goals over replacement; the Ballon d'Or model runs on SVAR.
+- **Soccer SV / ARKSVAR**: goals over replacement; the Ballon d'Or model runs on ARKSVAR.
 
 ## All-time lists
 
-- Era-adjusted, and every list passes the era gate. Tennis all-time lists on season SV.
+- Era-adjusted, and every list passes the era gate. Tennis all-time lists on season ARKSV.
 
 ## OVR
 
@@ -62,11 +62,11 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
   (replacement roster 60, median team 75, best team in a typical season 97). Minutes beat last season's minutes, depth slots and
   equal weights held out (NBA R2 .699, NHL .522). `scripts/research/ovr_nov28/team.py`.
 - ESEA (1NT, LAURSEN_111): ARK Rating is the descriptive number and leads box scores, the daily recap, form charts, season tables and
-  their cards; RWA is the predictive number and leads the preview, scouting, team RWA and the league pricer (Noah's question, Nov 30:
-  one map R2 .91 against .51, season round share r .959 against .809; next match log loss .6021 against .6564). The Nov 30 RWA
+  their cards; ARKRWA is the predictive number and leads the preview, scouting, team ARKRWA and the league pricer (Noah's question, Nov 30:
+  one map R2 .91 against .51, season round share r .959 against .809; next match log loss .6021 against .6564). The Nov 30 ARKRWA
   form (stat by stat shrink, 32 passes, low-sample gap shrink) passed held out and failed its confirm on later matches (forward log
   t 2.47), so it came down Dec 1. `scripts/research/rwa_ark_nov30/`.
-  Noah's call (Nov 30): ARK Rating is the headline on every table and card and picks the MVPs, RWA sits beside it as support and
+  Noah's call (Nov 30): ARK Rating is the headline on every table and card and picks the MVPs, ARKRWA sits beside it as support and
   feeds the forecasts.
 
 ## Which metric leads where (Applying ARKMETRICS; Noah, Dec 17 2026)
@@ -74,20 +74,20 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
 - Noah asked on Dec 17 for every sport's metrics to be stated by context, descriptive and predictive, on a page of its own. The registry is
   `research/arkmetrics.json`, drawn on Process > Applying ARKMETRICS with each pick's held-out number read from its file. A pick changes
   only through a held-out test, and a new board takes the pick of its context.
-- **NBA**: season value VORX, season rate XPM (O-XPM / D-XPM by side), next season pXPM with its 80% range, three seasons 3Y, overall OVR,
+- **NBA**: season value VORA, season rate ARKPM (O-ARKPM / D-ARKPM by side), next season pARKPM with its 80% range, three seasons 3Y, overall OVR,
   dollars Surplus / xAAV, teams the ARK Ranking; record and the adjusted unit ratings for a team so far.
-- **CBB**: XPM (rate) and VORX (count), Game Score for one game, WAB for a team's resume (beside the ARK rating, never ahead of it on a
-  predictive table); predictive pXPM (xXPM with newcomers), FV for prospects, the ARK Ranking and the roster prior for teams; the
-  returning tab by Ret+In VORX.
-- **NFL**: XV (count) and **XV/60** (rate: XV over an average regular at the sub-position a 60 snaps, working label) describe; pXP/60
+- **CBB**: ARKPM (rate) and VORA (count), Game Score for one game, ARK WAB for a team's resume (beside the ARK rating, never ahead of it on a
+  predictive table); predictive pARKPM (xARKPM with newcomers), FV for prospects, the ARK Ranking and the roster prior for teams; the
+  returning tab by Ret+In VORA.
+- **NFL**: ARKV (count) and **ARKV/60** (rate: ARKV over an average regular at the sub-position a 60 snaps, working label) describe; pXP/60
   within a position predicts and rXP/60 stays its target; teams read the ARK Ranking.
-- **CFB**: XV and SV describe, **WAB** is the descriptive team number (wins above a bubble team on this season's results alone); College
-  WAR predicts a team's next season, **pSV/60** a QB's and a RB's (per 60 carries on runs alone; shown after the season numbers, never the sort).
+- **CFB**: ARKV and ARKSV describe, **ARK WAB** is the descriptive team number (wins above a bubble team on this season's results alone); College
+  WAR predicts a team's next season, **pARKSV/60** a QB's and a RB's (per 60 carries on runs alone; shown after the season numbers, never the sort).
 - **NHL**: WAR describes; pWAR predicts for skaters and for teams since Dec 17; Marcel WAR stays the goalie read and neither carries much.
-- **Soccer**: SV / SVAR describes, p/90 predicts a player; GAR a 90 stays the game model's squad term and the backup grade (level with p/90
-  on next season's club goal difference). Keepers' SV counts goals saved on shots on target only.
-- **Tennis**: PA (rate; rPA its 52-week form), SV (count), rSPW+ / rRPW+ (sides) describe; ARK, the surface's own ARK column, SPW+ / RPW+,
-  OVR (ATP: ARK + rPA + age), 1Y and FV predict. No single-match number and no doubles yet.
-- **CS2 pro**: season RWA (sRWA) and RAR describe, the RWA rating predicts, teams read the ARK Ranking; the ARK Rating's form is the pick
+- **Soccer**: ARKSV / ARKSVAR describes, p/90 predicts a player; GAR a 90 stays the game model's squad term and the backup grade (level with p/90
+  on next season's club goal difference). Keepers' ARKSV counts goals saved on shots on target only.
+- **Tennis**: ARKPA (rate; rARKPA its 52-week form), ARKSV (count), rSPW+ / rRPW+ (sides) describe; ARK, the surface's own ARK column, SPW+ / RPW+,
+  OVR (ATP: ARK + rARKPA + age), 1Y and FV predict. No single-match number and no doubles yet.
+- **CS2 pro**: season ARKRWA (sARKRWA) and RAR describe, the ARKRWA rating predicts, teams read the ARK Ranking; the ARK Rating's form is the pick
   only where one team is described on its own (the ESEA pages).
 

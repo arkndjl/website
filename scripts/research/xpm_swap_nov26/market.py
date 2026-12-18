@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Transfer% and landing (scripts/cbb_market_fit.py: NIL era, fit 2022-24 offseasons, tested on 2025->26). The season's BPM in the
-inputs -> rXPM (descriptive: what he did), and pXPM board (point in time: what he will be worth).
+inputs -> rARKPM (descriptive: what he did), and pARKPM board (point in time: what he will be worth).
 Score: per-row log loss on the held-out offseason (move: recalibrated multinomial; landing: log P(chosen school) per move),
 paired t over rows / moves.  -> market.json"""
 import json, math, os, sys
@@ -48,7 +48,7 @@ out = {}
 setk(None); m0, k0, a0 = move_ll(); l0, r0 = land_ll()
 out['base'] = {'move_n': len(m0), 'move_ll': round(float(m0.mean()), 4), 'move_auc': round(a0, 3), 'land_n': len(l0), 'land_ll': round(float(l0.mean()), 3), 'land_top10': round(float((r0 <= 10).mean()), 3)}
 print(out['base'], flush=True)
-for nm, k in (('rXPM for BPM', 'xpm'), ('pXPM board for BPM', 'px2')):
+for nm, k in (('rARKPM for BPM', 'xpm'), ('pARKPM board for BPM', 'px2')):
     miss_n = setk(k); m1, k1, a1 = move_ll(); l1, r1 = land_ll(); assert k1 == k0
     out[nm] = {'move_ll': round(float(m1.mean()), 4), 'move_t': round(C.tstat(m0 - m1), 2), 'move_auc': round(a1, 3),
                'land_ll': round(float(l1.mean()), 3), 'land_t': round(C.tstat(l0 - l1), 2), 'land_top10': round(float((r1 <= 10).mean()), 3), 'rows_without': miss_n}

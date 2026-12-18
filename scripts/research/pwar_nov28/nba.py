@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""NBA pXPM round 2 (Nov 28 2026, the cross-sport pass of scripts/research/pwar_nov28/nhl.py). Rows, target and folds as
-scripts/nba_pxpm_research.py: next-season XPM, players with 250+ MP next season weighted by those minutes, 2011-25 pairs,
-each held-out season scored with parameters picked on the others; paired per-season t on RMSE against the shipped pXPM
+"""NBA pARKPM round 2 (Nov 28 2026, the cross-sport pass of scripts/research/pwar_nov28/nhl.py). Rows, target and folds as
+scripts/nba_pxpm_research.py: next-season ARKPM, players with 250+ MP next season weighted by those minutes, 2011-25 pairs,
+each held-out season scored with parameters picked on the others; paired per-season t on RMSE against the shipped pARKPM
 (k 200, w 1 / .35 / .1, aging 1.0, role mean -1 / 2). Candidates:
     side    a shrink k for each side (offense ko, defense kd) instead of one (regression by component)
     posage  + an age hinge at 27 by position (G / F / C) on next season's age, fit on the training seasons' residuals

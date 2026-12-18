@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Counter-Strike team RWA research, Nov 3 2026: does a team-level RWA add to the ARK Ranking's series model?
+"""Counter-Strike team ARKRWA research, Nov 3 2026: does a team-level ARKRWA add to the ARK Ranking's series model?
 
     python3 scripts/cs2_team_rwa_research.py   -> data/cs2_team_rwa_research.json (~10 min)
 
-The live model already carries the five's MEAN player RWA (cs2_players.Live). Three pre-registered team
+The live model already carries the five's MEAN player ARKRWA (cs2_players.Live). Three pre-registered team
 versions, each scored the way cs2_players.game_test scores the shipped term (fit on series Jul 2024 - Jun 2025, held
 Jul 2025 on, logistic by tier, ratings as of the first of the series' month, paired t on per-series log loss):
-  unit   lineup RWA: what the roster wins as a unit beyond its players' RWA. Each map before the cutoff where 4+ of
-         the series' five played together: round win % above 50 minus the five-vs-five RWA prediction, decayed
+  unit   lineup ARKRWA: what the roster wins as a unit beyond its players' ARKRWA. Each map before the cutoff where 4+ of
+         the series' five played together: round win % above 50 minus the five-vs-five ARKRWA prediction, decayed
          (the ratings' half-life) and shrunk k rounds toward 0 (k picked on the fit window). A minus B, a 5th term.
   sum    roster sum of all five: a player without bo3.gg stats counts at the rating prior (0) instead of being dropped
          (the shipped term needs 3+ known per side and averages those). Replaces the shipped term.
-  only   team RWA in place of player Elo: the shipped model without the player Elo term.
+  only   team ARKRWA in place of player Elo: the shipped model without the player Elo term.
 Ship rule: held all t below the Bonferroni cut for 3 tests (z(.025/3) = 2.39) and top-50 t < -2 (the Live gate).
 """
 import gzip

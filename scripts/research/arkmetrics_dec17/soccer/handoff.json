@@ -2,14 +2,14 @@
  "sport": "Soccer",
  "metrics": [
   {
-   "m": "SV / SVAR",
-   "g": "SV / SVAR (soccer)",
+   "m": "ARKSV / ARKSVAR",
+   "g": "ARKSV / ARKSVAR (soccer)",
    "kind": "descriptive",
    "unit": "rate|count",
    "level": "player",
-   "test": "same-season big five club goal difference from players' SV on their own minutes, R2, pairs 2014-15 to 2025-26",
+   "test": "same-season big five club goal difference from players' ARKSV on their own minutes, R2, pairs 2014-15 to 2025-26",
    "v": 0.8732,
-   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.SV.describe",
+   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.ARKSV.describe",
    "public": [
     {
      "name": "on-pitch xGD",
@@ -65,7 +65,7 @@
      "src": "data/soccer_public_research.json:metrics.npxG+xA a 90.team"
     }
    ],
-   "note": "A three-season value: it is the model input (xMV, 1Y / 3Y, backup watch grade, game model squad term) and neither the season's descriptive lead nor the player-level predictive lead. Same season it reads .844 against SV's .873; on a player's next-season SV a 90 r .680 against p/90's .733."
+   "note": "A three-season value: it is the model input (xMV, 1Y / 3Y, backup watch grade, game model squad term) and neither the season's descriptive lead nor the player-level predictive lead. Same season it reads .844 against ARKSV's .873; on a player's next-season ARKSV a 90 r .680 against p/90's .733."
   },
   {
    "m": "p/90",
@@ -73,7 +73,7 @@
    "kind": "predictive",
    "unit": "rate",
    "level": "player",
-   "test": "r with the player's own next-season SV a 90, 900+ minutes in both seasons, 11,551 pairs",
+   "test": "r with the player's own next-season ARKSV a 90, 900+ minutes in both seasons, 11,551 pairs",
    "v": 0.733,
    "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.p/90.rNextSV",
    "public": [
@@ -98,7 +98,7 @@
      "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.on-pitch xGD.rNextSV"
     }
    ],
-   "note": "Walk-forward weighted error .003438 against .003555 for the plain three-season blend (research/pwar_round2.json:soccer.final, t -8.8, 10 of 10; refit Dec 17 on the new SV). On next season's club goal difference it reads .627, level with GAR a 90's .629 (results.json:map.metrics.p/90.predictClub). Keepers alone r .413, with SV .419: a keeper's p/90 is close to a constant."
+   "note": "Walk-forward weighted error .003438 against .003555 for the plain three-season blend (research/pwar_round2.json:soccer.final, t -8.8, 10 of 10; refit Dec 17 on the new ARKSV). On next season's club goal difference it reads .627, level with GAR a 90's .629 (results.json:map.metrics.p/90.predictClub). Keepers alone r .413, with ARKSV .419: a keeper's p/90 is close to a constant."
   },
   {
    "m": "1Y / 3Y, P20 / P80",
@@ -110,11 +110,11 @@
    "v": 1.3059,
    "src": "data/soccer_proj_fit.json:1y.grid.3.rmse.agepossv",
    "public": [],
-   "note": "Against 1.3456 for this season's GAR regressed and 1.4494 flat (t -10.27). 3Y 3.4916 against 3.6685 and 4.4044 (data/soccer_proj_fit.json:3y.grid.3.rmse). Refit Dec 17 on the new SV. The glossary term is new (research/library_adds/arkm_soccer.json); the hover pointed at the NHL / NBA entry before."
+   "note": "Against 1.3456 for this season's GAR regressed and 1.4494 flat (t -10.27). 3Y 3.4916 against 3.6685 and 4.4044 (data/soccer_proj_fit.json:3y.grid.3.rmse). Refit Dec 17 on the new ARKSV. The glossary term is new (research/library_adds/arkm_soccer.json); the hover pointed at the NHL / NBA entry before."
   },
   {
    "m": "OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "kind": "predictive",
    "unit": "grade",
    "level": "player",
@@ -134,7 +134,7 @@
    "v": 0.00228,
    "src": "scripts/research/port_nov23/soccer/agar.json:mse_agar",
    "public": [],
-   "note": "Raw .00234, t -2.66, 7 of 8. An age-adjusted GAR a 90 for the rookies board; the rookies board itself sorts on SVAR."
+   "note": "Raw .00234, t -2.66, 7 of 8. An age-adjusted GAR a 90 for the rookies board; the rookies board itself sorts on ARKSVAR."
   },
   {
    "m": "xMV",
@@ -149,8 +149,8 @@
    "note": "A price model. As a value read it trails every ARK rate (results.json:map.metrics.xMV)."
   },
   {
-   "m": "GAR / SVAR on FotMob",
-   "g": "GAR / SVAR on FotMob (soccer)",
+   "m": "GAR / ARKSVAR on FotMob",
+   "g": "GAR / ARKSVAR on FotMob (soccer)",
    "kind": "descriptive",
    "unit": "count",
    "level": "player",
@@ -224,32 +224,32 @@
  "contexts": [
   {
    "id": "season_total",
-   "pick": "SVAR",
-   "g": "SV / SVAR (soccer)",
+   "pick": "ARKSVAR",
+   "g": "ARKSV / ARKSVAR (soccer)",
    "also": [
     "GAR"
    ],
    "test": "same-season club goal difference R2",
    "v": 0.8732,
-   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.SV.describe",
+   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.ARKSV.describe",
    "where": [
-    "soccer#SVAR leaders",
+    "soccer#ARKSVAR leaders",
     "soccer#conviction awards",
     "soccer#all-time players"
    ]
   },
   {
    "id": "season_rate",
-   "pick": "SV",
-   "g": "SV / SVAR (soccer)",
+   "pick": "ARKSV",
+   "g": "ARKSV / ARKSVAR (soccer)",
    "also": [
     "GAR/90"
    ],
    "test": "same-season club goal difference R2 (GAR a 90 .844)",
    "v": 0.8732,
-   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.SV.describe",
+   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.ARKSV.describe",
    "where": [
-    "soccer#SVAR leaders",
+    "soccer#ARKSVAR leaders",
     "soccer#charts"
    ]
   },
@@ -262,7 +262,7 @@
    "v": 0.8358,
    "src": "scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.attack.r2.garo",
    "where": [
-    "soccer#SVAR leaders"
+    "soccer#ARKSVAR leaders"
    ]
   },
   {
@@ -274,7 +274,7 @@
    "v": 0.8062,
    "src": "scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.defence.r2.gard",
    "where": [
-    "soccer#SVAR leaders"
+    "soccer#ARKSVAR leaders"
    ]
   },
   {
@@ -291,28 +291,28 @@
   },
   {
    "id": "career",
-   "pick": "SVAR",
-   "g": "SV / SVAR (soccer)",
+   "pick": "ARKSVAR",
+   "g": "ARKSV / ARKSVAR (soccer)",
    "also": [
     "GAR"
    ],
    "test": "same as season_total",
    "v": 0.8732,
-   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.SV.describe",
+   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.ARKSV.describe",
    "where": [
     "soccer#all-time players"
    ]
   },
   {
    "id": "rookies_now",
-   "pick": "SVAR",
-   "g": "SV / SVAR (soccer)",
+   "pick": "ARKSVAR",
+   "g": "ARKSV / ARKSVAR (soccer)",
    "also": [
     "aGAR/90"
    ],
    "test": "same as season_total",
    "v": 0.8732,
-   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.SV.describe",
+   "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.ARKSV.describe",
    "where": [
     "soccer#rookies"
    ]
@@ -339,7 +339,7 @@
    "also": [
     "1Y"
    ],
-   "test": "r with next-season SV a 90",
+   "test": "r with next-season ARKSV a 90",
    "v": 0.733,
    "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.p/90.rNextSV",
    "where": [
@@ -359,14 +359,14 @@
    "v": 3.4916,
    "src": "data/soccer_proj_fit.json:3y.grid.3.rmse.agepossv",
    "where": [
-    "soccer#SVAR leaders",
+    "soccer#ARKSVAR leaders",
     "soccer#overall"
    ]
   },
   {
    "id": "overall",
    "pick": "OVR",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "also": [
     "p/90"
    ],
@@ -411,11 +411,11 @@
   {
    "id": "award_odds",
    "pick": "market odds with OVR beside them",
-   "g": "OVR (overall)",
+   "g": "ARK OVR (overall)",
    "also": [
-    "SVAR"
+    "ARKSVAR"
    ],
-   "test": "voter models on SVAR failed on Nov 27; the conviction awards rank SVAR",
+   "test": "voter models on ARKSVAR failed on Nov 27; the conviction awards rank ARKSVAR",
    "v": null,
    "src": "",
    "where": [
@@ -431,7 +431,7 @@
    "v": 0.733,
    "src": "data/soccer_mv_fit.json:models.10-24.heldR2",
    "where": [
-    "soccer#SVAR leaders",
+    "soccer#ARKSVAR leaders",
     "soccer#player wages"
    ]
   },
@@ -503,13 +503,13 @@
  "boards": [
   {
    "page": "arkboard-soccer",
-   "tab": "SVAR leaders",
+   "tab": "ARKSVAR leaders",
    "ctx": "D",
-   "sort": "SVAR",
-   "lead": "SVAR, SV",
+   "sort": "ARKSVAR",
+   "lead": "ARKSVAR, ARKSV",
    "verdict": "fixed",
    "file": "layouts/shortcodes/soccerplayers.html:84",
-   "note": "SV now sits right after SVAR and ahead of GAR in the table and on the card (card columns RK, Player, SVAR, Pos, Min, SV, GAR, OVR, xMV, TM; PAR dropped from the card). 1Y, 3Y and xMV stay as columns."
+   "note": "ARKSV now sits right after ARKSVAR and ahead of GAR in the table and on the card (card columns RK, Player, ARKSVAR, Pos, Min, ARKSV, GAR, OVR, xMV, TM; PAR dropped from the card). 1Y, 3Y and xMV stay as columns."
   },
   {
    "page": "arkboard-soccer",
@@ -539,14 +539,14 @@
    "lead": "OVR, p/90",
    "verdict": "fixed",
    "file": "layouts/shortcodes/ovr.html:18",
-   "note": "The p/90 and SV hovers said what the columns were in the old wording; both now say next season's SV a 90 and this season alone."
+   "note": "The p/90 and ARKSV hovers said what the columns were in the old wording; both now say next season's ARKSV a 90 and this season alone."
   },
   {
    "page": "arkboard-soccer",
    "tab": "rookies",
    "ctx": "D",
-   "sort": "SVAR",
-   "lead": "SVAR",
+   "sort": "ARKSVAR",
+   "lead": "ARKSVAR",
    "verdict": "ok",
    "file": "content/arkboard-soccer.md:19",
    "note": "aGAR/90 beside it."
@@ -575,21 +575,21 @@
    "page": "arkboard-soccer",
    "tab": "conviction awards",
    "ctx": "D",
-   "sort": "SVAR",
-   "lead": "SVAR",
+   "sort": "ARKSVAR",
+   "lead": "ARKSVAR",
    "verdict": "ok",
    "file": "content/arkboard-soccer.md:26",
-   "note": "Keepers' SVAR moved with the on-target saves; no keeper is in the 2025-26 top 30."
+   "note": "Keepers' ARKSVAR moved with the on-target saves; no keeper is in the 2025-26 top 30."
   },
   {
    "page": "arkboard-soccer",
    "tab": "charts",
    "ctx": "D + P",
    "sort": "",
-   "lead": "SV with p/90 dashed",
+   "lead": "ARKSV with p/90 dashed",
    "verdict": "fixed",
    "file": "scripts/charts_build.py:142",
-   "note": "The career chart opened on GAR a 90; it now opens on SV with p/90 as the second line, and the scatter opens on age against SV. static/data/charts/soccer.json is rebuilt by process-refresh.yml."
+   "note": "The career chart opened on GAR a 90; it now opens on ARKSV with p/90 as the second line, and the scatter opens on age against ARKSV. static/data/charts/soccer.json is rebuilt by process-refresh.yml."
   },
   {
    "page": "arkboard-soccer",
@@ -666,7 +666,7 @@
    "tab": "club wages / player wages",
    "ctx": "market",
    "sort": "wage",
-   "lead": "wage, OVR and SVAR beside it",
+   "lead": "wage, OVR and ARKSVAR beside it",
    "verdict": "ok",
    "file": "layouts/shortcodes/soccerwages.html:9",
    "note": ""
@@ -715,11 +715,11 @@
  "gfx": [
   {
    "builder": "table card (gfxCols)",
-   "mode": "soccer SVAR leaders",
+   "mode": "soccer ARKSVAR leaders",
    "ctx": "D",
-   "lead": "SVAR, then SV",
+   "lead": "ARKSVAR, then ARKSV",
    "verdict": "fixed",
-   "note": "Columns set in soccerplayers.html: SV ahead of GAR, PAR off the card."
+   "note": "Columns set in soccerplayers.html: ARKSV ahead of GAR, PAR off the card."
   },
   {
    "builder": "table card (gfxCols)",
@@ -741,7 +741,7 @@
    "builder": "buildChart",
    "mode": "chart",
    "ctx": "D + P",
-   "lead": "SV, p/90 dashed",
+   "lead": "ARKSV, p/90 dashed",
    "verdict": "fixed",
    "note": "Through the defaults in charts_build.py."
   },
@@ -749,7 +749,7 @@
    "builder": "table card (rookies.html mk)",
    "mode": "rookies / next up",
    "ctx": "D / P",
-   "lead": "SVAR / BO%",
+   "lead": "ARKSVAR / BO%",
    "verdict": "ok",
    "note": "Minutes in the slot after the ranked number (Dec 8 rule)."
   },
@@ -773,7 +773,7 @@
  "tests": [
   {
    "key": "D1",
-   "what": "SV split into an attack part and a defence part against GAR's Off and Def",
+   "what": "ARKSV split into an attack part and a defence part against GAR's Off and Def",
    "target": "club goals for and against a match, same season",
    "split": "slope left one season out, 12 seasons, 1,170 club seasons",
    "before": 0.8062,
@@ -795,12 +795,12 @@
    "k_n": "10/12",
    "result": "pass",
    "shipped": true,
-   "note": "Split-half r .064 to .102, k 20,000 to 8,000 minutes, p .0033 (Holm cut .0125). SVAR's club goal difference R2 .890 to .902."
+   "note": "Split-half r .064 to .102, k 20,000 to 8,000 minutes, p .0033 (Holm cut .0125). ARKSVAR's club goal difference R2 .890 to .902."
   },
   {
    "key": "P1",
    "what": "Keeper p/90 with a memory of his saves on target in earlier seasons",
-   "target": "next-season SV a 90",
+   "target": "next-season ARKSV a 90",
    "split": "walk forward, 10 seasons, 941 keeper rows",
    "before": 0.002866,
    "after": 0.002841,
@@ -813,7 +813,7 @@
   {
    "key": "P2",
    "what": "p/90 with seasons played at another club discounted",
-   "target": "next-season SV a 90",
+   "target": "next-season ARKSV a 90",
    "split": "walk forward, 10 seasons, 13,704 rows",
    "before": 0.003438,
    "after": 0.003441,
@@ -864,7 +864,7 @@
    "ar": "metrics",
    "kind": "retest",
    "how": "hand",
-   "was": "Dec 17 2026: on 941 keeper rows the term read t -1.30 on next-season SV a 90 and -0.04 on the time split (6 of 10 seasons, r .370 to .374). A keeper's p/90 stays close to a constant.",
+   "was": "Dec 17 2026: on 941 keeper rows the term read t -1.30 on next-season ARKSV a 90 and -0.04 on the time split (6 of 10 seasons, r .370 to .374). A keeper's p/90 stays close to a constant.",
    "after": "soccer:champ:2027",
    "lag": 30,
    "est": 1,
@@ -907,14 +907,14 @@
   },
   {
    "key": "soccer_fm_gar_keeper_refit",
-   "t": "Soccer FotMob stand-in: refit on SV with keepers' saves on shots on target",
+   "t": "Soccer FotMob stand-in: refit on ARKSV with keepers' saves on shots on target",
    "sp": [
     "Soccer"
    ],
    "ar": "metrics",
    "kind": "data",
    "how": "hand",
-   "was": "Dec 17 2026: SV's keeper term changed and the stand-in's SV target is still the form before it, so this season's keeper rows from FotMob are served on the old footing.",
+   "was": "Dec 17 2026: ARKSV's keeper term changed and the stand-in's ARKSV target is still the form before it, so this season's keeper rows from FotMob are served on the old footing.",
    "due": "2026-12-24",
    "trigger": "the FotMob match cache is on the machine",
    "gate": "no gate: fit and serve on the same form; report r against the Understat SV on shared seasons (was .95)",
@@ -946,23 +946,23 @@
   "1Y / 3Y GAR (soccer)"
  ],
  "claude_md": [
-  "Soccer SV keepers (Dec 17): goals saved are read on shots on target only (`sot_curve()` / `sot_p()` and `gkt` in soccer_players.py parse_match; curve `sot` and `kGkT` 8,000 in data/soccer_sv_fit.json; split-half r .064 to .102, t 3.33, `scripts/research/arkmetrics_dec17/soccer/`). `python3 scripts/soccer_sv.py --gkt` refits the curve on finished seasons and refills them (needs the Understat match cache); frozen keeper rows read `scripts/data/soccer_gkt.json`. A league-season where any keeper row lacks `gkt` falls back to xG faced at `kGk`. After a change to SV: rerun `scripts/research/pwar_nov28/soccer.py` (p/90 calibration), `scripts/soccer_proj_research.py` (1Y / 3Y), `scripts/soccer_public_research.py`, `scripts/soccer_fm_gar.py --fit`, and `scripts/ovr.py --fit` the same day.",
-  "Soccer contexts (Dec 17): SVAR and SV lead every descriptive soccer surface (leaders board and card, rookies, conviction awards, all-time, charts' first line), p/90 leads the player forecasts (overall, next up, charts' second line), and GAR is the three-season model input shown after SV. The board's Off and Def stay GAR's: a season-only split failed on defence (retest `soccer_sv_sides`). Failed Dec 17: a saves memory in keepers' p/90 and a club-change discount (retests `soccer_p90_keeper_saves`, `soccer_p90_club_change`). The ARK Ranking has no public comparison yet (retest `soccer_rank_vs_public`)."
+  "Soccer SV keepers (Dec 17): goals saved are read on shots on target only (`sot_curve()` / `sot_p()` and `gkt` in soccer_players.py parse_match; curve `sot` and `kGkT` 8,000 in data/soccer_sv_fit.json; split-half r .064 to .102, t 3.33, `scripts/research/arkmetrics_dec17/soccer/`). `python3 scripts/soccer_sv.py --gkt` refits the curve on finished seasons and refills them (needs the Understat match cache); frozen keeper rows read `scripts/data/soccer_gkt.json`. A league-season where any keeper row lacks `gkt` falls back to xG faced at `kGk`. After a change to ARKSV: rerun `scripts/research/pwar_nov28/soccer.py` (p/90 calibration), `scripts/soccer_proj_research.py` (1Y / 3Y), `scripts/soccer_public_research.py`, `scripts/soccer_fm_gar.py --fit`, and `scripts/ovr.py --fit` the same day.",
+  "Soccer contexts (Dec 17): ARKSVAR and ARKSV lead every descriptive soccer surface (leaders board and card, rookies, conviction awards, all-time, charts' first line), p/90 leads the player forecasts (overall, next up, charts' second line), and GAR is the three-season model input shown after ARKSV. The board's Off and Def stay GAR's: a season-only split failed on defence (retest `soccer_sv_sides`). Failed Dec 17: a saves memory in keepers' p/90 and a club-change discount (retests `soccer_p90_keeper_saves`, `soccer_p90_club_change`). The ARK Ranking has no public comparison yet (retest `soccer_rank_vs_public`)."
  ],
  "rules_md": [
-  "Soccer: SV / SVAR is the descriptive pick (same-season club goal difference R2 .873 against .844 for GAR a 90), p/90 the predictive pick for a player (r .733 with next-season SV a 90 against .691 for SV and .680 for GAR a 90). On next season's club goal difference GAR a 90 (.629) and p/90 (.627) are level, so the game model's squad term and the backup grade keep GAR a 90.",
-  "Soccer keepers: SV counts goals saved on shots on target only, shrunk with k 8,000 minutes. A keeper's p/90 is close to a constant (K 320), so keeper rows on a predictive board are ordered mostly by minutes."
+  "Soccer: ARKSV / ARKSVAR is the descriptive pick (same-season club goal difference R2 .873 against .844 for GAR a 90), p/90 the predictive pick for a player (r .733 with next-season ARKSV a 90 against .691 for ARKSV and .680 for GAR a 90). On next season's club goal difference GAR a 90 (.629) and p/90 (.627) are level, so the game model's squad term and the backup grade keep GAR a 90.",
+  "Soccer keepers: ARKSV counts goals saved on shots on target only, shrunk with k 8,000 minutes. A keeper's p/90 is close to a constant (K 320), so keeper rows on a predictive board are ordered mostly by minutes."
  ],
  "arklog": [
   "ARKLOG: part shipped · split-half r .064 to .102 · t = 3.33"
  ],
  "outline": [
-  "I went through every soccer metric and wrote down which one each board should lead with, and the answer did not change: SVAR for what a player has done this season, p/90 for what he will do next season, and GAR as the three-season number the models read.",
-  "The keepers were the thin spot. Their saves were read against every shot they faced, so a shot that went wide still counted for them, and the measure repeated at r .064 from one half of a season to the other. On shots on target only it repeats at .102 (t = 3.33, 10 of 12 seasons), so that is what SV uses now, with k 8,000 minutes where it was 40,000, and SVAR's fit to club goal difference went from .890 to .902.",
-  "I tried to give SV its own attack and defence columns. The attack part beat GAR's (.902 against .836) and the defence part lost (.736 against .806), so the board keeps GAR's Off and Def.",
+  "I went through every soccer metric and wrote down which one each board should lead with, and the answer did not change: ARKSVAR for what a player has done this season, p/90 for what he will do next season, and GAR as the three-season number the models read.",
+  "The keepers were the thin spot. Their saves were read against every shot they faced, so a shot that went wide still counted for them, and the measure repeated at r .064 from one half of a season to the other. On shots on target only it repeats at .102 (t = 3.33, 10 of 12 seasons), so that is what ARKSV uses now, with k 8,000 minutes where it was 40,000, and ARKSVAR's fit to club goal difference went from .890 to .902.",
+  "I tried to give ARKSV its own attack and defence columns. The attack part beat GAR's (.902 against .836) and the defence part lost (.736 against .806), so the board keeps GAR's Off and Def.",
   "Two ideas for p/90 failed: a memory of a keeper's saves (t = -1.30) and a discount on seasons he played at another club, which made the error worse (t = 5.0).",
-  "On next season's club goal difference GAR a 90 reads .629 and p/90 reads .627, which is level, and market value reads .608. Player by player p/90 is ahead, r .733 with next season's SV a 90 against .680 for GAR a 90.",
-  "The leaders board now shows SV right after SVAR, the charts open on SV with p/90 as the dashed line, and 1Y / 3Y has its own glossary entry.",
+  "On next season's club goal difference GAR a 90 reads .629 and p/90 reads .627, which is level, and market value reads .608. Player by player p/90 is ahead, r .733 with next season's ARKSV a 90 against .680 for GAR a 90.",
+  "The leaders board now shows ARKSV right after ARKSVAR, the charts open on ARKSV with p/90 as the dashed line, and 1Y / 3Y has its own glossary entry.",
   "I could not set the ARK Ranking beside a public club rating because the 538 archive is gone and ClubElo did not answer."
  ],
  "analogues": [
@@ -980,7 +980,7 @@
     "NBA",
     "CBB"
    ],
-   "how": "Score each side of the season-only number (WAR O / D, O-XPM / D-XPM as played) on team goals or points for and against in the same season; ship a side column only when both sides pass."
+   "how": "Score each side of the season-only number (WAR O / D, O-ARKPM / D-ARKPM as played) on team goals or points for and against in the same season; ship a side column only when both sides pass."
   },
   {
    "test": "P1: a memory term for the position whose rate is close to a constant",
@@ -996,7 +996,7 @@
     "NHL",
     "NFL"
    ],
-   "how": "Share of the Marcel weight earned with another team times the gap to the position mean, in pXPM, pWAR and pXP/60. It made soccer worse, so expect a fail."
+   "how": "Share of the Marcel weight earned with another team times the gap to the position mean, in pARKPM, pWAR and pXP/60. It made soccer worse, so expect a fail."
   },
   {
    "test": "map: the predictive rate against the descriptive rate on both targets",
@@ -1011,20 +1011,20 @@
  ],
  "rerun": [
   "soccer.yml (workflow): static/data/soccer-war/2027.json was left alone; the next run writes `gkt` on keeper rows through parse_match and reads the new data/soccer_pg90_cal.json and data/soccer_proj_fit.json. It needs the runner's Understat match cache for matches Understat served before Nov 1.",
-  "python3 scripts/soccer_fm_gar.py --fit: the stand-in's SV target is the keeper form before Dec 17 until it is refit (needs the FotMob match cache). Until then this season's keeper SV from FotMob is on the old footing.",
+  "python3 scripts/soccer_fm_gar.py --fit: the stand-in's ARKSV target is the keeper form before Dec 17 until it is refit (needs the FotMob match cache). Until then this season's keeper ARKSV from FotMob is on the old footing.",
   "python3 scripts/ovr.py --fit, then python3 scripts/ovr.py soccer: the soccer anchors read pg90 of the 2015-2022 files, which moved for keepers (outfield pg90 moved .0005 on average).",
   "python3 scripts/charts_build.py soccer: new metric order and defaults (static/data/charts/soccer.json was not rebuilt here).",
-  "python3 scripts/alltime.py (its soccer snapshot), python3 scripts/rookies.py soccer, the search index workflow: they read SVAR from the refilled 2015-2026 files.",
-  "python3 scripts/library_glossary.py && python3 scripts/library_build.py && python3 scripts/glossary_gfx.py && python3 scripts/check_terms.py: the new term \"1Y / 3Y GAR (soccer)\", the added lines on SV / SVAR and p/90, and the new card. glossary_gfx.py asserts on the new card until data/library.json holds the term, so run them in this order.",
-  "scripts/library_glossary.py line 904-906 (shared, not edited): the SV / SVAR sentence reads F['kGk'] and R['gk0']['splitHalfR'] for saves. It should read F.get('kGkT', F['kGk']) and R.get('gkt', R['gk0'])['splitHalfR'], and say \"keepers' goals saved on shots on target\" where it says \"keepers' goals saved against xG faced\".",
+  "python3 scripts/alltime.py (its soccer snapshot), python3 scripts/rookies.py soccer, the search index workflow: they read ARKSVAR from the refilled 2015-2026 files.",
+  "python3 scripts/library_glossary.py && python3 scripts/library_build.py && python3 scripts/glossary_gfx.py && python3 scripts/check_terms.py: the new term \"1Y / 3Y GAR (soccer)\", the added lines on ARKSV / ARKSVAR and p/90, and the new card. glossary_gfx.py asserts on the new card until data/library.json holds the term, so run them in this order.",
+  "scripts/library_glossary.py line 904-906 (shared, not edited): the ARKSV / ARKSVAR sentence reads F['kGk'] and R['gk0']['splitHalfR'] for saves. It should read F.get('kGkT', F['kGk']) and R.get('gkt', R['gk0'])['splitHalfR'], and say \"keepers' goals saved on shots on target\" where it says \"keepers' goals saved against xG faced\".",
   "python3 scripts/research/port_nov23/soccer/pctl.py writes only its own pctl.json (rerun and committed, coverage .200 / .799). data/soccer_proj_pctl.json was not rewritten; its bands moved in the third decimal.",
   "Merge: take main's static/data/soccer-war/2027.json and data/ovr/soccer.json if they conflict, then rerun soccer.yml."
  ],
  "for_noah": [
   "Name for the new glossary term: \"1Y / 3Y GAR (soccer)\". The 1Y and 3Y hovers on the soccer page pointed at the NBA and NHL entries.",
-  "Keepers' SVAR is heavier now (mean move .43 goals, largest 3.04; Joan García 3.92 to 5.99 in 2025-26). No keeper is in the 2025-26 top 30 and three are in the top 100. Say if the conviction awards should cap or leave them.",
-  "The SVAR board still shows GAR's Off and Def, a three-season split, beside a season-only lead. The season-only split failed on defence, so the choice is to keep them, or to drop them from the descriptive board.",
-  "PAR came off the SVAR leaders card to make room for SV; it is still a column on the page.",
+  "Keepers' ARKSVAR is heavier now (mean move .43 goals, largest 3.04; Joan García 3.92 to 5.99 in 2025-26). No keeper is in the 2025-26 top 30 and three are in the top 100. Say if the conviction awards should cap or leave them.",
+  "The ARKSVAR board still shows GAR's Off and Def, a three-season split, beside a season-only lead. The season-only split failed on defence, so the choice is to keep them, or to drop them from the descriptive board.",
+  "PAR came off the ARKSVAR leaders card to make room for ARKSV; it is still a column on the page.",
   "MLS has no ARK value metric (the MLS boards show American Soccer Analysis numbers). An ARK number for MLS was not tried.",
   "A keeper's p/90 is close to a constant. If keepers should be ranked on the overall board by more than minutes, the saves memory needs another season before it can pass."
  ],
@@ -1032,7 +1032,7 @@
   {
    "file": "research/library_adds.json",
    "how": "add this line to the end of the body of the \"p/90 (soccer)\" entry there (an entry that is itself an add cannot take an append from another file, because appends run before adds)",
-   "line": "Two more terms failed on December 17 2026. A memory of a keeper's saves on target over his earlier seasons read t = {@scripts/research/arkmetrics_dec17/soccer/results.json:P1.sv.t|f2} on next season's SV a 90 and {@scripts/research/arkmetrics_dec17/soccer/results.json:P1.sv.split_t|f2} on the time split, and a discount on seasons he played at another club made the held-out error worse (t = {@scripts/research/arkmetrics_dec17/soccer/results.json:P2.t|f2})."
+   "line": "Two more terms failed on December 17 2026. A memory of a keeper's saves on target over his earlier seasons read t = {@scripts/research/arkmetrics_dec17/soccer/results.json:P1.sv.t|f2} on next season's ARKSV a 90 and {@scripts/research/arkmetrics_dec17/soccer/results.json:P1.sv.split_t|f2} on the time split, and a discount on seasons he played at another club made the held-out error worse (t = {@scripts/research/arkmetrics_dec17/soccer/results.json:P2.t|f2})."
   }
  ]
 }

@@ -69,7 +69,7 @@
     <li><span class="esea__v">{{ $t.serW }}–{{ $t.serL }}</span><span class="esea__k" title="playoff series won–lost">series</span></li>
     <li><span class="esea__v">{{ $t.up }}</span><span class="esea__k" title="promotions{{ with $t.down }}; {{ . }} relegation{{ if ne . 1 }}s{{ end }}{{ end }}">promotions</span></li>
     <li><span class="esea__v">${{ lang.FormatNumber 0 $t.prize }}</span><span class="esea__k" title="prize money won, USD. ESEA pays only at the Season Finals (Main: the top 2 of each playoff group; {{ range $i, $p := $D.prizeTable }}{{ if $i }}, {{ end }}{{ index $p 0 }} ${{ lang.FormatNumber 0 (index $p 1) }}{{ end }}); no cup or qualifier finish has paid">prize money</span></li>
-    <li><span class="esea__v">{{ $t.honors }}</span><span class="esea__k" title="player division honors: top 10 or top 10% of the division on RWA, ARK Rating, ADR, K/D, KPR or HS%">honors</span></li>
+    <li><span class="esea__v">{{ $t.honors }}</span><span class="esea__k" title="player division honors: top 10 or top 10% of the division on ARKRWA, ARK Rating, ADR, K/D, KPR or HS%">honors</span></li>
   </ul>
   <ul class="n1a__shelf">
     {{- range $D.shelf }}
@@ -135,7 +135,7 @@
   </div>
   <div class="n1a__tbl">
   <table class="cfb__table">
-    <thead><tr><th data-k="0">Player</th><th data-k="1" data-num title="ESEA seasons with 1NT">Seasons</th><th data-k="2" data-num title="official maps for 1NT: league, cups, qualifiers">Maps</th><th data-k="3" data-num title="five-kill rounds, every official 1NT map">Aces</th><th data-k="4" data-num title="division honors: top 10 or top 10% of the division on RWA, ARK Rating, ADR, K/D, KPR or HS%">Honors</th></tr></thead>
+    <thead><tr><th data-k="0">Player</th><th data-k="1" data-num title="ESEA seasons with 1NT">Seasons</th><th data-k="2" data-num title="official maps for 1NT: league, cups, qualifiers">Maps</th><th data-k="3" data-num title="five-kill rounds, every official 1NT map">Aces</th><th data-k="4" data-num title="division honors: top 10 or top 10% of the division on ARKRWA, ARK Rating, ADR, K/D, KPR or HS%">Honors</th></tr></thead>
     <tbody>
     {{- range . }}
     <tr><td>{{ with .country }}{{ partial "px/flag.html" . }}{{ end }}{{ .name }}</td><td class="cfb__num">{{ len .seasons }}</td><td class="cfb__num">{{ .maps | default "—" }}</td><td class="cfb__num">{{ .aces | default 0 }}</td><td class="cfb__num">{{ len .hon }}</td></tr>
@@ -155,7 +155,7 @@
     </div>
     {{- end }}{{ end }}
   </div>
-  <div class="win__status"><span title="division = every player in 1NT's regular-season division with 40% of the most-played player's maps; RWA and ARK over the season's league maps, box stats over the regular season">player awards · official maps only</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span title="division = every player in 1NT's regular-season division with 40% of the most-played player's maps; ARKRWA and ARK over the season's league maps, box stats over the regular season">player awards · official maps only</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 <script>document.querySelectorAll('.n1a--ppl').forEach(function (w) {
   var tb = w.querySelector('table'); if (!tb || tb.dataset.s) return; tb.dataset.s = 1;

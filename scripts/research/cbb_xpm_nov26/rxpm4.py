@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rXPM round 3 (prereg.md "rXPM round 3"): schedule-neutral descriptive tests on Barttorvik game logs 2008-2026.
+"""rARKPM round 3 (prereg.md "rARKPM round 3"): schedule-neutral descriptive tests on Barttorvik game logs 2008-2026.
     python3 rxpm4.py -> rxpm4.json (+ rxpm4_fit.json: the shipped weights when a candidate passes)"""
 import json, math, os, pickle, sys
 from collections import defaultdict

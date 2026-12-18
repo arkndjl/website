@@ -1,5 +1,5 @@
-"""T4 + the downstream guard of T3: the 1Y / 3Y (H4 form, XPM given he plays; nba_proj3y_play_research) on
-(a) the live prior (nba_xpm.prior_xpm), (b) last season's pXPM as the prior (k refit, T3), and (c) pXPM of the season
+"""T4 + the downstream guard of T3: the 1Y / 3Y (H4 form, ARKPM given he plays; nba_proj3y_play_research) on
+(a) the live prior (nba_xpm.prior_xpm), (b) last season's pARKPM as the prior (k refit, T3), and (c) pARKPM of the season
 itself as the 1Y, no fit. Leave one season out with the harness's buffer, scored on 1,000+ window minutes, weighted.
 -> t4_1y.json"""
 import copy, json, os
@@ -48,10 +48,10 @@ res = {}
 for f in (0.1, 0.2, 0.35, 0.5, 0.75, 1.0):
     A, B = preds(rows_a, f), preds(rows_b, f)
     res[str(f)] = {tn: cmp(A[tn][0], B[tn][0], *A[tn][1:]) for tn in ('y1', 'y3y')}
-    print(f, 'live prior -> pXPM prior', json.dumps(res[str(f)]), flush=True)
+    print(f, 'live prior -> pARKPM prior', json.dumps(res[str(f)]), flush=True)
     if f == 1.0:
         px = np.array([C.pxpm(r['id'], r['S']) for r in rows_a])
-        res['pXPM as the 1Y vs live 1Y (f 1)'] = cmp(A['y1'][0], px, *A['y1'][1:])
-        res['pXPM as the 1Y vs 1Y on the pXPM prior (f 1)'] = cmp(B['y1'][0], px, *A['y1'][1:])
-        print(json.dumps({k: v for k, v in res.items() if k.startswith('pXPM')}), flush=True)
+        res['pARKPM as the 1Y vs live 1Y (f 1)'] = cmp(A['y1'][0], px, *A['y1'][1:])
+        res['pARKPM as the 1Y vs 1Y on the pARKPM prior (f 1)'] = cmp(B['y1'][0], px, *A['y1'][1:])
+        print(json.dumps({k: v for k, v in res.items() if k.startswith('pARKPM')}), flush=True)
 json.dump(res, open(os.path.join(C.HERE, 't4_1y.json'), 'w'), indent=1)

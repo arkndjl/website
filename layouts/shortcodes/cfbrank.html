@@ -8,7 +8,7 @@
 {{- $staff := gt (len (.staffUsed | default slice)) 0 }}{{ $res := gt (len (.resultsUsed | default slice)) 0 }}
 {{- $tal := ne .talentUsed false }}{{ $keys := slice "elo" "eff" }}{{ if $tal }}{{ $keys = $keys | append "talent" }}{{ end }}{{ $keys = $keys | append "st" }}{{ if $res }}{{ $keys = $keys | append "results" }}{{ end }}{{ if .confUsed }}{{ $keys = $keys | append "conf" }}{{ end }}{{ if .ctlUsed }}{{ $keys = $keys | append "ctl" }}{{ end }}{{ $keys = $keys | append "situ" }}{{ if .fpiUsed }}{{ $keys = $keys | append "fpi" }}{{ end }}{{ if .mktUsed }}{{ $keys = $keys | append "mkt" }}{{ end }}{{ if $staff }}{{ $keys = $keys | append "staff" }}{{ end }}{{ if .injUsed }}{{ $keys = $keys | append "inj" }}{{ end }}
 {{- $date := lower ((time .asof).Format "Jan 2, 2006") }}
-{{- /* WAB (data/cfb_wab.json, scripts/cfb_wab.py): the season's record against its schedule, the descriptive number beside the rating */ -}}
+{{- /* ARK WAB (data/cfb_wab.json, scripts/cfb_wab.py): the season's record against its schedule, the descriptive number beside the rating */ -}}
 {{- $wab := dict }}{{ with site.Data.cfb_wab }}{{ with .teams }}{{ $wab = . }}{{ end }}{{ end }}
 <div class="cfbr"{{ with $.Get "tab" }} data-tab="{{ . }}"{{ end }}>
   {{- /* the Top 25s side by side, ours first */}}
@@ -59,7 +59,7 @@
       <th data-vz title="rating = the game model's margin vs an average FBS team, neutral field = sum of the Elo to Inj columns">Rating</th>
       {{- partial "rankodds-th.html" (dict "tops" (slice 4 25)) }}
       <th title="record (won-lost)">Rec</th>
-      {{- if $wab }}<th data-vz title="WAB (wins above bubble) = this season's wins minus the wins a bubble team would expect against the same schedule. The bubble team is the 12th-best FBS team by this season's results alone, so nothing from the model or from last season is in it">WAB</th>{{ end }}
+      {{- if $wab }}<th data-vz title="ARK WAB (wins above bubble) = this season's wins minus the wins a bubble team would expect against the same schedule. The bubble team is the 12th-best FBS team by this season's results alone, so nothing from the model or from last season is in it">ARK WAB</th>{{ end }}
       <th title="AP Top 25">AP</th><th title="AFCA Coaches Poll">Coaches</th>{{ if .polls.cfp }}<th title="CFP committee">CFP</th>{{ end }}
       <th title="Elo (results and margins, from a preseason prior), points">Elo</th>
       <th title="opponent-adjusted EPA per play, offense - defense, points">Eff</th>
@@ -84,7 +84,7 @@
       <td class="cfb__num" data-v="{{ .score }}"><b>{{ if gt .score 0.0 }}+{{ end }}{{ partial "num.html" (slice "%.1f" .score) }}</b></td>
       {{- partial "rankodds-td.html" (dict "r" . "tops" (slice 4 25)) }}
       <td class="cfb__num">{{ .rec }}</td>
-      {{- if $wab }}{{ $w := index $wab (string .tid) }}<td class="cfb__num" data-v="{{ with $w }}{{ .wab }}{{ end }}">{{ with $w }}<span title="#{{ .rk }} in FBS by WAB">{{ if gt .wab 0.0 }}+{{ end }}{{ partial "num.html" (slice "%.2f" (float .wab)) }}</span>{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}
+      {{- if $wab }}{{ $w := index $wab (string .tid) }}<td class="cfb__num" data-v="{{ with $w }}{{ .wab }}{{ end }}">{{ with $w }}<span title="#{{ .rk }} in FBS by ARK WAB">{{ if gt .wab 0.0 }}+{{ end }}{{ partial "num.html" (slice "%.2f" (float .wab)) }}</span>{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}
       <td class="cfb__num" data-v="{{ with .ap }}{{ . }}{{ end }}">{{ with .ap }}#{{ . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
       <td class="cfb__num" data-v="{{ with .coaches }}{{ . }}{{ end }}">{{ with .coaches }}#{{ . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
       {{- if $R.polls.cfp }}<td class="cfb__num" data-v="{{ with .cfp }}{{ . }}{{ end }}">{{ with .cfp }}#{{ . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Player headshots for the boards that had none: NBA XPM, NHL WAR and goalies, NFL WAR, and the hockey prospects
+"""Player headshots for the boards that had none: NBA ARKPM, NHL WAR and goalies, NFL WAR, and the hockey prospects
 board (big board and drafted prospects).
 
     python3 scripts/faces.py            # refresh the lookups and attach photos to the files the pages read now
@@ -88,7 +88,7 @@ def espn_rosters(base):
     return out
 
 
-NBA_DOB = os.path.join(HERE, 'data', 'nba_dob.json')     # bbref id -> birth date (ESPN rosters): exact ages on the XPM board
+NBA_DOB = os.path.join(HERE, 'data', 'nba_dob.json')     # bbref id -> birth date (ESPN rosters): exact ages on the ARKPM board
 
 
 def nba_ax(dob, season):

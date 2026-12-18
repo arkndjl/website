@@ -367,7 +367,7 @@ def main():
         b = CP.ols(design(allr, cols, fill), np.array([r["y"] for r in allr]), np.array([r["w"] for r in allr]))
         out["live"] = {"spec": keep, "b": [round(float(v), 4) for v in b], "fill": fill, "mu1": mu1, "sd1": sd1}
         g = []
-        try:   # ESEA RWA and rounds for the prospects tab's ESEA table (NA box lines; 0 where none)
+        try:   # ESEA ARKRWA and rounds for the prospects tab's ESEA table (NA box lines; 0 where none)
             ew = json.load(open(ROOT / "data" / "esea_rwa.json"))["p"]
         except (OSError, ValueError, KeyError):
             ew = {}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P4 check (prereg.md, round 2; not a test): the roster prior's history rows read pXPM (box form) through
+"""P4 check (prereg.md, round 2; not a test): the roster prior's history rows read pARKPM (box form) through
 cbb_xpm.pxpm_of, the frozen full-sample coefficients, where the live rows read a true projection. Size of the gap: the
 frozen form against the walk-forward form (scripts/cbb_xpm_hist.py 'px') on next-season BPM, lines of 2012, 2015, 2018
 (Barttorvik season files fetched to scripts/.cache).  -> r4.json"""

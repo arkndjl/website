@@ -4,10 +4,10 @@
 (layouts/shortcodes/transactions.html, recruitnews.html) -> data/transactions/values.json.
 
   cfb cbb      FV: the board's headline FV (static/data/cfb-all.json, cbb-all.json)
-  nfl          WAR (static/data/nfl-war.json) + SVAR (data/nfl_qb.json, data/nfl_season_value.json; QBs, skill, defense)
-  nba          XPM + VORX (static/data/nba-xpm/<latest season>.json)
+  nfl          WAR (static/data/nfl-war.json) + ARKSVAR (data/nfl_qb.json, data/nfl_season_value.json; QBs, skill, defense)
+  nba          ARKPM + VORA (static/data/nba-xpm/<latest season>.json)
   nhl          WAR + pWAR (static/data/nhl-war/<latest>.json)
-  soccer       GAR, SVAR (static/data/soccer-war/<latest>.json)
+  soccer       GAR, ARKSVAR (static/data/soccer-war/<latest>.json)
   recruits     ARK stars + FV (CFB: the index score, rounded; the year-1 xFV in a file from before Dec 8 2026) from static/data/cfb-recruits.json (full class, future classes) and
                data/cbb_recruits.json (classes, international); a row that is no recruit (a portal move) takes the board FV
 Rows join by name through scripts/names.py (club from or to checked first, then the name alone when it is unique);

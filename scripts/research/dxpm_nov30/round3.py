@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""NBA O-XPM / D-XPM round 3 (Nov 30 2026): on-off by side (bbref team on-off pages: the team's and the opponents' points
+"""NBA O-ARKPM / D-ARKPM round 3 (Nov 30 2026): on-off by side (bbref team on-off pages: the team's and the opponents' points
 a 100 with him on and off the floor).
 
 Same test and gate as round2.py. The box blend of a side takes b x z(on-off), z over the season by minutes and damped by
 mp / (mp + k), then the team adjustment again. Terms: own = the side's own on-off (defense: opponents' rating off less
 on), net = both sides' on-off, onc = the on-court rating alone. b and k are picked on the other eight pairs.
-SIDE=o|d python3 scripts/research/dxpm_nov30/round3.py -> round3_<side>.json; SIDE=net scores XPM with both sides' picks"""
+SIDE=o|d python3 scripts/research/dxpm_nov30/round3.py -> round3_<side>.json; SIDE=net scores ARKPM with both sides' picks"""
 import json, os, re, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)

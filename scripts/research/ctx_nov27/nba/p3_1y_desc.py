@@ -1,5 +1,5 @@
-"""P3: the 1Y / 3Y (H4, XPM given he plays) with the prior seasons' season-only descriptive value: A = the history terms
-d1 / d2 on rXPM (txpm) in place of the box blend, B = H4 + the two prior seasons' VORX per 82 team games. Leave one season
+"""P3: the 1Y / 3Y (H4, ARKPM given he plays) with the prior seasons' season-only descriptive value: A = the history terms
+d1 / d2 on rARKPM (txpm) in place of the box blend, B = H4 + the two prior seasons' VORA per 82 team games. Leave one season
 out with the harness's buffer, 1,000+ window minutes.  -> p3_1y_desc.json"""
 import json, os
 import numpy as np

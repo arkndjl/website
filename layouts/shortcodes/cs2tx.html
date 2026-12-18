@@ -1,5 +1,5 @@
 {{- /* Counter-Strike transactions (data/cs2_value.json "tx", scripts/cs2_value.py transactions()): player moves and
-       org changes in the last 183 days, read from bo3.gg map lineups. Values: xTV / RWA at the move and now. */ -}}
+       org changes in the last 183 days, read from bo3.gg map lineups. Values: xTV / ARKRWA at the move and now. */ -}}
 {{- with site.Data.cs2_value -}}
 {{- $d := . -}}
 {{- $date := lower ((time .asof).Format "Jan 2") -}}
@@ -13,8 +13,8 @@
     <th title="best event-access tier of the two teams (ARK Ranking)">Tier</th>
     <th class="cfb__g" title="transfer value now (USD; summed for a group)">xTV</th>
     <th title="transfer value at the move">At move</th>
-    <th title="RWA now (0 = average tier-1 starter; group mean)">RWA</th>
-    <th class="hk__x" title="RWA at the move">RWA0</th>
+    <th title="ARKRWA now (0 = average tier-1 starter; group mean)">ARKRWA</th>
+    <th class="hk__x" title="ARKRWA at the move">ARKRWA0</th>
     {{ if $fee }}<th class="hk__x" title="publicly reported buyout (unconfirmed)">Fee</th>{{ end }}
   </tr></thead>
   <tbody>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T-D1 (prereg.md): rPA as the per-match mean of match-level rPA, shrunk k_m matches toward 0 -> tennis_rpa_mean.json
+"""T-D1 (prereg.md): rARKPA as the per-match mean of match-level rARKPA, shrunk k_m matches toward 0 -> tennis_rpa_mean.json
     python3 tennis_rpa_mean.py pass full ; python3 tennis_rpa_mean.py pass half ; python3 tennis_rpa_mean.py score
 Round-1 passes.py with one more snapshot field (rpa_m); pickles in scripts/.cache/tennis/audit_nov24/port/."""
 import json, os, pickle, statistics, sys
@@ -44,7 +44,7 @@ def score():
     sys.argv = sys.argv[:1]
     import score as SC
     SC.NEED = SC.NEED + ('rpa_m',)
-    SC.CAND = {'T-D1 rPA per-match mean': ('rpa_k', 'rpa_m', 'describe_held')}
+    SC.CAND = {'T-D1 rARKPA per-match mean': ('rpa_k', 'rpa_m', 'describe_held')}
     full = pickle.load(open(os.path.join(OUT, 'full.pkl'), 'rb')); half = pickle.load(open(os.path.join(OUT, 'half.pkl'), 'rb'))
     rk = SC.year_end_ranks(); SC.add_ranks(full['snaps'], rk); SC.add_ranks(half['snaps'], rk)
     dho, keys = SC.build(half['snaps'], half['matches'], 0, 5)

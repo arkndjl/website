@@ -1,4 +1,4 @@
-"""T3b: XPM (proj) in season on the live prior vs the pXPM prior, against the rest-of-season XPM implied by the
+"""T3b: ARKPM (proj) in season on the live prior vs the pARKPM prior, against the rest-of-season ARKPM implied by the
 harness's simulated partial seasons (the draws of nba_proj3y_research.inputs, shared by both arms).  -> t3b_proj.json"""
 import json, math, os
 import numpy as np

@@ -35,9 +35,9 @@ def figs(V):
     f['predict and describe'] = ('<div class="cap">NHL, held-out R²</div>' + bar('WAR describe', V['nhl_war_d']) +
                                  bar('WAR predict', V['nhl_war_p'], 'p') + bar('pWAR describe', V['nhl_pwar_d']) +
                                  bar('pWAR predict', V['nhl_pwar_p'], 'p'))
-    f['count and rate'] = (f'<div class="two"><div><b>XPM</b><span>rate</span><span>impact</span></div>'
-                           f'<div><b>VORX</b><span>count</span><span>value</span></div></div>'
-                           f'<div class="cap">{html.escape(V["cr_small_name"])}: {V["cr_small_xpm"]} XPM in {V["cr_small_mp"]} min</div>')
+    f['count and rate'] = (f'<div class="two"><div><b>ARKPM</b><span>rate</span><span>impact</span></div>'
+                           f'<div><b>VORA</b><span>count</span><span>value</span></div></div>'
+                           f'<div class="cap">{html.escape(V["cr_small_name"])}: {V["cr_small_xpm"]} ARKPM in {V["cr_small_mp"]} min</div>')
     ticks = ''.join(f'<span style="left:{(g - 20) / 60 * 100:.1f}%"><i></i>{g}</span>' for g in range(20, 81, 10))
     f['projection'] = f'<div class="fv"><div class="fvb"></div><div class="fvt">{ticks}</div></div>'
     f['one framework'] = '<div class="tri"><span>player value</span><span>team fit</span><span>context</span></div><div class="cap">CFB CBB NFL NBA NHL soccer tennis CS2</div>'

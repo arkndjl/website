@@ -5,7 +5,7 @@
     python3 scripts/research/ctx_nov27/nfl/r123_proj.py     # -> r123.json
 
 Checkpoint: the harness's week 11 rows (games before week 11) take this audit's through-week-9 replay for pXP/60 and
-XV, so the candidate sees one week less than the baseline there, never more (the registered week 9 rows would have
+ARKV, so the candidate sees one week less than the baseline there, never more (the registered week 9 rows would have
 given it one week more)."""
 import json
 import os

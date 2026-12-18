@@ -6,7 +6,7 @@
     python3 scripts/esea_pro_history.py --test   # retest only
 
 Snapshot (scripts/data/esea_pro_history/YYYY-MM-DD.json.gz, one a week): every ESEA league player as of that day,
-point in time: RWA and rounds (data/esea_rwa.json, NA box lines), latest region / division / season / team
+point in time: ARKRWA and rounds (data/esea_rwa.json, NA box lines), latest region / division / season / team
 (research/esea_regions.json.gz, every region), nickname, and the bo3.gg player id the nickname + teammates link to
 (cs2_prospects_lowtier_research.esea_ids) with his bo3.gg rounds in the last year.
 
@@ -14,7 +14,7 @@ Retest (set up front, Nov 23 2026; the Nov 23 run had 0 tune rows, 28 ESEA-only 
   rows   an ESEA player at a cutoff with 300+ ESEA rounds in the year before, under 300 bo3.gg rounds in that year
          (ESEA-only), and 600+ bo3.gg rounds in the year after (the prospect target: opponent-credited rating).
          Two sources: monthly cutoffs rebuilt from the FACEIT box archive (features: ESEA K-D per round, division
-         level) and the weekly snapshots once a year old (features: ESEA RWA, division level).
+         level) and the weekly snapshots once a year old (features: ESEA ARKRWA, division level).
   split  by cutoff date: the earliest two thirds tune (OLS), the last third held.
   gate   a spec is tested only with 120+ tune rows and 60+ distinct held players; it passes with held t < -2 against
          the tune mean, |bias t| < 2 and a slope above .5 (outcome on grade). The first passing spec grades ESEA-only
@@ -165,7 +165,7 @@ def gate(rows):
 
 
 def grades(M, c, p, b):
-    """Pro-scale projection for every ESEA-only player on the newest snapshot (RWA spec)."""
+    """Pro-scale projection for every ESEA-only player on the newest snapshot (ARKRWA spec)."""
     f = max(HIST.glob("*.json.gz"), default=None)
     if not f:
         return []
@@ -191,7 +191,7 @@ def main():
     out["snapshot"] = gate(snapshot_rows(M, c, p))
     out["status"] = ("pass" if out["snapshot"].get("status") == "pass" else
                      "fail" if "fail" in (out["archive"].get("status"), out["snapshot"].get("status")) else "waiting")
-    # only the snapshot (RWA) spec grades: its inputs are what a new snapshot holds
+    # only the snapshot (ARKRWA) spec grades: its inputs are what a new snapshot holds
     if out["snapshot"].get("status") == "pass":
         out["grades"] = grades(M, c, p, out["snapshot"]["b"])
     OUT.write_text(json.dumps(out, indent=1))

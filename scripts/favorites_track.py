@@ -143,7 +143,7 @@ def cbb(today):
         for r in d['rows']:
             v = lambda k: r[c[k]] if k in c else None
             now = v('now') or {}
-            s.player(v('name'), v('team'), chips(('FV', v('fv')), ('XPM', num(v('xpm'), 1, True)), ('PPG', num(now.get('ppg'))),
+            s.player(v('name'), v('team'), chips(('FV', v('fv')), ('ARKPM', num(v('xpm'), 1, True)), ('PPG', num(now.get('ppg'))),
                                                   ('RPG', num(now.get('rpg'))), ('APG', num(now.get('apg'))), ('NBA%', pct(v('nbaP')))), slug(v('team')))
     return s
 
@@ -169,7 +169,7 @@ def pro(sp, today):
     for p in (d or {}).get('players') or []:
         tm = p.get('t') or p.get('tm')
         if sp == 'nfl': cs = chips(('WAR', num(p.get('war'))), (p.get('pos'), p.get('line')), ('age', p.get('age')))
-        elif sp == 'nba': cs = chips(('XPM', num(p.get('xpm'), 1, True)), ('VORX', num(p.get('vorx'))), ('MPG', num(p['mp'] / p['g']) if p.get('g') and p.get('mp') else None), ('age', p.get('age')))
+        elif sp == 'nba': cs = chips(('ARKPM', num(p.get('xpm'), 1, True)), ('VORA', num(p.get('vorx'))), ('MPG', num(p['mp'] / p['g']) if p.get('g') and p.get('mp') else None), ('age', p.get('age')))
         else: cs = chips(('WAR', num(p.get('war'), 2)), ('G', p.get('g')), ('PTS', p.get('pts')), ('pWAR', num(p.get('pwar'), 2)))
         s.player(p.get('n'), tm, cs, slug(nm.get(BBREF.get(tm, tm)) or tm))
     return s
@@ -187,7 +187,7 @@ def soccer(today):
                sch=sched((sch.get(str(t.get('id'))) or {}).get('sch'), lambda o: names.get(str(o), str(o)), today))
     src = latest('static/data/soccer-war/*.json')
     for p in ((load(src) if src else None) or {}).get('players') or []:
-        s.player(p.get('n'), p.get('team'), chips(('SVAR', num(p.get('svar'), 2)), ('G', p.get('g')), ('A', p.get('a')),
+        s.player(p.get('n'), p.get('team'), chips(('ARKSVAR', num(p.get('svar'), 2)), ('G', p.get('g')), ('A', p.get('a')),
                                                    ('xMV', p.get('xmv') and f"€{p['xmv']:.0f}m")), slug(p.get('team')))
     return s
 
@@ -208,7 +208,7 @@ def prospects():
     s = Sport('tennis')
     for tour, t in ((load('data/tennis.json') or {}).get('tours') or {}).items():
         for p in t.get('players') or []:
-            s.player(p.get('n'), tour.upper(), chips(('rank', p.get('rank') and f"#{p['rank']}"), ('ARK', num(p.get('ark'), 3)), ('W-L', p.get('w') is not None and f"{p['w']}-{p.get('l', 0)}"), ('SV', num(p.get('sv')))))
+            s.player(p.get('n'), tour.upper(), chips(('rank', p.get('rank') and f"#{p['rank']}"), ('ARK', num(p.get('ark'), 3)), ('W-L', p.get('w') is not None and f"{p['w']}-{p.get('l', 0)}"), ('ARKSV', num(p.get('sv')))))
     out.append(s)
     s = Sport('tnp')
     d = load('data/tennis_prospects.json') or {}
@@ -227,7 +227,7 @@ def cs2(today):
                c=chips(('ARK', num(t.get('ark'), 3)), ('tier', t.get('tier') and f"T{t['tier']}"), ('form', t.get('form'))), last=t.get('last'))
     d = load('data/cs2_players.json') or {}
     for p in (d.get('board') or []) + (d.get('prospects') or []):
-        s.player(p.get('n'), p.get('tm'), chips(('RWA', num(p.get('rwa'), 2, True)), ('ADR', num(p.get('adr'))), ('KAST', p.get('kast') and f"{p['kast']:.0f}%"), ('maps', p.get('maps'))), slug(p.get('tm')))
+        s.player(p.get('n'), p.get('tm'), chips(('ARKRWA', num(p.get('rwa'), 2, True)), ('ADR', num(p.get('adr'))), ('KAST', p.get('kast') and f"{p['kast']:.0f}%"), ('maps', p.get('maps'))), slug(p.get('tm')))
     return s
 
 

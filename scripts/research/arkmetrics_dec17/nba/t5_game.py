@@ -5,8 +5,8 @@
 Four rates a 48 for every player-game with 10+ minutes, regular seasons 2018-19 to 2025-26:
   gs    Game Score a 48                        pm    raw plus-minus a 48
   gxpm  Game Score a 48 centred on the game, one shift a team so 5 x the minutes-weighted mean = the margin a 48
-  gxpmb the same anchor on a ridge of season rXPM on a-48 box rates, fit on the seasons before (walk forward)
-Primary: by season, the minutes-weighted r between a player's mean single-game value and his season rXPM (500+ MP).
+  gxpmb the same anchor on a ridge of season rARKPM on a-48 box rates, fit on the seasons before (walk forward)
+Primary: by season, the minutes-weighted r between a player's mean single-game value and his season rARKPM (500+ MP).
 Beside it: odd / even game reliability at 20 games a half.
 Box lines: the full ESPN lines with plus-minus (project files team-models/nba_box_hist.json.gz; the repo's
 scripts/nba_pbox_hist.json.gz named in the prereg carries no plus-minus, so it gives only the id -> name map here).
@@ -48,7 +48,7 @@ def season_lines(S):
 
 
 def ridge(S):
-    """weights of season rXPM on a-48 box rates over the league, seasons FIT0..S-1 (minutes-weighted ridge)"""
+    """weights of season rARKPM on a-48 box rates over the league, seasons FIT0..S-1 (minutes-weighted ridge)"""
     X, y, w = [], [], []
     for Y in range(FIT0, S):
         L = season_lines(Y); tot = sum(L.values()); lg = tot[RATE] / tot[1] * 48

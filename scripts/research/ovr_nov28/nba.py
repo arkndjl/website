@@ -1,5 +1,5 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""NBA OVR research rows: P = pXPM (sxpm, season end), D = team-adjusted rXPM (txpm), Y = next season's txpm.
+"""NBA OVR research rows: P = pARKPM (sxpm, season end), D = team-adjusted rARKPM (txpm), Y = next season's txpm.
 Rookie FV = the draft-year CBB board FV (static/data/rookies/nba.json pfv)."""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))

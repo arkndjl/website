@@ -285,7 +285,7 @@ const FV_ATH = { w: 0.36, cap: 0.63, pos: { LB: 1.5 } };
 const FV_NONBLUE_POS = { LB: 0.4 };
 // QB deep ball at .15 of its old .2: the wide refit (2014-22 classes) gains +.002 r on every universe without it
 const FV_BADGE = { w: { QB: { accurate: 0.13, deep: 0.03 }, RB: { catcher: 0.13 }, TE: { catcher: 0.24 }, DL: { runstop: 0.07 }, LB: { tackler: 0.1 } }, cap: 0.3 };
-// XV parts that predict NFL careers beyond production and the badges (2026-10-16; XV's stat parts, scripts/cfb_av.mjs
+// ARKV parts that predict NFL careers beyond production and the badges (2026-10-16; ARKV's stat parts, scripts/cfb_av.mjs
 // xvParts, run through the badge test on PFN final seasons 2019-22 against NFL AV a season, holding production and
 // FV_BADGE fixed): LB passer rating allowed (partial .14, t 3.2, +.9 pts of out-of-sample R^2, holding Tackler fixed)
 // and EDGE sacks a snap (.11, t 2.5, +.7). Each stat is regressed by its volume (targets, snaps) like a badge, at a
@@ -1248,7 +1248,7 @@ function build({ pfn, on3, espn, manual, dobStore = {}, recruits = {}, recByName
     let z = 0; for (const [k, w] of Object.entries(ws)) if (p.badgeZ[k] != null) z += w * p.badgeZ[k];
     if (z) { p.badgeFV = Math.max(-FV_BADGE.cap, Math.min(FV_BADGE.cap, z)); p.statZ = (p.statZ ?? 0) + p.badgeFV; }
   }
-  // XV parts that predict NFL careers (FV_XV), into the stats term with the badges
+  // ARKV parts that predict NFL careers (FV_XV), into the stats term with the badges
   for (const [g, parts] of Object.entries(FV_XV)) {
     if (g === 'cap') continue;
     const pool = players.filter(p => p.g === g && p.row && (p.snaps ?? 0) >= 100);
@@ -1870,7 +1870,7 @@ function build({ pfn, on3, espn, manual, dobStore = {}, recruits = {}, recByName
       fv: p.fv, fvx: p.fvx != null ? Math.round(p.fvx * 100) / 100 : null, fvg: p.fvg ?? null, fvd: p.fvd ?? null, eav: p.eav ?? null, plus: p.plus, star: p.star || null, riser: p.riser || null, riserWhy: p.riserWhy, inj: p.inj, healthFV: p.healthFV || null,
       posRank: p.posRank ?? null,
       // war: college WAR; a player with no PFN grade and no snaps has added nothing yet, so 0. waa: wins over an
-      // average starter at his position (scripts/cfb_av.mjs), the position-adjusted view. xv: XV, WAR on the parts of the
+      // average starter at his position (scripts/cfb_av.mjs), the position-adjusted view. xv: ARKV, WAR on the parts of the
       // stat line that track winning (scripts/cfb_av.mjs XV_W)
       sav: p.sav ?? null, savQ: p.savQ ?? null, war: p.war ?? (p.pfn == null && !p.snaps ? 0 : null), waa: p.waa ?? (p.pfn == null && !p.snaps ? 0 : null),
       xv: p.xv ?? (p.pfn == null && !p.snaps ? 0 : null),
@@ -2013,7 +2013,7 @@ function scoutReport(p) {
   }
   // return production (cfb_fv_returns.json)
   if (p.retFV) (p.retFV > 0 ? plus : minus).push(`Returns ${p.retY > 0 ? '+' : ''}${p.retY.toFixed(2)} yds over exp a team game (${p.retN} KR + PR, ${p.retFV > 0 ? '+' : ''}${p.retFV.toFixed(1)} FV)`);
-  // XV parts that predict NFL careers (FV_XV)
+  // ARKV parts that predict NFL careers (FV_XV)
   if (p.xvFV && Math.abs(p.xvFV) >= 0.03) (p.xvFV > 0 ? plus : minus).push(`NFL-predictive ${Object.entries(p.xvZ || {}).map(([k, z]) => `${FV_XV[p.g][k][4]} ${z > 0 ? '+' : ''}${z.toFixed(2)} SD`).join(', ')} (${comp(p.xvFV)})`);
   // efficiency stats
   for (const d of p.statDetail || []) {
@@ -2990,7 +2990,7 @@ const kp = (() => {
     const u = model.units[r.team] || null; if (!u) continue;
     if (r.cat === 'kicking' && ((r.FGA || 0) >= 1 || (r.XPA || 0) >= 3)) {
       const share = tot[r.tid].fga ? (r.FGA || 0) / tot[r.tid].fga : 0, poe = u.fgPoe * share;
-      K.push({ ...r, pos: 'K', poe, rate: poe / ((r.FGA || 0) + 8), poeG: poe / Math.max(1, u.games), xp: r.XPA ? r.XPM / r.XPA : null });
+      K.push({ ...r, pos: 'K', poe, rate: poe / ((r.FGA || 0) + 8), poeG: poe / Math.max(1, u.games), xp: r.XPA ? r.ARKPM / r.XPA : null });
     }
     if (r.cat === 'punting' && (r.NO || 0) >= 3) {
       const share = tot[r.tid].no ? r.NO / tot[r.tid].no : 0, val = u.puntVal * share;
@@ -3041,7 +3041,7 @@ const kp = (() => {
     const e = (espn.rosters[s.tid] || []).find(a => a.id === s.id) || (espn.rosters[s.tid] || []).find(a => norm(a.name) === norm(s.name)) || {};
     const t = espn.teams[s.tid] || {}, years = e.years ?? null;
     const fvx = Math.max(25, Math.min(50, 37 + 4.5 * s.score)), fv = Math.round(fvx);
-    const line = s.pos === 'K' ? `${s.FGM ?? 0}/${s.FGA ?? 0} FG (long ${s.LONG ?? '—'}), ${s.XPM ?? 0}/${s.XPA ?? 0} XP · ${s.poe >= 0 ? '+' : ''}${r1(s.poe)} pts over expected`
+    const line = s.pos === 'K' ? `${s.FGM ?? 0}/${s.FGA ?? 0} FG (long ${s.LONG ?? '—'}), ${s.ARKPM ?? 0}/${s.XPA ?? 0} XP · ${s.poe >= 0 ? '+' : ''}${r1(s.poe)} pts over expected`
       : `${s.NO} punts, ${r1(s.ypp)} avg, ${s['In 20'] ?? 0} inside the 20 · ${s.val >= 0 ? '+' : ''}${r1(s.val)} pts of field position${s.netc != null ? ` · career net ${s.netc >= 0 ? '+' : ''}${r1(s.netc)} yds over expected a punt` : ''}`;
     const age = e.dob && +e.dob.slice(0, 4) >= SEASON - 35 ? (Date.now() - Date.parse(e.dob)) / 31557600000 : null;   // the board's rule: ESPN's date unless impossible
     rows.push({ name: e.name || s.name, pos: s.pos, spot: null, team: t.name || s.team, tid: s.tid, logo: T[s.tid]?.logo || t.logo || null, color: t.color ? `#${t.color}` : null,
@@ -3052,7 +3052,7 @@ const kp = (() => {
       report: { role: s.pos === 'K' ? 'kicker' : 'punter', plus: s.score >= 0.5 ? [line] : [], minus: s.score <= -0.5 ? [line] : [], line },
       espnl: e.id ? `https://www.espn.com/college-football/player/_/id/${e.id}` : null, photo: e.headshot || null, poeG: s.poeG, score: s.score,
       war: specialistWar(s.pos === 'K' ? s.poe : s.val, model.units[s.team]?.games) });
-    rows.at(-1).waa = rows.at(-1).xv = rows.at(-1).war;   // already over an average kicker or punter (XV: no parts to add)
+    rows.at(-1).waa = rows.at(-1).xv = rows.at(-1).war;   // already over an average kicker or punter (ARKV: no parts to add)
   }
   for (const g of ['K', 'P']) rows.filter(r => r.pos === g).sort((a, b) => b.score - a.score).forEach((r, i) => { r.posRank = i + 1; });
   // K+ / P+ for the board's Stat+ column: PFN has no specialist score, so a specialist's percentile at his position

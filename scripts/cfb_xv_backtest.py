@@ -1,5 +1,5 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Backtest for XV (scripts/cfb_av.mjs XV_W, XV_C): college WAR with each player's quality measured by the parts of his
+"""Backtest for ARKV (scripts/cfb_av.mjs XV_W, XV_C): college WAR with each player's quality measured by the parts of his
 stat line that track team margin, in place of PFN's all-in-one score alone. Run by hand, after
 node scripts/cfb_av_backtest.mjs (it fills the caches this reads):
     python3 scripts/cfb_xv_backtest.py -> data/cfb_xv_backtest.json
@@ -26,8 +26,8 @@ since 2019; OL, CB and S since 2024), ESPN results (games<season>.json), and thi
   seven      the seven positions graded since 2019 (no OL, CB, S), each of 2019 and 2021-25 held out in turn (2020 left out)
   forward    each returning player's last-season value summed at this season's team (transfers included), against
              this season's SRS: alone, and with last season's SRS
-  fvTest     XV's parts against NFL careers beyond FV's production term (the badge test; see that section)
-  gameTest   XV as the game model's preseason input: returning players' value in a week-by-week rating, every FBS
+  fvTest     ARKV's parts against NFL careers beyond FV's production term (the badge test; see that section)
+  gameTest   ARKV as the game model's preseason input: returning players' value in a week-by-week rating, every FBS
              game called before kickoff, against the same on season AV and on last SRS alone (see that section)
 """
 import json, math, os, re, sys, unicodedata
@@ -251,11 +251,11 @@ for g in POS:
     spread[g] = dict(seasonAv=SAV_W[g], xv=r3(np.std(q)), scoreShare=r3(W[g] ** 2 * np.var([p['z']['score'] for p in st]) / max(1e-9, np.var(q))))
 
 
-# ---- FV: do XV's parts predict NFL careers beyond production (and the badges FV already uses)? ----------------
+# ---- FV: do ARKV's parts predict NFL careers beyond production (and the badges FV already uses)? ----------------
 # The FV badge test (scripts/cfb_badge_backtest.mjs): each player's last PFN season 2019-22 at the seven positions graded
 # then, NFL weighted AV a season through 2025 (undrafted 0; a player in a later draft dropped), production = FV's blend
 # (score z on the season's FBS curve, 5/4/3 by snap volume, K 3000). screen: each part's last-season z (starter pool, as
-# XV uses it) beyond production; shipped: the two that pass as scripts/fetch_cfb.mjs FV_XV measures them (regressed by
+# ARKV uses it) beyond production; shipped: the two that pass as scripts/fetch_cfb.mjs FV_XV measures them (regressed by
 # volume like a badge, z among 100+ snap players), LB holding FV's Tackler badge fixed too. Pass: t >= 2 and a
 # leave-one-final-season-out gain. Badge-style weight = FV_W.pfn (.4) x b / b_prod x 1/2
 import csv
@@ -327,10 +327,10 @@ for g in P7:
     fvTest['screen'][g] = {k: beyond(P, [], 'z:' + k) for k in PARTS[g] if np.std([p['z:' + k] for p in P]) > 0}
     if g == 'LB': fvTest['shipped']['LB.cov'] = beyond(P, ['b:tackler'], 'b:cov')
     if g == 'EDGE': fvTest['shipped']['EDGE.sk'] = beyond(P, [], 'b:sk')
-# ---- games: does a preseason rating built on returning XV call games better than one built on returning WAR? ----
+# ---- games: does a preseason rating built on returning ARKV call games better than one built on returning WAR? ----
 # PFN publishes only season-to-date lines (no week-by-week history; the web archive holds one preseason snapshot), so
-# in-season XV can't be rebuilt for past weeks. What can be tested is XV as the game model's preseason input: each
-# team's prior = a + b x last season's SRS + c x its returning players' last-season value (season AV or XV, weights fit
+# in-season ARKV can't be rebuilt for past weeks. What can be tested is ARKV as the game model's preseason input: each
+# team's prior = a + b x last season's SRS + c x its returning players' last-season value (season AV or ARKV, weights fit
 # on seasons before the one predicted; a, b, c fit with that season left out). Week by week (7-day rounds), ratings are
 # the ridge solve of FBS games played so far shrunk toward the prior (lam GAME_LAM games), and each FBS game is
 # predicted from the ratings before it. Scored per game: winner log loss (normal, sd GAME_SD) and margin error (capped

@@ -1,27 +1,27 @@
 {{- /* Soccer players: every big-five player in a season (static/data/soccer-war/<season>.json, built by
        scripts/soccer_players.py), fetched and rendered by the browser 50 to a page.
-       view="value" (default): ranked by SVAR (the season's most descriptive number, metric audit Nov 24 2026: it beats GAR
-       held out), SV (its rate a 90) next, then GAR. GAR = goals above replacement, (value a 90 - replacement at his position: the regulars
+       view="value" (default): ranked by ARKSVAR (the season's most descriptive number, metric audit Nov 24 2026: it beats GAR
+       held out), ARKSV (its rate a 90) next, then GAR. GAR = goals above replacement, (value a 90 - replacement at his position: the regulars
        of bottom-three sides) x 90s played; value a 90 = his shrunk per-90 rates (team xG against with him on, on minus off, his own npxG, xA,
        xGBuildup; keepers: goals saved vs xG faced) at the weights that best carry last season's players to this
        season's team goal difference (data/soccer_war_fit.json), plus his league's strength x a scale measured on
        players who changed league, so every big-five league sits on one scale; PAR = GAR x league points per goal. xMV = estimated
        market value from GAR, minutes, age, position, league and club (scripts/soccer_mv.py, data/soccer_mv_fit.json),
-       next to Transfermarkt's value (TM) and the gap (xMV - TM), EUR millions. SV / SVAR = the season-only value
-       (scripts/soccer_sv.py, data/soccer_sv_fit.json): SV a 90 over replacement, SVAR the season total. Proj / 3Y = projected GAR next season and
+       next to Transfermarkt's value (TM) and the gap (xMV - TM), EUR millions. ARKSV / ARKSVAR = the season-only value
+       (scripts/soccer_sv.py, data/soccer_sv_fit.json): ARKSV a 90 over replacement, ARKSVAR the season total. Proj / 3Y = projected GAR next season and
        over the next three (pj, p3: scripts/soccer_proj_research.py, data/soccer_proj_fit.json).
        view="stats": Understat's counting stats and per-90 rates (goals, assists, xG, npxG, xA, npxG+xA a 90, xGChain,
        xGBuildup, shots, key passes); the league picker also reaches the 13 other leagues on the page, from FotMob's
        season stats (static/data/soccer-more/<season>.json, scripts/soccer_more.py: xG with penalties in, chances
        created for key passes, no npxG / xGChain / xGBuildup). A big-five league Understat trails (the season file's
        "stale") shows FotMob's rows instead (soccer-more/b<S>.json); the value view's rows for that league are on the FotMob stand-in
-       (the season file's "fmg", scripts/soccer_fm_gar.py: minutes to date, GAR and SV at the frozen Understat rate blended with FotMob's estimate). FV = the soccer prospects board's grade for players under
+       (the season file's "fmg", scripts/soccer_fm_gar.py: minutes to date, GAR and ARKSV at the frozen Understat rate blended with FotMob's estimate). FV = the soccer prospects board's grade for players under
        22 on it. Flags (nationality) and headshots: scripts/soccer_faces.py (Transfermarkt; FotMob for the other
        leagues); a missing photo drops its frame. Filters: season, league, team, nation, position, minutes, search; they ride in the
        address (#season=2026&lg=eng.1&pos=F). */ -}}
 {{- $idx := site.Data.soccer_war -}}
 {{- $view := .Get "view" | default "value" -}}
-<div class="win cfb nbaxpm soccerpl"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-soccerpl data-view="{{ $view }}" data-src="{{ "data/soccer-war/" | relURL }}" data-more="{{ "data/soccer-more/" | relURL }}" data-cur="{{ with $idx }}{{ .current }}{{ end }}" data-gfx-cols="{{ if eq $view "stats" }}RK,Player,npxG+xA /90,Pos,Min,G,xG,A,xA,OVR{{ else }}RK,Player,SVAR,Pos,Min,SV,GAR,OVR,xMV,TM{{ end }}">
+<div class="win cfb nbaxpm soccerpl"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-soccerpl data-view="{{ $view }}" data-src="{{ "data/soccer-war/" | relURL }}" data-more="{{ "data/soccer-more/" | relURL }}" data-cur="{{ with $idx }}{{ .current }}{{ end }}" data-gfx-cols="{{ if eq $view "stats" }}RK,Player,npxG+xA /90,Pos,Min,G,xG,A,xA,OVR{{ else }}RK,Player,ARKSVAR,Pos,Min,ARKSV,GAR,OVR,xMV,TM{{ end }}">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-soccer"/></svg>{{ .Get "title" | default "players" }}<span class="win__cursor" aria-hidden="true">_</span></span>
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
@@ -51,11 +51,11 @@
       <thead><tr>
         <th data-sort="rk" data-num aria-sort="ascending" title="rank within the filters">RK</th>
         <th data-sort="n">Player</th>
-        <th data-sort="wk" data-num title="± = rank change in SVAR since the last Monday post, within the filters; hover for the rank and SVAR then (stats view: npxG + xA a 90). current season">±</th>
+        <th data-sort="wk" data-num title="± = rank change in ARKSVAR since the last Monday post, within the filters; hover for the rank and ARKSVAR then (stats view: npxG + xA a 90). current season">±</th>
         {{- if eq $view "stats" }}
         <th data-sort="nx90" data-num title="npxG + xA a 90 minutes">npxG+xA /90</th>
         {{- else }}
-        <th data-sort="svar" data-num title="SVAR = SV over replacement, season total, in goals (GAR scale): SV x 90s played. this season only">SVAR</th>
+        <th data-sort="svar" data-num title="ARKSVAR = ARKSV over replacement, season total, in goals (GAR scale): ARKSV x 90s played. this season only">ARKSVAR</th>
         {{- end }}
         <th data-sort="pos" class="cfb__g" title="position, most common start: GK, FB, CB, DM, CM, AM, W, ST (GK, D, M, F where he has no start); the number is his rank at it">Pos</th>
         <th data-sort="team" class="nbaxpm__team">Team</th>
@@ -75,13 +75,13 @@
         <th data-sort="bu" data-num title="xGBuildup: xGChain without his shots and key passes">xGBuild</th>
         <th data-sort="ovr" data-num title="OVR: overall 0-99 on p/90 put on a full season (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season, big five">OVR</th>
         {{- else }}
-        <th data-sort="sv" data-num class="cfb__g" title="SV (season value) = this season's goals over replacement a 90: team xG for and against with him on, xGBuildup, keepers' goals saved on shots on target and finishing (goals less npxG), both shrunk by split-half reliability, and a this-season xG plus-minus, at GAR's weights; league strength in; replacement = bottom-three regulars. this season only">SV</th>
+        <th data-sort="sv" data-num class="cfb__g" title="ARKSV (season value) = this season's goals over replacement a 90: team xG for and against with him on, xGBuildup, keepers' goals saved on shots on target and finishing (goals less npxG), both shrunk by split-half reliability, and a this-season xG plus-minus, at GAR's weights; league strength in; replacement = bottom-three regulars. this season only">ARKSV</th>
         <th data-sort="gar" data-num title="goals above replacement (the regulars of bottom-three sides at his position, less sides that collapsed), on one scale across the big five: his league's strength counts">GAR</th>
         <th data-sort="off" data-num title="attack part of GAR before replacement: his npxG, xA and xGBuildup at their weights">Off</th>
         <th data-sort="def" data-num title="defence part before replacement: team xG against with him on (keepers: goals saved vs xG faced)">Def</th>
         <th data-sort="gar90" data-num title="goals above replacement a 90 minutes">/90</th>
-        <th data-sort="pg90" data-num title="p/90 = predictive value a 90, next season's SV a 90: this season and the two before (SV, and GAR offense and defense, at weights 1, .5, .25), shrunk to the position mean, with age by position">p/90</th>
-        <th data-sort="pj" data-num title="projected GAR next season, if he plays in the big five: this season at full-season pace, the two seasons before (GAR and SVAR), minutes, age and position">1Y</th>
+        <th data-sort="pg90" data-num title="p/90 = predictive value a 90, next season's ARKSV a 90: this season and the two before (ARKSV, and GAR offense and defense, at weights 1, .5, .25), shrunk to the position mean, with age by position">p/90</th>
+        <th data-sort="pj" data-num title="projected GAR next season, if he plays in the big five: this season at full-season pace, the two seasons before (GAR and ARKSVAR), minutes, age and position">1Y</th>
         <th data-sort="pjh" data-num class="nbaxpm__ph" title="1Y P20 to P80: projected GAR next season, 20th and 80th percentile (held-out residuals of the projection in five bands, by how much of the season is played; left-out seasons hit .20 / .80)">1Y P20/80</th>
         <th data-sort="p3" data-num title="projected GAR over the next three seasons (a season out of the big five counts 0)">3Y</th>
         <th data-sort="ovr" data-num title="OVR: overall 0-99 on p/90 put on a full season (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season, big five">OVR</th>
@@ -222,12 +222,12 @@
       }).sort(function (a, b) { return (b[KEY] == null ? -1e9 : b[KEY]) - (a[KEY] == null ? -1e9 : a[KEY]) || b.min - a.min; });
       var pr = {};
       list.forEach(function (p, i) { p['rk' + KEY] = i + 1; var lb = p.role || p.pos; p['pr' + KEY] = (pr[lb] = (pr[lb] || 0) + 1); });
-      // ±: the weekly snapshot is SVAR (the value view's key), so the move is SVAR rank then against SVAR rank now, within the same rows
+      // ±: the weekly snapshot is ARKSVAR (the value view's key), so the move is ARKSVAR rank then against ARKSVAR rank now, within the same rows
       var wl = list.filter(function (p) { return !p.more; });
       wl.slice().sort(function (a, b) { return (b.svar == null ? -1e9 : b.svar) - (a.svar == null ? -1e9 : a.svar); }).forEach(function (p, i) { p.rkw = i + 1; });
       var wkf = data.wkFrom;
       // stats view: npxG + xA a 90 then against now, every league (FotMob rows carry their own base in w0, Understat rows in wx)
-      if (stats) __wk.rank(list, 'rknx90', function (p) { return p.more || p.fmb ? p.w0 : (p.wx || {}).nx90; }); else __wk.rank(wl, 'rkw', function (p) { return p.fmb ? null : p.w0; });   // a FotMob big-five row's w0 is its npxG + xA a 90, not SVAR: no SVAR base
+      if (stats) __wk.rank(list, 'rknx90', function (p) { return p.more || p.fmb ? p.w0 : (p.wx || {}).nx90; }); else __wk.rank(wl, 'rkw', function (p) { return p.fmb ? null : p.w0; });   // a FotMob big-five row's w0 is its npxG + xA a 90, not ARKSVAR: no ARKSVAR base
       __wk.show(win, wkf);
       var shown = list.length;
       if (sortKey !== 'rk') {
@@ -243,7 +243,7 @@
       var pages = Math.max(1, Math.ceil(list.length / PER)); page = Math.min(page, pages - 1);
       var ovc = function (p) { return p.ovr == null ? '<span class="cfb__dim">–</span>' : p.ovr; };
       var gfxRow = function (p) {
-        var head = '<tr><td class="cfb__rk">' + p['rk' + KEY] + '</td><td class="cfb__name">' + face(p) + flag(p.nat) + '<b>' + esc(p.n) + '</b>' + medals(p) + (p.rook ? ' <span class="nflwar__rook" data-term="R" title="first big-five league season">R</span>' : '') + ' <span class="cfb__dim nbaxpm__tm">' + lgo(p) + esc(p.team) + ' · ' + LG[p.lg] + '</span></td>' + ((p.more || p.fmb) && wkf && !stats ? __wk.none : (stats ? (p.nx90 == null && wkf ? __wk.none : __wk.rk(p, wkf, 'npxG+xA /90', null, p.nx90)) : __wk.rk(p, wkf, 'SVAR', null, p.svar)));
+        var head = '<tr><td class="cfb__rk">' + p['rk' + KEY] + '</td><td class="cfb__name">' + face(p) + flag(p.nat) + '<b>' + esc(p.n) + '</b>' + medals(p) + (p.rook ? ' <span class="nflwar__rook" data-term="R" title="first big-five league season">R</span>' : '') + ' <span class="cfb__dim nbaxpm__tm">' + lgo(p) + esc(p.team) + ' · ' + LG[p.lg] + '</span></td>' + ((p.more || p.fmb) && wkf && !stats ? __wk.none : (stats ? (p.nx90 == null && wkf ? __wk.none : __wk.rk(p, wkf, 'npxG+xA /90', null, p.nx90)) : __wk.rk(p, wkf, 'ARKSVAR', null, p.svar)));
         var key = stats ? '<td class="cfb__num nbaxpm__v is-key">' + fx(p.nx90, 2) + '</td>' : '<td class="cfb__num nbaxpm__v is-key">' + sg(p.svar) + '</td>';
         var ctx = '<td class="cfb__g">' + esc(p.role || p.pos || '–') + '<span class="cfb__dim">' + p['pr' + KEY] + '</span></td><td class="nbaxpm__team" style="white-space: nowrap">' + lgo(p) + esc(p.team) + '</td><td class="cfb__num">' + (p.age != null ? p.age.toFixed(1) : '<span class="cfb__dim">–</span>') + '</td>' +
           '<td class="cfb__num nbaxpm__ph">' + p.mp + (p.st !== '' ? ' <span class="cfb__dim">(' + p.st + ')</span>' : '') + '</td><td class="cfb__num nbaxpm__ph">' + p.min + '</td>';

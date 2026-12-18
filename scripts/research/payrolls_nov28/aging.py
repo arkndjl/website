@@ -4,7 +4,7 @@ The question behind a full-deal surplus and a dead-money risk: both need each la
 
     python3 scripts/research/payrolls_nov28/aging.py [nba nhl nfl]   -> research/payroll_aging.json
 
-Player-season rows from the panels (panel_<lg>.json.gz): value v in season s and his age that season (NBA: the VORX
+Player-season rows from the panels (panel_<lg>.json.gz): value v in season s and his age that season (NBA: the VORA
 files, NHL: the WAR files, NFL: OverTheCap birth dates through nflverse). Target: his value k = 1, 2, 3 seasons later,
 summed over teams, 0 when he no longer plays (a player who leaves the league is replaced at replacement level).
 Rows: players with pay above twice the minimum in season s (the contracts a team carries forward).

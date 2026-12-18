@@ -1,6 +1,6 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """NBA payroll panel (see PANEL.md): salary = Basketball-Reference team salary tables (scripts/data/nba_salary_hist.json,
-largest figure when he was on several), value = VORX (static/data/nba-xpm/<end year>.json), wins = regular-season games in
+largest figure when he was on several), value = VORA (static/data/nba-xpm/<end year>.json), wins = regular-season games in
 scripts/nba_games_hist.json.gz. A traded player (team 'OKC/CHO') goes to the team he finished with, pay and value both."""
 import gzip, json, os, sys
 from collections import defaultdict
@@ -46,7 +46,7 @@ def main():
         paid = [q for pl in T.values() for q in pl if q['pay']]
         vv = sum(q['v'] or 0 for pl in T.values() for q in pl if (q['v'] or 0) > 0)
         vj = sum(q['v'] or 0 for pl in T.values() for q in pl if (q['v'] or 0) > 0 and q['pay'])
-        print(s, len(T), 'teams', f'pay $ with no value row {miss / tot:.1%}', f'VORX+ with pay {vj / vv:.1%}', len(paid))
+        print(s, len(T), 'teams', f'pay $ with no value row {miss / tot:.1%}', f'VORA+ with pay {vj / vv:.1%}', len(paid))
     out = {'lg': 'nba', 'unit': 'wins', 'src': __doc__.strip(), 'seasons': seasons, 'rows': rows}
     with gzip.open(os.path.join(HERE, 'panel_nba.json.gz'), 'wt') as f:
         json.dump(out, f, separators=(',', ':'))

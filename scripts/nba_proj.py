@@ -1,33 +1,33 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""NBA XPM (proj) and contract surplus for the NBA ARKBOARD (static/data/nba-proj.json, data/nba_proj_fit.json).
+"""NBA ARKPM (proj) and contract surplus for the NBA ARKBOARD (static/data/nba-proj.json, data/nba_proj_fit.json).
 
-XPM (proj): each player's XPM to date blended with his preseason prior (nba_xpm.prior_xpm: his two seasons before,
+ARKPM (proj): each player's ARKPM to date blended with his preseason prior (nba_xpm.prior_xpm: his two seasons before,
 aged, shrunk toward a newcomer), weighted by minutes,
 
-    proj = prior + (XPM to date - prior) x MP / (k + MP),   80% interval proj +/- 1.28 x tau x sqrt(k / (k + MP))
+    proj = prior + (ARKPM to date - prior) x MP / (k + MP),   80% interval proj +/- 1.28 x tau x sqrt(k / (k + MP))
 
 tau^2 (spread of true talent around the prior) and sigma^2 (noise per minute; k = sigma^2 / tau^2) are fit on every
-player-season 2012-26 from season-end XPM against the prior: E[(XPM - prior)^2] = tau^2 + sigma^2 / MP, separately for
+player-season 2012-26 from season-end ARKPM against the prior: E[(ARKPM - prior)^2] = tau^2 + sigma^2 / MP, separately for
 veterans (500+ MP in the two seasons before) and newcomers. Held out one season at a time, the 80% interval for a
-season's XPM covers 80% (see --fit). Display only: the same posterior failed as a game model input (Oct 23,
+season's ARKPM covers 80% (see --fit). Display only: the same posterior failed as a game model input (Oct 23,
 scripts/nba_inseason.py), where team ratings and the line already carry it.
 
-Contract surplus: the minimum salary + projected VORX x $ per win, minus salary (Basketball-Reference contracts, y1 = this season).
-  season VORX = VORX to date + rest of season at XPM (proj) x his minutes per game x his share of games played
-  $ per win   = league payroll above the minimum / league projected VORX (the market's going rate this season)
-  later years = XPM (proj) aged on the game model's aging curve (nba_games.aging_curve), same minutes and games share,
+Contract surplus: the minimum salary + projected VORA x $ per win, minus salary (Basketball-Reference contracts, y1 = this season).
+  season VORA = VORA to date + rest of season at ARKPM (proj) x his minutes per game x his share of games played
+  $ per win   = league payroll above the minimum / league projected VORA (the market's going rate this season)
+  later years = ARKPM (proj) aged on the game model's aging curve (nba_games.aging_curve), same minutes and games share,
                 $ per win grown CAP_G a year with the cap. A player option is a year he takes only when it pays him more
                 than he is worth (team surplus min(0, value - salary)); a team option one the team takes only when he
                 is worth more (max(0, value - salary)).
 
-1Y / 3Y (p1, p3): next season's and the next three seasons' minutes-weighted XPM given he plays (fit on seasons with
+1Y / 3Y (p1, p3): next season's and the next three seasons' minutes-weighted ARKPM given he plays (fit on seasons with
   minutes, weighted by them). The 3Y is then the exit hurdle (Noah, Nov 19 2026): stay x that + (1 - stay) x -2, stay =
   the chance he plays in the next three seasons ('exit' and the grid's 'stay' in the fit file,
-  scripts/research/sweep_nov19/methods/hurdle_nba_grid.py; st3 on each row). The 1Y stays XPM given he plays. From XPM (proj), age and the minutes above,
+  scripts/research/sweep_nov19/methods/hurdle_nba_grid.py; st3 on each row). The 1Y stays ARKPM given he plays. From ARKPM (proj), age and the minutes above,
   plus (form H4) a hinge max(0, proj - 3), the two seasons before reliability-weighted, and proj x ln(minutes over
   three seasons) (data/nba_proj3y_fit.json 'cp', scripts/nba_proj3y_play_research.py; without 'cp' the older
   coefficients 'c', whose target pulls every player toward -2 with 500 / 1,000 minutes). Display only;
-  the contract years below still age XPM (proj) on the curve (the 3Y form did not beat that on VORX early in a season).
+  the contract years below still age ARKPM (proj) on the curve (the 3Y form did not beat that on VORA early in a season).
 
   python3 scripts/nba_proj.py --fit     # refit tau / sigma (data/nba_proj_fit.json) with the held-out coverage check
   python3 scripts/nba_proj.py           # this season's projections and surplus (refetches the contracts page)
@@ -54,11 +54,11 @@ def proj3(fit3, f):
     g = fit3['grid']; f = min(max(f, g[0]['f']), 1.0)
     i = max(j for j in range(len(g)) if g[j]['f'] <= f); i = min(i, len(g) - 2)
     t = (f - g[i]['f']) / (g[i + 1]['f'] - g[i]['f'])
-    ck = 'cp' if all('cp' in x for x in g) else 'c'         # XPM given he plays (nba_proj3y_play_research.py)
+    ck = 'cp' if all('cp' in x for x in g) else 'c'         # ARKPM given he plays (nba_proj3y_play_research.py)
     C = {k: [a + (b - a) * t for a, b in zip(g[i][ck][k], g[i + 1][ck][k])] for k in ('y1', 'y3y')}
     A0, form, hc = fit3['A0'], fit3.get('form', 'F4'), fit3.get('HC', 3.0)
     def go(pj, age, m, d1=0.0, d2=0.0, c3=0.0):
-        """d1, d2: (XPM + 2) x MP / (MP + 1000) in the two seasons before (0 off the board); c3: minutes this season and
+        """d1, d2: (ARKPM + 2) x MP / (MP + 1000) in the two seasons before (0 off the board); c3: minutes this season and
         the two before (form H4, scripts/nba_proj3y_star_research.py)"""
         a, lm = age - A0, math.log1p(max(m, 0))
         x = [1, pj, a, a * a, lm, pj * a, pj * (lm - 7)]
@@ -181,7 +181,7 @@ def project(fresh=True):
         t2, k = f[g]['tau2'], f[g]['k']
         q = prior(pid)
         mp = c['mp'] if c and not c.get('pr') else 0
-        x = c.get('txpm', c['xpm']) if mp else None   # shown: XPM to date (rXPM); the projection below stays on the box blend it was fit on
+        x = c.get('txpm', c['xpm']) if mp else None   # shown: ARKPM to date (rARKPM); the projection below stays on the box blend it was fit on
         w = mp / (k + mp)
         pv = [q[i] + ((c[key] - q[i]) * w if mp else 0) for i, key in enumerate(('xpm', 'oxpm', 'dxpm'))]
         sd = math.sqrt(t2 * k / (k + mp))
@@ -208,7 +208,7 @@ def project(fresh=True):
             g1, g3 = glt.get(pid, (0.0, 0.0))
             y3 += g3
             if getattr(p3, 'stay', None):
-                # 3Y = the chance he plays in the next three seasons x XPM given he plays + the rest at replacement
+                # 3Y = the chance he plays in the next three seasons x ARKPM given he plays + the rest at replacement
                 st = p3.stay(pv[0], r['age'], mpg * share * 82, min(1.0, cg / gp) if gp else 0.0)
                 y3 = st * y3 + (1 - st) * p3.wash
                 r['st3'] = round(100 * st)
@@ -236,7 +236,7 @@ def project(fresh=True):
             by.append([round(s / 1e6, 2), round(val / 1e6, 2), opt if j else '']); tot += sp
         r['sal'] = by[0][0]; r['val'] = by[0][1]; r['sur'] = round(by[0][1] - by[0][0], 2)
         r['yrs'] = by; r['csur'] = round(tot / 1e6, 1)
-    try:            # headshots: the XPM board's ESPN ids (scripts/faces.py) for this season
+    try:            # headshots: the ARKPM board's ESPN ids (scripts/faces.py) for this season
         ph = {p['id']: p['ph'] for p in json.load(open(os.path.join(ROOT, 'static', 'data', 'nba-xpm', f'{season}.json')))['players'] if p.get('ph')}
         for r in rows:
             if r['id'] in ph: r['ph'] = ph[r['id']]

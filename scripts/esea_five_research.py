@@ -6,8 +6,8 @@ under each way of pricing a side (scripts/esea_standin_research.py FIVES) on row
     python3 scripts/esea_five_research.py    # research/esea_matches.json.gz -> data/esea_five_research.json (~2 min)
     python3 scripts/esea_five_research.py --parity   # the page's JS port against this file
 
-E1 expected five vs the page rule, E2 sharp vs expected: one-term logistic on the RWA gap (saved settings), fit
-S54-S57, scored S58-S59, paired differences summed by match day. Player Elo and RWA + FACEIT level are reported
+E1 expected five vs the page rule, E2 sharp vs expected: one-term logistic on the ARKRWA gap (saved settings), fit
+S54-S57, scored S58-S59, paired differences summed by match day. Player Elo and ARKRWA + FACEIT level are reported
 beside it. Also the share of matches where the page rule misses a player."""
 import json
 import math

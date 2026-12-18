@@ -16,7 +16,7 @@ def paired(e0, e1):
 
 
 T = {}
-T['a CFB XV per side'] = dict(target='describe held out', before=cfb['a_xv_per_side']['base'], after=cfb['a_xv_per_side']['cand'], **{k: cfb['a_xv_per_side'][k] for k in ('t', 'p', 'seasonsBetter', 'n')})
+T['a CFB ARKV per side'] = dict(target='describe held out', before=cfb['a_xv_per_side']['base'], after=cfb['a_xv_per_side']['cand'], **{k: cfb['a_xv_per_side'][k] for k in ('t', 'p', 'seasonsBetter', 'n')})
 for k, lab in (('b_pxr_form', 'b CFB pXR form (cWAR)'), ('d_g5_weight', 'd CFB G5 level weight')):
     c = cfb[k]; T[lab] = dict(target='predict team held out', before=c['base'], after=c['cand'], playerR=[c['baseR'], c['candR']],
                              playerRwithinPos=[c['baseRwithin'], c['candRwithin']], **{x: c[x] for x in ('t', 'p', 'seasonsBetter', 'n')})
@@ -24,7 +24,7 @@ T['e1 NFL neutral EPA -> pXR/60'] = dict(target='predict team held out', before=
                                          playerR=[n0['metrics']['pwar']['playerVsBoard'], n1['metrics']['pwar']['playerVsBoard']],
                                          **paired(n0['metrics']['pwar']['err'], n1['metrics']['pwar']['err']),
                                          beside={m: [n0['metrics'][m]['predict']['teamHeldR2'], n1['metrics'][m]['predict']['teamHeldR2'], paired(n0['metrics'][m]['err'], n1['metrics'][m]['err'])['t']] for m in ('pxp', 'xv')})
-T['e2 CFB neutral EPA -> pSV/60'] = dict(target='predict team (QB block) held out', before=cn['base']['predictOOS'], after=cn['cand']['predictOOS'],
+T['e2 CFB neutral EPA -> pARKSV/60'] = dict(target='predict team (QB block) held out', before=cn['base']['predictOOS'], after=cn['cand']['predictOOS'],
                                          playerR=[cn['base']['playerR'], cn['cand']['playerR']], **{x: cn[x] for x in ('t', 'p', 'seasonsBetter', 'n')})
 order = sorted(T, key=lambda k: T[k]['p']); m = len(order); stop = False
 for i, k in enumerate(order):
@@ -46,7 +46,7 @@ out = {'tests': T, 'nflCoverage': cov,
        'c': ('void as a change: NFL WAR is over replacement, so time no WAR row covers already counts at replacement (0); '
              'the coverage check found a data bug instead: 2020 snap counts list two spots (C/G, G/T, G/C, WR/R, FB/D, DE/L, DT/D), '
              'nfl_war.group_of maps none of them, so ~60 player-team seasons (3.1%% of 2020 scrimmage snaps; BAL offense 7.5 of 11 '
-             'slots) have no AV, WAR or XV row. Other seasons (2016-26): only K/P/LS unmapped (by design). Fix: map a two-spot label '
+             'slots) have no AV, WAR or ARKV row. Other seasons (2016-26): only K/P/LS unmapped (by design). Fix: map a two-spot label '
              'by its first spot. Team sides below 10.95 slots: %d (16 in 2020, TEN 2025 D 10.92)') % sum(c['under'] for c in cov.values()),
        'g5Diag': json.load(open(os.path.join(HERE, 'cfb_g5_diag.json'))),
        'f': 'skipped: pXR = pXP + an age-free sub-position constant, so the player-level age fit that failed Nov 11 is unchanged'}

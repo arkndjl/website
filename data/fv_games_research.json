@@ -1,6 +1,6 @@
 {
  "nhl": {
-  "note": "NHL rv (lineup value): returning skaters priced at the S-1 projected HPM, which has no age or development term. Young = drafted within K seasons; offset = walk-forward fit of (season rate - projected HPM) on young / young x draft grade (or -log pick). Player t: TOI-weighted paired squared error vs intercept only (negative helps). Games: tHelps > 0 helps (nhl_games gate: tune >= 1.5, held > -1)",
+  "note": "NHL rv (lineup value): returning skaters priced at the S-1 projected ARKHPM, which has no age or development term. Young = drafted within K seasons; offset = walk-forward fit of (season rate - projected ARKHPM) on young / young x draft grade (or -log pick). Player t: TOI-weighted paired squared error vs intercept only (negative helps). Games: tHelps > 0 helps (nhl_games gate: tune >= 1.5, held > -1)",
   "players": {
    "K3 young": {
     "2013_20": {

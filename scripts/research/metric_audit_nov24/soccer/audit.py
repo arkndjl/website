@@ -69,7 +69,7 @@ def load(S):
     val = {}
     E = {p: a['e'] for p, a in P.items()}
     val['GAR'] = {p: a['gar'] / a['e'] for p, a in P.items()}
-    val['SV/SVAR'] = {p: a['svar'] / a['e'] for p, a in P.items()}
+    val['ARKSV/ARKSVAR'] = {p: a['svar'] / a['e'] for p, a in P.items()}
     val['aGAR/90'] = {p: val['GAR'][p] - .0032 * (age[p] - 21) for p in P if p in age}
     val['p/90'] = {p: a['pg90'] / a['e'] for p, a in P.items()}
     val['xMV'] = {p: a['xmv'] for p, a in P.items() if a.get('xmv_')}
@@ -82,7 +82,7 @@ def load(S):
     tot = {k: {p: a[k] for p, a in P.items() if a.get(k + '_')} for k in ('pj', 'p3')}
     tot['gar'] = {p: a['gar'] for p, a in P.items()}; tot['svar'] = {p: a['svar'] for p, a in P.items()}
     return {'parts': parts, 'team': team, 'cg': cg, 'grp': pos, 'val': val, 'E': E, 'tot': tot, 'age': age,
-            'gar90': val['GAR'], 'sv90': val['SV/SVAR'], 'nfm': len(fm)}
+            'gar90': val['GAR'], 'sv90': val['ARKSV/ARKSVAR'], 'nfm': len(fm)}
 
 
 D = {S: load(S) for S in SEASONS}
@@ -157,7 +157,7 @@ def score(name, getv, seasons=SEASONS, pairs=PAIRS):
 
 
 OUT = {'metrics': {}}
-for m in ['GAR', 'SV/SVAR', 'aGAR/90', 'p/90', 'xMV', 'TM value', 'G+A/90', 'npxG+xA/90', 'xGChain/90', 'on xGD/90']:
+for m in ['GAR', 'ARKSV/ARKSVAR', 'aGAR/90', 'p/90', 'xMV', 'TM value', 'G+A/90', 'npxG+xA/90', 'xGChain/90', 'on xGD/90']:
     OUT['metrics'][m] = score(m, lambda S, m=m: D[S]['val'][m])
 fs = [S for S in SEASONS if 'FotMob rating' in D[S]['val']]
 OUT['metrics']['FotMob rating'] = score('FotMob rating', lambda S: D[S]['val']['FotMob rating'], fs, fs[:-1])
@@ -179,7 +179,7 @@ OUT['teamBaseline'] = {'predictTeam': round(team_base(PAIRS), 3), 'CI': ci(team_
                        'note': 'returning clubs only (promoted clubs have no season n GD)'}
 
 
-# totals: 1Y, 3Y vs GAR / SVAR total in the same roster-sum form
+# totals: 1Y, 3Y vs GAR / ARKSVAR total in the same roster-sum form
 def roster_rows(n, tv):
     e1 = D[n + 1]['E']; s = defaultdict(float)
     for pid, t, x in D[n + 1]['parts']: s[t] += tv.get(pid, 0.0) * x / e1[pid]
@@ -199,7 +199,7 @@ def gar_ahead(n, k):
 
 
 TOT = {}
-for nm, key in (('1Y (pj)', 'pj'), ('GAR total', 'gar'), ('SVAR total', 'svar')):
+for nm, key in (('1Y (pj)', 'pj'), ('GAR total', 'gar'), ('ARKSVAR total', 'svar')):
     kp = [n for n in PAIRS if D[n]['tot'][key]]
     pr = {n: roster_rows(n, D[n]['tot'][key]) for n in kp}
     pl = {n: [(D[n]['tot'][key][p], v, 1.0) for p, v in D[n + 1]['tot']['gar'].items() if p in D[n]['tot'][key]] for n in kp}
@@ -237,7 +237,7 @@ def marcel(S, src, w, kmul, mu):
 
 
 def sv_mu(S):
-    """SV a 90 mean of regulars (900+ min) by position, seasons <= S"""
+    """ARKSV a 90 mean of regulars (900+ min) by position, seasons <= S"""
     a = defaultdict(lambda: [0.0, 0.0])
     for s in SEASONS:
         if s > S: continue
@@ -276,7 +276,7 @@ def agev(n, g):
     return {p: v + cy * min(A.get(p, 27) - 25, 0) + co * max(A.get(p, 27) - 29, 0) for p, v in ctrl[n].items()}
 
 
-CAND = {'P1 pSV/90': (lambda n, g: marcel(n, 'svar', g[0], g[1], svmu[n]), GRID),
+CAND = {'P1 pARKSV/90': (lambda n, g: marcel(n, 'svar', g[0], g[1], svmu[n]), GRID),
         'P2 p/90 retune': (lambda n, g: marcel(n, 'gar', g[0], g[1], RATE_MU), GRID),
         'P3 p/90 + age': (agev, AGE)}
 
@@ -290,7 +290,7 @@ def p4(n, g):
     return {p: v + cy * min(A.get(p, 27) - 25, 0) + co * max(A.get(p, 27) - 29, 0) for p, v in _sv[(n, w, k)].items()}
 
 
-CAND['P4 pSV/90 + age (post hoc)'] = (p4, [g + a for g in GRID for a in AGE])
+CAND['P4 pARKSV/90 + age (post hoc)'] = (p4, [g + a for g in GRID for a in AGE])
 res = {}
 base_team = pooled_r2([r for n in PAIRS for r in CR[n]]); base_pr = wr([r for n in PAIRS for r in CP[n]])
 for nm, (b, grid) in CAND.items():
@@ -313,14 +313,14 @@ for i, k in enumerate(order):
     res[k]['holmAlpha'] = round(a, 4)
     res[k]['pass'] = bool(res[k]['p'] <= a and res[k]['t'] > 0 and res[k]['guard'] and res[k]['pairsBetter'] >= 6
                           and all(res[j]['p'] <= .05 / (len(order) - order.index(j)) for j in order[:i]))
-P4 = res['P4 pSV/90 + age (post hoc)']
+P4 = res['P4 pARKSV/90 + age (post hoc)']
 P4['pass'] = bool(P4['p'] <= .05 and P4['t'] > 0 and P4['guard'] and P4['pairsBetter'] >= 6)
 # head to head (Amendment 1): per-pair team R2 of P4 minus each single passing candidate
 def _pp(nm):
     b, grid = CAND[nm]; R, *_ = lopo(b, grid); return np.array([pooled_r2(R[n]) for n in PAIRS])
 H = {nm: _pp(nm) for nm in CAND}
-for nm in ('P1 pSV/90', 'P3 p/90 + age', 'P2 p/90 retune'):
-    d = H['P4 pSV/90 + age (post hoc)'] - H[nm]
+for nm in ('P1 pARKSV/90', 'P3 p/90 + age', 'P2 p/90 retune'):
+    d = H['P4 pARKSV/90 + age (post hoc)'] - H[nm]
     P4['vs ' + nm] = {'meanPairGain': round(float(d.mean()), 4), 't': round(float(d.mean() / (d.std(ddof=1) / np.sqrt(len(d)))), 2), 'pairsBetter': int((d > 0).sum())}
 print('P4 head to head', {k: v for k, v in P4.items() if k.startswith('vs')}, flush=True)
 OUT['candidates'] = res

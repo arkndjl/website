@@ -1,5 +1,5 @@
 {{- /* CFB QB leaderboard (data/cfb_qb.json, scripts/cfb_qb.py): the board's QBs with 50+ pass attempts this season,
-       ranked by XV (the board's XV, read from static/data/cfb-all.json by name + school; a QB with none ranks on WAA after
+       ranked by ARKV (the board's ARKV, read from static/data/cfb-all.json by name + school; a QB with none ranks on WAA after
        them), with ESPN's season line. The WAR leaders tab holds everyone else. */ -}}
 {{- with site.Data.cfb_qb -}}
 {{- $xv := dict -}}
@@ -11,11 +11,11 @@
 {{- $rows := slice -}}
 {{- range .rows }}{{ $x := index $xv (printf "%s|%s" .n .t) }}{{ $rows = $rows | append (merge . (dict "xv" $x "_k" (cond (ne $x nil) (add 100 (float $x)) (float (.waa | default -99))))) }}{{ end -}}
 {{- $rows = sort $rows "_k" "desc" -}}
-{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "QBs") "filter" "Div,Conf,Class" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,QB,XV,School,Class,WAA,WAR,FV,ANY/A,Eff" "gfxDate" (printf "updated %s" (lower ((time .asof).Format "Jan 2, 2006"))) "gfxMax" "25") -}}
+{{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "QBs") "filter" "Div,Conf,Class" "rerank" true "tab" ($.Get "tab") "gfxCols" "RK,QB,ARKV,School,Class,WAA,WAR,FV,ANY/A,Eff" "gfxDate" (printf "updated %s" (lower ((time .asof).Format "Jan 2, 2006"))) "gfxMax" "25") -}}
 <table class="cfb__table">
   <thead><tr>
-    <th title="rank by XV within the filters">RK</th><th>QB</th>
-    <th title="XV = WAR with quality measured by the parts of the stat line that track winning: PFN score plus completion %, yds an attempt, INT rate, rush yds (12-game pace; WAR leaders board). Held out, team XV tracks margin better than WAR's quality">XV</th>
+    <th title="rank by ARKV within the filters">RK</th><th>QB</th>
+    <th title="ARKV = WAR with quality measured by the parts of the stat line that track winning: PFN score plus completion %, yds an attempt, INT rate, rush yds (12-game pace; WAR leaders board). Held out, team ARKV tracks margin better than WAR's quality">ARKV</th>
     <th>School</th><th>Conf</th><th>Div</th><th>Class</th>
     <th title="games played">G</th>
     <th title="pass attempts">Att</th>

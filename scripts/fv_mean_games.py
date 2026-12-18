@@ -449,7 +449,7 @@ def nba():
     """the college basketball board's preseason grade for the draft season (static/data/cbb-past.json, out of fold
     before 2017), at the mean (fvx) and as the grade (fvg), on top of the shipped rookie prior (a + b ln(pick) +
     final college BPM, college draftees; scripts/nba_prior_research.py). With ln(pick) in the fit, the FV term is FV's
-    residual to slot. Walk-forward by rookie class, scored on rookie-season XPM weighted by minutes."""
+    residual to slot. Walk-forward by rookie class, scored on rookie-season ARKPM weighted by minutes."""
     import nba_games as N
     import nba_prior_research as R
     rows = [r for r in R.rookie_rows() if not r['intl']]

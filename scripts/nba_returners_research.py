@@ -5,7 +5,7 @@
     python3 scripts/nba_returners_research.py           # player level -> data/nba_returners_research.json (numpy)
     python3 scripts/nba_returners_research.py --games   # game level (walk-forward, as nba_roster_research.py)
 
-The game model's prior for a player (nba_games.values) is last season's XPM plus the season before at half weight,
+The game model's prior for a player (nba_games.values) is last season's ARKPM plus the season before at half weight,
 minutes-weighted and shrunk toward -1 with 600 minutes. A player who missed last season keeps only the older season
 at half weight, so a +4.7 Haliburton enters 2026-27 at +2.8, and two lost seasons make anyone a newcomer.
 
@@ -16,7 +16,7 @@ Returner: under RL minutes last season (1,000 shipped; RL=300/500/800 env to com
     +age     plus the aging curve (nba_games.aging_curve, fit on earlier pairs) summed over each year since his last
              healthy season
     +disc    plus a return discount: the minutes-weighted mean residual of returners in earlier seasons only
-Scored on the return season's XPM, weighted by its minutes; 2013-21 for selection, 2022-26 held out. Minutes:
+Scored on the return season's ARKPM, weighted by its minutes; 2013-21 for selection, 2022-26 held out. Minutes:
 return-season minutes a game against the last healthy season's, next to every other player's change at the same
 minutes (the game model carries a player's role minutes over a lost season unchanged).
 """
@@ -35,7 +35,7 @@ RL, HEALTHY = int(os.environ.get("RL", 1000)), 1000
 
 
 def xfile(S):
-    fn = os.path.join(N.XPM, f'{S}.json')
+    fn = os.path.join(N.ARKPM, f'{S}.json')
     if not os.path.exists(fn):
         return {}
     return {p['id']: p for p in json.load(open(fn))['players'] if p.get('xpm') is not None and not p.get('pr')}

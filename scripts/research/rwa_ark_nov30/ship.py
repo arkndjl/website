@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""What the page reads after the RWA change (Nov 30 2026): the settings, the preview's RWA slope carried to the new
+"""What the page reads after the ARKRWA change (Nov 30 2026): the settings, the preview's ARKRWA slope carried to the new
 gaps, and the Bo3 series shrink refit on them. Rerun after the league archive is pulled again.
     python3 scripts/research/rwa_ark_nov30/ship.py   -> data/esea_rwa_fit.json (params, unc, slope), data/esea_game_research.json
                                                        (temperature.bo3.c_now), data/rwa_ark_research.json "ship"
@@ -70,7 +70,7 @@ def main():
     G = json.load(open(GAME))
     if 0.2 < c <= 1:
         G['temperature']['bo3']['c_now'] = round(c, 3)
-        G['temperature']['bo3']['c_now_from'] = 'scripts/research/rwa_ark_nov30/ship.py: refit on the Nov 30 RWA gaps (slope %s, low-sample shrink %s)' % (slope, kap)
+        G['temperature']['bo3']['c_now_from'] = 'scripts/research/rwa_ark_nov30/ship.py: refit on the Nov 30 ARKRWA gaps (slope %s, low-sample shrink %s)' % (slope, kap)
         json.dump(G, open(GAME, 'w'), indent=1)
 
 

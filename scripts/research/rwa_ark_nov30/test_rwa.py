@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Q2a of prereg.md: nine changes to RWA, each picked on TUNE and read once on HELD -> data/rwa_ark_research.json "rwa"
+"""Q2a of prereg.md: nine changes to ARKRWA, each picked on TUNE and read once on HELD -> data/rwa_ark_research.json "rwa"
     python3 scripts/research/rwa_ark_nov30/test_rwa.py            # ~4 min
     python3 scripts/research/rwa_ark_nov30/test_rwa.py --stack    # then stack the passing ones"""
 import json

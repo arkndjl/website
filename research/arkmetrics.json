@@ -195,12 +195,12 @@
    "rows": [
     {
      "c": "season_total",
-     "pick": "XV",
-     "g": "XV",
+     "pick": "ARKV",
+     "g": "ARKV",
      "also": [
       "College WAR",
       "WAA",
-      "SVAR"
+      "ARKSVAR"
      ],
      "test": "team results from summed value, same season, held out",
      "src": "scripts/research/metric_audit_nov24/cfb/player.json:candidates.D3_xv.cand",
@@ -212,33 +212,33 @@
     },
     {
      "c": "season_rate",
-     "pick": "SV",
-     "g": "SV (CFB QBs, skill players)",
+     "pick": "ARKSV",
+     "g": "ARKSV (CFB QBs, skill players)",
      "also": [
-      "XV",
+      "ARKV",
       "Stat+"
      ],
-     "test": "team offense from QB SV, same season, held out",
+     "test": "team offense from QB ARKSV, same season, held out",
      "src": "scripts/research/metric_audit_nov24/cfb/qb_team.json:qb.sv60.describeOOS",
      "u": "R²",
      "where": [
-      "college-football#QB SV",
+      "college-football#QB ARKSV",
       "college-football#skill players"
      ]
     },
     {
      "c": "side_off",
-     "pick": "SV",
-     "g": "SV (CFB QBs, skill players)",
+     "pick": "ARKSV",
+     "g": "ARKSV (CFB QBs, skill players)",
      "where": [
-      "college-football#QB SV",
+      "college-football#QB ARKSV",
       "college-football#skill players"
      ]
     },
     {
      "c": "side_def",
-     "pick": "XV",
-     "g": "XV",
+     "pick": "ARKV",
+     "g": "ARKV",
      "where": [
       "college-football#WAR leaders"
      ]
@@ -255,8 +255,8 @@
      "pick": "Yds+",
      "g": "ANY/A+ / TAY/P+ / AY+",
      "also": [
-      "SV",
-      "SVAR"
+      "ARKSV",
+      "ARKSVAR"
      ],
      "where": [
       "college-football#all-time players"
@@ -269,7 +269,7 @@
      "also": [
       "WAR",
       "Stat+",
-      "SV"
+      "ARKSV"
      ],
      "where": [
       "college-football#true freshmen"
@@ -280,7 +280,7 @@
      "pick": "College WAR",
      "g": "College WAR",
      "also": [
-      "XV",
+      "ARKV",
       "Stat+"
      ],
      "test": "next season's team SRS from returning value, held out",
@@ -294,26 +294,26 @@
     },
     {
      "c": "next_season_qb",
-     "pick": "pSV/60",
-     "g": "SV (CFB QBs, skill players)",
+     "pick": "pARKSV/60",
+     "g": "ARKSV (CFB QBs, skill players)",
      "also": [
       "Stat+"
      ],
-     "test": "next season's SV a 60",
+     "test": "next season's ARKSV a 60",
      "src": "scripts/research/port_nov23/football/res_cfb_psv.json:wmse.marcel",
      "u": "MSE",
      "where": [
-      "college-football#QB SV"
+      "college-football#QB ARKSV"
      ]
     },
     {
      "c": "next_season_rb",
-     "pick": "pSV/60",
-     "g": "SV (CFB QBs, skill players)",
+     "pick": "pARKSV/60",
+     "g": "ARKSV (CFB QBs, skill players)",
      "also": [
       "Stat+"
      ],
-     "test": "next season's rushing SV a 60",
+     "test": "next season's rushing ARKSV a 60",
      "src": "scripts/research/arkmetrics_dec17/cfb/results.json:rb_psv.psv",
      "u": "MSE",
      "where": [
@@ -360,7 +360,7 @@
      "p": "voter models",
      "g": "Award odds",
      "also": [
-      "SVAR"
+      "ARKSVAR"
      ],
      "where": [
       "college-football#awards"
@@ -382,8 +382,8 @@
     },
     {
      "c": "team_resume",
-     "pick": "WAB",
-     "g": "WAB (CFB)",
+     "pick": "ARK WAB",
+     "g": "ARK WAB (CFB)",
      "also": [
       "record",
       "CFP / AP rank"
@@ -460,29 +460,29 @@
      "page": "college-football",
      "tab": "WAR leaders",
      "k": "D",
-     "sort": "XV",
-     "lead": "XV"
+     "sort": "ARKV",
+     "lead": "ARKV"
     },
     {
      "page": "college-football",
      "tab": "QBs",
      "k": "D",
-     "sort": "XV",
-     "lead": "XV"
+     "sort": "ARKV",
+     "lead": "ARKV"
     },
     {
      "page": "college-football",
-     "tab": "QB SV",
+     "tab": "QB ARKSV",
      "k": "D",
-     "sort": "SV",
-     "lead": "SV"
+     "sort": "ARKSV",
+     "lead": "ARKSV"
     },
     {
      "page": "college-football",
      "tab": "skill players",
      "k": "D",
-     "sort": "SV",
-     "lead": "SV"
+     "sort": "ARKSV",
+     "lead": "ARKSV"
     },
     {
      "page": "college-football",
@@ -524,14 +524,14 @@
      "tab": "conviction awards",
      "k": "D",
      "sort": "P(lead)",
-     "lead": "P(lead) on SVAR"
+     "lead": "P(lead) on ARKSVAR"
     },
     {
      "page": "college-football",
      "tab": "charts",
      "k": "D P",
-     "sort": "FV / SV default",
-     "lead": "FV, SV"
+     "sort": "FV / ARKSV default",
+     "lead": "FV, ARKSV"
     },
     {
      "page": "college-football",
@@ -625,8 +625,8 @@
    "rows": [
     {
      "c": "season_total",
-     "pick": "XV",
-     "g": "XV",
+     "pick": "ARKV",
+     "g": "ARKV",
      "also": [
       "WAR",
       "WAA"
@@ -641,11 +641,11 @@
     },
     {
      "c": "season_rate",
-     "pick": "XV/60",
+     "pick": "ARKV/60",
      "g": "rXP/60 / pXP/60 (NFL)",
      "also": [
       "rXP/60",
-      "XV/17"
+      "ARKV/17"
      ],
      "test": "the weeks left from the weeks played, qualified players",
      "src": "scripts/research/arkmetrics_dec17/nfl/results.json:tests.D1.after",
@@ -657,10 +657,10 @@
     },
     {
      "c": "side_off",
-     "pick": "XV",
-     "g": "XV",
+     "pick": "ARKV",
+     "g": "ARKV",
      "also": [
-      "SV"
+      "ARKSV"
      ],
      "test": "points scored from the offense's summed value, same season, held out",
      "src": "scripts/research/metric_audit_nov24/nfl/results.json:offense.xv.describe.heldR2",
@@ -672,10 +672,10 @@
     },
     {
      "c": "side_def",
-     "pick": "XV",
-     "g": "XV",
+     "pick": "ARKV",
+     "g": "ARKV",
      "also": [
-      "SV"
+      "ARKSV"
      ],
      "test": "points allowed from the defense's summed value, same season, held out",
      "src": "scripts/research/metric_audit_nov24/nfl/results.json:byGroup.defense.xv.describeHeld",
@@ -706,11 +706,11 @@
     },
     {
      "c": "rookies_now",
-     "pick": "XV",
-     "g": "XV",
+     "pick": "ARKV",
+     "g": "ARKV",
      "also": [
-      "SV",
-      "XV/60"
+      "ARKSV",
+      "ARKV/60"
      ],
      "test": "team margin from summed value, same season, held out",
      "src": "scripts/research/metric_audit_nov24/nfl/results.json:metrics.xv.describe.heldR2",
@@ -780,7 +780,7 @@
     {
      "c": "overall",
      "pick": "OVR",
-     "g": "OVR (overall)",
+     "g": "ARK OVR (overall)",
      "also": [
       "pXP/60"
      ],
@@ -807,7 +807,7 @@
      "pick": "voter models",
      "g": "Award odds",
      "also": [
-      "SVAR"
+      "ARKSVAR"
      ],
      "where": [
       "nfl#predictive awards",
@@ -890,8 +890,8 @@
      "page": "nfl",
      "tab": "WAR leaders",
      "k": "D",
-     "sort": "XV",
-     "lead": "XV"
+     "sort": "ARKV",
+     "lead": "ARKV"
     },
     {
      "page": "nfl",
@@ -904,22 +904,22 @@
      "page": "nfl",
      "tab": "QBs",
      "k": "D",
-     "sort": "SV",
-     "lead": "SV"
+     "sort": "ARKSV",
+     "lead": "ARKSV"
     },
     {
      "page": "nfl",
      "tab": "skill players",
      "k": "D",
-     "sort": "SV",
-     "lead": "SV"
+     "sort": "ARKSV",
+     "lead": "ARKSV"
     },
     {
      "page": "nfl",
      "tab": "defenders",
      "k": "D",
-     "sort": "SV",
-     "lead": "SV"
+     "sort": "ARKSV",
+     "lead": "ARKSV"
     },
     {
      "page": "nfl",
@@ -960,8 +960,8 @@
      "page": "nfl",
      "tab": "rookies",
      "k": "D",
-     "sort": "XV",
-     "lead": "XV"
+     "sort": "ARKV",
+     "lead": "ARKV"
     },
     {
      "page": "nfl",
@@ -974,15 +974,15 @@
      "page": "nfl",
      "tab": "conviction awards",
      "k": "D",
-     "sort": "SVAR pace",
-     "lead": "SVAR"
+     "sort": "ARKSVAR pace",
+     "lead": "ARKSVAR"
     },
     {
      "page": "nfl",
      "tab": "charts",
      "k": "D P",
      "sort": "",
-     "lead": "WAR, SV"
+     "lead": "WAR, ARKSV"
     },
     {
      "page": "nfl",
@@ -1044,7 +1044,7 @@
      "page": "nfl",
      "tab": "all-time players / all-time",
      "k": "D",
-     "sort": "SVAR / Rtg+",
+     "sort": "ARKSVAR / Rtg+",
      "lead": "season value, era-adjusted"
     }
    ]
@@ -1055,55 +1055,55 @@
    "rows": [
     {
      "c": "season_total",
-     "pick": "VORX",
-     "g": "CBB VORX / WAA",
+     "pick": "VORA",
+     "g": "CBB VORA / WAA",
      "also": [
       "WAA"
      ],
-     "test": "team wins from team VORX, a season held out",
+     "test": "team wins from team VORA, a season held out",
      "src": "scripts/research/metric_audit_nov24/cbb/war_check.json:gbpm.heldRMSE",
      "u": "RMSE",
      "where": [
-      "college-basketball#VORX/XPM leaders",
+      "college-basketball#VORA/ARKPM leaders",
       "college-basketball#all-time players"
      ]
     },
     {
      "c": "season_rate",
-     "pick": "XPM",
-     "g": "rXPM (CBB)",
+     "pick": "ARKPM",
+     "g": "rARKPM (CBB)",
      "also": [
       "Stat+"
      ],
      "test": "team net rating in the games he sat out",
-     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.net.XPM (BPM split)",
+     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.net.ARKPM (BPM split)",
      "u": "R²",
      "where": [
-      "college-basketball#VORX/XPM leaders",
+      "college-basketball#VORA/ARKPM leaders",
       "college-basketball#stats"
      ]
     },
     {
      "c": "side_off",
-     "pick": "O-XPM",
-     "g": "O-XPM (CBB)",
+     "pick": "O-ARKPM",
+     "g": "O-ARKPM (CBB)",
      "test": "team offense in the games he sat out",
-     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.offense.O-XPM (O-BPM split)",
+     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.offense.O-ARKPM (O-BPM split)",
      "u": "R²",
      "where": [
-      "college-basketball#VORX/XPM leaders",
+      "college-basketball#VORA/ARKPM leaders",
       "college-basketball#stats"
      ]
     },
     {
      "c": "side_def",
-     "pick": "D-XPM",
-     "g": "D-XPM (CBB)",
+     "pick": "D-ARKPM",
+     "g": "D-ARKPM (CBB)",
      "test": "team defense in the games he sat out",
-     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.defense.D-XPM (D-BPM split)",
+     "src": "scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.defense.D-ARKPM (D-BPM split)",
      "u": "R²",
      "where": [
-      "college-basketball#VORX/XPM leaders",
+      "college-basketball#VORA/ARKPM leaders",
       "college-basketball#stats"
      ]
     },
@@ -1123,9 +1123,9 @@
     },
     {
      "c": "career",
-     "pick": "VORX",
-     "g": "CBB VORX / WAA",
-     "test": "team wins from team VORX, a season held out",
+     "pick": "VORA",
+     "g": "CBB VORA / WAA",
+     "test": "team wins from team VORA, a season held out",
      "src": "scripts/research/metric_audit_nov24/cbb/war_check.json:gbpm.heldRMSE",
      "u": "RMSE",
      "where": [
@@ -1134,10 +1134,10 @@
     },
     {
      "c": "rookies_now",
-     "pick": "XPM over x",
+     "pick": "ARKPM over x",
      "g": "Standouts (CBB)",
      "also": [
-      "XPM",
+      "ARKPM",
       "FV"
      ],
      "where": [
@@ -1147,10 +1147,10 @@
     },
     {
      "c": "next_game",
-     "pick": "pXPM",
-     "g": "pXPM (CBB)",
+     "pick": "pARKPM",
+     "g": "pARKPM (CBB)",
      "also": [
-      "xXPM for newcomers"
+      "xARKPM for newcomers"
      ],
      "test": "his game BPM over the rest of the season",
      "src": "scripts/research/ctx_nov27/cbb/r1.json:mse_cand",
@@ -1158,24 +1158,24 @@
     },
     {
      "c": "next_season",
-     "pick": "pXPM",
-     "g": "pXPM (CBB)",
+     "pick": "pARKPM",
+     "g": "pARKPM (CBB)",
      "also": [
-      "xXPM",
+      "xARKPM",
       "Next"
      ],
      "test": "next season's team rating from returners, walk forward",
      "src": "data/cbb_xpm_research.json:pxpm2.teamR2",
      "u": "R²",
      "where": [
-      "college-basketball#pXPM",
+      "college-basketball#pARKPM",
       "college-basketball#portal",
       "college-basketball#board"
      ]
     },
     {
      "c": "multi_year",
-     "pick": "roster chain on pXPM",
+     "pick": "roster chain on pARKPM",
      "p": "roster chain",
      "g": "team builder",
      "test": "one season out",
@@ -1191,7 +1191,7 @@
      "g": "CBB FV model",
      "also": [
       "NBA%",
-      "xXPM"
+      "xARKPM"
      ],
      "where": [
       "college-basketball#board",
@@ -1201,7 +1201,7 @@
     },
     {
      "c": "depth",
-     "pick": "pXPM",
+     "pick": "pARKPM",
      "g": "Backup watch / xGap",
      "where": [
       "college-basketball#depth chart",
@@ -1210,7 +1210,7 @@
     },
     {
      "c": "award_odds",
-     "pick": "voter models, the games left on pXPM",
+     "pick": "voter models, the games left on pARKPM",
      "p": "voter models",
      "g": "Award odds",
      "test": "his game BPM over the games left",
@@ -1233,7 +1233,7 @@
     },
     {
      "c": "team_resume",
-     "pick": "WAB",
+     "pick": "ARK WAB",
      "g": "NCAA tournament odds",
      "also": [
       "Rec",
@@ -1309,7 +1309,7 @@
     },
     {
      "c": "team_returning",
-     "pick": "Ret+In VORX",
+     "pick": "Ret+In VORA",
      "g": "Returning / talent (CBB)",
      "also": [
       "Net",
@@ -1340,31 +1340,31 @@
     },
     {
      "page": "college-basketball",
-     "tab": "leaders > VORX/XPM leaders",
+     "tab": "leaders > VORA/ARKPM leaders",
      "k": "D",
-     "sort": "XPM (qualified) / VORX (any minutes)",
-     "lead": "XPM, O-XPM, D-XPM, VORX"
+     "sort": "ARKPM (qualified) / VORA (any minutes)",
+     "lead": "ARKPM, O-ARKPM, D-ARKPM, VORA"
     },
     {
      "page": "college-basketball",
-     "tab": "leaders > pXPM",
+     "tab": "leaders > pARKPM",
      "k": "P",
-     "sort": "pXPM",
-     "lead": "pXPM"
+     "sort": "pARKPM",
+     "lead": "pARKPM"
     },
     {
      "page": "college-basketball",
      "tab": "leaders > stats",
      "k": "D",
-     "sort": "XPM",
-     "lead": "XPM"
+     "sort": "ARKPM",
+     "lead": "ARKPM"
     },
     {
      "page": "college-basketball",
      "tab": "standouts",
      "k": "D",
-     "sort": "XPM over x",
-     "lead": "XPM over x"
+     "sort": "ARKPM over x",
+     "lead": "ARKPM over x"
     },
     {
      "page": "college-basketball",
@@ -1392,21 +1392,21 @@
      "tab": "awards > conviction",
      "k": "D",
      "sort": "season value",
-     "lead": "XPM / VORX season only"
+     "lead": "ARKPM / VORA season only"
     },
     {
      "page": "college-basketball",
      "tab": "charts",
      "k": "D P",
-     "sort": "XPM with pXPM dashed",
-     "lead": "XPM"
+     "sort": "ARKPM with pARKPM dashed",
+     "lead": "ARKPM"
     },
     {
      "page": "college-basketball",
      "tab": "depth chart / backup watch",
      "k": "P",
      "sort": "depth order / xGap",
-     "lead": "pXPM grade"
+     "lead": "pARKPM grade"
     },
     {
      "page": "college-basketball",
@@ -1419,8 +1419,8 @@
      "page": "college-basketball",
      "tab": "returning",
      "k": "P",
-     "sort": "Ret+In VORX",
-     "lead": "Ret+In VORX"
+     "sort": "Ret+In VORA",
+     "lead": "Ret+In VORA"
     },
     {
      "page": "college-basketball",
@@ -1468,15 +1468,15 @@
      "page": "college-basketball",
      "tab": "portal",
      "k": "P",
-     "sort": "pXPM",
-     "lead": "pXPM"
+     "sort": "pARKPM",
+     "lead": "pARKPM"
     },
     {
      "page": "college-basketball",
      "tab": "team builder",
      "k": "P",
      "sort": "next-season strength",
-     "lead": "pXPM"
+     "lead": "pARKPM"
     },
     {
      "page": "college-basketball",
@@ -1503,8 +1503,8 @@
      "page": "college-basketball",
      "tab": "all-time players",
      "k": "D",
-     "sort": "VORX",
-     "lead": "VORX"
+     "sort": "VORA",
+     "lead": "VORA"
     },
     {
      "page": "college-basketball",
@@ -1528,13 +1528,13 @@
    "rows": [
     {
      "c": "season_total",
-     "pick": "VORX",
-     "g": "VORX",
+     "pick": "VORA",
+     "g": "VORA",
      "also": [
-      "XPM"
+      "ARKPM"
      ],
      "test": "team win % from summed value, same season",
-     "src": "data/nba_vorx_research.json:metrics.rXPM.same.r2",
+     "src": "data/nba_vorx_research.json:metrics.rARKPM.same.r2",
      "u": "R²",
      "where": [
       "nba#leaders",
@@ -1545,14 +1545,14 @@
     },
     {
      "c": "season_rate",
-     "pick": "XPM",
-     "g": "XPM",
+     "pick": "ARKPM",
+     "g": "ARKPM",
      "also": [
-      "O-XPM",
-      "D-XPM"
+      "O-ARKPM",
+      "D-ARKPM"
      ],
      "test": "next season's team net rating",
-     "src": "data/nba_rxpm_research.json:metrics.rXPM (team-adjusted).predict",
+     "src": "data/nba_rxpm_research.json:metrics.rARKPM (team-adjusted).predict",
      "u": "R²",
      "where": [
       "nba#leaders",
@@ -1561,10 +1561,10 @@
     },
     {
      "c": "side_off",
-     "pick": "O-XPM",
-     "g": "O-XPM (NBA)",
+     "pick": "O-ARKPM",
+     "g": "O-ARKPM (NBA)",
      "test": "next season's team offense",
-     "src": "data/nba_side_research.json:sides.o.metrics.O-XPM.team",
+     "src": "data/nba_side_research.json:sides.o.metrics.O-ARKPM.team",
      "u": "R²",
      "where": [
       "nba#leaders"
@@ -1572,13 +1572,13 @@
     },
     {
      "c": "side_def",
-     "pick": "D-XPM",
-     "g": "D-XPM (NBA)",
+     "pick": "D-ARKPM",
+     "g": "D-ARKPM (NBA)",
      "also": [
       "MD / PAOE"
      ],
      "test": "next season's team defense",
-     "src": "data/nba_side_research.json:sides.d.metrics.D-XPM.team",
+     "src": "data/nba_side_research.json:sides.d.metrics.D-ARKPM.team",
      "u": "R²",
      "where": [
       "nba#leaders",
@@ -1594,13 +1594,13 @@
     },
     {
      "c": "career",
-     "pick": "VORX",
-     "g": "VORX",
+     "pick": "VORA",
+     "g": "VORA",
      "also": [
-      "XPM"
+      "ARKPM"
      ],
      "test": "team win % from summed value, same season",
-     "src": "data/nba_vorx_research.json:metrics.rXPM.same.r2",
+     "src": "data/nba_vorx_research.json:metrics.rARKPM.same.r2",
      "u": "R²",
      "where": [
       "nba#peak-seasons",
@@ -1609,12 +1609,12 @@
     },
     {
      "c": "rookies_now",
-     "pick": "VORX",
-     "g": "VORX",
+     "pick": "VORA",
+     "g": "VORA",
      "also": [
-      "XPM"
+      "ARKPM"
      ],
-     "test": "rookies, rank against the next three seasons' VORX",
+     "test": "rookies, rank against the next three seasons' VORA",
      "src": "data/nba_rookie_measure_research.json:targets.fv.vorx.all.rho",
      "u": "rank r",
      "where": [
@@ -1624,9 +1624,9 @@
     {
      "c": "next_game",
      "pick": "Proj",
-     "g": "XPM (proj)",
+     "g": "ARKPM (proj)",
      "also": [
-      "pXPM"
+      "pARKPM"
      ],
      "test": "cover of the 80% range",
      "src": "data/nba_proj_fit.json:vet.cover80",
@@ -1639,13 +1639,13 @@
     },
     {
      "c": "next_season",
-     "pick": "pXPM",
-     "g": "pXPM (predictive XPM)",
+     "pick": "pARKPM",
+     "g": "pARKPM (predictive ARKPM)",
      "also": [
       "1Y",
       "OVR"
      ],
-     "test": "next season's XPM",
+     "test": "next season's ARKPM",
      "src": "scripts/research/arkmetrics_dec17/nba/results.json:harness.pxpm_rebuilt.rmse",
      "u": "RMSE",
      "where": [
@@ -1657,7 +1657,7 @@
     {
      "c": "multi_year",
      "pick": "3Y",
-     "g": "1Y / 3Y XPM",
+     "g": "1Y / 3Y ARKPM",
      "also": [
       "xAAV",
       "Surplus"
@@ -1674,9 +1674,9 @@
     {
      "c": "overall",
      "pick": "OVR",
-     "g": "OVR (overall)",
+     "g": "ARK OVR (overall)",
      "also": [
-      "pXPM"
+      "pARKPM"
      ],
      "test": "next season's value",
      "src": "scripts/research/dxpm_nov30/ovr_refit.json:live.r",
@@ -1688,11 +1688,11 @@
     {
      "c": "prospect",
      "pick": "3Y",
-     "g": "1Y / 3Y XPM",
+     "g": "1Y / 3Y ARKPM",
      "also": [
-      "aXPM"
+      "aARKPM"
      ],
-     "test": "qualified rookies, rank against the next three seasons' VORX",
+     "test": "qualified rookies, rank against the next three seasons' VORA",
      "src": "data/nba_rookie_measure_research.json:targets.fv.r3.qual.rho",
      "u": "rank r",
      "where": [
@@ -1701,13 +1701,13 @@
     },
     {
      "c": "depth",
-     "pick": "pXPM",
+     "pick": "pARKPM",
      "g": "Backup watch / xGap",
      "also": [
       "xGap",
       "OVR"
      ],
-     "test": "next season's XPM",
+     "test": "next season's ARKPM",
      "src": "scripts/research/arkmetrics_dec17/nba/results.json:carried.depth_grade_pxpm.after",
      "u": "RMSE",
      "where": [
@@ -1717,10 +1717,10 @@
     },
     {
      "c": "award_odds",
-     "pick": "voter models, the games left on pXPM",
+     "pick": "voter models, the games left on pARKPM",
      "p": "voter models",
      "g": "Award odds",
-     "test": "XPM over the rest of the season",
+     "test": "ARKPM over the rest of the season",
      "src": "scripts/research/arkmetrics_dec17/nba/results.json:carried.award_left_rate_pxpm.after",
      "u": "RMSE",
      "where": [
@@ -1748,7 +1748,7 @@
      "pick": "record and net rating",
      "g": "NBA rating",
      "also": [
-      "team VORX"
+      "team VORA"
      ],
      "test": "the next game's margin from standings rank",
      "src": "data/rank_vs_public_research.json:nba.tables.lined.all.standings.mae",
@@ -1805,7 +1805,7 @@
     {
      "c": "team_future",
      "pick": "team OVR",
-     "g": "OVR (overall)",
+     "g": "ARK OVR (overall)",
      "also": [
       "team builder verdict"
      ],
@@ -1821,10 +1821,10 @@
    "boards": [
     {
      "page": "nba",
-     "tab": "VORX/XPM leaders",
+     "tab": "VORA/ARKPM leaders",
      "k": "D",
-     "sort": "XPM on the qualified default, VORX under 1,000 MP",
-     "lead": "the ranked number (VORX or XPM), then XPM, O-XPM, D-XPM, pXPM, Proj, 3Y, OVR"
+     "sort": "ARKPM on the qualified default, VORA under 1,000 MP",
+     "lead": "the ranked number (VORA or ARKPM), then ARKPM, O-ARKPM, D-ARKPM, pARKPM, Proj, 3Y, OVR"
     },
     {
      "page": "nba",
@@ -1838,35 +1838,35 @@
      "tab": "overall",
      "k": "P",
      "sort": "OVR",
-     "lead": "OVR, then pXPM and the OVR inputs"
+     "lead": "OVR, then pARKPM and the OVR inputs"
     },
     {
      "page": "nba",
      "tab": "projections",
      "k": "P",
-     "sort": "P50 VORX",
+     "sort": "P50 VORA",
      "lead": "percentile projections"
     },
     {
      "page": "nba",
      "tab": "rookies",
      "k": "D",
-     "sort": "VORX (XPM on the qualified view)",
-     "lead": "VORX, XPM, then pXPM, 3Y, aXPM, Proj"
+     "sort": "VORA (ARKPM on the qualified view)",
+     "lead": "VORA, ARKPM, then pARKPM, 3Y, aARKPM, Proj"
     },
     {
      "page": "nba",
      "tab": "next up",
      "k": "P",
      "sort": "EDGE",
-     "lead": "EDGE, BO%, signals, usage, MPG, XPM, pXPM, CEIL"
+     "lead": "EDGE, BO%, signals, usage, MPG, ARKPM, pARKPM, CEIL"
     },
     {
      "page": "nba",
      "tab": "G League",
      "k": "P",
      "sort": "the view (NBA%)",
-     "lead": "NBA%, REG%, xVORX, xXPM, OVR after the box line"
+     "lead": "NBA%, REG%, xVORA, xARKPM, OVR after the box line"
     },
     {
      "page": "nba",
@@ -1886,29 +1886,29 @@
      "page": "nba",
      "tab": "charts",
      "k": "D",
-     "sort": "career XPM with pXPM dashed; scatter age x XPM",
-     "lead": "XPM"
+     "sort": "career ARKPM with pARKPM dashed; scatter age x ARKPM",
+     "lead": "ARKPM"
     },
     {
      "page": "nba",
      "tab": "ARKLIST",
      "k": "D",
-     "sort": "XPM as played",
-     "lead": "XPM"
+     "sort": "ARKPM as played",
+     "lead": "ARKPM"
     },
     {
      "page": "nba",
      "tab": "depth chart",
      "k": "P",
      "sort": "depth order",
-     "lead": "pXPM grade"
+     "lead": "pARKPM grade"
     },
     {
      "page": "nba",
      "tab": "backup watch",
      "k": "P",
      "sort": "xGap",
-     "lead": "xGap, pXPM grades, OVR, St OVR"
+     "lead": "xGap, pARKPM grades, OVR, St OVR"
     },
     {
      "page": "nba",
@@ -1992,14 +1992,14 @@
      "tab": "contract value",
      "k": "P",
      "sort": "Contract (surplus over the deal)",
-     "lead": "Contract, Surplus, xAAV, Proj, VORX, OVR"
+     "lead": "Contract, Surplus, xAAV, Proj, VORA, OVR"
     },
     {
      "page": "nba",
      "tab": "all-time players (peak seasons, careers)",
      "k": "D",
      "sort": "era-adjusted season value",
-     "lead": "SV / SVAR, then the unadjusted number"
+     "lead": "ARKSV / ARKSVAR, then the unadjusted number"
     },
     {
      "page": "nba",
@@ -2102,9 +2102,9 @@
     },
     {
      "c": "next_game",
-     "pick": "HPM",
-     "g": "pWAR / HPM",
-     "test": "next season's team goal differential from this season's HPM",
+     "pick": "ARKHPM",
+     "g": "pWAR / ARKHPM",
+     "test": "next season's team goal differential from this season's ARKHPM",
      "src": "scripts/research/arkmetrics_dec17/nhl/results.json:key.teamR2.rawHpm",
      "u": "R²",
      "where": [
@@ -2115,7 +2115,7 @@
     {
      "c": "next_season",
      "pick": "pWAR",
-     "g": "pWAR / HPM",
+     "g": "pWAR / ARKHPM",
      "also": [
       "Marcel WAR"
      ],
@@ -2148,7 +2148,7 @@
     {
      "c": "overall",
      "pick": "OVR",
-     "g": "OVR (overall)",
+     "g": "ARK OVR (overall)",
      "test": "next season's value",
      "src": "research/ovr_research.json:shared.nhl.shared.val",
      "u": "r",
@@ -2177,7 +2177,7 @@
     },
     {
      "c": "depth",
-     "pick": "HPM",
+     "pick": "ARKHPM",
      "g": "Backup watch / xGap",
      "also": [
       "xGap",
@@ -2369,7 +2369,7 @@
      "tab": "depth chart / backup watch",
      "k": "P",
      "sort": "xGap",
-     "lead": "HPM grade"
+     "lead": "ARKHPM grade"
     },
     {
      "page": "nhl",
@@ -2456,32 +2456,32 @@
    "rows": [
     {
      "c": "season_total",
-     "pick": "SVAR",
-     "g": "SV / SVAR (soccer)",
+     "pick": "ARKSVAR",
+     "g": "ARKSV / ARKSVAR (soccer)",
      "also": [
       "GAR"
      ],
      "test": "club goal difference from summed value, same season",
-     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.SV.describe",
+     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.ARKSV.describe",
      "u": "R²",
      "where": [
-      "soccer#SVAR leaders",
+      "soccer#ARKSVAR leaders",
       "soccer#conviction awards",
       "soccer#all-time players"
      ]
     },
     {
      "c": "season_rate",
-     "pick": "SV",
-     "g": "SV / SVAR (soccer)",
+     "pick": "ARKSV",
+     "g": "ARKSV / ARKSVAR (soccer)",
      "also": [
       "GAR/90"
      ],
      "test": "club goal difference from summed value, same season",
-     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.SV.describe",
+     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.ARKSV.describe",
      "u": "R²",
      "where": [
-      "soccer#SVAR leaders",
+      "soccer#ARKSVAR leaders",
       "soccer#charts"
      ]
     },
@@ -2493,7 +2493,7 @@
      "src": "scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.attack.r2.garo",
      "u": "R²",
      "where": [
-      "soccer#SVAR leaders"
+      "soccer#ARKSVAR leaders"
      ]
     },
     {
@@ -2504,7 +2504,7 @@
      "src": "scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.defence.r2.gard",
      "u": "R²",
      "where": [
-      "soccer#SVAR leaders"
+      "soccer#ARKSVAR leaders"
      ]
     },
     {
@@ -2516,13 +2516,13 @@
     },
     {
      "c": "career",
-     "pick": "SVAR",
-     "g": "SV / SVAR (soccer)",
+     "pick": "ARKSVAR",
+     "g": "ARKSV / ARKSVAR (soccer)",
      "also": [
       "GAR"
      ],
      "test": "club goal difference from summed value, same season",
-     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.SV.describe",
+     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.ARKSV.describe",
      "u": "R²",
      "where": [
       "soccer#all-time players"
@@ -2530,13 +2530,13 @@
     },
     {
      "c": "rookies_now",
-     "pick": "SVAR",
-     "g": "SV / SVAR (soccer)",
+     "pick": "ARKSVAR",
+     "g": "ARKSV / ARKSVAR (soccer)",
      "also": [
       "aGAR/90"
      ],
      "test": "club goal difference from summed value, same season",
-     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.SV.describe",
+     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.ARKSV.describe",
      "u": "R²",
      "where": [
       "soccer#rookies"
@@ -2564,7 +2564,7 @@
      "also": [
       "1Y"
      ],
-     "test": "next season's SV a 90",
+     "test": "next season's ARKSV a 90",
      "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.p/90.rNextSV",
      "u": "r",
      "where": [
@@ -2584,14 +2584,14 @@
      "src": "data/soccer_proj_fit.json:3y.grid.3.rmse.agepossv",
      "u": "RMSE",
      "where": [
-      "soccer#SVAR leaders",
+      "soccer#ARKSVAR leaders",
       "soccer#overall"
      ]
     },
     {
      "c": "overall",
      "pick": "OVR",
-     "g": "OVR (overall)",
+     "g": "ARK OVR (overall)",
      "also": [
       "p/90"
      ],
@@ -2638,7 +2638,7 @@
      "pick": "market odds",
      "g": "Award odds",
      "also": [
-      "SVAR"
+      "ARKSVAR"
      ],
      "where": [
       "soccer#predictive awards"
@@ -2652,7 +2652,7 @@
      "src": "data/soccer_mv_fit.json:models.10-24.heldR2",
      "u": "R²",
      "where": [
-      "soccer#SVAR leaders",
+      "soccer#ARKSVAR leaders",
       "soccer#player wages"
      ]
     },
@@ -2705,10 +2705,10 @@
    "boards": [
     {
      "page": "soccer",
-     "tab": "SVAR leaders",
+     "tab": "ARKSVAR leaders",
      "k": "D",
-     "sort": "SVAR",
-     "lead": "SVAR, SV"
+     "sort": "ARKSVAR",
+     "lead": "ARKSVAR, ARKSV"
     },
     {
      "page": "soccer",
@@ -2735,8 +2735,8 @@
      "page": "soccer",
      "tab": "rookies",
      "k": "D",
-     "sort": "SVAR",
-     "lead": "SVAR"
+     "sort": "ARKSVAR",
+     "lead": "ARKSVAR"
     },
     {
      "page": "soccer",
@@ -2756,15 +2756,15 @@
      "page": "soccer",
      "tab": "conviction awards",
      "k": "D",
-     "sort": "SVAR",
-     "lead": "SVAR"
+     "sort": "ARKSVAR",
+     "lead": "ARKSVAR"
     },
     {
      "page": "soccer",
      "tab": "charts",
      "k": "D P",
      "sort": "",
-     "lead": "SV with p/90 dashed"
+     "lead": "ARKSV with p/90 dashed"
     },
     {
      "page": "soccer",
@@ -2820,7 +2820,7 @@
      "tab": "club wages / player wages",
      "k": "P",
      "sort": "wage",
-     "lead": "wage, OVR and SVAR beside it"
+     "lead": "wage, OVR and ARKSVAR beside it"
     },
     {
      "page": "soccer",
@@ -2858,8 +2858,8 @@
    "rows": [
     {
      "c": "season_total",
-     "pick": "SV",
-     "g": "SV+ (tennis)",
+     "pick": "ARKSV",
+     "g": "ARKSV+ (tennis)",
      "also": [
       "WAR"
      ],
@@ -2875,9 +2875,9 @@
     {
      "c": "season_rate",
      "pick": "PA",
-     "g": "PA / rPA (tennis)",
+     "g": "ARKPA / rARKPA (tennis)",
      "also": [
-      "rPA"
+      "rARKPA"
      ],
      "test": "the held-out half of the season",
      "src": "scripts/research/arkmetrics_dec17/tennis/results.json:picks.ppa.describe_held.r2",
@@ -2942,10 +2942,10 @@
     },
     {
      "c": "career",
-     "pick": "SV+",
-     "g": "SV+ (tennis)",
+     "pick": "ARKSV+",
+     "g": "ARKSV+ (tennis)",
      "also": [
-      "SV"
+      "ARKSV"
      ],
      "where": [
       "tennis#ATP peaks",
@@ -3011,11 +3011,11 @@
     {
      "c": "overall",
      "pick": "OVR",
-     "g": "OVR (overall)",
+     "g": "ARK OVR (overall)",
      "also": [
       "ARK"
      ],
-     "test": "ATP, next season's SV a match",
+     "test": "ATP, next season's ARKSV a match",
      "src": "scripts/research/arkmetrics_dec17/tennis/results.json:O.atp_sv.combo.mse",
      "u": "MSE",
      "where": [
@@ -3078,15 +3078,15 @@
      "page": "tennis",
      "tab": "ATP peaks / ATP careers / WTA peaks / WTA careers",
      "k": "D",
-     "sort": "SV+",
-     "lead": "SV+"
+     "sort": "ARKSV+",
+     "lead": "ARKSV+"
     },
     {
      "page": "tennis",
      "tab": "career chart / scatter",
      "k": "D",
-     "sort": "SV (career), age and Elo (scatter)",
-     "lead": "SV"
+     "sort": "ARKSV (career), age and Elo (scatter)",
+     "lead": "ARKSV"
     },
     {
      "page": "tennis",
@@ -3131,16 +3131,16 @@
    "rows": [
     {
      "c": "season_rate",
-     "pick": "sRWA",
-     "g": "RWA (CS2)",
+     "pick": "sARKRWA",
+     "g": "ARKRWA (CS2)",
      "also": [
-      "RWA"
+      "ARKRWA"
      ],
      "test": "the held-out half of a month's maps",
      "src": "scripts/research/arkmetrics_dec17/cs2/results.json:describe.d2_heldhalf.srwa.held",
      "u": "R²",
      "where": [
-      "counter-strike#RWA leaders",
+      "counter-strike#ARKRWA leaders",
       "counter-strike#career chart",
       "counter-strike#peak seasons"
      ]
@@ -3150,16 +3150,16 @@
      "pick": "RAR",
      "g": "RAA / RAR (CS2)",
      "where": [
-      "counter-strike#RWA leaders",
+      "counter-strike#ARKRWA leaders",
       "counter-strike#careers"
      ]
     },
     {
      "c": "single_game",
-     "pick": "map RWA",
-     "g": "RWA (CS2)",
+     "pick": "map ARKRWA",
+     "g": "ARKRWA (CS2)",
      "test": "one map from the two fives",
-     "src": "scripts/research/arkmetrics_dec17/cs2/results.json:describe.d1_map.map RWA.held",
+     "src": "scripts/research/arkmetrics_dec17/cs2/results.json:describe.d1_map.map ARKRWA.held",
      "u": "R²"
     },
     {
@@ -3173,8 +3173,8 @@
     },
     {
      "c": "next_game",
-     "pick": "RWA",
-     "g": "RWA (CS2)",
+     "pick": "ARKRWA",
+     "g": "ARKRWA (CS2)",
      "also": [
       "map offsets"
      ],
@@ -3182,28 +3182,28 @@
      "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.pro_rating_next_month_r2.v",
      "u": "R²",
      "where": [
-      "counter-strike#RWA leaders",
+      "counter-strike#ARKRWA leaders",
       "counter-strike#games",
       "counter-strike#ARK Ranking"
      ]
     },
     {
      "c": "next_season",
-     "pick": "RWA",
-     "g": "RWA (CS2)",
+     "pick": "ARKRWA",
+     "g": "ARKRWA (CS2)",
      "test": "his box value next month",
      "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.pro_rating_player_r.v",
      "u": "r",
      "where": [
-      "counter-strike#RWA leaders"
+      "counter-strike#ARKRWA leaders"
      ]
     },
     {
      "c": "overall",
      "pick": "OVR",
-     "g": "OVR (overall)",
+     "g": "ARK OVR (overall)",
      "also": [
-      "RWA"
+      "ARKRWA"
      ],
      "test": "next month's maps",
      "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.pro_rating_next_month_r2.v",
@@ -3249,7 +3249,7 @@
      "pick": "ARK Ranking",
      "g": "CS2 ARK",
      "also": [
-      "team RWA",
+      "team ARKRWA",
       "world rank"
      ],
      "test": "held series",
@@ -3290,7 +3290,7 @@
      "pick": "ARK Rating",
      "g": "ARK Rating (ESEA)",
      "also": [
-      "RWA"
+      "ARKRWA"
      ],
      "test": "one held map",
      "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.esea_ark_map_r2.v",
@@ -3307,7 +3307,7 @@
      "pick": "ARK Rating",
      "g": "ARK Rating (ESEA)",
      "also": [
-      "RWA",
+      "ARKRWA",
       "plus stats"
      ],
      "test": "a team's season round share",
@@ -3322,8 +3322,8 @@
     },
     {
      "c": "esea_next_game",
-     "pick": "RWA",
-     "g": "RWA (ESEA)",
+     "pick": "ARKRWA",
+     "g": "ARKRWA (ESEA)",
      "also": [
       "FACEIT elo",
       "world rank"
@@ -3341,8 +3341,8 @@
     },
     {
      "c": "esea_next_season",
-     "pick": "RWA",
-     "g": "RWA (ESEA)",
+     "pick": "ARKRWA",
+     "g": "ARKRWA (ESEA)",
      "test": "next season",
      "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.esea_rwa_next_season_r.v",
      "u": "r",
@@ -3355,7 +3355,7 @@
      "pick": "World rank",
      "g": "World rank",
      "also": [
-      "RWA gap"
+      "ARKRWA gap"
      ],
      "test": "held league matches, North America",
      "src": "scripts/research/arkmetrics_dec17/cs2/results.json:carried.world_alone_ll.v",
@@ -3370,10 +3370,10 @@
    "boards": [
     {
      "page": "counter-strike",
-     "tab": "RWA leaders",
+     "tab": "ARKRWA leaders",
      "k": "P",
-     "sort": "RWA",
-     "lead": "RWA"
+     "sort": "ARKRWA",
+     "lead": "ARKRWA"
     },
     {
      "page": "counter-strike",
@@ -3394,7 +3394,7 @@
      "tab": "career chart / scatter",
      "k": "D",
      "sort": "",
-     "lead": "RWA (year), rating dashed"
+     "lead": "ARKRWA (year), rating dashed"
     },
     {
      "page": "counter-strike",
@@ -3408,7 +3408,7 @@
      "tab": "ARK Ranking",
      "k": "P",
      "sort": "world rank",
-     "lead": "Tier, ARK, team RWA"
+     "lead": "Tier, ARK, team ARKRWA"
     },
     {
      "page": "counter-strike",
@@ -3457,7 +3457,7 @@
      "tab": "peak seasons / careers / all-time teams",
      "k": "D",
      "sort": "all-time value (alltime.py)",
-     "lead": "the year's RWA over that year's replacement, and rounds"
+     "lead": "the year's ARKRWA over that year's replacement, and rounds"
     },
     {
      "page": "1nt",
@@ -3471,28 +3471,28 @@
      "tab": "match (win chance, matchups)",
      "k": "P",
      "sort": "",
-     "lead": "win chance on FACEIT logit + RWA gap"
+     "lead": "win chance on FACEIT logit + ARKRWA gap"
     },
     {
      "page": "1nt",
      "tab": "results (box scores, season card)",
      "k": "D",
      "sort": "ARK Rating",
-     "lead": "ARK Rating, RWA"
+     "lead": "ARK Rating, ARKRWA"
     },
     {
      "page": "1nt",
      "tab": "standings (rankings, player rankings)",
      "k": "D",
      "sort": "world rank; season ARK Rating",
-     "lead": "ARK, season RWA"
+     "lead": "ARK, season ARKRWA"
     },
     {
      "page": "1nt",
      "tab": "scouting",
      "k": "P",
      "sort": "date",
-     "lead": "World, Std, FACEIT, ARK, RWA, 1NT win %"
+     "lead": "World, Std, FACEIT, ARK, ARKRWA, 1NT win %"
     },
     {
      "page": "1nt",
@@ -3506,7 +3506,7 @@
      "tab": "stats (form, season stats, trends)",
      "k": "D",
      "sort": "ARK Rating",
-     "lead": "ARK, RWA, plus stats"
+     "lead": "ARK, ARKRWA, plus stats"
     },
     {
      "page": "1nt",
@@ -3520,35 +3520,35 @@
      "tab": "seasons / form / milestones",
      "k": "D",
      "sort": "season",
-     "lead": "ARK, RWA, RAA"
+     "lead": "ARK, ARKRWA, RAA"
     },
     {
      "page": "1nt",
      "tab": "accolades (trophy case, mvps, division ranks)",
      "k": "D",
      "sort": "date",
-     "lead": "MVP on ARK Rating, ARK then RWA"
+     "lead": "MVP on ARK Rating, ARK then ARKRWA"
     },
     {
      "page": "1nt",
      "tab": "1NTERLYTICS (maps, economy, model)",
      "k": "P",
      "sort": "",
-     "lead": "career RWA, labelled"
+     "lead": "career ARKRWA, labelled"
     },
     {
      "page": "1nt",
      "tab": "caster",
      "k": "P",
      "sort": "",
-     "lead": "ARK first, RWA beside it; win chance on RWA"
+     "lead": "ARK first, ARKRWA beside it; win chance on ARKRWA"
     },
     {
      "page": "laursen_111",
      "tab": "stats > daily / pugs / splits / with 1NT",
      "k": "D",
      "sort": "day",
-     "lead": "Rating (ARK), RWA"
+     "lead": "Rating (ARK), ARKRWA"
     },
     {
      "page": "laursen_111",

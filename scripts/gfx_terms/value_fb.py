@@ -77,20 +77,20 @@ def xv(h):
     s, w, m = c['summary'], h.J('static/data/nfl-war.json'), n['backtest']['missed']
     P = sorted((p for p in w['players'] if p.get('xv') is not None), key=lambda p: -p['xv'])[:10]
     return {
-        'stands': 'cross value · CFB, NFL',
+        'stands': 'ARK value (formerly XV) · CFB, NFL',
         'what': 'WAR with quality read from the parts of the stat line that track winning.',
-        'use': 'The XV column on the WAR leaders tabs, and 40% of NFL WAR.',
-        'f': ['XV = snap share × (line + fitted quality)', 'quality: stat-line parts fit to team margin'],
+        'use': 'The ARKV column on the WAR leaders tabs, and 40% of NFL WAR.',
+        'f': ['ARKV = snap share × (line + fitted quality)', 'quality: stat-line parts fit to team margin'],
         'test': {'t': 'CFB team sum vs SRS · r, held out', 'lo': False, 'unit': '',
-                 'rows': [['XV', s['xv']['srs'], 1], ['WAR quality', s['seasonAvShipped']['srs'], 0], ['refit weights', s['seasonAvRefit']['srs'], 0]],
+                 'rows': [['ARKV', s['xv']['srs'], 1], ['WAR quality', s['seasonAvShipped']['srs'], 0], ['refit weights', s['seasonAvRefit']['srs'], 0]],
                  'n': f"{len(c['tests'])} seasons, each fit on the others"},
         'viz': {'kind': 'line', 't': 'CFB team r by season', 'x': 'season (20xx)', 'y': 'r', 'dots': 1,
-                'series': [{'n': 'XV', 'pts': [[int(y) % 100, v['xv']] for y, v in sorted(c['seven'].items())]},
+                'series': [{'n': 'ARKV', 'pts': [[int(y) % 100, v['xv']] for y, v in sorted(c['seven'].items())]},
                            {'n': 'WAR quality', 'pts': [[int(y) % 100, v['seasonAv']] for y, v in sorted(c['seven'].items())]}],
                 'ylo': .8, 'yhi': .9},
         'top': {'t': f"NFL leaders · {w['season']} through week {w['week']}",
                 'rows': [[p['n'], p['pos'], p['tm'], p['xv'], None, _nfl_logo(p['tm'])] for p in P], 'dec': 2},
-        'foot': f"NFL margin lost on {m['games']:,} missed games: XV t = {m['xv']['t']}, WAR t = {m['war']['t']}",
+        'foot': f"NFL margin lost on {m['games']:,} missed games: ARKV t = {m['xv']['t']}, WAR t = {m['war']['t']}",
     }
 
 
@@ -171,14 +171,14 @@ def sv_nfl_qb(h):
     ys = sorted({r['y'] for r in q})
     R = sorted((r for r in d['rows'] if r.get('spts') is not None), key=lambda r: -r['spts'])[:10]
     return {
-        'stands': 'season value · NFL quarterbacks',
-        'ab': 'SV',
+        'stands': 'ARK season value (formerly SV) · NFL quarterbacks',
+        'ab': 'ARKSV',
         'what': "A quarterback's points a game over a replacement quarterback, from this season alone.",
         'use': 'The NFL QBs tab, next to WAR, with Proj as the game model\'s quarterback term.',
-        'f': ['SV = Σ (aEPA + 0.12) / games', 'aEPA = EPA a play less what the defense allows', 'replacement = −0.12 EPA a play'],
+        'f': ['ARKSV = Σ (aEPA + 0.12) / games', 'aEPA = EPA a play less what the defense allows', 'replacement = −0.12 EPA a play'],
         'viz': {'kind': 'dist', 't': f'QB seasons with 250+ plays · {ys[0]}-{ys[-1]}', 'unit': '',
                 'bins': h.hist([r['sv'] for r in q], -6, 16, 1), 'mark': 0, 'marks': [[0, 'repl'], [round(_pct([r['sv'] for r in q], .5), 1), 'median']]},
-        'top': {'t': f"SV · {d['season']} through week {d['week']}",
+        'top': {'t': f"ARKSV · {d['season']} through week {d['week']}",
                 'rows': [[r['n'], f"{r['plays']} plays", r['t'], r['spts'], f"aEPA {r['aepa']:+.2f}" if r.get('aepa') is not None else '', _nfl_logo(r['t'])] for r in R], 'dec': 1, 'sign': True},
         'foot': f'{len(q):,} quarterback seasons in the picture · plays are dropbacks and QB runs',
     }
@@ -194,15 +194,15 @@ def sv_nfl_skill(h):
     order = [p for p in ('RB', 'WR', 'TE', 'DL', 'LB', 'DB') if p in by]
     R = sorted((r for r in allr if r.get('pts') is not None), key=lambda r: -r['pts'])[:10]
     return {
-        'stands': 'season value · NFL skill, defense',
-        'ab': 'SV',
+        'stands': 'ARK season value (formerly SV) · NFL skill, defense',
+        'ab': 'ARKSV',
         'what': "A skill player's or defender's points a game over replacement, from this season alone.",
         'use': 'The NFL skill players and defenders tabs, next to WAR.',
         'f': ['skill: EPA a run or target over replacement', 'defenders: credited EPA on plays he made', 'replacement = the level past the starters'],
-        'viz': {'kind': 'bars', 't': f"SV of the 10th best at each position · {d['season']}", 'unit': '',
+        'viz': {'kind': 'bars', 't': f"ARKSV of the 10th best at each position · {d['season']}", 'unit': '',
                 'rows': [[p, sorted(by[p], reverse=True)[min(9, len(by[p]) - 1)]] for p in order]},
-        'top': {'t': f"SV · {d['season']} through week {d['week']}",
-                'rows': [[r['n'], r['pos'], r['t'], r['pts'], f"SVAR {r['svar']:.2f}" if r.get('svar') is not None else '', _nfl_logo(r['t'])] for r in R], 'dec': 1, 'sign': True},
+        'top': {'t': f"ARKSV · {d['season']} through week {d['week']}",
+                'rows': [[r['n'], r['pos'], r['t'], r['pts'], f"ARKSVAR {r['svar']:.2f}" if r.get('svar') is not None else '', _nfl_logo(r['t'])] for r in R], 'dec': 1, 'sign': True},
         'foot': f"{len(d['skill'])} skill players and {len(d['defense'])} defenders on the tabs",
     }
 
@@ -213,15 +213,15 @@ def sv_cfb(h):
     two = [[r['pts'], r['psv']] for r in q if r.get('psv') is not None and (r.get('plays') or 0) >= 150]
     R = sorted(q, key=lambda r: -r['pts'])[:10]
     return {
-        'stands': 'season value · college football',
-        'ab': 'SV',
+        'stands': 'ARK season value (formerly SV) · college football',
+        'ab': 'ARKSV',
         'what': "A college player's points a game over replacement from EPA a play, from this season alone.",
-        'use': 'The CFB QB SV and skill players tabs, with pSV/60 as the read on next season.',
-        'f': ['SV = Σ (aEPA − replacement) / games', 'QB and RB adjusted for the defense faced', 'pSV/60: three seasons at 1 / .7 / .5, shrunk'],
-        'viz': {'kind': 'line', 't': f"QBs with 150+ plays · {d['season']}", 'x': 'SV', 'y': 'pSV/60', 'dots': 2, 'ref': 0,
+        'use': 'The CFB QB ARKSV and skill players tabs, with pARKSV/60 as the read on next season.',
+        'f': ['ARKSV = Σ (aEPA − replacement) / games', 'QB and RB adjusted for the defense faced', 'pARKSV/60: three seasons at 1 / .7 / .5, shrunk'],
+        'viz': {'kind': 'line', 't': f"QBs with 150+ plays · {d['season']}", 'x': 'ARKSV', 'y': 'pARKSV/60', 'dots': 2, 'ref': 0,
                 'series': [{'n': 'QB', 'pts': two}]},
-        'top': {'t': f"QB SV · {d['season']} FBS games",
-                'rows': [[r['n'], f"{r['plays']} plays", r['t'], r['pts'], f"pSV/60 {r['psv']:.1f}" if r.get('psv') is not None else '', r.get('lo')] for r in R], 'dec': 1, 'sign': True},
+        'top': {'t': f"QB ARKSV · {d['season']} FBS games",
+                'rows': [[r['n'], f"{r['plays']} plays", r['t'], r['pts'], f"pARKSV/60 {r['psv']:.1f}" if r.get('psv') is not None else '', r.get('lo')] for r in R], 'dec': 1, 'sign': True},
         'foot': f"{len(q)} quarterbacks and {len(d['skill'])} skill players on the tabs · defenders left out",
     }
 
@@ -241,15 +241,15 @@ def svar(h):
             break
     nflp, cfbp = b['nfl']['ptsPerWin'], 1 / b['college']['slope']
     return {
-        'stands': 'season value above replacement',
-        'what': "SV's points over replacement for the whole season, turned into wins.",
-        'use': 'It sits next to WAR on the SV tabs, the rookie boards, and the all-time peak seasons.',
-        'f': ['SVAR = SV points over replacement / points a win', f'NFL {nflp:.1f} points a win · CFB {cfbp:.0f}'],
-        'viz': {'kind': 'line', 't': f"NFL {w['season']} · SVAR against WAR", 'x': 'WAR', 'y': 'SVAR', 'dots': 2, 'ref': 0,
+        'stands': 'ARK season value above replacement (formerly SVAR)',
+        'what': "ARKSV's points over replacement for the whole season, turned into wins.",
+        'use': 'It sits next to WAR on the ARKSV tabs, the rookie boards, and the all-time peak seasons.',
+        'f': ['ARKSVAR = ARKSV points over replacement / points a win', f'NFL {nflp:.1f} points a win · CFB {cfbp:.0f}'],
+        'viz': {'kind': 'line', 't': f"NFL {w['season']} · ARKSVAR against WAR", 'x': 'WAR', 'y': 'ARKSVAR', 'dots': 2, 'ref': 0,
                 'series': [{'n': 'skill players', 'pts': pts2}, {'n': 'QB', 'pts': pts}]},
-        'top': {'t': f"best NFL seasons by SVAR · {a['nfl']['qbs'].get('from', 1999)} on",
+        'top': {'t': f"best NFL seasons by ARKSVAR · {a['nfl']['qbs'].get('from', 1999)} on",
                 'rows': [[r['n'], str(r['y']), r['tm'], r['svar'], r['pos'], r.get('lo')] for r in top], 'dec': 2},
-        'foot': 'every SV test in the game models failed against WAR, so the models keep WAR',
+        'foot': 'every ARKSV test in the game models failed against WAR, so the models keep WAR',
     }
 
 
@@ -357,9 +357,9 @@ def plus_index(h):
     }
 
 
-TERMS = (('College WAR', college_war), ('WAA', waa), ('XV', xv), ('xNIL / yNIL / zNIL', nil), ('NIL agencies', agencies),
-         ('Season AV (college)', season_av), ('SV (NFL QBs)', sv_nfl_qb), ('SV (NFL skill players, defenders)', sv_nfl_skill),
-         ('SV (CFB QBs, skill players)', sv_cfb), ('SVAR', svar), ('Yds+ / YOE (returners)', returners),
+TERMS = (('College WAR', college_war), ('WAA', waa), ('ARKV', xv), ('xNIL / yNIL / zNIL', nil), ('NIL agencies', agencies),
+         ('Season AV (college)', season_av), ('ARKSV (NFL QBs)', sv_nfl_qb), ('ARKSV (NFL skill players, defenders)', sv_nfl_skill),
+         ('ARKSV (CFB QBs, skill players)', sv_cfb), ('ARKSVAR', svar), ('Yds+ / YOE (returners)', returners),
          ('Development (school / coach)', development), ('rXP/60 / pXP/60 (NFL)', rate), ('FG+ / KO+ (kickers and punters)', kickers),
          ('ANY/A+ / TAY/P+ / AY+', plus_index))
 

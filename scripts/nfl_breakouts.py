@@ -7,7 +7,7 @@
 Young: a rookie, a player in his first three seasons (years_exp 0-2), or 24 or younger on Sept 1.
 
 A week's WAR is the board's own (scripts/nfl_war.py board()): WAR through the week minus WAR before it, so it carries the
-board's AV + XV blend and replacement accrues with the snaps he played that week.
+board's AV + ARKV blend and replacement accrues with the snaps he played that week.
 
 Expected WAR for the week = his rate before the week x his snaps that week. The rate is the percentile projections' WAR rate
 (scripts/player_pctl.py, data/pctl_fit_nfl.json): his last three seasons (Marcel 1 / .7 / .5) shrunk toward his group's rate,

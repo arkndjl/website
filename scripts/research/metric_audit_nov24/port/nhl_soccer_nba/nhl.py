@@ -18,7 +18,7 @@ LO, MIN_NEXT = 300 / 60, 500 / 60
 FIT = json.load(open(P.FIT)); NEST = json.load(gzip.open(P.NESTED, 'rt'))
 PV = FIT['desc']['penValue']
 
-SK = {S: P.skaters(S) for S in range(P.FIRST - 2, LAST + 1)}      # current code: HPM reads flurry adjusted xG (P3 shipped)
+SK = {S: P.skaters(S) for S in range(P.FIRST - 2, LAST + 1)}      # current code: ARKHPM reads flurry adjusted xG (P3 shipped)
 GK = {S: P.goalies(S) for S in range(P.FIRST - 2, LAST + 1)}
 RES = {S: P.team_results(S) for S in SEAS}
 SPL = {S: (P.team_split(S) if S >= P.FIRST else ({}, {})) for S in range(P.FIRST - 2, LAST + 1)}
@@ -80,7 +80,7 @@ def onesided(d):
 
 OUT = {'asof': '2026-11-24', 'seasons': [SEAS[0], SEAS[-1]], 'pairs': len(PAIRS), 'candidates': {}}
 
-# ---------------- predictive base: shipped pWAR (HPM, nested weights, flurry adjusted xG)
+# ---------------- predictive base: shipped pWAR (ARKHPM, nested weights, flurry adjusted xG)
 H = {S: hpm(S) for S in SEAS}
 B_per, B_pr = predict(H); b0 = pstats(B_per, B_pr); OUT['base_pWAR'] = b0
 print('base pWAR', b0, flush=True)
@@ -133,7 +133,7 @@ judge('N4 Marcel season-only WAR (pos mean, no age)', per, pr, {'picks': {n: lis
                                                               'grid': grid_scores})
 
 
-# ---------------- N6: pWAR a 60 = HPM - the season's replacement HPM of the position (season_table's line)
+# ---------------- N6: pWAR a 60 = ARKHPM - the season's replacement ARKHPM of the position (season_table's line)
 def repl_hpm(S):
     rows = [dict(r, hpm=H[S][r['id']], S=S) for r in base[S]['rows']]
     out = {}

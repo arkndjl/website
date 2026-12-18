@@ -1,6 +1,6 @@
-"""P2: the award races' games-left rate (awards.py nba_races: the Nov 4 shrink, c['sx']) vs the pXPM form on the to-date
-line. The as-of harness's own inputs (in-repo boxes, the 'box' stand-in for XPM to date); target = the rest-of-season
-stand-in XPM.  -> p2_awards_rate.json"""
+"""P2: the award races' games-left rate (awards.py nba_races: the Nov 4 shrink, c['sx']) vs the pARKPM form on the to-date
+line. The as-of harness's own inputs (in-repo boxes, the 'box' stand-in for ARKPM to date); target = the rest-of-season
+stand-in ARKPM.  -> p2_awards_rate.json"""
 import gzip, json, math, os
 import numpy as np
 import common as C
@@ -79,7 +79,7 @@ def cmp(base, cand, y, m):
 
 res = {'seasons': [int(s) for s in seasons]}
 allm = np.ones(len(R), bool)
-for lab, (ct, cd) in (('A pXPM form', (5, 6)), ('B pXPM form, no aging', (7, 8))):
+for lab, (ct, cd) in (('A pARKPM form', (5, 6)), ('B pARKPM form, no aging', (7, 8))):
     res[lab] = {'total': cmp(3, ct, 1, allm), 'defense': cmp(4, cd, 2, allm), **{f'total at {s}': cmp(3, ct, 1, sh_ == s) for s in AA.SHARES}}
     print(lab, json.dumps(res[lab]), flush=True)
 json.dump(res, open(os.path.join(C.HERE, 'p2_awards_rate.json'), 'w'), indent=1)

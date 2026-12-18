@@ -2,11 +2,11 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """CBB next-season player value (Nov 3 2026): research for a "next" WAR column on the CBB WAR / stats tabs.
 
-Target: next season's CBB VORX at a 31-game season, (XPM + 1.4) x min% / 100 x 31 x .68 x WPP (scripts/cbb_tabs.py VORX,
-pace 68, replacement -1.4; XPM = rXPM, scripts/cbb_xpm_hist.py; BPM + 2 before Nov 26 2026), for returners and D-I transfers
-who play D-I the next season (Barttorvik research seasons). Every XPM input is point in time (scripts/cbb_xpm_hist.py): last
-season's pXPM (board form) is the roster row's rate and the grid's history input, the value held flat and the position /
-offence inputs are rXPM.
+Target: next season's CBB VORA at a 31-game season, (ARKPM + 1.4) x min% / 100 x 31 x .68 x WPP (scripts/cbb_tabs.py VORA,
+pace 68, replacement -1.4; ARKPM = rARKPM, scripts/cbb_xpm_hist.py; BPM + 2 before Nov 26 2026), for returners and D-I transfers
+who play D-I the next season (Barttorvik research seasons). Every ARKPM input is point in time (scripts/cbb_xpm_hist.py): last
+season's pARKPM (board form) is the roster row's rate and the grid's history input, the value held flat and the position /
+offence inputs are rARKPM.
 Units: player seasons y-1 -> y, walk-forward: every model is fit on target seasons before y and scored on y
 (y = 2016..2026, 11 held-out seasons).
 
@@ -56,12 +56,12 @@ f = R.f
 
 
 def xpm(r, pid, y):
-    """the season's rXPM (BPM for a line the history file does not have)"""
+    """the season's rARKPM (BPM for a line the history file does not have)"""
     return XH.get(pid, y, 'xpm', f(r['bpm'], REPL))
 
 
 def posmeans(by):
-    """year -> position -> minutes-weighted XPM mean (10%+ minute players)"""
+    """year -> position -> minutes-weighted ARKPM mean (10%+ minute players)"""
     out = {}
     for y, rows in by.items():
         acc = defaultdict(lambda: [0.0, 0.0])
@@ -82,7 +82,7 @@ def extra(p, pm, pid, y):
 
 
 def withpx(p, pid, y):
-    """line p of season y with its point-in-time pXPM (board form) set, the roster row's rate (scripts/cbb_roster.py xrow)"""
+    """line p of season y with its point-in-time pARKPM (board form) set, the roster row's rate (scripts/cbb_roster.py xrow)"""
     q = dict(p); q['pxpm'] = XH.get(pid, y, 'px2'); return q
 
 
@@ -204,7 +204,7 @@ def main():
     nxt = live2027(by, ts, pm, cfull)
     json.dump({'built': 'scripts/cbb_next_research.py', 'season': LAST + 1, 'war': nxt}, open(NEXT, 'w'), separators=(',', ':'))
     print(NEXT, len(nxt), 'players')
-    json.dump({'built': 'scripts/cbb_next_research.py', 'target': 'next-season VORX at 31 games, (XPM + 1.4) x min% / 100 x 31 x .68 x .01872',
+    json.dump({'built': 'scripts/cbb_next_research.py', 'target': 'next-season VORA at 31 games, (ARKPM + 1.4) x min% / 100 x 31 x .68 x .01872',
                'units': 'returners + D-I transfers who play D-I next season', 'walk_forward': [FIRST, LAST], 'forms_tried': 4,
                'summary': summ, 'M2': [round(float(v), 5) for v in cfull], 'n_fit': len(trr),
                'posmean': {str(LAST): pm[LAST]}, 'inseason': out}, open(OUT, 'w'), indent=1)

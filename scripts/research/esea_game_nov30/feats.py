@@ -72,7 +72,7 @@ def team_elo(ms, K, span=.5, gap=100):
 
 
 def walk(ms, rg, b0):
-    """features that need the base chance p0 = sig(b0 x RWA gap) (b0 fit on the tune seasons):
+    """features that need the base chance p0 = sig(b0 x ARKRWA gap) (b0 fit on the tune seasons):
     tres  season-to-date residual (won - p0) of the team, sum / (n + 4)
     form5 the same over its last five matches of any season
     rec   season-to-date wins, (w + 2) / (n + 4)

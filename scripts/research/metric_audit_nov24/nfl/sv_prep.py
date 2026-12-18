@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Season value (SV, as scripts/nfl_qb.py and scripts/nfl_season_value.py, regular season only so it lines up with team
+"""Season value (ARKSV, as scripts/nfl_qb.py and scripts/nfl_season_value.py, regular season only so it lines up with team
 points) and the public nflverse play-by-play numbers, per gsis id, for 2016-25, whole season and weeks 1-9:
-  qb    QB SV points over a replacement QB (-0.12 opponent-adjusted EPA a play), dropbacks + QB runs
-  sk    RB/WR/TE SV points (aEPA a run / a target less replacement; RB and WR opponent-adjusted, RB weather-adjusted)
-  dc    defender credit (EPA of negative plays split over credited defenders, DL/DB offense-adjusted); SV = dc - REPL x snaps
+  qb    QB ARKSV points over a replacement QB (-0.12 opponent-adjusted EPA a play), dropbacks + QB runs
+  sk    RB/WR/TE ARKSV points (aEPA a run / a target less replacement; RB and WR opponent-adjusted, RB weather-adjusted)
+  dc    defender credit (EPA of negative plays split over credited defenders, DL/DB offense-adjusted); ARKSV = dc - REPL x snaps
   epa   raw nflverse EPA (qb_epa on dropbacks, epa on runs and targets) credited to passer, rusher and receiver
   cp    CPOE sum and attempts (passer)
 Opponent adjustments use only the games inside the scope (weeks 1-9 for the half), so nothing comes from later games.
@@ -82,12 +82,12 @@ def scope(P, pos, keep):
     V = defaultdict(lambda: defaultdict(float))
     for p in P:
         kind = 1 if p['db'] else 0
-        # QB SV: dropbacks (qb_epa) and his own runs
+        # QB ARKSV: dropbacks (qb_epa) and his own runs
         q = p['qb'] if p['db'] else (p['ru'] if p['run'] and pos.get(p['ru']) == 'QB' else '')
         if q and pos.get(q) == 'QB':
             e = p['qepa'] if p['db'] else p['epa']
             V[(q, p['ot'])]['qb'] += e - qrel(p['dt'], p['gid']) - QREPL
-        # skill SV
+        # skill ARKSV
         who = p['ru'] if p['run'] else (p['re'] if p['pass'] else '')
         g = NSV.GROUP.get(pos.get(who, ''), '')
         if who and g in ('RB', 'WR', 'TE'):

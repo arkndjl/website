@@ -6,7 +6,7 @@
     python3 scripts/nfl_badge_backtest.py # -> data/nfl_badge_backtest.json (numpy)
 
 Universe: every player-season 2018-24 in a badge's position pool (snaps on his side >= 300), one row per player (teams
-summed). Board WAR as the board builds it: .4 XV (data/nfl_xv.json weights) + .6 AV WAR (nfl_xv's per-row WAR).
+summed). Board WAR as the board builds it: .4 ARKV (data/nfl_xv.json weights) + .6 AV WAR (nfl_xv's per-row WAR).
 Outcome: next season's board WAR (0 when he plays no snaps: out of the league is no value).
 Control (held fixed): this season's WAR, by position (position dummies and WAR x position), and age, age^2.
 Badge value: the rate regressed by volume with its own k (from the year-to-year r, consecutive seasons both in the pool),
@@ -19,7 +19,7 @@ z'd within position and season. Tests, per badge:
 Results (Nov 1 2026): one of 21 ships, WR/TE Target Magnet (targets a snap; r .77, t +4.2, OOS +.80, +.029 WAR a
 season per SD). Chain Mover (WR/TE first downs a snap) passed alone (t +3.1, OOS +.43) but is the same trait and drops
 in the joint fit. Every QB, RB and defensive badge failed: none reaches t 2 positive. Efficiency rates (rushing EPA a
-carry t -3.6, receiving EPA a target t -6.1) come out negative: XV already prices them and they regress. No FV hook:
+carry t -3.6, receiving EPA a target t -6.1) come out negative: ARKV already prices them and they regress. No FV hook:
 the WAR board has no projection to add a badge to.
 """
 import json

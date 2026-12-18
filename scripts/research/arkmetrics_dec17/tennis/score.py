@@ -299,8 +299,8 @@ def main():
         ship[tour] = {'ship': reg if (reg and same) else [], 'registered': reg, 'top200': G[tour]['ship'],
                       'beta': o['beta'] if (reg and same) else None, 'consts': o['consts'], 'bands': o['bands'],
                       'combo': o.get('combo'), 'n': o['n'], 'seasons': o['seasons'],
-                      'form': 'P = ARK as log-odds, D = rPA (52 weeks, shrunk by 300 points), age on the day; Dec 31 rows 2011-25; '
-                              "Y = next season's SV a match"}
+                      'form': 'P = ARK as log-odds, D = rARKPA (52 weeks, shrunk by 300 points), age on the day; Dec 31 rows 2011-25; '
+                              "Y = next season's ARKSV a match"}
     res['O_ship'] = ship
     json.dump(dict(asof=res['asof'], src='scripts/research/arkmetrics_dec17/tennis/score.py', **ship),
               open(os.path.join(os.path.dirname(SCRIPTS), 'research', 'ovr_tennis_research.json'), 'w'), indent=1)

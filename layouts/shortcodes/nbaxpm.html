@@ -1,19 +1,19 @@
-{{- /* NBA XPM leaderboard: every NBA player in a season (static/data/nba-xpm/<season>.json, built by
+{{- /* NBA ARKPM leaderboard: every NBA player in a season (static/data/nba-xpm/<season>.json, built by
        scripts/nba_xpm.py), fetched and rendered by the browser 50 to a page.
        {{< nbaxpm title="..." >}}
-       XPM = .5 DPM (databallr) + .5 BPM (Basketball-Reference), O-XPM and D-XPM the same blend of each side; BPM
-       alone where a player has no DPM row (marked). XPM, O-XPM and D-XPM show the team-adjusted rXPM (txpm / toxpm / tdxpm; VORX uses rXPM; the box blend xpm feeds pXPM and the models); pXPM is the
-       predictive one, next season's XPM (sxpm: this season and the two before weighted 1 / .35 / .1 by minutes, 200 MP of
-       role mean, plus the aging curve; scripts/nba_xpm.py pxpm()), O / D under it. VORX = .030 x (XPM + 1.4) x MP / 48: wins over replacement, both constants fit to NBA wins (scripts/nba_xpm.py).
-       Views: VORX, XPM, pXPM, offense or defense ranks the board by that number; with none picked, a qualified board (the
-       qualified floor or 1,000+) ranks by XPM and an all-player one (any, 250+, 500+) by VORX, and XPM sits before VORX (Noah, Nov 28 2026). Filters: season, minutes (qualified = 1,000 MP
+       ARKPM = .5 DPM (databallr) + .5 BPM (Basketball-Reference), O-ARKPM and D-ARKPM the same blend of each side; BPM
+       alone where a player has no DPM row (marked). ARKPM, O-ARKPM and D-ARKPM show the team-adjusted rARKPM (txpm / toxpm / tdxpm; VORA uses rARKPM; the box blend xpm feeds pARKPM and the models); pARKPM is the
+       predictive one, next season's ARKPM (sxpm: this season and the two before weighted 1 / .35 / .1 by minutes, 200 MP of
+       role mean, plus the aging curve; scripts/nba_xpm.py pxpm()), O / D under it. VORA = .030 x (ARKPM + 1.4) x MP / 48: wins over replacement, both constants fit to NBA wins (scripts/nba_xpm.py).
+       Views: VORA, ARKPM, pARKPM, offense or defense ranks the board by that number; with none picked, a qualified board (the
+       qualified floor or 1,000+) ranks by ARKPM and an all-player one (any, 250+, 500+) by VORA, and ARKPM sits before VORA (Noah, Nov 28 2026). Filters: season, minutes (qualified = 1,000 MP
        per 82 team games), position, team, search. RK and the position rank count within the filters and the view;
-       headers sort. Filters ride in the address (#season=2025&mp=500&pos=C&side=d; side=x for XPM, s for pXPM).
-       3Y / 1Y (proj view, this season): p3 / p1 from scripts/nba_proj.py (data/nba_proj3y_fit.json): 3Y = the chance he plays x XPM given he plays + the rest at -2 (exit hurdle); 1Y = XPM given he plays.
+       headers sort. Filters ride in the address (#season=2025&mp=500&pos=C&side=d; side=x for ARKPM, s for pARKPM).
+       3Y / 1Y (proj view, this season): p3 / p1 from scripts/nba_proj.py (data/nba_proj3y_fit.json): 3Y = the chance he plays x ARKPM given he plays + the rest at -2 (exit hurdle); 1Y = ARKPM given he plays.
        Medals in the name cell: bdg, the predictive badges (scripts/nba_badges.py; data/nba_badge_backtest.json). */ -}}
 {{- $idx := site.Data.nba_xpm -}}
 {{- $pos := slice "PG" "SG" "SF" "PF" "C" -}}
-<div class="win cfb nbaxpm"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-nbaxpm data-gfx-logo="/img/nba/{}.png" data-src="{{ "data/nba-xpm/" | relURL }}" data-proj="{{ "data/nba-proj.json" | relURL }}" data-rook="{{ "data/rookies/nba-ids.json" | relURL }}" data-cur="{{ with $idx }}{{ .current }}{{ end }}" data-gfx-cols="RK,Player,VORX,XPM,O-XPM,D-XPM,Pos,MP">
+<div class="win cfb nbaxpm"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-nbaxpm data-gfx-logo="/img/nba/{}.png" data-src="{{ "data/nba-xpm/" | relURL }}" data-proj="{{ "data/nba-proj.json" | relURL }}" data-rook="{{ "data/rookies/nba-ids.json" | relURL }}" data-cur="{{ with $idx }}{{ .current }}{{ end }}" data-gfx-cols="RK,Player,VORA,ARKPM,O-ARKPM,D-ARKPM,Pos,MP">
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-basketball"/></svg>{{ .Get "title" | default "nba_xpm.exe" }}<span class="win__cursor" aria-hidden="true">_</span></span>
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
@@ -41,24 +41,24 @@
   <div class="wintable__scroll cfb__scroll">
     <table class="cfb__table nbaxpm__table">
       <thead><tr>
-        <th data-sort="rk" data-num aria-sort="ascending" title="rank within the filters, in the order of the view (VORX, XPM, offense or defense)">RK</th>
-        <th data-sort="n" title="medals: predictive badges, bronze to platinum (75th / 90th / 97th / 99th percentile at the position, 500+ MP): Shot Creator (usage %), Playmaker (assist %), Two-Way Disruptor (steal % + block %), Foul Drawer (free throws a shot), Workhorse (minutes a game). Each predicted next-season XPM beyond this season's XPM, minutes and age, held out (scripts/nba_badge_backtest.py)">Player</th>
-        <th data-sort="wk" data-num title="± = rank change in the view's key (VORX, pXPM, XPM ...) since the last Friday post, within the filters; hover for the rank and the value then. current season">±</th>
-        <th data-sort="vorx" data-num class="c-vorx" title="VORX = .030 x (XPM + 1.4) x MP / 48: wins over a replacement player (XPM -1.4, what freely available players produce), 2.46 wins per point of XPM over a full season's minutes; both fit to NBA team wins 2011-26">VORX</th>
+        <th data-sort="rk" data-num aria-sort="ascending" title="rank within the filters, in the order of the view (VORA, ARKPM, offense or defense)">RK</th>
+        <th data-sort="n" title="medals: predictive badges, bronze to platinum (75th / 90th / 97th / 99th percentile at the position, 500+ MP): Shot Creator (usage %), Playmaker (assist %), Two-Way Disruptor (steal % + block %), Foul Drawer (free throws a shot), Workhorse (minutes a game). Each predicted next-season ARKPM beyond this season's ARKPM, minutes and age, held out (scripts/nba_badge_backtest.py)">Player</th>
+        <th data-sort="wk" data-num title="± = rank change in the view's key (VORA, pARKPM, ARKPM ...) since the last Friday post, within the filters; hover for the rank and the value then. current season">±</th>
+        <th data-sort="vorx" data-num class="c-vorx" title="VORA = .030 x (ARKPM + 1.4) x MP / 48: wins over a replacement player (ARKPM -1.4, what freely available players produce), 2.46 wins per point of ARKPM over a full season's minutes; both fit to NBA team wins 2011-26">VORA</th>
         <th data-sort="pos" class="cfb__g" title="position (Basketball-Reference), rank at position within the filters and view">Pos</th>
         <th data-sort="tm" class="nbaxpm__team">Team</th>
         <th data-sort="age" data-num class="nbaxpm__ph" title="age on Feb 1 of the season">Age</th>
         <th data-sort="g" data-num class="nbaxpm__ph">G</th>
         <th data-sort="mp" data-num class="nbaxpm__ph">MP</th>
-        <th data-sort="xpm" data-num class="cfb__g" title="XPM = .5 DPM + .5 BPM plus a team adjustment (as BPM's): points per 100 possessions over an average player, as played; a team's players add up to its net rating. * = BPM only (no DPM row)">XPM</th>
-        <th data-sort="oxpm" data-num class="c-oxpm" title="O-XPM = .5 ODPM + .5 OBPM, team-adjusted to ORtg">O-XPM</th>
-        <th data-sort="dxpm" data-num class="c-dxpm" title="D-XPM = .5 DDPM + .5 DBPM, team-adjusted to DRtg">D-XPM</th>
-        <th data-sort="sxpm" data-num class="c-sxpm" title="pXPM: projected XPM next season = (200 x role mean + MP x XPM + .35 x MP and XPM last season + .1 x the season before) / (200 + the weighted MP) + the aging curve to next season's age; role mean -2 + ln(1 + MP82 / 100) (MP82: minutes on an 82-game pace). Fit on next-season XPM 2011-26, held out. Below: the 80% range of next season's XPM, wider for a player with fewer minutes behind the number">pXPM</th>
-        <th data-sort="soxpm" data-num class="c-sxpm" title="pO-XPM: projected offensive XPM next season (pXPM's offense side)">pO-XPM</th>
-        <th data-sort="sdxpm" data-num class="c-sxpm" title="pD-XPM: projected defensive XPM next season (pXPM's defense side)">pD-XPM</th>
-        <th data-sort="pxpm" data-num class="c-pxpm" title="Proj: XPM to date blended with his preseason prior (his two seasons before, aged and shrunk) by minutes, k = 509 minutes for veterans and 809 for newcomers, fit on 2012-26 season-end XPM. Below: the 80% range for his true level. Display only">Proj</th>
-        <th data-sort="p3" data-num class="c-p3" title="3Y: projected XPM over the next three seasons x the chance he plays in them, the rest at replacement (-2). Below: next season (1Y), given he plays. Display only">3Y</th>
-        <th data-sort="ovr" data-num class="c-ovr" title="OVR: overall 0-99 on pXPM (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season only">OVR</th>
+        <th data-sort="xpm" data-num class="cfb__g" title="ARKPM = .5 DPM + .5 BPM plus a team adjustment (as BPM's): points per 100 possessions over an average player, as played; a team's players add up to its net rating. * = BPM only (no DPM row)">ARKPM</th>
+        <th data-sort="oxpm" data-num class="c-oxpm" title="O-ARKPM = .5 ODPM + .5 OBPM, team-adjusted to ORtg">O-ARKPM</th>
+        <th data-sort="dxpm" data-num class="c-dxpm" title="D-ARKPM = .5 DDPM + .5 DBPM, team-adjusted to DRtg">D-ARKPM</th>
+        <th data-sort="sxpm" data-num class="c-sxpm" title="pARKPM: projected ARKPM next season = (200 x role mean + MP x ARKPM + .35 x MP and ARKPM last season + .1 x the season before) / (200 + the weighted MP) + the aging curve to next season's age; role mean -2 + ln(1 + MP82 / 100) (MP82: minutes on an 82-game pace). Fit on next-season ARKPM 2011-26, held out. Below: the 80% range of next season's ARKPM, wider for a player with fewer minutes behind the number">pARKPM</th>
+        <th data-sort="soxpm" data-num class="c-sxpm" title="pO-ARKPM: projected offensive ARKPM next season (pARKPM's offense side)">pO-ARKPM</th>
+        <th data-sort="sdxpm" data-num class="c-sxpm" title="pD-ARKPM: projected defensive ARKPM next season (pARKPM's defense side)">pD-ARKPM</th>
+        <th data-sort="pxpm" data-num class="c-pxpm" title="Proj: ARKPM to date blended with his preseason prior (his two seasons before, aged and shrunk) by minutes, k = 509 minutes for veterans and 809 for newcomers, fit on 2012-26 season-end ARKPM. Below: the 80% range for his true level. Display only">Proj</th>
+        <th data-sort="p3" data-num class="c-p3" title="3Y: projected ARKPM over the next three seasons x the chance he plays in them, the rest at replacement (-2). Below: next season (1Y), given he plays. Display only">3Y</th>
+        <th data-sort="ovr" data-num class="c-ovr" title="OVR: overall 0-99 on pARKPM (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season only">OVR</th>
         <th data-sort="dpm" data-num class="cfb__g nbaxpm__src c-dpm" title="databallr DPM (O / D below)">DPM</th>
         <th data-sort="bpm" data-num class="nbaxpm__src c-bpm" title="Basketball-Reference BPM (O / D below)">BPM</th>
       </tr></thead>
@@ -97,7 +97,7 @@
   // predictive badges (scripts/nba_badges.py, the CFB board's pixel medals): [name, tier, pct, stat], best first
   var TIER = { p: 'Platinum', g: 'Gold', s: 'Silver', b: 'Bronze' };
   function nth(n) { var t = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'; return n + t; }
-  function medals(p) { return p.bdg ? '<span class="cfb__medals" title="' + esc(p.bdg.map(function (b) { return TIER[b[1]] + ' ' + b[0] + ': ' + nth(b[2]) + ' pct at position, ' + b[3]; }).join('\n') + '\npredictive of next-season XPM beyond the XPM') + '">' + p.bdg.slice(0, 4).map(function (b) { return '<i class="cfb__medal cfb__medal--' + b[1] + '"></i>'; }).join('') + '</span>' : ''; }
+  function medals(p) { return p.bdg ? '<span class="cfb__medals" title="' + esc(p.bdg.map(function (b) { return TIER[b[1]] + ' ' + b[0] + ': ' + nth(b[2]) + ' pct at position, ' + b[3]; }).join('\n') + '\npredictive of next-season ARKPM beyond the ARKPM') + '">' + p.bdg.slice(0, 4).map(function (b) { return '<i class="cfb__medal cfb__medal--' + b[1] + '"></i>'; }).join('') + '</span>' : ''; }
   // ESPN headshot (ph = ESPN id, scripts/faces.py) through ESPN's resizer; none, or one that fails, shows the neutral frame (lazy, so only the rows in view load)
   // team logo (static/img/nba/<abbr>.png), 16 px inline; a code with no file drops it
   function tl(t) { t = String(t || '').split('/').pop(); return t ? '<img class="cfb__logo cfb__logo--in" src="/img/nba/' + esc(t.toLowerCase()) + '.png" alt="" width="16" height="16" loading="lazy" onerror="this.remove()"> ' : ''; }
@@ -138,7 +138,7 @@
     }).sort(function (a, b) { return b[key] - a[key] || b.mp - a.mp; });
     var pr = {};
     list.forEach(function (p, i) { p.rk = i + 1; p.pr = (pr[p.pos] = (pr[p.pos] || 0) + 1); });
-    var wkf = data.wkFrom, WL = { vorx: 'VORX', pxpm: 'XPM (proj)', p3: '3Y', xpm: 'XPM', sxpm: 'pXPM', soxpm: 'pO-XPM', sdxpm: 'pD-XPM', oxpm: 'O-XPM', dxpm: 'D-XPM' };   // ± follows the view's key
+    var wkf = data.wkFrom, WL = { vorx: 'VORA', pxpm: 'ARKPM (proj)', p3: '3Y', xpm: 'ARKPM', sxpm: 'pARKPM', soxpm: 'pO-ARKPM', sdxpm: 'pD-ARKPM', oxpm: 'O-ARKPM', dxpm: 'D-ARKPM' };   // ± follows the view's key
     __wk.rank(list, 'rk', key === 'vorx' ? null : key); if (!list.some(function (p) { return p.wb != null; })) wkf = null;   // a view with no base yet: no column
     __wk.show(win, wkf);
     var shown = list.length;
@@ -156,29 +156,29 @@
     var pages = Math.max(1, Math.ceil(list.length / PER)); page = Math.min(page, pages - 1);
     function k(c) { return c === key ? ' is-key' : ''; }
     table.dataset.key = key;
-    // the board shows only columns every player has: before a season's first BPM/DPM posts (XPM is the prior) those columns go
+    // the board shows only columns every player has: before a season's first BPM/DPM posts (ARKPM is the prior) those columns go
     table.classList.toggle('no-dpm', !data.players.some(function (p) { return p.dpm != null; }));
     table.classList.toggle('no-proj', !data.proj); 
     table.classList.toggle('no-bpm', !data.players.some(function (p) { return p.bpm != null; }));
-    // the number the view ranks by sits right after ±, then Pos, Team, Age, G, MP, then XPM's O / D split and the other
+    // the number the view ranks by sits right after ±, then Pos, Team, Age, G, MP, then ARKPM's O / D split and the other
     // value numbers (the board standard, Nov 23 2026); headers move with it
-    // the VORX view keeps XPM ahead of VORX (Noah, Nov 28 2026: XPM before VORX on descriptive boards)
-    // one table, every number a column in a fixed order (Noah, Nov 28 2026: no view buttons; XPM before VORX); a header
-    // click ranks by that column, the key in teal; with none picked a qualified board ranks by XPM, an all-player one by VORX
+    // the VORA view keeps ARKPM ahead of VORA (Noah, Nov 28 2026: ARKPM before VORA on descriptive boards)
+    // one table, every number a column in a fixed order (Noah, Nov 28 2026: no view buttons; ARKPM before VORA); a header
+    // click ranks by that column, the key in teal; with none picked a qualified board ranks by ARKPM, an all-player one by VORA
     var VAL = ['xpm', 'oxpm', 'dxpm', 'vorx', 'sxpm', 'soxpm', 'sdxpm', 'pxpm', 'p3', 'ovr'],
         order = VAL.concat(['pos', 'tm', 'age', 'g', 'mp', 'dpm', 'bpm']), grp = { vorx: 1, sxpm: 1, pxpm: 1, ovr: 1, pos: 1, dpm: 1 },
         lead = key === 'vorx' ? ['xpm', 'vorx'] : key === 'xpm' ? ['xpm', 'vorx'] : [key, 'xpm'], rest = VAL.filter(function (c) { return lead.indexOf(c) < 0 && c !== 'ovr'; });
     var hr = ths[0].parentNode;
     ['rk', 'n', 'wk'].concat(order).forEach(function (c) { var th = ths.filter(function (t) { return t.dataset.sort === c; })[0]; if (th) { th.classList.toggle('cfb__g', !!grp[c]); hr.appendChild(th); } });
-    // the GFX follows the view (metric audit Nov 24 2026): its key after the player (pXPM view: pXPM leads), then Pos, MP
-    // and the first three of the rest; the default view keeps VORX, XPM, O-XPM, D-XPM
-    var GL = { xpm: 'XPM', oxpm: 'O-XPM', dxpm: 'D-XPM', vorx: 'VORX', sxpm: 'pXPM', soxpm: 'pO-XPM', sdxpm: 'pD-XPM', pxpm: 'Proj', p3: '3Y', ovr: 'OVR' };
+    // the GFX follows the view (metric audit Nov 24 2026): its key after the player (pARKPM view: pARKPM leads), then Pos, MP
+    // and the first three of the rest; the default view keeps VORA, ARKPM, O-ARKPM, D-ARKPM
+    var GL = { xpm: 'ARKPM', oxpm: 'O-ARKPM', dxpm: 'D-ARKPM', vorx: 'VORA', sxpm: 'pARKPM', soxpm: 'pO-ARKPM', sdxpm: 'pD-ARKPM', pxpm: 'Proj', p3: '3Y', ovr: 'OVR' };
     win.dataset.gfxCols = ['RK', 'Player'].concat(lead.map(function (c) { return GL[c]; }), rest.slice(0, 4 - lead.length).map(function (c) { return GL[c]; }), ['Pos', 'MP']).join(',');
     ths.forEach(function (th) { th.classList.toggle('is-key', th.dataset.sort === key); });
     function g(c) { return grp[c] ? ' cfb__g' : ''; }
     var CELL = {
       xpm: function (p) { return '<td class="cfb__num nbaxpm__v' + k('xpm') + g('xpm') + '">' + sg(p.xpm) + (p.dpm == null && p.bpm != null ? '<span class="cfb__dim" title="BPM only: no DPM row">*</span>' : '') + '</td>'; },
-      sxpm: function (p) { return '<td class="cfb__num c-sxpm nbaxpm__v' + k('sxpm') + g('sxpm') + '">' + sg(p.sxpm) + (p.sxsd == null || p.sxpm == null ? '' : '<span class="cfb__dim nbaxpm__od" title="80% range of next season\'s XPM">' + (p.sxpm - 1.2816 * p.sxsd).toFixed(1) + '–' + (p.sxpm + 1.2816 * p.sxsd).toFixed(1) + '</span>') + '</td>'; },
+      sxpm: function (p) { return '<td class="cfb__num c-sxpm nbaxpm__v' + k('sxpm') + g('sxpm') + '">' + sg(p.sxpm) + (p.sxsd == null || p.sxpm == null ? '' : '<span class="cfb__dim nbaxpm__od" title="80% range of next season\'s ARKPM">' + (p.sxpm - 1.2816 * p.sxsd).toFixed(1) + '–' + (p.sxpm + 1.2816 * p.sxsd).toFixed(1) + '</span>') + '</td>'; },
       soxpm: function (p) { return '<td class="cfb__num c-sxpm nbaxpm__v' + k('soxpm') + '">' + sg(p.soxpm) + '</td>'; },
       sdxpm: function (p) { return '<td class="cfb__num c-sxpm nbaxpm__v' + k('sdxpm') + '">' + sg(p.sdxpm) + '</td>'; },
       pxpm: function (p) { return '<td class="cfb__num c-pxpm nbaxpm__v' + k('pxpm') + g('pxpm') + '">' + (p.pxpm == null ? '' : sg(p.pxpm) + '<span class="cfb__dim nbaxpm__od" title="80% range">' + p.lo.toFixed(1) + '–' + p.hi.toFixed(1) + '</span>') + '</td>'; },
@@ -197,7 +197,7 @@
     };
     var gfxRow = function (p) {
       return '<tr><td class="cfb__rk">' + p.rk + '</td>' +
-        '<td>' + face(p) + '<b>' + esc(p.n) + '</b>' + medals(p) + (p.rook ? ' <span class="nflwar__rook" data-term="R" title="first season on the XPM board">R</span>' : '') + ' <span class="cfb__dim nbaxpm__tm">' + tl(p.tm) + esc(p.tm) + ' · ' + p.mp + ' MP</span></td>' +
+        '<td>' + face(p) + '<b>' + esc(p.n) + '</b>' + medals(p) + (p.rook ? ' <span class="nflwar__rook" data-term="R" title="first season on the ARKPM board">R</span>' : '') + ' <span class="cfb__dim nbaxpm__tm">' + tl(p.tm) + esc(p.tm) + ' · ' + p.mp + ' MP</span></td>' +
         __wk.rk(p, wkf, WL[key] || key, null, p[key]) +
         order.map(function (c) { return CELL[c](p); }).join('') + '</tr>';
     };
@@ -211,7 +211,7 @@
     count.textContent = (q ? list.length + ' of ' : '') + shown + ' players' + (e.mp.value === '' ? ' · ' + qual + '+ MP' : '');
     pager.hidden = pages < 2; pageEl.textContent = page + 1; pagesEl.textContent = pages;
     var t = new Date(data.asof);
-    asof.title = data.prior ? 'XPM is last seasons\u2019 (shrunk) until BPM and DPM post' : ''; asof.textContent = data.label + ' · ' + data.games + (data.games === 1 ? ' game' : ' games') + ' · updated ' + MON[t.getUTCMonth()] + ' ' + t.getUTCDate() + ', ' + t.getUTCFullYear(); if (window.__arkFreshSet) window.__arkFreshSet(asof, data.asof, 'nba', bar.elements.season.value === win.dataset.cur);
+    asof.title = data.prior ? 'ARKPM is last seasons\u2019 (shrunk) until BPM and DPM post' : ''; asof.textContent = data.label + ' · ' + data.games + (data.games === 1 ? ' game' : ' games') + ' · updated ' + MON[t.getUTCMonth()] + ' ' + t.getUTCDate() + ', ' + t.getUTCFullYear(); if (window.__arkFreshSet) window.__arkFreshSet(asof, data.asof, 'nba', bar.elements.season.value === win.dataset.cur);
     ths.forEach(function (th) { th.removeAttribute('aria-sort'); if (th.dataset.sort === sortKey) th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending'); });
   }
   // the season's teams (codes change: NJN to BRK, CHA to CHO), keeping the pick when the team still exists
@@ -227,15 +227,15 @@
     if (cache[s]) { data = cache[s]; teams(); loading.hidden = true; render(); return; }
     loading.hidden = false; loading.textContent = 'loading…';
     var pj = s === win.dataset.cur ? fetch(win.dataset.proj).then(function (r) { return r.json(); }).catch(function () { return null; }) : Promise.resolve(null);
-    // R chip: his first season on the XPM board (scripts/rookies.py, the rookies tab's own list, by bbref id)
+    // R chip: his first season on the ARKPM board (scripts/rookies.py, the rookies tab's own list, by bbref id)
     rook = rook || fetch(win.dataset.rook).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
     Promise.all([fetch(win.dataset.src + s + '.json').then(function (r) { return r.json(); }), pj, rook, s === win.dataset.cur && window.__arkOvr ? window.__arkOvr('nba') : null]).then(function (a) {
       var d = a[0], pr = a[1], rk = {}, ov = a[3];
       if (ov) d.players.forEach(function (p) { var o = ov(p.n, p.tm); if (o) p.ovr = o[0]; }); (a[2][s] || []).forEach(function (id) { rk[id] = 1; });
       d.players.forEach(function (p) { p.rook = !!rk[p.id]; });
-      // rXPM on this board = the team-adjusted blend (txpm / toxpm / tdxpm, scripts/nba_xpm.py team_adj); bxpm keeps the box blend
+      // rARKPM on this board = the team-adjusted blend (txpm / toxpm / tdxpm, scripts/nba_xpm.py team_adj); bxpm keeps the box blend
       d.players.forEach(function (p) { if (p.txpm != null) { p.bxpm = p.xpm; p.xpm = p.txpm; p.oxpm = p.toxpm; p.dxpm = p.tdxpm; } var w = p.wx; if (w) { w.xpm = w.txpm; w.oxpm = w.toxpm; w.dxpm = w.tdxpm; } });   // wx: the same columns a week back
-      // XPM (proj) for the season in progress (scripts/nba_proj.py), joined on the bbref id
+      // ARKPM (proj) for the season in progress (scripts/nba_proj.py), joined on the bbref id
       if (pr && pr.season === d.season) {
         var by = {}; pr.players.forEach(function (p) { by[p.id] = p; });
         d.players.forEach(function (p) { var x = by[p.id]; if (x) { p.pxpm = x.pxpm; p.lo = x.lo; p.hi = x.hi; p.p1 = x.p1; p.p3 = x.p3; if (x.w0 != null) { p.wx = p.wx || {}; p.wx.pxpm = x.w0; if (x.wx) p.wx.p3 = x.wx.p3; } } });

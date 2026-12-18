@@ -3,7 +3,7 @@
        table, a column per value or stat (no stat toggles, Nov 28 2026): the full-season median (to date + rest of season)
        with its 20th to 80th percentile range under it, to date and the rest-of-season percentiles in the cell's hover.
        A stat shows only when every row in the filters has it (NFL: a position chip opens that position's stats). The
-       first column (VORX / WAR) ranks the board; a header click on another stat ranks by it. NFL PPR/G has its own
+       first column (VORA / WAR) ranks the board; a header click on another stat ranks by it. NFL PPR/G has its own
        season quantiles (ssn: a ratio's percentiles aren't to date + rest of season). */ -}}
 {{- $sport := .Get "sport" -}}
 <div class="win cfb nbaxpm pctl"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }} data-pctl {{ if in (slice "nhl" "nba" "nfl") $sport }}data-gfx-logo="/img/{{ $sport }}/{}.png" {{ end }}data-src="{{ printf "data/pctl-%s.json" $sport | relURL }}" {{ if eq $sport "nba" }}data-xsrc="{{ "data/nba-proj.json" | relURL }}" {{ end }}data-gfx-cols="RK,Player">
@@ -82,8 +82,8 @@
              { k: 'age', l: 'Age', num: 1, cls: '', t: 'age this season' },
              { k: 'g', l: 'GP', num: 1, cls: '', t: 'games played' }];
     var OC = [{ k: 'ovr', l: 'OVR', num: 1, cls: 'cfb__g', t: 'OVR: overall 0-99 on the sport\'s most predictive rate (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90)' }];
-    var XC = [{ k: 'x1', l: '1Y XPM', num: 1, cls: '', x: 1, t: '1Y: projected XPM next season when he plays, minutes-weighted. Time off the board is not counted' },
-              { k: 'x3', l: '3Y XPM', num: 1, cls: '', x: 1, t: '3Y: projected XPM over the next three seasons when he plays, minutes-weighted. Time off the board is not counted' }];
+    var XC = [{ k: 'x1', l: '1Y ARKPM', num: 1, cls: '', x: 1, t: '1Y: projected ARKPM next season when he plays, minutes-weighted. Time off the board is not counted' },
+              { k: 'x3', l: '3Y ARKPM', num: 1, cls: '', x: 1, t: '3Y: projected ARKPM over the next three seasons when he plays, minutes-weighted. Time off the board is not counted' }];
     function sx(x) { return x == null ? '<span class="cfb__dim">–</span>' : x < 0 ? '<span class="cfb__down">' + x.toFixed(1) + '</span>' : '+' + x.toFixed(1); }
     // a stat's percentile i (0 P20, 1 P50, 2 P80) over the span: ssn = to date + rest of season (PPR/G: its own season quantiles)
     function q(r, k, i, span) {
@@ -106,7 +106,7 @@
         return (!pos || (pos === 'SK' ? r.pos !== 'G' : r.pos === pos)) && (!team || r.tm === team) && (!who || (who === 'r') === !!r.r) &&
           (!ag || (r.age != null && r.age >= ag[0] && r.age < ag[1] + 1));
       });
-      // the lead value (VORX / WAR) always, then only the stats every row in the filters has (board rule: no column some players lack)
+      // the lead value (VORA / WAR) always, then only the stats every row in the filters has (board rule: no column some players lack)
       var S = D.targets.filter(function (t, i) { return !i || list.length && list.every(function (r) { return has(r, t.k); }); });
       if (!S.some(function (t) { return t.k === stat; })) stat = S[0].k;
       var num = function (r, k, i) { var v = q(r, k, i, 'ssn'); return v == null ? -1e9 : v; };
@@ -123,7 +123,7 @@
       if (sortKey !== 'rk') __rr(list, 'rk', dir, best, function (p) { return val(p, sortKey); });
       if (qs) list = list.filter(function (r) { return (r.n + ' ' + r.tm + ' ' + r.pos).toLowerCase().indexOf(qs) >= 0; });
       var pages = Math.max(1, Math.ceil(list.length / PER)); page = Math.min(page, pages - 1);
-      // RK | Player | the first stat | Pos, Age, G | the other stats | 1Y, 3Y XPM (NBA)
+      // RK | Player | the first stat | Pos, Age, G | the other stats | 1Y, 3Y ARKPM (NBA)
       var SC = S.map(function (t) { return { k: t.k, l: t.l + (t.g ? '' : ''), num: 1, st: t, cls: 'nbaxpm__v' + (t.k === stat ? ' is-key' : ''),
         t: t.l + (t.g ? ' a game' : '') + ', full season (to date + rest of season): median, with the 20th to 80th percentile range under it; hover a cell for to date and the rest of season' +
            (t.hits ? '. held out ' + D.test + ': ' + t.hits.map(function (x) { return (x * 100).toFixed(1) + '%'; }).join(' / ') + ' of outcomes fell below P20 / P50 / P80' : '') }; });

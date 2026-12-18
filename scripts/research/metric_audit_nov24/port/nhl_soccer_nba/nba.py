@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Port round, NBA descriptive (prereg.md B2): rXPM-G, the per-game mean of a game-level team-adjusted box value (the
-CBB GBPM analogue), against rXPM (txpm) on held-out describe of team win%; plus the duplicate game check.
+"""Port round, NBA descriptive (prereg.md B2): rARKPM-G, the per-game mean of a game-level team-adjusted box value (the
+CBB GBPM analogue), against rARKPM (txpm) on held-out describe of team win%; plus the duplicate game check.
 Seasons 2019..2026 (ESPN box lines scripts/nba_pbox_hist.json.gz); static/data/nba-xpm/2027.json (lockbox) never read.
-NBA pXPM belongs to another thread and is not touched.
+NBA pARKPM belongs to another thread and is not touched.
     python3 scripts/research/metric_audit_nov24/port/nhl_soccer_nba/nba.py [project files dir] -> nba.json"""
 import gzip, json, math, os, sys
 from collections import defaultdict
@@ -78,7 +78,7 @@ def espn_rows(S, key):
     return [(5 * s[t] / tm[t], ESPNV[S]['team'][t][0], ESPNV[S]['team'][t][1]) for t in s]
 
 
-# ---- rXPM, BPM (bbref space)
+# ---- rARKPM, BPM (bbref space)
 P = pd.read_csv(f'{PF}/cbb/xpm/players.csv', low_memory=False, usecols=['year', 'pid', 'tm', 'mp'])
 P = P[~P.tm.astype(str).str.match(r'^\dTM$|^TOT$')].copy(); P['mp'] = pd.to_numeric(P.mp, errors='coerce').fillna(0)
 T = pd.read_csv(f'{PF}/cbb/xpm/teams.csv')
@@ -117,9 +117,9 @@ def ins(R, j):
     a = [r for S in SEAS for r in centre(R[S], j)]; return float(np.corrcoef(*zip(*a))[0, 1] ** 2)
 
 
-M = {'rXPM (txpm)': {S: bb_rows(S, 'txpm') for S in SEAS}, 'XPM': {S: bb_rows(S, 'xpm') for S in SEAS},
+M = {'rARKPM (txpm)': {S: bb_rows(S, 'txpm') for S in SEAS}, 'ARKPM': {S: bb_rows(S, 'xpm') for S in SEAS},
      'BPM': {S: bb_rows(S, 'bpm') for S in SEAS},
-     'rXPM-G (per-game mean, game-anchored box)': {S: espn_rows(S, 'G') for S in SEAS},
+     'rARKPM-G (per-game mean, game-anchored box)': {S: espn_rows(S, 'G') for S in SEAS},
      'same box, season-anchored': {S: espn_rows(S, 'Ssn') for S in SEAS}}
 OUT = {'asof': '2026-11-24', 'seasons': [SEAS[0], SEAS[-1]], 'games': len(GAMES), 'metrics': {}}
 HD = {}
@@ -128,10 +128,10 @@ for k, R in M.items():
     OUT['metrics'][k] = {'describeWin': round(ins(R, 1), 4), 'describeWinHeld': round(hr2(HD[k]), 4),
                          'describeNet': round(ins(R, 2), 4), 'teamSeasons': sum(len(R[S]) for S in SEAS)}
     print(k, OUT['metrics'][k], flush=True)
-a, b = HD['rXPM-G (per-game mean, game-anchored box)'], HD['rXPM (txpm)']
+a, b = HD['rARKPM-G (per-game mean, game-anchored box)'], HD['rARKPM (txpm)']
 d = np.array([(b[S][0] - a[S][0]) / b[S][1] for S in SEAS]); t = float(d.mean() / (d.std(ddof=1) / math.sqrt(len(d))))
-OUT['B2'] = {'target': 'held-out describe R2, team win%', 'before': OUT['metrics']['rXPM (txpm)']['describeWinHeld'],
-             'after': OUT['metrics']['rXPM-G (per-game mean, game-anchored box)']['describeWinHeld'], 't': round(t, 2),
+OUT['B2'] = {'target': 'held-out describe R2, team win%', 'before': OUT['metrics']['rARKPM (txpm)']['describeWinHeld'],
+             'after': OUT['metrics']['rARKPM-G (per-game mean, game-anchored box)']['describeWinHeld'], 't': round(t, 2),
              'p': round(1 - 0.5 * (1 + erf(t / math.sqrt(2))), 4), 'seasonsBetter': int((d > 0).sum()), 'n': len(SEAS)}
 a2 = HD['same box, season-anchored']; d2 = np.array([(a2[S][0] - a[S][0]) / a2[S][1] for S in SEAS])
 OUT['B2_mechanism_vs_season_anchored'] = {'t': round(float(d2.mean() / (d2.std(ddof=1) / math.sqrt(len(d2)))), 2),

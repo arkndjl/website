@@ -250,8 +250,8 @@ def xbpm_of(f, fit):
 
 _SHIFT = None
 def xpm_now(ln, team):
-    """XPM (rXPM) to date for a live line: BPM plus his team's shift to its game totals (scripts/data/cbb_xpm_shift.json,
-    written by the last cbb_tabs.py run); BPM when the team has no shift yet. xXPM blends toward this."""
+    """ARKPM (rARKPM) to date for a live line: BPM plus his team's shift to its game totals (scripts/data/cbb_xpm_shift.json,
+    written by the last cbb_tabs.py run); BPM when the team has no shift yet. xARKPM blends toward this."""
     global _SHIFT
     if _SHIFT is None:
         try:
@@ -266,11 +266,11 @@ def weight(n, k):
 
 
 def pxn_of(pre, now, w, team_g, full_games):
-    """pXPM after this season (the board form's projection of next season: Transfer%, landing and the team builder are
-    fit on it, scripts/cbb_market_fit.py rate()). pre = what the preseason board had (his pXPM through last season, a
-    newcomer's xXPM), now = pXPM on his career with this season's line (cbb_fit.features on next_career: pxpm2), w = the
+    """pARKPM after this season (the board form's projection of next season: Transfer%, landing and the team builder are
+    fit on it, scripts/cbb_market_fit.py rate()). pre = what the preseason board had (his pARKPM through last season, a
+    newcomer's xARKPM), now = pARKPM on his career with this season's line (cbb_fit.features on next_career: pxpm2), w = the
     in-season weight of the line. The weight reaches 1 with the team's last game, where the number is the fit's own form.
-    scripts/research/ctx_nov27/cbb (h1, h2): at season end against the xXPM those models were served, next-season rXPM
+    scripts/research/ctx_nov27/cbb (h1, h2): at season end against the xARKPM those models were served, next-season rARKPM
     RMSE 2.570 -> 2.443 (11/11 pairs, t 29.6), Transfer% held-out log loss .8988 -> .8862 (t 6.4, AUC .704 -> .725),
     landing top 10 15.3% -> 16.5% (t 7.5)"""
     if now is None: return pre
@@ -792,7 +792,7 @@ def main():
             xn = xpm_now(ln, row[ci['team']])
             rate = (xb0 * kb + xn * ln['n']) / (kb + ln['n'])
             # rest-of-season minutes at least kb: a deep-bench line (0.2 min at BPM 490) otherwise weighs its own
-            # few minutes as heavily as the shrunk rate and shows xXPM +45
+            # few minutes as heavily as the shrunk rate and shows xARKPM +45
             n_ros = max(kb, (ln['mp'] or 0) * max(0.0, full_games - ln['team_g']) * min(1.0, ln['gp'] / max(1, ln['team_g'])))
             rec['seas'] = next_career(cc, ln)['seasons']   # npos reads minutes played, not the full-season projection
             rec.update(e=(1 - w) * e0 + w * e1, p=(1 - w) * p0 + w * p1, parts=[(k, v, x) for k, (v, x) in mix.items()],
@@ -845,7 +845,7 @@ def main():
     # fvd: the FV outlook (scripts/fv_dist.py); fvg: the grade; bdg: badges; e: E[FV] after the stages (the FV inputs add up to it)
     # xb0: preseason xBPM under today's model (the breakouts tab's baseline, scripts/cbb_tabs.py)
     # npos: projected NBA position (scripts/cbb_nbapos.py, display only): odds at PG..C, expected position, change flag
-    # pxn: pXPM after this season (pxn_of), the market models' input
+    # pxn: pARKPM after this season (pxn_of), the market models' input
     add = [c for c in ('fvd', 'fvg', 'bdg', 'e', 'xb0', 'fv0', 'npos', 'mht', 'mwt', 'msrc', 'pxn') if c not in ci]
     meas = measurer()
     out_cols = cols + ['now', 'w', 'src'] + add
@@ -898,7 +898,7 @@ def main():
     print(f'{played} of {len(recs)} players have played; games through {last}')
     wi = out_cols.index('w')
     for o in out[:20]:
-        print(f"{o[ci['ovr']]:3d} {o[ci['name']]:24s} {o[ci['team']]:18s} FV {o[ci['fv']]} w {o[wi]:.2f} NBA {o[ci['nbaP']]:.2f} xXPM {o[ci['xbpm']]}")
+        print(f"{o[ci['ovr']]:3d} {o[ci['name']]:24s} {o[ci['team']]:18s} FV {o[ci['fv']]} w {o[wi]:.2f} NBA {o[ci['nbaP']]:.2f} xARKPM {o[ci['xbpm']]}")
 
 
 if __name__ == '__main__':

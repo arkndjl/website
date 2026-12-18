@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Offensive line play parts for NFL XV (scripts/nfl_xv.py): what the five on the field allowed, from nflverse
+"""Offensive line play parts for NFL ARKV (scripts/nfl_xv.py): what the five on the field allowed, from nflverse
 play-by-play and participation (who was on the field, was_pressure), 2018 on.
 
     python3 scripts/nfl_ol.py [years]     # scripts/.cache/nfl/ol_<y>.json, {gsis|team: parts}
@@ -20,10 +20,10 @@ falls back to the snap-weighted unit stat where there is no rotation to tell the
   u_*    the raw on-field unit rates (snap-weighted team attribution, no adjustment); u_ybc: the team's yards before
          contact a carry (PFR advanced rushing) in the games he played
 
-    python3 scripts/nfl_ol.py --test --xv  # data/nfl_ol_backtest.json (parts: stability, unit, contracts; xv: XV variants)
+    python3 scripts/nfl_ol.py --test --xv  # data/nfl_ol_backtest.json (parts: stability, unit, contracts; xv: ARKV variants)
     OL_CLEAN=1 OL_TAG=_clean python3 scripts/nfl_ol.py   # the same parts from healthy-line games only (see --xv)
 
-Results (2026-11-01, 2018-25): nothing passes, so XV keeps penalties as the only OL part and AV keeps snaps.
+Results (2026-11-01, 2018-25): nothing passes, so ARKV keeps penalties as the only OL part and AV keeps snaps.
   stability   year to year among regulars, all / changed teams: unit rates .24-.33 / .04-.12 (the team, not the player);
               ridge parts .02-.16 / .05-.16; gap .08 / .00; penalties .33 / .31 (the one individual trait that repeats)
   unit        next season's unit pressure rate or line yards from the returning linemen's parts, beyond last season's
@@ -31,13 +31,13 @@ Results (2026-11-01, 2018-25): nothing passes, so XV keeps penalties as the only
               t 1.7; every line-yards part loses
   contracts   rank among linemen of the next veteran deal (274): unit line yards .27, run EPA .21 against AV WAR .27 and
               snap share .40; beyond snap share the parts add .03-.25 partial r, under playing time
-  XV          each variant refit in nfl_xv.py's backtest, only the linemen's values changed. The board blend's missed-games
+  ARKV          each variant refit in nfl_xv.py's backtest, only the linemen's values changed. The board blend's missed-games
               t against the shipped values:
                 same games    pass EPA 8.6: circular, a part read off on/off splits that include the very games he
                               missed, so the test scores itself
                 last season   -.7 to .6: parts that don't repeat carry no value into the next season's absences
                 clean         healthy-line games only (no circularity): 1.2-1.9 (unit pressure + line yards + pass EPA
-                              XV alone 2.2, but the blend 1.85, forward R^2 -.004, t -1.5, and pass EPA is the QB's);
+                              ARKV alone 2.2, but the blend 1.85, forward R^2 -.004, t -1.5, and pass EPA is the QB's);
                               yards before contact .2
 """
 
@@ -260,14 +260,14 @@ def corr(a, b):
 
 def tests():
     import numpy as np
-    import nfl_xv as XV
-    S = XV.load()
+    import nfl_xv as ARKV
+    S = ARKV.load()
     T = {y: load(y) for y in S}
     # lineman seasons (summed over teams for the year-to-year test)
     rows = {}
     for y, d in S.items():
         for p in d['players']:
-            if XV.GROUP_OF[p['sub']] != 'OL':
+            if ARKV.GROUP_OF[p['sub']] != 'OL':
                 continue
             o = lookup(T[y], p['gsis'], p['t'])
             if o:
@@ -306,7 +306,7 @@ def tests():
         unit[y] = {t: (u[0] / u[1], u[2] / u[3]) for t, u in U.items() if u[1] and u[3]}
     zs = {}
     for k in names:
-        # z of a lineman season on the regulars' pool (40%+), shrunk by sample as XV does
+        # z of a lineman season on the regulars' pool (40%+), shrunk by sample as ARKV does
         Kk = 300 if k != 'gap' else 60
         for y in S:
             L = [p for (yy, _), ps in rows.items() if yy == y for p in ps]
@@ -331,7 +331,7 @@ def tests():
                         continue
                     ret, sh = 0.0, 0.0
                     for p in S[y + 1]['players']:
-                        if p['t'] != t or XV.GROUP_OF[p['sub']] != 'OL':
+                        if p['t'] != t or ARKV.GROUP_OF[p['sub']] != 'OL':
                             continue
                         if (k, y, p['pfr']) in zs or k == 'none':
                             prev = [q for q in rows.get((y, p['pfr']), [])]
@@ -402,7 +402,7 @@ def ybc(y):
     return out
 
 
-# ---------------------------------------------------------------- XV tests
+# ---------------------------------------------------------------- ARKV tests
 # variants: (OL parts beside penalties, shrink K, table: '' all games / '_clean' healthy-line games, lag: last season's parts)
 VARIANTS = {
     'pepa (same games)': (['pepa_300'], 50, '', False),
@@ -424,18 +424,18 @@ VARIANTS = {
 
 
 def xv_run(extra, Kx, tag, lag, YB):
-    """nfl_xv's backtest with the OL parts extra beside penalties; held-out XV (season out, and next season out too)"""
-    import nfl_xv as XV
-    parts0, K0, rates0 = list(XV.PARTS['OL']), dict(XV.K), XV.rates
-    XV.PARTS['OL'] = ['pen'] + extra
+    """nfl_xv's backtest with the OL parts extra beside penalties; held-out ARKV (season out, and next season out too)"""
+    import nfl_xv as ARKV
+    parts0, K0, rates0 = list(ARKV.PARTS['OL']), dict(ARKV.K), ARKV.rates
+    ARKV.PARTS['OL'] = ['pen'] + extra
     for e in extra:
-        XV.K[e] = Kx
-    XV.COLS[:] = [(g, part) for g in XV.GROUPS for part in XV.PARTS[g]]
+        ARKV.K[e] = Kx
+    ARKV.COLS[:] = [(g, part) for g in ARKV.GROUPS for part in ARKV.PARTS[g]]
     T = {}
 
     def rates(p):
         r = rates0(p)
-        if XV.GROUP_OF[p['sub']] == 'OL' and extra:
+        if ARKV.GROUP_OF[p['sub']] == 'OL' and extra:
             y = p['y'] - 1 if lag else p['y']
             if y not in T:
                 os.environ['OL_TAG'] = tag; T[y] = load(y) or {}
@@ -450,30 +450,30 @@ def xv_run(extra, Kx, tag, lag, YB):
             for e in extra:
                 r[e] = pp.get(e, (None, 0))
         return r
-    XV.rates = rates
+    ARKV.rates = rates
     try:
-        res, model = XV.backtest()
-        S = XV.load(); XV.zscore(S); _, value, _ = W.sub_lines()
+        res, model = ARKV.backtest()
+        S = ARKV.load(); ARKV.zscore(S); _, value, _ = W.sub_lines()
         xv, xvf = {}, {}
         for y in sorted(S):
-            xv[y] = XV.xv_of(S, y, XV.fit_w(S, [v for v in S if v != y], model['lambda']), value)
-            xvf[y] = XV.xv_of(S, y, XV.fit_w(S, [v for v in S if v not in (y, y + 1)], model['lambda']), value)
+            xv[y] = ARKV.xv_of(S, y, ARKV.fit_w(S, [v for v in S if v != y], model['lambda']), value)
+            xvf[y] = ARKV.xv_of(S, y, ARKV.fit_w(S, [v for v in S if v not in (y, y + 1)], model['lambda']), value)
     finally:
-        XV.PARTS['OL'], XV.rates = parts0, rates0
-        XV.K.clear(); XV.K.update(K0)
-        XV.COLS[:] = [(g, part) for g in XV.GROUPS for part in XV.PARTS[g]]
+        ARKV.PARTS['OL'], ARKV.rates = parts0, rates0
+        ARKV.K.clear(); ARKV.K.update(K0)
+        ARKV.COLS[:] = [(g, part) for g in ARKV.GROUPS for part in ARKV.PARTS[g]]
     return res, model, xv, xvf
 
 
 def xv_tests():
-    """each variant against the shipped XV, with only the linemen's values changed (the rest of the lineup kept at the
-    shipped XV): missed games together (does the new OL value survive the old), forward and contracts, on XV and on
-    the board blend (.4 XV + .6 AV WAR)"""
-    import nfl_xv as XV
+    """each variant against the shipped ARKV, with only the linemen's values changed (the rest of the lineup kept at the
+    shipped ARKV): missed games together (does the new OL value survive the old), forward and contracts, on ARKV and on
+    the board blend (.4 ARKV + .6 AV WAR)"""
+    import nfl_xv as ARKV
     YB = {y: ybc(y) for y in YEARS}
-    S = XV.load()
+    S = ARKV.load()
     war = {y: [p['war'] for p in S[y]['players']] for y in S}
-    isol = {y: [XV.GROUP_OF[p['sub']] == 'OL' for p in S[y]['players']] for y in S}
+    isol = {y: [ARKV.GROUP_OF[p['sub']] == 'OL' for p in S[y]['players']] for y in S}
     _, _, base, basef = xv_run([], 0, '', False, YB)
     mix = lambda V, B: {y: [v if o else b for v, b, o in zip(V[y], B[y], isol[y])] for y in S}
     blend = lambda D: {y: [.4 * a + .6 * b for a, b in zip(D[y], war[y])] for y in S}
@@ -485,13 +485,13 @@ def xv_tests():
         if all(abs(a - b) < 1e-9 for y in S for a, b in zip(h[y], base[y])):
             out[name] = {'weights': {k: v for k, v in model['weights'].items() if k.startswith('OL.')}, 'sameAsShipped': True}
             continue
-        m = XV.missed_test(S, {'base': base, 'new': h})
-        mb = XV.missed_test(S, {'base': blend(base), 'new': blend(h)})
+        m = ARKV.missed_test(S, {'base': base, 'new': h})
+        mb = ARKV.missed_test(S, {'base': blend(base), 'new': blend(h)})
         out[name] = {'weights': {k: v for k, v in model['weights'].items() if k.startswith('OL.')}, 'olSd': sd(h),
                      'missed': m['new'], 'missedTogether': m['together']['new'], 'missedTogetherBlend': mb['together']['new'],
-                     'forward': XV.forward_test(S, {'base': basef, 'new': hf})['new'],
-                     'forwardBlend': XV.forward_test(S, {'base': blend(basef), 'new': blend(hf)})['new'],
-                     'market': XV.market_test(S, {'base': base, 'new': h})}
+                     'forward': ARKV.forward_test(S, {'base': basef, 'new': hf})['new'],
+                     'forwardBlend': ARKV.forward_test(S, {'base': blend(basef), 'new': blend(hf)})['new'],
+                     'market': ARKV.market_test(S, {'base': base, 'new': h})}
         print(name, json.dumps(out[name]), flush=True)
     return out
 

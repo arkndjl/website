@@ -6,7 +6,7 @@
 
 Each award has one pre-registered voter model (its COLS in the sport module: the board's value metric plus box
 stats, team success and narrative terms) and a null: the board's value metric alone where the board has one in every
-past season (NBA VORX / D-XPM, NHL WAR / GSAx, CBB BPM), else box production alone (football yards + touchdowns).
+past season (NBA VORA / D-ARKPM, NHL WAR / GSAx, CBB BPM), else box production alone (football yards + touchdowns).
 Test: leave one season out, score log P(actual winner); the voter model passes when it beats the null on held-out
 seasons (one-sided paired t, Holm across the sport's awards at .05) and wins most seasons. Only passing awards are
 published. numpy."""
@@ -19,7 +19,7 @@ OUT = os.path.join(ROOT, 'data', 'awards_fit.json')
 L2 = 1.0
 PREV = {}
 # races kept up on Noah's call when the voter model misses the gate (the test is still written as it came out, 'gate': False).
-# NBA DPOY, Nov 30 2026: D-XPM took a minutes term, D-XPM alone got better at the winner and the model's gain fell from .72
+# NBA DPOY, Nov 30 2026: D-ARKPM took a minutes term, D-ARKPM alone got better at the winner and the model's gain fell from .72
 # (t 2.33) to .44 (t 1.45); retest awards_dpoy_after_dxpm in data/retests.json
 CALL = {('nba', 'dpoy'): 'Noah, Nov 30 2026'}
 

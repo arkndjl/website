@@ -7,7 +7,7 @@
 
 Tests (pre-registered, leave one season out, Holm across all ten; scripts/breakout_lib.py):
   T1-T6  new signals, each added alone to the kept logistic (feature builders: scripts/cbb_breakout.py bo_extra);
-         the pXPM gap (Nov 26 2026: next season's projected XPM, point in time, over his best level so far) is tested the
+         the pARKPM gap (Nov 26 2026: next season's projected ARKPM, point in time, over his best level so far) is tested the
          same way after them
   T7     gradient-boosted trees (numpy, depth 3, early stopping on an inner split of the training seasons)
   T8     logistic + monotone hinge splines on the four strongest columns
@@ -30,7 +30,7 @@ import names as N  # noqa: E402
 
 COACH = os.path.join(R.ROOT, 'scripts', 'data', 'cbb_coaches.json')
 NTEST = 11
-TN = lambda i, k: f'T11 {k}' if k == 'pXPM gap' else f'T{i + 1} {k}'   # the pXPM gap joined after T1-T10 were numbered
+TN = lambda i, k: f'T11 {k}' if k == 'pARKPM gap' else f'T{i + 1} {k}'   # the pARKPM gap joined after T1-T10 were numbered
 
 
 def new_coaches(teams):

@@ -269,7 +269,7 @@ def group(lg, p):
 
 
 def heads(lg, T):
-    """headshot ids: NBA from the XPM season files (ESPN), NHL and NFL from the payroll rows"""
+    """headshot ids: NBA from the ARKPM season files (ESPN), NHL and NFL from the payroll rows"""
     if lg != 'nba':
         return {p.get('id'): p.get('ph') for p in T['players'] if p.get('ph')}
     d = os.path.join(ROOT, 'static', 'data', 'nba-xpm')
@@ -511,7 +511,7 @@ def build(lg):
         t['pvRk'] = rk
     lgAge = team_views(lg, teams, players, cap)
     teams.sort(key=lambda t: t['name'] or t['tm'])
-    out = {'lg': lg, 'vl': {'nba': 'VORX', 'nfl': 'WAR', 'nhl': 'WAR'}[lg], 'season': T['season'], 'label': T['label'], 'asof': T['asof'], 'years': T['years'], 'cap': cap,
+    out = {'lg': lg, 'vl': {'nba': 'VORA', 'nfl': 'WAR', 'nhl': 'WAR'}[lg], 'season': T['season'], 'label': T['label'], 'asof': T['asof'], 'years': T['years'], 'cap': cap,
            'min': T['min'], 'rate': r2(rate, 2), 'read': read, 'tax': T.get('tax'), 'apron1': T.get('apron1'), 'apron2': T.get('apron2'),
            'groups': GROUPS[lg], 'window': WINDOW, 'lgAge': lgAge, 'tv': TVM[0], 'posLines': bool(R.get('posPass')), 'line': R.get('line'),
            'test': {k: V.get(k) for k in ('n', 'years', 'acc', 'pass', 'realized')} if V else None,

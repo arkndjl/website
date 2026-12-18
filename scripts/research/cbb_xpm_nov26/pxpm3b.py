@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pxpm3.py found the fuller pXPM slightly worse in the game walk at the shipped params. Before calling it: does a retune
+"""pxpm3.py found the fuller pARKPM slightly worse in the game walk at the shipped params. Before calling it: does a retune
 of the rating-memory knobs that set how much the preseason prior counts (lam = games the prior is worth, ecarry) change
 the read?  python3 pxpm3b.py core|full  -> pxpm3b_<arm>.json (tune 2016-20 and held 2021-26 margin MAE at each setting)"""
 import copy, json, os, sys

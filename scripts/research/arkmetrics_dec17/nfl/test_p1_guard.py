@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """P1's guard (prereg.md): the audit's predict team (season n rate x n+1 snaps -> n+1 margin, slope fit without the pair,
-2018-24) for the shipped pXP/60 and for pXP/60 by component. XV in every row is on weights fit without n and n+1; the
+2018-24) for the shipped pXP/60 and for pXP/60 by component. ARKV in every row is on weights fit without n and n+1; the
 K, means and market slopes of each arm are fit without the target pair.
     python3 scripts/research/arkmetrics_dec17/nfl/test_p1_guard.py   -> results_p1_guard.json"""
 import json, os, sys

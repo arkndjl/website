@@ -223,7 +223,7 @@ def tune_phase():
         out[nm] = {"pick": grid[0][1], "ll": round(grid[0][0], 5), "grid": [[round(a, 5), b] for a, b in grid]}
     out["G_valid"] = {"ll": round(sc(dict(valid=True)), 5)}
     pool.close()
-    # player rating (RWA): walk-forward round-share MSE on the tune months not used for the scale
+    # player rating (ARKRWA): walk-forward round-share MSE on the tune months not used for the scale
     M, fp = lab.M, lab.fj["params"]
     last = P.dt.date.fromordinal(int(M.gd.max()))
     tmo = P.months(*P.TUNE, last)

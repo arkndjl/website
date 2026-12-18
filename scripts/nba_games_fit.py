@@ -181,10 +181,10 @@ def fit():
         # without the reports P holds only the no-report rates and live reads every listed player at .9 to play
         # (data/nba_games_fit.json shipped that way until Nov 4 2026)
         sys.exit(f'nba fit: {len(inj)} games with an injury report; run scripts/nba_inj_hist.py 2020 2026')
-    # rk: last summer's draftees join their team's lineup at their slot's rookie XPM and minutes until they play
+    # rk: last summer's draftees join their team's lineup at their slot's rookie ARKPM and minutes until they play
     # (scripts/nba_roster_research.py, Oct 2026: 2015-21 t -3.2, 2022-26 t -3.0); rkc: a college draftee's value from
     # his slot and final college BPM (nba_roster_research.py --priors: t -1.5, held out -.001; player level t -3.1/-3.1).
-    # The XPM aging curve helps player-level priors but not games (2015-21 t +1.7), so it stays off.
+    # The ARKPM aging curve helps player-level priors but not games (2015-21 t +1.7), so it stays off.
     # rs: the injury report's part of the lineup x1.25, the gap between how far the close moves on status news (.89 a
     # lineup point) and how far the model did (.71); nba_roster_research.py --scale: 2015-21 t -3.2, 2022-26 t -3.5
     # (x1.5-x3 also pass with more held-out gain but lower t; 1.25 was set before the test)
@@ -194,7 +194,7 @@ def fit():
     # Fades of 3-40 games and full carries were close behind; the market's preseason win lines and title odds add
     # nothing to the margin (the roster prior already sits near them)
     # ret, retm: players back from a lost season (under 1,000 minutes last season, 1,000+ in one of the three before;
-    # Haliburton 2026-27) at their last two healthy seasons' XPM, aged over the gap, less the return discount measured
+    # Haliburton 2026-27) at their last two healthy seasons' ARKPM, aged over the gap, less the return discount measured
     # on earlier returners (-.25), and their role minutes x.85 until they play (returners play .80 of their old minutes
     # a game, everyone else .95). scripts/nba_returners_research.py, Oct 22 2026: player level MAE 1.04 -> 1.03
     # (2013-21), 1.15 -> 1.07 (2022-26); games 2015-21 t -0.4 (flat), 2022-26 t -4.4 (MAE -.009). retm alone passes

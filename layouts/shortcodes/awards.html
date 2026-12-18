@@ -4,7 +4,7 @@
        a two-sided market is open. Stat columns are the projected finish (mean of the simulations). A race with k
        (All-NBA: 15 named) shows P(team), the share of simulations in which the player is named.
        view="conv" is the conviction view (the sport's .conv races: P(lead) = the share of simulations in which the
-       player leads the award's pool on this season's value alone, SVAR in football; no voter model, no market). Each view's rows carry the
+       player leads the award's pool on this season's value alone, ARKSVAR in football; no voter model, no market). Each view's rows carry the
        other's number (Conv / Pred column) where the player is on both. */ -}}
 {{- $sport := .Get "sport" -}}
 {{- $conv := eq (.Get "view") "conv" -}}
@@ -15,7 +15,7 @@
        Not on the conviction view, which ranks this season's value alone (a descriptive board), nor on coach races. */ -}}
 {{- $ovs := and (not $conv) (in (slice "nba" "nfl" "nhl" "soccer") $sport) -}}
 {{- $om := cond $ovs (partialCached "ovrmap.html" $sport $sport) (dict) -}}
-{{- $orate := index (dict "nba" "pXPM" "nfl" "pXP/60, one scale for every position" "nhl" "pWAR a 60" "soccer" "p/90") $sport | default "" -}}
+{{- $orate := index (dict "nba" "pARKPM" "nfl" "pXP/60, one scale for every position" "nhl" "pWAR a 60" "soccer" "p/90") $sport | default "" -}}
 {{- $icon := cond (in (slice "nba" "cbb") $sport) "basketball" (cond (eq $sport "nhl") "hockey" (cond (eq $sport "soccer") "soccer" "football")) -}}
 {{- $date := lower ((time .asof).Format "Jan 2") -}}
 <div class="awards" data-tab="{{ $.Get "tab" | default "awards" }}" data-awards>

@@ -282,7 +282,7 @@ def team_verdict(h):
 
 # ---------------------------------------------------------------- projections
 def pctl(h):
-    lab = {'nba': ('NBA', 'vorx', 'VORX'), 'nfl': ('NFL', 'war', 'WAR'), 'nhl': ('NHL', 'war', 'WAR')}
+    lab = {'nba': ('NBA', 'vorx', 'VORA'), 'nfl': ('NFL', 'war', 'WAR'), 'nhl': ('NHL', 'war', 'WAR')}
     tiles, cal, n = [], [], 0
     for sp, (L, k, m) in lab.items():
         r = h.J(f'data/pctl_fit_{sp}.json')['report']
@@ -299,7 +299,7 @@ def pctl(h):
         'f': ['rest of season = rate × exposure', 'rate: Marcel 1 / .7 / .5 with a fitted shrink', 'recalibrated for each season-left bin'],
         'test': {'t': 'share of held-out outcomes under P20 / P50 / P80, in %', 'tiles': tiles, 'n': 'the aim is 20 / 50 / 80'},
         'viz': {'kind': 'cal', 't': f'percentile given vs share under it · {n} stats', 'lo': 0, 'hi': 1, 'pct': True, 'rows': cal},
-        'top': {'t': f"NBA rest of season VORX · P50 · {d['games']} team games in", 'rows': [[p['n'], p['pos'], p['tm'], p['ros']['vorx'][1], f"P20 {p['ros']['vorx'][0]:.1f} · P80 {p['ros']['vorx'][2]:.1f}",
+        'top': {'t': f"NBA rest of season VORA · P50 · {d['games']} team games in", 'rows': [[p['n'], p['pos'], p['tm'], p['ros']['vorx'][1], f"P20 {p['ros']['vorx'][0]:.1f} · P80 {p['ros']['vorx'][2]:.1f}",
                                                                               f"/img/nba/{p['tm'].lower()}.png"] for p in R], 'dec': 1},
         'foot': 'exposure = minutes, ice time or snaps left, with the misses seen in past seasons',
     }
@@ -353,7 +353,7 @@ def exit_hurdle(h):
         'ab': '3Y', 'stands': 'exit hurdle · NHL, NBA three-year value',
         'what': 'The three-year projection is the chance he plays in the next three seasons times his value if he does.',
         'use': 'The 3Y and IN 3Y columns on the NHL value board, and 3Y on the NBA leaders.',
-        'f': ['3Y WAR = stay × WAR if he plays', 'stay: logistic on pWAR pace, age, age², ln TOI, games share', 'NBA: stay × XPM if he plays + (1 − stay) × −2'],
+        'f': ['3Y WAR = stay × WAR if he plays', 'stay: logistic on pWAR pace, age, age², ln TOI, games share', 'NBA: stay × ARKPM if he plays + (1 − stay) × −2'],
         'test': {'t': 'three-year value, one season left out · RMSE',
                  'tiles': [['NHL skaters', f"{sk['rmse'][1]:.3f}", f"from {sk['rmse'][0]:.3f} · t {sk['t']:.1f}"],
                            ['NHL goalies', f"{go['rmse'][1]:.3f}", f"from {go['rmse'][0]:.3f} · t {go['t']:.1f}"],
@@ -476,7 +476,7 @@ def tiers(h):
                  'rows': [[L, F[k]['final']['t'], 1] for k, L in lab],
                  'n': ' · '.join(f"{L} {F[k]['final']['won']}/{F[k]['final']['seasons']}" for k, L in lab) + ' seasons won'},
         'viz': {'kind': 'bars', 't': 'workload-up seasons under CEIL · aim 80%', 'unit': '%', 'rows': [[L, _pc(F[k]['coverage']['up'], 1)] for k, L in lab]},
-        'top': {'t': f"highest CEIL · NBA next up · {d['season']}", 'rows': [[p['n'], f"{p['pos']} · {p['age']:.0f}", p['tm'], p['xc'], f"pXPM {p['x']:+.1f}", f"/img/nba/{p['tm'].lower()}.png"] for p in R],
+        'top': {'t': f"highest CEIL · NBA next up · {d['season']}", 'rows': [[p['n'], f"{p['pos']} · {p['age']:.0f}", p['tm'], p['xc'], f"pARKPM {p['x']:+.1f}", f"/img/nba/{p['tm'].lower()}.png"] for p in R],
                 'dec': 1, 'sign': True},
         'foot': f"NBA and CBB tier = usage +{F['nba']['scen']:g} · soccer SI% +{F['soccer']['scen']:g} · CFB has no tiers, since every test failed",
     }
@@ -543,17 +543,17 @@ def p90(h):
     logo = lambda t: f"/img/soccer/{esp[t]}.png" if t in esp else f"/img/soccer/tm/{crest[t]}.png" if t in crest else None
     R = sorted(P, key=lambda p: -p['pg90'])[:10]
     out = {
-        'ab': 'p/90', 'stands': 'predictive SV a 90 · soccer',
-        'what': 'The predictive SV rate, from this season and the two before, shrunk toward his position and aged.',
+        'ab': 'p/90', 'stands': 'predictive ARKSV a 90 · soccer',
+        'what': 'The predictive ARKSV rate, from this season and the two before, shrunk toward his position and aged.',
         'use': 'The soccer leaders, depth chart, next up and backup watch. It is the most predictive soccer metric on players.',
-        'f': ['SV a 90 at weights 1 / .5 / .25', 'shrunk toward the position mean of regulars', 'less an age term past 29'],
+        'f': ['ARKSV a 90 at weights 1 / .5 / .25', 'shrunk toward the position mean of regulars', 'less an age term past 29'],
         'viz': {'kind': 'dist', 't': f"900+ minutes · {S['label']}", 'unit': '', 'bins': h.hist([p['pg90'] for p in P], -.2, .5, .05), 'mark': 0, 'marks': [[0, 'repl']]},
-        'top': {'t': f"highest p/90 · 900+ minutes · {S['label']}", 'rows': [[p['n'], f"{p['pos']} · {p['age']:.0f}" if p.get('age') else p['pos'], p['team'], p['pg90'], f"SV {p['sv']:.2f}" if p.get('sv') is not None else '', logo(p['team'])] for p in R], 'dec': 3, 'sign': True},
+        'top': {'t': f"highest p/90 · 900+ minutes · {S['label']}", 'rows': [[p['n'], f"{p['pos']} · {p['age']:.0f}" if p.get('age') else p['pos'], p['team'], p['pg90'], f"ARKSV {p['sv']:.2f}" if p.get('sv') is not None else '', logo(p['team'])] for p in R], 'dec': 3, 'sign': True},
     }
     try:
         r = h.J('research/pwar_round2.json')['soccer']
         st = r['steps']
-        out['test'] = {'t': 'next-season SV a 90 · weighted squared error', 'lo': True, 'unit': '',
+        out['test'] = {'t': 'next-season ARKSV a 90 · weighted squared error', 'lo': True, 'unit': '',
                        'rows': [['p/90', st[-1]['wmse'] * 1000, 1], ['before round 2', st[0]['base_wmse'] * 1000, 0]],
                        'n': f"× 1,000 · {r['n']:,} player seasons · t = {st[-1]['t']}, {st[-1]['won']} of {st[-1]['seasons']} seasons"}
     except Exception as e:

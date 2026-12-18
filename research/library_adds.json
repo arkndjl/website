@@ -106,9 +106,9 @@
      "It is kept at every season share from .1 to 1.",
      "The IN 3Y column is the chance he plays in season S+3. For skaters its held-out error is under 3 points in every tenth.",
      "At a full season goalies miss by {@data/nhl_exit_fit.json:goalies.grid.-1.ilMaxBinErr|pts} points in their worst tenth, where a column that is calibrated exactly misses by up to {@data/nhl_exit_fit.json:goalies.grid.-1.ilNull95|pts} by chance in {@data/nhl_exit_fit.json:goalies.n|n} goalie-seasons, so the 5-point line kept them out on sample size alone. Since Dec 15 2026 the check takes the larger of 5 points and what chance alone gives, and goalies pass it at every season share from .1 to 1.",
-     "In the NBA, 3Y XPM = stay × XPM given he plays + (1 - stay) × -2. The numbers are under 1Y / 3Y XPM."
+     "In the NBA, 3Y ARKPM = stay × ARKPM given he plays + (1 - stay) × -2. The numbers are under 1Y / 3Y ARKPM."
     ],
-    "where": "NHL value board (3Y, IN 3Y); NBA VORX/XPM leaders (3Y)",
+    "where": "NHL value board (3Y, IN 3Y); NBA VORA/ARKPM leaders (3Y)",
     "sports": [
      "NHL",
      "NBA"
@@ -186,7 +186,7 @@
   },
   {
    "section": "value",
-   "after": "VORX",
+   "after": "VORA",
    "entry": {
     "term": "MD / PAOE (matchups)",
     "short": "MD is the points per 100 matchup possessions a defender's assignments scored against everyone. PAOE is what they scored against him minus MD, shrunk by poss / (poss + 300).",
@@ -196,7 +196,7 @@
      "Defenders need 1,000+ partial possessions. The odd/even game reliability of PAOE at 1,000+ possessions is r .82 (2017-18 to 2025-26).",
      "As a prior-season team-defence input, PAOE did not help (team net RMSE 3.528 compared to 3.525, held 2023-26 t = +0.13), so it is display only."
     ],
-    "where": "NBA VORX/XPM leaders > matchups",
+    "where": "NBA VORA/ARKPM leaders > matchups",
     "sports": [
      "NBA"
     ]
@@ -270,8 +270,8 @@
      "The cell hover keeps the model number, and the weekly ledger scores the model alone against the market.",
      "In the conviction view, P(lead) is the share of simulations in which he leads the award's pool on this season's value alone.",
      "The games left run at this season's own rate, with no last season, no shrunk or predictive rate, no voter model and no market.",
-     "NFL and CFB use SVAR by position (no SV for OL, K, P or CFB defence). NBA uses VORX, and D-XPM for DPOY. NHL uses WAR, and GSAx for the Vezina. CBB uses BPM.",
-     "Soccer uses SVAR (GAR rebuilt from this season alone: a one-season xG plus-minus, with finishing and keeper saves at face value)."
+     "NFL and CFB use ARKSVAR by position (no ARKSV for OL, K, P or CFB defence). NBA uses VORA, and D-ARKPM for DPOY. NHL uses WAR, and GSAx for the Vezina. CBB uses BPM.",
+     "Soccer uses ARKSVAR (GAR rebuilt from this season alone: a one-season xG plus-minus, with finishing and keeper saves at face value)."
     ],
     "where": "Awards tabs (predictive awards, conviction awards): NBA, NFL, NHL, CFB, CBB, soccer",
     "sports": [
@@ -301,7 +301,7 @@
      "First half to second half, with ratings solved apart on each side: pairs r .41 to .44 (t = -6.3), on court .46 to .50 (t = -4.4).",
      "It failed for NHL goalie GSAx against opposing finishing (P .18 to .60), NHL lines, pairs and on-ice xG (P .02 to .77),",
      "and NBA box value (+.003, too small to move a rank).",
-     "XPM, college BPM, tennis SPW+ / RPW+, CS2 and 1NT RWA, team units, and every game model are already adjusted at the source.",
+     "ARKPM, college BPM, tennis SPW+ / RPW+, CS2 and 1NT ARKRWA, team units, and every game model are already adjusted at the source.",
      "I tested weather (airport hourly observations nearest the venue), and none of it is used.",
      "In soccer, over 24,926 matches 2013-26, wet was +2% goals, cold -0.7% per F under 40, and wind -0.3% per mph over 10. Walk-forward totals",
      "deviance was t = +.1 to -1.5, and xG totals were worse. In tennis, over 1,125 outdoor events, it was +.37 serve points won and +.50 aces per 100",
@@ -327,7 +327,7 @@
      "W = 100 × (.30 Q + .20 C + .20 S + .20 L + .10 T) + bonus, capped at 100. It is display only, with no backtest.",
      "Q (quality) takes each side as 1 - (rank - .5) / min(N, 60) in the sport's rating order, 0 past 60, and it is the mean of the two.",
      "C (closeness) is 1 - (P home - P away)^2, as a percentile among the sport's games, and T (total) is the projected points or goals, as a percentile.",
-     "S (stars) is each side's top three players by the sport's value (NFL WAR, NBA VORX, NHL WAR, soccer GAR, college FV - 20)",
+     "S (stars) is each side's top three players by the sport's value (NFL WAR, NBA VORA, NHL WAR, soccer GAR, college FV - 20)",
      "× chance to play (injury tags: out / IR 0, doubtful .25, questionable / day-to-day .6; the game model's play chances first),",
      "weighted 1 / .7 / .5, and scored by rank among the sport's teams like Q.",
      "L (leverage) is a target's swing from one result, dP = phi(Phi^-1(p)) / sqrt(n / 4 + 1 / 2), where p is the season sims' odds",
@@ -352,14 +352,14 @@
   },
   {
    "section": "value",
-   "after": "RWA (CS2)",
+   "after": "ARKRWA (CS2)",
    "entry": {
     "term": "xMV / xTV / team value (CS2)",
     "short": "xMV is the prize money a player adds over replacement for two seasons, xTV is xMV priced on reported buyouts, and team value sums the five.",
     "body": [
      "xMV is the prize money a player adds over a replacement-level player in a five with four average tier-1 starters, for two seasons",
      "(aging curve, 15% a year discount). There is no fee data in it. xTV = A × xMV, which is what a buyout should cost. Team value is the current five's xTV summed.",
-     "The prize curve is a roster's prize money over the next 182 days on its five's mean RWA against the tier-1 starter mean (VRS top 20),",
+     "The prize curve is a roster's prize money over the next 182 days on its five's mean ARKRWA against the tier-1 starter mean (VRS top 20),",
      "a Poisson on rating + rating squared, from Valve's VRS prize ledger (every snapshot's top-ten winnings, Feb 2024 on).",
      "Held out from Jul 2025, deviance explained is 0.79, compared to 0.76 for VRS points and 0.81 for both together (rosters only, since players can't carry VRS points).",
      "A and the replacement level (tier-1 mean - q SDs) are fit on 7 reported buyouts (insider/press, unconfirmed; group deals as the sum): A 1.49, q 4.",
@@ -378,19 +378,19 @@
   },
   {
    "section": "players",
-   "after": "SV / SVAR (soccer)",
+   "after": "ARKSV / ARKSVAR (soccer)",
    "entry": {
     "term": "p/90 (soccer)",
-    "short": "The predictive SV rate, from this season and the two before.",
+    "short": "The predictive ARKSV rate, from this season and the two before.",
     "body": [
-     "SV a 90 at weights 1, .5, .25, shrunk toward the position mean of regulars by 225 minutes (defenders 450, keepers 28,800),",
+     "ARKSV a 90 at weights 1, .5, .25, shrunk toward the position mean of regulars by 225 minutes (defenders 450, keepers 28,800),",
      "minus .008 a year over age 29. Held out, next-season team GD R² goes from .634 to .650, 11 of 11 pairs,",
-     "and r with next season's SV a 90 from .690 to .718. It is the most predictive soccer metric on players.",
-     "1Y / 3Y count the two seasons before twice over, as GAR and as SVAR, pooled a 90 and shrunk with 900 minutes.",
-     "With SVAR in, the GAR prior's weight falls to about zero. Held out, 1Y RMSE goes from 1.310 to 1.305 (t = -2.6, Nov 27 2026).",
-     "Two more terms failed on December 17 2026. A memory of a keeper's saves on target over his earlier seasons read t = {@scripts/research/arkmetrics_dec17/soccer/results.json:P1.sv.t|f2} on next season's SV a 90 and {@scripts/research/arkmetrics_dec17/soccer/results.json:P1.sv.split_t|f2} on the time split, and a discount on seasons he played at another club made the held-out error worse (t = {@scripts/research/arkmetrics_dec17/soccer/results.json:P2.t|f2})."
+     "and r with next season's ARKSV a 90 from .690 to .718. It is the most predictive soccer metric on players.",
+     "1Y / 3Y count the two seasons before twice over, as GAR and as ARKSVAR, pooled a 90 and shrunk with 900 minutes.",
+     "With ARKSVAR in, the GAR prior's weight falls to about zero. Held out, 1Y RMSE goes from 1.310 to 1.305 (t = -2.6, Nov 27 2026).",
+     "Two more terms failed on December 17 2026. A memory of a keeper's saves on target over his earlier seasons read t = {@scripts/research/arkmetrics_dec17/soccer/results.json:P1.sv.t|f2} on next season's ARKSV a 90 and {@scripts/research/arkmetrics_dec17/soccer/results.json:P1.sv.split_t|f2} on the time split, and a discount on seasons he played at another club made the held-out error worse (t = {@scripts/research/arkmetrics_dec17/soccer/results.json:P2.t|f2})."
     ],
-    "where": "Soccer SVAR leaders, depth chart, next up, backup watch xGap",
+    "where": "Soccer ARKSVAR leaders, depth chart, next up, backup watch xGap",
     "sports": [
      "Soccer"
     ]
@@ -398,17 +398,17 @@
   },
   {
    "section": "players",
-   "after": "SVAR",
+   "after": "ARKSVAR",
    "entry": {
     "term": "Most predictive and most descriptive metric (by sport)",
     "short": "Each sport's metrics scored on one test, held out, with no 2026-27 outcomes.",
     "body": [
      "The describe test is season value × season minutes summed for each team, on that season's results, held out. The predict test is season n value ×",
      "season n+1 minutes, on n+1 results, and a player's value against his next season. Tennis and CS2 use held-out matches and maps.",
-     "The NBA is described by rXPM (.999) and predicted by pXPM (.657). The NFL is described by XV (.604) and predicted by pXP/60 within position, AV for teams (.317).",
-     "CFB is described by XV (.689) and predicted by cWAR (.256, tie XV). CBB is described by VORX on rXPM and predicted by pXPM in board form.",
-     "The NHL is described by WAR (.978) and predicted by pWAR ({@scripts/research/arkmetrics_dec17/nhl/results.json:key.teamR2.pwar|d3} for teams, r {@scripts/research/arkmetrics_dec17/nhl/results.json:key.skaterR.pwar|d3} for a skater since Dec 17 2026). Soccer is described by SVAR (.894)",
-     "and predicted by p/90 (.650, r .718). Tennis is described by PA (.141) and predicted by ARK (.107, tie Elo). CS2 is described by season RWA and predicted by the RWA rating",
+     "The NBA is described by rARKPM (.999) and predicted by pARKPM (.657). The NFL is described by ARKV (.604) and predicted by pXP/60 within position, AV for teams (.317).",
+     "CFB is described by ARKV (.689) and predicted by cWAR (.256, tie ARKV). CBB is described by VORA on rARKPM and predicted by pARKPM in board form.",
+     "The NHL is described by WAR (.978) and predicted by pWAR ({@scripts/research/arkmetrics_dec17/nhl/results.json:key.teamR2.pwar|d3} for teams, r {@scripts/research/arkmetrics_dec17/nhl/results.json:key.skaterR.pwar|d3} for a skater since Dec 17 2026). Soccer is described by ARKSVAR (.894)",
+     "and predicted by p/90 (.650, r .718). Tennis is described by ARKPA (.141) and predicted by ARK (.107, tie Elo). CS2 is described by season ARKRWA and predicted by the ARKRWA rating",
      "(next month team R² .124, player r .820), ARK for teams. The public metrics scored were nflverse EPA, PFN impact, Barttorvik PRPG,",
      "MoneyPuck game score, FotMob rating, Transfermarkt value, official tennis rank, an HLTV 2.0 style rating and the bo3.gg rating. None of them leads.",
      "Applying ARKMETRICS lists the pick for every other context, a sport at a time, with the number each one was picked on."
@@ -497,17 +497,17 @@
    ]
   },
   {
-   "term": "G League NBA% / 500% / xVORX",
+   "term": "G League NBA% / 500% / xVORA",
    "lines": [
-    "xXPM = ridge E[NBA XPM over his NBA minutes, next 3 seasons | plays], weighted by those minutes (lambda 300).",
-    "xVORX counts 0 for a season out of the NBA (75% of G League seasons), so it sits near 0 for most players. xXPM is the rate alone.",
-    "Held out against no G League stats, xXPM minute-weighted RMSE is 1.44 compared to 1.60 (t = -3.6, 11/15 seasons, Holm), with a bias of .01."
+    "xARKPM = ridge E[NBA ARKPM over his NBA minutes, next 3 seasons | plays], weighted by those minutes (lambda 300).",
+    "xVORA counts 0 for a season out of the NBA (75% of G League seasons), so it sits near 0 for most players. xARKPM is the rate alone.",
+    "Held out against no G League stats, xARKPM minute-weighted RMSE is 1.44 compared to 1.60 (t = -3.6, 11/15 seasons, Holm), with a bias of .01."
    ]
   },
   {
-   "term": "SV (CFB QBs, skill players)",
+   "term": "ARKSV (CFB QBs, skill players)",
    "lines": [
-    "pSV/60 is SV per 60 plays over three seasons weighted 1, .7, .5, shrunk to the QB mean with 650 plays.",
+    "pARKSV/60 is ARKSV per 60 plays over three seasons weighted 1, .7, .5, shrunk to the QB mean with 650 plays.",
     "Next-season wMSE goes from .0258 raw to .0159 (t = -11.7, 10 of 10 seasons 2016-25)."
    ]
   },
@@ -521,12 +521,12 @@
   {
    "term": "Tennis ARK",
    "lines": [
-    "SV is season WAR for the calendar year to date, at every level, with the same credit per match as WAR.",
+    "ARKSV is season WAR for the calendar year to date, at every level, with the same credit per match as WAR.",
     "Split-half r is .81 ATP and .82 WTA (2015 to 2025), and next-season r is .85 ATP and .84 WTA."
    ]
   },
   {
-   "term": "pWAR / HPM",
+   "term": "pWAR / ARKHPM",
    "lines": [
     "5 on 5 on-ice and individual xG read MoneyPuck's flurry, score and venue adjusted columns. WAR keeps raw xG.",
     "Next-season team GD R² goes from .384 to .387 (t = 2.88, 13 of 17 pairs). With the weights refit, held out it goes from .373 to .376, walk-forward t = 3.59.",
@@ -534,11 +534,11 @@
    ]
   },
   {
-   "term": "XV",
+   "term": "ARKV",
    "lines": [
     "The NFL weights are fit for each side: offense parts on points scored a game, and defense parts on points allowed a game.",
-    "XV from weeks 1 to 9 on the margin from week 10 on goes from R² .604 to .622 (t = 2.19, 7 of 8 seasons), and next-season team R² from .235 to .258.",
-    "Held out, XV is the most descriptive NFL metric (.604, compared to .401 for WAR and .257 for SV) and the most descriptive CFB one (.689, compared to .639 for cWAR)."
+    "ARKV from weeks 1 to 9 on the margin from week 10 on goes from R² .604 to .622 (t = 2.19, 7 of 8 seasons), and next-season team R² from .235 to .258.",
+    "Held out, ARKV is the most descriptive NFL metric (.604, compared to .401 for WAR and .257 for ARKSV) and the most descriptive CFB one (.689, compared to .639 for cWAR)."
    ]
   },
   {
@@ -551,15 +551,15 @@
   {
    "term": "Tennis ARK",
    "lines": [
-    "ARK adds the points added term, CP × pPA gap / 10 on the match blend. Next-season log loss t = -8.7, 14 of 15 seasons.",
-    "rPA is shrunk by 300 points toward 0, which moves held-out describe R² from .128 to .135 (15 of 15). WAR counts Futures and ITF at half,",
-    "and Challenger, qualifying and team events at .85 (next-season R² .083 to .085, t = -7.1). SV keeps every match in full."
+    "ARK adds the points added term, CP × pARKPA gap / 10 on the match blend. Next-season log loss t = -8.7, 14 of 15 seasons.",
+    "rARKPA is shrunk by 300 points toward 0, which moves held-out describe R² from .128 to .135 (15 of 15). WAR counts Futures and ITF at half,",
+    "and Challenger, qualifying and team events at .85 (next-season R² .083 to .085, t = -7.1). ARKSV keeps every match in full."
    ]
   },
   {
-   "term": "RWA (CS2)",
+   "term": "ARKRWA (CS2)",
    "lines": [
-    "Map offsets: each player's decayed residual on each map, shrunk 1,000 rounds toward 0, is added to his RWA on that map.",
+    "Map offsets: each player's decayed residual on each map, shrunk 1,000 rounds toward 0, is added to his ARKRWA on that map.",
     "Held Jul 2025 to Oct 2026, next-month map error goes from .027816 to .027691, t by month 7.0, 15 of 16 months."
    ]
   },
@@ -567,7 +567,7 @@
    "term": "CS2 ARK",
    "lines": [
     "Valve lists one series up to several times under alias team names (9,624 of 37,399 rows). Repeats of a date and",
-    "both fives are dropped before every replay. Held log loss on the clean rows: ARK .6105, team RWA .6245, VRS .6640."
+    "both fives are dropped before every replay. Held log loss on the clean rows: ARK .6105, team ARKRWA .6245, VRS .6640."
    ]
   }
  ],

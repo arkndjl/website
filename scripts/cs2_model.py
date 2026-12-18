@@ -37,7 +37,7 @@ Map chances on the map-win scale (Nov 2 2026, scripts/cs2_scale_research.py): Te
 flat as a map-win chance, but rescaling it before the veto / Bo3 maths moves held log loss -.00004 (t -1.0, 8/17 months):
 the blend weight absorbs the scale. Kept as is.
 Lower-tier matches (Nov 23 2026, scripts/cs2_lowtier_research.py): bo3.gg tier B/C/D matches that join no Valve series
-(8.4k since 2024, fives from the map stats) update the player Elo at K x kx .5, never scored. Held out with the RWA term
+(8.4k since 2024, fives from the map stats) update the player Elo at K x kx .5, never scored. Held out with the ARKRWA term
 .5522 -> .5459 (t by month -4.2, 14/17 months), top 50 even (+.0004). Liquipedia was not used: robots.txt bars
 /counterstrike/api.php for every agent and LiquipediaDB is Enterprise-only.
 The map pool and veto chances use c fit on Polymarket Map 1 prices instead (data/cs2_map_scale.json, c 1.82),
@@ -725,7 +725,7 @@ def build():
                               "logo": (LOGOS / "1nt.png").exists(), "esea": ew.get("div") or "Main", "fl": "us"})
             for i, t in enumerate(teams):
                 t["rk"] = i + 1
-            # ARK and Elo read off the neighbours: its own figure has no team map or RWA term (no pro maps), which
+            # ARK and Elo read off the neighbours: its own figure has no team map or ARKRWA term (no pro maps), which
             # the teams around it carry, so a computed one would sit far above them at the same rank
             nb = [teams[j] for j in (at - 1, at + 1) if 0 <= j < len(teams)]
             teams[at]["ark"] = round(float(np.mean([t["ark"] for t in nb])), 4)

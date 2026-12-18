@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """1NT milestones (data/esea_milestones.json): per ESEA season the division, final regular-season standing,
-playoff bracket + series + placing, and each 1NT player's rank in the division on RWA, ARK, ADR, K/D, KPR and HS%;
+playoff bracket + series + placing, and each 1NT player's rank in the division on ARKRWA, ARK, ADR, K/D, KPR and HS%;
 plus a dated milestone log (debut, division moves, playoff firsts, best finishes, division #1s, world-rank firsts).
 
     python3 scripts/esea_milestones.py        # esea.yml, after esea_rwa.py and esea_season_log.py
@@ -12,7 +12,7 @@ research/esea_1nt_history.json.gz (1NT's championships), research/esea_matches.j
 data/esea_world.json (weekly world rank, scripts/esea_world.py).
 Final standings: FACEIT leaderboard of each past regular season (FACEIT_API_KEY; fetched once, kept in the output);
 without a key, wins then round diff over the archive's matches, only where the archive holds the whole season.
-Division ranks: players with 40% of the division's most-played player's maps; RWA/ARK = that season's lines
+Division ranks: players with 40% of the division's most-played player's maps; ARKRWA/ARK = that season's lines
 (esea_rwa.season_lines, the players_sNN.exe numbers); box stats over the regular season's maps.
 """
 import gzip
@@ -35,7 +35,7 @@ API = 'https://open.faceit.com/data/v4'
 KEY = os.environ.get('FACEIT_API_KEY')
 LEVEL = {'Open': 0, 'Open9-10': 0, 'Open1-8': 0, 'Intermediate': 1, 'Main': 2, 'Advanced': 3}
 STATS = ('rwa', 'ark', 'adr', 'kd', 'kpr', 'hs')
-LABEL = {'rwa': 'RWA', 'ark': 'ARK', 'adr': 'ADR', 'kd': 'K/D', 'kpr': 'KPR', 'hs': 'HS%'}
+LABEL = {'rwa': 'ARKRWA', 'ark': 'ARK', 'adr': 'ADR', 'kd': 'K/D', 'kpr': 'KPR', 'hs': 'HS%'}
 WORLD_N = (700, 650, 600, 550, 500, 450, 400, 350, 300, 275, 250, 225, 200, 175, 150, 125, 100, 75, 50, 25, 10)
 CAP = 600   # FACEIT's match list stops here: an archive championship this long may be cut short
 
@@ -319,7 +319,7 @@ def main():
                         'kpr': round(t['k'] / t['r'], 2) if t['r'] else None,
                         'hs': round(100 * t['hk'] / t['hr']) if t['hr'] >= 0.5 * t['k'] and t['hr'] else None,
                         'ok': t['maps'] >= minm}
-            # 1NT's own lines: the one season RWA/ARK every 1NT and LAURSEN_111 window shows (data/esea_rwa.json 'seasons')
+            # 1NT's own lines: the one season ARKRWA/ARK every 1NT and LAURSEN_111 window shows (data/esea_rwa.json 'seasons')
             for q, t in P.items():
                 one = (rws.get(nick.get(q)) or {}).get(str(sn)) if t['team'].get(TEAM) else None
                 if one:

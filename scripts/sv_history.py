@@ -1,5 +1,5 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""SV (season value) for every past season, for the all-time season lists -> scripts/data/sv_hist.json.gz.
+"""ARKSV (season value) for every past season, for the all-time season lists -> scripts/data/sv_hist.json.gz.
 
     python3 scripts/sv_history.py nfl        # nflverse play-by-play 1999 on (snap counts, so defenders, 2013 on)
     python3 scripts/sv_history.py cfb        # cfbfastR release 2014 on (QBs; skill players 2025 on, see below)
@@ -10,7 +10,7 @@ replacement a game, opponent-adjusted where the split-half test kept it (NFL QB,
 NFL RBs. Era: the replacement line moves with the league each season, by that season's league EPA a play of the kind
 (run / dropback) against 2016-25's (defenders: the league's credit a snap against 2016-25's), so a season is measured
 against its own league, not today's. CFB receiving needs target ids on incompletions; the release has them on 84-89% of
-dropbacks from 2025 but 65-74% before (incompletions missing, so EPA a target runs high), so CFB WR / TE / RB-target SV
+dropbacks from 2025 but 65-74% before (incompletions missing, so EPA a target runs high), so CFB WR / TE / RB-target ARKSV
 starts in 2025 and CFB RBs before 2025 count runs only.
 Rows: {y, id (gsis / ESPN), pfr (NFL), n, t, g (group), sv (a game), tot, gp}."""
 import csv
@@ -200,7 +200,7 @@ def cfb(years, keep=False):
                 a = epa - (rel(dt, gid, db) if g in C.OPP else 0.0)
                 rp = C.REPL['QB'] if g == 'QB' else C.REPL[(g, db)]
                 V_[i][0] += a - rp; V_[i][1][gid] += 1; V_[i][2] += 1
-                if g == 'RB' and not db:      # his runs alone: the form every RB row before 2025 has (pSV/60 for RBs reads it)
+                if g == 'RB' and not db:      # his runs alone: the form every RB row before 2025 has (pARKSV/60 for RBs reads it)
                     V_[i][3] += a - rp; V_[i][4] += 1
         rows.append(dict(y=y, lg=Ly))
         for i, (par, gp, n, rpar, rn) in V_.items():

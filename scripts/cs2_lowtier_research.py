@@ -60,7 +60,7 @@ def bymonth(dl, he):
 
 
 def with_rwa(rows_by, live):
-    """Add the shipped fourth term (the five's RWA, cs2_players.Live) and score base vs pick on 4 terms."""
+    """Add the shipped fourth term (the five's ARKRWA, cs2_players.Live) and score base vs pick on 4 terms."""
     for rows in rows_by.values():
         for r in rows:
             r["z"] = live.z(r["r"][4], r["a"], r["r"][5], r["b"], r["d"])
@@ -93,7 +93,7 @@ if __name__ == "__main__" and "--rwa" in sys.argv:
     rb, _ = run(series, None, p, bo3)
     rx, _ = run(series, ext, dict(p, kx=res["pick"]["kx"]), bo3)
     live = cs2_players.Live(cs2_bo3.Bo3(raw))
-    assert live.w, "RWA term off"
+    assert live.w, "ARKRWA term off"
     o = with_rwa({"base": rb, "pick": rx}, live)
     dl = o["pick"][0] - o["base"][0]
     he = o["base"][1]

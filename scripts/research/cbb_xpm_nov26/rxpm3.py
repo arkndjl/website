@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CBB rXPM round 2, amendment (prereg.md): D7/D8 team adjustment to raw / mixed net rating, player-scale guard G.
+"""CBB rARKPM round 2, amendment (prereg.md): D7/D8 team adjustment to raw / mixed net rating, player-scale guard G.
     python3 rxpm3.py -> rxpm3.json"""
 import json, os
 from collections import defaultdict

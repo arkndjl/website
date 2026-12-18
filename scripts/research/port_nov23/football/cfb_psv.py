@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C1 (prereg.md): CFB predictive season value pSV a play, Marcel shrink vs raw, leave one target season out."""
+"""C1 (prereg.md): CFB predictive season value pARKSV a play, Marcel shrink vs raw, leave one target season out."""
 import gzip, json, math, os
 from collections import defaultdict
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))

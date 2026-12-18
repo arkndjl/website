@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""N4 (rookie aXP/60) and N5 (SV -> pXP/60 prior) from prereg.md, on nfl_rate_research's board replays."""
+"""N4 (rookie aXP/60) and N5 (ARKSV -> pXP/60 prior) from prereg.md, on nfl_rate_research's board replays."""
 import csv, datetime, gzip, json, math, os, sys
 from collections import defaultdict
 import numpy as np
@@ -60,10 +60,10 @@ out['N4'] = {'n': len(R4), 'wmseBase': float((w * np.array([a[1] for a in e0])).
              'classesBetter': sum(1 for v in byc.values() if v[1] < v[0]), 'k': {c: round(v[3], 4) for c, v in byc.items()}}
 print(out['N4'])
 # ---------------- N5
-SV = {}
+ARKSV = {}
 for r in json.load(gzip.open(os.path.join(ROOT, 'scripts/data/sv_hist.json.gz')))['nfl']:
     if r.get('pfr'):
-        SV[(r['pfr'], r['y'])] = r['tot'] / (r['pl'] + 200)
+        ARKSV[(r['pfr'], r['y'])] = r['tot'] / (r['pl'] + 200)
 targets = RR.YEARS[:-1]
 E0, E1, byS = [], [], {}
 for ty in targets:
@@ -72,14 +72,14 @@ for ty in targets:
     Kt = RR.fit_k(D, tr, 'marcelM', m, b, xb, mq=mq)
     num, den = defaultdict(float), defaultdict(float)
     for y, pid, t, sn in RR.pairs(D, tr):
-        v = SV.get((pid, y), 0.0); g = D[y][pid]['grp']
+        v = ARKSV.get((pid, y), 0.0); g = D[y][pid]['grp']
         res = t - RR.pred(D, y, pid, 'marcelM', Kt, m, b, xb, mq=mq)
         num[g] += sn * v * res; den[g] += sn * v * v
     bg = {g: num[g] / den[g] if den[g] else 0.0 for g in num}
     s0 = s1 = ws = 0.0
     for y, pid, t, sn in RR.pairs(D, [ty]):
         p = RR.pred(D, y, pid, 'marcelM', Kt, m, b, xb, mq=mq); g = D[y][pid]['grp']
-        p1 = p + bg.get(g, 0.0) * SV.get((pid, y), 0.0)
+        p1 = p + bg.get(g, 0.0) * ARKSV.get((pid, y), 0.0)
         E0.append((sn, (p - t) ** 2)); E1.append((sn, (p1 - t) ** 2)); s0 += sn * (p - t) ** 2; s1 += sn * (p1 - t) ** 2; ws += sn
     byS[ty + 1] = {'base': s0 / ws, 'sv': s1 / ws, 'b': {g: round(v, 3) for g, v in bg.items()}}
     print(ty + 1, byS[ty + 1], flush=True)

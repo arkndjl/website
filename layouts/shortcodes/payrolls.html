@@ -11,7 +11,7 @@
 {{- $nhl := eq $lg "nhl" }}{{ $nba := eq $lg "nba" }}{{ $nfl := eq $lg "nfl" }}{{ $mls := eq $lg "mls" -}}
 {{- $logo := not $mls -}}
 {{- $date := lower ((time $D.asof).Format "Jan 2, 2006") -}}
-{{- $vl := index (dict "nhl" "WAR" "nba" "VORX" "nfl" "WAR" "mls" "g+") $lg -}}
+{{- $vl := index (dict "nhl" "WAR" "nba" "VORA" "nfl" "WAR" "mls" "g+") $lg -}}
 {{- $vlast := index (dict "nhl" "2025-26" "nba" "2025-26" "nfl" "2025" "mls" "2026") $lg -}}
 {{- $pay := cond $nfl "Active" (cond $mls "Gtd comp" "Payroll") -}}
 {{- $y := $D.years -}}
@@ -145,7 +145,7 @@
     <th title="last season of the deal">Thru</th>
     {{- end }}
     {{- if $mls }}<th title="base salary, $M">Base</th>{{ end }}
-    {{- if not $mls }}<th title="OVR: overall 0-99 on {{ index (dict "nfl" "pXP/60, one scale for every position" "nba" "pXPM" "nhl" "pWAR a 60 at starter TOI by F / D / G") $lg }} (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season">OVR</th>{{ end }}
+    {{- if not $mls }}<th title="OVR: overall 0-99 on {{ index (dict "nfl" "pXP/60, one scale for every position" "nba" "pARKPM" "nhl" "pWAR a 60 at starter TOI by F / D / G") $lg }} (the 4th-best player on an average team 80, rank 0.8 x teams 86, soft cap above 90), this season">OVR</th>{{ end }}
     <th class="cfb__g" title="{{ $vl }}, {{ $vlast }}">{{ $vl }}</th>
     {{- if and $ship (not $fa) }}<th data-term="SURPLUS" title="Surplus, $M: his {{ $vlast }} {{ $vl }} at ${{ printf "%.2f" $D.eff.rate }}M a win, less his cap hit above the minimum">Surplus</th>{{ end }}
     {{- if and $deal (not $fa) }}<th data-term="DEAL" title="Deal, $M: his expected value over the seasons left in view (age curve on his {{ $vlast }} {{ $vl }}) at ${{ printf "%.2f" $D.eff.rate }}M a win, less his cap hits above the minimum">Deal</th><th data-term="RISK" title="Risk, $M: cap dollars after this season that the age curve expects to buy no value">Risk</th>{{ end }}

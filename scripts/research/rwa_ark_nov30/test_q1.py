@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Q1 of prereg.md: which of RWA and ARK Rating describes better and which predicts better, by page context
+"""Q1 of prereg.md: which of ARKRWA and ARK Rating describes better and which predicts better, by page context
 -> data/rwa_ark_research.json "q1"
     python3 scripts/research/rwa_ark_nov30/test_q1.py"""
 import json
@@ -32,7 +32,7 @@ def pair(y, a, b):
 
 
 def season_vals(M, V, th, p, rows):
-    """player -> (season ARK swing as the page shrinks it, raw mean line, season RWA) over `rows` (bool mask)"""
+    """player -> (season ARK swing as the page shrinks it, raw mean line, season ARKRWA) over `rows` (bool mask)"""
     S, cred, ks = V
     n = len(M.pid)
     w = M.R * rows
@@ -63,8 +63,8 @@ def main():
     cnt = np.bincount(key, None, n2)
     y = np.zeros(n2)
     y[key] = 100 * (M.y - .5)
-    # D1 one map: the five's sum against the team's round share, held maps. Map RWA = swing + credit + the opposing
-    # five's mean RWA from before the map's week
+    # D1 one map: the five's sum against the team's round share, held maps. Map ARKRWA = swing + credit + the opposing
+    # five's mean ARKRWA from before the map's week
     cuts = L.RW.weekly(ms)
     oppm = np.zeros(len(M.p))
     for k, T in enumerate(cuts):
@@ -115,7 +115,7 @@ def main():
         d2[label] = {'round_share': pair(Y, A, B), 'map_win_share': pair(WS, A, B), 'schedule_adjusted': pair(SCH, A, B),
                      'ark_unshrunk_round_share_r': round(float(np.corrcoef(Y, RAWC)[0, 1]), 3)}
     res['d2_season'] = d2
-    # P1 the next match: career RWA against career ARK Rating, then each one's season-to-date number
+    # P1 the next match: career ARKRWA against career ARK Rating, then each one's season-to-date number
     Gr = L.gaps(ms, M, V, L.BASE)
     Ga = L.gaps(ms, M, V, ARKP)
     Rr, Ra = L.table(ms, Gr), L.table(ms, Ga)

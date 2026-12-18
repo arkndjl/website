@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""O-XPM and D-XPM against the public metrics, one side at a time (Nov 29 2026)
+"""O-ARKPM and D-ARKPM against the public metrics, one side at a time (Nov 29 2026)
 
-For each side the board's XPM half (team-adjusted, toxpm / tdxpm), the box blend before the team adjustment, BPM's half
+For each side the board's ARKPM half (team-adjusted, toxpm / tdxpm), the box blend before the team adjustment, BPM's half
 (Basketball-Reference) and DPM's half (databallr) are put through the same checks as scripts/nba_rxpm_research.py:
   team  next-season team rating on that side (ORtg - league, league - DRtg) from this season's values on next season's
         minutes, R2 over the nine season pairs (the pairs of nba_pxpm_research), with a 2,000-draw bootstrap by pair
@@ -13,8 +13,8 @@ For each side the board's XPM half (team-adjusted, toxpm / tdxpm), the box blend
         team-adjusted metrics, as it is for BPM)
 `nodpm` is the test behind nba_xpm.nodpm(): a row with no DPM line and under `cap` minutes takes BPM shrunk toward the
 low-minute mean blend by K minutes (K 0 = BPM alone, what the board did before), on next-season team net, each side and
-next-season player XPM r; any K from 100 up reads the same, and the 500-minute cap leaves regulars alone.
-`public` puts XPM beside every all-in-one number Basketball-Reference and databallr publish (BPM, DPM, win shares a 48,
+next-season player ARKPM r; any K from 100 up reads the same, and the 500-minute cap leaves regulars alone.
+`public` puts ARKPM beside every all-in-one number Basketball-Reference and databallr publish (BPM, DPM, win shares a 48,
 PER) on next season's team net rating, and the sides beside offensive and defensive win shares a 48; each is used as
 published. Reported as they come out. -> data/nba_side_research.json"""
 import json, os, sys
@@ -28,8 +28,8 @@ num = lambda s: pd.to_numeric(s.astype(str).str.replace('+', '', regex=False), e
 T['o'], T['d'] = num(T.off_rtg), num(T.def_rtg)
 LG = T.groupby('year')[['o', 'd']].mean()
 SIDE = {'o': {(r.year, r.tm): r.o - LG.o[r.year] for r in T.itertuples()}, 'd': {(r.year, r.tm): LG.d[r.year] - r.d for r in T.itertuples()}}
-M = {'o': {'O-XPM': 'toxpm', 'O-XPM box blend': 'oxpm', 'O-BPM': 'obpm', 'O-DPM': 'odpm'},
-     'd': {'D-XPM': 'tdxpm', 'D-XPM box blend': 'dxpm', 'D-BPM': 'dbpm', 'D-DPM': 'ddpm'}}
+M = {'o': {'O-ARKPM': 'toxpm', 'O-ARKPM box blend': 'oxpm', 'O-BPM': 'obpm', 'O-DPM': 'odpm'},
+     'd': {'D-ARKPM': 'tdxpm', 'D-ARKPM box blend': 'dxpm', 'D-BPM': 'dbpm', 'D-DPM': 'ddpm'}}
 
 
 def team_rows(vals, n, tgt):
@@ -63,12 +63,12 @@ def public(pk):
         res[name] = {m: {'team': round(R.r2(sum(Q[m].values(), [])), 4), **({} if m == lead else {'p_better': round(float((a > f(Q[m])).mean()), 3),
                          'pairsBetter': int(sum(R.r2(Q[lead][n]) > R.r2(Q[m][n]) for n in R.TEAMPAIRS))})} for m in cols}
         print('public', name, res[name], flush=True)
-    run('net', {'XPM': lambda n: field(n, 'txpm'), 'BPM': lambda n: field(n, 'bpm'), 'DPM': lambda n: field(n, 'dpm'),
-                'WS/48': lambda n: ext(n, 'ws48'), 'PER': lambda n: ext(n, 'per')}, R.team_rows, 'XPM')
+    run('net', {'ARKPM': lambda n: field(n, 'txpm'), 'BPM': lambda n: field(n, 'bpm'), 'DPM': lambda n: field(n, 'dpm'),
+                'WS/48': lambda n: ext(n, 'ws48'), 'PER': lambda n: ext(n, 'per')}, R.team_rows, 'ARKPM')
     for sd, k in (('o', 'ows48'), ('d', 'dws48')):
         X = sd.upper()
-        run(sd, {f'{X}-XPM': lambda n: field(n, f't{sd}xpm'), f'{X}-BPM': lambda n: field(n, f'{sd}bpm'), f'{X}-DPM': lambda n: field(n, f'{sd}dpm'),
-                 f'{X}WS/48': lambda n: ext(n, k)}, lambda v, n: team_rows(v, n, SIDE[sd]), f'{X}-XPM')
+        run(sd, {f'{X}-ARKPM': lambda n: field(n, f't{sd}xpm'), f'{X}-BPM': lambda n: field(n, f'{sd}bpm'), f'{X}-DPM': lambda n: field(n, f'{sd}dpm'),
+                 f'{X}WS/48': lambda n: ext(n, k)}, lambda v, n: team_rows(v, n, SIDE[sd]), f'{X}-ARKPM')
     return res
 
 

@@ -209,7 +209,7 @@ FORMS = ['mean', 'raw', 'shrink1', 'marcel', 'marcelP', 'marcelA', 'marcelM', 'm
 
 
 # marcelC (ARKMETRICS audit, Dec 17 2026; scripts/research/arkmetrics_dec17/nfl/): the rate is (1 - a) of an AV rate and a of
-# an XV rate (a = the board's XV weight) and the two carry forward at different speeds, so each part runs through marcelM
+# an ARKV rate (a = the board's ARKV weight) and the two carry forward at different speeds, so each part runs through marcelM
 # with its own K, means and market slopes, and the two are put back together at the board's weights.
 def xv_alpha():
     try:

@@ -78,7 +78,7 @@ def vgap(r, d):
     return ((va[1] if va else 400) - (vb[1] if vb else 400)) / 400
 
 
-# team RWA: five's mean RWA rating at a date (stat weights refit on maps before it)
+# team ARKRWA: five's mean ARKRWA rating at a date (stat weights refit on maps before it)
 M = C.load(); bo3 = cs2_bo3.Bo3(); nk, nkt = P.nick_index(M, bo3); _th = {}
 
 
@@ -108,16 +108,16 @@ for r in rows:
          'ARK live, dedup replay': [rc['x'], rc['v'], rc['t']] if rc else [r['x'], r['v'], r['t']],
          'ARK live, dedup replay, day start': [rc['xd'], rc['v'], rc['t']] if rc else [r['xd'], r['v'], r['t']], 'ARK player Elo, live': [r['x']], 'ARK player Elo, day start': [r['xd']], 'ARK live, day start (xd, VRS, map rating)': [r['xd'], r['v'], r['t']], 'VRS points': [r['v']],
          'bo3 team map rating, live': [r['t']], 'ARK player Elo, month start': [xf], 'team-name Elo, month start': [ef],
-         'VRS, month start': [vgap(r, d0)], 'team RWA, month start': [rwa_gap(r, d0)]}
+         'VRS, month start': [vgap(r, d0)], 'team ARKRWA, month start': [rwa_gap(r, d0)]}
     g = {'ARK player Elo, month end': [xe], 'ARK player Elo, month end (held half)': [xb], 'team-name Elo, month end': [ee],
-         'team-name Elo, month end (held half)': [eb], 'VRS, month end': [vgap(r, d1)], 'team RWA, month end': [rwa_gap(r, d1)]}
+         'team-name Elo, month end (held half)': [eb], 'VRS, month end': [vgap(r, d1)], 'team ARKRWA, month end': [rwa_gap(r, d1)]}
     feat['m'].append(r['d'][:7]); feat['s'].append(r['s']); feat['top'].append(r['top']); feat['h'].append(hh(r['r']))
     for k, v in {**f, **g}.items(): feat[k].append(v)
 m0, s0, top0, hf0, dup = (np.array(feat[k]) for k in ('m', 's', 'top', 'h', 'dup')); s0 = s0.astype(float)
 sg0 = np.where(np.array([zlib.crc32(f'o{i}'.encode()) % 2 for i in range(len(s0))]) == 1, -1.0, 1.0)
 PRED = ['ARK live (x, VRS, map rating)', 'ARK live, dedup replay', 'ARK live, dedup replay, day start', 'ARK live, day start (xd, VRS, map rating)', 'ARK player Elo, live', 'ARK player Elo, day start', 'VRS points', 'bo3 team map rating, live',
-        'ARK player Elo, month start', 'team-name Elo, month start', 'VRS, month start', 'team RWA, month start']
-DESC = ['ARK player Elo, month end', 'team-name Elo, month end', 'VRS, month end', 'team RWA, month end']
+        'ARK player Elo, month start', 'team-name Elo, month start', 'VRS, month start', 'team ARKRWA, month start']
+DESC = ['ARK player Elo, month end', 'team-name Elo, month end', 'VRS, month end', 'team ARKRWA, month end']
 
 
 def wf(X):

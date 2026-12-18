@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""NBA VORX replacement level, Nov 28 2026: flat vs by position, fixed vs refit each season.
+"""NBA VORA replacement level, Nov 28 2026: flat vs by position, fixed vs refit each season.
 
-VORX = .030 x (rXPM - R) x MP / 48. A flat R cannot be fit on same-season team results (every team plays the same
+VORA = .030 x (rARKPM - R) x MP / 48. A flat R cannot be fit on same-season team results (every team plays the same
 minutes, so R only moves the intercept); it shows up where minutes are not fixed:
   T1  pool: R from seasons < n scored on season n's freely available players (age 24+, under 250 MP the season
       before; the Oct 18 pool), minutes-weighted, flat and by position. The qualified-minutes form (the 10th-13th man by
       team minutes, 100+ MP) is scored the same way.
-  T2  next season's team W% and net rating on returning VORX (season n VORX of the players on the n+1 roster, at n+1
+  T2  next season's team W% and net rating on returning VORA (season n VORA of the players on the n+1 roster, at n+1
       minutes share for the rate part; rookies and players with no season n carry 0 = replacement). Leave one season out.
-  T3  same season W% / net on team VORX (only the position split can move it; a flat R is a constant there).
+  T3  same season W% / net on team VORA (only the position split can move it; a flat R is a constant there).
 Positions: bbref PG/SG = G, SF/PF = F, C = C. Writes research/repl_nov28/nba.json."""
 import json, os, sys
 import numpy as np, pandas as pd
@@ -86,7 +86,7 @@ out['T1_pool_forecast_rmse'] = t1
 
 # ---- T2 / T3: team tests ----
 def rline(y, form):
-    """the replacement line(s) a season-y VORX uses under each form (estimated on seasons before y)"""
+    """the replacement line(s) a season-y VORA uses under each form (estimated on seasons before y)"""
     if form == 'fixed': return {g: -1.4 for g in 'GFC'}
     if form == 'flat3': return {g: est(y, 'fa', 'trailing3') for g in 'GFC'}
     if form == 'pos3': return {g: est(y, 'fa', 'trailing3', g) for g in 'GFC'}
@@ -110,10 +110,10 @@ def team_x(n, form, nxt):
     R = rline(n, form); yy = n + 1 if nxt else n; X = {}
     for r in P[P.year == yy].itertuples():
         p = S[n].get(r.pid)
-        if nxt:   # returning VORX: season-n count, newcomers 0
+        if nxt:   # returning VORA: season-n count, newcomers 0
             v = K * (xv(p) - R[g3(p['pos'])]) * p['mp'] / 48 if p else 0.0
             share = 1.0 if p else 0.0
-            # split a multi-team returner's VORX by his n+1 minutes share on this team
+            # split a multi-team returner's VORA by his n+1 minutes share on this team
             tot = P[(P.year == yy) & (P.pid == r.pid)].mp.sum() if p else 0
             v = v * (r.mp / tot) if tot else 0.0
         else:

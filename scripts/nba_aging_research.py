@@ -4,14 +4,14 @@
 
     python3 scripts/nba_aging_research.py     # writes data/nba_aging_research.json (numpy)
 
-The game model's player value (nba_games.values) is last season's XPM plus the one before at half weight, shrunk
+The game model's player value (nba_games.values) is last season's ARKPM plus the one before at half weight, shrunk
 toward -1 with 600 minutes; it has no age term. The Oct 21 test (age=1: the delta-method curve, scaled by the prior's
 reliability) helped the player priors but hurt games 2015-21 (t +1.7). The NHL form fits the prior's own miss on age:
-each season's XPM minus the player's prior for it, minutes-weighted, on age, walk-forward, net of the overall mean.
-    age=2   one line (about -.09 XPM a year, centred 27)
+each season's ARKPM minus the player's prior for it, minutes-weighted, on age, walk-forward, net of the overall mean.
+    age=2   one line (about -.09 ARKPM a year, centred 27)
     age=3   quadratic
     age=4   a line per position group (G / F / C from last season's listed position)
-Player level: the prior's minutes-weighted squared error on the season's XPM, 2015-21 and 2022-26. Game level: same
+Player level: the prior's minutes-weighted squared error on the season's ARKPM, 2015-21 and 2022-26. Game level: same
 walk-forward as the fit (nba_roster_research.py), MAE and log loss of the win chance, paired t by game and seasons won.
 Kept by the fit's rule: paired MAE t <= -1.5 on 2015-21 and 2022-26 no worse.
 """
@@ -32,7 +32,7 @@ OUT = os.path.join(N.ROOT, 'data', 'nba_aging_research.json')
 
 def player_level(base):
     n0, rook = base.get('n0', 600.0), base.get('rook', -1.0)
-    F = {y: {p['id']: p for p in json.load(open(os.path.join(N.XPM, f'{y}.json')))['players']
+    F = {y: {p['id']: p for p in json.load(open(os.path.join(N.ARKPM, f'{y}.json')))['players']
              if p.get('xpm') is not None and not p.get('pr')} for y in range(2010, 2027)}
     res = {}
     for age in (0, 1, 2, 3, 4):

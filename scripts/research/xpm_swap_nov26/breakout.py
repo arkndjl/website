@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Next up / breakout odds (scripts/cbb_breakout_sweep.py protocol: leave one season out, log loss by season, kept logistic).
 Candidates added alone to the kept columns, and in place of the Marcel term of 'projection gap':
-  pXPM gap  = pXPM (core | board, point in time) - his best shrunk BPM so far
-Also the same model scored on a breakout defined on rXPM (bar and outcome).  -> breakout.json"""
+  pARKPM gap  = pARKPM (core | board, point in time) - his best shrunk BPM so far
+Also the same model scored on a breakout defined on rARKPM (bar and outcome).  -> breakout.json"""
 import json, os, sys
 from collections import defaultdict
 import numpy as np
@@ -29,7 +29,7 @@ for (pid, y), a in P.items():
     for k in G: G[k].append(C.get(pid, y, k, B.marcel(hist, y)) - s0)
 S, yv, yx, X = np.array(S, float), np.array(yv), np.array(yx), np.array(X); G = {k: np.array(v) for k, v in G.items()}
 out = {'n': len(yv), 'rate': round(float(yv.mean()), 4), 'rate_rxpm_def': round(float(yx.mean()), 4), 'agree': round(float((yv == yx).mean()), 4)}
-for nm, y in (('BPM definition', yv), ('rXPM outcome', yx)):
+for nm, y in (('BPM definition', yv), ('rARKPM outcome', yx)):
     e0 = SW.by_season(S, y, SW.oos_logit(S, y, X)); out[nm] = {}
     for k in G:
         Xs = X.copy(); Xs[:, MARCOL] = G[k]

@@ -17,7 +17,7 @@ const r3 = x => (x == null || !Number.isFinite(x) ? null : Math.round(x * 1000) 
 const lg = p => Math.log(p / (1 - p)), ex = x => 1 / (1 + Math.exp(-x));
 const clamp = p => Math.min(0.97, Math.max(0.03, p));
 
-// the preview logit on team-level inputs: a x logit(elo .8 / talent .2 blend) + b x RWA gap
+// the preview logit on team-level inputs: a x logit(elo .8 / talent .2 blend) + b x ARKRWA gap
 //   s1, s2: { elo, tal, rwa (sum of the priced five), known (weight with a rating), pelo }
 export function price(s1, s2, W) {
   const pElo = s1.elo && s2.elo ? 1 / (1 + 10 ** (-(s1.elo - s2.elo) / W.eloScale)) : null;

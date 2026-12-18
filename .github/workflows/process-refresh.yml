@@ -54,7 +54,7 @@ jobs:
           python3 scripts/library_build.py   # the term windows draw the cards' pictures
           python3 scripts/arkmetrics.py || echo "arkmetrics skipped"   # Process > Applying ARKMETRICS: each pick's held-out number from its file
       # replacement levels, every sport (scripts/repl_levels.py -> data/repl_levels.json; Noah, Nov 28 2026: refit on a
-      # schedule, by position): refits once a week, a run inside the week does nothing; the CBB VORX lines are read from it
+      # schedule, by position): refits once a week, a run inside the week does nothing; the CBB VORA lines are read from it
       - name: Replacement levels
         continue-on-error: true
         run: python3 scripts/repl_levels.py

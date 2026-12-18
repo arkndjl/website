@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""D1 (prereg.md): SV by side against GAR's Off / Def on the same season's club goals for and against a match.
+"""D1 (prereg.md): ARKSV by side against GAR's Off / Def on the same season's club goals for and against a match.
 Roster sums by minutes share, centred by league-season, slope fit on the other seasons, squared error by club-season,
 paired t by season. Needs the Understat cache (scripts/.cache/soccer/us) for the clubs' goals.
     python3 scripts/research/arkmetrics_dec17/soccer/d1_sides.py -> results.json 'D1'"""
@@ -9,7 +9,7 @@ from collections import defaultdict
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
-import soccer_data as D, soccer_players as P, soccer_sv as SV
+import soccer_data as D, soccer_players as P, soccer_sv as ARKSV
 from common import put, tstat
 
 S1 = 2026
@@ -29,8 +29,8 @@ def clubs():
 
 def parts():
     rows = [r for r in D.load(P.ROWS) if r['S'] <= S1]
-    G = json.load(open(P.FIT)); F = json.load(open(SV.FIT))
-    sv = SV.sv_rows(rows, F['shrink'], F)
+    G = json.load(open(P.FIT)); F = json.load(open(ARKSV.FIT))
+    sv = ARKSV.sv_rows(rows, F['shrink'], F)
     gr = [dict(r) for r in rows]; P.prep(gr, G['shrink'])
     out = []
     for s, g in zip(sv, gr):
@@ -39,7 +39,7 @@ def parts():
         out.append({'k': (s['lg'], s['S'], s['tid']), 'p': s['p'], 'S': s['S'], 'pos': s['pos'], 'min': s['min'],
                     'svo': c * (w['onf'] * s['onf'] + w['npxg'] * s['npxg'] + w['bup'] * s['bup'] + w['orp'] * s['orp']) + s['fin'],
                     'svd': c * (w['ona'] * s['ona'] + w['drp'] * s['drp']) + s['gk0'],
-                    'svr': c * w['rel'] * s['rel'], 'sv': SV.value(s, F),
+                    'svr': c * w['rel'] * s['rel'], 'sv': ARKSV.value(s, F),
                     'garo': sum(G['w'].get(f_, 0) * g.get(f_, 0.0) for f_ in ('onf', 'npxg', 'xas', 'bup', 'orp') if f_ in G['feats']),
                     'gard': sum(G['w'].get(f_, 0) * g.get(f_, 0.0) for f_ in ('ona', 'gk', 'drp') if f_ in G['feats']),
                     'nx': (s['x'] - s['pen'] + s['xA']) / m90, 'onxa': -s['xa'] / m90, 'onxf': s['xf'] / m90})

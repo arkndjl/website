@@ -76,7 +76,7 @@ def snapshot(m, e538, ss, year, P):
         wa, wb, wg = (P.get(k + '0', P[k]) for k in 'ABG')
         for p, s in ss.items():
             if not isinstance(p, str) or p[0] != tour[0] or s['m'] < 5 or p not in m.elo: continue
-            rp = m.rpa(p, day, 0)          # raw rate (the pre-change rPA)
+            rp = m.rpa(p, day, 0)          # raw rate (the pre-change rARKPA)
             pipe = 0.0
             ark = arkpa = 0.0
             for sf in M.SURFS:

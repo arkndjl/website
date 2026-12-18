@@ -16,9 +16,9 @@ To-date inputs
 - NFL: nflverse weekly player stats summed to the checkpoint week; rookies from nflverse players (rookie_season).
 - NHL skaters: stats API skater summary with gameDate<=; goalies: the game archive's goalie lines (GSAx = xGA - GA).
 - NBA: archived box lines (scripts/nba_pbox_hist.json.gz; 2012-13..2017-18 pulled into the cache) summed to date.
-- WAR (NHL) and XPM (NBA) are season files and cannot be rebuilt by date. Variant 'box' (the test): the to-date
+- WAR (NHL) and ARKPM (NBA) are season files and cannot be rebuilt by date. Variant 'box' (the test): the to-date
   value predicted from to-date box stats by a ridge fit on the other seasons' full-season lines, the predictive rate
-  = that estimate shrunk to last season's published value by minutes (NHL) / run through pXPM (NBA, nba_xpm.pxpm). Variant 'end' (a bound: it leaks the rest of
+  = that estimate shrunk to last season's published value by minutes (NHL) / run through pARKPM (NBA, nba_xpm.pxpm). Variant 'end' (a bound: it leaks the rest of
   the season, so it can only understate the temperature): the season-end published rate x to-date minutes.
 - CFB: sportsdataverse ESPN player box + schedule files (no positions: QB = 8+ pass attempts a team game, defender
   = under 50 scrimmage yards and 20+ tackles per 12 games; no defensive interceptions or forced fumbles).
@@ -346,7 +346,7 @@ def nba_build(sims):
         Lf, Tf = full[S]
         Gs = min(82, int(sorted(v[1] for v in Tf.values())[len(Tf) // 2]))
         import nba_games as NG
-        hist = ((XP.pxpm_hist(S)[0], NG.aging_curve(S)), XP.shrink_prior(S))    # pXPM as the board had it in season: the curve from pairs ending before S
+        hist = ((XP.pxpm_hist(S)[0], NG.aging_curve(S)), XP.shrink_prior(S))    # pARKPM as the board had it in season: the curve from pairs ending before S
         pg0 = A.per_game(S - 1)
         seen = set()
         for s in range(2010, S): seen |= set(xpm[s])

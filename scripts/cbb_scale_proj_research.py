@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Research: does the NBA board's projected XPM (3Y) set the basketball FV cut points better than realized careers alone?
+"""Research: does the NBA board's projected ARKPM (3Y) set the basketball FV cut points better than realized careers alone?
 
     python3 scripts/cbb_careers_kit.py              # scripts/.cache/cbb/careers.json
     python3 scripts/cbb_scale_proj_research.py      # prints the test, writes project files fv/xpm-scale-nov16/results.json
 
 Pre-registered in project files fv/xpm-scale-nov16/prereg.md. Live cuts (cbb_fit.xpm_scale): FV t starts at the peak
-XPM reached by as many 2008-16 college careers as reached role tier t. Candidates add later classes whose peak is
+ARKPM reached by as many 2008-16 college careers as reached role tier t. Candidates add later classes whose peak is
 realized seasons plus three future seasons at the player's 3Y projection (static/data/nba-proj.json p3, bbref id).
 Leave one mature class out; score rarity (careers at the cut or better vs careers at the role tier or better) and
 per-career tier agreement on the held-out class."""

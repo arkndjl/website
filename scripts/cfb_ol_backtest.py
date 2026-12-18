@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""College OL value test (2026-11-01): does the lineman's quality in college WAR/XV gain from PFN's blocking lines?
+"""College OL value test (2026-11-01): does the lineman's quality in college WAR/ARKV gain from PFN's blocking lines?
 Run after node scripts/cfb_av_backtest.mjs (fills scripts/.cache/av): python3 scripts/cfb_ol_backtest.py
     -> data/cfb_ol_backtest.json
 
 It reuses scripts/cfb_xv_backtest.py's ratings, rows and fit (executed up to its tests), with two more OL parts:
 sacks and pressures allowed a snap (prsAllwd fills 2026, where PFN's pressure rate is often blank). Every other
-position keeps its XV parts; only the OL parts change between variants. Tests: held-out team SRS and offense r
+position keeps its ARKV parts; only the OL parts change between variants. Tests: held-out team SRS and offense r
 (2025 fit -> 2024, 2024 -> 2025, 2024-25 -> 2026), and next season's offense rating from returning offensive
 players' last-season value, alone and with last season's offense (2025, 2026).
 PFN grades linemen only from 2024, so there are three seasons; the variants differ by under .01 r and .01 R^2
 everywhere, inside noise, and none is ahead in every season: nothing ships (college OL quality stays PFN score
-x SAV_W.OL in WAR, score + pressure rate + run block in XV).
+x SAV_W.OL in WAR, score + pressure rate + run block in ARKV).
 """
 import json, os
 import numpy as np

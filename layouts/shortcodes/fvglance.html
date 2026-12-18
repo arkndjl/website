@@ -1,5 +1,5 @@
 {{- /* The 20-80 scale across every board: what each FV tier means per sport. Football, basketball and baseball are the
-       hand-written outcome labels (basketball adds the peak XPM where each FV starts, data/cbb.json fvTable); hockey and soccer come from each FV fit's outcome map (data/hockey.json fit.cuts:
+       hand-written outcome labels (basketball adds the peak ARKPM where each FV starts, data/cbb.json fvTable); hockey and soccer come from each FV fit's outcome map (data/hockey.json fit.cuts:
        peak NHL WAR a season by rarity in a draft class; data/soccer_prospects.json fit.cuts: rarity in a birth year),
        so they follow a refit. {{< fvglance title="..." >}} */ -}}
 {{- $hk := dict -}}{{ with site.Data.hockey }}{{ range .fit.cuts }}{{ $hk = merge $hk (dict (string (index . 0)) (index . 1)) }}{{ end }}{{ end -}}
@@ -23,7 +23,7 @@
 {{- with index $hk $fv }}{{ $h = printf "%s, %.2f+ peak pWAR" (index $hkPer $fv) (float .) }}{{ end -}}
 {{- $s := cond (eq $fv "30") "some senior value" (cond (eq $fv "20") "no senior value" "—") -}}
 {{- with index $sp $fv }}{{ $s = index $spPer $fv }}{{ end -}}
-{{- $b := index . 3 }}{{ with index $bx $fv }}{{ $b = printf "%s, %.1f+ peak XPM" $b (float .) }}{{ end -}}
+{{- $b := index . 3 }}{{ with index $bx $fv }}{{ $b = printf "%s, %.1f+ peak ARKPM" $b (float .) }}{{ end -}}
 {{- $md = printf "%s| %s | %s | %s | %s | %s | %s | %s |\n" $md $fv (index . 1) (index . 2) $b $h $s (index . 4) -}}
 {{- end -}}
 {{- $md = printf "%s{title=%q icon=\"arkboard\" gfx=\"1\"}\n" $md (.Get "title" | default "fv at a glance") -}}

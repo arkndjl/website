@@ -65,7 +65,7 @@ def board(sport):
             rows.append({'name': r[ix['name']], 'team': r[ix['team']], 'pos': r[ix['pos']], 'id': eid,
                          'cls': r[ix['cls']], 'fv': r[ix['fv']],
                          'mpg': (now or {}).get('mpg') if sport == 'cbb' else None,                  # usage: minutes a game this season
-                         'xx': r[ix['xbpm']] if sport == 'cbb' and 'xbpm' in ix else None,           # rate: xXPM, the board's projection
+                         'xx': r[ix['xbpm']] if sport == 'cbb' and 'xbpm' in ix else None,           # rate: xARKPM, the board's projection
                          'splus': sp.get(id(r)),                                                    # rate: Stat+ (100 = average at the position)
                          'snp': round(100 * sn, 1) if sport == 'cfb' and isinstance(sn, (int, float)) else None})   # usage: share of team snaps
         if sport == 'cbb' and os.path.exists(os.path.join(ROOT, 'static', 'data', 'cbb-intl.json')):   # international prospects
@@ -74,7 +74,7 @@ def board(sport):
             rows += [{'name': r[ix['name']], 'team': r[ix['team']], 'pos': r[ix['pos']], 'id': None, 'cls': 'Intl',
                       'fv': r[ix['fv']], 'mpg': r[ix['mpg']] if 'mpg' in ix else None} for r in d['rows']]
         return NM.Matcher(rows, id='id', sport='football' if sport == 'cfb' else 'basketball')
-    if sport == 'nba':          # rate: XPM this season (raw, points per 100 over average); usage: minutes a game
+    if sport == 'nba':          # rate: ARKPM this season (raw, points per 100 over average); usage: minutes a game
         fs = sorted(f for f in os.listdir(os.path.join(ROOT, 'static', 'data', 'nba-xpm')) if f[:4].isdigit())
         d = json.load(open(os.path.join(ROOT, 'static', 'data', 'nba-xpm', fs[-1])))
         return NM.Matcher([{'name': p['n'], 'team': p.get('tm'), 'pos': p.get('pos'), 'xpm': p.get('txpm', p.get('xpm')),
@@ -157,24 +157,24 @@ def convert(sport):
             {'k': 'sig', 'l': 'Signals', 't': 'signals pushing his odds up most', 'f': 's', 'ph': 1},
             {'k': 'u', 'l': u.get('lab', 'USE'), 't': u.get('t') or (u.get('lab', 'workload') + ' now'),
              'f': str(u.get('dec', 1)), 'ph': 1, 'num': 1}]
-    # Noah (Nov 23): every sport shows a rate stat (XPM in the NBA, Stat+ in CFB) and a minutes-type usage figure
+    # Noah (Nov 23): every sport shows a rate stat (ARKPM in the NBA, Stat+ in CFB) and a minutes-type usage figure
     cols += {'nba': [{'k': 'mpg', 'l': 'MPG', 't': 'minutes a game this season', 'f': '1', 'ph': 1, 'num': 1},
-                     {'k': 'xpm', 'l': 'XPM', 't': 'XPM this season: Cross Plus-Minus, points per 100 over average (raw)', 'f': 's1', 'ph': 1, 'num': 1}],
+                     {'k': 'xpm', 'l': 'ARKPM', 't': 'ARKPM this season: ARK Plus-Minus, points per 100 over average (raw)', 'f': 's1', 'ph': 1, 'num': 1}],
              'cbb': [{'k': 'mpg', 'l': 'MPG', 't': 'minutes a game this season', 'f': '1', 'ph': 1, 'num': 1}],
              'cfb': [{'k': 'snp', 'l': 'Snap%', 't': 'share of team snaps this season', 'f': 'p', 'ph': 1, 'num': 1},
                      {'k': 'splus', 'l': 'Stat+', 't': 'Stat+ this season: 100 + 25 z of the position score (PFN), 100 = average at the position', 'f': '0', 'ph': 1, 'num': 1}],
              'nfl': [{'k': 'snpg', 'l': 'Snaps/G', 't': 'snaps a game this season', 'f': '1', 'ph': 1, 'num': 1}],
              'soccer': [{'k': 'mpg', 'l': 'Min/G', 't': 'league minutes an appearance this season', 'f': 'i', 'ph': 1, 'num': 1},
-                        {'k': 'pg90', 'l': 'p/90', 't': 'p/90 this season: next season\'s SV a 90 from this season and the two before (SV, GAR offense and defense at 1, .5, .25), shrunk, with age by position (the soccer board predictive rate)', 'f': 's3', 'ph': 1, 'num': 1}]}.get(sport, [])
+                        {'k': 'pg90', 'l': 'p/90', 't': 'p/90 this season: next season\'s ARKSV a 90 from this season and the two before (ARKSV, GAR offense and defense at 1, .5, .25), shrunk, with age by position (the soccer board predictive rate)', 'f': 's3', 'ph': 1, 'num': 1}]}.get(sport, [])
     # soccer: p/90, the predictive rate, stands in for best GAR/90 (metric audit Nov 24 2026); the bar stays in the model
     if any(r.get('best') is not None for r in src.get('rows') or []) and sport in BEST and sport != 'soccer':
         lb, tt, f = BEST[sport]
         cols.append({'k': 'best', 'l': 'Best', 't': tt, 'f': f, 'ph': 1, 'num': 1})
     views = ([['e', 'EDGE', 'BO% minus the odds his status alone gives']] if SF else []) + [['p', 'BO%', 'breakout odds next season']]
-    # CBB: the rate beside the odds is xXPM (the predictive pick where freshmen are in the table; Nov 27 2026, context
+    # CBB: the rate beside the odds is xARKPM (the predictive pick where freshmen are in the table; Nov 27 2026, context
     # rule), not the file's shrunk BPM; the bar and the ceiling stay on BPM, the model's own units
     CBX = sport == 'cbb' and M is not None
-    if CBX and src.get('cur'): src['cur'] = {'lab': 'xXPM', 't': 'projected XPM this season', 'dec': 1}
+    if CBX and src.get('cur'): src['cur'] = {'lab': 'xARKPM', 't': 'projected ARKPM this season', 'dec': 1}
     for k, m in (('x', src.get('cur')), ('xc', src.get('ceil'))):     # current value and its usage-up ceiling
         if m:
             cols.append({'k': k, 'l': m['lab'], 't': m['t'], 'f': str(m.get('dec', 1)), 'ph': 1, 'num': 1})

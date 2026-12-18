@@ -1,6 +1,6 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """Soccer OVR research rows (big five, Understat seasons 2015-22 in static/data/soccer-war): P = p/90 (pg90, projected
-GAR a 90), D = SV (this season's GAR a 90, shrunk), Y = next season's GAR a 90. Rookie FV = the prospect board FV
+GAR a 90), D = ARKSV (this season's GAR a 90, shrunk), Y = next season's GAR a 90. Rookie FV = the prospect board FV
 (static/data/rookies/soccer.json pfv)."""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))

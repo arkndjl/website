@@ -19,7 +19,7 @@ const CARDS = [
   ['soccer-prospects', 'soccer prospects', 'every under-22 in 33 leagues on the <i>20-80 FV</i> scale. GAR, market value, xMV.', 'FV = the mean outcome', 'u22', 'hero-soccer'],
   ['baseball', 'baseball', 'high school and college players for the MLB draft on the <i>20-80 FV</i> scale.', 'FV = the mean outcome', 'baseball', 'hero-baseball'],
   ['nfl', 'NFL', 'every player in <i>WAR</i>. game projections, season odds, ARK Ranking, injuries.', 'WAR · xWins · odds', 'nfl', 'hero-football'],
-  ['nba', 'NBA', 'every player in <i>XPM</i> and contract value. game projections, season odds.', 'XPM · xWins · odds', 'nba', 'hero-basketball'],
+  ['nba', 'NBA', 'every player in <i>ARKPM</i> and contract value. game projections, season odds.', 'ARKPM · xWins · odds', 'nba', 'hero-basketball'],
   ['nhl', 'NHL', 'every player in <i>WAR</i>, goalies in GSAx. game projections, season odds.', 'WAR · xWins · odds', 'nhl', 'hero-hockey'],
   ['soccer', 'soccer', "18 European leagues and the UEFA cups: game projections, season odds, big-five players in <i>GAR</i>.", 'GAR · xPts · odds', 'soccer', 'hero-soccer'],
   ['predictions', 'predictions', 'every pick on every sport, staked in <i>DU</i> and graded against the closing line.', 'edge · DU · CLV', 'picks', 'hero-predictions'],

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 """Draft pick value by slot for the pro team builder: what a pick at overall slot p has returned in the league's value unit
-over the player's cheap years (NBA VORX over the four seasons after the draft, NFL WAR over his first four seasons, NHL WAR
+over the player's cheap years (NBA VORA over the four seasons after the draft, NFL WAR over his first four seasons, NHL WAR
 over the seven seasons after the draft), 0 for a player who never played.
 
     python3 scripts/research/pro_builder_nov28/pick_value.py [nba nfl nhl]   -> research/pro_pick_value.json
@@ -66,7 +66,7 @@ def nba():
         if 2009 <= y <= 2022 and p and p <= 60:
             v = sum((S.get(y + k, {}).get(pid) or {}).get('vorx') or 0 for k in (1, 2, 3, 4))
             rows.append({'y': y, 'p': p, 'r': 1 if p <= 30 else 2, 'v': v})
-    return rows, 60, 'VORX, the four seasons after the draft'
+    return rows, 60, 'VORA, the four seasons after the draft'
 
 
 def nfl():

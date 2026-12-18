@@ -11,7 +11,7 @@ Inputs
   boards     the 2027 big boards in /mnt/project-files/cbb/boards (or $CBB_BOARDS): Tankathon, CBS, Bleacher Report,
              ESPN (Woo), FanSided, SI, No Ceilings v1. Consensus = .5 x median board rank + .5 x mean, a player missing
              from a board sits at 1.5 x that board's depth.
-  our board  static/data/cbb-all.json (fetch_cbb.py) for FV, xXPM, recruiting and last season, plus the internationals
+  our board  static/data/cbb-all.json (fetch_cbb.py) for FV, xARKPM, recruiting and last season, plus the internationals
              (static/data/cbb-intl.json, cbb_intl.py: FV and age, no college BPM); past boards in
              static/data/cbb-past.json (cbb_fit.py); careers in .cache/cbb/careers.json (cbb_link.py).
 
@@ -19,7 +19,7 @@ Mocks
   predictive  where they will go: score = w ln(consensus rank) + (1 - w) ln(our board rank), w backtested on
               the first No Ceilings board of each draft year (Nov-Dec, 2022-2026, our forward boards) against the
               June slot, picked by leave-one-draft-out on mean |ln slot error| (undrafted = 75).
-  conviction  what teams should do: expected peak XPM (NBA, best three seasons of .5 BPM + .5 DPM) given the
+  conviction  what teams should do: expected peak ARKPM (NBA, best three seasons of .5 BPM + .5 DPM) given the
               consensus slot and what the market underprices beyond it (cbb/backtest: steals, A/TO, BPM; pedigree
               overpaid), ridge-free OLS on drafted college players 2009-2023, outcome centred within each draft,
               each term kept only if it lowers leave-one-draft-out RMSE. Careers still running (2017-23 drafts) carry
@@ -482,7 +482,7 @@ def fit_conv(past):
     X, mu, sd = design(rows, kept)
     b, se = CB.clustered(X, centred(rows), np.array([r['year'] for r in rows]))   # players in a draft share its depth and era
     d = e0 ** 2 - cure ** 2
-    return {'n': len(rows), 'drafts': '2009-2023', 'target': 'career peak XPM; 2017-23 imputed from seasons seen + age', 'se': 'clustered by draft', 'kept': kept, 'mu': mu.tolist(), 'sd': sd.tolist(), 'b': b.tolist(),
+    return {'n': len(rows), 'drafts': '2009-2023', 'target': 'career peak ARKPM; 2017-23 imputed from seasons seen + age', 'se': 'clustered by draft', 'kept': kept, 'mu': mu.tolist(), 'sd': sd.tolist(), 'b': b.tolist(),
             'coef': [{'driver': LABEL[k], 'key': k, 'perSd': round(float(b[i + 1]), 3), 't': round(float(b[i + 1] / se[i + 1]), 2)} for i, k in enumerate(kept)],
             'rmseSlot': round(rm0, 4), 'rmse': round(cur, 4), 'gainPct': round(100 * (rm0 - cur) / rm0, 2),
             'slotErr': round(lodo_slot(rows, cure), 4), 'slotErrSlot': round(lodo_slot(rows, e0), 4),

@@ -8,11 +8,11 @@
 Rows: every forward, defenceman and goalie in the badge pool in season S (2008-09 to 2024-25; skaters 200+ minutes,
 goalies 600+), joined by NHL id to the board's season files (static/data/nhl-war/<S>.json).
 Outcome: his descriptive WAR the next season, scaled to 82 team games (0 when he played no NHL games: replacement).
-Held fixed: this season's WAR, pWAR (the board's projection) and HPM.
+Held fixed: this season's WAR, pWAR (the board's projection) and ARKHPM.
 Per candidate:
   r, k     year-to-year r of the raw stat (pool both seasons) and k = n (1 - r) / r at the pairs' mean volume n;
            r < .15 is noise and the candidate is dropped
-  t        the badge z's coefficient in next WAR ~ WAR + pWAR + HPM + z, standard error clustered by player
+  t        the badge z's coefficient in next WAR ~ WAR + pWAR + ARKHPM + z, standard error clustered by player
   oos      leave one season out: the gain in out-of-sample R^2 (x100) over the controls alone
   pass     t >= 2, oos > 0 (a badge is a good thing, so the sign has to be positive)
 Passers then go in together (the joint fit, per group); a passer whose joint t drops under 2 or whose joint

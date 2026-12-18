@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Cross-sport analogue of the CBB breakout pass: NBA Potential Breakout (scripts/nba_breakout_research.py, leave one season
-out, log loss by season) with a pXPM gap = pXPM (next-season XPM, static/data/nba-xpm sxpm; history and aging curve of
-seasons <= y) - his shrunk BPM, added to the kept logistic. XPM starts 2009-10, so rows are the 2010-2025 seasons.
-Also rXPM (team-adjusted, txpm) gap as the descriptive read.  -> nba_breakout.json"""
+out, log loss by season) with a pARKPM gap = pARKPM (next-season ARKPM, static/data/nba-xpm sxpm; history and aging curve of
+seasons <= y) - his shrunk BPM, added to the kept logistic. ARKPM starts 2009-10, so rows are the 2010-2025 seasons.
+Also rARKPM (team-adjusted, txpm) gap as the descriptive read.  -> nba_breakout.json"""
 import json, os, sys
 import numpy as np
 import common as C
@@ -32,6 +32,6 @@ def run(Z):
         b0, b = L.logit(Z[trn], yv[trn]); return L.sig(b0 + Z[te] @ b)
     return L.loso(S, fp, ll)
 rb = run(X); out = {'n': len(yv), 'rate': round(float(yv.mean()), 4), 'keep': keep}
-for k, lab in (('sxpm', 'pXPM gap added'), ('sx0', 'old shrunk XPM gap added'), ('txpm', 'rXPM gap added')):
+for k, lab in (('sxpm', 'pARKPM gap added'), ('sx0', 'old shrunk ARKPM gap added'), ('txpm', 'rARKPM gap added')):
     out[lab] = L.compare(rb, run(np.column_stack([X, G[k]]))); print(lab, out[lab], flush=True)
 json.dump(out, open(os.path.join(C.HERE, 'nba_breakout.json'), 'w'), indent=1)

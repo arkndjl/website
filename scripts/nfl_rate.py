@@ -8,15 +8,15 @@ Rows get
     pxp   pXP/60: the rate that carries forward (data/nfl_rate_fit.json form: seasons S to date, S-1, S-2 at snap weights
           1 / .7 / .5, shrunk to a prior by K snaps per group; form marcelM's prior is the sub-position mean moved by
           the market's read of him, scripts/nfl_market.py: draft slot on a rookie deal, cap share of his contract after)
-    q     1 when qualified: 40% of his team's snaps on his side so far (the XV regular line)
-    xv60  XV/60: the same rate from XV alone ((XV - the average regular's value at his snaps) x 35.5 / snaps x 60), the
+    q     1 when qualified: 40% of his team's snaps on his side so far (the ARKV regular line)
+    xv60  ARKV/60: the same rate from ARKV alone ((ARKV - the average regular's value at his snaps) x 35.5 / snaps x 60), the
           descriptive rate (ARKMETRICS audit, Dec 17 2026: weeks 1-9 rate x weeks 10+ snaps -> weeks 10+ team margin,
           qualified players, R2 .379 for rXP/60 against .508, t -5.39, 8 of 8 seasons)
 
-Form marcelC (Dec 17 2026): rXP/60 is .6 of an AV rate and .4 of an XV rate, and the two carry forward at different
+Form marcelC (Dec 17 2026): rXP/60 is .6 of an AV rate and .4 of an ARKV rate, and the two carry forward at different
 speeds, so each part runs through the marcelM form with its own K, means and market slopes (model.comp) and pXP/60 is
-(1 - a) x pAV + a x pXV with a = the board's XV weight (model.comp.a). A season with no XV (before 2018) counts its AV
-part twice, as the board does. History rows carry both parts ([snaps, points, group, AV points, XV points]).
+(1 - a) x pAV + a x pARKV with a = the board's ARKV weight (model.comp.a). A season with no ARKV (before 2018) counts its AV
+part twice, as the board does. History rows carry both parts ([snaps, points, group, AV points, ARKV points]).
 """
 import gzip
 import json
@@ -41,7 +41,7 @@ def row_of(p):
     tg = max(1, p.get('_tg') or 17)
     r = {'id': p['id'], 'sub': p['_sub'], 'grp': p['_g'], 'sn': p['sn'], 'pts': waa * PTS_PER_WIN,
          'shr': p['sh'] * 17 / tg, 'age': p.get('ax') or p.get('age')}
-    if p.get('_wav') is not None:      # the two parts of the rate: AV WAR and XV, each over the average regular
+    if p.get('_wav') is not None:      # the two parts of the rate: AV WAR and ARKV, each over the average regular
         r['pa'] = (p['_wav'] - p['_avg']) * PTS_PER_WIN
         r['px'] = ((p['_wav'] if p.get('_xv') is None else p['_xv']) - p['_avg']) * PTS_PER_WIN
         r['hx'] = 0 if p.get('_xv') is None else 1

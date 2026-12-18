@@ -1,15 +1,15 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Fit for shrunk XPM (nba_xpm.SHRINK_K / SHRINK_MU), Oct 31 2026. Noah: shrink XPM by sample size so players with very
+"""Fit for shrunk ARKPM (nba_xpm.SHRINK_K / SHRINK_MU), Oct 31 2026. Noah: shrink ARKPM by sample size so players with very
 few minutes don't post +8 seasons on 12 minutes.
 
     shrunk = mu(MP) + (raw - mu(MP)) x MP / (MP + k),   mu(MP) = c0 + c1 x ln(1 + MP82 / 100)
 
-Target: next-season raw XPM of players with 250+ MP next season, weighted by min(next MP, 2000), 2011-26 pairs.
+Target: next-season raw ARKPM of players with 250+ MP next season, weighted by min(next MP, 2000), 2011-26 pairs.
 (c0, c1, k) chosen on the other seasons, scored on the held-out one (15 folds). Result: every fold picks
 (-1, .5, 300); held-out RMSE 1.259 vs 1.593 raw, 1.266 flat mean 0 / k 300, 1.285 shrunk toward the player's own
 history prior (nba_xpm.prior_xpm, best k 400). By minutes this season (shrunk / raw): <100 MP 1.75 / 7.29,
 100-250 1.67 / 2.20, 250-500 1.42 / 1.76, 500-1000 1.31 / 1.47, 1000+ 1.22 / 1.26. Split by side at k 300:
-O (-.75, .375), D (-.25, .125), which sum to the total's. An odd/even-game split of box XPM 2014-26
+O (-.75, .375), D (-.25, .125), which sum to the total's. An odd/even-game split of box ARKPM 2014-26
 (scripts/nba_inseason.py box lines) agrees: within-season best k 200-300 with a mean near -1.
 
     python3 scripts/nba_xpm_shrink_research.py

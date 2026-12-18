@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""H2 (prereg.md): Transfer% and landing are fit on pXPM board form after the season (px2) and served the board's xXPM,
-which at portal time is mostly raw XPM to date. Models fit as shipped (2022-24 offseasons on px2); the held-out 2025->26
-rows scored with input = px2 and with input = the season-end xXPM emulation.  -> h2.json"""
+"""H2 (prereg.md): Transfer% and landing are fit on pARKPM board form after the season (px2) and served the board's xARKPM,
+which at portal time is mostly raw ARKPM to date. Models fit as shipped (2022-24 offseasons on px2); the held-out 2025->26
+rows scored with input = px2 and with input = the season-end xARKPM emulation.  -> h2.json"""
 import json, math, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))

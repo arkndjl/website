@@ -46,7 +46,7 @@
     "2025": 0.6331
    }
   },
-  "SV/SVAR": {
+  "ARKSV/ARKSVAR": {
    "describe": 0.895,
    "describeCI": [
     0.888,
@@ -550,7 +550,7 @@
    "3y_playerR": 0.697,
    "3y_label": "GAR total vs next three"
   },
-  "SVAR total": {
+  "ARKSVAR total": {
    "pairs": [
     2015,
     2025
@@ -586,7 +586,7 @@
   "meanAbsDiffVsStoredPg90": 0.0003
  },
  "candidates": {
-  "P1 pSV/90": {
+  "P1 pARKSV/90": {
    "before": {
     "predictTeam": 0.6342,
     "playerR_SVnext": 0.6899
@@ -787,7 +787,7 @@
    "holmAlpha": 0.025,
    "pass": true
   },
-  "P4 pSV/90 + age (post hoc)": {
+  "P4 pARKSV/90 + age (post hoc)": {
    "before": {
     "predictTeam": 0.6342,
     "playerR_SVnext": 0.6899
@@ -876,7 +876,7 @@
    ],
    "guard": true,
    "pass": true,
-   "vs P1 pSV/90": {
+   "vs P1 pARKSV/90": {
     "meanPairGain": 0.0069,
     "t": 2.77,
     "pairsBetter": 9

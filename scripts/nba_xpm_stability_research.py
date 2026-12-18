@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""XPM stabilization study (Nov 24 2026, for the XPM stabilization article). Split-half reliability in the
+"""ARKPM stabilization study (Nov 24 2026, for the ARKPM stabilization article). Split-half reliability in the
 Carleton / LumaHoops style: each team's first 2k games, odd vs even games, a player's value on each half, Pearson r.
 Players need 5+ min per team game in each half (about 10 possessions). Seasons 2014-26 less 2020 and 2021.
 
-    box XPM = the game-level version of XPM: per-48 box rates over the league's, ridge-fit on the seasons before
+    box ARKPM = the game-level version of ARKPM: per-48 box rates over the league's, ridge-fit on the seasons before
               (scripts/nba_inseason.coef, point in time). Also on-court +/- per 48 and single box rates.
 
 Games to r = .50 (padding, M) from Spearman-Brown, r(k) = k / (k + M): M = k (1 - r) / r, the median over k = 10..41.
 Games to .75 = 3M. Minutes = M x the sample's minutes per game; possessions = minutes x league possessions per minute.
-Also: year-to-year r (500+ MP both seasons) and next-season RMSE of rXPM vs pXPM (nba_xpm shrink fits).
+Also: year-to-year r (500+ MP both seasons) and next-season RMSE of rARKPM vs pARKPM (nba_xpm shrink fits).
 Box lines: scripts/nba_box_hist.json.gz (project files team-models/). -> data/nba_xpm_stability_research.json"""
 import json, os, sys
 from collections import defaultdict
@@ -26,7 +26,7 @@ def metrics(v, lg, b):
     m = v[0]
     fga, fta = v[C['fga']], v[C['fta']]
     tsa = 2 * (fga + .44 * fta)
-    return {'box XPM': I.box_xpm(v, b, lg), 'on-court +/-': v[C['pm']] / m * 48,
+    return {'box ARKPM': I.box_xpm(v, b, lg), 'on-court +/-': v[C['pm']] / m * 48,
             'PTS/48': v[C['pts']] / m * 48, 'AST/48': v[C['ast']] / m * 48, 'OREB/48': v[C['oreb']] / m * 48,
             'DREB/48': v[C['dreb']] / m * 48, 'STL/48': v[C['stl']] / m * 48, 'BLK/48': v[C['blk']] / m * 48,
             'TOV/48': v[C['tov']] / m * 48, 'PF/48': v[C['pf']] / m * 48,
@@ -66,7 +66,7 @@ def main():
     names = list(R[KS[0]])
     for k in KS:
         out['byK'][k] = {n: round(float(np.corrcoef(np.array(R[k][n])[:, 1:].T)[0, 1]), 3) for n in names}
-        out['byK'][k]['_n'] = len(R[k]['box XPM']); out['byK'][k]['_mpg'] = round(float(np.mean(mpg[k])), 1)
+        out['byK'][k]['_n'] = len(R[k]['box ARKPM']); out['byK'][k]['_mpg'] = round(float(np.mean(mpg[k])), 1)
     for n in names:
         Ms = [k * (1 - out['byK'][k][n]) / out['byK'][k][n] for k in KS if k >= 10 and out['byK'][k][n] > 0]
         M = float(np.median(Ms)); mp = M * out['byK'][41]['_mpg']
@@ -86,7 +86,7 @@ def main():
             g.append(np.median(Ms))
         out['stab'][n]['g50_90'] = [round(float(np.percentile(g, 5)), 1), round(float(np.percentile(g, 95)), 1)]
         out['stab'][n]['g50x'] = round(float(np.median([k * (1 - out['byK'][k][n]) / out['byK'][k][n] for k in KS if k >= 10])), 1)
-    # year to year, season box XPM (500+ MP both)
+    # year to year, season box ARKPM (500+ MP both)
     yy = []
     for S in SEASONS:
         if S + 1 not in SEASONS: continue

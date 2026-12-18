@@ -150,7 +150,7 @@ def cbb(ix):
 
 
 PRO = {'nfl': ('arkboard-nfl', 'WAR leaders', 'static/data/nfl-war.json', 't', 'war'),
-       'nba': ('arkboard-nba', 'VORX/XPM leaders', None, 'tm', 'vorx'),
+       'nba': ('arkboard-nba', 'VORA/ARKPM leaders', None, 'tm', 'vorx'),
        'nhl': ('arkboard-nhl', 'WAR leaders', None, 'tm', 'war')}
 
 
@@ -188,7 +188,7 @@ def soccer(ix):
         i = logos.get(team)
         return f'/img/soccer/{i}.png' if i else None
     if d:
-        print('soccer players', ix.add('arkboard-soccer', 'SVAR leaders',
+        print('soccer players', ix.add('arkboard-soccer', 'ARKSVAR leaders',
                                        [(p['n'], sub(p.get('pos'), p.get('team')), logo(p.get('team')), p.get('svar') if p.get('svar') is not None else p.get('gar'), None) for p in d.get('players') or []]))
     g = load('data/soccer_games.json')
     if g:
@@ -231,7 +231,7 @@ def cs2(ix):
     if d:
         def row(p, k):
             return (p['n'], sub(p.get('tm')), f'/img/cs2/{p["tk"]}.png' if p.get('logo') and p.get('tk') else None, p.get(k), None)
-        print('cs2 players', ix.add('arkboard-counter-strike', 'RWA leaders', [row(p, 'rwa') for p in d.get('board') or []]))
+        print('cs2 players', ix.add('arkboard-counter-strike', 'ARKRWA leaders', [row(p, 'rwa') for p in d.get('board') or []]))
         print('cs2 prospects', ix.add('arkboard-counter-strike', 'prospects', [row(p, 'rwa') for p in d.get('prospects') or []]))
     g = load('data/cs2.json')
     if g:

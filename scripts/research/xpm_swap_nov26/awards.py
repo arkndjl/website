@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Awards voter models (scripts/awards_cbb.py): BPM -> rXPM, D-BPM -> D-rXPM in every CBB race's cols and null.
+"""Awards voter models (scripts/awards_cbb.py): BPM -> rARKPM, D-BPM -> D-rARKPM in every CBB race's cols and null.
 Protocol = scripts/awards_research.py: leave one season out, log P(actual winner), l2 1, depth 1. Paired t over seasons of the
 swapped model against the current one. -> awards.json"""
 import json, os, sys

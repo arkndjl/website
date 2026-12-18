@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""pXPM's spread by sample (Dec 17 2026) -> data/nba_pxpm_interval.json, read by nba_xpm.pxpm_sd().
+"""pARKPM's spread by sample (Dec 17 2026) -> data/nba_pxpm_interval.json, read by nba_xpm.pxpm_sd().
 
-The standard deviation of next season's XPM around pXPM is sd^2 = c0 + c1 x K / (K + W), W = the minutes pXPM weighs
+The standard deviation of next season's ARKPM around pARKPM is sd^2 = c0 + c1 x K / (K + W), W = the minutes pARKPM weighs
 (this season + .35 x last season + .1 x the season before). Fit by hand on the fifteen season pairs 2011-25 -> 2012-26
 (players with 250+ minutes the next season); the held-out test leaves one pair out and is scored against one spread for
 everyone (scripts/research/arkmetrics_dec17/nba/tests.py T4: Gaussian log loss, 80% cover by band of W).
@@ -22,7 +22,7 @@ def fit():
     r = T.t4(); f = r['fit_all']
     out = {'form': 'sd^2 = c0 + c1 x K / (K + W), W = MP + .35 MP last season + .1 MP the season before',
            'K': f['K'], 'c0': f['c0'], 'c1': f['c1'], 'z80': Z80, 'pairs': f['pairs'], 'n': f['n'],
-           'saw': 'pXPM as nba_xpm.pxpm builds it (box-blend offense, board D-XPM, aging), error against next season box-blend XPM, 250+ MP',
+           'saw': 'pARKPM as nba_xpm.pxpm builds it (box-blend offense, board D-ARKPM, aging), error against next season box-blend ARKPM, 250+ MP',
            'test': {'logloss_one_sd': r['before'], 'logloss': r['after'], 't': r['t'], 'k_n': r['k_n'], 'cover80': r['cover80'],
                     'r_sd_abs_err': r['r_sd_abs_err'], 'pass': r['pass']},
            'sd_at': {str(w): round(math.sqrt(f['c0'] + f['c1'] * f['K'] / (f['K'] + w)), 2) for w in (0, 250, 500, 1000, 2000, 3000)}}
