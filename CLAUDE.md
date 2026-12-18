@@ -677,7 +677,10 @@
   not, gained on all four but read t 1.58, short of 2 (retest `nfl_mock_qb_higher`). Nothing ships.
   Trades into the top five (Noah, same day; `trades_top5.py`): 7 of 26 top-five QB picks since 2010 were traded up to, 6 of them before
   draft day, against 9 of 59 other top-five picks, but a QB term and a set-QB holder term both read t under 0 held out on 16 trades
-  (retest `nfl_mock_qb_trades`).
+  (retest `nfl_mock_qb_trades`). Shipped on Noah's call all the same (Dec 18): `QB_TRADE` in cfb_teams.mjs adds .45 to a deal's net when a team
+  moves up to a top-five pick for a QB past a team that would not take one (predictive in full, blend at half, conviction none), sized on
+  simulated orders by `node scripts/mock_qb_trade_calib.mjs 40 pred 0 .45`: QBs in the top five a draft .98 to 1.45 (history 1.53), other
+  top-five picks traded up to 22% to 14% (history 15%). Resize after each draft.
 - `node scripts/gfx_terms/render.mjs` fills gfx.js's Hugo tags itself; a new tag in gfx.js needs a line there.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)

@@ -1587,6 +1587,17 @@ const futV = r => FUTURE_DISC * mtv(16 + 32 * (r - 1));    // a next-year pick: 
 // the round's real median (gapRef, rounds 1-2) costs gapLn ln(jump / median): round 1 median 8, 16+ 8%, future first
 // 5%; round 2 median 8 (real 7). futOwn 1.25 overshoots (16+ 28%, future first 33%); rounds 3-7 unchanged.
 export const TRADE_SHAPE = { gapLn: 0.2, gapRef: [5, 7], futOwn: 1.5, futR1Round: 1 };
+// QB trades into the top five (Noah's call, Dec 18 2026; scripts/research/qb_higher_dec18/, parts 2-3): since 2010, 7 of the 26
+// quarterbacks taken at a top-five pick were traded up to (six of them in March or April, before draft day) against 9 of the
+// 59 other top-five picks, and 5 of the 6 taken at a pick a team with a set QB held on January 1 came by trade. Held out, a QB
+// term and a set-QB holder term both missed the gate on 16 trades in 17 drafts (t -0.43, -0.67; retest nfl_mock_qb_trades), so
+// this is a call and not a fit: a team moving up to a pick in the top five for a QB, past a team that would not take one, has
+// QB_TRADE.ln added to the deal's net. Sized on 40 simulated orders of the 2027 mock (scripts/mock_qb_trade_calib.mjs): with
+// no term the mock already sent 35 of its 39 top-five QBs there by a trade up, so the share by trade had nothing to size, and
+// what ran short was the count, .98 QBs in the top five a draft against 1.53 in history with 22% of the other top-five picks
+// traded up to against 15%; at .45 (the smallest step that moves it; .3 does not, .6 to 1.5 read the same) it is 1.45 QBs a
+// draft and 14%. Predictive in full, blend at half, conviction none, like the QB premium. Resize after each draft.
+export const QB_TRADE = { ln: 0.45, top: 5 };
 // the most any team's utility sits above -ln xPick (a need, the kicker need): the best player for a team can't sit
 // further down the xPick order than that, so the scans stop there
 const MAX_BONUS0 = Math.max(NEED_W, SPEC_NEED_LN * (1 - SPEC_CENTER)) + 1e-9;
@@ -1799,8 +1810,9 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
         const tLoss = here ? slotV(here.v) - slotV((bestFor(o.team, s.round, mt, s.pick) || here).v) : 0;
         const sameDiv = tank.teams?.[S]?.div && tank.teams[S].div === tank.teams?.[o.team]?.div;
         const net = (gain - cost) * (sameDiv ? TRADE_DIV : 1) / mtv(o.pick) - (TRADE_SHAPE.gapRef[o.round - 1] ? TRADE_SHAPE.gapLn * Math.max(0, Math.log((s.pick - o.pick) / TRADE_SHAPE.gapRef[o.round - 1])) : 0);
-        if (paid - Math.max(0, tLoss) < 0 || net <= (margins[o.round] ?? TRADE_MARGIN)) continue;
-        if (!deal || net > deal.net) deal = { team: S, j, sent, net, wantName: want.p.name };
+        const qbUp = o.pick <= QB_TRADE.top && want.pos === 'QB' && here?.pos !== 'QB' && qbTop > 0 ? QB_TRADE.ln * (mode === 'blend' ? 0.5 : 1) : 0;
+        if (paid - Math.max(0, tLoss) < 0 || net + qbUp <= (margins[o.round] ?? TRADE_MARGIN)) continue;
+        if (!deal || net + qbUp > deal.net) deal = { team: S, j, sent, net: net + qbUp, wantName: want.p.name };
       }
       if (deal) {
         const s = order[deal.j], T = o.team, TName = o.teamName, SName = s.teamName;
