@@ -23,3 +23,6 @@ on either player metric. Retest `xpmhoops_compare_2027` scores 2026-27 whole.
 LEBRON (BBall Index, nbarapm.com's public table in scripts/nba_lebron.json.gz), added Dec 18 on the same players: team net
 .629 (offense .611, defense .372); our XPM ahead by .034 (t 2.36, 5 of 9 pairs), pXPM .665. Player r with next season's BPM
 and DPM halves .763.
+
+VORA (was VORX) against Basketball-Reference's totals (`vora.py`): next season's team wins from the season-n totals of each
+next-season roster, VORA .569, VORP .547 (t 3.14, VORA ahead in 7 of 9 pairs), WS .482 (t 5.30, 9 of 9).
