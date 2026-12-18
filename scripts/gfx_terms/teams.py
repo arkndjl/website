@@ -583,11 +583,11 @@ def cards(h):
             if k in ('cfb', 'nfl', 'nhl'):
                 chk += [[f'{lab} adjusted', c[0], 1], [f'{lab} raw', c[1], 0]]
             if k in ('cfb', 'nfl', 'cbb', 'nba', 'nhl'):
-                for r in sorted(T['teams'], key=lambda r: -r['pr'])[:2]:
+                for r in sorted(T['all'], key=lambda r: -(r['pr'] or 0))[:2]:
                     top.append([r['t'], f"{lab} {r['y']}", '', r['pr'], wl(r), alogo(k, r)])
         for k, lab in [('nba', 'NBA'), ('nhl', 'NHL'), ('nfl', 'NFL'), ('cbb', 'CBB'), ('soccer', 'Soccer'), ('atp', 'ATP'), ('wta', 'WTA'), ('cs2', 'CS2')]:
             P = AT[k]['players']
-            p = max((r for r in P['peak'] if r.get('v') is not None), key=lambda r: r['v'])
+            p = max((r for r in P['peak'] if r.get('v') is not None and not r.get('live')), key=lambda r: r['v'])
             pk.append([lab, f"{p['n']} {p['y']} · {P['pk']['l']} {p['v']:.1f}"])
         return {
             'ab': 'All-time',
@@ -609,12 +609,12 @@ def cards(h):
         top = []
         for k, lab in TSP[:6]:
             T = AT[k]['teams']
-            r = max(T['teams'], key=lambda r: r['pr'])
+            r = max(T['all'], key=lambda r: r['pr'] or 0)
             top.append([r['t'], f"{lab} {r['y']}", '', r['pr'], 'overall', alogo(k, r)])
             if T.get('offense'):
-                r = max(T['offense'], key=lambda r: r['po']); top.append([r['t'], f"{lab} {r['y']}", '', r['po'], 'offense', alogo(k, r)])
+                r = max(T['all'], key=lambda r: r['po'] or 0); top.append([r['t'], f"{lab} {r['y']}", '', r['po'], 'offense', alogo(k, r)])
             if T.get('defense'):
-                r = max(T['defense'], key=lambda r: r['pd']); top.append([r['t'], f"{lab} {r['y']}", '', r['pd'], 'defense', alogo(k, r)])
+                r = max(T['all'], key=lambda r: r['pd'] or 0); top.append([r['t'], f"{lab} {r['y']}", '', r['pd'], 'defense', alogo(k, r)])
         top = sorted(top, key=lambda r: -r[3])[:12]
         return {
             'ab': 'Rtg+',

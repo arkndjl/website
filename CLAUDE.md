@@ -867,6 +867,11 @@
   the top seasons by ARKPM among regulars (`also` in `player_lists`), so a sort by ARKPM ranks the real leaders. Extra columns are a
   list a sport (`XC` in main: `xc` peak, `cc` career; rate+ = 100 + 25 SD against that season's regulars); a new column = a row there.
   nba-xpm.yml rebuilds the lists once a day (`--stale`).
+- All-time teams, offenses, defenses and coaches (Noah, Dec 18) are the same kind of table on every sport: scrolling, every header
+  sorts, the name pinned on phones, no phone cards. A sport's team-seasons are stored once (`teams.all` in data/alltime.json: the
+  union of the three lists' picks, with Rtg+ / Off+ / Def+, the raw ratings and W-L on every row) and `teams` / `offense` /
+  `defense` are index orders into it, so each tab is the one table opened on its own sort. A reader of the team lists reads `all`
+  (`scripts/gfx_terms/teams.py`). Coaches (`coachalltime.html`) lead with Score and Rate and carry Win% and WAx a season.
 
 ## Charts (every sport page: players > charts; Noah, Dec 11)
 
