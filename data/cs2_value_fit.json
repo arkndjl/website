@@ -1,51 +1,51 @@
 {
- "asof": "2026-11-23",
+ "asof": "2026-12-18",
  "curve": {
-  "n": 9341,
-  "nTest": 2637,
+  "n": 9981,
+  "nTest": 3277,
   "held": [
    "2025-07-07",
-   "2026-04-06"
+   "2026-06-01"
   ],
   "tests": [
    {
     "name": "five's rating (live)",
-    "d2": 0.79,
+    "d2": 0.786,
     "t": null
    },
    {
     "name": "VRS points",
-    "d2": 0.755,
-    "t": 2.6
+    "d2": 0.754,
+    "t": 2.7
    },
    {
     "name": "rating + VRS points",
-    "d2": 0.805,
-    "t": -6.9
+    "d2": 0.796,
+    "t": -7.8
    }
   ],
   "b": [
-   12.69644,
-   0.95565,
-   -0.07286
+   12.75213,
+   0.80013,
+   -0.05214
   ],
-  "xmax": 1.92
+  "xmax": 2.08
  },
  "fees": {
-  "A": 1.489,
+  "A": 1.612,
   "q": 4.0,
   "n": 7,
-  "rmseLog": 0.402,
+  "rmseLog": 0.39,
   "loo": [
    {
     "name": "prize MRP, replacement level tuned on the fees (live)",
-    "log": 0.469,
-    "fx": 1.6
+    "log": 0.454,
+    "fx": 1.58
    },
    {
     "name": "prize MRP, replacement = VRS 51-100 starters",
-    "log": 0.846,
-    "fx": 2.33
+    "log": 0.642,
+    "fx": 1.9
    },
    {
     "name": "flat price per player",
@@ -54,8 +54,8 @@
    },
    {
     "name": "price = A x xMV^g, g fit (blend toward flat)",
-    "log": 0.522,
-    "fx": 1.69
+    "log": 0.805,
+    "fx": 2.24
    }
   ],
   "gFit": 0.65,
@@ -65,56 +65,56 @@
     "to": "Falcons",
     "date": "2025-04-21",
     "usd": 2500000,
-    "xtv": 2343000,
-    "loo": 2318000
+    "xtv": 2270000,
+    "loo": 2234000
    },
    {
     "nick": "kyousuke",
     "to": "Falcons",
     "date": "2025-07-26",
     "usd": 1500000,
-    "xtv": 1266000,
-    "loo": 1231000
+    "xtv": 1102000,
+    "loo": 1047000
    },
    {
     "nick": "electroNic",
     "to": "Virtus.pro",
     "date": "2024-04-23",
     "usd": 1600000,
-    "xtv": 1437000,
-    "loo": 1412000
+    "xtv": 1560000,
+    "loo": 1553000
    },
    {
     "nick": "NiKo",
     "to": "Falcons",
     "date": "2025-01-15",
     "usd": 1100000,
-    "xtv": 1759000,
-    "loo": 1903000
+    "xtv": 1818000,
+    "loo": 1977000
    },
    {
     "nick": "MUTiRiS, krazy, aragornN",
     "to": "BC.Game",
     "date": "2026-01-21",
     "usd": 2500000,
-    "xtv": 1720000,
-    "loo": 1616000
+    "xtv": 1742000,
+    "loo": 1641000
    },
    {
     "nick": "TeSeS, degster, kyxsan",
     "to": "Falcons",
     "date": "2025-01-15",
     "usd": 5500000,
-    "xtv": 3445000,
-    "loo": 3186000
+    "xtv": 3794000,
+    "loo": 3567000
    },
    {
     "nick": "jambo",
     "to": "fnatic",
     "date": "2025-03-26",
     "usd": 600000,
-    "xtv": 1225000,
-    "loo": 1379000
+    "xtv": 1161000,
+    "loo": 1297000
    }
   ],
   "checks": [
@@ -124,7 +124,7 @@
     "date": "2025-04-06",
     "bound": "max",
     "usd": 2500000,
-    "xtv": 6379000,
+    "xtv": 6792000,
     "ok": false
    }
   ]
