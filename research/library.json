@@ -248,7 +248,7 @@
      "short": "An OLS on outcome FV for the draft class and for drafted players short of 100 NHL games.",
      "body": [
       "The draft model keeps log slot (board rank as slot), defense, goalie, draft-year NHLe, bm, class strength.",
-      "Leave-one-class-out error is 85.64, compared to 89.72 for draft slot alone (2008-19 classes, 2,541 picks).",
+      "Leave-one-class-out error is 85.49, compared to 89.69 for draft slot alone (2008-19 classes, 2,541 picks).",
       "After the draft, stage models add the latest NHLe, pro games, a World Juniors spot, NHL games and WAR so far."
      ],
      "where": "Hockey prospects board, drafted prospects, fv model tab",
@@ -3713,7 +3713,7 @@
      "generational",
      "5+ time All-Pro",
      "7+ All-NBA teams, 6.0+ peak XPM",
-     "1 in 4 classes, 4.76+ peak WAR",
+     "1 in 4 classes, 4.73+ peak WAR",
      "#1 / 2 birth years",
      "top 5 overall"
     ],
@@ -3731,7 +3731,7 @@
      "plus",
      "Pro Bowler",
      "2+ All-Star, 1.7+ peak XPM",
-     "top 5 / class, 2.71+ peak WAR",
+     "top 5 / class, 2.74+ peak WAR",
      "top 20 / birth year",
      "All-Star / #3 SP"
     ],
@@ -3740,7 +3740,7 @@
      "above average",
      "6+ seasons starting",
      "above-avg starter, 0.6+ peak XPM",
-     "top 10 / class, 1.97+ peak WAR",
+     "top 10 / class, 1.99+ peak WAR",
      "top 45 / birth year",
      "above-average regular"
     ],
@@ -3749,7 +3749,7 @@
      "average",
      "4+ seasons starting",
      "average starter, 0.0+ peak XPM",
-     "top 20 / class, 1.24+ peak WAR",
+     "top 20 / class, 1.28+ peak WAR",
      "top 90 / birth year (big-five regular)",
      "average regular"
     ],
@@ -3758,7 +3758,7 @@
      "below average",
      "2+ seasons starting",
      "low-end starter, -0.6+ peak XPM",
-     "top 30 / class, 0.79+ peak WAR",
+     "top 30 / class, 0.78+ peak WAR",
      "top 150 / birth year",
      "low-end regular / platoon"
     ],
@@ -3767,7 +3767,7 @@
      "bench",
      "rotational",
      "end of rotation, -1.4+ peak XPM",
-     "top 45 / class, 0.36+ peak WAR",
+     "top 45 / class, 0.32+ peak WAR",
      "top 250 / birth year (top-flight regular)",
      "bench"
     ],
@@ -4064,7 +4064,7 @@
    "rows": [
     [
      "80",
-     "4.76+ peak WAR a season",
+     "4.73+ peak WAR a season",
      "one in four classes",
      "top 0.1% of picks",
      "0 / 1",
@@ -4072,7 +4072,7 @@
     ],
     [
      "75",
-     "4.50+ peak WAR a season",
+     "4.49+ peak WAR a season",
      "one in two classes",
      "top 0.2% of picks",
      "0 / 2",
@@ -4088,51 +4088,51 @@
     ],
     [
      "65",
-     "3.60+ peak WAR a season",
+     "3.58+ peak WAR a season",
      "top 2 of a class",
      "top 0.9% of picks",
      "0 / 3",
-     "65-69: 66.6 -> 65.4 (n 7, NHL 100%)"
+     "65-69: 66.8 -> 68.0 (n 5, NHL 100%)"
     ],
     [
      "60",
-     "2.71+ peak WAR a season",
+     "2.74+ peak WAR a season",
      "top 5 of a class",
      "top 2.4% of picks",
      "1 / 7",
-     "60-64: 62.5 -> 59.8 (n 12, NHL 100%)"
+     "60-64: 62.5 -> 59.1 (n 14, NHL 100%)"
     ],
     [
      "55",
-     "1.97+ peak WAR a season",
+     "1.99+ peak WAR a season",
      "top 10",
      "top 4.7% of picks",
      "2 / 13",
-     "55-59: 57.4 -> 58.8 (n 17, NHL 100%)"
+     "55-59: 57.5 -> 58.4 (n 16, NHL 100%)"
     ],
     [
      "50",
-     "1.24+ peak WAR a season",
+     "1.28+ peak WAR a season",
      "top 20 (NHL regular)",
      "top 9.4% of picks",
-     "5 / 27",
-     "50-54: 52.1 -> 51.7 (n 38, NHL 100%)"
+     "4 / 28",
+     "50-54: 52.0 -> 51.8 (n 39, NHL 100%)"
     ],
     [
      "45",
-     "0.79+ peak WAR a season",
+     "0.78+ peak WAR a season",
      "top 30",
      "top 14.2% of picks",
      "12 / 64",
-     "45-49: 47.3 -> 48.5 (n 61, NHL 100%)"
+     "45-49: 47.3 -> 48.2 (n 61, NHL 100%)"
     ],
     [
      "40",
-     "0.36+ peak WAR a season",
+     "0.32+ peak WAR a season",
      "top 45 (NHL career)",
      "top 21.3% of picks",
-     "25 / 120",
-     "40-44: 42.2 -> 43.3 (n 128, NHL 96%)"
+     "25 / 119",
+     "40-44: 42.1 -> 43.9 (n 131, NHL 96%)"
     ],
     [
      "30",
@@ -4140,15 +4140,15 @@
      "-",
      "-",
      "91 / 300",
-     "30-34: 32.1 -> 31.5 (n 452, NHL 64%)"
+     "30-34: 32.1 -> 31.5 (n 455, NHL 64%)"
     ],
     [
      "20",
      "no NHL games",
      "-",
      "-",
-     "220 / 300",
-     "20-24: 22.9 -> 23.5 (n 792, NHL 24%)"
+     "221 / 300",
+     "20-24: 22.9 -> 23.4 (n 792, NHL 24%)"
     ]
    ]
   },
