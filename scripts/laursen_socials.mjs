@@ -35,11 +35,11 @@ const OPENED = { twitch: '2023-10-31', youtube: '2023-11-10', tiktok: '2023-11-1
 const igOpened = (igr?.meta || prev.igmeta || {}).opened; if (igOpened) OPENED.ig = igOpened;   // Instagram: oldest post
 const { goals, hist } = buildGoals(series, prev.hist, OPENED);
 console.log('goals:', JSON.stringify(goals));
-const { yt, tw, plan } = await import('./laursen_social_plan.mjs').then(m => m.build({ prev, now, series, goals, cur, get, hist }));
+const { yt, tw, tt, plan } = await import('./laursen_social_plan.mjs').then(m => m.build({ prev, now, series, goals, cur, get, hist }));
 const igm = ig?.posts || prev.igm, igmeta = igr?.meta || prev.igmeta;
 if (igm) plan.ig = igPlan(igm, cur);
 if (igmeta?.exp) status.ig_exp = new Date(igmeta.exp).toISOString().slice(0, 10);
-const body = { status, goals, hist, series, yt, tw, plan, ...(igm ? { igm } : {}), ...(igmeta ? { igmeta } : {}) };
+const body = { status, goals, hist, series, yt, tw, tt, plan, ...(igm ? { igm } : {}), ...(igmeta ? { igmeta } : {}) };
 const strip = o => JSON.stringify({ ...o, asof: undefined });
 if (strip(body) === strip(prev) && !stale) process.exit(0);
 fs.writeFileSync(OUT, JSON.stringify({ asof: new Date(now).toISOString(), ...body }, null, 1) + '\n');
