@@ -190,6 +190,7 @@
 "gate":"No gate: store the params each block was fit on and stop build() when they differ from params.",
 "due":"2026-12-14",
 "est":0,
+"issue":1747,
 "state":"due"
 },
 {
@@ -206,6 +207,7 @@
 "gate":"next-season WAR error t <= -2 leaving one season out, worse on none past 1",
 "due":"2026-12-15",
 "est":0,
+"issue":1745,
 "state":"due"
 },
 {
@@ -222,6 +224,7 @@
 "gate":"soccer_players.py --fit with the rate in FEATS: held-out error lower with it than without (the fit's own rule), then every model that reads GAR through its own gate",
 "due":"2026-12-15",
 "est":0,
+"issue":1746,
 "state":"due"
 },
 {
@@ -239,6 +242,7 @@
 "gate":"walk-forward, held at real asks; no pick unless profit holds at the ask",
 "due":"2026-12-15",
 "est":1,
+"issue":1744,
 "state":"due"
 },
 {
@@ -275,6 +279,7 @@
 "gate":"winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus",
 "due":"2026-12-16",
 "est":0,
+"issue":1750,
 "state":"due"
 },
 {
@@ -291,6 +296,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -308,6 +314,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -364,6 +371,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across classes means the map is refit on the live arithmetic, which ships if the top-64 squared error is better at t <= -2 with the class held out and the forward classes (2016-19) agree in sign",
 "due":"2026-12-16",
 "est":0,
+"issue":1754,
 "state":"due"
 },
 {
@@ -406,6 +414,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -675,7 +684,7 @@
 "how":"hand",
 "was":"Dec 17: who sat out, net R2 .0734 to .0737 (t -5.97, 10 of 10 seasons), offense .0399 to .0403, defense level; next-season team net R2 .6147 to .6165; passed its gate and was not shipped (the point-in-time history and the five fits that train on it could not be rebuilt on the same form that day)",
 "trigger":"a machine with Barttorvik's season files in scripts/.cache/cbb/bt (the cbb-board runner's cache), so cbb_xpm_hist.py can be rebuilt on the new form",
-"gate":"scripts/research/arkmetrics_dec17/cbb/prereg.md S3 confirmed on the 19-season designs of scripts/research/cbb_xpm_nov26/rxpm10.py (who sat out t <= -2 on all / starters, WAB a game no worse), then each model that trains on scripts/data/cbb_xpm_hist.json.gz through its own gate (xARKPM, Next, next up, Transfer%, landing)",
+"gate":"scripts/research/arkmetrics_dec17/cbb/prereg.md S3 confirmed on the 19-season designs of scripts/research/cbb_xpm_nov26/rxpm10.py (who sat out t <= -2 on all / starters, ARK WAB a game no worse), then each model that trains on scripts/data/cbb_xpm_hist.json.gz through its own gate (xARKPM, Next, next up, Transfer%, landing)",
 "due":"2027-01-15",
 "est":0,
 "state":"waiting"
@@ -705,7 +714,7 @@
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Nov 28: not run; OVR reads ARK and the ARKRWA rating as tested, anchors from the current board; Nov 28 round 3: still no dated rating history to test on, teammates' rating added to the list; Dec 17: the tennis half was run (ATP rPA and age shipped, WTA nothing; scripts/research/arkmetrics_dec17/tennis), the CS2 half is still open",
+"was":"Nov 28: not run; OVR reads ARK and the ARKRWA rating as tested, anchors from the current board; Nov 28 round 3: still no dated rating history to test on, teammates' rating added to the list; Dec 17: the tennis half was run (ATP rARKPA and age shipped, WTA nothing; scripts/research/arkmetrics_dec17/tennis), the CS2 half is still open",
 "trigger":"a month-by-month pro player rating file (cs2 player ratings by month)",
 "gate":"the OVR gate on next-six-months results",
 "due":"2027-01-15",
@@ -1227,14 +1236,14 @@
 },
 {
 "key":"cfb_cfp_wab_season",
-"t":"CFP committee model: WAB on the season-only SRS in place of WAB on the game model's rating",
+"t":"CFP committee model: ARK WAB on the season-only SRS in place of ARK WAB on the game model's rating",
 "sp":[
 "CFB"
 ],
 "ar":"teams",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 17 2026: as the one input, the season-only form read the held final releases at -55.2 against -60.5 for the model-rating form; the full committee model (losses, wins, rating, WAB, champion, power conference) was not refit",
+"was":"Dec 17 2026: as the one input, the season-only form read the held final releases at -55.2 against -60.5 for the model-rating form; the full committee model (losses, wins, rating, ARK WAB, champion, power conference) was not refit",
 "trigger":"the January refit of scripts/cfb_cfp.py with the 2026 releases",
 "gate":"held-out final-release log likelihood and field log loss of the full model with the input swapped, both better, t <= -2 on the field",
 "due":"2027-02-14",
@@ -1634,6 +1643,22 @@
 "state":"waiting"
 },
 {
+"key":"esea_rwa_form_s60",
+"t":"ARKRWA: stat by stat shrink, 32 opponent passes and the low-sample gap shrink, again",
+"sp":[
+"CS2"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: passed held out on seasons 58-59 (log loss .6021 to .5886, t -3.76). Dec 1: failed the confirm on matches after every fit (335 season 59 matches .6448 to .6498, t 1.17; forward log .6067 to .6235, t 2.47) and came down",
+"trigger":"season 59 complete in the archive",
+"gate":"scripts/research/rwa_ark_nov30/prereg.md Q2a with season 59 whole as the held season, and the forward log not worse at t >= 2",
+"due":"2027-03-01",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"cs2_prospect_centred_gap",
 "t":"CS2 prospects: centred line on a second pair of cutoffs",
 "sp":[
@@ -1698,31 +1723,15 @@
 "state":"waiting"
 },
 {
-"key":"esea_rwa_form_s60",
-"t":"ARKRWA: stat by stat shrink, 32 opponent passes and the low-sample gap shrink, again",
-"sp":[
-"CS2"
-],
-"ar":"players",
-"kind":"retest",
-"how":"hand",
-"was":"Nov 30: passed held out on seasons 58-59 (log loss .6021 to .5886, t -3.76). Dec 1: failed the confirm on matches after every fit (335 season 59 matches .6448 to .6498, t 1.17; forward log .6067 to .6235, t 2.47) and came down",
-"trigger":"season 59 complete in the archive",
-"gate":"scripts/research/rwa_ark_nov30/prereg.md Q2a with season 59 whole as the held season, and the forward log not worse at t >= 2",
-"due":"2027-03-01",
-"est":1,
-"state":"waiting"
-},
-{
 "key":"tennis_match_pa",
-"t":"Tennis: a descriptive single-match number (match PA) on the game table",
+"t":"Tennis: a descriptive single-match number (match ARKPA) on the game table",
 "sp":[
 "Tennis"
 ],
 "ar":"players",
 "kind":"deferred",
 "how":"hand",
-"was":"Dec 17 2026: not built. The site shows no number for how a player played in one match. The season mean of match PA already describes the held-out half of a season far better than the raw box numbers (R2 .128 unshrunk against .042 for the dominance ratio and .028 for games won, Nov 24), but a match's serve statistics reach the pipeline only with the weekly feed, and point-by-point data to split a match is not on file.",
+"was":"Dec 17 2026: not built. The site shows no number for how a player played in one match. The season mean of match ARKPA already describes the held-out half of a season far better than the raw box numbers (R2 .128 unshrunk against .042 for the dominance ratio and .028 for games won, Nov 24), but a match's serve statistics reach the pipeline only with the weekly feed, and point-by-point data to split a match is not on file.",
 "trigger":"the game table rows carry the feed's serve statistics (a join in tennis_model.build), or a point-by-point source is added",
 "gate":"descriptive, no gate to show it; as a lead column it has to explain the match's games share at least as well as the dominance ratio and repeat match to match better (t >= 2)",
 "due":"2027-03-01",
@@ -1738,7 +1747,7 @@
 "ar":"players",
 "kind":"deferred",
 "how":"hand",
-"was":"Dec 17 2026: SPW+ / RPW+ moved to the two sides of pPA (S1). Their slopes on next season's serve points are 3.04 and 3.58 on the log-odds scale, about .7 and .8 of a point next season a point shown, so xHold and xBreak still run wide of what a player goes on to hold and break. Not tested: no file scores xHold against next season's hold rate.",
+"was":"Dec 17 2026: SPW+ / RPW+ moved to the two sides of pARKPA (S1). Their slopes on next season's serve points are 3.04 and 3.58 on the log-odds scale, about .7 and .8 of a point next season a point shown, so xHold and xBreak still run wide of what a player goes on to hold and break. Not tested: no file scores xHold against next season's hold rate.",
 "trigger":"none",
 "gate":"next season's hold and break rates (500+ service games): squared error of xHold / xBreak with the fitted slope against the columns as shown, t <= -2 by season, 9+ of 15",
 "due":"2027-03-01",
@@ -2415,6 +2424,22 @@
 "state":"waiting"
 },
 {
+"key":"cbb_xpm_side_ideas",
+"t":"CBB ARKPM: the NBA team adjustment and box terms on each side",
+"sp":[
+"CBB"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 30: the team's sum set to its adjusted efficiency lost to the game BPM shift (offense .502 against .516, defense .504 against .521); box terms on top lost on both sides (.496, .499)",
+"trigger":"2026-27 finished",
+"gate":"next-season team rating on that side above live ARKPM, leave one pair out, bootstrap p >= .9",
+"due":"2027-05-05",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"cbb_next_pos",
 "t":"CBB Next (next-season VORA) refit on the position lines",
 "sp":[
@@ -2441,22 +2466,6 @@
 "was":"Nov 30: with the shrink ARKPM leads the published halves (offense .547 against .537, defense .553 against .522), but BPM shrunk the same reads .565 on offense and .551 on defense, so the team shift still costs next season on offense",
 "trigger":"2026-27 finished",
 "gate":"next-season team rating on that side above both public halves with the same shrink, bootstrap p >= .9",
-"due":"2027-05-05",
-"est":0,
-"state":"waiting"
-},
-{
-"key":"cbb_xpm_side_ideas",
-"t":"CBB ARKPM: the NBA team adjustment and box terms on each side",
-"sp":[
-"CBB"
-],
-"ar":"metrics",
-"kind":"retest",
-"how":"hand",
-"was":"Nov 30: the team's sum set to its adjusted efficiency lost to the game BPM shift (offense .502 against .516, defense .504 against .521); box terms on top lost on both sides (.496, .499)",
-"trigger":"2026-27 finished",
-"gate":"next-season team rating on that side above live ARKPM, leave one pair out, bootstrap p >= .9",
 "due":"2027-05-05",
 "est":0,
 "state":"waiting"
@@ -4221,6 +4230,22 @@
 "state":"waiting"
 },
 {
+"key":"xpm_side_weights",
+"t":"NBA ARKPM: a separate BPM / DPM weight for offense and defense",
+"sp":[
+"NBA"
+],
+"ar":"metrics",
+"kind":"retest",
+"how":"hand",
+"was":"Nov 29: leaving a season pair out, the picked weights lost to 50/50 on both sides (offense R² .624 against .627, defense .399 against .407)",
+"trigger":"2026-27 finished",
+"gate":"next-season team rating on that side, leave one pair out, above the 50/50 blend with bootstrap p >= .95",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"xpm_role_d",
 "t":"NBA D-ARKPM: the minutes-a-game term, its size and whether it holds with 2026-27 added",
 "sp":[
@@ -4312,22 +4337,6 @@
 "was":"Nov 30, on the new pARKPM: role against the form without it, rate error t 1.43, value r t -2.43, team R2 t 2.90, so it would not pass as a new input; the OVR rounds rerun from the start pick age x rate, teammates, availability and age by position only; that four-input form lost to the six-input form on value r (.804 against .807, t -12.74), so the six stay with weights refit; Dec 17: role left out again fails as a new input (see ovr_inputs_dec17)",
 "trigger":"2026-27 finished",
 "gate":"the OVR gate (scripts/research/ovr_nov28): the form without role, or without conv, better on rate, value r or team R2 at t >= 2 and worse on none past 1",
-"due":"2027-07-20",
-"est":1,
-"state":"waiting"
-},
-{
-"key":"xpm_side_weights",
-"t":"NBA ARKPM: a separate BPM / DPM weight for offense and defense",
-"sp":[
-"NBA"
-],
-"ar":"metrics",
-"kind":"retest",
-"how":"hand",
-"was":"Nov 29: leaving a season pair out, the picked weights lost to 50/50 on both sides (offense R² .624 against .627, defense .399 against .407)",
-"trigger":"2026-27 finished",
-"gate":"next-season team rating on that side, leave one pair out, above the 50/50 blend with bootstrap p >= .95",
 "due":"2027-07-20",
 "est":1,
 "state":"waiting"
@@ -4845,16 +4854,16 @@
 },
 {
 "key":"tennis_pa_surface",
-"t":"Tennis: PA split by surface as a descriptive column",
+"t":"Tennis: ARKPA split by surface as a descriptive column",
 "sp":[
 "Tennis"
 ],
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 17 2026: the season's points added on one surface, shrunk toward his own all-surface rate by 300 points, described the held-out half of matches on that surface worse than rPA (McFadden R2 .1353 to .1224, t 7.66 by tournament, 1 of 15 seasons; hard t 6.11, clay 2.88, grass 4.24). 300 points is about two matches, so the split is mostly noise at that shrink.",
+"was":"Dec 17 2026: the season's points added on one surface, shrunk toward his own all-surface rate by 300 points, described the held-out half of matches on that surface worse than rARKPA (McFadden R2 .1353 to .1224, t 7.66 by tournament, 1 of 15 seasons; hard t 6.11, clay 2.88, grass 4.24). 300 points is about two matches, so the split is mostly noise at that shrink.",
 "trigger":"the 2027 season is over, with a shrink registered before scoring (1,000 or 3,000 points toward his own rate, picked leaving seasons out)",
-"gate":"held-out half of the season on that surface: Holm p < .05 against rPA, better in 9+ of the seasons, and not worse than PA",
+"gate":"held-out half of the season on that surface: Holm p < .05 against rARKPA, better in 9+ of the seasons, and not worse than ARKPA",
 "due":"2027-12-12",
 "est":1,
 "state":"waiting"
@@ -4868,7 +4877,7 @@
 "ar":"players",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 17 2026 (the tennis half of ovr_tennis_cs2_ideas): on every pool player the shrink passed the gate on value r alone (next season's ARKSV a match squared error .017981 to .017830, t -1.33; value r t 5.08) and age the same way (t -.62, value r t 5.10); on the 200 best by ARK the suite kept age (t -2.44, value r t 5.91) and not the shrink. The two readings kept different inputs, so WTA OVR stays on ARK alone. This season's rPA failed for WTA (t .51).",
+"was":"Dec 17 2026 (the tennis half of ovr_tennis_cs2_ideas): on every pool player the shrink passed the gate on value r alone (next season's ARKSV a match squared error .017981 to .017830, t -1.33; value r t 5.08) and age the same way (t -.62, value r t 5.10); on the 200 best by ARK the suite kept age (t -2.44, value r t 5.91) and not the shrink. The two readings kept different inputs, so WTA OVR stays on ARK alone. This season's rARKPA failed for WTA (t .51).",
 "trigger":"the 2027 season is over (Dec 31 2026 rows scored on 2027)",
 "gate":"the OVR gate, with the same inputs kept on the full pool and on the 200 best by ARK",
 "due":"2027-12-12",
