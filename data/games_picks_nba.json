@@ -1,7 +1,7 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-18T00:58:23Z",
+ "asof": "2026-12-18T01:08:16Z",
  "recenter": {
   "2026-12-17": 0.68,
   "2026-12-18": 0.71
@@ -329,7 +329,7 @@
  },
  "model": {
   "asof": "2026-12-17T23:34:50Z",
-  "ageH": 1.4,
+  "ageH": 1.6,
   "stale": false
  },
  "picks": [],
@@ -344,9 +344,9 @@
    "away": "CHI",
    "mk": "spread",
    "side": "home",
-   "line": 12.5,
-   "price": -126.0,
-   "edge": 4.2,
+   "line": 13.5,
+   "price": -107.0,
+   "edge": 3.2,
    "x": 5.0,
    "why": "edge under 5 (season: late)",
    "m": 16.7,
@@ -360,9 +360,9 @@
    "away": "PHX",
    "mk": "spread",
    "side": "home",
-   "line": -7.5,
-   "price": -116.0,
-   "edge": 4.0,
+   "line": -6.5,
+   "price": -107.0,
+   "edge": 3.0,
    "x": 5.0,
    "why": "edge under 5 (role: dog)",
    "m": -3.5,
@@ -393,7 +393,7 @@
    "mk": "total",
    "side": "under",
    "line": 224.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.2,
    "x": 6.5,
    "why": "edge under 6.5 (total: mid)",
@@ -433,6 +433,22 @@
    "tm": 216.4
   },
   {
+   "id": "401910133",
+   "sport": "nba",
+   "kick": "2026-12-19T00:00:00Z",
+   "home": "CHA",
+   "away": "OKC",
+   "mk": "spread",
+   "side": "home",
+   "line": -4.5,
+   "price": -121.0,
+   "edge": 1.4,
+   "x": 5.0,
+   "why": "edge under 5 (role: dog)",
+   "m": -3.1,
+   "tm": 212.1
+  },
+  {
    "id": "401910135",
    "sport": "nba",
    "kick": "2026-12-19T00:00:00Z",
@@ -441,7 +457,7 @@
    "mk": "total",
    "side": "over",
    "line": 219.5,
-   "price": -131.0,
+   "price": -121.0,
    "edge": 1.5,
    "x": 6.5,
    "why": "edge under 6.5 (side: over)",
@@ -463,22 +479,6 @@
    "why": "edge under 6.5 (side: over)",
    "m": 9.9,
    "tm": 229.4
-  },
-  {
-   "id": "401910133",
-   "sport": "nba",
-   "kick": "2026-12-19T00:00:00Z",
-   "home": "CHA",
-   "away": "OKC",
-   "mk": "spread",
-   "side": "home",
-   "line": -3.5,
-   "price": -107.0,
-   "edge": 0.4,
-   "x": 4.0,
-   "why": "edge under 4 (line: <4)",
-   "m": -3.1,
-   "tm": 212.1
   },
   {
    "id": "401910132",
@@ -519,12 +519,12 @@
    "home": "NO",
    "away": "SAC",
    "mk": "total",
-   "side": "over",
-   "line": 231.5,
+   "side": "under",
+   "line": 232.5,
    "price": -121.0,
    "edge": 0.5,
-   "x": 6.5,
-   "why": "edge under 6.5 (side: over)",
+   "x": 6.0,
+   "why": "edge under 6 (total: high)",
    "m": 8.7,
    "tm": 232.0
   }
@@ -545,9 +545,9 @@
   "401910133": {
    "mk": "spread",
    "side": "home",
-   "line": -3.5,
-   "price": -107.0,
-   "edge": 0.4,
+   "line": -4.5,
+   "price": -121.0,
+   "edge": 1.4,
    "ev": null,
    "units": 0.0,
    "home": "CHA",
@@ -558,7 +558,7 @@
    "mk": "total",
    "side": "over",
    "line": 219.5,
-   "price": -131.0,
+   "price": -121.0,
    "edge": 1.5,
    "ev": null,
    "units": 0.0,
@@ -629,9 +629,9 @@
   "401910141": {
    "mk": "spread",
    "side": "home",
-   "line": -7.5,
-   "price": -116.0,
-   "edge": 4.0,
+   "line": -6.5,
+   "price": -107.0,
+   "edge": 3.0,
    "ev": null,
    "units": 0.0,
    "home": "MIL",
@@ -642,7 +642,7 @@
    "mk": "total",
    "side": "under",
    "line": 224.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.2,
    "ev": null,
    "units": 0.0,
@@ -652,8 +652,8 @@
   },
   "401910143": {
    "mk": "total",
-   "side": "over",
-   "line": 231.5,
+   "side": "under",
+   "line": 232.5,
    "price": -121.0,
    "edge": 0.5,
    "ev": null,
@@ -665,9 +665,9 @@
   "401910144": {
    "mk": "spread",
    "side": "home",
-   "line": 12.5,
-   "price": -126.0,
-   "edge": 4.2,
+   "line": 13.5,
+   "price": -107.0,
+   "edge": 3.2,
    "ev": null,
    "units": 0.0,
    "home": "SA",
@@ -727,16 +727,16 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 8276,
+  "snapshots": 8283,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 451,
-    "clvRet": 0.0388,
-    "clvT": 5.45,
-    "clv": 1.43,
-    "beat": 0.692,
-    "still": 0.164
+    "clvN": 453,
+    "clvRet": 0.04,
+    "clvT": 5.67,
+    "clv": 1.45,
+    "beat": 0.702,
+    "still": 0.166
    },
    {
     "when": "6-24h",
@@ -7402,7 +7402,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-18T00:58:23Z",
+ "checked": "2026-12-18T01:08:16Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
