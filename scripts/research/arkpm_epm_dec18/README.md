@@ -20,6 +20,6 @@ team. Half of ARKPM is DARKO's DPM, which is already built on stat-by-stat proje
 
 Sources for the method: dunksandthrees.com/about/epm (the site's own page), Taylor Snarr's release threads of February 2020
 and October 2024 on X, and the secondary explainers that repeat them. None gives
-a weight, a decay, a ridge penalty or the luck adjustment's form. Not testable here: the decayed RAPM with the skills
-number as its prior and its home court and rubber band controls (possession-level lineups), and the tracking defense SPM
-(hustle and matchup terms failed on D-ARKPM Nov 19). Retest `arkpm_epm_skills`.
+a weight, a decay, a ridge penalty or the luck adjustment's form. The decayed RAPM with a forward-looking prior and its home court and rubber band controls
+was built next, on ESPN stints (`scripts/research/arkpm_rapm_dec18/`), and failed. The tracking defense SPM stays untested
+as such (hustle and matchup terms failed on D-ARKPM Nov 19). Retest `arkpm_epm_skills`.

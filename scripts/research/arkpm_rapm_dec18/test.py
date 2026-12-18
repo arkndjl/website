@@ -58,7 +58,7 @@ def prior(n, pid):
 def fit(n, SR):
     """season n: {(H, lam): {ARKPM id: (offense deviation, defense deviation, good sign)}}, the controls, coverage"""
     ss = [s for s in (n - 2, n - 1, n) if s in SR]
-    ids = sorted({e for s in ss for five in SR[s]['off'] for e in five}); ix = {e: i for i, e in enumerate(ids)}; P = len(ids)
+    ids = sorted({e for s in ss for k in ('off', 'de') for five in SR[s][k] for e in five}); ix = {e: i for i, e in enumerate(ids)}; P = len(ids)
     mp = name_map(n, {k: v for s in ss for k, v in SR[s]['nm'].items()})
     b0 = np.zeros(2 * P + 2); has = np.zeros(P, bool)
     for e, i in ix.items():
@@ -115,7 +115,8 @@ def tot(v): return {pid: a + b for pid, (a, b) in v.items()}
 def side(v, i): return {pid: x[i] for pid, x in v.items()}
 
 
-SIDE = {(r.year, r.tm): (r.off_rtg, -r.def_rtg) for r in R.T.itertuples()}
+LG = R.T.groupby('year')[['off_rtg', 'def_rtg']].mean()
+SIDE = {(r.year, r.tm): (r.off_rtg - LG.off_rtg[r.year], LG.def_rtg[r.year] - r.def_rtg) for r in R.T.itertuples()}   # against the league that season
 
 
 def team_side(vals, n, i):
