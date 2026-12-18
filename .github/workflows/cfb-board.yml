@@ -307,6 +307,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: python3 scripts/team_detail.py cfb
+      # WAB beside the ARK Ranking (scripts/cfb_wab.py -> data/cfb_wab.json): this season's record against its schedule,
+      # from the team files' results, nothing fetched; display only
+      - name: Wins above bubble
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python3 scripts/cfb_wab.py
       # the season sim next to the market's futures (title, 12-team playoff, conference title): one consensus of
       # Polymarket US, Kalshi, Novig and DraftKings, logged once a day (scripts/futures_board.py)
       - name: Futures board, college football

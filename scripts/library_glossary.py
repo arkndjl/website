@@ -900,10 +900,10 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
     E('SV / SVAR (soccer)', 'SV (season value) is this season\'s goals over replacement a 90, from this season alone. SVAR = SV × 90s, the season total in goals. It is shown next to GAR, and the models keep GAR.',
       (lambda F, R: ['It uses GAR\'s weights on this season\'s inputs only: on-pitch xG for and against, on minus off, npxG, xGBuildup, and an xG plus-minus over this season\'s spells alone '
                   '(GAR\'s spans three seasons). The xG part is scaled ×%.3f so a side\'s players add up to its xG difference (R² %.2f).' % (F['scale'], F['r2XgPart']),
-                  'Finishing (goals minus npxG) and keepers\' goals saved against xG faced are shrunk toward the league average by min / (min + k), with k %s minutes for saves and %s for finishing, '
+                  'Finishing (goals minus npxG) and keepers\' goals saved on shots on target are shrunk toward the league average by min / (min + k), with k %s minutes for saves and %s for finishing, '
                   'from split-half reliability within a season (odd against even matches: r %.3f for saves and %.3f for finishing, with no player prior). '
                   'A side\'s players then add up to its goal difference with R² %.3f over %d team-seasons %d-%d (GAR on the same seasons %.3f).'
-                  % (f"{F['kGk']:,}", f"{F['kFin']:,}", R['gk0']['splitHalfR'], R['fin']['splitHalfR'], F['r2Gd'], F['teamSeasons'], F['seasons'][0] - 1, F['seasons'][1], F['r2GarGd']),
+                  % (f"{F.get('kGkT', F['kGk']):,}", f"{F['kFin']:,}", R.get('gkt', R['gk0'])['splitHalfR'], R['fin']['splitHalfR'], F['r2Gd'], F['teamSeasons'], F['seasons'][0] - 1, F['seasons'][1], F['r2GarGd']),
                   'Replacement is the xG part of the bottom-three sides\' regulars, less sides that collapsed (GK %+.3f, D %+.3f, M %+.3f, F %+.3f a 90), with finishing and saves at league average. League strength is ×%.3f a goal of club rating.'
                   % (F['repl']['GK'], F['repl']['D'], F['repl']['M'], F['repl']['F'], F['lgScale']['k']),
                   'Weights fit on the same season (team goal difference, or first half to second half) could not split a side\'s xG between its players. '
@@ -1600,13 +1600,18 @@ for _f in sorted((pathlib.Path(ROOT) / 'research/library_adds').glob('*.json')):
 _by = {e['term']: e for sec in sections for e in sec['entries']}
 for _r in _adds.get('replace', []):
     _by[_r['term']]['body'] = _fill(list(_r['body']))
+_late = [_a for _a in _adds.get('append', []) if _a['term'] not in _by]      # lines for a term that is itself an add: after the adds
 for _a in _adds.get('append', []):
-    _by[_a['term']]['body'] += [x for x in _fill(_a['lines']) if x not in _by[_a['term']]['body']]
+    if _a['term'] in _by:
+        _by[_a['term']]['body'] += [x for x in _fill(_a['lines']) if x not in _by[_a['term']]['body']]
 for _n in _adds.get('add', []):
     _ents = next(x for x in sections if x['id'] == _n['section'])['entries']
     _ents[:] = [e for e in _ents if e['term'] != _n['entry']['term']]
     _at = next((i + 1 for i, e in enumerate(_ents) if e['term'] == _n.get('after')), len(_ents))
     _ents.insert(_at, {_k: _fill(_v) for _k, _v in _n['entry'].items()})
+_by = {e['term']: e for sec in sections for e in sec['entries']}
+for _a in _late:
+    _by[_a['term']]['body'] += [x for x in _fill(_a['lines']) if x not in _by[_a['term']]['body']]
 
 # ---------------------------------------------------------------- abbreviations (data/terms.json)
 # The site's term hovers (assets/js/terms.js) read data/terms.json. A label with no glossary term of its own links to its

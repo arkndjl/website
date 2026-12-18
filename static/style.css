@@ -4852,6 +4852,18 @@ a.tick__g:hover .tick__when, a.tick__g:hover .tick__note { color: #fff; }
 @media (max-width: 600px) { .arklog__rt th:nth-child(2), .arklog__rt td:nth-child(2), .arklog__rt th:nth-child(4), .arklog__rt td:nth-child(4) { display: none; }
   .arklog__rt td:nth-child(3) { white-space: normal; } .arklog__rt th:first-child { white-space: nowrap; } }
 .libfv tbody th { color: var(--foreground); white-space: nowrap; }
+/* Process > Applying ARKMETRICS (layouts/shortcodes/procapply.html): a context a row; the metric is the white cell */
+.apply .libfv tbody th { white-space: normal; min-width: 7.5em; }
+.apply .libfv td a, .apply .libfv th a { color: inherit; text-decoration: underline dotted; text-underline-offset: 2px; }
+.apply .libfv thead th a { color: #fff; }
+.apply__m, .apply__all td { color: #fff; }
+.apply__v { white-space: nowrap; color: #fff; }
+.apply__v i { font-style: normal; font-size: .85em; color: var(--accent); }
+.apply__none { opacity: .55; }
+.apply .libfv td { white-space: normal; }
+.apply__tbl td { min-width: 5em; }
+.apply__tbl tbody th { text-transform: none; letter-spacing: 0; }
+@media (max-width: 684px) { .apply .apply__all td { white-space: nowrap; } .apply__tbl { min-width: 820px; } .apply .libfv tbody th { min-width: 6em; } }
 @media (max-width: 684px) {
   /* a Process table wider than the phone scrolls in its well with its label column (FV, month, date) pinned */
   .libfv__wrap .libfv tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--win-well); box-shadow: 2px 0 0 var(--win-dark); }

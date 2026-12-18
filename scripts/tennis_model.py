@@ -296,7 +296,9 @@ class Model:
         self.born = {}         # pid -> birth day number, from the bios
         self.pa = {}           # pid -> [decayed points added, decayed points, day] (pPA)
         self.wq = {}           # pid -> [(day, won - replacement chance, level weight)] for 52 weeks (WAR)
-        self.pq = {}           # pid -> [(day, points added, points)] for 52 weeks (rPA)
+        self.pq = {}           # pid -> [(day, points added, points, serve side, serve points, return side, return points)]
+                               # for 52 weeks (rPA and its two sides)
+        self.pas = {}          # pid -> [serve points added, serve points, return points added, return points, day], decayed
         self.set_bios()
 
     def set_bios(self, players=None):
@@ -356,6 +358,26 @@ class Model:
         n = sum(x[2] for x in a)
         return 100 * sum(x[1] for x in a) / (n + k) if n else None
 
+    def pside(self, pid, day):
+        """the two sides of pPA: (serve points added a 100 serve points, return points added a 100 return points), each
+        match weighted like pPA (half-life PA_H) and each side shrunk by half of PA_K. SPW+ / RPW+ / xHold / xBreak read
+        these (Dec 17 2026, scripts/research/arkmetrics_dec17/tennis, pre-registered): Dec 31 sides -> next season's serve
+        points in tour-level matches, log loss a point .66336 (the Kalman serve and return ratings, which they read
+        before) -> .66287, t -20.2 by tournament, 15/15 seasons; next-season r .76 / .70 -> .91 / .88"""
+        x = self.pas.get(pid)
+        if x is None: return 0.0, 0.0
+        f = 0.5 ** (max(day - x[4], 0) / PA_H)
+        return 100 * x[0] * f / (x[1] * f + PA_K / 2), 100 * x[2] * f / (x[3] * f + PA_K / 2)
+
+    def rside(self, pid, day):
+        """the two sides of rPA: serve and return points added a 100 points of the side, the 52 weeks to day, each
+        shrunk by half of PA_K (None without statistics). Same-season held-out half of tour matches (same study): log
+        loss a serve point .66391 (raw SPW and RPW) -> .66293, t -20.6 by tournament, 15/15 seasons"""
+        a = [x for x in self.pq.get(pid, []) if x[0] >= day - 364]
+        if not a or not sum(x[4] for x in a): return None
+        return (100 * sum(x[3] for x in a) / (sum(x[4] for x in a) + PA_K / 2),
+                100 * sum(x[5] for x in a) / (sum(x[6] for x in a) + PA_K / 2))
+
     def war(self, pid, day):
         """wins above replacement, the 52 weeks to day, each match's credit weighted by level (lvw: Futures / ITF x0.5,
         Challenger / WTA 125, qualifying and team events x0.85). Nov 24 2026 (scripts/research/metric_audit_nov24/tennis,
@@ -389,9 +411,17 @@ class Model:
         pw, pl = self.pt.get(w, [0.0, 0, 0.0]), self.pt.get(l, [0.0, 0, 0.0])
         n = ws[0] + ls[0]
         for pid, mine, theirs, op in ((w, ws, ls, pl), (l, ls, ws, pw)):
-            pa = (mine[2] + mine[3] - mine[0] * sig(mu - op[2])) + ((theirs[0] - theirs[2] - theirs[3]) - theirs[0] * (1 - sig(mu + op[0])))
+            sa = mine[2] + mine[3] - mine[0] * sig(mu - op[2])                                   # the serve side
+            ra = (theirs[0] - theirs[2] - theirs[3]) - theirs[0] * (1 - sig(mu + op[0]))         # the return side
+            pa = sa + ra
             x = self._pa(pid, day); x[0] += pa; x[1] += n
-            self.pq.setdefault(pid, []).append((day, pa, n))
+            self.pq.setdefault(pid, []).append((day, pa, n, sa, mine[0], ra, theirs[0]))
+            y = self.pas.get(pid)
+            if y is None: y = self.pas[pid] = [0.0, 0.0, 0.0, 0.0, day]
+            elif day > y[4]:
+                f = 0.5 ** ((day - y[4]) / PA_H)
+                y[0] *= f; y[1] *= f; y[2] *= f; y[3] *= f; y[4] = day
+            y[0] += sa; y[1] += mine[0]; y[2] += ra; y[3] += theirs[0]
 
     # Elo
     def _e(self, pid):
@@ -1095,6 +1125,7 @@ def build(rows, players, tn):
                 'd90': round(e[0] - old[p]) if p in old else None,
                 'peak': round(m.peak[p][0]) if p in m.peak else None, 'peakd': m.peak[p][1] if p in m.peak else None,
                 '_s': x[0], '_r': x[2], 'war': round(m.war(p, tday), 1), 'sv': round(m.sv(p, tday, (dt.date(today.year, 1, 1) - DAY0).days), 1), '_pp': m.ppa(p, tday), '_rp': m.rpa(p, tday),
+                '_ps': m.pside(p, tday), '_rs': m.rside(p, tday),
                 'unc': round((x[1] + x[3]) ** 0.5, 3),
                 'w': rw.get('w', 0), 'l': rw.get('l', 0), 'tw': rw.get('tw', 0), 'tl': rw.get('tl', 0),
                 'gwp': rate(rw.get('gw', 0), rw.get('gw', 0) + rw.get('gl', 0)), 'sm': rw.get('m', 0),
@@ -1135,16 +1166,25 @@ def build(rows, players, tn):
         bdg = TB.assign(bv, bn, [d for d in TB.passed('pro', tour) if d['key'] in bv], np.arange(len(rowsout)) < 300)
         for r, b in zip(rowsout, bdg):
             if b: r['bdg'] = b
-        # serve / return against the average top-100 player (the ratings' level is only fixed up to a constant)
+        # serve / return against the average top-100 player: the two sides of pPA (Model.pside), each over the top
+        # 100's mean. The level they sit on is the ratings' serve point between two average top-100 players on a hard
+        # court (the Kalman serve and return means), and xHold / xBreak run base + SPW+ and base - RPW+ through the game
+        # chain. rspw / rrpw: the same two sides over the last 52 weeks only (Model.rside), for the descriptive columns
         t100 = rowsout[:100]
         sb, rb = sum(r['_s'] for r in t100) / len(t100), sum(r['_r'] for r in t100) / len(t100)
         base = sig(mu + sb - rb)
+        cs, cr_ = (sum(r['_ps'][i] for r in t100) / len(t100) for i in (0, 1))
+        rs_ = [r['_rs'] for r in t100 if r['_rs'] is not None]
+        ds, dr_ = ((sum(v[i] for v in rs_) / len(rs_) if rs_ else 0.0) for i in (0, 1))
         for r in rowsout:
-            sv, rv = sig(mu + r.pop('_s') - rb), sig(mu + sb - r.pop('_r'))
-            r['spwp'] = round(100 * (sv - base), 1)
-            r['rpwp'] = round(100 * (base - rv), 1)
-            r['xhold'] = round(100 * p_game(sv), 1)
-            r['xbrk'] = round(100 * (1 - p_game(rv)), 1)
+            r.pop('_s'); r.pop('_r')
+            ps, v = r.pop('_ps'), r.pop('_rs')
+            r['spwp'] = round(ps[0] - cs, 1)
+            r['rpwp'] = round(ps[1] - cr_, 1)
+            r['xhold'] = round(100 * p_game(min(max(base + (ps[0] - cs) / 100, 0.01), 0.99)), 1)
+            r['xbrk'] = round(100 * (1 - p_game(min(max(base - (ps[1] - cr_) / 100, 0.01), 0.99))), 1)
+            r['rspw'] = round(v[0] - ds, 1) if v is not None and r['sm'] else None
+            r['rrpw'] = round(v[1] - dr_, 1) if v is not None and r['sm'] else None
         # PA (points added a 100 points) against the average top-100 player by ARK, like serve / return above
         cp = sum(r['_pp'] for r in t100) / len(t100)
         rr_ = [r['_rp'] for r in t100 if r['_rp'] is not None]

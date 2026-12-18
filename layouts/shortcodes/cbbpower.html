@@ -48,6 +48,7 @@
 </div>
 {{- end }}
 {{- partial "wintable-open.html" (dict "title" ($.Get "title" | default "ARK Ranking") "icon" "basketball" "filter" "Conf" "tab" ($.Get "tab") "gfxCols" "RK,Team,Rating,Rec,AP,Off,Def,Tempo" "gfxDate" (lower ((time .asof).Format "Jan 2, 2006")) "gfxMax" "25" "gfxRank" ($rank | jsonify)) -}}
+{{- $wab := false }}{{ range .power }}{{ with .nc }}{{ if isset . "wab" }}{{ $wab = true }}{{ end }}{{ end }}{{ end -}}
 <table class="cfb__table tstick2" data-td-kind="cbb" data-td-src="/data/teams/cbb.json" data-td-rows="{{ (resources.FromString "data/cbb-power-rows.json" (jsonify .power)).RelPermalink }}">
   <thead><tr>
     <th>RK</th><th title="change since {{ if eq .prevFrom "preseason" }}the preseason prior{{ else }}last week{{ end }}">±</th><th>Team</th><th title="conference">Conf</th>
@@ -56,6 +57,7 @@
     <th title="rating with nobody out">Full</th>
     {{- partial "rankodds-th.html" (dict "tops" (slice 4 25)) }}
     <th title="record (won-lost)">Rec</th>
+    {{- if $wab }}<th title="wins above bubble: wins so far minus the wins the 45th-rated team would expect against the same schedule">WAB</th>{{ end }}
     {{- if $P }}<th title="AP Top 25">AP</th><th title="Coaches Poll">Coaches</th>{{ end }}
     <th title="adjusted offense: points per 100 possessions against an average defense">Off</th>
     <th title="adjusted defense: points allowed per 100 possessions against an average offense (lower is better)">Def</th>
@@ -77,6 +79,8 @@
     <td class="cfb__num cfb__dim" data-v="{{ $full }}">{{ partial "num.html" (slice "%+.1f" (float $full)) }}</td>
     {{- partial "rankodds-td.html" (dict "r" . "tops" (slice 4 25)) }}
     <td class="cfb__num" data-v="{{ .g }}">{{ .rec }}{{ if ne .crec "0-0" }} <span class="cfb__dim">({{ .crec }})</span>{{ end }}</td>
+    {{- if $wab }}{{ $w := "" }}{{ with .nc }}{{ if isset . "wab" }}{{ $w = .wab }}{{ end }}{{ end }}
+    <td class="cfb__num" data-v="{{ $w }}">{{ if ne (printf "%v" $w) "" }}{{ partial "num.html" (slice "%+.1f" (float $w)) }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}
     {{- if $P }}{{ $a := index $apk .id }}{{ $c := index $cok .id }}
     <td class="cfb__num" data-v="{{ with $a }}{{ . }}{{ end }}">{{ with $a }}#{{ . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>
     <td class="cfb__num" data-v="{{ with $c }}{{ . }}{{ end }}">{{ with $c }}#{{ . }}{{ else }}<span class="cfb__dim">—</span>{{ end }}</td>{{ end }}

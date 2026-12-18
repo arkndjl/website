@@ -1,0 +1,88 @@
+{
+ "asof": "2026-12-17",
+ "pairs": 17,
+ "R2": {
+  "WAR (descriptive)": {
+   "predictTeam": 0.2658,
+   "teamSeasons": 524,
+   "ci90": [
+    0.206,
+    0.328
+   ]
+  },
+  "pWAR raw HPM (nested weights)": {
+   "predictTeam": 0.4024,
+   "teamSeasons": 524,
+   "ci90": [
+    0.315,
+    0.49
+   ]
+  },
+  "pWAR (board, LOSO coefficients)": {
+   "predictTeam": 0.3882,
+   "teamSeasons": 524,
+   "ci90": [
+    0.313,
+    0.464
+   ]
+  },
+  "pWAR (new form, LOSO coefficients)": {
+   "predictTeam": 0.4065,
+   "teamSeasons": 524,
+   "ci90": [
+    0.335,
+    0.479
+   ]
+  },
+  "Marcel WAR": {
+   "predictTeam": 0.3639,
+   "teamSeasons": 524,
+   "ci90": [
+    0.297,
+    0.432
+   ]
+  },
+  "MoneyPuck game score a 60": {
+   "predictTeam": 0.372,
+   "teamSeasons": 524,
+   "ci90": [
+    0.324,
+    0.419
+   ]
+  }
+ },
+ "guard": {
+  "t": 3.11,
+  "pairsBetter": 12,
+  "pairs": 17,
+  "before": 0.3882,
+  "after": 0.4065,
+  "ok": true
+ },
+ "boardVsRaw": {
+  "t": -0.04,
+  "pairsBetter": 7,
+  "pairs": 17,
+  "before": 0.4024,
+  "after": 0.3882
+ },
+ "boardVsMarcel": {
+  "t": 1.07,
+  "pairsBetter": 11,
+  "pairs": 17,
+  "before": 0.3639,
+  "after": 0.3882
+ },
+ "R3": {
+  "offense (go) against goals for a game": {
+   "describe": 0.9894,
+   "describeHeld": 0.9893,
+   "teamSeasons": 554
+  },
+  "defense (gd, goalies in it) against goals against a game": {
+   "describe": 0.9855,
+   "describeHeld": 0.9854,
+   "teamSeasons": 554
+  }
+ }
+}

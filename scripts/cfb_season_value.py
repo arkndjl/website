@@ -51,6 +51,12 @@ MIN_QB, MIN_SKILL = 100, 30
 # x 60. Pre-registered (scripts/research/port_nov23/football/prereg.md C1), next season's rate, 2016-25 leave one season
 # out, 1,714 QB/RB pairs: weighted MSE .0258 raw -> .0159 (paired t -11.7, 10 of 10 seasons), slope .96, K QB 650.
 PSV_K, PSV_W = 650, (1.0, 0.7, 0.5)
+# pSV/60 (RBs, Dec 17 2026): the same form on his runs alone, a 60 carries, K 300 carries. Runs alone because every RB
+# row before 2025 in the history file counts runs only (target ids), so it is fit and served on one form: the 2025 on
+# rows carry rt / rp (scripts/sv_history.py), this season's row rtot / car. scripts/research/arkmetrics_dec17/cfb/
+# rb_psv.py, next season's rate with 100+ carries, 2016-25 leave one season out, 849 pairs: weighted MSE .0241 raw ->
+# .0134 (paired t -9.73, 10 of 10 seasons), slope .89. Receivers wait on target ids (retest xps_cfb).
+PSV_K_RB = 300
 
 
 def board_rows():
@@ -94,6 +100,32 @@ def add_psv(qbs, y):
             if h and h['pl'] > 0:
                 P += w * h['tot']; S += w * h['pl']
         q['psv'] = round((P + PSV_K * m) / (S + PSV_K) * 60, 1)
+
+
+def add_psv_rb(skill, y):
+    """adds 'psv' (pSV/60 on runs) to each RB row in place; a row with no carry keeps no field"""
+    import gzip
+    try:
+        H = [r for r in json.load(gzip.open(os.path.join(ROOT, 'scripts', 'data', 'sv_hist.json.gz'), 'rt'))['cfb'] if r['g'] == 'RB']
+    except (OSError, ValueError, KeyError):
+        return
+    run = lambda r: (r['rt'], r['rp']) if 'rp' in r else (r['tot'], r['pl']) if r['y'] < 2025 else (0.0, 0)  # noqa: E731
+    by = {(str(r['id']), r['y']): run(r) for r in H}
+    tot, pl = sum(v[0] for v in by.values()), sum(v[1] for v in by.values())
+    if not pl:
+        return
+    m = tot / pl
+    for q in skill:
+        if q.get('pos') != 'RB' or not q.get('car'):
+            continue
+        # the file on hand before Dec 17 has no rtot: his adjusted EPA a run less replacement, x carries, is the same number
+        rt = q['rtot'] if q.get('rtot') is not None else (q['ra'] - REPL[('RB', 0)]) * q['car']
+        P, S = rt * PSV_W[0], q['car'] * PSV_W[0]
+        for i, w in enumerate(PSV_W[1:], 1):
+            h = by.get((str(q['id']), y - i))
+            if h and h[1] > 0:
+                P += w * h[0]; S += w * h[1]
+        q['psv'] = round((P + PSV_K_RB * m) / (S + PSV_K_RB) * 60, 1)
 
 
 def pts_per_win():
@@ -238,6 +270,8 @@ def main():
             X = V[i]; X['a'] += a; X['n'] += 1; X['raw'] += epa
             X['par'] += a - (REPL['QB'] if g == 'QB' else REPL[(g, db)])
             X[f'a{db}'] += a; X[f'n{db}'] += 1
+            if g == 'RB' and not db:
+                X['rpar'] += a - REPL[(g, db)]
             if g == 'QB' and db:
                 X['db'] += 1
             GP[i][gid] += 1
@@ -268,9 +302,12 @@ def main():
         elif g in ('RB', 'WR', 'TE') and X['n'] >= MIN_SKILL:
             skill.append(dict(base, pos=g, ra=r1(X['a0'] / X['n0'], 3) if X['n0'] else None, ta=r1(X['a1'] / X['n1'], 3) if X['n1'] else None,
                               car=int(X['n0']), tgt=int(X['n1'])))
+            if g == 'RB' and X['n0']:
+                skill[-1]['rtot'] = r1(X['rpar'])
     for L in (qbs, skill):
         L.sort(key=lambda r: -r['pts'])
     add_psv(qbs, y)
+    add_psv_rb(skill, y)
     try:
         asof = email.utils.parsedate_to_datetime(h.get('modified')).strftime('%Y-%m-%d')
     except (TypeError, ValueError):
@@ -286,6 +323,7 @@ if __name__ == '__main__':
     if '--psv' in sys.argv:          # add pSV/60 to the file on hand (no release pull)
         d = json.load(open(OUT))
         add_psv(d['qbs'], d['season'])
+        add_psv_rb(d['skill'], d['season'])
         with open(OUT, 'w') as fh:
             json.dump(d, fh, separators=(',', ':'), allow_nan=False)
     elif '--board' in sys.argv:      # this season's XV / WAR / WAA from the board onto the file on hand

@@ -17,7 +17,7 @@
     </div>
     <p class="libterm__short">describe: {{ .dfull }} · predict: {{ .pfull }}</p>
   </div>
-  <p class="rq__bar libstudy__bar"><a class="cfb__btn rq__link" href="#g-most-predictive-and-most-descriptive-metric-by-sport" title="the held-out test, every sport and the public metrics scored">test</a></p>
+  <p class="rq__bar libstudy__bar"><a class="cfb__btn rq__link" href="#g-most-predictive-and-most-descriptive-metric-by-sport" title="the held-out test, every sport and the public metrics scored">test</a>{{ range where site.Data.arkmetrics.sports "sport" $sp }}<a class="cfb__btn rq__link" href="#{{ .tab | urlize }}" title="the metric for every context in this sport">contexts</a>{{ end }}</p>
   <div class="win__status"><span>held out</span><span></span></div>
 </div>
 {{- end }}{{ end }}

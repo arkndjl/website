@@ -1,0 +1,34 @@
+{
+ "append": [
+  {
+   "term": "SV / SVAR (soccer)",
+   "lines": [
+    "Since December 17 2026 a keeper's saves are read on shots on target only. Each shot on target carries the chance that an on-target shot of its xG and situation is a goal, from one league curve, and goals saved is that chance less the goal, so a shot that missed or was blocked no longer counts for the keeper or against him.",
+    "On odd against even matches of a keeper's season the on-target measure repeats at r {@research/soccer_sv_shrink.json:gkt.splitHalfR|d3}, compared to {@research/soccer_sv_shrink.json:gkt.liveR|d3} for every shot faced, so its k is {@data/soccer_sv_fit.json:kGkT|n} minutes. It explained the half it had not seen better in {@research/soccer_sv_shrink.json:gkt.better|s} seasons (t = {@research/soccer_sv_shrink.json:gkt.t|f2}).",
+    "The same split of SV into an attack part and a defence part was tried against GAR's Off and Def on the club's goals for and against. The attack part read R² {@scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.attack.r2.svo|d3} compared to {@scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.attack.r2.garo|d3}, and the defence part read {@scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.defence.r2.svd|d3} compared to {@scripts/research/arkmetrics_dec17/soccer/results.json:D1.sides.defence.r2.gard|d3} ({@scripts/research/arkmetrics_dec17/soccer/results.json:D1_after_D2.sides.defence.r2.svd|d3} once the saves were read on shots on target), so the board keeps GAR's Off and Def."
+   ]
+  }
+ ],
+ "add": [
+  {
+   "section": "players",
+   "after": "p/90 (soccer)",
+   "entry": {
+    "term": "1Y / 3Y GAR (soccer)",
+    "short": "1Y is a player's projected GAR next season if he plays in the big five, and 3Y is his projected GAR over the next three seasons, with a season out of the big five counted as zero.",
+    "body": [
+     "Both read his GAR so far this season at full-season pace, his minutes at the same pace, his GAR a 90 over the two seasons before shrunk to zero with {@data/soccer_proj_fit.json:K|n} minutes, his SVAR over those two seasons shrunk the same way, his age against {@data/soccer_proj_fit.json:A0|s}, and his position, with the age terms read by position.",
+     "The weights are fit at a quarter, a half, three quarters, and the end of a season, so an early projection leans on the two seasons before and a late one leans on this season.",
+     "Leaving one season out, the 1Y error at the end of a season is {@data/soccer_proj_fit.json:1y.grid.3.rmse.agepossv|f2} goals on {@data/soccer_proj_fit.json:1y.grid.3.n|n} player seasons, compared to {@data/soccer_proj_fit.json:1y.grid.3.rmse.flatFit|f2} for this season's GAR with its own regression to the mean and {@data/soccer_proj_fit.json:1y.grid.3.rmse.flat|f2} for this season's GAR carried flat (t = {@data/soccer_proj_fit.json:1y.grid.3.agepossv.tVsBase|f2}, and it was ahead in {@data/soccer_proj_fit.json:1y.grid.3.agepossv.wonVsBase|s} seasons).",
+     "The 3Y error is {@data/soccer_proj_fit.json:3y.grid.3.rmse.agepossv|f2} goals, compared to {@data/soccer_proj_fit.json:3y.grid.3.rmse.flatFit|f2} and {@data/soccer_proj_fit.json:3y.grid.3.rmse.flat|f2} (t = {@data/soccer_proj_fit.json:3y.grid.3.agepossv.tVsBase|f2}).",
+     "The P20 and P80 beside each one are the projection plus the 20th and 80th percentile of the held-out misses at that size of projection and that share of the season.",
+     "They are projections of GAR, the three-season number. Next season's rate is p/90, which is on the SV scale."
+    ],
+    "where": "Soccer SVAR leaders (1Y, 1Y P20 to P80, 3Y), the overall board, and player cards",
+    "sports": [
+     "Soccer"
+    ]
+   }
+  }
+ ]
+}

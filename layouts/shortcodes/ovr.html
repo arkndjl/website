@@ -15,12 +15,12 @@
      "nba" "pXPM: next season's XPM, three seasons by minutes, shrunk to a role mean and aged"
      "nhl" "pWAR a full season: projected WAR a 60 x a starter's TOI at his position"
      "nfl" "pXP/60: points of margin over an average regular at his sub-position per 60 snaps, three seasons, shrunk"
-     "soccer" "p/90: projected GAR a 90 (goals over replacement)"
+     "soccer" "p/90: next season's SV a 90 (goals over replacement), from this season and the two before, with age by position"
      "atp" "ARK: win chance against the average top-50 player, best of three, %"
      "wta" "ARK: win chance against the average top-50 player, best of three, %"
      "cs2" "RWA rating: round win % added a round, 0 = average tier-1 starter") $sp -}}
 {{- $xt := index (dict
-     "nba" "XPM this season (team-adjusted rXPM)" "nhl" "WAR this season" "nfl" "rXP/60 this season" "soccer" "SV: this season's GAR a 90, shrunk"
+     "nba" "XPM this season (team-adjusted rXPM)" "nhl" "WAR this season" "nfl" "rXP/60 this season" "soccer" "SV: goals over replacement a 90, this season alone"
      "atp" "official ATP rank" "wta" "official WTA rank" "cs2" "RWA change over the last 90 days") $sp -}}
 {{- $smp := index (dict "nba" "minutes this season" "nhl" "time on ice this season, minutes" "nfl" "snaps this season" "soccer" "minutes this season" "atp" "tour-level matches on file" "wta" "tour-level matches on file" "cs2" "maps on file") $sp -}}
 {{- $fl := "Pos,Team" }}{{ if $ten }}{{ $fl = "Nat" }}{{ else if $cs }}{{ $fl = "Team,Tier" }}{{ else if $soc }}{{ $fl = "Pos,Lg" }}{{ end -}}

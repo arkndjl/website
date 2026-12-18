@@ -1,0 +1,1005 @@
+{
+ "sport": "Tennis",
+ "metrics": [
+  {
+   "m": "ARK",
+   "g": "Tennis ARK",
+   "kind": "predictive",
+   "unit": "odds",
+   "level": "player",
+   "test": "Dec 31 ARK on next season's tour main-draw matches, McFadden R2, slope fit leaving the season out (2012-26, 54,400 matches)",
+   "v": 0.1074,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:picks.ark.predict.r2",
+   "public": [
+    {
+     "name": "Tennis Abstract / 538 style Elo",
+     "v": 0.1066,
+     "src": "scripts/research/metric_audit_nov24/tennis/results.json:metrics.elo538.predict.r2"
+    },
+    {
+     "name": "official ranking",
+     "v": 0.0832,
+     "src": "scripts/research/metric_audit_nov24/tennis/results.json:metrics.rank.predict.r2"
+    },
+    {
+     "name": "official ranking points",
+     "v": 0.0807,
+     "src": "scripts/research/metric_audit_nov24/tennis/results.json:metrics.rankpts.predict.r2"
+    }
+   ],
+   "note": "A tie with our Elo (ARK minus Elo t 0.16); ARK is the headline by the tie rule."
+  },
+  {
+   "m": "Elo",
+   "g": "Elo / Elo+ (tennis)",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "player",
+   "test": "the same next-season test",
+   "v": 0.1075,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:picks.elo.predict.r2",
+   "public": [
+    {
+     "name": "Tennis Abstract / 538 style Elo",
+     "v": 0.1066,
+     "src": "scripts/research/metric_audit_nov24/tennis/results.json:metrics.elo538.predict.r2"
+    }
+   ],
+   "note": "Elo+ (Elo against players of his age, prospects board) has no held-out number of its own on file."
+  },
+  {
+   "m": "PA",
+   "g": "PA / rPA (tennis)",
+   "kind": "descriptive",
+   "unit": "rate",
+   "level": "player",
+   "test": "metric from half of every match, scored on the other half of the same season's tour matches, McFadden R2 (27,805 matches)",
+   "v": 0.1414,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:picks.ppa.describe_held.r2",
+   "public": [
+    {
+     "name": "dominance ratio",
+     "v": 0.0424,
+     "src": "scripts/research/metric_audit_nov24/tennis/results.json:metrics.dr.describe_held.r2"
+    },
+    {
+     "name": "raw serve points won",
+     "v": 0.0393,
+     "src": "scripts/research/metric_audit_nov24/tennis/results.json:metrics.spw.describe_held.r2"
+    },
+    {
+     "name": "games won %",
+     "v": 0.0275,
+     "src": "scripts/research/metric_audit_nov24/tennis/results.json:metrics.gwp.describe_held.r2"
+    }
+   ],
+   "note": "PA on the boards is pPA: every past match weighted with a one-year half-life. It is the describe pick on the held-out half, and it carries a multi-season weight (open call, for_noah)."
+  },
+  {
+   "m": "rPA",
+   "g": "PA / rPA (tennis)",
+   "kind": "descriptive",
+   "unit": "rate",
+   "level": "player",
+   "test": "the same held-out half test",
+   "v": 0.1353,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:picks.rpa.describe_held.r2",
+   "public": [],
+   "note": "The season-only form (52 weeks, shrunk by 300 points). PA beats it by -42.39 e-4 log loss (t -4.58)."
+  },
+  {
+   "m": "rSPW+ / rRPW+",
+   "g": "SPW+ / RPW+ / xHold / xBreak",
+   "kind": "descriptive",
+   "unit": "rate",
+   "level": "unit",
+   "test": "log loss a serve point on the held-out half of the same season's tour matches (4.26 million points), slopes fit leaving the season out",
+   "v": 0.662926,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:S.S2.cand_ll",
+   "public": [
+    {
+     "name": "raw SPW and RPW",
+     "v": 0.663913,
+     "src": "scripts/research/arkmetrics_dec17/tennis/results.json:S.S2.base_ll"
+    }
+   ],
+   "note": "New Dec 17: the serve and return sides of rPA. Lower is better; t -20.63 against raw SPW / RPW, 15/15 seasons."
+  },
+  {
+   "m": "SPW+ / RPW+",
+   "g": "SPW+ / RPW+ / xHold / xBreak",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "unit",
+   "test": "Dec 31 number on next season's serve points in tour matches (8.41 million points), log loss a point",
+   "v": 0.662873,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:S.S1.cand_ll",
+   "public": [
+    {
+     "name": "raw SPW and RPW (last season)",
+     "v": 0.663676,
+     "src": "scripts/research/arkmetrics_dec17/tennis/results.json:S.S1_table.raw.ll"
+    }
+   ],
+   "note": "Rebuilt Dec 17 on the two sides of pPA; the Kalman ratings they read before scored 0.663362 (t -20.24, 15/15 seasons)."
+  },
+  {
+   "m": "xHold / xBreak",
+   "g": "SPW+ / RPW+ / xHold / xBreak",
+   "kind": "predictive",
+   "unit": "rate",
+   "level": "unit",
+   "test": "none of its own: SPW+ / RPW+ through the game chain",
+   "v": null,
+   "src": "",
+   "public": [],
+   "note": "Gap: no file scores xHold against next season's real hold rate. The S1 slopes (3.0407 serve, 3.5843 return on the log-odds scale) say a point of SPW+ is worth about .7 of a point next season."
+  },
+  {
+   "m": "SV",
+   "g": "SV+ (tennis)",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "player",
+   "test": "the held-out half test (a count, so it trails the rates there); split-half r .81 ATP / .82 WTA",
+   "v": 0.0988,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:picks.sv.describe_held.r2",
+   "public": [
+    {
+     "name": "wins",
+     "v": 0.0225,
+     "src": "scripts/research/metric_audit_nov24/tennis/results.json:metrics.wins.describe_held.r2"
+    }
+   ],
+   "note": "Season WAR, each match in full. Reliability: scripts/research/port_nov23/tennis_cs/sv_results.json:atp.split_half_r."
+  },
+  {
+   "m": "SV+",
+   "g": "SV+ (tennis)",
+   "kind": "descriptive",
+   "unit": "grade",
+   "level": "player",
+   "test": "an era scale on SV (the year's #20 = 100), no test of its own",
+   "v": null,
+   "src": "",
+   "public": [],
+   "note": "All-time peaks and careers (the owner chose season SV on Nov 27)."
+  },
+  {
+   "m": "WAR (52 weeks, level weighted)",
+   "g": "PA / rPA (tennis)",
+   "kind": "predictive",
+   "unit": "count",
+   "level": "player",
+   "test": "the next-season test",
+   "v": 0.0852,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:picks.war.predict.r2",
+   "public": [],
+   "note": "The level weights help the forecast and hurt the description, so SV keeps the unweighted credit."
+  },
+  {
+   "m": "Hard / Clay / Grass (surface ARK)",
+   "g": "Tennis ARK",
+   "kind": "predictive",
+   "unit": "odds",
+   "level": "player",
+   "test": "next season's tour matches on that surface, McFadden R2",
+   "v": 0.1118,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:X.X1.cand_r2",
+   "public": [],
+   "note": "ARK over the surface mix scores 0.1074 on the same matches (t -12.3, 15/15 seasons; hard t -5.84, clay -9.6, grass -5.89). First held-out number on file for these columns."
+  },
+  {
+   "m": "OVR (ATP)",
+   "g": "OVR (overall)",
+   "kind": "predictive",
+   "unit": "grade",
+   "level": "player",
+   "test": "next season's SV a match, squared error, held out by season (11,707 player-seasons)",
+   "v": 0.013456,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:O.atp_sv.combo.mse",
+   "public": [],
+   "note": "ARK + rPA + age since Dec 17 (ARK alone 0.014794, t -4.95; value r 0.747 to 0.758)."
+  },
+  {
+   "m": "OVR (WTA)",
+   "g": "OVR (overall)",
+   "kind": "predictive",
+   "unit": "grade",
+   "level": "player",
+   "test": "the same",
+   "v": 0.017981,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:O.wta_sv.tests.base.mse",
+   "public": [],
+   "note": "ARK alone. The career shrink passed the gate on value r (t 5.08) and the 200 best by ARK kept age instead, so nothing shipped."
+  },
+  {
+   "m": "1Y (projected ARK, 12 / 24 / 36 months)",
+   "g": "Tennis ARK",
+   "kind": "predictive",
+   "unit": "odds",
+   "level": "player",
+   "test": "RMSE in logit ARK 12 months on, each year held out, ATP",
+   "v": 0.4152,
+   "src": "data/tennis_proj_fit.json:tours.atp.h.12.ark.rmse.proj",
+   "public": [],
+   "note": "The rating held flat with the age term: .4415 (tours.atp.h.12.ark.rmse.flatCA)."
+  },
+  {
+   "m": "match chance (game model)",
+   "g": "Tennis ARK",
+   "kind": "predictive",
+   "unit": "odds",
+   "level": "player",
+   "test": "walk-forward log loss, tour main draws 2023-26",
+   "v": 0.59265,
+   "src": "data/tennis_fit.json:held.all.ll",
+   "public": [
+    {
+     "name": "no-vig closing line 2025-26",
+     "v": 0.59025,
+     "src": "data/tennis_fit.json:close.all.ll_close"
+    }
+   ],
+   "note": "Ours trails the close (.59771 against .59025 on the same 9,860 matches, t 4.81), so tennis picks stay paper."
+  },
+  {
+   "m": "FV (tennis prospects)",
+   "g": "Tennis FV model",
+   "kind": "predictive",
+   "unit": "grade",
+   "level": "player",
+   "test": "birth-year-out and forward tests of the hurdle model (ATP half tree blend, WTA hurdle alone); not rerun here",
+   "v": null,
+   "src": "data/tennis_prospects_fit.json:atp.scorecard",
+   "public": [],
+   "note": "Audited Dec 7; mapped only."
+  },
+  {
+   "m": "official ranking",
+   "g": "Tennis abbreviations",
+   "kind": "descriptive",
+   "unit": "count",
+   "level": "player",
+   "test": "the next-season test",
+   "v": 0.0832,
+   "src": "scripts/research/metric_audit_nov24/tennis/results.json:metrics.rank.predict.r2",
+   "public": [],
+   "note": "A public number shown beside ARK on both ranking tabs."
+  }
+ ],
+ "contexts": [
+  {
+   "id": "season_total",
+   "pick": "SV",
+   "g": "SV+ (tennis)",
+   "also": [
+    "WAR"
+   ],
+   "test": "held-out half of the season, McFadden R2 (wins alone .022); split-half r .81 / .82",
+   "v": 0.0988,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:picks.sv.describe_held.r2",
+   "where": [
+    "tennis#ATP ARK Ranking",
+    "tennis#WTA ARK Ranking",
+    "tennis#all-time"
+   ]
+  },
+  {
+   "id": "season_rate",
+   "pick": "PA",
+   "g": "PA / rPA (tennis)",
+   "also": [
+    "rPA"
+   ],
+   "test": "held-out half of the season, McFadden R2 (rPA, the season-only form, .135)",
+   "v": 0.1414,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:picks.ppa.describe_held.r2",
+   "where": [
+    "tennis#ATP serve + return",
+    "tennis#WTA serve + return"
+   ]
+  },
+  {
+   "id": "side_off",
+   "q": "who has served best this season",
+   "pick": "rSPW+",
+   "g": "SPW+ / RPW+ / xHold / xBreak",
+   "also": [
+    "SPW",
+    "Hold",
+    "Ace"
+   ],
+   "test": "log loss a serve point on the held-out half of the season (raw SPW and RPW .66391)",
+   "v": 0.662926,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:S.S2.cand_ll",
+   "where": [
+    "tennis#ATP serve + return",
+    "tennis#WTA serve + return"
+   ]
+  },
+  {
+   "id": "side_def",
+   "q": "who has returned best this season",
+   "pick": "rRPW+",
+   "g": "SPW+ / RPW+ / xHold / xBreak",
+   "also": [
+    "RPW",
+    "Break"
+   ],
+   "test": "the same test (one pair, scored together)",
+   "v": 0.662926,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:S.S2.cand_ll",
+   "where": [
+    "tennis#ATP serve + return",
+    "tennis#WTA serve + return"
+   ]
+  },
+  {
+   "id": "side_next",
+   "q": "who will serve and return best next season",
+   "pick": "SPW+ / RPW+",
+   "g": "SPW+ / RPW+ / xHold / xBreak",
+   "also": [
+    "xHold",
+    "xBreak"
+   ],
+   "test": "log loss a serve point next season (the Kalman ratings .66336, last season's raw rates .66368)",
+   "v": 0.662873,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:S.S1.cand_ll",
+   "where": [
+    "tennis#ATP serve + return",
+    "tennis#ATP ARK Ranking"
+   ]
+  },
+  {
+   "id": "single_game",
+   "pick": "",
+   "g": "",
+   "also": [],
+   "test": "no single-match number is shown; the lead is a match PA (the season mean of match PA describes the held-out half at .128 unshrunk, the dominance ratio at .042)",
+   "v": 0.1281,
+   "src": "scripts/research/metric_audit_nov24/tennis/results.json:metrics.rpa.describe_held.r2",
+   "where": []
+  },
+  {
+   "id": "career",
+   "pick": "SV+",
+   "g": "SV+ (tennis)",
+   "also": [
+    "SV"
+   ],
+   "test": "season SV against the year's #20; the owner's choice of Nov 27, no held-out number",
+   "v": null,
+   "src": "data/alltime.json:atp.peak_check",
+   "where": [
+    "tennis#ATP peaks",
+    "tennis#ATP careers",
+    "tennis#WTA peaks",
+    "tennis#WTA careers"
+   ]
+  },
+  {
+   "id": "next_game",
+   "pick": "match chance (ARK ratings + context terms)",
+   "g": "Tennis ARK",
+   "also": [],
+   "test": "walk-forward log loss 2023-26; the no-vig close leads it on 2025-26 (.59025 against .59771, t 4.81)",
+   "v": 0.59265,
+   "src": "data/tennis_fit.json:held.all.ll",
+   "where": [
+    "tennis#games",
+    "tennis#game table",
+    "tennis#event odds"
+   ]
+  },
+  {
+   "id": "next_season",
+   "pick": "ARK",
+   "g": "Tennis ARK",
+   "also": [
+    "Elo",
+    "1Y"
+   ],
+   "test": "next season's tour matches, McFadden R2 (Elo .1075, a tie; official rank .083)",
+   "v": 0.1074,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:picks.ark.predict.r2",
+   "where": [
+    "tennis#ATP ARK Ranking",
+    "tennis#WTA ARK Ranking",
+    "standings#ATP ARK Ranking"
+   ]
+  },
+  {
+   "id": "surface",
+   "q": "who is best on hard, clay, or grass next season",
+   "pick": "Hard / Clay / Grass",
+   "g": "Tennis ARK",
+   "also": [],
+   "test": "next season's matches on that surface, McFadden R2 (ARK over the mix .107)",
+   "v": 0.1118,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:X.X1.cand_r2",
+   "where": [
+    "tennis#ATP ARK Ranking",
+    "tennis#ATP overall"
+   ]
+  },
+  {
+   "id": "multi_year",
+   "pick": "1Y (24 and 36 months in the hover)",
+   "g": "Tennis ARK",
+   "also": [],
+   "test": "RMSE in logit ARK 12 months on, year held out (flat rating with age .4415)",
+   "v": 0.4152,
+   "src": "data/tennis_proj_fit.json:tours.atp.h.12.ark.rmse.proj",
+   "where": [
+    "tennis#ATP ARK Ranking",
+    "tennis#ATP overall"
+   ]
+  },
+  {
+   "id": "overall",
+   "pick": "OVR",
+   "g": "OVR (overall)",
+   "also": [
+    "ARK"
+   ],
+   "test": "ATP: next season's SV a match, held-out squared error (ARK alone .014794); WTA reads ARK alone",
+   "v": 0.013456,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:O.atp_sv.combo.mse",
+   "where": [
+    "tennis#ATP overall",
+    "tennis#WTA overall"
+   ]
+  },
+  {
+   "id": "prospect",
+   "pick": "FV",
+   "g": "Tennis FV model",
+   "also": [
+    "Elo+",
+    "T100%"
+   ],
+   "test": "birth-year-out and forward tests in the fit file (not rerun)",
+   "v": null,
+   "src": "data/tennis_prospects_fit.json:atp.scorecard",
+   "where": [
+    "tennis-prospects#ATP big board",
+    "tennis-prospects#WTA big board"
+   ]
+  },
+  {
+   "id": "ranking",
+   "q": "which ranking says who wins next season",
+   "pick": "ARK Ranking",
+   "g": "Tennis ARK",
+   "also": [
+    "official ranking"
+   ],
+   "test": "next season's tour matches, McFadden R2 (official rank .083, ranking points .081)",
+   "v": 0.1074,
+   "src": "scripts/research/arkmetrics_dec17/tennis/results.json:picks.ark.predict.r2",
+   "where": [
+    "standings#ATP ARK Ranking",
+    "standings#ATP ranking"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "page": "arkboard-tennis",
+   "tab": "ATP ARK Ranking / WTA ARK Ranking",
+   "ctx": "P",
+   "sort": "ARK",
+   "lead": "ARK",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/tennisrank.html:12",
+   "note": "SV (descriptive) and PA sit after the predictive columns. SPW+ / RPW+ hovers rewritten for the new form."
+  },
+  {
+   "page": "arkboard-tennis",
+   "tab": "ATP overall / WTA overall",
+   "ctx": "P",
+   "sort": "OVR",
+   "lead": "OVR",
+   "verdict": "fixed",
+   "file": "layouts/shortcodes/ovr.html:30",
+   "note": "ATP OVR now reads ARK, rPA, and age; the rPA input is a column after ARK (xcols in scripts/ovr.py), so the card runs OVR, ARK, rPA, 1Y, Hard."
+  },
+  {
+   "page": "arkboard-tennis",
+   "tab": "ATP serve + return / WTA serve + return",
+   "ctx": "D",
+   "sort": "PA",
+   "lead": "PA",
+   "verdict": "open",
+   "file": "layouts/shortcodes/tennisstats.html:15",
+   "note": "Lead left on PA (pPA) pending the open call against the season-only rPA. Fixed around it: rSPW+ / rRPW+ (descriptive) added ahead of SPW+ / RPW+ (predictive), and the card no longer puts OVR second."
+  },
+  {
+   "page": "arkboard-tennis",
+   "tab": "ATP peaks / ATP careers / WTA peaks / WTA careers",
+   "ctx": "D",
+   "sort": "SV+",
+   "lead": "SV+",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/alltime.html:16",
+   "note": "Season SV against the year's #20 (the owner's choice, Nov 27)."
+  },
+  {
+   "page": "arkboard-tennis",
+   "tab": "career chart / scatter",
+   "ctx": "D",
+   "sort": "SV (career), age and Elo (scatter)",
+   "lead": "SV",
+   "verdict": "fixed",
+   "file": "scripts/charts_build.py:278",
+   "note": "PA and rPA were missing from the metric list; added for the current season (past seasons hold SV and year-end Elo only)."
+  },
+  {
+   "page": "arkboard-tennis",
+   "tab": "games / game table / event odds",
+   "ctx": "P",
+   "sort": "start time / title chance",
+   "lead": "match chance",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/tennismatches.html:1",
+   "note": "No descriptive match number on the game table (single_game is empty)."
+  },
+  {
+   "page": "arkboard-tennis",
+   "tab": "model",
+   "ctx": "P",
+   "sort": "",
+   "lead": "log loss against Elo and the close",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/tennismodel.html:1",
+   "note": ""
+  },
+  {
+   "page": "arkboard-tennis-prospects",
+   "tab": "ATP big board / WTA big board",
+   "ctx": "P",
+   "sort": "FV",
+   "lead": "FV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/tennisprospects.html:20",
+   "note": ""
+  },
+  {
+   "page": "arkboard-tennis-prospects",
+   "tab": "past boards / all-time FV / fv model",
+   "ctx": "P",
+   "sort": "FV",
+   "lead": "FV",
+   "verdict": "ok",
+   "file": "layouts/shortcodes/tennisprospects.html:60",
+   "note": "No charts tab on the prospects page yet (known gap in CLAUDE.md)."
+  },
+  {
+   "page": "arkboard-standings",
+   "tab": "ATP / WTA (ARK Ranking, official ranking)",
+   "ctx": "P",
+   "sort": "ARK",
+   "lead": "ARK",
+   "verdict": "ok",
+   "file": "content/arkboard-standings.md:104",
+   "note": "The official ranking tab is the tour's own table."
+  }
+ ],
+ "gfx": [
+  {
+   "builder": "table GFX (gfxCols)",
+   "mode": "ATP / WTA ARK Ranking",
+   "ctx": "P",
+   "lead": "ARK",
+   "verdict": "ok",
+   "note": "RK, Player, ARK, Age, Hard, Clay, Grass, Elo, Rank."
+  },
+  {
+   "builder": "table GFX (gfxCols)",
+   "mode": "ATP / WTA serve + return",
+   "ctx": "D",
+   "lead": "PA",
+   "verdict": "fixed",
+   "note": "Was PA, OVR, SPW+, RPW+, xHold, xBreak, DR; now PA, rPA, rSPW+, rRPW+, SPW+, RPW+, xHold, xBreak (descriptive first, the forecast pair after)."
+  },
+  {
+   "builder": "table GFX (gfxCols)",
+   "mode": "ATP / WTA overall",
+   "ctx": "P",
+   "lead": "OVR",
+   "verdict": "ok",
+   "note": "OVR, ARK, then the first three xcols (ATP: rPA, 1Y, Hard)."
+  },
+  {
+   "builder": "table GFX (gfxCols)",
+   "mode": "event odds",
+   "ctx": "P",
+   "lead": "W (title chance)",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "table GFX (gfxCols)",
+   "mode": "tennis prospects big board, past boards",
+   "ctx": "P",
+   "lead": "FV",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "builder": "pcOvr / pcPredCtx",
+   "mode": "OVR tile on tennis player cards",
+   "ctx": "P",
+   "lead": "OVR",
+   "verdict": "ok",
+   "note": "Reads static/data/ovr/atp.json, rebuilt with the new ATP form."
+  },
+  {
+   "builder": "buildChart",
+   "mode": "chart (tennis)",
+   "ctx": "D",
+   "lead": "the metric picked",
+   "verdict": "ok",
+   "note": "PA and rPA now in the list."
+  },
+  {
+   "builder": "buildExplain / buildWide",
+   "mode": "glossary card \"SPW+ / RPW+ / xHold / xBreak\"",
+   "ctx": "P",
+   "lead": "SPW+",
+   "verdict": "open",
+   "note": "Its formula line and test rows live in scripts/gfx_terms/value_other.py (shared): see rerun."
+  }
+ ],
+ "tests": [
+  {
+   "key": "S1",
+   "what": "SPW+ / RPW+ on the two sides of pPA (decayed, shrunk 150 a side) against the Kalman serve and return ratings",
+   "target": "next season's serve points, log loss a point",
+   "split": "Dec 31 of n -> season n+1, 2011-25, slopes fit leaving the season out, t by tournament",
+   "before": 0.663362,
+   "after": 0.662873,
+   "t": -20.24,
+   "k_n": "15/15",
+   "result": "pass",
+   "shipped": true
+  },
+  {
+   "key": "S2",
+   "what": "season serve and return sides of rPA (shrunk 150 a side) against raw SPW and RPW",
+   "target": "serve points on the held-out half of the same season, log loss a point",
+   "split": "half A metrics, half B matches, 2011-25",
+   "before": 0.663913,
+   "after": 0.662926,
+   "t": -20.63,
+   "k_n": "15/15",
+   "result": "pass",
+   "shipped": true
+  },
+  {
+   "key": "X1",
+   "what": "the surface ARK columns against ARK over the surface mix",
+   "target": "next season's tour matches on that surface, McFadden R2",
+   "split": "Dec 31 of n -> season n+1",
+   "before": 0.1074,
+   "after": 0.1118,
+   "t": -12.3,
+   "k_n": "15/15",
+   "result": "pass",
+   "shipped": false
+  },
+  {
+   "key": "X2",
+   "what": "rPA by surface, shrunk toward his own all-surface rate by 300 points, against rPA",
+   "target": "held-out half of the season's matches on that surface, McFadden R2",
+   "split": "half A metrics, half B matches",
+   "before": 0.1353,
+   "after": 0.1224,
+   "t": 7.66,
+   "k_n": "1/15",
+   "result": "fail",
+   "shipped": false
+  },
+  {
+   "key": "O_atp_holistic",
+   "what": "OVR suite, ATP: ARK + rPA",
+   "target": "next season's SV a match, squared error (value r t 4.32)",
+   "split": "leave one season out, 2011-25",
+   "before": 0.014794,
+   "after": 0.014279,
+   "t": -1.96,
+   "k_n": "10/15",
+   "result": "pass",
+   "shipped": true
+  },
+  {
+   "key": "O_atp_holisticN",
+   "what": "OVR suite, ATP: ARK + rPA by matches",
+   "target": "next season's SV a match, squared error (value r t 5.12)",
+   "split": "leave one season out, 2011-25",
+   "before": 0.014794,
+   "after": 0.014378,
+   "t": -1.88,
+   "k_n": "10/15",
+   "result": "pass",
+   "shipped": false
+  },
+  {
+   "key": "O_atp_shrink",
+   "what": "OVR suite, ATP: ARK + career-sample shrink",
+   "target": "next season's SV a match, squared error (value r t 23.69)",
+   "split": "leave one season out, 2011-25",
+   "before": 0.014794,
+   "after": 0.014375,
+   "t": -2.5,
+   "k_n": "11/15",
+   "result": "pass",
+   "shipped": false
+  },
+  {
+   "key": "O_atp_age",
+   "what": "OVR suite, ATP: ARK + age and age squared",
+   "target": "next season's SV a match, squared error (value r t 3.07)",
+   "split": "leave one season out, 2011-25",
+   "before": 0.014794,
+   "after": 0.014051,
+   "t": -3.54,
+   "k_n": "11/15",
+   "result": "pass",
+   "shipped": true
+  },
+  {
+   "key": "O_wta_holistic",
+   "what": "OVR suite, WTA: ARK + rPA",
+   "target": "next season's SV a match, squared error (value r t -1.38)",
+   "split": "leave one season out, 2011-25",
+   "before": 0.017981,
+   "after": 0.019755,
+   "t": 0.51,
+   "k_n": "8/12",
+   "result": "fail",
+   "shipped": false
+  },
+  {
+   "key": "O_wta_holisticN",
+   "what": "OVR suite, WTA: ARK + rPA by matches",
+   "target": "next season's SV a match, squared error (value r t 0.53)",
+   "split": "leave one season out, 2011-25",
+   "before": 0.017981,
+   "after": 0.01921,
+   "t": 0.45,
+   "k_n": "8/12",
+   "result": "fail",
+   "shipped": false
+  },
+  {
+   "key": "O_wta_shrink",
+   "what": "OVR suite, WTA: ARK + career-sample shrink",
+   "target": "next season's SV a match, squared error (value r t 5.08)",
+   "split": "leave one season out, 2011-25",
+   "before": 0.017981,
+   "after": 0.01783,
+   "t": -1.33,
+   "k_n": "8/12",
+   "result": "pass",
+   "shipped": false
+  },
+  {
+   "key": "O_wta_age",
+   "what": "OVR suite, WTA: ARK + age and age squared",
+   "target": "next season's SV a match, squared error (value r t 5.1)",
+   "split": "leave one season out, 2011-25",
+   "before": 0.017981,
+   "after": 0.017884,
+   "t": -0.62,
+   "k_n": "9/12",
+   "result": "pass",
+   "shipped": false
+  },
+  {
+   "key": "O_atp_combo",
+   "what": "ATP OVR on ARK + rPA + age (the suite's kept combination; the same two inputs on the 200 best by ARK)",
+   "target": "next season's SV a match, squared error (value r 0.747 to 0.758, t 4.78)",
+   "split": "leave one season out",
+   "before": 0.014794,
+   "after": 0.013456,
+   "t": -4.95,
+   "k_n": "14/15",
+   "result": "pass",
+   "shipped": true
+  }
+ ],
+ "retests": [
+  {
+   "key": "tennis_pa_surface",
+   "t": "Tennis: PA split by surface as a descriptive column",
+   "sp": [
+    "Tennis"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17 2026: the season's points added on one surface, shrunk toward his own all-surface rate by 300 points, described the held-out half of matches on that surface worse than rPA (McFadden R2 .1353 to .1224, t 7.66 by tournament, 1 of 15 seasons; hard t 6.11, clay 2.88, grass 4.24). 300 points is about two matches, so the split is mostly noise at that shrink.",
+   "after": "tennis:champ:2027",
+   "lag": 21,
+   "trigger": "the 2027 season is over, with a shrink registered before scoring (1,000 or 3,000 points toward his own rate, picked leaving seasons out)",
+   "gate": "held-out half of the season on that surface: Holm p < .05 against rPA, better in 9+ of the seasons, and not worse than PA",
+   "run_hint": "python3 scripts/research/arkmetrics_dec17/tennis/passes.py full && passes.py half && score.py (the paS line in score.py)"
+  },
+  {
+   "key": "ovr_wta_inputs",
+   "t": "WTA OVR: a career-sample shrink or age beside ARK",
+   "sp": [
+    "Tennis"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 17 2026 (the tennis half of ovr_tennis_cs2_ideas): on every pool player the shrink passed the gate on value r alone (next season's SV a match squared error .017981 to .017830, t -1.33; value r t 5.08) and age the same way (t -.62, value r t 5.10); on the 200 best by ARK the suite kept age (t -2.44, value r t 5.91) and not the shrink. The two readings kept different inputs, so WTA OVR stays on ARK alone. This season's rPA failed for WTA (t .51).",
+   "after": "tennis:champ:2027",
+   "lag": 21,
+   "trigger": "the 2027 season is over (Dec 31 2026 rows scored on 2027)",
+   "gate": "the OVR gate, with the same inputs kept on the full pool and on the 200 best by ARK",
+   "run_hint": "python3 scripts/research/arkmetrics_dec17/tennis/passes.py full && score.py, then python3 scripts/ovr.py --fit-tennis"
+  },
+  {
+   "key": "tennis_match_pa",
+   "t": "Tennis: a descriptive single-match number (match PA) on the game table",
+   "sp": [
+    "Tennis"
+   ],
+   "ar": "players",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Dec 17 2026: not built. The site shows no number for how a player played in one match. The season mean of match PA already describes the held-out half of a season far better than the raw box numbers (R2 .128 unshrunk against .042 for the dominance ratio and .028 for games won, Nov 24), but a match's serve statistics reach the pipeline only with the weekly feed, and point-by-point data to split a match is not on file.",
+   "due": "2027-03-01",
+   "trigger": "the game table rows carry the feed's serve statistics (a join in tennis_model.build), or a point-by-point source is added",
+   "gate": "descriptive, no gate to show it; as a lead column it has to explain the match's games share at least as well as the dominance ratio and repeat match to match better (t >= 2)"
+  },
+  {
+   "key": "tennis_xhold_scale",
+   "t": "Tennis: xHold and xBreak on the forecast scale",
+   "sp": [
+    "Tennis"
+   ],
+   "ar": "players",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Dec 17 2026: SPW+ / RPW+ moved to the two sides of pPA (S1). Their slopes on next season's serve points are 3.04 and 3.58 on the log-odds scale, about .7 and .8 of a point next season a point shown, so xHold and xBreak still run wide of what a player goes on to hold and break. Not tested: no file scores xHold against next season's hold rate.",
+   "due": "2027-03-01",
+   "trigger": "none",
+   "gate": "next season's hold and break rates (500+ service games): squared error of xHold / xBreak with the fitted slope against the columns as shown, t <= -2 by season, 9+ of 15",
+   "run_hint": "the S1 rows of scripts/research/arkmetrics_dec17/tennis/score.py carry the slopes"
+  }
+ ],
+ "retest_results": [
+  {
+   "key": "ovr_tennis_cs2_ideas",
+   "result": {
+    "d": "2026-12-17",
+    "v": "m",
+    "e": "Tennis half run on Dec 31 snapshots 2011-25 through the OVR suite (scripts/research/arkmetrics_dec17/tennis). ATP: this season's rPA and age passed and shipped (next season's SV a match, squared error .014794 to .013456, t -4.95, 14 of 15 seasons; value r .747 to .758, t 4.78; the same two inputs on the 200 best by ARK). The career shrink passed alone and was not kept in the combination. WTA: nothing shipped (retest ovr_wta_inputs). The 80% band covered .802 of next seasons on both tours and is not drawn. The CS2 half is still open."
+   }
+  }
+ ],
+ "terms": {
+  "rSPW+": {
+   "n": "Regressed Serve Points Won plus",
+   "d": "Serve points won per 100 over an average top-100 player against the same returners, over the last 52 weeks.",
+   "g": "SPW+ / RPW+ / xHold / xBreak"
+  },
+  "rRPW+": {
+   "n": "Regressed Return Points Won plus",
+   "d": "Return points won per 100 over an average top-100 player against the same servers, over the last 52 weeks.",
+   "g": "SPW+ / RPW+ / xHold / xBreak"
+  },
+  "SPW+": {
+   "n": "Serve Points Won plus",
+   "d": "Serve points won per 100 over an average top-100 player against the same returners, with recent matches counting more.",
+   "g": "SPW+ / RPW+ / xHold / xBreak"
+  },
+  "RPW+": {
+   "n": "Return Points Won plus",
+   "d": "Return points won per 100 over an average top-100 player against the same servers, with recent matches counting more.",
+   "g": "SPW+ / RPW+ / xHold / xBreak"
+  }
+ },
+ "bysport_links": [],
+ "claude_md": [
+  "Tennis serve and return (Dec 17; `scripts/research/arkmetrics_dec17/tennis/`, `prereg.md` first): SPW+ / RPW+ / xHold / xBreak read the two sides of pPA (`Model.pside` in tennis_model.py: serve and return points added a 100 points of the side, half-life a year, shrunk by 150), no longer the Kalman ratings (next season's serve points, log loss a point .66336 to .66287, t -20.2, 15/15); rSPW+ / rRPW+ (`Model.rside`, `rspw` / `rrpw`) are the same sides over 52 weeks, the descriptive pair (held-out half .66391 to .66293 against raw SPW / RPW, t -20.6). The Kalman ratings stay as the opponent adjustment and the match model's points part. PA by surface failed (t 7.66, retest `tennis_pa_surface`); the Hard / Clay / Grass columns beat ARK on their own surface next season (R2 .107 to .112, t -12.3).",
+  "ATP OVR (Dec 17, the tennis half of `ovr_tennis_cs2_ideas`): ARK + this season's rPA + age (`tennis_par()` in ovr.py reads `research/ovr_tennis_research.json`, written by the study's score.py; next season's SV a match .014794 to .013456, t -4.95, value r .747 to .758, t 4.78). WTA stays on ARK alone (retest `ovr_wta_inputs`). `python3 scripts/ovr.py --fit-tennis` refits only the two tours' inputs and anchors (the ATP anchors are in next-season SV a match, not ARK log-odds)."
+ ],
+ "rules_md": [
+  "Tennis picks: describe PA (season rate; rPA is its season-only form), SV (season count), rSPW+ / rRPW+ (serve and return sides); predict ARK (tie Elo), the surface's own ARK column for one surface, SPW+ / RPW+ (serve and return sides), OVR (ATP: ARK + rPA + age), 1Y for 12 to 36 months, FV for prospects. No single-match number and no doubles yet."
+ ],
+ "arklog": [
+  "ARKLOG: shipped · log loss a serve point .6634 to .6629 · t = -20.2",
+  "ARKLOG: shipped · log loss a serve point .6639 to .6629 · t = -20.6",
+  "ARKLOG: shipped · squared error .0148 to .0135 · t = -4.95",
+  "ARKLOG: failed · R² .135 to .122 · t = 7.7"
+ ],
+ "outline": [
+  "Tennis: SPW+ and RPW+ used to come from the Kalman serve and return ratings, and I split PA into its serve side and its return side to see if that was the better read. On next season's serve points the PA sides had a log loss a point of .6629 against .6634 (t = -20.2, 15 of 15 seasons), and their next-season r is .91 and .88 against .76 and .70, so SPW+, RPW+, xHold, and xBreak read the PA sides now.",
+  "The same split over the last 52 weeks is the descriptive pair, rSPW+ and rRPW+. On the held-out half of a season it beat raw SPW and RPW (.6629 against .6639, t = -20.6), mostly because raw return points won says almost nothing once you ignore who served.",
+  "A split of rPA by surface failed (R² .122 against .135, t = +7.7). The surface columns on the ARK Ranking did get their first held-out number: on next season's matches on that surface they beat ARK over the surface mix, .112 against .107 (t = -12.3), with the biggest gain on clay.",
+  "The OVR retest for tennis finally had a season-by-season file to run on. ATP OVR reads ARK with this season's rPA and age now (next season's SV a match, squared error .0148 to .0135, t = -4.95; r with next season's SV .747 to .758). The WTA runs kept different inputs on the full pool and on the top 200, so WTA OVR stays on ARK alone."
+ ],
+ "analogues": [
+  {
+   "test": "S1 / S2: split the opponent-adjusted value count into its two sides and use the sides as the side metrics, a season-only pair for descriptive tabs and a decayed pair for forecasts",
+   "sports": [
+    "CS2",
+    "ESEA",
+    "NHL",
+    "soccer"
+   ],
+   "how": "CS2 / ESEA RWA by T side and CT side; NHL WAR and soccer GAR offence and defence parts scored on next season's goals for and against, each against the side rating shown today."
+  },
+  {
+   "test": "X1: score a split column (surface) against the all-contexts headline on its own slice next season",
+   "sports": [
+    "CS2",
+    "NHL",
+    "NBA",
+    "soccer"
+   ],
+   "how": "CS2 map ratings against the overall rating on that map; NHL PP / PK units, home and away splits: a split column stays only if it beats the headline on its slice."
+  },
+  {
+   "test": "X2: a descriptive split shrunk toward the player's own overall rate failed at a small shrink",
+   "sports": [
+    "CS2",
+    "NFL",
+    "CBB"
+   ],
+   "how": "CS2 season RWA by map, NFL XV by down or coverage, CBB home / away rXPM: register the shrink size by the split's share of exposure before scoring."
+  },
+  {
+   "test": "O: OVR inputs on Dec 31 snapshots from one walk-forward pass of the live rating",
+   "sports": [
+    "CS2"
+   ],
+   "how": "The CS2 half of ovr_tennis_cs2_ideas needs month-end snapshots of the RWA rating from one pass of cs2_players.py (Snaps already keeps ratings by day), then the same suite with next-six-months RAR as Y."
+  }
+ ],
+ "rerun": [
+  "tennis.yml (workflow dispatch right after the merge; it otherwise runs Mondays in December): data/tennis.json takes SPW+ / RPW+ / xHold / xBreak on the PA sides and the new rspw / rrpw keys. Until it runs the four columns still hold the Kalman values under the new hovers and rSPW+ / rRPW+ show dashes.",
+  "python3 scripts/ovr.py atp wta && python3 scripts/charts_build.py tennis (process-refresh.yml does both) after that tennis run: ATP OVR reads the board's rPA.",
+  "python3 scripts/library_glossary.py && python3 scripts/library_build.py && python3 scripts/glossary_gfx.py (lead): research/library_adds/arkm_tennis.json replaces the SPW+ entry's body and appends to PA / rPA (tennis), Tennis ARK, and OVR (overall).",
+  "scripts/gfx_terms/value_other.py, spw card (shared file, lead): the formula lines should read 'SPW+ = serve side of PA − top-100 mean' and 'xHold = P(hold) at base + SPW+, game chain'; its test rows can read scripts/research/arkmetrics_dec17/tennis/results.json S.S1_table (pa_decay, kalman, raw: ll and r).",
+  "data/retests.json (lead): add the four entries under retests, and the result under retest_results to ovr_tennis_cs2_ideas (its CS2 half stays open).",
+  "Not needed: tennis_prospects.py, tennis_events.py, tennis_picks.py and the match model read the Kalman ratings and ARK, which did not change."
+ ],
+ "for_noah": [
+  "Open since Nov 27, not decided here: the serve + return tab leads with and sorts by PA, which is pPA (every past match, one-year half-life). It is the describe pick on the held-out half (.141), and the season-only form rPA scores .135. If the season-only rule should bind on this tab, the change is one line (`sort $t.players \"rpa\" \"desc\"` in layouts/shortcodes/tennisstats.html) and a swap of the bold column. The same pattern showed up on the sides: the decayed sides describe the held-out half better than the 52-week sides (t -12.38), and I still put the 52-week pair in the descriptive slot.",
+  "Names: the descriptive sides shipped as rSPW+ and rRPW+ (the prereg's working labels were S-PA and R-PA, which read too close to rPA). SPW+ and RPW+ kept their names with a new estimator. Say if you would rather have pSPW+ / pRPW+ for the forecast pair.",
+  "ATP OVR now moves with age: Fonseca 86 to 89, Jodar 87 to 89, Fils 88 to 90, Djokovic 92 to 90, Goffin 79 to 75 (the largest moves on today's board; mean change -.1, SD 1.2). ATP and WTA OVR are on different inputs until the WTA retest.",
+  "The tennis OVR hover on the ARK Ranking and serve + return tabs said 'median top-100 player 75, the best in a typical season 97', which was the scale before Nov 28. It now reads the inputs from data/ovr/<tour>.json and says the tour's 128th player is 80.",
+  "scripts/awards.py has no tennis draws (the brief expected some). Doubles: no doubles row is read anywhere, so there is no doubles metric or board.",
+  "A match PA column on the game table would fill the single-match context; it needs the feed's serve statistics joined to the result rows (retest tennis_match_pa)."
+ ],
+ "commits": [
+  [
+   "376e6ed",
+   "Tennis metrics audit: pre-registration and the snapshot pass"
+  ],
+  [
+   "eb468d4",
+   "Tennis: SPW+ / RPW+ read the two sides of PA, rSPW+ / rRPW+ added"
+  ],
+  [
+   "fcfce33",
+   "ATP OVR reads ARK with this season's rPA and age (retest ovr_tennis_cs2_ideas, tennis half)"
+  ],
+  [
+   "a67f6e3",
+   "Tennis charts: PA and rPA in the metric list"
+  ],
+  [
+   "74f3ed5",
+   "Tennis glossary lines: the sides of PA, the surface columns, ATP OVR inputs"
+  ]
+ ]
+}

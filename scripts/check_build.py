@@ -125,6 +125,27 @@ def check_charts():
     return ['charts: ' + e for e in charts_build.test()]
 
 
+def check_arkmetrics():
+    """Process > Applying ARKMETRICS (scripts/arkmetrics.py) and the two tests added with it on Dec 17 2026: the registry's
+    shape, the pXPM range file (scripts/nba_pxpm_interval.py) and CFB WAB (scripts/cfb_wab.py)"""
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    errs, warns = [], []
+    try:
+        import arkmetrics
+        e, w = arkmetrics.test(quiet=True)
+        errs += ['arkmetrics: ' + x for x in e]; warns += ['arkmetrics: ' + x for x in w]
+    except Exception as e:
+        errs.append(f'arkmetrics: {type(e).__name__}: {e}')
+    for mod, fn in (('nba_pxpm_interval', 'test'), ('cfb_wab', '_test')):
+        try:
+            import contextlib, importlib, io
+            with contextlib.redirect_stdout(io.StringIO()):
+                getattr(importlib.import_module(mod), fn)()
+        except Exception as e:
+            errs.append(f'{mod}: {type(e).__name__}: {e}')
+    return errs, warns
+
+
 def check_article_gfx():
     """articleGFX front matter: quotes and post text must be the article's own words (scripts/article_gfx.py)"""
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
@@ -306,6 +327,7 @@ if __name__ == '__main__':
     e2, warns = check_sizes(); errs += e2 + check_pairs() + check_cbb_mean() + check_awards() + check_article_gfx() + check_resume() + check_team_selects() + check_charts()
     e3, w3 = check_fv_scale(); errs += e3; warns += w3
     e4, w4 = check_1nt_sync(); errs += e4; warns += w4
+    e5, w5 = check_arkmetrics(); errs += e5; warns += w5
     warns += check_terms() + check_boards() + check_game_drift()
     if '--hugo' in sys.argv[1:]: errs += check_teams() + check_moves()
     if '--hugo' in sys.argv[1:] and not errs: errs += check_hugo()

@@ -244,20 +244,22 @@ def _logs(kind, S, gtype, fresh):
     if not fresh and os.path.exists(fn):
         return load(fn)
     rows = []
+    lo, hi = dt.date(S - 1, 9, 1), dt.date(S, 10, 15) if S == 2020 else dt.date(S, 7, 31)
+    hi = min(hi, dt.date.today())                   # the current season: no queries for weeks still to come
     if kind == 'goalie':
-        spans = [(None, None)]
+        spans = [(lo, hi)]
     else:
-        lo, hi = dt.date(S - 1, 9, 1), dt.date(S, 10, 15) if S == 2020 else dt.date(S, 7, 31)
-        hi = min(hi, dt.date.today())               # the current season: no queries for weeks still to come
         spans, d = [], lo
         while d <= hi:
             e = min(d + dt.timedelta(days=13), hi)
             spans.append((d, e)); d = e + dt.timedelta(days=1)
     for lo, hi in spans:
-        q = f'seasonId={sid(S)}%20and%20gameTypeId={gtype}'
-        if lo:
-            q += f'%20and%20gameDate%3E=%22{lo}%22%20and%20gameDate%3C=%22{hi}%22'
-        rows += _pages(f'{STATS}/{kind}/summary?isAggregate=false&isGame=true&cayenneExp={q}')
+        # the stats API answers 400 "Unsupported request" to a seasonId filter on game logs since Dec 17 2026 and takes
+        # only its own site's form: the date range, upper bound first with its time, then the game type. The season is
+        # read off the game id instead (its first four digits are the season's first year)
+        q = f'gameDate%3C=%22{hi}%2023%3A59%3A59%22%20and%20gameDate%3E=%22{lo}%22%20and%20gameTypeId={gtype}'
+        rows += [r for r in _pages(f'{STATS}/{kind}/summary?isAggregate=false&isGame=true&cayenneExp={q}')
+                 if str(r['gameId'])[:4] == str(S - 1)]
     if kind == 'goalie':
         keep = [(r['gameId'], r['playerId'], r['goalieFullName'], team(r['teamAbbrev']), r['gamesStarted'],
                  r['timeOnIce'], r['shotsAgainst'], r['goalsAgainst']) for r in rows]

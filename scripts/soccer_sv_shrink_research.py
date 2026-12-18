@@ -80,6 +80,10 @@ def main():
                     'mseRaw': round(mse[0], 6), 'mseBest': round(mse[k], 6), 'mseZero': round(mse[1e9], 6)}
         print(key, json.dumps({x: res[key][x] for x in ('k', 'splitHalfR', 'n', 'mseRaw', 'mseBest', 'mseZero')}), flush=True)
     res['seasons'] = [P.FIRST, S1]
+    try:                                                 # blocks other studies wrote (gkt: keepers on shots on target) stay
+        res.update({k: v for k, v in json.load(open(OUT)).items() if k not in res})
+    except (OSError, ValueError):
+        pass
     json.dump(res, open(OUT, 'w'), indent=1, allow_nan=False)
 
 

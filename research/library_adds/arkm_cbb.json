@@ -1,0 +1,62 @@
+{
+ "append": [
+  {
+   "term": "Game Score",
+   "lines": [
+    "Held out a season at a time over 2016-17 to 2025-26, the sum of a team's Game Scores explains {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.margin_r2.Game Score|d3} of its margin in that game, compared to {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.margin_r2.gVORX|d3} for a count built on game BPM and {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.margin_r2.points|d3} for points alone.",
+    "A player's Game Score in his odd games matches his even games at r = {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.reliability_odd_even.Game Score.r|d3}, compared to {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.reliability_odd_even.gVORX.r|d3} for the game BPM count and {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.reliability_odd_even.game BPM.r|d3} for game BPM itself.",
+    "The game BPM count, the VORX formula on one game, was tried as the top performers number on Dec 17 2026 and it didn't beat Game Score (t = {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.t_margin|f2}, {@scripts/research/arkmetrics_dec17/cbb/results.json:S1.seasons_better|s} seasons), so the tab stays on Game Score."
+   ]
+  },
+  {
+   "term": "O-XPM (CBB)",
+   "lines": [
+    "The split inside the team on offense is tested on who sat out over 2016-17 to 2025-26, with the game BPM half rated on a team's odd games and both scored on its even games. O-XPM's split reads {@scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.offense.O-XPM (O-BPM split)|d4}, compared to {@scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.offense.O-GBPM odd games|d4} for the game BPM half ({@scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.offense.seasons_better|s} seasons)."
+   ]
+  },
+  {
+   "term": "D-XPM (CBB)",
+   "lines": [
+    "The split inside the team on defense is tested on who sat out over 2016-17 to 2025-26, with the game BPM half rated on a team's odd games and both scored on its even games. D-XPM's split reads {@scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.defense.D-XPM (D-BPM split)|d4}, compared to {@scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.defense.D-GBPM odd games|d4} for the game BPM half ({@scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.even_games_odd_ratings.defense.seasons_better|s} seasons).",
+    "Rated on the full season the game BPM half reads {@scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.defense.D-GBPM|d4} and D-XPM {@scripts/research/arkmetrics_dec17/cbb/results.json:who_sat_out.defense.D-XPM (D-BPM split)|d4}, because a season game BPM already holds the team's result in the games it is scored on."
+   ]
+  },
+  {
+   "term": "rXPM (CBB)",
+   "lines": [
+    "Giving more of the team shift to the players who play more, each side's shift times his minutes a game over the team's, passed on who sat out on Dec 17 2026 (net R² {@scripts/research/arkmetrics_dec17/cbb/results.json:S3.before|d4} to {@scripts/research/arkmetrics_dec17/cbb/results.json:S3.after|d4}, t = {@scripts/research/arkmetrics_dec17/cbb/results.json:S3.t|f2}, {@scripts/research/arkmetrics_dec17/cbb/results.json:S3.seasons_better|s} seasons). It isn't live, because the history the projections train on has to be rebuilt on the same form first."
+   ]
+  },
+  {
+   "term": "pXPM (CBB)",
+   "lines": [
+    "A top-end term, pXPM times its own size, which passed for NBA and NHL OVR, was tried on Dec 17 2026 and tied (next-season XPM RMSE {@scripts/research/arkmetrics_dec17/cbb/results.json:P1.before_rmse|d4} to {@scripts/research/arkmetrics_dec17/cbb/results.json:P1.after_rmse|d4}, t = {@scripts/research/arkmetrics_dec17/cbb/results.json:P1.t|f2})."
+   ]
+  },
+  {
+   "term": "CBB VORX / WAA",
+   "lines": [
+    "Since Nov 28 2026 the replacement line is set by position from the 9th to 12th men of the last three seasons: guards {@data/repl_levels.json:cbb.lines.G|f2}, forwards {@data/repl_levels.json:cbb.lines.F|f2}, and centers {@data/repl_levels.json:cbb.lines.C|f2}."
+   ]
+  },
+  {
+   "term": "Standouts (CBB)",
+   "lines": [
+    "Since Nov 27 2026 the tab ranks on XPM over x, his XPM to date minus the preseason xXPM, and xXPM up is a column beside it."
+   ]
+  },
+  {
+   "term": "NCAA tournament odds",
+   "lines": [
+    "Wins above bubble is also shown beside the rating on the ARK Ranking, as what a team has done so far, with Quadrant 1 wins on the tournament odds table.",
+    "Held out a season at a time, wins above bubble alone picks the at-large field at a log loss of {@data/cbb_tourney_fit.json:selection.tests.WAB only.llTopk|d3}, compared to {@data/cbb_tourney_fit.json:selection.tests.rating only.llTopk|d3} for the rating alone (t = {@data/cbb_tourney_fit.json:selection.tests.WAB only.tVsRating|f2}), and the two together read {@data/cbb_tourney_fit.json:selection.tests.rating + WAB.llTopk|d4}."
+   ]
+  },
+  {
+   "term": "Returning / talent (CBB)",
+   "lines": [
+    "The returning tab ranks by Ret+In VORX, last season's VORX from the players on this roster, returners and incoming transfers together. From that one column next season's adjusted net rating reads R² {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.next_rating.retin.r2|d3}, a season held out at a time from 2008-09 to 2025-26, against {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.next_rating.retv.r2|d3} on Ret VORX, {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.next_rating.net.r2|d3} on Net, and {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.next_rating.retmin.r2|d3} on Ret Min%. On the change in rating from one season to the next Net reads {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.rating_change.net.r2|d3} and Ret Min% {@scripts/research/arkmetrics_dec17/cbb/results.json:R1.rating_change.retmin.r2|d3}."
+   ]
+  }
+ ]
+}

@@ -19,7 +19,7 @@
     {"links": ["xNIL / yNIL / zNIL", "Ret%", "Transfer% (Xfer%)", "Draft%", "DECT", "team builder", "NIL agencies"]},
     {"h": "Teams and games"},
     {"p": "The CFB rating is points against an average FBS team on a neutral field, from Elo with a preseason prior and opponent-adjusted EPA a play, plus home, rest, travel, altitude, special teams, and the other terms that passed, and the CFP odds come from a committee model and the bracket."},
-    {"links": ["CFB rating", "ARK Ranking", "Game control", "Talent / TvE", "CFP odds", "Season odds"]},
+    {"links": ["CFB rating", "ARK Ranking", "Game control", "Talent / TvE", "CFP odds", "WAB (CFB)", "Season odds"]},
     {"h": "Drafts"},
     {"p": "The NFL mock drafts are built from the CFB board, a predictive mock of the real draft from the consensus boards and the model, a conviction mock from the model board and team fit, and a blended one between the two, with trades on Massey-Thaler pick values."},
     {"links": ["Three mocks", "xPick", "Team needs and pick rule", "Trades", "Mock sims"]}
@@ -94,7 +94,7 @@
    "blocks": [
     {"h": "Player value"},
     {"p": "WAR is the descriptive metric for the NHL, and it is built at goal value from 5 on 5 on-ice expected goals against teammates, power play and penalty kill expected goals at reduced weights, finishing (goals minus individual expected goals), penalties, and a share of the team's leftover expected goals, with goalies getting GSAx at full credit, so that a team's players add up to its goal differential. Replacement is the level of the players outside each team's top 13 forwards, 7 defensemen, and 2 goalies."},
-    {"links": ["NHL WAR", "GSAx", "Exit hurdle (NHL / NBA 3Y)"]},
+    {"links": ["NHL WAR", "mWAR/1k", "GSAx", "Exit hurdle (NHL / NBA 3Y)"]},
     {"h": "Projection"},
     {"p": "pWAR is the predictive counterpart, and it starts from HPM, which is Marcel-weighted shrunk rates over the last three seasons with each component weighted by how well it carries over to the next season. pWAR is HPM over replacement times time on ice over goals a win, and it is put on the scale of next season's WAR so that it covers the same minutes WAR does. The exit hurdle on top of that gives each skater's chance of still playing over the next three seasons, times his WAR if he does."},
     {"links": ["pWAR / HPM", "P20 / P50 / P80 projections", "Next up (breakout odds)", "Backup watch / xGap"]},
@@ -124,7 +124,7 @@
     {"p": "When Understat's match files fall behind a league, that league's GAR and SVAR move to a FotMob stand-in fit to the Understat values, and they move back when Understat is in step."},
     {"h": "Projection"},
     {"p": "p/90 is the predictive rate, SV a 90 over this season and the two before, shrunk toward the position mean of regulars and aged past 29, and it is the most predictive soccer metric on players."},
-    {"links": ["p/90 (soccer)", "OVR (overall)", "Next up (breakout odds)", "Backup watch / xGap"]},
+    {"links": ["p/90 (soccer)", "1Y / 3Y GAR (soccer)", "OVR (overall)", "Next up (breakout odds)", "Backup watch / xGap"]},
     {"h": "FV"},
     {"p": "Soccer FV is the mean of an OLS grade and a gradient-boosted grade for every under-22 in the leagues the site follows plus academy and feeder leagues, from age, market value, GAR this season and last, minutes share, club strength, scoring rate, height, position, and PL2 minutes, and the outcome is a player's peak at 22 to 26 graded by how rare it is in his birth year and position group. Age is the only upside signal that passed held out, which is the + on a young player's grade."},
     {"links": ["Soccer FV model", "tGAR (soccer prospects)", "+ (young for the grade)", "Outcome ladder", "Tier chances (NBA%, NHL%, Top%, Reg%, Star%)", "Provisional grade"]},

@@ -1,0 +1,37 @@
+{
+ "replace": [
+  {
+   "term": "SPW+ / RPW+ / xHold / xBreak",
+   "body": [
+    "SPW+ and RPW+ are the two sides of PA. The serve side is the serve points he won over what an average player wins against the same returners, a 100 serve points, and the return side is the same on return.",
+    "Each match is weighted by recency with a half-life of a year, each side is shrunk by 150 points, and both are shown over the average top-100 player.",
+    "xHold and xBreak are games held or broken against an average top-100 opponent on a hard court, from SPW+ and RPW+ through the game chain.",
+    "Before Dec 17 2026 the four columns read the serve and return ratings from the Kalman filter. On next season's serve points in tour matches the PA sides had a log loss a point of {@scripts/research/arkmetrics_dec17/tennis/results.json:S.S1.cand_ll|d4}, compared to {@scripts/research/arkmetrics_dec17/tennis/results.json:S.S1.base_ll|d4} for the ratings (t = {@scripts/research/arkmetrics_dec17/tennis/results.json:S.S1.t|f1}, better in {@scripts/research/arkmetrics_dec17/tennis/results.json:S.S1.seasons_better|s} seasons).",
+    "Their next-season r is {@scripts/research/arkmetrics_dec17/tennis/results.json:S.next_season_r.psa|d2} on serve and {@scripts/research/arkmetrics_dec17/tennis/results.json:S.next_season_r.pra|d2} on return, compared to {@scripts/research/arkmetrics_dec17/tennis/results.json:S.next_season_r.ks|d2} and {@scripts/research/arkmetrics_dec17/tennis/results.json:S.next_season_r.kr|d2} for the ratings.",
+    "rSPW+ and rRPW+ are the same two sides over the last 52 weeks only. On the held-out half of the same season's matches they had a log loss a point of {@scripts/research/arkmetrics_dec17/tennis/results.json:S.S2.cand_ll|d4}, compared to {@scripts/research/arkmetrics_dec17/tennis/results.json:S.S2.base_ll|d4} for raw SPW and RPW (t = {@scripts/research/arkmetrics_dec17/tennis/results.json:S.S2.t|f1}).",
+    "The ratings still set the strength of each opponent."
+   ]
+  }
+ ],
+ "append": [
+  {
+   "term": "PA / rPA (tennis)",
+   "lines": [
+    "PA splits into a serve side and a return side, which are the SPW+ and RPW+ columns (rSPW+ and rRPW+ over the last 52 weeks).",
+    "I also split rPA by surface, shrunk toward his own rate on every surface by 300 points. On the held-out half of matches on that surface its R² was {@scripts/research/arkmetrics_dec17/tennis/results.json:X.X2.cand_r2|d3}, compared to {@scripts/research/arkmetrics_dec17/tennis/results.json:X.X2.base_r2|d3} for rPA (t = +{@scripts/research/arkmetrics_dec17/tennis/results.json:X.X2.t|f1}), so there is no PA by surface."
+   ]
+  },
+  {
+   "term": "Tennis ARK",
+   "lines": [
+    "The Hard, Clay, and Grass columns are the same chance on one surface. On next season's matches on that surface the surface's own column had an R² of {@scripts/research/arkmetrics_dec17/tennis/results.json:X.X1.cand_r2|d3}, compared to {@scripts/research/arkmetrics_dec17/tennis/results.json:X.X1.base_r2|d3} for ARK over the surface mix (t = {@scripts/research/arkmetrics_dec17/tennis/results.json:X.X1.t|f1}, better in {@scripts/research/arkmetrics_dec17/tennis/results.json:X.X1.seasons_better|s} seasons)."
+   ]
+  },
+  {
+   "term": "OVR (overall)",
+   "lines": [
+    "ATP OVR has read ARK with this season's rPA and age since Dec 17 2026. On next season's SV a match the held-out squared error went from {@scripts/research/arkmetrics_dec17/tennis/results.json:O.atp_sv.combo.base|d4} to {@scripts/research/arkmetrics_dec17/tennis/results.json:O.atp_sv.combo.mse|d4} (t = {@scripts/research/arkmetrics_dec17/tennis/results.json:O.atp_sv.combo.t|f2}), and the r with next season's SV from {@scripts/research/arkmetrics_dec17/tennis/results.json:O.atp_sv.combo.rBase|d3} to {@scripts/research/arkmetrics_dec17/tennis/results.json:O.atp_sv.combo.r|d3} (t = {@scripts/research/arkmetrics_dec17/tennis/results.json:O.atp_sv.combo.tR|f2}). WTA OVR still reads ARK alone, since the full pool and the 200 best by ARK kept different inputs."
+   ]
+  }
+ ]
+}

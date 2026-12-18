@@ -320,7 +320,7 @@
   },
   "pXPM": {
    "n": "Predictive XPM",
-   "d": "His projected XPM for next season, from three seasons shrunk and aged.",
+   "d": "His projected XPM for next season, from three seasons shrunk and aged. The NBA board shows an 80% range for next season under it.",
    "g": "pXPM (predictive XPM)",
    "inline": true,
    "by": {
@@ -424,6 +424,10 @@
     },
     "nfl": {
      "g": "NFL WAR"
+    },
+    "soccer": {
+     "d": "His projected GAR next season, if he plays in the big five.",
+     "g": "1Y / 3Y GAR (soccer)"
     }
    }
   },
@@ -437,6 +441,10 @@
     },
     "nfl": {
      "g": "NFL WAR"
+    },
+    "soccer": {
+     "d": "His projected GAR over the next three seasons, with a season out of the big five counted as zero.",
+     "g": "1Y / 3Y GAR (soccer)"
     }
    }
   },
@@ -636,12 +644,12 @@
   },
   "SPW+": {
    "n": "Serve Points Won plus",
-   "d": "Serve points won over an average top-100 player, adjusted for who he played.",
+   "d": "Serve points won per 100 over an average top-100 player against the same returners, with recent matches counting more.",
    "g": "SPW+ / RPW+ / xHold / xBreak"
   },
   "RPW+": {
    "n": "Return Points Won plus",
-   "d": "Return points won over an average top-100 player, adjusted for who he played.",
+   "d": "Return points won per 100 over an average top-100 player against the same servers, with recent matches counting more.",
    "g": "SPW+ / RPW+ / xHold / xBreak"
   },
   "xHold": {
@@ -708,7 +716,7 @@
   },
   "pSV/60": {
    "n": "Predictive SV per 60",
-   "d": "His SV per 60 plays over three seasons, shrunk. The best read on next season.",
+   "d": "His SV per 60 plays over three seasons, shrunk. The best read on next season. For running backs it counts runs only, per 60 carries.",
    "g": "SV (CFB QBs, skill players)"
   },
   "rXP/60": {
@@ -3722,6 +3730,70 @@
    "n": "Football Power Index",
    "d": "ESPN's own team rating, in points against an average team.",
    "a": "gen"
+  },
+  "WAB": {
+   "n": "Wins Above Bubble",
+   "d": "A team's wins so far minus the wins a bubble team would expect against the same schedule.",
+   "g": "NCAA tournament odds",
+   "only": [
+    "college-basketball",
+    "college-football",
+    "standings"
+   ],
+   "by": {
+    "college-football": {
+     "d": "A team's wins minus the wins a bubble team would expect against the same schedule, from this season's results alone.",
+     "g": "WAB (CFB)"
+    }
+   },
+   "when": [
+    {
+     "m": "FBS",
+     "d": "A team's wins minus the wins a bubble team would expect against the same schedule, from this season's results alone.",
+     "g": "WAB (CFB)"
+    }
+   ]
+  },
+  "Q1": {
+   "n": "Quadrant 1 wins",
+   "d": "Wins over the top 30 at home, the top 50 on a neutral floor, and the top 75 on the road, by ARK rank.",
+   "g": "NCAA tournament odds",
+   "only": [
+    "college-basketball",
+    "standings"
+   ],
+   "part": false
+  },
+  "Ret+In VORX": {
+   "n": "Returning plus incoming VORX",
+   "d": "Last season's VORX from the players on this roster, returners and incoming transfers together.",
+   "g": "Returning / talent (CBB)",
+   "only": [
+    "college-basketball"
+   ]
+  },
+  "XV/60": {
+   "n": "XV per 60 snaps",
+   "d": "His XV over an average regular at his spot, in points of margin per 60 snaps this season.",
+   "g": "rXP/60 / pXP/60 (NFL)"
+  },
+  "rSPW+": {
+   "n": "Regressed Serve Points Won plus",
+   "d": "Serve points won per 100 over an average top-100 player against the same returners, over the last 52 weeks.",
+   "g": "SPW+ / RPW+ / xHold / xBreak"
+  },
+  "rRPW+": {
+   "n": "Regressed Return Points Won plus",
+   "d": "Return points won per 100 over an average top-100 player against the same servers, over the last 52 weeks.",
+   "g": "SPW+ / RPW+ / xHold / xBreak"
+  },
+  "sRWA": {
+   "n": "Season RWA",
+   "d": "His RWA over the last year's maps alone, with no recency weight and no shrink.",
+   "only": [
+    "counter-strike"
+   ],
+   "g": "RWA (CS2)"
   }
  }
 }

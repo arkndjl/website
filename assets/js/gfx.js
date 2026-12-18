@@ -2059,7 +2059,9 @@
       if (xp && xp.vorx != null) {
         var vs = xd.players.filter(function (p) { return p.mp >= 100 && p.vorx != null; }).map(function (p) { return p.vorx; });
         var vp = vs.length >= 5 ? pcPct(vs, xp.vorx) : null;
-        tiles.unshift({ i: -1, h: 'VORX', t: xp.vorx.toFixed(1), pct: vp, good: vp, tip: 'wins over replacement on XPM, ' + xd.label });
+        // a descriptive count: first on a descriptive card, after the lead tiles on a predictive one (Dec 17 2026)
+        var vt = { i: -1, h: 'VORX', t: xp.vorx.toFixed(1), pct: vp, good: vp, tip: 'wins over replacement on XPM, ' + xd.label };
+        if (pcPredCtx(win, sortI >= 0 ? heads[sortI] : '')) tiles.splice(Math.min(tiles.length, 2), 0, vt); else tiles.unshift(vt);
       }
     }
     // OVR shows only in a predictive context (Noah, Nov 28 2026): a projections or OVR tab, or the card sorted by a predictive

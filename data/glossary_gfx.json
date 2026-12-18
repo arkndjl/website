@@ -2700,7 +2700,7 @@
      0
     ]
    ],
-   "n": "next season: WAR .388, points .416, pWAR .474 · 2009-26"
+   "n": "next season: WAR .388, points .416, pWAR .487 · 2009-26"
   },
   "viz": {
    "kind": "dist",
@@ -2907,60 +2907,60 @@
      "Connor McDavid",
      "2022-23",
      "EDM",
-     8.58
+     7.97
     ],
     [
      "Nathan MacKinnon",
      "2023-24",
      "COL",
-     6.61
+     6.44
     ],
     [
      "Auston Matthews",
      "2023-24",
      "TOR",
-     6.19
-    ],
-    [
-     "Sidney Crosby",
-     "2013-14",
-     "PIT",
-     5.83
+     5.94
     ],
     [
      "Matthew Tkachuk",
      "2022-23",
      "FLA",
-     5.75
+     5.6
     ],
     [
      "Jason Robertson",
      "2022-23",
      "DAL",
-     5.6
+     5.48
+    ],
+    [
+     "Sidney Crosby",
+     "2013-14",
+     "PIT",
+     5.42
     ],
     [
      "Nikita Kucherov",
      "2023-24",
      "TBL",
-     5.58
-    ],
-    [
-     "Leon Draisaitl",
-     "2024-25",
-     "EDM",
-     5.17
+     5.35
     ],
     [
      "Artemi Panarin",
      "2023-24",
      "NYR",
-     4.95
+     5.14
     ],
     [
-     "Mitchell Marner",
-     "2022-23",
-     "TOR",
+     "Alex Ovechkin",
+     "2009-10",
+     "WSH",
+     4.97
+    ],
+    [
+     "Leon Draisaitl",
+     "2024-25",
+     "EDM",
      4.9
     ]
    ],
@@ -6926,11 +6926,11 @@
      "starter (top four on a team)"
     ],
     [
-     "77-79",
+     "76-79",
      "rotation"
     ],
     [
-     "20-76",
+     "20-75",
      "below replacement"
     ]
    ]
@@ -6949,7 +6949,7 @@
       88,
       83,
       81,
-      77
+      76
      ]
     ],
     [
@@ -6963,7 +6963,7 @@
       89,
       84,
       81,
-      75
+      74
      ]
     ],
     [
@@ -6975,7 +6975,7 @@
      "/img/nhl/edm.png",
      [
       90,
-      85,
+      84,
       81,
       71
      ]
@@ -7006,6 +7006,884 @@
   "foot": "80 = the 4th-best player on an average team in every league · repl = replacement level",
   "x": 1,
   "ab": "OVR"
+ },
+ "WAB (CFB)": {
+  "ab": "WAB",
+  "stands": "wins above bubble · college football",
+  "what": "A team's wins minus the wins a bubble team would expect against the same schedule, from this season's results alone.",
+  "use": "The WAB column beside the record on the CFB ARK Ranking, the descriptive number next to the rating.",
+  "f": [
+   "WAB = Σ (won − P(bubble team wins))",
+   "bubble = 12th-best FBS team, season-only SRS",
+   "sd 15 points, home field 2.5"
+  ],
+  "test": {
+   "t": "the committee's final ranking from one number · negative log likelihood",
+   "lo": true,
+   "unit": "",
+   "rows": [
+    [
+     "WAB",
+     55.231,
+     1
+    ],
+    [
+     "SRS, season only",
+     70.933,
+     0
+    ],
+    [
+     "losses",
+     75.973,
+     0
+    ],
+    [
+     "win %",
+     77.031,
+     0
+    ],
+    [
+     "model rating",
+     80.03,
+     0
+    ]
+   ],
+   "n": "fit on 2017-21 · the final release of 4 later seasons"
+  },
+  "viz": {
+   "kind": "line",
+   "t": "WAB against the ARK rating, FBS",
+   "x": "ARK rating",
+   "y": "WAB",
+   "series": [
+    {
+     "n": "FBS teams",
+     "pts": [
+      [
+       25.9,
+       3.48
+      ],
+      [
+       37.8,
+       2.81
+      ],
+      [
+       25.5,
+       2.28
+      ],
+      [
+       33.7,
+       1.97
+      ],
+      [
+       27.9,
+       1.88
+      ],
+      [
+       26.6,
+       1.85
+      ],
+      [
+       23.8,
+       1.67
+      ],
+      [
+       21.9,
+       1.5
+      ],
+      [
+       23.9,
+       1.38
+      ],
+      [
+       26.8,
+       1.18
+      ],
+      [
+       22.7,
+       1.0
+      ],
+      [
+       3.7,
+       0.76
+      ],
+      [
+       24.7,
+       0.69
+      ],
+      [
+       15.7,
+       0.62
+      ],
+      [
+       12.9,
+       0.61
+      ],
+      [
+       23.1,
+       0.57
+      ],
+      [
+       17.6,
+       0.28
+      ],
+      [
+       10.2,
+       0.05
+      ],
+      [
+       14.6,
+       0.01
+      ],
+      [
+       15.2,
+       -0.0
+      ],
+      [
+       19.4,
+       0.0
+      ],
+      [
+       22.4,
+       -0.01
+      ],
+      [
+       22.1,
+       -0.04
+      ],
+      [
+       18.5,
+       -0.04
+      ],
+      [
+       25.7,
+       -0.13
+      ],
+      [
+       7.7,
+       -0.13
+      ],
+      [
+       24.4,
+       -0.29
+      ],
+      [
+       1.7,
+       -0.62
+      ],
+      [
+       0.1,
+       -0.68
+      ],
+      [
+       16.8,
+       -0.71
+      ],
+      [
+       10.9,
+       -0.81
+      ],
+      [
+       4.7,
+       -0.84
+      ],
+      [
+       16.3,
+       -0.84
+      ],
+      [
+       17.5,
+       -0.87
+      ],
+      [
+       6.2,
+       -1.03
+      ],
+      [
+       27.5,
+       -1.04
+      ],
+      [
+       3.2,
+       -1.06
+      ],
+      [
+       20,
+       -1.07
+      ],
+      [
+       2.7,
+       -1.14
+      ],
+      [
+       4.5,
+       -1.29
+      ],
+      [
+       -0.8,
+       -1.34
+      ],
+      [
+       18.8,
+       -1.35
+      ],
+      [
+       7.7,
+       -1.56
+      ],
+      [
+       0.9,
+       -1.75
+      ],
+      [
+       13.9,
+       -1.76
+      ],
+      [
+       -0.9,
+       -1.84
+      ],
+      [
+       18.2,
+       -1.87
+      ],
+      [
+       13.5,
+       -1.95
+      ],
+      [
+       13.7,
+       -1.99
+      ],
+      [
+       3.4,
+       -2.07
+      ],
+      [
+       4.6,
+       -2.12
+      ],
+      [
+       9.9,
+       -2.22
+      ],
+      [
+       15.8,
+       -2.22
+      ],
+      [
+       6.1,
+       -2.32
+      ],
+      [
+       8.7,
+       -2.34
+      ],
+      [
+       -1.4,
+       -2.35
+      ],
+      [
+       12.1,
+       -2.35
+      ],
+      [
+       12.2,
+       -2.36
+      ],
+      [
+       -2.4,
+       -2.4
+      ],
+      [
+       -5.2,
+       -2.43
+      ],
+      [
+       9.8,
+       -2.49
+      ],
+      [
+       16,
+       -2.52
+      ],
+      [
+       6.2,
+       -2.53
+      ],
+      [
+       9.8,
+       -2.54
+      ],
+      [
+       13.6,
+       -2.55
+      ],
+      [
+       13.2,
+       -2.61
+      ],
+      [
+       7.1,
+       -2.71
+      ],
+      [
+       -7.4,
+       -2.78
+      ],
+      [
+       2.7,
+       -2.81
+      ],
+      [
+       -6.7,
+       -2.83
+      ],
+      [
+       6.7,
+       -2.86
+      ],
+      [
+       0.5,
+       -2.86
+      ],
+      [
+       -2.8,
+       -2.87
+      ],
+      [
+       -10,
+       -3.06
+      ],
+      [
+       -4.8,
+       -3.11
+      ],
+      [
+       2.2,
+       -3.15
+      ],
+      [
+       6.4,
+       -3.16
+      ],
+      [
+       -7.1,
+       -3.19
+      ],
+      [
+       -1.6,
+       -3.27
+      ],
+      [
+       1.3,
+       -3.32
+      ],
+      [
+       11.9,
+       -3.36
+      ],
+      [
+       9.2,
+       -3.36
+      ],
+      [
+       5.4,
+       -3.38
+      ],
+      [
+       6.2,
+       -3.4
+      ],
+      [
+       8.7,
+       -3.44
+      ],
+      [
+       8.4,
+       -3.66
+      ],
+      [
+       -6.9,
+       -3.68
+      ],
+      [
+       7.4,
+       -3.69
+      ],
+      [
+       -2.4,
+       -3.72
+      ],
+      [
+       0.6,
+       -3.74
+      ],
+      [
+       -8.5,
+       -3.78
+      ],
+      [
+       -4.4,
+       -3.85
+      ],
+      [
+       2.7,
+       -3.86
+      ],
+      [
+       5.3,
+       -3.96
+      ],
+      [
+       7.4,
+       -3.97
+      ],
+      [
+       13.4,
+       -4.01
+      ],
+      [
+       -6.7,
+       -4.1
+      ],
+      [
+       -5.1,
+       -4.1
+      ],
+      [
+       5.1,
+       -4.13
+      ],
+      [
+       0.9,
+       -4.21
+      ],
+      [
+       4.1,
+       -4.36
+      ],
+      [
+       -4.2,
+       -4.59
+      ],
+      [
+       12.8,
+       -4.65
+      ],
+      [
+       -14.5,
+       -4.7
+      ],
+      [
+       5.5,
+       -4.73
+      ],
+      [
+       3.3,
+       -4.77
+      ],
+      [
+       -5.2,
+       -4.82
+      ],
+      [
+       -8.6,
+       -4.89
+      ],
+      [
+       -7,
+       -4.99
+      ],
+      [
+       -8.3,
+       -5.06
+      ],
+      [
+       -10.6,
+       -5.17
+      ],
+      [
+       -13.8,
+       -5.26
+      ],
+      [
+       -1.3,
+       -5.3
+      ],
+      [
+       3.2,
+       -5.3
+      ],
+      [
+       0.4,
+       -5.33
+      ],
+      [
+       -11.3,
+       -5.55
+      ],
+      [
+       -11.1,
+       -5.66
+      ],
+      [
+       -10.6,
+       -5.71
+      ],
+      [
+       -12.9,
+       -5.95
+      ],
+      [
+       -1.2,
+       -5.95
+      ],
+      [
+       -11.7,
+       -6.01
+      ],
+      [
+       -12.8,
+       -6.1
+      ],
+      [
+       -2.1,
+       -6.21
+      ],
+      [
+       -9.9,
+       -6.3
+      ],
+      [
+       -15.5,
+       -6.54
+      ],
+      [
+       -12.6,
+       -6.78
+      ],
+      [
+       -13.7,
+       -6.83
+      ],
+      [
+       -8.9,
+       -6.94
+      ],
+      [
+       -18.5,
+       -7.03
+      ],
+      [
+       -13,
+       -7.07
+      ],
+      [
+       -9.7,
+       -7.18
+      ],
+      [
+       -17.2,
+       -7.92
+      ],
+      [
+       -17.1,
+       -8.33
+      ],
+      [
+       -17.1,
+       -8.35
+      ],
+      [
+       -22,
+       -8.49
+      ],
+      [
+       -16,
+       -8.57
+      ],
+      [
+       -20.7,
+       -8.59
+      ],
+      [
+       -20.2,
+       -8.7
+      ]
+     ]
+    }
+   ],
+   "dots": 2,
+   "ref": 0
+  },
+  "top": {
+   "t": "highest WAB this season",
+   "rows": [
+    [
+     "Utah",
+     "13-0",
+     "Big 12",
+     3.48,
+     "ARK #6",
+     "/img/cfb/logos/254.png"
+    ],
+    [
+     "Georgia",
+     "12-1",
+     "SEC",
+     2.81,
+     "ARK #1",
+     "/img/cfb/logos/61.png"
+    ],
+    [
+     "Wake Forest",
+     "12-1",
+     "ACC",
+     2.28,
+     "ARK #5",
+     "/img/cfb/logos/154.png"
+    ],
+    [
+     "Notre Dame",
+     "11-1",
+     "IND (FBS)",
+     1.97,
+     "ARK #2",
+     "/img/cfb/logos/87.png"
+    ],
+    [
+     "Texas",
+     "10-3",
+     "SEC",
+     1.88,
+     "ARK #7",
+     "/img/cfb/logos/251.png"
+    ],
+    [
+     "Miami",
+     "11-2",
+     "ACC",
+     1.85,
+     "ARK #8",
+     "/img/cfb/logos/2390.png"
+    ],
+    [
+     "Texas Tech",
+     "11-2",
+     "Big 12",
+     1.67,
+     "ARK #15",
+     "/img/cfb/logos/2641.png"
+    ],
+    [
+     "BYU",
+     "10-2",
+     "Big 12",
+     1.5,
+     "ARK #12",
+     "/img/cfb/logos/252.png"
+    ],
+    [
+     "Tennessee",
+     "10-2",
+     "SEC",
+     1.38,
+     "ARK #13",
+     "/img/cfb/logos/2633.png"
+    ],
+    [
+     "Indiana",
+     "11-2",
+     "Big Ten",
+     1.18,
+     "ARK #3",
+     "/img/cfb/logos/84.png"
+    ]
+   ],
+   "dec": 2,
+   "sign": true
+  },
+  "foot": "bubble rating +12.1 · odd games against even games r 0.60",
+  "x": 1
+ },
+ "1Y / 3Y GAR (soccer)": {
+  "ab": "1Y / 3Y",
+  "stands": "one-year and three-year projected GAR · soccer",
+  "what": "His projected GAR next season if he plays in the big five, and over the next three seasons with a season out of the big five counted as zero.",
+  "use": "They are the 1Y and 3Y columns on the soccer leaders and overall boards, and they are display only.",
+  "f": [
+   "GAR and minutes at full-season pace,",
+   "two seasons before (GAR and SVAR, K 900 min),",
+   "age against 26 by position"
+  ],
+  "test": {
+   "t": "GAR next season and over three, at the end of a season · RMSE",
+   "lo": true,
+   "unit": "",
+   "rows": [
+    [
+     "1Y",
+     1.3059,
+     1
+    ],
+    [
+     "1Y, GAR regressed",
+     1.3456,
+     0
+    ],
+    [
+     "1Y, GAR flat",
+     1.4494,
+     0
+    ],
+    [
+     "3Y",
+     3.4916,
+     1
+    ],
+    [
+     "3Y, GAR regressed",
+     3.6685,
+     0
+    ],
+    [
+     "3Y, GAR flat",
+     4.4044,
+     0
+    ]
+   ],
+   "n": "one season left out · 2017-25 · t = -10.27 and -10.12"
+  },
+  "viz": {
+   "kind": "line",
+   "t": "1Y RMSE by share of season played",
+   "x": "share of season played",
+   "y": "RMSE",
+   "dots": 1,
+   "series": [
+    {
+     "n": "1Y",
+     "pts": [
+      [
+       0.25,
+       1.5033
+      ],
+      [
+       0.5,
+       1.415
+      ],
+      [
+       0.75,
+       1.3636
+      ],
+      [
+       1.0,
+       1.3059
+      ]
+     ]
+    },
+    {
+     "n": "GAR regressed",
+     "pts": [
+      [
+       0.25,
+       1.6063
+      ],
+      [
+       0.5,
+       1.4842
+      ],
+      [
+       0.75,
+       1.4119
+      ],
+      [
+       1.0,
+       1.3456
+      ]
+     ]
+    }
+   ]
+  },
+  "top": {
+   "t": "highest 3Y · 2026-27",
+   "rows": [
+    [
+     "Lamine Yamal",
+     "F",
+     "Barcelona",
+     29.9,
+     "1Y 11.3"
+    ],
+    [
+     "Michael Olise",
+     "F",
+     "Bayern Munich",
+     25.7,
+     "1Y 10.1"
+    ],
+    [
+     "Kylian Mbappe-Lottin",
+     "F",
+     "Real Madrid",
+     25.4,
+     "1Y 10.2"
+    ],
+    [
+     "Erling Haaland",
+     "F",
+     "Manchester City",
+     21.0,
+     "1Y 8.1"
+    ],
+    [
+     "Raphinha",
+     "F",
+     "Barcelona",
+     20.2,
+     "1Y 8.2"
+    ],
+    [
+     "Arda Güler",
+     "F",
+     "Real Madrid",
+     19.6,
+     "1Y 7.3"
+    ],
+    [
+     "Florian Wirtz",
+     "M",
+     "Liverpool",
+     19.6,
+     "1Y 7.4"
+    ],
+    [
+     "Bruno Fernandes",
+     "M",
+     "Manchester United",
+     19.2,
+     "1Y 7.9"
+    ],
+    [
+     "Cole Palmer",
+     "M",
+     "Chelsea",
+     18.8,
+     "1Y 7.2"
+    ],
+    [
+     "Fermín López",
+     "M",
+     "Barcelona",
+     18.2,
+     "1Y 7.0"
+    ]
+   ],
+   "dec": 1
+  },
+  "foot": "15,078 player seasons for 1Y and 11,787 for 3Y, big five",
+  "x": 1
  },
  "Three mocks": {
   "stands": "predictive · blended · conviction",
@@ -10177,7 +11055,7 @@
    "tiles": [
     [
      "price rows",
-     "164,945",
+     "165,088",
      "a game a snapshot"
     ],
     [
@@ -10203,7 +11081,7 @@
     ],
     [
      "Novig",
-     38.3
+     38.2
     ],
     [
      "DraftKings",
@@ -10218,14 +11096,14 @@
      "CBB",
      "Polymarket US",
      "",
-     56395,
+     56457,
      "65% of its rows"
     ],
     [
      "CBB",
      "Novig",
      "",
-     28361,
+     28368,
      "33% of its rows"
     ],
     [
@@ -10239,35 +11117,35 @@
      "CFB",
      "Polymarket US",
      "",
-     16753,
+     16768,
      "41% of its rows"
     ],
     [
      "NBA",
      "Polymarket US",
      "",
-     10190,
+     10212,
      "68% of its rows"
     ],
     [
      "NFL",
      "Polymarket US",
      "",
-     9400,
+     9410,
      "62% of its rows"
     ],
     [
      "NHL",
      "Polymarket US",
      "",
-     6832,
+     6856,
      "95% of its rows"
     ],
     [
      "NFL",
      "Novig",
      "",
-     5762,
+     5763,
      "38% of its rows"
     ],
     [
@@ -10446,7 +11324,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Dec 18 2026 00:09 UTC",
+   "t": "every feed at the last build · Dec 18 2026 00:32 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -10460,7 +11338,7 @@
     ],
     [
      "median age",
-     "0.6 h",
+     "0.9 h",
      "since its stamp"
     ]
    ]
@@ -10471,11 +11349,11 @@
    "bins": [
     [
      0,
-     87
+     86
     ],
     [
      6,
-     8
+     9
     ],
     [
      12,
@@ -10537,70 +11415,70 @@
      "board",
      "college basketball",
      "",
-     1248,
+     1249,
      "limit 8760 h"
     ],
     [
      "event fit",
      "Counter-Strike",
      "",
-     834,
+     835,
      "limit 768 h"
     ],
     [
      "pick'em fit",
      "Counter-Strike",
      "",
-     834,
+     835,
      "limit 768 h"
     ],
     [
      "ratings",
      "tennis",
      "",
-     72,
+     73,
      "limit 336 h"
     ],
     [
      "board",
      "tennis prospects",
      "",
-     67,
+     68,
      "limit 336 h"
     ],
     [
      "wave",
      "WAVE",
      "",
-     64,
+     65,
      "limit 192 h"
     ],
     [
      "world rank",
      "ESEA 1NT",
      "",
-     48,
+     49,
      "limit 216 h"
     ],
     [
      "refits",
      "model refits",
      "",
-     24,
+     25,
      "limit 216 h"
     ],
     [
      "board",
      "hockey prospects",
      "",
-     15,
+     16,
      "limit 36 h"
     ],
     [
      "games",
      "NHL",
      "",
-     15,
+     16,
      "limit 36 h"
     ]
    ]
@@ -14525,10 +15403,10 @@
      62.7
     ],
     [
-     "ATL at DEN",
-     "NBA",
-     "Thu 9p",
-     62.5
+     "TTU at MIA",
+     "CFB",
+     "Sat 7:30p",
+     62.7
     ]
    ],
    "dec": 1
@@ -15280,7 +16158,7 @@
    ],
    "dec": 0
   },
-  "foot": "as of 2026-12-17 · no book has passed Holm",
+  "foot": "as of 2026-12-18 · no book has passed Holm",
   "x": 1
  },
  "Nightly cap": {
@@ -19333,7 +20211,7 @@
    "tiles": [
     [
      "labels",
-     "526",
+     "533",
      ""
     ],
     [
@@ -19343,7 +20221,7 @@
     ],
     [
      "own entry",
-     "224",
+     "231",
      "metrics"
     ]
    ],
@@ -19417,7 +20295,7 @@
     ],
     [
      "own entry",
-     "224",
+     "231",
      "metrics"
     ]
    ],
@@ -19569,7 +20447,7 @@
     ],
     [
      "own entry",
-     "224",
+     "231",
      "metrics"
     ]
    ],
@@ -19712,7 +20590,7 @@
     ],
     [
      "own entry",
-     "224",
+     "231",
      "metrics"
     ]
    ],
@@ -19883,7 +20761,7 @@
     ],
     [
      "own entry",
-     "224",
+     "231",
      "metrics"
     ]
    ],
@@ -20062,7 +20940,7 @@
     ],
     [
      "own entry",
-     "224",
+     "231",
      "metrics"
     ]
    ],
@@ -20230,7 +21108,7 @@
     ],
     [
      "own entry",
-     "224",
+     "231",
      "metrics"
     ]
    ],
@@ -23860,7 +24738,7 @@
     ],
     [
      "NFL",
-     -5.2,
+     -4.89,
      1
     ],
     [
@@ -23869,7 +24747,7 @@
      1
     ]
    ],
-   "n": "NBA 597 · NHL 914 · CBB 2,592 · NFL 1,545 · soccer 5,193 held pairs"
+   "n": "NBA 597 · NHL 914 · CBB 2,592 · NFL 1,557 · soccer 5,193 held pairs"
   },
   "viz": {
    "kind": "bars",
@@ -23890,7 +24768,7 @@
     ],
     [
      "NFL",
-     0.3446
+     0.3379
     ],
     [
      "soccer",
@@ -24320,16 +25198,16 @@
    "rows": [
     [
      "p/90",
-     3.307,
+     3.438,
      1
     ],
     [
      "before round 2",
-     3.427,
+     3.555,
      0
     ]
    ],
-   "n": "× 1,000 · 13,704 player seasons · t = -5.95, 10 of 10 seasons"
+   "n": "× 1,000 · 13,704 player seasons · t = -4.84, 10 of 10 seasons"
   },
   "x": 1
  },
@@ -37391,26 +38269,26 @@
    "rows": [
     [
      "pXP/60",
-     0.2166,
+     0.2149,
      1
     ],
     [
      "plain prior",
-     0.2205,
+     0.2184,
      0
     ],
     [
      "one season",
-     0.2284,
+     0.2263,
      0
     ],
     [
      "position mean",
-     0.2817,
+     0.2791,
      0
     ]
    ],
-   "n": "held out 2016-25 · t = -4.47 vs the plain prior"
+   "n": "held out 2016-25 · t = -3.63 vs the plain prior"
   },
   "viz": {
    "kind": "bars",
@@ -37419,31 +38297,31 @@
    "rows": [
     [
      "TE",
-     0.632
+     0.638
     ],
     [
      "RB",
-     0.581
-    ],
-    [
-     "WR",
-     0.491
+     0.586
     ],
     [
      "QB",
-     0.489
+     0.497
+    ],
+    [
+     "WR",
+     0.492
     ],
     [
      "DL",
-     0.375
+     0.374
     ],
     [
      "OL",
-     0.293
+     0.296
     ],
     [
      "LB",
-     0.269
+     0.22
     ],
     [
      "DB",
@@ -37538,7 +38416,7 @@
    "dec": 2,
    "sign": true
   },
-  "foot": "raw rate MSE .792 · qualified = 40% of his team's snaps on his side",
+  "foot": "raw rate MSE .786 · qualified = 40% of his team's snaps on his side",
   "x": 1
  },
  "FG+ / KO+ (kickers and punters)": {
@@ -38225,7 +39103,7 @@
    "rows": [
     [
      "SVAR",
-     0.89,
+     0.902,
      1
     ],
     [
@@ -38247,39 +39125,39 @@
     ],
     [
      -3,
-     12
+     13
     ],
     [
      -2,
-     69
+     76
     ],
     [
      -1,
-     307
+     308
     ],
     [
      0,
-     441
+     429
     ],
     [
      1,
-     335
+     329
     ],
     [
      2,
-     175
+     176
     ],
     [
      3,
-     110
+     116
     ],
     [
      4,
-     62
+     63
     ],
     [
      5,
-     26
+     27
     ],
     [
      6,
@@ -38665,36 +39543,31 @@
   "what": "Serve and return points won over an average top-100 player, in points a 100, adjusted for the opponent.",
   "use": "The tennis serve and return tabs. xHold and xBreak turn the same ratings into games held and broken.",
   "f": [
-   "SPW+ = 100 × (serve rating − top-100 mean)",
-   "xHold = P(hold) at his serve rating, game chain"
+   "SPW+ = serve side of PA − top-100 mean",
+   "xHold = P(hold) at base + SPW+, game chain"
   ],
   "test": {
-   "t": "next season's tour matches · McFadden R²",
+   "t": "next season's serve points won · r",
    "lo": false,
    "unit": "",
    "rows": [
     [
-     "serve + return ratings",
-     0.0834,
+     "SPW+ / RPW+",
+     0.4279,
      1
     ],
     [
-     "dominance ratio",
-     0.0486,
+     "Kalman ratings",
+     0.3834,
      0
     ],
     [
-     "SPW raw",
-     0.0396,
-     0
-    ],
-    [
-     "RPW raw",
-     0.0012,
+     "SPW and RPW raw",
+     0.3516,
      0
     ]
    ],
-   "n": "Dec 31 rating · 54,400 matches 2012-26"
+   "n": "Dec 31 of each season · 2011-25 · log loss a point 0.6634 to 0.6629"
   },
   "viz": {
    "kind": "line",

@@ -30,7 +30,7 @@
      "term": "OVR (overall)",
      "short": "OVR is a 0-99 grade of a pro player's overall skill, read from his sport's most predictive rate. It is the pro counterpart of FV.",
      "body": [
-      "The grade is one scale for every league, set by rank and the number of teams. The 4th-best player on an average team (rank 4 times the teams: 120 in the NBA, 128 in the NHL and the NFL, 384 across the big five, and 128 in tennis, a Slam draw) is 80, the player at 0.8 times the teams (the 24th in the NBA, about the all-stars) is 86, and the line through those two goes on, bent above 90 so the best land in the high 90s and nothing passes 99. It stops at a floor of 20. Replacement level lands where the line puts it: 77 in the NBA, 71 for NHL forwards, 75 in the NFL and 74 in soccer. The points are set on past seasons (NBA 2016-2026, NHL 2014-2026, soccer 2015-2022) so the scale holds still through a season.",
+      "The grade is one scale for every league, set by rank and the number of teams. The 4th-best player on an average team (rank 4 times the teams: 120 in the NBA, 128 in the NHL and the NFL, 384 across the big five, and 128 in tennis, a Slam draw) is 80, the player at 0.8 times the teams (the 24th in the NBA, about the all-stars) is 86, and the line through those two goes on, bent above 90 so the best land in the high 90s and nothing passes 99. It stops at a floor of 20. Replacement level lands where the line puts it: 76 in the NBA, 71 for NHL forwards, 74 in the NFL and 74 in soccer. The points are set on past seasons (NBA 2016-2026, NHL 2014-2026, soccer 2015-2022) so the scale holds still through a season.",
       "The NBA reads pXPM, the NHL pWAR a 60 put on a full season at a starter's TOI for his position (F 1129, D 1440, G 3134 minutes), the NFL pXP/60, soccer p/90 put on a full season, tennis ARK as log-odds by tour, and CS2 the RWA rating. Putting the NHL and soccer on full seasons first keeps a defenseman and a forward on one scale of wins. Goalies have their own range (replacement 60, the median starting goalie 75, the best goalie in a typical season 97), because on the shared scale every starter sat at 86 to 89. The order is the same either way, and it is a weak one: held out, the goalie grade ranks next season's goalie WAR a 60 at a Spearman r of .17 (17 seasons, 1,500 minutes both years), against .48 for forwards and .43 for defensemen.",
       "Each idea was tested leaving one season out and scored three ways: next season's rate, next season's value (rate times playing time), and team results. It was kept only when it was better on one of the three with t of 2 or more and worse on none past 1. In the NBA nothing beat pXPM alone: this season's XPM t = 1.07, age t = -1.81, position t = 0.14, and a slope that grows with career minutes lost on team results (t = -2.44). Defensemen take that slope (value r t = 5.72, team R² t = 1.76). Forwards, whose pWAR is now built from its parts, take this season's WAR weighted by his minutes instead (value r t = 3.48, team R² t = 4.15). Goalies take age (t = -2.71). Soccer takes this season's SV, age and position: next-season error t = -2.58, team R² 0.817 to 0.815 (t = -0.53), 6 of 7 seasons.",
       "Starting rookies from their final draft FV, with its weight fading as pro minutes come in, failed in every sport against a plain rookie offset that fades the same way: NBA t = -0.39 on next season's rate, NHL forwards t = -0.47, soccer t = 1.62. Draft FV explains little of an NBA rookie's first season (r = 0.22 with his XPM). It is in the retests ledger.",
@@ -49,7 +49,8 @@
       "First-year NHL forwards also carry their draft-year FV. Fit on first-year skaters alone, FV on top of the OVR inputs took next-season value r from .448 to .455 for forwards (t = 2.45) and did nothing for defencemen (t = -0.15), so it is on for forwards only, centred so the first-year average stays where it was.",
       "Players on the same OVR are ordered by this season's minutes. Among players one point or less apart, minutes picked the one with more value next season 58.6% of the time in the NBA against 55.6% for the unrounded grade (t = 3.61), 57.6% against 52.0% for NHL forwards (t = 6.88) and 58.5% against 53.1% in soccer (t = 6.75), while the current XPM did worse than the grade (51.3%, t = -6.70). NFL snaps came out at t = 1.88, short of the gate, so NFL ties go by the unrounded grade.",
       "On team margin, one slope held. A slope for each position group on next season's team margin did not beat one slope for all of them (t = -0.25, 5 of 9 seasons). The running back slope came out at -1.68 (standard error 1.14) against 2.09 for all groups together, which says the board may give backs credit that belongs to the line, but a running back slope of its own did not pass either (t = -1.33, 6 of 9 seasons).",
-      "Offensive linemen sit lower on the NFL scale because their rates are close together: the spread of XP/60 is 0.194 for linemen against 0.646 for receivers and 1.064 for quarterbacks. Given a slope of their own on next season's team margin, the line came out at 0.83 times everyone else (90% range -1.17 to 3.77) and the extra slope did worse held out (t = 2.50, better in 1 of 9 seasons), so the credit the line gets is about right on team results. Linemen are still graded at .7 within their position, which costs a little held out (r .387 to .382), because the half blend left only a dozen of them in the top 100."
+      "Offensive linemen sit lower on the NFL scale because their rates are close together: the spread of XP/60 is 0.194 for linemen against 0.646 for receivers and 1.064 for quarterbacks. Given a slope of their own on next season's team margin, the line came out at 0.83 times everyone else (90% range -1.17 to 3.77) and the extra slope did worse held out (t = 2.50, better in 1 of 9 seasons), so the credit the line gets is about right on team results. Linemen are still graded at .7 within their position, which costs a little held out (r .387 to .382), because the half blend left only a dozen of them in the top 100.",
+      "ATP OVR has read ARK with this season's rPA and age since Dec 17 2026. On next season's SV a match the held-out squared error went from .0148 to .0135 (t = -4.95), and the r with next season's SV from .747 to .758 (t = 4.78). WTA OVR still reads ARK alone, since the full pool and the 200 best by ARK kept different inputs."
      ],
      "where": "leaders > overall on NBA, NFL, NHL, soccer and Counter-Strike; tennis ATP / WTA overall",
      "sports": [
@@ -562,7 +563,13 @@
       "pXP/60 takes this season to date and the two before it, weighted 1, .7, and .5 by snaps, and shrinks the result to a prior with K snaps for his position group. The prior is his sub-position's mean moved by the market's read of him, which is his draft slot while he is on a rookie deal and the cap share of his contract after that.",
       "Held out on 2016-25, next-season weighted MSE is .217, compared to .221 for the same weights with a plain position prior, .228 for one shrunk season, .282 for the position mean, and .792 for the raw rate. Against the plain prior that is t = -4.47, 9 of 9 seasons.",
       "A player is qualified at 40% of his team's snaps on his side of the ball so far. Specialists get no rate.",
-      "pXP/60 is the rate NFL OVR reads, and backup watch projects xGap from the gap in it between a backup and his starter."
+      "pXP/60 is the rate NFL OVR reads, and backup watch projects xGap from the gap in it between a backup and his starter.",
+      "XV/60 is the same rate read from XV alone: XV minus what an average regular at his sub-position adds in the same snaps, times 35.5, per 60 snaps.",
+      "It is the descriptive rate on the WAR board. Among qualified players, the rate through week 9 times the snaps played from week 10 on explained .508 of team margin in those weeks held out, compared to .379 for rXP/60 (t = -5.39, 8 of 8 seasons, 2018 to 2025).",
+      "It repeats less from one season to the next than rXP/60 does (r .349 compared to .425 among players qualified in both seasons), because the AV part of rXP/60 carries his team's scoring with it.",
+      "I also ran the pXP/60 form on the AV part and the XV part of the rate separately, each with its own K. With XV built on weights fit without the season, the next-season error went from .2451 to .2438 (t = -3.35, 9 of 9 seasons).",
+      "On the board's own rows the same step read .2149 to .2143 (t = -1.92), which is short of the bar, so pXP/60 stays one rate until the next season is in.",
+      "Season weights picked by position group did not beat 1 / .7 / .5 (t = 0.83)."
      ],
      "where": "NFL WAR leaders, overall (OVR), backup watch",
      "sports": [
@@ -694,7 +701,9 @@
       "Next-season XPM 2011-26, leaving one season out: RMSE 1.187, compared to 1.238 for a one-dial k 600 shrink and 1.58 raw (t = -7.28, 14/15 seasons).",
       "Next-season team net rating, nine pairs, held out: R² 0.654, against rXPM 0.640, BPM 0.644, DPM 0.623 and the k 600 shrink 0.619.",
       "Those two tests were run on the box blend of both sides. Since Nov 30 the defensive side reads D-XPM as the board shows it, with the minutes term and the team adjustment in, and offense stays on the blend, where its team-adjusted number lost (.646 against .652). On next season's team defense pD-XPM went from .423 to .468 (8 of 9 pairs) and pXPM on team net rating from .657 to .674, and the player error against next season's XPM fell from 1.314 to 1.289. Against the public numbers on the same test pXPM reads .674, compared to .644 for BPM and .623 for DPM, with XPM itself at .677, so the projection and the descriptive number are level on teams. By side, pO-XPM is .651 against .643 for O-DPM and .617 for O-BPM, and pD-XPM is .470 against .396 for D-DPM and .377 for D-BPM.",
-      "Depth chart and backup watch: XPM over three seasons (minutes weighted 1, .5, .25) × M / (M + 500) + replacement (-1.4) × 500 / (M + 500)."
+      "Depth chart and backup watch: XPM over three seasons (minutes weighted 1, .5, .25) × M / (M + 500) + replacement (-1.4) × 500 / (M + 500).",
+      "The board shows an 80% range for next season's XPM under each pXPM. The range is wider for a player with fewer minutes behind the number: the spread is 1.50 points at 250 weighted minutes, 1.32 at 1,000, and 1.20 at 3,000, where the weighted minutes are this season's plus .35 of last season's and .1 of the season before.",
+      "Held out over fifteen season pairs, the spread by sample had a log loss of 1.658, compared to 1.663 for one spread for every player (t = -3.84). For players under 800 weighted minutes its 80% range held 80% of next seasons, and the single spread held 73%."
      ],
      "where": "NBA VORX/XPM leaders (pXPM chip), rookies, depth chart, backup watch",
      "sports": [
@@ -898,7 +907,8 @@
       "Next season, which isn't its job, team R² over 18 season pairs is .659, compared to .647 for BPM and .614 for GBPM as published. Before the shrink it read .629 and trailed BPM, and the shrink won 18 of 18 pairs picked on the others. BPM given the same shrink reads .674, so the team shift still costs a little next season, and what it buys is the team totals above. pXPM is the projection.",
       "Its SD is 3.62 (BPM 3.81), its r with BPM is .998, and the mean gap between the two is .24.",
       "O/D blends of BPM and GBPM, college box weights fit to who sat out, wins or capped-margin anchors, and GBPM moved toward raw net rating (a schedule artifact) all failed held out.",
-      "As a model input in place of BPM it failed held out: the ten award voter models (t = -1.48 to .36), Transfer% (t = -5.09), Ret% (t = -.19) and the school development outcome (rolling gain 2.50% on BPM, 2.04% on rXPM). Those stay on BPM. Award conviction and the stats shown beside the awards use XPM."
+      "As a model input in place of BPM it failed held out: the ten award voter models (t = -1.48 to .36), Transfer% (t = -5.09), Ret% (t = -.19) and the school development outcome (rolling gain 2.50% on BPM, 2.04% on rXPM). Those stay on BPM. Award conviction and the stats shown beside the awards use XPM.",
+      "Giving more of the team shift to the players who play more, each side's shift times his minutes a game over the team's, passed on who sat out on Dec 17 2026 (net R² .0734 to .0737, t = -5.97, 10/10 seasons). It isn't live, because the history the projections train on has to be rebuilt on the same form first."
      ],
      "where": "CBB board (XPM), VORX/XPM leaders, stats, portal, award conviction, all-time list",
      "sports": [
@@ -914,7 +924,8 @@
       "Before the shrink it read .516, and the shrink, picked on the other pairs each time, won all 18. The public halves given the same shrink read .565 for O-BPM and .525 for game BPM, so most of the lead over the published numbers comes from the low-minute rows, which the published numbers leave as they are.",
       "This season's team adjusted offense from the minutes-weighted sum is .990, compared to 1.000 for O-BPM, whose team totals are set on adjusted efficiency itself. A player's O-XPM against the mean of his next season's O-BPM and game BPM half is r = .647, compared to .599 for O-BPM.",
       "The NBA team adjustment, where the team's sum is set equal to its adjusted offense, lost to the game BPM shift next season (.501 to .516), and box terms on top (assist rate, usage, true shooting, offensive rebounds, turnovers, free throw rate, and threes) failed held out as well (.496).",
-      "O-XPM and D-XPM add up to XPM. VORX reads the unshrunk number, since it has its own shrink of the same size."
+      "O-XPM and D-XPM add up to XPM. VORX reads the unshrunk number, since it has its own shrink of the same size.",
+      "The split inside the team on offense is tested on who sat out over 2016-17 to 2025-26, with the game BPM half rated on a team's odd games and both scored on its even games. O-XPM's split reads .0367, compared to .0288 for the game BPM half (10/10 seasons)."
      ],
      "where": "CBB stats, VORX/XPM leaders, board hover",
      "sports": [
@@ -930,7 +941,9 @@
       "Before the shrink it read .521, and the shrink, picked on the other pairs each time, won all 18. The public halves given the same shrink read .551 for D-BPM and .555 for game BPM, so most of the lead over the published numbers comes from the low-minute rows, which the published numbers leave as they are.",
       "This season's team adjusted defense from the minutes-weighted sum is .987, compared to 1.000 for D-BPM, whose team totals are set on adjusted efficiency itself. A player's D-XPM against the mean of his next season's D-BPM and game BPM half is r = .716, compared to .674 for D-BPM.",
       "The NBA team adjustment, where the team's sum is set equal to its adjusted defense, lost to the game BPM shift next season (.504 to .521), and box terms on top (steal rate, block rate, defensive rebounds, fouls, and height) failed held out as well (.499).",
-      "Positive is good on both sides, and O-XPM and D-XPM add up to XPM. VORX reads the unshrunk number, since it has its own shrink of the same size."
+      "Positive is good on both sides, and O-XPM and D-XPM add up to XPM. VORX reads the unshrunk number, since it has its own shrink of the same size.",
+      "The split inside the team on defense is tested on who sat out over 2016-17 to 2025-26, with the game BPM half rated on a team's odd games and both scored on its even games. D-XPM's split reads .0303, compared to .0287 for the game BPM half (10/10 seasons).",
+      "Rated on the full season the game BPM half reads .0379 and D-XPM .0301, because a season game BPM already holds the team's result in the games it is scored on."
      ],
      "where": "CBB stats, VORX/XPM leaders, board hover",
      "sports": [
@@ -961,7 +974,8 @@
       "In the depth chart and backup watch grade it replaces last season's BPM (t = 45.15 to 63.87, 12/12 seasons at every share of the season).",
       "It failed in Ret% (t = .75), and in NBA mock conviction (t = -1.44, 2/15 drafts). The same gap added to NBA next up odds is t = 1.42, so it isn't there.",
       "By side, on next season's minutes over 15 season pairs and with every past season's projection fit only on the seasons before it, pO-XPM explains .636 of next season's team adjusted offense, compared to .537 for O-XPM, .525 for O-BPM, and .556 for O-BPM given XPM's minutes shrink. pD-XPM explains .584 of team defense, compared to .549 for D-XPM, .524 for D-BPM, and .524 for the game BPM half. Together pXPM reads .742 against .638 for BPM, and it was ahead of every one of them in at least 14 of the 15 pairs, so the ideas that went into XPM on Nov 30 found nothing to add here.",
-      "The descriptive counterpart is rXPM (CBB)."
+      "The descriptive counterpart is rXPM (CBB).",
+      "A top-end term, pXPM times its own size, which passed for NBA and NHL OVR, was tried on Dec 17 2026 and tied (next-season XPM RMSE 2.2143 to 2.2144, t = 0.92)."
      ],
      "where": "CBB pXPM leaders, portal, board hover; box form: FV (returners), roster prior / game model",
      "sports": [
@@ -980,7 +994,8 @@
       "(10 of 10) and held-out team wins RMSE from 3.348 to 3.331 (14 of 14). rXPM then replaced GBPM, with the same team totals and BPM's split inside the team.",
       "The textbook slope (.0347 at a margin sd of 11.5) overstates it, since schedules pair strong teams with strong teams and win odds flatten at the ends.",
       "In the FV test, VORX, WAA, career VORX and 5/4/3 VORX all fail.",
-      "It is the same value over replacement as NBA VORX, on the college scale. It was called WAR here before."
+      "It is the same value over replacement as NBA VORX, on the college scale. It was called WAR here before.",
+      "Since Nov 28 2026 the replacement line is set by position from the 9th to 12th men of the last three seasons: guards -1.95, forwards -1.22, and centers -0.74."
      ],
      "where": "CBB VORX/XPM leaders, stats, portal, returning",
      "sports": [
@@ -1005,7 +1020,10 @@
      "short": "Hollinger's single-game value.",
      "body": [
       "PTS + .4 FGM - .7 FGA - .4 (FTA - FTM) + .7 ORB + .3 DRB + STL + .7 AST + .7 BLK - .4 PF - TOV.",
-      "Every FV and xXPM test failed (a game, a 40, best game, 20+ games)."
+      "Every FV and xXPM test failed (a game, a 40, best game, 20+ games).",
+      "Held out a season at a time over 2016-17 to 2025-26, the sum of a team's Game Scores explains .582 of its margin in that game, compared to .580 for a count built on game BPM and .386 for points alone.",
+      "A player's Game Score in his odd games matches his even games at r = .869, compared to .746 for the game BPM count and .683 for game BPM itself.",
+      "The game BPM count, the VORX formula on one game, was tried as the top performers number on Dec 17 2026 and it didn't beat Game Score (t = 0.17, 5/10 seasons), so the tab stays on Game Score."
      ],
      "where": "CBB top performers",
      "sports": [
@@ -1018,7 +1036,8 @@
      "body": [
       "xXPM up = live xXPM - preseason xXPM (minutes-blended). The tab also shows XPM over x, minutes, usage and FV gains.",
       "The last season view puts second-years against their freshman line (VORX, XPM, minutes and usage gains).",
-      "In the FV tests, VORX gain, minutes gain, usage gain and BPM × (1 - minutes share) all fail. Low-minute BPM passes the folds, but not at the top of the board."
+      "In the FV tests, VORX gain, minutes gain, usage gain and BPM × (1 - minutes share) all fail. Low-minute BPM passes the folds, but not at the top of the board.",
+      "Since Nov 27 2026 the tab ranks on XPM over x, his XPM to date minus the preseason xXPM, and xXPM up is a column beside it."
      ],
      "where": "CBB standouts tab",
      "sports": [
@@ -1031,7 +1050,8 @@
      "body": [
       "Ret Min% is the share of last season's minutes still on the roster (Barttorvik ids). In VORX is the VORX of incoming transfers.",
       "Talent is the mean FV of the top 8. xNBA is the sum of NBA%. TvE is talent rank minus ARK rank.",
-      "In the FV tests, vacated minutes (opportunity), returning teammates' VORX and teammates' recruiting fail. The last two pass for xXPM."
+      "In the FV tests, vacated minutes (opportunity), returning teammates' VORX and teammates' recruiting fail. The last two pass for xXPM.",
+      "The returning tab ranks by Ret+In VORX, last season's VORX from the players on this roster, returners and incoming transfers together. From that one column next season's adjusted net rating reads R² .706, a season held out at a time from 2008-09 to 2025-26, against .647 on Ret VORX, .276 on Net, and .027 on Ret Min%. On the change in rating from one season to the next Net reads .217 and Ret Min% .064."
      ],
      "where": "CBB returning, team talent",
      "sports": [
@@ -1056,7 +1076,7 @@
       "5v5 on-ice xG against teammates, PP xG / 5, PK / 4, finishing (goals - ixG), penalties, and a share of the team's leftover xG.",
       "Goalies get GSAx at full credit. It sums to team goal differential (R² .991).",
       "Replacement is the level of players outside each team's top 13 F, 7 D and 2 G.",
-      "Against the public numbers on the same page, a season's WAR on its own ice time explains .963 of the team's goal differential that season, compared to .664 for points a 60 and .641 for goals a 60, which is the job of a descriptive number. On next season's ice time over 17 season pairs it is the other way, as skater WAR explains .388 of next season's goal differential and points a 60 explain .416, since points carry over and a season's finishing and on-ice results do less, and that is the job of pWAR, which reads .474 on the same test."
+      "Against the public numbers on the same page, a season's WAR on its own ice time explains .963 of the team's goal differential that season, compared to .664 for points a 60 and .641 for goals a 60, which is the job of a descriptive number. On next season's ice time over 17 season pairs it is the other way, as skater WAR explains .388 of next season's goal differential and points a 60 explain .416, since points carry over and a season's finishing and on-ice results do less, and that is the job of pWAR, which reads .487 on the same test."
      ],
      "where": "NHL WAR leaders, rookies",
      "sports": [
@@ -1073,7 +1093,10 @@
       "Error on next season's WAR fell for forwards (t = -13.9), defencemen (t = -10.0) and goalies (t = -9.9), 16 of 16 seasons. Goalie pWAR had sat at about a quarter of the next season's goalie WAR.",
       "5 on 5 on-ice and individual xG read MoneyPuck's flurry, score and venue adjusted columns. WAR keeps raw xG.",
       "Next-season team GD R² goes from .384 to .387 (t = 2.88, 13 of 17 pairs). With the weights refit, held out it goes from .373 to .376, walk-forward t = 3.59.",
-      "PP on-ice xG at a weight of .2 fails (t = 1.19 worse), and score and venue alone is flat (t = .32)."
+      "PP on-ice xG at a weight of .2 fails (t = 1.19 worse), and score and venue alone is flat (t = .32).",
+      "On Dec 17 I added two terms to that fit. Forwards read their 5 on 5 on-ice shot attempt rates for and against, relative to the team with them off the ice, and the error on next season's WAR fell (t = -5.96, 14 of 16 seasons). Defencemen read MoneyPuck's game score a 60 (t = -3.15, 13 of 16).",
+      "With the coefficients fit on the other seasons, a skater's pWAR a 60 reads r .591 against his next season's WAR a 60, compared to .541 for the Marcel WAR, .530 for MoneyPuck's game score and .475 for WAR itself. On next season's teams it reads R² .406, compared to .402 for the raw HPM and .364 for the Marcel WAR, so pWAR is now the predictive number for a player and for a team.",
+      "Goalies are the exception. A goalie's pWAR reads r .151 against his next season, and the Marcel WAR reads .195. A long window, a split by shot danger, the other goalies on his team, and a split by strength state all missed the gate."
      ],
      "where": "NHL WAR leaders, backup watch, rookies; hockey prospect outcome (skaters)",
      "sports": [
@@ -1218,7 +1241,11 @@
       "Tier lift: +0.5 × the share of last year's rounds at S/A-tier events, since low-tier pools link to the top through few maps.",
       "Opponents are credited ×1.0, with a half-life of 180 days and 25 rounds of shrink. Held out R² is .131, compared to .120 before and .108 for K-D.",
       "Map offsets: each player's decayed residual on each map, shrunk 1,000 rounds toward 0, is added to his RWA on that map.",
-      "Held Jul 2025 to Oct 2026, next-month map error goes from .027816 to .027691, t by month 7.0, 15 of 16 months."
+      "Held Jul 2025 to Oct 2026, next-month map error goes from .027816 to .027691, t by month 7.0, 15 of 16 months.",
+      "On Dec 17 2026 I tested whether pro CS2 should have its own descriptive rating on the form of the ESEA ARK Rating, which is the stat line plus half the team's round share over .500, with no opponent term. Each month's maps were cut in two, and the values from one half were asked to describe the other half's maps (31,169 held maps, Jul 2025 to Oct 2026). Season RWA read an R² of .113 and the ARK form read .044 (t = -12.91 by month), so season RWA stays the descriptive rate on the pro board, where players of every tier sit in one list.",
+      "The ARK form did follow a team's own year more closely. The rounds-weighted mean of a team's players against the team's round share that year read r .936, compared to .565 for season RWA (857 team-years with 30+ maps), which is the same split the ESEA pages are built on, with ARK Rating for one team's box scores and tables and RWA for comparing players across levels.",
+      "Season RWA credits each map with the opposing five's rating, which is built on every map since 2024. Solving the opponents inside the window instead read .100 on the same held-out half (t = -3.85), so the opponent term was left as it is.",
+      "The player board shows season RWA as sRWA beside RAR, which is the same rate times the rounds he played."
      ],
      "where": "Counter-Strike players, prospects, player model",
      "sports": [
@@ -1326,7 +1353,13 @@
      "term": "SPW+ / RPW+ / xHold / xBreak",
      "short": "Serve and return points won over an average top-100 player, opponent-adjusted.",
      "body": [
-      "Both are in percentage points on hard court. xHold and xBreak are games held or broken against an average top-100 opponent, through the game chain."
+      "SPW+ and RPW+ are the two sides of PA. The serve side is the serve points he won over what an average player wins against the same returners, a 100 serve points, and the return side is the same on return.",
+      "Each match is weighted by recency with a half-life of a year, each side is shrunk by 150 points, and both are shown over the average top-100 player.",
+      "xHold and xBreak are games held or broken against an average top-100 opponent on a hard court, from SPW+ and RPW+ through the game chain.",
+      "Before Dec 17 2026 the four columns read the serve and return ratings from the Kalman filter. On next season's serve points in tour matches the PA sides had a log loss a point of .6629, compared to .6634 for the ratings (t = -20.2, better in 15/15 seasons).",
+      "Their next-season r is .91 on serve and .88 on return, compared to .76 and .70 for the ratings.",
+      "rSPW+ and rRPW+ are the same two sides over the last 52 weeks only. On the held-out half of the same season's matches they had a log loss a point of .6629, compared to .6639 for raw SPW and RPW (t = -20.6).",
+      "The ratings still set the strength of each opponent."
      ],
      "where": "Tennis serve + return tabs",
      "sports": [
@@ -1340,7 +1373,9 @@
       "In each match PA is his serve points won minus what an average server wins against that returner's rating, plus his return points won minus what an average returner wins against that server's rating.",
       "rPA is the last 52 weeks, 100 × PA / (points + 300). pPA is the same count with a half-life of 365 days, and it is the points term in ARK. Both are shown against the mean of the ARK top 100.",
       "On the held-out half of the same season's matches pPA describes results better than every other metric I scored (R² .141, against .137 for ARK, .131 for Elo and .098 for WAR).",
-      "Shrinking rPA by 300 points moved that R² from .128 to .135, 15 of 15 seasons, and its next-season r from .72 to .83."
+      "Shrinking rPA by 300 points moved that R² from .128 to .135, 15 of 15 seasons, and its next-season r from .72 to .83.",
+      "PA splits into a serve side and a return side, which are the SPW+ and RPW+ columns (rSPW+ and rRPW+ over the last 52 weeks).",
+      "I also split rPA by surface, shrunk toward his own rate on every surface by 300 points. On the held-out half of matches on that surface its R² was .122, compared to .135 for rPA (t = +7.7), so there is no PA by surface."
      ],
      "where": "Tennis ARK Ranking, tennis stats",
      "sports": [
@@ -1395,7 +1430,8 @@
       "Defenders are left out, since the public plays carry no tackles or snaps and splash credits had no split-half reliability.",
       "In the game model, the starter's adjusted season value scored the same as raw season EPA (t = +0.5), so the QB charge stays.",
       "pSV/60 is SV per 60 plays over three seasons weighted 1, .7, .5, shrunk to the QB mean with 650 plays.",
-      "Next-season wMSE goes from .0258 raw to .0159 (t = -11.7, 10 of 10 seasons 2016-25)."
+      "Next-season wMSE goes from .0258 raw to .0159 (t = -11.7, 10 of 10 seasons 2016-25).",
+      "Running backs have their own pSV/60 on the skill players tab. It is the quarterback form on his runs alone, points over replacement a 60 carries over this season and the two before, shrunk to the RB mean with 300 carries. Held out on 849 pairs of seasons from 2016 to 2025, it predicts next season's rushing rate with a weighted squared error of .0134 against .0241 for this season's rate alone, better in 10 of 10 seasons. It counts runs only because targets are complete in the play-by-play only from 2025, and receivers and tight ends wait on that too."
      ],
      "where": "CFB QB SV + skill players tabs",
      "sports": [
@@ -1422,9 +1458,12 @@
      "short": "SV (season value) is this season's goals over replacement a 90, from this season alone. SVAR = SV × 90s, the season total in goals. It is shown next to GAR, and the models keep GAR.",
      "body": [
       "It uses GAR's weights on this season's inputs only: on-pitch xG for and against, on minus off, npxG, xGBuildup, and an xG plus-minus over this season's spells alone (GAR's spans three seasons). The xG part is scaled ×0.943 so a side's players add up to its xG difference (R² 0.97).",
-      "Finishing (goals minus npxG) and keepers' goals saved against xG faced are shrunk toward the league average by min / (min + k), with k 40,000 minutes for saves and 6,000 for finishing, from split-half reliability within a season (odd against even matches: r 0.045 for saves and 0.120 for finishing, with no player prior). A side's players then add up to its goal difference with R² 0.890 over 1170 team-seasons 2014-2026 (GAR on the same seasons 0.879).",
+      "Finishing (goals minus npxG) and keepers' goals saved on shots on target are shrunk toward the league average by min / (min + k), with k 8,000 minutes for saves and 6,000 for finishing, from split-half reliability within a season (odd against even matches: r 0.102 for saves and 0.120 for finishing, with no player prior). A side's players then add up to its goal difference with R² 0.902 over 1170 team-seasons 2014-2026 (GAR on the same seasons 0.879).",
       "Replacement is the xG part of the bottom-three sides' regulars, less sides that collapsed (GK -0.123, D -0.075, M -0.036, F -0.004 a 90), with finishing and saves at league average. League strength is ×0.058 a goal of club rating.",
-      "Weights fit on the same season (team goal difference, or first half to second half) could not split a side's xG between its players. The team totals are the same either way, so GAR's split is kept."
+      "Weights fit on the same season (team goal difference, or first half to second half) could not split a side's xG between its players. The team totals are the same either way, so GAR's split is kept.",
+      "Since December 17 2026 a keeper's saves are read on shots on target only. Each shot on target carries the chance that an on-target shot of its xG and situation is a goal, from one league curve, and goals saved is that chance less the goal, so a shot that missed or was blocked no longer counts for the keeper or against him.",
+      "On odd against even matches of a keeper's season the on-target measure repeats at r .102, compared to .064 for every shot faced, so its k is 8,000 minutes. It explained the half it had not seen better in 10/12 seasons (t = 3.33).",
+      "The same split of SV into an attack part and a defence part was tried against GAR's Off and Def on the club's goals for and against. The attack part read R² .902 compared to .836, and the defence part read .736 compared to .806 (.798 once the saves were read on shots on target), so the board keeps GAR's Off and Def."
      ],
      "where": "soccer SVAR leaders, rookies, all-time players, transactions; conviction awards (Ballon d'Or pool by SVAR)",
      "sports": [
@@ -1468,7 +1507,9 @@
       "KO+ is the expected points of the receiving team's start against the mean kickoff from the same line that season, with onside kicks left out, so the NFL's 2024 kickoff rules have their own baseline.",
       "Punts are scored the same way against punts from the same line in 3-yard bins. Pin is the points over expected on punts from the opponent's 50 and in, Dist is punts from beyond the 50, and Leg is gross yards over expected a punt.",
       "Adj is the rank. Each part is shrunk as total / (n + k), where k is the number of kicks at which half the observed rate is kept, and Adj is the shrunk rates times his attempts. One season of field goals over expected barely repeats (year-to-year r of -.02 in the NFL and .10 in college), so field goals are shrunk over a kicker's whole window.",
-      "A punter's Adj is .93 × his shrunk points over expected plus .0092 × his shrunk gross yards over expected a punt in the NFL, the mix that best predicted next season's points over expected a punt. Held out by season that is r .31 in the NFL, where gross yards added nothing, and r .24 against .19 for points alone in college, so the leg carries weight there."
+      "A punter's Adj is .93 × his shrunk points over expected plus .0092 × his shrunk gross yards over expected a punt in the NFL, the mix that best predicted next season's points over expected a punt. Held out by season that is r .31 in the NFL, where gross yards added nothing, and r .24 against .19 for points alone in college, so the leg carries weight there.",
+      "I tested a three-season rate for NFL kickers and punters (seasons at 1 / .7 / .5, shrunk to zero) against the one-season shrink on next season's points over expected a play. It did not pass (t = -1.04, 6 of 9 seasons).",
+      "For punters the one-season shrink beat calling every punter average (t = -3.63). For kickers it did not (t = -1.15), and the year-to-year r of a kicker's points over expected a kick was .113."
      ],
      "where": "special teams tab on NFL and CFB pages",
      "sports": [
@@ -1887,9 +1928,26 @@
       "minus .008 a year over age 29. Held out, next-season team GD R² goes from .634 to .650, 11 of 11 pairs,",
       "and r with next season's SV a 90 from .690 to .718. It is the most predictive soccer metric on players.",
       "1Y / 3Y count the two seasons before twice over, as GAR and as SVAR, pooled a 90 and shrunk with 900 minutes.",
-      "With SVAR in, the GAR prior's weight falls to about zero. Held out, 1Y RMSE goes from 1.310 to 1.305 (t = -2.6, Nov 27 2026)."
+      "With SVAR in, the GAR prior's weight falls to about zero. Held out, 1Y RMSE goes from 1.310 to 1.305 (t = -2.6, Nov 27 2026).",
+      "Two more terms failed on December 17 2026. A memory of a keeper's saves on target over his earlier seasons read t = -1.30 on next season's SV a 90 and -0.04 on the time split, and a discount on seasons he played at another club made the held-out error worse (t = 5.00)."
      ],
      "where": "Soccer SVAR leaders, depth chart, next up, backup watch xGap",
+     "sports": [
+      "Soccer"
+     ]
+    },
+    {
+     "term": "1Y / 3Y GAR (soccer)",
+     "short": "1Y is a player's projected GAR next season if he plays in the big five, and 3Y is his projected GAR over the next three seasons, with a season out of the big five counted as zero.",
+     "body": [
+      "Both read his GAR so far this season at full-season pace, his minutes at the same pace, his GAR a 90 over the two seasons before shrunk to zero with 900 minutes, his SVAR over those two seasons shrunk the same way, his age against 26, and his position, with the age terms read by position.",
+      "The weights are fit at a quarter, a half, three quarters, and the end of a season, so an early projection leans on the two seasons before and a late one leans on this season.",
+      "Leaving one season out, the 1Y error at the end of a season is 1.31 goals on 15,078 player seasons, compared to 1.35 for this season's GAR with its own regression to the mean and 1.45 for this season's GAR carried flat (t = -10.27, and it was ahead in 9 seasons).",
+      "The 3Y error is 3.49 goals, compared to 3.67 and 4.40 (t = -10.12).",
+      "The P20 and P80 beside each one are the projection plus the 20th and 80th percentile of the held-out misses at that size of projection and that share of the season.",
+      "They are projections of GAR, the three-season number. Next season's rate is p/90, which is on the SV scale."
+     ],
+     "where": "Soccer SVAR leaders (1Y, 1Y P20 to P80, 3Y), the overall board, and player cards",
      "sports": [
       "Soccer"
      ]
@@ -1902,10 +1960,11 @@
       "season n+1 minutes, on n+1 results, and a player's value against his next season. Tennis and CS2 use held-out matches and maps.",
       "The NBA is described by rXPM (.999) and predicted by pXPM (.657). The NFL is described by XV (.604) and predicted by pXP/60 within position, AV for teams (.317).",
       "CFB is described by XV (.689) and predicted by cWAR (.256, tie XV). CBB is described by VORX on rXPM and predicted by pXPM in board form.",
-      "The NHL is described by WAR (.978) and predicted by pWAR for teams (.387), Marcel WAR for a player (r .446). Soccer is described by SVAR (.894)",
+      "The NHL is described by WAR (.978) and predicted by pWAR (.406 for teams, r .591 for a skater since Dec 17 2026). Soccer is described by SVAR (.894)",
       "and predicted by p/90 (.650, r .718). Tennis is described by PA (.141) and predicted by ARK (.107, tie Elo). CS2 is described by season RWA and predicted by the RWA rating",
       "(next month team R² .124, player r .820), ARK for teams. The public metrics scored were nflverse EPA, PFN impact, Barttorvik PRPG,",
-      "MoneyPuck game score, FotMob rating, Transfermarkt value, official tennis rank, an HLTV 2.0 style rating and the bo3.gg rating. None of them leads."
+      "MoneyPuck game score, FotMob rating, Transfermarkt value, official tennis rank, an HLTV 2.0 style rating and the bo3.gg rating. None of them leads.",
+      "Applying ARKMETRICS lists the pick for every other context, a sport at a time, with the number each one was picked on."
      ],
      "where": "Every ARKBOARD: descriptive tabs lead with the describe pick, predictive tabs with the predict pick",
      "sports": [
@@ -2061,7 +2120,8 @@
       "Split-half r is .81 ATP and .82 WTA (2015 to 2025), and next-season r is .85 ATP and .84 WTA.",
       "ARK adds the points added term, CP × pPA gap / 10 on the match blend. Next-season log loss t = -8.7, 14 of 15 seasons.",
       "rPA is shrunk by 300 points toward 0, which moves held-out describe R² from .128 to .135 (15 of 15). WAR counts Futures and ITF at half,",
-      "and Challenger, qualifying and team events at .85 (next-season R² .083 to .085, t = -7.1). SV keeps every match in full."
+      "and Challenger, qualifying and team events at .85 (next-season R² .083 to .085, t = -7.1). SV keeps every match in full.",
+      "The Hard, Clay, and Grass columns are the same chance on one surface. On next season's matches on that surface the surface's own column had an R² of .112, compared to .107 for ARK over the surface mix (t = -12.3, better in 15/15 seasons)."
      ],
      "where": "Tennis ATP / WTA ARK Ranking",
      "sports": [
@@ -2174,11 +2234,28 @@
      ]
     },
     {
+     "term": "WAB (CFB)",
+     "short": "Wins above bubble is a team's record measured against its schedule, from this season's results alone.",
+     "body": [
+      "For every finished game a team gets 1 for a win or 0 for a loss, minus the chance a bubble team would have won that game, and WAB is the sum over the season. The bubble team is the 12th-best FBS team, the last one into a 12-team playoff, and its chance comes from a normal curve with a 15-point standard deviation and 2.5 points of home field.",
+      "The rating behind it is season only. It is a ridge SRS on this season's margins, capped at 35 points, with no preseason prior and nothing carried from last season, so WAB is descriptive where the ARK Ranking is predictive.",
+      "The test asks which one number reads the committee's ranking best. Each candidate is a one-input ranking model fit on the 2017-21 CFP releases and scored on the final release of 2022-25. The log likelihood a release is -55.2 for WAB, -70.9 for the season's SRS alone, -76.0 for losses, -77.0 for win %, and -80.0 for the game model's rating, and WAB was ahead of the SRS in 4 of 4 seasons.",
+      "WAB built on the game model's rating instead reads -60.5, so the season-only form is the one the table shows. Odd games against even games of the same team, WAB repeats at r .60.",
+      "The committee model in CFP odds keeps its own WAB input and is unchanged."
+     ],
+     "where": "CFB ARK Ranking table, beside the record",
+     "sports": [
+      "CFB"
+     ]
+    },
+    {
      "term": "NCAA tournament odds",
      "short": "Committee and bracket sims for bids, seeds and rounds.",
      "body": [
       "The committee is fit on the 2015-26 fields from rating and wins above bubble (the 45th team), and gets 91% of at-large picks.",
-      "The conference tournaments and the bracket are played out with the game model."
+      "The conference tournaments and the bracket are played out with the game model.",
+      "Wins above bubble is also shown beside the rating on the ARK Ranking, as what a team has done so far, with Quadrant 1 wins on the tournament odds table.",
+      "Held out a season at a time, wins above bubble alone picks the at-large field at a log loss of .056, compared to .104 for the rating alone (t = -11.88), and the two together read .0549."
      ],
      "where": "CBB tournament odds tab",
      "sports": [

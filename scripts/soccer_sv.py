@@ -5,6 +5,8 @@ SV, conviction rests on them). data/soccer_sv_fit.json; sv / svar on every row o
 
     python3 scripts/soccer_sv.py --fit      # fit on every finished big-five season, write the fit, refill the files
     python3 scripts/soccer_sv.py --inject   # refill sv / svar in the season files from the cached rows
+    python3 scripts/soccer_sv.py --gkt      # keepers on shots on target: fit the curve, fill the frozen rows' side file,
+                                            # refill the finished seasons (needs the Understat match cache)
     (the live run: scripts/soccer_players.py write() calls attach() for each season it writes)
 
 What GAR leans on that SV drops: GAR's xG plus-minus is a three-season ridge (S-2..S) and its display rates (p/90,
@@ -18,6 +20,13 @@ What GAR leans on that SV drops: GAR's xG plus-minus is a three-season ridge (S-
   faced, each shrunk toward the league average by min / (min + k) (Noah, Nov 23 2026). k from split-half reliability
   within a season (odd vs even matches, scripts/soccer_sv_shrink_research.py): saves r .045 -> k 40,000 minutes,
   finishing r .12 -> k 6,000. No player's other season enters.
+- keepers' saves are read on shots on target only (Dec 17 2026, scripts/research/arkmetrics_dec17/soccer/d2_keepers.py):
+  each non-penalty shot Understat marks Goal or SavedShot carries the chance that an on-target shot of its xG and
+  situation is a goal (one league curve, `sot` in the fit, fit on the finished seasons), and goals saved = the sum of
+  chance less goal, so missed and blocked shots no longer count for or against the keeper. Split-half r .064 to .102,
+  its k 8,000 minutes (`kGkT`; odd half to even half variance explained .002 to .011, t 3.33, 10 of 12 seasons), and
+  the club goal difference R2 of SVAR .890 to .902. A row carries it as `gkt` (soccer_players.parse_match); the frozen
+  rows of finished seasons take it from scripts/data/soccer_gkt.json (`--gkt`) until the next soccer_players.py --fit.
 - league strength as GAR (one scale across the big five; a league constant), its scale re-measured on SV;
   replacement = the xG part of the regulars on each finished league-season's bottom three sides, finishing and saves
   at the league average (bottom-three sides are picked by goal difference, so their finishing and saves are
@@ -84,6 +93,23 @@ def face_k(F=None):
         return 0, 0
 
 
+GKT_FILE = os.path.join(HERE, 'data', 'soccer_gkt.json')
+_GKT = []
+
+
+def gkt_of(r):
+    """a keeper row's goals saved on shots on target: on the row (rows built since Dec 17 2026), else the side file
+    of the frozen rows; None when neither has it"""
+    if 'gkt' in r:
+        return r['gkt']
+    if not _GKT:
+        try:
+            _GKT.append(json.load(open(GKT_FILE))['rows'])
+        except (OSError, ValueError, KeyError):
+            _GKT.append({})
+    return _GKT[0].get(f"{r['lg']}|{r['S']}|{r['tid']}|{r['p']}")
+
+
 def sv_rows(rows, shrink, F=None):
     """a copy of the rows with the season-only plus-minus in orp / drp, rates at `shrink`; fin (goals less npxG a 90)
     and gk0 (keeper goals saved vs xG faced a 90) relative to the league-season (gk0: its keepers), each shrunk toward
@@ -99,10 +125,21 @@ def sv_rows(rows, shrink, F=None):
         fm = sum(r['g'] - r['x'] + r['pen'] for r in g) / tot * 90
         ks = [r for r in g if r['pos'] == 'GK']
         km = sum(r['gks'] for r in ks) / max(1, sum(r['min'] for r in ks)) * 90
+        # on shots on target where the fit has the curve and every keeper of the league-season has the input
+        kt = (F or {}).get('kGkT') if (F or {}).get('sot') else None
+        gt = {id(r): gkt_of(r) for r in ks} if kt else {}
+        ont = bool(kt) and bool(ks) and all(v is not None for v in gt.values())
+        if ont:
+            km = sum(gt.values()) / max(1, sum(r['min'] for r in ks)) * 90
         for r in g:
             m = max(r['min'], 1)
             r['fin'] = ((r['g'] - r['x'] + r['pen']) / (m / 90) - fm) * m / (m + kf)
-            r['gk0'] = (r['gks'] / (m / 90) - km) * m / (m + kg) if r['pos'] == 'GK' else 0.0
+            if r['pos'] != 'GK':
+                r['gk0'] = 0.0
+            elif ont:
+                r['gk0'] = (gt[id(r)] / (m / 90) - km) * m / (m + kt)
+            else:
+                r['gk0'] = (r['gks'] / (m / 90) - km) * m / (m + kg)
     return rs
 
 
@@ -137,6 +174,8 @@ def fit():
     kg, kf = face_k()
     F = {'feats': feats, 'w': {f_: G['w'][f_] for f_ in feats}, 'scale': 1.0, 'shrink': G['shrink'], 'rapmLam': RAPM_LAM,
          'kGk': kg, 'kFin': kf}
+    old = _fit() or {}                                            # the on-target keeper curve and its k stay (--gkt refits them)
+    F.update({k: old[k] for k in ('sot', 'kGkT', 'gktSplitHalfR') if k in old})
     segs = {S: P.segments(S) for S in seasons + [S1]}
     season_rapm(done, segs, seasons, RAPM_LAM)
     rs = sv_rows(done, F['shrink'], F)
@@ -227,8 +266,94 @@ def inject(seasons=None):
         print(S, sum(1 for o in d['players'] if 'sv' in o), 'of', len(d['players']), flush=True)
 
 
+def gkt_fit():
+    """--gkt: the on-target curve on every finished season's shots, k from the split-half test
+    (research/soccer_sv_shrink.json 'gkt', written by scripts/research/arkmetrics_dec17/soccer/d2_keepers.py), the
+    frozen keeper rows' goals saved on target into GKT_FILE, the fit's club goal difference R2 read again, and the
+    finished seasons' files refilled. The season in progress is left to the live run (parse_match fills its rows)."""
+    S1 = D.current_season()
+    R = json.load(open(SHRINK_FILE))['gkt']
+    X, y = [], []
+    ms = defaultdict(list)
+    for S in range(P.FIRST, S1):
+        for lg in D.BIG5:
+            d = D.us_league(lg, S)
+            for mt in (d or {}).get('matches', []):
+                if not mt['res']:
+                    continue
+                m = D.us_match(mt['id'])
+                if not m:
+                    continue
+                ms[(lg, S)].append((mt, m))
+                for s_ in 'ha':
+                    for x in m['sh'].get(s_, []):
+                        if x[4] != 'Penalty' and x[3] in ('Goal', 'SavedShot'):
+                            xg = min(max(P.f(x[1]), .005), .98)
+                            X.append([1.0, np.log(xg / (1 - xg))] + [float(x[4] == k) for k in P.SOT_SIT[1:]]); y.append(float(x[3] == 'Goal'))
+    X, y = np.array(X), np.array(y)
+    b = np.zeros(X.shape[1])
+    for _ in range(25):
+        p = 1 / (1 + np.exp(-X @ b)); w = p * (1 - p)
+        b += np.linalg.solve(X.T @ (X * w[:, None]) + 1e-6 * np.eye(len(b)), X.T @ (y - p))
+    F = json.load(open(FIT))
+    F['sot'] = {'b': [round(float(v), 4) for v in b], 'sit': list(P.SOT_SIT), 'n': len(y), 'seasons': [P.FIRST, S1 - 1]}
+    F['kGkT'] = R['k']; F['gktSplitHalfR'] = R['splitHalfR']
+    json.dump(F, open(FIT, 'w'), indent=1, allow_nan=False)
+    _FIT[:] = [F]; P._SOT[:] = [F['sot']['b']]
+    tot = defaultdict(float)
+    for (lg, S), mm in ms.items():                       # clubs as build_rows files them (unswap)
+        parsed = []
+        for mt, m in mm:
+            rm = P.parse_match(m, lg, S, mt['id'])
+            for r in rm:
+                r['_tid'], r['opp'] = P.side_team(mt, r)
+            parsed.append(rm)
+        P.unswap(parsed)
+        for rm in parsed:
+            for r in rm:
+                if r['pos'] == 'GK':
+                    tot[f"{lg}|{S}|{r['_tid']}|{r['p']}"] += r['gkt']
+    rows = [r for r in D.load(P.ROWS) if r['S'] < S1]
+    side = {}
+    for r in rows:
+        if r['pos'] == 'GK':
+            k = f"{r['lg']}|{r['S']}|{r['tid']}|{r['p']}"
+            if k in tot:
+                side[k] = round(tot[k], 4)
+            elif r.get('gks'):
+                raise SystemExit(f'no on-target total for keeper row {k}')
+            else:
+                side[k] = 0.0
+    json.dump({'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'rows': side}, open(GKT_FILE, 'w'),
+              separators=(',', ':'), allow_nan=False)
+    _GKT[:] = [side]
+    # the club goal difference R2 with the keeper term as it now stands
+    rs = sv_rows(rows, F['shrink'], F)
+    ts = P.team_seasons(P.FIRST, S1 - 1)
+    agg = defaultdict(float)
+    for r in rs:
+        k = (r['lg'], r['S'], r['tid'])
+        if k in ts:
+            agg[k] += r['min'] / (90 * ts[k]['mp']) * value(r, F)
+    kk = sorted(agg)
+    a = np.array([agg[k] for k in kk]); g = np.array([ts[k]['gd'] / ts[k]['mp'] for k in kk])
+    grp = defaultdict(list)
+    for i, k in enumerate(kk):
+        grp[(k[0], k[1])].append(i)
+    for ix in grp.values():
+        a[ix] -= a[ix].mean(); g[ix] -= g[ix].mean()
+    r2 = lambda y_, p_: round(1 - float(np.mean((y_ - p_) ** 2)) / float(np.mean(y_ ** 2)), 3)
+    F['r2Gd'] = r2(g, a)
+    F['r2GdBySeason'] = {str(S): r2(g[[i for i, k in enumerate(kk) if k[1] == S]], a[[i for i, k in enumerate(kk) if k[1] == S]]) for S in sorted({k[1] for k in kk})}
+    json.dump(F, open(FIT, 'w'), indent=1, allow_nan=False)
+    print('on-target curve', F['sot']['b'], 'k', F['kGkT'], 'keeper rows', len(side), 'r2Gd', F['r2Gd'], flush=True)
+    inject(seasons=set(range(P.FIRST, S1)))
+
+
 if __name__ == '__main__':
-    if '--fit' in sys.argv:
+    if '--gkt' in sys.argv:
+        gkt_fit()
+    elif '--fit' in sys.argv:
         fit()
         inject()
     elif '--inject' in sys.argv:

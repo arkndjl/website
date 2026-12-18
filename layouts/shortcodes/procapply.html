@@ -1,0 +1,62 @@
+{{- /* Process > Applying ARKMETRICS: which metric leads in which context. data/arkmetrics.json is written by
+       scripts/arkmetrics.py from research/arkmetrics.json; every number is read from its fit or research file there and
+       nothing is typed here. tab="all sports" draws the two all-sports tables (a context a row, a sport a column); a
+       sport's tab draws its descriptive and predictive rows with the held-out number and its boards by context.
+       {{< procapply tab="nba metrics" >}} */ -}}
+{{- $tab := .Get "tab" -}}
+{{- $d := site.Data.arkmetrics -}}
+{{- $btns := `<span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>` | safeHTML -}}
+{{- $kind := dict "D" "descriptive" "P" "predictive" "D P" "both" -}}
+<div class="desk libgrid proc apply" data-tab="{{ $tab }}">
+{{- if eq $tab $d.all }}
+{{- range $k := slice "D" "P" }}
+<div class="win proc__wide">
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-process"/></svg>{{ if eq $k "D" }}describe.exe{{ else }}predict.exe{{ end }}<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
+  <div class="libfv__wrap"><table class="libfv apply__all">
+    <thead><tr><th>context</th>{{ range $d.cols }}<th><a href="#{{ .tab | urlize }}">{{ .sport }}</a></th>{{ end }}</tr></thead>
+    <tbody>
+    {{- range index $d.matrix $k }}
+    <tr><th title="{{ .n }}">{{ .t }}</th>{{ range $c := .cells }}<td>{{ if $c }}{{ if eq $c.p "none" }}<span class="apply__none">none</span>{{ else }}{{ with $c.g }}<a href="#{{ . }}">{{ $c.p }}</a>{{ else }}{{ $c.p }}{{ end }}{{ end }}{{ else }}<span class="apply__none">—</span>{{ end }}</td>{{ end }}</tr>
+    {{- end }}
+    </tbody>
+  </table></div>
+  <div class="win__status"><span>{{ index $kind $k }}</span><span>{{ $d.asof }}</span></div>
+</div>
+{{- end }}
+{{- else }}
+{{- range where $d.sports "tab" $tab }}
+{{- $s := . }}
+{{- range $k := slice "D" "P" }}
+<div class="win proc__wide">
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-process"/></svg>{{ $s.sport | lower }}_{{ if eq $k "D" }}describe{{ else }}predict{{ end }}.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
+  <div class="libfv__wrap"><table class="libfv apply__tbl">
+    <thead><tr><th>context</th><th title="the metric a board, a card, or a post leads with in this context">metric</th><th title="what sits beside it">beside it</th><th title="what the metric was scored on">test</th><th title="the metric's number on that test, read from its file">held out</th><th title="the tabs in this context">boards</th></tr></thead>
+    <tbody>
+    {{- range $r := index $s $k }}
+    <tr><th title="{{ $r.n }}">{{ $r.t }}</th>
+      <td class="apply__m">{{ if eq $r.pick "none" }}<span class="apply__none">none</span>{{ else }}{{ with $r.g }}<a href="#{{ . }}">{{ $r.pick }}</a>{{ else }}{{ $r.pick }}{{ end }}{{ end }}</td>
+      <td>{{ delimit ($r.also | default slice) ", " }}</td>
+      <td>{{ $r.test }}</td>
+      <td class="apply__v">{{ with $r.v }}{{ . }} <i>{{ $r.u }}</i>{{ end }}</td>
+      <td>{{ range $i, $w := $r.where }}{{ if $i }}, {{ end }}{{ with $w.href }}<a href="{{ . | relURL }}">{{ $w.t }}</a>{{ else }}{{ $w.t }}{{ end }}{{ end }}</td></tr>
+    {{- end }}
+    </tbody>
+  </table></div>
+  <div class="win__status"><span>{{ index $kind $k }}</span><span>{{ $d.asof }}</span></div>
+</div>
+{{- end }}
+<div class="win proc__wide">
+  <div class="win__title"><span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-process"/></svg>{{ $s.sport | lower }}_boards.exe<span class="win__cursor" aria-hidden="true">_</span></span>{{ $btns }}</div>
+  <div class="libfv__wrap"><table class="libfv apply__tbl">
+    <thead><tr><th>board</th><th title="descriptive: what has happened. predictive: what comes next">context</th><th title="the column the tab opens ranked by">sorted by</th><th title="the first columns after the name, and the first on the card">leads with</th></tr></thead>
+    <tbody>
+    {{- range $b := $s.boards }}
+    <tr><th>{{ with $b.href }}<a href="{{ . | relURL }}">{{ $b.t }}</a>{{ else }}{{ $b.t }}{{ end }}</th><td>{{ index $kind $b.k }}</td><td>{{ $b.sort }}</td><td>{{ $b.lead }}</td></tr>
+    {{- end }}
+    </tbody>
+  </table></div>
+  <div class="win__status"><span>{{ len $s.boards }} boards</span><span>{{ $d.asof }}</span></div>
+</div>
+{{- end }}
+{{- end }}
+</div>

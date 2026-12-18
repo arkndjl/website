@@ -94,7 +94,7 @@ def pack(sport, book, M, seasons, cur, pair, dflt, qual, flt, asof):
 
 # ---------- NBA ----------
 def nba():
-    M = [m('xpm', 'XPM', 'expected plus-minus, a 100 possessions', 1, 'xpm'), m('sxpm', 'pXPM', 'projected XPM next season', 1, 'xpm', 1),
+    M = [m('xpm', 'XPM', 'Cross Plus-Minus, points a 100 possessions over an average player', 1, 'xpm'), m('sxpm', 'pXPM', 'projected XPM next season', 1, 'xpm', 1),
          m('oxpm', 'O-XPM', 'offensive XPM', 1, 'xpm'), m('soxpm', 'pO-XPM', 'projected offensive XPM', 1, 'xpm', 1),
          m('dxpm', 'D-XPM', 'defensive XPM', 1, 'xpm'), m('sdxpm', 'pD-XPM', 'projected defensive XPM', 1, 'xpm', 1),
          m('vorx', 'VORX', 'wins over replacement on XPM', 1), m('bpm', 'BPM', 'box plus-minus', 1, 'xpm'), m('dpm', 'DPM', 'daily plus-minus', 1, 'xpm'),
@@ -140,8 +140,10 @@ def nhl():
 
 # ---------- soccer (big five) ----------
 def soccer():
-    M = [m('gar', 'GAR', 'goals above replacement', 1, 'gar'), m('svar', 'SVAR', 'season value above replacement', 1, 'gar'),
-         m('gar90', 'GAR/90', 'GAR a 90 minutes', 2, 'r90'), m('pg90', 'p/90', 'projected GAR a 90', 2, 'r90', 1), m('sv', 'SV', 'season value a 90', 2, 'r90'),
+    # season value first (SVAR, SV: the descriptive pick), then GAR and the projection (Dec 17 2026)
+    M = [m('svar', 'SVAR', 'season value above replacement', 1, 'gar'), m('sv', 'SV', 'season value a 90', 2, 'r90'),
+         m('gar', 'GAR', 'goals above replacement', 1, 'gar'), m('gar90', 'GAR/90', 'GAR a 90 minutes', 2, 'r90'),
+         m('pg90', 'p/90', "next season's SV a 90", 2, 'r90', 1),
          m('nx90', 'npxG+xA /90', 'non-penalty xG + xA a 90', 2, 'x90'), m('gl', 'G', 'goals', 0, 'gl'), m('xg', 'xG', 'expected goals', 1, 'gl'),
          m('a', 'A', 'assists', 0, 'gl'), m('xa', 'xA', 'expected assists', 1, 'gl'), m('mv', 'TM', 'Transfermarkt value, EUR m', 1, 'mv'),
          m('xmv', 'xMV', 'expected market value, EUR m', 1, 'mv', 1), m('age', 'Age', 'age', 1), m('mp', 'MP', 'matches', 0), m('min', 'Min', 'minutes', 0)]
@@ -157,7 +159,7 @@ def soccer():
                   gar=p.get('gar'), svar=p.get('svar'), gar90=p.get('gar90') if mn >= 90 else None, pg90=p.get('pg90'), sv=p.get('sv') if mn >= 90 else None,
                   nx90=((p.get('npxg') or 0) + (p.get('xa') or 0)) / mn * 90 if mn >= 90 and p.get('npxg') is not None else None,
                   gl=p.get('g'), xg=p.get('xg'), a=p.get('a'), xa=p.get('xa'), mv=p.get('mv'), xmv=p.get('xmv'), age=p.get('age'), mp=p.get('mp'), min=p.get('min'))
-    return pack('soccer', B, M, S, cur, {'gar90': 'pg90', 'mv': 'xmv', 'gl': 'xg', 'a': 'xa'}, {'career': ['gar90', 'pg90'], 'scatter': ['age', 'gar90']},
+    return pack('soccer', B, M, S, cur, {'sv': 'pg90', 'gar90': 'pg90', 'mv': 'xmv', 'gl': 'xg', 'a': 'xa'}, {'career': ['sv', 'pg90'], 'scatter': ['age', 'sv']},
                 'qualified: 900 minutes per 38 team matches', [['pos', 'pos'], ['lg', 'league'], ['tm', 'club']], asof)
 
 
@@ -165,8 +167,8 @@ def soccer():
 def nfl():
     M = [m('war', 'WAR', 'wins above replacement, no special teams', 2, 'war'), m('xv', 'XV', 'WAR on the stat-line parts that track winning', 2, 'war'),
          m('av', 'AV', 'approximate value', 1), m('sv', 'SV', 'season value, points over replacement a game', 2),
-         m('svp', 'SV Pts', 'season value, points over replacement, total', 0), m('xp', 'rXP/60', 'points over replacement a 60 snaps', 2, 'xp'),
-         m('pxp', 'pXP/60', 'projected points over replacement a 60 snaps', 2, 'xp', 1), m('age', 'Age', 'age', 1), m('g', 'G', 'games', 0), m('sn', 'Snaps', 'snaps', 0)]
+         m('svp', 'SV Pts', 'season value, points over replacement, total', 0), m('xv60', 'XV/60', 'XV over an average regular a 60 snaps', 2, 'xp'), m('xp', 'rXP/60', 'points over an average regular a 60 snaps', 2, 'xp'),
+         m('pxp', 'pXP/60', 'projected points over an average regular a 60 snaps', 2, 'xp', 1), m('age', 'Age', 'age', 1), m('g', 'G', 'games', 0), m('sn', 'Snaps', 'snaps', 0)]
     B, S = Book(), {}
     src = L('scripts', 'data', 'alltime_src.json.gz')
     for r in src['nflpk']:
@@ -177,9 +179,11 @@ def nfl():
         row = B.add(r['pfr'], r['y'], r['n'], tm=r['t'], pos=GP.get(r['g'], r['g']), sv=r['sv'], svp=r['tot'], g=r['gp'])
         row['q'] = (r['gp'] or 0) >= 8; S[r['y']] = str(r['y'])
     d = L('static', 'data', 'nfl-war.json'); cur = d['season']; S[cur] = str(cur); byname = {}
+    if not any(p.get('xv60') is not None for p in d['players']):      # a board file written before XV/60: the metric waits for the next board run
+        M = [x for x in M if x['k'] != 'xv60']
     for p in d['players']:
         B.add(p['id'], cur, p['n'], p.get('ph'), tm=p.get('t') or p.get('tm'), pos=p['pos'], war=p.get('wav'), xv=p.get('xv'), av=p.get('av'),
-              xp=p.get('xp'), pxp=p.get('pxp'), age=p.get('ax') or p.get('age'), g=p.get('g'), sn=p.get('sn'), q=bool(p.get('q')))
+              xp=p.get('xp'), xv60=p.get('xv60') if (p.get('sn') or 0) >= 100 else None, pxp=p.get('pxp'), age=p.get('ax') or p.get('age'), g=p.get('g'), sn=p.get('sn'), q=bool(p.get('q')))
         byname[(names.key(p['n']), p.get('t') or p.get('tm'))] = p['id']
     # ages in his earlier seasons, from his age today
     age = {p['id']: p['ax'] for p in d['players'] if p.get('ax')}
@@ -190,7 +194,7 @@ def nfl():
     for r in qbs + sv.get('skill', []) + sv.get('defense', []):
         pid = byname.get((names.key(r['n']), r['t']))
         if pid and r.get('pts') is not None: B.add(pid, cur, sv=r['pts'], svp=r.get('tot'))
-    return pack('nfl', B, M, S, cur, {'xp': 'pxp'}, {'career': ['war', 'sv'], 'scatter': ['age', 'war']},
+    return pack('nfl', B, M, S, cur, {k: v for k, v in {'xp': 'pxp', 'xv60': 'pxp'}.items() if any(x['k'] == k for x in M)}, {'career': ['war', 'sv'], 'scatter': ['age', 'war']},
                 'qualified: 40% of team snaps this season; 8 games in past seasons with a games count', [['pos', 'pos'], ['tm', 'team']], d.get('last') or '')
 
 
@@ -236,7 +240,7 @@ CBB_FROM, CBB_MIN = 2015, 300
 
 
 def cbb():
-    M = [m('xpm', 'XPM', 'expected plus-minus, a 100 possessions', 1, 'xpm'), m('pxpm', 'pXPM', 'projected XPM', 1, 'xpm', 1),
+    M = [m('xpm', 'XPM', 'Cross Plus-Minus, points a 100 possessions over an average player', 1, 'xpm'), m('pxpm', 'pXPM', 'projected XPM', 1, 'xpm', 1),
          m('oxpm', 'O-XPM', 'offensive XPM', 1, 'xpm'), m('dxpm', 'D-XPM', 'defensive XPM', 1, 'xpm'), m('bpm', 'BPM', 'box plus-minus', 1, 'xpm'),
          m('vorx', 'VORX', 'wins over replacement on XPM', 2), m('fv', 'FV', 'future value, 20-80', 0, 'fv', 1), m('age', 'Age', 'age', 1), m('mp', 'Min', 'minutes', 0)]
     B, S = Book(), {}
@@ -277,6 +281,8 @@ def cbb():
 def tennis():
     M = [m('sv', 'SV', 'season value, wins over a replacement player', 1), m('pk', 'Peak Elo', 'best Elo of the year', 0, 'elo'),
          m('elo', 'Elo', 'Elo today', 0, 'elo', 1), m('ark', 'ARK', 'chance to beat an average tour player', 3, 'ark', 1),
+         m('pa', 'PA', 'points won a 100 points over the average top-100 player against the same opponents', 2, 'pa'),
+         m('rpa', 'rPA', 'PA over the last 52 weeks', 2, 'pa'),
          m('hold', 'Hold%', 'service games held', 1, 'pct'), m('brk', 'Break%', 'return games won', 1, 'pct'), m('spw', 'SPW%', 'service points won', 1, 'pct'),
          m('rpw', 'RPW%', 'return points won', 1, 'pct'), m('age', 'Age', 'age', 1), m('rank', 'Rank', 'official ranking', 0, 'rank', 0, 1)]
     B, S = Book(), {}
@@ -289,7 +295,7 @@ def tennis():
     for tour, pre in (('atp', 'a'), ('wta', 'w')):
         for p in T['tours'][tour]['players']:       # this year reads the board first, so its SV is the board's
             B.add(p['id'], cur, p['n'], tm=(p.get('nat') or '').upper(), pos=tour.upper(), elo=p.get('elo'), ark=p.get('ark'), hold=p.get('hold'), brk=p.get('brk'),
-                  spw=p.get('spw'), rpw=p.get('rpw'), rank=p.get('rank'), sv=p.get('sv'), age=p.get('age'), q=True)
+                  spw=p.get('spw'), rpw=p.get('rpw'), rank=p.get('rank'), sv=p.get('sv'), age=p.get('age'), pa=p.get('ppa'), rpa=p.get('rpa'), q=True)
             S[cur] = str(cur)
         for r in src[tour]:
             pid = pre + str(r['id']); b = birth(pid)
