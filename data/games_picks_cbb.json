@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-19T12:12:54Z",
+ "asof": "2026-12-19T12:20:07Z",
  "recenter": {
   "2026-12-19": 0.48
  },
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-19T00:58:05Z",
-  "ageH": 11.2,
+  "ageH": 11.4,
   "stale": false
  },
  "picks": [
@@ -1996,6 +1996,22 @@
  "withdrawn": [],
  "board": [
   {
+   "id": "401911058",
+   "sport": "cbb",
+   "kick": "2026-12-19T18:00:00Z",
+   "home": "Miami (OH)",
+   "away": "Ball State",
+   "mk": "total",
+   "side": "under",
+   "line": 152.5,
+   "price": -126.0,
+   "edge": 3.2,
+   "x": 2.0,
+   "why": "no edge at -126",
+   "m": 12.8,
+   "tm": 149.3
+  },
+  {
    "id": "401911825",
    "sport": "cbb",
    "kick": "2026-12-19T18:00:00Z",
@@ -2004,28 +2020,12 @@
    "mk": "spread",
    "side": "home",
    "line": -13.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 4.5,
    "x": 4.0,
-   "why": "no edge at -116",
+   "why": "no edge at -112",
    "m": -9.0,
    "tm": 162.4
-  },
-  {
-   "id": "401911058",
-   "sport": "cbb",
-   "kick": "2026-12-19T18:00:00Z",
-   "home": "Miami (OH)",
-   "away": "Ball State",
-   "mk": "total",
-   "side": "under",
-   "line": 151.5,
-   "price": -107.0,
-   "edge": 2.2,
-   "x": 2.0,
-   "why": "no edge at -107",
-   "m": 12.8,
-   "tm": 149.3
   },
   {
    "id": "401920407",
@@ -2042,6 +2042,22 @@
    "why": "no edge at -121",
    "m": -5.5,
    "tm": 153.8
+  },
+  {
+   "id": "401911827",
+   "sport": "cbb",
+   "kick": "2026-12-19T21:00:00Z",
+   "home": "Furman",
+   "away": "Western Carolina",
+   "mk": "spread",
+   "side": "away",
+   "line": 6.5,
+   "price": -126.0,
+   "edge": 4.0,
+   "x": 4.0,
+   "why": "no edge at -126",
+   "m": 2.5,
+   "tm": 150.7
   },
   {
    "id": "401920572",
@@ -2186,22 +2202,6 @@
    "why": "edge under 4.5 (line: 9-15)",
    "m": 16.9,
    "tm": 135.6
-  },
-  {
-   "id": "401911827",
-   "sport": "cbb",
-   "kick": "2026-12-19T21:00:00Z",
-   "home": "Furman",
-   "away": "Western Carolina",
-   "mk": "spread",
-   "side": "away",
-   "line": 5.5,
-   "price": -112.0,
-   "edge": 3.0,
-   "x": 4.0,
-   "why": "edge under 4 (game: conference)",
-   "m": 2.5,
-   "tm": 150.7
   },
   {
    "id": "401911057",
@@ -2380,20 +2380,20 @@
    "tm": 158.6
   },
   {
-   "id": "401925870",
+   "id": "401909793",
    "sport": "cbb",
-   "kick": "2026-12-20T01:30:00Z",
-   "home": "Tulsa",
-   "away": "Utah State",
+   "kick": "2026-12-19T17:00:00Z",
+   "home": "Ohio State",
+   "away": "Kansas",
    "mk": "total",
    "side": "over",
-   "line": 154.5,
+   "line": 159.5,
    "price": -126.0,
-   "edge": 3.0,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": -12.3,
-   "tm": 157.5
+   "edge": 2.5,
+   "x": 5.0,
+   "why": "edge under 5 (tier: power)",
+   "m": -5.6,
+   "tm": 162.0
   }
  ],
  "games": {
@@ -2412,9 +2412,9 @@
   "401909793": {
    "mk": "total",
    "side": "over",
-   "line": 160.5,
-   "price": -112.0,
-   "edge": 1.5,
+   "line": 159.5,
+   "price": -126.0,
+   "edge": 2.5,
    "ev": null,
    "units": 0.0,
    "home": "Ohio State",
@@ -2507,10 +2507,10 @@
   },
   "401909735": {
    "mk": "total",
-   "side": "over",
-   "line": 141.5,
-   "price": -121.0,
-   "edge": 0.6,
+   "side": "under",
+   "line": 142.5,
+   "price": -131.0,
+   "edge": 0.4,
    "ev": null,
    "units": 0.0,
    "home": "Wake Forest",
@@ -2533,7 +2533,7 @@
    "mk": "total",
    "side": "over",
    "line": 150.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -2569,7 +2569,7 @@
    "mk": "spread",
    "side": "home",
    "line": 7.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 0.7,
    "ev": null,
    "units": 0.0,
@@ -2677,7 +2677,7 @@
    "mk": "total",
    "side": "over",
    "line": 130.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -2774,7 +2774,7 @@
    "mk": "total",
    "side": "under",
    "line": 153.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.2,
    "ev": null,
    "units": 0.0,
@@ -2797,9 +2797,9 @@
   "401911827": {
    "mk": "spread",
    "side": "away",
-   "line": 5.5,
-   "price": -112.0,
-   "edge": 3.0,
+   "line": 6.5,
+   "price": -126.0,
+   "edge": 4.0,
    "ev": null,
    "units": 0.0,
    "home": "Furman",
@@ -2881,9 +2881,9 @@
   "401911058": {
    "mk": "total",
    "side": "under",
-   "line": 151.5,
-   "price": -107.0,
-   "edge": 2.2,
+   "line": 152.5,
+   "price": -126.0,
+   "edge": 3.2,
    "ev": null,
    "units": 0.0,
    "home": "Miami (OH)",
@@ -2894,7 +2894,7 @@
    "mk": "spread",
    "side": "home",
    "line": -13.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 4.5,
    "ev": null,
    "units": 0.0,
@@ -3086,7 +3086,7 @@
    "mk": "total",
    "side": "over",
    "line": 142.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -3267,7 +3267,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 44595,
+  "snapshots": 44608,
   "buckets": [
    {
     "when": "24h+",
@@ -3280,18 +3280,18 @@
    },
    {
     "when": "6-24h",
-    "clvN": 8471,
-    "clvRet": -0.0114,
-    "clvT": -6.61,
+    "clvN": 8472,
+    "clvRet": -0.0115,
+    "clvT": -6.67,
     "clv": 0.56,
-    "beat": 0.373,
-    "still": 0.402
+    "beat": 0.372,
+    "still": 0.403
    },
    {
     "when": "1-6h",
-    "clvN": 3077,
+    "clvN": 3078,
     "clvRet": -0.0428,
-    "clvT": -41.81,
+    "clvT": -41.82,
     "clv": 0.04,
     "beat": 0.158,
     "still": 0.706
@@ -22866,7 +22866,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-19T12:12:54Z",
+ "checked": "2026-12-19T12:20:07Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
