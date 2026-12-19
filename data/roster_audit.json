@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-19T22:13Z",
+ "asof": "2026-12-19T23:17Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,13 +10,13 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1185,
+   "players": 1186,
    "rows": 5302
   },
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 43,
+     "flags": 44,
      "rows": 16746
     }
    },
@@ -742,6 +742,24 @@
      "site": "USC"
     },
     {
+     "d": "2026-12-19",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Plans to enter portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-19",
+      "head": "Plans to enter portal",
+      "kind": "exit"
+     },
+     "pid": "41589",
+     "player": "Rashid Williams",
+     "pos": "WR",
+     "rotowire": "Washington",
+     "site": "Washington"
+    },
+    {
      "d": "2026-12-15",
      "field": "depth",
      "file": "static/data/depth/cfb.json",
@@ -797,7 +815,7 @@
     }
    ],
    "joined": 0,
-   "players": 2769,
+   "players": 2770,
    "rows": 16746
   },
   "nba": {
@@ -1106,15 +1124,15 @@
      "rows": 2210
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 17,
+     "flags": 16,
      "rows": 641
     },
     "static/data/nfl-war.json": {
-     "flags": 110,
+     "flags": 109,
      "rows": 1936
     },
     "static/data/pctl-nfl.json": {
-     "flags": 106,
+     "flags": 105,
      "rows": 1862
     },
     "static/data/personnel/nfl.json": {
@@ -1122,7 +1140,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 46,
+     "flags": 45,
      "rows": 1650
     }
    },
@@ -2806,24 +2824,6 @@
      "field": "t",
      "file": "static/data/nfl-war.json",
      "flag": "practice",
-     "head": "Back to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-09",
-      "head": "Back to practice squad",
-      "kind": "practice"
-     },
-     "pid": "15852",
-     "player": "Zamir White",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "NO"
-    },
-    {
-     "d": "2026-11-09",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
      "head": "Returns to practice squad",
      "kind": "practice",
      "move": {
@@ -4134,21 +4134,21 @@
      "site": "PHI"
     },
     {
-     "d": "2026-12-14",
+     "d": "2026-12-19",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
-     "head": "Back to practice squad",
-     "kind": "practice",
+     "flag": "moved",
+     "head": "Elevated again for Week 15 matchup",
+     "kind": "up",
      "move": {
-      "d": "2026-12-14",
-      "head": "Back to practice squad",
-      "kind": "practice"
+      "d": "2026-12-19",
+      "head": "Elevated again for Week 15 matchup",
+      "kind": "up"
      },
      "pid": "15992",
      "player": "Hassan Haskins",
      "pos": "RB",
-     "rotowire": "FA",
+     "rotowire": "CLE",
      "site": "LAC"
     },
     {
@@ -4258,24 +4258,6 @@
      "pos": "TE",
      "rotowire": "FA",
      "site": "ARI"
-    },
-    {
-     "d": "2026-11-09",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
-     "head": "Back to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-09",
-      "head": "Back to practice squad",
-      "kind": "practice"
-     },
-     "pid": "15852",
-     "player": "Zamir White",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "NO"
     },
     {
      "d": "2026-10-26",
@@ -5650,24 +5632,6 @@
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
      "flag": "practice",
-     "head": "Back to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-09",
-      "head": "Back to practice squad",
-      "kind": "practice"
-     },
-     "pid": "15852",
-     "player": "Zamir White",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "NO"
-    },
-    {
-     "d": "2026-11-09",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
      "head": "Returns to practice squad",
      "kind": "practice",
      "move": {
@@ -6634,24 +6598,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "LAC"
-    },
-    {
-     "d": "2026-12-14",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Back to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-14",
-      "head": "Back to practice squad",
-      "kind": "practice"
-     },
-     "pid": "16730",
-     "player": "Jalen Cropper",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "NO"
     }
    ],
    "joined": 0,
