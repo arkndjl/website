@@ -2,15 +2,20 @@
 """Family T (prereg.md): NFL draft-day trade-ups 2010-26, who moves up and which picks are moved up to.
 
     python3 scripts/research/mocks_dec07/trades.py      -> scripts/research/mocks_dec07/trades.json
+    python3 scripts/research/mocks_dec07/trades.py --pre  -> trades_pre.json: the same tests with the trade-ups made from
+        January 1 to the draft added (Dec 18 2026, scripts/nfl_trade_ups.py); such a deal is set among the holders of January 1
 """
 import collections, json, math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as K
+sys.path.insert(0, os.path.join(K.ROOT, 'scripts')) if hasattr(K, 'ROOT') else sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')))
+import nfl_trade_ups as TU
+PRE = '--pre' in sys.argv
 
 Y0, Y1 = 2010, 2026
 WINDOW = [20, 20, 25, 30, 30, 35, 35]
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trades.json')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trades_pre.json' if PRE else 'trades.json')
 PREM = ('QB', 'OT', 'EDGE', 'WR', 'CB')
 
 
@@ -53,6 +58,18 @@ def load():
         if not sent or (s, b) not in rnd:
             continue
         ups.append({'y': s, 'b': b, 'U': U, 'D': D, 'a': min(sent), 'rd': rnd[(s, b)]})
+    if PRE:
+        # holders on January 1: undo every deal of the offseason; the earlier trade-ups are set among them
+        jan = dict(final); mv = collections.defaultdict(list)
+        for r in R:
+            s = int(r['season'])
+            if s in days and days[s] and r['pick_season'] == str(s) and r['pick_number'] and f'{s}-01-01' <= r['trade_date'] <= max(days[s]):
+                mv[(s, int(r['pick_number']))].append((r['trade_date'], K.tf(r['gave']), K.tf(r['received'])))
+        for k, L in mv.items():
+            jan[k] = sorted(L)[0][1]
+        for u in TU.ups(R, Y0 - 3, Y1, team=K.tf):
+            if u['when'] == 'pre' and (u['s'], u['pick']) in rnd:
+                ups.append({'y': u['s'], 'b': u['pick'], 'U': u['up'], 'D': u['down'], 'a': u['a'], 'rd': rnd[(u['s'], u['pick'])], 'jan': jan})
     return ups, pre, pos, rnd
 
 
@@ -86,7 +103,7 @@ def who_sets(ups, pre, rnd):
         W = WINDOW[min(u['rd'], 7) - 1]
         cand = {}
         for p in range(b + 1, b + W + 1):
-            t = pre.get((y, p))
+            t = u.get('jan', pre).get((y, p))
             if t and t != u['D'] and t not in cand:
                 cand[t] = p
         # the team that moved up, at the pick it sent

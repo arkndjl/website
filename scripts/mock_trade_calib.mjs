@@ -1,5 +1,5 @@
 // Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-// The NFL mock's projected draft-day trades by round, against real ones (scripts/mock_trade_history.py,
+// The NFL mock's projected trades by round, against real ones on draft day and with the March and April deals in (scripts/mock_trade_history.py,
 // data/nfl_trade_shapes.json): deals a year, the jump, jumps of 10+ / 16+, and the share sending next year's picks.
 //   node scripts/mock_trade_calib.mjs [sims 8] [mode pred] [rounds 7] ['{"gapLn":.2}' TRADE_SHAPE override]
 // Runs the mock on the live CFB board (static/data/cfb-all.json) over simulated draft orders; inputs cached in
@@ -29,5 +29,6 @@ for (let r = 1; r <= rounds; r++) {
   const L = ups.filter(u => u.rd === r), g = L.map(u => u.gap).sort((a, b) => a - b), k = L.length || 1, f = x => +x.toFixed(3);
   const m = { perYear: f(L.length / N), gapMedian: g[g.length >> 1], gap10: f(g.filter(x => x >= 10).length / k), gap16: f(g.filter(x => x >= 16).length / k),
     futAny: f(L.filter(u => u.fut.length).length / k), futR1: f(L.filter(u => u.fut.includes(1)).length / k), curMean: f(L.reduce((a, u) => a + u.cur, 0) / k) };
-  console.log('R' + r, 'mock', JSON.stringify(m), '\n   real', JSON.stringify(Object.fromEntries(Object.keys(m).map(c => [c, real['R' + r]?.[c]]))));
+  console.log('R' + r, 'mock', JSON.stringify(m), '\n   real', JSON.stringify(Object.fromEntries(Object.keys(m).map(c => [c, real['R' + r]?.[c]]))),
+    '\n   real with the deals before draft day', JSON.stringify(Object.fromEntries(Object.keys(m).map(c => [c, real['R' + r]?.all?.[c]]))));
 }

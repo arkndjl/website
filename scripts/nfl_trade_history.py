@@ -1,12 +1,14 @@
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Draft-day trade-ups, 2010-25, for the mock draft's projected trades (cfb_teams.mjs, mockDraft).
+"""Trade-ups, 2010-25 (draft day, and with the deals made before it in the rows named so), for the mock draft's projected trades (cfb_teams.mjs, mockDraft).
 
 nflverse's trades file: each draft-day deal with a current-year pick is a trade-up to its earliest pick. The gap
 is the trader-up's best pick sent minus that pick. The in-division null for each deal is the share of division
 rivals among the teams holding the 20 picks before the trader-up's own (holders from nflverse draft_picks).
 Writes data/nfl_trade_history.json.
 """
-import csv, collections, json, math, os, urllib.request
+import csv, collections, json, math, os, sys, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nfl_trade_ups as T
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, 'scripts', '.cache', 'draft')
@@ -31,35 +33,19 @@ team = lambda t: FIX.get(t, t)
 
 R, DP = load('trades.csv'), load('draft_picks.csv')
 hold = {(int(r['season']), int(r['pick'])): team(r['team']) for r in DP}
-# the draft's three days: the three late-April/May dates with the most current-year pick deals
-n = collections.Counter((r['season'], r['trade_date']) for r in R
-                        if r['pick_season'] == r['season'] and r['pick_number'] and r['trade_date'][5:7] in ('04', '05'))
-days = {s: set(sorted([d for (y, d) in n if y == str(s)], key=lambda d: -n[(str(s), d)])[:3]) for s in range(2010, 2026)}
-deals = collections.defaultdict(list)
-for r in R:
-    s = int(r['season'])
-    if s in days and r['trade_date'] in days[s]:
-        deals[r['trade_id']].append(r)
+# draft-day deals and the ones made from January 1 to the draft (scripts/nfl_trade_ups.py); `pDiv` for an earlier deal
+# is read off the draft's final holders, the nearest the file gives
 ups = []
-for rs in deals.values():
-    s = int(rs[0]['season'])
-    if len({r['gave'] for r in rs} | {r['received'] for r in rs}) != 2:
-        continue
-    cur = [(int(r['pick_number']), team(r['received']), team(r['gave'])) for r in rs if r['pick_season'] == str(s) and r['pick_number']]
-    if not cur:
-        continue
-    b, U, D = min(cur)
-    sent = [p for p, rec, g in cur if g == U]
-    if not sent:
-        continue
-    a = min(sent)
+for u in T.ups(R, 2010, 2025, team):
+    s, b, U, D, a = u['s'], u['pick'], u['up'], u['down'], u['a']
     cand = {hold.get((s, k)) for k in range(max(1, a - 20), a)} - {U, None}
-    ups.append({'season': s, 'pick': b, 'up': U, 'down': D, 'gap': a - b, 'div': DIV.get(U) == DIV.get(D),
+    ups.append({'season': s, 'pick': b, 'up': U, 'down': D, 'gap': a - b, 'div': DIV.get(U) == DIV.get(D), 'when': u['when'],
                 'pDiv': sum(DIV.get(t) == DIV.get(U) for t in cand) / max(1, len(cand))})
 
 out = {}
-for lab, lo, hi, y0 in [('R1 2015-25', 1, 32, 2015), ('R2 2015-25', 33, 64, 2015), ('R1-2 2010-25', 1, 64, 2010), ('all 2010-25', 1, 999, 2010)]:
-    sel = [u for u in ups if lo <= u['pick'] <= hi and u['season'] >= y0]
+for lab, lo, hi, y0, pre in [('R1 2015-25', 1, 32, 2015, 0), ('R2 2015-25', 33, 64, 2015, 0), ('R1-2 2010-25', 1, 64, 2010, 0), ('all 2010-25', 1, 999, 2010, 0),
+                             ('R1 2015-25 with pre-draft', 1, 32, 2015, 1), ('R1-2 2010-25 with pre-draft', 1, 64, 2010, 1)]:
+    sel = [u for u in ups if lo <= u['pick'] <= hi and u['season'] >= y0 and (pre or u['when'] == 'day')]
     g = sorted(u['gap'] for u in sel)
     obs, exp = sum(u['div'] for u in sel), sum(u['pDiv'] for u in sel)
     var = sum(u['pDiv'] * (1 - u['pDiv']) for u in sel)
