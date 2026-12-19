@@ -50,6 +50,7 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 
 import numpy as np
@@ -869,8 +870,15 @@ def nhl_obs(rows, sit, key, against=False):
     return obs
 
 
+NHL_SORT = {'summary': 'points', 'powerplay': 'powerPlayPct', 'penaltykill': 'penaltyKillPct'}
+
+
 def nhl_api(path, sid):
-    u = f'https://api.nhle.com/stats/rest/en/team/{path}?cayenneExp=seasonId={sid}%20and%20gameTypeId=2'
+    # the stats API now takes only the site's own query form: a sort and a seasonId range (a bare seasonId= is refused)
+    srt = urllib.parse.quote(json.dumps([{'property': NHL_SORT[path], 'direction': 'DESC'},
+                                         {'property': 'teamId', 'direction': 'ASC'}], separators=(',', ':')))
+    u = (f'https://api.nhle.com/stats/rest/en/team/{path}?isAggregate=false&isGame=false&sort={srt}&start=0&limit=50'
+         f'&cayenneExp=gameTypeId=2%20and%20seasonId%3C={sid}%20and%20seasonId%3E={sid}')
     req = urllib.request.Request(u, headers={'User-Agent': UA})
     for i in range(3):
         try:
