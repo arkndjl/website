@@ -1,14 +1,14 @@
 {
- "asof": "2026-12-19T14:50:39Z",
+ "asof": "2026-12-19T15:02:16Z",
  "sport": "soccer",
  "season": 2027,
  "loss": "1X2 log loss",
- "n": 519,
+ "n": 520,
  "logged": 1260,
  "expectFrom": "walk-forward 2022-2026, same calendar month",
- "model": 0.963,
+ "model": 0.9621,
  "expected": 0.949,
- "z": -0.028,
+ "z": -0.026,
  "line": 1.0236,
  "lineN": 219,
  "modelAtLine": 1.0388,
@@ -27,25 +27,25 @@
   },
   {
    "month": "dec",
-   "n": 185,
-   "model": 1.0099,
+   "n": 186,
+   "model": 1.0071,
    "expected": 0.9614
   }
  ],
  "test": {
-  "n": 519,
+  "n": 520,
   "window": 300,
-  "mean": -0.0937,
-  "t": -1.33,
-  "p": 0.0984,
+  "mean": -0.0912,
+  "t": -1.29,
+  "p": 0.1037,
   "days": 26,
   "sd": 1.0,
-  "cusum": 0.62,
+  "cusum": 0.0,
   "cusumMax": 8.9,
   "h": 10.0,
   "stop": true,
-  "why": "last 300 worth t -1.33 at the close"
+  "why": "last 300 worth t -1.29 at the close"
  },
  "status": "alarm",
- "why": "last 300 worth t -1.33 at the close"
+ "why": "last 300 worth t -1.29 at the close"
 }
