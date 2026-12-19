@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-19T23:20:15Z",
+ "asof": "2026-12-19T23:28:08Z",
  "recenter": {
   "2026-12-19": 0.49,
   "2026-12-20": 0.39
@@ -1725,37 +1725,37 @@
     }
    },
    "total | season: late": {
-    "n": 2,
-    "window": 2,
-    "mean": 0.0625,
-    "t": null,
+    "n": 3,
+    "window": 3,
+    "mean": -0.0021,
+    "t": -0.02,
     "p": null,
-    "days": 1,
+    "days": 2,
     "sd": 0.1063,
-    "cusum": 0.0,
-    "cusumMax": 0.0,
+    "cusum": 0.69,
+    "cusumMax": 0.69,
     "h": 10.0,
     "rho": 0.256,
     "edge": {
-     "cusum": 0.0,
-     "cusumMax": 0.0,
+     "cusum": 0.44,
+     "cusumMax": 0.44,
      "h": 4.595
     },
     "stop": false,
     "why": "",
     "drift": {
      "mu1": 0.041,
-     "n": 2,
+     "n": 3,
      "sd": 0.1063,
      "rho": 0.256,
      "lo": -2.944,
      "hi": 2.944,
      "state": "watching",
      "at": null,
-     "llr": 0.356,
-     "info": 0.3,
-     "real": 2.002,
-     "realSe": 2.054,
+     "llr": -0.081,
+     "info": 0.45,
+     "real": 0.523,
+     "realSe": 1.59,
      "need": 40
     }
    },
@@ -1907,30 +1907,30 @@
   "since": "2026-11-11T20:00:00Z",
   "why": null,
   "pooled": {
-   "n": 447,
+   "n": 448,
    "days": 31,
-   "llr": -0.678,
+   "llr": -0.785,
    "lo": -2.944,
    "hi": 2.944,
    "state": "paused",
    "at": "2026-11-16",
    "sd": 0.12,
    "rho": 0.05,
-   "real": 0.183,
+   "real": 0.179,
    "realSe": 0.191,
-   "clvRet": -0.0016,
+   "clvRet": -0.0019,
    "evDU": 0.0228
   },
   "back": {
-   "n": 328,
-   "clvRet": 0.0117,
-   "t": 1.75,
+   "n": 329,
+   "clvRet": 0.0112,
+   "t": 1.71,
    "days": 28
   }
  },
  "model": {
   "asof": "2026-12-19T20:20:33Z",
-  "ageH": 3.0,
+  "ageH": 3.1,
   "stale": false
  },
  "picks": [
@@ -2000,6 +2000,38 @@
    "tm": 146.6
   },
   {
+   "id": "401918964",
+   "sport": "cbb",
+   "kick": "2026-12-20T00:00:00Z",
+   "home": "Ole Miss",
+   "away": "NC State",
+   "mk": "total",
+   "side": "over",
+   "line": 143.5,
+   "price": -116.0,
+   "edge": 3.3,
+   "x": 5.0,
+   "why": "edge under 5 (tier: power)",
+   "m": 4.9,
+   "tm": 146.8
+  },
+  {
+   "id": "401920573",
+   "sport": "cbb",
+   "kick": "2026-12-19T23:30:00Z",
+   "home": "Marquette",
+   "away": "Xavier",
+   "mk": "total",
+   "side": "over",
+   "line": 147.5,
+   "price": -121.0,
+   "edge": 1.6,
+   "x": 3.0,
+   "why": "edge under 3 (conf: BE)",
+   "m": 7.6,
+   "tm": 149.1
+  },
+  {
    "id": "401925870",
    "sport": "cbb",
    "kick": "2026-12-20T01:30:00Z",
@@ -2030,22 +2062,6 @@
    "why": "edge under 5 (tier: power)",
    "m": -14.3,
    "tm": 148.1
-  },
-  {
-   "id": "401918964",
-   "sport": "cbb",
-   "kick": "2026-12-20T00:00:00Z",
-   "home": "Ole Miss",
-   "away": "NC State",
-   "mk": "total",
-   "side": "over",
-   "line": 144.5,
-   "price": -112.0,
-   "edge": 2.3,
-   "x": 5.0,
-   "why": "edge under 5 (tier: power)",
-   "m": 4.9,
-   "tm": 146.8
   },
   {
    "id": "401921761",
@@ -2088,7 +2104,7 @@
    "mk": "total",
    "side": "over",
    "line": 157.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.4,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2133,31 +2149,15 @@
    "kick": "2026-12-20T01:00:00Z",
    "home": "Oral Roberts",
    "away": "Central Arkansas",
-   "mk": "total",
-   "side": "over",
-   "line": 151.5,
-   "price": -116.0,
-   "edge": 2.0,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": -1.6,
-   "tm": 153.5
-  },
-  {
-   "id": "401920573",
-   "sport": "cbb",
-   "kick": "2026-12-19T23:30:00Z",
-   "home": "Marquette",
-   "away": "Xavier",
    "mk": "spread",
    "side": "home",
-   "line": 6.5,
-   "price": -121.0,
-   "edge": 1.1,
-   "x": 4.0,
-   "why": "edge under 4 (game: conference)",
-   "m": 7.6,
-   "tm": 149.1
+   "line": -2.5,
+   "price": -126.0,
+   "edge": 0.9,
+   "x": 3.5,
+   "why": "edge under 3.5 (inj: with)",
+   "m": -1.6,
+   "tm": 153.5
   },
   {
    "id": "401917579",
@@ -2181,13 +2181,13 @@
    "kick": "2026-12-20T02:00:00Z",
    "home": "Cincinnati",
    "away": "Clemson",
-   "mk": "total",
-   "side": "under",
-   "line": 140.5,
-   "price": -121.0,
+   "mk": "spread",
+   "side": "home",
+   "line": 7.5,
+   "price": -116.0,
    "edge": 0.7,
-   "x": 5.0,
-   "why": "edge under 5 (tier: power)",
+   "x": 4.0,
+   "why": "edge under 4 (tier: power)",
    "m": 8.2,
    "tm": 139.8
   },
@@ -2222,11 +2222,11 @@
    "state": "under"
   },
   "401920573": {
-   "mk": "spread",
-   "side": "home",
-   "line": 6.5,
+   "mk": "total",
+   "side": "over",
+   "line": 147.5,
    "price": -121.0,
-   "edge": 1.1,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "Marquette",
@@ -2248,9 +2248,9 @@
   "401918964": {
    "mk": "total",
    "side": "over",
-   "line": 144.5,
-   "price": -112.0,
-   "edge": 2.3,
+   "line": 143.5,
+   "price": -116.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "Ole Miss",
@@ -2273,7 +2273,7 @@
    "mk": "total",
    "side": "over",
    "line": 157.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.4,
    "ev": null,
    "units": 0.0,
@@ -2294,10 +2294,10 @@
    "state": "under"
   },
   "401918081": {
-   "mk": "total",
-   "side": "under",
-   "line": 140.5,
-   "price": -121.0,
+   "mk": "spread",
+   "side": "home",
+   "line": 7.5,
+   "price": -116.0,
    "edge": 0.7,
    "ev": null,
    "units": 0.0,
@@ -2354,11 +2354,11 @@
    "state": "under"
   },
   "401917945": {
-   "mk": "total",
-   "side": "over",
-   "line": 151.5,
-   "price": -116.0,
-   "edge": 2.0,
+   "mk": "spread",
+   "side": "home",
+   "line": -2.5,
+   "price": -126.0,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "Oral Roberts",
@@ -2442,7 +2442,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 45470,
+  "snapshots": 45478,
   "buckets": [
    {
     "when": "24h+",
@@ -22121,7 +22121,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-19T23:20:15Z",
+ "checked": "2026-12-19T23:28:08Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
