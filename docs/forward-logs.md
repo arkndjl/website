@@ -16,7 +16,7 @@ append-only snapshots, what each one is for, and what is not logged yet. Swept N
 | On3 college grades, ranks, NIL valuations | scripts/.cache/cfb/on3.json | each full CFB board run | whether yNIL leads On3 and reported deals | fwd_on3_nil_lead |
 | futures boards, NFL / NBA / CFB / CBB (from Dec 2 2026) | data/futures_board_<sport>.json as scripts/futures_board.py writes it | once a day, each board run | the weight on our sim against the market by sport and market (title, playoffs, conference, division, tournament field, Final Four); venue against venue | fwd_futures_blend_nfl, _nba, _cfb, _cbb |
 | NHL game lines | ESPN, Polymarket, Novig | 30 min (odds-snap, `odds_dense`) | NHL close model and bet timing, as the other four sports have | fwd_nhl_close |
-| NBA.com Inside the Game (ball screens, gravity, leverage, shot difficulty, zone; from Dec 2026) | stats.nba.com through scripts/nba_itg.py (season totals only, no date windows) | weekly (nba-xpm) | first half against second half by differencing snapshots, the only held-out read these tables allow | fwd_nba_itg, nba_itg_inputs |
+| NBA.com Inside the Game (ball screens, gravity, leverage, shot difficulty, zone; from Dec 2026) | stats.nba.com through scripts/nba_itg.py (season totals only, no date windows) | by hand from a desktop browser (stats.nba.com refuses GitHub's runners); Dec 19 2026, then the season's end | first part against the rest by differencing snapshots, the only held-out read these tables allow | fwd_nba_itg, nba_itg_inputs |
 
 `data/snapshots.json` counts every log (rows, keys, first and last stamp); the retests' `ready` conditions read it.
 
