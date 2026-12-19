@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-19T22:07:52Z",
+ "asof": "2026-12-19T22:10:59Z",
  "recenter": {
-  "2026-12-19": 0.57,
+  "2026-12-19": 0.58,
   "2026-12-20": 0.53
  },
  "monitor": {
@@ -2021,10 +2021,10 @@
    "mk": "spread",
    "side": "home",
    "line": 1.5,
-   "price": -118.0,
+   "price": -110,
    "edge": 1.6,
    "x": 1.5,
-   "why": "no edge at -118",
+   "why": "no edge at -110",
    "m": 3.1,
    "tm": 140.4
   },
@@ -2059,6 +2059,22 @@
    "why": "edge under 5 (tier: power)",
    "m": 5.3,
    "tm": 161.4
+  },
+  {
+   "id": "401920573",
+   "sport": "cbb",
+   "kick": "2026-12-19T23:30:00Z",
+   "home": "Marquette",
+   "away": "Xavier",
+   "mk": "total",
+   "side": "over",
+   "line": 147.5,
+   "price": -121.0,
+   "edge": 1.5,
+   "x": 3.0,
+   "why": "edge under 3 (conf: BE)",
+   "m": 7.6,
+   "tm": 149.0
   },
   {
    "id": "401925870",
@@ -2205,22 +2221,6 @@
    "tm": 153.4
   },
   {
-   "id": "401920573",
-   "sport": "cbb",
-   "kick": "2026-12-19T23:30:00Z",
-   "home": "Marquette",
-   "away": "Xavier",
-   "mk": "spread",
-   "side": "home",
-   "line": 6.5,
-   "price": -112.0,
-   "edge": 1.1,
-   "x": 4.0,
-   "why": "edge under 4 (game: conference)",
-   "m": 7.6,
-   "tm": 149.0
-  },
-  {
    "id": "401925092",
    "sport": "cbb",
    "kick": "2026-12-19T22:30:00Z",
@@ -2363,11 +2363,11 @@
    "state": "under"
   },
   "401920573": {
-   "mk": "spread",
-   "side": "home",
-   "line": 6.5,
-   "price": -112.0,
-   "edge": 1.1,
+   "mk": "total",
+   "side": "over",
+   "line": 147.5,
+   "price": -121.0,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "Marquette",
@@ -2594,7 +2594,7 @@
    "mk": "spread",
    "side": "home",
    "line": 1.5,
-   "price": -118.0,
+   "price": -110,
    "edge": 1.6,
    "ev": null,
    "units": 0.0,
@@ -2667,7 +2667,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 45447,
+  "snapshots": 45451,
   "buckets": [
    {
     "when": "24h+",
@@ -22338,7 +22338,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-19T22:07:52Z",
+ "checked": "2026-12-19T22:10:59Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-19T22:04Z",
+ "asof": "2026-12-19T22:09Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1102,12 +1102,12 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 14,
-     "rows": 2190
+     "flags": 29,
+     "rows": 2210
     },
     "static/data/nfl-fantasy.json": {
      "flags": 18,
-     "rows": 642
+     "rows": 641
     },
     "static/data/nfl-war.json": {
      "flags": 111,
@@ -1128,6 +1128,42 @@
    },
    "flags": [
     {
+     "d": "2026-12-07",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Back with practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Back with practice squad",
+      "kind": "practice"
+     },
+     "pid": "10208",
+     "player": "Phillip Dorsett II",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "ARI"
+    },
+    {
+     "d": "2026-12-14",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-14",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "13491",
+     "player": "Daniel Jones",
+     "pos": "QB",
+     "rotowire": "FA",
+     "site": "ATL"
+    },
+    {
      "d": "2026-08-29",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
@@ -1146,22 +1182,76 @@
      "site": "ATL"
     },
     {
-     "d": "2026-12-19",
+     "d": "2026-10-21",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
      "flag": "released",
-     "head": "Let go by Baltimore",
+     "head": "Released by Pittsburgh",
      "kind": "waived",
      "move": {
-      "d": "2026-12-19",
-      "head": "Let go by Baltimore",
+      "d": "2026-10-21",
+      "head": "Released by Pittsburgh",
       "kind": "waived"
      },
-     "pid": "15512",
-     "player": "Riley Patterson",
-     "pos": "K",
+     "pid": "11994",
+     "player": "Rayshawn Jenkins",
+     "pos": "FS",
      "rotowire": "FA",
      "site": "BAL"
+    },
+    {
+     "d": "2026-11-11",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Signs to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-11",
+      "head": "Signs to practice squad",
+      "kind": "practice"
+     },
+     "pid": "12216",
+     "player": "David Moore",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "CAR"
+    },
+    {
+     "d": "2026-10-26",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Signs with Carolina's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-10-26",
+      "head": "Signs with Carolina's practice squad",
+      "kind": "practice"
+     },
+     "pid": "19071",
+     "player": "Ja'Markis Weston",
+     "pos": "WLB",
+     "rotowire": "FA",
+     "site": "CAR"
+    },
+    {
+     "d": "2026-11-23",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-23",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "20010",
+     "player": "Marlen Sewell",
+     "pos": "FS",
+     "rotowire": "FA",
+     "site": "CHI"
     },
     {
      "d": "2026-09-16",
@@ -1200,6 +1290,132 @@
      "site": "CLE"
     },
     {
+     "d": "2026-08-17",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "moved",
+     "head": "Signing with Washington",
+     "kind": "sign",
+     "move": {
+      "d": "2026-08-17",
+      "head": "Signing with Washington",
+      "kind": "sign"
+     },
+     "pid": "14572",
+     "player": "Krys Barnes",
+     "pos": "MLB",
+     "rotowire": "WAS",
+     "site": "CLE"
+    },
+    {
+     "d": "2026-12-07",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Staying on practice squad for Week 13",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-07",
+      "head": "Staying on practice squad for Week 13",
+      "kind": "practice"
+     },
+     "pid": "15980",
+     "player": "Jashaun Corbin",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "DAL"
+    },
+    {
+     "d": "2026-09-01",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Signs with Cowboys' practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-09-01",
+      "head": "Signs with Cowboys' practice squad",
+      "kind": "practice"
+     },
+     "pid": "19371",
+     "player": "Anthony Smith",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "DAL"
+    },
+    {
+     "d": "2026-12-12",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Rejoins practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-12",
+      "head": "Rejoins practice squad",
+      "kind": "practice"
+     },
+     "pid": "13565",
+     "player": "Lil'Jordan Humphrey",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "DEN"
+    },
+    {
+     "d": "2026-12-15",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Signs to Detroit's PS",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-15",
+      "head": "Signs to Detroit's PS",
+      "kind": "practice"
+     },
+     "pid": "12773",
+     "player": "Cedrick Wilson Jr.",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "DET"
+    },
+    {
+     "d": "2026-11-16",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Reverts to Green Bay's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-16",
+      "head": "Reverts to Green Bay's practice squad",
+      "kind": "practice"
+     },
+     "pid": "19137",
+     "player": "Drake Dabney",
+     "pos": "TE",
+     "rotowire": "FA",
+     "site": "GB"
+    },
+    {
+     "d": "2026-08-10",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "moved",
+     "head": "Signs with Atlanta",
+     "kind": "sign",
+     "move": {
+      "d": "2026-08-10",
+      "head": "Signs with Atlanta",
+      "kind": "sign"
+     },
+     "pid": "15318",
+     "player": "Cameron Sample",
+     "pos": "DE",
+     "rotowire": "ATL",
+     "site": "IND"
+    },
+    {
      "d": "2026-09-14",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
@@ -1216,6 +1432,24 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "IND"
+    },
+    {
+     "d": "2026-12-02",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Signs with Jacksonville's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-02",
+      "head": "Signs with Jacksonville's practice squad",
+      "kind": "practice"
+     },
+     "pid": "17918",
+     "player": "Carter Bradley",
+     "pos": "QB",
+     "rotowire": "FA",
+     "site": "JAX"
     },
     {
      "d": "2026-10-26",
@@ -1378,6 +1612,42 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "SEA"
+    },
+    {
+     "d": "2026-12-14",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-14",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "14641",
+     "player": "K.J. Osborn",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "TEN"
+    },
+    {
+     "d": "2026-12-14",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-14",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "20040",
+     "player": "Jaden Bradley",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "WAS"
     },
     {
      "d": "2026-11-29",
@@ -6204,24 +6474,6 @@
      "site": "TEN"
     },
     {
-     "d": "2026-11-16",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Reverts to Miami's practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-16",
-      "head": "Reverts to Miami's practice squad",
-      "kind": "practice"
-     },
-     "pid": "14421",
-     "player": "Jalen Reagor",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "MIA"
-    },
-    {
      "d": "2026-12-07",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6238,6 +6490,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "ARI"
+    },
+    {
+     "d": "2026-11-16",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Reverts to Miami's practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-16",
+      "head": "Reverts to Miami's practice squad",
+      "kind": "practice"
+     },
+     "pid": "14421",
+     "player": "Jalen Reagor",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "MIA"
     },
     {
      "d": "2026-11-30",
@@ -6395,6 +6665,24 @@
       "head": "Returns to practice squad",
       "kind": "practice"
      },
+     "pid": "14576",
+     "player": "Harrison Bryant",
+     "pos": "TE",
+     "rotowire": "FA",
+     "site": "IND"
+    },
+    {
+     "d": "2026-12-14",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-14",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
      "pid": "17858",
      "player": "Dominic Lovett",
      "pos": "WR",
@@ -6442,24 +6730,6 @@
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
      "flag": "practice",
-     "head": "Returns to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-14",
-      "head": "Returns to practice squad",
-      "kind": "practice"
-     },
-     "pid": "14576",
-     "player": "Harrison Bryant",
-     "pos": "TE",
-     "rotowire": "FA",
-     "site": "IND"
-    },
-    {
-     "d": "2026-12-14",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
      "head": "Back to practice squad",
      "kind": "practice",
      "move": {
@@ -6476,7 +6746,7 @@
    ],
    "joined": 0,
    "players": 2420,
-   "rows": 8344
+   "rows": 8363
   },
   "nhl": {
    "by_file": {
