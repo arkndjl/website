@@ -5450,6 +5450,40 @@
    "trigger": "the 2027 draft and its offseason trades added",
    "gate": "scripts/research/qb_higher_dec18/prereg.md parts 2-3: draft-clustered t >= 2 after Holm, more than half the drafts better",
    "run_hint": "python3 scripts/research/qb_higher_dec18/trades_top5.py"
+  },
+  {
+   "key": "fwd_nba_itg",
+   "t": "NBA.com Inside the Game stats (ball screen coverage, gravity, leverage, shot difficulty, zone) in the first half of 2026-27 against the second half",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "kind": "forward",
+   "how": "hand",
+   "after": "nba:champ:2027",
+   "lag": 14,
+   "est": 1,
+   "was": "Dec 19 2026: the tables run from 2025-26 only, as season totals with no date windows, so no held-out read exists yet; same-season 2025-26 numbers in scripts/research/nba_itg_dec19/results.json are descriptive (team ratings left after team ARKPM against ball screen points a possession r .14 defense, .23 offense; gravity carried r .47 past OBPM for O-ARKPM)",
+   "trigger": "a season of the weekly log (scripts/data/snaps/nba_itg/2026-27/, scripts/nba_itg.py in nba-xpm.yml)",
+   "gate": "as registered in scripts/research/nba_itg_dec19/prereg.md: team second-half rating R2 gain t >= 2 after Holm; player RMSE t <= -2 after Holm with no team R2 loss",
+   "run_hint": "scripts/research/nba_itg_dec19/prereg.md (first half = snapshot nearest the midpoint, second half = last minus it)"
+  },
+  {
+   "key": "nba_itg_inputs",
+   "t": "2025-26 Inside the Game stats against 2026-27 pARKPM sides and team net, past the live pARKPM",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "kind": "lockbox",
+   "how": "hand",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "was": "Dec 19 2026: registered before any 2026-27 outcome was read; 2025-26 is the only finished season NBA.com serves",
+   "trigger": "2026-27 finished (the lockbox opens); re-pull 2025-26 from stats.nba.com",
+   "gate": "the same candidates and gates as fwd_nba_itg on the 2025-26 to 2026-27 pair, then again with 2026-27 to 2027-28; a pass goes to OVR and the team model through their own gates",
+   "run_hint": "scripts/research/nba_itg_dec19/prereg.md"
   }
  ]
 }
