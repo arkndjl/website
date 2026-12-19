@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-19T19:05:51Z",
+ "asof": "2026-12-19T19:58:30Z",
  "recenter": {
-  "week": 1.12
+  "week": 1.13
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-19",
-  "ageH": -4.9,
+  "ageH": -4.0,
   "stale": false
  },
  "picks": [],
@@ -325,22 +325,6 @@
    "tm": 39.0
   },
   {
-   "id": "401874410",
-   "sport": "cfb",
-   "kick": "2026-12-22T22:00:00.000Z",
-   "home": "Georgia Southern",
-   "away": "Toledo",
-   "mk": "total",
-   "side": "under",
-   "line": 54.5,
-   "price": -131.0,
-   "edge": 4.3,
-   "x": 8.0,
-   "why": "edge under 8 (game: non-conference)",
-   "m": 9.5,
-   "tm": 50.2
-  },
-  {
    "id": "401874422",
    "sport": "cfb",
    "kick": "2026-12-27T00:30:00.000Z",
@@ -355,6 +339,22 @@
    "why": "edge under 7.5 (side: over)",
    "m": 2.8,
    "tm": 45.1
+  },
+  {
+   "id": "401874410",
+   "sport": "cfb",
+   "kick": "2026-12-22T22:00:00.000Z",
+   "home": "Georgia Southern",
+   "away": "Toledo",
+   "mk": "total",
+   "side": "under",
+   "line": 53.5,
+   "price": -116.0,
+   "edge": 3.3,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": 9.5,
+   "tm": 50.2
   },
   {
    "id": "401874425",
@@ -445,7 +445,7 @@
    "mk": "total",
    "side": "under",
    "line": 61.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 1.0,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -653,7 +653,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -101.0,
+   "price": 101.0,
    "edge": 3.5,
    "x": null,
    "why": "spread market off",
@@ -682,7 +682,7 @@
    "mk": "total",
    "side": "under",
    "line": 61.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 1.0,
    "ev": null,
    "units": 0.0,
@@ -740,10 +740,10 @@
   },
   "401874297": {
    "mk": "spread",
-   "side": "home",
-   "line": 17.5,
+   "side": "away",
+   "line": 19.5,
    "price": -123.0,
-   "edge": 0.5,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "Texas",
@@ -885,9 +885,9 @@
   "401874410": {
    "mk": "total",
    "side": "under",
-   "line": 54.5,
-   "price": -131.0,
-   "edge": 4.3,
+   "line": 53.5,
+   "price": -116.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "Georgia Southern",
@@ -946,7 +946,7 @@
    "mk": "spread",
    "side": "home",
    "line": -2.5,
-   "price": -101.0,
+   "price": 101.0,
    "edge": 3.5,
    "ev": null,
    "units": 0.0,
@@ -1127,13 +1127,13 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 35393,
+  "snapshots": 35397,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7534,
+    "clvN": 7535,
     "clvRet": -0.0175,
-    "clvT": -11.49,
+    "clvT": -11.5,
     "clv": 0.89,
     "beat": 0.449,
     "still": 0.305
@@ -5910,12 +5910,12 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-19T19:05:51Z",
+ "checked": "2026-12-19T19:58:30Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-19": {
-    "raw": 1.0,
+    "raw": 0.75,
     "scale": 1.0,
     "down": 1.25
    }

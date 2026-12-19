@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-19T19:04Z",
+ "asof": "2026-12-19T19:57Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,7 +10,7 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1176,
+   "players": 1183,
    "rows": 5302
   },
   "cfb": {
@@ -803,7 +803,7 @@
   "nba": {
    "by_file": {
     "static/data/depth/nba.json": {
-     "flags": 1,
+     "flags": 0,
      "rows": 598
     },
     "static/data/nba-proj.json": {
@@ -824,24 +824,6 @@
     }
    },
    "flags": [
-    {
-     "d": "2026-10-17",
-     "field": "depth",
-     "file": "static/data/depth/nba.json",
-     "flag": "released",
-     "head": "Let go by LAC",
-     "kind": "waived",
-     "move": {
-      "d": "2026-09-27",
-      "head": "Signs with Clippers",
-      "kind": "sign"
-     },
-     "pid": "5652",
-     "player": "Blake Wesley",
-     "pos": "PG",
-     "rotowire": "FA",
-     "site": "LAC"
-    },
     {
      "d": "2026-11-06",
      "field": "tm",
@@ -6453,19 +6435,37 @@
      "rows": 32
     },
     "static/data/nhl-war/2027.json": {
-     "flags": 3,
+     "flags": 4,
      "rows": 912
     },
     "static/data/pctl-nhl.json": {
-     "flags": 3,
+     "flags": 4,
      "rows": 912
     },
     "static/data/xaav-nhl.json": {
-     "flags": 17,
+     "flags": 18,
      "rows": 850
     }
    },
    "flags": [
+    {
+     "d": "2026-12-19",
+     "field": "tm",
+     "file": "static/data/nhl-war/2027.json",
+     "flag": "moved",
+     "head": "Picked up by Penguins",
+     "kind": null,
+     "move": {
+      "d": "2026-12-18",
+      "head": "Waived Friday",
+      "kind": "waived"
+     },
+     "pid": "6643",
+     "player": "Nick Blankenburg",
+     "pos": "D",
+     "rotowire": "PIT",
+     "site": "TOR"
+    },
     {
      "d": "2026-12-07",
      "field": "tm",
@@ -6537,6 +6537,24 @@
      "pos": "D",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-12-19",
+     "field": "tm",
+     "file": "static/data/xaav-nhl.json",
+     "flag": "moved",
+     "head": "Picked up by Penguins",
+     "kind": null,
+     "move": {
+      "d": "2026-12-18",
+      "head": "Waived Friday",
+      "kind": "waived"
+     },
+     "pid": "6643",
+     "player": "Nick Blankenburg",
+     "pos": "D",
+     "rotowire": "PIT",
+     "site": "TOR"
     },
     {
      "d": "2026-09-11",
@@ -6817,6 +6835,24 @@
      "pos": "C",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-12-19",
+     "field": "tm",
+     "file": "static/data/pctl-nhl.json",
+     "flag": "moved",
+     "head": "Picked up by Penguins",
+     "kind": null,
+     "move": {
+      "d": "2026-12-18",
+      "head": "Waived Friday",
+      "kind": "waived"
+     },
+     "pid": "6643",
+     "player": "Nick Blankenburg",
+     "pos": "D",
+     "rotowire": "PIT",
+     "site": "TOR"
     },
     {
      "d": "2026-12-07",
