@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-19T17:33Z",
+ "asof": "2026-12-19T18:55Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -16,7 +16,7 @@
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 42,
+     "flags": 43,
      "rows": 16746
     }
    },
@@ -580,6 +580,24 @@
      "site": "San Diego State"
     },
     {
+     "d": "2026-12-19",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Enters transfer portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-19",
+      "head": "Enters transfer portal",
+      "kind": "exit"
+     },
+     "pid": "49462",
+     "player": "Luke Weaver",
+     "pos": "QB",
+     "rotowire": "San Jose State",
+     "site": "San Jos\u00e9 State"
+    },
+    {
      "d": "2026-12-18",
      "field": "depth",
      "file": "static/data/depth/cfb.json",
@@ -1106,15 +1124,15 @@
      "rows": 2190
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 18,
+     "flags": 17,
      "rows": 642
     },
     "static/data/nfl-war.json": {
-     "flags": 111,
+     "flags": 110,
      "rows": 1936
     },
     "static/data/pctl-nfl.json": {
-     "flags": 108,
+     "flags": 107,
      "rows": 1862
     },
     "static/data/personnel/nfl.json": {
@@ -3070,24 +3088,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "HOU"
-    },
-    {
-     "d": "2026-12-14",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-14",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "17465",
-     "player": "Carlos Washington",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "MIA"
     },
     {
      "d": "2026-10-20",
@@ -5898,24 +5898,6 @@
      "site": "HOU"
     },
     {
-     "d": "2026-12-14",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-14",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "17465",
-     "player": "Carlos Washington",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "MIA"
-    },
-    {
      "d": "2026-10-20",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -6238,24 +6220,6 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "SEA"
-    },
-    {
-     "d": "2026-12-14",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-14",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "17465",
-     "player": "Carlos Washington",
-     "pos": "RB",
-     "rotowire": "FA",
-     "site": "MIA"
     },
     {
      "d": "2026-12-07",
