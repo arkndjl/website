@@ -18,15 +18,21 @@ the lockbox) and no first half to set against a second. The same-season numbers 
 
 ## Registered tests
 
-1. `fwd_nba_itg` (forward log, within 2026-27). `scripts/nba_itg.py` keeps a weekly snapshot from Dec 2026. Counts are
-   differenced: the first half is the snapshot nearest the season's midpoint by games, the second half is the last
-   snapshot minus it. Inputs from the first half, outcomes from the second.
-   - Team: second-half defensive and offensive rating per 100. Base = the live team model's first-half rating parts
+1. `fwd_nba_itg` (forward log, within 2026-27). stats.nba.com refuses GitHub's runners, so snapshots are taken by hand
+   (`scripts/nba_itg.py` from a home connection, or the same tables fetched in a desktop browser). The split is the
+   Dec 19 2026 snapshot (`scripts/data/snaps/nba_itg/2026-27/2026-12-19.json.gz`, 23 to 27 team games in), registered
+   here before any later number exists; a snapshot taken between Jan 20 and Feb 10 2027 replaces it as the split if
+   one is taken, chosen by its date alone. Counts are differenced: the first part is the split snapshot, the rest is
+   the season's end (re-pulled after the Finals; NBA.com keeps serving the season) minus it. Inputs from the first
+   part, outcomes from the rest. Rates (gravity, leverage, shot quality) are served as season averages, so the first
+   part takes them as they stood on the split date and the rest is backed out by minutes (leverage, gravity) or
+   attempts (shot quality). The first-part base reads the board vintage of the same week (forward log).
+   - Team: later defensive and offensive rating per 100. Base = the live team model's first-part rating parts
      (minutes-weighted D-ARKPM / O-ARKPM, as the ARK Ranking reads them). Candidates, one at a time then Holm: ball screen
      points a possession allowed and scored, shrunk by 300 possessions toward the league; coverage shares (drop, switch,
      show + blitz + up to touch); zone share and zone points a possession. Gate: held-out R2 gain with a leave-one-team-out
      fit, t >= 2 after Holm (30 teams, so the bar is meant to be hard).
-   - Player: second-half on-court team rating and the second-half ARKPM sides. Base = first-half pARKPM by side.
+   - Player: later on-court team rating and the later ARKPM sides. Base = first-part pARKPM by side.
      Candidates: gravity (all, on-ball perimeter, off-ball perimeter, off-ball interior), leverage (offense, defense,
      on-ball defense), FG% above expected, ball screen points a possession allowed as the handler's and the screener's
      defender (shrunk by 150 possessions). Gate: the player RMSE t <= -2 after Holm and no team R2 loss (P(better) >= .5).

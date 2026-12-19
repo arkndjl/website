@@ -7,6 +7,7 @@ test them point in time is to keep what they say on each date: a first half is t
 second half is the season's end minus it. Nothing here feeds a model or a page yet (scripts/research/nba_itg_dec19/).
 
     python3 scripts/nba_itg.py            pull this season, write a snapshot when a week has passed since the last
+                                          (by hand: no workflow runs it)
     python3 scripts/nba_itg.py --force    pull and write today regardless
     python3 scripts/nba_itg.py --test     self-check on a made-up table
 
@@ -19,7 +20,10 @@ Snapshots: scripts/data/snaps/nba_itg/<season>/<yyyy-mm-dd>.json.gz, one a week 
                                 roll / pop / slip / ghost)
   gravity, leverage, shotq      the leaderboards as served (NBA.com's own minimums)
   zone_offense / zone_defense   zonedefenseteamleaders, possessions in and out of zone and points a possession
-A run that cannot reach stats.nba.com (cloud hosts are often refused) prints so and leaves the log as it is.
+A run that cannot reach stats.nba.com prints so and leaves the log as it is. GitHub's runners are refused (Dec 19: the
+read times out), so the script is run by hand from a home connection, or the same tables are fetched from an
+nba.com/inside-the-game page in a desktop browser: 2026-27/2026-12-19.json.gz came that way, a slim copy with only the
+columns the registered tests read (its `src` says so), and every table keeps these names for the columns it has.
 """
 import datetime as dt
 import glob

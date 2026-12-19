@@ -5464,9 +5464,24 @@
    "lag": 14,
    "est": 1,
    "was": "Dec 19 2026: the tables run from 2025-26 only, as season totals with no date windows, so no held-out read exists yet; same-season 2025-26 numbers in scripts/research/nba_itg_dec19/results.json are descriptive (team ratings left after team ARKPM against ball screen points a possession r .14 defense, .23 offense; gravity carried r .47 past OBPM for O-ARKPM)",
-   "trigger": "a season of the weekly log (scripts/data/snaps/nba_itg/2026-27/, scripts/nba_itg.py in nba-xpm.yml)",
-   "gate": "as registered in scripts/research/nba_itg_dec19/prereg.md: team second-half rating R2 gain t >= 2 after Holm; player RMSE t <= -2 after Holm with no team R2 loss",
-   "run_hint": "scripts/research/nba_itg_dec19/prereg.md (first half = snapshot nearest the midpoint, second half = last minus it)"
+   "trigger": "the season's end re-pulled from stats.nba.com by hand (runners are refused), set against the Dec 19 2026 snapshot (scripts/data/snaps/nba_itg/2026-27/), or against one taken Jan 20 to Feb 10 2027 if there is one",
+   "gate": "as registered in scripts/research/nba_itg_dec19/prereg.md: team later rating R2 gain t >= 2 after Holm; player RMSE t <= -2 after Holm with no team R2 loss",
+   "run_hint": "scripts/research/nba_itg_dec19/prereg.md (first part = the Dec 19 snapshot, or a Jan 20 to Feb 10 one; the rest = the season's end minus it)"
+  },
+  {
+   "key": "nba_itg_midseason_snap",
+   "t": "A mid-season NBA.com Inside the Game snapshot, the better split for fwd_nba_itg",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "kind": "forward",
+   "how": "hand",
+   "due": "2027-01-27",
+   "was": "Dec 19 2026: GitHub's runner times out on stats.nba.com, so the Dec 19 snapshot was fetched in a desktop browser; it splits the season at about 25 games of 82",
+   "trigger": "take the tables between Jan 20 and Feb 10 2027 (python3 scripts/nba_itg.py --force from a home connection, or the browser route in its docstring) and commit them under scripts/data/snaps/nba_itg/2026-27/",
+   "gate": "none: a data step; prereg.md picks the split by date",
+   "run_hint": "scripts/nba_itg.py"
   },
   {
    "key": "nba_itg_inputs",
