@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-19T05:34Z",
+ "asof": "2026-12-19T06:19Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -6517,7 +6517,7 @@
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
-     "flags": 0,
+     "flags": 1,
      "rows": 640
     },
     "static/data/lines/nhl.json": {
@@ -6538,6 +6538,24 @@
     }
    },
    "flags": [
+    {
+     "d": "2026-12-18",
+     "field": "depth",
+     "file": "static/data/depth/nhl.json",
+     "flag": "minors",
+     "head": "Dropped back to AHL",
+     "kind": "down",
+     "move": {
+      "d": "2026-12-18",
+      "head": "Elevated from minors",
+      "kind": "up"
+     },
+     "pid": "6480",
+     "player": "Fabian Lysell",
+     "pos": "LW",
+     "rotowire": "COL",
+     "site": "COL"
+    },
     {
      "d": "2026-12-07",
      "field": "tm",
