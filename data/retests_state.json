@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-19",
-"n":323,
+"n":324,
 "count":{
 "watching":3,
 "done":2,
@@ -9,7 +9,7 @@
 "shipped":9,
 "due":9,
 "data":1,
-"waiting":294
+"waiting":295
 },
 "next":[
 "understat_return",
@@ -190,6 +190,7 @@
 "gate":"No gate: store the params each block was fit on and stop build() when they differ from params.",
 "due":"2026-12-14",
 "est":0,
+"issue":1747,
 "state":"due"
 },
 {
@@ -206,6 +207,7 @@
 "gate":"next-season WAR error t <= -2 leaving one season out, worse on none past 1",
 "due":"2026-12-15",
 "est":0,
+"issue":1745,
 "state":"due"
 },
 {
@@ -222,6 +224,7 @@
 "gate":"soccer_players.py --fit with the rate in FEATS: held-out error lower with it than without (the fit's own rule), then every model that reads GAR through its own gate",
 "due":"2026-12-15",
 "est":0,
+"issue":1746,
 "state":"due"
 },
 {
@@ -239,6 +242,7 @@
 "gate":"walk-forward, held at real asks; no pick unless profit holds at the ask",
 "due":"2026-12-15",
 "est":1,
+"issue":1744,
 "state":"due"
 },
 {
@@ -275,6 +279,7 @@
 "gate":"winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus",
 "due":"2026-12-16",
 "est":0,
+"issue":1750,
 "state":"due"
 },
 {
@@ -291,6 +296,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -308,6 +314,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -364,6 +371,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across classes means the map is refit on the live arithmetic, which ships if the top-64 squared error is better at t <= -2 with the class held out and the forward classes (2016-19) agree in sign",
 "due":"2026-12-16",
 "est":0,
+"issue":1754,
 "state":"due"
 },
 {
@@ -406,6 +414,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -958,6 +967,22 @@
 "trigger":"Before the Feb 1 2027 fit.",
 "gate":"No gate: cutoffs with T + 365 after 2026-11-10 are left out of tuning and selection until season-end scoring.",
 "due":"2027-01-25",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"nba_itg_midseason_snap",
+"t":"A mid-season NBA.com Inside the Game snapshot, the better split for fwd_nba_itg",
+"sp":[
+"NBA"
+],
+"ar":"value",
+"kind":"forward",
+"how":"hand",
+"was":"Dec 19 2026: GitHub's runner times out on stats.nba.com, so the Dec 19 snapshot was fetched in a desktop browser; it splits the season at about 25 games of 82",
+"trigger":"take the tables between Jan 20 and Feb 10 2027 (python3 scripts/nba_itg.py --force from a home connection, or the browser route in its docstring) and commit them under scripts/data/snaps/nba_itg/2026-27/",
+"gate":"none: a data step; prereg.md picks the split by date",
+"due":"2027-01-27",
 "est":0,
 "state":"waiting"
 },
@@ -3487,8 +3512,8 @@
 "kind":"forward",
 "how":"hand",
 "was":"Dec 19 2026: the tables run from 2025-26 only, as season totals with no date windows, so no held-out read exists yet; same-season 2025-26 numbers in scripts/research/nba_itg_dec19/results.json are descriptive (team ratings left after team ARKPM against ball screen points a possession r .14 defense, .23 offense; gravity carried r .47 past OBPM for O-ARKPM)",
-"trigger":"a season of the weekly log (scripts/data/snaps/nba_itg/2026-27/, scripts/nba_itg.py in nba-xpm.yml)",
-"gate":"as registered in scripts/research/nba_itg_dec19/prereg.md: team second-half rating R2 gain t >= 2 after Holm; player RMSE t <= -2 after Holm with no team R2 loss",
+"trigger":"the season's end re-pulled from stats.nba.com by hand (runners are refused), set against the Dec 19 2026 snapshot (scripts/data/snaps/nba_itg/2026-27/), or against one taken Jan 20 to Feb 10 2027 if there is one",
+"gate":"as registered in scripts/research/nba_itg_dec19/prereg.md: team later rating R2 gain t >= 2 after Holm; player RMSE t <= -2 after Holm with no team R2 loss",
 "due":"2027-07-04",
 "est":1,
 "state":"waiting"
