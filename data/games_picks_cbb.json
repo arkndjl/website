@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-19T13:43:32Z",
+ "asof": "2026-12-19T13:48:05Z",
  "recenter": {
-  "2026-12-19": 0.53
+  "2026-12-19": 0.55
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-19T13:40:34Z",
-  "ageH": 0.0,
+  "ageH": 0.1,
   "stale": false
  },
  "picks": [
@@ -2020,10 +2020,10 @@
    "mk": "spread",
    "side": "home",
    "line": -15.5,
-   "price": -137.0,
+   "price": -142.0,
    "edge": 6.4,
    "x": 4.0,
-   "why": "no edge at -137",
+   "why": "no edge at -142",
    "m": -9.1,
    "tm": 162.3
   },
@@ -2170,6 +2170,22 @@
    "why": "edge under 5 (total: low)",
    "m": -7.5,
    "tm": 137.9
+  },
+  {
+   "id": "401921247",
+   "sport": "cbb",
+   "kick": "2026-12-19T19:00:00Z",
+   "home": "Navy",
+   "away": "Presbyterian",
+   "mk": "spread",
+   "side": "home",
+   "line": -4.5,
+   "price": -126.0,
+   "edge": 3.8,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": -0.7,
+   "tm": 134.2
   },
   {
    "id": "401921675",
@@ -2356,7 +2372,7 @@
    "mk": "total",
    "side": "over",
    "line": 126.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 3.3,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
@@ -2378,22 +2394,6 @@
    "why": "edge under 6 (season: late)",
    "m": 1.9,
    "tm": 154.4
-  },
-  {
-   "id": "401917945",
-   "sport": "cbb",
-   "kick": "2026-12-20T01:00:00Z",
-   "home": "Oral Roberts",
-   "away": "Central Arkansas",
-   "mk": "total",
-   "side": "over",
-   "line": 149.5,
-   "price": -126.0,
-   "edge": 3.8,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": -1.6,
-   "tm": 153.3
   }
  ],
  "games": {
@@ -2630,7 +2630,7 @@
    "side": "home",
    "line": 2.5,
    "price": -116.0,
-   "edge": 0.1,
+   "edge": 0.2,
    "ev": null,
    "units": 0.0,
    "home": "Georgetown",
@@ -2929,7 +2929,7 @@
    "mk": "spread",
    "side": "home",
    "line": -15.5,
-   "price": -137.0,
+   "price": -142.0,
    "edge": 6.4,
    "ev": null,
    "units": 0.0,
@@ -3037,7 +3037,7 @@
    "mk": "total",
    "side": "under",
    "line": 152.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 1.8,
    "ev": null,
    "units": 0.0,
@@ -3096,9 +3096,9 @@
   "401929203": {
    "mk": "spread",
    "side": "home",
-   "line": 20.5,
-   "price": -131.0,
-   "edge": 2.5,
+   "line": 21.5,
+   "price": -126.0,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "Texas State",
@@ -3106,11 +3106,11 @@
    "state": "under"
   },
   "401920353": {
-   "mk": "spread",
-   "side": "home",
-   "line": 5.5,
-   "price": -126.0,
-   "edge": 1.7,
+   "mk": "total",
+   "side": "over",
+   "line": 154.5,
+   "price": -116.0,
+   "edge": 1.5,
    "ev": null,
    "units": 0.0,
    "home": "Fresno State",
@@ -3205,7 +3205,7 @@
    "mk": "spread",
    "side": "home",
    "line": 7.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 0.7,
    "ev": null,
    "units": 0.0,
@@ -3240,9 +3240,9 @@
   "401921247": {
    "mk": "spread",
    "side": "home",
-   "line": -3.5,
-   "price": -121.0,
-   "edge": 2.8,
+   "line": -4.5,
+   "price": -126.0,
+   "edge": 3.8,
    "ev": null,
    "units": 0.0,
    "home": "Navy",
@@ -3313,7 +3313,7 @@
    "mk": "spread",
    "side": "away",
    "line": 4.5,
-   "price": -116.0,
+   "price": -131.0,
    "edge": 1.8,
    "ev": null,
    "units": 0.0,
@@ -3373,7 +3373,7 @@
    "mk": "total",
    "side": "over",
    "line": 138.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 1.8,
    "ev": null,
    "units": 0.0,
@@ -3385,7 +3385,7 @@
    "mk": "total",
    "side": "over",
    "line": 126.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -3446,7 +3446,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 44688,
+  "snapshots": 44709,
   "buckets": [
    {
     "when": "24h+",
@@ -3459,18 +3459,18 @@
    },
    {
     "when": "6-24h",
-    "clvN": 8481,
+    "clvN": 8483,
     "clvRet": -0.0115,
-    "clvT": -6.65,
+    "clvT": -6.66,
     "clv": 0.56,
     "beat": 0.372,
     "still": 0.403
    },
    {
     "when": "1-6h",
-    "clvN": 3080,
+    "clvN": 3082,
     "clvRet": -0.0429,
-    "clvT": -41.82,
+    "clvT": -41.85,
     "clv": 0.04,
     "beat": 0.158,
     "still": 0.706
@@ -23045,7 +23045,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-19T13:43:32Z",
+ "checked": "2026-12-19T13:48:05Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
