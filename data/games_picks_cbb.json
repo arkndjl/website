@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-19T14:51:20Z",
+ "asof": "2026-12-19T14:56:38Z",
  "recenter": {
-  "2026-12-19": 0.53
+  "2026-12-19": 0.5
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-19T13:40:34Z",
-  "ageH": 1.2,
+  "ageH": 1.3,
   "stale": false
  },
  "picks": [
@@ -2044,6 +2044,22 @@
    "tm": 162.3
   },
   {
+   "id": "401924958",
+   "sport": "cbb",
+   "kick": "2026-12-19T21:30:00Z",
+   "home": "Houston Christian",
+   "away": "LSU New Orleans",
+   "mk": "spread",
+   "side": "home",
+   "line": 6.5,
+   "price": -121.0,
+   "edge": 1.7,
+   "x": 1.5,
+   "why": "no edge at -121",
+   "m": 8.2,
+   "tm": 152.2
+  },
+  {
    "id": "401925017",
    "sport": "cbb",
    "kick": "2026-12-19T21:30:00Z",
@@ -2156,22 +2172,6 @@
    "tm": 158.2
   },
   {
-   "id": "401925870",
-   "sport": "cbb",
-   "kick": "2026-12-20T01:30:00Z",
-   "home": "Tulsa",
-   "away": "Utah State",
-   "mk": "total",
-   "side": "over",
-   "line": 152.5,
-   "price": -131.0,
-   "edge": 4.9,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": -12.3,
-   "tm": 157.4
-  },
-  {
    "id": "401917973",
    "sport": "cbb",
    "kick": "2026-12-19T19:00:00Z",
@@ -2202,6 +2202,22 @@
    "why": "edge under 4 (game: conference)",
    "m": 0.3,
    "tm": 130.8
+  },
+  {
+   "id": "401929203",
+   "sport": "cbb",
+   "kick": "2026-12-19T19:30:00Z",
+   "home": "Texas State",
+   "away": "Texas Southern",
+   "mk": "spread",
+   "side": "home",
+   "line": 19.5,
+   "price": -126.0,
+   "edge": 3.5,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 23.0,
+   "tm": 145.9
   },
   {
    "id": "401920407",
@@ -2316,6 +2332,22 @@
    "tm": 129.8
   },
   {
+   "id": "401925870",
+   "sport": "cbb",
+   "kick": "2026-12-20T01:30:00Z",
+   "home": "Tulsa",
+   "away": "Utah State",
+   "mk": "total",
+   "side": "over",
+   "line": 153.5,
+   "price": -116.0,
+   "edge": 3.9,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": -12.3,
+   "tm": 157.4
+  },
+  {
    "id": "401918964",
    "sport": "cbb",
    "kick": "2026-12-20T00:00:00Z",
@@ -2362,38 +2394,6 @@
    "why": "edge under 5.5 (game: conference)",
    "m": -15.2,
    "tm": 151.1
-  },
-  {
-   "id": "401909747",
-   "sport": "cbb",
-   "kick": "2026-12-19T23:30:00Z",
-   "home": "Arizona",
-   "away": "Arkansas",
-   "mk": "total",
-   "side": "over",
-   "line": 158.5,
-   "price": -137.0,
-   "edge": 3.0,
-   "x": 5.0,
-   "why": "edge under 5 (tier: power)",
-   "m": 5.3,
-   "tm": 161.5
-  },
-  {
-   "id": "401919053",
-   "sport": "cbb",
-   "kick": "2026-12-19T22:00:00Z",
-   "home": "TCU",
-   "away": "Holy Cross",
-   "mk": "total",
-   "side": "under",
-   "line": 148.5,
-   "price": -112.0,
-   "edge": 3.6,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 37.7,
-   "tm": 144.9
   }
  ],
  "games": {
@@ -2556,9 +2556,9 @@
   "401925870": {
    "mk": "total",
    "side": "over",
-   "line": 152.5,
-   "price": -131.0,
-   "edge": 4.9,
+   "line": 153.5,
+   "price": -116.0,
+   "edge": 3.9,
    "ev": null,
    "units": 0.0,
    "home": "Tulsa",
@@ -2713,7 +2713,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -3096,9 +3096,9 @@
   "401929203": {
    "mk": "spread",
    "side": "home",
-   "line": 20.5,
-   "price": -107.0,
-   "edge": 2.5,
+   "line": 19.5,
+   "price": -126.0,
+   "edge": 3.5,
    "ev": null,
    "units": 0.0,
    "home": "Texas State",
@@ -3204,9 +3204,9 @@
   "401924958": {
    "mk": "spread",
    "side": "home",
-   "line": 7.5,
-   "price": -112.0,
-   "edge": 0.7,
+   "line": 6.5,
+   "price": -121.0,
+   "edge": 1.7,
    "ev": null,
    "units": 0.0,
    "home": "Houston Christian",
@@ -3325,7 +3325,7 @@
    "mk": "total",
    "side": "over",
    "line": 140.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -3337,7 +3337,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 2.2,
    "ev": null,
    "units": 0.0,
@@ -3446,7 +3446,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 44882,
+  "snapshots": 44916,
   "buckets": [
    {
     "when": "24h+",
@@ -3461,19 +3461,19 @@
     "when": "6-24h",
     "clvN": 8496,
     "clvRet": -0.0109,
-    "clvT": -6.34,
+    "clvT": -6.33,
     "clv": 0.57,
     "beat": 0.376,
     "still": 0.4
    },
    {
     "when": "1-6h",
-    "clvN": 3097,
-    "clvRet": -0.0428,
-    "clvT": -42.05,
+    "clvN": 3101,
+    "clvRet": -0.0429,
+    "clvT": -42.12,
     "clv": 0.04,
     "beat": 0.158,
-    "still": 0.706
+    "still": 0.707
    },
    {
     "when": "<1h",
@@ -23045,7 +23045,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-19T14:51:20Z",
+ "checked": "2026-12-19T14:56:38Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
