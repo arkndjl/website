@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-19T20:30Z",
+ "asof": "2026-12-19T22:04Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,7 +10,7 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1183,
+   "players": 1185,
    "rows": 5302
   },
   "cfb": {
@@ -1106,11 +1106,11 @@
      "rows": 2190
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 17,
+     "flags": 18,
      "rows": 642
     },
     "static/data/nfl-war.json": {
-     "flags": 110,
+     "flags": 111,
      "rows": 1936
     },
     "static/data/pctl-nfl.json": {
@@ -1122,7 +1122,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 46,
+     "flags": 47,
      "rows": 1650
     }
    },
@@ -1144,6 +1144,24 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "ATL"
+    },
+    {
+     "d": "2026-12-19",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Let go by Baltimore",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-19",
+      "head": "Let go by Baltimore",
+      "kind": "waived"
+     },
+     "pid": "15512",
+     "player": "Riley Patterson",
+     "pos": "K",
+     "rotowire": "FA",
+     "site": "BAL"
     },
     {
      "d": "2026-09-16",
@@ -1270,24 +1288,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "NO"
-    },
-    {
-     "d": "2026-12-16",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "released",
-     "head": "Taking over as Giants kicker",
-     "kind": null,
-     "move": {
-      "d": "2026-08-30",
-      "head": "Waived after injury settlement",
-      "kind": "waived"
-     },
-     "pid": "18744",
-     "player": "Ben Sauls",
-     "pos": "K",
-     "rotowire": "FA",
-     "site": "NYG"
     },
     {
      "d": "2026-08-31",
@@ -3288,6 +3288,24 @@
      "site": "PIT"
     },
     {
+     "d": "2026-12-19",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Let go by Baltimore",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-19",
+      "head": "Let go by Baltimore",
+      "kind": "waived"
+     },
+     "pid": "15512",
+     "player": "Riley Patterson",
+     "pos": "K",
+     "rotowire": "FA",
+     "site": "BAL"
+    },
+    {
      "d": "2026-12-01",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -3376,6 +3394,24 @@
      "pos": "QB",
      "rotowire": "FA",
      "site": "ATL"
+    },
+    {
+     "d": "2026-12-19",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "released",
+     "head": "Let go by Baltimore",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-19",
+      "head": "Let go by Baltimore",
+      "kind": "waived"
+     },
+     "pid": "15512",
+     "player": "Riley Patterson",
+     "pos": "K",
+     "rotowire": "FA",
+     "site": "BAL"
     },
     {
      "d": "2026-10-26",
@@ -6114,6 +6150,24 @@
      "site": "NO"
     },
     {
+     "d": "2026-12-19",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "released",
+     "head": "Let go by Baltimore",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-19",
+      "head": "Let go by Baltimore",
+      "kind": "waived"
+     },
+     "pid": "15512",
+     "player": "Riley Patterson",
+     "pos": "K",
+     "rotowire": "FA",
+     "site": "BAL"
+    },
+    {
      "d": "2026-12-14",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6421,7 +6475,7 @@
     }
    ],
    "joined": 0,
-   "players": 2419,
+   "players": 2420,
    "rows": 8344
   },
   "nhl": {

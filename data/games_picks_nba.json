@@ -1,7 +1,7 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-19T21:25:05Z",
+ "asof": "2026-12-19T22:08:01Z",
  "recenter": {
   "2026-12-19": 0.92
  },
@@ -328,7 +328,7 @@
  },
  "model": {
   "asof": "2026-12-19T19:51:09Z",
-  "ageH": 1.6,
+  "ageH": 2.3,
   "stale": false
  },
  "picks": [],
@@ -368,6 +368,22 @@
    "tm": 231.3
   },
   {
+   "id": "401910145",
+   "sport": "nba",
+   "kick": "2026-12-19T23:00:00Z",
+   "home": "CHA",
+   "away": "POR",
+   "mk": "spread",
+   "side": "home",
+   "line": -4.5,
+   "price": -121.0,
+   "edge": 1.9,
+   "x": 5.0,
+   "why": "edge under 5 (role: dog)",
+   "m": -2.6,
+   "tm": 214.0
+  },
+  {
    "id": "401910146",
    "sport": "nba",
    "kick": "2026-12-20T00:00:00Z",
@@ -382,31 +398,15 @@
    "why": "edge under 5 (role: dog)",
    "m": 3.2,
    "tm": 217.3
-  },
-  {
-   "id": "401910145",
-   "sport": "nba",
-   "kick": "2026-12-19T23:00:00Z",
-   "home": "CHA",
-   "away": "POR",
-   "mk": "spread",
-   "side": "home",
-   "line": -3.5,
-   "price": -103.0,
-   "edge": 0.9,
-   "x": 4.0,
-   "why": "edge under 4 (line: <4)",
-   "m": -2.6,
-   "tm": 214.0
   }
  ],
  "games": {
   "401910145": {
    "mk": "spread",
    "side": "home",
-   "line": -3.5,
-   "price": -103.0,
-   "edge": 0.9,
+   "line": -4.5,
+   "price": -121.0,
+   "edge": 1.9,
    "ev": null,
    "units": 0.0,
    "home": "CHA",
@@ -502,7 +502,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 8587,
+  "snapshots": 8590,
   "buckets": [
    {
     "when": "24h+",
@@ -524,12 +524,12 @@
    },
    {
     "when": "1-6h",
-    "clvN": 629,
+    "clvN": 630,
     "clvRet": -0.0407,
-    "clvT": -10.46,
+    "clvT": -10.48,
     "clv": 0.1,
-    "beat": 0.242,
-    "still": 0.572
+    "beat": 0.241,
+    "still": 0.573
    },
    {
     "when": "<1h",
@@ -7177,15 +7177,9 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-19T21:25:05Z",
+ "checked": "2026-12-19T22:08:01Z",
  "nightCap": {
   "cap": 40.0,
-  "nights": {
-   "2026-12-19": {
-    "raw": 0.5,
-    "scale": 1.0,
-    "down": 1.75
-   }
-  }
+  "nights": {}
  }
 }
