@@ -13,7 +13,7 @@
  "min": 100,
  "repl": {
   "F": -0.296,
-  "D": -0.38,
+  "D": -0.373,
   "G": -0.058
  },
  "rows": [
@@ -22,13 +22,13 @@
    "team": "MTL",
    "pos": "LD",
    "str": 2,
-   "g": 0.259,
+   "g": 0.26,
    "use": 4725,
    "pos2": "D",
    "age": 22,
    "starter": {
     "name": "Mike Matheson",
-    "g": -0.193,
+    "g": -0.191,
     "use": 4198,
     "age": 32
    },
@@ -43,7 +43,7 @@
    "team": "DAL",
    "pos": "RW",
    "str": 2,
-   "g": 0.351,
+   "g": 0.35,
    "use": 3693,
    "pos2": "R",
    "age": 29,
@@ -85,8 +85,8 @@
    "team": "NYI",
    "pos": "RW",
    "str": 2,
-   "g": 0.246,
-   "use": 2571,
+   "g": 0.247,
+   "use": 2591,
    "pos2": "C",
    "age": 29,
    "starter": {
@@ -96,10 +96,31 @@
     "age": 35
    },
    "gap": 0.41,
-   "mgap": 0.387,
+   "mgap": 0.404,
    "logo": "/img/nhl/nyi.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3899946.png&w=96&h=70&scale=crop",
-   "xgap": 0.382
+   "xgap": 0.384
+  },
+  {
+   "name": "Rasmus Dahlin",
+   "team": "BUF",
+   "pos": "RD",
+   "str": 2,
+   "g": 0.186,
+   "use": 4435,
+   "pos2": "D",
+   "age": 26,
+   "starter": {
+    "name": "Mattias Samuelsson",
+    "g": -0.229,
+    "use": 3634,
+    "age": 26
+   },
+   "gap": 0.42,
+   "mgap": 0.353,
+   "logo": "/img/nhl/buf.png",
+   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4294163.png&w=96&h=70&scale=crop",
+   "xgap": 0.328
   },
   {
    "name": "Luke Evangelista",
@@ -121,27 +142,6 @@
    "logo": "/img/nhl/njd.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4697446.png&w=96&h=70&scale=crop",
    "xgap": 0.327
-  },
-  {
-   "name": "Rasmus Dahlin",
-   "team": "BUF",
-   "pos": "RD",
-   "str": 2,
-   "g": 0.184,
-   "use": 4435,
-   "pos2": "D",
-   "age": 26,
-   "starter": {
-    "name": "Mattias Samuelsson",
-    "g": -0.23,
-    "use": 3634,
-    "age": 26
-   },
-   "gap": 0.41,
-   "mgap": 0.353,
-   "logo": "/img/nhl/buf.png",
-   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4294163.png&w=96&h=70&scale=crop",
-   "xgap": 0.321
   },
   {
    "name": "Marco Rossi",
@@ -190,39 +190,39 @@
    "team": "COL",
    "pos": "RW",
    "str": 2,
-   "g": 0.188,
-   "use": 3769,
+   "g": 0.189,
+   "use": 3790,
    "pos2": "C",
    "age": 27,
    "starter": {
     "name": "T.J. Hughes",
-    "g": -0.148,
-    "use": 529,
+    "g": -0.14,
+    "use": 547,
     "age": 24
    },
-   "gap": 0.34,
-   "mgap": 0.626,
+   "gap": 0.33,
+   "mgap": 0.585,
    "logo": "/img/nhl/col.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4233586.png&w=96&h=70&scale=crop",
-   "xgap": 0.276
+   "xgap": 0.264
   },
   {
    "name": "Nikolaj Ehlers",
    "team": "CAR",
    "pos": "LW",
    "str": 3,
-   "g": 0.269,
-   "use": 2868,
+   "g": 0.276,
+   "use": 2883,
    "pos2": "L",
    "age": 30,
    "starter": {
     "name": "William Carrier",
-    "g": -0.048,
-    "use": 1695,
+    "g": -0.047,
+    "use": 1707,
     "age": 31
    },
    "gap": 0.32,
-   "mgap": 0.346,
+   "mgap": 0.344,
    "logo": "/img/nhl/car.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3114741.png&w=96&h=70&scale=crop",
    "xgap": 0.264
@@ -295,21 +295,42 @@
    "team": "CAR",
    "pos": "LD",
    "str": 3,
-   "g": 0.025,
-   "use": 2962,
+   "g": 0.029,
+   "use": 2978,
    "pos2": "D",
    "age": 33,
    "starter": {
     "name": "Jaccob Slavin",
-    "g": -0.225,
-    "use": 3278,
+    "g": -0.224,
+    "use": 3302,
     "age": 32
    },
    "gap": 0.25,
-   "mgap": 0.27,
+   "mgap": 0.304,
    "logo": "/img/nhl/car.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3025662.png&w=96&h=70&scale=crop",
-   "xgap": 0.185
+   "xgap": 0.189
+  },
+  {
+   "name": "Devon Toews",
+   "team": "COL",
+   "pos": "LD",
+   "str": 2,
+   "g": -0.11,
+   "use": 4196,
+   "pos2": "D",
+   "age": 32,
+   "starter": {
+    "name": "Brett Kulak",
+    "g": -0.298,
+    "use": 3924,
+    "age": 32
+   },
+   "gap": 0.19,
+   "mgap": 0.56,
+   "logo": "/img/nhl/col.png",
+   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3096249.png&w=96&h=70&scale=crop",
+   "xgap": 0.188
   },
   {
    "name": "Gabriel Vilardi",
@@ -333,59 +354,38 @@
    "xgap": 0.182
   },
   {
-   "name": "Devon Toews",
-   "team": "COL",
-   "pos": "LD",
-   "str": 2,
-   "g": -0.113,
-   "use": 4167,
-   "pos2": "D",
-   "age": 32,
-   "starter": {
-    "name": "Brett Kulak",
-    "g": -0.298,
-    "use": 3905,
-    "age": 32
-   },
-   "gap": 0.18,
-   "mgap": 0.535,
-   "logo": "/img/nhl/col.png",
-   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3096249.png&w=96&h=70&scale=crop",
-   "xgap": 0.177
-  },
-  {
    "name": "Alexander Nikishin",
    "team": "CAR",
    "pos": "RD",
    "str": 3,
-   "g": -0.201,
-   "use": 1719,
+   "g": -0.197,
+   "use": 1733,
    "pos2": "D",
    "age": 24,
    "starter": {
     "name": "Jalen Chatfield",
-    "g": -0.319,
-    "use": 3637,
+    "g": -0.318,
+    "use": 3658,
     "age": 30
    },
    "gap": 0.12,
-   "mgap": 0.344,
+   "mgap": 0.363,
    "logo": "/img/nhl/car.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4915850.png&w=96&h=70&scale=crop",
-   "xgap": 0.167
+   "xgap": 0.169
   },
   {
    "name": "Simon Edvinsson",
    "team": "DET",
    "pos": "LD",
    "str": 2,
-   "g": -0.151,
+   "g": -0.149,
    "use": 3367,
    "pos2": "D",
    "age": 23,
    "starter": {
     "name": "Albert Johansson",
-    "g": -0.332,
+    "g": -0.329,
     "use": 2719,
     "age": 25
    },
@@ -400,7 +400,7 @@
    "team": "WSH",
    "pos": "RW",
    "str": 3,
-   "g": -0.007,
+   "g": -0.008,
    "use": 3700,
    "pos2": "R",
    "age": 30,
@@ -410,11 +410,32 @@
     "use": 2714,
     "age": 29
    },
-   "gap": 0.19,
+   "gap": 0.18,
    "mgap": 0.366,
    "logo": "/img/nhl/wsh.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3114766.png&w=96&h=70&scale=crop",
-   "xgap": 0.153
+   "xgap": 0.146
+  },
+  {
+   "name": "K'Andre Miller",
+   "team": "CAR",
+   "pos": "LD",
+   "str": 2,
+   "g": -0.109,
+   "use": 3958,
+   "pos2": "D",
+   "age": 26,
+   "starter": {
+    "name": "Jaccob Slavin",
+    "g": -0.224,
+    "use": 3302,
+    "age": 32
+   },
+   "gap": 0.12,
+   "mgap": 0.172,
+   "logo": "/img/nhl/car.png",
+   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4352770.png&w=96&h=70&scale=crop",
+   "xgap": 0.145
   },
   {
    "name": "Logan Cooley",
@@ -436,27 +457,6 @@
    "logo": "/img/nhl/uta.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/5080143.png&w=96&h=70&scale=crop",
    "xgap": 0.138
-  },
-  {
-   "name": "K'Andre Miller",
-   "team": "CAR",
-   "pos": "LD",
-   "str": 2,
-   "g": -0.112,
-   "use": 3937,
-   "pos2": "D",
-   "age": 26,
-   "starter": {
-    "name": "Jaccob Slavin",
-    "g": -0.225,
-    "use": 3278,
-    "age": 32
-   },
-   "gap": 0.11,
-   "mgap": 0.165,
-   "logo": "/img/nhl/car.png",
-   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4352770.png&w=96&h=70&scale=crop",
-   "xgap": 0.137
   },
   {
    "name": "Anthony Cirelli",
@@ -484,13 +484,13 @@
    "team": "NJD",
    "pos": "RD",
    "str": 2,
-   "g": -0.082,
+   "g": -0.081,
    "use": 3928,
    "pos2": "D",
    "age": 23,
    "starter": {
     "name": "Brett Pesce",
-    "g": -0.186,
+    "g": -0.184,
     "use": 2878,
     "age": 31
    },
@@ -526,63 +526,63 @@
    "team": "CAR",
    "pos": "RD",
    "str": 2,
-   "g": -0.167,
-   "use": 3851,
+   "g": -0.163,
+   "use": 3873,
    "pos2": "D",
    "age": 31,
    "starter": {
     "name": "Jalen Chatfield",
-    "g": -0.319,
-    "use": 3637,
+    "g": -0.318,
+    "use": 3658,
     "age": 30
    },
    "gap": 0.15,
-   "mgap": 0.31,
+   "mgap": 0.328,
    "logo": "/img/nhl/car.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4272905.png&w=96&h=70&scale=crop",
-   "xgap": 0.117
+   "xgap": 0.12
   },
   {
    "name": "Jordan Spence",
    "team": "OTT",
    "pos": "RD",
    "str": 2,
-   "g": -0.058,
+   "g": -0.056,
    "use": 3436,
    "pos2": "D",
    "age": 25,
    "starter": {
     "name": "Artem Zub",
-    "g": -0.122,
+    "g": -0.121,
     "use": 3409,
     "age": 30
    },
-   "gap": 0.06,
-   "mgap": 0.286,
+   "gap": 0.07,
+   "mgap": 0.284,
    "logo": "/img/nhl/ott.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4588190.png&w=96&h=70&scale=crop",
-   "xgap": 0.106
+   "xgap": 0.113
   },
   {
    "name": "Mitch Marner",
    "team": "VGK",
    "pos": "RW",
    "str": 2,
-   "g": 0.446,
-   "use": 4039,
+   "g": 0.449,
+   "use": 4061,
    "pos2": "R",
    "age": 29,
    "starter": {
     "name": "Mark Stone",
     "g": 0.345,
-    "use": 3014,
+    "use": 3036,
     "age": 34
    },
    "gap": 0.1,
-   "mgap": 0.044,
+   "mgap": 0.051,
    "logo": "/img/nhl/vgk.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3899937.png&w=96&h=70&scale=crop",
-   "xgap": 0.104
+   "xgap": 0.105
   },
   {
    "name": "Tommy Novak",
@@ -631,13 +631,13 @@
    "team": "UTA",
    "pos": "RD",
    "str": 3,
-   "g": -0.156,
+   "g": -0.154,
    "use": 2642,
    "pos2": "D",
    "age": 29,
    "starter": {
     "name": "Andrew Peeke",
-    "g": -0.282,
+    "g": -0.28,
     "use": 3601,
     "age": 28
    },
@@ -648,17 +648,38 @@
    "xgap": 0.094
   },
   {
+   "name": "Jackson Blake",
+   "team": "CAR",
+   "pos": "RW",
+   "str": 2,
+   "g": 0.102,
+   "use": 3072,
+   "pos2": "R",
+   "age": 23,
+   "starter": {
+    "name": "Andrei Svechnikov",
+    "g": 0.035,
+    "use": 3141,
+    "age": 26
+   },
+   "gap": 0.07,
+   "mgap": 0.257,
+   "logo": "/img/nhl/car.png",
+   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/5103645.png&w=96&h=70&scale=crop",
+   "xgap": 0.091
+  },
+  {
    "name": "Thomas Harley",
    "team": "DAL",
    "pos": "LD",
    "str": 2,
-   "g": -0.057,
+   "g": -0.055,
    "use": 4264,
    "pos2": "D",
    "age": 25,
    "starter": {
     "name": "Esa Lindell",
-    "g": -0.115,
+    "g": -0.113,
     "use": 4318,
     "age": 32
    },
@@ -669,38 +690,17 @@
    "xgap": 0.089
   },
   {
-   "name": "Jackson Blake",
-   "team": "CAR",
-   "pos": "RW",
-   "str": 2,
-   "g": 0.099,
-   "use": 3053,
-   "pos2": "R",
-   "age": 23,
-   "starter": {
-    "name": "Andrei Svechnikov",
-    "g": 0.03,
-    "use": 3123,
-    "age": 26
-   },
-   "gap": 0.07,
-   "mgap": 0.236,
-   "logo": "/img/nhl/car.png",
-   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/5103645.png&w=96&h=70&scale=crop",
-   "xgap": 0.088
-  },
-  {
    "name": "Tristan Luneau",
    "team": "ANA",
    "pos": "RD",
    "str": 2,
-   "g": -0.179,
+   "g": -0.176,
    "use": 864,
    "pos2": "D",
    "age": 22,
    "starter": {
     "name": "Ian Moore",
-    "g": -0.265,
+    "g": -0.262,
     "use": 1270,
     "age": 24
    },
@@ -715,13 +715,13 @@
    "team": "SJS",
    "pos": "LD",
    "str": 3,
-   "g": -0.065,
+   "g": -0.064,
    "use": 3926,
    "pos2": "D",
    "age": 35,
    "starter": {
     "name": "Darnell Nurse",
-    "g": -0.227,
+    "g": -0.226,
     "use": 4213,
     "age": 31
    },
@@ -820,18 +820,18 @@
    "team": "CAR",
    "pos": "RW",
    "str": 3,
-   "g": 0.119,
-   "use": 3139,
+   "g": 0.124,
+   "use": 3156,
    "pos2": "R",
    "age": 24,
    "starter": {
     "name": "Andrei Svechnikov",
-    "g": 0.03,
-    "use": 3123,
+    "g": 0.035,
+    "use": 3141,
     "age": 26
    },
    "gap": 0.09,
-   "mgap": 0.123,
+   "mgap": 0.13,
    "logo": "/img/nhl/car.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4697396.png&w=96&h=70&scale=crop",
    "xgap": 0.079
@@ -841,13 +841,13 @@
    "team": "CGY",
    "pos": "RD",
    "str": 2,
-   "g": -0.278,
+   "g": -0.276,
    "use": 2493,
    "pos2": "D",
    "age": 22,
    "starter": {
     "name": "Zach Whitecloud",
-    "g": -0.307,
+    "g": -0.305,
     "use": 3648,
     "age": 29
    },
@@ -862,13 +862,13 @@
    "team": "PIT",
    "pos": "LD",
    "str": 3,
-   "g": -0.191,
+   "g": -0.189,
    "use": 3262,
    "pos2": "D",
    "age": 28,
    "starter": {
     "name": "Trevor van Riemsdyk",
-    "g": -0.214,
+    "g": -0.212,
     "use": 2869,
     "age": 35
    },
@@ -883,13 +883,13 @@
    "team": "UTA",
    "pos": "RD",
    "str": 2,
-   "g": -0.125,
+   "g": -0.124,
    "use": 4546,
    "pos2": "D",
    "age": 32,
    "starter": {
     "name": "Andrew Peeke",
-    "g": -0.282,
+    "g": -0.28,
     "use": 3601,
     "age": 28
    },
@@ -936,7 +936,7 @@
     "age": 30
    },
    "gap": 0.06,
-   "mgap": 0.022,
+   "mgap": 0.024,
    "logo": "/img/nhl/phi.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4565230.png&w=96&h=70&scale=crop",
    "xgap": 0.073
@@ -988,13 +988,13 @@
    "team": "TOR",
    "pos": "LD",
    "str": 2,
-   "g": -0.072,
+   "g": -0.07,
    "use": 4027,
    "pos2": "D",
    "age": 32,
    "starter": {
     "name": "Jake McCabe",
-    "g": -0.162,
+    "g": -0.16,
     "use": 3949,
     "age": 32
    },
@@ -1003,27 +1003,6 @@
    "logo": "/img/nhl/tor.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/2976833.png&w=96&h=70&scale=crop",
    "xgap": 0.064
-  },
-  {
-   "name": "Fabian Zetterlund",
-   "team": "OTT",
-   "pos": "LW",
-   "str": 2,
-   "g": -0.049,
-   "use": 2934,
-   "pos2": "L",
-   "age": 27,
-   "starter": {
-    "name": "Andre Burakovsky",
-    "g": -0.1,
-    "use": 2570,
-    "age": 31
-   },
-   "gap": 0.05,
-   "mgap": 0.054,
-   "logo": "/img/nhl/ott.png",
-   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4587837.png&w=96&h=70&scale=crop",
-   "xgap": 0.06
   },
   {
    "name": "Drake Batherson",
@@ -1051,13 +1030,13 @@
    "team": "PHI",
    "pos": "RD",
    "str": 2,
-   "g": -0.247,
+   "g": -0.245,
    "use": 3911,
    "pos2": "D",
    "age": 24,
    "starter": {
     "name": "Rasmus Ristolainen",
-    "g": -0.262,
+    "g": -0.26,
     "use": 2641,
     "age": 31
    },
@@ -1072,13 +1051,13 @@
    "team": "NJD",
    "pos": "RD",
    "str": 3,
-   "g": -0.066,
+   "g": -0.065,
    "use": 3655,
    "pos2": "D",
    "age": 33,
    "starter": {
     "name": "Brett Pesce",
-    "g": -0.186,
+    "g": -0.184,
     "use": 2878,
     "age": 31
    },
@@ -1146,31 +1125,31 @@
     "age": 34
    },
    "gap": 0.03,
-   "mgap": 0.032,
+   "mgap": 0.031,
    "logo": "/img/nhl/sea.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3942073.png&w=96&h=70&scale=crop",
-   "xgap": 0.043
+   "xgap": 0.042
   },
   {
    "name": "Adam Pelech",
    "team": "NYI",
    "pos": "LD",
    "str": 2,
-   "g": -0.191,
-   "use": 3658,
+   "g": -0.193,
+   "use": 3680,
    "pos2": "D",
    "age": 32,
    "starter": {
     "name": "Logan Stanley",
     "g": -0.306,
-    "use": 2893,
+    "use": 2917,
     "age": 28
    },
    "gap": 0.11,
-   "mgap": 0.153,
+   "mgap": 0.146,
    "logo": "/img/nhl/nyi.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3069621.png&w=96&h=70&scale=crop",
-   "xgap": 0.04
+   "xgap": 0.039
   },
   {
    "name": "William Nylander",
@@ -1191,6 +1170,27 @@
    "mgap": 0.022,
    "logo": "/img/nhl/tor.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3114736.png&w=96&h=70&scale=crop",
+   "xgap": 0.038
+  },
+  {
+   "name": "Taylor Hall",
+   "team": "CAR",
+   "pos": "LW",
+   "str": 2,
+   "g": 0.047,
+   "use": 2699,
+   "pos2": "L",
+   "age": 34,
+   "starter": {
+    "name": "William Carrier",
+    "g": -0.047,
+    "use": 1707,
+    "age": 31
+   },
+   "gap": 0.09,
+   "mgap": 0.182,
+   "logo": "/img/nhl/car.png",
+   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/5428.png&w=96&h=70&scale=crop",
    "xgap": 0.038
   },
   {
@@ -1215,27 +1215,6 @@
    "xgap": 0.038
   },
   {
-   "name": "Taylor Hall",
-   "team": "CAR",
-   "pos": "LW",
-   "str": 2,
-   "g": 0.042,
-   "use": 2683,
-   "pos2": "L",
-   "age": 34,
-   "starter": {
-    "name": "William Carrier",
-    "g": -0.048,
-    "use": 1695,
-    "age": 31
-   },
-   "gap": 0.09,
-   "mgap": 0.165,
-   "logo": "/img/nhl/car.png",
-   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/5428.png&w=96&h=70&scale=crop",
-   "xgap": 0.036
-  },
-  {
    "name": "Matvei Gridin",
    "team": "CGY",
    "pos": "RW",
@@ -1246,7 +1225,7 @@
    "age": 20,
    "starter": {
     "name": "Matt Coronato",
-    "g": -0.058,
+    "g": -0.059,
     "use": 3326,
     "age": 23
    },
@@ -1261,13 +1240,13 @@
    "team": "BOS",
    "pos": "LD",
    "str": 2,
-   "g": -0.222,
+   "g": -0.22,
    "use": 3326,
    "pos2": "D",
    "age": 25,
    "starter": {
     "name": "Jonathan Aspirot",
-    "g": -0.305,
+    "g": -0.301,
     "use": 1207,
     "age": 27
    },
@@ -1303,21 +1282,21 @@
    "team": "COL",
    "pos": "LD",
    "str": 3,
-   "g": -0.27,
-   "use": 1090,
+   "g": -0.267,
+   "use": 1098,
    "pos2": "D",
    "age": 33,
    "starter": {
     "name": "Brett Kulak",
     "g": -0.298,
-    "use": 3905,
+    "use": 3924,
     "age": 32
    },
    "gap": 0.03,
-   "mgap": 0.154,
+   "mgap": 0.162,
    "logo": "/img/nhl/col.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/2563077.png&w=96&h=70&scale=crop",
-   "xgap": 0.01
+   "xgap": 0.011
   },
   {
    "name": "Quinton Byfield",
@@ -1330,7 +1309,7 @@
    "age": 24,
    "starter": {
     "name": "Alex Laferriere",
-    "g": -0.042,
+    "g": -0.043,
     "use": 3408,
     "age": 24
    },
@@ -1387,13 +1366,13 @@
    "team": "WSH",
    "pos": "LD",
    "str": 2,
-   "g": -0.119,
+   "g": -0.117,
    "use": 3076,
    "pos2": "D",
    "age": 26,
    "starter": {
     "name": "Jakob Chychrun",
-    "g": -0.135,
+    "g": -0.133,
     "use": 3989,
     "age": 28
    },
@@ -1414,12 +1393,12 @@
    "age": 30,
    "starter": {
     "name": "Carter Hart",
-    "g": -0.053,
-    "use": 2108,
+    "g": -0.052,
+    "use": 2171,
     "age": 28
    },
    "gap": 0.03,
-   "mgap": 0.127,
+   "mgap": 0.133,
    "logo": "/img/nhl/vgk.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3939714.png&w=96&h=70&scale=crop",
    "xgap": -0.002
@@ -1429,13 +1408,13 @@
    "team": "PHI",
    "pos": "RD",
    "str": 3,
-   "g": -0.212,
+   "g": -0.21,
    "use": 3343,
    "pos2": "D",
    "age": 33,
    "starter": {
     "name": "Rasmus Ristolainen",
-    "g": -0.262,
+    "g": -0.26,
     "use": 2641,
     "age": 31
    },
@@ -1450,13 +1429,13 @@
    "team": "BUF",
    "pos": "LD",
    "str": 2,
-   "g": -0.125,
+   "g": -0.124,
    "use": 4305,
    "pos2": "D",
    "age": 23,
    "starter": {
     "name": "Olen Zellweger",
-    "g": -0.141,
+    "g": -0.139,
     "use": 3087,
     "age": 23
    },
@@ -1471,34 +1450,55 @@
    "team": "FLA",
    "pos": "RD",
    "str": 2,
-   "g": -0.065,
+   "g": -0.063,
    "use": 3643,
    "pos2": "D",
    "age": 31,
    "starter": {
     "name": "Aaron Ekblad",
-    "g": -0.094,
+    "g": -0.092,
     "use": 3645,
     "age": 30
    },
    "gap": 0.03,
-   "mgap": -0.014,
+   "mgap": -0.013,
    "logo": "/img/nhl/fla.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3041992.png&w=96&h=70&scale=crop",
    "xgap": -0.011
+  },
+  {
+   "name": "Ben Hutton",
+   "team": "NYI",
+   "pos": "LD",
+   "str": 3,
+   "g": -0.278,
+   "use": 1267,
+   "pos2": "D",
+   "age": 33,
+   "starter": {
+    "name": "Logan Stanley",
+    "g": -0.306,
+    "use": 2917,
+    "age": 28
+   },
+   "gap": 0.03,
+   "mgap": 0.267,
+   "logo": "/img/nhl/nyi.png",
+   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3571762.png&w=96&h=70&scale=crop",
+   "xgap": -0.013
   },
   {
    "name": "Mario Ferraro",
    "team": "WPG",
    "pos": "RD",
    "str": 3,
-   "g": -0.241,
+   "g": -0.239,
    "use": 4082,
    "pos2": "D",
    "age": 27,
    "starter": {
     "name": "Elias Salomonsson",
-    "g": -0.325,
+    "g": -0.322,
     "use": 936,
     "age": 22
    },
@@ -1534,7 +1534,7 @@
    "team": "TBL",
    "pos": "LW",
    "str": 3,
-   "g": -0.037,
+   "g": -0.038,
    "use": 3113,
    "pos2": "R",
    "age": 31,
@@ -1555,13 +1555,13 @@
    "team": "BOS",
    "pos": "LD",
    "str": 3,
-   "g": -0.293,
+   "g": -0.288,
    "use": 334,
    "pos2": "D",
    "age": 23,
    "starter": {
     "name": "Jonathan Aspirot",
-    "g": -0.305,
+    "g": -0.301,
     "use": 1207,
     "age": 27
    },
@@ -1570,27 +1570,6 @@
    "logo": "/img/nhl/bos.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/5103647.png&w=96&h=70&scale=crop",
    "xgap": -0.017
-  },
-  {
-   "name": "Ben Hutton",
-   "team": "NYI",
-   "pos": "LD",
-   "str": 3,
-   "g": -0.285,
-   "use": 1251,
-   "pos2": "D",
-   "age": 33,
-   "starter": {
-    "name": "Logan Stanley",
-    "g": -0.306,
-    "use": 2893,
-    "age": 28
-   },
-   "gap": 0.02,
-   "mgap": 0.255,
-   "logo": "/img/nhl/nyi.png",
-   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3571762.png&w=96&h=70&scale=crop",
-   "xgap": -0.022
   },
   {
    "name": "Jared McCann",
@@ -1608,10 +1587,10 @@
     "age": 25
    },
    "gap": 0.05,
-   "mgap": 0.065,
+   "mgap": 0.063,
    "logo": "/img/nhl/sea.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3114777.png&w=96&h=70&scale=crop",
-   "xgap": -0.024
+   "xgap": -0.025
   },
   {
    "name": "Sean Monahan",
@@ -1639,13 +1618,13 @@
    "team": "WPG",
    "pos": "RD",
    "str": 2,
-   "g": -0.201,
+   "g": -0.199,
    "use": 3532,
    "pos2": "D",
    "age": 31,
    "starter": {
     "name": "Elias Salomonsson",
-    "g": -0.325,
+    "g": -0.322,
     "use": 936,
     "age": 22
    },
@@ -1660,13 +1639,13 @@
    "team": "CGY",
    "pos": "LD",
    "str": 2,
-   "g": -0.285,
+   "g": -0.283,
    "use": 3475,
    "pos2": "D",
    "age": 30,
    "starter": {
     "name": "Kevin Bahl",
-    "g": -0.32,
+    "g": -0.318,
     "use": 3580,
     "age": 26
    },
@@ -1702,13 +1681,13 @@
    "team": "CGY",
    "pos": "LD",
    "str": 3,
-   "g": -0.262,
+   "g": -0.26,
    "use": 2297,
    "pos2": "D",
    "age": 35,
    "starter": {
     "name": "Kevin Bahl",
-    "g": -0.32,
+    "g": -0.318,
     "use": 3580,
     "age": 26
    },
@@ -1734,7 +1713,7 @@
     "age": 24
    },
    "gap": 0.01,
-   "mgap": 0.271,
+   "mgap": 0.272,
    "logo": "/img/nhl/van.png",
    "xgap": -0.037
   },
@@ -1785,18 +1764,18 @@
    "team": "TBL",
    "pos": "LD",
    "str": 2,
-   "g": -0.138,
+   "g": -0.136,
    "use": 3201,
    "pos2": "D",
    "age": 37,
    "starter": {
     "name": "Charle-Edouard D'Astous",
-    "g": -0.183,
+    "g": -0.181,
     "use": 1908,
     "age": 28
    },
    "gap": 0.04,
-   "mgap": 0.13,
+   "mgap": 0.128,
    "logo": "/img/nhl/tbl.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4954.png&w=96&h=70&scale=crop",
    "xgap": -0.062
@@ -1817,10 +1796,10 @@
     "age": 21
    },
    "gap": 0.01,
-   "mgap": -0.096,
+   "mgap": -0.097,
    "logo": "/img/nhl/mtl.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4697686.png&w=96&h=70&scale=crop",
-   "xgap": -0.064
+   "xgap": -0.065
   },
   {
    "name": "Kevin Lankinen",
@@ -1838,31 +1817,10 @@
     "age": 24
    },
    "gap": 0.03,
-   "mgap": -0.014,
+   "mgap": -0.013,
    "logo": "/img/nhl/van.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4341584.png&w=96&h=70&scale=crop",
    "xgap": -0.068
-  },
-  {
-   "name": "Brandon Montour",
-   "team": "SEA",
-   "pos": "RD",
-   "str": 2,
-   "g": -0.119,
-   "use": 4112,
-   "pos2": "D",
-   "age": 32,
-   "starter": {
-    "name": "Ryker Evans",
-    "g": -0.164,
-    "use": 3378,
-    "age": 24
-   },
-   "gap": 0.05,
-   "mgap": -0.088,
-   "logo": "/img/nhl/sea.png",
-   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3115032.png&w=96&h=70&scale=crop",
-   "xgap": -0.073
   },
   {
    "name": "Mats Zuccarello",
@@ -1886,17 +1844,38 @@
    "xgap": -0.078
   },
   {
+   "name": "Brandon Montour",
+   "team": "SEA",
+   "pos": "RD",
+   "str": 2,
+   "g": -0.117,
+   "use": 4112,
+   "pos2": "D",
+   "age": 32,
+   "starter": {
+    "name": "Ryker Evans",
+    "g": -0.162,
+    "use": 3378,
+    "age": 24
+   },
+   "gap": 0.04,
+   "mgap": -0.088,
+   "logo": "/img/nhl/sea.png",
+   "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3115032.png&w=96&h=70&scale=crop",
+   "xgap": -0.08
+  },
+  {
    "name": "Jared Spurgeon",
    "team": "MIN",
    "pos": "RD",
    "str": 2,
-   "g": -0.108,
+   "g": -0.107,
    "use": 3454,
    "pos2": "D",
    "age": 36,
    "starter": {
     "name": "Brock Faber",
-    "g": -0.173,
+    "g": -0.171,
     "use": 4390,
     "age": 24
    },
@@ -1922,10 +1901,10 @@
     "age": 23
    },
    "gap": 0.01,
-   "mgap": -0.155,
+   "mgap": -0.156,
    "logo": "/img/nhl/min.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/4272674.png&w=96&h=70&scale=crop",
-   "xgap": -0.081
+   "xgap": -0.082
   },
   {
    "name": "Tristan Jarry",
@@ -1943,7 +1922,7 @@
     "age": 24
    },
    "gap": 0.01,
-   "mgap": -0.011,
+   "mgap": -0.012,
    "logo": "/img/nhl/edm.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/3042020.png&w=96&h=70&scale=crop",
    "xgap": -0.082
@@ -1985,7 +1964,7 @@
     "age": 32
    },
    "gap": 0.02,
-   "mgap": -0.24,
+   "mgap": -0.241,
    "logo": "/img/nhl/tor.png",
    "photo": "https://a.espncdn.com/combiner/i?img=/i/headshots/nhl/players/full/5571.png&w=96&h=70&scale=crop",
    "xgap": -0.085
@@ -2043,7 +2022,7 @@
    "age": 33,
    "starter": {
     "name": "Matt Coronato",
-    "g": -0.058,
+    "g": -0.059,
     "use": 3326,
     "age": 23
    },
