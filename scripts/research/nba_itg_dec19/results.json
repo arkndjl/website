@@ -1,0 +1,35 @@
+{
+  "asof": "2026-12-19",
+  "season": "2025-26",
+  "kind": "descriptive, same season, no gate",
+  "how": "NBA.com Inside the Game tables for 2025-26 (season totals) joined by name to static/data/nba-xpm/2026.json, players with 500+ minutes; team ratings per 100 from scripts/nba_games_hist.json.gz. r = Pearson; rBeyond = r with the ARKPM side after the same side's BPM is taken out (what the stat carries past the box score).",
+  "players": {
+    "matched": 381, "missed": 5,
+    "leverage_defense_vs_D-ARKPM": {"n": 233, "r": 0.393, "rBeyond": 0.089},
+    "leverage_onball_def_vs_D-ARKPM": {"n": 233, "r": 0.375, "rBeyond": 0.079},
+    "leverage_offense_vs_O-ARKPM": {"n": 233, "r": 0.843, "rBeyond": 0.227},
+    "leverage_full_vs_O-ARKPM": {"n": 233, "r": 0.854, "rBeyond": 0.131},
+    "gravity_vs_O-ARKPM": {"n": 233, "r": 0.522, "rBeyond": 0.474},
+    "gravity_onball_perimeter_vs_O-ARKPM": {"n": 233, "r": 0.622, "rBeyond": 0.358},
+    "gravity_offball_perimeter_vs_O-ARKPM": {"n": 233, "r": 0.556, "rBeyond": 0.482},
+    "gravity_offball_interior_vs_O-ARKPM": {"n": 233, "r": 0.554, "rBeyond": 0.226},
+    "fg_pct_above_expected_vs_O-ARKPM": {"n": 125, "r": 0.548, "rBeyond": 0.037},
+    "shot_quality_vs_O-ARKPM": {"n": 125, "r": -0.192, "rBeyond": -0.383},
+    "handler_defender_pts_per_poss_vs_D-ARKPM": {"n": 199, "r": -0.467, "rBeyond": -0.094, "min": "300 screens"},
+    "screener_defender_pts_per_poss_vs_D-ARKPM": {"n": 138, "r": -0.273, "rBeyond": -0.058, "min": "300 screens"},
+    "screener_defender_drop_share_vs_D-ARKPM": {"n": 138, "r": 0.44, "rBeyond": 0.386},
+    "screener_defender_switch_share_vs_D-ARKPM": {"n": 138, "r": -0.437, "rBeyond": -0.378},
+    "handler_defender_switch_share_vs_D-ARKPM": {"n": 199, "r": 0.031, "rBeyond": 0.14},
+    "handler_pts_per_poss_vs_O-ARKPM": {"n": 176, "r": 0.525, "rBeyond": 0.104},
+    "screener_pts_per_poss_vs_O-ARKPM": {"n": 166, "r": 0.366, "rBeyond": 0.154}
+  },
+  "teams": {
+    "n": 30,
+    "DRtg_vs_team_D-ARKPM": -0.963, "ORtg_vs_team_O-ARKPM": 0.947,
+    "DRtg_vs_ball_screen_pts_per_poss_allowed": 0.942,
+    "DRtg_left_after_D-ARKPM_vs": {"ball_screen_pts_per_poss_allowed": 0.14, "drop_share": -0.18, "switch_share": 0.193, "show_blitz_touch_share": 0.239, "zone_share": 0.2, "ball_screen_share_faced": 0.043},
+    "ORtg_vs_ball_screen_pts_per_poss": 0.912,
+    "ORtg_left_after_O-ARKPM_vs": {"ball_screen_pts_per_poss": 0.225, "ball_screen_share": -0.166}
+  },
+  "note": "Team: with 30 teams an r of .36 is needed for p < .05, and none of the leftovers reaches it. Player: drop and switch shares track position (bigs drop), so their rBeyond is mostly role. Gravity is the one with a large rBeyond, but O-ARKPM holds a plus-minus half (DPM) that gravity may simply echo; only the registered tests can say whether it predicts."
+}
