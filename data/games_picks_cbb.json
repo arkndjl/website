@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-19T16:08:10Z",
+ "asof": "2026-12-19T16:11:43Z",
  "recenter": {
   "2026-12-19": 0.47
  },
@@ -2044,6 +2044,22 @@
    "tm": 162.3
   },
   {
+   "id": "401925017",
+   "sport": "cbb",
+   "kick": "2026-12-19T21:30:00Z",
+   "home": "Texas A&M-Corpus Christi",
+   "away": "Lamar",
+   "mk": "spread",
+   "side": "away",
+   "line": 1.5,
+   "price": -131.0,
+   "edge": 1.6,
+   "x": 1.5,
+   "why": "no edge at -131",
+   "m": -0.1,
+   "tm": 158.1
+  },
+  {
    "id": "401920822",
    "sport": "cbb",
    "kick": "2026-12-19T23:00:00Z",
@@ -2076,22 +2092,6 @@
    "tm": 146.6
   },
   {
-   "id": "401925017",
-   "sport": "cbb",
-   "kick": "2026-12-19T21:30:00Z",
-   "home": "Texas A&M-Corpus Christi",
-   "away": "Lamar",
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -137.0,
-   "edge": 1.4,
-   "x": 1.5,
-   "why": "edge under 1.5 (conf: Slnd)",
-   "m": -0.1,
-   "tm": 158.1
-  },
-  {
    "id": "401924995",
    "sport": "cbb",
    "kick": "2026-12-19T22:00:00Z",
@@ -2100,7 +2100,7 @@
    "mk": "spread",
    "side": "away",
    "line": 4.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 1.4,
    "x": 1.5,
    "why": "edge under 1.5 (conf: Slnd)",
@@ -2292,7 +2292,7 @@
    "mk": "spread",
    "side": "home",
    "line": 5.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.3,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2356,7 +2356,7 @@
    "mk": "total",
    "side": "over",
    "line": 126.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 3.3,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
@@ -2380,20 +2380,20 @@
    "tm": 154.4
   },
   {
-   "id": "401925861",
+   "id": "401922516",
    "sport": "cbb",
-   "kick": "2026-12-19T19:00:00Z",
-   "home": "Temple",
-   "away": "Wright State",
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -137.0,
-   "edge": 2.8,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
-   "m": 1.3,
-   "tm": 153.6
+   "kick": "2026-12-19T18:00:00Z",
+   "home": "Indiana State",
+   "away": "Murray State",
+   "mk": "total",
+   "side": "under",
+   "line": 154.5,
+   "price": -112.0,
+   "edge": 3.4,
+   "x": 5.5,
+   "why": "edge under 5.5 (game: conference)",
+   "m": -15.2,
+   "tm": 151.1
   }
  ],
  "games": {
@@ -2533,7 +2533,7 @@
    "mk": "total",
    "side": "over",
    "line": 150.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -2545,7 +2545,7 @@
    "mk": "total",
    "side": "over",
    "line": 146.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.4,
    "ev": null,
    "units": 0.0,
@@ -2725,7 +2725,7 @@
    "mk": "total",
    "side": "under",
    "line": 163.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 1.9,
    "ev": null,
    "units": 0.0,
@@ -2734,11 +2734,11 @@
    "state": "under"
   },
   "401925861": {
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -137.0,
-   "edge": 2.8,
+   "mk": "total",
+   "side": "over",
+   "line": 151.5,
+   "price": -116.0,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Temple",
@@ -2879,10 +2879,10 @@
   },
   "401925017": {
    "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -137.0,
-   "edge": 1.4,
+   "side": "away",
+   "line": 1.5,
+   "price": -131.0,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "Texas A&M-Corpus Christi",
@@ -3121,7 +3121,7 @@
    "mk": "spread",
    "side": "away",
    "line": 23.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 0.4,
    "ev": null,
    "units": 0.0,
@@ -3133,7 +3133,7 @@
    "mk": "spread",
    "side": "away",
    "line": 9.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.0,
    "ev": null,
    "units": 0.0,
@@ -3361,7 +3361,7 @@
    "mk": "spread",
    "side": "home",
    "line": 5.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -3373,7 +3373,7 @@
    "mk": "spread",
    "side": "away",
    "line": 4.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 1.4,
    "ev": null,
    "units": 0.0,
@@ -3385,7 +3385,7 @@
    "mk": "total",
    "side": "over",
    "line": 126.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -3446,7 +3446,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 45044,
+  "snapshots": 45077,
   "buckets": [
    {
     "when": "24h+",
@@ -3461,19 +3461,19 @@
     "when": "6-24h",
     "clvN": 8499,
     "clvRet": -0.0109,
-    "clvT": -6.32,
+    "clvT": -6.33,
     "clv": 0.57,
     "beat": 0.377,
     "still": 0.399
    },
    {
     "when": "1-6h",
-    "clvN": 3117,
+    "clvN": 3122,
     "clvRet": -0.0427,
-    "clvT": -42.09,
+    "clvT": -42.18,
     "clv": 0.05,
     "beat": 0.16,
-    "still": 0.705
+    "still": 0.706
    },
    {
     "when": "<1h",
@@ -23045,7 +23045,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-19T16:08:10Z",
+ "checked": "2026-12-19T16:11:43Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
