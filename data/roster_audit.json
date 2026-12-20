@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-20T01:01Z",
+ "asof": "2026-12-20T01:28Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1138,19 +1138,19 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 21,
+     "flags": 19,
      "rows": 2210
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 15,
+     "flags": 14,
      "rows": 641
     },
     "static/data/nfl-war.json": {
-     "flags": 104,
+     "flags": 103,
      "rows": 1936
     },
     "static/data/pctl-nfl.json": {
-     "flags": 100,
+     "flags": 99,
      "rows": 1862
     },
     "static/data/personnel/nfl.json": {
@@ -1163,24 +1163,6 @@
     }
    },
    "flags": [
-    {
-     "d": "2026-12-07",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "practice",
-     "head": "Back with practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Back with practice squad",
-      "kind": "practice"
-     },
-     "pid": "10208",
-     "player": "Phillip Dorsett II",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "ARI"
-    },
     {
      "d": "2026-08-29",
      "field": "depth",
@@ -1306,24 +1288,6 @@
      "pos": "MLB",
      "rotowire": "WAS",
      "site": "CLE"
-    },
-    {
-     "d": "2026-12-15",
-     "field": "depth",
-     "file": "static/data/depth/nfl.json",
-     "flag": "practice",
-     "head": "Signs to Detroit's PS",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-15",
-      "head": "Signs to Detroit's PS",
-      "kind": "practice"
-     },
-     "pid": "12773",
-     "player": "Cedrick Wilson Jr.",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "DET"
     },
     {
      "d": "2026-08-10",
@@ -1902,6 +1866,24 @@
      "site": "ATL"
     },
     {
+     "d": "2026-12-19",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Let go by Indianapolis",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-19",
+      "head": "Let go by Indianapolis",
+      "kind": "waived"
+     },
+     "pid": "11926",
+     "player": "Carl Lawson",
+     "pos": "EDGE",
+     "rotowire": "FA",
+     "site": "IND"
+    },
+    {
      "d": "2026-08-31",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -1954,24 +1936,6 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "BAL"
-    },
-    {
-     "d": "2026-11-28",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Cut by Indy",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-28",
-      "head": "Cut by Indy",
-      "kind": "waived"
-     },
-     "pid": "19831",
-     "player": "Kenneth Harris",
-     "pos": "CB",
-     "rotowire": "FA",
-     "site": "IND"
     },
     {
      "d": "2026-12-15",
@@ -2836,24 +2800,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "HOU"
-    },
-    {
-     "d": "2026-12-07",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Back with practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Back with practice squad",
-      "kind": "practice"
-     },
-     "pid": "10208",
-     "player": "Phillip Dorsett",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "ARI"
     },
     {
      "d": "2026-12-07",
@@ -4080,21 +4026,21 @@
      "site": "BUF"
     },
     {
-     "d": "2026-12-15",
+     "d": "2026-12-19",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
-     "flag": "practice",
-     "head": "Signs to Detroit's PS",
-     "kind": "practice",
+     "flag": "moved",
+     "head": "Brought up to active roster by Detroit",
+     "kind": "up",
      "move": {
-      "d": "2026-12-15",
-      "head": "Signs to Detroit's PS",
-      "kind": "practice"
+      "d": "2026-12-19",
+      "head": "Brought up to active roster by Detroit",
+      "kind": "up"
      },
      "pid": "12773",
      "player": "Cedrick Wilson Jr.",
      "pos": "WR",
-     "rotowire": "FA",
+     "rotowire": "DET",
      "site": "MIA"
     },
     {
@@ -4566,6 +4512,24 @@
      "site": "ATL"
     },
     {
+     "d": "2026-12-19",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Let go by Indianapolis",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-19",
+      "head": "Let go by Indianapolis",
+      "kind": "waived"
+     },
+     "pid": "11926",
+     "player": "Carl Lawson",
+     "pos": "EDGE",
+     "rotowire": "FA",
+     "site": "IND"
+    },
+    {
      "d": "2026-12-01",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4636,24 +4600,6 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "BAL"
-    },
-    {
-     "d": "2026-11-28",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Cut by Indy",
-     "kind": "waived",
-     "move": {
-      "d": "2026-11-28",
-      "head": "Cut by Indy",
-      "kind": "waived"
-     },
-     "pid": "19831",
-     "player": "Kenneth Harris",
-     "pos": "CB",
-     "rotowire": "FA",
-     "site": "IND"
     },
     {
      "d": "2026-12-15",
@@ -5524,24 +5470,6 @@
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
      "flag": "practice",
-     "head": "Back with practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Back with practice squad",
-      "kind": "practice"
-     },
-     "pid": "10208",
-     "player": "Phillip Dorsett",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "ARI"
-    },
-    {
-     "d": "2026-12-07",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
      "head": "Back to practice squad",
      "kind": "practice",
      "move": {
@@ -6022,24 +5950,6 @@
      "pos": "K",
      "rotowire": "FA",
      "site": "TEN"
-    },
-    {
-     "d": "2026-12-07",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Back with practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-07",
-      "head": "Back with practice squad",
-      "kind": "practice"
-     },
-     "pid": "10208",
-     "player": "Phillip Dorsett",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "ARI"
     },
     {
      "d": "2026-11-16",
