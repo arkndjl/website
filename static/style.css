@@ -4939,6 +4939,10 @@ code, pre, kbd, samp, pre code, .highlight, .highlight pre, .highlight code {
 .bk-t--w { opacity: 1; font-weight: bold; }
 .bk-t--w .bk-n { color: var(--accent); }
 .bk-t--bye { opacity: .5; }
+.bk-g--done { border-left: 4px solid var(--foreground); }   /* a game already played: teal edge, a check by the winner */
+.bk-t--out { opacity: .45; }
+.bk-ck { width: 16px; height: 12px; flex: 0 0 auto; fill: var(--foreground); shape-rendering: crispEdges; }
+.bk-g--done .bk-t--w .bk-p { color: var(--foreground); }
 .bk-s { min-width: 1.8em; color: var(--accent); font-size: .85em; }
 .bk-n { flex: 1; overflow: hidden; text-overflow: ellipsis; max-width: 9em; }
 .bk-p { font-size: .85em; margin-left: auto; }

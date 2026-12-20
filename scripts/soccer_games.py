@@ -1622,15 +1622,40 @@ def mls_playoffs(L, lg, teams, groups, pts, gd, gf, dl, rng, share, knobs, po, o
         return float((w == xa).mean())
     BK_.PW = _pw
     try:
-        mls_bracket(L, teams, sdk, res, cup, n)
+        mls_bracket(L, teams, sdk, res, cup, n, po)
     except Exception as e:            # the bracket keeps its last file rather than stop the build
         print('mls bracket failed:', repr(e), flush=True)
     BK_.PW = None
 
 
-def mls_bracket(L, teams, sdk, res, cup, n):
-    """data/brackets/soccer.json: MLS seed odds 1-9 a conference and the projected bracket (scripts/bracket.py)"""
+def mls_bracket(L, teams, sdk, res, cup, n, po=None):
+    """data/brackets/soccer.json: MLS seed odds 1-9 a conference and the projected bracket (scripts/bracket.py). po: the
+    play-off rows; a match already played carries done and each side's goals (sc), a round-one series each side's wins
+    (g) and done once one side has two"""
     import bracket as BK
+    res_by = defaultdict(list)                       # pair -> [(winner, {club: goals})] in date order
+    for r in sorted(po or [], key=lambda r: r['day']):
+        if r.get('hs') is None or r.get('as') is None:
+            continue
+        w = r['h'] if r['hs'] > r['as'] else r['a'] if r['as'] > r['hs'] else (r['h'] if r.get('hw') else r['a'])
+        res_by[frozenset((r['h'], r['a']))].append((w, {r['h']: r['hs'], r['a']: r['as']}))
+
+    def mark(g, series=False):
+        a, b = g.get('a'), g.get('b')
+        rs = res_by.get(frozenset((a['t'], b['t']))) if a and b else None
+        if not rs:
+            return g
+        if series:
+            wins = {a['t']: sum(w == a['t'] for w, _ in rs), b['t']: sum(w == b['t'] for w, _ in rs)}
+            a['g'], b['g'] = wins[a['t']], wins[b['t']]
+            won = next((t for t, v in wins.items() if v >= 2), None)
+            if won:
+                g['w'], g['done'] = won, 1
+        else:
+            w, sc = rs[0]
+            g['w'], g['done'] = w, 1
+            a['sc'], b['sc'] = int(sc[a['t']]), int(sc[b['t']])
+        return g
     tal = BK.Tally({c: 9 for c in sdk}, ['po'])
     tal.n = n
     for c, M in sdk.items():
@@ -1648,17 +1673,17 @@ def mls_bracket(L, teams, sdk, res, cup, n):
     for c in sdk:
         S_ = [r['t'] for r in proj[c]]
         seed = {t: i + 1 for i, t in enumerate(S_)}
-        wc = BK.game(S_[7], S_[8], seed, odds, 'po', 'sf')
-        r1 = [BK.game(S_[0], wc['w'], seed, odds, 'po', 'sf'), BK.game(S_[3], S_[4], seed, odds, 'po', 'sf'),
-              BK.game(S_[1], S_[6], seed, odds, 'po', 'sf'), BK.game(S_[2], S_[5], seed, odds, 'po', 'sf')]
-        sf = [BK.game(r1[0]['w'], r1[1]['w'], seed, odds, 'sf', 'cfin'), BK.game(r1[2]['w'], r1[3]['w'], seed, odds, 'sf', 'cfin')]
-        cfg = BK.game(sf[0]['w'], sf[1]['w'], seed, odds, 'cfin', 'cf')
+        wc = mark(BK.game(S_[7], S_[8], seed, odds, 'po', 'sf'))
+        r1 = [mark(BK.game(S_[0], wc['w'], seed, odds, 'po', 'sf'), True), mark(BK.game(S_[3], S_[4], seed, odds, 'po', 'sf'), True),
+              mark(BK.game(S_[1], S_[6], seed, odds, 'po', 'sf'), True), mark(BK.game(S_[2], S_[5], seed, odds, 'po', 'sf'), True)]
+        sf = [mark(BK.game(r1[0]['w'], r1[1]['w'], seed, odds, 'sf', 'cfin')), mark(BK.game(r1[2]['w'], r1[3]['w'], seed, odds, 'sf', 'cfin'))]
+        cfg = mark(BK.game(sf[0]['w'], sf[1]['w'], seed, odds, 'cfin', 'cf'))
         champ[c] = cfg['w']
         secs.append({'name': c, 'rounds': [{'name': 'Wild card', 'games': [wc]}, {'name': 'Round one', 'games': r1},
                                           {'name': 'Conf semis', 'games': sf}, {'name': 'Conf final', 'games': [cfg]}]})
     cs = list(champ.values())
     if len(cs) == 2:
-        fg = BK.game(cs[0], cs[1], {}, odds, 'cf', 'cup')
+        fg = mark(BK.game(cs[0], cs[1], {}, odds, 'cf', 'cup'))
         secs.append({'name': 'MLS Cup', 'rounds': [{'name': 'MLS Cup', 'games': [fg]}], 'champ': {'t': fg['w'], 'p': odds[fg['w']]['cup']}})
     nm = {t: {'n': (L.names.get(t) or [t, t])[0], 'a': (L.names.get(t) or [t, t])[1], 'logo': f'/img/soccer/{t}.png'} for t in teams}
     BK.save('soccer', BK.payload(dt.date.today().isoformat(), n, tal, proj, odds, sd, secs,

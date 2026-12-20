@@ -27,14 +27,19 @@
         <div class="bk-col">
           <span class="st-lab">{{ .name }}</span>
           <div class="bk-gs">
-          {{- range .games }}{{ $w := .w }}
-          <div class="bk-g{{ if not .b }} bk-g--bye{{ end }}">
-            {{- range $s := slice .a .b }}{{ if $s }}{{ $t := index $T $s.t | default (dict "n" $s.t) }}
-            <div class="bk-t{{ if eq $s.t $w }} bk-t--w{{ end }}" title="{{ $t.n }}">
+          {{- range .games }}{{ $w := .w }}{{ $gm := . }}{{ $done := and .b (or .done .dec) }}
+          {{- /* a game already played (done; UEFA ties: dec): the real winner with a check, the loser dimmed, each side's score (sc:
+                 points or goals, g: series wins, agg: a two-legged tie's aggregate) */ -}}
+          <div class="bk-g{{ if not .b }} bk-g--bye{{ end }}{{ if $done }} bk-g--done{{ end }}"{{ if $done }} title="final"{{ end }}>
+            {{- range $i, $s := slice .a .b }}{{ if $s }}{{ $t := index $T $s.t | default (dict "n" $s.t) }}
+            {{- $sc := "" }}{{ if isset $s "sc" }}{{ $sc = $s.sc }}{{ else if isset $s "g" }}{{ $sc = $s.g }}{{ else if $gm.agg }}{{ $sc = index $gm.agg $i }}{{ end }}
+            {{- $won := eq $s.t $w }}
+            <div class="bk-t{{ if $won }} bk-t--w{{ end }}{{ if and $done (not $won) }} bk-t--out{{ end }}" title="{{ $t.n }}">
               <b class="bk-s">{{ $s.seed }}</b>
               {{- with $t.logo }}<img class="cfb__logo" src="{{ . }}" alt="" width="18" height="18" loading="lazy" onerror="this.style.display='none'">{{ end }}
               <span class="bk-n">{{ $t.a | default $t.n }}</span>
-              <span class="bk-p"{{ with $s.r }} title="chance to reach this round: {{ partial "num.html" (slice "%.0f" (mul . 100)) }}%"{{ end }}>{{ if isset $s "sc" }}{{ $s.sc }}{{ else if isset $s "g" }}{{ $s.g }}{{ else }}{{ if ge $s.p 0.995 }}&gt;99{{ else if lt $s.p 0.005 }}&lt;1{{ else }}{{ partial "num.html" (slice "%.0f" (mul $s.p 100)) }}{{ end }}%{{ end }}</span>
+              {{- if and $done $won }}<svg class="bk-ck" viewBox="0 0 8 6" aria-label="won"><path d="M7 0h1v1h-1zM6 1h2v1h-2zM0 2h1v1h-1zM5 2h2v1h-2zM0 3h2v1h-2zM4 3h2v1h-2zM1 4h4v1h-4zM2 5h2v1h-2z"/></svg>{{ end }}
+              <span class="bk-p"{{ with $s.r }}{{ if not $done }} title="chance to reach this round: {{ partial "num.html" (slice "%.0f" (mul . 100)) }}%"{{ end }}{{ end }}>{{ if ne (printf "%v" $sc) "" }}{{ $sc }}{{ with $gm.pen }} ({{ index . $i }}){{ end }}{{ else if $done }}{{ else }}{{ if ge $s.p 0.995 }}&gt;99{{ else if lt $s.p 0.005 }}&lt;1{{ else }}{{ partial "num.html" (slice "%.0f" (mul $s.p 100)) }}{{ end }}%{{ end }}</span>
             </div>
             {{- else }}<div class="bk-t bk-t--bye"><span class="bk-n">bye</span></div>{{ end }}{{ end }}
           </div>
@@ -58,7 +63,7 @@
     </div>
   {{- end }}
   </div>
-  <div class="win__status" title="projected seeds: the seeding with the most expected exact seeds across the sims · each game to the side more likely to win it · % = chance to win that game against the opponent shown (hover: chance to reach it) · a played game shows its score"><span>{{ if $D.regDone }}regular season final · {{ end }}{{ lang.FormatNumber 0 $D.sims }} simulated {{ if $D.regDone }}postseasons{{ else }}seasons{{ end }}</span><span class="cfb__asof">updated {{ $asof }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status" title="projected seeds: the seeding with the most expected exact seeds across the sims · each game to the side more likely to win it · % = chance to win that game against the opponent shown (hover: chance to reach it) · a played game shows its score and a check beside the winner"><span>{{ if $D.regDone }}regular season final · {{ end }}{{ lang.FormatNumber 0 $D.sims }} simulated {{ if $D.regDone }}postseasons{{ else }}seasons{{ end }}</span><span class="cfb__asof">updated {{ $asof }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>
 
 {{- /* seed odds: every team with a 0.5%+ chance in */ -}}

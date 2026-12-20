@@ -1475,7 +1475,7 @@ def nfl_bracket(BK, tal, sims, played=None, save=True):
         a, b = g['a'], g['b']
         p = played.get(frozenset((a['t'], b['t']))) if a and b else None
         if p:
-            g['w'] = p[0]; a['sc'] = p[1][a['t']]; b['sc'] = p[1][b['t']]
+            g['w'] = p[0]; g['done'] = 1; a['sc'] = p[1][a['t']]; b['sc'] = p[1][b['t']]
         return g
     secs, champ = [], {}
     for conf in ('AFC', 'NFC'):
