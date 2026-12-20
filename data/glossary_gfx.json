@@ -11331,7 +11331,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Dec 20 2026 16:18 UTC",
+   "t": "every feed at the last build · Dec 20 2026 16:20 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -15459,11 +15459,11 @@
     ],
     [
      30,
-     19
+     20
     ],
     [
      40,
-     25
+     24
     ],
     [
      50,
@@ -24052,20 +24052,20 @@
    "t": "highest projected PRA · NBA · 2026-12-20",
    "rows": [
     [
-     "Luka Doncic",
-     "G",
-     "LAL",
-     54.1,
-     "40 min",
-     "/img/nba/lal.png"
-    ],
-    [
      "Victor Wembanyama",
      "F",
      "SA",
      49.4,
      "34 min",
      "/img/nba/sa.png"
+    ],
+    [
+     "Luka Doncic",
+     "G",
+     "LAL",
+     49.3,
+     "37 min",
+     "/img/nba/lal.png"
     ],
     [
      "Giannis Antetokounmpo",
@@ -24087,41 +24087,33 @@
      "Nikola Jokic",
      "C",
      "DEN",
-     41.6,
-     "35 min",
+     41.0,
+     "34 min",
      "/img/nba/den.png"
     ],
     [
      "Paolo Banchero",
      "F",
      "ORL",
-     41.2,
-     "36 min",
+     39.8,
+     "35 min",
      "/img/nba/orl.png"
-    ],
-    [
-     "Franz Wagner",
-     "F",
-     "ORL",
-     39.9,
-     "36 min",
-     "/img/nba/orl.png"
-    ],
-    [
-     "Austin Reaves",
-     "G",
-     "LAL",
-     39.1,
-     "40 min",
-     "/img/nba/lal.png"
     ],
     [
      "Anthony Davis",
      "F",
      "WSH",
-     39.0,
+     38.9,
      "36 min",
      "/img/nba/wsh.png"
+    ],
+    [
+     "Franz Wagner",
+     "F",
+     "ORL",
+     38.5,
+     "35 min",
+     "/img/nba/orl.png"
     ],
     [
      "Scottie Barnes",
@@ -24130,6 +24122,14 @@
      38.2,
      "36 min",
      "/img/nba/tor.png"
+    ],
+    [
+     "Karl-Anthony Towns",
+     "C",
+     "NY",
+     37.8,
+     "33 min",
+     "/img/nba/ny.png"
     ]
    ],
    "dec": 1
@@ -25570,8 +25570,8 @@
      "San Antonio Spurs",
      "NBA",
      "SA",
-     33.0,
-     "rank 1-7",
+     32.0,
+     "rank 1-8",
      "/img/nba/sa.png"
     ],
     [
@@ -26289,14 +26289,14 @@
      "23-6",
      "SA",
      8.5,
-     "rank 1-7",
+     "rank 1-8",
      "/img/nba/sa.png"
     ],
     [
      "Houston Rockets",
      "21-7",
      "HOU",
-     7.5,
+     7.6,
      "rank 1-9",
      "/img/nba/hou.png"
     ],
@@ -26304,7 +26304,7 @@
      "Boston Celtics",
      "20-8",
      "BOS",
-     6.4,
+     6.6,
      "rank 1-11",
      "/img/nba/bos.png"
     ],
@@ -26320,8 +26320,8 @@
      "Denver Nuggets",
      "14-12",
      "DEN",
-     4.1,
-     "rank 2-16",
+     3.6,
+     "rank 3-17",
      "/img/nba/den.png"
     ],
     [
@@ -26331,6 +26331,14 @@
      3.6,
      "rank 3-18",
      "/img/nba/min.png"
+    ],
+    [
+     "Los Angeles Lakers",
+     "22-6",
+     "LAL",
+     3.5,
+     "rank 3-18",
+     "/img/nba/lal.png"
     ],
     [
      "Miami Heat",
@@ -26345,7 +26353,7 @@
      "17-11",
      "POR",
      2.9,
-     "rank 3-19",
+     "rank 3-20",
      "/img/nba/por.png"
     ],
     [
@@ -26353,16 +26361,8 @@
      "14-13",
      "OKC",
      2.7,
-     "rank 3-19",
+     "rank 4-20",
      "/img/nba/okc.png"
-    ],
-    [
-     "Philadelphia 76ers",
-     "19-9",
-     "PHI",
-     2.6,
-     "rank 4-19",
-     "/img/nba/phi.png"
     ]
    ],
    "dec": 1,
@@ -28810,16 +28810,16 @@
      "San Antonio Spurs",
      "NBA",
      "SA",
-     29.1,
-     "xW 60.0",
+     28.1,
+     "xW 59.8",
      "/img/nba/sa.png"
     ],
     [
      "Boston Celtics",
      "NBA",
      "BOS",
-     22.0,
-     "xW 56.3",
+     22.8,
+     "xW 56.6",
      "/img/nba/bos.png"
     ],
     [
@@ -29387,99 +29387,99 @@
    "pct": true,
    "xlo": 0,
    "ylo": 0,
-   "xhi": 0.291,
-   "yhi": 0.291,
+   "xhi": 0.284,
+   "yhi": 0.284,
    "series": [
     {
      "n": "teams",
      "pts": [
       [
-       0.2556,
-       0.291
+       0.2565,
+       0.281
       ],
       [
-       0.0712,
-       0.173
+       0.0728,
+       0.184
       ],
       [
-       0.1063,
-       0.22
+       0.1057,
+       0.228
       ],
       [
-       0.0615,
-       0.086
+       0.0576,
+       0.081
       ],
       [
-       0.0149,
+       0.0152,
        0.017
       ],
       [
-       0.0822,
-       0.032
-      ],
-      [
-       0.0406,
+       0.084,
        0.031
       ],
       [
-       0.0204,
-       0.019
+       0.0504,
+       0.03
       ],
       [
-       0.0544,
-       0.022
+       0.039,
+       0.033
       ],
       [
-       0.0825,
-       0.018
+       0.0209,
+       0.021
       ],
       [
-       0.0145,
-       0.011
+       0.0557,
+       0.023
       ],
       [
-       0.0363,
-       0.014
+       0.0843,
+       0.02
       ],
       [
-       0.05,
-       0.034
+       0.0148,
+       0.009
       ],
       [
-       0.0104,
-       0.01
+       0.0371,
+       0.012
       ],
       [
-       0.0107,
-       0.002
-      ],
-      [
-       0.0192,
-       0.004
-      ],
-      [
-       0.0125,
-       0.003
-      ],
-      [
-       0.006,
-       0.007
-      ],
-      [
-       0.0027,
-       0.001
-      ],
-      [
-       0.0042,
-       0.001
-      ],
-      [
-       0.0145,
-       0.004
+       0.0106,
+       0.009
       ],
       [
        0.011,
+       0.003
+      ],
+      [
+       0.0083,
        0.001
+      ],
+      [
+       0.0062,
+       0.005
+      ],
+      [
+       0.0184,
+       0.003
+      ],
+      [
+       0.0128,
+       0.002
+      ],
+      [
+       0.0023,
+       0.001
+      ],
+      [
+       0.0028,
+       0.001
+      ],
+      [
+       0.0148,
+       0.005
       ],
       [
        0.002,
@@ -29490,11 +29490,11 @@
        0.0
       ],
       [
-       0.0039,
+       0.004,
        0.0
       ],
       [
-       0.0027,
+       0.0028,
        0.0
       ],
       [
@@ -29502,7 +29502,7 @@
        0.0
       ],
       [
-       0.0027,
+       0.0028,
        0.0
       ],
       [
@@ -29510,7 +29510,7 @@
        0.0
       ],
       [
-       0.0016,
+       0.0017,
        0.0
       ],
       [
@@ -29628,15 +29628,15 @@
      "San Antonio Spurs",
      "NBA",
      "SA",
-     29.1,
-     "market 25.6%",
+     28.1,
+     "market 25.7%",
      "/img/nba/sa.png"
     ],
     [
      "Boston Celtics",
      "NBA",
      "BOS",
-     22.0,
+     22.8,
      "market 10.6%",
      "/img/nba/bos.png"
     ],
@@ -29644,25 +29644,25 @@
      "Houston Rockets",
      "NBA",
      "HOU",
-     17.3,
-     "market 7.1%",
+     18.4,
+     "market 7.3%",
      "/img/nba/hou.png"
     ],
     [
      "New York Knicks",
      "NBA",
      "NY",
-     8.6,
-     "market 6.2%",
+     8.1,
+     "market 5.8%",
      "/img/nba/ny.png"
     ],
     [
-     "Los Angeles Lakers",
+     "Miami Heat",
      "NBA",
-     "LAL",
-     3.4,
-     "market 5.0%",
-     "/img/nba/lal.png"
+     "MIA",
+     3.3,
+     "market 3.9%",
+     "/img/nba/mia.png"
     ],
     [
      "Buffalo Bills",
@@ -33439,14 +33439,14 @@
      "Victor Wembanyama",
      "C",
      "SAS",
-     616.1,
+     616.2,
      "6 seasons"
     ],
     [
      "Shai Gilgeous-Alexander",
      "PG",
      "OKC",
-     245.3,
+     245.4,
      "5 seasons"
     ],
     [
@@ -33460,7 +33460,7 @@
      "Scottie Barnes",
      "PF",
      "TOR",
-     194.7,
+     194.8,
      "4 seasons"
     ],
     [
@@ -33488,14 +33488,14 @@
      "Dyson Daniels",
      "SF",
      "ATL",
-     155.2,
+     155.3,
      "4 seasons"
     ],
     [
      "Cam Spencer",
      "PG",
      "MEM",
-     139.2,
+     139.3,
      "3 seasons"
     ],
     [
