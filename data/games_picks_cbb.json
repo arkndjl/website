@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-20T16:22:33Z",
+ "asof": "2026-12-20T16:26:10Z",
  "recenter": {
   "2026-12-20": 0.51
  },
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-20T00:04:09Z",
-  "ageH": 16.3,
+  "ageH": 16.4,
   "stale": true
  },
  "picks": [],
@@ -2015,22 +2015,6 @@
    "why": "edge under 5 (total: low)",
    "m": -1.3,
    "tm": 132.6
-  },
-  {
-   "id": "401909560",
-   "sport": "cbb",
-   "kick": "2026-12-20T17:00:00Z",
-   "home": "Boston College",
-   "away": "New Haven",
-   "mk": "total",
-   "side": "under",
-   "line": 129.5,
-   "price": -121.0,
-   "edge": 3.3,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
-   "m": 24.0,
-   "tm": 126.2
   },
   {
    "id": "401920243",
@@ -2129,6 +2113,22 @@
    "tm": 132.4
   },
   {
+   "id": "401906789",
+   "sport": "cbb",
+   "kick": "2026-12-20T19:00:00Z",
+   "home": "Georgia",
+   "away": "Gardner-Webb",
+   "mk": "spread",
+   "side": "home",
+   "line": 29.5,
+   "price": -107.0,
+   "edge": 2.3,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 31.8,
+   "tm": 153.9
+  },
+  {
    "id": "401913533",
    "sport": "cbb",
    "kick": "2026-12-21T00:30:00Z",
@@ -2161,20 +2161,20 @@
    "tm": 154.6
   },
   {
-   "id": "401906789",
+   "id": "401909560",
    "sport": "cbb",
-   "kick": "2026-12-20T19:00:00Z",
-   "home": "Georgia",
-   "away": "Gardner-Webb",
+   "kick": "2026-12-20T17:00:00Z",
+   "home": "Boston College",
+   "away": "New Haven",
    "mk": "total",
-   "side": "over",
-   "line": 151.5,
-   "price": -121.0,
-   "edge": 2.4,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 31.8,
-   "tm": 153.9
+   "side": "under",
+   "line": 128.5,
+   "price": -116.0,
+   "edge": 2.3,
+   "x": 5.0,
+   "why": "edge under 5 (total: low)",
+   "m": 24.0,
+   "tm": 126.2
   },
   {
    "id": "401926760",
@@ -2297,7 +2297,7 @@
    "mk": "spread",
    "side": "home",
    "line": 33.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 1.2,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2450,7 +2450,7 @@
    "mk": "spread",
    "side": "home",
    "line": 33.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 1.2,
    "ev": null,
    "units": 0.0,
@@ -2519,11 +2519,11 @@
    "state": "under"
   },
   "401906789": {
-   "mk": "total",
-   "side": "over",
-   "line": 151.5,
-   "price": -121.0,
-   "edge": 2.4,
+   "mk": "spread",
+   "side": "home",
+   "line": 29.5,
+   "price": -107.0,
+   "edge": 2.3,
    "ev": null,
    "units": 0.0,
    "home": "Georgia",
@@ -2581,9 +2581,9 @@
   "401909560": {
    "mk": "total",
    "side": "under",
-   "line": 129.5,
-   "price": -121.0,
-   "edge": 3.3,
+   "line": 128.5,
+   "price": -116.0,
+   "edge": 2.3,
    "ev": null,
    "units": 0.0,
    "home": "Boston College",
@@ -2787,7 +2787,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 46258,
+  "snapshots": 46265,
   "buckets": [
    {
     "when": "24h+",
@@ -22475,7 +22475,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-20T16:22:33Z",
+ "checked": "2026-12-20T16:26:10Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
