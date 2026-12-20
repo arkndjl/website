@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-20T04:41:11Z",
+ "asof": "2026-12-20T05:20:30Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -51,8 +51,8 @@
   }
  },
  "model": {
-  "asof": "2026-12-20T01:30:19Z",
-  "ageH": 3.2,
+  "asof": "2026-12-20T05:20:22Z",
+  "ageH": 0.0,
   "stale": false
  },
  "picks": [],
@@ -89,7 +89,7 @@
    "x": null,
    "why": "spread market off",
    "m": -7.5,
-   "tm": 51.5
+   "tm": 51.6
   },
   {
    "id": "2026_15_ATL_WAS",
@@ -137,7 +137,7 @@
    "x": null,
    "why": "spread market off",
    "m": 0.2,
-   "tm": 42.8
+   "tm": 42.9
   },
   {
    "id": "2026_15_DAL_LA",
@@ -148,7 +148,7 @@
    "mk": "total",
    "side": "over",
    "line": 51.5,
-   "price": -114.0,
+   "price": -116.0,
    "edge": 3.3,
    "x": null,
    "why": "total market off",
@@ -188,22 +188,6 @@
    "tm": 42.7
   },
   {
-   "id": "2026_15_NYJ_ARI",
-   "sport": "nfl",
-   "kick": "2026-12-20T21:05:00Z",
-   "home": "ARI",
-   "away": "NYJ",
-   "mk": "spread",
-   "side": "home",
-   "line": -4.5,
-   "price": -109.0,
-   "edge": 2.8,
-   "x": null,
-   "why": "spread market off",
-   "m": -1.7,
-   "tm": 44.7
-  },
-  {
    "id": "2026_15_DET_MIN",
    "sport": "nfl",
    "kick": "2026-12-21T01:20:00Z",
@@ -228,12 +212,28 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -116.0,
+   "price": -114.0,
    "edge": 2.7,
    "x": null,
    "why": "spread market off",
    "m": 16.2,
    "tm": 44.1
+  },
+  {
+   "id": "2026_15_NYJ_ARI",
+   "sport": "nfl",
+   "kick": "2026-12-20T21:05:00Z",
+   "home": "ARI",
+   "away": "NYJ",
+   "mk": "spread",
+   "side": "home",
+   "line": -4.5,
+   "price": -109.0,
+   "edge": 2.7,
+   "x": null,
+   "why": "spread market off",
+   "m": -1.8,
+   "tm": 44.7
   },
   {
    "id": "2026_15_NO_TB",
@@ -345,7 +345,7 @@
    "mk": "spread",
    "side": "home",
    "line": 13.5,
-   "price": -116.0,
+   "price": -114.0,
    "edge": 2.7,
    "ev": null,
    "units": 0.0,
@@ -370,7 +370,7 @@
    "side": "home",
    "line": -4.5,
    "price": -109.0,
-   "edge": 2.8,
+   "edge": 2.7,
    "ev": null,
    "units": 0.0,
    "home": "ARI",
@@ -381,7 +381,7 @@
    "mk": "total",
    "side": "over",
    "line": 51.5,
-   "price": -114.0,
+   "price": -116.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -478,7 +478,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 10490,
+  "snapshots": 10495,
   "buckets": [
    {
     "when": "24h+",
@@ -491,12 +491,12 @@
    },
    {
     "when": "6-24h",
-    "clvN": 649,
-    "clvRet": -0.0375,
-    "clvT": -13.11,
+    "clvN": 654,
+    "clvRet": -0.0376,
+    "clvT": -13.2,
     "clv": 0.22,
-    "beat": 0.262,
-    "still": 0.667
+    "beat": 0.26,
+    "still": 0.67
    },
    {
     "when": "1-6h",
@@ -2894,7 +2894,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-20T04:41:11Z",
+ "checked": "2026-12-20T05:20:30Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
