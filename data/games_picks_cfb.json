@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-20T09:20:53Z",
+ "asof": "2026-12-20T09:25:48Z",
  "recenter": {
   "week": 1.11
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-20",
-  "ageH": -14.7,
+  "ageH": -14.6,
   "stale": false
  },
  "picks": [],
@@ -317,7 +317,7 @@
    "mk": "total",
    "side": "under",
    "line": 45.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 6.5,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -339,6 +339,22 @@
    "why": "edge under 7.5 (side: over)",
    "m": 2.8,
    "tm": 45.1
+  },
+  {
+   "id": "401874410",
+   "sport": "cfb",
+   "kick": "2026-12-22T22:00:00.000Z",
+   "home": "Georgia Southern",
+   "away": "Toledo",
+   "mk": "total",
+   "side": "under",
+   "line": 53.5,
+   "price": -112.0,
+   "edge": 3.3,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": 9.5,
+   "tm": 50.2
   },
   {
    "id": "401874425",
@@ -645,22 +661,6 @@
    "tm": 51.8
   },
   {
-   "id": "401874410",
-   "sport": "cfb",
-   "kick": "2026-12-22T22:00:00.000Z",
-   "home": "Georgia Southern",
-   "away": "Toledo",
-   "mk": "spread",
-   "side": "away",
-   "line": 13.5,
-   "price": -129.0,
-   "edge": 4.0,
-   "x": null,
-   "why": "spread market off",
-   "m": 9.5,
-   "tm": 50.2
-  },
-  {
    "id": "401874429",
    "sport": "cfb",
    "kick": "2026-12-31T17:00:00.000Z",
@@ -895,16 +895,16 @@
    "state": "off"
   },
   "401874410": {
-   "mk": "spread",
-   "side": "away",
-   "line": 13.5,
-   "price": -129.0,
-   "edge": 4.0,
+   "mk": "total",
+   "side": "under",
+   "line": 53.5,
+   "price": -112.0,
+   "edge": 3.3,
    "ev": null,
    "units": 0.0,
    "home": "Georgia Southern",
    "away": "Toledo",
-   "state": "off"
+   "state": "under"
   },
   "401874414": {
    "mk": "spread",
@@ -1054,7 +1054,7 @@
    "mk": "total",
    "side": "under",
    "line": 45.5,
-   "price": -121.0,
+   "price": -126.0,
    "edge": 6.5,
    "ev": null,
    "units": 0.0,
@@ -1139,13 +1139,13 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 35527,
+  "snapshots": 35528,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7576,
-    "clvRet": -0.0175,
-    "clvT": -11.54,
+    "clvN": 7577,
+    "clvRet": -0.0174,
+    "clvT": -11.5,
     "clv": 0.89,
     "beat": 0.447,
     "still": 0.309
@@ -5922,7 +5922,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-20T09:20:53Z",
+ "checked": "2026-12-20T09:25:48Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
