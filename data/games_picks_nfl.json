@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-20T06:20:56Z",
+ "asof": "2026-12-20T06:29:01Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-12-20T05:20:22Z",
-  "ageH": 1.0,
+  "ageH": 1.1,
   "stale": false
  },
  "picks": [],
@@ -81,13 +81,13 @@
    "kick": "2026-12-20T18:00:00Z",
    "home": "CAR",
    "away": "CIN",
-   "mk": "spread",
-   "side": "away",
-   "line": -3.5,
-   "price": 101.0,
-   "edge": 4.0,
+   "mk": "total",
+   "side": "under",
+   "line": 56.5,
+   "price": -123.0,
+   "edge": 4.9,
    "x": null,
-   "why": "spread market off",
+   "why": "total market off",
    "m": -7.5,
    "tm": 51.6
   },
@@ -294,11 +294,11 @@
    "state": "off"
   },
   "2026_15_CIN_CAR": {
-   "mk": "spread",
-   "side": "away",
-   "line": -3.5,
-   "price": 101.0,
-   "edge": 4.0,
+   "mk": "total",
+   "side": "under",
+   "line": 56.5,
+   "price": -123.0,
+   "edge": 4.9,
    "ev": null,
    "units": 0.0,
    "home": "CAR",
@@ -478,22 +478,22 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 10511,
+  "snapshots": 10513,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 4264,
+    "clvN": 4265,
     "clvRet": -0.0347,
-    "clvT": -28.37,
+    "clvT": -28.39,
     "clv": 0.3,
     "beat": 0.333,
     "still": 0.548
    },
    {
     "when": "6-24h",
-    "clvN": 668,
-    "clvRet": -0.038,
-    "clvT": -13.57,
+    "clvN": 669,
+    "clvRet": -0.0381,
+    "clvT": -13.62,
     "clv": 0.21,
     "beat": 0.254,
     "still": 0.677
@@ -2894,7 +2894,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-20T06:20:56Z",
+ "checked": "2026-12-20T06:29:01Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
