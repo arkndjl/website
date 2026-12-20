@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-20T20:59:53Z",
+ "asof": "2026-12-20T21:30:26Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-12-20T20:21:16Z",
-  "ageH": 0.6,
+  "ageH": 1.2,
   "stale": false
  },
  "picks": [],
@@ -68,7 +68,7 @@
    "mk": "total",
    "side": "over",
    "line": 36.5,
-   "price": -123.0,
+   "price": -126.0,
    "edge": 6.6,
    "x": null,
    "why": "total market off",
@@ -84,104 +84,20 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -114.0,
+   "price": -116.0,
    "edge": 3.7,
    "x": null,
    "why": "spread market off",
    "m": 7.2,
    "tm": 47.9
-  },
-  {
-   "id": "2026_15_DEN_LV",
-   "sport": "nfl",
-   "kick": "2026-12-20T21:25:00Z",
-   "home": "LV",
-   "away": "DEN",
-   "mk": "spread",
-   "side": "away",
-   "line": -6.5,
-   "price": -119.0,
-   "edge": 3.4,
-   "x": null,
-   "why": "spread market off",
-   "m": -9.9,
-   "tm": 45.4
-  },
-  {
-   "id": "2026_15_DAL_LA",
-   "sport": "nfl",
-   "kick": "2026-12-20T21:25:00Z",
-   "home": "LA",
-   "away": "DAL",
-   "mk": "total",
-   "side": "over",
-   "line": 51.5,
-   "price": -116.0,
-   "edge": 3.3,
-   "x": null,
-   "why": "total market off",
-   "m": 4.2,
-   "tm": 54.8
-  },
-  {
-   "id": "2026_15_NYJ_ARI",
-   "sport": "nfl",
-   "kick": "2026-12-20T21:05:00Z",
-   "home": "ARI",
-   "away": "NYJ",
-   "mk": "spread",
-   "side": "home",
-   "line": -4.5,
-   "price": -116.0,
-   "edge": 3.0,
-   "x": null,
-   "why": "spread market off",
-   "m": -1.5,
-   "tm": 44.7
   }
  ],
  "games": {
-  "2026_15_NYJ_ARI": {
-   "mk": "spread",
-   "side": "home",
-   "line": -4.5,
-   "price": -116.0,
-   "edge": 3.0,
-   "ev": null,
-   "units": 0.0,
-   "home": "ARI",
-   "away": "NYJ",
-   "state": "off"
-  },
-  "2026_15_DAL_LA": {
-   "mk": "total",
-   "side": "over",
-   "line": 51.5,
-   "price": -116.0,
-   "edge": 3.3,
-   "ev": null,
-   "units": 0.0,
-   "home": "LA",
-   "away": "DAL",
-   "state": "off"
-  },
-  "2026_15_DEN_LV": {
-   "mk": "spread",
-   "side": "away",
-   "line": -6.5,
-   "price": -119.0,
-   "edge": 3.4,
-   "ev": null,
-   "units": 0.0,
-   "home": "LV",
-   "away": "DEN",
-   "state": "off"
-  },
   "2026_15_DET_MIN": {
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -114.0,
+   "price": -116.0,
    "edge": 3.7,
    "ev": null,
    "units": 0.0,
@@ -193,7 +109,7 @@
    "mk": "total",
    "side": "over",
    "line": 36.5,
-   "price": -123.0,
+   "price": -126.0,
    "edge": 6.6,
    "ev": null,
    "units": 0.0,
@@ -254,7 +170,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 10629,
+  "snapshots": 10630,
   "buckets": [
    {
     "when": "24h+",
@@ -276,11 +192,11 @@
    },
    {
     "when": "1-6h",
-    "clvN": 244,
-    "clvRet": -0.0481,
-    "clvT": -11.51,
+    "clvN": 245,
+    "clvRet": -0.0483,
+    "clvT": -11.59,
     "clv": 0.06,
-    "beat": 0.123,
+    "beat": 0.122,
     "still": 0.82
    },
    {
@@ -2670,7 +2586,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-20T20:59:53Z",
+ "checked": "2026-12-20T21:30:26Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
