@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-20T20:07:50Z",
+ "asof": "2026-12-20T20:21:06Z",
  "recenter": {
-  "2026-12-20": 0.56
+  "2026-12-20": 0.55
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-20T00:04:09Z",
-  "ageH": 20.1,
+  "ageH": 20.3,
   "stale": true
  },
  "picks": [],
@@ -1961,7 +1961,7 @@
    "mk": "total",
    "side": "under",
    "line": 131.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 4.3,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
@@ -2025,7 +2025,7 @@
    "mk": "total",
    "side": "over",
    "line": 142.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.0,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2081,22 +2081,6 @@
    "tm": 141.6
   },
   {
-   "id": "401920163",
-   "sport": "cbb",
-   "kick": "2026-12-20T22:00:00Z",
-   "home": "Cal State Fullerton",
-   "away": "Utah Tech",
-   "mk": "spread",
-   "side": "away",
-   "line": 9.5,
-   "price": -121.0,
-   "edge": 1.4,
-   "x": 4.5,
-   "why": "edge under 4.5 (line: 9-15)",
-   "m": 8.1,
-   "tm": 169.0
-  },
-  {
    "id": "401919766",
    "sport": "cbb",
    "kick": "2026-12-20T21:00:00Z",
@@ -2121,7 +2105,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 0.6,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
@@ -2159,6 +2143,22 @@
    "why": "edge under 6 (season: late)",
    "m": -5.1,
    "tm": 156.8
+  },
+  {
+   "id": "401920163",
+   "sport": "cbb",
+   "kick": "2026-12-20T22:00:00Z",
+   "home": "Cal State Fullerton",
+   "away": "Utah Tech",
+   "mk": "total",
+   "side": "under",
+   "line": 169.5,
+   "price": -121.0,
+   "edge": 0.5,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 8.1,
+   "tm": 169.0
   }
  ],
  "games": {
@@ -2250,7 +2250,7 @@
    "mk": "total",
    "side": "under",
    "line": 131.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 4.3,
    "ev": null,
    "units": 0.0,
@@ -2262,7 +2262,7 @@
    "mk": "total",
    "side": "over",
    "line": 142.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -2283,11 +2283,11 @@
    "state": "under"
   },
   "401920163": {
-   "mk": "spread",
-   "side": "away",
-   "line": 9.5,
+   "mk": "total",
+   "side": "under",
+   "line": 169.5,
    "price": -121.0,
-   "edge": 1.4,
+   "edge": 0.5,
    "ev": null,
    "units": 0.0,
    "home": "Cal State Fullerton",
@@ -2310,7 +2310,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 0.6,
    "ev": null,
    "units": 0.0,
@@ -2383,7 +2383,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 46324,
+  "snapshots": 46334,
   "buckets": [
    {
     "when": "24h+",
@@ -2398,16 +2398,16 @@
     "when": "6-24h",
     "clvN": 8616,
     "clvRet": -0.0087,
-    "clvT": -4.94,
+    "clvT": -4.96,
     "clv": 0.61,
     "beat": 0.38,
     "still": 0.396
    },
    {
     "when": "1-6h",
-    "clvN": 3187,
+    "clvN": 3188,
     "clvRet": -0.0425,
-    "clvT": -42.08,
+    "clvT": -42.09,
     "clv": 0.05,
     "beat": 0.168,
     "still": 0.693
@@ -22071,7 +22071,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-20T20:07:50Z",
+ "checked": "2026-12-20T20:21:06Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
