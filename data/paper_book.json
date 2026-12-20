@@ -1,15 +1,14 @@
 {
- "asof": "2026-12-19T23:20:30Z",
+ "asof": "2026-12-20T01:03:56Z",
  "registered": "2026-10-28T15:35:00Z",
  "source": "picks",
  "bankroll": {
   "start": 100,
-  "now": 83.87,
+  "now": 83.46,
   "peak": 117.38,
-  "drawdown": 0.2855,
-  "open": 0.5,
+  "drawdown": 0.289,
+  "open": 0,
   "path": [
-   100.2,
    102.6,
    102.34,
    103.51,
@@ -408,48 +407,49 @@
    83.21,
    83.6,
    84.29,
-   83.87
+   83.87,
+   83.46
   ]
  },
  "record": {
   "n": 465,
-  "clvN": 464,
-  "clvRet": -0.0085,
-  "clvT": -1.79,
-  "clv": 0.14,
-  "beat": 0.344,
-  "settled": 464,
+  "clvN": 465,
+  "clvRet": -0.0082,
+  "clvT": -1.73,
+  "clv": 0.15,
+  "beat": 0.346,
+  "settled": 465,
   "w": 232,
-  "l": 232,
+  "l": 233,
   "p": 0,
-  "roi": -0.0159,
-  "roiT": -0.34,
-  "profit": -14.37,
-  "risked": 430.75,
-  "yield": -0.0334
+  "roi": -0.018,
+  "roiT": -0.38,
+  "profit": -14.87,
+  "risked": 431.25,
+  "yield": -0.0345
  },
- "tEff": -1.54,
+ "tEff": -1.49,
  "corr": {
-  "rho": 0.013,
-  "n": 464,
+  "rho": 0.012,
+  "n": 465,
   "slates": 62,
-  "nEff": 342.9,
-  "avgSlate": 7.48
+  "nEff": 347.6,
+  "avgSlate": 7.5
  },
  "gates": [
   {
    "gate": "400+ picks judged by the close",
-   "value": 464,
+   "value": 465,
    "pass": true
   },
   {
    "gate": "close value +1%+ at t 2+ (effective n)",
-   "value": "-0.9% t -1.54",
+   "value": "-0.8% t -1.49",
    "pass": false
   },
   {
    "gate": "close moved our way 52%+",
-   "value": "34%",
+   "value": "35%",
    "pass": false
   },
   {
@@ -459,7 +459,7 @@
   },
   {
    "gate": "results within 2 SE of the close",
-   "value": "ROI -1.6% vs -0.9% (SE 4.7)",
+   "value": "ROI -1.8% vs -0.8% (SE 4.7)",
    "pass": true
   }
  ],
@@ -597,20 +597,20 @@
    "sport": "cbb",
    "mk": "total",
    "n": 104,
-   "clvN": 103,
-   "clvRet": -0.0256,
-   "clvT": -2.58,
-   "clv": -0.06,
-   "beat": 0.33,
-   "settled": 103,
+   "clvN": 104,
+   "clvRet": -0.0241,
+   "clvT": -2.43,
+   "clv": -0.02,
+   "beat": 0.337,
+   "settled": 104,
    "w": 53,
-   "l": 50,
+   "l": 51,
    "p": 0,
-   "roi": 0.0055,
-   "roiT": 0.06,
-   "profit": -0.0,
-   "risked": 50.75,
-   "yield": -0.0
+   "roi": -0.0042,
+   "roiT": -0.04,
+   "profit": -0.5,
+   "risked": 51.25,
+   "yield": -0.0098
   },
   {
    "id": "nba-ml",
@@ -718,7 +718,8 @@
    "yield": 0.3882
   }
  ],
- "open": [
+ "open": [],
+ "recent": [
   {
    "rule": "cbb-total",
    "sport": "cbb",
@@ -738,10 +739,18 @@
    "ev": 0.0144,
    "event": null,
    "pass": false,
-   "close": 147.5
-  }
- ],
- "recent": [
+   "clvRet": 0.125,
+   "clv": 4.0,
+   "beat": 1,
+   "close": 147.5,
+   "score": [
+    67.0,
+    90.0
+   ],
+   "res": "l",
+   "ret": -1.0,
+   "profit": -0.5
+  },
   {
    "rule": "cbb-total",
    "sport": "cbb",
@@ -2494,37 +2503,6 @@
    "res": "w",
    "ret": 0.9434,
    "profit": 1.8868
-  },
-  {
-   "rule": "nba-spread",
-   "sport": "nba",
-   "id": "401909971",
-   "k": "2026-11-12T01:00:00Z",
-   "slate": "nba:2026-11-11",
-   "h": "MIL",
-   "a": "LAL",
-   "mk": "spread",
-   "side": "home",
-   "line": -14.5,
-   "price": -111.0,
-   "bet": "MIL +14.5 -111",
-   "placed": "2026-11-11T16:06:08Z",
-   "stake": 0.25,
-   "edge": 3.1,
-   "ev": 0.0044,
-   "event": null,
-   "pass": false,
-   "clvRet": -0.0494,
-   "clv": 0.0,
-   "beat": 0,
-   "close": -14.5,
-   "score": [
-    123.0,
-    112.0
-   ],
-   "res": "w",
-   "ret": 0.9009,
-   "profit": 0.2252
   }
  ],
  "ledger": [
@@ -18482,8 +18460,18 @@
    "ev": 0.0144,
    "event": null,
    "pass": false,
-   "close": 147.5
+   "clvRet": 0.125,
+   "clv": 4.0,
+   "beat": 1,
+   "close": 147.5,
+   "score": [
+    67.0,
+    90.0
+   ],
+   "res": "l",
+   "ret": -1.0,
+   "profit": -0.5
   }
  ],
- "checked": "2026-12-19T23:20:30Z"
+ "checked": "2026-12-20T01:03:56Z"
 }
