@@ -1170,7 +1170,12 @@ export function simulate(rows, predict, fbs, conf, ratingNow, sigma, N = 10000, 
       const qfW = qf.map(([a, b]) => adv(a, b, 'qf'));
       const sf = [[qfW[0], qfW[3]], [qfW[1], qfW[2]]], sfW = sf.map(([a, b]) => adv(a, b, 'semi'));
       const ch = adv(sfW[0], sfW[1], 'fin');
-      const games = (gs, k, kw) => gs.map(([a, b]) => { const p = h2h(a, b, k); return { a: ent(a, k, p), b: ent(b, k, 1 - p), w: p >= 0.5 ? a : b }; });
+      // a game already played: done, the real winner (h2h gives it 1 / 0) and each side's points (sc), like the NFL and NHL files
+      const games = (gs, k, kw) => gs.map(([a, b]) => {
+        const p = h2h(a, b, k), g = { a: ent(a, k, p), b: ent(b, k, 1 - p), w: p >= 0.5 ? a : b }, r = postBy[`${a}|${b}`];
+        if (r?.done && r.hp != null && r.ap != null) { g.done = 1; g.a.sc = r.h === a ? r.hp : r.ap; g.b.sc = r.h === b ? r.hp : r.ap; }
+        return g;
+      });
       bracket = {
         memory: MEM ? { week: MEM.week, weeksLeft: MEM.weeksLeft, a: r3(MEM.a), c: r3(MEM.c), d: r3(MEM.d) } : null,
         seeds: sd.map((t, i) => ({ t, seed: i + 1, p: r3(acc[t].sd[i] / N), pin: P(t, 'cfp') })),

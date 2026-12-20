@@ -4435,15 +4435,24 @@
     var ids = {}; secs.forEach(function (s) { s.rounds.forEach(function (r) { r.games.forEach(function (gm) { [gm.a, gm.b].forEach(function (t) { if (t) ids[t.t] = 1; }); }); }); if (s.champ) ids[s.champ.t] = 1; });
     var imgs = {}; await Promise.all(Object.keys(ids).map(function (id) { return loadImg((T[id] || {}).logo).then(function (im) { imgs[id] = im; }); }));
     var pct = function (p) { return p >= 0.995 ? '>99%' : p > 0 && p < 0.005 ? '<1%' : Math.round(p * 100) + '%'; };
-    function row(t, x, cy, w, win_, big) {
-      var tm = T[t.t] || { n: t.t }, sz = big ? 48 : 40;
+    // a game already played (done; UEFA ties: dec): its score (sc points or goals, g series wins, agg a tie's aggregate) in
+    // place of the percent, a pixel check by the winner, the loser dimmed, a teal edge on the box
+    var CK = ['.......X', '......XX', 'X....XX.', 'XX..XX..', '.XXXX...', '..XX....'];
+    function check(x, cy, u) { g.fillStyle = C.teal; CK.forEach(function (r, j) { for (var i = 0; i < r.length; i++) if (r[i] === 'X') g.fillRect(x + i * u, cy - 3 * u + j * u, u, u); }); }
+    var done = function (gm) { return !!(gm.b && (gm.done || gm.dec)); };
+    var score = function (gm, k) { var t = k ? gm.b : gm.a; var v = t.sc != null ? t.sc : t.g != null ? t.g : gm.agg ? gm.agg[k] : null; return v == null ? '' : String(v) + (gm.pen ? ' (' + gm.pen[k] + ')' : ''); };
+    function row(t, x, cy, w, win_, big, fin, sc) {
+      var tm = T[t.t] || { n: t.t }, sz = big ? 48 : 40, out = fin && !win_;
+      g.globalAlpha = out ? 0.5 : 1;
       g.font = '32px ' + FONT; g.fillStyle = C.lilac;
       var sx = x + 14; if (t.seed != null && t.seed !== '') g.fillText(String(t.seed), sx, cy);
       var lx = x + 74; if (imgs[t.t]) drawLogo(g, imgs[t.t], lx, cy - 22, 44, 44);
       g.font = sz + 'px ' + FONT; g.fillStyle = win_ ? C.teal : C.lilac;
-      var ps = pct(t.p); var pw = (g.font = '36px ' + FONT, g.measureText(ps).width);
-      g.font = sz + 'px ' + FONT; g.fillText(fit(g, tm.a || tm.n, w - 74 - 56 - pw - 36), lx + 56, cy);
-      g.font = '36px ' + FONT; g.fillStyle = win_ ? C.white : C.lilac; g.fillText(ps, x + w - pw - 14, cy);
+      var ps = fin ? sc : pct(t.p); var pw = (g.font = '36px ' + FONT, g.measureText(ps).width), ck = fin && win_ ? 48 : 0;
+      g.font = sz + 'px ' + FONT; g.fillText(fit(g, tm.a || tm.n, w - 74 - 56 - pw - 36 - ck), lx + 56, cy);
+      g.font = '36px ' + FONT; g.fillStyle = fin && win_ ? C.teal : win_ ? C.white : C.lilac; g.fillText(ps, x + w - pw - 14, cy);
+      if (ck) check(x + w - pw - 14 - ck, cy, 4);
+      g.globalAlpha = 1;
     }
     secs.forEach(function (s) {
       g.font = '48px ' + FONT; g.fillStyle = C.white; g.fillText(String(s.name).toUpperCase(), x0, y + 32); y += SECH;
@@ -4454,8 +4463,10 @@
         r.games.forEach(function (gm, i) {
           var cy = y + LAB + (i + 0.5) * hgt / r.games.length - BOX / 2;
           well(g, cx, cy, COLW, BOX);
-          if (gm.a) row(gm.a, cx, cy + BOX * 0.27, COLW, gm.w === gm.a.t);
-          if (gm.b) row(gm.b, cx, cy + BOX * 0.73, COLW, gm.w === gm.b.t);
+          var fin = done(gm);
+          if (fin) { g.fillStyle = C.teal; g.fillRect(cx, cy, 6, BOX); }
+          if (gm.a) row(gm.a, cx, cy + BOX * 0.27, COLW, gm.w === gm.a.t, false, fin, fin ? score(gm, 0) : '');
+          if (gm.b) row(gm.b, cx, cy + BOX * 0.73, COLW, gm.w === gm.b.t, false, fin, fin ? score(gm, 1) : '');
           else { g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText('bye', cx + 74, cy + BOX * 0.73); }
         });
         c++;
