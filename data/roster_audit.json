@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-20T12:45Z",
+ "asof": "2026-12-20T12:50Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1146,19 +1146,19 @@
      "rows": 642
     },
     "static/data/nfl-war.json": {
-     "flags": 103,
-     "rows": 1936
+     "flags": 105,
+     "rows": 1941
     },
     "static/data/pctl-nfl.json": {
-     "flags": 99,
-     "rows": 1862
+     "flags": 101,
+     "rows": 1867
     },
     "static/data/personnel/nfl.json": {
      "flags": 0,
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 43,
+     "flags": 40,
      "rows": 1650
     }
    },
@@ -1740,6 +1740,24 @@
      "site": "SF"
     },
     {
+     "d": "2026-12-01",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Waived by Chicago",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-01",
+      "head": "Waived by Chicago",
+      "kind": "waived"
+     },
+     "pid": "12778",
+     "player": "Isaac Yiadom",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "CHI"
+    },
+    {
      "d": "2026-12-11",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -1882,6 +1900,24 @@
      "pos": "DL",
      "rotowire": "FA",
      "site": "SF"
+    },
+    {
+     "d": "2026-11-23",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-23",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "20010",
+     "player": "Marlen Sewell",
+     "pos": "S",
+     "rotowire": "FA",
+     "site": "CHI"
     },
     {
      "d": "2026-12-14",
@@ -2979,7 +3015,7 @@
      "player": "Jaleel McLaughlin",
      "pos": "RB",
      "rotowire": "FA",
-     "site": "CLE"
+     "site": "LAC"
     },
     {
      "d": "2026-10-17",
@@ -3342,24 +3378,6 @@
      "site": "NO"
     },
     {
-     "d": "2026-12-19",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Let go by Baltimore",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-19",
-      "head": "Let go by Baltimore",
-      "kind": "waived"
-     },
-     "pid": "15512",
-     "player": "Riley Patterson",
-     "pos": "K",
-     "rotowire": "FA",
-     "site": "BAL"
-    },
-    {
      "d": "2026-10-26",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3630,6 +3648,24 @@
      "site": "ATL"
     },
     {
+     "d": "2026-12-19",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Staying with Bolts on practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-19",
+      "head": "Staying with Bolts on practice squad",
+      "kind": "practice"
+     },
+     "pid": "17319",
+     "player": "Jaleel McLaughlin",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "LAC"
+    },
+    {
      "d": "2026-10-22",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3828,24 +3864,6 @@
      "site": "PHI"
     },
     {
-     "d": "2026-12-19",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "moved",
-     "head": "Elevated again for Week 15 matchup",
-     "kind": "up",
-     "move": {
-      "d": "2026-12-19",
-      "head": "Elevated again for Week 15 matchup",
-      "kind": "up"
-     },
-     "pid": "15992",
-     "player": "Hassan Haskins",
-     "pos": "RB",
-     "rotowire": "CLE",
-     "site": "LAC"
-    },
-    {
      "d": "2026-10-08",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -3954,24 +3972,6 @@
      "site": "ARI"
     },
     {
-     "d": "2026-12-19",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "released",
-     "head": "Cut loose by Baltimore",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-19",
-      "head": "Cut loose by Baltimore",
-      "kind": "waived"
-     },
-     "pid": "18941",
-     "player": "Gage Larvadain",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "BAL"
-    },
-    {
      "d": "2026-10-26",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -4006,24 +4006,6 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "BUF"
-    },
-    {
-     "d": "2026-12-19",
-     "field": "tm",
-     "file": "static/data/xaav-nfl.json",
-     "flag": "moved",
-     "head": "Brought up to active roster by Detroit",
-     "kind": "up",
-     "move": {
-      "d": "2026-12-19",
-      "head": "Brought up to active roster by Detroit",
-      "kind": "up"
-     },
-     "pid": "12773",
-     "player": "Cedrick Wilson Jr.",
-     "pos": "WR",
-     "rotowire": "DET",
-     "site": "MIA"
     },
     {
      "d": "2026-12-04",
@@ -4408,6 +4390,24 @@
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
      "flag": "released",
+     "head": "Waived by Chicago",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-01",
+      "head": "Waived by Chicago",
+      "kind": "waived"
+     },
+     "pid": "12778",
+     "player": "Isaac Yiadom",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "CHI"
+    },
+    {
+     "d": "2026-12-01",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
      "head": "Let go from Arizona",
      "kind": "waived",
      "move": {
@@ -4546,6 +4546,24 @@
      "pos": "DL",
      "rotowire": "FA",
      "site": "SF"
+    },
+    {
+     "d": "2026-11-23",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-23",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "20010",
+     "player": "Marlen Sewell",
+     "pos": "S",
+     "rotowire": "FA",
+     "site": "CHI"
     },
     {
      "d": "2026-12-14",
@@ -5607,7 +5625,7 @@
      "player": "Jaleel McLaughlin",
      "pos": "RB",
      "rotowire": "FA",
-     "site": "CLE"
+     "site": "LAC"
     },
     {
      "d": "2026-10-17",
@@ -6134,7 +6152,7 @@
    ],
    "joined": 0,
    "players": 2420,
-   "rows": 8367
+   "rows": 8377
   },
   "nhl": {
    "by_file": {
@@ -6147,11 +6165,11 @@
      "rows": 32
     },
     "static/data/nhl-war/2027.json": {
-     "flags": 3,
+     "flags": 4,
      "rows": 913
     },
     "static/data/pctl-nhl.json": {
-     "flags": 3,
+     "flags": 4,
      "rows": 913
     },
     "static/data/xaav-nhl.json": {
@@ -6177,6 +6195,24 @@
      "pos": "D",
      "rotowire": "FA",
      "site": "NSH"
+    },
+    {
+     "d": "2026-12-20",
+     "field": "tm",
+     "file": "static/data/nhl-war/2027.json",
+     "flag": "moved",
+     "head": "Summoned from AHL",
+     "kind": null,
+     "move": {
+      "d": "2026-11-15",
+      "head": "Sent to Chicago",
+      "kind": "move"
+     },
+     "pid": "4211",
+     "player": "Spencer Martin",
+     "pos": "G",
+     "rotowire": "CHI",
+     "site": "NYR"
     },
     {
      "d": "2026-11-07",
@@ -6529,6 +6565,24 @@
      "pos": "D",
      "rotowire": "FA",
      "site": "NSH"
+    },
+    {
+     "d": "2026-12-20",
+     "field": "tm",
+     "file": "static/data/pctl-nhl.json",
+     "flag": "moved",
+     "head": "Summoned from AHL",
+     "kind": null,
+     "move": {
+      "d": "2026-11-15",
+      "head": "Sent to Chicago",
+      "kind": "move"
+     },
+     "pid": "4211",
+     "player": "Spencer Martin",
+     "pos": "G",
+     "rotowire": "CHI",
+     "site": "NYR"
     },
     {
      "d": "2026-11-07",
