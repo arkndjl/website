@@ -1,9 +1,9 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-20T05:25:05Z",
+ "asof": "2026-12-20T05:28:45Z",
  "recenter": {
-  "2026-12-20": 0.92
+  "2026-12-20": 0.91
  },
  "monitor": {
   "clocks": {
@@ -328,7 +328,7 @@
  },
  "model": {
   "asof": "2026-12-20T02:25:09Z",
-  "ageH": 3.0,
+  "ageH": 3.1,
   "stale": false
  },
  "picks": [],
@@ -437,13 +437,13 @@
    "kick": "2026-12-20T23:00:00Z",
    "home": "CLE",
    "away": "UTAH",
-   "mk": "total",
-   "side": "over",
-   "line": 238.5,
-   "price": -116.0,
-   "edge": 1.0,
-   "x": 6.0,
-   "why": "edge under 6 (total: high)",
+   "mk": "spread",
+   "side": "home",
+   "line": 7.5,
+   "price": -107.0,
+   "edge": 0.7,
+   "x": 5.0,
+   "why": "edge under 5 (season: late)",
    "m": 8.2,
    "tm": 239.5
   }
@@ -486,11 +486,11 @@
    "state": "under"
   },
   "401910152": {
-   "mk": "total",
-   "side": "over",
-   "line": 238.5,
-   "price": -116.0,
-   "edge": 1.0,
+   "mk": "spread",
+   "side": "home",
+   "line": 7.5,
+   "price": -107.0,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "CLE",
@@ -586,7 +586,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 8648,
+  "snapshots": 8649,
   "buckets": [
    {
     "when": "24h+",
@@ -7261,7 +7261,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-20T05:25:05Z",
+ "checked": "2026-12-20T05:28:45Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
