@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-20T04:39Z",
+ "asof": "2026-12-20T05:19Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -6147,11 +6147,11 @@
      "rows": 32
     },
     "static/data/nhl-war/2027.json": {
-     "flags": 3,
+     "flags": 4,
      "rows": 913
     },
     "static/data/pctl-nhl.json": {
-     "flags": 3,
+     "flags": 4,
      "rows": 913
     },
     "static/data/xaav-nhl.json": {
@@ -6213,6 +6213,24 @@
      "pos": "G",
      "rotowire": "FA",
      "site": "OTT"
+    },
+    {
+     "d": "2026-12-19",
+     "field": "tm",
+     "file": "static/data/nhl-war/2027.json",
+     "flag": "moved",
+     "head": "Logs shutout for Hartford",
+     "kind": null,
+     "move": {
+      "d": "2026-11-15",
+      "head": "Dealt to Rangers",
+      "kind": "move"
+     },
+     "pid": "6439",
+     "player": "Arvid Soderblom",
+     "pos": "G",
+     "rotowire": "NYR",
+     "site": "CHI"
     },
     {
      "d": "2026-09-11",
@@ -6565,10 +6583,28 @@
      "pos": "G",
      "rotowire": "FA",
      "site": "OTT"
+    },
+    {
+     "d": "2026-12-19",
+     "field": "tm",
+     "file": "static/data/pctl-nhl.json",
+     "flag": "moved",
+     "head": "Logs shutout for Hartford",
+     "kind": null,
+     "move": {
+      "d": "2026-11-15",
+      "head": "Dealt to Rangers",
+      "kind": "move"
+     },
+     "pid": "6439",
+     "player": "Arvid Soderblom",
+     "pos": "G",
+     "rotowire": "NYR",
+     "site": "CHI"
     }
    ],
    "joined": 0,
-   "players": 1498,
+   "players": 1499,
    "rows": 3348
   }
  }
