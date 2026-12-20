@@ -119,6 +119,8 @@ alt = "From The Eros Series, 1907, by Hilma af Klint: the word oskuld written ar
 {{< deskcol >}}
 {{< winlist title="albums.exe" sort="date" icon="note" thumb="square" per="10" tools="true" >}}
 - Reality Awaits | The Strokes | 2026 | /img/covers/a-reality-awaits.jpg
+- Anarchy | Pretty Sick | 2026 | /img/covers/a-anarchy.jpg
+- you seem pretty sad for a girl so in love | Olivia Rodrigo | 2026 | /img/covers/a-you-seem-pretty-sad.jpg
 - Is It Now? | Automatic | 2025 | /img/covers/a-is-it-now.jpg
 - Ripe Fruit Rots And Falls | chokecherry | 2025 | /img/covers/a-ripe-fruit.jpg
 - Getting Killed | Geese | 2025 | /img/covers/a-getting-killed.jpg
@@ -171,6 +173,8 @@ alt = "From The Eros Series, 1907, by Hilma af Klint: the word oskuld written ar
 - Fleetwood Mac | | | /img/covers/p-fleetwood-mac.jpg
 - Nas | | | /img/covers/p-nas.jpg
 - The Fashion | | | /img/covers/p-the-fashion.jpg
+- Olivia Rodrigo | | | /img/covers/p-olivia-rodrigo.jpg
+- Pretty Sick | | | /img/covers/p-pretty-sick.jpg
 {{< /winlist >}}
 {{< winlist title="profiles.exe" icon="note" >}}
 - [spotify](https://open.spotify.com/user/my8ni6uyjvfrii5qjqa7wbgbv) | playlists and listening | | | #icon-spotify
