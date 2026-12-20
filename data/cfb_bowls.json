@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-19",
+ "asof": "2026-12-20",
  "season": 2026,
  "games": [
   {
@@ -178,28 +178,24 @@
    "venue": "Neyland Stadium",
    "city": "Knoxville, TN",
    "tv": "ABC",
-   "done": false,
+   "done": true,
    "away": {
     "id": "2294",
     "name": "Iowa",
     "logo": "/img/cfb/logos/2294.png",
-    "rec": "10-2",
+    "rec": "11-2",
     "rank": 11
    },
    "home": {
     "id": "2633",
     "name": "Tennessee",
     "logo": "/img/cfb/logos/2633.png",
-    "rec": "10-2",
+    "rec": "10-3",
     "rank": 6
    },
-   "score": null,
-   "pHome": 0.59,
-   "spread": -3.5,
-   "total": 42.6,
-   "proj": {
-    "home": 23,
-    "away": 20
+   "score": {
+    "away": 25,
+    "home": 24
    }
   },
   {
@@ -210,28 +206,24 @@
    "venue": "DKR-Texas Memorial Stadium",
    "city": "Austin, TX",
    "tv": "TNT",
-   "done": false,
+   "done": true,
    "away": {
     "id": "68",
     "name": "Boise State",
     "logo": "/img/cfb/logos/68.png",
-    "rec": "11-2",
+    "rec": "11-3",
     "rank": 12
    },
    "home": {
     "id": "251",
     "name": "Texas",
     "logo": "/img/cfb/logos/251.png",
-    "rec": "10-3",
+    "rec": "11-3",
     "rank": 5
    },
-   "score": null,
-   "pHome": 0.9,
-   "spread": -18,
-   "total": 52.1,
-   "proj": {
-    "home": 35,
-    "away": 17
+   "score": {
+    "away": 18,
+    "home": 44
    }
   },
   {
@@ -962,11 +954,11 @@
     "rank": 23
    },
    "score": null,
-   "pHome": 0.5,
-   "spread": 0,
+   "pHome": 0.52,
+   "spread": -0.5,
    "total": 56.7,
    "proj": {
-    "home": 28,
+    "home": 29,
     "away": 28
    }
   },
@@ -1047,7 +1039,7 @@
    "score": null,
    "pHome": 0.54,
    "spread": -1.5,
-   "total": 51.3,
+   "total": 51.2,
    "proj": {
     "home": 26,
     "away": 25
@@ -1110,7 +1102,7 @@
    },
    "score": null,
    "pHome": 0.54,
-   "spread": -1,
+   "spread": -1.5,
    "total": 60.9,
    "proj": {
     "home": 31,
@@ -1158,7 +1150,13 @@
    "city": "Arlington, TX",
    "tv": "TNT",
    "done": false,
-   "away": null,
+   "away": {
+    "id": "2294",
+    "name": "Iowa",
+    "logo": "/img/cfb/logos/2294.png",
+    "rec": "11-2",
+    "rank": 11
+   },
    "home": {
     "id": "87",
     "name": "Notre Dame",
@@ -1166,7 +1164,14 @@
     "rec": "11-1",
     "rank": 3
    },
-   "score": null
+   "score": null,
+   "pHome": 0.78,
+   "spread": -11,
+   "total": 44.8,
+   "proj": {
+    "home": 28,
+    "away": 17
+   }
   },
   {
    "id": "401874342",
@@ -1193,7 +1198,7 @@
    },
    "score": null,
    "pHome": 0.84,
-   "spread": -14,
+   "spread": -14.5,
    "total": 49.1,
    "proj": {
     "home": 32,
@@ -1209,7 +1214,13 @@
    "city": "Pasadena, CA",
    "tv": "ESPN",
    "done": false,
-   "away": null,
+   "away": {
+    "id": "251",
+    "name": "Texas",
+    "logo": "/img/cfb/logos/251.png",
+    "rec": "11-3",
+    "rank": 5
+   },
    "home": {
     "id": "154",
     "name": "Wake Forest",
@@ -1217,7 +1228,14 @@
     "rec": "12-1",
     "rank": 4
    },
-   "score": null
+   "score": null,
+   "pHome": 0.42,
+   "spread": 3,
+   "total": 49.9,
+   "proj": {
+    "home": 23,
+    "away": 26
+   }
   },
   {
    "id": "401874432",
@@ -1245,7 +1263,7 @@
    "score": null,
    "pHome": 0.39,
    "spread": 4,
-   "total": 37.5,
+   "total": 37.4,
    "proj": {
     "home": 17,
     "away": 21
@@ -1341,7 +1359,7 @@
    "score": null,
    "pHome": 0.85,
    "spread": -14.5,
-   "total": 51.5,
+   "total": 51.4,
    "proj": {
     "home": 33,
     "away": 18
