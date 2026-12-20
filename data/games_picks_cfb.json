@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-20T20:20:58Z",
+ "asof": "2026-12-20T20:24:40Z",
  "recenter": {
-  "week": 1.11
+  "week": 1.1
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-20",
-  "ageH": -3.7,
+  "ageH": -3.6,
   "stale": false
  },
  "picks": [],
@@ -437,6 +437,22 @@
    "tm": 49.9
   },
   {
+   "id": "401874420",
+   "sport": "cfb",
+   "kick": "2026-12-26T22:30:00.000Z",
+   "home": "Central Michigan",
+   "away": "Marshall",
+   "mk": "total",
+   "side": "under",
+   "line": 47.5,
+   "price": -121.0,
+   "edge": 1.6,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": -3.4,
+   "tm": 45.9
+  },
+  {
    "id": "401874432",
    "sport": "cfb",
    "kick": "2027-01-02T17:00:00.000Z",
@@ -469,22 +485,6 @@
    "tm": 58.5
   },
   {
-   "id": "401874420",
-   "sport": "cfb",
-   "kick": "2026-12-26T22:30:00.000Z",
-   "home": "Central Michigan",
-   "away": "Marshall",
-   "mk": "total",
-   "side": "under",
-   "line": 46.5,
-   "price": -112.0,
-   "edge": 0.6,
-   "x": 8.0,
-   "why": "edge under 8 (game: non-conference)",
-   "m": -3.4,
-   "tm": 45.9
-  },
-  {
    "id": "401874433",
    "sport": "cfb",
    "kick": "2027-01-02T20:30:00.000Z",
@@ -509,7 +509,7 @@
    "mk": "spread",
    "side": "home",
    "line": -3.5,
-   "price": -131.0,
+   "price": -129.0,
    "edge": 9.5,
    "x": null,
    "why": "spread market off",
@@ -838,7 +838,7 @@
    "mk": "spread",
    "side": "home",
    "line": 8.5,
-   "price": -121.0,
+   "price": -112.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -910,7 +910,7 @@
    "mk": "spread",
    "side": "home",
    "line": -3.5,
-   "price": -131.0,
+   "price": -129.0,
    "edge": 9.5,
    "ev": null,
    "units": 0.0,
@@ -1065,9 +1065,9 @@
   "401874420": {
    "mk": "total",
    "side": "under",
-   "line": 46.5,
-   "price": -112.0,
-   "edge": 0.6,
+   "line": 47.5,
+   "price": -121.0,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "Central Michigan",
@@ -1139,16 +1139,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 35672,
+  "snapshots": 35683,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7635,
+    "clvN": 7639,
     "clvRet": -0.0172,
-    "clvT": -11.41,
+    "clvT": -11.43,
     "clv": 0.89,
     "beat": 0.445,
-    "still": 0.319
+    "still": 0.32
    },
    {
     "when": "6-24h",
@@ -5922,7 +5922,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-20T20:20:58Z",
+ "checked": "2026-12-20T20:24:40Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
