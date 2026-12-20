@@ -149,6 +149,17 @@
 
 ## ARKLIBRARY (content/arklibrary.md)
 
+- A page a category (Noah, Dec 20): /arklibrary/ is the hub (a tile a category) and each category has its own page,
+  /arklibrary/<name>/ (art, music, screen, games, books, architecture, brands, sports, events). Every list still lives in
+  `content/arklibrary.md`, one `{{< desk tab="<name>" >}}` block a category; `layouts/_default/library.html` draws the hub and
+  each `content/arklibrary-<name>.md` (`section = "<name>"`) from it (`partials/libdata.html`), with find.exe over the whole
+  library on every page. Old tab links (`/arklibrary/#music`, `#albums`, `#music:q=<name>`) are sent on to the category's page.
+  Each category has its own animated pixel scene (`S.<name>` in `assets/js/libscene.js`, on its page head and its hub tile) and
+  its own title bars (`.lib--<name>` in style.css), site palette only. A new category = a desk block, a content file, a scene
+  and a `.lib--<name>` line.
+- Lists of works are sorted by release date, newest first, by default (Noah, Dec 20): `sort="date"` on the winlist (and on the
+  gallery) orders the rows at build time by the year or date in the third column, so a new row can be typed anywhere in its
+  list; the sort bar is date / a-z. Lists of people keep the order they are typed in.
 - Keep music artists and albums in sync: when an album is added to `albums.exe`, add its artist
   to the music `artists.exe` list too, with a photo (`p-<slug>` in scripts/fetch_covers.py).
   Albums credited to several acts (e.g. "Julian Casablancas + The Voidz") need each act listed.

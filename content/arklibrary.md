@@ -3,7 +3,11 @@ title = "ARKLIBRARY"
 description = "ARKLIBRARY: the art, music, shows, literature, film, tv, anime, architecture and teams i love."
 aliases = ["/art/", "/arkgallery/"]
 draft = false
+layout = "library"
 
+# The source of every ARKLIBRARY page: this page is the hub (/arklibrary/) and each {{< desk tab="NAME" >}} block
+# below is drawn on its own page, /arklibrary/NAME/ (content/arklibrary-NAME.md, layouts/_default/library.html).
+# A new category = a desk block here, a content/arklibrary-NAME.md and a scene in assets/js/libscene.js.
 # The collection: one [[gallery]] block per piece, group = "arkart".
 # See layouts/shortcodes/gallery.html for the other fields.
 [[gallery]]
@@ -102,10 +106,8 @@ note = "Photo ECTran71, Grand Palais, Paris, 2026 (CC BY-SA 4.0, Wikimedia Commo
 alt = "From The Eros Series, 1907, by Hilma af Klint: the word oskuld written around a pale ground crossed by two yellow lines, petal shapes in the corners and a small blue, orange and pink ring at the centre"
 +++
 
-{{< libfind >}}
-{{< wintabs tabs="art,music,screen,games,books,architecture,brands,sports,events" side="true" label="ARKLIBRARY sections" >}}
 {{< desk tab="art" class="desk--lead" >}}
-{{< gallery group="arkart" >}}
+{{< gallery group="arkart" sort="date" >}}
 {{< winlist title="artists.exe" icon="brush" thumb="square" tools="true" >}}
 - Jean-Michel Basquiat | | 1960–1988 | /img/covers/p-basquiat.jpg
 - Andy Warhol | | 1928–1987 | /img/covers/p-warhol.jpg
@@ -115,7 +117,7 @@ alt = "From The Eros Series, 1907, by Hilma af Klint: the word oskuld written ar
 {{< /desk >}}
 {{< desk tab="music" class="desk--lead" >}}
 {{< deskcol >}}
-{{< winlist title="albums.exe" icon="note" thumb="square" per="10" tools="true" >}}
+{{< winlist title="albums.exe" sort="date" icon="note" thumb="square" per="10" tools="true" >}}
 - Reality Awaits | The Strokes | 2026 | /img/covers/a-reality-awaits.jpg
 - Is It Now? | Automatic | 2025 | /img/covers/a-is-it-now.jpg
 - Ripe Fruit Rots And Falls | chokecherry | 2025 | /img/covers/a-ripe-fruit.jpg
@@ -181,7 +183,7 @@ alt = "From The Eros Series, 1907, by Hilma af Klint: the word oskuld written ar
 {{< /deskcol >}}
 {{< /desk >}}
 {{< desk tab="screen" class="desk--lead" >}}
-{{< winlist title="media.exe" icon="tv" per="8" tools="true" >}}
+{{< winlist title="media.exe" sort="date" icon="tv" per="8" tools="true" >}}
 - Marty Supreme | Josh Safdie | 2025 | /img/covers/marty-supreme.jpg | film
 - Dune: Part Two | Denis Villeneuve | 2024 | /img/covers/dune-part-two.jpg | film
 - Anora | Sean Baker | 2024 | /img/covers/anora.jpg | film
@@ -200,7 +202,7 @@ alt = "From The Eros Series, 1907, by Hilma af Klint: the word oskuld written ar
 {{< /winlist >}}
 {{< /desk >}}
 {{< desk tab="games" >}}
-{{< winlist title="games.exe" icon="game" class="desk__wide" per="12" tools="true" >}}
+{{< winlist title="games.exe" sort="date" icon="game" class="desk__wide" per="12" tools="true" >}}
 - DELTARUNE | Toby Fox | 2018– | /img/covers/g-deltarune.jpg
 - Counter-Strike 2 | Valve | 2023 | /img/covers/g-cs2.jpg
 - Half-Life: Alyx | Valve | 2020 | /img/covers/g-half-life-alyx.jpg
@@ -216,7 +218,7 @@ alt = "From The Eros Series, 1907, by Hilma af Klint: the word oskuld written ar
 {{< /winlist >}}
 {{< /desk >}}
 {{< desk tab="books" class="desk--lead" >}}
-{{< winlist title="literature.exe" icon="arklibrary" tools="true" >}}
+{{< winlist title="literature.exe" sort="date" icon="arklibrary" tools="true" >}}
 - Baseball Abstract | Bill James | 1977–1988 | /img/covers/baseball-abstract.jpg | book
 - Dune | Frank Herbert | 1965 | /img/covers/dune-book.jpg | book
 - The Bell Jar | Sylvia Plath | 1963 | /img/covers/the-bell-jar.jpg | book
@@ -231,7 +233,7 @@ alt = "From The Eros Series, 1907, by Hilma af Klint: the word oskuld written ar
 {{< /winlist >}}
 {{< /desk >}}
 {{< desk tab="architecture" >}}
-{{< winlist title="architecture.exe" icon="architecture" tools="true" >}}
+{{< winlist title="architecture.exe" sort="date" icon="architecture" tools="true" >}}
 - La Sagrada Família | Antoni Gaudí | 1882– | /img/covers/sagrada-familia.jpg
 - Fallingwater | Frank Lloyd Wright | 1937 | /img/covers/fallingwater.jpg
 - St. Patrick's Cathedral | James Renwick Jr. | 1858–1879 | /img/covers/st-patricks.jpg
@@ -243,7 +245,7 @@ alt = "From The Eros Series, 1907, by Hilma af Klint: the word oskuld written ar
 {{< /winlist >}}
 {{< /desk >}}
 {{< desk tab="brands" >}}
-{{< winlist title="entities.exe" icon="entity" thumb="logo" class="desk__wide" tools="true" >}}
+{{< winlist title="entities.exe" sort="date" icon="entity" thumb="logo" class="desk__wide" tools="true" >}}
 - Valve | games · Bellevue | 1996 | #px-valve
 - Yves Saint Laurent | fashion · Paris | 1961 | #px-ysl
 - New Balance | footwear · Boston | 1906 | #px-newbalance
@@ -255,7 +257,7 @@ alt = "From The Eros Series, 1907, by Hilma af Klint: the word oskuld written ar
 {{< athletes class="desk__wide" >}}
 {{< /desk >}}
 {{< desk tab="events" >}}
-{{< winlist title="events.exe" icon="events" class="winlist--dates desk__wide" per="10" tools="true" >}}
+{{< winlist title="events.exe" sort="date" icon="events" class="winlist--dates desk__wide" per="10" tools="true" >}}
 - [Alabama 31, Texas A&M 20](https://www.espn.com/college-football/game/_/gameId/401856727) | Bryant-Denny Stadium, Tuscaloosa | 2026-10-24 | | #icon-football
 - [Yankees 6, Rays 4](https://www.espn.com/mlb/game/_/gameId/401817064 "Schlittler start") | Yankee Stadium, Bronx | 2026-09-24 | | #icon-baseball
 - [Persona749](https://www.songkick.com/concerts/43227802-persona-749-at-mercury-lounge "with Dead Tooth") | Mercury Lounge, NYC | 2026-07-29 | | #icon-note
@@ -264,4 +266,3 @@ alt = "From The Eros Series, 1907, by Hilma af Klint: the word oskuld written ar
 - [The Strokes](https://www.setlist.fm/setlist/the-strokes/2022/metlife-stadium-east-rutherford-nj-4bb3d782.html "opening for Red Hot Chili Peppers") | MetLife Stadium, NJ | 2022-08-17 | | #icon-note
 {{< /winlist >}}
 {{< /desk >}}
-{{< /wintabs >}}

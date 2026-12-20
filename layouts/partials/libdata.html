@@ -1,0 +1,28 @@
+{{- /* ARKLIBRARY's source, read once: content/arklibrary.md holds one {{< desk tab="NAME" >}} block a category.
+       Returns order (the category names as written), blocks (name -> the block's source, its tab attribute taken off),
+       counts (name -> items) and rows ({s category, n name, b by, y year}: every list row, gallery piece and athlete),
+       for the hub, each category page and find.exe (layouts/_default/library.html). */ -}}
+{{- $src := site.GetPage "/arklibrary" -}}
+{{- $order := slice }}{{ $blocks := dict }}{{ $counts := dict }}{{ $rows := slice -}}
+{{- range after 1 (split $src.RawContent `{{< desk tab="`) -}}
+  {{- $tab := index (split . `"`) 0 -}}
+  {{- $body := index (split . `{{< /desk >}}`) 0 -}}
+  {{- $order = $order | append $tab -}}
+  {{- $blocks = merge $blocks (dict $tab (printf "{{< desk%s{{< /desk >}}" (strings.TrimPrefix (printf "%s\"" $tab) $body))) -}}
+  {{- $n := 0 -}}
+  {{- range findRE `(?m)^- .+$` $body -}}
+    {{- $c := split (strings.TrimPrefix "- " .) "|" -}}
+    {{- $name := trim (index $c 0) " " -}}
+    {{- with findRESubmatch `^\[([^\]]+)\]` $name 1 }}{{ $name = index (index . 0) 1 }}{{ end -}}
+    {{- $by := "" }}{{ if gt (len $c) 1 }}{{ $by = trim (index $c 1) " " }}{{ end -}}
+    {{- $yr := "" }}{{ if gt (len $c) 2 }}{{ $yr = trim (index $c 2) " " }}{{ end -}}
+    {{- if or (hasPrefix $yr "/") (hasPrefix $yr "#") (hasPrefix $by "#") }}{{ $yr = "" }}{{ end -}}
+    {{- $by = replaceRE `\[([^\]]+)\]\([^)]*\)` "$1" $by -}}
+    {{- if $name }}{{ $n = add $n 1 }}{{ $rows = $rows | append (dict "s" $tab "n" (htmlUnescape $name) "b" $by "y" $yr) }}{{ end -}}
+  {{- end -}}
+  {{- if in $body "{{< gallery" }}{{ range $src.Params.gallery }}{{ $n = add $n 1 }}{{ $rows = $rows | append (dict "s" $tab "n" (.title | default "untitled") "b" (.artist | default "") "y" (string (.year | default ""))) }}{{ end }}{{ end -}}
+  {{- if in $body "{{< athletes" }}{{ range site.Data.sports.athletes }}{{ $n = add $n 1 }}{{ $rows = $rows | append (dict "s" $tab "n" .name "b" (.teamName | default "") "y" "") }}{{ end }}{{ end -}}
+  {{- if in $body "{{< trophycase" }}{{ $n = add $n (len (site.Data.sports.teams | default slice)) }}{{ end -}}
+  {{- $counts = merge $counts (dict $tab $n) -}}
+{{- end -}}
+{{- return (dict "src" $src "order" $order "blocks" $blocks "counts" $counts "rows" $rows) -}}

@@ -13,6 +13,6 @@ draft = false
 {{< winlist title="links.exe" icon="note" >}}
 - [soundcloud](https://soundcloud.com/stclairenyc) | @arkndjl |
 - [youtube](https://www.youtube.com/@arkndjl) | @arkndjl |
-- [events](/arklibrary/#events) | ARKLIBRARY |
+- [events](/arklibrary/events/) | ARKLIBRARY |
 {{< /winlist >}}
 {{< /arkndjlhub >}}
