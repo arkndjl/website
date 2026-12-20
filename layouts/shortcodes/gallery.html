@@ -10,11 +10,17 @@
        group = "mine"              # optional; {{< gallery group="mine" >}} shows only that group
      Usage: {{< gallery >}} or {{< gallery group="arkart" empty="coming soon." >}}
      tab="art" makes it a panel of a {{< wintabs >}} group.
+     sort="date": newest piece first by its year, whatever order the front matter lists them in.
      With pieces by more than one artist, artist buttons over the list narrow it; ← → and swipes step through the
      pieces the list shows. */ -}}
 {{- $page := .Page -}}
 {{- $items := .Page.Params.gallery | default slice -}}
 {{- with .Get "group" }}{{ $items = where $items "group" . }}{{ end -}}
+{{- if eq (.Get "sort") "date" }}
+  {{- $keyed := slice -}}
+  {{- range $i, $it := $items }}{{ $d := index (findRE `\d{4}` (string ($it.year | default "")) 1) 0 | default "0000" }}{{ $keyed = $keyed | append (merge $it (dict "k" (printf "%s|%05d" $d (sub 99999 $i)))) }}{{ end -}}
+  {{- $items = sort $keyed "k" "desc" -}}
+{{- end -}}
 {{- $empty := .Get "empty" | default "no pieces yet." -}}
 {{- $class := .Get "class" -}}
 {{- $tab := .Get "tab" -}}

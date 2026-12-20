@@ -1,0 +1,108 @@
+{{- /* ARKLIBRARY: the hub (/arklibrary/, content/arklibrary.md) and one page a category (/arklibrary/<name>/,
+       content/arklibrary-<name>.md with section = "<name>"). Every list lives in content/arklibrary.md, one
+       {{< desk tab="<name>" >}} block a category (partials/libdata.html); a category page draws its block under its own
+       animated pixel scene (assets/js/libscene.js) and its own window dressing (.lib--<name> in static/style.css), the hub
+       draws a tile a category. find.exe searches the whole library from every page. Old tab links
+       (/arklibrary/#music, #albums, #music:q=Rumours) are sent on to the category's page. */ -}}
+{{ define "main" }}
+{{- $d := partialCached "libdata.html" . -}}
+{{- $sec := .Params.section | default "" -}}
+{{- $base := "/arklibrary/" | relURL -}}
+<article class="post lib{{ with $sec }} lib--{{ . }}{{ end }}">
+  <h1 class="post-title">{{ if $sec }}<a href="{{ $base }}">ARKLIBRARY</a> :: {{ $sec }}{{ else }}<a href="{{ $base }}">ARKLIBRARY</a>{{ end }}</h1>
+  <nav class="libnav" aria-label="ARKLIBRARY categories">
+    <a class="libnav__a{{ if not $sec }} is-on{{ end }}" href="{{ $base }}"{{ if not $sec }} aria-current="page"{{ end }}>all</a>
+    {{- range $d.order }}
+    <a class="libnav__a{{ if eq . $sec }} is-on{{ end }}" href="{{ $base }}{{ . }}/"{{ if eq . $sec }} aria-current="page"{{ end }}>{{ . }}<span class="libnav__n">{{ index $d.counts . }}</span></a>
+    {{- end }}
+  </nav>
+  {{- if $sec }}
+  <div class="libhero" aria-hidden="true"><canvas data-libscene="{{ $sec }}" height="56"></canvas></div>
+  {{- end }}
+  <div class="win libfind" data-libfind data-here="{{ $sec }}" data-base="{{ $base }}">
+    <div class="win__title">
+      <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-arklibrary"/></svg>find.exe<span class="win__cursor" aria-hidden="true">_</span></span>
+      <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+    </div>
+    <label class="gallery__filter libfind__box"><span class="gallery__filter-label">find</span><input type="search" data-libfind-q placeholder="title, artist, author, year" autocomplete="off" enterkeyhint="search"></label>
+    <ol class="libfind__rows" data-libfind-rows hidden></ol>
+    <div class="win__status"><span data-libfind-count>{{ len $d.rows }} items</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    <script type="application/json" data-libfind-idx>{{ $d.rows | jsonify | safeJS }}</script>
+  </div>
+  <div class="post-content">
+  {{- if $sec }}
+    {{- with index $d.blocks $sec }}{{ $d.src.RenderString (dict "display" "block") . }}{{ else }}{{ errorf "ARKLIBRARY: no desk block for %q in content/arklibrary.md" $sec }}{{ end }}
+  {{- else }}
+    <div class="libgrid">
+      {{- range $d.order }}
+      <a class="libtile lib--{{ . }}" href="{{ $base }}{{ . }}/">
+        <span class="libtile__art" aria-hidden="true"><canvas data-libscene="{{ . }}" data-scale="2" height="56"></canvas></span>
+        <span class="libtile__bar"><span class="libtile__name">{{ . }}</span><span class="libtile__n">{{ index $d.counts . }}</span></span>
+      </a>
+      {{- end }}
+    </div>
+  {{- end }}
+  </div>
+</article>
+{{ partial "js.html" "libscene" }}
+<script>
+(function () {
+  var f = document.querySelector('[data-libfind]'); if (!f) return;
+  var here = f.getAttribute('data-here'), base = f.getAttribute('data-base'), all = JSON.parse(f.querySelector('[data-libfind-idx]').textContent);
+  var OLD = { albums: 'music', profiles: 'music', media: 'screen', actors: 'screen', literature: 'books', authors: 'books', architects: 'architecture', teams: 'sports', athletes: 'sports' };
+  var secs = {}; all.forEach(function (it) { secs[it.s] = 1; it.hay = (it.n + ' ' + it.b + ' ' + it.y + ' ' + it.s).toLowerCase(); });
+  function txt(el, sel) { var e = el.querySelector(sel); return e ? [].map.call(e.childNodes, function (n) { return n.nodeName.toLowerCase() === 'svg' ? '' : n.textContent; }).join('').replace(/\s+/g, ' ').trim() : ''; }
+  function url(it) { return base + it.s + '/#q=' + encodeURIComponent(it.n); }
+  // the row on this page that carries a name: a list row, a gallery piece or an athlete card
+  function rowOf(name) {
+    var want = name.toLowerCase(), hit = null;
+    [['.winlist__row:not(.winlist__row--empty)', '.winlist__name'], ['[data-gallery-row]', '.gallery__rowtitle'], ['.athletes__card', '.athletes__name']].forEach(function (k) {
+      if (!hit) document.querySelectorAll('.lib .post-content ' + k[0]).forEach(function (r) { if (!hit && txt(r, k[1]).toLowerCase() === want) hit = r; });
+    });
+    return hit;
+  }
+  function open(el) {
+    var w = el.closest('[data-pager]'), gal = el.closest('[data-gallery]'), lw = el.closest('.winlist');
+    var inner = el.closest('[data-tab]'), outer = inner && inner.parentElement.closest('[data-wintabs]');
+    if (outer && outer.__show) outer.__show(inner.getAttribute('data-tab'));
+    if (gal && gal.__galleryShow) gal.__galleryShow(+el.getAttribute('data-gallery-row'));
+    if (lw && el.hasAttribute('data-out') && lw.__wtReset) lw.__wtReset();
+    if (w && w.__pgTo) w.__pgTo(el);
+    el.classList.remove('is-found'); void el.offsetWidth; el.classList.add('is-found');
+    setTimeout(function () { el.classList.remove('is-found'); }, 2400);
+    (gal ? gal.querySelector('.gallery__stage') : el).scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  var q = f.querySelector('[data-libfind-q]'), list = f.querySelector('[data-libfind-rows]'), count = f.querySelector('[data-libfind-count]'), hint = count.textContent;
+  function run() {
+    var s = q.value.trim().toLowerCase();
+    list.innerHTML = '';
+    if (s.length < 2) { list.hidden = true; count.textContent = hint; return; }
+    var terms = s.split(/\s+/), hits = all.filter(function (it) { return terms.every(function (w) { return it.hay.indexOf(w) !== -1; }); });
+    hits.sort(function (a, b) { return (b.s === here) - (a.s === here); });
+    hits.slice(0, 40).forEach(function (it) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.className = 'libfind__hit'; a.href = url(it);
+      [['libfind__tab', it.s], ['libfind__name', it.n], ['libfind__by', it.b], ['libfind__year', it.y]].forEach(function (c) { var sp = document.createElement('span'); sp.className = c[0]; sp.textContent = c[1]; a.appendChild(sp); });
+      a.addEventListener('click', function (e) { if (it.s !== here) return; var el = rowOf(it.n); if (el) { e.preventDefault(); open(el); } });
+      li.appendChild(a); list.appendChild(li);
+    });
+    list.hidden = !hits.length;
+    count.textContent = hits.length ? hits.length + ' match' + (hits.length === 1 ? '' : 'es') + (hits.length > 40 ? ', first 40 shown' : '') : 'no match.';
+  }
+  q.addEventListener('input', run);
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = list.querySelector('a'); if (a) { e.preventDefault(); a.click(); } } });
+  // links: #q=<name> marks that row here; the old one-page links (#music, #albums, #music:q=<name>) go to the category's page
+  function hash() {
+    var m = /^#([^:]*?)(?::(?:.*&)?q=([^&]*)|)$/.exec(location.hash) || [], tab = m[1] || '', name = m[2];
+    var mq = /^#q=([^&]*)/.exec(location.hash); if (mq) { tab = ''; name = mq[1]; }
+    if (name) name = decodeURIComponent(name.replace(/\+/g, ' '));
+    tab = OLD[tab] || tab;
+    if (tab && secs[tab] && tab !== here) { location.replace(base + tab + '/' + (name ? '#q=' + encodeURIComponent(name) : '')); return; }
+    if (!name) return;
+    var el = here && rowOf(name);
+    if (el) setTimeout(function () { open(el); }, 150); else { q.value = name; run(); }
+  }
+  hash(); window.addEventListener('hashchange', hash);
+})();
+</script>
+{{ end }}

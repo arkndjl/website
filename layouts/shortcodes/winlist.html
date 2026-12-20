@@ -19,7 +19,9 @@
        tab: its name inside a {{< wintabs >}} group. empty: text shown when there are no rows.
        per: rows per page (default 5; 0 shows every row), with ◀ ▶ arrows in the status bar.
        tools="true": a sort bar under the title (list order, a-z, year; year again flips it), plus a show filter
-       when the rows mix kinds (all / film / tv ...). Rows renumber in the order shown. */ -}}
+       when the rows mix kinds (all / film / tv ...). Rows renumber in the order shown.
+       sort="date": the rows are written newest first by the year (or the date) in the third column, whatever order they
+       were typed in, and the sort bar is date / a-z with date on (date again flips it). For lists of works. */ -}}
 {{- $title := .Get "title" | default "list.exe" -}}
 {{- $icon := .Get "icon" -}}
 {{- $tab := .Get "tab" -}}
@@ -50,6 +52,13 @@
     {{- $rows = $rows | append $row -}}
   {{- end }}
 {{- end }}
+{{- $byDate := eq (.Get "sort") "date" -}}
+{{- if $byDate }}
+  {{- /* newest first; a row with no year goes last; equal dates keep the order they were typed in */ -}}
+  {{- $keyed := slice -}}
+  {{- range $i, $row := $rows }}{{ $d := index (findRE `\d{4}(-\d{2}-\d{2})?` $row.year 1) 0 | default "0000" }}{{ $keyed = $keyed | append (merge $row (dict "k" (printf "%-10s|%05d" $d (sub 99999 $i)))) }}{{ end -}}
+  {{- $rows = sort $keyed "k" "desc" -}}
+{{- end }}
 {{- $n := len $rows }}
 {{- $per := int (.Get "per" | default 5) }}
 {{- $paged := and (gt $per 0) (gt $n $per) }}
@@ -61,9 +70,14 @@
   {{- if and $tools (gt $n 1) }}
   <div class="wintools" data-wintools role="toolbar" aria-label="{{ $title }} sort">
     <span class="wintools__lbl">sort</span>
+    {{- if $byDate }}
+    <button type="button" class="wintools__btn is-on" data-sort="year" aria-pressed="true">date<span class="wintools__dir" aria-hidden="true"> &#9660;</span></button>
+    <button type="button" class="wintools__btn" data-sort="name" aria-pressed="false">a-z</button>
+    {{- else }}
     <button type="button" class="wintools__btn is-on" data-sort="list" aria-pressed="true">list</button>
     <button type="button" class="wintools__btn" data-sort="name" aria-pressed="false">a-z</button>
     <button type="button" class="wintools__btn" data-sort="year" aria-pressed="false">year<span class="wintools__dir" aria-hidden="true"></span></button>
+    {{- end }}
     {{- if gt (len $kinds) 1 }}
     <span class="wintools__lbl">show</span>
     <button type="button" class="wintools__btn is-on" data-kind="" aria-pressed="true">all</button>
@@ -105,13 +119,13 @@
   function setup(w) {
     var bar = w.querySelector('[data-wintools]'); if (!bar || bar.__ready) return; bar.__ready = true;
     var list = w.querySelector('.winlist__rows'), rows = [].slice.call(list.querySelectorAll('.winlist__row')),
-        count = w.querySelector('[data-count]'), total = rows.length, sort = 'list', desc = true, kind = '';
+        count = w.querySelector('[data-count]'), total = rows.length, home = bar.querySelector('[data-sort].is-on').getAttribute('data-sort'), sort = home, desc = true, kind = '';
     rows.forEach(function (r, i) {
       r.__i = i;
       r.__name = key(r, '.winlist__name').toLowerCase().replace(/^(the|a|an) /, '');
       var y = key(r, '.winlist__year').match(/\d{4}/); r.__year = y ? +y[0] : null;
     });
-    if (!rows.some(function (r) { return r.__year !== null; })) { var yb = bar.querySelector('[data-sort="year"]'); if (yb) yb.remove(); }
+    if (home === 'list' && !rows.some(function (r) { return r.__year !== null; })) { var yb = bar.querySelector('[data-sort="year"]'); if (yb) yb.remove(); }
     function draw() {
       var order = rows.slice();
       if (sort === 'name') order.sort(function (a, b) { return a.__name.localeCompare(b.__name) || a.__i - b.__i; });
@@ -140,7 +154,7 @@
       if (b.hasAttribute('data-kind')) { kind = b.getAttribute('data-kind'); press('data-kind', kind); }
       draw();
     });
-    w.__wtReset = function () { if (sort === 'list' && !kind) return; sort = 'list'; kind = ''; press('data-sort', 'list'); press('data-kind', ''); draw(); };
+    w.__wtReset = function () { if (sort === home && desc && !kind) return; sort = home; desc = true; kind = ''; press('data-sort', home); press('data-kind', ''); draw(); };
   }
   function init() { document.querySelectorAll('.winlist').forEach(setup); }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }

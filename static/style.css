@@ -6126,3 +6126,48 @@ button.pb__fit { cursor: pointer; text-decoration: underline dotted; }
   .charts__plot { margin: 8px 6px 8px; }
   .charts__bar .cfb__field select { max-width: 13ch; }
 }
+
+/* ARKLIBRARY pages (layouts/_default/library.html): the category strip, a category's animated scene
+   (assets/js/libscene.js), the hub's tiles, and each category's own window dressing: .lib--<name> sets the title bar
+   colour and --lib-pat, a pattern that shows on the right half of every title bar on that page. Site palette only. */
+.lib > .post-content { margin-top: 0; }
+.libnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 12px; }
+.libnav__a {
+  display: inline-flex; align-items: baseline; gap: 8px; min-height: 30px; padding: 3px 10px; text-decoration: none;
+  color: var(--foreground); background: var(--win-face); border: 2px solid; border-color: var(--win-light) var(--win-dark) var(--win-dark) var(--win-light);
+}
+.libnav__a:hover, .libnav__a:focus-visible { color: var(--accent); outline: none; }
+.libnav__a.is-on { color: var(--win-dark); background: var(--accent); border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); }
+.libnav__a:active { transform: translate(1px, 1px); }
+.libnav__n { font-size: 0.8em; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.libhero { overflow: hidden; line-height: 0; background: #0e0b16; border: 2px solid; border-color: var(--win-dark) var(--win-light) var(--win-light) var(--win-dark); }
+.libhero canvas, .libtile__art canvas { display: block; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; image-rendering: pixelated; }
+.lib .libfind { margin: 12px 0 16px; }
+.lib a.libfind__hit { text-decoration: none; box-sizing: border-box; }
+.lib .desk { margin-top: 0; }
+.libgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.libtile {
+  display: block; min-width: 0; text-decoration: none; color: var(--foreground); background: var(--win-face);
+  border: 2px solid; border-color: var(--win-light) var(--win-dark) var(--win-dark) var(--win-light);
+}
+.libtile__art { display: block; height: 112px; overflow: hidden; line-height: 0; background: #0e0b16; margin: 2px 2px 0; }
+.libtile__bar {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 2px; padding: 3px 8px; color: #fff; letter-spacing: 0.05em;
+  background-color: var(--win-title); background-image: linear-gradient(90deg, var(--win-title) 45%, transparent 62%, transparent 80%, var(--win-title) 92%), var(--lib-pat, none);
+}
+.libtile__n { font-size: 0.8em; opacity: 0.8; font-variant-numeric: tabular-nums; }
+.libtile:hover, .libtile:focus-visible { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); outline: none; }
+.libtile:active { transform: none; box-shadow: none; }
+@media (max-width: 1000px) { .libgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .libgrid { grid-template-columns: minmax(0, 1fr); } .libnav__a { min-height: 36px; padding: 5px 10px; } }
+.lib .win__title { background-image: linear-gradient(90deg, var(--win-title) 50%, transparent), var(--lib-pat, none); }
+.lib--art { --win-title: #5b46c2; --lib-pat: repeating-linear-gradient(45deg, rgba(255,255,255,.16) 0 2px, transparent 2px 6px), repeating-linear-gradient(-45deg, rgba(255,255,255,.16) 0 2px, transparent 2px 6px); }
+.lib--music { --win-title: #1b6b64; --lib-pat: repeating-linear-gradient(0deg, transparent 0 2px, #1b6b64 2px 3px), repeating-linear-gradient(90deg, rgba(127,255,212,.55) 0 4px, transparent 4px 6px); }
+.lib--screen { --win-title: #1a1330; --lib-pat: repeating-linear-gradient(0deg, rgba(200,199,255,.3) 0 1px, transparent 1px 3px); }
+.lib--games { --win-title: #4534a8; --lib-pat: repeating-conic-gradient(rgba(255,255,255,.2) 0 25%, transparent 0 50%) 0 0 / 8px 8px; }
+.lib--books { --win-title: #5a4a80; --lib-pat: repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 2px, transparent 2px 7px, rgba(14,11,22,.4) 7px 9px, transparent 9px 13px, rgba(127,255,212,.3) 13px 14px, transparent 14px 19px); }
+.lib--architecture { --win-title: #3a2d56; --lib-pat: repeating-linear-gradient(0deg, rgba(200,199,255,.28) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(200,199,255,.18) 0 1px, transparent 1px 12px); }
+.lib--brands { --win-title: #0e0b16; --lib-pat: repeating-linear-gradient(90deg, rgba(255,255,255,.5) 0 1px, transparent 1px 3px, rgba(255,255,255,.5) 3px 6px, transparent 6px 8px, rgba(255,255,255,.5) 8px 9px, transparent 9px 13px); }
+.lib--sports { --win-title: #1f5f5a; --lib-pat: repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 12px, transparent 12px 24px); }
+.lib--events { --win-title: #6a55d2; --lib-pat: radial-gradient(circle, rgba(255,255,255,.55) 1.5px, transparent 2px) 0 50% / 10px 10px repeat-x; }
+@media (prefers-reduced-motion: reduce) { .libtile:hover, .libtile:focus-visible { transform: none; } }
