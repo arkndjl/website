@@ -1,17 +1,17 @@
 {
- "asof": "2026-12-19T20:23:09Z",
+ "asof": "2026-12-20T00:07:11Z",
  "sport": "cbb",
  "season": 2027,
  "loss": "abs margin error",
- "n": 1987,
+ "n": 2033,
  "logged": 2607,
  "expectFrom": "walk-forward 2022-2026, same calendar month, lined games",
- "model": 9.7758,
- "expected": 9.2802,
- "z": -0.068,
- "line": 9.366,
- "lineN": 1987,
- "modelAtLine": 9.7758,
+ "model": 9.8264,
+ "expected": 9.2735,
+ "z": -0.076,
+ "line": 9.428,
+ "lineN": 2033,
+ "modelAtLine": 9.8264,
  "byMonth": [
   {
    "month": "nov",
@@ -21,25 +21,25 @@
   },
   {
    "month": "dec",
-   "n": 704,
-   "model": 9.38,
+   "n": 750,
+   "model": 9.5415,
    "expected": 8.9819
   }
  ],
  "test": {
-  "n": 1987,
+  "n": 2033,
   "window": 300,
-  "mean": -0.1106,
-  "t": -1.21,
-  "p": 0.1279,
-  "days": 11,
+  "mean": -0.1759,
+  "t": -1.52,
+  "p": 0.086,
+  "days": 8,
   "sd": 1.0,
-  "cusum": 21.06,
-  "cusumMax": 21.75,
+  "cusum": 29.27,
+  "cusumMax": 29.97,
   "h": 10.0,
   "stop": true,
-  "why": "last 300 worth t -1.21 at the close; CUSUM 21.1 past 10"
+  "why": "last 300 worth t -1.52 at the close; CUSUM 29.3 past 10"
  },
  "status": "alarm",
- "why": "last 300 worth t -1.21 at the close; CUSUM 21.1 past 10"
+ "why": "last 300 worth t -1.52 at the close; CUSUM 29.3 past 10"
 }
