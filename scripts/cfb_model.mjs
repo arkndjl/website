@@ -1502,7 +1502,7 @@ export async function runModel(data, SEASON, opts = {}) {
       if (!HI?.wf && S < FP.from) continue;
       const tr = Ss.filter(s => s < S).flatMap(s => byS[s]), f = fitBeta(tr, FO), tt = HI?.wf ? fitTotals(tr, wx) : null;
       const stk = FP ? fpiStack(wf.map(q => ({ r: q.r, m: q.m0 })), FP.gap, S, FP.from) : null;
-      HOOK?.fit?.(S, f.beta, FEATS);
+      HOOK?.fit?.(S, f.beta, FEATS, tr);
       const out = [];
       for (const p of byS[S]) if (p.r.done && p.r.fbsGame) {
         const m0 = dot(f.beta, [1, ...p.x]), g = stk ? FP.gap(p.r) : null, ek = earlyK(p.r);
