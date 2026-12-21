@@ -43,6 +43,8 @@ def rows_of(d):
         if not t:
             continue
         for r in s.get('races', []):
+            if r.get('won'):          # the award is given: the row would be the answer
+                continue
             # the model's own number: a blended race (awards.py MKT_W) keeps it as pm; rows the market alone added have none
             mp = lambda c: c.get('pm') if 'pm' in c else c.get('p')  # noqa: E731
             cand = [[c.get('n'), c.get('tm'), round(mp(c), 4), (round(c['mkt'], 4) if c.get('mkt') is not None else None)]
@@ -92,6 +94,8 @@ def test():
         d['nba']['asof'] = '2026-11-16T19:10:00Z'
         json.dump(d, open(s, 'w'))
         assert snap(s, o) == 1 and len(open(o).read().splitlines()) == 2
+    d['nba']['races'][0]['won'] = ['A']
+    assert rows_of(d) == []
     print('awards_ledger: ok')
 
 
