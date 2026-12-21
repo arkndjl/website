@@ -181,6 +181,11 @@ def fit():
         # without the reports P holds only the no-report rates and live reads every listed player at .9 to play
         # (data/nba_games_fit.json shipped that way until Nov 4 2026)
         sys.exit(f'nba fit: {len(inj)} games with an injury report; run scripts/nba_inj_hist.py 2020 2026')
+    gaps = N.new_box_gaps(games)
+    if gaps:
+        # a team-season with no player lines walks at its opening roster all season, and its rows carry that lineup
+        # into the weights (the Bulls and Pelicans through 2017-18 already do: N.KNOWN_NOBOX)
+        sys.exit('nba fit: team-seasons short of box scores (season team share): ' + ', '.join(gaps))
     # rk: last summer's draftees join their team's lineup at their slot's rookie ARKPM and minutes until they play
     # (scripts/nba_roster_research.py, Oct 2026: 2015-21 t -3.2, 2022-26 t -3.0); rkc: a college draftee's value from
     # his slot and final college BPM (nba_roster_research.py --priors: t -1.5, held out -.001; player level t -3.1/-3.1).
@@ -413,6 +418,9 @@ def fit():
            'sd': round(win_sd, 2), 'sdBySeason': {str(k): round(v, 2) for k, v in sd_by.items()}, 'sdFixed2015_21': float(min(sds)[1]), 'resSd': round(res_sd, 2), 'tsd': round(float(np.nanstd(tpred - ty)), 2),
            'totalsHalfLife': tsel, 'P': P, 'Pn': Pn, 'test': test, 'bySeason': by_season, 'calib': calib, 'drop': drop, 'select': steps,
            'grid': [[round(e, 4), {kk: v for kk, v in p.items() if base.get(kk) != v}] for e, p in grid]}
+    kn = N.box_gaps(games)
+    out['noBox'] = {'teamSeasons': sorted(f'{s_} {t_}' for s_, t_ in kn),
+                    'rows': int(sum(1 for g, _, _ in D if g['S'] >= N.SCORE_FROM and ((g['S'], g['h']) in kn or (g['S'], g['a']) in kn)))}
     with open(N.FIT, 'w') as f:
         json.dump(out, f, indent=1)
     print(json.dumps({k: v for k, v in out.items() if k not in ('grid', 'select', 'bySeason', 'Pn')}, indent=1))

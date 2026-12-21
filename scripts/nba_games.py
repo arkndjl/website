@@ -153,6 +153,9 @@ def write_hist(lo, hi):
         print(S, sum(1 for r in out if r['S'] == S), 'games', flush=True)
     with gzip.open(HIST, 'wt') as f:
         json.dump({'games': out, 'names': names}, f, separators=(',', ':'))
+    bad = new_box_gaps(out)
+    if bad:
+        print('nba history: team-seasons short of box scores (season team share):', ', '.join(bad), flush=True)
 
 
 BUBBLE = ('2020-07-30', '2020-10-12')   # the 2020 restart: every game in Orlando, stored by ESPN as home games
@@ -190,6 +193,41 @@ def load_hist():
 
 
 _PREV = None
+
+
+# team-seasons whose box scores ESPN no longer has (its summaries list every player with no minutes): every Bulls and
+# Pelicans game through 2017-18. Their lineups stand at the opening roster all season and the fit rows carry it
+# (scripts/research/audit_dec21/hoops/nba_nobox.py, Dec 21 2026). Any other gap stops the fit.
+KNOWN_NOBOX = {(S, t) for S in range(2013, 2019) for t in ('CHI', 'NO')}
+
+
+def box_gaps(games, share=0.9):
+    """{(season, team): share of its finished regular-season games with player lines} where that share is under `share`"""
+    n, ok = defaultdict(int), defaultdict(int)
+    for g in games:
+        if g['t'] != 2 or not g.get('fin'):
+            continue
+        for t in (g['h'], g['a']):
+            n[(g['S'], t)] += 1
+            ok[(g['S'], t)] += bool((g.get('pl') or {}).get(t))
+    return {k: round(ok[k] / n[k], 3) for k in n if n[k] >= 10 and ok[k] < share * n[k]}
+
+
+def new_box_gaps(games):
+    """box_gaps outside KNOWN_NOBOX, as 'season team share' strings: a team-season the model would walk blind"""
+    return [f'{S} {t} {v}' for (S, t), v in sorted(box_gaps(games).items()) if (S, t) not in KNOWN_NOBOX]
+
+
+def _test():
+    g = lambda S, h, a, pl: {'S': S, 't': 2, 'fin': 1, 'h': h, 'a': a, 'pl': pl}
+    full = lambda h, a: {h: [['1', 30.0]], a: [['2', 30.0]]}
+    games = [g(2016, 'CHI', 'BOS', {}) for _ in range(6)] + [g(2016, 'CHI', 'NY', {}) for _ in range(6)]
+    games += [g(2016, 'BOS', 'NY', full('BOS', 'NY')) for _ in range(70)]            # an opponent misses a few games only
+    assert set(box_gaps(games)) == {(2016, 'CHI')}, box_gaps(games)
+    assert not [x for x in new_box_gaps(games) if 'CHI' in x]                       # a known gap is not news
+    games += [g(2024, 'DEN', 'LAL', {'LAL': [['3', 30.0]]}) for _ in range(12)]     # one side's lines gone
+    assert [x.split()[:2] for x in new_box_gaps(games)] == [['2024', 'DEN']], new_box_gaps(games)
+    print('nba_games.py: box score coverage tests pass')
 
 
 def load_prev(games=()):
@@ -1557,6 +1595,12 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a and a[0] == '--hist':
         write_hist(int(a[1]) if len(a) > 1 else FIRST, int(a[2]) if len(a) > 2 else 2026)
+    elif a and a[0] == '--test':
+        _test()
+    elif a and a[0] == '--boxcheck':
+        bad = new_box_gaps(load_hist()[0])
+        print('nba history: team-seasons short of box scores:', ', '.join(bad) if bad else 'none past the known ones')
+        sys.exit(1 if bad else 0)
     elif a and a[0] == '--draft':
         write_draft()
     elif a and a[0] == '--fit':
