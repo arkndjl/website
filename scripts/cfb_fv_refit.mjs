@@ -91,6 +91,11 @@ const CUR = {
   badge: { QB: { accurate: 0.13, deep: 0.2 }, RB: { catcher: 0.13 }, TE: { catcher: 0.24 }, DL: { runstop: 0.07 }, LB: { tackler: 0.1 } }, badgeCap: 0.3,
   ath: 0.106, athCap: 0.2, cons: 0.5,
 };
+// --hscap=<cap>[,<years>:<cap>] (Dec 21 2026, scripts/research/fv_hscap_dec21): the pedigree cap for every row, then
+// optionally a cap for rows in their first <years> seasons on campus only (a thin college sample); default today's .3
+const HS_ARM = (() => { const a = (process.argv.find(x => x.startsWith('--hscap=')) || '').slice(8).split(',').filter(Boolean);
+  return { cap: a[0] != null ? +a[0] : CUR.hs.cap, thin: a[1] ? a[1].split(':').map(Number) : null }; })();
+const hsTerm = p => clamp(CUR.hs.w * p.hsRaw, HS_ARM.thin && p.years <= HS_ARM.thin[0] ? HS_ARM.thin[1] : HS_ARM.cap);
 const POS_SHIFT = BOARD.posShift, FV_POS_STRENGTH = 1;   // data/cfb.json posShift already carries FV_POS_STRENGTH
 const RELI = Object.fromEntries(Object.entries(CAL.reliability).map(([g, r]) => [g, Math.round((r + 0.05) * 100) / 100]));
 const FV_POS_VALUE = { QB: 1, OL: 1, EDGE: 1, WR: 1, CB: 1, DL: 0.7, TE: 0.75, S: 0.75, LB: 0.7, RB: 0.7 }, FV_QB_MID = 1.6, FV_TOP_SLOPE = -0.115, FV_PEAK_SLOPE = -0.173;
@@ -722,7 +727,7 @@ function grade(M0, set = rows, posM = null, only = null) {
       badge = clamp(badge, CUR.badgeCap);
       const athT = p.ath != null ? clamp(CUR.ath * M.ath * p.ath, CUR.athCap * (M.athCap ?? 1)) : 0;
       p._comp = CUR.pfn * (CUR.prodPos[g] ?? 1) * (M['prod_' + g] ?? 1) * (s < 2019 ? M.prodBox ?? 1 : 1) * prodEff
-        + M.hs * (s < 2019 ? M.hsBox ?? 1 : 1) * clamp(CUR.hs.w * p.hsRaw, CUR.hs.cap)
+        + M.hs * (s < 2019 ? M.hsBox ?? 1 : 1) * hsTerm(p)
         + M.team * clamp(CUR.team * (p.team ?? 0), CUR.teamCap)
         + M.age * ageZ + M.cls * cls
         + M.snap * clamp(CUR.snap.w * p.shareZ, CUR.snap.cap)
@@ -732,7 +737,7 @@ function grade(M0, set = rows, posM = null, only = null) {
       if (REC_TERMS) {
         const pc = CUR.pfn * (CUR.prodPos[g] ?? 1) * (M['prod_' + g] ?? 1) * (s < 2019 ? M.prodBox ?? 1 : 1), T = p._t = {};
         T['prod_' + g] = pc * p.zPfn; T.nonBlue = pc * (prodEff - p.zPfn);
-        T.hs = M.hs * (s < 2019 ? M.hsBox ?? 1 : 1) * clamp(CUR.hs.w * p.hsRaw, CUR.hs.cap); T.team = M.team * clamp(CUR.team * (p.team ?? 0), CUR.teamCap);
+        T.hs = M.hs * (s < 2019 ? M.hsBox ?? 1 : 1) * hsTerm(p); T.team = M.team * clamp(CUR.team * (p.team ?? 0), CUR.teamCap);
         T.ageY = a > 0 ? M.age * ageZ : 0; T.ageO = a > 0 ? 0 : M.age * ageZ; T.cls = M.cls * cls; T.snap = M.snap * clamp(CUR.snap.w * p.shareZ, CUR.snap.cap);
         T.sos = g === 'QB' ? M.sos * clamp(CUR.sos.perSd * p.sosZ, CUR.sos.cap) : 0; T.brk = M.brk * brk; T.ath = athT;
         for (const [k, w] of Object.entries(CUR.badge[g] || {})) T[`b_${g}_${k}`] = p.badge[k] != null ? w * M[`b_${g}_${k}`] * p.badge[k] : 0;
@@ -1297,6 +1302,15 @@ if (process.argv.includes('--mock')) {
 // drafted 1,038 -> 1,116): today's weights score higher on the right outcomes (all rows AV .477 -> .503, slot .541 ->
 // .564), and every screen and group pick matches the run above (smaller youth bonus again wins last seasons, loses
 // underclassmen; nothing else moves past +/-.003). No weight changes.
+// --hsdump=<file> (Dec 21 2026): every graded row under the shipped weights and the --hscap arm, with its outcomes, for
+// scripts/research/fv_hscap_dec21/test.py
+if (process.argv.some(a => a.startsWith('--hsdump='))) {
+  const G = grade({ ...ONE, ...SHIP }, rows, Object.fromEntries(Object.entries(POS_SHIP).map(([g, M]) => [g, toBase(M)])));
+  const S = [...finals.map(p => [p, 1]), ...early.map(p => [p, 0])].filter(([p]) => G.has(p)).map(([p, f]) => ({ g: p.g, s: p.s, last: p.last, name: p.name, final: f,
+    years: p.years, hs: r3(p.hsRaw), snaps: p.snapsN, fm: r3(G.get(p).fm), avf: r3(avOf(G.get(p).fm)), av: r3(p.av), cap: r3(p.cap), pick: p.pick ?? null }));
+  fs.writeFileSync(process.argv.find(a => a.startsWith('--hsdump=')).slice(9), JSON.stringify(S));
+  console.log('hsdump rows', S.length, 'arm', JSON.stringify(HS_ARM)); process.exit(0);
+}
 if (BOX || process.argv.includes('--eval')) {
   const BASE = { ...ONE, ...SHIP }, t0 = Date.now();
   const abs = M => { const E = effective({ ...ONE, ...M }); return Object.fromEntries(KEYS.map(k => [k, (BASE[k] ?? 1) * E[k]])); };
