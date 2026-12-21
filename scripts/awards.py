@@ -538,20 +538,21 @@ NHL_MW, NHL_MW_K = (1.0, 0.7, 0.5), 1600.0     # Marcel WAR: season weights, shr
 
 def nhl(fit, rng):
     import awards_nhl as A
+    import nhl_data as D
     W = {}
     S = max(int(f[:4]) for f in os.listdir(A.WAR) if f[:4].isdigit())
     cur, last = A.war(S), {r['id']: r for r in A.war(S - 1)}
     G = jload(os.path.join(ROOT, 'data', 'nhl_games.json'), {})
-    teams = {}
+    teams, GS = {}, D.season_len(S)                      # 84 games a team from 2026-27
     for p in G.get('power', []):
         gp = p.get('gp', 0)
-        left = 82 - gp
+        left = max(GS - gp, 0)
         # points: 2 a win plus the OT loss point; spread from game luck (about 1.0 points a game sd) and the rating
-        teams[p['t']] = (p.get('pts', 0), gp * 2, p.get('xpts', 82.0), math.sqrt(left * 1.0 + (left * .25 * p.get('rsd', .2)) ** 2), 164)
+        teams[p['t']] = (p.get('pts', 0), gp * 2, p.get('xpts', float(GS)), math.sqrt(left * 1.0 + (left * .25 * p.get('rsd', .2)) ** 2), 2 * GS)
     hist, mu = {}, {}
     for s in range(A.FIRST - 1, S):
         for r in A.war(s):
-            hist.setdefault(NM.key(r['n']), []).append(r.get('gp') or 0)
+            hist.setdefault(r['id'], []).append(r.get('gp') or 0)        # by NHL id: a respelled name is not a rookie
             if r.get('war') is not None and r.get('toi'):
                 m = mu.setdefault(r['grp'], [0.0, 0.0]); m[0] += r['war']; m[1] += r['toi']
     last2 = {r['id']: r for r in A.war(S - 2)}
@@ -573,7 +574,7 @@ def nhl(fit, rng):
         tm = r['tm'].split('/')[-1]
         if tm not in teams: continue
         k = NM.key(r['n'])
-        past = hist.get(k, [])
+        past = hist.get(r['id'], [])
         rookie = (not any(g > 25 for g in past)) and sum(g > 6 for g in past[-2:]) < 2 and (r.get('age') or 30) < 26
         q = last.get(r['id'], {})
         gp = r.get('gp') or 0
@@ -588,34 +589,24 @@ def nhl(fit, rng):
     nhl_lines(cands, S)
     ROSTER['nhl'] = cands
     out = []
-    T = season_T('nhl', sum(TG.values()) / max(82 * len(TG), 1))
-    for aw, pool, p, draw, show in nhl_races(fit, rng, cands, teams):
+    T = season_T('nhl', sum(TG.values()) / max(GS * len(TG), 1))
+    for aw, pool, p, draw, show in nhl_races(fit, rng, cands, teams, G=GS):
         if aw == 'allstar': out.append((aw, rows_out(pool, p, draw, show, rng, top=30), show))        # P(team): no temper
         else: out.append((aw, rows_out(pool, temper(p, T), draw, show, rng), show))
-    for aw, pool, p, draw, show in nhl_titles(fit, rng, cands, nhl_draw(fit, teams)):
+    for aw, pool, p, draw, show in nhl_titles(fit, rng, cands, nhl_draw(fit, teams, GS)):
         out.append((aw, rows_out(pool, p, draw, show, rng), show))                                 # stat titles: no temper
     return {'season': f'{S - 1}-{str(S)[2:]}', 'races': out, 'logo': 'nhl', 'T': T}
 
 
 def nhl_lines(cands, S):
     """+/- (scaled by games in the draws), PIM a game, faceoff share over .5 (centres: 5+ draws a game), takeaways a
-    game: NHL stats API skater reports for the season (the Selke and Lady Byng voter models' inputs)"""
-    import urllib.parse
-    q = urllib.parse.quote(f'seasonId={S - 1}{S} and gameTypeId=2')
-    srt = urllib.parse.quote('[{"property":"playerId","direction":"ASC"}]')
+    game: NHL stats API skater reports for the season (the Selke and Lady Byng voter models' inputs). A report that does
+    not load raises, and main() keeps the last races: on Dec 17 2026 the API refused the old query, every skater read
+    0 PIM, 0 takeaways and 0 +/-, and McDavid led the Selke and the Byng"""
+    import nhl_data as D
     rep = {}
     for r in ('summary', 'realtime', 'faceoffwins'):
-        start = 0
-        try:
-            while True:                                   # 100 rows a call at most (limit=-1 included): page through
-                d = json.loads(urllib.request.urlopen(urllib.request.Request(
-                    f'https://api.nhle.com/stats/rest/en/skater/{r}?limit=100&start={start}&sort={srt}&cayenneExp={q}',
-                    headers={'User-Agent': UA}), timeout=60).read())
-                for x in d.get('data', []): rep.setdefault(str(x['playerId']), {}).update(x)
-                start += len(d.get('data', []))
-                if not d.get('data') or start >= (d.get('total') or 0): break
-        except Exception as e:
-            print('nhl stats api', r, e)
+        for x in D.report(f'skater/{r}', S): rep.setdefault(str(x['playerId']), {}).update(x)
     for c in cands:
         x = rep.get(str(c['id']))
         if not x or c['grp'] == 'G': continue
@@ -623,6 +614,9 @@ def nhl_lines(cands, S):
         fo = (x.get('totalFaceoffWins') or 0) + (x.get('totalFaceoffLosses') or 0)
         c.update(pm=x.get('plusMinus') or 0, pimpg=(x.get('penaltyMinutes') or 0) / gp, tk=(x.get('takeaways') or 0) / gp,
                  fo=((x.get('totalFaceoffWins') or 0) / fo - .5) if fo >= 5 * gp else 0.0)
+    sk = [c for c in cands if c['grp'] != 'G']
+    if sum('pimpg' in c for c in sk) < .9 * len(sk) or not any(c.get('pimpg') for c in sk):
+        raise RuntimeError(f"nhl stats api: {sum('pimpg' in c for c in sk)} of {len(sk)} skaters with a line")
 
 
 def nhl_draw(fit, teams, G=82):
