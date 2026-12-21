@@ -512,7 +512,10 @@ def status_of(text):
     """A status from one clause of news (the CFB board's reading, with probable kept apart from active): the most
     serious reading wins; None = not availability news."""
     import re
+    import rotowire
     t = (text or '').lower()
+    if rotowire.sits(t):
+        return rotowire.sits(t)
     if re.search(r"season-ending|out for (the )?(rest of the |remainder of the )?(season|year)|(rest|remainder) of the (season|year)|miss the (rest|remainder)|torn acl|achilles|placed on (injured reserve|ir)\b|lands on ir|to ir\b|career-ending", t):
         return 'Out (season)'
     if re.search(r"doubtful|unlikely to (play|be cleared)|not likely to (play|be cleared)", t):
@@ -725,6 +728,8 @@ def live_injuries(last, week, games):
         rotowire.refresh('football')
         for it in rotowire.items('football', since=time.time() - 14 * 86400):
             stt = status_of(it['head']) or status_of(re.split(r'(?<=[.!?])\s', it['body'], maxsplit=1)[0])
+            if it['pos'] == 'QB' and stt in (None, 'Active', 'Probable') and rotowire.QB_SITS.search(it['head']):
+                stt = 'Out'                          # a quarterback who will not start does not play his game
             t = team(RW_TEAM.get(it['abbr'], it['abbr']))
             if not stt or t not in TEAMS:
                 continue
@@ -774,7 +779,7 @@ def live_injuries(last, week, games):
     url = f'{REL}/injuries/injuries_{last}.csv'
     try:
         for r in rows(get(f'injuries_{last}.csv', url, fresh=True)):
-            if int(r['week']) == week and r.get('game_type', 'REG') == 'REG' and r['gsis_id']:
+            if int(r['week']) == week and r['gsis_id']:
                 rep[team(r['team'])][r['gsis_id']] = r
         asof = modified(url) or time.time() - 86400
     except Exception as e:
