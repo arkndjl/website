@@ -164,7 +164,7 @@ def board():
     return rows
 
 
-def entries(cy, feed, tx, cfbd):
+def entries(cy, feed, tx, cfbd, manual=()):
     """every portal entry the files hold for the cycle: [{name, team, pos, d, src, url, to, stars}] (one a report)"""
     out = []
     for x in feed:
@@ -177,7 +177,7 @@ def entries(cy, feed, tx, cfbd):
     if cfbd and cfbd.get('cycle') == cy:
         for n, pos, frm, to, d, stars, _ in cfbd.get('rows') or []:
             out.append({'name': n, 'team': frm, 'pos': pos, 'd': d, 'src': 'CFBD', 'url': None, 'to': to, 'stars': stars, 'cfbd': 1})
-    for m in (j('data', 'cfb_portal_manual.json', default={}) or {}).get('entries') or []:     # Noah's word, until CFBD lists him
+    for m in manual:     # Noah's word (data/cfb_portal_manual.json), until CFBD lists him
         if m.get('cycle') == cy:
             out.append({'name': m['name'], 'team': m['team'], 'pos': m.get('pos'), 'd': m['d'], 'src': 'Noah', 'url': None})
     return out
@@ -223,6 +223,21 @@ def twins(led, brd=()):
         if len(rs) == 1 and not names.same_team(rs[0]['team'], p['from']):
             r = rs[0]; del P[k]; n += 1
             P[pkey(r['name'], r['team'])] = dict(p, name=r['name'], **{'from': r['team']}, bn=r['name'], bt=r['team'], cls=r['cls'], fv0=r['fv'], tp0=r['tp'], xnil0=r['xnil'])
+    return n
+
+
+def misread(led, ents, teams, feed):
+    """a row dated by a headline that today's rules no longer read as an entry (Urban Meyer urges Bryce Underwood to enter
+    the portal, Dec 3) takes the date of the earliest report still read, and is dropped when none is left. The headline
+    feed keeps the whole cycle, so a row it no longer backs was a misread; RotoWire, CFBD and Noah's rows are left alone"""
+    if not feed: return 0
+    P = led['players']; n = 0
+    for k, p in list(P.items()):
+        if p.get('src') in ('CFBD', 'RotoWire', 'Noah') or p['st'] != 'open': continue
+        sup = sorted((e for e in ents if e.get('d') and teams.get(e['team']) and names.same_team(teams.get(e['team'])['team'], p['from'])
+                      and names.same(e['name'], p['name'])), key=lambda e: e['d'])
+        if not sup: del P[k]; n += 1
+        elif sup[0]['d'] > p['d']: p.update(d=sup[0]['d'], src=sup[0].get('src'), url=sup[0].get('url')); n += 1
     return n
 
 
@@ -345,8 +360,10 @@ def main():
     if ret.get('target') != cy: ret = {}
     led = j('scripts', 'data', 'cfb_portal_ledger.json', default=None)
     if not led or led.get('cycle') != cy: led = {'cycle': cy, 'players': {}}
-    ents = entries(cy, ret.get('feed') or [], (j('data', 'transactions', 'cfb.json', default={}) or {}).get('rows') or [], j('scripts', 'data', 'cfb_portal_next.json', default=None))
+    ents = entries(cy, ret.get('feed') or [], (j('data', 'transactions', 'cfb.json', default={}) or {}).get('rows') or [], j('scripts', 'data', 'cfb_portal_next.json', default=None),
+                   (j('data', 'cfb_portal_manual.json', default={}) or {}).get('entries') or [])
     merge(led, ents, brd, teams, today)
+    misread(led, ents, teams, ret.get('feed'))
     twins(led, brd)
     if not a.no_news:
         items = []
@@ -403,6 +420,13 @@ def _test():
     assert len(P) == 3, P.keys()                                    # Fox once (two spellings), Browder, Back; no draft, no dismissal, no old cycle
     fox = P[pkey('Scotty Fox Jr.', 'West Virginia')]
     assert fox['d'] == '2026-12-03' and fox['fv0'] == 44 and fox['st'] == 'open'
+    assert CR.reading('Urban Meyer Urges Bryce Underwood to Enter Transfer Portal and Leave Michigan', 2027)[0] is None
+    assert CR.reading('Michigan QB Bryce Underwood plans to enter NCAA transfer portal', 2027)[0] == 'out'
+    P['bu'] = {'name': 'Bo Back', 'from': 'Michigan State', 'st': 'open', 'd': '2026-11-20', 'src': 'Yahoo Sports', 'url': 'v'}
+    P['gone'] = {'name': 'No One', 'from': 'Michigan', 'st': 'open', 'd': '2026-11-20', 'src': 'Yahoo Sports', 'url': 'v'}
+    assert misread(led, entries(2027, feed, tx, None), T, feed) == 2 and P['bu']['d'] == '2026-12-01' and 'gone' not in P
+    assert fox['d'] == '2026-12-03' and misread(led, [], T, []) == 0
+    del P['bu']
     assert P[pkey('Jamar Browder', 'Michigan')]['to'] == 'Missouri' and P[pkey('Jamar Browder', 'Michigan')]['st'] == 'done'
     assert commits(led, [{'title': 'Scotty Fox Jr. commits to Michigan State', 'date': '2026-12-20T10:00Z', 'pub': 'On3', 'url': 'c'},
                          {'title': 'Scotty Fox Jr. commits to Missouri', 'date': '2026-11-20T10:00Z', 'pub': 'On3', 'url': 'c'}], T) == 1     # before his entry: not read
