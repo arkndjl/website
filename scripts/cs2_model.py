@@ -152,7 +152,8 @@ def repeat_copies(series, bo3=None):
     into the backtest (held ll .5538 with the copies, .6134 on first rows only).
     With bo3 the copy that joins a bo3.gg match is kept, and copies that join different matches are different series. Until
     Dec 21 2026 the first row stood: 4,622 of 25,722 series kept a name that joined nothing, lost their maps and came back
-    as lower-tier extras (scripts/research/audit_dec21/cs2). Same day and 4+ of both fives shared is a repeat as well."""
+    as lower-tier extras (scripts/research/audit_dec21/cs2). Same day and 4+ of both fives shared is a repeat as well, and so
+    is a copy with one side's players missing that has the other five and its result."""
     joined = {i: m[0] for i, m in bo3.join(series).items()} if bo3 is not None else {}
     groups, out = {}, []
     for j, r in enumerate(series):
@@ -182,6 +183,21 @@ def repeat_copies(series, bo3=None):
                 break
         else:
             day_[series[j][0][:10]].append((n, ra, rb))
+    # copies listed with one side's players missing: another series of that day with 4+ of the listed five and its result
+    for n, (j, g) in enumerate(out):
+        r = series[j]
+        sides = [(set(x), r[3] == w) for x, w in ((r[4] or [], 0), (r[5] or [], 1))]
+        known = [z for z in sides if len(z[0]) >= 4]
+        if len(known) != 1:
+            continue
+        five, won = known[0]
+        for n0, a0, b0 in day_[r[0][:10]]:
+            j0 = out[n0][0]
+            if ((len(five & a0) >= 4 and (series[j0][3] == 0) == won) or (len(five & b0) >= 4 and (series[j0][3] == 1) == won)) \
+                    and not (j in joined and j0 in joined and joined[j] != joined[j0]):
+                drop.add(n)
+                out[n0][1] = out[n0][1] + g
+                break
     return sorted((j, sorted(g)) for n, (j, g) in enumerate(out) if n not in drop)
 
 

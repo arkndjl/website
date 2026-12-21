@@ -82,3 +82,19 @@ The rows then become the base: A3 (which passed) is scored again on them and has
 ship. A2 failed and is not run again here. The ARKRWA term check is run again on them too. Head to head is run again only to decide the ARK order
 (it was fit on the three-term model): it stays in the order only if it is not worse on the four-term model (t < +1 on all series and on
 the top 50).
+
+Read after the first score of test D (all held series .58810 to .58624, t -1.74 by month; top 50 .64860 to .64948, t .82, over the +.0005 line, so the
+first form does not ship as registered). The rows that lost their join between the versions were read by hand: 181 of them are copies
+of the same series in which Valve lists one side with no players. Neither version drops them, the old one gave them the loss of a series whose
+result had already updated the ratings (.38 tune, .41 held), and so the comparison itself was contaminated. The fix is completed with rule (5): a row with
+one side's players missing is a repeat when another row of that day has four or more of the listed five with the same result, unless both join different
+matches. The comparison is then read on the series both versions hold after the repeats are out. This is the only change, the line stays where it was.
+
+Read after rule (5): .59260 to .59155 on the 15,755 held series both hold (t -.36), top 50 .64860 to .64934 (t .62). Still over the top-50 line, so
+the fix alone does not ship. What is left untested is the footing: K, Kmin, n0, kmap, kx, span, Kr and mu_new were picked on the old rows, where a
+sixth of the series updated once without their maps and again at half weight as extras (and the live picks read months of the held window). A
+fix of the rows is served with settings fit on the fixed rows.
+Test D2, the last look at this fix: a coordinate search from the live settings over the steps of `STEPS` in scripts/cs2_ark_loop.py, on tune log
+loss of the four-term model alone (z does not depend on these settings), at most three passes, the best single step taken each time. The picked settings are then scored once
+against the old rows at the live settings. Ships when held log loss is lower on all series and the top 50 is no worse than +.0005; a t is reported. If it fails, the old
+rows stay, and the fix goes to data/retests.json with its numbers.
