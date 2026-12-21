@@ -1591,8 +1591,9 @@ export const TRADE_SHAPE = { gapLn: 0.2, gapRef: [5, 7], futOwn: 1.5, futR1Round
 // quarterbacks taken at a top-five pick were traded up to (six of them in March or April, before draft day) against 9 of the
 // 59 other top-five picks, and 5 of the 6 taken at a pick a team with a set QB held on January 1 came by trade. Held out, a QB
 // term and a set-QB holder term both missed the gate on 16 trades in 17 drafts (t -0.43, -0.67; retest nfl_mock_qb_trades), so
-// this is a call and not a fit: a team moving up to a pick in the top five for a QB, past a team that would not take one, has
-// QB_TRADE.ln added to the deal's net. Sized on 40 simulated orders of the 2027 mock (scripts/mock_qb_trade_calib.mjs): with
+// this is a call and not a fit: a team moving up to a pick in the top five for a QB, past a team that would not take one (its
+// QB need under NEED_MIN, a set QB; until Dec 21 2026 any holder whose top player was not a QB, so Miami at #1 with a need of
+// .78 counted), has QB_TRADE.ln added to the deal's net. Sized on 40 simulated orders of the 2027 mock (scripts/mock_qb_trade_calib.mjs): with
 // no term the mock already sent 35 of its 39 top-five QBs there by a trade up, so the share by trade had nothing to size, and
 // what ran short was the count, .98 QBs in the top five a draft against 1.53 in history with 22% of the other top-five picks
 // traded up to against 15%; at .45 (the smallest step that moves it; .3 does not, .6 to 1.5 read the same) it is 1.45 QBs a
@@ -1743,7 +1744,6 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     return { w, sum, best };
   };
   const slotV = u => mtv(Math.max(1, Math.exp(-u)));    // a utility as the value of the slot it's worth
-  const marketTop = n => { const s = new Set(); for (const p of byX) { if (s.size >= n) break; if (!taken.has(p)) s.add(p); } return s; };
   // a simulated pick: every utility plus Gumbel noise at the round's scale (the scan stops where even a large draw,
   // 8 scales, can't lift a player past the best so far)
   const noisyBest = (team, round, pick = null) => {
@@ -1768,6 +1768,15 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
         const d = takeDist(order[k].team, order[k].round, ahead, order[k].pick); dist.push({ ...d, ahead: new Set(ahead) });
         if (d.best) ahead.add(d.best.p);
       }
+      // the players gone by order[j] when the pick moves to a team that takes `first` with it: each team between
+      // takes its likeliest player in turn (one chain a target, grown as far as it is read)
+      const chains = new Map();
+      const between = (first, j) => {
+        let c = chains.get(first);
+        if (!c) chains.set(first, c = { gone: new Set([first]), k: i + 1 });
+        for (; c.k < j; c.k++) { const t = order[c.k], b = bestFor(t.team, t.round, c.gone, t.pick); if (b) c.gone.add(b.p); }
+        return c.gone;
+      };
       let deal = null;
       for (let j = i + 1; j < order.length && order[j].pick - o.pick <= W; j++) {
         const s = order[j], S = s.team;
@@ -1804,13 +1813,20 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
         const paid = sent.reduce((a, x) => a + x.v, 0);
         // what the deal costs the team moving up: next year's picks at TRADE_SHAPE.futOwn of their chart value
         const cost = paid + (TRADE_SHAPE.futOwn - 1) * sent.reduce((a, x) => a + (x.f ? x.v : 0), 0);
-        // the team on the clock: what it gives up by moving back to s, against what it's paid on top
-        // (the picks between go to the market's top players, and S takes its target)
-        const mt = marketTop(j - i - 1); mt.add(want.p);
-        const tLoss = here ? slotV(here.v) - slotV((bestFor(o.team, s.round, mt, s.pick) || here).v) : 0;
+        // the team on the clock: what it gives up by moving back to s, against what it's paid on top. S takes its
+        // target here and each team picking between takes its own likeliest player (its needs and the QB premium
+        // included), so a team that needs a QB sees the quarterbacks the teams between it would take; read off the
+        // market's top n by xPick, as before Dec 21 2026, a QB with an xPick of 8 stayed there for Miami at 5 while
+        // two teams moved up for the class's quarterbacks
+        const after = here ? bestFor(o.team, s.round, between(want.p, j), s.pick) || here : null;
+        // the other side of QB_TRADE: a holder that needs a QB and would take one here doesn't sell the pick away from him for
+        // the chart alone, so when no QB is left for it at s it counts QB_TRADE.ln of the pick's value on top of the loss
+        const qbKeep = here?.pos === 'QB' && after?.pos !== 'QB' && o.pick <= QB_TRADE.top && (needOf(o.team).QB?.score ?? 0) >= NEED_MIN && qbTop > 0
+          ? QB_TRADE.ln * (mode === 'blend' ? 0.5 : 1) * mtv(o.pick) : 0;
+        const tLoss = here ? slotV(here.v) - slotV(after.v) + qbKeep : 0;
         const sameDiv = tank.teams?.[S]?.div && tank.teams[S].div === tank.teams?.[o.team]?.div;
         const net = (gain - cost) * (sameDiv ? TRADE_DIV : 1) / mtv(o.pick) - (TRADE_SHAPE.gapRef[o.round - 1] ? TRADE_SHAPE.gapLn * Math.max(0, Math.log((s.pick - o.pick) / TRADE_SHAPE.gapRef[o.round - 1])) : 0);
-        const qbUp = o.pick <= QB_TRADE.top && want.pos === 'QB' && here?.pos !== 'QB' && qbTop > 0 ? QB_TRADE.ln * (mode === 'blend' ? 0.5 : 1) : 0;
+        const qbUp = o.pick <= QB_TRADE.top && want.pos === 'QB' && here?.pos !== 'QB' && (needOf(o.team).QB?.score ?? 0) < NEED_MIN && qbTop > 0 ? QB_TRADE.ln * (mode === 'blend' ? 0.5 : 1) : 0;
         if (paid - Math.max(0, tLoss) < 0 || net + qbUp <= (margins[o.round] ?? TRADE_MARGIN)) continue;
         if (!deal || net + qbUp > deal.net) deal = { team: S, j, sent, net: net + qbUp, wantName: want.p.name };
       }

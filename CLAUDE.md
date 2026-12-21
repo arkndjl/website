@@ -694,6 +694,12 @@
   moves up to a top-five pick for a QB past a team that would not take one (predictive in full, blend at half, conviction none), sized on
   simulated orders by `node scripts/mock_qb_trade_calib.mjs 40 pred 0 .45`: QBs in the top five a draft .98 to 1.45 (history 1.53), other
   top-five picks traded up to 22% to 14% (history 15%). Resize after each draft.
+  Its other side (Noah's question, Dec 21: why would Miami trade #1 when it needs a QB): a holder in the top five with a QB need whose own
+  pick is a QB counts QB_TRADE.ln of the pick's value on top of its loss when no QB is left for it after moving back; the bonus counts
+  only past a holder with no QB need (under NEED_MIN), never one whose top player happens not to be a QB; and the loss reads each team
+  between taking its own likeliest player (`between` in mockDraftOnce), never the market's top n by xPick, which left a QB with an xPick
+  of 8 for Miami at 5. Over 40 orders (pred): QBs in the top five 1.10 to 1.18 a draft (history 1.53), other top-five picks traded up to
+  24% to 16% (15%), QB-needy holders moving a top-five pick .75 to .48 a draft (9 of 57 since 2010, .53). A call, no held-out gate.
 - Trades before draft day (Noah, Dec 18): the trade backtests read the draft's three days alone and so left out the picks moved up to in March
   and April. `scripts/nfl_trade_ups.py` is the one reader now (`ups()`, each deal `when` = day / pre, January 1 to the draft; before the draft
   a deal with a veteran counts only in round 1 and only when the team moving up sends him with at least as many picks as it gets, the rest
