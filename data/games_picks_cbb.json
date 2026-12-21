@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-21T22:04:57Z",
+ "asof": "2026-12-21T22:10:06Z",
  "recenter": {
-  "2026-12-21": 0.49
+  "2026-12-21": 0.5
  },
  "monitor": {
   "clocks": {
@@ -1929,13 +1929,29 @@
  },
  "model": {
   "asof": "2026-12-21T17:17:54Z",
-  "ageH": 4.8,
+  "ageH": 4.9,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
+  {
+   "id": "401917583",
+   "sport": "cbb",
+   "kick": "2026-12-21T22:30:00Z",
+   "home": "Boise State",
+   "away": "Santa Clara",
+   "mk": "spread",
+   "side": "home",
+   "line": -3.5,
+   "price": -105.0,
+   "edge": 8.0,
+   "x": 4.0,
+   "why": "no edge at -105",
+   "m": 4.5,
+   "tm": 165.0
+  },
   {
    "id": "401920987",
    "sport": "cbb",
@@ -2079,22 +2095,6 @@
    "why": "edge under 1.5 (conf: Slnd)",
    "m": 2.6,
    "tm": 133.7
-  },
-  {
-   "id": "401917583",
-   "sport": "cbb",
-   "kick": "2026-12-21T22:30:00Z",
-   "home": "Boise State",
-   "away": "Santa Clara",
-   "mk": "total",
-   "side": "under",
-   "line": 168.5,
-   "price": -110,
-   "edge": 3.5,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 4.5,
-   "tm": 165.0
   },
   {
    "id": "401920420",
@@ -2387,11 +2387,11 @@
    "state": "under"
   },
   "401917583": {
-   "mk": "total",
-   "side": "under",
-   "line": 168.5,
-   "price": -110,
-   "edge": 3.5,
+   "mk": "spread",
+   "side": "home",
+   "line": -3.5,
+   "price": -105.0,
+   "edge": 8.0,
    "ev": null,
    "units": 0.0,
    "home": "Boise State",
@@ -2811,7 +2811,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 47561,
+  "snapshots": 47568,
   "buckets": [
    {
     "when": "24h+",
@@ -22499,7 +22499,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-21T22:04:57Z",
+ "checked": "2026-12-21T22:10:06Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
