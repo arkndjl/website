@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-21T05:46:54Z",
+ "asof": "2026-12-21T06:03:33Z",
  "recenter": {
   "week": 1.11
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-21",
-  "ageH": -18.2,
+  "ageH": -17.9,
   "stale": false
  },
  "picks": [],
@@ -597,6 +597,22 @@
    "tm": 51.7
   },
   {
+   "id": "401874407",
+   "sport": "cfb",
+   "kick": "2026-12-21T16:00:00.000Z",
+   "home": "Middle Tennessee",
+   "away": "App State",
+   "mk": "spread",
+   "side": "home",
+   "line": -7.5,
+   "price": -131.0,
+   "edge": 5.3,
+   "x": null,
+   "why": "spread market off",
+   "m": -2.2,
+   "tm": 51.4
+  },
+  {
    "id": "401874428",
    "sport": "cfb",
    "kick": "2026-12-30T20:00:00.000Z",
@@ -627,22 +643,6 @@
    "why": "spread market off",
    "m": 0.1,
    "tm": 52.7
-  },
-  {
-   "id": "401874407",
-   "sport": "cfb",
-   "kick": "2026-12-21T16:00:00.000Z",
-   "home": "Middle Tennessee",
-   "away": "App State",
-   "mk": "spread",
-   "side": "home",
-   "line": -6.5,
-   "price": 101.0,
-   "edge": 4.3,
-   "x": null,
-   "why": "spread market off",
-   "m": -2.2,
-   "tm": 51.4
   },
   {
    "id": "401874396",
@@ -1077,9 +1077,9 @@
   "401874407": {
    "mk": "spread",
    "side": "home",
-   "line": -6.5,
-   "price": 101.0,
-   "edge": 4.3,
+   "line": -7.5,
+   "price": -131.0,
+   "edge": 5.3,
    "ev": null,
    "units": 0.0,
    "home": "Middle Tennessee",
@@ -1139,25 +1139,25 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 35828,
+  "snapshots": 35831,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 7681,
-    "clvRet": -0.0175,
-    "clvT": -11.68,
-    "clv": 0.88,
-    "beat": 0.436,
-    "still": 0.329
+    "clvRet": -0.0178,
+    "clvT": -11.91,
+    "clv": 0.87,
+    "beat": 0.435,
+    "still": 0.324
    },
    {
     "when": "6-24h",
-    "clvN": 878,
-    "clvRet": -0.0589,
-    "clvT": -25.85,
-    "clv": 0.09,
+    "clvN": 879,
+    "clvRet": -0.0595,
+    "clvT": -26.22,
+    "clv": 0.07,
     "beat": 0.198,
-    "still": 0.617
+    "still": 0.604
    },
    {
     "when": "1-6h",
@@ -5922,7 +5922,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-21T05:46:54Z",
+ "checked": "2026-12-21T06:03:33Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
