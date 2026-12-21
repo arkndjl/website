@@ -5617,6 +5617,22 @@
    "trigger": "the 2027 draft's settled KXNFLDRAFTTOP-27 markets, scored against the live consensus vintage and the mock's own chances (git history of data/cfb_mock*.json)",
    "gate": "scripts/research/draft_sources_dec21/prereg.md test 3 on 2026 and 2027 pooled, t by draft",
    "run_hint": "python3 scripts/research/draft_sources_dec21/kalshi_pull.py && python3 scripts/research/draft_sources_dec21/kalshi.py (set the draft year)"
+  },
+  {
+   "key": "cfb_fv_hs_cap",
+   "t": "CFB FV: a looser pedigree cap (FV_HS.cap .30), for every row or for a player's first two years on campus",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026 (Bryce Underwood at FV 25 with his pedigree at the cap), PFN seasons 2019-22 by held-out class, fixed arms: cap .45 for years <= 2 gained on AV in all five classes but t 1.61 (Holm 0.2148), no cap for years <= 2 t 1.51, cap .45 for all t 0.64, no cap t 0.6; capital gains t 1.44 to 1.27. The 238 capped rows ran 0.185 AV a season over their grade at .30 and 0.154 at the thin-sample .45, so top recruits are graded a little low, but the gate (t >= 2 after Holm) was missed",
+   "after": "nfl:draft:2027",
+   "lag": 30,
+   "trigger": "one more NFL season of AV on the 2019-23 rows, and the 2014-18 classes once box_lines.json is rebuilt (--wide), for ten folds instead of five",
+   "gate": "scripts/research/fv_hscap_dec21/prereg.md, the same four arms",
+   "run_hint": "node scripts/cfb_statplus_backtest.mjs && node scripts/cfb_source_backtest.mjs, then the --hsdump runs in scripts/research/fv_hscap_dec21/test.py's docstring"
   }
  ]
 }
