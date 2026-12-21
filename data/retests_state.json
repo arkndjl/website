@@ -2696,7 +2696,7 @@
 "ar":"draft",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 21 2026, the settled 2026 markets (historical API, daily candles) against a board chance fit on 2020-25 (PFF + ESPN finals, median rule): log loss the eve of the draft, round 1 market 0.2941 against board 0.5595 (t -2.8, 58 players), top 10 0.1602 against 0.2614 (t -2.0), top 5 0.1571 against 0.1528 (t 0.15), top 3 0.1755 against 0.0758 (t 2.33, the board better). The equal blend lost to the market alone on round 1 (t 2.84), which the registered gate required. One draft. Kalshi keeps settled candles, so no forward log is needed",
+"was":"Dec 21 2026, the settled 2026 markets (historical API, daily candles) against a board chance fit on 2020-25 (PFF + ESPN finals, median rule): log loss the eve of the draft, round 1 market 0.2941 against board 0.5595 (t -2.8, 58 players), top 10 0.1602 against 0.2614 (t -2.0), top 5 0.1571 against 0.1528 (t 0.15), top 3 0.1755 against 0.0758 (t 2.33, the board better). The equal blend lost to the market alone on round 1 (t 2.84), which the registered gate required. One draft. Kalshi keeps settled candles, so no forward log is needed. Shipped on Noah's call Dec 21 2026 (kalshiSlots in cfb_teams.mjs: the last 30 days, prices inside .1-.9, round 1 and top 10); the retest decides whether it stays",
 "trigger":"the 2027 draft's settled KXNFLDRAFTTOP-27 markets, scored against the live consensus vintage and the mock's own chances (git history of data/cfb_mock*.json)",
 "gate":"scripts/research/draft_sources_dec21/prereg.md test 3 on 2026 and 2027 pooled, t by draft",
 "due":"2027-05-22",
