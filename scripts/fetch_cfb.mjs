@@ -2773,6 +2773,12 @@ const draftPriors = () => ({ ...(fs.existsSync(PRIORS) ? JSON.parse(fs.readFileS
 // Draft% (draftOdds in cfb_teams.mjs) is refreshed on every write, so it follows the latest FV and consensus;
 // Transfer% (cfb_transfer.mjs) once its inputs are in (tctx, below), after Draft%, which sets its floor on leaving
 let tctx = null;
+// carried prospects (Noah, Dec 21): a draft-eligible player PFN stopped listing who is still on a consensus board (Ahmad Hardy,
+// Brauntae Johnson) stays in the draft pool, so Draft% and the mocks see him; built once from the first write's carried rows,
+// and each write's carried row takes his draft fields from it (CARRY_DRAFT)
+let carriedPros = null;
+const prosOf = () => carriedPros ??= carriedRows(merged()).filter(r => r.draft27 && r.consRk != null && r.fv != null);
+const CARRY_DRAFT = ['draftP', 'retP', 'dect', 'dectL', 'dectD', 'dectM', 'dectP', 'dectT', 'retLock', 'portLock', 'mk'];
 let payK = null;      // school pay per market dollar from the last written roster (bench and carried rows in), for DECT's college side
 const writeAll = () => {
   // a reported return for next season from Nov 20 on (the declare window scripts/return_news.py tested) keeps him in school
@@ -2781,19 +2787,21 @@ const writeAll = () => {
   // (Dec 11), in the transfer portal locks him out of the draft (portLock), declared after either clears both
   try {
     const dec = JSON.parse(fs.readFileSync(new URL('../static/data/cfb-declare.json', import.meta.url), 'utf8'));
-    if (dec.draft === SEASON + 1) for (const r of [...out.all, ...outFcs.all]) {
+    if (dec.draft === SEASON + 1) for (const r of [...out.all, ...outFcs.all, ...prosOf()]) {
       const st = dec.by[`${r.name}|${r.team}`]?.[0];
       r.portLock = st === 'P' ? 1 : null;
       // U: a lone return report for a top prospect, held until a second outlet backs it (scripts/cfb_declare_track.py held())
       if (st === 'R') r.retLock = 1; else if (st === 'D' || st === 'P' || st === 'U') r.retLock = null;
     }
   } catch { /* no tracker file yet */ }
-  draftOdds([...out.all, ...outFcs.all], { ...draftPriors(), asof: out.asof, draftYear: SEASON + 1, ...(payK ? { payK } : {}) });
+  draftOdds([...out.all, ...outFcs.all, ...prosOf()], { ...draftPriors(), asof: out.asof, draftYear: SEASON + 1, ...(payK ? { payK } : {}) });
   // FBS% can't exceed the chance he isn't drafted
   for (const r of outFcs.all) if (r.up != null) { r.upRaw ??= r.up; r.up = Math.min(r.upRaw, Math.round((1 - (r.draftP || 0)) * 100) / 100); r.moveUp = r.up >= FCS_UP.flag || null; }
   if (tctx) transferOdds([...out.all, ...outFcs.all], tctx);
   const now = merged(), kept = carriedRows(now);
-  if (kept.length) console.log(`cfb-all: ${kept.length} players carried over (no longer listed by PFN)`);
+  if (kept.length) console.log(`cfb-all: ${kept.length} players carried over (no longer listed by PFN), ${prosOf().length} of them in the draft pool`);
+  { const pk = new Map(prosOf().map(p => [`${p.name}|${p.team}|${p.pos}`, p]));
+    for (const r of kept) { const p = pk.get(`${r.name}|${r.team}|${r.pos}`); if (p) for (const c of CARRY_DRAFT) r[c] = p[c] ?? null; } }
   // ESPN backups (scripts/cfb_espn_backups.mjs): roster players the board doesn't grade, scored up from the 20 floor
   const extra = espnBackups([...now, ...kept], [{ div: 'FBS', ...espn }, { div: 'FCS', ...espnFcs }],
     { season: SEASON, stars: new Set(ARKLIST['college-football'] || []), recById: recruits, log: s => { if (!(writeAll.logged ||= new Set()).has(s)) console.log(s); writeAll.logged.add(s); } });
@@ -3563,13 +3571,13 @@ if (model && teamList.length) {
 }
 if (tank) {
   // predictive (data/cfb_mock_pred.json), blended (data/cfb_mock.json) and conviction (data/cfb_mock_conv.json) mocks, graded by each other
-  const { pred, blend, conv } = mockDrafts([...out.all, ...outFcs.all], tank, 7, { ...draftPriors(), futureTrades: nflTradesNext || [], draftYear: SEASON + 1 });
+  const { pred, blend, conv } = mockDrafts([...out.all, ...outFcs.all, ...prosOf()], tank, 7, { ...draftPriors(), futureTrades: nflTradesNext || [], draftYear: SEASON + 1 });
   // the probabilistic mock (mockSims): each prospect's P(round 1), 80% pick range and likeliest team, on his board row
   // (mk: [r1, lo, hi, team, share]; the dropdown) and in each pick's report. Noise fit: data/cfb_mock_noise.json
   const NZ = path.join(ROOT, 'data', 'cfb_mock_noise.json'), nz = fs.existsSync(NZ) ? JSON.parse(fs.readFileSync(NZ, 'utf8')) : null;
-  const sims = mockSims([...out.all, ...outFcs.all], tank, 7, { ...draftPriors(), asof: out.asof, draftYear: SEASON + 1,
+  const sims = mockSims([...out.all, ...outFcs.all, ...prosOf()], tank, 7, { ...draftPriors(), asof: out.asof, draftYear: SEASON + 1,
     noise: nz?.spec === 'round' ? { beta: nz.theta, sp: nz.sp, k: nz.k } : undefined });
-  for (const r of [...out.all, ...outFcs.all]) { const x = sims.players[`${r.name}|${r.team}`]; r.mk = x ? [x.r1, x.lo, x.hi, x.tm, x.tp] : null; }
+  for (const r of [...out.all, ...outFcs.all, ...prosOf()]) { const x = sims.players[`${r.name}|${r.team}`]; r.mk = x ? [x.r1, x.lo, x.hi, x.tm, x.tp] : null; }
   const pc = x => x >= 0.995 ? '>99%' : x < 0.005 ? '<1%' : `${Math.round(x * 100)}%`;
   for (const picks of [pred, blend, conv]) for (const k of picks) {
     const x = sims.players[`${k.name}|${k.school}`];
@@ -3584,7 +3592,8 @@ if (tank) {
     const udfa = picks.udfa || [];
     await nflLogos([...picks, ...udfa]);
     // each pick's ESPN headshot from his board row (the mock tables' photos)
-    const ph = new Map([...out.all, ...outFcs.all].map(r => [`${r.name}|${r.team}`, r.photo]));
+    const ph = new Map([...out.all, ...outFcs.all, ...prosOf()].map(r => [`${r.name}|${r.team}`, r.photo === 1 ? photoUrl(r) : r.photo]));
+    function photoUrl(r) { const id = /\/id\/(\d+)/.exec(r.espnl || '')?.[1]; return id ? `${ESPN_HS}${id}.png` : null; }
     for (const k of [...picks, ...udfa]) k.photo = ph.get(`${k.name}|${k.school}`) || null;
     fs.writeFileSync(f, JSON.stringify({ asof: out.asof, rounds: Math.max(...picks.map(p => p.round)), first: sims.first, picks, udfa }, FVR, 1) + '\n');
   }
