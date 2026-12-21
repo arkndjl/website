@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-21T21:52Z",
+ "asof": "2026-12-21T22:03Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1196,7 +1196,7 @@
      "rows": 2217
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 12,
+     "flags": 13,
      "rows": 638
     },
     "static/data/nfl-war.json": {
@@ -1212,7 +1212,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 40,
+     "flags": 41,
      "rows": 1650
     }
    },
@@ -3342,12 +3342,12 @@
      "site": "PIT"
     },
     {
-     "d": "2026-12-19",
+     "d": "2026-12-21",
      "field": "t",
      "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Let go by Baltimore",
-     "kind": "waived",
+     "flag": "moved",
+     "head": "Taking over as Washington's kicker",
+     "kind": null,
      "move": {
       "d": "2026-12-19",
       "head": "Let go by Baltimore",
@@ -3356,7 +3356,7 @@
      "pid": "15512",
      "player": "Riley Patterson",
      "pos": "K",
-     "rotowire": "FA",
+     "rotowire": "WAS",
      "site": "BAL"
     },
     {
@@ -3412,6 +3412,24 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-12-21",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "moved",
+     "head": "Taking over as Washington's kicker",
+     "kind": null,
+     "move": {
+      "d": "2026-12-19",
+      "head": "Let go by Baltimore",
+      "kind": "waived"
+     },
+     "pid": "15512",
+     "player": "Riley Patterson",
+     "pos": "K",
+     "rotowire": "WAS",
+     "site": "FA"
     },
     {
      "d": "2026-10-26",
@@ -5968,6 +5986,24 @@
      "pos": "K",
      "rotowire": "FA",
      "site": "TEN"
+    },
+    {
+     "d": "2026-12-21",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "moved",
+     "head": "Taking over as Washington's kicker",
+     "kind": null,
+     "move": {
+      "d": "2026-12-19",
+      "head": "Let go by Baltimore",
+      "kind": "waived"
+     },
+     "pid": "15512",
+     "player": "Riley Patterson",
+     "pos": "K",
+     "rotowire": "WAS",
+     "site": "FA"
     },
     {
      "d": "2026-11-30",
