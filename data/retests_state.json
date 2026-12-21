@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-21",
-"n":334,
+"n":338,
 "count":{
 "watching":3,
 "done":2,
@@ -9,7 +9,7 @@
 "shipped":10,
 "due":13,
 "data":1,
-"waiting":300
+"waiting":304
 },
 "next":[
 "understat_return",
@@ -190,6 +190,7 @@
 "gate":"No gate: store the params each block was fit on and stop build() when they differ from params.",
 "due":"2026-12-14",
 "est":0,
+"issue":1747,
 "state":"due"
 },
 {
@@ -206,6 +207,7 @@
 "gate":"next-season WAR error t <= -2 leaving one season out, worse on none past 1",
 "due":"2026-12-15",
 "est":0,
+"issue":1745,
 "state":"due"
 },
 {
@@ -222,6 +224,7 @@
 "gate":"soccer_players.py --fit with the rate in FEATS: held-out error lower with it than without (the fit's own rule), then every model that reads GAR through its own gate",
 "due":"2026-12-15",
 "est":0,
+"issue":1746,
 "state":"due"
 },
 {
@@ -239,6 +242,7 @@
 "gate":"walk-forward, held at real asks; no pick unless profit holds at the ask",
 "due":"2026-12-15",
 "est":1,
+"issue":1744,
 "state":"due"
 },
 {
@@ -275,6 +279,7 @@
 "gate":"winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus",
 "due":"2026-12-16",
 "est":0,
+"issue":1750,
 "state":"due"
 },
 {
@@ -291,6 +296,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -308,6 +314,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -364,6 +371,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across classes means the map is refit on the live arithmetic, which ships if the top-64 squared error is better at t <= -2 with the class held out and the forward classes (2016-19) agree in sign",
 "due":"2026-12-16",
 "est":0,
+"issue":1754,
 "state":"due"
 },
 {
@@ -406,6 +414,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -486,6 +495,7 @@
 "gate":"scripts/research/payrolls_nov28/test.py: Surplus on g+ beats record + payroll on held-out next-season points a game, t <= -2 and better in most seasons",
 "due":"2026-12-20",
 "est":0,
+"issue":1811,
 "state":"due"
 },
 {
@@ -502,6 +512,7 @@
 "gate":"held-out log loss on league matches no worse than the live grade (t <= 0), then it replaces it; better at t <= -2 ships outright",
 "due":"2026-12-21",
 "est":1,
+"issue":1814,
 "state":"due"
 },
 {
@@ -518,6 +529,7 @@
 "gate":"on the four-term model held out: log loss falls with t by month <= -2 and top-50 pairs not worse",
 "due":"2026-12-21",
 "est":1,
+"issue":1813,
 "state":"due"
 },
 {
@@ -534,6 +546,7 @@
 "gate":"preview: held log loss on NA league matches under the live preview with t <= -2; pro Elo: held series log loss under the live model with t by month <= -2, top 50 not worse",
 "due":"2026-12-21",
 "est":1,
+"issue":1812,
 "state":"due"
 },
 {
@@ -2725,6 +2738,23 @@
 "state":"waiting"
 },
 {
+"key":"nfl_mock_from_sims",
+"t":"NFL mock: round 1 assembled from the simulated drafts (the assignment with the most expected hits) in place of the one run",
+"sp":[
+"NFL",
+"CFB"
+],
+"ar":"draft",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026, final and winter boards 2020-25, players named in round 1 plus players at their real team: 26.8 a draft for the one run and 27.0 for the assignment (t .43), and the assignment missed the slot by more (t 3.82 on the log error). Not shipped",
+"trigger":"the 2027 draft on both board sets, with the reach term in the simulations",
+"gate":"scripts/research/mock_logic_dec21/prereg.md family D: better on the total at t >= 2, not worse on either set",
+"due":"2027-05-22",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"nfl_mock_qb_trades",
 "t":"NFL mock: teams trade up into the top five for a QB, and a top-five holder with a set QB trades down",
 "sp":[
@@ -2737,6 +2767,57 @@
 "was":"Dec 18 2026 (Noah), picks 2010-26, base round, ln pick in the round and a top-five dummy, leave one draft out. Draft-day deals: a QB taken at a top-five pick t -0.78, the holder with no QB need t -2.16, both t 0.13, the QB-needy team as the one moving up into picks 1-10 t -2.06. Every trade from Jan 1 to the draft: QB taken t -0.43 (coef +.67), holder with no QB need t -0.67 (coef +.58). Plain counts: 7 of 26 top-five QB picks were traded up to (6 of them in March or April) against 9 of 59 other top-five picks, and 5 of the 6 QBs taken at a pick held on Jan 1 by a team with a set QB came by trade. Sixteen trades in seventeen drafts are too few to beat the base held out. Shipped on Noah's call the same day (QB_TRADE .45 in cfb_teams.mjs, sized on simulated orders: QBs in the top five a draft .98 to 1.45 against 1.53 in history), so the retest decides whether it stays",
 "trigger":"the 2027 draft and its offseason trades added",
 "gate":"scripts/research/qb_higher_dec18/prereg.md parts 2-3: draft-clustered t >= 2 after Holm, more than half the drafts better",
+"due":"2027-05-22",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"nfl_mock_reach_size",
+"t":"NFL mock: the size of the reach term, the quarterback waiver at the top and the noise of the simulated drafts",
+"sp":[
+"NFL",
+"CFB"
+],
+"ar":"draft",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026: shipped at 1.45 (t 3.3 by draft over all seven rounds) with a waiver of 1.5 on final boards and 3 on winter ones (t 2.7 with the reach term over eleven board sets; the winter fit wanted 6). The waiver was fit after the registered tests, so 2027 is its first draft out of sample. The projected compensatory picks are scored on the same draft",
+"trigger":"the 2027 draft, the first one after the fit",
+"gate":"the reach term and the waiver both better than none on the 2027 picks, and the pooled refit still at t >= 2; else back to none",
+"due":"2027-05-22",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"nfl_mock_winter_boards",
+"t":"NFL mock: what a winter board misses about April (a curve of its own, position, size, underclassmen, depth at the position, recruit grade)",
+"sp":[
+"NFL",
+"CFB"
+],
+"ar":"draft",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026, PFF's last board of December to February against the real pick, 891 players over five drafts, each term beside the live curve and fit leaving one draft out: a winter curve t 1.24, 3 of 5, position t 1.54, 4 of 5, size t 0.05, 2 of 5, underclassmen t -0.20, 3 of 5, depth at the position t -1.14, 1 of 5, recruit grade t 1.22, 4 of 5. None passed",
+"trigger":"the 2027 draft adds a sixth winter board",
+"gate":"scripts/research/mock_logic_dec21/prereg.md family W: t by draft >= 2 after Holm over the six, more than half the drafts",
+"due":"2027-05-22",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"nfl_mock_pick_terms",
+"t":"NFL mock: what else a team weighs at the pick (a player who has fallen, a college within 150 miles, the same school lately, need at a premium position or by round, the last good one at a position)",
+"sp":[
+"NFL",
+"CFB"
+],
+"ar":"draft",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026, 544 real picks of rounds 1-3 on the 2020-25 final boards, each term beside the mock's utilities and fit leaving one draft out: a fall past the rank t 1.81, 4 of 6, a local college t 1.99, 5 of 6, the same school t 0.94, 5 of 6, need at a premium position t 1.40, 4 of 6, need by round t 0.15, 4 of 6, the last one at the position t -0.45, 3 of 6. The reach term passed (t 2.59, 5 of 6) and shipped; the local college sat closest behind it",
+"trigger":"the 2027 draft adds a seventh final board",
+"gate":"scripts/research/mock_logic_dec21/prereg.md family P: t by draft >= 2 after Holm, more than half the drafts",
 "due":"2027-05-22",
 "est":0,
 "state":"waiting"
