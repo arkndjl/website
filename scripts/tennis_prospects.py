@@ -1201,9 +1201,32 @@ def ta_rows(rows, tour, pid, end, opp, curve, elo0, n0):
 
 
 def snap_for(d):
+    """the snapshot model that grades a board on day d: the latest snapshot of d's own season on or before d. Before
+    the season's first snapshot (Jan 1-14) it is that first one. build() takes the season, the age cut and every age
+    from d's calendar year, so the October model in those two weeks read each player a year older than its own rows
+    did: replayed on Jan 2 2027 the ATP board at 45+ sat 2.6 FV under the January model (8.1 at most, 216 of 480 grades
+    moved) and came back on Jan 15 (scripts/research/audit_dec21/soctennis)"""
     md = (d.month, d.day)
     past = [s for s in SNAPS if s <= md]
-    return '%02d-%02d' % (past[-1] if past else SNAPS[-1])
+    return '%02d-%02d' % (past[-1] if past else SNAPS[0])
+
+
+def _test():
+    """the snapshot rule over a year: every day takes a snapshot of its own season (--test)"""
+    import datetime as _dt
+    assert SNAPS == sorted(SNAPS), 'SNAPS in calendar order'
+    want = {(1, 1): '01-15', (1, 14): '01-15', (1, 15): '01-15', (4, 14): '01-15', (4, 15): '04-15', (6, 30): '04-15',
+            (7, 1): '07-01', (10, 25): '07-01', (10, 26): '10-26', (12, 31): '10-26'}
+    for (m, d), k in want.items():
+        got = snap_for(_dt.date(2027, m, d))
+        assert got == k, f'{m}-{d}: {got}, expected {k}'
+    d = _dt.date(2027, 1, 1)
+    while d.year == 2027:
+        m, dd = (int(x) for x in snap_for(d).split('-'))
+        # a snapshot later in the year than d would grade the season's ages with a model whose rows were months older
+        assert (m, dd) <= (d.month, d.day) or (m, dd) == SNAPS[0], f'{d}: snapshot {m}-{dd} is from another season'
+        d += _dt.timedelta(days=1)
+    print('tennis_prospects: snapshot rule ok')
 
 
 def grade(X, s, kept, B=None):
@@ -1410,7 +1433,9 @@ def build():
 
 
 if __name__ == '__main__':
-    if '--download' in sys.argv:
+    if '--test' in sys.argv:
+        _test()
+    elif '--download' in sys.argv:
         download()
     elif '--rows' in sys.argv:
         base(refresh='--refresh' in sys.argv)

@@ -66,7 +66,7 @@ jobs:
           key: tennis-prospects-ta-${{ github.run_id }}
           restore-keys: tennis-prospects-ta-
       - name: Grade today's prospects
-        run: python3 scripts/tennis_prospects.py
+        run: python3 scripts/tennis_prospects.py --test && python3 scripts/tennis_prospects.py
       # weekly moves on the player boards: each row gets its metric as of 7 days back (scripts/board_moves.py)
       - name: Board moves
         continue-on-error: true
