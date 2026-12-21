@@ -3038,7 +3038,7 @@
    "ar": "players",
    "kind": "deferred",
    "how": "hand",
-   "was": "passed its gate (Dec 1 ranked probability score -.0003, t -4.67, 7 of 7; Feb 1 t -7.03) with the term at the edge of its grid (-.3) in every fold, so the size is not found yet; the odds on the top 25 are too wide (Dec 1 P(60+) .186 given, .14 became; draft week .265, .149)",
+   "was": "passed its gate (Dec 1 ranked probability score -.0003, t -4.67, 7 of 7; Feb 1 t -7.03) with the term at the edge of its grid (-.3) in every fold, so the size is not found yet; the odds on the top 25 are too wide (Dec 1 P(60+) .186 given, .14 became; draft week .265, .149) Not rerun Dec 21 either: Barttorvik's game-by-game player lines (scripts/.cache/cbb/games/) are not in the audit container and Barttorvik is not pulled around its bot check.",
    "due": "2026-12-16",
    "trigger": "a wider grid and one pooled term over the dates (spread x exp(g0 + g1 x minutes weight)), fit with the season held out",
    "gate": "ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
@@ -3561,7 +3561,7 @@
    "ar": "fv",
    "kind": "retest",
    "how": "hand",
-   "was": "data/cbb_live_fit.json is dated Nov 3 2026 (k 63 newcomers, 128 returners, the reconstruction and the xARKPM weights), before the Nov 26 refit put pARKPM into the returner drivers and took last-season BPM out; the Dec 2 live maps were fit on top of it (data/cbb_live_cal.json fit stamps cbb_fit Nov 26, cbb_live_fit Nov 3). Not rerun Dec 7: no game logs in the audit container",
+   "was": "data/cbb_live_fit.json is dated Nov 3 2026 (k 63 newcomers, 128 returners, the reconstruction and the xARKPM weights), before the Nov 26 refit put pARKPM into the returner drivers and took last-season BPM out; the Dec 2 live maps were fit on top of it (data/cbb_live_cal.json fit stamps cbb_fit Nov 26, cbb_live_fit Nov 3). Not rerun Dec 7: no game logs in the audit container Not rerun Dec 21 either: Barttorvik's game-by-game player lines (scripts/.cache/cbb/games/) are not in the audit container and Barttorvik is not pulled around its bot check.",
    "due": "2026-12-16",
    "trigger": "python3 scripts/cbb_live_backtest.py on the current cbb_fit.json, with cbb_odds_minutes_spread (same rows)",
    "gate": "k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
@@ -5617,6 +5617,38 @@
    "trigger": "the 2027 draft's settled KXNFLDRAFTTOP-27 markets, scored against the live consensus vintage and the mock's own chances (git history of data/cfb_mock*.json)",
    "gate": "scripts/research/draft_sources_dec21/prereg.md test 3 on 2026 and 2027 pooled, t by draft",
    "run_hint": "python3 scripts/research/draft_sources_dec21/kalshi_pull.py && python3 scripts/research/draft_sources_dec21/kalshi.py (set the draft year)"
+  },
+  {
+   "key": "nba_sim_return_horizon",
+   "t": "NBA season sims: games past the slate priced with each player's chance to be playing by then",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026 (scripts/research/audit_dec21/hoops/nba_return.py): the sims price every game past the slate at each player's chance to play the next game, so a starter five games into an absence sits at 6% for the rest of the season. A table of the share who played the team's game j ahead, by games missed, role minutes and games ahead, counted on earlier seasons, read margin MAE 10.1787 to 10.1463 on 2015-21 (t -5.51) and 11.2398 to 11.2297 on 2022-26 (t -1.78), short of the gate; win log loss .63506 to .63363 (t -2.94). The registered count read the games with no box score as games every player sat; with those left out the held t is -1.82 (a look after the fact).",
+   "after": "nba:champ:2027",
+   "lag": 14,
+   "trigger": "2026-27 in scripts/nba_games_hist.json.gz (nba_games.py --hist): rerun with LAST = 2027 and the no-box games left out of the counts (the posthoc switch)",
+   "gate": "scripts/research/audit_dec21/hoops/prereg.md test 1 with 2026-27 added to the held seasons: margin MAE t <= -2 over game days with the tune sign, win log loss not worse, no games-ahead bin worse at t >= 2",
+   "run_hint": "python3 scripts/research/audit_dec21/hoops/nba_return.py walk && python3 scripts/research/audit_dec21/hoops/nba_return.py score all posthoc"
+  },
+  {
+   "key": "nba_nobox_weights",
+   "t": "NBA game model: weights fit without the Bulls and Pelicans games that have no box score (2012-13 to 2017-18)",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026 (scripts/research/audit_dec21/hoops/nba_nobox.py): ESPN lost the player lines of every Bulls and Pelicans game through 2017-18, 13% of those seasons and 679 of the margin fit's lined rows. Their lineup input stands at the opening roster (sd 6.14 against 2.13 on the other rows of those seasons), and leaving the rows out of a pooled fit moves the lineup weight from .74 to .84, efficiency .40 to .46 and the market rating .73 to .61. Walked forward the masked weights read margin MAE 9.8905 to 9.8841 on 2015-21 (t -0.93) and 10.7065 to 10.6986 on 2022-26 (t -0.34); totals did not move (t 0.40). Failed its gate. The fit now records the gap and stops on a new one.",
+   "due": "2027-07-01",
+   "est": 1,
+   "trigger": "the missing box scores filled from a second source (Basketball-Reference box score pages, about 1,000 games, joined to ESPN ids through the bbref id and `ph` on the ARKPM files), then the history rewritten and the fit rerun with --keep-params",
+   "gate": "the refit on the filled history replaces the shipped weights when its 2022-26 walk-forward margin MAE is better at t <= -2 over game days with the 2015-21 sign; otherwise the filled history ships alone with the weights it gives only if that MAE is no worse",
+   "run_hint": "python3 scripts/nba_games.py --boxcheck; python3 scripts/research/audit_dec21/hoops/nba_nobox.py"
   }
  ]
 }

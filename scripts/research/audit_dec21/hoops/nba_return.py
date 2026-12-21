@@ -30,6 +30,10 @@ TUNE, HELD = range(2015, 2022), range(2022, LAST + 1)
 SNAPS = '/tmp/hoops/nba_return_snaps.pkl'
 BINS = [2, 5, 10, 20, 40, 10 ** 6]          # team games ahead: 1-2, 3-5, 6-10, 11-20, 21-40, 41+
 STEP = 7                          # days between snapshots
+# Found after the registered run: 13% of the 2012-13 to 2017-18 games have no player lines (every Bulls and Pelicans
+# game), and the registered count read them as games every player sat. `posthoc` on the command line leaves them out of
+# the counts and writes nba_return_posthoc.json. It is a look after the fact and decides nothing.
+POSTHOC = 'posthoc' in sys.argv
 
 
 def jbin(j):
@@ -121,6 +125,8 @@ def counts(D, seasons):
             for p, R, _, k in o['pl']:
                 rc = rclass(R)
                 for j, (_, _, on) in enumerate(fut, 1):
+                    if POSTHOC and not on:
+                        continue                          # no box score for the game: not a game he sat
                     c = C[k][rc][jbin(j)]
                     c[0] += p in on
                     c[1] += 1
@@ -209,7 +215,7 @@ def score(which):
     print(json.dumps({k: v for k, v in out.items() if k != 'table'}, indent=1))
     print('table for', max(out['table']), json.dumps(out['table'][max(out['table'])]))
     if which != 'tune':
-        json.dump(out, open(os.path.join(HERE, 'nba_return.json'), 'w'), indent=1)
+        json.dump(out, open(os.path.join(HERE, 'nba_return_posthoc.json' if POSTHOC else 'nba_return.json'), 'w'), indent=1)
 
 
 def fit():
