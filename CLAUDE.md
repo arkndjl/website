@@ -703,6 +703,11 @@
 - Free agent money (Dec 17, `scripts/research/fa_invest_dec17/`, `prereg.md` first): the need score already counts a room's pay, and new-club FA money
   the offseason before failed as a term past it (rounds 1-3 t -0.52, the fitted sign positive; round 1 t -2.76; retest `nfl_mock_fa_investment`).
   First-round picks land at a room that took such money as often as the draft mix or more (z 2.34 at the top cut).
+- Several first-round picks and paid positions (Dec 21, Noah; `scripts/research/qb_first_pick_dec21/`, `need_invest_dec21/`, `prereg.md` first): nothing
+  ships. A team that needs a QB and holds several firsts took him with the first one 19 of 22 times since 2000, which the slots explain (15 first and 2 later
+  expected; t -1.44 as a term), and the mock already does it 25 of 32 times over 40 orders (`mock_check.mjs`). Free agent pay plus last year's
+  picks at a position (t -.17), and a filled room past the need score (t 1.33; 3.87 on winter boards, then 0 of 8 on unused drafts), failed:
+  retests `nfl_mock_qb_first_pick`, `nfl_mock_need_invest`. `K.clogit` halves a step that overshoots.
 - QBs higher (Dec 18, Bengal's point; `scripts/research/qb_higher_dec18/`, `prereg.md` first): past the shipped QB premium, a flat QB shift
   (t -5.53) and QB x need with no decay (-3.84) lost held out on round 1 of the four board sets; QB at the top for every team, need or
   not, gained on all four but read t 1.58, short of 2 (retest `nfl_mock_qb_higher`). Nothing ships.

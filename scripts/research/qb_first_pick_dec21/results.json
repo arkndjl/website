@@ -1,0 +1,407 @@
+{
+ "_readme": "prereg.md: does a team with several first-round picks take its quarterback with the first of them",
+ "n": 843,
+ "count": {
+  "first": {
+   "qb": 19,
+   "picks": 90,
+   "expected": 14.96
+  },
+  "later": {
+   "qb": 3,
+   "picks": 33,
+   "expected": 1.99
+  }
+ },
+ "qbs": [
+  [
+   2000,
+   "NYJ",
+   "Chad Pennington",
+   18,
+   [
+    12,
+    13,
+    18,
+    27
+   ],
+   1,
+   "held"
+  ],
+  [
+   2003,
+   "BAL",
+   "Kyle Boller",
+   19,
+   [
+    10,
+    19
+   ],
+   1,
+   "bought that day"
+  ],
+  [
+   2003,
+   "CHI",
+   "Rex Grossman",
+   22,
+   [
+    14,
+    22
+   ],
+   1,
+   "bought that day"
+  ],
+  [
+   2004,
+   "BUF",
+   "J.P. Losman",
+   22,
+   [
+    13,
+    22
+   ],
+   1,
+   "bought that day"
+  ],
+  [
+   2005,
+   "WAS",
+   "Jason Campbell",
+   25,
+   [
+    9,
+    25
+   ],
+   1,
+   "held"
+  ],
+  [
+   2007,
+   "CLE",
+   "Brady Quinn",
+   22,
+   [
+    3,
+    22
+   ],
+   1,
+   "bought that day"
+  ],
+  [
+   2008,
+   "ATL",
+   "Matt Ryan",
+   3,
+   [
+    3,
+    21
+   ],
+   1,
+   "held"
+  ],
+  [
+   2009,
+   "DET",
+   "Matthew Stafford",
+   1,
+   [
+    1,
+    20
+   ],
+   1,
+   "held"
+  ],
+  [
+   2010,
+   "DEN",
+   "Tim Tebow",
+   25,
+   [
+    22,
+    25
+   ],
+   1,
+   "bought that day"
+  ],
+  [
+   2012,
+   "CLE",
+   "Brandon Weeden",
+   22,
+   [
+    3,
+    22
+   ],
+   1,
+   "held"
+  ],
+  [
+   2014,
+   "CLE",
+   "Johnny Manziel",
+   22,
+   [
+    8,
+    22
+   ],
+   0,
+   "bought that day"
+  ],
+  [
+   2014,
+   "MIN",
+   "Teddy Bridgewater",
+   32,
+   [
+    9,
+    32
+   ],
+   1,
+   "bought that day"
+  ],
+  [
+   2018,
+   "BAL",
+   "Lamar Jackson",
+   32,
+   [
+    25,
+    32
+   ],
+   1,
+   "bought that day"
+  ],
+  [
+   2018,
+   "BUF",
+   "Josh Allen",
+   7,
+   [
+    7,
+    16
+   ],
+   1,
+   "bought that day"
+  ],
+  [
+   2018,
+   "CLE",
+   "Baker Mayfield",
+   1,
+   [
+    1,
+    4
+   ],
+   1,
+   "held"
+  ],
+  [
+   2019,
+   "NYG",
+   "Daniel Jones",
+   6,
+   [
+    6,
+    17,
+    30
+   ],
+   1,
+   "held"
+  ],
+  [
+   2019,
+   "WAS",
+   "Dwayne Haskins",
+   15,
+   [
+    15,
+    26
+   ],
+   1,
+   "held"
+  ],
+  [
+   2020,
+   "LAC",
+   "Justin Herbert",
+   6,
+   [
+    6,
+    23
+   ],
+   1,
+   "held"
+  ],
+  [
+   2020,
+   "MIA",
+   "Tua Tagovailoa",
+   5,
+   [
+    5,
+    18,
+    30
+   ],
+   1,
+   "held"
+  ],
+  [
+   2021,
+   "JAX",
+   "Trevor Lawrence",
+   1,
+   [
+    1,
+    25
+   ],
+   1,
+   "held"
+  ],
+  [
+   2021,
+   "NYJ",
+   "Zach Wilson",
+   2,
+   [
+    2,
+    14
+   ],
+   1,
+   "held"
+  ],
+  [
+   2023,
+   "HOU",
+   "C.J. Stroud",
+   2,
+   [
+    2,
+    3
+   ],
+   1,
+   "held"
+  ],
+  [
+   2024,
+   "CHI",
+   "Caleb Williams",
+   1,
+   [
+    1,
+    9
+   ],
+   1,
+   "held"
+  ],
+  [
+   2024,
+   "MIN",
+   "J.J. McCarthy",
+   10,
+   [
+    10,
+    17
+   ],
+   1,
+   "bought that day"
+  ],
+  [
+   2025,
+   "NYG",
+   "Jaxson Dart",
+   25,
+   [
+    3,
+    25
+   ],
+   1,
+   "bought that day"
+  ]
+ ],
+ "history": [
+  {
+   "gain": -0.00162,
+   "t": -1.69,
+   "tDraft": -1.44,
+   "won": 12,
+   "of": 27,
+   "n": 123,
+   "test": "contrast",
+   "coef": 0.206,
+   "p": 0.925066300465673,
+   "pAdj": 1.0,
+   "holm": false
+  },
+  {
+   "gain": -0.00138,
+   "t": -1.42,
+   "tDraft": -1.16,
+   "won": 11,
+   "of": 27,
+   "n": 90,
+   "test": "first",
+   "coef": 0.292,
+   "p": 0.8769755969486566,
+   "pAdj": 1.0,
+   "holm": false
+  },
+  {
+   "gain": -0.00095,
+   "t": -2.42,
+   "tDraft": -2.87,
+   "won": 3,
+   "of": 27,
+   "n": 33,
+   "test": "later",
+   "coef": 0.082,
+   "p": 0.9979476410050603,
+   "pAdj": 1.0,
+   "holm": false
+  }
+ ],
+ "boards": {
+  "contrast": {
+   "gain": -0.00254,
+   "t": -0.71,
+   "tDraft": -0.88,
+   "won": 11,
+   "of": 23,
+   "n": 707,
+   "lnBySet": [
+    0.257,
+    0.623,
+    0.412,
+    0.238
+   ]
+  },
+  "first": {
+   "gain": -0.00544,
+   "t": -1.81,
+   "tDraft": -1.84,
+   "won": 7,
+   "of": 23,
+   "n": 707,
+   "lnBySet": [
+    0.115,
+    0.567,
+    0.358,
+    0.166
+   ]
+  },
+  "later": {
+   "gain": 0.00131,
+   "t": 3.04,
+   "tDraft": 3.34,
+   "won": 19,
+   "of": 23,
+   "n": 707,
+   "lnBySet": [
+    -0.549,
+    -0.341,
+    -0.297,
+    -0.354
+   ]
+  }
+ }
+}

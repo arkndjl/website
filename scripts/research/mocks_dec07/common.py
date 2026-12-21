@@ -165,7 +165,12 @@ def clogit(sets, k, ridge=1e-3, iters=60):
             g += X[c] - m
             H += (X * p[:, None]).T @ X - np.outer(m, m)
         step = np.linalg.solve(H, g)
-        b += step
+        # halve a step that overshoots (a rare flag can throw Newton off for good); a fit that converged before is unchanged
+        obj = lambda v: cll(sets, v).sum() - ridge / 2 * float(v @ v)
+        o0, h = obj(b), 0
+        while h < 20 and not obj(b + step) >= o0 - 1e-9:
+            step = step / 2; h += 1
+        b = b + step
         if np.abs(step).max() < 1e-8:
             break
     return b
