@@ -23,7 +23,8 @@ data/cfb_draft_sim_backtest.json. Usage: python3 scripts/draft_sim_backtest.py (
 import os, subprocess, csv, json, math, re, collections
 import numpy as np
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import mock_roster_backtest as RM   # repeat-position and WAR-need terms
+try: import mock_roster_backtest as RM   # repeat-position and WAR-need terms
+except FileNotFoundError: RM = None      # its own caches are only needed for those two terms
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = os.path.join(ROOT, 'scripts', '.cache', 'draft'); os.chdir(W)
 NV = 'https://github.com/nflverse/nflverse-data/releases/download/'

@@ -2966,6 +2966,8 @@
      "body": [
       "Need comes from the whole NFL position room: rookie-deal draft capital or salary, cut for age and expiring deals.",
       "There are penalties for doubling up, a set QB and position runs. The QB premium at the top of the draft decays by pick.",
+      "A player ranked after the pick loses 1.45 × ln(xPick / pick) on top of his board value, because teams mark a reach down by more than a board does, while a player who has fallen past his rank gains nothing extra. Held out by draft on the 2020-25 picks it was worth 0.037 of log likelihood a pick (t = 3.3, 5/6 drafts).",
+      "A team that needs a quarterback is forgiven most of the reach at the first few picks, and the two together passed on the final and winter boards (t = 2.7, 9/11). It counts in full on predictive, half on blended and not at all on conviction.",
       "Pre-draft meetings add +3.0 log-pick units for a top-30 visit or private workout with the team, and +1.75 for another meeting.",
       "On real picks 1-100, 2024-26, top-1 hits go from 5.7% to 11.7%. With the weight picked on two drafts and scored on the third, it is +4.0 points (t = 2.5).",
       "It is off until the 2027 meetings page exists (winter)."
@@ -2981,6 +2983,7 @@
      "body": [
       "There are trades in every round (5, 7, 6, 5, 5, 2, 1 a round), and next-year picks are worth .48 of a mid-round pick.",
       "A solid tag is a traded pick, and a dashed tag is a projected trade.",
+      "In round 1 the bar for a trade is lower from pick 21 on, because about half of the real first-round trade-ups since 2015 were made for a pick in that part of the round.",
       "NBA Trade% is the chance a pick changes hands on draft night, from ln pick, its square, round 2 and ln picks the holder has, fit on Wikipedia draft pages 2008-2026, where 33% of picks were traded. Held out by draft, log loss is 0.6033, compared to 0.6123 for slot only (t = -2.0, 12/19) and 0.6364 flat.",
       "The NBA dashed tag goes on the likeliest picks in a round, as many as the expected count (8.0 in R1, 11.8 in R2).",
       "An NBA trade partner failed held out (top-3 hit 16%, compared to 11% uniform, t = -0.6), so no partner is named. A value chart fit on NBA trades failed against Massey-Thaler (100 pure-pick deals 2014-2026: |ln value ratio| 0.363 compared to 0.386, t = -0.8, 8/13)."
@@ -3049,7 +3052,8 @@
      "term": "Mock sims",
      "short": "Simulated drafts give each prospect's pick range.",
      "body": [
-      "The CFB mock adds Gumbel pick noise by round (.40 / .525 / .625) over 200 sims, and the CBB mock adds a June board shock with sd 1.05 / .90 / .40 by days left.",
+      "The CFB mock adds Gumbel pick noise by round (.8 / 1.03 / 1.01, at half size) and a board shock over 200 sims, and the CBB mock adds a June board shock with sd 1.05 / .90 / .40 by days left.",
+      "With the reach term in the pick rule, the log loss of the round and the team went from 4.53 to 4.43 held out on the 2020-25 drafts (t = 3.1, 6/6).",
       "The NBA lottery and the NHL order come from simulated standings × lottery odds, which gives P(#1)."
      ],
      "where": "Mocks (Range, Sims), lottery tab",
@@ -3064,6 +3068,7 @@
      "term": "Draft order",
      "short": "The order comes from projected standings (NFL tiebreakers in full) and the current pick owners.",
      "body": [
+      "The NFL order holds the compensatory picks, which are projected from the free agents each team lost and signed in the spring until the league awards them in March. On the 2020-26 drafts the projection gave 182 of 223 awarded picks to the right team.",
       "The NFL order uses the sim's expected slot, the NHL uses projected points and Tankathon owners, and the NBA uses lottery sims."
      ],
      "where": "Mock drafts",

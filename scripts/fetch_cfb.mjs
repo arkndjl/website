@@ -52,7 +52,7 @@ import { weekStatuses, loadReports } from './cfb_avail_reports.mjs';
 import { avOf, nameKey } from './cfb_teams.mjs';
 import { seasonAv, SAV_W, SAV_REPL, cwar, nwar, CWAR_PER_AV, specialistWar } from './cfb_av.mjs';
 import { returning, draftsBy } from './cfb_ret_war.mjs';
-import { yardShares, playerRates, fetchGames, fetchInjuries, cfbd, teamModels, gamesModel, staffModels, mockDrafts, mockSims, draftOdds, schoolPayK, RET_FROM, fetchCombine, olSpot, fetchNflOrder, fetchNflNeeds, fetchNflTrades, applyNflTrades, fetchNflRecentR1, ledgerNflTrades } from './cfb_teams.mjs';
+import { yardShares, playerRates, fetchGames, fetchInjuries, cfbd, teamModels, gamesModel, staffModels, mockDrafts, mockSims, draftOdds, schoolPayK, RET_FROM, fetchCombine, olSpot, fetchNflOrder, fetchNflNeeds, fetchNflTrades, addCompPicks, applyNflTrades, fetchNflRecentR1, ledgerNflTrades } from './cfb_teams.mjs';
 import { espnBackups, refreshLines } from './cfb_espn_backups.mjs';
 import { readCfbAll, writeCfbAll } from './cfb_all.mjs';
 import { fvDist, cfbZ, fvdOf, atMean } from './fv_dist.mjs';
@@ -2402,7 +2402,7 @@ const tank = await source('nfl_order.json', async () => { const o = await fetchN
 // picks already traded for that draft (Wikipedia's list of trades): each moves to the team that holds it, keeping its original team
 // plus this season's deals from the transactions log that Wikipedia hasn't listed yet
 const nflTrades = ledgerNflTrades(SEASON + 1, await source(`nfl_trades${SEASON + 1}.json`, () => fetchNflTrades(SEASON + 1)));
-if (tank) applyNflTrades(tank.order, nflTrades, tank.teams);
+if (tank) { addCompPicks(tank.order, SEASON + 1, tank.teams); applyNflTrades(tank.order, nflTrades, tank.teams); }
 // each team's round-1 positions in the last two drafts (nflverse): the mock's repeat-position term (REPEAT_LN)
 const recentR1 = await source(`nfl_r1_${SEASON + 1}.json`, () => fetchNflRecentR1(SEASON + 1));
 if (tank && recentR1) tank.recentR1 = recentR1;
@@ -3598,7 +3598,7 @@ if (tank) {
   // (mk: [r1, lo, hi, team, share]; the dropdown) and in each pick's report. Noise fit: data/cfb_mock_noise.json
   const NZ = path.join(ROOT, 'data', 'cfb_mock_noise.json'), nz = fs.existsSync(NZ) ? JSON.parse(fs.readFileSync(NZ, 'utf8')) : null;
   const sims = mockSims([...out.all, ...outFcs.all, ...prosOf()], tank, 7, { ...draftPriors(), asof: out.asof, draftYear: SEASON + 1, kalshi: kalshiDraft,
-    noise: nz?.spec === 'round' ? { beta: nz.theta, sp: nz.sp, k: nz.k } : undefined });
+    noise: nz?.live ? { beta: nz.live.beta, sp: nz.live.sp, k: nz.live.k } : undefined });
   for (const r of [...out.all, ...outFcs.all, ...prosOf()]) { const x = sims.players[`${r.name}|${r.team}`]; r.mk = x ? [x.r1, x.lo, x.hi, x.tm, x.tp] : null; }
   const pc = x => x >= 0.995 ? '>99%' : x < 0.005 ? '<1%' : `${Math.round(x * 100)}%`;
   for (const picks of [pred, blend, conv]) for (const k of picks) {

@@ -713,8 +713,8 @@ export function topPerformers(boxes, posOf, teamOf, n = 3) {
 
 // ---- NFL draft order (ESPN) and needs (ESPN + nflverse) ------------------------------------------------------------------
 // Projected order: non-playoff teams by record (worst first), then playoff teams by seed, using ESPN's
-// current standings and playoff seeds; ties broken by point differential. Compensatory picks aren't public in
-// a scriptable, permitted source; traded picks come from applyNflTrades below.
+// current standings and playoff seeds; ties broken by point differential. Compensatory picks join in addCompPicks,
+// traded picks in applyNflTrades below.
 // NFL draft order (the league's rule): teams out of the playoffs first, by win%, then playoff teams by the round
 // they went out in (wild card, divisional, conference, Super Bowl loser, champion), by win% within it. Ties break on
 // strength of schedule (the combined record of every opponent on the schedule; the weaker schedule picks first),
@@ -826,7 +826,27 @@ export function nflSimOrders(season) {
 export function reslotOrder(order, seq) {
   const at = new Map(seq.map((t, i) => [t, i])), n = seq.length;
   if (order.some(o => !at.has(o.via || o.team))) return order;
-  return order.map(o => ({ ...o, pick: (o.round - 1) * n + at.get(o.via || o.team) + 1 })).sort((a, b) => a.pick - b.pick);
+  return numbered(order.map(o => ({ ...o, slot: o.comp ? o.slot : at.get(o.via || o.team) + 1 })), n);
+}
+// picks numbered from 1: a round's own slots, then its compensatory picks
+const numbered = (order, n = 32) => order.sort((a, b) => a.round - b.round || (a.slot ?? (a.pick - 1) % n + 1) - (b.slot ?? (b.pick - 1) % n + 1)).map((o, i) => (o.pick = i + 1, o));
+// Compensatory picks (scripts/nfl_comp_picks.py -> data/nfl_comp_picks.json): the league's own list once it is out in
+// March, before that a projection from the free agents each team lost and signed. Through Dec 21 2026 the mock had seven
+// rounds of 32, so nobody held the 32 extra picks and every slot past round 3 sat too early (rounds 4-7 13.8 slots off
+// on the 2020-26 drafts, 1.8 with the projection; 182 of 223 awarded picks given to the right team, t 5.2 against
+// none, scripts/research/mock_logic_dec21/comp.py). Called on the order before the real trades go on.
+export function addCompPicks(order, draftYear, teams = {}) {
+  let C;
+  try { C = JSON.parse(fs.readFileSync(new URL('../data/nfl_comp_picks.json', import.meta.url))); } catch { return order; }
+  if (C.draft !== draftYear || order.some(o => o.comp)) return order;
+  const n = order.filter(o => o.round === 1).length, last = Math.max(...order.map(o => o.round));
+  for (const o of order) o.slot = o.pick - (o.round - 1) * n;
+  C.picks.forEach((c, i) => {
+    if (c.round > last || !teams[c.team]) return;
+    order.push({ pick: 0, slot: n + 1 + i, round: c.round, team: c.team, teamName: teams[c.team].name, espnId: teams[c.team].espnId, from: null, comp: true });
+  });
+  numbered(order, n);
+  return order;
 }
 export async function fetchNflOrder(season = SEASON, rounds = 7) {
   const S = await nflSeason(season), xs = S.games.some(g => !g.done) ? nflSimSlots(season) : null;
@@ -1200,6 +1220,18 @@ const NEED_W = 0.45, NEED_MIN = 0.6;          // log-pick units per point of nee
 // (scarcity) term did not help. Predictive mock in full, blended at half, conviction none (it ranks talent and fit,
 // not the league's habit of paying up for a QB)
 const QB_TOP_K = [[3, 0.94], [71, 1.13], [181, 1.40]], QB_TOP_TAU = 4, QB_TOP = (asof, year) => byDays(QB_TOP_K)(asof, year);
+// A team marks a reach down by more than the board does (Dec 21 2026, scripts/research/mock_logic_dec21/, prereg.md first): on
+// the 1,153 picks of the 2020-25 drafts matched to a final board, a player ranked after the pick on the clock loses
+// REACH_LN x ln(xPick / pick) on top of his board value, while one who has fallen gains nothing extra (that side failed,
+// t 1.8). Leave one draft out +.037 log-lik a pick (t 3.3 by draft, 5 of 6 drafts; rounds 1-3 alone t 2.6). Market
+// behaviour: predictive in full, blend at half, conviction none. The simulated drafts got better with it (log loss 4.528
+// to 4.433, t 3.2, 6 of 6); replayed as the one run it ties the mock without it.
+const REACH_LN = 1.45;
+// A team that needs a quarterback is forgiven the reach at the top of the draft, up to QB_REACH(days) x exp(-(pick - 1) / 4): the
+// QB premium was fit without the reach term, which took half of it back. Reach and waiver together, round 1, held out:
+// +.036 a pick on the final boards, +.098 on the winter ones (t 2.7 by draft over the eleven, 9 of 11; the reach alone t 1.7,
+// qbtop.py). The winter fit wants 6 and is held at 3, where most of the gain is.
+const QB_REACH_K = [[3, 1.5], [71, 3], [181, 3]], QB_REACH = (asof, year) => byDays(QB_REACH_K)(asof, year);
 const QB_DUP_LN = 1.0, DUP_LN = 0.15, QB_BLOCK_LN = 0.8, RUN_LN = 0.15, MOVE_LN = 0.1;
 // a position the team took in round 1 one / two drafts before (tank.recentR1, fetchNflRecentR1), in rounds 1-3: log-pick
 // units from a conditional logit on the real picks of rounds 1-3, 2020-26, DraftTek final boards (scripts/mock_roster_backtest.py,
@@ -1220,7 +1252,7 @@ const MOVE_GROUP = { IOL: 'OL', OT: 'OL', DL: 'DL', EDGE: 'EDGE', LB: 'LB', S: '
 // log ratio of 1.13, taken at .8 to shrink an in-sample fit); a punter 34+ didn't clear noise (9.6% vs 5.2%, z 1.2)
 // The need is centred on the kicker takers: 65% of the teams that drafted one were flagged (20 of 31), so a flagged
 // team gains SPEC_NEED_LN x .35 and the rest lose x .65, and kickers still go at their historical slots on average.
-// The slots scale to the mock's draft (no compensatory picks: 224 of the 255 a draft had in 2015-25)
+// The slots scale to the picks in the mock's draft (255 a draft in 2015-25)
 const SPEC_SLOT = { K: [160, 216.5], P: [172, 228] }, SPEC_NEED_LN = 0.8, SPEC_CENTER = 0.65, HIST_PICKS = 255;
 // FCS (scripts/draft_replay7.py): 8.4 FCS players a draft went in 2021-25 (10.8 in 2015-25), 3.2% of the picks, 80%
 // of them in rounds 4-7. Our FCS grades sit on a discounted scale (FCS NIL and FV are priced against FBS), so the
@@ -1628,7 +1660,15 @@ export const TRADE_SHAPE = { gapLn: 0.2, gapRef: [5, 7], futOwn: 1.5, futR1Round
 // what ran short was the count, .98 QBs in the top five a draft against 1.53 in history with 22% of the other top-five picks
 // traded up to against 15%; at .45 (the smallest step that moves it; .3 does not, .6 to 1.5 read the same) it is 1.45 QBs a
 // draft and 14%. Predictive in full, blend at half, conviction none, like the QB premium. Resize after each draft.
-export const QB_TRADE = { ln: 0.45, top: 5 };
+// Resized Dec 21 2026 with the reach term, its quarterback waiver and the late round 1 bar in: at .45 the top five had 1.83 QBs
+// a draft and 45% of them by trade, at .15 1.63 and 31% (history 1.53 and 27%), with 0 at 1.42 and 21% over 24 orders.
+export const QB_TRADE = { ln: 0.15, top: 5 };
+// Where in round 1 the deals land (Dec 21 2026, scripts/mock_trade_bands.mjs): real trade-ups of 2015-26, March and April in, go
+// for picks 1-5 / 6-10 / 11-20 / 21-32 at .67 / 1.0 / 1.25 / 2.5 a draft, and the mock made 1.7 / 1.5 / 1.3 / 1.1, as the net is
+// read over the pick's value and a quarterback board makes the top picks the best sells. The bar is .25 lower from pick 21 on,
+// sized on simulated orders so the four land near the real ones (the round's count stays with TRADE_PER_ROUND).
+export const TRADE_BAND = [{ to: 5, add: 0 }, { to: 10, add: 0 }, { to: 20, add: 0 }, { to: 32, add: -0.25 }];
+const bandAdd = pick => TRADE_BAND.find(b => pick <= b.to)?.add ?? 0;
 // the most any team's utility sits above -ln xPick (a need, the kicker need): the best player for a team can't sit
 // further down the xPick order than that, so the scans stop there
 const MAX_BONUS0 = Math.max(NEED_W, SPEC_NEED_LN * (1 - SPEC_CENTER)) + 1e-9;
@@ -1725,6 +1765,9 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     return meets[team]?.[k] || 0;
   };
   const MAX_BONUS = MAX_BONUS0 + (hasMeet ? MEET_LN[2] : 0);   // the scans below reach as far down as a visit can lift a player
+  const reachLn = conv ? 0 : REACH_LN * (mode === 'blend' ? 0.5 : 1);
+  const qbWaive = conv ? 0 : QB_REACH(P.asof || new Date(), P.draftYear) * (mode === 'blend' ? 0.5 : 1);
+  const reachOf = (p, pick, qb = false) => !pick ? 0 : Math.max(0, reachLn * Math.max(0, Math.log(p._x / pick)) - (qb ? qbWaive * Math.exp(-(pick - 1) / QB_TOP_TAU) : 0));
   const util = (team, round, p, pos, moved, nk = pos, pick = null) => {
     const tn = needOf(team), pr = P.perRound[pos], ri = Math.min(round, pr?.length || 3) - 1, spec = !!SPEC_SLOT[pos];
     const dup = (teamPos[team] || []).filter(x => x === pos).length * (pos === 'QB' || spec ? QB_DUP_LN : DUP_LN);   // a second QB (or kicker) in one draft is rare
@@ -1733,8 +1776,9 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     const cap = Math.max(1, Math.round(exp * 1.25)), run = !conv && ran >= cap ? RUN_LN * (mode === 'blend' ? 0.5 : 1) * (ran - cap + 1) : 0;
     const qbBlock = pos === 'QB' && (tn.QB?.score ?? 0) < NEED_MIN ? (round <= 3 ? QB_BLOCK_LN : 0) : 0;   // a set QB room: no early QB
     const need = pos === 'K' ? SPEC_NEED_LN * ((tn.K?.score ?? SPEC_CENTER) - SPEC_CENTER) : spec ? 0 : NEED_W * (tn[nk]?.score ?? 0);
-    const top = pos === 'QB' && !dup && (tn.QB?.score ?? 0) >= NEED_MIN ? qbPrem(pick) : 0;   // QB premium at the top (QB_TOP)
-    return -Math.log(p._x) + need + top - dup - run - qbBlock - (moved ? MOVE_LN : 0) - repeatOf(team, round, nk) + MEET_LN[meetOf(team, p)];
+    const wantsQb = pos === 'QB' && !dup && (tn.QB?.score ?? 0) >= NEED_MIN, top = wantsQb ? qbPrem(pick) : 0;   // QB premium at the top (QB_TOP)
+    const reach = reachOf(p, pick, wantsQb);
+    return { reach, v: -Math.log(p._x) + need + top - dup - run - qbBlock - (moved ? MOVE_LN : 0) - repeatOf(team, round, nk) + MEET_LN[meetOf(team, p)] - reach };
   };
   // a player's best fit for a team (over his position, a projected move and, for a lineman, the OL rooms)
   const fitFor = (team, round, p, pick = null) => {
@@ -1742,19 +1786,21 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     const alt = MOVE_GROUP[p.move];
     for (const [pos, moved] of [[p.pos, false], ...(alt && alt !== p.pos ? [[alt, true]] : [])]) {
       for (const [nk, mv] of pos === 'OL' ? olRooms(p).map(([k, m]) => [k, m || moved]) : [[pos, moved]]) {
-        const v = util(team, round, p, pos, mv, nk, pick);
-        if (!best || v > best.v) best = { p, pos, nk, v, ol: pos === 'OL' && mv && !moved };
+        const { v, reach } = util(team, round, p, pos, mv, nk, pick);
+        if (!best || v > best.v) best = { p, pos, nk, v, reach, ol: pos === 'OL' && mv && !moved };
       }
     }
     return best;
   };
+  // the most a player that far down the xPick order can be worth to anyone at the pick: where the scans below stop
+  const ceil = (p, pick, mb) => mb - Math.log(p._x) - reachOf(p, pick, true);
   // a team's best available player; gone = players assumed taken first (the market's top n before its pick).
   // The scan runs down the xPick order and stops once no player further down can beat the best so far (MAX_BONUS)
   const bestFor = (team, round, gone = null, pick = null) => {
     let best = null; const mb = MAX_BONUS + qbPrem(pick);
     for (const p of byX) {
       if (taken.has(p) || gone?.has(p)) continue;
-      if (best && -Math.log(p._x) + mb < best.v) break;
+      if (best && ceil(p, pick, mb) < best.v) break;
       const f = fitFor(team, round, p, pick);
       if (!best || f.v > best.v) best = f;
     }
@@ -1766,14 +1812,15 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     let sum = 0, best = null; const w = new Map(), mb = MAX_BONUS + qbPrem(pick);
     for (const p of byX) {
       if (taken.has(p) || gone.has(p)) continue;
-      if (best && -Math.log(p._x) + mb < best.v - 2) break;    // e^-12 of the top: nothing
+      if (best && ceil(p, pick, mb) < best.v - 2) break;    // e^-12 of the top: nothing
       const f = fitFor(team, round, p, pick), e = Math.exp(TRADE_LOGIT * f.v);
       sum += e; w.set(p, e);
       if (!best || f.v > best.v) best = f;
     }
     return { w, sum, best };
   };
-  const slotV = u => mtv(Math.max(1, Math.exp(-u)));    // a utility as the value of the slot it's worth
+  // what a pick's player is worth to the team, as the value of a slot (the reach term is about the pick, not him)
+  const slotV = f => mtv(Math.max(1, Math.exp(-f.v - f.reach)));
   // a simulated pick: every utility plus Gumbel noise at the round's scale (the scan stops where even a large draw,
   // 8 scales, can't lift a player past the best so far)
   const noisyBest = (team, round, pick = null) => {
@@ -1781,7 +1828,7 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     let best = null;
     for (const p of byX) {
       if (taken.has(p)) continue;
-      if (best && -Math.log(p._x) + mb + 8 * b < best.v) break;
+      if (best && ceil(p, pick, mb) + 8 * b < best.v) break;
       const f = fitFor(team, round, p, pick); f.v += b * noise.gumbel();
       if (!best || f.v > best.v) best = f;
     }
@@ -1824,7 +1871,7 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
         const gone = new Set(dist[j - i]?.ahead ?? []); gone.add(want.p);
         const alt = bestFor(S, s.round, gone, s.pick);
         if (!alt) continue;
-        const gain = TRADE_KAPPA * (1 - safe) * (slotV(want.v) - slotV(alt.v));
+        const gain = TRADE_KAPPA * (1 - safe) * (slotV(want) - slotV(alt));
         // payment: S's pick plus its smallest later pick(s) this year covering the chart gap plus the premium; when
         // those can't, next year's picks (FUTURE_DISC) join
         const owe = (mtv(o.pick) - mtv(s.pick)) * (1 + TRADE_PREMIUM);
@@ -1853,9 +1900,9 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
         // the chart alone, so when no QB is left for it at s it counts QB_TRADE.ln of the pick's value on top of the loss
         const qbKeep = here?.pos === 'QB' && after?.pos !== 'QB' && o.pick <= QB_TRADE.top && (needOf(o.team).QB?.score ?? 0) >= NEED_MIN && qbTop > 0
           ? QB_TRADE.ln * (mode === 'blend' ? 0.5 : 1) * mtv(o.pick) : 0;
-        const tLoss = here ? slotV(here.v) - slotV(after.v) + qbKeep : 0;
+        const tLoss = here ? slotV(here) - slotV(after) + qbKeep : 0;
         const sameDiv = tank.teams?.[S]?.div && tank.teams[S].div === tank.teams?.[o.team]?.div;
-        const net = (gain - cost) * (sameDiv ? TRADE_DIV : 1) / mtv(o.pick) - (TRADE_SHAPE.gapRef[o.round - 1] ? TRADE_SHAPE.gapLn * Math.max(0, Math.log((s.pick - o.pick) / TRADE_SHAPE.gapRef[o.round - 1])) : 0);
+        const net = (gain - cost) * (sameDiv ? TRADE_DIV : 1) / mtv(o.pick) - (TRADE_SHAPE.gapRef[o.round - 1] ? TRADE_SHAPE.gapLn * Math.max(0, Math.log((s.pick - o.pick) / TRADE_SHAPE.gapRef[o.round - 1])) : 0) - (o.round === 1 ? bandAdd(o.pick) : 0);
         const qbUp = o.pick <= QB_TRADE.top && want.pos === 'QB' && here?.pos !== 'QB' && (needOf(o.team).QB?.score ?? 0) < NEED_MIN && qbTop > 0 ? QB_TRADE.ln * (mode === 'blend' ? 0.5 : 1) : 0;
         if (paid - Math.max(0, tLoss) < 0 || net + qbUp <= (margins[o.round] ?? TRADE_MARGIN)) continue;
         if (!deal || net + qbUp > deal.net) deal = { team: S, j, sent, net: net + qbUp, wantName: want.p.name };
@@ -2002,7 +2049,10 @@ export function mockDraft(rows, tank, rounds = 7, priors = DEFAULT_PRIORS, mode 
 // in October), and each prospect declares at declareOdds, so the sims and Draft% agree on who goes. The sims run on
 // the real order (real trades in, no projected ones); in season each sim takes one of the NFL season sims' standings
 // orders (nflSimOrders), so P(#1 overall) and P(a QB goes #1) carry who ends up picking first. The headline mock stays the modal one.
-const MOCK_NOISE = { beta: [0.4, 0.525, 0.625], sp: 0.5, k: 0.5, sims: 200 };
+// Dec 21 2026: with the reach term (REACH_LN) in the utilities the noise was fit again (scripts/research/mock_logic_dec21/sims.py,
+// rounds 1-3 of the 2020-25 drafts, settings picked leaving one draft out): the log loss of the round and the team went 4.528 to
+// 4.433 (t 3.2, 6 of 6). On round 1 alone it stays a tie with the curve (.0851 against .0834).
+const MOCK_NOISE = { beta: [0.8, 1.03, 1.01], sp: 0.35, k: 0.5, sims: 200 };
 const mulberry = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export function mockSims(rows, tank, rounds = 7, priors = DEFAULT_PRIORS, sims) {
   const P = { ...DEFAULT_PRIORS, ...(priors || {}) }, M = { ...MOCK_NOISE, ...(P.noise || {}) };

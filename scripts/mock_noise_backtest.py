@@ -2,7 +2,7 @@
 """Pick noise for the probabilistic CFB mock (mockSims in scripts/cfb_teams.mjs).
 
 The mock takes, at each pick, the player with the best team utility (log-pick units: -ln xPick plus need, less the
-dup, run and set-QB penalties). The probabilistic mock adds Gumbel noise of scale beta to every utility, so a team
+dup, run and set-QB penalties, less the reach term for a player ranked after the pick, REACH). The probabilistic mock adds Gumbel noise of scale beta to every utility, so a team
 takes player j with probability softmax(u / beta). beta is fit on the 2020-25 drafts replayed pick by pick in the
 real order (scripts/draft_sim_backtest.py: DraftTek final boards, the mock's utilities): at each real pick, the
 players really taken before it are gone and each team's real earlier picks set its dup and run terms, and the score
@@ -12,21 +12,25 @@ logit on board order alone (no mock terms), to show what the utilities add. Then
 draft from its final board at the held-out beta, with a board shock (each player's ln xPick moved once a draft, sd sp)
 and the pick noise scaled by k, (sp, k) picked leave one draft out on round-1 log loss: P(round 1) against who went in round 1, by Brier and
 log loss, against the log-normal Draft% curve at its final-month sd (.56 around xPick, cut at 32.5), and the 80%
-pick-range coverage. Writes data/cfb_mock_noise.json. Usage: python3 scripts/mock_noise_backtest.py (after
+pick-range coverage. Writes data/cfb_mock_noise.json (its `live` block, the settings the simulations run on, comes from
+scripts/research/mock_logic_dec21/sims.py, which also scores the team a player goes to). Usage: python3 scripts/mock_noise_backtest.py (after
 scripts/draft_backtest.py; numpy).
 """
 import os, sys, json, math, collections
 import numpy as np
+from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import draft_sim_backtest as B
 
 SIMS = 400
+REACH = 1.45     # REACH_LN in cfb_teams.mjs (scripts/research/mock_logic_dec21/reach.py)
+MOCK = dict(B.MOCK, reach=REACH)
 OUT = os.path.join(B.ROOT, 'data', 'cfb_mock_noise.json')
 
 
 def util_fn(Y, prm, pr):
     """the mock's utility for a player given team t's state (draft_sim_backtest.sim, without the noise)"""
-    def u(p, t, rd, tpos, rc):
+    def u(p, t, rd, tpos, rc, pk):
         g = p['g']; v = -p['lx']; ri = min(rd, 3)
         if not prm: return v
         needy = B.qneed.get((Y, t), 1)
@@ -37,7 +41,7 @@ def util_fn(Y, prm, pr):
         else: v -= tpos[t].count(g) * prm['dup']
         cap = max(1, round(pr[(g, ri)] * 1.25))
         if rc[(g, rd)] >= cap: v -= prm['run'] * (rc[(g, rd)] - cap + 1)
-        return v
+        return v - prm.get('reach', 0) * max(0, p['lx'] - math.log(pk))
     return u
 
 
@@ -51,7 +55,7 @@ def replay(Y, prm):
         real = by_pick.get(pk)
         if real is not None:
             av = [p for p in pool if id(p) not in taken]
-            out.append((pk, rd, np.array([u(p, t, rd, tpos, rc) for p in av]), next(i for i, p in enumerate(av) if p is real)))
+            out.append((pk, rd, np.array([u(p, t, rd, tpos, rc, pk) for p in av]), next(i for i, p in enumerate(av) if p is real)))
             taken.add(id(real)); tpos[t].append(real['g']); rc[(real['g'], rd)] += 1
         else:   # off-board pick: the slot still counts toward the team's room and the round's run
             tpos[t].append(g); rc[(g, rd)] += 1
@@ -106,21 +110,32 @@ def forward(Y, prm, spec, th, rng, sp=0.0, k=1.0, sims=SIMS):
                 cap = max(1, round(pr[(g, ri)] * 1.25))
                 if rc[(g, rd)] >= cap: pen[j] += prm['run'] * (rc[(g, rd)] - cap + 1)
             qb = prm['needw'] * (needy - prm['needbase']) - (prm['block'] if not needy and rd <= 3 else 0)
-            v = -lx - pen[gi] + np.where(isqb, qb, 0.0) + k * beta_of(spec, th, pk, rd) * rng.gumbel(size=n)
+            v = -lx - prm.get('reach', 0) * np.maximum(0, lx - math.log(pk)) - pen[gi] + np.where(isqb, qb, 0.0) + k * beta_of(spec, th, pk, rd) * rng.gumbel(size=n)
             v[taken] = -np.inf
             i = int(v.argmax()); taken[i] = True; slot[s, i] = pk; tc[gi[i]] += 1; rc[(pool[i]['g'], rd)] += 1
     return pool, slot
+
+
+def year_sims(a):
+    Y, th, pick, CFG = a; rng = np.random.default_rng(int(Y)); nr1 = sum(1 for pk, rd, *_ in B.order[Y] if rd == 1); out = []
+    for c in CFG:
+        pool, slot = forward(Y, MOCK, pick, th, rng, *c, sims=300)
+        real = np.array([p.get('pick') or 300 for p in pool]); y = (real <= nr1).astype(float)
+        ln = np.array([phi((math.log(nr1 + 0.5) - p['lx']) / 0.56) for p in pool])
+        lo, hi = np.quantile(slot, [0.1, 0.9], axis=0); cv = [(lo[i] <= real[i] <= hi[i]) for i in range(len(pool)) if pool[i].get('pick') and pool[i]['rank'] <= 150]
+        out.append(((Y, c), dict(q=(slot <= nr1).mean(0), y=y, ln=ln, cov=cv)))
+    print(Y, 'forward sims done', flush=True)
+    return out
 
 
 def phi(x): return 0.5 * (1 + math.erf(x / math.sqrt(2)))
 
 
 def main():
-    rng = np.random.default_rng(7)
     years = list(B.YEARS)
-    R = {m: {Y: replay(Y, prm) for Y in years} for m, prm in (('mock', B.MOCK), ('board', {}))}
+    R = {m: {Y: replay(Y, prm) for Y in years} for m, prm in (('mock', MOCK), ('no reach', B.MOCK), ('board', {}))}
     res = {}
-    for m, spec in (('mock', 'one'), ('mock', 'round'), ('mock', 'lnpick'), ('board', 'one')):
+    for m, spec in (('mock', 'one'), ('mock', 'round'), ('mock', 'lnpick'), ('no reach', 'round'), ('board', 'one')):
         held, ths = [], {}
         for Y in years:
             th = fit([R[m][y] for y in years if y != Y], spec); ths[Y] = [round(float(x), 3) for x in th]
@@ -134,7 +149,8 @@ def main():
         d = np.concatenate([np.array(x) - np.array(y) for x, y in zip(res[a]['_ll'], res[b]['_ll'])])
         won = sum(np.mean(x) > np.mean(y) for x, y in zip(res[a]['_ll'], res[b]['_ll']))
         return {'diff': round(float(d.mean()), 4), 't': round(float(d.mean() / (d.std(ddof=1) / math.sqrt(len(d)))), 2), 'drafts': f'{won}/{len(years)}'}
-    tests = {'round vs one': paired('mock round', 'mock one'), 'lnpick vs one': paired('mock lnpick', 'mock one'), 'mock vs board order': paired('mock one', 'board one')}
+    tests = {'round vs one': paired('mock round', 'mock one'), 'lnpick vs one': paired('mock lnpick', 'mock one'), 'mock vs board order': paired('mock one', 'board one'),
+             'reach vs none': paired('mock round', 'no reach round')}
     for k, v in tests.items(): print(k, v)
     # the spec the live mock uses: the best held-out one that beats one beta at t >= 2 in 4+ of 6 drafts, else one beta
     pick = 'one'
@@ -146,16 +162,7 @@ def main():
     clip = lambda q: np.clip(q, 1e-3, 1 - 1e-3)
     LL = lambda q, y: float(-np.mean(y * np.log(clip(q)) + (1 - y) * np.log(1 - clip(q))))
     CFG = [(sp, k) for sp in (0.0, 0.3, 0.4, 0.5, 0.6, 0.7) for k in (1.0, 0.75, 0.5, 0.25)]
-    sim = {}
-    for Y in years:
-        th = res[f'mock {pick}']['theta'][Y]; nr1 = sum(1 for pk, rd, *_ in B.order[Y] if rd == 1)
-        for c in CFG:
-            pool, slot = forward(Y, B.MOCK, pick, th, rng, *c, sims=300)
-            real = np.array([p.get('pick') or 300 for p in pool]); y = (real <= nr1).astype(float)
-            ln = np.array([phi((math.log(nr1 + 0.5) - p['lx']) / 0.56) for p in pool])
-            lo, hi = np.quantile(slot, [0.1, 0.9], axis=0); cv = [(lo[i] <= real[i] <= hi[i]) for i in range(len(pool)) if pool[i].get('pick') and pool[i]['rank'] <= 150]
-            sim[(Y, c)] = dict(q=(slot <= nr1).mean(0), y=y, ln=ln, cov=cv)
-        print(Y, 'forward sims done', flush=True)
+    with Pool(4) as p: sim = {k: v for part in p.imap_unordered(year_sims, [(Y, res[f'mock {pick}']['theta'][Y], pick, CFG) for Y in years]) for k, v in part}
     grid = {f'sp {c[0]} k {c[1]}': {'r1LogLoss': round(float(np.mean([LL(sim[(Y, c)]['q'], sim[(Y, c)]['y']) for Y in years])), 4),
                                      'range80': round(float(np.mean(np.concatenate([sim[(Y, c)]['cov'] for Y in years]))), 3)} for c in CFG}
     chosen, rows, cov = {}, [], []
@@ -183,7 +190,8 @@ def main():
           'range80Coverage': round(float(np.mean(cov)), 3), 'range80N': len(cov)}
     print(json.dumps({k: v for k, v in r1.items() if k != 'byDraft'}, indent=1))
     for v in res.values(): v.pop('_ll')
-    json.dump({'_readme': __doc__.strip().split('\n\n')[0], 'spec': pick, 'theta': res[f'mock {pick}']['all'], 'sp': best[0], 'k': best[1], 'sims': SIMS,
+    live = json.load(open(OUT)).get('live') if os.path.exists(OUT) else None      # the settings the sims run on: mock_logic_dec21/sims.py
+    json.dump({**({'live': live} if live else {}), '_readme': __doc__.strip().split('\n\n')[0], 'spec': pick, 'theta': res[f'mock {pick}']['all'], 'sp': best[0], 'k': best[1], 'sims': SIMS,
                'specs': res, 'tests': tests, 'round1': r1}, open(OUT, 'w'), indent=1)
 
 

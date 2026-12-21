@@ -684,6 +684,16 @@
   .5257 flat (t -3.76) and .5068 on the slot alone (t -1.04), so it ships on the flat-rate gate and the picks held add little.
   Dashed tag on the top picks a round, as many as expected; no partner. Rerun by hand after each draft (calendar alerts
   `nhl-draft-trades-2027`, `nba-draft-trades-2027`, `nfl-draft-fits-2027`).
+- Pick logic (Dec 21, Noah; `scripts/research/mock_logic_dec21/`, `prereg.md` first): the order holds the compensatory picks
+  (`scripts/nfl_comp_picks.py` -> `data/nfl_comp_picks.json`, nfl.yml every three days, the league's list once it is out; `addCompPicks()`
+  in cfb_teams.mjs, called before `applyNflTrades`; squared error by team and round 337 to 182 on 2020-26, t 5.16, 7 of 7), so a round is
+  not 32 picks past round 2. A player ranked after the pick loses `REACH_LN` 1.45 x ln(xPick / pick) (t 3.29, 5 of 6; pred full, blend
+  half, conviction none), forgiven a team that needs a QB at the top (`QB_REACH`, t 2.72 over eleven board sets, fit after the registered
+  tests). `slotV` reads a player without the reach term. The simulations run on `live` in data/cfb_mock_noise.json (sims.py; round and team log
+  loss 4.528 to 4.433, t 3.15, 6 of 6; round 1 alone a tie). Round 1's trade bar is .25 lower from pick 21 on (`TRADE_BAND`,
+  `node scripts/mock_trade_bands.mjs 24 pred`) and `QB_TRADE.ln` went from .45 to .15 with it. Failed: six terms on winter boards, six
+  more pick terms (a college within 150 miles closest, t 1.99), a mock assembled from the simulations (retests `nfl_mock_winter_boards`,
+  `nfl_mock_pick_terms`, `nfl_mock_from_sims`, `nfl_mock_reach_size`).
 - NFL need weight stays .45 (`NEED_W`): on real picks 2020-25 need beat none (t 3.35) and the fitted weight .92 did not beat .45
   (t 1.32), while the argmax replay leans to .2 (retest `nfl_need_weight`). `scripts/draft_replay7.py` now rebuilds needs for all
   six drafts from the contracts parquet (the csv.gz is gone).
@@ -698,7 +708,7 @@
   not, gained on all four but read t 1.58, short of 2 (retest `nfl_mock_qb_higher`). Nothing ships.
   Trades into the top five (Noah, same day; `trades_top5.py`): 7 of 26 top-five QB picks since 2010 were traded up to, 6 of them before
   draft day, against 9 of 59 other top-five picks, but a QB term and a set-QB holder term both read t under 0 held out on 16 trades
-  (retest `nfl_mock_qb_trades`). Shipped on Noah's call all the same (Dec 18): `QB_TRADE` in cfb_teams.mjs adds .45 to a deal's net when a team
+  (retest `nfl_mock_qb_trades`). Shipped on Noah's call all the same (Dec 18): `QB_TRADE` in cfb_teams.mjs adds .45 (.15 since Dec 21, Pick logic above) to a deal's net when a team
   moves up to a top-five pick for a QB past a team that would not take one (predictive in full, blend at half, conviction none), sized on
   simulated orders by `node scripts/mock_qb_trade_calib.mjs 40 pred 0 .45`: QBs in the top five a draft .98 to 1.45 (history 1.53), other
   top-five picks traded up to 22% to 14% (history 15%). Resize after each draft.

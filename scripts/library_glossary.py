@@ -64,6 +64,7 @@ _NM = ld('data/cbb_market.json')['nilFit']['budget']           # basketball budg
 _NPOS = ', '.join(f'{g} {round((math.exp(v) - 1) * 100):+d}%' for g, v in ld('data/cfb.json')['nilFit'].get('pos', {}).items()) or 'none yet'
 _nbm = lambda k: sum((lo + hi) / 2 for lo, hi in _NB[k]['teams'].values()) / len(_NB[k]['teams'])
 _VX = ld('data/nba_vorx_research.json')                         # VORA on rARKPM (scripts/nba_vorx_research.py)             # rARKPM team adjustment (scripts/nba_rxpm_research.py)
+_ML = {k: ld(f'scripts/research/mock_logic_dec21/{k}.json') for k in ('comp', 'reach', 'qbtop')}; _MN = ld('data/cfb_mock_noise.json')['live']   # the NFL mock's pick step, compensatory picks and noise
 _NT = ld('data/nba_trade_fit.json')                         # NBA draft-night trades (scripts/nba_draft_trades.py)
 _AGY = ld('data/agencies_board.json')['sports']
 _AGTR = ld('research/agency_tendency.json')
@@ -1326,11 +1327,15 @@ sections.append({'id': 'drafts', 'title': 'Drafts and mocks', 'entries': [
       'CFB mocks, udfa signings', ['CFB']),
     E('Team needs and pick rule', 'Teams pick on -ln(xPick) + need weight × need.',
       ['Need comes from the whole NFL position room: rookie-deal draft capital or salary, cut for age and expiring deals.',
-       'There are penalties for doubling up, a set QB and position runs. The QB premium at the top of the draft decays by pick.'],
+       'There are penalties for doubling up, a set QB and position runs. The QB premium at the top of the draft decays by pick.',
+       f"A player ranked after the pick loses {_MN['reach']:g} × ln(xPick / pick) on top of his board value, because teams mark a reach down by more than a board does, while a player who has fallen past his rank gains nothing extra. "
+       f"Held out by draft on the 2020-25 picks it was worth {_ML['reach']['final_all']['gain']:.3f} of log likelihood a pick (t = {_ML['reach']['final_all']['tDraft']:.1f}, {_ML['reach']['final_all']['won']}/{_ML['reach']['final_all']['of']} drafts).",
+       f"A team that needs a quarterback is forgiven most of the reach at the first few picks, and the two together passed on the final and winter boards (t = {_ML['qbtop']['both waive']['tDraft']:.1f}, {_ML['qbtop']['both waive']['won']}/{_ML['qbtop']['both waive']['of']}). It counts in full on predictive, half on blended and not at all on conviction."],
       'CFB mocks (pick reports)', ['CFB']),
     E('Trades', 'Projected trades run on Massey-Thaler pick values for the NFL and on a Trade% for each pick in the NBA. Real traded picks come from Wikipedia.',
       ['There are trades in every round (5, 7, 6, 5, 5, 2, 1 a round), and next-year picks are worth .48 of a mid-round pick.',
        'A solid tag is a traded pick, and a dashed tag is a projected trade.',
+       'In round 1 the bar for a trade is lower from pick 21 on, because about half of the real first-round trade-ups since 2015 were made for a pick in that part of the round.',
        f"NBA Trade% is the chance a pick changes hands on draft night, from ln pick, its square, round 2 and ln picks the holder has, "
        f"fit on Wikipedia draft pages {_NT['drafts'][0]}-{_NT['drafts'][1]}, where {100 * _NT['rate']:.0f}% of picks were traded. Held out by draft, "
        f"log loss is {_NT['held']['ll']:.4f}, compared to {_NT['held']['llSlot']:.4f} for slot only (t = {_NT['held']['tSlot']:.1f}, {_NT['held']['wonSlot']}/{_NT['held']['of']}) and {_NT['held']['llFlat']:.4f} flat.",
@@ -1342,11 +1347,13 @@ sections.append({'id': 'drafts', 'title': 'Drafts and mocks', 'entries': [
       ['It is on the site table only. The GFX drops the chips.'],
       'Mock tables', ['CFB']),
     E('Mock sims', 'Simulated drafts give each prospect\'s pick range.',
-      ['The CFB mock adds Gumbel pick noise by round (.40 / .525 / .625) over 200 sims, and the CBB mock adds a June board shock with sd 1.05 / .90 / .40 by days left.',
+      ['The CFB mock adds Gumbel pick noise by round (%s, at half size) and a board shock over 200 sims, and the CBB mock adds a June board shock with sd 1.05 / .90 / .40 by days left.' % ' / '.join(f'{b:g}'.lstrip('0') for b in _MN['beta']),
+       f"With the reach term in the pick rule, the log loss of the round and the team went from {_MN['test']['before']:.2f} to {_MN['test']['after']:.2f} held out on the 2020-25 drafts (t = {_MN['test']['t']:.1f}, {_MN['test']['won']}/{_MN['test']['of']}).",
        'The NBA lottery and the NHL order come from simulated standings × lottery odds, which gives P(#1).'],
       'Mocks (Range, Sims), lottery tab', ['CFB', 'CBB', 'NBA', 'Hockey']),
     E('Draft order', 'The order comes from projected standings (NFL tiebreakers in full) and the current pick owners.',
-      ['The NFL order uses the sim\'s expected slot, the NHL uses projected points and Tankathon owners, and the NBA uses lottery sims.'],
+      [f"The NFL order holds the compensatory picks, which are projected from the free agents each team lost and signed in the spring until the league awards them in March. On the 2020-26 drafts the projection gave {sum(x['team'] for x in _ML['comp']['perDraft'].values())} of {sum(x['real'] for x in _ML['comp']['perDraft'].values())} awarded picks to the right team.",
+       'The NFL order uses the sim\'s expected slot, the NHL uses projected points and Tankathon owners, and the NBA uses lottery sims.'],
       'Mock drafts', ['CFB', 'CBB', 'Hockey']),
     E('CBB mock inputs', 'A consensus of 2027 boards (.5 median rank + .5 mean), and conviction on slot plus the college line.',
       ['xARKPM is the expected NBA peak ARKPM against the average drafted player, given slot and college line.',
