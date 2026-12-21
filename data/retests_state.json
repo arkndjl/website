@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-21",
-"n":325,
+"n":328,
 "count":{
 "watching":3,
 "done":2,
@@ -9,7 +9,7 @@
 "shipped":9,
 "due":13,
 "data":1,
-"waiting":292
+"waiting":295
 },
 "next":[
 "understat_return",
@@ -190,6 +190,7 @@
 "gate":"No gate: store the params each block was fit on and stop build() when they differ from params.",
 "due":"2026-12-14",
 "est":0,
+"issue":1747,
 "state":"due"
 },
 {
@@ -206,6 +207,7 @@
 "gate":"next-season WAR error t <= -2 leaving one season out, worse on none past 1",
 "due":"2026-12-15",
 "est":0,
+"issue":1745,
 "state":"due"
 },
 {
@@ -222,6 +224,7 @@
 "gate":"soccer_players.py --fit with the rate in FEATS: held-out error lower with it than without (the fit's own rule), then every model that reads GAR through its own gate",
 "due":"2026-12-15",
 "est":0,
+"issue":1746,
 "state":"due"
 },
 {
@@ -239,6 +242,7 @@
 "gate":"walk-forward, held at real asks; no pick unless profit holds at the ask",
 "due":"2026-12-15",
 "est":1,
+"issue":1744,
 "state":"due"
 },
 {
@@ -275,6 +279,7 @@
 "gate":"winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus",
 "due":"2026-12-16",
 "est":0,
+"issue":1750,
 "state":"due"
 },
 {
@@ -291,6 +296,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -308,6 +314,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -364,6 +371,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across classes means the map is refit on the live arithmetic, which ships if the top-64 squared error is better at t <= -2 with the class held out and the forward classes (2016-19) agree in sign",
 "due":"2026-12-16",
 "est":0,
+"issue":1754,
 "state":"due"
 },
 {
@@ -406,6 +414,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -486,6 +495,7 @@
 "gate":"scripts/research/payrolls_nov28/test.py: Surplus on g+ beats record + payroll on held-out next-season points a game, t <= -2 and better in most seasons",
 "due":"2026-12-20",
 "est":0,
+"issue":1811,
 "state":"due"
 },
 {
@@ -502,6 +512,7 @@
 "gate":"held-out log loss on league matches no worse than the live grade (t <= 0), then it replaces it; better at t <= -2 ships outright",
 "due":"2026-12-21",
 "est":1,
+"issue":1814,
 "state":"due"
 },
 {
@@ -518,6 +529,7 @@
 "gate":"on the four-term model held out: log loss falls with t by month <= -2 and top-50 pairs not worse",
 "due":"2026-12-21",
 "est":1,
+"issue":1813,
 "state":"due"
 },
 {
@@ -534,6 +546,7 @@
 "gate":"preview: held log loss on NA league matches under the live preview with t <= -2; pro Elo: held series log loss under the live model with t by month <= -2, top 50 not worse",
 "due":"2026-12-21",
 "est":1,
+"issue":1812,
 "state":"due"
 },
 {
@@ -2640,6 +2653,23 @@
 "state":"waiting"
 },
 {
+"key":"nfl_cons_drafttek",
+"t":"NFL draft board: DraftTek as an eleventh consensus board",
+"sp":[
+"NFL",
+"CFB"
+],
+"ar":"draft",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026, final boards 2020-26, the live median rule, PFF + ESPN against PFF + ESPN + DraftTek on every player PFF or ESPN ranks: Spearman with ln pick -0.0059 a draft (t -0.99, 2/7), with NFL weighted AV a season -0.0285 (t -2.07, 1/4, drafts 2020-23). Alone DraftTek ranks the draft below ESPN (.728 against .785) and NFL value below both. 4 to 19 drafted players a draft are on DraftTek alone. Not added",
+"trigger":"the 2027 draft, scored with DraftTek, PFF and ESPN finals and the live consensus vintages (scripts/data/consensus/cfb)",
+"gate":"scripts/research/draft_sources_dec21/prereg.md test 1: paired t over drafts >= 2 on ln pick and > -1 on NFL AV",
+"due":"2027-05-22",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"nfl_need_weight",
 "t":"NFL mock need weight: the fitted weight against the live .45",
 "sp":[
@@ -2652,6 +2682,23 @@
 "was":"Dec 7 2026, real picks 2020-25 among the 60 best left on the DraftTek final board (1037 picks), needs rebuilt for all six drafts now that the contracts file runs past 2022: need against none t 3.35 (5 of 6), the live .45 against none t 6.2 (6 of 6); the fitted weight 0.922 against .45 t 1.32, short of the gate. The argmax replay leans the other way (weight .2 gave teams their real positions more often than .45 in 5 of 6 drafts), so the weight stays",
 "trigger":"DraftTek final boards for 2026 and 2027 added to the replay (eight drafts)",
 "gate":"prereg.md family W: the fitted weight's held-out log-lik over the live weight's at t by draft >= 2 and more than half the drafts, and the replay's team7 not worse",
+"due":"2027-05-22",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"nfl_mock_kalshi",
+"t":"NFL mock: Kalshi draft markets (top 3, 5, 10, round 1) for the chances near the draft",
+"sp":[
+"NFL",
+"CFB"
+],
+"ar":"draft",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026, the settled 2026 markets (historical API, daily candles) against a board chance fit on 2020-25 (PFF + ESPN finals, median rule): log loss the eve of the draft, round 1 market 0.2941 against board 0.5595 (t -2.8, 58 players), top 10 0.1602 against 0.2614 (t -2.0), top 5 0.1571 against 0.1528 (t 0.15), top 3 0.1755 against 0.0758 (t 2.33, the board better). The equal blend lost to the market alone on round 1 (t 2.84), which the registered gate required. One draft. Kalshi keeps settled candles, so no forward log is needed",
+"trigger":"the 2027 draft's settled KXNFLDRAFTTOP-27 markets, scored against the live consensus vintage and the mock's own chances (git history of data/cfb_mock*.json)",
+"gate":"scripts/research/draft_sources_dec21/prereg.md test 3 on 2026 and 2027 pooled, t by draft",
 "due":"2027-05-22",
 "est":0,
 "state":"waiting"
@@ -5352,6 +5399,23 @@
 "trigger":"2027 outcomes mature",
 "gate":"driver gate",
 "due":"2028-04-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nfl_cons_board_weights",
+"t":"NFL draft consensus: board weights earned on past drafts in place of equal weights",
+"sp":[
+"NFL",
+"CFB"
+],
+"ar":"draft",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026, The Huddle Report's 5-year scores (top 100 boards against the first 100 picks, 2022-26): among 45 boards scored every year a board's score repeats (each year against its mean before r 0.39 to 0.71; mocks 0.19 to 0.42). They score final boards only, four of our ten (PFN, Foster, Yahoo, Tankathon) are not scored, and we hold no past fall board for most of ours, so no weight could be tested. The weekly consensus vintages since Oct 26 2026 keep every board's ranks",
+"trigger":"two drafts of weekly consensus vintages (scripts/data/consensus/cfb, 2027 and 2028 classes)",
+"gate":"weights fit on the 2027 class vintages (shrunk toward equal, Huddle 5-year scores as a prior) beat equal weights on the 2028 class: Spearman with ln pick and NFL AV, t >= 2 by month of vintage, worse on neither",
+"due":"2028-05-15",
 "est":1,
 "state":"waiting"
 },
