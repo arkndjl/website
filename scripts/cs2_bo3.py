@@ -219,8 +219,44 @@ class Bo3:
             self.alias = {t: max(v, key=v.get) for t, v in votes.items()
                           if max(v.values()) >= 3 and max(v, key=v.get) != self.tkey[t]}
             j = self._join(series)
+        self.side_a = {}
+        self._join_fives(series, j)
         self.joined = j
         return j
+
+    def _join_fives(self, series, j):
+        """Rows no name joins, by the two fives: a match a day either side with 4+ of each five and the same winner (Dec 21
+        2026). side_a: {series index: the bo3 team id on side A}, since the names cannot say which side is which."""
+        import names
+        if not hasattr(self, "_fives"):
+            self._fives, ros = defaultdict(list), map_rosters()
+            for m in self.mt.values():
+                side = match_fives(self, m, ros) if m[1][:10] >= "2024-01-01" and m[6] is not None else None
+                if side and all(len(v) >= 4 for v in side.values()):
+                    s1, s2 = (frozenset(names.key(n) for n in side[t]) for t in (m[2], m[3]))
+                    for q in s1 | s2:
+                        self._fives[(m[1][:10], q)].append((m, s1, s2))
+        used = {m[0] for m in j.values()}
+        for i, r in enumerate(series):
+            if i in j or len(r[4] or []) < 4 or len(r[5] or []) < 4:
+                continue
+            a, b = (frozenset(names.key(q) for q in x) for x in (r[4], r[5]))
+            hit = None
+            for off in (0, -1, 1):
+                for q in a:
+                    for m, s1, s2 in self._fives.get((shift(r[0][:10], off), q), ()):
+                        ta, tb, sa, sb = (m[2], m[3], s1, s2) if len(a & s1) >= len(a & s2) else (m[3], m[2], s2, s1)
+                        if m[0] not in used and len(a & sa) >= 4 and len(b & sb) >= 4 and m[6] == (ta if r[3] == 0 else tb):
+                            hit = hit or (m, ta)
+                if hit:
+                    break
+            if hit:
+                j[i], self.side_a[i] = hit
+                used.add(hit[0][0])
+
+    def is_a(self, i, tid, ka):
+        """Whether bo3 team `tid` is side A (Valve key ka) of joined series i."""
+        return tid == self.side_a[i] if i in self.side_a else self.k(tid) == ka
 
     def score(self, g, span, use=True):
         """The map winner's score in [0, 1]: the adjusted round share where the map has rounds, else the plain one."""
@@ -236,10 +272,10 @@ class Bo3:
         for g in self.maps[m[0]]:
             if not real_map(g):
                 if not self.valid_only:  # as before: a 1-0 forfeit counts as a full share, a 0-0 map as 0 for side A
-                    out.append(round_share(*((g[7], g[8]) if self.k(g[5]) == ka else (g[8], g[7])), span))
+                    out.append(round_share(*((g[7], g[8]) if self.is_a(i, g[5], ka) else (g[8], g[7])), span))
                 continue
             sw = self.score(g, span, self.adj_elo)
-            out.append(sw if self.k(g[5]) == ka else 1 - sw)
+            out.append(sw if self.is_a(i, g[5], ka) else 1 - sw)
         return out
 
     def team_of(self, k):
@@ -267,6 +303,21 @@ def map_rosters():
     return _ROS
 
 
+def match_fives(bo3, m, ros):
+    """bo3 match -> {team id: its five, most maps first} over its finished maps, or None with no finished map."""
+    gs = [g for g in bo3.maps.get(m[0], []) if real_map(g)]
+    if not gs:
+        return None
+    side = {}
+    for t in (m[2], m[3]):
+        c = defaultdict(int)
+        for g in gs:
+            for n in ros.get(g[0], {}).get(t, []):
+                c[n] += 1
+        side[t] = sorted(c, key=lambda n: -c[n])[:5]
+    return side
+
+
 def lowtier(bo3, series, tiers):
     """bo3.gg matches that join no Valve series, as extra series rows for the player Elo (scripts/cs2_model.replay):
     tier in `tiers`, since 2024, 1+ finished map, both sides with 4+ players in the map stats (each side's five = most
@@ -286,16 +337,10 @@ def lowtier(bo3, series, tiers):
     for m in bo3.mt.values():
         if m[0] in used or m[6] is None or m[1][:10] < "2024-01-01" or m[10] not in tiers:
             continue
-        gs = [g for g in bo3.maps.get(m[0], []) if real_map(g)]
-        if not gs:
+        side = match_fives(bo3, m, ros)
+        if side is None:
             continue
-        side = {}
-        for t in (m[2], m[3]):
-            c = defaultdict(int)
-            for g in gs:
-                for n in ros.get(g[0], {}).get(t, []):
-                    c[n] += 1
-            side[t] = [vkey.get(names.key(n), n) for n in sorted(c, key=lambda n: -c[n])[:5]]
+        side = {t: [vkey.get(names.key(n), n) for n in v] for t, v in side.items()}
         if len(side[m[2]]) < 4 or len(side[m[3]]) < 4:
             continue
         out.append([m[1][:10], m[4], m[5], 0 if m[6] == m[2] else 1, side[m[2]], side[m[3]], "bo3", m[10]])

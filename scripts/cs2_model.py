@@ -145,21 +145,49 @@ class Vrs:
         return m[max(ds)] if ds else m[min(m)]
 
 
-def repeats_dropped(series):
-    """Indices of the series to keep: Valve's detail pages list one series several times under other team names (same
-    day, same two fives, 98.4% the same winner; 9,624 of 37,399 rows, Nov 24 2026). The replay rated each copy after
-    the first had updated the players, which leaked results into the backtest (held ll .5538 with the copies, .6134 on
-    first rows only; scripts/research/metric_audit_nov24/cs2/team.py). The first row of each (date, five, five) stays."""
-    seen, keep = set(), []
+def repeat_copies(series, bo3=None):
+    """-> [(index kept, [every index of the same series])], in order. Valve lists one series once for every roster that
+    inherited it, so the matches of a five that changed organisation stand under both names (same day, same two fives; 9,624
+    of 37,399 rows, Nov 24 2026). The replay rated each copy after the first had updated the players, which leaked results
+    into the backtest (held ll .5538 with the copies, .6134 on first rows only).
+    With bo3 the copy that joins a bo3.gg match is kept, and copies that join different matches are different series. Until
+    Dec 21 2026 the first row stood: 4,622 of 25,722 series kept a name that joined nothing, lost their maps and came back
+    as lower-tier extras (scripts/research/audit_dec21/cs2). Same day and 4+ of both fives shared is a repeat as well."""
+    joined = {i: m[0] for i, m in bo3.join(series).items()} if bo3 is not None else {}
+    groups, out = {}, []
     for j, r in enumerate(series):
         ra, rb = r[4] or [], r[5] or []
-        if len(ra) == 5 and len(rb) == 5:
-            k = (r[0][:10], frozenset((frozenset(ra), frozenset(rb))))
-            if k in seen:
-                continue
-            seen.add(k)
-        keep.append(j)
-    return keep
+        k = (r[0][:10], frozenset((frozenset(ra), frozenset(rb)))) if len(ra) == 5 and len(rb) == 5 else ("one", j)
+        groups.setdefault(k, []).append(j)
+    for g in groups.values():
+        by = {}
+        for j in g:
+            if j in joined:
+                by.setdefault(joined[j], j)
+        for j in by.values() or [g[0]]:
+            out.append([j, g])
+    # near repeats: one side listed with a substitute
+    out.sort(key=lambda z: (z[0] not in joined, z[0]))
+    day_, drop = defaultdict(list), set()
+    for n, (j, g) in enumerate(out):
+        ra, rb = set(series[j][4] or []), set(series[j][5] or [])
+        if len(ra) < 4 or len(rb) < 4:
+            continue
+        for n0, a0, b0 in day_[series[j][0][:10]]:
+            j0 = out[n0][0]
+            if ((len(ra & a0) >= 4 and len(rb & b0) >= 4) or (len(ra & b0) >= 4 and len(rb & a0) >= 4)) and not (
+                    j in joined and j0 in joined and joined[j] != joined[j0]) and out[n0][1] is not g:
+                drop.add(n)
+                out[n0][1] = out[n0][1] + g
+                break
+        else:
+            day_[series[j][0][:10]].append((n, ra, rb))
+    return sorted((j, sorted(g)) for n, (j, g) in enumerate(out) if n not in drop)
+
+
+def repeats_dropped(series, bo3=None):
+    """Indices of the series to keep (repeat_copies)."""
+    return [j for j, _ in repeat_copies(series, bo3)]
 
 
 def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
@@ -169,7 +197,9 @@ def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
     snaps: ISO dates; the state before the first series on or after each is kept in state["snaps"] (cs2_events)."""
     warm = {} if ignore_warm else warm_start(p)
     tview, tm = {}, None
-    keep = repeats_dropped(series)
+    copies = repeat_copies(series, bo3)
+    keep = [j for j, _ in copies]
+    listed = {j: {key(n) for i in g for n in series[i][1:3]} for j, g in copies}   # every name Valve lists the series under
     series = [series[j] for j in keep]
     orig = list(range(len(series)))  # combined index -> index in `series` (None: a bo3.gg-only lower-tier match)
     if bo3 is not None and p.get("kx"):
@@ -228,7 +258,7 @@ def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
         va, vb = vrs.get(ka, d), vrs.get(kb, d)
         t = 0.0
         if i in tview:
-            t = tview[i][0] if bo3.k(tview[i][1]) == ka else -tview[i][0]
+            t = tview[i][0] if bo3.is_a(i, tview[i][1], ka) else -tview[i][0]
         jm = bo3.joined.get(i) if bo3 is not None else None
         both = (ra or []) + (rb or [])
         if orig[i] is not None:
@@ -275,7 +305,7 @@ def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
     for w in want:
         kept[w] = {"pl": dict(pl), "pn": dict(pn), "lastros": dict(lastros), "roff": dict(roff), "team": dict(team)}
     return rows, {"pl": pl, "pn": pn, "lastros": lastros, "roff": dict(roff), "team": team, "hist": hist, "tm": tm,
-                  "snaps": kept, "xrows": xrows}
+                  "snaps": kept, "xrows": xrows, "listed": listed}
 
 
 def fitlog(X, s, l2=1e-3):
