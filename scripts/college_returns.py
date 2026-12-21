@@ -69,7 +69,7 @@ RET = re.compile(r"\bre-?sign(s|ed|ing)?\b|\b(deal|contract|agreement|extension|
                  re.I)
 PEND = re.compile(r"\bplan(s|ning)? to\b|\binformed\b|\bfinali[sz]ing\b|\bclose to\b|\bnear(s|ing)? (a )?(deal|agreement)|\bexpected to (sign|re-?sign|return)|"
                   r"\bin talks\b|\bnegotiat", re.I)
-OUT_RE = re.compile(r"\b(enter|enters|entered|entering|in|to enter|will enter|plans to enter|hits?|into) (the )?(transfer )?portal\b|"
+OUT_RE = re.compile(r"\b(enter|enters|entered|entering|in|to enter|will enter|plans to enter|hits?|into) (the )?(ncaa )?(transfer )?portal\b|"
                     r"\bdeclares? for (the )?(20\d\d )?(nfl|nba) draft\b|\b(enter|enters|entering|to enter|will enter) (the )?(20\d\d )?(nfl|nba) draft\b|"
                     r"\bstay(s|ing)? in (the )?(nfl|nba) draft\b", re.I)
 NEG = re.compile(r"\?|\bpotential(ly)?\b|\bpossib(le|ly|ility)\b|\bchances?\b|\burg(es|ed|ing)\b|\badvis(es|ed|ing)\b|\bencourag|\bcalls? (on|for)\b|\bbegs?\b|\bplead|\btells\b|\brespon(se|ses|ds)\b|\breacts?\b|\bcould\b|\bmay\b|\bmight\b|\bif\b|\bwould\b|\bwhether\b|\brumou?rs?\b|\bhopes?\b|"
@@ -126,7 +126,8 @@ def reading(t, target, sport='cfb'):
     the headline other than it rules the headline out (last year's news, a "2026 class" story)"""
     yrs = {int(a) if a else 2000 + int(c) for a, _, c in YEAR.findall(t)}
     if OUT_RE.search(t) and not re.search(r"\bwithdraw|\bpull(s|ed)? (out|name)|\bwon'?t|\bnot (enter|go)", t, re.I):
-        return ('out', False) if not re.search(r'\?|\bcould\b|\bmight\b|\bmay\b|\bconsider|\bweigh|\bexpected to\b|\bwould\b|\bif\b', t, re.I) else (None, False)
+        return ('out', False) if not re.search(r'\?|\bcould\b|\bmight\b|\bmay\b|\bshould\b|\bconsider|\bweigh|\bexpected to\b|\bwould\b|\bif\b|'
+                                               r'\burg(es|ed|ing)\b|\badvis(es|ed|ing)\b|\bencourag|\bcalls? (on|for)\b|\bbegs?\b|\bplead|\btells\b|\bwants?\b|\bpush(es|ing)?\b|\bpitch', t, re.I) else (None, False)   # someone else's advice (Urban Meyer urges Bryce Underwood to enter the portal)
     if not RET.search(t) or NEG.search(t): return (None, False)
     if re.search(r'\bthis (season|year)\b|\bgranted\b', t, re.I): return (None, False)
     if sport == 'cbb':      # a basketball season is two years: "2027-28", or "next season"
