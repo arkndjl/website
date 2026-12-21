@@ -372,6 +372,12 @@ def build_sq():
     v = rd('player_valuations', usecols=['player_id', 'date', 'market_value_in_eur'])
     v['date'] = pd.to_datetime(v.date)
     v = v.sort_values('date')
+    # the dump can stop: its build of Sep 5 2026 ends its valuations on Jun 12 2026, and every month after repeats
+    # the last sum, so a stale dump has to say so in the run log
+    age = (dt.date.today() - v.date.max().date()).days
+    if age > SQ_STALE:
+        print(f'::warning::soccer_intl --sq: the Transfermarkt dump\'s last valuation is {v.date.max().date()} '
+              f'({age} days old); squad values repeat that month', flush=True)
     months = pd.date_range('2004-07-01', dt.date.today().replace(day=1).isoformat(), freq='MS')
     out = defaultdict(list)
     # value on each month start = the latest valuation before it, if within 18 months (retired players drop out)
@@ -412,6 +418,7 @@ def tm_to_mj(n):
 
 
 _SQ = None
+SQ_STALE = 120      # days past the dump's last valuation before --sq warns
 SQ_COL = 1          # 1: top-23 value, 3: top-11 value
 
 
