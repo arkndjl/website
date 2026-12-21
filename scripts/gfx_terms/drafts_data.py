@@ -241,7 +241,7 @@ def mock_sims(h):
         'stands': 'simulated drafts · pick ranges',
         'what': "The mock is drafted many times with noise on every pick, which gives each prospect's range and his odds.",
         'use': 'The Range and Sims columns of the mocks, Drafted%, and P(#1) on the lottery tabs.',
-        'f': [f"NFL: Gumbel noise {' / '.join(f'{t:g}'.lstrip('0') for t in n['theta'])} by round · {mk['first']['sims']} drafts",
+        'f': [f"NFL: Gumbel noise {' / '.join(f'{t:g}'.lstrip('0') for t in n['live']['beta'])} by round × {n['live']['k']:g}, reach × {n['live']['reach']:g} · {mk['first']['sims']} drafts",
               f"NBA: a board shock, sd {' / '.join(f'{b_['sd']:g}'.lstrip('0') for b_ in cb['noise']['bands'])} by days left · {cb['n']:,} drafts", 'lottery: simulated standings × lottery odds'],
         'test': {'t': f"NFL round 1 odds · log loss · drafts {yrs[0]}-{yrs[-1]} held out", 'lo': True, 'unit': '',
                  'rows': [['mock sims', r1['logLoss']['sims'], 1]] + [[k, v, 0] for k, v in r1['logLoss'].items() if k != 'sims'],
@@ -249,7 +249,7 @@ def mock_sims(h):
         'viz': {'kind': 'cal', 't': 'round 1 odds: given vs became', 'lo': 0, 'hi': 1, 'pct': True, 'rows': [[c['sims'], c['real'], c['n']] for c in r1['calibration']]},
         'top': {'t': f"P(#1 overall) · {mk['first']['sims']} simulated NFL drafts · {mk['asof']}", 'unit': '%', 'dec': 0,
                 'rows': [[k['name'], f"{k['pos']} · {k['school']}", '', pct(k['sim']['p1']), f"range {k['sim']['lo']}-{k['sim']['hi']}"] for k in q]},
-        'foot': f"noise by round beat one noise level held out (t = {n['tests']['round vs one']['t']}, {n['tests']['round vs one']['drafts']} drafts)",
+        'foot': f"a reach marked down past the board: log loss of round and team {n['live']['test']['before']:.2f} to {n['live']['test']['after']:.2f} held out (t = {n['live']['test']['t']}, {n['live']['test']['won']}/{n['live']['test']['of']} drafts)",
     }
 
 

@@ -5,7 +5,7 @@
 // Runs the mock on the live CFB board (static/data/cfb-all.json) over simulated draft orders; inputs cached in
 // scripts/.cache/mock (delete to refetch).
 import fs from 'fs';
-import { mockDraft, reslotOrder, nflSimOrders, fetchNflOrder, fetchNflNeeds, fetchNflTrades, applyNflTrades, fetchNflRecentR1, TRADE_SHAPE } from './cfb_teams.mjs';
+import { mockDraft, reslotOrder, nflSimOrders, fetchNflOrder, fetchNflNeeds, fetchNflTrades, addCompPicks, applyNflTrades, fetchNflRecentR1, TRADE_SHAPE } from './cfb_teams.mjs';
 const C = 'scripts/.cache/mock/', SEASON = 2026;
 fs.mkdirSync(C, { recursive: true });
 const cached = async (f, fn) => fs.existsSync(C + f) ? JSON.parse(fs.readFileSync(C + f)) : (x => (fs.writeFileSync(C + f, JSON.stringify(x)), x))(await fn());
@@ -19,7 +19,7 @@ const priors = { ...JSON.parse(fs.readFileSync('data/cfb_draft_priors.json')), c
 const N = +(process.argv[2] || 8), mode = process.argv[3] || 'pred', rounds = +(process.argv[4] || 7);
 const orders = nflSimOrders(SEASON), ups = [];
 for (let s = 0; s < N; s++) {
-  const tank = structuredClone(tank0); applyNflTrades(tank.order, tr, tank.teams); tank.recentR1 = r1;
+  const tank = structuredClone(tank0); addCompPicks(tank.order, SEASON + 1, tank.teams); applyNflTrades(tank.order, tr, tank.teams); tank.recentR1 = r1;
   if (orders && s > 0) tank.order = reslotOrder(tank.order, orders[(s * 37) % orders.length]);
   for (const k of mockDraft(rows, tank, rounds, priors, mode))
     if (k.trade?.up) ups.push({ rd: k.round, gap: k.trade.gave[0] - k.pick, cur: k.trade.gave.length, fut: (k.trade.future || []).map(f => f.round) });

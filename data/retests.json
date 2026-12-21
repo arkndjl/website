@@ -5672,6 +5672,74 @@
    "trigger": "one more NFL season of AV on the 2019-23 rows, and the 2014-18 classes once box_lines.json is rebuilt (--wide), for ten folds instead of five",
    "gate": "scripts/research/fv_hscap_dec21/prereg.md, the same four arms",
    "run_hint": "node scripts/cfb_statplus_backtest.mjs && node scripts/cfb_source_backtest.mjs, then the --hsdump runs in scripts/research/fv_hscap_dec21/test.py's docstring"
+  },
+  {
+   "key": "nfl_mock_winter_boards",
+   "t": "NFL mock: what a winter board misses about April (a curve of its own, position, size, underclassmen, depth at the position, recruit grade)",
+   "sp": [
+    "NFL",
+    "CFB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "after": "nfl:draft:2027",
+   "lag": 21,
+   "was": "Dec 21 2026, PFF's last board of December to February against the real pick, 891 players over five drafts, each term beside the live curve and fit leaving one draft out: a winter curve t 1.24, 3 of 5, position t 1.54, 4 of 5, size t 0.05, 2 of 5, underclassmen t -0.20, 3 of 5, depth at the position t -1.14, 1 of 5, recruit grade t 1.22, 4 of 5. None passed",
+   "trigger": "the 2027 draft adds a sixth winter board",
+   "gate": "scripts/research/mock_logic_dec21/prereg.md family W: t by draft >= 2 after Holm over the six, more than half the drafts",
+   "run_hint": "python3 scripts/draft_backtest.py && python3 scripts/research/mock_logic_dec21/winter.py"
+  },
+  {
+   "key": "nfl_mock_pick_terms",
+   "t": "NFL mock: what else a team weighs at the pick (a player who has fallen, a college within 150 miles, the same school lately, need at a premium position or by round, the last good one at a position)",
+   "sp": [
+    "NFL",
+    "CFB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "after": "nfl:draft:2027",
+   "lag": 21,
+   "was": "Dec 21 2026, 544 real picks of rounds 1-3 on the 2020-25 final boards, each term beside the mock's utilities and fit leaving one draft out: a fall past the rank t 1.81, 4 of 6, a local college t 1.99, 5 of 6, the same school t 0.94, 5 of 6, need at a premium position t 1.40, 4 of 6, need by round t 0.15, 4 of 6, the last one at the position t -0.45, 3 of 6. The reach term passed (t 2.59, 5 of 6) and shipped; the local college sat closest behind it",
+   "trigger": "the 2027 draft adds a seventh final board",
+   "gate": "scripts/research/mock_logic_dec21/prereg.md family P: t by draft >= 2 after Holm, more than half the drafts",
+   "run_hint": "python3 scripts/draft_backtest.py && python3 scripts/research/mock_logic_dec21/pick.py P"
+  },
+  {
+   "key": "nfl_mock_from_sims",
+   "t": "NFL mock: round 1 assembled from the simulated drafts (the assignment with the most expected hits) in place of the one run",
+   "sp": [
+    "NFL",
+    "CFB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "after": "nfl:draft:2027",
+   "lag": 21,
+   "was": "Dec 21 2026, final and winter boards 2020-25, players named in round 1 plus players at their real team: 26.8 a draft for the one run and 27.0 for the assignment (t .43), and the assignment missed the slot by more (t 3.82 on the log error). Not shipped",
+   "trigger": "the 2027 draft on both board sets, with the reach term in the simulations",
+   "gate": "scripts/research/mock_logic_dec21/prereg.md family D: better on the total at t >= 2, not worse on either set",
+   "run_hint": "python3 scripts/research/mock_logic_dec21/pick.py D"
+  },
+  {
+   "key": "nfl_mock_reach_size",
+   "t": "NFL mock: the size of the reach term, the quarterback waiver at the top and the noise of the simulated drafts",
+   "sp": [
+    "NFL",
+    "CFB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "after": "nfl:draft:2027",
+   "lag": 21,
+   "was": "Dec 21 2026: shipped at 1.45 (t 3.3 by draft over all seven rounds) with a waiver of 1.5 on final boards and 3 on winter ones (t 2.7 with the reach term over eleven board sets; the winter fit wanted 6). The waiver was fit after the registered tests, so 2027 is its first draft out of sample. The projected compensatory picks are scored on the same draft",
+   "trigger": "the 2027 draft, the first one after the fit",
+   "gate": "the reach term and the waiver both better than none on the 2027 picks, and the pooled refit still at t >= 2; else back to none",
+   "run_hint": "cd scripts/research/mock_logic_dec21 && python3 comp.py && python3 reach.py && python3 qbtop.py && python3 sims.py"
   }
  ]
 }

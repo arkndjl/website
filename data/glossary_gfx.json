@@ -865,64 +865,64 @@
    "t": "best qualified season per player · 2009-10 to 2025-26",
    "rows": [
     [
+     "Nikola Jokić",
+     "2023-24",
+     "DEN",
+     10.7
+    ],
+    [
      "LeBron James",
      "2009-10",
      "CLE",
      10.4
     ],
     [
-     "Nikola Jokić",
-     "2023-24",
-     "DEN",
-     9.9
-    ],
-    [
      "Stephen Curry",
      "2015-16",
      "GSW",
-     9.0
-    ],
-    [
-     "Giannis Antetokounmpo",
-     "2019-20",
-     "MIL",
-     8.7
+     10.0
     ],
     [
      "Shai Gilgeous-Alexander",
      "2025-26",
      "OKC",
-     8.7
+     9.5
+    ],
+    [
+     "Victor Wembanyama",
+     "2025-26",
+     "SAS",
+     9.4
+    ],
+    [
+     "Giannis Antetokounmpo",
+     "2019-20",
+     "MIL",
+     9.3
+    ],
+    [
+     "Chris Paul",
+     "2015-16",
+     "LAC",
+     9.0
+    ],
+    [
+     "Kevin Durant",
+     "2015-16",
+     "OKC",
+     8.6
+    ],
+    [
+     "Kawhi Leonard",
+     "2016-17",
+     "SAS",
+     8.3
     ],
     [
      "Dwyane Wade",
      "2009-10",
      "MIA",
      8.2
-    ],
-    [
-     "Kevin Durant",
-     "2013-14",
-     "OKC",
-     8.2
-    ],
-    [
-     "Russell Westbrook",
-     "2016-17",
-     "OKC",
-     8.1
-    ],
-    [
-     "Kawhi Leonard",
-     "2016-17",
-     "SAS",
-     7.9
-    ],
-    [
-     "Victor Wembanyama",
-     "2025-26",
-     "SAS",
-     7.9
     ]
    ],
    "dec": 1,
@@ -10044,7 +10044,7 @@
   "what": "The mock is drafted many times with noise on every pick, which gives each prospect's range and his odds.",
   "use": "The Range and Sims columns of the mocks, Drafted%, and P(#1) on the lottery tabs.",
   "f": [
-   "NFL: Gumbel noise .4 / .525 / .625 by round · 200 drafts",
+   "NFL: Gumbel noise .8 / 1.03 / 1.01 by round × 0.5, reach × 1.45 · 200 drafts",
    "NBA: a board shock, sd 1.05 / .9 / .4 by days left · 2,000 drafts",
    "lottery: simulated standings × lottery odds"
   ],
@@ -10055,7 +10055,7 @@
    "rows": [
     [
      "mock sims",
-     0.0843,
+     0.0851,
      1
     ],
     [
@@ -10064,7 +10064,7 @@
      0
     ]
    ],
-   "n": "2,325 prospects · t = 1.08, sims better in 2/6 drafts · 80% range covers 88%"
+   "n": "2,325 prospects · t = 0.93, sims better in 3/6 drafts · 80% range covers 81%"
   },
   "viz": {
    "kind": "cal",
@@ -10074,34 +10074,34 @@
    "pct": true,
    "rows": [
     [
-     0.004,
      0.003,
-     1896
+     0.004,
+     1919
     ],
     [
-     0.118,
-     0.068,
-     191
+     0.117,
+     0.083,
+     169
     ],
     [
-     0.355,
-     0.526,
-     78
+     0.359,
+     0.486,
+     72
     ],
     [
-     0.623,
-     0.56,
-     50
+     0.63,
+     0.596,
+     47
     ],
     [
-     0.859,
-     0.88,
-     50
+     0.864,
+     0.765,
+     51
     ],
     [
-     0.99,
-     0.967,
-     60
+     0.991,
+     1.0,
+     67
     ]
    ]
   },
@@ -10182,7 +10182,7 @@
     ]
    ]
   },
-  "foot": "noise by round beat one noise level held out (t = 5.12, 6/6 drafts)",
+  "foot": "a reach marked down past the board: log loss of round and team 4.53 to 4.43 held out (t = 3.15, 6/6 drafts)",
   "x": 1
  },
  "Draft order": {
@@ -11058,7 +11058,7 @@
    "tiles": [
     [
      "price rows",
-     "180,439",
+     "180,533",
      "a game a snapshot"
     ],
     [
@@ -11099,14 +11099,14 @@
      "CBB",
      "Polymarket US",
      "",
-     64722,
+     64771,
      "68% of its rows"
     ],
     [
      "CBB",
      "Novig",
      "",
-     29244,
+     29256,
      "31% of its rows"
     ],
     [
@@ -11120,28 +11120,28 @@
      "CFB",
      "Polymarket US",
      "",
-     17889,
+     17892,
      "42% of its rows"
     ],
     [
      "NBA",
      "Polymarket US",
      "",
-     12072,
+     12091,
      "71% of its rows"
     ],
     [
      "NFL",
      "Polymarket US",
      "",
-     10790,
+     10798,
      "65% of its rows"
     ],
     [
      "NHL",
      "Polymarket US",
      "",
-     8556,
+     8559,
      "96% of its rows"
     ],
     [
@@ -11327,7 +11327,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Dec 21 2026 21:09 UTC",
+   "t": "every feed at the last build · Dec 21 2026 21:16 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -11341,7 +11341,7 @@
     ],
     [
      "median age",
-     "0.6 h",
+     "0.7 h",
      "since its stamp"
     ]
    ]
@@ -11460,7 +11460,7 @@
      "ratings",
      "tennis",
      "",
-     7,
+     8,
      "limit 336 h"
     ],
     [
@@ -24719,7 +24719,7 @@
      1
     ]
    ],
-   "n": "NBA 601 · NHL 914 · CBB 2,592 · NFL 1,557 · soccer 5,193 held pairs"
+   "n": "NBA 656 · NHL 914 · CBB 2,592 · NFL 1,557 · soccer 5,193 held pairs"
   },
   "viz": {
    "kind": "bars",
@@ -24728,7 +24728,7 @@
    "rows": [
     [
      "NBA",
-     0.739
+     0.6198
     ],
     [
      "NHL",
