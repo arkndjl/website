@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-21T22:29:16Z",
+ "asof": "2026-12-21T23:03:43Z",
  "recenter": {
   "week": 1.2
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-21",
-  "ageH": -1.5,
+  "ageH": -0.9,
   "stale": false
  },
  "picks": [],
@@ -301,7 +301,7 @@
    "mk": "total",
    "side": "under",
    "line": 46.5,
-   "price": -131.0,
+   "price": -121.0,
    "edge": 7.6,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -533,22 +533,6 @@
    "tm": 55.5
   },
   {
-   "id": "401874409",
-   "sport": "cfb",
-   "kick": "2026-12-22T18:30:00.000Z",
-   "home": "Miami (OH)",
-   "away": "Delaware",
-   "mk": "spread",
-   "side": "home",
-   "line": -2.5,
-   "price": -114.0,
-   "edge": 5.9,
-   "x": null,
-   "why": "spread market off",
-   "m": 3.4,
-   "tm": 51.6
-  },
-  {
    "id": "401874428",
    "sport": "cfb",
    "kick": "2026-12-30T20:00:00.000Z",
@@ -563,6 +547,22 @@
    "why": "spread market off",
    "m": -2.2,
    "tm": 47.7
+  },
+  {
+   "id": "401874409",
+   "sport": "cfb",
+   "kick": "2026-12-22T18:30:00.000Z",
+   "home": "Miami (OH)",
+   "away": "Delaware",
+   "mk": "spread",
+   "side": "home",
+   "line": -1.5,
+   "price": -109.0,
+   "edge": 4.9,
+   "x": null,
+   "why": "spread market off",
+   "m": 3.4,
+   "tm": 51.6
   },
   {
    "id": "401874418",
@@ -1030,7 +1030,7 @@
    "mk": "total",
    "side": "under",
    "line": 46.5,
-   "price": -131.0,
+   "price": -121.0,
    "edge": 7.6,
    "ev": null,
    "units": 0.0,
@@ -1041,9 +1041,9 @@
   "401874409": {
    "mk": "spread",
    "side": "home",
-   "line": -2.5,
-   "price": -114.0,
-   "edge": 5.9,
+   "line": -1.5,
+   "price": -109.0,
+   "edge": 4.9,
    "ev": null,
    "units": 0.0,
    "home": "Miami (OH)",
@@ -1115,25 +1115,25 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36004,
+  "snapshots": 36009,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 7739,
-    "clvRet": -0.0178,
-    "clvT": -11.96,
-    "clv": 0.87,
-    "beat": 0.432,
-    "still": 0.328
+    "clvRet": -0.0168,
+    "clvT": -11.32,
+    "clv": 0.89,
+    "beat": 0.445,
+    "still": 0.315
    },
    {
     "when": "6-24h",
-    "clvN": 883,
-    "clvRet": -0.0595,
-    "clvT": -26.28,
-    "clv": 0.07,
-    "beat": 0.197,
-    "still": 0.606
+    "clvN": 884,
+    "clvRet": -0.0593,
+    "clvT": -26.22,
+    "clv": 0.08,
+    "beat": 0.201,
+    "still": 0.602
    },
    {
     "when": "1-6h",
@@ -5898,7 +5898,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-21T22:29:16Z",
+ "checked": "2026-12-21T23:03:43Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
