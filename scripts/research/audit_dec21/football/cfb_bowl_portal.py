@@ -64,21 +64,21 @@ for S in range(2017, LAST + 1):
         if not w or w['L'] is None or O.is_cfp(S, g): continue
         ch, ca = (O.changed(hc.get((S, g[k]))) for k in ('h', 'a'))
         if ch is None or ca is None: continue
-        G.append(dict(S=S, id=gid, res=w['res'], m=w['m'] - w.get('opt', 0), L=w['L'], sd=w['sigma'], hc=ca - ch,
+        G.append(dict(yr=S, id=gid, res=w['res'], m=w['m'] - w.get('opt', 0), L=w['L'], sd=w['sigma'], hc=ca - ch,
                       **{f: L[f].get((gid, g['a']), 0) - L[f].get((gid, g['h']), 0) for f in FORMS}))
 # each form's two weights on the bowls before; S is served on known status with the weight of the shipped fit
 W = {'B0': 'fit', 'S': 'fit', 'N': 'N'}
 E = collections.defaultdict(dict); B = collections.defaultdict(dict)
 for S in range(2019, LAST + 1):
-    tr = [g for g in G if g['S'] < S]
+    tr = [g for g in G if g['yr'] < S]
     for f, col in W.items():
         b, _ = O.lstsq([[g[col], g['hc']] for g in tr], [g['res'] - g['m'] for g in tr]); B[f][S] = [round(x, 2) for x in b]
         for g in G:
-            if g['S'] == S: E[g['id']][f] = g['m'] + b[0] * g[f] + b[1] * g['hc']
+            if g['yr'] == S: E[g['id']][f] = g['m'] + b[0] * g[f] + b[1] * g['hc']
 
 
 def cmp(a, b, ys):
-    gs = [g for g in G if g['S'] in ys]
+    gs = [g for g in G if g['yr'] in ys]
     d = [abs(E[g['id']][a] - g['res']) - abs(E[g['id']][b] - g['res']) for g in gs]
     c = [abs(E[g['id']][a] - g['L']) - abs(E[g['id']][b] - g['L']) for g in gs]
     l = [O.nll(g['res'] - E[g['id']][a], g['sd']) - O.nll(g['res'] - E[g['id']][b], g['sd']) for g in gs]

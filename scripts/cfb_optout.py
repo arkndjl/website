@@ -216,7 +216,9 @@ def team_loss(rows, R):
 WIKI_NAME = {'UL Monroe Warhawks': 'Louisiana–Monroe Warhawks', 'Massachusetts Minutemen': 'UMass Minutemen',
              'San José State Spartans': 'San Jose State Spartans', 'Delaware Blue Hens': "Delaware Fightin' Blue Hens",
              'Miami (OH) RedHawks': 'Miami RedHawks', 'App State Mountaineers': 'Appalachian State Mountaineers',
-             "Hawai'i Rainbow Warriors": 'Hawaii Rainbow Warriors', 'Florida International Panthers': 'FIU Panthers'}
+             "Hawai'i Rainbow Warriors": 'Hawaii Rainbow Warriors', 'Florida International Panthers': 'FIU Panthers',
+             'Florida Intl Golden Panthers': 'FIU Panthers', 'UT San Antonio Roadrunners': 'UTSA Roadrunners',
+             'Southern Mississippi Golden Eagles': 'Southern Miss Golden Eagles'}
 
 
 def season_title(S, n):

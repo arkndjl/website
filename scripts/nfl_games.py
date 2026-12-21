@@ -2135,6 +2135,18 @@ def _test(sims=2000):
     assert wk == 2 and not lock & outs and outs and all(strength[t] > 6 for t in outs), (wk, lock, outs)
     two[1]['home_score'] = ''
     assert last_week_flags(two, Y, 5)[1:] == (set(), set()), 'an earlier week not finished sets no flags'
+    # a locked club's healthy quarterback stands at pStart, one a report says will play does not, a club not locked keeps his own chance
+    g_ = globals()
+    keep = g_['qb_depth'], g_['last_week_fit']
+    try:
+        g_['qb_depth'] = lambda last: {t: [(t + '1', t + ' One'), (t + '2', t + ' Two')] for t in DIV_OF}
+        g_['last_week_fit'] = lambda: {'pStart': .3}
+        a, b, c = sorted(DIV_OF)[:3]
+        qi = resolve_qbs([], Y, 18, {('says', b + '1'): True}, locked={a, b})
+        assert [qi[t]['pNow'] for t in (a, b, c)] == [.3, 1, 1] and qi[a]['pRate'] == 1 and qi[a]['alt'][0] == a + '2', (qi[a], qi[b], qi[c])
+    finally:
+        g_['qb_depth'], g_['last_week_fit'] = keep
+    assert 0 < last_week_fit().get('pStart', 0) < 1, 'data/nfl_last_week.json has no pStart'
     print('nfl last week and round ratings ok: locked', sorted(lock), 'out', len(outs))
     # headlines
     for h, want in (('Resting Week 18', 'Out'), ('Sits out practice Wednesday', 'Questionable'), ('Ruled out for Sunday', 'Out'),
