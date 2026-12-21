@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-21",
-"n":328,
+"n":331,
 "count":{
 "watching":3,
 "done":2,
@@ -9,7 +9,7 @@
 "shipped":9,
 "due":13,
 "data":1,
-"waiting":295
+"waiting":298
 },
 "next":[
 "understat_return",
@@ -4332,6 +4332,22 @@
 "state":"waiting"
 },
 {
+"key":"arkpm_within_box_prior",
+"t":"A box prior fit to multi-season RAPM (LightGBM a side, player folds) on pARKPM",
+"sp":[
+"NBA"
+],
+"ar":"value",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 21 2026 (scripts/research/arkpm_within_dec21/): blended, within-team t -4.64, team R2 .6766 (P .50), player RMSE 1.7543; alone, team R2 .5129",
+"trigger":"2026-27 finished, or a fuller box panel (per-100 rates, tracking) for the features",
+"gate":"scripts/research/arkpm_within_dec21/prereg.md",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"cbb_draftday_fr_top",
 "t":"Draft-day FV: one-and-done exits graded 45+",
 "sp":[
@@ -4609,6 +4625,22 @@
 "state":"waiting"
 },
 {
+"key":"arkpm_within_box_adj",
+"t":"OpenRAPM's Box Adj on pARKPM: teammates and opponents on court, possession share and on-off moving credit inside a team",
+"sp":[
+"NBA"
+],
+"ar":"value",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 21 2026 (scripts/research/arkpm_within_dec21/): within-team test t -5.13, but player RMSE 1.1943 to 1.6300 and next-season team net R2 .6765 to .6589 (P(better) .06)",
+"trigger":"2026-27 finished, or box rates and shot zones by lineup from a source the runner can read",
+"gate":"scripts/research/arkpm_within_dec21/prereg.md",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"arkpm_openrapm_layers",
 "t":"OpenRAPM's layered shrink on pARKPM: prior and lineup parts, each split into team mean and within-team deviation, a multiplier each",
 "sp":[
@@ -4746,6 +4778,22 @@
 "was":"Dec 11 2026 (scripts/research/nba_form_dec11/): picked on tune, none passed. NBA f5 tune t -.42, held -.86; NHL g10 tune t -.13 (x20 held -1.50 but worse on tune); CBB f5 tune t 1.17, held .79 (lined held -2.50, not the gate); NFL cover form tune t -.14, held .55.",
 "trigger":"the 2026-27 seasons on file",
 "gate":"picked on tune, tune paired t <= -1.5 and held-out error down at t <= -1.5",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"arkpm_within_layer",
+"t":"The within-team part of a lineup ridge on pARKPM (team mean held, the split inside a team doubled)",
+"sp":[
+"NBA"
+],
+"ar":"value",
+"kind":"deferred",
+"how":"hand",
+"was":"Dec 21 2026 (scripts/research/arkpm_within_dec21/): within-team test t -5.08, next-season team net R2 .6765 to .6932 (P(better) 1.00, 8 of 9 pairs at every size from .5 to 3), player RMSE 1.1943 to 1.3390 (t 9.90) against next season's ARKPM; failed the player gate, waits on Noah's call on the gate",
+"trigger":"Noah's call on letting the team test decide a change that holds team levels, else 2026-27 finished",
+"gate":"scripts/research/arkpm_within_dec21/prereg.md",
 "due":"2027-07-20",
 "est":1,
 "state":"waiting"
