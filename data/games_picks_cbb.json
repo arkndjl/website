@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-21T20:36:24Z",
+ "asof": "2026-12-21T20:40:18Z",
  "recenter": {
   "2026-12-21": 0.43
  },
@@ -1929,13 +1929,29 @@
  },
  "model": {
   "asof": "2026-12-21T17:17:54Z",
-  "ageH": 3.3,
+  "ageH": 3.4,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
+  {
+   "id": "401917677",
+   "sport": "cbb",
+   "kick": "2026-12-21T21:00:00Z",
+   "home": "San Francisco",
+   "away": "Tulsa",
+   "mk": "spread",
+   "side": "away",
+   "line": 3.5,
+   "price": -107.0,
+   "edge": 8.7,
+   "x": 3.5,
+   "why": "no edge at -107",
+   "m": -5.2,
+   "tm": 139.9
+  },
   {
    "id": "401920987",
    "sport": "cbb",
@@ -1961,10 +1977,10 @@
    "mk": "spread",
    "side": "home",
    "line": 27.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 5.4,
    "x": 4.5,
-   "why": "no edge at -116",
+   "why": "no edge at -121",
    "m": 32.9,
    "tm": 140.6
   },
@@ -2105,7 +2121,7 @@
    "mk": "spread",
    "side": "home",
    "line": 22.5,
-   "price": -107.0,
+   "price": -121.0,
    "edge": 2.6,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2175,22 +2191,6 @@
    "why": "edge under 6 (season: late)",
    "m": 37.5,
    "tm": 146.5
-  },
-  {
-   "id": "401917677",
-   "sport": "cbb",
-   "kick": "2026-12-21T21:00:00Z",
-   "home": "San Francisco",
-   "away": "Tulsa",
-   "mk": "spread",
-   "side": "away",
-   "line": -3.5,
-   "price": -121.0,
-   "edge": 1.7,
-   "x": 3.5,
-   "why": "edge under 3.5 (inj: with)",
-   "m": -5.2,
-   "tm": 139.9
   },
   {
    "id": "401921829",
@@ -2402,7 +2402,7 @@
    "mk": "spread",
    "side": "home",
    "line": 25.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 0.9,
    "ev": null,
    "units": 0.0,
@@ -2413,9 +2413,9 @@
   "401917677": {
    "mk": "spread",
    "side": "away",
-   "line": -3.5,
-   "price": -121.0,
-   "edge": 1.7,
+   "line": 3.5,
+   "price": -107.0,
+   "edge": 8.7,
    "ev": null,
    "units": 0.0,
    "home": "San Francisco",
@@ -2450,7 +2450,7 @@
    "mk": "spread",
    "side": "home",
    "line": 27.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 5.4,
    "ev": null,
    "units": 0.0,
@@ -2474,7 +2474,7 @@
    "mk": "spread",
    "side": "home",
    "line": 22.5,
-   "price": -107.0,
+   "price": -121.0,
    "edge": 2.6,
    "ev": null,
    "units": 0.0,
@@ -2847,7 +2847,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 47466,
+  "snapshots": 47473,
   "buckets": [
    {
     "when": "24h+",
@@ -2869,9 +2869,9 @@
    },
    {
     "when": "1-6h",
-    "clvN": 3201,
+    "clvN": 3202,
     "clvRet": -0.0424,
-    "clvT": -42.15,
+    "clvT": -42.16,
     "clv": 0.05,
     "beat": 0.169,
     "still": 0.693
@@ -22535,7 +22535,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-21T20:36:24Z",
+ "checked": "2026-12-21T20:40:18Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
