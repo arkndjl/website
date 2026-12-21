@@ -49,3 +49,24 @@ class strength from the board's top 32, the draft model fit without the class.
   same bands are read for stages 1 to 4 on class-out grades, descriptive.
 - Known limit: the rows hold drafted players only, so a January-ranked player who went undrafted is missing. Read
   the top 64, where few go undrafted.
+
+# Second batch, registered after G1, G2, P1, P2 and H1 were scored (none passed) and before anything below was
+
+The family is now seven tests; Holm runs over all seven.
+
+## P3. The projections tab's WAR prior for skaters on pWAR (retest pctl_nhl_prior_pwar)
+The tab's prior for the rest-of-season WAR rate is a Marcel of WAR with one shrink for forwards, defencemen and goalies.
+The board's pWAR reads next season's rate at r .591 against .541 for the Marcel. Candidate: a skater with a row last season
+takes last season's pWAR a minute as his prior rate; everyone else, and every goalie, keeps the Marcel.
+- pWAR is refit for every scored season without that season's outcomes (coefficients leave the scored season out).
+- Frames: rebuilt from the frozen game lineups (who dressed), the games file (goalie minutes) and each skater's minutes a
+  game that season, since the league's game logs are 7,000 requests. Both arms read the same frames, pools and draws.
+- Loss: mean pinball loss at 20 / 50 / 80% of the full season's WAR, as the tab's fit scores it (location and width a
+  third of the season, chosen on the other seasons), averaged by season. Gate: paired t <= -2 across seasons, the mean of
+  2012-18 and of 2019-26 both lower, forwards and defencemen both not worse, and the tab's own coverage rule passes.
+- Check of the frames: the shipped form on them must reproduce its published coverage within .03.
+
+## B1. Backup watch grade on pWAR (retest backup_grade_nhl_pwar)
+scripts/research/ctx_nov27/nhl/test.py's test B with season n's pWAR a 60 in the Marcel GAR's place, coefficients leaving
+season n + 1 out as in P3 for skaters. Gate: log loss on who passes the starter in ice time a game, paired t by season <= -2,
+two thirds of the seasons, the GAR gap error not worse.
