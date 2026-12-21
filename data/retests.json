@@ -5516,6 +5516,56 @@
    "trigger": "2026-27 finished (the lockbox opens); re-pull 2025-26 from stats.nba.com",
    "gate": "the same candidates and gates as fwd_nba_itg on the 2025-26 to 2026-27 pair, then again with 2026-27 to 2027-28; a pass goes to OVR and the team model through their own gates",
    "run_hint": "scripts/research/nba_itg_dec19/prereg.md"
+  },
+  {
+   "key": "nfl_cons_drafttek",
+   "t": "NFL draft board: DraftTek as an eleventh consensus board",
+   "sp": [
+    "NFL",
+    "CFB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026, final boards 2020-26, the live median rule, PFF + ESPN against PFF + ESPN + DraftTek on every player PFF or ESPN ranks: Spearman with ln pick -0.0059 a draft (t -0.99, 2/7), with NFL weighted AV a season -0.0285 (t -2.07, 1/4, drafts 2020-23). Alone DraftTek ranks the draft below ESPN (.728 against .785) and NFL value below both. 4 to 19 drafted players a draft are on DraftTek alone. Not added",
+   "after": "nfl:draft:2027",
+   "lag": 21,
+   "trigger": "the 2027 draft, scored with DraftTek, PFF and ESPN finals and the live consensus vintages (scripts/data/consensus/cfb)",
+   "gate": "scripts/research/draft_sources_dec21/prereg.md test 1: paired t over drafts >= 2 on ln pick and > -1 on NFL AV",
+   "run_hint": "scripts/research/draft_sources_dec21/pull.sh && python3 scripts/research/draft_sources_dec21/espn_pull.py && python3 scripts/research/draft_sources_dec21/drafttek.py"
+  },
+  {
+   "key": "nfl_cons_board_weights",
+   "t": "NFL draft consensus: board weights earned on past drafts in place of equal weights",
+   "sp": [
+    "NFL",
+    "CFB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026, The Huddle Report's 5-year scores (top 100 boards against the first 100 picks, 2022-26): among 45 boards scored every year a board's score repeats (each year against its mean before r 0.39 to 0.71; mocks 0.19 to 0.42). They score final boards only, four of our ten (PFN, Foster, Yahoo, Tankathon) are not scored, and we hold no past fall board for most of ours, so no weight could be tested. The weekly consensus vintages since Oct 26 2026 keep every board's ranks",
+   "trigger": "two drafts of weekly consensus vintages (scripts/data/consensus/cfb, 2027 and 2028 classes)",
+   "gate": "weights fit on the 2027 class vintages (shrunk toward equal, Huddle 5-year scores as a prior) beat equal weights on the 2028 class: Spearman with ln pick and NFL AV, t >= 2 by month of vintage, worse on neither",
+   "due": "2028-05-15",
+   "est": 1
+  },
+  {
+   "key": "nfl_mock_kalshi",
+   "t": "NFL mock: Kalshi draft markets (top 3, 5, 10, round 1) for the chances near the draft",
+   "sp": [
+    "NFL",
+    "CFB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026, the settled 2026 markets (historical API, daily candles) against a board chance fit on 2020-25 (PFF + ESPN finals, median rule): log loss the eve of the draft, round 1 market 0.2941 against board 0.5595 (t -2.8, 58 players), top 10 0.1602 against 0.2614 (t -2.0), top 5 0.1571 against 0.1528 (t 0.15), top 3 0.1755 against 0.0758 (t 2.33, the board better). The equal blend lost to the market alone on round 1 (t 2.84), which the registered gate required. One draft. Kalshi keeps settled candles, so no forward log is needed",
+   "after": "nfl:draft:2027",
+   "lag": 21,
+   "trigger": "the 2027 draft's settled KXNFLDRAFTTOP-27 markets, scored against the live consensus vintage and the mock's own chances (git history of data/cfb_mock*.json)",
+   "gate": "scripts/research/draft_sources_dec21/prereg.md test 3 on 2026 and 2027 pooled, t by draft",
+   "run_hint": "python3 scripts/research/draft_sources_dec21/kalshi_pull.py && python3 scripts/research/draft_sources_dec21/kalshi.py (set the draft year)"
   }
  ]
 }

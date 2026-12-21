@@ -717,6 +717,12 @@
   still to come to the count the mock aims for (round 1: 6 until about five weeks out, then 5). The Dec 7 who / where tests rerun with
   them (`trades.py --pre` -> trades_pre.json) still failed: a QB taken t .51 to 1.40 (36% of round 1-2 QB picks moved up to against 17%
   of the rest), extra picks 2.14 to 2.38. A new trade test reads `nfl_trade_ups.ups()`, never its own three-day filter.
+- More draft sources (Dec 21, Noah; `scripts/research/draft_sources_dec21/`, `prereg.md` first): nothing ships. DraftTek as an eleventh
+  consensus board lost on 2020-26 finals (ln pick t -.99, NFL AV t -2.07; retest `nfl_cons_drafttek`). The Huddle Report's scores repeat
+  year to year but score only final boards, so equal weights stay until two drafts of weekly vintages exist (`nfl_cons_board_weights`).
+  Kalshi's 2026 round 1 and top 10 markets beat the board chance the eve of the draft (t -2.80, -2.00), top 3 lost, the blend lost to
+  the market alone (retest `nfl_mock_kalshi`; settled candles stay on Kalshi's historical API, so no forward log). Robots bar
+  NFL Mock Draft Database, The Draft Network and Bleacher Report.
 - `node scripts/gfx_terms/render.mjs` fills gfx.js's Hugo tags itself; a new tag in gfx.js needs a line there.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)
