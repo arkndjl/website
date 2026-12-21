@@ -2954,7 +2954,7 @@
     "key": "logs.futures.days",
     "pass": "ge:60"
    },
-   "trigger": "the season's outcomes beside the daily futures board log (scripts/data/snaps/futures/cbb-*.jsonl, from Dec 2 2026: our chance, the consensus and each venue's quote; national title, tournament field, Final Four, conference regular season and tournament)",
+   "trigger": "the season's outcomes beside the daily futures board log (scripts/data/snaps/futures/cbb-*.jsonl, from Dec 2 2026: our chance, the consensus and each venue's quote; national title, tournament field, Final Four, conference regular season and tournament; our regular season title chances logged before Dec 22 2026 count a shared title whole, so that market starts there)",
    "gate": "w in sigmoid(w x logit(sim) + (1 - w) x logit(market)) by market, fit on the first half of the logged days and scored on the second, clustered by team; the blend is called tested at t <= -2 against the market alone. Also each venue against the consensus (scripts/research/futures_blend_dec01/prereg.md). TLS Fantasy's frozen weights are scored once, not refit",
    "run_hint": "python3 scripts/research/futures_blend_dec01/blend.py (add a rows_<sport> reader of the log)"
   },
