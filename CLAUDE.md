@@ -616,6 +616,8 @@
   A school's pitch or a writer's question is no report ("preparing major offer to convince", "Why hasn't ... declared yet": SPEC / NEG).
   `scripts/cfb_mock_missing.py` (cfb-board.yml after the tracker, `--test` in the build gate) lists every draft-eligible top prospect (consensus 100 or FV 55+)
   missing from the mocks with the reason (returning and its report, portal, carried, odds, unexplained) in `data/cfb_mock_missing.json` and the run log.
+  Carried prospects (Noah, Dec 21): a draft-eligible player PFN stopped listing who is still on a consensus board stays in the draft pool
+  (`prosOf()` in fetch_cfb.mjs: Draft%, Ret%, DECT and the three mocks read him; his carried row takes those fields, `CARRY_DRAFT`).
 - Re-sign headlines (Noah, Dec 8, On3's "X, Y re-sign with Gators for 2027 season"): the return search reads "re-sign with" and "re-sign for" and runs on On3 and 247 too, and a
   comma list of players at one school before one return verb counts for each (`shared_verb()` in college_returns.py); a list over two schools still does not.
 - Portal entrants (Noah, Dec 15: "If they entered the portal they're not going to the draft"): an entry in the portal tracker's ledger this cycle is a P report in the
