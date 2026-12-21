@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-21",
-"n":333,
+"n":334,
 "count":{
 "watching":3,
 "done":2,
@@ -9,7 +9,7 @@
 "shipped":10,
 "due":13,
 "data":1,
-"waiting":299
+"waiting":300
 },
 "next":[
 "understat_return",
@@ -2815,6 +2815,22 @@
 "was":"deferred Dec 7 2026: the distribution was fit on PFN-qualified FBS seasons and has no low block (basketball has one). The Dec 7 board's odds sum to 444 FCS players reaching 30+ at the seven fit positions over four cohorts where FCS supplies 4.8% of picks (about 21 of 448), and to 1,331 on the whole board against about 448 (40+ 739 against 285, 60+ 257 against 103)",
 "trigger":"FCS seasons 2022-25 (CFBD has every FCS game from 2022) against the 2023-27 drafts: drafted is the 30 rung, so the bottom of the odds can be scored without NFL seasons",
 "gate":"a low block for cfb in data/fv_dist.json (the share of the fit's above-floor mass an FCS row and an off-board FBS row keep, by grade): held out by draft, log loss on drafted lower with t >= 2, and the board's summed 30+ odds for FCS within a factor of 1.5 of the FCS share of picks",
+"due":"2027-05-31",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cfb_fv_hs_cap",
+"t":"CFB FV: a looser pedigree cap (FV_HS.cap .30), for every row or for a player's first two years on campus",
+"sp":[
+"CFB"
+],
+"ar":"fv",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026 (Bryce Underwood at FV 25 with his pedigree at the cap), PFN seasons 2019-22 by held-out class, fixed arms: cap .45 for years <= 2 gained on AV in all five classes but t 1.61 (Holm 0.2148), no cap for years <= 2 t 1.51, cap .45 for all t 0.64, no cap t 0.6; capital gains t 1.44 to 1.27. The 238 capped rows ran 0.185 AV a season over their grade at .30 and 0.154 at the thin-sample .45, so top recruits are graded a little low, but the gate (t >= 2 after Holm) was missed",
+"trigger":"one more NFL season of AV on the 2019-23 rows, and the 2014-18 classes once box_lines.json is rebuilt (--wide), for ten folds instead of five",
+"gate":"scripts/research/fv_hscap_dec21/prereg.md, the same four arms",
 "due":"2027-05-31",
 "est":0,
 "state":"waiting"
