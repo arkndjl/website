@@ -5997,20 +5997,20 @@
      "/img/nfl/cle.png"
     ],
     [
-     "Dylan Stewart",
-     "EDGE · South Carolina",
-     "PHI",
-     6,
-     "cons 4",
-     "/img/nfl/phi.png"
-    ],
-    [
      "Charlie Becker",
      "WR · Indiana",
      "LAC",
      6,
      "cons 5",
      "/img/nfl/lac.png"
+    ],
+    [
+     "Dylan Stewart",
+     "EDGE · South Carolina",
+     "NO",
+     6,
+     "cons 4",
+     "/img/nfl/no.png"
     ],
     [
      "Drew Mestemaker",
@@ -6023,10 +6023,10 @@
     [
      "CJ Carr",
      "QB · Notre Dame",
-     "NO",
+     "NYJ",
      10,
      "cons 10",
-     "/img/nfl/no.png"
+     "/img/nfl/nyj.png"
     ],
     [
      "Ashton Hampton",
@@ -6037,20 +6037,20 @@
      "/img/nfl/wsh.png"
     ],
     [
-     "Chris Cole",
-     "LB · Georgia",
-     "TB",
-     11,
-     "cons 8",
-     "/img/nfl/tb.png"
-    ],
-    [
      "Jordan Seaton",
      "OL · LSU",
-     "DAL",
+     "BAL",
      11,
      "cons 7",
-     "/img/nfl/dal.png"
+     "/img/nfl/bal.png"
+    ],
+    [
+     "Chris Cole",
+     "LB · Georgia",
+     "PHI",
+     11,
+     "cons 8",
+     "/img/nfl/phi.png"
     ]
    ]
   },
@@ -7127,11 +7127,11 @@
        0.71
       ],
       [
-       3.5,
+       25.3,
        0.63
       ],
       [
-       25.3,
+       3.5,
        0.63
       ],
       [
@@ -7167,11 +7167,11 @@
        -0.09
       ],
       [
-       19.3,
+       22.1,
        -0.11
       ],
       [
-       22.1,
+       19.3,
        -0.11
       ],
       [
@@ -7239,11 +7239,11 @@
        -1.19
       ],
       [
-       4.4,
+       -0.8,
        -1.38
       ],
       [
-       -0.8,
+       4.4,
        -1.38
       ],
       [
@@ -7323,11 +7323,11 @@
        -2.56
       ],
       [
-       16,
+       9.9,
        -2.59
       ],
       [
-       9.9,
+       16,
        -2.59
       ],
       [
@@ -7495,11 +7495,11 @@
        -4.73
       ],
       [
-       -4.3,
+       5.6,
        -4.75
       ],
       [
-       5.6,
+       -4.3,
        -4.75
       ],
       [
@@ -8038,7 +8038,7 @@
      "DT · Tennessee",
      "NYJ",
      62,
-     "pred 11 · conv 5",
+     "pred 10 · conv 5",
      "/img/nfl/nyj.png"
     ],
     [
@@ -8046,7 +8046,7 @@
      "QB · Notre Dame",
      "NYJ",
      57,
-     "pred 7 · conv 11",
+     "pred 5 · conv 20",
      "/img/nfl/nyj.png"
     ],
     [
@@ -8062,7 +8062,7 @@
      "CB · Clemson",
      "NO",
      58,
-     "pred 8 · conv 9",
+     "pred 8 · conv 8",
      "/img/nfl/no.png"
     ],
     [
@@ -8070,7 +8070,7 @@
      "EDGE · South Carolina",
      "WSH",
      57,
-     "pred 5 · conv 31",
+     "pred 7 · conv 29",
      "/img/nfl/wsh.png"
     ],
     [
@@ -8078,7 +8078,7 @@
      "DT · Oklahoma",
      "BAL",
      54,
-     "pred 34 · conv 4",
+     "pred 28 · conv 4",
      "/img/nfl/bal.png"
     ],
     [
@@ -8086,7 +8086,7 @@
      "DT · Texas Tech",
      "NYJ",
      57,
-     "pred 27 · conv 8",
+     "pred 19 · conv 7",
      "/img/nfl/nyj.png"
     ]
    ],
@@ -8150,31 +8150,31 @@
    "rows": [
     [
      "round 1",
-     62
+     72
     ],
     [
      "round 2",
-     53
-    ],
-    [
-     "round 3",
      66
     ],
     [
+     "round 3",
+     62
+    ],
+    [
      "round 4",
-     56
+     50
     ],
     [
      "round 5",
-     41
+     44
     ],
     [
      "round 6",
-     38
+     28
     ],
     [
      "round 7",
-     28
+     38
     ]
    ]
   },
@@ -8254,12 +8254,12 @@
      "/img/nfl/lac.png"
     ],
     [
-     "Atlanta Falcons",
-     "OT",
-     "ATL",
+     "Minnesota Vikings",
+     "QB",
+     "MIN",
      0.84,
      null,
-     "/img/nfl/atl.png"
+     "/img/nfl/min.png"
     ]
    ],
    "dec": 2
@@ -8281,7 +8281,7 @@
    "tiles": [
     [
      "trade-ups",
-     "26",
+     "27",
      "dashed tag"
     ],
     [
@@ -8352,6 +8352,14 @@
      "/img/nfl/cle.png"
     ],
     [
+     "#5 New York Jets",
+     "CJ Carr",
+     "NYJ",
+     1.4489223501623856,
+     "sends #10 + #11",
+     "/img/nfl/nyj.png"
+    ],
+    [
      "#8 Washington Commanders",
      "Ashton Hampton",
      "WSH",
@@ -8360,60 +8368,52 @@
      "/img/nfl/wsh.png"
     ],
     [
-     "#9 Tampa Bay Buccaneers",
-     "Chris Cole",
-     "TB",
-     1.049097065462754,
-     "sends #13 + #45",
-     "/img/nfl/tb.png"
-    ],
-    [
-     "#10 Dallas Cowboys",
-     "Jordan Seaton",
-     "DAL",
-     1.0152899126290706,
-     "sends #17 + #43 + #118 + #208",
-     "/img/nfl/dal.png"
-    ],
-    [
-     "#12 Pittsburgh Steelers",
+     "#12 Minnesota Vikings",
      "Austin Simmons",
-     "PIT",
-     1.0378687802730076,
-     "sends #22 + #54 + #75 + #86",
-     "/img/nfl/pit.png"
+     "MIN",
+     1.0473359753412594,
+     "sends #29 + future",
+     "/img/nfl/min.png"
     ],
     [
-     "#23 Tennessee Titans",
-     "Greg Johnson",
-     "TEN",
-     1.0194244604316545,
-     "sends #29 + #67",
-     "/img/nfl/ten.png"
+     "#26 Buffalo Bills",
+     "KJ Bolden",
+     "BUF",
+     1.0482367247669233,
+     "sends #31 + #95 + #127 + #131",
+     "/img/nfl/buf.png"
     ],
     [
      "#33 Tennessee Titans",
      "Ty Benefield",
      "TEN",
-     1.003691983122363,
-     "sends #35 + #125",
+     1.0052742616033756,
+     "sends #35 + #124",
      "/img/nfl/ten.png"
     ],
     [
-     "#44 New York Giants",
-     "Cam Coleman",
-     "NYG",
-     1.0764478764478764,
-     "sends #52 + #84",
-     "/img/nfl/nyg.png"
+     "#36 Tampa Bay Buccaneers",
+     "Anthonie Knapp",
+     "TB",
+     1.016441573693482,
+     "sends #45 + #77",
+     "/img/nfl/tb.png"
     ],
     [
-     "#48 Cincinnati Bengals",
-     "Trevor Goosby",
-     "CIN",
-     1.0889084507042253,
-     "sends #56 + #88",
-     "/img/nfl/cin.png"
+     "#41 New England Patriots",
+     "Sammy Omosigho",
+     "NE",
+     1.0997906489881366,
+     "sends #48 + #80",
+     "/img/nfl/ne.png"
+    ],
+    [
+     "#42 New York Giants",
+     "A'Mauri Washington",
+     "NYG",
+     1.035379061371841,
+     "sends #52 + #84 + #180",
+     "/img/nfl/nyg.png"
     ]
    ],
    "dec": 2
@@ -9786,11 +9786,43 @@
    "dec": 1,
    "rows": [
     [
+     "Darren Agu",
+     "EDGE · New Mexico",
+     "BUF",
+     3.8,
+     "no EDGE drafted",
+     "/img/nfl/buf.png"
+    ],
+    [
+     "Jacob Ponton",
+     "OL · Texas Tech",
+     "WSH",
+     3.9,
+     "no OL drafted",
+     "/img/nfl/wsh.png"
+    ],
+    [
+     "Tony Diaz",
+     "WR · Iowa",
+     "NYG",
+     3.8,
+     "no WR drafted",
+     "/img/nfl/nyg.png"
+    ],
+    [
+     "Umari Hatcher",
+     "WR · Syracuse",
+     "BUF",
+     6.1,
+     "136 miles from campus, 1 WR drafted",
+     "/img/nfl/buf.png"
+    ],
+    [
      "Cayden Lee",
      "WR · Missouri",
      "KC",
-     5.0,
-     "116 miles from campus, 2 WR drafted",
+     6.1,
+     "116 miles from campus, 1 WR drafted",
      "/img/nfl/kc.png"
     ],
     [
@@ -9804,18 +9836,18 @@
     [
      "Lee Beebe Jr.",
      "RB · Indiana",
-     "IND",
-     6.7,
-     "45 miles from campus, no RB drafted",
-     "/img/nfl/ind.png"
+     "CIN",
+     5.5,
+     "108 miles from campus, 1 RB drafted",
+     "/img/nfl/cin.png"
     ],
     [
      "Ethan Davis",
      "TE · Tennessee",
-     "JAX",
+     "SF",
      3.4,
      "no TE drafted",
-     "/img/nfl/jax.png"
+     "/img/nfl/sf.png"
     ],
     [
      "Waymond Jordan",
@@ -9826,44 +9858,12 @@
      "/img/nfl/lar.png"
     ],
     [
-     "Jordan Norman",
-     "EDGE · Tennessee",
-     "DAL",
-     3.8,
-     "no EDGE drafted",
-     "/img/nfl/dal.png"
-    ],
-    [
-     "Keyjuan Brown",
-     "RB · Louisville",
-     "CIN",
-     5.5,
-     "91 miles from campus, 1 RB drafted",
-     "/img/nfl/cin.png"
-    ],
-    [
-     "Antwan Raymond",
-     "RB · Rutgers",
-     "NYJ",
-     6.4,
-     "29 miles from campus, no RB drafted",
-     "/img/nfl/nyj.png"
-    ],
-    [
-     "Elijah Pritchett",
-     "OL · Nebraska",
-     "WSH",
-     3.9,
-     "no OL drafted",
-     "/img/nfl/wsh.png"
-    ],
-    [
-     "Tayon Holloway",
-     "CB · Louisville",
-     "IND",
-     6.9,
-     "110 miles from campus, no CB drafted",
-     "/img/nfl/ind.png"
+     "Joshua Acord",
+     "TE · Southern Utah",
+     "JAX",
+     3.5,
+     "no TE drafted",
+     "/img/nfl/jax.png"
     ]
    ]
   },
@@ -9884,12 +9884,12 @@
    "tiles": [
     [
      "reach chips",
-     "36",
+     "38",
      "taken later"
     ],
     [
      "value chips",
-     "20",
+     "17",
      "taken earlier"
     ],
     [
@@ -9906,7 +9906,7 @@
    "rows": [
     [
      "R1 reach",
-     14
+     13
     ],
     [
      "R1 value",
@@ -9922,7 +9922,7 @@
     ],
     [
      "R3 reach",
-     8
+     9
     ],
     [
      "R3 value",
@@ -9930,11 +9930,11 @@
     ],
     [
      "R4 reach",
-     6
+     8
     ],
     [
      "R4 value",
-     -2
+     -1
     ],
     [
      "R5 value",
@@ -9942,11 +9942,11 @@
     ],
     [
      "R6 value",
-     -4
+     -1
     ],
     [
      "R7 value",
-     -1
+     -2
     ]
    ]
   },
@@ -9954,84 +9954,84 @@
    "t": "widest gaps between the two mocks · picks apart",
    "rows": [
     [
-     "Jacob Ponton",
-     "OL · Texas Tech",
-     "MIA",
-     172,
-     "value · #212, other mock #40",
-     "/img/nfl/mia.png"
-    ],
-    [
-     "Xavier Lewis",
-     "DT · North Carolina",
-     "NYG",
-     164,
-     "value · #187, other mock #23",
-     "/img/nfl/nyg.png"
+     "Santana Hopper",
+     "DT · Colorado",
+     "PIT",
+     175,
+     "value · #193, other mock #18",
+     "/img/nfl/pit.png"
     ],
     [
      "Jordan Seaton",
      "OL · LSU",
-     "DAL",
-     161,
-     "reach · #10, other mock #171",
-     "/img/nfl/dal.png"
+     "BAL",
+     170,
+     "reach · #9, other mock #179",
+     "/img/nfl/bal.png"
     ],
     [
-     "Santana Hopper",
-     "DT · Colorado",
-     "LAR",
-     160,
-     "value · #178, other mock #18",
-     "/img/nfl/lar.png"
+     "Xavier Lewis",
+     "DT · North Carolina",
+     "DET",
+     170,
+     "value · #194, other mock #24",
+     "/img/nfl/det.png"
     ],
     [
      "Deuce Alexander",
      "WR · Ole Miss",
-     "CHI",
-     140,
-     "reach · #61, other mock #201",
-     "/img/nfl/chi.png"
+     "DEN",
+     142,
+     "reach · #62, other mock #204",
+     "/img/nfl/den.png"
+    ],
+    [
+     "Brauntae Johnson",
+     "S · Notre Dame",
+     "SF",
+     142,
+     "reach · #64, other mock #206",
+     "/img/nfl/sf.png"
     ],
     [
      "Kelley Jones",
      "CB · Mississippi State",
      "DET",
-     135,
-     "reach · #26, other mock #161",
+     140,
+     "reach · #31, other mock #171",
      "/img/nfl/det.png"
-    ],
-    [
-     "Amare Ferrell",
-     "S · Indiana",
-     "NO",
-     135,
-     "value · #162, other mock #27",
-     "/img/nfl/no.png"
-    ],
-    [
-     "Junior Sherrill",
-     "WR · Vanderbilt",
-     "DEN",
-     129,
-     "reach · #62, other mock #191",
-     "/img/nfl/den.png"
     ],
     [
      "Bryce Hawthorne",
      "DT · Iowa",
-     "NE",
-     128,
-     "value · #157, other mock #29",
-     "/img/nfl/ne.png"
+     "LV",
+     134,
+     "value · #165, other mock #31",
+     "/img/nfl/lv.png"
+    ],
+    [
+     "Junior Sherrill",
+     "WR · Vanderbilt",
+     "ARI",
+     130,
+     "reach · #70, other mock #200",
+     "/img/nfl/ari.png"
     ],
     [
      "Reed Harris",
      "WR · Arizona State",
-     "MIN",
-     127,
-     "reach · #28, other mock #155",
-     "/img/nfl/min.png"
+     "LV",
+     126,
+     "reach · #29, other mock #155",
+     "/img/nfl/lv.png"
+    ],
+    [
+     "Amare Ferrell",
+     "S · Indiana",
+     "HOU",
+     122,
+     "value · #149, other mock #27",
+     "/img/nfl/hou.png"
     ]
    ],
    "dec": 0
@@ -10114,71 +10114,71 @@
      "Jeremiah Smith",
      "WR · Ohio State",
      "",
-     40,
-     "range 1-5"
+     46,
+     "range 1-7"
     ],
     [
      "Leonard Moore",
      "CB · Notre Dame",
      "",
      14,
-     "range 1-8"
+     "range 1-9"
     ],
     [
      "Drew Mestemaker",
      "QB · Oklahoma State",
      "",
      12,
-     "range 1-39"
+     "range 1-32"
     ],
     [
      "Colin Simmons",
      "EDGE · Texas",
      "",
-     10,
-     "range 2-15"
+     8,
+     "range 2-13"
     ],
     [
      "CJ Carr",
      "QB · Notre Dame",
      "",
-     8,
-     "range 2-61"
-    ],
-    [
-     "Austin Simmons",
-     "QB · Missouri",
-     "",
-     4,
-     "range 4-97"
+     6,
+     "range 3-59"
     ],
     [
      "Dylan Stewart",
      "EDGE · South Carolina",
      "",
      4,
-     "range 3-17"
-    ],
-    [
-     "Ashton Hampton",
-     "CB · Clemson",
-     "",
-     2,
-     "range 4-36"
-    ],
-    [
-     "Chris Cole",
-     "LB · Georgia",
-     "",
-     2,
-     "range 4-30"
+     "range 3-19"
     ],
     [
      "Charlie Becker",
      "WR · Indiana",
      "",
+     3,
+     "range 3-24"
+    ],
+    [
+     "Darian Mensah",
+     "QB · Miami",
+     "",
+     3,
+     "range 8-123"
+    ],
+    [
+     "Austin Simmons",
+     "QB · Missouri",
+     "",
+     2,
+     "range 4-75"
+    ],
+    [
+     "Ashton Hampton",
+     "CB · Clemson",
+     "",
      1,
-     "range 3-25"
+     "range 4-37"
     ]
    ]
   },
@@ -11058,7 +11058,7 @@
    "tiles": [
     [
      "price rows",
-     "180,372",
+     "180,439",
      "a game a snapshot"
     ],
     [
@@ -11099,14 +11099,14 @@
      "CBB",
      "Polymarket US",
      "",
-     64679,
+     64722,
      "68% of its rows"
     ],
     [
      "CBB",
      "Novig",
      "",
-     29237,
+     29244,
      "31% of its rows"
     ],
     [
@@ -11120,28 +11120,28 @@
      "CFB",
      "Polymarket US",
      "",
-     17886,
+     17889,
      "42% of its rows"
     ],
     [
      "NBA",
      "Polymarket US",
      "",
-     12063,
+     12072,
      "71% of its rows"
     ],
     [
      "NFL",
      "Polymarket US",
      "",
-     10787,
+     10790,
      "65% of its rows"
     ],
     [
      "NHL",
      "Polymarket US",
      "",
-     8554,
+     8556,
      "96% of its rows"
     ],
     [
@@ -11327,7 +11327,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Dec 21 2026 20:55 UTC",
+   "t": "every feed at the last build · Dec 21 2026 21:06 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -11341,7 +11341,7 @@
     ],
     [
      "median age",
-     "0.4 h",
+     "0.6 h",
      "since its stamp"
     ]
    ]
@@ -11453,7 +11453,7 @@
      "units",
      "NFL",
      "",
-     10,
+     11,
      "limit 36 h"
     ],
     [
@@ -21295,7 +21295,7 @@
      "Tobi Osunsanmi",
      "EDGE · #123",
      "Indiana",
-     80.7,
+     80.5,
      null,
      "/img/cfb/logos/84.png"
     ],
@@ -21303,7 +21303,7 @@
      "John Henry Daley",
      "EDGE · #124",
      "Michigan",
-     80.1,
+     80.0,
      null,
      "/img/cfb/logos/130.png"
     ],
@@ -21311,7 +21311,7 @@
      "Howard Sampson",
      "OL · #121",
      "Texas Tech",
-     79.3,
+     79.2,
      null,
      "/img/cfb/logos/2641.png"
     ],
@@ -21319,7 +21319,7 @@
      "Jacarrius Peak",
      "OL · #115",
      "South Carolina",
-     78.7,
+     78.5,
      null,
      "/img/cfb/logos/2579.png"
     ],
@@ -21343,7 +21343,7 @@
      "Ryan Wingo",
      "WR · #107",
      "Texas",
-     75.2,
+     75.1,
      null,
      "/img/cfb/logos/251.png"
     ],
@@ -21351,17 +21351,17 @@
      "Jide Abasiri",
      "DL · #103",
      "USC",
-     74.7,
+     74.5,
      null,
      "/img/cfb/logos/30.png"
     ],
     [
-     "Jordan Faison",
-     "WR · #105",
-     "Notre Dame",
-     73.1,
+     "Zach Lutmer",
+     "S · #113",
+     "Iowa",
+     73.8,
      null,
-     "/img/cfb/logos/87.png"
+     "/img/cfb/logos/2294.png"
     ]
    ],
    "dec": 1,
@@ -21472,14 +21472,6 @@
    "t": "highest Ret% in the CFB consensus top 100",
    "rows": [
     [
-     "Carter Smith",
-     "OL · #58",
-     "Indiana",
-     98.0,
-     null,
-     "/img/cfb/logos/84.png"
-    ],
-    [
      "Dante Moore",
      "QB · #39",
      "Oregon",
@@ -21515,7 +21507,7 @@
      "Rasheem Biles",
      "LB · #91",
      "Texas",
-     68.8,
+     68.9,
      null,
      "/img/cfb/logos/251.png"
     ],
@@ -21531,7 +21523,7 @@
      "Jyaire Hill",
      "CB · #89",
      "Michigan",
-     61.4,
+     61.5,
      null,
      "/img/cfb/logos/130.png"
     ],
@@ -21539,7 +21531,7 @@
      "Junior Sherrill",
      "WR · #69",
      "Vanderbilt",
-     48.9,
+     49.0,
      null,
      "/img/cfb/logos/238.png"
     ],
@@ -21547,9 +21539,17 @@
      "Ty Benefield",
      "S · #38",
      "LSU",
-     46.5,
+     46.2,
      null,
      "/img/cfb/logos/99.png"
+    ],
+    [
+     "Matayo Uiagalelei",
+     "EDGE · #66",
+     "Oregon",
+     44.0,
+     null,
+     "/img/cfb/logos/2483.png"
     ]
    ],
    "dec": 1,
@@ -21870,7 +21870,7 @@
      "Aidan Chiles",
      "QB",
      "Northwestern",
-     6.5,
+     6.51,
      "College",
      "/img/cfb/logos/77.png"
     ],
@@ -22070,7 +22070,7 @@
      "Andrew Zock",
      "EDGE · Jr",
      "Toledo",
-     13.4,
+     13.7,
      null,
      "/img/cfb/logos/2649.png"
     ],
@@ -22766,14 +22766,14 @@
      "SEC",
      "ALA",
      1898,
-     "xW 8.5",
+     "xW 8.4",
      "/img/cfb/logos/333.png"
     ],
     [
      "Oregon",
      "Big Ten",
      "ORE",
-     1881,
+     1880,
      "xW 9.0",
      "/img/cfb/logos/2483.png"
     ],
@@ -22789,7 +22789,7 @@
      "Miami",
      "ACC",
      "MIA",
-     1842,
+     1841,
      "xW 9.0",
      "/img/cfb/logos/2390.png"
     ],
@@ -22821,17 +22821,17 @@
      "Tennessee",
      "SEC",
      "TENN",
-     1799,
+     1798,
      "xW 6.8",
      "/img/cfb/logos/2633.png"
     ],
     [
-     "Oklahoma",
+     "Auburn",
      "SEC",
-     "OU",
-     1798,
-     "xW 6.8",
-     "/img/cfb/logos/201.png"
+     "AUB",
+     1788,
+     "xW 6.6",
+     "/img/cfb/logos/2.png"
     ]
    ],
    "dec": 0
