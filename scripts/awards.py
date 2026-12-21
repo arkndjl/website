@@ -958,7 +958,8 @@ def cfb(fit, rng):
     import awards_football as F
     M = jload(os.path.join(ROOT, 'data', 'cfb_model.json'), {})
     if not M.get('sim'): return None
-    S = int(str(M.get('asof', dt.date.today().isoformat()))[:4])
+    import season as SEAS
+    S = SEAS.season_at('cfb', M.get('asof'))
     for a in ('bilet', 'butkus'):                      # Nov 23 2026: the v2 retries (+ p5, ap_end, prev_top5) that passed
         if fit.get(a + '2', {}).get('test', {}).get('pass'): fit[a] = dict(fit[a + '2'], label=fit[a]['label'])
     keys = [a for a in ['heisman'] + list(F.CFB_AWARDS) if fit.get(a, {}).get('test', {}).get('pass')]

@@ -469,7 +469,8 @@ def cfb():
     d = cfb_all.read_cfb_all(os.path.join(SD, 'cfb-all.json'))
     c = d['cols']
     fr = [dict(zip(c, r)) for r in d['rows']]
-    yr = int(d['asof'][:4]) if d.get('asof') else dt.date.today().year
+    import season as SEAS
+    yr = SEAS.season_at('cfb', d.get('asof'))      # not the stamp's year: a January board is still last fall's class
     # the high school class of this season from 247's composite (scripts/cfb_recruit_247.json), joined by name key; a
     # name also in an earlier class is left out (two players, or a reclass), as are redshirts. Board rows in their
     # first year of eligibility with no composite row (walk-ons, unranked FCS signees) join without a recruiting rank.

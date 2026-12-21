@@ -327,14 +327,22 @@ def _test():
         "YEARS = {'cfb': (2012, 2030), 'cbb': (2010, 2030)}\n"
     b = {'file': 'z.py', 'rx': r'^SEASON = (\d{4})'}
     assert apply_bump('SEASON = 2027\nX = 2027\n', b, 2028) == 'SEASON = 2028\nX = 2027\n'
-    # every bump pattern matches its file today, and no constant is ahead of the calendar
+    # every bump pattern matches its file today, and no constant is behind the calendar, except one whose own step is
+    # due and not yet done: the workflow runs this test before the roll, so on the step's day it would stop the roll
     today = S.today()
+    done = load_state().get('done', {})
+    due = {(sp, st['key']) for sp, st in step_rows(today) if st['do'] == 'bump' and st['id'] not in done
+           and st['on'] <= today.isoformat()}
     for sport, c in S.load().items():
         for b in c.get('bumps', []):
             have = read_have(open(os.path.join(ROOT, b['file'])).read(), b)
             assert have is not None, f'{sport}: {b["file"]} {b["rx"]} not found'
             w = want_of(sport, b, today)
-            assert have >= w, f'{sport}: {b["file"]} {have} behind the calendar {w} today'
+            if have < w and not b.get('auto', 1) and b['key'] not in {st.get('key') for sp, st in step_rows(today) if sp == sport and st['do'] == 'bump'}:
+                # a constant moved by hand has an alert step (its open issue is the reminder); it never stops the others
+                print(f'hand step waiting, {sport}: {b["file"]} {have} behind the calendar {w}')
+                continue
+            assert have >= w or (sport, b['key']) in due, f'{sport}: {b["file"]} {have} behind the calendar {w} today'
     # rehearsal on a copy of the repo files: every auto step on its date applies and compiles; nothing in ROOT changes
     with tempfile.TemporaryDirectory() as tmp:
         files = {b['file'] for c in S.load().values() for b in c.get('bumps', [])}

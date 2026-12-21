@@ -1318,6 +1318,9 @@ def soc_matches(lg, fid, S):
     S = D.current_season() if not cal else datetime.date.today().year
     sea = str(S) if cal else f'{S - 1}%2F{S}'
     d = D.fm_league(fid, sea)
+    if cal and S == datetime.date.today().year and not any((m.get('status') or {}).get('finished') for m in ((d or {}).get('fixtures') or {}).get('allMatches') or []):
+        S -= 1            # January to the opener: a calendar-year league keeps the season it last played
+        d = D.fm_league(fid, str(S))
     if not d:
         return S, []
     ms = [{'id': m['id'], 'status': {'utcTime': (m.get('status') or {}).get('utcTime'), 'scoreStr': (m.get('status') or {}).get('scoreStr')},
