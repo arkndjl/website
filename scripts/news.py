@@ -755,7 +755,7 @@ def declarations(since, d=None):
     d = d if d is not None else load('data/cfb_declare_track.json') or {}
     out = []
     for p in d.get('players') or []:
-        if not p.get('d') or p['d'] < since or p['st'] not in ('D', 'R'): continue      # a portal entry (P) is posted by portal()
+        if not p.get('d') or p['d'] < since or p['st'] not in ('D', 'R') or p.get('held'): continue      # a portal entry (P) is posted by portal()
         w = portal_w(p.get('fv'), None) - (6 if p['st'] == 'R' else 0)
         tail = ''.join(' · %s' % x for x in [p.get('pos'), 'FV %s' % num(p['fv']) if p.get('fv') is not None else None] if x)
         fr = ' (%s)' % p['team'] if p.get('team') else ''
