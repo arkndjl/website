@@ -44,3 +44,16 @@ week of the regular season, and the model prices them at full strength until the
   held-out results, too few to read a term of this size against a 13 point game.
 - Gate: t <= -2 held, the same sign on tune, and the absolute error against the result no worse held out.
 - Recorded beside it, no gate: how often a locked club's usual quarterback starts that week.
+
+## C. NFL last week: the usual quarterback of a club whose seed is fixed (added after B was read, before C was scored)
+
+B's side count says the usual starter began 23% of a locked club's last games, and the live board gives him 100% until a
+report or a headline says otherwise (`resolve_qbs`, `pNow`).
+
+- Rows: last week's games 2017 to 2025 with a locked club whose usual quarterback (most starts before the week) is not
+  listed out or doubtful on that week's report. Family of one, reported apart from A and B.
+- Forms: the usual starter at 1, against the usual starter at the share of locked clubs' usual starters who began the last
+  week in the seasons before (two pseudo starts at one half) with the next man for the rest. The next man is the one who
+  started when the usual starter sat, else the club's quarterback with the next most plays.
+- Primary: distance of the margin to the closing line, every season from 2017 walked forward (the club count is too small to
+  split), t over games. Gate: t <= -2, a majority of seasons better, and the error against the result no worse.
