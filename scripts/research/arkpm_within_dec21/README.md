@@ -41,3 +41,19 @@ into the new one. It is OpenRAPM's within-team multiplier above one found again 
 (1.32 offense, 2.06 defense before its factors). Shipping it means letting the team test overrule the player test for a
 change that keeps team levels fixed, which is a change to the house gate. Retests `arkpm_within_box_adj`,
 `arkpm_within_box_prior`; the within layer waits on Noah's call (`arkpm_within_layer`).
+
+## Shipped on Noah's call (Dec 21 2026, x2)
+
+Noah chose to ship the layer at the tested size. `scripts/nba_within.py` fits the ridge for every season from 2013-14 on
+(180-day half-life, penalty 15,000, the prior being pARKPM before the layer and before aging), takes out the season team's
+minutes-weighted mean and doubles it into `data/nba_within.json`; `within()` in nba_xpm.py adds it to the sides (`sw` on a
+row, `sxn` includes it). nba-xpm.yml refits the season in progress each run after the lineups step. On the live files after
+`nba_pxpm_aging.py` and `nba_xpm.py --shrink`: next-season team net R2 .6755 to .6928, player RMSE 1.1945 to 1.3488.
+
+Downstream the same day. The aging curve was refit on the layered `sxn`. The backup watch's NBA grade line refit
+(data/backup_age.json: slope .739 to .620, the age term still 0, its held-out t 2.43 to 1.37). OVR on the layered pARKPM
+lost its own gate (`ovr_refit.py` here against pxpm_before.json.gz: next-season value r .811 to .791, t -6.96; team R2 .614 to
+.592, t -2.38; rate error t 6.15), since its target is next season's team-adjusted box ARKPM, so OVR reads pARKPM before the
+layer (`nba_nolayer()` in ovr.py, and the OVR research rows the same); its weights were not refit (the pre-layer rerun,
+ovr_refit.json, sits level with the weights in use). The research priors in arkpm_rapm_dec18 read the sides less `sw`, so
+the tests here replay as they ran. Retests `arkpm_within_layer_confirm`, `ovr_nba_within_layer`.

@@ -794,7 +794,12 @@
   draw takes the team adjustment off pARKPM before adding it back (`tad_` in awards.py). pARKPM's aging curve (Dec 18, Noah) is fit on its own
   next-season miss (`scripts/nba_pxpm_aging.py` -> data/nba_pxpm_aging.json, `pxpm_age()`, `sxn` = pARKPM before aging; rerun it and
   `nba_xpm.py --shrink` after any pARKPM change), not the delta method, which ran .14 high at 31-33 and .30 at 34+ (t -3.06, team R2 .675
-  to .677; `scripts/research/arkpm_aging_dec18/`). nba_games.aging_curve stays for the game model and the contract years. EPM's method read from its public page (Dec 18, `scripts/research/arkpm_epm_dec18/`): stat-by-stat skills under a plus-minus formula failed as a pARKPM term (player t -1.17, team R2 .6765 to .6730; retest `arkpm_epm_skills`); its decayed RAPM, built on ESPN stints with pARKPM as the prior (`arkpm_rapm_dec18/`), failed too (team R2 .6765 to .6711, live picked in every player fold; retest `arkpm_rapm_prior`). The DPOY voter model missed its gate on the new
+  to .677; `scripts/research/arkpm_aging_dec18/`). nba_games.aging_curve stays for the game model and the contract years. pARKPM's lineup layer (Noah's call, Dec 21): a ridge on
+  ESPN stints over three seasons (180-day half-life, penalty 15,000, prior = pARKPM before the layer and aging), the season team's
+  minutes mean taken out, x2, added to the sides (`scripts/nba_within.py` -> data/nba_within.json, `within()` / `sw` in nba_xpm.py,
+  nba-xpm.yml refits the season in progress after the lineups step; team net R2 .6765 to .6932, player RMSE 1.19 to 1.34, the
+  player gate lost on his call; `scripts/research/arkpm_within_dec21/`). OVR reads pARKPM before the layer (`nba_nolayer()` in
+  ovr.py: on the layered number its value r fell .811 to .791, t -6.96); a research prior that reads pARKPM takes `sw` off. EPM's method read from its public page (Dec 18, `scripts/research/arkpm_epm_dec18/`): stat-by-stat skills under a plus-minus formula failed as a pARKPM term (player t -1.17, team R2 .6765 to .6730; retest `arkpm_epm_skills`); its decayed RAPM, built on ESPN stints with pARKPM as the prior (`arkpm_rapm_dec18/`), failed too (team R2 .6765 to .6711, live picked in every player fold; retest `arkpm_rapm_prior`). The DPOY voter model missed its gate on the new
   D-ARKPM (gain over D-ARKPM alone .72 to .44, t 1.45) and stays up on the refit weights on Noah's call (Nov 30; `CALL` in awards_research.py,
   retest `awards_dpoy_after_dxpm`). Soccer GAR a 90 against market value, on-pitch xGD, G+A and npxG+xA a 90:
   `scripts/soccer_public_research.py` -> `data/soccer_public_research.json` (rerun by hand after a season). NHL WAR against points and goals a 60:

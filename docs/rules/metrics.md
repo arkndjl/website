@@ -26,7 +26,8 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
 ## Basketball
 
 - **NBA ARKPM** = rARKPM (same thing): team-adjusted, the #1 descriptive metric. **pARKPM** = 3-season weighted, 200-minute
-  shrink to role mean plus aging (predictive). **VORA** = value over replacement on team-adjusted rARKPM.
+  shrink to role mean plus aging plus the lineup layer (predictive; Noah, Dec 21: `scripts/nba_within.py`, a stint ridge's
+  split inside each team, x2, `sw` on a row; OVR reads pARKPM before the layer). **VORA** = value over replacement on team-adjusted rARKPM.
   **ARC** (.25) is a game-model input only.
 - **CBB ARKPM** = rARKPM: BPM + team mean (GBPM - BPM), per side. **CBB pARKPM**: predictive; the box form stays in FV
   and the game prior. **xARKPM**: next-season projection. **CBB VORA** (was WAR) =

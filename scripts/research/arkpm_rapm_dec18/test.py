@@ -51,8 +51,8 @@ def name_map(S, nm):
 def prior(n, pid):
     p = R.S[n]['p'].get(pid) if pid else None
     if not p or p.get('soxpm') is None or p.get('sxn') is None: return None
-    ag = p['sxpm'] - p['sxn']
-    return p['soxpm'] - .75 * ag, p['sdxpm'] - .25 * ag
+    ag = p['sxpm'] - p['sxn']; sw = p.get('sw') or (0, 0)        # before the lineup layer shipped Dec 21 (scripts/nba_within.py)
+    return p['soxpm'] - sw[0] - .75 * ag, p['sdxpm'] - sw[1] - .25 * ag
 
 
 def fit(n, SR):
@@ -106,7 +106,10 @@ def build():
     return DEV, CTL, INFO, cov
 
 
-def live(n): return {pid: (p['soxpm'], p['sdxpm']) for pid, p in R.S[n]['p'].items() if p.get('soxpm') is not None}
+def live(n):
+    """pARKPM's sides as tested here: before the lineup layer (`sw`) that shipped on Dec 21 2026"""
+    return {pid: (p['soxpm'] - (p.get('sw') or (0, 0))[0], p['sdxpm'] - (p.get('sw') or (0, 0))[1])
+            for pid, p in R.S[n]['p'].items() if p.get('soxpm') is not None}
 
 
 def tot(v): return {pid: a + b for pid, (a, b) in v.items()}

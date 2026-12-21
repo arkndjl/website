@@ -163,6 +163,16 @@ def nba_pos(p):
     return 'C' if p == 'C' else 'G' if p in ('PG', 'SG', 'G') else 'F'
 
 
+def nba_nolayer(p):
+    """pARKPM, its offense and its defense before the lineup layer (`sw`, scripts/nba_within.py): OVR reads these. On the
+    layered pARKPM OVR's own gate fell (next-season value r .811 to .791, t -6.96; team R2 .614 to .592, t -2.38;
+    scripts/research/arkpm_within_dec21/ovr_refit.json), so OVR stays on the number its weights were fit on."""
+    w = p.get('sw') or (0, 0)
+    if p.get('sxpm') is None: return None, p.get('soxpm'), p.get('sdxpm')
+    return round(p['sxpm'] - w[0] - w[1], 2), (None if p.get('soxpm') is None else round(p['soxpm'] - w[0], 2)), \
+        (None if p.get('sdxpm') is None else round(p['sdxpm'] - w[1], 2))
+
+
 def nba_rows(season, F):
     """research-shaped rows for one season file: P sxpm, D txpm, n mp, car = minutes before this season"""
     car, cg, cp = {}, {}, {}
@@ -176,8 +186,9 @@ def nba_rows(season, F):
     out = []
     for p in jload(F[season], {}).get('players', []):
         if p.get('xpm') is None or p.get('pr') or p.get('sxpm') is None: continue
-        out.append({'p': p, 'id': p['id'], 'P': p['sxpm'], 'D': p.get('txpm', p.get('xpm')), 'n': p['mp'], 'car': car.get(p['id'], 0),
-                    'age': p.get('age'), 'pos': nba_pos(p.get('pos')), 'Po': p.get('soxpm'), 'Pd': p.get('sdxpm'), 'gp': p.get('g'),
+        P, Po, Pd = nba_nolayer(p)
+        out.append({'p': p, 'id': p['id'], 'P': P, 'D': p.get('txpm', p.get('xpm')), 'n': p['mp'], 'car': car.get(p['id'], 0),
+                    'age': p.get('age'), 'pos': nba_pos(p.get('pos')), 'Po': Po, 'Pd': Pd, 'gp': p.get('g'),
                     'tm': p.get('tm'), 'av': cg[p['id']] / cp[p['id']] if cp.get(p['id']) else None})
     return teammates(out)
 

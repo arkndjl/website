@@ -41,9 +41,11 @@ def rows(last=2025):      # 2025 = outcomes through 2025-26; the 2026-27 file is
         nxt = F.get(s + 1)
         for pid, p in F[s].items():
             q = nxt.get(pid) if nxt else None
-            r = {'s': s, 'id': pid, 'n_': p['n'], 'pos': pos3(p.get('pos')), 'age': p.get('age'), 'P': p.get('sxpm'),
+            w = p.get('sw') or (0, 0)                      # before the lineup layer, as ovr.py reads it (nba_nolayer)
+            r = {'s': s, 'id': pid, 'n_': p['n'], 'pos': pos3(p.get('pos')), 'age': p.get('age'),
+                 'P': None if p.get('sxpm') is None else p['sxpm'] - w[0] - w[1],
                  'D': d_of(p), 'n': p['mp'], 'car': car.get(pid, 0), 'fv': fv.get((s, NM.key(p['n']))),
-                 'Po': p.get('soxpm'), 'Pd': p.get('sdxpm'), 'Do': p.get('toxpm', p.get('oxpm')), 'Dd': p.get('tdxpm', p.get('dxpm')),
+                 'Po': None if p.get('soxpm') is None else p['soxpm'] - w[0], 'Pd': None if p.get('sdxpm') is None else p['sdxpm'] - w[1], 'Do': p.get('toxpm', p.get('oxpm')), 'Dd': p.get('tdxpm', p.get('dxpm')),
                  'tm': p.get('tm'), 'games': None}
             if q:
                 r.update(Y=d_of(q), Yn=q['mp'], tmN=q.get('tm'), Yo=q.get('toxpm', q.get('oxpm')), Yd=q.get('tdxpm', q.get('dxpm')))
