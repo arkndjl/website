@@ -89,6 +89,8 @@ def ts(d): d = np.array(d); return round(float(d.mean() / (d.std(ddof=1) / math.
 def main():
     D = SC.Data(); PW = loso(D); F = frames(D); Hs = C.hist_tables('nhl', F)
     for S in [s for s in Hs if s > LAST]: del Hs[S]
+    for S in Hs:        # the base arm is the Marcel prior as registered: hist_tables carries the shipped pWAR prior since the ship
+        for h in Hs[S].values(): h.pop('pw_war', None)
     seasons = [s for s in range(2013, LAST + 1) if s not in C.SKIP['nhl']]; ex = []
     for S in seasons:
         for c, snap in F[S]['cp'].items():
