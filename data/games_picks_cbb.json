@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-21T20:44:47Z",
+ "asof": "2026-12-21T20:53:25Z",
  "recenter": {
-  "2026-12-21": 0.43
+  "2026-12-21": 0.42
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-21T17:17:54Z",
-  "ageH": 3.4,
+  "ageH": 3.6,
   "stale": false
  },
  "picks": [],
@@ -2073,7 +2073,7 @@
    "mk": "spread",
    "side": "home",
    "line": 46.5,
-   "price": -113.0,
+   "price": -111.0,
    "edge": 2.8,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2137,7 +2137,7 @@
    "mk": "total",
    "side": "under",
    "line": 168.5,
-   "price": -106.0,
+   "price": -108.0,
    "edge": 3.4,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2273,6 +2273,22 @@
    "tm": 158.2
   },
   {
+   "id": "401925735",
+   "sport": "cbb",
+   "kick": "2026-12-21T21:00:00Z",
+   "home": "Michigan",
+   "away": "Detroit Mercy",
+   "mk": "total",
+   "side": "under",
+   "line": 163.5,
+   "price": -121.0,
+   "edge": 2.2,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 35.4,
+   "tm": 161.3
+  },
+  {
    "id": "401906767",
    "sport": "cbb",
    "kick": "2026-12-22T00:00:00Z",
@@ -2319,22 +2335,6 @@
    "why": "edge under 6 (season: late)",
    "m": 27.6,
    "tm": 149.6
-  },
-  {
-   "id": "401932058",
-   "sport": "cbb",
-   "kick": "2026-12-22T00:00:00Z",
-   "home": "Howard",
-   "away": "Omaha",
-   "mk": "total",
-   "side": "over",
-   "line": 142.5,
-   "price": -112.0,
-   "edge": 1.9,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 3.1,
-   "tm": 144.4
   }
  ],
  "games": {
@@ -2342,7 +2342,7 @@
    "mk": "total",
    "side": "under",
    "line": 140.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 0.4,
    "ev": null,
    "units": 0.0,
@@ -2390,7 +2390,7 @@
    "mk": "total",
    "side": "under",
    "line": 168.5,
-   "price": -106.0,
+   "price": -108.0,
    "edge": 3.4,
    "ev": null,
    "units": 0.0,
@@ -2402,7 +2402,7 @@
    "mk": "spread",
    "side": "home",
    "line": 25.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 0.9,
    "ev": null,
    "units": 0.0,
@@ -2483,11 +2483,11 @@
    "state": "under"
   },
   "401932059": {
-   "mk": "spread",
-   "side": "away",
-   "line": 3.5,
-   "price": -116.0,
-   "edge": 1.2,
+   "mk": "total",
+   "side": "under",
+   "line": 141.5,
+   "price": -126.0,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "UTEP",
@@ -2546,7 +2546,7 @@
    "mk": "spread",
    "side": "home",
    "line": 46.5,
-   "price": -113.0,
+   "price": -111.0,
    "edge": 2.8,
    "ev": null,
    "units": 0.0,
@@ -2557,9 +2557,9 @@
   "401925735": {
    "mk": "total",
    "side": "under",
-   "line": 162.5,
-   "price": -116.0,
-   "edge": 1.2,
+   "line": 163.5,
+   "price": -121.0,
+   "edge": 2.2,
    "ev": null,
    "units": 0.0,
    "home": "Michigan",
@@ -2702,7 +2702,7 @@
    "mk": "total",
    "side": "over",
    "line": 162.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 1.6,
    "ev": null,
    "units": 0.0,
@@ -2847,7 +2847,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 47478,
+  "snapshots": 47486,
   "buckets": [
    {
     "when": "24h+",
@@ -2869,9 +2869,9 @@
    },
    {
     "when": "1-6h",
-    "clvN": 3202,
+    "clvN": 3203,
     "clvRet": -0.0424,
-    "clvT": -42.16,
+    "clvT": -42.17,
     "clv": 0.05,
     "beat": 0.169,
     "still": 0.693
@@ -22535,7 +22535,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-21T20:44:47Z",
+ "checked": "2026-12-21T20:53:25Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
