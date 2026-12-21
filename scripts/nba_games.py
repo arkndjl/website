@@ -47,12 +47,13 @@ import json
 import math
 import os
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import nba_espn as E
 import names as NM
+from nba_mktval import MarketValues
 
 ROOT = os.path.dirname(HERE)
 HIST = os.path.join(HERE, 'nba_games_hist.json.gz')     # outside data/: Hugo would load it on every build
@@ -159,6 +160,7 @@ def write_hist(lo, hi):
 
 
 BUBBLE = ('2020-07-30', '2020-10-12')   # the 2020 restart: every game in Orlando, stored by ESPN as home games
+OPEN_MIN = 8          # an opening roster this long replaces last season's members at the rollover (a team with no box scores keeps them)
 OPEN_DAYS = 14        # past seasons: on the opening roster only if the first game played comes this soon after opening night
 _FIRST = {}           # past (all-final) season -> {player id: (first tip, team)}, from the box scores
 
@@ -989,7 +991,7 @@ class Model:
                  rkc=0, age=0, nwc=0, fill=0, qrate=None, rs=0.0, b2b=None, cap=None, inj=None, prior=None, phl=10.0,
                  tcar=0.0, tphl=80.0, ret=0, retm=1.0, lk_own=0.0, lk_opp=0.0, lk_mkt=0.0, ik=0, ikr=None, ib=0,
                  lw3o=1.0, lw3d=1.0, lwft=1.0, lk3=600.0, lkft=300.0, lshl=82.0, ltot=1, lelo=0, arcw=0.0, tlin=None, lokiw=0.0, lbw=0.0, lbside='d', tlbw=0.0,
-                 play=None, prev=None):
+                 play=None, prev=None, mv=None, mvt=None):
         self.a = 0.5 ** (1 / hl)
         self.ra = 0.5 ** (1 / rhl)                      # role minutes: decay a game played
         self.ba = 0.5 ** (1 / (bhl or hl))              # lineup baseline: decay a team game
@@ -1101,6 +1103,10 @@ class Model:
         self.recent = defaultdict(list)                 # team -> tips (for 3-in-4)
         self.val = {}
         self.season = None
+        # what the closing lines say about players (scripts/nba_mktval.py): settings of the margin's and the total's
+        # filter, None = off
+        self.mv = MarketValues('margin', ARENA, **mv) if mv is not None else None
+        self.mvt = MarketValues('total', ARENA, **mvt) if mvt is not None else None
 
     # -- season rollover
     def new_season(self, S):
@@ -1158,7 +1164,13 @@ class Model:
                         self.val[pid] = lv
         if self.rk or self.ypk or self.ypf:
             self.draft_priors(S)
-        for p, t in opening_rosters(S, self.names).items():
+        op = opening_rosters(S, self.names)
+        full = Counter(op.values())
+        for t in list(self.members):                    # last season's members leave at the rollover: a team starts on its
+            if full[t] >= OPEN_MIN:                     # opening roster alone, as the live build starts it on ESPN's
+                for p in list(self.members[t]):
+                    self.members[t].discard(p); self.team.pop(p, None)
+        for p, t in op.items():
             self.set_team(p, t)
         if self.ik:
             import nba_inseason as IS
@@ -1170,6 +1182,9 @@ class Model:
                 self.lgb = self.lgb * (50 * 240.0 * 2 / self.lgb[0])
         self.streak.clear()
         self.last.clear(); self.recent.clear()
+        for f in (self.mv, self.mvt):
+            if f:
+                f.new_season()
         self.season = S
 
     def draft_priors(self, S):
@@ -1244,8 +1259,17 @@ class Model:
     def lineup(self, t, status=None, reported=False, vals=None, repl=REPL):
         """tonight's expected lineup value (points per 100 over average, summed over 240 minutes); vals: another
         value table (offense / defense parts) with its own replacement level"""
-        status = status or {}
         vf = (lambda p: vals.get(p, repl)) if vals is not None else self.v
+        exp = self.expected(t, status, reported)
+        V = sum(vf(p) * e for p, e in exp) / 48
+        tot = sum(e for _, e in exp)
+        if tot < 240:
+            V += repl * (240 - tot) / 48
+        return V
+
+    def expected(self, t, status=None, reported=False):
+        """[(player id, expected minutes tonight)], scaled down to 240 when the roster's come to more"""
+        status = status or {}
         exp = []
         for p in self.roster(t):
             m, w = self.role[p]
@@ -1266,11 +1290,7 @@ class Model:
         tot = sum(e for _, e, _ in exp)
         th = sum(h for _, _, h in exp)            # fill: the same lineup with nobody on the report
         sc = 240.0 / (th if self.fill else tot) if (th if self.fill else tot) > 240 else 1.0
-        exp = [(p, e) for p, e, _ in exp]
-        V = sum(vf(p) * e * sc for p, e in exp) / 48
-        if tot * sc < 240:
-            V += repl * (240 - tot * sc) / 48
-        return V
+        return [(p, e * sc) for p, e, _ in exp]
 
     def play_chance(self, p, t, st, reported, R):
         """P(plays): the fitted chance for a rotation player in a reported game (scripts/nba_play.py; its inputs carry
@@ -1389,6 +1409,12 @@ class Model:
                     g_[nm_ + t] = (now - bs[t][0] / (bs[t][1] + 1.0), now - self.lineup(t, None, False, vals, rp))
             tx['tlin'] = sum(g_['O' + t][0] - g_['D' + t][0] for t in (h, a)) * tp / 100
             tx['tlinst'] = sum(g_['O' + t][1] - g_['D' + t][1] for t in (h, a)) * tp / 100
+        x['mv'], tx['mvt'] = 0.0, 0.0
+        if self.mv or self.mvt:
+            eh, ea = self.expected(h, sh, rh), self.expected(a, sa, ra)
+            for f, d, k in ((self.mv, x, 'mv'), (self.mvt, tx, 'mvt')):
+                if f:
+                    d[k] = f.price(g['id'], gday(tipdt(g)), h, a, eh, ea, Vh, Va, pace / 100, g['n'], restH - restA, g['t'] == 3)
         self._ctx = (Vh, Va, pace)
         self._lin[g['id']] = (x['lin'], pace)
         return x, tx
@@ -1416,10 +1442,27 @@ class Model:
             e = T - (self.tlg + self.tm[h] + self.tm[a])
             self.tm[h] += self.tk * e; self.tm[a] += self.tk * e
 
+    def played(self, g, s):
+        """a finished game as nba_mktval reads it: margin (s -1) or total, both sides' minutes scaled to 240, opening values"""
+        if not g.get('fin'):
+            return (None,)
+        res = g['hs'] + s * g['as']
+        pl, e = g.get('pl') or {}, []
+        for t in (g['h'], g['a']):
+            rows = [(p, m) for p, m in (pl.get(t) or []) if m > 0]
+            tot = sum(m for _, m in rows)
+            if not tot:
+                return (res,)
+            e.append([(p, m * 240.0 / tot) for p, m in rows])
+        return res, e, self.v
+
     def update(self, g):
         self.night2 = set()                             # night two applies to this game's lineups only
         self._pg = None
         self.market(g)
+        for f, c in ((self.mv, 'L'), (self.mvt, 'T')):
+            if f:
+                f.observe(g['id'], g.get(c) if c == 'L' else g.get(c) or None, *self.played(g, f.s))
         for t, ar in ((g['h'], g['h']), (g['a'], g['h'])):    # schedule first: a projected slate feeds the next day's rest
             self.last[t] = (tipdt(g), ar)
             self.recent[t] = [x for x in self.recent[t] if (tipdt(g) - x).total_seconds() < 4 * 86400] + [tipdt(g)]
