@@ -643,7 +643,9 @@ def build():
     # that only plays Valve-listed series looks up to a month idler than it is when counted from today
     cut = (min(dt.date.today(), dt.date.fromisoformat(H.get("lastVrs") or today)) - dt.timedelta(days=AF["idlePro"])).isoformat()
     # head to head (Nov 30 2026, factors.py: held -.0010, t by month -3.86, 17 of 17): the two teams' net series wins
-    # over the trailing 365 days, capped at 3; it moves the ARK order only (the series chance waits on its own test)
+    # over the trailing 365 days, capped at 3; it moved the ARK order only. Out since Dec 21 2026: beside ARKRWA the
+    # fitted weight turns negative and held log loss is worse (t by month 3.73, top 50 2.62; `retest` in
+    # data/arkrank_factors.json, read by esea_rate.factors())
     d365 = (dt.date.today() - dt.timedelta(days=365)).isoformat()
     meet = defaultdict(int)
     for r in rows:

@@ -58,7 +58,7 @@ def factors():
         if i.get("pick") and i.get("holds"):
             f[k] = int(i["pick"])
     t = ((j.get("pro") or {}).get("terms") or {}).get("h2h") or {}
-    if t.get("pass"):
+    if t.get("pass") and (t.get("retest") or {}).get("pass", True):   # a later retest that failed takes it back out
         f["h2h"] = {"top": float(t["w"]["1"][-1]), "rest": float(t["w"]["0"][-1])}
     t = ((j.get("esea") or {}).get("terms") or {}).get("playoff") or {}
     if t.get("pass"):
