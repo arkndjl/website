@@ -70,3 +70,54 @@ fit partly on an input the live model never sees.
 - A pass ships the mask in `nba_games_fit.py` (the walk forward, the input selection and the final weights), a refit
   with `--keep-params`, and the walk-forward file the picks read.
 - Whatever the result, the fit gets a check that names any team-season with no box scores.
+
+# Second round (Dec 21): where the gap to the close is, and three filters
+
+Written before any score of a held season below was looked at. Everything named here was chosen on the tune seasons
+(NBA 2014-15 to 2020-21, CBB 2015-16 to 2019-20). The held seasons are the ones every earlier test used, so they are
+not fresh; 2026-27 is not read.
+
+## Decomposition on the tune seasons (`decomp.py nba tune`, `decomp.py cbb tune`)
+
+- NBA, 8,874 lined games: 9.896 against 9.743, .153 behind. Games where a side has played 60 or more hold 56% of it
+  (.301 a game, t 5.5) and the first two weeks 10% (.187). Games with little report news hold 84%. When model and close
+  differ, the result sits 85% of the way to the close, so what the close knows is nearly all real.
+- CBB, 22,477 lined games, without the availability terms (no Barttorvik logs here): 8.740 against 8.640, .100 behind. Conference
+  games hold 85%, the first 30 days none, and games 3 or more points apart from the close hold two thirds. A few hundred
+  closes, most of them neutral-site games of 2017-18 and 2018-19, are stored with the sides swapped: the moneyline or
+  the result says so.
+
+## Defect: last season's players stay on NBA rosters in the history
+
+`Model.new_season` never emptied the rosters, so the history opens every season with everyone who ever left a team
+still on it, his missed streak reset: 55 players a team on opening night 2025-26 against 13 on its opening roster. The
+live build replaces the rosters with ESPN's. So the lineup input of the first weeks, the play-chance table (no report,
+one game missed: .51 with them, .64 without) and the play-chance fit (`nba_play.py`) were measured on players who were
+gone, and are served on players who are there. The rollover now starts a team on its opening roster (`OPEN_MIN`).
+Looked at on tune: MAE 9.8972 to 9.8952 (t -.78), teams' first three games 9.979 to 9.907 (t -1.50).
+This is a bug fix and needs no gate. It is taken back if held margin MAE is worse at t >= 1. The play-chance fit is
+refit on the clean rows (each season on the seasons before) and scored on them against the old one.
+
+## The three tests (Holm over the three)
+
+N1. `mv`, NBA margin: a state-space filter over teams and players (`scripts/nba_mktval.py`). A close is a low-noise
+reading of two teams with a known set of players expected, a result a noisy one of the players who played. The shipped
+market rating keeps one number a team, so it cannot tell a team that got worse from a team missing a man, and a
+traded player leaves his value behind. The team-only Kalman ratings of Oct 21 failed; the player states are the new part.
+Settings (`MARGIN`) from about 25 forms on tune, all between -.012 and -.021. Tune: 9.8944 to 9.874, t -3.17.
+
+N2. `mvt`, NBA total: the same filter with sums (`TOTAL`), about 25 forms on tune, most of them passing. Tune about -.05, t -2.7.
+
+N3. `mdis`, CBB margin: the market gap from a filter (`MarketGap`) in place of steps of .2. It gives each team's gap
+its uncertainty, reads the result beside the close, and bounds what one close can do. About 30 forms on tune.
+Tune: all D-I games -.0272 (t -6.59), lined 8.8518 to 8.8361 (t -4.12). The same form on CBB totals was flat on tune
+(t .49, best -.86) and is not tested.
+
+- Each arm is one input of the walk-forward stack (each season on every earlier one). N1 and N2 are added to the fixed
+  rosters' model, N3 replaces the present `mdis`.
+- Held: NBA 2021-22 to 2025-26, CBB 2020-21 to 2025-26. Metric: MAE paired by game, t clustered by game day. NBA on all
+  games, CBB on lined games between two D-I teams.
+- Gate: t <= -2 and past Holm over the three. Guards: squared error no worse, win log loss at the fit's sd no worse
+  (margins), CBB on every D-I game no worse, and 2024-25 and 2025-26 together no worse (the closes changed source).
+- A pass ships into the fit, the daily build, the rankings and the season sims the same day.
+- CBB runs without availability in both arms. A pass is refit like the Dec 9 refit: every weight but `inj` and `pinj`.
