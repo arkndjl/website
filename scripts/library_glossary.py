@@ -322,6 +322,7 @@ _RP = ld('data/return_pay.json')                           # draft pay vs colleg
 _RD = ld('data/return_drivers.json')                       # Return% sweep + reported-return lock (scripts/return_drivers.py, return_news.py)
 _CL = {k: ld(f'scripts/research/coach_loyalty_nov27/results_{k}.json') for k in ('cbb', 'cfb', 'recruits_cfb', 'recruits_cbb')}   # coach loyalty tests
 _CMF = ld('data/cbb_market_fit.json')['move']['test']
+_PS = ld('data/cfb_portal_stay.json')                               # what became of portal entrants (CFB)
 _CD = ld('data/cbb_declare_fit.json')                      # CBB stay-or-declare (scripts/cbb_declare.py)
 _CX = ld('data/cbb_xpm_research.json')                     # CBB pARKPM fit + tests (scripts/cbb_xpm.py, scripts/research/cbb_xpm_nov26)
 _AG = ld('data/recruit_age_research.json')                  # recruit age for the class (scripts/research/recruit_age_nov26)
@@ -1044,6 +1045,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
     E('Transfer% (Xfer%)', 'The chance a player is on another FBS or FCS roster next season.',
       ['A ridge logit on the 2024-25 and 2025-26 cycles: class, production, role, recruit rank, record, P(HC change) and distance from home.',
        'Out-of-time AUC is .738. Transfer% + stay + exit = 100%. It uses NIL-era data only (July 2021 on).',
+       f'In CFB, a player already in the portal takes the record of past entrants in place of the model: {100 * _PS["stay"]:.1f}% were back at the same school the next season, and {100 * _PS["landPlayed"]:.1f}% of those with a stat line landed somewhere else ({_PS["n"]:,} entrants, 2021 to 2025). A reported return leaves only his chance to be drafted, and a player who has declared is counted out.',
        f'Coach ties: in CBB the head coach\'s seasons at the school lower it (2025-26 held out t = {_CL["cbb"]["move"]["terms"]["T4 hc_ten"]["A"]["t"]}, log loss {_CMF["loglossRecal"]:.4f}, AUC {_CMF["auc"][1]:.3f}); in CFB the same term failed (t = {_CL["cfb"]["terms"]["T4 hc_ten"]["2024->25 fit, 2025->26 scored"]["t"]}).',
        f'A transfer who came with his head coach moved again {100 * _CL["cbb"]["move"]["rates"]["transfer in, came with coach"]["moved"]:.1f}% of the time in CBB against {100 * _CL["cbb"]["move"]["rates"]["transfer in, did not"]["moved"]:.1f}% for other transfers (n = {_CL["cbb"]["move"]["rates"]["transfer in, came with coach"]["n"]}), and {100 * _CL["cfb"]["rates"]["transfer in, came with head coach"]["transfer"]:.1f}% against {100 * _CL["cfb"]["rates"]["transfer in, did not"]["transfer"]:.1f}% in CFB (n = {_CL["cfb"]["rates"]["transfer in, came with head coach"]["n"]}). Too few to pass held out (t = {_CL["cbb"]["move"]["terms"]["T1 came_with"]["A"]["t"]} CBB, {_CL["cfb"]["terms"]["T1 came_with"]["2024->25 fit, 2025->26 scored"]["t"]} CFB). Seasons under the coach, players he inherited and a coach leaving x the tie failed in both sports too.'],
       'CFB board, portal, team builder; CBB portal', ['CFB', 'CBB']),
@@ -1125,6 +1127,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
 ]})
 
 # ---------------------------------------------------------------- team ratings
+_LW = ld('data/nfl_last_week.json')
 sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
     E('ARK Ranking', 'Each sport\'s power ranking, which is the game model\'s neutral-site rating put in order.',
       ['It is the same number the game model uses, so the picks already read it. It splits into parts (Elo, efficiency, talent ...).',
@@ -1138,7 +1141,9 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
       'CFB ARK Ranking, games, season odds', ['CFB']),
     E('NFL rating', 'Expected margin against an average team on a neutral field, with this week\'s QB and injuries.',
       ['The fitted terms are Elo, starting QB, rest, home, injuries, a market rating from earlier closes, and the return game.',
-       'Injury cost = WAR a game × 36 points a win × P(miss), where questionable is .25 and doubtful is .98.'],
+       'Injury cost = WAR a game × 36 points a win × P(miss), where questionable is .25 and doubtful is .98.',
+       f'In the last week of the regular season, a club whose playoff seed cannot change has its usual quarterback at {100 * _LW["pStart"]:.0f}% to start ({_LW["started"]} of {_LW["n"]} started from 2015 to 2025) until a report says he plays or sits. In {_LW["test"]["n"]} held-out games it moved the margin {-_LW["test"]["dClose"]:.2f} points closer to the closing line (t = {_LW["test"]["tClose"]:.2f}).',
+       'The playoff sim rates each club by round, so an injured player is charged only in the rounds he is expected to miss.'],
       'NFL ARK Ranking, games, season odds', ['NFL']),
     E('CBB rating', 'Expected margin against an average D-I team on a neutral floor.',
       ['The fitted terms are adjusted efficiency × possessions, Elo, home, game control, conference home game, injuries,',
