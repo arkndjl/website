@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-21T17:57:03Z",
+ "asof": "2026-12-21T18:06:48Z",
  "recenter": {
-  "2026-12-21": 0.51
+  "2026-12-21": 0.5
  },
  "monitor": {
   "clocks": {
@@ -1929,29 +1929,13 @@
  },
  "model": {
   "asof": "2026-12-21T17:17:54Z",
-  "ageH": 0.7,
+  "ageH": 0.8,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401920987",
-   "sport": "cbb",
-   "kick": "2026-12-22T00:30:00Z",
-   "home": "East Texas A&M",
-   "away": "McNeese",
-   "mk": "spread",
-   "side": "home",
-   "line": -10.5,
-   "price": -121.0,
-   "edge": 2.1,
-   "x": 1.5,
-   "why": "no edge at -121",
-   "m": -8.4,
-   "tm": 147.0
-  },
   {
    "id": "401909781",
    "sport": "cbb",
@@ -1993,7 +1977,7 @@
    "mk": "spread",
    "side": "home",
    "line": 6.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 4.2,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2065,6 +2049,22 @@
    "tm": 142.6
   },
   {
+   "id": "401906777",
+   "sport": "cbb",
+   "kick": "2026-12-22T00:00:00Z",
+   "home": "Florida",
+   "away": "Florida A&M",
+   "mk": "spread",
+   "side": "home",
+   "line": 46.5,
+   "price": -127.0,
+   "edge": 2.8,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 49.3,
+   "tm": 145.8
+  },
+  {
    "id": "401922518",
    "sport": "cbb",
    "kick": "2026-12-22T00:00:00Z",
@@ -2105,28 +2105,12 @@
    "mk": "total",
    "side": "under",
    "line": 168.5,
-   "price": -108.0,
+   "price": -102.0,
    "edge": 3.5,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
    "m": 4.5,
    "tm": 165.0
-  },
-  {
-   "id": "401906767",
-   "sport": "cbb",
-   "kick": "2026-12-22T00:00:00Z",
-   "home": "Iowa",
-   "away": "Alabama",
-   "mk": "total",
-   "side": "over",
-   "line": 153.5,
-   "price": -116.0,
-   "edge": 2.6,
-   "x": 5.0,
-   "why": "edge under 5 (tier: power)",
-   "m": -2.3,
-   "tm": 156.1
   },
   {
    "id": "401906874",
@@ -2209,6 +2193,22 @@
    "tm": 136.1
   },
   {
+   "id": "401920987",
+   "sport": "cbb",
+   "kick": "2026-12-22T00:30:00Z",
+   "home": "East Texas A&M",
+   "away": "McNeese",
+   "mk": "total",
+   "side": "under",
+   "line": 149.5,
+   "price": -121.0,
+   "edge": 2.5,
+   "x": 5.5,
+   "why": "edge under 5.5 (game: conference)",
+   "m": -8.4,
+   "tm": 147.0
+  },
+  {
    "id": "401925093",
    "sport": "cbb",
    "kick": "2026-12-22T01:00:00Z",
@@ -2239,22 +2239,6 @@
    "why": "edge under 6 (season: late)",
    "m": 18.2,
    "tm": 155.1
-  },
-  {
-   "id": "401906777",
-   "sport": "cbb",
-   "kick": "2026-12-22T00:00:00Z",
-   "home": "Florida",
-   "away": "Florida A&M",
-   "mk": "spread",
-   "side": "home",
-   "line": 47.5,
-   "price": 102.0,
-   "edge": 1.8,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
-   "m": 49.3,
-   "tm": 145.8
   },
   {
    "id": "401917958",
@@ -2335,6 +2319,22 @@
    "why": "edge under 4.5 (season: late)",
    "m": -4.8,
    "tm": 128.0
+  },
+  {
+   "id": "401913103",
+   "sport": "cbb",
+   "kick": "2026-12-22T01:00:00Z",
+   "home": "North Carolina",
+   "away": "The Citadel",
+   "mk": "total",
+   "side": "under",
+   "line": 151.5,
+   "price": -116.0,
+   "edge": 2.0,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 27.6,
+   "tm": 149.5
   }
  ],
  "games": {
@@ -2353,9 +2353,9 @@
   "401906767": {
    "mk": "total",
    "side": "over",
-   "line": 153.5,
-   "price": -116.0,
-   "edge": 2.6,
+   "line": 154.5,
+   "price": -112.0,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "Iowa",
@@ -2390,7 +2390,7 @@
    "mk": "total",
    "side": "under",
    "line": 168.5,
-   "price": -108.0,
+   "price": -102.0,
    "edge": 3.5,
    "ev": null,
    "units": 0.0,
@@ -2426,7 +2426,7 @@
    "mk": "spread",
    "side": "home",
    "line": 32.5,
-   "price": -107.0,
+   "price": -103.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -2530,18 +2530,6 @@
    "away": "Prairie View A&M",
    "state": "under"
   },
-  "401921726": {
-   "mk": "total",
-   "side": "under",
-   "line": 149.5,
-   "price": -112.0,
-   "edge": 1.4,
-   "ev": null,
-   "units": 0.0,
-   "home": "Miami",
-   "away": "South Carolina Upstate",
-   "state": "under"
-  },
   "401925093": {
    "mk": "total",
    "side": "over",
@@ -2569,9 +2557,9 @@
   "401906777": {
    "mk": "spread",
    "side": "home",
-   "line": 47.5,
-   "price": 102.0,
-   "edge": 1.8,
+   "line": 46.5,
+   "price": -127.0,
+   "edge": 2.8,
    "ev": null,
    "units": 0.0,
    "home": "Florida",
@@ -2639,11 +2627,11 @@
    "state": "under"
   },
   "401920987": {
-   "mk": "spread",
-   "side": "home",
-   "line": -10.5,
+   "mk": "total",
+   "side": "under",
+   "line": 149.5,
    "price": -121.0,
-   "edge": 2.1,
+   "edge": 2.5,
    "ev": null,
    "units": 0.0,
    "home": "East Texas A&M",
@@ -2810,7 +2798,7 @@
    "mk": "spread",
    "side": "home",
    "line": 6.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 4.2,
    "ev": null,
    "units": 0.0,
@@ -2955,7 +2943,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 47383,
+  "snapshots": 47401,
   "buckets": [
    {
     "when": "24h+",
@@ -2968,7 +2956,7 @@
    },
    {
     "when": "6-24h",
-    "clvN": 8706,
+    "clvN": 8708,
     "clvRet": -0.0086,
     "clvT": -4.93,
     "clv": 0.62,
@@ -22643,7 +22631,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-21T17:57:03Z",
+ "checked": "2026-12-21T18:06:48Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
