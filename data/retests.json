@@ -5384,6 +5384,23 @@
    "run_hint": "python3 scripts/nba_lineups.py --pull 2013 2027, then python3 scripts/research/arkpm_rapm_dec18/test.py"
   },
   {
+   "key": "arkpm_openrapm_layers",
+   "t": "OpenRAPM's layered shrink on pARKPM: prior and lineup parts, each split into team mean and within-team deviation, a multiplier each",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Dec 21 2026 (scripts/research/arkpm_openrapm_dec21/): fit on players, held-out player RMSE 1.1943 to 1.1876 (t -2.35, 10 of 12) but next-season team net R2 .6765 to .6709 (P(better) 0, 3 of 9 pairs), the fit putting .04 and .12 on the offensive lineup parts; fit on teams, team R2 .6710 (P .31) and player RMSE 1.4238; the pARKPM-only control 1.1867 (t -3.07) and .6755 (P .10)",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished, or OpenRAPM's own ratings by season with Nathan Walker's permission",
+   "gate": "scripts/research/arkpm_openrapm_dec21/prereg.md: arm A the Nov 24 gate, arm B team net R2 P(better) >= .9 with the player RMSE no worse, Noah's call",
+   "run_hint": "python3 scripts/nba_lineups.py --pull 2013 2027, then python3 scripts/research/arkpm_openrapm_dec21/test.py"
+  },
+  {
    "key": "nhl_pwar_aging_res",
    "t": "NHL pARKHPM with an aging curve fit on its own next-season miss",
    "sp": [
