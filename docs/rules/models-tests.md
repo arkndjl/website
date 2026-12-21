@@ -34,6 +34,8 @@
 
 - The 2026-27 seasons are a lockbox: no threshold, term choice, refit selection or "held" check may read their
   outcomes. Each shipped model is scored on it once at season end. Live monitoring may watch it for breakage only.
+- A research loader that globs season files names its last season, never "the newest file" (Dec 17 2026: two OVR
+  studies had read the unfinished 2026-27 file as the outcome of 2025-26 rows).
 
 ## Cross-sport rule
 

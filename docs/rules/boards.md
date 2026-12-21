@@ -16,6 +16,15 @@
   rows that all have it (a position chip). New boards follow this. Kept as choices: league scoring (PPR / half /
   standard) and switches between different sets of rows (5-man units / pairs, returners / kickers, awards).
 - Injured starters stay atop the depth chart with a fill-in tag.
+- A dash (no value) sorts last on every table, whichever way the column is sorted.
+- OVR sits on every pro player board that reads forward (NBA matchups, on/off, backup watch with the starter's OVR, the
+  predictive awards in every pro sport); never on the conviction awards, which rank this season's value alone (Dec 15 2026).
+- True freshmen tabs (CFB, CBB) lead with FV, the prospect read, never the season stat (Noah, Dec 18 2026).
+- All-time tables (Noah, Dec 18 2026): players, teams, offenses, defenses and coaches are scrolling tables in every sport,
+  every header sorts, the name pinned on phones, no phone cards. The season in progress sits on the peak lists at its pace
+  so far, tagged "to date", measured against its own regulars.
+- Projected brackets mark a played game (Noah, Dec 20 2026): teal box edge, a pixel check by the winner, the final score in
+  place of the chance, and the loser dimmed, on the page and the bracket GFX.
 
 ## Recruits
 

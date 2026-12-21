@@ -2,6 +2,11 @@
 
 Names are Noah's. Don't rename a metric without his call; renamed ones keep an alias for old links.
 
+- Our own metrics carry ARK in the name (Noah, Dec 18 2026): ARK runs into a short acronym (ARKPM, ARKV, ARKSV, ARKHPM,
+  ARKPA, ARKRWA; VORA is value over replacement ARKPM) and stands apart before a word (ARK WAB, ARK OVR, whose column header stays OVR). pWAR, FV, WAR
+  and GAR keep their names. Old names stay as aliases (term hovers, old tab hashes, old glossary links), a renamed
+  glossary card says "(formerly X)", and published articles and ARKLOG history keep the names they ran with.
+
 ## Shared
 
 - **FV**: future value, absolute true talent on 20-80, headline = mean outcome (see models-tests.md).
@@ -47,7 +52,7 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
 ## Hockey and soccer
 
 - **NHL WAR** descriptive, **pWAR** projection.
-- **Soccer SV / ARKSVAR**: goals over replacement; the Ballon d'Or model runs on ARKSVAR.
+- **Soccer ARKSV / ARKSVAR**: goals over replacement; the Ballon d'Or model runs on ARKSVAR.
 
 ## All-time lists
 

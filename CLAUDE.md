@@ -15,6 +15,8 @@
 - Models ([docs/rules/models-tests.md](docs/rules/models-tests.md)): ship only what passes out-of-sample tests, point
   in time; 2026-27 is a lockbox; everyone shown gets an FV (provisional with the tag when no model grades him); every failed or deferred test with a later look goes in data/retests.json; cross-sport rule; predictive metric in predictive contexts, descriptive in
   descriptive; FV is absolute 20-80 true talent, mean headline, never class-relative or a shared cross-sport scale. Replacement levels are refit on a schedule and by position (`scripts/repl_levels.py`, weekly; a split ships only after it passes).
+- Names ([docs/rules/metrics.md](docs/rules/metrics.md)): our metrics carry ARK (ARKPM, ARKV, ARKSV, ARKRWA, ARKPA, VORA for VORX; ARK WAB,
+  ARK OVR with the OVR column header; pWAR, FV, WAR, GAR kept); old names stay as aliases (Noah, Dec 18).
 - Contexts: the metric a board, card, or post leads with in each context is listed on Process > Applying ARKMETRICS
   (`research/arkmetrics.json`, section below); a new board follows it and adds its row there.
 - Boards: no stat-toggle tables; every stat is a sortable column (header click ranks by it), phones scroll with the
