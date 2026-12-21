@@ -60,3 +60,25 @@ Pass: t by month <= -2 on every held series, top 50 no worse.
 
 The guard on fit settings (`cs2_fit_params_guard`), the lockbox cap on fit windows (`cs2_lockbox_cutoffs`), and any plain defect found
 on the way: each gets a before and after and a case in `--test`.
+
+## Addendum, written after family A and test B were read and before any score of what follows
+
+### Test D: which copy of a repeated Valve series is kept. One test, a defect fix
+
+Found while checking test B. Valve lists one series once for every roster that inherited it, so a five that changed organisation has
+its old matches under both names. `repeats_dropped` (Nov 24) keeps the first row of a day and two fives, which is most often the
+alphabetically first name. 4,622 of 25,722 such groups are kept under a name that does not join bo3.gg while another copy does. Those
+series then lose their maps (no round-share update, team map logit 0), and the same bo3.gg match comes back as a "lower-tier" extra that updates
+the players a second time at half weight. 199 more rows since Aug 2024 repeat a series of the same day with four of the five shared
+(97.5% the same winner, 3.5% with both joined).
+
+Fix: (1) of the copies of a series the one that joins a bo3.gg match is kept, and two copies that join two different matches are two series;
+(2) same day and four or more shared players on both sides is a repeat too, unless both rows join different matches; (3) a row no name joins is
+joined by its fives: a bo3.gg match a day either side with four or more of each five and the same winner; (4) a bo3.gg match joined that
+way is not a lower-tier extra any more.
+Score: the four-term model on the series both versions hold, each with its own tune weights, same loss, windows and cap. Because it
+is a defect it ships unless held log loss is worse at t >= 1 or the top 50 is worse by more than +.0005; the t is reported either way.
+The rows then become the base: A3 (which passed) is scored again on them and has to keep t <= -2 with tune the same sign, or it does not
+ship. A2 failed and is not run again here. The ARKRWA term check is run again on them too. Head to head is run again only to decide the ARK order
+(it was fit on the three-term model): it stays in the order only if it is not worse on the four-term model (t < +1 on all series and on
+the top 50).
