@@ -610,6 +610,12 @@
   the draft's rules a headline out). Noah's own word (an X post the pipeline cannot read) goes in `data/cfb_declare_manual.json` `entries`
   ({name, team, st: "declared" | "returning", d, url}). The ledger (`scripts/data/cfb_declare_ledger.json`) is added to, never rebuilt: the newest report sets his
   status, every report stays, and the FV, Ret% and DECT verdict at the first report are kept (point in time). A false headline gets a case in `_test()`.
+- One report never pulls a top prospect off the mock (Noah, Dec 21, after misread headlines took Jeremiah Smith off it twice): a return for a player the
+  board had going (FV 60+ at the first report, or Ret% under 5%) counts once a second report backs it (another outlet, or the same one another day; a re-sign
+  lock counts its own reports) or Noah's word does (`held()` in cfb_declare_track.py); until then `by` gives him U and fetch_cfb.mjs clears `retLock`.
+  A school's pitch or a writer's question is no report ("preparing major offer to convince", "Why hasn't ... declared yet": SPEC / NEG).
+  `scripts/cfb_mock_missing.py` (cfb-board.yml after the tracker, `--test` in the build gate) lists every draft-eligible top prospect (consensus 100 or FV 55+)
+  missing from the mocks with the reason (returning and its report, portal, carried, odds, unexplained) in `data/cfb_mock_missing.json` and the run log.
 - Re-sign headlines (Noah, Dec 8, On3's "X, Y re-sign with Gators for 2027 season"): the return search reads "re-sign with" and "re-sign for" and runs on On3 and 247 too, and a
   comma list of players at one school before one return verb counts for each (`shared_verb()` in college_returns.py); a list over two schools still does not.
 - Portal entrants (Noah, Dec 15: "If they entered the portal they're not going to the draft"): an entry in the portal tracker's ledger this cycle is a P report in the

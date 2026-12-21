@@ -2784,7 +2784,8 @@ const writeAll = () => {
     if (dec.draft === SEASON + 1) for (const r of [...out.all, ...outFcs.all]) {
       const st = dec.by[`${r.name}|${r.team}`]?.[0];
       r.portLock = st === 'P' ? 1 : null;
-      if (st === 'R') r.retLock = 1; else if (st === 'D' || st === 'P') r.retLock = null;
+      // U: a lone return report for a top prospect, held until a second outlet backs it (scripts/cfb_declare_track.py held())
+      if (st === 'R') r.retLock = 1; else if (st === 'D' || st === 'P' || st === 'U') r.retLock = null;
     }
   } catch { /* no tracker file yet */ }
   draftOdds([...out.all, ...outFcs.all], { ...draftPriors(), asof: out.asof, draftYear: SEASON + 1, ...(payK ? { payK } : {}) });
