@@ -116,6 +116,18 @@ export function features(p, hc) {
 }
 const lin = (m, x, extra = {}) => m.names.reduce((s, n, i) => s + m.coef[i] * (x[n] ?? extra[n] ?? 0), 0);
 
+// what is known beats the model: in the portal (r.portLock) he is back at his school at the rate past entrants were and
+// lands elsewhere at theirs (data/cfb_portal_stay.json); declared (r.decLock) he is gone; a reported return keeps only his
+// draft chance as the way out, since a school re-signs nobody whose eligibility is up. Until Dec 21 2026 the model's own odds
+// stood for all three: 760 graded players in the portal were on next season's rosters at 35%, returners at 60%
+const DEC_STAY = 0.02;
+export function knownOdds(r, locked, lockP, S, played) {
+  if (r.portLock) { const t = played ? S.landPlayed : S.land; return { transferP: t, stayP: S.stay, exitP: Math.max(0, 1 - t - S.stay) }; }
+  if (r.decLock) return { transferP: 0, stayP: DEC_STAY, exitP: 1 - DEC_STAY };
+  if (locked || r.retLock) { const exit = Math.min(1, r.draftP ?? 0), t = Math.min(r.transferP ?? 1, lockP ?? 1) * (1 - exit); return { transferP: t, stayP: 1 - exit - t, exitP: exit }; }
+  return null;
+}
+
 // ctx: { fit, season, geo, pfnIx, norm, roster: {espnId: {years, home: [city, state, country]}},
 //        recruits: {espnId: {year, grade}}, winp: {tid: share}, newcomers: Set(tid|norm name) }
 export function transferOdds(rows, ctx) {
@@ -160,8 +172,9 @@ export function transferOdds(rows, ctx) {
     // a reported return for next season (scripts/college_returns.py): Transfer% is last cycle's measured rate among
     // reported returners; leaving for the draft keeps its odds (a re-signed player can still declare)
     const lk = ctx.locks?.get(ctx.norm(r.name) + '|' + r.tid);
-    r.lock = lk ? [lk.state === 'pending' ? 'pending' : 'signed', lk.amt ?? null, lk.date] : null;
-    if (lk && ctx.lockP != null && r.transferP > ctx.lockP) { r.transferP = r3(ctx.lockP * (1 - exit)); r.stayP = r3(1 - exit - r.transferP); }
+    r.lock = lk && !r.portLock && !r.decLock ? [lk.state === 'pending' ? 'pending' : 'signed', lk.amt ?? null, lk.date] : null;
+    const kn = ctx.stay ? knownOdds(r, !!lk, ctx.lockP, ctx.stay, p.played) : null;
+    if (kn) for (const [f, v] of Object.entries(kn)) r[f] = r3(v);
     if (p.g === 'QB' && p.starter >= 0.5 && r.tid) qbOut[r.tid] = Math.max(qbOut[r.tid] || 0, r.transferP);
     r.homeMi = p.dist != null ? Math.round(p.dist) : null; r.inState = p.inState;
     r.hcP = r2(c);
@@ -473,7 +486,7 @@ export function teamBuilder(rows, teamList, { fit, geo, price, season, young = {
   const upOf = r => r.div === 'FCS' && r.up != null ? r.up : null, moveP = r => upOf(r) ?? r.transferP ?? 0;
   // the market: everyone likely to move, by position
   const pool = {};
-  for (const r of rows) if (r.fv != null && ST[gOf(r)] && r.xnil > 0 && moveP(r) >= (r.div === 'FCS' ? TARGET_MIN.fcs : TARGET_MIN.fbs) && !r._ent && !r.lock) {
+  for (const r of rows) if (r.fv != null && ST[gOf(r)] && r.xnil > 0 && moveP(r) >= (r.div === 'FCS' ? TARGET_MIN.fcs : TARGET_MIN.fbs) && !(r._ent && !r.portLock) && !r.lock && !r.portTo) {
     // at his FV next season, and in the room he's flagged to move to, at his first-year FV there
     (pool[gOf(r)] ||= []).push({ r, fv: projFv(r), as: null });
     for (const g of moveTo(r)) (pool[g] ||= []).push({ r, fv: projFv(r) - MOVE_COST, as: g });
@@ -532,7 +545,7 @@ export function teamBuilder(rows, teamList, { fit, geo, price, season, young = {
       ...(moved.get(r) === g ? { mv: gOf(r) } : {}), ...(r._lane || r.spot ? { spot: r._lane || r.spot } : {}), ...(r.move === 'IOL' ? { inside: true } : {}) });
     for (const [g, n] of Object.entries(ST)) {
       const list = ps.filter(r => moved.has(r) ? moved.get(r) === g : gOf(r) === g).map(r => entry(r, g))
-        .concat((adds[t.tid]?.[g] || []).filter(a => !onRoster.has(normName(a.name)) && a.fv > FILL).map(a => ({ name: a.name, fv: a.fv, stay: a.stay, kind: a.kind, ...(a.spot ? { spot: a.spot } : {}), ...(a.ark ? { ark: a.ark } : {}) })));
+        .concat((adds[t.tid]?.[g] || []).filter(a => !onRoster.has(normName(a.name)) && a.fv > FILL).map(a => ({ name: a.name, fv: a.fv, stay: a.stay, kind: a.kind, ...(a.spot ? { spot: a.spot } : {}), ...(a.ark ? { ark: a.ark } : {}), ...(a.team ? { team: a.team } : {}) })));
       const nv = nowAv(ps, g, repl[lvl][g]);
       P[g] = { n, nowAv: nv, list, next: slots(list, g, repl[lvl][g], rand, SIMS, sdOf(g)),
         now: ps.filter(r => gOf(r) === g).sort((a, b) => b.fv - a.fv).slice(0, n).map(r => ({ name: r.name, fv: r.fv, stay: r2(stayOf(r)) })),
@@ -542,12 +555,12 @@ export function teamBuilder(rows, teamList, { fit, geo, price, season, young = {
     // departures: likely gone and worth noting (a starter now, or 40+), and why
     const starterNow = new Set(Object.values(P).flatMap(x => x.now.map(n => n.name)));
     const leaving = ps.filter(r => 1 - stayOf(r) >= 0.35 && (r.fv >= 40 || starterNow.has(r.name))).map(r => {
-      const priced = unkept.some(o => o.r === r) && (r.draftP ?? 0) < 0.3;
+      const priced = unkept.some(o => o.r === r) && (r.draftP ?? 0) < 0.3 && !r.portLock;
       return { ...card(r), gone: r2(1 - stayOf(r)),
-        why: priced ? 'priced out' : (r.draftP ?? 0) >= 0.3 && (r.draftP ?? 0) >= r.transferP ? 'draft' : r.transferP >= 0.2 && r.transferP >= r.exitP - (r.draftP ?? 0) ? 'transfer' : 'eligibility' };
+        why: r.portLock ? 'transfer' : r.decLock ? 'draft' : priced ? 'priced out' : (r.draftP ?? 0) >= 0.3 && (r.draftP ?? 0) >= r.transferP ? 'draft' : r.transferP >= 0.2 && r.transferP >= r.exitP - (r.draftP ?? 0) ? 'transfer' : 'eligibility' };
     }).sort((a, b) => avOf(b.fv) * b.gone - avOf(a.fv) * a.gone).slice(0, 10);
     // keep list: likely starters next season with real transfer risk, best edge first; raise = pay to his worth
-    const keep = ps.filter(r => r.transferP >= 0.12 && (r.draftP ?? 0) < 0.5 && edge.get(r) >= 0.3 && !unkept.some(o => o.r === r))
+    const keep = ps.filter(r => !r.portLock && r.transferP >= 0.12 && (r.draftP ?? 0) < 0.5 && edge.get(r) >= 0.3 && !unkept.some(o => o.r === r))
       .map(r => ({ ...card(r), raise: Math.max(0, (r.xnil || 0) - (r.ynil || 0)), mi: r.homeMi, home: r.inState ? 'home state' : null, edge: r2(edge.get(r)) }))
       .sort((a, b) => b.tp * b.edge - a.tp * a.edge).slice(0, 6);
     // can't keep at market: valuable returners past the budget line
@@ -756,7 +769,7 @@ export function transferWatch(rows, teamList, { fit, geo, coachFlows = [], coach
   const info = {}; for (const r of rows) if (r.tid && !info[r.tid]) info[r.tid] = { team: r.team, logo: r.logo || null };
   for (const t of teamList) info[t.tid] = { team: t.team, logo: t.logo || null };
   const cand = pick ? rows.filter(r => r.tid && r.fv != null && pick(r)).sort((a, b) => b.fv - a.fv)
-    : rows.filter(r => r.div !== 'FCS' && r.tid && r.fv != null && (r.transferP ?? 0) >= WATCH_MIN)
+    : rows.filter(r => r.div !== 'FCS' && !r.portLock && r.tid && r.fv != null && (r.transferP ?? 0) >= WATCH_MIN)
       .sort((a, b) => b.fv - a.fv || b.transferP - a.transferP).slice(0, WATCH_N);
   return cand.map(r => {
     let L; try { L = land(r); } catch (e) { if (pick) return null; throw e; }

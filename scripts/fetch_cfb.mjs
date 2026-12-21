@@ -2790,7 +2790,7 @@ const writeAll = () => {
     const dec = JSON.parse(fs.readFileSync(new URL('../static/data/cfb-declare.json', import.meta.url), 'utf8'));
     if (dec.draft === SEASON + 1) for (const r of [...out.all, ...outFcs.all, ...prosOf()]) {
       const st = dec.by[`${r.name}|${r.team}`]?.[0];
-      r.portLock = st === 'P' ? 1 : null;
+      r.portLock = st === 'P' ? 1 : null; r.decLock = st === 'D' ? 1 : null;
       // U: a lone return report for a top prospect, held until a second outlet backs it (scripts/cfb_declare_track.py held())
       if (st === 'R') r.retLock = 1; else if (st === 'D' || st === 'P' || st === 'U') r.retLock = null;
     }
@@ -3187,7 +3187,8 @@ if (fs.existsSync(TFIT)) {
     lockP = CR.lockP?.cfb ?? null;
   } catch {}
   console.log(`return reports: ${locks.size} locked for ${SEASON + 1}${lockP != null ? `, Transfer% ${lockP}` : ', tag only'}`);
-  tctx = { locks, lockP, coachOpen, fit: JSON.parse(fs.readFileSync(TFIT, 'utf8')), season: SEASON, geo, norm, roster, recruits: espnRec, winp, newcomers,
+  let stay = null; try { stay = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cfb_portal_stay.json'), 'utf8')); } catch {}
+  tctx = { stay, locks, lockP, coachOpen, fit: JSON.parse(fs.readFileSync(TFIT, 'utf8')), season: SEASON, geo, norm, roster, recruits: espnRec, winp, newcomers,
     pfnIx: pfnIndex(pfn, SEASON, n => idxAll.resolve(n), norm, volume), played: new Set((pstats || []).map(x => String(x.playerId))),
     gp: Object.keys(gpl).length ? gpl : null, teamGames };
   writeAll();
@@ -3208,6 +3209,18 @@ if (fs.existsSync(TFIT)) {
       for (const x of R.redshirts || []) put(x, 1 - (F.redshirt?.away ?? 0), 'redshirt');
       for (const x of R.class || []) put(x, 1 - (F.away1 ?? 0), 'recruit');
     } catch {}
+    // portal entrants who have committed (data/cfb_portal_track.json): off the market, and on the new school's roster
+    try {
+      const K = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cfb_portal_track.json'), 'utf8'));
+      if (K.cycle === SEASON + 1) {
+        const at = Object.fromEntries(teamList.map(t => [t.team, t.tid])), row = Object.fromEntries(all.map(r => [norm(r.name) + '|' + r.team, r]));
+        for (const x of K.players) {
+          const r = row[norm(x.name) + '|' + x.from], tid = at[x.to], g = r?.pos === 'DT' ? 'DL' : r?.pos; if (x.st !== 'committed' || !r) continue;
+          r.portTo = x.to;
+          if (tid && g && r.fv != null) (((adds[tid] ||= {})[g]) ||= []).push({ name: r.name, fv: r.fv, stay: 1 - (tctx.stay?.stay ?? 0), kind: 'new', team: r.team, ...(r.spot ? { spot: r.spot } : {}) });
+        }
+      }
+    } catch (e) { console.log(`portal commitments: ${e.message.slice(0, 160)}`); }
     let dev = null; try { dev = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cfb_dev_fit.json'), 'utf8')); } catch {}   // scripts/cfb_dev_fit.py
     const tb = teamBuilder(all, teamList, { fit: tctx.fit, geo, price: nilMarket.price, season: SEASON, young, adds, dev, coachFlows: coachMkt?.flows || [],
       coachOpen: Object.fromEntries((coachMkt?.teams || []).map(t => [t.tid, t.open ?? 0])) });

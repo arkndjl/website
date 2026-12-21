@@ -42,6 +42,11 @@ jobs:
           python3 scripts/tab_seasons.py --test
           python3 scripts/cfb_declare_track.py --test
           python3 scripts/cfb_mock_missing.py --test
+          python3 scripts/rotowire.py --test
+      - name: NFL postseason sims and last week, CFB bowl opt-outs and known plans
+        run: |
+          python3 scripts/nfl_games.py --test
+          node scripts/cfb_bowl_out.mjs --test
       - name: Series MVP rule and half scores
         run: node scripts/series_mvp.mjs --test
       - name: 1NT next events self-test (scripts/next_events.mjs)

@@ -43,7 +43,7 @@ export function marketHome(line, h, a, spread = null) {
   return spread != null && isFinite(spread) && Math.abs(Math.abs(spread) - Math.abs(v)) < 0.01 ? +spread : null;
 }
 
-function test() {
+async function test() {
   const ok = (c, m) => { if (!c) { console.error('FAIL', m); process.exit(1); } };
   const F = { rates: { base: .1, tiers: [0, 32, 100, 250], cell: { '0|0': .12, '0|1': .7, '2|0': .5, '4|0': .3 }, tier: { 1: .6, 3: .4 } } };
   const near = (a, b) => Math.abs(a - b) < 1e-9;
@@ -59,6 +59,12 @@ function test() {
   ok(marketHome('ALA -1.5', { abbr: 'ALA' }, { abbr: 'LSU' }) === -1.5 && marketHome('LSU -3', { abbr: 'ALA' }, { abbr: 'LSU' }) === 3, 'line');
   ok(marketHome('AFA -10.5', { abbr: 'AF' }, { abbr: 'UTSA' }, -10.5) === -10.5 && marketHome('AFA -10.5', { abbr: 'AF' }, { abbr: 'UTSA' }) === null, 'line under another abbreviation');
   ok(boxNames({ 1: { teams: { 9: { 77: { n: 'X Y' } } } } })[77] === 'X Y', 'box names');
-  console.log('cfb bowl opt-out tests ok');
+  // next season's odds once his plans are known (scripts/cfb_transfer.mjs knownOdds)
+  const { knownOdds } = await import('./cfb_transfer.mjs'), S = { stay: .05, landPlayed: .82, land: .74 }, sum = x => x.transferP + x.stayP + x.exitP;
+  const p = knownOdds({ portLock: 1, transferP: .08, draftP: .01 }, false, .03, S, true), d = knownOdds({ decLock: 1, draftP: .4 }, true, .03, S, true),
+    k = knownOdds({ retLock: 1, transferP: .5, draftP: .02 }, true, .03, S, true);
+  ok(p.stayP === .05 && p.transferP === .82 && d.stayP <= .02 && k.stayP > .9 && k.transferP <= .03, 'known plans');
+  ok([p, d, k].every(x => Math.abs(sum(x) - 1) < 1e-9) && knownOdds({ transferP: .5 }, false, .03, S, true) === null, 'odds sum to 1, and the model stands when nothing is known');
+  console.log('cfb bowl opt-out and known plans tests ok');
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href && process.argv.includes('--test')) test();
