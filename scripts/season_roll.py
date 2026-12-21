@@ -331,8 +331,9 @@ def _test():
     # due and not yet done: the workflow runs this test before the roll, so on the step's day it would stop the roll
     today = S.today()
     done = load_state().get('done', {})
+    # (a step counts from the day its early warning opens: the NFL season key turns on Mar 1 and its step is dated Mar 2)
     due = {(sp, st['key']) for sp, st in step_rows(today) if st['do'] == 'bump' and st['id'] not in done
-           and st['on'] <= today.isoformat()}
+           and dt.date.fromisoformat(st['on']) - dt.timedelta(days=int(st.get('lead', 0))) <= today}
     for sport, c in S.load().items():
         for b in c.get('bumps', []):
             have = read_have(open(os.path.join(ROOT, b['file'])).read(), b)
@@ -363,12 +364,14 @@ def _test():
                 assert not bump_plan(sport, st['key'], d, tmp), st['id']
                 n += 1
         # a step whose check fails puts the file back
+        # (the constant is set a year back first, so the case holds on any day, also after the real bump has run)
         st = {'id': 't', 't': 't', 'key': 'season', 'test': ['false']}
         p = os.path.join(tmp, 'scripts/cfb_dob.py')
-        shutil.copy(os.path.join(ROOT, 'scripts/cfb_dob.py'), p)
-        before = open(p).read()
-        res, _ = do_bump('cfb', st, dt.date(2027, 5, 2), tmp, dry=False)
-        assert res == 'alert' and open(p).read() == before
+        bd = next(b for b in S.load()['cfb']['bumps'] if b['file'] == 'scripts/cfb_dob.py')
+        before = apply_bump(open(os.path.join(ROOT, 'scripts/cfb_dob.py')).read(), bd, want_of('cfb', bd, today) - 1)
+        open(p, 'w').write(before)
+        res, _ = do_bump('cfb', st, today, tmp, dry=False)
+        assert res == 'alert' and open(p).read() == before, (res, 'the failed bump was not put back')
     # archive in dry mode finds the files
     for sport, st in step_rows(today):
         if st['do'] == 'archive':
