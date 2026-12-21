@@ -3569,13 +3569,35 @@ if (model && teamList.length) {
       (ev.vsPolls || []).map(v => `${v.season} ${v.poll} ${v.pollPct} vs ours ${v.oursPct} (n ${v.n})`).join(' · '));
   } catch (e) { console.log(`rankings: ${e.stack?.slice(0, 400)}`); }
 }
+// Kalshi's round 1 and top 10 draft markets for the predictive mock (kalshiSlots in cfb_teams.mjs, used only in the
+// last 30 days before the draft): { [nameKey]: { 32: mid, 10: mid } }, an open market's mid when both sides quote inside
+// 30 cents (the futures consensus rule, scripts/futures_markets.py). Empty when Kalshi lists no such market yet
+async function fetchKalshiDraft(year) {
+  const out = {}, yy = String(year).slice(2);
+  for (const [ev, T] of [['R1', 32], ['10', 10]]) {
+    let j = null;
+    for (let i = 0; i < 4 && !j?.markets; i++) {
+      try { j = await get(`https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXNFLDRAFTTOP-${yy}-${ev}&status=open&limit=1000`, 'json'); } catch { j = null; }
+      if (!j?.markets) await sleep(1500 * (i + 1));
+    }
+    let n = 0;
+    for (const m of j?.markets || []) {
+      const b = parseFloat(m.yes_bid_dollars), a = parseFloat(m.yes_ask_dollars), who = m.custom_strike?.Person || m.yes_sub_title;
+      if (!who || !(a > 0) || !(b >= 0) || a - b > 0.3) continue;
+      (out[nameKey(who)] ||= {})[T] = Math.round((a + b) / 2 * 1000) / 1000; n++;
+    }
+    console.log(`kalshi draft ${ev}: ${n} priced of ${(j?.markets || []).length}`);
+  }
+  return out;
+}
+const kalshiDraft = tank ? await fetchKalshiDraft(SEASON + 1).catch(e => (console.log(`kalshi draft: ${e.message.slice(0, 100)}`), {})) : {};
 if (tank) {
   // predictive (data/cfb_mock_pred.json), blended (data/cfb_mock.json) and conviction (data/cfb_mock_conv.json) mocks, graded by each other
-  const { pred, blend, conv } = mockDrafts([...out.all, ...outFcs.all, ...prosOf()], tank, 7, { ...draftPriors(), futureTrades: nflTradesNext || [], draftYear: SEASON + 1 });
+  const { pred, blend, conv } = mockDrafts([...out.all, ...outFcs.all, ...prosOf()], tank, 7, { ...draftPriors(), futureTrades: nflTradesNext || [], draftYear: SEASON + 1, kalshi: kalshiDraft });
   // the probabilistic mock (mockSims): each prospect's P(round 1), 80% pick range and likeliest team, on his board row
   // (mk: [r1, lo, hi, team, share]; the dropdown) and in each pick's report. Noise fit: data/cfb_mock_noise.json
   const NZ = path.join(ROOT, 'data', 'cfb_mock_noise.json'), nz = fs.existsSync(NZ) ? JSON.parse(fs.readFileSync(NZ, 'utf8')) : null;
-  const sims = mockSims([...out.all, ...outFcs.all, ...prosOf()], tank, 7, { ...draftPriors(), asof: out.asof, draftYear: SEASON + 1,
+  const sims = mockSims([...out.all, ...outFcs.all, ...prosOf()], tank, 7, { ...draftPriors(), asof: out.asof, draftYear: SEASON + 1, kalshi: kalshiDraft,
     noise: nz?.spec === 'round' ? { beta: nz.theta, sp: nz.sp, k: nz.k } : undefined });
   for (const r of [...out.all, ...outFcs.all, ...prosOf()]) { const x = sims.players[`${r.name}|${r.team}`]; r.mk = x ? [x.r1, x.lo, x.hi, x.tm, x.tp] : null; }
   const pc = x => x >= 0.995 ? '>99%' : x < 0.005 ? '<1%' : `${Math.round(x * 100)}%`;

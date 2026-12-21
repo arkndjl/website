@@ -723,6 +723,10 @@
   Kalshi's 2026 round 1 and top 10 markets beat the board chance the eve of the draft (t -2.80, -2.00), top 3 lost, the blend lost to
   the market alone (retest `nfl_mock_kalshi`; settled candles stay on Kalshi's historical API, so no forward log). Robots bar
   NFL Mock Draft Database, The Draft Network and Bleacher Report.
+  Shipped on Noah's call all the same (Dec 21): in the last 30 days before the draft the predictive mock moves a prospect Kalshi
+  prices inside (.1, .9) in its round 1 or top 10 market to the slot the price implies, ln T - draftSd x probit(q), averaged over the two
+  (`kalshiSlots` / `KALSHI_DAYS` / `KALSHI_Q` in cfb_teams.mjs, `fetchKalshiDraft` in fetch_cfb.mjs; blend half, conviction none; Draft%
+  keeps the boards' xPick); the pick's Slot line names the prices. Inside the band on 2026 round 1 still read t -2.87, top 10 t -1.67.
 - `node scripts/gfx_terms/render.mjs` fills gfx.js's Hugo tags itself; a new tag in gfx.js needs a line there.
 
 ## Scheduled retests (data/retests.json; Noah, Nov 28)

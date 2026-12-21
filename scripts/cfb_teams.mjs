@@ -1284,7 +1284,36 @@ function xPickPool(rows, P, mode = 'pred', opts = {}) {
   // position's draft value is shifted until its consensus-ranked players sit, on average, as far from the
   // consensus in log rank as everyone else does (shrunk to 0 at MKT_POS_K players); FV and within-position order are untouched
   P.posAdj = mktPosAdj(pool, rank);
-  return done(finishPool(pool, P));
+  finishPool(pool, P);
+  if (opts.kalshi) kalshiSlots(pool, P);
+  return done(pool);
+}
+// Kalshi's draft markets (Noah's call, Dec 21 2026): in the last KALSHI_DAYS before the draft, a prospect Kalshi lists in
+// its round 1 or top 10 market (P.kalshi, fetch_cfb.mjs fetchKalshiDraft: { [nameKey]: { 32: q, 10: q } }) takes the
+// slot his price implies on the mock's own log scatter, ln xPick = ln T - draftSd(today) x probit(q), the mean over the
+// markets that list him inside (.1, .9), in place of the board's xPick (a price near 0 or 1 says little about where he
+// goes inside the cut: a top-10 lock at .95 would read as pick 4 whatever his board slot; inside the band on 2026 the
+// market still beat the board on round 1, t -2.87, and on the top 10, t -1.67). The predictive mock only (the blend takes half of it through its
+// geometric midpoint, the conviction mock none). On the settled 2026 markets the eve of the draft the market beat the
+// board's chance on round 1 (log loss .294 against .560, t -2.80) and the top 10 (.160 against .261, t -2.00) and a blend
+// of the two did worse than the market alone (scripts/research/draft_sources_dec21/, retest nfl_mock_kalshi); one draft,
+// short of the registered gate, so this is a call, not a pass. Draft% and the draft odds keep the boards' xPick
+export const KALSHI_DAYS = 30, KALSHI_Q = [0.1, 0.9];
+export function kalshiSlots(pool, P) {
+  const K = P.kalshi;
+  if (!K || !Object.keys(K).length) return;
+  const asof = P.asof ? new Date(P.asof) : new Date(), y = P.draftYear ?? (asof.getUTCMonth() >= 4 ? asof.getUTCFullYear() + 1 : asof.getUTCFullYear());
+  if ((draftDay(y) - asof) / 864e5 > KALSHI_DAYS) return;
+  const sd = draftSd(asof, y);
+  let n = 0;
+  for (const p of pool) {
+    const q = K[nameKey(p.name)];
+    if (!q) continue;
+    const ls = Object.entries(q).filter(([, v]) => v > KALSHI_Q[0] && v < KALSHI_Q[1]).map(([T, v]) => Math.log(+T) - sd * probit(v));
+    if (!ls.length) continue;
+    p._xBoard = p._x; p._x = Math.exp(ls.reduce((a, b) => a + b, 0) / ls.length); p._kx = q; n++;
+  }
+  P.kalshiN = n;
 }
 const MKT_POS_K = 6, MKT_POS_TOP = 150, MKT_POS_ITER = 6;
 function mktPosAdj(pool, rank) {
@@ -1535,7 +1564,8 @@ function pickReport(k, { p, needs: scored, dup, room: ctxRoom = [], top = 0, rep
   if (k.via) lines.push(['Pick', `${k.via} R${k.round}${k.cond ? ' (conditional)' : ''}; to ${k.viaTo}${k.deal ? `; ${k.deal} trade` : '; pick trade'}.`]);
   // slot: expected pick, market, our board
   let slot = conv ? `${k.mRk != null ? `model board #${k.mRk} (model FV ${k.fvM})` : `model FV ${k.fvM}`}, pick ${k.pick}; cons ${k.cons != null ? `#${k.cons}` : 'unranked'}; BB #${k.bb}`
-    : `xPick ${k.xPick}, pick ${k.pick}; cons ${k.cons != null ? `#${k.cons} (${p.consN || 1}/10 boards)` : 'unranked'}; BB #${k.bb}`;
+    : `xPick ${k.xPick}, pick ${k.pick}; cons ${k.cons != null ? `#${k.cons} (${p.consN || 1}/10 boards)` : 'unranked'}; BB #${k.bb}`
+      + (k.kx ? `; Kalshi ${Object.entries(k.kx).sort((a, b) => a[0] - b[0]).map(([T, q]) => `${T === '32' ? 'R1' : 'top ' + T} ${Math.round(q * 100)}%`).join(', ')} (boards' xPick ${k.xBoard})` : '');
   if (conv) { if (k.pick < k.mRk - 5) slot += `; ${k.mRk - k.pick} ahead of model rank${ni >= 0 ? ' (need)' : ''}`; }
   else if (k.pick < 0.67 * k.xPick && k.pick < k.xPick - 5) slot += `; ${k.xPick - k.pick} ahead of xPick${ni >= 0 ? ' (need)' : ''}`;
   else if (!conv && k.pick > 1.5 * k.xPick && k.pick > k.xPick + 5) slot += `; ${k.pick - k.xPick} past xPick`;
@@ -1652,7 +1682,7 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
   // the modal mock drafts the likely entrants (entrants); a simulated draft (mockSims) starts from the whole pool and each
   // prospect declares or stays at his own odds (declareOdds), his xPick moved by a board shock held for the whole
   // draft; kickers and punters keep their slots
-  const all = xPickPool(rows, P, mode, { spec: true, n: order.length });
+  const all = xPickPool(rows, P, mode, { spec: true, n: order.length, kalshi: true });
   const pool = noise ? all : entrants(all, P);
   if (noise) for (const p of pool) {
     if (SPEC_SLOT[p.pos]) continue;
@@ -1867,7 +1897,7 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
       name: pl.name, pos: bestPos, group: nk, spot: moved ? null : best.ol ? nk : olSpot(pl.spot), movedFrom: moved ? pl.pos : null, moveWhy: moved ? pl.moveWhy : null,
       school: pl.team, logo: pl.logo, fv: pl.fv, plus: pl.plus, fcs: pl.div === 'FCS' || null,
       cls: pl.cls, age: pl.age ?? pl.ageEst, ageEst: pl.age == null, ovr: pl.ovr, need: ni >= 0 ? `need #${ni + 1}` : null,
-      cons: pl.consRk ?? null, xPick: Math.round(pl._x), ...(conv ? { fvM: Math.round(meanAt(pl, gradeX(pl) - (pl.consAdj ?? 0))), mRk: pl._mRk } : {}) });
+      cons: pl.consRk ?? null, xPick: Math.round(pl._x), ...(pl._kx && !conv ? { kx: pl._kx, xBoard: Math.round(pl._xBoard) } : {}), ...(conv ? { fvM: Math.round(meanAt(pl, gradeX(pl) - (pl.consAdj ?? 0))), mRk: pl._mRk } : {}) });
   }
   if (noise) { for (const p of pool) { delete p._dv; delete p._mRk; delete p._x; } return { picks }; }
   // UDFA signings: the best left, each with his likeliest team (UDFA_FIT)
