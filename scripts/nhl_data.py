@@ -92,6 +92,30 @@ def _done(S):
     return S < current_season()
 
 
+def report(path, S, gtype=2, tries=4):
+    """every row of a stats-API season report ('skater/summary', 'skater/realtime', 'goalie/summary'...), one row a player.
+    Since Dec 2026 the API refuses a bare seasonId= filter (400 "Unsupported request (SEASON)") and takes its own site's
+    form, a seasonId range. Raises when the rows are not the query's total: a refused or short answer read as "no data"
+    put the Selke and Byng models on zeros and dropped the accents from every name (found Dec 21 2026)"""
+    srt = '%5B%7B%22property%22:%22playerId%22,%22direction%22:%22ASC%22%7D%5D'
+    url = (f'{STATS}/{path}?isAggregate=false&isGame=false&sort={srt}&limit={PAGE}'
+           f'&cayenneExp=gameTypeId={gtype}%20and%20seasonId%3C={sid(S)}%20and%20seasonId%3E={sid(S)}')
+    rows, total = {}, None
+    start = 0
+    while total is None or start < total:
+        j = get(f'{url}&start={start}', tries=tries)
+        if not j or 'data' not in j:
+            raise RuntimeError(f'stats API: no answer for {path} {S} start={start}')
+        total = j.get('total') or 0
+        if not j['data']:
+            break
+        rows.update({r['playerId']: r for r in j['data']})
+        start += len(j['data'])
+    if len(rows) != total:
+        raise RuntimeError(f'stats API: {len(rows)} of {total} rows for {path} {S}')
+    return list(rows.values())
+
+
 _NAMES = {}
 
 
@@ -109,17 +133,14 @@ def player_names(S, max_age_h=24):
         return old
     out = {}
     for kind in ('skater', 'goalie'):
-        for start in range(0, 3000, 100):
-            j = get(f'{STATS}/{kind}/summary?isAggregate=true&isGame=false&start={start}&limit=100'
-                    f'&cayenneExp=seasonId={sid(S)}%20and%20gameTypeId=2', tries=2)
-            data = (j or {}).get('data')
-            if data is None:
-                return old            # a failed page: the last full pull, not half a list
-            for r in data:
-                if r.get(f'{kind}FullName'):
-                    out[str(r['playerId'])] = r[f'{kind}FullName']
-            if len(data) < 100:
-                break
+        try:
+            data = report(f'{kind}/summary', S, tries=2)
+        except RuntimeError as e:
+            print('nhl names:', e, file=sys.stderr, flush=True)
+            return old                # a failed page: the last full pull, not half a list
+        for r in data:
+            if r.get(f'{kind}FullName'):
+                out[str(r['playerId'])] = r[f'{kind}FullName']
     if out:
         save(fn, out)
         _NAMES[S] = out
