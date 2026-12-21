@@ -1844,7 +1844,13 @@
    "due": "2026-12-15",
    "trigger": "the pWAR fit in scripts/nhl_war.py with the term added",
    "gate": "next-season WAR error t <= -2 leaving one season out, worse on none past 1",
-   "run_hint": "scripts/research/ovr_nov28/suite.py shrink feature in the pWAR fit"
+   "run_hint": "scripts/research/ovr_nov28/suite.py shrink feature in the pWAR fit",
+   "result": {
+    "d": "2026-12-21",
+    "v": "f",
+    "e": "the career-shrunk rate added to each group's pWAR fit, seasons through 2025-26, one season out: next-season WAR error got worse for forwards (t 1.91), defencemen (t 2.31) and goalies (t .76). It stays an OVR input only (scripts/research/audit_dec21/hockey/pwar.py, P1)",
+    "tt": 1.91
+   }
   },
   {
    "key": "nfl_rb_credit",
@@ -3733,7 +3739,13 @@
    "due": "2026-12-16",
    "trigger": "with live_cal_cross_sport: rebuild each 2008-19 class's January board as the live code builds it (slot from rank, NHLe to date shrunk by NHLE_K, live class strength), class held out, and read the top 10, 25 and 64 given against became",
    "gate": "a top band off by 2+ FV at t >= 2 across classes means the map is refit on the live arithmetic, which ships if the top-64 squared error is better at t <= -2 with the class held out and the forward classes (2016-19) agree in sign",
-   "run_hint": "scripts/data/hockey_rows.json.gz (css mid and final on each row); hockey_prospects.py fit(frozen=True) for the class-out grades"
+   "run_hint": "scripts/data/hockey_rows.json.gz (css mid and final on each row); hockey_prospects.py fit(frozen=True) for the class-out grades",
+   "result": {
+    "d": "2026-12-21",
+    "v": "f",
+    "e": "January boards of 2008-19 rebuilt on the live arithmetic, class held out: the top 10 were given 50.1 and became 51.7 (t 2.22), the top 25 44.5 and 45.1 (t 1.28), the top 64 38.3 and 37.6 (t -1.42), under the 2 FV line, so the map stays. A refit map would have moved top-64 squared error 134.36 to 133.99 (t -.38, 6 of 12). The NHL part of live_cal_cross_sport reads the same: pipeline years 1 to 4 were inside 1.2 FV in every band (scripts/research/audit_dec21/hockey/rankmap.py, H1)",
+    "tt": -0.38
+   }
   },
   {
    "key": "soccer_odds_spread",
@@ -5071,7 +5083,13 @@
    "due": "2027-01-31",
    "trigger": "by hand, any time (past seasons only)",
    "gate": "the tab's own gate: pinball loss of the WAR percentiles, leave one season out, paired t <= -2, coverage held",
-   "run_hint": "python3 scripts/player_pctl.py --fit nhl (with the prior swapped for skaters)"
+   "run_hint": "python3 scripts/player_pctl.py --fit nhl (with the prior swapped for skaters)",
+   "result": {
+    "d": "2026-12-21",
+    "v": "s",
+    "e": "pinball loss of the skaters' and goalies' 20 / 50 / 80% WAR .3377 to .3258 (t -11.35, 13 of 13 seasons 2013-26), forwards t -9.52, defencemen t -7.94, median error .847 to .817, coverage .198 / .502 / .795. With pWAR's coefficients fit on earlier seasons only, t -8.64, 9 of 9. Goalies keep the Marcel (scripts/research/audit_dec21/hockey/pctl.py, P3)",
+    "tt": -11.35
+   }
   },
   {
    "key": "awards_nhl_rate_pwar",
@@ -5101,7 +5119,13 @@
    "due": "2027-01-31",
    "trigger": "by hand, any time (past seasons only)",
    "gate": "the backup passes the starter in ice time a game next season, log loss, paired t <= -2 by season",
-   "run_hint": "python3 scripts/research/ctx_nov27/nhl/test.py (test B with pwar / toi)"
+   "run_hint": "python3 scripts/research/ctx_nov27/nhl/test.py (test B with pwar / toi)",
+   "result": {
+    "d": "2026-12-21",
+    "v": "f",
+    "e": "who passes the starter in ice time a game next season, log loss .4371 to .4346 (t -.56, 7 of 11 seasons), so the grade stays. On next season's GAR gap pWAR had the smaller squared error (.302 to .268, t -9.83), which was reported and not the gate (scripts/research/audit_dec21/hockey/pctl.py, B1)",
+    "tt": -0.56
+   }
   },
   {
    "key": "soccer_sv_sides",
@@ -5617,6 +5641,38 @@
    "trigger": "the 2027 draft's settled KXNFLDRAFTTOP-27 markets, scored against the live consensus vintage and the mock's own chances (git history of data/cfb_mock*.json)",
    "gate": "scripts/research/draft_sources_dec21/prereg.md test 3 on 2026 and 2027 pooled, t by draft",
    "run_hint": "python3 scripts/research/draft_sources_dec21/kalshi_pull.py && python3 scripts/research/draft_sources_dec21/kalshi.py (set the draft year)"
+  },
+  {
+   "key": "nhl_game_settings_close",
+   "t": "NHL game model: rating settings picked on the closing line instead of the result",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026: K 6, reg .35, half-life 60, carry .3, pen 1 fit the closing log-odds best on 2016-23. Held 2024-26 log loss .66818 to .66651 (t -2.30), but the tune seasons went .65173 to .65261 (t 1.47) and the playoffs guard read t 1.44, so it did not ship. The live settings had been picked on those tune results. A closing-line target for the win weights failed too (half weight held t -1.13, tune t .57)",
+   "after": "nhl:champ:2027",
+   "lag": 14,
+   "trigger": "2026-27 finished (the first season neither pick has seen)",
+   "gate": "log loss on 2026-27 against the live settings, paired t <= -2 by week, playoffs no worse past t 1",
+   "run_hint": "python3 scripts/research/audit_dec21/hockey/games.py (G2, add 2026-27)"
+  },
+  {
+   "key": "nhl_pwar_state_space_d",
+   "t": "NHL pWAR for defencemen: ratings carried game to game (state space) in place of the season Marcel",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026: next-season WAR a 60 r .4413 to .4473, error t -1.87, 11 of 16 seasons, the later half alone t -1.34. Forwards tied (t -.88)",
+   "after": "nhl:champ:2027",
+   "lag": 14,
+   "trigger": "2026-27 finished",
+   "gate": "next-season WAR a 60 error, one season out with 2026-27 as an outcome, t <= -2 and 2026-27 alone the same sign",
+   "run_hint": "python3 scripts/research/audit_dec21/hockey/pwar.py (P2)"
   }
  ]
 }

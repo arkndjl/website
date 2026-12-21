@@ -445,7 +445,33 @@ def odds_for(gs, fresh=False, workers=8):
         return {k: v for k, v in res if v}
 
 
+def _test():
+    """report() asks in the site's own range form, pages to the total, and raises on a refused or short answer"""
+    global get
+    live, asked = get, []
+    try:
+        def two(url, **k):
+            asked.append(url)
+            i = int(url.rsplit('start=', 1)[1])
+            return {'total': 3, 'data': [{'playerId': p} for p in (1, 2, 3)[i:i + 2]]}
+        get = two
+        assert [r['playerId'] for r in report('skater/summary', 2027)] == [1, 2, 3] and len(asked) == 2
+        assert all('seasonId%3C=' in u and 'seasonId%3E=' in u and 'seasonId=' not in u for u in asked)
+        for bad in (None, {'message': 'Unsupported request (SEASON)'}, {'total': 3, 'data': []}):
+            get = lambda url, _b=bad, **k: _b
+            try:
+                report('skater/summary', 2027)
+            except RuntimeError:
+                continue
+            raise AssertionError(f'{bad} read as an answer')
+    finally:
+        get = live
+    print('nhl_data: tests pass')
+
+
 if __name__ == '__main__':
+    if '--test' in sys.argv:
+        _test(); sys.exit(0)
     lo, hi = int(sys.argv[1]), int(sys.argv[2])
     mp = moneypuck_teams()
     for S in range(lo, hi + 1):

@@ -1070,6 +1070,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
       'CBB mocks', ['CBB']),
     E('P20 / P50 / P80 projections', 'The 20th, 50th and 80th percentile of WAR, VORA and stats, for the full season and the rest of the season.',
       ['Rest of season = rate × exposure (minutes, TOI, snaps), where the rate is a Marcel 1 / .7 / .5 with a fitted shrink.',
+       'An NHL skater\'s WAR starts from last season\'s pWAR rate, and goalies keep the Marcel.',
        'It is recalibrated for each season-left bin, and checked by PIT on held-out seasons (+/- .03 overall).'],
       'projections tab on NFL, NBA, NHL pages', ['NFL', 'NBA', 'NHL']),
     E('Player game projections', 'Per-game points, rebounds and assists (NBA, CBB) and fantasy lines (NFL, CFB).',
