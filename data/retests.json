@@ -5401,6 +5401,57 @@
    "run_hint": "python3 scripts/nba_lineups.py --pull 2013 2027, then python3 scripts/research/arkpm_openrapm_dec21/test.py"
   },
   {
+   "key": "arkpm_within_box_adj",
+   "t": "OpenRAPM's Box Adj on pARKPM: teammates and opponents on court, possession share and on-off moving credit inside a team",
+   "kind": "failed",
+   "was": "Dec 21 2026 (scripts/research/arkpm_within_dec21/): within-team test t -5.13, but player RMSE 1.1943 to 1.6300 and next-season team net R2 .6765 to .6589 (P(better) .06)",
+   "trigger": "2026-27 finished, or box rates and shot zones by lineup from a source the runner can read",
+   "gate": "scripts/research/arkpm_within_dec21/prereg.md",
+   "run_hint": "python3 scripts/research/arkpm_within_dec21/test.py",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "how": "hand",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1
+  },
+  {
+   "key": "arkpm_within_box_prior",
+   "t": "A box prior fit to multi-season RAPM (LightGBM a side, player folds) on pARKPM",
+   "kind": "failed",
+   "was": "Dec 21 2026 (scripts/research/arkpm_within_dec21/): blended, within-team t -4.64, team R2 .6766 (P .50), player RMSE 1.7543; alone, team R2 .5129",
+   "trigger": "2026-27 finished, or a fuller box panel (per-100 rates, tracking) for the features",
+   "gate": "scripts/research/arkpm_within_dec21/prereg.md",
+   "run_hint": "python3 scripts/research/arkpm_within_dec21/test.py",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "how": "hand",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1
+  },
+  {
+   "key": "arkpm_within_layer",
+   "t": "The within-team part of a lineup ridge on pARKPM (team mean held, the split inside a team doubled)",
+   "kind": "deferred",
+   "was": "Dec 21 2026 (scripts/research/arkpm_within_dec21/): within-team test t -5.08, next-season team net R2 .6765 to .6932 (P(better) 1.00, 8 of 9 pairs at every size from .5 to 3), player RMSE 1.1943 to 1.3390 (t 9.90) against next season's ARKPM; failed the player gate, waits on Noah's call on the gate",
+   "trigger": "Noah's call on letting the team test decide a change that holds team levels, else 2026-27 finished",
+   "gate": "scripts/research/arkpm_within_dec21/prereg.md",
+   "run_hint": "python3 scripts/research/arkpm_within_dec21/test.py",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "how": "hand",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1
+  },
+  {
    "key": "nhl_pwar_aging_res",
    "t": "NHL pARKHPM with an aging curve fit on its own next-season miss",
    "sp": [
