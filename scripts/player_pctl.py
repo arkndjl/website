@@ -889,7 +889,7 @@ def project(sport, S, cur, tlen, value_td, X=None):
     targets = [t for t in spec['targets'] if fit['ship'].get(t[0])]
     out = []
     for pid, p in cur.items():
-        tl = tlen.get(p['tm'], 82 if sport != 'nfl' else 17)
+        tl = tlen.get(p['tm']) or (17 if sport == 'nfl' else max(tlen.values(), default=82))
         rem = max(0, tl - p['tg'])
         if p['g'] <= 0:
             continue
@@ -1095,7 +1095,7 @@ def build_nhl():
         if p['id'] in cur and p.get('war') is not None:
             val[p['id']] = (p['war'], p['toi'])
             cur[p['id']]['ph'] = p.get('ph')
-    rows, targets = project('nhl', S, cur, {t: 82 for t in tg}, val)
+    rows, targets = project('nhl', S, cur, {t: D.season_len(S) for t in tg}, val)      # 84 games from 2026-27
     age = {p['id']: (p.get('age'), p.get('ax')) for p in site['players']}
     gp = nhl_prior_gp(S)
     for r in rows:
