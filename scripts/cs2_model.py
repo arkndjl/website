@@ -70,7 +70,7 @@ OUT = ROOT / "data" / "cs2.json"
 LOGOS = ROOT / "static" / "img" / "cs2"
 SAMPLE = VRS / "data" / "matchdata_sample_20230829.json"
 TUNE = ("2024-08-07", "2025-06-30")
-HELD = ("2025-07-01", "2099-12-31")
+HELD = ("2025-07-01", "2026-11-10")   # Nov 11 2026 on is the lockbox year: not read here
 BURN = "2024-03-15"
 TOP = 50
 ARK_N = 300  # ARK Ranking depth (was 100 before the lower-tier teams joined the pool, Nov 23 2026)
@@ -95,8 +95,19 @@ def kfac(p, n):
 
 
 def warm_start(p):
-    """Valve's 2022-23 sample season played forward (nicks join the live rosters); centred on its mean."""
-    if not SAMPLE.exists() or not p.get("warm"):
+    """Where a player starts: Valve's 2022-23 sample season played forward (nicks join the live rosters; centred on its mean),
+    else his ESEA rating on the pro scale (scripts/cs2_start.py, Dec 21 2026) while the setting `start` is on."""
+    es = {}
+    if p.get("start"):
+        es = {q: v[0] for q, v in json.loads((ROOT / "data" / "cs2_start.json").read_text())["by"].items()}
+    return {**es, **sample_start(p)}
+
+
+def sample_start(p):
+    if not p.get("warm"):
+        return {}
+    if not SAMPLE.exists():   # the board shifts about 60 Elo without it: a runner that lost Valve's repo says so
+        print(f"cs2: {SAMPLE.name} is missing, every player starts at {p['mu_new']}", file=sys.stderr)
         return {}
     d = json.load(open(SAMPLE))
     pl, pn = {}, defaultdict(int)
@@ -145,65 +156,21 @@ class Vrs:
         return m[max(ds)] if ds else m[min(m)]
 
 
-def repeat_copies(series, bo3=None):
-    """-> [(index kept, [every index of the same series])], in order. Valve lists one series once for every roster that
-    inherited it, so the matches of a five that changed organisation stand under both names (same day, same two fives; 9,624
-    of 37,399 rows, Nov 24 2026). The replay rated each copy after the first had updated the players, which leaked results
-    into the backtest (held ll .5538 with the copies, .6134 on first rows only).
-    With bo3 the copy that joins a bo3.gg match is kept, and copies that join different matches are different series. Until
-    Dec 21 2026 the first row stood: 4,622 of 25,722 series kept a name that joined nothing, lost their maps and came back
-    as lower-tier extras (scripts/research/audit_dec21/cs2). Same day and 4+ of both fives shared is a repeat as well, and so
-    is a copy with one side's players missing that has the other five and its result."""
-    joined = {i: m[0] for i, m in bo3.join(series).items()} if bo3 is not None else {}
-    groups, out = {}, []
+def repeats_dropped(series):
+    """Indices of the series to keep: Valve's detail pages list one series several times under other team names (same
+    day, same two fives, 98.4% the same winner; 9,624 of 37,399 rows, Nov 24 2026). The replay rated each copy after
+    the first had updated the players, which leaked results into the backtest (held ll .5538 with the copies, .6134 on
+    first rows only; scripts/research/metric_audit_nov24/cs2/team.py). The first row of each (date, five, five) stays."""
+    seen, keep = set(), []
     for j, r in enumerate(series):
         ra, rb = r[4] or [], r[5] or []
-        k = (r[0][:10], frozenset((frozenset(ra), frozenset(rb)))) if len(ra) == 5 and len(rb) == 5 else ("one", j)
-        groups.setdefault(k, []).append(j)
-    for g in groups.values():
-        by = {}
-        for j in g:
-            if j in joined:
-                by.setdefault(joined[j], j)
-        for j in by.values() or [g[0]]:
-            out.append([j, g])
-    # near repeats: one side listed with a substitute
-    out.sort(key=lambda z: (z[0] not in joined, z[0]))
-    day_, drop = defaultdict(list), set()
-    for n, (j, g) in enumerate(out):
-        ra, rb = set(series[j][4] or []), set(series[j][5] or [])
-        if len(ra) < 4 or len(rb) < 4:
-            continue
-        for n0, a0, b0 in day_[series[j][0][:10]]:
-            j0 = out[n0][0]
-            if ((len(ra & a0) >= 4 and len(rb & b0) >= 4) or (len(ra & b0) >= 4 and len(rb & a0) >= 4)) and not (
-                    j in joined and j0 in joined and joined[j] != joined[j0]) and out[n0][1] is not g:
-                drop.add(n)
-                out[n0][1] = out[n0][1] + g
-                break
-        else:
-            day_[series[j][0][:10]].append((n, ra, rb))
-    # copies listed with one side's players missing: another series of that day with 4+ of the listed five and its result
-    for n, (j, g) in enumerate(out):
-        r = series[j]
-        sides = [(set(x), r[3] == w) for x, w in ((r[4] or [], 0), (r[5] or [], 1))]
-        known = [z for z in sides if len(z[0]) >= 4]
-        if len(known) != 1:
-            continue
-        five, won = known[0]
-        for n0, a0, b0 in day_[r[0][:10]]:
-            j0 = out[n0][0]
-            if ((len(five & a0) >= 4 and (series[j0][3] == 0) == won) or (len(five & b0) >= 4 and (series[j0][3] == 1) == won)) \
-                    and not (j in joined and j0 in joined and joined[j] != joined[j0]):
-                drop.add(n)
-                out[n0][1] = out[n0][1] + g
-                break
-    return sorted((j, sorted(g)) for n, (j, g) in enumerate(out) if n not in drop)
-
-
-def repeats_dropped(series, bo3=None):
-    """Indices of the series to keep (repeat_copies)."""
-    return [j for j, _ in repeat_copies(series, bo3)]
+        if len(ra) == 5 and len(rb) == 5:
+            k = (r[0][:10], frozenset((frozenset(ra), frozenset(rb))))
+            if k in seen:
+                continue
+            seen.add(k)
+        keep.append(j)
+    return keep
 
 
 def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
@@ -213,9 +180,7 @@ def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
     snaps: ISO dates; the state before the first series on or after each is kept in state["snaps"] (cs2_events)."""
     warm = {} if ignore_warm else warm_start(p)
     tview, tm = {}, None
-    copies = repeat_copies(series, bo3)
-    keep = [j for j, _ in copies]
-    listed = {j: {key(n) for i in g for n in series[i][1:3]} for j, g in copies}   # every name Valve lists the series under
+    keep = repeats_dropped(series)
     series = [series[j] for j in keep]
     orig = list(range(len(series)))  # combined index -> index in `series` (None: a bo3.gg-only lower-tier match)
     if bo3 is not None and p.get("kx"):
@@ -274,7 +239,7 @@ def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
         va, vb = vrs.get(ka, d), vrs.get(kb, d)
         t = 0.0
         if i in tview:
-            t = tview[i][0] if bo3.is_a(i, tview[i][1], ka) else -tview[i][0]
+            t = tview[i][0] if bo3.k(tview[i][1]) == ka else -tview[i][0]
         jm = bo3.joined.get(i) if bo3 is not None else None
         both = (ra or []) + (rb or [])
         if orig[i] is not None:
@@ -321,7 +286,7 @@ def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
     for w in want:
         kept[w] = {"pl": dict(pl), "pn": dict(pn), "lastros": dict(lastros), "roff": dict(roff), "team": dict(team)}
     return rows, {"pl": pl, "pn": pn, "lastros": lastros, "roff": dict(roff), "team": team, "hist": hist, "tm": tm,
-                  "snaps": kept, "xrows": xrows, "listed": listed}
+                  "snaps": kept, "xrows": xrows}
 
 
 def fitlog(X, s, l2=1e-3):
@@ -415,7 +380,7 @@ def fit():
     mwin = sum(float(ours[[r["d"][:7] == mo for r in he]].mean()) < float(old[[r["d"][:7] == mo for r in he]].mean())
                for mo in months)
     out = {"params": p, "teamMaps": cs2_bo3.TM, "nJoined": len(bo3.joined), "nSeriesFit": len(series),
-           "monthsBeatOld": [mwin, len(months)], "weights": live, "weightsTune": wts, "tune": list(TUNE), "held": [HELD[0], rows[-1]["d"]],
+           "monthsBeatOld": [mwin, len(months)], "weights": live, "weightsTune": wts, "tune": list(TUNE), "held": [HELD[0], min(HELD[1], rows[-1]["d"])],
            "nTune": len(tr), "score": score, "calibration": cal,
            "failed": [
                {"term": "team-name Elo beside player Elo", "note": "player + team: held t +0.2 (all), +0.4 (top 50)"},
@@ -614,16 +579,15 @@ def build():
         v = vt.get(k)
         return x / 400, (v[1] if v else 400) / 400, v
 
-    # the five's player rating (scripts/cs2_players.py) as a fourth logit term, on when its held-out test passed
+    # the five's ARKRWA and round share beyond it (scripts/cs2_players.py Live) as the logit terms after the first three
     import cs2_players
     live = cs2_players.Live(bo3)
     if live.w:
         W = {k: np.array(v) for k, v in live.w.items()}
 
     def pz(ka, kb, ra=None, rb=None, d="now"):
-        if not live.w:
-            return 0.0
-        return live.z(ra or st["lastros"].get(ka), ka, rb or st["lastros"].get(kb), kb, d)
+        """The player terms times their weights are added by logit_ab and the results table."""
+        return live.terms(ra or st["lastros"].get(ka), ka, rb or st["lastros"].get(kb), kb, d) if live.w else []
 
     def tmap(ka, kb, bo):
         """bo3 team map rating, series logit through the veto (0 when either team has no bo3 id)."""
@@ -664,7 +628,7 @@ def build():
         xb, vb, rb = strength(kb)
         if w is None:
             w = W["top"] if (ra and rb and ra[0] <= TOP and rb[0] <= TOP) else W["rest"]
-        return w[0] * (xa - xb) + w[1] * (va - vb) + w[2] * tmap(ka, kb, bo) + (w[3] * pz(ka, kb) if len(w) > 3 else 0)
+        return w[0] * (xa - xb) + w[1] * (va - vb) + w[2] * tmap(ka, kb, bo) + sum(a * b for a, b in zip(w[3:], pz(ka, kb)))
 
     def chance(ka, kb, bo=3):
         return float(1 / (1 + math.exp(-logit_ab(ka, kb, bo))))
@@ -998,8 +962,8 @@ def build():
         if r is None:
             continue
         w = W["top"] if r["top"] else W["rest"]
-        zz = pz(r["a"], r["b"], r["r"][4], r["r"][5], r["d"]) if len(w) > 3 else 0
-        p0 = 1 / (1 + math.exp(-(w[0] * r["x"] + w[1] * r["v"] + w[2] * r["t"] + (w[3] * zz if len(w) > 3 else 0))))
+        zz = sum(a * b for a, b in zip(w[3:], pz(r["a"], r["b"], r["r"][4], r["r"][5], r["d"])))
+        p0 = 1 / (1 + math.exp(-(w[0] * r["x"] + w[1] * r["v"] + w[2] * r["t"] + zz)))
         pa = p0 if r["a"] == ka else 1 - p0
         res.append({"ts": ts, "a": names.get(ka, a), "b": names.get(kb, b), "ka": ka, "kb": kb, "sa": sa, "sb": sb,
                     "fmt": fmt, "event": ev, "pa": round(float(pa), 4), "fair": [fair(pa), fair(1 - pa)],

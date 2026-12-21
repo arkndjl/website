@@ -74,7 +74,7 @@ def main():
     beta = np.array([fitj["beta"][k] for k in CP.STATS])
     c = CP.contributions(M, beta, np.array(fitj["mline"]), p.get("pm", 0.0))
     pdir = CP.load_pdir()
-    last = int(M.gd.max())
+    last = min(int(M.gd.max()), CP.ordd(CP.LOCK))   # no target day inside the lockbox year
     cuts, d = [], dt.date(2024, 7, 1)
     while d.toordinal() + H <= last:
         cuts.append(d.toordinal())
@@ -114,7 +114,7 @@ def main():
     yt, pid, Tt = y[te], A["pid"][te], A["T"][te]
     e = {f: (pr[f] - yt) ** 2 for f in FORMS}
     a = p["a"] / 2                                  # board scale: ARKRWA = a / 2 x rating
-    res = {"h": H, "held": HELD, "cuts": [dt.date.fromordinal(cuts[0]).isoformat(), dt.date.fromordinal(cuts[-1]).isoformat()],
+    res = {"on": CP.cs2_sig.on(rp=p), "h": H, "held": HELD, "cuts": [dt.date.fromordinal(cuts[0]).isoformat(), dt.date.fromordinal(cuts[-1]).isoformat()],
            "nTrain": int(tr.sum()), "nHeld": int(te.sum()), "playersHeld": int(len(set(pid))),
            "rmseRWA": {f: round(float(a * np.sqrt(e[f].mean())), 4) for f in FORMS},
            "slope": {f: round(float(np.polyfit(pr[f], yt, 1)[0]), 3) for f in FORMS}, "c": coef, "vs": {}}

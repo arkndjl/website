@@ -23,7 +23,7 @@ concurrency:
 jobs:
   loop:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150   # a month that ships new settings refits the blocks below; most runs exit in a minute
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,9 +37,20 @@ jobs:
           key: cs2-vrs-v1
       - name: Walk-forward retune
         run: python3 scripts/cs2_ark_loop.py ${{ inputs.force == '1' && '--force' || '' }}
+      # new settings move the player Elo that the series chance's player term, the event odds and the Pick'Em picks were fit
+      # on, so those refit in the same run (scripts/cs2_sig.py; the build gate refuses a commit that leaves one behind)
+      - name: Refit what reads the settings
+        run: |
+          python3 scripts/cs2_sig.py && exit 0
+          python3 scripts/cs2_start.py
+          python3 scripts/cs2_players.py --game
+          python3 scripts/cs2_events.py --fit
+          python3 scripts/cs2_pickem.py --prep
+          python3 scripts/cs2_pickem.py --fit
+          python3 scripts/cs2_sig.py
       - name: Commit if anything changed
         run: |
-          git add data/cs2_ark_loop.json data/cs2_fit.json research/studies/cs2/cs2-ark-loop.json 2>/dev/null || true
+          git add data/cs2_start.json data/cs2_ark_loop.json data/cs2_fit.json data/cs2_players_fit.json data/cs2_events_fit.json data/cs2_pickem_fit.json scripts/data/cs2_pickem_prep.json.gz research/studies/cs2/cs2-ark-loop.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git config user.name "arkboard-bot"; git config user.email "actions@users.noreply.github.com"
           python3 scripts/check_build.py || exit 1

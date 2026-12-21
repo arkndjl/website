@@ -154,9 +154,9 @@ def stages(cat=None):
 
 class Model:
     """Series chance for bo3 team ids from the state before a date: player Elo of the last five + region offset,
-    VRS points, the team map rating through the veto, the five's player rating (the live series model's four terms)."""
+    VRS points, the team map rating through the veto, the five's player terms (the live series model's)."""
 
-    def __init__(self, M, st, snap, vrs, tm, live, bo3, w, d, cols=(0, 1, 2, 3)):
+    def __init__(self, M, st, snap, vrs, tm, live, bo3, w, d, cols=(0, 1, 2)):
         self.M, self.s, self.vrs, self.tm, self.live, self.bo3, self.w, self.d = M, snap, vrs, tm, live, bo3, w, d
         self.p, self.cols, self.cache, self.names = st, cols, {}, {}
 
@@ -180,8 +180,9 @@ class Model:
         kb, rb, xb, vb, Vb = self.parts(b)
         top = bool(Va and Vb and Va[0] <= 50 and Vb[0] <= 50)
         w = self.w["top" if top else "rest"]
-        f = [xa - xb, va - vb, self.tm.chance(a, b, bo, self.d) if 2 in self.cols else 0.0,
-             self.live.z(ra, ka, rb, kb, self.d) if 3 in self.cols and self.live and self.live.w else 0.0]
+        f = [xa - xb, va - vb, self.tm.chance(a, b, bo, self.d) if 2 in self.cols else 0.0]
+        if 3 in self.cols:
+            f += self.live.terms(ra, ka, rb, kb, self.d)
         z = sum(w[i] * f[c] for i, c in enumerate(self.cols))
         self.cache[ck] = z
         self.cache[(b, a, bo)] = -z
@@ -243,7 +244,7 @@ def fit(nsim=3000):
     live = cs2_players.Live(bo3)
     rows = [r for r in rows if r["d"] >= "2024-08-07"]
     for r in rows:  # the player term for every scored series (as cs2_model.build() scores results)
-        r["z"] = live.z(r["r"][4], r["a"], r["r"][5], r["b"], r["d"]) if live.w else 0.0
+        r["z"] = live.terms(r["r"][4], r["a"], r["r"][5], r["b"], r["d"]) if live.w else []
     print(f"replay + player term {time.time() - t0:.0f}s, {len(ss)} stages")
 
     def weights(d, cols):
@@ -251,10 +252,10 @@ def fit(nsim=3000):
         out = {}
         for tier in (True, False):
             rr = [r for r in tr if r["top"] == tier]
-            X = np.array([[(r["x"], r["v"], r["t"], r["z"])[c] for c in cols] for r in rr])
+            X = np.array([[(r["x"], r["v"], r["t"], *r["z"])[c] for c in cols] for r in rr])
             out["top" if tier else "rest"] = list(M.fitlog(X, np.array([r["s"] for r in rr])))
         return out
-    variants = {"ARK": (0, 1, 2, 3), "VRS": (1,)}
+    variants = {"ARK": tuple(range(3 + live.k)), "VRS": (1,)}
     rng = random.Random(7)
     res = []
     for s in ss:
@@ -312,7 +313,8 @@ def fit(nsim=3000):
                         "obs": round(float(ys[m].mean()), 3)})
     hs, he = score.get("held/swiss/all", {}), score.get("held/se/all", {})
     ok = bool(hs and he and hs["vsVrs"] < 0 and he["vsVrs"] < 0)
-    out = {"asof": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "nsim": nsim, "split": SPLIT, "sd": pick["ARK"],
+    out = {"asof": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "on": cs2_players.cs2_sig.on(1, 1),
+           "nsim": nsim, "split": SPLIT, "sd": pick["ARK"],
            "sdVrs": pick["VRS"], "pass": ok, "score": score, "grid": grid, "calibration": cal, "stages": res}
     try:
         out["poly"] = poly_compare(out)

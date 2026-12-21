@@ -10,7 +10,8 @@
   "span": 0.3,
   "valid": 1,
   "kx": 0.5,
-  "xt": "bcd"
+  "xt": "bcd",
+  "start": 1
  },
  "teamMaps": {
   "K": 0.03,
@@ -27,30 +28,30 @@
  "nSeriesFit": 38816,
  "monthsBeatOld": [
   11,
-  18
+  17
  ],
  "weights": {
   "top": [
-   0.5286,
-   0.4406,
-   0.9814
+   0.5127,
+   0.4424,
+   0.9876
   ],
   "rest": [
-   1.1839,
-   0.1757,
-   1.2722
+   1.1862,
+   0.176,
+   1.2707
   ]
  },
  "weightsTune": {
   "top": [
-   0.5366,
+   0.5373,
    0.4564,
-   1.2701
+   1.27
   ],
   "rest": [
-   1.1332,
-   0.2214,
-   1.3257
+   1.1334,
+   0.2215,
+   1.3254
   ]
  },
  "tune": [
@@ -59,279 +60,279 @@
  ],
  "held": [
   "2025-07-01",
-  "2026-12-07"
+  "2026-11-10"
  ],
  "nTune": 7637,
  "score": {
   "all": {
-   "n": 16842,
+   "n": 16299,
    "models": [
     {
      "name": "VRS points",
-     "ll": 0.6657,
-     "acc": 0.6044,
+     "ll": 0.6653,
+     "acc": 0.604,
      "vsVrs": 0.0,
      "tVrs": 0.0,
-     "vsArk": 0.0599,
-     "tArk": 24.28
+     "vsArk": 0.0613,
+     "tArk": 24.33
     },
     {
      "name": "ARK rating",
-     "ll": 0.6224,
-     "acc": 0.6452,
-     "vsVrs": -0.0433,
-     "tVrs": -15.45,
+     "ll": 0.6207,
+     "acc": 0.6457,
+     "vsVrs": -0.0446,
+     "tVrs": -15.6,
      "vsArk": 0.0166,
-     "tArk": 10.31
+     "tArk": 10.14
     },
     {
      "name": "ARK + VRS",
-     "ll": 0.6057,
-     "acc": 0.6622,
-     "vsVrs": -0.0599,
-     "tVrs": -24.28,
+     "ll": 0.604,
+     "acc": 0.663,
+     "vsVrs": -0.0613,
+     "tVrs": -24.33,
      "vsArk": 0.0,
      "tArk": 0.0
     },
     {
      "name": "ARK + VRS without the team map term",
-     "ll": 0.6152,
-     "acc": 0.656,
-     "vsVrs": -0.0505,
-     "tVrs": -23.31,
-     "vsArk": 0.0094,
-     "tArk": 8.22
+     "ll": 0.6134,
+     "acc": 0.6567,
+     "vsVrs": -0.0519,
+     "tVrs": -23.51,
+     "vsArk": 0.0093,
+     "tArk": 8.03
     },
     {
      "name": "Oct 26 model: series-level player Elo + VRS",
-     "ll": 0.609,
-     "acc": 0.661,
-     "vsVrs": -0.0567,
-     "tVrs": -26.43,
-     "vsArk": 0.0033,
-     "tArk": 2.1
+     "ll": 0.6077,
+     "acc": 0.6617,
+     "vsVrs": -0.0576,
+     "tVrs": -26.35,
+     "vsArk": 0.0037,
+     "tArk": 2.33
     },
     {
      "name": "series-level player Elo, K 384-144",
-     "ll": 0.6263,
-     "acc": 0.6446,
-     "vsVrs": -0.0394,
-     "tVrs": -15.57,
-     "vsArk": 0.0205,
-     "tArk": 11.4
+     "ll": 0.6247,
+     "acc": 0.645,
+     "vsVrs": -0.0406,
+     "tVrs": -15.73,
+     "vsArk": 0.0207,
+     "tArk": 11.33
     },
     {
      "name": "team-name Elo",
-     "ll": 0.6298,
-     "acc": 0.6401,
-     "vsVrs": -0.0359,
-     "tVrs": -15.61,
-     "vsArk": 0.024,
-     "tArk": 12.18
+     "ll": 0.6288,
+     "acc": 0.6404,
+     "vsVrs": -0.0365,
+     "tVrs": -15.64,
+     "vsArk": 0.0248,
+     "tArk": 12.33
     }
    ]
   },
   "joined": {
-   "n": 10345,
+   "n": 9935,
    "models": [
     {
      "name": "VRS points",
-     "ll": 0.6446,
-     "acc": 0.6356,
+     "ll": 0.6436,
+     "acc": 0.6359,
      "vsVrs": 0.0,
      "tVrs": 0.0,
-     "vsArk": 0.0486,
-     "tArk": 15.67
+     "vsArk": 0.0496,
+     "tArk": 15.6
     },
     {
      "name": "ARK rating",
-     "ll": 0.623,
-     "acc": 0.642,
-     "vsVrs": -0.0216,
-     "tVrs": -7.29,
-     "vsArk": 0.027,
-     "tArk": 11.18
+     "ll": 0.6213,
+     "acc": 0.6431,
+     "vsVrs": -0.0223,
+     "tVrs": -7.35,
+     "vsArk": 0.0273,
+     "tArk": 11.04
     },
     {
      "name": "ARK + VRS",
-     "ll": 0.596,
-     "acc": 0.6712,
-     "vsVrs": -0.0486,
-     "tVrs": -15.67,
+     "ll": 0.594,
+     "acc": 0.6727,
+     "vsVrs": -0.0496,
+     "tVrs": -15.6,
      "vsArk": 0.0,
      "tArk": 0.0
     },
     {
      "name": "ARK + VRS without the team map term",
-     "ll": 0.6088,
-     "acc": 0.6621,
-     "vsVrs": -0.0358,
-     "tVrs": -15.22,
-     "vsArk": 0.0128,
-     "tArk": 7.24
+     "ll": 0.6069,
+     "acc": 0.6642,
+     "vsVrs": -0.0367,
+     "tVrs": -15.26,
+     "vsArk": 0.0129,
+     "tArk": 7.13
     },
     {
      "name": "Oct 26 model: series-level player Elo + VRS",
-     "ll": 0.602,
-     "acc": 0.6666,
-     "vsVrs": -0.0426,
-     "tVrs": -18.13,
-     "vsArk": 0.006,
-     "tArk": 2.93
+     "ll": 0.6005,
+     "acc": 0.6672,
+     "vsVrs": -0.0431,
+     "tVrs": -17.93,
+     "vsArk": 0.0066,
+     "tArk": 3.11
     },
     {
      "name": "series-level player Elo, K 384-144",
-     "ll": 0.6259,
-     "acc": 0.6439,
-     "vsVrs": -0.0188,
-     "tVrs": -6.87,
-     "vsArk": 0.0299,
-     "tArk": 11.56
+     "ll": 0.6242,
+     "acc": 0.645,
+     "vsVrs": -0.0194,
+     "tVrs": -6.97,
+     "vsArk": 0.0302,
+     "tArk": 11.44
     },
     {
      "name": "team-name Elo",
-     "ll": 0.6236,
-     "acc": 0.6468,
-     "vsVrs": -0.021,
-     "tVrs": -8.19,
-     "vsArk": 0.0276,
-     "tArk": 11.16
+     "ll": 0.6225,
+     "acc": 0.6475,
+     "vsVrs": -0.0211,
+     "tVrs": -8.08,
+     "vsArk": 0.0285,
+     "tArk": 11.27
     }
    ]
   },
   "top50": {
-   "n": 1891,
-   "models": [
-    {
-     "name": "VRS points",
-     "ll": 0.6619,
-     "acc": 0.5992,
-     "vsVrs": 0.0,
-     "tVrs": 0.0,
-     "vsArk": 0.0083,
-     "tArk": 1.78
-    },
-    {
-     "name": "ARK rating",
-     "ll": 0.6723,
-     "acc": 0.5748,
-     "vsVrs": 0.0104,
-     "tVrs": 1.97,
-     "vsArk": 0.0187,
-     "tArk": 3.06
-    },
-    {
-     "name": "ARK + VRS",
-     "ll": 0.6536,
-     "acc": 0.6171,
-     "vsVrs": -0.0083,
-     "tVrs": -1.78,
-     "vsArk": 0.0,
-     "tArk": 0.0
-    },
-    {
-     "name": "ARK + VRS without the team map term",
-     "ll": 0.6566,
-     "acc": 0.6029,
-     "vsVrs": -0.0053,
-     "tVrs": -2.3,
-     "vsArk": 0.003,
-     "tArk": 0.8
-    },
-    {
-     "name": "Oct 26 model: series-level player Elo + VRS",
-     "ll": 0.6515,
-     "acc": 0.6124,
-     "vsVrs": -0.0104,
-     "tVrs": -3.76,
-     "vsArk": -0.0021,
-     "tArk": -0.56
-    },
-    {
-     "name": "series-level player Elo, K 384-144",
-     "ll": 0.6649,
-     "acc": 0.6002,
-     "vsVrs": 0.003,
-     "tVrs": 0.63,
-     "vsArk": 0.0113,
-     "tArk": 2.04
-    },
-    {
-     "name": "team-name Elo",
-     "ll": 0.66,
-     "acc": 0.6029,
-     "vsVrs": -0.0019,
-     "tVrs": -0.44,
-     "vsArk": 0.0064,
-     "tArk": 1.39
-    }
-   ]
-  },
-  "top20": {
-   "n": 685,
+   "n": 1790,
    "models": [
     {
      "name": "VRS points",
      "ll": 0.6609,
-     "acc": 0.6088,
+     "acc": 0.5966,
      "vsVrs": 0.0,
      "tVrs": 0.0,
-     "vsArk": 0.0209,
-     "tArk": 2.88
+     "vsArk": 0.0086,
+     "tArk": 1.76
     },
     {
      "name": "ARK rating",
-     "ll": 0.6666,
-     "acc": 0.5912,
-     "vsVrs": 0.0057,
-     "tVrs": 0.76,
-     "vsArk": 0.0266,
-     "tArk": 2.75
+     "ll": 0.6716,
+     "acc": 0.5771,
+     "vsVrs": 0.0107,
+     "tVrs": 1.92,
+     "vsArk": 0.0192,
+     "tArk": 3.0
     },
     {
      "name": "ARK + VRS",
-     "ll": 0.64,
-     "acc": 0.6248,
-     "vsVrs": -0.0209,
-     "tVrs": -2.88,
+     "ll": 0.6524,
+     "acc": 0.6173,
+     "vsVrs": -0.0086,
+     "tVrs": -1.76,
      "vsArk": 0.0,
      "tArk": 0.0
     },
     {
      "name": "ARK + VRS without the team map term",
-     "ll": 0.6519,
-     "acc": 0.6175,
-     "vsVrs": -0.009,
-     "tVrs": -2.83,
-     "vsArk": 0.0119,
-     "tArk": 2.0
+     "ll": 0.6553,
+     "acc": 0.6061,
+     "vsVrs": -0.0057,
+     "tVrs": -2.39,
+     "vsArk": 0.0029,
+     "tArk": 0.74
     },
     {
      "name": "Oct 26 model: series-level player Elo + VRS",
-     "ll": 0.6461,
-     "acc": 0.6321,
-     "vsVrs": -0.0148,
-     "tVrs": -3.36,
-     "vsArk": 0.0061,
-     "tArk": 1.15
+     "ll": 0.6509,
+     "acc": 0.6117,
+     "vsVrs": -0.0101,
+     "tVrs": -3.5,
+     "vsArk": -0.0015,
+     "tArk": -0.39
     },
     {
      "name": "series-level player Elo, K 384-144",
-     "ll": 0.6608,
-     "acc": 0.619,
-     "vsVrs": -0.0001,
-     "tVrs": -0.02,
-     "vsArk": 0.0208,
-     "tArk": 2.48
+     "ll": 0.6637,
+     "acc": 0.5989,
+     "vsVrs": 0.0028,
+     "tVrs": 0.56,
+     "vsArk": 0.0113,
+     "tArk": 1.96
     },
     {
      "name": "team-name Elo",
-     "ll": 0.6499,
-     "acc": 0.6277,
-     "vsVrs": -0.011,
-     "tVrs": -1.94,
-     "vsArk": 0.0099,
-     "tArk": 1.66
+     "ll": 0.6584,
+     "acc": 0.605,
+     "vsVrs": -0.0025,
+     "tVrs": -0.56,
+     "vsArk": 0.006,
+     "tArk": 1.27
+    }
+   ]
+  },
+  "top20": {
+   "n": 657,
+   "models": [
+    {
+     "name": "VRS points",
+     "ll": 0.6607,
+     "acc": 0.6043,
+     "vsVrs": 0.0,
+     "tVrs": 0.0,
+     "vsArk": 0.0233,
+     "tArk": 3.15
+    },
+    {
+     "name": "ARK rating",
+     "ll": 0.6648,
+     "acc": 0.5936,
+     "vsVrs": 0.0041,
+     "tVrs": 0.53,
+     "vsArk": 0.0273,
+     "tArk": 2.74
+    },
+    {
+     "name": "ARK + VRS",
+     "ll": 0.6374,
+     "acc": 0.6301,
+     "vsVrs": -0.0233,
+     "tVrs": -3.15,
+     "vsArk": 0.0,
+     "tArk": 0.0
+    },
+    {
+     "name": "ARK + VRS without the team map term",
+     "ll": 0.6507,
+     "acc": 0.624,
+     "vsVrs": -0.01,
+     "tVrs": -3.12,
+     "vsArk": 0.0132,
+     "tArk": 2.18
+    },
+    {
+     "name": "Oct 26 model: series-level player Elo + VRS",
+     "ll": 0.6459,
+     "acc": 0.6362,
+     "vsVrs": -0.0148,
+     "tVrs": -3.28,
+     "vsArk": 0.0085,
+     "tArk": 1.57
+    },
+    {
+     "name": "series-level player Elo, K 384-144",
+     "ll": 0.6592,
+     "acc": 0.624,
+     "vsVrs": -0.0015,
+     "tVrs": -0.22,
+     "vsArk": 0.0218,
+     "tArk": 2.52
+    },
+    {
+     "name": "team-name Elo",
+     "ll": 0.6478,
+     "acc": 0.6301,
+     "vsVrs": -0.0129,
+     "tVrs": -2.27,
+     "vsArk": 0.0103,
+     "tArk": 1.7
     }
    ]
   }
@@ -339,63 +340,63 @@
  "calibration": [
   {
    "bin": 0.5,
-   "n": 3004,
+   "n": 2912,
    "exp": 0.525,
-   "obs": 0.525
+   "obs": 0.524
   },
   {
    "bin": 0.55,
-   "n": 2939,
-   "exp": 0.574,
-   "obs": 0.569
+   "n": 2836,
+   "exp": 0.575,
+   "obs": 0.566
   },
   {
    "bin": 0.6,
-   "n": 2596,
-   "exp": 0.624,
-   "obs": 0.612
+   "n": 2479,
+   "exp": 0.625,
+   "obs": 0.614
   },
   {
    "bin": 0.65,
-   "n": 2291,
+   "n": 2214,
    "exp": 0.674,
-   "obs": 0.674
+   "obs": 0.673
   },
   {
    "bin": 0.7,
-   "n": 1883,
+   "n": 1824,
    "exp": 0.724,
-   "obs": 0.71
+   "obs": 0.711
   },
   {
    "bin": 0.75,
-   "n": 1470,
+   "n": 1403,
    "exp": 0.773,
-   "obs": 0.767
+   "obs": 0.764
   },
   {
    "bin": 0.8,
-   "n": 1098,
+   "n": 1096,
    "exp": 0.824,
-   "obs": 0.834
+   "obs": 0.838
   },
   {
    "bin": 0.85,
-   "n": 820,
+   "n": 805,
    "exp": 0.873,
-   "obs": 0.855
+   "obs": 0.866
   },
   {
    "bin": 0.9,
-   "n": 507,
-   "exp": 0.923,
-   "obs": 0.927
+   "n": 498,
+   "exp": 0.924,
+   "obs": 0.924
   },
   {
    "bin": 0.95,
-   "n": 234,
+   "n": 232,
    "exp": 0.968,
-   "obs": 0.957
+   "obs": 0.961
   }
  ],
  "failed": [
