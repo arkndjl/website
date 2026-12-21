@@ -174,4 +174,7 @@ if __name__ == "__main__":
     except Denied as e:
         print("runner exception NOT synced: the token needs Account > Account Filter Lists > Edit, Zone > Zone WAF > Edit and "
               "Zone > Zone > Read on arkndjl.net (secret CLOUDFLARE_WAF_TOKEN). " + str(e))
+        if dt.date.today() >= UNTIL:      # past its end the rule may still stand in Cloudflare: say so where the run shows it
+            print("::warning::runner exception: past %s and this token cannot check or delete it. Look for the rule %s and the list %s "
+                  "in the Cloudflare dashboard, then delete this script and its step" % (UNTIL, RULE_REF, LIST))
         sys.exit(0)
