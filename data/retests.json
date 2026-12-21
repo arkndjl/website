@@ -132,10 +132,10 @@
    "kind": "retest",
    "how": "hand",
    "pr": 596,
-   "was": "lost at DK prices on every market",
-   "due": "2026-12-15",
+   "was": "lost at DK prices on every market. Dec 21 2026: the Novig archive holds 392 matches from Oct 31 (26,000 anytime goalscorer and shots on target markets), but the test could not be run: its player model reads Understat match pages, which stopped on Nov 1, and the DraftKings opens with the box scores (scripts/soccer_props_archive.py) end on Oct 30",
+   "due": "2027-02-15",
    "est": 1,
-   "trigger": "about 300 graded markets each in the Novig ask archive (from Oct 31 2026)",
+   "trigger": "Understat back (or the player model rebuilt on FotMob match pages) and soccer_props_archive.py rerun from Oct 31 2026 while ESPN still serves those prices",
    "gate": "walk-forward, held at real asks; no pick unless profit holds at the ask",
    "run_hint": "python3 scripts/soccer_props_research.py"
   },
@@ -1289,7 +1289,13 @@
    "due": "2026-12-20",
    "trigger": "MLS Cup 2026 is played (2026 table complete, one more held-out season)",
    "gate": "scripts/research/payrolls_nov28/test.py: Surplus on g+ beats record + payroll on held-out next-season points a game, t <= -2 and better in most seasons",
-   "run_hint": "python3 scripts/research/payrolls_nov28/mls_panel.py && python3 scripts/research/payrolls_nov28/test.py mls"
+   "run_hint": "python3 scripts/research/payrolls_nov28/mls_panel.py && python3 scripts/research/payrolls_nov28/test.py mls",
+   "result": {
+    "d": "2026-12-21",
+    "v": "f",
+    "e": "Panel rebuilt from the API with the full 2026 table: Surplus MAE .2536 against .2546 for record + payroll, t -.23, better in 5 of 9 seasons; Eff+ t 1.70. The Nov 28 panel already held the 2026 regular season, so no season was added. Nothing ships",
+    "tt": -0.23
+   }
   },
   {
    "key": "payroll_wins_over_pay",
@@ -2369,7 +2375,13 @@
    "kind": "retest",
    "how": "hand",
    "due": "2026-12-15",
-   "trigger": "Understat back and the Transfermarkt dump on hand"
+   "trigger": "Understat back and the Transfermarkt dump on hand",
+   "result": {
+    "d": "2026-12-21",
+    "v": "m",
+    "e": "Run inside GAR's fit on the Understat files and a fresh Transfermarkt dump (scripts/research/audit_dec21/soctennis/gar_role.py): the role rate passed the fit's own rule, season-out MSE .1561 to .1525 (R2 .688 to .695), weight .061, better in 10 of 11 seasons, t -2.32 by season; starts a match .1531 (9 of 11, t -2.16). Not shipped: every model that reads GAR (the FotMob stand-in, p/90, xMV, the injury term, OVR, the prospect outcome) has to be refit on it the same day, which is retest soccer_gar_role_chain",
+    "tt": -2.32
+   }
   },
   {
    "key": "nhl_war_role",
@@ -4490,7 +4502,12 @@
    "key": "soccer_big5_fotmob_xg",
    "t": "Soccer game model: FotMob team xG for big-five matches Understat no longer covers",
    "was": "Dec 9 2026 (audit): Understat has served a maintenance page since Nov 1 2026, so every big-five match since is rated without xG (every fit season had it on 100% of matches) and the injury term reads 0 once its line-ups are 30 days old. FotMob already stands in for player GAR; the game model's 'x' rating was never tested on FotMob xG in the big five. Not run: the FotMob big-five history is not cached here.",
-   "trigger": "Understat still down on the due date, or the FotMob big-five xG history pulled"
+   "trigger": "Understat still down on the due date, or the FotMob big-five xG history pulled",
+   "result": {
+    "d": "2026-12-15",
+    "v": "m",
+    "e": "Scored Dec 15 (scripts/research/soccer_fmb5_dec15/): held out from Nov 1 of 2022-23 to 2025-26, FotMob xG on the Understat weights read log loss .9778 against .9793 with no xG (t -2.17); a refit on FotMob was no better (t -.99) and the no-worse-than-Understat half read t 1.13. The stand-in runs on Noah's call of Dec 15 while Understat is down"
+   }
   },
   {
    "key": "team_years_pback_footing",
@@ -5617,6 +5634,51 @@
    "trigger": "the 2027 draft's settled KXNFLDRAFTTOP-27 markets, scored against the live consensus vintage and the mock's own chances (git history of data/cfb_mock*.json)",
    "gate": "scripts/research/draft_sources_dec21/prereg.md test 3 on 2026 and 2027 pooled, t by draft",
    "run_hint": "python3 scripts/research/draft_sources_dec21/kalshi_pull.py && python3 scripts/research/draft_sources_dec21/kalshi.py (set the draft year)"
+  },
+  {
+   "key": "soccer_gar_role_chain",
+   "t": "Soccer GAR: ship the minutes-an-appearance rate through every model that reads GAR",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "metrics",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Dec 21 2026: the rate (z of minutes an appearance in his league and season x min / (min + 900)) passed GAR's own season-out rule (MSE .1561 to .1525, t -2.32 by season, 10 of 11) and was not shipped, since GAR's readers were not refit",
+   "due": "2027-01-20",
+   "trigger": "a day with the Understat files, the Transfermarkt dump and the FotMob season lists on one machine",
+   "gate": "soccer_players.py --fit with the rate in FEATS as a rate that is not shrunk again; then soccer_fm_gar.py --fit on the new GAR, and p/90, xMV, the game model's injury term, soccer OVR and the prospect outcome each through its own gate; ships only as the whole chain",
+   "run_hint": "python3 scripts/research/audit_dec21/soctennis/gar_role.py"
+  },
+  {
+   "key": "payroll_surplus_mls_2027",
+   "t": "Payroll Surplus and Eff+ against next-season points, MLS, with 2027",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026: t -.23 on 2018-26 (5 of 9 seasons)",
+   "due": "2027-12-20",
+   "trigger": "the 2027 MLS table is complete (one more held-out season)",
+   "gate": "scripts/research/payrolls_nov28/test.py: Surplus on g+ beats record + payroll on held-out next-season points a game, t <= -2 and better in most seasons",
+   "run_hint": "python3 scripts/research/payrolls_nov28/mls_panel.py && python3 scripts/research/payrolls_nov28/test.py mls"
+  },
+  {
+   "key": "tennis_wta_headline_map",
+   "t": "Tennis prospects: an increasing map of the WTA headline onto the outcome",
+   "sp": [
+    "Tennis"
+   ],
+   "ar": "players",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026 (the tennis part of live_cal_cross_sport): the WTA headline sits above the outcome in the 45 to 64 bands at all four snapshots (October 50 band: 52.0 given, 47.2 became) and the held top 10 a season read 52.8 given against 50.6. An isotonic map nested by birth year set the bands right (50.3 against 50.6) and failed on squared error in the top 300: tune -.55 (t -.94), held +.19 (t .36). ATP's bands have no one direction",
+   "due": "2028-01-20",
+   "trigger": "the birth years of the fit move on by two (COHORTS in tennis_prospects.py), or a new WTA input ships",
+   "gate": "top-300 squared error a season and snapshot, map against none, nested by birth year: held t <= -2 with the same sign on tune and all rows no worse",
+   "run_hint": "python3 scripts/research/audit_dec21/soctennis/a1_wta_map.py"
   }
  ]
 }
