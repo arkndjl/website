@@ -126,6 +126,9 @@ class Maps:
             self.five[gi, s, cnt[gi, s]] = i
             cnt[gi, s] += 1
         self.gd = np.array([ordd(g[1]) for g in games])
+        self.gR = np.array([g[4] + g[5] for g in games], dtype=float)
+        self.gs = np.argsort(self.gd, kind="stable")
+        self.gs_d = self.gd[self.gs]
         print(f"maps {len(games)}, player-maps {len(G)}, players {len(self.pids)}", file=sys.stderr)
 
 
@@ -160,25 +163,33 @@ def contributions(M, beta, mline, pm=0.0, y=None):
 def ratings(M, c, T, p):
     """Ratings at day T (ordinal) from player-maps before T: decay half-life p['h'] days, shrink p['k'] rounds toward
     the prior, opponents' mean rating credited x p['opp'] (iterated). -> (theta per player, rounds weight)."""
-    m = M.d < T
-    w = M.R * np.exp(-(T - M.d) * math.log(2) / p["h"]) * m
     n = len(M.pids)
+    ng = int(np.searchsorted(M.gs_d, T))          # maps before T (M.gs: maps in date order)
+    gi = M.gs[:ng]
+    five = M.p[M.five[gi]]                        # (maps, side, 5) player indices
+    wg = M.gR[gi] * np.exp(-(T - M.gd[gi]) * math.log(2) / p["h"])   # one weight a map: rounds x decay
+    fl = five.ravel()
+    per = np.repeat(wg, 10)
+    wsum = np.bincount(fl, per, n)
     theta = np.zeros(n)
-    wsum = np.bincount(M.p, w, n)
     prior = p.get("prior", 0.0)
     # tier lift (Nov 3): + ssg x share of the last year's rounds at S/A-tier events. Low-tier pools connect to the top
     # through few maps, so opponent credit alone left their ratings high (S/A-exposed fives beat the rating prediction
     # by .037 round share per unit of share gap, t 13.7)
-    lift = p.get("ssg", 0.0) * sa_share(M, T) if p.get("ssg") else 0.0
-    for _ in range(int(p.get("it", 6))):   # opponent passes (32 since Nov 30 2026, scripts/research/rwa_ark_nov30/cross_cs2.py)
-        th_row = (theta + lift)[M.p]
-        opp = th_row[M.five[M.g, 1 - M.side]].mean(1)
-        adj = c + p["opp"] * opp
+    lift = p.get("ssg", 0.0) * sa_share(M, T) if p.get("ssg") else np.zeros(n)
+    own = np.bincount(fl, per * c[M.five[gi]].ravel(), n)     # the box line's part, the same on every pass
+    slift = lift[five].sum(2)
+    tp = p.get("tp")
+    # opponent passes (32 since Nov 30 2026, scripts/research/rwa_ark_nov30/cross_cs2.py). Sums by side of a map in place
+    # of a mean by player line: the same numbers, about ten times faster (Dec 21 2026, ratings_check in --test)
+    for _ in range(int(p.get("it", 6))):
+        s5 = theta[five].sum(2)
+        opp = np.bincount(fl, np.repeat((wg[:, None] * (s5 + slift)[:, ::-1]).ravel(), 5), n) / 5
         pri = prior
-        if p.get("tp"):  # shrink toward the teammates' mean (rounds-weighted over the player's maps), not toward 0
-            mate = (theta[M.p][M.five[M.g, M.side]].sum(1) - theta[M.p]) / 4
-            pri = prior + p["tp"] * np.bincount(M.p, w * mate, n) / np.maximum(wsum, 1e-9)
-        theta = (np.bincount(M.p, w * adj, n) + p["k"] * pri) / (wsum + p["k"])
+        if tp:  # shrink toward the teammates' mean (rounds-weighted over the player's maps), not toward 0
+            mate = (np.bincount(fl, np.repeat((wg[:, None] * s5).ravel(), 5), n) - wsum * theta) / 4
+            pri = prior + tp * mate / np.maximum(wsum, 1e-9)
+        theta = (own + p["opp"] * opp + p["k"] * pri) / (wsum + p["k"])
     return theta + lift, wsum
 
 
