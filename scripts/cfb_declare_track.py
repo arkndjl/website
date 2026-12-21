@@ -65,7 +65,11 @@ BACK = re.compile(r"\b(forgo(es|ing)?|bypass(es|ing)?|skip(s|ping)?|pass(es|ing)
                   r"\bstay(s|ing)? in school\b|\bwill return to\b|\bnot (declar|enter)\w*[\w ,'’.-]{0,20}draft\b|\bwon'?t (declare|enter)\b", re.I)
 SPEC = re.compile(r"\?|\bcould\b|\bmight\b|\bmay\b|\bwould\b|\bif\b|\bwhether\b|\bexpected\b|\bconsider|\bweigh|\bundecided\b|\bwill he\b|\bshould\b|"
                   r"\brumou?r|\bchances?\b|\breasons?\b|\bpredict|\bmock\b|\bwatch\b|\btracker\b|\bodds\b|\bwho\b|\btop \d+\b|\bpotential|\bpossib|\bdecid(e|es|ing)\b.*\bsoon\b|"
-                  r"\bstill\b.*\b(deciding|undecided)\b|\bnot sure\b|\bunsure\b|\bflirt", re.I)
+                  r"\bstill\b.*\b(deciding|undecided)\b|\bnot sure\b|\bunsure\b|\bflirt|"
+                  # a school working on him or a writer asking about him is no report (Dec 19: "Ohio State preparing major offer to
+                  # convince Jeremiah Smith to forgo NFL draft", "Why hasn't Jeremiah Smith officially declared for the NFL Draft yet")
+                  r"\bwhy\b|\bhow\b|\bhas ?n[o']t\b|\bhave ?n[o']t\b|\byet\b|\bconvinc|\bpersuad|\bpitch|\boffer\b|\bprepar(es|ing|ed) (a |an |major |big |\w+ )*(offer|deal|pitch)|"
+                  r"\b(try|tries|trying|push(es|ing)?|work(s|ing)?|hop(e|es|ing)|want(s|ing)?) (to|for|on)\b|\bwants?\b|\bargument\b|\bcase for\b|\brecruit(s|ing)? (him|back)", re.I)
 CLAUSE = re.compile(r"\s+(?:as|after|while|and|but|amid|plus|so)\s+|[;:|]\s*|\s+[-–—]\s+|\.\s+", re.I)
 DYEAR = re.compile(r"\b(20\d\d) (?:nfl )?draft\b", re.I)
 DEADLINE = lambda dy: dt.date(dy, 1, 16)       # the NFL's early entry deadline falls in mid January
@@ -148,7 +152,7 @@ def merge(led, reps, locks, manual, rows, dy, lo, today, portal=()):
     for x in locks:                                           # a re-sign report in the window: back for next season
         r = bix.get(pkey(x['name'], x['team']))
         if r and r['draft'] and (x.get('date') or '') >= lo:
-            allr.append({'r': r, 'st': 'R', 'd': x['date'], 'src': 're-signed', 'url': None})
+            allr.append({'r': r, 'st': 'R', 'd': x['date'], 'src': 're-signed', 'url': None, 'n': max(x.get('srcs') or 1, x.get('n') or 1)})
     for m in manual:
         r = bix.get(pkey(m['name'], m['team'])) or next((r for r in rows if names.same_team(r['team'], m['team']) and names.same(r['name'], m['name'])), None)
         if r is None:
@@ -160,6 +164,7 @@ def merge(led, reps, locks, manual, rows, dy, lo, today, portal=()):
         if p is None:
             p = P[k] = {'name': r['name'], 'team': r['team'], 'pos': r.get('pos'), 'cls': r.get('cls'), 'fv0': r.get('fv'), 'retP0': r.get('retP'),
                         'dect0': r.get('dect'), 'dectL0': r.get('dectL'), 'dectD0': r.get('dectD'), 'h': []}
+        if e.get('n'): p['rsN'] = e['n']                       # outlets behind the re-sign lock (college_returns.json `srcs`)
         if [e['d'], e['st']] not in [h[:2] for h in p['h']]:
             p['h'].append([e['d'], e['st'], e.get('src'), e.get('url'), e.get('t')])
         p['h'].sort(key=lambda h: (h[0], h[1] == 'P'))       # same day: the portal entry after a declaration (the grace rule reads it)
@@ -196,20 +201,38 @@ def score(players):
                         'flat': round(sum(ll(base, y) for _, y in pr) / len(pr), 4) if pr else None}}
 
 
+TOP_FV, TOP_RET = 60, .05
+
+
+def held(p):
+    """True when his status rests on one return report and the board had him going (FV 60+ or Ret% under 5% at the first report)"""
+    if p['st'] != 'R' or not ((p.get('fv0') or 0) >= TOP_FV or (p.get('retP0') is not None and p['retP0'] < TOP_RET)): return False
+    h = p['h']; i = max([j for j, x in enumerate(h) if x[1] != 'R'], default=-1)
+    run = h[i + 1:]
+    if any(x[2] == 'Noah' for x in run): return False
+    heads = [x for x in run if x[2] != 're-signed']
+    k = max(len({x[2] for x in heads}), len({x[0] for x in heads}))      # two outlets, or the same one on two days
+    if any(x[2] == 're-signed' for x in run): k += p.get('rsN') or 1     # the re-sign lock's own reports
+    return k < 2
+
+
 def build(led, rows, today, dy):
     bix = {pkey(r['name'], r['team']): r for r in rows}
     players = []
     for k, p in led['players'].items():
         r = bix.get(k) or {}
         players.append({**{q: p.get(q) for q in ('name', 'team', 'pos', 'cls', 'st', 'd', 'src', 'url', 't', 'fv0', 'retP0', 'dect0', 'dectL0', 'dectD0')},
-                        'fv': r.get('fv') if r.get('fv') is not None else p.get('fv0'), 'logo': r.get('logo'), 'photo': r.get('photo'), 'n': len(p['h'])})
+                        'fv': r.get('fv') if r.get('fv') is not None else p.get('fv0'), 'logo': r.get('logo'), 'photo': r.get('photo'), 'n': len(p['h']), 'held': held(p) or None})
     players.sort(key=lambda x: (-(x['fv'] if x['fv'] is not None else -1), x['name']))
-    by = {f"{p['name']}|{p['team']}": [p['st'], p['d']] for p in players}
+    # a lone report never pulls a top prospect off the mock (Noah, Dec 21, after two misread headlines took Jeremiah Smith
+    # off it): a return for a player the board had going (FV 60+ at the first report, or Ret% under 5%) counts once a second
+    # report backs it (another outlet, or the same one another day), or Noah says so; until then he reads as undecided and stays in the declare pool
+    by = {f"{p['name']}|{p['team']}": ['U', None] if p['held'] else [p['st'], p['d']] for p in players}
     choice = [r for r in rows if r['draft'] and r.get('retP') is not None and 0 < r['retP'] < 1 and (r.get('fv') or 0) >= 40]
-    n = lambda s: sum(1 for p in players if p['st'] == s)
-    undecided = sum(1 for r in choice if f"{r['name']}|{r['team']}" not in by)
+    n = lambda s: sum(1 for p in players if p['st'] == s and not p['held'])
+    undecided = sum(1 for r in choice if by.get(f"{r['name']}|{r['team']}", ['U'])[0] == 'U')
     return {'asof': today, 'draft': dy, 'deadline': DEADLINE(dy).isoformat(), 'counts': {'declared': n('D'), 'returning': n('R'), 'portal': n('P'), 'undecided': undecided},
-            'players': players, 'by': by, 'score': score(players)}
+            'players': players, 'by': by, 'score': score([p for p in players if not p['held']])}
 
 
 def main():
@@ -268,6 +291,17 @@ def _test():
     assert R('Alabama star WR Ryan Coleman-Williams to forgo eligibility, enter 2027 NFL draft', 'Ryan Coleman-Williams') == 'D'
     assert R('Ryan Coleman-Williams Skips Alabama Bowl to Prepare for NFL Draft', 'Ryan Coleman-Williams') == 'D'
     assert R('QB Dante Moore Passes On NFL Draft Again, Will Return To Oregon For Fifth Season', 'Dante Moore') == 'R'
+    # Dec 19: a school's pitch and a writer's question are no reports
+    assert R('Ohio State preparing major offer to convince Jeremiah Smith to forgo NFL draft', 'Jeremiah Smith') is None
+    assert R("Why hasn't Jeremiah Smith officially declared for the NFL Draft yet", 'Jeremiah Smith') is None
+    assert CR.reading('Ohio State preparing major offer to convince Jeremiah Smith to forgo NFL draft', 2027) == (None, False)
+    assert R('Ole Miss LB Suntarine Perkins Skips NFL Draft, Re-Signs With Rebels for 2027', 'Suntarine Perkins') == 'R'
+    # a lone return for a top prospect is held until a second outlet backs it (Noah, Dec 21)
+    top = {'st': 'R', 'fv0': 78, 'retP0': .002, 'h': [['2026-12-19', 'R', 'AOL.com', None, None]]}
+    assert held(top) and not held({**top, 'h': top['h'] + [['2026-12-20', 'R', 'ESPN', None, None]]})
+    assert not held({**top, 'h': [['2026-12-19', 'R', 'Noah', None, None]]}) and not held({**top, 'fv0': 45, 'retP0': .3})
+    assert held({**top, 'h': [['2026-12-19', 'R', 're-signed', None, None]], 'rsN': 1}) and not held({**top, 'h': [['2026-12-19', 'R', 're-signed', None, None]], 'rsN': 2})
+    assert held({**top, 'h': [['2026-12-10', 'R', 'ESPN', None, None], ['2026-12-12', 'D', 'x', None, None], ['2026-12-19', 'R', 'AOL.com', None, None]]})
     rows = [{'name': 'Al Stay', 'team': 'Missouri', 'pos': 'LB', 'cls': 'Jr', 'fv': 50, 'draft': True, 'retP': .6, 'dect': 1.2, 'dectL': 'C', 'dectD': 2, 'logo': 'a', 'photo': None, '_teams': ['Missouri']},
             {'name': 'Bo Go', 'team': 'Michigan', 'pos': 'WR', 'cls': 'Jr', 'fv': 60, 'draft': True, 'retP': .1, 'dect': -3, 'dectL': 'D', 'dectD': 9, 'logo': 'b', 'photo': None, '_teams': ['Michigan']},
             {'name': 'Cy Evan', 'team': 'Utah', 'pos': 'S', 'cls': 'Jr', 'fv': 45, 'draft': True, 'retP': .4, 'dect': .1, 'dectL': 'E', 'dectD': 3, 'logo': 'c', 'photo': None, '_teams': ['Utah']},

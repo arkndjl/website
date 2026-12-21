@@ -248,6 +248,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         run: python3 scripts/cfb_declare_track.py
+      # top prospects the mock leaves out and why (scripts/cfb_mock_missing.py -> data/cfb_mock_missing.json): a returning,
+      # carried or unexplained name in this step's log is a headline or a feed to look at
+      - name: Mock check
+        continue-on-error: true
+        run: python3 scripts/cfb_mock_missing.py
       # pre-registered transfer watch ledger (scripts/watch_ledger.py): Xfer% and the Lean / 2nd / 3rd schools, frozen
       # in the last week before the January window (Dec 25 - Jan 1); committed with scripts/data/ledger/cfb below
       - name: Transfer watch ledger
