@@ -159,6 +159,9 @@ DAY = r"(sunday|monday|tuesday|wednesday|thursday|friday|saturday|week \d+|regul
 SAT_PRACTICE = re.compile(r"\b(sit(s|ting)?|held) out\b[^,;.]*\b(practice|walk-?through|drills)|\bmiss(es|ed|ing)? [^,;.]*\b(practice|walk-?through)")
 
 
+RESTED = re.compile(r"\brest(ing|ed)?\b(?! of)", re.I)
+
+
 def sits(t):
     """The ways a headline says he sits that the lists below miss (t: lower case): a missed practice alone reads
     Questionable, as a limited one does ("Sits out practice Wednesday" read Out until Dec 21 2026); a rested or benched
