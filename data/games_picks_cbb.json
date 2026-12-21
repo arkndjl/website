@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-21T05:25:50Z",
+ "asof": "2026-12-21T05:30:10Z",
  "recenter": {
-  "2026-12-21": 0.47
+  "2026-12-21": 0.45
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-21T00:48:25Z",
-  "ageH": 4.6,
+  "ageH": 4.7,
   "stale": false
  },
  "picks": [],
@@ -2121,12 +2121,28 @@
    "mk": "total",
    "side": "over",
    "line": 133.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.6,
    "x": 5.0,
    "why": "edge under 5 (total: low)",
    "m": -6.4,
    "tm": 136.1
+  },
+  {
+   "id": "401917677",
+   "sport": "cbb",
+   "kick": "2026-12-21T21:00:00Z",
+   "home": "San Francisco",
+   "away": "Tulsa",
+   "mk": "spread",
+   "side": "away",
+   "line": -3.5,
+   "price": -107.0,
+   "edge": 1.7,
+   "x": 3.5,
+   "why": "edge under 3.5 (inj: with)",
+   "m": -5.2,
+   "tm": 139.9
   },
   {
    "id": "401911216",
@@ -2177,6 +2193,22 @@
    "tm": 148.2
   },
   {
+   "id": "401928392",
+   "sport": "cbb",
+   "kick": "2026-12-21T19:00:00Z",
+   "home": "Grambling",
+   "away": "App State",
+   "mk": "total",
+   "side": "under",
+   "line": 138.5,
+   "price": -131.0,
+   "edge": 2.6,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": -3.5,
+   "tm": 135.9
+  },
+  {
    "id": "401922518",
    "sport": "cbb",
    "kick": "2026-12-22T00:00:00Z",
@@ -2201,7 +2233,7 @@
    "mk": "total",
    "side": "over",
    "line": 152.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 2.5,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2223,22 +2255,6 @@
    "why": "edge under 4.5 (season: late)",
    "m": -4.7,
    "tm": 128.0
-  },
-  {
-   "id": "401917677",
-   "sport": "cbb",
-   "kick": "2026-12-21T21:00:00Z",
-   "home": "San Francisco",
-   "away": "Tulsa",
-   "mk": "total",
-   "side": "over",
-   "line": 137.5,
-   "price": -121.0,
-   "edge": 2.4,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": -5.2,
-   "tm": 139.9
   },
   {
    "id": "401921771",
@@ -2297,7 +2313,7 @@
    "mk": "spread",
    "side": "home",
    "line": 5.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 1.6,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2319,22 +2335,6 @@
    "why": "edge under 6 (season: late)",
    "m": 33.6,
    "tm": 153.4
-  },
-  {
-   "id": "401919038",
-   "sport": "cbb",
-   "kick": "2026-12-22T00:00:00Z",
-   "home": "Wichita State",
-   "away": "Jacksonville State",
-   "mk": "total",
-   "side": "under",
-   "line": 144.5,
-   "price": -126.0,
-   "edge": 1.9,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 18.3,
-   "tm": 142.6
   }
  ],
  "games": {
@@ -2411,11 +2411,11 @@
    "state": "under"
   },
   "401917677": {
-   "mk": "total",
-   "side": "over",
-   "line": 137.5,
-   "price": -121.0,
-   "edge": 2.4,
+   "mk": "spread",
+   "side": "away",
+   "line": -3.5,
+   "price": -107.0,
+   "edge": 1.7,
    "ev": null,
    "units": 0.0,
    "home": "San Francisco",
@@ -2435,11 +2435,11 @@
    "state": "under"
   },
   "401922517": {
-   "mk": "total",
-   "side": "over",
-   "line": 139.5,
-   "price": -116.0,
-   "edge": 0.4,
+   "mk": "spread",
+   "side": "home",
+   "line": 7.5,
+   "price": -126.0,
+   "edge": 1.3,
    "ev": null,
    "units": 0.0,
    "home": "Illinois State",
@@ -2582,7 +2582,7 @@
    "mk": "total",
    "side": "over",
    "line": 152.5,
-   "price": -131.0,
+   "price": -126.0,
    "edge": 2.5,
    "ev": null,
    "units": 0.0,
@@ -2666,7 +2666,7 @@
    "mk": "total",
    "side": "over",
    "line": 133.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 2.6,
    "ev": null,
    "units": 0.0,
@@ -2701,9 +2701,9 @@
   "401928392": {
    "mk": "total",
    "side": "under",
-   "line": 137.5,
-   "price": -116.0,
-   "edge": 1.6,
+   "line": 138.5,
+   "price": -131.0,
+   "edge": 2.6,
    "ev": null,
    "units": 0.0,
    "home": "Grambling",
@@ -2726,7 +2726,7 @@
    "mk": "spread",
    "side": "home",
    "line": 5.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 1.6,
    "ev": null,
    "units": 0.0,
@@ -2831,11 +2831,11 @@
    "state": "under"
   },
   "401911343": {
-   "mk": "spread",
-   "side": "away",
-   "line": 6.5,
-   "price": -121.0,
-   "edge": 0.6,
+   "mk": "total",
+   "side": "under",
+   "line": 168.5,
+   "price": -131.0,
+   "edge": 0.7,
    "ev": null,
    "units": 0.0,
    "home": "Air Force",
@@ -2931,7 +2931,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 46957,
+  "snapshots": 46975,
   "buckets": [
    {
     "when": "24h+",
@@ -2944,9 +2944,9 @@
    },
    {
     "when": "6-24h",
-    "clvN": 8663,
-    "clvRet": -0.0088,
-    "clvT": -5.03,
+    "clvN": 8665,
+    "clvRet": -0.0089,
+    "clvT": -5.04,
     "clv": 0.61,
     "beat": 0.379,
     "still": 0.395
@@ -22619,7 +22619,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-21T05:25:50Z",
+ "checked": "2026-12-21T05:30:10Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
