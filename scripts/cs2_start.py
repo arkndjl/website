@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 # Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
-"""Where a new pro starts in the CS2 player Elo: his ESEA rating on the pro scale -> data/cs2_start.json.
+"""Where a new pro would start in the CS2 player Elo: his ESEA rating on the pro scale -> data/cs2_start.json.
+Not served (Dec 21 2026): kept for retest `arkrank_inputs`.
 
-    python3 scripts/cs2_start.py          # weekly in esea-research.yml, after the region file (about two minutes)
+    python3 scripts/cs2_start.py          # by hand, for the retest (about two minutes)
     python3 scripts/cs2_start.py --test
 
-A player's first Valve series used to start everyone at one level (`mu_new`). A player whose ESEA five ties his FACEIT account to his
-pro name (esea_rate.bridges) starts at his ESEA rating plus his region's offset to the pro scale (esea_rate.link), all as of the
-first of the month of his first series: 10+ ESEA matches before that day, the tie made only from ESEA matches before it and
-lineups seen by the end of that month. Held Jul 2025 - Nov 10 2026: series log loss .58700 to .58682, t by month -3.35, 13 of 17
-months, top 50 not worse (scripts/research/audit_dec21/cs2, test C, retest arkrank_inputs). Everyone else keeps mu_new.
-cs2_model.warm_start reads the file while `start` is 1 in the settings (data/cs2_fit.json)."""
+A player's first Valve series starts everyone at one level (`mu_new`). Here a player whose ESEA five ties his FACEIT account to
+his pro name (esea_rate.bridges) starts at his ESEA rating plus his region's offset to the pro scale (esea_rate.link), all as of
+the first of the month of his first series: 10+ ESEA matches before that day, the tie made only from ESEA matches before it and
+lineups seen by the end of that month. Held Jul 2025 - Nov 10 2026 it read series log loss .58700 to .58682, t by month -3.35,
+13 of 17 months (scripts/research/audit_dec21/cs2, test C). It did not ship: the ESEA archive starts in April 2025, so three
+players of the tune window have a start level and the tune sign cannot be read, the division levels were fit on seasons inside
+the held window, and the test knew a tie from lineups seen up to a month after the series it scored.
+cs2_model.warm_start reads the file only while `start` is 1 in the settings (data/cs2_fit.json), which it is not."""
 import datetime as dt
 import gzip
 import json
@@ -94,13 +97,14 @@ def main():
 
 
 def _test():
-    """the levels file is what the replay starts a new pro at, and only while the setting is on"""
-    d = json.loads(OUT.read_text())["by"]
-    assert len(d) >= 200 and all(-1500 < v[0] < 1500 and v[1][8:] == "01" for v in d.values())
-    q = next(iter(d))
+    """the levels are read only while the setting is on, and the file is then what the replay starts a new pro at"""
     p = dict(json.loads(CM.FIT.read_text())["params"])
-    assert p.get("start") == 1 and CM.warm_start(p)[q] == d[q][0]
-    assert q not in CM.warm_start(dict(p, start=0)) or CM.SAMPLE.exists()
+    assert not p.get("start"), "start levels are not shipped (retest arkrank_inputs)"
+    assert CM.warm_start(p) == CM.sample_start(p)
+    if OUT.exists():
+        d = json.loads(OUT.read_text())["by"]
+        q = next(iter(d))
+        assert CM.warm_start(dict(p, start=1, warm=0))[q] == d[q][0]
     print("cs2_start: ok")
 
 

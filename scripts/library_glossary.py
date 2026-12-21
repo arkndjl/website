@@ -1171,8 +1171,7 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
     E('CS2 ARK', 'Series win chance against the average top-20 team.',
       ['A player Elo that follows players between rosters (per map, on round share), the bo3.gg team map rating with veto,',
        'region offsets, Valve VRS points, the five players\' mean ARKRWA, and the round share their maps hold beyond it (a ridge regression of',
-       'every map of the last years on the ten players who played it, solved twice a month). A new pro whose ESEA five ties his FACEIT account',
-       'to his pro name starts at his ESEA rating on the pro scale, and everyone else starts at one level.',
+       'every map of the last years on the ten players who played it, solved twice a month).',
        'Held out from Jul 2025 to Nov 10 2026, log loss is %s, compared to %s with no player term and %s for VRS. There are no picks, since there is no free closing odds history.' % (
            ('%.3f' % (_CSP['game']['share'] if len(_CSP['game']['w']['top']) > 4 else _CSP['game'])['all']['ll1']).lstrip('0'),
            ('%.3f' % _CSP['game']['all']['ll0']).lstrip('0'), ('%.3f' % _CSX['score']['all']['models'][0]['ll']).lstrip('0'))],

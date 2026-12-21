@@ -42,7 +42,6 @@ jobs:
       - name: Refit what reads the settings
         run: |
           python3 scripts/cs2_sig.py && exit 0
-          python3 scripts/cs2_start.py
           python3 scripts/cs2_players.py --game
           python3 scripts/cs2_events.py --fit
           python3 scripts/cs2_pickem.py --prep
@@ -50,7 +49,7 @@ jobs:
           python3 scripts/cs2_sig.py
       - name: Commit if anything changed
         run: |
-          git add data/cs2_start.json data/cs2_ark_loop.json data/cs2_fit.json data/cs2_players_fit.json data/cs2_events_fit.json data/cs2_pickem_fit.json scripts/data/cs2_pickem_prep.json.gz research/studies/cs2/cs2-ark-loop.json 2>/dev/null || true
+          git add data/cs2_ark_loop.json data/cs2_fit.json data/cs2_players_fit.json data/cs2_events_fit.json data/cs2_pickem_fit.json scripts/data/cs2_pickem_prep.json.gz research/studies/cs2/cs2-ark-loop.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git config user.name "arkboard-bot"; git config user.email "actions@users.noreply.github.com"
           python3 scripts/check_build.py || exit 1

@@ -89,10 +89,6 @@ jobs:
       - name: ESEA board test
         if: github.event_name == 'schedule' || (inputs.regions == '1' && inputs.probe != '1')
         run: python3 scripts/esea_board_research.py || echo "board test failed; keeping the committed result"
-      # where new pros start in the CS2 player Elo, from the region file (scripts/cs2_start.py -> data/cs2_start.json)
-      - name: New pro start levels
-        if: github.event_name == 'schedule' || inputs.world == '1' || (inputs.regions == '1' && inputs.probe != '1')
-        run: python3 scripts/cs2_start.py || echo "start levels failed; keeping the committed file"
       # ARKRANK world (scripts/esea_world.py). It writes data/esea_world.json only when the result passes its own
       # check and ends red otherwise (or when the region file is over nine days old). A red step here does not stop
       # the steps below or the commit: the last step turns the run red, so data-health.yml opens the issue.
@@ -120,7 +116,7 @@ jobs:
           git config user.name "arkboard-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -f research/esea_matches.json.gz research/esea_regions.json.gz 2>/dev/null || git add -f research/esea_regions.json.gz || git add -f research/esea_matches.json.gz
-          git add data/cs2_start.json data/esea_world.json data/esea_board_research.json data/esea_pro_test.json data/cs2_prov_research.json scripts/data/esea_pro_history 2>/dev/null || true
+          git add data/esea_world.json data/esea_board_research.json data/esea_pro_test.json data/cs2_prov_research.json scripts/data/esea_pro_history 2>/dev/null || true
           git add -f research/esea_div_backfill.json.gz 2>/dev/null || true
           git add -f research/esea_regions_early.json.gz research/esea_matches_early.json.gz 2>/dev/null || true
           git commit -m "ESEA research data ($(date -u +%Y-%m-%dT%H:%MZ))" || exit 0

@@ -20,8 +20,7 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 RATING = ("h", "k", "opp", "prior", "it", "pm", "ssg", "tp")   # `a` is a scale read off the rating, not a setting
 ELO = ("K", "Kmin", "n0", "mu_new", "Kr", "warm", "kmap", "span", "valid", "kx", "xt", "start")
 # (file, block or None for the whole file, reads the player rating, reads the player Elo, the command that refits it)
-BLOCKS = (("cs2_start.json", None, 0, 1, "cs2_start.py"),
-          ("cs2_players_fit.json", "mapOffsets", 1, 0, "cs2_players.py --fit"),
+BLOCKS = (("cs2_players_fit.json", "mapOffsets", 1, 0, "cs2_players.py --fit"),
           ("cs2_players_fit.json", "prospects", 1, 0, "cs2_players.py --fit"),
           ("cs2_players_fit.json", "aging", 1, 0, "cs2_players.py --fit"),
           ("cs2_players_fit.json", "value", 1, 0, "cs2_players.py --fit"),
