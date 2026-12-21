@@ -251,8 +251,7 @@
   is the page's one rule (`roleFrom()`: AWPer at 25% sniper kills, else the highest of entry / support / lurker, else rifler) and
   `mix` is its split, drawn as a bar. Role+ (`rolePlus()`, `ROLE_BASE`): his role's own plus stat against the Main players in that
   role, 100 = the average one, 10 = one SD. Player cards: `P.player`, `/1nt/cast/?s=player&p=<name>`, radar against the role average.
-  One model input still reads pugs until it passes on official maps (retest `esea_grade_official`): the win model's player
-  grade (.20); it is not shown. The map chance is league only (`mapDevs`).
+  No win chance reads pugs: the player grade has had no weight since Nov 30 (`PREVIEW_W.rating` 0). The map chance is league only (`mapDevs`).
 - Plus stats (Nov 30; `PLUS` / `plus()` in fetch_esea.mjs): baseline = Main players with 200+ rounds over the archive's last three
   seasons (`research/esea_matches.json.gz`), 100 = average, 10 = one SD. Forms picked held out (`scripts/research/plus_nov30/test.mjs`
   -> `research/plus_nov30.json`: first half of a player's league maps predicting the stat's target in his second, t >= 2 on Main
@@ -437,6 +436,21 @@
   in data/esea.json when it has one, else its league region's plate. `px/flag.html` draws region plates (`data-flag` carries the code).
   Plates (Noah, Nov 30; `scripts/pixelart.py`): a colour a region, teal NA, red SA, orange ASIA, purple OCE, yellow AF (blue is the EU
   flag's, never a plate's), letters set by hand on an even width so they sit dead centre.
+
+## Pro CS2 series chance: player terms, start levels, settings guard (Dec 21)
+
+- The chance is player Elo, VRS points, the team map rating, the five's ARKRWA, and their round share beyond it (`Live.terms()` and
+  `RoundShare` in scripts/cs2_players.py: a ridge regression of every map on its ten players, solved on the 1st and 16th;
+  held .58793 to .58700, t by month -2.54). A shipped term stays on until a refit reads it worse (`term_on()`: held log loss not
+  lower on every series, or the top 50 worse at t >= 1 by month). Until Dec 21 every refit had to clear the ship gate again, and
+  ARKRWA was out of the ARK Ranking from Dec 1 with nothing saying so.
+- A new pro whose ESEA five ties his FACEIT account to his pro name starts at his ESEA rating on the pro scale
+  (`scripts/cs2_start.py` -> data/cs2_start.json, weekly in esea-research.yml; `start` in data/cs2_fit.json; t -3.35), everyone else at `mu_new`.
+- Every fitted block writes the settings it was fit on (`on`); `scripts/cs2_sig.py` lists the ones left behind and its command,
+  and the build gate fails on them. After a change to the rating's or the Elo's settings run what it names in the same PR. The full
+  player fit takes about two minutes since the rating pass sums by map side.
+- No fit reads an outcome after Nov 10 2026 (`LOCK`). Tests and failures: `scripts/research/audit_dec21/cs2/` (`prereg.md` first;
+  retests `cs2_weights_by_known`, `cs2_repeat_series_copy`, `cs2_between_snapshots`, `cs2_dec21_confirm`).
 
 ## CS2 team cards (ARK Ranking dropdown and teamGFX; Noah, Nov 30)
 
