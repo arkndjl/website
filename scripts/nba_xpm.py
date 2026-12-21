@@ -370,13 +370,27 @@ def pxpm_sd(w):
     return round(math.sqrt(f['c0'] + f['c1'] * f['K'] / (f['K'] + w)), 2) if f else None
 
 
-def pxpm(p, games, hist):
+_WI = {}
+
+
+def within(season, pid):
+    """[offense, defense] of pARKPM's lineup layer for a player's season (data/nba_within.json, written by
+    scripts/nba_within.py: the stint ridge's deviation from pARKPM with his team's mean out, x2; Noah's call, Dec 21 2026:
+    next-season team net R2 .6765 to .6932, P(better) 1.00, while the player error against next season's box ARKPM rose
+    1.19 to 1.34). None with no file or no row."""
+    if 'J' not in _WI:
+        fn = os.path.join(ROOT, 'data', 'nba_within.json')
+        _WI['J'] = json.load(open(fn))['seasons'] if os.path.exists(fn) else {}
+    return (_WI['J'].get(str(season)) or {}).get(pid)
+
+
+def pxpm(p, games, hist, season=None):
     """sets sxpm / soxpm / sdxpm (pARKPM, next season's ARKPM) and sx0 / sdx0 (the Nov 4 shrink, what the award and
     breakout fits were trained on) on a player row. hist: (pxpm_hist(season), shrink_prior(season))"""
     (H, cv), pri = hist
     if p.get('pr') or p.get('xpm') is None or p.get('oxpm') is None:
         p['sxpm'], p['soxpm'], p['sdxpm'] = p.get('xpm'), p.get('oxpm'), p.get('dxpm'); p['sx0'], p['sdx0'] = p.get('xpm'), p.get('dxpm')
-        p.pop('sxsd', None); p.pop('sxn', None)
+        p.pop('sxsd', None); p.pop('sxn', None); p.pop('sw', None)
         return p
     q = shrink(dict(p), games, pri); p['sx0'], p['sdx0'] = q['sxpm'], q['sdxpm']
     m = p['mp']; lm = math.log(1 + m * 82 / max(games, 1) / 100)
@@ -388,6 +402,9 @@ def pxpm(p, games, hist):
         for w, r in rows: num += w * r[0] * r[i]; den += w * r[0]
         out.append(num / den)
     ag = PXPM_AGE * cv(p['age'] + 1) if cv and p.get('age') else 0.0
+    w = within(season, p['id']) if season else None     # the lineup layer (scripts/nba_within.py), team mean out
+    if w: out[0] += w[0]; out[1] += w[1]; p['sw'] = w
+    else: p.pop('sw', None)
     p['sxn'] = round(out[0] + out[1], 2)                    # before aging: what scripts/nba_pxpm_aging.py fits the curve on
     so, sd = out[0] + ag * .75, out[1] + ag * .25           # the research added aging to the total; split as the role mean
     p['soxpm'], p['sdxpm'] = r1(so), r1(sd); p['sxpm'] = r1(so + sd)
@@ -401,7 +418,7 @@ def reshrink():
     for f in sorted(os.listdir(OUT)):
         if not f.endswith('.json'): continue
         fn = os.path.join(OUT, f); d = json.load(open(fn)); hist = (pxpm_hist(d['season']), shrink_prior(d['season']))
-        for p in d['players']: pxpm(p, d['games'], hist)
+        for p in d['players']: pxpm(p, d['games'], hist, d['season'])
         json.dump(d, open(fn, 'w'), separators=(',', ':'))
         print(f, len(d['players']))
 
@@ -440,7 +457,7 @@ def build(season, fresh=False):
     gmax = min(82, max(p['g'] for p in players))    # a traded player's TOT can pass 82
     hist = (pxpm_hist(season), shrink_prior(season))
     team_adj(players, {r['id']: r['st'] for r in rows}, team_ratings(season, fresh))      # before pARKPM: pD-ARKPM reads the board's D-ARKPM
-    for p in players: pxpm(p, gmax, hist)
+    for p in players: pxpm(p, gmax, hist, season)
     badges(players, h, fetch(season, fresh, 'totals'), gmax)
     if fresh:
         try:   # the season in progress: today's club from RotoWire's transaction news (Nov 5 2026)
