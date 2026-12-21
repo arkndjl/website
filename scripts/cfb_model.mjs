@@ -1565,7 +1565,9 @@ export async function runModel(data, SEASON, opts = {}) {
   for (const c of Object.values(coach)) Object.assign(c, { go: c.f4n ? r3(c.f4go / c.f4n) : null, goOe: c.f4n ? r3((c.f4go - c.f4x) / c.f4n) : null,
     passR: c.pn ? r3(c.pass / c.pn) : null, proe: c.pn ? r3((c.pass - c.passX) / c.pn) : null });
   const confOf = Object.fromEntries((data.teamsFbs || []).map(t => [String(t.id), t.conference]));
-  const sim = opts.sim === false ? [] : simulate(cur, mOf, fbs, confOf, rating, sigma, opts.sims || 10000);
+  // adj: points on the home side of a listed game (the playoff games' injuries, known only once the slate is priced)
+  const resim = adj => simulate(cur, r => mOf(r) + (adj?.[String(r.id)] || 0), fbs, confOf, rating, sigma, opts.sims || 10000);
+  const sim = opts.sim === false ? [] : resim();
   const byId = Object.fromEntries(cur.map(r => [String(r.id), r]));
   const qb = qbTable(data.ppaqb, nameId);
   const names = {}; for (const r of cur) { names[r.h] = r.hn; names[r.a] = r.an; }
@@ -1624,7 +1626,7 @@ export async function runModel(data, SEASON, opts = {}) {
     grid: grid.length,
   };
   return {
-    report, sigma, rating, ratingPrev, situ, coach, sim, names, qb, elo, eff: st.eff, st: st.st, stBeta: beta[9], wf,
+    report, sigma, rating, ratingPrev, situ, coach, sim, resim, names, qb, elo, eff: st.eff, st: st.st, stBeta: beta[9], wf,
     stack: stackNow && fpiNow ? { a: stackNow.a, b: stackNow.b, fpi: fpiNow.fpi, asof: fpiNow.asof } : null, mdis: mdNow ? { c: MDIS.c, d: mdNow } : null,
     units: stC ? stUnits(data.drives?.[SEASON], stC) : {}, _debug: { train, test, fitTr, fitAll, priors, finals, eTr },
     // one coming game (CFBD/ESPN id): margin (home), total, projected score, situational parts, weather

@@ -3264,6 +3264,10 @@ try {
   const priced = Object.fromEntries(gamesModel(post.filter(g => !g.done && set(g)), teamList, out.all, injuries || {},
     { adv: byEspn(advanced, x => x), rates: playerRates(pstats, n => idxTeams.resolve(n), gpAll), ppg: ppgAll, gp, model, kickers: kp.byTeam, avail, optout })
     .map(x => [String(x.id), x]));
+  // the bracket plays a listed playoff game at the margin its card shows, injuries included
+  const inj = Object.fromEntries(post.filter(g => /playoff|national championship/i.test(g.note || '') && priced[String(g.id)]?.proj?.parts?.inj)
+    .map(g => [String(g.id), priced[String(g.id)].proj.parts.inj]));
+  if (model?.resim && Object.keys(inj).length) { model.sim = model.resim(inj); console.log(`playoff sim: injuries in ${Object.keys(inj).length} listed games`); }
   const T = Object.fromEntries(teamList.map(t => [String(t.tid), t]));
   const side = (id, name, rank) => { const t = T[String(id)]; return t ? { id: t.tid, name: t.team, logo: t.logo || null, rec: `${t.rec.w}-${t.rec.l}`, rank: rank ?? null } : (name && !/^TBD$/i.test(name) ? { id: null, name, logo: null, rec: null, rank: null } : null); };
   const rows = post.map(g => { const m = priced[String(g.id)];
