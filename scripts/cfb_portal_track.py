@@ -164,7 +164,7 @@ def board():
     return rows
 
 
-def entries(cy, feed, tx, cfbd):
+def entries(cy, feed, tx, cfbd, manual=()):
     """every portal entry the files hold for the cycle: [{name, team, pos, d, src, url, to, stars}] (one a report)"""
     out = []
     for x in feed:
@@ -177,7 +177,7 @@ def entries(cy, feed, tx, cfbd):
     if cfbd and cfbd.get('cycle') == cy:
         for n, pos, frm, to, d, stars, _ in cfbd.get('rows') or []:
             out.append({'name': n, 'team': frm, 'pos': pos, 'd': d, 'src': 'CFBD', 'url': None, 'to': to, 'stars': stars, 'cfbd': 1})
-    for m in (j('data', 'cfb_portal_manual.json', default={}) or {}).get('entries') or []:     # Noah's word, until CFBD lists him
+    for m in manual:     # Noah's word (data/cfb_portal_manual.json), until CFBD lists him
         if m.get('cycle') == cy:
             out.append({'name': m['name'], 'team': m['team'], 'pos': m.get('pos'), 'd': m['d'], 'src': 'Noah', 'url': None})
     return out
@@ -360,7 +360,8 @@ def main():
     if ret.get('target') != cy: ret = {}
     led = j('scripts', 'data', 'cfb_portal_ledger.json', default=None)
     if not led or led.get('cycle') != cy: led = {'cycle': cy, 'players': {}}
-    ents = entries(cy, ret.get('feed') or [], (j('data', 'transactions', 'cfb.json', default={}) or {}).get('rows') or [], j('scripts', 'data', 'cfb_portal_next.json', default=None))
+    ents = entries(cy, ret.get('feed') or [], (j('data', 'transactions', 'cfb.json', default={}) or {}).get('rows') or [], j('scripts', 'data', 'cfb_portal_next.json', default=None),
+                   (j('data', 'cfb_portal_manual.json', default={}) or {}).get('entries') or [])
     merge(led, ents, brd, teams, today)
     misread(led, ents, teams, ret.get('feed'))
     twins(led, brd)
