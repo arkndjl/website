@@ -91,3 +91,21 @@ week-1 flag (Oct 15). The decomposition shows no pocket for a week, size or quar
 
 It goes into the live path in full (model code, fit file, `--test`), with the research margin and the live margin shown
 equal on live rows, and the walk-forward file's builder named for a rerun after the merge.
+
+## Results (Dec 21, read once)
+
+CFB, held 2022-2025 (3,437 lined games, shipped 12.313), `cfb_results.json`:
+
+- C1 carry .3: 12.300, -.012 (t -1.51, p .066). FBS against FCS games -.067 (t -2.21), week 1 -.087 (t -1.50), win log
+  loss level. Short of the gate.
+- C2 FBS against FCS second stage: 12.358, +.045 (t 2.12). Win log loss worse (t 2.90). Failed.
+- C3 filter: 12.300, -.013 (t -1.94, p .026 against Holm's .017). All four seasons the right sign, win log loss t -1.76.
+  Short of the gate.
+
+NFL, held 2021-2025 (1,424 lined games, shipped 9.988), `nfl_results.json`:
+
+- N2 Huber 14: 9.990, +.003 (t .34). Failed. The tune gain did not repeat.
+- N1 key-number win chance: `nfl_core.py held` prints it beside N2, so it was read: .62441 to .62449 (t .31). Failed.
+
+Nothing ships. Retest rows: `cfb_market_gap_memory`, `cfb_stack_by_week`, `cfb_game_structure_dec21`,
+`nfl_game_loss_keynum`.
