@@ -15,6 +15,7 @@ import { variant } from './cfb_names.mjs';
 import { teamSeasonAv, teamWar, starterReplWar, cwar, CWAR_PER_AV } from './cfb_av.mjs';
 import { teamAvailability, statusPlay, relPlay } from './cfb_avail.mjs';
 import { compact } from './names.mjs';
+import { marketHome, sitChance, leaveStatus } from './cfb_bowl_out.mjs';
 import { fvDist, cfbZ } from './fv_dist.mjs';
 import { QB } from './cfb_model.mjs';
 // the grade a prospect was graded at (fvg; the headline fv is the mean outcome since Oct 21 2026): the mock's draft
@@ -472,17 +473,6 @@ function advZ(adv, gp = {}) {
     oPlays: mk(a => a._g ? (a.offense?.plays ?? NaN) / a._g : NaN), oHavoc: mk(a => a.offense?.havoc?.total) };
 }
 
-// market spread from the home side: "ALA -1.5" (favorite's abbreviation, then the points)
-function marketHome(line, h, a) {
-  if (!line) return null;
-  if (/^even|pk|pick/i.test(line)) return 0;
-  const m = /^(\S+)\s+(-?[\d.]+)/.exec(line); if (!m) return null;
-  const v = +m[2];
-  if (h?.abbr && m[1] === h.abbr) return v;
-  if (a?.abbr && m[1] === a.abbr) return -v;
-  return null;
-}
-
 // ---- games: the coming week ------------------------------------------------------------------------
 // Win probability from a game rating: Elo + roster talent + home field (55, none at neutral sites) +
 // injuries. Talent is the projected starters' expected NFL value by FV (the team-talent number), as z
@@ -590,20 +580,20 @@ export function gamesModel(upcoming, teamList, rows, injuries = {}, opts = {}) {
   };
   const M = opts.model || null;
   // bowls (not the CFP): expected opt-outs and a coaching change (data/cfb_optout.json, scripts/cfb_optout.py). Each
-  // offensive regular's share of his team's yards x his excess chance to sit over the baseline, from his Transfer% and,
-  // for a draft-eligible prospect, Draft% at his consensus rank's tier; the head coach changed when ESPN's current
+  // offensive regular's share of his team's yards x his excess chance to sit over the baseline, from the declare ledger
+  // (in the portal, declared, returning: scripts/cfb_bowl_out.mjs), else Draft% at a draft-eligible prospect's consensus tier. A
+  // player already charged by the injury report is left to it; the head coach changed when ESPN's current
   // coach isn't one on the season-start infobox (scripts/data/cfb_hc_start.json). pts = b x (away - home)
   const OPT = opts.optout, optSide = tid => {
-    const F = OPT.fit, R = F.rates, c = k => R.cell[k] ?? R.tier[k.split('|')[0]] ?? R.base;
-    const tierOf = rk => rk == null ? 0 : 1 + R.tiers.slice(1).filter(x => rk > x).length;
-    const share = OPT.share[tid] || {}, byId = {};
+    const F = OPT.fit, R = F.rates, share = OPT.share[tid] || {}, byId = {}, team = T[tid]?.team;
     for (const p of byTeam[tid] || []) { const id = /\/id\/(\d+)/.exec(p.espnl || '')?.[1]; if (id) byId[id] = p; }
     let opt = 0; const who = [];
     for (const [aid, sh] of Object.entries(share)) {
-      const p = byId[aid], tp = p?.transferP ?? 0, rk = p?.draft27 && p?.consRk ? p.consRk : null, dp = rk ? (p.draftP ?? 1) : 0;
-      const P = tp * c('0|1') + dp * c(`${tierOf(rk)}|0`) + Math.max(0, 1 - tp - dp) * c('0|0'), ex = Math.max(0, P - R.base);
+      const p = byId[aid], name = p?.name || OPT.names?.[aid];
+      const { P, why } = sitChance(p, leaveStatus(OPT.ledger, team, p?.name, OPT.names?.[aid]), F), st = injRow(tid, p, name)?.status;
+      const ex = Math.max(0, P - R.base) * (st ? pPlay(st, tid, p, name) : 1);
       opt += sh * ex;
-      if (p && ex >= 0.15) who.push({ name: p.name, pos: p.pos, fv: p.fv, sit: r2(P), why: dp >= tp ? 'draft' : 'transfer' });
+      if (name && ex >= 0.15) who.push({ name, pos: p?.pos ?? null, fv: p?.fv ?? null, sit: r2(P), why: why || 'transfer' });
     }
     const last = n => String(n || '').toLowerCase().replace(/[^a-z ]/g, '').split(/\s+/).filter(w => w && !/^(jr|sr|ii|iii|iv)$/.test(w)).pop(), cur = OPT.coach?.[tid], start = OPT.start?.[tid];
     const hc = cur && start?.length ? (start.some(n => last(n) === last(cur)) ? 0 : 1) : 0;
@@ -635,7 +625,7 @@ export function gamesModel(upcoming, teamList, rows, injuries = {}, opts = {}) {
     const team = (t, id, name, rank, sd) => ({ id, name: t?.team || name, logo: t?.logo || null, color: t?.color || null, rank, elo: t?.elo ?? null,
       rec: t ? `${t.rec.w}-${t.rec.l}` : null, talentRk: t?.talentRk ?? null, style: t?.style || null, ...sd });
     // the shown spread is the nearest half point, whole numbers included (-3, -3.5, -4); the edge uses the exact line
-    const line = -diff / ELO_PER_POINT, spread = Math.round(line * 2) / 2, mkt = marketHome(g.line, h, a);
+    const line = -diff / ELO_PER_POINT, spread = Math.round(line * 2) / 2, mkt = marketHome(g.line, h, a, g.spread);
     // edge: model minus market, home perspective in points; who the model likes more than the market
     const edge = mkt == null ? null : { pts: r1(Math.abs(mkt - line)), side: mkt - line > 0 ? 'home' : mkt - line < 0 ? 'away' : null };
     // cover: the chance the model's side of the market line covers; total: over/under the market total

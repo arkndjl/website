@@ -53,6 +53,7 @@ import { avOf, nameKey } from './cfb_teams.mjs';
 import { seasonAv, SAV_W, SAV_REPL, cwar, nwar, CWAR_PER_AV, specialistWar } from './cfb_av.mjs';
 import { returning, draftsBy } from './cfb_ret_war.mjs';
 import { yardShares, playerRates, fetchGames, fetchInjuries, cfbd, teamModels, gamesModel, staffModels, mockDrafts, mockSims, draftOdds, schoolPayK, RET_FROM, fetchCombine, olSpot, fetchNflOrder, fetchNflNeeds, fetchNflTrades, applyNflTrades, fetchNflRecentR1, ledgerNflTrades } from './cfb_teams.mjs';
+import { boxNames, ledger } from './cfb_bowl_out.mjs';
 import { espnBackups, refreshLines } from './cfb_espn_backups.mjs';
 import { readCfbAll, writeCfbAll } from './cfb_all.mjs';
 import { fvDist, cfbZ, fvdOf, atMean } from './fv_dist.mjs';
@@ -3245,7 +3246,9 @@ let optout = null;
 try {
   const fit = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cfb_optout.json'), 'utf8'));
   const hs = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'data', 'cfb_hc_start.json'), 'utf8'));
+  const declared = JSON.parse(fs.readFileSync(path.join(ROOT, 'static', 'data', 'cfb-declare.json'), 'utf8'));
   if (games?.some(g => g.week === 17 && !g.done) && boxesSeason) optout = { fit, share: yardShares(games, boxesSeason, fit.minShare),
+    names: boxNames(boxesSeason), ledger: declared.draft === SEASON + 1 ? ledger(declared.by) : {},
     coach: Object.fromEntries(Object.entries(espn?.teams || {}).filter(([, t]) => t.coach).map(([id, t]) => [id, t.coach])),
     start: hs.season === SEASON ? hs.coaches : {} };
 } catch (e) { console.log(`bowl opt-outs: ${e.message.slice(0, 200)}`); }

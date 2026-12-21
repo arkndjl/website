@@ -211,12 +211,24 @@ def team_loss(rows, R):
 
 
 # ---- coaching changes ---------------------------------------------------------------------------------------------
+# Wikipedia's name for a team whose ESPN display name has no article of its own (8 schools had no season-start coach on
+# file in 2026, so a change there would have gone unseen)
+WIKI_NAME = {'UL Monroe Warhawks': 'Louisiana–Monroe Warhawks', 'Massachusetts Minutemen': 'UMass Minutemen',
+             'San José State Spartans': 'San Jose State Spartans', 'Delaware Blue Hens': "Delaware Fightin' Blue Hens",
+             'Miami (OH) RedHawks': 'Miami RedHawks', 'App State Mountaineers': 'Appalachian State Mountaineers',
+             "Hawai'i Rainbow Warriors": 'Hawaii Rainbow Warriors', 'Florida International Panthers': 'FIU Panthers'}
+
+
+def season_title(S, n):
+    return f'{S} {WIKI_NAME.get(n, n)} football team'
+
+
 def coaches(keys):
     """{(season, team id): [head coaches that season, head coaches next season]} from the seasons' Wikipedia infoboxes
     (scripts/cfb_transfer_fit.wiki_hc, cached in scripts/.cache/transfer); keys: (season, team id, ESPN display name)"""
-    titles = sorted({f'{S + k} {n} football team' for S, _, n in keys for k in (0, 1)})
+    titles = sorted({season_title(S + k, n) for S, _, n in keys for k in (0, 1)})
     hc = wiki_titles(titles)
-    return {(S, t): [hc.get(f'{S} {n} football team'), hc.get(f'{S + 1} {n} football team')] for S, t, n in keys}
+    return {(S, t): [hc.get(season_title(S, n)), hc.get(season_title(S + 1, n))] for S, t, n in keys}
 
 
 HC_CACHE = os.path.join(ROOT, 'scripts', '.cache', 'cfb', 'hc_titles.json')
@@ -369,12 +381,13 @@ def hc_start(S):
     names = {}
     for g in board(S):
         names[g['h']] = g['hn']; names[g['a']] = g['an']
-    titles = {t: f'{S} {n} football team' for t, n in names.items()}
+    titles = {t: season_title(S, n) for t, n in names.items()}
     hc = wiki_titles(sorted(titles.values()), fresh=True)
     out = {t: hc[x] for t, x in sorted(titles.items()) if hc.get(x)}
     with open(os.path.join(ROOT, 'scripts', 'data', 'cfb_hc_start.json'), 'w') as f:
         json.dump({'season': S, 'coaches': out}, f, indent=0)
-    print('head coaches', len(out), 'of', len(titles))
+    fbs = {str(t['tid']): t['team'] for t in json.load(open(os.path.join(ROOT, 'data', 'cfb_teams.json')))['teams']}
+    print('head coaches', len(out), 'of', len(titles), '| FBS schools without one:', sorted(n for t, n in fbs.items() if t not in out) or 'none')
 
 
 def apply_wf():
