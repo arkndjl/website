@@ -57,3 +57,15 @@ report or a headline says otherwise (`resolve_qbs`, `pNow`).
   started when the usual starter sat, else the club's quarterback with the next most plays.
 - Primary: distance of the margin to the closing line, every season from 2017 walked forward (the club count is too small to
   split), t over games. Gate: t <= -2, a majority of seasons better, and the error against the result no worse.
+
+## D. NFL playoffs: a locked club's last week kept out of its ratings (added after B was read, before D was scored)
+
+A club that rests starters in the last week moves its Elo, its efficiency and its market rating on a game its regulars did
+not play, and the playoffs are priced off those ratings.
+
+- Rows: playoff games 2015 to 2025 with a club that was locked in the last week (at the weights of the live fit, the same
+  for both forms).
+- Forms: the walk as it is, against a walk in which a locked club's last week leaves that club's own ratings unmoved (the
+  opponent's move as before).
+- Primary: distance of the margin to the closing line, t over games. Gate: t <= -2, the error against the result no worse.
+C and D are the last week family's side tests: Holm over the two.
