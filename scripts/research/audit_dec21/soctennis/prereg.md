@@ -57,3 +57,26 @@ part of this family.
 `soccer_gar_role`, `payroll_surplus_mls`, `soccer_props_novig`, the soccer and tennis parts of `live_cal_cross_sport`,
 and `soccer_big5_fotmob_xg` (due Dec 23, already scored on Dec 15 in scripts/research/soccer_fmb5_dec15). Each is run if
 its trigger holds and its data is on the machine, and gets its `result` either way.
+
+## Addendum A1 (registered Dec 21, before any scoring): WTA prospect headline map
+
+Why: the tennis part of retest `live_cal_cross_sport`. The fit file's own band tables (each birth year graded by a
+fit without it) show the WTA headline above the outcome in the 45 to 64 bands at all four snapshots (October: 52.0
+given and 47.2 became in the 50 band, n 127; 57.1 and 54.3 in the 55 band; 62.3 and 59.0 in the 60 band). Those
+tables were read before this addendum, so they are the reason for the test and not its evidence. ATP's bands have no
+one direction (45 band low, 55 band high) and ATP is not tested here.
+
+Test: an increasing map of the WTA headline onto the outcome (isotonic regression, pooled adjacent violators, read
+by linear interpolation between block means), fit for each snapshot on the other birth years. Nested: for a held
+birth year b the hurdle is refit leaving each other birth year out in turn with b never in the fit, the map is fit
+on those headlines, and it is applied to b's headline from the fit without b. Rows: `tennis_prospects.snap_rows`
+on the archive rows (birth years 1979 to 1997, seasons through 2019 by construction, nothing from 2026-27).
+
+Measure (the retest's own): squared error of the headline against the outcome on the top 300 by the unmapped
+headline in each season and snapshot, mapped minus unmapped, t clustered by birth year. Tune birth years 1979 to
+1988, held 1989 to 1997. Gate: held t <= -2, the same sign on tune, and the squared error over all rows no worse
+(guard). One test, so no Holm step beyond the family above. Also reported: given against became in the top 10, 25
+and 100 a season before and after.
+
+Ship on a pass: the map by snapshot in data/tennis_prospects_fit.json (`recal`), applied in `grade()` after the
+mixture mean, with a `--test` case; the board rerun after the merge.
