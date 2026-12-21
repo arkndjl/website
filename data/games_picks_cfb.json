@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-21T23:03:43Z",
+ "asof": "2026-12-21T23:50:47Z",
  "recenter": {
   "week": 1.2
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-21",
-  "ageH": -0.9,
+  "ageH": -0.2,
   "stale": false
  },
  "picks": [],
@@ -325,22 +325,6 @@
    "tm": 57.5
   },
   {
-   "id": "401874422",
-   "sport": "cfb",
-   "kick": "2026-12-27T00:30:00.000Z",
-   "home": "UCF",
-   "away": "Minnesota",
-   "mk": "total",
-   "side": "over",
-   "line": 41.5,
-   "price": -126.0,
-   "edge": 3.5,
-   "x": 7.5,
-   "why": "edge under 7.5 (side: over)",
-   "m": 2.8,
-   "tm": 45.0
-  },
-  {
    "id": "401874425",
    "sport": "cfb",
    "kick": "2026-12-29T22:30:00.000Z",
@@ -371,6 +355,38 @@
    "why": "edge under 8 (game: non-conference)",
    "m": -3.3,
    "tm": 48.7
+  },
+  {
+   "id": "401874422",
+   "sport": "cfb",
+   "kick": "2026-12-27T00:30:00.000Z",
+   "home": "UCF",
+   "away": "Minnesota",
+   "mk": "total",
+   "side": "over",
+   "line": 42.5,
+   "price": -126.0,
+   "edge": 2.5,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
+   "m": 2.8,
+   "tm": 45.0
+  },
+  {
+   "id": "401874417",
+   "sport": "cfb",
+   "kick": "2026-12-26T17:00:00.000Z",
+   "home": "Northwestern",
+   "away": "Virginia",
+   "mk": "total",
+   "side": "over",
+   "line": 42.5,
+   "price": -126.0,
+   "edge": 2.2,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
+   "m": 1.1,
+   "tm": 44.7
   },
   {
    "id": "401915453",
@@ -419,6 +435,22 @@
    "why": "edge under 8 (game: non-conference)",
    "m": -4.1,
    "tm": 36.2
+  },
+  {
+   "id": "401874419",
+   "sport": "cfb",
+   "kick": "2026-12-26T20:30:00.000Z",
+   "home": "North Carolina",
+   "away": "Illinois",
+   "mk": "total",
+   "side": "over",
+   "line": 47.5,
+   "price": -131.0,
+   "edge": 1.2,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
+   "m": 3.8,
+   "tm": 48.7
   },
   {
    "id": "401874299",
@@ -557,7 +589,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -109.0,
+   "price": -112.0,
    "edge": 4.9,
    "x": null,
    "why": "spread market off",
@@ -643,38 +675,6 @@
    "why": "spread market off",
    "m": -0.9,
    "tm": 49.9
-  },
-  {
-   "id": "401874412",
-   "sport": "cfb",
-   "kick": "2026-12-23T19:00:00.000Z",
-   "home": "Jacksonville State",
-   "away": "Louisiana",
-   "mk": "spread",
-   "side": "home",
-   "line": -2.5,
-   "price": 103.0,
-   "edge": 3.4,
-   "x": null,
-   "why": "spread market off",
-   "m": 0.9,
-   "tm": 48.2
-  },
-  {
-   "id": "401874342",
-   "sport": "cfb",
-   "kick": "2027-01-01T21:00:00.000Z",
-   "home": "Georgia",
-   "away": "BYU",
-   "mk": "spread",
-   "side": "away",
-   "line": 17.5,
-   "price": -115.0,
-   "edge": 3.2,
-   "x": null,
-   "why": "spread market off",
-   "m": 14.3,
-   "tm": 47.9
   }
  ],
  "games": {
@@ -823,16 +823,16 @@
    "state": "off"
   },
   "401874417": {
-   "mk": "spread",
-   "side": "away",
-   "line": 2.5,
-   "price": -103.0,
-   "edge": 1.4,
+   "mk": "total",
+   "side": "over",
+   "line": 42.5,
+   "price": -126.0,
+   "edge": 2.2,
    "ev": null,
    "units": 0.0,
    "home": "Northwestern",
    "away": "Virginia",
-   "state": "off"
+   "state": "under"
   },
   "401874411": {
    "mk": "spread",
@@ -919,16 +919,16 @@
    "state": "off"
   },
   "401874419": {
-   "mk": "spread",
-   "side": "away",
-   "line": 6.5,
-   "price": -123.0,
-   "edge": 2.7,
+   "mk": "total",
+   "side": "over",
+   "line": 47.5,
+   "price": -131.0,
+   "edge": 1.2,
    "ev": null,
    "units": 0.0,
    "home": "North Carolina",
    "away": "Illinois",
-   "state": "off"
+   "state": "under"
   },
   "401874433": {
    "mk": "spread",
@@ -981,9 +981,9 @@
   "401874422": {
    "mk": "total",
    "side": "over",
-   "line": 41.5,
+   "line": 42.5,
    "price": -126.0,
-   "edge": 3.5,
+   "edge": 2.5,
    "ev": null,
    "units": 0.0,
    "home": "UCF",
@@ -1042,7 +1042,7 @@
    "mk": "spread",
    "side": "home",
    "line": -1.5,
-   "price": -109.0,
+   "price": -112.0,
    "edge": 4.9,
    "ev": null,
    "units": 0.0,
@@ -1115,11 +1115,11 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36009,
+  "snapshots": 36016,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7739,
+    "clvN": 7740,
     "clvRet": -0.0168,
     "clvT": -11.32,
     "clv": 0.89,
@@ -1128,9 +1128,9 @@
    },
    {
     "when": "6-24h",
-    "clvN": 884,
+    "clvN": 885,
     "clvRet": -0.0593,
-    "clvT": -26.22,
+    "clvT": -26.25,
     "clv": 0.08,
     "beat": 0.201,
     "still": 0.602
@@ -5898,7 +5898,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-21T23:03:43Z",
+ "checked": "2026-12-21T23:50:47Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
