@@ -1,5 +1,5 @@
 {
-"asof":"2026-12-20",
+"asof":"2026-12-21",
 "n":324,
 "count":{
 "watching":3,
@@ -7,9 +7,9 @@
 "part shipped":3,
 "failed":2,
 "shipped":9,
-"due":10,
+"due":13,
 "data":1,
-"waiting":294
+"waiting":291
 },
 "next":[
 "understat_return",
@@ -502,7 +502,7 @@
 "gate":"held-out log loss on league matches no worse than the live grade (t <= 0), then it replaces it; better at t <= -2 ships outright",
 "due":"2026-12-21",
 "est":1,
-"state":"waiting"
+"state":"due"
 },
 {
 "key":"arkrank_h2h_series",
@@ -518,7 +518,7 @@
 "gate":"on the four-term model held out: log loss falls with t by month <= -2 and top-50 pairs not worse",
 "due":"2026-12-21",
 "est":1,
-"state":"waiting"
+"state":"due"
 },
 {
 "key":"arkrank_inputs",
@@ -534,7 +534,7 @@
 "gate":"preview: held log loss on NA league matches under the live preview with t <= -2; pro Elo: held series log loss under the live model with t by month <= -2, top 50 not worse",
 "due":"2026-12-21",
 "est":1,
-"state":"waiting"
+"state":"due"
 },
 {
 "key":"soccer_big5_fotmob_xg",
