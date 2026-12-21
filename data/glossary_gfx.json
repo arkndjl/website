@@ -10044,7 +10044,7 @@
   "what": "The mock is drafted many times with noise on every pick, which gives each prospect's range and his odds.",
   "use": "The Range and Sims columns of the mocks, Drafted%, and P(#1) on the lottery tabs.",
   "f": [
-   "NFL: Gumbel noise .8 / 1.03 / 1.01 by round × 0.5, reach × 1.45 · 200 drafts",
+   "NFL: Gumbel noise .4 / .525 / .625 by round · 200 drafts",
    "NBA: a board shock, sd 1.05 / .9 / .4 by days left · 2,000 drafts",
    "lottery: simulated standings × lottery odds"
   ],
@@ -10055,7 +10055,7 @@
    "rows": [
     [
      "mock sims",
-     0.0851,
+     0.0843,
      1
     ],
     [
@@ -10064,7 +10064,7 @@
      0
     ]
    ],
-   "n": "2,325 prospects · t = 0.93, sims better in 3/6 drafts · 80% range covers 81%"
+   "n": "2,325 prospects · t = 1.08, sims better in 2/6 drafts · 80% range covers 88%"
   },
   "viz": {
    "kind": "cal",
@@ -10074,34 +10074,34 @@
    "pct": true,
    "rows": [
     [
-     0.003,
      0.004,
-     1919
+     0.003,
+     1896
     ],
     [
-     0.117,
-     0.083,
-     169
+     0.118,
+     0.068,
+     191
     ],
     [
-     0.359,
-     0.486,
-     72
+     0.355,
+     0.526,
+     78
     ],
     [
-     0.63,
-     0.596,
-     47
+     0.623,
+     0.56,
+     50
     ],
     [
-     0.864,
-     0.765,
-     51
+     0.859,
+     0.88,
+     50
     ],
     [
-     0.991,
-     1.0,
-     67
+     0.99,
+     0.967,
+     60
     ]
    ]
   },
@@ -10182,7 +10182,7 @@
     ]
    ]
   },
-  "foot": "a reach marked down past the board: log loss of round and team 4.53 to 4.43 held out (t = 3.15, 6/6 drafts)",
+  "foot": "noise by round beat one noise level held out (t = 5.12, 6/6 drafts)",
   "x": 1
  },
  "Draft order": {
@@ -11058,7 +11058,7 @@
    "tiles": [
     [
      "price rows",
-     "180,673",
+     "180,612",
      "a game a snapshot"
     ],
     [
@@ -11099,14 +11099,14 @@
      "CBB",
      "Polymarket US",
      "",
-     64843,
+     64811,
      "68% of its rows"
     ],
     [
      "CBB",
      "Novig",
      "",
-     29267,
+     29262,
      "31% of its rows"
     ],
     [
@@ -11120,28 +11120,28 @@
      "CFB",
      "Polymarket US",
      "",
-     17904,
+     17901,
      "42% of its rows"
     ],
     [
      "NBA",
      "Polymarket US",
      "",
-     12115,
+     12103,
      "72% of its rows"
     ],
     [
      "NFL",
      "Polymarket US",
      "",
-     10814,
+     10807,
      "65% of its rows"
     ],
     [
      "NHL",
      "Polymarket US",
      "",
-     8564,
+     8562,
      "96% of its rows"
     ],
     [
@@ -11327,7 +11327,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Dec 21 2026 21:50 UTC",
+   "t": "every feed at the last build · Dec 21 2026 21:49 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -11341,7 +11341,7 @@
     ],
     [
      "median age",
-     "1.3 h",
+     "1.2 h",
      "since its stamp"
     ]
    ]
@@ -15318,7 +15318,7 @@
   ],
   "viz": {
    "kind": "bars",
-   "t": "the parts of the top game · NY at CLE · W 65.1",
+   "t": "the parts of the top game · NY at CLE · W 64.4",
    "unit": "",
    "rows": [
     [
@@ -15331,7 +15331,7 @@
     ],
     [
      "stars",
-     72
+     68
     ],
     [
      "leverage",
@@ -15355,7 +15355,7 @@
      "NY at CLE",
      "NBA",
      "Mon 7p",
-     65.1
+     64.4
     ],
     [
      "TTU at DUKE",
