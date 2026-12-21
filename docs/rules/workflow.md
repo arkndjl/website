@@ -9,7 +9,9 @@
   20 minutes, look into it and retrigger the build (dispatch the deploy workflow; never an empty commit).
 - Cloudflare builds with Hugo 0.147.7: test layout or data changes with that version. A red `build gate` on main
   freezes the site.
-- Never write bare `NaN` to `data/*.json` (write null). Guard nullable fields with `with`/`if`, never `cond`.
+- Never write bare `NaN` to `data/*.json` (write null). Guard nullable fields with `with`/`if`, never `cond`;
+  a number that can be 0 is guarded with `if ne .x nil`, since `with` hides a zero (Dec 15 2026).
+- A board file written by a weekly workflow is dispatched once after a merge that adds a row key, or its new column shows dashes until the next run.
 - Bot workflows commit through `scripts/data_push.py`, which adds only paths that exist or are tracked (Dec 10 2026).
 
 ## Data sources

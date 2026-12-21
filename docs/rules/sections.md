@@ -57,6 +57,8 @@
 ## ARKLIBRARY
 
 - Album and artist lists stay in sync; rules in CLAUDE.md.
+- A hub with a tile a category and a page a category (Noah, Dec 20 2026), each with its own pixel scene and title bars in
+  the site palette. Lists of works are newest first by release date by default.
 
 ## Hidden pages
 
