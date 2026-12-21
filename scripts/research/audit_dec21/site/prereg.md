@@ -32,3 +32,11 @@ The test in scripts/research/payrolls_nov28/test.py exactly as written there, on
 t <= -2 and is better in most seasons. One test.
 
 Holm over the two.
+
+## Results, Dec 21 2026
+
+1. Failed. Six races, 14 checkpoints (Polymarket had no liquid price at the others): winner log loss 1.1674 on Polymarket
+   alone and 1.2292 on the consensus, t 2.20 by race with the consensus worse in five of six. The NHL guard, on three
+   trophies, read -.037 for the consensus. `attach_market()` stays on Polymarket (award_consensus.json).
+2. Not run here. The soccer and tennis area of the same audit ran it first (t -.23, retest payroll_surplus_mls_2027),
+   so Holm is over one test.
