@@ -122,7 +122,7 @@ const lin = (m, x, extra = {}) => m.names.reduce((s, n, i) => s + m.coef[i] * (x
 // stood for all three: 760 graded players in the portal were on next season's rosters at 35%, returners at 60%
 const DEC_STAY = 0.02;
 export function knownOdds(r, locked, lockP, S, played) {
-  if (r.portLock) { const t = played ? S.landPlayed : S.land; return { transferP: t, stayP: S.stay, exitP: Math.max(0, 1 - t - S.stay) }; }
+  if (r.portLock) { if (!S) return null; const t = played ? S.landPlayed : S.land; return { transferP: t, stayP: S.stay, exitP: Math.max(0, 1 - t - S.stay) }; }
   if (r.decLock) return { transferP: 0, stayP: DEC_STAY, exitP: 1 - DEC_STAY };
   if (locked || r.retLock) { const exit = Math.min(1, r.draftP ?? 0), t = Math.min(r.transferP ?? 1, lockP ?? 1) * (1 - exit); return { transferP: t, stayP: 1 - exit - t, exitP: exit }; }
   return null;
@@ -173,7 +173,7 @@ export function transferOdds(rows, ctx) {
     // reported returners; leaving for the draft keeps its odds (a re-signed player can still declare)
     const lk = ctx.locks?.get(ctx.norm(r.name) + '|' + r.tid);
     r.lock = lk && !r.portLock && !r.decLock ? [lk.state === 'pending' ? 'pending' : 'signed', lk.amt ?? null, lk.date] : null;
-    const kn = ctx.stay ? knownOdds(r, !!lk, ctx.lockP, ctx.stay, p.played) : null;
+    const kn = knownOdds(r, !!lk, ctx.lockP, ctx.stay, p.played);
     if (kn) for (const [f, v] of Object.entries(kn)) r[f] = r3(v);
     if (p.g === 'QB' && p.starter >= 0.5 && r.tid) qbOut[r.tid] = Math.max(qbOut[r.tid] || 0, r.transferP);
     r.homeMi = p.dist != null ? Math.round(p.dist) : null; r.inState = p.inState;

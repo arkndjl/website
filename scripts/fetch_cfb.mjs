@@ -2795,6 +2795,15 @@ const writeAll = () => {
       if (st === 'R') r.retLock = 1; else if (st === 'D' || st === 'P' || st === 'U') r.retLock = null;
     }
   } catch { /* no tracker file yet */ }
+  // the declare file lists draft-eligible players only: an underclassman in the portal (data/cfb_portal_track.json, open or
+  // committed) is in the portal too. The draft pool is draft-eligible rows, so this moves no draft odds
+  try {
+    const K = JSON.parse(fs.readFileSync(new URL('../data/cfb_portal_track.json', import.meta.url), 'utf8'));
+    if (K.cycle === SEASON + 1) {
+      const inP = new Set(K.players.filter(x => x.st === 'open' || x.st === 'done').map(x => `${x.name}|${x.from}`));
+      for (const r of [...out.all, ...outFcs.all]) if (!r.draft27 && !r.retLock && inP.has(`${r.name}|${r.team}`)) r.portLock = 1;
+    }
+  } catch { /* no portal tracker file yet */ }
   draftOdds([...out.all, ...outFcs.all, ...prosOf()], { ...draftPriors(), asof: out.asof, draftYear: SEASON + 1, ...(payK ? { payK } : {}) });
   // FBS% can't exceed the chance he isn't drafted
   for (const r of outFcs.all) if (r.up != null) { r.upRaw ??= r.up; r.up = Math.min(r.upRaw, Math.round((1 - (r.draftP || 0)) * 100) / 100); r.moveUp = r.up >= FCS_UP.flag || null; }
@@ -3215,7 +3224,7 @@ if (fs.existsSync(TFIT)) {
       if (K.cycle === SEASON + 1) {
         const at = Object.fromEntries(teamList.map(t => [t.team, t.tid])), row = Object.fromEntries(all.map(r => [norm(r.name) + '|' + r.team, r]));
         for (const x of K.players) {
-          const r = row[norm(x.name) + '|' + x.from], tid = at[x.to], g = r?.pos === 'DT' ? 'DL' : r?.pos; if (x.st !== 'committed' || !r) continue;
+          const r = row[norm(x.name) + '|' + x.from], tid = at[x.to], g = r?.pos === 'DT' ? 'DL' : r?.pos; if (x.st !== 'done' || !x.to || !r) continue;       // done = committed (scripts/cfb_portal_track.py)
           r.portTo = x.to;
           if (tid && g && r.fv != null) (((adds[tid] ||= {})[g]) ||= []).push({ name: r.name, fv: r.fv, stay: 1 - (tctx.stay?.stay ?? 0), kind: 'new', team: r.team, ...(r.spot ? { spot: r.spot } : {}) });
         }
@@ -3259,9 +3268,11 @@ let optout = null;
 try {
   const fit = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cfb_optout.json'), 'utf8'));
   const hs = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'data', 'cfb_hc_start.json'), 'utf8'));
-  const declared = JSON.parse(fs.readFileSync(path.join(ROOT, 'static', 'data', 'cfb-declare.json'), 'utf8'));
+  // the two ledgers are read apart from the fit: without one the term stands on the other, and says so
+  const rdj = (...p) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, ...p), 'utf8')); } catch (e) { console.log(`bowl opt-outs: ${p.at(-1)} not read (${e.message.slice(0, 80)})`); return {}; } };
+  const declared = rdj('static', 'data', 'cfb-declare.json'), ptrack = rdj('data', 'cfb_portal_track.json');
   if (games?.some(g => g.week === 17 && !g.done) && boxesSeason) optout = { fit, share: yardShares(games, boxesSeason, fit.minShare),
-    names: boxNames(boxesSeason), ledger: declared.draft === SEASON + 1 ? ledger(declared.by) : {},
+    names: boxNames(boxesSeason), ledger: ledger(declared.draft === SEASON + 1 ? declared.by : {}, ptrack.cycle === SEASON + 1 ? ptrack.players : []),
     coach: Object.fromEntries(Object.entries(espn?.teams || {}).filter(([, t]) => t.coach).map(([id, t]) => [id, t.coach])),
     start: hs.season === SEASON ? hs.coaches : {} };
 } catch (e) { console.log(`bowl opt-outs: ${e.message.slice(0, 200)}`); }

@@ -6,7 +6,7 @@ const games = rd(process.argv[2]), boxes = rd(process.argv[3]), F = rd(path.join
 const rows = all.rows.map(r => Object.fromEntries(all.cols.map((c, i) => [c, r[i]]))), byId = {}, name = {}, miss = {}, live = Object.fromEntries(rd(path.join(R, 'data/cfb_games.json')).games.map(g => [g.id, g]));
 for (const r of rows) { const id = /\/id\/(\d+)/.exec(r.espnl || '')?.[1]; if (id) byId[id] = r; }
 for (const g of Object.values(live)) for (const t of [g.home, g.away]) { name[t.id] = t.name; miss[t.id] = Object.fromEntries([...(t.out || []), ...(t.qbOut ? [{ name: t.qbOut.name, miss: 1 }] : [])].map(o => [o.name, o.miss])); }
-const share = yardShares(games, boxes, F.minShare), names = boxNames(boxes), led = ledger(rd(path.join(R, 'static/data/cfb-declare.json')).by), q = F.rates;
+const share = yardShares(games, boxes, F.minShare), names = boxNames(boxes), led = ledger(rd(path.join(R, 'static/data/cfb-declare.json')).by, rd(path.join(R, 'data/cfb_portal_track.json')).players), q = F.rates;
 const c = k => q.cell[k] ?? q.tier[k.split('|')[0]] ?? q.base, tier = rk => rk == null ? 0 : 1 + q.tiers.slice(1).filter(x => rk > x).length;
 function side(t) {
   let old = 0, now = 0; const who = [];

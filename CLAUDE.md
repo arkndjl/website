@@ -634,7 +634,8 @@
 
 ## Known plans in the football models (Dec 21; scripts/research/audit_dec21/football/, `prereg.md` first)
 
-- One reader of what a CFB player has said: the declare ledger (`static/data/cfb-declare.json`, P / D / R). Bowl opt-outs
+- One reader of what a CFB player has said: the declare ledger (`static/data/cfb-declare.json`, P / D / R), and the portal tracker
+  (`data/cfb_portal_track.json`, open or done) for underclassmen, whom the declare file does not list. Bowl opt-outs
   (`leaveStatus`, `sitChance` in scripts/cfb_bowl_out.mjs), next season's rosters (`knownOdds` in scripts/cfb_transfer.mjs) and the
   locks in fetch_cfb.mjs all go through it. A portal entrant takes the record of past entrants (`data/cfb_portal_stay.json`: 4.9%
   back, 82.3% landed elsewhere), never the fitted Transfer%, and a player the injury report has out is not charged a second time as an opt-out.

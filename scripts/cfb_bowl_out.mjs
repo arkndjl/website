@@ -14,8 +14,11 @@ export function boxNames(boxes) {
 }
 
 // the declare ledger (static/data/cfb-declare.json by: "name|team" -> [D declared, R returning, P portal, U held]) by name key
-export function ledger(by) {
+// The declare file lists draft-eligible players only, so an underclassman in the portal is read from the portal tracker
+// (data/cfb_portal_track.json players: st open or done; back = he withdrew). The declare file's status wins where it has one
+export function ledger(by, portal) {
   const out = {};
+  for (const x of portal || []) if (x?.name && x.from && (x.st === 'open' || x.st === 'done')) out[`${compact(x.name)}|${x.from}`] = 'P';
   for (const [k, v] of Object.entries(by || {})) { const i = k.lastIndexOf('|'); out[`${compact(k.slice(0, i))}|${k.slice(i + 1)}`] = v[0]; }
   return out;
 }
@@ -56,6 +59,9 @@ async function test() {
   ok(near(sitChance({ transferP: .4 }, null, F).P, .12), 'nobody knows he leaves');
   const L = ledger({ 'Sam Leavitt|LSU': ['P', '2026-12-10'], 'A.J. Swann|LSU': ['R', '2026-12-01'] });
   ok(leaveStatus(L, 'LSU', 'Sam Leavitt') === 'P' && leaveStatus(L, 'LSU', 'AJ Swann') === 'R' && leaveStatus(L, 'Ohio', 'Sam Leavitt') === null, 'ledger join');
+  const L2 = ledger({ 'A.J. Swann|LSU': ['R', '2026-12-01'] }, [{ name: 'Toa Young', from: 'LSU', st: 'open' }, { name: 'Al Back', from: 'LSU', st: 'back' }, { name: 'AJ Swann', from: 'LSU', st: 'open' }, { name: 'Bo Gone', from: 'LSU', st: 'done' }]);
+  ok(leaveStatus(L2, 'LSU', 'Toa Young') === 'P' && leaveStatus(L2, 'LSU', 'Bo Gone') === 'P' && leaveStatus(L2, 'LSU', 'Al Back') === null && leaveStatus(L2, 'LSU', 'AJ Swann') === 'R',
+    'an underclassman in the portal is read from the tracker, a withdrawal is not, and the declare file wins');
   ok(marketHome('ALA -1.5', { abbr: 'ALA' }, { abbr: 'LSU' }) === -1.5 && marketHome('LSU -3', { abbr: 'ALA' }, { abbr: 'LSU' }) === 3, 'line');
   ok(marketHome('AFA -10.5', { abbr: 'AF' }, { abbr: 'UTSA' }, -10.5) === -10.5 && marketHome('AFA -10.5', { abbr: 'AF' }, { abbr: 'UTSA' }) === null, 'line under another abbreviation');
   ok(boxNames({ 1: { teams: { 9: { 77: { n: 'X Y' } } } } })[77] === 'X Y', 'box names');
@@ -64,6 +70,7 @@ async function test() {
   const p = knownOdds({ portLock: 1, transferP: .08, draftP: .01 }, false, .03, S, true), d = knownOdds({ decLock: 1, draftP: .4 }, true, .03, S, true),
     k = knownOdds({ retLock: 1, transferP: .5, draftP: .02 }, true, .03, S, true);
   ok(p.stayP === .05 && p.transferP === .82 && d.stayP <= .02 && k.stayP > .9 && k.transferP <= .03, 'known plans');
+  ok(knownOdds({ portLock: 1, transferP: .08 }, true, .03, null, true) === null, 'no stay rates on file: a portal entrant keeps the model, never a returner\'s odds');
   ok([p, d, k].every(x => Math.abs(sum(x) - 1) < 1e-9) && knownOdds({ transferP: .5 }, false, .03, S, true) === null, 'odds sum to 1, and the model stands when nothing is known');
   console.log('cfb bowl opt-out and known plans tests ok');
 }
