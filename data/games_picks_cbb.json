@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-22T21:27:41Z",
+ "asof": "2026-12-22T21:30:40Z",
  "recenter": {
-  "2026-12-22": 0.09
+  "2026-12-22": 0.1
  },
  "monitor": {
   "clocks": {
@@ -1995,8 +1995,8 @@
     "side": "over",
     "line": 148.5,
     "price": -126.0,
-    "ev": 0.085,
-    "units": 0.5
+    "ev": 0.082,
+    "units": 0.25
    }
   }
  ],
@@ -2076,7 +2076,7 @@
    "mk": "total",
    "side": "under",
    "line": 160.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.3,
    "x": 3.0,
    "why": "edge under 3 (conf: BE)",
@@ -2156,7 +2156,7 @@
    "mk": "total",
    "side": "under",
    "line": 161.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 3.7,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2276,22 +2276,6 @@
    "tm": 140.9
   },
   {
-   "id": "401922519",
-   "sport": "cbb",
-   "kick": "2026-12-23T00:00:00Z",
-   "home": "Drake",
-   "away": "Southern Illinois",
-   "mk": "total",
-   "side": "under",
-   "line": 148.5,
-   "price": -121.0,
-   "edge": 2.4,
-   "x": 5.5,
-   "why": "edge under 5.5 (game: conference)",
-   "m": 3.2,
-   "tm": 146.1
-  },
-  {
    "id": "401906813",
    "sport": "cbb",
    "kick": "2026-12-23T01:30:00Z",
@@ -2402,6 +2386,22 @@
    "why": "edge under 4.5 (season: late)",
    "m": -0.8,
    "tm": 172.2
+  },
+  {
+   "id": "401919742",
+   "sport": "cbb",
+   "kick": "2026-12-23T01:00:00Z",
+   "home": "Missouri",
+   "away": "Chicago State",
+   "mk": "spread",
+   "side": "home",
+   "line": 28.5,
+   "price": -116.0,
+   "edge": 1.6,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 30.1,
+   "tm": 142.6
   }
  ],
  "games": {
@@ -2409,7 +2409,7 @@
    "mk": "total",
    "side": "under",
    "line": 160.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 2.3,
    "ev": null,
    "units": 0.0,
@@ -2505,7 +2505,7 @@
    "mk": "total",
    "side": "under",
    "line": 161.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 3.7,
    "ev": null,
    "units": 0.0,
@@ -2636,9 +2636,9 @@
   "401922519": {
    "mk": "total",
    "side": "under",
-   "line": 148.5,
-   "price": -121.0,
-   "edge": 2.4,
+   "line": 147.5,
+   "price": -107.0,
+   "edge": 1.4,
    "ev": null,
    "units": 0.0,
    "home": "Drake",
@@ -2974,9 +2974,9 @@
    "side": "over",
    "line": 148.5,
    "price": -126.0,
-   "ev": 0.085,
+   "ev": 0.082,
    "edge": 6.5,
-   "units": 0.5,
+   "units": 0.25,
    "bk": "poly",
    "home": "Eastern Washington",
    "away": "Washington State",
@@ -3095,7 +3095,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 49509,
+  "snapshots": 49514,
   "buckets": [
    {
     "when": "24h+",
@@ -22912,12 +22912,12 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-22T21:27:41Z",
+ "checked": "2026-12-22T21:30:40Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-22": {
-    "raw": 0.75,
+    "raw": 0.5,
     "scale": 1.0,
     "down": 0.75
    }
