@@ -1,0 +1,191 @@
+diff --git a/scripts/soccer_fm_gar.py b/scripts/soccer_fm_gar.py
+index 9369570612..b7e6ebf18a 100644
+--- a/scripts/soccer_fm_gar.py
++++ b/scripts/soccer_fm_gar.py
+@@ -155,7 +155,9 @@ def features(tab, shrink=900):
+     shrunk toward the position mean by min / (min + shrink); a rate the player has no list entry for sits at the
+     position mean. Team terms (xG for / against a match, goals less xG for and against) are relative to the league
+     and not shrunk. share = his minutes / the side's."""
++    import soccer_players as P
+     ps = [dict(o) for o in tab['players']]
++    P.minutes_role(ps)                                 # GAR's minutes an appearance, off FotMob's own counts
+     T = tab['teams']
+     mu = lambda k: float(np.mean([t.get(k, 0.0) for t in T.values()])) if T else 0.0
+     tm = {k: mu(k) for k in ('txg', 'txga', 'tg', 'tga')}
+@@ -262,7 +264,7 @@ def link(fm, us, ahead=0):
+ 
+ # ---------------------------------------------------------------- model
+ def _xy(rows, feats, target, prior):
+-    X = np.array([[r[f_] for f_ in feats] + ([r['pv'], r['pn']] if prior else []) + [1.0] for r in rows])
++    X = np.array([[r[f_] for f_ in feats] + ([r['pv'], r['pn'], r['mpa']] if prior else []) + [1.0] for r in rows])
+     return X, np.array([r[target] for r in rows]), np.array([r['min'] for r in rows], float)
+ 
+ 
+@@ -277,7 +279,7 @@ def ridge(X, y, w, lam):
+ 
+ 
+ def fit_models(rows, lam, target, prior):
+-    """{pos: coefficient list} (feature order: feats(pos) [+ pv, pn] + intercept)"""
++    """{pos: coefficient list} (feature order: feats(pos) [+ pv, pn, mpa] + intercept)"""
+     out = {}
+     for pos in ('GK', 'D', 'M', 'F'):
+         g = [r for r in rows if r['pos'] == pos]
+@@ -292,7 +294,7 @@ def feats_of(pos):
+ 
+ def predict(r, co, prior):
+     f = feats_of(r['pos'])
+-    x = [r[f_] for f_ in f] + ([r.get('pv', 0.0), r.get('pn', 1.0)] if prior else []) + [1.0]
++    x = [r[f_] for f_ in f] + ([r.get('pv', 0.0), r.get('pn', 1.0), r.get('mpa', 0.0)] if prior else []) + [1.0]
+     return float(np.dot(co[r['pos']], x))
+ 
+ 
+diff --git a/scripts/soccer_players.py b/scripts/soccer_players.py
+index 7af856e686..3b621d2c39 100644
+--- a/scripts/soccer_players.py
++++ b/scripts/soccer_players.py
+@@ -70,13 +70,16 @@ FIT = os.path.join(ROOT, 'data', 'soccer_war_fit.json')
+ OUT = os.path.join(ROOT, 'data', 'soccer_war.json')
+ SDIR = os.path.join(ROOT, 'static', 'data', 'soccer-war')
+ FIRST = 2015
+-FEATS = ['onf', 'ona', 'rel', 'npxg', 'xas', 'bup', 'gk', 'orp', 'drp']
++FEATS = ['onf', 'ona', 'rel', 'npxg', 'xas', 'bup', 'gk', 'orp', 'drp', 'mpa']
+ RAPM = ('orp', 'drp')            # plus-minus coefficients (rapm()): already shrunk, so rates() leaves them as they are
+ SEGF = os.path.join(HERE, 'data', 'soccer_rapm_segs.json.gz')
++SET = RAPM + ('mpa',)             # rates that come in on their own scale and are not shrunk again in rates()
++MPA_K = 900                      # minutes behind which minutes an appearance counts in full (min / (min + MPA_K))
+ RAPM_LAM, RAPM_K = 1000.0, 450
+ NAMES = {'orp': 'xG plus-minus, offence (regression over on-pitch spells, 3 seasons)', 'drp': 'xG plus-minus, defence (fewer against = higher)',
+          'onf': 'team xG for with him on', 'ona': 'team xG against with him on (negative = fewer)',
+          'rel': 'on minus off: team xG difference', 'npxg': 'own non-penalty xG', 'xas': 'expected assists (xA)',
++         'mpa': 'minutes an appearance against the league',
+          'bup': 'xGBuildup', 'gk': 'goalkeeper: goals saved vs xG faced'}
+ POS = {'GK': 'GK', 'DR': 'D', 'DL': 'D', 'DC': 'D', 'DMR': 'M', 'DML': 'M', 'DMC': 'M', 'MR': 'M', 'ML': 'M', 'MC': 'M',
+        'AMR': 'F', 'AML': 'F', 'AMC': 'M', 'FW': 'F', 'FWR': 'F', 'FWL': 'F'}
+@@ -486,6 +489,7 @@ def rates(rows, shrink):
+     for r in rows:
+         by[(r['lg'], r['S'])].append(r)
+     for rs in by.values():
++        minutes_role(rs)
+         tot = sum(r['min'] for r in rs) or 1
+         for r in rs:
+             m90 = max(r['min'], 1) / 90
+@@ -496,14 +500,14 @@ def rates(rows, shrink):
+             r['_bup'] = _in(r, 'bu') / m90
+             r['_gk'] = r['gks'] / m90 if r['pos'] == 'GK' else 0.0
+             r['_rel'] = 0.0                               # on minus off: set in prep()
+-        for k in [x for x in FEATS if x not in RAPM]:
++        for k in [x for x in FEATS if x not in SET]:
+             mu = sum(r['_' + k] * r['min'] for r in rs) / tot
+             for r in rs:
+                 r['_' + k] -= mu
+         for pos in ('GK', 'D', 'M', 'F'):
+             ps = [r for r in rs if r['pos'] == pos]
+             pm = sum(r['min'] for r in ps) or 1
+-            for k in [x for x in FEATS if x not in RAPM]:
++            for k in [x for x in FEATS if x not in SET]:
+                 mu = sum(r['_' + k] * r['min'] for r in ps) / pm
+                 for r in ps:
+                     w = r['min'] / (r['min'] + shrink)
+@@ -511,6 +515,17 @@ def rates(rows, shrink):
+     return rows
+ 
+ 
++def minutes_role(rs):
++    """mpa on a league-season's rows: minutes an appearance as a z score (minutes weighted) x min / (min + MPA_K)
++    (scripts/research/soccer_gar_chain_dec22)"""
++    have = [r for r in rs if r.get('mp')]
++    tot = sum(r['min'] for r in have) or 1
++    mu = sum(r['min'] / r['mp'] * r['min'] for r in have) / tot
++    sd = math.sqrt(sum(r['min'] * (r['min'] / r['mp'] - mu) ** 2 for r in have) / tot) or 1.0
++    for r in rs:
++        r['mpa'] = (r['min'] / r['mp'] - mu) / sd * r['min'] / (r['min'] + MPA_K) if r.get('mp') else 0.0
++
++
+ def on_off(rows, ts):
+     """on minus off, team non-penalty xG difference a 90 (team match xG from the player rows' own on-pitch sums)"""
+     team = defaultdict(lambda: [0.0, 0.0, 0.0])          # minutes x 1/11, xG for, against (from on-pitch, / 11)
+@@ -693,24 +708,31 @@ def fit():
+     prep(done, shrink)
+     ks, X, y = design(done, tsd, FEATS, **pri)
+     var = float(np.mean(y ** 2))
+-    feats = list(FEATS)
+-    evidence = {}
+-    # backward elimination: drop a rate while dropping it doesn't raise held-out error
+-    while True:
+-        idx = [FEATS.index(f_) for f_ in feats] + npr
+-        e_full, _ = loso(ks, X[:, idx], y, lam)
+-        drops = []
+-        for f_ in feats:
+-            j = [FEATS.index(g) for g in feats if g != f_] + npr
+-            e_d, _ = loso(ks, X[:, j], y, lam)
+-            drops.append((e_d - e_full, f_))
+-            evidence[f_] = {'dMse': round(e_d - e_full, 5)}
+-        drops.sort()
+-        if drops[0][0] < 1e-5 and len(feats) > 1:
+-            print('drop', drops[0][1], round(drops[0][0], 5), flush=True)
+-            feats.remove(drops[0][1])
+-        else:
+-            break
++
++    def pick(feats):
++        """backward elimination: drop a rate while dropping it doesn't raise held-out error"""
++        evidence = {}
++        while True:
++            idx = [FEATS.index(f_) for f_ in feats] + npr
++            e_full, _ = loso(ks, X[:, idx], y, lam)
++            drops = []
++            for f_ in feats:
++                j = [FEATS.index(g) for g in feats if g != f_] + npr
++                e_d, _ = loso(ks, X[:, j], y, lam)
++                drops.append((e_d - e_full, f_))
++                evidence[f_] = {'dMse': round(e_d - e_full, 5)}
++            drops.sort()
++            if drops[0][0] < 1e-5 and len(feats) > 1:
++                print('drop', drops[0][1], round(drops[0][0], 5), flush=True)
++                feats.remove(drops[0][1])
++            else:
++                return feats, evidence
++    feats, evidence = pick(list(FEATS))
++    # ARKSV's weights (scripts/soccer_sv.py): the same fit without minutes an appearance, which says how a manager
++    # rates him and is no part of what the season was worth
++    fs, _ = pick([f_ for f_ in FEATS if f_ != 'mpa'])
++    bs = ridge(X[:, [FEATS.index(f_) for f_ in fs] + npr], y, lam)
++    season = {'feats': fs, 'w': {f_: round(float(v), 4) for f_, v in zip(fs, bs)}}
+     idx = [FEATS.index(f_) for f_ in feats] + npr
+     e_fin, pred = loso(ks, X[:, idx], y, lam)
+     b = ridge(X[:, idx], y, lam)
+@@ -726,7 +748,7 @@ def fit():
+     r2_same = 1 - float(np.mean((y2 - X2 @ np.array([w[f_] for f_ in feats])) ** 2)) / float(np.mean(y2 ** 2))
+     # xG-difference-only baseline: last season's team xGD a match carried forward
+     out = {'asof': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'shrink': shrink, 'lambda': lam,
+-           'feats': feats, 'w': w, 'names': NAMES, 'evidence': evidence, 'ptsPerGoal': round(ppg, 3),
++           'feats': feats, 'w': w, 'season': season, 'names': NAMES, 'evidence': evidence, 'ptsPerGoal': round(ppg, 3),
+            'priors': pw, 'lgScale': lgs, 'r2HeldNoPriors': round(1 - e_np / var, 3),
+            'r2Held': round(1 - e_fin / var, 3), 'r2Same': round(r2_same, 3), 'teamSeasons': len(ks),
+            'seasons': [FIRST, S1 - 1]}
+@@ -940,7 +962,7 @@ def write(rows, F, ts, all_seasons=False):
+             c = {f_: o.pop('c_' + f_, 0) for f_ in FEATS}
+             o['off'] = round(sum(c[f_] for f_ in ('onf', 'npxg', 'xas', 'bup', 'orp')), 2)
+             o['def'] = round(sum(c[f_] for f_ in ('ona', 'gk', 'drp')), 2)
+-            o['oth'] = round(c['rel'] + o.pop('lgx'), 2)          # on-off and league strength
++            o['oth'] = round(c['rel'] + c['mpa'] + o.pop('lgx'), 2)          # on-off, minutes an appearance and league strength
+         games = max([r['mp'] for r in rs] or [1])
+         # predictive badges (scripts/soccer_badges.py; backtest scripts/soccer_badge_backtest.py): pool and badge at
+         # 900 minutes, this season scaled to the matches played like the board's "qualified"
+diff --git a/scripts/soccer_sv.py b/scripts/soccer_sv.py
+index ad5f370ba0..428c12b2dc 100644
+--- a/scripts/soccer_sv.py
++++ b/scripts/soccer_sv.py
+@@ -170,9 +170,10 @@ def fit():
+     done = [r for r in rows if r['S'] < S1]
+     seasons = sorted({r['S'] for r in done})
+     G = json.load(open(P.FIT))
+-    feats = [f_ for f_ in G['feats'] if f_ != 'gk']               # keepers: saves at face value (gk0) instead
++    W = G.get('season') or G                                      # GAR's fit without minutes an appearance
++    feats = [f_ for f_ in W['feats'] if f_ != 'gk']               # keepers: saves at face value (gk0) instead
+     kg, kf = face_k()
+-    F = {'feats': feats, 'w': {f_: G['w'][f_] for f_ in feats}, 'scale': 1.0, 'shrink': G['shrink'], 'rapmLam': RAPM_LAM,
++    F = {'feats': feats, 'w': {f_: W['w'][f_] for f_ in feats}, 'scale': 1.0, 'shrink': G['shrink'], 'rapmLam': RAPM_LAM,
+          'kGk': kg, 'kFin': kf}
+     old = _fit() or {}                                            # the on-target keeper curve and its k stay (--gkt refits them)
+     F.update({k: old[k] for k in ('sot', 'kGkT', 'gktSplitHalfR') if k in old})
