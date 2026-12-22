@@ -29,6 +29,10 @@ jobs:
           python3 -m venv /tmp/gv && /tmp/gv/bin/pip install -q numpy
           /tmp/gv/bin/python scripts/cbb_games.py --smoke
           /tmp/gv/bin/python scripts/cbb_tourney.py --test
+      - name: NBA game model self-tests (season rosters, box score coverage, the market filter, live inputs)
+        run: |
+          python3 scripts/nba_games.py --test
+          /tmp/gv/bin/python scripts/nba_mktval.py --test
       - name: ARKRANK world rating self-test (scripts/esea_world.py, scripts/esea_rate.py)
         run: /tmp/gv/bin/python scripts/esea_world.py --test
       - name: Futures boards and the market consensus (scripts/futures_board.py, scripts/futures_markets.py)

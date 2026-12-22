@@ -13,9 +13,9 @@ star's absence teaches the filter what the market thinks he is worth, and a trad
 rating it sits beside (nba_games.Model.mkt) keeps one number a team. The total's copy has a league level, team states
 and player states that add up. A day's games are read only after the whole day has been priced.
 
-    mv = MarketValues('margin', **params)     # nba_games.Model owns two of them; its fit's 'mv' and 'mvt' settings
-
-scripts/research/audit_dec21/hoops/mktval.py has the test, prereg.md the registration. python3 scripts/nba_mktval.py --test
+The margin's copy ships as the game model's 'mv' (nba_games.Model(mv=...), settings in the fit's params). The total's
+('mvt') failed held out and is off. Tests: scripts/research/audit_dec21/hoops/filters.py, registered in prereg.md.
+python3 scripts/nba_mktval.py --test
 """
 import sys
 
@@ -82,12 +82,14 @@ class MarketValues:
             self.flush()
             self.day = day
         ix, w = self.design(h, a, eh, ea, pace)
-        for t in (h, a):
-            self.P[self.ti[t], self.ti[t]] += self.p['qu']
-        j = ix[2 if self.kind == 'margin' else 3:]
-        self.P[j, j] += self.p['qv']
+        new = gid not in self.open                      # a game read twice before it is played drifts once
+        if new:
+            for t in (h, a):
+                self.P[self.ti[t], self.ti[t]] += self.p['qu']
+            j = ix[2 if self.kind == 'margin' else 3:]
+            self.P[j, j] += self.p['qv']
         if self.kind == 'total':
-            self.P[self.n0 - 1, self.n0 - 1] += self.p['qlg']
+            self.P[self.n0 - 1, self.n0 - 1] += self.p['qlg'] if new else 0.0
             base, home = self.p['po'] if po else 0.0, 0.0
         else:
             base, home = self.p['share'] * (Vh - Va) * pace, (0.0 if neutral else self.p['hca']) + self.p['rest'] * rest
@@ -125,6 +127,10 @@ class MarketValues:
         """a team's own side of the margin: its lineup's value and its states (the ranking's part)"""
         d = sum(self.mu[self.pi[pid]] * mn for pid, mn in exp if pid in self.pi and mn > MIN_EXP) / 48
         return float(self.p['share'] * V * pace + self.mu[self.ti[t]] + d * pace)
+
+    def dev(self, pid):
+        """what the closes say of a player past his opening value, net points per 100 over 48 minutes"""
+        return float(self.mu[self.pi[pid]]) if pid in self.pi else 0.0
 
     def __deepcopy__(self, memo):
         c = MarketValues.__new__(MarketValues)

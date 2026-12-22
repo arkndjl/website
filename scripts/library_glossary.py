@@ -427,6 +427,18 @@ def E(term, short, body, where, sports):
     return {'term': term, 'short': short, 'body': body, 'where': where, 'sports': sports}
 
 
+def _nba_mv():
+    """the NBA market filter's held-out line (data/nba_games_fit.json drop), [] when the fit carries no filter"""
+    try:
+        R = json.load(open(os.path.join(ROOT, 'data', 'nba_games_fit.json')))
+        d, m = R['drop']['mv'], R['test']['2022-26 (held out)']['maeModel']
+        return ['Market player value reads the earlier closing spreads and results as a filter over teams and players, so a player who sits out '
+                'or is traded takes his part of the line with him. Held out from 2021-22 to 2025-26, margin MAE is %.3f with it and %.3f without it (t %.2f by game).'
+                % (m, d['mae2022_26'], d['t2022_26'])]
+    except (OSError, KeyError, ValueError, TypeError):
+        return []
+
+
 def _soccer_fmb5():
     """the FotMob big-five xG stand-in's held-out line (data/soccer_fmb5_research.json), [] without the file"""
     f4 = lambda x: f'{x:.4f}'.lstrip('0')
@@ -1147,8 +1159,8 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
        'Market disagreement is each team\'s running gap between its earlier closes and the model (.2 a game, 0 at the start of the season), for spreads and totals. On lined games 2021-26, margin MAE goes from 9.057 to 9.009 (the close is 8.986) and totals from 13.401 to 13.366.'],
       'CBB ARK Ranking, games, season odds, tournament odds', ['CBB']),
     E('NBA rating', 'Expected margin against an average team on a neutral floor, with the current roster and today\'s injury report.',
-      ['The fitted terms are Elo, net rating, market rating, home, lineup value (ARKPM × minutes × chance to play), playoff Elo and rest.',
-       '25% of three-point luck is taken out. The Proj column (rest-of-season VORA) is display only.'],
+      ['The fitted terms are Elo, net rating, market rating, market player value, home, lineup value (ARKPM × minutes × chance to play), playoff Elo and rest.',
+       '25% of three-point luck is taken out. The Proj column (rest-of-season VORA) is display only.'] + _nba_mv(),
       'NBA ARK Ranking, games, season odds', ['NBA']),
     E('NHL rating', 'Win chance from a logistic on Elo, an expected-goals rating, back-to-backs, home and lineup value.',
       ['The xG rating is an opponent-adjusted ridge with a half-life of 120 days, and .7 of it carries over a season. Lineup value follows trades.',

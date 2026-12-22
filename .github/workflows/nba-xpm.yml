@@ -181,7 +181,9 @@ jobs:
         continue-on-error: true
         run: |
           sudo apt-get install -y -qq poppler-utils >/dev/null || true
-          python3 scripts/nba_games.py
+          # the market filter (scripts/nba_mktval.py) needs numpy
+          python3 -m venv /tmp/tbv && /tmp/tbv/bin/pip install -q numpy
+          /tmp/tbv/bin/python scripts/nba_games.py
       # Knicks finals and both teams' box lines this season (scripts/knicks_games.py: data/knicks_games.json), data only;
       # games already in the file are kept, so the first run backfills the season
       - name: Knicks finals and box scores

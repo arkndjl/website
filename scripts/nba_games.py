@@ -53,7 +53,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import nba_espn as E
 import names as NM
-from nba_mktval import MarketValues
 
 ROOT = os.path.dirname(HERE)
 HIST = os.path.join(HERE, 'nba_games_hist.json.gz')     # outside data/: Hugo would load it on every build
@@ -64,7 +63,7 @@ INJ_HIST = os.path.join(HERE, 'data', 'nba_inj_hist.json.gz')     # official rep
 INJ_PREV = os.path.join(HERE, 'data', 'nba_inj_prev.json.gz')     # each game's last report of the day before (nba_inj_hist.py --prev)
 FIRST = 2013                      # 2012-13: ARKPM from 2010-11 on; ratings warm up two seasons before scoring
 SCORE_FROM, HOLD_FROM = 2015, 2022
-FEATS = ['elo', 'eff', 'mkt', 'lin', 'rest', 'b2b', 'home']
+FEATS = ['elo', 'eff', 'mkt', 'mv', 'lin', 'rest', 'b2b', 'home']
 # elo re-scored Nov 3 2026 (harness_rescore.py): tune t +1.15, held 2022-26 t -1.12 (held MAE 10.8742 vs 10.8763
 # without): 'watch', held out is worse without it, so it stays
 TFEATS = ['pts', 'tmkt', 'po', 'one', 'tpri', 'tlin', 'absm']
@@ -229,7 +228,19 @@ def _test():
     assert not [x for x in new_box_gaps(games) if 'CHI' in x]                       # a known gap is not news
     games += [g(2024, 'DEN', 'LAL', {'LAL': [['3', 30.0]]}) for _ in range(12)]     # one side's lines gone
     assert [x.split()[:2] for x in new_box_gaps(games)] == [['2024', 'DEN']], new_box_gaps(games)
-    print('nba_games.py: box score coverage tests pass')
+    # a season opens on the opening rosters: last season's departed players leave their team, except where no roster is known
+    global opening_rosters
+    keep, opening_rosters = opening_rosters, lambda S, names: {f'n{i}': 'BOS' for i in range(OPEN_MIN)}
+    try:
+        m = Model({}, {})
+        for p, t in (('gone', 'BOS'), ('n1', 'BOS'), ('n2', 'DEN'), ('stays', 'CHI')):
+            m.set_team(p, t)
+        m.new_season(2026)
+        assert set(m.members['BOS']) == {f'n{i}' for i in range(OPEN_MIN)} and 'gone' not in m.team, m.members['BOS']
+        assert not m.members['DEN'] and set(m.members['CHI']) == {'stays'}, (m.members['DEN'], m.members['CHI'])
+    finally:
+        opening_rosters = keep
+    print('nba_games.py: box score coverage and season roster tests pass')
 
 
 def load_prev(games=()):
@@ -1105,6 +1116,8 @@ class Model:
         self.season = None
         # what the closing lines say about players (scripts/nba_mktval.py): settings of the margin's and the total's
         # filter, None = off
+        if mv is not None or mvt is not None:           # needs numpy: only a walk that prices margins loads it
+            from nba_mktval import MarketValues
         self.mv = MarketValues('margin', ARENA, **mv) if mv is not None else None
         self.mvt = MarketValues('total', ARENA, **mvt) if mvt is not None else None
 
@@ -1266,6 +1279,21 @@ class Model:
         if tot < 240:
             V += repl * (240 - tot) / 48
         return V
+
+    def parts(self, t, teams, status=None):
+        """a team's own side of the margin by input, unweighted (the ranking, the season sims and the rating studies read
+        this one list). teams: the league, for the market inputs' zero. status: {player: status} on a report, scaled like
+        the game model's report part (rs); None: every player at his chance to play"""
+        L = self.lgp[0] / self.lgp[1]
+        V = self.lineup(t)
+        c = {'elo': (self.elo[t] - 1505) / 28, 'eff': (self.rate(self.off, t) - self.rate(self.dfn, t)) * (L + self.rate(self.pace, t)) / 100,
+             'mkt': self.mkt[t] - sum(self.mkt[u] for u in teams) / len(teams), 'lin': V - self.rate(self.base, t, 1.0), 'roster': V}
+        if status:
+            c['roster'] = self.lineup(t, status, True)
+            c['lin'] += (c['roster'] - V) * (1 + self.rs)
+        if self.mv:
+            c['mv'] = self.mv.team(t, self.expected(t, status, bool(status)), c['roster'], L / 100)
+        return c
 
     def expected(self, t, status=None, reported=False):
         """[(player id, expected minutes tonight)], scaled down to 240 when the roster's come to more"""
