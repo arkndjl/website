@@ -121,3 +121,20 @@ Tune: all D-I games -.0272 (t -6.59), lined 8.8518 to 8.8361 (t -4.12). The same
   (margins), CBB on every D-I game no worse, and 2024-25 and 2025-26 together no worse (the closes changed source).
 - A pass ships into the fit, the daily build, the rankings and the season sims the same day.
 - CBB runs without availability in both arms. A pass is refit like the Dec 9 refit: every weight but `inj` and `pinj`.
+
+## Results (Dec 22, held seasons scored once, `filters.json`, `play_score.json`, `decomp.json`)
+
+- Rosters: held margin MAE 10.7065 to 10.7023 (t -1.30), log loss t -1.46, first three games 10.418 to 10.364 (t -0.83),
+  totals 14.4579 to 14.4534 (t -1.83). The fix stays.
+- Play chances refit on the clean rows, 189,376 held player games each priced by the seasons before: log loss .17632 to
+  .16977 (t -18.58), better in all five seasons. Doubtful and Out read slightly worse (t 2.18, 15.15, on chances under .04).
+- N1 `mv` passed: 10.7023 to 10.6757 (t -2.54, Holm p .03), squared error t -2.80, win log loss .60300 to .60183 (t
+  -1.82), every held season better, 2024-25 and 2025-26 together -.010 (t -0.61). Shipped as registered, beside `lin`. The
+  fit's forward selection would drop `lin` next to it. That form was not registered, so it waits on `nba_market_filter_confirm`.
+- N2 `mvt` failed: 14.4534 to 14.4498 (t -0.16). Retest `nba_total_market_filter`.
+- N3 `mdis` failed on lined games: 9.0263 to 9.0237 (t -0.87). On every D-I game it read 9.5590 to 9.5350 (t -6.77),
+  nearly all from games with no line, which the gate did not name. Retest `cbb_market_gap_filter`.
+- Held decomposition, description only. NBA trailed the close by .137 before `mv` and .111 with it, and 46% of what is
+  left still sits in games where both sides have played 60. CBB trailed by .040 (.090 on tune, 68% of it the one season
+  2017-18 with its swapped closes), with 77% in conference games. So the CBB gap of .40 this season is ten times what the
+  backtest shows and does not come from the model's structure. The NBA gap of .32 is over twice its backtest's.
