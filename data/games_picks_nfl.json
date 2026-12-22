@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-22T15:55:56Z",
+ "asof": "2026-12-22T16:46:22Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-12-22T10:06:21Z",
-  "ageH": 5.8,
+  "ageH": 6.7,
   "stale": false
  },
  "picks": [],
@@ -100,7 +100,7 @@
    "mk": "total",
    "side": "over",
    "line": 36.5,
-   "price": -119.0,
+   "price": -121.0,
    "edge": 4.7,
    "x": null,
    "why": "total market off",
@@ -180,12 +180,28 @@
    "mk": "spread",
    "side": "away",
    "line": 2.5,
-   "price": -105.0,
+   "price": -107.0,
    "edge": 3.1,
    "x": null,
    "why": "spread market off",
    "m": -0.6,
    "tm": 41.0
+  },
+  {
+   "id": "2026_16_TEN_LV",
+   "sport": "nfl",
+   "kick": "2026-12-27T21:05:00Z",
+   "home": "LV",
+   "away": "TEN",
+   "mk": "total",
+   "side": "under",
+   "line": 52.5,
+   "price": -121.0,
+   "edge": 3.0,
+   "x": null,
+   "why": "total market off",
+   "m": 4.2,
+   "tm": 49.5
   },
   {
    "id": "2026_16_NE_NYJ",
@@ -228,28 +244,12 @@
    "mk": "spread",
    "side": "away",
    "line": 6.5,
-   "price": -123.0,
+   "price": -114.0,
    "edge": 2.0,
    "x": null,
    "why": "spread market off",
    "m": 4.5,
    "tm": 45.5
-  },
-  {
-   "id": "2026_16_TEN_LV",
-   "sport": "nfl",
-   "kick": "2026-12-27T21:05:00Z",
-   "home": "LV",
-   "away": "TEN",
-   "mk": "total",
-   "side": "under",
-   "line": 51.5,
-   "price": -112.0,
-   "edge": 2.0,
-   "x": null,
-   "why": "total market off",
-   "m": 4.2,
-   "tm": 49.5
   },
   {
    "id": "2026_16_TB_ATL",
@@ -260,7 +260,7 @@
    "mk": "total",
    "side": "over",
    "line": 42.5,
-   "price": -114.0,
+   "price": -121.0,
    "edge": 1.4,
    "x": null,
    "why": "total market off",
@@ -321,7 +321,7 @@
    "mk": "total",
    "side": "over",
    "line": 36.5,
-   "price": -119.0,
+   "price": -121.0,
    "edge": 4.7,
    "ev": null,
    "units": 0.0,
@@ -393,7 +393,7 @@
    "mk": "spread",
    "side": "away",
    "line": 6.5,
-   "price": -123.0,
+   "price": -114.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -417,7 +417,7 @@
    "mk": "spread",
    "side": "away",
    "line": 2.5,
-   "price": -105.0,
+   "price": -107.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -453,7 +453,7 @@
    "mk": "total",
    "side": "over",
    "line": 42.5,
-   "price": -114.0,
+   "price": -121.0,
    "edge": 1.4,
    "ev": null,
    "units": 0.0,
@@ -464,9 +464,9 @@
   "2026_16_TEN_LV": {
    "mk": "total",
    "side": "under",
-   "line": 51.5,
-   "price": -112.0,
-   "edge": 2.0,
+   "line": 52.5,
+   "price": -121.0,
+   "edge": 3.0,
    "ev": null,
    "units": 0.0,
    "home": "LV",
@@ -562,15 +562,15 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 10717,
+  "snapshots": 10727,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 4302,
+    "clvN": 4305,
     "clvRet": -0.0367,
-    "clvT": -29.85,
+    "clvT": -29.86,
     "clv": 0.27,
-    "beat": 0.325,
+    "beat": 0.324,
     "still": 0.54
    },
    {
@@ -2978,7 +2978,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-22T15:55:56Z",
+ "checked": "2026-12-22T16:46:22Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
