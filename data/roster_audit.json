@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-22T03:15Z",
+ "asof": "2026-12-22T03:34Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -906,7 +906,7 @@
     },
     "static/data/pctl-nba.json": {
      "flags": 5,
-     "rows": 500
+     "rows": 501
     },
     "static/data/xaav-nba.json": {
      "flags": 0,
@@ -1187,24 +1187,24 @@
    ],
    "joined": 0,
    "players": 613,
-   "rows": 2122
+   "rows": 2123
   },
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 17,
+     "flags": 20,
      "rows": 2219
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 13,
+     "flags": 14,
      "rows": 638
     },
     "static/data/nfl-war.json": {
-     "flags": 106,
+     "flags": 109,
      "rows": 1961
     },
     "static/data/pctl-nfl.json": {
-     "flags": 103,
+     "flags": 106,
      "rows": 1885
     },
     "static/data/personnel/nfl.json": {
@@ -1212,7 +1212,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 40,
+     "flags": 43,
      "rows": 1650
     }
    },
@@ -1234,6 +1234,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "ARI"
+    },
+    {
+     "d": "2026-12-21",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "13491",
+     "player": "Daniel Jones",
+     "pos": "QB",
+     "rotowire": "FA",
+     "site": "ATL"
     },
     {
      "d": "2026-08-29",
@@ -1270,6 +1288,24 @@
      "pos": "FS",
      "rotowire": "FA",
      "site": "BAL"
+    },
+    {
+     "d": "2026-12-21",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "12216",
+     "player": "David Moore",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "CAR"
     },
     {
      "d": "2026-11-23",
@@ -1342,6 +1378,24 @@
      "pos": "MLB",
      "rotowire": "WAS",
      "site": "CLE"
+    },
+    {
+     "d": "2026-12-21",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Back with practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Back with practice squad",
+      "kind": "practice"
+     },
+     "pid": "15980",
+     "player": "Jashaun Corbin",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "DAL"
     },
     {
      "d": "2026-08-10",
@@ -1938,6 +1992,24 @@
      "site": "IND"
     },
     {
+     "d": "2026-12-21",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Back with practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Back with practice squad",
+      "kind": "practice"
+     },
+     "pid": "15980",
+     "player": "Jashaun Corbin",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "DAL"
+    },
+    {
      "d": "2026-08-31",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -2276,6 +2348,24 @@
      "pid": "17759",
      "player": "Caelen Carson",
      "pos": "CB",
+     "rotowire": "FA",
+     "site": "CAR"
+    },
+    {
+     "d": "2026-12-21",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "12216",
+     "player": "David Moore",
+     "pos": "WR",
      "rotowire": "FA",
      "site": "CAR"
     },
@@ -3414,6 +3504,24 @@
      "site": "MIN"
     },
     {
+     "d": "2026-12-21",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "13491",
+     "player": "Daniel Jones",
+     "pos": "QB",
+     "rotowire": "FA",
+     "site": "ATL"
+    },
+    {
      "d": "2026-11-20",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -3430,6 +3538,24 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-12-21",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "13491",
+     "player": "Daniel Jones",
+     "pos": "QB",
+     "rotowire": "FA",
+     "site": "ATL"
     },
     {
      "d": "2026-10-26",
@@ -3918,6 +4044,24 @@
      "site": "PHI"
     },
     {
+     "d": "2026-12-21",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "15992",
+     "player": "Hassan Haskins",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "CLE"
+    },
+    {
      "d": "2026-10-08",
      "field": "tm",
      "file": "static/data/xaav-nfl.json",
@@ -4060,6 +4204,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "BUF"
+    },
+    {
+     "d": "2026-12-21",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "12216",
+     "player": "David Moore",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "CAR"
     },
     {
      "d": "2026-12-04",
@@ -4440,6 +4602,24 @@
      "site": "SF"
     },
     {
+     "d": "2026-12-21",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "12216",
+     "player": "David Moore",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "CAR"
+    },
+    {
      "d": "2026-12-01",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -4600,6 +4780,24 @@
      "pos": "RB",
      "rotowire": "FA",
      "site": "DEN"
+    },
+    {
+     "d": "2026-12-21",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Back with practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Back with practice squad",
+      "kind": "practice"
+     },
+     "pid": "15980",
+     "player": "Jashaun Corbin",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "DAL"
     },
     {
      "d": "2026-08-31",
@@ -5988,6 +6186,24 @@
      "site": "MIN"
     },
     {
+     "d": "2026-12-21",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "13491",
+     "player": "Daniel Jones",
+     "pos": "QB",
+     "rotowire": "FA",
+     "site": "ATL"
+    },
+    {
      "d": "2026-11-20",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -6004,6 +6220,24 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-12-21",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "13491",
+     "player": "Daniel Jones",
+     "pos": "QB",
+     "rotowire": "FA",
+     "site": "ATL"
     },
     {
      "d": "2026-11-30",
