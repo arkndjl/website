@@ -771,6 +771,7 @@ def build():
         tsd = np.array([math.sqrt(SHOCK_A ** 2 * SHOCK_K / (SHOCK_K + R.ng[t]) + SHOCK_B ** 2 * nleft[t] / max(1, nreg[t])) for t in teams])
         rng = np.random.default_rng(int(now.strftime('%Y%m%d')))
         W_, CW, CL, title = np.zeros(len(teams)), np.zeros(len(teams)), np.zeros(len(teams)), np.zeros(len(teams))
+        titleN = np.zeros(len(teams))      # 1/N of a title N teams share, as the markets settle it: sums to one a conference
         conf_of = np.array([confs.get(t, '') for t in teams])
         base_cw = np.array([rec[t][2] for t in teams], float); base_cl = np.array([rec[t][3] for t in teams], float)
         for chunk in range(SIMS // 1000):
@@ -789,10 +790,11 @@ def build():
                     continue
                 k = conf_of == c
                 top = pct[:, k].max(1, keepdims=True)
-                title[k] += (pct[:, k] >= top - 1e-9).sum(0)
+                first = pct[:, k] >= top - 1e-9
+                title[k] += first.sum(0); titleN[k] += (first / first.sum(1, keepdims=True)).sum(0)
         for t, i in ti.items():
             sims[t] = {'xW': rec[t][0] + W_[i] / SIMS, 'xL': rec[t][1] + (sum(1 for g in left if t in (g['home'], g['away'])) - W_[i] / SIMS),
-                       'cxW': rec[t][2] + CW[i] / SIMS, 'cxL': rec[t][3] + CL[i] / SIMS, 'title': title[i] / SIMS}
+                       'cxW': rec[t][2] + CW[i] / SIMS, 'cxL': rec[t][3] + CL[i] / SIMS, 'title': title[i] / SIMS, 'titleN': titleN[i] / SIMS}
 
     power = []
     for t in order:
@@ -805,7 +807,7 @@ def build():
                       'prior': round(pri.get(t, {}).get('net', 0.0), 1), 'priorRk': prior_rk.get(t), 'rec': recs(t),
                       'crec': f'{rec[t][2]}-{rec[t][3]}', 'xW': round(s['xW'], 1) if s else None, 'xL': round(s['xL'], 1) if s else None,
                       'cxW': round(s['cxW'], 1) if s else None, 'cxL': round(s['cxL'], 1) if s else None,
-                      'title': round(s['title'], 3) if s else None, 'g': R.ng[t]})
+                      'title': round(s['title'], 3) if s else None, 'titleN': round(s['titleN'], 3) if s else None, 'g': R.ng[t]})
     # NCAA tournament odds (scripts/cbb_tourney.py): conference tournaments, the committee, the bracket
     tmeta = None
     try:

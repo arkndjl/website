@@ -72,13 +72,20 @@ def _cfb(d):
     return rows, int(season.value('cfb', 'season')), d['asof']
 
 
+def conf_share(t):
+    """a CBB team's regular season title chance as the venues settle it, 1/N of a title N teams share (titleN; Kalshi's rule).
+    `title` counts a share as a whole title and summed to 39 over 32 conferences on Dec 21 2026, each against a market made to
+    sum to one. A board from before titleN reads `title`"""
+    return t['titleN'] if t.get('titleN') is not None else t.get('title')
+
+
 def _cbb(d):
     rows = []
     for t in d['power']:
         nc = t.get('nc') or {}
         rows.append({'k': str(t['id']), 't': t['t'], 'id': str(t['id']), 'cn': t['conf'], 'rec': t['rec'], 'xW': t.get('xW'),
                      'names': [t['t']], 'g': {'conf': t['conf'], 'conft': t['conf']},
-                     'a': {'title': nc.get('champ'), 'bid': nc.get('bid'), 'f4': nc.get('f4'), 'conf': t.get('title'), 'conft': nc.get('auto')}})
+                     'a': {'title': nc.get('champ'), 'bid': nc.get('bid'), 'f4': nc.get('f4'), 'conf': conf_share(t), 'conft': nc.get('auto')}})
     import season
     return rows, int(season.value('cbb', 'season')), d['asof']
 
@@ -186,6 +193,7 @@ def test():
     assert by['A']['titleSrc'] == 'K' and 'titleSrc' not in by['D']
     assert abs(by['A']['playoffDk'] + by['B']['playoffDk'] - 1) < 1e-3 and by['C']['playoffDk'] is None             # W: no quotes
     assert by['A']['confDk'] is None and by['A']['conf'] is None
+    assert conf_share({'title': .5, 'titleN': .3}) == .3 and conf_share({'title': .5}) == .5 and conf_share({'title': .5, 'titleN': 0.0}) == 0.0
     print('futures_board: ok')
 
 

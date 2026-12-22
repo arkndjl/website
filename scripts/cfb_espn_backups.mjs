@@ -18,7 +18,7 @@ import { frameFV, bmiOf } from './cfb_frame.mjs';
 import { atMean, cfbZ, fvDist } from './fv_dist.mjs';
 import { readCfbAll, writeCfbAll } from './cfb_all.mjs';
 import { measureOf } from './cfb_measure.mjs';
-import { value as seasonValue } from './season.mjs';
+import { seasonAt, value as seasonValue } from './season.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const FLOOR = 20, TRAIN_SNAPS = 60, RIDGE = 5;
@@ -277,9 +277,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
       cls: a.experience?.abbreviation, years: a.experience?.years, dob: a.dateOfBirth || null, headshot: a.headshot?.href || null }));
   }
   const ark = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'arklist.json'), 'utf8'))['college-football'] || [];
-  const run = log => espnBackups(rows, [{ div: 'FBS', teams, rosters: by.FBS }, { div: 'FCS', teams, rosters: by.FCS }], { season: +(d.asof || '2026').slice(0, 4), stars: new Set(ark), log });
+  const run = log => espnBackups(rows, [{ div: 'FBS', teams, rosters: by.FBS }, { div: 'FCS', teams, rosters: by.FCS }], { season: seasonAt('cfb', d.asof), stars: new Set(ark), log });
   run(() => {});   // a first pass names the backups whose stat line is needed
-  await refreshLines(+(d.asof || '2026').slice(0, 4));
+  await refreshLines(seasonAt('cfb', d.asof));
   const extra = run(console.log);
   for (const r of extra) if (r.fvx != null) atMean(r, cfbZ({ pos: r.pos, cls: r.cls, years: r.years, noRec: r.noRec, fv: r.fvx }));
   const all = [...rows, ...extra].sort((a, b) => (b.fv ?? -1) - (a.fv ?? -1) || (b.plus - a.plus) || (b.fvx ?? b.fv) - (a.fvx ?? a.fv) || (a.ovr ?? 1e9) - (b.ovr ?? 1e9));

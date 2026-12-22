@@ -1455,6 +1455,12 @@ def season_over(last, on=None):
     print(f'nfl fantasy: {last} regular season over ({ph}); the board keeps its last week')
 
 
+def played(prev, week):
+    """whether one of a team's finished games is this week's: from Thursday night to Tuesday most teams have no game left
+    this week and are not on a bye"""
+    return any(int(g['week']) == week for g in prev)
+
+
 def build():
     import datetime
     F = json.load(open(FIT))
@@ -1552,6 +1558,8 @@ def build():
             home = team(g['home_team']) == t
             rec.update({'opp': team(g['away_team']) if home else team(g['home_team']), 'home': home, 'kick': G.kick(g),
                         'w': r2(v), 'imp': round(imp_of(g, home)[0], 1)})
+        elif played(prev, week):
+            rec['pl'] = 1             # his game this week is over: no line left to give, and no bye
         if pos in SKILL and pr and bom.get(pos):
             bo = breakout(W, info, bom[pos], gsis, pos, t, last, pr[0][1], vacs[t][0], vmed)
             if bo:
@@ -1579,6 +1587,8 @@ def build():
             home = team(g['home_team']) == t
             rec.update({'opp': team(g['away_team']) if home else team(g['home_team']), 'home': home, 'kick': G.kick(g),
                         'w': r2(v), 'imp': round(imp_of(g, home)[1], 1)})
+        elif played([g for g in sched[t] if g['home_score'] not in ('', 'NA')], week):
+            rec['pl'] = 1
         players.append(rec)
     # keep who matters: anyone projected for a point this week or ten the rest of the way, or with a game played
     def half(rec, key):

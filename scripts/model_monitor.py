@@ -29,6 +29,7 @@ Every run also lists the ledger's models past their one-year re-test (data/model
 `scripts/harness.py --stale`, which needs numpy), as a warning in the workflow log.
 """
 import datetime as dt
+import glob
 import gzip
 import json
 import math
@@ -141,7 +142,9 @@ def predictions(sport, D):
         for g in D.get('games', []):
             m = (g.get('proj') or {}).get('margin')
             if m is not None and g.get('date'):
-                out[str(g['id'])] = {'k': stamp(iso(g['date'])), 'm': m, 'espn': str(g['id'])}
+                # market = the line from the away side (minus the home margin), None while no book has the game
+                L = None if g.get('market') is None else -g['market']
+                out[str(g['id'])] = {'k': stamp(iso(g['date'])), 'm': m, 'L': L, 'espn': str(g['id'])}
         return out
     if sport == 'soccer':
         for g in D.get('games', []):
@@ -211,6 +214,28 @@ def merge(log, preds, asof, src='live'):
         if et and cur is not None:
             cur['et'] = 1
     return log
+
+
+def fill_lines(sport, log, rows=None):
+    """a margin game logged without a line takes its last archived one before the start (scripts/data/odds/<sport>-*.jsonl).
+    The CFB log carried no line from Oct 26 to Dec 21 2026, and its walk-forward holds lined games only, so report()
+    left out every game after October and the monitor read ok on games two months old. Returns how many were filled."""
+    miss = {e['espn']: e for e in log.values() if 'm' in e and e.get('L') is None and e.get('espn')}
+    if not miss:
+        return 0
+    if rows is None:
+        rows = []
+        for p in sorted(glob.glob(os.path.join(HERE, 'data', 'odds', sport + '-*.jsonl'))):
+            with open(p) as f:
+                rows += [json.loads(l) for l in f if l.strip()]
+    last = {}
+    for r in rows:
+        e = miss.get(str(r.get('id')))
+        if e is not None and r.get('L') is not None and r['t'] < e['k'] and r['t'] >= last.get(e['espn'], ('',))[0]:
+            last[e['espn']] = (r['t'], r['L'])
+    for i, (_, L) in last.items():
+        miss[i]['L'] = L
+    return len(last)
 
 
 def git_versions(path, since):
@@ -402,6 +427,7 @@ def run(sport, backfill=False, now=None, offline=False):
     merge(log, predictions(sport, D), file_asof(D, stamp(now)))
     if not offline:
         score(sport, log, now)
+    fill_lines(sport, log)
     season = season_of(sport, stamp(now))
     # keep this season and the last one only
     st['log'] = {k: v for k, v in log.items() if season_of(sport, v['k']) >= season - 1}
@@ -420,9 +446,36 @@ def run(sport, backfill=False, now=None, offline=False):
     return R
 
 
+def alarm_issues(rows, sport):
+    """the open alarm issues of one sport in a page of the repo's issues"""
+    return [i['number'] for i in rows if i.get('title') == f'Model monitor alarm: {sport}' and i.get('state', 'open') == 'open']
+
+
+def clear(sport, R):
+    """closes the sport's open alarm issues once its model reads ok (nothing did: nine stood open on Dec 21 2026, soccer's
+    twelve days after the alarm was over)"""
+    tok, repo = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY')
+    if not tok or not repo:
+        return
+    hdr = {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'User-Agent': 'model-monitor'}
+    try:
+        api = f'https://api.github.com/repos/{repo}/issues'
+        rows = json.loads(urllib.request.urlopen(urllib.request.Request(f'{api}?state=open&labels=model-monitor&per_page=100', headers=hdr), timeout=20).read())
+        for n in alarm_issues(rows, sport):
+            body = {'body': f"The {sport} model reads ok again: live {R.get('model')} against {R.get('expected')} expected on {R.get('n')} games."}
+            urllib.request.urlopen(urllib.request.Request(f'{api}/{n}/comments', data=json.dumps(body).encode(), headers=hdr, method='POST'), timeout=20).read()
+            urllib.request.urlopen(urllib.request.Request(f'{api}/{n}', data=json.dumps({'state': 'closed'}).encode(), headers=hdr, method='PATCH'), timeout=20).read()
+            print(f'alarm issue #{n} closed', flush=True)
+    except Exception as e:          # the next ok run tries again
+        print('alarm issues not closed:', e, flush=True)
+
+
 def alert(sport, R, prev):
     """an alarm shows as a warning on the run every time, and the run that turns it on opens a GitHub issue (the
-    repo owner's notification; workflows pass GITHUB_TOKEN with issues: write). Nothing else stops or changes"""
+    repo owner's notification; workflows pass GITHUB_TOKEN with issues: write). Nothing else stops or changes.
+    Back at ok, every open alarm issue of the sport is closed; a watch leaves them open"""
+    if R.get('status') == 'ok':
+        return clear(sport, R)
     if R.get('status') != 'alarm':
         return
     msg = (f"{sport} game model alarm: {R.get('why')}. Live {R.get('model')} vs its walk-forward {R.get('expected')} "
@@ -517,6 +570,15 @@ def test():
     assert report('soccer', lg3, 2027, now, {'all': (0.95, 0.4, 5000)}, [2022, 2026])['n'] == 1
     pc = predictions('cs2', {'results': [{'ts': 1794232800, 'ka': 'a', 'kb': 'b', 'sa': 1, 'sb': 2, 'pa': 0.4}]})
     assert list(pc.values())[0]['res'] == -1 and season_of('cs2', list(pc.values())[0]['k']) == 2026, pc
+    # CFB: the line rides with the projection, and a game logged without one takes its last archived line before the kick
+    pf = predictions('cfb', {'games': [{'id': '7', 'date': '2026-12-31T00:30:00.000Z', 'market': 1.5, 'proj': {'margin': -0.7}},
+                                       {'id': '8', 'date': '2026-12-31T00:30:00.000Z', 'market': None, 'proj': {'margin': 3.0}}]})
+    assert pf['7']['L'] == -1.5 and pf['8']['L'] is None, pf
+    al = [{'t': '2026-12-30T10:00:00Z', 'id': '8', 'L': 2.5}, {'t': '2026-12-30T20:00:00Z', 'id': '8', 'L': 3.5},
+          {'t': '2026-12-31T01:00:00Z', 'id': '8', 'L': 20.5}, {'t': '2026-12-30T20:00:00Z', 'id': '7', 'L': 9.5}]
+    assert fill_lines('cfb', pf, al) == 1 and pf['8']['L'] == 3.5 and pf['7']['L'] == -1.5, pf
+    iss = [{'title': 'Model monitor alarm: cbb', 'number': 4}, {'title': 'Model monitor alarm: soccer', 'number': 5}]
+    assert alarm_issues(iss, 'soccer') == [5] and alarm_issues(iss, 'nba') == []
     print('model_monitor.py: all tests pass')
 
 

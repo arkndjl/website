@@ -27,6 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { avOf, STARTERS } from './cfb_teams.mjs';
 import { compact, key, sameTeam, teamKey } from './names.mjs';
 import { fvDist, cfbZ } from './fv_dist.mjs';
+import { nyDate, seasonAt } from './season.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const CACHE = path.join(ROOT, 'scripts', '.cache', 'cfb');
@@ -390,7 +391,7 @@ export function applyNews(cl, prog, news = readNews(), today = new Date()) {
   let moved = 0;
   for (const c of cl) {
     const n = last[key(c.name)];
-    if (!n || (n.cls && c.year && n.cls !== c.year) || c.year <= today.getUTCFullYear() || c.status === 'Signed' || c.status === 'Enrolled') continue;
+    if (!n || (n.cls && c.year && n.cls !== c.year) || c.year <= seasonAt('cfb', nyDate(today)) || c.status === 'Signed' || c.status === 'Enrolled') continue;
     if (n.k === 'decommit') {
       if (c.tid && (n.fr ? sameTeam(n.fr, prog[c.tid]?.team) : !toward[key(c.name)]?.has(teamKey(prog[c.tid]?.team || '')))) { console.error(`  ${c.name} (${c.year}): ${prog[c.tid]?.team} decommitted (${n.d})`); c.tid = null; c.status = null; c.news = n.d; moved++; }
     } else {
@@ -824,7 +825,7 @@ export async function writeRecruits(root = ROOT, { offline = false } = {}) {
   const teams = JSON.parse(fs.readFileSync(path.join(root, 'data', 'cfb_teams.json'), 'utf8')).teams;
   const bp = path.join(root, 'static', 'data', 'cfb-builder.json'), builder = fs.existsSync(bp) ? JSON.parse(fs.readFileSync(bp, 'utf8')) : null;
   const sp = path.join(root, 'scripts', 'cfb_recruit_247.json'), snap247 = fs.existsSync(sp) ? JSON.parse(fs.readFileSync(sp, 'utf8')) : null;
-  const out = await recruitBoard({ fit, rows, teams, builder, season: +all.asof.slice(0, 4), asof: all.asof, offline, snap247 });
+  const out = await recruitBoard({ fit, rows, teams, builder, season: seasonAt('cfb', all.asof), asof: all.asof, offline, snap247 });
   // every board program in each class's rankings, with every commit On3's team lists name (data/class_offboard.json)
   const op = path.join(root, 'data', 'class_offboard.json'), ob = fs.existsSync(op) ? JSON.parse(fs.readFileSync(op, 'utf8')).cfb || {} : {};
   const progs = {};

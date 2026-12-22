@@ -100,7 +100,8 @@ def events(path, tid, sport):
     if up or path != 'baseball/mlb':
         return ev
     # MLB offseason: next season's regular schedule (spring training games are left out)
-    year = datetime.date.today().year + 1
+    t = datetime.date.today()
+    year = t.year + (t.month >= 10)      # from January the next season is this year's
     return get(f'{API}{path}/teams/{tid}/schedule?season={year}&seasontype=2').get('events') or []
 
 

@@ -2954,7 +2954,7 @@
     "key": "logs.futures.days",
     "pass": "ge:60"
    },
-   "trigger": "the season's outcomes beside the daily futures board log (scripts/data/snaps/futures/cbb-*.jsonl, from Dec 2 2026: our chance, the consensus and each venue's quote; national title, tournament field, Final Four, conference regular season and tournament)",
+   "trigger": "the season's outcomes beside the daily futures board log (scripts/data/snaps/futures/cbb-*.jsonl, from Dec 2 2026: our chance, the consensus and each venue's quote; national title, tournament field, Final Four, conference regular season and tournament; our regular season title chances logged before Dec 22 2026 count a shared title whole, so that market starts there)",
    "gate": "w in sigmoid(w x logit(sim) + (1 - w) x logit(market)) by market, fit on the first half of the logged days and scored on the second, clustered by team; the blend is called tested at t <= -2 against the market alone. Also each venue against the consensus (scripts/research/futures_blend_dec01/prereg.md). TLS Fantasy's frozen weights are scored once, not refit",
    "run_hint": "python3 scripts/research/futures_blend_dec01/blend.py (add a rows_<sport> reader of the log)"
   },
@@ -2993,7 +2993,32 @@
    "due": "2026-12-16",
    "was": "not run",
    "trigger": "Kalshi's daily history of the 2024-25 and 2025-26 award markets (public /historical endpoints, as scripts/research/futures_blend_dec01/kalshi_hist.py pulls futures) beside the Polymarket history the Nov 19 blend test used (scripts/research/sweep_nov19/markets/a1_award_market.py)",
-   "gate": "winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus"
+   "gate": "winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus",
+   "result": {
+    "d": "2026-12-21",
+    "v": "f",
+    "e": "Kalshi's public history holds award events for 2025-26 alone, so six races and 14 checkpoints were scored (NBA MVP, DPOY and ROY, NFL MVP and offensive rookie, the Heisman): winner log loss 1.167 on Polymarket alone, 1.229 on the consensus, worse in five of six races. The shown odds stay on Polymarket.",
+    "tt": "t 2.20"
+   }
+  },
+  {
+   "key": "awards_market_consensus_2027",
+   "t": "Award odds: the venue consensus in place of Polymarket alone in the market blend",
+   "sp": [
+    "NBA",
+    "NFL",
+    "NHL",
+    "CFB",
+    "CBB"
+   ],
+   "ar": "awards",
+   "kind": "retest",
+   "how": "hand",
+   "due": "2027-07-10",
+   "was": "t 2.20 on six 2025-26 races, the consensus worse (1.167 to 1.229)",
+   "trigger": "the 2026-27 award markets are settled at Polymarket and Kalshi (NFL and Heisman 2026, NBA and NHL 2027), about twelve more races",
+   "gate": "winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus",
+   "run_hint": "scripts/research/audit_dec21/site/award_consensus.py with the new events in EV"
   },
   {
    "key": "cbb_pre_map_real_boards",

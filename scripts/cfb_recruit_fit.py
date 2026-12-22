@@ -1014,7 +1014,8 @@ def future_support(season, data, p_on, p_fv):
 
 def main():
     global SZ
-    season = json.load(open(ALL))['asof'][:4]; season = int(season)
+    import season as SEAS
+    season = SEAS.season_at('cfb', json.load(open(ALL))['asof'])
     data, how, prog = dataset(season, range(season - KMAX + 1, season + 1))
     data = [r for r in data if r['k'] <= KMAX]
     SZ = size_norms(data)
