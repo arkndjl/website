@@ -24,3 +24,18 @@ GAR ships with `mpa` only when all of these hold:
 8. The breakout odds and the Ballon d'Or family are refit on the new GAR and still pass the gate each shipped on.
 
 If one reader fails, GAR stays as it is and the retest records which one.
+
+## Amendment 1 (Dec 22, after GAR's own fit and before gates 1 to 8 were read across the arms)
+
+With `mpa` in, the fit's elimination also dropped on-pitch xG for and own npxG. ARKSV inherits GAR's weights, and on
+those it fit club goal difference a little worse (R2 .902 to .901, xG part .970 to .966). ARKSV therefore takes the weights
+of the same fit run without `mpa` (stored as `season` in the fit file), so ARKSV is the same number in both arms and p/90 and the
+awards that read ARKSVAR keep their target.
+
+## Result (Dec 22)
+
+Gate 1 held: `mpa` stayed in the fit (weight .063) and GAR a 90 read next season's club goal difference at R2 .651 against .629.
+Gate 2 failed (`p90.json`): p/90 on the new GAR missed next season's ARKSV a 90 by more in 10 of 10 seasons, .003460 to
+.003479, t 7.10. The change is half a percent of the error, and it has the same sign every year. 1Y and 3Y were still kept, with the full-season rank
+correlation down from .694 to .672 and from .683 to .664. The remaining gates were not scored, since one failure settles it. GAR stays as it is.
+`arm_b.patch` holds the code of arm B.

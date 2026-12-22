@@ -7,6 +7,10 @@
   without a new reason.
 - Pre-register the test (what counts as a pass) before running it. Report results as they came out, including when
   ours does not win.
+- A term that has shipped is not asked to pass the ship gate again at every refit, since a gain near the line would switch it
+  on and off by chance. It stays until a refit reads it worse: held-out loss no longer lower, or a named subgroup worse at
+  t >= 1 (`term_on()` in scripts/cs2_players.py, the CS2 series chance; Noah, Dec 22 2026). A term that comes off is written
+  to the fit file and to `data/retests.json`, never dropped without a word.
 - Every feature a fit reads must be point in time: what was known on that date, never later data.
 - Shared scoring harness: `scripts/harness.py` / `scripts/harness.mjs` (cluster-robust paired tests, BH across
   models). Ledger in `data/model_ledger.json`.
