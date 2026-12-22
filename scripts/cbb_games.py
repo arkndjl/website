@@ -857,11 +857,12 @@ def prior_drift(season, live=None, mean_tol=0.5, sd_lo=0.6, sd_hi=1.6):
 
 
 # ---------------------------------------------------------------- the market gap
-# margin's market disagreement as a state-space filter (scripts/research/audit_dec21/hoops/, second round): every team's
-# gap to the close starts at 0 with sd su and drifts by variance q a day; a day's games between two D-I teams each give two readings of
-# the home minus away gap once the day is priced, the close (noise rm) and the result (noise rr), both net of p0 (an unlined game gives the result alone). A
-# close more than clip sd from the filter's own forecast counts at clip sd, so a line stored with its sides swapped moves
-# a team by a bounded amount. A DIS_K step moves both sides by the same share all season whatever is known about them.
+# the margin's market disagreement as a state-space filter, off (GAPF): it failed held out on lined games on Dec 22 2026
+# (9.026 to 9.024, t -0.87; scripts/research/audit_dec21/hoops, second round) and waits on retest cbb_market_gap_filter.
+# Every team's gap to the close starts at 0 with sd su and drifts by variance q a day. Once a day is priced, each of its
+# games between two D-I teams gives two readings of the home minus away gap net of p0: the close (noise rm) and the
+# result (noise rr); an unlined game gives the result alone. A close more than clip sd from the filter's own forecast
+# counts at clip sd, so a line stored with its sides swapped moves a team by a bounded amount.
 GAP = {'su': 3.0, 'q': 0.06, 'rm': 4.0, 'rr': 110.0, 'clip': 2.5}
 
 

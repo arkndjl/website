@@ -5649,6 +5649,54 @@
    "trigger": "the missing box scores filled from a second source (Basketball-Reference box score pages, about 1,000 games, joined to ESPN ids through the bbref id and `ph` on the ARKPM files), then the history rewritten and the fit rerun with --keep-params",
    "gate": "the refit on the filled history replaces the shipped weights when its 2022-26 walk-forward margin MAE is better at t <= -2 over game days with the 2015-21 sign; otherwise the filled history ships alone with the weights it gives only if that MAE is no worse",
    "run_hint": "python3 scripts/nba_games.py --boxcheck; python3 scripts/research/audit_dec21/hoops/nba_nobox.py"
+  },
+  {
+   "key": "nba_total_market_filter",
+   "t": "NBA totals: a filter over teams and players on the closing totals",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "games",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Dec 22 2026 (scripts/research/audit_dec21/hoops/filters.py): the margin's market filter with sums in place of differences (scripts/nba_mktval.py, kind total), added to the totals inputs. It read totals MAE 14.3239 to 14.2663 on 2015-21 (t -3.00) and 14.4534 to 14.4498 on 2022-26 (t -0.16). It sits nearer the close held out (3.06 to 2.86 points rmse) without the results following. The margin's copy passed and shipped.",
+   "after": "nba:champ:2027",
+   "lag": 14,
+   "trigger": "2026-27 in scripts/nba_games_hist.json.gz (nba_games.py --hist), scored alone and with 2022-26",
+   "gate": "totals MAE t <= -2 over game days on 2022-27 with the tune sign, 2026-27 alone no worse, squared error no worse",
+   "run_hint": "python3 scripts/research/audit_dec21/hoops/filters.py nba held (set LAST = 2027, clear scripts/.cache/filters)"
+  },
+  {
+   "key": "cbb_market_gap_filter",
+   "t": "CBB game model: the market gap from a state-space filter in place of steps of .2",
+   "sp": [
+    "CBB"
+   ],
+   "ar": "games",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Dec 22 2026 (scripts/research/audit_dec21/hoops/filters.py): each team's gap to the close with its own uncertainty, results read beside closes and a bound on what one close can move (MarketGap in cbb_games.py, off). Lined games 8.8518 to 8.8361 on 2016-20 (t -4.12) and 9.0263 to 9.0237 on 2021-26 (t -0.87), short of the gate. Every D-I game read 9.5590 to 9.5350 held out (t -6.77), nearly all of it on games with no line, which the gate did not name. Both arms ran without the availability terms.",
+   "due": "2027-04-15",
+   "est": 1,
+   "trigger": "2026-27 scored at season end; the games with no line are registered as their own test there, since the held gain on them was seen before any gate named them",
+   "gate": "two tests under Holm on 2026-27 alone: lined games between two D-I teams, and unlined ones, MAE t <= -2 by day, squared error and win log loss no worse",
+   "run_hint": "python3 scripts/research/audit_dec21/hoops/filters.py cbb held (set LAST = 2027, needs scripts/.cache/cbb/bpi)"
+  },
+  {
+   "key": "nba_market_filter_confirm",
+   "t": "NBA market player filter: a season it has never seen",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Shipped Dec 22 2026 as the margin input mv: 9.8944 to 9.8736 on 2015-21 (t -3.17), 10.7023 to 10.6757 on 2022-26 (t -2.54, Holm p .03 over three). The held seasons had been read by earlier tests, and 2024-25 and 2025-26 together gave -.010 of the -.027 (t -0.61).",
+   "after": "nba:champ:2027",
+   "lag": 14,
+   "trigger": "2026-27 in scripts/nba_games_hist.json.gz",
+   "gate": "the walk-forward margin with mv against without it on 2026-27: MAE worse at t >= 1 takes mv out; else it stays. A form without lin (the fit's forward selection drops lin beside mv) is registered here as a second arm at t <= -2",
+   "run_hint": "python3 scripts/research/audit_dec21/hoops/filters.py nba held (set LAST = 2027, clear scripts/.cache/filters)"
   }
  ]
 }
