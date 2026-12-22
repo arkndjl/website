@@ -238,7 +238,10 @@ def covers_report():
     out = []
     parts = re.split(r'<a id="([^"]+)"></a>\s*<section>', h)
     if len(parts) < 3:
-        print(f'cbb injuries: Covers returned no team sections (curl exit {r.returncode}, {len(h)} bytes), no Covers report', flush=True)
+        # RotoWire's news alone is a sliver of the report (26 rows against 197, Dec 22): it would price everyone it
+        # leaves out as healthy and overwrite data/cbb_injuries.json, so no report at all, and the last one stands
+        print(f'cbb injuries: Covers returned no team sections (curl exit {r.returncode}, {len(h)} bytes), no report', flush=True)
+        return []
     row = re.compile(r"<tr>\s*<td>\s*<a href='[^']*/players/\d+/([^']+)'[^>]*>\s*([^<]+?)\s*</a>\s*</td>\s*<td>([^<]*)</td>\s*"
                      r"<td><b>([^<]+)</b>(?:<br>\(\s*([^)]+)\))?", re.S)
     for i in range(1, len(parts) - 1, 2):
