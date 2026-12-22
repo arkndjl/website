@@ -363,6 +363,7 @@ def walk(games, box, qbs, params, collect=True, inj=None):
 PTS_PER_WIN = 36.0    # season point differential a win is worth (so a player's WAR a game x 36 = points a game)
 INJ_FIRST = 2016      # nflverse game status reports and snap counts start here
 GONE = {'Injured Reserve', 'Physically Unable to Perform', 'Non Football Injury', 'Suspended', 'Out (season)'}
+REST = 'Out (rest)'      # a healthy player his club rests: out this week, nothing carried into the later weeks
 RESERVE = {'RES', 'PUP', 'SUS', 'NWT', 'RSN', 'EXE'}     # the weekly roster's gameday statuses that are a reserve list
 
 
@@ -397,7 +398,7 @@ def play_prob(status, recent=True, practice=None, ctx=None, qfit=None):
         return CARRY.get(status[:-12], 1.0)
     if status.endswith(' (in game)'):
         return INGAME.get(status[:-10], 1.0)
-    if status == 'Out':
+    if status in ('Out', REST):
         return 0.0
     if status == 'Doubtful':
         return 0.02
@@ -512,7 +513,10 @@ def status_of(text):
     """A status from one clause of news (the CFB board's reading, with probable kept apart from active): the most
     serious reading wins; None = not availability news."""
     import re
+    import rotowire
     t = (text or '').lower()
+    if rotowire.sits(t):
+        return rotowire.sits(t)
     if re.search(r"season-ending|out for (the )?(rest of the |remainder of the )?(season|year)|(rest|remainder) of the (season|year)|miss the (rest|remainder)|torn acl|achilles|placed on (injured reserve|ir)\b|lands on ir|to ir\b|career-ending", t):
         return 'Out (season)'
     if re.search(r"doubtful|unlikely to (play|be cleared)|not likely to (play|be cleared)", t):
@@ -725,6 +729,10 @@ def live_injuries(last, week, games):
         rotowire.refresh('football')
         for it in rotowire.items('football', since=time.time() - 14 * 86400):
             stt = status_of(it['head']) or status_of(re.split(r'(?<=[.!?])\s', it['body'], maxsplit=1)[0])
+            if it['pos'] == 'QB' and stt in (None, 'Active', 'Probable') and rotowire.QB_SITS.search(it['head']):
+                stt = 'Out'                          # a quarterback who will not start does not play his game
+            if stt == 'Out' and rotowire.RESTED.search(it['head']):
+                stt = REST
             t = team(RW_TEAM.get(it['abbr'], it['abbr']))
             if not stt or t not in TEAMS:
                 continue
@@ -774,7 +782,7 @@ def live_injuries(last, week, games):
     url = f'{REL}/injuries/injuries_{last}.csv'
     try:
         for r in rows(get(f'injuries_{last}.csv', url, fresh=True)):
-            if int(r['week']) == week and r.get('game_type', 'REG') == 'REG' and r['gsis_id']:
+            if int(r['week']) == week and r['gsis_id']:
                 rep[team(r['team'])][r['gsis_id']] = r
         asof = modified(url) or time.time() - 86400
     except Exception as e:
@@ -837,7 +845,7 @@ def injury_costs(last, week, games, coef):
         # names: for the depth chart (scripts/backup_watch.py shows these statuses over ESPN's own)
         f.write(json.dumps({'season': last, 'week': week, 'asof': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                             'srcs': n, 'names': {g: p['name'] for ps in rep.values() for g, p in sorted(ps.items())}})[:-1] + ', "teams": {\n'
-                + ',\n'.join(json.dumps(t) + ': ' + json.dumps({g: [p['status'], p['src']] for g, p in sorted(ps.items())})
+                + ',\n'.join(json.dumps(t) + ': ' + json.dumps({g: ['Out' if p['status'] == REST else p['status'], p['src']] for g, p in sorted(ps.items())})
                               for t, ps in sorted(rep.items())) + '\n}}\n')
     maps = W.gsis_map(last)
     prev = W.war_ledger(last - 1, maps=W.gsis_map(last - 1))
@@ -865,6 +873,8 @@ def injury_costs(last, week, games, coef):
         for gsis, p in ps.items():
             if p['pos'] == 'QB':
                 qbst[gsis] = p['status']              # by id: two QBs can share a name
+                if p['src'] in ('rotoballer', 'rotowire') and p['status'] in ('Active', 'Probable'):
+                    qbst[('says', gsis)] = 1          # a report this week that he plays (a clean injury report is not one)
                 qbst.setdefault((t, _norm(p['name'])), p['status'])     # a name only on his own team
                 continue
             if p['status'] in GONE:
@@ -876,7 +886,9 @@ def injury_costs(last, week, games, coef):
             if p['status'] == 'Active':
                 continue
             pw = lastw.get(t)
-            if pw:
+            if week > 18:                  # playoffs: as the history prices them (the last week's rest says nothing)
+                rec_ = True
+            elif pw:
                 if pw not in before:
                     before[pw] = W.war_ledger(last, thru=pw, maps=maps)
                 rec_ = cur.get(gsis, (0, 0))[1] > before[pw].get(gsis, (0, 0))[1]
@@ -887,7 +899,7 @@ def injury_costs(last, week, games, coef):
             miss = 1 - play_prob(p['status'], rec_, p.get('prac'), cx, qfit)
             v = max(player_value(prev.get(gsis, (0.0, 0)), cur.get(gsis, (0.0, 0))), 0.0)
             raw = miss * v * PTS_PER_WIN
-            if v > 0:
+            if v > 0 and p['status'] != REST:
                 carry[t].append((p['status'], v * PTS_PER_WIN))
             pts = raw * coef        # the listed points carry the fitted weight; the model input does not (the fit
             c += raw                # multiplies by it, as in training: weighting both counted it twice, Oct 21 2026)
@@ -1034,7 +1046,12 @@ def build():
     nxt = [g for g in upcoming if int(g['week']) == week]
     icost, iwho, qbst, isrc, icarry, rcost, rcarry = (({}, {}, {}, {}, {}, {}, {}) if over else
                                                        injury_costs(last, week, games, F['coef'].get('inj', 0.0)))
-    qbinfo = resolve_qbs(games, last, week, qbst)
+    lastwk, locked, outs = (0, set(), set()) if over else last_week_flags(games, last)
+    if week != lastwk:
+        locked, outs = set(), set()
+    qbinfo = resolve_qbs(games, last, week, qbst, locked)
+    lb = last_week_fit().get('b', {})
+    lpts = {t: lb.get('lock', 0.0) * (t in locked) + lb.get('out', 0.0) * (t in outs) for t in locked | outs}
     hist = injury_history(games, [last], live=last)
     proj = {}
     for g in games:
@@ -1101,7 +1118,10 @@ def build():
         trade = tpts.get(team(g['home_team']), 0.0) - tpts.get(team(g['away_team']), 0.0) if nx else 0.0
         if trade:
             parts['trade'] = round(trade, 1)
-        mar = sum(b.get(f, 0.0) * x[f] for f in FEATS) + x.get('roster', 0.0) + trade
+        stakes = lpts.get(team(g['away_team']), 0.0) - lpts.get(team(g['home_team']), 0.0) if nx else 0.0
+        if stakes:
+            parts['stakes'] = round(stakes, 1)
+        mar = sum(b.get(f, 0.0) * x[f] for f in FEATS) + x.get('roster', 0.0) + trade + stakes
         tot = sum(tb[f] * tx[f] for f in TFEATS)
         line = num(g['spread_line'], None); tl = num(g['total_line'], None)
         r = {'id': g['game_id'], 'espn': g['espn'], 'kick': kick(g), 'week': int(g['week']), 'date': g['gameday'], 'time': g['gametime'], 'day': g['weekday'][:3],
@@ -1156,7 +1176,7 @@ def build():
                             ({t: (NR.points(moves, t, gp[t]) if moves else 0.0) + tpts.get(t, 0.0) for t in set(moves) | set(tpts)}
                              if moves or tpts else None),
                             {t: [(st, bi * v) for st, v in icarry.get(t, ())] + [(st, br * v) for st, v in rcarry.get(t, ())]
-                             for t in set(icarry) | set(rcarry)}))
+                             for t in set(icarry) | set(rcarry)}, lpts))
     # picks: the college board's upset and favorite rules on this model (scripts/nfl_picks.py); a failure never holds up
     # the projections
     try:
@@ -1424,27 +1444,65 @@ def check_field(field, games, season):
     return bad
 
 
-def sim_playoffs(field, RL, shock, sd, hfa, rng, played=None, tal=None):
+LAST_WEEK = os.path.join(ROOT, 'data', 'nfl_last_week.json')
+
+
+def last_week_flags(games, season, n=400):
+    """The regular season's last week: (its number, clubs whose playoff seed is the same in every one of n random finishes
+    of that week, clubs in the field in none), read from the results before it. Empty sets until every earlier game is
+    played. (scripts/research/audit_dec21/football/nfl_last_week.py)"""
+    import random
+    sg, res = season_results(games, season)
+    wk = max((int(g['week']) for g in sg), default=0)
+    if not wk or any(r is None for g, r in zip(sg, res) if int(g['week']) < wk):
+        return wk, set(), set()
+    lg = League([(g['home_team'], g['away_team']) for g in sg], 3 if season >= 2020 else 2)
+    rng = random.Random(season)
+    seen = defaultdict(set)
+    for _ in range(n):
+        r = [float(rng.random() < .5) if int(g['week']) == wk else x for g, x in zip(sg, res)]
+        s, _w = lg.seeds(r, rng)
+        pos = {t: j for c in s.values() for j, t in enumerate(c)}
+        for t in lg.T:
+            seen[t].add(pos.get(t))
+    return wk, {t for t, v in seen.items() if len(v) == 1 and v != {None}}, {t for t, v in seen.items() if v == {None}}
+
+
+def last_week_fit():
+    """data/nfl_last_week.json: pStart (a locked club's usual quarterback starts), b (points for lock and out, where shipped)."""
+    try:
+        with open(LAST_WEEK) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def sim_playoffs(field, RL, shock, sd, hfa, rng, played=None, tal=None, bye=0.0):
     """One simulated postseason from the seeds (field: {'AFC': [7 clubs, seed 1 first], 'NFC': ...}): wild card 2-7
     3-6 4-5 with 1 on a bye, then the top seed left hosts the lowest (the NFL's reseeding), the Super Bowl on a neutral
     field. A game already played (played, playoff_results) goes to its real winner. tal (bracket.Tally) gets each
     round reached. -> ([AFC champion, NFC champion], Super Bowl winner, exits: team -> the round it went out in, 1 wild
     card, 2 divisional, 3 conference, 4 Super Bowl loser, 5 champion)"""
     played = played or {}
-    exits, champs = {}, []
+    exits, champs, top = {}, [], None
+    by_round = isinstance(RL, list)      # one rating table a round (the injuries known now, at that round), else one for all
 
     def play(h, a, rd, neutral=False):
         p = played.get(frozenset((h, a)))
         if p:
             w = p[0]
         else:
-            mu = RL[h] - RL[a] + shock[h] - shock[a] + (0 if neutral else hfa)
+            X = RL[rd - 1] if by_round else RL
+            mu = X[h] - X[a] + shock[h] - shock[a] + (0 if neutral else hfa)
+            if rd == 2:                       # the top seed's week off, at the model's rest weight
+                mu += bye * ((h == top) - (a == top))
             w = h if rng.gauss(mu, sd) > 0 else a
         exits[a if w == h else h] = rd
         return w
     for conf in ('AFC', 'NFC'):
         seeds = field[conf]
         seed = {t: i for i, t in enumerate(seeds)}
+        top = seeds[0]
         alive = [seeds[0]] + [play(seeds[i], seeds[7 - i], 1) for i in (1, 2, 3)]
         rd = 2
         while len(alive) > 1:
@@ -1564,7 +1622,7 @@ def rating_sd(left):
     return RATING_SD * math.sqrt(max(0.0, left))
 
 
-OUT_STATUS = {'Out', 'Injured Reserve', 'Doubtful', 'Suspended', 'Physically Unable to Perform', 'Non Football Injury', 'Out (season)'}
+OUT_STATUS = {'Out', REST, 'Injured Reserve', 'Doubtful', 'Suspended', 'Physically Unable to Perform', 'Non Football Injury', 'Out (season)'}
 
 
 def _norm(n):
@@ -1622,7 +1680,7 @@ def qb_moves(dc):
     return dc
 
 
-def resolve_qbs(games, last, week, status=None):
+def resolve_qbs(games, last, week, status=None, locked=()):
     """Who starts at QB for each team: this week, and for the rest of the season. Rewrites the listed QB on every
     unplayed game to match (games.csv carries the last known starter forward, so an injured starter stays listed).
 
@@ -1631,6 +1689,10 @@ def resolve_qbs(games, last, week, status=None):
       this week    the first QB down the depth chart whom ESPN's injury report doesn't have out (out, doubtful, IR,
                    suspended); without a depth chart, QB1 unless out, then the listed QB or the latest healthy fill-in
       later weeks  QB1, unless he's on IR (then this week's starter)
+      locked       a club whose playoff seed is fixed before the last week (last_week_flags) starts its healthy QB1 at
+                   pStart of data/nfl_last_week.json until a report says he plays or sits (2015-25: 6 of 22 started;
+                   distance to the close, 2017-25, -2.25 a game, t -7.6). pRate keeps his chance on health alone, for
+                   the power ranking
     """
     status = status or {}
     depth = qb_depth(last)
@@ -1687,10 +1749,12 @@ def resolve_qbs(games, last, week, status=None):
         later = now if st(name1, qb1) in GONE else (qb1, name1)
         # a questionable or probable starter: his chance to play (a QB listed questionable has started 59% of the time
         # since 2016), with the next healthy QB down the chart in for the rest
-        p = 0.6 if st(now[1], now[0]) == 'Questionable' else play_prob(st(now[1], now[0]))
+        p = pr = 0.6 if st(now[1], now[0]) == 'Questionable' else play_prob(st(now[1], now[0]))
+        if t in locked and now[0] == qb1 and not status.get(('says', qb1)):
+            p = min(p, last_week_fit().get('pStart', 1.0))
         alt = next((q for q in dc if q[0] != now[0] and not out(q[1], q[0])), ('', ''))
         info[t] = {'qb1': (qb1, name1), 'now': now, 'later': later, 'status': st(name1, qb1),
-                   'statusNow': st(now[1], now[0]), 'pNow': p, 'alt': alt}
+                   'statusNow': 'seed locked' if p < pr else st(now[1], now[0]), 'pNow': p, 'pRate': pr, 'alt': alt}
     for g in games:
         if int(g['season']) == last and g['home_score'] in ('', 'NA'):
             for side in ('home', 'away'):
@@ -1717,10 +1781,11 @@ def miss_later(table, status, j):
     return v[min(j, len(v)) - 1]
 
 
-def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, carry=None):
+def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, carry=None, stakes=None):
     """Power rankings, QB values, team WAR and a simulated rest of the season (playoff, division, seed, title odds).
     carry: team -> [(status, points a game)] for this week's listed non-QBs, carried into the later weeks by the hazard
-    table (data/nfl_inj_hazard.json), as is a listed QB1 (out: this week's starter in his place)."""
+    table (data/nfl_inj_hazard.json), as is a listed QB1 (out: this week's starter in his place), through the playoffs.
+    stakes: points off a club this week for a fixed seed or a finished season (last_week_flags), in its game only."""
     import random
     b = F['coef']
     L = m.lgepa()
@@ -1735,20 +1800,23 @@ def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, ca
     roster = roster or {}      # the offseason roster prior's points now (it fades as games are played; held there)
     qa = lambda t, q: (m.qbval(q) - m.rate(m.qbt, t, m.repl)) if q else 0.0
 
-    def rating(t, who=starter):   # neutral-field points against an average team, with a given starter
+    def rating(t, who=starter, k='pNow'):   # neutral-field points against an average team, with a given starter
         q = who.get(t, ('', ''))[0]
         if who is starter and t in qbinfo and qbinfo[t]['alt'][0]:     # this week: a questionable QB at his chance to play
-            p = qbinfo[t]['pNow']
+            p = qbinfo[t][k]
             a = p * qa(t, q) + (1 - p) * qa(t, qbinfo[t]['alt'][0])
         else:
             a = qa(t, q)
         return (b['elo'] * (m.elo[t] - 1505) / 25 + b.get('epa', 0.0) * (m.rate(m.off, t, L) - m.rate(m.dfn, t, L)) * 62 + b['qb'] * a * 38
                 + b.get('mkt', 0.0) * m.mkt[t] + b.get('ret', 0.0) * m.retv(t) + roster.get(t, 0.0))
     # this week: the starter and the week's injury reports
-    R = {t: rating(t) - inj.get(t, 0.0) for t in teams}
+    R = {t: rating(t, k='pRate') - inj.get(t, 0.0) for t in teams}      # the ranking: health, not a rested starter
+    stakes = stakes or {}
+    RG = {t: rating(t) - inj.get(t, 0.0) - stakes.get(t, 0.0) for t in teams}    # this week's game
     RL = {t: rating(t, later) for t in teams}
     avg = sum(RL.values()) / len(RL)
     R = {t: v - avg for t, v in R.items()}
+    RG = {t: v - avg for t, v in RG.items()}
     RL = {t: v - avg for t, v in RL.items()}
 
     # team WAR from the leaderboard (built first in the board job)
@@ -1768,6 +1836,7 @@ def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, ca
     left = [(k, g) for k, (g, r) in enumerate(zip(sg, res0)) if r is None]
     rsd = rating_sd(len(left) / max(1, len(sg)))
     hfa = b['home']
+    bye = 7 * b['rest']                   # the rest term's cap, as the fit reads a week off
     # playoff games already played go to their winners in every sim; once the regular season is done the field is the
     # final standings' (League), checked against the real wild-card games
     played = playoff_results(games, last)
@@ -1786,10 +1855,12 @@ def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, ca
             gw[team(g[f'{side}_team'])].append(int(g['week']))
 
     def carried(g, t):
+        return ahead(t, sum(1 for x in gw[t] if week <= x < int(g['week'])))     # t's games between this week's and this one
+
+    def ahead(t, j):
+        """t's rating j of its games after this week's: its later starter, each listed player at his chance to still be out"""
         if not haz:
             return RL[t]
-        gk = int(g['week'])
-        j = sum(1 for x in gw[t] if week <= x < gk)     # t's games between this week's and this one
         i = qbinfo.get(t)
         q1, stt = (i['qb1'][0], i['status']) if i else ('', 'Active')
         out_q = (i['now'][0] if i['now'][0] != q1 else i['alt'][0]) if i else ''
@@ -1800,7 +1871,12 @@ def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, ca
         if j == 0:
             return RL[t] - inj.get(t, 0.0) + d
         return RL[t] - sum(miss_later(haz, st_, j) * v for st_, v in (carry or {}).get(t, ())) + d
-    rr = lambda g, t: R[t] if int(g['week']) == week else carried(g, t)
+    rr = lambda g, t: RG[t] if int(g['week']) == week else carried(g, t)
+    # the playoffs, a table a round: the round being played now at this week's starters and reports, later ones as carried
+    PO_WK = {int(g['week']): PO_TYPES.index(g['game_type']) + 1 for g in games if int(g['season']) == last and g['game_type'] in PO_TYPES} if not left else {}
+    cur = PO_WK.get(week)
+    RP = [{t: RG[t] if rd == cur else ahead(t, rd - cur) if cur else ahead(t, len(gw[t]) + rd - 1) for t in teams}
+          for rd in (1, 2, 3, 4)]
     mus = [(k, team(g['home_team']), team(g['away_team']),
             rr(g, team(g['home_team'])) - rr(g, team(g['away_team'])) + (hfa if g['location'] != 'Neutral' else 0)
             + b['rest'] * (rest(g['home_rest']) - rest(g['away_rest']))) for k, g in left]
@@ -1834,7 +1910,7 @@ def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, ca
             for t in seeds:
                 cnt[t]['playoff'] += 1
             cnt[seeds[0]]['seed1'] += 1
-        champs, sbw, exits = sim_playoffs(field, RL, shock, sd, hfa, rng, played, tal)
+        champs, sbw, exits = sim_playoffs(field, RP, shock, sd, hfa, rng, played, tal, bye)
         for t in champs:
             cnt[t]['conf'] += 1
         cnt[sbw]['sb'] += 1
@@ -1847,7 +1923,9 @@ def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, ca
     print(f'nfl games: {SIMS} season sims in {time.time() - t0:.1f}s (rating sd {rsd:.2f})')
     # each game's percent on the bracket is the sim's own game: rating gap + home field (none in the Super Bowl) over the
     # game's sd with both teams' season rating error
-    BK.PW = lambda x, y, k, _s: 0.5 * math.erfc(-(RL[x] - RL[y] + (0 if k == 'conf' else hfa)) / math.sqrt(sd * sd + 2 * rsd * rsd) / math.sqrt(2))
+    rd_of = {'playoff': 0, 'r2': 1, 'r3': 2, 'conf': 3}
+    BK.PW = lambda x, y, k, s_: 0.5 * math.erfc(-(RP[rd_of[k]][x] - RP[rd_of[k]][y] + (0 if k == 'conf' else hfa)
+                                                 + (bye * ((s_.get(x) == 1) - (s_.get(y) == 1)) if k == 'r2' else 0)) / math.sqrt(sd * sd + 2 * rsd * rsd) / math.sqrt(2))
     try:
         nfl_bracket(BK, tal, SIMS, played)
     except Exception as e:            # the bracket keeps its last file rather than stop the build
@@ -1880,7 +1958,7 @@ def season_views(m, F, games, last, week, rec, qbinfo, inj=None, roster=None, ca
         for t in teams:
             q = starter.get(t, ('', ''))[0]
             if t in qbinfo and qbinfo[t]['alt'][0]:
-                p = qbinfo[t]['pNow']; a = p * qa(t, q) + (1 - p) * qa(t, qbinfo[t]['alt'][0])
+                p = qbinfo[t]['pRate']; a = p * qa(t, q) + (1 - p) * qa(t, qbinfo[t]['alt'][0])
             else:
                 a = qa(t, q)
             comps[t] = {'elo': b['elo'] * (m.elo[t] - 1505) / 25, 'eff': b.get('epa', 0.0) * (m.rate(m.off, t, L) - m.rate(m.dfn, t, L)) * 62,
@@ -2034,6 +2112,47 @@ def _test(sims=2000):
     assert len(gs) == 13 and all('sc' in g['a'] and 'sc' in g['b'] for g in gs)
     assert all(g['w'] == played[frozenset((g['a']['t'], g['b']['t']))][0] for g in gs)
     print('nfl postseason after Super Bowl ok: champion', champ['AFC'])
+    # one rating table a round, all the same, and one table for all rounds are the same season
+    def champs_of(X, bye=0.0):
+        q, z = random.Random(9), dict.fromkeys(DIV_OF, 0.0)
+        return [sim_playoffs(field, X, z, 13.0, 1.5, q, bye=bye)[1] for _ in range(400)]
+    X = {t: random.Random(t).gauss(0, 4) for t in DIV_OF}
+    assert champs_of(X) == champs_of([X] * 4)
+    # a club without its starters in the wild-card round alone goes out there, and is at full strength later
+    three = field['AFC'][2]
+    q = random.Random(9)
+    ex = [sim_playoffs(field, [dict(X, **{three: -60.0}), X, X, X], dict.fromkeys(DIV_OF, 0.0), 13.0, 1.5, q)[2] for _ in range(200)]
+    assert all(e[three] == 1 for e in ex)
+    # the week off is worth its points to the top seed, in the divisional round
+    tops = {field['AFC'][0], field['NFC'][0]}
+    assert sum(w in tops for w in champs_of(X, 30.0)) > sum(w in tops for w in champs_of(X))
+    # the last week: with every earlier result in, one club out of reach is locked on the 1 seed, the tail is out
+    two = [dict(g, week='1' if i % 15 else '2') for i, g in enumerate(rows_)]
+    for g in two:
+        if g['week'] == '2':
+            g['home_score'] = g['away_score'] = g['result'] = ''
+    wk, lock, outs = last_week_flags(two, Y, 60)
+    assert wk == 2 and not lock & outs and outs and all(strength[t] > 6 for t in outs), (wk, lock, outs)
+    two[1]['home_score'] = ''
+    assert last_week_flags(two, Y, 5)[1:] == (set(), set()), 'an earlier week not finished sets no flags'
+    # a locked club's healthy quarterback stands at pStart, one a report says will play does not, a club not locked keeps his own chance
+    g_ = globals()
+    keep = g_['qb_depth'], g_['last_week_fit']
+    try:
+        g_['qb_depth'] = lambda last: {t: [(t + '1', t + ' One'), (t + '2', t + ' Two')] for t in DIV_OF}
+        g_['last_week_fit'] = lambda: {'pStart': .3}
+        a, b, c = sorted(DIV_OF)[:3]
+        qi = resolve_qbs([], Y, 18, {('says', b + '1'): True}, locked={a, b})
+        assert [qi[t]['pNow'] for t in (a, b, c)] == [.3, 1, 1] and qi[a]['pRate'] == 1 and qi[a]['alt'][0] == a + '2', (qi[a], qi[b], qi[c])
+    finally:
+        g_['qb_depth'], g_['last_week_fit'] = keep
+    assert 0 < last_week_fit().get('pStart', 0) < 1, 'data/nfl_last_week.json has no pStart'
+    print('nfl last week and round ratings ok: locked', sorted(lock), 'out', len(outs))
+    # headlines
+    for h, want in (('Resting Week 18', 'Out'), ('Sits out practice Wednesday', 'Questionable'), ('Ruled out for Sunday', 'Out'),
+                    ('Will start Week 18', 'Active'), ('Shut down for season', 'Out (season)')):
+        assert status_of(h) == want, (h, status_of(h))
+    assert play_prob(REST) == 0 and miss_later({'Out': {'any': [.5]}}, REST, 1) == 0 and REST in OUT_STATUS
     # a wild-card game the seeds don't produce is reported
     bad = dict(wc[0], away_team=next(t for t in afc if t not in field['AFC']))
     assert check_field(field, rows_ + [bad], Y)

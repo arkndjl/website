@@ -632,6 +632,24 @@
   rate. Descriptive until the NFL's Jan 15 deadline (early reports are mostly players leaving); retest `dect_actual_choices` (due Jan 20 2027) reads the whole class
   and the early entry list, and feeds the selection check in scripts/dect.py. CBB (declares, withdraws by the NCAA date, Mar 15 to May 28) is retest `cbb_declare_tracker`.
 
+## Known plans in the football models (Dec 21; scripts/research/audit_dec21/football/, `prereg.md` first)
+
+- One reader of what a CFB player has said: the declare ledger (`static/data/cfb-declare.json`, P / D / R), and the portal tracker
+  (`data/cfb_portal_track.json`, open or done) for underclassmen, whom the declare file does not list. Bowl opt-outs
+  (`leaveStatus`, `sitChance` in scripts/cfb_bowl_out.mjs), next season's rosters (`knownOdds` in scripts/cfb_transfer.mjs) and the
+  locks in fetch_cfb.mjs all go through it. A portal entrant takes the record of past entrants (`data/cfb_portal_stay.json`: 4.9%
+  back, 82.3% landed elsewhere), never the fitted Transfer%, and a player the injury report has out is not charged a second time as an opt-out.
+  Rates by known status failed as a refit on 183 bowls (t -.85, retest `cfb_bowl_known_entrants`).
+- A betting line's side is read by ESPN's home flag when the abbreviation does not match (`marketHome`; Air Force is AFA there).
+- The CFP bracket sim and the CFP game cards charge the same injuries (`model.resim`). NFL playoff sims rate a club by round
+  (`season_views` RP) with the injury carry, and playoff weeks read the injury report (the REG filter had dropped them).
+- Headlines: missed practice is Questionable, never Out, and rested, benched or "won't start" is Out for this week alone
+  (`sits()` in scripts/rotowire.py, read by every sport on that feed; `--test` in the build gate).
+- NFL last week: a club whose seed is fixed (`last_week_flags`, tiebreakers played out) has its usual quarterback at `pStart` of
+  `data/nfl_last_week.json` until a report says otherwise (6 of 22 started; distance to the close -2.25 on 17 games, t -7.57).
+  Points past the quarterback missed Holm (t -2.08) and `b` stays empty (retest `nfl_last_week_stakes`); keeping that week out of the
+  ratings failed (`nfl_locked_ratings`). Refit pStart by hand each January: `nfl_locked_qb.py`.
+
 ## FV audit (Dec 7; scripts/research/fv_audit_dec07/README.md)
 
 - Hockey draft model reads birth month (`bm`, -1 January to +1 December; t 3.19) and stages 2 and 4 a season in a league under

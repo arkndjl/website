@@ -843,7 +843,7 @@
    "ar": "value",
    "kind": "retest",
    "how": "hand",
-   "due": "2026-12-15",
+   "due": "2027-02-15",
    "est": 1,
    "ready": {
     "file": "data/nil_deals.json",
@@ -5917,6 +5917,56 @@
    "trigger": "2026-27 finished",
    "gate": "next-season WAR a 60 error, one season out with 2026-27 as an outcome, t <= -2 and 2026-27 alone the same sign",
    "run_hint": "python3 scripts/research/audit_dec21/hockey/pwar.py (P2)"
+  },
+  {
+   "key": "cfb_bowl_known_entrants",
+   "t": "CFB bowls: a regular already in the portal or declared sits at his own rate",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026, rates by known status with the points a missing share is worth refit, 183 bowls 2021-25 walked forward: error against the result -0.26 a game (t -0.85), log loss t -0.80, tune t 0.35. The shipped rates with a known entrant read as a transfer were no worse (t -1.59) and are what the board runs. Known entrants sat 85.7% of the time (140 players) against the .52 used, and the 2025 bowls had 3 of them, so 2026, with entries from November, is the season that can answer",
+   "after": "cfb:champ:2027",
+   "lag": 14,
+   "trigger": "the 2026 bowls played, with the declare ledger's dates for who was known before each",
+   "gate": "scripts/research/audit_dec21/football/prereg.md test A with 2026 as a held season: t <= -2 on the error, the same sign on tune",
+   "run_hint": "python3 scripts/research/audit_dec21/football/cfb_bowl_portal.py"
+  },
+  {
+   "key": "nfl_last_week_stakes",
+   "t": "NFL last week: points off a club whose seed is fixed or whose season is over, past its quarterback",
+   "sp": [
+    "NFL"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026, both terms together on 80 games 2021-25: distance to the close -0.47 a game (t -2.08, p .041), result t -1.76, tune t -2.40. It missed Holm over its family of two (.025). The fixed seed alone read t -2.69 (about 5.6 points), the season over added nothing (t -0.29). The points stay off the board; the usual quarterback's chance to start (.29) passed on its own test and is on it",
+   "after": "nfl:champ:2027",
+   "lag": 7,
+   "trigger": "the last week of 2026",
+   "gate": "the fixed seed alone, held 2021-26 walked forward: t <= -2 on the distance to the close, the 2026 games on the same side, the result no worse",
+   "run_hint": "python3 scripts/research/audit_dec21/football/nfl_last_week.py, then b.lock in data/nfl_last_week.json"
+  },
+  {
+   "key": "nfl_locked_ratings",
+   "t": "NFL playoffs: a resting club's last week kept out of its ratings",
+   "sp": [
+    "NFL"
+   ],
+   "ar": "games",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026, 48 playoff games 2015-25 with a club whose seed was fixed before the last week: distance to the close -0.16 a game (t -0.87), result +0.11 (t 0.53)",
+   "after": "nfl:champ:2028",
+   "est": 1,
+   "due": "2028-02-20",
+   "lag": 7,
+   "trigger": "two more postseasons (about ten more games)",
+   "gate": "scripts/research/audit_dec21/football/prereg.md test D",
+   "run_hint": "python3 scripts/research/audit_dec21/football/nfl_locked_qb.py"
   }
  ]
 }

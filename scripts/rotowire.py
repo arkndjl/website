@@ -155,10 +155,43 @@ def refresh(sport):
         print(f'rotowire {sport}: refresh failed: {e}')
 
 
+DAY = r"(sunday|monday|tuesday|wednesday|thursday|friday|saturday|week \d+|regular-season finale)"
+SAT_PRACTICE = re.compile(r"\b(sit(s|ting)?|held) out\b[^,;.]*\b(practice|walk-?through|drills)|(?<!ole )\bmiss(es|ed|ing)? [^,;.]*\b(practice|walk-?through)")
+
+
+RESTED = re.compile(r"\brest(ing|ed)?\b(?! of)", re.I)
+
+
+def sits(t):
+    """The ways a headline says he sits that the lists below miss (t: lower case): a missed practice alone reads
+    Questionable, as a limited one does ("Sits out practice Wednesday" read Out until Dec 21 2026); a rested or benched
+    starter, "won't suit up" and "to sit Sunday" read Out; None = none of these."""
+    if SAT_PRACTICE.search(t):
+        return None if re.search(r"miss (time|game|week)|\bruled out|\bto miss|\bwill miss", t) else 'Questionable'
+    if re.search(r"\bnot (yet )?(be(ing)? )?(shut|rest|bench)|\bpractice", t):
+        return None
+    if re.search(r"\b(shut(ting)? (him |it |things )?down for (the )?(season|year)|(won't|will not) return this (season|year))\b", t):
+        return 'Out (season)'
+    if re.search(r"\b(unlikely|not likely) to suit up|\b(might|may) not suit up", t):
+        return 'Doubtful'
+    if re.search(r"\b(won't|will not|not expected to|unable to|doesn't|not in line to) suit up", t):
+        return 'Out'
+    if re.search(r"\b(may|might|could|if)\b|\bstart(s|ed)? (but|before)", t):
+        return None
+    if re.search(r"\bafter (being rested|resting|sitting)\b|\b(will|to) play\b", t):     # rested last time, or plays the next game first
+        return None
+    if re.search(rf"\b(resting|(will|to|expected to|likely to|set to|slated to|planning to) (be rested|rest)|being rested)\b( (for |in |on |the )*{DAY}| (vs\.?|versus|against)\b|$)", t) \
+            or re.search(rf"\b(to|will|likely) sit (for |in |on |the |out )*({DAY}|vs\.?|versus|against)|\bsitting (for |in )*{DAY}|\bbenched (for|in) week", t):
+        return 'Out'
+    return None
+
+
 def status_of(text):
     """A status from a headline or a news sentence (the NFL build's reader, scripts/nfl_games.py status_of): Out (season),
     Doubtful, Out, Questionable, Probable, Active; None = not availability news. The most serious reading wins."""
     t = (text or '').lower()
+    if sits(t):
+        return sits(t)
     if re.search(r"season-ending|out for (the )?(rest of the |remainder of the )?(season|year)|(rest|remainder) of the (season|year)|miss the (rest|remainder)|torn acl|achilles|placed on (injured reserve|ir)\b|lands on ir|to ir\b|career-ending", t):
         return 'Out (season)'
     if re.search(r"doubtful|unlikely to play", t):
@@ -172,6 +205,29 @@ def status_of(text):
     if re.search(r"\bcleared|will play|good to go|returns? to (action|the lineup)|back in the lineup|set to return|will return|will start|making his return|off (the )?injury report|activated|(that|now) he's healthy|(is|fully|now) healthy\b(?! scratch)|back to full health|\bin the lineup|\bwill dress|available", t):
         return 'Active'
     return None
+
+
+QB_SITS = re.compile(r"\b(won't|will not|not expected to|not) (start|starting)\b", re.I)
+
+
+def _test():
+    for want, heads in {
+            'Out': ['Resting Week 18', 'Expected to rest Sunday', "Won't suit up", "Won't suit up vs. Saints", 'Being rested Sunday', 'Resting against Hawks',
+                    'Slated to sit Sunday', 'Likely to sit Sunday per GM', 'Benched for Week 6', 'Will rest Saturday', 'Will sit out Sunday', 'Sitting out Saturday',
+                    'Resting versus Clippers', 'Will sit out Saturday with rib injury'],
+            'Out (season)': ['Shut down for season', "Won't return this season"],
+            'Doubtful': ['Unlikely to suit up Sunday'],
+            'Questionable': ['Sits out practice Wednesday', "Sitting out Friday's practice", 'Held out of practice Thursday', 'Limited in practice'],
+            'Active': ['Will start Sunday', 'Cleared to suit up Monday', 'Will play Saturday'],
+            None: ['Might rest Saturday', 'Not yet shut down for season', 'Resting comfortably after surgery', 'Will suit up Saturday', 'Rest of the way']}.items():
+        for h in heads:
+            assert status_of(h) == want, (h, status_of(h), want)
+    assert status_of('Sits out practice, set to miss time') == 'Out'
+    assert sits('was close to returning against ole miss and is slated to return to practice this week') is None
+    assert sits('is back available for sunday after being rested for thursday') is None
+    assert status_of('Will play Saturday, expected to sit Sunday') == 'Active'
+    assert QB_SITS.search("Won't start in Week 18") and QB_SITS.search('Not starting Saturday') and not QB_SITS.search('Will start Sunday')
+    print('rotowire status tests ok')
 
 
 def item_status(it):
@@ -213,4 +269,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    _test() if '--test' in sys.argv else main()
