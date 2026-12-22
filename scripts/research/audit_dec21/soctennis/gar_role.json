@@ -1,0 +1,44 @@
+{
+ "seasons": [
+  2015,
+  2026
+ ],
+ "shrink": 300,
+ "lambda": 0.1,
+ "feats": [
+  "onf",
+  "ona",
+  "rel",
+  "npxg",
+  "bup",
+  "gk",
+  "orp",
+  "drp"
+ ],
+ "base": {
+  "mse": 0.15612,
+  "r2": 0.6879,
+  "teamSeasons": 1070
+ },
+ "mpa": {
+  "mse": 0.15252,
+  "r2": 0.6951,
+  "teamSeasons": 1070,
+  "w": 0.0609,
+  "dMse": -0.0036,
+  "seasonsBetter": 10,
+  "seasonsScored": 11,
+  "tBySeason": -2.32
+ },
+ "st": {
+  "mse": 0.15312,
+  "r2": 0.694,
+  "teamSeasons": 1070,
+  "w": 0.0554,
+  "dMse": -0.003,
+  "seasonsBetter": 9,
+  "seasonsScored": 11,
+  "tBySeason": -2.16
+ },
+ "fitR2Held": 0.686
+}
