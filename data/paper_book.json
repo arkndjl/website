@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-20T01:03:56Z",
+ "asof": "2026-12-22T03:07:18Z",
  "registered": "2026-10-28T15:35:00Z",
  "source": "picks",
  "bankroll": {
@@ -7,7 +7,7 @@
   "now": 83.46,
   "peak": 117.38,
   "drawdown": 0.289,
-  "open": 0,
+  "open": 0.25,
   "path": [
    102.6,
    102.34,
@@ -412,7 +412,7 @@
   ]
  },
  "record": {
-  "n": 465,
+  "n": 466,
   "clvN": 465,
   "clvRet": -0.0082,
   "clvT": -1.73,
@@ -596,7 +596,7 @@
    "label": "CBB total",
    "sport": "cbb",
    "mk": "total",
-   "n": 104,
+   "n": 105,
    "clvN": 104,
    "clvRet": -0.0241,
    "clvT": -2.43,
@@ -718,7 +718,29 @@
    "yield": 0.3882
   }
  ],
- "open": [],
+ "open": [
+  {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401919814",
+   "k": "2026-12-22T23:00:00Z",
+   "slate": "cbb:2026-12-22",
+   "h": "San Diego State",
+   "a": "Long Island University",
+   "mk": "total",
+   "side": "over",
+   "line": 133.5,
+   "price": -270.0,
+   "bet": "over 133.5 -270",
+   "placed": "2026-12-22T03:01:49Z",
+   "stake": 0.25,
+   "edge": 12.5,
+   "ev": 0.0069,
+   "event": null,
+   "pass": false,
+   "close": 133.5
+  }
+ ],
  "recent": [
   {
    "rule": "cbb-total",
@@ -18471,7 +18493,28 @@
    "res": "l",
    "ret": -1.0,
    "profit": -0.5
+  },
+  {
+   "rule": "cbb-total",
+   "sport": "cbb",
+   "id": "401919814",
+   "k": "2026-12-22T23:00:00Z",
+   "slate": "cbb:2026-12-22",
+   "h": "San Diego State",
+   "a": "Long Island University",
+   "mk": "total",
+   "side": "over",
+   "line": 133.5,
+   "price": -270.0,
+   "bet": "over 133.5 -270",
+   "placed": "2026-12-22T03:01:49Z",
+   "stake": 0.25,
+   "edge": 12.5,
+   "ev": 0.0069,
+   "event": null,
+   "pass": false,
+   "close": 133.5
   }
  ],
- "checked": "2026-12-21T15:28:10Z"
+ "checked": "2026-12-22T03:07:18Z"
 }

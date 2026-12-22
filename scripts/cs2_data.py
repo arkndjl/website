@@ -36,7 +36,7 @@ VRS = CACHE / "vrs"
 VRS_GIT = "https://github.com/ValveSoftware/counter-strike_regional_standings"
 OUT = ROOT / "scripts" / "data" / "cs2_history.json.gz"
 LP_RES = ROOT / "scripts" / "data" / "cs2_lp_results.json.gz"
-UA = "arkndjl.net-arkboard/1.0 (https://arkndjl.net; arkndjl@gmail.com)"
+UA = "arkndjl.net-arkboard/1.0 (https://arkndjl.net; https://arkndjl.net)"
 LP_API = "https://liquipedia.net/counterstrike/api.php?action=parse&page=Liquipedia:Matches&format=json&prop=text"
 
 # Liquipedia's short names that differ from Valve's (after key()); extend when a ticker team fails to join

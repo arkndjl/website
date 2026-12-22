@@ -5,10 +5,10 @@
 "watching":3,
 "done":2,
 "part shipped":6,
-"failed":9,
+"failed":10,
 "shipped":13,
 "due":3,
-"waiting":327
+"waiting":326
 },
 "next":[
 "understat_return",
@@ -965,7 +965,13 @@
 "gate":"soccer_players.py --fit with the rate in FEATS as a rate that is not shrunk again; then soccer_fm_gar.py --fit on the new GAR, and p/90, xMV, the game model's injury term, soccer OVR and the prospect outcome each through its own gate; ships only as the whole chain",
 "due":"2027-01-20",
 "est":0,
-"state":"waiting"
+"result":{
+"d":"2026-12-22",
+"v":"f",
+"e":"Run as the whole chain in two arms (scripts/research/soccer_gar_chain_dec22). GAR itself got better, next season's club goal difference R2 .629 to .651, but p/90 refit on it read next season's ARKSV a 90 worse in all 10 seasons (weighted error .003460 to .003479, t 7.10), and the 1Y projection ranked players less well (rank correlation .694 to .672). Gate 2 failed, so GAR stays as it is and the stand-in, OVR, injury, xMV, breakout and award gates were not scored",
+"tt":7.1
+},
+"state":"failed"
 },
 {
 "key":"cfb_cast_wr_rb",
