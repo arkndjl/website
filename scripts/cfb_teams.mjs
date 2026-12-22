@@ -1236,7 +1236,7 @@ const REPEAT_LN = [0.25, 0.18], REPEAT_ROUNDS = 3;
 // team spent there last offseason, free agents from other clubs and picks of rounds 1-3 a starting spot (scripts/nfl_invest.py ->
 // data/nfl_invest.json; t -.17, fitted .31; scripts/research/need_invest_dec21). Retests nfl_mock_qb_first_pick, nfl_mock_need_invest.
 // rbSet: a back in round 1 is marked down for a team whose lead back is already top paid or a high pick on his rookie deal (raw need
-// RB_LEAD or less): 1 of the 18 since 2013, 4.7 expected (nothing past round 1, t -2.29 over rounds 1-3; scripts/research/rb_room_dec21,
+// RB_LEAD or less), Noah's call too: 1 of the 18 since 2013, 4.7 expected (nothing past round 1, t -2.29 over rounds 1-3; scripts/research/rb_room_dec21,
 // sized at the fit beside the live utility). Retest nfl_mock_rb_room.
 export const CALLS = { qbFirst: 0.2, invest: 0.3, rbSet: 0.3 };
 const RB_LEAD = 0.3;

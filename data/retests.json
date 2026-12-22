@@ -5868,6 +5868,23 @@
    "run_hint": "python3 scripts/draft_backtest.py && python3 scripts/research/need_invest_dec21/test.py && python3 scripts/research/need_invest_dec21/confirm.py"
   },
   {
+   "key": "nfl_mock_rb_room",
+   "t": "NFL mock: a running back in round 1 for a team that already has its lead back",
+   "sp": [
+    "NFL",
+    "CFB"
+   ],
+   "ar": "draft",
+   "kind": "retest",
+   "how": "hand",
+   "after": "nfl:draft:2027",
+   "lag": 21,
+   "was": "Dec 21 2026 (the Jets, Hall and Baugh): position of 1,421 picks of rounds 1-3 2013-26, leave one draft out. A lead back at .7 quality or more t -2.29 (0 of 14 drafts), a filled room t -1.40, the second back's quality t -.20, filled RB / TE / C rooms t -.97. In round 1 alone 1 of 18 backs went to a team with such a lead back against 4.7 expected (z -2.0). It is in the mock all the same on Noah's call (CALLS.rbSet .3 in scripts/cfb_teams.mjs, round 1 only), so this retest decides whether it stays",
+   "trigger": "the 2027 draft",
+   "gate": "scripts/research/rb_room_dec21/prereg.md: t by draft >= 2 after Holm over the four with a negative sign, or, for round 1 alone, backs at such teams still under the share at z <= -2 with 2027 in",
+   "run_hint": "python3 scripts/draft_backtest.py && python3 scripts/research/rb_room_dec21/test.py"
+  },
+  {
    "key": "soccer_gar_role_chain",
    "t": "Soccer GAR: ship the minutes-an-appearance rate through every model that reads GAR",
    "sp": [
