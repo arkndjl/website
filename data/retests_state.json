@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-21",
-"n":363,
+"n":364,
 "count":{
 "watching":3,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":10,
 "shipped":13,
 "due":3,
-"waiting":326
+"waiting":327
 },
 "next":[
 "understat_return",
@@ -279,6 +279,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -296,6 +297,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -400,6 +402,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -2877,6 +2880,23 @@
 "was":"Dec 18 2026 (Bengal's point), real round 1 picks on PFF fall, winter, final and DraftTek final boards 2020-26 (707 picks), each term added to the live QB premium and fit leaving one draft out: a flat QB shift t -5.53 (worse on all four sets), QB x need with no decay t -3.84 (worse on all four), QB at the top for every team, need or not, t 1.58 (better on all four, short of 2 and of Holm 2.13). Nothing ships",
 "trigger":"the 2027 draft added to the four board sets",
 "gate":"scripts/research/qb_higher_dec18/prereg.md: pick-pooled held-out t >= 2 after Holm over the three terms, better on three of four sets, no set worse past t -1",
+"due":"2027-05-22",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"nfl_mock_rb_room",
+"t":"NFL mock: a running back in round 1 for a team that already has its lead back",
+"sp":[
+"NFL",
+"CFB"
+],
+"ar":"draft",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026 (the Jets, Hall and Baugh): position of 1,421 picks of rounds 1-3 2013-26, leave one draft out. A lead back at .7 quality or more t -2.29 (0 of 14 drafts), a filled room t -1.40, the second back's quality t -.20, filled RB / TE / C rooms t -.97. In round 1 alone 1 of 18 backs went to a team with such a lead back against 4.7 expected (z -2.0). It is in the mock all the same on Noah's call (CALLS.rbSet .3 in scripts/cfb_teams.mjs, round 1 only), so this retest decides whether it stays",
+"trigger":"the 2027 draft",
+"gate":"scripts/research/rb_room_dec21/prereg.md: t by draft >= 2 after Holm over the four with a negative sign, or, for round 1 alone, backs at such teams still under the share at z <= -2 with 2027 in",
 "due":"2027-05-22",
 "est":0,
 "state":"waiting"
