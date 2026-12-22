@@ -1,9 +1,9 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-22T01:18:25Z",
+ "asof": "2026-12-22T01:19:31Z",
  "recenter": {
-  "2026-12-21": 0.89
+  "2026-12-21": 0.88
  },
  "monitor": {
   "clocks": {
@@ -352,14 +352,30 @@
   }
  },
  "model": {
-  "asof": "2026-12-21T20:27:53Z",
-  "ageH": 4.8,
+  "asof": "2026-12-22T01:14:47Z",
+  "ageH": 0.1,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
+  {
+   "id": "401910169",
+   "sport": "nba",
+   "kick": "2026-12-23T00:00:00Z",
+   "home": "WSH",
+   "away": "TOR",
+   "mk": "spread",
+   "side": "away",
+   "line": 1.5,
+   "price": -137.0,
+   "edge": 1.4,
+   "x": 4.0,
+   "why": "edge under 4 (line: <4)",
+   "m": 0.1,
+   "tm": 223.2
+  },
   {
    "id": "401910168",
    "sport": "nba",
@@ -370,11 +386,11 @@
    "side": "over",
    "line": 230.5,
    "price": -112.0,
-   "edge": 3.1,
+   "edge": 1.8,
    "x": 6.5,
    "why": "edge under 6.5 (side: over)",
-   "m": -8.2,
-   "tm": 233.6
+   "m": -9.7,
+   "tm": 232.3
   },
   {
    "id": "401910167",
@@ -386,11 +402,11 @@
    "side": "under",
    "line": 231.5,
    "price": -112.0,
-   "edge": 1.8,
+   "edge": 1.3,
    "x": 6.5,
    "why": "edge under 6.5 (total: mid)",
-   "m": 8.8,
-   "tm": 229.7
+   "m": 9.9,
+   "tm": 230.2
   }
  ],
  "games": {
@@ -399,7 +415,7 @@
    "side": "under",
    "line": 231.5,
    "price": -112.0,
-   "edge": 1.8,
+   "edge": 1.3,
    "ev": null,
    "units": 0.0,
    "home": "LAL",
@@ -411,11 +427,23 @@
    "side": "over",
    "line": 230.5,
    "price": -112.0,
-   "edge": 3.1,
+   "edge": 1.8,
    "ev": null,
    "units": 0.0,
    "home": "LAC",
    "away": "DEN",
+   "state": "under"
+  },
+  "401910169": {
+   "mk": "spread",
+   "side": "away",
+   "line": 1.5,
+   "price": -137.0,
+   "edge": 1.4,
+   "ev": null,
+   "units": 0.0,
+   "home": "WSH",
+   "away": "TOR",
    "state": "under"
   }
  },
@@ -471,7 +499,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 8957,
+  "snapshots": 8961,
   "buckets": [
    {
     "when": "24h+",
@@ -493,9 +521,9 @@
    },
    {
     "when": "1-6h",
-    "clvN": 663,
+    "clvN": 664,
     "clvRet": -0.0373,
-    "clvT": -9.78,
+    "clvT": -9.8,
     "clv": 0.15,
     "beat": 0.255,
     "still": 0.569
@@ -7146,7 +7174,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-22T01:18:25Z",
+ "checked": "2026-12-22T01:19:31Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

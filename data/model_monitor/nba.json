@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-21T20:30:53Z",
+ "asof": "2026-12-22T01:18:48Z",
  "sport": "nba",
  "season": 2027,
  "loss": "abs margin error",
@@ -7,8 +7,8 @@
  "logged": 453,
  "expectFrom": "walk-forward 2022-2026, same calendar month, lined games",
  "model": 10.9562,
- "expected": 10.2823,
- "z": -0.083,
+ "expected": 10.2537,
+ "z": -0.086,
  "line": 10.698,
  "lineN": 425,
  "modelAtLine": 10.9562,
@@ -17,31 +17,31 @@
    "month": "oct",
    "n": 84,
    "model": 12.0393,
-   "expected": 10.3638
+   "expected": 10.4244
   },
   {
    "month": "nov",
    "n": 212,
    "model": 10.8392,
-   "expected": 10.078
+   "expected": 10.0141
   },
   {
    "month": "dec",
    "n": 129,
    "model": 10.4434,
-   "expected": 10.5648
+   "expected": 10.5364
   }
  ],
  "test": {
   "n": 425,
   "window": 300,
-  "mean": -0.0401,
-  "t": -0.65,
-  "p": 0.2602,
+  "mean": -0.0463,
+  "t": -0.75,
+  "p": 0.2297,
   "days": 43,
   "sd": 1.0,
   "cusum": 0.0,
-  "cusumMax": 11.02,
+  "cusumMax": 10.8,
   "h": 10.0,
   "stop": false,
   "why": ""
