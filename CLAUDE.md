@@ -543,7 +543,7 @@
 - A season opens on its opening rosters alone (`OPEN_MIN` in nba_games.py): the history had kept every departed player on his
   old team (55 a team on opening night 2025-26), so the play chances were measured on men who were gone. `--test` guards it.
   After any change to who is on a roster refit `nba_play.py --fit`, then `nba_games.py --fit --keep-params`, `games_wf/nba_wf.py`,
-  `games_picks.py --fit` and `--rules`, `units.py --fit`, `cover.py --fit`.
+  `games_picks.py --fit` and `--rules`, `units.py --fit`, `cover.py --fit`, `nba_players.py --fit`.
 - `mv` (`scripts/nba_mktval.py`): a state-space filter over teams and players on earlier closes and results, beside the
   market rating (held margin MAE 10.702 to 10.676, t -2.54; `scripts/research/audit_dec21/hoops/`, `prereg.md`). It needs numpy, loaded only by
   a walk that passes `mv`. The team side of a margin is `Model.parts()`, the one list the ranking, the season sims, the lottery and
