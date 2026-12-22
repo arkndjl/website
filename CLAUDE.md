@@ -759,6 +759,11 @@
   the team just paid for 116 to 97 of 200 (80 by the mix; the Titans' corner 18 to 16 of 40). A filled room past the need score failed (t 1.33;
   3.87 on winter boards, then 0 of 8 on unused drafts) and stays out. Retests `nfl_mock_qb_first_pick`, `nfl_mock_need_invest` decide after the
   2027 draft whether the two stay. `K.clogit` halves a step that overshoots.
+- A back for a team that has its back (Dec 21, Noah on the Jets taking Jadan Baugh behind Breece Hall; `scripts/research/rb_room_dec21/`, `prereg.md`
+  first): four terms failed over rounds 1-3 of 2013-26 (a lead back paid or drafted high t -2.29, a filled room -1.40, the second back -.20, RB / TE / C
+  together -.97), and in round 1 alone 1 of 18 backs went to such a team against 4.7 expected (z -2.0). In on Noah's call: `CALLS.rbSet` .3 in round 1
+  when the RB room's raw need is `RB_LEAD` .3 or less (pred full, blend half, conviction none; `mock_check.mjs`: 1 of 40 backs to 0). Re-signed veterans stay
+  out of `invest` (t -2.37, no size; `own.py`). The Room line lists the second back; the need still reads the starter. Retest `nfl_mock_rb_room`.
 - QBs higher (Dec 18, Bengal's point; `scripts/research/qb_higher_dec18/`, `prereg.md` first): past the shipped QB premium, a flat QB shift
   (t -5.53) and QB x need with no decay (-3.84) lost held out on round 1 of the four board sets; QB at the top for every team, need or
   not, gained on all four but read t 1.58, short of 2 (retest `nfl_mock_qb_higher`). Nothing ships.

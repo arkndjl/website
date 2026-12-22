@@ -1027,7 +1027,7 @@ export async function fetchNflNeeds(orderTeams, season = SEASON) {
     needs[abbr] = Object.entries(NFL_STARTERS).map(([g, n]) => {
       const top = (room[g] || []).sort((a, b) => b.q - a.q).slice(0, n);
       const qual = top.reduce((s, p) => s + p.q, 0) / n;
-      return { group: g, label: g, score: Math.round(100 * (1 - qual)) / 100, room: top.map(p => `${p.name} (${p.why})`) };
+      return { group: g, label: g, score: Math.round(100 * (1 - qual)) / 100, room: (g === 'RB' ? room[g] || [] : top).slice(0, g === 'RB' ? 2 : n).map(p => `${p.name} (${p.why})`) };   // the second back too: he plays, though the need is the starter's
     }).sort((a, b) => b.score - a.score);
     // kicker: a need (1) when the starter is 35+ or under 80% on 15+ field goals (this season, else last), else 0
     // (scripts/draft_replay7.py: such teams drafted a kicker 10% of the time, the rest 4%); a team with none needs one
@@ -1235,7 +1235,11 @@ const REPEAT_LN = [0.25, 0.18], REPEAT_ROUNDS = 3;
 // scripts/research/qb_first_pick_dec21, fitted .24 to .62 over the four board sets, set at .2 where 40 simulated orders take him first 32 of 35 times). invest: a position is marked down by what the
 // team spent there last offseason, free agents from other clubs and picks of rounds 1-3 a starting spot (scripts/nfl_invest.py ->
 // data/nfl_invest.json; t -.17, fitted .31; scripts/research/need_invest_dec21). Retests nfl_mock_qb_first_pick, nfl_mock_need_invest.
-export const CALLS = { qbFirst: 0.2, invest: 0.3 };
+// rbSet: a back in round 1 is marked down for a team whose lead back is already top paid or a high pick on his rookie deal (raw need
+// RB_LEAD or less), Noah's call too: 1 of the 18 since 2013, 4.7 expected (nothing past round 1, t -2.29 over rounds 1-3; scripts/research/rb_room_dec21,
+// sized at the fit beside the live utility). Retest nfl_mock_rb_room.
+export const CALLS = { qbFirst: 0.2, invest: 0.3, rbSet: 0.3 };
+const RB_LEAD = 0.3;
 const INVEST_ROUNDS = 3;
 const INVEST = (() => { try { return JSON.parse(fs.readFileSync(new URL('../data/nfl_invest.json', import.meta.url))); } catch { return null; } })();
 const LINE_GROUP = { OT: 'OL', G: 'OL', C: 'OL', OL: 'OL' };
@@ -1742,7 +1746,7 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
   }
   const needOf = team => {
     if (teamNeed[team]) return teamNeed[team];
-    const tn = Object.fromEntries((tank.needs?.[team] || []).map(n => [n.group, { score: Math.min(1, n.score), room: n.room || [] }]));
+    const tn = Object.fromEntries((tank.needs?.[team] || []).map(n => [n.group, { score: Math.min(1, n.score), raw: n.raw, room: n.room || [] }]));
     if (tn.OL && !tn.OT) for (const k of ['OT', 'G', 'C']) tn[k] = { ...tn.OL };   // needs pulled before the line was split
     delete tn.OL;
     return teamNeed[team] = tn;
@@ -1767,6 +1771,7 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
   };
   const half = conv ? 0 : mode === 'blend' ? 0.5 : 1, spentOn = INVEST && INVEST.draft === P.draftYear ? INVEST.teams : {};
   const investOf = (team, round, nk) => round <= INVEST_ROUNDS ? CALLS.invest * half * (spentOn[team]?.[nk]?.v || 0) : 0;
+  const rbSet = (team, round, nk) => round === 1 && nk === 'RB' && (needOf(team).RB?.raw ?? 1) <= RB_LEAD ? CALLS.rbSet * half : 0;
   // the team's own first-round picks around this one: + with another still to come, - once one went to another position. A pick it
   // moved up to was bought for its player and never one of several it held, and a pick it does not own yet counts as neither
   const qbFirst = (team, round, pick) => {
@@ -1791,7 +1796,7 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     const wantsQb = pos === 'QB' && !dup && (tn.QB?.score ?? 0) >= NEED_MIN, top = wantsQb ? qbPrem(pick) : 0;   // QB premium at the top (QB_TOP)
     // about the pick, not the player, so the trades read him without either (slotV): the reach, and which of its firsts it is
     const reach = reachOf(p, pick, wantsQb) - (wantsQb ? qbFirst(team, round, pick) : 0);
-    return { reach, v: -Math.log(p._x) + need + top - dup - run - qbBlock - (moved ? MOVE_LN : 0) - repeatOf(team, round, nk) - investOf(team, round, nk) + MEET_LN[meetOf(team, p)] - reach };
+    return { reach, v: -Math.log(p._x) + need + top - dup - run - qbBlock - (moved ? MOVE_LN : 0) - repeatOf(team, round, nk) - investOf(team, round, nk) - rbSet(team, round, nk) + MEET_LN[meetOf(team, p)] - reach };
   };
   // a player's best fit for a team (over his position, a projected move and, for a lineman, the OL rooms)
   const fitFor = (team, round, p, pick = null) => {
