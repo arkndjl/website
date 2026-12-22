@@ -39,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cs2_bo3  # noqa: E402
 from cs2_data import key  # noqa: E402
 import cs2_pstats as PS  # noqa: E402
+import cs2_sig  # noqa: E402
 import names  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,6 +49,7 @@ FEES = ROOT / "data" / "cs2_fees.json"
 STATS = ["k", "d", "a", "adr", "kast", "fk", "fd", "tk", "td", "mk", "cl", "hs", "gd"]  # Nov 3: hs (t -10.4), damage taken (t -6.8)
 TIER = {"s": 1, "a": 2, "b": 3, "c": 4, "d": 5}
 T1_MAPS = 20
+LOCK = "2026-11-10"   # the last day a fit may read an outcome on: Nov 11 2026 on is the lockbox year
 PRO_MIN_R, PRO_MAX = 300, 800   # prospect pool: rounds in the last year (Nov 23 2026, was 1,000), list cap (was 200)
 
 
@@ -126,6 +128,9 @@ class Maps:
             self.five[gi, s, cnt[gi, s]] = i
             cnt[gi, s] += 1
         self.gd = np.array([ordd(g[1]) for g in games])
+        self.gR = np.array([g[4] + g[5] for g in games], dtype=float)
+        self.gs = np.argsort(self.gd, kind="stable")
+        self.gs_d = self.gd[self.gs]
         print(f"maps {len(games)}, player-maps {len(G)}, players {len(self.pids)}", file=sys.stderr)
 
 
@@ -160,25 +165,33 @@ def contributions(M, beta, mline, pm=0.0, y=None):
 def ratings(M, c, T, p):
     """Ratings at day T (ordinal) from player-maps before T: decay half-life p['h'] days, shrink p['k'] rounds toward
     the prior, opponents' mean rating credited x p['opp'] (iterated). -> (theta per player, rounds weight)."""
-    m = M.d < T
-    w = M.R * np.exp(-(T - M.d) * math.log(2) / p["h"]) * m
     n = len(M.pids)
+    ng = int(np.searchsorted(M.gs_d, T))          # maps before T (M.gs: maps in date order)
+    gi = M.gs[:ng]
+    five = M.p[M.five[gi]]                        # (maps, side, 5) player indices
+    wg = M.gR[gi] * np.exp(-(T - M.gd[gi]) * math.log(2) / p["h"])   # one weight a map: rounds x decay
+    fl = five.ravel()
+    per = np.repeat(wg, 10)
+    wsum = np.bincount(fl, per, n)
     theta = np.zeros(n)
-    wsum = np.bincount(M.p, w, n)
     prior = p.get("prior", 0.0)
     # tier lift (Nov 3): + ssg x share of the last year's rounds at S/A-tier events. Low-tier pools connect to the top
     # through few maps, so opponent credit alone left their ratings high (S/A-exposed fives beat the rating prediction
     # by .037 round share per unit of share gap, t 13.7)
-    lift = p.get("ssg", 0.0) * sa_share(M, T) if p.get("ssg") else 0.0
-    for _ in range(int(p.get("it", 6))):   # opponent passes (32 since Nov 30 2026, scripts/research/rwa_ark_nov30/cross_cs2.py)
-        th_row = (theta + lift)[M.p]
-        opp = th_row[M.five[M.g, 1 - M.side]].mean(1)
-        adj = c + p["opp"] * opp
+    lift = p.get("ssg", 0.0) * sa_share(M, T) if p.get("ssg") else np.zeros(n)
+    own = np.bincount(fl, per * c[M.five[gi]].ravel(), n)     # the box line's part, the same on every pass
+    slift = lift[five].sum(2)
+    tp = p.get("tp")
+    # opponent passes (32 since Nov 30 2026, scripts/research/rwa_ark_nov30/cross_cs2.py). Sums by side of a map in place
+    # of a mean by player line: the same numbers, about ten times faster (Dec 21 2026, checked in --test)
+    for _ in range(int(p.get("it", 6))):
+        s5 = theta[five].sum(2)
+        opp = np.bincount(fl, np.repeat((wg[:, None] * (s5 + slift)[:, ::-1]).ravel(), 5), n) / 5
         pri = prior
-        if p.get("tp"):  # shrink toward the teammates' mean (rounds-weighted over the player's maps), not toward 0
-            mate = (theta[M.p][M.five[M.g, M.side]].sum(1) - theta[M.p]) / 4
-            pri = prior + p["tp"] * np.bincount(M.p, w * mate, n) / np.maximum(wsum, 1e-9)
-        theta = (np.bincount(M.p, w * adj, n) + p["k"] * pri) / (wsum + p["k"])
+        if tp:  # shrink toward the teammates' mean (rounds-weighted over the player's maps), not toward 0
+            mate = (np.bincount(fl, np.repeat((wg[:, None] * s5).ravel(), 5), n) - wsum * theta) / 4
+            pri = prior + tp * mate / np.maximum(wsum, 1e-9)
+        theta = (own + p["opp"] * opp + p["k"] * pri) / (wsum + p["k"])
     return theta + lift, wsum
 
 
@@ -296,7 +309,7 @@ def map_sq(M, c, p, months):
 
 def fit():
     M = Maps()
-    last = dt.date.fromordinal(int(M.gd.max()))
+    last = min(dt.date.fromordinal(int(M.gd.max())), dt.date.fromisoformat(LOCK))
     tune_g = (M.gd < ordd(TUNE[1]))
     beta, ml, r2 = stat_weights(M, tune_g)
     cs = {pm: contributions(M, beta, ml, pm) for pm in (0.0, 0.25, 0.5, 1.0)}
@@ -369,12 +382,16 @@ def fit():
     out["mapOffsets"] = map_offset_score(M, c, best, tm, hm)
     print("map offsets", out["mapOffsets"], file=sys.stderr)
     pdir = load_pdir()
+    out["mapOffsets"]["on"] = on = cs2_sig.on(rp=best)
     out["prospects"] = prospect_fit(M, c, best, pdir)
     print("prospects", json.dumps(out["prospects"], default=str)[:1500], file=sys.stderr)
     out["aging"] = ag = aging_fit(M, c, best, pdir)
     print("aging", ag, file=sys.stderr)
     out["value"] = fee_fit(M, c, best, pdir, ag, best["a"], cs2_bo3.Bo3())
     print("value", out["value"], file=sys.stderr)
+    for k in ("prospects", "aging", "value"):
+        if out[k]:
+            out[k]["on"] = on
     out["game"] = game_test(M, c, best)
     print("game", out["game"], file=sys.stderr)
     FIT.write_text(json.dumps(out, indent=1))
@@ -499,7 +516,7 @@ def prospect_fit(M, c, p, pdir):
     the projection). A two-part target, P(600+ rounds) x that rating + the rest's partial lines, was tested on the
     held cutoffs over everyone with 100+ later rounds and lost: MSE .941 -> 1.141 round-weighted (t +13.0), 1.518 ->
     1.518 equal-weighted (t 0.0), .872 -> 1.096 on the 600+ rows."""
-    last = int(M.gd.max())
+    last = min(int(M.gd.max()), ordd(LOCK))   # no cutoff whose outcome year reaches into the lockbox
     cuts = []
     d = dt.date(2024, 10, 1)
     while d.toordinal() + 365 <= last:
@@ -632,67 +649,151 @@ class Snaps:
             print("rating snapshots not cached:", e, file=sys.stderr)
 
 
+RS_HL, RS_LAM = 365, 80   # half-life in days and ridge in maps, picked on tune (scripts/research/audit_dec21/cs2, family A3)
+
+
+class RoundShare:
+    """A player's round share beyond his ARKRWA (Dec 21 2026): every map of the last years at once, its round share less what
+    the ten players' ARKRWA called, regressed on who played for whom (ridge toward 0, one-year half-life, rounds as
+    weights). ARKRWA credits a map through the box score and one opponent mean at a time; this reads what is left through
+    shared lineups. Solved on the 1st and the 16th of a month from the maps before that day, in the test and in the serve."""
+
+    def __init__(self, M, snaps):
+        self.M, self.snaps = M, snaps
+        F = M.p[M.five]                      # (maps, 2, 5); side 0 won
+        self.A = np.concatenate([F[:, 0], F[:, 1]], 1)
+        self.y = np.array([g[4] / (g[4] + g[5]) - .5 for g in M.games]) * 100
+        self.sg = np.array([1.] * 5 + [-1.] * 5)
+        self.b, self.last = {}, np.zeros(len(M.pids))
+
+    @staticmethod
+    def day(T):
+        d = dt.date.fromordinal(T)
+        return d.replace(day=1 if d.day < 16 else 16).toordinal()
+
+    def at(self, T):
+        T = self.day(T)
+        if T in self.b:
+            return self.b[T]
+        M, n = self.M, len(self.M.pids)
+        ok = M.gd < T
+        A = self.A[ok]
+        th = self.snaps.at(T)
+        res = self.y[ok] - self.snaps.p["a"] * (th[A] * self.sg).sum(1) / 2
+        w = np.exp(-(T - M.gd[ok]) * math.log(2) / RS_HL) * M.gR[ok] / 21
+        flat = A.ravel()
+
+        def op(v):
+            return np.bincount(flat, (((v[A] * self.sg).sum(1) * w)[:, None] * self.sg).ravel(), n) + RS_LAM * v
+        rhs = np.bincount(flat, ((res * w)[:, None] * self.sg).ravel(), n)
+        b = self.last.copy()                 # conjugate gradient from the solve before
+        r = rhs - op(b)
+        q, rs = r.copy(), r @ r
+        for _ in range(400):
+            if rs < 1e-12 * (rhs @ rhs + 1e-9):
+                break
+            Aq = op(q)
+            al = rs / (q @ Aq)
+            b, r = b + al * q, r - al * Aq
+            rn = r @ r
+            q, rs = r + rn / rs * q, rn
+        self.b[T] = self.last = b
+        return b
+
+
+def five_mean(v, ix):
+    """Mean of the five's rated players (None under three)."""
+    v = [v[i] for i in ix if i is not None]
+    return float(np.mean(v)) if len(v) >= 3 else None
+
+
 def game_test(M, c, p):
-    """Does the five's mean player rating add to the live series model (player Elo + VRS + team map rating)?
-    Ratings as of the series' day (maps before it): the form Live serves for upcoming series (today's ratings).
+    """Do the five's mean ARKRWA (z) and round share beyond it (r, RoundShare) add to the series model (player Elo + VRS +
+    team map rating)? Ratings as of the series' day (maps before it): the form Live serves for upcoming series.
     Until Nov 27 2026 the fit read each month's first day while the serve read today (scripts/research/ctx_nov27/tcs,
     pre-registered: held Jul 2025 - Nov 10 2026 log loss month fit .5954 -> day fit .5946, t by month -0.6, 10/17
-    months, top 50 even: an alignment, not a gain). Same tune / held windows and tiered logistic as cs2_model --fit."""
+    months, top 50 even: an alignment, not a gain). Same tune / held windows and tiered logistic as cs2_model --fit.
+    `all` / `top50`: ARKRWA beside the first three; `share`: round share beside those four; `w` holds the terms still on."""
     import cs2_model as CM
     H = json.load(gzip.open(CM.HIST))
     series = [r for r in H["series"] if r[6] == "vrs"]
     vrs = CM.Vrs(H["vrs"])
     bo3 = cs2_bo3.Bo3()
-    rows, _ = CM.replay(series, vrs, json.loads(CM.FIT.read_text())["params"], bo3=bo3)
+    ep = json.loads(CM.FIT.read_text())["params"]
+    rows, _ = CM.replay(series, vrs, ep, bo3=bo3)
+    rows = [r for r in rows if CM.TUNE[0] <= r["d"] <= LOCK]
     nk, nkt = nick_index(M, bo3)
     snaps = Snaps(M, c, p)
+    share = RoundShare(M, snaps)
     for r in rows:
-        th = snaps.at(ordd(r["d"]))
-
-        def mean(ros, k):
-            v = [th[nkt.get((names.key(q), k), nk.get(names.key(q)))] for q in ros or []
-                 if nkt.get((names.key(q), k), nk.get(names.key(q))) is not None]
-            return np.mean(v) if len(v) >= 3 else None
-        a, b = mean(r["r"][4], r["a"]), mean(r["r"][5], r["b"])
-        r["z"] = (a - b) / 10 if a is not None and b is not None else 0.0
+        T = ordd(r["d"])
+        ia, ib = ([nkt.get((names.key(q), k), nk.get(names.key(q))) for q in ros or []]
+                  for ros, k in ((r["r"][4], r["a"]), (r["r"][5], r["b"])))
+        a, b = five_mean(snaps.at(T), ia), five_mean(snaps.at(T), ib)
         r["zok"] = a is not None and b is not None
+        r["z"] = (a - b) / 10 if r["zok"] else 0.0
+        r["share"] = five_mean(share.at(T), ia) - five_mean(share.at(T), ib) if r["zok"] else 0.0
     snaps.save()
-    tr = [r for r in rows if CM.TUNE[0] <= r["d"] <= CM.TUNE[1] and r["d"] >= "2024-07-01"]
+    tr = [r for r in rows if r["d"] <= CM.TUNE[1]]
     he = [r for r in rows if r["d"] >= CM.HELD[0]]
     s = np.array([r["s"] for r in he])
-    out = {}
-    for nm, f in (("live model", lambda r: [r["x"], r["v"], r["t"]]),
-                  ("live model + player ratings", lambda r: [r["x"], r["v"], r["t"], r["z"]])):
-        q = np.zeros(len(he))
-        ws = {}
+    top = np.array([r["top"] for r in he])
+    mo = np.array([r["d"][:7] for r in he])
+    cols, L, W = ("x", "v", "t", "z", "share"), {}, {}
+    for k in (3, 4, 5):
+        f = lambda rr: np.array([[r[c_] for c_ in cols[:k]] for r in rr])
+        q, W[k] = np.zeros(len(he)), {}
         for tier in (True, False):
             t_ = [r for r in tr if r["top"] == tier]
-            idx = [i for i, r in enumerate(he) if r["top"] == tier]
-            w = CM.fitlog(np.array([f(r) for r in t_]), np.array([r["s"] for r in t_]))
-            ws["top" if tier else "rest"] = [round(float(z), 4) for z in w]
-            q[idx] = 1 / (1 + np.exp(-np.array([f(he[i]) for i in idx]) @ w))
-        out[nm] = {"q": q, "w": ws}
-    l0, l1 = CM.ll(out["live model"]["q"], s), CM.ll(out["live model + player ratings"]["q"], s)
-    top = np.array([r["top"] for r in he])
-    res = {"n": len(he), "coverage": round(float(np.mean([r["zok"] for r in he])), 3),
-           "w": out["live model + player ratings"]["w"]}
-    for nm, m in (("all", np.ones(len(he), bool)), ("top50", top)):
-        dl = (l1 - l0)[m]
-        res[nm] = {"n": int(m.sum()), "ll0": round(float(l0[m].mean()), 4), "ll1": round(float(l1[m].mean()), 4),
-                   "t": round(float(dl.mean() / (dl.std() + 1e-12) * math.sqrt(len(dl))), 2)}
+            w = CM.fitlog(f(t_), np.array([r["s"] for r in t_]))
+            W[k]["top" if tier else "rest"] = [round(float(z), 4) for z in w]
+            q[top == tier] = 1 / (1 + np.exp(-f([r for r in he if r["top"] == tier]) @ w))
+        L[k] = CM.ll(q, s)
+
+    def beside(k):
+        out = {}
+        for nm, m in (("all", np.ones(len(he), bool)), ("top50", top)):
+            dl = (L[k + 1] - L[k])[m]
+            by = np.array([dl[mo[m] == x].mean() for x in np.unique(mo[m])])
+            out[nm] = {"n": int(m.sum()), "ll0": round(float(L[k][m].mean()), 5), "ll1": round(float(L[k + 1][m].mean()), 5),
+                       "t": round(float(dl.mean() / (dl.std() + 1e-12) * math.sqrt(len(dl))), 2),
+                       "tM": round(float(by.mean() / (by.std(ddof=1) + 1e-12) * math.sqrt(len(by))), 2),
+                       "months": [int((by < 0).sum()), len(by)]}
+        return out
+    res = {"on": cs2_sig.on(1, 1, p, ep), "to": LOCK, "n": len(he),
+           "coverage": round(float(np.mean([r["zok"] for r in he])), 3), "w": W[4], **beside(3), "share": beside(4)}
+    if term_on(res["share"]):
+        res["w"] = W[5]
     return res
 
 
+def term_on(g):
+    """Whether a shipped player term stays in the series chance after a refit of game_test. A term ships once, through its
+    registered gate. A refit then takes it down when it reads worse, and noise around the ship line does not: off when the
+    held log loss is not lower on every series, or the top-50 series are worse at t >= 1 by month (the retune loop's line in
+    scripts/cs2_ark_loop.py). Until Dec 21 2026 each refit had to clear t < -2 on both again, and the Dec 1 refit (top 50 t
+    -1.96, a lower log loss than the refit before it) took ARKRWA out of the ARK Ranking for three weeks unseen."""
+    if not g.get("all"):
+        return False
+    return g["all"]["ll1"] < g["all"]["ll0"] and g["top50"].get("tM", 9.0) < 1
+
+
 class Live:
-    """Player-rating term for the live series model (scripts/cs2_model.py): the five's mean rating, A minus B, / 10,
-    from ratings as of the series' day for a played series (as in game_test) and today's for an upcoming one: one
-    form in the fit and the serve. Off (w None) unless game_test passed."""
+    """Player terms for the live series model (scripts/cs2_model.py), A minus B: the five's mean ARKRWA / 10 and, while its
+    weight is in the fit, the five's mean round share beyond it. Ratings as of the series' day for a played series (as in
+    game_test) and today's for an upcoming one: one form in the fit and the serve. Off (w None) only when term_on() says so,
+    and then it says it out loud."""
 
     def __init__(self, bo3):
         fj = json.loads(FIT.read_text()) if FIT.exists() else {}
         g = fj.get("game") or {}
-        self.w = g.get("w") if g.get("all", {}).get("t", 0) < -2 and g.get("top50", {}).get("t", 0) < -2 else None
+        err = cs2_sig.check(only=[("cs2_players_fit.json", "game")])
+        if err:
+            raise SystemExit("\n".join(err))
+        self.w = g["w"] if term_on(g) else None
+        self.k = len(self.w["top"]) - 3 if self.w else 0     # player terms in the chance
         if not self.w:
+            print("cs2: the player rating term is OUT of the series chance", {k: g.get(k) for k in ("all", "top50")})
             return
         self.p = fj["params"]
         self.M = Maps()
@@ -700,24 +801,36 @@ class Live:
                                self.p.get("pm", 0.0))
         self.nk, self.nkt = nick_index(self.M, bo3)
         self.snaps = Snaps(self.M, self.c, self.p)
+        self.share = RoundShare(self.M, self.snaps)
         self.now = None
 
-    def mean(self, ros, k, d):
+    def _sides(self, ra, ka, rb, kb):
+        return [[self.nkt.get((names.key(q), k), self.nk.get(names.key(q))) for q in ros or []] for ros, k in ((ra, ka), (rb, kb))]
+
+    def terms(self, ra, ka, rb, kb, d):
+        """[ARKRWA gap / 10, round share gap] as far as the fit has weights for them (zeros with under three rated players
+        on a side)."""
         if d == "now":  # today's ratings, for upcoming series
             if self.now is None:
                 self.now = ratings(self.M, self.c, dt.date.today().toordinal() + 1, self.p)[0]
-            th = self.now
+            th, T = self.now, dt.date.today().toordinal()
         else:
-            th = self.snaps.at(ordd(d))
+            T = ordd(d)
+            th = self.snaps.at(T)
             if self.snaps.new >= 200:   # a full replay: keep the days for the next script of the run
                 self.snaps.save()
-        ix = [self.nkt.get((names.key(q), k), self.nk.get(names.key(q))) for q in ros or []]
-        v = [th[i] for i in ix if i is not None]
-        return float(np.mean(v)) if len(v) >= 3 else None
+        ia, ib = self._sides(ra, ka, rb, kb)
+        a, b = five_mean(th, ia), five_mean(th, ib)
+        if a is None or b is None:
+            return [0.0] * self.k
+        out = [(a - b) / 10]
+        if self.k > 1:
+            s = self.share.at(T)
+            out.append(five_mean(s, ia) - five_mean(s, ib))
+        return out
 
     def z(self, ra, ka, rb, kb, d):
-        a, b = self.mean(ra, ka, d), self.mean(rb, kb, d)
-        return (a - b) / 10 if a is not None and b is not None else 0.0
+        return self.terms(ra, ka, rb, kb, d)[0] if self.w else 0.0
 
 
 def load_pdir():
@@ -731,7 +844,7 @@ def load_pdir():
 def aging_fit(M, c, p, pdir):
     """Next year's rating from this year's (shrunk) rating and age: fut = b0 + b1 th + b2 (age-24) + b3 (age-24)^2,
     quarterly cutoffs, players with 1000+ rounds in both years."""
-    last = int(M.gd.max())
+    last = min(int(M.gd.max()), ordd(LOCK))
     X, y, w = [], [], []
     d = dt.date(2024, 7, 1)
     while d.toordinal() + 365 <= last:
@@ -856,6 +969,9 @@ def fv_of(x, mu, sd):
 
 
 def build():
+    err = cs2_sig.check(only=[b[:2] for b in cs2_sig.BLOCKS if b[0] in ("cs2_players_fit.json", "cs2_proj_fit.json")])
+    if err:
+        raise SystemExit("\n".join(err))
     fitj = json.loads(FIT.read_text())
     p = fitj["params"]
     M = Maps()
@@ -1031,8 +1147,45 @@ def refit_game():
     FIT.write_text(json.dumps(fj, indent=1))
 
 
+def _test():
+    """the rating pass against a player-by-player version of the same formula, and the player term's stay-on rule"""
+    from types import SimpleNamespace
+    rng = np.random.default_rng(3)
+    ng, n, T = 60, 24, 900
+    five = np.arange(ng * 10).reshape(ng, 2, 5)
+    M = SimpleNamespace(pids=np.arange(n), five=five, p=np.concatenate([rng.permutation(n)[:10] for _ in range(ng)]),
+                        g=np.repeat(np.arange(ng), 10), side=np.tile(np.repeat([0, 1], 5), ng), gd=rng.integers(500, 960, ng),
+                        gR=rng.integers(16, 40, ng).astype(float))
+    M.d, M.R, M.tier = M.gd[M.g], M.gR[M.g], rng.integers(1, 6, ng)[M.g]
+    M.gs = np.argsort(M.gd, kind="stable")
+    M.gs_d = M.gd[M.gs]
+    c = rng.normal(size=ng * 10)
+    p = dict(h=180, k=25, opp=1.0, prior=0.0, it=32, pm=.5, ssg=.75, tp=1.0)
+    th, w = np.zeros(n), np.array([sum(M.R[i] * .5 ** ((T - M.d[i]) / 180) for i in np.where((M.p == q) & (M.d < T))[0]) for q in range(n)])
+    lift = .75 * sa_share(M, T)
+    for _ in range(32):
+        new = np.zeros(n)
+        for q in range(n):
+            a = b = 0.0
+            for i in np.where((M.p == q) & (M.d < T))[0]:
+                wi = M.R[i] * .5 ** ((T - M.d[i]) / 180)
+                us, them = M.p[five[M.g[i], M.side[i]]], M.p[five[M.g[i], 1 - M.side[i]]]
+                a += wi * (c[i] + (th + lift)[them].mean())
+                b += wi * (th[us].sum() - th[q]) / 4
+            new[q] = (a + 25 * b / max(w[q], 1e-9)) / (w[q] + 25)
+        th = new
+    got, gw = ratings(M, c, T, p)
+    assert np.abs(got - th - lift).max() < 1e-9 and np.abs(gw - w).max() < 1e-9
+    g = lambda l1, t, m=-8.0: {"w": {"top": [1]}, "all": {"ll0": .605, "ll1": l1, "t": m}, "top50": {"t": t, "tM": t}}
+    assert term_on(g(.59, -1.96)) and term_on(g(.59, .9))      # Dec 1 2026: noise at the ship line keeps a shipped term
+    assert not term_on(g(.606, -3)) and not term_on(g(.59, 1.2)) and not term_on({})
+    print("cs2_players: ok")
+
+
 if __name__ == "__main__":
-    if "--game" in sys.argv:
+    if "--test" in sys.argv:
+        _test()
+    elif "--game" in sys.argv:
         refit_game()
     elif "--fit" in sys.argv:
         fit()

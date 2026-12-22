@@ -54,6 +54,8 @@ _HKEPT = ', '.join(dict.fromkeys(_HKN.get(k, k) for k in _HKF['kept'] if k != 'l
 _NX = ld('data/nba_proj3y_fit.json')['exit']['res']['1.0']
 _XVM = ld('data/nfl_xv.json')['backtest']['missed']             # NFL ARKV on missed games (scripts/nfl_xv.py)
 _SPM, _SPF = ld('data/soccer_prospects.json')['model'], ld('data/soccer_prospects.json')['fit']
+_CSP, _CSX = ld('data/cs2_players_fit.json'), ld('data/cs2_fit.json')     # CS2 player lines and series model, held out
+_CSM, _CSR = _CSP['prospects']['models'], {r['name']: r for r in _CSP['score']}
 _PKF = ld('data/cs2_pickem_fit.json')                           # Major Pick'Em held-out stages and brackets
 _PKS, _PKE, _PKB = _PKF['score']['held/swiss'], _PKF['score']['held/se'], ld('data/cs2_pickem.json')['bt']
 _PKD = __import__('datetime').date.fromisoformat(_PKF['split']).strftime('%b %Y')
@@ -544,8 +546,10 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
        "An ATP tree blend (the mean with a boosted-tree grade) went from 20.24 to 19.86 as of, t = 2.7, 7 of 8, p .015. It was a second form after the first failed, so it counts in the sweep's Holm family of 15 and misses the cut (p <= .005). It isn't used. The WTA trees failed going forward."],
       'Tennis prospects ATP and WTA boards, fv model tab', ['Tennis']),
     E('CS2 prospect FV', 'Projected ARKRWA over the next year against tier-1 starters, on the 20-80 scale (50 = an average tier-1 starter).',
-      ['A prospect is a player under 20 with maps at S-tier events. The projection uses rating, age and the share of last year\'s rounds at S/A-tier events.',
-       'The S/A share is negative on top of the rating\'s tier lift (held t = -4.9). Rise and every stat line failed.',
+      ['A prospect is a player with under 20 maps at S-tier events. The projection uses %s.' % {'rating + age': 'rating and age', 'rating now': 'the rating alone',
+           'rating + age + S/A share': 'rating, age and the share of last year\'s rounds at S/A-tier events'}.get(_CSP['prospects']['keep'], _CSP['prospects']['keep']),
+       'Held out, age beside the rating reads t = %.1f. The share of last year\'s rounds at S/A-tier events beside both reads t = %.1f, and the rise over six months %.1f.' % (
+           _CSM['rating + age']['t'], _CSM['rating + age + S/A share']['tTerm'], _CSM['rating + rise']['t']),
        'Cutoffs are quarterly, fit on 2024-25 and held out from Jul 2025. A term ships only if it clears the Bonferroni cut for its batch.',
        'Badges (top 25% on a stat) were tested on prospects and on the main board. None passed, so CS2 shows none.'],
       'Counter-Strike prospects, player model', ['CS2']),
@@ -870,8 +874,9 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
       ['The box part is the team\'s round share on its five players\' per-round stat lines (kills, deaths, assists, ADR, KAST, openings, trades,',
        'multi-kills, clutches, headshots, damage taken). The plus-minus part is half the round share the box misses, split across the five.',
        'There is no utility measure, since bo3.gg has no flash or utility damage data. Utility $ bought failed (t = -2.5), and accuracy hurt.',
-       'Tier lift: +0.5 × the share of last year\'s rounds at S/A-tier events, since low-tier pools link to the top through few maps.',
-       'Opponents are credited ×1.0, with a half-life of 180 days and 25 rounds of shrink. Held out R² is .131, compared to .120 before and .108 for K-D.'],
+       'Tier lift: +%s × the share of last year\'s rounds at S/A-tier events, since low-tier pools link to the top through few maps.' % _CSP['params']['ssg'],
+       'Opponents are credited ×1.0, with a half-life of 180 days and 25 rounds of shrink. Held out R² on map round share is %s, compared to %s for K-D.' % tuple(
+           ('%.3f' % _CSR[k]['r2']).lstrip('0') for k in ('ARK player rating', 'kills minus deaths per round'))],
       'Counter-Strike players, prospects, player model', ['CS2']),
     E('SPW+ / RPW+ / xHold / xBreak', 'Serve and return points won over an average top-100 player, opponent-adjusted.',
       ['Both are in percentage points on hard court. xHold and xBreak are games held or broken against an average top-100 opponent, through the game chain.'],
@@ -1174,7 +1179,11 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
       'Tennis ATP / WTA ARK Ranking', ['Tennis']),
     E('CS2 ARK', 'Series win chance against the average top-20 team.',
       ['A player Elo that follows players between rosters (per map, on round share), the bo3.gg team map rating with veto,',
-       'region offsets, Valve VRS points and the five players\' mean ARKRWA. Held out log loss is .553, compared to .667 for VRS. There are no picks, since there is no free closing odds history.'],
+       'region offsets, Valve VRS points, the five players\' mean ARKRWA, and the round share their maps hold beyond it (a ridge regression of',
+       'every map of the last years on the ten players who played it, solved twice a month).',
+       'Held out from Jul 2025 to Nov 10 2026, log loss is %s, compared to %s with no player term and %s for VRS. There are no picks, since there is no free closing odds history.' % (
+           ('%.3f' % (_CSP['game']['share'] if len(_CSP['game']['w']['top']) > 4 else _CSP['game'])['all']['ll1']).lstrip('0'),
+           ('%.3f' % _CSP['game']['all']['ll0']).lstrip('0'), ('%.3f' % _CSX['score']['all']['models'][0]['ll']).lstrip('0'))],
       'Counter-Strike ARK Ranking, matches, model', ['CS2']),
     E('Elo', 'A rating from results and margin, where 1500 is average.',
       ['CFB Elo starts from a preseason prior. In CS2 Elo, +400 is 10 to 1 odds. Tennis Elo is on wins, at every level.'],

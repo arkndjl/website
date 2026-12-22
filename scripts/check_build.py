@@ -267,6 +267,14 @@ def check_boards():
     return out
 
 
+def check_cs2_fits():
+    """every fitted Counter-Strike block was fit on the rating settings in force (Dec 1-7 2026: 32 opponent passes shipped
+    with one line of four refit, and prospects graded 4.5 FV low); scripts/cs2_sig.py names the command to rerun"""
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import cs2_sig
+    return cs2_sig.check()
+
+
 def check_team_selects():
     """every team dropdown lists its teams A to Z (Noah, Nov 28): assets/js/teamsort.js, loaded in the footer, sorts any
     <select> it reads as a team dropdown (name or aria-label team, a data-*-team attribute, or a label captioned team,
@@ -324,7 +332,7 @@ def hold_implausible():
 if __name__ == '__main__':
     hold_implausible()
     errs, n = check_json()
-    e2, warns = check_sizes(); errs += e2 + check_pairs() + check_cbb_mean() + check_awards() + check_article_gfx() + check_resume() + check_team_selects() + check_charts()
+    e2, warns = check_sizes(); errs += e2 + check_pairs() + check_cbb_mean() + check_awards() + check_article_gfx() + check_resume() + check_team_selects() + check_cs2_fits() + check_charts()
     e3, w3 = check_fv_scale(); errs += e3; warns += w3
     e4, w4 = check_1nt_sync(); errs += e4; warns += w4
     e5, w5 = check_arkmetrics(); errs += e5; warns += w5

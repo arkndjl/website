@@ -1,0 +1,217 @@
+diff --git a/scripts/cs2_bo3.py b/scripts/cs2_bo3.py
+index ef7984c7fa..2a8c02025e 100644
+--- a/scripts/cs2_bo3.py
++++ b/scripts/cs2_bo3.py
+@@ -219,9 +219,45 @@ class Bo3:
+             self.alias = {t: max(v, key=v.get) for t, v in votes.items()
+                           if max(v.values()) >= 3 and max(v, key=v.get) != self.tkey[t]}
+             j = self._join(series)
++        self.side_a = {}
++        self._join_fives(series, j)
+         self.joined = j
+         return j
+ 
++    def _join_fives(self, series, j):
++        """Rows no name joins, by the two fives: a match a day either side with 4+ of each five and the same winner (Dec 21
++        2026). side_a: {series index: the bo3 team id on side A}, since the names cannot say which side is which."""
++        import names
++        if not hasattr(self, "_fives"):
++            self._fives, ros = defaultdict(list), map_rosters()
++            for m in self.mt.values():
++                side = match_fives(self, m, ros) if m[1][:10] >= "2024-01-01" and m[6] is not None else None
++                if side and all(len(v) >= 4 for v in side.values()):
++                    s1, s2 = (frozenset(names.key(n) for n in side[t]) for t in (m[2], m[3]))
++                    for q in s1 | s2:
++                        self._fives[(m[1][:10], q)].append((m, s1, s2))
++        used = {m[0] for m in j.values()}
++        for i, r in enumerate(series):
++            if i in j or len(r[4] or []) < 4 or len(r[5] or []) < 4:
++                continue
++            a, b = (frozenset(names.key(q) for q in x) for x in (r[4], r[5]))
++            hit = None
++            for off in (0, -1, 1):
++                for q in a:
++                    for m, s1, s2 in self._fives.get((shift(r[0][:10], off), q), ()):
++                        ta, tb, sa, sb = (m[2], m[3], s1, s2) if len(a & s1) >= len(a & s2) else (m[3], m[2], s2, s1)
++                        if m[0] not in used and len(a & sa) >= 4 and len(b & sb) >= 4 and m[6] == (ta if r[3] == 0 else tb):
++                            hit = hit or (m, ta)
++                if hit:
++                    break
++            if hit:
++                j[i], self.side_a[i] = hit
++                used.add(hit[0][0])
++
++    def is_a(self, i, tid, ka):
++        """Whether bo3 team `tid` is side A (Valve key ka) of joined series i."""
++        return tid == self.side_a[i] if i in self.side_a else self.k(tid) == ka
++
+     def score(self, g, span, use=True):
+         """The map winner's score in [0, 1]: the adjusted round share where the map has rounds, else the plain one."""
+         rs = self.adj.get(g[0]) if use else None
+@@ -236,10 +272,10 @@ class Bo3:
+         for g in self.maps[m[0]]:
+             if not real_map(g):
+                 if not self.valid_only:  # as before: a 1-0 forfeit counts as a full share, a 0-0 map as 0 for side A
+-                    out.append(round_share(*((g[7], g[8]) if self.k(g[5]) == ka else (g[8], g[7])), span))
++                    out.append(round_share(*((g[7], g[8]) if self.is_a(i, g[5], ka) else (g[8], g[7])), span))
+                 continue
+             sw = self.score(g, span, self.adj_elo)
+-            out.append(sw if self.k(g[5]) == ka else 1 - sw)
++            out.append(sw if self.is_a(i, g[5], ka) else 1 - sw)
+         return out
+ 
+     def team_of(self, k):
+@@ -267,6 +303,21 @@ def map_rosters():
+     return _ROS
+ 
+ 
++def match_fives(bo3, m, ros):
++    """bo3 match -> {team id: its five, most maps first} over its finished maps, or None with no finished map."""
++    gs = [g for g in bo3.maps.get(m[0], []) if real_map(g)]
++    if not gs:
++        return None
++    side = {}
++    for t in (m[2], m[3]):
++        c = defaultdict(int)
++        for g in gs:
++            for n in ros.get(g[0], {}).get(t, []):
++                c[n] += 1
++        side[t] = sorted(c, key=lambda n: -c[n])[:5]
++    return side
++
++
+ def lowtier(bo3, series, tiers):
+     """bo3.gg matches that join no Valve series, as extra series rows for the player Elo (scripts/cs2_model.replay):
+     tier in `tiers`, since 2024, 1+ finished map, both sides with 4+ players in the map stats (each side's five = most
+@@ -286,16 +337,10 @@ def lowtier(bo3, series, tiers):
+     for m in bo3.mt.values():
+         if m[0] in used or m[6] is None or m[1][:10] < "2024-01-01" or m[10] not in tiers:
+             continue
+-        gs = [g for g in bo3.maps.get(m[0], []) if real_map(g)]
+-        if not gs:
++        side = match_fives(bo3, m, ros)
++        if side is None:
+             continue
+-        side = {}
+-        for t in (m[2], m[3]):
+-            c = defaultdict(int)
+-            for g in gs:
+-                for n in ros.get(g[0], {}).get(t, []):
+-                    c[n] += 1
+-            side[t] = [vkey.get(names.key(n), n) for n in sorted(c, key=lambda n: -c[n])[:5]]
++        side = {t: [vkey.get(names.key(n), n) for n in v] for t, v in side.items()}
+         if len(side[m[2]]) < 4 or len(side[m[3]]) < 4:
+             continue
+         out.append([m[1][:10], m[4], m[5], 0 if m[6] == m[2] else 1, side[m[2]], side[m[3]], "bo3", m[10]])
+diff --git a/scripts/cs2_model.py b/scripts/cs2_model.py
+index 5956cd323f..d2db8ec332 100644
+--- a/scripts/cs2_model.py
++++ b/scripts/cs2_model.py
+@@ -145,21 +145,65 @@ class Vrs:
+         return m[max(ds)] if ds else m[min(m)]
+ 
+ 
+-def repeats_dropped(series):
+-    """Indices of the series to keep: Valve's detail pages list one series several times under other team names (same
+-    day, same two fives, 98.4% the same winner; 9,624 of 37,399 rows, Nov 24 2026). The replay rated each copy after
+-    the first had updated the players, which leaked results into the backtest (held ll .5538 with the copies, .6134 on
+-    first rows only; scripts/research/metric_audit_nov24/cs2/team.py). The first row of each (date, five, five) stays."""
+-    seen, keep = set(), []
++def repeat_copies(series, bo3=None):
++    """-> [(index kept, [every index of the same series])], in order. Valve lists one series once for every roster that
++    inherited it, so the matches of a five that changed organisation stand under both names (same day, same two fives; 9,624
++    of 37,399 rows, Nov 24 2026). The replay rated each copy after the first had updated the players, which leaked results
++    into the backtest (held ll .5538 with the copies, .6134 on first rows only).
++    With bo3 the copy that joins a bo3.gg match is kept, and copies that join different matches are different series. Until
++    Dec 21 2026 the first row stood: 4,622 of 25,722 series kept a name that joined nothing, lost their maps and came back
++    as lower-tier extras (scripts/research/audit_dec21/cs2). Same day and 4+ of both fives shared is a repeat as well, and so
++    is a copy with one side's players missing that has the other five and its result."""
++    joined = {i: m[0] for i, m in bo3.join(series).items()} if bo3 is not None else {}
++    groups, out = {}, []
+     for j, r in enumerate(series):
+         ra, rb = r[4] or [], r[5] or []
+-        if len(ra) == 5 and len(rb) == 5:
+-            k = (r[0][:10], frozenset((frozenset(ra), frozenset(rb))))
+-            if k in seen:
+-                continue
+-            seen.add(k)
+-        keep.append(j)
+-    return keep
++        k = (r[0][:10], frozenset((frozenset(ra), frozenset(rb)))) if len(ra) == 5 and len(rb) == 5 else ("one", j)
++        groups.setdefault(k, []).append(j)
++    for g in groups.values():
++        by = {}
++        for j in g:
++            if j in joined:
++                by.setdefault(joined[j], j)
++        for j in by.values() or [g[0]]:
++            out.append([j, g])
++    # near repeats: one side listed with a substitute
++    out.sort(key=lambda z: (z[0] not in joined, z[0]))
++    day_, drop = defaultdict(list), set()
++    for n, (j, g) in enumerate(out):
++        ra, rb = set(series[j][4] or []), set(series[j][5] or [])
++        if len(ra) < 4 or len(rb) < 4:
++            continue
++        for n0, a0, b0 in day_[series[j][0][:10]]:
++            j0 = out[n0][0]
++            if ((len(ra & a0) >= 4 and len(rb & b0) >= 4) or (len(ra & b0) >= 4 and len(rb & a0) >= 4)) and not (
++                    j in joined and j0 in joined and joined[j] != joined[j0]) and out[n0][1] is not g:
++                drop.add(n)
++                out[n0][1] = out[n0][1] + g
++                break
++        else:
++            day_[series[j][0][:10]].append((n, ra, rb))
++    # copies listed with one side's players missing: another series of that day with 4+ of the listed five and its result
++    for n, (j, g) in enumerate(out):
++        r = series[j]
++        sides = [(set(x), r[3] == w) for x, w in ((r[4] or [], 0), (r[5] or [], 1))]
++        known = [z for z in sides if len(z[0]) >= 4]
++        if len(known) != 1:
++            continue
++        five, won = known[0]
++        for n0, a0, b0 in day_[r[0][:10]]:
++            j0 = out[n0][0]
++            if ((len(five & a0) >= 4 and (series[j0][3] == 0) == won) or (len(five & b0) >= 4 and (series[j0][3] == 1) == won)) \
++                    and not (j in joined and j0 in joined and joined[j] != joined[j0]):
++                drop.add(n)
++                out[n0][1] = out[n0][1] + g
++                break
++    return sorted((j, sorted(g)) for n, (j, g) in enumerate(out) if n not in drop)
++
++
++def repeats_dropped(series, bo3=None):
++    """Indices of the series to keep (repeat_copies)."""
++    return [j for j, _ in repeat_copies(series, bo3)]
+ 
+ 
+ def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
+@@ -169,7 +213,9 @@ def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
+     snaps: ISO dates; the state before the first series on or after each is kept in state["snaps"] (cs2_events)."""
+     warm = {} if ignore_warm else warm_start(p)
+     tview, tm = {}, None
+-    keep = repeats_dropped(series)
++    copies = repeat_copies(series, bo3)
++    keep = [j for j, _ in copies]
++    listed = {j: {key(n) for i in g for n in series[i][1:3]} for j, g in copies}   # every name Valve lists the series under
+     series = [series[j] for j in keep]
+     orig = list(range(len(series)))  # combined index -> index in `series` (None: a bo3.gg-only lower-tier match)
+     if bo3 is not None and p.get("kx"):
+@@ -228,7 +274,7 @@ def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
+         va, vb = vrs.get(ka, d), vrs.get(kb, d)
+         t = 0.0
+         if i in tview:
+-            t = tview[i][0] if bo3.k(tview[i][1]) == ka else -tview[i][0]
++            t = tview[i][0] if bo3.is_a(i, tview[i][1], ka) else -tview[i][0]
+         jm = bo3.joined.get(i) if bo3 is not None else None
+         both = (ra or []) + (rb or [])
+         if orig[i] is not None:
+@@ -275,7 +321,7 @@ def replay(series, vrs, p, ignore_warm=False, bo3=None, snaps=None):
+     for w in want:
+         kept[w] = {"pl": dict(pl), "pn": dict(pn), "lastros": dict(lastros), "roff": dict(roff), "team": dict(team)}
+     return rows, {"pl": pl, "pn": pn, "lastros": lastros, "roff": dict(roff), "team": team, "hist": hist, "tm": tm,
+-                  "snaps": kept, "xrows": xrows}
++                  "snaps": kept, "xrows": xrows, "listed": listed}
+ 
+ 
+ def fitlog(X, s, l2=1e-3):

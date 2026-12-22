@@ -544,7 +544,7 @@ def pickem(h):
     P = h.J('data/cs2_pickem.json'); F = h.J('data/cs2_pickem_fit.json'); b = P['bt']
     vrs = F['score']['held/swiss']['VRS ev']
     lab = {'30': '3-0', 'adv': 'advance', '03': '0-3'}; ix = {'30': 0, 'adv': 1, '03': 3}
-    rows = [[t['n'], lab[k], '', round(t['p'][ix[k]] * 100)] for k in ('30', 'adv', '03') for t in P['picks'][k]]
+    rows = [[t['n'], lab[k], '', round(t['p'][ix[k]] * 100)] for k in ('30', 'adv', '03') for t in P.get('picks', {}).get(k, [])]   # none in a bracket stage
     se = F['score']['held/se']
     return {
         'ab': "Pick'Em",
@@ -557,7 +557,7 @@ def pickem(h):
                  'n': f"{b['n']} stages · mean correct {b['correct']:.2f}, chalk {b['chalkCorrect']:.2f}"},
         'viz': {'kind': 'bars', 't': f"bracket challenges got, of 3 · {b['nSe']} brackets", 'unit': '',
                 'rows': [['ARK picks', round(b['se'], 2)], ['VRS', round(se['VRS ev']['nGot'], 2), 0], ['seed chalk', round(b['seChalk'], 2), 0]]},
-        'top': {'t': f"{P['event']} · {P['stage']} picks", 'rows': rows, 'dec': 0, 'unit': '%'},
+        **({'top': {'t': f"{P['event']} · {P['stage']} picks", 'rows': rows, 'dec': 0, 'unit': '%'}} if rows else {}),
         'foot': 'picks show the chance each lands · coin chance · ' + ' · '.join(f'{k} {v * 100:.0f}%' for k, v in P['coin'].items()),
     }
 

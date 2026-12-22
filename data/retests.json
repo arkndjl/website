@@ -2469,7 +2469,13 @@
    "how": "hand",
    "due": "2026-12-21",
    "est": 1,
-   "trigger": "deferred from the Nov 30 world rank rebuild"
+   "trigger": "deferred from the Nov 30 world rank rebuild",
+   "result": {
+    "d": "2026-12-21",
+    "v": "f",
+    "e": "did not ship. A new pro started at his ESEA rating plus his region's offset read .58700 to .58682 on held series beside the live terms (t by month -3.35, 13 of 17 months; top 50 t -2.33), but the gate also asks for the same sign on tune and the ESEA archive starts in April 2025, so three players of the tune window had a start level. The division levels were fit on seasons 54-55, inside the held window, the test knew a tie from lineups seen up to the end of the month it scored, and the series that held a new pro read t -1.82. Read again under cs2_esea_start_level. The 1NT preview half was read on Nov 30 under esea_game_inputs and failed (t by day -.37). scripts/research/audit_dec21/cs2/test_c.py --pit, scripts/cs2_start.py",
+    "tt": -3.35
+   }
   },
   {
    "key": "arkrank_factors_pro",
@@ -2517,7 +2523,13 @@
    "how": "hand",
    "due": "2026-12-21",
    "est": 1,
-   "trigger": "none: run from the cs2_players game_test rows"
+   "trigger": "none: run from the cs2_players game_test rows",
+   "result": {
+    "d": "2026-12-21",
+    "v": "f",
+    "e": "failed on the model now live: beside ARKRWA the head to head weight turns negative and held log loss goes .58793 to .58827 (t by month 3.73, 3 of 17 months), top 50 .6486 to .6505 (t 2.62), so it stays out of the series chance. The test's rule for the ARK order was to keep it only if this read under t 1, so it left the order too (`retest` in data/arkrank_factors.json). At its Nov 30 weight on top of the five terms it read .58700 to .58661 held (t -2.60) and .00029 worse on tune, a form tried after the first was read. scripts/research/audit_dec21/cs2/family_a.py, order_h2h.py",
+    "tt": 3.73
+   }
   },
   {
    "key": "arkrank_idle",
@@ -2699,7 +2711,12 @@
    "how": "hand",
    "due": "2026-12-21",
    "est": 1,
-   "trigger": "none: needs the box score cache in Actions"
+   "trigger": "none: needs the box score cache in Actions",
+   "result": {
+    "d": "2026-12-21",
+    "v": "m",
+    "e": "not needed any more: the pug-based player grade left the 1NT win chance on Nov 30 (`PREVIEW_W.rating` and `LEAGUE_W.rating` are 0), so no win chance reads pugs. The official-only grade as an input is retest esea_official_grade"
+   }
   },
   {
    "key": "esea_rwa_settings",
@@ -2784,7 +2801,6 @@
     "d": "2026-12-01",
     "v": "s",
     "e": "series log loss .5946 to .5905",
-    "tt": null,
     "pr": 1605
    }
   },
@@ -4237,7 +4253,12 @@
    "due": "2026-12-14",
    "trigger": "With the refit.",
    "gate": "No gate: store the params each block was fit on and stop build() when they differ from params.",
-   "run_hint": "scripts/cs2_players.py fit() / build()"
+   "run_hint": "scripts/cs2_players.py fit() / build()",
+   "result": {
+    "d": "2026-12-21",
+    "v": "s",
+    "e": "built, no gate: every fitted block writes the rating and Elo settings it was fit on (scripts/cs2_sig.py), the build gate and both builders stop on a mismatch, and the retune loop refits what reads the settings in the same run. The Nov loop run had moved the Elo (K 480 to 384) with no refit of the player term, the event odds or the Pick'Em picks"
+   }
   },
   {
    "key": "cs2_lockbox_cutoffs",
@@ -4252,7 +4273,12 @@
    "due": "2027-01-25",
    "trigger": "Before the Feb 1 2027 fit.",
    "gate": "No gate: cutoffs with T + 365 after 2026-11-10 are left out of tuning and selection until season-end scoring.",
-   "run_hint": "the cuts loop in prospect_fit"
+   "run_hint": "the cuts loop in prospect_fit",
+   "result": {
+    "d": "2026-12-21",
+    "v": "s",
+    "e": "done, no gate: LOCK in scripts/cs2_players.py caps every outcome window at Nov 10 2026 (prospects, aging, map offsets, six-month projection, the series model's score and its player terms). The kept forms did not change"
+   }
   },
   {
    "key": "hockey_d_top_overgrade",
@@ -6030,6 +6056,86 @@
    "trigger": "two more seasons of lined games",
    "gate": "tune sign and held lined MAE (Huber) or win log loss (key numbers) t <= -2 by season-week",
    "run_hint": "python3 scripts/research/audit_dec21/football2/nfl_dump.py, then python3 scripts/research/audit_dec21/football2/nfl_core.py <dump> tune | held"
+  },
+  {
+   "key": "cs2_weights_by_known",
+   "t": "CS2 series chance: its own weights where a side has no bo3.gg maps or too few rated players",
+   "sp": [
+    "CS2"
+   ],
+   "how": "hand",
+   "est": 1,
+   "ar": "games",
+   "kind": "retest",
+   "was": "Dec 21 2026: four sets of weights by what is known beat one set on every held series (.58793 to .57950, t by month -3.35, 14 of 17) and read .00075 worse on the top 50 (t .85) against a limit of .0005, so it did not ship",
+   "due": "2027-11-11",
+   "trigger": "the lockbox year is over; the form is the pattern weights outside the top 50 only, with the top 50 on the live weights",
+   "gate": "months from Nov 11 2026: log loss lower at t by month <= -2, top 50 unchanged by construction",
+   "run_hint": "python3 scripts/research/audit_dec21/cs2/family_a.py (pat)"
+  },
+  {
+   "key": "cs2_repeat_series_copy",
+   "t": "CS2: which copy of a series Valve lists twice is kept",
+   "sp": [
+    "CS2"
+   ],
+   "how": "hand",
+   "est": 1,
+   "ar": "games",
+   "kind": "retest",
+   "was": "Dec 21 2026: Valve lists a series once for every roster that inherited it, and the first row is kept, so 4,622 of 25,722 kept a name that joins no bo3.gg match, lost their maps and came back at half weight as lower-tier extras. Keeping the copy that joins, with the settings refit on tune, read .59260 to .59006 on held series (t -1.86, 13 of 17) and .00066 worse on the top 50 (t .45) against a limit of .0005, so the old rows stayed",
+   "due": "2027-11-11",
+   "trigger": "the lockbox year is over, or Valve's history gains a team id that settles which copy is which",
+   "gate": "held log loss lower on every series, top 50 no worse than +.0005, the settings refit on the fixed rows",
+   "run_hint": "git apply scripts/research/audit_dec21/cs2/rows_fix.patch, then rows.py, test_d2.py and test_d.py --d2"
+  },
+  {
+   "key": "cs2_between_snapshots",
+   "t": "CS2: S and A-tier matches played since Valve's last snapshot in the live player Elo",
+   "sp": [
+    "CS2"
+   ],
+   "how": "hand",
+   "est": 1,
+   "ar": "games",
+   "kind": "retest",
+   "was": "Dec 21 2026: between Valve's monthly snapshots the live Elo leaves S and A-tier matches out until Valve lists them. Serving a month-old state costs .00341 log loss a series (t 3.19). Putting them in at full weight from bo3.gg read .00027 worse (t 1.11) and every tier at full weight .00009 better (t -.40), so nothing shipped",
+   "due": "2027-11-11",
+   "trigger": "the lockbox year is over; try the matches in with the roster of the day read from bo3.gg line-ups",
+   "gate": "scripts/research/audit_dec21/cs2/prereg.md test B: served form, held log loss lower at t by month <= -2, top 50 no worse than +.0005",
+   "run_hint": "python3 scripts/research/audit_dec21/cs2/rows_served.py"
+  },
+  {
+   "key": "cs2_dec21_confirm",
+   "t": "CS2 series chance: round share beyond ARKRWA, on new months",
+   "sp": [
+    "CS2"
+   ],
+   "how": "hand",
+   "est": 1,
+   "ar": "games",
+   "kind": "retest",
+   "was": "Dec 21 2026: it passed on a held window many tests have read: .58793 to .58700 (t by month -2.54, 13 of 17; top 50 .64859 to .64351, t -2.52). The event odds refit on it read Swiss stages 9.645 to 8.928 through Nov 10 (t -3.07, 15 stages) and bracket titles 1.586 to 1.629 (t 1.25, 27 brackets)",
+   "due": "2027-11-11",
+   "trigger": "CS2 from Nov 11 2026 is over",
+   "gate": "the term taken off the live model on those months: log loss worse without it on every series and bracket titles not worse at t >= 2 by bracket, else it comes off",
+   "run_hint": "python3 scripts/cs2_players.py --game with LOCK moved to the end of the lockbox year"
+  },
+  {
+   "key": "cs2_esea_start_level",
+   "t": "CS2 player Elo: a new pro starts at his ESEA rating",
+   "sp": [
+    "CS2"
+   ],
+   "how": "hand",
+   "est": 1,
+   "ar": "games",
+   "kind": "retest",
+   "was": "Dec 21 2026: held .58700 to .58682 (t by month -3.35, 13 of 17 months), not shipped. Three players of the tune window had an ESEA record, the division levels were fit inside the held window, and the test tied a player to his account from lineups seen after the series it scored",
+   "due": "2027-11-11",
+   "trigger": "the lockbox year is over: tune is then Jul 2025 to Nov 10 2026 and the held months are new",
+   "gate": "a start level known the day before the series (tie, ESEA rating, region offset and division levels all from before it): held log loss lower at t by month <= -2, same sign on tune, top 50 not worse, and lower on the series that hold a new pro",
+   "run_hint": "python3 scripts/cs2_start.py, then scripts/research/audit_dec21/cs2/test_c.py --pit with the windows moved and the tie cut at the series day"
   }
  ]
 }

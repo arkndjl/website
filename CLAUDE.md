@@ -251,8 +251,7 @@
   is the page's one rule (`roleFrom()`: AWPer at 25% sniper kills, else the highest of entry / support / lurker, else rifler) and
   `mix` is its split, drawn as a bar. Role+ (`rolePlus()`, `ROLE_BASE`): his role's own plus stat against the Main players in that
   role, 100 = the average one, 10 = one SD. Player cards: `P.player`, `/1nt/cast/?s=player&p=<name>`, radar against the role average.
-  One model input still reads pugs until it passes on official maps (retest `esea_grade_official`): the win model's player
-  grade (.20); it is not shown. The map chance is league only (`mapDevs`).
+  No win chance reads pugs: the player grade has had no weight since Nov 30 (`PREVIEW_W.rating` 0). The map chance is league only (`mapDevs`).
 - Plus stats (Nov 30; `PLUS` / `plus()` in fetch_esea.mjs): baseline = Main players with 200+ rounds over the archive's last three
   seasons (`research/esea_matches.json.gz`), 100 = average, 10 = one SD. Forms picked held out (`scripts/research/plus_nov30/test.mjs`
   -> `research/plus_nov30.json`: first half of a player's league maps predicting the stat's target in his second, t >= 2 on Main
@@ -409,9 +408,10 @@
   days old. esea.yml starts the workflow when the file is over eight days old; data/freshness.json lists it under esea.
   `python3 scripts/esea_world.py --test` after a change (build gate). Process entry "World rank".
 - Round 2 (Noah, Nov 30; `scripts/research/arkrank_nov30/factors.py` -> `data/arkrank_factors.json`, read through
-  `esea_rate.factors()`): eleven terms tried held out beside the two ratings. Shipped: head to head over the trailing year in
-  the pro ARK order (`h2h` in cs2_model.build, t -3.86; not yet in the series chance, retest `arkrank_h2h_series`) and playoff
-  series won last season for ESEA fives (4.7 Elo each, t -3.31). Failed: prize money, paid placements, team Elo, S-tier titles,
+  `esea_rate.factors()`): eleven terms tried held out beside the two ratings. Shipped: playoff
+  series won last season for ESEA fives (4.7 Elo each, t -3.31). Head to head over the trailing year passed on the three-term
+  model (t -3.86) and moved the pro ARK order until Dec 21, when it failed beside ARKRWA (t 3.73, top 50 2.62; `retest` in the
+  file takes it out, retest `arkrank_h2h_series`). Failed: prize money, paid placements, team Elo, S-tier titles,
   a region constant (pro); team Elo, head to head, win share, division title (ESEA); retests `arkrank_factors_pro` / `_esea`.
   Idle limit (the idle time past which under half of fives come back with three of the same five): pro 60 days counted back
   from the last Valve series on file (`arkPool.idle` in data/cs2.json), ESEA 90 days; retest `arkrank_idle`. One five once:
@@ -437,6 +437,23 @@
   in data/esea.json when it has one, else its league region's plate. `px/flag.html` draws region plates (`data-flag` carries the code).
   Plates (Noah, Nov 30; `scripts/pixelart.py`): a colour a region, teal NA, red SA, orange ASIA, purple OCE, yellow AF (blue is the EU
   flag's, never a plate's), letters set by hand on an even width so they sit dead centre.
+
+## Pro CS2 series chance: player terms, start levels, settings guard (Dec 21)
+
+- The chance is player Elo, VRS points, the team map rating, the five's ARKRWA, and their round share beyond it (`Live.terms()` and
+  `RoundShare` in scripts/cs2_players.py: a ridge regression of every map on its ten players, solved on the 1st and 16th;
+  held .58793 to .58700, t by month -2.54). A shipped term stays on until a refit reads it worse (`term_on()`: held log loss not
+  lower on every series, or the top 50 worse at t >= 1 by month). Until Dec 21 every refit had to clear the ship gate again, and
+  ARKRWA was out of the ARK Ranking from Dec 1 with nothing saying so.
+- Not shipped: a new pro started at his ESEA rating on the pro scale (`scripts/cs2_start.py`, `start` in data/cs2_fit.json; held
+  t -3.35). The ESEA archive starts in April 2025, so tune held three such players and its sign could not be read, and the test
+  tied players from lineups seen after the series it scored (retest `cs2_esea_start_level`). Everyone starts at `mu_new`.
+- Every fitted block writes the settings it was fit on (`on`); `scripts/cs2_sig.py` lists the ones left behind and its command,
+  and the build gate fails on them. After a change to the rating's or the Elo's settings run what it names in the same PR. The full
+  player fit takes about two minutes since the rating pass sums by map side.
+- No fit reads an outcome after Nov 10 2026 (`LOCK`). Tests and failures: `scripts/research/audit_dec21/cs2/` (`prereg.md` first;
+  retests `cs2_weights_by_known`, `cs2_repeat_series_copy`, `cs2_between_snapshots`, `cs2_esea_start_level`, `cs2_dec21_confirm`).
+  The event odds and Pick'Em read the same chance: Swiss stages 9.645 to 8.928 held (t -3.07), bracket titles 1.586 to 1.629 (t 1.25).
 
 ## CS2 team cards (ARK Ranking dropdown and teamGFX; Noah, Nov 30)
 

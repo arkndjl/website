@@ -1,24 +1,27 @@
 {
+ "on": {
+  "rating": "h=180 k=25 opp=1 prior=0 it=32 pm=0.5 ssg=0.75 tp=1"
+ },
  "h": 182,
  "held": "2025-07-01",
  "cuts": [
   "2024-07-01",
-  "2026-06-01"
+  "2026-05-01"
  ],
  "nTrain": 4768,
- "nHeld": 10679,
- "playersHeld": 1299,
+ "nHeld": 9681,
+ "playersHeld": 1255,
  "rmseRWA": {
-  "flat": 0.43,
-  "rate": 0.4666,
-  "age": 0.4491,
-  "proj": 0.4503
+  "flat": 0.4361,
+  "rate": 0.4705,
+  "age": 0.4528,
+  "proj": 0.4537
  },
  "slope": {
-  "flat": 0.97,
-  "rate": 0.996,
-  "age": 0.995,
-  "proj": 0.994
+  "flat": 0.968,
+  "rate": 0.994,
+  "age": 0.993,
+  "proj": 0.992
  },
  "c": {
   "rate": [
@@ -44,44 +47,44 @@
  },
  "vs": {
   "rate-flat": {
-   "t": 8.01,
+   "t": 7.76,
    "monthsWon": [
     3,
-    12
+    11
    ],
-   "players": 1299
+   "players": 1255
   },
   "age-flat": {
-   "t": 5.53,
+   "t": 5.23,
    "monthsWon": [
     3,
-    12
+    11
    ],
-   "players": 1299
+   "players": 1255
   },
   "proj-flat": {
-   "t": 5.61,
+   "t": 5.28,
    "monthsWon": [
     3,
-    12
+    11
    ],
-   "players": 1299
+   "players": 1255
   },
   "age-rate": {
-   "t": -10.32,
+   "t": -10.92,
    "monthsWon": [
-    12,
-    12
+    11,
+    11
    ],
-   "players": 1299
+   "players": 1255
   },
   "proj-age": {
-   "t": 0.53,
+   "t": 0.0,
    "monthsWon": [
     5,
-    12
+    11
    ],
-   "players": 1299
+   "players": 1255
   }
  },
  "keep": null

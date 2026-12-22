@@ -70,7 +70,7 @@ OUT = ROOT / "data" / "cs2.json"
 LOGOS = ROOT / "static" / "img" / "cs2"
 SAMPLE = VRS / "data" / "matchdata_sample_20230829.json"
 TUNE = ("2024-08-07", "2025-06-30")
-HELD = ("2025-07-01", "2099-12-31")
+HELD = ("2025-07-01", "2026-11-10")   # Nov 11 2026 on is the lockbox year: not read here
 BURN = "2024-03-15"
 TOP = 50
 ARK_N = 300  # ARK Ranking depth (was 100 before the lower-tier teams joined the pool, Nov 23 2026)
@@ -95,8 +95,19 @@ def kfac(p, n):
 
 
 def warm_start(p):
-    """Valve's 2022-23 sample season played forward (nicks join the live rosters); centred on its mean."""
-    if not SAMPLE.exists() or not p.get("warm"):
+    """Where a player starts: Valve's 2022-23 sample season played forward (nicks join the live rosters; centred on its mean),
+    else his ESEA rating on the pro scale (scripts/cs2_start.py, Dec 21 2026) while the setting `start` is on."""
+    es = {}
+    if p.get("start"):
+        es = {q: v[0] for q, v in json.loads((ROOT / "data" / "cs2_start.json").read_text())["by"].items()}
+    return {**es, **sample_start(p)}
+
+
+def sample_start(p):
+    if not p.get("warm"):
+        return {}
+    if not SAMPLE.exists():   # the board shifts about 60 Elo without it: a runner that lost Valve's repo says so
+        print(f"cs2: {SAMPLE.name} is missing, every player starts at {p['mu_new']}", file=sys.stderr)
         return {}
     d = json.load(open(SAMPLE))
     pl, pn = {}, defaultdict(int)
@@ -369,7 +380,7 @@ def fit():
     mwin = sum(float(ours[[r["d"][:7] == mo for r in he]].mean()) < float(old[[r["d"][:7] == mo for r in he]].mean())
                for mo in months)
     out = {"params": p, "teamMaps": cs2_bo3.TM, "nJoined": len(bo3.joined), "nSeriesFit": len(series),
-           "monthsBeatOld": [mwin, len(months)], "weights": live, "weightsTune": wts, "tune": list(TUNE), "held": [HELD[0], rows[-1]["d"]],
+           "monthsBeatOld": [mwin, len(months)], "weights": live, "weightsTune": wts, "tune": list(TUNE), "held": [HELD[0], min(HELD[1], rows[-1]["d"])],
            "nTune": len(tr), "score": score, "calibration": cal,
            "failed": [
                {"term": "team-name Elo beside player Elo", "note": "player + team: held t +0.2 (all), +0.4 (top 50)"},
@@ -568,16 +579,15 @@ def build():
         v = vt.get(k)
         return x / 400, (v[1] if v else 400) / 400, v
 
-    # the five's player rating (scripts/cs2_players.py) as a fourth logit term, on when its held-out test passed
+    # the five's ARKRWA and round share beyond it (scripts/cs2_players.py Live) as the logit terms after the first three
     import cs2_players
     live = cs2_players.Live(bo3)
     if live.w:
         W = {k: np.array(v) for k, v in live.w.items()}
 
     def pz(ka, kb, ra=None, rb=None, d="now"):
-        if not live.w:
-            return 0.0
-        return live.z(ra or st["lastros"].get(ka), ka, rb or st["lastros"].get(kb), kb, d)
+        """The player terms times their weights are added by logit_ab and the results table."""
+        return live.terms(ra or st["lastros"].get(ka), ka, rb or st["lastros"].get(kb), kb, d) if live.w else []
 
     def tmap(ka, kb, bo):
         """bo3 team map rating, series logit through the veto (0 when either team has no bo3 id)."""
@@ -618,7 +628,7 @@ def build():
         xb, vb, rb = strength(kb)
         if w is None:
             w = W["top"] if (ra and rb and ra[0] <= TOP and rb[0] <= TOP) else W["rest"]
-        return w[0] * (xa - xb) + w[1] * (va - vb) + w[2] * tmap(ka, kb, bo) + (w[3] * pz(ka, kb) if len(w) > 3 else 0)
+        return w[0] * (xa - xb) + w[1] * (va - vb) + w[2] * tmap(ka, kb, bo) + sum(a * b for a, b in zip(w[3:], pz(ka, kb)))
 
     def chance(ka, kb, bo=3):
         return float(1 / (1 + math.exp(-logit_ab(ka, kb, bo))))
@@ -633,7 +643,9 @@ def build():
     # that only plays Valve-listed series looks up to a month idler than it is when counted from today
     cut = (min(dt.date.today(), dt.date.fromisoformat(H.get("lastVrs") or today)) - dt.timedelta(days=AF["idlePro"])).isoformat()
     # head to head (Nov 30 2026, factors.py: held -.0010, t by month -3.86, 17 of 17): the two teams' net series wins
-    # over the trailing 365 days, capped at 3; it moves the ARK order only (the series chance waits on its own test)
+    # over the trailing 365 days, capped at 3; it moved the ARK order only. Out since Dec 21 2026: beside ARKRWA the
+    # fitted weight turns negative and held log loss is worse (t by month 3.73, top 50 2.62; `retest` in
+    # data/arkrank_factors.json, read by esea_rate.factors())
     d365 = (dt.date.today() - dt.timedelta(days=365)).isoformat()
     meet = defaultdict(int)
     for r in rows:
@@ -952,8 +964,8 @@ def build():
         if r is None:
             continue
         w = W["top"] if r["top"] else W["rest"]
-        zz = pz(r["a"], r["b"], r["r"][4], r["r"][5], r["d"]) if len(w) > 3 else 0
-        p0 = 1 / (1 + math.exp(-(w[0] * r["x"] + w[1] * r["v"] + w[2] * r["t"] + (w[3] * zz if len(w) > 3 else 0))))
+        zz = sum(a * b for a, b in zip(w[3:], pz(r["a"], r["b"], r["r"][4], r["r"][5], r["d"])))
+        p0 = 1 / (1 + math.exp(-(w[0] * r["x"] + w[1] * r["v"] + w[2] * r["t"] + zz)))
         pa = p0 if r["a"] == ka else 1 - p0
         res.append({"ts": ts, "a": names.get(ka, a), "b": names.get(kb, b), "ka": ka, "kb": kb, "sa": sa, "sb": sb,
                     "fmt": fmt, "event": ev, "pa": round(float(pa), 4), "fair": [fair(pa), fair(1 - pa)],

@@ -366,7 +366,7 @@ def fit():
     C = Ctx()
     cv = curve_fit(C)
     fv = fee_fit(C, cv)
-    FIT.write_text(json.dumps({"asof": dt.date.today().isoformat(), "curve": cv, "fees": fv}, indent=1))
+    FIT.write_text(json.dumps({"asof": dt.date.today().isoformat(), "on": P.cs2_sig.on(), "curve": cv, "fees": fv}, indent=1))
 
 
 # ---------------------------------------------------------------- live
