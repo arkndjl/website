@@ -21,9 +21,13 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import nba_games as N
+import nba_mktval
 
-CORE = ['elo', 'eff', 'mkt', 'home']
-CANDS = ['lin', 'rest', 'b2b', 'roster', 'trav', 'tz', 'alt', 'n4', 'b2bRoad', 'po', 'early', 'eloPo']
+# lin stays in by rule: the filter passed its gate beside it, and without it the forward selection would leave the lineup
+# to the filter alone, a form no gate has read (Dec 21 2026)
+CORE = ['elo', 'eff', 'mkt', 'mv', 'home', 'lin']
+OFF = {'mv': None}              # the filter off, for the walks that do not read it (each with it is minutes longer)
+CANDS = ['rest', 'b2b', 'roster', 'trav', 'tz', 'alt', 'n4', 'b2bRoad', 'po', 'early', 'eloPo']
 
 
 def load_inj():
@@ -52,7 +56,7 @@ def measure_P(games, names, inj, params):
     acc = {}
     rates = lambda: {k: round(v[0] / v[1], 3) for k, v in acc.items() if v[2] >= 30}
     days, snaps = [], []
-    m = N.Model(names, {}, inj=inj, **params)
+    m = N.Model(names, {}, inj=inj, **{**params, **OFF})
     for g in games:
         d = N.gday(N.tipdt(g))
         if not days or d > days[-1]:
@@ -81,7 +85,7 @@ def measure_P(games, names, inj, params):
 def b2b_rows(games, names, inj, params, P):
     """every rotation player's team game 2015 on: (season, night two, report exists, status, missed streak, role
     minutes, age, group, played, minutes)"""
-    m = N.Model(names, P, inj=inj, **{**params, 'b2b': {'P': {}, 'M': {}}})
+    m = N.Model(names, P, inj=inj, **{**params, **OFF, 'b2b': {'P': {}, 'M': {}}})
     rows = []
     for g in games:
         m.feats(g)
@@ -181,6 +185,11 @@ def fit():
         # without the reports P holds only the no-report rates and live reads every listed player at .9 to play
         # (data/nba_games_fit.json shipped that way until Nov 4 2026)
         sys.exit(f'nba fit: {len(inj)} games with an injury report; run scripts/nba_inj_hist.py 2020 2026')
+    gaps = N.new_box_gaps(games)
+    if gaps:
+        # a team-season with no player lines walks at its opening roster all season, and its rows carry that lineup
+        # into the weights (the Bulls and Pelicans through 2017-18 already do: N.KNOWN_NOBOX)
+        sys.exit('nba fit: team-seasons short of box scores (season team share): ' + ', '.join(gaps))
     # rk: last summer's draftees join their team's lineup at their slot's rookie ARKPM and minutes until they play
     # (scripts/nba_roster_research.py, Oct 2026: 2015-21 t -3.2, 2022-26 t -3.0); rkc: a college draftee's value from
     # his slot and final college BPM (nba_roster_research.py --priors: t -1.5, held out -.001; player level t -3.1/-3.1).
@@ -216,7 +225,10 @@ def fit():
     # noisier. tlin: the totals' lineup term, each side's offense lineup (oxpm) minus defense lineup (dxpm) against its
     # own baselines, summed over both teams: totals 2015-21 -.018 (t -2.4), 2022-26 -.034 (t -2.4). The report-only part
     # adds nothing (t -0.7 / -0.1) and ARC's O/D split is weaker on 2015-21 (t -1.2)
-    base = {'hl': 20.0, 'carry': 0.5, 'elo_k': 20.0, 'mk': 0.1, 'mrev': 0.5, 'tk': 0.2, 'rhl': 10.0, 'hca': 2.4, 'rk': 1, 'rkc': 1, 'rs': 0.25,
+    # mv: a state-space filter over teams and players on the closes and results (nba_mktval.py), beside the market
+    # rating; scripts/research/audit_dec21/hoops, Dec 21 2026: 2015-21 -.021 (t -3.2), 2022-26 -.027 (t -2.5). Its
+    # settings are in nba_mktval.MARGIN and are not on the grid
+    base = {'mv': dict(nba_mktval.MARGIN), 'hl': 20.0, 'carry': 0.5, 'elo_k': 20.0, 'mk': 0.1, 'mrev': 0.5, 'tk': 0.2, 'rhl': 10.0, 'hca': 2.4, 'rk': 1, 'rkc': 1, 'rs': 0.25,
             'tcar': 0.25, 'tphl': 80.0, 'ret': 1000, 'retm': 0.85, 'lk_mkt': 0.5, 'lk_opp': 1.0,
             'lw3o': 0.75, 'lw3d': 0.75, 'arcw': 0.25, 'tlin': 'xpm'}
     # P (every game's reports) is what the live model reads; the walk-forward below reads PT, each game day's rates
@@ -233,7 +245,7 @@ def fit():
 
     # 1. rating memory and market steps, on 2015-21 error with every base input in
     grid = []
-    feats0 = CORE + ['lin', 'rest', 'b2b']
+    feats0 = CORE + ['rest', 'b2b']
     cands = []
     for hl in (12, 20, 30):
         for carry in (0.3, 0.5, 0.7):
@@ -313,7 +325,7 @@ def fit():
     tpred = wf(TX, ty, S)
     tgrid = []
     for thl in (2.0, 3.0, 4.0, 5.0, 7.0, 10.0, 14.0):
-        TXh = absm(design(games, names, PT, {**best, 'thl': thl}, inj, feats0)[2], Xm, y, S)
+        TXh = absm(design(games, names, PT, {**best, **OFF, 'thl': thl}, inj, feats0)[2], Xm, y, S)
         pr = wf(TXh, ty, S)
         tgrid.append((float(np.mean(np.abs(pr[k1] - ty[k1]))), thl, TXh, pr))
         print('thl', thl, round(tgrid[-1][0], 4), flush=True)
@@ -398,11 +410,16 @@ def fit():
     # what each kept input is worth: held-out error with it dropped
     drop = {}
     for f in feats:
-        if f in CORE and f != 'mkt':
+        if f in CORE and f not in ('mkt', 'mv', 'lin'):
             continue
         pr = wf(mat(X, [x for x in feats if x != f]), y, S)
         drop[f] = {'mae2015_21': round(float(np.mean(np.abs(pr[k1] - y[k1]))), 4), 'mae2022_26': round(float(np.mean(np.abs(pr[k2] - y[k2]))), 4),
                    't2022_26': round(paired_t(np.abs(pred[k2] - y[k2]), np.abs(pr[k2] - y[k2])), 2)}
+
+    # the closes enter twice (the team rating and the player filter): what the two are worth together
+    pr = wf(mat(X, [x for x in feats if x not in ('mkt', 'mv')]), y, S)
+    drop['mkt+mv'] = {'mae2015_21': round(float(np.mean(np.abs(pr[k1] - y[k1]))), 4), 'mae2022_26': round(float(np.mean(np.abs(pr[k2] - y[k2]))), 4),
+                      't2022_26': round(paired_t(np.abs(pred[k2] - y[k2]), np.abs(pr[k2] - y[k2])), 2)}
 
     b = np.linalg.lstsq(Xm, y, rcond=None)[0]
     r = y - Xm @ b; s2 = r @ r / (len(y) - len(b)); cov = s2 * np.linalg.inv(Xm.T @ Xm)
@@ -413,6 +430,9 @@ def fit():
            'sd': round(win_sd, 2), 'sdBySeason': {str(k): round(v, 2) for k, v in sd_by.items()}, 'sdFixed2015_21': float(min(sds)[1]), 'resSd': round(res_sd, 2), 'tsd': round(float(np.nanstd(tpred - ty)), 2),
            'totalsHalfLife': tsel, 'P': P, 'Pn': Pn, 'test': test, 'bySeason': by_season, 'calib': calib, 'drop': drop, 'select': steps,
            'grid': [[round(e, 4), {kk: v for kk, v in p.items() if base.get(kk) != v}] for e, p in grid]}
+    kn = N.box_gaps(games)
+    out['noBox'] = {'teamSeasons': sorted(f'{s_} {t_}' for s_, t_ in kn),
+                    'rows': int(sum(1 for g, _, _ in D if g['S'] >= N.SCORE_FROM and ((g['S'], g['h']) in kn or (g['S'], g['a']) in kn)))}
     with open(N.FIT, 'w') as f:
         json.dump(out, f, indent=1)
     print(json.dumps({k: v for k, v in out.items() if k not in ('grid', 'select', 'bySeason', 'Pn')}, indent=1))

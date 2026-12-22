@@ -555,6 +555,18 @@
   `cbb_spots_ot_break`). A column built from a team's next game counts only games on the schedule beforehand: inside a bracket
   the next game exists only for the winner, and the lookahead column passed on that leak until it was read without it.
 
+## NBA game model: season rosters and the market player filter (Dec 22)
+
+- A season opens on its opening rosters alone (`OPEN_MIN` in nba_games.py): the history had kept every departed player on his
+  old team (55 a team on opening night 2025-26), so the play chances were measured on men who were gone. `--test` guards it.
+  After any change to who is on a roster refit `nba_play.py --fit`, then `nba_games.py --fit --keep-params`, `games_wf/nba_wf.py`,
+  `games_picks.py --fit` and `--rules`, `units.py --fit`, `cover.py --fit`, `nba_players.py --fit`.
+- `mv` (`scripts/nba_mktval.py`): a state-space filter over teams and players on earlier closes and results, beside the
+  market rating (held margin MAE 10.702 to 10.676, t -2.54; `scripts/research/audit_dec21/hoops/`, `prereg.md`). It needs numpy, loaded only by
+  a walk that passes `mv`. The team side of a margin is `Model.parts()`, the one list the ranking, the season sims, the lottery and
+  the rating studies read: a new team input is added there, never in a copy. The totals copy and the same idea on the CBB market gap
+  failed (retests `nba_total_market_filter`, `cbb_market_gap_filter`); 2026-27 confirms or takes it out (`nba_market_filter_confirm`).
+
 ## ARK Rankings against the public ratings (NHL, NBA, NFL, CFB; Dec 9)
 
 - `scripts/research/rank_vs_public_dec09/` (`prereg.md` first; `core.py`, then `nhl.py`, `nba.py`, `nfl.py`, `cfb.mjs` + `cfb.py`) ->

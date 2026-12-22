@@ -1,0 +1,1770 @@
+{
+ "nba tune without mv": {
+  "games": 8874,
+  "model": 9.894,
+  "close": 9.743,
+  "gap": 0.151,
+  "t": 6.2,
+  "slope": 0.85,
+  "cuts": {
+   "games played, the side with fewer": [
+    {
+     "from": null,
+     "to": 5,
+     "games": 552,
+     "gap": 0.161,
+     "t": 1.4,
+     "share": 0.07
+    },
+    {
+     "from": 5,
+     "to": 12,
+     "games": 755,
+     "gap": 0.061,
+     "t": 0.8,
+     "share": 0.03
+    },
+    {
+     "from": 12,
+     "to": 25,
+     "games": 1385,
+     "gap": 0.067,
+     "t": 1.2,
+     "share": 0.07
+    },
+    {
+     "from": 25,
+     "to": 40,
+     "games": 1580,
+     "gap": 0.13,
+     "t": 2.8,
+     "share": 0.15
+    },
+    {
+     "from": 40,
+     "to": 60,
+     "games": 2085,
+     "gap": 0.074,
+     "t": 1.6,
+     "share": 0.12
+    },
+    {
+     "from": 60,
+     "to": null,
+     "games": 2517,
+     "gap": 0.299,
+     "t": 5.8,
+     "share": 0.56
+    }
+   ],
+   "days since opening day": [
+    {
+     "from": null,
+     "to": 14,
+     "games": 697,
+     "gap": 0.156,
+     "t": 1.6,
+     "share": 0.08
+    },
+    {
+     "from": 14,
+     "to": 30,
+     "games": 822,
+     "gap": 0.058,
+     "t": 0.8,
+     "share": 0.04
+    },
+    {
+     "from": 30,
+     "to": 60,
+     "games": 1536,
+     "gap": 0.051,
+     "t": 1.0,
+     "share": 0.06
+    },
+    {
+     "from": 60,
+     "to": 90,
+     "games": 1485,
+     "gap": 0.139,
+     "t": 2.9,
+     "share": 0.15
+    },
+    {
+     "from": 90,
+     "to": 120,
+     "games": 1377,
+     "gap": 0.091,
+     "t": 1.5,
+     "share": 0.09
+    },
+    {
+     "from": 120,
+     "to": null,
+     "games": 2957,
+     "gap": 0.262,
+     "t": 5.6,
+     "share": 0.58
+    }
+   ],
+   "|line|": [
+    {
+     "from": null,
+     "to": 3,
+     "games": 1840,
+     "gap": 0.138,
+     "t": 2.7,
+     "share": 0.19
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "games": 2816,
+     "gap": 0.165,
+     "t": 3.9,
+     "share": 0.35
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "games": 2727,
+     "gap": 0.171,
+     "t": 3.8,
+     "share": 0.35
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "games": 1319,
+     "gap": 0.114,
+     "t": 1.6,
+     "share": 0.11
+    },
+    {
+     "from": 15,
+     "to": null,
+     "games": 172,
+     "gap": 0.048,
+     "t": 0.2,
+     "share": 0.01
+    }
+   ],
+   "|model less close|": [
+    {
+     "from": null,
+     "to": 1,
+     "games": 3053,
+     "gap": -0.013,
+     "t": -1.2,
+     "share": -0.03
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "games": 2518,
+     "gap": 0.022,
+     "t": 0.8,
+     "share": 0.04
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "games": 1624,
+     "gap": 0.2,
+     "t": 3.5,
+     "share": 0.24
+    },
+    {
+     "from": 3,
+     "to": 5,
+     "games": 1291,
+     "gap": 0.474,
+     "t": 4.8,
+     "share": 0.46
+    },
+    {
+     "from": 5,
+     "to": null,
+     "games": 388,
+     "gap": 1.001,
+     "t": 3.2,
+     "share": 0.29
+    }
+   ],
+   "season": [
+    {
+     "from": null,
+     "to": 2016,
+     "games": 1311,
+     "gap": 0.174,
+     "t": 2.7,
+     "share": 0.17
+    },
+    {
+     "from": 2016,
+     "to": 2017,
+     "games": 1316,
+     "gap": 0.111,
+     "t": 1.9,
+     "share": 0.11
+    },
+    {
+     "from": 2017,
+     "to": 2018,
+     "games": 1309,
+     "gap": 0.102,
+     "t": 1.6,
+     "share": 0.1
+    },
+    {
+     "from": 2018,
+     "to": 2019,
+     "games": 1312,
+     "gap": 0.28,
+     "t": 4.0,
+     "share": 0.27
+    },
+    {
+     "from": 2019,
+     "to": 2020,
+     "games": 1312,
+     "gap": 0.135,
+     "t": 2.3,
+     "share": 0.13
+    },
+    {
+     "from": 2020,
+     "to": 2021,
+     "games": 1143,
+     "gap": 0.085,
+     "t": 1.3,
+     "share": 0.07
+    },
+    {
+     "from": 2021,
+     "to": null,
+     "games": 1171,
+     "gap": 0.163,
+     "t": 2.5,
+     "share": 0.14
+    }
+   ],
+   "report news, lineup points": [
+    {
+     "from": null,
+     "to": 0.3,
+     "games": 7456,
+     "gap": 0.154,
+     "t": 5.8,
+     "share": 0.85
+    },
+    {
+     "from": 0.3,
+     "to": 1,
+     "games": 727,
+     "gap": 0.058,
+     "t": 0.7,
+     "share": 0.03
+    },
+    {
+     "from": 1,
+     "to": 2.5,
+     "games": 492,
+     "gap": 0.244,
+     "t": 2.2,
+     "share": 0.09
+    },
+    {
+     "from": 2.5,
+     "to": 5,
+     "games": 164,
+     "gap": 0.143,
+     "t": 0.7,
+     "share": 0.02
+    },
+    {
+     "from": 5,
+     "to": null,
+     "games": 35,
+     "gap": 0.272,
+     "t": 0.4,
+     "share": 0.01
+    }
+   ],
+   "playoffs": [
+    {
+     "from": null,
+     "to": 0.5,
+     "games": 8296,
+     "gap": 0.146,
+     "t": 5.8,
+     "share": 0.9
+    },
+    {
+     "from": 0.5,
+     "to": null,
+     "games": 578,
+     "gap": 0.222,
+     "t": 2.2,
+     "share": 0.1
+    }
+   ]
+  }
+ },
+ "nba held without mv": {
+  "games": 6604,
+  "model": 10.702,
+  "close": 10.564,
+  "gap": 0.137,
+  "t": 5.5,
+  "slope": 0.88,
+  "cuts": {
+   "games played, the side with fewer": [
+    {
+     "from": null,
+     "to": 5,
+     "games": 395,
+     "gap": 0.059,
+     "t": 0.5,
+     "share": 0.03
+    },
+    {
+     "from": 5,
+     "to": 12,
+     "games": 537,
+     "gap": 0.12,
+     "t": 1.7,
+     "share": 0.07
+    },
+    {
+     "from": 12,
+     "to": 25,
+     "games": 985,
+     "gap": 0.06,
+     "t": 1.2,
+     "share": 0.07
+    },
+    {
+     "from": 25,
+     "to": 40,
+     "games": 1131,
+     "gap": 0.108,
+     "t": 1.8,
+     "share": 0.13
+    },
+    {
+     "from": 40,
+     "to": 60,
+     "games": 1491,
+     "gap": 0.151,
+     "t": 2.9,
+     "share": 0.25
+    },
+    {
+     "from": 60,
+     "to": null,
+     "games": 2065,
+     "gap": 0.2,
+     "t": 3.9,
+     "share": 0.46
+    }
+   ],
+   "days since opening day": [
+    {
+     "from": null,
+     "to": 14,
+     "games": 517,
+     "gap": 0.065,
+     "t": 0.7,
+     "share": 0.04
+    },
+    {
+     "from": 14,
+     "to": 30,
+     "games": 592,
+     "gap": 0.116,
+     "t": 1.8,
+     "share": 0.08
+    },
+    {
+     "from": 30,
+     "to": 60,
+     "games": 996,
+     "gap": 0.084,
+     "t": 1.7,
+     "share": 0.09
+    },
+    {
+     "from": 60,
+     "to": 90,
+     "games": 1086,
+     "gap": 0.075,
+     "t": 1.2,
+     "share": 0.09
+    },
+    {
+     "from": 90,
+     "to": 120,
+     "games": 1002,
+     "gap": 0.16,
+     "t": 2.5,
+     "share": 0.18
+    },
+    {
+     "from": 120,
+     "to": null,
+     "games": 2411,
+     "gap": 0.199,
+     "t": 4.3,
+     "share": 0.53
+    }
+   ],
+   "|line|": [
+    {
+     "from": null,
+     "to": 3,
+     "games": 1402,
+     "gap": 0.116,
+     "t": 2.2,
+     "share": 0.18
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "games": 1996,
+     "gap": 0.129,
+     "t": 2.8,
+     "share": 0.28
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "games": 1890,
+     "gap": 0.129,
+     "t": 2.7,
+     "share": 0.27
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "games": 1074,
+     "gap": 0.2,
+     "t": 3.1,
+     "share": 0.24
+    },
+    {
+     "from": 15,
+     "to": null,
+     "games": 242,
+     "gap": 0.112,
+     "t": 0.7,
+     "share": 0.03
+    }
+   ],
+   "|model less close|": [
+    {
+     "from": null,
+     "to": 1,
+     "games": 2554,
+     "gap": 0.032,
+     "t": 3.0,
+     "share": 0.09
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "games": 1984,
+     "gap": 0.074,
+     "t": 2.3,
+     "share": 0.16
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "games": 1126,
+     "gap": 0.217,
+     "t": 3.0,
+     "share": 0.27
+    },
+    {
+     "from": 3,
+     "to": 5,
+     "games": 755,
+     "gap": 0.429,
+     "t": 3.3,
+     "share": 0.36
+    },
+    {
+     "from": 5,
+     "to": null,
+     "games": 185,
+     "gap": 0.592,
+     "t": 1.4,
+     "share": 0.12
+    }
+   ],
+   "season": [
+    {
+     "from": null,
+     "to": 2023,
+     "games": 1323,
+     "gap": 0.156,
+     "t": 2.6,
+     "share": 0.23
+    },
+    {
+     "from": 2023,
+     "to": 2024,
+     "games": 1320,
+     "gap": 0.107,
+     "t": 2.1,
+     "share": 0.16
+    },
+    {
+     "from": 2024,
+     "to": 2025,
+     "games": 1319,
+     "gap": 0.109,
+     "t": 2.0,
+     "share": 0.16
+    },
+    {
+     "from": 2025,
+     "to": 2026,
+     "games": 1320,
+     "gap": 0.174,
+     "t": 3.2,
+     "share": 0.25
+    },
+    {
+     "from": 2026,
+     "to": null,
+     "games": 1322,
+     "gap": 0.141,
+     "t": 2.3,
+     "share": 0.21
+    }
+   ],
+   "report news, lineup points": [
+    {
+     "from": null,
+     "to": 0.3,
+     "games": 1643,
+     "gap": 0.111,
+     "t": 2.4,
+     "share": 0.2
+    },
+    {
+     "from": 0.3,
+     "to": 1,
+     "games": 2374,
+     "gap": 0.101,
+     "t": 2.5,
+     "share": 0.26
+    },
+    {
+     "from": 1,
+     "to": 2.5,
+     "games": 1773,
+     "gap": 0.188,
+     "t": 3.6,
+     "share": 0.37
+    },
+    {
+     "from": 2.5,
+     "to": 5,
+     "games": 654,
+     "gap": 0.177,
+     "t": 2.0,
+     "share": 0.13
+    },
+    {
+     "from": 5,
+     "to": null,
+     "games": 160,
+     "gap": 0.227,
+     "t": 1.1,
+     "share": 0.04
+    }
+   ],
+   "playoffs": [
+    {
+     "from": null,
+     "to": 0.5,
+     "games": 6182,
+     "gap": 0.148,
+     "t": 5.8,
+     "share": 1.01
+    },
+    {
+     "from": 0.5,
+     "to": null,
+     "games": 422,
+     "gap": -0.013,
+     "t": -0.1,
+     "share": -0.01
+    }
+   ]
+  }
+ },
+ "nba tune": {
+  "games": 8874,
+  "model": 9.873,
+  "close": 9.743,
+  "gap": 0.13,
+  "t": 5.6,
+  "slope": 0.82,
+  "cuts": {
+   "games played, the side with fewer": [
+    {
+     "from": null,
+     "to": 5,
+     "games": 552,
+     "gap": 0.097,
+     "t": 1.0,
+     "share": 0.05
+    },
+    {
+     "from": 5,
+     "to": 12,
+     "games": 755,
+     "gap": 0.027,
+     "t": 0.4,
+     "share": 0.02
+    },
+    {
+     "from": 12,
+     "to": 25,
+     "games": 1385,
+     "gap": 0.06,
+     "t": 1.2,
+     "share": 0.07
+    },
+    {
+     "from": 25,
+     "to": 40,
+     "games": 1580,
+     "gap": 0.121,
+     "t": 2.7,
+     "share": 0.17
+    },
+    {
+     "from": 40,
+     "to": 60,
+     "games": 2085,
+     "gap": 0.046,
+     "t": 1.0,
+     "share": 0.08
+    },
+    {
+     "from": 60,
+     "to": null,
+     "games": 2517,
+     "gap": 0.282,
+     "t": 5.5,
+     "share": 0.62
+    }
+   ],
+   "days since opening day": [
+    {
+     "from": null,
+     "to": 14,
+     "games": 697,
+     "gap": 0.084,
+     "t": 1.0,
+     "share": 0.05
+    },
+    {
+     "from": 14,
+     "to": 30,
+     "games": 822,
+     "gap": 0.025,
+     "t": 0.4,
+     "share": 0.02
+    },
+    {
+     "from": 30,
+     "to": 60,
+     "games": 1536,
+     "gap": 0.063,
+     "t": 1.3,
+     "share": 0.08
+    },
+    {
+     "from": 60,
+     "to": 90,
+     "games": 1485,
+     "gap": 0.122,
+     "t": 2.7,
+     "share": 0.16
+    },
+    {
+     "from": 90,
+     "to": 120,
+     "games": 1377,
+     "gap": 0.061,
+     "t": 1.0,
+     "share": 0.07
+    },
+    {
+     "from": 120,
+     "to": null,
+     "games": 2957,
+     "gap": 0.241,
+     "t": 5.3,
+     "share": 0.62
+    }
+   ],
+   "|line|": [
+    {
+     "from": null,
+     "to": 3,
+     "games": 1840,
+     "gap": 0.115,
+     "t": 2.3,
+     "share": 0.18
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "games": 2816,
+     "gap": 0.135,
+     "t": 3.3,
+     "share": 0.33
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "games": 2727,
+     "gap": 0.161,
+     "t": 3.7,
+     "share": 0.38
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "games": 1319,
+     "gap": 0.084,
+     "t": 1.3,
+     "share": 0.1
+    },
+    {
+     "from": 15,
+     "to": null,
+     "games": 172,
+     "gap": 0.077,
+     "t": 0.4,
+     "share": 0.01
+    }
+   ],
+   "|model less close|": [
+    {
+     "from": null,
+     "to": 1,
+     "games": 3192,
+     "gap": -0.003,
+     "t": -0.3,
+     "share": -0.01
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "games": 2568,
+     "gap": 0.043,
+     "t": 1.4,
+     "share": 0.1
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "games": 1586,
+     "gap": 0.144,
+     "t": 2.5,
+     "share": 0.2
+    },
+    {
+     "from": 3,
+     "to": 5,
+     "games": 1183,
+     "gap": 0.406,
+     "t": 3.9,
+     "share": 0.42
+    },
+    {
+     "from": 5,
+     "to": null,
+     "games": 345,
+     "gap": 1.001,
+     "t": 3.0,
+     "share": 0.3
+    }
+   ],
+   "season": [
+    {
+     "from": null,
+     "to": 2016,
+     "games": 1311,
+     "gap": 0.158,
+     "t": 2.5,
+     "share": 0.18
+    },
+    {
+     "from": 2016,
+     "to": 2017,
+     "games": 1316,
+     "gap": 0.098,
+     "t": 1.7,
+     "share": 0.11
+    },
+    {
+     "from": 2017,
+     "to": 2018,
+     "games": 1309,
+     "gap": 0.086,
+     "t": 1.4,
+     "share": 0.1
+    },
+    {
+     "from": 2018,
+     "to": 2019,
+     "games": 1312,
+     "gap": 0.259,
+     "t": 3.9,
+     "share": 0.29
+    },
+    {
+     "from": 2019,
+     "to": 2020,
+     "games": 1312,
+     "gap": 0.097,
+     "t": 1.7,
+     "share": 0.11
+    },
+    {
+     "from": 2020,
+     "to": 2021,
+     "games": 1143,
+     "gap": 0.08,
+     "t": 1.3,
+     "share": 0.08
+    },
+    {
+     "from": 2021,
+     "to": null,
+     "games": 1171,
+     "gap": 0.126,
+     "t": 2.0,
+     "share": 0.13
+    }
+   ],
+   "report news, lineup points": [
+    {
+     "from": null,
+     "to": 0.3,
+     "games": 7456,
+     "gap": 0.134,
+     "t": 5.3,
+     "share": 0.87
+    },
+    {
+     "from": 0.3,
+     "to": 1,
+     "games": 727,
+     "gap": 0.003,
+     "t": 0.0,
+     "share": 0.0
+    },
+    {
+     "from": 1,
+     "to": 2.5,
+     "games": 492,
+     "gap": 0.241,
+     "t": 2.3,
+     "share": 0.1
+    },
+    {
+     "from": 2.5,
+     "to": 5,
+     "games": 164,
+     "gap": 0.052,
+     "t": 0.3,
+     "share": 0.01
+    },
+    {
+     "from": 5,
+     "to": null,
+     "games": 35,
+     "gap": 0.662,
+     "t": 1.1,
+     "share": 0.02
+    }
+   ],
+   "playoffs": [
+    {
+     "from": null,
+     "to": 0.5,
+     "games": 8296,
+     "gap": 0.124,
+     "t": 5.2,
+     "share": 0.89
+    },
+    {
+     "from": 0.5,
+     "to": null,
+     "games": 578,
+     "gap": 0.212,
+     "t": 2.1,
+     "share": 0.11
+    }
+   ]
+  }
+ },
+ "nba held": {
+  "games": 6604,
+  "model": 10.675,
+  "close": 10.564,
+  "gap": 0.111,
+  "t": 4.8,
+  "slope": 0.83,
+  "cuts": {
+   "games played, the side with fewer": [
+    {
+     "from": null,
+     "to": 5,
+     "games": 395,
+     "gap": 0.137,
+     "t": 1.5,
+     "share": 0.07
+    },
+    {
+     "from": 5,
+     "to": 12,
+     "games": 537,
+     "gap": 0.089,
+     "t": 1.4,
+     "share": 0.07
+    },
+    {
+     "from": 12,
+     "to": 25,
+     "games": 985,
+     "gap": 0.018,
+     "t": 0.4,
+     "share": 0.02
+    },
+    {
+     "from": 25,
+     "to": 40,
+     "games": 1131,
+     "gap": 0.092,
+     "t": 1.7,
+     "share": 0.14
+    },
+    {
+     "from": 40,
+     "to": 60,
+     "games": 1491,
+     "gap": 0.115,
+     "t": 2.3,
+     "share": 0.24
+    },
+    {
+     "from": 60,
+     "to": null,
+     "games": 2065,
+     "gap": 0.162,
+     "t": 3.5,
+     "share": 0.46
+    }
+   ],
+   "days since opening day": [
+    {
+     "from": null,
+     "to": 14,
+     "games": 517,
+     "gap": 0.133,
+     "t": 1.7,
+     "share": 0.09
+    },
+    {
+     "from": 14,
+     "to": 30,
+     "games": 592,
+     "gap": 0.058,
+     "t": 1.0,
+     "share": 0.05
+    },
+    {
+     "from": 30,
+     "to": 60,
+     "games": 996,
+     "gap": 0.055,
+     "t": 1.1,
+     "share": 0.07
+    },
+    {
+     "from": 60,
+     "to": 90,
+     "games": 1086,
+     "gap": 0.065,
+     "t": 1.1,
+     "share": 0.1
+    },
+    {
+     "from": 90,
+     "to": 120,
+     "games": 1002,
+     "gap": 0.121,
+     "t": 2.0,
+     "share": 0.17
+    },
+    {
+     "from": 120,
+     "to": null,
+     "games": 2411,
+     "gap": 0.158,
+     "t": 3.7,
+     "share": 0.52
+    }
+   ],
+   "|line|": [
+    {
+     "from": null,
+     "to": 3,
+     "games": 1402,
+     "gap": 0.118,
+     "t": 2.4,
+     "share": 0.23
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "games": 1996,
+     "gap": 0.12,
+     "t": 2.8,
+     "share": 0.33
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "games": 1890,
+     "gap": 0.106,
+     "t": 2.4,
+     "share": 0.27
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "games": 1074,
+     "gap": 0.11,
+     "t": 1.9,
+     "share": 0.16
+    },
+    {
+     "from": 15,
+     "to": null,
+     "games": 242,
+     "gap": 0.025,
+     "t": 0.2,
+     "share": 0.01
+    }
+   ],
+   "|model less close|": [
+    {
+     "from": null,
+     "to": 1,
+     "games": 2762,
+     "gap": 0.007,
+     "t": 0.7,
+     "share": 0.03
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "games": 2014,
+     "gap": 0.071,
+     "t": 2.2,
+     "share": 0.19
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "games": 1022,
+     "gap": 0.28,
+     "t": 3.6,
+     "share": 0.39
+    },
+    {
+     "from": 3,
+     "to": 5,
+     "games": 693,
+     "gap": 0.458,
+     "t": 3.3,
+     "share": 0.43
+    },
+    {
+     "from": 5,
+     "to": null,
+     "games": 113,
+     "gap": -0.313,
+     "t": -0.6,
+     "share": -0.05
+    }
+   ],
+   "season": [
+    {
+     "from": null,
+     "to": 2023,
+     "games": 1323,
+     "gap": 0.142,
+     "t": 2.7,
+     "share": 0.26
+    },
+    {
+     "from": 2023,
+     "to": 2024,
+     "games": 1320,
+     "gap": 0.039,
+     "t": 0.8,
+     "share": 0.07
+    },
+    {
+     "from": 2024,
+     "to": 2025,
+     "games": 1319,
+     "gap": 0.078,
+     "t": 1.6,
+     "share": 0.14
+    },
+    {
+     "from": 2025,
+     "to": 2026,
+     "games": 1320,
+     "gap": 0.16,
+     "t": 3.0,
+     "share": 0.29
+    },
+    {
+     "from": 2026,
+     "to": null,
+     "games": 1322,
+     "gap": 0.133,
+     "t": 2.4,
+     "share": 0.24
+    }
+   ],
+   "report news, lineup points": [
+    {
+     "from": null,
+     "to": 0.3,
+     "games": 1643,
+     "gap": 0.094,
+     "t": 2.1,
+     "share": 0.21
+    },
+    {
+     "from": 0.3,
+     "to": 1,
+     "games": 2374,
+     "gap": 0.103,
+     "t": 2.8,
+     "share": 0.33
+    },
+    {
+     "from": 1,
+     "to": 2.5,
+     "games": 1773,
+     "gap": 0.125,
+     "t": 2.6,
+     "share": 0.3
+    },
+    {
+     "from": 2.5,
+     "to": 5,
+     "games": 654,
+     "gap": 0.151,
+     "t": 1.8,
+     "share": 0.14
+    },
+    {
+     "from": 5,
+     "to": null,
+     "games": 160,
+     "gap": 0.075,
+     "t": 0.4,
+     "share": 0.02
+    }
+   ],
+   "playoffs": [
+    {
+     "from": null,
+     "to": 0.5,
+     "games": 6182,
+     "gap": 0.115,
+     "t": 4.9,
+     "share": 0.97
+    },
+    {
+     "from": 0.5,
+     "to": null,
+     "games": 422,
+     "gap": 0.049,
+     "t": 0.4,
+     "share": 0.03
+    }
+   ]
+  }
+ },
+ "cbb tune": {
+  "games": 20693,
+  "model": 8.852,
+  "close": 8.762,
+  "gap": 0.09,
+  "t": 4.3,
+  "slope": 0.57,
+  "cuts": {
+   "games played, the side with fewer": [
+    {
+     "from": null,
+     "to": 2,
+     "games": 1117,
+     "gap": 0.112,
+     "t": 1.0,
+     "share": 0.07
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "games": 1862,
+     "gap": -0.133,
+     "t": -1.6,
+     "share": -0.13
+    },
+    {
+     "from": 5,
+     "to": 10,
+     "games": 2917,
+     "gap": 0.051,
+     "t": 0.9,
+     "share": 0.08
+    },
+    {
+     "from": 10,
+     "to": 18,
+     "games": 5084,
+     "gap": 0.092,
+     "t": 2.6,
+     "share": 0.25
+    },
+    {
+     "from": 18,
+     "to": 26,
+     "games": 5295,
+     "gap": 0.113,
+     "t": 2.8,
+     "share": 0.32
+    },
+    {
+     "from": 26,
+     "to": null,
+     "games": 4418,
+     "gap": 0.173,
+     "t": 4.8,
+     "share": 0.41
+    }
+   ],
+   "days since opening day": [
+    {
+     "from": null,
+     "to": 14,
+     "games": 2339,
+     "gap": 0.003,
+     "t": 0.0,
+     "share": 0.0
+    },
+    {
+     "from": 14,
+     "to": 30,
+     "games": 2539,
+     "gap": -0.088,
+     "t": -1.2,
+     "share": -0.12
+    },
+    {
+     "from": 30,
+     "to": 60,
+     "games": 3645,
+     "gap": 0.143,
+     "t": 2.9,
+     "share": 0.28
+    },
+    {
+     "from": 60,
+     "to": 90,
+     "games": 5375,
+     "gap": 0.109,
+     "t": 2.7,
+     "share": 0.31
+    },
+    {
+     "from": 90,
+     "to": 120,
+     "games": 5546,
+     "gap": 0.139,
+     "t": 4.3,
+     "share": 0.41
+    },
+    {
+     "from": 120,
+     "to": null,
+     "games": 1249,
+     "gap": 0.162,
+     "t": 2.4,
+     "share": 0.11
+    }
+   ],
+   "|line|": [
+    {
+     "from": null,
+     "to": 3,
+     "games": 4039,
+     "gap": 0.081,
+     "t": 2.5,
+     "share": 0.18
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "games": 5376,
+     "gap": 0.097,
+     "t": 3.3,
+     "share": 0.28
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "games": 5226,
+     "gap": 0.051,
+     "t": 1.6,
+     "share": 0.14
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "games": 3338,
+     "gap": 0.028,
+     "t": 0.6,
+     "share": 0.05
+    },
+    {
+     "from": 15,
+     "to": null,
+     "games": 2714,
+     "gap": 0.239,
+     "t": 2.7,
+     "share": 0.35
+    }
+   ],
+   "|model less close|": [
+    {
+     "from": null,
+     "to": 1,
+     "games": 8113,
+     "gap": 0.014,
+     "t": 2.1,
+     "share": 0.06
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "games": 6004,
+     "gap": 0.045,
+     "t": 2.6,
+     "share": 0.15
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "games": 3341,
+     "gap": 0.037,
+     "t": 0.9,
+     "share": 0.07
+    },
+    {
+     "from": 3,
+     "to": 5,
+     "games": 2415,
+     "gap": 0.239,
+     "t": 3.1,
+     "share": 0.31
+    },
+    {
+     "from": 5,
+     "to": null,
+     "games": 820,
+     "gap": 0.95,
+     "t": 2.3,
+     "share": 0.42
+    }
+   ],
+   "season": [
+    {
+     "from": null,
+     "to": 2017,
+     "games": 3723,
+     "gap": 0.057,
+     "t": 1.7,
+     "share": 0.11
+    },
+    {
+     "from": 2017,
+     "to": 2018,
+     "games": 3435,
+     "gap": 0.017,
+     "t": 0.4,
+     "share": 0.03
+    },
+    {
+     "from": 2018,
+     "to": 2019,
+     "games": 3667,
+     "gap": 0.343,
+     "t": 4.3,
+     "share": 0.68
+    },
+    {
+     "from": 2019,
+     "to": 2020,
+     "games": 4993,
+     "gap": 0.017,
+     "t": 0.5,
+     "share": 0.04
+    },
+    {
+     "from": 2020,
+     "to": null,
+     "games": 4875,
+     "gap": 0.05,
+     "t": 1.9,
+     "share": 0.13
+    }
+   ],
+   "conference game": [
+    {
+     "from": null,
+     "to": 0.5,
+     "games": 7546,
+     "gap": 0.037,
+     "t": 0.9,
+     "share": 0.15
+    },
+    {
+     "from": 0.5,
+     "to": null,
+     "games": 13147,
+     "gap": 0.12,
+     "t": 5.2,
+     "share": 0.85
+    }
+   ],
+   "neutral site": [
+    {
+     "from": null,
+     "to": 0.5,
+     "games": 18036,
+     "gap": 0.122,
+     "t": 6.2,
+     "share": 1.18
+    },
+    {
+     "from": 0.5,
+     "to": null,
+     "games": 2657,
+     "gap": -0.129,
+     "t": -1.5,
+     "share": -0.18
+    }
+   ]
+  }
+ },
+ "cbb held": {
+  "games": 29755,
+  "model": 9.026,
+  "close": 8.986,
+  "gap": 0.04,
+  "t": 2.9,
+  "slope": 0.49,
+  "cuts": {
+   "games played, the side with fewer": [
+    {
+     "from": null,
+     "to": 2,
+     "games": 1903,
+     "gap": -0.12,
+     "t": -1.1,
+     "share": -0.19
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "games": 3017,
+     "gap": 0.031,
+     "t": 0.4,
+     "share": 0.08
+    },
+    {
+     "from": 5,
+     "to": 10,
+     "games": 4778,
+     "gap": 0.107,
+     "t": 3.4,
+     "share": 0.43
+    },
+    {
+     "from": 10,
+     "to": 18,
+     "games": 7464,
+     "gap": 0.016,
+     "t": 0.8,
+     "share": 0.1
+    },
+    {
+     "from": 18,
+     "to": 26,
+     "games": 7137,
+     "gap": 0.052,
+     "t": 2.8,
+     "share": 0.31
+    },
+    {
+     "from": 26,
+     "to": null,
+     "games": 5456,
+     "gap": 0.06,
+     "t": 2.6,
+     "share": 0.27
+    }
+   ],
+   "days since opening day": [
+    {
+     "from": null,
+     "to": 14,
+     "games": 3540,
+     "gap": 0.022,
+     "t": 0.4,
+     "share": 0.07
+    },
+    {
+     "from": 14,
+     "to": 30,
+     "games": 3793,
+     "gap": 0.047,
+     "t": 1.0,
+     "share": 0.15
+    },
+    {
+     "from": 30,
+     "to": 60,
+     "games": 5324,
+     "gap": 0.022,
+     "t": 0.5,
+     "share": 0.1
+    },
+    {
+     "from": 60,
+     "to": 90,
+     "games": 7737,
+     "gap": 0.034,
+     "t": 1.7,
+     "share": 0.22
+    },
+    {
+     "from": 90,
+     "to": 120,
+     "games": 7073,
+     "gap": 0.054,
+     "t": 3.3,
+     "share": 0.32
+    },
+    {
+     "from": 120,
+     "to": null,
+     "games": 2288,
+     "gap": 0.073,
+     "t": 1.9,
+     "share": 0.14
+    }
+   ],
+   "|line|": [
+    {
+     "from": null,
+     "to": 3,
+     "games": 6232,
+     "gap": 0.059,
+     "t": 2.4,
+     "share": 0.31
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "games": 7757,
+     "gap": 0.079,
+     "t": 3.9,
+     "share": 0.52
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "games": 7149,
+     "gap": 0.067,
+     "t": 2.9,
+     "share": 0.4
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "games": 4549,
+     "gap": 0.065,
+     "t": 2.1,
+     "share": 0.25
+    },
+    {
+     "from": 15,
+     "to": null,
+     "games": 4068,
+     "gap": -0.138,
+     "t": -2.3,
+     "share": -0.47
+    }
+   ],
+   "|model less close|": [
+    {
+     "from": null,
+     "to": 1,
+     "games": 12514,
+     "gap": 0.002,
+     "t": 0.5,
+     "share": 0.03
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "games": 8701,
+     "gap": 0.033,
+     "t": 2.0,
+     "share": 0.24
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "games": 4594,
+     "gap": 0.103,
+     "t": 3.0,
+     "share": 0.4
+    },
+    {
+     "from": 3,
+     "to": 5,
+     "games": 3114,
+     "gap": 0.148,
+     "t": 2.2,
+     "share": 0.39
+    },
+    {
+     "from": 5,
+     "to": null,
+     "games": 832,
+     "gap": -0.078,
+     "t": -0.2,
+     "share": -0.05
+    }
+   ],
+   "season": [
+    {
+     "from": null,
+     "to": 2022,
+     "games": 3598,
+     "gap": 0.047,
+     "t": 1.4,
+     "share": 0.14
+    },
+    {
+     "from": 2022,
+     "to": 2023,
+     "games": 4930,
+     "gap": 0.063,
+     "t": 1.9,
+     "share": 0.26
+    },
+    {
+     "from": 2023,
+     "to": 2024,
+     "games": 5327,
+     "gap": 0.009,
+     "t": 0.3,
+     "share": 0.04
+    },
+    {
+     "from": 2024,
+     "to": 2025,
+     "games": 5289,
+     "gap": -0.021,
+     "t": -0.5,
+     "share": -0.1
+    },
+    {
+     "from": 2025,
+     "to": 2026,
+     "games": 5284,
+     "gap": 0.059,
+     "t": 2.1,
+     "share": 0.26
+    },
+    {
+     "from": 2026,
+     "to": null,
+     "games": 5327,
+     "gap": 0.087,
+     "t": 3.3,
+     "share": 0.39
+    }
+   ],
+   "conference game": [
+    {
+     "from": null,
+     "to": 0.5,
+     "games": 10802,
+     "gap": 0.026,
+     "t": 0.8,
+     "share": 0.23
+    },
+    {
+     "from": 0.5,
+     "to": null,
+     "games": 18953,
+     "gap": 0.048,
+     "t": 4.2,
+     "share": 0.77
+    }
+   ],
+   "neutral site": [
+    {
+     "from": null,
+     "to": 0.5,
+     "games": 25868,
+     "gap": 0.035,
+     "t": 2.3,
+     "share": 0.75
+    },
+    {
+     "from": 0.5,
+     "to": null,
+     "games": 3887,
+     "gap": 0.076,
+     "t": 2.2,
+     "share": 0.25
+    }
+   ]
+  }
+ }
+}

@@ -277,6 +277,8 @@ def build():
                     R = w_ / n_ if n_ else 0
                     pr = m.play_chance(p, t, s_, True, R)
                     pts = b.get('lin', 0.0) * (1 - pr) * R * (m.v(p) - N.REPL) / 48
+                    if m.mv:                         # the market filter prices him too: his share of the lineup and his state
+                        pts += b.get('mv', 0.0) * (1 - pr) * R * (m.mv.p['share'] * (m.v(p) - N.REPL) + m.mv.dev(p)) / 48
                     if R >= 5:
                         lst.append({'name': names.get(p, ''), 'status': s_, 'p': round(pr, 2), 'min': round(R, 1),
                                     'xpm': round(m.v(p), 1), 'pts': round(pts, 1), 'src': src.get(p)})
@@ -515,17 +517,10 @@ def season_views(m, F, cur, rec, proj, S, slate, tstat=None):
     teams = sorted(E.TEAMS)
     Lg = m.lg[0] / m.lg[1]
     pace = m.lgp[0] / m.lgp[1]
-    net = lambda t: m.rate(m.off, t) - m.rate(m.dfn, t)
     mk = sum(m.mkt[t] for t in teams) / len(teams)
 
-    def comp(t, injured=True):
-        V = m.lineup(t)                              # every player at his chance to play, no report: norep
-        c = {'elo': (m.elo[t] - 1505) / 28, 'eff': net(t) * (pace + m.rate(m.pace, t)) / 100, 'mkt': m.mkt[t] - mk,
-             'lin': V - m.rate(m.base, t, 1.0), 'roster': V}
-        if injured and tstat.get(t):                 # today's statuses, scaled like the game model's report part (rs)
-            Vs = m.lineup(t, tstat[t], True)
-            c['lin'] += (Vs - V) * (1 + m.rs)
-            c['roster'] = Vs
+    def comp(t, injured=True):                       # today's statuses, or every player at his chance to play
+        c = m.parts(t, teams, tstat.get(t) if injured else None)
         return sum(b.get(f, 0.0) * v for f, v in c.items())
     R0 = {t: comp(t, False) for t in teams}          # full strength: the season sims past the slate
     avg = sum(R0.values()) / len(R0)
@@ -674,10 +669,7 @@ def season_views(m, F, cur, rec, proj, S, slate, tstat=None):
         import team_detail
         comps = {}
         for t in teams:
-            V = m.lineup(t)
-            comps[t] = {'elo': b.get('elo', 0.0) * (m.elo[t] - 1505) / 28, 'eff': b.get('eff', 0.0) * net(t) * (pace + m.rate(m.pace, t)) / 100,
-                        'mkt': b.get('mkt', 0.0) * (m.mkt[t] - mk), 'lin': b.get('lin', 0.0) * (V - m.rate(m.base, t, 1.0)), 'roster': b.get('roster', 0.0) * V,
-                        'inj': -inj[t]}
+            comps[t] = {**{f: b.get(f, 0.0) * v for f, v in m.parts(t, teams).items()}, 'inj': -inj[t]}
         parts = team_detail.center(comps, R)
         mu_of = {i: mu for i, _, _, mu in mus}
         phi = lambda z: 0.5 * (1 + math.erf(z / math.sqrt(2)))

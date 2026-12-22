@@ -51,14 +51,13 @@ def lineup(m, t, prob):
 
 
 def ratings(m, b, teams, prob=None):
-    Lp = m.lgp[0] / m.lgp[1]
-    net = lambda t: m.rate(m.off, t) - m.rate(m.dfn, t)
-    mk = sum(m.mkt[t] for t in teams) / len(teams)
     R = {}
     for t in teams:
-        V = m.lineup(t) if prob is None else lineup(m, t, prob)
-        R[t] = (b.get('elo', 0) * (m.elo[t] - 1505) / 28 + b.get('eff', 0) * net(t) * (Lp + m.rate(m.pace, t)) / 100
-                + b.get('mkt', 0) * (m.mkt[t] - mk) + b.get('lin', 0) * (V - m.rate(m.base, t, 1.0)))
+        c = m.parts(t, teams)
+        if prob is not None:                             # the lineup terms alone read the other play chances
+            V = lineup(m, t, prob)
+            c['lin'] += V - c['roster']; c['roster'] = V
+        R[t] = sum(b.get(f, 0) * v for f, v in c.items())
     avg = sum(R.values()) / len(R)
     return {t: v - avg for t, v in R.items()}
 

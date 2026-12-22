@@ -124,14 +124,7 @@ def snapshots():
         m.feats(g)
         if g['t'] == 2 and g['id'] not in cupf:
             if nreg in CK and g['S'] >= 2016 and g['S'] != 2020:
-                L_ = m.lgp[0] / m.lgp[1]
-                net = lambda t: m.rate(m.off, t) - m.rate(m.dfn, t)
-                mk = sum(m.mkt[t] for t in teams) / len(teams)
-                R = {}
-                for t in teams:
-                    V = m.lineup(t)
-                    c = {'elo': (m.elo[t] - 1505) / 28, 'eff': net(t) * (L_ + m.rate(m.pace, t)) / 100, 'mkt': m.mkt[t] - mk, 'lin': V - m.rate(m.base, t, 1.0)}
-                    R[t] = sum(b.get(f, 0.0) * v for f, v in c.items())
+                R = {t: sum(b.get(f, 0.0) * v for f, v in m.parts(t, teams).items()) for t in teams}
                 av = sum(R.values()) / len(R)
                 done = [x for x in reg[g['S']] if x['tip'] < g['tip'] and x['id'] not in cupf]
                 w = dict.fromkeys(teams, 0)
