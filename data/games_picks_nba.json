@@ -1,9 +1,9 @@
 {
  "sport": "nba",
  "name": "NBA",
- "asof": "2026-12-22T00:37:18Z",
+ "asof": "2026-12-22T01:18:25Z",
  "recenter": {
-  "2026-12-21": 0.93
+  "2026-12-21": 0.89
  },
  "monitor": {
   "clocks": {
@@ -19,7 +19,7 @@
     "since": "2026-10-21"
    },
    "total | side: over": {
-    "hash": "0277e1505b",
+    "hash": "55fd76a7b2",
     "since": "2026-11-15T17:36:16Z",
     "mk": "total",
     "x": 6.5,
@@ -31,7 +31,7 @@
     "since": "2026-10-23T05:29:26Z"
    },
    "total | total: mid": {
-    "hash": "0f5db6d149",
+    "hash": "41c1a24104",
     "since": "2026-11-15T17:36:16Z",
     "mk": "total",
     "x": 6.5,
@@ -47,20 +47,20 @@
     "k0": 0.679
    },
    "spread | line: 4-9": {
-    "hash": "fc769abb1e",
-    "since": "2026-11-05T02:15:12Z",
+    "hash": "4d427ea2af",
+    "since": "2026-12-22T01:18:25Z",
     "mk": "spread",
-    "x": 4.0,
+    "x": 4.5,
     "seg": "line: 4-9",
-    "k0": 0.424
+    "k0": 0.428
    },
    "spread | season: late": {
-    "hash": "4187843cf2",
-    "since": "2026-11-15T17:36:16Z",
+    "hash": "59d5000b3d",
+    "since": "2026-12-22T01:18:25Z",
     "mk": "spread",
-    "x": 5.0,
+    "x": 4.5,
     "seg": "season: late",
-    "k0": 0.465
+    "k0": 0.454
    },
    "spread | venue: away": {
     "hash": "e0b95296bd",
@@ -71,15 +71,15 @@
     "k0": 0.388
    },
    "spread | venue: home": {
-    "hash": "e679e454a0",
-    "since": "2026-11-15T17:36:16Z",
+    "hash": "7569ad207d",
+    "since": "2026-12-22T01:18:25Z",
     "mk": "spread",
     "x": 5.0,
     "seg": "venue: home",
-    "k0": 0.347
+    "k0": 0.455
    },
    "spread | line: <4": {
-    "hash": "9e73670c15",
+    "hash": "2b41d640c2",
     "since": "2026-11-15T17:36:16Z",
     "mk": "spread",
     "x": 4.0,
@@ -87,20 +87,20 @@
     "k0": 0.473
    },
    "spread | role: dog": {
-    "hash": "b6b0da5236",
-    "since": "2026-11-15T17:36:16Z",
+    "hash": "a5b1b8fb23",
+    "since": "2026-12-22T01:18:25Z",
     "mk": "spread",
     "x": 5.0,
     "seg": "role: dog",
-    "k0": 0.408
+    "k0": 0.466
    },
    "spread | line: 9-15": {
-    "hash": "fb14ed8576",
-    "since": "2026-11-05T02:15:12Z",
+    "hash": "b43adf3202",
+    "since": "2026-12-22T01:18:25Z",
     "mk": "spread",
-    "x": 3.0,
+    "x": 3.5,
     "seg": "line: 9-15",
-    "k0": 0.202
+    "k0": 0.485
    },
    "spread | line: 15+": {
     "hash": "a518f8611b",
@@ -128,6 +128,56 @@
   },
   "stopped": {},
   "checks": {
+   "spread | line: 4-9": {
+    "n": 0,
+    "window": 0,
+    "mean": null,
+    "t": null,
+    "p": null,
+    "days": 0,
+    "sd": 0.1148,
+    "cusum": 0.0,
+    "cusumMax": 0.0,
+    "h": 10.0,
+    "rho": 0.0,
+    "stop": false,
+    "why": "",
+    "drift": {
+     "mu1": 0.0,
+     "n": 0,
+     "sd": 0.1148,
+     "rho": 0.0,
+     "lo": -2.944,
+     "hi": 2.944,
+     "state": "no test",
+     "llr": null
+    }
+   },
+   "spread | line: 9-15": {
+    "n": 0,
+    "window": 0,
+    "mean": null,
+    "t": null,
+    "p": null,
+    "days": 0,
+    "sd": 0.1227,
+    "cusum": 0.0,
+    "cusumMax": 0.0,
+    "h": 10.0,
+    "rho": 0.0,
+    "stop": false,
+    "why": "",
+    "drift": {
+     "mu1": 0.0,
+     "n": 0,
+     "sd": 0.1227,
+     "rho": 0.0,
+     "lo": -2.944,
+     "hi": 2.944,
+     "state": "no test",
+     "llr": null
+    }
+   },
    "spread | line: <4": {
     "n": 0,
     "window": 0,
@@ -135,18 +185,18 @@
     "t": null,
     "p": null,
     "days": 0,
-    "sd": 0.1212,
+    "sd": 0.1097,
     "cusum": 0.0,
     "cusumMax": 0.0,
     "h": 10.0,
-    "rho": 0.088,
+    "rho": 0.29,
     "stop": false,
     "why": "",
     "drift": {
      "mu1": 0.0,
      "n": 0,
-     "sd": 0.1212,
-     "rho": 0.088,
+     "sd": 0.1097,
+     "rho": 0.29,
      "lo": -2.944,
      "hi": 2.944,
      "state": "no test",
@@ -160,18 +210,18 @@
     "t": null,
     "p": null,
     "days": 0,
-    "sd": 0.143,
+    "sd": 0.1277,
     "cusum": 0.0,
     "cusumMax": 0.0,
     "h": 10.0,
-    "rho": 0.439,
+    "rho": 0.002,
     "stop": false,
     "why": "",
     "drift": {
      "mu1": 0.0,
      "n": 0,
-     "sd": 0.143,
-     "rho": 0.439,
+     "sd": 0.1277,
+     "rho": 0.002,
      "lo": -2.944,
      "hi": 2.944,
      "state": "no test",
@@ -185,18 +235,18 @@
     "t": null,
     "p": null,
     "days": 0,
-    "sd": 0.1447,
+    "sd": 0.1098,
     "cusum": 0.0,
     "cusumMax": 0.0,
     "h": 10.0,
-    "rho": 0.439,
+    "rho": 0.0,
     "stop": false,
     "why": "",
     "drift": {
      "mu1": 0.0,
      "n": 0,
-     "sd": 0.1447,
-     "rho": 0.439,
+     "sd": 0.1098,
+     "rho": 0.0,
      "lo": -2.944,
      "hi": 2.944,
      "state": "no test",
@@ -210,18 +260,18 @@
     "t": null,
     "p": null,
     "days": 0,
-    "sd": 0.1157,
+    "sd": 0.1123,
     "cusum": 0.0,
     "cusumMax": 0.0,
     "h": 10.0,
-    "rho": 0.439,
+    "rho": 0.002,
     "stop": false,
     "why": "",
     "drift": {
      "mu1": 0.0,
      "n": 0,
-     "sd": 0.1157,
-     "rho": 0.439,
+     "sd": 0.1123,
+     "rho": 0.002,
      "lo": -2.944,
      "hi": 2.944,
      "state": "no test",
@@ -235,43 +285,18 @@
     "t": null,
     "p": null,
     "days": 0,
-    "sd": 0.1418,
+    "sd": 0.1425,
     "cusum": 0.0,
     "cusumMax": 0.0,
     "h": 10.0,
-    "rho": 0.001,
+    "rho": 0.463,
     "stop": false,
     "why": "",
     "drift": {
      "mu1": 0.0,
      "n": 0,
-     "sd": 0.1418,
-     "rho": 0.001,
-     "lo": -2.944,
-     "hi": 2.944,
-     "state": "no test",
-     "llr": null
-    }
-   },
-   "total | total: high": {
-    "n": 0,
-    "window": 0,
-    "mean": null,
-    "t": null,
-    "p": null,
-    "days": 0,
-    "sd": 0.1323,
-    "cusum": 0.0,
-    "cusumMax": 0.0,
-    "h": 10.0,
-    "rho": 0.126,
-    "stop": false,
-    "why": "",
-    "drift": {
-     "mu1": 0.0,
-     "n": 0,
-     "sd": 0.1323,
-     "rho": 0.126,
+     "sd": 0.1425,
+     "rho": 0.463,
      "lo": -2.944,
      "hi": 2.944,
      "state": "no test",
@@ -285,18 +310,18 @@
     "t": null,
     "p": null,
     "days": 0,
-    "sd": 0.1498,
+    "sd": 0.1545,
     "cusum": 0.0,
     "cusumMax": 0.0,
     "h": 10.0,
-    "rho": 0.001,
+    "rho": 0.463,
     "stop": false,
     "why": "",
     "drift": {
      "mu1": 0.0,
      "n": 0,
-     "sd": 0.1498,
-     "rho": 0.001,
+     "sd": 0.1545,
+     "rho": 0.463,
      "lo": -2.944,
      "hi": 2.944,
      "state": "no test",
@@ -328,29 +353,13 @@
  },
  "model": {
   "asof": "2026-12-21T20:27:53Z",
-  "ageH": 4.2,
+  "ageH": 4.8,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401910166",
-   "sport": "nba",
-   "kick": "2026-12-22T01:00:00Z",
-   "home": "SA",
-   "away": "MIL",
-   "mk": "spread",
-   "side": "home",
-   "line": 12.5,
-   "price": -112.0,
-   "edge": 2.5,
-   "x": 5.0,
-   "why": "edge under 5 (season: late)",
-   "m": 15.0,
-   "tm": 221.9
-  },
   {
    "id": "401910168",
    "sport": "nba",
@@ -360,7 +369,7 @@
    "mk": "total",
    "side": "over",
    "line": 230.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.1,
    "x": 6.5,
    "why": "edge under 6.5 (side: over)",
@@ -376,88 +385,20 @@
    "mk": "total",
    "side": "under",
    "line": 231.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 1.8,
    "x": 6.5,
    "why": "edge under 6.5 (total: mid)",
    "m": 8.8,
    "tm": 229.7
-  },
-  {
-   "id": "401910164",
-   "sport": "nba",
-   "kick": "2026-12-22T01:00:00Z",
-   "home": "MIN",
-   "away": "PHX",
-   "mk": "spread",
-   "side": "away",
-   "line": 8.5,
-   "price": -116.0,
-   "edge": 1.0,
-   "x": 5.0,
-   "why": "edge under 5 (role: dog)",
-   "m": 7.5,
-   "tm": 220.9
-  },
-  {
-   "id": "401910165",
-   "sport": "nba",
-   "kick": "2026-12-22T01:00:00Z",
-   "home": "NO",
-   "away": "MEM",
-   "mk": "total",
-   "side": "under",
-   "line": 229.5,
-   "price": -116.0,
-   "edge": 1.2,
-   "x": 6.5,
-   "why": "edge under 6.5 (total: mid)",
-   "m": -2.8,
-   "tm": 228.3
   }
  ],
  "games": {
-  "401910164": {
-   "mk": "spread",
-   "side": "away",
-   "line": 8.5,
-   "price": -116.0,
-   "edge": 1.0,
-   "ev": null,
-   "units": 0.0,
-   "home": "MIN",
-   "away": "PHX",
-   "state": "under"
-  },
-  "401910165": {
-   "mk": "total",
-   "side": "under",
-   "line": 229.5,
-   "price": -116.0,
-   "edge": 1.2,
-   "ev": null,
-   "units": 0.0,
-   "home": "NO",
-   "away": "MEM",
-   "state": "under"
-  },
-  "401910166": {
-   "mk": "spread",
-   "side": "home",
-   "line": 12.5,
-   "price": -112.0,
-   "edge": 2.5,
-   "ev": null,
-   "units": 0.0,
-   "home": "SA",
-   "away": "MIL",
-   "state": "under"
-  },
   "401910167": {
    "mk": "total",
    "side": "under",
    "line": 231.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 1.8,
    "ev": null,
    "units": 0.0,
@@ -469,7 +410,7 @@
    "mk": "total",
    "side": "over",
    "line": 230.5,
-   "price": -116.0,
+   "price": -112.0,
    "edge": 3.1,
    "ev": null,
    "units": 0.0,
@@ -530,7 +471,7 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 8956,
+  "snapshots": 8957,
   "buckets": [
    {
     "when": "24h+",
@@ -552,12 +493,12 @@
    },
    {
     "when": "1-6h",
-    "clvN": 662,
+    "clvN": 663,
     "clvRet": -0.0373,
-    "clvT": -9.76,
+    "clvT": -9.78,
     "clv": 0.15,
     "beat": 0.255,
-    "still": 0.568
+    "still": 0.569
    },
    {
     "when": "<1h",
@@ -7205,7 +7146,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-22T00:37:18Z",
+ "checked": "2026-12-22T01:18:25Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
