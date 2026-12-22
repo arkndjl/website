@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-22T21:16:02Z",
+ "asof": "2026-12-22T21:23:44Z",
  "recenter": {
   "week": 1.19
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-22",
-  "ageH": -2.7,
+  "ageH": -2.6,
   "stale": false
  },
  "picks": [],
@@ -501,6 +501,22 @@
    "tm": 49.8
   },
   {
+   "id": "401874410",
+   "sport": "cfb",
+   "kick": "2026-12-22T22:00:00.000Z",
+   "home": "Georgia Southern",
+   "away": "Toledo",
+   "mk": "total",
+   "side": "under",
+   "line": 50.5,
+   "price": -112.0,
+   "edge": 0.4,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": 13.4,
+   "tm": 50.1
+  },
+  {
    "id": "401874427",
    "sport": "cfb",
    "kick": "2026-12-30T16:30:00.000Z",
@@ -659,22 +675,6 @@
    "why": "spread market off",
    "m": 0.9,
    "tm": 51.7
-  },
-  {
-   "id": "401874412",
-   "sport": "cfb",
-   "kick": "2026-12-23T19:00:00.000Z",
-   "home": "Jacksonville State",
-   "away": "Louisiana",
-   "mk": "spread",
-   "side": "away",
-   "line": -3.5,
-   "price": 101.0,
-   "edge": 3.4,
-   "x": null,
-   "why": "spread market off",
-   "m": -6.9,
-   "tm": 48.2
   }
  ],
  "games": {
@@ -919,16 +919,16 @@
    "state": "off"
   },
   "401874410": {
-   "mk": "spread",
-   "side": "home",
-   "line": 10.5,
-   "price": -123.0,
-   "edge": 2.9,
+   "mk": "total",
+   "side": "under",
+   "line": 50.5,
+   "price": -112.0,
+   "edge": 0.4,
    "ev": null,
    "units": 0.0,
    "home": "Georgia Southern",
    "away": "Toledo",
-   "state": "off"
+   "state": "under"
   },
   "401874419": {
    "mk": "total",
@@ -1115,15 +1115,15 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36301,
+  "snapshots": 36303,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7822,
-    "clvRet": -0.0207,
-    "clvT": -13.87,
+    "clvN": 7823,
+    "clvRet": -0.0208,
+    "clvT": -13.91,
     "clv": 0.8,
-    "beat": 0.422,
+    "beat": 0.421,
     "still": 0.305
    },
    {
@@ -5898,12 +5898,12 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-22T21:16:02Z",
+ "checked": "2026-12-22T21:23:44Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-22": {
-    "raw": 0.5,
+    "raw": 0.75,
     "scale": 1.0,
     "down": 0.75
    }
