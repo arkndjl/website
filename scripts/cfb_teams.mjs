@@ -1239,6 +1239,15 @@ const QB_DUP_LN = 1.0, DUP_LN = 0.15, QB_BLOCK_LN = 0.8, RUN_LN = 0.15, MOVE_LN 
 // 5/7 (round 1 alone 6/7); in the replay (draft_sim_backtest.py) round-1 team-position fit .25 -> .33, real pick hits
 // 2.5 -> 2.8 a draft, round 1-3 position count error 36 -> 34. A round-2 pick the draft before adds nothing (t -2.4)
 const REPEAT_LN = [0.25, 0.18], REPEAT_ROUNDS = 3;
+// Two rules in on Noah's call (Dec 21 2026), neither past its held-out gate; both in log-pick units, predictive in full, blend at
+// half, conviction none. qbFirst: a team that needs a quarterback and holds several first-round picks leans to him with the
+// first one and away from him once a first was spent on someone else (19 of 22 since 2000, 15 expected of the slots; t -1.44;
+// scripts/research/qb_first_pick_dec21, fitted .24 to .62 over the four board sets, set at .2 where 40 simulated orders take him first 32 of 35 times). invest: a position is marked down by what the
+// team spent there last offseason, free agents from other clubs and picks of rounds 1-3 a starting spot (scripts/nfl_invest.py ->
+// data/nfl_invest.json; t -.17, fitted .31; scripts/research/need_invest_dec21). Retests nfl_mock_qb_first_pick, nfl_mock_need_invest.
+export const CALLS = { qbFirst: 0.2, invest: 0.3 };
+const INVEST_ROUNDS = 3;
+const INVEST = (() => { try { return JSON.parse(fs.readFileSync(new URL('../data/nfl_invest.json', import.meta.url))); } catch { return null; } })();
 const LINE_GROUP = { OT: 'OL', G: 'OL', C: 'OL', OL: 'OL' };
 const MOVE_COST = 1.5;                                                      // FV: the risk in a position change
 const MOVE_GROUP = { IOL: 'OL', OT: 'OL', DL: 'DL', EDGE: 'EDGE', LB: 'LB', S: 'S', CB: 'CB', TE: 'TE', WR: 'WR' };   // ATH stays put
@@ -1574,19 +1583,21 @@ export function draftOdds(rows, priors = DEFAULT_PRIORS) {
 const TIER_NAME = { p: 'Platinum', g: 'Gold', s: 'Silver', b: 'Bronze' };
 const ROLE_NAME = { every: 'every-down back', early: 'early-down back', third: '3rd-down back' };
 const ordinal = n => { const t = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'; return `${n}${t}`; };
-function pickReport(k, { p, needs: scored, dup, room: ctxRoom = [], top = 0, rep = 0, meet = 0, draftYear }, conv) {
+function pickReport(k, { p, needs: scored, dup, room: ctxRoom = [], top = 0, rep = 0, meet = 0, spent = [], firstOf = false, draftYear }, conv) {
   const needs = scored.map(([g]) => g), nk = k.group || k.pos, lines = [], ni = needs.indexOf(nk);
   // need: where the position ranks among the team's needs, and who's in the room now
   let need = ni === 0 ? `${nk} #1` : ni > 0 ? `${nk} #${ni + 1} (top: ${needs[0]})`
     : `${nk} not a need${needs.length ? ` (top: ${needs.slice(0, 3).join(', ')})` : ''}; BPA`;
   if (dup > 0) need += `; ${ordinal(dup + 1)} ${k.pos} of the draft`;
   if (top >= 0.05) need += "; QB premium at the top";   // QB_TOP
+  if (firstOf) need += '; first of its round 1 picks';   // CALLS.qbFirst
   if (rep && k.round <= REPEAT_ROUNDS) need += `; ${LINE_GROUP[nk] || nk} in round 1, ${draftYear - rep}`;   // REPEAT_LN
   if (meet) need += meet === 2 ? '; top-30 visit or private workout' : '; met before the draft';   // MEET_LN
   lines.push(['Need', need + '.']);
   // every need the team has left at this pick (NEED_MIN and up), with its weight: 1 = an empty room
   if (scored.length) lines.push(['Needs', scored.map(([g, v]) => `${g} ${v.toFixed(2).replace(/^0/, '')}`).join(', ') + '.']);
   if (ctxRoom.length) lines.push(['Room', ctxRoom.join('; ') + '.']);
+  if (spent.length) lines.push(['Added', `${spent.join(', ')} in ${draftYear - 1}.`]);   // CALLS.invest
   // trade: a move up (the pick and what it cost on the market value chart) or a pick acquired moving down
   const td = k.trade;
   const c3 = x => x >= 0.1 ? x.toFixed(2) : x.toFixed(3);
@@ -1764,7 +1775,18 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     if (k === undefined) meetKey.set(p, k = compact(p.name));
     return meets[team]?.[k] || 0;
   };
-  const MAX_BONUS = MAX_BONUS0 + (hasMeet ? MEET_LN[2] : 0);   // the scans below reach as far down as a visit can lift a player
+  const half = conv ? 0 : mode === 'blend' ? 0.5 : 1, spentOn = INVEST && INVEST.draft === P.draftYear ? INVEST.teams : {};
+  const investOf = (team, round, nk) => round <= INVEST_ROUNDS ? CALLS.invest * half * (spentOn[team]?.[nk]?.v || 0) : 0;
+  // the team's own first-round picks around this one: + with another still to come, - once one went to another position. A pick it
+  // moved up to was bought for its player and never one of several it held, and a pick it does not own yet counts as neither
+  const qbFirst = (team, round, pick) => {
+    if (round !== 1 || !pick || !half) return 0;
+    const own = order.filter(o => o.round === 1 && o.team === team), here = own.find(o => o.pick === pick);
+    if (!here) return 0;
+    if (own.some(o => o.pick < pick)) return here.trade?.up ? 0 : -CALLS.qbFirst * half;
+    return own.some(o => o.pick > pick) ? CALLS.qbFirst * half : 0;
+  };
+  const MAX_BONUS = MAX_BONUS0 + (hasMeet ? MEET_LN[2] : 0) + CALLS.qbFirst * half;   // the scans below reach as far down as a visit can lift a player
   const reachLn = conv ? 0 : REACH_LN * (mode === 'blend' ? 0.5 : 1);
   const qbWaive = conv ? 0 : QB_REACH(P.asof || new Date(), P.draftYear) * (mode === 'blend' ? 0.5 : 1);
   const reachOf = (p, pick, qb = false) => !pick ? 0 : Math.max(0, reachLn * Math.max(0, Math.log(p._x / pick)) - (qb ? qbWaive * Math.exp(-(pick - 1) / QB_TOP_TAU) : 0));
@@ -1777,8 +1799,9 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
     const qbBlock = pos === 'QB' && (tn.QB?.score ?? 0) < NEED_MIN ? (round <= 3 ? QB_BLOCK_LN : 0) : 0;   // a set QB room: no early QB
     const need = pos === 'K' ? SPEC_NEED_LN * ((tn.K?.score ?? SPEC_CENTER) - SPEC_CENTER) : spec ? 0 : NEED_W * (tn[nk]?.score ?? 0);
     const wantsQb = pos === 'QB' && !dup && (tn.QB?.score ?? 0) >= NEED_MIN, top = wantsQb ? qbPrem(pick) : 0;   // QB premium at the top (QB_TOP)
-    const reach = reachOf(p, pick, wantsQb);
-    return { reach, v: -Math.log(p._x) + need + top - dup - run - qbBlock - (moved ? MOVE_LN : 0) - repeatOf(team, round, nk) + MEET_LN[meetOf(team, p)] - reach };
+    // about the pick, not the player, so the trades read him without either (slotV): the reach, and which of its firsts it is
+    const reach = reachOf(p, pick, wantsQb) - (wantsQb ? qbFirst(team, round, pick) : 0);
+    return { reach, v: -Math.log(p._x) + need + top - dup - run - qbBlock - (moved ? MOVE_LN : 0) - repeatOf(team, round, nk) - investOf(team, round, nk) + MEET_LN[meetOf(team, p)] - reach };
   };
   // a player's best fit for a team (over his position, a projected move and, for a lineman, the OL rooms)
   const fitFor = (team, round, p, pick = null) => {
@@ -1932,11 +1955,12 @@ function mockDraftOnce(rows, tank, rounds, priors, margins, mode = 'pred', noise
       picks.push({ pick: o.pick, round: o.round, team: o.team, key: pl.name + '|' + pl.team });
       continue;
     }
-    const top = bestPos === 'QB' && !(teamPos[o.team] || []).includes('QB') && (tn.QB?.score ?? 0) >= NEED_MIN ? qbPrem(o.pick) : 0;
+    const wantedQb = bestPos === 'QB' && !(teamPos[o.team] || []).includes('QB') && (tn.QB?.score ?? 0) >= NEED_MIN, top = wantedQb ? qbPrem(o.pick) : 0;
+    const spent = investOf(o.team, o.round, nk) > 0 && spentOn[o.team][nk].v >= 0.2 ? spentOn[o.team][nk].who : [], firstOf = wantedQb && qbFirst(o.team, o.round, o.pick) > 0;
     taken.add(pl); (teamPos[o.team] ||= []).push(bestPos);
     (roundCount[o.round] ||= {})[bestPos] = (roundCount[o.round][bestPos] || 0) + 1;
     const moved = bestPos !== pl.pos;
-    ctx.push({ top, meet: meetOf(o.team, pl), rep: (tank.recentR1?.[o.team]?.[1] || []).includes(LINE_GROUP[nk] || nk) ? 1 : (tank.recentR1?.[o.team]?.[2] || []).includes(LINE_GROUP[nk] || nk) ? 2 : 0, draftYear: P.draftYear ?? SEASON + 1, p: pl, needs: needs.map(g => [g, tn[g].score]), room: tn[nk]?.room || [], score: tn[nk]?.score ?? null, dup: (teamPos[o.team] || []).filter(x => x === bestPos).length - 1 });
+    ctx.push({ top, spent, firstOf, meet: meetOf(o.team, pl), rep: (tank.recentR1?.[o.team]?.[1] || []).includes(LINE_GROUP[nk] || nk) ? 1 : (tank.recentR1?.[o.team]?.[2] || []).includes(LINE_GROUP[nk] || nk) ? 2 : 0, draftYear: P.draftYear ?? SEASON + 1, p: pl, needs: needs.map(g => [g, tn[g].score]), room: tn[nk]?.room || [], score: tn[nk]?.score ?? null, dup: (teamPos[o.team] || []).filter(x => x === bestPos).length - 1 });
     // the pick joins the room: his draft capital fills part of the need for the team's later picks
     if (tn[nk]) tn[nk].score *= SPEC_SLOT[nk] ? 0 : 1 - Math.max(0.15, 1 - 0.13 * Math.log(o.pick)) / (NFL_STARTERS[nk] || 2);
     picks.push({ pick: o.pick, round: o.round, team: o.team, teamName: o.teamName, from: o.from, comp: o.comp, trade: o.trade || null,
