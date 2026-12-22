@@ -666,6 +666,7 @@ def nhl_live():
     forms, cap = nhl_forms(), NHL_CAP[y]
     lo, hi = NHL_MIN[y] / cap, NHL_MAX
     rows = []
+    taken = {(NM.key(p['n']), p['grp']) for p in last['players']}
     for p in last['players']:
         if (p.get('gp') or 0) < 10:
             continue
@@ -673,6 +674,9 @@ def nhl_live():
         x = price(f, forms, r, lo, hi) * cap
         xt = term(f, forms, r)
         c = cw.get((NM.key(p['n']), p['grp']))
+        if c is None:                 # a nickname on one side (Alexander / Alex Kerfoot): the one contract in his group the matcher joins
+            hit = [k for k in cw if k[1] == p['grp'] and k not in taken and NM.same(k[0], p['n'])]
+            c = cw[hit[0]] if len(hit) == 1 else None
         q = now.get(p['id'], {})
         rows.append({'id': p['id'], 'n': p['n'], 'tm': (c[4] if c else None) or q.get('tm') or p['tm'], 'pos': p['pos'], 'grp': p['grp'],
                      'age': q.get('age') or p.get('age'), 'war': p.get('war'), 'pwar': p.get('pwar'), 'p3': p.get('p3'),

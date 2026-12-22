@@ -27,9 +27,7 @@ def main():
         if (g['S'], d) != cur:
             cur = (g['S'], d)
             if g['S'] >= N.FIRST + 1:
-                pace = m.lgp[0] / m.lgp[1]; net = lambda t: m.rate(m.off, t) - m.rate(m.dfn, t)
-                snaps.append((g['S'], str(d), {t: {'elo': (m.elo[t] - 1505) / 28, 'eff': net(t) * (pace + m.rate(m.pace, t)) / 100, 'mkt': m.mkt[t],
-                                                   'lin': m.lineup(t) - m.rate(m.base, t, 1.0), 'roster': m.lineup(t)} for t in teams[g['S']]}))
+                snaps.append((g['S'], str(d), {t: m.parts(t, teams[g['S']]) for t in teams[g['S']]}))
             m.feats(g)             # the snapshot's lineup calls reset tonight's state: read the game again before the update
         if g.get('fin') and g['S'] >= N.FIRST + 1:
             rows.append((g, x, str(d)))
@@ -37,15 +35,15 @@ def main():
     X = np.array([[x[f] for f in feats] for g, x, d in rows]); y = np.array([g['hs'] - g['as'] for g, x, d in rows], float)
     S = np.array([g['S'] for g, x, d in rows]); pred = NF.wf(X, y, S)
     coef = {s: dict(zip(feats, np.linalg.lstsq(X[S < s], y[S < s], rcond=None)[0])) for s in range(N.SCORE_FROM, LAST + 1)}
-    team = [k for k in feats if k in ('elo', 'eff', 'mkt', 'lin', 'roster')]
+    team = [k for k in feats if k in ('elo', 'eff', 'mkt', 'mv', 'lin', 'roster')]
     # the same rating with the market rating left out of the fit, so the other parts carry what they can of it
-    f2 = [k for k in feats if k != 'mkt']; X2 = X[:, [feats.index(k) for k in f2]]
+    f2 = [k for k in feats if k not in ('mkt', 'mv')]; X2 = X[:, [feats.index(k) for k in f2]]
     coef2 = {s: dict(zip(f2, np.linalg.lstsq(X2[S < s], y[S < s], rcond=None)[0])) for s in range(N.SCORE_FROM, LAST + 1)}
     ark = K.System('ARKRANK', pub=False); nomkt = K.System('ARK without the market rating', pub=False)
     for s, d, c in snaps:
         if s in coef:
             ark.add(s, d, vals={t: sum(coef[s][k] * v[k] for k in team) for t, v in c.items()})
-            nomkt.add(s, d, vals={t: sum(coef2[s][k] * v[k] for k in team if k != 'mkt') for t, v in c.items()})
+            nomkt.add(s, d, vals={t: sum(coef2[s][k] * v[k] for k in team if k not in ('mkt', 'mv')) for t, v in c.items()})
     G = [{'id': g['id'], 'S': g['S'], 'day': d, 'h': g['h'], 'a': g['a'], 'y': g['hs'] - g['as'], 'home': 0.0 if g['n'] else 1.0, 'line': g.get('L')} for g, x, d in rows]
     base = K.baselines(G)
     # 538: each team's rating before its game, as the file has it (a snapshot the morning of every game day)

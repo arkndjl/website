@@ -149,6 +149,7 @@ TKNOBS = {'tlam': [1.0, 2.0, 3.0, 4.0], 'tcarry': [0.6, 0.8, 0.9, 1.0], 'tk': [0
 # 8.986), totals 13.401 -> 13.366 (t -5.6); 2016-20 t -4.3 / -5.0; 2025-26 (closes after the line source changed)
 # -.044 / -.033. Constant .2 picked on 2016-20 (.1-.5, 1/n gains, a season carry and a daily ridge solve all flat)
 DIS_K = 0.2
+GAPF = False                  # margin's gap as the filter (MarketGap) in place of DIS_K steps
 PRIOR_F = ['one', 'last', 'retmin', 'tr', 'trmin', 'fvtop', 'agew', 'tenure', 'rret', 'fvfrm', 'nohist', 'ptrdn', 'cres']   # fr, lastret, newmin out Oct 21 2026
 # nohist (Oct 26 2026, scripts/cbb_ark_research.py): 1 for a season with no final ratings the season before (2014, where
 # the history starts). Every 2014 team's 'last' was the -8 stand-in, so those rows bent the 'last' coefficient (and the
@@ -855,6 +856,57 @@ def prior_drift(season, live=None, mean_tol=0.5, sd_lo=0.6, sd_hi=1.6):
     return bad
 
 
+# ---------------------------------------------------------------- the market gap
+# the margin's market disagreement as a state-space filter, off (GAPF): it failed held out on lined games on Dec 22 2026
+# (9.026 to 9.024, t -0.87; scripts/research/audit_dec21/hoops, second round) and waits on retest cbb_market_gap_filter.
+# Every team's gap to the close starts at 0 with sd su and drifts by variance q a day. Once a day is priced, each of its
+# games between two D-I teams gives two readings of the home minus away gap net of p0: the close (noise rm) and the
+# result (noise rr); an unlined game gives the result alone. A close more than clip sd from the filter's own forecast
+# counts at clip sd, so a line stored with its sides swapped moves a team by a bounded amount.
+GAP = {'su': 3.0, 'q': 0.06, 'rm': 4.0, 'rr': 110.0, 'clip': 2.5}
+
+
+class MarketGap:
+    """team -> its running gap (gap[t]), read by the history (dis_col) and the live walk (Walk.md)"""
+
+    def __init__(self, **p):
+        self.p = {**GAP, **p}
+        self.ix, self.mu, self.P, self.day = {}, np.zeros(400), np.zeros((400, 400)), None
+
+    def __getitem__(self, t):
+        return float(self.mu[self.ix[t]]) if t in self.ix else 0.0
+
+    def _i(self, t):
+        i = self.ix.get(t)
+        if i is None:
+            i = self.ix[t] = len(self.ix)
+            if i >= len(self.mu):
+                m, P = np.zeros(2 * i), np.zeros((2 * i, 2 * i))
+                m[:i], P[:i, :i] = self.mu, self.P
+                self.mu, self.P = m, P
+            self.P[i, i] = self.p['su'] ** 2
+        return i
+
+    def add(self, day, h, a, close, result):
+        """one game of a day (an ordinal): the close (None unlined) and the result (None before it is played), both minus p0"""
+        i, j = self._i(h), self._i(a)
+        n = len(self.ix)
+        if self.day is not None and day > self.day:
+            k = np.arange(n)
+            self.P[k, k] += self.p['q'] * (day - self.day)
+        self.day = day if self.day is None else max(day, self.day)
+        for v, R, clip in ((close, self.p['rm'], self.p['clip']), (result, self.p['rr'], None)):
+            if v is None:
+                continue
+            PH = self.P[:n, i] - self.P[:n, j]
+            V = PH[i] - PH[j] + R
+            e = v - (self.mu[i] - self.mu[j])
+            if clip:
+                e = max(-clip * V ** 0.5, min(clip * V ** 0.5, e))
+            self.mu[:n] += PH * (e / V)
+            self.P[:n, :n] -= np.outer(PH, PH / V)
+
+
 # ---------------------------------------------------------------- ratings
 class Ratings:
     """one season's ratings, walked a date at a time"""
@@ -1041,11 +1093,15 @@ class Ratings:
 class Walk:
     """every season in order: ratings, Elo, market ratings; feats() before a date's games, then they're added"""
 
-    def __init__(self, P, tprior, btname, coefs=None):
+    def new_gap(self):
+        return MarketGap() if self.gapf else defaultdict(float)
+
+    def __init__(self, P, tprior, btname, coefs=None, gapf=None):
         self.P, self.tprior, self.btname = P, tprior, btname
         self.elo = defaultdict(lambda: 1500.0)
         self.mkt, self.tm = defaultdict(float), defaultdict(float)
-        self.md, self.td, self.p0 = defaultdict(float), defaultdict(float), {}   # market disagreement (DIS_K)
+        self.gapf = GAPF if gapf is None else gapf                # margin's market gap: the filter, else DIS_K steps
+        self.md, self.td, self.p0 = self.new_gap(), defaultdict(float), {}      # market disagreement
         self.c0 = self.tc0 = None                 # the other inputs' weights (live: fit file coef0 / tcoef0)
         self.tm0 = {}                   # last season's final market total gaps ('tpri')
         self.tlg = 140.0
@@ -1143,7 +1199,7 @@ class Walk:
             self.elo[t] = 1500 + (self.elo[t] - 1500) * P['ecarry']
         for t in list(self.mkt):
             self.mkt[t] *= P['mrev']
-        self.md, self.td, self.p0 = defaultdict(float), defaultdict(float), {}
+        self.md, self.td, self.p0 = self.new_gap(), defaultdict(float), {}
         self.tm0 = dict(self.tm)
         for v in self.shot.values():
             v[:] = [x * 0.5 for x in v]
@@ -1164,7 +1220,10 @@ class Walk:
             self.tm[h] += self.P['tk'] * e; self.tm[a] += self.P['tk'] * e; self.tlg += 0.005 * e
         p = self.p0.get(g.get('id'))
         if p:
-            if L is not None:
+            if self.gapf and h != X and a != X:
+                self.md.add(datetime.strptime(et_date(g['date']), '%Y-%m-%d').toordinal(), h, a, None if L is None else L - p[0],
+                            None if g.get('hs') is None else g['hs'] - g['as'] - p[0])
+            elif L is not None and not self.gapf:
                 e = (L - p[0]) - (self.md[h] - self.md[a])
                 self.md[h] += DIS_K * e; self.md[a] -= DIS_K * e
             if g.get('total'):
@@ -1464,7 +1523,7 @@ def load_all():
     return games, btname, d1s, tprior, avs
 
 
-def matrices(rows, feats, tfeats=TFEATS, cuts=None, states=None):
+def matrices(rows, feats, tfeats=TFEATS, cuts=None, states=None, gapf=None):
     """'mdis' in feats / 'tdis' in tfeats: the market-disagreement column is built here from the other columns'
     walk-forward prediction (dis_col), so every reader of the history walk gets the same input"""
     D = [(g, x, tx) for g, x, tx in rows if g['season'] >= FIRST + 1]
@@ -1476,20 +1535,21 @@ def matrices(rows, feats, tfeats=TFEATS, cuts=None, states=None):
     d1 = np.array([g['home'] != X and g['away'] != X and 'hb' in g for g, _, _ in D])
     if 'mdis' in feats:
         j = list(feats).index('mdis'); o = [i for i in range(len(feats)) if i != j]
-        Xm[:, j] = dis_col(D, Xm[:, o], y, S, d1, line, -1, cuts=cuts, states=states)
+        Xm[:, j] = dis_col(D, Xm[:, o], y, S, d1, line, -1, cuts=cuts, states=states, gapf=gapf)
     if 'tdis' in tfeats:
         j = list(tfeats).index('tdis'); o = [i for i in range(len(tfeats)) if i != j]
         TX[:, j] = dis_col(D, TX[:, o], ty, S, d1, tline, +1)
     return D, Xm, y, TX, ty, S, line, tline, d1
 
 
-def dis_col(D, X0, y, S, d1, line, sign, k=None, cuts=None, states=None):
+def dis_col(D, X0, y, S, d1, line, sign, k=None, cuts=None, states=None, gapf=None):
     """the market-disagreement input for every history game (DIS_K): the other inputs X0 give each game's margin
     walk-forward (the first season, with none before it, from its own fit: training rows only), and each team's
     running gap to the close is read before its day's lines are added. sign -1: margin (home minus away), +1: total.
     cuts {season: [cut dates]} with states {}: states gets {(season, cut date): {team: d}}, each team's gap the morning
     of the cut (before that day's games), as the live walk's W.md reads it"""
     k = DIS_K if k is None else k
+    gapf = False if sign > 0 else GAPF if gapf is None else gapf
     p0 = walk_pred(X0, y, S, d1, first=int(S.min()) + 1)
     nn = np.isnan(p0)
     if nn.any():
@@ -1501,21 +1561,26 @@ def dis_col(D, X0, y, S, d1, line, sign, k=None, cuts=None, states=None):
         by[g['season']][et_date(g['date'])].append(i)
     cuts = cuts or {}
     for s in sorted(by):
-        d = defaultdict(float)
+        d = MarketGap(**(gapf if isinstance(gapf, dict) else {})) if gapf else defaultdict(float)
+        snap = lambda: {t: d[t] for t in (d.ix if gapf else d)}
         pend = sorted(cuts.get(s, ()))
         for day in sorted(by[s]):
             while pend and day >= pend[0]:
-                states[(s, pend.pop(0))] = dict(d)
+                states[(s, pend.pop(0))] = snap()
             for i in by[s][day]:
                 out[i] = d[D[i][0]['home']] + sign * d[D[i][0]['away']]
             for i in by[s][day]:
+                h, a = D[i][0]['home'], D[i][0]['away']
+                if gapf:
+                    if h != X and a != X:
+                        d.add(datetime.strptime(day, '%Y-%m-%d').toordinal(), h, a, None if line[i] != line[i] else line[i] - p0[i], y[i] - p0[i])
+                    continue
                 if line[i] != line[i]:
                     continue
-                h, a = D[i][0]['home'], D[i][0]['away']
                 e = (line[i] - p0[i]) - (d[h] + sign * d[a])
                 d[h] += k * e; d[a] += sign * k * e
         for c in pend:
-            states[(s, c)] = dict(d)
+            states[(s, c)] = snap()
     return out
 
 

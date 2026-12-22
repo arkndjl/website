@@ -221,10 +221,17 @@ def _trim(e, lg):
     return r
 
 
+def _after_year(p, y):
+    """the cached file of calendar year y was written once the year was over (Jan 3 on). One saved on Dec 31 still
+    holds the last matches unplayed, and as a finished year it was kept for good: their results never came in"""
+    end = dt.datetime(y + 1, 1, 3, tzinfo=dt.timezone.utc).timestamp()
+    return os.path.exists(p) and os.path.getmtime(p) >= end
+
+
 def espn_year(lg, y, fresh=False):
     """every match ESPN lists for league lg in calendar year y (finished years are cached for good)"""
     p = os.path.join(CACHE, 'espn', f'{lg}_{y}.json.gz')
-    done = y < dt.date.today().year
+    done = y < dt.date.today().year and _after_year(p, y)
     if os.path.exists(p) and not fresh and (done or time.time() - os.path.getmtime(p) < 3 * 3600):
         return load(p)
     d = get(f'{ESPN}/{lg}/scoreboard?dates={y}&limit=1000')
@@ -555,7 +562,7 @@ def fm_xg(lg, S, fresh=False, budget=None):
     p = os.path.join(CACHE, 'fmx', f'season_{fid}_{S}.json.gz')
     # a calendar league's season S is finished once its year is past, not against the European season: from Jul 1
     # current_season() is next year's, which froze the cached MLS / Eliteserien / Allsvenskan match lists (no new xG)
-    done = S < (dt.date.today().year if lg in CAL else current_season())
+    done = S < dt.date.today().year and _after_year(p, S) if lg in CAL else S < current_season()
     if os.path.exists(p) and not fresh and (done or time.time() - os.path.getmtime(p) < 3 * 3600):
         ms = load(p)
     else:

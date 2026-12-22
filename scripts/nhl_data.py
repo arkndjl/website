@@ -92,6 +92,30 @@ def _done(S):
     return S < current_season()
 
 
+def report(path, S, gtype=2, tries=4):
+    """every row of a stats-API season report ('skater/summary', 'skater/realtime', 'goalie/summary'...), one row a player.
+    Since Dec 2026 the API refuses a bare seasonId= filter (400 "Unsupported request (SEASON)") and takes its own site's
+    form, a seasonId range. Raises when the rows are not the query's total: a refused or short answer read as "no data"
+    put the Selke and Byng models on zeros and dropped the accents from every name (found Dec 21 2026)"""
+    srt = '%5B%7B%22property%22:%22playerId%22,%22direction%22:%22ASC%22%7D%5D'
+    url = (f'{STATS}/{path}?isAggregate=false&isGame=false&sort={srt}&limit={PAGE}'
+           f'&cayenneExp=gameTypeId={gtype}%20and%20seasonId%3C={sid(S)}%20and%20seasonId%3E={sid(S)}')
+    rows, total = {}, None
+    start = 0
+    while total is None or start < total:
+        j = get(f'{url}&start={start}', tries=tries)
+        if not j or 'data' not in j:
+            raise RuntimeError(f'stats API: no answer for {path} {S} start={start}')
+        total = j.get('total') or 0
+        if not j['data']:
+            break
+        rows.update({r['playerId']: r for r in j['data']})
+        start += len(j['data'])
+    if len(rows) != total:
+        raise RuntimeError(f'stats API: {len(rows)} of {total} rows for {path} {S}')
+    return list(rows.values())
+
+
 _NAMES = {}
 
 
@@ -109,17 +133,14 @@ def player_names(S, max_age_h=24):
         return old
     out = {}
     for kind in ('skater', 'goalie'):
-        for start in range(0, 3000, 100):
-            j = get(f'{STATS}/{kind}/summary?isAggregate=true&isGame=false&start={start}&limit=100'
-                    f'&cayenneExp=seasonId={sid(S)}%20and%20gameTypeId=2', tries=2)
-            data = (j or {}).get('data')
-            if data is None:
-                return old            # a failed page: the last full pull, not half a list
-            for r in data:
-                if r.get(f'{kind}FullName'):
-                    out[str(r['playerId'])] = r[f'{kind}FullName']
-            if len(data) < 100:
-                break
+        try:
+            data = report(f'{kind}/summary', S, tries=2)
+        except RuntimeError as e:
+            print('nhl names:', e, file=sys.stderr, flush=True)
+            return old                # a failed page: the last full pull, not half a list
+        for r in data:
+            if r.get(f'{kind}FullName'):
+                out[str(r['playerId'])] = r[f'{kind}FullName']
     if out:
         save(fn, out)
         _NAMES[S] = out
@@ -424,7 +445,33 @@ def odds_for(gs, fresh=False, workers=8):
         return {k: v for k, v in res if v}
 
 
+def _test():
+    """report() asks in the site's own range form, pages to the total, and raises on a refused or short answer"""
+    global get
+    live, asked = get, []
+    try:
+        def two(url, **k):
+            asked.append(url)
+            i = int(url.rsplit('start=', 1)[1])
+            return {'total': 3, 'data': [{'playerId': p} for p in (1, 2, 3)[i:i + 2]]}
+        get = two
+        assert [r['playerId'] for r in report('skater/summary', 2027)] == [1, 2, 3] and len(asked) == 2
+        assert all('seasonId%3C=' in u and 'seasonId%3E=' in u and 'seasonId=' not in u for u in asked)
+        for bad in (None, {'message': 'Unsupported request (SEASON)'}, {'total': 3, 'data': []}):
+            get = lambda url, _b=bad, **k: _b
+            try:
+                report('skater/summary', 2027)
+            except RuntimeError:
+                continue
+            raise AssertionError(f'{bad} read as an answer')
+    finally:
+        get = live
+    print('nhl_data: tests pass')
+
+
 if __name__ == '__main__':
+    if '--test' in sys.argv:
+        _test(); sys.exit(0)
     lo, hi = int(sys.argv[1]), int(sys.argv[2])
     mp = moneypuck_teams()
     for S in range(lo, hi + 1):

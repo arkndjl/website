@@ -93,7 +93,7 @@
   }
   function g(v, k) { return (v && v[k]) || 0; }
   function line(p, v, ros) {
-    if (!v) return '<span class="cfb__dim">' + (ros ? 'no games left' : 'bye') + '</span>';
+    if (!v) return '<span class="cfb__dim">' + (ros ? 'no games left' : p.pl ? 'played' : 'bye') + '</span>';
     var out = [];
     if (p.pos === 'K') {
       var fg = g(v, 'fgs') + g(v, 'fg4') + g(v, 'fg5');
@@ -165,7 +165,7 @@
     var gfxRow = function (p) {
       var tag = p.st ? ' <span class="nflff__st nflff__st--' + esc(p.st.toLowerCase()) + '" title="' + esc(p.inj ? 'injury report: ' + p.inj : p.list ? 'roster: ' + p.list : '') + '">' + esc(p.st) + '</span>' : '';
       if (p.bo && p.bo.p >= BOCUT) tag += ' <span class="nflff__st nflff__st--brk" title="breakout: P(starter-line points, next 4 games) = ' + Math.round(p.bo.p * 100) + '%">BRK</span>';
-      var opp = ros ? String(p.rg) : p.w ? (p.home ? '' : '<span class="cfb__dim">@</span>') + esc(p.opp) : '<span class="cfb__dim">bye</span>';
+      var opp = ros ? String(p.rg) : p.w ? (p.home ? '' : '<span class="cfb__dim">@</span>') + esc(p.opp) : '<span class="cfb__dim">' + (p.pl ? 'played' : 'bye') + '</span>';
       var kick = '';
       if (!ros && p.kick) { var k = new Date(p.kick); kick = k.toLocaleDateString(undefined, { weekday: 'short' }) + ' ' + k.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
       var v = p._v, dst = p.pos === 'DST' || p.pos === 'K';

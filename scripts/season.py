@@ -93,6 +93,19 @@ def covered(sport, key, on=None, span=365):
     return value(sport, key, d)
 
 
+def season_at(sport, asof=None):
+    """the season (int) a file stamped `asof` belongs to, never the year of the stamp: a football board written in
+    January 2027 is still season 2026. Days before the calendar starts fall back on the month it turns over"""
+    d = _day(asof)
+    v = value(sport, 'season', d)
+    if v is not None:
+        return int(v)
+    end = {'cfb': 5, 'nfl': 3}.get(sport_of(sport))
+    if end:
+        return d.year - (d.month < end)
+    return d.year + (d.month >= {'soccer': 7, 'nhl': 8}.get(sport_of(sport), 10)) if sport_of(sport) not in ('tennis', 'cs2') else d.year
+
+
 def changes(sport, key):
     """[(date, old, new)] for every change of the key"""
     out, prev = [], None
@@ -219,11 +232,24 @@ def _test():
     assert last_post('cfb', '2026-12-07') == dt.date(2026, 12, 2)
     assert last_post('cfb', '2026-12-08') == dt.date(2026, 12, 7)
     assert last_post('cfb', '2026-12-05') == dt.date(2026, 12, 2)
+    # a January football board is last fall's season (the first January of the site, 2027), the others by their own turn
+    assert season_at('cfb', '2027-01-02T15:00Z') == 2026 and season_at('cfb', '2024-01-05') == 2023 and season_at('cfb', '2027-08-30') == 2027
+    assert season_at('nfl', '2027-02-10') == 2026 and season_at('nba', '2027-01-05') == 2027 and season_at('nba', '2020-11-05') == 2021
+    assert season_at('soccer', '2027-01-05') == 2027 and season_at('tennis', '2027-01-05') == 2027
+    # no script reads the football season off a stamp's year
+    import re
+    bad = []
+    for f in sorted(os.listdir(os.path.join(ROOT, 'scripts'))):
+        if f.endswith(('.py', '.mjs')) and f not in ('season.py', 'season_roll.py'):
+            t = open(os.path.join(ROOT, 'scripts', f), encoding='utf-8').read()
+            bad += [f'{f}: {x}' for x in re.findall(r"season[^\n]{0,40}asof[^\n]{0,24}(?:\[:4\](?:\)\n|;)|slice\(0, 4\)[,)])", t)]
+    assert not bad, f'the season read from the year of a stamp (use season_at): {bad}'
     assert phase('cfb', '2026-12-10') == 'postseason' and phase('cfb', '2027-03-01') == 'offseason'
     assert season('cbb', '2026-11-28') == 2027 and season('nba', '2026-11-28') == 2027
     assert season('cfb', '2026-11-28') == 2026 and value('cfb', 'draft', '2026-11-28') == 2027
     assert value('cfb', 'draft', '2027-05-03') == 2028
-    assert value('cfb', 'class', '2026-11-28') == 2027 and value('cfb', 'class', '2027-01-02') == 2028
+    assert value('cfb', 'class', '2026-11-28') == 2027 and value('cfb', 'class', '2027-01-02') == 2027 \
+        and value('cfb', 'class', '2027-05-03') == 2028      # the class turns with the season: signing day is in February
     assert post_wd('hockey', '2026-11-28') == 5 and post_wd('soccerp', '2026-11-28') == 0
     assert covered('nhl', 'season', '2019-11-03') is None and covered('nhl', 'season', '2026-12-07') == 2027
     assert covered('cbb', 'games', '2026-10-31') is None and covered('cbb', 'games', '2026-11-01') == 2027

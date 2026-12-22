@@ -252,7 +252,7 @@ def prep():
     live = cs2_players.Live(bo3)
     rows = [r for r in rows if r["d"] >= "2024-08-07"]
     for r in rows:
-        r["z"] = live.z(r["r"][4], r["a"], r["r"][5], r["b"], r["d"]) if live.w else 0.0
+        r["z"] = live.terms(r["r"][4], r["a"], r["r"][5], r["b"], r["d"]) if live.w else []
     print(f"replay {time.time() - t0:.0f}s, {len(ss)} stages")
 
     def weights(d, cols):
@@ -260,7 +260,7 @@ def prep():
         out = {}
         for tier in (True, False):
             rr = [r for r in tr if r["top"] == tier]
-            X = np.array([[(r["x"], r["v"], r["t"], r["z"])[c] for c in cols] for r in rr])
+            X = np.array([[(r["x"], r["v"], r["t"], *r["z"])[c] for c in cols] for r in rr])
             out["top" if tier else "rest"] = list(M.fitlog(X, np.array([r["s"] for r in rr])))
         return out
     out = []
@@ -303,7 +303,7 @@ def prep():
             row["qf"], row["won"] = qf, qw + sfw + [ix[rest[2][8]]]
             row["boF"] = tr[6][2]
             bos = (3, tr[6][2])
-        for nm, cols in (("ARK", (0, 1, 2, 3)), ("VRS", (1,))):
+        for nm, cols in (("ARK", tuple(range(3 + live.k))), ("VRS", (1,))):
             mdl = E.Model(M, p, st["snaps"][d], vrs, tm.snaps[d], live, bo3, weights(d, cols), d, cols)
             mdl.names = s["names"]
             row[nm] = {str(bo): [[round(mdl.logit(a, b, bo), 4) if a != b else 0 for b in teams] for a in teams]
@@ -311,7 +311,8 @@ def prep():
         out.append(row)
         print(d, row["kind"], row["event"][:44], f"{time.time() - t0:.0f}s")
     with gzip.open(PREP, "wt") as f:
-        json.dump({"asof": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "stages": out}, f,
+        json.dump({"asof": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "on": cs2_players.cs2_sig.on(1, 1),
+                   "stages": out}, f,
                   separators=(",", ":"))
 
 
@@ -326,7 +327,8 @@ def fit(n=8000):
     VRS-only ratings. Pass: on held-out stages (from SPLIT) the ARK tier picks' mean correct and pass rate are at
     least chalk's and VRS tier's, and its P(pass) is better calibrated than the independent-picks chance."""
     sd = json.loads(E.FIT.read_text()).get("sd", 0.45)
-    pr = json.load(gzip.open(PREP))["stages"]
+    pj = json.load(gzip.open(PREP))
+    pr = pj["stages"]
     rng = random.Random(11)
     rows = []
     t0 = time.time()
@@ -368,7 +370,8 @@ def fit(n=8000):
                 r["m"][nm] = pol
         rows.append(r)
         print(f"{r['date']} {r['kind']:5s} {r['event'][:40]:40s}", summary_line(r), f"{time.time() - t0:.0f}s")
-    out = {"asof": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "nsim": n, "sd": sd, "split": SPLIT,
+    out = {"asof": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "on": pj.get("on"), "nsim": n,
+           "sd": sd, "split": SPLIT,
            "score": scores(rows), "majors": majors(rows), "stages": rows}
     FIT.write_text(json.dumps(out, indent=1))
     print(json.dumps(out["score"], indent=1))

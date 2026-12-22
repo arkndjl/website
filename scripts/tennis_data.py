@@ -223,7 +223,7 @@ def mm_rows(refresh=True):
         for tour in ('atp', 'wta'):
             f = f'{tour}_matches_{y}.csv'
             p = os.path.join(MM_DIR, f)
-            cur = y == dt.date.today().year
+            cur = y >= (dt.date.today() - dt.timedelta(days=31)).year      # last year's file keeps refreshing through January
             get(MM + f, p, max_age=(6 * 3600 if (cur and refresh) else None))
             for r in read_csv(p):
                 r['_tour'] = tour

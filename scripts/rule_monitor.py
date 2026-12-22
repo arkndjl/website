@@ -751,7 +751,10 @@ def test():
     assert drift(wk(0.0, 50), None, 0.123, 0.0, P)['state'] == 'no test'
     d = drift([{'kick': '2026-11-07T20:00:00Z', 'clvRet': 0.02}, {'kick': '2026-11-07T21:00:00Z', 'clvRet': 0.0}], 0.02, 0.1, 0.5, P)
     assert abs(d['llr'] - (0.02 - 0.02) * 0.02 / (0.01 * 1.5)) < 1e-9, d
-    RSd = {'markets': {'total': {'on': True, 'x': 2.5, 'k': 0.2, 'heldRec': {'clvRet': 0.036, 'clvT': 9.2, 'n': 983}}}, '_asof': '2026-11-01'}
+    # a held record whose stakes' edge is .018 at the haircuts of the day (units.TIMING, LEAK, BASE): a fixed .036 stood for
+    # it until those were refit, then read as no edge at all, and this check failed with nothing broken
+    hd = next(c / 1000 for c in range(5, 400) if (expected_live('cfb', {'clvRet': c / 1000}) or 0) >= 0.018)
+    RSd = {'markets': {'total': {'on': True, 'x': 2.5, 'k': 0.2, 'heldRec': {'clvRet': hd, 'clvT': 9.2 * hd / 0.036, 'n': 983}}}, '_asof': '2026-11-01'}
     logd = [{'mk': 'total', 'flagged': '2026-11-01T15:00:00Z', 'kick': b['kick'], 'clvRet': b['clvRet']} for b in wk(-0.005, 600)]
     st5, off5 = pick_state('cfb', RSd, logd, {}, '2026-12-30T00:00:00Z', P)
     assert off5 == {'total'} and st5['stopped']['total']['test'] == 'drift', st5['checks']['total']

@@ -302,7 +302,8 @@ def cfb():
     if stk and rank.get('fpiUsed'):          # the ranking is the stacked margin (scripts/cfb_rank.mjs): its home edge and sd
         hfa, sig = stk['model'] * hfa + stk.get('home', 0.0), stk.get('sigma', sig)
     score = {t['tid']: t['score'] for t in rank['teams']}
-    season = int(rank['asof'][:4])
+    import season as SEAS
+    season = SEAS.season_at('cfb', rank['asof'])      # bowl season runs into January: never the stamp's year
 
     def events_of(url):
         for _ in range(3):

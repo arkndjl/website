@@ -104,11 +104,19 @@ def nhl_checkpoints():
     return G, cp
 
 
-def nhl_skaters(S, i, day):
+def nhl_skaters(S, i, day, G=()):
     fn = os.path.join(CACHE, f'sk_{S}_{i}.json')
     if os.path.exists(fn): return json.load(open(fn))
-    q = f'seasonId={S - 1}{S} and gameTypeId=2 and gameDate<="{day} 23:59:59"'
+    q = f'gameDate<="{day} 23:59:59" and gameDate>="{S - 1}-09-01" and gameTypeId=2'     # the API's own form (no bare seasonId=)
     data = stats_pages('skater/summary', q)
+    if not data: raise RuntimeError(f'NHL stats API: no skater lines for {S} through {day}')
+    if 'teamAbbrevs' not in data[0]:                      # the by-date form carries no club: his last one by game log
+        import nhl_data as D
+        gd, last = {g['id']: g['day'] for g in G}, {}
+        for r in D._logs('skater', S, 2, False):
+            d = gd.get(r[0])
+            if d and d <= day and d >= last.get(r[1], ('',))[0]: last[r[1]] = (d, r[3])
+        for x in data: x['teamAbbrevs'] = last.get(x['playerId'], ('', ''))[1]
     os.makedirs(CACHE, exist_ok=True)
     json.dump(data, open(fn, 'w'))
     return data
@@ -120,7 +128,7 @@ def stats_pages(report, q, page=100):
     out, start = [], 0
     srt = urllib.parse.quote('[{"property":"playerId","direction":"ASC"}]')
     while True:
-        r = get(f'https://api.nhle.com/stats/rest/en/{report}?limit={page}&start={start}&sort={srt}&cayenneExp=' + urllib.parse.quote(q))
+        r = get(f'https://api.nhle.com/stats/rest/en/{report}?isAggregate=true&isGame=true&limit={page}&start={start}&sort={srt}&cayenneExp=' + urllib.parse.quote(q))
         d = (r or {}).get('data') or []
         out += d
         start += len(d)
@@ -135,7 +143,7 @@ HR2 = {'PHX': 'UTA', 'ARI': 'UTA', 'ATL': 'WPG'}
 def nhl_lines(G, S, i, day):
     """to-date lines: {id: line} skaters (stats API) and goalies (game archive), and team points / games"""
     out = {}
-    for x in nhl_skaters(S, i, day):
+    for x in nhl_skaters(S, i, day, G):
         gp = x['gamesPlayed'] or 0
         if not gp: continue
         tm = x['teamAbbrevs'].split(',')[-1].strip()

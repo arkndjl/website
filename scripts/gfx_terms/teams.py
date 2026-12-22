@@ -149,9 +149,9 @@ def cards(h):
             'stands': 'team rating · NBA',
             'what': "Expected margin against an average team on a neutral floor, with the current roster and today's injury report.",
             'use': 'The NBA ARK Ranking, the game projections and the season sims.',
-            'f': ['margin = Elo + net rating + market rating', '+ home + lineup value + playoff Elo + rest', 'lineup value = ARKPM × minutes × chance to play'],
+            'f': ['margin = Elo + net rating + market rating + market player values', '+ home + lineup value + playoff Elo + rest', 'lineup value = ARKPM × minutes × chance to play'],
             'test': {'t': f'margin error · MAE, {yr} held out', 'lo': True, 'unit': '',
-                     'rows': [['model', d2(T['maeModel']), 1], ['no rest', d2(D['rest'][dk]), 0], ['no market', d2(D['mkt'][dk]), 0], ['no lineup', d2(D['lin'][dk]), 0], ['closing line', d2(T['maeLine']), 0]],
+                     'rows': [['model', d2(T['maeModel']), 1], ['no rest', d2(D['rest'][dk]), 0], ['no market', d2(D.get('mkt+mv', D['mkt'])[dk]), 0], ['no lineup', d2(D['lin'][dk]), 0], ['closing line', d2(T['maeLine']), 0]],
                      'n': f"{T['games']:,} games"},
             'viz': {'kind': 'cal', 't': 'win chance given vs games won', 'lo': .5, 'hi': 1, 'pct': True,
                     'rows': [[c['model'], c['won'], c['n']] for c in fit['calib']]},
@@ -256,14 +256,16 @@ def cards(h):
         fit = J('data/cs2_fit.json')
         S = fit['score']['all']
         m = {x['name']: x['ll'] for x in S['models']}
+        g = J('data/cs2_players_fit.json')['game']
+        live = g['share'] if len(g['w']['top']) > 4 else g
         top = sorted(cs['teams'], key=lambda t: -t['ark'])[:10]
         return {
             'stands': 'series win chance vs the average top 20 · CS2',
             'what': 'Series win chance against the average top-20 team.',
             'use': 'The Counter-Strike ARK Ranking and the match odds. There are no picks.',
-            'f': ['player Elo that follows players between rosters', '+ team map rating with veto + region offsets', '+ Valve VRS points + mean ARKRWA of the five'],
+            'f': ['player Elo that follows players between rosters', '+ team map rating with veto + region offsets', '+ Valve VRS points + mean ARKRWA and round share of the five'],
             'test': {'t': 'series winner · log loss, held out', 'lo': True, 'unit': '',
-                     'rows': [['ARK + VRS', m['ARK + VRS'], 1], ['no map term', m['ARK + VRS without the team map term'], 0], ['team-name Elo', m['team-name Elo'], 0],
+                     'rows': [['CS2 ARK', round(live['all']['ll1'], 4), 1], ['no player terms', m['ARK + VRS'], 0], ['no map term', m['ARK + VRS without the team map term'], 0], ['team-name Elo', m['team-name Elo'], 0],
                               ['ARK alone', m['ARK rating'], 0], ['VRS points', m['VRS points'], 0]],
                      'n': f"{S['n']:,} series from {str(fit['held'] if isinstance(fit['held'], str) else fit['held'][0])[:7]}"},
             'viz': {'kind': 'cal', 't': 'win chance given vs series won', 'lo': .5, 'hi': 1, 'pct': True,

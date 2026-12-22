@@ -296,7 +296,7 @@ def pctl(h):
         'ab': 'P20 / P50 / P80', 'stands': '20th, 50th, 80th percentile · NFL, NBA, NHL',
         'what': 'The low, middle and high end of a projection, for the full season and the rest of the season.',
         'use': 'The projections tabs. One outcome in five should land under P20, and one in five over P80.',
-        'f': ['rest of season = rate × exposure', 'rate: Marcel 1 / .7 / .5 with a fitted shrink', 'recalibrated for each season-left bin'],
+        'f': ['rest of season = rate × exposure', 'rate: Marcel 1 / .7 / .5 with a fitted shrink (NHL skaters\' WAR: pWAR)', 'recalibrated for each season-left bin'],
         'test': {'t': 'share of held-out outcomes under P20 / P50 / P80, in %', 'tiles': tiles, 'n': 'the aim is 20 / 50 / 80'},
         'viz': {'kind': 'cal', 't': f'percentile given vs share under it · {n} stats', 'lo': 0, 'hi': 1, 'pct': True, 'rows': cal},
         'top': {'t': f"NBA rest of season VORA · P50 · {d['games']} team games in", 'rows': [[p['n'], p['pos'], p['tm'], p['ros']['vorx'][1], f"P20 {p['ros']['vorx'][0]:.1f} · P80 {p['ros']['vorx'][2]:.1f}",

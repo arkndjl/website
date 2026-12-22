@@ -28,6 +28,15 @@ export function value(sport, key, day = nyDate(), dflt = null) {
   return v;
 }
 
+// the season a file stamped `asof` belongs to, never the year of the stamp (season_at() in scripts/season.py)
+export function seasonAt(sport, asof = null) {
+  const day = String(asof || nyDate()).slice(0, 10), v = value(sport, 'season', day);
+  if (v != null) return +v;
+  const [y, m] = day.split('-').map(Number), end = { cfb: 5, nfl: 3 }[sport];
+  if (end) return y - (m < end ? 1 : 0);
+  return ['tennis', 'cs2'].includes(sport) ? y : y + (m >= ({ soccer: 7, nhl: 8 }[sport] ?? 10) ? 1 : 0);
+}
+
 // the post weekday in JS numbering (Sunday = 0) in force on an ISO day, or dflt when the calendar has none
 export function postWd(sport, day, dflt = null) {
   const v = value(sport, 'post', day);
@@ -53,5 +62,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   eq(lastPost('cfb', '2026-12-08'), '2026-12-07', 'then from Monday');
   eq(value('cfb', 'season', '2026-11-28'), 2026, 'cfb season');
   eq(value('cfb', 'draft', '2027-05-03'), 2028, 'draft year after the NFL draft');
+  eq(seasonAt('cfb', '2027-01-02T15:00:00Z'), 2026, 'a January board is last fall');
+  eq(seasonAt('cfb', '2024-01-05'), 2023, 'before the calendar');
+  eq(seasonAt('cfb', '2027-08-30'), 2027, 'cfb fall');
   console.log('season.mjs ok');
 }

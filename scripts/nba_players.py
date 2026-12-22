@@ -341,7 +341,7 @@ def collect(params=None, lo=2020, savg_k=None):
     with gzip.open(PHIST, 'rt') as f:
         box = json.load(f)
     fit = json.load(open(os.path.join(ROOT, 'data', 'nba_games_fit.json')))
-    m = N.Model(names, fit['P'], inj=F.load_inj(), **{k: v for k, v in fit['params'].items()})
+    m = N.Model(names, fit['P'], inj=F.load_inj(), **{**fit['params'], 'mv': None})
     R = Rates(**(params or {}))
     seas = defaultdict(lambda: defaultdict(lambda: [0, 0.0, 0.0, 0.0, 0.0]))   # S -> pid -> [gp, min, pts, reb, ast]
     out = []
@@ -687,7 +687,7 @@ def build():
     ros = B.rosters()
     for t, ps in ros.items():
         names.update(ps)
-    m = N.Model(names, GF['P'], inj=N.load_inj(cur), **GF['params'])      # past games with their reports, as fit
+    m = N.Model(names, GF['P'], inj=N.load_inj(cur), **{**GF['params'], 'mv': None})      # past games with their reports, as fit
     R = Rates()
     seas = defaultdict(lambda: defaultdict(lambda: [0, 0.0, 0.0, 0.0, 0.0]))
     pos = {}

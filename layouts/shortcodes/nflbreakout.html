@@ -93,7 +93,7 @@
         '<td class="cfb__g nflff__pos">' + esc(p.pos) + '<span class="cfb__dim">' + p.pr + '</span></td>' +
         '<td class="nflwar__team nflff__team" style="white-space: nowrap">' + tl(p.t) + esc(p.t) + '</td>' +
         '<td class="cfb__num nflff__opp"><span class="nflff__m">if starter </span>' + p.job.toFixed(1) + '</td>' +
-        '<td class="cfb__num nflff__av"><span class="nflff__m">proj </span>' + (p.w ? p.proj.toFixed(1) : '<span class="cfb__dim">bye</span>') + '</td>' +
+        '<td class="cfb__num nflff__av"><span class="nflff__m">proj </span>' + (p.w ? p.proj.toFixed(1) : '<span class="cfb__dim">' + (p.pl ? 'played' : 'bye') + '</span>') + '</td>' +
         '<td class="cfb__num nflff__ppg">' + (p._ppg == null ? '<span class="cfb__dim">–</span>' : p._ppg.toFixed(1)) + '</td>' +
         '<td class="cfb__dim nflff__line">' + esc(p.why) + '</td></tr>';
     }).join('');

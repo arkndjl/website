@@ -29,6 +29,10 @@ jobs:
           python3 -m venv /tmp/gv && /tmp/gv/bin/pip install -q numpy
           /tmp/gv/bin/python scripts/cbb_games.py --smoke
           /tmp/gv/bin/python scripts/cbb_tourney.py --test
+      - name: NBA game model self-tests (season rosters, box score coverage, the market filter, live inputs)
+        run: |
+          python3 scripts/nba_games.py --test
+          /tmp/gv/bin/python scripts/nba_mktval.py --test
       - name: ARKRANK world rating self-test (scripts/esea_world.py, scripts/esea_rate.py)
         run: /tmp/gv/bin/python scripts/esea_world.py --test
       - name: Futures boards and the market consensus (scripts/futures_board.py, scripts/futures_markets.py)
@@ -44,12 +48,27 @@ jobs:
           python3 scripts/cfb_mock_missing.py --test
           python3 scripts/nfl_comp_picks.py --test
           python3 scripts/nfl_invest.py --test
+      - name: NHL stats feed, projections prior, payroll names, and the game model's settings against its last passing pick
+        run: |
+          python3 scripts/nhl_data.py --test
+          python3 scripts/player_pctl.py --test
+          python3 scripts/payrolls.py --test
+          /tmp/gv/bin/python scripts/nhl_games.py --test
+          python3 scripts/rotowire.py --test
+      - name: NFL postseason sims and last week, CFB bowl opt-outs and known plans
+        run: |
+          python3 scripts/nfl_games.py --test
+          node scripts/cfb_bowl_out.mjs --test
       - name: Series MVP rule and half scores
         run: node scripts/series_mvp.mjs --test
       - name: 1NT next events self-test (scripts/next_events.mjs)
         run: node scripts/next_events.mjs --test
       - name: 1NT playoff stakes self-test (scripts/esea_playoffs.mjs)
         run: node scripts/esea_playoffs.mjs --test
+      - name: CS2 rating pass and fit settings self-tests
+        run: |
+          python3 scripts/cs2_sig.py --test
+          /tmp/gv/bin/python scripts/cs2_players.py --test
       - name: CS2 team cards self-test (scripts/cs2_teamcards.py)
         run: /tmp/gv/bin/python scripts/cs2_teamcards.py --test
       - name: CATALOGUE cutouts (no knocked-out holes, see-through bleed or loose bits; scripts/catalogue_check.py)

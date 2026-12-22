@@ -98,7 +98,7 @@ def rows(games=None, names=None, inj=None, prev=None):
         games, names = N.load_hist()
     inj = N.load_inj() if inj is None else inj
     prev = N.load_prev() if prev is None else prev
-    m = N.Model(names, F['P'], inj=inj, prev=prev, play=False, **F['params'])
+    m = N.Model(names, F['P'], inj=inj, prev=prev, play=False, **{**F['params'], 'mv': None, 'mvt': None})
     out = []
     for g in games:
         m.feats(g)

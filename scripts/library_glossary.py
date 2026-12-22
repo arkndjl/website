@@ -54,6 +54,8 @@ _HKEPT = ', '.join(dict.fromkeys(_HKN.get(k, k) for k in _HKF['kept'] if k != 'l
 _NX = ld('data/nba_proj3y_fit.json')['exit']['res']['1.0']
 _XVM = ld('data/nfl_xv.json')['backtest']['missed']             # NFL ARKV on missed games (scripts/nfl_xv.py)
 _SPM, _SPF = ld('data/soccer_prospects.json')['model'], ld('data/soccer_prospects.json')['fit']
+_CSP, _CSX = ld('data/cs2_players_fit.json'), ld('data/cs2_fit.json')     # CS2 player lines and series model, held out
+_CSM, _CSR = _CSP['prospects']['models'], {r['name']: r for r in _CSP['score']}
 _PKF = ld('data/cs2_pickem_fit.json')                           # Major Pick'Em held-out stages and brackets
 _PKS, _PKE, _PKB = _PKF['score']['held/swiss'], _PKF['score']['held/se'], ld('data/cs2_pickem.json')['bt']
 _PKD = __import__('datetime').date.fromisoformat(_PKF['split']).strftime('%b %Y')
@@ -325,6 +327,7 @@ _RP = ld('data/return_pay.json')                           # draft pay vs colleg
 _RD = ld('data/return_drivers.json')                       # Return% sweep + reported-return lock (scripts/return_drivers.py, return_news.py)
 _CL = {k: ld(f'scripts/research/coach_loyalty_nov27/results_{k}.json') for k in ('cbb', 'cfb', 'recruits_cfb', 'recruits_cbb')}   # coach loyalty tests
 _CMF = ld('data/cbb_market_fit.json')['move']['test']
+_PS = ld('data/cfb_portal_stay.json')                               # what became of portal entrants (CFB)
 _CD = ld('data/cbb_declare_fit.json')                      # CBB stay-or-declare (scripts/cbb_declare.py)
 _CX = ld('data/cbb_xpm_research.json')                     # CBB pARKPM fit + tests (scripts/cbb_xpm.py, scripts/research/cbb_xpm_nov26)
 _AG = ld('data/recruit_age_research.json')                  # recruit age for the class (scripts/research/recruit_age_nov26)
@@ -428,6 +431,18 @@ ALLP = ['CFB', 'NFL', 'CBB', 'NBA', 'NHL', 'Hockey', 'Soccer', 'Tennis']
 
 def E(term, short, body, where, sports):
     return {'term': term, 'short': short, 'body': body, 'where': where, 'sports': sports}
+
+
+def _nba_mv():
+    """the NBA market filter's held-out line (data/nba_games_fit.json drop), [] when the fit carries no filter"""
+    try:
+        R = json.load(open(os.path.join(ROOT, 'data', 'nba_games_fit.json')))
+        d, m = R['drop']['mv'], R['test']['2022-26 (held out)']['maeModel']
+        return ['Market player value reads the earlier closing spreads and results as a filter over teams and players, so a player who sits out '
+                'or is traded takes his part of the line with him. Held out from 2021-22 to 2025-26, margin MAE is %.3f with it and %.3f without it (t %.2f by game).'
+                % (m, d['mae2022_26'], d['t2022_26'])]
+    except (OSError, KeyError, ValueError, TypeError):
+        return []
 
 
 def _soccer_fmb5():
@@ -543,8 +558,10 @@ sections.append({'id': 'fv', 'title': 'FV and grades', 'entries': [
        "An ATP tree blend (the mean with a boosted-tree grade) went from 20.24 to 19.86 as of, t = 2.7, 7 of 8, p .015. It was a second form after the first failed, so it counts in the sweep's Holm family of 15 and misses the cut (p <= .005). It isn't used. The WTA trees failed going forward."],
       'Tennis prospects ATP and WTA boards, fv model tab', ['Tennis']),
     E('CS2 prospect FV', 'Projected ARKRWA over the next year against tier-1 starters, on the 20-80 scale (50 = an average tier-1 starter).',
-      ['A prospect is a player under 20 with maps at S-tier events. The projection uses rating, age and the share of last year\'s rounds at S/A-tier events.',
-       'The S/A share is negative on top of the rating\'s tier lift (held t = -4.9). Rise and every stat line failed.',
+      ['A prospect is a player with under 20 maps at S-tier events. The projection uses %s.' % {'rating + age': 'rating and age', 'rating now': 'the rating alone',
+           'rating + age + S/A share': 'rating, age and the share of last year\'s rounds at S/A-tier events'}.get(_CSP['prospects']['keep'], _CSP['prospects']['keep']),
+       'Held out, age beside the rating reads t = %.1f. The share of last year\'s rounds at S/A-tier events beside both reads t = %.1f, and the rise over six months %.1f.' % (
+           _CSM['rating + age']['t'], _CSM['rating + age + S/A share']['tTerm'], _CSM['rating + rise']['t']),
        'Cutoffs are quarterly, fit on 2024-25 and held out from Jul 2025. A term ships only if it clears the Bonferroni cut for its batch.',
        'Badges (top 25% on a stat) were tested on prospects and on the main board. None passed, so CS2 shows none.'],
       'Counter-Strike prospects, player model', ['CS2']),
@@ -869,8 +886,9 @@ sections.append({'id': 'value', 'title': 'Player value metrics', 'entries': [
       ['The box part is the team\'s round share on its five players\' per-round stat lines (kills, deaths, assists, ADR, KAST, openings, trades,',
        'multi-kills, clutches, headshots, damage taken). The plus-minus part is half the round share the box misses, split across the five.',
        'There is no utility measure, since bo3.gg has no flash or utility damage data. Utility $ bought failed (t = -2.5), and accuracy hurt.',
-       'Tier lift: +0.5 × the share of last year\'s rounds at S/A-tier events, since low-tier pools link to the top through few maps.',
-       'Opponents are credited ×1.0, with a half-life of 180 days and 25 rounds of shrink. Held out R² is .131, compared to .120 before and .108 for K-D.'],
+       'Tier lift: +%s × the share of last year\'s rounds at S/A-tier events, since low-tier pools link to the top through few maps.' % _CSP['params']['ssg'],
+       'Opponents are credited ×1.0, with a half-life of 180 days and 25 rounds of shrink. Held out R² on map round share is %s, compared to %s for K-D.' % tuple(
+           ('%.3f' % _CSR[k]['r2']).lstrip('0') for k in ('ARK player rating', 'kills minus deaths per round'))],
       'Counter-Strike players, prospects, player model', ['CS2']),
     E('SPW+ / RPW+ / xHold / xBreak', 'Serve and return points won over an average top-100 player, opponent-adjusted.',
       ['Both are in percentage points on hard court. xHold and xBreak are games held or broken against an average top-100 opponent, through the game chain.'],
@@ -1047,6 +1065,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
     E('Transfer% (Xfer%)', 'The chance a player is on another FBS or FCS roster next season.',
       ['A ridge logit on the 2024-25 and 2025-26 cycles: class, production, role, recruit rank, record, P(HC change) and distance from home.',
        'Out-of-time AUC is .738. Transfer% + stay + exit = 100%. It uses NIL-era data only (July 2021 on).',
+       f'In CFB, a player already in the portal takes the record of past entrants in place of the model: {100 * _PS["stay"]:.1f}% were back at the same school the next season, and {100 * _PS["landPlayed"]:.1f}% of those with a stat line landed somewhere else ({_PS["n"]:,} entrants, 2021 to 2025). A reported return leaves only his chance to be drafted, and a player who has declared is counted out.',
        f'Coach ties: in CBB the head coach\'s seasons at the school lower it (2025-26 held out t = {_CL["cbb"]["move"]["terms"]["T4 hc_ten"]["A"]["t"]}, log loss {_CMF["loglossRecal"]:.4f}, AUC {_CMF["auc"][1]:.3f}); in CFB the same term failed (t = {_CL["cfb"]["terms"]["T4 hc_ten"]["2024->25 fit, 2025->26 scored"]["t"]}).',
        f'A transfer who came with his head coach moved again {100 * _CL["cbb"]["move"]["rates"]["transfer in, came with coach"]["moved"]:.1f}% of the time in CBB against {100 * _CL["cbb"]["move"]["rates"]["transfer in, did not"]["moved"]:.1f}% for other transfers (n = {_CL["cbb"]["move"]["rates"]["transfer in, came with coach"]["n"]}), and {100 * _CL["cfb"]["rates"]["transfer in, came with head coach"]["transfer"]:.1f}% against {100 * _CL["cfb"]["rates"]["transfer in, did not"]["transfer"]:.1f}% in CFB (n = {_CL["cfb"]["rates"]["transfer in, came with head coach"]["n"]}). Too few to pass held out (t = {_CL["cbb"]["move"]["terms"]["T1 came_with"]["A"]["t"]} CBB, {_CL["cfb"]["terms"]["T1 came_with"]["2024->25 fit, 2025->26 scored"]["t"]} CFB). Seasons under the coach, players he inherited and a coach leaving x the tie failed in both sports too.'],
       'CFB board, portal, team builder; CBB portal', ['CFB', 'CBB']),
@@ -1073,6 +1092,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
       'CBB mocks', ['CBB']),
     E('P20 / P50 / P80 projections', 'The 20th, 50th and 80th percentile of WAR, VORA and stats, for the full season and the rest of the season.',
       ['Rest of season = rate × exposure (minutes, TOI, snaps), where the rate is a Marcel 1 / .7 / .5 with a fitted shrink.',
+       'An NHL skater\'s WAR starts from last season\'s pWAR rate, and goalies keep the Marcel.',
        'It is recalibrated for each season-left bin, and checked by PIT on held-out seasons (+/- .03 overall).'],
       'projections tab on NFL, NBA, NHL pages', ['NFL', 'NBA', 'NHL']),
     E('Player game projections', 'Per-game points, rebounds and assists (NBA, CBB) and fantasy lines (NFL, CFB).',
@@ -1128,6 +1148,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
 ]})
 
 # ---------------------------------------------------------------- team ratings
+_LW = ld('data/nfl_last_week.json')
 sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
     E('ARK Ranking', 'Each sport\'s power ranking, which is the game model\'s neutral-site rating put in order.',
       ['It is the same number the game model uses, so the picks already read it. It splits into parts (Elo, efficiency, talent ...).',
@@ -1141,7 +1162,9 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
       'CFB ARK Ranking, games, season odds', ['CFB']),
     E('NFL rating', 'Expected margin against an average team on a neutral field, with this week\'s QB and injuries.',
       ['The fitted terms are Elo, starting QB, rest, home, injuries, a market rating from earlier closes, and the return game.',
-       'Injury cost = WAR a game × 36 points a win × P(miss), where questionable is .25 and doubtful is .98.'],
+       'Injury cost = WAR a game × 36 points a win × P(miss), where questionable is .25 and doubtful is .98.',
+       f'In the last week of the regular season, a club whose playoff seed cannot change has its usual quarterback at {100 * _LW["pStart"]:.0f}% to start ({_LW["started"]} of {_LW["n"]} started from 2015 to 2025) until a report says he plays or sits. In {_LW["test"]["n"]} held-out games it moved the margin {-_LW["test"]["dClose"]:.2f} points closer to the closing line (t = {_LW["test"]["tClose"]:.2f}).',
+       'The playoff sim rates each club by round, so an injured player is charged only in the rounds he is expected to miss.'],
       'NFL ARK Ranking, games, season odds', ['NFL']),
     E('CBB rating', 'Expected margin against an average D-I team on a neutral floor.',
       ['The fitted terms are adjusted efficiency × possessions, Elo, home, game control, conference home game, injuries,',
@@ -1150,8 +1173,8 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
        'Market disagreement is each team\'s running gap between its earlier closes and the model (.2 a game, 0 at the start of the season), for spreads and totals. On lined games 2021-26, margin MAE goes from 9.057 to 9.009 (the close is 8.986) and totals from 13.401 to 13.366.'],
       'CBB ARK Ranking, games, season odds, tournament odds', ['CBB']),
     E('NBA rating', 'Expected margin against an average team on a neutral floor, with the current roster and today\'s injury report.',
-      ['The fitted terms are Elo, net rating, market rating, home, lineup value (ARKPM × minutes × chance to play), playoff Elo and rest.',
-       '25% of three-point luck is taken out. The Proj column (rest-of-season VORA) is display only.'],
+      ['The fitted terms are Elo, net rating, market rating, market player value, home, lineup value (ARKPM × minutes × chance to play), playoff Elo and rest.',
+       '25% of three-point luck is taken out. The Proj column (rest-of-season VORA) is display only.'] + _nba_mv(),
       'NBA ARK Ranking, games, season odds', ['NBA']),
     E('NHL rating', 'Win chance from a logistic on Elo, an expected-goals rating, back-to-backs, home and lineup value.',
       ['The xG rating is an opponent-adjusted ridge with a half-life of 120 days, and .7 of it carries over a season. Lineup value follows trades.',
@@ -1168,7 +1191,11 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
       'Tennis ATP / WTA ARK Ranking', ['Tennis']),
     E('CS2 ARK', 'Series win chance against the average top-20 team.',
       ['A player Elo that follows players between rosters (per map, on round share), the bo3.gg team map rating with veto,',
-       'region offsets, Valve VRS points and the five players\' mean ARKRWA. Held out log loss is .553, compared to .667 for VRS. There are no picks, since there is no free closing odds history.'],
+       'region offsets, Valve VRS points, the five players\' mean ARKRWA, and the round share their maps hold beyond it (a ridge regression of',
+       'every map of the last years on the ten players who played it, solved twice a month).',
+       'Held out from Jul 2025 to Nov 10 2026, log loss is %s, compared to %s with no player term and %s for VRS. There are no picks, since there is no free closing odds history.' % (
+           ('%.3f' % (_CSP['game']['share'] if len(_CSP['game']['w']['top']) > 4 else _CSP['game'])['all']['ll1']).lstrip('0'),
+           ('%.3f' % _CSP['game']['all']['ll0']).lstrip('0'), ('%.3f' % _CSX['score']['all']['models'][0]['ll']).lstrip('0'))],
       'Counter-Strike ARK Ranking, matches, model', ['CS2']),
     E('Elo', 'A rating from results and margin, where 1500 is average.',
       ['CFB Elo starts from a preseason prior. In CS2 Elo, +400 is 10 to 1 odds. Tennis Elo is on wins, at every level.'],

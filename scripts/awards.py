@@ -356,6 +356,82 @@ def attach_market(rows, sport, award):
     return True, liquid
 
 
+# ---------------------------------------------------------------- awards already given
+
+# ESPN's award list by season (sports.core.api.espn.com .../seasons/<year>/awards): our race -> its award names. Until Dec 21
+# 2026 nothing read a result: nine days after the Heisman the page still gave the quarterback who lost it 37%.
+ESPN_AW = {
+    'cfb': ('football/leagues/college-football', {'heisman': ['Heisman Memorial Trophy'], 'maxwell': ['Maxwell Award'], 'camp': ['Walter Camp Award'],
+            'obrien': ["Davey O'Brien Award"], 'bilet': ['Fred Biletnikoff Award'], 'butkus': ['Dick Butkus Award'], 'guy': ['Ray Guy Award'],
+            'doak': ['Doak Walker Award'], 'mackey': ['John Mackey Award'], 'unitas': ['Johnny Unitas Golden Arm Award']}),
+    'nfl': ('football/leagues/nfl', {'mvp': ['NFL MVP'], 'opoy': ['NFL Offensive Player of the Year'], 'dpoy': ['NFL Defensive Player of the Year'],
+            'oroy': ['NFL Offensive Rookie of the Year'], 'droy': ['NFL Defensive Rookie of the Year'], 'coy': ['NFL Coach of the Year'],
+            'cpoy': ['NFL Comeback Player of the Year']}),
+    'nba': ('basketball/leagues/nba', {'mvp': ['MVP'], 'dpoy': ['Defensive Player of the Year'], 'roy': ['Rookie of the Year'],
+            'smoy': ['Sixth Man of the Year'], 'mip': ['Most Improved Player'], 'coy': ['Coach of the Year'],
+            'allnba': ['All-NBA 1st Team', 'All-NBA 2nd Team', 'All-NBA 3rd Team'],
+            'alldef': ['All-Defensive 1st Team', 'All-Defensive 2nd Team'], 'allrookie': ['All-Rookie 1st Team', 'All-Rookie 2nd Team']}),
+    'nhl': ('hockey/leagues/nhl', {'hart': ['Hart Memorial Trophy'], 'norris': ['James Norris Memorial Trophy'], 'vezina': ['Vezina Trophy'],
+            'calder': ['Calder Memorial Trophy'], 'selke': ['Frank J. Selke Trophy'], 'byng': ['Lady Byng Memorial Trophy'],
+            'artross': ['Art Ross Trophy'], 'richard': ['Maurice Richard Trophy'], 'allstar': ['First All-Star Team', 'Second All-Star Team']}),
+    'cbb': ('basketball/leagues/mens-college-basketball', {'wooden': ['Wooden Award'], 'naismith': ['Naismith Award'], 'ap': ['AP Player of the Year'],
+            'cousy': ['Bob Cousy Award'], 'west': ['Jerry West Award'], 'erving': ['Julius Erving Award'], 'malone': ['Karl Malone Award'],
+            'kareem': ['Kareem Abdul-Jabbar Award']})}
+
+
+def end_year(season):
+    """ESPN's season year: '2026-27' -> 2027, 2026 -> 2026"""
+    s = str(season)
+    return int(s[:4]) + 1 if '-' in s else int(s)
+
+
+def given(sport, season):
+    """{race: [winner names]} for the season's awards ESPN lists as given; {} when it lists none or cannot be read"""
+    if sport not in ESPN_AW: return {}
+    lg, names_ = ESPN_AW[sport]
+
+    def get(u):
+        return json.loads(urllib.request.urlopen(urllib.request.Request(u.replace('http://', 'https://'), headers={'User-Agent': UA}), timeout=30).read())
+    try:
+        L = get(f'https://sports.core.api.espn.com/v2/sports/{lg}/seasons/{end_year(season)}/awards?limit=100').get('items') or []
+        got = {}
+        for it in L:
+            a = get(it['$ref'])
+            if any(a.get('name') in v for v in names_.values()):
+                got[a['name']] = [get(w['athlete']['$ref']).get('displayName') for w in a.get('winners') or [] if w.get('athlete')]
+    except Exception as e:
+        print('awards given', sport, e)
+        return {}
+    out = {}
+    for k, v in names_.items():
+        if all(got.get(x) for x in v): out[k] = [n for x in v for n in got[x] if n]
+    return out
+
+
+def settle(race, won, sport):
+    """a given award: the winners lead at 1, everyone else 0; pm keeps the last model chance. False when a winner has no
+    player on the build (the race is then left out: a chance on a decided award is wrong whoever leads it)"""
+    rows = race['rows']
+    pool = list(rows) + list(getattr(rows, 'rest', ()))
+    top = []
+    for n in won:
+        r = find(n, pool)
+        if r is None:
+            c = find(n, ROSTER.get(sport, [])) or find(n, board(sport))
+            if c is None: return False
+            r = bare(c, 0.0)
+        top.append(dict(r))
+    seen = {NM.key(r['n']) for r in top}
+    rest = [dict(r) for r in rows if NM.key(r['n']) not in seen]
+    for r in top + rest:
+        r['pm'] = r['pm'] if r.get('pm') is not None else r['p']
+        r['p'] = 1.0 if NM.key(r['n']) in seen else 0.0
+        r.pop('mkt', None)
+    race.update(rows=top + rest[:max(0, 20 - len(top))], won=list(won), mkt=False)
+    race.pop('blend', None)
+    return True
+
+
 # ---------------------------------------------------------------- NBA
 
 def nba(fit, rng):
@@ -538,20 +614,21 @@ NHL_MW, NHL_MW_K = (1.0, 0.7, 0.5), 1600.0     # Marcel WAR: season weights, shr
 
 def nhl(fit, rng):
     import awards_nhl as A
+    import nhl_data as D
     W = {}
     S = max(int(f[:4]) for f in os.listdir(A.WAR) if f[:4].isdigit())
     cur, last = A.war(S), {r['id']: r for r in A.war(S - 1)}
     G = jload(os.path.join(ROOT, 'data', 'nhl_games.json'), {})
-    teams = {}
+    teams, GS = {}, D.season_len(S)                      # 84 games a team from 2026-27
     for p in G.get('power', []):
         gp = p.get('gp', 0)
-        left = 82 - gp
+        left = max(GS - gp, 0)
         # points: 2 a win plus the OT loss point; spread from game luck (about 1.0 points a game sd) and the rating
-        teams[p['t']] = (p.get('pts', 0), gp * 2, p.get('xpts', 82.0), math.sqrt(left * 1.0 + (left * .25 * p.get('rsd', .2)) ** 2), 164)
+        teams[p['t']] = (p.get('pts', 0), gp * 2, p.get('xpts', float(GS)), math.sqrt(left * 1.0 + (left * .25 * p.get('rsd', .2)) ** 2), 2 * GS)
     hist, mu = {}, {}
     for s in range(A.FIRST - 1, S):
         for r in A.war(s):
-            hist.setdefault(NM.key(r['n']), []).append(r.get('gp') or 0)
+            hist.setdefault(r['id'], []).append(r.get('gp') or 0)        # by NHL id: a respelled name is not a rookie
             if r.get('war') is not None and r.get('toi'):
                 m = mu.setdefault(r['grp'], [0.0, 0.0]); m[0] += r['war']; m[1] += r['toi']
     last2 = {r['id']: r for r in A.war(S - 2)}
@@ -573,7 +650,7 @@ def nhl(fit, rng):
         tm = r['tm'].split('/')[-1]
         if tm not in teams: continue
         k = NM.key(r['n'])
-        past = hist.get(k, [])
+        past = hist.get(r['id'], [])
         rookie = (not any(g > 25 for g in past)) and sum(g > 6 for g in past[-2:]) < 2 and (r.get('age') or 30) < 26
         q = last.get(r['id'], {})
         gp = r.get('gp') or 0
@@ -588,34 +665,24 @@ def nhl(fit, rng):
     nhl_lines(cands, S)
     ROSTER['nhl'] = cands
     out = []
-    T = season_T('nhl', sum(TG.values()) / max(82 * len(TG), 1))
-    for aw, pool, p, draw, show in nhl_races(fit, rng, cands, teams):
+    T = season_T('nhl', sum(TG.values()) / max(GS * len(TG), 1))
+    for aw, pool, p, draw, show in nhl_races(fit, rng, cands, teams, G=GS):
         if aw == 'allstar': out.append((aw, rows_out(pool, p, draw, show, rng, top=30), show))        # P(team): no temper
         else: out.append((aw, rows_out(pool, temper(p, T), draw, show, rng), show))
-    for aw, pool, p, draw, show in nhl_titles(fit, rng, cands, nhl_draw(fit, teams)):
+    for aw, pool, p, draw, show in nhl_titles(fit, rng, cands, nhl_draw(fit, teams, GS)):
         out.append((aw, rows_out(pool, p, draw, show, rng), show))                                 # stat titles: no temper
     return {'season': f'{S - 1}-{str(S)[2:]}', 'races': out, 'logo': 'nhl', 'T': T}
 
 
 def nhl_lines(cands, S):
     """+/- (scaled by games in the draws), PIM a game, faceoff share over .5 (centres: 5+ draws a game), takeaways a
-    game: NHL stats API skater reports for the season (the Selke and Lady Byng voter models' inputs)"""
-    import urllib.parse
-    q = urllib.parse.quote(f'seasonId={S - 1}{S} and gameTypeId=2')
-    srt = urllib.parse.quote('[{"property":"playerId","direction":"ASC"}]')
+    game: NHL stats API skater reports for the season (the Selke and Lady Byng voter models' inputs). A report that does
+    not load raises, and main() keeps the last races: on Dec 17 2026 the API refused the old query, every skater read
+    0 PIM, 0 takeaways and 0 +/-, and McDavid led the Selke and the Byng"""
+    import nhl_data as D
     rep = {}
     for r in ('summary', 'realtime', 'faceoffwins'):
-        start = 0
-        try:
-            while True:                                   # 100 rows a call at most (limit=-1 included): page through
-                d = json.loads(urllib.request.urlopen(urllib.request.Request(
-                    f'https://api.nhle.com/stats/rest/en/skater/{r}?limit=100&start={start}&sort={srt}&cayenneExp={q}',
-                    headers={'User-Agent': UA}), timeout=60).read())
-                for x in d.get('data', []): rep.setdefault(str(x['playerId']), {}).update(x)
-                start += len(d.get('data', []))
-                if not d.get('data') or start >= (d.get('total') or 0): break
-        except Exception as e:
-            print('nhl stats api', r, e)
+        for x in D.report(f'skater/{r}', S): rep.setdefault(str(x['playerId']), {}).update(x)
     for c in cands:
         x = rep.get(str(c['id']))
         if not x or c['grp'] == 'G': continue
@@ -623,6 +690,9 @@ def nhl_lines(cands, S):
         fo = (x.get('totalFaceoffWins') or 0) + (x.get('totalFaceoffLosses') or 0)
         c.update(pm=x.get('plusMinus') or 0, pimpg=(x.get('penaltyMinutes') or 0) / gp, tk=(x.get('takeaways') or 0) / gp,
                  fo=((x.get('totalFaceoffWins') or 0) / fo - .5) if fo >= 5 * gp else 0.0)
+    sk = [c for c in cands if c['grp'] != 'G']
+    if sum('pimpg' in c for c in sk) < .9 * len(sk) or not any(c.get('pimpg') for c in sk):
+        raise RuntimeError(f"nhl stats api: {sum('pimpg' in c for c in sk)} of {len(sk)} skaters with a line")
 
 
 def nhl_draw(fit, teams, G=82):
@@ -958,7 +1028,8 @@ def cfb(fit, rng):
     import awards_football as F
     M = jload(os.path.join(ROOT, 'data', 'cfb_model.json'), {})
     if not M.get('sim'): return None
-    S = int(str(M.get('asof', dt.date.today().isoformat()))[:4])
+    import season as SEAS
+    S = SEAS.season_at('cfb', M.get('asof'))
     for a in ('bilet', 'butkus'):                      # Nov 23 2026: the v2 retries (+ p5, ap_end, prev_top5) that passed
         if fit.get(a + '2', {}).get('test', {}).get('pass'): fit[a] = dict(fit[a + '2'], label=fit[a]['label'])
     keys = [a for a in ['heisman'] + list(F.CFB_AWARDS) if fit.get(a, {}).get('test', {}).get('pass')]
@@ -1490,6 +1561,14 @@ def main(argv):
             if bl: races[-1]['blend'] = MKT_W
             top = rows[0] if rows else {}
             print(sp, spec['label'], 'top:', ', '.join(f"{r['n']} {r['p']:.0%}" + (f" (mkt {r['mkt']:.0%}, model {r['pm']:.0%})" if r.get('pm') is not None and 'mkt' in r else '') for r in rows[:5]))
+        # awards already given: ESPN's winners, kept from the last run when it cannot be read
+        old = {r['key']: r['won'] for r in (cur.get(sp) or {}).get('races', []) if r.get('won')} if (cur.get(sp) or {}).get('season') == res['season'] else {}
+        W = {**old, **given(sp, res['season'])}
+        for r in list(races):
+            if r['key'] in W:
+                ok = settle(r, W[r['key']], sp)
+                print(sp, r['label'], 'given:', ', '.join(W[r['key']]), '' if ok else '(no such player on the build, race left out)')
+                if not ok: races.remove(r)
         # conviction: P(lead) on our own metric; each side's rows carry the other's number (pc / pp) where he is on both
         conv = []
         pred = {r['key']: {NM.key(x['n']): x['p'] for x in r['rows']} for r in races}
@@ -1515,5 +1594,16 @@ def main(argv):
     print('wrote', OUT)
 
 
+def _test():
+    assert end_year('2026-27') == 2027 and end_year(2026) == 2026 and end_year('2026') == 2026
+    r = {'key': 'heisman', 'mkt': True, 'blend': .95, 'rows': [{'n': 'Al Bee', 'tm': 'X', 'p': .6, 'pm': .5, 'mkt': .7}, {'n': 'Cy Dee', 'tm': 'Y', 'p': .4}]}
+    assert settle(r, ['Cy Dee'], 'cfb')
+    assert [(x['n'], x['p'], x['pm']) for x in r['rows']] == [('Cy Dee', 1.0, .4), ('Al Bee', 0.0, .5)], r
+    assert r['won'] == ['Cy Dee'] and not r['mkt'] and 'blend' not in r and 'mkt' not in r['rows'][1]
+    for sp, (_, m) in ESPN_AW.items():
+        assert set(m) <= set(jload(FIT, {}).get(sp, {})) | {'doak', 'mackey', 'unitas'}, (sp, set(m) - set(jload(FIT, {}).get(sp, {})))
+    print('awards: ok')
+
+
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    _test() if '--test' in sys.argv else main(sys.argv[1:])

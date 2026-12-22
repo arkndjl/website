@@ -47,7 +47,7 @@ import json
 import math
 import os
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -63,7 +63,7 @@ INJ_HIST = os.path.join(HERE, 'data', 'nba_inj_hist.json.gz')     # official rep
 INJ_PREV = os.path.join(HERE, 'data', 'nba_inj_prev.json.gz')     # each game's last report of the day before (nba_inj_hist.py --prev)
 FIRST = 2013                      # 2012-13: ARKPM from 2010-11 on; ratings warm up two seasons before scoring
 SCORE_FROM, HOLD_FROM = 2015, 2022
-FEATS = ['elo', 'eff', 'mkt', 'lin', 'rest', 'b2b', 'home']
+FEATS = ['elo', 'eff', 'mkt', 'mv', 'lin', 'rest', 'b2b', 'home']
 # elo re-scored Nov 3 2026 (harness_rescore.py): tune t +1.15, held 2022-26 t -1.12 (held MAE 10.8742 vs 10.8763
 # without): 'watch', held out is worse without it, so it stays
 TFEATS = ['pts', 'tmkt', 'po', 'one', 'tpri', 'tlin', 'absm']
@@ -153,9 +153,13 @@ def write_hist(lo, hi):
         print(S, sum(1 for r in out if r['S'] == S), 'games', flush=True)
     with gzip.open(HIST, 'wt') as f:
         json.dump({'games': out, 'names': names}, f, separators=(',', ':'))
+    bad = new_box_gaps(out)
+    if bad:
+        print('nba history: team-seasons short of box scores (season team share):', ', '.join(bad), flush=True)
 
 
 BUBBLE = ('2020-07-30', '2020-10-12')   # the 2020 restart: every game in Orlando, stored by ESPN as home games
+OPEN_MIN = 8          # an opening roster this long replaces last season's members at the rollover (a team with no box scores keeps them)
 OPEN_DAYS = 14        # past seasons: on the opening roster only if the first game played comes this soon after opening night
 _FIRST = {}           # past (all-final) season -> {player id: (first tip, team)}, from the box scores
 
@@ -190,6 +194,53 @@ def load_hist():
 
 
 _PREV = None
+
+
+# team-seasons whose box scores ESPN no longer has (its summaries list every player with no minutes): every Bulls and
+# Pelicans game through 2017-18. Their lineups stand at the opening roster all season and the fit rows carry it
+# (scripts/research/audit_dec21/hoops/nba_nobox.py, Dec 21 2026). Any other gap stops the fit.
+KNOWN_NOBOX = {(S, t) for S in range(2013, 2019) for t in ('CHI', 'NO')}
+
+
+def box_gaps(games, share=0.9):
+    """{(season, team): share of its finished regular-season games with player lines} where that share is under `share`"""
+    n, ok = defaultdict(int), defaultdict(int)
+    for g in games:
+        if g['t'] != 2 or not g.get('fin'):
+            continue
+        for t in (g['h'], g['a']):
+            n[(g['S'], t)] += 1
+            ok[(g['S'], t)] += bool((g.get('pl') or {}).get(t))
+    return {k: round(ok[k] / n[k], 3) for k in n if n[k] >= 10 and ok[k] < share * n[k]}
+
+
+def new_box_gaps(games):
+    """box_gaps outside KNOWN_NOBOX, as 'season team share' strings: a team-season the model would walk blind"""
+    return [f'{S} {t} {v}' for (S, t), v in sorted(box_gaps(games).items()) if (S, t) not in KNOWN_NOBOX]
+
+
+def _test():
+    g = lambda S, h, a, pl: {'S': S, 't': 2, 'fin': 1, 'h': h, 'a': a, 'pl': pl}
+    full = lambda h, a: {h: [['1', 30.0]], a: [['2', 30.0]]}
+    games = [g(2016, 'CHI', 'BOS', {}) for _ in range(6)] + [g(2016, 'CHI', 'NY', {}) for _ in range(6)]
+    games += [g(2016, 'BOS', 'NY', full('BOS', 'NY')) for _ in range(70)]            # an opponent misses a few games only
+    assert set(box_gaps(games)) == {(2016, 'CHI')}, box_gaps(games)
+    assert not [x for x in new_box_gaps(games) if 'CHI' in x]                       # a known gap is not news
+    games += [g(2024, 'DEN', 'LAL', {'LAL': [['3', 30.0]]}) for _ in range(12)]     # one side's lines gone
+    assert [x.split()[:2] for x in new_box_gaps(games)] == [['2024', 'DEN']], new_box_gaps(games)
+    # a season opens on the opening rosters: last season's departed players leave their team, except where no roster is known
+    global opening_rosters
+    keep, opening_rosters = opening_rosters, lambda S, names: {f'n{i}': 'BOS' for i in range(OPEN_MIN)}
+    try:
+        m = Model({}, {})
+        for p, t in (('gone', 'BOS'), ('n1', 'BOS'), ('n2', 'DEN'), ('stays', 'CHI')):
+            m.set_team(p, t)
+        m.new_season(2026)
+        assert set(m.members['BOS']) == {f'n{i}' for i in range(OPEN_MIN)} and 'gone' not in m.team, m.members['BOS']
+        assert not m.members['DEN'] and set(m.members['CHI']) == {'stays'}, (m.members['DEN'], m.members['CHI'])
+    finally:
+        opening_rosters = keep
+    print('nba_games.py: box score coverage and season roster tests pass')
 
 
 def load_prev(games=()):
@@ -951,7 +1002,7 @@ class Model:
                  rkc=0, age=0, nwc=0, fill=0, qrate=None, rs=0.0, b2b=None, cap=None, inj=None, prior=None, phl=10.0,
                  tcar=0.0, tphl=80.0, ret=0, retm=1.0, lk_own=0.0, lk_opp=0.0, lk_mkt=0.0, ik=0, ikr=None, ib=0,
                  lw3o=1.0, lw3d=1.0, lwft=1.0, lk3=600.0, lkft=300.0, lshl=82.0, ltot=1, lelo=0, arcw=0.0, tlin=None, lokiw=0.0, lbw=0.0, lbside='d', tlbw=0.0,
-                 play=None, prev=None):
+                 play=None, prev=None, mv=None, mvt=None):
         self.a = 0.5 ** (1 / hl)
         self.ra = 0.5 ** (1 / rhl)                      # role minutes: decay a game played
         self.ba = 0.5 ** (1 / (bhl or hl))              # lineup baseline: decay a team game
@@ -1063,6 +1114,12 @@ class Model:
         self.recent = defaultdict(list)                 # team -> tips (for 3-in-4)
         self.val = {}
         self.season = None
+        # what the closing lines say about players (scripts/nba_mktval.py): settings of the margin's and the total's
+        # filter, None = off
+        if mv is not None or mvt is not None:           # needs numpy: only a walk that prices margins loads it
+            from nba_mktval import MarketValues
+        self.mv = MarketValues('margin', ARENA, **mv) if mv is not None else None
+        self.mvt = MarketValues('total', ARENA, **mvt) if mvt is not None else None
 
     # -- season rollover
     def new_season(self, S):
@@ -1120,7 +1177,13 @@ class Model:
                         self.val[pid] = lv
         if self.rk or self.ypk or self.ypf:
             self.draft_priors(S)
-        for p, t in opening_rosters(S, self.names).items():
+        op = opening_rosters(S, self.names)
+        full = Counter(op.values())
+        for t in list(self.members):                    # last season's members leave at the rollover: a team starts on its
+            if full[t] >= OPEN_MIN:                     # opening roster alone, as the live build starts it on ESPN's
+                for p in list(self.members[t]):
+                    self.members[t].discard(p); self.team.pop(p, None)
+        for p, t in op.items():
             self.set_team(p, t)
         if self.ik:
             import nba_inseason as IS
@@ -1132,6 +1195,9 @@ class Model:
                 self.lgb = self.lgb * (50 * 240.0 * 2 / self.lgb[0])
         self.streak.clear()
         self.last.clear(); self.recent.clear()
+        for f in (self.mv, self.mvt):
+            if f:
+                f.new_season()
         self.season = S
 
     def draft_priors(self, S):
@@ -1206,8 +1272,32 @@ class Model:
     def lineup(self, t, status=None, reported=False, vals=None, repl=REPL):
         """tonight's expected lineup value (points per 100 over average, summed over 240 minutes); vals: another
         value table (offense / defense parts) with its own replacement level"""
-        status = status or {}
         vf = (lambda p: vals.get(p, repl)) if vals is not None else self.v
+        exp = self.expected(t, status, reported)
+        V = sum(vf(p) * e for p, e in exp) / 48
+        tot = sum(e for _, e in exp)
+        if tot < 240:
+            V += repl * (240 - tot) / 48
+        return V
+
+    def parts(self, t, teams, status=None):
+        """a team's own side of the margin by input, unweighted (the ranking, the season sims and the rating studies read
+        this one list). teams: the league, for the market inputs' zero. status: {player: status} on a report, scaled like
+        the game model's report part (rs); None: every player at his chance to play"""
+        L = self.lgp[0] / self.lgp[1]
+        V = self.lineup(t)
+        c = {'elo': (self.elo[t] - 1505) / 28, 'eff': (self.rate(self.off, t) - self.rate(self.dfn, t)) * (L + self.rate(self.pace, t)) / 100,
+             'mkt': self.mkt[t] - sum(self.mkt[u] for u in teams) / len(teams), 'lin': V - self.rate(self.base, t, 1.0), 'roster': V}
+        if status:
+            c['roster'] = self.lineup(t, status, True)
+            c['lin'] += (c['roster'] - V) * (1 + self.rs)
+        if self.mv:
+            c['mv'] = self.mv.team(t, self.expected(t, status, bool(status)), c['roster'], L / 100)
+        return c
+
+    def expected(self, t, status=None, reported=False):
+        """[(player id, expected minutes tonight)], scaled down to 240 when the roster's come to more"""
+        status = status or {}
         exp = []
         for p in self.roster(t):
             m, w = self.role[p]
@@ -1228,11 +1318,7 @@ class Model:
         tot = sum(e for _, e, _ in exp)
         th = sum(h for _, _, h in exp)            # fill: the same lineup with nobody on the report
         sc = 240.0 / (th if self.fill else tot) if (th if self.fill else tot) > 240 else 1.0
-        exp = [(p, e) for p, e, _ in exp]
-        V = sum(vf(p) * e * sc for p, e in exp) / 48
-        if tot * sc < 240:
-            V += repl * (240 - tot * sc) / 48
-        return V
+        return [(p, e * sc) for p, e, _ in exp]
 
     def play_chance(self, p, t, st, reported, R):
         """P(plays): the fitted chance for a rotation player in a reported game (scripts/nba_play.py; its inputs carry
@@ -1351,6 +1437,12 @@ class Model:
                     g_[nm_ + t] = (now - bs[t][0] / (bs[t][1] + 1.0), now - self.lineup(t, None, False, vals, rp))
             tx['tlin'] = sum(g_['O' + t][0] - g_['D' + t][0] for t in (h, a)) * tp / 100
             tx['tlinst'] = sum(g_['O' + t][1] - g_['D' + t][1] for t in (h, a)) * tp / 100
+        x['mv'], tx['mvt'] = 0.0, 0.0
+        if self.mv or self.mvt:
+            eh, ea = self.expected(h, sh, rh), self.expected(a, sa, ra)
+            for f, d, k in ((self.mv, x, 'mv'), (self.mvt, tx, 'mvt')):
+                if f:
+                    d[k] = f.price(g['id'], gday(tipdt(g)), h, a, eh, ea, Vh, Va, pace / 100, g['n'], restH - restA, g['t'] == 3)
         self._ctx = (Vh, Va, pace)
         self._lin[g['id']] = (x['lin'], pace)
         return x, tx
@@ -1378,10 +1470,27 @@ class Model:
             e = T - (self.tlg + self.tm[h] + self.tm[a])
             self.tm[h] += self.tk * e; self.tm[a] += self.tk * e
 
+    def played(self, g, s):
+        """a finished game as nba_mktval reads it: margin (s -1) or total, both sides' minutes scaled to 240, opening values"""
+        if not g.get('fin'):
+            return (None,)
+        res = g['hs'] + s * g['as']
+        pl, e = g.get('pl') or {}, []
+        for t in (g['h'], g['a']):
+            rows = [(p, m) for p, m in (pl.get(t) or []) if m > 0]
+            tot = sum(m for _, m in rows)
+            if not tot:
+                return (res,)
+            e.append([(p, m * 240.0 / tot) for p, m in rows])
+        return res, e, self.v
+
     def update(self, g):
         self.night2 = set()                             # night two applies to this game's lineups only
         self._pg = None
         self.market(g)
+        for f, c in ((self.mv, 'L'), (self.mvt, 'T')):
+            if f:
+                f.observe(g['id'], g.get(c) if c == 'L' else g.get(c) or None, *self.played(g, f.s))
         for t, ar in ((g['h'], g['h']), (g['a'], g['h'])):    # schedule first: a projected slate feeds the next day's rest
             self.last[t] = (tipdt(g), ar)
             self.recent[t] = [x for x in self.recent[t] if (tipdt(g) - x).total_seconds() < 4 * 86400] + [tipdt(g)]
@@ -1557,6 +1666,12 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a and a[0] == '--hist':
         write_hist(int(a[1]) if len(a) > 1 else FIRST, int(a[2]) if len(a) > 2 else 2026)
+    elif a and a[0] == '--test':
+        _test()
+    elif a and a[0] == '--boxcheck':
+        bad = new_box_gaps(load_hist()[0])
+        print('nba history: team-seasons short of box scores:', ', '.join(bad) if bad else 'none past the known ones')
+        sys.exit(1 if bad else 0)
     elif a and a[0] == '--draft':
         write_draft()
     elif a and a[0] == '--fit':

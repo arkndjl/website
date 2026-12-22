@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-21",
  "params": {
   "K": 4,
   "reg": 0.2,
-  "hl": 120,
+  "hl": 60,
   "car": 0.7,
   "ghl": 30,
   "gcar": 0.5,
@@ -29,233 +29,233 @@
   "one"
  ],
  "coef": {
-  "elo": 0.3267,
-  "xg": 0.3479,
-  "b2b": -0.2887,
-  "home": 0.1308,
-  "rv": 0.375
+  "elo": 0.3679,
+  "xg": 0.3005,
+  "b2b": -0.2882,
+  "home": 0.131,
+  "rv": 0.3768
  },
  "mcoef": {
-  "elo": 0.3725,
-  "xg": 0.5175,
-  "b2b": -0.32,
-  "home": 0.212,
-  "rv": 0.5925
+  "elo": 0.4266,
+  "xg": 0.4601,
+  "b2b": -0.3192,
+  "home": 0.2122,
+  "rv": 0.5899
  },
  "tcoef": {
-  "xgT": 0.3625,
-  "gT": 0.09,
-  "mtot": 0.1775,
-  "gkT": 0.7347,
-  "one": 2.375
+  "xgT": 0.3018,
+  "gT": 0.0822,
+  "mtot": 0.2485,
+  "gkT": 0.668,
+  "one": 2.3583
  },
  "pl": {
   "home2": [
-   -1.2724,
-   0.6589,
-   0.0569
+   -1.2527,
+   0.6676,
+   0.0531
   ],
   "away2": [
-   -2.4326,
-   -0.7003,
-   0.2505
+   -2.4998,
+   -0.705,
+   0.2614
   ]
  },
  "ot": [
-  -0.0719,
-  -0.0859,
-  -0.1826
+  -0.079,
+  -0.0909,
+  -0.181
  ],
  "otWin": [
-  0.004,
-  0.3506
+  0.0021,
+  0.365
  ],
  "otWinGames": 2760,
- "sdMargin": 2.481,
+ "sdMargin": 2.48,
  "sdTotal": 2.299,
- "seasonSd": 0.11,
+ "seasonSd": 0.1,
  "evidence": {
   "elo": {
    "kept": true,
-   "tTune": 1.99,
-   "tHeld": -0.72,
-   "dTune": 2.499,
-   "dHeld": -0.686,
+   "tTune": 2.43,
+   "tHeld": -0.81,
+   "dTune": 3.952,
+   "dHeld": -0.98,
    "split": "2021-23 / 2024-26 lined"
   },
   "xg": {
    "kept": true,
-   "tTune": 2.15,
-   "tHeld": 2.03,
-   "dTune": 2.398,
-   "dHeld": 1.629,
+   "tTune": 2.45,
+   "tHeld": 3.46,
+   "dTune": 2.101,
+   "dHeld": 2.745,
    "split": "2021-23 / 2024-26 lined"
   },
   "g": {
    "kept": true,
-   "tTune": -1.1,
-   "tHeld": -1.11,
-   "dTune": -0.112,
-   "dHeld": -0.088,
+   "tTune": -0.57,
+   "tHeld": -0.57,
+   "dTune": -0.082,
+   "dHeld": -0.11,
    "split": "2017-23 / 2024-26"
   },
   "gk": {
    "kept": true,
-   "tTune": 0.45,
-   "tHeld": -0.22,
-   "dTune": 0.156,
-   "dHeld": -0.07,
+   "tTune": 0.28,
+   "tHeld": -0.12,
+   "dTune": 0.089,
+   "dHeld": -0.035,
    "split": "2017-23 / 2024-26"
   },
   "rest": {
    "kept": true,
-   "tTune": -0.96,
-   "tHeld": -1.66,
+   "tTune": -1.0,
+   "tHeld": -1.63,
    "dTune": -0.144,
-   "dHeld": -0.116,
+   "dHeld": -0.109,
    "split": "2017-23 / 2024-26"
   },
   "b2b": {
    "kept": true,
-   "tTune": 3.38,
+   "tTune": 3.4,
    "tHeld": 1.86,
-   "dTune": 2.767,
-   "dHeld": 2.182,
+   "dTune": 2.781,
+   "dHeld": 2.184,
    "split": "2021-23 / 2024-26 lined"
   },
   "home": {
    "kept": true,
-   "tTune": 1.17,
+   "tTune": 1.18,
    "tHeld": 2.47,
-   "dTune": 0.963,
-   "dHeld": 1.997,
+   "dTune": 0.974,
+   "dHeld": 1.995,
    "split": "2021-23 / 2024-26 lined"
   },
   "x5": {
    "kept": false,
-   "tTune": -0.39,
-   "tHeld": 1.14,
-   "dTune": -0.13,
-   "dHeld": 0.359,
+   "tTune": 0.67,
+   "tHeld": 1.79,
+   "dTune": 0.248,
+   "dHeld": 0.83,
    "split": "2017-23 / 2024-26"
   },
   "st": {
    "kept": false,
-   "tTune": -0.87,
-   "tHeld": 1.72,
-   "dTune": -0.101,
-   "dHeld": 0.284,
+   "tTune": -0.5,
+   "tHeld": 1.59,
+   "dTune": -0.052,
+   "dHeld": 0.256,
    "split": "2017-23 / 2024-26"
   },
   "rv": {
    "kept": true,
-   "tTune": 2.05,
-   "tHeld": 1.51,
-   "dTune": 1.55,
-   "dHeld": 1.636,
+   "tTune": 2.17,
+   "tHeld": 1.39,
+   "dTune": 1.688,
+   "dHeld": 1.512,
    "split": "2021-23 / 2024-26 lined"
   },
   "bk": {
    "kept": false,
-   "tTune": -0.27,
-   "tHeld": -1.05,
-   "dTune": -0.02,
-   "dHeld": -0.08,
+   "tTune": -0.25,
+   "tHeld": -1.06,
+   "dTune": -0.017,
+   "dHeld": -0.087,
    "split": "2017-23 / 2024-26"
   },
   "gkd": {
    "kept": false,
-   "tTune": -1.11,
-   "tHeld": -0.68,
-   "dTune": -0.145,
-   "dHeld": -0.023,
+   "tTune": -1.15,
+   "tHeld": -0.81,
+   "dTune": -0.152,
+   "dHeld": -0.024,
    "split": "2017-23 / 2024-26"
   },
   "mkt": {
    "kept": false,
-   "tTune": 0.24,
-   "tHeld": 0.53,
-   "dTune": 0.118,
-   "dHeld": 0.172,
+   "tTune": 0.51,
+   "tHeld": 0.11,
+   "dTune": 0.312,
+   "dHeld": 0.044,
    "split": "2021-23 / 2024-26 lined"
   }
  },
  "test": {
   "2021-23 (tuning)": {
    "games": 3753,
-   "logLossModel": 0.6517,
-   "brierModel": 0.2298,
+   "logLossModel": 0.6519,
+   "brierModel": 0.23,
    "lined": 3752,
-   "logLossLinedModel": 0.6517,
+   "logLossLinedModel": 0.652,
    "logLossMarket": 0.6516,
-   "tVsMarket": 0.1,
-   "rModelVsMarket": 0.945,
-   "hitModel": 0.619,
+   "tVsMarket": 0.26,
+   "rModelVsMarket": 0.946,
+   "hitModel": 0.62,
    "hitMarket": 0.628,
    "totalGames": 3752,
    "totalMaeModel": 1.838,
    "totalMaeLine": 1.834,
-   "maeMargin": 2.08
+   "maeMargin": 2.082
   },
   "2024-26 (held out)": {
    "games": 4192,
-   "logLossModel": 0.6681,
-   "brierModel": 0.2379,
+   "logLossModel": 0.667,
+   "brierModel": 0.2374,
    "lined": 4190,
-   "logLossLinedModel": 0.6682,
+   "logLossLinedModel": 0.667,
    "logLossMarket": 0.6645,
-   "tVsMarket": 2.24,
-   "rModelVsMarket": 0.936,
-   "hitModel": 0.582,
+   "tVsMarket": 1.59,
+   "rModelVsMarket": 0.937,
+   "hitModel": 0.584,
    "hitMarket": 0.593,
    "totalGames": 4190,
    "totalMaeModel": 1.857,
    "totalMaeLine": 1.862,
-   "maeMargin": 2.114
+   "maeMargin": 2.11
   }
  },
  "calib": [
   {
    "bin": 0.5,
-   "n": 1105,
+   "n": 1156,
    "model": 0.525,
-   "won": 0.494
+   "won": 0.503
   },
   {
    "bin": 0.55,
-   "n": 1062,
+   "n": 1021,
    "model": 0.574,
-   "won": 0.544
+   "won": 0.542
   },
   {
    "bin": 0.6,
-   "n": 803,
-   "model": 0.624,
-   "won": 0.589
+   "n": 814,
+   "model": 0.623,
+   "won": 0.598
   },
   {
    "bin": 0.65,
-   "n": 574,
+   "n": 572,
    "model": 0.673,
-   "won": 0.66
+   "won": 0.657
   },
   {
    "bin": 0.7,
-   "n": 346,
+   "n": 347,
    "model": 0.723,
-   "won": 0.676
+   "won": 0.677
   },
   {
    "bin": 0.75,
-   "n": 205,
-   "model": 0.772,
-   "won": 0.722
+   "n": 195,
+   "model": 0.773,
+   "won": 0.744
   },
   {
    "bin": 0.8,
-   "n": 80,
+   "n": 72,
    "model": 0.82,
-   "won": 0.812
+   "won": 0.819
   }
  ],
  "plCheck": {
