@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-22T01:25:00Z",
+ "asof": "2026-12-22T01:27:51Z",
  "recenter": {
-  "week": 1.18
+  "week": 1.2
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-22",
-  "ageH": -22.6,
+  "ageH": -22.5,
   "stale": false
  },
  "picks": [],
@@ -371,22 +371,6 @@
    "why": "edge under 8 (game: non-conference)",
    "m": -3.4,
    "tm": 48.7
-  },
-  {
-   "id": "401915453",
-   "sport": "cfb",
-   "kick": "2026-12-28T22:00:00.000Z",
-   "home": "Arizona",
-   "away": "Duke",
-   "mk": "total",
-   "side": "under",
-   "line": 51.5,
-   "price": -131.0,
-   "edge": 1.7,
-   "x": 8.0,
-   "why": "edge under 8 (game: non-conference)",
-   "m": 5.4,
-   "tm": 49.8
   },
   {
    "id": "401874432",
@@ -675,6 +659,22 @@
    "why": "spread market off",
    "m": 14.3,
    "tm": 47.9
+  },
+  {
+   "id": "401874412",
+   "sport": "cfb",
+   "kick": "2026-12-23T19:00:00.000Z",
+   "home": "Jacksonville State",
+   "away": "Louisiana",
+   "mk": "spread",
+   "side": "away",
+   "line": -3.5,
+   "price": 101.0,
+   "edge": 3.2,
+   "x": null,
+   "why": "spread market off",
+   "m": -6.7,
+   "tm": 48.2
   }
  ],
  "games": {
@@ -775,16 +775,16 @@
    "state": "under"
   },
   "401915453": {
-   "mk": "total",
-   "side": "under",
-   "line": 51.5,
-   "price": -131.0,
-   "edge": 1.7,
+   "mk": "spread",
+   "side": "home",
+   "line": 4.5,
+   "price": -123.0,
+   "edge": 0.9,
    "ev": null,
    "units": 0.0,
    "home": "Arizona",
    "away": "Duke",
-   "state": "under"
+   "state": "off"
   },
   "401874428": {
    "mk": "spread",
@@ -1127,11 +1127,11 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36079,
+  "snapshots": 36085,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7759,
+    "clvN": 7761,
     "clvRet": -0.0177,
     "clvT": -11.91,
     "clv": 0.87,
@@ -5910,7 +5910,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-22T01:25:00Z",
+ "checked": "2026-12-22T01:27:51Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
