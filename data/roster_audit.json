@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-22T21:25Z",
+ "asof": "2026-12-22T22:11Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -887,7 +887,7 @@
     }
    ],
    "joined": 0,
-   "players": 2785,
+   "players": 2786,
    "rows": 16746
   },
   "nba": {
@@ -1192,19 +1192,19 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 15,
+     "flags": 16,
      "rows": 2195
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 12,
+     "flags": 13,
      "rows": 644
     },
     "static/data/nfl-war.json": {
-     "flags": 113,
+     "flags": 114,
      "rows": 1961
     },
     "static/data/pctl-nfl.json": {
-     "flags": 110,
+     "flags": 111,
      "rows": 1885
     },
     "static/data/personnel/nfl.json": {
@@ -1324,6 +1324,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "CLE"
+    },
+    {
+     "d": "2026-12-22",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Waived by Detroit",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-22",
+      "head": "Waived by Detroit",
+      "kind": "waived"
+     },
+     "pid": "10234",
+     "player": "DeAndre Carter",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "DET"
     },
     {
      "d": "2026-09-14",
@@ -2620,6 +2638,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "KC"
+    },
+    {
+     "d": "2026-12-22",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "released",
+     "head": "Waived by Detroit",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-22",
+      "head": "Waived by Detroit",
+      "kind": "waived"
+     },
+     "pid": "10234",
+     "player": "DeAndre Carter",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "DET"
     },
     {
      "d": "2026-09-14",
@@ -5574,6 +5610,24 @@
      "site": "KC"
     },
     {
+     "d": "2026-12-22",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "released",
+     "head": "Waived by Detroit",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-22",
+      "head": "Waived by Detroit",
+      "kind": "waived"
+     },
+     "pid": "10234",
+     "player": "DeAndre Carter",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "DET"
+    },
+    {
      "d": "2026-09-14",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -6580,16 +6634,34 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "CAR"
+    },
+    {
+     "d": "2026-12-22",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "released",
+     "head": "Waived by Detroit",
+     "kind": "waived",
+     "move": {
+      "d": "2026-12-22",
+      "head": "Waived by Detroit",
+      "kind": "waived"
+     },
+     "pid": "10234",
+     "player": "DeAndre Carter",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "DET"
     }
    ],
    "joined": 0,
-   "players": 2431,
+   "players": 2432,
    "rows": 8399
   },
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
-     "flags": 0,
+     "flags": 1,
      "rows": 640
     },
     "static/data/lines/nhl.json": {
@@ -6610,6 +6682,24 @@
     }
    },
    "flags": [
+    {
+     "d": "2026-12-22",
+     "field": "depth",
+     "file": "static/data/depth/nhl.json",
+     "flag": "minors",
+     "head": "Dropped to AHL",
+     "kind": "down",
+     "move": {
+      "d": "2026-12-22",
+      "head": "Dropped to AHL",
+      "kind": "down"
+     },
+     "pid": "5980",
+     "player": "Jakob Pelletier",
+     "pos": "RW",
+     "rotowire": "TBL",
+     "site": "TBL"
+    },
     {
      "d": "2026-12-07",
      "field": "tm",
