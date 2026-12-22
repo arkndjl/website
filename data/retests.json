@@ -5967,6 +5967,69 @@
    "trigger": "two more postseasons (about ten more games)",
    "gate": "scripts/research/audit_dec21/football/prereg.md test D",
    "run_hint": "python3 scripts/research/audit_dec21/football/nfl_locked_qb.py"
+  },
+  {
+   "key": "cfb_market_gap_memory",
+   "t": "CFB game model: the market gap carried over the offseason, or run as a filter",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026, round 2 of the football audit. A team starting on .3 of its final market gap of the season before: tune 2018-21 t -1.09, held 2022-25 12.313 to 12.300 (t -1.51; FBS against FCS games t -2.21, week 1 t -1.50). The gap as a scalar filter (variance 1.5 at the start of a season, +.1 a game): tune t -.22, held 12.313 to 12.300 (t -1.94, p .026 against Holm's .017 over three). Both read the right sign on tune and held and both fell short of the gate. Not shipped.",
+   "due": "2027-02-01",
+   "trigger": "after the 2026 CFB season, with 2026 as one more held season and the constants left as registered (keep .3; v0 1.5, q .1)",
+   "gate": "held lined MAE t <= -2 by game day on 2022-26, tune sign kept, win log loss no worse, Holm over the two",
+   "run_hint": "node scripts/research/audit_dec21/football2/dump.mjs, then python3 scripts/research/audit_dec21/football2/held.py <dump> <out> with HELD moved to 2026 in core.py"
+  },
+  {
+   "key": "cfb_stack_by_week",
+   "t": "CFB game model: stack weights (own margin, FPI, home) that vary over the season",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026: weighed and not run. The FPI stack exists from 2023, so only 2024 and 2025 could be scored and no season was left to tune on. The gap to the close in 2023-25 is +.81 in week 1 and near +.1 in weeks 2-14.",
+   "due": "2027-02-01",
+   "trigger": "after the 2026 CFB season (2024 tune, 2025-26 held)",
+   "gate": "form picked on 2024, held lined MAE t <= -2 by game day, FBS against FCS games no worse",
+   "run_hint": "scripts/research/audit_dec21/football2/core.py (stack_fit takes the rows of the seasons before; the week term goes there)"
+  },
+  {
+   "key": "cfb_game_structure_dec21",
+   "t": "CFB game model: Huber loss, a boosted residual, recency weights, an FBS against FCS second stage, a drifting conference-tier weight",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026. Tune 2018-21 lined MAE against the shipped chain (12.835): Huber loss in the margin weights +.001 to +.008 (FBS against FCS games t +2.8 to +3.7); a depth 2 boosted residual +.019 to +.119 (t to +3.24); recency weights +.000 to +.002; the tier weight on the last 1 to 3 seasons -.002 to +.001. None of those was scored on held seasons. A second stage for FBS against FCS games (result on own margin and the FBS side) read -.002 on tune and lost held: 12.313 to 12.358 (t 2.12), win log loss t 2.90. The gap to the close 2017-25 is +.375 a game (t 6.55), 35% of it in FBS against FCS games, and it is disagreement game by game with little lean for a term to remove.",
+   "due": "2028-02-01",
+   "trigger": "two more seasons, or a new FCS input (FCS rosters, FCS closes) that the FBS against FCS games can be fit on",
+   "gate": "tune sign and held lined MAE t <= -2 by game day, Holm over the family",
+   "run_hint": "scripts/research/audit_dec21/football2/tune.py, tune2.py, tune3.py, held.py; decomposition scripts/research/audit_dec21/football2/decomp_cfb.py"
+  },
+  {
+   "key": "nfl_game_loss_keynum",
+   "t": "NFL game model: Huber loss in the margin weights, key-number win chance",
+   "sp": [
+    "NFL"
+   ],
+   "ar": "teams",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 21 2026. Huber loss at 14 points: tune 2015-20 9.951 to 9.934 (t -2.22), held 2021-25 9.988 to 9.990 (t .34). Win chance from the normal's mass at each whole margin times how often that margin comes up: win log loss tune .61486 to .61490 (t .29), held .62441 to .62449 (t .31). The gap to the close 2015-25 is +.162 a game (t 2.92), flat by week, size of the close, quarterback change and new head coach; 57% of it is in the 677 games where model and close differ by 3.5 or more.",
+   "after": "nfl:champ:2028",
+   "lag": 14,
+   "due": "2028-02-28",
+   "est": 1,
+   "trigger": "two more seasons of lined games",
+   "gate": "tune sign and held lined MAE (Huber) or win log loss (key numbers) t <= -2 by season-week",
+   "run_hint": "python3 scripts/research/audit_dec21/football2/nfl_dump.py, then python3 scripts/research/audit_dec21/football2/nfl_core.py <dump> tune | held"
   }
  ]
 }
