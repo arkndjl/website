@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-22T22:36Z",
+ "asof": "2026-12-22T22:40Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -16,7 +16,7 @@
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 49,
+     "flags": 50,
      "rows": 16746
     }
    },
@@ -416,6 +416,24 @@
      "pos": "WR",
      "rotowire": "Mississippi State",
      "site": "Mississippi State"
+    },
+    {
+     "d": "2026-12-22",
+     "field": "depth",
+     "file": "static/data/depth/cfb.json",
+     "flag": "exit",
+     "head": "Enters transfer portal",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-22",
+      "head": "Enters transfer portal",
+      "kind": "exit"
+     },
+     "pid": "49442",
+     "player": "TJ Lateef",
+     "pos": "QB",
+     "rotowire": "Nebraska",
+     "site": "Nebraska"
     },
     {
      "d": "2026-12-22",
@@ -6679,7 +6697,7 @@
   "nhl": {
    "by_file": {
     "static/data/depth/nhl.json": {
-     "flags": 1,
+     "flags": 0,
      "rows": 640
     },
     "static/data/lines/nhl.json": {
@@ -6700,24 +6718,6 @@
     }
    },
    "flags": [
-    {
-     "d": "2026-12-22",
-     "field": "depth",
-     "file": "static/data/depth/nhl.json",
-     "flag": "minors",
-     "head": "Dropped to AHL",
-     "kind": "down",
-     "move": {
-      "d": "2026-12-22",
-      "head": "Dropped to AHL",
-      "kind": "down"
-     },
-     "pid": "5980",
-     "player": "Jakob Pelletier",
-     "pos": "RW",
-     "rotowire": "TBL",
-     "site": "TBL"
-    },
     {
      "d": "2026-12-07",
      "field": "tm",
