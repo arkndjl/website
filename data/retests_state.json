@@ -1,23 +1,22 @@
 {
 "asof":"2026-12-21",
-"n":340,
+"n":363,
 "count":{
 "watching":3,
 "done":2,
-"part shipped":3,
-"failed":2,
-"shipped":10,
-"due":13,
-"data":1,
-"waiting":306
+"part shipped":6,
+"failed":9,
+"shipped":13,
+"due":3,
+"waiting":327
 },
 "next":[
 "understat_return",
-"cs2_fit_params_guard",
-"ovr_nhl_shrink_pwar",
-"soccer_gar_role",
-"soccer_props_novig",
-"nil_reported_deals"
+"cbb_live_k_after_refit",
+"cbb_odds_minutes_spread",
+"esea_only_fv",
+"live_cal_cross_sport",
+"cs2_prov_drivers"
 ],
 "rows":[
 {
@@ -148,7 +147,6 @@
 "d":"2026-12-01",
 "v":"s",
 "e":"series log loss .5946 to .5905",
-"tt":null,
 "pr":1605
 },
 "state":"shipped"
@@ -190,7 +188,12 @@
 "gate":"No gate: store the params each block was fit on and stop build() when they differ from params.",
 "due":"2026-12-14",
 "est":0,
-"state":"due"
+"result":{
+"d":"2026-12-21",
+"v":"s",
+"e":"built, no gate: every fitted block writes the rating and Elo settings it was fit on (scripts/cs2_sig.py), the build gate and both builders stop on a mismatch, and the retune loop refits what reads the settings in the same run. The Nov loop run had moved the Elo (K 480 to 384) with no refit of the player term, the event odds or the Pick'Em picks"
+},
+"state":"shipped"
 },
 {
 "key":"ovr_nhl_shrink_pwar",
@@ -206,7 +209,13 @@
 "gate":"next-season WAR error t <= -2 leaving one season out, worse on none past 1",
 "due":"2026-12-15",
 "est":0,
-"state":"due"
+"result":{
+"d":"2026-12-21",
+"v":"f",
+"e":"the career-shrunk rate added to each group's pWAR fit, seasons through 2025-26, one season out: next-season WAR error got worse for forwards (t 1.91), defencemen (t 2.31) and goalies (t .76). It stays an OVR input only (scripts/research/audit_dec21/hockey/pwar.py, P1)",
+"tt":1.91
+},
+"state":"failed"
 },
 {
 "key":"soccer_gar_role",
@@ -222,40 +231,13 @@
 "gate":"soccer_players.py --fit with the rate in FEATS: held-out error lower with it than without (the fit's own rule), then every model that reads GAR through its own gate",
 "due":"2026-12-15",
 "est":0,
-"state":"due"
+"result":{
+"d":"2026-12-21",
+"v":"m",
+"e":"Run inside GAR's fit on the Understat files and a fresh Transfermarkt dump (scripts/research/audit_dec21/soctennis/gar_role.py): the role rate passed the fit's own rule, season-out MSE .1561 to .1525 (R2 .688 to .695), weight .061, better in 10 of 11 seasons, t -2.32 by season; starts a match .1531 (9 of 11, t -2.16). Not shipped: every model that reads GAR (the FotMob stand-in, p/90, xMV, the injury term, OVR, the prospect outcome) has to be refit on it the same day, which is retest soccer_gar_role_chain",
+"tt":-2.32
 },
-{
-"key":"soccer_props_novig",
-"t":"Soccer player props at Novig asks",
-"sp":[
-"Soccer"
-],
-"ar":"players",
-"kind":"retest",
-"how":"hand",
-"was":"lost at DK prices on every market",
-"pr":596,
-"trigger":"about 300 graded markets each in the Novig ask archive (from Oct 31 2026)",
-"gate":"walk-forward, held at real asks; no pick unless profit holds at the ask",
-"due":"2026-12-15",
-"est":1,
-"state":"due"
-},
-{
-"key":"nil_reported_deals",
-"t":"xNIL against reported deals",
-"sp":[
-"CFB",
-"CBB"
-],
-"ar":"value",
-"kind":"retest",
-"how":"hand",
-"trigger":"20 reported deals in the ledger",
-"gate":"log error of xNIL against the report, t by player",
-"due":"2026-12-15",
-"est":1,
-"state":"data"
+"state":"part shipped"
 },
 {
 "key":"awards_market_consensus",
@@ -275,7 +257,13 @@
 "gate":"winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus",
 "due":"2026-12-16",
 "est":0,
-"state":"due"
+"result":{
+"d":"2026-12-21",
+"v":"f",
+"e":"Kalshi's public history holds award events for 2025-26 alone, so six races and 14 checkpoints were scored (NBA MVP, DPOY and ROY, NFL MVP and offensive rookie, the Heisman): winner log loss 1.167 on Polymarket alone, 1.229 on the consensus, worse in five of six races. The shown odds stay on Polymarket.",
+"tt":"t 2.20"
+},
+"state":"failed"
 },
 {
 "key":"cbb_live_k_after_refit",
@@ -286,11 +274,12 @@
 "ar":"fv",
 "kind":"retest",
 "how":"hand",
-"was":"data/cbb_live_fit.json is dated Nov 3 2026 (k 63 newcomers, 128 returners, the reconstruction and the xARKPM weights), before the Nov 26 refit put pARKPM into the returner drivers and took last-season BPM out; the Dec 2 live maps were fit on top of it (data/cbb_live_cal.json fit stamps cbb_fit Nov 26, cbb_live_fit Nov 3). Not rerun Dec 7: no game logs in the audit container",
+"was":"data/cbb_live_fit.json is dated Nov 3 2026 (k 63 newcomers, 128 returners, the reconstruction and the xARKPM weights), before the Nov 26 refit put pARKPM into the returner drivers and took last-season BPM out; the Dec 2 live maps were fit on top of it (data/cbb_live_cal.json fit stamps cbb_fit Nov 26, cbb_live_fit Nov 3). Not rerun Dec 7: no game logs in the audit container Not rerun Dec 21 either: Barttorvik's game-by-game player lines (scripts/.cache/cbb/games/) are not in the audit container and Barttorvik is not pulled around its bot check.",
 "trigger":"python3 scripts/cbb_live_backtest.py on the current cbb_fit.json, with cbb_odds_minutes_spread (same rows)",
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -302,12 +291,13 @@
 "ar":"players",
 "kind":"deferred",
 "how":"hand",
-"was":"passed its gate (Dec 1 ranked probability score -.0003, t -4.67, 7 of 7; Feb 1 t -7.03) with the term at the edge of its grid (-.3) in every fold, so the size is not found yet; the odds on the top 25 are too wide (Dec 1 P(60+) .186 given, .14 became; draft week .265, .149)",
+"was":"passed its gate (Dec 1 ranked probability score -.0003, t -4.67, 7 of 7; Feb 1 t -7.03) with the term at the edge of its grid (-.3) in every fold, so the size is not found yet; the odds on the top 25 are too wide (Dec 1 P(60+) .186 given, .14 became; draft week .265, .149) Not rerun Dec 21 either: Barttorvik's game-by-game player lines (scripts/.cache/cbb/games/) are not in the audit container and Barttorvik is not pulled around its bot check.",
 "pr":1629,
 "trigger":"a wider grid and one pooled term over the dates (spread x exp(g0 + g1 x minutes weight)), fit with the season held out",
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -364,7 +354,13 @@
 "gate":"a top band off by 2+ FV at t >= 2 across classes means the map is refit on the live arithmetic, which ships if the top-64 squared error is better at t <= -2 with the class held out and the forward classes (2016-19) agree in sign",
 "due":"2026-12-16",
 "est":0,
-"state":"due"
+"result":{
+"d":"2026-12-21",
+"v":"f",
+"e":"January boards of 2008-19 rebuilt on the live arithmetic, class held out: the top 10 were given 50.1 and became 51.7 (t 2.22), the top 25 44.5 and 45.1 (t 1.28), the top 64 38.3 and 37.6 (t -1.42), under the 2 FV line, so the map stays. A refit map would have moved top-64 squared error 134.36 to 133.99 (t -.38, 6 of 12). The NHL part of live_cal_cross_sport reads the same: pipeline years 1 to 4 were inside 1.2 FV in every band (scripts/research/audit_dec21/hockey/rankmap.py, H1)",
+"tt":-0.38
+},
+"state":"failed"
 },
 {
 "key":"hockey_outcome_shown_pwar",
@@ -406,6 +402,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -486,7 +483,13 @@
 "gate":"scripts/research/payrolls_nov28/test.py: Surplus on g+ beats record + payroll on held-out next-season points a game, t <= -2 and better in most seasons",
 "due":"2026-12-20",
 "est":0,
-"state":"due"
+"result":{
+"d":"2026-12-21",
+"v":"f",
+"e":"Panel rebuilt from the API with the full 2026 table: Surplus MAE .2536 against .2546 for record + payroll, t -.23, better in 5 of 9 seasons; Eff+ t 1.70. The Nov 28 panel already held the 2026 regular season, so no season was added. Nothing ships",
+"tt":-0.23
+},
+"state":"failed"
 },
 {
 "key":"esea_grade_official",
@@ -502,7 +505,12 @@
 "gate":"held-out log loss on league matches no worse than the live grade (t <= 0), then it replaces it; better at t <= -2 ships outright",
 "due":"2026-12-21",
 "est":1,
-"state":"due"
+"result":{
+"d":"2026-12-21",
+"v":"m",
+"e":"not needed any more: the pug-based player grade left the 1NT win chance on Nov 30 (`PREVIEW_W.rating` and `LEAGUE_W.rating` are 0), so no win chance reads pugs. The official-only grade as an input is retest esea_official_grade"
+},
+"state":"part shipped"
 },
 {
 "key":"arkrank_h2h_series",
@@ -518,7 +526,13 @@
 "gate":"on the four-term model held out: log loss falls with t by month <= -2 and top-50 pairs not worse",
 "due":"2026-12-21",
 "est":1,
-"state":"due"
+"result":{
+"d":"2026-12-21",
+"v":"f",
+"e":"failed on the model now live: beside ARKRWA the head to head weight turns negative and held log loss goes .58793 to .58827 (t by month 3.73, 3 of 17 months), top 50 .6486 to .6505 (t 2.62), so it stays out of the series chance. The test's rule for the ARK order was to keep it only if this read under t 1, so it left the order too (`retest` in data/arkrank_factors.json). At its Nov 30 weight on top of the five terms it read .58700 to .58661 held (t -2.60) and .00029 worse on tune, a form tried after the first was read. scripts/research/audit_dec21/cs2/family_a.py, order_h2h.py",
+"tt":3.73
+},
+"state":"failed"
 },
 {
 "key":"arkrank_inputs",
@@ -534,7 +548,13 @@
 "gate":"preview: held log loss on NA league matches under the live preview with t <= -2; pro Elo: held series log loss under the live model with t by month <= -2, top 50 not worse",
 "due":"2026-12-21",
 "est":1,
-"state":"due"
+"result":{
+"d":"2026-12-21",
+"v":"f",
+"e":"did not ship. A new pro started at his ESEA rating plus his region's offset read .58700 to .58682 on held series beside the live terms (t by month -3.35, 13 of 17 months; top 50 t -2.33), but the gate also asks for the same sign on tune and the ESEA archive starts in April 2025, so three players of the tune window had a start level. The division levels were fit on seasons 54-55, inside the held window, the test knew a tie from lineups seen up to the end of the month it scored, and the series that held a new pro read t -1.82. Read again under cs2_esea_start_level. The 1NT preview half was read on Nov 30 under esea_game_inputs and failed (t by day -.37). scripts/research/audit_dec21/cs2/test_c.py --pit, scripts/cs2_start.py",
+"tt":-3.35
+},
+"state":"failed"
 },
 {
 "key":"soccer_big5_fotmob_xg",
@@ -550,7 +570,12 @@
 "gate":"big five 2024-26 held out: FotMob team xG in Understat's place no worse than Understat (paired t by match day < 1) and better than no xG (t <= -2)",
 "due":"2026-12-23",
 "est":0,
-"state":"waiting"
+"result":{
+"d":"2026-12-15",
+"v":"m",
+"e":"Scored Dec 15 (scripts/research/soccer_fmb5_dec15/): held out from Nov 1 of 2022-23 to 2025-26, FotMob xG on the Understat weights read log loss .9778 against .9793 with no xG (t -2.17); a refit on FotMob was no better (t -.99) and the no-worse-than-Understat half read t 1.13. The stand-in runs on Noah's call of Dec 15 while Understat is down"
+},
+"state":"part shipped"
 },
 {
 "key":"soccer_fm_gar_keeper_refit",
@@ -930,6 +955,22 @@
 "state":"waiting"
 },
 {
+"key":"soccer_gar_role_chain",
+"t":"Soccer GAR: ship the minutes-an-appearance rate through every model that reads GAR",
+"sp":[
+"Soccer"
+],
+"ar":"metrics",
+"kind":"deferred",
+"how":"hand",
+"was":"Dec 21 2026: the rate (z of minutes an appearance in his league and season x min / (min + 900)) passed GAR's own season-out rule (MSE .1561 to .1525, t -2.32 by season, 10 of 11) and was not shipped, since GAR's readers were not refit",
+"trigger":"a day with the Understat files, the Transfermarkt dump and the FotMob season lists on one machine",
+"gate":"soccer_players.py --fit with the rate in FEATS as a rate that is not shrunk again; then soccer_fm_gar.py --fit on the new GAR, and p/90, xMV, the game model's injury term, soccer OVR and the prospect outcome each through its own gate; ships only as the whole chain",
+"due":"2027-01-20",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"cfb_cast_wr_rb",
 "t":"Supporting cast term for CFB WR and RB (games as a snap proxy)",
 "sp":[
@@ -959,7 +1000,12 @@
 "gate":"No gate: cutoffs with T + 365 after 2026-11-10 are left out of tuning and selection until season-end scoring.",
 "due":"2027-01-25",
 "est":0,
-"state":"waiting"
+"result":{
+"d":"2026-12-21",
+"v":"s",
+"e":"done, no gate: LOCK in scripts/cs2_players.py caps every outcome window at Nov 10 2026 (prospects, aging, map offsets, six-month projection, the series model's score and its player terms). The kept forms did not change"
+},
+"state":"shipped"
 },
 {
 "key":"nba_itg_midseason_snap",
@@ -1045,7 +1091,13 @@
 "gate":"the backup passes the starter in ice time a game next season, log loss, paired t <= -2 by season",
 "due":"2027-01-31",
 "est":0,
-"state":"waiting"
+"result":{
+"d":"2026-12-21",
+"v":"f",
+"e":"who passes the starter in ice time a game next season, log loss .4371 to .4346 (t -.56, 7 of 11 seasons), so the grade stays. On next season's GAR gap pWAR had the smaller squared error (.302 to .268, t -9.83), which was reported and not the gate (scripts/research/audit_dec21/hockey/pctl.py, B1)",
+"tt":-0.56
+},
+"state":"failed"
 },
 {
 "key":"pctl_nhl_prior_pwar",
@@ -1061,7 +1113,13 @@
 "gate":"the tab's own gate: pinball loss of the WAR percentiles, leave one season out, paired t <= -2, coverage held",
 "due":"2027-01-31",
 "est":0,
-"state":"waiting"
+"result":{
+"d":"2026-12-21",
+"v":"s",
+"e":"pinball loss of the skaters' and goalies' 20 / 50 / 80% WAR .3377 to .3258 (t -11.35, 13 of 13 seasons 2013-26), forwards t -9.52, defencemen t -7.94, median error .847 to .817, coverage .198 / .502 / .795. With pWAR's coefficients fit on earlier seasons only, t -8.64, 9 of 9. Goalies keep the Marcel (scripts/research/audit_dec21/hockey/pctl.py, P3)",
+"tt":-11.35
+},
+"state":"shipped"
 },
 {
 "key":"cfb_rank_fpi_confirm",
@@ -1091,6 +1149,38 @@
 "was":"Dec 9 2026: the live ranking (own + FPI + the running market gap) reads 12.101 on 2024-25 lined games against FPI 12.265 (t -2.97) and the close 11.925. A ridge rating on earlier closes in the gap's place t .77, on top of it t -1.20; k .1 to .5 none better than .2.",
 "trigger":"after the 2026 CFB season",
 "gate":"picked on tune, held lined MAE of the ranking's margin t <= -2 against the live form",
+"due":"2027-02-01",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cfb_stack_by_week",
+"t":"CFB game model: stack weights (own margin, FPI, home) that vary over the season",
+"sp":[
+"CFB"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026: weighed and not run. The FPI stack exists from 2023, so only 2024 and 2025 could be scored and no season was left to tune on. The gap to the close in 2023-25 is +.81 in week 1 and near +.1 in weeks 2-14.",
+"trigger":"after the 2026 CFB season (2024 tune, 2025-26 held)",
+"gate":"form picked on 2024, held lined MAE t <= -2 by game day, FBS against FCS games no worse",
+"due":"2027-02-01",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cfb_market_gap_memory",
+"t":"CFB game model: the market gap carried over the offseason, or run as a filter",
+"sp":[
+"CFB"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026, round 2 of the football audit. A team starting on .3 of its final market gap of the season before: tune 2018-21 t -1.09, held 2022-25 12.313 to 12.300 (t -1.51; FBS against FCS games t -2.21, week 1 t -1.50). The gap as a scalar filter (variance 1.5 at the start of a season, +.1 a game): tune t -.22, held 12.313 to 12.300 (t -1.94, p .026 against Holm's .017 over three). Both read the right sign on tune and held and both fell short of the gate. Not shipped.",
+"trigger":"after the 2026 CFB season, with 2026 as one more held season and the constants left as registered (keep .3; v0 1.5, q .1)",
+"gate":"held lined MAE t <= -2 by game day on 2022-26, tune sign kept, win log loss no worse, Holm over the two",
 "due":"2027-02-01",
 "est":0,
 "state":"waiting"
@@ -1145,6 +1235,22 @@
 "gate":"pre-registered like the aDOT test",
 "due":"2027-02-08",
 "est":1,
+"state":"waiting"
+},
+{
+"key":"cfb_bowl_known_entrants",
+"t":"CFB bowls: a regular already in the portal or declared sits at his own rate",
+"sp":[
+"CFB"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026, rates by known status with the points a missing share is worth refit, 183 bowls 2021-25 walked forward: error against the result -0.26 a game (t -0.85), log loss t -0.80, tune t 0.35. The shipped rates with a known entrant read as a transfer were no worse (t -1.59) and are what the board runs. Known entrants sat 85.7% of the time (140 players) against the .52 used, and the 2025 bowls had 3 of them, so 2026, with entries from November, is the season that can answer",
+"trigger":"the 2026 bowls played, with the declare ledger's dates for who was known before each",
+"gate":"scripts/research/audit_dec21/football/prereg.md test A with 2026 as a held season: t <= -2 on the error, the same sign on tune",
+"due":"2027-02-08",
+"est":0,
 "state":"waiting"
 },
 {
@@ -1342,6 +1448,55 @@
 "trigger":"a by-season star file for past classes (arkstars_hist.py score() on the pack, joined to PFN rows by the shared name key and school)",
 "gate":"next-season team SRS R2 held out against cWAR (.2552), t <= -2 and 5 of 6 pairs, player r within position not down by more than .01",
 "due":"2027-02-15",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"soccer_props_novig",
+"t":"Soccer player props at Novig asks",
+"sp":[
+"Soccer"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"lost at DK prices on every market. Dec 21 2026: the Novig archive holds 392 matches from Oct 31 (26,000 anytime goalscorer and shots on target markets), but the test could not be run: its player model reads Understat match pages, which stopped on Nov 1, and the DraftKings opens with the box scores (scripts/soccer_props_archive.py) end on Oct 30",
+"pr":596,
+"trigger":"Understat back (or the player model rebuilt on FotMob match pages) and soccer_props_archive.py rerun from Oct 31 2026 while ESPN still serves those prices",
+"gate":"walk-forward, held at real asks; no pick unless profit holds at the ask",
+"due":"2027-02-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nil_reported_deals",
+"t":"xNIL against reported deals",
+"sp":[
+"CFB",
+"CBB"
+],
+"ar":"value",
+"kind":"retest",
+"how":"hand",
+"trigger":"20 reported deals in the ledger",
+"gate":"log error of xNIL against the report, t by player",
+"due":"2027-02-15",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nfl_last_week_stakes",
+"t":"NFL last week: points off a club whose seed is fixed or whose season is over, past its quarterback",
+"sp":[
+"NFL"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026, both terms together on 80 games 2021-25: distance to the close -0.47 a game (t -2.08, p .041), result t -1.76, tune t -2.40. It missed Holm over its family of two (.025). The fixed seed alone read t -2.69 (about 5.6 points), the season over added nothing (t -0.29). The points stay off the board; the usual quarterback's chance to start (.29) passed on its own test and is on it",
+"trigger":"the last week of 2026",
+"gate":"the fixed seed alone, held 2021-26 walked forward: t <= -2 on the distance to the close, the 2026 games on the same side, the result no worse",
+"due":"2027-02-21",
 "est":0,
 "state":"waiting"
 },
@@ -2159,6 +2314,22 @@
 "state":"waiting"
 },
 {
+"key":"cbb_market_gap_filter",
+"t":"CBB game model: the market gap from a state-space filter in place of steps of .2",
+"sp":[
+"CBB"
+],
+"ar":"games",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 22 2026 (scripts/research/audit_dec21/hoops/filters.py): each team's gap to the close with its own uncertainty, results read beside closes and a bound on what one close can move (MarketGap in cbb_games.py, off). Lined games 8.8518 to 8.8361 on 2016-20 (t -4.12) and 9.0263 to 9.0237 on 2021-26 (t -0.87), short of the gate. Every D-I game read 9.5590 to 9.5350 held out (t -6.77), nearly all of it on games with no line, which the gate did not name. Both arms ran without the availability terms.",
+"trigger":"2026-27 scored at season end; the games with no line are registered as their own test there, since the held gain on them was seen before any gate named them",
+"gate":"two tests under Holm on 2026-27 alone: lined games between two D-I teams, and unlined ones, MAE t <= -2 by day, squared error and win log loss no worse",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"cbb_market_stretch",
 "t":"CBB game model: the season's spread set to the market's from earlier closes",
 "sp":[
@@ -2315,7 +2486,7 @@
 "ar":"games",
 "kind":"forward",
 "how":"hand",
-"trigger":"the season's outcomes beside the daily futures board log (scripts/data/snaps/futures/cbb-*.jsonl, from Dec 2 2026: our chance, the consensus and each venue's quote; national title, tournament field, Final Four, conference regular season and tournament)",
+"trigger":"the season's outcomes beside the daily futures board log (scripts/data/snaps/futures/cbb-*.jsonl, from Dec 2 2026: our chance, the consensus and each venue's quote; national title, tournament field, Final Four, conference regular season and tournament; our regular season title chances logged before Dec 22 2026 count a shared title whole, so that market starts there)",
 "gate":"w in sigmoid(w x logit(sim) + (1 - w) x logit(market)) by market, fit on the first half of the logged days and scored on the second, clustered by team; the blend is called tested at t <= -2 against the market alone. Also each venue against the consensus (scripts/research/futures_blend_dec01/prereg.md). TLS Fantasy's frozen weights are scored once, not refit",
 "due":"2027-04-19",
 "est":1,
@@ -3290,6 +3461,22 @@
 "state":"waiting"
 },
 {
+"key":"nba_nobox_weights",
+"t":"NBA game model: weights fit without the Bulls and Pelicans games that have no box score (2012-13 to 2017-18)",
+"sp":[
+"NBA"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026 (scripts/research/audit_dec21/hoops/nba_nobox.py): ESPN lost the player lines of every Bulls and Pelicans game through 2017-18, 13% of those seasons and 679 of the margin fit's lined rows. Their lineup input stands at the opening roster (sd 6.14 against 2.13 on the other rows of those seasons), and leaving the rows out of a pooled fit moves the lineup weight from .74 to .84, efficiency .40 to .46 and the market rating .73 to .61. Walked forward the masked weights read margin MAE 9.8905 to 9.8841 on 2015-21 (t -0.93) and 10.7065 to 10.6986 on 2022-26 (t -0.34); totals did not move (t 0.40). Failed its gate. The fit now records the gap and stops on a new one.",
+"trigger":"the missing box scores filled from a second source (Basketball-Reference box score pages, about 1,000 games, joined to ESPN ids through the bbref id and `ph` on the ARKPM files), then the history rewritten and the fit rerun with --keep-params",
+"gate":"the refit on the filled history replaces the shipped weights when its 2022-26 walk-forward margin MAE is better at t <= -2 over game days with the 2015-21 sign; otherwise the filled history ships alone with the weights it gives only if that MAE is no worse",
+"due":"2027-07-01",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"horizon_nba",
 "t":"NBA games priced by days ahead",
 "sp":[
@@ -3613,6 +3800,22 @@
 "state":"waiting"
 },
 {
+"key":"nba_market_filter_confirm",
+"t":"NBA market player filter: a season it has never seen",
+"sp":[
+"NBA"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Shipped Dec 22 2026 as the margin input mv: 9.8944 to 9.8736 on 2015-21 (t -3.17), 10.7023 to 10.6757 on 2022-26 (t -2.54, Holm p .03 over three). The held seasons had been read by earlier tests, and 2024-25 and 2025-26 together gave -.010 of the -.027 (t -0.61).",
+"trigger":"2026-27 in scripts/nba_games_hist.json.gz",
+"gate":"the walk-forward margin with mv against without it on 2026-27: MAE worse at t >= 1 takes mv out; else it stays. A form without lin (the fit's forward selection drops lin beside mv) is registered here as a second arm at t <= -2",
+"due":"2027-07-04",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"pwar_nba_side_posage",
 "t":"NBA pARKPM: separate shrink for offense and defense, age by position (G / F / C)",
 "sp":[
@@ -3641,6 +3844,38 @@
 "was":"Dec 7 2026, found in the rematch test's site split, not its gate: after losing the game before, a team at home in a series beat the model by 2.8 points (n 452, t 3.91) and the close by 1.4 (t 2.0); the preregistered series constant held out t -.77; NHL series away after a loss +.056 wins (t 2.15)",
 "trigger":"register a series-game test (game after a loss, by site and seed) and score it on the 2026-27 playoffs only",
 "gate":"a new prereg on 2015-26 then the 2027 playoffs held out, margin squared error t <= -2",
+"due":"2027-07-04",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nba_sim_return_horizon",
+"t":"NBA season sims: games past the slate priced with each player's chance to be playing by then",
+"sp":[
+"NBA"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026 (scripts/research/audit_dec21/hoops/nba_return.py): the sims price every game past the slate at each player's chance to play the next game, so a starter five games into an absence sits at 6% for the rest of the season. A table of the share who played the team's game j ahead, by games missed, role minutes and games ahead, counted on earlier seasons, read margin MAE 10.1787 to 10.1463 on 2015-21 (t -5.51) and 11.2398 to 11.2297 on 2022-26 (t -1.78), short of the gate; win log loss .63506 to .63363 (t -2.94). The registered count read the games with no box score as games every player sat; with those left out the held t is -1.82 (a look after the fact).",
+"trigger":"2026-27 in scripts/nba_games_hist.json.gz (nba_games.py --hist): rerun with LAST = 2027 and the no-box games left out of the counts (the posthoc switch)",
+"gate":"scripts/research/audit_dec21/hoops/prereg.md test 1 with 2026-27 added to the held seasons: margin MAE t <= -2 over game days with the tune sign, win log loss not worse, no games-ahead bin worse at t >= 2",
+"due":"2027-07-04",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nba_total_market_filter",
+"t":"NBA totals: a filter over teams and players on the closing totals",
+"sp":[
+"NBA"
+],
+"ar":"games",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 22 2026 (scripts/research/audit_dec21/hoops/filters.py): the margin's market filter with sums in place of differences (scripts/nba_mktval.py, kind total), added to the totals inputs. It read totals MAE 14.3239 to 14.2663 on 2015-21 (t -3.00) and 14.4534 to 14.4498 on 2022-26 (t -0.16). It sits nearer the close held out (3.06 to 2.86 points rmse) without the results following. The margin's copy passed and shipped.",
+"trigger":"2026-27 in scripts/nba_games_hist.json.gz (nba_games.py --hist), scored alone and with 2022-26",
+"gate":"totals MAE t <= -2 over game days on 2022-27 with the tune sign, 2026-27 alone no worse, squared error no worse",
 "due":"2027-07-04",
 "est":1,
 "state":"waiting"
@@ -3974,6 +4209,22 @@
 "state":"waiting"
 },
 {
+"key":"nhl_game_settings_close",
+"t":"NHL game model: rating settings picked on the closing line instead of the result",
+"sp":[
+"NHL"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026: K 6, reg .35, half-life 60, carry .3, pen 1 fit the closing log-odds best on 2016-23. Held 2024-26 log loss .66818 to .66651 (t -2.30), but the tune seasons went .65173 to .65261 (t 1.47) and the playoffs guard read t 1.44, so it did not ship. The comparison was the 120-day settings, which had been picked on those tune results. The half-life went back to 60 the same day (held .6670), and the closing-line set has not been paired against that. A closing-line target for the win weights failed too (half weight held t -1.13, tune t .57)",
+"trigger":"2026-27 finished (the first season neither pick has seen)",
+"gate":"log loss on 2026-27 against the live settings, paired t <= -2 by week, playoffs no worse past t 1",
+"due":"2027-07-07",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"nhl_pwar_goalie_form",
 "t":"NHL goalie pWAR with the last three seasons' WAR a 60 (and age) beside ARKHPM",
 "sp":[
@@ -4033,6 +4284,22 @@
 "was":"Dec 18 2026 (the pARKPM aging rework, scripts/nhl_pwar_aging_research.py with RES=1): player error t -10.1 (15 of 15) but next-season team goals R2 fell at every weight (.428 none, .412 at .25), every fold picked no aging",
 "trigger":"2026-27 finished",
 "gate":"team R2 up on held-out seasons with t >= 2 and player RMSE t <= -2",
+"due":"2027-07-07",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nhl_pwar_state_space_d",
+"t":"NHL pWAR for defencemen: ratings carried game to game (state space) in place of the season Marcel",
+"sp":[
+"NHL"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026: next-season WAR a 60 r .4413 to .4473, error t -1.87, 11 of 16 seasons, the later half alone t -1.34. Forwards tied (t -.88)",
+"trigger":"2026-27 finished",
+"gate":"next-season WAR a 60 error, one season out with 2026-27 as an outcome, t <= -2 and 2026-27 alone the same sign",
 "due":"2027-07-07",
 "est":1,
 "state":"waiting"
@@ -4150,6 +4417,26 @@
 "gate":"point in time, held out t >= 2",
 "due":"2027-07-08",
 "est":1,
+"state":"waiting"
+},
+{
+"key":"awards_market_consensus_2027",
+"t":"Award odds: the venue consensus in place of Polymarket alone in the market blend",
+"sp":[
+"NBA",
+"NFL",
+"NHL",
+"CFB",
+"CBB"
+],
+"ar":"awards",
+"kind":"retest",
+"how":"hand",
+"was":"t 2.20 on six 2025-26 races, the consensus worse (1.167 to 1.229)",
+"trigger":"the 2026-27 award markets are settled at Polymarket and Kalshi (NFL and Heisman 2026, NBA and NHL 2027), about twelve more races",
+"gate":"winner log loss by race and checkpoint of the model x market blend at MKT_W with the consensus as the market, against Polymarket alone, t <= -2 by race on the held races and worse in no sport; a pass moves attach_market() in scripts/awards.py to the consensus",
+"due":"2027-07-10",
+"est":0,
 "state":"waiting"
 },
 {
@@ -5111,6 +5398,86 @@
 "state":"waiting"
 },
 {
+"key":"cs2_esea_start_level",
+"t":"CS2 player Elo: a new pro starts at his ESEA rating",
+"sp":[
+"CS2"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026: held .58700 to .58682 (t by month -3.35, 13 of 17 months), not shipped. Three players of the tune window had an ESEA record, the division levels were fit inside the held window, and the test tied a player to his account from lineups seen after the series it scored",
+"trigger":"the lockbox year is over: tune is then Jul 2025 to Nov 10 2026 and the held months are new",
+"gate":"a start level known the day before the series (tie, ESEA rating, region offset and division levels all from before it): held log loss lower at t by month <= -2, same sign on tune, top 50 not worse, and lower on the series that hold a new pro",
+"due":"2027-11-11",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cs2_weights_by_known",
+"t":"CS2 series chance: its own weights where a side has no bo3.gg maps or too few rated players",
+"sp":[
+"CS2"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026: four sets of weights by what is known beat one set on every held series (.58793 to .57950, t by month -3.35, 14 of 17) and read .00075 worse on the top 50 (t .85) against a limit of .0005, so it did not ship",
+"trigger":"the lockbox year is over; the form is the pattern weights outside the top 50 only, with the top 50 on the live weights",
+"gate":"months from Nov 11 2026: log loss lower at t by month <= -2, top 50 unchanged by construction",
+"due":"2027-11-11",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cs2_dec21_confirm",
+"t":"CS2 series chance: round share beyond ARKRWA, on new months",
+"sp":[
+"CS2"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026: it passed on a held window many tests have read: .58793 to .58700 (t by month -2.54, 13 of 17; top 50 .64859 to .64351, t -2.52). The event odds refit on it read Swiss stages 9.645 to 8.928 through Nov 10 (t -3.07, 15 stages) and bracket titles 1.586 to 1.629 (t 1.25, 27 brackets)",
+"trigger":"CS2 from Nov 11 2026 is over",
+"gate":"the term taken off the live model on those months: log loss worse without it on every series and bracket titles not worse at t >= 2 by bracket, else it comes off",
+"due":"2027-11-11",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cs2_between_snapshots",
+"t":"CS2: S and A-tier matches played since Valve's last snapshot in the live player Elo",
+"sp":[
+"CS2"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026: between Valve's monthly snapshots the live Elo leaves S and A-tier matches out until Valve lists them. Serving a month-old state costs .00341 log loss a series (t 3.19). Putting them in at full weight from bo3.gg read .00027 worse (t 1.11) and every tier at full weight .00009 better (t -.40), so nothing shipped",
+"trigger":"the lockbox year is over; try the matches in with the roster of the day read from bo3.gg line-ups",
+"gate":"scripts/research/audit_dec21/cs2/prereg.md test B: served form, held log loss lower at t by month <= -2, top 50 no worse than +.0005",
+"due":"2027-11-11",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"cs2_repeat_series_copy",
+"t":"CS2: which copy of a series Valve lists twice is kept",
+"sp":[
+"CS2"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026: Valve lists a series once for every roster that inherited it, and the first row is kept, so 4,622 of 25,722 kept a name that joins no bo3.gg match, lost their maps and came back at half weight as lower-tier extras. Keeping the copy that joins, with the settings refit on tune, read .59260 to .59006 on held series (t -1.86, 13 of 17) and .00066 worse on the top 50 (t .45) against a limit of .0005, so the old rows stayed",
+"trigger":"the lockbox year is over, or Valve's history gains a team id that settles which copy is which",
+"gate":"held log loss lower on every series, top 50 no worse than +.0005, the settings refit on the fixed rows",
+"due":"2027-11-11",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"lockbox_cs2",
 "t":"Lockbox score, CS2",
 "sp":[
@@ -5306,6 +5673,54 @@
 "state":"waiting"
 },
 {
+"key":"payroll_surplus_mls_2027",
+"t":"Payroll Surplus and Eff+ against next-season points, MLS, with 2027",
+"sp":[
+"Soccer"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026: t -.23 on 2018-26 (5 of 9 seasons)",
+"trigger":"the 2027 MLS table is complete (one more held-out season)",
+"gate":"scripts/research/payrolls_nov28/test.py: Surplus on g+ beats record + payroll on held-out next-season points a game, t <= -2 and better in most seasons",
+"due":"2027-12-20",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"tennis_wta_headline_map",
+"t":"Tennis prospects: an increasing map of the WTA headline onto the outcome",
+"sp":[
+"Tennis"
+],
+"ar":"players",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026 (the tennis part of live_cal_cross_sport): the WTA headline sits above the outcome in the 45 to 64 bands at all four snapshots (October 50 band: 52.0 given, 47.2 became) and the held top 10 a season read 52.8 given against 50.6. An isotonic map nested by birth year set the bands right (50.3 against 50.6) and failed on squared error in the top 300: tune -.55 (t -.94), held +.19 (t .36). ATP's bands have no one direction",
+"trigger":"the birth years of the fit move on by two (COHORTS in tennis_prospects.py), or a new WTA input ships",
+"gate":"top-300 squared error a season and snapshot, map against none, nested by birth year: held t <= -2 with the same sign on tune and all rows no worse",
+"due":"2028-01-20",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cfb_game_structure_dec21",
+"t":"CFB game model: Huber loss, a boosted residual, recency weights, an FBS against FCS second stage, a drifting conference-tier weight",
+"sp":[
+"CFB"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026. Tune 2018-21 lined MAE against the shipped chain (12.835): Huber loss in the margin weights +.001 to +.008 (FBS against FCS games t +2.8 to +3.7); a depth 2 boosted residual +.019 to +.119 (t to +3.24); recency weights +.000 to +.002; the tier weight on the last 1 to 3 seasons -.002 to +.001. None of those was scored on held seasons. A second stage for FBS against FCS games (result on own margin and the FBS side) read -.002 on tune and lost held: 12.313 to 12.358 (t 2.12), win log loss t 2.90. The gap to the close 2017-25 is +.375 a game (t 6.55), 35% of it in FBS against FCS games, and it is disagreement game by game with little lean for a term to remove.",
+"trigger":"two more seasons, or a new FCS input (FCS rosters, FCS closes) that the FBS against FCS games can be fit on",
+"gate":"tune sign and held lined MAE t <= -2 by game day, Holm over the family",
+"due":"2028-02-01",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"cfb_expert_weights",
 "t":"Recruiting expert weights",
 "sp":[
@@ -5364,6 +5779,22 @@
 "gate":"held out t >= 2",
 "ledger":"class_score_top_end",
 "due":"2028-02-07",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nfl_locked_ratings",
+"t":"NFL playoffs: a resting club's last week kept out of its ratings",
+"sp":[
+"NFL"
+],
+"ar":"games",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026, 48 playoff games 2015-25 with a club whose seed was fixed before the last week: distance to the close -0.16 a game (t -0.87), result +0.11 (t 0.53)",
+"trigger":"two more postseasons (about ten more games)",
+"gate":"scripts/research/audit_dec21/football/prereg.md test D",
+"due":"2028-02-20",
 "est":1,
 "state":"waiting"
 },
@@ -5524,6 +5955,22 @@
 "trigger":"the 2024-25 QB drafts have three NFL seasons",
 "gate":"same script, same bar",
 "due":"2028-02-27",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nfl_game_loss_keynum",
+"t":"NFL game model: Huber loss in the margin weights, key-number win chance",
+"sp":[
+"NFL"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 21 2026. Huber loss at 14 points: tune 2015-20 9.951 to 9.934 (t -2.22), held 2021-25 9.988 to 9.990 (t .34). Win chance from the normal's mass at each whole margin times how often that margin comes up: win log loss tune .61486 to .61490 (t .29), held .62441 to .62449 (t .31). The gap to the close 2015-25 is +.162 a game (t 2.92), flat by week, size of the close, quarterback change and new head coach; 57% of it is in the 677 games where model and close differ by 3.5 or more.",
+"trigger":"two more seasons of lined games",
+"gate":"tune sign and held lined MAE (Huber) or win log loss (key numbers) t <= -2 by season-week",
+"due":"2028-02-28",
 "est":1,
 "state":"waiting"
 },
