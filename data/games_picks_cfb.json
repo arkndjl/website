@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-22T16:57:21Z",
+ "asof": "2026-12-22T17:34:28Z",
  "recenter": {
-  "week": 1.21
+  "week": 1.2
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-22",
-  "ageH": -7.0,
+  "ageH": -6.4,
   "stale": false
  },
  "picks": [],
@@ -323,6 +323,22 @@
    "why": "edge under 8 (game: non-conference)",
    "m": 2,
    "tm": 57.5
+  },
+  {
+   "id": "401874409",
+   "sport": "cfb",
+   "kick": "2026-12-22T18:30:00.000Z",
+   "home": "Miami (OH)",
+   "away": "Delaware",
+   "mk": "total",
+   "side": "under",
+   "line": 58.5,
+   "price": -116.0,
+   "edge": 6.9,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": 2.8,
+   "tm": 51.6
   },
   {
    "id": "401874433",
@@ -525,7 +541,7 @@
    "mk": "spread",
    "side": "away",
    "line": 9.5,
-   "price": -107.0,
+   "price": -105.0,
    "edge": 7.8,
    "x": null,
    "why": "spread market off",
@@ -547,22 +563,6 @@
    "why": "spread market off",
    "m": 13.8,
    "tm": 50.2
-  },
-  {
-   "id": "401874409",
-   "sport": "cfb",
-   "kick": "2026-12-22T18:30:00.000Z",
-   "home": "Miami (OH)",
-   "away": "Delaware",
-   "mk": "spread",
-   "side": "home",
-   "line": -3.5,
-   "price": -119.0,
-   "edge": 6.3,
-   "x": null,
-   "why": "spread market off",
-   "m": 2.8,
-   "tm": 51.6
   },
   {
    "id": "401874429",
@@ -910,7 +910,7 @@
    "mk": "spread",
    "side": "away",
    "line": 9.5,
-   "price": -107.0,
+   "price": -105.0,
    "edge": 7.8,
    "ev": null,
    "units": 0.0,
@@ -922,7 +922,7 @@
    "mk": "spread",
    "side": "away",
    "line": 6.5,
-   "price": -116.0,
+   "price": -114.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -1039,16 +1039,16 @@
    "state": "off"
   },
   "401874409": {
-   "mk": "spread",
-   "side": "home",
-   "line": -3.5,
-   "price": -119.0,
-   "edge": 6.3,
+   "mk": "total",
+   "side": "under",
+   "line": 58.5,
+   "price": -116.0,
+   "edge": 6.9,
    "ev": null,
    "units": 0.0,
    "home": "Miami (OH)",
    "away": "Delaware",
-   "state": "off"
+   "state": "under"
   },
   "401874415": {
    "mk": "total",
@@ -1127,11 +1127,11 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36250,
+  "snapshots": 36256,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7811,
+    "clvN": 7812,
     "clvRet": -0.0197,
     "clvT": -13.28,
     "clv": 0.82,
@@ -1149,12 +1149,12 @@
    },
    {
     "when": "1-6h",
-    "clvN": 420,
-    "clvRet": -0.059,
-    "clvT": -20.58,
+    "clvN": 421,
+    "clvRet": -0.0589,
+    "clvT": -20.55,
     "clv": 0.04,
     "beat": 0.169,
-    "still": 0.7
+    "still": 0.701
    },
    {
     "when": "<1h",
@@ -5910,13 +5910,14 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-22T16:57:21Z",
+ "checked": "2026-12-22T17:34:28Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-22": {
-    "raw": 0.75,
-    "scale": 1.0
+    "raw": 2.0,
+    "scale": 1.0,
+    "down": 0.5
    }
   }
  }
