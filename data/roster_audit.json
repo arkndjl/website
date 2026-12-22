@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-22T17:36Z",
+ "asof": "2026-12-22T17:42Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1192,8 +1192,8 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 14,
-     "rows": 2195
+     "flags": 15,
+     "rows": 2196
     },
     "static/data/nfl-fantasy.json": {
      "flags": 12,
@@ -1212,11 +1212,29 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 45,
+     "flags": 46,
      "rows": 1650
     }
    },
    "flags": [
+    {
+     "d": "2026-12-22",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Taking over as Atlanta's starter",
+     "kind": null,
+     "move": {
+      "d": "2026-12-21",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "13491",
+     "player": "Daniel Jones",
+     "pos": "QB",
+     "rotowire": "FA",
+     "site": "ATL"
+    },
     {
      "d": "2026-08-29",
      "field": "depth",
@@ -1918,24 +1936,6 @@
      "pos": "DL",
      "rotowire": "FA",
      "site": "SF"
-    },
-    {
-     "d": "2026-11-23",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
-     "flag": "practice",
-     "head": "Returns to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-23",
-      "head": "Returns to practice squad",
-      "kind": "practice"
-     },
-     "pid": "20010",
-     "player": "Marlen Sewell",
-     "pos": "S",
-     "rotowire": "FA",
-     "site": "CHI"
     },
     {
      "d": "2026-12-14",
@@ -3036,6 +3036,24 @@
      "site": "DET"
     },
     {
+     "d": "2026-11-23",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-23",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "20010",
+     "player": "Marlen Sewell",
+     "pos": "S",
+     "rotowire": "FA",
+     "site": "CHI"
+    },
+    {
      "d": "2026-12-21",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -3502,6 +3520,24 @@
      "pos": "QB",
      "rotowire": "FA",
      "site": "ATL"
+    },
+    {
+     "d": "2026-12-21",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Joining Bears' practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Joining Bears' practice squad",
+      "kind": "practice"
+     },
+     "pid": "15189",
+     "player": "C.J. Gardner-Johnson",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "CHI"
     },
     {
      "d": "2026-10-26",
@@ -4023,7 +4059,7 @@
      "player": "Hassan Haskins",
      "pos": "RB",
      "rotowire": "FA",
-     "site": "CLE"
+     "site": "LAC"
     },
     {
      "d": "2026-10-08",
@@ -4800,24 +4836,6 @@
      "site": "SF"
     },
     {
-     "d": "2026-11-23",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
-     "flag": "practice",
-     "head": "Returns to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-11-23",
-      "head": "Returns to practice squad",
-      "kind": "practice"
-     },
-     "pid": "20010",
-     "player": "Marlen Sewell",
-     "pos": "S",
-     "rotowire": "FA",
-     "site": "CHI"
-    },
-    {
      "d": "2026-12-14",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -5898,6 +5916,24 @@
      "site": "DET"
     },
     {
+     "d": "2026-11-23",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-11-23",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "20010",
+     "player": "Marlen Sewell",
+     "pos": "S",
+     "rotowire": "FA",
+     "site": "CHI"
+    },
+    {
      "d": "2026-12-21",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -6348,24 +6384,6 @@
      "site": "DET"
     },
     {
-     "d": "2026-12-21",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Reverts to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-21",
-      "head": "Reverts to practice squad",
-      "kind": "practice"
-     },
-     "pid": "12773",
-     "player": "Cedrick Wilson Jr.",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "DET"
-    },
-    {
      "d": "2026-10-26",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6382,6 +6400,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-12-21",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "12773",
+     "player": "Cedrick Wilson Jr.",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "DET"
     },
     {
      "d": "2026-11-16",
@@ -6476,7 +6512,7 @@
    ],
    "joined": 0,
    "players": 2428,
-   "rows": 8399
+   "rows": 8400
   },
   "nhl": {
    "by_file": {
