@@ -6,6 +6,7 @@ every skater and goalie since 2008-09, from MoneyPuck's season summaries.
     python3 scripts/nhl_players.py --fit     # fit pWAR's weights to team results out of sample, WAR's levels (numpy)
     python3 scripts/nhl_players.py --nested  # past seasons' ARKHPM on weights known at the time (--fit runs it too)
     python3 scripts/nhl_players.py --calibrate   # pWAR on WAR's scale again from each file's raw pw0 (data/nhl_pwar_cal.json)
+    python3 scripts/nhl_players.py --names   # only the league's spelling of every name in the season files (nothing else moves)
     python3 scripts/nhl_players.py           # write static/data/nhl-war/<season>.json and data/nhl_war.json
 
 Skater components, each in goals per 60 of the player's ice time, centred on the league:
@@ -878,6 +879,24 @@ def recalibrate():
         print(S, 'pWAR calibrated', flush=True)
 
 
+def respell():
+    """the league's spelling back into the season files already written (repair_name: MoneyPuck strips accents), without a
+    rebuild: a finished season's file is never written again, so one built while the names did not load keeps them"""
+    for fn in sorted(os.listdir(OUTD)):
+        if not fn.endswith('.json'):
+            continue
+        S, path = int(fn[:-5]), os.path.join(OUTD, fn)
+        d, full = json.load(open(path)), D.player_names(S)
+        n = 0
+        for r in d['players']:
+            new = D.repair_name(r['n'], full.get(str(r['id'])))
+            n += new != r['n']
+            r['n'] = new
+        if n:
+            json.dump(d, open(path, 'w'), separators=(',', ':'))
+        print(S, len(full), 'league names,', n, 'respelled', flush=True)
+
+
 def final_rebuild(cur=None, idx=None):
     """[the season just finished] when its file was last written while it was still the current season (asof before
     Aug 1 of its end year, nhl_data.current_season's rollover), else []: --current rebuilds it once after the rollover,
@@ -903,6 +922,8 @@ if __name__ == '__main__':
         nested()
     elif '--calibrate' in sys.argv:
         recalibrate()
+    elif '--names' in sys.argv:
+        respell()
     elif '--current' in sys.argv:
         build([D.current_season()] + final_rebuild())
     else:

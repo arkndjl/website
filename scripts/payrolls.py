@@ -292,7 +292,12 @@ def nhl_find(idx, n, grp, tm):
     if len(hit) == 1:
         return hit
     on = [p for p in hit if p.get('tm') == tm]
-    return on if len(on) == 1 else []
+    if len(on) == 1:
+        return on
+    # nicknames (Alex / Alexander Kerfoot, Sam / Samuel Montembeault, Nicholas / Nick Paul): the shared matcher, one row only
+    hit = [p for (k, g), rows in idx.items() if g == grp for p in rows if NM.same(p['n'], n)]
+    on = [p for p in hit if p.get('tm') == tm]
+    return hit if len(hit) == 1 else on if len(on) == 1 else []
 
 
 def nhl_status(s):
@@ -735,6 +740,11 @@ def test():
          'csk="bookede01" ><a href=\'/players/b/bookede01.html\'>Devin Booker</a></th><td class="right " data-stat="y1" >$53,000,000</td></tr></table>')
     assert [r['dead'] for r in nba_parse(t)] == [True, False], nba_parse(t)    # waived / stretched rows are dead money
     assert nhl_status('RFA (Arb)') == ('RFA', 'RFA (Arb)')
+    ix = {(NM.key(n), g): [{'n': n, 'tm': t}] for n, g, t in (('Alexander Kerfoot', 'F', 'UTA'), ('Nick Paul', 'F', 'TBL'), ('Egor Chinakhov', 'F', 'PIT'),
+                                                             ('Will Smith', 'F', 'SJS'), ('Tim Stützle', 'F', 'OTT'))}
+    for n, t in (('Alex Kerfoot', 'NSH'), ('Nicholas Paul', 'TOR'), ('Yegor Chinakhov', 'PIT'), ('Tim Stützle', 'OTT')):
+        assert len(nhl_find(ix, n, 'F', t)) == 1, n
+    assert not nhl_find(ix, 'Konnor Smith', 'F', 'ANA') and not nhl_find(ix, 'Alex Kerfoot', 'D', 'NSH')
     assert nfl_status(3) == 'RFA' and nfl_status(5) == 'UFA'
     assert plus([1, 2, 3])[1] == 100
     print('payrolls tests ok')

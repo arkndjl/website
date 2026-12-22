@@ -41,17 +41,14 @@ REPORTS = {
 }
 
 
-def pages(rep, S, n=100):
-    """one report, every row: the stats API caps a call at 100 rows (limit=-1 included), so page by start"""
-    rows, total = [], None
-    while total is None or len(rows) < total:
-        j = D.get(f'{D.STATS}/skater/{rep}?start={len(rows)}&limit={n}&sort=playerId'
-                  f'&cayenneExp=seasonId={D.sid(S)}%20and%20gameTypeId=2')
-        if not j or not j.get('data'):
-            break
-        rows += j['data']
-        total = j.get('total') or 0
-    return {'data': rows, 'total': total} if rows else None
+def pages(rep, S):
+    """one report, every row (nhl_data.report); None when the API gives no full answer, said in the log"""
+    try:
+        rows = D.report(f'skater/{rep}', S)
+    except RuntimeError as e:
+        print('nhl breakout:', e, flush=True)
+        return None
+    return {'data': rows, 'total': len(rows)} if rows else None
 
 
 def pull(S, fresh=False):
@@ -277,7 +274,7 @@ def marcel(hist, y):
 def ceil_inputs(a, hist):
     """ceiling inputs for one base season; hist includes it (scripts/nhl_ceiling_research.py)"""
     return {'s0': shr(a), 'mar': marcel(hist, a['y']), 'age': a['age'], 'age2': a['age'] ** 2,
-            'lnm': math.log(max(a['tmin'], 1.0)), 'd': a['d'], 'toi': a['toi'], 'pps': a['pp'] / max(a['toi'], 1.0),
+            'lnm': math.log(max(a.get('tpace') or a['tmin'], 1.0)), 'd': a['d'], 'toi': a['toi'], 'pps': a['pp'] / max(a['toi'], 1.0),
             'ev60': a['ev_p60']}
 
 
@@ -408,7 +405,7 @@ def bo_feats(a, hist, vac, ctx=None):
     s0, age, toi = shr(a), a['age'], a['toi']
     ref = 20.0 if a['d'] else 16.0
     low = max(0.0, ref - toi) / 4
-    lm = math.log(a['tmin'])
+    lm = math.log(a.get('tpace') or a['tmin'])            # tpace: a season in progress at its full-season pace (main)
     evc = a['ev_p60'] * a['evmin'] / (a['evmin'] + 300) - TARGETS['ev_p60']['mean'][int(a['d'])] * a['evmin'] / (a['evmin'] + 300)
     p60c = (a['p60'] - (0.9 if a['d'] else 1.8)) * a['tmin'] / (a['tmin'] + 400)
     ped = -math.log(a['pick'] or 250)
@@ -483,7 +480,7 @@ def main():
     if not wf:
         cur -= 1
         wf = war_file(cur)
-    half = (wf.get('games') or 0) >= 41
+    half = (wf.get('games') or 0) >= D.season_len(cur) / 2
     y0 = cur if half else cur - 1
     P = {}
     for S in range(y0 - 6, cur + 1):
@@ -520,6 +517,10 @@ def main():
         pk = peak(C, pid, cur)
         if pk is not None and pk >= Lq:   # already at the bar in a past season or this one to date
             continue
+        if y0 == cur:
+            # past the halfway mark the base is this season so far: ln minutes at his full-season pace, the footing of the
+            # fit's full seasons (as scripts/nba_breakout.py); the shrinkage keeps the minutes he has played
+            a['tpace'] = a['tmin'] * D.season_len(cur) / a['gmax']
         hist = history(P, pid, y0)
         ctx = {'depth': dp.get(pid), 'ahead': ag.get(pid), 'coach': coach_changed(CS, a['tm'], y0),
                'trend': tr.get(pid, [0.0, 0.0, 0.0]) if tr else None}

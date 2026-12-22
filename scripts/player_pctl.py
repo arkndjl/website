@@ -21,7 +21,7 @@ Model, the same for every sport and stat. Rest of season = rate x exposure (NBA 
 80% of held-out outcomes below p20 / p50 / p80, overall and by how much of the season was left. Only what passes is
 published. NBA and NHL value have no history to date inside a season (season-level sources), so their test runs from
 the prior with the in-season exposure; the to-date update is the same conjugate step whose spread the season-level fit
-already tests across minutes.
+already tests across minutes. An NHL skater's WAR prior is last season's pWAR rate (value_history).
 """
 import gzip
 import json
@@ -252,11 +252,13 @@ def frames(sport):
 
 
 def season_values(sport, S):
-    """{pid: (value, exposure, grp)} from the boards' season files (NBA: by ESPN id via the name matcher; NHL: NHL id)"""
+    """{pid: (value, exposure, grp, projected rate or None)} from the boards' season files (NHL, by NHL id). The projected
+    rate is a skater's pWAR a minute, the next season's prior (value_history)"""
     if sport == 'nhl':
         fn = os.path.join(ROOT, 'static', 'data', 'nhl-war', f'{S}.json')
         if not os.path.exists(fn): return {}
-        return {p['id']: (p['war'], p['toi'], p['grp']) for p in json.load(open(fn))['players'] if p.get('war') is not None}
+        return {p['id']: (p['war'], p['toi'], p['grp'], p['pwar'] / p['toi'] if p['grp'] in ('F', 'D') and p.get('pwar') is not None and p['toi'] else None)
+                for p in json.load(open(fn))['players'] if p.get('war') is not None}
     return {}
 
 
@@ -267,7 +269,10 @@ class Rate:
         self.kind, self.K, self.mu, self.var = kind, K, mu or {}, var or {}
 
     def prior(self, hist, grp):
-        """hist: [(x, e)] newest first (None for a season without him). -> (m0, vet)"""
+        """hist: [(x, e)] newest first (None for a season without him), then the board's own projected rate when it has one
+        (an NHL skater's pWAR, hist_of). -> (m0, vet)"""
+        if len(hist) > len(MARCEL):
+            return hist[len(MARCEL)][0], True
         num = den = 0.0
         for w, h in zip(MARCEL, hist):
             if h and h[1] > 0:
@@ -432,11 +437,20 @@ def hist_tables(sport, F):
         for pid, p in fr['end'].items():
             H[S][pid] = {'g': p['g'], 'e': p['e'], 'tl': fr['tlen'].get(p['tm'], 0), 'x': dict(p['x']), 'grp': p['grp']}
     if sport == 'nhl':
-        for S in range(2009, max(F) + 2):
-            for pid, (v, toi, grp) in season_values('nhl', S).items():
-                H.setdefault(S, {}).setdefault(pid, {'g': 0, 'e': 0, 'tl': 0, 'x': {}, 'grp': grp})['x']['war'] = v
-                H[S][pid]['xe_war'] = toi
+        value_history(H, range(2009, max(F) + 1))
     return H
+
+
+def value_history(H, seasons):
+    """each season's NHL WAR, ice time and projected rate (pWAR a minute, skaters) from the season files into H. Dec 21 2026
+    (scripts/research/audit_dec21/hockey/, prereg.md P3): a skater's prior WAR rate is last season's pWAR rate in place of
+    the Marcel of his WAR: held-out pinball loss of the 20 / 50 / 80% WAR .3377 to .3258 (t -11.4, 13 of 13 seasons;
+    coefficients fit on earlier seasons only, t -8.6, 9 of 9). Goalies, and skaters with no row last season, keep the
+    Marcel. The build reads the season files too: the packed history held WAR from an older run, up to .69 off"""
+    for S in seasons:
+        for pid, (v, toi, grp, pw) in season_values('nhl', S).items():
+            h = H.setdefault(S, {}).setdefault(str(pid), {'g': 0, 'e': 0, 'tl': 0, 'x': {}, 'grp': grp})
+            h['x']['war'], h['xe_war'], h['pw_war'] = v, toi, pw
 
 
 def hist_of(H, S, pid, k, unit_key='e'):
@@ -448,7 +462,8 @@ def hist_of(H, S, pid, k, unit_key='e'):
             out.append(None); continue
         e = h.get('xe_' + k, h['e'])
         out.append((h['x'][k], e) if e and e > 0 else None)
-    return out
+    pw = H.get(S - 1, {}).get(pid, {}).get('pw_' + k)
+    return out if pw is None else out + [(pw, 0)]
 
 
 def last_season(H, S, pid):
@@ -504,7 +519,8 @@ def fit(sport, only=None):
              'rates': {}, 'lam': {}, 'ship': {}}
     if only:
         old = json.load(open(FIT.format(sport)))
-        final.update({a: old[a] for a in ('rates', 'lam', 'ship')})
+        final.update({a: old[a] for a in ('rates', 'lam', 'ship', 'pools')})
+        rep['exposure'], rep['seasons'] = old['report']['exposure'], old['report']['seasons']
         rep['targets'] = old['report']['targets']
     for k, label, kind, grps, dec in spec['targets']:
         if only and k not in only: continue
@@ -877,7 +893,10 @@ def per_game(draws, cal, us, gl, td, g):
 
 def _load_hist(sport):
     with gzip.open(HIST.format(sport), 'rt') as f:
-        return {int(k): v for k, v in json.load(f).items()}
+        H = {int(k): v for k, v in json.load(f).items()}
+    if sport == 'nhl':
+        value_history(H, list(H))
+    return H
 
 
 def project(sport, S, cur, tlen, value_td, X=None):
@@ -889,7 +908,7 @@ def project(sport, S, cur, tlen, value_td, X=None):
     targets = [t for t in spec['targets'] if fit['ship'].get(t[0])]
     out = []
     for pid, p in cur.items():
-        tl = tlen.get(p['tm'], 82 if sport != 'nfl' else 17)
+        tl = tlen.get(p['tm']) or (17 if sport == 'nfl' else max(tlen.values(), default=82))
         rem = max(0, tl - p['tg'])
         if p['g'] <= 0:
             continue
@@ -1095,7 +1114,7 @@ def build_nhl():
         if p['id'] in cur and p.get('war') is not None:
             val[p['id']] = (p['war'], p['toi'])
             cur[p['id']]['ph'] = p.get('ph')
-    rows, targets = project('nhl', S, cur, {t: 82 for t in tg}, val)
+    rows, targets = project('nhl', S, cur, {t: D.season_len(S) for t in tg}, val)      # 84 games from 2026-27
     age = {p['id']: (p.get('age'), p.get('ax')) for p in site['players']}
     gp = nhl_prior_gp(S)
     for r in rows:
@@ -1136,9 +1155,30 @@ def build_nfl():
     write('nfl', y, rows, targets, {'week': week})
 
 
+def _test():
+    """the NHL WAR prior: last season's pWAR rate for a skater who has one, the Marcel for a goalie and for one out last season"""
+    R = Rate('value', 1600, {'F:v': .001, 'G:v': .001}, {})
+    H = {2026: {'a': {'grp': 'F', 'e': 0, 'x': {'war': 2.0}, 'xe_war': 1000, 'pw_war': .0015},
+                'g': {'grp': 'G', 'e': 0, 'x': {'war': 2.0}, 'xe_war': 1000, 'pw_war': None}},
+         2025: {'b': {'grp': 'F', 'e': 0, 'x': {'war': 2.0}, 'xe_war': 1000, 'pw_war': .0015}}}
+    mar = lambda w: (w * 2.0 + 1600 * .001) / (w * 1000 + 1600)
+    assert R.prior(hist_of(H, 2027, 'a', 'war'), 'F') == (.0015, True)
+    for pid, grp, w in (('g', 'G', MARCEL[0]), ('b', 'F', MARCEL[1])):
+        m, vet = R.prior(hist_of(H, 2027, pid, 'war'), grp)
+        assert vet and abs(m - mar(w)) < 1e-9, (pid, m, mar(w))
+    # the build's history carries the season files' own WAR, never a packed copy from an older run
+    L = _load_hist('nhl'); S = max(L); V = season_values('nhl', S)
+    assert V and all(L[S][p]['x']['war'] == v[0] for p, v in V.items())
+    sk = [v for v in V.values() if v[2] in ('F', 'D')]
+    assert sum(v[3] is not None for v in sk) >= .9 * len(sk), 'the season file has lost pWAR'
+    print('player_pctl: tests pass')
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if '--frames' in a:
+    if '--test' in a:
+        _test()
+    elif '--frames' in a:
         frames(a[a.index('--frames') + 1])
     elif '--fit' in a:
         i = a.index('--fit')

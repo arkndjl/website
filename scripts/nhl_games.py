@@ -4,7 +4,7 @@
 
     python3 scripts/nhl_games.py           # today's and tomorrow's projections, power rankings, season odds (numpy)
     python3 scripts/nhl_games.py --hist    # freeze past seasons into scripts/nhl_games_hist.json.gz (from the caches)
-    python3 scripts/nhl_games.py --fit     # tune, walk-forward backtest 2016-2026 against the closing line, refit
+    python3 scripts/nhl_games.py --fit     # walk-forward backtest 2016-2026 against the closing line, refit (--tune: search the settings again)
     python3 scripts/nhl_games.py --lineups # freeze past seasons' dressed skaters into scripts/data/nhl_lineups.json.gz
     python3 scripts/nhl_games.py --goalies # tonight's starting goalies from Daily Faceoff into the board (no rebuild)
     python3 scripts/nhl_games.py --test    # synthetic playoffs (series state, seeds, bracket marks) and the hist extension
@@ -1043,7 +1043,9 @@ def fit():
     import harness as H
     hist = load_hist()
     print('games', len(hist), flush=True)
-    if '--notune' in sys.argv and os.path.exists(FIT):
+    # the settings stay as shipped: the search reads 2016-23 only, so a scheduled refit has nothing new to learn from, and
+    # it undid the walk-forward pick of Nov 23 2026 (hl 60) two days after it shipped and again on Dec 3 (found Dec 21)
+    if '--tune' not in sys.argv and os.path.exists(FIT):
         P = json.load(open(FIT))['params']
     else:
         P, _ = tune(hist)
@@ -1864,6 +1866,13 @@ def refresh_goalies():
 def _test():
     """synthetic seasons, no pulls: the playoff sims on the real series state (mid-series, after round 1, after the
     Cup final), the seeds read back from the first-round pairs, the bracket's marks, the hist extension"""
+    # the live settings hold the last walk-forward pick that passed (data/wf_retune.json): a refit once put the old one back
+    rt = json.load(open(os.path.join(ROOT, 'data', 'wf_retune.json')))
+    rt = rt.get('nhl') or rt['sports']['nhl']
+    k, _, v = rt['seasons'][-1]['pick'].partition(' ')
+    if rt['pass'] and v:
+        P = json.load(open(FIT))['params']
+        assert P[k] == float(v), f'nhl_games_fit.json runs {k} {P[k]}, the walk-forward retune shipped {v}'
     import bracket as BK
     S = 2027
     rng = random.Random(3)

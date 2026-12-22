@@ -44,6 +44,12 @@ jobs:
           python3 scripts/cfb_mock_missing.py --test
           python3 scripts/nfl_comp_picks.py --test
           python3 scripts/nfl_invest.py --test
+      - name: NHL stats feed, projections prior, payroll names, and the game model's settings against its last passing pick
+        run: |
+          python3 scripts/nhl_data.py --test
+          python3 scripts/player_pctl.py --test
+          python3 scripts/payrolls.py --test
+          /tmp/gv/bin/python scripts/nhl_games.py --test
       - name: Series MVP rule and half scores
         run: node scripts/series_mvp.mjs --test
       - name: 1NT next events self-test (scripts/next_events.mjs)
