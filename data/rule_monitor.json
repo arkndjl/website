@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-21T00:52:38Z",
+ "asof": "2026-12-22T01:12:50Z",
  "pre": {
   "registered": "2026-10-21",
   "window": 300,
@@ -3842,6 +3842,123 @@
    }
   },
   {
+   "id": "pick:nba:spread | line: 4-9",
+   "book": "picks",
+   "sport": "nba",
+   "label": "NBA spread 4.5+ (line: 4-9)",
+   "since": "2026-11-05",
+   "status": "on",
+   "stopped": null,
+   "n": 0,
+   "clvN": 0,
+   "clvRet": null,
+   "clvT": null,
+   "days": 0,
+   "beat": null,
+   "settled": 0,
+   "w": 0,
+   "l": 0,
+   "roi": null,
+   "week": {
+    "n": 0,
+    "clvRet": null,
+    "clvT": null
+   },
+   "exp": {
+    "clvRet": 0.0845,
+    "beat": 0.87,
+    "roi": 0.1522,
+    "n": 23
+   },
+   "check": {
+    "n": 0,
+    "window": 0,
+    "mean": null,
+    "t": null,
+    "p": null,
+    "days": 0,
+    "sd": 0.1148,
+    "cusum": 0.0,
+    "cusumMax": 0.0,
+    "h": 10.0,
+    "rho": 0.0,
+    "stop": false,
+    "why": ""
+   },
+   "drift": {
+    "mu1": 0.0,
+    "n": 0,
+    "sd": 0.1148,
+    "rho": 0.0,
+    "lo": -2.944,
+    "hi": 2.944,
+    "state": "no test",
+    "llr": null,
+    "path": []
+   }
+  },
+  {
+   "id": "pick:nba:spread | line: 9-15",
+   "book": "picks",
+   "sport": "nba",
+   "label": "NBA spread 3.5+ (line: 9-15)",
+   "since": "2026-11-05",
+   "status": "on",
+   "stopped": null,
+   "n": 2,
+   "clvN": 2,
+   "clvRet": 0.0875,
+   "clvT": 1.78,
+   "days": 2,
+   "beat": 1.0,
+   "settled": 2,
+   "w": 0,
+   "l": 2,
+   "roi": -1.0,
+   "week": {
+    "n": 0,
+    "clvRet": null,
+    "clvT": null
+   },
+   "exp": {
+    "clvRet": 0.0784,
+    "beat": 0.75,
+    "roi": -0.1324,
+    "n": 24
+   },
+   "vsExp": {
+    "gap": 0.0091,
+    "z": 0.19,
+    "read": "in line"
+   },
+   "check": {
+    "n": 2,
+    "window": 2,
+    "mean": 0.0875,
+    "t": 1.78,
+    "p": null,
+    "days": 2,
+    "sd": 0.1227,
+    "cusum": 0.0,
+    "cusumMax": 0.0,
+    "h": 10.0,
+    "rho": 0.0,
+    "stop": false,
+    "why": ""
+   },
+   "drift": {
+    "mu1": 0.0,
+    "n": 2,
+    "sd": 0.1227,
+    "rho": 0.0,
+    "lo": -2.944,
+    "hi": 2.944,
+    "state": "no test",
+    "llr": null,
+    "path": []
+   }
+  },
+  {
    "id": "pick:nba:spread | line: <4",
    "book": "picks",
    "sport": "nba",
@@ -3865,10 +3982,10 @@
     "clvT": null
    },
    "exp": {
-    "clvRet": 0.0823,
-    "beat": 0.8,
-    "roi": -0.1167,
-    "n": 30
+    "clvRet": 0.0637,
+    "beat": 0.769,
+    "roi": 0.092,
+    "n": 26
    },
    "check": {
     "n": 0,
@@ -3898,8 +4015,8 @@
    "drift": {
     "mu1": 0.0,
     "n": 0,
-    "sd": 0.1212,
-    "rho": 0.088,
+    "sd": 0.1097,
+    "rho": 0.29,
     "lo": -2.944,
     "hi": 2.944,
     "state": "no test",
@@ -3931,10 +4048,10 @@
     "clvT": null
    },
    "exp": {
-    "clvRet": 0.0838,
-    "beat": 0.8,
-    "roi": -0.0536,
-    "n": 30
+    "clvRet": 0.106,
+    "beat": 0.913,
+    "roi": -0.0947,
+    "n": 23
    },
    "check": {
     "n": 0,
@@ -3964,8 +4081,8 @@
    "drift": {
     "mu1": 0.0,
     "n": 0,
-    "sd": 0.143,
-    "rho": 0.439,
+    "sd": 0.1277,
+    "rho": 0.002,
     "lo": -2.944,
     "hi": 2.944,
     "state": "no test",
@@ -3977,7 +4094,7 @@
    "id": "pick:nba:spread | season: late",
    "book": "picks",
    "sport": "nba",
-   "label": "NBA spread 5+ (season: late)",
+   "label": "NBA spread 4.5+ (season: late)",
    "since": "2026-11-15",
    "status": "on",
    "stopped": null,
@@ -3997,10 +4114,10 @@
     "clvT": null
    },
    "exp": {
-    "clvRet": 0.1057,
-    "beat": 0.867,
-    "roi": -0.0536,
-    "n": 30
+    "clvRet": 0.0939,
+    "beat": 0.925,
+    "roi": 0.0884,
+    "n": 40
    },
    "check": {
     "n": 0,
@@ -4030,8 +4147,8 @@
    "drift": {
     "mu1": 0.0,
     "n": 0,
-    "sd": 0.1447,
-    "rho": 0.439,
+    "sd": 0.1098,
+    "rho": 0.0,
     "lo": -2.944,
     "hi": 2.944,
     "state": "no test",
@@ -4063,10 +4180,10 @@
     "clvT": null
    },
    "exp": {
-    "clvRet": 0.0666,
-    "beat": 0.852,
-    "roi": -0.2989,
-    "n": 27
+    "clvRet": 0.106,
+    "beat": 0.95,
+    "roi": -0.2429,
+    "n": 20
    },
    "check": {
     "n": 0,
@@ -4096,8 +4213,8 @@
    "drift": {
     "mu1": 0.0,
     "n": 0,
-    "sd": 0.1157,
-    "rho": 0.439,
+    "sd": 0.1123,
+    "rho": 0.002,
     "lo": -2.944,
     "hi": 2.944,
     "state": "no test",
@@ -4129,10 +4246,10 @@
     "clvT": null
    },
    "exp": {
-    "clvRet": 0.0916,
-    "beat": 0.909,
-    "roi": -0.1396,
-    "n": 22
+    "clvRet": 0.0817,
+    "beat": 0.87,
+    "roi": -0.0124,
+    "n": 23
    },
    "check": {
     "n": 0,
@@ -4162,74 +4279,8 @@
    "drift": {
     "mu1": 0.0,
     "n": 0,
-    "sd": 0.1418,
-    "rho": 0.001,
-    "lo": -2.944,
-    "hi": 2.944,
-    "state": "no test",
-    "llr": null,
-    "path": []
-   }
-  },
-  {
-   "id": "pick:nba:total | total: high",
-   "book": "picks",
-   "sport": "nba",
-   "label": "NBA total 6+ (total: high)",
-   "since": "2026-11-15",
-   "status": "on",
-   "stopped": null,
-   "n": 0,
-   "clvN": 0,
-   "clvRet": null,
-   "clvT": null,
-   "days": 0,
-   "beat": null,
-   "settled": 0,
-   "w": 0,
-   "l": 0,
-   "roi": null,
-   "week": {
-    "n": 0,
-    "clvRet": null,
-    "clvT": null
-   },
-   "exp": {
-    "clvRet": 0.1106,
-    "beat": 0.85,
-    "roi": -0.2429,
-    "n": 20
-   },
-   "check": {
-    "n": 0,
-    "window": 0,
-    "mean": null,
-    "t": null,
-    "p": null,
-    "days": 0,
-    "sd": 0.1323,
-    "cusum": 0.0,
-    "cusumMax": 0.0,
-    "h": 10.0,
-    "rho": 0.126,
-    "stop": false,
-    "why": "",
-    "drift": {
-     "mu1": 0.0,
-     "n": 0,
-     "sd": 0.1323,
-     "rho": 0.126,
-     "lo": -2.944,
-     "hi": 2.944,
-     "state": "no test",
-     "llr": null
-    }
-   },
-   "drift": {
-    "mu1": 0.0,
-    "n": 0,
-    "sd": 0.1323,
-    "rho": 0.126,
+    "sd": 0.1425,
+    "rho": 0.463,
     "lo": -2.944,
     "hi": 2.944,
     "state": "no test",
@@ -4261,9 +4312,9 @@
     "clvT": null
    },
    "exp": {
-    "clvRet": 0.1036,
-    "beat": 0.905,
-    "roi": -0.1888,
+    "clvRet": 0.0917,
+    "beat": 0.857,
+    "roi": -0.0986,
     "n": 21
    },
    "check": {
@@ -4294,8 +4345,8 @@
    "drift": {
     "mu1": 0.0,
     "n": 0,
-    "sd": 0.1498,
-    "rho": 0.001,
+    "sd": 0.1545,
+    "rho": 0.463,
     "lo": -2.944,
     "hi": 2.944,
     "state": "no test",
@@ -4393,7 +4444,7 @@
    "clvT": 1.1,
    "flat": 0.0359,
    "adds": -0.0125,
-   "expEdge": -0.0166,
+   "expEdge": -0.0208,
    "basis": "backtest + live picks"
   },
   {
@@ -4406,7 +4457,7 @@
    "clvT": 1.63,
    "flat": 0.0248,
    "adds": 0.0034,
-   "expEdge": -0.0237,
+   "expEdge": -0.0332,
    "basis": "backtest + live picks"
   }
  ],
