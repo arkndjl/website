@@ -671,7 +671,10 @@ def build(state, plays='fetch'):
     # a move whose row is no longer in the transactions files (a headline now read as not a move, a second item about one
     # release, a repeat call-up) comes down; with no rows read at all (a source failed) every earlier item stays
     gone = lambda o: bool(live) and o['id'].startswith('mv|') and o['id'] not in live
-    keep = [o for k, o in old.items() if k not in ids and o['d'] >= since and not (o['cat'] == 'fv' and o['d'] == today) and not superseded(o) and not gone(o)]
+    # a portal item whose player the tracker no longer lists (a misread headline it dropped, a lone one it holds) comes down too
+    pt_live = {i['id'] for i in new if i['id'].startswith('pt|')}
+    gone_pt = lambda o: bool(pt_live) and o['id'].startswith('pt|') and o['id'] not in pt_live
+    keep = [o for k, o in old.items() if k not in ids and o['d'] >= since and not (o['cat'] == 'fv' and o['d'] == today) and not superseded(o) and not gone(o) and not gone_pt(o)]
     for o in keep:   # items kept from before Nov 28 carry the raw move code in the subtitle
         if live.get(o['id']): o['s'] = live[o['id']]   # a kept move's line is the site's own (before Dec 2: the source's headline)
         if o['cat'] in ('injury', 'portal') and o.get('sp') in ('cfb', 'cbb') and not o.get('logo'):   # before Dec 2 college items had no school

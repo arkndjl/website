@@ -160,7 +160,7 @@ def board():
         if not x[c['name']] or not x[c['team']]: continue
         rows.append({'name': x[c['name']], 'team': x[c['team']], 'pos': x[c['pos']], 'cls': x[c['cls']], 'fv': x[c['fv']], 'xnil': x[c['xnil']],
                      'tp': x[c['transferP']], 'conf': x[c['conf']], 'logo': x[c['logo']], 'div': x[c['div']],
-                     'photo': CR.cfb_photo(x[c['photo']], x[c['espnl']]), '_teams': [x[c['team']]]})
+                     'photo': CR.cfb_photo(x[c['photo']], x[c['espnl']]), 'snap': x[c['snapShare']] if 'snapShare' in c else None, '_teams': [x[c['team']]]})
     return rows
 
 
@@ -241,6 +241,32 @@ def misread(led, ents, teams, feed):
     return n
 
 
+HOLD_FV, HOLD_QB_SNAP = 45, .5
+FIRM = ('CFBD', 'RotoWire', 'Noah')
+
+
+def hold(led, ents, brd, teams):
+    """one headline never puts a top player in the portal (Noah, Dec 23, after "Indiana Just Got LINKED to LAND Arch Manning
+    in the Transfer Portal!" put Manning there): a player FV 45+ at his entry, or a quarterback who took half his team's snaps,
+    whose only reports are headlines counts once a second one backs him (another outlet, or the same one another day), or
+    CFBD, RotoWire or Noah lists him. Until then his row carries `hold` and is left off the tracker, the news and the declare
+    file. Returns the number held"""
+    P = led['players']; n = 0
+    bix = {pkey(r['name'], r['team']): r for r in brd}
+    for k, p in P.items():
+        if p['st'] != 'open' or p.get('src') in FIRM:
+            p.pop('hold', None); continue
+        r = bix.get(pkey(p.get('bn') or p['name'], p.get('bt') or p['from'])) or {}
+        fv = r.get('fv') if r.get('fv') is not None else p.get('fv0')
+        top = (fv or 0) >= HOLD_FV or ((r.get('pos') or p.get('pos')) == 'QB' and (r.get('snap') or 0) >= HOLD_QB_SNAP)
+        sup = [e for e in ents if teams.get(e['team']) and names.same_team(teams.get(e['team'])['team'], p['from']) and names.same(e['name'], p['name'])]
+        firm = any(e.get('src') in FIRM for e in sup)
+        k2 = max(len({e.get('src') for e in sup}), len({e.get('d') for e in sup}))
+        if top and not firm and k2 < 2: p['hold'] = 1; n += 1
+        else: p.pop('hold', None)
+    return n
+
+
 def commits(led, items, teams):
     """headlines -> commitments for open ledger rows"""
     rows = [{'name': p['name'], '_teams': [p['from']], 'fv': p.get('fv0'), '_k': k} for k, p in led['players'].items() if p['st'] == 'open']
@@ -271,7 +297,7 @@ def build(led, brd, teams, locks, watch, past, k, today, prov=None, dec=None):
     lk = {pkey(x['name'], x['team']): x for x in locks}
     players = []
     for key, p in led['players'].items():
-        if drafted(p, dec or {}): continue
+        if drafted(p, dec or {}) or p.get('hold'): continue
         l = lk.get(key)
         if l and p['st'] != 'done' and l.get('date', '') > p['d']: p.update(st='back', bd=l['date'])       # a return report after his entry
         elif p['st'] == 'back' and not l: p['st'] = 'open'
@@ -365,6 +391,7 @@ def main():
     merge(led, ents, brd, teams, today)
     misread(led, ents, teams, ret.get('feed'))
     twins(led, brd)
+    print(f'{hold(led, ents, brd, teams)} lone headline entries held for a second report')
     if not a.no_news:
         items = []
         for q in QUERIES:
@@ -427,6 +454,17 @@ def _test():
     assert misread(led, entries(2027, feed, tx, None), T, feed) == 2 and P['bu']['d'] == '2026-12-01' and 'gone' not in P
     assert fox['d'] == '2026-12-03' and misread(led, [], T, []) == 0
     del P['bu']
+    assert CR.reading('Indiana Just Got LINKED to LAND Arch Manning in the Transfer Portal!', 2027)[0] is None
+    assert CR.reading('6 Potential Landing Spots for Alabama Quarterback Austin Mack in the Transfer Portal', 2027)[0] is None
+    assert CR.reading('Austin Mack hits the portal', 2027)[0] == 'out'
+    H = {'cycle': 2027, 'players': {'a': {'name': 'Al Stay', 'from': 'Missouri', 'bn': 'Al Stay', 'bt': 'Missouri', 'pos': 'LB', 'fv0': 50, 'st': 'open', 'd': '2026-12-20', 'src': 'x'},
+                                    'q': {'name': 'Q B', 'from': 'Michigan', 'pos': 'QB', 'fv0': 30, 'st': 'open', 'd': '2026-12-20', 'src': 'x'},
+                                    'l': {'name': 'Jamar Browder', 'from': 'Michigan', 'bn': 'Jamar Browder', 'bt': 'Michigan', 'pos': 'WR', 'fv0': 40, 'st': 'open', 'd': '2026-12-20', 'src': 'x'}}}
+    hb = brd + [{'name': 'Q B', 'team': 'Michigan', 'pos': 'QB', 'cls': 'Jr', 'fv': 30, 'xnil': 0, 'tp': .1, 'snap': .8, 'conf': 'Big Ten', 'logo': 'm', 'div': 'FBS', 'photo': None, '_teams': ['Michigan']}]
+    one = lambda n, t, src='x', d='2026-12-20': {'name': n, 'team': t, 'd': d, 'src': src}
+    assert hold(H, [one('Al Stay', 'Missouri'), one('Q B', 'Michigan'), one('Jamar Browder', 'Michigan')], hb, T) == 2      # FV 50 and a starting QB on one headline; FV 40 counts
+    assert hold(H, [one('Al Stay', 'Missouri'), one('Al Stay', 'Missouri', 'y'), one('Q B', 'Michigan'), one('Q B', 'Michigan', 'x', '2026-12-21')], hb, T) == 0
+    assert hold(H, [one('Al Stay', 'Missouri'), one('Al Stay', 'Missouri', 'CFBD')], hb, T) == 1 and 'hold' not in H['players']['a']
     assert P[pkey('Jamar Browder', 'Michigan')]['to'] == 'Missouri' and P[pkey('Jamar Browder', 'Michigan')]['st'] == 'done'
     assert commits(led, [{'title': 'Scotty Fox Jr. commits to Michigan State', 'date': '2026-12-20T10:00Z', 'pub': 'On3', 'url': 'c'},
                          {'title': 'Scotty Fox Jr. commits to Missouri', 'date': '2026-11-20T10:00Z', 'pub': 'On3', 'url': 'c'}], T) == 1     # before his entry: not read
