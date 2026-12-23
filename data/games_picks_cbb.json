@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-23T20:57:17Z",
+ "asof": "2026-12-23T22:02:19Z",
  "recenter": {
-  "2026-12-23": 0.08
+  "2026-12-23": 0.1
  },
  "monitor": {
   "clocks": {
@@ -1928,8 +1928,8 @@
   }
  },
  "model": {
-  "asof": "2026-12-23T19:11:05Z",
-  "ageH": 1.8,
+  "asof": "2026-12-23T22:00:07Z",
+  "ageH": 0.0,
   "stale": false
  },
  "picks": [],
@@ -1968,6 +1968,22 @@
  "withdrawn": [],
  "board": [
   {
+   "id": "401920576",
+   "sport": "cbb",
+   "kick": "2026-12-23T23:00:00Z",
+   "home": "Butler",
+   "away": "Marquette",
+   "mk": "total",
+   "side": "over",
+   "line": 143.5,
+   "price": -126.0,
+   "edge": 2.2,
+   "x": 3.0,
+   "why": "edge under 3 (conf: BE)",
+   "m": -8.2,
+   "tm": 145.7
+  },
+  {
    "id": "401917589",
    "sport": "cbb",
    "kick": "2026-12-23T23:00:00Z",
@@ -1976,7 +1992,7 @@
    "mk": "spread",
    "side": "away",
    "line": 2.5,
-   "price": 101.0,
+   "price": -103.0,
    "edge": 1.3,
    "x": 4.0,
    "why": "edge under 4 (venue: neutral)",
@@ -2030,22 +2046,6 @@
    "why": "edge under 4.5 (season: late)",
    "m": 17.7,
    "tm": 141.4
-  },
-  {
-   "id": "401920576",
-   "sport": "cbb",
-   "kick": "2026-12-23T23:00:00Z",
-   "home": "Butler",
-   "away": "Marquette",
-   "mk": "spread",
-   "side": "away",
-   "line": -7.5,
-   "price": -121.0,
-   "edge": 0.7,
-   "x": 4.0,
-   "why": "edge under 4 (game: conference)",
-   "m": -8.2,
-   "tm": 145.7
   }
  ],
  "games": {
@@ -2062,11 +2062,11 @@
    "state": "under"
   },
   "401920576": {
-   "mk": "spread",
-   "side": "away",
-   "line": -7.5,
-   "price": -121.0,
-   "edge": 0.7,
+   "mk": "total",
+   "side": "over",
+   "line": 143.5,
+   "price": -126.0,
+   "edge": 2.2,
    "ev": null,
    "units": 0.0,
    "home": "Butler",
@@ -2077,7 +2077,7 @@
    "mk": "spread",
    "side": "away",
    "line": 2.5,
-   "price": 101.0,
+   "price": -103.0,
    "edge": 1.3,
    "ev": null,
    "units": 0.0,
@@ -2162,7 +2162,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 49850,
+  "snapshots": 49853,
   "buckets": [
    {
     "when": "24h+",
@@ -22026,7 +22026,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-23T20:57:17Z",
+ "checked": "2026-12-23T22:02:19Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
