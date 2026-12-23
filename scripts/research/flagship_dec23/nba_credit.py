@@ -15,7 +15,7 @@ TMP = os.path.join(ROOT, 'scripts', '.cache', 'nba', 'flagship_credit.pkl')
 
 
 def shown(n):
-    return {p: (r['toxpm'], r['tdxpm']) for p, r in R.S[n]['p'].items() if r.get('toxpm') is not None}
+    return {p: tuple(r['t0'][:2]) if r.get('t0') else (r['toxpm'], r['tdxpm']) for p, r in R.S[n]['p'].items() if r.get('toxpm') is not None}   # t0: ARKPM before the layer, now that it is on the board
 
 
 def part(s, keep):

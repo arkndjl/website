@@ -6552,20 +6552,37 @@
   },
   {
    "key": "arkpm_within_season_layer",
-   "t": "NBA ARKPM and VORA: credit moved between teammates by the season's own lineups",
+   "t": "ARKPM's own lineup layer (one season's stints, team mean out, halved) read again with 2026-27 finished",
    "sp": [
     "NBA"
    ],
    "ar": "value",
    "kind": "deferred",
    "how": "hand",
-   "was": "Dec 23 2026: a ridge on the season's stints (penalty 5,000, half its size, the team's mean out). Fit on odd games and scored on even ones the within-team error read t -2.60 (8 of 13 seasons), and next-season team net R2 went .6765 to .6881 (P(better) 1.00, 9 of 9 pairs). It cleared its own gate and missed Holm over the seven tests of the day, so it is not on the board",
+   "was": "Dec 23 2026: a ridge on the season's stints (penalty 5,000, half its size, the team's mean out). Fit on odd games and scored on even ones the within-team error read t -2.60 (8 of 13 seasons), and next-season team net R2 went .6765 to .6881 (P(better) 1.00, 9 of 9 pairs). It cleared its own gate and missed Holm over the seven tests of the day, and it shipped the same day on Noah's call (scripts/nba_credit.py, data/nba_credit.json, tw and t0 on a row)",
    "after": "nba:champ:2027",
    "lag": 30,
    "est": 1,
    "trigger": "2026-27 finished",
-   "gate": "2026-27 alone at penalty 5,000 and size .5: even-games within-team error lower, and the 14-season t <= -2.9; then every reader (pARKPM, OVR, awards, VORA's replacement) through its own gate",
+   "gate": "2026-27 alone at penalty 5,000 and size .5: even-games within-team error lower, the 14-season t <= -2.9, and 2025-26 to 2026-27 team net R2 above ARKPM before the layer (t0); else it comes off",
    "run_hint": "python3 scripts/nba_lineups.py --pull 2013 2027, then python3 scripts/research/flagship_dec23/nba_credit.py"
+  },
+  {
+   "key": "arkpm_layer_readers",
+   "t": "pARKPM's defensive side and the MVP and DPOY voter models on ARKPM with its lineup layer",
+   "kind": "failed",
+   "was": "Dec 23 2026 (scripts/research/flagship_dec23/arkpm_layer.py): pARKPM player RMSE 1.3488 to 1.4381 (t 19.19), team net R2 0.6928 to 0.6942 (P(better) 0.675); held-out log P(winner) MVP -0.53 to -0.525 (t 0.19), DPOY -1.92 to -1.885 (t 0.68). All three read ARKPM before the layer",
+   "trigger": "2026-27 finished and its awards announced",
+   "gate": "the house gate for pARKPM, paired t >= 2 on held-out log P(winner) for the awards",
+   "run_hint": "python3 scripts/research/flagship_dec23/arkpm_layer.py",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "how": "hand",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1
   }
  ]
 }

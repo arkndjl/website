@@ -523,8 +523,15 @@
   now fit on `pg90`, the number it is served). A projection refit needs the public dump's `player_valuations.csv.gz` and `--snaps`.
 - Failed: NHL contracts and on / off split in pWAR, NBA salary and closing-line player states in pARKPM, the soccer on-pitch split
   (retests `nhl_pwar_deals`, `nhl_pwar_onoff_split`, `nba_pxpm_salary`, `nba_pxpm_closing_states`, `soccer_p90_onpitch_split`).
-- NBA ARKPM's own lineup layer (`nba_credit.py`): next-season team R2 .677 to .688, 9 of 9 pairs, but the within-team read (t -2.60)
-  missed Holm over the seven, so it is not on the board (retest `arkpm_within_season_layer`).
+- NBA ARKPM's own lineup layer is on the board on Noah's call (Dec 23): next-season team R2 .677 to .688, 9 of 9 pairs, though the
+  within-team read (t -2.60) missed Holm over the seven; retest `arkpm_within_season_layer` reads 2026-27 and takes it off if it fails.
+  `scripts/nba_credit.py` -> data/nba_credit.json: a ridge on that season's stints alone (penalty 5,000, prior = ARKPM's sides), team
+  mean out, x .5, seasons 2013-14 on; nba-xpm.yml refits it daily before `nba_within.py`, `--test` in the build gate. On a row `tw` =
+  the layer, `t0` = O / D / net ARKPM before it; `layer()`, `nolayer()`, `nolayer_vorx()` in nba_xpm.py. VORA and every board read the
+  layered number, payroll surplus too (t -3.26 to -3.59).
+- What reads `t0`, each after its own gate (`arkpm_layer.py`, `arkpm_layer_prereg.md` first): pARKPM's defensive side (`dboard()`, player t
+  19.2), the MVP and DPOY voter models (`before()` in awards_nba.py, t .19 and .68), OVR's research rows, and both stint ridges. The awards
+  pages show the layered VORA and D-ARKPM (`svorx`, `sdxpm`). A new model that takes ARKPM tests both (retest `arkpm_layer_readers`).
 
 ## CBB game model: served on the inputs it was fit on (Dec 9)
 

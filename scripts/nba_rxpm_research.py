@@ -8,6 +8,8 @@ Describe (same-season team net R2) goes to ~1 by construction, as it does for BP
 checks decide: next-season team net R2 (scripts/nba_xpm_predictive_research.py test, nine pairs) must not fall, and
 next-season player ARKPM r (250+ MP, weighted) must not fall by more than .01. The BPM/DPM blend weight was also scanned
 on next-season player BPM and DPM (avg r): .4-.5 BPM best, so the 50/50 blend stays.
+rARKPM here is ARKPM before the lineup layer of Dec 23 2026 (scripts/nba_credit.py), and 'ARKPM (lineup layer)' is the
+number the board shows.
 -> data/nba_rxpm_research.json"""
 import json, os, sys
 import numpy as np
@@ -16,6 +18,7 @@ import nba_pxpm_research as R
 
 
 def field(n, k):
+    if k == 't0': return {pid: p['t0'][2] if p.get('t0') else p['txpm'] for pid, p in R.S[n]['p'].items() if p.get('txpm') is not None}
     return {pid: p[k] for pid, p in R.S[n]['p'].items() if p.get(k) is not None}
 
 
@@ -41,7 +44,7 @@ def blend(n, c):
 
 
 def main():
-    M = {'rARKPM (team-adjusted)': 'txpm', 'ARKPM box blend': 'xpm', 'BPM': 'bpm', 'DPM': 'dpm'}
+    M = {'rARKPM (team-adjusted)': 't0', 'ARKPM (lineup layer)': 'txpm', 'ARKPM box blend': 'xpm', 'BPM': 'bpm', 'DPM': 'dpm'}
     res = {'metrics': {}}
     Q = {}
     for m, k in M.items():

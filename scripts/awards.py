@@ -436,6 +436,7 @@ def settle(race, won, sport):
 
 def nba(fit, rng):
     import awards_nba as A
+    import nba_xpm as NX
     import season as SEAS
     t = dt.date.today()
     S = SEAS.covered('nba', 'season', t) or (t.year + 1 if t.month >= 10 else t.year)   # the NBA calendar's season
@@ -465,9 +466,12 @@ def nba(fit, rng):
         q = pg0.get(pid, {})
         # pARKPM's defensive side is on the board's D-ARKPM (Nov 30 2026), which carries the team adjustment the draw adds back
         # as 'tad': taken off here so the rest of the season is not adjusted twice
-        tad_ = lambda r: r.get('tdxpm', r['dxpm']) - r['dxpm']
+        # ta / tad: that adjustment before ARKPM's lineup layer, which pARKPM and the voter models read; tw is the layer (Dec 23
+        # 2026), added only to the ARKPM and VORA the page shows
+        b4 = lambda r, i, k: r[k] if NX.nolayer(r)[i] is None else NX.nolayer(r)[i]
+        tad_ = lambda r: b4(r, 1, 'dxpm') - r['dxpm']
         cands.append({'id': pid, 'n': r['n'], 'tm': tm, 'ph': r.get('ph'), 'g': p['games'], 'tg': g, 'mp': r['mp'],
-                      'xpm': r['xpm'], 'dxpm': r['dxpm'], 'ta': r.get('txpm', r['xpm']) - r['xpm'], 'tad': r.get('tdxpm', r['dxpm']) - r['dxpm'],
+                      'xpm': r['xpm'], 'dxpm': r['dxpm'], 'ta': b4(r, 2, 'xpm') - r['xpm'], 'tad': tad_(r), 'tw': r.get('tw') or (0.0, 0.0),
                       'pre_rvorx': (X0.get(pid) or {}).get('vorx') or 0.0, 'sx': r.get('sxpm', r['xpm'] + tad_(r)) - tad_(r), 'sdx': r.get('sdxpm', r['dxpm'] + tad_(r)) - tad_(r),   # games left at pARKPM (Nov 27 2026: rest-of-season rate RMSE 1.457 -> 1.397, t 7.6, 8/8 vs the Nov 4 shrink)
                       'ppg': p['pts_per_g'], 'ppg0': q.get('pts_per_g'), 'rpg': p['trb_per_g'], 'rpg0': q.get('trb_per_g'),
                       'apg': p['ast_per_g'], 'apg0': q.get('ast_per_g'), 'st': p['stl_per_g'] + p['blk_per_g'],
@@ -493,7 +497,7 @@ def nba_coy_teams(S, teams):
              'ou': ou[t] / 82 if t in ou else st0.get(t, {}).get('wp', .5)} for t in teams]
 
 
-SHOWN = {'vorx': 'rvorx', 'dxpm': 'rdxpm', 'd_vorx': 'rd_vorx'}   # conviction + shown stats: the team-adjusted ARKPM the site shows
+SHOWN = {k: v for v, ks in (('svorx', ('vorx', 'rvorx')), ('sdxpm', ('dxpm', 'rdxpm')), ('sd_vorx', ('d_vorx',))) for k in ks}   # conviction + shown stats: ARKPM and VORA as the site shows them
 
 
 def nba_races(fit, rng, cands, teams, conf, G=82, min_g=65, sims=SIMS, coy=()):
@@ -537,9 +541,9 @@ def nba_races(fit, rng, cands, teams, conf, G=82, min_g=65, sims=SIMS, coy=()):
         # rxpm / rdxpm / rvorx: the team-adjusted ARKPM (the to-date team adjustment carried over the rest) the site shows;
         # MVP and DPOY are fit on them, the other races on the box blend (xpm / dxpm / vorx)
         rx, rdx = xpm + c.get('ta', 0.0), dx + c.get('tad', 0.0)
-        rv = .030 * (rx + 1.4) * mp / 48
+        rv = .030 * (rx + 1.4) * mp / 48; tw = c.get('tw', (0.0, 0.0)); sv = .030 * (rx + tw[0] + tw[1] + 1.4) * mp / 48
         return {'apg': ap, 'prev_allnba': prev.get('allnba', {}).get(c['id'], 0), 'rxpm': rx, 'rdxpm': rdx, 'rvorx': rv,
-                'rd_vorx': rv - c.get('pre_rvorx', c.get('pre_vorx', 0)),
+                'svorx': sv, 'sdxpm': rdx + tw[1], 'sd_vorx': sv - c.get('pre_rvorx', c.get('pre_vorx', 0)),   # as the board shows them
                 'vorx': .030 * (xpm + 1.4) * mp / 48, 'xpm': xpm, 'dxpm': dx, 'ppg': ppg, 'rpg': rp, 'stocks': st,
                 'mpg': mp / max(gf, 1), 'big': 1.0 if c['pos'] in ('C', 'PF') else 0.0, 'wp': td[c['tm']],
                 'seed1': 1.0 if c['tm'] in td['_seed1'] else 0.0, 'gfrac': gf / G,
@@ -549,9 +553,9 @@ def nba_races(fit, rng, cands, teams, conf, G=82, min_g=65, sims=SIMS, coy=()):
                 'd_mpg': mp / max(gf, 1) - c.get('mpg0', 0)}
 
     for aw, pool_f, elig, show in (
-            ('mvp', lambda c: c['mpg'] >= 20, True, [('rvorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('wp', 'W%', 'pct'), ('gfrac', 'G', 'g82')]),
-            ('dpoy', lambda c: c['mpg'] >= 20, True, [('rdxpm', 'D-ARKPM', '%+.1f'), ('stocks', 'STL+BLK', '%.1f'), ('rpg', 'RPG', '%.1f'), ('wp', 'W%', 'pct')]),
-            ('roy', lambda c: c['rookie'] and c['mpg'] >= 10, False, [('rvorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('mpg', 'MPG', '%.1f'), ('wp', 'W%', 'pct')])):
+            ('mvp', lambda c: c['mpg'] >= 20, True, [('svorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('wp', 'W%', 'pct'), ('gfrac', 'G', 'g82')]),
+            ('dpoy', lambda c: c['mpg'] >= 20, True, [('sdxpm', 'D-ARKPM', '%+.1f'), ('stocks', 'STL+BLK', '%.1f'), ('rpg', 'RPG', '%.1f'), ('wp', 'W%', 'pct')]),
+            ('roy', lambda c: c['rookie'] and c['mpg'] >= 10, False, [('svorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('mpg', 'MPG', '%.1f'), ('wp', 'W%', 'pct')])):
         spec = fit.get(aw)
         if not spec or not spec['test'].get('pass'): continue
         pool = [c for c in cands if pool_f(c)]
@@ -568,7 +572,7 @@ def nba_races(fit, rng, cands, teams, conf, G=82, min_g=65, sims=SIMS, coy=()):
     if spec and spec['test'].get('pass'):
         dr = lambda c, td, rng: draw(c, td, rng, True)
         dr.teams = teams_draw
-        show = [('rvorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('wp', 'W%', 'pct'), ('gfrac', 'G', 'g82')]
+        show = [('svorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('wp', 'W%', 'pct'), ('gfrac', 'G', 'g82')]
         lead('allnba', [c for c in cands if c['mpg'] >= 20], dr, SHOWN.get(spec['null'][0], spec['null'][0]), show, rng, k=spec.get('k', 15))
         pool = prune([c for c in cands if c['mpg'] >= 20], spec, dr, rng, keep=60)
         dm = lambda c, td, rng: draw(c, td, rng, False)
@@ -577,14 +581,14 @@ def nba_races(fit, rng, cands, teams, conf, G=82, min_g=65, sims=SIMS, coy=()):
     # Nov 23 2026: Sixth Man (bench: started under half his games, bbref's rule), Most Improved (VORA gain on last
     # season's published VORA), All-Defensive and All-Rookie (10 named), Coach of the Year (a team's coach)
     for aw, pool_f, elig, metric, show in (
-            ('smoy', lambda c: c['gs'] < c['g'] / 2 and c['mpg'] >= 12, False, 'rvorx',
-             [('rvorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('mpg', 'MPG', '%.1f'), ('wp', 'W%', 'pct')]),
-            ('mip', lambda c: c['has_pre'] and c['mpg'] >= 20, False, 'rd_vorx',
-             [('rd_vorx', '+VORA', '%+.1f'), ('rvorx', 'VORA', '%.1f'), ('d_ppg', '+PPG', '%+.1f'), ('ppg', 'PPG', '%.1f')]),
-            ('alldef', lambda c: c['mpg'] >= 20, True, 'rdxpm',
-             [('rdxpm', 'D-ARKPM', '%+.1f'), ('stocks', 'STL+BLK', '%.1f'), ('rpg', 'RPG', '%.1f'), ('gfrac', 'G', 'g82')]),
-            ('allrookie', lambda c: c['rookie'] and c['mpg'] >= 10, False, 'rvorx',
-             [('rvorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('mpg', 'MPG', '%.1f'), ('wp', 'W%', 'pct')])):
+            ('smoy', lambda c: c['gs'] < c['g'] / 2 and c['mpg'] >= 12, False, 'svorx',
+             [('svorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('mpg', 'MPG', '%.1f'), ('wp', 'W%', 'pct')]),
+            ('mip', lambda c: c['has_pre'] and c['mpg'] >= 20, False, 'sd_vorx',
+             [('sd_vorx', '+VORA', '%+.1f'), ('svorx', 'VORA', '%.1f'), ('d_ppg', '+PPG', '%+.1f'), ('ppg', 'PPG', '%.1f')]),
+            ('alldef', lambda c: c['mpg'] >= 20, True, 'sdxpm',
+             [('sdxpm', 'D-ARKPM', '%+.1f'), ('stocks', 'STL+BLK', '%.1f'), ('rpg', 'RPG', '%.1f'), ('gfrac', 'G', 'g82')]),
+            ('allrookie', lambda c: c['rookie'] and c['mpg'] >= 10, False, 'svorx',
+             [('svorx', 'VORA', '%.1f'), ('ppg', 'PPG', '%.1f'), ('mpg', 'MPG', '%.1f'), ('wp', 'W%', 'pct')])):
         spec = fit.get(aw)
         if not spec or not spec['test'].get('pass'): continue
         pool = [c for c in cands if pool_f(c)]
@@ -1521,7 +1525,7 @@ NULL_LABEL = {'svar': 'ARKSVAR', 'vorx': 'VORA', 'dxpm': 'D-ARKPM', 'war': 'WAR'
               'td': 'TDs', 'sacks': 'sacks', 'dint': 'INTs', 'pass_y': 'pass yards', 'ptd': 'pass TDs', 'gross': 'gross average',
               'rush_y': 'rush yards', 'rtd': 'rush TDs', 'rec_y': 'receiving yards', 'ctd': 'receiving TDs', 'tackles': 'tackles',
               'fgm': 'FGs', 'fgpct': 'FG%', 'pd': 'PDs', 'gar': 'GAR', 'pts': 'points', 'g': 'goals', 'gd': 'defensive goals (WAR)'}
-NULL_LABEL.update({'d_vorx': 'VORA gain', 'dbpm': 'DBPM', 'rvorx': 'VORA', 'rdxpm': 'D-ARKPM', 'rd_vorx': 'VORA gain', 'xpm': 'ARKPM'})     # NBA / CBB races added Nov 23 2026
+NULL_LABEL.update({'d_vorx': 'VORA gain', 'dbpm': 'DBPM', 'rvorx': 'VORA', 'rdxpm': 'D-ARKPM', 'rd_vorx': 'VORA gain', 'svorx': 'VORA', 'sdxpm': 'D-ARKPM', 'sd_vorx': 'VORA gain', 'xpm': 'ARKPM'})     # NBA / CBB races added Nov 23 2026
 POLY[('cbb', 'naismith')] = POLY[('cbb', 'wooden')]              # the market is on the Naismith
 BUILD = {'nba': nba, 'nhl': nhl, 'cbb': cbb, 'cfb': cfb, 'nfl': nfl, 'soccer': soccer}
 

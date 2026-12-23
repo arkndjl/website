@@ -73,7 +73,8 @@ def nba():
     rows = []
     for d in S:
         q = 1000 * d['games'] / 82
-        rows += [dict(p, lab=d['label']) for p in d['players'] if (p.get('mp') or 0) >= q]
+        rows += [dict(p, lab=d['label'], xpm=p.get('txpm', p.get('xpm')))   # as the board shows it
+                 for p in d['players'] if (p.get('mp') or 0) >= q]
     yrs = span(S[0]['label'], S[-1]['label'])
     top = lambda k: [[p['n'], p['lab'], p['tm'], p[k]] for p in best(rows, k)]
     last = [p for p in S[-1]['players'] if (p.get('mp') or 0) >= 1000 * S[-1]['games'] / 82]
@@ -86,7 +87,7 @@ def nba():
         'stands': 'ARK Plus-Minus (formerly XPM) · NBA',
         'what': 'The points a player adds per 100 possessions over an average player, as played.',
         'use': 'It is the headline number on every NBA board, and it feeds VORA, the game models, and the CBB FV target.',
-        'f': ['ARKPM = .5 DPM + .5 BPM + team adjustment', 'O-ARKPM, D-ARKPM: same blend each side', 'defense adds .4 × z(minutes a game)'],
+        'f': ['ARKPM = .5 DPM + .5 BPM + team adjustment + lineups', 'O-ARKPM, D-ARKPM: same blend each side', 'defense adds .4 × z(minutes a game)'],
         'parts': [['DARKO DPM (databallr)', .5], ['Basketball-Reference BPM', .5]],
         # against xpmhoops.com's XPM and the published metrics on the same players (scripts/research/xpmhoops_dec18/test.py:
         # their file lists 1,000+ possessions, so everyone else takes one value for every metric)
@@ -96,7 +97,7 @@ def nba():
                             'n': f"same players · ahead of xpmhoops in {len(P['pairs']) - P['team']['net']['our XPM']['pairsTheirsBetter']}, "
                                  f"LEBRON in {P['xpmVsLebron']['pairsBetter']} of {len(P['pairs'])} season pairs"})(J('data/xpmhoops_research.json')),
         'viz': {'kind': 'dist', 't': f"qualified players {S[-1]['label']}", 'unit': '',
-                'bins': hist([p['xpm'] for p in last], -6, 10, 1), 'mark': 0, 'marks': [[REP, 'repl'], [0, 'avg']]},
+                'bins': hist([p.get('txpm', p['xpm']) for p in last], -6, 10, 1), 'mark': 0, 'marks': [[REP, 'repl'], [0, 'avg']]},
         'top': {'t': f'best qualified season per player · {yrs}', 'rows': top('xpm'), 'dec': 1, 'sign': True},
         'foot': 'qualified = 1,000 MP a 82 games · BPM only where no DPM row',
     }

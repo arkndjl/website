@@ -96,6 +96,13 @@ def per_game(season, fresh=False):
     return out
 
 
+def before(r):
+    """(D-ARKPM, ARKPM, VORA) before ARKPM's lineup layer"""
+    import nba_xpm as X
+    _, d, x = X.nolayer(r)
+    return (r.get('dxpm', 0) if d is None else d) or 0, (r.get('xpm', 0) if x is None else x) or 0, X.nolayer_vorx(r) or 0
+
+
 def xpm(season):
     p = os.path.join(ARKPM, f'{season}.json')
     return {r['id']: r for r in json.load(open(p))['players']} if os.path.exists(p) else {}
@@ -136,7 +143,9 @@ def seasons_data():
                    'gs': p.get('games_started', 0), 'age': r.get('age') or 0, 'sxpm': r.get('sx0', r.get('xpm', 0)) or 0,
                    'vorx': r.get('vorx0', r.get('vorx', 0)) or 0, 'xpm': r.get('xpm', 0) or 0, 'dxpm': r.get('dxpm', 0) or 0,
                    # team-adjusted ARKPM / VORA (Nov 24 2026: MVP and DPOY pass on them held out; the other races stay on the box blend)
-                   'rvorx': r.get('vorx', 0) or 0, 'rxpm': r.get('txpm', r.get('xpm', 0)) or 0, 'rdxpm': r.get('tdxpm', r.get('dxpm', 0)) or 0,
+                   # before ARKPM's lineup layer (Dec 23 2026): on the layered number both models tied (MVP t .19, DPOY t .68,
+                   # scripts/research/flagship_dec23/arkpm_layer.py), so they stay on the number they were fit on
+                   'rvorx': before(r)[2], 'rxpm': before(r)[1], 'rdxpm': before(r)[0],
                    'ppg': p['pts_per_g'], 'rpg': p['trb_per_g'], 'apg': p['ast_per_g'],
                    'stocks': p['stl_per_g'] + p['blk_per_g'], 'mpg': p['mp_per_g'],
                    'big': 1.0 if r.get('pos', '') in ('C', 'PF') else 0.0,
