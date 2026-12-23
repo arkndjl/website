@@ -527,6 +527,10 @@ def prepare():
     cuts = {(s, c): snaps[(s, c)]['date'] for s in SEASONS for c in ('feb1', 'mar1', 'sel') if (s, c) in snaps}
     mds = fill_mdis(rows, F['feats'], {g['id']: g for g in games}, cuts)
     co = coefs(rows, F['feats'], margin)
+    rows_r = [(r[0], r[1], dict(r[2]), *r[3:]) for r in rows]             # the rating's own weights and gap (cbb_games.rank_fit)
+    rf = [f for f in F['feats'] if f != 'bpi']
+    mds = fill_mdis(rows_r, rf, {g['id']: g for g in games}, cuts)
+    cr = coefs(rows_r, rf, margin)
     gm = gm_snaps(games, cuts, d1s) if 'gm' in F['feats'] else {}
     if 'gc' in F['feats']:
         import control_ratings as CR
@@ -564,11 +568,11 @@ def prepare():
         for c in ('feb1', 'mar1', 'sel'):
             sn = snaps[(s, c)]
             teams = [t for t in sorted(d1s[s]) if t in sn['net']]
-            rating = team_rating(sn['net'], sn['T'], sn['tau'], sn['elo'], gm.get((s, c)), teams, co[s], md=mds.get((s, c)), gc=gcs.get((s, c)))
+            rating = team_rating(sn['net'], sn['T'], sn['tau'], sn['elo'], gm.get((s, c)), teams, cr[s], md=mds.get((s, c)), gc=gcs.get((s, c)))
             rank = {t: i + 1 for i, t in enumerate(sorted(teams, key=lambda t: -rating[t]))}
             ts = set(teams)
             d1g = [g for g in gs if g['home'] in ts and g['away'] in ts]
-            SS = Season(teams, conf, rating, rank, None, F['sd'], co[s], elig)
+            SS = Season(teams, conf, rating, rank, None, F['sd'], cr[s], elig)
             played = [g for g in d1g if C.et_date(g['date']) < sn['date']]
             left = [g for g in d1g if C.et_date(g['date']) >= sn['date'] and not g['ct']]
             nreg = defaultdict(int); nleft = defaultdict(int)

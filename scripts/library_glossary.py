@@ -1150,6 +1150,7 @@ sections.append({'id': 'players', 'title': 'Player odds and projections', 'entri
 
 # ---------------------------------------------------------------- team ratings
 _LW = ld('data/nfl_last_week.json')
+_CRK = ld('data/college_rank_research.json')['cbb']['heldLined']
 sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
     E('ARK Ranking', 'Each sport\'s power ranking, which is the game model\'s neutral-site rating put in order.',
       ['It is the same number the game model uses, so the picks already read it. It splits into parts (Elo, efficiency, talent ...).',
@@ -1171,7 +1172,8 @@ sections.append({'id': 'teams', 'title': 'Team ratings', 'entries': [
       ['The fitted terms are adjusted efficiency × possessions, Elo, home, game control, conference home game, injuries,',
        'home × attendance, ESPN BPI, form and the preseason injury report. The preseason prior comes from returning minutes, transfers and top-5 FV.',
        '50% of three-point luck is taken out.',
-       'Market disagreement is each team\'s running gap between its earlier closes and the model (.2 a game, 0 at the start of the season), for spreads and totals. On lined games 2021-26, margin MAE goes from 9.057 to 9.009 (the close is 8.986) and totals from 13.401 to 13.366.'],
+       'Market disagreement is each team\'s running gap between its earlier closes and the model (.2 a game, 0 at the start of the season), for spreads and totals. On lined games 2021-26, margin MAE goes from 9.057 to 9.009 (the close is 8.986) and totals from 13.401 to 13.366.',
+       f"The ARK Ranking has weights of its own, since a team by itself has no ESPN forecast to read. In {_CRK['n']:,} held-out games its win log loss went from {_CRK['llBase']:.4f} to {_CRK['ll']:.4f} (t = {_CRK['tLl']:.2f}), and its margin MAE from {_CRK['base']:.3f} to {_CRK['mae']:.3f} (t = {_CRK['t']:.2f}, short of the -2 the test asked for)."],
       'CBB ARK Ranking, games, season odds, tournament odds', ['CBB']),
     E('NBA rating', 'Expected margin against an average team on a neutral floor, with the current roster and today\'s injury report.',
       ['The fitted terms are Elo, net rating, market rating, market player value, home, lineup value (ARKPM × minutes × chance to play), playoff Elo and rest.',

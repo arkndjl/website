@@ -10,9 +10,8 @@
 //   Efficiency   opponent-adjusted EPA per play, offense minus defense (garbage time out)
 //   Talent       roster talent (the board's FV starters live, the 247 composite in the backtest)
 //   Special teams, situational   field goals, punts, kickoffs; the situational stats the model kept (success rate...)
-//   Staff        head coach and coordinator scores (scripts/cfb_teams.mjs staffModels), tested here on what the
-//                model missed this season, holding today's Elo and talent fixed (the scores are built on them);
-//                they enter only with a positive weight at t >= 2
+// No coach term (Dec 23 2026): one fit on this season's misses sat here, and it could not be tested on games it had not
+// seen because no dated coach scores exist (retest cfb_rank_staff_term, scripts/research/college_rank_dec23).
 // The evidence: each input alone and the model without it, scored out of sample (weights fit on last season,
 // scored on this one), and how often our ranking, the AP and the Coaches Poll picked the winner when they ranked
 // the two teams differently (CFBD's weekly polls: the latest poll out before kickoff).
@@ -42,51 +41,6 @@ function ols(X, y, ridge = 1) {
   return b.map((v, i) => v / A[i][i]);
 }
 const CAP = 45;
-// first coefficient of a least-squares fit (no intercept) and its t
-function coef(X, y) {
-  const k = X[0].length, A = Array.from({ length: k }, () => Array(k + 1).fill(0));
-  X.forEach((x, n) => { for (let i = 0; i < k; i++) { A[i][k] += x[i] * y[n]; for (let j = 0; j < k; j++) A[i][j] += x[i] * x[j]; } });
-  if (!A[0][0]) return null;
-  for (let i = 1; i < k; i++) A[i][i] += 1e-6;   // a control with no spread drops out
-  // (X'X)^-1 by Gauss-Jordan on [X'X | I], then b = (X'X)^-1 X'y
-  const M = A.map((r, i) => [...r.slice(0, k), ...Array.from({ length: k }, (_, j) => +(i === j))]);
-  for (let i = 0; i < k; i++) {
-    let p = i; for (let r = i + 1; r < k; r++) if (Math.abs(M[r][i]) > Math.abs(M[p][i])) p = r;
-    [M[i], M[p]] = [M[p], M[i]];
-    if (!M[i][i]) return null;
-    const f0 = M[i][i]; for (let c = 0; c < 2 * k; c++) M[i][c] /= f0;
-    for (let r = 0; r < k; r++) if (r !== i) { const f = M[r][i]; for (let c = 0; c < 2 * k; c++) M[r][c] -= f * M[i][c]; }
-  }
-  const inv = M.map(r => r.slice(k)), xy = A.map(r => r[k]), b = inv.map(r => dot(r, xy));
-  const e = X.map((x, n) => y[n] - dot(b, x)), s2 = e.reduce((a, v) => a + v * v, 0) / Math.max(1, X.length - k);
-  return { b: b[0], t: b[0] / Math.sqrt(s2 * inv[0][0]) };
-}   // blowouts capped, as in the game model
-
-// the rating inputs, by group; everything else in the model (home field, rest, travel, FCS) is game context
-const GROUPS = [
-  { key: 'elo', name: 'Elo', feats: ['elo'] },
-  { key: 'eff', name: 'Efficiency (EPA/play)', feats: ['net'] },
-  { key: 'talent', name: 'Roster talent', feats: ['talent', 'talentLate'] },
-  { key: 'st', name: 'Special teams', feats: ['st'] },
-  { key: 'results', name: 'Record and margin (unadjusted)', feats: ['wpct', 'mov'] },   // only if the model kept them
-  { key: 'conf', name: 'Conference tier (Power 4 vs Group of 5)', feats: ['p4'] },     // the same
-  { key: 'ctl', name: 'Game control (long memory)', feats: ['gc'] },
-  { key: 'situ', name: 'Situational', feats: null },   // the model's other kept extras (report.extra)
-];
-const RESULTS = ['wpct', 'mov'], OWN = [...RESULTS, 'p4', 'gc'];   // extras with a group of their own
-const CONTEXT = ['home', 'rest', 'tz', 'dist', 'alt', 'fcs'];
-
-// fit on one set of walk-forward predictions, score another: log loss on the winner, winner picked, margin MAE
-function fitScore(fit, on, cols) {
-  const X = p => cols.map(i => p.x[i]);
-  const b = ols(fit.map(X), fit.map(p => Math.max(-CAP, Math.min(CAP, p.r.m))));
-  const sig = sd(fit.map(p => p.r.m - dot(b, X(p))));
-  const per = on.map(p => {
-    const m = dot(b, X(p)), ph = Math.min(1 - 1e-9, Math.max(1e-9, phi(m / sig))), y = p.r.m > 0 ? 1 : p.r.m < 0 ? 0 : 0.5;
-    return { ll: -(y * Math.log(ph) + (1 - y) * Math.log(1 - ph)), hit: y === 0.5 ? 0.5 : (m > 0) === (y === 1) ? 1 : 0, ae: Math.abs(p.r.m - m) };
-  });
-  return { b, sig, per, logLoss: mean(per.map(x => x.ll)), acc: mean(per.map(x => x.hit)), mae: mean(per.map(x => x.ae)) };
-}
 const paired = (a, b) => { const d = a.map((x, i) => x.ll - b[i].ll), se = sd(d) / Math.sqrt(d.length); return { d: mean(d), t: mean(d) / se }; };
 
 // polls by season and week from CFBD's rankings endpoint: { [S]: [{ week, polls: { ap: {tid: rank}, coaches: {...} } }] }
@@ -143,10 +97,10 @@ export function corePoll(doc) {
       abbr: null, logo: null, rec: x.record?.summary || null, pts: x.points ?? null, fpv: x.firstPlaceVotes || null })) };
 }
 
-// model: runModel's result; teamList and coaches: scripts/cfb_teams.mjs; talentZ: the model's live talent input;
+// model: runModel's result; teamList: scripts/cfb_teams.mjs; talentZ: the model's live talent input;
 // late: the coming week is week 5 or later (the talentLate term applies); polls: readPolls(); hist: CFBD rankings by
 // season; resolve: school name -> team id; prev: last run's data/cfb_rank.json; week: weeks played
-export function teamRankings({ model, teamList, coaches, talentZ = {}, late = false, polls = {}, hist = {}, resolve, prev = null, week = 0, inj = null }) {
+export function teamRankings({ model, teamList, talentZ = {}, late = false, polls = {}, hist = {}, resolve, prev = null, week = 0, inj = null }) {
   const rep = model.report, FEATS = Object.keys(rep.beta), col = f => FEATS.indexOf(f);
   const groups = GROUPS.map(g => ({ ...g, cols: (g.feats || (rep.extra || []).filter(k => !OWN.includes(k))).map(col).filter(i => i >= 0) })).filter(g => g.cols.length);
   const ctx = CONTEXT.map(col).filter(i => i >= 0), rateCols = groups.flatMap(g => g.cols), all = [...ctx, ...rateCols];
@@ -173,38 +127,7 @@ export function teamRankings({ model, teamList, coaches, talentZ = {}, late = fa
     });
   }
 
-  // 2. staff: does a coach's score explain what the model missed this season? The scores are built on this season's
-  // results (a head coach's is mostly his team's Elo now and its Elo against its talent), and today's Elo already
-  // contains the games being tested, so the naive fit is circular. The test that counts holds today's Elo and talent
-  // fixed: what's left of a coach's score is what he adds beyond them. It enters at t >= 2 with a positive sign and
-  // leaves below t 1.5.
-  const hcZ = {}, coZ = {};
-  for (const c of coaches || []) {
-    if (c.score == null) continue;
-    if (c.role === 'HC') hcZ[c.tid] = (c.score - 100) / 10; else (coZ[c.tid] ||= []).push((c.score - 100) / 10);
-  }
-  for (const t of Object.keys(coZ)) coZ[t] = mean(coZ[t]);
-  const staffIn = {};
-  ev.staff = [];
-  if (full && test.length > 50) {
-    const res = test.map(p => p.r.m - dot(full.b, all.map(j => p.x[j])));
-    const eloNow = t => ((model.elo?.[t] ?? 1500) - 1500) / 25, d = (f, p) => f(p.r.h) - f(p.r.a);
-    for (const [key, name, Z] of [['hc', 'Head coach score', hcZ], ['coord', 'Coordinator scores', coZ]]) {
-      const z = t => Z[t] ?? 0;
-      const naive = coef(test.map(p => [d(z, p)]), res);
-      const ctl = coef(test.map(p => [d(z, p), d(eloNow, p), d(t => talentZ[t] ?? 0, p)]), res);
-      if (!naive) continue;
-      // hysteresis: a term already in keeps its place down to t 1.5, so a t that sits near 2 doesn't switch the
-      // term on and off between runs (coordinators went 2.07 -> 1.97 on Nov 1, 2026 and moved teams up to 2 points
-      // with no game played)
-      const was = (prev?.staffUsed || []).includes(key);
-      const used = !!ctl && ctl.b > 0 && ctl.t >= (was ? 1.5 : 2);
-      if (used) staffIn[key] = { b: ctl.b, Z };
-      ev.staff.push({ key, name, naive: { ptsPerSd: r2(naive.b), t: r2(naive.t) }, ptsPerSd: ctl ? r2(ctl.b) : null, t: ctl ? r2(ctl.t) : null, n: res.length, used });
-    }
-  }
-
-  // 3. head-to-head with the polls, both seasons; ours uses the weights fit on last season (out of sample this one)
+  // 2. head-to-head with the polls, both seasons; ours uses the weights fit on last season (out of sample this one)
   if (full) {
     const bTr = full.b, rateOf = p => all.reduce((a, j, k) => a + (rateCols.includes(j) ? bTr[k] * p.x[j] : 0), 0);
     const eloOf = p => p.x[col('elo')];
@@ -223,7 +146,7 @@ export function teamRankings({ model, teamList, coaches, talentZ = {}, late = fa
     }
   }
 
-  // 4. the live ranking: the model's rating split into its inputs, plus any staff term that passed
+  // 3. the live ranking: the model's rating split into its inputs
   const B = rep.beta, E = model.eff?.ppa || { O: {}, D: {} };
   // the game model prices a game on the stacked margin (scripts/cfb_model.mjs fpiStack, MDIS): a x its own margin + b x the
   // ESPN FPI gap + the market-disagreement gap. The ranking is that same neutral-field number (Dec 9 2026 audit: it ranked
@@ -251,13 +174,11 @@ export function teamRankings({ model, teamList, coaches, talentZ = {}, late = fa
     for (const k of Object.keys(parts)) parts[k] *= a;
     if (stk) parts.fpi = fpi;
     if (md) parts.mkt = mkt;
-    let staff = 0; for (const s of Object.values(staffIn)) staff += s.b * (s.Z[id] ?? 0);
-    parts.staff = staff;
     // current injuries (scripts/cfb_teams.mjs gamesModel: the game model's charge for this week's report, recent
     // season-ending ones included); full = the score at full strength
     if (inj) parts.inj = inj[id] ?? 0;
     return { tid: id, team: t.team, abbr: t.abbr, logo: t.logo, color: t.color, conf: t.conf, rec: t.rec ? `${t.rec.w}-${t.rec.l}` : null,
-      raw: rating + staff + (parts.inj ?? 0), score: r1(rating + staff + (parts.inj ?? 0)), full: r1(rating + staff), rating: r1(rating), parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, r1(v)])),
+      raw: rating + (parts.inj ?? 0), score: r1(rating + (parts.inj ?? 0)), full: r1(rating), rating: r1(rating), parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, r1(v)])),
       elo: t.elo ?? null, talentRk: t.talentRk ?? null, hc: t.hc || null };
   }).filter(Boolean).sort((x, y) => y.raw - x.raw);   // unrounded: a tie at one decimal goes to the better rating, not the list order
   rows.forEach((r, i) => { r.rk = i + 1; delete r.raw; });
@@ -281,7 +202,7 @@ export function teamRankings({ model, teamList, coaches, talentZ = {}, late = fa
   for (const p of Object.values(polls)) for (const r of p.ranks) { r.ours = ours[r.tid] ?? null; const t = rows.find(x => x.tid === r.tid); if (t) { r.logo = t.logo; r.team = t.team; } }
 
   const history = { ...(prev?.history || {}), [week]: ours };   // every week's final ranking, kept
-  return { week, prevRk, prevFrom, history, rk: ours, polls, teams: rows, staffUsed: Object.keys(staffIn), resultsUsed: RESULTS.filter(k => k in B), confUsed: 'p4' in B, ctlUsed: 'gc' in B, injUsed: !!inj, talentUsed: 'talent' in B,
+  return { week, prevRk, prevFrom, history, rk: ours, polls, teams: rows, resultsUsed: RESULTS.filter(k => k in B), confUsed: 'p4' in B, ctlUsed: 'gc' in B, injUsed: !!inj, talentUsed: 'talent' in B,
     fpiUsed: !!stk, mktUsed: !!md, stack: stk ? { model: r3(stk.a), fpi: r3(stk.b), asof: stk.asof } : null, evidence: ev };
 }
 

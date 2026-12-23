@@ -1292,5 +1292,30 @@
    "refit": 9.0263,
    "t": -3.29
   }
+ },
+ "rank": {
+  "coef": {
+   "eff": 0.9779,
+   "elo": -0.0771,
+   "home": 4.5791,
+   "gc": 4.5848,
+   "inj": 0.4638,
+   "confh": -1.5873,
+   "hatt": 0.2813,
+   "pinj": 0.5281,
+   "mdis": 0.6767
+  },
+  "coef0": {
+   "eff": 0.9577,
+   "elo": -0.0676,
+   "home": 4.9171,
+   "gc": 3.9832,
+   "inj": 0.4807,
+   "confh": -1.9325,
+   "hatt": 0.2008,
+   "pinj": 0.4728
+  },
+  "date": "2026-12-23",
+  "from": "scripts/research/college_rank_dec23/cbb.py; inj and pinj stay at the game model's weights until the full refit (no Barttorvik game logs)"
  }
 }

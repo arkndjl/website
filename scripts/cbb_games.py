@@ -1102,6 +1102,7 @@ class Walk:
         self.mkt, self.tm = defaultdict(float), defaultdict(float)
         self.gapf = GAPF if gapf is None else gapf                # margin's market gap: the filter, else DIS_K steps
         self.md, self.td, self.p0 = self.new_gap(), defaultdict(float), {}      # market disagreement
+        self.rmd, self.rp0, self.rc0 = defaultdict(float), {}, None      # the ranking's own (rank_fit; live: fit file rank.coef0)
         self.c0 = self.tc0 = None                 # the other inputs' weights (live: fit file coef0 / tcoef0)
         self.tm0 = {}                   # last season's final market total gaps ('tpri')
         self.tlg = 140.0
@@ -1200,6 +1201,7 @@ class Walk:
         for t in list(self.mkt):
             self.mkt[t] *= P['mrev']
         self.md, self.td, self.p0 = self.new_gap(), defaultdict(float), {}
+        self.rmd, self.rp0 = defaultdict(float), {}
         self.tm0 = dict(self.tm)
         for v in self.shot.values():
             v[:] = [x * 0.5 for x in v]
@@ -1218,6 +1220,10 @@ class Walk:
         if g.get('total'):
             e = g['total'] - (self.tlg + self.tm[h] + self.tm[a])
             self.tm[h] += self.P['tk'] * e; self.tm[a] += self.P['tk'] * e; self.tlg += 0.005 * e
+        r = self.rp0.get(g.get('id'))
+        if r is not None and L is not None:
+            e = (L - r) - (self.rmd[h] - self.rmd[a])
+            self.rmd[h] += DIS_K * e; self.rmd[a] -= DIS_K * e
         p = self.p0.get(g.get('id'))
         if p:
             if self.gapf and h != X and a != X:
@@ -1384,6 +1390,8 @@ def season_walk(W, s, games, d1, av, collect, live_prior=None, upto=None):
             x['mdis'] = W.md[h] - W.md[a]; tx['tdis'] = W.td[h] + W.td[a]
             if W.c0 and W.tc0:
                 W.p0[g['id']] = (sum(v * x[f] for f, v in W.c0.items()), sum(v * tx[f] for f, v in W.tc0.items()))
+            if W.rc0:
+                W.rp0[g['id']] = sum(v * x[f] for f, v in W.rc0.items())
             collect(g, x, tx, R)
         for g in by_day[d]:
             W.market(g)
@@ -1582,6 +1590,17 @@ def dis_col(D, X0, y, S, d1, line, sign, k=None, cuts=None, states=None, gapf=No
         for c in pend:
             states[(s, c)] = snap()
     return out
+
+
+def rank_fit(rows, feats):
+    """the ARK Ranking's own weights: a team's rating has no opponent, so it has no ESPN forecast, and its weights are fit
+    with that input out and the market gap read against the margin the rest gives (Noah's call, Dec 23 2026: held out win
+    log loss t -5.05, error t -1.13; scripts/research/college_rank_dec23, retest cbb_rank_own_weights) -> {coef, coef0}"""
+    f = [k for k in feats if k not in ('bpi', 'mdis')] + ['mdis']
+    D, X_, y, _, _, S, *_, d1 = matrices(rows, f)
+    tr = d1 & (S > FIRST)
+    fit = lambda n: {k: round(float(v), 4) for k, v in zip(f, np.linalg.lstsq(X_[tr][:, :n], y[tr], rcond=None)[0])}
+    return {'coef': fit(len(f)), 'coef0': fit(len(f) - 1)}
 
 
 def walk_pred(Xm, y, S, d1, first=SCORE0, ridge=0.0):
@@ -1856,6 +1875,8 @@ def report():
            'prior': {k: round(float(v), 4) for k, v in pc.items()}, 'priorTest': pr_test,
            'test': test, 'bySeason': by_season, 'calib': cal, 'select': cand_log, 'drop': drop_log,
            'grid': log, 'seasons': [SCORE0, LAST], 'tune': [SCORE0, TUNE_END]}
+    if 'bpi' in feats and 'mdis' in feats:
+        out['rank'] = rank_fit(rows, feats)
     out['bpiCover'] = None if _BPI_COVER is None else round(_BPI_COVER, 3)
     if os.path.exists(FIT):
         # the FV tests (--fv-test) run apart from the fit; keep their record

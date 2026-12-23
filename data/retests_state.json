@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-23",
-"n":372,
+"n":376,
 "count":{
 "watching":3,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":13,
 "shipped":13,
 "due":3,
-"waiting":332
+"waiting":336
 },
 "next":[
 "understat_return",
@@ -1172,6 +1172,22 @@
 "state":"waiting"
 },
 {
+"key":"cfb_market_gap_conf",
+"t":"CFB game model: a part of the market gap a conference holds in common",
+"sp":[
+"CFB"
+],
+"ar":"games",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 23 2026 (scripts/research/college_rank_dec23, T2): .04 of each surprise across conferences moved to both conferences. Lined FBS games t -2.26 on 2018-21 and 12.2153 to 12.2010 on 2022-25 (t -1.93), just short of the gate; every lined game 12.3128 to 12.2873 (t -2.29). In basketball the same share did nothing on 2016-20 (t -.91 to 1.92).",
+"trigger":"after the 2026 CFB season",
+"gate":"lined FBS games 2022-26 MAE t <= -2 by day at the registered .04, and 2026 alone no worse; every lined game and win log loss no worse",
+"due":"2027-02-01",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"cfb_stack_by_week",
 "t":"CFB game model: stack weights (own margin, FPI, home) that vary over the season",
 "sp":[
@@ -2252,6 +2268,22 @@
 "state":"waiting"
 },
 {
+"key":"cbb_rank_own_weights",
+"t":"CBB ARK Ranking: weights fit on the ranking's own inputs, with no ESPN forecast among them",
+"sp":[
+"CBB"
+],
+"ar":"teams",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 23 2026 (scripts/research/college_rank_dec23, T1): lined games between two D-I teams 8.8727 to 8.8527 on 2016-20 (t -3.73) and 9.0349 to 9.0309 on 2021-26 (t -1.13), short of the gate. Squared error t -2.74, win log loss .5223 to .5212 (t -5.05) and .054 points nearer the close (t -12.73) on the held seasons. Shipped Dec 23 on Noah's call with the gate missed.",
+"trigger":"2026-27 scored at season end",
+"gate":"win log loss on 2026-27 lined games between two D-I teams t <= -2 by day, with MAE and squared error no worse (t < 1); else the ranking goes back to the game model's weights (drop 'rank' from data/cbb_games_fit.json). The measure is named here ahead of the season because the held seasons moved on it",
+"due":"2027-04-15",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"cbb_poll_inputs",
 "t":"CBB game model: AP poll votes, preseason and weekly",
 "sp":[
@@ -2329,6 +2361,22 @@
 "gate":"2016-20 paired t <= -1.5 by day, 2021-26 and 2021-26 lined no worse, Holm over the arms",
 "due":"2027-04-15",
 "est":0,
+"state":"waiting"
+},
+{
+"key":"cbb_market_gap_players",
+"t":"CBB game model: the market gap corrected for who was missing when the line was set",
+"sp":[
+"CBB"
+],
+"ar":"games",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 23 2026 (scripts/research/college_rank_dec23/pgap.py): the NBA filter's idea on ESPN box scores. On 2016-20 the corrected gap read 8.8383 against 8.8384 at its best (t -.05) and worse at larger sizes, so no held season was scored.",
+"trigger":"a full filter over teams and players, once dated injury reports cover two seasons (cbb_injury_log)",
+"gate":"held lined MAE t <= -2 with the tune sign",
+"due":"2027-04-15",
+"est":1,
 "state":"waiting"
 },
 {
@@ -5470,6 +5518,22 @@
 "gate":"same test, classes held out one at a time, t >= 2 on MSE of realized FV",
 "due":"2027-07-24",
 "est":1,
+"state":"waiting"
+},
+{
+"key":"cfb_rank_staff_term",
+"t":"CFB ARK Ranking: a coordinator or head coach term",
+"sp":[
+"CFB"
+],
+"ar":"teams",
+"kind":"failed",
+"how":"hand",
+"was":"Taken out Dec 23 2026: the term was a fit of this season's misses on coach scores that already held this season's results, never scored on games it had not seen. Over 459 FBS games after a published 2026 ranking it left the ranking 2.93 points from the close against 2.72 without it (t 2.14, closes only).",
+"trigger":"coach scores saved before the 2027 season (data/cfb_coaches vintages), so a term can be read on games after them",
+"gate":"lined FBS games after the dated score, MAE t <= -2 against the ranking without it",
+"due":"2027-08-15",
+"est":0,
 "state":"waiting"
 },
 {
