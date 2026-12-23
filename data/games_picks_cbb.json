@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-23T05:45:17Z",
+ "asof": "2026-12-23T07:33:57Z",
  "recenter": {
-  "2026-12-23": 0.04
+  "2026-12-23": 0.03
  },
  "monitor": {
   "clocks": {
@@ -1929,43 +1929,29 @@
  },
  "model": {
   "asof": "2026-12-23T01:48:33Z",
-  "ageH": 3.9,
+  "ageH": 5.8,
   "stale": false
  },
- "picks": [
-  {
-   "id": "401920725",
-   "espn": "401920725",
-   "sport": "cbb",
-   "kick": "2026-12-23T03:00:00Z",
-   "home": "Eastern Washington",
-   "away": "Washington State",
-   "mk": "total",
-   "side": "over",
-   "line": 148.5,
-   "price": -126.0,
-   "p": 0.602,
-   "ev": 0.079,
-   "units": 0.25,
-   "edge": 6.4,
-   "x": 6.0,
-   "pDU": 0.5589,
-   "evDU": 0.0025,
-   "fair": 149.33,
-   "bk": "poly",
-   "seg": "season: late",
-   "m": -6.8,
-   "tm": 154.9,
-   "tmRaw": 155.1,
-   "flagged": "2026-12-22T17:34:36Z",
-   "betTo": 149.0,
-   "close": 148.5,
-   "now": null
-  }
- ],
+ "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
+  {
+   "id": "401929173",
+   "sport": "cbb",
+   "kick": "2026-12-23T20:30:00Z",
+   "home": "Boise State",
+   "away": "New Mexico",
+   "mk": "spread",
+   "side": "home",
+   "line": -3.5,
+   "price": -126.0,
+   "edge": 3.1,
+   "x": 4.0,
+   "why": "edge under 4 (venue: neutral)",
+   "m": -0.4,
+   "tm": 164.4
+  },
   {
    "id": "401920874",
    "sport": "cbb",
@@ -1975,7 +1961,7 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 3.3,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2031,20 +2017,20 @@
    "tm": 150.3
   },
   {
-   "id": "401929173",
+   "id": "401928827",
    "sport": "cbb",
-   "kick": "2026-12-23T20:30:00Z",
-   "home": "Boise State",
-   "away": "New Mexico",
-   "mk": "spread",
-   "side": "home",
-   "line": -2.5,
-   "price": -103.0,
-   "edge": 2.1,
-   "x": 4.0,
-   "why": "edge under 4 (venue: neutral)",
-   "m": -0.4,
-   "tm": 164.4
+   "kick": "2026-12-23T19:00:00Z",
+   "home": "Robert Morris",
+   "away": "Ohio",
+   "mk": "total",
+   "side": "under",
+   "line": 149.5,
+   "price": -121.0,
+   "edge": 2.8,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": -5.1,
+   "tm": 146.7
   },
   {
    "id": "401917589",
@@ -2071,7 +2057,7 @@
    "mk": "total",
    "side": "over",
    "line": 145.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 1.6,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2087,28 +2073,12 @@
    "mk": "spread",
    "side": "home",
    "line": 16.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.1,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
    "m": 17.6,
    "tm": 141.6
-  },
-  {
-   "id": "401928827",
-   "sport": "cbb",
-   "kick": "2026-12-23T19:00:00Z",
-   "home": "Robert Morris",
-   "away": "Ohio",
-   "mk": "total",
-   "side": "under",
-   "line": 147.5,
-   "price": -103.0,
-   "edge": 0.8,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": -5.1,
-   "tm": 146.7
   }
  ],
  "games": {
@@ -2151,9 +2121,9 @@
   "401929173": {
    "mk": "spread",
    "side": "home",
-   "line": -2.5,
-   "price": -103.0,
-   "edge": 2.1,
+   "line": -3.5,
+   "price": -126.0,
+   "edge": 3.1,
    "ev": null,
    "units": 0.0,
    "home": "Boise State",
@@ -2176,7 +2146,7 @@
    "mk": "total",
    "side": "over",
    "line": 145.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 1.6,
    "ev": null,
    "units": 0.0,
@@ -2188,7 +2158,7 @@
    "mk": "spread",
    "side": "home",
    "line": 16.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -2199,9 +2169,9 @@
   "401928827": {
    "mk": "total",
    "side": "under",
-   "line": 147.5,
-   "price": -103.0,
-   "edge": 0.8,
+   "line": 149.5,
+   "price": -121.0,
+   "edge": 2.8,
    "ev": null,
    "units": 0.0,
    "home": "Robert Morris",
@@ -2212,7 +2182,7 @@
    "mk": "spread",
    "side": "home",
    "line": 2.5,
-   "price": -126.0,
+   "price": -131.0,
    "edge": 3.3,
    "ev": null,
    "units": 0.0,
@@ -2222,25 +2192,25 @@
   }
  },
  "record": {
-  "n": 429,
+  "n": 430,
   "w": 216,
-  "l": 213,
-  "units": -9.5,
-  "roi": -0.022,
-  "t": -0.46,
+  "l": 214,
+  "units": -10.5,
+  "roi": -0.024,
+  "t": -0.51,
   "ev": 0.071,
   "sized": {
-   "units": 1.0,
-   "risked": 257.0,
-   "roi": 0.004,
-   "bank": 1.003
+   "units": 0.7,
+   "risked": 257.2,
+   "roi": 0.003,
+   "bank": 1.0005
   },
-  "clvN": 429,
-  "clvRet": -0.0008,
-  "clvT": -0.15,
-  "clv": 0.54,
-  "beat": 0.387,
-  "still": 0.312,
+  "clvN": 430,
+  "clvRet": -0.001,
+  "clvT": -0.19,
+  "clv": 0.53,
+  "beat": 0.386,
+  "still": 0.314,
   "byMarket": {
    "spread": {
     "clvN": 151,
@@ -2261,19 +2231,19 @@
     "n": 35
    },
    "total": {
-    "clvN": 243,
-    "clvRet": 0.0052,
-    "clvT": 0.73,
+    "clvN": 244,
+    "clvRet": 0.0048,
+    "clvT": 0.67,
     "clv": 0.79,
-    "beat": 0.461,
-    "still": 0.267,
-    "n": 243
+    "beat": 0.459,
+    "still": 0.27,
+    "n": 244
    }
   }
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 49736,
+  "snapshots": 49744,
   "buckets": [
    {
     "when": "24h+",
@@ -2286,7 +2256,7 @@
    },
    {
     "when": "6-24h",
-    "clvN": 8866,
+    "clvN": 8867,
     "clvRet": -0.0059,
     "clvT": -3.31,
     "clv": 0.67,
@@ -2314,6 +2284,43 @@
   ]
  },
  "recent": [
+  {
+   "id": "401920725",
+   "espn": "401920725",
+   "sport": "cbb",
+   "kick": "2026-12-23T03:00:00Z",
+   "home": "Eastern Washington",
+   "away": "Washington State",
+   "mk": "total",
+   "side": "over",
+   "line": 148.5,
+   "price": -126.0,
+   "p": 0.602,
+   "ev": 0.079,
+   "units": 0.25,
+   "edge": 6.4,
+   "x": 6.0,
+   "pDU": 0.5589,
+   "evDU": 0.0025,
+   "fair": 149.33,
+   "bk": "poly",
+   "seg": "season: late",
+   "m": -6.8,
+   "tm": 154.9,
+   "tmRaw": 155.1,
+   "flagged": "2026-12-22T17:34:36Z",
+   "betTo": 149.0,
+   "close": 148.5,
+   "score": [
+    65.0,
+    59.0
+   ],
+   "res": "l",
+   "profit": -1.0,
+   "clvRet": -0.1032,
+   "clv": 0.0,
+   "beat": 0
+  },
   {
    "id": "401919814",
    "espn": "401919814",
@@ -3760,44 +3767,6 @@
    "res": "w",
    "profit": 0.99,
    "clvRet": 0.1403,
-   "clv": 3.0,
-   "beat": 1
-  },
-  {
-   "id": "401923271",
-   "espn": "401923271",
-   "sport": "cbb",
-   "kick": "2026-11-25T00:00:00Z",
-   "home": "Marist",
-   "away": "Bryant",
-   "mk": "total",
-   "side": "under",
-   "line": 133.5,
-   "price": -119.0,
-   "p": 0.581,
-   "ev": 0.07,
-   "units": 0.25,
-   "edge": 5.5,
-   "x": 5.0,
-   "pDU": 0.5463,
-   "evDU": 0.0053,
-   "fair": 133.1,
-   "bk": "poly",
-   "seg": "total: low",
-   "m": 12.2,
-   "tm": 128.0,
-   "tmRaw": 129.5,
-   "flagged": "2026-11-24T13:41:43Z",
-   "paper": true,
-   "betTo": 133.0,
-   "close": 130.5,
-   "score": [
-    57.0,
-    58.0
-   ],
-   "res": "w",
-   "profit": 0.84,
-   "clvRet": 0.0545,
    "clv": 3.0,
    "beat": 1
   }
@@ -20056,7 +20025,16 @@
    "tmRaw": 155.1,
    "flagged": "2026-12-22T17:34:36Z",
    "betTo": 149.0,
-   "close": 148.5
+   "close": 148.5,
+   "score": [
+    65.0,
+    59.0
+   ],
+   "res": "l",
+   "profit": -1.0,
+   "clvRet": -0.1032,
+   "clv": 0.0,
+   "beat": 0
   }
  ],
  "withdrawnLog": [
@@ -22100,7 +22078,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-23T05:45:17Z",
+ "checked": "2026-12-23T07:33:57Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
