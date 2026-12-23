@@ -333,6 +333,27 @@ def nil_deals(sport, recruits=False):
             for d in L if d.get('sport') == sport and d.get('amount') and d['date'] >= since and bool(d.get('cls')) == recruits]
 
 
+def _declared():
+    """the CFB declare ledger's declarations, read from his own reports (never from the portal): {name key: [days]}"""
+    import names
+    try: P = json.load(open(os.path.join(ROOT, 'scripts', 'data', 'cfb_declare_ledger.json')))['players']
+    except (OSError, ValueError, KeyError): return {}
+    out = {}
+    for p in P.values():
+        for h in p.get('h') or []:
+            if h[1] == 'D' and h[2] != 'portal': out.setdefault(names.key(p['name']), []).append(h[0])
+    return out
+
+
+def declared_exit(r, dec):
+    """a portal exit within 3 days of his declaration for the draft (Charlie Becker, Dec 23: RotoWire wrote "plans to enter the
+    transfer portal" the day ESPN and his school had him declaring) is not a move: the declaration stands, the same rule as
+    drafted() in cfb_portal_track.py"""
+    import names
+    if r.get('k') != 'exit' or not re.search(r'portal|transfer', r.get('h') or '', re.I): return False
+    return any(abs((datetime.fromisoformat(r['d']) - datetime.fromisoformat(d)).days) <= 3 for d in dec.get(names.key(r['n']), []))
+
+
 def build(sport):
     p = os.path.join(OUT, f'{sport}.json')
     if sport == 'soccer' and '--force' not in sys.argv:
@@ -345,6 +366,8 @@ def build(sport):
     rows, deals = soccer() if sport == 'soccer' else pro(sport)
     if sport in ('cfb', 'cbb'):
         rows = sorted(rows + nil_deals(sport), key=lambda r: r['d'], reverse=True)
+    if sport == 'cfb':
+        rows = [r for r in rows if not declared_exit(r, _declared())]
     os.makedirs(OUT, exist_ok=True)
     with open(p + '.tmp', 'w') as f:
         json.dump({'asof': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'rows': rows, 'deals': deals}, f,

@@ -236,6 +236,8 @@ def transactions(V, since, live=None):
     live = {} if live is None else live
     times = _rw_times()
     tracked = {names.key(p['name']) for p in (load('data/cfb_portal_track.json') or {}).get('players') or []}
+    # every ledger player, also one the tracker leaves off (declared, or a lone report it holds): the tracker decides whether he is news
+    tracked |= {names.key(p['name']) for p in ((load('scripts/data/cfb_portal_ledger.json') or {}).get('players') or {}).values()}
     for sp in ('nfl', 'nba', 'nhl', 'cfb', 'cbb'):
         d = load('data/transactions/%s.json' % sp) or {}
         href = PAGE[sp] + '#transactions'

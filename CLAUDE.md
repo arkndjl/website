@@ -1179,6 +1179,9 @@
 - Portal FVs are not low as a group (Noah's question, Dec 23; `scripts/research/portal_fv_dec23/`, `prereg.md` first): entering changes no input, and 550
   past entrants (drafts 2021-24) were given 21.9 and became 22.0. A shift, a slope, a term for first and second years, one for quarterbacks and 247's
   transfer rating (`scripts/data/cfb_portal_ratings.json.gz`) all failed held out (retest `cfb_portal_fv_entrants`).
+- A RotoWire portal exit within 3 days of his own declaration is no move (Charlie Becker, Dec 23: "plans to enter the transfer portal" the day
+  ESPN had him declaring): `declared_exit()` in transactions.py drops the row, and news.py posts no RotoWire portal exit for a ledger player
+  the tracker leaves off.
 - A false commitment or portal headline gets a case in `_test()` of cfb_portal_track.py (or college_returns.py's rules), never a
   hand fix in the data.
 
