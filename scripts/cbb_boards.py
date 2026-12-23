@@ -44,11 +44,11 @@ UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 # newest of his big board and his mock.
 SOURCES = {
     'espn_woo': ('Jeremy Woo', 'ESPN', 'board'),
-    'br_wasserman': ('Jonathan Wasserman', 'Bleacher Report', 'mock'),
     'floorandceiling': ('Wilko Martinez', 'Floor and Ceiling', 'board'),
     'noceilings': ('No Ceilings staff', 'No Ceilings', 'board'),
     'fansided': ('Christopher Kline', 'FanSided', 'board'),
-    'clutchpoints': ('Bailey Bassett', 'ClutchPoints', 'mock'),
+    'nbadraftroom': ('NBA Draft Room', 'NBA Draft Room', 'board'),
+    'hoopshq': ('Hoops HQ staff', 'Hoops HQ', 'mock'),
     'nbadraftnet': ('Aran Smith', 'NBADraft.net', 'mock'),
     'cbs': ('Kyle Boone', 'CBS Sports', 'board'),
     'tankathon': ('Tankathon', 'Tankathon', 'board'),
@@ -242,8 +242,8 @@ def main_fit():
 
 # ---------------------------------------------------------------- pulls
 def curl(url, tries=3):
-    for i in range(tries):
-        r = subprocess.run(['curl', '-sL', '-m', '60', '-A', UA, url], capture_output=True)
+    for i in range(tries):    # NBA Draft Room's host hangs on the full browser string and answers a plain one
+        r = subprocess.run(['curl', '-sL', '-m', '60', '-A', UA if i % 2 == 0 else 'Mozilla/5.0', url], capture_output=True)
         if r.returncode == 0 and r.stdout: return r.stdout.decode('utf-8', 'replace')
         time.sleep(2 * (i + 1))
     return ''
@@ -385,10 +385,12 @@ def pull_nbadraftnet():
 # The newest free article per analyst. When one posts a newer board or mock, swap the URL and rerun --articles.
 ARTICLES = {
     'espn_woo': 'https://abc7.com/post/2027-nba-draft-big-board-rankings-top-100-prospects/20017483/',   # ESPN, syndicated
-    'br_wasserman': 'https://bleacherreport.com/articles/25520687-new-2027-nba-mock-draft-college-basketball-season-tips',
     'fansided': 'https://fansided.com/nba/2027-nba-draft-big-board-top-60-prospects-as-college-basketball-gets-underway',
-    'clutchpoints': 'https://clutchpoints.com/nba/nba-stories/2027-nba-mock-draft-1st-round-predictions-after-one-week-college-hoops',
+    'nbadraftroom': 'https://nbadraftroom.com/2027-nba-draft-big-board-3-0/',
+    'hoopshq': 'https://www.hoopshq.com/nba-draft/hoops-hq-2027-nba-mock',
 }
+# Bleacher Report and ClutchPoints were dropped Dec 23 2026 (Noah): their robots.txt bars anthropic-ai and ClaudeBot.
+# A new source is checked against its robots.txt before it goes in here.
 
 
 def _lines(h):
@@ -414,10 +416,6 @@ def parse_article(src, h):
             parts = [x.strip() for x in txt.split('|')[0].split(',')]
             if len(parts) >= 3 and 1 < len(parts[0]) <= 40:
                 rows.append((int(m.group(1)), parts[0], re.sub(r'\s*Age:.*$', '', parts[2]).strip(), parts[1]))
-    elif src == 'br_wasserman':      # '1. Sacramento Kings: Tyran Stokes (Kansas)'
-        for l in L:
-            m = re.match(r'^(\d{1,2})\.\s+[^:]+:\s+(.+?)\s+\(([^)]+)\)$', l)
-            if m: rows.append((int(m.group(1)), m.group(2), m.group(3), ''))
     elif src == 'fansided':          # '1. Tyran Stokes' | 'G-F' | 'Kansas'
         for i, l in enumerate(L[:-2]):
             m = re.match(r'^(\d{1,2})\.\s+(.{2,40})$', l)
@@ -425,19 +423,25 @@ def parse_article(src, h):
             nm, *rest = [x.strip() for x in m.group(2).split('|')]
             if len(rest) >= 2: rows.append((int(m.group(1)), nm, rest[1], rest[0]))
             elif len(L[i + 1]) <= 6: rows.append((int(m.group(1)), nm, L[i + 2], L[i + 1]))
-    elif src == 'clutchpoints':      # '1. New Orleans Pelicans (via Bucks): Tyran Stokes, Kansas'
-        for l in L:
-            m = re.match(r'^(\d{1,2})\.\s+[^:]+:\s+([^,]+),\s*(.+)$', l)
-            if m: rows.append((int(m.group(1)), m.group(2).strip(), m.group(3).strip(), ''))
-        # a pick run into the paragraph before it ('... 13. Charlotte Hornets (via Mavericks): Dame Sarr, Duke Dame Sarr would')
-        have, txt = {r[0] for r in rows}, ' '.join(L)
-        for n in range(1, 31):
-            if n in have: continue
-            m = re.search(rf'(?<![\d$]){n}\.\s+[A-Z][^:]{{2,45}}:\s+([A-Z][^,]{{2,40}}),\s+', txt)
+    elif src == 'nbadraftroom':      # '4' | 'Stefan Joksimovic' | '– SF – Baskonia (Slovenia)'
+        for i, l in enumerate(L[:-2]):
+            if not re.match(r'^\d{1,3}$', l): continue
+            m = re.match(r'^[–-]\s*([A-Z/]{1,5})\s*[–-]\s*(.+?)(?:\s*\([^)]*\))?$', L[i + 2])
+            if m and 1 < len(L[i + 1]) <= 40: rows.append((int(l), L[i + 1], m.group(2).strip(), m.group(1)))
+    elif src == 'hoopshq':           # '5. Houston Rockets (via Nets): Stefan Joksimović, shooting guard' ('6.' alone on a line
+        for i, l in enumerate(L[:-1]):   # before the rest); late picks end with the school: ', 6-foot-9 senior power forward, Duke'
+            m = re.match(r'^(\d{1,2})\.\s*(.*)$', l)
             if not m: continue
-            first = m.group(1).split()[0]
-            sch = re.match(rf'(.+?)\s+{re.escape(first)}\b', txt[m.end():m.end() + 80])
-            if sch: rows.append((n, m.group(1).strip(), sch.group(1).strip(), ''))
+            txt = m.group(2) or L[i + 1]
+            t = re.match(r'^[^:]{3,60}:\s+([^,]{3,40}),\s*(.+)$', txt)
+            if not t: continue
+            bits = [x.strip() for x in t.group(2).split(',')]
+            sch = bits[-1] if len(bits) > 1 else ''
+            if not sch:              # first-round picks: the stat card above the pick has 'Name' | 'School Mascot'
+                nm = t.group(1).strip()
+                j = next((j for j in range(i - 1, max(-1, i - 40), -1) if L[j] == nm), None)
+                if j is not None and j + 1 < i and L[j + 1] != 'HT/WT': sch = L[j + 1]
+            rows.append((int(m.group(1)), t.group(1).strip(), sch, ''))
     seen, out = set(), []
     for r in sorted(rows):
         if r[0] not in seen: seen.add(r[0]); out.append(r)
