@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-23T15:21:19Z",
+ "asof": "2026-12-23T15:27:03Z",
  "recenter": {
   "2026-12-23": 0.03
  },
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-23T15:17:40Z",
-  "ageH": 0.1,
+  "ageH": 0.2,
   "stale": false
  },
  "picks": [],
@@ -1968,22 +1968,6 @@
  "withdrawn": [],
  "board": [
   {
-   "id": "401929173",
-   "sport": "cbb",
-   "kick": "2026-12-23T20:30:00Z",
-   "home": "Boise State",
-   "away": "New Mexico",
-   "mk": "spread",
-   "side": "home",
-   "line": -3.5,
-   "price": -121.0,
-   "edge": 3.1,
-   "x": 4.0,
-   "why": "edge under 4 (venue: neutral)",
-   "m": -0.4,
-   "tm": 164.1
-  },
-  {
    "id": "401920577",
    "sport": "cbb",
    "kick": "2026-12-24T01:00:00Z",
@@ -1998,6 +1982,22 @@
    "why": "edge under 3 (conf: BE)",
    "m": -8.6,
    "tm": 139.8
+  },
+  {
+   "id": "401929173",
+   "sport": "cbb",
+   "kick": "2026-12-23T20:30:00Z",
+   "home": "Boise State",
+   "away": "New Mexico",
+   "mk": "spread",
+   "side": "home",
+   "line": -2.5,
+   "price": -107.0,
+   "edge": 2.1,
+   "x": 4.0,
+   "why": "edge under 4 (venue: neutral)",
+   "m": -0.4,
+   "tm": 164.1
   },
   {
    "id": "401928827",
@@ -2137,9 +2137,9 @@
   "401929173": {
    "mk": "spread",
    "side": "home",
-   "line": -3.5,
-   "price": -121.0,
-   "edge": 3.1,
+   "line": -2.5,
+   "price": -107.0,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Boise State",
@@ -2259,7 +2259,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 49788,
+  "snapshots": 49791,
   "buckets": [
    {
     "when": "24h+",
@@ -2273,17 +2273,17 @@
    {
     "when": "6-24h",
     "clvN": 8873,
-    "clvRet": -0.0058,
-    "clvT": -3.27,
+    "clvRet": -0.0057,
+    "clvT": -3.23,
     "clv": 0.67,
     "beat": 0.388,
     "still": 0.391
    },
    {
     "when": "1-6h",
-    "clvN": 3226,
+    "clvN": 3227,
     "clvRet": -0.0419,
-    "clvT": -41.38,
+    "clvT": -41.37,
     "clv": 0.06,
     "beat": 0.172,
     "still": 0.691
@@ -22123,7 +22123,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-23T15:21:19Z",
+ "checked": "2026-12-23T15:27:03Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
