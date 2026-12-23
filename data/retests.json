@@ -3639,7 +3639,13 @@
    "due": "2027-01-15",
    "trigger": "the distribution rows are rebuilt (node scripts/cfb_fv_refit.mjs --dist=scripts/.cache/fvdist/cfb_rows.json, about 40 minutes with the PFN and DraftTek pulls)",
    "gate": "one logit slope and intercept a tier (30, 40, 50, 60) on the model's own odds, fit with the class held out inside each outer fold; pooled log loss on the four tiers better with class-clustered t >= 2, most classes, FV 55+ rows not worse; the headline mean is not touched. Cut the same run by consensus-lifted against model-only rows first",
-   "run_hint": "scripts/research/fv_audit_dec07/cfb_players/odds.py shows the table on the all-time rows; the test itself goes in scripts/fv_dist_fit.py beside select_terms (soccer's ODDS_HINGES in scripts/soccer_prospects.py is the form that passed there)"
+   "run_hint": "scripts/research/fv_audit_dec07/cfb_players/odds.py shows the table on the all-time rows; the test itself goes in scripts/fv_dist_fit.py beside select_terms (soccer's ODDS_HINGES in scripts/soccer_prospects.py is the form that passed there)",
+   "result": {
+    "d": "2026-12-23",
+    "v": "f",
+    "e": "A slope and an intercept a tier, drafts 2020 to 2024, class held out inside each fold (scripts/research/fv_boards_dec23): log loss .1471 to .1463, 3 of 5 classes, and the rows graded 55 and up came out worse. The same form on basketball's odds read t .72. The odds stay as they are",
+    "tt": 1.57
+   }
   },
   {
    "key": "cfb_grade_outcome_recency",
@@ -3745,7 +3751,13 @@
    "due": "2027-05-24",
    "trigger": "PFF's dated boards for the 2020-23 drafts joined to NFL outcomes (the Draft% harness already pulls them), and the first full season of the weekly archive in scripts/data/consensus/cfb",
    "gate": "the rank a fall board rank predicts on the final board, then consFV on that; held out by draft, squared error on the NFL outcome FV lower with t >= 2, top 32 not worse",
-   "run_hint": "scripts/cfb_draft_pct_backtest.py (PFF board versions) and scripts/cfb_consensus_backtest.py; cbb_intl.py attenuation() is the form"
+   "run_hint": "scripts/cfb_draft_pct_backtest.py (PFF board versions) and scripts/cfb_consensus_backtest.py; cbb_intl.py attenuation() is the form",
+   "result": {
+    "d": "2026-12-23",
+    "v": "f",
+    "e": "Run on PFF's dated boards nearest Dec 23 of the 2020 to 2024 drafts (scripts/research/fv_boards_dec23, 455 graded players). Reading a December rank as the final rank it tends to become made the headline worse, squared error 235.2 to 249.1 (1 of 5 drafts better): as read today those players were given 40.2 and became 42.0, and the 45s and up were given 51.6 and became 51.7, so the rank stays read as it is",
+    "tt": -3.72
+   }
   },
   {
    "key": "fwd_cfb_consensus_weekly",
@@ -6255,6 +6267,72 @@
    "trigger": "the 2025 and 2026 drafts have two NFL seasons behind them, and OL, CB and S have graded entrants",
    "gate": "scripts/research/portal_fv_dec23/prereg.md, the same five arms, t >= 2 by player after Holm",
    "run_hint": "extend cfb_alltime_rows (node scripts/cfb_fv_refit.mjs --alltime), then python3 scripts/research/portal_fv_dec23/test.py"
+  },
+  {
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "failed",
+   "how": "hand",
+   "lag": 30,
+   "key": "cfb_board_weight_winter",
+   "t": "CFB FV: the big boards' weight in winter (.5 today)",
+   "after": "nfl:draft:2027",
+   "was": "Dec 23 2026: on five winter boards the weight picked on the other drafts was .6 or .7 every time and squared error went 235.2 to 229.3, t 1.35, 4 of 5 drafts, short of 2. The test's model grade has no On3 grade in it, so it is weaker than the live one and the fitted weight leans high",
+   "trigger": "the 2025 draft has two NFL seasons behind it and adds a sixth winter board",
+   "gate": "prereg.md test W: t >= 2 by player, most drafts, rows graded 45 and up and the top 32 a class not worse",
+   "run_hint": "python3 scripts/research/fv_boards_dec23/test.py"
+  },
+  {
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "failed",
+   "how": "hand",
+   "lag": 30,
+   "key": "cfb_unlisted_pull",
+   "t": "CFB FV: a draft-eligible player no big board lists, pulled toward the floor",
+   "after": "nfl:draft:2027",
+   "was": "Dec 23 2026: 359 eligible seasons graded over 30 and listed nowhere, half the grade past 30 taken off: squared error 115.9 to 108.1, t 1.40, 3 of 5 classes. The gap sits at 40 to 45 (19 rows given 39.9, became 27.6); the six graded 50 and up were given 52.7 and became 53.5",
+   "trigger": "the 2025 draft adds a class, and the weekly archive in scripts/data/consensus/cfb gives the live boards' own depth",
+   "gate": "prereg.md test U: t >= 2 by player, 4 of 5 classes or better, rows graded 45 and up not worse",
+   "run_hint": "python3 scripts/research/fv_boards_dec23/test.py"
+  },
+  {
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "failed",
+   "how": "hand",
+   "lag": 14,
+   "key": "cfb_tree_blend",
+   "t": "CFB FV: half the grade from boosted trees on the grade and its inputs (the soccer and ATP form)",
+   "after": "nfl:champ:2028",
+   "due": "2028-02-27",
+   "est": 1,
+   "was": "Dec 23 2026: on 13,535 seasons without a big board it beat a plain line on the grade in 9 of 9 classes (84.1 to 81.4, t 6.29). Through the board's own chain, with the consensus and the outcome odds refit, it read 69.7 to 69.0, t 1.00, 4 of 5 classes, and forward on 2021 on t .24, 1 of 3, so most of it was what the odds already hold",
+   "trigger": "the 2024 and 2025 drafts have three NFL seasons, so the PFN years alone can train the trees",
+   "gate": "prereg.md round 3: t >= 2 through the whole chain, most classes, 45 and up and the top 32 not worse, forward better",
+   "run_hint": "python3 scripts/research/fv_boards_dec23/round3.py (needs scikit-learn)"
+  },
+  {
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "failed",
+   "how": "hand",
+   "lag": 30,
+   "key": "cfb_ol_db_rank_outcome",
+   "t": "CFB FV: offensive linemen, corners and safeties at the same big board rank as everyone else",
+   "after": "nfl:draft:2027",
+   "was": "Dec 23 2026: the first past read of the three groups, 1,435 board players of drafts 2020-24. Linemen were given 37.6 for their rank and became 40.7, corners 37.3 and 35.7, safeties 34.8 and 35.2; the three offsets read t 1.11 held out, 4 of 5 drafts",
+   "trigger": "a sixth draft, or PFN's 2024 grades for the three groups with NFL seasons behind them",
+   "gate": "prereg.md test P: t >= 2 by player, most drafts",
+   "run_hint": "python3 scripts/research/fv_boards_dec23/test.py"
   }
  ]
 }
