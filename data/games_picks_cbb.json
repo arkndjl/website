@@ -1,10 +1,10 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-23T01:57:51Z",
+ "asof": "2026-12-23T02:28:10Z",
  "recenter": {
-  "2026-12-22": -0.05,
-  "2026-12-23": -0.08
+  "2026-12-22": 0.02,
+  "2026-12-23": 0.0
  },
  "monitor": {
   "clocks": {
@@ -1930,40 +1930,10 @@
  },
  "model": {
   "asof": "2026-12-23T01:48:33Z",
-  "ageH": 0.2,
+  "ageH": 0.7,
   "stale": false
  },
  "picks": [
-  {
-   "id": "401919814",
-   "espn": "401919814",
-   "sport": "cbb",
-   "kick": "2026-12-22T23:00:00Z",
-   "home": "San Diego State",
-   "away": "Long Island University",
-   "mk": "total",
-   "side": "over",
-   "line": 133.5,
-   "price": -270.0,
-   "p": 0.748,
-   "ev": 0.025,
-   "units": 0.25,
-   "edge": 12.5,
-   "x": 5.0,
-   "pDU": 0.7347,
-   "evDU": 0.0068,
-   "sz": 9.3,
-   "fair": 142.32,
-   "bk": "novig",
-   "seg": "total: low",
-   "m": 25.8,
-   "tm": 146.0,
-   "tmRaw": 145.9,
-   "flagged": "2026-12-22T03:01:49Z",
-   "betTo": 140.5,
-   "close": 144.5,
-   "now": null
-  },
   {
    "id": "401920725",
    "espn": "401920725",
@@ -1990,29 +1960,20 @@
    "tmRaw": 155.1,
    "flagged": "2026-12-22T17:34:36Z",
    "betTo": 149.0,
-   "close": 149.5,
-   "now": null
+   "close": 148.5,
+   "now": {
+    "mk": "total",
+    "side": "over",
+    "line": 148.5,
+    "price": -112.0,
+    "ev": 0.126,
+    "units": 0.75
+   }
   }
  ],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401920725",
-   "sport": "cbb",
-   "kick": "2026-12-23T03:00:00Z",
-   "home": "Eastern Washington",
-   "away": "Washington State",
-   "mk": "total",
-   "side": "over",
-   "line": 149.5,
-   "price": -116.0,
-   "edge": 5.7,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": -6.8,
-   "tm": 155.2
-  },
   {
    "id": "401920577",
    "sport": "cbb",
@@ -2023,11 +1984,27 @@
    "side": "under",
    "line": 142.5,
    "price": -116.0,
-   "edge": 2.5,
+   "edge": 2.6,
    "x": 3.0,
    "why": "edge under 3 (conf: BE)",
    "m": -8.6,
-   "tm": 140.0
+   "tm": 139.9
+  },
+  {
+   "id": "401920127",
+   "sport": "cbb",
+   "kick": "2026-12-23T03:00:00Z",
+   "home": "UNLV",
+   "away": "Cal Poly",
+   "mk": "total",
+   "side": "under",
+   "line": 167.5,
+   "price": -107.0,
+   "edge": 5.1,
+   "x": 6.0,
+   "why": "edge under 6 (season: late)",
+   "m": 13.9,
+   "tm": 162.4
   },
   {
    "id": "401920874",
@@ -2043,23 +2020,7 @@
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
    "m": 5.8,
-   "tm": 132.1
-  },
-  {
-   "id": "401920127",
-   "sport": "cbb",
-   "kick": "2026-12-23T03:00:00Z",
-   "home": "UNLV",
-   "away": "Cal Poly",
-   "mk": "total",
-   "side": "under",
-   "line": 166.5,
-   "price": -112.0,
-   "edge": 4.0,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 13.9,
-   "tm": 162.5
+   "tm": 132.0
   },
   {
    "id": "401925666",
@@ -2075,23 +2036,7 @@
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
    "m": 19.6,
-   "tm": 138.2
-  },
-  {
-   "id": "401921745",
-   "sport": "cbb",
-   "kick": "2026-12-23T02:00:00Z",
-   "home": "BYU",
-   "away": "La Salle",
-   "mk": "total",
-   "side": "under",
-   "line": 161.5,
-   "price": -112.0,
-   "edge": 3.5,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 25.9,
-   "tm": 158.0
+   "tm": 138.1
   },
   {
    "id": "401920576",
@@ -2103,27 +2048,11 @@
    "side": "under",
    "line": 147.5,
    "price": -126.0,
-   "edge": 1.7,
+   "edge": 1.8,
    "x": 3.0,
    "why": "edge under 3 (conf: BE)",
    "m": -8.9,
-   "tm": 145.8
-  },
-  {
-   "id": "401922520",
-   "sport": "cbb",
-   "kick": "2026-12-23T02:00:00Z",
-   "home": "Valparaiso",
-   "away": "Evansville",
-   "mk": "total",
-   "side": "over",
-   "line": 148.5,
-   "price": -116.0,
-   "edge": 2.9,
-   "x": 5.5,
-   "why": "edge under 5.5 (game: conference)",
-   "m": 11.0,
-   "tm": 151.4
+   "tm": 145.7
   },
   {
    "id": "401920578",
@@ -2134,12 +2063,12 @@
    "mk": "spread",
    "side": "home",
    "line": 15.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.1,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
    "m": 17.6,
-   "tm": 150.4
+   "tm": 150.3
   },
   {
    "id": "401929173",
@@ -2155,7 +2084,7 @@
    "x": 4.0,
    "why": "edge under 4 (venue: neutral)",
    "m": -0.4,
-   "tm": 164.5
+   "tm": 164.4
   },
   {
    "id": "401911529",
@@ -2171,7 +2100,7 @@
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
    "m": 17.5,
-   "tm": 141.1
+   "tm": 141.0
   },
   {
    "id": "401920303",
@@ -2182,12 +2111,12 @@
    "mk": "total",
    "side": "over",
    "line": 165.5,
-   "price": -116.0,
-   "edge": 2.6,
+   "price": -112.0,
+   "edge": 2.5,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
    "m": 6.7,
-   "tm": 168.1
+   "tm": 168.0
   },
   {
    "id": "401926775",
@@ -2198,28 +2127,28 @@
    "mk": "spread",
    "side": "away",
    "line": 22.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.4,
    "x": 3.5,
    "why": "edge under 3.5 (inj: with)",
    "m": 21.1,
-   "tm": 149.5
+   "tm": 149.4
   },
   {
-   "id": "401921762",
+   "id": "401917586",
    "sport": "cbb",
-   "kick": "2026-12-23T02:00:00Z",
-   "home": "Utah",
-   "away": "Southern Utah",
+   "kick": "2026-12-23T03:00:00Z",
+   "home": "Sacramento State",
+   "away": "Pacific",
    "mk": "total",
-   "side": "over",
+   "side": "under",
    "line": 147.5,
    "price": -121.0,
-   "edge": 2.0,
+   "edge": 2.3,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
-   "m": 13.6,
-   "tm": 149.5
+   "m": -0.3,
+   "tm": 145.2
   },
   {
    "id": "401917589",
@@ -2235,7 +2164,7 @@
    "x": 4.0,
    "why": "edge under 4 (venue: neutral)",
    "m": 1.2,
-   "tm": 166.9
+   "tm": 166.8
   },
   {
    "id": "401928827",
@@ -2251,7 +2180,7 @@
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
    "m": -5.1,
-   "tm": 146.8
+   "tm": 146.7
   },
   {
    "id": "401921738",
@@ -2263,43 +2192,11 @@
    "side": "over",
    "line": 145.5,
    "price": -112.0,
-   "edge": 1.7,
+   "edge": 1.6,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
    "m": 21.4,
-   "tm": 147.2
-  },
-  {
-   "id": "401917586",
-   "sport": "cbb",
-   "kick": "2026-12-23T03:00:00Z",
-   "home": "Sacramento State",
-   "away": "Pacific",
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -116.0,
-   "edge": 1.2,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
-   "m": -0.3,
-   "tm": 145.3
-  },
-  {
-   "id": "401917585",
-   "sport": "cbb",
-   "kick": "2026-12-23T02:00:00Z",
-   "home": "Saint Mary's",
-   "away": "Harvard",
-   "mk": "total",
-   "side": "under",
-   "line": 141.5,
-   "price": -116.0,
-   "edge": 1.4,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
-   "m": 18.0,
-   "tm": 140.1
+   "tm": 147.1
   },
   {
    "id": "401911194",
@@ -2307,15 +2204,15 @@
    "kick": "2026-12-24T00:00:00Z",
    "home": "Dayton",
    "away": "SE Louisiana",
-   "mk": "total",
-   "side": "over",
-   "line": 141.5,
-   "price": -131.0,
-   "edge": 0.2,
-   "x": 6.0,
-   "why": "edge under 6 (season: late)",
+   "mk": "spread",
+   "side": "home",
+   "line": 17.5,
+   "price": -107.0,
+   "edge": 0.1,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
    "m": 17.6,
-   "tm": 141.7
+   "tm": 141.6
   }
  ],
  "games": {
@@ -2323,7 +2220,7 @@
    "mk": "spread",
    "side": "away",
    "line": 22.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.4,
    "ev": null,
    "units": 0.0,
@@ -2331,36 +2228,12 @@
    "away": "Western Michigan",
    "state": "under"
   },
-  "401921745": {
-   "mk": "total",
-   "side": "under",
-   "line": 161.5,
-   "price": -112.0,
-   "edge": 3.5,
-   "ev": null,
-   "units": 0.0,
-   "home": "BYU",
-   "away": "La Salle",
-   "state": "under"
-  },
-  "401917585": {
-   "mk": "total",
-   "side": "under",
-   "line": 141.5,
-   "price": -116.0,
-   "edge": 1.4,
-   "ev": null,
-   "units": 0.0,
-   "home": "Saint Mary's",
-   "away": "Harvard",
-   "state": "under"
-  },
   "401920127": {
    "mk": "total",
    "side": "under",
-   "line": 166.5,
-   "price": -112.0,
-   "edge": 4.0,
+   "line": 167.5,
+   "price": -107.0,
+   "edge": 5.1,
    "ev": null,
    "units": 0.0,
    "home": "UNLV",
@@ -2380,35 +2253,23 @@
    "state": "under"
   },
   "401917586": {
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -116.0,
-   "edge": 1.2,
+   "mk": "total",
+   "side": "under",
+   "line": 147.5,
+   "price": -121.0,
+   "edge": 2.3,
    "ev": null,
    "units": 0.0,
    "home": "Sacramento State",
    "away": "Pacific",
    "state": "under"
   },
-  "401922520": {
-   "mk": "total",
-   "side": "over",
-   "line": 148.5,
-   "price": -116.0,
-   "edge": 2.9,
-   "ev": null,
-   "units": 0.0,
-   "home": "Valparaiso",
-   "away": "Evansville",
-   "state": "under"
-  },
   "401920303": {
    "mk": "total",
    "side": "over",
    "line": 165.5,
-   "price": -116.0,
-   "edge": 2.6,
+   "price": -112.0,
+   "edge": 2.5,
    "ev": null,
    "units": 0.0,
    "home": "Cal State Northridge",
@@ -2418,26 +2279,15 @@
   "401920725": {
    "mk": "total",
    "side": "over",
-   "line": 149.5,
-   "price": -116.0,
-   "edge": 5.7,
-   "ev": null,
-   "units": 0.0,
+   "line": 150.5,
+   "price": 110,
+   "ev": 0.039,
+   "edge": 6.6,
+   "units": 1.25,
+   "bk": "poly",
    "home": "Eastern Washington",
    "away": "Washington State",
-   "state": "under"
-  },
-  "401921762": {
-   "mk": "total",
-   "side": "over",
-   "line": 147.5,
-   "price": -121.0,
-   "edge": 2.0,
-   "ev": null,
-   "units": 0.0,
-   "home": "Utah",
-   "away": "Southern Utah",
-   "state": "under"
+   "state": "pick"
   },
   "401925666": {
    "mk": "spread",
@@ -2455,7 +2305,7 @@
    "mk": "spread",
    "side": "home",
    "line": 15.5,
-   "price": -112.0,
+   "price": -107.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2468,7 +2318,7 @@
    "side": "under",
    "line": 142.5,
    "price": -116.0,
-   "edge": 2.5,
+   "edge": 2.6,
    "ev": null,
    "units": 0.0,
    "home": "Seton Hall",
@@ -2480,7 +2330,7 @@
    "side": "under",
    "line": 147.5,
    "price": -126.0,
-   "edge": 1.7,
+   "edge": 1.8,
    "ev": null,
    "units": 0.0,
    "home": "Butler",
@@ -2516,7 +2366,7 @@
    "side": "over",
    "line": 145.5,
    "price": -112.0,
-   "edge": 1.7,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "Arizona State",
@@ -2524,11 +2374,11 @@
    "state": "under"
   },
   "401911194": {
-   "mk": "total",
-   "side": "over",
-   "line": 141.5,
-   "price": -131.0,
-   "edge": 0.2,
+   "mk": "spread",
+   "side": "home",
+   "line": 17.5,
+   "price": -107.0,
+   "edge": 0.1,
    "ev": null,
    "units": 0.0,
    "home": "Dayton",
@@ -2561,25 +2411,25 @@
   }
  },
  "record": {
-  "n": 428,
-  "w": 215,
+  "n": 429,
+  "w": 216,
   "l": 213,
-  "units": -9.8,
-  "roi": -0.023,
-  "t": -0.48,
+  "units": -9.5,
+  "roi": -0.022,
+  "t": -0.46,
   "ev": 0.071,
   "sized": {
-   "units": 0.9,
-   "risked": 256.8,
-   "roi": 0.003,
-   "bank": 1.0021
+   "units": 1.0,
+   "risked": 257.0,
+   "roi": 0.004,
+   "bank": 1.003
   },
-  "clvN": 428,
-  "clvRet": -0.0009,
-  "clvT": -0.16,
-  "clv": 0.51,
-  "beat": 0.386,
-  "still": 0.313,
+  "clvN": 429,
+  "clvRet": -0.0008,
+  "clvT": -0.15,
+  "clv": 0.54,
+  "beat": 0.387,
+  "still": 0.312,
   "byMarket": {
    "spread": {
     "clvN": 151,
@@ -2600,19 +2450,19 @@
     "n": 35
    },
    "total": {
-    "clvN": 242,
+    "clvN": 243,
     "clvRet": 0.0052,
-    "clvT": 0.72,
-    "clv": 0.75,
-    "beat": 0.459,
-    "still": 0.269,
-    "n": 242
+    "clvT": 0.73,
+    "clv": 0.79,
+    "beat": 0.461,
+    "still": 0.267,
+    "n": 243
    }
   }
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 49700,
+  "snapshots": 49711,
   "buckets": [
    {
     "when": "24h+",
@@ -2653,6 +2503,44 @@
   ]
  },
  "recent": [
+  {
+   "id": "401919814",
+   "espn": "401919814",
+   "sport": "cbb",
+   "kick": "2026-12-22T23:00:00Z",
+   "home": "San Diego State",
+   "away": "Long Island University",
+   "mk": "total",
+   "side": "over",
+   "line": 133.5,
+   "price": -270.0,
+   "p": 0.748,
+   "ev": 0.025,
+   "units": 0.25,
+   "edge": 12.5,
+   "x": 5.0,
+   "pDU": 0.7347,
+   "evDU": 0.0068,
+   "sz": 9.3,
+   "fair": 142.32,
+   "bk": "novig",
+   "seg": "total: low",
+   "m": 25.8,
+   "tm": 146.0,
+   "tmRaw": 145.9,
+   "flagged": "2026-12-22T03:01:49Z",
+   "betTo": 140.5,
+   "close": 144.5,
+   "score": [
+    49.0,
+    86.0
+   ],
+   "res": "w",
+   "profit": 0.37,
+   "clvRet": 0.0263,
+   "clv": 11.0,
+   "beat": 1
+  },
   {
    "id": "401921807",
    "espn": "401921807",
@@ -4100,43 +3988,6 @@
    "profit": 0.84,
    "clvRet": 0.0545,
    "clv": 3.0,
-   "beat": 1
-  },
-  {
-   "id": "401911457",
-   "espn": "401911457",
-   "sport": "cbb",
-   "kick": "2026-11-23T21:30:00Z",
-   "home": "San Francisco",
-   "away": "Nevada",
-   "mk": "total",
-   "side": "over",
-   "line": 137.5,
-   "price": -124,
-   "p": 0.57,
-   "ev": 0.029,
-   "units": 0.75,
-   "edge": 7.2,
-   "x": 7.0,
-   "pDU": 0.5699,
-   "evDU": 0.0294,
-   "bk": "poly",
-   "lineM": 138.5,
-   "m": -8.0,
-   "tm": 145.7,
-   "tmRaw": 147.7,
-   "flagged": "2026-11-23T02:06:16Z",
-   "paper": true,
-   "betTo": 138.0,
-   "close": 141.5,
-   "score": [
-    62.0,
-    71.0
-   ],
-   "res": "l",
-   "profit": -1.0,
-   "clvRet": 0.0782,
-   "clv": 4.0,
    "beat": 1
   }
  ],
@@ -20283,7 +20134,16 @@
    "tmRaw": 145.9,
    "flagged": "2026-12-22T03:01:49Z",
    "betTo": 140.5,
-   "close": 144.5
+   "close": 144.5,
+   "score": [
+    49.0,
+    86.0
+   ],
+   "res": "w",
+   "profit": 0.37,
+   "clvRet": 0.0263,
+   "clv": 11.0,
+   "beat": 1
   },
   {
    "id": "401921807",
@@ -20385,7 +20245,7 @@
    "tmRaw": 155.1,
    "flagged": "2026-12-22T17:34:36Z",
    "betTo": 149.0,
-   "close": 149.5
+   "close": 148.5
   }
  ],
  "withdrawnLog": [
@@ -22429,12 +22289,12 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-23T01:57:51Z",
+ "checked": "2026-12-23T02:28:10Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
    "2026-12-22": {
-    "raw": 0.25,
+    "raw": 0.75,
     "scale": 1.0,
     "down": 1.0
    }
