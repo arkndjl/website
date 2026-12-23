@@ -114,7 +114,8 @@ def main():
     print('describe', res['describe'])
     res['games'] = {'all': games(), 'stamped': games(True)}; print('games', res['games'])
     fn = os.path.join(ROOT, 'data', 'xpmhoops_research.json')
-    if os.path.exists(fn) and 'vora' in json.load(open(fn)): res['vora'] = json.load(open(fn))['vora']   # vora.py's block
+    old = json.load(open(fn)) if os.path.exists(fn) else {}
+    res.update({k: old[k] for k in ('vora', 'tdrapm') if k in old})   # vora.py's and tdrapm.py's blocks
     json.dump(res, open(fn, 'w'), indent=1)
 
 

@@ -567,7 +567,7 @@
   "what": "The points a player adds per 100 possessions over an average player, as played.",
   "use": "It is the headline number on every NBA board, and it feeds VORA, the game models, and the CBB FV target.",
   "f": [
-   "ARKPM = .5 DPM + .5 BPM + team adjustment",
+   "ARKPM = .5 DPM + .5 BPM + team adjustment + lineups",
    "O-ARKPM, D-ARKPM: same blend each side",
    "defense adds .4 × z(minutes a game)"
   ],
@@ -588,46 +588,46 @@
    "rows": [
     [
      "pARKPM",
-     0.6659,
+     0.6794,
      0
     ],
     [
      "ARKPM",
-     0.6627,
+     0.6731,
      1
     ],
     [
      "BPM",
-     0.6384,
+     0.6385,
      0
     ],
     [
      "LEBRON",
-     0.6286,
+     0.6279,
      0
     ],
     [
      "DARKO DPM",
-     0.6259,
+     0.6255,
      0
     ],
     [
      "xpmhoops XPM",
-     0.5673,
+     0.5675,
      0
     ],
     [
      "PER",
-     0.5294,
+     0.5289,
      0
     ],
     [
      "WS/48",
-     0.3887,
+     0.3851,
      0
     ]
    ],
-   "n": "same players · ahead of xpmhoops in 7, LEBRON in 5 of 9 season pairs"
+   "n": "same players · ahead of xpmhoops in 8, LEBRON in 8 of 9 season pairs"
   },
   "viz": {
    "kind": "dist",
@@ -636,11 +636,11 @@
    "bins": [
     [
      -6,
-     0
+     2
     ],
     [
      -5,
-     3
+     8
     ],
     [
      -4,
@@ -648,35 +648,35 @@
     ],
     [
      -3,
-     16
+     20
     ],
     [
      -2,
-     46
+     36
     ],
     [
      -1,
-     56
+     58
     ],
     [
      0,
-     56
+     49
     ],
     [
      1,
-     47
+     35
     ],
     [
      2,
-     18
+     22
     ],
     [
      3,
-     16
+     22
     ],
     [
      4,
-     2
+     7
     ],
     [
      5,
@@ -692,11 +692,11 @@
     ],
     [
      8,
-     2
+     1
     ],
     [
      9,
-     1
+     3
     ]
    ],
    "mark": 0,
@@ -718,61 +718,61 @@
      "Nikola Jokić",
      "2025-26",
      "DEN",
-     10.6
+     11.5
     ],
     [
      "LeBron James",
      "2009-10",
      "CLE",
-     10.4
+     10.8
     ],
     [
      "Stephen Curry",
      "2015-16",
      "GSW",
-     9.8
+     10.6
     ],
     [
      "Giannis Antetokounmpo",
      "2019-20",
      "MIL",
-     9.2
-    ],
-    [
-     "Russell Westbrook",
-     "2016-17",
-     "OKC",
-     8.9
-    ],
-    [
-     "Joel Embiid",
-     "2023-24",
-     "PHI",
-     8.9
+     10.1
     ],
     [
      "Shai Gilgeous-Alexander",
-     "2024-25",
+     "2025-26",
      "OKC",
-     8.8
+     9.9
     ],
     [
      "Victor Wembanyama",
      "2025-26",
      "SAS",
-     8.6
+     9.5
+    ],
+    [
+     "Joel Embiid",
+     "2023-24",
+     "PHI",
+     9.3
+    ],
+    [
+     "Russell Westbrook",
+     "2016-17",
+     "OKC",
+     9.1
     ],
     [
      "Chris Paul",
-     "2016-17",
+     "2015-16",
      "LAC",
-     8.4
+     9.0
     ],
     [
-     "Kevin Durant",
-     "2013-14",
-     "OKC",
-     8.3
+     "Kawhi Leonard",
+     "2015-16",
+     "SAS",
+     8.7
     ]
    ],
    "dec": 1,
@@ -1413,19 +1413,19 @@
      "Nikola Jokić",
      "2023-24",
      "DEN",
-     20.7
+     21.38
+    ],
+    [
+     "Stephen Curry",
+     "2015-16",
+     "GSW",
+     20.25
     ],
     [
      "Kevin Durant",
      "2013-14",
      "OKC",
      19.51
-    ],
-    [
-     "Stephen Curry",
-     "2015-16",
-     "GSW",
-     19.41
     ],
     [
      "Russell Westbrook",
@@ -1437,13 +1437,19 @@
      "Shai Gilgeous-Alexander",
      "2024-25",
      "OKC",
-     17.7
+     18.19
+    ],
+    [
+     "Chris Paul",
+     "2014-15",
+     "LAC",
+     17.86
     ],
     [
      "James Harden",
-     "2018-19",
+     "2014-15",
      "HOU",
-     17.38
+     17.7
     ],
     [
      "Dwyane Wade",
@@ -1452,16 +1458,10 @@
      17.28
     ],
     [
-     "Chris Paul",
-     "2014-15",
-     "LAC",
-     17.14
-    ],
-    [
-     "Kawhi Leonard",
-     "2016-17",
-     "SAS",
-     15.31
+     "Giannis Antetokounmpo",
+     "2024-25",
+     "MIL",
+     15.59
     ]
    ],
    "dec": 1
@@ -11062,7 +11062,7 @@
    "tiles": [
     [
      "price rows",
-     "185,812",
+     "185,836",
      "a game a snapshot"
     ],
     [
@@ -11103,7 +11103,7 @@
      "CBB",
      "Polymarket US",
      "",
-     67551,
+     67553,
      "69% of its rows"
     ],
     [
@@ -11118,27 +11118,27 @@
      "Novig",
      "",
      23877,
-     "56% of its rows"
+     "55% of its rows"
     ],
     [
      "CFB",
      "Polymarket US",
      "",
-     18429,
+     18434,
      "43% of its rows"
     ],
     [
      "NBA",
      "Polymarket US",
      "",
-     12875,
+     12883,
      "72% of its rows"
     ],
     [
      "NFL",
      "Polymarket US",
      "",
-     11470,
+     11479,
      "66% of its rows"
     ],
     [
@@ -11331,7 +11331,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Dec 23 2026 19:55 UTC",
+   "t": "every feed at the last build · Dec 23 2026 19:59 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -11384,11 +11384,11 @@
     ],
     [
      42,
-     5
+     4
     ],
     [
      48,
-     0
+     1
     ],
     [
      54,
@@ -19964,7 +19964,7 @@
    "rows": [
     [
      "NBA pARKPM",
-     0.657
+     0.693
     ],
     [
      "Soccer p/90",
@@ -22967,8 +22967,8 @@
     ],
     [
      "NBA · top 8 of 30",
-     "8 rebuild",
-     "11 holding",
+     "9 rebuild",
+     "10 holding",
      7,
      "1 last call · 3 ascending"
     ],
@@ -23626,7 +23626,7 @@
      "Victor Wembanyama",
      "NBA DPOY",
      "SAS",
-     85.1,
+     85.9,
      "with market",
      "/img/nba/sas.png"
     ],
@@ -23650,7 +23650,7 @@
      "Victor Wembanyama",
      "NBA MVP",
      "SAS",
-     64.4,
+     64.3,
      "with market",
      "/img/nba/sas.png"
     ],
@@ -30655,7 +30655,7 @@
    "rows": [
     [
      "NBA",
-     "Michael Jordan 1988 · VORA 23.6"
+     "Michael Jordan 1988 · VORA 24.6"
     ],
     [
      "NHL",
@@ -31227,7 +31227,7 @@
   "what": "The points a player adds on offense per 100 possessions over an average player, as played.",
   "use": "The offense column on every NBA board. O-ARKPM and D-ARKPM add up to ARKPM.",
   "f": [
-   "O-ARKPM = .5 ODPM + .5 OBPM + team adjustment",
+   "O-ARKPM = .5 ODPM + .5 OBPM + team adjustment + lineups",
    "team O-ARKPM by minutes × 5 = ORtg − league"
   ],
   "parts": [
@@ -31247,7 +31247,7 @@
    "rows": [
     [
      "O-ARKPM",
-     0.6451,
+     0.649,
      1
     ],
     [
@@ -31266,7 +31266,7 @@
      0
     ]
    ],
-   "n": "270 team seasons, 9 season pairs · ahead of O-BPM in 8, O-DPM in 5"
+   "n": "270 team seasons, 9 season pairs · ahead of O-BPM in 8, O-DPM in 6"
   },
   "viz": {
    "kind": "bars",
@@ -31275,7 +31275,7 @@
    "rows": [
     [
      "O-ARKPM · this season",
-     0.9982,
+     0.9979,
      1
     ],
     [
@@ -31290,7 +31290,7 @@
     ],
     [
      "O-ARKPM · next season",
-     0.8104,
+     0.8005,
      1
     ],
     [
@@ -31312,7 +31312,13 @@
      "Stephen Curry",
      "2015-16",
      "GSW",
-     8.5
+     8.9
+    ],
+    [
+     "Nikola Jokić",
+     "2024-25",
+     "DEN",
+     8.3
     ],
     [
      "LeBron James",
@@ -31321,58 +31327,52 @@
      8.1
     ],
     [
-     "Nikola Jokić",
-     "2025-26",
-     "DEN",
-     7.9
-    ],
-    [
      "James Harden",
      "2018-19",
      "HOU",
-     7.7
+     7.9
     ],
     [
      "Kevin Durant",
      "2013-14",
      "OKC",
-     7.6
+     7.7
     ],
     [
      "Russell Westbrook",
      "2016-17",
      "OKC",
-     7.4
-    ],
-    [
-     "Damian Lillard",
-     "2019-20",
-     "POR",
-     7.4
+     7.7
     ],
     [
      "Shai Gilgeous-Alexander",
      "2024-25",
      "OKC",
-     7.3
+     7.7
+    ],
+    [
+     "Damian Lillard",
+     "2019-20",
+     "POR",
+     7.5
+    ],
+    [
+     "Kawhi Leonard",
+     "2025-26",
+     "LAC",
+     6.8
     ],
     [
      "Dwyane Wade",
      "2009-10",
      "MIA",
      6.6
-    ],
-    [
-     "Luka Dončić",
-     "2023-24",
-     "DAL",
-     6.5
     ]
    ],
    "dec": 1,
    "sign": true
   },
-  "foot": "sd 1.9 offense, 1.1 defense among qualified players · same player, next qualified season: r .84 offense, .82 defense · 3,244 pairs 2009-10 to 2025-26",
+  "foot": "sd 1.9 offense, 1.3 defense among qualified players · same player, next qualified season: r .81 offense, .79 defense · 3,244 pairs 2009-10 to 2025-26",
   "x": 1
  },
  "D-ARKPM (NBA)": {
@@ -31380,7 +31380,7 @@
   "what": "The points a player saves on defense per 100 possessions over an average player, as played.",
   "use": "The defense column on every NBA board. Positive is good, and O-ARKPM and D-ARKPM add up to ARKPM.",
   "f": [
-   "D-ARKPM = .5 DDPM + .5 DBPM + role + team adjustment",
+   "D-ARKPM = .5 DDPM + .5 DBPM + role + team adjustment + lineups",
    "role = .4 × z(minutes a game) × MP / (MP + 250)",
    "team D-ARKPM by minutes × 5 = league − DRtg"
   ],
@@ -31401,7 +31401,7 @@
    "rows": [
     [
      "D-ARKPM",
-     0.4471,
+     0.4574,
      1
     ],
     [
@@ -31420,7 +31420,7 @@
      0
     ]
    ],
-   "n": "270 team seasons, 9 season pairs · ahead of D-BPM in 8, D-DPM in 6"
+   "n": "270 team seasons, 9 season pairs · ahead of D-BPM in 8, D-DPM in 5"
   },
   "viz": {
    "kind": "bars",
@@ -31429,7 +31429,7 @@
    "rows": [
     [
      "D-ARKPM · this season",
-     0.9993,
+     0.9991,
      1
     ],
     [
@@ -31444,7 +31444,7 @@
     ],
     [
      "D-ARKPM · next season",
-     0.729,
+     0.7126,
      1
     ],
     [
@@ -31463,21 +31463,33 @@
    "t": "best qualified season · 2009-10 to 2025-26",
    "rows": [
     [
-     "Draymond Green",
-     "2021-22",
-     "GSW",
-     4.3
-    ],
-    [
-     "Kevin Garnett",
-     "2010-11",
-     "BOS",
-     4.2
+     "Rudy Gobert",
+     "2020-21",
+     "UTA",
+     4.7
     ],
     [
      "Giannis Antetokounmpo",
      "2019-20",
      "MIL",
+     4.5
+    ],
+    [
+     "Draymond Green",
+     "2021-22",
+     "GSW",
+     4.5
+    ],
+    [
+     "Victor Wembanyama",
+     "2025-26",
+     "SAS",
+     4.5
+    ],
+    [
+     "Kevin Garnett",
+     "2010-11",
+     "BOS",
      4.2
     ],
     [
@@ -31487,10 +31499,16 @@
      4.1
     ],
     [
-     "Rudy Gobert",
-     "2020-21",
-     "UTA",
-     4.0
+     "Tony Allen",
+     "2014-15",
+     "MEM",
+     4.1
+    ],
+    [
+     "Nikola Jokić",
+     "2021-22",
+     "DEN",
+     4.1
     ],
     [
      "Marc Gasol",
@@ -31503,30 +31521,12 @@
      "2013-14",
      "CHI",
      3.9
-    ],
-    [
-     "Andrew Bogut",
-     "2014-15",
-     "GSW",
-     3.8
-    ],
-    [
-     "Nikola Jokić",
-     "2022-23",
-     "DEN",
-     3.7
-    ],
-    [
-     "Victor Wembanyama",
-     "2025-26",
-     "SAS",
-     3.6
     ]
    ],
    "dec": 1,
    "sign": true
   },
-  "foot": "sd 1.9 offense, 1.1 defense among qualified players · same player, next qualified season: r .84 offense, .82 defense · 3,244 pairs 2009-10 to 2025-26",
+  "foot": "sd 1.9 offense, 1.3 defense among qualified players · same player, next qualified season: r .81 offense, .79 defense · 3,244 pairs 2009-10 to 2025-26",
   "x": 1
  },
  "aARKPM (NBA rookies)": {
@@ -33350,7 +33350,7 @@
    "bins": [
     [
      -40,
-     3
+     4
     ],
     [
      -35,
@@ -33358,7 +33358,7 @@
     ],
     [
      -30,
-     10
+     8
     ],
     [
      -25,
@@ -33366,19 +33366,19 @@
     ],
     [
      -20,
-     23
+     22
     ],
     [
      -15,
-     33
+     40
     ],
     [
      -10,
-     65
+     60
     ],
     [
      -5,
-     94
+     93
     ],
     [
      0,
@@ -33386,31 +33386,31 @@
     ],
     [
      5,
-     40
+     42
     ],
     [
      10,
-     29
+     30
     ],
     [
      15,
-     15
+     14
     ],
     [
      20,
-     8
+     7
     ],
     [
      25,
-     6
+     4
     ],
     [
      30,
-     6
+     7
     ],
     [
      35,
-     3
+     4
     ],
     [
      40,
@@ -33418,11 +33418,11 @@
     ],
     [
      45,
-     3
+     2
     ],
     [
      50,
-     0
+     1
     ],
     [
      55,
@@ -33444,70 +33444,70 @@
      "Victor Wembanyama",
      "C",
      "SAS",
-     602.4,
+     607.2,
      "6 seasons"
     ],
     [
      "Cooper Flagg",
      "SF",
      "DAL",
-     243.1,
+     245.4,
      "3 seasons"
     ],
     [
      "Shai Gilgeous-Alexander",
      "PG",
      "OKC",
-     240.4,
+     239.1,
      "5 seasons"
     ],
     [
      "Ausar Thompson",
      "SF",
      "DET",
-     203.3,
+     203.2,
      "6 seasons"
     ],
     [
      "Scottie Barnes",
      "PF",
      "TOR",
-     193.6,
+     193.0,
      "4 seasons"
     ],
     [
      "Amen Thompson",
      "SF",
      "HOU",
-     178.5,
+     176.1,
      "6 seasons"
     ],
     [
      "Alperen Şengün",
      "C",
      "HOU",
-     172.9,
+     174.5,
      "4 seasons"
     ],
     [
      "Dyson Daniels",
      "SF",
      "ATL",
-     153.6,
+     157.0,
      "4 seasons"
     ],
     [
      "Brandin Podziemski",
      "SG",
      "GSW",
-     148.8,
+     151.0,
      "6 seasons"
     ],
     [
      "Luka Dončić",
      "PG",
      "LAL",
-     133.5,
+     135.1,
      "3 seasons"
     ]
    ],
@@ -34198,8 +34198,8 @@
    "tiles": [
     [
      "NBA",
-     ".0827",
-     "from .0926 · t = -3.21 · 8/9"
+     ".0813",
+     "from .0926 · t = -3.59 · 8/9"
     ],
     [
      "NHL",
@@ -34220,59 +34220,59 @@
      "pts": [
       [
        13,
-       3.377
+       3.401
       ],
       [
        14,
-       3.362
+       3.347
       ],
       [
        15,
-       3.559
+       3.561
       ],
       [
        16,
-       3.906
+       3.898
       ],
       [
        17,
-       4.965
+       4.98
       ],
       [
        18,
-       5.471
+       5.46
       ],
       [
        19,
-       5.902
+       5.888
       ],
       [
        20,
-       6.875
+       6.887
       ],
       [
        21,
-       7.219
+       7.224
       ],
       [
        22,
-       6.445
+       6.409
       ],
       [
        23,
-       7.523
+       7.518
       ],
       [
        24,
-       8.126
+       8.124
       ],
       [
        25,
-       8.817
+       8.815
       ],
       [
        26,
-       9.213
+       9.253
       ]
      ]
     },
@@ -34355,8 +34355,8 @@
      "San Antonio Spurs",
      "NBA",
      "SA",
-     145,
-     "$207M"
+     143,
+     "$209M"
     ],
     [
      "Colorado Avalanche",
@@ -34376,8 +34376,8 @@
      "Oklahoma City Thunder",
      "NBA",
      "OKC",
-     133,
-     "$150M"
+     138,
+     "$184M"
     ],
     [
      "New Jersey Devils",
@@ -34387,11 +34387,11 @@
      "$21M"
     ],
     [
-     "Detroit Pistons",
+     "Boston Celtics",
      "NBA",
-     "DET",
-     128,
-     "$124M"
+     "BOS",
+     129,
+     "$137M"
     ],
     [
      "Edmonton Oilers",
@@ -34401,11 +34401,11 @@
      "$18M"
     ],
     [
-     "Boston Celtics",
+     "Detroit Pistons",
      "NBA",
-     "BOS",
+     "DET",
      127,
-     "$120M"
+     "$128M"
     ],
     [
      "Washington Capitals",
@@ -34487,23 +34487,23 @@
    "rows": [
     [
      "Keep",
-     874
+     876
     ],
     [
      "Trade",
-     649
+     647
     ],
     [
      "Extend (long)",
-     249
+     251
     ],
     [
      "Extend (short)",
-     202
+     204
     ],
     [
      "Let walk",
-     609
+     605
     ]
    ]
   },
@@ -34514,70 +34514,70 @@
      "Victor Wembanyama",
      "C",
      "SA",
-     165.9,
+     185.0,
      "Keep · core"
     ],
     [
      "Shai Gilgeous-Alexander",
      "PG",
      "OKC",
-     132.8,
-     "Keep · core"
-    ],
-    [
-     "Kon Knueppel",
-     "SF",
-     "CHA",
-     105.8,
+     142.9,
      "Keep · core"
     ],
     [
      "Amen Thompson",
      "SF",
      "HOU",
-     89.6,
+     119.3,
      "Keep · core"
     ],
     [
-     "Deni Avdija",
+     "Kon Knueppel",
      "SF",
-     "POR",
-     88.5,
+     "CHA",
+     103.1,
      "Keep · core"
     ],
     [
-     "Luka Dončić",
-     "PG",
-     "LAL",
-     85.5,
-     "Keep · core"
-    ],
-    [
-     "Cade Cunningham",
-     "PG",
-     "DET",
-     85.0,
-     "Keep · core"
-    ],
-    [
-     "Jalen Johnson",
-     "PF",
+     "Dyson Daniels",
+     "SF",
      "ATL",
-     82.8,
+     98.7,
      "Keep · core"
     ],
     [
      "Nikola Jokić",
      "C",
      "DEN",
-     82.0,
+     88.2,
      "Extend (long) · core"
     ],
     [
-     "Scottie Barnes",
-     "PF",
-     "TOR",
-     81.9,
+     "Cade Cunningham",
+     "PG",
+     "DET",
+     88.0,
+     "Keep · core"
+    ],
+    [
+     "Ryan Rollins",
+     "PG",
+     "MIL",
+     86.8,
+     "Extend (long) · core"
+    ],
+    [
+     "Luka Dončić",
+     "PG",
+     "LAL",
+     85.9,
+     "Keep · core"
+    ],
+    [
+     "Julian Champagnie",
+     "SF",
+     "SA",
+     85.7,
      "Keep · core"
     ]
    ],

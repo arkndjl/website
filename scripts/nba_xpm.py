@@ -201,7 +201,39 @@ def role_d(players):
     return {p['id']: ROLE_B * (x[p['id']] - mu) / sd * p['mp'] / (p['mp'] + ROLE_K) for p in q} if sd else {}
 
 
-def team_adj(players, stints, rat):
+_CR = {}
+
+
+def credit(season, pid):
+    """[offense, defense] of ARKPM's lineup layer for a player's season (data/nba_credit.json, written by
+    scripts/nba_credit.py from that season's lineup stints; Noah's call, Dec 23 2026: next-season team net R2 .6765 to
+    .6881, 9 of 9 pairs). None with no file or no row."""
+    if 'J' not in _CR:
+        fn = os.path.join(ROOT, 'data', 'nba_credit.json')
+        _CR['J'] = json.load(open(fn))['seasons'] if os.path.exists(fn) else {}
+    return (_CR['J'].get(str(season)) or {}).get(pid)
+
+
+def nolayer(p):
+    """(O-ARKPM, D-ARKPM, ARKPM) before the lineup layer: what a model reads when the layered number failed its gate"""
+    return tuple(p['t0']) if p.get('t0') else (p.get('toxpm'), p.get('tdxpm'), p.get('txpm'))
+
+
+def nolayer_vorx(p):
+    """VORA on ARKPM before the lineup layer"""
+    x = nolayer(p)[2]
+    return p.get('vorx') if x is None or p.get('xpm') is None else round(VORX_K * (x - VORX_REP) * p['mp'] / 48, 2)
+
+
+def layer(p, season):
+    """ARKPM's sides with the lineup layer in (`tw`), the number before it kept in `t0`, then VORA. Safe to run again."""
+    o, d, x = nolayer(p); w = credit(season, p['id']) if x is not None else None
+    if w: p['t0'], p['tw'] = [o, d, x], w; p['toxpm'], p['tdxpm'], p['txpm'] = r1(o + w[0]), r1(d + w[1]), r1(x + w[0] + w[1])
+    elif p.get('t0'): p['toxpm'], p['tdxpm'], p['txpm'] = p.pop('t0'); p.pop('tw', None)
+    vorx(p)
+
+
+def team_adj(players, stints, rat, season=None):
     """rARKPM's team adjustment (as BPM's): every player on a team moves by the same amount per side so the team's
     minutes-weighted O-ARKPM x 5 equals its ORtg over the league's and D-ARKPM x 5 the league's DRtg less its own; a
     mover takes his stints' adjustments weighted by minutes. Adds txpm / toxpm / tdxpm (the board's rARKPM). Research:
@@ -218,8 +250,9 @@ def team_adj(players, stints, rat):
         w = sum(m for _, m in st)
         if not w or p.get('oxpm') is None: continue
         ao, ad = (sum(a[i] * m for a, m in st) / w for i in (0, 1))
+        p.pop('t0', None); p.pop('tw', None)
         p['toxpm'], p['tdxpm'] = r1(p['oxpm'] + ao), r1(dx(p) + ad); p['txpm'] = r1(p['oxpm'] + ao + dx(p) + ad)
-    for p in players: vorx(p)
+    for p in players: layer(p, season)
 
 
 def vorx(p):
@@ -242,7 +275,7 @@ def reteam(seasons=None):
         rows = parse(fetch(d['season'], False))
         st = {r['id']: r['st'] for r in rows}
         nodpm(d['players'])
-        team_adj(d['players'], st, team_ratings(d['season'], False))
+        team_adj(d['players'], st, team_ratings(d['season'], False), d['season'])
         json.dump(d, open(fn, 'w'), separators=(',', ':'))
         print(f, sum(1 for p in d['players'] if p.get('txpm') is not None), 'of', len(d['players']), flush=True)
 
@@ -353,7 +386,8 @@ def dboard(p):
     pairs, P(better) .999), pARKPM on team net .657 -> .674, and the player error against next season's ARKPM fell from
     1.31 to 1.29; offense on its team-adjusted number lost (.652 -> .646) and stays on the blend
     (scripts/research/dxpm_nov30/round6.py, Nov 30 2026)."""
-    return p['tdxpm'] if p.get('tdxpm') is not None else p['dxpm']
+    d = nolayer(p)[1]                                        # before ARKPM's lineup layer (Dec 23 2026)
+    return d if d is not None else p['dxpm']
 
 
 _SD = []
@@ -456,7 +490,7 @@ def build(season, fresh=False):
         print(season, 'faces skipped', e)
     gmax = min(82, max(p['g'] for p in players))    # a traded player's TOT can pass 82
     hist = (pxpm_hist(season), shrink_prior(season))
-    team_adj(players, {r['id']: r['st'] for r in rows}, team_ratings(season, fresh))      # before pARKPM: pD-ARKPM reads the board's D-ARKPM
+    team_adj(players, {r['id']: r['st'] for r in rows}, team_ratings(season, fresh), season)      # before pARKPM: pD-ARKPM reads the board's D-ARKPM
     for p in players: pxpm(p, gmax, hist, season)
     badges(players, h, fetch(season, fresh, 'totals'), gmax)
     if fresh:

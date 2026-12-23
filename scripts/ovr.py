@@ -174,7 +174,7 @@ def nba_nolayer(p):
 
 
 def nba_rows(season, F):
-    """research-shaped rows for one season file: P sxpm, D txpm, n mp, car = minutes before this season"""
+    """research-shaped rows for one season file: P sxpm, D ARKPM before its lineup layer (t0), n mp, car = minutes before this season"""
     car, cg, cp = {}, {}, {}
     for s in sorted(F):
         if s >= season: break
@@ -187,7 +187,7 @@ def nba_rows(season, F):
     for p in jload(F[season], {}).get('players', []):
         if p.get('xpm') is None or p.get('pr') or p.get('sxpm') is None: continue
         P, Po, Pd = nba_nolayer(p)
-        out.append({'p': p, 'id': p['id'], 'P': P, 'D': p.get('txpm', p.get('xpm')), 'n': p['mp'], 'car': car.get(p['id'], 0),
+        out.append({'p': p, 'id': p['id'], 'P': P, 'D': p['t0'][2] if p.get('t0') else p.get('txpm', p.get('xpm')), 'n': p['mp'], 'car': car.get(p['id'], 0),
                     'age': p.get('age'), 'pos': nba_pos(p.get('pos')), 'Po': Po, 'Pd': Pd, 'gp': p.get('g'),
                     'tm': p.get('tm'), 'av': cg[p['id']] / cp[p['id']] if cp.get(p['id']) else None})
     return teammates(out)
@@ -225,7 +225,7 @@ def nba_build(par, K):
         out.append({'n': p['n'], 'id': p['id'], 'tm': p.get('tm'), 'pos': p.get('pos'), 'pg': r['pos'], 'age': r.get('age'),
                     'out': r.get('out'), 'rook': 1 if p['id'] in rk else None, 'ovr': gi(z, K), 'o': gi(o, K), 'd': gi(d, K),
                     'lo': gi(z - Z80 * t, K) if t else None, 'hi': gi(z + Z80 * t, K) if t else None,
-                    'm': r2(p['sxpm'], 1), 'x': None if r.get('out') else r2(r['D'], 1), 'smp': 0 if r.get('out') else p['mp'],
+                    'm': r2(p['sxpm'], 1), 'x': None if r.get('out') else r2(p.get('txpm', p.get('xpm')), 1), 'smp': 0 if r.get('out') else p['mp'],
                     'g': 0 if r.get('out') else p.get('g'), 'ph': p.get('ph'), 'z': r2(z, 3),
                     'xc': {'mpg': r2(p['mp'] / p['g'], 1) if p.get('g') else None, 'po': r2(p.get('soxpm'), 1), 'pd': r2(p.get('sdxpm'), 1),
                            'pr': r2((pj.get(p['id']) or {}).get('pxpm'), 1), 'p1': r2((pj.get(p['id']) or {}).get('p1'), 1),

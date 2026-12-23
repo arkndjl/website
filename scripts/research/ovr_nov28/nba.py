@@ -28,7 +28,9 @@ def rookie_fv():
     return out
 
 
-def d_of(p): return p.get('txpm') if p.get('txpm') is not None else p.get('xpm')
+def d_of(p):               # before ARKPM's lineup layer (t0, Dec 23 2026), the number the weights were fit on
+    if p.get('t0'): return p['t0'][2]
+    return p.get('txpm') if p.get('txpm') is not None else p.get('xpm')
 
 
 def rows(last=2025):      # 2025 = outcomes through 2025-26; the 2026-27 file is a lockbox (was 2026 until Dec 17 2026)
@@ -45,10 +47,10 @@ def rows(last=2025):      # 2025 = outcomes through 2025-26; the 2026-27 file is
             r = {'s': s, 'id': pid, 'n_': p['n'], 'pos': pos3(p.get('pos')), 'age': p.get('age'),
                  'P': None if p.get('sxpm') is None else p['sxpm'] - w[0] - w[1],
                  'D': d_of(p), 'n': p['mp'], 'car': car.get(pid, 0), 'fv': fv.get((s, NM.key(p['n']))),
-                 'Po': None if p.get('soxpm') is None else p['soxpm'] - w[0], 'Pd': None if p.get('sdxpm') is None else p['sdxpm'] - w[1], 'Do': p.get('toxpm', p.get('oxpm')), 'Dd': p.get('tdxpm', p.get('dxpm')),
+                 'Po': None if p.get('soxpm') is None else p['soxpm'] - w[0], 'Pd': None if p.get('sdxpm') is None else p['sdxpm'] - w[1], 'Do': (p.get('t0') or [p.get('toxpm', p.get('oxpm'))])[0], 'Dd': (p.get('t0') or [0, p.get('tdxpm', p.get('dxpm'))])[1],
                  'tm': p.get('tm'), 'games': None}
             if q:
-                r.update(Y=d_of(q), Yn=q['mp'], tmN=q.get('tm'), Yo=q.get('toxpm', q.get('oxpm')), Yd=q.get('tdxpm', q.get('dxpm')))
+                r.update(Y=d_of(q), Yn=q['mp'], tmN=q.get('tm'), Yo=(q.get('t0') or [q.get('toxpm', q.get('oxpm'))])[0], Yd=(q.get('t0') or [0, q.get('tdxpm', q.get('dxpm'))])[1])
             out.append(r)
         for pid, p in F[s].items(): car[pid] = car.get(pid, 0) + p['mp']
     # rookie FV also for second-year rows (his draft FV carried one more season)

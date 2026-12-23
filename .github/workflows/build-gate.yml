@@ -33,6 +33,7 @@ jobs:
         run: |
           python3 scripts/nba_games.py --test
           /tmp/gv/bin/python scripts/nba_mktval.py --test
+          /tmp/gv/bin/python scripts/nba_credit.py --test
       - name: ARKRANK world rating self-test (scripts/esea_world.py, scripts/esea_rate.py)
         run: /tmp/gv/bin/python scripts/esea_world.py --test
       - name: Futures boards and the market consensus (scripts/futures_board.py, scripts/futures_markets.py)

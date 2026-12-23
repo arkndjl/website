@@ -25,7 +25,8 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
 
 ## Basketball
 
-- **NBA ARKPM** = rARKPM (same thing): team-adjusted, the #1 descriptive metric. **pARKPM** = 3-season weighted, 200-minute
+- **NBA ARKPM** = rARKPM (same thing): team-adjusted, the #1 descriptive metric, with a lineup layer from that season's stints since Dec 23
+  (Noah's call: `scripts/nba_credit.py`, penalty 5,000, x .5, `tw` on a row, `t0` = before it). **pARKPM** = 3-season weighted, 200-minute
   shrink to role mean plus aging plus the lineup layer (predictive; Noah, Dec 21: `scripts/nba_within.py`, a stint ridge's
   split inside each team, x2, `sw` on a row; OVR reads pARKPM before the layer). **VORA** = value over replacement on team-adjusted rARKPM.
   **ARC** (.25) is a game-model input only.

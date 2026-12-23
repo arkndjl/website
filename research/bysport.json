@@ -72,7 +72,7 @@
    "tab": "nba",
    "blocks": [
     {"h": "Player value"},
-    {"p": "ARKPM is an even blend of Basketball-Reference BPM and databallr DPM, in points per 100 possessions over an average player, with BPM's team adjustment so that a team's players add up to its offensive and defensive ratings, and it is the descriptive metric for the NBA. VORA is the cumulative version, wins over replacement, with the replacement level and the wins a point both fit to team wins."},
+    {"p": "ARKPM is an even blend of Basketball-Reference BPM and databallr DPM, in points per 100 possessions over an average player, with BPM's team adjustment so that a team's players add up to its offensive and defensive ratings, and with a lineup layer from that season's own stints that moves credit between teammates, and it is the descriptive metric for the NBA. VORA is the cumulative version, wins over replacement, with the replacement level and the wins a point both fit to team wins."},
     {"links": ["ARKPM", "VORA", "MD / PAOE (matchups)"], "ext": [["introducing ARKPM", "/posts/introducing-xpm/"]]},
     {"h": "Projection"},
     {"p": "pARKPM is ARKPM over three seasons weighted by minutes, shrunk toward a role mean set by how many minutes he plays, and aged forward on a curve fit only on earlier seasons, and every setting was chosen on next-season player ARKPM holding out one season at a time. 1Y and 3Y ARKPM add the chance he is still in the league."},
