@@ -633,6 +633,10 @@ def build():
     print(f"cbb possessions: {sum(1 for g in fin if g.get('poss'))} of {len(fin)} finished games ({ne} from ESPN box scores)", flush=True)
     W = C.Walk(P, {SEASON: tp}, btname, coefs={SEASON: F['prior']})
     W.c0, W.tc0 = F.get('coef0'), F.get('tcoef0')      # the market-disagreement inputs' base margin and total
+    # the ranking, the season sims and the tournament odds rate a team with no opponent, so with no ESPN forecast: their
+    # own weights and market gap (cbb_games.rank_fit); the games themselves stay on coef
+    rcoef = F['rank']['coef'] if F.get('rank') else coef
+    W.rc0 = F['rank']['coef0'] if F.get('rank') else None
     tfeats = F.get('tfeats', C.TFEATS)
     for t, v in st['elo'].items():
         W.elo[t] = v
@@ -696,10 +700,9 @@ def build():
                 best[m[1]] = {'name': r[bc['name']], 'pos': r[bc['pos']], 'fv': r[bc['fv']]}
     logo = lambda t: logos.get(t) or f'https://a.espncdn.com/i/teamlogos/ncaa/500/{t}.png'
 
-    # power ratings: points against an average D-I team on a neutral floor, from the game model's weights: the
-    # efficiency (its own weight plus BPI's, whose fallback with no ESPN forecast is the efficiency), Elo and the
-    # long-memory margin rating (scripts/cbb_tourney.py team_rating, the tournament odds' rating), so a rating gap plus
-    # the home edge is the game model's margin (slope ~1 on today's games)
+    # power ratings: points against an average D-I team on a neutral floor, from the ranking's own weights on
+    # the game model's inputs (rcoef; scripts/cbb_tourney.py team_rating, the tournament odds' rating), so a rating gap
+    # plus the home edge is the margin of a game ESPN has not forecast
     import cbb_tourney
     teams = sorted(t for t in d1 if t in R.ix)
     elo_avg = sum(W.elo[t] for t in teams) / len(teams)
@@ -713,18 +716,19 @@ def build():
         print('margin rating failed:', repr(e), flush=True)
         gm_t = {}
     gm_avg = float(np.mean([gm_t.get(t, 0.0) for t in teams]))
-    md_avg = float(np.mean([W.md[t] for t in teams]))
-    md_t = {t: float(W.md[t]) for t in teams} if coef.get('mdis') else None
+    md_ = W.rmd if W.rc0 else W.md
+    md_avg = float(np.mean([md_[t] for t in teams]))
+    md_t = {t: float(md_[t]) for t in teams} if rcoef.get('mdis') else None
     # game control: each team's rating after the finished games (control_ratings.cbb_feat_live, run above for the games'
     # inputs); missing (ESPN down) -> average, as the games' input sits at 0
     import control_ratings
     gc_t = {t: v for t, v in control_ratings.LIVE_FINAL.get('gc', {}).items() if t in R.ix} if 'gc' in feats else None
     gc_avg = float(np.mean([gc_t.get(t, 0.0) for t in teams])) if gc_t else 0.0
-    rating = cbb_tourney.team_rating(net_, T_, float(R.tau), W.elo, gm_t, teams, coef, md=md_t, gc=gc_t)
+    rating = cbb_tourney.team_rating(net_, T_, float(R.tau), W.elo, gm_t, teams, rcoef, md=md_t, gc=gc_t)
     # the home edge of a game not yet on the slate: the model's home court with BPI's, conference-home, altitude and the
     # home side's crowd ('hatt')
-    edge = lambda g: 0.0 if g['neutral'] else (cbb_tourney.home_edge(coef, 1.0 if g.get('conf') else 0.0, g['home'])
-                                                + coef.get('hatt', 0.0) * W.hatt(dict(g, season=SEASON)))
+    edge = lambda g: 0.0 if g['neutral'] else (cbb_tourney.home_edge(rcoef, 1.0 if g.get('conf') else 0.0, g['home'])
+                                                + rcoef.get('hatt', 0.0) * W.hatt(dict(g, season=SEASON)))
     # the ranking counts the injuries known today (the availability and injury-report inputs at the game model's
     # weights, at the team's own tempo); the season sims and later games stay at full strength. Absences known at a
     # team's last game still priced its next one held out (2016-20 t -2.77, 2021-26 -1.83; two games on they do not,
@@ -732,7 +736,7 @@ def build():
     injp = {}
     for t in teams:
         b_ = btname.get(t)
-        v_ = coef.get('inj', 0.0) * av.get((b_, 'next'), 0.0) + coef.get('pinj', 0.0) * C.PINJ.get((b_, 'next'), 0.0)
+        v_ = rcoef.get('inj', 0.0) * av.get((b_, 'next'), 0.0) + rcoef.get('pinj', 0.0) * C.PINJ.get((b_, 'next'), 0.0)
         injp[t] = -v_ * (R.tau + T_[t]) / 100
     rnow = {t: rating[t] + injp[t] for t in teams}
     order = sorted(teams, key=lambda t: -rnow[t])
@@ -814,7 +818,7 @@ def build():
     # NCAA tournament odds (scripts/cbb_tourney.py): conference tournaments, the committee, the bracket
     tmeta = None
     try:
-        nc, tmeta = cbb_tourney.live(rows, set(teams), confs, net_, T_, float(R.tau), W.elo, R.ng, coef, sd, SEASON,
+        nc, tmeta = cbb_tourney.live(rows, set(teams), confs, net_, T_, float(R.tau), W.elo, R.ng, rcoef, sd, SEASON,
                                      gm=gm_t if 'gm' in feats else None, md=md_t, gc=gc_t)
         for r in power:
             if r['id'] in nc:
@@ -841,7 +845,7 @@ def build():
     try:
         import team_detail
         pc = W.prior_coef(SEASON)
-        ce, sc = coef.get('eff', 0.0) + coef.get('bpi', 0.0), P0 / 100
+        ce, sc = rcoef.get('eff', 0.0) + rcoef.get('bpi', 0.0), P0 / 100
         pn = {t: pri.get(t, {}).get('net', 0.0) for t in teams}
         pf = [k for k in C.PRIOR_F if k not in ('one', 'nohist')]
         fm = {k: float(np.mean([pfeats[t].get(k, 0.0) for t in teams if t in pfeats])) for k in pf} if pfeats else {}
@@ -855,13 +859,13 @@ def build():
             if abs(rest_) >= 0.05:
                 pp.append(['other', round(rest_, 2)])
             parts = [['prior', round(ce * sc * (pn[t] - pn_m), 2)], ['results', round(ce * sc * (R.net(t) - pn[t] - res_m), 2)],
-                     ['elo', round(coef.get('elo', 0.0) * (W.elo[t] - elo_avg) / 25, 2)]]
-            if coef.get('gm'):
-                parts.append(['gm', round(coef['gm'] * (gm_t.get(t, 0.0) - gm_avg), 2)])
-            if gc_t and coef.get('gc'):
-                parts.append(['gc', round(coef['gc'] * (gc_t.get(t, 0.0) - gc_avg), 2)])
+                     ['elo', round(rcoef.get('elo', 0.0) * (W.elo[t] - elo_avg) / 25, 2)]]
+            if rcoef.get('gm'):
+                parts.append(['gm', round(rcoef['gm'] * (gm_t.get(t, 0.0) - gm_avg), 2)])
+            if gc_t and rcoef.get('gc'):
+                parts.append(['gc', round(rcoef['gc'] * (gc_t.get(t, 0.0) - gc_avg), 2)])
             if md_t:
-                parts.append(['market', round(coef['mdis'] * (md_t[t] - md_avg), 2)])
+                parts.append(['market', round(rcoef['mdis'] * (md_t[t] - md_avg), 2)])
             if abs(injp[t]) >= 0.05:
                 parts.append(['inj', round(injp[t], 2)])
             TD[t] = {'parts': parts, 'pparts': pp}
@@ -944,7 +948,7 @@ def build():
     res = {'asof': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'season': f'{SEASON - 1}-{str(SEASON)[2:]}', 'sd': sd, 'tsd': F['tsd'],
            'dates': sorted(show), 'games': out_games, 'power': power, 'sims': SIMS if sims else 0, 'left': len(left),
            'ats': {'w': ats[0], 'l': ats[1]}, 'played': sum(1 for g in rows if g.get('hs') is not None),
-           'test': F['test'], 'coef': coef, 'feats': feats, 'tourney': tmeta}
+           'test': F['test'], 'coef': coef, 'rankCoef': rcoef, 'feats': feats, 'tourney': tmeta}
     old = None
     try:
         old = json.load(open(C.OUT))
