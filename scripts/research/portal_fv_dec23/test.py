@@ -46,14 +46,25 @@ for lab, X in (('av', A), ('slot', D)):
     print('\n', lab)
     for k, v in out['calib'][lab].items(): print(f'{k:22}', v['entrants'], '|', v['others'])
 
+# arm E: 247's transfer rating, z inside the cycle's rated entrants
+V = json.load(gzip.open(os.path.join(ROOT, 'scripts/data/cfb_portal_ratings.json.gz'))); vz = collections.defaultdict(list)
+mom = {y: (np.mean([v[5] for v in V if v[3] == y]), np.std([v[5] for v in V if v[3] == y])) for y in {v[3] for v in V}}
+for n, pos, fr, y, stars, x in V: vz[y, names.key(n)].append((fr, (x - mom[y][0]) / mom[y][1]))
+for r in A:
+    c = [z for fr, z in vz[r['s'] + 1, names.key(r['name'])] if names.same_team(fr, r['team'])] if r['e'] else []
+    r['z'] = float(c[0]) if c else None
+out['rated'] = {int(y): sum(v[3] == y for v in V) for y in sorted(mom)}
+
 E = [r for r in A if r['e']]; classes = sorted({r['cls'] for r in E})
-arms = {'A': (lambda r: 1, 'shift'), 'B': (lambda r: 1, 'slope'), 'C': (lambda r: r['years'] <= 2, 'shift'), 'D': (lambda r: r['g'] == 'QB', 'shift')}
+arms = {'A': (lambda r: 1, 'shift'), 'B': (lambda r: 1, 'slope'), 'C': (lambda r: r['years'] <= 2, 'shift'), 'D': (lambda r: r['g'] == 'QB', 'shift'), 'E': (lambda r: r['z'] is not None, 'rating')}
 out['arms'] = {}
 for a, (f, kind) in arms.items():
     Q = [r for r in E if f(r)]; g = []; fits = {}
     for c in classes:
         tr = [r for r in Q if r['cls'] != c]
         if kind == 'shift': k = np.mean([r['out'] - r['fvx'] for r in tr]); h = lambda r: max(20, r['fvx'] + k)
+        elif kind == 'rating':
+            k, k0 = np.polyfit([r['z'] for r in tr], [r['out'] - r['fvx'] for r in tr], 1); h = lambda r: max(20, r['fvx'] + k0 + k * r['z'])
         else: k = sum((r['out'] - 20) * (r['fvx'] - 20) for r in tr) / sum((r['fvx'] - 20) ** 2 for r in tr); h = lambda r: 20 + k * (r['fvx'] - 20)
         fits[c] = round(float(k), 3)
         g += [(r, (r['out'] - r['fvx']) ** 2 - (r['out'] - h(r)) ** 2) for r in Q if r['cls'] == c]
@@ -63,7 +74,7 @@ for a, (f, kind) in arms.items():
                       'gain30': round(float(np.mean(hi)), 2) if hi else None, 'n30': len(hi)}
 run = 0
 for i, a in enumerate(sorted(out['arms'], key=lambda a: -out['arms'][a]['t'])):
-    o = out['arms'][a]; run = max(run, min(1, .5 * math.erfc(o['t'] / 2 ** .5) * (4 - i))); o['holm'] = round(run, 4)
+    o = out['arms'][a]; run = max(run, min(1, .5 * math.erfc(o['t'] / 2 ** .5) * (len(arms) - i))); o['holm'] = round(run, 4)
     o['pass'] = bool(run < .0228 and o['t'] >= 2 and sum(v > 0 for v in o['byClass'].values()) >= 3 and (o['gain30'] or 0) >= 0)
     print(a, o)
 json.dump(out, open(os.path.join(HERE, 'results.json'), 'w'), indent=1)

@@ -1168,6 +1168,9 @@
   (`reading()` in college_returns.py), and an entrant FV 45+ or a QB with half his team's snaps whose only reports are headlines counts once a
   second outlet or another day backs him, or CFBD, RotoWire or Noah lists him (`hold()` in cfb_portal_track.py). A held row stays off the
   tracker, the declare file and the news; a portal report the tracker drops comes off the declare history and its news item comes down.
+- Portal FVs are not low as a group (Noah's question, Dec 23; `scripts/research/portal_fv_dec23/`, `prereg.md` first): entering changes no input, and 550
+  past entrants (drafts 2021-24) were given 21.9 and became 22.0. A shift, a slope, a term for first and second years, one for quarterbacks and 247's
+  transfer rating (`scripts/data/cfb_portal_ratings.json.gz`) all failed held out (retest `cfb_portal_fv_entrants`).
 - A false commitment or portal headline gets a case in `_test()` of cfb_portal_track.py (or college_returns.py's rules), never a
   hand fix in the data.
 

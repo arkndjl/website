@@ -6239,6 +6239,22 @@
    "trigger": "2026-27 in scripts/nba_games_hist.json.gz",
    "gate": "the walk-forward margin with mv against without it on 2026-27: MAE worse at t >= 1 takes mv out; else it stays. A form without lin (the fit's forward selection drops lin beside mv) is registered here as a second arm at t <= -2",
    "run_hint": "python3 scripts/research/audit_dec21/hoops/filters.py nba held (set LAST = 2027, clear scripts/.cache/filters)"
+  },
+  {
+   "key": "cfb_portal_fv_entrants",
+   "t": "CFB FV: transfer portal entrants graded apart from everyone else (shift, slope, first two years, QB, 247 transfer rating)",
+   "sp": [
+    "CFB"
+   ],
+   "ar": "fv",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Dec 23 2026 (scripts/research/portal_fv_dec23): 550 entrants of drafts 2021-24, QB to LB, were given 21.9 and became 22.0; the 52 graded 25+ were no lower than what they became (25-30: given 26.8, became 23.3). Held out by class all five arms made the grades worse: a shift t -2.47, a slope -1.16, first and second years -2.81, quarterbacks -0.62, 247's transfer rating -0.33. Too few to settle: 4 and 5 stars in their first two years, 17 rows, 4.2 under on NFL AV (t .88) and 1.6 over on draft slot",
+   "after": "nfl:draft:2027",
+   "lag": 30,
+   "trigger": "the 2025 and 2026 drafts have two NFL seasons behind them, and OL, CB and S have graded entrants",
+   "gate": "scripts/research/portal_fv_dec23/prereg.md, the same five arms, t >= 2 by player after Holm",
+   "run_hint": "extend cfb_alltime_rows (node scripts/cfb_fv_refit.mjs --alltime), then python3 scripts/research/portal_fv_dec23/test.py"
   }
  ]
 }
