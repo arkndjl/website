@@ -22,7 +22,9 @@ flatFit (OLS on [1, G0]: flat with its regression to the mean); the gate uses th
 Forms (3, pre-registered, OLS): pool [1, G0, P1, lnM0]; age = pool + [a, a^2, a M0/90]; agepos = pool + position
 dummies + [a x position, a^2, a M0/90]. A fourth since Nov 27 2026 (scripts/research/ctx_nov27/soccer, T2a: 1Y t -2.4
 to -3.8 at every share, 3Y RMSE lower at every share): agepossv = agepos + PS1, the S-1 and S-2 seasons' ARKSVAR pooled
-per 90 and shrunk like P (the season-only value of the same two seasons; soccer_players.proj_x sv).
+per 90 and shrunk like P (the season-only value of the same two seasons; soccer_players.proj_x sv). A fifth since Dec 23
+2026 (scripts/research/flagship_dec23): agepossvmv = agepossv + ln market value less the mean of the season's players, and
+that x M0 / 900, the value as of the snapshot's own day (Transfermarkt's valuation history; Jul 1 at f = 1).
 Leave one season out, prediction seasons 2017-2025 (1Y) / 2017-2023 (3Y). Paired t on squared error with players as
 units (a player's seasons averaged), seasons won, held-out calibration slope (target on prediction).
 Kept: the age form chosen (age or agepos, lower held RMSE at f = 1) beats the better baseline and the pool form at
@@ -149,6 +151,45 @@ def full_f(S):
     return fl
 
 
+def mv_hist():
+    """Understat id -> (days, values) of Transfermarkt's valuation history (the public dump's player_valuations)"""
+    import csv
+    import gzip
+    tm = defaultdict(list)
+    with gzip.open(os.path.join(HERE, '.cache', 'soccer_prospects', 'dump', 'player_valuations.csv.gz'), 'rt') as fh:
+        for r in csv.DictReader(fh):
+            v = float(r['market_value_in_eur'] or 0)
+            if v > 0:
+                tm[r['player_id']].append((r['date'][:10], v))
+    for v in tm.values():
+        v.sort()
+    return {u: tm[str(t)] for u, t in D.load(SP.MV_LINK)['p'].items() if str(t) in tm}
+
+
+def cut_days(S, f):
+    """{league: the day the snapshot at share f was taken} (Jul 1 at f = 1)"""
+    out = {}
+    for lg in D.BIG5:
+        d = D.us_league(lg, S) if f < 1 else None
+        ms = sorted((m for m in d['matches'] if m['res']), key=lambda m: m['t'] or '') if d else []
+        k = int(round(f * len(d['matches']))) if d else 0
+        out[lg] = ms[k]['t'][:10] if k < len(ms) else f'{S}-07-01'
+    return out
+
+
+def ln_mv(S, f, cur, hist):
+    """{player: ln value less the pool's mean} from the last valuation before the cut, 400 days old at most"""
+    import bisect
+    import datetime as dt
+    cut, rows = cut_days(S, f), []
+    for p, (mn, _, _, lg) in cur.items():
+        h = hist.get(p)
+        i = bisect.bisect_left(h, (cut[lg], 0)) - 1 if h else -1
+        if i >= 0 and (dt.date.fromisoformat(cut[lg]) - dt.date.fromisoformat(h[i][0])).days <= 400:
+            rows.append({'p': p, 'min': mn, 'mv': h[i][1]})
+    return SP.ln_values(rows)
+
+
 def spearman(a, b):
     ra, rb = np.argsort(np.argsort(a)), np.argsort(np.argsort(b))
     return float(np.corrcoef(ra, rb)[0, 1])
@@ -161,8 +202,9 @@ def main():
     # the season files carry GAR on the bottom-three line: snapshots taken on the fringe line would mix two scales
     assert snap.get('garLine') == 'bottom3', 'rerun --snaps: the snapshots are on the old replacement line'
     dob = SP.proj_dobs()
+    hist = mv_hist()
     res = {'note': 'pred = c . x, x = soccer_players.proj_x(); coefficients per season share f, linear in between',
-           'forms': ['pool', 'age', 'agepos', 'agepossv'], 'formsTried': 4, 'K': SP.PROJ_K, 'A0': SP.PROJ_A0}
+           'forms': ['pool', 'age', 'agepos', 'agepossv', 'agepossvmv'], 'formsTried': 5, 'K': SP.PROJ_K, 'A0': SP.PROJ_A0}
     for tgt in ('1y', '3y'):
         last = 2025 if tgt == '1y' else 2023
         res[tgt] = {'grid': []}
@@ -174,6 +216,7 @@ def main():
                 else:
                     cur, fl = SF[S], full_f(S)
                 nxt = SF.get(S + 1, {})
+                lv = ln_mv(S, f, cur, hist)
                 for p, (mn, g, pos, lg) in cur.items():
                     if p not in nxt or p not in dob or lg not in fl:
                         continue
@@ -183,7 +226,7 @@ def main():
                     age = SP.age_on(S, dob[p])
                     fx = max(fl[lg], 0.05)
                     sv = (ARKSV[S - 1].get(p, 0.0) if x1 else 0.0) + (ARKSV[S - 2].get(p, 0.0) if x2 else 0.0)
-                    X.append(SP.proj_x(mn, g, pos, age, pr, fx, sv)); Y.append(y); SS.append(S); PID.append(p)
+                    X.append(SP.proj_x(mn, g, pos, age, pr, fx, sv, lv.get(p, 0.0))); Y.append(y); SS.append(S); PID.append(p)
                     m0, g0 = mn / fx, g / fx
                     pool = (g + pr[1] + pr[3]) / max(mn + pr[0] + pr[2], 1) * m0     # pooled GAR a minute x paced minutes
                     k = 1 if tgt == '1y' else 3
@@ -196,6 +239,7 @@ def main():
                    'age': [cols.index(c) for c in ('one', 'g0', 'p1', 'lm0', 'a', 'a2', 'am')]}
             sel['agepos'] = sel['age'] + [cols.index(c) for c in ('d', 'm', 'fw', 'ad', 'am_', 'af')]
             sel['agepossv'] = sel['agepos'] + [cols.index('ps1')]
+            sel['agepossvmv'] = sel['agepossv'] + [cols.index('v'), cols.index('vm')]
             pr = {'flat': np.array(BF), 'poolAlone': np.array(BP)}
             seasons = sorted(set(SS.tolist()))
             for form, ix in sel.items():
@@ -225,13 +269,15 @@ def main():
                            'rho': round(float(np.mean([spearman(pr[form][SS == s], Y[SS == s]) for s in seasons])), 4)}
                 if form != 'pool' and form != 'flatFit':
                     g[form]['tVsPool'], _ = tstat(form, 'pool'); g[form]['wonVsPool'] = won(form, 'pool')
+                if form == 'agepossvmv':
+                    g[form]['tVsNoValue'], _ = tstat(form, 'agepossv'); g[form]['wonVsNoValue'] = won(form, 'agepossv')
                 g['players'] = npl
             g['rhoBase'] = round(float(np.mean([spearman(pr[base][SS == s], Y[SS == s]) for s in seasons])), 4)
             g['c'] = {form: [round(float(v), 5) for v in np.linalg.lstsq(X[:, ix], Y, rcond=None)[0]] for form, ix in sel.items()}
             res[tgt]['grid'].append(g)
             print(tgt, f, json.dumps({k: v for k, v in g.items() if k != 'c'}), flush=True)
         G = res[tgt]['grid']
-        pick = min(('age', 'agepos', 'agepossv'), key=lambda k: G[-1]['rmse'][k])
+        pick = min(('age', 'agepos', 'agepossv', 'agepossvmv'), key=lambda k: G[-1]['rmse'][k])
         res[tgt]['form'] = pick
         res[tgt]['kept'] = all(x[pick]['tVsBase'] <= -2 and x[pick]['tVsPool'] <= -2 and x[pick]['wonVsBase'] > len(range(S_FIRST, last + 1)) / 2
                                and 0.8 <= x[pick]['slope'] <= 1.2 for x in G)
@@ -241,6 +287,7 @@ def main():
         ix = {'pool': ['one', 'g0', 'p1', 'lm0'], 'age': ['one', 'g0', 'p1', 'lm0', 'a', 'a2', 'am']}
         ix['agepos'] = ix['age'] + ['d', 'm', 'fw', 'ad', 'am_', 'af']
         ix['agepossv'] = ix['agepos'] + ['ps1']
+        ix['agepossvmv'] = ix['agepossv'] + ['v', 'vm']
         for g in res[tgt]['grid']:
             full = dict(zip(ix[form], g['c'][form]))
             g['live'] = [full.get(c, 0.0) for c in SP.PROJ_COLS]

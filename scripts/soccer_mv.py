@@ -700,6 +700,7 @@ def current():
                  'dob': {p: b for p, b in dobs.items() if p not in L['p']}})        # birth dates of new links (projections)
     attach(S, J['players'])
     SP.proj_attach(S, J['players'], SP.league_share(S, J['players']))                               # now with the new links' ages
+    SP.rate_attach(S, J['players'])                         # p/90 reads the value just attached
     J['mv'] = mv_meta(F, key)
     open(fn, 'w').write(json.dumps(J, separators=(',', ':'), allow_nan=False))
     print(S, key, len(rows), 'valued of', len(J['players']), '| new links', len(new), flush=True)
