@@ -1,0 +1,417 @@
+diff --git a/scripts/cbb_board_absent.py b/scripts/cbb_board_absent.py
+index ef744d3..a64e491 100644
+--- a/scripts/cbb_board_absent.py
++++ b/scripts/cbb_board_absent.py
+@@ -28,7 +28,7 @@ MIN_WINS = 4
+ 
+ def stage_at(C, e, lr):
+     mu, sd, W = np.array(C['mean']), np.array(C['sd']), [np.array(w) for w in C['w']]
+-    z = (np.array([e, max(lr, C['fill'])]) - mu) / sd
++    z = (np.array([float(F.stage_x(C, e)), max(lr, C['fill'])]) - mu) / sd
+     ps = np.cumprod([1 / (1 + math.exp(-max(-30, min(30, w[0] + w[1:] @ z)))) for w in W])
+     return F.FLOOR + 10 * (ps[0] + ps[1] + ps[2]) + (C['topMean'] - 50) * ps[3]
+ 
+diff --git a/scripts/cbb_draftday.py b/scripts/cbb_draftday.py
+index 33367a6..7c5d18d 100644
+--- a/scripts/cbb_draftday.py
++++ b/scripts/cbb_draftday.py
+@@ -87,14 +87,15 @@ def build():
+     # the live board (next season's rosters): a 2026 player on it came back
+     A = json.load(open(os.path.join(D.ROOT, 'static', 'data', 'cbb-all.json'))); ci = {k: i for i, k in enumerate(A['cols'])}
+     live = N.Matcher([{'name': r[ci['name']], 'team': r[ci['team']]} for r in A['rows']], name='name', team='team', pos=None, sport='basketball')
+-    pre, ex = [], []
++    every, ex = [], []
+     for c in careers:
+         y = c['nba']['fvx']
+         for i, s in enumerate(c['seasons']):
+             if s['year'] < 2009: continue
+             base = {'pid': c['pid'], 'name': c['name'], 'team': s['team'], 'brole': s['role'], 'yr': s['yr'], 'year': s['year'], 'last': c['last'],
+                     'y': y, 'cls': (c['last'] - 2009) % F.FOLDS, 'nba': c['nba'], 'final': i == len(c['seasons']) - 1}
+-            if i and s['year'] in TRAIN and c['last'] <= 2020: pre.append(dict(base, f=F.features(c, i)))
++            if c['last'] <= F.OPEN[1] and (s['year'] >= F.OPEN[0] or (s['year'] in TRAIN and c['last'] <= 2020)):
++                every.append(dict(base, f=F.features(c, i), pick=c['nba']['pick'], games=c['nba']['games'], agd=F.draft_age(c)))
+             ex.append(dict(base, f=exit_features(c, i)))
+     # who left after 2026: drafted that June, or not on the 2026-27 board
+     for r in ex:
+@@ -107,15 +108,17 @@ def build():
+ 
+     # E[FV] at season's end: out of fold for the training rows (the returner model refit with the player's class held
+     # out, shipped drivers and penalties), the shipped model for later seasons
+-    Xp, Xt, Xf = (F.matrix(rs, mod['kept']) for rs in (pre, tr, fwd))
+-    fp, ft = np.array([r['cls'] for r in pre]), np.array([r['cls'] for r in tr])
+-    idx = list(range(len(mod['kept'])))
++    pre = [r for r in every if not r['f']['newcomer'] and r['year'] in TRAIN and r['last'] <= 2020]
++    Xt, Xf = (F.matrix(rs, mod['kept']) for rs in (tr, fwd))
++    ft, fo = np.array([r['cls'] for r in tr]), np.array([r['cls'] if r['last'] <= F.OPEN[1] else -1 for r in fwd])
++    idx = list(range(len(mod['kept']))); ho = {}
+     for k in range(F.FOLDS):
+-        m = F.fit([r for r, t in zip(pre, fp != k) if t], Xp[fp != k], idx, mod['lam'])
++        m = F.fit_open(every, pre, mod['kept'], mod['lam'], k); ho[k] = m
+         for r, e in zip([r for r, t in zip(tr, ft == k) if t], F.predict(m, Xt[ft == k])[2]): r['f']['e'] = float(e)
+     full = {'std': F.Std(np.zeros((1, len(idx)))), 'idx': idx, 'w': [np.array(w) for w in mod['w']]}
+     full['std'].m, full['std'].s = np.array(mod['mean']), np.array(mod['sd'])
+-    for r, e in zip(fwd, F.predict(full, Xf)[2]): r['f']['e'] = float(e)
++    for k in range(-1, F.FOLDS):      # an open career's draft slot is in the fit, so his class is left out here too
++        for r, e in zip([r for r, t in zip(fwd, fo == k) if t], F.predict(ho.get(k, full), Xf[fo == k])[2]): r['f']['e'] = float(e)
+ 
+     # the June boards
+     jr, sch, seen = F.june_ranks(), F.june_schools(), defaultdict(int)
+diff --git a/scripts/cbb_fit.py b/scripts/cbb_fit.py
+index 4143520..10ec836 100644
+--- a/scripts/cbb_fit.py
++++ b/scripts/cbb_fit.py
+@@ -48,6 +48,7 @@ from cbb_link import TIERS
+ 
+ TRAIN = range(2009, 2017)
+ TEST = range(2017, 2027)
++OPEN = (2017, 2025)         # college exits whose NBA careers are still open: draft slot odds stand in (open_rows)
+ HELD = range(2017, 2020)    # held-out boards for the driver ledger, scored on the common-horizon outcome (horizon_fv)
+ HORIZON = 6                 # common horizon: best 3 of the first six NBA seasons after college (fewer, at least 3, if not yet played)
+ MIN_H = 3
+@@ -113,6 +114,11 @@ WPP = 0.01243          # wins a point of margin (scripts/cbb_tabs.py, 2025-26 te
+ CTX = {}
+ 
+ 
++def draft_age(c):
++    """his age in the June his college ended (22 when no birth date is known or implied)"""
++    return D.age_on(D.dob_est(c.get('dob'), c['seasons']), c['last'], 6, 25) or 22.0
++
++
+ def set_context(careers):
+     """the team context features() reads: per (team, season) the players listed (history: who played; the live board:
+     the roster) with their minutes, each player-season's WAR and recruiting -ln rank (On3 / 247). Call it with every
+@@ -269,15 +275,17 @@ class Std:
+         return np.clip(np.nan_to_num(Z), -self.clip, self.clip) if self.clip else np.nan_to_num(Z)
+ 
+ 
+-def logit_fit(Z, y, lam):
++def logit_fit(Z, y, lam, wt=None):
++    """ridge logistic; y may be a chance (an open career's odds, open_rows) and wt a row's weight"""
+     n, k = Z.shape
+-    A = np.hstack([np.ones((n, 1)), Z]); w = np.zeros(k + 1)
+-    w[0] = math.log(max(y.mean(), 1e-4) / max(1 - y.mean(), 1e-4))
++    v = np.ones(n) if wt is None else wt
++    A = np.hstack([np.ones((n, 1)), Z]); w = np.zeros(k + 1); m = float(np.average(y, weights=v))
++    w[0] = math.log(max(m, 1e-4) / max(1 - m, 1e-4))
+     P = np.eye(k + 1) * lam; P[0, 0] = 1e-3
+     for _ in range(60):
+         p = 1 / (1 + np.exp(-(A @ w)))
+-        g = A.T @ (p - y) + P @ w
+-        H = (A * np.maximum(p * (1 - p), 1e-9)[:, None]).T @ A + P
++        g = A.T @ (v * (p - y)) + P @ w
++        H = (A * (v * np.maximum(p * (1 - p), 1e-9))[:, None]).T @ A + P
+         step = np.linalg.solve(H, g)
+         step *= min(1.0, 2.0 / max(1e-12, np.abs(step).max()))   # damped: no step moves a weight by more than 2
+         w -= step
+@@ -341,12 +349,49 @@ def fit(rows, X, idx, lam, clip=4):
+     std = Std(X[:, idx], clip); Z = std(X[:, idx])
+     ws = []
+     lams = lam if isinstance(lam, (list, tuple)) else [lam] * len(LADDER)
++    open_ = any('q' in r for r in rows)
++    if open_: Q = np.array([r['q'] if 'q' in r else [float(r['y'] >= t) for t in LADDER] for r in rows], float)
+     for j, t in enumerate(LADDER):
++        if open_:      # an open career counts on a rung by its chance of reaching the rung below
++            v = Q[:, j - 1] if j else np.ones(len(Q)); on = v > 1e-6
++            ws.append(logit_fit(Z[on], Q[on, j] / v[on], lams[j] * max(1.0, v.sum() / 1000), v[on]))
++            continue
+         on = y >= (LADDER[j - 1] if j else -1)
+         ws.append(logit_fit(Z[on], (y[on] >= t).astype(float), lams[j] * max(1.0, on.sum() / 1000)))   # small upper rungs keep a full penalty
+     return {'std': std, 'idx': idx, 'w': ws}
+ 
+ 
++def slot_odds(rows):
++    """the odds of each rung from where a player was drafted and his age then, fit on finished careers (college exits
++    2009-20, one row a player): a ladder on -ln pick and draft age for the drafted, the flat rate for an undrafted
++    player who got NBA games, and nobody else reaches a rung. Returns row -> [P(30+), P(40+), P(50+), P(60+)]."""
++    pl = list({r['pid']: r for r in rows if 2009 <= r['last'] <= 2020}.values())
++    X = lambda rs: np.array([[-math.log(r['pick']), r['agd']] for r in rs], float)
++    dr = [r for r in pl if r['pick']]; m = fit(dr, X(dr), [0, 1], 1.0, None)
++    ud = [r['y'] for r in pl if not r['pick'] and r['games']]
++    u = [float(np.mean([y >= t for y in ud])) for t in LADDER]
++    def f(r):
++        if r['pick']: return [float(v) for v in predict(m, X([r]))[1][0]]
++        return u if r['games'] else [0.0] * len(LADDER)
++    return f
++
++
++def open_rows(rows, hold=None):
++    """the 2017-26 boards as training rows (Dec 23 2026): players whose college ended 2017-25 have NBA careers too short
++    to grade, so each takes the odds of his draft slot (slot_odds) in place of an outcome. hold: a college class fold
++    left out of both. Fit beside the 2009-16 boards; scripts/research/cbb_fv_dec23/prereg.md, arm C2."""
++    keep = [r for r in rows if r['cls'] != hold]
++    so = slot_odds(keep)
++    return [dict(r, q=so(r)) for r in keep if r['year'] >= OPEN[0] and OPEN[0] <= r['last'] <= OPEN[1]]
++
++
++def fit_open(rows, train, kept, lam, hold=None):
++    """a player model on the finished careers (train) and the open ones of the same group; rows: every group's rows"""
++    new = train[0]['f']['newcomer']
++    tr = [r for r in train if r['cls'] != hold] + [r for r in open_rows(rows, hold) if r['f']['newcomer'] == new]
++    return fit(tr, matrix(tr, kept), list(range(len(kept))), lam)
++
++
+ def rung_dev(P, y):
+     out = []
+     for j, t in enumerate(LADDER):
+@@ -805,6 +850,16 @@ def top_realized(rows, e, n=10):
+     return float(np.mean(out))
+ 
+ 
++def log_e(e):
++    """the board stage's reading of the model's E[FV]: ln(E - 20 + .25). On the raw score the stage's straight line had to
++    run through 37,000 rows on the 20 floor and a few hundred above 30 (Dec 23 2026; cbb_fv_dec23, B1)"""
++    return np.log(np.maximum(np.asarray(e, float) - FLOOR, 0) + .25)
++
++
++def stage_x(C, e):
++    return log_e(e) if (C or {}).get('form') == 'log' else e
++
++
+ def board_stage(train, ranks):
+     """a second ladder on two inputs, the model's out-of-fold E[FV] and where the June boards had him (-ln consensus
+     rank, CONS_FILL if on neither), fit on the 2009-16 boards; kept only if it lowers out-of-sample deviance in 4 of 5
+@@ -824,11 +879,11 @@ def board_stage(train, ranks):
+         k = (r['year'] + 0, D.norm(r['name']))
+         v = ranks.get(k)
+         if v is not None and seen[k] > 1 and not any(N.same_team(r['team'], x) for x in sch.get(k, ())): v = None
+-        rr.append({'pid': r['pid'], 'y': r['y'], 'year': r['year'], 'raw': r['e'], 'f': {'e': r['e'], 'lr': v if v is not None else CONS_FILL, 'on': v is not None}})
++        rr.append({'pid': r['pid'], 'y': r['y'], 'year': r['year'], 'raw': r['e'], 'f': {'e': r['e'], 'x': float(log_e(r['e'])), 'lr': v if v is not None else CONS_FILL, 'on': v is not None}})
+     y = np.array([r['y'] for r in rr], float)
+     folds = folds_of(rr)
+     res = {}
+-    for name, cols in (('model', ['e']), ('model + boards', ['e', 'lr'])):
++    for name, cols in (('model', ['x']), ('model + boards', ['x', 'lr'])):
+         X = matrix(rr, cols); idx = list(range(len(cols)))
+         devs = []
+         for g in (1, 3, 10, 30, 100, 300):
+@@ -846,7 +901,7 @@ def board_stage(train, ranks):
+     # than the model's E alone
+     top0 = round(top_realized(rr, np.array([r['raw'] for r in rr])), 2)
+     keep = helped >= MIN_FOLDS and res['model + boards']['r2'] > res['model']['r2'] and res['model + boards']['top10'] >= top0
+-    X = matrix(rr, ['e', 'lr'])
++    X = matrix(rr, ['x', 'lr'])
+     m = fit(rr, X, [0, 1], res['model + boards']['lam'], None)
+     # the chance of a June board and the rank there, from E[FV]
+     e = np.array([r['raw'] for r in rr]); on = np.array([r['f']['on'] for r in rr], float); lr = np.array([r['f']['lr'] for r in rr])
+@@ -859,7 +914,7 @@ def board_stage(train, ranks):
+     w = np.array([w[0] - w[1] * em / es, w[1] / es])      # back on the E[FV] scale
+     d = np.polyfit(e[on == 1], lr[on == 1], 1)
+     sd = float(np.std(lr[on == 1] - np.polyval(d, e[on == 1]), ddof=2))
+-    out = {'keep': bool(keep), 'foldsHelped': helped, 'model': {k: v for k, v in res['model'].items() if k not in ('folds', '_oof')},
++    out = {'keep': bool(keep), 'form': 'log', 'foldsHelped': helped, 'model': {k: v for k, v in res['model'].items() if k not in ('folds', '_oof')},
+            'withBoards': {k: v for k, v in res['model + boards'].items() if k not in ('folds', '_oof')}, 'rows': len(rr), 'onBoards': int(on.sum()),
+            'mean': [round(float(x), 6) for x in m['std'].m], 'sd': [round(float(x), 6) for x in m['std'].s],
+            'w': [[round(float(x), 6) for x in ww] for ww in m['w']], 'topMean': TOP_MEAN, 'fill': CONS_FILL,
+@@ -890,7 +945,7 @@ def preseason_sim(rr, C, sims=PRE_SIMS, seed=7):
+         off.append([rk for k, rk in b.items() if k not in es[y]])
+     pairs = np.array(pairs, float); off_per = np.mean([len(o) for o in off]); off_rk = sum(off, []); size = int(np.mean(sizes))
+     lj = np.log(pairs[:, 0])
+-    folds = folds_of(rr); X = matrix(rr, ['e', 'lr']); Cs = {}
++    folds = folds_of(rr); X = matrix(rr, ['x', 'lr']); Cs = {}
+     for k in np.unique(folds):
+         tr = folds != k
+         m = fit([r for r, t in zip(rr, tr) if t], X[tr], [0, 1], C['withBoards']['lam'], None)
+@@ -954,8 +1009,10 @@ def board_e(e, lr_pre, C, att=None, live=False):
+     if not C or not C.get('keep'): return e, None
+     mu, sd, W = np.array(C['mean']), np.array(C['sd']), [np.array(w) for w in C['w']]
+ 
++    x0 = float(stage_x(C, e))
++
+     def at(lr):
+-        z = (np.array([e, max(lr, C['fill'])]) - mu) / sd
++        z = (np.array([x0, max(lr, C['fill'])]) - mu) / sd
+         if C.get('clip', 4): z = np.clip(z, -4, 4)
+         ps = np.cumprod([1 / (1 + math.exp(-max(-30, min(30, w[0] + w[1:] @ z)))) for w in W])
+         return np.array([ps[0], FLOOR + 10 * (ps[0] + ps[1] + ps[2]) + (C['topMean'] - 50) * ps[3]])
+@@ -1040,7 +1097,7 @@ def row_dev(P, y):
+     return out
+ 
+ 
+-def nested(rows, cands, label):
++def nested(rows, cands, label, every):
+     """out-of-fold E[FV] with the driver selection redone inside each outer fold (#26, Oct 25 2026): the outer folds hold
+     out whole college classes (r['cls']), so the folds that pick the drivers never score them and the shrink,
+     calibration and past-board grades read honest forecasts. (The shrink stays .81 on these: the old reuse of the
+@@ -1050,7 +1107,7 @@ def nested(rows, cands, label):
+     for k in np.unique(folds):
+         a = [r for r, f in zip(rows, folds) if f != k]; b = np.where(folds == k)[0]
+         sel = select(a, cands, f'{label} (outer fold {k})')
+-        m = fit(a, matrix(a, sel['kept']), list(range(len(sel['kept']))), sel['lam'])
++        m = fit_open(every, a, sel['kept'], sel['lam'], k)
+         P[b] = predict(m, matrix([rows[i] for i in b], sel['kept']))[1]
+         kept.append(sel['kept'])
+     return P, kept
+@@ -1101,7 +1158,7 @@ def main():
+             if s['year'] < 2009: continue
+             rows.append({'pid': c['pid'], 'cls': (c['last'] - 2009) % FOLDS, 'name': c['name'], 'team': s['team'], 'brole': s['role'], 'conf': s['conf'], 'yr': s['yr'], 'ht': s['ht'],
+                          'year': s['year'], 'last': c['last'], 'y': c['nba']['fvx'], 'yh': c['nba']['fvh'], 'yfull': c['nba']['fvx'], 'role': c['nba']['role'], 'peak': c['nba']['peak'], 'xpm': c['nba']['peakXpm'],
+-                         'pick': c['nba']['pick'], 'draft': c['nba']['draft'], 'f': features(c, i),
++                         'pick': c['nba']['pick'], 'draft': c['nba']['draft'], 'games': c['nba']['games'], 'agd': draft_age(c), 'f': features(c, i),
+                          'bpm_now': s['bpm'], 'xpm_now': XH.get(c['pid'], s['year'], 'xpm', s['bpm']), 'mpt_now': (s['mp'] or 0) * (s['gp'] or 0)})
+     # the fit rows read pARKPM point in time (the walking refit in scripts/cbb_xpm_hist.py), as the held-out test did: the
+     # frozen coefficients have seen each row's next season, which would overweight the term
+@@ -1122,15 +1179,29 @@ def main():
+     TOP_MEAN = round(float(np.mean(tops)), 2)
+     print(f'mean FV of the 60+ careers: {TOP_MEAN} ({len(tops)} careers)')
+     models, nest, books = {}, {}, {}
++    # --weights: the shipped drivers and penalties kept (no selection), everything downstream of the weights refit; about 1 min
++    old = json.load(open(OUT)) if '--weights' in sys.argv else None
+     for grp, cands in (('newcomer', NEW_CANDS), ('returner', RET_CANDS)):
+         tr = [r for r in train if r['f']['newcomer'] == (grp == 'newcomer')]
+-        sel = select(tr, cands, grp)
+-        X = matrix(tr, sel['kept'])
+-        m = fit(tr, X, list(range(len(sel['kept']))), sel['lam'])
++        sel = {k: old['models'][grp][k] for k in ('kept', 'lam', 'r2', 'evidence', 'dropped')} if old else select(tr, cands, grp)
++        m = fit_open(rows, tr, sel['kept'], sel['lam'])
++        # open careers on later boards read a model with their class left out too: their draft slot is in the fit
++        late = [r for r in rows if r['year'] >= OPEN[0] and r['last'] <= OPEN[1] and r['f']['newcomer'] == (grp == 'newcomer')]
++        P = np.zeros((len(tr), len(LADDER)))
++        for k in range(FOLDS):
++            mk = fit_open(rows, tr, sel['kept'], sel['lam'], k)
++            b = [i for i, r in enumerate(tr) if r['cls'] == k]; P[b] = predict(mk, matrix([tr[i] for i in b], sel['kept']))[1]
++            lk = [r for r in late if r['cls'] == k]
++            for r, e in zip(lk, predict(mk, matrix(lk, sel['kept']))[2]): r['oof'] = float(e)
++        if old:
++            for r, e in zip(tr, expected(P)): r['oof'] = float(e)
++            books[grp], nest[grp] = old['models'][grp]['ledger'], old['models'][grp]['nested']
++            print(f"{grp}: OOS pseudo-R2 {1 - deviance(P, np.array([r['y'] for r in tr], float)):.4f} on the shipped drivers"); models[grp] = (sel, m)
++            continue
+         books[grp] = ledger(tr, sel, grp, [r for r in held if r['f']['newcomer'] == (grp == 'newcomer')])
+         # out-of-fold predictions for the training boards (what the past-season grades, the shrink and the calibration
+         # read), the selection redone inside each fold
+-        P, ks = nested(tr, cands, grp)
++        P, ks = nested(tr, cands, grp, rows)
+         for r, e in zip(tr, expected(P)): r['oof'] = float(e)
+         y = np.array([r['y'] for r in tr], float)
+         nest[grp] = {'r2': round(1 - deviance(P, y), 4), 'kept': ks}
+@@ -1193,7 +1264,7 @@ def main():
+     print('mean AUC picked that June:', bt['yardsticks'])
+ 
+     # projected college BPM
+-    xb = xb_block(rows)
++    xb = old['xbpm'] if old else xb_block(rows)
+ 
+     # the absolute grade (emap_fit): one map for the model's E (past boards, calibration) and one for E after the board
+     # stage (the live board reads the stage), each fit on its own out-of-fold scores
+@@ -1227,7 +1298,7 @@ def main():
+                  'starter': round(float(np.mean([x >= 45 for x in v])), 3), 'star': round(float(np.mean([x >= 60 for x in v])), 3)}
+              for t, v in sorted(cal.items(), reverse=True)}
+     print(f'graded FV -> outcome ({TRAIN[0]}-{TRAIN[-1] % 100} boards, out of fold):', calib)
+-    fit_out = {'asof': __import__('datetime').date.today().isoformat(), 'train': f'{TRAIN[0]}-{TRAIN[-1]}', 'floor': FLOOR,
++    fit_out = {'asof': __import__('datetime').date.today().isoformat(), 'train': f'{TRAIN[0]}-{TRAIN[-1]}', 'floor': FLOOR, 'open': f'{OPEN[0]}-{OPEN[1]}',
+                'models': {g: model_json(sel, m) for g, (sel, m) in models.items()}, 'xbpm': xb, 'cuts': cuts,
+                'fvTable': fv_table(careers, cuts, thr), 'xpmCuts': thr, 'validity': VALIDITY, 'calib': calib, 'backtest': bt,
+                'boards': cons, 'emap': emap, 'horizon': {'seasons': HORIZON, 'min': MIN_H, 'xpmCuts': hsc[HORIZON], 'note': 'the held-out ledger outcome (horizon_fv)'}}
+diff --git a/scripts/cbb_live_cal.py b/scripts/cbb_live_cal.py
+index 41e6b63..6b3beac 100644
+--- a/scripts/cbb_live_cal.py
++++ b/scripts/cbb_live_cal.py
+@@ -33,6 +33,14 @@ sys.path.insert(0, HERE); sys.path.insert(0, RES)
+ OUT = os.path.join(HERE, '..', 'data', 'cbb_live_cal.json')
+ 
+ 
++def rows_script(D):
++    """the row builder: with Barttorvik's game logs where the cache has them, else from the careers kit's season lines, which
++    is all these two maps and the past boards read (no dated rows)"""
++    logs = os.path.join(D.CACHE, 'games')
++    ok = os.path.isdir(logs) and os.listdir(logs)
++    return os.path.join(RES, 'build.py') if ok else os.path.join(HERE, 'research', 'cbb_fv_dec23', 'build_kit.py')
++
++
+ def main():
+     import subprocess
+     import cbb_data as D
+@@ -40,7 +48,7 @@ def main():
+         p = os.path.join(D.CACHE, f)
+         if os.path.exists(p) and '--keep-cache' not in sys.argv: os.remove(p)
+     if not os.path.exists(os.path.join(D.CACHE, 'fvdist_rows.pkl.gz')):
+-        subprocess.run([sys.executable, os.path.join(RES, 'build.py')], check=True)
++        subprocess.run([sys.executable, rows_script(D)], check=True)
+     import common as K
+     import sim as S
+     import test_a as TA
+diff --git a/scripts/cbb_past_end.py b/scripts/cbb_past_end.py
+index 0370a02..39207ef 100644
+--- a/scripts/cbb_past_end.py
++++ b/scripts/cbb_past_end.py
+@@ -47,7 +47,8 @@ def boards(A, K, S, years):
+ def main():
+     import cbb_data as D
+     if not os.path.exists(os.path.join(D.CACHE, 'fvdist_rows.pkl.gz')):
+-        subprocess.run([sys.executable, os.path.join(RES, 'build.py')], check=True)
++        import cbb_live_cal
++        subprocess.run([sys.executable, cbb_live_cal.rows_script(D)], check=True)
+     import common as K
+     import sim as S
+     import fv_dist, fv_scale
+diff --git a/scripts/research/cbb_fvdist_dec02/common.py b/scripts/research/cbb_fvdist_dec02/common.py
+index a3afa41..5767ca4 100644
+--- a/scripts/research/cbb_fvdist_dec02/common.py
++++ b/scripts/research/cbb_fvdist_dec02/common.py
+@@ -40,38 +40,40 @@ def fold_models():
+     by = {c['pid']: c for c in careers}
+     rows = []
+     for c in careers:
+-        if c['last'] > 2020: continue
++        if c['last'] > F.OPEN[1]: continue
+         for i, s in enumerate(c['seasons']):
+-            if s['year'] not in F.TRAIN: continue
++            if s['year'] < 2009 or (c['last'] > 2020 and s['year'] < F.OPEN[0]): continue
+             f = F.features(c, i)
+             if f.get('pxpm2') is not None and not f['newcomer']:
+                 pv = [x['year'] for x in c['seasons'] if x['year'] < s['year']]
+                 v = XH.get(c['pid'], pv[-1], 'px2') if pv else None
+                 if v is not None: f['pxpm2'] = v
+-            rows.append({'pid': c['pid'], 'name': c['name'], 'team': s['team'], 'year': s['year'], 'cls': (c['last'] - 2009) % F.FOLDS, 'y': c['nba']['fvx'], 'f': f})
++            rows.append({'pid': c['pid'], 'name': c['name'], 'team': s['team'], 'year': s['year'], 'cls': (c['last'] - 2009) % F.FOLDS, 'y': c['nba']['fvx'], 'f': f, 'last': c['last'],
++                         'pick': c['nba']['pick'], 'games': c['nba']['games'], 'agd': F.draft_age(c)})
+     tops = [c['nba']['fvx'] for c in careers if c['last'] in F.SCALE_CLASSES and c['nba']['fvx'] >= 60]
+     F.TOP_MEAN = round(float(np.mean(tops)), 2)
+-    M = {}
++    M = {}; every = rows
+     for grp in ('newcomer', 'returner'):
+         mod = FIT['models'][grp]
+-        tr = [r for r in rows if r['f']['newcomer'] == (grp == 'newcomer')]
++        tr = [r for r in every if r['f']['newcomer'] == (grp == 'newcomer') and r['year'] in F.TRAIN and r['last'] <= 2020]
+         X = F.matrix(tr, mod['kept']); idx = list(range(len(mod['kept']))); fo = np.array([r['cls'] for r in tr])
+-        full = F.fit(tr, X, idx, mod['lam'])
++        full = F.fit_open(every, tr, mod['kept'], mod['lam'])
+         print(grp, 'refit vs shipped weights, max abs diff', max(float(np.abs(np.array(a) - np.array(b)).max()) for a, b in zip(full['w'], mod['w'])))
+         M[grp] = {}
+         for k in range(F.FOLDS):
+-            m = F.fit([r for r, t in zip(tr, fo != k) if t], X[fo != k], idx, mod['lam'])
++            m = F.fit_open(every, tr, mod['kept'], mod['lam'], k)
+             M[grp][k] = {'m': m['std'].m, 's': m['std'].s, 'w': [np.array(w) for w in m['w']]}
+             for r, e in zip([r for r, t in zip(tr, fo == k) if t], F.predict(m, X[fo == k])[2]): r['e'] = float(e)
+         M[grp]['full'] = {'m': np.array(mod['mean']), 's': np.array(mod['sd']), 'w': [np.array(w) for w in mod['w']]}
+     # the board stage by class fold (C's penalties), on the out-of-fold preseason scores and the June boards
++    rows = [r for r in every if r['year'] in F.TRAIN and r['last'] <= 2020]
+     jr, sch, seen = F.june_ranks(), F.june_schools(), defaultdict(int)
+     for r in rows: seen[(r['year'], D.norm(r['name']))] += 1
+     rr = []
+     for r in rows:
+         k = (r['year'], D.norm(r['name'])); v = jr.get(k)
+         if v is not None and seen[k] > 1 and not any(N.same_team(r['team'], x) for x in sch.get(k, ())): v = None
+-        rr.append({'pid': r['pid'], 'y': r['y'], 'year': r['year'], 'cls': r['cls'], 'f': {'e': r['e'], 'lr': v if v is not None else F.CONS_FILL}})
++        rr.append({'pid': r['pid'], 'y': r['y'], 'year': r['year'], 'cls': r['cls'], 'f': {'e': float(F.stage_x(FIT['boards'], r['e'])), 'lr': v if v is not None else F.CONS_FILL}})
+     C = FIT['boards']; X = F.matrix(rr, ['e', 'lr']); fo = np.array([r['cls'] for r in rr]); S = {}
+     for k in range(F.FOLDS):
+         m = F.fit([r for r, t in zip(rr, fo != k) if t], X[fo != k], [0, 1], C['withBoards']['lam'], None)
+@@ -97,7 +99,7 @@ def load():
+     for k in ('y', 'pid', 'name', 'team', 'yr', 'brole', 'last', 'new', 'out', 'outh', 'draft', 'pick', 'final', 'full_n'):
+         A[k] = np.array([r[k] if r[k] is not None else np.nan for r in rows], dtype=object if k in ('pid', 'name', 'team', 'yr', 'brole') else float)
+     A['new'] = A['new'].astype(bool)
+-    A['fold'] = np.array([int((r['last'] - 2009) % F.FOLDS) if r['last'] <= 2020 else -1 for r in rows])
++    A['fold'] = np.array([int((r['last'] - 2009) % F.FOLDS) if r['last'] <= F.OPEN[1] else -1 for r in rows])
+     ND = len(R['check'])
+     A['e_pre'] = np.zeros(n); A['e_full'] = np.zeros(n); A['e_now'] = np.full((n, ND), np.nan); A['mins'] = np.zeros((n, ND))
+     A['p_pre'] = np.zeros(n)
+@@ -142,7 +144,7 @@ ABSENT = F.board_absent()
+ 
+ def stage_at(e, lr, S, top=None):
+     top = C0['topMean'] if top is None else top
+-    z0 = (e - S['mean'][0]) / S['sd'][0]; z1 = (np.maximum(lr, C0['fill']) - S['mean'][1]) / S['sd'][1]
++    z0 = (F.stage_x(C0, e) - S['mean'][0]) / S['sd'][0]; z1 = (np.maximum(lr, C0['fill']) - S['mean'][1]) / S['sd'][1]
+     ps = np.cumprod(np.column_stack([sig(w[0] + w[1] * z0 + w[2] * z1) for w in S['w']]), axis=1)
+     return F.FLOOR + 10 * (ps[:, 0] + ps[:, 1] + ps[:, 2]) + (top - 50) * ps[:, 3], ps
+ 

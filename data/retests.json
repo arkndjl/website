@@ -3256,7 +3256,13 @@
    "due": "2027-01-15",
    "trigger": "after the international map's call; refit cbb_fit boards.att on the December board, then cbb_live_cal.py",
    "gate": "cbb_live_cal backtest: top-300 squared error against the June boards t <= -2, no worse in the top 25",
-   "run_hint": "scripts/research/cbb_intl_dec05/att.py; scripts/cbb_live_cal.py"
+   "run_hint": "scripts/research/cbb_intl_dec05/att.py; scripts/cbb_live_cal.py",
+   "result": {
+    "d": "2026-12-23",
+    "v": "f",
+    "e": "Read by date (Dec 1, Jan 1, Feb 1) on the served headline, 2010-20 boards: top-300 squared error -.09 (t -1.21, 8 of 11) where -2 was asked, and with the class held out the date's own map read the June rank better in 3, 4 and 0 of 5 classes. The top ten was better on Dec 1 (t -2.18, 9 of 11). The first-board map stays",
+    "tt": -1.21
+   }
   },
   {
    "key": "cfb_portal_prov_unshrunk",
@@ -6333,6 +6339,52 @@
    "trigger": "a sixth draft, or PFN's 2024 grades for the three groups with NFL seasons behind them",
    "gate": "prereg.md test P: t >= 2 by player, most drafts",
    "run_hint": "python3 scripts/research/fv_boards_dec23/test.py"
+  },
+  {
+   "sp": [
+    "CBB"
+   ],
+   "ar": "fv",
+   "kind": "failed",
+   "how": "hand",
+   "key": "cbb_board_att_by_date",
+   "t": "CBB live board: the draft board map by date before 120 days out, a class more behind it",
+   "after": "nba:draft:2027",
+   "lag": 20,
+   "was": "Dec 23 2026: top 300 t -1.21, top ten on Dec 1 t -2.18 (9 of 11); four to five boards a date, the 2022 class with none before February",
+   "trigger": "the 2027 class's dated boards and final ranks",
+   "gate": "scripts/research/cbb_fv_dec23/prereg.md round 7: top 300 t <= -2 over the three dates, no date's top 100 to 5 worse at t >= 1, the June rank's log score better in all but one class a date",
+   "run_hint": "python3 scripts/research/cbb_fv_dec23/round7.py"
+  },
+  {
+   "sp": [
+    "CBB"
+   ],
+   "ar": "fv",
+   "kind": "failed",
+   "how": "hand",
+   "key": "cbb_stage_log_preseason",
+   "t": "CBB board stage: the log of the model score beside the score, under the preseason map only",
+   "due": "2027-10-10",
+   "was": "Dec 23 2026: preseason served top-300 squared error 115.6 to 113.5 (t -4.98, 10 of 11), Dec 1 t -9.41, Jan 1 t -5.91, then the top 25 and top ten worse on Feb 1 (t 2.75, 3.28), and the stage dips by .01 in the score",
+   "trigger": "before the 2027-28 preseason board, on the Barttorvik game logs so the dates are scored on the current model, with a form that never falls as the score rises",
+   "gate": "scripts/research/cbb_fv_dec23/prereg.md round 6",
+   "run_hint": "python3 scripts/research/cbb_fv_dec23/round6.py; live_c2.patch holds the live code"
+  },
+  {
+   "sp": [
+    "CBB"
+   ],
+   "ar": "fv",
+   "kind": "failed",
+   "how": "hand",
+   "key": "cbb_open_career_surrogate",
+   "t": "CBB FV: players drafted 2017-25 in the training on the odds of their draft slot",
+   "due": "2028-07-15",
+   "was": "Dec 23 2026: alone t -1.18 in preseason (6 of 11); with the log stage t -3.13 (9 of 11) and lottery AUC on the 2021-25 drafts .9405 to .9537 (t 3.14), but the top five came out worse (t 1.46 to 2.38) and the season-end boards flat at the top (Flagg 79 to 61)",
+   "trigger": "the 2017-20 exits with ten seasons behind them, or a stand-in outcome that tells a franchise player from a second pick (rookie-deal ARKPM beside the slot)",
+   "gate": "scripts/research/cbb_fv_dec23/prereg.md rounds 3 and 4: top 300 t <= -3, the top 25, 10 and 5 no worse at t >= 1 in preseason and June",
+   "run_hint": "python3 scripts/research/cbb_fv_dec23/core.py, round3.py, round4.py"
   }
  ]
 }
