@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-23T22:11:35Z",
+ "asof": "2026-12-23T23:54:17Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-12-23T22:04:24Z",
-  "ageH": 0.1,
+  "ageH": 1.8,
   "stale": false
  },
  "picks": [],
@@ -108,6 +108,22 @@
    "tm": 48.0
   },
   {
+   "id": "2026_16_JAX_DAL",
+   "sport": "nfl",
+   "kick": "2026-12-28T01:20:00Z",
+   "home": "DAL",
+   "away": "JAX",
+   "mk": "total",
+   "side": "under",
+   "line": 55.5,
+   "price": -123.0,
+   "edge": 4.5,
+   "x": null,
+   "why": "total market off",
+   "m": -3.0,
+   "tm": 51.0
+  },
+  {
    "id": "2026_16_CIN_IND",
    "sport": "nfl",
    "kick": "2026-12-26T21:30:00Z",
@@ -132,7 +148,7 @@
    "mk": "spread",
    "side": "home",
    "line": 5.5,
-   "price": -121.0,
+   "price": -123.0,
    "edge": 4.0,
    "x": null,
    "why": "spread market off",
@@ -148,7 +164,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": 101.0,
+   "price": -101.0,
    "edge": 3.9,
    "x": null,
    "why": "spread market off",
@@ -188,22 +204,6 @@
    "tm": 49.5
   },
   {
-   "id": "2026_16_JAX_DAL",
-   "sport": "nfl",
-   "kick": "2026-12-28T01:20:00Z",
-   "home": "DAL",
-   "away": "JAX",
-   "mk": "total",
-   "side": "under",
-   "line": 54.5,
-   "price": -105.0,
-   "edge": 3.5,
-   "x": null,
-   "why": "total market off",
-   "m": -3.0,
-   "tm": 51.0
-  },
-  {
    "id": "2026_16_WAS_MIN",
    "sport": "nfl",
    "kick": "2026-12-27T01:00:00Z",
@@ -220,6 +220,22 @@
    "tm": 42.0
   },
   {
+   "id": "2026_16_NE_NYJ",
+   "sport": "nfl",
+   "kick": "2026-12-27T18:00:00Z",
+   "home": "NYJ",
+   "away": "NE",
+   "mk": "total",
+   "side": "over",
+   "line": 40.5,
+   "price": -119.0,
+   "edge": 2.6,
+   "x": null,
+   "why": "total market off",
+   "m": 2.8,
+   "tm": 43.1
+  },
+  {
    "id": "2026_16_LA_SEA",
    "sport": "nfl",
    "kick": "2026-12-26T01:15:00Z",
@@ -228,7 +244,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -107.0,
+   "price": -109.0,
    "edge": 1.7,
    "x": null,
    "why": "spread market off",
@@ -250,22 +266,6 @@
    "why": "spread market off",
    "m": 4.9,
    "tm": 45.5
-  },
-  {
-   "id": "2026_16_NE_NYJ",
-   "sport": "nfl",
-   "kick": "2026-12-27T18:00:00Z",
-   "home": "NYJ",
-   "away": "NE",
-   "mk": "total",
-   "side": "over",
-   "line": 41.5,
-   "price": -105.0,
-   "edge": 1.6,
-   "x": null,
-   "why": "total market off",
-   "m": 2.8,
-   "tm": 43.1
   },
   {
    "id": "2026_16_TB_ATL",
@@ -333,7 +333,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": 101.0,
+   "price": -101.0,
    "edge": 3.9,
    "ev": null,
    "units": 0.0,
@@ -357,7 +357,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -107.0,
+   "price": -109.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -440,9 +440,9 @@
   "2026_16_NE_NYJ": {
    "mk": "total",
    "side": "over",
-   "line": 41.5,
-   "price": -105.0,
-   "edge": 1.6,
+   "line": 40.5,
+   "price": -119.0,
+   "edge": 2.6,
    "ev": null,
    "units": 0.0,
    "home": "NYJ",
@@ -488,9 +488,9 @@
   "2026_16_JAX_DAL": {
    "mk": "total",
    "side": "under",
-   "line": 54.5,
-   "price": -105.0,
-   "edge": 3.5,
+   "line": 55.5,
+   "price": -123.0,
+   "edge": 4.5,
    "ev": null,
    "units": 0.0,
    "home": "DAL",
@@ -501,7 +501,7 @@
    "mk": "spread",
    "side": "home",
    "line": 5.5,
-   "price": -121.0,
+   "price": -123.0,
    "edge": 4.0,
    "ev": null,
    "units": 0.0,
@@ -562,16 +562,16 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 11136,
+  "snapshots": 11151,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 4459,
-    "clvRet": -0.0372,
-    "clvT": -31.03,
+    "clvN": 4465,
+    "clvRet": -0.0373,
+    "clvT": -31.09,
     "clv": 0.26,
     "beat": 0.316,
-    "still": 0.553
+    "still": 0.554
    },
    {
     "when": "6-24h",
@@ -2978,7 +2978,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-23T22:11:35Z",
+ "checked": "2026-12-23T23:54:17Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

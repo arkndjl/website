@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-23T22:11:40Z",
+ "asof": "2026-12-23T23:54:23Z",
  "recenter": {
-  "2026-12-23": 0.1
+  "2026-12-23": 0.07
  },
  "monitor": {
   "clocks": {
@@ -1929,76 +1929,13 @@
  },
  "model": {
   "asof": "2026-12-23T22:00:07Z",
-  "ageH": 0.2,
+  "ageH": 1.9,
   "stale": false
  },
  "picks": [],
- "paperPicks": [
-  {
-   "id": "401920578",
-   "espn": "401920578",
-   "sport": "cbb",
-   "kick": "2026-12-23T20:00:00Z",
-   "home": "UConn",
-   "away": "Georgetown",
-   "mk": "total",
-   "side": "over",
-   "line": 148.5,
-   "price": 114,
-   "p": 0.48,
-   "ev": 0.028,
-   "units": 0.25,
-   "edge": 3.6,
-   "x": 3.0,
-   "pDU": 0.4803,
-   "evDU": 0.0278,
-   "bk": "poly",
-   "lineM": 146.5,
-   "seg": "conf: BE",
-   "m": 14.8,
-   "tm": 150.1,
-   "tmRaw": 150.1,
-   "flagged": "2026-12-23T15:21:19Z",
-   "paper": true,
-   "betTo": 149.0,
-   "close": 144.5,
-   "now": null
-  }
- ],
+ "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "401920576",
-   "sport": "cbb",
-   "kick": "2026-12-23T23:00:00Z",
-   "home": "Butler",
-   "away": "Marquette",
-   "mk": "total",
-   "side": "over",
-   "line": 143.5,
-   "price": -126.0,
-   "edge": 2.2,
-   "x": 3.0,
-   "why": "edge under 3 (conf: BE)",
-   "m": -8.2,
-   "tm": 145.7
-  },
-  {
-   "id": "401917589",
-   "sport": "cbb",
-   "kick": "2026-12-23T23:00:00Z",
-   "home": "Oregon State",
-   "away": "Santa Clara",
-   "mk": "spread",
-   "side": "away",
-   "line": 2.5,
-   "price": 101.0,
-   "edge": 1.3,
-   "x": 4.0,
-   "why": "edge under 4 (venue: neutral)",
-   "m": 1.2,
-   "tm": 166.6
-  },
   {
    "id": "401920577",
    "sport": "cbb",
@@ -2007,13 +1944,29 @@
    "away": "St. John's",
    "mk": "total",
    "side": "under",
-   "line": 140.5,
-   "price": -107.0,
-   "edge": 0.8,
+   "line": 141.5,
+   "price": -116.0,
+   "edge": 1.8,
    "x": 3.0,
    "why": "edge under 3 (conf: BE)",
    "m": -8.0,
    "tm": 139.7
+  },
+  {
+   "id": "401911194",
+   "sport": "cbb",
+   "kick": "2026-12-24T00:00:00Z",
+   "home": "Dayton",
+   "away": "SE Louisiana",
+   "mk": "spread",
+   "side": "home",
+   "line": 15.5,
+   "price": -112.0,
+   "edge": 2.2,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
+   "m": 17.7,
+   "tm": 141.4
   },
   {
    "id": "401921738",
@@ -2030,59 +1983,19 @@
    "why": "edge under 6 (season: late)",
    "m": 21.3,
    "tm": 147.1
-  },
-  {
-   "id": "401911194",
-   "sport": "cbb",
-   "kick": "2026-12-24T00:00:00Z",
-   "home": "Dayton",
-   "away": "SE Louisiana",
-   "mk": "spread",
-   "side": "home",
-   "line": 16.5,
-   "price": -112.0,
-   "edge": 1.2,
-   "x": 4.5,
-   "why": "edge under 4.5 (season: late)",
-   "m": 17.7,
-   "tm": 141.4
   }
  ],
  "games": {
   "401920577": {
    "mk": "total",
    "side": "under",
-   "line": 140.5,
-   "price": -107.0,
-   "edge": 0.8,
+   "line": 141.5,
+   "price": -116.0,
+   "edge": 1.8,
    "ev": null,
    "units": 0.0,
    "home": "Seton Hall",
    "away": "St. John's",
-   "state": "under"
-  },
-  "401920576": {
-   "mk": "total",
-   "side": "over",
-   "line": 143.5,
-   "price": -126.0,
-   "edge": 2.2,
-   "ev": null,
-   "units": 0.0,
-   "home": "Butler",
-   "away": "Marquette",
-   "state": "under"
-  },
-  "401917589": {
-   "mk": "spread",
-   "side": "away",
-   "line": 2.5,
-   "price": 101.0,
-   "edge": 1.3,
-   "ev": null,
-   "units": 0.0,
-   "home": "Oregon State",
-   "away": "Santa Clara",
    "state": "under"
   },
   "401921738": {
@@ -2100,9 +2013,9 @@
   "401911194": {
    "mk": "spread",
    "side": "home",
-   "line": 16.5,
+   "line": 15.5,
    "price": -112.0,
-   "edge": 1.2,
+   "edge": 2.2,
    "ev": null,
    "units": 0.0,
    "home": "Dayton",
@@ -2111,25 +2024,25 @@
   }
  },
  "record": {
-  "n": 430,
-  "w": 216,
+  "n": 431,
+  "w": 217,
   "l": 214,
-  "units": -10.5,
-  "roi": -0.024,
-  "t": -0.51,
+  "units": -9.3,
+  "roi": -0.022,
+  "t": -0.45,
   "ev": 0.071,
   "sized": {
-   "units": 0.7,
-   "risked": 257.2,
-   "roi": 0.003,
-   "bank": 1.0005
+   "units": 1.0,
+   "risked": 257.5,
+   "roi": 0.004,
+   "bank": 1.0034
   },
-  "clvN": 430,
-  "clvRet": -0.001,
-  "clvT": -0.19,
-  "clv": 0.53,
-  "beat": 0.386,
-  "still": 0.314,
+  "clvN": 431,
+  "clvRet": -0.0013,
+  "clvT": -0.25,
+  "clv": 0.52,
+  "beat": 0.385,
+  "still": 0.313,
   "byMarket": {
    "spread": {
     "clvN": 151,
@@ -2150,24 +2063,24 @@
     "n": 35
    },
    "total": {
-    "clvN": 244,
-    "clvRet": 0.0048,
-    "clvT": 0.67,
-    "clv": 0.79,
-    "beat": 0.459,
-    "still": 0.27,
-    "n": 244
+    "clvN": 245,
+    "clvRet": 0.0042,
+    "clvT": 0.59,
+    "clv": 0.77,
+    "beat": 0.457,
+    "still": 0.269,
+    "n": 245
    }
   }
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 49859,
+  "snapshots": 49861,
   "buckets": [
    {
     "when": "24h+",
     "clvN": 1177,
-    "clvRet": 0.0711,
+    "clvRet": 0.071,
     "clvT": 8.08,
     "clv": 2.48,
     "beat": 0.49,
@@ -2203,6 +2116,44 @@
   ]
  },
  "recent": [
+  {
+   "id": "401920578",
+   "espn": "401920578",
+   "sport": "cbb",
+   "kick": "2026-12-23T20:00:00Z",
+   "home": "UConn",
+   "away": "Georgetown",
+   "mk": "total",
+   "side": "over",
+   "line": 148.5,
+   "price": 114,
+   "p": 0.48,
+   "ev": 0.028,
+   "units": 0.25,
+   "edge": 3.6,
+   "x": 3.0,
+   "pDU": 0.4803,
+   "evDU": 0.0278,
+   "bk": "poly",
+   "lineM": 146.5,
+   "seg": "conf: BE",
+   "m": 14.8,
+   "tm": 150.1,
+   "tmRaw": 150.1,
+   "flagged": "2026-12-23T15:21:19Z",
+   "paper": true,
+   "betTo": 149.0,
+   "close": 144.5,
+   "score": [
+    63.0,
+    87.0
+   ],
+   "res": "w",
+   "profit": 1.14,
+   "clvRet": -0.1373,
+   "clv": -4.0,
+   "beat": -1
+  },
   {
    "id": "401920725",
    "espn": "401920725",
@@ -3648,44 +3599,6 @@
    "res": "w",
    "profit": 0.909,
    "clvRet": 0.0939,
-   "clv": 3.0,
-   "beat": 1
-  },
-  {
-   "id": "401926827",
-   "espn": "401926827",
-   "sport": "cbb",
-   "kick": "2026-11-25T00:00:00Z",
-   "home": "Old Dominion",
-   "away": "Hampton",
-   "mk": "total",
-   "side": "under",
-   "line": 132.5,
-   "price": -101,
-   "p": 0.512,
-   "ev": 0.02,
-   "units": 0.5,
-   "edge": 5.2,
-   "x": 5.0,
-   "pDU": 0.5125,
-   "evDU": 0.0199,
-   "bk": "poly",
-   "lineM": 133.5,
-   "seg": "total: low",
-   "m": 12.7,
-   "tm": 128.3,
-   "tmRaw": 130.0,
-   "flagged": "2026-11-24T04:50:23Z",
-   "paper": true,
-   "betTo": 132.5,
-   "close": 129.5,
-   "score": [
-    59.0,
-    71.0
-   ],
-   "res": "w",
-   "profit": 0.99,
-   "clvRet": 0.1403,
    "clv": 3.0,
    "beat": 1
   }
@@ -19982,7 +19895,16 @@
    "flagged": "2026-12-23T15:21:19Z",
    "paper": true,
    "betTo": 149.0,
-   "close": 144.5
+   "close": 144.5,
+   "score": [
+    63.0,
+    87.0
+   ],
+   "res": "w",
+   "profit": 1.14,
+   "clvRet": -0.1373,
+   "clv": -4.0,
+   "beat": -1
   }
  ],
  "withdrawnLog": [
@@ -22026,7 +21948,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-23T22:11:40Z",
+ "checked": "2026-12-23T23:54:23Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
