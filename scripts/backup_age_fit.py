@@ -118,7 +118,8 @@ def nhl_marcel(by, pid, y, w=(1.0, 0.7, 0.5), K=1600.0):
 def soccer_fit(S, sage):
     """soccer's own xGap terms (Nov 27 2026, scripts/research/ctx_nov27/soccer P1c: t -5.9, 7/7 seasons over gap + age):
     the backup watch's pairs and grade (GAR a 90 over the fringe line the live grade is shrunk to, this season and
-    last at half weight, K 900), plus the pair's gap in p/90 (pg90 on the season file) as a second term d"""
+    last at half weight, K 900), plus the pair's gap in p/90 (pg90 on the season file, the number the live watch
+    reads as pgap; until Dec 23 2026 the fit read the Marcel rate before its calibration, pg0) as a second term d"""
     W = json.load(open(os.path.join(ROOT, 'data', 'soccer_war_fit.json')))
     dl = {k: W['repl'][k] - W['replFringe'][k] for k in W['repl']} if W.get('replFringe') else {}
     val = lambda p: None if p.get('gar90') is None else p['gar90'] + dl.get(p['pos'], 0.0)
@@ -144,9 +145,9 @@ def soccer_fit(S, sage):
                 gs, s = min(((g(x['p']), x) for x in L[:n]), key=lambda t: t[0])
                 for b in L[n:3 * n]:
                     gb = g(b['p'])
-                    if use(b) < 270 or gb <= gs or b.get('pg0', b.get('pg90')) is None or s.get('pg0', s.get('pg90')) is None:
+                    if use(b) < 270 or gb <= gs or b.get('pg90') is None or s.get('pg90') is None:
                         continue
-                    rows.append((y, gb - gs, sage(s, y) - sage(b, y), f(b['p']) - f(s['p']), b.get('pg0', b['pg90']) - s.get('pg0', s['pg90'])))   # the raw Marcel rate the fit was built on
+                    rows.append((y, gb - gs, sage(s, y) - sage(b, y), f(b['p']) - f(s['p']), b['pg90'] - s['pg90']))
     P = np.array(rows, float)
     ys = sorted(set(P[:, 0].astype(int)))
     e0, e1 = [], []

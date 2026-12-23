@@ -6447,6 +6447,125 @@
    "trigger": "coach scores saved before the 2027 season (data/cfb_coaches vintages), so a term can be read on games after them",
    "gate": "lined FBS games after the dated score, MAE t <= -2 against the ranking without it",
    "run_hint": "scripts/research/college_rank_dec23/cfb_staff.py has the read against the closes"
+  },
+  {
+   "key": "soccer_p90_market_confirm",
+   "t": "Soccer p/90 and 1Y / 3Y with market value, on a season they have not seen",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "value",
+   "kind": "retest",
+   "how": "hand",
+   "was": "Dec 23 2026: shipped. Next-season ARKSV a 90 error t -11.23, 9 of 9 seasons, next-season club goal difference R2 .6325 to .6598; 1Y error 1.306 to 1.285 and 3Y 3.492 to 3.418 at the end of a season",
+   "after": "soccer:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "the 2025-26 rows on 2026-27: weighted error lower with mv than without; worse at t >= 1 takes it out",
+   "run_hint": "python3 scripts/research/flagship_dec23/soccer.py"
+  },
+  {
+   "key": "soccer_p90_onpitch_split",
+   "t": "Soccer p/90: on-pitch xGD moved inside the club",
+   "sp": [
+    "Soccer"
+   ],
+   "ar": "value",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Dec 23 2026: next-season club goal difference R2 .6325 to .6423 (P(better) .97, 6 of 9 pairs), while the player error got worse at t 28.0; as a fitted term it helped the player (t -6.4) and hurt the club (.6241)",
+   "after": "soccer:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "prereg.md W3: club R2 P(better) >= .9, player error no worse at t 2",
+   "run_hint": "python3 scripts/research/flagship_dec23/soccer.py"
+  },
+  {
+   "key": "nhl_pwar_deals",
+   "t": "NHL pWAR: the share of the cap on his deal as a term",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "value",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Dec 23 2026: 86.6% of player-seasons matched to a deal. Forwards t -.41, defencemen t -.29, goalies t .03, next-season team R2 .4065 to .4072 with all three",
+   "after": "nhl:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished, or contract terms (length, clauses) on file",
+   "gate": "the pWAR gate: t <= -2 a season left out and on the time split, most seasons won",
+   "run_hint": "python3 scripts/research/flagship_dec23/nhl.py"
+  },
+  {
+   "key": "nhl_pwar_onoff_split",
+   "t": "NHL pWAR: 5-on-5 on / off xG share moved inside the team",
+   "sp": [
+    "NHL"
+   ],
+   "ar": "value",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Dec 23 2026: the size picked on the other seasons was 0 in every fold; as a fitted term F t .29, D t 2.21 (worse)",
+   "after": "nhl:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished, or shift-level data for a ridge",
+   "gate": "prereg.md W2: next-season team R2 t >= 2, player error no worse at t 2",
+   "run_hint": "python3 scripts/research/flagship_dec23/nhl.py"
+  },
+  {
+   "key": "nba_pxpm_salary",
+   "t": "NBA pARKPM: salary as a term",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Dec 23 2026: the player error fell 1.3414 to 1.3350 (t -2.50, 9 of 13 seasons) and next-season team net R2 went .6928 to .6915 (P(better) .30)",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "the house gate: player RMSE t <= -2 and team net R2 P(better) >= .9",
+   "run_hint": "python3 scripts/research/flagship_dec23/nba_market.py"
+  },
+  {
+   "key": "nba_pxpm_closing_states",
+   "t": "NBA pARKPM: the player states of the closing-line filter as a term",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "kind": "failed",
+   "how": "hand",
+   "was": "Dec 23 2026: next-season team net R2 .6928 to .6912 at the smallest size (P(better) .39), .634 at full size, player error worse at t 8.04",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "the house gate: player RMSE t <= -2 and team net R2 P(better) >= .9",
+   "run_hint": "python3 scripts/research/flagship_dec23/nba_close.py"
+  },
+  {
+   "key": "arkpm_within_season_layer",
+   "t": "NBA ARKPM and VORA: credit moved between teammates by the season's own lineups",
+   "sp": [
+    "NBA"
+   ],
+   "ar": "value",
+   "kind": "deferred",
+   "how": "hand",
+   "was": "Dec 23 2026: a ridge on the season's stints (penalty 5,000, half its size, the team's mean out). Fit on odd games and scored on even ones the within-team error read t -2.60 (8 of 13 seasons), and next-season team net R2 went .6765 to .6881 (P(better) 1.00, 9 of 9 pairs). It cleared its own gate and missed Holm over the seven tests of the day, so it is not on the board",
+   "after": "nba:champ:2027",
+   "lag": 30,
+   "est": 1,
+   "trigger": "2026-27 finished",
+   "gate": "2026-27 alone at penalty 5,000 and size .5: even-games within-team error lower, and the 14-season t <= -2.9; then every reader (pARKPM, OVR, awards, VORA's replacement) through its own gate",
+   "run_hint": "python3 scripts/nba_lineups.py --pull 2013 2027, then python3 scripts/research/flagship_dec23/nba_credit.py"
   }
  ]
 }

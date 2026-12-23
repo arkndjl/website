@@ -985,7 +985,7 @@ def write(rows, F, ts, all_seasons=False):
 # ---------------------------------------------------------------- projection (scripts/soccer_proj_research.py)
 PROJ_FIT = os.path.join(ROOT, 'data', 'soccer_proj_fit.json')
 PROJ_K, PROJ_A0 = 900, 26
-PROJ_COLS = ['one', 'g0', 'p1', 'lm0', 'a', 'a2', 'am', 'd', 'm', 'fw', 'ad', 'am_', 'af', 'ps1']
+PROJ_COLS = ['one', 'g0', 'p1', 'lm0', 'a', 'a2', 'am', 'd', 'm', 'fw', 'ad', 'am_', 'af', 'ps1', 'v', 'vm']
 
 
 def age_on(S, dob):
@@ -1008,7 +1008,7 @@ def proj_dobs():
     return out
 
 
-def proj_x(mn, g, pos, age, prior, f, sv=0.0):
+def proj_x(mn, g, pos, age, prior, f, sv=0.0, lv=0.0):
     """projection inputs: minutes and GAR so far in the season, position, age, prior = [min, GAR] of S-1 then S-2,
     f = share of the league's season played, sv = ARKSVAR of S-1 and S-2 summed (ps1: the season-only value of the two
     seasons before, pooled and shrunk like the GAR prior; scripts/research/ctx_nov27/soccer T2a)"""
@@ -1017,7 +1017,14 @@ def proj_x(mn, g, pos, age, prior, f, sv=0.0):
     a = age - PROJ_A0
     d, m, fw = pos == 'D', pos == 'M', pos == 'F'
     return [1.0, g0, P * m0 / 90, math.log1p(m0), a, a * a / 10, a * m0 / 900, d, m, fw, a * d, a * m, a * fw,
-            sv / (prior[0] + prior[2] + PROJ_K) * m0]
+            sv / (prior[0] + prior[2] + PROJ_K) * m0, lv, lv * m0 / 900]
+
+
+def ln_values(out):
+    """{player: ln market value less the mean of the season's players who have one}; no value on file = left out (0)"""
+    lv = {o['p']: math.log(o['mv']) for o in out if o.get('min') and o.get('mv')}
+    mv0 = sum(lv.values()) / len(lv) if lv else 0.0
+    return {p: v - mv0 for p, v in lv.items()}
 
 
 def attach_age(S, out, dob=None):
@@ -1083,6 +1090,7 @@ def proj_attach(S, out, cur_f=None):
                 w = (f - a['f']) / (b['f'] - a['f'])
                 return [u + (v - u) * w for u, v in zip(a['live'], b['live'])]
         return grid[-1]['live']
+    lv = ln_values(out)
     for o in out:
         if o['p'] not in dob:
             continue
@@ -1091,7 +1099,7 @@ def proj_attach(S, out, cur_f=None):
         f = max((cur_f or {}).get(lo['lg'], 1.0), 0.05)
         p1, p2 = prev[0].get(o['p'], [0, 0.0, 0.0]), prev[1].get(o['p'], [0, 0.0, 0.0])
         pr = p1[:2] + p2[:2]
-        x = proj_x(mn, g, lo['pos'], age_on(S, dob[o['p']]), pr, f, p1[2] + p2[2])
+        x = proj_x(mn, g, lo['pos'], age_on(S, dob[o['p']]), pr, f, p1[2] + p2[2], lv.get(o['p'], 0.0))
         for key, tgt in (('pj', '1y'), ('p3', '3y')):
             c = coef(P[tgt]['grid'], f)
             o[key] = round(sum(u * v for u, v in zip(c, x)), 1)
@@ -1364,7 +1372,10 @@ def rate_attach(S, out):
     Round 2 (Nov 28 2026, scripts/research/pwar_nov28/soccer.py -> data/soccer_pg90_cal.json): the Marcel SV rate (kept as
     pg0) is put on next season's ARKSV a 90 with the Marcel GAR offense and defense a 90 (1 / .5 / .25, 5 90s at 0) as their
     own terms and age hinges at 29 by position: next-season ARKSV a 90 error t -9.56 against pg0 alone, time split -6.81,
-    10 of 10 seasons (positional aging alone t -7.19, the components alone -7.68; minutes share failed the split, -1.28)"""
+    10 of 10 seasons (positional aging alone t -7.19, the components alone -7.68; minutes share failed the split, -1.28).
+    Dec 23 2026 (scripts/research/flagship_dec23/): ln of his market value less the season's mean as a term (mv, the season
+    file's Transfermarkt value: Jul 1 after a finished season, today's in this one; none on file = the mean): error t -11.23,
+    split -9.64, 9 of 9 seasons, next season's club goal difference R2 .6325 to .6598. So it runs after soccer_mv.attach"""
     try:
         cal = json.load(open(PG_CAL))
     except (OSError, ValueError):
@@ -1375,6 +1386,7 @@ def rate_attach(S, out):
             a = cur.setdefault(o['p'], [0.0, 0.0, 0.0, 0.0]); a[0] += o['svar']; a[1] += o['min'] / 90
             a[2] += o.get('off') or 0.0; a[3] += o.get('def') or 0.0
     prev = [_season_rate(S - 1), _season_rate(S - 2)]
+    lv = ln_values(out)
     for o in out:
         pos = o.get('pos') or 'M'
         K = RATE_K.get(pos, 2.5)
@@ -1393,6 +1405,7 @@ def rate_attach(S, out):
         for ps in ('F', 'M', 'D', 'GK'):
             v['o' + ps] = max(0, age - a0) * (pos == ps) if age else 0.0
             v['u' + ps] = max(0, a0 - age) * (pos == ps) if age else 0.0
+        v['mv'] = lv.get(o['p'], 0.0)
         o['pg0'] = round(pg0, 3)
         o['pg90'] = round(cal['c'][0] + sum(c * v[k] for c, k in zip(cal['c'][1:], cal['cols'])), 3)
 

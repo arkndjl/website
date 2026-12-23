@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-23",
  "cols": [
   "pg",
   "off",
@@ -11,23 +11,41 @@
   "uF",
   "uM",
   "uD",
-  "uGK"
+  "uGK",
+  "mv"
  ],
  "c": [
-  0.017315,
-  0.655633,
-  0.226406,
-  0.256757,
-  0.001071,
-  0.000544,
-  0.00365,
-  0.005823,
-  0.002198,
-  0.0007,
-  0.001443,
-  0.003416
+  0.014496,
+  0.526914,
+  0.23193,
+  0.094364,
+  0.003891,
+  0.00379,
+  0.007426,
+  0.008779,
+  0.001449,
+  0.000112,
+  0.001064,
+  0.003252,
+  0.016499
  ],
  "mk": 5,
  "age0": 29,
- "note": "scripts/research/pwar_nov28/soccer.py; pg90 = c . [1, pg0, Marcel off / def a 90, age hinges at 29 by position]"
+ "note": "scripts/research/flagship_dec23/soccer.py; pg90 = c . [1, pg0, Marcel off / def a 90, age hinges at 29 by position, mv = ln of his market value less the season's mean]",
+ "test": {
+  "t": -11.23,
+  "split_t": -9.64,
+  "won": 9,
+  "seasons": 9,
+  "wmse": 0.003291,
+  "base_wmse": 0.003446,
+  "club": {
+   "before": 0.6325,
+   "after": 0.6598,
+   "p": 1.0,
+   "won": 7,
+   "of": 9
+  },
+  "n": 12372
+ }
 }

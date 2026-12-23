@@ -2564,9 +2564,9 @@
      "also": [
       "1Y"
      ],
-     "test": "next season's ARKSV a 90",
-     "src": "scripts/research/arkmetrics_dec17/soccer/results.json:map.metrics.p/90.rNextSV",
-     "u": "r",
+     "test": "next season's club goal difference, a season held out",
+     "src": "data/soccer_pg90_cal.json:test.club.after",
+     "u": "R²",
      "where": [
       "soccer#overall",
       "soccer#next up",
@@ -2581,7 +2581,7 @@
       "1Y"
      ],
      "test": "GAR over three seasons, a season held out",
-     "src": "data/soccer_proj_fit.json:3y.grid.3.rmse.agepossv",
+     "src": "data/soccer_proj_fit.json:3y.grid.3.rmse.agepossvmv",
      "u": "RMSE",
      "where": [
       "soccer#ARKSVAR leaders",
@@ -2596,7 +2596,7 @@
       "p/90"
      ],
      "test": "next season's value",
-     "src": "research/ovr_research.json:soccer.combo.r",
+     "src": "scripts/research/flagship_dec23/soccer_readers.json:ovr.newVsBefore.r",
      "u": "r",
      "where": [
       "soccer#overall"

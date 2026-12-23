@@ -7008,17 +7008,17 @@
      ]
     ],
     [
-     "Michael Olise",
+     "Lamine Yamal",
      "Soccer",
-     "Bayern Munich",
+     "Barcelona",
      96,
      null,
-     "/img/soccer/132.png",
+     "/img/soccer/83.png",
      [
       92,
       86,
-      84,
-      74
+      83,
+      73
      ]
     ]
    ],
@@ -7751,7 +7751,7 @@
    "rows": [
     [
      "1Y",
-     1.3059,
+     1.2845,
      1
     ],
     [
@@ -7766,7 +7766,7 @@
     ],
     [
      "3Y",
-     3.4916,
+     3.4179,
      1
     ],
     [
@@ -7780,7 +7780,7 @@
      0
     ]
    ],
-   "n": "one season left out · 2017-25 · t = -10.27 and -10.12"
+   "n": "one season left out · 2017-25 · t = -13.91 and -12.71"
   },
   "viz": {
    "kind": "line",
@@ -7794,19 +7794,19 @@
      "pts": [
       [
        0.25,
-       1.5033
+       1.4662
       ],
       [
        0.5,
-       1.415
+       1.3859
       ],
       [
        0.75,
-       1.3636
+       1.3402
       ],
       [
        1.0,
-       1.3059
+       1.2845
       ]
      ]
     },
@@ -7840,71 +7840,71 @@
      "Lamine Yamal",
      "F",
      "Barcelona",
-     28.5,
-     "1Y 10.7"
+     27.3,
+     "1Y 10.3"
     ],
     [
      "Michael Olise",
      "F",
      "Bayern Munich",
-     26.1,
-     "1Y 10.3"
+     24.8,
+     "1Y 9.8"
     ],
     [
      "Kylian Mbappe-Lottin",
      "F",
      "Real Madrid",
-     25.5,
-     "1Y 10.2"
+     24.0,
+     "1Y 9.7"
     ],
     [
      "Erling Haaland",
      "F",
      "Manchester City",
-     21.2,
-     "1Y 8.2"
-    ],
-    [
-     "Raphinha",
-     "F",
-     "Barcelona",
-     20.5,
-     "1Y 8.3"
+     20.3,
+     "1Y 7.8"
     ],
     [
      "Arda Güler",
      "F",
      "Real Madrid",
-     20.2,
-     "1Y 7.5"
+     19.9,
+     "1Y 7.4"
+    ],
+    [
+     "Raphinha",
+     "F",
+     "Barcelona",
+     19.2,
+     "1Y 7.8"
     ],
     [
      "Florian Wirtz",
      "M",
      "Liverpool",
-     19.9,
-     "1Y 7.5"
-    ],
-    [
-     "Bruno Fernandes",
-     "M",
-     "Manchester United",
-     19.2,
-     "1Y 7.9"
+     18.7,
+     "1Y 7.1"
     ],
     [
      "Fermín López",
      "M",
      "Barcelona",
-     18.6,
-     "1Y 7.1"
+     18.1,
+     "1Y 7.0"
     ],
     [
-     "Cole Palmer",
+     "Jude Bellingham",
      "M",
-     "Chelsea",
-     18.0,
-     "1Y 6.9"
+     "Real Madrid",
+     17.6,
+     "1Y 6.6"
+    ],
+    [
+     "Bruno Fernandes",
+     "M",
+     "Manchester United",
+     17.2,
+     "1Y 7.2"
     ]
    ],
    "dec": 1
@@ -11062,7 +11062,7 @@
    "tiles": [
     [
      "price rows",
-     "185,747",
+     "185,774",
      "a game a snapshot"
     ],
     [
@@ -11103,7 +11103,7 @@
      "CBB",
      "Polymarket US",
      "",
-     67541,
+     67545,
      "69% of its rows"
     ],
     [
@@ -11124,21 +11124,21 @@
      "CFB",
      "Polymarket US",
      "",
-     18416,
+     18420,
      "43% of its rows"
     ],
     [
      "NBA",
      "Polymarket US",
      "",
-     12848,
+     12859,
      "72% of its rows"
     ],
     [
      "NFL",
      "Polymarket US",
      "",
-     11455,
+     11463,
      "66% of its rows"
     ],
     [
@@ -11331,7 +11331,7 @@
    "a weekly product keeps its own limit"
   ],
   "test": {
-   "t": "every feed at the last build · Dec 23 2026 19:14 UTC",
+   "t": "every feed at the last build · Dec 23 2026 19:17 UTC",
    "tiles": [
     [
      "feeds watched",
@@ -11436,7 +11436,7 @@
      "ratings",
      "tennis",
      "",
-     53,
+     54,
      "limit 336 h"
     ],
     [
@@ -24781,7 +24781,7 @@
     ],
     [
      "soccer",
-     -5.3,
+     -5.6,
      1
     ]
    ],
@@ -24810,7 +24810,7 @@
     ],
     [
      "soccer",
-     0.2489
+     0.1675
     ]
    ]
   },
@@ -25065,12 +25065,13 @@
  "p/90 (soccer)": {
   "ab": "p/90",
   "stands": "predictive ARKSV a 90 · soccer",
-  "what": "The predictive ARKSV rate, from this season and the two before, shrunk toward his position and aged.",
+  "what": "The predictive ARKSV rate, from this season and the two before, shrunk toward his position, aged, and moved by his market value.",
   "use": "The soccer leaders, depth chart, next up and backup watch. It is the most predictive soccer metric on players.",
   "f": [
    "ARKSV a 90 at weights 1 / .5 / .25",
    "shrunk toward the position mean of regulars",
-   "less an age term past 29"
+   "an age term past 29 by position",
+   "plus ln of his market value against the league"
   ],
   "viz": {
    "kind": "dist",
@@ -25091,31 +25092,31 @@
     ],
     [
      -0.05,
-     63
+     93
     ],
     [
      0.0,
-     307
+     276
     ],
     [
      0.05,
-     201
+     211
     ],
     [
      0.1,
-     97
+     90
     ],
     [
      0.15,
-     31
+     27
     ],
     [
      0.2,
-     11
+     12
     ],
     [
      0.25,
-     2
+     3
     ],
     [
      0.3,
@@ -25149,7 +25150,7 @@
      "Michael Olise",
      "F · 25",
      "Bayern Munich",
-     0.395,
+     0.38,
      "ARKSV 0.38",
      "/img/soccer/132.png"
     ],
@@ -25157,7 +25158,7 @@
      "Lamine Yamal",
      "F · 19",
      "Barcelona",
-     0.382,
+     0.373,
      "ARKSV 0.51",
      "/img/soccer/83.png"
     ],
@@ -25165,7 +25166,7 @@
      "Raphinha",
      "F · 30",
      "Barcelona",
-     0.343,
+     0.327,
      "ARKSV 0.51",
      "/img/soccer/83.png"
     ],
@@ -25173,7 +25174,7 @@
      "Kylian Mbappe-Lottin",
      "F · 28",
      "Real Madrid",
-     0.302,
+     0.306,
      "ARKSV 0.35",
      "/img/soccer/86.png"
     ],
@@ -25181,7 +25182,7 @@
      "Fermín López",
      "M · 24",
      "Barcelona",
-     0.295,
+     0.29,
      "ARKSV 0.40",
      "/img/soccer/83.png"
     ],
@@ -25189,7 +25190,7 @@
      "Arda Güler",
      "F · 22",
      "Real Madrid",
-     0.289,
+     0.283,
      "ARKSV 0.46",
      "/img/soccer/86.png"
     ],
@@ -25197,7 +25198,7 @@
      "Erling Haaland",
      "F · 26",
      "Manchester City",
-     0.246,
+     0.26,
      "ARKSV 0.27",
      "/img/soccer/382.png"
     ],
@@ -25205,25 +25206,25 @@
      "Bruno Fernandes",
      "M · 32",
      "Manchester United",
-     0.237,
+     0.233,
      "ARKSV 0.23",
      "/img/soccer/360.png"
     ],
     [
-     "Federico Dimarco",
-     "M · 29",
-     "Inter",
-     0.23,
-     "ARKSV 0.18",
-     "/img/soccer/110.png"
+     "Bradley Barcola",
+     "F · 24",
+     "Liverpool",
+     0.22,
+     "ARKSV 0.11",
+     "/img/soccer/364.png"
     ],
     [
-     "Álex Baena",
-     "M · 25",
-     "Atletico Madrid",
-     0.225,
-     "ARKSV 0.30",
-     "/img/soccer/1068.png"
+     "Vinícius Júnior",
+     "F · 26",
+     "Real Madrid",
+     0.22,
+     "ARKSV 0.21",
+     "/img/soccer/86.png"
     ]
    ],
    "dec": 3,
@@ -25236,16 +25237,16 @@
    "rows": [
     [
      "p/90",
-     3.438,
+     3.291,
      1
     ],
     [
-     "before round 2",
-     3.555,
+     "without market value",
+     3.4459999999999997,
      0
     ]
    ],
-   "n": "× 1,000 · 13,704 player seasons · t = -4.84, 10 of 10 seasons"
+   "n": "× 1,000 · 12,372 player seasons · t = -11.23, 9 of 9 seasons"
   },
   "x": 1
  },
