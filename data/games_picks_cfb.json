@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-23T02:28:00Z",
+ "asof": "2026-12-23T02:58:29Z",
  "recenter": {
   "week": 1.16
  },
@@ -268,8 +268,8 @@
   }
  },
  "model": {
-  "asof": "2026-12-22",
-  "ageH": 2.5,
+  "asof": "2026-12-23",
+  "ageH": -21.0,
   "stale": false
  },
  "picks": [],
@@ -301,7 +301,7 @@
    "mk": "total",
    "side": "under",
    "line": 64.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 7.0,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -334,11 +334,11 @@
    "side": "over",
    "line": 55.5,
    "price": -110,
-   "edge": 3.4,
+   "edge": 3.5,
    "x": 7.5,
    "why": "edge under 7.5 (side: over)",
    "m": -4.5,
-   "tm": 58.9
+   "tm": 59.0
   },
   {
    "id": "401874425",
@@ -435,22 +435,6 @@
    "why": "edge under 7.5 (side: over)",
    "m": 5.4,
    "tm": 48.7
-  },
-  {
-   "id": "401923399",
-   "sport": "cfb",
-   "kick": "2027-01-02T21:30:00.000Z",
-   "home": "North Dakota State",
-   "away": "Ohio",
-   "mk": "total",
-   "side": "over",
-   "line": 44.5,
-   "price": -110,
-   "edge": 1.2,
-   "x": 7.5,
-   "why": "edge under 7.5 (side: over)",
-   "m": 9.9,
-   "tm": 45.7
   },
   {
    "id": "401874299",
@@ -562,7 +546,7 @@
    "x": null,
    "why": "spread market off",
    "m": 8.4,
-   "tm": 53.7
+   "tm": 53.8
   },
   {
    "id": "401874429",
@@ -572,12 +556,12 @@
    "away": "Florida",
    "mk": "spread",
    "side": "home",
-   "line": -2.5,
-   "price": -102.0,
-   "edge": 4.5,
+   "line": -3.0,
+   "price": -118.0,
+   "edge": 4.8,
    "x": null,
    "why": "spread market off",
-   "m": 2,
+   "m": 1.8,
    "tm": 50.0
   },
   {
@@ -605,7 +589,7 @@
    "mk": "spread",
    "side": "away",
    "line": 3.0,
-   "price": -112.0,
+   "price": -110.0,
    "edge": 4.0,
    "x": null,
    "why": "spread market off",
@@ -621,7 +605,7 @@
    "mk": "spread",
    "side": "home",
    "line": 14.5,
-   "price": -114.0,
+   "price": -116.0,
    "edge": 4.0,
    "x": null,
    "why": "spread market off",
@@ -670,11 +654,27 @@
    "side": "away",
    "line": -3.5,
    "price": 101.0,
-   "edge": 3.4,
+   "edge": 3.5,
    "x": null,
    "why": "spread market off",
-   "m": -6.9,
+   "m": -7,
    "tm": 48.2
+  },
+  {
+   "id": "401874342",
+   "sport": "cfb",
+   "kick": "2027-01-01T21:00:00.000Z",
+   "home": "Georgia",
+   "away": "BYU",
+   "mk": "spread",
+   "side": "away",
+   "line": 17.5,
+   "price": -115.0,
+   "edge": 3.3,
+   "x": null,
+   "why": "spread market off",
+   "m": 14.2,
+   "tm": 47.9
   }
  ],
  "games": {
@@ -694,7 +694,7 @@
    "mk": "spread",
    "side": "home",
    "line": 9.5,
-   "price": -108.0,
+   "price": -112.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -790,7 +790,7 @@
    "mk": "spread",
    "side": "away",
    "line": 3.0,
-   "price": -112.0,
+   "price": -110.0,
    "edge": 4.0,
    "ev": null,
    "units": 0.0,
@@ -801,9 +801,9 @@
   "401874429": {
    "mk": "spread",
    "side": "home",
-   "line": -2.5,
-   "price": -102.0,
-   "edge": 4.5,
+   "line": -3.0,
+   "price": -118.0,
+   "edge": 4.8,
    "ev": null,
    "units": 0.0,
    "home": "Nebraska",
@@ -923,7 +923,7 @@
    "side": "over",
    "line": 55.5,
    "price": -110,
-   "edge": 3.4,
+   "edge": 3.5,
    "ev": null,
    "units": 0.0,
    "home": "Louisiana Tech",
@@ -946,7 +946,7 @@
    "mk": "total",
    "side": "under",
    "line": 64.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 7.0,
    "ev": null,
    "units": 0.0,
@@ -958,7 +958,7 @@
    "mk": "spread",
    "side": "home",
    "line": 14.5,
-   "price": -114.0,
+   "price": -116.0,
    "edge": 4.0,
    "ev": null,
    "units": 0.0,
@@ -967,23 +967,23 @@
    "state": "off"
   },
   "401923399": {
-   "mk": "total",
-   "side": "over",
-   "line": 44.5,
-   "price": -110,
-   "edge": 1.2,
+   "mk": "spread",
+   "side": "away",
+   "line": 10.5,
+   "price": -115.0,
+   "edge": 1.6,
    "ev": null,
    "units": 0.0,
    "home": "North Dakota State",
    "away": "Ohio",
-   "state": "under"
+   "state": "off"
   },
   "401874412": {
    "mk": "spread",
    "side": "away",
    "line": -3.5,
    "price": 101.0,
-   "edge": 3.4,
+   "edge": 3.5,
    "ev": null,
    "units": 0.0,
    "home": "Jacksonville State",
@@ -1091,25 +1091,25 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36360,
+  "snapshots": 36368,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7842,
-    "clvRet": -0.0211,
-    "clvT": -14.21,
+    "clvN": 7847,
+    "clvRet": -0.0213,
+    "clvT": -14.34,
     "clv": 0.79,
-    "beat": 0.42,
-    "still": 0.301
+    "beat": 0.414,
+    "still": 0.305
    },
    {
     "when": "6-24h",
-    "clvN": 905,
+    "clvN": 906,
     "clvRet": -0.0626,
-    "clvT": -27.08,
+    "clvT": -27.12,
     "clv": 0.01,
     "beat": 0.192,
-    "still": 0.591
+    "still": 0.592
    },
    {
     "when": "1-6h",
@@ -5874,7 +5874,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-23T02:28:00Z",
+ "checked": "2026-12-23T02:58:29Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {
