@@ -2059,7 +2059,8 @@
       "The fitted terms are adjusted efficiency × possessions, Elo, home, game control, conference home game, injuries,",
       "home × attendance, ESPN BPI, form and the preseason injury report. The preseason prior comes from returning minutes, transfers and top-5 FV.",
       "50% of three-point luck is taken out.",
-      "Market disagreement is each team's running gap between its earlier closes and the model (.2 a game, 0 at the start of the season), for spreads and totals. On lined games 2021-26, margin MAE goes from 9.057 to 9.009 (the close is 8.986) and totals from 13.401 to 13.366."
+      "Market disagreement is each team's running gap between its earlier closes and the model (.2 a game, 0 at the start of the season), for spreads and totals. On lined games 2021-26, margin MAE goes from 9.057 to 9.009 (the close is 8.986) and totals from 13.401 to 13.366.",
+      "The ARK Ranking has weights of its own, since a team by itself has no ESPN forecast to read. In 29,685 held-out games its win log loss went from 0.5223 to 0.5212 (t = -5.05), and its margin MAE from 9.035 to 9.031 (t = -1.13, short of the -2 the test asked for)."
      ],
      "where": "CBB ARK Ranking, games, season odds, tournament odds",
      "sports": [
