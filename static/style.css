@@ -6147,6 +6147,8 @@ button.pb__fit { cursor: pointer; text-decoration: underline dotted; }
 .charts__sug li span { color: #c8c7ff; font-size: 0.85em; }
 .charts__sug li:hover, .charts__sug li.is-on { background: var(--iris); }
 .charts__bar .cfb__gfx + .cfb__gfx { margin-left: 0; }
+.charts--scatter .cfb__field--grow { flex: 1 1 130px; }
+.charts--scatter .cfb__field--grow input { min-width: 0; width: 100%; }
 @media (max-width: 684px) {
   .charts__plot { margin: 8px 6px 8px; }
   .charts__bar .cfb__field select { max-width: 13ch; }
