@@ -118,7 +118,7 @@ def ship():
     res['M1']['by position, t'] = q; print(q); json.dump(res, open(os.path.join(HERE, 'soccer.json'), 'w'), indent=1)
     CAL.update(updated='2026-12-23', cols=cols, c=[round(float(x), 6) for x in wfit(mk(cols), y, w)],
                note="scripts/research/flagship_dec23/soccer.py; pg90 = c . [1, pg0, Marcel off / def a 90, age hinges at 29 by position, "
-                    "mv = ln of his market value less the season's mean]", test={k: res['M1']['value'][k] for k in ('t', 'split_t', 'won', 'seasons', 'wmse', 'base_wmse', 'club')})
+                    "mv = ln of his market value less the season's mean]", test={k: res['M1']['value'][k] for k in ('t', 'split_t', 'won', 'seasons', 'wmse', 'base_wmse', 'club')} | {'n': res['n']})
     json.dump(CAL, open(os.path.join(ROOT, 'data', 'soccer_pg90_cal.json'), 'w'), indent=1)
 
 

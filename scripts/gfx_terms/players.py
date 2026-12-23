@@ -551,10 +551,10 @@ def p90(h):
         'top': {'t': f"highest p/90 · 900+ minutes · {S['label']}", 'rows': [[p['n'], f"{p['pos']} · {p['age']:.0f}" if p.get('age') else p['pos'], p['team'], p['pg90'], f"ARKSV {p['sv']:.2f}" if p.get('sv') is not None else '', logo(p['team'])] for p in R], 'dec': 3, 'sign': True},
     }
     try:
-        r, t = h.J('research/pwar_round2.json')['soccer'], h.J('data/soccer_pg90_cal.json')['test']
+        t = h.J('data/soccer_pg90_cal.json')['test']
         out['test'] = {'t': 'next-season ARKSV a 90 · weighted squared error', 'lo': True, 'unit': '',
                        'rows': [['p/90', t['wmse'] * 1000, 1], ['without market value', t['base_wmse'] * 1000, 0]],
-                       'n': f"× 1,000 · {r['n']:,} player seasons · t = {t['t']}, {t['won']} of {t['seasons']} seasons"}
+                       'n': f"× 1,000 · {t['n']:,} player seasons · t = {t['t']}, {t['won']} of {t['seasons']} seasons"}
     except Exception as e:
         print('  players: p/90 test left out -', e)
     return out
