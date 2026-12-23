@@ -145,10 +145,20 @@ def merge(led, reps, locks, manual, rows, dy, lo, today, portal=()):
     P = led['players']
     bix = {pkey(r['name'], r['team']): r for r in rows}
     allr = list(reps)
+    live = set()
     for x in portal:                                          # an entry in the portal this cycle: not going to the draft
+        if x.get('hold'): continue                            # a lone headline the tracker holds for a second report
         r = bix.get(pkey(x.get('bn') or x['name'], x.get('bt') or x['from']))
         if r and r['draft'] and x.get('d'):
+            live.add(pkey(r['name'], r['team']))
             allr.append({'r': r, 'st': 'P', 'd': x['d'], 'src': 'portal', 'url': x.get('url')})
+    if portal:      # a portal report the tracker no longer has (a misread headline it dropped or holds) comes off his history
+        for k, p in list(P.items()):
+            if k in live or not any(h[2] == 'portal' for h in p['h']): continue
+            p['h'] = [h for h in p['h'] if h[2] != 'portal']
+            if not p['h']: del P[k]; continue
+            last = status(p['h'])
+            p.update(st=last[1], d=last[0], src=last[2], url=last[3], t=last[4] if len(last) > 4 else None)
     for x in locks:                                           # a re-sign report in the window: back for next season
         r = bix.get(pkey(x['name'], x['team']))
         if r and r['draft'] and (x.get('date') or '') >= lo:
@@ -318,6 +328,16 @@ def _test():
     merge(led, reps, [{'name': 'Di Surprise', 'team': 'Rice', 'date': '2026-12-06'}], [{'name': 'Cy Evan', 'team': 'Utah', 'st': 'declared', 'd': '2026-12-07'}], rows, 2027, '2026-11-20', '2026-12-07')
     P = led['players']
     assert P[pkey('Di Surprise', 'Rice')]['st'] == 'R' and len(P[pkey('Di Surprise', 'Rice')]['h']) == 2      # the newest report wins, both kept
+    # a portal entry the tracker drops or holds comes off his history (Arch Manning, Dec 23: one rumour headline)
+    pt = {'draft': 2027, 'players': {}}
+    px = {'name': 'Bo Go', 'from': 'Michigan', 'bn': 'Bo Go', 'bt': 'Michigan', 'd': '2026-12-08', 'url': None}
+    merge(pt, [], [], [], rows, 2027, '2026-11-20', '2026-12-08', [px])
+    assert pt['players'][pkey('Bo Go', 'Michigan')]['st'] == 'P'
+    merge(pt, [], [], [], rows, 2027, '2026-11-20', '2026-12-09', [{**px, 'hold': 1}])
+    assert pkey('Bo Go', 'Michigan') not in pt['players']
+    merge(pt, [{'r': rows[1], 'st': 'D', 'd': '2026-12-05', 'src': 'x', 'url': None}], [], [], rows, 2027, '2026-11-20', '2026-12-08', [px])
+    merge(pt, [], [], [], rows, 2027, '2026-11-20', '2026-12-09', [{'name': 'Al Stay', 'from': 'Missouri', 'd': '2026-12-08'}])
+    assert pt['players'][pkey('Bo Go', 'Michigan')]['st'] == 'D' and len(pt['players'][pkey('Bo Go', 'Michigan')]['h']) == 1
     assert P[pkey('Cy Evan', 'Utah')]['src'] == 'Noah'
     res = build(led, rows, '2026-12-07', 2027)
     assert res['counts'] == {'declared': 2, 'returning': 2, 'portal': 0, 'undecided': 0}, res['counts']

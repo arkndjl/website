@@ -1163,6 +1163,11 @@
   hoc after the unshrunk grade ran hot, retest `cfb_portal_prov_unshrunk`), with the prov tag. Last cycle's moves (data/cfb_portal.json)
   with no FV take the board row at the new school, else the old one, else the same grade (`fill_past`). Specialists stay at 20.
 - A player the declare ledger has as declared, with no commitment, is left off the portal (`drafted()` in cfb_portal_track.py): CFBD lists some declared seniors in the portal a day or two later (Eli Finley, Dec 14), so a portal report up to 3 days after the declaration does not undo it.
+- One headline never puts a top player in the portal (Noah, Dec 23, after "Indiana Just Got LINKED to LAND Arch Manning in the Transfer
+  Portal!" put Manning there): a rumour or landing-spot headline (linked, land, target, potential, fits, odds, an exclamation) is no entry
+  (`reading()` in college_returns.py), and an entrant FV 45+ or a QB with half his team's snaps whose only reports are headlines counts once a
+  second outlet or another day backs him, or CFBD, RotoWire or Noah lists him (`hold()` in cfb_portal_track.py). A held row stays off the
+  tracker, the declare file and the news; a portal report the tracker drops comes off the declare history and its news item comes down.
 - A false commitment or portal headline gets a case in `_test()` of cfb_portal_track.py (or college_returns.py's rules), never a
   hand fix in the data.
 
