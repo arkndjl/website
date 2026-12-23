@@ -1,6 +1,6 @@
 {
 "asof":"2026-12-23",
-"n":376,
+"n":383,
 "count":{
 "watching":3,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":13,
 "shipped":13,
 "due":3,
-"waiting":336
+"waiting":343
 },
 "next":[
 "understat_return",
@@ -279,7 +279,6 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
-"issue":1753,
 "state":"due"
 },
 {
@@ -297,7 +296,6 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
-"issue":1751,
 "state":"due"
 },
 {
@@ -402,7 +400,6 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
-"issue":1752,
 "state":"due"
 },
 {
@@ -3515,6 +3512,22 @@
 "state":"waiting"
 },
 {
+"key":"soccer_p90_market_confirm",
+"t":"Soccer p/90 and 1Y / 3Y with market value, on a season they have not seen",
+"sp":[
+"Soccer"
+],
+"ar":"value",
+"kind":"retest",
+"how":"hand",
+"was":"Dec 23 2026: shipped. Next-season ARKSV a 90 error t -11.23, 9 of 9 seasons, next-season club goal difference R2 .6325 to .6598; 1Y error 1.306 to 1.285 and 3Y 3.492 to 3.418 at the end of a season",
+"trigger":"2026-27 finished",
+"gate":"the 2025-26 rows on 2026-27: weighted error lower with mv than without; worse at t >= 1 takes it out",
+"due":"2027-06-29",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"soccer_p90_keeper_saves",
 "t":"Soccer p/90 for keepers: a memory of saves on shots on target",
 "sp":[
@@ -3526,6 +3539,22 @@
 "was":"Dec 17 2026: on 941 keeper rows the term read t -1.30 on next-season ARKSV a 90 and -0.04 on the time split (6 of 10 seasons, r .370 to .374). A keeper's p/90 stays close to a constant.",
 "trigger":"2026-27 finished",
 "gate":"paired t <= -2, time split t <= -2",
+"due":"2027-06-29",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"soccer_p90_onpitch_split",
+"t":"Soccer p/90: on-pitch xGD moved inside the club",
+"sp":[
+"Soccer"
+],
+"ar":"value",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 23 2026: next-season club goal difference R2 .6325 to .6423 (P(better) .97, 6 of 9 pairs), while the player error got worse at t 28.0; as a fitted term it helped the player (t -6.4) and hurt the club (.6241)",
+"trigger":"2026-27 finished",
+"gate":"prereg.md W3: club R2 P(better) >= .9, player error no worse at t 2",
 "due":"2027-06-29",
 "est":1,
 "state":"waiting"
@@ -4991,6 +5020,22 @@
 "state":"waiting"
 },
 {
+"key":"arkpm_within_season_layer",
+"t":"NBA ARKPM and VORA: credit moved between teammates by the season's own lineups",
+"sp":[
+"NBA"
+],
+"ar":"value",
+"kind":"deferred",
+"how":"hand",
+"was":"Dec 23 2026: a ridge on the season's stints (penalty 5,000, half its size, the team's mean out). Fit on odd games and scored on even ones the within-team error read t -2.60 (8 of 13 seasons), and next-season team net R2 went .6765 to .6881 (P(better) 1.00, 9 of 9 pairs). It cleared its own gate and missed Holm over the seven tests of the day, so it is not on the board",
+"trigger":"2026-27 finished",
+"gate":"2026-27 alone at penalty 5,000 and size .5: even-games within-team error lower, and the 14-season t <= -2.9; then every reader (pARKPM, OVR, awards, VORA's replacement) through its own gate",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"xpm_side_weights",
 "t":"NBA ARKPM: a separate BPM / DPM weight for offense and defense",
 "sp":[
@@ -5135,6 +5180,22 @@
 "state":"waiting"
 },
 {
+"key":"nba_pxpm_salary",
+"t":"NBA pARKPM: salary as a term",
+"sp":[
+"NBA"
+],
+"ar":"value",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 23 2026: the player error fell 1.3414 to 1.3350 (t -2.50, 9 of 13 seasons) and next-season team net R2 went .6928 to .6915 (P(better) .30)",
+"trigger":"2026-27 finished",
+"gate":"the house gate: player RMSE t <= -2 and team net R2 P(better) >= .9",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"pxpm_opp3_luck",
 "t":"NBA pARKPM: the opponents' three-point luck out of the defensive read",
 "sp":[
@@ -5146,6 +5207,22 @@
 "was":"Dec 17: the registered primary failed (next-season team defense R2 0.4683 to 0.4687, t 0.07); read after the fact the player RMSE went 1.2105 to 1.2045 (t -2.90, 13 of 15 pairs) with team net level",
 "trigger":"2026-27 finished",
 "gate":"player RMSE as the primary this time, lam picked leaving a pair out: t <= -2 with 2026-27 in, team defense and net R2 not lower",
+"due":"2027-07-20",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nba_pxpm_closing_states",
+"t":"NBA pARKPM: the player states of the closing-line filter as a term",
+"sp":[
+"NBA"
+],
+"ar":"value",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 23 2026: next-season team net R2 .6928 to .6912 at the smallest size (P(better) .39), .634 at full size, player error worse at t 8.04",
+"trigger":"2026-27 finished",
+"gate":"the house gate: player RMSE t <= -2 and team net R2 P(better) >= .9",
 "due":"2027-07-20",
 "est":1,
 "state":"waiting"
@@ -5459,6 +5536,38 @@
 "was":"Nov 30: on WAR a 60 it raised next season's team R2 from .388 to .414 (15 of 17 pairs; points a 60 .416) but cut the same-season R2, the number WAR is for, from .818 to .792, so it failed; a minutes shrink lost (.375); on pWAR, which leads points next season at .474, it failed leaving one pair out (.472)",
 "trigger":"2026-27 finished",
 "gate":"next-season team R2 above the live number, bootstrap p >= .9, most pairs won, same-season R2 not down by more than .005",
+"due":"2027-07-23",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nhl_pwar_onoff_split",
+"t":"NHL pWAR: 5-on-5 on / off xG share moved inside the team",
+"sp":[
+"NHL"
+],
+"ar":"value",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 23 2026: the size picked on the other seasons was 0 in every fold; as a fitted term F t .29, D t 2.21 (worse)",
+"trigger":"2026-27 finished, or shift-level data for a ridge",
+"gate":"prereg.md W2: next-season team R2 t >= 2, player error no worse at t 2",
+"due":"2027-07-23",
+"est":1,
+"state":"waiting"
+},
+{
+"key":"nhl_pwar_deals",
+"t":"NHL pWAR: the share of the cap on his deal as a term",
+"sp":[
+"NHL"
+],
+"ar":"value",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 23 2026: 86.6% of player-seasons matched to a deal. Forwards t -.41, defencemen t -.29, goalies t .03, next-season team R2 .4065 to .4072 with all three",
+"trigger":"2026-27 finished, or contract terms (length, clauses) on file",
+"gate":"the pWAR gate: t <= -2 a season left out and on the time split, most seasons won",
 "due":"2027-07-23",
 "est":1,
 "state":"waiting"

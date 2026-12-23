@@ -515,6 +515,17 @@
   out from Nov 1 of 2022-23 to 2025-26, log loss .9778 against .9793 frozen (t -2.17), and a refit on FotMob was no better
   (t -.99; `scripts/research/soccer_fmb5_dec15/`).
 
+## Market value and lineup credit in the player metrics (Dec 23; `scripts/research/flagship_dec23/`, `prereg.md` first)
+
+- Seven tests on the lead metrics. Shipped: soccer p/90 and 1Y / 3Y GAR read ln of his Transfermarkt value less the season's mean
+  (`mv` in data/soccer_pg90_cal.json, `v` / `vm` in `proj_x`; `ln_values()` in soccer_players.py), so both run after `soccer_mv.attach`;
+  p/90 t -11.23, club R2 .633 to .660. OVR and the backup watch are refit on it (`soccer_readers.py --ship`, `backup_age_fit.py --soccer`,
+  now fit on `pg90`, the number it is served). A projection refit needs the public dump's `player_valuations.csv.gz` and `--snaps`.
+- Failed: NHL contracts and on / off split in pWAR, NBA salary and closing-line player states in pARKPM, the soccer on-pitch split
+  (retests `nhl_pwar_deals`, `nhl_pwar_onoff_split`, `nba_pxpm_salary`, `nba_pxpm_closing_states`, `soccer_p90_onpitch_split`).
+- NBA ARKPM's own lineup layer (`nba_credit.py`): next-season team R2 .677 to .688, 9 of 9 pairs, but the within-team read (t -2.60)
+  missed Holm over the seven, so it is not on the board (retest `arkpm_within_season_layer`).
+
 ## CBB game model: served on the inputs it was fit on (Dec 9)
 
 - Two inputs had drifted from the footing their weights were fit on, found by setting this season's live inputs beside their

@@ -91,7 +91,8 @@ Names are Noah's. Don't rename a metric without his call; renamed ones keep an a
   WAR predicts a team's next season, **pARKSV/60** a QB's and a RB's (per 60 carries on runs alone; shown after the season numbers, never the sort).
 - **NHL**: WAR describes; pWAR predicts for skaters and for teams since Dec 17; Marcel WAR stays the goalie read and neither carries much.
 - **Soccer**: ARKSV / ARKSVAR describes, p/90 predicts a player; GAR a 90 stays the game model's squad term and the backup grade (level with p/90
-  on next season's club goal difference). Keepers' ARKSV counts goals saved on shots on target only.
+  on next season's club goal difference until Dec 23). p/90 and 1Y / 3Y read his market value (ln against the season's mean), so
+  `rate_attach` and `proj_attach` run after `soccer_mv.attach`. Keepers' ARKSV counts goals saved on shots on target only.
 - **Tennis**: rARKPA (rate, the last 52 weeks; ARKPA carries every earlier match and sits with the forecast pair, Noah left the lead to the
   context, Dec 18), ARKSV (count), rSPW+ / rRPW+ (sides) describe; ARK, the surface's own ARK column, SPW+ / RPW+,
   OVR (ATP: ARK + rARKPA + age), 1Y and FV predict. No single-match number and no doubles yet.

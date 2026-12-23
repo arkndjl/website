@@ -165,7 +165,7 @@ def convert(sport):
                      {'k': 'splus', 'l': 'Stat+', 't': 'Stat+ this season: 100 + 25 z of the position score (PFN), 100 = average at the position', 'f': '0', 'ph': 1, 'num': 1}],
              'nfl': [{'k': 'snpg', 'l': 'Snaps/G', 't': 'snaps a game this season', 'f': '1', 'ph': 1, 'num': 1}],
              'soccer': [{'k': 'mpg', 'l': 'Min/G', 't': 'league minutes an appearance this season', 'f': 'i', 'ph': 1, 'num': 1},
-                        {'k': 'pg90', 'l': 'p/90', 't': 'p/90 this season: next season\'s ARKSV a 90 from this season and the two before (ARKSV, GAR offense and defense at 1, .5, .25), shrunk, with age by position (the soccer board predictive rate)', 'f': 's3', 'ph': 1, 'num': 1}]}.get(sport, [])
+                        {'k': 'pg90', 'l': 'p/90', 't': 'p/90 this season: next season\'s ARKSV a 90 from this season and the two before (ARKSV, GAR offense and defense at 1, .5, .25), shrunk, with age by position and his market value (the soccer board predictive rate)', 'f': 's3', 'ph': 1, 'num': 1}]}.get(sport, [])
     # soccer: p/90, the predictive rate, stands in for best GAR/90 (metric audit Nov 24 2026); the bar stays in the model
     if any(r.get('best') is not None for r in src.get('rows') or []) and sport in BEST and sport != 'soccer':
         lb, tt, f = BEST[sport]

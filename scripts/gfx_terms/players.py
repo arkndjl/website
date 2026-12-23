@@ -544,18 +544,17 @@ def p90(h):
     R = sorted(P, key=lambda p: -p['pg90'])[:10]
     out = {
         'ab': 'p/90', 'stands': 'predictive ARKSV a 90 · soccer',
-        'what': 'The predictive ARKSV rate, from this season and the two before, shrunk toward his position and aged.',
+        'what': 'The predictive ARKSV rate, from this season and the two before, shrunk toward his position, aged, and moved by his market value.',
         'use': 'The soccer leaders, depth chart, next up and backup watch. It is the most predictive soccer metric on players.',
-        'f': ['ARKSV a 90 at weights 1 / .5 / .25', 'shrunk toward the position mean of regulars', 'less an age term past 29'],
+        'f': ['ARKSV a 90 at weights 1 / .5 / .25', 'shrunk toward the position mean of regulars', 'an age term past 29 by position', 'plus ln of his market value against the league'],
         'viz': {'kind': 'dist', 't': f"900+ minutes · {S['label']}", 'unit': '', 'bins': h.hist([p['pg90'] for p in P], -.2, .5, .05), 'mark': 0, 'marks': [[0, 'repl']]},
         'top': {'t': f"highest p/90 · 900+ minutes · {S['label']}", 'rows': [[p['n'], f"{p['pos']} · {p['age']:.0f}" if p.get('age') else p['pos'], p['team'], p['pg90'], f"ARKSV {p['sv']:.2f}" if p.get('sv') is not None else '', logo(p['team'])] for p in R], 'dec': 3, 'sign': True},
     }
     try:
-        r = h.J('research/pwar_round2.json')['soccer']
-        st = r['steps']
+        r, t = h.J('research/pwar_round2.json')['soccer'], h.J('data/soccer_pg90_cal.json')['test']
         out['test'] = {'t': 'next-season ARKSV a 90 · weighted squared error', 'lo': True, 'unit': '',
-                       'rows': [['p/90', st[-1]['wmse'] * 1000, 1], ['before round 2', st[0]['base_wmse'] * 1000, 0]],
-                       'n': f"× 1,000 · {r['n']:,} player seasons · t = {st[-1]['t']}, {st[-1]['won']} of {st[-1]['seasons']} seasons"}
+                       'rows': [['p/90', t['wmse'] * 1000, 1], ['without market value', t['base_wmse'] * 1000, 0]],
+                       'n': f"× 1,000 · {r['n']:,} player seasons · t = {t['t']}, {t['won']} of {t['seasons']} seasons"}
     except Exception as e:
         print('  players: p/90 test left out -', e)
     return out
