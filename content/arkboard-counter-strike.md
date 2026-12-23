@@ -8,7 +8,7 @@ draft = false
 
 {{< arknav >}}
 
-{{< winpane title="counter_strike.exe" icon="cs" scene="cs" status="Valve VRS · Liquipedia" class="winpane--art" />}}
+{{< winpane title="counter_strike.exe" icon="cs" sprite="px/hero-cs" status="Valve VRS · Liquipedia" class="winpane--art" />}}
 
 {{< wintabs groups="players:ARKRWA leaders,prospects,charts,ARKLIST|rosters:transactions|games:games,game table|teams:ARK Ranking,map pool,rounds,events|market:transfer values|history:all-time players,all-time teams|model:model,player model" side="true" season="cs2" label="Counter-Strike views" >}}
 {{< wintabs tab="ARKRWA leaders" tabs="ARKRWA leaders,overall" sub="true" label="ARKRWA leaders views" >}}

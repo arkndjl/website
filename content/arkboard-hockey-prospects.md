@@ -9,7 +9,7 @@ cover = "/og/hockey-prospects.png"
 
 {{< arknav >}}
 
-{{< winpane title="hockey_prospects.exe :: 2027 draft" icon="hockey" scene="hockey" status="NHL API · Tankathon · Central Scouting · HockeyTech · MoneyPuck" class="winpane--art" />}}
+{{< winpane title="hockey_prospects.exe :: 2027 draft" icon="hockey" sprite="px/hero-hockey" status="NHL API · Tankathon · Central Scouting · HockeyTech · MoneyPuck" class="winpane--art" />}}
 
 {{< wintabs groups="players:draft board,drafted prospects,peak seasons,ARKLIST|draft:mock draft|model:fv model,past boards,all-time FV" side="true" season="hockeyp" label="Hockey prospects views" >}}
 {{< hockeyboard view="board" tab="draft board" >}}

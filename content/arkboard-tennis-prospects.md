@@ -8,7 +8,7 @@ draft = false
 
 {{< arknav >}}
 
-{{< winpane title="tennis_prospects.exe" icon="tennis" scene="tennisp" status="Sackmann archive · Tennis Abstract" class="winpane--art" />}}
+{{< winpane title="tennis_prospects.exe" icon="tennis" sprite="px/hero-tennis" status="Sackmann archive · Tennis Abstract" class="winpane--art" />}}
 
 {{< wintabs groups="players:ATP big board,WTA big board|model:fv model,past boards,all-time FV" side="true" label="Tennis prospects views" >}}
 {{< tennisprospects view="board" tour="atp" tab="ATP big board" >}}

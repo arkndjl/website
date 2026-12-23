@@ -8,7 +8,7 @@ draft = false
 
 {{< arknav >}}
 
-{{< winpane title="rank_standings.exe" icon="standings" scene="standings" status="" class="winpane--art" />}}
+{{< winpane title="rank_standings.exe" icon="standings" sprite="px/hero-standings" status="" class="winpane--art" />}}
 
 {{< wintabs groups="all sports:games to watch,title odds|football:NFL,CFB|basketball:NBA,CBB|hockey:NHL|soccer:big five,more leagues,MLS,UEFA cups,soccer ranking,national teams|tennis:ATP,WTA|esports:CS2" side="true" season="hub" label="Rank / Standings views" >}}
 {{< lazytab tab="games to watch" >}}{{< watch tab="games to watch" >}}{{< /lazytab >}}

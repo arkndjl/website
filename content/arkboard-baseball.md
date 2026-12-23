@@ -9,7 +9,7 @@ cover = "/og/baseball.png"
 
 {{< arknav >}}
 
-{{< winpane title="baseball.exe" icon="baseball" scene="baseball" class="winpane--art" />}}
+{{< winpane title="baseball.exe" icon="baseball" sprite="px/hero-baseball" class="winpane--art" />}}
 
 {{< winlist title="baseball_articles.exe" icon="baseball" per="0" rows="baseballposts" class="winlist--posts" />}}
 

@@ -58,8 +58,20 @@
     g.imageSmoothingEnabled = sm;
   }
   // an image from another site loads with CORS, so a hotlinked logo can't taint the canvas and block the save (no CORS: no logo)
+  // a dark team logo (data/dark_logos.json, assets/js/logorim.js) with a thin pale rim, as the pages draw it
+  function rimLogo(i, src) {
+    if (!i || !window.__arkDarkLogo || !window.__arkDarkLogo(src)) return i;
+    var w = i.naturalWidth, h = i.naturalHeight, t = Math.max(1, Math.round(Math.max(w, h) * 0.034)), c = document.createElement('canvas'), m = document.createElement('canvas'), k;
+    if (!w || !h) return i;
+    c.width = m.width = w + 2 * t; c.height = m.height = h + 2 * t;
+    var a = m.getContext('2d'), g = c.getContext('2d');
+    for (k = 0; k < 16; k++) a.drawImage(i, t + Math.cos(k * Math.PI / 8) * t, t + Math.sin(k * Math.PI / 8) * t);
+    a.globalCompositeOperation = 'source-in'; a.fillStyle = '#d7d5ff'; a.fillRect(0, 0, m.width, m.height);
+    g.drawImage(m, 0, 0); g.drawImage(i, t, t); c.naturalWidth = c.width; c.naturalHeight = c.height;
+    return c;
+  }
   function loadImg(src) {
-    return new Promise(function (res) { if (!src) return res(null); var i = new Image(); if (new URL(src, location.href).origin !== location.origin) i.crossOrigin = 'anonymous'; i.onload = function () { res(i); }; i.onerror = function () { res(null); }; setTimeout(function () { res(null); }, IMG_WAIT); i.src = src; });
+    return new Promise(function (res) { if (!src) return res(null); var i = new Image(); if (new URL(src, location.href).origin !== location.origin) i.crossOrigin = 'anonymous'; i.onload = function () { res(rimLogo(i, src)); }; i.onerror = function () { res(null); }; setTimeout(function () { res(null); }, IMG_WAIT); i.src = src; });
   }
   function capHead(h) { return /^x[A-Z]/.test(h) || /^NHLe$/.test(h) ? h : h.toUpperCase(); }   // xNIL keeps its x, NHLe its e
   function bevel(g, x, y, w, h, raised, t) {
@@ -2038,6 +2050,7 @@
     heads.forEach(function (h, i) {
       if (i === nameI || i === fvI || i === ageI || (rc && /^(ark|stars)$/i.test(h)) || (rc && rc.o && /^status$/i.test(h)) || PC_SKIP.test(h) || PC_DROP.test(h) || PC_SUB.test(h) || !h || (hcells[i] && hcells[i].hidden) || !cells[i] || cells[i].hidden) return;
       var c = pcCell(cells[i]); if ((c.t === '—' || pcDash(c.t)) && !c.sub) return;
+      if (/^nat$/i.test(h) && flag) return;      // the flag beside his name says it
       if (/^pct$/i.test(h) && rateI >= 0) return;   // the percentile of the column beside it, which draws its own
       if (c.t.length > 18) { lines.push([h, c.t + (c.sub ? ' · ' + c.sub : '')]); return; }
       var n = PC_NOPCT.test(h) || PC_ORD.test(h) ? null : pcNum(cells[i], c.t), pct = null;
@@ -2247,7 +2260,10 @@
     // FV inputs: each driver's push on the grade, two columns of pixel bars pinned to the bottom
     if (parts.length) inputBars(g, x, bottom - partsH + 40, w, 'FV INPUTS', '', parts, Math.max(1, Math.max.apply(null, parts.map(function (p) { return Math.abs(p[1]); }))), 2, 470);
     if (det.opened && det.close) det.close();
-    // a row with few numbers: the empty stretch under the last band (above the FV inputs when it has them) comes out
+    // a card with room left keeps its 4:5 shape when his career is on file: the career chart goes there
+    var gEnd = parts.length ? bottom - partsH - 20 : bottom - 10, car = !(rc && rc.c) && gEnd - y >= 520 && window.__arkCareerOf ? await window.__arkCareerOf(name, team) : null;
+    if (car) { y += 10; cardRule(g, x, y, w, 'CAREER'); y += 40; car.paint(g, x, y, w, gEnd - y, { s: 8, fs: 38, vals: true }); g.textBaseline = 'middle'; g.textAlign = 'left'; return F.canvas; }
+    // else the empty stretch under the last band (above the FV inputs when it has them) comes out
     return pcTrim(F.canvas, y + 16, parts.length ? bottom - partsH : bottom - 24);
   }
   // rows y0..y1 of a finished card cut out, in steps of the background's 16 px dot grid; a short gap stays
@@ -5836,7 +5852,7 @@
     var ruleH = function (u) { return u.u && units.length > 1 ? 64 : 0; }, best = null, cands = [];
     for (var cols = 1; cols <= 4; cols++) {
       var packs = U.map(function (u) { return dcPack(u.slots, cols); }), lines = packs.reduce(function (a, p) { return a + p.h; }, 0);
-      var fixed = U.reduce(function (a, u) { return a + ruleH(u) + 16; }, 0), lineH = Math.min(128, (avail - fixed) / lines);
+      var fixed = U.reduce(function (a, u) { return a + ruleH(u) + 16; }, 0), lineH = Math.min(168, (avail - fixed) / lines);      // a short squad takes taller lines and fills the card
       var colW = (w - (cols - 1) * gap) / cols, font = Math.floor(Math.min(72, lineH * 0.6, colW / (8.5 + 2.9 * ns)));
       var waste = packs.reduce(function (a, pk, i) { var tot = U[i].slots.reduce(function (b, q) { return b + q.n; }, 0); return a + (pk.cols.length < cols ? 1 : 0) + (cols * pk.h - tot) / (cols * pk.h); }, 0);
       cands.push({ cols: cols, packs: packs, lineH: lineH, colW: colW, font: font, waste: waste });
@@ -5938,13 +5954,14 @@
     var L = top[0], rest = top.slice(1), lw = rest.length ? Math.round(F.w * 0.44) : F.w;
     // counts: the day by section, two by two under the lead
     var SEC = [['stclaire', 'ST. CLAIRE'], ['arkboard', 'ARKBOARD'], ['1nt', '1NT'], ['laursen', 'LAURSEN_111']], dayItems = D.items.filter(function (i) { return i.d === day; });
-    var ch = 88, cg = 16, cw = (lw - cg) / 2, stripH = 2 * ch + cg, sy = F.y + F.h - stripH;
+    SEC = SEC.map(function (s) { return s.concat(dayItems.filter(function (i) { return i.sec === s[0]; }).length); }).filter(function (s) { return s[2]; });      // sections with news that day
+    var ch = 88, cg = 16, cw = (lw - cg) / 2, stripH = Math.ceil(SEC.length / 2) * (ch + cg) - cg, sy = F.y + F.h - stripH;
     SEC.forEach(function (s, k) {
-      var n = dayItems.filter(function (i) { return i.sec === s[0]; }).length, x = Math.round(F.x + (k % 2) * (cw + cg)), y = sy + Math.floor(k / 2) * (ch + cg);
-      well(g, x, y, Math.round(cw), ch);
-      g.font = '56px ' + FONT; g.fillStyle = n ? C.teal : C.lilac; g.globalAlpha = n ? 1 : 0.45; g.fillText(String(n), x + 24, y + ch / 2 + 2);
+      var n = s[2], x = Math.round(F.x + (k % 2) * (cw + cg)), y = sy + Math.floor(k / 2) * (ch + cg), wide = k === SEC.length - 1 && !(k % 2);
+      well(g, x, y, Math.round(wide ? lw : cw), ch);
+      g.font = '56px ' + FONT; g.fillStyle = C.teal; g.fillText(String(n), x + 24, y + ch / 2 + 2);
       var nw = g.measureText(String(n)).width;
-      g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, s[1], cw - 72 - nw), x + 24 + nw + 20, y + ch / 2 + 2); g.globalAlpha = 1;
+      g.font = '32px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, s[1], cw - 72 - nw), x + 24 + nw + 20, y + ch / 2 + 2);
     });
     // the lead: a hero tile
     var hh = F.h - stripH - 20;
@@ -5975,7 +5992,7 @@
     // the rest: one row each
     if (rest.length) {
       var rx = F.x + lw + gap, rw = F.w - lw - gap, rg = 12, n = rest.length;
-      var rh = Math.min(200, Math.floor((F.h - rg * (n - 1)) / n)), big = rh >= 150;
+      var rh = Math.min(330, Math.floor((F.h - rg * (n - 1)) / n)), big = rh >= 150;
       var ts = big ? 52 : rh >= 110 ? 44 : 40, ss = big ? 36 : 30, u = big ? 7 : rh >= 110 ? 6 : 5, two = rh >= 96;
       rest.forEach(function (it, k) {
         var y = F.y + k * (rh + rg), cy = y + rh / 2;
@@ -5990,7 +6007,13 @@
         var sub = two && it.s, l1 = sub ? cy - ss * 0.75 : cy, l2 = cy + ts * 0.6;
         var tgw = nwTag(g, it.tag, x, l1, big ? 32 : 28);
         var tmax = right - x - tgw - 20 - 12; g.font = ts + 'px ' + FONT; if (g.measureText(it.t).width > tmax) g.font = (ts - 8) + 'px ' + FONT;
-        g.fillStyle = C.white; g.fillText(fit(g, it.t, tmax), x + tgw + 20, l1 + 2);
+        // a tall row holds the whole headline: the first line beside its tag, the rest under it
+        if (rh >= 190 && g.measureText(it.t).width > tmax) {
+          g.font = ts + 'px ' + FONT; var ws = it.t.split(' '), a1 = ''; while (ws.length && g.measureText(a1 + ws[0]).width <= tmax) a1 += ws.shift() + ' ';
+          l1 = cy - (sub ? ts * 0.95 : ts * 0.6); l2 = cy + ts * 1.25;
+          g.fillStyle = C.face; g.fillRect(x - 4, cy - rh / 2 + 6, tgw + 8, rh - 12); nwTag(g, it.tag, x, l1, 32);
+          g.fillStyle = C.white; g.font = ts + 'px ' + FONT; g.fillText(a1.trim(), x + tgw + 20, l1 + 2); g.fillText(fit(g, ws.join(' '), right - x - 12), x, l1 + ts * 1.2);
+        } else { g.fillStyle = C.white; g.fillText(fit(g, it.t, tmax), x + tgw + 20, l1 + 2); }
         if (sub) { g.font = ss + 'px ' + FONT; g.fillStyle = C.lilac; g.fillText(fit(g, it.s, right - x - 12), x, l2); }
       });
     }

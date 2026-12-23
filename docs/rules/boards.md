@@ -55,6 +55,10 @@
 
 - Charts (Noah, Dec 11 2026): every sport page has players > charts, with a career chart and a scatter. Choosing a
   chart's metric or axis is the chart itself, so the no stat-toggle rule does not bar it; its filters still only pick rows.
+  A career is drawn over the middle half of that season's qualified players (his own position where a position sets the
+  metric's scale: NFL, CFB, NHL, soccer); two metrics on one scale share the plot, two scales take a panel each, never a
+  second axis. The scatter carries each metric's spread along its edges. Player colours (`SER` in charts.js) are set to
+  read apart for colour-blind readers, so a new one is checked against all the others.
 
 ## Odds and picks
 

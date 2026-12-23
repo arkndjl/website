@@ -1,15 +1,16 @@
 // Copyright (c) 2025-2026 Noah Dengler. All rights reserved. See LICENSE.
 // Charts (players > charts on every sport page; layouts/shortcodes/charts.html): the career chart (a metric by season
-// or by age, a second metric as a dashed line, up to six players) and the scatter (every player of a season on two
+// or by age, a second metric dashed on the same scale or in a panel of its own, up to six players,
+// the middle half of qualified players as a band) and the scatter (every player of a season on two
 // metrics). Data: /data/charts/<sport>.json (scripts/charts_build.py). One painter draws the page canvas and the GFX
 // card (gfx.js buildChart reads win.__chart): paint(g, x, y, w, h, {s: block size, fs: font px, head: card heading}).
 // Nothing here is typed in: metrics, seasons, filters and the qualified line all come from the file.
 (function () {
   if (window.__arkCharts) return; window.__arkCharts = true;
   var FONT = '"MS PGothic Pixel", "MS PGothic", monospace';
-  var C = { well: '#241a3a', grid: 'rgba(200,199,255,0.13)', zero: 'rgba(200,199,255,0.45)', lilac: '#c8c7ff', white: '#ffffff', teal: '#7fffd4', plate: 'rgba(36,26,58,0.88)' };
-  var SER = ['#7fffd4', '#ff9ec7', '#ffd34d', '#c8c7ff', '#b9f2ff', '#cf9bff'], MAXP = 6;
-  var FILES = {};
+  var C = { well: '#241a3a', grid: 'rgba(200,199,255,0.13)', zero: 'rgba(200,199,255,0.45)', lilac: '#c8c7ff', white: '#ffffff', teal: '#7fffd4', plate: 'rgba(36,26,58,0.88)', band: 'rgba(200,199,255,0.12)', mid: 'rgba(200,199,255,0.34)', cross: 'rgba(200,199,255,0.6)' };
+  var SER = ['#7fffd4', '#ff66b2', '#ffe14d', '#7a8cff', '#ff8433', '#d8b4ff'], MAXP = 6, POSN = { F: 'forwards', D: 'defenders', G: 'goalies', M: 'midfielders', GK: 'keepers' };      // apart from each other for colour-blind readers too (all pairs, on the well)
+  var FILES = {}, BYPOS = { nfl: 1, cfb: 1, nhl: 1, soccer: 1 };
   function fold(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -24,7 +25,7 @@
       var who = d.p.map(function (p, i) { var rs = by[i], z = rs[rs.length - 1]; return { i: i, n: p[0], f: fold(p[0]), last: z ? z[1] : 0, k: rs.length, z: z }; });
       // a metric draws a career when some player has it in two seasons
       d.m.forEach(function (m) { m.car = by.some(function (rs) { var n = 0; for (var j = 0; j < rs.length; j++) if (rs[j][m.i] != null && ++n > 1) return true; return false; }); });
-      return { d: d, ci: ci, mi: mi, by: by, lab: lab, who: who };
+      return { sport: sport, d: d, ci: ci, mi: mi, by: by, lab: lab, who: who };
     }));
   }
 
@@ -49,6 +50,15 @@
     return { lo: a, hi: b, step: step, t: t };
   }
   function span(vals, pad) { var lo = Infinity, hi = -Infinity; vals.forEach(function (v) { if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; } }); if (lo === Infinity) return null; var p = (hi - lo) * (pad || 0); return [lo - p, hi + p]; }
+  function tight(S, r) { S.lo = Math.max(S.lo, r[0]); S.hi = Math.min(S.hi, r[1]); S.t = S.t.filter(function (v) { return v >= S.lo && v <= S.hi; }); return S; }      // end the axis at the points, not at the next round tick
+  // the middle half of the sport's qualified players on a metric, a season at a time or an age at a time: {x: [q1, median, q3]}
+  function middle(K, m, age, pos) {
+    var id = m.k + (age ? '|age' : '|y') + (pos || ''); K.mid = K.mid || {}; if (K.mid[id]) return K.mid[id];
+    var by = {}, out = {}, ai = age ? K.mi.age.i : 1;
+    K.d.rows.forEach(function (r) { if (!r[2] || r[m.i] == null || r[ai] == null || (pos && K.d.dict.pos[r[K.ci.pos]] !== pos)) return; var x = age ? Math.floor(r[ai]) : r[1]; (by[x] = by[x] || []).push(r[m.i]); });
+    Object.keys(by).forEach(function (x) { var a = by[x]; if (a.length < 20) return; a.sort(function (p, q) { return p - q; }); var q = function (f) { var i = (a.length - 1) * f, j = Math.floor(i); return a[j] + ((a[j + 1] == null ? a[j] : a[j + 1]) - a[j]) * (i - j); }; out[x] = [q(0.25), q(0.5), q(0.75)]; });
+    return (K.mid[id] = out);
+  }
   function seasonTick(l) { var m = /^(\d{4})-(\d{2})$/.exec(l); return m ? m[1].slice(2) + '-' + m[2] : /^\d{4}$/.test(l) ? "'" + l.slice(2) : l; }
 
   // ---------- pixel drawing ----------
@@ -68,24 +78,21 @@
   }
   function hit(a, b) { return a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3]; }
 
-  // the frame every chart shares: the dark well, y grid and ticks (a second scale on the right), the plot box
-  function axes(g, x, y, w, h, o, Y, Y2, yl, y2l) {
-    g.fillStyle = C.well; g.fillRect(x, y, w, h);
-    g.font = o.fs + 'px ' + FONT; g.textBaseline = 'middle';
-    var lw = 0, rw = 0;
-    Y.t.forEach(function (v) { lw = Math.max(lw, g.measureText(tickFmt(v, Y.m, Y.step)).width); });
-    if (Y2) Y2.t.forEach(function (v) { rw = Math.max(rw, g.measureText(tickFmt(v, Y2.m, Y2.step)).width); });
-    var P = { x: R(x + lw + o.fs * 1.1), y: R(y + o.fs * 2.1), w: 0, h: 0 };
-    P.w = R(x + w - (Y2 ? rw + o.fs * 1.1 : o.fs * 0.9)) - P.x; P.h = R(y + h - o.fs * 3.3) - P.y;
+  // the frame every chart shares: the dark well, y grid and ticks, the plot box
+  function tickW(g, o, Y) { var lw = 0; g.font = o.fs + 'px ' + FONT; Y.t.forEach(function (v) { lw = Math.max(lw, g.measureText(tickFmt(v, Y.m, Y.step)).width); }); return lw; }
+  function axes(g, x, y, w, h, o, Y, yl, q) {      // q: lw = the tick column's width (two panels share one), top / right = room kept past the plot box, foot = room under it
+    q = q || {}; g.fillStyle = C.well; g.fillRect(x, y, w, h);
+    g.textBaseline = 'middle';
+    var lw = q.lw || tickW(g, o, Y); g.font = o.fs + 'px ' + FONT;
+    var P = { x: R(x + lw + o.fs * 1.1), y: R(y + o.fs * 2.1 + (q.top || 0)), w: 0, h: 0 };
+    P.w = R(x + w - o.fs * 0.9 - (q.right || 0)) - P.x; P.h = R(y + h - (q.foot == null ? o.fs * 3.3 : q.foot)) - P.y;
     Y.px = function (v) { var f = (v - Y.lo) / (Y.hi - Y.lo); return P.y + P.h * (Y.m.lo ? f : 1 - f); };
-    if (Y2) Y2.px = function (v) { var f = (v - Y2.lo) / (Y2.hi - Y2.lo); return P.y + P.h * (Y2.m.lo ? f : 1 - f); };
     Y.t.forEach(function (v) {
       var py = R(Y.px(v)); g.fillStyle = v === 0 ? C.zero : C.grid; g.fillRect(P.x, py, P.w, Math.max(1, R(o.s / 2)));
       text(g, tickFmt(v, Y.m, Y.step), P.x - o.fs * 0.5, py + 1, C.lilac, 'right');
     });
-    if (Y2) Y2.t.forEach(function (v) { text(g, tickFmt(v, Y2.m, Y2.step), P.x + P.w + o.fs * 0.5, R(Y2.px(v)) + 1, C.lilac); });
+    g.fillStyle = C.grid; g.fillRect(P.x, P.y + P.h, P.w, Math.max(1, R(o.s / 2)));
     text(g, yl, x + o.fs * 0.6, y + o.fs * 1.05, C.white);
-    if (y2l) text(g, y2l, x + w - o.fs * 0.6, y + o.fs * 1.05, C.white, 'right');
     return P;
   }
   function empty(g, x, y, w, h, o, t) { g.fillStyle = C.well; g.fillRect(x, y, w, h); g.font = o.fs + 'px ' + FONT; g.textBaseline = 'middle'; text(g, t, x + w / 2, y + h / 2, C.lilac, 'center'); }
@@ -100,6 +107,7 @@
       key.forEach(function (k) {
         var tw = g.measureText(k[1]).width + o.fs * 2.2; if (kx + tw > x + w && kx > x) { kx = x; yy += o.fs * 1.5; }
         if (k[2] === 'dash') { g.fillStyle = k[0]; for (var i = 0; i < 3; i++) g.fillRect(R(kx + i * o.fs * 0.42), R(yy - o.s), R(o.fs * 0.26), o.s * 2); }
+        else if (k[2] === 'band') { g.fillStyle = C.mid; g.fillRect(R(kx), R(yy - o.fs * 0.35), R(o.fs * 1.1), R(o.fs * 0.7)); }
         else if (k[2] === 'line') { g.fillStyle = k[0]; g.fillRect(R(kx), R(yy - o.s), R(o.fs * 1.1), o.s * 2); }
         else { g.fillStyle = k[0]; g.fillRect(R(kx), R(yy - o.fs * 0.35), R(o.fs * 0.7), R(o.fs * 0.7)); }
         text(g, k[1], kx + o.fs * 1.4, yy + 1, C.white); kx += tw + o.fs * 0.8;
@@ -119,55 +127,96 @@
     st.hit = null;
     if (o.head) {
       var names = S.map(function (s) { return F.d.p[s.pi][0]; }), one = names.length === 1;
-      var key = (one ? [] : S.map(function (s) { return [s.col, F.d.p[s.pi][0], 'sq']; })).concat([[C.white, A.l, 'line']]).concat(B ? [[C.white, B.l, 'dash']] : []);
+      var key = (one ? [] : S.map(function (s) { return [s.col, F.d.p[s.pi][0], 'sq']; })).concat(B && B.u === A.u ? [[C.white, A.l, 'line'], [C.white, B.l, 'dash']] : []);      // panels carry their own names
       var hh = heading(g, x, y, w, o, one ? names[0].toUpperCase() : A.l + (B ? ' + ' + B.l : '') + (age ? ' BY AGE' : ' BY SEASON'), one ? A.n + (B ? ' · ' + B.n : '') : '', key);
       y += hh + o.fs * 0.4; h -= hh + o.fs * 0.4;
     }
     if (!S.length) { empty(g, x, y, w, h, o, st.players.length ? 'no ' + A.l + ' on file' : 'pick a player'); return; }
-    var same = B && B.u === A.u, av = [], bv = [], xs = [];
-    S.forEach(function (s) { s.pts.forEach(function (p) { av.push(p.a); bv.push(p.b); xs.push(p.x); }); });
-    var sa = span(same ? av.concat(bv) : av, 0.08) || span(bv, 0.08), Y = nice(sa[0], sa[1], Math.max(3, Math.min(7, Math.floor(h / (o.fs * 3))))); Y.m = A;
-    var Y2 = null; if (B && !same) { var sb = span(bv, 0.08); if (sb) { Y2 = nice(sb[0], sb[1], Y.t.length - 1); Y2.m = B; } }
-    var P = axes(g, x, y, w, h, o, Y, Y2, A.l + (same ? ' / ' + B.l : ''), Y2 ? B.l : '');
+    var same = B && B.u === A.u, two = B && !same && S.some(function (s) { return s.pts.some(function (p) { return p.b != null; }); }), xs = [];
+    S.forEach(function (s) { s.pts.forEach(function (p) { xs.push(p.x); }); });
+    if (xs.indexOf(st.hov) < 0) st.hov = null;
+    var X0 = Math.min.apply(null, xs), X1 = Math.max.apply(null, xs);
+    // where a position sets the scale of a metric, players who share one are read against their own position
+    var ps = S.map(function (s) { var r = s.pts[s.pts.length - 1].r; return F.d.dict.pos[r[F.ci.pos]] || ''; }), pos = BYPOS[F.sport] && ps[0] && ps.every(function (p) { return p === ps[0]; }) ? ps[0] : '';
+    // a panel a unit: two metrics on one scale share the plot, two on different scales are stacked, each on its own axis
+    var PN = (two ? [{ m: A, k: ['a'] }, { m: B, k: ['b'] }] : [{ m: A, k: B ? ['b', 'a'] : ['a'] }]), foot = o.fs * (age ? 3.3 : 2.1), ph = (h - foot) / PN.length, lw = 0;
+    PN.forEach(function (n) {
+      var v = [], mid = middle(F, n.m, age, pos); n.mid = [];
+      S.forEach(function (s) { s.pts.forEach(function (p) { n.k.forEach(function (k) { v.push(p[k]); }); }); });
+      Object.keys(mid).map(Number).sort(function (p, q) { return p - q; }).forEach(function (x2) { if (x2 >= Math.floor(X0) && x2 <= Math.ceil(X1)) n.mid.push([x2, mid[x2]]); });
+      if (n.mid.length < 2 || !v.some(function (z) { return z != null; })) n.mid = [];
+      n.mid.forEach(function (z) { v.push(z[1][0], z[1][2]); });
+      var r = span(v, 0.08) || [0, 1]; n.Y = tight(nice(r[0], r[1], Math.max(3, Math.min(7, Math.floor(ph / (o.fs * 3))))), r); n.Y.m = n.m; lw = Math.max(lw, tickW(g, o, n.Y));
+    });
+    g.fillStyle = C.well; g.fillRect(x, y, w, h);
+    PN.forEach(function (n, i) { n.P = axes(g, x, y + ph * i, w, ph, o, n.Y, n.m.l + (same ? ' / ' + B.l : ''), { lw: lw, foot: o.fs * 0.8 }); });
+    var P = PN[0].P, bot = PN[PN.length - 1].P, yb = bot.y + bot.h;
     // x: seasons are slots (every season from first to last, so a missed year leaves its gap); age is a scale
     var X, slots = [];
+    function tickX(v, t) { PN.forEach(function (n) { g.fillStyle = C.grid; g.fillRect(R(X(v)), n.P.y, Math.max(1, R(o.s / 2)), n.P.h); }); text(g, t, X(v), yb + o.fs * 1.1, C.lilac, 'center'); }
     if (age) {
-      var xa = span(xs, 0), lo = Math.floor(xa[0]), hi = Math.ceil(xa[1]); if (hi === lo) hi = lo + 1;
+      var lo = Math.floor(X0), hi = Math.ceil(X1); if (hi === lo) hi = lo + 1;
       X = function (v) { return P.x + o.fs + (P.w - 2 * o.fs) * (v - lo) / (hi - lo); };
       var stepA = Math.max(1, Math.ceil((hi - lo) / Math.max(2, Math.floor(P.w / (o.fs * 2.6)))));
-      for (var a0 = lo; a0 <= hi; a0 += stepA) { g.fillStyle = C.grid; g.fillRect(R(X(a0)), P.y, Math.max(1, R(o.s / 2)), P.h); text(g, String(a0), X(a0), P.y + P.h + o.fs * 1.1, C.lilac, 'center'); }
+      for (var a0 = lo; a0 <= hi; a0 += stepA) tickX(a0, String(a0));
       text(g, 'Age', P.x + P.w, y + h - o.fs * 0.75, C.white, 'right');
     } else {
-      var all = F.d.seasons.map(function (s) { return s[0]; }), y0 = Math.min.apply(null, xs), y1 = Math.max.apply(null, xs);
-      slots = all.filter(function (s) { return s >= y0 && s <= y1; });
+      slots = F.d.seasons.map(function (s) { return s[0]; }).filter(function (s) { return s >= X0 && s <= X1; });
       var gap = slots.length > 1 ? (P.w - 2 * o.fs) / (slots.length - 1) : 0;
       X = function (v) { var i = slots.indexOf(v); return slots.length > 1 ? P.x + o.fs + gap * i : P.x + P.w / 2; };
       g.font = o.fs + 'px ' + FONT;
-      var lw = g.measureText('00-00').width + o.fs * 0.6, every = Math.max(1, Math.ceil(lw / Math.max(1, gap)));
-      slots.forEach(function (s, i) {
-        if ((slots.length - 1 - i) % every) return;
-        g.fillStyle = C.grid; g.fillRect(R(X(s)), P.y, Math.max(1, R(o.s / 2)), P.h);
-        text(g, seasonTick(F.lab[s]), X(s), P.y + P.h + o.fs * 1.1, C.lilac, 'center');
-      });
+      var sw = g.measureText('00-00').width + o.fs * 0.6, every = Math.max(1, Math.ceil(sw / Math.max(1, gap)));
+      slots.forEach(function (s, i) { if (!((slots.length - 1 - i) % every)) tickX(s, seasonTick(F.lab[s])); });
     }
-    S.forEach(function (s) {
-      g.fillStyle = s.col;
-      [['b', Y2 || Y, [2, 2]], ['a', Y, null]].forEach(function (L) {
-        var prev = null;
-        s.pts.forEach(function (p) { var v = p[L[0]]; if (v == null) return; var q = [X(p.x), L[1].px(v)]; if (prev) { g.fillStyle = s.col; pxLine(g, prev[0], prev[1], q[0], q[1], o.s, L[2]); } prev = q; });
+    // the middle half of qualified players as a stepped band with its median, behind the lines
+    var any = false;
+    PN.forEach(function (n) {
+      if (!n.mid.length) return; any = true; var st0 = o.s * 2;
+      for (var i = 1; i < n.mid.length; i++) {
+        var p0 = n.mid[i - 1], p1 = n.mid[i]; if (!age && slots.indexOf(p1[0]) - slots.indexOf(p0[0]) > 1) continue; if (age && p1[0] - p0[0] > 1) continue;
+        // an age's group is players from that birthday to the next, so it is set half a year on
+        var xa = Math.max(P.x, X(p0[0]) + (age ? (X(1) - X(0)) / 2 : 0)), xb = Math.min(P.x + P.w, X(p1[0]) + (age ? (X(1) - X(0)) / 2 : 0));
+        for (var bx = R(xa); bx < xb; bx += st0) {
+          var f = Math.min(1, (bx - xa) / Math.max(1, xb - xa)), at = function (j) { return Math.round(n.Y.px(p0[1][j] + (p1[1][j] - p0[1][j]) * f) / o.s) * o.s; }, wd = Math.min(st0, R(xb) - bx);
+          var t0 = Math.min(at(0), at(2)), t1 = Math.max(at(0), at(2)); g.fillStyle = C.band; g.fillRect(bx, t0, wd, t1 - t0);
+          g.fillStyle = C.mid; g.fillRect(bx, at(1), wd, o.s);
+        }
+      }
+    });
+    if (any) { var bl = P.w < 420 ? 'middle half' : 'middle half of qualified ' + (pos ? (POSN[pos] || pos + (/^(OL|DL|EDGE|LS)$/.test(pos) ? '' : 's')) : 'players'); g.font = o.fs + 'px ' + FONT; text(g, bl, x + w - o.fs * 0.6, y + o.fs * 1.05, C.lilac, 'right'); g.fillStyle = C.mid; g.fillRect(R(x + w - o.fs * 1.9 - g.measureText(bl).width), R(y + o.fs * 0.7), R(o.fs * 0.8), R(o.fs * 0.7)); }
+    if (st.hov != null && !o.head) PN.forEach(function (n) { g.fillStyle = C.cross; g.fillRect(R(X(st.hov)), n.P.y, 1, n.P.h); });
+    PN.forEach(function (n) {
+      S.forEach(function (s) {
+        n.k.forEach(function (k) {
+          var prev = null, dash = k === 'b' && !two ? [2, 2] : null;
+          s.pts.forEach(function (p) { if (p[k] == null) return; var q = [X(p.x), n.Y.px(p[k])]; if (prev) { g.fillStyle = s.col; pxLine(g, prev[0], prev[1], q[0], q[1], o.s, dash); } prev = q; });
+        });
+        s.pts.forEach(function (p) { n.k.forEach(function (k) { if (p[k] == null) return; var on = !o.head && st.hov != null && p.x === st.hov; if (on) { g.fillStyle = C.white; var m = o.s * 5; g.fillRect(R(X(p.x) - m / 2), R(n.Y.px(p[k]) - m / 2), m, m); } marker(g, X(p.x), n.Y.px(p[k]), o.s, k === 'b' && !two, s.col); }); });
       });
-      s.pts.forEach(function (p) { if (p.b != null) marker(g, X(p.x), (Y2 || Y).px(p.b), o.s, true, s.col); if (p.a != null) marker(g, X(p.x), Y.px(p.a), o.s, false, s.col); });
+    });
+    var boxes = [];
+    function put(t, tries, col, n) {      // the first spot inside the panel that is clear of every label and point already there
+      g.font = o.fs + 'px ' + FONT; var tw = g.measureText(t).width + o.fs * 0.5, th = o.fs * 1.25;
+      for (var i = 0; i < tries.length; i++) { var bx = [tries[i][0] - tw * tries[i][2], tries[i][1] - th / 2, tw, th]; if (bx[0] < n.P.x || bx[0] + tw > n.P.x + n.P.w + o.fs * 0.8 || bx[1] < n.P.y - th * 0.7 || bx[1] + th > n.P.y + n.P.h || boxes.some(function (q) { return hit(q, bx); })) continue; boxes.push(bx); plate(g, t, bx[0], tries[i][1], col, o); return; }
+    }
+    // two to four players: each name beside the last point of his line (more would crowd it, the key names them)
+    if (S.length > 1 && S.length < 5) PN.forEach(function (n) {
+      boxes = [];
+      S.forEach(function (s) { s.pts.forEach(function (p) { n.k.forEach(function (k) { if (p[k] != null) boxes.push([X(p.x) - o.s * 1.5, n.Y.px(p[k]) - o.s * 1.5, o.s * 3, o.s * 3]); }); }); });
+      S.forEach(function (s) {
+        var kk = n.k[n.k.length - 1], l = s.pts.filter(function (p) { return p[kk] != null; }).pop(); if (!l) return;
+        var lx = X(l.x), ly = n.Y.px(l[kk]), d = o.fs * 0.7, u = o.fs * 1.15, nm = F.d.p[s.pi][0].split(' '), sur = nm.length > 1 ? nm.slice(1).join(' ') : nm[0];
+        put(sur, [[lx + d, ly, 0], [lx, ly - u, 0.5], [lx, ly + u, 0.5], [lx + o.fs * 0.8, ly - u, 1], [lx + o.fs * 0.8, ly + u, 1], [lx - d, ly - u, 1], [lx - d, ly + u, 1], [lx + o.fs * 0.8, ly - 2 * u, 1], [lx + o.fs * 0.8, ly + 2 * u, 1]], C.white, n);
+      });
     });
     // one player on a card: his value at each point, where there is room
-    if (o.head && S.length === 1 && S[0].pts.length <= 22) {
-      g.font = o.fs + 'px ' + FONT; var boxes = [];
+    if ((o.head || o.vals) && S.length === 1 && S[0].pts.length <= 22) PN.forEach(function (n) {
+      boxes = []; var kk = n.k[n.k.length - 1];
       S[0].pts.forEach(function (p) {
-        if (p.a == null) return; var t = fmt(p.a, A), tw = g.measureText(t).width, up = p.b == null || Y.px(p.a) <= (Y2 || Y).px(p.b);
-        var bx = [X(p.x) - tw / 2, Y.px(p.a) + (up ? -o.fs * 1.5 : o.fs * 0.5), tw, o.fs];
-        if (bx[1] < P.y || bx[1] + bx[3] > P.y + P.h || boxes.some(function (q) { return hit(q, bx); })) return;
-        boxes.push(bx); plate(g, t, bx[0] - o.fs * 0.25, bx[1] + o.fs / 2, C.white, o);
+        if (p[kk] == null) return; var yy = n.Y.px(p[kk]), up = n.k.length < 2 || p.b == null || yy <= n.Y.px(p.b), u = o.fs * 1.1;
+        put(fmt(p[kk], n.m), up ? [[X(p.x), yy - u, 0.5], [X(p.x), yy + u, 0.5]] : [[X(p.x), yy + u, 0.5], [X(p.x), yy - u, 0.5]], C.white, n);
       });
-    }
+    });
     st.hit = { P: P, X: X, S: S, slots: slots, age: age, A: A, B: B };
   }
   function careerTip(K, st, mx) {      // the season (or age) nearest the pointer: every player's line there
@@ -180,7 +229,7 @@
       if (!p) return;
       rows.push('<div class="charts__tr"><i style="background:' + s.col + '"></i><b>' + esc(F.d.p[s.pi][0]) + '</b><span>' + esc(F.lab[p.r[1]] + (F.d.dict.tm[p.r[F.ci.tm]] ? ' · ' + F.d.dict.tm[p.r[F.ci.tm]] : '') + (F.mi.age && p.r[F.mi.age.i] != null ? ' · age ' + Math.floor(p.r[F.mi.age.i]) : '')) + '</span><em>' + esc(H.A.l + ' ' + fmt(p.a, H.A) + (H.B ? ' · ' + H.B.l + ' ' + fmt(p.b, H.B) : '')) + '</em></div>');
     });
-    return rows.length ? { x: H.X(best.x), html: rows.join('') } : null;
+    return rows.length ? { x: H.X(best.x), at: best.x, html: rows.join('') } : null;
   }
 
   // ---------- scatter ----------
@@ -209,13 +258,21 @@
     }
     if (rows.length < 2) { empty(g, x, y, w, h, o, 'no players with both numbers'); return; }
     var xv = rows.map(function (r) { return r[MX.i]; }), yv = rows.map(function (r) { return r[MY.i]; });
-    var sy = span(yv, 0.06), sx = span(xv, 0.04), Y = nice(sy[0], sy[1], Math.max(3, Math.min(8, Math.floor(h / (o.fs * 3))))); Y.m = MY;
-    var P = axes(g, x, y, w, h, o, Y, null, MY.l, '');
-    var XS = nice(sx[0], sx[1], Math.max(3, Math.min(10, Math.floor(P.w / (o.fs * 4.2))))); XS.m = MX;
+    var sy = span(yv, 0.06), sx = span(xv, 0.04), Y = tight(nice(sy[0], sy[1], Math.max(3, Math.min(8, Math.floor(h / (o.fs * 3))))), sy); Y.m = MY;
+    var edge = o.head || w >= 520 ? o.fs * 2.6 : 0, P = axes(g, x, y, w, h, o, Y, MY.l, { top: edge, right: edge });      // edge = the strips that hold each metric's spread
+    var XS = tight(nice(sx[0], sx[1], Math.max(3, Math.min(10, Math.floor(P.w / (o.fs * 4.2))))), sx); XS.m = MX;
     var px = function (v) { return P.x + P.w * (v - XS.lo) / (XS.hi - XS.lo); };
     g.font = o.fs + 'px ' + FONT;
     XS.t.forEach(function (v) { g.fillStyle = v === 0 ? C.zero : C.grid; g.fillRect(R(px(v)), P.y, Math.max(1, R(o.s / 2)), P.h); text(g, tickFmt(v, MX, XS.step), px(v), P.y + P.h + o.fs * 1.1, C.lilac, 'center'); });
     text(g, MX.l, P.x + P.w, y + h - o.fs * 0.75, C.white, 'right');
+    // the spread of each metric along the plot's top and right edges
+    if (edge) {
+      var bw = o.s * 5, nx = Math.max(1, Math.floor(P.w / bw)), ny = Math.max(1, Math.floor(P.h / bw)), hx = [], hy = [], i1, top = edge - o.s * 3;
+      xv.forEach(function (v, i) { var a1 = Math.min(nx - 1, Math.floor((px(v) - P.x) / P.w * nx)), b1 = Math.min(ny - 1, Math.floor((Y.px(yv[i]) - P.y) / P.h * ny)); hx[a1] = (hx[a1] || 0) + 1; hy[b1] = (hy[b1] || 0) + 1; });
+      var peak = function (a) { return a.reduce(function (p, q) { return Math.max(p, q || 0); }, 1); }, kx = peak(hx), ky = peak(hy), bh; g.fillStyle = C.mid;
+      for (i1 = 0; i1 < nx; i1++) if (hx[i1]) { bh = Math.max(o.s, Math.round(top * hx[i1] / kx / o.s) * o.s); g.fillRect(R(P.x + P.w * i1 / nx), P.y - o.s * 2 - bh, bw - o.s, bh); }
+      for (i1 = 0; i1 < ny; i1++) if (hy[i1]) { bh = Math.max(o.s, Math.round(top * hy[i1] / ky / o.s) * o.s); g.fillRect(P.x + P.w + o.s * 2, R(P.y + P.h * i1 / ny), bh, bw - o.s); }
+    }
     // the least-squares line and r, as the points come out
     var n = rows.length, mx = 0, my = 0; xv.forEach(function (v, i) { mx += v; my += yv[i]; }); mx /= n; my /= n;
     var sxx = 0, syy = 0, sxy = 0; xv.forEach(function (v, i) { sxx += (v - mx) * (v - mx); syy += (yv[i] - my) * (yv[i] - my); sxy += (v - mx) * (yv[i] - my); });
@@ -228,10 +285,11 @@
     var pts = rows.map(function (r) { return { r: r, x: px(r[MX.i]), y: Y.px(r[MY.i]), n: F.d.p[r[0]][0] }; });
     var q = st.q ? fold(st.q) : '', pin = st.pins || {};
     pts.forEach(function (p) { p.on = !!pin[p.r[0]] || (q && fold(p.n).indexOf(q) >= 0); });
-    var d = o.s * 3;
-    pts.forEach(function (p) { if (p.on) return; g.fillStyle = pc ? pc[F.d.dict.pos[p.r[ci.pos]]] || C.lilac : C.teal; g.globalAlpha = (q || Object.keys(pin).length) ? 0.4 : 0.85; g.fillRect(R(p.x - d / 2), R(p.y - d / 2), d, d); });
+    var d = o.s * 3, rg = Math.max(1, R(o.s / 2));      // rg = the dark rim that keeps points on top of each other apart
+    pts.forEach(function (p) { if (p.on) return; g.fillStyle = pc ? pc[F.d.dict.pos[p.r[ci.pos]]] || C.lilac : C.teal; var c0 = g.fillStyle; g.globalAlpha = 1; g.fillStyle = C.well; g.fillRect(R(p.x - d / 2) - rg, R(p.y - d / 2) - rg, d + 2 * rg, d + 2 * rg); g.globalAlpha = (q || Object.keys(pin).length) ? 0.4 : 0.95; g.fillStyle = c0; g.fillRect(R(p.x - d / 2), R(p.y - d / 2), d, d); });
     g.globalAlpha = 1;
     pts.forEach(function (p) { if (!p.on) return; g.fillStyle = C.white; g.fillRect(R(p.x - d / 2) - o.s, R(p.y - d / 2) - o.s, d + 2 * o.s, d + 2 * o.s); g.fillStyle = pc ? pc[F.d.dict.pos[p.r[ci.pos]]] || C.lilac : C.teal; g.fillRect(R(p.x - d / 2), R(p.y - d / 2), d, d); });
+    if (st.hov != null && !o.head) pts.forEach(function (p) { if (p.r !== st.hov) return; g.fillStyle = C.cross; g.fillRect(P.x, R(p.y), P.w, 1); g.fillRect(R(p.x), P.y, 1, P.h); g.fillStyle = C.white; g.fillRect(R(p.x - d / 2) - o.s, R(p.y - d / 2) - o.s, d + 2 * o.s, d + 2 * o.s); g.fillStyle = pc ? pc[F.d.dict.pos[p.r[ci.pos]]] || C.lilac : C.teal; g.fillRect(R(p.x - d / 2), R(p.y - d / 2), d, d); });
     // names: the picked players first, then the ends of both axes, each only where it overlaps no name already set
     var by = function (f) { return pts.slice().sort(f); }, hiY = MY.lo ? 1 : -1, cand = pts.filter(function (p) { return p.on; });
     var want = o.head ? [8, 3, 3, 3] : P.w < 420 ? [3, 1, 1, 1] : [6, 2, 2, 2];
@@ -241,12 +299,16 @@
     cand.forEach(function (p) {
       if (seen[p.r[0]]) return; seen[p.r[0]] = 1;
       var t = p.n, tw = g.measureText(t).width + o.fs * 0.5, th = o.fs * 1.25, tries = [[p.x + d, p.y], [p.x - d - tw, p.y], [p.x - tw / 2, p.y - th * 0.85], [p.x - tw / 2, p.y + th * 0.85]];
-      for (var i = 0; i < tries.length; i++) {
+      var best = null;
+      for (var i = 0; i < tries.length; i++) {      // the side where the plate hides the fewest points
         var bx = [tries[i][0], tries[i][1] - th / 2, tw, th];
         if (bx[0] < P.x || bx[0] + tw > P.x + P.w + o.fs * 0.6 || bx[1] < P.y - th / 2 || bx[1] + th > P.y + P.h + th / 2) continue;
         if (placed.some(function (b2) { return hit(b2, bx); })) continue;
-        placed.push(bx); plate(g, t, bx[0], tries[i][1], p.on ? C.teal : C.white, o); return;
+        var k = 0; pts.forEach(function (q2) { if (q2 !== p && hit([q2.x - d / 2, q2.y - d / 2, d, d], bx)) k++; });
+        if (!best || k < best.k) best = { k: k, bx: bx, y: tries[i][1] };
       }
+      if (!best || (best.k > 1 && !p.on)) return;
+      placed.push(best.bx); plate(g, t, best.bx[0], best.y, p.on ? C.teal : C.white, o);
     });
     if (st.r != null) text(g, 'r ' + st.r.toFixed(2).replace(/^(-?)0\./, '$1.').replace('-', '−') + ' · n ' + n, x + w - o.fs * 0.6, y + o.fs * 1.05, C.lilac, 'right');
     st.hit = { P: P, pts: pts, MX: MX, MY: MY };
@@ -336,10 +398,11 @@
       drawChips();
       function move(ev) {
         var b = cv.getBoundingClientRect(), t = careerTip(K, st, ev.clientX - b.left); if (!t) { tip.hidden = true; return; }
+        if (st.hov !== t.at) { st.hov = t.at; paint(); }
         tip.innerHTML = t.html; tip.hidden = false; var tw = tip.offsetWidth; tip.style.left = Math.max(4, Math.min(b.width - tw - 4, t.x + 12 + tw > b.width ? t.x - tw - 12 : t.x + 12)) + 'px'; tip.style.top = '8px';
       }
       cv.addEventListener('pointermove', move); cv.addEventListener('pointerdown', move);
-      cv.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse') tip.hidden = true; });
+      cv.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse') { tip.hidden = true; st.hov = null; paint(); } });
     }
 
     function startScatter() {
@@ -372,7 +435,8 @@
       e.q.addEventListener('input', function () { st.q = e.q.value.trim().length >= 2 ? e.q.value : ''; paint(); });
       bar.addEventListener('reset', function () { setTimeout(function () { st.x = d.def.scatter[0]; st.y = d.def.scatter[1]; st.season = d.cur; st.qual = 1; st.q = ''; st.pins = {}; for (var k in st.f) st.f[k] = ''; e.season.value = st.season; e.qual.value = '1'; metrics(); again(); }, 0); });
       function show(ev) {
-        var b = cv.getBoundingClientRect(), p = scatterNear(st, ev.clientX - b.left, ev.clientY - b.top, ev.pointerType === 'mouse' ? 12 : 22); if (!p) { tip.hidden = true; cv.style.cursor = ''; return null; }
+        var b = cv.getBoundingClientRect(), p = scatterNear(st, ev.clientX - b.left, ev.clientY - b.top, ev.pointerType === 'mouse' ? 12 : 22); if ((p ? p.r : null) !== (st.hov || null)) { st.hov = p ? p.r : null; paint(); }
+        if (!p) { tip.hidden = true; cv.style.cursor = ''; return null; }
         var H = st.hit, r = p.r, tm = d.dict.tm[r[K.ci.tm]], ps = d.dict.pos[r[K.ci.pos]];
         tip.innerHTML = '<div class="charts__tr"><b>' + esc(p.n) + '</b><span>' + esc([tm, ps].filter(Boolean).join(' · ')) + '</span><em>' + esc(H.MY.l + ' ' + fmt(r[H.MY.i], H.MY) + ' · ' + H.MX.l + ' ' + fmt(r[H.MX.i], H.MX)) + '</em></div>';
         tip.hidden = false; cv.style.cursor = 'pointer'; var tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -380,7 +444,7 @@
         return p;
       }
       cv.addEventListener('pointermove', show);
-      cv.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse') tip.hidden = true; });
+      cv.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse') { tip.hidden = true; st.hov = null; paint(); } });
       cv.addEventListener('click', function (ev) { var p = show(ev); if (!p) return; if (st.pins[p.r[0]]) delete st.pins[p.r[0]]; else st.pins[p.r[0]] = 1; paint(); });   // a click keeps his name on the chart (and on the card)
     }
 
@@ -390,6 +454,17 @@
     else if (window.ResizeObserver) { var ro = new ResizeObserver(function () { if (box.clientWidth) { ro.disconnect(); go(); } }); ro.observe(box); }
     else go();
   }
+  // a player's career for the GFX player card (gfx.js buildPCard): the sport's own first metric, over two seasons or more.
+  // Two players of one name are told apart by the team of the newest season, else nobody is drawn.
+  window.__arkCareerOf = function (name, team) {
+    var win = document.querySelector('.win[data-charts][data-view="career"]'); if (!win) return Promise.resolve(null);
+    return load(win.getAttribute('data-charts'), win.getAttribute('data-src')).then(function (K) {
+      var f = fold(name), hits = K.who.filter(function (p) { return p.f === f; }), t = fold(team).split(' ')[0], a = K.mi[K.d.def.career[0]], b = K.mi[K.d.def.career[1]];
+      if (hits.length > 1) hits = hits.filter(function (p) { return p.z && t && fold(K.d.dict.tm[p.z[K.ci.tm]]) === t; });
+      if (hits.length !== 1 || K.by[hits[0].i].filter(function (r) { return r[a.i] != null; }).length < 2) return null;
+      return { label: a.l + (b ? ' · ' + b.l : ''), paint: function (g, x, y, w, h, o) { careerPaint(K, { a: a.k, b: b && (b.u === a.u || h > 900) ? b.k : '', by: 'season', players: [hits[0].i] }, g, x, y, w, h, o); } };
+    }).catch(function () { return null; });
+  };
   function init() { [].forEach.call(document.querySelectorAll('.win[data-charts]'), setup); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   document.addEventListener('ark:lazy', init);
