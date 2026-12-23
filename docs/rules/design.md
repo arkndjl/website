@@ -45,3 +45,6 @@
 
 - Resumes (Noah, Dec 8): the downloadable resumes on /about/ keep Noah's own resume layout (black on white, Arial), the one thing on
   the site allowed off-theme. Built by scripts/resume_build.py; see CLAUDE.md "Resumes".
+- Dark logos (Dec 23): a team logo too dark for the windows keeps its full colour and takes a thin pale rim, on the pages
+  (`assets/js/logorim.js`) and on GFX cards (`rimLogo` in gfx.js), from one list, `data/dark_logos.json`. After new teams or
+  logos rerun `python3 scripts/dark_logos.py`; never swap in a white version of a logo.

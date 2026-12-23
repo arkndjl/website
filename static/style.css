@@ -360,7 +360,7 @@ th {
 /* Back link under the header (layouts/partials/back.html) */
 .back-link {
   display: inline-block;
-  margin: 8px 0 0;
+  margin: 8px 0 10px;
   text-decoration: none;
   color: var(--accent);
 }
@@ -368,6 +368,9 @@ th {
 .back-link:hover {
   text-decoration: underline;
 }
+
+/* the page starts close under the back link */
+.back-link ~ .content > .post { padding-top: 10px; }
 
 /* Video embeds inside articles stay a comfortable width */
 .post-content .video-frame {
@@ -2430,8 +2433,8 @@ table.trophycase__hist td.trophycase__post {
 
 .post ul.csprofile__stats,
 .csprofile__stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;      /* five a row, and the last row shares its width, whatever the count */
+  flex-wrap: wrap;
   gap: 6px;
   margin: 14px 0 0;
   padding: 0;
@@ -2440,6 +2443,9 @@ table.trophycase__hist td.trophycase__post {
 
 .post ul.csprofile__stats li,
 .csprofile__stats li {
+  flex: 1 1 calc(20% - 6px);
+  min-width: 0;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -2490,8 +2496,8 @@ table.trophycase__hist td.trophycase__post {
   .csprofile__id { flex-wrap: wrap; }
   .csprofile__avatar { width: 80px; height: 80px; }
   .csprofile__c4 { display: none; }
-  .post ul.csprofile__stats,
-  .csprofile__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .post ul.csprofile__stats li,
+  .csprofile__stats li { flex-basis: calc(50% - 6px); }
   .csprofile__ak { width: 96px; height: 28px; }
   .csprofile__awp { width: 128px; height: 32px; }
 }
@@ -3000,7 +3006,7 @@ table.trophycase__hist td.trophycase__post {
   .cfb__warin::after { content: " WAA"; font-weight: normal; opacity: .7; }
   .cfb__table td.cfb__war, .cfb__table th.cfb__war { display: none; }
 }
-.cfb__dim { color: color-mix(in srgb, var(--foreground) 50%, transparent); }
+.cfb__dim { color: color-mix(in srgb, var(--foreground) 64%, transparent); }
 
 .cfb__team {
   display: flex;
@@ -3702,7 +3708,7 @@ table.trophycase__hist td.trophycase__post {
 /* ---- grouped and side tab strips (wintabs groups="…" side="true"): the sport pages' view navigation ---- */
 .wintabs__group { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2px; }
 .wintabs__glabel { align-self: center; padding: 0 6px 0 10px; font-size: 0.75em; letter-spacing: 0.12em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--foreground) 55%, transparent); }
+  color: color-mix(in srgb, var(--foreground) 74%, transparent); }
 .wintabs__strip--grouped { flex-wrap: wrap; row-gap: 4px; column-gap: 10px; }
 /* side and grouped strips wrap or stack, so the active tab stays in its row instead of reaching into the panel */
 .wintabs--side .wintabs__tab.is-active,
@@ -3739,11 +3745,11 @@ table.trophycase__hist td.trophycase__post {
 @media (max-width: 1000px) { .hub__grid { grid-template-columns: minmax(0, 1fr); } }
 .hub__sec { margin: 18px 0 0; }
 .post-content .hub__sh, .hub__sh { margin: 0 0 -4px; padding: 0 2px; font-size: 0.8em; font-weight: normal; letter-spacing: 0.12em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--foreground) 60%, transparent); border-bottom: 2px solid var(--win-dark); }
+  color: color-mix(in srgb, var(--foreground) 74%, transparent); border-bottom: 2px solid var(--win-dark); }
 .hub__views { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .post .hub__views li::before, .post-content .hub__views li::before { content: none !important; display: none !important; }
 .hub__views li { margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.hub__vlabel { min-width: 96px; font-size: 0.75em; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--foreground) 55%, transparent); }
+.hub__vlabel { min-width: 96px; font-size: 0.75em; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--foreground) 74%, transparent); }
 .hub__views a { display: inline-block; padding: 1px 6px; border: 2px solid; border-color: var(--win-light) var(--win-dark) var(--win-dark) var(--win-light); background: var(--win-face); text-decoration: none; font-size: 0.9em; }
 .hub__views a:hover, .hub__views a:focus-visible { color: var(--win-dark); background: var(--accent); }
 /* hub buttons press in (bevel flips, one pixel down-right); the section windows open one after another in three steps */
@@ -3758,7 +3764,7 @@ table.trophycase__hist td.trophycase__post {
   .hub__grid > .hub__card:nth-child(n+4) { animation-delay: 0.18s; }
 }
 @keyframes hub-open { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.hub__more { font-size: 0.85em; color: color-mix(in srgb, var(--foreground) 55%, transparent); }
+.hub__more { font-size: 0.85em; color: color-mix(in srgb, var(--foreground) 74%, transparent); }
 @media (max-width: 640px) { .hub__views a { padding: 4px 8px; } .hub__vlabel { flex-basis: 100%; } }
 
 /* ---- nav: ARKBOARD dropdown ---- */
@@ -4452,7 +4458,7 @@ html.menu-locked, html.menu-locked body { overflow: hidden; overscroll-behavior:
 .menu--mobile .menu-pair .menu-grp__links { padding-left: 0; flex-wrap: nowrap; }
 .menu--mobile .menu-pair .menu-grp__links a { flex: 1 1 0; min-width: 0; }
 .arknav__grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.arknav__glabel { margin-left: 4px; font-size: 0.8em; color: color-mix(in srgb, var(--foreground) 60%, transparent); white-space: nowrap; }
+.arknav__glabel { margin-left: 4px; font-size: 0.8em; color: color-mix(in srgb, var(--foreground) 74%, transparent); white-space: nowrap; }
 @media (max-width: 684px) { .arknav__grp { flex: none; flex-wrap: nowrap; } }
 
 /* ARKLIBRARY (content/arklibrary.md): find.exe over a side tab strip of sections, sort bars on the lists
@@ -5420,7 +5426,8 @@ a.tick__g--nw:hover .tick__me { color: #fff; }
 .cs__t--5 { background: transparent; color: #c9b6ff; border-style: dashed; }   /* Tier 5: ESEA Advanced level */
 .cs__t--6 { background: transparent; color: inherit; opacity: 0.5; border-style: dotted; }   /* Tier 6: ESEA Main level */
 .esea-wr .lzf__body > .esea-wr__tr { grid-column: 1 / -1; } .esea-wr__c { height: 80px; }   /* 1NT world rank chart: best at the top */
-.esea-wr .lzf__tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.esea-wr .lzf__tiles { display: flex; flex-wrap: wrap; } .esea-wr .lzf__tiles li { flex: 1 1 calc(20% - 8px); box-sizing: border-box; }
+@media (max-width: 640px) { .esea-wr .lzf__tiles li { flex-basis: calc(33% - 8px); } }
 .cs-lo { margin: 8px 10px 0; } .cs-lo__t td, .cs-lo__t th { white-space: nowrap !important; }   /* CS2 games tab: lower tiers (bo3.gg + ESEA) */
 .cs-lo__lv { display: inline-block; min-width: 1.9em; padding: 0 3px; text-align: center; font-size: .85em; border: 1px dashed var(--accent); color: var(--accent); }
 .cs-lo__lv--t5, .cs-lo__lv--t6 { border-color: #c9b6ff; color: #c9b6ff; } .cs-lo__lv--t6 { border-style: dotted; }
@@ -6198,3 +6205,6 @@ button.pb__fit { cursor: pointer; text-decoration: underline dotted; }
 .lib--sports { --win-title: #1f5f5a; --lib-pat: repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 12px, transparent 12px 24px); }
 .lib--events { --win-title: #6a55d2; --lib-pat: radial-gradient(circle, rgba(255,255,255,.55) 1.5px, transparent 2px) 0 50% / 10px 10px repeat-x; }
 @media (prefers-reduced-motion: reduce) { .libtile:hover, .libtile:focus-visible { transform: none; } }
+
+/* a dark team logo: a thin pale rim, set by assets/js/logorim.js */
+.logo-rim { filter: drop-shadow(1px 0 0 rgba(215, 213, 255, 0.85)) drop-shadow(-1px 0 0 rgba(215, 213, 255, 0.85)) drop-shadow(0 1px 0 rgba(215, 213, 255, 0.55)) drop-shadow(0 -1px 0 rgba(215, 213, 255, 0.55)); }

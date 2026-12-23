@@ -58,8 +58,20 @@
     g.imageSmoothingEnabled = sm;
   }
   // an image from another site loads with CORS, so a hotlinked logo can't taint the canvas and block the save (no CORS: no logo)
+  // a dark team logo (data/dark_logos.json, assets/js/logorim.js) with a thin pale rim, as the pages draw it
+  function rimLogo(i, src) {
+    if (!i || !window.__arkDarkLogo || !window.__arkDarkLogo(src)) return i;
+    var w = i.naturalWidth, h = i.naturalHeight, t = Math.max(1, Math.round(Math.max(w, h) * 0.034)), c = document.createElement('canvas'), m = document.createElement('canvas'), k;
+    if (!w || !h) return i;
+    c.width = m.width = w + 2 * t; c.height = m.height = h + 2 * t;
+    var a = m.getContext('2d'), g = c.getContext('2d');
+    for (k = 0; k < 16; k++) a.drawImage(i, t + Math.cos(k * Math.PI / 8) * t, t + Math.sin(k * Math.PI / 8) * t);
+    a.globalCompositeOperation = 'source-in'; a.fillStyle = '#d7d5ff'; a.fillRect(0, 0, m.width, m.height);
+    g.drawImage(m, 0, 0); g.drawImage(i, t, t); c.naturalWidth = c.width; c.naturalHeight = c.height;
+    return c;
+  }
   function loadImg(src) {
-    return new Promise(function (res) { if (!src) return res(null); var i = new Image(); if (new URL(src, location.href).origin !== location.origin) i.crossOrigin = 'anonymous'; i.onload = function () { res(i); }; i.onerror = function () { res(null); }; setTimeout(function () { res(null); }, IMG_WAIT); i.src = src; });
+    return new Promise(function (res) { if (!src) return res(null); var i = new Image(); if (new URL(src, location.href).origin !== location.origin) i.crossOrigin = 'anonymous'; i.onload = function () { res(rimLogo(i, src)); }; i.onerror = function () { res(null); }; setTimeout(function () { res(null); }, IMG_WAIT); i.src = src; });
   }
   function capHead(h) { return /^x[A-Z]/.test(h) || /^NHLe$/.test(h) ? h : h.toUpperCase(); }   // xNIL keeps its x, NHLe its e
   function bevel(g, x, y, w, h, raised, t) {
