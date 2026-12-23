@@ -48,3 +48,5 @@
 - Dark logos (Dec 23): a team logo too dark for the windows keeps its full colour and takes a thin pale rim, on the pages
   (`assets/js/logorim.js`) and on GFX cards (`rimLogo` in gfx.js), from one list, `data/dark_logos.json`. After new teams or
   logos rerun `python3 scripts/dark_logos.py`; never swap in a white version of a logo.
+- Player cards with room left (Dec 23): a card whose table has few numbers stays 4:5 and draws his career chart in the space
+  (`__arkCareerOf` in charts.js); a player with under two seasons on file keeps the shorter card.

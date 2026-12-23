@@ -139,7 +139,7 @@
     // where a position sets the scale of a metric, players who share one are read against their own position
     var ps = S.map(function (s) { var r = s.pts[s.pts.length - 1].r; return F.d.dict.pos[r[F.ci.pos]] || ''; }), pos = BYPOS[F.sport] && ps[0] && ps.every(function (p) { return p === ps[0]; }) ? ps[0] : '';
     // a panel a unit: two metrics on one scale share the plot, two on different scales are stacked, each on its own axis
-    var PN = (two ? [{ m: A, k: ['a'] }, { m: B, k: ['b'] }] : [{ m: A, k: B ? ['b', 'a'] : ['a'] }]), foot = o.fs * 3.3, ph = (h - foot) / PN.length, lw = 0;
+    var PN = (two ? [{ m: A, k: ['a'] }, { m: B, k: ['b'] }] : [{ m: A, k: B ? ['b', 'a'] : ['a'] }]), foot = o.fs * (age ? 3.3 : 2.1), ph = (h - foot) / PN.length, lw = 0;
     PN.forEach(function (n) {
       var v = [], mid = middle(F, n.m, age, pos); n.mid = [];
       S.forEach(function (s) { s.pts.forEach(function (p) { n.k.forEach(function (k) { v.push(p[k]); }); }); });
@@ -210,7 +210,7 @@
       });
     });
     // one player on a card: his value at each point, where there is room
-    if (o.head && S.length === 1 && S[0].pts.length <= 22) PN.forEach(function (n) {
+    if ((o.head || o.vals) && S.length === 1 && S[0].pts.length <= 22) PN.forEach(function (n) {
       boxes = []; var kk = n.k[n.k.length - 1];
       S[0].pts.forEach(function (p) {
         if (p[kk] == null) return; var yy = n.Y.px(p[kk]), up = n.k.length < 2 || p.b == null || yy <= n.Y.px(p.b), u = o.fs * 1.1;
@@ -454,6 +454,17 @@
     else if (window.ResizeObserver) { var ro = new ResizeObserver(function () { if (box.clientWidth) { ro.disconnect(); go(); } }); ro.observe(box); }
     else go();
   }
+  // a player's career for the GFX player card (gfx.js buildPCard): the sport's own first metric, over two seasons or more.
+  // Two players of one name are told apart by the team of the newest season, else nobody is drawn.
+  window.__arkCareerOf = function (name, team) {
+    var win = document.querySelector('.win[data-charts][data-view="career"]'); if (!win) return Promise.resolve(null);
+    return load(win.getAttribute('data-charts'), win.getAttribute('data-src')).then(function (K) {
+      var f = fold(name), hits = K.who.filter(function (p) { return p.f === f; }), t = fold(team).split(' ')[0], a = K.mi[K.d.def.career[0]], b = K.mi[K.d.def.career[1]];
+      if (hits.length > 1) hits = hits.filter(function (p) { return p.z && t && fold(K.d.dict.tm[p.z[K.ci.tm]]) === t; });
+      if (hits.length !== 1 || K.by[hits[0].i].filter(function (r) { return r[a.i] != null; }).length < 2) return null;
+      return { label: a.l + (b ? ' · ' + b.l : ''), paint: function (g, x, y, w, h, o) { careerPaint(K, { a: a.k, b: b && (b.u === a.u || h > 900) ? b.k : '', by: 'season', players: [hits[0].i] }, g, x, y, w, h, o); } };
+    }).catch(function () { return null; });
+  };
   function init() { [].forEach.call(document.querySelectorAll('.win[data-charts]'), setup); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   document.addEventListener('ark:lazy', init);
