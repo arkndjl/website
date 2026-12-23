@@ -52,7 +52,7 @@ async function pages(p, max = 400) {
 // the season moves on by itself (ESEA_SEASON pins it): to N+1 once 1NT's season N is over, or once FACEIT lists an
 // S<N+1> championship for 1NT (its leagues, the player's latest matches) with nothing of N left to play
 // (pickSeason in esea_league_log.mjs). A season with no championship found yet never replaces the one on file.
-const SEASON = await (async () => {
+let SEASON = await (async () => {
   if (process.env.ESEA_SEASON) return BASE;
   const names = [];
   for (const t of await pages(`/teams/${TEAM_ID}/tournaments`, 200).catch(() => [])) names.push(t.name);
@@ -475,6 +475,17 @@ if (!champId) {
   champId = list.find(t => isSeason(t.name))?.championship_id || list.find(t => isSeason(t.name))?.tournament_id || null;
 }
 if (champId && !champs.has(champId)) champs.set(champId, { id: champId });
+// between seasons (the next one has no championship yet) the season on file is run again in full, so the profile keeps
+// its PUG box scores, the rolling official lines, plus stats and roles: the short path below writes the profile as
+// profile() returns it, without anything the rest of this script adds (players_rolling.exe and the PUG tabs were empty
+// from the end of S59 until Dec 23 2026)
+if (!champId && !process.env.ESEA_SEASON && prev.season && prev.season < SEASON && prev.championships?.length) {
+  console.log(`ESEA S${SEASON}: no championship found for 1NT yet, so S${prev.season} on file is refreshed in full`);
+  SEASON = prev.season;
+  champs.clear();
+  for (const c of prev.championships) champs.set(c.id, c);
+  champId = [...champs.values()].find(c => /regular/i.test(c.name || ''))?.id || [...champs.keys()][0];
+}
 if (!champId) {
   console.log(`ESEA S${SEASON}: no championship found for 1NT yet`);
   // never an empty season over one on file (a finished season stays until the next one has a championship)
@@ -1791,6 +1802,7 @@ for (const r of prof.roster || []) {
   r.rolePlus = rolePlus(r.role?.role, r.plus);
   r.off = offLine(bk?.official, r.role?.role, r.elo);
 }
+if ((prof.roster || []).length && !prof.roster.some(r => r.rolling.official)) console.log('WARNING: no 1NT player has an official map in the rolling window (FACEIT /games/cs2/stats came back empty?)');
 const talentBy = Object.fromEntries((prof.roster || []).map(r => [r.nickname.toLowerCase(), r]));
 
 // ---- lineup combos: every cached map (90 days) where 4+ 1NT members shared a side, grouped by the
