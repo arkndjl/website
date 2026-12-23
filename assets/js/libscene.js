@@ -355,9 +355,19 @@
     }
   };
 
+  // a backdrop that never moves, painted once a width and copied in (a crowd is thousands of pixels)
+  var kept = {};
+  function layer(key, W, h, fn) {
+    var k = key + ':' + W, c = kept[k];
+    if (!c) { c = kept[k] = document.createElement('canvas'); c.width = W; c.height = h; var was = x; x = c.getContext('2d'); fn(); x = was; }
+    x.drawImage(c, 0, 0);
+  }
+  // the drawing kit, for scenes kept in their own file (assets/js/boardscene.js: one a sport, 40 px tall)
+  window.__arkSceneKit = { S: S, r: r, p: p, rnd: rnd, disc: disc, ring: ring, line: line, spr: spr, beam: beam, digit: digit, num: num, stars: stars, layer: layer, init: init };
+
   function mount(cv) {
-    if (cv.__lib) return; cv.__lib = true;
-    var name = cv.getAttribute('data-libscene'), fn = S[name]; if (!fn) return;
+    var name = cv.getAttribute('data-libscene'), fn = S[name]; if (!fn || cv.__lib) return; cv.__lib = true;
+    var H = +cv.getAttribute('height') || 56;
     var ctx = cv.getContext('2d'), t = Math.floor(rnd(name.length, 4) * 40), W = 0, seen = true, timer = null;
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     function size() {

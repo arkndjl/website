@@ -6,10 +6,13 @@
   {{- range site.Menus.main }}{{ if eq .Identifier "ARKBOARD" }}
   <a class="arknav__item{{ if eq $here .URL }} is-here{{ end }}" href="{{ .URL }}"{{ if eq $here .URL }} aria-current="page"{{ end }}><img src="{{ "img/icons/arkboard.svg" | absURL }}" alt="" width="16" height="16"><span>hub</span></a>
   {{- range partial "arkgroups.html" . }}
-  <span class="arknav__grp">{{ with .label }}<span class="arknav__glabel">{{ . }}</span>{{ end }}
+  {{- /* a label only where the group's page names need it (two sports have a "Prospects") */ -}}
+  {{- $need := false }}{{ range .items }}{{ if and .Params.gname (ne .Params.gname .Name) }}{{ $need = true }}{{ end }}{{ end }}
+  <span class="arknav__grp">{{ with and $need .label }}<span class="arknav__glabel">{{ . }}</span>{{ end }}
   {{- range .items }}
   <a class="arknav__item{{ if eq $here .URL }} is-here{{ end }}" href="{{ .URL }}" title="{{ .Name }}"{{ if eq $here .URL }} aria-current="page"{{ end }}>{{ with .Params.icon }}<img src="{{ . | absURL }}" alt="" width="16" height="16">{{ end }}<span>{{ .Params.gname | default .Name }}</span></a>
   {{- end }}</span>
   {{- end }}
   {{- end }}{{ end }}
 </nav>
+<script>(function (n) { var h = n.querySelector('.is-here'); if (h && n.scrollWidth > n.clientWidth) n.scrollLeft = h.offsetLeft - n.offsetLeft - 60; })(document.querySelector('.arknav'));</script>

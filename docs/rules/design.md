@@ -9,6 +9,10 @@
   everywhere; white text 6.8:1, teal 5.5:1); platinum `#b9f2ff` for ARK stars. NYU violet `#57068c` only on the NYU badge.
 - One font everywhere: MS PGothic (the site's pixel cut, `static/fonts/mspgothic-pixel.woff2`). No second face in
   pages, GFX or guides.
+- ARKBOARD heads (Dec 23): each page opens on its own animated pixel scene across the whole window (`S.<name>` in
+  `assets/js/boardscene.js`, 40 px tall at 2x, `scene="<name>"` on the page's `winpane`), sources beside the title, on the drawing
+  kit in `assets/js/libscene.js`. Crowds and other backdrops stay dark so the players read; a page top stays this short
+  (two rows of page links, one head) so the first table rows show without scrolling.
 - No emoji anywhere: pages, GFX, news, log rows.
 - Team logos are full colour and full resolution, never pixelated (the one exception to the pixel look). Never add
   `image-rendering: pixelated` or a point-filter step to logos.
