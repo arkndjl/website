@@ -45,7 +45,8 @@ rating. A fail goes to data/retests.json. T2 passing is run on every game model 
 
 - T1 failed its gate. Lined games 9.0349 to 9.0309, t -1.13 where -2 was asked. Beside it: squared error t -2.74, win log
   loss .5223 to .5212 (t -5.05), .054 points nearer the close (t -12.73), every D-I game t -.35, the last two seasons
-  9.0454 to 9.0467 (t .28) with log loss t -3.24. Not shipped; retest `cbb_rank_own_weights`.
+  9.0454 to 9.0467 (t .28) with log loss t -3.24. Shipped the same day on Noah's
+  call, with the miss on record; retest `cbb_rank_own_weights`.
 - T2 failed its gate. Lined FBS games 12.2153 to 12.2010, t -1.93 where -2 was asked. Every lined game 12.3128 to
   12.2873 (t -2.29), win log loss t -1.62. Not shipped; retest `cfb_market_gap_conf`.
 - The coordinator term is out of the ranking (`cfb_rank_staff_term`).

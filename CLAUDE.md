@@ -591,10 +591,12 @@
 
 ## College ARK Rankings, second pass (Dec 23; scripts/research/college_rank_dec23/, `prereg.md` first)
 
-- Nothing new enters either ranking. The CBB ranking on weights fit without ESPN's forecast missed its gate (held MAE t -1.13) while its win
-  log loss read t -5.05 (retest `cbb_rank_own_weights`), and a CFB market gap shared inside a conference missed by a hair (t -1.93, retest
-  `cfb_market_gap_conf`). Failed on tune: a conference share, ESPN's earlier forecasts, moving weights and who was missing when the
-  line was set, all in CBB (`cbb_market_gap_players`).
+- The CBB ranking, the season sims and the tournament odds run on weights of their own (`rank` in data/cbb_games_fit.json, `rank_fit()` in
+  cbb_games.py, refit with every `--fit`), with no ESPN forecast among the inputs and a market gap read against that margin (`Walk.rmd`);
+  the games themselves stay on `coef`. Noah's call (Dec 23): held win log loss .5223 to .5212 (t -5.05), MAE t -1.13 against a gate of -2
+  (retest `cbb_rank_own_weights`). The committee fit in data/cbb_tourney_fit.json was made on the earlier rating (ranks correlate .9996).
+- A CFB market gap shared inside a conference missed by a hair (t -1.93, retest `cfb_market_gap_conf`). Failed on tune, all in CBB: a
+  conference share, ESPN's earlier forecasts, moving weights and who was missing when the line was set (`cbb_market_gap_players`).
 - The CFB ranking has no coach term. The coordinator one was fit on the season it was shown for (up to 5.2 points a team) and left the
   ranking further from the close (t 2.14); a coach term needs scores dated before the games it is read on (retest `cfb_rank_staff_term`).
 
