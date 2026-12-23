@@ -4,21 +4,13 @@
        {{< /winpane >}}
        sprite="px-hero-football" puts a pixel sprite (a <symbol> id, or a partial "px/NAME.html" when
        it starts with "px/") to the left of the text, as a section header.
-       scene="nfl" draws that ARKBOARD page's animated head (assets/js/boardscene.js) under the title bar instead, the
-       status line beside the title on a wide window and under the scene on a phone.
        stats="cfb" adds a line of College Football numbers from data/cfb.json above the text. */ -}}
 {{- $icon := .Get "icon" | default "arkboard" -}}
-{{- $scene := .Get "scene" -}}
-{{- if $scene }}{{ partial "js.html" "libscene" }}{{ partial "js.html" "boardscene" }}{{ end -}}
-<div class="win winpane{{ if $scene }} winpane--scene{{ end }}{{ with .Get "sprite" }} winpane--hero{{ end }}{{ with .Get "class" }} {{ . }}{{ end }}"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }}>
+<div class="win winpane{{ with .Get "sprite" }} winpane--hero{{ end }}{{ with .Get "class" }} {{ . }}{{ end }}"{{ with .Get "tab" }} data-tab="{{ . }}"{{ end }}>
   <div class="win__title">
     <span class="win__title-text"><svg class="win__icon" aria-hidden="true"><use href="#icon-{{ $icon }}"/></svg>{{ .Get "title" | default "readme.txt" }}<span class="win__cursor" aria-hidden="true">_</span></span>
     <span class="win__title-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
   </div>
-  {{- with $scene }}
-  <div class="winpane__scene" aria-hidden="true"><canvas data-libscene="{{ . }}" data-scale="2" height="40"></canvas></div>
-  {{- end }}
-  {{- if not $scene }}
   <div class="winpane__body">
     {{- with .Get "sprite" }}
     <div class="winpane__sprite" aria-hidden="true">
@@ -37,6 +29,5 @@
       {{- end }}{{ end }}{{ end }}
       {{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
   </div>
-  {{- end }}
-  <div class="win__status"><span>{{ .Get "status" | default (cond (ne $scene nil) "" "ready") }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="win__status"><span>{{ .Get "status" | default "ready" }}</span><span class="win__blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
 </div>

@@ -5011,22 +5011,6 @@ code, pre, kbd, samp, pre code, .highlight, .highlight pre, .highlight code {
   .winpane--art > .win__status { margin: 4px 6px 4px 8px; font-size: 0.9em; }
   .winpane--art > .win__status > span:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 }
-/* ARKBOARD heads (winpane scene="..."): the page's animated scene across the whole window, sources beside the title */
-.win.winpane--scene { display: grid; grid-template-columns: minmax(0, 1fr); }
-.win.winpane--scene > .win__title { grid-area: 1 / 1; }
-.winpane__scene { grid-area: 2 / 1; height: 80px; margin: 2px 2px 0; overflow: hidden; line-height: 0; background: #0e0b16; }
-.winpane__scene canvas { display: block; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; image-rendering: pixelated; }
-.win.winpane--scene > .win__status { grid-area: 1 / 1; justify-self: end; align-self: center; max-width: 56%; margin: 0 82px 0 0; padding: 0; border: 0; background: none;
-  color: var(--foreground); white-space: nowrap; pointer-events: none; }
-.winpane--scene > .win__status > span:first-child { overflow: hidden; text-overflow: ellipsis; }
-.winpane--scene > .win__status > .win__blocks { display: none; }
-@media (max-width: 684px) {
-  .winpane__scene { height: 60px; }
-  .winpane__scene canvas { margin-top: -20px; }
-  .win.winpane--scene > .win__status { grid-area: 3 / 1; justify-self: stretch; max-width: none; margin: 0; padding: 2px 8px; font-size: 0.85em; }
-  .winpane--scene:has(> .win__status > span:first-child:empty) > .win__status { display: none; }
-  .win.winpane--scene + .wintabs.wintabs { margin-top: 8px; }
-}
 /* the head's title bar names the page, so the heading is kept for readers only and the board starts higher */
 .post:has(.arknav) > .post-title { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .post:has(.arknav) { margin-top: 0; padding-top: 0; }

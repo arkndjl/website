@@ -9,7 +9,7 @@ cover = "/og/nhl.png"
 
 {{< arknav >}}
 
-{{< winpane title="nhl.exe :: 2026-27" icon="hockey" scene="nhl" status="NHL API · MoneyPuck xG · ESPN · Daily Faceoff" class="winpane--art" />}}
+{{< winpane title="nhl.exe :: 2026-27" icon="hockey" sprite="px/hero-hockey" status="NHL API · MoneyPuck xG · ESPN · Daily Faceoff" class="winpane--art" />}}
 
 {{< wintabs groups="players:leaders,projections,rookies,awards,charts,ARKLIST|rosters:depth chart,lines,transactions|games:games,game table|teams:ARK Ranking,units,team builder|market:payrolls,free agents,contract value|history:all-time players,all-time" side="true" season="nhl" label="NHL views" >}}
 {{< nhlgames title="games" tab="games" >}}
