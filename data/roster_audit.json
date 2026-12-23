@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-23T22:03Z",
+ "asof": "2026-12-23T22:09Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -10,7 +10,7 @@
    },
    "flags": [],
    "joined": 0,
-   "players": 1210,
+   "players": 1211,
    "rows": 5303
   },
   "cfb": {
@@ -1228,8 +1228,8 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 15,
-     "rows": 2197
+     "flags": 16,
+     "rows": 2199
     },
     "static/data/nfl-fantasy.json": {
      "flags": 17,
@@ -1414,6 +1414,24 @@
      "pos": "TE",
      "rotowire": "FA",
      "site": "MIN"
+    },
+    {
+     "d": "2026-09-03",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Signs with Commanders' practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-09-03",
+      "head": "Signs with Commanders' practice squad",
+      "kind": "practice"
+     },
+     "pid": "18083",
+     "player": "Jack Westover",
+     "pos": "FB",
+     "rotowire": "FA",
+     "site": "NE"
     },
     {
      "d": "2026-10-26",
@@ -6575,11 +6593,11 @@
       "head": "Back with practice squad",
       "kind": "practice"
      },
-     "pid": "15980",
-     "player": "Jashaun Corbin",
-     "pos": "RB",
+     "pid": "10208",
+     "player": "Phillip Dorsett",
+     "pos": "WR",
      "rotowire": "FA",
-     "site": "DAL"
+     "site": "ARI"
     },
     {
      "d": "2026-12-21",
@@ -6593,11 +6611,11 @@
       "head": "Back with practice squad",
       "kind": "practice"
      },
-     "pid": "10208",
-     "player": "Phillip Dorsett",
-     "pos": "WR",
+     "pid": "15980",
+     "player": "Jashaun Corbin",
+     "pos": "RB",
      "rotowire": "FA",
-     "site": "ARI"
+     "site": "DAL"
     },
     {
      "d": "2026-11-30",
@@ -6726,24 +6744,6 @@
      "site": "MIN"
     },
     {
-     "d": "2026-12-14",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Returns to practice squad",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-14",
-      "head": "Returns to practice squad",
-      "kind": "practice"
-     },
-     "pid": "14576",
-     "player": "Harrison Bryant",
-     "pos": "TE",
-     "rotowire": "FA",
-     "site": "IND"
-    },
-    {
      "d": "2026-12-18",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6760,6 +6760,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "LAC"
+    },
+    {
+     "d": "2026-12-14",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Returns to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-14",
+      "head": "Returns to practice squad",
+      "kind": "practice"
+     },
+     "pid": "14576",
+     "player": "Harrison Bryant",
+     "pos": "TE",
+     "rotowire": "FA",
+     "site": "IND"
     },
     {
      "d": "2026-12-21",
@@ -6836,7 +6854,7 @@
    ],
    "joined": 0,
    "players": 2435,
-   "rows": 8401
+   "rows": 8403
   },
   "nhl": {
    "by_file": {
