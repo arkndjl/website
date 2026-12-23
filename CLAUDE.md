@@ -717,6 +717,14 @@
   grades already sit on the floored outcome there (27.7 given, 26.8 became). `scripts/research/fv_calls_dec08/cbb/` (ship.patch,
   maps_only.patch, maps_only.json); the live maps need the 2010-20 game logs. Retest `cbb_nba_rung_two_way`.
 
+- How the board reads the big boards (Noah, Dec 23; `scripts/research/fv_boards_dec23/`, `prereg.md` first): nine tests, nothing shipped, so don't
+  redo them before their retests. A December rank read as the final rank it tends to become made grades worse (t -3.72; retest `cfb_cons_rank_by_date`
+  closed), and the board's weight (.6 fits, t 1.35), odds fit on winter ranks, a pull for eligible players no board lists (t 1.40), odds by tier (t 1.57,
+  basketball .72), OL / CB / S at equal rank (t 1.11) and last season's move in grade (t 1.93) all missed. Grades as served are level: 45 and up given 51.4,
+  became 50.1; four and five stars in years 1-2 graded 45 and up given 52.7, became 50.1 (n 67).
+- A CFB arm is scored through the whole chain (model grade, big board blend, `fv_dist` odds refit, class held out), never against a plain line on the
+  grade: a tree blend read t 6.29 against the line and 1.00 through the chain (`round3.py`, retest `cfb_tree_blend`).
+
 ## Mocks, projected trades and UDFAs (audit of Dec 7; `scripts/research/mocks_dec07/`, `prereg.md` first)
 
 - NFL UDFA team (`UDFA_FIT` in scripts/cfb_teams.mjs, `data/nfl_udfa_fit.json`): the team beside an undrafted player is the likeliest
