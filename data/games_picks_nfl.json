@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-23T03:06:40Z",
+ "asof": "2026-12-23T03:11:20Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,7 +52,7 @@
  },
  "model": {
   "asof": "2026-12-23T03:02:12Z",
-  "ageH": 0.1,
+  "ageH": 0.2,
   "stale": false
  },
  "picks": [],
@@ -172,22 +172,6 @@
    "tm": 51.0
   },
   {
-   "id": "2026_16_TEN_LV",
-   "sport": "nfl",
-   "kick": "2026-12-27T21:05:00Z",
-   "home": "LV",
-   "away": "TEN",
-   "mk": "total",
-   "side": "under",
-   "line": 52.5,
-   "price": -121.0,
-   "edge": 3.0,
-   "x": null,
-   "why": "total market off",
-   "m": 4.8,
-   "tm": 49.5
-  },
-  {
    "id": "2026_16_GB_CHI",
    "sport": "nfl",
    "kick": "2026-12-25T18:00:00Z",
@@ -202,6 +186,22 @@
    "why": "spread market off",
    "m": 5.9,
    "tm": 49.2
+  },
+  {
+   "id": "2026_16_TEN_LV",
+   "sport": "nfl",
+   "kick": "2026-12-27T21:05:00Z",
+   "home": "LV",
+   "away": "TEN",
+   "mk": "spread",
+   "side": "home",
+   "line": 2.5,
+   "price": -129.0,
+   "edge": 2.3,
+   "x": null,
+   "why": "spread market off",
+   "m": 4.8,
+   "tm": 49.5
   },
   {
    "id": "2026_16_WAS_MIN",
@@ -462,11 +462,11 @@
    "state": "off"
   },
   "2026_16_TEN_LV": {
-   "mk": "total",
-   "side": "under",
-   "line": 52.5,
-   "price": -121.0,
-   "edge": 3.0,
+   "mk": "spread",
+   "side": "home",
+   "line": 2.5,
+   "price": -129.0,
+   "edge": 2.3,
    "ev": null,
    "units": 0.0,
    "home": "LV",
@@ -562,12 +562,12 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 10915,
+  "snapshots": 10916,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 4357,
-    "clvRet": -0.0367,
+    "clvN": 4358,
+    "clvRet": -0.0366,
     "clvT": -30.14,
     "clv": 0.27,
     "beat": 0.321,
@@ -2978,7 +2978,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-23T03:06:40Z",
+ "checked": "2026-12-23T03:11:20Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
