@@ -1,7 +1,7 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-23T07:33:57Z",
+ "asof": "2026-12-23T09:52:25Z",
  "recenter": {
   "2026-12-23": 0.03
  },
@@ -1724,37 +1724,37 @@
     }
    },
    "total | season: late": {
-    "n": 6,
-    "window": 6,
-    "mean": -0.026,
-    "t": -0.39,
+    "n": 7,
+    "window": 7,
+    "mean": -0.037,
+    "t": -0.62,
     "p": null,
     "days": 3,
     "sd": 0.1063,
-    "cusum": 2.11,
-    "cusumMax": 2.11,
+    "cusum": 1.92,
+    "cusumMax": 1.92,
     "h": 10.0,
     "rho": 0.256,
     "edge": {
-     "cusum": 1.12,
-     "cusumMax": 1.12,
+     "cusum": 1.11,
+     "cusumMax": 1.11,
      "h": 4.595
     },
     "stop": false,
     "why": "",
     "drift": {
      "mu1": 0.041,
-     "n": 6,
+     "n": 7,
      "sd": 0.1063,
      "rho": 0.256,
      "lo": -2.944,
      "hi": 2.944,
      "state": "watching",
      "at": null,
-     "llr": -0.762,
-     "info": 0.89,
-     "real": -0.572,
-     "realSe": 1.186,
+     "llr": -0.756,
+     "info": 1.04,
+     "real": -0.677,
+     "realSe": 1.135,
      "need": 40
     }
    },
@@ -1900,36 +1900,36 @@
    }
   }
  },
- "paper": false,
+ "paper": true,
  "paperState": {
-  "paper": false,
+  "paper": true,
   "since": "2026-11-11T20:00:00Z",
-  "why": null,
+  "why": "owner: paper until live picks beat the close (Nov 11 2026)",
   "pooled": {
-   "n": 452,
+   "n": 453,
    "days": 32,
-   "llr": -0.784,
+   "llr": -0.795,
    "lo": -2.944,
    "hi": 2.944,
    "state": "paused",
    "at": "2026-11-16",
    "sd": 0.12,
    "rho": 0.05,
-   "real": 0.179,
+   "real": 0.178,
    "realSe": 0.191,
-   "clvRet": -0.0021,
+   "clvRet": -0.0024,
    "evDU": 0.0226
   },
   "back": {
-   "n": 333,
-   "clvRet": 0.0107,
-   "t": 1.67,
+   "n": 334,
+   "clvRet": 0.0104,
+   "t": 1.62,
    "days": 29
   }
  },
  "model": {
   "asof": "2026-12-23T01:48:33Z",
-  "ageH": 5.8,
+  "ageH": 8.1,
   "stale": false
  },
  "picks": [],
@@ -2009,7 +2009,7 @@
    "mk": "spread",
    "side": "home",
    "line": 15.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.1,
    "x": 4.0,
    "why": "edge under 4 (game: conference)",
@@ -2041,7 +2041,7 @@
    "mk": "total",
    "side": "under",
    "line": 168.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.7,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2073,7 +2073,7 @@
    "mk": "spread",
    "side": "home",
    "line": 16.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.1,
    "x": 4.5,
    "why": "edge under 4.5 (season: late)",
@@ -2086,7 +2086,7 @@
    "mk": "spread",
    "side": "home",
    "line": 15.5,
-   "price": -112.0,
+   "price": -116.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -2134,7 +2134,7 @@
    "mk": "total",
    "side": "under",
    "line": 168.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -2158,7 +2158,7 @@
    "mk": "spread",
    "side": "home",
    "line": 16.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -2243,7 +2243,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 49744,
+  "snapshots": 49751,
   "buckets": [
    {
     "when": "24h+",
@@ -2256,7 +2256,7 @@
    },
    {
     "when": "6-24h",
-    "clvN": 8867,
+    "clvN": 8868,
     "clvRet": -0.0059,
     "clvT": -3.31,
     "clv": 0.67,
@@ -22078,7 +22078,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-23T07:33:57Z",
+ "checked": "2026-12-23T09:52:25Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
