@@ -9,7 +9,7 @@ cover = "/og/college-football.png"
 
 {{< arknav >}}
 
-{{< winpane title="football_prospects.exe :: CFB 2026-27" icon="football" sprite="px/hero-football" status="PFN · On3 · ESPN · CFBD · Rotoballer" class="winpane--art" />}}
+{{< winpane title="football_prospects.exe :: CFB 2026-27" icon="football" scene="cfb" status="PFN · On3 · ESPN · CFBD · Rotoballer" class="winpane--art" />}}
 
 {{< wintabs groups="players:board,leaders,standouts,awards,charts,ARKLIST|rosters:depth chart,returning,transactions|games:games,game table,bowls,top performers|teams:ARK Ranking,units,talent|market:portal,NIL,coaches|recruits:classes,class rankings,recruit transactions|draft:draft board,mock draft|history:all-time players,all-time,all-time FV|model:fv model,recruit model" side="true" season="cfb" label="College Football views" >}}
 {{< cfbboard title="CFB 2026-27 :: 2027 draft board" tab="draft board" preset="d27" >}}

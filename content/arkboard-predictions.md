@@ -10,7 +10,7 @@ cover = "/og/predictions.png"
 
 {{< arknav >}}
 
-{{< winpane title="predictions.exe" icon="calendar" sprite="px/hero-predictions" status="" class="winpane--art" />}}
+{{< winpane title="predictions.exe" icon="calendar" scene="predictions" status="" class="winpane--art" />}}
 
 {{< wintabs groups="games:games,game table,picks|projections:players,futures|record:paper book,picks backtest,player backtest,game models" side="true" label="Predictions views" >}}
 {{< gamesfilter tab="games" >}}

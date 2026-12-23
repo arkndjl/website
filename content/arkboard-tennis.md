@@ -8,7 +8,7 @@ draft = false
 
 {{< arknav >}}
 
-{{< winpane title="tennis.exe" icon="tennis" sprite="px/hero-tennis" status="Sackmann archive · weekly tour feed · ESPN" class="winpane--art" />}}
+{{< winpane title="tennis.exe" icon="tennis" scene="tennis" status="Sackmann archive · weekly tour feed · ESPN" class="winpane--art" />}}
 
 {{< wintabs groups="players:ATP,WTA,charts,all-time|games:games,game table,event odds|model:model" side="true" season="tennis" label="Tennis views" >}}
 {{< tennismatches title="games" tab="games" >}}
