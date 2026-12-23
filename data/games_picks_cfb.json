@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-23T18:25:21Z",
+ "asof": "2026-12-23T18:29:37Z",
  "recenter": {
   "week": 1.17
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-23",
-  "ageH": -5.6,
+  "ageH": -5.5,
   "stale": false
  },
  "picks": [],
@@ -357,22 +357,6 @@
    "tm": 48.7
   },
   {
-   "id": "401874417",
-   "sport": "cfb",
-   "kick": "2026-12-26T17:00:00.000Z",
-   "home": "Northwestern",
-   "away": "Virginia",
-   "mk": "total",
-   "side": "over",
-   "line": 42.5,
-   "price": -121.0,
-   "edge": 2.2,
-   "x": 7.5,
-   "why": "edge under 7.5 (side: over)",
-   "m": 1.8,
-   "tm": 44.7
-  },
-  {
    "id": "401915453",
    "sport": "cfb",
    "kick": "2026-12-28T22:00:00.000Z",
@@ -403,6 +387,22 @@
    "why": "edge under 8 (game: non-conference)",
    "m": -3.1,
    "tm": 36.2
+  },
+  {
+   "id": "401874417",
+   "sport": "cfb",
+   "kick": "2026-12-26T17:00:00.000Z",
+   "home": "Northwestern",
+   "away": "Virginia",
+   "mk": "total",
+   "side": "over",
+   "line": 43.5,
+   "price": -112.0,
+   "edge": 1.2,
+   "x": 7.5,
+   "why": "edge under 7.5 (side: over)",
+   "m": 1.8,
+   "tm": 44.7
   },
   {
    "id": "401874299",
@@ -837,9 +837,9 @@
   "401874417": {
    "mk": "total",
    "side": "over",
-   "line": 42.5,
-   "price": -121.0,
-   "edge": 2.2,
+   "line": 43.5,
+   "price": -112.0,
+   "edge": 1.2,
    "ev": null,
    "units": 0.0,
    "home": "Northwestern",
@@ -1091,13 +1091,13 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36525,
+  "snapshots": 36528,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7892,
+    "clvN": 7893,
     "clvRet": -0.024,
-    "clvT": -15.84,
+    "clvT": -15.85,
     "clv": 0.73,
     "beat": 0.413,
     "still": 0.301
@@ -5874,7 +5874,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-23T18:25:21Z",
+ "checked": "2026-12-23T18:29:37Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
