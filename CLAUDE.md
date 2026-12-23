@@ -589,6 +589,15 @@
   on 2024-25 lined games, FPI alone 12.265 (t -2.97), the close 11.925. A ridge rating on earlier closes and other speeds for the
   gap (k .1 to .5) failed against it (retest `cfb_rank_market_form`).
 
+## College ARK Rankings, second pass (Dec 23; scripts/research/college_rank_dec23/, `prereg.md` first)
+
+- Nothing new enters either ranking. The CBB ranking on weights fit without ESPN's forecast missed its gate (held MAE t -1.13) while its win
+  log loss read t -5.05 (retest `cbb_rank_own_weights`), and a CFB market gap shared inside a conference missed by a hair (t -1.93, retest
+  `cfb_market_gap_conf`). Failed on tune: a conference share, ESPN's earlier forecasts, moving weights and who was missing when the
+  line was set, all in CBB (`cbb_market_gap_players`).
+- The CFB ranking has no coach term. The coordinator one was fit on the season it was shown for (up to 5.2 points a team) and left the
+  ranking further from the close (t 2.14); a coach term needs scores dated before the games it is read on (retest `cfb_rank_staff_term`).
+
 ## Injuries and form in the ARK Rankings (Noah's questions, Dec 11)
 
 - A ranking ranks on the team's number for its next game, so it counts the injuries known today; season sims and later

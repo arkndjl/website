@@ -3592,11 +3592,11 @@ if (model && teamList.length) {
         } catch (e) { /* that week has none */ }
       }
     }
-    const R = teamRankings({ model, teamList, coaches, talentZ: Object.fromEntries(tl.map(t => [String(t.tid), (t.talent - tm) / ts])), late: (nextWeek ?? 0) >= 5,
+    const R = teamRankings({ model, teamList, talentZ: Object.fromEntries(tl.map(t => [String(t.tid), (t.talent - tm) / ts])), late: (nextWeek ?? 0) >= 5,
       polls, hist, resolve: n => idxTeams.resolve(n), prev, week: weeksPlayed, inj: slate.inj || null });
     fs.writeFileSync(RANK_OUT, JSON.stringify({ asof: out.asof, ...R }, FVR, 1) + '\n');
     const ev = R.evidence;
-    console.log(`rankings: ${R.teams.length} teams · polls ${Object.keys(R.polls).join(', ')} · staff ${R.staffUsed.join(', ') || 'none'} · ` +
+    console.log(`rankings: ${R.teams.length} teams · polls ${Object.keys(R.polls).join(', ')} · ` +
       (ev.vsPolls || []).map(v => `${v.season} ${v.poll} ${v.pollPct} vs ours ${v.oursPct} (n ${v.n})`).join(' · '));
   } catch (e) { console.log(`rankings: ${e.stack?.slice(0, 400)}`); }
 }

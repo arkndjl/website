@@ -2,11 +2,11 @@
        Poll (and the CFP committee's rankings once they're out) from ESPN, beside our ranking of every FBS team. Ours is a power
        ranking: points better than an average FBS team on a neutral field, the game model's inputs weighted by how
        well they predicted games it hadn't seen (Elo, which starts from a preseason prior built on roster talent, opponent-adjusted EPA, special teams, the
-       situational stats it kept; staff scores only if they explain what the model missed). Below: the evidence. */ -}}
+       situational stats it kept). Below: the evidence. */ -}}
 {{- with site.Data.cfb_rank -}}
 {{- $R := . }}{{ $ev := .evidence }}
-{{- $staff := gt (len (.staffUsed | default slice)) 0 }}{{ $res := gt (len (.resultsUsed | default slice)) 0 }}
-{{- $tal := ne .talentUsed false }}{{ $keys := slice "elo" "eff" }}{{ if $tal }}{{ $keys = $keys | append "talent" }}{{ end }}{{ $keys = $keys | append "st" }}{{ if $res }}{{ $keys = $keys | append "results" }}{{ end }}{{ if .confUsed }}{{ $keys = $keys | append "conf" }}{{ end }}{{ if .ctlUsed }}{{ $keys = $keys | append "ctl" }}{{ end }}{{ $keys = $keys | append "situ" }}{{ if .fpiUsed }}{{ $keys = $keys | append "fpi" }}{{ end }}{{ if .mktUsed }}{{ $keys = $keys | append "mkt" }}{{ end }}{{ if $staff }}{{ $keys = $keys | append "staff" }}{{ end }}{{ if .injUsed }}{{ $keys = $keys | append "inj" }}{{ end }}
+{{- $res := gt (len (.resultsUsed | default slice)) 0 }}
+{{- $tal := ne .talentUsed false }}{{ $keys := slice "elo" "eff" }}{{ if $tal }}{{ $keys = $keys | append "talent" }}{{ end }}{{ $keys = $keys | append "st" }}{{ if $res }}{{ $keys = $keys | append "results" }}{{ end }}{{ if .confUsed }}{{ $keys = $keys | append "conf" }}{{ end }}{{ if .ctlUsed }}{{ $keys = $keys | append "ctl" }}{{ end }}{{ $keys = $keys | append "situ" }}{{ if .fpiUsed }}{{ $keys = $keys | append "fpi" }}{{ end }}{{ if .mktUsed }}{{ $keys = $keys | append "mkt" }}{{ end }}{{ if .injUsed }}{{ $keys = $keys | append "inj" }}{{ end }}
 {{- $date := lower ((time .asof).Format "Jan 2, 2006") }}
 {{- /* ARK WAB (data/cfb_wab.json, scripts/cfb_wab.py): the season's record against its schedule, the descriptive number beside the rating */ -}}
 {{- $wab := dict }}{{ with site.Data.cfb_wab }}{{ with .teams }}{{ $wab = . }}{{ end }}{{ end }}
@@ -71,7 +71,6 @@
       <th title="other inputs kept by the game model (returning WAR, 4th-down aggressiveness, ...), points">Situ</th>
       {{- if .fpiUsed }}<th title="ESPN FPI, at the game model's stack weight{{ with .stack }} ({{ .fpi }}; the inputs to its left at {{ .model }}){{ end }}, points">FPI</th>{{ end }}
       {{- if .mktUsed }}<th title="market disagreement: this season's closing spreads against the model's margins, points">Mkt</th>{{ end }}
-      {{- if $staff }}<th title="head coach / coordinator scores, points">Staff</th>{{ end }}
       {{- if .injUsed }}<th title="current injuries: starters on this week's report at their chance to miss, a season-ending injury until the team has played 3 games without him, points">Inj</th><th title="rating at full strength (no injuries)">Full</th>{{ end }}
     </tr></thead>
     <tbody>
@@ -119,18 +118,6 @@
           <td class="cfb__num"><span class="{{ if ge .without.t 2.0 }}cfb__up{{ else }}cfb__dim{{ end }}">{{ if gt .without.dLogLoss 0.0 }}+{{ end }}{{ partial "num.html" (slice "%.4f" .without.dLogLoss) }}</span> <span class="cfb__dim">t {{ partial "num.html" (slice "%.1f" .without.t) }}</span></td></tr>
         {{- end }}
         <tr><td><b>all together</b></td><td class="cfb__num">100%</td><td class="cfb__num">—</td><td class="cfb__num"><b>{{ partial "num.html" (slice "%.4f" $ev.full.logLoss) }}</b></td><td class="cfb__num"><b>{{ partial "num.html" (slice "%.1f%%" (mul $ev.full.acc 100)) }}</b></td><td class="cfb__num">—</td></tr>
-        </tbody>
-      </table>
-      {{- end }}
-      {{- with $ev.staff }}
-      <p class="cfbm__h" title="staff score regressed on model misses, {{ $ev.testSeason }}; enters at t ≥ 2 and positive sign, current Elo and talent held fixed">Staff</p>
-      <table class="cfb__table cfbm__t">
-        <thead><tr><th></th><th title="points of margin per SD of score difference, on model misses, nothing held fixed">Naive pts per SD</th><th title="t statistic (|t| 2+ is unlikely to be chance)">t</th><th title="same, current Elo and roster talent held fixed">Pts per SD, Elo and talent fixed</th><th title="t statistic (|t| 2+ is unlikely to be chance)">t</th><th>Games</th><th>In the ranking</th></tr></thead>
-        <tbody>
-        {{- range . }}
-        <tr><td>{{ .name }}</td><td class="cfb__num">{{ with .naive }}{{ if gt .ptsPerSd 0.0 }}+{{ end }}{{ partial "num.html" (slice "%.2f" .ptsPerSd) }}{{ end }}</td><td class="cfb__num">{{ with .naive }}{{ partial "num.html" (slice "%.1f" .t) }}{{ end }}</td>
-          <td class="cfb__num">{{ with .ptsPerSd }}{{ if gt . 0.0 }}+{{ end }}{{ partial "num.html" (slice "%.2f" .) }}{{ else }}—{{ end }}</td><td class="cfb__num">{{ with .t }}{{ partial "num.html" (slice "%.1f" .) }}{{ else }}—{{ end }}</td><td class="cfb__num">{{ .n }}</td><td>{{ if .used }}<span class="cfb__up">yes</span>{{ else }}<span class="cfb__dim">no</span>{{ end }}</td></tr>
-        {{- end }}
         </tbody>
       </table>
       {{- end }}
