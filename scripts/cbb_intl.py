@@ -1037,12 +1037,20 @@ def daily():
 
 def newcomers(fit, L):
     """internationals a board added after the full run: graded by the committed model like the rest (board rank, and
-    this season's league line when Basketball-Reference has one), so no board international goes without an FV"""
+    this season's league line when Basketball-Reference has one), so no board international goes without an FV; and
+    today's board ranks for those already graded"""
     have = {D.norm(p['name']) for p in fit['live']}
     names_now = defaultdict(lambda: defaultdict(set))
     for (lg, yy), d in L.items():
         for slug, r in d['players'].items(): names_now[D.norm(r['name'])][slug].add(yy)
-    for p in live_population(set()):
+    pop = live_population(set())
+    # the boards move every week and the full run is by hand: today's consensus rank, board count and ranks go onto
+    # every international already graded (they sat at the last full run's until Dec 23 2026)
+    for q in fit['live']:
+        k = D.norm(q['name'])
+        p = next((p for p in pop if D.norm(p['name']) == k), None) or next((p for p in pop if same_person(D.norm(p['name']), k)), None)
+        if p: q.update(cons=p['cons'], nb=p['nb'], ranks=p['ranks'], lr_board=p['lr_board'])
+    for p in pop:
         if D.norm(p['name']) in have or any(same_person(D.norm(p['name']), q) for q in have): continue
         slug = link_slug(p['name'], SEASON, names_now)
         fit['live'].append({'name': p['name'], 'school': p['school'], 'pos': p['pos'], 'lr_board': p['lr_board'], 'cons': p['cons'], 'nb': p['nb'],
