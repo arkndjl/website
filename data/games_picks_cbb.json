@@ -1,9 +1,9 @@
 {
  "sport": "cbb",
  "name": "college basketball",
- "asof": "2026-12-23T15:27:03Z",
+ "asof": "2026-12-23T15:44:38Z",
  "recenter": {
-  "2026-12-23": 0.03
+  "2026-12-23": 0.01
  },
  "monitor": {
   "clocks": {
@@ -1929,7 +1929,7 @@
  },
  "model": {
   "asof": "2026-12-23T15:17:40Z",
-  "ageH": 0.2,
+  "ageH": 0.4,
   "stale": false
  },
  "picks": [],
@@ -1975,9 +1975,9 @@
    "away": "St. John's",
    "mk": "total",
    "side": "under",
-   "line": 141.5,
-   "price": -107.0,
-   "edge": 1.7,
+   "line": 142.5,
+   "price": -121.0,
+   "edge": 2.7,
    "x": 3.0,
    "why": "edge under 3 (conf: BE)",
    "m": -8.6,
@@ -2037,13 +2037,13 @@
    "kick": "2026-12-23T18:00:00Z",
    "home": "Wagner",
    "away": "NJIT",
-   "mk": "total",
-   "side": "over",
-   "line": 130.5,
+   "mk": "spread",
+   "side": "home",
+   "line": 4.5,
    "price": -116.0,
-   "edge": 1.7,
-   "x": 5.0,
-   "why": "edge under 5 (total: low)",
+   "edge": 1.4,
+   "x": 4.5,
+   "why": "edge under 4.5 (season: late)",
    "m": 5.9,
    "tm": 132.2
   },
@@ -2056,7 +2056,7 @@
    "mk": "total",
    "side": "under",
    "line": 168.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 1.7,
    "x": 6.0,
    "why": "edge under 6 (season: late)",
@@ -2102,7 +2102,7 @@
    "side": "over",
    "line": 148.5,
    "price": 114,
-   "ev": 0.027,
+   "ev": 0.028,
    "edge": 3.6,
    "units": 0.25,
    "bk": "poly",
@@ -2113,9 +2113,9 @@
   "401920577": {
    "mk": "total",
    "side": "under",
-   "line": 141.5,
-   "price": -107.0,
-   "edge": 1.7,
+   "line": 142.5,
+   "price": -121.0,
+   "edge": 2.7,
    "ev": null,
    "units": 0.0,
    "home": "Seton Hall",
@@ -2150,7 +2150,7 @@
    "mk": "total",
    "side": "under",
    "line": 168.5,
-   "price": -107.0,
+   "price": -112.0,
    "edge": 1.7,
    "ev": null,
    "units": 0.0,
@@ -2195,11 +2195,11 @@
    "state": "under"
   },
   "401920874": {
-   "mk": "total",
-   "side": "over",
-   "line": 130.5,
+   "mk": "spread",
+   "side": "home",
+   "line": 4.5,
    "price": -116.0,
-   "edge": 1.7,
+   "edge": 1.4,
    "ev": null,
    "units": 0.0,
    "home": "Wagner",
@@ -2259,7 +2259,7 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 49791,
+  "snapshots": 49796,
   "buckets": [
    {
     "when": "24h+",
@@ -22123,7 +22123,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-23T15:27:03Z",
+ "checked": "2026-12-23T15:44:38Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
