@@ -634,6 +634,10 @@
   Ceilings' board nearest Dec 5 with the shared matcher and returners left out (`attenuation()` in cbb_intl.py; bias against the
   draft-day grade -1.9 to +0.2, squared error t -1.5 by class on Joksimovic's line, missed the -2 gate; retest `cbb_intl_rank_att`).
   The D-I board stage still reads the first-board map until 120 days out (retest `cbb_board_att_dec`).
+- Dec 23 pass (Noah; `scripts/research/cbb_fv_dec23/`, `prereg.md` first): eight rounds on the player models, the board stage and the board map, nothing shipped. Open careers on draft
+  slot odds with a log board stage passed every top-300 gate and flattened the top (Flagg 79 to 61 on the season-end board), so a CBB FV arm is gated on the top 25, 10 and 5 as well as
+  the top 300, in preseason and in June. The 2010-20 boards have been read thirty times: no new arm on them before a retest's date (`cbb_stage_log_preseason`, `cbb_open_career_surrogate`,
+  `cbb_board_att_by_date`).
 - Tests and failures: `scripts/research/cbb_fvdist_dec02/` (`prereg.md` first). Failed: the end map by calendar, headline
   stretches, June rank inputs, age against class in the odds, a recruit top-five term; the minutes term in the odds passed with
   its size unfound (retests `cbb_map_weight_by_date`, `cbb_june_rank_inputs`, `cbb_odds_age_class`, `cbb_recruit_top5_gap`,

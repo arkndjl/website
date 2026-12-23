@@ -32,6 +32,13 @@
   rows sets `table.__gfxRows(n)` so the graphic can read past it; a new paged board does the same.
 - Column groups are visibly boxed or tinted (the class rankings pattern): count, rate, value and delta columns drawn
   in tinted cells, the lead metric in the dark cell with the teal underline (`colKind` in `assets/js/gfx.js`).
+- Table GFX reading aids (Dec 23): the title opens with the sport; numbers in a column line up on the decimal point; when the
+  lead column is ranked high to low its underline is a bar, each value's share of the longest (pink below zero), and stays a
+  plain underline on a FV chip, a seed, an ascending sort or a column that is all but level; a matchup cell shows both logos.
+- Game card (Dec 23): logos, projected score, win chance, then tiles; what each side has (goalie, quarterback, Elo, price) is
+  one row with a side each. Percents of one pair or triple always add to 100 (`pct100`), on brackets too.
+- A name or label that runs long steps its type down before it is cut (`stepFit`), and a short list never leaves half a card
+  empty: rows grow, or the long list goes on under the short one.
 - Player cards colour percentiles in five tiers. A projection card (recruits) shows predictive numbers only.
 - Before showing Noah a GFX or screenshot, check the pixel font actually loaded (`document.fonts`), or render it
   from live arkndjl.net. A local build can fall back to a monospace face.

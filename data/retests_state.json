@@ -1,14 +1,14 @@
 {
 "asof":"2026-12-23",
-"n":369,
+"n":372,
 "count":{
 "watching":3,
 "done":2,
 "part shipped":6,
-"failed":12,
+"failed":13,
 "shipped":13,
 "due":3,
-"waiting":330
+"waiting":332
 },
 "next":[
 "understat_return",
@@ -279,6 +279,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -296,6 +297,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -400,6 +402,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -769,7 +772,13 @@
 "gate":"cbb_live_cal backtest: top-300 squared error against the June boards t <= -2, no worse in the top 25",
 "due":"2027-01-15",
 "est":0,
-"state":"waiting"
+"result":{
+"d":"2026-12-23",
+"v":"f",
+"e":"Read by date (Dec 1, Jan 1, Feb 1) on the served headline, 2010-20 boards: top-300 squared error -.09 (t -1.21, 8 of 11) where -2 was asked, and with the class held out the date's own map read the June rank better in 3, 4 and 0 of 5 classes. The top ten was better on Dec 1 (t -2.18, 9 of 11). The first-board map stays",
+"tt":-1.21
+},
+"state":"failed"
 },
 {
 "key":"cbb_pro_path_prospects",
@@ -4568,6 +4577,22 @@
 "state":"waiting"
 },
 {
+"key":"cbb_board_att_by_date",
+"t":"CBB live board: the draft board map by date before 120 days out, a class more behind it",
+"sp":[
+"CBB"
+],
+"ar":"fv",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 23 2026: top 300 t -1.21, top ten on Dec 1 t -2.18 (9 of 11); four to five boards a date, the 2022 class with none before February",
+"trigger":"the 2027 class's dated boards and final ranks",
+"gate":"scripts/research/cbb_fv_dec23/prereg.md round 7: top 300 t <= -2 over the three dates, no date's top 100 to 5 worse at t >= 1, the June rank's log score better in all but one class a date",
+"due":"2027-07-14",
+"est":1,
+"state":"waiting"
+},
+{
 "key":"cbb_intl_young",
 "t":"ANGT and FIBA youth at a young age (CBB international)",
 "sp":[
@@ -5463,6 +5488,22 @@
 "state":"waiting"
 },
 {
+"key":"cbb_stage_log_preseason",
+"t":"CBB board stage: the log of the model score beside the score, under the preseason map only",
+"sp":[
+"CBB"
+],
+"ar":"fv",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 23 2026: preseason served top-300 squared error 115.6 to 113.5 (t -4.98, 10 of 11), Dec 1 t -9.41, Jan 1 t -5.91, then the top 25 and top ten worse on Feb 1 (t 2.75, 3.28), and the stage dips by .01 in the score",
+"trigger":"before the 2027-28 preseason board, on the Barttorvik game logs so the dates are scored on the current model, with a form that never falls as the score rises",
+"gate":"scripts/research/cbb_fv_dec23/prereg.md round 6",
+"due":"2027-10-10",
+"est":0,
+"state":"waiting"
+},
+{
 "key":"cbb_next_prior",
 "t":"Next-season projection as the CBB team prior",
 "sp":[
@@ -6215,6 +6256,22 @@
 "trigger":"two seasons of weekly board vintages in the forward logs (scripts/data/snaps), so the projection as it stood at each call is on file",
 "gate":"verdicts.py: agedpw beats agedp on right calls, paired t >= 2 and most seasons",
 "due":"2028-07-01",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cbb_open_career_surrogate",
+"t":"CBB FV: players drafted 2017-25 in the training on the odds of their draft slot",
+"sp":[
+"CBB"
+],
+"ar":"fv",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 23 2026: alone t -1.18 in preseason (6 of 11); with the log stage t -3.13 (9 of 11) and lottery AUC on the 2021-25 drafts .9405 to .9537 (t 3.14), but the top five came out worse (t 1.46 to 2.38) and the season-end boards flat at the top (Flagg 79 to 61)",
+"trigger":"the 2017-20 exits with ten seasons behind them, or a stand-in outcome that tells a franchise player from a second pick (rookie-deal ARKPM beside the slot)",
+"gate":"scripts/research/cbb_fv_dec23/prereg.md rounds 3 and 4: top 300 t <= -3, the top 25, 10 and 5 no worse at t >= 1 in preseason and June",
+"due":"2028-07-15",
 "est":0,
 "state":"waiting"
 },

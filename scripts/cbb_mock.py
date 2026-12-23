@@ -37,7 +37,7 @@ import names as N
 import cbb_boards as CB
 
 BOARDS_DIR = os.environ.get('CBB_BOARDS', '/mnt/project-files/cbb/boards')
-LIVE = ['tankathon_2027', 'cbs_2027', 'br_wasserman_2027', 'espn_woo_2027', 'fansided_2027', 'si_2027']
+LIVE = ['tankathon_2027', 'cbs_2027', 'espn_woo_2027', 'fansided_2027', 'si_2027']
 UND = 75          # slot of an undrafted player, for errors and grades
 GRADE_RATIO, GRADE_SPOTS = 2.5, 16
 NB = 7            # boards in today's consensus (live_pool)
