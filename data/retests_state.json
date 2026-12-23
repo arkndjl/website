@@ -1,6 +1,6 @@
 {
-"asof":"2026-12-22",
-"n":364,
+"asof":"2026-12-23",
+"n":365,
 "count":{
 "watching":3,
 "done":2,
@@ -8,7 +8,7 @@
 "failed":10,
 "shipped":13,
 "due":3,
-"waiting":327
+"waiting":328
 },
 "next":[
 "understat_return",
@@ -279,6 +279,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -296,6 +297,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -400,6 +402,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -3127,6 +3130,22 @@
 "was":"deferred Dec 7 2026: the board's starters (20 to 30 given 20.6 became 20.8, drafts 2015-23) and the backup hurdle (QB ranks 42-143 became 26.4) are each calibrated, so Bailey's 21 under backups in the 30s matches what each group became; the joint sample needs a full rebuild",
 "trigger":"a hand run of the full 2014-22 rebuild with snaps and undrafted signees in one table",
 "gate":"QB paired squared error t >= 2 and 6 of 9 classes held out, other positions by Holm; no 2026-27 outcomes",
+"due":"2027-05-31",
+"est":0,
+"state":"waiting"
+},
+{
+"key":"cfb_portal_fv_entrants",
+"t":"CFB FV: transfer portal entrants graded apart from everyone else (shift, slope, first two years, QB, 247 transfer rating)",
+"sp":[
+"CFB"
+],
+"ar":"fv",
+"kind":"failed",
+"how":"hand",
+"was":"Dec 23 2026 (scripts/research/portal_fv_dec23): 550 entrants of drafts 2021-24, QB to LB, were given 21.9 and became 22.0; the 52 graded 25+ were no lower than what they became (25-30: given 26.8, became 23.3). Held out by class all five arms made the grades worse: a shift t -2.47, a slope -1.16, first and second years -2.81, quarterbacks -0.62, 247's transfer rating -0.33. Too few to settle: 4 and 5 stars in their first two years, 17 rows, 4.2 under on NFL AV (t .88) and 1.6 over on draft slot",
+"trigger":"the 2025 and 2026 drafts have two NFL seasons behind them, and OL, CB and S have graded entrants",
+"gate":"scripts/research/portal_fv_dec23/prereg.md, the same five arms, t >= 2 by player after Holm",
 "due":"2027-05-31",
 "est":0,
 "state":"waiting"
