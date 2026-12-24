@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-24T17:18:25Z",
+ "asof": "2026-12-24T17:59:36Z",
  "recenter": {
-  "week": 1.15
+  "week": 1.17
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-24",
-  "ageH": -6.7,
+  "ageH": -6.0,
   "stale": false
  },
  "picks": [],
@@ -357,22 +357,6 @@
    "tm": 48.7
   },
   {
-   "id": "401874299",
-   "sport": "cfb",
-   "kick": "2026-12-31T00:30:00.000Z",
-   "home": "Utah",
-   "away": "Miami",
-   "mk": "total",
-   "side": "under",
-   "line": 60.5,
-   "price": -131.0,
-   "edge": 2.1,
-   "x": 8.0,
-   "why": "edge under 8 (game: non-conference)",
-   "m": -0.8,
-   "tm": 58.4
-  },
-  {
    "id": "401915453",
    "sport": "cfb",
    "kick": "2026-12-28T22:00:00.000Z",
@@ -435,6 +419,22 @@
    "why": "edge under 7.5 (side: over)",
    "m": 9.2,
    "tm": 45.7
+  },
+  {
+   "id": "401874299",
+   "sport": "cfb",
+   "kick": "2026-12-31T00:30:00.000Z",
+   "home": "Utah",
+   "away": "Miami",
+   "mk": "total",
+   "side": "under",
+   "line": 59.5,
+   "price": -126.0,
+   "edge": 1.1,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": -0.8,
+   "tm": 58.4
   },
   {
    "id": "401874427",
@@ -653,7 +653,7 @@
    "mk": "spread",
    "side": "home",
    "line": 1.5,
-   "price": -119.0,
+   "price": -116.0,
    "edge": 2.0,
    "x": null,
    "why": "spread market off",
@@ -681,9 +681,9 @@
   "401874299": {
    "mk": "total",
    "side": "under",
-   "line": 60.5,
-   "price": -131.0,
-   "edge": 2.1,
+   "line": 59.5,
+   "price": -126.0,
+   "edge": 1.1,
    "ev": null,
    "units": 0.0,
    "home": "Utah",
@@ -910,7 +910,7 @@
    "mk": "spread",
    "side": "away",
    "line": 4.5,
-   "price": -121.0,
+   "price": -114.0,
    "edge": 1.1,
    "ev": null,
    "units": 0.0,
@@ -958,7 +958,7 @@
    "mk": "spread",
    "side": "home",
    "line": 1.5,
-   "price": -119.0,
+   "price": -116.0,
    "edge": 2.0,
    "ev": null,
    "units": 0.0,
@@ -1043,11 +1043,11 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36782,
+  "snapshots": 36792,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7993,
+    "clvN": 7996,
     "clvRet": -0.0239,
     "clvT": -15.93,
     "clv": 0.73,
@@ -1065,12 +1065,12 @@
    },
    {
     "when": "1-6h",
-    "clvN": 433,
-    "clvRet": -0.0577,
-    "clvT": -20.31,
-    "clv": 0.05,
-    "beat": 0.171,
-    "still": 0.695
+    "clvN": 434,
+    "clvRet": -0.0564,
+    "clvT": -19.49,
+    "clv": 0.08,
+    "beat": 0.18,
+    "still": 0.687
    },
    {
     "when": "<1h",
@@ -5826,7 +5826,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-24T17:18:25Z",
+ "checked": "2026-12-24T17:59:36Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

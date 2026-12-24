@@ -1,7 +1,7 @@
 {
  "sport": "nfl",
  "name": "NFL",
- "asof": "2026-12-24T17:18:34Z",
+ "asof": "2026-12-24T17:59:40Z",
  "recenter": {},
  "monitor": {
   "clocks": {
@@ -52,29 +52,13 @@
  },
  "model": {
   "asof": "2026-12-24T16:45:31Z",
-  "ageH": 0.6,
+  "ageH": 1.2,
   "stale": false
  },
  "picks": [],
  "paperPicks": [],
  "withdrawn": [],
  "board": [
-  {
-   "id": "2026_16_HOU_PHI",
-   "sport": "nfl",
-   "kick": "2026-12-25T01:15:00Z",
-   "home": "PHI",
-   "away": "HOU",
-   "mk": "total",
-   "side": "over",
-   "line": 34.5,
-   "price": -123.0,
-   "edge": 6.7,
-   "x": null,
-   "why": "total market off",
-   "m": -8.5,
-   "tm": 41.2
-  },
   {
    "id": "2026_16_CAR_PIT",
    "sport": "nfl",
@@ -106,6 +90,22 @@
    "why": "spread market off",
    "m": 2.0,
    "tm": 48.0
+  },
+  {
+   "id": "2026_16_HOU_PHI",
+   "sport": "nfl",
+   "kick": "2026-12-25T01:15:00Z",
+   "home": "PHI",
+   "away": "HOU",
+   "mk": "total",
+   "side": "over",
+   "line": 36.5,
+   "price": -103.0,
+   "edge": 4.7,
+   "x": null,
+   "why": "total market off",
+   "m": -8.5,
+   "tm": 41.2
   },
   {
    "id": "2026_16_GB_CHI",
@@ -320,9 +320,9 @@
   "2026_16_HOU_PHI": {
    "mk": "total",
    "side": "over",
-   "line": 34.5,
-   "price": -123.0,
-   "edge": 6.7,
+   "line": 36.5,
+   "price": -103.0,
+   "edge": 4.7,
    "ev": null,
    "units": 0.0,
    "home": "PHI",
@@ -562,25 +562,25 @@
  },
  "timing": {
   "minEdge": 2,
-  "snapshots": 11325,
+  "snapshots": 11334,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 4528,
+    "clvN": 4532,
     "clvRet": -0.0371,
-    "clvT": -31.32,
+    "clvT": -31.37,
     "clv": 0.27,
     "beat": 0.323,
     "still": 0.549
    },
    {
     "when": "6-24h",
-    "clvN": 713,
-    "clvRet": -0.0421,
-    "clvT": -15.34,
+    "clvN": 714,
+    "clvRet": -0.0422,
+    "clvT": -15.39,
     "clv": 0.17,
     "beat": 0.238,
-    "still": 0.673
+    "still": 0.674
    },
    {
     "when": "1-6h",
@@ -2978,7 +2978,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-24T17:18:34Z",
+ "checked": "2026-12-24T17:59:40Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
