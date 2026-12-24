@@ -1,7 +1,7 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-24T02:04:07Z",
+ "asof": "2026-12-24T02:39:36Z",
  "recenter": {
   "week": 1.13
  },
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-23",
-  "ageH": 2.1,
+  "ageH": 2.7,
   "stale": false
  },
  "picks": [],
@@ -365,7 +365,7 @@
    "mk": "total",
    "side": "under",
    "line": 51.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.6,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -386,22 +386,6 @@
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
    "m": 3,
-   "tm": 49.9
-  },
-  {
-   "id": "401874423",
-   "sport": "cfb",
-   "kick": "2026-12-28T19:00:00.000Z",
-   "home": "Virginia Tech",
-   "away": "Army",
-   "mk": "total",
-   "side": "over",
-   "line": 48.5,
-   "price": -116.0,
-   "edge": 1.4,
-   "x": 7.5,
-   "why": "edge under 7.5 (side: over)",
-   "m": 3.6,
    "tm": 49.9
   },
   {
@@ -645,6 +629,22 @@
    "tm": 59.8
   },
   {
+   "id": "401874423",
+   "sport": "cfb",
+   "kick": "2026-12-28T19:00:00.000Z",
+   "home": "Virginia Tech",
+   "away": "Army",
+   "mk": "spread",
+   "side": "home",
+   "line": 1.5,
+   "price": -116.0,
+   "edge": 2.1,
+   "x": null,
+   "why": "spread market off",
+   "m": 3.6,
+   "tm": 49.9
+  },
+  {
    "id": "401874419",
    "sport": "cfb",
    "kick": "2026-12-26T20:30:00.000Z",
@@ -778,7 +778,7 @@
    "mk": "total",
    "side": "under",
    "line": 51.5,
-   "price": -116.0,
+   "price": -121.0,
    "edge": 1.6,
    "ev": null,
    "units": 0.0,
@@ -955,16 +955,16 @@
    "state": "off"
   },
   "401874423": {
-   "mk": "total",
-   "side": "over",
-   "line": 48.5,
+   "mk": "spread",
+   "side": "home",
+   "line": 1.5,
    "price": -116.0,
-   "edge": 1.4,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Virginia Tech",
    "away": "Army",
-   "state": "under"
+   "state": "off"
   },
   "401874415": {
    "mk": "total",
@@ -1043,13 +1043,13 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36609,
+  "snapshots": 36616,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7918,
+    "clvN": 7920,
     "clvRet": -0.0238,
-    "clvT": -15.71,
+    "clvT": -15.72,
     "clv": 0.74,
     "beat": 0.424,
     "still": 0.282
@@ -5826,7 +5826,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-24T02:04:07Z",
+ "checked": "2026-12-24T02:39:36Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
