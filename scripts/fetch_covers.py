@@ -122,6 +122,8 @@ COVERS = {
     "p-carti":          ("deezer", "Playboi Carti"),
     "p-automatic": ("deezer", "Automatic"),
     "p-chokecherry": ("deezer", "271260652"),  # pinned: another chokecherry has more fans
+    # p-izzie-clark, p-scarlett-levinson: cropped by hand from one chokecherry press photo (no Deezer page of their own),
+    # kept out of COVERS so --force does not put the uncropped photo back; credit is in data/covers.json.
     "p-geese": ("deezer", "Geese"),
     "p-underscores": ("deezer", "11926479"),  # pinned: name search is fine but several Underscores exist
     "p-ninajirachi": ("deezer", "Ninajirachi"),
