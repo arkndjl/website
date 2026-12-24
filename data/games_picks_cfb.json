@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-24T22:59:50Z",
+ "asof": "2026-12-24T23:46:29Z",
  "recenter": {
-  "week": 1.17
+  "week": 1.16
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-24",
-  "ageH": -1.0,
+  "ageH": -0.2,
   "stale": false
  },
  "picks": [],
@@ -349,7 +349,7 @@
    "mk": "total",
    "side": "under",
    "line": 60.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.1,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -477,7 +477,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -107.0,
+   "price": -105.0,
    "edge": 5.1,
    "x": null,
    "why": "spread market off",
@@ -531,6 +531,22 @@
    "why": "spread market off",
    "m": -1.2,
    "tm": 52.7
+  },
+  {
+   "id": "401874416",
+   "sport": "cfb",
+   "kick": "2026-12-25T00:00:00.000Z",
+   "home": "UNLV",
+   "away": "San Diego State",
+   "mk": "spread",
+   "side": "away",
+   "line": 7.5,
+   "price": -121.0,
+   "edge": 4.1,
+   "x": null,
+   "why": "spread market off",
+   "m": 3.4,
+   "tm": 49.9
   },
   {
    "id": "401874433",
@@ -595,22 +611,6 @@
    "why": "spread market off",
    "m": 14.3,
    "tm": 47.9
-  },
-  {
-   "id": "401874416",
-   "sport": "cfb",
-   "kick": "2026-12-25T00:00:00.000Z",
-   "home": "UNLV",
-   "away": "San Diego State",
-   "mk": "spread",
-   "side": "away",
-   "line": 6.5,
-   "price": -109.0,
-   "edge": 3.1,
-   "x": null,
-   "why": "spread market off",
-   "m": 3.4,
-   "tm": 49.9
   },
   {
    "id": "401874396",
@@ -682,7 +682,7 @@
    "mk": "total",
    "side": "under",
    "line": 60.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 2.1,
    "ev": null,
    "units": 0.0,
@@ -754,7 +754,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -107.0,
+   "price": -105.0,
    "edge": 5.1,
    "ev": null,
    "units": 0.0,
@@ -909,9 +909,9 @@
   "401874416": {
    "mk": "spread",
    "side": "away",
-   "line": 6.5,
-   "price": -109.0,
-   "edge": 3.1,
+   "line": 7.5,
+   "price": -121.0,
+   "edge": 4.1,
    "ev": null,
    "units": 0.0,
    "home": "UNLV",
@@ -1031,13 +1031,13 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36848,
+  "snapshots": 36856,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 8018,
-    "clvRet": -0.0245,
-    "clvT": -16.24,
+    "clvN": 8023,
+    "clvRet": -0.0248,
+    "clvT": -16.37,
     "clv": 0.71,
     "beat": 0.42,
     "still": 0.293
@@ -1053,12 +1053,12 @@
    },
    {
     "when": "1-6h",
-    "clvN": 437,
-    "clvRet": -0.0561,
-    "clvT": -19.5,
-    "clv": 0.08,
+    "clvN": 438,
+    "clvRet": -0.0565,
+    "clvT": -19.69,
+    "clv": 0.07,
     "beat": 0.178,
-    "still": 0.689
+    "still": 0.68
    },
    {
     "when": "<1h",
@@ -5814,7 +5814,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-24T22:59:50Z",
+ "checked": "2026-12-24T23:46:29Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}

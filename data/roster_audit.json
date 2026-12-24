@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-24T22:10Z",
+ "asof": "2026-12-24T23:45Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -929,19 +929,19 @@
   "nba": {
    "by_file": {
     "static/data/depth/nba.json": {
-     "flags": 0,
+     "flags": 1,
      "rows": 598
     },
     "static/data/nba-proj.json": {
-     "flags": 5,
+     "flags": 6,
      "rows": 528
     },
     "static/data/nba-xpm/2027.json": {
-     "flags": 5,
+     "flags": 6,
      "rows": 504
     },
     "static/data/pctl-nba.json": {
-     "flags": 5,
+     "flags": 6,
      "rows": 504
     },
     "static/data/xaav-nba.json": {
@@ -950,6 +950,24 @@
     }
    },
    "flags": [
+    {
+     "d": "2026-12-24",
+     "field": "depth",
+     "file": "static/data/depth/nba.json",
+     "flag": "released",
+     "head": "Stepping away from team",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-24",
+      "head": "Stepping away from team",
+      "kind": "exit"
+     },
+     "pid": "3019",
+     "player": "DeMar DeRozan",
+     "pos": "SG",
+     "rotowire": "DEN",
+     "site": "DEN"
+    },
     {
      "d": "2026-11-06",
      "field": "tm",
@@ -1021,6 +1039,24 @@
      "pos": "PF",
      "rotowire": "FA",
      "site": "FA"
+    },
+    {
+     "d": "2026-12-24",
+     "field": "tm",
+     "file": "static/data/nba-proj.json",
+     "flag": "released",
+     "head": "Stepping away from team",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-24",
+      "head": "Stepping away from team",
+      "kind": "exit"
+     },
+     "pid": "3019",
+     "player": "DeMar DeRozan",
+     "pos": "SF",
+     "rotowire": "DEN",
+     "site": "DEN"
     },
     {
      "d": "2026-09-14",
@@ -1131,6 +1167,24 @@
      "site": "CLE"
     },
     {
+     "d": "2026-12-24",
+     "field": "tm",
+     "file": "static/data/nba-xpm/2027.json",
+     "flag": "released",
+     "head": "Stepping away from team",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-24",
+      "head": "Stepping away from team",
+      "kind": "exit"
+     },
+     "pid": "3019",
+     "player": "DeMar DeRozan",
+     "pos": "SF",
+     "rotowire": "DEN",
+     "site": "DEN"
+    },
+    {
      "d": "2026-11-08",
      "field": "tm",
      "file": "static/data/pctl-nba.json",
@@ -1219,6 +1273,24 @@
      "pos": "F",
      "rotowire": "FA",
      "site": "CLE"
+    },
+    {
+     "d": "2026-12-24",
+     "field": "tm",
+     "file": "static/data/pctl-nba.json",
+     "flag": "released",
+     "head": "Stepping away from team",
+     "kind": "exit",
+     "move": {
+      "d": "2026-12-24",
+      "head": "Stepping away from team",
+      "kind": "exit"
+     },
+     "pid": "3019",
+     "player": "DeMar DeRozan",
+     "pos": "G",
+     "rotowire": "DEN",
+     "site": "DEN"
     }
    ],
    "joined": 0,
@@ -1232,15 +1304,15 @@
      "rows": 2201
     },
     "static/data/nfl-fantasy.json": {
-     "flags": 16,
+     "flags": 17,
      "rows": 644
     },
     "static/data/nfl-war.json": {
-     "flags": 112,
+     "flags": 113,
      "rows": 1961
     },
     "static/data/pctl-nfl.json": {
-     "flags": 109,
+     "flags": 110,
      "rows": 1885
     },
     "static/data/personnel/nfl.json": {
@@ -1248,7 +1320,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 47,
+     "flags": 48,
      "rows": 1650
     }
    },
@@ -3504,6 +3576,24 @@
      "site": "PIT"
     },
     {
+     "d": "2026-12-24",
+     "field": "t",
+     "file": "static/data/nfl-war.json",
+     "flag": "practice",
+     "head": "Staying on practice squad for Week 16",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-24",
+      "head": "Staying on practice squad for Week 16",
+      "kind": "practice"
+     },
+     "pid": "17916",
+     "player": "Jawhar Jordan",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "HOU"
+    },
+    {
      "d": "2026-12-01",
      "field": "t",
      "file": "static/data/nfl-war.json",
@@ -4006,6 +4096,24 @@
      "pos": "WR",
      "rotowire": "FA",
      "site": "BAL"
+    },
+    {
+     "d": "2026-12-24",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "practice",
+     "head": "Staying on practice squad for Week 16",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-24",
+      "head": "Staying on practice squad for Week 16",
+      "kind": "practice"
+     },
+     "pid": "17916",
+     "player": "Jawhar Jordan",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "HOU"
     },
     {
      "d": "2026-10-28",
@@ -6312,6 +6420,24 @@
      "site": "PIT"
     },
     {
+     "d": "2026-12-24",
+     "field": "tm",
+     "file": "static/data/pctl-nfl.json",
+     "flag": "practice",
+     "head": "Staying on practice squad for Week 16",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-24",
+      "head": "Staying on practice squad for Week 16",
+      "kind": "practice"
+     },
+     "pid": "17916",
+     "player": "Jawhar Jordan",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "HOU"
+    },
+    {
      "d": "2026-12-01",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
@@ -6382,6 +6508,24 @@
      "pos": "S",
      "rotowire": "FA",
      "site": "NO"
+    },
+    {
+     "d": "2026-12-24",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Staying on practice squad for Week 16",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-24",
+      "head": "Staying on practice squad for Week 16",
+      "kind": "practice"
+     },
+     "pid": "17916",
+     "player": "Jawhar Jordan",
+     "pos": "RB",
+     "rotowire": "FA",
+     "site": "HOU"
     },
     {
      "d": "2026-12-22",
