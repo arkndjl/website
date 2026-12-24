@@ -157,6 +157,8 @@ alt = "From The Eros Series, 1907, by Hilma af Klint: the word oskuld written ar
 - Ethel Cain | | | /img/covers/p-ethel-cain.jpg
 - Automatic | | | /img/covers/p-automatic.jpg
 - chokecherry | | | /img/covers/p-chokecherry.jpg
+- Izzie Clark | | | /img/covers/p-izzie-clark.jpg
+- E. Scarlett Levinson | | | /img/covers/p-scarlett-levinson.jpg
 - Geese | | | /img/covers/p-geese.jpg
 - underscores | | | /img/covers/p-underscores.jpg
 - Ninajirachi | | | /img/covers/p-ninajirachi.jpg
