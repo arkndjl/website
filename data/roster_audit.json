@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-23T23:51Z",
+ "asof": "2026-12-24T00:36Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -16,7 +16,7 @@
   "cfb": {
    "by_file": {
     "static/data/depth/cfb.json": {
-     "flags": 50,
+     "flags": 49,
      "rows": 16746
     }
    },
@@ -560,24 +560,6 @@
      "pos": "RB",
      "rotowire": "Mississippi",
      "site": "Ole Miss"
-    },
-    {
-     "d": "2026-12-18",
-     "field": "depth",
-     "file": "static/data/depth/cfb.json",
-     "flag": "exit",
-     "head": "Entering transfer portal",
-     "kind": "exit",
-     "move": {
-      "d": "2026-12-18",
-      "head": "Entering transfer portal",
-      "kind": "exit"
-     },
-     "pid": "51351",
-     "player": "Braden Atkinson",
-     "pos": "QB",
-     "rotowire": "Oregon State",
-     "site": "Oregon State"
     },
     {
      "d": "2026-12-20",
@@ -1236,11 +1218,11 @@
      "rows": 644
     },
     "static/data/nfl-war.json": {
-     "flags": 115,
+     "flags": 114,
      "rows": 1961
     },
     "static/data/pctl-nfl.json": {
-     "flags": 112,
+     "flags": 111,
      "rows": 1885
     },
     "static/data/personnel/nfl.json": {
@@ -1248,7 +1230,7 @@
      "rows": 64
     },
     "static/data/xaav-nfl.json": {
-     "flags": 48,
+     "flags": 49,
      "rows": 1650
     }
    },
@@ -2949,24 +2931,6 @@
      "d": "2026-12-21",
      "field": "t",
      "file": "static/data/nfl-war.json",
-     "flag": "released",
-     "head": "Cut loose by Kansas City",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-21",
-      "head": "Cut loose by Kansas City",
-      "kind": "waived"
-     },
-     "pid": "16170",
-     "player": "John FitzPatrick",
-     "pos": "TE",
-     "rotowire": "FA",
-     "site": "KC"
-    },
-    {
-     "d": "2026-12-21",
-     "field": "t",
-     "file": "static/data/nfl-war.json",
      "flag": "practice",
      "head": "Back with practice squad",
      "kind": "practice",
@@ -3681,6 +3645,24 @@
      "player": "Nick Chubb",
      "pos": "RB",
      "rotowire": "FA",
+     "site": "FA"
+    },
+    {
+     "d": "2026-12-23",
+     "field": "tm",
+     "file": "static/data/xaav-nfl.json",
+     "flag": "moved",
+     "head": "Returns to Kansas City",
+     "kind": "move",
+     "move": {
+      "d": "2026-12-23",
+      "head": "Returns to Kansas City",
+      "kind": "move"
+     },
+     "pid": "16170",
+     "player": "John FitzPatrick",
+     "pos": "TE",
+     "rotowire": "KC",
      "site": "FA"
     },
     {
@@ -5919,24 +5901,6 @@
      "d": "2026-12-21",
      "field": "tm",
      "file": "static/data/pctl-nfl.json",
-     "flag": "released",
-     "head": "Cut loose by Kansas City",
-     "kind": "waived",
-     "move": {
-      "d": "2026-12-21",
-      "head": "Cut loose by Kansas City",
-      "kind": "waived"
-     },
-     "pid": "16170",
-     "player": "John FitzPatrick",
-     "pos": "TE",
-     "rotowire": "FA",
-     "site": "KC"
-    },
-    {
-     "d": "2026-12-21",
-     "field": "tm",
-     "file": "static/data/pctl-nfl.json",
      "flag": "practice",
      "head": "Back with practice squad",
      "kind": "practice",
@@ -6799,7 +6763,7 @@
     }
    ],
    "joined": 0,
-   "players": 2435,
+   "players": 2436,
    "rows": 8403
   },
   "nhl": {

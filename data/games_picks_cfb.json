@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-24T00:27:02Z",
+ "asof": "2026-12-24T00:38:08Z",
  "recenter": {
-  "week": 1.12
+  "week": 1.11
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-23",
-  "ageH": 0.5,
+  "ageH": 0.6,
   "stale": false
  },
  "picks": [],
@@ -291,22 +291,6 @@
    "why": "no edge at -110",
    "m": 6.4,
    "tm": 50.8
-  },
-  {
-   "id": "401915245",
-   "sport": "cfb",
-   "kick": "2026-12-24T00:30:00.000Z",
-   "home": "Oregon State",
-   "away": "Stanford",
-   "mk": "total",
-   "side": "under",
-   "line": 65.5,
-   "price": -107.0,
-   "edge": 7.9,
-   "x": 8.0,
-   "why": "edge under 8 (game: non-conference)",
-   "m": 2,
-   "tm": 57.6
   },
   {
    "id": "401874415",
@@ -405,22 +389,6 @@
    "tm": 49.9
   },
   {
-   "id": "401874423",
-   "sport": "cfb",
-   "kick": "2026-12-28T19:00:00.000Z",
-   "home": "Virginia Tech",
-   "away": "Army",
-   "mk": "total",
-   "side": "over",
-   "line": 48.5,
-   "price": -121.0,
-   "edge": 1.4,
-   "x": 7.5,
-   "why": "edge under 7.5 (side: over)",
-   "m": 3.6,
-   "tm": 49.9
-  },
-  {
    "id": "401874432",
    "sport": "cfb",
    "kick": "2027-01-02T17:00:00.000Z",
@@ -445,7 +413,7 @@
    "mk": "total",
    "side": "under",
    "line": 59.5,
-   "price": -102.0,
+   "price": -126.0,
    "edge": 1.0,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -675,6 +643,38 @@
    "why": "spread market off",
    "m": 0.7,
    "tm": 59.8
+  },
+  {
+   "id": "401874423",
+   "sport": "cfb",
+   "kick": "2026-12-28T19:00:00.000Z",
+   "home": "Virginia Tech",
+   "away": "Army",
+   "mk": "spread",
+   "side": "home",
+   "line": 1.5,
+   "price": -121.0,
+   "edge": 2.1,
+   "x": null,
+   "why": "spread market off",
+   "m": 3.6,
+   "tm": 49.9
+  },
+  {
+   "id": "401874419",
+   "sport": "cfb",
+   "kick": "2026-12-26T20:30:00.000Z",
+   "home": "North Carolina",
+   "away": "Illinois",
+   "mk": "spread",
+   "side": "away",
+   "line": 6.5,
+   "price": -109.0,
+   "edge": 1.8,
+   "x": null,
+   "why": "spread market off",
+   "m": 4.7,
+   "tm": 48.8
   }
  ],
  "games": {
@@ -682,7 +682,7 @@
    "mk": "total",
    "side": "under",
    "line": 59.5,
-   "price": -102.0,
+   "price": -126.0,
    "edge": 1.0,
    "ev": null,
    "units": 0.0,
@@ -930,18 +930,6 @@
    "away": "San Diego State",
    "state": "under"
   },
-  "401915245": {
-   "mk": "total",
-   "side": "under",
-   "line": 65.5,
-   "price": -107.0,
-   "edge": 7.9,
-   "ev": null,
-   "units": 0.0,
-   "home": "Oregon State",
-   "away": "Stanford",
-   "state": "under"
-  },
   "401874424": {
    "mk": "spread",
    "side": "home",
@@ -979,16 +967,16 @@
    "state": "off"
   },
   "401874423": {
-   "mk": "total",
-   "side": "over",
-   "line": 48.5,
+   "mk": "spread",
+   "side": "home",
+   "line": 1.5,
    "price": -121.0,
-   "edge": 1.4,
+   "edge": 2.1,
    "ev": null,
    "units": 0.0,
    "home": "Virginia Tech",
    "away": "Army",
-   "state": "under"
+   "state": "off"
   },
   "401874415": {
    "mk": "total",
@@ -1067,13 +1055,13 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 36585,
+  "snapshots": 36590,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 7907,
+    "clvN": 7910,
     "clvRet": -0.0236,
-    "clvT": -15.57,
+    "clvT": -15.58,
     "clv": 0.74,
     "beat": 0.425,
     "still": 0.284
@@ -5850,7 +5838,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-24T00:27:02Z",
+ "checked": "2026-12-24T00:38:08Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
