@@ -2,6 +2,7 @@
  "about": "Rules for scripts/sanity.py (Dec 7 2026). skip: files (globs) or \"file:table.field\" globs the bot-run check never holds back (logs and files whose rows legitimately turn over). expect: what must hold in the live files while a sport is in the listed phases, `after` days past its opener: the table has `min` rows and each `vary` field takes more than one value (a W-L-T string counts as its games). data health (scripts/data_health.py sanity, every 3 hours) opens \"implausible data: <sport>\" for a broken rule or a file a bot run held back.",
  "skip": [
   "*:games",
+  "data/nba_games.json:games.*line",
   "*:*.dR",
   "*:*.wk",
   "data/futures_board_*:*.*Dk",
