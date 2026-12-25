@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-25T18:57:18Z",
+ "asof": "2026-12-25T19:19:02Z",
  "recenter": {
-  "week": 1.23
+  "week": 1.21
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-25",
-  "ageH": -5.0,
+  "ageH": -4.7,
   "stale": false
  },
  "picks": [],
@@ -323,6 +323,22 @@
    "why": "edge under 7.5 (side: over)",
    "m": 5.1,
    "tm": 54.3
+  },
+  {
+   "id": "401874430",
+   "sport": "cfb",
+   "kick": "2026-12-31T20:45:00.000Z",
+   "home": "Ole Miss",
+   "away": "USC",
+   "mk": "total",
+   "side": "under",
+   "line": 62.5,
+   "price": -137.0,
+   "edge": 2.8,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": 0.8,
+   "tm": 59.7
   },
   {
    "id": "401874321",
@@ -429,7 +445,7 @@
    "mk": "spread",
    "side": "away",
    "line": 2.5,
-   "price": -105.0,
+   "price": -107.0,
    "edge": 7.9,
    "x": null,
    "why": "spread market off",
@@ -541,7 +557,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -112.0,
+   "price": -114.0,
    "edge": 3.6,
    "x": null,
    "why": "spread market off",
@@ -595,22 +611,6 @@
    "why": "spread market off",
    "m": 4.8,
    "tm": 48.8
-  },
-  {
-   "id": "401874430",
-   "sport": "cfb",
-   "kick": "2026-12-31T20:45:00.000Z",
-   "home": "Ole Miss",
-   "away": "USC",
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -121.0,
-   "edge": 2.3,
-   "x": null,
-   "why": "spread market off",
-   "m": 0.8,
-   "tm": 59.7
   },
   {
    "id": "401874420",
@@ -711,16 +711,16 @@
    "state": "under"
   },
   "401874430": {
-   "mk": "spread",
-   "side": "home",
-   "line": -1.5,
-   "price": -121.0,
-   "edge": 2.3,
+   "mk": "total",
+   "side": "under",
+   "line": 62.5,
+   "price": -137.0,
+   "edge": 2.8,
    "ev": null,
    "units": 0.0,
    "home": "Ole Miss",
    "away": "USC",
-   "state": "off"
+   "state": "under"
   },
   "401874427": {
    "mk": "spread",
@@ -822,7 +822,7 @@
    "mk": "spread",
    "side": "away",
    "line": 2.5,
-   "price": -105.0,
+   "price": -107.0,
    "edge": 7.9,
    "ev": null,
    "units": 0.0,
@@ -918,7 +918,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -112.0,
+   "price": -114.0,
    "edge": 3.6,
    "ev": null,
    "units": 0.0,
@@ -1003,11 +1003,11 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37118,
+  "snapshots": 37127,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 8175,
+    "clvN": 8178,
     "clvRet": -0.0257,
     "clvT": -17.27,
     "clv": 0.68,
@@ -1016,9 +1016,9 @@
    },
    {
     "when": "6-24h",
-    "clvN": 928,
+    "clvN": 929,
     "clvRet": -0.0598,
-    "clvT": -25.76,
+    "clvT": -25.79,
     "clv": 0.06,
     "beat": 0.208,
     "still": 0.581
@@ -5786,7 +5786,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-25T18:57:18Z",
+ "checked": "2026-12-25T19:19:02Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
