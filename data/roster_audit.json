@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-25T01:56Z",
+ "asof": "2026-12-25T02:01Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1282,8 +1282,8 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 17,
-     "rows": 2201
+     "flags": 19,
+     "rows": 2209
     },
     "static/data/nfl-fantasy.json": {
      "flags": 17,
@@ -1360,6 +1360,24 @@
      "pos": "FS",
      "rotowire": "FA",
      "site": "BAL"
+    },
+    {
+     "d": "2026-09-29",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "No longer with Buffalo",
+     "kind": "exit",
+     "move": {
+      "d": "2026-09-29",
+      "head": "No longer with Buffalo",
+      "kind": "exit"
+     },
+     "pid": "16133",
+     "player": "Phidarian Mathis",
+     "pos": "DE",
+     "rotowire": "FA",
+     "site": "BUF"
     },
     {
      "d": "2026-11-23",
@@ -1468,6 +1486,24 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "IND"
+    },
+    {
+     "d": "2026-11-24",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "released",
+     "head": "Let go by Seattle",
+     "kind": "waived",
+     "move": {
+      "d": "2026-11-24",
+      "head": "Let go by Seattle",
+      "kind": "waived"
+     },
+     "pid": "19593",
+     "player": "Avery Smith",
+     "pos": "CB",
+     "rotowire": "FA",
+     "site": "LAC"
     },
     {
      "d": "2026-10-26",
@@ -6672,24 +6708,6 @@
      "site": "DET"
     },
     {
-     "d": "2026-12-18",
-     "field": "t",
-     "file": "static/data/nfl-fantasy.json",
-     "flag": "practice",
-     "head": "Returns to practice squad Friday",
-     "kind": "practice",
-     "move": {
-      "d": "2026-12-18",
-      "head": "Returns to practice squad Friday",
-      "kind": "practice"
-     },
-     "pid": "18838",
-     "player": "Luke Grimm",
-     "pos": "WR",
-     "rotowire": "FA",
-     "site": "LAC"
-    },
-    {
      "d": "2026-11-16",
      "field": "t",
      "file": "static/data/nfl-fantasy.json",
@@ -6724,6 +6742,24 @@
      "pos": "TE",
      "rotowire": "FA",
      "site": "IND"
+    },
+    {
+     "d": "2026-12-18",
+     "field": "t",
+     "file": "static/data/nfl-fantasy.json",
+     "flag": "practice",
+     "head": "Returns to practice squad Friday",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-18",
+      "head": "Returns to practice squad Friday",
+      "kind": "practice"
+     },
+     "pid": "18838",
+     "player": "Luke Grimm",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "LAC"
     },
     {
      "d": "2026-12-21",
@@ -6800,7 +6836,7 @@
    ],
    "joined": 0,
    "players": 2438,
-   "rows": 8405
+   "rows": 8413
   },
   "nhl": {
    "by_file": {
