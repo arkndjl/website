@@ -115,7 +115,8 @@ def index(cache=None, keys=None):
 def term(fit3, season):
     """board id -> (1Y add, 3Y add) for this season, or {} when the term is not fit"""
     g = (fit3 or {}).get('gleague')
-    if not g: return {}
+    # off since Dec 26 2026 (Noah): held t -2.33 / -2.41, under the ship bar (data/gate_bar_research.json bar.t)
+    if not g or g.get('off'): return {}
     return {bid: tuple(g[k][0] + g[k][1] * v for k in ('y1', 'y3y'))
             for (y, bid), (on, v) in index().items() if y == season and on}
 
@@ -158,7 +159,8 @@ def fit():
     print(json.dumps({'coef': out, 'heldOut': rep}, indent=1))
     if all(rep[k]['t'] <= -2 for k in rep):
         f3 = json.load(open(FIT3))
-        f3['gleague'] = dict(out, minG=MIN_GL, k=K_GL, heldOut=rep)
+        off = (f3.get('gleague') or {}).get('off')   # a refit keeps the term off until a pass at the ship bar
+        f3['gleague'] = dict(out, minG=MIN_GL, k=K_GL, heldOut=rep, **({'off': off} if off else {}))
         json.dump(f3, open(FIT3, 'w'), indent=1)
         print('written', FIT3)
     else:

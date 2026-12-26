@@ -153,7 +153,8 @@ def main(sport, show=False):
     ark = {f: {r['k']: r['a'].get(f) for r in rows if r['a'].get(f) is not None} for f in fields}
     quotes = fm.collect(sport, teams, season, lambda f, k: grp[k].get(f, ''), lambda f, g: slot_n.get(f, 1), ark)
     stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
-    out_rows, mk, src, unsummed = board(sport, rows, quotes, fields, slot_n)
+    # the market number reads fm.SERVED alone; every venue's quote is still logged for the blend fits
+    out_rows, mk, src, unsummed = board(sport, rows, {c: q for c, q in quotes.items() if c in fm.SERVED}, fields, slot_n)
     books = {f: ' / '.join(sorted({fm.CODE[c] for s in v.values() for c in s.split('+')})) for f, v in src.items() if v}
     # groups the sim prices (FBS independents have no conference title)
     n_groups = {f: len({r['g'].get(f, '') for r in rows if r['a'].get(f) is not None}) for f in fields}

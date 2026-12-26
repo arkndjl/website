@@ -135,9 +135,12 @@ function indexParts(index, b) {
 // the board's scale without its intercept, so the composite index carries its intercept's distance to the other's
 // (shift), held with the composite's own term. The composite re-orders the recruits of a class and does not move the
 // class's level: r.cqOff (centreCq) is the class's mean distance between the two indexes, taken back out.
+// Off on Noah's call, Dec 26 2026: P(drafted) t 2.20 (2.17 by school) is under the ship bar (data/gate_bar_research.json
+// bar.t); retest cfb_recruit_c247 can set COMP_247 again. The pull and the coverage line keep running.
+const COMP_247 = false;
 function indexOf(fit, r) {
   const ic = fit.indexComp;
-  if (!r.cq || !ic || !fit.index) return fit.index;
+  if (!COMP_247 || !r.cq || !ic || !fit.index) return fit.index;
   ic.shift ||= { on: ic.on.b0 - fit.index.on.b0, fv: ic.fv.b0 - fit.index.fv.b0 };
   return ic;
 }
