@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-26T20:45Z",
+ "asof": "2026-12-26T20:50Z",
  "sports": {
   "cbb": {
    "by_file": {
@@ -1282,12 +1282,12 @@
   "nfl": {
    "by_file": {
     "static/data/depth/nfl.json": {
-     "flags": 17,
-     "rows": 2209
+     "flags": 20,
+     "rows": 2213
     },
     "static/data/nfl-fantasy.json": {
      "flags": 17,
-     "rows": 643
+     "rows": 642
     },
     "static/data/nfl-war.json": {
      "flags": 114,
@@ -1380,6 +1380,24 @@
      "site": "BUF"
     },
     {
+     "d": "2026-12-21",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Reverts to practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-12-21",
+      "head": "Reverts to practice squad",
+      "kind": "practice"
+     },
+     "pid": "12216",
+     "player": "David Moore",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "CAR"
+    },
+    {
      "d": "2026-11-23",
      "field": "depth",
      "file": "static/data/depth/nfl.json",
@@ -1431,6 +1449,24 @@
      "player": "Jimmy Horn Jr.",
      "pos": "WR",
      "rotowire": "FA",
+     "site": "CLE"
+    },
+    {
+     "d": "2026-08-17",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "moved",
+     "head": "Signing with Washington",
+     "kind": "sign",
+     "move": {
+      "d": "2026-08-17",
+      "head": "Signing with Washington",
+      "kind": "sign"
+     },
+     "pid": "14572",
+     "player": "Krys Barnes",
+     "pos": "WLB",
+     "rotowire": "WAS",
      "site": "CLE"
     },
     {
@@ -1612,6 +1648,24 @@
      "pos": "CB",
      "rotowire": "FA",
      "site": "SEA"
+    },
+    {
+     "d": "2026-09-03",
+     "field": "depth",
+     "file": "static/data/depth/nfl.json",
+     "flag": "practice",
+     "head": "Gets spot on Titans' practice squad",
+     "kind": "practice",
+     "move": {
+      "d": "2026-09-03",
+      "head": "Gets spot on Titans' practice squad",
+      "kind": "practice"
+     },
+     "pid": "19602",
+     "player": "Tyren Montgomery",
+     "pos": "WR",
+     "rotowire": "FA",
+     "site": "TEN"
     },
     {
      "d": "2026-11-29",
@@ -6818,7 +6872,7 @@
    ],
    "joined": 0,
    "players": 2440,
-   "rows": 8422
+   "rows": 8425
   },
   "nhl": {
    "by_file": {
