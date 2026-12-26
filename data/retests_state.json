@@ -279,6 +279,7 @@
 "gate":"k moves by under a tenth, or the new k lowers the checkpoint error it is fit on with the season held out; a changed k reruns cbb_live_cal.py",
 "due":"2026-12-16",
 "est":0,
+"issue":1753,
 "state":"due"
 },
 {
@@ -296,6 +297,7 @@
 "gate":"ranked probability score over the five tiers, top 300 of each 2010-16 board, t <= -2 and 5 of 7 seasons on Dec 1, Feb 1 and draft week, the term inside its grid, top 25 reliability of P(60+) and P(under 30) not worse, forward 2017-20 not worse; a pass ships in fv_dist for CBB and is tried on the CFB and hockey odds (cross-sport rule)",
 "due":"2026-12-16",
 "est":0,
+"issue":1751,
 "state":"due"
 },
 {
@@ -400,6 +402,7 @@
 "gate":"a top band off by 2+ FV at t >= 2 across seasons means its map is refit on the live arithmetic, which ships if the top-300 squared error is better at t <= -2 with the season held out",
 "due":"2026-12-16",
 "est":0,
+"issue":1752,
 "state":"due"
 },
 {
@@ -562,7 +565,7 @@
 "ar":"games",
 "kind":"deferred",
 "how":"hand",
-"was":"Dec 9 2026 (audit): Understat has served a maintenance page since Nov 1 2026, so every big-five match since is rated without xG (every fit season had it on 100% of matches) and the injury term reads 0 once its line-ups are 30 days old. FotMob already stands in for player GAR; the game model's 'x' rating was never tested on FotMob xG in the big five. Not run: the FotMob big-five history is not cached here. Dec 26 2026: FotMob had stood in on Noah's call since Dec 15 (held t -2.17); taken out under the ship bar (FM_STANDIN False in soccer_games.py). The line-ups tab and backup watch still read FotMob.",
+"was":"Dec 9 2026 (audit): Understat has served a maintenance page since Nov 1 2026, so every big-five match since is rated without xG (every fit season had it on 100% of matches) and the injury term reads 0 once its line-ups are 30 days old. FotMob already stands in for player GAR; the game model's 'x' rating was never tested on FotMob xG in the big five. Not run: the FotMob big-five history is not cached here. Dec 26 2026: taken out under the ship bar and put back the same day: it is an outage fix on Noah's Dec 15 call, and without it the big five are served with no xG on weights fit with xG on every match (FM_STANDIN in soccer_games.py).",
 "trigger":"Understat still down on the due date, or the FotMob big-five xG history pulled",
 "gate":"big five 2024-26 held out: FotMob team xG in Understat's place no worse than Understat (paired t by match day < 1) and better than no xG (t <= -2)",
 "due":"2026-12-23",
@@ -588,6 +591,7 @@
 "gate":"no gate: fit and serve on the same form; report r against the Understat SV on shared seasons (was .95)",
 "due":"2026-12-24",
 "est":0,
+"issue":1857,
 "state":"due"
 },
 {
@@ -5076,7 +5080,7 @@
 "ar":"process",
 "kind":"retest",
 "how":"hand",
-"was":"Dec 26 2026 (scripts/research/gate_bar_dec26): reads of 2 to 2.5 repeated their sign on a second read 64% of the time against 57% for chance and 86% for reads of 2.5 to 3, so each of these is more likely chance than real. ARKLOG rows 354 (FPI on the CFB margin), 893 (tennis rating refit), 928 (G League term in the NBA 1Y / 3Y projections), 1199 (VORA on team-adjusted ARKPM), 1213 (NBA Trade%), 1324 (agency Deal+ and Breakout+), 1378 (CBB live season line), 1426 (NHL first-year OVR), 1622 (futures consensus), 1703 (FPI beside the CFB ranking), 1748 (FotMob for the big five), 1825 (the mock's RB room call) Taken out on Noah's call the same day: FPI in the CFB game model and ranking (354, 1703), the G League term (928), the holder's pick count in NBA Trade% (1213), agency Deal+ / Breakout+ / Agency+ (1324), the futures consensus (1622, DraftKings alone again), FotMob in the big-five game model (1748), and the 247 composite index from 893. Kept: the tennis refit (893, an owner's decision at held t -0.7 that later fits build on), the CBB live season line (1378, a data fix), NHL first-year OVR (1426, the OVR placement rule; its t compared OVR to pWAR), VORA on team-adjusted ARKPM (1199: VORA now reads the Dec 23 lineup layer, whose own test clears the bar, payroll surplus t -3.26 to -3.59) and the mock's RB room call (1825, a call on a failed test with its own retest nfl_mock_rb_room).",
+"was":"Dec 26 2026 (scripts/research/gate_bar_dec26): reads of 2 to 2.5 repeated their sign on a second read 64% of the time against 57% for chance and 86% for reads of 2.5 to 3, so each of these is more likely chance than real. ARKLOG rows 354 (FPI on the CFB margin), 893 (tennis rating refit), 928 (G League term in the NBA 1Y / 3Y projections), 1199 (VORA on team-adjusted ARKPM), 1213 (NBA Trade%), 1324 (agency Deal+ and Breakout+), 1378 (CBB live season line), 1426 (NHL first-year OVR), 1622 (futures consensus), 1703 (FPI beside the CFB ranking), 1748 (FotMob for the big five), 1825 (the mock's RB room call) Taken out on Noah's call the same day: FPI in the CFB game model and ranking (354, 1703), the G League term (928), the holder's pick count in NBA Trade% (1213), agency Deal+ / Breakout+ / Agency+ (1324), the futures consensus (1622, DraftKings alone again), and the 247 composite index from 893. Kept: the tennis refit (893, an owner's decision at held t -0.7 that later fits build on), the CBB live season line (1378, a data fix), FotMob in the big-five game model (1748, an outage fix on Noah's call, out for an hour and put back), NHL first-year OVR (1426, the OVR placement rule; its t compared OVR to pWAR), VORA on team-adjusted ARKPM (1199: VORA now reads the Dec 23 lineup layer, whose own test clears the bar, payroll surplus t -3.26 to -3.59) and the mock's RB room call (1825, a call on a failed test with its own retest nfl_mock_rb_room).",
 "pr":1861,
 "trigger":"each change's own 2026-27 outcome is in (season over, or the 2027 draft for the mock and Trade%)",
 "gate":"each item taken out comes back only through its own retest at |t| >= bar.t; the kept items are read again on 2026-27 at the bar",
