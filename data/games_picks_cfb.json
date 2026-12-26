@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-26T18:54:30Z",
+ "asof": "2026-12-26T19:35:27Z",
  "recenter": {
-  "week": 1.25
+  "week": 1.28
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-26",
-  "ageH": -5.1,
+  "ageH": -4.4,
   "stale": false
  },
  "picks": [],
@@ -301,28 +301,12 @@
    "mk": "total",
    "side": "over",
    "line": 45.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 4.2,
    "x": 7.5,
    "why": "edge under 7.5 (side: over)",
    "m": 3.6,
    "tm": 49.7
-  },
-  {
-   "id": "401874430",
-   "sport": "cfb",
-   "kick": "2026-12-31T20:45:00.000Z",
-   "home": "Ole Miss",
-   "away": "USC",
-   "mk": "total",
-   "side": "under",
-   "line": 63.5,
-   "price": -131.0,
-   "edge": 3.9,
-   "x": 8.0,
-   "why": "edge under 8 (game: non-conference)",
-   "m": 0.9,
-   "tm": 59.6
   },
   {
    "id": "401874433",
@@ -348,13 +332,29 @@
    "away": "Marshall",
    "mk": "total",
    "side": "over",
-   "line": 43.5,
-   "price": -112.0,
-   "edge": 2.1,
+   "line": 42.5,
+   "price": -121.0,
+   "edge": 3.1,
    "x": 7.5,
    "why": "edge under 7.5 (side: over)",
    "m": -5.8,
    "tm": 45.6
+  },
+  {
+   "id": "401874430",
+   "sport": "cfb",
+   "kick": "2026-12-31T20:45:00.000Z",
+   "home": "Ole Miss",
+   "away": "USC",
+   "mk": "total",
+   "side": "under",
+   "line": 62.5,
+   "price": -116.0,
+   "edge": 2.9,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": 0.9,
+   "tm": 59.6
   },
   {
    "id": "401874321",
@@ -453,22 +453,6 @@
    "tm": 55.4
   },
   {
-   "id": "401874418",
-   "sport": "cfb",
-   "kick": "2026-12-26T19:00:00.000Z",
-   "home": "Pittsburgh",
-   "away": "James Madison",
-   "mk": "spread",
-   "side": "home",
-   "line": -10.5,
-   "price": -107.0,
-   "edge": 9.4,
-   "x": null,
-   "why": "spread market off",
-   "m": -1.1,
-   "tm": 52.5
-  },
-  {
    "id": "401874395",
    "sport": "cfb",
    "kick": "2027-01-03T00:30:00.000Z",
@@ -565,6 +549,22 @@
    "tm": 48.6
   },
   {
+   "id": "401874419",
+   "sport": "cfb",
+   "kick": "2026-12-26T20:30:00.000Z",
+   "home": "North Carolina",
+   "away": "Illinois",
+   "mk": "spread",
+   "side": "away",
+   "line": 8.5,
+   "price": -119.0,
+   "edge": 3.7,
+   "x": null,
+   "why": "spread market off",
+   "m": 4.8,
+   "tm": 48.7
+  },
+  {
    "id": "401874422",
    "sport": "cfb",
    "kick": "2026-12-27T00:30:00.000Z",
@@ -605,28 +605,12 @@
    "mk": "spread",
    "side": "away",
    "line": 17.5,
-   "price": -123.0,
+   "price": -121.0,
    "edge": 3.2,
    "x": null,
    "why": "spread market off",
    "m": 14.3,
    "tm": 47.8
-  },
-  {
-   "id": "401874419",
-   "sport": "cfb",
-   "kick": "2026-12-26T20:30:00.000Z",
-   "home": "North Carolina",
-   "away": "Illinois",
-   "mk": "spread",
-   "side": "away",
-   "line": 7.5,
-   "price": -107.0,
-   "edge": 2.7,
-   "x": null,
-   "why": "spread market off",
-   "m": 4.8,
-   "tm": 48.7
   },
   {
    "id": "401874320",
@@ -674,7 +658,7 @@
    "mk": "spread",
    "side": "away",
    "line": 17.5,
-   "price": -123.0,
+   "price": -121.0,
    "edge": 3.2,
    "ev": null,
    "units": 0.0,
@@ -697,9 +681,9 @@
   "401874430": {
    "mk": "total",
    "side": "under",
-   "line": 63.5,
-   "price": -131.0,
-   "edge": 3.9,
+   "line": 62.5,
+   "price": -116.0,
+   "edge": 2.9,
    "ev": null,
    "units": 0.0,
    "home": "Ole Miss",
@@ -814,18 +798,6 @@
    "away": "Iowa State",
    "state": "off"
   },
-  "401874418": {
-   "mk": "spread",
-   "side": "home",
-   "line": -10.5,
-   "price": -107.0,
-   "edge": 9.4,
-   "ev": null,
-   "units": 0.0,
-   "home": "Pittsburgh",
-   "away": "James Madison",
-   "state": "off"
-  },
   "401874425": {
    "mk": "spread",
    "side": "home",
@@ -841,9 +813,9 @@
   "401874419": {
    "mk": "spread",
    "side": "away",
-   "line": 7.5,
-   "price": -107.0,
-   "edge": 2.7,
+   "line": 8.5,
+   "price": -119.0,
+   "edge": 3.7,
    "ev": null,
    "units": 0.0,
    "home": "North Carolina",
@@ -902,7 +874,7 @@
    "mk": "total",
    "side": "over",
    "line": 45.5,
-   "price": -121.0,
+   "price": -116.0,
    "edge": 4.2,
    "ev": null,
    "units": 0.0,
@@ -913,9 +885,9 @@
   "401874420": {
    "mk": "total",
    "side": "over",
-   "line": 43.5,
-   "price": -112.0,
-   "edge": 2.1,
+   "line": 42.5,
+   "price": -121.0,
+   "edge": 3.1,
    "ev": null,
    "units": 0.0,
    "home": "Central Michigan",
@@ -975,16 +947,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37435,
+  "snapshots": 37447,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 8286,
+    "clvN": 8291,
     "clvRet": -0.0295,
-    "clvT": -19.57,
+    "clvT": -19.58,
     "clv": 0.6,
     "beat": 0.414,
-    "still": 0.288
+    "still": 0.289
    },
    {
     "when": "6-24h",
@@ -5758,7 +5730,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-26T18:54:30Z",
+ "checked": "2026-12-26T19:35:27Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
