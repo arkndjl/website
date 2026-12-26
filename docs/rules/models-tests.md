@@ -5,6 +5,14 @@
 - A model, metric or input change ships only if it passes an out-of-sample test (held-out seasons or classes,
   walk-forward folds, point in time). Ship what passes; record what fails, with its numbers, and don't redo it
   without a new reason.
+- The bar (Noah, Dec 26 2026): the held read passes at |t| >= `bar.t` in `data/gate_bar_research.json` (2.45 on Dec 26,
+  90% 2.28 to 2.76), not 2. It is the read past which an idea is more likely real than chance on the site's own
+  record: of 872 ideas read twice, reads of 2 to 2.5 repeated their sign 64% of the time, the same as 1.5 to 2 and
+  near the 57% of chance, and reads of 2.5 to 3 repeated 86% (`scripts/research/gate_bar_dec26/`, `prereg.md` first).
+  It replaces Holm and Bonferroni inside a family, since it is fit on every idea tried. Other parts of a gate (team
+  guards, tune sign, most seasons, top 50) stay. A registered retest runs as registered and ships only if it also
+  clears the bar. process-refresh.yml refits it every 28 days (`pairs.py --stale`); a gate written as "t >= 2" or
+  "t <= -2" reads as the bar.
 - Pre-register the test (what counts as a pass) before running it. Report results as they came out, including when
   ours does not win.
 - A term that has shipped is not asked to pass the ship gate again at every refit, since a gain near the line would switch it
