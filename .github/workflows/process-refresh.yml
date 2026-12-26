@@ -35,6 +35,10 @@ jobs:
         run: |
           python3 scripts/ovr.py        # OVR boards (data/ovr/*.json) from the boards just rebuilt
           python3 scripts/agencies.py   # agency board: client FV / x/y/zNIL from the boards just rebuilt
+          # the ship bar (Noah, Dec 26 2026): refit on the tests read twice, once every 28 days
+          if python3 -c "import json,datetime as d;a=json.load(open('data/gate_bar_research.json'))['bar']['asof'];exit(0 if (d.date.today()-d.date.fromisoformat(a)).days>=28 else 1)"; then
+            (python3 scripts/research/gate_bar_dec26/collect.py && python3 -m venv /tmp/gb && /tmp/gb/bin/pip install -q numpy && /tmp/gb/bin/python scripts/research/gate_bar_dec26/fit.py 300 && /tmp/gb/bin/python scripts/research/gate_bar_dec26/pairs.py 1000) || echo "gate bar skipped"
+          fi
           python3 scripts/library_glossary.py
           python3 scripts/retests.py --state   # ARKLOG > retests: tests added to the registry since the last retests run
           # ARKLOG first: the Process overview prints its tallies. A failed fetch rebuilds from the cache.
@@ -74,7 +78,7 @@ jobs:
           fi
       - name: Commit if anything changed
         run: |
-          git add data/ovr data/ovr.json static/data/ovr static/data/charts data/agencies_board.json data/agency_pros.json static/data/agencies.json research/library.json data/library.json data/arkmetrics.json content/arkboard-process.md data/philosophy.json data/milestones.json data/glossary_gfx.json static/data/arklog.json data/arklog.json scripts/data/arklog_prs.json.gz data/retests_state.json scripts/data/snaps data/snapshots.json data/repl_levels.json scripts/data/nhl_ctx.json.gz data/outfits_fit.json data/outfits_tags.json data/catalogue_colors.json static/resume data/resume/state.json
+          git add data/ovr data/ovr.json static/data/ovr static/data/charts data/agencies_board.json data/agency_pros.json static/data/agencies.json research/library.json data/library.json data/gate_bar_research.json scripts/research/gate_bar_dec26/record.json data/arkmetrics.json content/arkboard-process.md data/philosophy.json data/milestones.json data/glossary_gfx.json static/data/arklog.json data/arklog.json scripts/data/arklog_prs.json.gz data/retests_state.json scripts/data/snaps data/snapshots.json data/repl_levels.json scripts/data/nhl_ctx.json.gz data/outfits_fit.json data/outfits_tags.json data/catalogue_colors.json static/resume data/resume/state.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git config user.name "arkboard-bot"; git config user.email "actions@users.noreply.github.com"
           python3 scripts/check_build.py || exit 1   # the build gate: strict JSON, file sizes

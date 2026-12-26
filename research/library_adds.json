@@ -427,6 +427,32 @@
      "CS2"
     ]
    }
+  },
+  {
+   "section": "data",
+   "after": "Ship gate, placebo-calibrated",
+   "entry": {
+    "term": "Ship bar",
+    "short": "The t a held-out test has to reach to ship, worked out from the tests the site has read twice.",
+    "body": [
+     "Of the {@data/gate_bar_research.json:bar.n|n} ideas whose results files hold a tune read and a held read, a read under 1 had the other read go the same way {@data/gate_bar_research.json:pairs.pairs.table.0-1.repeat|pct}% of the time, which is chance.",
+     "Reads of 1.5 to 2 repeated {@data/gate_bar_research.json:pairs.pairs.table.1_5-2.repeat|pct}% of the time and reads of 2 to 2.5 {@data/gate_bar_research.json:pairs.pairs.table.2-2_5.repeat|pct}%, so the old line at 2 split a band that behaves the same on both sides, while reads of 2.5 to 3 repeated {@data/gate_bar_research.json:pairs.pairs.table.2_5-3.repeat|pct}% of the time.",
+     "The bar is where a read stops being more likely chance than real, {@data/gate_bar_research.json:bar.t|f2} today (90% of resamples by results file between {@data/gate_bar_research.json:bar.ci90.0|f2} and {@data/gate_bar_research.json:bar.ci90.2|f2}), and it is refit every 28 days as the record grows.",
+     "Central matching on all {@data/gate_bar_research.json:central.arms.n|n} t's in the results files puts a chance t at an sd of {@data/gate_bar_research.json:central.arms.emp.s0|f2} rather than 1, and the same break even at {@data/gate_bar_research.json:central.arms.emp.lfdr50_right.bar|f2}.",
+     "Since it is fit on every idea tried, it already counts how many are tried, so it takes the place of Holm inside a family."
+    ],
+    "where": "Process",
+    "sports": [
+     "CFB",
+     "NFL",
+     "CBB",
+     "NBA",
+     "NHL",
+     "Soccer",
+     "Tennis",
+     "CS2"
+    ]
+   }
   }
  ],
  "append": [

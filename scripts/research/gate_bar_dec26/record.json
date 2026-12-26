@@ -1,0 +1,2282 @@
+[
+{
+"m": "mae",
+"a": 12.59,
+"b": 12.49,
+"t": -2.3,
+"z": 2.3,
+"s": "Totals add an FCS-side term, which takes MAE from 12.59 to 12.49 (t -2.3)",
+"pr": 168,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 13.551,
+"b": 13.508,
+"t": -6.1,
+"z": 6.1,
+"s": "Total MAE held out 13.551 to 13.508 (t -6.1).",
+"pr": 261,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.45,
+"b": 0.4464,
+"t": -2.1,
+"z": 2.1,
+"s": "Live model (season-swap CV, 2025-26 dump): log loss .4500 -> .4464 (t -2.1), MAE 12.50 -> 12.44 (t -1.9)",
+"pr": 277,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 12.5,
+"b": 12.44,
+"t": -1.9,
+"z": 1.9,
+"s": "Live model (season-swap CV, 2025-26 dump): log loss .4500 -> .4464 (t -2.1), MAE 12.50 -> 12.44 (t -1.9)",
+"pr": 277,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 13.757,
+"b": 13.744,
+"t": -3.4,
+"z": 3.4,
+"s": "**College basketball totals.** The same carry at .75: totals MAE 13.757 \u2192 13.744 on 2016-20, and 13.507 \u2192 13.492 on 2021-26 (t -3.4 / -3.9). `tpri` failed tuning",
+"pr": 334,
+"src": "pr"
+},
+{
+"m": "error",
+"a": 2.72,
+"b": 2.14,
+"t": -7.5,
+"z": 7.5,
+"s": "- Player level: returner BPM error 2.72 -> 2.14 (t -7.5) on 2016-20 and 2.61 -> 2.25 (t -5.1) on 2021-26",
+"pr": 348,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 12.91,
+"b": 12.72,
+"t": -3.0,
+"z": 3.0,
+"s": "- MAE 12.91 to 12.72 (t -3.0 tune, -2.2 held).",
+"pr": 352,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 12.27,
+"b": 12.15,
+"t": -2.2,
+"z": 2.2,
+"s": "On the shipped model, MAE 12.27 \u2192 12.15 over 2024-26 (t -2.2): 2024 t -1.6, 2025-26 t -1.6",
+"pr": 354,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 13.27,
+"b": 12.72,
+"t": -1.4,
+"z": 1.4,
+"s": "Walk-forward scoring 2019-25 (n 226): bowl MAE 13.27 -> 12.72 (t -1.4), log loss -0.054 (t -1.4)",
+"pr": 358,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.96383,
+"b": 0.96268,
+"t": 3.9,
+"z": 3.9,
+"s": "Held 2023-26 log loss .96383 -> .96268 (t 3.9, 4/4 held seasons, 8/10 tune folds)",
+"pr": 380,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.23,
+"b": 0.38,
+"t": 4.95,
+"z": 4.95,
+"s": "- R\u00b2 .23 \u2192 .38, paired t 4.95, better in 15 of 17 seasons.",
+"pr": 390,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.609,
+"b": 0.673,
+"t": 6.3,
+"z": 6.3,
+"s": "LOSO team-GD R\u00b2 goes from .609 to .673 (paired t 6.3, 11 of 11 seasons, 2022+ better)",
+"pr": 392,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 95.09,
+"b": 93.61,
+"t": 2.9,
+"z": 2.9,
+"s": "- Strict class-out test (factors refit without the graded class), production draft columns: MSE 95.09 -> 93.61, t 2.9, 10/12 classes",
+"pr": 397,
+"src": "pr"
+},
+{
+"m": "r",
+"a": 0.428,
+"b": 0.461,
+"t": 2.5,
+"z": 2.5,
+"s": "- The WAR fit wins the WAR target (pooled r .428 -> .461, t 2.5, 7/10 classes), but only by lifting QBs about 2.6x",
+"pr": 403,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.92,
+"b": 0.5,
+"t": -8.5,
+"z": 8.5,
+"s": "- **Stage B:** the No Ceilings midseason board on top of A. Leave-one-draft-out 2022-26: ranked log loss .92 to .50, t -8.5, 5/5 drafts, well calibrated.",
+"pr": 408,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 14.32,
+"b": 14.24,
+"t": 0.03,
+"z": 0.03,
+"s": "Leave-one-board-out results on the stage score: MSE 14.32 \u2192 14.24, top-300 104.26 \u2192 104.25 (t 0.03). fv_dist CBB was refit: RPS .07913 \u2192 .07915, scorecard slope .966 \u2192 .961",
+"pr": 460,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 90.37,
+"b": 90.18,
+"t": 1.67,
+"z": 1.67,
+"s": "Leave-one-class-out MSE 90.37 \u2192 90.18 (8/12 classes, t 1.67)",
+"pr": 460,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 11.16,
+"b": 11.06,
+"t": 3.2,
+"z": 3.2,
+"s": "MSE 11.16 -> 11.06 vs the Oct 25 set (t 3.2, 9/12)",
+"pr": 569,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 83.66,
+"b": 82.09,
+"t": 2.49,
+"z": 2.49,
+"s": "- k1 MSE 83.66 -> 82.09 (t 2.49, 9/12), k2 70.72 -> 65.30 (t 3.75, 10/12), k4 33.10 -> 30.19 (t 4.62, 10/12)",
+"pr": 618,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 9.897,
+"b": 9.891,
+"t": -1.54,
+"z": 1.54,
+"s": "Walk 2015-21 MAE 9.897 -> 9.891 (t -1.54)",
+"pr": 630,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 82.09,
+"b": 79.67,
+"t": 5.62,
+"z": 5.62,
+"s": "- `nhgrow` (NHLe growth since the draft year) now at stage 1: class-out MSE 82.09 -> 79.67, t 5.62, 11/12",
+"pr": 641,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 7.759,
+"b": 7.684,
+"t": -2.53,
+"z": 2.53,
+"s": "points MAE went from 7.759 to 7.684 (t -2.53).",
+"pr": 712,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.5623,
+"b": 0.5542,
+"t": -10.9,
+"z": 10.9,
+"s": "Held-out log loss goes from .5623 to .5542 (t -10.9)",
+"pr": 721,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 2.018,
+"b": 2.017,
+"t": -0.5,
+"z": 0.5,
+"s": "| prior on/off next to BPM for next-season BPM | MAE 2.018 -> 2.017 | t -0.5 | fail |",
+"pr": 722,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.1195,
+"b": 0.1248,
+"t": -10.9,
+"z": 10.9,
+"s": "Held-out R\u00b2 on later maps' round share went from .1195 to .1248 (t -10.9).",
+"pr": 724,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.5542,
+"b": 0.5533,
+"t": -11.2,
+"z": 11.2,
+"s": "Log loss went from .5542 to .5533 (t -11.2 vs no player term), and top-50 from .6369 to .6357.",
+"pr": 724,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.1248,
+"b": 0.1307,
+"t": -8.1,
+"z": 8.1,
+"s": "Held-out R\u00b2 went from .1248 to .1307 (t -8.1).",
+"pr": 725,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 212.0,
+"b": 130.0,
+"t": -9.9,
+"z": 9.9,
+"s": "- Results on 681 players: list MSE 212 -> 130 (t -9.9, better in 5/5 class folds), rank corr .12 -> .51, stars graded under 40: 19 -> 7 of 33.",
+"pr": 733,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 72.5,
+"b": 50.3,
+"t": -12.2,
+"z": 12.2,
+"s": "- Season MSE 72.5 -> 50.3 (t -12.2, 8/8 classes)",
+"pr": 733,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 461.0,
+"b": 310.0,
+"t": -15.2,
+"z": 15.2,
+"s": "List MSE 461 -> 310 (t -15.2).",
+"pr": 733,
+"src": "pr"
+},
+{
+"m": "rmse",
+"a": 2.558,
+"b": 2.462,
+"t": 18.3,
+"z": 18.3,
+"s": "Returner forward RMSE 2.558\u21922.462 (t 18.3)",
+"pr": 734,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 150.9,
+"b": 143.8,
+"t": -5.7,
+"z": 5.7,
+"s": "The all-time CBB list now uses the shipped stage plus this map (MSE 150.9 -> 143.8 against the refit stage, t -5.7, 5/5)",
+"pr": 735,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.68121,
+"b": 0.67372,
+"t": -6.7,
+"z": 6.7,
+"s": "- Soccer big five: scoring level factor on cards/tables and a draw-matched goal draw in league sims (held over 2.5 log loss .68121 -> .67372, t -6.7",
+"pr": 810,
+"src": "pr"
+},
+{
+"m": "rmse",
+"a": 1.344,
+"b": 1.125,
+"t": -7.8,
+"z": 7.8,
+"s": "- NBA 1Y / 3Y XPM project XPM given he plays (3Y held RMSE 1.344 -> 1.125, t -7.8",
+"pr": 810,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 16.2312,
+"b": 16.2247,
+"t": -0.95,
+"z": 0.95,
+"s": "Primary (realized FV from season WAR, class-out 2010-19): MSE 16.2312 -> 16.2247, t -0.95, 6/10: fails the t <= -2 gate",
+"pr": 851,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 0.2485,
+"b": 0.2438,
+"t": -4.85,
+"z": 4.85,
+"s": "Next-season MSE .2485 to .2438, paired t -4.85, 9 of 9 seasons, calibration slope 1.00.",
+"pr": 861,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 2.076,
+"b": 2.011,
+"t": 21.7,
+"z": 21.7,
+"s": "| log loss base -> +distance, home state | 2.076 -> 2.011 (t 21.7, 9/9 classes) | 1.945 -> 1.932 (t 3.8, 11/12) |",
+"pr": 880,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.608,
+"b": 0.577,
+"t": -8.5,
+"z": 8.5,
+"s": "| NFL questionable: fitted P(plays) from snap share, club's questionable history, position, practice, last week's listing | log loss .608 to .577, t -8.5, every season 2021-25 | `scripts/nfl_q.py`, `nfl_games.py` injury term (history walked",
+"pr": 891,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.685,
+"b": 0.658,
+"t": -8.9,
+"z": 8.9,
+"s": "| NBA play chance: fitted P(plays) for rotation players in reported games, with the day-before report | questionable log loss .685 to .658, t -8.9",
+"pr": 891,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 10.725,
+"b": 10.706,
+"t": -2.1,
+"z": 2.1,
+"s": "game MAE 10.725 to 10.706, t -2.1, every season | `scripts/nba_play.py`, `nba_games.py` lineup term, `nba_games_build.py` |",
+"pr": 891,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 12.5,
+"b": 12.44,
+"t": -2.5,
+"z": 2.5,
+"s": "| CFB market disagreement term (k .2, weight .85) | lined games 2021-26 MAE 12.50 to 12.44, t -2.5 (Holm over 5)",
+"pr": 891,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.85898,
+"b": 0.85676,
+"t": -3.09,
+"z": 3.09,
+"s": "Held 2016 to Jul 2026 (n 9,734): 1X2 log loss .85898 -> .85676, t -3.09 by match day (tune t -2.67).",
+"pr": 892,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.58336,
+"b": 0.58302,
+"t": -2.2,
+"z": 2.2,
+"s": "Tune log loss .58336 -> .58302 (t -2.2)",
+"pr": 893,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.236,
+"b": 0.129,
+"t": 3.66,
+"z": 3.66,
+"s": "Log loss went from .236 to .129 (leave-one-out), t 3.66, which passes.",
+"pr": 905,
+"src": "pr"
+},
+{
+"m": "deviance",
+"a": 0.9099,
+"b": 0.863,
+"t": -2.46,
+"z": 2.46,
+"s": "- Ladder deviance .9099 -> .8630, t -2.46 (p .016), better in 10 of 12 classes",
+"pr": 908,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.251,
+"b": 0.137,
+"t": 3.84,
+"z": 3.84,
+"s": "- Backtest re-run with the stricter parser: 2 of 81 moved, log loss .251 to .137, t 3.84, still passes",
+"pr": 913,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 2.011,
+"b": 1.962,
+"t": 20.4,
+"z": 20.4,
+"s": "Walk-forward log loss 2.011 to 1.962 (t 20.4, 8/9 classes), top-1 29.2% to 30.4%",
+"pr": 923,
+"src": "pr"
+},
+{
+"m": "rmse",
+"a": 1.733,
+"b": 1.682,
+"t": -2.33,
+"z": 2.33,
+"s": "Held out on the live H4 form: 1Y RMSE 1.733 -> 1.682 (t -2.33, 11/14 seasons), 3Y 1.524 -> 1.440 (t -2.41, 10/12)",
+"pr": 928,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.3345,
+"b": 0.3338,
+"t": -0.7,
+"z": 0.7,
+"s": "- NBA% log loss .3345 \u2192 .3338 (t -0.7, better in 10 of 17 seasons)",
+"pr": 966,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 0.881,
+"b": 0.88,
+"t": -1.8,
+"z": 1.8,
+"s": "- xVORX MSE .881 \u2192 .880 (t -1.8, 11 of 15)",
+"pr": 966,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 0.7205,
+"b": 0.6976,
+"t": -3.2,
+"z": 3.2,
+"s": "On the snapshot rows, scored leave one season out with lambda nested from {3, 30, 100, 300}: MSE .7205 -> .6976, t -3.20, 11/13 seasons, passes Holm over 4",
+"pr": 988,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 71.7,
+"b": 44.5,
+"t": 18.7,
+"z": 18.7,
+"s": "- MSE 71.7 \u2192 44.5, wins 9/9 classes, per-class t 18.7",
+"pr": 1063,
+"src": "pr"
+},
+{
+"m": "rmse",
+"a": 2.81,
+"b": 2.78,
+"t": -4.4,
+"z": 4.4,
+"s": "- Leave one season out 2012-23, 6,165 player seasons, against the old column on the column's own target: RMSE 2.81 -> 2.78 at season end, t -4.4 to -6.0 at every season share, 11-12 of 12 seasons. 1Y is unchanged.",
+"pr": 1090,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 10.01,
+"b": 10.07,
+"t": 2.6,
+"z": -2.6,
+"s": "- Game model injury term with this value in place of WAR a game: held out 2021-25 MAE 10.010 \u2192 10.070 (t 2.6, 0/5)",
+"pr": 1101,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.926,
+"b": 0.938,
+"t": 2.33,
+"z": 2.33,
+"s": "- `scripts/nba_vorx_research.py` \u2192 `data/nba_vorx_research.json`: team W% same season R\u00b2 .926 \u2192 .938 (t 2.33, better in 10 of 13 seasons)",
+"pr": 1199,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 2.597,
+"b": 2.589,
+"t": -1.6,
+"z": 1.6,
+"s": "- xAAV: shipped form M3, MAE 2.597 \u2192 2.589, t -1.6, 11/16 seasons",
+"pr": 1201,
+"src": "pr"
+},
+{
+"m": "r2",
+"a": 0.384,
+"b": 0.387,
+"t": 2.88,
+"z": 2.88,
+"s": "- NHL pWAR/HPM: flurry/score/venue adjusted xG inputs (team R2 .384 \u2192 .387, t 2.88",
+"pr": 1202,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 2.477,
+"b": 2.422,
+"t": 1.76,
+"z": 1.76,
+"s": "- Season-sim seed log loss: 2.477 -> 2.422 (t 1.76)",
+"pr": 1207,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 1.01,
+"b": 0.05,
+"t": -3.9,
+"z": 3.9,
+"s": "- **Reported returns** (`scripts/return_news.py`, Google News in the decision window, 3 cycles each): CFB 0/18 declared (model 46%), log loss 1.01 -> .05, t -3.9, 3/3",
+"pr": 1216,
+"src": "pr"
+},
+{
+"m": "r2",
+"a": 0.643,
+"b": 0.732,
+"t": 15.7,
+"z": 15.7,
+"s": "| pXPM vs BPM, next-season team R2 (walk-forward) | .643 -> .732 (14/14, t 15.7), player r .680 -> .770 |",
+"pr": 1219,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.7325,
+"b": 0.7457,
+"t": 7.9,
+"z": 7.9,
+"s": "Walk-forward 14 pairs: team R\u00b2 .7325 \u2192 .7457 (t 7.9, 13/14), vs BPM .643 (t 15.4, 14/14), player r .780, RMSE 2.32",
+"pr": 1227,
+"src": "pr"
+},
+{
+"m": "rmse",
+"a": 30.17,
+"b": 29.19,
+"t": 22.0,
+"z": 22.0,
+"s": "- Next (next-season value): pXPM board form in the roster row (RMSE 30.17 to 29.19, t 22, 11/11) and in the in-season grid (t 13 to 26)",
+"pr": 1235,
+"src": "pr"
+},
+{
+"m": "brier",
+"a": 0.2077,
+"b": 0.205,
+"t": 5.1,
+"z": 5.1,
+"s": "- Next up odds: pXPM gap added (Brier .2077 to .2050, t 5.1, 16/16).",
+"pr": 1235,
+"src": "pr"
+},
+{
+"m": "auc",
+"a": 0.71,
+"b": 0.725,
+"t": 6.5,
+"z": 6.5,
+"s": "- Transfer% (AUC .710 to .725, t 6.5) and landing spot (top 10 15.1% to 16.4%, t 6.0) on pXPM.",
+"pr": 1235,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.7718,
+"b": 0.7768,
+"t": 7.8,
+"z": 7.8,
+"s": "- xBPM to xXPM (passed: whole-roster team R\u00b2 .7718 to .7768, t 7.8, 14/14)",
+"pr": 1235,
+"src": "pr"
+},
+{
+"m": "r2",
+"a": 0.7647,
+"b": 0.7674,
+"t": 3.66,
+"z": 3.66,
+"s": "| roster prior, next-season team R2 | .7647 -> .7674 (t 3.66, 13/14) | pass |",
+"pr": 1239,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 9.2618,
+"b": 9.2637,
+"t": 2.5,
+"z": -2.5,
+"s": "| game walk, margin MAE at shipped settings | tune 9.2618 -> 9.2637, held out 9.5892 -> 9.5903 (t 2.5, worse 11/11 seasons) | fail |",
+"pr": 1239,
+"src": "pr"
+},
+{
+"m": "r2",
+"a": 0.568,
+"b": 0.569,
+"t": 0.7,
+"z": 0.7,
+"s": "- Blended in while Understat is up: fails (next-season team R2 .568 to .569, t .7)",
+"pr": 1254,
+"src": "pr"
+},
+{
+"m": "rmse",
+"a": 1.301,
+"b": 1.185,
+"t": 13.0,
+"z": 13.0,
+"s": "- **NBA** depth / backup grade on the board's pXPM (next-season XPM RMSE 1.301 -> 1.185, t 13, 15/15), xGap refit on it",
+"pr": 1269,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 1.166,
+"b": 0.907,
+"t": -9.4,
+"z": 9.4,
+"s": "award odds games left blend this season with last (MSE 1.166 -> .907, t -9.4, 10/10)",
+"pr": 1269,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 1.811,
+"b": 1.471,
+"t": 10.7,
+"z": 10.7,
+"s": "- **NHL** award odds games left at Marcel WAR a minute, not pWAR (MSE 1.811 -> 1.471, t 10.7, 15/15)",
+"pr": 1269,
+"src": "pr"
+},
+{
+"m": "auc",
+"a": 0.704,
+"b": 0.725,
+"t": 6.4,
+"z": 6.4,
+"s": "- **CBB** Transfer%, landing and team builder serve the pXPM form they were fit on (AUC .704 -> .725, t 6.4",
+"pr": 1269,
+"src": "pr"
+},
+{
+"m": "rmse",
+"a": 2.57,
+"b": 2.443,
+"t": 30.0,
+"z": 30.0,
+"s": "builder RMSE 2.570 -> 2.443, t 30, 11/11)",
+"pr": 1269,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.643,
+"b": 0.732,
+"t": 2.1,
+"z": 2.1,
+"s": "- From here on a description's own `ARKLOG: shipped \u00b7 R\u00b2 .643 to .732 \u00b7 t = 2.1` line is taken as written (CLAUDE.md).",
+"pr": 1286,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.645,
+"b": 0.567,
+"t": 16.2,
+"z": 16.2,
+"s": "Height, weight and ESPN grade, fit within the listed position's family, cut held-out log loss from .645 to .567 against the listed position alone (t = 16.2, 11 of 11 classes",
+"pr": 1364,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.99,
+"b": 0.887,
+"t": 9.2,
+"z": 9.2,
+"s": "Height, weight and rank cut log loss from .990 to .887 (t = 9.2, 17 of 17",
+"pr": 1364,
+"src": "pr"
+},
+{
+"m": "rmse",
+"a": 1.044,
+"b": 1.052,
+"t": -2.05,
+"z": -2.05,
+"s": "ARKLOG: failed \u00b7 RMSE 1.044 to 1.052 \u00b7 t = -2.05",
+"pr": 1374,
+"src": "pr"
+},
+{
+"m": "rmse",
+"a": 0.301,
+"b": 0.242,
+"t": -2.06,
+"z": 2.06,
+"s": "ARKLOG: shipped \u00b7 grade RMSE .301 to .242 \u00b7 t = -2.06",
+"pr": 1378,
+"src": "pr"
+},
+{
+"m": "deviance",
+"a": 0.4233,
+"b": 0.4232,
+"t": -0.33,
+"z": 0.33,
+"s": "ARKLOG: failed \u00b7 realized FV deviance .4233 to .4232 \u00b7 t = -0.33",
+"pr": 1379,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 0.0926,
+"b": 0.0827,
+"t": -3.21,
+"z": 3.21,
+"s": "ARKLOG: part shipped \u00b7 NBA next-season win% MAE .0926 to .0827 \u00b7 t = -3.21",
+"pr": 1383,
+"src": "pr"
+},
+{
+"m": "right calls",
+"a": 0.628,
+"b": 0.682,
+"t": 6.06,
+"z": 6.06,
+"s": "ARKLOG: part shipped \u00b7 right calls .628 to .682 \u00b7 t = 6.06",
+"pr": 1384,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.579,
+"b": 0.613,
+"t": 5.18,
+"z": 5.18,
+"s": "ARKLOG: shipped \u00b7 CBB R\u00b2 .579 to .613 two seasons out \u00b7 t = 5.18",
+"pr": 1385,
+"src": "pr"
+},
+{
+"m": "rmse",
+"a": 3.282,
+"b": 3.266,
+"t": 5.8,
+"z": 5.8,
+"s": "ARKLOG: shipped \u00b7 CBB team wins RMSE 3.282 to 3.266 \u00b7 t = 5.8",
+"pr": 1386,
+"src": "pr"
+},
+{
+"m": "error",
+"a": 0.00498,
+"b": 0.00429,
+"t": -13.9,
+"z": 13.9,
+"s": "ARKLOG: shipped \u00b7 error .00498 to .00429 \u00b7 t = -13.9",
+"pr": 1395,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 87.31,
+"b": 87.96,
+"t": -1.98,
+"z": -1.98,
+"s": "All three failed: draft class-out MSE went from 87.31 to 87.96 (t = -1.98), 87.68 (t = -1.24) and 87.60 (t = -2.41), and top-64 error was worse for all three",
+"pr": 1397,
+"src": "pr"
+},
+{
+"m": "right calls",
+"a": 0.555,
+"b": 0.591,
+"t": 3.18,
+"z": 3.18,
+"s": "ARKLOG: shipped \u00b7 right calls .555 to .591 (NFL) \u00b7 t = 3.18",
+"pr": 1398,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.579,
+"b": 0.699,
+"t": 5.17,
+"z": 5.17,
+"s": "ARKLOG: shipped \u00b7 team R\u00b2 .579 to .699 \u00b7 t = 5.17",
+"pr": 1400,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.517,
+"b": 0.522,
+"t": 0.92,
+"z": 0.92,
+"s": "NBA R\u00b2 was .699 both ways (t = .25), because NBA OVR is a straight line in pXPM. NHL R\u00b2 went from .517 to .522 (t = .92, 6 of 13 seasons)",
+"pr": 1402,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.494,
+"b": 0.5,
+"t": 3.67,
+"z": 3.67,
+"s": "Together they lower the NBA's next-season error at t = -2.08 (12 of 17 seasons) and raise team R\u00b2 from .494 to .500 (t = 3.67)",
+"pr": 1403,
+"src": "pr"
+},
+{
+"m": "r",
+"a": 0.689,
+"b": 0.795,
+"t": 34.53,
+"z": 34.53,
+"s": "NBA r went from .689 to .795 (t = 34.53) and NHL from .518 to .550 (t = 10.92), and team R\u00b2 was no worse (NBA t = 1.16, NHL t = 0.89)",
+"pr": 1404,
+"src": "pr"
+},
+{
+"m": "r",
+"a": 0.395,
+"b": 0.324,
+"t": -5.65,
+"z": -5.65,
+"s": "ARKLOG: failed \u00b7 next-season value r .395 to .324 \u00b7 t = -5.65",
+"pr": 1406,
+"src": "pr"
+},
+{
+"m": "r",
+"a": 0.792,
+"b": 0.798,
+"t": 13.11,
+"z": 13.11,
+"s": "games share and age by position in the NBA. The four NBA inputs together moved value r from .792 to .798 (t = 13.11) and team R\u00b2 from .501 to .506 (t = 2.41)",
+"pr": 1410,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.501,
+"b": 0.506,
+"t": 2.41,
+"z": 2.41,
+"s": "games share and age by position in the NBA. The four NBA inputs together moved value r from .792 to .798 (t = 13.11) and team R\u00b2 from .501 to .506 (t = 2.41)",
+"pr": 1410,
+"src": "pr"
+},
+{
+"m": "r",
+"a": 0.802,
+"b": 0.792,
+"t": -8.8,
+"z": -8.8,
+"s": "The steeper line with the bend costs some of the fit to next season's value, NBA r .802 to .792 (t = -8.8), while team R\u00b2 goes up (t = 2.88)",
+"pr": 1415,
+"src": "pr"
+},
+{
+"m": "r",
+"a": 0.792,
+"b": 0.794,
+"t": 14.0,
+"z": 14.0,
+"s": "Next-season value r went from .792 to .794 in the NBA (t = 14.0) and from .557 to .558 in the NHL (t = 3.1), and team R\u00b2 was flat (t = -1.41 and .35)",
+"pr": 1417,
+"src": "pr"
+},
+{
+"m": "r",
+"a": 0.26,
+"b": 0.29,
+"t": 2.07,
+"z": 2.07,
+"s": "Held out on first-year NHL skaters, under 300 career minutes before the season (`firstyear.py`): OVR ranked defencemen better than pWAR, with next-season value r .260 to .290 (t 2.07), and tied for forwards (r .445 to .448, rate t -1.86)",
+"pr": 1426,
+"src": "pr"
+},
+{
+"m": "r",
+"a": 0.445,
+"b": 0.448,
+"t": -1.86,
+"z": 1.86,
+"s": "Held out on first-year NHL skaters, under 300 career minutes before the season (`firstyear.py`): OVR ranked defencemen better than pWAR, with next-season value r .260 to .290 (t 2.07), and tied for forwards (r .445 to .448, rate t -1.86)",
+"pr": 1426,
+"src": "pr"
+},
+{
+"m": "r",
+"a": 0.448,
+"b": 0.455,
+"t": 2.45,
+"z": 2.45,
+"s": "Draft-year FV added on top of OVR passed for forwards, value r .448 to .455 (t 2.45), and failed for defence",
+"pr": 1426,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.6991,
+"b": 0.7022,
+"t": 1.17,
+"z": 1.17,
+"s": "NBA R\u00b2 went .6991 to .7022 (t 1.17) and NHL .5172 to .5233 (t 1.18)",
+"pr": 1430,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 0.0827,
+"b": 0.081,
+"t": -1.27,
+"z": 1.27,
+"s": "Payroll surplus priced on OVR value, set against the surplus on the board, fell short in both leagues: NBA MAE .0827 to .0810 (t -1.27), NHL .0662 to .0652 (t -1.36)",
+"pr": 1430,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 0.0648,
+"b": 0.0615,
+"t": -3.03,
+"z": 3.03,
+"s": "MAE went .0648 to .0615 (t -3.03), and it won all 11 seasons",
+"pr": 1430,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 0.0662,
+"b": 0.0652,
+"t": -1.36,
+"z": 1.36,
+"s": "ARKLOG: failed \u00b7 MAE .0662 to .0652 \u00b7 t = -1.36",
+"pr": 1430,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.31,
+"b": 0.326,
+"t": 3.92,
+"z": 3.92,
+"s": "Next season's rate error t was -3.12, and team R\u00b2 went from .310 to .326 (t 3.92), better in 15 of 18 seasons.",
+"pr": 1431,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.204,
+"b": 0.247,
+"t": 3.42,
+"z": 3.42,
+"s": "**Defencemen.** The off-ice share passed: team R\u00b2 went from .204 to .247 (t 3.42).",
+"pr": 1431,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.5172,
+"b": 0.5343,
+"t": 2.19,
+"z": 2.19,
+"s": "**NHL team input.** After this change, OVR beats plain pWAR as the NHL team input: R\u00b2 went from .5172 to .5343 (t 2.19), and on last season's minutes from .4433 to .4687 (t 3.44)",
+"pr": 1431,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 30.139,
+"b": 30.317,
+"t": 2.5,
+"z": -2.5,
+"s": "It came out at .83 times everyone else, and it did worse held out (MSE 30.139 to 30.317, t 2.50, better in 1 of 9 seasons)",
+"pr": 1431,
+"src": "pr"
+},
+{
+"m": "r",
+"a": 0.387,
+"b": 0.382,
+"t": -17.5,
+"z": -17.5,
+"s": "Next-season value r goes from .387 to .382, with t -17.5 across 9 seasons, so the drop is consistent even though it is small",
+"pr": 1433,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.294,
+"b": 0.31,
+"t": 8.17,
+"z": 8.17,
+"s": "The off-ice xG share still passes (team R\u00b2 .294 to .310, t 8.17)",
+"pr": 1434,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.322,
+"b": 0.321,
+"t": -0.62,
+"z": 0.62,
+"s": "Held-out log loss went from .322 to .321 at t = -.62, and accuracy stayed at .912",
+"pr": 1466,
+"src": "pr"
+},
+{
+"m": "right calls",
+"a": 0.624,
+"b": 0.627,
+"t": 0.42,
+"z": 0.42,
+"s": "ARKLOG: part shipped \u00b7 right calls (NFL, one season) .624 to .627 \u00b7 t = .42",
+"pr": 1486,
+"src": "pr"
+},
+{
+"m": "r",
+"a": 0.798,
+"b": 0.807,
+"t": 8.69,
+"z": 8.69,
+"s": "On the new pXPM its next-season value r goes from .798 to .807 (t 8.69), rate error is flat (t .34), and team R\u00b2 is flat (.606 to .602, t -.92), which passes, and the weights are refit",
+"pr": 1550,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.606,
+"b": 0.602,
+"t": -0.92,
+"z": -0.92,
+"s": "On the new pXPM its next-season value r goes from .798 to .807 (t 8.69), rate error is flat (t .34), and team R\u00b2 is flat (.606 to .602, t -.92), which passes, and the weights are refit",
+"pr": 1550,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.687,
+"b": 0.652,
+"t": -4.94,
+"z": 4.94,
+"s": "ARKLOG: shipped \u00b7 log loss .687 to .652 \u00b7 t = -4.94",
+"pr": 1558,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.6015,
+"b": 0.6127,
+"t": 1.3,
+"z": -1.3,
+"s": "The slope refit on earlier seasons lost to the live 14.2 (log loss .6015 to .6127, t 1.30), because the slope climbs every season as the archive gives each player more maps",
+"pr": 1572,
+"src": "pr"
+},
+{
+"m": "miss",
+"a": 0.5966,
+"b": 0.5899,
+"t": -0.34,
+"z": 0.34,
+"s": "A shrink on the series chance fit on the two seasons before passed over every division (.6188 to .5797, t -2.36) and missed in Main (.5966 to .5899, t -0.34)",
+"pr": 1572,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.5995,
+"b": 0.6005,
+"t": 0.82,
+"z": -0.82,
+"s": "League-only splits against the lifetime FACEIT splits: log loss .5995 to .6005, t .82, and ahead in Main (t -.44), so neutral as registered",
+"pr": 1574,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.6068,
+"b": 0.6075,
+"t": 0.46,
+"z": -0.46,
+"s": "ARKLOG: part shipped \u00b7 log loss .6068 to .6075 \u00b7 t = 0.46",
+"pr": 1574,
+"src": "pr"
+},
+{
+"m": "r",
+"a": 0.055,
+"b": 0.29,
+"t": 6.77,
+"z": 6.77,
+"s": "ARKLOG: part shipped \u00b7 Clutch+ r .055 to .290 \u00b7 t = 6.77",
+"pr": 1575,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.6021,
+"b": 0.5886,
+"t": -3.76,
+"z": 3.76,
+"s": "Held log loss .6021 to .5886, t -3.76 by match day, Main t -3.10, ahead in both seasons",
+"pr": 1595,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.91,
+"b": 0.917,
+"t": -6.25,
+"z": 6.25,
+"s": "Least squares, added stats and a ridge toward the present weights all fit the held map better (R\u00b2 .910 to .917 for the ridge, t -6.25), and none shipped, because a fit on team sums puts damage and opening duels at zero and hands the kill al",
+"pr": 1595,
+"src": "pr"
+},
+{
+"m": "squared error",
+"a": 0.027793,
+"b": 0.026795,
+"t": -6.62,
+"z": 6.62,
+"s": "On the pro rating 32 opponent passes passed its own test (held squared error .027793 to .026795, t -6.62 by month) and wait on the series model check",
+"pr": 1595,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.6425,
+"b": 0.5953,
+"t": -4.79,
+"z": 4.79,
+"s": "Beside the ARKRANK world rating on North America the RWA gap passed (log loss .6425 to .5953, t -4.79) and the world rating added nothing beside RWA (t -0.17)",
+"pr": 1595,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.6448,
+"b": 0.6498,
+"t": 1.17,
+"z": -1.17,
+"s": "On the 335 season 59 matches pulled since Oct 26 the match log loss went from .6448 to .6498 (t 1.17), and on the page's own forward log of 111 matches the logged chance scored .6067 against .6235 for the new preview (t 2.47)",
+"pr": 1605,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.6067,
+"b": 0.6235,
+"t": 2.47,
+"z": -2.47,
+"s": "ARKLOG: failed \u00b7 log loss .6067 to .6235 \u00b7 t = 2.47",
+"pr": 1605,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.0,
+"b": -0.063,
+"t": 2.5,
+"z": 2.5,
+"s": "ARKLOG: shipped \u00b7 log loss .000 to -.063 \u00b7 t = 2.5",
+"pr": 1607,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.5812,
+"b": 0.5803,
+"t": -5.97,
+"z": 5.97,
+"s": "ARKLOG: part shipped \u00b7 log loss .5812 to .5803 \u00b7 t = -5.97",
+"pr": 1614,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.2664,
+"b": 0.2627,
+"t": -2.06,
+"z": 2.06,
+"s": "On 308 playoff and title markets from seasons that have ended, Polymarket and Kalshi together beat Polymarket alone, log loss .2664 to .2627, t = -2.06",
+"pr": 1622,
+"src": "pr"
+},
+{
+"m": "auc",
+"a": 0.833,
+"b": 0.854,
+"t": 2.72,
+"z": 2.72,
+"s": "Offsets by group passed with the season held out (top 100 squared error t -2.06, top 30 t -4.70) and found more lottery picks on the 2021-26 boards (AUC .833 to .854, t 2.72), and lost on the rank correlation with the pick over the top 300 ",
+"pr": 1630,
+"src": "pr"
+},
+{
+"m": "squared error",
+"a": 20.1,
+"b": 16.9,
+"t": -1.79,
+"z": 1.79,
+"s": "Held out by class over 2022 to 2026 (128 players), the live grade's bias against the draft-day grade it turns into went from -1.9 to +0.2, its squared error fell from 20.1 to 16.9 on Joksimovic's line (t -1.79 by player, -1.5 by class) and ",
+"pr": 1645,
+"src": "pr"
+},
+{
+"m": "squared error",
+"a": 20.1,
+"b": 16.9,
+"t": -1.5,
+"z": 1.5,
+"s": "ARKLOG: shipped \u00b7 squared error 20.1 to 16.9 \u00b7 t = -1.5",
+"pr": 1645,
+"src": "pr"
+},
+{
+"m": "squared error",
+"a": 24.42,
+"b": 26.42,
+"t": -1.63,
+"z": -1.63,
+"s": "I tested that on the 2,724 signees from the 2016 through 2019 classes who later entered the portal, and it ran hot against what they actually became, worse than simply leaving everyone at 20 (squared error 24.42 to 26.42, t -1.63, one class",
+"pr": 1653,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 24.42,
+"b": 23.27,
+"t": 2.74,
+"z": 2.74,
+"s": "ARKLOG: shipped \u00b7 MSE 24.42 to 23.27 \u00b7 t = 2.74",
+"pr": 1653,
+"src": "pr"
+},
+{
+"m": "rmse",
+"a": 14.29,
+"b": 14.38,
+"t": 0.38,
+"z": -0.38,
+"s": "Held out the constant made those games worse, RMSE 14.29 to 14.38 (t .38, better in 5 of 9 seasons), so the model is unchanged",
+"pr": 1676,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 87.25,
+"b": 86.75,
+"t": 3.19,
+"z": 3.19,
+"s": "Class-out MSE 87.25 to 86.75, t 3.19, 10 of 12 classes, with the first 64 picks and the forward split both better.",
+"pr": 1681,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 68.38,
+"b": 67.93,
+"t": 2.94,
+"z": 2.94,
+"s": "Stage 2 MSE 68.38 to 67.93 (t 2.94), stage 4 33.31 to 33.05 (t 4.10)",
+"pr": 1681,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 25.37,
+"b": 21.95,
+"t": 7.04,
+"z": 7.04,
+"s": "Against the old class and age step, MSE 25.37 to 21.95 (t 7.04) and 12.95 to 9.04 (t 6.37), 4 of 4 classes each",
+"pr": 1681,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 30.34,
+"b": 28.51,
+"t": 3.09,
+"z": 3.09,
+"s": "- Tennis ATP headline becomes half the hurdle and half the tree blend, the registered year-end retest: births 1998 graded forward, MSE 30.34 to 28.51, t 3.09, p .0011, inside Holm over the family",
+"pr": 1681,
+"src": "pr"
+},
+{
+"m": "mse",
+"a": 68.9,
+"b": 66.15,
+"t": 4.02,
+"z": 4.02,
+"s": "Stage 2 lost three drivers on the one-at-a-time rule after the switch (NHLe growth, pro games and the defence flag), which only carry weight together, so they are now offered together under the same gate and passed (class-out MSE 68.90 to 6",
+"pr": 1685,
+"src": "pr"
+},
+{
+"m": "squared error",
+"a": 50.05,
+"b": 44.55,
+"t": 13.29,
+"z": 13.29,
+"s": "ARKLOG: shipped \u00b7 squared error 50.05 to 44.55 \u00b7 t = 13.29",
+"pr": 1685,
+"src": "pr"
+},
+{
+"m": "rmse",
+"a": 0.43,
+"b": 0.449,
+"t": 5.48,
+"z": -5.48,
+"s": "ARKLOG: failed \u00b7 RMSE .430 to .449 \u00b7 t = 5.48",
+"pr": 1686,
+"src": "pr"
+},
+{
+"m": "squared error",
+"a": 114.2,
+"b": 116.2,
+"t": 1.15,
+"z": -1.15,
+"s": "ARKLOG: failed \u00b7 squared error 114.2 to 116.2 \u00b7 t = 1.15",
+"pr": 1689,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 9.525,
+"b": 9.611,
+"t": 10.14,
+"z": -10.14,
+"s": "ARKLOG: failed \u00b7 held MAE 9.525 to 9.611 \u00b7 t = 10.14",
+"pr": 1696,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 9.263,
+"b": 9.235,
+"t": -3.44,
+"z": 3.44,
+"s": "With home back in and the weights refit on the real forecasts (eff .71, home 3.30, bpi .31) the forecast earns its place again: 2016-20 MAE 9.263 to 9.235 (t -3.44), 2021-26 lined 9.040 to 9.026 (t -3.29), no held season worse",
+"pr": 1697,
+"src": "pr"
+},
+{
+"m": "corr",
+"a": 9.576,
+"b": 9.65,
+"t": 8.26,
+"z": 8.26,
+"s": "Yesterday's test of ESPN's team ratings in the ARK Ranking had read the same broken inputs, so it was rerun on the corrected ones and it still loses (held 9.576 to 9.650, t 8.26)",
+"pr": 1697,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 9.04,
+"b": 9.026,
+"t": -3.29,
+"z": 3.29,
+"s": "ARKLOG: shipped \u00b7 MAE 9.040 to 9.026 \u00b7 t = -3.29",
+"pr": 1697,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 9.026,
+"b": 9.045,
+"t": 4.88,
+"z": -4.88,
+"s": "ARKLOG: failed \u00b7 MAE 9.026 to 9.045 \u00b7 t = 4.88",
+"pr": 1699,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 12.483,
+"b": 12.348,
+"t": -2.3,
+"z": 2.3,
+"s": "ARKLOG: shipped \u00b7 MAE 12.483 to 12.348 \u00b7 t = -2.30",
+"pr": 1703,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 12.101,
+"b": 12.084,
+"t": -1.2,
+"z": 1.2,
+"s": "ARKLOG: failed \u00b7 MAE 12.101 to 12.084 \u00b7 t = -1.20",
+"pr": 1704,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 9.529,
+"b": 9.525,
+"t": -1.83,
+"z": 1.83,
+"s": "ARKLOG: part shipped \u00b7 MAE 9.529 to 9.525 \u00b7 t = -1.83",
+"pr": 1716,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.97927,
+"b": 0.9778,
+"t": -2.17,
+"z": 2.17,
+"s": "On 10,724 matches where both exist the team-match xG correlates at .939, and on big-five matches from Nov 1 of each season, 2022-23 to 2025-26, the model served FotMob xG in the old slot beat the frozen ratings it is running on now (log los",
+"pr": 1748,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.218,
+"b": 0.172,
+"t": 1.16,
+"z": -1.16,
+"s": "ARKLOG: failed \u00b7 team R\u00b2 .218 to .172 \u00b7 t = 1.16",
+"pr": 1763,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 1.663,
+"b": 1.658,
+"t": -3.84,
+"z": 3.84,
+"s": "NBA: pXPM now carries an 80% range, which lowered the game model's log loss from 1.663 to 1.658 (t -3.84)",
+"pr": 1766,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.582,
+"b": 0.58,
+"t": 0.17,
+"z": -0.17,
+"s": "A game-BPM count against Game Score failed (R\u00b2 .582 to .580, t 0.17), and the team shift by minutes a game passed and waits on a rebuild of the history file",
+"pr": 1766,
+"src": "pr"
+},
+{
+"m": "miss",
+"a": 1.2115,
+"b": 1.2018,
+"t": -4.72,
+"z": 4.72,
+"s": "LEBRON at .1 to .2 cut the player miss against next season's ARKPM from 1.2115 to 1.2018 (t -4.72, 14 of 15 seasons) and left next season's team net R2 where it was (.6742 to .6745, P .58), so it fails the team half of the gate, as it has b",
+"pr": 1775,
+"src": "pr"
+},
+{
+"m": "error",
+"a": 1.206,
+"b": 1.2033,
+"t": -3.06,
+"z": 3.06,
+"s": "Held out the player error against next season's ARKPM went from 1.2060 to 1.2033 (t -3.06, 12 of 15 seasons) and next season's team net R2 from .6746 to .6767 (P .93, 8 of 9 pairs), with the misses by age down to -.03 and -.12",
+"pr": 1778,
+"src": "pr"
+},
+{
+"m": "r2",
+"a": 0.665,
+"b": 0.666,
+"t": -3.83,
+"z": 3.83,
+"s": "The xpmhoops / LEBRON / DARKO comparison rerun after the pARKPM aging fix, so the glossary card reads it: pARKPM's next-season team net R2 goes from .665 to .666, still ahead of xpmhoops in 9 of 9 pairs (t -3.83), and its same-season read f",
+"pr": 1780,
+"src": "pr"
+},
+{
+"m": "rmse",
+"a": 1.2039,
+"b": 1.2016,
+"t": -1.17,
+"z": 1.17,
+"s": "Thirteen box stats were each given their own memory and padding, picked on next season's value, then run through a plus-minus formula fit to same-season O-ARKPM and D-ARKPM, and the difference against the same stats projected pARKPM's way w",
+"pr": 1788,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.6765,
+"b": 0.673,
+"t": -1.17,
+"z": -1.17,
+"s": "ARKLOG: failed \u00b7 R\u00b2 .6765 to .6730 \u00b7 t = -1.17",
+"pr": 1788,
+"src": "pr"
+},
+{
+"m": "rmse",
+"a": 1.1943,
+"b": 1.1876,
+"t": -2.35,
+"z": 2.35,
+"s": "Fit on players, the held-out player RMSE went 1.1943 to 1.1876 (t -2.35) while next-season team net R2 fell .6765 to .6709 (no resample better), with the fit putting almost nothing on the lineup pieces",
+"pr": 1809,
+"src": "pr"
+},
+{
+"m": "spearman",
+"a": 0.787,
+"b": 0.781,
+"t": -0.99,
+"z": -0.99,
+"s": "ARKLOG: failed \u00b7 ln pick Spearman .787 to .781 \u00b7 t = -0.99",
+"pr": 1815,
+"src": "pr"
+},
+{
+"m": "r",
+"a": 0.811,
+"b": 0.791,
+"t": -6.96,
+"z": -6.96,
+"s": "The aging curve was fit again on the layered number, the backup watch's NBA grade line was refit (slope .739 to .620, age term still 0), and OVR was run through its own gate on the layered pARKPM, where it fell (next-season value r .811 to ",
+"pr": 1817,
+"src": "pr"
+},
+{
+"m": "r2",
+"a": 0.614,
+"b": 0.592,
+"t": -2.38,
+"z": -2.38,
+"s": "team R2 .614 to .592, t -2.38), so OVR keeps reading pARKPM before the layer (`nba_nolayer()` in ovr.py)",
+"pr": 1817,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 4.528,
+"b": 4.433,
+"t": 3.15,
+"z": 3.15,
+"s": "ARKLOG: shipped \u00b7 log loss 4.528 to 4.433 \u00b7 t = 3.15",
+"pr": 1820,
+"src": "pr"
+},
+{
+"m": "pinball loss",
+"a": 0.3377,
+"b": 0.3258,
+"t": -11.35,
+"z": 11.35,
+"s": "- NHL projections start a skater from last season's pWAR rate (pinball loss .3377 to .3258, t -11.35, and t -7.79 when every coefficient reads earlier seasons only).",
+"pr": 1823,
+"src": "pr"
+},
+{
+"m": "mae",
+"a": 10.702,
+"b": 10.676,
+"t": -2.54,
+"z": 2.54,
+"s": "ARKLOG: part shipped \u00b7 MAE 10.702 to 10.676 \u00b7 t = -2.54",
+"pr": 1823,
+"src": "pr"
+},
+{
+"m": "error",
+"a": 0.00346,
+"b": 0.003479,
+"t": 7.1,
+"z": -7.1,
+"s": "GAR itself got better, next season's club goal difference R\u00b2 going from .629 to .651, but p/90 refit on the new GAR missed next season's ARKSV a 90 by more in all ten seasons (weighted error .003460 to .003479, t = 7.10), and the one-year p",
+"pr": 1824,
+"src": "pr"
+},
+{
+"m": "squared error",
+"a": 235.2,
+"b": 249.1,
+"t": -3.72,
+"z": -3.72,
+"s": "A December rank marked down toward where it tends to finish made the grades worse (squared error 235.2 to 249.1, t -3.72), since those players had been given 40.2 and became 42.0 as it was",
+"pr": 1835,
+"src": "pr"
+},
+{
+"m": "squared error",
+"a": 69.74,
+"b": 69.01,
+"t": 1.0,
+"z": 1.0,
+"s": "ARKLOG: failed \u00b7 squared error 69.74 to 69.01 \u00b7 t = 1.0",
+"pr": 1835,
+"src": "pr"
+},
+{
+"m": "log loss",
+"a": 0.5223,
+"b": 0.5212,
+"t": -5.05,
+"z": 5.05,
+"s": "A team by itself has no ESPN forecast, though the ranking had been carrying weights that were fit with one, and once they were fit without it the win odds on 2021-26 got better (log loss .5223 to .5212, t -5.05) and the ranking sat closer t",
+"pr": 1842,
+"src": "pr"
+},
+{
+"m": "error",
+"a": 9.0349,
+"b": 9.0309,
+"t": -1.13,
+"z": 1.13,
+"s": "The error per game only went from 9.0349 to 9.0309 (t -1.13), which is short of the line I had written down ahead of time, so it's in on my own call, and the 2026-27 season gets to decide if it stays",
+"pr": 1842,
+"src": "pr"
+},
+{
+"m": "squared error",
+"a": 115.6,
+"b": 113.5,
+"t": 2.75,
+"z": 2.75,
+"s": "ARKLOG: failed \u00b7 top 300 squared error 115.6 to 113.5 in preseason, top 25 worse by Feb 1 \u00b7 t = 2.75",
+"pr": 1843,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.633,
+"b": 0.66,
+"t": -9.5,
+"z": 9.5,
+"s": "The error on next season's ARKSV a 90 fell in 9 of 9 seasons (t -11.23), and next season's club goal difference R\u00b2 went from .633 to .660. 1Y and 3Y GAR read the value too, better in every season at every point of a season (1Y t -9.5 to -10",
+"pr": 1844,
+"src": "pr"
+},
+{
+"m": "r",
+"a": 0.73,
+"b": 0.742,
+"t": -2.28,
+"z": 2.28,
+"s": "Soccer OVR's weights were refit on the new rate (next season's value r .730 to .742), and the backup watch is now fit on the same number it is served, which it hadn't been since November (t -2.28)",
+"pr": 1844,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.677,
+"b": 0.688,
+"t": -2.6,
+"z": 2.6,
+"s": "For ARKPM itself, a layer from the season's own lineups took next season's team R\u00b2 from .677 to .688 in 9 of 9 pairs, but the split inside a team read t -2.60, which is short once all seven tests are counted, so ARKPM and VORA stay as they ",
+"pr": 1844,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.633,
+"b": 0.66,
+"t": 11.2,
+"z": 11.2,
+"s": "ARKLOG: part shipped \u00b7 R\u00b2 .633 to .660 \u00b7 t = 11.2",
+"pr": 1844,
+"src": "pr"
+},
+{
+"m": "r\u00b2",
+"a": 0.677,
+"b": 0.689,
+"t": 2.6,
+"z": 2.6,
+"s": "ARKLOG: shipped \u00b7 R\u00b2 .677 to .689 \u00b7 t = 2.6",
+"pr": 1845,
+"src": "pr"
+},
+{
+"m": "right calls",
+"a": 0.551,
+"b": 0.613,
+"t": 5.38,
+"z": 5.38,
+"s": "\"replacement line by position: NFL right calls .551 to .613 (t 5.38, by position t 2.37), NBA .648 to .679 (t 2.82, pooled line)\"",
+"pr": null,
+"src": "retest:builder_verdict_market_line"
+},
+{
+"m": "right calls",
+"a": 0.599,
+"b": 0.622,
+"t": 2.29,
+"z": 2.29,
+"s": "\"line on deals with a new team: right calls .599 to .622 against carry, by position t 2.29\"",
+"pr": null,
+"src": "retest:builder_verdict_nhl_replacement"
+},
+{
+"m": "right calls",
+"a": 0.591,
+"b": 0.56,
+"t": -3.76,
+"z": -3.76,
+"s": "Nov 29: right calls NFL .591 to .560 (t -3.76), NBA .679 to .675 (t -.67), NHL .622 to .625 (t .41)",
+"pr": null,
+"src": "retest:builder_age_pos"
+},
+{
+"m": "right calls",
+"a": 0.679,
+"b": 0.672,
+"t": -1.09,
+"z": -1.09,
+"s": "right calls NBA 0.679 to 0.672 beside (t -1.09, 1 of 6 seasons), 0.663 in place (t -1.85)",
+"pr": null,
+"src": "retest:builder_ovr_input"
+},
+{
+"m": "r",
+"a": 0.29,
+"b": 0.287,
+"t": -0.15,
+"z": -0.15,
+"s": "defence r .290 to .287, t -.15",
+"pr": null,
+"src": "retest:ovr_firstyear_fv_nhl"
+},
+{
+"m": "r2",
+"a": 0.6991,
+"b": 0.6992,
+"t": 0.25,
+"z": 0.25,
+"s": "Nov 28: NBA R2 0.6991 to 0.6992 (t 0.25",
+"pr": null,
+"src": "retest:ovr_team_input"
+},
+{
+"m": "log loss",
+"a": 0.58793,
+"b": 0.58827,
+"t": 3.73,
+"z": -3.73,
+"s": "\"failed on the model now live: beside ARKRWA the head to head weight turns negative and held log loss goes .58793 to .58827 (t by month 3.73, 3 of 17 months), top 50 .6486 to .6505 (t 2.62), so it stays out of the series chance",
+"pr": null,
+"src": "retest:arkrank_h2h_series"
+},
+{
+"m": "log loss",
+"a": 0.5947,
+"b": 0.5955,
+"t": 0.73,
+"z": -0.73,
+"s": "Each pool map's five-man split term weighted by how often both teams play it (the three most likely) added nothing beside the ARKRWA gap (log loss 0.5947 to 0.5955, t 0.73, 0 of 4 months)",
+"pr": null,
+"src": "retest:esea_likely_maps"
+},
+{
+"m": "log loss",
+"a": 0.6508,
+"b": 0.6502,
+"t": -1.82,
+"z": 1.82,
+"s": "Dec 2: held out log loss .6508 to .6502, t -1.82 on 5,869 games 15+ days ahead",
+"pr": null,
+"src": "retest:horizon_nfl"
+},
+{
+"m": "log loss",
+"a": 0.6377,
+"b": 0.6376,
+"t": -1.06,
+"z": 1.06,
+"s": "Dec 2: held out log loss .6377 to .6376, t -1.06",
+"pr": null,
+"src": "retest:horizon_nba"
+},
+{
+"m": "log loss",
+"a": 0.6629,
+"b": 0.666,
+"t": 8.57,
+"z": -8.57,
+"s": "Dec 2: failed, the tune curve (floor .3) made held-out log loss worse, .6629 to .6660, t 8.57",
+"pr": null,
+"src": "retest:horizon_nhl"
+},
+{
+"m": "squared error",
+"a": 176.5,
+"b": 173.0,
+"t": -1.14,
+"z": 1.14,
+"s": "\"refit on the 2009-20 boards, class held out: 2017-20 top 100 squared error 176.5 to 173.0, t -1.14, 2 of 4",
+"pr": 1630,
+"src": "retest:cbb_pre_group_drift"
+},
+{
+"m": "mse",
+"a": 106.63,
+"b": 104.92,
+"t": 9.28,
+"z": 9.28,
+"s": "failed Dec 7 2026 on one clause: PFN-era earlier seasons MSE 106.63 to 104.92 (t 9.28, 3 of 3 classes), the 1,158 changed rows 55.46 to 52.40 (t 7.84), box-era rows agree (t 4.47), but rows graded 40+ were worse (374.95 to 377.18, t -1.70",
+"pr": null,
+"src": "retest:cfb_past_early_flag"
+},
+{
+"m": "mse",
+"a": 103.86,
+"b": 103.12,
+"t": 0.96,
+"z": 0.96,
+"s": "failed Dec 7 2026: two terms a position on top of the era lines, class held out, MSE 103.86 to 103.12 (t .96, 6 of 9 classes), rows graded 50+ worse (417.2 to 442.8), PFN era 2 of 4",
+"pr": null,
+"src": "retest:cfb_pos_grade_outcome"
+},
+{
+"m": "squared error",
+"a": 134.36,
+"b": 133.99,
+"t": -0.38,
+"z": 0.38,
+"s": "A refit map would have moved top-64 squared error 134.36 to 133.99 (t -.38, 6 of 12)",
+"pr": null,
+"src": "retest:hockey_rank_map_live"
+},
+{
+"m": "squared error",
+"a": 62.4,
+"b": 59.8,
+"t": 0.9,
+"z": 0.9,
+"s": "no-line rows squared error 62.4 to 59.8, t .90, 6 of 12",
+"pr": null,
+"src": "retest:hockey_noline_slot_nhle"
+},
+{
+"m": "mse",
+"a": 44.47,
+"b": 44.36,
+"t": 1.43,
+"z": 1.43,
+"s": "failed Dec 7 2026: ln 400 - ln rank and its square in both parts, 2011-19 signees held out by class, MSE 44.47 to 44.36, t 1.43, 7 of 9 classes",
+"pr": null,
+"src": "retest:cfb_backup_rank_curve"
+},
+{
+"m": "mse",
+"a": 14.65,
+"b": 13.27,
+"t": 1.55,
+"z": 1.55,
+"s": "year 3 missed (slope .43, MSE 14.65 to 13.27, t 1.55, 3 of 4, ranks 1-143 level)",
+"pr": null,
+"src": "retest:cfb_backup_sit_year3"
+},
+{
+"m": "rmse",
+"a": 0.7847,
+"b": 0.7855,
+"t": -0.79,
+"z": -0.79,
+"s": "Class score rerun on the value-basis test of class_score_nov26 with the index sum in place of the xFV sum: four classes on the roster RMSE .7847 to .7855 (t -0.79, 5 of 13), one class at a time .6022 to .6024 (t -0.59, 4 of 11), inside the ",
+"pr": null,
+"src": "retest:cfb_recruit_headline_index"
+},
+{
+"m": "squared error",
+"a": 30.98,
+"b": 24.64,
+"t": -6.76,
+"z": 6.76,
+"s": "Dec 7 2026 (C1): the line on ratings centred on the S-tier pool, fit on the 2024-10 cutoff and scored on 2025-10 (666 players): squared error in FV 30.98 to 24.64 (t -6.76), bias 2.63 to .33 (t 1.68), top tenth 28.99 to 21.82",
+"pr": null,
+"src": "retest:cs2_prospect_centred_gap"
+},
+{
+"m": "rmse",
+"a": 1.2105,
+"b": 1.2031,
+"t": -4.03,
+"z": 4.03,
+"s": "Dec 17: next-season player RMSE 1.2105 to 1.2031 (t -4.03, 14/15) at the picked lam .5, k 150, but team net R2 0.6745 to 0.6712, past the .003 guard",
+"pr": null,
+"src": "retest:pxpm_3p_luck"
+},
+{
+"m": "r2",
+"a": 0.4683,
+"b": 0.4687,
+"t": 0.07,
+"z": 0.07,
+"s": "Dec 17: the registered primary failed (next-season team defense R2 0.4683 to 0.4687, t 0.07)",
+"pr": null,
+"src": "retest:pxpm_opp3_luck"
+},
+{
+"m": "rmse",
+"a": 1.2105,
+"b": 1.2045,
+"t": -2.9,
+"z": 2.9,
+"s": "read after the fact the player RMSE went 1.2105 to 1.2045 (t -2.90, 13 of 15 pairs) with team net level",
+"pr": null,
+"src": "retest:pxpm_opp3_luck"
+},
+{
+"m": "r2",
+"a": 0.6454,
+"b": 0.6447,
+"t": -1.23,
+"z": -1.23,
+"s": "Dec 17: by usage next-season team offense R2 0.6454 to 0.6447 (t -1.23, 4/9)",
+"pr": null,
+"src": "retest:oxpm_usage_adj"
+},
+{
+"m": "r2",
+"a": 0.0734,
+"b": 0.0737,
+"t": -5.97,
+"z": 5.97,
+"s": "Dec 17: who sat out, net R2 .0734 to .0737 (t -5.97, 10 of 10 seasons), offense .0399 to .0403, defense level",
+"pr": null,
+"src": "retest:cbb_xpm_shift_minutes"
+},
+{
+"m": "r2",
+"a": 0.0399,
+"b": 0.0401,
+"t": -4.89,
+"z": 4.89,
+"s": "Dec 17: who sat out, offense R2 .0399 to .0401 (t -4.89, 10 of 10)",
+"pr": null,
+"src": "retest:cbb_xpm_shift_usage"
+},
+{
+"m": "rmse",
+"a": 2.2143,
+"b": 2.2144,
+"t": 0.92,
+"z": -0.92,
+"s": "Dec 17: next-season rARKPM RMSE 2.2143 to 2.2144 (t .92, 8 of 14 origins), fitted b .0007",
+"pr": null,
+"src": "retest:cbb_pxpm_topend"
+},
+{
+"m": "rmse",
+"a": 2.2441,
+"b": 2.2446,
+"t": 1.56,
+"z": -1.56,
+"s": "Dec 17: next-season rARKPM RMSE 2.2441 to 2.2446 (t 1.56, 1 of 7 origins), the fitted sign positive",
+"pr": null,
+"src": "retest:cbb_pxpm_avail"
+},
+{
+"m": "mse",
+"a": 0.2451,
+"b": 0.2438,
+"t": -3.35,
+"z": 3.35,
+"s": "Dec 17 2026 (scripts/research/arkmetrics_dec17/nfl/): with ARKV on weights fit without the season, next-season rXP/60 MSE .2451 to .2438 (t -3.35, 9 of 9 seasons), team guard .2436 to .2446",
+"pr": null,
+"src": "retest:pxp_by_component"
+},
+{
+"m": "mse",
+"a": 0.00896,
+"b": 0.00886,
+"t": -1.04,
+"z": 1.04,
+"s": "Dec 17 2026: next season's points over expected a play, kickers and punters pooled, MSE .00896 to .00886 (t -1.04, 6 of 9 seasons)",
+"pr": null,
+"src": "retest:nfl_specialist_rate"
+},
+{
+"m": "r2",
+"a": 0.2552,
+"b": 0.2391,
+"t": 2.07,
+"z": -2.07,
+"s": "Dec 17 2026: next-season team R2 .2552 to .2391 (t 2.07, 2 of 6 pairs), player r within position .461 to .439",
+"pr": null,
+"src": "retest:cfb_pred_reliability_pos"
+},
+{
+"m": "mse",
+"a": 1.811,
+"b": 1.471,
+"t": 10.74,
+"z": 10.74,
+"s": "Marcel WAR beat the raw pWAR rate on Nov 27 (MSE 1.811 to 1.471, t 10.74), before pWAR was calibrated",
+"pr": null,
+"src": "retest:awards_nhl_rate_pwar"
+},
+{
+"m": "log loss",
+"a": 0.4371,
+"b": 0.4346,
+"t": -0.56,
+"z": 0.56,
+"s": "\"who passes the starter in ice time a game next season, log loss .4371 to .4346 (t -.56, 7 of 11 seasons), so the grade stays",
+"pr": null,
+"src": "retest:backup_grade_nhl_pwar"
+},
+{
+"m": "squared error",
+"a": 0.302,
+"b": 0.268,
+"t": -9.83,
+"z": 9.83,
+"s": "On next season's GAR gap pWAR had the smaller squared error (.302 to .268, t -9.83), which was reported and not the gate (scripts/research/audit_dec21/hockey/pctl.py, B1)\"",
+"pr": null,
+"src": "retest:backup_grade_nhl_pwar"
+},
+{
+"m": "r2",
+"a": 0.1353,
+"b": 0.1224,
+"t": 7.66,
+"z": -7.66,
+"s": "Dec 17 2026: the season's points added on one surface, shrunk toward his own all-surface rate by 300 points, described the held-out half of matches on that surface worse than rARKPA (McFadden R2 .1353 to .1224, t 7.66 by tournament, 1 of 15",
+"pr": null,
+"src": "retest:tennis_pa_surface"
+},
+{
+"m": "squared error",
+"a": 0.017981,
+"b": 0.01783,
+"t": -1.33,
+"z": 1.33,
+"s": "Dec 17 2026 (the tennis half of ovr_tennis_cs2_ideas): on every pool player the shrink passed the gate on value r alone (next season's ARKSV a match squared error .017981 to .017830, t -1.33",
+"pr": null,
+"src": "retest:ovr_wta_inputs"
+},
+{
+"m": "r2",
+"a": 0.1125,
+"b": 0.0997,
+"t": -3.85,
+"z": -3.85,
+"s": "Solved inside the window it lost on the held-out half (R2 .1125 to .0997, t -3.85, 2 of 16 months) and gained in sample (.3228 to .3278, t 2.98) and on team-years (r +.027, t 5.94)",
+"pr": null,
+"src": "retest:cs2_srwa_in_window"
+},
+{
+"m": "mse",
+"a": 0.1561,
+"b": 0.1525,
+"t": -2.32,
+"z": 2.32,
+"s": "Dec 21 2026: the rate (z of minutes an appearance in his league and season x min / (min + 900)) passed GAR's own season-out rule (MSE .1561 to .1525, t -2.32 by season, 10 of 11) and was not shipped, since GAR's readers were not refit",
+"pr": null,
+"src": "retest:soccer_gar_role_chain"
+},
+{
+"m": "log loss",
+"a": 0.66818,
+"b": 0.66651,
+"t": -2.3,
+"z": 2.3,
+"s": "Held 2024-26 log loss .66818 to .66651 (t -2.30), but the tune seasons went .65173 to .65261 (t 1.47) and the playoffs guard read t 1.44, so it did not ship",
+"pr": null,
+"src": "retest:nhl_game_settings_close"
+},
+{
+"m": "r",
+"a": 0.4413,
+"b": 0.4473,
+"t": -1.87,
+"z": 1.87,
+"s": "Dec 21 2026: next-season WAR a 60 r .4413 to .4473, error t -1.87, 11 of 16 seasons, the later half alone t -1.34",
+"pr": null,
+"src": "retest:nhl_pwar_state_space_d"
+},
+{
+"m": "log loss",
+"a": 0.61486,
+"b": 0.6149,
+"t": 0.29,
+"z": -0.29,
+"s": "Win chance from the normal's mass at each whole margin times how often that margin comes up: win log loss tune .61486 to .61490 (t .29), held .62441 to .62449 (t .31)",
+"pr": null,
+"src": "retest:nfl_game_loss_keynum"
+},
+{
+"m": "mae",
+"a": 10.1787,
+"b": 10.1463,
+"t": -5.51,
+"z": 5.51,
+"s": "A table of the share who played the team's game j ahead, by games missed, role minutes and games ahead, counted on earlier seasons, read margin MAE 10.1787 to 10.1463 on 2015-21 (t -5.51) and 11.2398 to 11.2297 on 2022-26 (t -1.78), short o",
+"pr": null,
+"src": "retest:nba_sim_return_horizon"
+},
+{
+"m": "log loss",
+"a": 0.63506,
+"b": 0.63363,
+"t": -2.94,
+"z": 2.94,
+"s": "win log loss .63506 to .63363 (t -2.94)",
+"pr": null,
+"src": "retest:nba_sim_return_horizon"
+},
+{
+"m": "mae",
+"a": 9.8905,
+"b": 9.8841,
+"t": -0.93,
+"z": 0.93,
+"s": "Walked forward the masked weights read margin MAE 9.8905 to 9.8841 on 2015-21 (t -0.93) and 10.7065 to 10.6986 on 2022-26 (t -0.34)",
+"pr": null,
+"src": "retest:nba_nobox_weights"
+},
+{
+"m": "mae",
+"a": 14.3239,
+"b": 14.2663,
+"t": -3.0,
+"z": 3.0,
+"s": "It read totals MAE 14.3239 to 14.2663 on 2015-21 (t -3.00) and 14.4534 to 14.4498 on 2022-26 (t -0.16)",
+"pr": null,
+"src": "retest:nba_total_market_filter"
+},
+{
+"m": "squared error",
+"a": 235.2,
+"b": 229.3,
+"t": 1.35,
+"z": 1.35,
+"s": "Dec 23 2026: on five winter boards the weight picked on the other drafts was .6 or .7 every time and squared error went 235.2 to 229.3, t 1.35, 4 of 5 drafts, short of 2",
+"pr": null,
+"src": "retest:cfb_board_weight_winter"
+},
+{
+"m": "squared error",
+"a": 115.9,
+"b": 108.1,
+"t": 1.4,
+"z": 1.4,
+"s": "Dec 23 2026: 359 eligible seasons graded over 30 and listed nowhere, half the grade past 30 taken off: squared error 115.9 to 108.1, t 1.40, 3 of 5 classes",
+"pr": null,
+"src": "retest:cfb_unlisted_pull"
+},
+{
+"m": "squared error",
+"a": 115.6,
+"b": 113.5,
+"t": -4.98,
+"z": 4.98,
+"s": "Dec 23 2026: preseason served top-300 squared error 115.6 to 113.5 (t -4.98, 10 of 11), Dec 1 t -9.41, Jan 1 t -5.91, then the top 25 and top ten worse on Feb 1 (t 2.75, 3.28), and the stage dips by .01 in the score",
+"pr": null,
+"src": "retest:cbb_stage_log_preseason"
+},
+{
+"m": "r2",
+"a": 0.6325,
+"b": 0.6423,
+"t": 28.0,
+"z": 28.0,
+"s": "Dec 23 2026: next-season club goal difference R2 .6325 to .6423 (P(better) .97, 6 of 9 pairs), while the player error got worse at t 28.0",
+"pr": null,
+"src": "retest:soccer_p90_onpitch_split"
+},
+{
+"m": "error",
+"a": 1.3414,
+"b": 1.335,
+"t": -2.5,
+"z": 2.5,
+"s": "Dec 23 2026: the player error fell 1.3414 to 1.3350 (t -2.50, 9 of 13 seasons) and next-season team net R2 went .6928 to .6915 (P(better) .30)",
+"pr": null,
+"src": "retest:nba_pxpm_salary"
+},
+{
+"m": "r2",
+"a": 0.6928,
+"b": 0.6912,
+"t": 8.04,
+"z": -8.04,
+"s": "Dec 23 2026: next-season team net R2 .6928 to .6912 at the smallest size (P(better) .39), .634 at full size, player error worse at t 8.04",
+"pr": null,
+"src": "retest:nba_pxpm_closing_states"
+},
+{
+"m": "rmse",
+"a": 1.3488,
+"b": 1.4381,
+"t": 19.19,
+"z": -19.19,
+"s": "Dec 23 2026 (scripts/research/flagship_dec23/arkpm_layer.py): pARKPM player RMSE 1.3488 to 1.4381 (t 19.19), team net R2 0.6928 to 0.6942 (P(better) 0.675)",
+"pr": null,
+"src": "retest:arkpm_layer_readers"
+}
+]

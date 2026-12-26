@@ -6559,7 +6559,7 @@
    "ar": "value",
    "kind": "deferred",
    "how": "hand",
-   "was": "Dec 23 2026: a ridge on the season's stints (penalty 5,000, half its size, the team's mean out). Fit on odd games and scored on even ones the within-team error read t -2.60 (8 of 13 seasons), and next-season team net R2 went .6765 to .6881 (P(better) 1.00, 9 of 9 pairs). It cleared its own gate and missed Holm over the seven tests of the day, and it shipped the same day on Noah's call (scripts/nba_credit.py, data/nba_credit.json, tw and t0 on a row)",
+   "was": "Dec 23 2026: a ridge on the season's stints (penalty 5,000, half its size, the team's mean out). Fit on odd games and scored on even ones the within-team error read t -2.60 (8 of 13 seasons), and next-season team net R2 went .6765 to .6881 (P(better) 1.00, 9 of 9 pairs). It cleared its own gate and missed Holm over the seven tests of the day, and it shipped the same day on Noah's call (scripts/nba_credit.py, data/nba_credit.json, tw and t0 on a row). Dec 26 2026: the ship bar moved to |t| >= 2.45 and took the place of Holm (scripts/research/gate_bar_dec26), so t -2.60 passes on its own test; the 2026-27 confirm stays",
    "after": "nba:champ:2027",
    "lag": 30,
    "est": 1,
@@ -6583,6 +6583,29 @@
    "after": "nba:champ:2027",
    "lag": 30,
    "est": 1
+  },
+  {
+   "key": "gate_bar_band_2026",
+   "t": "Twelve changes shipped at a held t between 2 and the new bar (2.45)",
+   "sp": [
+    "CFB",
+    "NFL",
+    "CBB",
+    "NBA",
+    "NHL",
+    "Soccer",
+    "Tennis"
+   ],
+   "ar": "process",
+   "kind": "retest",
+   "how": "hand",
+   "pr": 1861,
+   "was": "Dec 26 2026 (scripts/research/gate_bar_dec26): reads of 2 to 2.5 repeated their sign on a second read 64% of the time against 57% for chance and 86% for reads of 2.5 to 3, so each of these is more likely chance than real. ARKLOG rows 354 (FPI on the CFB margin), 893 (tennis rating refit), 928 (G League term in the NBA 1Y / 3Y projections), 1199 (VORA on team-adjusted ARKPM), 1213 (NBA Trade%), 1324 (agency Deal+ and Breakout+), 1378 (CBB live season line), 1426 (NHL first-year OVR), 1622 (futures consensus), 1703 (FPI beside the CFB ranking), 1748 (FotMob for the big five), 1825 (the mock's RB room call)",
+   "due": "2027-07-15",
+   "est": 1,
+   "trigger": "each change's own 2026-27 outcome is in (season over, or the 2027 draft for the mock and Trade%)",
+   "gate": "each change's own registered test rerun with 2026-27 as the held season: it stays at |t| >= the ship bar (data/gate_bar_research.json bar.t) on 2026-27 alone or on the pooled held seasons, and comes off otherwise; FotMob comes off once Understat returns either way",
+   "run_hint": "the script named in each ARKLOG row's pull request"
   },
   {
    "key": "nfl_mock_pub_needs_winter",

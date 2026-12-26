@@ -13,7 +13,8 @@
   voice (academic, his own words, Oxford commas, no LLM phrasing or marketing); ARKLOG never logs copy cleanups or
   mentions AI; one PROCESS #N article a month; every article gets an articleGFX card (each section's key words, a comma list).
 - Models ([docs/rules/models-tests.md](docs/rules/models-tests.md)): ship only what passes out-of-sample tests, point
-  in time; 2026-27 is a lockbox; everyone shown gets an FV (provisional with the tag when no model grades him); every failed or deferred test with a later look goes in data/retests.json; cross-sport rule; predictive metric in predictive contexts, descriptive in
+  in time; the held read passes at |t| >= `bar.t` in data/gate_bar_research.json (2.45 on Dec 26, refit every 28 days; it
+  replaces Holm; Noah, Dec 26); 2026-27 is a lockbox; everyone shown gets an FV (provisional with the tag when no model grades him); every failed or deferred test with a later look goes in data/retests.json; cross-sport rule; predictive metric in predictive contexts, descriptive in
   descriptive; FV is absolute 20-80 true talent, mean headline, never class-relative or a shared cross-sport scale. Replacement levels are refit on a schedule and by position (`scripts/repl_levels.py`, weekly; a split ships only after it passes).
 - Names ([docs/rules/metrics.md](docs/rules/metrics.md)): our metrics carry ARK (ARKPM, ARKV, ARKSV, ARKRWA, ARKPA, VORA for VORX; ARK WAB,
   ARK OVR with the OVR column header; pWAR, FV, WAR, GAR kept); old names stay as aliases (Noah, Dec 18).
