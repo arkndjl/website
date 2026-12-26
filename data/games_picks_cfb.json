@@ -1,9 +1,9 @@
 {
  "sport": "cfb",
  "name": "college football",
- "asof": "2026-12-26T17:42:02Z",
+ "asof": "2026-12-26T18:02:58Z",
  "recenter": {
-  "week": 1.24
+  "week": 1.23
  },
  "monitor": {
   "clocks": {
@@ -269,7 +269,7 @@
  },
  "model": {
   "asof": "2026-12-26",
-  "ageH": -6.3,
+  "ageH": -6.0,
   "stale": false
  },
  "picks": [],
@@ -293,6 +293,22 @@
    "tm": 50.7
   },
   {
+   "id": "401874430",
+   "sport": "cfb",
+   "kick": "2026-12-31T20:45:00.000Z",
+   "home": "Ole Miss",
+   "away": "USC",
+   "mk": "total",
+   "side": "under",
+   "line": 63.5,
+   "price": -131.0,
+   "edge": 3.8,
+   "x": 8.0,
+   "why": "edge under 8 (game: non-conference)",
+   "m": 0.9,
+   "tm": 59.7
+  },
+  {
    "id": "401874433",
    "sport": "cfb",
    "kick": "2027-01-02T20:30:00.000Z",
@@ -309,22 +325,6 @@
    "tm": 58.9
   },
   {
-   "id": "401874419",
-   "sport": "cfb",
-   "kick": "2026-12-26T20:30:00.000Z",
-   "home": "North Carolina",
-   "away": "Illinois",
-   "mk": "total",
-   "side": "over",
-   "line": 45.5,
-   "price": -121.0,
-   "edge": 3.3,
-   "x": 7.5,
-   "why": "edge under 7.5 (side: over)",
-   "m": 4.8,
-   "tm": 48.8
-  },
-  {
    "id": "401874423",
    "sport": "cfb",
    "kick": "2026-12-28T19:00:00.000Z",
@@ -339,22 +339,6 @@
    "why": "edge under 7.5 (side: over)",
    "m": 3.6,
    "tm": 49.8
-  },
-  {
-   "id": "401874430",
-   "sport": "cfb",
-   "kick": "2026-12-31T20:45:00.000Z",
-   "home": "Ole Miss",
-   "away": "USC",
-   "mk": "total",
-   "side": "under",
-   "line": 62.5,
-   "price": -116.0,
-   "edge": 2.8,
-   "x": 8.0,
-   "why": "edge under 8 (game: non-conference)",
-   "m": 0.9,
-   "tm": 59.7
   },
   {
    "id": "401874420",
@@ -381,7 +365,7 @@
    "mk": "total",
    "side": "under",
    "line": 50.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.8,
    "x": 8.0,
    "why": "edge under 8 (game: non-conference)",
@@ -477,7 +461,7 @@
    "mk": "spread",
    "side": "home",
    "line": -10.5,
-   "price": -123.0,
+   "price": -119.0,
    "edge": 9.4,
    "x": null,
    "why": "spread market off",
@@ -509,7 +493,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -103.0,
+   "price": -105.0,
    "edge": 5.1,
    "x": null,
    "why": "spread market off",
@@ -621,12 +605,28 @@
    "mk": "spread",
    "side": "away",
    "line": 17.5,
-   "price": -119.0,
+   "price": -123.0,
    "edge": 3.2,
    "x": null,
    "why": "spread market off",
    "m": 14.3,
    "tm": 47.9
+  },
+  {
+   "id": "401874419",
+   "sport": "cfb",
+   "kick": "2026-12-26T20:30:00.000Z",
+   "home": "North Carolina",
+   "away": "Illinois",
+   "mk": "spread",
+   "side": "away",
+   "line": 7.5,
+   "price": -109.0,
+   "edge": 2.7,
+   "x": null,
+   "why": "spread market off",
+   "m": 4.8,
+   "tm": 48.8
   },
   {
    "id": "401874320",
@@ -674,7 +674,7 @@
    "mk": "spread",
    "side": "away",
    "line": 17.5,
-   "price": -119.0,
+   "price": -123.0,
    "edge": 3.2,
    "ev": null,
    "units": 0.0,
@@ -686,7 +686,7 @@
    "mk": "total",
    "side": "under",
    "line": 50.5,
-   "price": -126.0,
+   "price": -121.0,
    "edge": 1.8,
    "ev": null,
    "units": 0.0,
@@ -697,9 +697,9 @@
   "401874430": {
    "mk": "total",
    "side": "under",
-   "line": 62.5,
-   "price": -116.0,
-   "edge": 2.8,
+   "line": 63.5,
+   "price": -131.0,
+   "edge": 3.8,
    "ev": null,
    "units": 0.0,
    "home": "Ole Miss",
@@ -710,7 +710,7 @@
    "mk": "spread",
    "side": "home",
    "line": 3.5,
-   "price": -103.0,
+   "price": -105.0,
    "edge": 5.1,
    "ev": null,
    "units": 0.0,
@@ -818,7 +818,7 @@
    "mk": "spread",
    "side": "home",
    "line": -10.5,
-   "price": -123.0,
+   "price": -119.0,
    "edge": 9.4,
    "ev": null,
    "units": 0.0,
@@ -839,16 +839,16 @@
    "state": "off"
   },
   "401874419": {
-   "mk": "total",
-   "side": "over",
-   "line": 45.5,
-   "price": -121.0,
-   "edge": 3.3,
+   "mk": "spread",
+   "side": "away",
+   "line": 7.5,
+   "price": -109.0,
+   "edge": 2.7,
    "ev": null,
    "units": 0.0,
    "home": "North Carolina",
    "away": "Illinois",
-   "state": "under"
+   "state": "off"
   },
   "401874433": {
    "mk": "total",
@@ -975,16 +975,16 @@
  },
  "timing": {
   "minEdge": 3,
-  "snapshots": 37412,
+  "snapshots": 37421,
   "buckets": [
    {
     "when": "24h+",
-    "clvN": 8277,
+    "clvN": 8280,
     "clvRet": -0.0295,
-    "clvT": -19.53,
+    "clvT": -19.55,
     "clv": 0.6,
     "beat": 0.415,
-    "still": 0.287
+    "still": 0.288
    },
    {
     "when": "6-24h",
@@ -997,12 +997,12 @@
    },
    {
     "when": "1-6h",
-    "clvN": 452,
-    "clvRet": -0.057,
-    "clvT": -20.43,
+    "clvN": 453,
+    "clvRet": -0.0568,
+    "clvT": -20.37,
     "clv": 0.02,
-    "beat": 0.175,
-    "still": 0.668
+    "beat": 0.174,
+    "still": 0.669
    },
    {
     "when": "<1h",
@@ -5758,7 +5758,7 @@
    "beat": 1
   }
  ],
- "checked": "2026-12-26T17:42:02Z",
+ "checked": "2026-12-26T18:02:58Z",
  "nightCap": {
   "cap": 40.0,
   "nights": {}
